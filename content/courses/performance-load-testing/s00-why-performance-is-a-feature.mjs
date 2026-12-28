@@ -3188,130 +3188,65 @@ Workload: closed model (c=16, n=2400 req/che do sau warm-up 300 req), cung 1 cod
 <div class="lz-layer"><span class="lz-k">Redis (:6379) &amp; PostgreSQL (:5432)</span><span class="lz-v"><code>Redis 7</code> for hot-path caching (capped memory) and <code>PostgreSQL 16</code> with <code>pg_stat_statements</code> enabled and 200,000+ seeded rows.</span></div>
 </div>
 
-<p>Below is the complete <code>docker-compose.lab.yml</code> blueprint for your own machine. Notice three deliberate safety and repeatability choices: (1) every published port binds strictly to <code>127.0.0.1</code> so nothing leaks to LAN/Internet, (2) every image uses a pinned version tag rather than <code>:latest</code>, and (3) both <code>api-spring</code> and <code>k6</code> sit behind Compose <code>profiles</code> so you start only what you need:</p>
+<p>Now write <code>docker-compose.lab.yml</code> for your own machine. You get the requirements and hints, not the finished file. Three choices keep the lab safe and repeatable: (1) every published port binds strictly to <code>127.0.0.1</code> so nothing leaks to LAN/Internet, (2) every image uses a pinned version tag rather than <code>:latest</code>, and (3) both <code>api-spring</code> and <code>k6</code> sit behind Compose <code>profiles</code> so you start only what you need:</p>
 
-<pre><code class="language-yaml"><span class="tok-comment"># docker-compose.lab.yml — Target stack + Observability for LabFlow performance lab</span>
-<span class="tok-comment"># Start SUT (Express) + Dashboards: docker compose -f docker-compose.lab.yml up -d</span>
-<span class="tok-comment"># Add Spring Boot alongside api (does NOT replace api — see switch steps below): docker compose -f docker-compose.lab.yml --profile spring up -d</span>
-<span class="tok-comment"># Run one-shot k6 load test: docker compose -f docker-compose.lab.yml --profile loadgen run --rm k6</span>
+<ul>
+  <li><code>docker compose -f docker-compose.lab.yml config</code> prints no error.</li>
+  <li>After <code>up -d</code>, <code>docker compose -f docker-compose.lab.yml ps</code> shows <code>healthy</code> for the API, PostgreSQL and Redis.</li>
+  <li><code>curl -i http://127.0.0.1:8080/api/rooms</code> answers <code>200</code> through nginx.</li>
+  <li>Every published port starts with <code>127.0.0.1</code>. Every image has a fixed version. Every container has a CPU and a memory limit.</li>
+  <li><code>SELECT count(*) FROM pg_stat_statements;</code> works in the lab database.</li>
+</ul>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<ul>
+  <li>List the containers in the order in which they must be ready.</li>
+  <li>For each container, ask who needs to reach it: your browser, or only other containers? Only the first group needs a port.</li>
+  <li>Which tools do you not need all the time? A profile keeps them off.</li>
+</ul>
+</details>
+
+<details><summary><strong>Hint 2 of 3 — APIs and lessons to reread</strong></summary>
+<p>Use <code>healthcheck</code>, <code>depends_on</code> with <code>condition: service_healthy</code>, <code>cpus</code>, <code>mem_limit</code> and <code>profiles</code>. For PostgreSQL look up <code>shared_preload_libraries</code>; for Redis <code>--maxmemory</code> and <code>--maxmemory-policy</code>; for Prometheus <code>--web.enable-remote-write-receiver</code>. Read <a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-5-moi-truong">Lesson 2.5</a> on making the lab similar to production.</p>
+</details>
+
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<pre><code class="language-yaml"><span class="tok-comment"># docker-compose.lab.yml — frame</span>
 services:
   nginx:
     image: nginx:1.27-alpine
     cpus: "0.5"
     mem_limit: 128m
-    ports:
-      - "127.0.0.1:8080:80"
+    ports: [] <span class="tok-comment"># TODO 1: port 8080 of your machine only, not of the whole network</span>
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
-    depends_on:
-      api:
-        condition: service_healthy
+    depends_on: {} <span class="tok-comment"># TODO 2: wait until the API is healthy, not only started</span>
 
   api:
     build: ./labflow-express
-    cpus: "1.0"
-    mem_limit: 512m
+    cpus: null <span class="tok-comment"># TODO 3: the limits of the server you want to imitate</span>
+    mem_limit: null <span class="tok-comment"># TODO 3</span>
     environment:
       NODE_ENV: production
       PORT: "3000"
-      DATABASE_URL: postgresql://labflow:labflow@postgres:5432/labflow
-      REDIS_URL: redis://redis:6379
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=&gt;process.exit(r.ok?0:1)).catch(()=&gt;process.exit(1))"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
-
-  api-spring:
-    profiles: ["spring"]
-    build: ./labflow-spring
-    cpus: "1.0"
-    mem_limit: 768m
-    environment:
-      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=75.0"
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/labflow
-      SPRING_DATA_REDIS_HOST: redis
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8080/actuator/health || wget -q --spider http://127.0.0.1:8080/actuator/health"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
-      start_period: 15s
+      DATABASE_URL: null <span class="tok-comment"># TODO 4: which host name do containers use for PostgreSQL?</span>
+      REDIS_URL: null <span class="tok-comment"># TODO 4</span>
+    healthcheck: null <span class="tok-comment"># TODO 5: call /healthz from inside the container</span>
 
   postgres:
     image: postgres:16-alpine
-    cpus: "1.5"
-    mem_limit: 1024m
-    ports:
-      - "127.0.0.1:5432:5432"
     environment:
       POSTGRES_USER: labflow
       POSTGRES_PASSWORD: labflow
       POSTGRES_DB: labflow
     volumes:
       - ./init-pg.sql:/docker-entrypoint-initdb.d/01-extensions.sql:ro
-    command:
-      - postgres
-      - -c
-      - shared_preload_libraries=pg_stat_statements
-      - -c
-      - pg_stat_statements.track=all
-      - -c
-      - max_connections=100
-      - -c
-      - shared_buffers=256MB
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U labflow -d labflow"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
+    command: [] <span class="tok-comment"># TODO 6: load pg_stat_statements when the server starts</span>
+    healthcheck: null <span class="tok-comment"># TODO 5</span>
 
-  redis:
-    image: redis:7-alpine
-    cpus: "0.5"
-    mem_limit: 256m
-    ports:
-      - "127.0.0.1:6379:6379"
-    command: ["redis-server", "--maxmemory", "192mb", "--maxmemory-policy", "allkeys-lru", "--save", ""]
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
-
-  prometheus:
-    image: prom/prometheus:v2.55.1
-    cpus: "0.5"
-    mem_limit: 512m
-    ports:
-      - "127.0.0.1:9090:9090"
-    volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
-    command:
-      - --config.file=/etc/prometheus/prometheus.yml
-      - --web.enable-remote-write-receiver
-
-  grafana:
-    image: grafana/grafana:11.3.0
-    cpus: "0.5"
-    mem_limit: 512m
-    ports:
-      - "127.0.0.1:3001:3000"
-    environment:
-      GF_SECURITY_ADMIN_USER: admin
-      GF_SECURITY_ADMIN_PASSWORD: labflow-local-only
-    depends_on:
-      - prometheus
+  <span class="tok-comment"># TODO 7: redis with a memory limit and an eviction policy, and no disk writes</span>
+  <span class="tok-comment"># TODO 8: prometheus. Which flag lets it accept data pushed by k6?</span>
+  <span class="tok-comment"># TODO 9: grafana on 127.0.0.1:3001</span>
+  <span class="tok-comment"># TODO 10: api-spring, only started with the profile spring</span>
 
   k6:
     profiles: ["loadgen"]
@@ -3319,46 +3254,58 @@ services:
     volumes:
       - ./k6:/scripts:ro
     environment:
-      BASE_URL: http://nginx:80
-      K6_PROMETHEUS_RW_SERVER_URL: http://prometheus:9090/api/v1/write
-      K6_PROMETHEUS_RW_TREND_STATS: "p(50),p(95),p(99)"
+      BASE_URL: null <span class="tok-comment"># TODO 11: what does 127.0.0.1 mean inside this container?</span>
+      K6_PROMETHEUS_RW_SERVER_URL: null <span class="tok-comment"># TODO 11</span>
+      K6_PROMETHEUS_RW_TREND_STATS: null <span class="tok-comment"># TODO 12: p50, p95 and p99</span>
     command: ["run", "-o", "experimental-prometheus-rw", "/scripts/lab-smoke.js"]</code></pre>
+</details>
 
-<p><em>(This Docker Compose file is not executed inside this lesson because the authoring sandbox does not run Docker Engine; equivalent runtime behavior of PostgreSQL 14 + Redis 8 + HTTP + <code>/metrics</code> is executed live in Demos 1, 2, and 3.)</em> Notice three important details in this blueprint:</p>
+<p><em>(The stack was not run while writing this lesson. Demos 1, 2 and 3 below run PostgreSQL, Redis, HTTP and <code>/metrics</code> for real without Docker.)</em> Three details are easy to forget:</p>
 <ul>
   <li><strong>Enabling <code>pg_stat_statements</code> completely:</strong> passing <code>shared_preload_libraries=pg_stat_statements</code> only loads the shared library into memory — Panel 5 will stay empty until you create the extension inside the database. Put a single line <code>CREATE EXTENSION IF NOT EXISTS pg_stat_statements;</code> in <code>./init-pg.sql</code> (PostgreSQL runs scripts in <code>/docker-entrypoint-initdb.d/</code> on a fresh data volume; on an existing database, run that <code>CREATE EXTENSION</code> statement manually once via <code>psql</code>).</li>
-  <li><strong>Running <code>k6</code> via Compose and why it sets <code>BASE_URL=http://nginx:80</code> + <code>K6_PROMETHEUS_RW_TREND_STATS</code>:</strong> because <code>k6</code> is gated behind <code>profiles: ["loadgen"]</code>, invoke it on demand with <code>docker compose -f docker-compose.lab.yml --profile loadgen run --rm k6</code> (or <code>docker compose --profile loadgen run --rm k6</code> if the file is named <code>docker-compose.yml</code>). Inside the <code>k6</code> container, <code>127.0.0.1</code> refers to the <code>k6</code> container itself and would fail with <code>connection refused</code>; setting <code>BASE_URL=http://nginx:80</code> routes over Docker&#39;s internal network, while running <code>k6</code> from your host defaults to <code>http://127.0.0.1:8080</code>. Meanwhile, <code>K6_PROMETHEUS_RW_TREND_STATS="p(50),p(95),p(99)"</code> ensures Prometheus receives all three percentiles rather than only <code>p(99)</code>.</li>
-  <li><strong>How to actually switch traffic &amp; metrics to Spring Boot (<code>api-spring</code>):</strong> passing <code>--profile spring</code> only <em>adds</em> <code>api-spring</code> alongside <code>api</code> — it does <strong>not</strong> replace <code>api</code> automatically, because <code>nginx.conf</code> still points to <code>server api:3000</code> and <code>prometheus.yml</code> still scrapes <code>api:3000/metrics</code>. To route load and metrics through Spring Boot: (1) start it with <code>docker compose -f docker-compose.lab.yml --profile spring up -d</code> (and optionally stop Express with <code>docker compose -f docker-compose.lab.yml stop api</code> so Node.js is not sitting idle, or change <code>nginx.depends_on</code> to <code>api-spring</code>), (2) change the upstream in <code>nginx.conf</code> to <code>server api-spring:8080;</code> and restart <code>nginx</code>, and (3) point <code>prometheus.yml</code> to <code>metrics_path: /actuator/prometheus</code> and <code>targets: ["api-spring:8080"]</code> (or add a second scrape job), then restart <code>prometheus</code>. Note that <code>api-spring</code> includes a <code>healthcheck</code> against <code>/actuator/health</code>, caps JVM heap via <code>-XX:MaxRAMPercentage=75.0</code> instead of a hardcoded <code>-Xmx</code> (tuned in <a href="/courses/performance-load-testing/learn?lessonSlug=perf-7-3-gc">Lesson 7.3</a>), and exposes metrics via Micrometer (already covered in <a href="/courses/spring-boot/learn?lessonSlug=sb-15-2-micrometer-prometheus">Spring Boot 15.2 — Metrics with Micrometer and Prometheus</a>).</li>
+  <li><strong>Running <code>k6</code> via Compose and why it needs <code>BASE_URL=http://nginx:80</code> + <code>K6_PROMETHEUS_RW_TREND_STATS</code>:</strong> because <code>k6</code> is gated behind <code>profiles: ["loadgen"]</code>, invoke it on demand with <code>docker compose -f docker-compose.lab.yml --profile loadgen run --rm k6</code> (or <code>docker compose --profile loadgen run --rm k6</code> if the file is named <code>docker-compose.yml</code>). Inside the <code>k6</code> container, <code>127.0.0.1</code> refers to the <code>k6</code> container itself and would fail with <code>connection refused</code>; setting <code>BASE_URL=http://nginx:80</code> routes over Docker&#39;s internal network, while running <code>k6</code> from your host defaults to <code>http://127.0.0.1:8080</code>. Meanwhile, <code>K6_PROMETHEUS_RW_TREND_STATS="p(50),p(95),p(99)"</code> ensures Prometheus receives all three percentiles rather than only <code>p(99)</code>.</li>
+  <li><strong>How to actually switch traffic &amp; metrics to Spring Boot (<code>api-spring</code>):</strong> passing <code>--profile spring</code> only <em>adds</em> <code>api-spring</code> alongside <code>api</code> — it does <strong>not</strong> replace <code>api</code> automatically, because <code>nginx.conf</code> still points to <code>server api:3000</code> and <code>prometheus.yml</code> still scrapes <code>api:3000/metrics</code>. To route load and metrics through Spring Boot: (1) start it with <code>docker compose -f docker-compose.lab.yml --profile spring up -d</code> (and optionally stop Express with <code>docker compose -f docker-compose.lab.yml stop api</code> so Node.js is not sitting idle, or change <code>nginx.depends_on</code> to <code>api-spring</code>), (2) change the upstream in <code>nginx.conf</code> to <code>server api-spring:8080;</code> and restart <code>nginx</code>, and (3) point <code>prometheus.yml</code> to <code>metrics_path: /actuator/prometheus</code> and <code>targets: ["api-spring:8080"]</code> (or add a second scrape job), then restart <code>prometheus</code>. Give <code>api-spring</code> a <code>healthcheck</code> against <code>/actuator/health</code>, cap the JVM heap via <code>-XX:MaxRAMPercentage=75.0</code> instead of a hardcoded <code>-Xmx</code> (see <a href="/courses/performance-load-testing/learn?lessonSlug=perf-7-3-gc">Lesson 7.3</a>), and expose its metrics via Micrometer (already covered in <a href="/courses/spring-boot/learn?lessonSlug=sb-15-2-micrometer-prometheus">Spring Boot 15.2 — Metrics with Micrometer and Prometheus</a>).</li>
 </ul>
 
-<div class="callout warn"><p><strong>Single-laptop learning layout vs Zones 1–3 (and the Docker Desktop VM caveat):</strong> You may notice this Compose file puts <code>k6</code>, <code>prometheus</code>, and <code>grafana</code> on the same host as the SUT, which intentionally relaxes Zone 2/3 physical separation <strong>strictly for single-laptop learning convenience</strong>, partially offset by explicit <code>cpus</code>/<code>mem_limit</code> caps. For real capacity measurements (matching Zones 1–3 and the Senior interview standard below), run <code>k6</code> from a separate load-generator machine and host Prometheus/Grafana off the SUT. Also note that on <strong>macOS and Windows</strong>, Docker Desktop runs all containers inside a Linux VM — so container <code>cpus</code> and <code>mem_limit</code> caps slice out of <em>that VM&#39;s</em> configured budget (Settings → Resources), not raw host hardware. Ensure the VM budget exceeds the sum of your containers, and treat laptop Docker runs strictly as relative before/after comparisons.</p></div>
+<div class="callout warn"><p><strong>Single-laptop learning layout vs Zones 1–3 (and the Docker Desktop VM caveat):</strong> This layout puts <code>k6</code>, <code>prometheus</code>, and <code>grafana</code> on the same host as the SUT, which intentionally relaxes Zone 2/3 physical separation <strong>strictly for single-laptop learning convenience</strong>, partially offset by explicit <code>cpus</code>/<code>mem_limit</code> caps. For real capacity measurements (matching Zones 1–3 and the Senior interview standard below), run <code>k6</code> from a separate load-generator machine and host Prometheus/Grafana off the SUT. Also note that on <strong>macOS and Windows</strong>, Docker Desktop runs all containers inside a Linux VM — so container <code>cpus</code> and <code>mem_limit</code> caps slice out of <em>that VM&#39;s</em> configured budget (Settings → Resources), not raw host hardware. Ensure the VM budget exceeds the sum of your containers, and treat laptop Docker runs strictly as relative before/after comparisons.</p></div>
 
-<p>Pair that Compose stack with a lean <code>nginx.conf</code> that keeps upstream TCP connections alive and logs both total request time and backend response time (building on <a href="/courses/nginx/learn?lessonSlug=nginx-9-1-khoi-upstream">Nginx 9.1 — The upstream block</a> and <a href="/courses/nginx/learn?lessonSlug=nginx-10-1-log-mac-dinh-bo-sot">Nginx 10.1 — What default logs miss</a>; we will tune proxy buffers, compression, and timeouts under load in <a href="/courses/performance-load-testing/learn?lessonSlug=perf-10-4-mang-nginx">Lesson 10.4</a>):</p>
+<p>Next to it, write a small <code>nginx.conf</code> that keeps upstream TCP connections alive and logs both total request time and backend response time (building on <a href="/courses/nginx/learn?lessonSlug=nginx-9-1-khoi-upstream">Nginx 9.1 — The upstream block</a> and <a href="/courses/nginx/learn?lessonSlug=nginx-10-1-log-mac-dinh-bo-sot">Nginx 10.1 — What default logs miss</a>; we will tune proxy buffers, compression, and timeouts under load in <a href="/courses/performance-load-testing/learn?lessonSlug=perf-10-4-mang-nginx">Lesson 10.4</a>):</p>
 
-<pre><code class="language-text"><span class="tok-comment"># nginx.conf — Minimal reverse proxy tuned for performance lab</span>
+<ul>
+  <li><code>nginx -t</code> inside the container is green.</li>
+  <li>Each log line shows two times: the total and the backend time.</li>
+  <li>The connection to the API is reused under load.</li>
+</ul>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<ul>
+  <li>Without keep-alive, what does nginx have to do before every single request?</li>
+</ul>
+</details>
+
+<details><summary><strong>Hint 2 of 3 — APIs and lessons to reread</strong></summary>
+<p>Use <code>log_format</code> with <code>$request_time</code> and <code>$upstream_response_time</code>, <code>keepalive</code> in the <code>upstream</code> block, <code>proxy_http_version</code> and an empty <code>Connection</code> header. <a href="/courses/performance-load-testing/learn?lessonSlug=perf-10-4-mang-nginx">Lesson 10.4</a> explains why.</p>
+</details>
+
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<pre><code class="language-nginx"><span class="tok-comment"># nginx.conf — frame</span>
 events { worker_connections 2048; }
 
 http {
-  log_format perf '$remote_addr "$request" $status rt=$request_time urt=$upstream_response_time';
-  access_log /var/log/nginx/access.log perf buffer=32k flush=2s;
+  <span class="tok-comment"># TODO 1: a log format with the total time and the time of the backend</span>
 
   upstream labflow_api {
-    server api:3000;
-    <span class="tok-comment"># To switch traffic to Spring Boot, replace with: server api-spring:8080;</span>
-    keepalive 64;
+    <span class="tok-comment"># TODO 2: the API server, and how many idle connections to keep open</span>
   }
 
   server {
     listen 80;
     location / {
-      proxy_pass http://labflow_api;
-      proxy_http_version 1.1;
-      proxy_set_header Connection "";
-      proxy_set_header Host $host;
+      <span class="tok-comment"># TODO 3: pass the request on. Which two settings are needed before keep-alive really works?</span>
     }
   }
 }</code></pre>
-<p><em>(This <code>nginx.conf</code> is not executed in this lesson — requires Nginx/Docker on your machine; why <code>keepalive 64</code> and <code>Connection ""</code> prevent ephemeral-port exhaustion under load is examined in <a href="/courses/performance-load-testing/learn?lessonSlug=perf-10-4-mang-nginx">Lesson 10.4</a>.)</em></p>
+</details>
+<p><em>(Why <code>keepalive</code> and an empty <code>Connection</code> header prevent ephemeral-port exhaustion under load is examined in <a href="/courses/performance-load-testing/learn?lessonSlug=perf-10-4-mang-nginx">Lesson 10.4</a>.)</em></p>
 
 <h3>3. Live observability dashboards: k6 + Prometheus + Grafana</h3>
 <div class="callout ok"><p>↪ Already covered in <a href="/courses/observability-monitoring/learn?lessonSlug=obs-0-3-dung-moi-truong">Observability 0.3 — Building the measurement toolkit</a> and <a href="/courses/observability-monitoring/learn?lessonSlug=obs-10-1-danh-cho-ai">Observability 10.1 — Who is this dashboard for?</a>: you already know how Prometheus scrapes metrics and how Grafana displays panels. What changes in load testing is <strong>time-axis correlation</strong>: putting the load generator&#39;s view (RPS, client p95/p99, error rate) directly above the target system&#39;s internals (CPU, event loop lag, DB active connections) on the exact same timeline.</p></div>
@@ -3374,29 +3321,53 @@ http {
 
 <p>Configure Prometheus with a short 5-second scrape interval during short lab runs (production typically uses 15–30 seconds to save storage, but a 30-second interval misses a 20-second spike test!):</p>
 
-<pre><code class="language-yaml"><span class="tok-comment"># prometheus.yml — Short 5s scrape interval for interactive load-test labs</span>
+<ul>
+  <li><code>http://127.0.0.1:9090/targets</code> shows both jobs as <code>UP</code>.</li>
+  <li>A new value arrives every 5 seconds.</li>
+</ul>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<ul>
+  <li>Prometheus runs in a container too. Which name does it know for the API?</li>
+</ul>
+</details>
+
+<details><summary><strong>Hint 2 of 3 — APIs and lessons to reread</strong></summary>
+<p>Use <code>scrape_interval</code>, <code>metrics_path</code> and <code>static_configs.targets</code>. Read <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-4-xuat-so-lieu">Lesson 4.4</a> for the way from k6 to Prometheus.</p>
+</details>
+
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<pre><code class="language-yaml"><span class="tok-comment"># prometheus.yml — frame</span>
 global:
-  scrape_interval: 5s
-  evaluation_interval: 5s
+  scrape_interval: null <span class="tok-comment"># TODO 1: short enough to see a spike of 20 seconds</span>
 
 scrape_configs:
   - job_name: "labflow-api"
     metrics_path: /metrics
     static_configs:
-      - targets: ["api:3000"]
-    <span class="tok-comment"># For Spring Boot: set metrics_path: /actuator/prometheus and targets: ["api-spring:8080"]</span>
+      - targets: [] <span class="tok-comment"># TODO 2: the name of the service, not localhost</span>
+  <span class="tok-comment"># TODO 3: a second job for Prometheus itself</span></code></pre>
+</details>
+<p><em>(Demo 3 below runs a real Node.js <code>/metrics</code> endpoint in the text format that Prometheus reads.)</em></p>
 
-  - job_name: "prometheus"
-    static_configs:
-      - targets: ["localhost:9090"]</code></pre>
-<p><em>(This <code>prometheus.yml</code> is not executed in this lesson — requires Prometheus/Docker on your machine; Demo 3 below runs a live Node.js <code>/metrics</code> endpoint outputting the exact Prometheus exposition format that this config scrapes.)</em></p>
+<p>Now write a tiny <code>k6</code> script (<code>k6/lab-smoke.js</code>) that verifies your entire lab pipeline (load generator → nginx → API → Prometheus → Grafana) before you ever run a heavy benchmark. We cover k6 scenarios, executors, and Prometheus streaming in full detail in Chapter 3 and <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-4-xuat-so-lieu">Lesson 4.4</a>:</p>
 
-<p>Now pair it with a tiny starter <code>k6</code> script (<code>k6/lab-smoke.js</code>) that verifies your entire lab pipeline (load generator → nginx → API → Prometheus → Grafana) before you ever run a heavy benchmark. We cover k6 scenarios, executors, and Prometheus streaming in full detail in Chapter 3 and <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-4-xuat-so-lieu">Lesson 4.4</a>:</p>
+<ul>
+  <li>The run lasts 30 seconds with 5 virtual users.</li>
+  <li>k6 exits with code <code>0</code> when both thresholds pass. Set the p95 limit to 1 ms once: the exit code must change to <code>99</code>.</li>
+  <li>The requests appear in Grafana with the tag <code>endpoint=list_rooms</code>.</li>
+</ul>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<ul>
+  <li>This script does not measure capacity. It only answers: does every part of the line work?</li>
+</ul>
+</details>
 
-<pre><code class="language-javascript"><span class="tok-comment">// k6/lab-smoke.js — Minimal verification script (current Grafana k6 API)</span>
-<span class="tok-comment">// Run from a separate load machine (or host terminal):</span>
-<span class="tok-comment">//   BASE_URL=http://127.0.0.1:8080 K6_PROMETHEUS_RW_SERVER_URL=http://127.0.0.1:9090/api/v1/write K6_PROMETHEUS_RW_TREND_STATS="p(50),p(95),p(99)" k6 run -o experimental-prometheus-rw k6/lab-smoke.js</span>
-<span class="tok-comment">// Inside Docker Compose, service k6 sets BASE_URL=http://nginx:80 (127.0.0.1 inside the container would hit itself).</span>
+<details><summary><strong>Hint 2 of 3 — APIs and lessons to reread</strong></summary>
+<p>Use <code>http.get</code>, <code>check</code>, <code>sleep</code> and <code>thresholds</code>. Read <a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-2-script-dau">Lesson 3.2</a> for the first script and <a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-3-threshold">Lesson 3.3</a> for thresholds.</p>
+</details>
+
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<pre><code class="language-javascript"><span class="tok-comment">// k6/lab-smoke.js — frame</span>
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 
@@ -3406,19 +3377,27 @@ export const options = {
   vus: 5,
   duration: '30s',
   thresholds: {
-    http_req_failed: ['rate&lt;0.01'],
-    http_req_duration: ['p(95)&lt;200'],
+    <span class="tok-comment">// TODO 1: fewer than 1% failed requests</span>
+    <span class="tok-comment">// TODO 2: p95 under your target</span>
   },
 };
 
 export default function () {
-  const res = http.get(BASE_URL + '/api/rooms', {
-    tags: { endpoint: 'list_rooms' },
-  });
-  check(res, { 'status is 200': (r) =&gt; r.status === 200 });
-  sleep(0.5);
+  <span class="tok-comment">// TODO 3: GET the list of rooms and give the request the tag endpoint=list_rooms</span>
+  <span class="tok-comment">// TODO 4: check the status code</span>
+  <span class="tok-comment">// TODO 5: a short pause, like a real person</span>
+  throw new Error('TODO');
 }</code></pre>
-<p><em>(This k6 script is not executed inside this lesson because k6 is not installed in the authoring sandbox; equivalent load execution and threshold pass/fail evaluation are executed live in Demo 3 below.)</em></p>
+</details>
+
+<h4>Common mistakes</h4>
+<ul>
+  <li>The k6 container calls <code>127.0.0.1</code> and gets <code>connection refused</code>. Inside a container that address is the container itself.</li>
+  <li><code>pg_stat_statements</code> is loaded, but nobody ran <code>CREATE EXTENSION</code>. The panel stays empty.</li>
+  <li>The p50 and p95 panels are empty, because k6 sends only p99 unless you ask for more.</li>
+  <li>A port without <code>127.0.0.1</code> opens your test database to the whole network.</li>
+</ul>
+<p><em>(k6 was not run while writing this lesson. Demo 3 below sends load and checks a limit for real, with <code>ab</code>.)</em></p>
 
 <p><strong>Your 1-page Grafana Lab Dashboard — 6 panels to pin from Day 1</strong> (we formalize these into USE, RED, and the Four Golden Signals in <a href="/courses/performance-load-testing/learn?lessonSlug=perf-1-4-use-red">Lesson 1.4</a>):</p>
 <table>
@@ -3947,130 +3926,65 @@ Workload: closed model (c=16, n=2400 req/che do sau warm-up 300 req), cung 1 cod
 <div class="lz-layer"><span class="lz-k">Redis (:6379) &amp; PostgreSQL (:5432)</span><span class="lz-v"><code>Redis 7</code> làm bộ đệm nóng (có trần bộ nhớ) và <code>PostgreSQL 16</code> bật sẵn <code>pg_stat_statements</code> với bảng mẫu từ 200.000 dòng trở lên.</span></div>
 </div>
 
-<p>Dưới đây là tệp <code>docker-compose.lab.yml</code> hoàn chỉnh để bạn dựng trên máy cá nhân. Để ý ba quyết định cố ý về an toàn và tái lập: (1) mọi cổng mở ra máy chủ đều gắn chặt vào <code>127.0.0.1</code> để không lộ ra mạng LAN/Internet, (2) mọi ảnh đều khoá số phiên bản cố định thay vì <code>:latest</code>, và (3) <code>api-spring</code> cùng <code>k6</code> đặt trong <code>profiles</code> để chỉ bật đúng thứ cần dùng:</p>
+<p>Giờ bạn tự viết tệp <code>docker-compose.lab.yml</code> cho máy mình. Bài đưa yêu cầu và gợi ý, không đưa tệp hoàn chỉnh. Ba quyết định giúp lab an toàn và chạy lại được: (1) mọi cổng mở ra máy chủ đều gắn chặt vào <code>127.0.0.1</code> để không lộ ra mạng LAN/Internet, (2) mọi ảnh đều khoá số phiên bản cố định thay vì <code>:latest</code>, và (3) <code>api-spring</code> cùng <code>k6</code> đặt trong <code>profiles</code> để chỉ bật đúng thứ cần dùng:</p>
 
-<pre><code class="language-yaml"><span class="tok-comment"># docker-compose.lab.yml — Hệ thống mục tiêu + Bảng quan sát cho phòng lab LabFlow</span>
-<span class="tok-comment"># Bật SUT (Express) + Bảng số liệu: docker compose -f docker-compose.lab.yml up -d</span>
-<span class="tok-comment"># Bật thêm Spring Boot song song (KHÔNG tự thay api — xem các bước đổi bên dưới): docker compose -f docker-compose.lab.yml --profile spring up -d</span>
-<span class="tok-comment"># Chạy một lượt kiểm tải k6: docker compose -f docker-compose.lab.yml --profile loadgen run --rm k6</span>
+<ul>
+  <li><code>docker compose -f docker-compose.lab.yml config</code> không báo lỗi.</li>
+  <li>Sau <code>up -d</code>, <code>docker compose -f docker-compose.lab.yml ps</code> hiện <code>healthy</code> cho API, PostgreSQL và Redis.</li>
+  <li><code>curl -i http://127.0.0.1:8080/api/rooms</code> trả <code>200</code> qua nginx.</li>
+  <li>Mọi cổng mở ra đều bắt đầu bằng <code>127.0.0.1</code>. Mọi ảnh có phiên bản cố định. Mọi container có trần CPU và RAM.</li>
+  <li><code>SELECT count(*) FROM pg_stat_statements;</code> chạy được trong CSDL lab.</li>
+</ul>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<ul>
+  <li>Liệt kê các container theo thứ tự phải sẵn sàng.</li>
+  <li>Với từng container, hỏi xem ai cần chạm vào nó: trình duyệt của bạn, hay chỉ các container khác? Chỉ nhóm đầu mới cần mở cổng.</li>
+  <li>Công cụ nào không cần bật suốt? Profile giúp chúng tắt sẵn.</li>
+</ul>
+</details>
+
+<details><summary><strong>Gợi ý nấc 2/3 — API cần dùng và bài cần ôn</strong></summary>
+<p>Dùng <code>healthcheck</code>, <code>depends_on</code> với <code>condition: service_healthy</code>, <code>cpus</code>, <code>mem_limit</code> và <code>profiles</code>. Với PostgreSQL, tra <code>shared_preload_libraries</code>; với Redis, tra <code>--maxmemory</code> và <code>--maxmemory-policy</code>; với Prometheus, tra <code>--web.enable-remote-write-receiver</code>. Đọc <a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-5-moi-truong">Bài 2.5</a> để biết cách làm lab giống production.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<pre><code class="language-yaml"><span class="tok-comment"># docker-compose.lab.yml — khung</span>
 services:
   nginx:
     image: nginx:1.27-alpine
     cpus: "0.5"
     mem_limit: 128m
-    ports:
-      - "127.0.0.1:8080:80"
+    ports: [] <span class="tok-comment"># TODO 1: cổng 8080 của riêng máy bạn, không phải của cả mạng</span>
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
-    depends_on:
-      api:
-        condition: service_healthy
+    depends_on: {} <span class="tok-comment"># TODO 2: chờ tới khi API khoẻ, không chỉ là đã khởi động</span>
 
   api:
     build: ./labflow-express
-    cpus: "1.0"
-    mem_limit: 512m
+    cpus: null <span class="tok-comment"># TODO 3: giới hạn giống máy chủ bạn muốn mô phỏng</span>
+    mem_limit: null <span class="tok-comment"># TODO 3</span>
     environment:
       NODE_ENV: production
       PORT: "3000"
-      DATABASE_URL: postgresql://labflow:labflow@postgres:5432/labflow
-      REDIS_URL: redis://redis:6379
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=&gt;process.exit(r.ok?0:1)).catch(()=&gt;process.exit(1))"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
-
-  api-spring:
-    profiles: ["spring"]
-    build: ./labflow-spring
-    cpus: "1.0"
-    mem_limit: 768m
-    environment:
-      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=75.0"
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/labflow
-      SPRING_DATA_REDIS_HOST: redis
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8080/actuator/health || wget -q --spider http://127.0.0.1:8080/actuator/health"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
-      start_period: 15s
+      DATABASE_URL: null <span class="tok-comment"># TODO 4: các container gọi PostgreSQL bằng tên máy nào?</span>
+      REDIS_URL: null <span class="tok-comment"># TODO 4</span>
+    healthcheck: null <span class="tok-comment"># TODO 5: gọi /healthz từ bên trong container</span>
 
   postgres:
     image: postgres:16-alpine
-    cpus: "1.5"
-    mem_limit: 1024m
-    ports:
-      - "127.0.0.1:5432:5432"
     environment:
       POSTGRES_USER: labflow
       POSTGRES_PASSWORD: labflow
       POSTGRES_DB: labflow
     volumes:
       - ./init-pg.sql:/docker-entrypoint-initdb.d/01-extensions.sql:ro
-    command:
-      - postgres
-      - -c
-      - shared_preload_libraries=pg_stat_statements
-      - -c
-      - pg_stat_statements.track=all
-      - -c
-      - max_connections=100
-      - -c
-      - shared_buffers=256MB
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U labflow -d labflow"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
+    command: [] <span class="tok-comment"># TODO 6: nạp pg_stat_statements ngay khi server khởi động</span>
+    healthcheck: null <span class="tok-comment"># TODO 5</span>
 
-  redis:
-    image: redis:7-alpine
-    cpus: "0.5"
-    mem_limit: 256m
-    ports:
-      - "127.0.0.1:6379:6379"
-    command: ["redis-server", "--maxmemory", "192mb", "--maxmemory-policy", "allkeys-lru", "--save", ""]
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
-
-  prometheus:
-    image: prom/prometheus:v2.55.1
-    cpus: "0.5"
-    mem_limit: 512m
-    ports:
-      - "127.0.0.1:9090:9090"
-    volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
-    command:
-      - --config.file=/etc/prometheus/prometheus.yml
-      - --web.enable-remote-write-receiver
-
-  grafana:
-    image: grafana/grafana:11.3.0
-    cpus: "0.5"
-    mem_limit: 512m
-    ports:
-      - "127.0.0.1:3001:3000"
-    environment:
-      GF_SECURITY_ADMIN_USER: admin
-      GF_SECURITY_ADMIN_PASSWORD: labflow-local-only
-    depends_on:
-      - prometheus
+  <span class="tok-comment"># TODO 7: redis có trần bộ nhớ, có chính sách đẩy khoá, không ghi đĩa</span>
+  <span class="tok-comment"># TODO 8: prometheus. Cờ nào cho phép nó nhận số liệu k6 đẩy sang?</span>
+  <span class="tok-comment"># TODO 9: grafana ở 127.0.0.1:3001</span>
+  <span class="tok-comment"># TODO 10: api-spring, chỉ bật khi dùng profile spring</span>
 
   k6:
     profiles: ["loadgen"]
@@ -4078,46 +3992,58 @@ services:
     volumes:
       - ./k6:/scripts:ro
     environment:
-      BASE_URL: http://nginx:80
-      K6_PROMETHEUS_RW_SERVER_URL: http://prometheus:9090/api/v1/write
-      K6_PROMETHEUS_RW_TREND_STATS: "p(50),p(95),p(99)"
+      BASE_URL: null <span class="tok-comment"># TODO 11: bên trong container này, 127.0.0.1 là máy nào?</span>
+      K6_PROMETHEUS_RW_SERVER_URL: null <span class="tok-comment"># TODO 11</span>
+      K6_PROMETHEUS_RW_TREND_STATS: null <span class="tok-comment"># TODO 12: p50, p95 và p99</span>
     command: ["run", "-o", "experimental-prometheus-rw", "/scripts/lab-smoke.js"]</code></pre>
+</details>
 
-<p><em>(Đoạn cấu hình Docker Compose này không chạy trong bài — cần Docker Engine/Docker Desktop trên máy bạn; hành vi tương đương của PostgreSQL 14 + Redis 8 + HTTP + <code>/metrics</code> đã chạy thật ở Demo 1, 2 và 3.)</em> Lưu ý ba chi tiết rất dễ quên trong tệp Compose trên:</p>
+<p><em>(Cụm này không chạy khi soạn bài. Demo 1, 2 và 3 bên dưới chạy thật PostgreSQL, Redis, HTTP và <code>/metrics</code> mà không cần Docker.)</em> Ba chi tiết rất dễ quên:</p>
 <ul>
   <li><strong>Bật đủ <code>pg_stat_statements</code>:</strong> cờ <code>shared_preload_libraries=pg_stat_statements</code> mới chỉ nạp thư viện vào bộ nhớ PostgreSQL — khung 5 trên Grafana sẽ trống trơn nếu chưa tạo extension trong CSDL. Đặt đúng một dòng <code>CREATE EXTENSION IF NOT EXISTS pg_stat_statements;</code> vào tệp <code>./init-pg.sql</code> (ảnh Docker PostgreSQL tự chạy các tệp trong <code>/docker-entrypoint-initdb.d/</code> khi khởi tạo volume mới; nếu dùng volume cũ, hãy chạy tay lệnh <code>CREATE EXTENSION</code> đó một lần qua <code>psql</code>).</li>
   <li><strong>Cách chạy <code>k6</code> qua Compose và vì sao đặt <code>BASE_URL=http://nginx:80</code> cùng <code>K6_PROMETHEUS_RW_TREND_STATS</code>:</strong> vì dịch vụ <code>k6</code> nằm trong <code>profiles: ["loadgen"]</code>, bạn kích hoạt nó theo từng lượt bằng lệnh <code>docker compose -f docker-compose.lab.yml --profile loadgen run --rm k6</code> (hoặc <code>docker compose --profile loadgen run --rm k6</code> nếu đặt tên tệp là <code>docker-compose.yml</code>). Bên trong container <code>k6</code>, <code>127.0.0.1</code> là chính container đó nên gọi vào sẽ báo <code>connection refused</code>; đặt <code>BASE_URL=http://nginx:80</code> giúp k6 gọi qua mạng nội bộ của Compose, còn chạy k6 ngoài máy chủ (host) thì mặc định trỏ <code>http://127.0.0.1:8080</code>. Biến <code>K6_PROMETHEUS_RW_TREND_STATS="p(50),p(95),p(99)"</code> bảo đảm k6 xuất đủ cả ba phân vị thay vì chỉ xuất <code>p(99)</code> mặc định.</li>
-  <li><strong>Cách đổi lưu lượng và số liệu sang Spring Boot (<code>api-spring</code>):</strong> thêm cờ <code>--profile spring</code> chỉ <em>bật thêm</em> <code>api-spring</code> chạy song song với <code>api</code> — nó <strong>không tự thay thế</strong> <code>api</code>, vì <code>nginx.conf</code> vẫn trỏ <code>server api:3000</code> và <code>prometheus.yml</code> vẫn kéo <code>api:3000/metrics</code>. Để lưu lượng và số liệu đi qua Spring Boot thật sự: (1) bật thêm bằng <code>docker compose -f docker-compose.lab.yml --profile spring up -d</code> (và tuỳ chọn dừng Express bằng <code>docker compose -f docker-compose.lab.yml stop api</code> để khỏi chiếm tài nguyên nhàn rỗi, hoặc đổi <code>nginx.depends_on</code> sang <code>api-spring</code>), (2) sửa upstream trong <code>nginx.conf</code> sang <code>server api-spring:8080;</code> rồi khởi động lại <code>nginx</code>, và (3) đổi <code>prometheus.yml</code> sang <code>metrics_path: /actuator/prometheus</code> cùng <code>targets: ["api-spring:8080"]</code> (hoặc thêm job scrape thứ hai) rồi khởi động lại <code>prometheus</code>. Dịch vụ <code>api-spring</code> đã có sẵn <code>healthcheck</code> gọi <code>/actuator/health</code>, đặt trần vùng nhớ heap bằng <code>-XX:MaxRAMPercentage=75.0</code> thay vì <code>-Xmx</code> cứng (sẽ đi sâu ở <a href="/courses/performance-load-testing/learn?lessonSlug=perf-7-3-gc">Bài 7.3</a>) và xuất chỉ số qua Micrometer (đã học ở <a href="/courses/spring-boot/learn?lessonSlug=sb-15-2-micrometer-prometheus">Spring Boot 15.2 — Số đo với Micrometer và Prometheus</a>).</li>
+  <li><strong>Cách đổi lưu lượng và số liệu sang Spring Boot (<code>api-spring</code>):</strong> thêm cờ <code>--profile spring</code> chỉ <em>bật thêm</em> <code>api-spring</code> chạy song song với <code>api</code> — nó <strong>không tự thay thế</strong> <code>api</code>, vì <code>nginx.conf</code> vẫn trỏ <code>server api:3000</code> và <code>prometheus.yml</code> vẫn kéo <code>api:3000/metrics</code>. Để lưu lượng và số liệu đi qua Spring Boot thật sự: (1) bật thêm bằng <code>docker compose -f docker-compose.lab.yml --profile spring up -d</code> (và tuỳ chọn dừng Express bằng <code>docker compose -f docker-compose.lab.yml stop api</code> để khỏi chiếm tài nguyên nhàn rỗi, hoặc đổi <code>nginx.depends_on</code> sang <code>api-spring</code>), (2) sửa upstream trong <code>nginx.conf</code> sang <code>server api-spring:8080;</code> rồi khởi động lại <code>nginx</code>, và (3) đổi <code>prometheus.yml</code> sang <code>metrics_path: /actuator/prometheus</code> cùng <code>targets: ["api-spring:8080"]</code> (hoặc thêm job scrape thứ hai) rồi khởi động lại <code>prometheus</code>. Hãy cho <code>api-spring</code> một <code>healthcheck</code> gọi <code>/actuator/health</code>, đặt trần vùng nhớ heap bằng <code>-XX:MaxRAMPercentage=75.0</code> thay vì <code>-Xmx</code> cứng (sẽ đi sâu ở <a href="/courses/performance-load-testing/learn?lessonSlug=perf-7-3-gc">Bài 7.3</a>) và xuất chỉ số qua Micrometer (đã học ở <a href="/courses/spring-boot/learn?lessonSlug=sb-15-2-micrometer-prometheus">Spring Boot 15.2 — Số đo với Micrometer và Prometheus</a>).</li>
 </ul>
 
-<div class="callout warn"><p><strong>Cấu hình học trên một laptop vs Vùng 1–3 (và lưu ý VM của Docker Desktop):</strong> Bạn có thể thấy tệp Compose này gom cả <code>k6</code>, <code>prometheus</code> và <code>grafana</code> chung một máy với SUT — đây là <strong>cấu hình rút gọn để học trên duy nhất một laptop</strong>, tạm bù bằng trần <code>cpus</code>/<code>mem_limit</code> trên từng container. Khi đo thật để chốt dung lượng (đúng kiến trúc Vùng 1–3 và tiêu chuẩn phỏng vấn Senior bên dưới), phải tách <code>k6</code> sang máy phát tải riêng và đặt Prometheus/Grafana ngoài máy SUT. Ngoài ra, trên <strong>macOS và Windows</strong>, Docker Desktop chạy toàn bộ container bên trong một máy ảo Linux (VM) nên trần <code>cpus</code>/<code>mem_limit</code> của container được chia từ <em>hạn mức của chính VM đó</em> (Docker Desktop → Settings → Resources) chứ không trực tiếp từ phần cứng thật — hãy cấp VM lớn hơn tổng giới hạn các container, và chỉ dùng số đo Docker trên laptop để so sánh tương đối trước/sau.</p></div>
+<div class="callout warn"><p><strong>Cấu hình học trên một laptop vs Vùng 1–3 (và lưu ý VM của Docker Desktop):</strong> Cách bố trí này gom cả <code>k6</code>, <code>prometheus</code> và <code>grafana</code> chung một máy với SUT — đây là <strong>cấu hình rút gọn để học trên duy nhất một laptop</strong>, tạm bù bằng trần <code>cpus</code>/<code>mem_limit</code> trên từng container. Khi đo thật để chốt dung lượng (đúng kiến trúc Vùng 1–3 và tiêu chuẩn phỏng vấn Senior bên dưới), phải tách <code>k6</code> sang máy phát tải riêng và đặt Prometheus/Grafana ngoài máy SUT. Ngoài ra, trên <strong>macOS và Windows</strong>, Docker Desktop chạy toàn bộ container bên trong một máy ảo Linux (VM) nên trần <code>cpus</code>/<code>mem_limit</code> của container được chia từ <em>hạn mức của chính VM đó</em> (Docker Desktop → Settings → Resources) chứ không trực tiếp từ phần cứng thật — hãy cấp VM lớn hơn tổng giới hạn các container, và chỉ dùng số đo Docker trên laptop để so sánh tương đối trước/sau.</p></div>
 
-<p>Đi kèm tệp Compose là tệp <code>nginx.conf</code> tối giản nhưng giữ kết nối sống tới backend và ghi tách thời gian phản hồi của từng tầng (nối tiếp <a href="/courses/nginx/learn?lessonSlug=nginx-9-1-khoi-upstream">Nginx 9.1 — Khối upstream</a> và <a href="/courses/nginx/learn?lessonSlug=nginx-10-1-log-mac-dinh-bo-sot">Nginx 10.1 — Định dạng log mặc định bỏ sót cái gì</a>; ta sẽ tối ưu sâu bộ đệm, nén và timeout ở <a href="/courses/performance-load-testing/learn?lessonSlug=perf-10-4-mang-nginx">Bài 10.4</a>):</p>
+<p>Bên cạnh đó, bạn viết một tệp <code>nginx.conf</code> nhỏ để giữ kết nối sống tới backend và ghi riêng thời gian phản hồi của từng tầng (nối tiếp <a href="/courses/nginx/learn?lessonSlug=nginx-9-1-khoi-upstream">Nginx 9.1 — Khối upstream</a> và <a href="/courses/nginx/learn?lessonSlug=nginx-10-1-log-mac-dinh-bo-sot">Nginx 10.1 — Định dạng log mặc định bỏ sót cái gì</a>; ta sẽ tối ưu sâu bộ đệm, nén và timeout ở <a href="/courses/performance-load-testing/learn?lessonSlug=perf-10-4-mang-nginx">Bài 10.4</a>):</p>
 
-<pre><code class="language-text"><span class="tok-comment"># nginx.conf — Reverse proxy gọn nhẹ cấu hình sẵn cho lab đo tải</span>
+<ul>
+  <li><code>nginx -t</code> trong container xanh.</li>
+  <li>Mỗi dòng log có hai con số thời gian: tổng cộng và riêng của backend.</li>
+  <li>Kết nối tới API được dùng lại khi có tải.</li>
+</ul>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<ul>
+  <li>Không có keep-alive thì trước mỗi request nginx phải làm thêm việc gì?</li>
+</ul>
+</details>
+
+<details><summary><strong>Gợi ý nấc 2/3 — API cần dùng và bài cần ôn</strong></summary>
+<p>Dùng <code>log_format</code> với <code>$request_time</code> và <code>$upstream_response_time</code>, <code>keepalive</code> trong khối <code>upstream</code>, <code>proxy_http_version</code> và header <code>Connection</code> rỗng. <a href="/courses/performance-load-testing/learn?lessonSlug=perf-10-4-mang-nginx">Bài 10.4</a> giải thích vì sao.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<pre><code class="language-nginx"><span class="tok-comment"># nginx.conf — khung</span>
 events { worker_connections 2048; }
 
 http {
-  log_format perf '$remote_addr "$request" $status rt=$request_time urt=$upstream_response_time';
-  access_log /var/log/nginx/access.log perf buffer=32k flush=2s;
+  <span class="tok-comment"># TODO 1: định dạng log có tổng thời gian và thời gian riêng của backend</span>
 
   upstream labflow_api {
-    server api:3000;
-    <span class="tok-comment"># Muốn chuyển lưu lượng sang Spring Boot, đổi thành: server api-spring:8080;</span>
-    keepalive 64;
+    <span class="tok-comment"># TODO 2: server API, và giữ sẵn bao nhiêu kết nối rảnh</span>
   }
 
   server {
     listen 80;
     location / {
-      proxy_pass http://labflow_api;
-      proxy_http_version 1.1;
-      proxy_set_header Connection "";
-      proxy_set_header Host $host;
+      <span class="tok-comment"># TODO 3: chuyển request đi. Cần hai thiết lập nào thì keep-alive mới thật sự có tác dụng?</span>
     }
   }
 }</code></pre>
-<p><em>(Tệp <code>nginx.conf</code> này không chạy trong bài — cần Nginx/Docker trên máy bạn; vì sao <code>keepalive 64</code> và <code>Connection ""</code> chống cạn cổng kết nối tạm dưới tải sẽ được phân tích kỹ ở <a href="/courses/performance-load-testing/learn?lessonSlug=perf-10-4-mang-nginx">Bài 10.4</a>.)</em></p>
+</details>
+<p><em>(Vì sao <code>keepalive</code> và header <code>Connection</code> rỗng chống cạn cổng kết nối tạm dưới tải sẽ được phân tích kỹ ở <a href="/courses/performance-load-testing/learn?lessonSlug=perf-10-4-mang-nginx">Bài 10.4</a>.)</em></p>
 
 <h3>3. Bảng số liệu quan sát trực tiếp: k6 + Prometheus + Grafana</h3>
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/observability-monitoring/learn?lessonSlug=obs-0-3-dung-moi-truong">Observability 0.3 — Dựng bộ đồ nghề để đo</a> và <a href="/courses/observability-monitoring/learn?lessonSlug=obs-10-1-danh-cho-ai">Observability 10.1 — Cái bảng này dành cho ai?</a>: bạn đã quen cách Prometheus kéo chỉ số và nguyên tắc vẽ bảng Grafana. Điểm khác biệt sống còn khi đo tải là <strong>đối chiếu cùng trục thời gian</strong>: đặt đồ thị phía khách hàng (RPS, p95/p99, tỉ lệ lỗi từ k6) ngay phía trên đồ thị bên trong máy chủ (CPU, độ trễ vòng lặp, kết nối CSDL) để nhìn thấy ngay giây nào khách chờ lâu thì bộ phận nào vừa nghẽn.</p></div>
@@ -4133,29 +4059,53 @@ http {
 
 <p>Đặt nhịp kéo (<code>scrape_interval</code>) ngắn 5 giây cho các bài test lab ngắn (production thường đặt 15–30 giây để tiết kiệm ổ đĩa, nhưng nhịp 30 giây sẽ bỏ lọt trọn một cú sốc tải kéo dài 20 giây!):</p>
 
-<pre><code class="language-yaml"><span class="tok-comment"># prometheus.yml — Nhịp kéo 5 giây phục vụ lab đo tải ngắn</span>
+<ul>
+  <li><code>http://127.0.0.1:9090/targets</code> hiện cả hai job là <code>UP</code>.</li>
+  <li>Cứ 5 giây có một giá trị mới.</li>
+</ul>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<ul>
+  <li>Prometheus cũng chạy trong container. Nó biết API qua tên nào?</li>
+</ul>
+</details>
+
+<details><summary><strong>Gợi ý nấc 2/3 — API cần dùng và bài cần ôn</strong></summary>
+<p>Dùng <code>scrape_interval</code>, <code>metrics_path</code> và <code>static_configs.targets</code>. Đọc <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-4-xuat-so-lieu">Bài 4.4</a> để hiểu đường đi từ k6 sang Prometheus.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<pre><code class="language-yaml"><span class="tok-comment"># prometheus.yml — khung</span>
 global:
-  scrape_interval: 5s
-  evaluation_interval: 5s
+  scrape_interval: null <span class="tok-comment"># TODO 1: đủ ngắn để thấy một cú sốc 20 giây</span>
 
 scrape_configs:
   - job_name: "labflow-api"
     metrics_path: /metrics
     static_configs:
-      - targets: ["api:3000"]
-    <span class="tok-comment"># Nếu đo Spring Boot: đổi metrics_path: /actuator/prometheus và targets: ["api-spring:8080"]</span>
+      - targets: [] <span class="tok-comment"># TODO 2: tên dịch vụ, không phải localhost</span>
+  <span class="tok-comment"># TODO 3: job thứ hai cho chính Prometheus</span></code></pre>
+</details>
+<p><em>(Demo 3 bên dưới chạy thật một endpoint <code>/metrics</code> bằng Node.js, đúng định dạng văn bản mà Prometheus đọc.)</em></p>
 
-  - job_name: "prometheus"
-    static_configs:
-      - targets: ["localhost:9090"]</code></pre>
-<p><em>(Tệp <code>prometheus.yml</code> này không chạy trong bài — cần Prometheus/Docker trên máy bạn; Demo 3 phía dưới chạy thật một endpoint <code>/metrics</code> Node.js trả đúng định dạng văn bản Prometheus mà tệp này sẽ kéo.)</em></p>
+<p>Tiếp theo, bạn viết kịch bản <code>k6</code> nhỏ đầu tiên (<code>k6/lab-smoke.js</code>) để kiểm tra thông suốt toàn tuyến (máy phát tải → nginx → API → Prometheus → Grafana) trước khi chạy tải nặng. Chi tiết kịch bản k6, executor và xuất số liệu bạn sẽ học kỹ ở Chương 3 và <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-4-xuat-so-lieu">Bài 4.4</a>:</p>
 
-<p>Đi kèm là kịch bản <code>k6</code> tối giản đầu tiên (<code>k6/lab-smoke.js</code>) để kiểm tra thông suốt toàn tuyến (máy phát tải → nginx → API → Prometheus → Grafana) trước khi chạy tải nặng. Chi tiết kịch bản k6, executor và xuất số liệu bạn sẽ học kỹ ở Chương 3 và <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-4-xuat-so-lieu">Bài 4.4</a>:</p>
+<ul>
+  <li>Lượt chạy kéo dài 30 giây với 5 người dùng ảo.</li>
+  <li>k6 thoát với mã <code>0</code> khi cả hai ngưỡng đạt. Thử hạ giới hạn p95 xuống 1 ms một lần: mã thoát phải đổi thành <code>99</code>.</li>
+  <li>Các yêu cầu hiện trên Grafana với nhãn <code>endpoint=list_rooms</code>.</li>
+</ul>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<ul>
+  <li>Kịch bản này không đo sức chứa. Nó chỉ trả lời một câu: mọi mắt xích trên đường đi có chạy không?</li>
+</ul>
+</details>
 
-<pre><code class="language-javascript"><span class="tok-comment">// k6/lab-smoke.js — Kịch bản kiểm khói tối giản (đúng API Grafana k6 hiện hành)</span>
-<span class="tok-comment">// Chạy từ máy phát tải riêng (hoặc terminal ngoài container SUT):</span>
-<span class="tok-comment">//   BASE_URL=http://127.0.0.1:8080 K6_PROMETHEUS_RW_SERVER_URL=http://127.0.0.1:9090/api/v1/write K6_PROMETHEUS_RW_TREND_STATS="p(50),p(95),p(99)" k6 run -o experimental-prometheus-rw k6/lab-smoke.js</span>
-<span class="tok-comment">// Khi chạy trong Docker Compose, dịch vụ k6 tự đặt BASE_URL=http://nginx:80 (vì 127.0.0.1 trong container là chính container k6).</span>
+<details><summary><strong>Gợi ý nấc 2/3 — API cần dùng và bài cần ôn</strong></summary>
+<p>Dùng <code>http.get</code>, <code>check</code>, <code>sleep</code> và <code>thresholds</code>. Đọc <a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-2-script-dau">Bài 3.2</a> về kịch bản đầu tiên và <a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-3-threshold">Bài 3.3</a> về ngưỡng.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<pre><code class="language-javascript"><span class="tok-comment">// k6/lab-smoke.js — khung</span>
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 
@@ -4165,19 +4115,27 @@ export const options = {
   vus: 5,
   duration: '30s',
   thresholds: {
-    http_req_failed: ['rate&lt;0.01'],
-    http_req_duration: ['p(95)&lt;200'],
+    <span class="tok-comment">// TODO 1: dưới 1% yêu cầu lỗi</span>
+    <span class="tok-comment">// TODO 2: p95 dưới mục tiêu của bạn</span>
   },
 };
 
 export default function () {
-  const res = http.get(BASE_URL + '/api/rooms', {
-    tags: { endpoint: 'list_rooms' },
-  });
-  check(res, { 'status is 200': (r) =&gt; r.status === 200 });
-  sleep(0.5);
+  <span class="tok-comment">// TODO 3: GET danh sách phòng và gắn nhãn endpoint=list_rooms cho yêu cầu</span>
+  <span class="tok-comment">// TODO 4: check mã trạng thái</span>
+  <span class="tok-comment">// TODO 5: nghỉ một chút như người thật</span>
+  throw new Error('TODO');
 }</code></pre>
-<p><em>(Đoạn kịch bản k6 này không chạy trong bài — máy soạn không cài k6; hành vi phát tải và tự chấm đạt/không đạt theo ngưỡng tương đương đã chạy thật ở Demo 3 bên dưới.)</em></p>
+</details>
+
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Container k6 gọi <code>127.0.0.1</code> và nhận <code>connection refused</code>. Bên trong container, địa chỉ đó là chính container.</li>
+  <li>Đã nạp <code>pg_stat_statements</code> nhưng chưa ai chạy <code>CREATE EXTENSION</code>. Khung biểu đồ sẽ trống.</li>
+  <li>Khung p50 và p95 trống, vì k6 chỉ gửi p99 nếu bạn không yêu cầu thêm.</li>
+  <li>Cổng không có <code>127.0.0.1</code> ở trước sẽ mở CSDL thử nghiệm ra cả mạng.</li>
+</ul>
+<p><em>(k6 không chạy khi soạn bài. Demo 3 bên dưới phát tải và chấm theo ngưỡng thật bằng <code>ab</code>.)</em></p>
 
 <p><strong>Bảng Grafana một trang cho phòng lab — 6 khung hình cần ghim từ ngày đầu</strong> (ta sẽ hệ thống hoá thành phương pháp USE, RED và Bốn tín hiệu vàng ở <a href="/courses/performance-load-testing/learn?lessonSlug=perf-1-4-use-red">Bài 1.4</a>):</p>
 <table>
@@ -4974,7 +4932,7 @@ Cross-check gain: 139.9x RPS (note: ab rounds percentiles to integer ms and uses
 <ul>
   <li><strong>Stretch 1 — Catch the culprit with CPU profiling on the server child:</strong> Because the HTTP server runs inside a spawned child process (<code>--server</code>), running <code>node --cpu-prof chay/perf-0-4-lab/01-labflow-starter.mjs</code> only profiles the <em>load generator</em> parent — not the server! To profile the server child, either pass <code>'--cpu-prof'</code> in the child’s spawn arguments (<code>spawn(process.execPath, ['--cpu-prof', '--cpu-prof-dir=./tmp', scriptPath, '--server'])</code> — or via <code>execArgv</code> if using <code>fork()</code>) or start the server directly in Terminal 1 with <code>node --cpu-prof chay/perf-0-4-lab/01-labflow-starter.mjs --server</code>. Crucially, V8 only writes the <code>.cpuprofile</code> file on a <strong>clean exit</strong> (if a runner kills the child with <code>SIGKILL</code>, no profile is written!): keep the <code>SIGINT</code>/<code>SIGTERM</code> handler calling <code>server.close(() =&gt; process.exit(0))</code> already wired in <code>01-labflow-starter.mjs</code>. To inspect the generated <code>CPU.*.cpuprofile</code> file, open <strong>Chrome DevTools</strong> (<code>F12</code> / <code>Cmd+Option+I</code>) → <strong>Performance</strong> tab → click <strong>Load profile…</strong> (up-arrow icon) → switch to <strong>Bottom-Up</strong> or <strong>Flame Chart</strong> to see <code>pbkdf2Sync</code> dominating CPU time (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-9-bat-dau-hoc-xong">Lesson 0.9</a>, deep dive in <a href="/courses/performance-load-testing/learn?lessonSlug=perf-6-2-cpu-prof">Lesson 6.2</a>).</li>
   <li><strong>Stretch 2 — Add a latency-based kill switch:</strong> Stage 1 Case E already proves the 5xx &gt; 5% kill switch. Extend <code>measureRound()</code> with a <em>second</em> circuit breaker that aborts early if rolling <code>p95</code> exceeds <code>100 ms</code> after 60 requests (mirroring k6 <code>thresholds</code> with <code>abortOnFail: true</code>), and verify it trips automatically when you add an artificial 120 ms delay route.</li>
-  <li><strong>Stretch 3 — Switch to Docker Compose + k6:</strong> Wire your API into <code>docker-compose.lab.yml</code> from <a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-3-cai-lab">Lesson 0.3</a> with explicit <code>cpus</code> and <code>mem_limit</code>, and run a 15-second k6 smoke script with <code>constant-arrival-rate</code> bound to your <code>300 RPS</code> cap, pushing metrics to Prometheus and Grafana.</li>
+  <li><strong>Stretch 3 — Switch to Docker Compose + k6:</strong> Wire your API into <code>docker-compose.lab.yml</code> you wrote in <a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-3-cai-lab">Lesson 0.3</a> with explicit <code>cpus</code> and <code>mem_limit</code>, and run a 15-second k6 smoke script with <code>constant-arrival-rate</code> bound to your <code>300 RPS</code> cap, pushing metrics to Prometheus and Grafana.</li>
 </ul>
 
 <h3>🛠 Project Milestone 0: Lock your topic, build the lab, and record Baseline</h3>
@@ -4998,7 +4956,7 @@ Cross-check gain: 139.9x RPS (note: ab rounds percentiles to integer ms and uses
 <h4>Repository layout for your course-long project</h4>
 <div class="lz-map">
   <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle"><code>docs/perf-plan-m0.md</code> — 1-page Test Plan &amp; SLO</div><div class="lz-nsub">Records chosen topic, 5 target endpoints, traffic mix guess (later calibrated from logs in Ch 2), pre-declared SLOs, allow-list rules, and sandbox list for third-party APIs.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle"><code>cong-cu/</code> — Local lab helpers</div><div class="lz-nsub">Contains <code>pg-tam.mjs</code> and <code>redis-tam.mjs</code> (or <code>docker-compose.lab.yml</code> from Lesson 0.3) with pinned image/engine versions and ports strictly bound to <code>127.0.0.1</code>.</div></div></div>
+  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle"><code>cong-cu/</code> — Local lab helpers</div><div class="lz-nsub">Contains <code>pg-tam.mjs</code> and <code>redis-tam.mjs</code> (or <code>docker-compose.lab.yml</code> you wrote in Lesson 0.3) with pinned image/engine versions and ports strictly bound to <code>127.0.0.1</code>.</div></div></div>
   <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle"><code>scripts/baseline-m0.mjs</code> — Safe baseline runner</div><div class="lz-nsub">Implements fail-closed Safety Gate, verified kill switch, warm-up discard, separate server process, and JSON Run Manifest export.</div></div></div>
   <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle"><code>perf-log.md</code> &amp; <code>manifests/m0-baseline.json</code></div><div class="lz-nsub">Every run appends one row to <code>perf-log.md</code> (commit SHA, change made, RPS, p50/p95/p99, ELU, verdict) and saves the raw JSON Run Manifest for future comparison.</div></div></div>
 </div>
@@ -5432,7 +5390,7 @@ Cross-check gain: 139.9x RPS (note: ab rounds percentiles to integer ms and uses
 <ul>
   <li><strong>Thử thách 1 — Bắt tận tay thủ phạm bằng CPU profile trên tiến trình con server:</strong> Vì server HTTP chạy ở một tiến trình con (<code>--server</code>), chạy lệnh <code>node --cpu-prof chay/perf-0-4-lab/01-labflow-starter.mjs</code> chỉ thu profile của tiến trình <em>máy phát tải cha</em> — không có profile của server! Để profile đúng tiến trình con server, bạn truyền <code>'--cpu-prof'</code> vào tham số spawn của con (<code>spawn(process.execPath, ['--cpu-prof', '--cpu-prof-dir=./tmp', scriptPath, '--server'])</code> — hoặc qua <code>execArgv</code> nếu dùng <code>fork()</code>) hoặc tự bật server ở Terminal 1 bằng <code>node --cpu-prof chay/perf-0-4-lab/01-labflow-starter.mjs --server</code>. Điểm sống còn: V8 chỉ ghi tệp <code>.cpuprofile</code> ra đĩa khi tiến trình <strong>thoát sạch</strong> (nếu runner giết con bằng <code>SIGKILL</code> thì không có tệp nào được ghi!): hãy giữ nguyên handler <code>SIGINT</code>/<code>SIGTERM</code> gọi <code>server.close(() =&gt; process.exit(0))</code> đã cài sẵn trong <code>01-labflow-starter.mjs</code>. Để xem tệp <code>CPU.*.cpuprofile</code> sinh ra, mở <strong>Chrome DevTools</strong> (<code>F12</code> / <code>Cmd+Option+I</code>) → tab <strong>Performance</strong> → bấm <strong>Load profile…</strong> (biểu tượng mũi tên lên) → chuyển sang góc nhìn <strong>Bottom-Up</strong> hoặc <strong>Flame Chart</strong> để thấy <code>pbkdf2Sync</code> chiếm áp đảo thời gian CPU (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-9-bat-dau-hoc-xong">Bài 0.9</a>, học kỹ ở <a href="/courses/performance-load-testing/learn?lessonSlug=perf-6-2-cpu-prof">Bài 6.2</a>).</li>
   <li><strong>Thử thách 2 — Thêm nút dừng khẩn cấp theo độ trễ:</strong> Chặng 1 Case E đã kiểm chứng nút dừng theo lỗi 5xx &gt; 5%. Hãy bổ sung vào <code>measureRound()</code> chốt ngắt <em>thứ hai</em> tự dừng sớm nếu p95 trượt vượt quá <code>100 ms</code> sau 60 request (tương tự <code>thresholds</code> với <code>abortOnFail: true</code> của k6), rồi kiểm chứng nó tự ngắt khi gắn thêm một route cố tình trễ 120 ms.</li>
-  <li><strong>Thử thách 3 — Đưa lên Docker Compose + k6:</strong> Nối API của bạn vào tệp <code>docker-compose.lab.yml</code> từ <a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-3-cai-lab">Bài 0.3</a> có đặt trần <code>cpus</code> và <code>mem_limit</code>, rồi chạy một kịch bản k6 smoke 15 giây dùng <code>constant-arrival-rate</code> gắn đúng trần <code>300 RPS</code>, đẩy chỉ số sang Prometheus và Grafana.</li>
+  <li><strong>Thử thách 3 — Đưa lên Docker Compose + k6:</strong> Nối API của bạn vào tệp <code>docker-compose.lab.yml</code> bạn đã viết ở <a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-3-cai-lab">Bài 0.3</a> có đặt trần <code>cpus</code> và <code>mem_limit</code>, rồi chạy một kịch bản k6 smoke 15 giây dùng <code>constant-arrival-rate</code> gắn đúng trần <code>300 RPS</code>, đẩy chỉ số sang Prometheus và Grafana.</li>
 </ul>
 
 <h3>🛠 Mốc dự án 0: Chốt đề tài, dựng lab và lập Biên bản Mốc ban đầu</h3>
@@ -5456,7 +5414,7 @@ Cross-check gain: 139.9x RPS (note: ab rounds percentiles to integer ms and uses
 <h4>Cấu trúc thư mục repo cho dự án xuyên suốt khoá</h4>
 <div class="lz-map">
   <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle"><code>docs/perf-plan-m0.md</code> — Kế hoạch đo 1 trang &amp; SLO</div><div class="lz-nsub">Chốt tên đề tài, 5 endpoint mục tiêu, tỉ lệ tải dự kiến (sẽ hiệu chỉnh từ log ở Ch 2), ngưỡng SLO đặt trước, quy tắc allow-list và danh sách dịch vụ ngoài được đưa vào hộp cát.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle"><code>cong-cu/</code> — Bộ đồ nghề lab cục bộ</div><div class="lz-nsub">Chứa <code>pg-tam.mjs</code> và <code>redis-tam.mjs</code> (hoặc <code>docker-compose.lab.yml</code> từ Bài 0.3) khoá cứng phiên bản và gắn mọi cổng chặt vào <code>127.0.0.1</code>.</div></div></div>
+  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle"><code>cong-cu/</code> — Bộ đồ nghề lab cục bộ</div><div class="lz-nsub">Chứa <code>pg-tam.mjs</code> và <code>redis-tam.mjs</code> (hoặc <code>docker-compose.lab.yml</code> bạn đã viết ở Bài 0.3) khoá cứng phiên bản và gắn mọi cổng chặt vào <code>127.0.0.1</code>.</div></div></div>
   <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle"><code>scripts/baseline-m0.mjs</code> — Bộ chạy mốc ban đầu an toàn</div><div class="lz-nsub">Tích hợp sẵn Safety Gate tự đóng, kill switch đã kiểm chứng, pha chạy ấm bỏ đi, tách tiến trình server và xuất Biên bản lần đo JSON.</div></div></div>
   <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle"><code>perf-log.md</code> &amp; <code>manifests/m0-baseline.json</code></div><div class="lz-nsub">Mỗi lần đo ghi thêm một dòng vào <code>perf-log.md</code> (mã commit SHA, thay đổi đã làm, RPS, p50/p95/p99, ELU, kết luận) và lưu trọn tệp JSON Biên bản để so sánh qua các chương sau.</div></div></div>
 </div>

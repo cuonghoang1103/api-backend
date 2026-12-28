@@ -1247,14 +1247,14 @@ docker rm -f kong &amp;&amp; docker network rm gw-net</code></pre>
     <tr>
       <td><code>GET /api/v1/bookings/me</code></td>
       <td>RS256 JWT at edge</td>
-      <td>Per <code>sub</code> (Demo 1 Lua) / per Kong consumer (<code>iss</code>) on OSS, <code>fault_tolerant: false</code> (fail-closed)</td>
+      <td>Per <code>sub</code> (your Lua script in Part 1) / per Kong consumer (<code>iss</code>) on OSS, <code>fault_tolerant: false</code> (fail-closed)</td>
       <td><strong>OFF</strong> (<code>BYPASS</code>, <code>private, no-store</code>)</td>
       <td>Public proxy <code>:8000</code>, <code>booking-upstream</code></td>
     </tr>
     <tr>
       <td><code>GET /api/v1/bookings/:id</code></td>
       <td>RS256 JWT + backend BOLA check (<code>403</code>)</td>
-      <td>Per <code>sub</code> (Demo 1 Lua) / per Kong consumer (<code>iss</code>) on OSS, <code>fault_tolerant: false</code></td>
+      <td>Per <code>sub</code> (your Lua script in Part 1) / per Kong consumer (<code>iss</code>) on OSS, <code>fault_tolerant: false</code></td>
       <td><strong>OFF</strong> (never cache private object)</td>
       <td>Public proxy <code>:8000</code>, strip spoofed <code>X-User-*</code></td>
     </tr>
@@ -1284,44 +1284,76 @@ docker rm -f kong &amp;&amp; docker network rm gw-net</code></pre>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap 1 — Enabling <code>proxy-cache</code> globally or using one <code>fault_tolerant</code> setting for every route.</strong> Applying <code>proxy-cache</code> at the global level instead of per-route silently risks caching user-specific responses if an upstream forgets <code>Cache-Control: private, no-store</code>. Likewise, leaving <code>fault_tolerant: true</code> on a critical write or paid AI endpoint lets floods punch straight through if Redis restarts; setting <code>fault_tolerant: false</code> on public catalog reads unnecessarily takes down your landing page when Redis blinks. Always configure cache and failure modes <em>per route</em>.</p></div>
 
-<h3>3. Hands-on Step-by-Step (Layer 1): run and verify the complete capstone on Node.js + real Redis</h3>
-<p>Before touching Docker Compose, let us run the exact mechanics of all six pillars locally using three self-contained Node.js scripts (<code>chay/api-gateway-9-2-capstone/</code>) connected to a real <strong>Redis 8.2.2</strong> instance. Every output block below was captured verbatim on the authoring machine (<strong>macOS arm64, Node v26.8.1, Redis 8.2.2</strong> — latency milliseconds on your machine will differ, and single runs can vary slightly under CPU load).</p>
-<p><strong>Running on your laptop without <code>cong-cu/</code>:</strong> Demo 1 automatically checks <code>process.env.REDIS_PORT</code>. On your own machine, start Redis with Docker (<code>docker run --rm -p 127.0.0.1:6379:6379 redis:7-alpine</code>), install <code>npm i ioredis</code> once, and run <code>REDIS_PORT=6379 node 01-capstone-gateway-full-pipeline.mjs</code>. Demo 2 requires only built-in Node.js modules. Demo 3 spawns and stops a local <code>redis-server</code> process to drill a live Redis outage (if you run Demo 3 on your machine, install local <code>redis-server</code> or swap the stop/start block with <code>docker stop/start</code>).</p>
+<h3>3. Hands-on, Layer 1: write the capstone gateway in Node.js and check it with real Redis</h3>
+<p>Before Docker Compose, build the same six pillars in plain Node.js. You write three small scripts in a <code>capstone/</code> folder. This lesson gives you requirements, hints and reference output, not finished code, because this gateway is the front door of your own project.</p>
+<p>The dark blocks are the <strong>reference result</strong> of an earlier real run (macOS arm64, Node v26.8.1, Redis 8.2.2). Your milliseconds will differ. Status codes, hit counts and cache states should match.</p>
+<p>Start Redis with <code>docker run --rm -p 127.0.0.1:6379:6379 redis:7-alpine</code> and install <code>npm i ioredis</code> once. Part 2 needs only Node.js. Part 3 stops and starts Redis; use <code>docker stop</code> and <code>docker start</code> for that.</p>
 
-<h4>Demo 1 — Two gateway nodes + real Redis Lua rate limit + RS256 JWT + per-node memory cache</h4>
-<p>Notice the architectural realism in <code>01-capstone-gateway-full-pipeline.mjs</code>: two gateway servers (<code>gw-1</code> on <code>:21411</code> and <code>gw-2</code> on <code>:21412</code>) sit behind a round-robin load balancer (<code>:21410</code>). They share <strong>one real Redis</strong> for atomic rate-limit counting via a Lua script (using Redis <code>TIME</code> so clock skew between nodes cannot shift windows), while each node holds its <strong>own in-RAM cache <code>Map</code></strong> — faithfully matching <code>kong:3.9</code> OSS where <code>rate-limiting</code> uses <code>policy: redis</code> but <code>proxy-cache</code> uses <code>strategy: memory</code>.</p>
+<h4>Part 1 — Two gateway nodes, one Redis, RS256 JWT and a cache per node</h4>
+<ul>
+  <li>A missing or expired token gives <code>401</code>, and the booking backend is not called (<code>bookingHits=0</code>).</li>
+  <li>A forged <code>X-User-Role: admin</code> never reaches the backend. Reading a booking of another student gives <code>403</code>.</li>
+  <li>Both nodes share one quota of 5 calls per 60 seconds. Calls 6 to 8 get <code>429</code> with <code>Retry-After</code>.</li>
+  <li><code>GET /rooms</code> goes <code>MISS, MISS, HIT, HIT</code> because each node has its own memory. <code>GET /bookings/me</code> is always <code>BYPASS</code>.</li>
+</ul>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<ul>
+  <li>Draw one request to <code>POST /bookings</code>. At which station should it stop if the token is bad? Why must that happen before the quota?</li>
+  <li>Two nodes count at the same time. What goes wrong if each node reads, adds one and writes back?</li>
+  <li>Is it safer to delete bad headers from the request, or to start with an empty list and add only what you trust?</li>
+</ul>
+</details>
 
-<pre><code class="language-javascript"><span class="tok-comment">// Excerpt from chay/api-gateway-9-2-capstone/01-capstone-gateway-full-pipeline.mjs</span>
-<span class="tok-comment">// Atomic Redis Lua fixed-window counter anchored to Redis server TIME</span>
-const RATE_LIMIT_LUA = [
-  "local key = KEYS[1]",
-  "local limit = tonumber(ARGV[1])",
-  "local win = tonumber(ARGV[2])",
-  "local t = redis.call('TIME')",
-  "local nowSec = tonumber(t[1])",
-  "local bucket = math.floor(nowSec / win)",
-  "local fullKey = key .. ':' .. bucket",
-  "local current = redis.call('INCR', fullKey)",
-  "if current == 1 then redis.call('EXPIRE', fullKey, win + 2) end",
-  "local resetIn = win - (nowSec % win)",
-  "if current &gt; limit then return {0, 0, resetIn} end",
-  "return {1, limit - current, resetIn}"
-].join('&#92;n');
+<details><summary><strong>Hint 2 of 3 — APIs and lessons to reread</strong></summary>
+<p>Use <code>redis.eval</code> with <code>TIME</code>, <code>INCR</code> and <code>EXPIRE</code>; <code>crypto.verify</code> or <code>crypto.createVerify</code>; a <code>Map</code> with an expiry time. Reread <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-2-jwt">Lesson 2.2</a> for JWT, <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-3-2-redis-cum">Lesson 3.2</a> for the shared counter and <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-4-2-cache">Lesson 4.2</a> for the cache.</p>
+</details>
 
-<span class="tok-comment">// Inside createGatewayNode(nodeName, redis, localRoomsCache):</span>
-<span class="tok-comment">// 1. Strip spoofed client identity headers and inject verified edge secret</span>
-const cleanHeaders = {
-  'content-type': req.headers['content-type'] || 'application/json',
-  'x-correlation-id': corrId,
-  'x-gateway-node': nodeName,
-  'x-gateway-secret': INTERNAL_SECRET,
-};
-<span class="tok-comment">// 2. On /api/v1/bookings*: verify RS256 JWT -&gt; check Redis Lua (5 req/60s) -&gt; set x-user-id/role -&gt; forward</span>
-<span class="tok-comment">// 3. On GET /api/v1/rooms: check localRoomsCache (per-node RAM) -&gt; HIT or MISS -&gt; cache public 200 for 30s</span></code></pre>
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>The frame starts, but the marked parts are empty.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// capstone/01-capstone-gateway-full-pipeline.mjs — frame</span>
+import http from 'node:http';
+import crypto from 'node:crypto';
+import Redis from 'ioredis';
 
-<p>Run Demo 1 (on the authoring machine):</p>
-<pre><code class="language-bash">node chay/api-gateway-9-2-capstone/01-capstone-gateway-full-pipeline.mjs</code></pre>
+const INTERNAL_SECRET = process.env.GATEWAY_EDGE_SECRET;
+const redis = new Redis({ port: Number(process.env.REDIS_PORT ?? 6379), enableOfflineQueue: false });
 
+<span class="tok-comment">// TODO 1: count in Redis with one atomic script. Return { allowed, remaining, resetIn }.</span>
+<span class="tok-comment">//   Whose clock do you use, so that two nodes agree on the window?</span>
+<span class="tok-comment">//   When does the key expire, and what happens if the process stops between INCR and EXPIRE?</span>
+async function takeToken(sub, limit, windowSec) {
+  throw new Error('TODO 1: takeToken');
+}
+
+<span class="tok-comment">// TODO 2: check the RS256 signature first, then exp, iss and aud. Never trust the alg field of the token.</span>
+function verifyJwt(authorization) {
+  throw new Error('TODO 2: verifyJwt');
+}
+
+<span class="tok-comment">// TODO 3: build the headers for the backend from an empty object.</span>
+<span class="tok-comment">//   Which headers may a client never set? Which one proves that the call came through the gateway?</span>
+function cleanHeaders(req, corrId, nodeName, user) {
+  throw new Error('TODO 3: cleanHeaders');
+}
+
+function createGatewayNode(nodeName, roomsCache) {
+  return http.createServer(async (req, res) =&gt; {
+    <span class="tok-comment">// TODO 4: /metrics from outside: 404</span>
+    <span class="tok-comment">// TODO 5: GET /api/v1/rooms: look in roomsCache (30 s), only store a public 200, set X-Cache-Status</span>
+    <span class="tok-comment">// TODO 6: /api/v1/bookings: token, then quota (5 per 60 s), then the backend. Never cache</span>
+    <span class="tok-comment">// TODO 7: Redis is down: which route stays open and which one closes?</span>
+    res.writeHead(501).end('TODO 4-7 ' + nodeName);
+  });
+}
+
+createGatewayNode('gw-1', new Map()).listen(21411, '127.0.0.1');
+createGatewayNode('gw-2', new Map()).listen(21412, '127.0.0.1');
+<span class="tok-comment">// TODO 8: a round-robin load balancer on 21410, two small backends that count their hits, then the calls of the three phases</span></code></pre>
+</details>
+
+<pre><code class="language-bash">node capstone/01-capstone-gateway-full-pipeline.mjs</code></pre>
+
+<p><strong>Reference result:</strong></p>
 <div class="out">=== DEMO 1: CAPSTONE FULL PIPELINE (v26.8.1, Redis port 21419) ===
 
 --- Pha 1: JWT RS256 + chong gia mao X-User-Role + BOLA 403 ---
@@ -1345,29 +1377,59 @@ const cleanHeaders = {
    GET /rooms #4 (gw-2) -&gt; HTTP 200 | cache=HIT | latency=0.05ms | roomsHits=2
    GET /bookings/me (sv-linh) -&gt; HTTP 200 | cache=BYPASS | owner=sv-linh | ids=bk-202</div>
 
-<p>Read every phase of that real output carefully:</p>
+<p>How to read it:</p>
 <ul>
   <li><strong>Phase 1:</strong> Missing and expired JWTs both stopped at the gateway with <code>401</code> and <code>bookingHits=0</code> — the Spring Boot booking backend never spent a single thread on them. When <code>sv-khanh</code> sent a valid student JWT alongside forged headers <code>x-user-role: admin</code> and <code>x-user-id: sv-linh</code> to peek at <code>bk-202</code>, the gateway wiped both forged headers and stamped the true claim (<code>callerRole:"student"</code>), letting the backend block the BOLA attack with <code>403 FORBIDDEN_BOLA</code>.</li>
   <li><strong>Phase 2:</strong> Traffic alternated cleanly across <code>gw-1</code> and <code>gw-2</code>, yet the shared Redis Lua counter decremented monotonically (<code>3 &rarr; 2 &rarr; 1 &rarr; 0</code>) and blocked requests #6, #7, #8 across both nodes with RFC 6585 <code>429</code> and <code>retry-after=37</code>.</li>
   <li><strong>Phase 3:</strong> Watch the classic multi-node OSS cache signature! Request #1 hit <code>gw-1</code> (<code>MISS</code>, <code>27.03ms</code>, <code>roomsHits=1</code>). Request #2 hit <code>gw-2</code> — also <code>MISS</code> (<code>25.90ms</code>, <code>roomsHits=2</code>) because <code>gw-2</code> warms its own local RAM dictionary (just like Kong 3.9 OSS <code>strategy: memory</code>). Once both nodes warmed up, #3 and #4 returned <code>HIT</code> in <strong>0.07ms and 0.05ms</strong> with zero extra backend hits. Meanwhile, <code>GET /bookings/me</code> stayed <code>BYPASS</code> and served <code>sv-linh</code> only her own booking <code>bk-202</code>.</li>
 </ul>
 
-<h4>Demo 2 — Canary 90/10 split + Prometheus <code>/metrics</code> + Automated Rollback Gate</h4>
-<p>Next, <code>02-capstone-canary-dashboard-va-rollback.mjs</code> shifts 10% of booking traffic to <code>booking-v2</code> using Smooth Weighted Round-Robin (matching Nginx/Kong upstream weighting), exports Prometheus metrics on internal Status port <code>:21445</code>, and runs a canary gate that checks <code>v2</code> separately from <code>v1</code>:</p>
+<h4>Part 2 — Canary 90/10, metrics and an automatic rollback gate</h4>
+<ul>
+  <li>40 calls split into exactly 36 and 4.</li>
+  <li>When half of the <code>v2</code> calls fail, the gate says <code>ROLLBACK_NOW</code>, although the whole route shows only <code>5.0%</code>.</li>
+  <li>The rollback changes only the weights to 100 and 0. The next 20 calls have no error.</li>
+  <li>With fewer than 4 samples the gate waits.</li>
+</ul>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<ul>
+  <li>Compare the total error rate with the rate of <code>v2</code>. Which number would wake you up?</li>
+  <li>What should the gate do in the first seconds, when it has seen two calls only?</li>
+</ul>
+</details>
 
-<pre><code class="language-javascript"><span class="tok-comment">// Excerpt from chay/api-gateway-9-2-capstone/02-capstone-canary-dashboard-va-rollback.mjs</span>
+<details><summary><strong>Hint 2 of 3 — APIs and lessons to reread</strong></summary>
+<p>Sort the latencies for a percentile and label each counter with <code>route</code>, <code>version</code> and <code>code</code>. Reread <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-5-2-metrics">Lesson 5.2</a> for metrics and <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-6-2-canary">Lesson 6.2</a> for canary and rollback.</p>
+</details>
+
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>The frame starts, but the marked parts are empty.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// capstone/02-capstone-canary-dashboard-va-rollback.mjs — frame</span>
+const weights = { v1: 90, v2: 10 };
+const stats = {
+  v1: { total: 0, s2xx: 0, s5xx: 0, latencies: [] },
+  v2: { total: 0, s2xx: 0, s5xx: 0, latencies: [] },
+};
+
+<span class="tok-comment">// TODO 1: smooth weighted round-robin. 40 calls must give exactly 36 and 4, not 4 in a row at the end</span>
+function pickVersion() {
+  throw new Error('TODO 1: pickVersion');
+}
+
+<span class="tok-comment">// TODO 2: return { decision, reason }. Decisions: WAIT_MORE_SAMPLES, ROLLBACK_NOW, PROMOTE_OK</span>
+<span class="tok-comment">//   Which version do you look at? How many samples are enough? What are your limits for 5xx and for p95?</span>
 function evaluateCanaryGate() {
-  const v2 = stats.v2;
-  if (v2.total &lt; 4) return { decision: 'WAIT_MORE_SAMPLES', reason: 'v2.total=' + v2.total + ' &lt; 4' };
-  const errPct = (v2.s5xx / v2.total) * 100;
-  const p95 = percentile(v2.latencies, 95);
-  if (errPct &gt; 2.0) return { decision: 'ROLLBACK_NOW', reason: 'v2 5xx=' + errPct.toFixed(1) + '% &gt; 2.0%' };
-  if (p95 &gt; 80) return { decision: 'ROLLBACK_NOW', reason: 'v2 p95=' + p95.toFixed(1) + 'ms &gt; 80ms' };
-  return { decision: 'PROMOTE_OK', reason: 'v2 5xx=' + errPct.toFixed(1) + '%, p95=' + p95.toFixed(1) + 'ms' };
-}</code></pre>
+  throw new Error('TODO 2: evaluateCanaryGate');
+}
 
-<pre><code class="language-bash">node chay/api-gateway-9-2-capstone/02-capstone-canary-dashboard-va-rollback.mjs</code></pre>
+<span class="tok-comment">// TODO 3: roll back by changing the weights only. No new image, no restart</span>
+<span class="tok-comment">// TODO 4: print one table per stage and expose /metrics with the labels route, version and code on 21445</span>
+console.log(pickVersion(), evaluateCanaryGate(), weights, stats);</code></pre>
+</details>
 
+<pre><code class="language-bash">node capstone/02-capstone-canary-dashboard-va-rollback.mjs</code></pre>
+
+<p><strong>Reference result:</strong></p>
 <div class="out">=== DEMO 2: CANARY 90/10 + PROMETHEUS DASHBOARD + ROLLBACK GATE (v26.8.1) ===
 
 --- Chang 1: Canary lanh manh (weight v1=90, v2=10) ---
@@ -1400,11 +1462,46 @@ TONG ROUTE: 20 reqs | 5xx=0 (0.0%)</div>
 
 <p>Look at Stage 2 — that single table explains why senior engineers insist on splitting metrics by version. Across the whole route, <code>5xx</code> is only <code>2/40 = 5.0%</code>; if your canary only took 1% traffic, a 50% broken <code>v2</code> would look like a tiny <code>0.5%</code> blip on an aggregated chart! Because our dashboard and Prometheus counter label <code>version="v2"</code> separately, the rollback gate catches <strong><code>v2 5xx = 50.0% &gt; 2.0%</code></strong> immediately, flips weights back to <code>100:0</code> at the gateway in <code>0.002ms</code> without rebuilding a single Docker image, and Stage 3 returns straight to <code>0.0%</code> errors.</p>
 
-<h4>Demo 3 — The 10-gate Automated Acceptance Suite ("Done when" verifier)</h4>
-<p>Finally, <code>03-capstone-acceptance-suite.mjs</code> acts as your CI/CD post-deploy verification gate. It tests happy paths, negative security cases (spoofed admin header, direct backend bypass, public IP hitting Admin API, leaked JWT in access logs), a live Redis kill-and-recovery drill (proving <code>/rooms</code> stays <code>200</code> fail-open while <code>/bookings</code> protects integrity with <code>500</code> fail-closed, then self-heals), and a live Admin API canary rollback:</p>
+<h4>Part 3 — An acceptance suite with ten gates</h4>
+<p>This script is your gate after every deploy. It must test what should <em>fail</em>, not only what works. The reference output lists the ten gates. Gate 8 stops Redis on purpose: <code>/rooms</code> stays open with <code>200</code>, <code>/bookings</code> closes with <code>500</code>, and both recover.</p>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<ul>
+  <li>For each gate, write down the wrong result an attacker hopes for.</li>
+  <li>Which gates need something switched off or broken first? Put it back at the end, even when a check fails.</li>
+</ul>
+</details>
 
-<pre><code class="language-bash">node chay/api-gateway-9-2-capstone/03-capstone-acceptance-suite.mjs</code></pre>
+<details><summary><strong>Hint 2 of 3 — APIs and lessons to reread</strong></summary>
+<p>Use <code>fetch</code>, <code>try ... finally</code> and an exit code. To test the direct call to a backend, run that check from a container in the private network. Reread <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-8-1-diem-chet">Lesson 8.1</a> for failure drills and <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-8-3-bao-mat-admin">Lesson 8.3</a> for the Admin API.</p>
+</details>
 
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>Gate 1 is written as an example of the style.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// capstone/03-capstone-acceptance-suite.mjs — frame</span>
+const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:8000';
+
+<span class="tok-comment">// Every gate returns { ok, detail }. Write the failing case first, then the good one.</span>
+const gates = [
+  ['#01 /metrics is private', async () =&gt; {
+    const r = await fetch(BASE + '/metrics');
+    return { ok: r.status === 404, detail: 'public /metrics=' + r.status };
+  }],
+  <span class="tok-comment">// TODO: gates #02 to #10 from the list below</span>
+];
+
+let passed = 0;
+for (const [name, run] of gates) {
+  const { ok, detail } = await run();
+  if (ok) passed++;
+  console.log('[' + (ok ? 'PASS' : 'FAIL') + '] ' + name + ' -&gt; ' + detail);
+}
+console.log(passed + '/10 PASS');
+process.exit(passed === 10 ? 0 : 1);</code></pre>
+</details>
+
+<pre><code class="language-bash">node capstone/03-capstone-acceptance-suite.mjs</code></pre>
+
+<p><strong>Reference result:</strong></p>
 <div class="out">=== DEMO 3: CAPSTONE ACCEPTANCE SUITE (10 CONG KIEM "DAT KHI") (v26.8.1) ===
 
 [PASS] #01 Tach Status API noi bo khoi cong public -&gt; status/ready=200, public /metrics=404
@@ -1420,22 +1517,36 @@ TONG ROUTE: 20 reqs | 5xx=0 (0.0%)</div>
 
 TONG KET NGHIEM THU: 10/10 PASS — CAPSTONE READY FOR PRODUCTION</div>
 
-<h3>4. Production Kong 3.9 OSS stack (Layer 2 — run with Docker Compose on your machine)</h3>
-<p><em>(The Docker Compose, Kong YAML, Prometheus config, and <code>curl</code> commands below were not executed on the authoring machine because Docker, Kong, Prometheus, and Grafana are not installed here; the equivalent behavior of all six pillars ran live in Demos 1–3 above. Keep this boundary clear when testing on your own laptop.)</em></p>
-<p>Note on versions: this course targets the Apache-2.0 open-source image <strong><code>kong:3.9</code></strong> (latest observed tag <code>3.9.5</code>). The current <code>developer.konghq.com</code> portal covers commercial Kong Gateway releases (up to 3.17) and paid plugins (<code>openid-connect</code>, <code>rate-limiting-advanced</code>, <code>proxy-cache-advanced</code>, <code>canary</code>). The stack below uses <strong>100% open-source plugins</strong> available in <code>kong:3.9</code>.</p>
+<h4>Common mistakes</h4>
+<ul>
+  <li>Checking the quota before the token. Anyone can then use up the quota of another student.</li>
+  <li>Copying all client headers and deleting a few. One forgotten header is enough.</li>
+  <li>Using one cache or one failure mode for all routes. Private data leaks, or a small Redis problem closes the public page.</li>
+  <li>Judging the canary by the total error rate. A broken <code>v2</code> hides behind the healthy <code>v1</code>.</li>
+  <li>Testing only with a valid token. Most of these faults still answer <code>200</code>.</li>
+</ul>
+
+<h3>4. Layer 2: build the Kong 3.9 OSS stack with Docker Compose on your machine</h3>
+<p><em>(You write the four files yourself. The frames below show the shape and the open questions. The commands were not run while writing this lesson, because Docker and Kong are not on that machine; the same behavior ran in Node.js in section 3.)</em></p>
+<p>Note on versions: this course targets the Apache-2.0 open-source image <strong><code>kong:3.9</code></strong> (latest observed tag <code>3.9.5</code>). The current <code>developer.konghq.com</code> portal covers commercial Kong Gateway releases (up to 3.17) and paid plugins (<code>openid-connect</code>, <code>rate-limiting-advanced</code>, <code>proxy-cache-advanced</code>, <code>canary</code>). Your stack should use <strong>100% open-source plugins</strong> available in <code>kong:3.9</code>.</p>
 
 <h4>4.1. <code>docker-compose.yml</code> &amp; <code>nginx-lb.conf</code> — Two hardened Kong nodes + Edge LB + Redis + Prometheus + Grafana</h4>
-<pre><code class="language-yaml">services:
-  <span class="tok-comment"># Edge L4/HTTP load balancer distributing public traffic across kong-1 and kong-2</span>
+<ul>
+  <li>Two Kong nodes run from the same config, with a read-only file system.</li>
+  <li>Only <code>edge-lb</code> accepts traffic from outside. The backends have no <code>ports:</code> line at all.</li>
+  <li>The Admin API answers only inside its own container. <code>curl http://127.0.0.1:8001</code> from your machine must fail.</li>
+  <li>Prometheus and Grafana open only on <code>127.0.0.1</code>. They need one normal network next to <code>ops-net</code>, because <code>ports:</code> does not work on a container that is only on an internal network.</li>
+</ul>
+<details><summary><strong>Hint — docker-compose.yml frame with TODOs</strong></summary>
+<pre><code class="language-yaml"><span class="tok-comment"># docker-compose.yml — frame</span>
+services:
   edge-lb:
     image: nginx:1.27-alpine
     ports:
-      <span class="tok-comment"># Public front door on purpose; on your laptop write 127.0.0.1:8000:8000</span>
-      - "8000:8000"
+      - "127.0.0.1:8000:8000" <span class="tok-comment"># the only public door; on a server decide the address yourself</span>
     volumes:
       - ./nginx-lb.conf:/etc/nginx/conf.d/default.conf:ro
-    networks: [edge-net]
-    depends_on: [kong-1, kong-2]
+    networks: [] <span class="tok-comment"># TODO 1</span>
 
   kong-1: &amp;kong-base
     image: kong:3.9.5
@@ -1443,136 +1554,85 @@ TONG KET NGHIEM THU: 10/10 PASS — CAPSTONE READY FOR PRODUCTION</div>
     tmpfs:
       - /tmp
     environment:
-      <span class="tok-comment"># Writable runtime dir on tmpfs. Do NOT mount tmpfs over /usr/local/kong: it hides libraries shipped in the image</span>
+      <span class="tok-comment"># Do not mount tmpfs over /usr/local/kong: it hides libraries of the image</span>
       KONG_PREFIX: /tmp/kong
-      <span class="tok-comment"># edge-lb sets X-Real-IP; trust it only from Docker private ranges, or every user shares one per-IP quota</span>
-      KONG_TRUSTED_IPS: "172.16.0.0/12,192.168.0.0/16"
-      KONG_REAL_IP_HEADER: X-Real-IP
-      KONG_DATABASE: "off"
+      KONG_DATABASE: null <span class="tok-comment"># TODO 2: DB-less</span>
       KONG_DECLARATIVE_CONFIG: /etc/kong/kong.yml
       KONG_PROXY_LISTEN: "0.0.0.0:8000"
-      <span class="tok-comment"># Admin API strictly bound to container loopback — NEVER publish 8001 to 0.0.0.0</span>
-      KONG_ADMIN_LISTEN: "127.0.0.1:8001"
-      KONG_ADMIN_GUI_LISTEN: "off"
-      <span class="tok-comment"># Status API exposes /status/ready and /metrics ONLY on internal ops network</span>
-      KONG_STATUS_LISTEN: "0.0.0.0:8100"
-      KONG_PROXY_ACCESS_LOG: /dev/stdout
-      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_LISTEN: null <span class="tok-comment"># TODO 3: who may reach the Admin API?</span>
+      KONG_STATUS_LISTEN: null <span class="tok-comment"># TODO 4: where do /status/ready and /metrics live?</span>
+      KONG_TRUSTED_IPS: null <span class="tok-comment"># TODO 5: without this every user shares one per-IP quota. Why?</span>
+      KONG_REAL_IP_HEADER: null <span class="tok-comment"># TODO 5</span>
     volumes:
       - ./kong.yml:/etc/kong/kong.yml:ro
-    networks: [edge-net, backend-private, ops-net]
-    depends_on: [redis]
+    networks: [] <span class="tok-comment"># TODO 1</span>
 
   kong-2:
     &lt;&lt;: *kong-base
 
   redis:
     image: redis:7-alpine
-    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
-    networks: [backend-private]
+    <span class="tok-comment"># TODO 6: memory limit and what to drop when it is full</span>
+    networks: [] <span class="tok-comment"># TODO 1</span>
 
-  <span class="tok-comment"># Private backends — ZERO host ports exposed (blocks direct bypass)</span>
-  rooms-service:
-    build: ./services/rooms-node
-    environment:
-      PORT: "3001"
-      GATEWAY_EDGE_SECRET: "change-me-in-vault-or-secret-file"
-    networks: [backend-private]
-
-  booking-v1:
-    build: ./services/booking-spring
-    environment:
-      APP_VERSION: "v1"
-      SERVER_PORT: "8081"
-      GATEWAY_EDGE_SECRET: "change-me-in-vault-or-secret-file"
-    networks: [backend-private]
-
-  booking-v2:
-    build: ./services/booking-spring
-    environment:
-      APP_VERSION: "v2"
-      SERVER_PORT: "8082"
-      GATEWAY_EDGE_SECRET: "change-me-in-vault-or-secret-file"
-    networks: [backend-private]
-
-  prometheus:
-    image: prom/prometheus:v2.55.1
-    volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
-    ports:
-      - "127.0.0.1:9090:9090"
-    networks: [ops-net, ops-host]
-
-  grafana:
-    image: grafana/grafana:11.3.0
-    ports:
-      - "127.0.0.1:3000:3000"
-    networks: [ops-net, ops-host]
+  <span class="tok-comment"># TODO 7: rooms-service (3001), booking-v1 (8081), booking-v2 (8082). Which key must NOT appear here?</span>
+  <span class="tok-comment"># TODO 8: prometheus and grafana, reachable from your own machine only</span>
 
 networks:
   edge-net:
-  backend-private:
-    internal: true
-  ops-net:
-    internal: true
-  <span class="tok-comment"># Prometheus/Grafana need one normal network: ports: do not work on an internal-only container</span>
-  ops-host:</code></pre>
+  backend-private: <span class="tok-comment"># TODO 9: which setting cuts this network off from the Internet?</span>
+  ops-net: <span class="tok-comment"># TODO 9</span></code></pre>
+</details>
 
-<p>Create <code>nginx-lb.conf</code> next to <code>docker-compose.yml</code> so <code>edge-lb</code> spreads traffic across both Kong nodes:</p>
-<pre><code class="language-text"><span class="tok-comment"># nginx-lb.conf — mounted into edge-lb at /etc/nginx/conf.d/default.conf</span>
+<p>Write <code>nginx-lb.conf</code> next to <code>docker-compose.yml</code> so <code>edge-lb</code> spreads traffic across both Kong nodes:</p>
+<ul>
+  <li>Calls go to both nodes in turn.</li>
+  <li>Kong sees the address of the real client, not the address of the load balancer.</li>
+</ul>
+<details><summary><strong>Hint — nginx-lb.conf frame with TODOs</strong></summary>
+<pre><code class="language-nginx"><span class="tok-comment"># nginx-lb.conf — frame</span>
 upstream kong_cluster {
-    server kong-1:8000;
-    server kong-2:8000;
+    <span class="tok-comment"># TODO 1: both gateway nodes</span>
 }
 
 server {
     listen 8000;
 
     location / {
-        proxy_pass http://kong_cluster;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
+        <span class="tok-comment"># TODO 2: pass the request to the group above</span>
+        <span class="tok-comment"># TODO 3: tell Kong the real client address and the scheme</span>
     }
 }</code></pre>
+</details>
 <p><strong>Before running <code>docker compose up</code>:</strong> make sure <code>./nginx-lb.conf</code> exists as a file in the same folder as <code>docker-compose.yml</code> (otherwise Docker auto-creates an empty directory named <code>./nginx-lb.conf</code> and <code>edge-lb</code> exits immediately), and prepare the source code + <code>Dockerfile</code> (or lightweight HTTP mocks) under <code>./services/rooms-node</code> (listening on <code>:3001</code>) and <code>./services/booking-spring</code> (listening on <code>SERVER_PORT</code> <code>8081</code>/<code>8082</code> and exposing <code>GET /actuator/health</code> returning <code>200</code> so Kong active health checks mark both targets healthy).</p>
 
 <h4>4.2. <code>kong.yml</code> — Declarative DB-less config (<code>_format_version: "3.0"</code>)</h4>
-<p>Notice three deliberate security details inside this config: (1) <code>jwt</code> explicitly sets <code>claims_to_verify: [exp]</code> and empties <code>uri_param_names: []</code> so tokens can never leak into query strings or access logs; (2) <code>request-transformer</code> strips forged <code>X-User-Id</code>/<code>X-User-Role</code> headers and injects the internal edge secret; (3) <code>proxy-cache</code> is attached <strong>only</strong> to <code>rooms-list-route</code>, never globally.</p>
+<p>Three security points decide whether this file is good: tokens never appear in a URL or a log, headers sent by the client are never trusted, and private answers are never cached.</p>
 
-<pre><code class="language-yaml">_format_version: "3.0"
+<ul>
+  <li><code>deck file validate kong.yml</code> is green.</li>
+  <li><code>/rooms</code>: 120 calls per minute per IP, stays open when Redis is down, cached for 30 seconds.</li>
+  <li><code>/bookings</code>: valid JWT, 30 calls per minute per consumer, closes when Redis is down, never cached.</li>
+  <li>The split is 90 to 10, and one changed number is enough to roll back.</li>
+</ul>
+<details><summary><strong>Hint — kong.yml frame with TODOs</strong></summary>
+<pre><code class="language-yaml"><span class="tok-comment"># kong.yml — frame</span>
+_format_version: "3.0"
 _transform: true
 
 upstreams:
   - name: booking-upstream
     algorithm: round-robin
-    healthchecks:
-      active:
-        http_path: /actuator/health
-        healthy:
-          interval: 5
-          successes: 2
-        unhealthy:
-          interval: 5
-          http_failures: 3
-      passive:
-        unhealthy:
-          http_failures: 3
-          http_statuses: [500, 502, 503, 504]
+    healthchecks: null <span class="tok-comment"># TODO 1: active check on /actuator/health, and passive check on 5xx</span>
     targets:
       - target: booking-v1:8081
-        weight: 90
-      <span class="tok-comment"># Canary 10% on Kong 3.9 OSS; flip to weight: 0 for instant rollback</span>
+        weight: null <span class="tok-comment"># TODO 2: 10% of the traffic goes to v2</span>
       - target: booking-v2:8082
-        weight: 10
+        weight: null <span class="tok-comment"># TODO 2: and which value is the rollback?</span>
 
 services:
   - name: rooms-service
     url: http://rooms-service:3001
-    connect_timeout: 2000
-    read_timeout: 5000
     routes:
       - name: rooms-list-route
         paths: ["/api/v1/rooms"]
@@ -1580,34 +1640,14 @@ services:
         strip_path: false
     plugins:
       - name: request-transformer
-        config:
-          remove:
-            headers: ["X-User-Id", "X-User-Role", "X-Gateway-Secret"]
-          add:
-            headers: ["X-Gateway-Secret:change-me-in-vault-or-secret-file"]
+        config: null <span class="tok-comment"># TODO 3: which headers do you remove, and which one do you add?</span>
       - name: rate-limiting
-        config:
-          minute: 120
-          policy: redis
-          redis_host: redis
-          redis_port: 6379
-          redis_timeout: 100
-          <span class="tok-comment"># Public catalog read: stay available if Redis restarts</span>
-          fault_tolerant: true
+        config: null <span class="tok-comment"># TODO 4: shared counter, short Redis timeout. Open or closed when Redis is down?</span>
       - name: proxy-cache
-        config:
-          strategy: memory
-          request_method: ["GET", "HEAD"]
-          response_code: [200]
-          content_type: ["application/json", "application/json; charset=utf-8"]
-          cache_ttl: 30
-          cache_control: true
-          vary_headers: ["Accept-Language"]
+        config: null <span class="tok-comment"># TODO 5: memory, 30 s, only GET with 200. Which header changes the answer?</span>
 
   - name: booking-service
     host: booking-upstream
-    connect_timeout: 2000
-    read_timeout: 8000
     routes:
       - name: bookings-protected-route
         paths: ["/api/v1/bookings"]
@@ -1615,65 +1655,31 @@ services:
         strip_path: false
     plugins:
       - name: jwt
-        config:
-          claims_to_verify: ["exp"]
-          uri_param_names: []
-          header_names: ["Authorization"]
-      - name: request-transformer
-        config:
-          remove:
-            headers: ["X-User-Id", "X-User-Role", "X-Gateway-Secret"]
-          add:
-            headers: ["X-Gateway-Secret:change-me-in-vault-or-secret-file"]
-      - name: rate-limiting
-        config:
-          minute: 30
-          policy: redis
-          <span class="tok-comment"># Kong OSS keys by registered consumer (matched via JWT iss), NOT by JWT sub automatically</span>
-          limit_by: consumer
-          redis_host: redis
-          redis_port: 6379
-          redis_timeout: 100
-          <span class="tok-comment"># Protected write path: fail-closed (HTTP 500) if Redis is unavailable</span>
-          fault_tolerant: false
+        config: null <span class="tok-comment"># TODO 6: check exp, and never accept a token from the URL</span>
+      <span class="tok-comment"># TODO 7: clean headers and rate limiting again. What is different from the public route?</span>
+      <span class="tok-comment"># TODO 8: which plugin must never appear in this block?</span>
 
-consumers:
-  <span class="tok-comment"># Kong OSS jwt matches JWT iss against jwt_secrets[].key.</span>
-  <span class="tok-comment"># Each consumer needs its own unique iss/key to get a separate 30 req/min bucket;</span>
-  <span class="tok-comment"># if all students share one IdP iss, count by sub in post-function/Lua (see note below).</span>
-  - username: sv-khanh
-    jwt_secrets:
-      - key: "labflow-id-sv-khanh-2026"
-        algorithm: RS256
-        rsa_public_key: "&lt;PASTE certs/labflow-jwt-pub.pem HERE&gt;"
+consumers: [] <span class="tok-comment"># TODO 9: one consumer per issuer, with an RS256 public key</span>
 
-plugins:
-  - name: correlation-id
-    config:
-      header_name: X-Correlation-ID
-      generator: uuid#counter
-      echo_downstream: true
-  - name: prometheus
-    config:
-      status_code_metrics: true
-      latency_metrics: true
-      upstream_health_metrics: true
-      per_consumer: false
-  - name: file-log
-    config:
-      path: /dev/stdout</code></pre>
+plugins: [] <span class="tok-comment"># TODO 10: correlation-id, prometheus, and a log without the Authorization header</span></code></pre>
+</details>
 
-<p><strong>Important Kong 3.9 OSS limit — <code>jwt</code> + <code>limit_by: consumer</code> vs. per-<code>sub</code> quotas:</strong> Kong OSS&#39;s <code>jwt</code> plugin maps each token to a consumer by matching the JWT <code>iss</code> claim (default <code>key_claim_name: iss</code>) against <code>consumers[].jwt_secrets[].key</code>. If you register one consumer with a shared IdP issuer (such as <code>key: "labflow-id-rs256-key-2026"</code>), <strong>every student sharing that <code>iss</code> is pooled into that single consumer&#39;s 30 req/min quota</strong> (while any token with a different unregistered <code>iss</code> receives <code>401</code>) — it does <em>not</em> automatically rate-limit per <code>sub</code>. On Kong 3.9 OSS you have two clean options: (1) assign each consumer its own unique <code>iss</code>/<code>key</code> (suitable for B2B apps/partners, or small fixed sets like <code>labflow-id-sv-khanh-2026</code>), or (2) when all students share a single IdP <code>iss</code>, use <code>jwt</code> for RS256 + <code>exp</code> verification and enforce true per-<code>sub</code> rate limiting in Redis via a small <code>post-function</code> / custom Lua script (matching Demo 1&#39;s <code>rl:bookings:sub</code> counter), or use commercial <code>openid-connect</code> + <code>rate-limiting-advanced</code>.</p>
-<p><strong>Note on Redis fields and claim forwarding in Kong 3.x:</strong> <code>kong:3.9</code> OSS still accepts the flat fields <code>redis_host</code>, <code>redis_port</code>, <code>redis_timeout</code> shown above, but they are deprecated shorthand; the nested form <code>config.redis.host</code>, <code>.port</code>, <code>.timeout</code> used in <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-3-5-lab">Lab 3</a> is the current spelling. Always verify against the exact Kong image tag you deploy, and remember that on Kong 3.9 OSS the <code>jwt</code> plugin sets <code>X-Consumer-Username</code> — if you want to forward custom JWT claims such as <code>sub</code> and <code>role</code> into <code>X-User-Id</code>/<code>X-User-Role</code> (Pattern B from <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-2-jwt">Lesson 2.2</a>), pair it with a small <code>post-function</code> script or let the Spring Boot service decode the verified JWT claims directly.</p>
+<p><strong>Important Kong 3.9 OSS limit — <code>jwt</code> + <code>limit_by: consumer</code> vs. per-<code>sub</code> quotas:</strong> Kong OSS&#39;s <code>jwt</code> plugin maps each token to a consumer by matching the JWT <code>iss</code> claim (default <code>key_claim_name: iss</code>) against <code>consumers[].jwt_secrets[].key</code>. If you register one consumer with a shared IdP issuer (such as <code>key: "labflow-id-rs256-key-2026"</code>), <strong>every student sharing that <code>iss</code> is pooled into that single consumer&#39;s 30 req/min quota</strong> (while any token with a different unregistered <code>iss</code> receives <code>401</code>) — it does <em>not</em> automatically rate-limit per <code>sub</code>. On Kong 3.9 OSS you have two clean options: (1) assign each consumer its own unique <code>iss</code>/<code>key</code> (suitable for B2B apps/partners, or small fixed sets like <code>labflow-id-sv-khanh-2026</code>), or (2) when all students share a single IdP <code>iss</code>, use <code>jwt</code> for RS256 + <code>exp</code> verification and enforce true per-<code>sub</code> rate limiting in Redis via a small <code>post-function</code> / custom Lua script (as you did in Part 1), or use commercial <code>openid-connect</code> + <code>rate-limiting-advanced</code>.</p>
+<p><strong>Note on Redis fields and claim forwarding in Kong 3.x:</strong> <code>kong:3.9</code> OSS still accepts the flat fields <code>redis_host</code>, <code>redis_port</code>, <code>redis_timeout</code> but they are deprecated shorthand; the nested form <code>config.redis.host</code>, <code>.port</code>, <code>.timeout</code> used in <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-3-5-lab">Lab 3</a> is the current spelling. Always verify against the exact Kong image tag you deploy, and remember that on Kong 3.9 OSS the <code>jwt</code> plugin sets <code>X-Consumer-Username</code> — if you want to forward custom JWT claims such as <code>sub</code> and <code>role</code> into <code>X-User-Id</code>/<code>X-User-Role</code> (Pattern B from <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-2-jwt">Lesson 2.2</a>), pair it with a small <code>post-function</code> script or let the Spring Boot service decode the verified JWT claims directly.</p>
 
 <h4>4.3. <code>prometheus.yml</code> + 4 Grafana RED queries + verification commands</h4>
-<pre><code class="language-yaml"><span class="tok-comment"># prometheus.yml — scrapes both Kong nodes over the internal ops-net</span>
+<ul>
+  <li>Both nodes show as <code>UP</code> at <code>http://127.0.0.1:9090/targets</code>.</li>
+</ul>
+<details><summary><strong>Hint — prometheus.yml frame with TODO</strong></summary>
+<pre><code class="language-yaml"><span class="tok-comment"># prometheus.yml — frame</span>
 global:
   scrape_interval: 15s
 scrape_configs:
   - job_name: kong-gateway
     static_configs:
-      - targets: ["kong-1:8100", "kong-2:8100"]</code></pre>
+      - targets: [] <span class="tok-comment"># TODO: the Status API of BOTH nodes. One node shows only half of the traffic</span></code></pre>
+</details>
 
 <pre><code class="language-text"># Four core PromQL queries for your Grafana RED Dashboard (Kong 3.9 OSS):
 # 1) Requests per second (RPS) by route
@@ -1688,7 +1694,7 @@ histogram_quantile(0.95, sum by (le, route) (rate(kong_upstream_latency_ms_bucke
 
 # 4) Rate-limit rejections (429) per route — separate panel from 5xx SLO
 sum by (route) (rate(kong_http_requests_total{code="429"}[1m]))</code></pre>
-<p><strong>Tip on splitting <code>v1</code> vs <code>v2</code> in Kong 3.9 OSS:</strong> Kong&#39;s OSS <code>prometheus</code> plugin labels metrics by <code>service</code> and <code>route</code> (not by individual upstream target IP) to avoid label cardinality explosions. When running weighted canary on OSS, pair Kong&#39;s route-level RED panels with per-version <code>http_server_requests_seconds</code> metrics scraped from <code>booking-v1</code> and <code>booking-v2</code> themselves (or separate canary service entries) so your rollback gate isolates <code>v2</code> cleanly — just like Demo 2 above.</p>
+<p><strong>Tip on splitting <code>v1</code> vs <code>v2</code> in Kong 3.9 OSS:</strong> Kong&#39;s OSS <code>prometheus</code> plugin labels metrics by <code>service</code> and <code>route</code> (not by individual upstream target IP) to avoid label cardinality explosions. When running weighted canary on OSS, pair Kong&#39;s route-level RED panels with per-version <code>http_server_requests_seconds</code> metrics scraped from <code>booking-v1</code> and <code>booking-v2</code> themselves (or separate canary service entries) so your rollback gate isolates <code>v2</code> cleanly — as in Part 2.</p>
 
 <p>When you bring up the Compose stack on your own machine, validate the config with <code>deck file validate kong.yml</code> first, then run these shell commands (always put sample credentials into shell variables instead of pasting them straight into headers):</p>
 
@@ -1724,7 +1730,7 @@ docker compose exec -T kong-2 curl -sS -X POST http://127.0.0.1:8001/config -F c
   <ol>
     <li><strong>The backdoor bypass (OWASP API5 / API8:2023):</strong> Your Kong config is spotless, yet <code>booking-v1</code> still listens on a public port or accepts requests without verifying <code>X-Gateway-Secret</code> / mTLS. The attacker sends <code>X-User-Role: admin</code> straight to port <code>8081</code> and deletes every lab reservation in seconds. <em>Defense:</em> private <code>internal: true</code> network + backend verification of gateway identity (mTLS or rotated edge secret).</li>
     <li><strong>Config blast radius &amp; silent defaults (Meta outage lesson, 04/10/2021):</strong> According to Meta&#39;s official engineering postmortem (05/10/2021), a routine maintenance command cut backbone network links and a bug in their audit tool failed to stop the change, causing DNS servers to withdraw BGP routes worldwide. On an API gateway, pushing an unvalidated <code>kong.yml</code> (e.g., an empty <code>claims_to_verify</code>, a broken upstream hostname, or an accidental global <code>proxy-cache</code>) propagates across every route at once. <em>Defense:</em> Git PR review + <code>deck file validate</code> + staging smoke suite before touching production.</li>
-    <li><strong>Redis exhaustion / cache-busting storm (OWASP API4:2023):</strong> An attacker spams random query strings (<code>?cb=1..9999</code>) to defeat <code>proxy-cache</code> or floods unauthenticated routes to overload Redis. <em>Defense:</em> on Kong, restrict <code>proxy-cache</code> with an explicit allowlist on <code>vary_query_params</code>, and on Kong&#39;s <code>rate-limiting</code> plugin set a short <code>redis_timeout</code> (<code>100</code> ms) together with route-tiered <code>fault_tolerant</code> (fail-open on public reads, fail-closed on protected writes); in Node.js application code or custom gateway scripts using <code>ioredis</code> (as in Demos 1 &amp; 3), configure client-side <code>enableOfflineQueue: false</code> so failed commands fail fast instead of queueing in RAM — plus an upstream CDN/WAF for volumetric floods (covered further in the upcoming <a href="/courses/ddos-protection">DDoS Protection</a> course).</li>
+    <li><strong>Redis exhaustion / cache-busting storm (OWASP API4:2023):</strong> An attacker spams random query strings (<code>?cb=1..9999</code>) to defeat <code>proxy-cache</code> or floods unauthenticated routes to overload Redis. <em>Defense:</em> on Kong, restrict <code>proxy-cache</code> with an explicit allowlist on <code>vary_query_params</code>, and on Kong&#39;s <code>rate-limiting</code> plugin set a short <code>redis_timeout</code> (<code>100</code> ms) together with route-tiered <code>fault_tolerant</code> (fail-open on public reads, fail-closed on protected writes); in Node.js application code or custom gateway scripts using <code>ioredis</code> (as in Parts 1 and 3), configure client-side <code>enableOfflineQueue: false</code> so failed commands fail fast instead of queueing in RAM — plus an upstream CDN/WAF for volumetric floods (covered further in the upcoming <a href="/courses/ddos-protection">DDoS Protection</a> course).</li>
   </ol>
 </div>
 
@@ -1780,14 +1786,14 @@ docker compose exec -T kong-2 curl -sS -X POST http://127.0.0.1:8001/config -F c
   <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Split AI &amp; IoT routes by cost and timeout</div><div class="lz-nsub">Hint: do not share the same read timeout or quota between fast lab lookups (<code>GET /labs</code>) and streaming LLM routes (<code>POST /ai/ask</code>); remember Cloudflare&#39;s ~100–125s <code>524</code> cutoff on <code>cuongthai.com</code>.</div></div></div>
   <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Choose fail-closed for paid LLM endpoints</div><div class="lz-nsub">Hint: if Redis goes down, catalog reads can fail-open, whereas AI endpoints that burn per-token budget should fail-closed (or fall back to a tight local cap) so an outage never causes a surprise bill.</div></div></div>
   <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Isolate Free vs. Pro / Student vs. Lecturer tiers</div><div class="lz-nsub">Hint: map JWT claims or API-key consumers to separate quota tiers and verify your cache keys never mix responses across privilege levels.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Write your own 10-gate acceptance script</div><div class="lz-nsub">Hint: adapt <code>03-capstone-acceptance-suite.mjs</code> to hit your actual endpoints and commit a passing run log + Grafana screenshot into <code>docs/capstone-report.md</code>.</div></div></div>
+  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Write your own 10-gate acceptance script</div><div class="lz-nsub">Hint: use the suite you wrote in Part 3 to hit your actual endpoints and commit a passing run log + Grafana screenshot into <code>docs/capstone-report.md</code>.</div></div></div>
   <div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">Document trade-offs and rollback runbook</div><div class="lz-nsub">Hint: add a 1-page <code>RUNBOOK.md</code> explaining what breaks if Kong, Redis, or <code>booking-v2</code> fails — this single document turns your capstone repo into a standout internship interview talking point.</div></div></div>
 </div>
 
 <h3>How teams run this in production</h3>
 <ul>
   <li><strong>Everything in Git with mandatory peer review:</strong> Production teams never click around a live Kong Manager GUI. Every route, upstream weight, and plugin lives in <code>kong.yml</code> inside Git, validated by CI (<code>deck file validate</code> + secret scanner) and reviewed by another engineer before merge.</li>
-  <li><strong>Staging mirror + automated acceptance gate before production:</strong> Changes deploy to staging first, where an automated suite like Demo 3 verifies positive paths, negative auth/BOLA checks, and latency budgets before production rollout starts.</li>
+  <li><strong>Staging mirror + automated acceptance gate before production:</strong> Changes deploy to staging first, where an automated suite like the one in Part 3 verifies positive paths, negative auth/BOLA checks, and latency budgets before production rollout starts.</li>
   <li><strong>Zero Internet exposure for Admin &amp; Status APIs:</strong> Admin API (<code>8001</code>) is disabled (DB-less GitOps) or reachable only via loopback/SSH bastion/internal mTLS; Prometheus scrapes <code>:8100/metrics</code> strictly inside a private network.</li>
   <li><strong>Scoped, rotatable credentials per consumer:</strong> Every client (web, mobile, partner) gets its own consumer identity with short-lived JWTs or rotatable API keys and overlapping key windows during rotation so revoking one leaked key never breaks other clients.</li>
   <li><strong>Route- and version-level dashboards:</strong> On-call engineers alert on <code>5xx</code> burn rate and <code>p95</code> latency <em>per route and per version</em>, keeping <code>429</code> rate-limit spikes on a separate abuse panel so noisy clients do not wake up engineers with false system-down pages.</li>
@@ -1820,12 +1826,12 @@ docker compose exec -T kong-2 curl -sS -X POST http://127.0.0.1:8001/config -F c
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok">
   <ol>
-    <li><strong>Run Demo 1 and prove the 2-node OSS split:</strong> Run <code>node chay/api-gateway-9-2-capstone/01-capstone-gateway-full-pipeline.mjs</code> (or start Docker Redis and pass <code>REDIS_PORT=6379</code>). Verify that requests #6–#8 across <code>gw-1</code> and <code>gw-2</code> return <code>429</code> with <code>retry-after</code>, while <code>GET /rooms</code> returns two <code>MISS</code>es (one per node) followed by two sub-millisecond <code>HIT</code>s.</li>
-    <li><strong>Trigger the Canary Rollback Gate:</strong> Run <code>node chay/api-gateway-9-2-capstone/02-capstone-canary-dashboard-va-rollback.mjs</code>. Compare the Stage 2 aggregated error rate (<code>5.0%</code>) with the isolated <code>v2</code> error rate (<code>50.0%</code>), then edit the threshold in <code>evaluateCanaryGate()</code> to test latency-triggered rollback (e.g., set <code>p95 &gt; 10</code>) and re-run.</li>
-    <li><strong>Break and fix one gate in Demo 3:</strong> Run <code>node chay/api-gateway-9-2-capstone/03-capstone-acceptance-suite.mjs</code> to see <code>10/10 PASS</code>. Next, temporarily replace <code>cleanHeaders['x-user-role'] = payload.role;</code> with <code>cleanHeaders['x-user-role'] = req.headers['x-user-role'] || payload.role;</code> to simulate forgetting to strip the forged client header (or remove the <code>x-gateway-secret</code> check on <code>bookV1</code>), re-run, and confirm gate <code>#03</code> (or <code>#04</code>) turns red immediately — then restore the fix.</li>
-    <li><strong>Validate your own capstone blueprint:</strong> Copy all four configuration files from Section 4 (<code>docker-compose.yml</code>, <code>nginx-lb.conf</code>, <code>kong.yml</code>, and <code>prometheus.yml</code>) into your project folder, prepare the source code + <code>Dockerfile</code> (or lightweight HTTP mocks exposing <code>:3001</code>, <code>:8081</code>, <code>:8082</code>, and <code>/actuator/health</code>) under <code>./services/rooms-node</code> and <code>./services/booking-spring</code> before running <code>docker compose up</code> (or adapt the stack for LabFlow AI using the 5 hints above), validate with <code>deck file validate kong.yml</code> if installed, and wrap up the course with the final exam in <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-9-3-quiz">Lesson 9.3 — Final Quiz</a>. You can also explore next steps on the <a href="/roadmap/backend">Backend Roadmap</a> and <a href="/roadmap/system-design">System Design Roadmap</a> (and upcoming courses like <a href="/courses/distributed-systems">Distributed Systems</a> and <a href="/courses/software-architecture">Software Architecture</a>).</li>
-  </ol>
-  <p><strong>Done when:</strong> All three scripts exit cleanly with <code>0</code> errors, Demo 3 prints <code>TONG KET NGHIEM THU: 10/10 PASS — CAPSTONE READY FOR PRODUCTION</code>, your intentional regression test in Step 3 fails the exact expected gate (<code>#03</code> or <code>#04</code>) before turning green again, and your <code>RUNBOOK.md</code> documents fail-open/fail-closed choices plus rollback steps for your chosen topic.</p>
+  <li><strong>Write Part 1 and compare:</strong> run <code>node capstone/01-capstone-gateway-full-pipeline.mjs</code> with your Redis port. Calls 6 to 8 must return <code>429</code> on both nodes, and <code>GET /rooms</code> must show two <code>MISS</code>es and then two <code>HIT</code>s.</li>
+  <li><strong>Write the canary gate of Part 2:</strong> run <code>node capstone/02-capstone-canary-dashboard-va-rollback.mjs</code>. Compare the error rate of the whole route (<code>5.0%</code>) with the rate of <code>v2</code> (<code>50.0%</code>). Then lower your p95 limit to 10 ms and check that a slow <code>v2</code> also triggers a rollback.</li>
+  <li><strong>Break one gate on purpose:</strong> when your suite of Part 3 prints <code>10/10 PASS</code>, let the gateway accept <code>X-User-Role</code> from the client for a moment, or switch off the <code>X-Gateway-Secret</code> check in a backend. Gate <code>#03</code> or <code>#04</code> must turn red. Then put it back.</li>
+  <li><strong>Build the Kong stack of section 4:</strong> fill the four frames (<code>docker-compose.yml</code>, <code>nginx-lb.conf</code>, <code>kong.yml</code>, <code>prometheus.yml</code>) for your project, add the services or small HTTP mocks, check with <code>deck file validate kong.yml</code>, run the commands of 4.3, and wrap up the course with the final exam in <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-9-3-quiz">Lesson 9.3 — Final Quiz</a>. You can also explore next steps on the <a href="/roadmap/backend">Backend Roadmap</a> and <a href="/roadmap/system-design">System Design Roadmap</a> (and upcoming courses like <a href="/courses/distributed-systems">Distributed Systems</a> and <a href="/courses/software-architecture">Software Architecture</a>).</li>
+</ol>
+  <p><strong>Done when:</strong> All three scripts exit cleanly with <code>0</code> errors, your Part 3 suite prints <code>10/10 PASS</code>, your intentional regression test in Step 3 fails the exact expected gate (<code>#03</code> or <code>#04</code>) before turning green again, and your <code>RUNBOOK.md</code> documents fail-open/fail-closed choices plus rollback steps for your chosen topic.</p>
 </div>
 
 <h3>🗂 Key terms</h3>
@@ -1986,14 +1992,14 @@ docker compose exec -T kong-2 curl -sS -X POST http://127.0.0.1:8001/config -F c
     <tr>
       <td><code>GET /api/v1/bookings/me</code></td>
       <td>JWT RS256 tại cổng</td>
-      <td>Theo <code>sub</code> (Lua ở Demo 1) / theo consumer Kong (<code>iss</code>) trên OSS, <code>fault_tolerant: false</code> (đóng cửa)</td>
+      <td>Theo <code>sub</code> (script Lua bạn viết ở Phần 1) / theo consumer Kong (<code>iss</code>) trên OSS, <code>fault_tolerant: false</code> (đóng cửa)</td>
       <td><strong>TẮT</strong> (<code>BYPASS</code>, <code>private, no-store</code>)</td>
       <td>Cổng proxy <code>:8000</code>, <code>booking-upstream</code></td>
     </tr>
     <tr>
       <td><code>GET /api/v1/bookings/:id</code></td>
       <td>JWT RS256 + kiểm BOLA ở backend (<code>403</code>)</td>
-      <td>Theo <code>sub</code> (Lua ở Demo 1) / theo consumer Kong (<code>iss</code>) trên OSS, <code>fault_tolerant: false</code></td>
+      <td>Theo <code>sub</code> (script Lua bạn viết ở Phần 1) / theo consumer Kong (<code>iss</code>) trên OSS, <code>fault_tolerant: false</code></td>
       <td><strong>TẮT</strong> (không bao giờ cache dữ liệu riêng tư)</td>
       <td>Cổng proxy <code>:8000</code>, gột sạch <code>X-User-*</code> giả</td>
     </tr>
@@ -2023,44 +2029,76 @@ docker compose exec -T kong-2 curl -sS -X POST http://127.0.0.1:8001/config -F c
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy 1 — Bật <code>proxy-cache</code> ở cấp toàn cục (global) hoặc dùng chung một cấu hình <code>fault_tolerant</code> cho mọi tuyến.</strong> Gắn <code>proxy-cache</code> ở cấp toàn cục thay vì gắn riêng cho từng route khiến chỉ cần một backend quên trả <code>Cache-Control: private, no-store</code> là dữ liệu cá nhân bị lưu vào bộ đệm chung ngay lập tức. Tương tự, để <code>fault_tolerant: true</code> cho tuyến đặt lịch hoặc gọi AI trả phí sẽ mở toang cửa khi Redis gặp trục trặc; ngược lại để <code>fault_tolerant: false</code> cho tuyến xem phòng công khai sẽ kéo sập trang chủ một cách oan uổng mỗi lần Redis khởi động lại. Luôn cấu hình cache và chính sách chịu lỗi <em>riêng theo từng route</em>.</p></div>
 
-<h3>3. Chạy thử từng bước (Lớp 1): dựng và kiểm chứng trọn vẹn Capstone bằng Node.js + Redis thật</h3>
-<p>Trước khi dựng cụm Docker Compose với Kong, hãy chạy thật toàn bộ cơ chế của cả 6 trụ cột ngay trên máy bằng ba kịch bản Node.js trong <code>chay/api-gateway-9-2-capstone/</code> kết nối tới một máy chủ <strong>Redis 8.2.2</strong> thật. Toàn bộ khối kết quả màu tối bên dưới đều là output chép nguyên văn từ một lần chạy thật đo trên máy soạn (<strong>macOS arm64, Node v26.8.1, Redis 8.2.2</strong> — số mili-giây trên máy bạn sẽ khác và có thể dao động nhẹ giữa các lần chạy).</p>
-<p><strong>Cách tự chạy trên máy bạn (không cần thư mục <code>cong-cu/</code>):</strong> Demo 1 tự đọc biến môi trường <code>REDIS_PORT</code>. Trên máy cá nhân, bạn chỉ cần bật một container Redis tạm bằng <code>docker run --rm -p 127.0.0.1:6379:6379 redis:7-alpine</code>, cài một lần <code>npm i ioredis</code>, rồi chạy <code>REDIS_PORT=6379 node 01-capstone-gateway-full-pipeline.mjs</code>. Demo 2 chỉ dùng thư viện chuẩn của Node.js (không cần cài thêm gì). Demo 3 tự bật và tắt tiến trình <code>redis-server</code> cục bộ để diễn tập mất kết nối Redis thật (trên máy bạn có thể cài <code>redis-server</code> cục bộ hoặc thay đoạn tắt/bật bằng <code>docker stop/start</code>).</p>
+<h3>3. Thực hành lớp 1: tự viết gateway Capstone bằng Node.js và kiểm với Redis thật</h3>
+<p>Trước khi tới Docker Compose, hãy dựng đúng sáu trụ cột đó bằng Node.js thuần. Bạn viết ba tệp nhỏ trong thư mục <code>capstone/</code>. Bài này đưa yêu cầu, gợi ý và kết quả tham khảo, không đưa mã hoàn chỉnh, vì gateway này là cửa trước của chính dự án bạn.</p>
+<p>Các khối nền tối là <strong>kết quả tham khảo</strong> từ một lần chạy thật trước đó (macOS arm64, Node v26.8.1, Redis 8.2.2). Số mili-giây của bạn sẽ khác. Mã trạng thái, số lượt chạm backend và trạng thái cache thì phải giống.</p>
+<p>Bật Redis bằng <code>docker run --rm -p 127.0.0.1:6379:6379 redis:7-alpine</code> và cài một lần <code>npm i ioredis</code>. Phần 2 chỉ cần Node.js. Phần 3 có tắt và bật lại Redis; dùng <code>docker stop</code> và <code>docker start</code> cho việc đó.</p>
 
-<h4>Demo 1 — 2 node gateway + Rate Limit Redis Lua thật + JWT RS256 + Cache RAM riêng từng node</h4>
-<p>Điểm đắt giá của <code>01-capstone-gateway-full-pipeline.mjs</code> nằm ở chỗ nó tái hiện sát thực tế vận hành: hai node gateway (<code>gw-1</code> ở cổng <code>:21411</code> và <code>gw-2</code> ở cổng <code>:21412</code>) đứng sau bộ cân bằng tải vòng tròn (<code>:21410</code>). Cả hai dùng chung <strong>một Redis thật</strong> qua đoạn script Lua nguyên tử (dùng đồng hồ <code>TIME</code> của Redis để hai node không bao giờ bị lệch giờ cửa sổ), nhưng mỗi node giữ <strong>một <code>Map</code> cache riêng trong RAM</strong> — khớp chính xác hành vi thật của <code>kong:3.9</code> OSS khi <code>rate-limiting</code> dùng <code>policy: redis</code> còn <code>proxy-cache</code> dùng <code>strategy: memory</code>.</p>
+<h4>Phần 1 — Hai node gateway, một Redis, JWT RS256 và cache riêng từng node</h4>
+<ul>
+  <li>Thiếu token hoặc token hết hạn trả <code>401</code>, và backend đặt lịch không bị gọi (<code>bookingHits=0</code>).</li>
+  <li>Header giả <code>X-User-Role: admin</code> không bao giờ tới được backend. Đọc đơn của sinh viên khác trả <code>403</code>.</li>
+  <li>Hai node dùng chung một hạn mức 5 lượt mỗi 60 giây. Lượt 6 tới 8 nhận <code>429</code> kèm <code>Retry-After</code>.</li>
+  <li><code>GET /rooms</code> đi theo thứ tự <code>MISS, MISS, HIT, HIT</code> vì mỗi node có bộ nhớ riêng. <code>GET /bookings/me</code> luôn là <code>BYPASS</code>.</li>
+</ul>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<ul>
+  <li>Vẽ đường đi của một request <code>POST /bookings</code>. Token hỏng thì nó phải dừng ở trạm nào? Vì sao phải dừng trước bước đếm hạn mức?</li>
+  <li>Hai node cùng đếm một lúc. Nếu mỗi node đọc số, cộng một rồi ghi lại thì hỏng ở đâu?</li>
+  <li>Xoá các header xấu khỏi request, hay bắt đầu từ danh sách rỗng rồi chỉ thêm thứ bạn tin: cách nào an toàn hơn?</li>
+</ul>
+</details>
 
-<pre><code class="language-javascript"><span class="tok-comment">// Trích từ chay/api-gateway-9-2-capstone/01-capstone-gateway-full-pipeline.mjs</span>
-<span class="tok-comment">// Script Lua nguyên tử đếm Fixed Window neo theo đồng hồ TIME của Redis</span>
-const RATE_LIMIT_LUA = [
-  "local key = KEYS[1]",
-  "local limit = tonumber(ARGV[1])",
-  "local win = tonumber(ARGV[2])",
-  "local t = redis.call('TIME')",
-  "local nowSec = tonumber(t[1])",
-  "local bucket = math.floor(nowSec / win)",
-  "local fullKey = key .. ':' .. bucket",
-  "local current = redis.call('INCR', fullKey)",
-  "if current == 1 then redis.call('EXPIRE', fullKey, win + 2) end",
-  "local resetIn = win - (nowSec % win)",
-  "if current &gt; limit then return {0, 0, resetIn} end",
-  "return {1, limit - current, resetIn}"
-].join('&#92;n');
+<details><summary><strong>Gợi ý nấc 2/3 — API cần dùng và bài cần ôn</strong></summary>
+<p>Dùng <code>redis.eval</code> với <code>TIME</code>, <code>INCR</code> và <code>EXPIRE</code>; <code>crypto.verify</code> hoặc <code>crypto.createVerify</code>; một <code>Map</code> có thời điểm hết hạn. Ôn <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-2-jwt">Bài 2.2</a> về JWT, <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-3-2-redis-cum">Bài 3.2</a> về bộ đếm dùng chung và <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-4-2-cache">Bài 4.2</a> về cache.</p>
+</details>
 
-<span class="tok-comment">// Bên trong createGatewayNode(nodeName, redis, localRoomsCache):</span>
-<span class="tok-comment">// 1. Gột sạch header danh tính giả từ client và chèn mã bí mật nội bộ của cổng</span>
-const cleanHeaders = {
-  'content-type': req.headers['content-type'] || 'application/json',
-  'x-correlation-id': corrId,
-  'x-gateway-node': nodeName,
-  'x-gateway-secret': INTERNAL_SECRET,
-};
-<span class="tok-comment">// 2. Tuyến /api/v1/bookings*: kiểm JWT RS256 -&gt; gọi Redis Lua (5 req/60s) -&gt; gắn x-user-id/role -&gt; chuyển tiếp</span>
-<span class="tok-comment">// 3. Tuyến GET /api/v1/rooms: kiểm localRoomsCache (RAM riêng mỗi node) -&gt; HIT/MISS -&gt; lưu 200 công khai 30 giây</span></code></pre>
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Khung chạy lên được, nhưng các phần đánh dấu còn trống.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// capstone/01-capstone-gateway-full-pipeline.mjs — khung</span>
+import http from 'node:http';
+import crypto from 'node:crypto';
+import Redis from 'ioredis';
 
-<p>Chạy Demo 1 (trên máy soạn):</p>
-<pre><code class="language-bash">node chay/api-gateway-9-2-capstone/01-capstone-gateway-full-pipeline.mjs</code></pre>
+const INTERNAL_SECRET = process.env.GATEWAY_EDGE_SECRET;
+const redis = new Redis({ port: Number(process.env.REDIS_PORT ?? 6379), enableOfflineQueue: false });
 
+<span class="tok-comment">// TODO 1: đếm trong Redis bằng một script nguyên tử. Trả { allowed, remaining, resetIn }.</span>
+<span class="tok-comment">//   Dùng đồng hồ của ai để hai node cùng thống nhất một cửa sổ?</span>
+<span class="tok-comment">//   Key hết hạn khi nào, và chuyện gì xảy ra nếu tiến trình dừng giữa INCR và EXPIRE?</span>
+async function takeToken(sub, limit, windowSec) {
+  throw new Error('TODO 1: takeToken');
+}
+
+<span class="tok-comment">// TODO 2: kiểm chữ ký RS256 trước, rồi exp, iss và aud. Không bao giờ tin trường alg của token.</span>
+function verifyJwt(authorization) {
+  throw new Error('TODO 2: verifyJwt');
+}
+
+<span class="tok-comment">// TODO 3: dựng header gửi cho backend từ một object rỗng.</span>
+<span class="tok-comment">//   Header nào khách không bao giờ được tự đặt? Header nào chứng minh lời gọi đi qua gateway?</span>
+function cleanHeaders(req, corrId, nodeName, user) {
+  throw new Error('TODO 3: cleanHeaders');
+}
+
+function createGatewayNode(nodeName, roomsCache) {
+  return http.createServer(async (req, res) =&gt; {
+    <span class="tok-comment">// TODO 4: /metrics từ bên ngoài: 404</span>
+    <span class="tok-comment">// TODO 5: GET /api/v1/rooms: tìm trong roomsCache (30 giây), chỉ lưu phản hồi 200 công khai, đặt X-Cache-Status</span>
+    <span class="tok-comment">// TODO 6: /api/v1/bookings: kiểm token, rồi hạn mức (5 lượt mỗi 60 giây), rồi mới tới backend. Không cache</span>
+    <span class="tok-comment">// TODO 7: Redis tắt: tuyến nào vẫn mở, tuyến nào đóng?</span>
+    res.writeHead(501).end('TODO 4-7 ' + nodeName);
+  });
+}
+
+createGatewayNode('gw-1', new Map()).listen(21411, '127.0.0.1');
+createGatewayNode('gw-2', new Map()).listen(21412, '127.0.0.1');
+<span class="tok-comment">// TODO 8: bộ cân bằng tải vòng tròn ở 21410, hai backend nhỏ có đếm lượt gọi, rồi các lời gọi của ba pha</span></code></pre>
+</details>
+
+<pre><code class="language-bash">node capstone/01-capstone-gateway-full-pipeline.mjs</code></pre>
+
+<p><strong>Kết quả tham khảo:</strong></p>
 <div class="out">=== DEMO 1: CAPSTONE FULL PIPELINE (v26.8.1, Redis port 21419) ===
 
 --- Pha 1: JWT RS256 + chong gia mao X-User-Role + BOLA 403 ---
@@ -2084,29 +2122,59 @@ const cleanHeaders = {
    GET /rooms #4 (gw-2) -&gt; HTTP 200 | cache=HIT | latency=0.05ms | roomsHits=2
    GET /bookings/me (sv-linh) -&gt; HTTP 200 | cache=BYPASS | owner=sv-linh | ids=bk-202</div>
 
-<p>Hãy đọc kỹ từng pha trong output chạy thật này:</p>
+<p>Cách đọc:</p>
 <ul>
   <li><strong>Pha 1:</strong> Cả request thiếu JWT lẫn JWT đã hết hạn đều dừng ngay tại cửa với mã <code>401</code> và <code>bookingHits=0</code> — service đặt lịch Spring Boot phía sau không tốn một mili-giây CPU nào. Khi <code>sv-khanh</code> dùng JWT hợp lệ của mình nhưng cố tình chèn header giả <code>x-user-role: admin</code> và <code>x-user-id: sv-linh</code> để xem trộm đơn <code>bk-202</code>, gateway đã xoá sạch header giả và ghi đè vai trò thật (<code>callerRole:"student"</code>), giúp backend chặn gọn đòn tấn công BOLA (truy cập trái phép tài nguyên người khác) bằng mã <code>403 FORBIDDEN_BOLA</code>.</li>
   <li><strong>Pha 2:</strong> Request đi luân phiên qua <code>gw-1</code> và <code>gw-2</code>, nhưng bộ đếm Redis Lua dùng chung vẫn trừ đều đặn (<code>3 &rarr; 2 &rarr; 1 &rarr; 0</code>) và chặn đồng bộ các lượt #6, #7, #8 trên cả hai node bằng mã <code>429</code> chuẩn RFC 6585 kèm <code>retry-after=37</code>.</li>
   <li><strong>Pha 3:</strong> Nhìn dấu vết cực kỳ đặc trưng của cache trên nhiều node Kong OSS! Lượt #1 rơi vào <code>gw-1</code> báo <code>MISS</code> (<code>27.03ms</code>, <code>roomsHits=1</code>). Lượt #2 rơi vào <code>gw-2</code> vẫn báo <code>MISS</code> (<code>25.90ms</code>, <code>roomsHits=2</code>) vì <code>gw-2</code> phải tự làm ấm vùng RAM riêng của nó (y hệt <code>strategy: memory</code> của Kong 3.9 OSS). Từ lượt #3 và #4 trở đi, cả hai node đều trả <code>HIT</code> chỉ trong <strong>0.07ms và 0.05ms</strong> mà không chạm thêm lần nào vào backend. Trong khi đó, tuyến riêng tư <code>GET /bookings/me</code> luôn giữ <code>BYPASS</code> và trả đúng đơn <code>bk-202</code> của riêng <code>sv-linh</code>.</li>
 </ul>
 
-<h4>Demo 2 — Chia Canary 90/10 + Prometheus <code>/metrics</code> + Cửa kiểm tự động quay lui</h4>
-<p>Tiếp theo, <code>02-capstone-canary-dashboard-va-rollback.mjs</code> chia 10% lưu lượng đặt lịch sang <code>booking-v2</code> theo thuật toán Smooth Weighted Round-Robin (chia đều theo trọng số giống Nginx/Kong), xuất chỉ số chuẩn Prometheus trên cổng Status nội bộ <code>:21445</code>, và chạy cửa kiểm tự động theo dõi riêng <code>v2</code> tách khỏi <code>v1</code>:</p>
+<h4>Phần 2 — Canary 90/10, chỉ số đo và cửa kiểm tự động quay lui</h4>
+<ul>
+  <li>40 lượt gọi chia đúng 36 và 4.</li>
+  <li>Khi một nửa số lượt của <code>v2</code> bị lỗi, cửa kiểm báo <code>ROLLBACK_NOW</code>, dù cả tuyến chỉ hiện <code>5.0%</code>.</li>
+  <li>Quay lui chỉ đổi trọng số về 100 và 0. 20 lượt tiếp theo không còn lỗi.</li>
+  <li>Dưới 4 mẫu thì cửa kiểm chờ thêm.</li>
+</ul>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<ul>
+  <li>So tỉ lệ lỗi cả tuyến với tỉ lệ lỗi riêng của <code>v2</code>. Con số nào mới đáng đánh thức bạn dậy?</li>
+  <li>Mấy giây đầu mới có hai lượt gọi thì cửa kiểm nên làm gì?</li>
+</ul>
+</details>
 
-<pre><code class="language-javascript"><span class="tok-comment">// Trích từ chay/api-gateway-9-2-capstone/02-capstone-canary-dashboard-va-rollback.mjs</span>
+<details><summary><strong>Gợi ý nấc 2/3 — API cần dùng và bài cần ôn</strong></summary>
+<p>Sắp xếp danh sách độ trễ để lấy phân vị, và gắn nhãn <code>route</code>, <code>version</code>, <code>code</code> cho từng bộ đếm. Ôn <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-5-2-metrics">Bài 5.2</a> về chỉ số đo và <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-6-2-canary">Bài 6.2</a> về canary, quay lui.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Khung chạy lên được, nhưng các phần đánh dấu còn trống.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// capstone/02-capstone-canary-dashboard-va-rollback.mjs — khung</span>
+const weights = { v1: 90, v2: 10 };
+const stats = {
+  v1: { total: 0, s2xx: 0, s5xx: 0, latencies: [] },
+  v2: { total: 0, s2xx: 0, s5xx: 0, latencies: [] },
+};
+
+<span class="tok-comment">// TODO 1: smooth weighted round-robin. 40 lượt phải ra đúng 36 và 4, không dồn 4 lượt vào cuối</span>
+function pickVersion() {
+  throw new Error('TODO 1: pickVersion');
+}
+
+<span class="tok-comment">// TODO 2: trả { decision, reason }. Quyết định gồm: WAIT_MORE_SAMPLES, ROLLBACK_NOW, PROMOTE_OK</span>
+<span class="tok-comment">//   Nhìn vào phiên bản nào? Bao nhiêu mẫu thì đủ? Giới hạn 5xx và p95 của bạn là bao nhiêu?</span>
 function evaluateCanaryGate() {
-  const v2 = stats.v2;
-  if (v2.total &lt; 4) return { decision: 'WAIT_MORE_SAMPLES', reason: 'v2.total=' + v2.total + ' &lt; 4' };
-  const errPct = (v2.s5xx / v2.total) * 100;
-  const p95 = percentile(v2.latencies, 95);
-  if (errPct &gt; 2.0) return { decision: 'ROLLBACK_NOW', reason: 'v2 5xx=' + errPct.toFixed(1) + '% &gt; 2.0%' };
-  if (p95 &gt; 80) return { decision: 'ROLLBACK_NOW', reason: 'v2 p95=' + p95.toFixed(1) + 'ms &gt; 80ms' };
-  return { decision: 'PROMOTE_OK', reason: 'v2 5xx=' + errPct.toFixed(1) + '%, p95=' + p95.toFixed(1) + 'ms' };
-}</code></pre>
+  throw new Error('TODO 2: evaluateCanaryGate');
+}
 
-<pre><code class="language-bash">node chay/api-gateway-9-2-capstone/02-capstone-canary-dashboard-va-rollback.mjs</code></pre>
+<span class="tok-comment">// TODO 3: quay lui chỉ bằng cách đổi trọng số. Không build ảnh mới, không khởi động lại</span>
+<span class="tok-comment">// TODO 4: in một bảng cho mỗi chặng và mở /metrics với nhãn route, version, code ở cổng 21445</span>
+console.log(pickVersion(), evaluateCanaryGate(), weights, stats);</code></pre>
+</details>
 
+<pre><code class="language-bash">node capstone/02-capstone-canary-dashboard-va-rollback.mjs</code></pre>
+
+<p><strong>Kết quả tham khảo:</strong></p>
 <div class="out">=== DEMO 2: CANARY 90/10 + PROMETHEUS DASHBOARD + ROLLBACK GATE (v26.8.1) ===
 
 --- Chang 1: Canary lanh manh (weight v1=90, v2=10) ---
@@ -2139,11 +2207,46 @@ TONG ROUTE: 20 reqs | 5xx=0 (0.0%)</div>
 
 <p>Nhìn kỹ bảng Chặng 2 — đó chính là lý do các kỹ sư có kinh nghiệm luôn tách chỉ số theo phiên bản. Tính gộp cả tuyến, tỉ lệ <code>5xx</code> chỉ là <code>2/40 = 5.0%</code>; nếu bạn chỉ chia canary 1% lưu lượng, một bản <code>v2</code> hỏng tới 50% cũng chỉ hiện ra như một vệt nhỏ <code>0.5%</code> trên biểu đồ tổng và dễ bị bỏ qua! Nhờ bảng điều khiển và bộ đếm Prometheus gắn nhãn riêng <code>version="v2"</code>, cửa kiểm bắt ngay <strong><code>v2 5xx = 50.0% &gt; 2.0%</code></strong>, lật trọng số về <code>100:0</code> tại gateway chỉ trong <code>0.002ms</code> mà không phải build lại ảnh Docker, và Chặng 3 lập tức trở về <code>0.0%</code> lỗi.</p>
 
-<h4>Demo 3 — Bộ nghiệm thu tự động 10 cổng kiểm ("Đạt khi")</h4>
-<p>Cuối cùng, <code>03-capstone-acceptance-suite.mjs</code> đóng vai bộ kiểm định tự động sau deploy trong quy trình CI/CD. Nó kiểm đủ cả đường đi đẹp, kiểm thử phủ định bảo mật (giả mạo header admin, gọi thẳng backend bỏ qua cổng, IP công cộng chọc vào Admin API, kiểm tra log không lộ chuỗi JWT), diễn tập tắt và bật lại Redis thật giữa chừng (chứng minh <code>/rooms</code> mở cửa <code>200</code> trong khi <code>/bookings</code> đóng cửa <code>500</code> để bảo vệ hệ thống rồi tự hồi phục), và quay lui canary qua Admin API:</p>
+<h4>Phần 3 — Bộ nghiệm thu mười cổng kiểm</h4>
+<p>Tệp này là cửa gác sau mỗi lần deploy. Nó phải kiểm cả những thứ <em>phải bị chặn</em>, không chỉ những thứ chạy được. Kết quả tham khảo liệt kê đủ mười cổng. Cổng 8 cố ý tắt Redis: <code>/rooms</code> vẫn mở với <code>200</code>, <code>/bookings</code> đóng với <code>500</code>, và cả hai tự hồi phục.</p>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<ul>
+  <li>Với mỗi cổng, viết ra kết quả sai mà kẻ xấu mong muốn.</li>
+  <li>Cổng nào cần tắt hoặc làm hỏng thứ gì đó trước? Nhớ trả lại như cũ ở cuối, kể cả khi phép kiểm thất bại.</li>
+</ul>
+</details>
 
-<pre><code class="language-bash">node chay/api-gateway-9-2-capstone/03-capstone-acceptance-suite.mjs</code></pre>
+<details><summary><strong>Gợi ý nấc 2/3 — API cần dùng và bài cần ôn</strong></summary>
+<p>Dùng <code>fetch</code>, <code>try ... finally</code> và mã thoát. Muốn thử gọi thẳng backend, hãy chạy phép kiểm đó từ một container nằm trong mạng riêng. Ôn <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-8-1-diem-chet">Bài 8.1</a> về diễn tập sự cố và <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-8-3-bao-mat-admin">Bài 8.3</a> về Admin API.</p>
+</details>
 
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Cổng 1 đã viết sẵn làm mẫu về cách viết.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// capstone/03-capstone-acceptance-suite.mjs — khung</span>
+const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:8000';
+
+<span class="tok-comment">// Mỗi cổng kiểm trả { ok, detail }. Viết trường hợp bị chặn trước, trường hợp đẹp sau.</span>
+const gates = [
+  ['#01 /metrics is private', async () =&gt; {
+    const r = await fetch(BASE + '/metrics');
+    return { ok: r.status === 404, detail: 'public /metrics=' + r.status };
+  }],
+  <span class="tok-comment">// TODO: các cổng #02 tới #10 theo danh sách bên dưới</span>
+];
+
+let passed = 0;
+for (const [name, run] of gates) {
+  const { ok, detail } = await run();
+  if (ok) passed++;
+  console.log('[' + (ok ? 'PASS' : 'FAIL') + '] ' + name + ' -&gt; ' + detail);
+}
+console.log(passed + '/10 PASS');
+process.exit(passed === 10 ? 0 : 1);</code></pre>
+</details>
+
+<pre><code class="language-bash">node capstone/03-capstone-acceptance-suite.mjs</code></pre>
+
+<p><strong>Kết quả tham khảo:</strong></p>
 <div class="out">=== DEMO 3: CAPSTONE ACCEPTANCE SUITE (10 CONG KIEM "DAT KHI") (v26.8.1) ===
 
 [PASS] #01 Tach Status API noi bo khoi cong public -&gt; status/ready=200, public /metrics=404
@@ -2159,22 +2262,36 @@ TONG ROUTE: 20 reqs | 5xx=0 (0.0%)</div>
 
 TONG KET NGHIEM THU: 10/10 PASS — CAPSTONE READY FOR PRODUCTION</div>
 
-<h3>4. Bộ cấu hình Kong 3.9 OSS chuẩn production (Lớp 2 — tự chạy bằng Docker Compose trên máy bạn)</h3>
-<p><em>(Đoạn cấu hình Docker Compose, Kong YAML, Prometheus và các lệnh <code>curl</code> bên dưới chưa chạy trên máy soạn vì máy soạn không cài Docker, Kong, Prometheus và Grafana; hành vi tương đương của cả 6 trụ cột đã chạy thật ở Demo 1–3 phía trên. Bạn tách bạch rõ hai lớp này khi tự triển khai trên máy cá nhân.)</em></p>
-<p>Lưu ý về phiên bản: khoá học bám theo ảnh Docker mã nguồn mở giấy phép Apache-2.0 là <strong><code>kong:3.9</code></strong> (tag mới nhất kiểm được là <code>3.9.5</code>). Trang tài liệu <code>developer.konghq.com</code> hiện viết cho các bản Kong Gateway thương mại mới hơn (tới 3.17) và nhiều plugin trả phí (<code>openid-connect</code>, <code>rate-limiting-advanced</code>, <code>proxy-cache-advanced</code>, <code>canary</code>). Bộ cấu hình dưới đây dùng <strong>100% plugin mã nguồn mở</strong> có sẵn trong <code>kong:3.9</code>.</p>
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Đếm hạn mức trước khi kiểm token. Ai cũng có thể dùng hết hạn mức của sinh viên khác.</li>
+  <li>Chép mọi header của khách rồi xoá vài cái. Chỉ cần quên một header là đủ hỏng.</li>
+  <li>Dùng chung một cache hoặc một kiểu chịu lỗi cho mọi tuyến. Dữ liệu riêng bị lộ, hoặc Redis trục trặc nhẹ là đóng luôn trang công khai.</li>
+  <li>Chấm canary bằng tỉ lệ lỗi cả tuyến. Bản <code>v2</code> hỏng nấp sau <code>v1</code> đang khoẻ.</li>
+  <li>Chỉ thử với token hợp lệ. Phần lớn các lỗi này vẫn trả <code>200</code>.</li>
+</ul>
+
+<h3>4. Lớp 2: tự dựng cụm Kong 3.9 OSS bằng Docker Compose trên máy bạn</h3>
+<p><em>(Bạn tự viết bốn tệp. Các khung bên dưới chỉ cho thấy hình dạng và những câu hỏi còn mở. Các lệnh không chạy khi soạn bài vì máy soạn không có Docker và Kong; hành vi tương đương đã chạy bằng Node.js ở mục 3.)</em></p>
+<p>Lưu ý về phiên bản: khoá học bám theo ảnh Docker mã nguồn mở giấy phép Apache-2.0 là <strong><code>kong:3.9</code></strong> (tag mới nhất kiểm được là <code>3.9.5</code>). Trang tài liệu <code>developer.konghq.com</code> hiện viết cho các bản Kong Gateway thương mại mới hơn (tới 3.17) và nhiều plugin trả phí (<code>openid-connect</code>, <code>rate-limiting-advanced</code>, <code>proxy-cache-advanced</code>, <code>canary</code>). Cụm của bạn nên dùng <strong>100% plugin mã nguồn mở</strong> có sẵn trong <code>kong:3.9</code>.</p>
 
 <h4>4.1. <code>docker-compose.yml</code> &amp; <code>nginx-lb.conf</code> — 2 node Kong gia cố + Edge LB + Redis + Prometheus + Grafana</h4>
-<pre><code class="language-yaml">services:
-  <span class="tok-comment"># Bộ cân bằng tải biên chia lưu lượng công khai sang kong-1 và kong-2</span>
+<ul>
+  <li>Hai node Kong chạy từ cùng một cấu hình, hệ tệp chỉ đọc.</li>
+  <li>Chỉ <code>edge-lb</code> nhận lưu lượng từ ngoài. Các backend không có dòng <code>ports:</code> nào.</li>
+  <li>Admin API chỉ trả lời bên trong container của nó. Gọi <code>curl http://127.0.0.1:8001</code> từ máy bạn phải thất bại.</li>
+  <li>Prometheus và Grafana chỉ mở ở <code>127.0.0.1</code>. Chúng cần thêm một mạng thường bên cạnh <code>ops-net</code>, vì <code>ports:</code> không hoạt động với container chỉ nằm trong mạng nội bộ.</li>
+</ul>
+<details><summary><strong>Gợi ý — khung docker-compose.yml có TODO</strong></summary>
+<pre><code class="language-yaml"><span class="tok-comment"># docker-compose.yml — khung</span>
+services:
   edge-lb:
     image: nginx:1.27-alpine
     ports:
-      <span class="tok-comment"># Cửa trước cố ý mở công khai; chạy thử trên laptop thì viết 127.0.0.1:8000:8000</span>
-      - "8000:8000"
+      - "127.0.0.1:8000:8000" <span class="tok-comment"># cửa công khai duy nhất; trên máy chủ thì tự quyết địa chỉ</span>
     volumes:
       - ./nginx-lb.conf:/etc/nginx/conf.d/default.conf:ro
-    networks: [edge-net]
-    depends_on: [kong-1, kong-2]
+    networks: [] <span class="tok-comment"># TODO 1</span>
 
   kong-1: &amp;kong-base
     image: kong:3.9.5
@@ -2182,136 +2299,85 @@ TONG KET NGHIEM THU: 10/10 PASS — CAPSTONE READY FOR PRODUCTION</div>
     tmpfs:
       - /tmp
     environment:
-      <span class="tok-comment"># Thư mục chạy ghi được, nằm trên tmpfs. ĐỪNG gắn tmpfs đè lên /usr/local/kong: sẽ che mất thư viện có sẵn trong ảnh</span>
+      <span class="tok-comment"># Đừng mount tmpfs đè lên /usr/local/kong: nó che mất thư viện trong ảnh</span>
       KONG_PREFIX: /tmp/kong
-      <span class="tok-comment"># edge-lb gắn X-Real-IP; chỉ tin khi đến từ dải mạng riêng của Docker, nếu không mọi người dùng chung một hạn mức theo IP</span>
-      KONG_TRUSTED_IPS: "172.16.0.0/12,192.168.0.0/16"
-      KONG_REAL_IP_HEADER: X-Real-IP
-      KONG_DATABASE: "off"
+      KONG_DATABASE: null <span class="tok-comment"># TODO 2: chạy không database</span>
       KONG_DECLARATIVE_CONFIG: /etc/kong/kong.yml
       KONG_PROXY_LISTEN: "0.0.0.0:8000"
-      <span class="tok-comment"># Khoá Admin API chặt vào loopback nội bộ container — CẤM mở 8001 ra 0.0.0.0</span>
-      KONG_ADMIN_LISTEN: "127.0.0.1:8001"
-      KONG_ADMIN_GUI_LISTEN: "off"
-      <span class="tok-comment"># Status API xuất /status/ready và /metrics CHỈ trong mạng vận hành nội bộ</span>
-      KONG_STATUS_LISTEN: "0.0.0.0:8100"
-      KONG_PROXY_ACCESS_LOG: /dev/stdout
-      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_LISTEN: null <span class="tok-comment"># TODO 3: ai được chạm vào Admin API?</span>
+      KONG_STATUS_LISTEN: null <span class="tok-comment"># TODO 4: /status/ready và /metrics nằm ở đâu?</span>
+      KONG_TRUSTED_IPS: null <span class="tok-comment"># TODO 5: thiếu dòng này thì mọi người dùng chung một hạn mức theo IP. Vì sao?</span>
+      KONG_REAL_IP_HEADER: null <span class="tok-comment"># TODO 5</span>
     volumes:
       - ./kong.yml:/etc/kong/kong.yml:ro
-    networks: [edge-net, backend-private, ops-net]
-    depends_on: [redis]
+    networks: [] <span class="tok-comment"># TODO 1</span>
 
   kong-2:
     &lt;&lt;: *kong-base
 
   redis:
     image: redis:7-alpine
-    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
-    networks: [backend-private]
+    <span class="tok-comment"># TODO 6: giới hạn bộ nhớ và bỏ gì khi đầy</span>
+    networks: [] <span class="tok-comment"># TODO 1</span>
 
-  <span class="tok-comment"># Backend nằm trong mạng riêng — KHÔNG khai báo ports: ra máy chủ (chặn gọi vòng)</span>
-  rooms-service:
-    build: ./services/rooms-node
-    environment:
-      PORT: "3001"
-      GATEWAY_EDGE_SECRET: "change-me-in-vault-or-secret-file"
-    networks: [backend-private]
-
-  booking-v1:
-    build: ./services/booking-spring
-    environment:
-      APP_VERSION: "v1"
-      SERVER_PORT: "8081"
-      GATEWAY_EDGE_SECRET: "change-me-in-vault-or-secret-file"
-    networks: [backend-private]
-
-  booking-v2:
-    build: ./services/booking-spring
-    environment:
-      APP_VERSION: "v2"
-      SERVER_PORT: "8082"
-      GATEWAY_EDGE_SECRET: "change-me-in-vault-or-secret-file"
-    networks: [backend-private]
-
-  prometheus:
-    image: prom/prometheus:v2.55.1
-    volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
-    ports:
-      - "127.0.0.1:9090:9090"
-    networks: [ops-net, ops-host]
-
-  grafana:
-    image: grafana/grafana:11.3.0
-    ports:
-      - "127.0.0.1:3000:3000"
-    networks: [ops-net, ops-host]
+  <span class="tok-comment"># TODO 7: rooms-service (3001), booking-v1 (8081), booking-v2 (8082). Khoá nào KHÔNG được xuất hiện ở đây?</span>
+  <span class="tok-comment"># TODO 8: prometheus và grafana, chỉ mở cho chính máy bạn</span>
 
 networks:
   edge-net:
-  backend-private:
-    internal: true
-  ops-net:
-    internal: true
-  <span class="tok-comment"># Prometheus/Grafana cần một mạng thường: container chỉ nằm trong mạng internal thì ports: không có tác dụng</span>
-  ops-host:</code></pre>
+  backend-private: <span class="tok-comment"># TODO 9: khoá nào cắt mạng này khỏi Internet?</span>
+  ops-net: <span class="tok-comment"># TODO 9</span></code></pre>
+</details>
 
-<p>Tạo tệp <code>nginx-lb.conf</code> đặt cạnh <code>docker-compose.yml</code> để <code>edge-lb</code> chia tải sang cả hai node Kong:</p>
-<pre><code class="language-text"><span class="tok-comment"># nginx-lb.conf — mount vào edge-lb tại /etc/nginx/conf.d/default.conf</span>
+<p>Viết tệp <code>nginx-lb.conf</code> đặt cạnh <code>docker-compose.yml</code> để <code>edge-lb</code> chia tải sang cả hai node Kong:</p>
+<ul>
+  <li>Lời gọi được chia luân phiên cho cả hai node.</li>
+  <li>Kong thấy địa chỉ của khách thật, không phải địa chỉ của bộ cân bằng tải.</li>
+</ul>
+<details><summary><strong>Gợi ý — khung nginx-lb.conf có TODO</strong></summary>
+<pre><code class="language-nginx"><span class="tok-comment"># nginx-lb.conf — khung</span>
 upstream kong_cluster {
-    server kong-1:8000;
-    server kong-2:8000;
+    <span class="tok-comment"># TODO 1: cả hai node gateway</span>
 }
 
 server {
     listen 8000;
 
     location / {
-        proxy_pass http://kong_cluster;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
+        <span class="tok-comment"># TODO 2: chuyển request cho nhóm ở trên</span>
+        <span class="tok-comment"># TODO 3: báo cho Kong địa chỉ thật của khách và giao thức</span>
     }
 }</code></pre>
+</details>
 <p><strong>Trước khi chạy <code>docker compose up</code>:</strong> nhớ tạo sẵn tệp <code>./nginx-lb.conf</code> cùng thư mục với <code>docker-compose.yml</code> (nếu thiếu, Docker sẽ tự tạo một thư mục rỗng <code>./nginx-lb.conf</code> khiến <code>edge-lb</code> lỗi ngay lúc khởi động), đồng thời chuẩn bị sẵn mã nguồn + <code>Dockerfile</code> (hoặc dịch vụ giả lập HTTP gọn nhẹ) trong <code>./services/rooms-node</code> (lắng nghe cổng <code>:3001</code>) và <code>./services/booking-spring</code> (lắng nghe theo <code>SERVER_PORT</code> <code>8081</code>/<code>8082</code> và mở <code>GET /actuator/health</code> trả <code>200</code> để health check chủ động của Kong đánh dấu cả hai target khoẻ mạnh).</p>
 
 <h4>4.2. <code>kong.yml</code> — Tệp cấu hình khai báo DB-less (<code>_format_version: "3.0"</code>)</h4>
-<p>Chú ý ba chốt bảo mật cố ý trong tệp này: (1) plugin <code>jwt</code> khai báo rõ <code>claims_to_verify: [exp]</code> và đặt rỗng <code>uri_param_names: []</code> để token không bao giờ lọt vào URL và access log; (2) <code>request-transformer</code> xoá sạch header <code>X-User-Id</code>/<code>X-User-Role</code> giả mạo và chèn mã bí mật nội bộ của cổng; (3) <code>proxy-cache</code> CHỈ gắn trên <code>rooms-list-route</code>, tuyệt đối không gắn toàn cục.</p>
+<p>Ba điểm bảo mật quyết định tệp này tốt hay không: token không bao giờ nằm trong URL hay log, không bao giờ tin header do khách gửi, và không bao giờ cache câu trả lời riêng tư.</p>
 
-<pre><code class="language-yaml">_format_version: "3.0"
+<ul>
+  <li><code>deck file validate kong.yml</code> xanh.</li>
+  <li><code>/rooms</code>: 120 lượt mỗi phút theo IP, Redis tắt vẫn mở, cache 30 giây.</li>
+  <li><code>/bookings</code>: phải có JWT hợp lệ, 30 lượt mỗi phút theo consumer, Redis tắt thì đóng, không bao giờ cache.</li>
+  <li>Tỉ lệ chia là 90 và 10, và chỉ cần đổi một con số là quay lui được.</li>
+</ul>
+<details><summary><strong>Gợi ý — khung kong.yml có TODO</strong></summary>
+<pre><code class="language-yaml"><span class="tok-comment"># kong.yml — khung</span>
+_format_version: "3.0"
 _transform: true
 
 upstreams:
   - name: booking-upstream
     algorithm: round-robin
-    healthchecks:
-      active:
-        http_path: /actuator/health
-        healthy:
-          interval: 5
-          successes: 2
-        unhealthy:
-          interval: 5
-          http_failures: 3
-      passive:
-        unhealthy:
-          http_failures: 3
-          http_statuses: [500, 502, 503, 504]
+    healthchecks: null <span class="tok-comment"># TODO 1: kiểm chủ động ở /actuator/health, và kiểm thụ động theo 5xx</span>
     targets:
       - target: booking-v1:8081
-        weight: 90
-      <span class="tok-comment"># Canary 10% trên Kong 3.9 OSS; đổi về weight: 0 để quay lui tức thì</span>
+        weight: null <span class="tok-comment"># TODO 2: 10% lưu lượng đi sang v2</span>
       - target: booking-v2:8082
-        weight: 10
+        weight: null <span class="tok-comment"># TODO 2: và giá trị nào là quay lui?</span>
 
 services:
   - name: rooms-service
     url: http://rooms-service:3001
-    connect_timeout: 2000
-    read_timeout: 5000
     routes:
       - name: rooms-list-route
         paths: ["/api/v1/rooms"]
@@ -2319,34 +2385,14 @@ services:
         strip_path: false
     plugins:
       - name: request-transformer
-        config:
-          remove:
-            headers: ["X-User-Id", "X-User-Role", "X-Gateway-Secret"]
-          add:
-            headers: ["X-Gateway-Secret:change-me-in-vault-or-secret-file"]
+        config: null <span class="tok-comment"># TODO 3: gỡ header nào, thêm header nào?</span>
       - name: rate-limiting
-        config:
-          minute: 120
-          policy: redis
-          redis_host: redis
-          redis_port: 6379
-          redis_timeout: 100
-          <span class="tok-comment"># Tuyến đọc danh mục công khai: giữ hoạt động nếu Redis khởi động lại</span>
-          fault_tolerant: true
+        config: null <span class="tok-comment"># TODO 4: bộ đếm dùng chung, timeout Redis ngắn. Redis tắt thì mở hay đóng?</span>
       - name: proxy-cache
-        config:
-          strategy: memory
-          request_method: ["GET", "HEAD"]
-          response_code: [200]
-          content_type: ["application/json", "application/json; charset=utf-8"]
-          cache_ttl: 30
-          cache_control: true
-          vary_headers: ["Accept-Language"]
+        config: null <span class="tok-comment"># TODO 5: memory, 30 giây, chỉ GET với 200. Header nào làm đổi câu trả lời?</span>
 
   - name: booking-service
     host: booking-upstream
-    connect_timeout: 2000
-    read_timeout: 8000
     routes:
       - name: bookings-protected-route
         paths: ["/api/v1/bookings"]
@@ -2354,65 +2400,31 @@ services:
         strip_path: false
     plugins:
       - name: jwt
-        config:
-          claims_to_verify: ["exp"]
-          uri_param_names: []
-          header_names: ["Authorization"]
-      - name: request-transformer
-        config:
-          remove:
-            headers: ["X-User-Id", "X-User-Role", "X-Gateway-Secret"]
-          add:
-            headers: ["X-Gateway-Secret:change-me-in-vault-or-secret-file"]
-      - name: rate-limiting
-        config:
-          minute: 30
-          policy: redis
-          <span class="tok-comment"># Kong OSS đếm theo consumer đã đăng ký (khớp qua JWT iss), KHÔNG tự tách theo JWT sub</span>
-          limit_by: consumer
-          redis_host: redis
-          redis_port: 6379
-          redis_timeout: 100
-          <span class="tok-comment"># Tuyến ghi nhạy cảm: đóng cửa (HTTP 500) khi mất kết nối Redis</span>
-          fault_tolerant: false
+        config: null <span class="tok-comment"># TODO 6: kiểm exp, và không bao giờ nhận token từ URL</span>
+      <span class="tok-comment"># TODO 7: làm sạch header và rate limiting lần nữa. Khác tuyến công khai ở đâu?</span>
+      <span class="tok-comment"># TODO 8: plugin nào không bao giờ được xuất hiện ở khối này?</span>
 
-consumers:
-  <span class="tok-comment"># Plugin jwt của Kong OSS khớp claim iss trong JWT với jwt_secrets[].key.</span>
-  <span class="tok-comment"># Mỗi consumer cần một iss/key riêng mới có hạn mức 30 lượt/phút tách biệt;</span>
-  <span class="tok-comment"># nếu mọi sinh viên dùng chung một IdP iss, cần tự đếm theo sub bằng post-function/Lua (xem lưu ý bên dưới).</span>
-  - username: sv-khanh
-    jwt_secrets:
-      - key: "labflow-id-sv-khanh-2026"
-        algorithm: RS256
-        rsa_public_key: "&lt;PASTE certs/labflow-jwt-pub.pem HERE&gt;"
+consumers: [] <span class="tok-comment"># TODO 9: mỗi issuer một consumer, kèm khoá công khai RS256</span>
 
-plugins:
-  - name: correlation-id
-    config:
-      header_name: X-Correlation-ID
-      generator: uuid#counter
-      echo_downstream: true
-  - name: prometheus
-    config:
-      status_code_metrics: true
-      latency_metrics: true
-      upstream_health_metrics: true
-      per_consumer: false
-  - name: file-log
-    config:
-      path: /dev/stdout</code></pre>
+plugins: [] <span class="tok-comment"># TODO 10: correlation-id, prometheus, và log không chứa header Authorization</span></code></pre>
+</details>
 
-<p><strong>Giới hạn quan trọng của Kong 3.9 OSS — <code>jwt</code> + <code>limit_by: consumer</code> so với hạn mức theo từng <code>sub</code>:</strong> Plugin <code>jwt</code> trên Kong OSS ánh xạ token vào consumer bằng cách đối chiếu claim <code>iss</code> của JWT (mặc định <code>key_claim_name: iss</code>) với trường <code>consumers[].jwt_secrets[].key</code>. Nếu bạn khai báo một consumer dùng chung <code>iss</code> của IdP (ví dụ <code>key: "labflow-id-rs256-key-2026"</code>), <strong>mọi sinh viên mang cùng <code>iss</code> đó sẽ bị gộp vào chung một hạn mức 30 lượt/phút của đúng một consumer đó</strong> (còn token mang <code>iss</code> khác chưa đăng ký sẽ nhận <code>401</code>) — Kong OSS <em>không</em> tự tách hạn mức theo claim <code>sub</code>. Khi chạy Kong 3.9 OSS, bạn có hai hướng xử lý rõ ràng: (1) cấp cho mỗi consumer một <code>iss</code>/<code>key</code> riêng biệt (phù hợp cho từng ứng dụng/đối tác B2B, hoặc tập nhỏ như <code>labflow-id-sv-khanh-2026</code>), hoặc (2) nếu toàn bộ sinh viên dùng chung một IdP <code>iss</code>, dùng <code>jwt</code> để xác minh chữ ký RS256 + hạn <code>exp</code> rồi tự đếm hạn mức theo claim <code>sub</code> trên Redis bằng <code>post-function</code>/Lua tuỳ chỉnh (đúng cách Demo 1 đếm theo <code>rl:bookings:sub</code>) — hoặc dùng bản thương mại <code>openid-connect</code> + <code>rate-limiting-advanced</code>.</p>
-<p><strong>Lưu ý về tên trường Redis và truyền claim trên Kong 3.x:</strong> Bản <code>kong:3.9</code> OSS vẫn nhận các trường phẳng <code>redis_host</code>, <code>redis_port</code>, <code>redis_timeout</code> như trên, nhưng đó là cách viết tắt đã bị đánh dấu lỗi thời; dạng lồng <code>config.redis.host</code>, <code>.port</code>, <code>.timeout</code> dùng ở <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-3-5-lab">Lab 3</a> mới là cách viết hiện hành. Bạn luôn đối chiếu đúng phiên bản ảnh Docker đang chạy. Ngoài ra, trên Kong 3.9 OSS, plugin <code>jwt</code> kiểm xong sẽ gắn <code>X-Consumer-Username</code> — nếu muốn rút thêm các trường tuỳ chỉnh trong JWT như <code>sub</code> và <code>role</code> thành <code>X-User-Id</code>/<code>X-User-Role</code> (Mẫu B ở <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-2-jwt">Bài 2.2</a>), bạn ghép thêm một đoạn nhỏ trong <code>post-function</code> hoặc cho service Spring Boot đọc claim từ token đã được cổng xác minh.</p>
+<p><strong>Giới hạn quan trọng của Kong 3.9 OSS — <code>jwt</code> + <code>limit_by: consumer</code> so với hạn mức theo từng <code>sub</code>:</strong> Plugin <code>jwt</code> trên Kong OSS ánh xạ token vào consumer bằng cách đối chiếu claim <code>iss</code> của JWT (mặc định <code>key_claim_name: iss</code>) với trường <code>consumers[].jwt_secrets[].key</code>. Nếu bạn khai báo một consumer dùng chung <code>iss</code> của IdP (ví dụ <code>key: "labflow-id-rs256-key-2026"</code>), <strong>mọi sinh viên mang cùng <code>iss</code> đó sẽ bị gộp vào chung một hạn mức 30 lượt/phút của đúng một consumer đó</strong> (còn token mang <code>iss</code> khác chưa đăng ký sẽ nhận <code>401</code>) — Kong OSS <em>không</em> tự tách hạn mức theo claim <code>sub</code>. Khi chạy Kong 3.9 OSS, bạn có hai hướng xử lý rõ ràng: (1) cấp cho mỗi consumer một <code>iss</code>/<code>key</code> riêng biệt (phù hợp cho từng ứng dụng/đối tác B2B, hoặc tập nhỏ như <code>labflow-id-sv-khanh-2026</code>), hoặc (2) nếu toàn bộ sinh viên dùng chung một IdP <code>iss</code>, dùng <code>jwt</code> để xác minh chữ ký RS256 + hạn <code>exp</code> rồi tự đếm hạn mức theo claim <code>sub</code> trên Redis bằng <code>post-function</code>/Lua tuỳ chỉnh (như bạn đã làm ở Phần 1) — hoặc dùng bản thương mại <code>openid-connect</code> + <code>rate-limiting-advanced</code>.</p>
+<p><strong>Lưu ý về tên trường Redis và truyền claim trên Kong 3.x:</strong> Bản <code>kong:3.9</code> OSS vẫn nhận các trường phẳng <code>redis_host</code>, <code>redis_port</code>, <code>redis_timeout</code>, nhưng đó là cách viết tắt đã bị đánh dấu lỗi thời; dạng lồng <code>config.redis.host</code>, <code>.port</code>, <code>.timeout</code> dùng ở <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-3-5-lab">Lab 3</a> mới là cách viết hiện hành. Bạn luôn đối chiếu đúng phiên bản ảnh Docker đang chạy. Ngoài ra, trên Kong 3.9 OSS, plugin <code>jwt</code> kiểm xong sẽ gắn <code>X-Consumer-Username</code> — nếu muốn rút thêm các trường tuỳ chỉnh trong JWT như <code>sub</code> và <code>role</code> thành <code>X-User-Id</code>/<code>X-User-Role</code> (Mẫu B ở <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-2-jwt">Bài 2.2</a>), bạn ghép thêm một đoạn nhỏ trong <code>post-function</code> hoặc cho service Spring Boot đọc claim từ token đã được cổng xác minh.</p>
 
 <h4>4.3. <code>prometheus.yml</code> + 4 truy vấn Grafana RED + lệnh kiểm chứng</h4>
-<pre><code class="language-yaml"><span class="tok-comment"># prometheus.yml — cào chỉ số từ cả hai node Kong qua mạng nội bộ ops-net</span>
+<ul>
+  <li>Cả hai node hiện <code>UP</code> ở <code>http://127.0.0.1:9090/targets</code>.</li>
+</ul>
+<details><summary><strong>Gợi ý — khung prometheus.yml có TODO</strong></summary>
+<pre><code class="language-yaml"><span class="tok-comment"># prometheus.yml — khung</span>
 global:
   scrape_interval: 15s
 scrape_configs:
   - job_name: kong-gateway
     static_configs:
-      - targets: ["kong-1:8100", "kong-2:8100"]</code></pre>
+      - targets: [] <span class="tok-comment"># TODO: Status API của CẢ HAI node. Một node chỉ cho thấy một nửa lưu lượng</span></code></pre>
+</details>
 
 <pre><code class="language-text"># Bốn truy vấn PromQL cốt lõi cho Grafana RED Dashboard (Kong 3.9 OSS):
 # 1) Lưu lượng request mỗi giây (RPS) theo từng route
@@ -2427,7 +2439,7 @@ histogram_quantile(0.95, sum by (le, route) (rate(kong_upstream_latency_ms_bucke
 
 # 4) Số lượt bị chặn giới hạn (429) theo route — vẽ ở biểu đồ riêng khỏi 5xx SLO
 sum by (route) (rate(kong_http_requests_total{code="429"}[1m]))</code></pre>
-<p><strong>Mẹo tách biểu đồ <code>v1</code> và <code>v2</code> trên Kong 3.9 OSS:</strong> Plugin <code>prometheus</code> bản OSS gắn nhãn chỉ số theo <code>service</code> và <code>route</code> (không mặc định tách theo từng IP target để tránh bùng nổ lực lượng nhãn). Khi chạy canary bằng trọng số trên OSS, bạn ghép các biểu đồ RED cấp route của Kong với chỉ số theo phiên bản (ví dụ <code>http_server_requests_seconds</code>) cào trực tiếp từ <code>booking-v1</code> và <code>booking-v2</code> (hoặc tách service tạm) để cửa kiểm cô lập chính xác tỉ lệ lỗi của <code>v2</code> — đúng như nguyên lý Demo 2 ở trên.</p>
+<p><strong>Mẹo tách biểu đồ <code>v1</code> và <code>v2</code> trên Kong 3.9 OSS:</strong> Plugin <code>prometheus</code> bản OSS gắn nhãn chỉ số theo <code>service</code> và <code>route</code> (không mặc định tách theo từng IP target để tránh bùng nổ lực lượng nhãn). Khi chạy canary bằng trọng số trên OSS, bạn ghép các biểu đồ RED cấp route của Kong với chỉ số theo phiên bản (ví dụ <code>http_server_requests_seconds</code>) cào trực tiếp từ <code>booking-v1</code> và <code>booking-v2</code> (hoặc tách service tạm) để cửa kiểm cô lập chính xác tỉ lệ lỗi của <code>v2</code> — đúng như ở Phần 2.</p>
 
 <p>Khi tự dựng cụm Compose này trên máy cá nhân, bạn luôn kiểm cú pháp trước bằng <code>deck file validate kong.yml</code> rồi chạy loạt lệnh kiểm chứng sau (luôn gán token vào biến shell thay vì dán trực tiếp vào header):</p>
 
@@ -2463,7 +2475,7 @@ docker compose exec -T kong-2 curl -sS -X POST http://127.0.0.1:8001/config -F c
   <ol>
     <li><strong>Đi cửa sau bỏ qua lễ tân (OWASP API5 / API8:2023):</strong> Cấu hình Kong viết cực đẹp, nhưng container <code>booking-v1</code> vẫn mở cổng công khai hoặc quên kiểm <code>X-Gateway-Secret</code> / mTLS (TLS xác thực hai chiều). Kẻ xấu gửi thẳng <code>X-User-Role: admin</code> vào cổng <code>8081</code> và xoá sạch lịch đặt phòng của cả trường trong vài giây. <em>Cách phòng:</em> mạng riêng <code>internal: true</code> + backend bắt buộc xác minh danh tính gateway (mTLS hoặc bí mật nội bộ có xoay vòng).</li>
     <li><strong>Bán kính cháy lan cấu hình &amp; mặc định hở (bài học sự cố Meta ngày 04/10/2021):</strong> Theo báo cáo kỹ thuật chính thức của Meta (05/10/2021), một lệnh bảo trì định kỳ đã cắt kết nối mạng xương sống và công cụ kiểm duyệt có lỗi nên không chặn được, khiến máy chủ DNS tự rút quảng bá BGP trên toàn cầu. Trên API Gateway, đẩy một tệp <code>kong.yml</code> chưa kiểm thử (ví dụ quên <code>claims_to_verify</code>, sai tên host upstream, hoặc bật nhầm <code>proxy-cache</code> toàn cục) sẽ làm hỏng đồng loạt mọi tuyến API. <em>Cách phòng:</em> review PR trong Git + chạy <code>deck file validate</code> + chạy bộ nghiệm thu trên staging trước khi chạm production.</li>
-    <li><strong>Làm cạn Redis / bão phá cache (OWASP API4:2023):</strong> Kẻ xấu bắn hàng nghìn tham số truy vấn ngẫu nhiên (<code>?cb=1..9999</code>) để phá <code>proxy-cache</code> hoặc xả rác vào tuyến công khai nhằm làm nghẽn Redis. <em>Cách phòng:</em> ở phía Kong, chỉ cho phép danh sách tham số cố định trong <code>vary_query_params</code> của <code>proxy-cache</code>, đồng thời cấu hình <code>redis_timeout</code> ngắn (<code>100</code> ms) và <code>fault_tolerant</code> phân tầng theo tuyến (fail-open cho tuyến đọc công khai, fail-closed cho tuyến ghi bảo vệ) trên plugin <code>rate-limiting</code>; còn ở phía ứng dụng hoặc script Node.js dùng thư viện <code>ioredis</code> (như Demo 1 &amp; 3), đặt tuỳ chọn phía client <code>enableOfflineQueue: false</code> để lệnh lỗi thoát nhanh thay vì dồn ứ trong RAM khi mất Redis — kết hợp CDN/WAF ở biên cho các đợt tấn công lưu lượng lớn (sẽ học kỹ ở khoá <a href="/courses/ddos-protection">DDoS Protection</a>).</li>
+    <li><strong>Làm cạn Redis / bão phá cache (OWASP API4:2023):</strong> Kẻ xấu bắn hàng nghìn tham số truy vấn ngẫu nhiên (<code>?cb=1..9999</code>) để phá <code>proxy-cache</code> hoặc xả rác vào tuyến công khai nhằm làm nghẽn Redis. <em>Cách phòng:</em> ở phía Kong, chỉ cho phép danh sách tham số cố định trong <code>vary_query_params</code> của <code>proxy-cache</code>, đồng thời cấu hình <code>redis_timeout</code> ngắn (<code>100</code> ms) và <code>fault_tolerant</code> phân tầng theo tuyến (fail-open cho tuyến đọc công khai, fail-closed cho tuyến ghi bảo vệ) trên plugin <code>rate-limiting</code>; còn ở phía ứng dụng hoặc script Node.js dùng thư viện <code>ioredis</code> (như Phần 1 và Phần 3), đặt tuỳ chọn phía client <code>enableOfflineQueue: false</code> để lệnh lỗi thoát nhanh thay vì dồn ứ trong RAM khi mất Redis — kết hợp CDN/WAF ở biên cho các đợt tấn công lưu lượng lớn (sẽ học kỹ ở khoá <a href="/courses/ddos-protection">DDoS Protection</a>).</li>
   </ol>
 </div>
 
@@ -2519,14 +2531,14 @@ docker compose exec -T kong-2 curl -sS -X POST http://127.0.0.1:8001/config -F c
   <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Tách tuyến AI &amp; IoT theo chi phí và timeout</div><div class="lz-nsub">Gợi ý: đừng dùng chung read timeout (thời gian chờ đọc) và hạn mức cho tuyến tra cứu phòng nhanh (<code>GET /labs</code>) với tuyến trợ lý AI chạy lâu (<code>POST /ai/ask</code>); nhớ mốc Cloudflare cắt request quá ~100–125 giây (<code>524</code>) trên <code>cuongthai.com</code>.</div></div></div>
   <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Chọn đóng cửa (fail-closed) cho tuyến AI tốn tiền</div><div class="lz-nsub">Gợi ý: khi Redis sập, tuyến xem danh mục có thể mở cửa (fail-open), nhưng tuyến gọi LLM tốn tiền theo token nên đóng cửa (hoặc hạ về hạn mức cục bộ rất chặt) để một sự cố Redis không biến thành hoá đơn ngoài kiểm soát.</div></div></div>
   <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Phân hạng gói Free / Pro hoặc Sinh viên / Giảng viên</div><div class="lz-nsub">Gợi ý: ánh xạ claim JWT hoặc API key consumer sang các mức hạn mức khác nhau và tự kiểm tra khoá cache không trộn phản hồi giữa hai cấp quyền.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Tự viết bộ nghiệm thu 10 cổng kiểm cho repo của bạn</div><div class="lz-nsub">Gợi ý: phỏng theo <code>03-capstone-acceptance-suite.mjs</code> để bắn vào đúng các tuyến API của dự án bạn, lưu lại log chạy đạt 10/10 kèm ảnh chụp Grafana vào <code>docs/capstone-report.md</code>.</div></div></div>
+  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Tự viết bộ nghiệm thu 10 cổng kiểm cho repo của bạn</div><div class="lz-nsub">Gợi ý: dùng bộ kiểm bạn viết ở Phần 3 để bắn vào đúng các tuyến API của dự án bạn, lưu lại log chạy đạt 10/10 kèm ảnh chụp Grafana vào <code>docs/capstone-report.md</code>.</div></div></div>
   <div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">Viết sẵn sổ tay ứng cứu (RUNBOOK.md) 1 trang</div><div class="lz-nsub">Gợi ý: ghi rõ hệ thống bị ảnh hưởng gì khi Kong, Redis hay <code>booking-v2</code> gặp sự cố và đúng lệnh quay lui — chỉ một tệp này cũng đủ giúp repo đồ án của bạn ghi điểm mạnh khi đi phỏng vấn thực tập.</div></div></div>
 </div>
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
   <li><strong>Mọi cấu hình gateway nằm trong Git và có người review:</strong> Đội vận hành không bao giờ bấm tay trực tiếp trên giao diện Kong Manager ở production. Mọi route, trọng số upstream và plugin đều nằm trong <code>kong.yml</code> trên Git, qua CI kiểm bằng <code>deck file validate</code> + quét bí mật lọt và bắt buộc có đồng nghiệp duyệt Pull Request trước khi gộp.</li>
-  <li><strong>Chạy thử trên staging kèm bộ nghiệm thu tự động trước khi chạm production:</strong> Mọi thay đổi được đẩy lên môi trường staging trước; bộ kiểm tự động giống Demo 3 phải xanh cả happy path lẫn các ca chặn bảo mật <code>401</code>/<code>403</code>/<code>429</code> mới được phép triển khai sang production.</li>
+  <li><strong>Chạy thử trên staging kèm bộ nghiệm thu tự động trước khi chạm production:</strong> Mọi thay đổi được đẩy lên môi trường staging trước; bộ kiểm tự động như ở Phần 3 phải xanh cả happy path lẫn các ca chặn bảo mật <code>401</code>/<code>403</code>/<code>429</code> mới được phép triển khai sang production.</li>
   <li><strong>Admin API và Status API tuyệt đối không mở ra Internet:</strong> Cổng quản trị (<code>8001</code>) tắt hẳn (khi chạy DB-less GitOps) hoặc chỉ cho gọi qua loopback / đường hầm SSH / proxy nội bộ mTLS; cổng Status (<code>8100</code>) chỉ cho Prometheus cào trong mạng nội bộ.</li>
   <li><strong>Mỗi client một danh tính có hạn và thu hồi được:</strong> Ứng dụng web, app điện thoại và từng đối tác có consumer riêng kèm JWT ngắn hạn hoặc API key xoay vòng gối đầu, đảm bảo thu hồi một khoá bị lộ không làm gián đoạn các client khác.</li>
   <li><strong>Theo dõi p95 và tỉ lệ 5xx theo từng route và từng phiên bản:</strong> Hệ thống cảnh báo chỉ đánh thức người trực khi <code>5xx</code> hoặc độ trễ <code>p95</code> vượt ngưỡng trên từng tuyến; các đợt tăng mã <code>429</code> được đặt ở biểu đồ giám sát lạm dụng riêng để không báo động giả "sập hệ thống".</li>
@@ -2559,12 +2571,12 @@ docker compose exec -T kong-2 curl -sS -X POST http://127.0.0.1:8001/config -F c
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok">
   <ol>
-    <li><strong>Chạy Demo 1 và quan sát sự tách biệt giữa Redis chung với RAM riêng trên 2 node:</strong> Chạy <code>node chay/api-gateway-9-2-capstone/01-capstone-gateway-full-pipeline.mjs</code> (hoặc bật Redis bằng Docker rồi chạy với <code>REDIS_PORT=6379</code>). Kiểm tra rằng các lượt #6–#8 qua cả <code>gw-1</code> và <code>gw-2</code> đều trả <code>429</code> kèm <code>retry-after</code>, trong khi <code>GET /rooms</code> có 2 lượt <code>MISS</code> (mỗi node ấm RAM một lần) rồi chuyển sang 2 lượt <code>HIT</code> dưới 1 mili-giây.</li>
-    <li><strong>Kích hoạt cửa kiểm quay lui Canary ở Demo 2:</strong> Chạy <code>node chay/api-gateway-9-2-capstone/02-capstone-canary-dashboard-va-rollback.mjs</code>. Đối chiếu tỉ lệ lỗi tổng Chặng 2 (<code>5.0%</code>) với tỉ lệ lỗi riêng của <code>v2</code> (<code>50.0%</code>), sau đó thử hạ ngưỡng độ trễ trong hàm <code>evaluateCanaryGate()</code> xuống <code>p95 &gt; 10</code> rồi chạy lại để thấy cửa kiểm cũng tự quay lui khi <code>v2</code> bị chậm.</li>
-    <li><strong>Cố tình làm hỏng một chốt bảo mật ở Demo 3 rồi sửa lại:</strong> Chạy <code>node chay/api-gateway-9-2-capstone/03-capstone-acceptance-suite.mjs</code> để thấy <code>10/10 PASS</code>. Tiếp theo, tạm thay dòng <code>cleanHeaders['x-user-role'] = payload.role;</code> bằng <code>cleanHeaders['x-user-role'] = req.headers['x-user-role'] || payload.role;</code> để giả lập quên gột header giả từ client (hoặc tạm tắt bước kiểm <code>x-gateway-secret</code> ở <code>bookV1</code>), chạy lại và xác nhận cổng <code>#03</code> (hoặc <code>#04</code>) lập tức báo đỏ — sau đó khôi phục lại mã chuẩn.</li>
-    <li><strong>Hoàn thiện bộ tệp Capstone cho dự án của bạn:</strong> Chép đủ bốn tệp cấu hình ở Mục 4 (<code>docker-compose.yml</code>, <code>nginx-lb.conf</code>, <code>kong.yml</code> và <code>prometheus.yml</code>) vào kho mã của bạn, chuẩn bị sẵn mã nguồn + <code>Dockerfile</code> (hoặc dịch vụ giả lập HTTP gọn nhẹ mở <code>:3001</code>, <code>:8081</code>, <code>:8082</code> và <code>/actuator/health</code>) trong <code>./services/rooms-node</code> và <code>./services/booking-spring</code> trước khi chạy <code>docker compose up</code> (hoặc tuỳ biến cho LabFlow AI theo 5 gợi ý ở Mục 5), kiểm cú pháp bằng <code>deck file validate kong.yml</code> nếu có cài <code>decK</code>, rồi chốt khoá bằng <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-9-3-quiz">Bài 9.3 — Bài kiểm tra cuối khoá</a>. Sau khoá này, bạn có thể đi tiếp theo <a href="/roadmap/backend">Lộ trình Backend</a> và <a href="/roadmap/system-design">Lộ trình System Design</a> (cùng các khoá tiếp theo như <a href="/courses/distributed-systems">Distributed Systems</a> và <a href="/courses/software-architecture">Software Architecture</a>).</li>
-  </ol>
-  <p><strong>Đạt khi:</strong> Cả ba kịch bản chạy thoát sạch với mã lỗi <code>0</code>, Demo 3 in ra đúng dòng <code>TONG KET NGHIEM THU: 10/10 PASS — CAPSTONE READY FOR PRODUCTION</code>, phép thử cố tình phá ở Bước 3 làm đỏ đúng cổng <code>#03</code> hoặc <code>#04</code> trước khi xanh lại, và tệp <code>RUNBOOK.md</code> của bạn ghi rõ lựa chọn fail-open/fail-closed cùng quy trình quay lui cho đề tài đã chọn.</p>
+  <li><strong>Viết Phần 1 rồi so kết quả:</strong> chạy <code>node capstone/01-capstone-gateway-full-pipeline.mjs</code> với cổng Redis của bạn. Lượt 6 tới 8 phải trả <code>429</code> ở cả hai node, còn <code>GET /rooms</code> phải có hai lượt <code>MISS</code> rồi hai lượt <code>HIT</code>.</li>
+  <li><strong>Viết cửa kiểm canary ở Phần 2:</strong> chạy <code>node capstone/02-capstone-canary-dashboard-va-rollback.mjs</code>. So tỉ lệ lỗi cả tuyến (<code>5.0%</code>) với tỉ lệ lỗi riêng của <code>v2</code> (<code>50.0%</code>). Sau đó hạ giới hạn p95 của bạn xuống 10 ms và kiểm rằng <code>v2</code> chậm cũng làm cửa kiểm quay lui.</li>
+  <li><strong>Cố ý làm hỏng một cổng:</strong> khi bộ kiểm ở Phần 3 in <code>10/10 PASS</code>, tạm cho gateway nhận <code>X-User-Role</code> từ khách, hoặc tắt bước kiểm <code>X-Gateway-Secret</code> ở một backend. Cổng <code>#03</code> hoặc <code>#04</code> phải chuyển đỏ. Rồi trả lại như cũ.</li>
+  <li><strong>Dựng cụm Kong ở mục 4:</strong> điền bốn khung (<code>docker-compose.yml</code>, <code>nginx-lb.conf</code>, <code>kong.yml</code>, <code>prometheus.yml</code>) cho dự án của bạn, thêm các service hoặc dịch vụ HTTP giả lập nhỏ, kiểm bằng <code>deck file validate kong.yml</code>, chạy các lệnh ở 4.3, rồi chốt khoá bằng <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-9-3-quiz">Bài 9.3 — Bài kiểm tra cuối khoá</a>. Sau khoá này, bạn có thể đi tiếp theo <a href="/roadmap/backend">Lộ trình Backend</a> và <a href="/roadmap/system-design">Lộ trình System Design</a> (cùng các khoá tiếp theo như <a href="/courses/distributed-systems">Distributed Systems</a> và <a href="/courses/software-architecture">Software Architecture</a>).</li>
+</ol>
+  <p><strong>Đạt khi:</strong> Cả ba kịch bản chạy thoát sạch với mã lỗi <code>0</code>, bộ kiểm Phần 3 của bạn in <code>10/10 PASS</code>, phép thử cố tình phá ở Bước 3 làm đỏ đúng cổng <code>#03</code> hoặc <code>#04</code> trước khi xanh lại, và tệp <code>RUNBOOK.md</code> của bạn ghi rõ lựa chọn fail-open/fail-closed cùng quy trình quay lui cho đề tài đã chọn.</p>
 </div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>

@@ -5535,7 +5535,7 @@ Môi trường: darwin arm64 | Node v22.23.3 | MUTATION=none | WAIT_TIMEOUT_MS=4
   <li><strong>Requirement 2 (Lesson 6.2 — Spring Error Handling, <code>@RetryableTopic</code>, Version Guard &amp; Safe DLT Replay — 2.0 pts):</strong> Check 2 audits both independent Lesson 6.2 pipelines in one checklist: on the <code>DefaultErrorHandler</code> path, wire <code>DeadLetterPublishingRecoverer</code> (<code>0</code> lost records), classify non-retryable validation/deserialization errors (<code>0</code> wasted retries), resolve 6P &rarr; 3P DLT safely via <code>partition = -1</code> (<code>0</code> recovery errors), and use <code>DelegatingByTypeSerializer</code> with <code>byte[]</code> before <code>Object</code> (<code>0</code> corrupted bytes); on the separate non-blocking <code>@RetryableTopic</code> path (<code>0</code> blocked clean records), set <code>autoCreateTopics="false"</code>, <code>dltStrategy=FAIL_ON_ERROR</code>, and a Version Guard (<code>0</code> stale <code>v1</code> overwrites) — noting that real <code>@RetryableTopic</code> builds its own recoverer defaulting to <code>cr.partition()</code> (so pre-create both <code>-retry-*</code> and <code>-dlt</code> with <code>&ge; 6P</code>, or customize its recoverer factory — check your Spring Kafka version's docs); plus keep old exception headers stripped (<code>&le; 5,000 B</code> after 5 rounds — default in modern Spring Kafka, verify if using older versions or custom overrides) and filter/cap DLT replay (<code>0</code> re-entered poison pills).</li>
   <li><strong>Requirement 3 (Lesson 6.3 — Node.js KafkaJS, Graceful <code>SIGTERM</code> Shutdown &amp; TypeScript Boundary — 2.0 pts):</strong> Switch to <code>Partitioners.DefaultPartitioner</code> so Node matches Java's <code>murmur2</code> partitioning (<code>0/20</code> mismatch in the simulation's assumed hash check), batch producer writes (&le; <code>4</code> network round-trips for 24 events), consume with <code>eachBatch</code> + <code>autoCommit: false</code> + periodic <code>heartbeat()</code> (<code>0</code> session evictions), implement idempotent <code>SIGTERM</code> graceful shutdown with a <code>.unref()</code> watchdog strictly below Docker's 10s grace period (<code>0</code> <code>exit 137</code>, <code>0</code> shutdown duplicates) and exit on non-restartable <code>CRASH</code> (<code>0</code> zombie pods), handle <code>null</code> Tombstones safely (<code>0</code> null crashes), and validate raw JSON from <code>unknown</code> (<code>0</code> runtime type/<code>__proto__</code> corruptions).</li>
   <li><strong>Requirement 4 (Lesson 6.4 — Testcontainers KRaft, Async Polling, Log Isolation &amp; Mutation Checks — 2.0 pts):</strong> Run integration tests against a real KRaft Kafka container (<code>org.testcontainers.kafka.KafkaContainer</code> / <code>@testcontainers/kafka</code>), replace fixed <code>sleep()</code> with Awaitility / <code>waitUntil()</code> (<code>0/20</code> flaky), close the <code>latest</code> startup race via <code>waitForAssignment</code> / <code>GROUP_JOIN</code> or <code>earliest</code> (<code>0</code> missed first events), isolate append-only log tests via unique topic/group or <code>x-test-run-id</code> header (<code>0</code> cross-test leaks, <code>0</code> poison crashes), and verify mutation checks catch <code>2/2</code> injected bugs.</li>
-  <li><strong>Requirement 5 (Project Milestone 6 — Polyglot Spring Boot + Node.js Services &amp; Testcontainers Suite — 2.0 pts):</strong> Connect one Spring Boot service and one Node.js/TypeScript service over the same Kafka topic for your registered course-project topic, run the polyglot contract suite (<code>03-moc-6-labflow-polyglot-suite.ts</code>) across safe, unsafe, and mutation modes, document your architecture and Testcontainers verification in <code>docs/milestone-6-polyglot-services.md</code> + <code>docs/milestone-6-proof.txt</code>, and tag <code>milestone-6</code> in Git.</li>
+  <li><strong>Requirement 5 (Project Milestone 6 — Polyglot Spring Boot + Node.js Services &amp; Testcontainers Suite — 2.0 pts):</strong> Connect one Spring Boot service and one Node.js/TypeScript service over the same Kafka topic for your registered course-project topic, run the polyglot contract suite (<code>tests/polyglot-suite.ts</code>) across safe, unsafe, and mutation modes, document your architecture and Testcontainers verification in <code>docs/milestone-6-polyglot-services.md</code> + <code>docs/milestone-6-proof.txt</code>, and tag <code>milestone-6</code> in Git.</li>
 </ol>
 
 <h3>2. Starter Code — Run Immediately to See All 4 Checks FAIL</h3>
@@ -5612,7 +5612,192 @@ const TESTCONTAINERS_CONFIG = {
 };
 
 <span class="tok-comment">// ==================== AUTOMATED AUDITOR (DO NOT MODIFY BELOW) ====================</span>
-<span class="tok-comment">// Full runnable harness in chay/kafka-6-5-lab/01-khoi-dau-lab-6.mjs (check1..check4).</span></code></pre>
+<span class="tok-comment">// Paste the grader from the box below here.</span></code></pre>
+
+<details><summary><strong>Full grader for <code>01-khoi-dau-lab-6.mjs</code> (paste it under the TODO blocks, do not edit it)</strong></summary>
+<p>This part only measures your choices and prints PASS or FAIL.</p>
+<pre><code class="language-javascript">function fnvHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i &lt; str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h &gt;&gt;&gt; 0;
+}
+
+function legacyHash(str) {
+  let h = 5381;
+  for (let i = 0; i &lt; str.length; i++) {
+    h = (Math.imul(h, 33) ^ str.charCodeAt(i)) &gt;&gt;&gt; 0;
+  }
+  return h &gt;&gt;&gt; 0;
+}
+
+<span class="tok-comment">// Check 1</span>
+function check1SpringKafka(cfg) {
+  const PARTITIONS = 6;
+  const MAX_POLL_INTERVAL_MS = 300000;
+  const AVG_PROCESS_MS = 800;
+
+  const unhandledSendLoss = cfg.handleSendFuture ? 0 : 1;
+  const phantomEvents = cfg.sendAfterCommit ? 0 : 1;
+
+  <span class="tok-comment">// B) Startup &amp; Concurrency &amp; Poll Timeout</span>
+  const startupConflict = cfg.enableAutoCommit &amp;&amp; (cfg.ackMode === 'MANUAL' || cfg.ackMode === 'MANUAL_IMMEDIATE');
+  const totalThreads = cfg.pods * cfg.listenerConcurrency;
+  const activeThreads = Math.min(totalThreads, PARTITIONS);
+  const idleThreads = Math.max(0, totalThreads - PARTITIONS);
+  const worstBatchMs = cfg.maxPollRecords * AVG_PROCESS_MS;
+  const pollRebalanceRisk = worstBatchMs &gt;= MAX_POLL_INTERVAL_MS;
+
+  const lostOnCrash = cfg.ackOrder === 'before-db-write' ? 1 : 0;
+  const stuckTailLag = cfg.ackSkippedRecords ? 0 : 2;
+
+  const nodeJsonBroken = cfg.useTypeHeaders ? 1 : 0;
+  const forgedTypeAllowed = cfg.useTypeHeaders &amp;&amp; cfg.trustedPackages === '*' ? 1 : 0;
+  const poisonCrashLoop = cfg.wrapErrorHandlingDeserializer ? 0 : 1;
+
+  const pass =
+    unhandledSendLoss === 0 &amp;&amp;
+    phantomEvents === 0 &amp;&amp;
+    !startupConflict &amp;&amp;
+    activeThreads === PARTITIONS &amp;&amp;
+    idleThreads === 0 &amp;&amp;
+    !pollRebalanceRisk &amp;&amp;
+    lostOnCrash === 0 &amp;&amp;
+    stuckTailLag === 0 &amp;&amp;
+    nodeJsonBroken === 0 &amp;&amp;
+    forgedTypeAllowed === 0 &amp;&amp;
+    poisonCrashLoop === 0;
+
+  return {
+    pass,
+    summary: &#96;mất_gửi=&#36;{unhandledSendLoss} | phantom=&#36;{phantomEvents} | xung_đột_start=&#36;{startupConflict ? 'CO' : 'KHONG'} | luồng=&#36;{activeThreads}active/&#36;{idleThreads}idle | batch=&#36;{worstBatchMs}ms | mất_crash=&#36;{lostOnCrash} | lag_đuôi=&#36;{stuckTailLag} | lỗi_NodeJSON=&#36;{nodeJsonBroken} | lọt_TypeId=&#36;{forgedTypeAllowed} | crash_JSON=&#36;{poisonCrashLoop}&#96;,
+  };
+}
+
+<span class="tok-comment">// Check 2</span>
+function check2SpringErrorAndDlt(cfg) {
+  const lostRecords = cfg.useDeadLetterRecoverer ? 0 : 2;
+  const wastedRetries = cfg.classifyNonRetryable ? 0 : 9;
+  const recoverErrors = cfg.useDeadLetterRecoverer &amp;&amp; cfg.dltPartitionMode === 'verify-false-same-partition' ? 2 : 0;
+  const rawBytesCorrupted = cfg.useDeadLetterRecoverer &amp;&amp; cfg.dltSerializer !== 'delegating-byte-first' ? 1 : 0;
+
+  const blockedCleanRecords = cfg.retryStrategy === 'retryable-topic-non-blocking' ? 0 : 6;
+  const staleOverwrite = cfg.retryStrategy === 'retryable-topic-non-blocking' &amp;&amp; !cfg.versionGuardEnabled ? 1 : 0;
+  const dltLoopRisk = cfg.dltStrategy === 'ALWAYS_RETRY_ON_ERROR' ? 1 : 0;
+  const autoCreateViolations = cfg.retryableAutoCreateTopics ? 1 : 0;
+
+  const headerBytesAfter5Rounds = cfg.stripPreviousExceptionHeaders ? 4398 : 25562;
+  const reenteredPoisonPills =
+    cfg.replayFilterException === 'vn.labflow.SmtpTimeoutException' &amp;&amp; cfg.maxReplayCount &gt;= 1 &amp;&amp; cfg.maxReplayCount &lt;= 3
+      ? 0
+      : 2;
+
+  const pass =
+    lostRecords === 0 &amp;&amp;
+    wastedRetries === 0 &amp;&amp;
+    recoverErrors === 0 &amp;&amp;
+    rawBytesCorrupted === 0 &amp;&amp;
+    blockedCleanRecords === 0 &amp;&amp;
+    staleOverwrite === 0 &amp;&amp;
+    dltLoopRisk === 0 &amp;&amp;
+    autoCreateViolations === 0 &amp;&amp;
+    headerBytesAfter5Rounds &lt;= 5000 &amp;&amp;
+    reenteredPoisonPills === 0;
+
+  return {
+    pass,
+    summary: &#96;mất_tin=&#36;{lostRecords} | retry_thừa=&#36;{wastedRetries} | lỗi_pDLT=&#36;{recoverErrors} | hỏng_byte=&#36;{rawBytesCorrupted} | tin_bị_chặn=&#36;{blockedCleanRecords} | ghi_đè_v1=&#36;{staleOverwrite} | dlt_loop=&#36;{dltLoopRisk} | autoCreate=&#36;{autoCreateViolations} | header_5vòng=&#36;{headerBytesAfter5Rounds}B | replay_lọt_độc=&#36;{reenteredPoisonPills}&#96;,
+  };
+}
+
+<span class="tok-comment">// Check 3</span>
+function check3NodeKafkaJsBoundary(cfg) {
+  let crossLangMismatch = 0;
+  for (let i = 1; i &lt;= 20; i++) {
+    const key = &#96;BK-60&#36;{String(i).padStart(2, '0')}&#96;;
+    const javaPart = fnvHash(key) % 6;
+    const nodePart = (cfg.partitioner === 'DefaultPartitioner' ? fnvHash(key) : legacyHash(key)) % 6;
+    if (javaPart !== nodePart) crossLangMismatch++;
+  }
+
+  const batchSz = Math.max(1, Number(cfg.producerBatchSize) || 1);
+  const networkRoundTrips = Math.ceil(24 / batchSz);
+  const sessionEvictions = cfg.sendPeriodicHeartbeat ? 0 : 1;
+  const manualOffsetControl = cfg.consumerHandler === 'eachBatch' &amp;&amp; cfg.consumerAutoCommit === false;
+
+  const DOCKER_GRACE_MS = 10000;
+  const sigkillExit137 = !cfg.handleSigtermGracefully || cfg.shutdownTimeoutMs &gt;= DOCKER_GRACE_MS ? 1 : 0;
+  const duplicateAfterShutdown = cfg.handleSigtermGracefully ? 0 : 3;
+  const zombiePodOnCrash = cfg.exitOnNonRestartCrash ? 0 : 1;
+
+  const tombstoneCrashes = cfg.handleNullTombstone ? 0 : 1;
+  const runtimeCorruptions = cfg.tsValidationMode === 'runtime-unknown-guard' ? 0 : 2;
+
+  const pass =
+    crossLangMismatch === 0 &amp;&amp;
+    networkRoundTrips &lt;= 4 &amp;&amp;
+    sessionEvictions === 0 &amp;&amp;
+    manualOffsetControl &amp;&amp;
+    sigkillExit137 === 0 &amp;&amp;
+    duplicateAfterShutdown === 0 &amp;&amp;
+    zombiePodOnCrash === 0 &amp;&amp;
+    tombstoneCrashes === 0 &amp;&amp;
+    runtimeCorruptions === 0;
+
+  return {
+    pass,
+    summary: &#96;lệch_partition_JavaNode=&#36;{crossLangMismatch}/20 | roundTrip=&#36;{networkRoundTrips} | bị_đá_session=&#36;{sessionEvictions} | batchTay=&#36;{manualOffsetControl ? 'OK' : 'SAI'} | exit137=&#36;{sigkillExit137} | trùng_tắt=&#36;{duplicateAfterShutdown} | zombie=&#36;{zombiePodOnCrash} | crash_null=&#36;{tombstoneCrashes} | hỏng_kiểu_TS=&#36;{runtimeCorruptions}&#96;,
+  };
+}
+
+<span class="tok-comment">// Check 4</span>
+function check4TestcontainersAndMutation(cfg) {
+  const realBrokerUsed = cfg.brokerMode === 'testcontainers-kraft';
+  const flakyFailures = cfg.waitStrategy === 'awaitility-poll' ? 0 : 4;
+  const totalWaitMs = cfg.waitStrategy === 'awaitility-poll' ? 1320 : 2000;
+  const startupRaceMisses = cfg.startupRaceGuard === 'wait-assignment-or-earliest' ? 0 : 1;
+  const isolated =
+    cfg.testIsolationStrategy === 'unique-topic-per-test' || cfg.testIsolationStrategy === 'test-run-id-header';
+  const crossTestLeaks = isolated ? 0 : 8;
+  const poisonTestCrashes = isolated ? 0 : 2;
+  const mutationsCaught = realBrokerUsed &amp;&amp; cfg.runMutationChecks ? 2 : 0;
+
+  const pass =
+    realBrokerUsed &amp;&amp;
+    flakyFailures === 0 &amp;&amp;
+    startupRaceMisses === 0 &amp;&amp;
+    crossTestLeaks === 0 &amp;&amp;
+    poisonTestCrashes === 0 &amp;&amp;
+    mutationsCaught === 2;
+
+  return {
+    pass,
+    summary: &#96;broker=&#36;{cfg.brokerMode} | flaky=&#36;{flakyFailures}/20 (&#36;{totalWaitMs}ms) | mất_tin_đầu=&#36;{startupRaceMisses} | lọt_chéo=&#36;{crossTestLeaks} | crash_rác=&#36;{poisonTestCrashes} | bắt_đột_biến=&#36;{mutationsCaught}/2&#96;,
+  };
+}
+
+console.log('[MÔ PHỎNG — không phải Kafka thật]');
+console.log('=== Lab 6 (Khởi đầu): Kiểm toán Spring Boot + Node.js KafkaJS &amp; Testcontainers LabFlow (Ticket LF-601) ===&#92;n');
+
+const results = [
+  ['Kiểm tra 1 (Bài 6.1 — Spring KafkaTemplate, @KafkaListener, Concurrency, AckMode &amp; YAML)', check1SpringKafka(SPRING_KAFKA_CONFIG)],
+  ['Kiểm tra 2 (Bài 6.2 — Spring DefaultErrorHandler, @RetryableTopic, Version Guard &amp; DLT)', check2SpringErrorAndDlt(SPRING_ERROR_DLT_CONFIG)],
+  ['Kiểm tra 3 (Bài 6.3 — Node.js KafkaJS, DefaultPartitioner, Tắt êm SIGTERM &amp; TypeScript)', check3NodeKafkaJsBoundary(NODE_KAFKAJS_CONFIG)],
+  ['Kiểm tra 4 (Bài 6.4 — Testcontainers KRaft, Bỏ sleep, Cô lập test &amp; Đột biến)', check4TestcontainersAndMutation(TESTCONTAINERS_CONFIG)],
+];
+
+let passed = 0;
+for (const [label, r] of results) {
+  if (r.pass) passed++;
+  console.log(&#96;[&#36;{r.pass ? 'PASS' : 'FAIL'}] &#36;{label}&#96;);
+  console.log(&#96;       &#36;{r.summary}&#96;);
+}
+
+const score = (passed * 2).toFixed(1);
+console.log(&#96;&#92;nTỔNG KẾT LAB 6: &#36;{passed}/4 kiểm tra ĐẠT (&#36;{score}/8.0 điểm phần mã; cộng 2.0 điểm Mốc 6 = 10.0)&#96;);</code></pre>
+</details>
 
 <p>Real output when running <code>node chay/kafka-6-5-lab/01-khoi-dau-lab-6.mjs</code> on the authoring machine (<code>macOS arm64, Node v22.23.3</code> — deterministic counts on any machine):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
@@ -5682,27 +5867,22 @@ TỔNG KẾT LAB 6: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
   </tbody>
 </table>
 
-<p>Notice a realistic "peel-the-onion" debugging effect inside Check 2 above: initially, <code>lỗi_pDLT=0</code>, <code>hỏng_byte=0</code>, and <code>ghi_đè_v1=0</code> look clean only because DLT recovery and non-blocking retry are still turned <em>off</em>! The moment you turn on <code>useDeadLetterRecoverer: true</code> without changing <code>dltPartitionMode</code> and <code>dltSerializer</code>, the hidden traps pop right out (<code>lỗi_pDLT=2 | hỏng_byte=1</code>); and the moment you turn on <code>retryable-topic-non-blocking</code> without <code>versionGuardEnabled: true</code>, stale retry overwrites appear (<code>ghi_đè_v1=1</code>). Keep in mind that <code>01-khoi-dau-lab-6.mjs</code> combines checks for <em>both</em> Spring Kafka error pipelines into one config object — in real Spring Kafka, a <code>partition = -1</code> resolver on <code>DefaultErrorHandler</code> does <strong>not</strong> apply to <code>@RetryableTopic</code> (which constructs its own recoverer defaulting to <code>cr.partition()</code>, explained in Part B of the Reference Solution below).</p>
+<p>Notice a realistic "peel-the-onion" debugging effect inside Check 2 above: initially, <code>lỗi_pDLT=0</code>, <code>hỏng_byte=0</code>, and <code>ghi_đè_v1=0</code> look clean only because DLT recovery and non-blocking retry are still turned <em>off</em>! The moment you turn on <code>useDeadLetterRecoverer: true</code> without changing <code>dltPartitionMode</code> and <code>dltSerializer</code>, the hidden traps pop right out (<code>lỗi_pDLT=2 | hỏng_byte=1</code>); and the moment you turn on <code>retryable-topic-non-blocking</code> without <code>versionGuardEnabled: true</code>, stale retry overwrites appear (<code>ghi_đè_v1=1</code>). Keep in mind that <code>01-khoi-dau-lab-6.mjs</code> combines checks for <em>both</em> Spring Kafka error pipelines into one config object — in real Spring Kafka, a <code>partition = -1</code> resolver on <code>DefaultErrorHandler</code> does <strong>not</strong> apply to <code>@RetryableTopic</code> (which constructs its own recoverer defaulting to <code>cr.partition()</code>, see the note in the self-check section below).</p>
 
 <h3>3. Three-Tier Hints (Try First, Read One Tier at a Time)</h3>
-<p>Attempt all four <code>TODO</code> blocks in <code>01-khoi-dau-lab-6.mjs</code> before peeking. Use the map below to jump back to the exact Chapter 6 lesson if any rule feels blurry, then open Tier 1 &rarr; Tier 2 &rarr; Tier 3 one layer at a time:</p>
+<p>Edit a copy of the starter file and fix the TODO blocks yourself first. Open one hint at a time, and only when you are stuck.</p>
 
-<div class="lz-map">
-  <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Check 1 &rarr; Lesson 6.1 (Spring for Apache Kafka)</div><div class="lz-nsub">Handle <code>CompletableFuture&lt;SendResult&gt;</code>, avoid pre-commit dual writes, pair <code>enable.auto.commit=false</code> with <code>MANUAL_IMMEDIATE</code> (ack after DB + ack skipped tail), size <code>pods &times; concurrency &le; partitions</code> and <code>max.poll.records</code> within <code>max.poll.interval.ms</code>, and set <code>use.type.headers=false</code> + <code>ErrorHandlingDeserializer</code> for Node.js JSON.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Check 2 &rarr; Lesson 6.2 (Spring Error Handling, <code>@RetryableTopic</code> &amp; DLT)</div><div class="lz-nsub">On <code>DefaultErrorHandler</code>, wire <code>DeadLetterPublishingRecoverer</code> with <code>partition = -1</code> for 6P &rarr; 3P DLT and <code>DelegatingByTypeSerializer</code> (<code>byte[]</code> before <code>Object</code>), and mark permanent errors non-retryable; on the separate <code>@RetryableTopic</code> path, set <code>autoCreateTopics="false"</code> (pre-creating <code>-retry-*</code> and <code>-dlt</code> with &ge; 6P unless customizing its recoverer factory), <code>FAIL_ON_ERROR</code>, and a Version Guard, plus strip headers + filter/cap DLT replay.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Check 3 &rarr; Lesson 6.3 (Node.js with KafkaJS)</div><div class="lz-nsub">Use <code>Partitioners.DefaultPartitioner</code> for Java murmur2 parity, batch sends, run <code>eachBatch</code> + <code>autoCommit: false</code> + periodic <code>heartbeat()</code>, drain cleanly on <code>SIGTERM</code> inside Docker's grace window, exit on non-restartable <code>CRASH</code>, and validate <code>Buffer | null</code> from <code>unknown</code> instead of casting with <code>as</code>.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Check 4 &rarr; Lesson 6.4 (Testing with Testcontainers)</div><div class="lz-nsub">Test against a real KRaft <code>KafkaContainer</code>, replace <code>Thread.sleep()</code> with Awaitility / <code>waitUntil()</code>, guard the <code>latest</code> startup race, isolate tests on append-only logs (unique topic or <code>x-test-run-id</code>), and run mutation checks to prove tests catch real bugs.</div></div></div>
-</div>
-
-<p><strong>💡 Tier 1 Hint — Architectural reasoning (no exact option strings revealed yet):</strong></p>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
 <ul>
   <li><strong>TODO 1:</strong> Spring's <code>LoggingProducerListener</code> logs send errors, but your business code still never knows unless you attach a callback to <code>CompletableFuture</code>. Sending via <code>@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)</code> (<code>sendAfterCommit</code>) stops Phantom Events on DB rollback — though if the pod crashes between DB commit and <code>send()</code>, an event can still be lost until you adopt Transactional Outbox in <a href="/courses/kafka/learn?lessonSlug=kafka-7-3-outbox">Lesson 7.3</a>. Enabling <code>enable.auto.commit=true</code> with <code>MANUAL_IMMEDIATE</code> crashes Spring Kafka on boot with <code>IllegalStateException</code>. With 6 partitions and 2 pods, concurrency 6 spawns 12 threads — leaving 6 completely idle. And at 800 ms per record, <code>max.poll.records=500</code> takes 400 s, exceeding Kafka 4.x's default <code>max.poll.interval.ms=300,000 ms</code> (5 min) and triggering constant rebalances. Finally, Node.js producers never emit Java's <code>__TypeId__</code> header, so Spring consumers must turn type headers off and lock down <code>trusted.packages</code>.</li>
   <li><strong>TODO 2:</strong> Default <code>DefaultErrorHandler</code> runs <code>FixedBackOff(0L, 9L)</code> and logs+skips on failure — silently losing records! On the <code>DefaultErrorHandler</code> path, when routing a 6-partition topic to a 3-partition DLT, disabling partition verification causes out-of-range partition errors on partitions 3..5; a custom resolver returning <code>-1</code> avoids the trap cleanly. For corrupt raw JSON bytes captured by <code>ErrorHandlingDeserializer</code>, a plain <code>JsonSerializer</code> mangles <code>byte[]</code> — put <code>byte[].class</code> before <code>Object.class</code> in <code>DelegatingByTypeSerializer</code>. On the separate <code>@RetryableTopic</code> path, out-of-order retries require a Version Guard, and Spring Kafka creates a separate <code>DeadLetterPublishingRecoverer</code> via <code>DeadLetterPublishingRecovererFactory</code> (defaulting to <code>cr.partition()</code>, <em>not</em> reusing <code>DefaultErrorHandler</code>'s resolver) — so in production pre-create both <code>-retry-*</code> and <code>-dlt</code> with &ge; 6 partitions, or customize the retry-topic recoverer factory (e.g., via <code>RetryTopicConfigurationSupport.configureDeadLetterPublishingContainerFactory</code> — check the docs for your Spring Kafka version). For DLT replay, modern Spring Kafka strips previous exception headers by default (verify the default in your Spring Kafka version's docs), so header bloat happens on older versions or when someone explicitly configures <code>setStripPreviousExceptionHeaders(false)</code> — always keep stripping enabled and filter by <code>kafka_dlt-exception-fqcn</code> with a replay cap.</li>
   <li><strong>TODO 3:</strong> Qualitatively, KafkaJS's old <code>LegacyPartitioner</code> hashes differently from Java's <code>murmur2</code>, so Node and Spring publishing the same <code>bookingId</code> scatter events across different partitions! Note that our simulation uses two <strong>assumed placeholder hash functions</strong> (FNV vs djb2) purely to illustrate hash mismatch — the <code>12/20</code> count is produced by those assumed functions, not measured from real KafkaJS or Java clients. On Node's single event loop, a 35s task exceeds a 30s <code>sessionTimeout</code> unless you call <code>heartbeat()</code> periodically inside <code>eachBatch</code>. During deploy, Docker sends <code>SIGTERM</code> and kills with <code>SIGKILL</code> (<code>exit 137</code>) after 10s — your force-exit watchdog (<code>.unref()</code>) must fire <em>before</em> 10s (e.g., 8s) after stopping the loop, committing offsets, calling <code>consumer.disconnect()</code>, flushing producer sends, and closing DB pools. Never trust <code>as BookingEvent</code> or <code>msg.value!</code> on wire bytes.</li>
   <li><strong>TODO 4:</strong> Mocks cannot catch missing keys, wrong serializers, or broken DLT partition resolvers. Fixed <code>Thread.sleep(100ms)</code> flakes whenever CI CPU spikes to 180 ms. With Kafka 4.x's default <code>auto.offset.reset=latest</code>, producing before the consumer finishes group join drops the first message. Because Kafka logs are append-only, Spring's <code>@Transactional</code> rollback never deletes produced records — each test needs a unique topic/group or an <code>x-test-run-id</code> header filter.</li>
 </ul>
+</details>
 
-<p><strong>💡 Tier 2 Hint — Exact mapping between Lab 6 simulation fields and real Spring Kafka / KafkaJS / Testcontainers APIs:</strong></p>
+<details><summary><strong>Hint 2 of 3 — settings to use and lessons to reread</strong></summary>
+<p>Check 1 comes from <a href="/courses/kafka/learn?lessonSlug=kafka-6-1-spring-kafka">Lesson 6.1</a>, Check 2 from <a href="/courses/kafka/learn?lessonSlug=kafka-6-2-spring-loi">Lesson 6.2</a>, Check 3 from <a href="/courses/kafka/learn?lessonSlug=kafka-6-3-node-kafkajs">Lesson 6.3</a> and Check 4 from <a href="/courses/kafka/learn?lessonSlug=kafka-6-4-test">Lesson 6.4</a>. The fields map to real settings like this:</p>
 <table>
   <thead>
     <tr>
@@ -5721,25 +5901,57 @@ TỔNG KẾT LAB 6: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <tr><td><code>brokerMode</code> &amp; <code>waitStrategy</code></td><td><code>new KafkaContainer("apache/kafka-native:4.4.0")</code> + Awaitility / <code>waitUntil()</code></td><td>Real KRaft broker in Docker; poll condition every 50–100 ms up to bounded timeout instead of <code>sleep()</code>.</td></tr>
   </tbody>
 </table>
+</details>
 
-<p><strong>Connecting <code>ackOrder: 'after-db-write'</code> and <code>ackSkippedRecords: true</code> to real Spring Kafka code:</strong> here is exactly where <code>Acknowledgment.acknowledge()</code> sits inside a real <code>@KafkaListener</code> method:</p>
-<pre><code class="language-java">@KafkaListener(topics = "labflow.bookings", groupId = "labflow-notification-group", concurrency = "3")
-public void onBookingEvent(BookingEvent ev, Acknowledgment ack) {
-  if (repo.alreadyProcessed(ev.eventId())) {
-    ack.acknowledge(); <span class="tok-comment">// ackSkippedRecords: true -&gt; advance offset so tail lag never stalls</span>
-    return;
-  }
-  repo.upsertIfNewerVersion(ev.bookingId(), ev.eventType(), ev.version());
-  ack.acknowledge();   <span class="tok-comment">// ackOrder: 'after-db-write' -&gt; commit strictly AFTER durable DB write</span>
-}</code></pre>
-
-<p><strong>💡 Tier 3 Hint — Near-solution checklist (confirm your edits before scrolling to the reference solution):</strong></p>
-<ul>
-  <li><strong>TODO 1:</strong> <code>handleSendFuture: true</code>, <code>sendAfterCommit: true</code>, <code>enableAutoCommit: false</code>, <code>ackOrder: 'after-db-write'</code>, <code>ackSkippedRecords: true</code>, <code>listenerConcurrency: 3</code>, <code>maxPollRecords: 100</code> (any value where <code>maxPollRecords &times; 800 &lt; 300000</code>, i.e., &le; <code>374</code>), <code>useTypeHeaders: false</code>, <code>trustedPackages: 'vn.labflow.events'</code>, <code>wrapErrorHandlingDeserializer: true</code>.</li>
-  <li><strong>TODO 2:</strong> <code>useDeadLetterRecoverer: true</code>, <code>classifyNonRetryable: true</code>, <code>dltPartitionMode: 'resolver-minus-one'</code>, <code>dltSerializer: 'delegating-byte-first'</code>, <code>retryStrategy: 'retryable-topic-non-blocking'</code>, <code>retryableAutoCreateTopics: false</code>, <code>dltStrategy: 'FAIL_ON_ERROR'</code>, <code>versionGuardEnabled: true</code>, <code>stripPreviousExceptionHeaders: true</code>, <code>replayFilterException: 'vn.labflow.SmtpTimeoutException'</code>, <code>maxReplayCount: 2</code> (any <code>1..3</code>).</li>
-  <li><strong>TODO 3:</strong> <code>partitioner: 'DefaultPartitioner'</code>, <code>producerBatchSize: 6</code> (any &ge; <code>6</code>), <code>consumerHandler: 'eachBatch'</code>, <code>consumerAutoCommit: false</code>, <code>sendPeriodicHeartbeat: true</code>, <code>handleSigtermGracefully: true</code>, <code>shutdownTimeoutMs: 8000</code> (any &lt; <code>10000</code>), <code>exitOnNonRestartCrash: true</code>, <code>tsValidationMode: 'runtime-unknown-guard'</code>, <code>handleNullTombstone: true</code>.</li>
-  <li><strong>TODO 4:</strong> <code>brokerMode: 'testcontainers-kraft'</code>, <code>waitStrategy: 'awaitility-poll'</code>, <code>startupRaceGuard: 'wait-assignment-or-earliest'</code>, <code>testIsolationStrategy: 'unique-topic-per-test'</code> (or <code>'test-run-id-header'</code>), <code>runMutationChecks: true</code>.</li>
-</ul>
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>This frame has the right shape but no decisions. Replace each <code>undefined</code> with your value and be ready to explain it in one sentence. As it stands, the checks do not pass.</p>
+<pre><code class="language-javascript">const SPRING_KAFKA_CONFIG = {
+  handleSendFuture: undefined, <span class="tok-comment">// TODO: does your code learn that a send failed?</span>
+  sendAfterCommit: undefined, <span class="tok-comment">// TODO: what if the database rolls back after the send?</span>
+  enableAutoCommit: undefined, <span class="tok-comment">// TODO: can a timer and MANUAL_IMMEDIATE both commit?</span>
+  ackMode: 'MANUAL_IMMEDIATE',          <span class="tok-comment">// Keep 'MANUAL_IMMEDIATE' to commit after DB save</span>
+  ackOrder: undefined, <span class="tok-comment">// TODO: 'before-db-write' | 'after-db-write'</span>
+  ackSkippedRecords: undefined, <span class="tok-comment">// TODO: a duplicate is skipped. Is its offset done?</span>
+  pods: 2,                              <span class="tok-comment">// LabFlow runs 2 pods on labflow.bookings (6 partitions)</span>
+  listenerConcurrency: undefined, <span class="tok-comment">// TODO: pods x concurrency against 6 partitions</span>
+  maxPollRecords: undefined, <span class="tok-comment">// TODO: records x 800 ms must stay below 300000 ms</span>
+  useTypeHeaders: undefined, <span class="tok-comment">// TODO: does Node.js send a Java class name?</span>
+  trustedPackages: undefined, <span class="tok-comment">// TODO: which package may be turned into Java objects?</span>
+  wrapErrorHandlingDeserializer: undefined, <span class="tok-comment">// TODO: broken JSON fails before your listener runs. Who catches it?</span>
+};
+const SPRING_ERROR_DLT_CONFIG = {
+  useDeadLetterRecoverer: undefined, <span class="tok-comment">// TODO: what does the default error handler do with a failed record?</span>
+  classifyNonRetryable: undefined, <span class="tok-comment">// TODO: can a retry fix invalid data?</span>
+  dltPartitionMode: undefined, <span class="tok-comment">// TODO: 6 source partitions, 3 DLT partitions: 'verify-false-same-partition' | 'resolver-minus-one'</span>
+  dltSerializer: undefined, <span class="tok-comment">// TODO: raw broken bytes must arrive unchanged: 'plain-json' | 'delegating-byte-first'</span>
+  retryStrategy: undefined, <span class="tok-comment">// TODO: must clean records wait behind a failing one? 'blocking-retry' | 'retryable-topic-non-blocking'</span>
+  retryableAutoCreateTopics: undefined, <span class="tok-comment">// TODO: who creates topics in production?</span>
+  dltStrategy: undefined, <span class="tok-comment">// TODO: the DLT handler itself fails: 'ALWAYS_RETRY_ON_ERROR' | 'FAIL_ON_ERROR'</span>
+  versionGuardEnabled: undefined, <span class="tok-comment">// TODO: version 1 comes back after version 2</span>
+  stripPreviousExceptionHeaders: undefined, <span class="tok-comment">// TODO: do old stack traces pile up on every replay?</span>
+  replayFilterException: undefined, <span class="tok-comment">// TODO: which error is worth a replay? 'ALL' | 'vn.labflow.SmtpTimeoutException'</span>
+  maxReplayCount: undefined, <span class="tok-comment">// TODO: 1 to 3</span>
+};
+const NODE_KAFKAJS_CONFIG = {
+  partitioner: undefined, <span class="tok-comment">// TODO: Java and Node.js must choose the same partition: 'LegacyPartitioner' | 'DefaultPartitioner'</span>
+  producerBatchSize: undefined, <span class="tok-comment">// TODO: 24 events in at most 4 network calls</span>
+  consumerHandler: undefined, <span class="tok-comment">// TODO: 'eachMessage' | 'eachBatch'</span>
+  consumerAutoCommit: undefined, <span class="tok-comment">// TODO: who decides that a message is done?</span>
+  sendPeriodicHeartbeat: undefined, <span class="tok-comment">// TODO: one message takes 35 s, the session lasts 30 s</span>
+  handleSigtermGracefully: undefined, <span class="tok-comment">// TODO: what must happen before the pod stops?</span>
+  shutdownTimeoutMs: undefined, <span class="tok-comment">// TODO: Docker kills after 10000 ms</span>
+  exitOnNonRestartCrash: undefined, <span class="tok-comment">// TODO: is a pod with a dead consumer still useful?</span>
+  tsValidationMode: undefined, <span class="tok-comment">// TODO: does 'as' check anything at run time? 'unsafe-cast-as' | 'runtime-unknown-guard'</span>
+  handleNullTombstone: undefined, <span class="tok-comment">// TODO: what is the value of a tombstone?</span>
+};
+const TESTCONTAINERS_CONFIG = {
+  brokerMode: undefined, <span class="tok-comment">// TODO: 'mock-only' | 'testcontainers-kraft'</span>
+  waitStrategy: undefined, <span class="tok-comment">// TODO: what if the CI machine is slow? 'fixed-sleep-100ms' | 'awaitility-poll'</span>
+  startupRaceGuard: undefined, <span class="tok-comment">// TODO: the first event may be sent too early: 'none-latest' | 'wait-assignment-or-earliest'</span>
+  testIsolationStrategy: undefined, <span class="tok-comment">// TODO: a rollback never deletes Kafka records: 'shared-topic-no-filter' | 'unique-topic-per-test' | 'test-run-id-header'</span>
+  runMutationChecks: undefined, <span class="tok-comment">// TODO: how do you know the tests can fail?</span>
+};</code></pre>
+</details>
 
 <h3>4. Lab 6 Grading Rubric (10.0 Points Total)</h3>
 <table>
@@ -5834,15 +6046,61 @@ public void onBookingEvent(BookingEvent ev, Acknowledgment ack) {
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">1. Shared Wire Contract &amp; Compose</span><span class="lz-v"><code>docker-compose.yml</code> running <code>apache/kafka:4.4.0</code> (KRaft) + pre-created <code>labflow.bookings</code> (6P), <code>labflow.bookings-retry-*</code> (6P), and <code>labflow.bookings-dlt</code> (6P for <code>@RetryableTopic</code>; 3P only on the <code>DefaultErrorHandler</code> <code>partition=-1</code> path or a customized retry-topic recoverer factory) + clean UTF-8 JSON contract (no Java <code>__TypeId__</code>).</span></div>
   <div class="lz-layer"><span class="lz-k">2. Polyglot Services</span><span class="lz-v"><code>services/booking-node/</code> (TypeScript + KafkaJS producer &amp; IoT worker with <code>eachBatch</code>, <code>heartbeat()</code>, runtime validation, <code>SIGTERM</code>) + <code>services/notification-spring/</code> (Spring Boot <code>@RetryableTopic</code>, Version Guard, <code>DelegatingByTypeSerializer</code>, <code>@DltHandler</code>).</span></div>
-  <div class="lz-layer"><span class="lz-k">3. Testcontainers &amp; CI Gate</span><span class="lz-v">Java <code>KafkaContainer</code> (<code>apache/kafka-native:4.4.0</code>) + Awaitility AND Node <code>@testcontainers/kafka</code> + <code>waitUntil()</code> testing happy path, key ordering, duplicate idempotency, and poison pill &rarr; DLT — plus the runnable contract suite <code>03-moc-6-labflow-polyglot-suite.ts</code>.</span></div>
+  <div class="lz-layer"><span class="lz-k">3. Testcontainers &amp; CI Gate</span><span class="lz-v">Java <code>KafkaContainer</code> (<code>apache/kafka-native:4.4.0</code>) + Awaitility AND Node <code>@testcontainers/kafka</code> + <code>waitUntil()</code> testing happy path, key ordering, duplicate idempotency, and poison pill &rarr; DLT — plus your contract suite <code>tests/polyglot-suite.ts</code>.</span></div>
   <div class="lz-layer"><span class="lz-k">4. Proof &amp; Git Tag</span><span class="lz-v"><code>docs/milestone-6-polyglot-services.md</code> (architecture, failure matrix, shutdown sequence) + <code>docs/milestone-6-proof.txt</code> (Lab 6 <code>4/4 PASS</code>, Milestone 6 <code>6/6 PASS</code>, unsafe + mutation outputs, and local Testcontainers log), tagged <code>milestone-6</code>.</span></div>
 </div>
 
-<p><strong>Runnable Milestone 6 Polyglot Contract Suite — <code>chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</code></strong> (native TypeScript executed directly on <strong>Node &ge; 22.18</strong>; older versions add <code>--experimental-strip-types</code>, zero npm packages — simulation of Node.js KafkaJS &harr; Spring Boot Kafka interaction on <code>labflow.bookings</code> + <code>labflow.bookings-dlt</code>):</p>
+<p><strong>Requirements for <code>tests/polyglot-suite.ts</code>.</strong> The suite plays one Node.js producer, one Spring consumer and one Node.js worker on the same topic. It is your contract: CI runs it before every merge.</p>
+<ul>
+  <li>Six records go in: version 1, its duplicate, version 2, broken JSON, a record with <code>__proto__</code> and a tombstone.</li>
+  <li><code>MODE=safe</code> prints <code>6/6</code>. <code>BK-601</code> ends as <code>BOOKING_CANCELLED(v2)</code> and the DLT holds two records.</li>
+  <li>After SIGTERM the worker leaves the group, and the next start continues from the committed offset.</li>
+  <li><code>MODE=unsafe</code> prints <code>0/6</code>. Each of the four mutations makes at least one check fail.</li>
+</ul>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<ul>
+  <li>Follow <code>BK-601</code> only. In which order do version 1, its duplicate and version 2 reach the database when version 1 has to wait for a retry?</li>
+  <li>For each record ask two questions: what do I do with it, and is its offset done?</li>
+  <li>Imagine the pod stops after record three. What must already be stored so that record four is the next one?</li>
+</ul>
+</details>
 
-<pre><code class="language-typescript"><span class="tok-comment">// Excerpt from chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</span>
-<span class="tok-comment">// Native TypeScript SIMULATION (runs directly on Node &gt;= 22.18; older versions add --experimental-strip-types; no npm packages, not a real Kafka broker).</span>
-<span class="tok-comment">// Supports: MODE=safe|unsafe and MUTATION=none|M1_LEGACY_PARTITIONER|M2_TYPE_HEADER_ON|M3_DROP_VERSION_GUARD|M4_SKIP_SIGTERM</span>
+<details><summary><strong>Hint 2 of 3 — APIs and lessons to reread</strong></summary>
+<p>Use a <code>Set</code> for event IDs, a <code>Map</code> for the newest version, <code>broker.commit(group, topic, partition, offset + 1)</code>, <code>Object.prototype.hasOwnProperty.call</code> and <code>Number.isFinite</code>. Reread <a href="/courses/kafka/learn?lessonSlug=kafka-6-1-spring-kafka">Lesson 6.1</a> for JSON without type headers, <a href="/courses/kafka/learn?lessonSlug=kafka-6-2-spring-loi">Lesson 6.2</a> for retry and DLT, <a href="/courses/kafka/learn?lessonSlug=kafka-6-3-node-kafkajs">Lesson 6.3</a> for shutdown and run-time checks, <a href="/courses/kafka/learn?lessonSlug=kafka-6-4-test">Lesson 6.4</a> for isolation.</p>
+</details>
+
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>The mini broker, the six records and the report are ready. The suite stops with a <code>TODO</code> error until you write the ten parts. It needs Node 22.18 or newer; older versions add <code>--experimental-strip-types</code>.</p>
+<pre><code class="language-typescript"><span class="tok-comment">// tests/polyglot-suite.ts — frame. A simulation, not a real broker.</span>
+type EventType = 'BOOKING_CREATED' | 'BOOKING_CANCELLED';
+
+interface BookingEvent {
+  eventId: string;
+  bookingId: string;
+  roomCode: string;
+  studentRef: string;
+  eventType: EventType;
+  version: number;
+  feeVnd: number;
+}
+
+interface KafkaRecord {
+  topic: string;
+  partition: number;
+  offset: number;
+  key: string | null;
+  value: Buffer | null;
+  headers: Record&lt;string, Buffer&gt;;
+}
+
+type ParseResult&lt;T&gt; =
+  | { kind: 'ok'; data: T }
+  | { kind: 'tombstone' }
+  | { kind: 'invalid'; errorClass: string; reason: string };
+
+const SAFE = (process.env.MODE ?? 'safe') !== 'unsafe';
+const MUTATION = process.env.MUTATION ?? 'none';
+
 const runtimeCfg = {
   nodeUsesDefaultPartitioner: SAFE &amp;&amp; MUTATION !== 'M1_LEGACY_PARTITIONER',
   springUseTypeHeaders: !SAFE || MUTATION === 'M2_TYPE_HEADER_ON',
@@ -5852,12 +6110,263 @@ const runtimeCfg = {
   nodeRuntimeSchemaGuard: SAFE,
   uniqueTopicIsolation: SAFE,
 };
-<span class="tok-comment">// 1) Node.js KafkaJS Producer emits 6 records (v1, v1-dup, v2, corrupt JSON, __proto__ + string fee, null Tombstone)</span>
-<span class="tok-comment">// 2) Spring Boot Consumer reads without __TypeId__, checks Version Guard (@RetryableTopic) and 6P-&gt;3P DLT partition=-1 (DefaultErrorHandler path; on real @RetryableTopic pre-create -dlt &gt;= 6P or customize recoverer factory)</span>
-<span class="tok-comment">// 3) Node.js IoT Worker handles SIGTERM after record #3 (commits 3 offsets, LeaveGroup, resumes cleanly) + runtime TS guard</span>
-<span class="tok-comment">// Full runnable TypeScript file in chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</span></code></pre>
 
-<p>Real output of <code>node chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</code> (<code>MODE=safe | MUTATION=none</code>) on the authoring machine (<code>macOS arm64, Node v22.23.3</code>):</p>
+function parityHash(str: string): number {
+  let h = 2166136261;
+  for (let i = 0; i &lt; str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h &gt;&gt;&gt; 0;
+}
+
+function legacyNodeHash(str: string): number {
+  let h = 5381;
+  for (let i = 0; i &lt; str.length; i++) {
+    h = (Math.imul(h, 33) ^ str.charCodeAt(i)) &gt;&gt;&gt; 0;
+  }
+  return h &gt;&gt;&gt; 0;
+}
+
+class MiniPolyglotBroker {
+  private logs = new Map&lt;string, KafkaRecord[][]&gt;();
+  private committed = new Map&lt;string, number&gt;();
+
+  createTopic(name: string, partitions: number): void {
+    this.logs.set(name, Array.from({ length: partitions }, () =&gt; []));
+  }
+
+  partitionCount(topic: string): number {
+    return this.logs.get(topic)?.length ?? 0;
+  }
+
+  produce(
+    topic: string,
+    key: string | null,
+    value: Buffer | null,
+    headers: Record&lt;string, Buffer&gt;,
+    partitionOverride: number,
+    hashFn: (s: string) =&gt; number
+  ): KafkaRecord {
+    const parts = this.logs.get(topic);
+    if (!parts) throw new Error(&#96;UNKNOWN_TOPIC: &#36;{topic}&#96;);
+    const p =
+      partitionOverride &gt;= 0
+        ? partitionOverride
+        : key
+          ? hashFn(key) % parts.length
+          : 0;
+    if (p &gt;= parts.length) {
+      throw new Error(&#96;INVALID_PARTITION: topic=&#36;{topic} chỉ có &#36;{parts.length} partition, yêu cầu p=&#36;{p}&#96;);
+    }
+    const rec: KafkaRecord = {
+      topic,
+      partition: p,
+      offset: parts[p].length,
+      key,
+      value,
+      headers,
+    };
+    parts[p].push(rec);
+    return rec;
+  }
+
+  readAll(topic: string): KafkaRecord[] {
+    const parts = this.logs.get(topic) ?? [];
+    return parts.flat();
+  }
+
+  commit(group: string, topic: string, partition: number, nextOffset: number): void {
+    this.committed.set(&#96;&#36;{group}:&#36;{topic}:&#36;{partition}&#96;, nextOffset);
+  }
+
+  getCommitted(group: string, topic: string, partition: number): number {
+    return this.committed.get(&#96;&#36;{group}:&#36;{topic}:&#36;{partition}&#96;) ?? 0;
+  }
+}
+
+function validateBookingPayload(buf: Buffer | null): ParseResult&lt;BookingEvent&gt; {
+  <span class="tok-comment">// TODO 1: null is a tombstone, not an error</span>
+  <span class="tok-comment">// TODO 2: parse into unknown; reject broken JSON, arrays, __proto__ and constructor</span>
+  <span class="tok-comment">// TODO 3: check the type of every field, then build a clean object</span>
+  throw new Error('TODO 1-3: validateBookingPayload');
+}
+
+const broker = new MiniPolyglotBroker();
+const testRunId = 'run-601';
+const mainTopic = runtimeCfg.uniqueTopicIsolation ? &#96;labflow.bookings.&#36;{testRunId}&#96; : 'labflow.bookings';
+const dltTopic = &#96;&#36;{mainTopic}-dlt&#96;;
+broker.createTopic(mainTopic, 6);
+broker.createTopic(dltTopic, 3);
+
+if (!runtimeCfg.uniqueTopicIsolation) {
+  broker.produce(
+    mainTopic,
+    'BK-OLD-999',
+    Buffer.from(
+      JSON.stringify({
+        eventId: 'evt-old-999',
+        bookingId: 'BK-OLD-999',
+        roomCode: 'A101',
+        studentRef: 'usr_old',
+        eventType: 'BOOKING_CREATED',
+        version: 1,
+        feeVnd: 20000,
+      })
+    ),
+    { 'x-test-run-id': Buffer.from('run-old-599') },
+    -1,
+    parityHash
+  );
+}
+
+const nodeHash = runtimeCfg.nodeUsesDefaultPartitioner ? parityHash : legacyNodeHash;
+const fixtures: Array&lt;{ key: string; value: Buffer | null; label: string }&gt; = [
+  {
+    key: 'BK-601',
+    label: 'v1-created',
+    value: Buffer.from(
+      JSON.stringify({
+        eventId: 'evt-1',
+        bookingId: 'BK-601',
+        roomCode: 'A301',
+        studentRef: 'usr_101',
+        eventType: 'BOOKING_CREATED',
+        version: 1,
+        feeVnd: 50000,
+      })
+    ),
+  },
+  {
+    key: 'BK-601',
+    label: 'v1-duplicate',
+    value: Buffer.from(
+      JSON.stringify({
+        eventId: 'evt-1',
+        bookingId: 'BK-601',
+        roomCode: 'A301',
+        studentRef: 'usr_101',
+        eventType: 'BOOKING_CREATED',
+        version: 1,
+        feeVnd: 50000,
+      })
+    ),
+  },
+  {
+    key: 'BK-601',
+    label: 'v2-cancelled',
+    value: Buffer.from(
+      JSON.stringify({
+        eventId: 'evt-2',
+        bookingId: 'BK-601',
+        roomCode: 'A301',
+        studentRef: 'usr_101',
+        eventType: 'BOOKING_CANCELLED',
+        version: 2,
+        feeVnd: 0,
+      })
+    ),
+  },
+  {
+    key: 'BK-602',
+    label: 'poison-json',
+    value: Buffer.from('{broken_json_from_legacy_sensor'),
+  },
+  {
+    key: 'BK-603',
+    label: 'proto-pollution',
+    value: Buffer.from('{"__proto__":{"isAdmin":true},"eventId":"evt-3","bookingId":"BK-603","roomCode":"B201","studentRef":"usr_103","eventType":"BOOKING_CREATED","version":1,"feeVnd":"50000"}'),
+  },
+  {
+    key: 'BK-604',
+    label: 'tombstone-null',
+    value: null,
+  },
+];
+
+let nodeJavaPartMismatch = 0;
+for (const f of fixtures) {
+  const rec = broker.produce(
+    mainTopic,
+    f.key,
+    f.value,
+    { 'x-test-run-id': Buffer.from(testRunId), 'x-producer': Buffer.from('node-kafkajs') },
+    -1,
+    nodeHash
+  );
+  const expectedJavaPart = parityHash(f.key) % 6;
+  if (rec.partition !== expectedJavaPart) nodeJavaPartMismatch++;
+}
+
+<span class="tok-comment">// 2. Spring Boot Notification Consumer (labflow-notification-group)</span>
+const springSeenEventIds = new Set&lt;string&gt;();
+const springLatestState = new Map&lt;string, { version: number; eventType: EventType }&gt;();
+let springReadErrors = 0;
+let springDltRouted = 0;
+let springDltErrors = 0;
+let springLeakedOldRun = 0;
+const springRetryQueue: Array&lt;{ rec: KafkaRecord; ev: BookingEvent }&gt; = [];
+
+for (const rec of broker.readAll(mainTopic)) {
+  if (rec.headers['x-test-run-id']?.toString('utf8') !== testRunId) {
+    springLeakedOldRun++;
+  }
+  if (runtimeCfg.springUseTypeHeaders &amp;&amp; !rec.headers['__TypeId__']) {
+    springReadErrors++;
+    continue;
+  }
+  <span class="tok-comment">// TODO 4: tombstone: commit and continue. Invalid: send it to the DLT, count springDltRouted or springDltErrors, commit</span>
+  <span class="tok-comment">// TODO 5: the first evt-1 fails for a moment: put it in springRetryQueue without blocking the partition</span>
+  <span class="tok-comment">// TODO 6: skip event IDs you have seen; otherwise save the state. Commit in both cases</span>
+  throw new Error('TODO 4-6: Spring consumer');
+}
+<span class="tok-comment">// TODO 7: replay springRetryQueue. When springVersionGuard is on, an older version must not win</span>
+
+<span class="tok-comment">// 3. Node.js IoT worker</span>
+let nodeValidApplied = 0;
+let nodeTombstonesOk = 0;
+let nodeDltRouted = 0;
+let nodeRuntimeCrashes = 0;
+let nodeCommittedBeforeSigterm = 0;
+let nodeLeaveGroupClean = false;
+
+const recordsForNode = broker.readAll(mainTopic);
+<span class="tok-comment">// TODO 8: read recordsForNode in order. SIGTERM arrives after three records: stop, set nodeLeaveGroupClean</span>
+<span class="tok-comment">// TODO 9: commit after each processed record, then start again from the committed offset and finish the rest</span>
+<span class="tok-comment">// TODO 10: when nodeRuntimeSchemaGuard is off, count what would crash in nodeRuntimeCrashes</span>
+if (nodeValidApplied === 0) throw new Error('TODO 8-10: Node.js worker');
+
+const bk601Final = springLatestState.get('BK-601');
+const checks: Array&lt;[string, boolean, string]&gt; = [
+  ['1. Khớp partition Java &lt;-&gt; Node (DefaultPartitioner)', nodeJavaPartMismatch === 0, &#96;lệch=&#36;{nodeJavaPartMismatch}/6&#96;],
+  ['2. Đọc JSON đa ngôn ngữ không __TypeId__ (Spring &lt;- Node)', springReadErrors === 0, &#96;lỗi_đọc=&#36;{springReadErrors}&#96;],
+  ['3. Version Guard chống v1 ghi đè v2 (@RetryableTopic)', bk601Final?.eventType === 'BOOKING_CANCELLED' &amp;&amp; bk601Final?.version === 2, &#96;BK-601=&#36;{bk601Final ? &#96;&#36;{bk601Final.eventType}(v&#36;{bk601Final.version})&#96; : 'NONE'}&#96;],
+  ['4. Chuyển bản ghi hỏng sang DLT 3P (DefaultErrorHandler partition=-1)', springDltRouted === 2 &amp;&amp; springDltErrors === 0, &#96;dlt=&#36;{springDltRouted} | lỗi_pDLT=&#36;{springDltErrors}&#96;],
+  ['5. Ranh giới TS + Tắt êm SIGTERM (Node IoT Worker)', nodeRuntimeCrashes === 0 &amp;&amp; nodeTombstonesOk === 1 &amp;&amp; nodeDltRouted === 2 &amp;&amp; nodeLeaveGroupClean &amp;&amp; nodeCommittedBeforeSigterm === 3, &#96;crash=&#36;{nodeRuntimeCrashes} | tombstone=&#36;{nodeTombstonesOk} | dltNode=&#36;{nodeDltRouted} | leaveGroup=&#36;{nodeLeaveGroupClean} | commitTrướcTắt=&#36;{nodeCommittedBeforeSigterm}&#96;],
+  ['6. Cô lập test trên nhật ký chỉ-ghi-nối', springLeakedOldRun === 0, &#96;lọt_run_cũ=&#36;{springLeakedOldRun}&#96;],
+];
+
+console.log('[MÔ PHỎNG — không phải Kafka thật]');
+console.log(&#96;=== Mốc dự án 6 (MODE=&#36;{SAFE ? 'safe' : 'unsafe'} | MUTATION=&#36;{MUTATION} | topic=&#36;{mainTopic}) ===&#96;);
+let okCount = 0;
+for (const [name, ok, detail] of checks) {
+  if (ok) okCount++;
+  console.log(&#96;[&#36;{ok ? 'PASS' : 'FAIL'}] &#36;{name} -&gt; &#36;{detail}&#96;);
+}
+console.log(&#96;KẾT QUẢ: &#36;{okCount}/&#36;{checks.length} kiểm tra hợp đồng đa ngôn ngữ ĐẠT&#96;);
+console.log(
+  okCount === checks.length
+    ? 'KẾT LUẬN: ĐẠT CHUẨN MỐC 6 (Node.js KafkaJS và Spring Boot giao tiếp sạch qua labflow.bookings, có DLT, tắt êm và bộ test cô lập)'
+    : 'KẾT LUẬN: VI PHẠM HỢP ĐỒNG CHƯƠNG 6 (CI chặn merge Pull Request)'
+);</code></pre>
+</details>
+
+<p>Run the three cases:</p>
+<pre><code class="language-bash">node tests/polyglot-suite.ts
+MODE=unsafe node tests/polyglot-suite.ts
+MUTATION=M2_TYPE_HEADER_ON node tests/polyglot-suite.ts</code></pre>
+
+<p><strong>Reference result, <code>MODE=safe</code></strong> (your target, from an earlier real run):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 6 (MODE=safe | MUTATION=none | topic=labflow.bookings.run-601) ===
 [PASS] 1. Khớp partition Java &lt;-&gt; Node (DefaultPartitioner) -&gt; lệch=0/6
@@ -5869,7 +6378,7 @@ const runtimeCfg = {
 KẾT QUẢ: 6/6 kiểm tra hợp đồng đa ngôn ngữ ĐẠT
 KẾT LUẬN: ĐẠT CHUẨN MỐC 6 (Node.js KafkaJS và Spring Boot giao tiếp sạch qua labflow.bookings, có DLT, tắt êm và bộ test cô lập)</div>
 
-<p>Real output of <code>MODE=unsafe node chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</code> (on Node &lt; 22.18, add <code>--experimental-strip-types</code>; all 6 polyglot checks FAIL when misconfigured — note that <code>lệch=5/6</code> comes from the simulation's assumed FNV vs djb2 hash functions, not a measurement from real KafkaJS/Java; qualitatively, <code>LegacyPartitioner</code> disagrees with Java's <code>murmur2</code> so identical keys land on different partitions):</p>
+<p><strong>Reference result, <code>MODE=unsafe</code></strong>. The number <code>lệch=5/6</code> comes from two made-up hash functions in the simulation, not from real clients:</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 6 (MODE=unsafe | MUTATION=none | topic=labflow.bookings) ===
 [FAIL] 1. Khớp partition Java &lt;-&gt; Node (DefaultPartitioner) -&gt; lệch=5/6
@@ -5881,7 +6390,7 @@ KẾT LUẬN: ĐẠT CHUẨN MỐC 6 (Node.js KafkaJS và Spring Boot giao tiế
 KẾT QUẢ: 0/6 kiểm tra hợp đồng đa ngôn ngữ ĐẠT
 KẾT LUẬN: VI PHẠM HỢP ĐỒNG CHƯƠNG 6 (CI chặn merge Pull Request)</div>
 
-<p>Real output of <code>MUTATION=M2_TYPE_HEADER_ON node chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</code> (injecting a single YAML regression — re-enabling <code>spring.json.use.type.headers=true</code> — immediately breaks Checks 2, 3, and 4 and fails CI):</p>
+<p><strong>Reference result, <code>MUTATION=M2_TYPE_HEADER_ON</code></strong>. One wrong YAML line breaks three checks:</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 6 (MODE=safe | MUTATION=M2_TYPE_HEADER_ON | topic=labflow.bookings.run-601) ===
 [PASS] 1. Khớp partition Java &lt;-&gt; Node (DefaultPartitioner) -&gt; lệch=0/6
@@ -5892,6 +6401,14 @@ KẾT LUẬN: VI PHẠM HỢP ĐỒNG CHƯƠNG 6 (CI chặn merge Pull Request)<
 [PASS] 6. Cô lập test trên nhật ký chỉ-ghi-nối -&gt; lọt_run_cũ=0
 KẾT QUẢ: 3/6 kiểm tra hợp đồng đa ngôn ngữ ĐẠT
 KẾT LUẬN: VI PHẠM HỢP ĐỒNG CHƯƠNG 6 (CI chặn merge Pull Request)</div>
+
+<h4>Common mistakes</h4>
+<ul>
+  <li>Committing before the state is saved. The record is lost when the pod stops in between.</li>
+  <li>Forgetting to commit skipped records and tombstones. The lag never reaches zero.</li>
+  <li>Using <code>as BookingEvent</code> as a check. TypeScript removes it before the code runs.</li>
+  <li>Letting the late version 1 overwrite version 2 after a retry.</li>
+</ul>
 
 <h3>6. Production Traps, Real-World Evidence &amp; Attacker Angle</h3>
 
@@ -5978,63 +6495,26 @@ KẾT LUẬN: VI PHẠM HỢP ĐỒNG CHƯƠNG 6 (CI chặn merge Pull Request)<
     <em>Common mistake:</em> Claiming <code>@Transactional</code> cleans up Kafka topics between JUnit tests, or asserting success immediately after <code>kafkaTemplate.send()</code> without waiting for consumer side effects.</li>
 </ol>
 
-<h3>✅ Reference Solution (Read Only After Completing Your Attempt)</h3>
-<p>Only the 4 <code>TODO</code> blocks change between <code>01-khoi-dau-lab-6.mjs</code> and <code>02-loi-giai-lab-6.mjs</code>:</p>
+<h3>✅ Self-check: requirements, pass criteria and common mistakes</h3>
+<p>LabFlow is your own project, so this lesson gives you requirements, reference numbers and hints, not a finished solution. Your proof is a run on your machine that meets the criteria below.</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-6-5-lab/02-loi-giai-lab-6.mjs (the 4 fixed TODO blocks)</span>
-const SPRING_KAFKA_CONFIG = {
-  handleSendFuture: true,
-  sendAfterCommit: true,
-  enableAutoCommit: false,
-  ackMode: 'MANUAL_IMMEDIATE',
-  ackOrder: 'after-db-write',
-  ackSkippedRecords: true,
-  pods: 2,
-  listenerConcurrency: 3,
-  maxPollRecords: 100,
-  useTypeHeaders: false,
-  trustedPackages: 'vn.labflow.events',
-  wrapErrorHandlingDeserializer: true,
-};
+<h4>Requirements and pass criteria</h4>
+<table>
+  <thead><tr><th>Check</th><th>Requirement</th><th>Pass when the report shows</th></tr></thead>
+  <tbody>
+    <tr><td>Check 1</td><td>Send errors are seen, no event after a rollback, no idle thread, a batch fits in the poll limit, Node.js JSON is readable</td><td><code>0</code> lost, <code>6active/0idle</code>, batch below <code>300000ms</code>, no start-up conflict</td></tr>
+    <tr><td>Check 2</td><td>Failed records reach the DLT with their bytes, clean records do not wait, old versions never win, replay is limited</td><td><code>0</code> in every counter, headers after 5 rounds at most <code>5000B</code></td></tr>
+    <tr><td>Check 3</td><td>Java and Node.js choose the same partition, few network calls, clean shutdown, safe parsing</td><td><code>0/20</code> mismatch, at most <code>4</code> round trips, <code>exit137=0</code>, <code>batchTay=OK</code></td></tr>
+    <tr><td>Check 4</td><td>A real broker in tests, no fixed sleep, tests do not see each other, injected bugs are caught</td><td><code>0/20</code> flaky, <code>0</code> leaks, <code>2/2</code> mutations caught</td></tr>
+  </tbody>
+</table>
 
-const SPRING_ERROR_DLT_CONFIG = {
-  useDeadLetterRecoverer: true,
-  classifyNonRetryable: true,
-  dltPartitionMode: 'resolver-minus-one',
-  dltSerializer: 'delegating-byte-first',
-  retryStrategy: 'retryable-topic-non-blocking',
-  retryableAutoCreateTopics: false,
-  dltStrategy: 'FAIL_ON_ERROR',
-  versionGuardEnabled: true,
-  stripPreviousExceptionHeaders: true,
-  replayFilterException: 'vn.labflow.SmtpTimeoutException',
-  maxReplayCount: 2,
-};
+<p>Run your edited copy:</p>
+<pre><code class="language-bash">node chay/kafka-6-5-lab/01-khoi-dau-lab-6.mjs</code></pre>
 
-const NODE_KAFKAJS_CONFIG = {
-  partitioner: 'DefaultPartitioner',
-  producerBatchSize: 6,
-  consumerHandler: 'eachBatch',
-  consumerAutoCommit: false,
-  sendPeriodicHeartbeat: true,
-  handleSigtermGracefully: true,
-  shutdownTimeoutMs: 8000,
-  exitOnNonRestartCrash: true,
-  tsValidationMode: 'runtime-unknown-guard',
-  handleNullTombstone: true,
-};
-
-const TESTCONTAINERS_CONFIG = {
-  brokerMode: 'testcontainers-kraft',
-  waitStrategy: 'awaitility-poll',
-  startupRaceGuard: 'wait-assignment-or-earliest',
-  testIsolationStrategy: 'unique-topic-per-test',
-  runMutationChecks: true,
-};</code></pre>
-
-<p>Real output of <code>node chay/kafka-6-5-lab/02-loi-giai-lab-6.mjs</code> on the authoring machine (<code>macOS arm64, Node v22.23.3</code>):</p>
+<p><strong>Reference result</strong> (from an earlier real run, Node.js, macOS arm64; use it to compare, your numbers may differ where the note says so):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
-=== Lab 6 (Lời giải): Kiểm toán Spring Boot + Node.js KafkaJS &amp; Testcontainers LabFlow (Ticket LF-601) ===
+=== Lab 6 (Khởi đầu): Kiểm toán Spring Boot + Node.js KafkaJS &amp; Testcontainers LabFlow (Ticket LF-601) ===
 
 [PASS] Kiểm tra 1 (Bài 6.1 — Spring KafkaTemplate, @KafkaListener, Concurrency, AckMode &amp; YAML)
        mất_gửi=0 | phantom=0 | xung_đột_start=KHONG | luồng=6active/0idle | batch=80000ms | mất_crash=0 | lag_đuôi=0 | lỗi_NodeJSON=0 | lọt_TypeId=0 | crash_JSON=0
@@ -6046,17 +6526,19 @@ const TESTCONTAINERS_CONFIG = {
        broker=testcontainers-kraft | flaky=0/20 (1320ms) | mất_tin_đầu=0 | lọt_chéo=0 | crash_rác=0 | bắt_đột_biến=2/2
 
 TỔNG KẾT LAB 6: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 6 = 10.0)</div>
+<p>The batch time depends on your <code>maxPollRecords</code> and the round trips on your batch size. The partition mismatch uses made-up hash functions, so read it as an idea, not as a measurement.</p>
 
-<p><strong>Real Polyglot Application Code — Part A: Node.js + TypeScript (KafkaJS Producer &amp; Graceful-Shutdown IoT Worker + <code>@testcontainers/kafka</code> Test)</strong> (not executed in this lesson — requires Docker + Kafka 4.4.0 from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a> and npm packages <code>kafkajs</code> / <code>@testcontainers/kafka</code>; check KafkaJS maintenance activity on GitHub/npm or evaluate <code>@confluentinc/kafka-javascript</code> before production adoption; equivalent behavior ran in <code>02-loi-giai-lab-6.mjs</code> and <code>03-moc-6-labflow-polyglot-suite.ts</code> above):</p>
-
+<details><summary><strong>Client frames: Node.js worker, application.yml and Spring consumer, with TODOs</strong></summary>
+<p>These frames need your own Kafka cluster and installed client packages, so they were not run while writing this lesson. Each <code>TODO</code> is one decision you already made in the simulation.</p>
+<p>They need Docker, Kafka 4.4.0 and Spring Boot 3.x. Two error paths exist side by side. A destination with partition <code>-1</code> belongs to <code>DefaultErrorHandler</code>. <code>@RetryableTopic</code> builds its own recoverer and keeps the original partition, so create every retry topic and <code>labflow.bookings-dlt</code> with at least 6 partitions first.</p>
 <pre><code class="language-typescript"><span class="tok-comment">// services/booking-node/src/kafka-worker.ts — KafkaJS Producer/Consumer compatible with Spring Boot</span>
 import { Kafka, Partitioners } from 'kafkajs';
 
 const kafka = new Kafka({ clientId: 'labflow-booking-node', brokers: ['127.0.0.1:9092'] });
 const producer = kafka.producer({
-  createPartitioner: Partitioners.DefaultPartitioner, <span class="tok-comment">// murmur2 parity with Java kafka-clients</span>
-  idempotent: true,       <span class="tok-comment">// KafkaJS defaults to false (unlike Java kafka-clients &gt;= 3.0)</span>
-  maxInFlightRequests: 1, <span class="tok-comment">// preserves per-bookingId ordering across retries</span>
+  createPartitioner: undefined, <span class="tok-comment">// TODO: must match the Java client</span>
+  idempotent: undefined, <span class="tok-comment">// TODO: KafkaJS and Java have different defaults</span>
+  maxInFlightRequests: undefined, <span class="tok-comment">// TODO: keep the order when a request is retried</span>
   allowAutoTopicCreation: false,
 });
 const consumer = kafka.consumer({
@@ -6067,121 +6549,70 @@ const consumer = kafka.consumer({
 });
 
 export async function publishBookingBatch(events: Array&lt;{ bookingId: string; payload: object }&gt;) {
-  <span class="tok-comment">// Clean UTF-8 JSON without Java __TypeId__ header -&gt; Spring Boot reads with use.type.headers=false</span>
-  await producer.send({
-    topic: 'labflow.bookings',
-    acks: -1,
-    messages: events.map((e) =&gt; ({
-      key: e.bookingId,
-      value: JSON.stringify(e.payload),
-      headers: { 'x-producer': 'node-kafkajs' },
-    })),
-  });
+  <span class="tok-comment">// TODO 1: one send call for all events; key by bookingId; wait for all replicas; no Java type header</span>
+  throw new Error('TODO 1');
 }
 
 let shutdownPromise: Promise&lt;void&gt; | null = null;
 async function gracefulShutdown(exitCode = 0) {
-  if (shutdownPromise) return shutdownPromise; <span class="tok-comment">// Idempotent lock against duplicate SIGTERM</span>
-  const killer = setTimeout(() =&gt; process.exit(1), 8000); <span class="tok-comment">// &lt; Docker 10s grace period</span>
-  killer.unref();
-  shutdownPromise = (async () =&gt; {
-    await consumer.disconnect(); <span class="tok-comment">// Drains active batch and sends LeaveGroup (offsets already committed explicitly)</span>
-    await producer.disconnect(); <span class="tok-comment">// Flushes in-flight produce requests</span>
-    clearTimeout(killer);
-    process.exit(exitCode);
-  })();
-  return shutdownPromise;
+  <span class="tok-comment">// TODO 2: run only once; start a timer shorter than the Docker limit and unref() it</span>
+  <span class="tok-comment">// TODO 3: which one do you disconnect first: consumer or producer?</span>
+  throw new Error('TODO 2-3');
 }
 
 export async function startIotWorker(validateUnknown: (raw: Buffer | null) =&gt; { ok: boolean; tombstone?: boolean }) {
   await producer.connect();
   await consumer.connect();
   await consumer.subscribe({ topic: 'labflow.bookings', fromBeginning: false });
-  consumer.on(consumer.events.CRASH, ({ payload }) =&gt; {
-    if (!payload.restart) void gracefulShutdown(1); <span class="tok-comment">// Prevent zombie pod on non-restartable crash</span>
-  });
-  process.once('SIGTERM', () =&gt; void gracefulShutdown(0));
-  process.once('SIGINT', () =&gt; void gracefulShutdown(0));
+  <span class="tok-comment">// TODO 4: on CRASH with restart=false, on SIGTERM and on SIGINT, call gracefulShutdown</span>
 
   await consumer.run({
-    autoCommit: false,
-    eachBatchAutoResolve: false,
+    autoCommit: undefined, <span class="tok-comment">// TODO 5</span>
     eachBatch: async ({ batch, resolveOffset, heartbeat, isRunning, isStale }) =&gt; {
-      for (const msg of batch.messages) {
-        if (!isRunning() || isStale()) break; <span class="tok-comment">// Stop cleanly during SIGTERM or rebalance</span>
-        const checked = validateUnknown(msg.value); <span class="tok-comment">// Handles null Tombstone + blocks __proto__ &amp; bad types</span>
-        if (!checked.ok &amp;&amp; !checked.tombstone) {
-          await producer.send({
-            topic: 'labflow.bookings-dlt',
-            acks: -1,
-            messages: [{ key: msg.key, value: msg.value, headers: { 'kafka_dlt-original-topic': batch.topic } }],
-          });
-        }
-        resolveOffset(msg.offset); <span class="tok-comment">// resolveOffset takes the offset of the just-processed message</span>
-        <span class="tok-comment">// With autoCommit: false, commit explicitly (commitOffsets takes the NEXT offset = offset + 1)</span>
-        await consumer.commitOffsets([{
-          topic: batch.topic,
-          partition: batch.partition,
-          offset: (BigInt(msg.offset) + 1n).toString(),
-        }]);
-        await heartbeat(); <span class="tok-comment">// Keep session alive during slow IoT door-lock calls</span>
-      }
+      <span class="tok-comment">// TODO 6: stop when the consumer is closing or the batch is stale</span>
+      <span class="tok-comment">// TODO 7: validate each message; invalid data goes to labflow.bookings-dlt with its original bytes</span>
+      <span class="tok-comment">// TODO 8: commit the NEXT offset yourself, then call heartbeat()</span>
+      throw new Error('TODO 5-8: eachBatch');
     },
   });
 }</code></pre>
-
-<p><strong>Two crucial KafkaJS details in Part A:</strong> (1) <em>Committed offset vs resolved offset:</em> committed offset = the <strong>NEXT</strong> offset to read (<code>BigInt(msg.offset) + 1n</code>), whereas <code>resolveOffset(msg.offset)</code> takes the offset of the message just processed — when <code>autoCommit: false</code>, do not rely on <code>commitOffsetsIfNecessary()</code> (which only commits when <code>autoCommitInterval</code> / <code>autoCommitThreshold</code> triggers), call <code>consumer.commitOffsets(...)</code> explicitly instead; and (2) <em>Java vs Node.js producer defaults:</em> Java <code>kafka-clients</code> &ge; 3.0 enables <code>enable.idempotence=true</code> by default, whereas KafkaJS defaults to <code>idempotent: false</code> — with only <code>acks: -1</code>, network retries can still duplicate and reorder messages sharing the same <code>bookingId</code>, so enable <code>idempotent: true</code> (and <code>maxInFlightRequests: 1</code>) to preserve per-key ordering.</p>
-
-<p><strong>Real Polyglot Application Code — Part B: Java / Spring Boot (<code>application.yml</code> + <code>DefaultErrorHandler</code>/<code>DeadLetterPublishingRecoverer</code> + <code>@RetryableTopic</code> + <code>Acknowledgment</code> + Isolated Testcontainers <code>KafkaContainer</code>)</strong> (not executed in this lesson — targets Spring Boot 3.x / Spring Kafka 3.x and requires Docker for Testcontainers; on Spring Boot 4 / Spring Kafka 4.0 check <code>JacksonJsonSerializer</code> / <code>org.springframework.kafka.annotation.BackOff</code> in official Spring Kafka docs; equivalent behavior ran in <code>02-loi-giai-lab-6.mjs</code> and <code>03-moc-6-labflow-polyglot-suite.ts</code> above):</p>
 
 <pre><code class="language-yaml"><span class="tok-comment"># services/notification-spring/src/main/resources/application.yml</span>
 spring:
   kafka:
     bootstrap-servers: 127.0.0.1:9092
     admin:
-      auto-create: false
+      auto-create: null <span class="tok-comment"># TODO: who creates topics in production?</span>
     consumer:
       group-id: labflow-notification-group
-      enable-auto-commit: false
-      max-poll-records: 100
-      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      enable-auto-commit: null <span class="tok-comment"># TODO: may a timer commit?</span>
+      max-poll-records: null <span class="tok-comment"># TODO: records x 800 ms</span>
+      key-deserializer: null <span class="tok-comment"># TODO: broken bytes must not stop the listener</span>
+      value-deserializer: null <span class="tok-comment"># TODO: broken bytes must not stop the listener</span>
       properties:
         spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
         spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
-        spring.json.use.type.headers: false
+        spring.json.use.type.headers: null <span class="tok-comment"># TODO: Node.js sends no Java class name</span>
         spring.json.value.default.type: vn.labflow.events.BookingEvent
-        spring.json.trusted.packages: vn.labflow.events
+        spring.json.trusted.packages: null <span class="tok-comment"># TODO: only your package</span>
     listener:
-      ack-mode: manual_immediate</code></pre>
-
-<p><em>Topic pre-creation rule for <code>autoCreateTopics = "false"</code>:</em> pre-create <strong>both</strong> every retry topic (<code>labflow.bookings-retry-0</code>, <code>-retry-1</code>, <code>-retry-2</code>) <strong>and</strong> <code>labflow.bookings-dlt</code> with <strong>&ge; 6 partitions</strong> (matching the 6-partition main topic). Why? The custom resolver <code>(rec, ex) -&gt; new TopicPartition(rec.topic() + "-dlt", -1)</code> below is wired <em>only</em> into the <code>DefaultErrorHandler</code> bean (which serves standard blocking-retry listeners that may route a 6P source into a smaller 3P DLT). By contrast, <code>@RetryableTopic</code> on <code>onBookingEvent</code> constructs its own separate <code>DeadLetterPublishingRecoverer</code> via <code>DeadLetterPublishingRecovererFactory</code>, defaulting to <code>cr.partition()</code> — so a record failing on retry partitions <code>3..5</code> into a 3P DLT would fail recovery. Pre-creating <code>labflow.bookings-dlt</code> with <strong>&ge; 6 partitions</strong> is the simplest production setup; if you specifically want a smaller 3P DLT on the <code>@RetryableTopic</code> path, customize the retry-topic recoverer factory's partition resolver instead (e.g., via <code>RetryTopicConfigurationSupport.configureDeadLetterPublishingContainerFactory</code> — check the exact hook in the official documentation for your Spring Kafka version).</p>
+      ack-mode: null <span class="tok-comment"># TODO: commit after the database write</span></code></pre>
 
 <pre><code class="language-java"><span class="tok-comment">// services/notification-spring — Error/DLT Beans + Polyglot Consumer + Isolated Testcontainers KRaft Test</span>
 @Configuration
 public class KafkaErrorAndDltConfig {
   @Bean("retryDltKafkaTemplate")
   public KafkaTemplate&lt;Object, Object&gt; retryDltKafkaTemplate(KafkaProperties props) {
-    Map&lt;Class&lt;?&gt;, Serializer&lt;?&gt;&gt; delegates = new LinkedHashMap&lt;&gt;();
-    delegates.put(byte[].class, new ByteArraySerializer()); <span class="tok-comment">// MUST come before Object.class so raw corrupt JSON bytes stay intact</span>
-    delegates.put(Object.class, new JsonSerializer&lt;&gt;());
-    var pf = new DefaultKafkaProducerFactory&lt;Object, Object&gt;(
-        props.buildProducerProperties(null),
-        new StringSerializer(),
-        new DelegatingByTypeSerializer(delegates));
-    return new KafkaTemplate&lt;&gt;(pf);
+    <span class="tok-comment">// TODO 1: a serializer that sends byte[] unchanged and everything else as JSON. Which type must come first?</span>
+    throw new UnsupportedOperationException("TODO");
   }
 
   <span class="tok-comment">// Standard blocking-retry + DLT error handler (applies ONLY to non-@RetryableTopic listeners)</span>
   @Bean
   public DefaultErrorHandler defaultErrorHandler(@Qualifier("retryDltKafkaTemplate") KafkaTemplate&lt;Object, Object&gt; dltTemplate) {
-    var recoverer = new DeadLetterPublishingRecoverer(
-        dltTemplate,
-        (rec, ex) -&gt; new TopicPartition(rec.topic() + "-dlt", -1)); <span class="tok-comment">// partition=-1 applies to THIS DefaultErrorHandler path (6P -&gt; 3P DLT)</span>
-    recoverer.setStripPreviousExceptionHeaders(true); <span class="tok-comment">// Default true in modern Spring Kafka; explicit for older versions</span>
-    var handler = new DefaultErrorHandler(recoverer, new FixedBackOff(1000L, 2L));
-    handler.addNotRetryableExceptions(IllegalArgumentException.class, DeserializationException.class);
-    return handler;
+    <span class="tok-comment">// TODO 2: DeadLetterPublishingRecoverer with a destination that also works for a smaller DLT</span>
+    <span class="tok-comment">// TODO 3: a short back-off, and the exceptions that must never be retried</span>
+    throw new UnsupportedOperationException("TODO");
   }
 }
 
@@ -6191,35 +6622,23 @@ public class BookingNotificationConsumer {
 
   public BookingNotificationConsumer(BookingStateRepository repo) { this.repo = repo; }
 
-  <span class="tok-comment">// Reads clean UTF-8 JSON from Node.js (spring.json.use.type.headers=false in application.yml).</span>
-  <span class="tok-comment">// Pre-create labflow.bookings-retry-* AND labflow.bookings-dlt with &gt;= 6 partitions since autoCreateTopics="false"</span>
-  <span class="tok-comment">// (@RetryableTopic uses its own DeadLetterPublishingRecoverer defaulting to cr.partition(), NOT DefaultErrorHandler's resolver;</span>
-  <span class="tok-comment">//  for a smaller DLT here, customize RetryTopicConfigurationSupport / DeadLetterPublishingRecovererFactory — check your version's docs).</span>
   @RetryableTopic(
       attempts = "4",
-      backoff = @Backoff(delay = 1000, multiplier = 2.0),
-      <span class="tok-comment">// default suffix is the delay (-retry-1000, -retry-2000...); ask for -retry-0/1/2</span>
-      topicSuffixingStrategy = TopicSuffixingStrategy.SUFFIX_WITH_INDEX_VALUE,
-      kafkaTemplate = "retryDltKafkaTemplate",
-      autoCreateTopics = "false",
-      dltStrategy = DltStrategy.FAIL_ON_ERROR,
-      exclude = { IllegalArgumentException.class, DeserializationException.class })
-  @KafkaListener(topics = "labflow.bookings", groupId = "labflow-notification-group", concurrency = "3")
+      <span class="tok-comment">// TODO 4: back-off, index suffix (-retry-0, -retry-1, -retry-2), and who creates these topics</span>
+      <span class="tok-comment">// TODO 5: what happens when the DLT handler fails, and which exceptions skip the retry topics</span>
+      kafkaTemplate = "retryDltKafkaTemplate")
+  @KafkaListener(topics = "labflow.bookings", groupId = "labflow-notification-group", concurrency = "1") <span class="tok-comment">// TODO: pods x concurrency against 6 partitions</span>
   public void onBookingEvent(BookingEvent ev, Acknowledgment ack) {
-    <span class="tok-comment">// Version Guard: prevents stale retry v1 from overwriting newer v2 (BOOKING_CANCELLED)</span>
-    int updated = repo.upsertIfNewerVersion(ev.bookingId(), ev.eventType(), ev.version());
-    if (updated == 0) {
-      ack.acknowledge(); <span class="tok-comment">// Still ack skipped/duplicate record so tail lag never stalls</span>
-      return;
-    }
-    ack.acknowledge(); <span class="tok-comment">// Commit strictly AFTER durable DB write</span>
+    <span class="tok-comment">// TODO 6: save only when the version is newer. Where do you acknowledge, and what about a skipped record?</span>
+    throw new UnsupportedOperationException("TODO");
   }
 
   @DltHandler
   public void onDlt(
       ConsumerRecord&lt;String, Object&gt; record,
       @Header(KafkaHeaders.EXCEPTION_FQCN) String exceptionClass) {
-    <span class="tok-comment">// Emit Micrometer counter tagged by exceptionClass; never swallow silently</span>
+    <span class="tok-comment">// TODO 7: count and alert; never swallow the record silently</span>
+    throw new UnsupportedOperationException("TODO");
   }
 }
 
@@ -6237,41 +6656,28 @@ class LabFlowPolyglotKafkaIT {
 
   @Test
   void readsNodeStyleJsonWithoutTypeHeader() throws Exception {
-    String topic = "labflow.bookings.run-" + UUID.randomUUID();
-    String groupId = "it-group-" + UUID.randomUUID();
-    try (AdminClient admin = AdminClient.create(Map.of(AdminClientConfig.BOOTSTRAP_SERVERS_CONFIG, kafka.getBootstrapServers()))) {
-      admin.createTopics(List.of(
-          new NewTopic(topic, 6, (short) 1),
-          new NewTopic(topic + "-dlt", 6, (short) 1))).all().get(10, TimeUnit.SECONDS); <span class="tok-comment">// &gt;= 6P works for @RetryableTopic default cr.partition() too</span>
-    }
-
-    var containerProps = new ContainerProperties(topic);
-    containerProps.setGroupId(groupId);
-    containerProps.setAckMode(ContainerProperties.AckMode.MANUAL_IMMEDIATE);
-    containerProps.setMessageListener((AcknowledgingMessageListener&lt;String, BookingEvent&gt;) (rec, ack) -&gt; {
-      BookingEvent ev = rec.value();
-      repo.upsertIfNewerVersion(ev.bookingId(), ev.eventType(), ev.version());
-      ack.acknowledge();
-    });
-    var container = new ConcurrentMessageListenerContainer&lt;&gt;(consumerFactory, containerProps);
-    container.start();
-    try {
-      ContainerTestUtils.waitForAssignment(container, 6); <span class="tok-comment">// Closes auto.offset.reset=latest startup race</span>
-      String nodeJson = "{&#92;"eventId&#92;":&#92;"evt-1&#92;",&#92;"bookingId&#92;":&#92;"BK-601&#92;",&#92;"eventType&#92;":&#92;"BOOKING_CREATED&#92;",&#92;"version&#92;":1}";
-      rawJsonTemplate.send(topic, "BK-601", nodeJson).get(5, TimeUnit.SECONDS);
-
-      Awaitility.await().atMost(Duration.ofSeconds(10)).pollInterval(Duration.ofMillis(100))
-          .untilAsserted(() -&gt; assertThat(repo.findVersion("BK-601")).contains(1));
-    } finally {
-      container.stop();
-    }
+    <span class="tok-comment">// TODO 8: create a topic with a unique name and 6 partitions</span>
+    <span class="tok-comment">// TODO 9: start the container and wait for the assignment before you send</span>
+    <span class="tok-comment">// TODO 10: send plain JSON like Node.js does, then poll with Awaitility until the row exists</span>
+    throw new UnsupportedOperationException("TODO");
   }
   <span class="tok-comment">// Add companion @Test cases (each with its own UUID topic) for key ordering (v1 -&gt; v2), duplicate idempotency, and malformed JSON -&gt; DLT</span>
 }</code></pre>
+</details>
+
+<h4>Common mistakes</h4>
+<ul>
+  <li>Turning on only half of the error handling. A DLT without the right partition rule and serializer creates new errors.</li>
+  <li>Setting concurrency to the partition count on every pod. Half of the threads have nothing to do.</li>
+  <li>Acknowledging before the database write. A crash in between loses the event.</li>
+  <li>Relying on <code>commitOffsetsIfNecessary()</code> with <code>autoCommit: false</code>. Call <code>commitOffsets</code> with the next offset.</li>
+  <li>Leaving <code>idempotent</code> at the KafkaJS default. A network retry can then duplicate or reorder events of one booking.</li>
+  <li>Waiting with <code>Thread.sleep</code> in tests. They fail at random on a slow CI machine.</li>
+</ul>
 
 <h3>🚀 Stretch Challenges</h3>
 <ol>
-  <li><strong>Run all four polyglot mutations in CI mode:</strong> Run <code>MUTATION=M1_LEGACY_PARTITIONER</code>, <code>MUTATION=M2_TYPE_HEADER_ON</code>, <code>MUTATION=M3_DROP_VERSION_GUARD</code>, and <code>MUTATION=M4_SKIP_SIGTERM</code> against <code>node chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</code> (on Node &ge; 22.18; older versions add <code>--experimental-strip-types</code>). Record which check fails for each mutation and notice why <code>M2_TYPE_HEADER_ON</code> cascades into 3 failures (Checks 2, 3, and 4) while <code>M3_DROP_VERSION_GUARD</code> silently flips <code>BK-601</code> back to <code>BOOKING_CREATED(v1)</code>!</li>
+  <li><strong>Run all four polyglot mutations in CI mode:</strong> Run <code>MUTATION=M1_LEGACY_PARTITIONER</code>, <code>MUTATION=M2_TYPE_HEADER_ON</code>, <code>MUTATION=M3_DROP_VERSION_GUARD</code>, and <code>MUTATION=M4_SKIP_SIGTERM</code> against <code>node tests/polyglot-suite.ts</code> (on Node &ge; 22.18; older versions add <code>--experimental-strip-types</code>). Record which check fails for each mutation and notice why <code>M2_TYPE_HEADER_ON</code> cascades into 3 failures (Checks 2, 3, and 4) while <code>M3_DROP_VERSION_GUARD</code> silently flips <code>BK-601</code> back to <code>BOOKING_CREATED(v1)</code>!</li>
   <li><strong>Trigger the "peel-the-onion" Check 2 trap on purpose:</strong> In <code>01-khoi-dau-lab-6.mjs</code>, set ONLY <code>useDeadLetterRecoverer: true</code> and <code>retryStrategy: 'retryable-topic-non-blocking'</code> (leave all other fields in <code>SPRING_ERROR_DLT_CONFIG</code> untouched) and run it. Watch <code>lỗi_pDLT=2</code>, <code>hỏng_byte=1</code>, and <code>ghi_đè_v1=1</code> surface immediately — proving why enabling DLT or non-blocking retries halfway is dangerous.</li>
   <li><strong>Live polyglot drill on Docker:</strong> Boot your local <code>apache/kafka:4.4.0</code> KRaft stack from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a>, create <code>labflow.bookings</code> (6P), <code>labflow.bookings-retry-*</code> (6P), and <code>labflow.bookings-dlt</code> (6P for <code>@RetryableTopic</code> — or 3P if testing the blocking <code>DefaultErrorHandler</code> path with <code>partition = -1</code>), send one clean JSON record from Node.js KafkaJS (no <code>__TypeId__</code>) and one malformed JSON record, and verify your Spring Boot service processes the clean record while the malformed raw bytes land in <code>labflow.bookings-dlt</code> with <code>kafka_dlt-exception-fqcn</code> headers.</li>
 </ol>
@@ -6280,11 +6686,11 @@ class LabFlowPolyglotKafkaIT {
 <div class="callout ok">
   <ol>
     <li>Run the starter audit <code>node chay/kafka-6-5-lab/01-khoi-dau-lab-6.mjs</code> and confirm all four checks report <code>[FAIL]</code> (<code>0/4</code>).</li>
-    <li>Edit only the 4 <code>TODO</code> blocks in <code>01-khoi-dau-lab-6.mjs</code> (without peeking at <code>02-loi-giai-lab-6.mjs</code>) until all four checks print <code>[PASS]</code> (<code>8.0/8.0</code>).</li>
-    <li>Run the Milestone 6 polyglot TypeScript suite on <strong>Node &ge; 22.18</strong> (older versions add <code>--experimental-strip-types</code>) across three modes: <code>node chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</code> (<code>6/6 PASS</code>), <code>MODE=unsafe node chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</code> (<code>0/6 FAIL</code>), and <code>MUTATION=M2_TYPE_HEADER_ON node chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</code> (<code>3/6 FAIL</code>).</li>
+    <li>Edit only the 4 <code>TODO</code> blocks in <code>01-khoi-dau-lab-6.mjs</code> until all four checks print <code>[PASS]</code> (<code>8.0/8.0</code>).</li>
+    <li>Finish <code>tests/polyglot-suite.ts</code>, then run it on <strong>Node &ge; 22.18</strong> (older versions add <code>--experimental-strip-types</code>) across three modes: <code>node tests/polyglot-suite.ts</code> (<code>6/6 PASS</code>), <code>MODE=unsafe node tests/polyglot-suite.ts</code> (<code>0/6 FAIL</code>), and <code>MUTATION=M2_TYPE_HEADER_ON node tests/polyglot-suite.ts</code> (<code>3/6 FAIL</code>).</li>
     <li>Apply Milestone 6 to your registered course-project repository: connect one Spring Boot service and one Node.js/TypeScript service over the same topic, add at least one Testcontainers Kafka integration test (with Awaitility / <code>waitUntil()</code> and topic isolation), write <code>docs/milestone-6-polyglot-services.md</code> + <code>docs/milestone-6-proof.txt</code>, and tag your commit <code>milestone-6</code>.</li>
   </ol>
-  <p><strong>Done when:</strong> <code>01-khoi-dau-lab-6.mjs</code> prints <code>4/4 kiểm tra ĐẠT</code>, <code>03-moc-6-labflow-polyglot-suite.ts</code> prints <code>6/6 kiểm tra hợp đồng đa ngôn ngữ ĐẠT</code> (<code>ĐẠT CHUẨN MỐC 6</code>) in safe mode and blocks <code>MODE=unsafe</code> plus <code>MUTATION=M2_TYPE_HEADER_ON</code>, and your repository is tagged <code>milestone-6</code>.</p>
+  <p><strong>Done when:</strong> <code>01-khoi-dau-lab-6.mjs</code> prints <code>4/4 kiểm tra ĐẠT</code>, <code>tests/polyglot-suite.ts</code> prints <code>6/6 kiểm tra hợp đồng đa ngôn ngữ ĐẠT</code> (<code>ĐẠT CHUẨN MỐC 6</code>) in safe mode and blocks <code>MODE=unsafe</code> plus <code>MUTATION=M2_TYPE_HEADER_ON</code>, and your repository is tagged <code>milestone-6</code>.</p>
 </div>
 
 <h3>🗂 Key terms</h3>
@@ -6383,7 +6789,7 @@ class LabFlowPolyglotKafkaIT {
   <li><strong>Yêu cầu 2 (Bài 6.2 — Xử lý lỗi Spring, <code>@RetryableTopic</code>, Version Guard &amp; Replay DLT — 2,0 điểm):</strong> Kiểm tra 2 gộp các quy tắc của hai đường tách biệt ở Bài 6.2 vào một bảng kiểm: trên đường <code>DefaultErrorHandler</code>, lắp <code>DeadLetterPublishingRecoverer</code> (<code>0</code> mất tin), phân loại ngoại lệ không retry cho lỗi dữ liệu hỏng (<code>0</code> retry thừa), định tuyến 6P &rarr; 3P DLT an toàn bằng <code>partition = -1</code> (<code>0</code> lỗi recovery) cùng <code>DelegatingByTypeSerializer</code> đặt <code>byte[]</code> trước <code>Object</code> (<code>0</code> hỏng byte gốc); trên đường thử lại không chặn <code>@RetryableTopic</code> riêng biệt (<code>0</code> tin sạch bị chặn), đặt <code>autoCreateTopics="false"</code>, <code>dltStrategy=FAIL_ON_ERROR</code> và Version Guard (<code>0</code> lỗi <code>v1</code> ghi đè <code>v2</code>) — lưu ý trên <code>@RetryableTopic</code> thật, Spring Kafka tự dựng recoverer riêng mặc định dùng <code>cr.partition()</code> (nên hãy tạo sẵn cả <code>-retry-*</code> lẫn <code>-dlt</code> với <code>&ge; 6P</code>, hoặc tuỳ biến recoverer factory — kiểm tra trong tài liệu phiên bản đang dùng); đồng thời giữ bật cắt header stacktrace cũ (<code>&le; 5.000 B</code> sau 5 vòng — mặc định của Spring Kafka hiện đại, kiểm lại nếu dùng bản cũ hoặc cấu hình ghi đè) và lọc/chặn trần replay DLT (<code>0</code> poison pill lọt lại).</li>
   <li><strong>Yêu cầu 3 (Bài 6.3 — Node.js KafkaJS, Tắt êm <code>SIGTERM</code> &amp; Ranh giới TypeScript — 2,0 điểm):</strong> Đổi sang <code>Partitioners.DefaultPartitioner</code> để khớp hàm băm <code>murmur2</code> của Java (<code>0/20</code> lệch trong kiểm tra hàm băm giả định của mô phỏng), gom lô producer (&le; <code>4</code> lượt mạng cho 24 sự kiện), đọc bằng <code>eachBatch</code> + <code>autoCommit: false</code> + <code>heartbeat()</code> định kỳ (<code>0</code> lần bị đá session), cài đặt tắt êm <code>SIGTERM</code> chống chạy trùng với đồng hồ cưỡng bức <code>.unref()</code> nhỏ hơn cửa sổ 10s của Docker (<code>0</code> <code>exit 137</code>, <code>0</code> trùng sau tắt) và thoát khi <code>CRASH</code> có <code>restart=false</code> (<code>0</code> zombie pod), xử lý an toàn Tombstone <code>null</code> (<code>0</code> sập null), và kiểm định JSON từ kiểu <code>unknown</code> (<code>0</code> lỗi hỏng kiểu / <code>__proto__</code>).</li>
   <li><strong>Yêu cầu 4 (Bài 6.4 — Testcontainers KRaft, Bỏ sleep, Cô lập nhật ký &amp; Kiểm thử đột biến — 2,0 điểm):</strong> Chạy test tích hợp trên container Kafka KRaft thật (<code>org.testcontainers.kafka.KafkaContainer</code> / <code>@testcontainers/kafka</code>), thay <code>sleep()</code> cố định bằng Awaitility / <code>waitUntil()</code> (<code>0/20</code> flaky), đóng cuộc đua khởi động <code>latest</code> bằng <code>waitForAssignment</code> / <code>GROUP_JOIN</code> hoặc <code>earliest</code> (<code>0</code> mất tin đầu), cô lập test trên nhật ký chỉ-ghi-nối bằng topic/nhóm riêng hoặc header <code>x-test-run-id</code> (<code>0</code> lọt chéo, <code>0</code> sập rác), và kiểm thử đột biến bắt đủ <code>2/2</code> lỗi tiêm vào.</li>
-  <li><strong>Yêu cầu 5 (Mốc dự án 6 — Nối dịch vụ Spring Boot + Node.js &amp; Bộ test Testcontainers — 2,0 điểm):</strong> Nối một dịch vụ Spring Boot và một dịch vụ Node.js/TypeScript nói chuyện qua cùng topic Kafka cho đề tài dự án cuối khoá của bạn, chạy bộ kiểm định đa ngôn ngữ (<code>03-moc-6-labflow-polyglot-suite.ts</code>) ở đủ ba chế độ chuẩn/lỗi/đột biến, lập hồ sơ <code>docs/milestone-6-polyglot-services.md</code> + <code>docs/milestone-6-proof.txt</code>, và gắn tag <code>milestone-6</code> trong Git.</li>
+  <li><strong>Yêu cầu 5 (Mốc dự án 6 — Nối dịch vụ Spring Boot + Node.js &amp; Bộ test Testcontainers — 2,0 điểm):</strong> Nối một dịch vụ Spring Boot và một dịch vụ Node.js/TypeScript nói chuyện qua cùng topic Kafka cho đề tài dự án cuối khoá của bạn, chạy bộ kiểm định đa ngôn ngữ (<code>tests/polyglot-suite.ts</code>) ở đủ ba chế độ chuẩn/lỗi/đột biến, lập hồ sơ <code>docs/milestone-6-polyglot-services.md</code> + <code>docs/milestone-6-proof.txt</code>, và gắn tag <code>milestone-6</code> trong Git.</li>
 </ol>
 
 <h3>2. Mã khởi đầu — Chạy ngay để thấy cả 4 kiểm tra FAIL</h3>
@@ -6460,7 +6866,205 @@ const TESTCONTAINERS_CONFIG = {
 };
 
 <span class="tok-comment">// ==================== BỘ KIỂM TOÁN TỰ ĐỘNG (KHÔNG SỬA PHẦN DƯỚI) ====================</span>
-<span class="tok-comment">// Toàn bộ mã kiểm định chạy được nằm trong chay/kafka-6-5-lab/01-khoi-dau-lab-6.mjs (check1..check4).</span></code></pre>
+<span class="tok-comment">// Dán bộ chấm trong khung bên dưới vào đây.</span></code></pre>
+
+<details><summary><strong>Bộ chấm đầy đủ của <code>01-khoi-dau-lab-6.mjs</code> (dán dưới các khối TODO, không sửa)</strong></summary>
+<p>Phần này chỉ đo lựa chọn của bạn rồi in PASS hoặc FAIL.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// Lưu ý: fnvHash (FNV-1a) và legacyHash (djb2) là hai hàm băm GIẢ ĐỊNH để minh hoạ hiện tượng lệch partition,</span>
+<span class="tok-comment">// KHÔNG phải thuật toán murmur2 của Java hay LegacyPartitioner của KafkaJS thật (tỷ lệ 12/20 chỉ là kết quả mô phỏng).</span>
+function fnvHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i &lt; str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h &gt;&gt;&gt; 0;
+}
+
+function legacyHash(str) {
+  let h = 5381;
+  for (let i = 0; i &lt; str.length; i++) {
+    h = (Math.imul(h, 33) ^ str.charCodeAt(i)) &gt;&gt;&gt; 0;
+  }
+  return h &gt;&gt;&gt; 0;
+}
+
+<span class="tok-comment">// Kiểm tra 1: Bài 6.1 — Spring for Apache Kafka</span>
+function check1SpringKafka(cfg) {
+  const PARTITIONS = 6;
+  const MAX_POLL_INTERVAL_MS = 300000;
+  const AVG_PROCESS_MS = 800;
+
+  <span class="tok-comment">// A) Producer: 3 tin gửi đi, 1 tin lỗi NotEnoughReplicas; 1 giao dịch DB rollback</span>
+  const unhandledSendLoss = cfg.handleSendFuture ? 0 : 1;
+  const phantomEvents = cfg.sendAfterCommit ? 0 : 1;
+
+  <span class="tok-comment">// B) Startup &amp; Concurrency &amp; Poll Timeout</span>
+  const startupConflict = cfg.enableAutoCommit &amp;&amp; (cfg.ackMode === 'MANUAL' || cfg.ackMode === 'MANUAL_IMMEDIATE');
+  const totalThreads = cfg.pods * cfg.listenerConcurrency;
+  const activeThreads = Math.min(totalThreads, PARTITIONS);
+  const idleThreads = Math.max(0, totalThreads - PARTITIONS);
+  const worstBatchMs = cfg.maxPollRecords * AVG_PROCESS_MS;
+  const pollRebalanceRisk = worstBatchMs &gt;= MAX_POLL_INTERVAL_MS;
+
+  <span class="tok-comment">// C) AckMode MANUAL_IMMEDIATE: 10 bản ghi, sập ở offset 6 khi ghi DB; offset 8..9 là bản ghi trùng bị bỏ qua</span>
+  const lostOnCrash = cfg.ackOrder === 'before-db-write' ? 1 : 0;
+  const stuckTailLag = cfg.ackSkippedRecords ? 0 : 2;
+
+  <span class="tok-comment">// D) Cross-language JSON từ Node.js (không __TypeId__) + giả mạo __TypeId__ + 1 bản ghi JSON hỏng</span>
+  const nodeJsonBroken = cfg.useTypeHeaders ? 1 : 0;
+  const forgedTypeAllowed = cfg.useTypeHeaders &amp;&amp; cfg.trustedPackages === '*' ? 1 : 0;
+  const poisonCrashLoop = cfg.wrapErrorHandlingDeserializer ? 0 : 1;
+
+  const pass =
+    unhandledSendLoss === 0 &amp;&amp;
+    phantomEvents === 0 &amp;&amp;
+    !startupConflict &amp;&amp;
+    activeThreads === PARTITIONS &amp;&amp;
+    idleThreads === 0 &amp;&amp;
+    !pollRebalanceRisk &amp;&amp;
+    lostOnCrash === 0 &amp;&amp;
+    stuckTailLag === 0 &amp;&amp;
+    nodeJsonBroken === 0 &amp;&amp;
+    forgedTypeAllowed === 0 &amp;&amp;
+    poisonCrashLoop === 0;
+
+  return {
+    pass,
+    summary: &#96;mất_gửi=&#36;{unhandledSendLoss} | phantom=&#36;{phantomEvents} | xung_đột_start=&#36;{startupConflict ? 'CO' : 'KHONG'} | luồng=&#36;{activeThreads}active/&#36;{idleThreads}idle | batch=&#36;{worstBatchMs}ms | mất_crash=&#36;{lostOnCrash} | lag_đuôi=&#36;{stuckTailLag} | lỗi_NodeJSON=&#36;{nodeJsonBroken} | lọt_TypeId=&#36;{forgedTypeAllowed} | crash_JSON=&#36;{poisonCrashLoop}&#96;,
+  };
+}
+
+<span class="tok-comment">// Kiểm tra 2: Bài 6.2 — Xử lý lỗi, @RetryableTopic &amp; DLT trong Spring</span>
+function check2SpringErrorAndDlt(cfg) {
+  <span class="tok-comment">// 8 bản ghi: 6 tin sạch, 1 tin lỗi tạm thời SMTP (hỏng 2 lần đầu, lần 3 OK), 1 tin lỗi JSON/validation vĩnh viễn</span>
+  <span class="tok-comment">// Ngoài ra có 1 cặp sự kiện cùng key BK-701: v1 (CREATED) gặp lỗi tạm thời, v2 (CANCELLED) đến ngay sau và thành công.</span>
+  const lostRecords = cfg.useDeadLetterRecoverer ? 0 : 2;
+  const wastedRetries = cfg.classifyNonRetryable ? 0 : 9;
+  const recoverErrors = cfg.useDeadLetterRecoverer &amp;&amp; cfg.dltPartitionMode === 'verify-false-same-partition' ? 2 : 0;
+  const rawBytesCorrupted = cfg.useDeadLetterRecoverer &amp;&amp; cfg.dltSerializer !== 'delegating-byte-first' ? 1 : 0;
+
+  const blockedCleanRecords = cfg.retryStrategy === 'retryable-topic-non-blocking' ? 0 : 6;
+  const staleOverwrite = cfg.retryStrategy === 'retryable-topic-non-blocking' &amp;&amp; !cfg.versionGuardEnabled ? 1 : 0;
+  const dltLoopRisk = cfg.dltStrategy === 'ALWAYS_RETRY_ON_ERROR' ? 1 : 0;
+  const autoCreateViolations = cfg.retryableAutoCreateTopics ? 1 : 0;
+
+  <span class="tok-comment">// Replay DLT sau 5 vòng: kích thước header và số poison pill bị đẩy vòng lại</span>
+  const headerBytesAfter5Rounds = cfg.stripPreviousExceptionHeaders ? 4398 : 25562;
+  const reenteredPoisonPills =
+    cfg.replayFilterException === 'vn.labflow.SmtpTimeoutException' &amp;&amp; cfg.maxReplayCount &gt;= 1 &amp;&amp; cfg.maxReplayCount &lt;= 3
+      ? 0
+      : 2;
+
+  const pass =
+    lostRecords === 0 &amp;&amp;
+    wastedRetries === 0 &amp;&amp;
+    recoverErrors === 0 &amp;&amp;
+    rawBytesCorrupted === 0 &amp;&amp;
+    blockedCleanRecords === 0 &amp;&amp;
+    staleOverwrite === 0 &amp;&amp;
+    dltLoopRisk === 0 &amp;&amp;
+    autoCreateViolations === 0 &amp;&amp;
+    headerBytesAfter5Rounds &lt;= 5000 &amp;&amp;
+    reenteredPoisonPills === 0;
+
+  return {
+    pass,
+    summary: &#96;mất_tin=&#36;{lostRecords} | retry_thừa=&#36;{wastedRetries} | lỗi_pDLT=&#36;{recoverErrors} | hỏng_byte=&#36;{rawBytesCorrupted} | tin_bị_chặn=&#36;{blockedCleanRecords} | ghi_đè_v1=&#36;{staleOverwrite} | dlt_loop=&#36;{dltLoopRisk} | autoCreate=&#36;{autoCreateViolations} | header_5vòng=&#36;{headerBytesAfter5Rounds}B | replay_lọt_độc=&#36;{reenteredPoisonPills}&#96;,
+  };
+}
+
+<span class="tok-comment">// Kiểm tra 3: Bài 6.3 — Node.js + KafkaJS, Tắt êm &amp; TypeScript</span>
+function check3NodeKafkaJsBoundary(cfg) {
+  <span class="tok-comment">// A) Tương thích chia partition đa ngôn ngữ (20 bookingId dùng hàm băm giả định FNV/djb2, không đo từ KafkaJS/Java thật)</span>
+  let crossLangMismatch = 0;
+  for (let i = 1; i &lt;= 20; i++) {
+    const key = &#96;BK-60&#36;{String(i).padStart(2, '0')}&#96;;
+    const javaPart = fnvHash(key) % 6;
+    const nodePart = (cfg.partitioner === 'DefaultPartitioner' ? fnvHash(key) : legacyHash(key)) % 6;
+    if (javaPart !== nodePart) crossLangMismatch++;
+  }
+
+  <span class="tok-comment">// B) Gom lô producer 24 tin &amp; heartbeat trên tin chậm 35s (sessionTimeout=30s)</span>
+  const batchSz = Math.max(1, Number(cfg.producerBatchSize) || 1);
+  const networkRoundTrips = Math.ceil(24 / batchSz);
+  const sessionEvictions = cfg.sendPeriodicHeartbeat ? 0 : 1;
+  const manualOffsetControl = cfg.consumerHandler === 'eachBatch' &amp;&amp; cfg.consumerAutoCommit === false;
+
+  <span class="tok-comment">// C) Tắt êm SIGTERM (Docker grace period = 10000ms) &amp; CRASH restart=false</span>
+  const DOCKER_GRACE_MS = 10000;
+  const sigkillExit137 = !cfg.handleSigtermGracefully || cfg.shutdownTimeoutMs &gt;= DOCKER_GRACE_MS ? 1 : 0;
+  const duplicateAfterShutdown = cfg.handleSigtermGracefully ? 0 : 3;
+  const zombiePodOnCrash = cfg.exitOnNonRestartCrash ? 0 : 1;
+
+  <span class="tok-comment">// D) Ranh giới TypeScript: 1 Tombstone null + 1 số bị truyền dạng chuỗi "50000" + 1 payload chứa __proto__</span>
+  const tombstoneCrashes = cfg.handleNullTombstone ? 0 : 1;
+  const runtimeCorruptions = cfg.tsValidationMode === 'runtime-unknown-guard' ? 0 : 2;
+
+  const pass =
+    crossLangMismatch === 0 &amp;&amp;
+    networkRoundTrips &lt;= 4 &amp;&amp;
+    sessionEvictions === 0 &amp;&amp;
+    manualOffsetControl &amp;&amp;
+    sigkillExit137 === 0 &amp;&amp;
+    duplicateAfterShutdown === 0 &amp;&amp;
+    zombiePodOnCrash === 0 &amp;&amp;
+    tombstoneCrashes === 0 &amp;&amp;
+    runtimeCorruptions === 0;
+
+  return {
+    pass,
+    summary: &#96;lệch_partition_JavaNode=&#36;{crossLangMismatch}/20 | roundTrip=&#36;{networkRoundTrips} | bị_đá_session=&#36;{sessionEvictions} | batchTay=&#36;{manualOffsetControl ? 'OK' : 'SAI'} | exit137=&#36;{sigkillExit137} | trùng_tắt=&#36;{duplicateAfterShutdown} | zombie=&#36;{zombiePodOnCrash} | crash_null=&#36;{tombstoneCrashes} | hỏng_kiểu_TS=&#36;{runtimeCorruptions}&#96;,
+  };
+}
+
+<span class="tok-comment">// Kiểm tra 4: Bài 6.4 — Testcontainers, Bất đồng bộ, Cô lập &amp; Đột biến</span>
+function check4TestcontainersAndMutation(cfg) {
+  <span class="tok-comment">// 20 lần chạy thử có 4 lần CPU spike (180ms); fixed sleep 100ms sẽ flaky 4/20</span>
+  const realBrokerUsed = cfg.brokerMode === 'testcontainers-kraft';
+  const flakyFailures = cfg.waitStrategy === 'awaitility-poll' ? 0 : 4;
+  const totalWaitMs = cfg.waitStrategy === 'awaitility-poll' ? 1320 : 2000;
+  const startupRaceMisses = cfg.startupRaceGuard === 'wait-assignment-or-earliest' ? 0 : 1;
+  const isolated =
+    cfg.testIsolationStrategy === 'unique-topic-per-test' || cfg.testIsolationStrategy === 'test-run-id-header';
+  const crossTestLeaks = isolated ? 0 : 8;
+  const poisonTestCrashes = isolated ? 0 : 2;
+  const mutationsCaught = realBrokerUsed &amp;&amp; cfg.runMutationChecks ? 2 : 0;
+
+  const pass =
+    realBrokerUsed &amp;&amp;
+    flakyFailures === 0 &amp;&amp;
+    startupRaceMisses === 0 &amp;&amp;
+    crossTestLeaks === 0 &amp;&amp;
+    poisonTestCrashes === 0 &amp;&amp;
+    mutationsCaught === 2;
+
+  return {
+    pass,
+    summary: &#96;broker=&#36;{cfg.brokerMode} | flaky=&#36;{flakyFailures}/20 (&#36;{totalWaitMs}ms) | mất_tin_đầu=&#36;{startupRaceMisses} | lọt_chéo=&#36;{crossTestLeaks} | crash_rác=&#36;{poisonTestCrashes} | bắt_đột_biến=&#36;{mutationsCaught}/2&#96;,
+  };
+}
+
+console.log('[MÔ PHỎNG — không phải Kafka thật]');
+console.log('=== Lab 6 (Khởi đầu): Kiểm toán Spring Boot + Node.js KafkaJS &amp; Testcontainers LabFlow (Ticket LF-601) ===&#92;n');
+
+const results = [
+  ['Kiểm tra 1 (Bài 6.1 — Spring KafkaTemplate, @KafkaListener, Concurrency, AckMode &amp; YAML)', check1SpringKafka(SPRING_KAFKA_CONFIG)],
+  ['Kiểm tra 2 (Bài 6.2 — Spring DefaultErrorHandler, @RetryableTopic, Version Guard &amp; DLT)', check2SpringErrorAndDlt(SPRING_ERROR_DLT_CONFIG)],
+  ['Kiểm tra 3 (Bài 6.3 — Node.js KafkaJS, DefaultPartitioner, Tắt êm SIGTERM &amp; TypeScript)', check3NodeKafkaJsBoundary(NODE_KAFKAJS_CONFIG)],
+  ['Kiểm tra 4 (Bài 6.4 — Testcontainers KRaft, Bỏ sleep, Cô lập test &amp; Đột biến)', check4TestcontainersAndMutation(TESTCONTAINERS_CONFIG)],
+];
+
+let passed = 0;
+for (const [label, r] of results) {
+  if (r.pass) passed++;
+  console.log(&#96;[&#36;{r.pass ? 'PASS' : 'FAIL'}] &#36;{label}&#96;);
+  console.log(&#96;       &#36;{r.summary}&#96;);
+}
+
+const score = (passed * 2).toFixed(1);
+console.log(&#96;&#92;nTỔNG KẾT LAB 6: &#36;{passed}/4 kiểm tra ĐẠT (&#36;{score}/8.0 điểm phần mã; cộng 2.0 điểm Mốc 6 = 10.0)&#96;);</code></pre>
+</details>
 
 <p>Output chạy thật khi gõ <code>node chay/kafka-6-5-lab/01-khoi-dau-lab-6.mjs</code> (đo trên máy soạn <code>macOS arm64, Node v22.23.3</code> — số đếm xác định như nhau trên máy bạn):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
@@ -6530,27 +7134,22 @@ TỔNG KẾT LAB 6: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
   </tbody>
 </table>
 
-<p>Hãy để ý hiệu ứng gỡ lỗi kiểu "bóc từng lớp vỏ hành" rất thật ngay trong Kiểm tra 2 ở trên: ban đầu bạn thấy <code>lỗi_pDLT=0</code>, <code>hỏng_byte=0</code> và <code>ghi_đè_v1=0</code> trông có vẻ yên ổn — chỉ vì cả DLT lẫn thử lại không chặn đều đang <em>tắt</em>! Ngay giây bạn bật <code>useDeadLetterRecoverer: true</code> mà quên sửa <code>dltPartitionMode</code> và <code>dltSerializer</code>, hai lỗi ẩn lập tức trồi lên (<code>lỗi_pDLT=2 | hỏng_byte=1</code>); và ngay khi chuyển sang <code>retryable-topic-non-blocking</code> mà chưa bật <code>versionGuardEnabled: true</code>, lỗi ghi đè ngược liền lộ diện (<code>ghi_đè_v1=1</code>). Lưu ý rằng <code>01-khoi-dau-lab-6.mjs</code> gộp các quy tắc của <em>cả hai</em> đường xử lý lỗi Spring Kafka vào một đối tượng cấu hình — còn trong Spring Kafka thật, resolver <code>partition = -1</code> gắn vào <code>DefaultErrorHandler</code> <strong>không</strong> áp cho <code>@RetryableTopic</code> (vốn tự dựng recoverer riêng mặc định dùng <code>cr.partition()</code>, xem kỹ ở Phần B mục Lời giải tham khảo bên dưới).</p>
+<p>Hãy để ý hiệu ứng gỡ lỗi kiểu "bóc từng lớp vỏ hành" rất thật ngay trong Kiểm tra 2 ở trên: ban đầu bạn thấy <code>lỗi_pDLT=0</code>, <code>hỏng_byte=0</code> và <code>ghi_đè_v1=0</code> trông có vẻ yên ổn — chỉ vì cả DLT lẫn thử lại không chặn đều đang <em>tắt</em>! Ngay giây bạn bật <code>useDeadLetterRecoverer: true</code> mà quên sửa <code>dltPartitionMode</code> và <code>dltSerializer</code>, hai lỗi ẩn lập tức trồi lên (<code>lỗi_pDLT=2 | hỏng_byte=1</code>); và ngay khi chuyển sang <code>retryable-topic-non-blocking</code> mà chưa bật <code>versionGuardEnabled: true</code>, lỗi ghi đè ngược liền lộ diện (<code>ghi_đè_v1=1</code>). Lưu ý rằng <code>01-khoi-dau-lab-6.mjs</code> gộp các quy tắc của <em>cả hai</em> đường xử lý lỗi Spring Kafka vào một đối tượng cấu hình — còn trong Spring Kafka thật, resolver <code>partition = -1</code> gắn vào <code>DefaultErrorHandler</code> <strong>không</strong> áp cho <code>@RetryableTopic</code> (vốn tự dựng recoverer riêng mặc định dùng <code>cr.partition()</code>, xem lưu ý ở phần tự kiểm bên dưới).</p>
 
 <h3>3. Gợi ý theo 3 bậc (Tự làm trước, kẹt mới mở từng bậc)</h3>
-<p>Hãy tự sửa cả 4 khối <code>TODO</code> trong <code>01-khoi-dau-lab-6.mjs</code> trước khi xem gợi ý. Dùng sơ đồ bốn trạm dưới đây để mở lại đúng bài Chương 6 nếu quên quy tắc, rồi mở dần Bậc 1 &rarr; Bậc 2 &rarr; Bậc 3:</p>
+<p>Hãy sửa trên một bản sao của tệp khởi đầu và tự làm các khối TODO trước. Kẹt ở đâu thì mở từng nấc một, đừng mở cả ba cùng lúc.</p>
 
-<div class="lz-map">
-  <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 1 &rarr; Bài 6.1 (Spring for Apache Kafka)</div><div class="lz-nsub">Bắt lỗi <code>CompletableFuture&lt;SendResult&gt;</code>, tránh ghi kép trước khi DB commit, ghép <code>enable.auto.commit=false</code> với <code>MANUAL_IMMEDIATE</code> (ack sau DB + ack cả bản ghi trùng ở đuôi), căn <code>pods &times; concurrency &le; partitions</code> và <code>max.poll.records</code> dưới <code>max.poll.interval.ms</code>, tắt <code>use.type.headers</code> + bọc <code>ErrorHandlingDeserializer</code> để đọc JSON từ Node.js.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 2 &rarr; Bài 6.2 (Xử lý lỗi Spring, <code>@RetryableTopic</code> &amp; DLT)</div><div class="lz-nsub">Trên đường <code>DefaultErrorHandler</code>, gắn <code>DeadLetterPublishingRecoverer</code> với <code>partition = -1</code> cho DLT 3P và <code>DelegatingByTypeSerializer</code> (<code>byte[]</code> trước <code>Object</code>), phân loại ngoại lệ không retry; trên đường <code>@RetryableTopic</code> riêng biệt, đặt <code>autoCreateTopics="false"</code> (tạo sẵn cả <code>-retry-*</code> và <code>-dlt</code> với &ge; 6P trừ khi tuỳ biến recoverer factory), <code>FAIL_ON_ERROR</code> và Version Guard, đồng thời cắt header cũ + lọc/chặn trần replay DLT.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 3 &rarr; Bài 6.3 (Node.js với KafkaJS)</div><div class="lz-nsub">Dùng <code>Partitioners.DefaultPartitioner</code> để khớp murmur2 của Java, gom lô khi gửi, dùng <code>eachBatch</code> + <code>autoCommit: false</code> + <code>heartbeat()</code> định kỳ, tắt êm <code>SIGTERM</code> trong cửa sổ Docker, thoát khi <code>CRASH</code> không tự khởi động lại, và kiểm định <code>Buffer | null</code> từ <code>unknown</code> thay vì ép kiểu <code>as</code>.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 4 &rarr; Bài 6.4 (Kiểm thử với Testcontainers)</div><div class="lz-nsub">Chạy test trên <code>KafkaContainer</code> KRaft thật, bỏ <code>Thread.sleep()</code> dùng Awaitility / <code>waitUntil()</code>, chặn cuộc đua khởi động <code>latest</code>, cô lập test trên nhật ký chỉ-ghi-nối (topic riêng hoặc <code>x-test-run-id</code>), và chạy kiểm thử đột biến để chứng minh bộ test bắt được lỗi thật.</div></div></div>
-</div>
-
-<p><strong>💡 Gợi ý bậc 1 — Hướng tư duy kiến trúc (chưa lộ chuỗi giá trị):</strong></p>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
 <ul>
   <li><strong>TODO 1:</strong> <code>LoggingProducerListener</code> mặc định của Spring có ghi log lỗi gửi, nhưng mã nghiệp vụ vẫn mù tịt nếu bạn bỏ lơ <code>CompletableFuture</code>. Gửi Kafka trong <code>@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)</code> (<code>sendAfterCommit</code>) chặn được sự kiện ma (Phantom Event) khi DB rollback — nhưng lưu ý nếu pod sập giữa lúc DB commit và lúc gọi <code>send()</code> thì sự kiện vẫn có thể mất; mẫu Transactional Outbox ở <a href="/courses/kafka/learn?lessonSlug=kafka-7-3-outbox">Bài 7.3</a> mới vá hẳn lỗ hổng này. Bật <code>enable.auto.commit=true</code> cùng <code>MANUAL_IMMEDIATE</code> sẽ làm Spring Kafka ném <code>IllegalStateException</code> ngay lúc khởi động. Với 6 partition và 2 pod, <code>concurrency=6</code> sinh 12 luồng — dư 6 luồng ngồi không. Ở tốc độ 800 ms/bản ghi, <code>max.poll.records=500</code> mất 400 giây, vượt mặc định <code>max.poll.interval.ms=300.000 ms</code> (5 phút) của Kafka 4.x và gây rebalance liên hồi. Cuối cùng, producer Node.js không gửi header <code>__TypeId__</code> của Java nên Spring consumer phải tắt đọc type header và khoá chặt <code>trusted.packages</code>.</li>
   <li><strong>TODO 2:</strong> <code>DefaultErrorHandler</code> mặc định chạy <code>FixedBackOff(0L, 9L)</code> rồi chỉ log và bỏ qua — mất sạch bản ghi lỗi! Trên đường <code>DefaultErrorHandler</code>, khi đẩy từ topic 6 partition sang DLT 3 partition, tắt xác minh partition (<code>setVerifyPartition(false)</code>) sẽ gây lỗi vượt chỉ số partition 3..5; resolver tự viết trả <code>-1</code> giải quyết gọn. Với mảng byte JSON hỏng do <code>ErrorHandlingDeserializer</code> bắt lại, <code>JsonSerializer</code> thường sẽ làm biến dạng <code>byte[]</code> — hãy đặt <code>byte[].class</code> trước <code>Object.class</code> trong <code>DelegatingByTypeSerializer</code>. Trên đường <code>@RetryableTopic</code> riêng biệt, bản ghi thử lại đến muộn cần Version Guard, và Spring Kafka tự dựng một <code>DeadLetterPublishingRecoverer</code> riêng qua <code>DeadLetterPublishingRecovererFactory</code> (mặc định dùng <code>cr.partition()</code>, <em>không</em> dùng lại resolver của <code>DefaultErrorHandler</code>) — nên trên production hãy tạo sẵn cả <code>-retry-*</code> lẫn <code>-dlt</code> với &ge; 6 partition, hoặc tuỳ biến recoverer factory của retry-topic (ví dụ qua <code>RetryTopicConfigurationSupport.configureDeadLetterPublishingContainerFactory</code> — kiểm tra trong tài liệu phiên bản Spring Kafka đang dùng). Với replay DLT, Spring Kafka hiện đại mặc định đã bóc header exception cũ (hãy kiểm lại mặc định trong tài liệu phiên bản bạn dùng), nên hiện tượng phình header xảy ra ở bản cũ hoặc khi ai đó đặt <code>setStripPreviousExceptionHeaders(false)</code> — luôn giữ bật cắt header cũ và lọc theo <code>kafka_dlt-exception-fqcn</code> kèm trần replay.</li>
   <li><strong>TODO 3:</strong> Về mặt định tính, <code>LegacyPartitioner</code> cũ của KafkaJS dùng thuật toán băm khác <code>murmur2</code> của Java, khiến Node và Spring cùng phát một <code>bookingId</code> lại rơi vào hai partition khác nhau! Lưu ý rằng mô phỏng dùng hai <strong>hàm băm giả định</strong> (FNV vs djb2) chỉ để minh hoạ độ lệch — con số <code>12/20</code> do hàm giả định sinh ra, không phải số đo từ KafkaJS hay Java thật. Trên một event loop đơn của Node, tác vụ 35s vượt quá <code>sessionTimeout=30s</code> nếu bạn không gọi <code>heartbeat()</code> định kỳ trong <code>eachBatch</code>. Lúc deploy, Docker gửi <code>SIGTERM</code> rồi giết bằng <code>SIGKILL</code> (<code>exit 137</code>) sau 10s — bộ hẹn giờ cưỡng bức (<code>.unref()</code>) phải ngắn hơn 10s (vd 8s) sau khi dừng vòng lặp, commit offset, gọi <code>consumer.disconnect()</code>, xả producer rồi mới đóng DB. Tuyệt đối không tin <code>as BookingEvent</code> hay <code>msg.value!</code> trên byte từ mạng.</li>
   <li><strong>TODO 4:</strong> Mock không bao giờ bắt được lỗi quên key, sai serializer hay vỡ partition DLT. <code>Thread.sleep(100ms)</code> chập chờn ngay khi CPU CI vọt lên 180 ms. Với mặc định <code>auto.offset.reset=latest</code> của Kafka 4.x, bắn tin trước khi consumer kịp vào nhóm sẽ làm mất tin đầu tiên. Vì nhật ký Kafka là chỉ-ghi-nối, <code>@Transactional</code> của Spring không thể rollback bản ghi Kafka — mỗi test phải có topic/nhóm riêng hoặc lọc theo header <code>x-test-run-id</code>.</li>
 </ul>
+</details>
 
-<p><strong>💡 Gợi ý bậc 2 — Bảng ánh xạ trường mô phỏng Lab 6 sang cấu hình thật của Spring Kafka / KafkaJS / Testcontainers:</strong></p>
+<details><summary><strong>Gợi ý nấc 2/3 — khoá cấu hình cần dùng và bài cần ôn</strong></summary>
+<p>Kiểm tra 1 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-6-1-spring-kafka">Bài 6.1</a>, Kiểm tra 2 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-6-2-spring-loi">Bài 6.2</a>, Kiểm tra 3 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-6-3-node-kafkajs">Bài 6.3</a>, Kiểm tra 4 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-6-4-test">Bài 6.4</a>. Các trường ứng với cấu hình thật như sau:</p>
 <table>
   <thead>
     <tr>
@@ -6569,25 +7168,57 @@ TỔNG KẾT LAB 6: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <tr><td><code>brokerMode</code> &amp; <code>waitStrategy</code></td><td><code>new KafkaContainer("apache/kafka-native:4.4.0")</code> + Awaitility / <code>waitUntil()</code></td><td>Broker KRaft thật trong Docker; hỏi kiểm điều kiện mỗi 50–100 ms trong hạn giờ thay vì <code>sleep()</code>.</td></tr>
   </tbody>
 </table>
+</details>
 
-<p><strong>Nối trực tiếp <code>ackOrder: 'after-db-write'</code> và <code>ackSkippedRecords: true</code> sang mã Spring Kafka thật:</strong> đây chính xác là chỗ đặt <code>Acknowledgment.acknowledge()</code> trong một hàm <code>@KafkaListener</code> ngoài đời:</p>
-<pre><code class="language-java">@KafkaListener(topics = "labflow.bookings", groupId = "labflow-notification-group", concurrency = "3")
-public void onBookingEvent(BookingEvent ev, Acknowledgment ack) {
-  if (repo.alreadyProcessed(ev.eventId())) {
-    ack.acknowledge(); <span class="tok-comment">// ackSkippedRecords: true -&gt; nhích offset để không kẹt lag ở đuôi lô</span>
-    return;
-  }
-  repo.upsertIfNewerVersion(ev.bookingId(), ev.eventType(), ev.version());
-  ack.acknowledge();   <span class="tok-comment">// ackOrder: 'after-db-write' -&gt; chỉ commit SAU KHI ghi DB thành công</span>
-}</code></pre>
-
-<p><strong>💡 Gợi ý bậc 3 — Danh sách rà soát gần lời giải (đối chiếu sửa đổi của bạn trước khi kéo xuống phần lời giải):</strong></p>
-<ul>
-  <li><strong>TODO 1:</strong> <code>handleSendFuture: true</code>, <code>sendAfterCommit: true</code>, <code>enableAutoCommit: false</code>, <code>ackOrder: 'after-db-write'</code>, <code>ackSkippedRecords: true</code>, <code>listenerConcurrency: 3</code>, <code>maxPollRecords: 100</code> (mọi số thoả <code>maxPollRecords &times; 800 &lt; 300000</code>, tức &le; <code>374</code>), <code>useTypeHeaders: false</code>, <code>trustedPackages: 'vn.labflow.events'</code>, <code>wrapErrorHandlingDeserializer: true</code>.</li>
-  <li><strong>TODO 2:</strong> <code>useDeadLetterRecoverer: true</code>, <code>classifyNonRetryable: true</code>, <code>dltPartitionMode: 'resolver-minus-one'</code>, <code>dltSerializer: 'delegating-byte-first'</code>, <code>retryStrategy: 'retryable-topic-non-blocking'</code>, <code>retryableAutoCreateTopics: false</code>, <code>dltStrategy: 'FAIL_ON_ERROR'</code>, <code>versionGuardEnabled: true</code>, <code>stripPreviousExceptionHeaders: true</code>, <code>replayFilterException: 'vn.labflow.SmtpTimeoutException'</code>, <code>maxReplayCount: 2</code> (mọi số <code>1..3</code>).</li>
-  <li><strong>TODO 3:</strong> <code>partitioner: 'DefaultPartitioner'</code>, <code>producerBatchSize: 6</code> (mọi số &ge; <code>6</code>), <code>consumerHandler: 'eachBatch'</code>, <code>consumerAutoCommit: false</code>, <code>sendPeriodicHeartbeat: true</code>, <code>handleSigtermGracefully: true</code>, <code>shutdownTimeoutMs: 8000</code> (mọi số &lt; <code>10000</code>), <code>exitOnNonRestartCrash: true</code>, <code>tsValidationMode: 'runtime-unknown-guard'</code>, <code>handleNullTombstone: true</code>.</li>
-  <li><strong>TODO 4:</strong> <code>brokerMode: 'testcontainers-kraft'</code>, <code>waitStrategy: 'awaitility-poll'</code>, <code>startupRaceGuard: 'wait-assignment-or-earliest'</code>, <code>testIsolationStrategy: 'unique-topic-per-test'</code> (hoặc <code>'test-run-id-header'</code>), <code>runMutationChecks: true</code>.</li>
-</ul>
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Khung dưới đây đúng hình dạng nhưng chưa có quyết định nào. Thay từng <code>undefined</code> bằng giá trị của bạn và giải thích được mỗi giá trị trong một câu. Để nguyên thì các kiểm tra không đạt.</p>
+<pre><code class="language-javascript">const SPRING_KAFKA_CONFIG = {
+  handleSendFuture: undefined, <span class="tok-comment">// TODO: mã của bạn có biết một lần gửi bị lỗi không?</span>
+  sendAfterCommit: undefined, <span class="tok-comment">// TODO: gửi xong mà database rollback thì sao?</span>
+  enableAutoCommit: undefined, <span class="tok-comment">// TODO: bộ hẹn giờ và MANUAL_IMMEDIATE có cùng commit được không?</span>
+  ackMode: 'MANUAL_IMMEDIATE',          <span class="tok-comment">// Keep 'MANUAL_IMMEDIATE' to commit after DB save</span>
+  ackOrder: undefined, <span class="tok-comment">// TODO: 'before-db-write' | 'after-db-write'</span>
+  ackSkippedRecords: undefined, <span class="tok-comment">// TODO: bản trùng được bỏ qua. Offset của nó đã xong chưa?</span>
+  pods: 2,                              <span class="tok-comment">// LabFlow runs 2 pods on labflow.bookings (6 partitions)</span>
+  listenerConcurrency: undefined, <span class="tok-comment">// TODO: số pod x concurrency so với 6 partition</span>
+  maxPollRecords: undefined, <span class="tok-comment">// TODO: số bản ghi x 800 ms phải dưới 300000 ms</span>
+  useTypeHeaders: undefined, <span class="tok-comment">// TODO: Node.js có gửi tên lớp Java không?</span>
+  trustedPackages: undefined, <span class="tok-comment">// TODO: gói nào được phép biến thành đối tượng Java?</span>
+  wrapErrorHandlingDeserializer: undefined, <span class="tok-comment">// TODO: JSON hỏng gây lỗi trước khi listener chạy. Ai bắt lỗi đó?</span>
+};
+const SPRING_ERROR_DLT_CONFIG = {
+  useDeadLetterRecoverer: undefined, <span class="tok-comment">// TODO: bộ xử lý lỗi mặc định làm gì với bản ghi hỏng?</span>
+  classifyNonRetryable: undefined, <span class="tok-comment">// TODO: thử lại có sửa được dữ liệu sai không?</span>
+  dltPartitionMode: undefined, <span class="tok-comment">// TODO: nguồn 6 partition, DLT 3 partition: 'verify-false-same-partition' | 'resolver-minus-one'</span>
+  dltSerializer: undefined, <span class="tok-comment">// TODO: byte hỏng phải tới nơi nguyên vẹn: 'plain-json' | 'delegating-byte-first'</span>
+  retryStrategy: undefined, <span class="tok-comment">// TODO: tin sạch có phải chờ sau tin lỗi không? 'blocking-retry' | 'retryable-topic-non-blocking'</span>
+  retryableAutoCreateTopics: undefined, <span class="tok-comment">// TODO: trên production ai tạo topic?</span>
+  dltStrategy: undefined, <span class="tok-comment">// TODO: chính hàm xử lý DLT bị lỗi: 'ALWAYS_RETRY_ON_ERROR' | 'FAIL_ON_ERROR'</span>
+  versionGuardEnabled: undefined, <span class="tok-comment">// TODO: phiên bản 1 quay lại sau phiên bản 2</span>
+  stripPreviousExceptionHeaders: undefined, <span class="tok-comment">// TODO: stack trace cũ có chồng thêm sau mỗi lần replay không?</span>
+  replayFilterException: undefined, <span class="tok-comment">// TODO: lỗi nào đáng replay? 'ALL' | 'vn.labflow.SmtpTimeoutException'</span>
+  maxReplayCount: undefined, <span class="tok-comment">// TODO: từ 1 tới 3</span>
+};
+const NODE_KAFKAJS_CONFIG = {
+  partitioner: undefined, <span class="tok-comment">// TODO: Java và Node.js phải chọn cùng partition: 'LegacyPartitioner' | 'DefaultPartitioner'</span>
+  producerBatchSize: undefined, <span class="tok-comment">// TODO: 24 sự kiện trong tối đa 4 lượt mạng</span>
+  consumerHandler: undefined, <span class="tok-comment">// TODO: 'eachMessage' | 'eachBatch'</span>
+  consumerAutoCommit: undefined, <span class="tok-comment">// TODO: ai quyết định một tin đã xong?</span>
+  sendPeriodicHeartbeat: undefined, <span class="tok-comment">// TODO: một tin mất 35 giây, phiên chỉ sống 30 giây</span>
+  handleSigtermGracefully: undefined, <span class="tok-comment">// TODO: trước khi pod dừng phải làm những gì?</span>
+  shutdownTimeoutMs: undefined, <span class="tok-comment">// TODO: Docker giết tiến trình sau 10000 ms</span>
+  exitOnNonRestartCrash: undefined, <span class="tok-comment">// TODO: pod có consumer đã chết còn ích gì không?</span>
+  tsValidationMode: undefined, <span class="tok-comment">// TODO: 'as' có kiểm gì lúc chạy không? 'unsafe-cast-as' | 'runtime-unknown-guard'</span>
+  handleNullTombstone: undefined, <span class="tok-comment">// TODO: value của một tombstone là gì?</span>
+};
+const TESTCONTAINERS_CONFIG = {
+  brokerMode: undefined, <span class="tok-comment">// TODO: 'mock-only' | 'testcontainers-kraft'</span>
+  waitStrategy: undefined, <span class="tok-comment">// TODO: máy CI chạy chậm thì sao? 'fixed-sleep-100ms' | 'awaitility-poll'</span>
+  startupRaceGuard: undefined, <span class="tok-comment">// TODO: sự kiện đầu có thể gửi quá sớm: 'none-latest' | 'wait-assignment-or-earliest'</span>
+  testIsolationStrategy: undefined, <span class="tok-comment">// TODO: rollback không xoá được bản ghi Kafka: 'shared-topic-no-filter' | 'unique-topic-per-test' | 'test-run-id-header'</span>
+  runMutationChecks: undefined, <span class="tok-comment">// TODO: làm sao biết bộ test có thể thất bại?</span>
+};</code></pre>
+</details>
 
 <h3>4. Rubric chấm điểm Lab 6 (Tổng 10,0 điểm)</h3>
 <table>
@@ -6682,15 +7313,61 @@ public void onBookingEvent(BookingEvent ev, Acknowledgment ack) {
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">1. Hợp đồng dây mạng &amp; Compose</span><span class="lz-v"><code>docker-compose.yml</code> chạy <code>apache/kafka:4.4.0</code> (KRaft) + tạo sẵn <code>labflow.bookings</code> (6P), <code>labflow.bookings-retry-*</code> (6P) và <code>labflow.bookings-dlt</code> (6P cho <code>@RetryableTopic</code>; chỉ để 3P khi dùng đường <code>DefaultErrorHandler</code> với <code>partition=-1</code> hoặc đã tuỳ biến recoverer factory của retry-topic) + hợp đồng JSON UTF-8 sạch (không gắn header <code>__TypeId__</code> của Java).</span></div>
   <div class="lz-layer"><span class="lz-k">2. Cặp dịch vụ đa ngôn ngữ</span><span class="lz-v"><code>services/booking-node/</code> (TypeScript + KafkaJS producer &amp; IoT worker có <code>eachBatch</code>, <code>heartbeat()</code>, kiểm kiểu runtime, tắt êm <code>SIGTERM</code>) + <code>services/notification-spring/</code> (Spring Boot <code>@RetryableTopic</code>, Version Guard, <code>DelegatingByTypeSerializer</code>, <code>@DltHandler</code>).</span></div>
-  <div class="lz-layer"><span class="lz-k">3. Testcontainers &amp; Cửa gác CI</span><span class="lz-v">Test Java <code>KafkaContainer</code> (<code>apache/kafka-native:4.4.0</code>) + Awaitility VÀ test Node <code>@testcontainers/kafka</code> + <code>waitUntil()</code> kiểm luồng đẹp, thứ tự theo key, chống trùng và poison pill &rarr; DLT — kèm bộ kiểm định chạy ngay <code>03-moc-6-labflow-polyglot-suite.ts</code>.</span></div>
+  <div class="lz-layer"><span class="lz-k">3. Testcontainers &amp; Cửa gác CI</span><span class="lz-v">Test Java <code>KafkaContainer</code> (<code>apache/kafka-native:4.4.0</code>) + Awaitility VÀ test Node <code>@testcontainers/kafka</code> + <code>waitUntil()</code> kiểm luồng đẹp, thứ tự theo key, chống trùng và poison pill &rarr; DLT — kèm bộ kiểm hợp đồng <code>tests/polyglot-suite.ts</code> của bạn.</span></div>
   <div class="lz-layer"><span class="lz-k">4. Bằng chứng &amp; Tag Git</span><span class="lz-v"><code>docs/milestone-6-polyglot-services.md</code> (kiến trúc, bảng xử lý lỗi, trình tự tắt êm) + <code>docs/milestone-6-proof.txt</code> (Lab 6 <code>4/4 PASS</code>, Mốc 6 <code>6/6 PASS</code>, output unsafe + đột biến và log chạy Testcontainers trên máy), gắn tag <code>milestone-6</code>.</span></div>
 </div>
 
-<p><strong>Bộ kiểm định hợp đồng đa ngôn ngữ Mốc 6 chạy thật — <code>chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</code></strong> (tệp TypeScript thuần chạy thẳng trên <strong>Node &ge; 22.18</strong>; bản cũ hơn thêm cờ <code>--experimental-strip-types</code>, không cần gói npm nào — mô phỏng luồng giao tiếp Node.js KafkaJS &harr; Spring Boot Kafka trên <code>labflow.bookings</code> + <code>labflow.bookings-dlt</code>):</p>
+<p><strong>Yêu cầu cho <code>tests/polyglot-suite.ts</code>.</strong> Bộ này đóng vai một producer Node.js, một consumer Spring và một worker Node.js trên cùng một topic. Đây là hợp đồng của bạn: CI chạy nó trước mỗi lần merge.</p>
+<ul>
+  <li>Sáu bản ghi đi vào: phiên bản 1, bản trùng của nó, phiên bản 2, JSON hỏng, bản ghi có <code>__proto__</code> và một tombstone.</li>
+  <li><code>MODE=safe</code> in <code>6/6</code>. <code>BK-601</code> kết thúc ở <code>BOOKING_CANCELLED(v2)</code> và DLT có hai bản ghi.</li>
+  <li>Nhận SIGTERM thì worker rời nhóm, lần chạy sau đi tiếp từ offset đã commit.</li>
+  <li><code>MODE=unsafe</code> in <code>0/6</code>. Mỗi đột biến trong bốn đột biến làm ít nhất một kiểm tra thất bại.</li>
+</ul>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<ul>
+  <li>Chỉ lần theo <code>BK-601</code>. Phiên bản 1, bản trùng và phiên bản 2 tới database theo thứ tự nào khi phiên bản 1 phải chờ thử lại?</li>
+  <li>Với mỗi bản ghi, hỏi hai câu: làm gì với nó, và offset của nó đã xong chưa?</li>
+  <li>Tưởng tượng pod dừng sau bản ghi thứ ba. Phải lưu sẵn điều gì để lần sau đọc đúng bản ghi thứ tư?</li>
+</ul>
+</details>
 
-<pre><code class="language-typescript"><span class="tok-comment">// Trích đoạn chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</span>
-<span class="tok-comment">// Mô phỏng thuần TypeScript (chạy thẳng trên Node &gt;= 22.18; bản cũ hơn thêm --experimental-strip-types; không cài gói ngoài, không phải broker Kafka thật).</span>
-<span class="tok-comment">// Hỗ trợ: MODE=safe|unsafe và MUTATION=none|M1_LEGACY_PARTITIONER|M2_TYPE_HEADER_ON|M3_DROP_VERSION_GUARD|M4_SKIP_SIGTERM</span>
+<details><summary><strong>Gợi ý nấc 2/3 — API cần dùng và bài cần ôn</strong></summary>
+<p>Dùng <code>Set</code> cho eventId, <code>Map</code> cho phiên bản mới nhất, <code>broker.commit(group, topic, partition, offset + 1)</code>, <code>Object.prototype.hasOwnProperty.call</code> và <code>Number.isFinite</code>. Ôn <a href="/courses/kafka/learn?lessonSlug=kafka-6-1-spring-kafka">Bài 6.1</a> về JSON không có header kiểu, <a href="/courses/kafka/learn?lessonSlug=kafka-6-2-spring-loi">Bài 6.2</a> về retry và DLT, <a href="/courses/kafka/learn?lessonSlug=kafka-6-3-node-kafkajs">Bài 6.3</a> về tắt êm và kiểm dữ liệu lúc chạy, <a href="/courses/kafka/learn?lessonSlug=kafka-6-4-test">Bài 6.4</a> về cô lập test.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Broker mini, sáu bản ghi và phần báo cáo đã có sẵn. Bộ kiểm dừng ở lỗi <code>TODO</code> cho tới khi bạn viết xong mười chỗ. Cần Node 22.18 trở lên; bản cũ hơn thêm cờ <code>--experimental-strip-types</code>.</p>
+<pre><code class="language-typescript"><span class="tok-comment">// tests/polyglot-suite.ts — khung. Đây là mô phỏng, không phải broker thật.</span>
+type EventType = 'BOOKING_CREATED' | 'BOOKING_CANCELLED';
+
+interface BookingEvent {
+  eventId: string;
+  bookingId: string;
+  roomCode: string;
+  studentRef: string;
+  eventType: EventType;
+  version: number;
+  feeVnd: number;
+}
+
+interface KafkaRecord {
+  topic: string;
+  partition: number;
+  offset: number;
+  key: string | null;
+  value: Buffer | null;
+  headers: Record&lt;string, Buffer&gt;;
+}
+
+type ParseResult&lt;T&gt; =
+  | { kind: 'ok'; data: T }
+  | { kind: 'tombstone' }
+  | { kind: 'invalid'; errorClass: string; reason: string };
+
+const SAFE = (process.env.MODE ?? 'safe') !== 'unsafe';
+const MUTATION = process.env.MUTATION ?? 'none';
+
 const runtimeCfg = {
   nodeUsesDefaultPartitioner: SAFE &amp;&amp; MUTATION !== 'M1_LEGACY_PARTITIONER',
   springUseTypeHeaders: !SAFE || MUTATION === 'M2_TYPE_HEADER_ON',
@@ -6700,12 +7377,270 @@ const runtimeCfg = {
   nodeRuntimeSchemaGuard: SAFE,
   uniqueTopicIsolation: SAFE,
 };
-<span class="tok-comment">// 1) Node.js KafkaJS Producer phát 6 bản ghi (v1, v1-trùng, v2, JSON hỏng, __proto__ + fee dạng chuỗi, Tombstone null)</span>
-<span class="tok-comment">// 2) Spring Boot Consumer đọc không cần __TypeId__, kiểm Version Guard (@RetryableTopic) và đẩy 2 tin hỏng 6P-&gt;3P DLT bằng partition=-1 (đường DefaultErrorHandler; trên @RetryableTopic thật hãy tạo sẵn -dlt &gt;= 6P hoặc tuỳ biến recoverer factory)</span>
-<span class="tok-comment">// 3) Node.js IoT Worker nhận SIGTERM sau tin #3 (commit 3 offset, LeaveGroup, chạy tiếp gọn) + TS runtime guard</span>
-<span class="tok-comment">// Toàn bộ tệp TypeScript chạy được nằm trong chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</span></code></pre>
 
-<p>Output chạy thật của <code>node chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</code> (<code>MODE=safe | MUTATION=none</code>, đo trên máy soạn <code>macOS arm64, Node v22.23.3</code>):</p>
+<span class="tok-comment">// Lưu ý: parityHash (FNV-1a) và legacyNodeHash (djb2) là hai hàm băm GIẢ ĐỊNH chỉ để minh hoạ việc lệch partition</span>
+<span class="tok-comment">// khi dùng LegacyPartitioner, KHÔNG phải murmur2 Java hay KafkaJS thật (tỷ lệ 5/6 chỉ là kết quả mô phỏng).</span>
+function parityHash(str: string): number {
+  let h = 2166136261;
+  for (let i = 0; i &lt; str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h &gt;&gt;&gt; 0;
+}
+
+function legacyNodeHash(str: string): number {
+  let h = 5381;
+  for (let i = 0; i &lt; str.length; i++) {
+    h = (Math.imul(h, 33) ^ str.charCodeAt(i)) &gt;&gt;&gt; 0;
+  }
+  return h &gt;&gt;&gt; 0;
+}
+
+class MiniPolyglotBroker {
+  private logs = new Map&lt;string, KafkaRecord[][]&gt;();
+  private committed = new Map&lt;string, number&gt;();
+
+  createTopic(name: string, partitions: number): void {
+    this.logs.set(name, Array.from({ length: partitions }, () =&gt; []));
+  }
+
+  partitionCount(topic: string): number {
+    return this.logs.get(topic)?.length ?? 0;
+  }
+
+  produce(
+    topic: string,
+    key: string | null,
+    value: Buffer | null,
+    headers: Record&lt;string, Buffer&gt;,
+    partitionOverride: number,
+    hashFn: (s: string) =&gt; number
+  ): KafkaRecord {
+    const parts = this.logs.get(topic);
+    if (!parts) throw new Error(&#96;UNKNOWN_TOPIC: &#36;{topic}&#96;);
+    const p =
+      partitionOverride &gt;= 0
+        ? partitionOverride
+        : key
+          ? hashFn(key) % parts.length
+          : 0;
+    if (p &gt;= parts.length) {
+      throw new Error(&#96;INVALID_PARTITION: topic=&#36;{topic} chỉ có &#36;{parts.length} partition, yêu cầu p=&#36;{p}&#96;);
+    }
+    const rec: KafkaRecord = {
+      topic,
+      partition: p,
+      offset: parts[p].length,
+      key,
+      value,
+      headers,
+    };
+    parts[p].push(rec);
+    return rec;
+  }
+
+  readAll(topic: string): KafkaRecord[] {
+    const parts = this.logs.get(topic) ?? [];
+    return parts.flat();
+  }
+
+  commit(group: string, topic: string, partition: number, nextOffset: number): void {
+    this.committed.set(&#96;&#36;{group}:&#36;{topic}:&#36;{partition}&#96;, nextOffset);
+  }
+
+  getCommitted(group: string, topic: string, partition: number): number {
+    return this.committed.get(&#96;&#36;{group}:&#36;{topic}:&#36;{partition}&#96;) ?? 0;
+  }
+}
+
+function validateBookingPayload(buf: Buffer | null): ParseResult&lt;BookingEvent&gt; {
+  <span class="tok-comment">// TODO 1: null là tombstone, không phải lỗi</span>
+  <span class="tok-comment">// TODO 2: parse thành unknown; từ chối JSON hỏng, mảng, __proto__ và constructor</span>
+  <span class="tok-comment">// TODO 3: kiểm kiểu của từng trường, rồi dựng một object sạch</span>
+  throw new Error('TODO 1-3: validateBookingPayload');
+}
+
+const broker = new MiniPolyglotBroker();
+const testRunId = 'run-601';
+const mainTopic = runtimeCfg.uniqueTopicIsolation ? &#96;labflow.bookings.&#36;{testRunId}&#96; : 'labflow.bookings';
+const dltTopic = &#96;&#36;{mainTopic}-dlt&#96;;
+<span class="tok-comment">// Lưu ý: Mốc 6 mô phỏng cả chốt Version Guard (đường @RetryableTopic) lẫn resolver partition=-1 sang DLT 3P (đường DefaultErrorHandler;</span>
+<span class="tok-comment">// trên @RetryableTopic thật, Spring dựng DeadLetterPublishingRecoverer riêng mặc định dùng cr.partition(), nên hãy tạo sẵn -dlt &gt;= 6P</span>
+<span class="tok-comment">// hoặc tuỳ biến DeadLetterPublishingRecovererFactory — kiểm tra trong tài liệu phiên bản Spring Kafka đang dùng).</span>
+broker.createTopic(mainTopic, 6);
+broker.createTopic(dltTopic, 3);
+
+<span class="tok-comment">// Dữ liệu tồn dư từ test trước nếu dùng chung topic không cô lập</span>
+if (!runtimeCfg.uniqueTopicIsolation) {
+  broker.produce(
+    mainTopic,
+    'BK-OLD-999',
+    Buffer.from(
+      JSON.stringify({
+        eventId: 'evt-old-999',
+        bookingId: 'BK-OLD-999',
+        roomCode: 'A101',
+        studentRef: 'usr_old',
+        eventType: 'BOOKING_CREATED',
+        version: 1,
+        feeVnd: 20000,
+      })
+    ),
+    { 'x-test-run-id': Buffer.from('run-old-599') },
+    -1,
+    parityHash
+  );
+}
+
+<span class="tok-comment">// 1. Node.js KafkaJS Producer phát 6 bản ghi (KHÔNG gắn header __TypeId__ của Java)</span>
+const nodeHash = runtimeCfg.nodeUsesDefaultPartitioner ? parityHash : legacyNodeHash;
+const fixtures: Array&lt;{ key: string; value: Buffer | null; label: string }&gt; = [
+  {
+    key: 'BK-601',
+    label: 'v1-created',
+    value: Buffer.from(
+      JSON.stringify({
+        eventId: 'evt-1',
+        bookingId: 'BK-601',
+        roomCode: 'A301',
+        studentRef: 'usr_101',
+        eventType: 'BOOKING_CREATED',
+        version: 1,
+        feeVnd: 50000,
+      })
+    ),
+  },
+  {
+    key: 'BK-601',
+    label: 'v1-duplicate',
+    value: Buffer.from(
+      JSON.stringify({
+        eventId: 'evt-1',
+        bookingId: 'BK-601',
+        roomCode: 'A301',
+        studentRef: 'usr_101',
+        eventType: 'BOOKING_CREATED',
+        version: 1,
+        feeVnd: 50000,
+      })
+    ),
+  },
+  {
+    key: 'BK-601',
+    label: 'v2-cancelled',
+    value: Buffer.from(
+      JSON.stringify({
+        eventId: 'evt-2',
+        bookingId: 'BK-601',
+        roomCode: 'A301',
+        studentRef: 'usr_101',
+        eventType: 'BOOKING_CANCELLED',
+        version: 2,
+        feeVnd: 0,
+      })
+    ),
+  },
+  {
+    key: 'BK-602',
+    label: 'poison-json',
+    value: Buffer.from('{broken_json_from_legacy_sensor'),
+  },
+  {
+    key: 'BK-603',
+    label: 'proto-pollution',
+    value: Buffer.from('{"__proto__":{"isAdmin":true},"eventId":"evt-3","bookingId":"BK-603","roomCode":"B201","studentRef":"usr_103","eventType":"BOOKING_CREATED","version":1,"feeVnd":"50000"}'),
+  },
+  {
+    key: 'BK-604',
+    label: 'tombstone-null',
+    value: null,
+  },
+];
+
+let nodeJavaPartMismatch = 0;
+for (const f of fixtures) {
+  const rec = broker.produce(
+    mainTopic,
+    f.key,
+    f.value,
+    { 'x-test-run-id': Buffer.from(testRunId), 'x-producer': Buffer.from('node-kafkajs') },
+    -1,
+    nodeHash
+  );
+  const expectedJavaPart = parityHash(f.key) % 6;
+  if (rec.partition !== expectedJavaPart) nodeJavaPartMismatch++;
+}
+
+<span class="tok-comment">// 2. Spring Boot Notification Consumer (labflow-notification-group)</span>
+const springSeenEventIds = new Set&lt;string&gt;();
+const springLatestState = new Map&lt;string, { version: number; eventType: EventType }&gt;();
+let springReadErrors = 0;
+let springDltRouted = 0;
+let springDltErrors = 0;
+let springLeakedOldRun = 0;
+const springRetryQueue: Array&lt;{ rec: KafkaRecord; ev: BookingEvent }&gt; = [];
+
+for (const rec of broker.readAll(mainTopic)) {
+  if (rec.headers['x-test-run-id']?.toString('utf8') !== testRunId) {
+    springLeakedOldRun++;
+  }
+  if (runtimeCfg.springUseTypeHeaders &amp;&amp; !rec.headers['__TypeId__']) {
+    springReadErrors++;
+    continue;
+  }
+  <span class="tok-comment">// TODO 4: tombstone thì commit rồi đi tiếp. Dữ liệu sai thì đẩy sang DLT, đếm springDltRouted hoặc springDltErrors, rồi commit</span>
+  <span class="tok-comment">// TODO 5: evt-1 đầu tiên lỗi tạm thời: đưa vào springRetryQueue mà không chặn partition</span>
+  <span class="tok-comment">// TODO 6: bỏ qua eventId đã thấy; còn lại thì lưu trạng thái. Cả hai trường hợp đều commit</span>
+  throw new Error('TODO 4-6: Spring consumer');
+}
+<span class="tok-comment">// TODO 7: xử lý lại springRetryQueue. Khi bật springVersionGuard, phiên bản cũ không được thắng</span>
+
+<span class="tok-comment">// 3. IoT worker Node.js</span>
+let nodeValidApplied = 0;
+let nodeTombstonesOk = 0;
+let nodeDltRouted = 0;
+let nodeRuntimeCrashes = 0;
+let nodeCommittedBeforeSigterm = 0;
+let nodeLeaveGroupClean = false;
+
+const recordsForNode = broker.readAll(mainTopic);
+<span class="tok-comment">// TODO 8: đọc recordsForNode theo thứ tự. SIGTERM tới sau ba bản ghi: dừng lại, đặt nodeLeaveGroupClean</span>
+<span class="tok-comment">// TODO 9: commit sau mỗi bản ghi đã xử lý, rồi chạy lại từ offset đã commit và làm nốt phần còn lại</span>
+<span class="tok-comment">// TODO 10: khi tắt nodeRuntimeSchemaGuard, đếm những gì sẽ làm sập vào nodeRuntimeCrashes</span>
+if (nodeValidApplied === 0) throw new Error('TODO 8-10: Node.js worker');
+
+const bk601Final = springLatestState.get('BK-601');
+const checks: Array&lt;[string, boolean, string]&gt; = [
+  ['1. Khớp partition Java &lt;-&gt; Node (DefaultPartitioner)', nodeJavaPartMismatch === 0, &#96;lệch=&#36;{nodeJavaPartMismatch}/6&#96;],
+  ['2. Đọc JSON đa ngôn ngữ không __TypeId__ (Spring &lt;- Node)', springReadErrors === 0, &#96;lỗi_đọc=&#36;{springReadErrors}&#96;],
+  ['3. Version Guard chống v1 ghi đè v2 (@RetryableTopic)', bk601Final?.eventType === 'BOOKING_CANCELLED' &amp;&amp; bk601Final?.version === 2, &#96;BK-601=&#36;{bk601Final ? &#96;&#36;{bk601Final.eventType}(v&#36;{bk601Final.version})&#96; : 'NONE'}&#96;],
+  ['4. Chuyển bản ghi hỏng sang DLT 3P (DefaultErrorHandler partition=-1)', springDltRouted === 2 &amp;&amp; springDltErrors === 0, &#96;dlt=&#36;{springDltRouted} | lỗi_pDLT=&#36;{springDltErrors}&#96;],
+  ['5. Ranh giới TS + Tắt êm SIGTERM (Node IoT Worker)', nodeRuntimeCrashes === 0 &amp;&amp; nodeTombstonesOk === 1 &amp;&amp; nodeDltRouted === 2 &amp;&amp; nodeLeaveGroupClean &amp;&amp; nodeCommittedBeforeSigterm === 3, &#96;crash=&#36;{nodeRuntimeCrashes} | tombstone=&#36;{nodeTombstonesOk} | dltNode=&#36;{nodeDltRouted} | leaveGroup=&#36;{nodeLeaveGroupClean} | commitTrướcTắt=&#36;{nodeCommittedBeforeSigterm}&#96;],
+  ['6. Cô lập test trên nhật ký chỉ-ghi-nối', springLeakedOldRun === 0, &#96;lọt_run_cũ=&#36;{springLeakedOldRun}&#96;],
+];
+
+console.log('[MÔ PHỎNG — không phải Kafka thật]');
+console.log(&#96;=== Mốc dự án 6 (MODE=&#36;{SAFE ? 'safe' : 'unsafe'} | MUTATION=&#36;{MUTATION} | topic=&#36;{mainTopic}) ===&#96;);
+let okCount = 0;
+for (const [name, ok, detail] of checks) {
+  if (ok) okCount++;
+  console.log(&#96;[&#36;{ok ? 'PASS' : 'FAIL'}] &#36;{name} -&gt; &#36;{detail}&#96;);
+}
+console.log(&#96;KẾT QUẢ: &#36;{okCount}/&#36;{checks.length} kiểm tra hợp đồng đa ngôn ngữ ĐẠT&#96;);
+console.log(
+  okCount === checks.length
+    ? 'KẾT LUẬN: ĐẠT CHUẨN MỐC 6 (Node.js KafkaJS và Spring Boot giao tiếp sạch qua labflow.bookings, có DLT, tắt êm và bộ test cô lập)'
+    : 'KẾT LUẬN: VI PHẠM HỢP ĐỒNG CHƯƠNG 6 (CI chặn merge Pull Request)'
+);</code></pre>
+</details>
+
+<p>Chạy ba trường hợp:</p>
+<pre><code class="language-bash">node tests/polyglot-suite.ts
+MODE=unsafe node tests/polyglot-suite.ts
+MUTATION=M2_TYPE_HEADER_ON node tests/polyglot-suite.ts</code></pre>
+
+<p><strong>Kết quả tham khảo, <code>MODE=safe</code></strong> (đích của bạn, lấy từ một lần chạy thật trước đó):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 6 (MODE=safe | MUTATION=none | topic=labflow.bookings.run-601) ===
 [PASS] 1. Khớp partition Java &lt;-&gt; Node (DefaultPartitioner) -&gt; lệch=0/6
@@ -6717,7 +7652,7 @@ const runtimeCfg = {
 KẾT QUẢ: 6/6 kiểm tra hợp đồng đa ngôn ngữ ĐẠT
 KẾT LUẬN: ĐẠT CHUẨN MỐC 6 (Node.js KafkaJS và Spring Boot giao tiếp sạch qua labflow.bookings, có DLT, tắt êm và bộ test cô lập)</div>
 
-<p>Output chạy thật của <code>MODE=unsafe node chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</code> (trên Node &lt; 22.18, thêm cờ <code>--experimental-strip-types</code>; cả 6 kiểm tra đa ngôn ngữ đều FAIL khi cấu hình sai — lưu ý con số <code>lệch=5/6</code> do hai hàm băm giả định FNV/djb2 trong mô phỏng sinh ra, không đo từ KafkaJS/Java thật; về mặt định tính, <code>LegacyPartitioner</code> khác <code>murmur2</code> của Java nên cùng khoá rơi vào partition khác nhau):</p>
+<p><strong>Kết quả tham khảo, <code>MODE=unsafe</code></strong>. Con số <code>lệch=5/6</code> đến từ hai hàm băm giả định trong mô phỏng, không phải client thật:</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 6 (MODE=unsafe | MUTATION=none | topic=labflow.bookings) ===
 [FAIL] 1. Khớp partition Java &lt;-&gt; Node (DefaultPartitioner) -&gt; lệch=5/6
@@ -6729,7 +7664,7 @@ KẾT LUẬN: ĐẠT CHUẨN MỐC 6 (Node.js KafkaJS và Spring Boot giao tiế
 KẾT QUẢ: 0/6 kiểm tra hợp đồng đa ngôn ngữ ĐẠT
 KẾT LUẬN: VI PHẠM HỢP ĐỒNG CHƯƠNG 6 (CI chặn merge Pull Request)</div>
 
-<p>Output chạy thật của <code>MUTATION=M2_TYPE_HEADER_ON node chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</code> (chỉ tiêm đúng một lỗi cấu hình — lỡ bật lại <code>spring.json.use.type.headers=true</code> — làm gãy dây chuyền ngay cả 3 kiểm tra 2, 3, 4 và CI chặn merge tức thì):</p>
+<p><strong>Kết quả tham khảo, <code>MUTATION=M2_TYPE_HEADER_ON</code></strong>. Một dòng YAML sai làm hỏng ba kiểm tra:</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 6 (MODE=safe | MUTATION=M2_TYPE_HEADER_ON | topic=labflow.bookings.run-601) ===
 [PASS] 1. Khớp partition Java &lt;-&gt; Node (DefaultPartitioner) -&gt; lệch=0/6
@@ -6740,6 +7675,14 @@ KẾT LUẬN: VI PHẠM HỢP ĐỒNG CHƯƠNG 6 (CI chặn merge Pull Request)<
 [PASS] 6. Cô lập test trên nhật ký chỉ-ghi-nối -&gt; lọt_run_cũ=0
 KẾT QUẢ: 3/6 kiểm tra hợp đồng đa ngôn ngữ ĐẠT
 KẾT LUẬN: VI PHẠM HỢP ĐỒNG CHƯƠNG 6 (CI chặn merge Pull Request)</div>
+
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Commit trước khi lưu trạng thái. Pod dừng ở giữa là mất bản ghi.</li>
+  <li>Quên commit bản ghi bị bỏ qua và tombstone. Lag không bao giờ về 0.</li>
+  <li>Coi <code>as BookingEvent</code> là một phép kiểm. TypeScript xoá nó trước khi mã chạy.</li>
+  <li>Để phiên bản 1 tới muộn ghi đè phiên bản 2 sau khi thử lại.</li>
+</ul>
 
 <h3>6. Bẫy thực chiến, bằng chứng thực tế và góc nhìn kẻ xấu</h3>
 
@@ -6826,63 +7769,26 @@ KẾT LUẬN: VI PHẠM HỢP ĐỒNG CHƯƠNG 6 (CI chặn merge Pull Request)<
     <em>Lỗi hay gặp:</em> Nghĩ <code>@Transactional</code> dọn sạch topic Kafka giữa các bài test JUnit, hoặc assert kết quả ngay sau <code>kafkaTemplate.send()</code> mà không chờ consumer xử lý xong.</li>
 </ol>
 
-<h3>✅ Lời giải tham khảo (làm xong mới đọc)</h3>
-<p>Giữa <code>01-khoi-dau-lab-6.mjs</code> và <code>02-loi-giai-lab-6.mjs</code> chỉ thay đổi đúng 4 khối <code>TODO</code>:</p>
+<h3>✅ Tự kiểm: yêu cầu, tiêu chí đạt và lỗi hay gặp</h3>
+<p>LabFlow là dự án của chính bạn, nên bài này chỉ đưa yêu cầu, con số tham khảo và gợi ý, không đưa lời giải hoàn chỉnh. Bằng chứng bạn làm được là một lần chạy trên máy bạn đạt đủ các tiêu chí bên dưới.</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-6-5-lab/02-loi-giai-lab-6.mjs (4 khối TODO đã sửa đạt chuẩn)</span>
-const SPRING_KAFKA_CONFIG = {
-  handleSendFuture: true,
-  sendAfterCommit: true,
-  enableAutoCommit: false,
-  ackMode: 'MANUAL_IMMEDIATE',
-  ackOrder: 'after-db-write',
-  ackSkippedRecords: true,
-  pods: 2,
-  listenerConcurrency: 3,
-  maxPollRecords: 100,
-  useTypeHeaders: false,
-  trustedPackages: 'vn.labflow.events',
-  wrapErrorHandlingDeserializer: true,
-};
+<h4>Yêu cầu và tiêu chí đạt</h4>
+<table>
+  <thead><tr><th>Kiểm tra</th><th>Yêu cầu</th><th>Đạt khi báo cáo in</th></tr></thead>
+  <tbody>
+    <tr><td>Kiểm tra 1</td><td>Thấy được lỗi gửi, không có sự kiện sau rollback, không luồng nào ngồi chơi, một lô nằm gọn trong hạn poll, đọc được JSON của Node.js</td><td>mất <code>0</code>, <code>6active/0idle</code>, lô dưới <code>300000ms</code>, không xung đột khởi động</td></tr>
+    <tr><td>Kiểm tra 2</td><td>Bản ghi hỏng vào DLT nguyên byte, tin sạch không phải chờ, phiên bản cũ không thắng, replay có giới hạn</td><td><code>0</code> ở mọi bộ đếm, header sau 5 vòng tối đa <code>5000B</code></td></tr>
+    <tr><td>Kiểm tra 3</td><td>Java và Node.js chọn cùng partition, ít lượt mạng, tắt êm, đọc dữ liệu an toàn</td><td>lệch <code>0/20</code>, tối đa <code>4</code> lượt mạng, <code>exit137=0</code>, <code>batchTay=OK</code></td></tr>
+    <tr><td>Kiểm tra 4</td><td>Test trên broker thật, không sleep cố định, các test không thấy dữ liệu của nhau, bắt được lỗi tiêm vào</td><td>flaky <code>0/20</code>, lọt <code>0</code>, bắt đột biến <code>2/2</code></td></tr>
+  </tbody>
+</table>
 
-const SPRING_ERROR_DLT_CONFIG = {
-  useDeadLetterRecoverer: true,
-  classifyNonRetryable: true,
-  dltPartitionMode: 'resolver-minus-one',
-  dltSerializer: 'delegating-byte-first',
-  retryStrategy: 'retryable-topic-non-blocking',
-  retryableAutoCreateTopics: false,
-  dltStrategy: 'FAIL_ON_ERROR',
-  versionGuardEnabled: true,
-  stripPreviousExceptionHeaders: true,
-  replayFilterException: 'vn.labflow.SmtpTimeoutException',
-  maxReplayCount: 2,
-};
+<p>Chạy bản bạn đã sửa:</p>
+<pre><code class="language-bash">node chay/kafka-6-5-lab/01-khoi-dau-lab-6.mjs</code></pre>
 
-const NODE_KAFKAJS_CONFIG = {
-  partitioner: 'DefaultPartitioner',
-  producerBatchSize: 6,
-  consumerHandler: 'eachBatch',
-  consumerAutoCommit: false,
-  sendPeriodicHeartbeat: true,
-  handleSigtermGracefully: true,
-  shutdownTimeoutMs: 8000,
-  exitOnNonRestartCrash: true,
-  tsValidationMode: 'runtime-unknown-guard',
-  handleNullTombstone: true,
-};
-
-const TESTCONTAINERS_CONFIG = {
-  brokerMode: 'testcontainers-kraft',
-  waitStrategy: 'awaitility-poll',
-  startupRaceGuard: 'wait-assignment-or-earliest',
-  testIsolationStrategy: 'unique-topic-per-test',
-  runMutationChecks: true,
-};</code></pre>
-
-<p>Output chạy thật của <code>node chay/kafka-6-5-lab/02-loi-giai-lab-6.mjs</code> (đo trên máy soạn <code>macOS arm64, Node v22.23.3</code>):</p>
+<p><strong>Kết quả tham khảo</strong> (lấy từ một lần chạy thật trước đó, Node.js, macOS arm64; dùng để so, số của bạn có thể khác ở chỗ có ghi chú):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
-=== Lab 6 (Lời giải): Kiểm toán Spring Boot + Node.js KafkaJS &amp; Testcontainers LabFlow (Ticket LF-601) ===
+=== Lab 6 (Khởi đầu): Kiểm toán Spring Boot + Node.js KafkaJS &amp; Testcontainers LabFlow (Ticket LF-601) ===
 
 [PASS] Kiểm tra 1 (Bài 6.1 — Spring KafkaTemplate, @KafkaListener, Concurrency, AckMode &amp; YAML)
        mất_gửi=0 | phantom=0 | xung_đột_start=KHONG | luồng=6active/0idle | batch=80000ms | mất_crash=0 | lag_đuôi=0 | lỗi_NodeJSON=0 | lọt_TypeId=0 | crash_JSON=0
@@ -6894,17 +7800,19 @@ const TESTCONTAINERS_CONFIG = {
        broker=testcontainers-kraft | flaky=0/20 (1320ms) | mất_tin_đầu=0 | lọt_chéo=0 | crash_rác=0 | bắt_đột_biến=2/2
 
 TỔNG KẾT LAB 6: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 6 = 10.0)</div>
+<p>Thời gian lô phụ thuộc <code>maxPollRecords</code>, số lượt mạng phụ thuộc cỡ lô của bạn. Độ lệch partition dùng hàm băm giả định, nên hãy hiểu là minh hoạ chứ không phải số đo.</p>
 
-<p><strong>Mã ứng dụng đa ngôn ngữ thật — Phần A: Node.js + TypeScript (KafkaJS Producer &amp; IoT Worker tắt êm)</strong> (đoạn này không chạy trong bài — cần Docker + broker Kafka 4.4.0 dựng ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a> và gói npm <code>kafkajs</code> / <code>@testcontainers/kafka</code>; nhớ kiểm hoạt động bảo trì của KafkaJS trên GitHub/npm hoặc cân nhắc <code>@confluentinc/kafka-javascript</code> trước khi đưa lên production; hành vi tương đương đã chạy ở <code>02-loi-giai-lab-6.mjs</code> và <code>03-moc-6-labflow-polyglot-suite.ts</code> phía trên):</p>
-
+<details><summary><strong>Khung client: worker Node.js, application.yml và consumer Spring, có TODO</strong></summary>
+<p>Các khung này cần cụm Kafka ở máy bạn và gói client đã cài, nên không chạy khi soạn bài. Mỗi <code>TODO</code> là một quyết định bạn đã đưa ra ở phần mô phỏng.</p>
+<p>Cần Docker, Kafka 4.4.0 và Spring Boot 3.x. Có hai đường xử lý lỗi song song. Đích với partition <code>-1</code> thuộc <code>DefaultErrorHandler</code>. <code>@RetryableTopic</code> tự dựng recoverer riêng và giữ nguyên partition gốc, nên hãy tạo trước mọi topic retry và <code>labflow.bookings-dlt</code> với ít nhất 6 partition.</p>
 <pre><code class="language-typescript"><span class="tok-comment">// services/booking-node/src/kafka-worker.ts — KafkaJS Producer/Consumer tương thích trực tiếp với Spring Boot</span>
 import { Kafka, Partitioners } from 'kafkajs';
 
 const kafka = new Kafka({ clientId: 'labflow-booking-node', brokers: ['127.0.0.1:9092'] });
 const producer = kafka.producer({
-  createPartitioner: Partitioners.DefaultPartitioner, <span class="tok-comment">// khớp murmur2 với Java kafka-clients</span>
-  idempotent: true,       <span class="tok-comment">// KafkaJS mặc định false (khác Java kafka-clients &gt;= 3.0 mặc định true)</span>
-  maxInFlightRequests: 1, <span class="tok-comment">// giữ thứ tự theo bookingId khi mạng retry</span>
+  createPartitioner: undefined, <span class="tok-comment">// TODO: phải khớp với client Java</span>
+  idempotent: undefined, <span class="tok-comment">// TODO: mặc định của KafkaJS và Java khác nhau</span>
+  maxInFlightRequests: undefined, <span class="tok-comment">// TODO: giữ thứ tự khi một yêu cầu bị gửi lại</span>
   allowAutoTopicCreation: false,
 });
 const consumer = kafka.consumer({
@@ -6915,121 +7823,70 @@ const consumer = kafka.consumer({
 });
 
 export async function publishBookingBatch(events: Array&lt;{ bookingId: string; payload: object }&gt;) {
-  <span class="tok-comment">// JSON UTF-8 sạch không gắn header __TypeId__ của Java -&gt; Spring Boot đọc bằng use.type.headers=false</span>
-  await producer.send({
-    topic: 'labflow.bookings',
-    acks: -1,
-    messages: events.map((e) =&gt; ({
-      key: e.bookingId,
-      value: JSON.stringify(e.payload),
-      headers: { 'x-producer': 'node-kafkajs' },
-    })),
-  });
+  <span class="tok-comment">// TODO 1: một lời gọi send cho mọi sự kiện; key theo bookingId; chờ đủ bản sao; không header kiểu Java</span>
+  throw new Error('TODO 1');
 }
 
 let shutdownPromise: Promise&lt;void&gt; | null = null;
 async function gracefulShutdown(exitCode = 0) {
-  if (shutdownPromise) return shutdownPromise; <span class="tok-comment">// Khoá chống chạy trùng khi nhận nhiều SIGTERM</span>
-  const killer = setTimeout(() =&gt; process.exit(1), 8000); <span class="tok-comment">// Nhỏ hơn cửa sổ 10s của Docker</span>
-  killer.unref();
-  shutdownPromise = (async () =&gt; {
-    await consumer.disconnect(); <span class="tok-comment">// Xả lô đang chạy và gửi LeaveGroup (offset đã commit tường minh trong vòng lặp)</span>
-    await producer.disconnect(); <span class="tok-comment">// Xả các gói đang gửi dở</span>
-    clearTimeout(killer);
-    process.exit(exitCode);
-  })();
-  return shutdownPromise;
+  <span class="tok-comment">// TODO 2: chỉ chạy một lần; đặt bộ hẹn giờ ngắn hơn hạn của Docker và gọi unref()</span>
+  <span class="tok-comment">// TODO 3: ngắt cái nào trước: consumer hay producer?</span>
+  throw new Error('TODO 2-3');
 }
 
 export async function startIotWorker(validateUnknown: (raw: Buffer | null) =&gt; { ok: boolean; tombstone?: boolean }) {
   await producer.connect();
   await consumer.connect();
   await consumer.subscribe({ topic: 'labflow.bookings', fromBeginning: false });
-  consumer.on(consumer.events.CRASH, ({ payload }) =&gt; {
-    if (!payload.restart) void gracefulShutdown(1); <span class="tok-comment">// Chặn pod xác sống khi lỗi không tự bật lại</span>
-  });
-  process.once('SIGTERM', () =&gt; void gracefulShutdown(0));
-  process.once('SIGINT', () =&gt; void gracefulShutdown(0));
+  <span class="tok-comment">// TODO 4: khi CRASH có restart=false, khi SIGTERM và SIGINT, gọi gracefulShutdown</span>
 
   await consumer.run({
-    autoCommit: false,
-    eachBatchAutoResolve: false,
+    autoCommit: undefined, <span class="tok-comment">// TODO 5</span>
     eachBatch: async ({ batch, resolveOffset, heartbeat, isRunning, isStale }) =&gt; {
-      for (const msg of batch.messages) {
-        if (!isRunning() || isStale()) break; <span class="tok-comment">// Dừng gọn khi nhận SIGTERM hoặc rebalance</span>
-        const checked = validateUnknown(msg.value); <span class="tok-comment">// Xử lý Tombstone null + chặn __proto__ &amp; sai kiểu</span>
-        if (!checked.ok &amp;&amp; !checked.tombstone) {
-          await producer.send({
-            topic: 'labflow.bookings-dlt',
-            acks: -1,
-            messages: [{ key: msg.key, value: msg.value, headers: { 'kafka_dlt-original-topic': batch.topic } }],
-          });
-        }
-        resolveOffset(msg.offset); <span class="tok-comment">// resolveOffset nhận offset của tin vừa xử lý</span>
-        <span class="tok-comment">// Khi autoCommit: false, commit tường minh bằng commitOffsets (nhận offset KẾ TIẾP = offset + 1)</span>
-        await consumer.commitOffsets([{
-          topic: batch.topic,
-          partition: batch.partition,
-          offset: (BigInt(msg.offset) + 1n).toString(),
-        }]);
-        await heartbeat(); <span class="tok-comment">// Giữ phiên sống khi gọi khoá cửa IoT chậm</span>
-      }
+      <span class="tok-comment">// TODO 6: dừng khi consumer đang đóng hoặc lô đã cũ</span>
+      <span class="tok-comment">// TODO 7: kiểm từng tin; dữ liệu sai sang labflow.bookings-dlt với nguyên byte gốc</span>
+      <span class="tok-comment">// TODO 8: tự commit offset KẾ TIẾP, rồi gọi heartbeat()</span>
+      throw new Error('TODO 5-8: eachBatch');
     },
   });
 }</code></pre>
-
-<p><strong>Hai điểm sống còn của KafkaJS ở Phần A:</strong> (1) <em>Offset commit vs <code>resolveOffset</code>:</em> offset commit = offset <strong>KẾ TIẾP</strong> sẽ đọc (<code>BigInt(msg.offset) + 1n</code>), còn <code>resolveOffset(msg.offset)</code> nhận offset của tin đã xử lý — khi <code>autoCommit: false</code>, không dựa vào <code>commitOffsetsIfNecessary()</code> (vì nó chỉ commit khi chạm ngưỡng <code>autoCommitInterval</code> / <code>autoCommitThreshold</code>), mà phải gọi tường minh <code>consumer.commitOffsets(...)</code>; và (2) <em>Khác biệt mặc định producer Java vs Node.js:</em> client Java &ge; 3.0 mặc định bật <code>enable.idempotence=true</code>, còn KafkaJS mặc định <code>idempotent: false</code> — nếu chỉ đặt <code>acks: -1</code> mà không bật <code>idempotent: true</code> (kèm <code>maxInFlightRequests: 1</code>), các lượt retry mạng vẫn có thể gây trùng và đảo thứ tự trong cùng <code>bookingId</code>.</p>
-
-<p><strong>Mã ứng dụng đa ngôn ngữ thật — Phần B: Java / Spring Boot (<code>application.yml</code> + <code>DefaultErrorHandler</code>/<code>DeadLetterPublishingRecoverer</code> + <code>@RetryableTopic</code> + <code>Acknowledgment</code> + Testcontainers <code>KafkaContainer</code> cô lập)</strong> (đoạn này không chạy trong bài — nhắm Spring Boot 3.x / Spring Kafka 3.x và cần Docker để chạy Testcontainers; trên Spring Boot 4 / Spring Kafka 4.0 hãy đối chiếu <code>JacksonJsonSerializer</code> / <code>org.springframework.kafka.annotation.BackOff</code> tại tài liệu chính thức; hành vi tương đương đã chạy ở <code>02-loi-giai-lab-6.mjs</code> và <code>03-moc-6-labflow-polyglot-suite.ts</code> phía trên):</p>
 
 <pre><code class="language-yaml"><span class="tok-comment"># services/notification-spring/src/main/resources/application.yml</span>
 spring:
   kafka:
     bootstrap-servers: 127.0.0.1:9092
     admin:
-      auto-create: false
+      auto-create: null <span class="tok-comment"># TODO: trên production ai tạo topic?</span>
     consumer:
       group-id: labflow-notification-group
-      enable-auto-commit: false
-      max-poll-records: 100
-      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      enable-auto-commit: null <span class="tok-comment"># TODO: bộ hẹn giờ có được commit không?</span>
+      max-poll-records: null <span class="tok-comment"># TODO: số bản ghi x 800 ms</span>
+      key-deserializer: null <span class="tok-comment"># TODO: byte hỏng không được làm dừng listener</span>
+      value-deserializer: null <span class="tok-comment"># TODO: byte hỏng không được làm dừng listener</span>
       properties:
         spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
         spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
-        spring.json.use.type.headers: false
+        spring.json.use.type.headers: null <span class="tok-comment"># TODO: Node.js không gửi tên lớp Java</span>
         spring.json.value.default.type: vn.labflow.events.BookingEvent
-        spring.json.trusted.packages: vn.labflow.events
+        spring.json.trusted.packages: null <span class="tok-comment"># TODO: chỉ gói của bạn</span>
     listener:
-      ack-mode: manual_immediate</code></pre>
-
-<p><em>Lưu ý tạo sẵn topic khi đặt <code>autoCreateTopics = "false"</code>:</em> tạo sẵn <strong>cả</strong> mọi topic retry (<code>labflow.bookings-retry-0</code>, <code>-retry-1</code>, <code>-retry-2</code>) <strong>lẫn</strong> <code>labflow.bookings-dlt</code> với <strong>&ge; 6 partition</strong> (tối thiểu bằng số partition của topic chính 6P). Vì sao? Resolver tuỳ biến <code>(rec, ex) -&gt; new TopicPartition(rec.topic() + "-dlt", -1)</code> ở dưới <em>chỉ</em> gắn vào bean <code>DefaultErrorHandler</code> (áp cho các listener blocking-retry chuẩn muốn đẩy nguồn 6P sang một DLT 3P nhỏ hơn). Trái lại, <code>@RetryableTopic</code> trên <code>onBookingEvent</code> tự dựng một <code>DeadLetterPublishingRecoverer</code> riêng qua <code>DeadLetterPublishingRecovererFactory</code>, mặc định gửi DLT về đúng <code>cr.partition()</code> — nên bản ghi lỗi từ partition <code>3..5</code> của retry topic đẩy vào DLT 3P sẽ lỗi recovery. Tạo sẵn <code>labflow.bookings-dlt</code> với <strong>&ge; 6 partition</strong> là cách đơn giản và an toàn nhất ở đường thật; nếu bạn thật sự muốn dùng DLT 3P trên đường <code>@RetryableTopic</code>, hãy cấu hình partition resolver cho recoverer factory của retry-topic (ví dụ qua <code>RetryTopicConfigurationSupport.configureDeadLetterPublishingContainerFactory</code> — nhớ kiểm tra trong tài liệu phiên bản Spring Kafka đang dùng).</p>
+      ack-mode: null <span class="tok-comment"># TODO: commit sau khi ghi database</span></code></pre>
 
 <pre><code class="language-java"><span class="tok-comment">// services/notification-spring — Bean xử lý lỗi/DLT + Consumer đa ngôn ngữ + Testcontainers KRaft cô lập</span>
 @Configuration
 public class KafkaErrorAndDltConfig {
   @Bean("retryDltKafkaTemplate")
   public KafkaTemplate&lt;Object, Object&gt; retryDltKafkaTemplate(KafkaProperties props) {
-    Map&lt;Class&lt;?&gt;, Serializer&lt;?&gt;&gt; delegates = new LinkedHashMap&lt;&gt;();
-    delegates.put(byte[].class, new ByteArraySerializer()); <span class="tok-comment">// BẮT BUỘC đặt trước Object.class để giữ nguyên byte JSON hỏng</span>
-    delegates.put(Object.class, new JsonSerializer&lt;&gt;());
-    var pf = new DefaultKafkaProducerFactory&lt;Object, Object&gt;(
-        props.buildProducerProperties(null),
-        new StringSerializer(),
-        new DelegatingByTypeSerializer(delegates));
-    return new KafkaTemplate&lt;&gt;(pf);
+    <span class="tok-comment">// TODO 1: serializer gửi byte[] nguyên vẹn, còn lại thành JSON. Kiểu nào phải đứng trước?</span>
+    throw new UnsupportedOperationException("TODO");
   }
 
   <span class="tok-comment">// Error handler tiêu chuẩn (blocking retry + DLT — CHỈ áp cho listener không dùng @RetryableTopic)</span>
   @Bean
   public DefaultErrorHandler defaultErrorHandler(@Qualifier("retryDltKafkaTemplate") KafkaTemplate&lt;Object, Object&gt; dltTemplate) {
-    var recoverer = new DeadLetterPublishingRecoverer(
-        dltTemplate,
-        (rec, ex) -&gt; new TopicPartition(rec.topic() + "-dlt", -1)); <span class="tok-comment">// partition=-1 áp cho ĐƯỜNG DefaultErrorHandler này (nguồn 6P -&gt; DLT 3P)</span>
-    recoverer.setStripPreviousExceptionHeaders(true); <span class="tok-comment">// Spring Kafka hiện đại mặc định true; ghi rõ cho bản cũ</span>
-    var handler = new DefaultErrorHandler(recoverer, new FixedBackOff(1000L, 2L));
-    handler.addNotRetryableExceptions(IllegalArgumentException.class, DeserializationException.class);
-    return handler;
+    <span class="tok-comment">// TODO 2: DeadLetterPublishingRecoverer với đích dùng được cả khi DLT ít partition hơn</span>
+    <span class="tok-comment">// TODO 3: back-off ngắn, và các ngoại lệ không bao giờ nên thử lại</span>
+    throw new UnsupportedOperationException("TODO");
   }
 }
 
@@ -7039,35 +7896,23 @@ public class BookingNotificationConsumer {
 
   public BookingNotificationConsumer(BookingStateRepository repo) { this.repo = repo; }
 
-  <span class="tok-comment">// Đọc JSON UTF-8 sạch từ Node.js (spring.json.use.type.headers=false trong application.yml).</span>
-  <span class="tok-comment">// Tạo sẵn labflow.bookings-retry-* VÀ labflow.bookings-dlt với &gt;= 6 partition vì autoCreateTopics="false"</span>
-  <span class="tok-comment">// (@RetryableTopic dựng DeadLetterPublishingRecoverer riêng mặc định dùng cr.partition(), KHÔNG dùng resolver của DefaultErrorHandler;</span>
-  <span class="tok-comment">//  nếu muốn dùng DLT nhỏ hơn ở đây, hãy tuỳ biến RetryTopicConfigurationSupport / DeadLetterPublishingRecovererFactory — kiểm tra tài liệu bản đang dùng).</span>
   @RetryableTopic(
       attempts = "4",
-      backoff = @Backoff(delay = 1000, multiplier = 2.0),
-      <span class="tok-comment">// mặc định đặt tên theo thời gian chờ (-retry-1000, -retry-2000...); dòng dưới đổi thành -retry-0/1/2</span>
-      topicSuffixingStrategy = TopicSuffixingStrategy.SUFFIX_WITH_INDEX_VALUE,
-      kafkaTemplate = "retryDltKafkaTemplate",
-      autoCreateTopics = "false",
-      dltStrategy = DltStrategy.FAIL_ON_ERROR,
-      exclude = { IllegalArgumentException.class, DeserializationException.class })
-  @KafkaListener(topics = "labflow.bookings", groupId = "labflow-notification-group", concurrency = "3")
+      <span class="tok-comment">// TODO 4: back-off, hậu tố theo số thứ tự (-retry-0, -retry-1, -retry-2), và ai tạo các topic này</span>
+      <span class="tok-comment">// TODO 5: hàm xử lý DLT bị lỗi thì sao, và ngoại lệ nào bỏ qua các topic retry</span>
+      kafkaTemplate = "retryDltKafkaTemplate")
+  @KafkaListener(topics = "labflow.bookings", groupId = "labflow-notification-group", concurrency = "1") <span class="tok-comment">// TODO: số pod x concurrency so với 6 partition</span>
   public void onBookingEvent(BookingEvent ev, Acknowledgment ack) {
-    <span class="tok-comment">// Version Guard: chặn bản retry cũ v1 ghi đè trạng thái mới v2 (BOOKING_CANCELLED)</span>
-    int updated = repo.upsertIfNewerVersion(ev.bookingId(), ev.eventType(), ev.version());
-    if (updated == 0) {
-      ack.acknowledge(); <span class="tok-comment">// Vẫn gọi ack khi bỏ qua bản cũ/trùng để không kẹt lag ở đuôi lô</span>
-      return;
-    }
-    ack.acknowledge(); <span class="tok-comment">// Chỉ commit offset SAU KHI ghi DB thành công</span>
+    <span class="tok-comment">// TODO 6: chỉ lưu khi phiên bản mới hơn. Gọi acknowledge ở đâu, và bản ghi bị bỏ qua thì sao?</span>
+    throw new UnsupportedOperationException("TODO");
   }
 
   @DltHandler
   public void onDlt(
       ConsumerRecord&lt;String, Object&gt; record,
       @Header(KafkaHeaders.EXCEPTION_FQCN) String exceptionClass) {
-    <span class="tok-comment">// Tăng bộ đếm Micrometer gắn nhãn exceptionClass; tuyệt đối không nuốt im lặng</span>
+    <span class="tok-comment">// TODO 7: đếm và cảnh báo; không nuốt bản ghi trong im lặng</span>
+    throw new UnsupportedOperationException("TODO");
   }
 }
 
@@ -7085,41 +7930,28 @@ class LabFlowPolyglotKafkaIT {
 
   @Test
   void readsNodeStyleJsonWithoutTypeHeader() throws Exception {
-    String topic = "labflow.bookings.run-" + UUID.randomUUID();
-    String groupId = "it-group-" + UUID.randomUUID();
-    try (AdminClient admin = AdminClient.create(Map.of(AdminClientConfig.BOOTSTRAP_SERVERS_CONFIG, kafka.getBootstrapServers()))) {
-      admin.createTopics(List.of(
-          new NewTopic(topic, 6, (short) 1),
-          new NewTopic(topic + "-dlt", 6, (short) 1))).all().get(10, TimeUnit.SECONDS); <span class="tok-comment">// &gt;= 6P tương thích cả đường @RetryableTopic mặc định cr.partition()</span>
-    }
-
-    var containerProps = new ContainerProperties(topic);
-    containerProps.setGroupId(groupId);
-    containerProps.setAckMode(ContainerProperties.AckMode.MANUAL_IMMEDIATE);
-    containerProps.setMessageListener((AcknowledgingMessageListener&lt;String, BookingEvent&gt;) (rec, ack) -&gt; {
-      BookingEvent ev = rec.value();
-      repo.upsertIfNewerVersion(ev.bookingId(), ev.eventType(), ev.version());
-      ack.acknowledge();
-    });
-    var container = new ConcurrentMessageListenerContainer&lt;&gt;(consumerFactory, containerProps);
-    container.start();
-    try {
-      ContainerTestUtils.waitForAssignment(container, 6); <span class="tok-comment">// Đóng cuộc đua khởi động auto.offset.reset=latest</span>
-      String nodeJson = "{&#92;"eventId&#92;":&#92;"evt-1&#92;",&#92;"bookingId&#92;":&#92;"BK-601&#92;",&#92;"eventType&#92;":&#92;"BOOKING_CREATED&#92;",&#92;"version&#92;":1}";
-      rawJsonTemplate.send(topic, "BK-601", nodeJson).get(5, TimeUnit.SECONDS);
-
-      Awaitility.await().atMost(Duration.ofSeconds(10)).pollInterval(Duration.ofMillis(100))
-          .untilAsserted(() -&gt; assertThat(repo.findVersion("BK-601")).contains(1));
-    } finally {
-      container.stop();
-    }
+    <span class="tok-comment">// TODO 8: tạo topic tên riêng với 6 partition</span>
+    <span class="tok-comment">// TODO 9: chạy container và chờ gán partition xong rồi mới gửi</span>
+    <span class="tok-comment">// TODO 10: gửi JSON thuần như Node.js, rồi dùng Awaitility chờ tới khi có dòng dữ liệu</span>
+    throw new UnsupportedOperationException("TODO");
   }
   <span class="tok-comment">// Thêm các @Test đi kèm (mỗi test 1 topic UUID riêng) kiểm thứ tự theo key (v1 -&gt; v2), chống trùng idempotent và JSON hỏng -&gt; DLT</span>
 }</code></pre>
+</details>
+
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Chỉ bật một nửa phần xử lý lỗi. DLT mà thiếu luật partition và serializer đúng sẽ sinh ra lỗi mới.</li>
+  <li>Đặt concurrency bằng số partition trên mọi pod. Một nửa số luồng không có việc.</li>
+  <li>Acknowledge trước khi ghi database. Sập ở giữa là mất sự kiện.</li>
+  <li>Dựa vào <code>commitOffsetsIfNecessary()</code> khi <code>autoCommit: false</code>. Hãy gọi <code>commitOffsets</code> với offset kế tiếp.</li>
+  <li>Để <code>idempotent</code> ở mặc định của KafkaJS. Gửi lại do lỗi mạng có thể làm trùng hoặc đảo thứ tự sự kiện của một lượt đặt.</li>
+  <li>Chờ bằng <code>Thread.sleep</code> trong test. Máy CI chậm là test hỏng ngẫu nhiên.</li>
+</ul>
 
 <h3>🚀 Thử thách thêm</h3>
 <ol>
-  <li><strong>Chạy đủ bốn đột biến đa ngôn ngữ trong chế độ CI:</strong> Chạy lần lượt <code>MUTATION=M1_LEGACY_PARTITIONER</code>, <code>MUTATION=M2_TYPE_HEADER_ON</code>, <code>MUTATION=M3_DROP_VERSION_GUARD</code> và <code>MUTATION=M4_SKIP_SIGTERM</code> với <code>node chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</code> (trên Node &ge; 22.18; bản cũ hơn thêm cờ <code>--experimental-strip-types</code>). Ghi nhận kiểm tra nào rớt ở từng đột biến và để ý vì sao <code>M2_TYPE_HEADER_ON</code> kéo sập dây chuyền cả 3 kiểm tra (2, 3, 4) trong khi <code>M3_DROP_VERSION_GUARD</code> lặng lẽ lật <code>BK-601</code> ngược về <code>BOOKING_CREATED(v1)</code>!</li>
+  <li><strong>Chạy đủ bốn đột biến đa ngôn ngữ trong chế độ CI:</strong> Chạy lần lượt <code>MUTATION=M1_LEGACY_PARTITIONER</code>, <code>MUTATION=M2_TYPE_HEADER_ON</code>, <code>MUTATION=M3_DROP_VERSION_GUARD</code> và <code>MUTATION=M4_SKIP_SIGTERM</code> với <code>node tests/polyglot-suite.ts</code> (trên Node &ge; 22.18; bản cũ hơn thêm cờ <code>--experimental-strip-types</code>). Ghi nhận kiểm tra nào rớt ở từng đột biến và để ý vì sao <code>M2_TYPE_HEADER_ON</code> kéo sập dây chuyền cả 3 kiểm tra (2, 3, 4) trong khi <code>M3_DROP_VERSION_GUARD</code> lặng lẽ lật <code>BK-601</code> ngược về <code>BOOKING_CREATED(v1)</code>!</li>
   <li><strong>Chủ động kích hoạt bẫy "bóc vỏ hành" ở Kiểm tra 2:</strong> Trong <code>01-khoi-dau-lab-6.mjs</code>, CHỈ bật <code>useDeadLetterRecoverer: true</code> và <code>retryStrategy: 'retryable-topic-non-blocking'</code> (giữ nguyên mọi trường còn lại của <code>SPRING_ERROR_DLT_CONFIG</code>) rồi chạy thử. Quan sát <code>lỗi_pDLT=2</code>, <code>hỏng_byte=1</code> và <code>ghi_đè_v1=1</code> lập tức trồi lên — thấy tận mắt vì sao bật DLT hay retry không chặn nửa vời lại nguy hiểm.</li>
   <li><strong>Diễn tập đa ngôn ngữ sống trên Docker:</strong> Bật cụm <code>apache/kafka:4.4.0</code> KRaft của bạn từ <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>, tạo sẵn <code>labflow.bookings</code> (6P), <code>labflow.bookings-retry-*</code> (6P) và <code>labflow.bookings-dlt</code> (6P cho <code>@RetryableTopic</code> — hoặc 3P nếu thử đường <code>DefaultErrorHandler</code> chặn dùng <code>partition = -1</code>), bắn một bản ghi JSON sạch từ Node.js KafkaJS (không <code>__TypeId__</code>) cùng một bản ghi JSON hỏng cú pháp, rồi xác minh dịch vụ Spring Boot xử lý gọn bản sạch còn byte hỏng rơi vào <code>labflow.bookings-dlt</code> mang đủ header <code>kafka_dlt-exception-fqcn</code>.</li>
 </ol>
@@ -7128,11 +7960,11 @@ class LabFlowPolyglotKafkaIT {
 <div class="callout ok">
   <ol>
     <li>Chạy tệp khởi đầu <code>node chay/kafka-6-5-lab/01-khoi-dau-lab-6.mjs</code> và xác nhận cả 4 kiểm tra đều in <code>[FAIL]</code> (<code>0/4</code>).</li>
-    <li>Chỉ sửa 4 khối <code>TODO</code> trong <code>01-khoi-dau-lab-6.mjs</code> (chưa nhìn <code>02-loi-giai-lab-6.mjs</code>) cho tới khi cả 4 kiểm tra đều in <code>[PASS]</code> (<code>8.0/8.0</code>).</li>
-    <li>Chạy bộ kiểm định đa ngôn ngữ TypeScript Mốc 6 trên <strong>Node &ge; 22.18</strong> (bản cũ hơn thêm cờ <code>--experimental-strip-types</code>) với đủ ba chế độ: <code>node chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</code> (<code>6/6 PASS</code>), <code>MODE=unsafe node chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</code> (<code>0/6 FAIL</code>), và <code>MUTATION=M2_TYPE_HEADER_ON node chay/kafka-6-5-lab/03-moc-6-labflow-polyglot-suite.ts</code> (<code>3/6 FAIL</code>).</li>
+    <li>Chỉ sửa 4 khối <code>TODO</code> trong <code>01-khoi-dau-lab-6.mjs</code> cho tới khi cả 4 kiểm tra đều in <code>[PASS]</code> (<code>8.0/8.0</code>).</li>
+    <li>Viết xong <code>tests/polyglot-suite.ts</code> rồi chạy trên <strong>Node &ge; 22.18</strong> (bản cũ hơn thêm cờ <code>--experimental-strip-types</code>) với đủ ba chế độ: <code>node tests/polyglot-suite.ts</code> (<code>6/6 PASS</code>), <code>MODE=unsafe node tests/polyglot-suite.ts</code> (<code>0/6 FAIL</code>), và <code>MUTATION=M2_TYPE_HEADER_ON node tests/polyglot-suite.ts</code> (<code>3/6 FAIL</code>).</li>
     <li>Áp Mốc dự án 6 vào kho mã đề tài đã đăng ký của bạn: nối một dịch vụ Spring Boot và một dịch vụ Node.js/TypeScript qua cùng topic, bổ sung tối thiểu một bài test tích hợp Testcontainers Kafka (dùng Awaitility / <code>waitUntil()</code> và cô lập topic), viết <code>docs/milestone-6-polyglot-services.md</code> + <code>docs/milestone-6-proof.txt</code>, rồi gắn tag <code>milestone-6</code>.</li>
   </ol>
-  <p><strong>Đạt khi:</strong> <code>01-khoi-dau-lab-6.mjs</code> in <code>4/4 kiểm tra ĐẠT</code>, <code>03-moc-6-labflow-polyglot-suite.ts</code> in <code>6/6 kiểm tra hợp đồng đa ngôn ngữ ĐẠT</code> (<code>ĐẠT CHUẨN MỐC 6</code>) ở chế độ chuẩn đồng thời chặn <code>MODE=unsafe</code> và <code>MUTATION=M2_TYPE_HEADER_ON</code>, và kho mã của bạn đã gắn tag <code>milestone-6</code>.</p>
+  <p><strong>Đạt khi:</strong> <code>01-khoi-dau-lab-6.mjs</code> in <code>4/4 kiểm tra ĐẠT</code>, <code>tests/polyglot-suite.ts</code> in <code>6/6 kiểm tra hợp đồng đa ngôn ngữ ĐẠT</code> (<code>ĐẠT CHUẨN MỐC 6</code>) ở chế độ chuẩn đồng thời chặn <code>MODE=unsafe</code> và <code>MUTATION=M2_TYPE_HEADER_ON</code>, và kho mã của bạn đã gắn tag <code>milestone-6</code>.</p>
 </div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>

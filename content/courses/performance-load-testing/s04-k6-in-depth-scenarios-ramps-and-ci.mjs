@@ -12120,7 +12120,7 @@ Aggregation Method                     |   p50   |   p95   |   p99   | p95 Error
 </div>
 
 <h3>2. Required tasks</h3>
-<p>Work through these <strong>five numbered tasks</strong> yourself before reading the reference solution:</p>
+<p>Work through these <strong>five numbered tasks</strong> yourself. Hints are in section 4 and pass criteria in section 6:</p>
 <ol>
   <li><strong>Expose all 6 Chapter 4 defects in the starter code:</strong> Run <code>chay/perf-4-7-lab/01-chapter4-audit-starter.mjs</code> and explain how each defect creates a false-green <code>exit_code=0</code>: (1) closed 4-VU fixed loop (<code>per-vu-iterations</code>) self-throttling + starved arrival-rate (<code>maxVUs=2</code> + <code>sleep(60ms)</code> dropping 65% of iterations), (2) unmixed traffic (<code>bg_export=0</code>), unseparated cold starts (<code>6</code> hits), loose global threshold &lt; 180 ms + typo tag <code>book_rooms</code> (<code>n=0 &rarr; 0.0ms PASS</code>) hiding slow/failing <code>book_room</code>, (3) <code>O(N&sup2;)</code> WebSocket broadcast blasting <code>240</code> frames for 10 updates across 24 sockets + no Hybrid probe, (4) raw URL nonces creating <code>99</code> series + wrong <code>avg_over_time(p95)</code> (<code>76.8 ms</code> vs. true <code>156.1 ms</code>) + zero annotations/<code>/metrics</code>, (5) unchecked allowlist accepting <code>https://prod.labflow.vn</code> (plus config audit: missing <code>concurrency:</code> lock and tight production SLO on noisy shared runners), and (6) 3 async worker loops reusing the same <code>20</code> accounts (<code>40</code> duplicate uses, no partitioning) while averaging worker p95 (<code>75.6 ms</code> hiding a <code>191.5 ms</code> slow worker).</li>
   <li><strong>Size open arrival-rate &amp; run mixed scenarios under the Golden Rule (4.1 &amp; 4.2):</strong> Compute <code>preAllocatedVUs</code>/<code>maxVUs</code> using Little&rsquo;s Law (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-1-2-thong-luong">Lesson 1.2</a>) to hit <code>dropped=0</code>; chain <code>warmup</code> (<code>startTime=0s</code>) ahead of mixed <code>browse_rooms</code> (open), <code>book_room</code> (open), and <code>bg_export</code> (closed 4 VUs); protect thresholds with shared constants + <code>http_reqs{scenario:...}: [&#39;count&gt;0&#39;]</code> (actually counting recorded scenario samples); then apply strictly <strong>one isolated change per step</strong> (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-9-bat-dau-hoc-xong">Golden Rule, Lesson 0.9</a>): <code>FIX 1A</code> (bulkhead pool only), <code>FIX 1B</code> (simulated lighter export <code>140 &rarr; 25 ms</code> only), <code>FIX 2A</code> (simulated faster booking <code>160 &rarr; 22 ms</code> only), and <code>FIX 2B</code> (fix booking 500 bug only) until the tagged gate flips <code>99 &rarr; 0</code>.</li>
@@ -12184,14 +12184,53 @@ Naive Verdict  : "ALL GREEN — EXIT 0, SHIP LABFLOW v4.0 TO PRODUCTION!"
 
 <p><strong>Read every line of the crime scene:</strong> Your teammate&rsquo;s global threshold (<code>&lt; 180 ms</code>) passed on <code>156.1 ms</code>, while averaging the four interval p95 values slashed the number in half to <strong><code>76.8 ms</code></strong>. Meanwhile, the closed 4-VU fixed loop (<code>per-vu-iterations</code>) self-throttled and the starved arrival-rate snippet dropped <strong><code>65.0%</code></strong> of iterations; <code>book_room</code> was already failing (<code>157.7 ms</code> and <code>1/6</code> HTTP 500) yet the typo&rsquo;d tag <code>scenario:book_rooms</code> matched <code>0</code> samples and passed at <code>0.0 ms</code>; <code>bg_export</code> was never even executed concurrently; the WebSocket room-board blasted <strong><code>240</code> frames</strong> instead of <code>40</code>; raw query nonces exploded into <code>99</code> series; probing the teammate&rsquo;s unchecked CI pre-flight accepted <code>https://prod.labflow.vn</code> (while config audit shows no <code>concurrency:</code> lock and tight prod SLOs on a noisy shared runner); and three async worker loops reused the same <code>20</code> accounts (<code>40</code> duplicate uses) while real HTTP timings averaged to <code>75.6 ms</code> and hid the <code>191.5 ms</code> slow worker!</p>
 
-<h3>4. Three-tier hints (open one tier at a time)</h3>
-<p>Sketch your own architecture first. Read Tier 1 if you need direction, Tier 2 for the structure, and Tier 3 only when you are close to finishing.</p>
+<h3>4. Hints in three steps (open one at a time)</h3>
+<p>Try your own design first. Open step 1 if you do not know where to start, step 2 for the structure, and step 3 for a code frame.</p>
 
-<div class="lz-stack">
-  <div class="lz-layer"><span class="lz-k">Tier 1 · Direction</span><span class="lz-v">Fix the <strong>test harness and guardrails</strong> before touching backend code. Switch user-facing traffic to open <code>constant-arrival-rate</code> sized with Little&rsquo;s Law (<code>L = &lambda; &times; W</code>) and zero <code>sleep()</code>, keep background workers on closed <code>constant-vus</code>, chain a <code>warmup</code> scenario via <code>startTime</code>, generate both <code>scenarios</code> keys and <code>thresholds</code> keys from shared string constants (with <code>http_reqs{scenario:...}: [&#39;count&gt;0&#39;]</code>), and enforce a pre-flight URL allowlist + <code>set -o pipefail</code>.</span></div>
-  <div class="lz-layer"><span class="lz-k">Tier 2 · Structure</span><span class="lz-v">Split the verification into two self-contained runners: (A) <code>02-chapter4-scenarios-ws-obs-solution.mjs</code> covering Stages 1–4 on ports <code>19722–19724</code> (arrival-rate sizing &rarr; chained <code>warmup</code> + mixed traffic with strict single-change Golden Rule steps <code>FIX 1A</code> bulkhead, <code>FIX 1B</code> simulated lighter export, <code>FIX 2A</code> simulated faster booking, <code>FIX 2B</code> 500 bug fix &rarr; real RFC 6455 WebSocket <code>FIX 3</code> room fan-out + Hybrid probe under closed 24-concurrent load &rarr; Remote Write <code>/api/v1/write</code>, Region Annotations <code>POST</code>/<code>PATCH</code>, and <code>/metrics</code> <code>Node_ELU</code> vs. <code>PoolWait</code>); (B) <code>03-ci-distributed-and-ab-solution.mjs</code> on ports <code>19725–19726</code> (allowlist, PR smoke + Markdown summary, real <code>/bin/bash</code> <code>pipefail</code>, concurrency lock, <code>ab</code> cross-check, and 3 forked regional workers with manual account slices + histogram bucket merge).</span></div>
-  <div class="lz-layer"><span class="lz-k">Tier 3 · Near solution</span><span class="lz-v">For Stage 2, use <code>S_BROWSE = &#39;browse_rooms&#39;</code>, <code>S_BOOK = &#39;book_room&#39;</code>, and <code>S_BG = &#39;bg_export&#39;</code>, count recorded scenario samples dynamically so any typo immediately fails <code>count&gt;0</code>, and check each isolated change: <code>FIX 1A</code> alone brings <code>browse_rooms</code> under <code>45 ms</code> while <code>bg_export</code> stays slow, <code>FIX 1B</code> speeds up <code>bg_export</code>, <code>FIX 2A</code> drops <code>book_room</code> latency under <code>60 ms</code> while <code>500</code> errors still keep <code>exit 99</code>, and <code>FIX 2B</code> clears the errors (<code>exit 0</code>). For Stage 4, expose peak queue depth per scrape window (<code>labflow_db_pool_waiting_peak</code>) alongside <code>performance.eventLoopUtilization()</code>. For Part B, pick dense histogram bucket boundaries (<code>150, 200, 250</code> ms) around your tail range so <code>histogram_quantile</code> stays accurate, and always run <code>ab</code> asynchronously via <code>execFile</code> so it does not freeze the in-process HTTP server.</span></div>
-</div>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<p>Fix the <strong>test harness and guardrails</strong> before touching backend code. Switch user-facing traffic to open <code>constant-arrival-rate</code> sized with Little&rsquo;s Law (<code>L = &lambda; &times; W</code>) and zero <code>sleep()</code>, keep background workers on closed <code>constant-vus</code>, chain a <code>warmup</code> scenario via <code>startTime</code>, generate both <code>scenarios</code> keys and <code>thresholds</code> keys from shared string constants (with <code>http_reqs{scenario:...}: [&#39;count&gt;0&#39;]</code>), and enforce a pre-flight URL allowlist + <code>set -o pipefail</code>.</p>
+</details>
+
+<details><summary><strong>Hint 2 of 3 — APIs and lessons to reread</strong></summary>
+<p>Split the work into two scripts: (A) <code>scripts/suite-m4.mjs</code> covering Stages 1–4 on ports <code>19722–19724</code> (arrival-rate sizing &rarr; chained <code>warmup</code> + mixed traffic with strict single-change Golden Rule steps <code>FIX 1A</code> bulkhead, <code>FIX 1B</code> simulated lighter export, <code>FIX 2A</code> simulated faster booking, <code>FIX 2B</code> 500 bug fix &rarr; real RFC 6455 WebSocket <code>FIX 3</code> room fan-out + Hybrid probe under closed 24-concurrent load &rarr; Remote Write <code>/api/v1/write</code>, Region Annotations <code>POST</code>/<code>PATCH</code>, and <code>/metrics</code> <code>Node_ELU</code> vs. <code>PoolWait</code>); (B) <code>scripts/ci-distributed-m4.mjs</code> on ports <code>19725–19726</code> (allowlist, PR smoke + Markdown summary, real <code>/bin/bash</code> <code>pipefail</code>, concurrency lock, <code>ab</code> cross-check, and 3 forked regional workers with manual account slices + histogram bucket merge).</p>
+<p>Useful pieces: <code>performance.eventLoopUtilization()</code>, <code>child_process.fork()</code>, <code>new URL()</code>, <code>Promise.all</code>. Reread <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-1-executor">Lesson 4.1</a> for executors, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-2-nhieu-scenario">Lesson 4.2</a> for mixed scenarios, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-3-ws-browser">Lesson 4.3</a> for WebSocket and browser, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-4-xuat-so-lieu">Lesson 4.4</a> for metrics, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-5-ci">Lesson 4.5</a> for CI and <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-6-phan-tan">Lesson 4.6</a> for several machines.</p>
+</details>
+
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>The first script covers stages 1 to 4. Save it as <code>scripts/suite-m4.mjs</code>. It stops at the first <code>TODO</code>.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// scripts/suite-m4.mjs — frame</span>
+export const USER_POOL_SIZE = 5;
+export const WS_ROOM_COUNT = 8;
+<span class="tok-comment">// One name, used for the scenario AND for its limit. A typo is then impossible.</span>
+const S_BROWSE = 'browse_rooms';
+const S_BOOK = 'book_room';
+
+<span class="tok-comment">// TODO 1: how many VUs for 120 calls per second at 15 ms? And when the server slows down to 300 ms?</span>
+function sizeVUs(ratePerSec, seconds) {
+  throw new Error('TODO 1: sizeVUs');
+}
+
+<span class="tok-comment">// TODO 2: send at a fixed rate, count dropped calls, keep one sample list per scenario</span>
+async function runOpenArrival(scenario, { rate, seconds, pre, max }) {
+  throw new Error('TODO 2: runOpenArrival ' + scenario);
+}
+
+<span class="tok-comment">// TODO 3: warm up first, then browse + book + export together. Change ONE thing between two passes</span>
+async function runMixedPass(label) {
+  throw new Error('TODO 3: runMixedPass ' + label);
+}
+
+<span class="tok-comment">// TODO 4: 0 or 99. A scenario without samples must fail</span>
+function gate(samples) {
+  throw new Error('TODO 4: gate ' + S_BROWSE + ' ' + S_BOOK);
+}
+
+<span class="tok-comment">// TODO 5: 40 WebSocket clients in 8 rooms. Who really needs each message?</span>
+<span class="tok-comment">// TODO 6: read event loop load and pool queue next to the client p95</span>
+<span class="tok-comment">// TODO 7: mark the start and the end of the run in Grafana</span>
+console.log('VUs', sizeVUs(120, 0.015));
+await runMixedPass('2A BEFORE, user pool ' + USER_POOL_SIZE + ', rooms ' + WS_ROOM_COUNT);</code></pre>
+</details>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Averaging percentiles across time windows or across distributed pods, and trusting a zero-sample typo tag.</strong> In Stage 4 below, <code>WRONG_avg_over_time(p95)</code> reports <strong><code>82.6 ms</code></strong> when the true p95 is <strong><code>216.9 ms</code></strong> (missing a 2.6&times; latency spike!). In Part B, averaging the three worker p95s reports <strong><code>69.5 ms</code> (<code>-61.9%</code> error)</strong> and weighted averaging reports <strong><code>39.6 ms</code> (<code>-78.3%</code> error)</strong> against the true <strong><code>182.4 ms</code></strong> — whereas summing Prometheus histogram buckets yields <strong><code>185.0 ms</code> (<code>+1.5%</code>)</strong>! Always aggregate with histograms (Native or classic buckets) and pair every scenario threshold with <code>http_reqs{scenario:...}: [&#39;count&gt;0&#39;]</code> built from a shared constant (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-2-nhieu-scenario">Lesson 4.2</a>, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-4-xuat-so-lieu">4.4</a> &amp; <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-6-phan-tan">4.6</a>).</p></div>
 
@@ -12212,47 +12251,25 @@ Naive Verdict  : "ALL GREEN — EXIT 0, SHIP LABFLOW v4.0 TO PRODUCTION!"
   </tbody>
 </table>
 
-<h3>✅ Reference solution (read only after trying)</h3>
+<h3>✅ Self-check: requirements, pass criteria and common mistakes</h3>
+<p>LabFlow is your own project, so this lesson gives you requirements, reference numbers and hints, not a finished solution. Your proof is a run on your machine that meets the criteria below.</p>
 
-<h4>Part 1 — Scenarios, WebSocket/Hybrid &amp; Observability (<code>02-chapter4-scenarios-ws-obs-solution.mjs</code>)</h4>
-<p>This script runs Stages 1–4 using only Node.js built-ins across three local ports (<code>19722</code> for LabFlow v4.0 HTTP/WS/<code>/metrics</code>, <code>19723</code> for the mock Prometheus Remote Write receiver, and <code>19724</code> for the mock Grafana Annotations API). Notice the clear distinction between <strong>real measurements</strong> (loopback HTTP, RFC 6455 WebSocket frames, <code>performance.eventLoopUtilization()</code>, Prometheus text scraping, and JSON Remote Write batches) and <strong>controlled simulations</strong> used to demonstrate k6 rules without installing k6/Prometheus (<code>setTimeout</code> pool/export/booking delays, a fixed 12 ms placeholder in the Hybrid probe that adds no information beyond TTFB, and JSON payloads on <code>/api/v1/write</code> instead of Snappy-compressed Protobuf):</p>
+<h4>Part 1 — Scenarios, WebSocket and metrics</h4>
+<table>
+  <thead><tr><th>Stage</th><th>Requirement</th><th>Pass when</th></tr></thead>
+  <tbody>
+    <tr><td>1. Size the VUs</td><td>120 calls per second, nothing dropped.</td><td>Before: calls are dropped. After: <code>120/120</code> and <code>dropped=0</code>.</td></tr>
+    <tr><td>2. Mixed traffic</td><td>Warm-up first, then four changes, one per pass.</td><td>2A to 2D end with <code>99</code>, only 2E ends with <code>0</code>. A misspelled scenario has <code>count=0</code> and fails.</td></tr>
+    <tr><td>3. WebSocket</td><td>Send each message only to its room.</td><td>With 8 rooms, about 8 times fewer frames.</td></tr>
+    <tr><td>4. Find the cause</td><td>Compare the client p95 with event loop load and pool queue.</td><td>You can tell the CPU problem from the pool problem. The merged histogram is near the true p95, the average of averages is far away.</td></tr>
+  </tbody>
+</table>
 
-<pre><code class="language-javascript">// chay/perf-4-7-lab/02-chapter4-scenarios-ws-obs-solution.mjs (key excerpt — full file in chay/perf-4-7-lab/)
-// Shared scenario constants guarantee threshold keys can never silently typo to 0 samples:
-export const S_WARMUP = 'warmup';
-export const S_BROWSE = 'browse_rooms';
-export const S_BOOK = 'book_room';
-export const S_BG = 'bg_export';
+<p>Write <code>scripts/suite-m4.mjs</code> and run it:</p>
+<pre><code class="language-bash">node scripts/suite-m4.mjs</code></pre>
 
-// Stage 2: strictly ONE isolated change per measurement pass (Golden Rule):
-const pass2A = await runMixedPass('2A BEFORE — SharedPool=6, bg=140ms, book=160ms+500');
-const typoGuardCount = pass2A.countByScenario('book_rooms'); // counted from recorded samples -&gt; 0 =&gt; FAIL
-state.bulkhead = true;
-await runMixedPass('2B FIX 1A — Bulkhead pool user=5/bg=2 ONLY (bg still 140ms)');
-state.bgWorkMs = 25;
-await runMixedPass('2C FIX 1B — Simulated lighter export (140-&gt;25ms) ONLY');
-state.bookWorkMs = 22;
-await runMixedPass('2D FIX 2A — Simulated faster book_room (160-&gt;22ms) ONLY (500 bug still active)');
-state.bookBug500 = false;
-await runMixedPass('2E FIX 2B — Fixed book_room 500 bug ONLY');
-
-// Stage 3: RFC 6455 WebSocket BEFORE O(N^2) vs FIX 3 (pre-framed once, room-scoped):
-const wsBefore = await runWsFanout(false);
-const wsAfter = await runWsFanout(true);
-
-// Stage 4: Region Annotation POST -&gt; 4 timeline windows (/metrics ELU vs PoolWait) -&gt; PATCH:
-const annTags = ['k6', 'labflow', 'm4'];
-const annStart = await httpJson(agent, GRAFANA_PORT, 'POST', '/api/annotations', {
-  time: Date.now(), tags: annTags, text: 'LabFlow M4 run start',
-});
-// ... run normal, cpu_spike, pool_spike, recovery while scraping /metrics &amp; posting /api/v1/write ...
-await httpJson(agent, GRAFANA_PORT, 'PATCH', &#96;/api/annotations/&#36;{annId}&#96;, { timeEnd: Date.now() });</code></pre>
-
-<pre><code class="language-bash">node chay/perf-4-7-lab/02-chapter4-scenarios-ws-obs-solution.mjs</code></pre>
-
-<p>Real measurement on the authoring machine (macOS arm64, Node v22.23.3, single run — your machine will differ):</p>
-<div class="out">=== Lab 4.7 Solution Part 1 — Scenarios, WS/Hybrid &amp; Observability (127.0.0.1:19722/19723/19724) ===
-Env: darwin arm64 | Node v22.23.3 | 1 run
+<p><strong>Reference result</strong> (from an earlier real run, Node.js, macOS arm64; use it to compare, your numbers may differ where the note says so):</p>
+<div class="out">Env: darwin arm64 | Node v22.23.3 | 1 run
 
 --- Stage 1 (4.1): Open Arrival-Rate &amp; Little's Law VU Sizing (120 RPS x 1.0s) ---
   BEFORE (maxVUs=2, sleep=40ms) : completed=34/120 | dropped=86 | warnings=1 | p95=15.2ms [FAIL dropped&gt;0]
@@ -12306,6 +12323,7 @@ Env: darwin arm64 | Node v22.23.3 | 1 run
     T+2.0s recovery   | client_p95= 17.0ms | Node_ELU=  5.8% | PoolWait= 0 &lt;- healthy
   [ANNOTATION END]   PATCH /api/annotations/1 -&gt; region=1843ms
   Percentile Math (n=72) : True_exact_p95=216.9ms | Histogram_merged_p95=258.5ms | WRONG_avg_over_time(p95)=82.6ms</div>
+<p>In the reference run, HTTP, WebSocket frames, event loop load and the <code>/metrics</code> text were real. The delays of pool, export and booking, the Prometheus receiver and the Grafana API were imitated on the same machine.</p>
 
 <p><strong>What the numbers prove (including Little&rsquo;s Law sizing &amp; histogram bucket math):</strong></p>
 <ul>
@@ -12315,28 +12333,53 @@ Env: darwin arm64 | Node v22.23.3 | 1 run
   <li><strong>Stage 4 — <code>/metrics</code> triage &amp; why Stage 4&rsquo;s merged histogram is <code>+19%</code> off while Part B is <code>+1.5%</code>:</strong> Side-by-side <code>/metrics</code> cleanly separates <code>cpu_spike</code> (<code>Node_ELU=79.0%</code>, <code>PoolWait=0</code>) from <code>pool_spike</code> (<code>Node_ELU=3.1%</code>, <code>PoolWait=4</code>), and the Grafana annotation itself carries tags <code>[k6, labflow, m4]</code> (whereas <code>internal_telemetry=true</code> in Part 3&rsquo;s k6 script is a k6 HTTP metric tag on the request sent to Grafana). Why did Stage 4&rsquo;s merged histogram report <code>258.5 ms</code> against exact <code>216.9 ms</code> (<code>+19.2%</code> overshoot)? Because Stage 4&rsquo;s <code>HIST_BOUNDS</code> has a wide <code>150–300 ms</code> bucket and <code>histogram_quantile</code> interpolates linearly across that wide span. It still catches the spike far better than <code>WRONG_avg_over_time(p95)</code> (<code>82.6 ms</code>, <code>-61.9%</code>), and to tighten the estimate (like Part B&rsquo;s <code>+1.5%</code> error), add finer bucket boundaries around the tail (e.g. <code>150, 200, 250 ms</code>) or use Prometheus Native Histograms.</li>
 </ul>
 
-<h4>Part 2 — CI Gate, Real <code>/bin/bash</code> <code>pipefail</code>, <code>ab</code> &amp; Distributed 3-Worker Merge (<code>03-ci-distributed-and-ab-solution.mjs</code>)</h4>
-<p>This script validates Lessons 4.5 and 4.6 end to end on ports <code>19725</code> and <code>19726</code>: pre-flight URL allowlist, PR smoke exit codes (<code>0</code> vs. <code>99</code>) with JSON artifact + Markdown <code>$GITHUB_STEP_SUMMARY</code>, real <code>/bin/bash</code> pipe behavior with and without <code>set -o pipefail</code>, overlapping vs. serialized staging runs, independent <code>/usr/sbin/ab</code> sanity check (auto-detects <code>/usr/bin/ab</code> on Linux), and three real <code>child_process.fork()</code> worker processes <strong>simulating three regions (150/150/60 requests) with manual disjoint account slicing</strong> (<code>[0..39]</code>, <code>[40..79]</code>, <code>[80..119]</code>) plus Prometheus histogram bucket summation. <em>Note:</em> real k6 <code>--execution-segment</code> splits load proportionally across homogeneous workers (e.g. equal thirds <code>0/3:1/3</code>, <code>1/3:2/3</code>, <code>2/3:3/3</code> — illustrated with a k6 CLI command in Part 3); here we deliberately use asymmetric regional counts (150/150/60) to show how weighted averaging hides a lower-traffic slow region:</p>
+<h4>Part 2 — CI gate and three workers</h4>
+<table>
+  <thead><tr><th>Stage</th><th>Requirement</th><th>Pass when</th></tr></thead>
+  <tbody>
+    <tr><td>A. CI gate</td><td>Block wrong targets, run a smoke test, keep the exit code.</td><td>Production address <code>2</code>, clean change <code>0</code>, slow change <code>99</code>, and <code>99</code> survives <code>| tee</code>.</td></tr>
+    <tr><td>A. Lock</td><td>Two staging runs never overlap.</td><td>With the lock, both runs have <code>err=0.0%</code>.</td></tr>
+    <tr><td>B. Three workers</td><td>Each worker has its own accounts. Merge the results.</td><td>Collisions fall from 80 to 0. The merged p95 is within a few percent of the true value.</td></tr>
+  </tbody>
+</table>
 
-<pre><code class="language-javascript">// chay/perf-4-7-lab/03-ci-distributed-and-ab-solution.mjs (key excerpt — full file in chay/perf-4-7-lab/)
-// Real /bin/bash test proving | tee swallows exit 99 unless set -o pipefail is enabled:
-const noPipefailExit = await bashExitCode(&#96;node "&#36;{__filename}" --exit-99 | tee /dev/null&#96;);
-const withPipefailExit = await bashExitCode(&#96;set -o pipefail; node "&#36;{__filename}" --exit-99 | tee /dev/null&#96;);
+<details><summary><strong>Hint — frame for the second script</strong></summary>
+<pre><code class="language-javascript"><span class="tok-comment">// scripts/ci-distributed-m4.mjs — frame</span>
+export const SMOKE_P95_LIMIT_MS = 120;
+<span class="tok-comment">// TODO 1: more borders where your slow requests are. Why?</span>
+export const HISTOGRAM_BUCKETS_MS = [];
 
-// 3 forked regional workers: 2 fast VN pods (2ms, 4ms, 150 reqs each) + 1 slow EU pod (180ms, 60 reqs),
-// with manual disjoint account slices [0..39],[40..79],[80..119]:
-const mergedBuckets = HISTOGRAM_BUCKETS_MS.map(() =&gt; 0);
-for (const r of results) {
-  for (let i = 0; i &lt; mergedBuckets.length; i++) mergedBuckets[i] += r.buckets[i];
+<span class="tok-comment">// TODO 2: compare protocol and host exactly. Anything else ends with exit code 2</span>
+function allowed(url) {
+  throw new Error('TODO 2: allowed');
 }
-const promP95 = histQuantile(mergedBuckets, 0.95);
-const promP99 = histQuantile(mergedBuckets, 0.99);</code></pre>
 
-<pre><code class="language-bash">node chay/perf-4-7-lab/03-ci-distributed-and-ab-solution.mjs</code></pre>
+<span class="tok-comment">// TODO 3: a short smoke run. Return 0 or 99 and write a JSON summary</span>
+async function smoke(url) {
+  throw new Error('TODO 3: smoke, limit ' + SMOKE_P95_LIMIT_MS);
+}
 
-<p>Real measurement on the authoring machine (macOS arm64, Node v22.23.3, <code>/usr/sbin/ab</code> 2.3, <code>/bin/bash</code>, single run — your machine will differ):</p>
-<div class="out">=== Lab 4.7 Solution Part 2 — CI Gate, Bash Pipefail &amp; Distributed 3-Worker Merge (127.0.0.1:19725/19726) ===
-Env: darwin arm64 | Node v22.23.3 | 1 run
+<span class="tok-comment">// TODO 4: worker i of n gets its own accounts. No account appears twice</span>
+function accountSlice(i, n, total) {
+  throw new Error('TODO 4: accountSlice');
+}
+
+<span class="tok-comment">// TODO 5: one p95 for all workers. What can you add up, and what can you never average?</span>
+function mergedPercentile(workers, q) {
+  throw new Error('TODO 5: mergedPercentile');
+}
+
+const url = process.env.BASE_URL ?? '';
+if (!allowed(url)) process.exit(2);
+process.exitCode = await smoke(url);
+console.log(accountSlice(0, 3, 120), mergedPercentile([], 0.95));</code></pre>
+</details>
+
+<p>Write <code>scripts/ci-distributed-m4.mjs</code> and run it:</p>
+<pre><code class="language-bash">BASE_URL=http://127.0.0.1:19725 node scripts/ci-distributed-m4.mjs</code></pre>
+
+<p><strong>Reference result</strong> (from an earlier real run, Node.js, macOS arm64; use it to compare, your numbers may differ where the note says so):</p>
+<div class="out">Env: darwin arm64 | Node v22.23.3 | 1 run
 
 --- Part A (4.5): CI Pre-flight Allowlist, PR Smoke Gate, Bash Pipefail &amp; Concurrency Lock ---
   Allowlist https://cuongthai.com        -&gt; exit=2 BLOCKED
@@ -12366,11 +12409,18 @@ Env: darwin arm64 | Node v22.23.3 | 1 run
   WRONG avg(worker_pXX)         : p95=69.5ms (-61.9%) | p99=70.0ms (-63.0%)
   WRONG weighted_avg(worker_pXX): p95=39.6ms (-78.3%) | p99=40.1ms (-78.8%)
   Prometheus sum(buckets) merge : p95=185.0ms (+1.5%) | p99=197.0ms (+4.2%)</div>
+<p>The three workers stand for three regions with 150, 150 and 60 requests. The uneven split is on purpose: it shows how an average hides a small, slow region. Real k6 splits the load in proportion with <code>--execution-segment</code>.</p>
 
-<h4>Part 3 — Production-ready Grafana k6 suite, GitHub Actions CI &amp; Kubernetes <code>TestRun</code> (illustrative, untested)</h4>
-<p><em>Note (illustrative, not executed): The three files below have <strong>not</strong> been executed on the authoring machine (<code>k6</code>, Chromium, GitHub Actions runners, and Kubernetes are not installed here); the Node.js scripts in Parts 1 and 2 only simulate the underlying concepts locally. Treat these snippets as illustrative templates and verify them yourself with real <code>k6</code>, CI, and Kubernetes before merging into your Milestone 4 repository.</em></p>
-
-<pre><code class="language-javascript">// k6/labflow-m4-suite.js (illustrative, untested — requires Grafana k6 + Chromium for the Hybrid browser scenario)
+<h4>Part 3 — k6, GitHub Actions and Kubernetes</h4>
+<p><em>(k6, GitHub Actions and Kubernetes were not run while writing this lesson. Try each file with a very small load first.)</em></p>
+<ul>
+  <li><code>k6 inspect k6/m4-suite.js</code> reads the file without an error, and every limit names a scenario that exists.</li>
+  <li>A pull request with a slow route turns the check red. A clean one is green.</li>
+  <li>The nightly job refuses any address that is not your staging host. Two nightly runs wait for each other.</li>
+  <li>All runners of one distributed run share one test id, and no account is used by two of them.</li>
+</ul>
+<details><summary><strong>Hint — k6 frame with TODOs</strong></summary>
+<pre><code class="language-javascript"><span class="tok-comment">// k6/m4-suite.js — frame</span>
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 import { WebSocket } from 'k6/websockets';
@@ -12378,137 +12428,49 @@ import { browser } from 'k6/browser';
 import exec from 'k6/execution';
 import { SharedArray } from 'k6/data';
 
-const BASE_URL = (__ENV.BASE_URL || 'http://127.0.0.1:19722').replace(/&#92;/+$/, '');
-const WS_URL = __ENV.WS_URL || (BASE_URL.replace(/^http/, 'ws') + '/ws');
-const GRAFANA_URL = __ENV.GRAFANA_URL || '';
-
-// Shared constants eliminate zero-sample threshold typos
+const BASE_URL = __ENV.BASE_URL || 'http://127.0.0.1:19722';
 const S_WARMUP = 'warmup';
 const S_BROWSE = 'browse_rooms';
 const S_BOOK = 'book_room';
 const S_BG = 'bg_export';
-const S_WS = 'ws_room_board';
-const S_BROWSER = 'hybrid_browser_probe';
 
-const accounts = new SharedArray('labflow_accounts', () =&gt;
-  Array.from({ length: 120 }, (_, i) =&gt; &#96;lt_u&#36;{String(i + 1).padStart(3, '0')}@labflow.test&#96;)
-);
+<span class="tok-comment">// TODO 1: 120 test accounts, shared by all VUs</span>
+const accounts = new SharedArray('labflow_accounts', () =&gt; []);
 
 export const options = {
-  discardResponseBodies: true,
   scenarios: {
-    [S_WARMUP]: {
-      executor: 'constant-arrival-rate', exec: 'browseRooms',
-      rate: 30, timeUnit: '1s', duration: '20s', preAllocatedVUs: 8, maxVUs: 16,
-      startTime: '0s', gracefulStop: '5s',
-    },
-    [S_BROWSE]: {
-      executor: 'constant-arrival-rate', exec: 'browseRooms',
-      rate: 110, timeUnit: '1s', duration: '2m', preAllocatedVUs: 16, maxVUs: 48,
-      startTime: '25s', gracefulStop: '10s',
-      tags: { traffic_class: 'user_facing' },
-    },
-    [S_BOOK]: {
-      executor: 'constant-arrival-rate', exec: 'bookRoom',
-      rate: 14, timeUnit: '1s', duration: '2m', preAllocatedVUs: 8, maxVUs: 24,
-      startTime: '25s', gracefulStop: '10s',
-      tags: { traffic_class: 'user_facing' },
-    },
-    [S_BG]: {
-      executor: 'constant-vus', exec: 'bgExport',
-      vus: 4, duration: '2m', startTime: '25s', gracefulStop: '10s',
-      tags: { traffic_class: 'background' },
-    },
-    [S_WS]: {
-      executor: 'constant-vus', exec: 'wsRoomBoard',
-      vus: 20, duration: '2m', startTime: '25s', gracefulStop: '5s',
-    },
-    [S_BROWSER]: {
-      executor: 'constant-vus', exec: 'hybridBrowserProbe',
-      vus: 1, duration: '2m', startTime: '25s', gracefulStop: '15s',
-      options: { browser: { type: 'chromium' } },
-    },
+    <span class="tok-comment">// TODO 2: short warm-up, starts at 0s</span>
+    [S_WARMUP]: { executor: null, exec: 'browseRooms', startTime: null },
+    <span class="tok-comment">// TODO 3: 110 and 14 calls per second. Start after the warm-up has really ended</span>
+    [S_BROWSE]: { executor: null, exec: 'browseRooms', rate: null, preAllocatedVUs: null, maxVUs: null },
+    [S_BOOK]: { executor: null, exec: 'bookRoom', rate: null, preAllocatedVUs: null, maxVUs: null },
+    <span class="tok-comment">// TODO 4: background work: a fixed number of workers. Which executor?</span>
+    [S_BG]: { executor: null, exec: 'bgExport' },
+    <span class="tok-comment">// TODO 5: 20 WebSocket users, and ONE browser. Why only one?</span>
   },
   thresholds: {
-    dropped_iterations: ['count==0'],
-    [&#96;http_req_duration{scenario:&#36;{S_BROWSE},expected_response:true}&#96;]: ['p(95)&lt;45'],
-    [&#96;http_reqs{scenario:&#36;{S_BROWSE}}&#96;]: ['count&gt;0'],
-    [&#96;http_req_duration{scenario:&#36;{S_BOOK},expected_response:true}&#96;]: ['p(95)&lt;60'],
-    [&#96;http_req_failed{scenario:&#36;{S_BOOK}}&#96;]: ['rate&lt;0.01'],
-    [&#96;http_reqs{scenario:&#36;{S_BOOK}}&#96;]: ['count&gt;0'],
-    'browser_web_vital_ttfb': ['p(95)&lt;300'],
-    'browser_web_vital_inp': ['p(95)&lt;200'],
+    <span class="tok-comment">// TODO 6: build every key from the constants above: p95, failed rate, and count above 0</span>
+    <span class="tok-comment">// TODO 7: nothing may be dropped</span>
   },
 };
 
-export function setup() {
-  if (!GRAFANA_URL || !__ENV.GRAFANA_TOKEN) return { annId: null };
-  const res = http.post(&#96;&#36;{GRAFANA_URL}/api/annotations&#96;, JSON.stringify({
-    time: Date.now(), tags: ['k6', 'labflow', 'm4'], text: &#96;LabFlow M4 &#36;{__ENV.GIT_SHA || 'local'}&#96;,
-  }), {
-    headers: { 'Content-Type': 'application/json', Authorization: &#96;Bearer &#36;{__ENV.GRAFANA_TOKEN}&#96; },
-    responseType: 'text',
-    tags: { internal_telemetry: 'true', name: 'POST /api/annotations' },
-  });
-  return { annId: res.status === 200 ? res.json('id') : null };
-}
-
-export function browseRooms() {
-  const res = http.get(&#96;&#36;{BASE_URL}/api/rooms&#96;, { tags: { name: 'GET /api/rooms' } });
-  check(res, { 'rooms 200': (r) =&gt; r.status === 200 });
-}
-
+export function browseRooms() { throw new Error('TODO 8'); }
 export function bookRoom() {
-  // Deterministic disjoint account selection across VUs / distributed execution segments
-  const acc = accounts[exec.scenario.iterationInTest % accounts.length];
-  const res = http.post(&#96;&#36;{BASE_URL}/api/bookings&#96;, JSON.stringify({ roomId: 1, email: acc }), {
-    headers: { 'Content-Type': 'application/json' },
-    tags: { name: 'POST /api/bookings' },
-  });
-  check(res, { 'booking 201': (r) =&gt; r.status === 201 });
+  <span class="tok-comment">// TODO 9: choose the account so that two machines never use the same one</span>
+  throw new Error('TODO 9');
 }
+export function bgExport() { throw new Error('TODO 10'); }
 
-export function bgExport() {
-  const res = http.get(&#96;&#36;{BASE_URL}/api/reports/export&#96;, { tags: { name: 'GET /api/reports/export' } });
-  check(res, { 'export 200': (r) =&gt; r.status === 200 });
-  sleep(0.2); // OK inside closed constant-vus worker scenario
-}
+<span class="tok-comment">// TODO 11: setup() and teardown() mark the run in Grafana. Tag these calls, so they do not count as API time</span></code></pre>
+</details>
 
-export function wsRoomBoard() {
-  const room = &#96;R&#36;{exec.vu.idInTest % 8}&#96;;
-  const ws = new WebSocket(&#96;&#36;{WS_URL}?room=&#36;{room}&#96;);
-  ws.addEventListener('open', () =&gt; {
-    ws.send(JSON.stringify({ room, vu: exec.vu.idInTest, ts: Date.now() }));
-    setTimeout(() =&gt; ws.close(), 1500);
-  });
-}
-
-export async function hybridBrowserProbe() {
-  const page = await browser.newPage();
-  try {
-    await page.goto(&#96;&#36;{BASE_URL}/app/rooms-page&#96;, { waitUntil: 'networkidle' });
-    // Real user interaction required to emit browser_web_vital_inp
-    await page.locator('button[data-testid="filter-available"]').click();
-  } finally {
-    await page.close();
-  }
-}
-
-export function teardown(data) {
-  if (!GRAFANA_URL || !__ENV.GRAFANA_TOKEN || !data?.annId) return;
-  http.patch(&#96;&#36;{GRAFANA_URL}/api/annotations/&#36;{data.annId}&#96;, JSON.stringify({ timeEnd: Date.now() }), {
-    headers: { 'Content-Type': 'application/json', Authorization: &#96;Bearer &#36;{__ENV.GRAFANA_TOKEN}&#96; },
-    tags: { internal_telemetry: 'true', name: 'PATCH /api/annotations/:id' },
-  });
-}</code></pre>
-
-<pre><code class="language-yaml"># .github/workflows/perf-m4-ci.yml (illustrative, untested — requires GitHub Actions + k6)
-name: Performance Gate (Two-Tier)
+<details><summary><strong>Hint — frame for the GitHub Actions file</strong></summary>
+<pre><code class="language-yaml"><span class="tok-comment"># .github/workflows/perf-m4-ci.yml — frame</span>
+name: Performance gate
 on:
   pull_request:
   schedule:
-    - cron: '17 19 * * 1-5'   # 02:17 UTC+7 off-peak staging run
-  workflow_dispatch:
+    - cron: '17 19 * * 1-5' <span class="tok-comment"># 02:17 UTC+7</span>
 permissions:
   contents: read
 jobs:
@@ -12516,108 +12478,72 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # No staging concurrency group here: PR runs test an ephemeral local server in parallel
     steps:
       - uses: actions/checkout@v4
       - uses: grafana/setup-k6-action@v1
-      - name: Install dependencies, start ephemeral local app &amp; wait for /health (replace with your app command)
+      - name: Start the app of this pull request
         run: |
-          npm ci
-          npm start &amp;
-          for i in &#36;(seq 1 30); do curl -sf http://127.0.0.1:3000/health &amp;&amp; break; sleep 1; done
-          curl -sf http://127.0.0.1:3000/health
-      - name: Run noise-tolerant PR smoke with pipefail (author k6/labflow-pr-smoke.js in your repo)
+          echo "TODO 1: start it and wait until /health answers"
+          exit 1
+      - name: Smoke
         shell: bash
-        env:
-          BASE_URL: http://127.0.0.1:3000
         run: |
-          set -euo pipefail
-          # k6/labflow-pr-smoke.js is NOT included in this lesson — author a short 30s smoke script
-          # (e.g., 5 VUs, loose p(95)&lt;250ms &amp; http_req_failed rate&lt;0.01) for your own app.
-          k6 run --summary-export=smoke-summary.json k6/labflow-pr-smoke.js | tee k6-smoke.log
-      - name: Publish Step Summary
-        if: always()
-        run: |
-          echo "### PR Smoke Result" &gt;&gt; "$GITHUB_STEP_SUMMARY"
-          cat k6-smoke.log | tail -n 20 &gt;&gt; "$GITHUB_STEP_SUMMARY"
+          echo "TODO 2: run the smoke script, keep the log, and keep the exit code of k6"
+          exit 1
+      <span class="tok-comment"># TODO 3: write the result to the step summary, also when the smoke test fails</span>
+
   nightly-staging:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment: staging
     timeout-minutes: 20
-    # Scoped to nightly-staging ONLY so PR smoke jobs neither block on staging nor cancel each other's pending queue!
-    concurrency:
-      group: staging-load-test
-      cancel-in-progress: false   # queue staging runs, never kill mid-test before teardown()
+    concurrency: null <span class="tok-comment"># TODO 4: two staging runs must wait for each other. Should a running test be cancelled?</span>
     steps:
       - uses: actions/checkout@v4
       - uses: grafana/setup-k6-action@v1
-      - name: Pre-flight URL allowlist guard (exact protocol + hostname match)
-        env:
-          BASE_URL: &#36;{{ vars.STAGING_BASE_URL }}
+      - name: Check the target address
         run: |
-          node -e '
-            try {
-              const u = new URL(process.env.BASE_URL || "");
-              const ok = (u.protocol === "https:" &amp;&amp; u.hostname === "staging.labflow.internal")
-                || (u.protocol === "http:" &amp;&amp; u.hostname === "127.0.0.1");
-              if (!ok) { console.error("BLOCKED non-staging URL:", process.env.BASE_URL); process.exit(2); }
-              console.log("Allowlist OK:", u.origin);
-            } catch {
-              console.error("BLOCKED invalid URL:", process.env.BASE_URL);
-              process.exit(2);
-            }
-          '
-      - name: Run full Chapter 4 suite streaming to Prometheus
-        env:
-          BASE_URL: &#36;{{ vars.STAGING_BASE_URL }}
-          K6_PROMETHEUS_RW_SERVER_URL: &#36;{{ vars.PROM_RW_URL }}
-          K6_PROMETHEUS_RW_TREND_AS_NATIVE_HISTOGRAM: 'true'
-          K6_PROMETHEUS_RW_STALE_MARKERS: 'true'
-          GRAFANA_URL: &#36;{{ vars.GRAFANA_URL }}
-          GRAFANA_TOKEN: &#36;{{ secrets.GRAFANA_SA_TOKEN }}
-          GIT_SHA: &#36;{{ github.sha }}
-        run: |
-          set -euo pipefail
-          k6 run -o experimental-prometheus-rw --tag testid="nightly-&#36;{{ github.run_id }}" --tag git_sha="&#36;{{ github.sha }}" k6/labflow-m4-suite.js | tee k6-nightly.log</code></pre>
+          echo "TODO 5: only your staging host may pass"
+          exit 2
+      <span class="tok-comment"># TODO 6: run the suite and send the numbers to Prometheus. Where do the tokens come from?</span></code></pre>
+</details>
 
-<pre><code class="language-yaml"># k8s/labflow-m4-testrun.yaml (illustrative, untested — requires Kubernetes + k6-operator)
+<details><summary><strong>Hint — frame for the Kubernetes file</strong></summary>
+<pre><code class="language-yaml"><span class="tok-comment"># k8s/m4-testrun.yaml — frame</span>
 apiVersion: k6.io/v1alpha1
 kind: TestRun
 metadata:
   name: labflow-m4-distributed
   namespace: loadtest
 spec:
-  parallelism: 3
+  parallelism: null <span class="tok-comment"># TODO 1: three runners. How is a rate of 110 split between them?</span>
   script:
     configMap:
-      name: labflow-m4-k6-script
-      file: labflow-m4-suite.js
-  arguments: "-o experimental-prometheus-rw --tag testid=m4-dist-01"
+      name: null <span class="tok-comment"># TODO 2: the config map that holds your k6 script</span>
+      file: m4-suite.js
+  arguments: null <span class="tok-comment"># TODO 3: output to Prometheus, plus one test id shared by all runners</span>
   runner:
-    env:
-      - name: BASE_URL
-        value: "https://staging.labflow.internal"   # script derives WS_URL = wss://staging.labflow.internal/ws
-      - name: K6_PROMETHEUS_RW_SERVER_URL
-        value: "http://prometheus.monitoring.svc:9090/api/v1/write"
-      - name: K6_PROMETHEUS_RW_TREND_AS_NATIVE_HISTOGRAM
-        value: "true"
-      - name: K6_PROMETHEUS_RW_STALE_MARKERS
-        value: "true"
-# Equivalent manual k6 CLI for 3 equal execution segments (homogeneous 1/3 each):
-# BASE_URL=https://staging.labflow.internal k6 run --execution-segment "0/3:1/3" k6/labflow-m4-suite.js   (repeat for 1/3:2/3 and 2/3:3/3)
-#
-# Global PromQL for NATIVE Histograms (TREND_AS_NATIVE_HISTOGRAM=true emits NO _bucket / le label!):
-# histogram_quantile(0.95, sum(rate(k6_http_req_duration_seconds{testid="m4-dist-01"}[1m])))
-# (Only use sum by (le) (rate(k6_http_req_duration_seconds_bucket{...}[1m])) when querying CLASSIC histograms!)</code></pre>
+    env: [] <span class="tok-comment"># TODO 4: target address, Prometheus address, native histograms</span></code></pre>
+</details>
+<p>One thing to know before you query the result: native histograms have no <code>_bucket</code> series and no <code>le</code> label. Use <code>histogram_quantile</code> on the plain metric. The form with <code>sum by (le)</code> is only for classic histograms.</p>
+
+<h4>Common mistakes</h4>
+<ul>
+  <li>Too few <code>maxVUs</code> or a <code>sleep()</code> in an open scenario. Calls are dropped and the load is lower than you think.</li>
+  <li>The main scenario starts while the warm-up is still finishing. Slow first requests land in your result.</li>
+  <li>Two fixes in one pass. You cannot say which one helped.</li>
+  <li>The average of several p95 values. Add the histogram buckets instead.</li>
+  <li>Production limits on a shared CI machine. Even a clean change turns red.</li>
+  <li>A pipe without <code>pipefail</code>. The red run turns green.</li>
+</ul>
 
 <div class="callout warn"><p><strong>Measurement limits &amp; validity caveats:</strong> Parts 1 and 2 run on a single local macOS machine (<code>127.0.0.1</code>) using compressed time windows (<code>0.4–1.1 s</code>) and simulated pool/export/booking/placeholder delays so every stage completes in ~15 seconds. For real staging sign-off, separate the load generator onto a dedicated host or cluster (never share nodes with the SUT), extend steady-state plateaus to at least 1–3 minutes after warm-up, run multiple repeats in rotated order, and use real PostgreSQL (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-3-cai-lab"><code>cong-cu/pg-tam.mjs</code> from Lesson 0.3</a>) and Redis.</p></div>
 
 <h3>🚀 Stretch challenges</h3>
 <ul>
-  <li><strong>Challenge 1 — Break the <code>startTime</code> buffer (for real):</strong> Because <code>runOpenArrival</code> awaits all in-flight requests before returning, merely deleting the <code>80 ms</code> pause will <em>not</em> overlap <code>warmup</code> with the main phase, and setting <code>coldRemaining = 12</code> leaks only 1 cold request into 121 samples (not enough to move p95). Instead, in <code>02-chapter4-scenarios-ws-obs-solution.mjs</code>, launch <code>warmup</code> <em>without</em> awaiting it (<code>const warmPromise = runOpenArrival(...)</code>), delete the <code>80 ms</code> pause, update the destructuring to <code>const [warm, browse, book] = await Promise.all([warmPromise, runOpenArrival(/* browse */), runOpenArrival(/* book */)]);</code> (so <code>warm</code> stays defined for the summary below and <code>browse</code> does not receive the warmup result), <strong>and</strong> set <code>state.coldRemaining = 20</code> (&gt; 5% of <code>browse_rooms</code>&rsquo;s 121 samples). Re-run and watch even <code>2E FIX 2B</code>&rsquo;s <code>browse_rooms</code> p95 spike from ~<code>23 ms</code> to &gt;<code>180 ms</code> (<code>FAIL</code>) — proving how an overlapping <code>gracefulStop</code> poisons your main scenario (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-2-nhieu-scenario">Lesson 4.2</a>).</li>
-  <li><strong>Challenge 2 — Add a persistent gRPC scenario checklist:</strong> Extend <code>k6/labflow-m4-suite.js</code> with a <code>k6/net/grpc</code> scenario calling <code>client.load()</code> in init context and connecting once per VU (never <code>connect()</code>/<code>close()</code> inside the iteration loop!), with a dedicated <code>grpc_req_duration</code> threshold (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-3-ws-browser">Lesson 4.3</a>).</li>
-  <li><strong>Challenge 3 — Tune distributed histogram buckets:</strong> In <code>03-ci-distributed-and-ab-solution.mjs</code>, remove <code>200</code> from <code>HISTOGRAM_BUCKETS_MS</code> (leaving a wide <code>150 &rarr; 250 ms</code> gap) and re-run to watch the bucket interpolation error jump from <code>+1.5%</code> to over <code>+15%</code> — directly connecting Stage 4&rsquo;s wide-bucket lesson and <a href="/courses/observability-monitoring/learn?lessonSlug=obs-4-3-histogram">Observability 4.3</a> to distributed k6 (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-6-phan-tan">Lesson 4.6</a>).</li>
+  <li><strong>Challenge 1 — Break the gap after the warm-up:</strong> In your <code>scripts/suite-m4.mjs</code>, start the main phase without waiting for the warm-up, and let more than 5% of the <code>browse_rooms</code> calls be cold ones. Run pass 2E again. In the reference run its p95 went from about <code>23 ms</code> to more than <code>180 ms</code>. That is what an overlapping <code>gracefulStop</code> does to your main scenario (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-2-nhieu-scenario">Lesson 4.2</a>).</li>
+  <li><strong>Challenge 2 — Add a persistent gRPC scenario checklist:</strong> Extend <code>k6/m4-suite.js</code> with a <code>k6/net/grpc</code> scenario calling <code>client.load()</code> in init context and connecting once per VU (never <code>connect()</code>/<code>close()</code> inside the iteration loop!), with a dedicated <code>grpc_req_duration</code> threshold (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-3-ws-browser">Lesson 4.3</a>).</li>
+  <li><strong>Challenge 3 — Tune distributed histogram buckets:</strong> In your <code>scripts/ci-distributed-m4.mjs</code>, remove <code>200</code> from <code>HISTOGRAM_BUCKETS_MS</code> (leaving a wide <code>150 &rarr; 250 ms</code> gap) and re-run to watch the bucket interpolation error jump from <code>+1.5%</code> to over <code>+15%</code> — directly connecting Stage 4&rsquo;s wide-bucket lesson and <a href="/courses/observability-monitoring/learn?lessonSlug=obs-4-3-histogram">Observability 4.3</a> to distributed k6 (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-6-phan-tan">Lesson 4.6</a>).</li>
 </ul>
 
 <h3>🛠 Project Milestone 4: Multi-Scenario k6 Suite, Observability, CI Gate &amp; Distributed Plan</h3>
@@ -12648,7 +12574,7 @@ spec:
 
 <div class="note-ct"><p><strong>Real incidents, &ldquo;What if…?&rdquo; scenarios &amp; attacker perspective for Milestone 4:</strong> (1) <strong>Lessons from <code>cuongthai.com</code>:</strong> on a single 6 GB VPS behind Cloudflare, running overlapping measurements caused a false <code>Upstream stream ended without a terminal response event</code> error that almost got blamed on an LLM model — the exact reason Milestone 4 enforces a <code>concurrency:</code> lock and Grafana Region Annotations so no two tests silently collide; the <strong>03/07/2026</strong> and <strong>06/07/2026</strong> deploy races (500s and <code>Exited (137)</code>) plus the <strong>19–20/08/2026</strong> release overlap confirmed that GitHub Actions <code>concurrency:</code> queues rather than rejects overlapping runs; and the common leak (junk files on production R2 + real emails) reinforces why a pre-flight URL allowlist (<code>exit 2</code>) is non-negotiable. Remember also Cloudflare cuts requests over ~100–125 s (<code>524</code>) and parallel builds triggered OOM <code>exit 137</code>. (2) <strong>Verified public incidents:</strong> <a href="https://blog.cloudflare.com/18-november-2025-outage/" target="_blank" rel="noopener">Cloudflare (18/11/2025)</a> showed how an oversized auto-generated config file exceeding a 200-feature pre-allocated limit in the FL2 proxy triggered widespread 5xx errors that initially looked like a DDoS attack; <a href="https://aws.amazon.com/message/12721/" target="_blank" rel="noopener">AWS us-east-1 (07/12/2021)</a> illustrated how automated scaling activity can trigger synchronized client traffic bursts that congest internal networking devices; <a href="https://discord.com/blog/how-discord-stores-trillions-of-messages" target="_blank" rel="noopener">Discord (06/03/2023)</a> reported read (<code>40–125 ms &rarr; 15 ms</code>) and write (<code>5–70 ms &rarr; 5 ms</code>) p99 separately rather than blending them; and qualitatively <strong>HealthCare.gov (01/10/2013)</strong> and <strong>Ticketmaster (15/11/2022)</strong> underline the cost of underestimating real concurrent traffic. (3) <strong>&ldquo;What if…?&rdquo; &amp; attacker angle:</strong> What if a forked PR edits <code>perf-m4-ci.yml</code> to point <code>k6</code> at a victim domain or steals <code>GRAFANA_SA_TOKEN</code>? Never use <code>pull_request_target</code> with untrusted checkout, lock <code>k6/</code> and <code>.github/workflows/</code> via <code>CODEOWNERS</code> and branch rulesets (<a href="/courses/github-actions/learn?lessonSlug=ga-14-1-cong-chat-luong">GitHub Actions 14.1</a>), bind Prometheus <code>/api/v1/write</code> to internal VPC/loopback only so attackers cannot trigger cardinality OOM bombs, and enforce per-user/IP rate limits on heavy export and WebSocket endpoints (<a href="/courses/api-design/learn?lessonSlug=api-5-3-rate-limit">API Design 5.3</a>; distributed cluster security and traffic defense are covered in depth in <a href="/courses/kubernetes">Kubernetes</a> and <a href="/courses/ddos-protection">DDoS Protection</a>).</p></div>
 
-<div class="callout ok"><p><strong>🎯 Project Milestone 4 — Done when:</strong></p><ul><li>All three scripts in <code>chay/perf-4-7-lab/</code> run cleanly on your machine: Starter exposes all 6 defects, Part 1 proves <code>dropped=0</code>, Golden Rule <code>FIX 1A &rarr; FIX 1B &rarr; FIX 2A &rarr; FIX 2B</code> (<code>exit 99 &rarr; 0</code>), WebSocket <code>FIX 3</code> (<code>8.0&times;</code> fewer frames), Hybrid probe TTFB jump, and <code>CPU</code> vs. <code>PoolWait</code> correlation, and Part 2 proves allowlist <code>exit=2</code>, real <code>/bin/bash</code> <code>pipefail</code>, concurrency lock, <code>ab</code> check, <code>0</code> cross-worker collisions, and Prometheus bucket merge accuracy.</li><li><code>k6/m4-suite.js</code>, <code>.github/workflows/perf-m4-ci.yml</code>, and <code>k8s/m4-testrun.yaml</code> are adapted to your chosen project topic (including your own <code>k6/labflow-pr-smoke.js</code> and app startup step) with zero hardcoded secrets and zero unnormalized URL tags.</li><li><code>docs/m4-architecture-and-obs.md</code> and <code>perf-log.md</code> are committed and tagged <code>milestone-4</code>.</li></ul></div>
+<div class="callout ok"><p><strong>🎯 Project Milestone 4 — Done when:</strong></p><ul><li>The starter and your two scripts run cleanly on your machine: the starter exposes all 6 defects, <code>scripts/suite-m4.mjs</code> proves <code>dropped=0</code>, Golden Rule <code>FIX 1A &rarr; FIX 1B &rarr; FIX 2A &rarr; FIX 2B</code> (<code>exit 99 &rarr; 0</code>), WebSocket <code>FIX 3</code> (<code>8.0&times;</code> fewer frames), Hybrid probe TTFB jump, and <code>CPU</code> vs. <code>PoolWait</code> correlation, and <code>scripts/ci-distributed-m4.mjs</code> proves allowlist <code>exit=2</code>, real <code>/bin/bash</code> <code>pipefail</code>, concurrency lock, <code>ab</code> check, <code>0</code> cross-worker collisions, and Prometheus bucket merge accuracy.</li><li><code>k6/m4-suite.js</code>, <code>.github/workflows/perf-m4-ci.yml</code>, and <code>k8s/m4-testrun.yaml</code> are adapted to your chosen project topic (including your own <code>k6/labflow-pr-smoke.js</code> and app startup step) with zero hardcoded secrets and zero unnormalized URL tags.</li><li><code>docs/m4-architecture-and-obs.md</code> and <code>perf-log.md</code> are committed and tagged <code>milestone-4</code>.</li></ul></div>
 
 <h3>How companies do this</h3>
 <p>Mature engineering teams run Chapter 4&rsquo;s pipeline as a repeatable weekly and per-release rhythm:</p>
@@ -12670,12 +12596,12 @@ spec:
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok">
   <ol>
-    <li><strong>Run all three Lab 4.7 scripts locally:</strong> Execute <code>node chay/perf-4-7-lab/01-chapter4-audit-starter.mjs</code>, <code>node chay/perf-4-7-lab/02-chapter4-scenarios-ws-obs-solution.mjs</code>, and <code>node chay/perf-4-7-lab/03-ci-distributed-and-ab-solution.mjs</code>. Confirm all exit <code>0</code> with zero leftover processes.</li>
-    <li><strong>Experiment with Little&rsquo;s Law &amp; bulkhead sizing:</strong> In <code>chay/perf-4-7-lab/02-chapter4-scenarios-ws-obs-solution.mjs</code>, change exported constant <code>USER_POOL_SIZE</code> from <code>5</code> down to <code>2</code> and re-run. Observe how <code>browse_rooms</code> and <code>book_room</code> react even after bulkhead separation, then restore <code>USER_POOL_SIZE = 5</code>.</li>
-    <li><strong>Experiment with WebSocket room count &amp; CI smoke threshold:</strong> Change <code>WS_ROOM_COUNT</code> from <code>8</code> to <code>4</code> in <code>02-chapter4-scenarios-ws-obs-solution.mjs</code> (confirm frame reduction shifts from <code>8.0&times;</code> to <code>4.0&times;</code>), and tighten <code>SMOKE_P95_LIMIT_MS</code> from <code>120</code> to <code>5</code> in <code>03-ci-distributed-and-ab-solution.mjs</code> to see even clean <code>PR #101</code> false-fail on an overly tight smoke threshold. Restore defaults afterward.</li>
+    <li><strong>Run the starter and your two scripts:</strong> Execute <code>node chay/perf-4-7-lab/01-chapter4-audit-starter.mjs</code>, <code>node scripts/suite-m4.mjs</code>, and <code>node scripts/ci-distributed-m4.mjs</code>. Confirm all exit <code>0</code> with zero leftover processes.</li>
+    <li><strong>Experiment with Little&rsquo;s Law &amp; bulkhead sizing:</strong> In your <code>scripts/suite-m4.mjs</code>, change the constant <code>USER_POOL_SIZE</code> from <code>5</code> down to <code>2</code> and re-run. Observe how <code>browse_rooms</code> and <code>book_room</code> react even after bulkhead separation, then restore <code>USER_POOL_SIZE = 5</code>.</li>
+    <li><strong>Experiment with WebSocket room count &amp; CI smoke threshold:</strong> Change <code>WS_ROOM_COUNT</code> from <code>8</code> to <code>4</code> in <code>scripts/suite-m4.mjs</code> (confirm frame reduction shifts from <code>8.0&times;</code> to <code>4.0&times;</code>), and tighten <code>SMOKE_P95_LIMIT_MS</code> from <code>120</code> to <code>5</code> in <code>scripts/ci-distributed-m4.mjs</code> to see even clean <code>PR #101</code> false-fail on an overly tight smoke threshold. Restore defaults afterward.</li>
     <li><strong>Record Milestone 4 in your project repo:</strong> Append your BEFORE &rarr; FIX 1A..3 numbers and distributed histogram check to <code>perf-log.md</code> (from <a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-4-lab">Lab 0.4</a>), commit your adapted Milestone 4 files, and prepare for <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-8-quiz">Chapter 4 Quiz (4.8)</a> and <a href="/courses/performance-load-testing/learn?lessonSlug=perf-5-1-jmeter">Chapter 5 (JMeter, Gatling &amp; other tools)</a>.</li>
   </ol>
-  <p><strong>Done when:</strong> All three scripts in <code>chay/perf-4-7-lab/</code> run cleanly on your machine, you verified both experiments and restored defaults, <code>chay/perf-4-7-lab/m4-smoke-summary.json</code> is generated, and your Milestone 4 commit is tagged <code>milestone-4</code>.</p>
+  <p><strong>Done when:</strong> The starter and your two scripts run cleanly and match the pass criteria in section 6, you verified both experiments and restored defaults, your script writes <code>m4-smoke-summary.json</code>, and your Milestone 4 commit is tagged <code>milestone-4</code>.</p>
 </div>
 
 <h3>🗂 Key terms</h3>
@@ -12749,7 +12675,7 @@ spec:
 </div>
 
 <h3>2. Yêu cầu bắt buộc</h3>
-<p>Hãy tự giải quyết <strong>năm yêu cầu đánh số</strong> dưới đây trước khi xem lời giải tham khảo:</p>
+<p>Hãy tự giải quyết <strong>năm yêu cầu đánh số</strong> dưới đây. Gợi ý nằm ở mục 4, tiêu chí đạt nằm ở mục 6:</p>
 <ol>
   <li><strong>Vạch trần đủ 6 lỗi Chương 4 trong mã khởi đầu:</strong> Chạy <code>chay/perf-4-7-lab/01-chapter4-audit-starter.mjs</code> và giải thích vì sao từng lỗi tạo ra kết quả <code>exit_code=0</code> xanh giả: (1) vòng lặp cố định 4 VU mô hình đóng (<code>per-vu-iterations</code>) tự hãm tốc độ + đoạn arrival-rate thiếu VU (<code>maxVUs=2</code> + <code>sleep(60ms)</code> làm rơi 65% lượt), (2) không trộn <code>bg_export</code> (<code>called=0</code>), dính <code>6</code> lượt khởi động nguội, ngưỡng toàn cục lỏng &lt; 180 ms + gõ sai tag <code>book_rooms</code> (<code>n=0 &rarr; 0,0 ms PASS</code>) giấu lỗi chậm/500 của <code>book_room</code>, (3) WebSocket <code>O(N&sup2;)</code> xả <code>240</code> khung cho 10 cập nhật trên 24 socket + thiếu đầu dò Hybrid, (4) URL có nonce đẻ ra <code>99</code> chuỗi + tính sai <code>avg_over_time(p95)</code> (<code>76,8 ms</code> so với thật <code>156,1 ms</code>) + thiếu chú thích và <code>/metrics</code>, (5) hàm tiền kiểm không có allowlist đã cho qua <code>https://prod.labflow.vn</code> (cùng soát cấu hình CI: thiếu khoá <code>concurrency:</code> và chép SLO chặt vào runner dùng chung nhiễu), và (6) 3 vòng lặp worker bất đồng bộ dùng chung đúng <code>20</code> tài khoản (tạo <code>40</code> lượt trùng, không chia lát) đồng thời lấy trung bình p95 các worker (<code>75,6 ms</code> che khuất worker chậm <code>191,5 ms</code>).</li>
   <li><strong>Định cỡ arrival-rate mô hình mở &amp; trộn đa scenario theo Luật vàng (4.1 &amp; 4.2):</strong> Áp định luật Little (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-1-2-thong-luong">Bài 1.2</a>) chọn <code>preAllocatedVUs</code>/<code>maxVUs</code> để đưa <code>dropped=0</code>; nối chuỗi <code>warmup</code> (<code>startTime=0s</code>) trước khi chạy đồng thời <code>browse_rooms</code> (mở), <code>book_room</code> (mở) và <code>bg_export</code> (đóng 4 VU); bảo vệ ngưỡng bằng hằng dùng chung + <code>http_reqs{scenario:...}: [&#39;count&gt;0&#39;]</code> (đếm thật từ mẫu ghi nhận theo tên scenario); rồi sửa <strong>đúng một thay đổi cô lập mỗi lượt đo</strong> (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-9-bat-dau-hoc-xong">Luật vàng, Bài 0.9</a>): <code>FIX 1A</code> (chỉ tách vách ngăn pool), <code>FIX 1B</code> (chỉ giả lập export nhẹ hơn <code>140 &rarr; 25 ms</code>), <code>FIX 2A</code> (chỉ giả lập đặt phòng nhanh hơn <code>160 &rarr; 22 ms</code>), và <code>FIX 2B</code> (chỉ sửa lỗi 500 đặt phòng) tới khi cổng ngưỡng lật <code>99 &rarr; 0</code>.</li>
@@ -12813,14 +12739,53 @@ Naive Verdict  : "ALL GREEN — EXIT 0, SHIP LABFLOW v4.0 TO PRODUCTION!"
 
 <p><strong>Đọc kỹ từng dòng hiện trường:</strong> Ngưỡng toàn cục lỏng (<code>&lt; 180 ms</code>) đã cho qua <code>156,1 ms</code>, trong khi phép tính trung bình 4 khung p95 chẻ đôi con số thật xuống còn <strong><code>76,8 ms</code></strong>. Cùng lúc đó, vòng lặp cố định 4 VU mô hình đóng (<code>per-vu-iterations</code>) tự hãm tốc độ và đoạn arrival-rate thiếu VU làm rơi <strong><code>65,0%</code></strong> số lượt; <code>book_room</code> đã chậm <code>157,7 ms</code> kèm <code>1/6</code> lỗi 500 nhưng bị tag gõ nhầm <code>scenario:book_rooms</code> (đếm ra <code>0</code> mẫu &rarr; <code>0,0 ms PASS</code>) cho lọt lưới; <code>bg_export</code> chưa từng chạy song song; WebSocket xả tới <strong><code>240</code> khung</strong> thay vì <code>40</code>; nonce trên URL tạo <code>99</code> chuỗi chỉ số; kiểm thử trực tiếp hàm tiền kiểm thiếu allowlist chấp nhận luôn <code>https://prod.labflow.vn</code> (còn soát cấu hình CI cho thấy thiếu khoá <code>concurrency:</code> và chép SLO chặt vào runner dùng chung nhiễu); còn 3 vòng lặp worker bất đồng bộ dùng chung đúng <code>20</code> tài khoản (<code>40</code> lượt dùng trùng) và lấy trung bình đo thật ra <code>75,6 ms</code>, che khuất worker chậm <code>191,5 ms</code>!</p>
 
-<h3>4. Gợi ý theo 3 bậc (mở từng bậc một)</h3>
-<p>Tự phác thảo kiến trúc trước. Kẹt hướng đi mới xem Bậc 1, cần khung bài xem Bậc 2, gần hoàn thành mới đối chiếu Bậc 3.</p>
+<h3>4. Gợi ý theo ba nấc (mở từng nấc một)</h3>
+<p>Hãy tự thiết kế trước. Chưa biết bắt đầu từ đâu thì mở nấc 1, cần cấu trúc thì mở nấc 2, cần khung mã thì mở nấc 3.</p>
 
-<div class="lz-stack">
-  <div class="lz-layer"><span class="lz-k">Bậc 1 · Hướng nghĩ</span><span class="lz-v">Sửa <strong>bộ thước đo và các rào chắn</strong> trước khi đụng mã backend. Đưa lưu lượng người dùng sang mô hình mở <code>constant-arrival-rate</code> định cỡ theo định luật Little (<code>L = &lambda; &times; W</code>) và bỏ <code>sleep()</code>, giữ tác vụ nền ở <code>constant-vus</code> (đóng), nối <code>warmup</code> bằng <code>startTime</code>, sinh cả tên scenario lẫn khoá ngưỡng từ cùng một hằng chuỗi (kèm <code>http_reqs{scenario:...}: [&#39;count&gt;0&#39;]</code>), và khoá đầu vào CI bằng allowlist URL + <code>set -o pipefail</code>.</span></div>
-  <div class="lz-layer"><span class="lz-k">Bậc 2 · Cấu trúc</span><span class="lz-v">Chia lời giải làm hai tệp tự chạy: (A) <code>02-chapter4-scenarios-ws-obs-solution.mjs</code> phủ Chặng 1–4 trên cổng <code>19722–19724</code> (định cỡ arrival-rate &rarr; nối <code>warmup</code> + trộn tải kèm Luật vàng tách rời từng thay đổi <code>FIX 1A</code> vách ngăn, <code>FIX 1B</code> giả lập export nhẹ hơn, <code>FIX 2A</code> giả lập đặt phòng nhanh hơn, <code>FIX 2B</code> sửa lỗi 500 &rarr; WebSocket RFC 6455 thật <code>FIX 3</code> theo phòng + đầu dò Hybrid dưới tải đóng 24 đồng thời &rarr; Remote Write <code>/api/v1/write</code>, Chú thích vùng <code>POST</code>/<code>PATCH</code> và <code>/metrics</code> <code>Node_ELU</code> vs. <code>PoolWait</code>); (B) <code>03-ci-distributed-and-ab-solution.mjs</code> trên cổng <code>19725–19726</code> (allowlist, PR smoke + bảng Markdown, <code>/bin/bash</code> <code>pipefail</code> thật, khoá concurrency, kiểm chứng <code>ab</code>, và 3 worker <code>fork()</code> mô phỏng 3 vùng chia lát tài khoản thủ công + gộp xô histogram).</span></div>
-  <div class="lz-layer"><span class="lz-k">Bậc 3 · Gần lời giải</span><span class="lz-v">Ở Chặng 2, dùng chung hằng <code>S_BROWSE = &#39;browse_rooms&#39;</code>, <code>S_BOOK = &#39;book_room&#39;</code>, <code>S_BG = &#39;bg_export&#39;</code>, đếm thật số mẫu ghi nhận theo tên scenario để mọi lỗi chính tả đều vướng <code>count&gt;0</code>, rồi đo riêng từng thay đổi: <code>FIX 1A</code> kéo <code>browse_rooms</code> xuống dưới <code>45 ms</code> trong khi <code>bg_export</code> vẫn chậm, <code>FIX 1B</code> tăng tốc <code>bg_export</code>, <code>FIX 2A</code> đưa độ trễ <code>book_room</code> dưới <code>60 ms</code> nhưng lỗi 500 vẫn giữ <code>exit 99</code>, và <code>FIX 2B</code> xoá lỗi (<code>exit 0</code>). Ở Chặng 4, phơi chỉ số đỉnh hàng đợi trong cửa sổ kéo (<code>labflow_db_pool_waiting_peak</code>) cạnh <code>performance.eventLoopUtilization()</code>. Ở Phần B, đặt ranh giới xô histogram dày hơn quanh vùng đuôi (<code>150, 200, 250</code> ms) để <code>histogram_quantile</code> sát thực tế, và luôn gọi <code>ab</code> bất đồng bộ bằng <code>execFile</code> kẻo khoá vòng lặp sự kiện máy chủ Node cùng tiến trình.</span></div>
-</div>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<p>Sửa <strong>bộ thước đo và các rào chắn</strong> trước khi đụng mã backend. Đưa lưu lượng người dùng sang mô hình mở <code>constant-arrival-rate</code> định cỡ theo định luật Little (<code>L = &lambda; &times; W</code>) và bỏ <code>sleep()</code>, giữ tác vụ nền ở <code>constant-vus</code> (đóng), nối <code>warmup</code> bằng <code>startTime</code>, sinh cả tên scenario lẫn khoá ngưỡng từ cùng một hằng chuỗi (kèm <code>http_reqs{scenario:...}: [&#39;count&gt;0&#39;]</code>), và khoá đầu vào CI bằng allowlist URL + <code>set -o pipefail</code>.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 2/3 — API cần dùng và bài cần ôn</strong></summary>
+<p>Chia bài làm thành hai tệp: (A) <code>scripts/suite-m4.mjs</code> phủ Chặng 1–4 trên cổng <code>19722–19724</code> (định cỡ arrival-rate &rarr; nối <code>warmup</code> + trộn tải kèm Luật vàng tách rời từng thay đổi <code>FIX 1A</code> vách ngăn, <code>FIX 1B</code> giả lập export nhẹ hơn, <code>FIX 2A</code> giả lập đặt phòng nhanh hơn, <code>FIX 2B</code> sửa lỗi 500 &rarr; WebSocket RFC 6455 thật <code>FIX 3</code> theo phòng + đầu dò Hybrid dưới tải đóng 24 đồng thời &rarr; Remote Write <code>/api/v1/write</code>, Chú thích vùng <code>POST</code>/<code>PATCH</code> và <code>/metrics</code> <code>Node_ELU</code> vs. <code>PoolWait</code>); (B) <code>scripts/ci-distributed-m4.mjs</code> trên cổng <code>19725–19726</code> (allowlist, PR smoke + bảng Markdown, <code>/bin/bash</code> <code>pipefail</code> thật, khoá concurrency, kiểm chứng <code>ab</code>, và 3 worker <code>fork()</code> mô phỏng 3 vùng chia lát tài khoản thủ công + gộp xô histogram).</p>
+<p>Các mảnh cần dùng: <code>performance.eventLoopUtilization()</code>, <code>child_process.fork()</code>, <code>new URL()</code>, <code>Promise.all</code>. Ôn <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-1-executor">Bài 4.1</a> về executor, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-2-nhieu-scenario">Bài 4.2</a> về trộn scenario, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-3-ws-browser">Bài 4.3</a> về WebSocket và trình duyệt, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-4-xuat-so-lieu">Bài 4.4</a> về số liệu, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-5-ci">Bài 4.5</a> về CI và <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-6-phan-tan">Bài 4.6</a> về chạy nhiều máy.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Tệp đầu tiên phủ chặng 1 tới 4. Lưu thành <code>scripts/suite-m4.mjs</code>. Nó dừng ở <code>TODO</code> đầu tiên.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// scripts/suite-m4.mjs — khung</span>
+export const USER_POOL_SIZE = 5;
+export const WS_ROOM_COUNT = 8;
+<span class="tok-comment">// Một tên, dùng cho cả scenario LẪN ngưỡng của nó. Nhờ vậy không thể gõ sai.</span>
+const S_BROWSE = 'browse_rooms';
+const S_BOOK = 'book_room';
+
+<span class="tok-comment">// TODO 1: cần bao nhiêu VU cho 120 lượt mỗi giây ở 15 ms? Còn khi server chậm tới 300 ms?</span>
+function sizeVUs(ratePerSec, seconds) {
+  throw new Error('TODO 1: sizeVUs');
+}
+
+<span class="tok-comment">// TODO 2: gửi theo nhịp cố định, đếm lượt bị rơi, mỗi scenario giữ một danh sách mẫu</span>
+async function runOpenArrival(scenario, { rate, seconds, pre, max }) {
+  throw new Error('TODO 2: runOpenArrival ' + scenario);
+}
+
+<span class="tok-comment">// TODO 3: làm nóng trước, rồi chạy cùng lúc xem phòng + đặt phòng + xuất báo cáo. Giữa hai lượt chỉ đổi MỘT thứ</span>
+async function runMixedPass(label) {
+  throw new Error('TODO 3: runMixedPass ' + label);
+}
+
+<span class="tok-comment">// TODO 4: 0 hoặc 99. Scenario không có mẫu nào thì phải trượt</span>
+function gate(samples) {
+  throw new Error('TODO 4: gate ' + S_BROWSE + ' ' + S_BOOK);
+}
+
+<span class="tok-comment">// TODO 5: 40 client WebSocket trong 8 phòng. Ai thật sự cần từng tin nhắn?</span>
+<span class="tok-comment">// TODO 6: đọc mức bận của event loop và hàng đợi pool, đặt cạnh p95 phía khách</span>
+<span class="tok-comment">// TODO 7: đánh dấu lúc bắt đầu và kết thúc lượt chạy trên Grafana</span>
+console.log('VUs', sizeVUs(120, 0.015));
+await runMixedPass('2A BEFORE, user pool ' + USER_POOL_SIZE + ', rooms ' + WS_ROOM_COUNT);</code></pre>
+</details>
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Lấy trung bình phân vị qua các khung thời gian hoặc giữa các pod phân tán, và tin vào tag gõ sai có 0 mẫu.</strong> Ở Chặng 4 bên dưới, <code>WRONG_avg_over_time(p95)</code> báo chỉ <strong><code>82,6 ms</code></strong> khi p95 thật là <strong><code>216,9 ms</code></strong> (bỏ sót cú nhảy 2,6&times;!). Ở Phần B, lấy trung bình p95 của 3 worker ra <strong><code>69,5 ms</code> (sai lệch <code>-61,9%</code>)</strong> và trung bình có trọng số còn tụt xuống <strong><code>39,6 ms</code> (sai lệch <code>-78,3%</code>)</strong> so với sự thật <strong><code>182,4 ms</code></strong> — trong khi cộng các xô histogram Prometheus trả về <strong><code>185,0 ms</code> (<code>+1,5%</code>)</strong>! Luôn gộp bằng histogram và đi kèm chốt <code>http_reqs{scenario:...}: [&#39;count&gt;0&#39;]</code> sinh từ hằng chung (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-2-nhieu-scenario">Bài 4.2</a>, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-4-xuat-so-lieu">4.4</a> &amp; <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-6-phan-tan">4.6</a>).</p></div>
 
@@ -12841,47 +12806,25 @@ Naive Verdict  : "ALL GREEN — EXIT 0, SHIP LABFLOW v4.0 TO PRODUCTION!"
   </tbody>
 </table>
 
-<h3>✅ Lời giải tham khảo (làm xong mới đọc)</h3>
+<h3>✅ Tự kiểm: yêu cầu, tiêu chí đạt và lỗi hay gặp</h3>
+<p>LabFlow là dự án của chính bạn, nên bài này chỉ đưa yêu cầu, con số tham khảo và gợi ý, không đưa lời giải hoàn chỉnh. Bằng chứng bạn làm được là một lần chạy trên máy bạn đạt đủ các tiêu chí bên dưới.</p>
 
-<h4>Phần 1 — Đa scenario, WebSocket/Hybrid &amp; Giám sát (<code>02-chapter4-scenarios-ws-obs-solution.mjs</code>)</h4>
-<p>Tệp chạy trọn Chặng 1–4 chỉ bằng mô-đun có sẵn của Node.js trên ba cổng cục bộ (<code>19722</code> cho LabFlow v4.0 HTTP/WS/<code>/metrics</code>, <code>19723</code> cho đầu nhận Remote Write giả lập và <code>19724</code> cho API Annotations Grafana giả lập). Cần phân biệt rõ phần <strong>đo thật</strong> (HTTP qua loopback, khung WebSocket RFC 6455 thật, <code>performance.eventLoopUtilization()</code>, kéo văn bản Prometheus <code>/metrics</code>, đẩy lô <code>/api/v1/write</code>) với phần <strong>mô phỏng có kiểm soát</strong> nhằm minh hoạ quy tắc k6/Prometheus mà không cần cài nhị phân ngoài (độ trễ pool/export/đặt phòng bằng <code>setTimeout</code>, cột cộng cứng 12 ms ở đầu dò Hybrid không cho thêm thông tin ngoài TTFB, và thân JSON thay vì Protobuf nén Snappy trên <code>/api/v1/write</code>):</p>
+<h4>Phần 1 — Nhiều scenario, WebSocket và số liệu</h4>
+<table>
+  <thead><tr><th>Chặng</th><th>Yêu cầu</th><th>Đạt khi</th></tr></thead>
+  <tbody>
+    <tr><td>1. Tính số VU</td><td>120 lượt mỗi giây, không rơi lượt nào.</td><td>Trước: có lượt bị rơi. Sau: <code>120/120</code> và <code>dropped=0</code>.</td></tr>
+    <tr><td>2. Trộn tải</td><td>Làm nóng trước, rồi bốn thay đổi, mỗi lượt đo một thay đổi.</td><td>2A tới 2D kết thúc bằng <code>99</code>, chỉ 2E kết thúc bằng <code>0</code>. Scenario gõ sai tên có <code>count=0</code> và bị trượt.</td></tr>
+    <tr><td>3. WebSocket</td><td>Mỗi tin chỉ gửi cho đúng phòng của nó.</td><td>Với 8 phòng, số khung giảm khoảng 8 lần.</td></tr>
+    <tr><td>4. Tìm nguyên nhân</td><td>Đặt p95 phía khách cạnh mức bận của event loop và hàng đợi pool.</td><td>Phân biệt được lỗi do CPU với lỗi do pool. Histogram gộp nằm gần p95 thật, còn trung bình của các p95 thì lệch xa.</td></tr>
+  </tbody>
+</table>
 
-<pre><code class="language-javascript">// chay/perf-4-7-lab/02-chapter4-scenarios-ws-obs-solution.mjs (trích phần lõi — tệp đầy đủ ở chay/perf-4-7-lab/)
-// Hằng tên scenario dùng chung chặn đứng bẫy gõ sai tag cho 0 mẫu:
-export const S_WARMUP = 'warmup';
-export const S_BROWSE = 'browse_rooms';
-export const S_BOOK = 'book_room';
-export const S_BG = 'bg_export';
+<p>Bạn viết <code>scripts/suite-m4.mjs</code> rồi chạy:</p>
+<pre><code class="language-bash">node scripts/suite-m4.mjs</code></pre>
 
-// Chặng 2: đúng MỘT thay đổi cô lập cho mỗi lượt đo (Luật vàng):
-const pass2A = await runMixedPass('2A BEFORE — SharedPool=6, bg=140ms, book=160ms+500');
-const typoGuardCount = pass2A.countByScenario('book_rooms'); // đếm từ mẫu ghi nhận -&gt; 0 =&gt; FAIL
-state.bulkhead = true;
-await runMixedPass('2B FIX 1A — Bulkhead pool user=5/bg=2 ONLY (bg still 140ms)');
-state.bgWorkMs = 25;
-await runMixedPass('2C FIX 1B — Simulated lighter export (140-&gt;25ms) ONLY');
-state.bookWorkMs = 22;
-await runMixedPass('2D FIX 2A — Simulated faster book_room (160-&gt;22ms) ONLY (500 bug still active)');
-state.bookBug500 = false;
-await runMixedPass('2E FIX 2B — Fixed book_room 500 bug ONLY');
-
-// Chặng 3: WebSocket RFC 6455 TRƯỚC O(N^2) vs FIX 3 (đóng khung sẵn 1 lần, phát theo phòng):
-const wsBefore = await runWsFanout(false);
-const wsAfter = await runWsFanout(true);
-
-// Chặng 4: Chú thích vùng POST -&gt; 4 khung thời gian (/metrics ELU vs PoolWait) -&gt; PATCH:
-const annTags = ['k6', 'labflow', 'm4'];
-const annStart = await httpJson(agent, GRAFANA_PORT, 'POST', '/api/annotations', {
-  time: Date.now(), tags: annTags, text: 'LabFlow M4 run start',
-});
-// ... chạy normal, cpu_spike, pool_spike, recovery song song kéo /metrics &amp; đẩy /api/v1/write ...
-await httpJson(agent, GRAFANA_PORT, 'PATCH', &#96;/api/annotations/&#36;{annId}&#96;, { timeEnd: Date.now() });</code></pre>
-
-<pre><code class="language-bash">node chay/perf-4-7-lab/02-chapter4-scenarios-ws-obs-solution.mjs</code></pre>
-
-<p>Kết quả đo thật trên máy soạn (macOS arm64, Node v22.23.3, một lần chạy — máy bạn sẽ khác):</p>
-<div class="out">=== Lab 4.7 Solution Part 1 — Scenarios, WS/Hybrid &amp; Observability (127.0.0.1:19722/19723/19724) ===
-Env: darwin arm64 | Node v22.23.3 | 1 run
+<p><strong>Kết quả tham khảo</strong> (lấy từ một lần chạy thật trước đó, Node.js, macOS arm64; dùng để so, số của bạn có thể khác ở chỗ có ghi chú):</p>
+<div class="out">Env: darwin arm64 | Node v22.23.3 | 1 run
 
 --- Stage 1 (4.1): Open Arrival-Rate &amp; Little's Law VU Sizing (120 RPS x 1.0s) ---
   BEFORE (maxVUs=2, sleep=40ms) : completed=34/120 | dropped=86 | warnings=1 | p95=15.2ms [FAIL dropped&gt;0]
@@ -12935,6 +12878,7 @@ Env: darwin arm64 | Node v22.23.3 | 1 run
     T+2.0s recovery   | client_p95= 17.0ms | Node_ELU=  5.8% | PoolWait= 0 &lt;- healthy
   [ANNOTATION END]   PATCH /api/annotations/1 -&gt; region=1843ms
   Percentile Math (n=72) : True_exact_p95=216.9ms | Histogram_merged_p95=258.5ms | WRONG_avg_over_time(p95)=82.6ms</div>
+<p>Trong lần chạy tham khảo, HTTP, khung WebSocket, mức bận của event loop và văn bản <code>/metrics</code> là thật. Độ trễ của pool, xuất báo cáo và đặt phòng, đầu nhận Prometheus và API Grafana được mô phỏng trên cùng một máy.</p>
 
 <p><strong>Những con số chứng minh điều gì (kèm phép tính định luật Little &amp; sai số biên xô histogram):</strong></p>
 <ul>
@@ -12944,28 +12888,53 @@ Env: darwin arm64 | Node v22.23.3 | 1 run
   <li><strong>Chặng 4 — Khoanh vùng qua <code>/metrics</code> &amp; vì sao histogram Chặng 4 lệch <code>+19%</code> còn Phần B chỉ lệch <code>+1,5%</code>:</strong> Bảng <code>/metrics</code> tách bạch ngay <code>cpu_spike</code> (<code>Node_ELU=79,0%</code>, <code>PoolWait=0</code>) khỏi <code>pool_spike</code> (<code>Node_ELU=3,1%</code>, <code>PoolWait=4</code>), và bản thân chú thích Grafana mang tags <code>[k6, labflow, m4]</code> (còn <code>internal_telemetry=true</code> ở tệp k6 Phần 3 là tag của request HTTP k6 gọi Grafana). Vì sao histogram gộp ở Chặng 4 ra <code>258,5 ms</code> so với p95 thật <code>216,9 ms</code> (lệch khoảng <code>+19,2%</code>)? Do <code>HIST_BOUNDS</code> của Chặng 4 đặt xô <code>150–300 ms</code> quá rộng và <code>histogram_quantile</code> nội suy tuyến tính bên trong khoảng rộng đó. Dù vậy nó vẫn phản ánh đúng đỉnh chậm tốt hơn hẳn <code>WRONG_avg_over_time(p95)</code> (<code>82,6 ms</code>, lệch <code>-61,9%</code>); muốn sát hơn (như sai số <code>+1,5%</code> ở Phần B), phải đặt thêm các biên xô mịn quanh vùng đuôi (vd <code>150, 200, 250 ms</code>) hoặc bật Prometheus Native Histograms.</li>
 </ul>
 
-<h4>Phần 2 — Cổng CI, <code>/bin/bash</code> <code>pipefail</code> thật, <code>ab</code> &amp; Gộp 3 worker phân tán (<code>03-ci-distributed-and-ab-solution.mjs</code>)</h4>
-<p>Tệp kiểm chứng trọn Bài 4.5 và 4.6 trên cổng <code>19725</code> và <code>19726</code>: danh sách cho phép URL trước khi chạy, mã thoát PR smoke (<code>0</code> vs. <code>99</code>) kèm tệp JSON và bảng Markdown <code>$GITHUB_STEP_SUMMARY</code>, hành vi thật của <code>/bin/bash</code> với <code>| tee</code> có/không có <code>set -o pipefail</code>, chạy chồng vs. xếp hàng bằng khoá concurrency, đối chứng sức chứa máy chủ bằng <code>/usr/sbin/ab</code> (tự dò <code>/usr/bin/ab</code> trên Linux), và 3 tiến trình <code>child_process.fork()</code> <strong>mô phỏng 3 vùng địa lý (150/150/60 request) kèm chia lát tài khoản thủ công</strong> (<code>[0..39]</code>, <code>[40..79]</code>, <code>[80..119]</code>) và cộng xô histogram Prometheus. <em>Lưu ý:</em> cờ <code>--execution-segment</code> của k6 thật chia tải theo tỉ lệ đồng đều giữa các worker (vd chia 3 đều <code>0/3:1/3</code>, <code>1/3:2/3</code>, <code>2/3:3/3</code> — minh hoạ bằng lệnh CLI k6 ở Phần 3); ở đây ta cố ý chia số lượng bất đối xứng 150/150/60 giữa 3 vùng để chứng minh phép trung bình có trọng số sẽ dìm mất vùng chậm có ít lưu lượng:</p>
+<h4>Phần 2 — Cổng CI và ba worker</h4>
+<table>
+  <thead><tr><th>Chặng</th><th>Yêu cầu</th><th>Đạt khi</th></tr></thead>
+  <tbody>
+    <tr><td>A. Cổng CI</td><td>Chặn địa chỉ sai, chạy smoke, giữ được mã thoát.</td><td>Địa chỉ production ra <code>2</code>, thay đổi sạch ra <code>0</code>, thay đổi chậm ra <code>99</code>, và <code>99</code> vẫn còn sau <code>| tee</code>.</td></tr>
+    <tr><td>A. Khoá</td><td>Hai lượt staging không bao giờ chạy chồng.</td><td>Khi có khoá, cả hai lượt đều <code>err=0.0%</code>.</td></tr>
+    <tr><td>B. Ba worker</td><td>Mỗi worker có tài khoản riêng. Gộp kết quả.</td><td>Số va chạm giảm từ 80 về 0. p95 gộp chỉ lệch vài phần trăm so với giá trị thật.</td></tr>
+  </tbody>
+</table>
 
-<pre><code class="language-javascript">// chay/perf-4-7-lab/03-ci-distributed-and-ab-solution.mjs (trích phần lõi — tệp đầy đủ ở chay/perf-4-7-lab/)
-// Kiểm chứng /bin/bash thật: | tee nuốt mã 99 nếu thiếu set -o pipefail:
-const noPipefailExit = await bashExitCode(&#96;node "&#36;{__filename}" --exit-99 | tee /dev/null&#96;);
-const withPipefailExit = await bashExitCode(&#96;set -o pipefail; node "&#36;{__filename}" --exit-99 | tee /dev/null&#96;);
+<details><summary><strong>Gợi ý — khung cho tệp thứ hai</strong></summary>
+<pre><code class="language-javascript"><span class="tok-comment">// scripts/ci-distributed-m4.mjs — khung</span>
+export const SMOKE_P95_LIMIT_MS = 120;
+<span class="tok-comment">// TODO 1: thêm mốc ở vùng có các yêu cầu chậm của bạn. Vì sao?</span>
+export const HISTOGRAM_BUCKETS_MS = [];
 
-// 3 worker fork() mô phỏng 3 vùng: 2 pod VN nhanh (2ms, 4ms, mỗi pod 150 req) + 1 pod EU chậm (180ms, 60 req),
-// chia lát tài khoản thủ công [0..39],[40..79],[80..119]:
-const mergedBuckets = HISTOGRAM_BUCKETS_MS.map(() =&gt; 0);
-for (const r of results) {
-  for (let i = 0; i &lt; mergedBuckets.length; i++) mergedBuckets[i] += r.buckets[i];
+<span class="tok-comment">// TODO 2: so khớp chính xác giao thức và tên máy. Còn lại thoát với mã 2</span>
+function allowed(url) {
+  throw new Error('TODO 2: allowed');
 }
-const promP95 = histQuantile(mergedBuckets, 0.95);
-const promP99 = histQuantile(mergedBuckets, 0.99);</code></pre>
 
-<pre><code class="language-bash">node chay/perf-4-7-lab/03-ci-distributed-and-ab-solution.mjs</code></pre>
+<span class="tok-comment">// TODO 3: một lượt smoke ngắn. Trả 0 hoặc 99 và ghi bản tóm tắt JSON</span>
+async function smoke(url) {
+  throw new Error('TODO 3: smoke, limit ' + SMOKE_P95_LIMIT_MS);
+}
 
-<p>Kết quả đo thật trên máy soạn (macOS arm64, Node v22.23.3, <code>/usr/sbin/ab</code> 2.3, <code>/bin/bash</code>, một lần chạy — máy bạn sẽ khác):</p>
-<div class="out">=== Lab 4.7 Solution Part 2 — CI Gate, Bash Pipefail &amp; Distributed 3-Worker Merge (127.0.0.1:19725/19726) ===
-Env: darwin arm64 | Node v22.23.3 | 1 run
+<span class="tok-comment">// TODO 4: worker i trong n nhận tài khoản riêng. Không tài khoản nào xuất hiện hai lần</span>
+function accountSlice(i, n, total) {
+  throw new Error('TODO 4: accountSlice');
+}
+
+<span class="tok-comment">// TODO 5: một p95 cho mọi worker. Thứ gì cộng được, thứ gì không bao giờ được lấy trung bình?</span>
+function mergedPercentile(workers, q) {
+  throw new Error('TODO 5: mergedPercentile');
+}
+
+const url = process.env.BASE_URL ?? '';
+if (!allowed(url)) process.exit(2);
+process.exitCode = await smoke(url);
+console.log(accountSlice(0, 3, 120), mergedPercentile([], 0.95));</code></pre>
+</details>
+
+<p>Bạn viết <code>scripts/ci-distributed-m4.mjs</code> rồi chạy:</p>
+<pre><code class="language-bash">BASE_URL=http://127.0.0.1:19725 node scripts/ci-distributed-m4.mjs</code></pre>
+
+<p><strong>Kết quả tham khảo</strong> (lấy từ một lần chạy thật trước đó, Node.js, macOS arm64; dùng để so, số của bạn có thể khác ở chỗ có ghi chú):</p>
+<div class="out">Env: darwin arm64 | Node v22.23.3 | 1 run
 
 --- Part A (4.5): CI Pre-flight Allowlist, PR Smoke Gate, Bash Pipefail &amp; Concurrency Lock ---
   Allowlist https://cuongthai.com        -&gt; exit=2 BLOCKED
@@ -12995,11 +12964,18 @@ Env: darwin arm64 | Node v22.23.3 | 1 run
   WRONG avg(worker_pXX)         : p95=69.5ms (-61.9%) | p99=70.0ms (-63.0%)
   WRONG weighted_avg(worker_pXX): p95=39.6ms (-78.3%) | p99=40.1ms (-78.8%)
   Prometheus sum(buckets) merge : p95=185.0ms (+1.5%) | p99=197.0ms (+4.2%)</div>
+<p>Ba worker đóng vai ba vùng với 150, 150 và 60 yêu cầu. Chia lệch như vậy là cố ý, để thấy số trung bình che mất một vùng nhỏ mà chậm. k6 thật chia tải theo tỉ lệ bằng <code>--execution-segment</code>.</p>
 
-<h4>Phần 3 — Bộ kịch bản Grafana k6 chuẩn sản xuất, workflow GitHub Actions &amp; manifest Kubernetes <code>TestRun</code> (minh hoạ, chưa chạy)</h4>
-<p><em>Lưu ý (minh hoạ, chưa chạy): Ba tệp cấu hình bên dưới <strong>chưa từng được chạy</strong> trên máy soạn (không cài <code>k6</code>, Chromium, GitHub Actions runner hay Kubernetes); các demo Node.js ở Phần 1 và Phần 2 chỉ mô phỏng lại nguyên lý. Hãy xem đây là mẫu minh hoạ và bắt buộc tự kiểm chứng lại bằng <code>k6</code>, CI và Kubernetes thật trước khi đưa vào kho Git Mốc dự án 4.</em></p>
-
-<pre><code class="language-javascript">// k6/labflow-m4-suite.js (minh hoạ, chưa chạy — cần Grafana k6 + Chromium cho scenario Hybrid browser)
+<h4>Phần 3 — k6, GitHub Actions và Kubernetes</h4>
+<p><em>(k6, GitHub Actions và Kubernetes không chạy khi soạn bài. Hãy thử từng tệp với tải rất nhỏ trước.)</em></p>
+<ul>
+  <li><code>k6 inspect k6/m4-suite.js</code> đọc tệp không báo lỗi, và mọi ngưỡng đều trỏ tới một scenario có thật.</li>
+  <li>Pull request làm một route chậm đi thì kiểm tra chuyển đỏ. Pull request sạch thì xanh.</li>
+  <li>Lượt chạy đêm từ chối mọi địa chỉ không phải máy staging của bạn. Hai lượt chạy đêm chờ nhau.</li>
+  <li>Mọi runner của một lượt chạy phân tán dùng chung một mã lượt chạy, và không tài khoản nào bị hai runner dùng trùng.</li>
+</ul>
+<details><summary><strong>Gợi ý — khung k6 có TODO</strong></summary>
+<pre><code class="language-javascript"><span class="tok-comment">// k6/m4-suite.js — khung</span>
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 import { WebSocket } from 'k6/websockets';
@@ -13007,137 +12983,49 @@ import { browser } from 'k6/browser';
 import exec from 'k6/execution';
 import { SharedArray } from 'k6/data';
 
-const BASE_URL = (__ENV.BASE_URL || 'http://127.0.0.1:19722').replace(/&#92;/+$/, '');
-const WS_URL = __ENV.WS_URL || (BASE_URL.replace(/^http/, 'ws') + '/ws');
-const GRAFANA_URL = __ENV.GRAFANA_URL || '';
-
-// Hằng dùng chung xoá sổ bẫy gõ sai tên tag cho 0 mẫu
+const BASE_URL = __ENV.BASE_URL || 'http://127.0.0.1:19722';
 const S_WARMUP = 'warmup';
 const S_BROWSE = 'browse_rooms';
 const S_BOOK = 'book_room';
 const S_BG = 'bg_export';
-const S_WS = 'ws_room_board';
-const S_BROWSER = 'hybrid_browser_probe';
 
-const accounts = new SharedArray('labflow_accounts', () =&gt;
-  Array.from({ length: 120 }, (_, i) =&gt; &#96;lt_u&#36;{String(i + 1).padStart(3, '0')}@labflow.test&#96;)
-);
+<span class="tok-comment">// TODO 1: 120 tài khoản thử, dùng chung cho mọi VU</span>
+const accounts = new SharedArray('labflow_accounts', () =&gt; []);
 
 export const options = {
-  discardResponseBodies: true,
   scenarios: {
-    [S_WARMUP]: {
-      executor: 'constant-arrival-rate', exec: 'browseRooms',
-      rate: 30, timeUnit: '1s', duration: '20s', preAllocatedVUs: 8, maxVUs: 16,
-      startTime: '0s', gracefulStop: '5s',
-    },
-    [S_BROWSE]: {
-      executor: 'constant-arrival-rate', exec: 'browseRooms',
-      rate: 110, timeUnit: '1s', duration: '2m', preAllocatedVUs: 16, maxVUs: 48,
-      startTime: '25s', gracefulStop: '10s',
-      tags: { traffic_class: 'user_facing' },
-    },
-    [S_BOOK]: {
-      executor: 'constant-arrival-rate', exec: 'bookRoom',
-      rate: 14, timeUnit: '1s', duration: '2m', preAllocatedVUs: 8, maxVUs: 24,
-      startTime: '25s', gracefulStop: '10s',
-      tags: { traffic_class: 'user_facing' },
-    },
-    [S_BG]: {
-      executor: 'constant-vus', exec: 'bgExport',
-      vus: 4, duration: '2m', startTime: '25s', gracefulStop: '10s',
-      tags: { traffic_class: 'background' },
-    },
-    [S_WS]: {
-      executor: 'constant-vus', exec: 'wsRoomBoard',
-      vus: 20, duration: '2m', startTime: '25s', gracefulStop: '5s',
-    },
-    [S_BROWSER]: {
-      executor: 'constant-vus', exec: 'hybridBrowserProbe',
-      vus: 1, duration: '2m', startTime: '25s', gracefulStop: '15s',
-      options: { browser: { type: 'chromium' } },
-    },
+    <span class="tok-comment">// TODO 2: làm nóng ngắn, bắt đầu ở 0s</span>
+    [S_WARMUP]: { executor: null, exec: 'browseRooms', startTime: null },
+    <span class="tok-comment">// TODO 3: 110 và 14 lượt mỗi giây. Chỉ bắt đầu khi phần làm nóng đã thật sự xong</span>
+    [S_BROWSE]: { executor: null, exec: 'browseRooms', rate: null, preAllocatedVUs: null, maxVUs: null },
+    [S_BOOK]: { executor: null, exec: 'bookRoom', rate: null, preAllocatedVUs: null, maxVUs: null },
+    <span class="tok-comment">// TODO 4: việc nền: số worker cố định. Executor nào?</span>
+    [S_BG]: { executor: null, exec: 'bgExport' },
+    <span class="tok-comment">// TODO 5: 20 người dùng WebSocket, và MỘT trình duyệt. Vì sao chỉ một?</span>
   },
   thresholds: {
-    dropped_iterations: ['count==0'],
-    [&#96;http_req_duration{scenario:&#36;{S_BROWSE},expected_response:true}&#96;]: ['p(95)&lt;45'],
-    [&#96;http_reqs{scenario:&#36;{S_BROWSE}}&#96;]: ['count&gt;0'],
-    [&#96;http_req_duration{scenario:&#36;{S_BOOK},expected_response:true}&#96;]: ['p(95)&lt;60'],
-    [&#96;http_req_failed{scenario:&#36;{S_BOOK}}&#96;]: ['rate&lt;0.01'],
-    [&#96;http_reqs{scenario:&#36;{S_BOOK}}&#96;]: ['count&gt;0'],
-    'browser_web_vital_ttfb': ['p(95)&lt;300'],
-    'browser_web_vital_inp': ['p(95)&lt;200'],
+    <span class="tok-comment">// TODO 6: tạo mọi khoá từ các hằng ở trên: p95, tỉ lệ lỗi, và số mẫu lớn hơn 0</span>
+    <span class="tok-comment">// TODO 7: không được rơi lượt nào</span>
   },
 };
 
-export function setup() {
-  if (!GRAFANA_URL || !__ENV.GRAFANA_TOKEN) return { annId: null };
-  const res = http.post(&#96;&#36;{GRAFANA_URL}/api/annotations&#96;, JSON.stringify({
-    time: Date.now(), tags: ['k6', 'labflow', 'm4'], text: &#96;LabFlow M4 &#36;{__ENV.GIT_SHA || 'local'}&#96;,
-  }), {
-    headers: { 'Content-Type': 'application/json', Authorization: &#96;Bearer &#36;{__ENV.GRAFANA_TOKEN}&#96; },
-    responseType: 'text',
-    tags: { internal_telemetry: 'true', name: 'POST /api/annotations' },
-  });
-  return { annId: res.status === 200 ? res.json('id') : null };
-}
-
-export function browseRooms() {
-  const res = http.get(&#96;&#36;{BASE_URL}/api/rooms&#96;, { tags: { name: 'GET /api/rooms' } });
-  check(res, { 'rooms 200': (r) =&gt; r.status === 200 });
-}
-
+export function browseRooms() { throw new Error('TODO 8'); }
 export function bookRoom() {
-  // Chọn tài khoản xác định không trùng lặp giữa các VU và các lát phân tán
-  const acc = accounts[exec.scenario.iterationInTest % accounts.length];
-  const res = http.post(&#96;&#36;{BASE_URL}/api/bookings&#96;, JSON.stringify({ roomId: 1, email: acc }), {
-    headers: { 'Content-Type': 'application/json' },
-    tags: { name: 'POST /api/bookings' },
-  });
-  check(res, { 'booking 201': (r) =&gt; r.status === 201 });
+  <span class="tok-comment">// TODO 9: chọn tài khoản sao cho hai máy không bao giờ dùng trùng</span>
+  throw new Error('TODO 9');
 }
+export function bgExport() { throw new Error('TODO 10'); }
 
-export function bgExport() {
-  const res = http.get(&#96;&#36;{BASE_URL}/api/reports/export&#96;, { tags: { name: 'GET /api/reports/export' } });
-  check(res, { 'export 200': (r) =&gt; r.status === 200 });
-  sleep(0.2); // Hợp lệ bên trong scenario đóng constant-vus
-}
+<span class="tok-comment">// TODO 11: setup() và teardown() đánh dấu lượt chạy trên Grafana. Gắn nhãn cho các lời gọi này để chúng không bị tính vào thời gian của API</span></code></pre>
+</details>
 
-export function wsRoomBoard() {
-  const room = &#96;R&#36;{exec.vu.idInTest % 8}&#96;;
-  const ws = new WebSocket(&#96;&#36;{WS_URL}?room=&#36;{room}&#96;);
-  ws.addEventListener('open', () =&gt; {
-    ws.send(JSON.stringify({ room, vu: exec.vu.idInTest, ts: Date.now() }));
-    setTimeout(() =&gt; ws.close(), 1500);
-  });
-}
-
-export async function hybridBrowserProbe() {
-  const page = await browser.newPage();
-  try {
-    await page.goto(&#96;&#36;{BASE_URL}/app/rooms-page&#96;, { waitUntil: 'networkidle' });
-    // Bắt buộc có tương tác thật để phát sinh chỉ số browser_web_vital_inp
-    await page.locator('button[data-testid="filter-available"]').click();
-  } finally {
-    await page.close();
-  }
-}
-
-export function teardown(data) {
-  if (!GRAFANA_URL || !__ENV.GRAFANA_TOKEN || !data?.annId) return;
-  http.patch(&#96;&#36;{GRAFANA_URL}/api/annotations/&#36;{data.annId}&#96;, JSON.stringify({ timeEnd: Date.now() }), {
-    headers: { 'Content-Type': 'application/json', Authorization: &#96;Bearer &#36;{__ENV.GRAFANA_TOKEN}&#96; },
-    tags: { internal_telemetry: 'true', name: 'PATCH /api/annotations/:id' },
-  });
-}</code></pre>
-
-<pre><code class="language-yaml"># .github/workflows/perf-m4-ci.yml (minh hoạ, chưa chạy — cần GitHub Actions + k6)
-name: Performance Gate (Two-Tier)
+<details><summary><strong>Gợi ý — khung cho tệp GitHub Actions</strong></summary>
+<pre><code class="language-yaml"><span class="tok-comment"># .github/workflows/perf-m4-ci.yml — khung</span>
+name: Performance gate
 on:
   pull_request:
   schedule:
-    - cron: '17 19 * * 1-5'   # 02:17 giờ VN, chạy staging giờ thấp điểm
-  workflow_dispatch:
+    - cron: '17 19 * * 1-5' <span class="tok-comment"># 02:17 UTC+7</span>
 permissions:
   contents: read
 jobs:
@@ -13145,108 +13033,72 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # Không gắn nhóm concurrency staging ở đây: PR chạy song song trên máy chủ cục bộ tạm
     steps:
       - uses: actions/checkout@v4
       - uses: grafana/setup-k6-action@v1
-      - name: Cài gói, bật ứng dụng cục bộ tạm &amp; chờ /health (thay bằng lệnh khởi động app của bạn)
+      - name: Start the app of this pull request
         run: |
-          npm ci
-          npm start &amp;
-          for i in &#36;(seq 1 30); do curl -sf http://127.0.0.1:3000/health &amp;&amp; break; sleep 1; done
-          curl -sf http://127.0.0.1:3000/health
-      - name: Chạy PR smoke chịu nhiễu kèm pipefail (tự viết tệp k6/labflow-pr-smoke.js trong repo)
+          echo "TODO 1: bật ứng dụng và chờ tới khi /health trả lời"
+          exit 1
+      - name: Smoke
         shell: bash
-        env:
-          BASE_URL: http://127.0.0.1:3000
         run: |
-          set -euo pipefail
-          # Tệp k6/labflow-pr-smoke.js KHÔNG in sẵn trong bài — bạn tự viết kịch bản smoke ~30s
-          # (vd 5 VU, ngưỡng lỏng p(95)&lt;250ms &amp; http_req_failed rate&lt;0.01) cho app của mình.
-          k6 run --summary-export=smoke-summary.json k6/labflow-pr-smoke.js | tee k6-smoke.log
-      - name: Đăng tóm tắt lên PR
-        if: always()
-        run: |
-          echo "### PR Smoke Result" &gt;&gt; "$GITHUB_STEP_SUMMARY"
-          cat k6-smoke.log | tail -n 20 &gt;&gt; "$GITHUB_STEP_SUMMARY"
+          echo "TODO 2: chạy kịch bản smoke, giữ log, và giữ được mã thoát của k6"
+          exit 1
+      <span class="tok-comment"># TODO 3: ghi kết quả vào step summary, kể cả khi smoke trượt</span>
+
   nightly-staging:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment: staging
     timeout-minutes: 20
-    # Đặt concurrency ở cấp job nightly-staging để PR smoke không phải chờ staging và không tự huỷ hàng đợi nhau!
-    concurrency:
-      group: staging-load-test
-      cancel-in-progress: false   # xếp hàng lượt staging, không giết ngang trước khi teardown() chạy
+    concurrency: null <span class="tok-comment"># TODO 4: hai lượt staging phải chờ nhau. Có nên huỷ lượt đang chạy không?</span>
     steps:
       - uses: actions/checkout@v4
       - uses: grafana/setup-k6-action@v1
-      - name: Chốt allowlist URL trước khi bắn tải (so đúng protocol + hostname)
-        env:
-          BASE_URL: &#36;{{ vars.STAGING_BASE_URL }}
+      - name: Check the target address
         run: |
-          node -e '
-            try {
-              const u = new URL(process.env.BASE_URL || "");
-              const ok = (u.protocol === "https:" &amp;&amp; u.hostname === "staging.labflow.internal")
-                || (u.protocol === "http:" &amp;&amp; u.hostname === "127.0.0.1");
-              if (!ok) { console.error("BLOCKED non-staging URL:", process.env.BASE_URL); process.exit(2); }
-              console.log("Allowlist OK:", u.origin);
-            } catch {
-              console.error("BLOCKED invalid URL:", process.env.BASE_URL);
-              process.exit(2);
-            }
-          '
-      - name: Chạy bộ đo đầy đủ Chương 4 đẩy sang Prometheus
-        env:
-          BASE_URL: &#36;{{ vars.STAGING_BASE_URL }}
-          K6_PROMETHEUS_RW_SERVER_URL: &#36;{{ vars.PROM_RW_URL }}
-          K6_PROMETHEUS_RW_TREND_AS_NATIVE_HISTOGRAM: 'true'
-          K6_PROMETHEUS_RW_STALE_MARKERS: 'true'
-          GRAFANA_URL: &#36;{{ vars.GRAFANA_URL }}
-          GRAFANA_TOKEN: &#36;{{ secrets.GRAFANA_SA_TOKEN }}
-          GIT_SHA: &#36;{{ github.sha }}
-        run: |
-          set -euo pipefail
-          k6 run -o experimental-prometheus-rw --tag testid="nightly-&#36;{{ github.run_id }}" --tag git_sha="&#36;{{ github.sha }}" k6/labflow-m4-suite.js | tee k6-nightly.log</code></pre>
+          echo "TODO 5: chỉ máy staging của bạn được đi qua"
+          exit 2
+      <span class="tok-comment"># TODO 6: chạy bộ kiểm và gửi số đo sang Prometheus. Token lấy từ đâu?</span></code></pre>
+</details>
 
-<pre><code class="language-yaml"># k8s/labflow-m4-testrun.yaml (minh hoạ, chưa chạy — cần Kubernetes + k6-operator)
+<details><summary><strong>Gợi ý — khung cho tệp Kubernetes</strong></summary>
+<pre><code class="language-yaml"><span class="tok-comment"># k8s/m4-testrun.yaml — khung</span>
 apiVersion: k6.io/v1alpha1
 kind: TestRun
 metadata:
   name: labflow-m4-distributed
   namespace: loadtest
 spec:
-  parallelism: 3
+  parallelism: null <span class="tok-comment"># TODO 1: ba runner. Nhịp 110 được chia cho chúng thế nào?</span>
   script:
     configMap:
-      name: labflow-m4-k6-script
-      file: labflow-m4-suite.js
-  arguments: "-o experimental-prometheus-rw --tag testid=m4-dist-01"
+      name: null <span class="tok-comment"># TODO 2: config map chứa kịch bản k6 của bạn</span>
+      file: m4-suite.js
+  arguments: null <span class="tok-comment"># TODO 3: đầu ra sang Prometheus, cộng một mã lượt chạy chung cho mọi runner</span>
   runner:
-    env:
-      - name: BASE_URL
-        value: "https://staging.labflow.internal"   # script tự suy WS_URL = wss://staging.labflow.internal/ws
-      - name: K6_PROMETHEUS_RW_SERVER_URL
-        value: "http://prometheus.monitoring.svc:9090/api/v1/write"
-      - name: K6_PROMETHEUS_RW_TREND_AS_NATIVE_HISTOGRAM
-        value: "true"
-      - name: K6_PROMETHEUS_RW_STALE_MARKERS
-        value: "true"
-# Lệnh CLI k6 tương đương khi chia 3 lát thực thi (execution segment) đồng đều 1/3 mỗi máy:
-# BASE_URL=https://staging.labflow.internal k6 run --execution-segment "0/3:1/3" k6/labflow-m4-suite.js   (lặp cho 1/3:2/3 và 2/3:3/3)
-#
-# Câu PromQL gộp toàn cục cho NATIVE Histogram (TREND_AS_NATIVE_HISTOGRAM=true KHÔNG có series _bucket / nhãn le!):
-# histogram_quantile(0.95, sum(rate(k6_http_req_duration_seconds{testid="m4-dist-01"}[1m])))
-# (Dạng sum by (le) (rate(k6_http_req_duration_seconds_bucket{...}[1m])) CHỈ dùng cho classic histogram!)</code></pre>
+    env: [] <span class="tok-comment"># TODO 4: địa chỉ cần đo, địa chỉ Prometheus, native histogram</span></code></pre>
+</details>
+<p>Một điều cần biết trước khi truy vấn kết quả: native histogram không có chuỗi <code>_bucket</code> và không có nhãn <code>le</code>. Hãy dùng <code>histogram_quantile</code> trên chính chỉ số đó. Cách viết <code>sum by (le)</code> chỉ dành cho histogram cổ điển.</p>
+
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Đặt <code>maxVUs</code> quá thấp hoặc để <code>sleep()</code> trong scenario mở. Lượt gọi bị rơi và tải thấp hơn bạn tưởng.</li>
+  <li>Scenario chính bắt đầu khi phần làm nóng chưa xong. Các yêu cầu chậm lúc đầu lọt vào kết quả.</li>
+  <li>Sửa hai thứ trong một lượt đo. Bạn không biết thứ nào có tác dụng.</li>
+  <li>Lấy trung bình của nhiều p95. Hãy cộng các xô histogram.</li>
+  <li>Đặt ngưỡng production trên máy CI dùng chung. Thay đổi sạch cũng bị đỏ.</li>
+  <li>Nối ống mà thiếu <code>pipefail</code>. Lượt chạy đỏ hoá xanh.</li>
+</ul>
 
 <div class="callout warn"><p><strong>Giới hạn của số đo &amp; lưu ý thực tế:</strong> Phần 1 và Phần 2 chạy trên một máy macOS cục bộ (<code>127.0.0.1</code>) với khung thời gian nén ngắn (<code>0,4–1,1 giây</code>) và độ trễ pool/export/đặt phòng/giữ chỗ mô phỏng để mỗi tệp hoàn tất trong ~15 giây. Khi đo chốt staging thật, hãy tách máy phát tải sang máy/cụm riêng (không bao giờ dùng chung nút với hệ thống bị đo), kéo mặt bằng ổn định lên tối thiểu 1–3 phút sau pha làm nóng, chạy lặp nhiều lần đảo thứ tự, và kết hợp PostgreSQL thật (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-3-cai-lab"><code>cong-cu/pg-tam.mjs</code> ở Bài 0.3</a>) cùng Redis.</p></div>
 
 <h3>🚀 Thử thách thêm</h3>
 <ul>
-  <li><strong>Thử thách 1 — Phá vỡ khoảng đệm <code>startTime</code> (tạo chồng lấn thật):</strong> Vì <code>runOpenArrival</code> chờ xong hết request mới trả về, chỉ xoá đoạn nghỉ <code>80 ms</code> sẽ <em>không</em> làm <code>warmup</code> chồng lên pha chính, và đặt <code>coldRemaining = 12</code> với 11 request warmup chỉ lọt 1 mẫu chậm vào 121 mẫu (không đủ làm nhúc nhích p95). Thay vào đó, trong <code>02-chapter4-scenarios-ws-obs-solution.mjs</code>, hãy khởi động <code>warmup</code> <em>không</em> <code>await</code> (<code>const warmPromise = runOpenArrival(...)</code>), bỏ đoạn nghỉ <code>80 ms</code>, sửa phần gán kết quả thành <code>const [warm, browse, book] = await Promise.all([warmPromise, runOpenArrival(/* browse */), runOpenArrival(/* book */)]);</code> (để biến <code>warm</code> vẫn tồn tại cho phần thống kê bên dưới và <code>browse</code> không nhận nhầm kết quả warmup), <strong>đồng thời</strong> đặt <code>state.coldRemaining = 20</code> (&gt; 5% số mẫu 121 của <code>browse_rooms</code>). Chạy lại và quan sát ngay cả <code>2E FIX 2B</code> cũng có p95 của <code>browse_rooms</code> vọt từ ~<code>23 ms</code> lên &gt;<code>180 ms</code> (<code>FAIL</code>) — thấy tận mắt hậu quả của <code>gracefulStop</code> chồng lấn (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-2-nhieu-scenario">Bài 4.2</a>).</li>
-  <li><strong>Thử thách 2 — Thêm scenario gRPC kết nối bền vững:</strong> Mở rộng <code>k6/labflow-m4-suite.js</code> thêm một scenario dùng <code>k6/net/grpc</code> gọi <code>client.load()</code> ở pha init và kết nối đúng một lần cho mỗi VU (không bao giờ gọi <code>connect()</code>/<code>close()</code> trong mỗi lượt lặp!), kèm ngưỡng riêng trên <code>grpc_req_duration</code> (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-3-ws-browser">Bài 4.3</a>).</li>
-  <li><strong>Thử thách 3 — Tinh chỉnh ranh giới xô histogram phân tán:</strong> Trong <code>03-ci-distributed-and-ab-solution.mjs</code>, thử xoá mốc <code>200</code> khỏi hằng <code>HISTOGRAM_BUCKETS_MS</code> (tạo khe rộng <code>150 &rarr; 250 ms</code>) rồi chạy lại để thấy sai số nội suy nhảy từ <code>+1,5%</code> lên trên <code>+15%</code> — nối trực tiếp bài học xô rộng ở Chặng 4 và <a href="/courses/observability-monitoring/learn?lessonSlug=obs-4-3-histogram">Quan sát &amp; Giám sát 4.3</a> với k6 phân tán (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-6-phan-tan">Bài 4.6</a>).</li>
+  <li><strong>Thử thách 1 — Phá khoảng đệm sau phần làm nóng:</strong> Trong tệp <code>scripts/suite-m4.mjs</code> của bạn, cho pha chính bắt đầu mà không chờ phần làm nóng, và để hơn 5% số lượt <code>browse_rooms</code> rơi vào lúc còn nguội. Chạy lại lượt 2E. Ở lần chạy tham khảo, p95 đi từ khoảng <code>23 ms</code> lên hơn <code>180 ms</code>. Đó là điều <code>gracefulStop</code> chồng lấn gây ra cho scenario chính (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-2-nhieu-scenario">Bài 4.2</a>).</li>
+  <li><strong>Thử thách 2 — Thêm scenario gRPC kết nối bền vững:</strong> Mở rộng <code>k6/m4-suite.js</code> thêm một scenario dùng <code>k6/net/grpc</code> gọi <code>client.load()</code> ở pha init và kết nối đúng một lần cho mỗi VU (không bao giờ gọi <code>connect()</code>/<code>close()</code> trong mỗi lượt lặp!), kèm ngưỡng riêng trên <code>grpc_req_duration</code> (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-3-ws-browser">Bài 4.3</a>).</li>
+  <li><strong>Thử thách 3 — Tinh chỉnh ranh giới xô histogram phân tán:</strong> Trong tệp <code>scripts/ci-distributed-m4.mjs</code> của bạn, thử xoá mốc <code>200</code> khỏi hằng <code>HISTOGRAM_BUCKETS_MS</code> (tạo khe rộng <code>150 &rarr; 250 ms</code>) rồi chạy lại để thấy sai số nội suy nhảy từ <code>+1,5%</code> lên trên <code>+15%</code> — nối trực tiếp bài học xô rộng ở Chặng 4 và <a href="/courses/observability-monitoring/learn?lessonSlug=obs-4-3-histogram">Quan sát &amp; Giám sát 4.3</a> với k6 phân tán (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-6-phan-tan">Bài 4.6</a>).</li>
 </ul>
 
 <h3>🛠 Mốc dự án 4: Bộ kịch bản k6 đa scenario, Giám sát, Cổng CI &amp; Kế hoạch phân tán</h3>
@@ -13277,7 +13129,7 @@ spec:
 
 <div class="note-ct"><p><strong>Sự cố thật, tình huống &ldquo;Nếu… thì sao?&rdquo; và góc kẻ xấu cho Mốc dự án 4:</strong> (1) <strong>Bài học từ chính <code>cuongthai.com</code>:</strong> trên VPS 6 GB sau Cloudflare, một lần có phép đo khác chạy chồng đã gây lỗi <code>Upstream stream ended without a terminal response event</code> suýt bị đổ oan cho model LLM — đúng lý do Mốc 4 bắt buộc khoá <code>concurrency:</code> và chú thích vùng Grafana để không có hai lượt đo nào âm thầm đè nhau; các sự cố đua deploy <strong>03/07/2026</strong> và <strong>06/07/2026</strong> (HTTP 500 và <code>Exited (137)</code>) cùng sự cố phát hành <strong>19–20/08/2026</strong> chứng minh <code>concurrency:</code> trên GitHub Actions chỉ xếp hàng chứ không chặn hoàn toàn tác nhân ngoài luồng; còn sự cố hay gặp (tệp rác trên bucket R2 production + gửi email thật) củng cố yêu cầu chốt allowlist URL (<code>exit 2</code>) trước mọi lượt bắn tải. Nhớ thêm Cloudflare cắt request quá ~100–125 giây (<code>524</code>) và build song song trên VPS từng dính OOM <code>exit 137</code>. (2) <strong>Sự cố công khai đã kiểm nguồn:</strong> <a href="https://blog.cloudflare.com/18-november-2025-outage/" target="_blank" rel="noopener">Cloudflare (18/11/2025)</a> cho thấy tệp cấu hình tự sinh phình vượt trần 200 feature cấp phát trước trong proxy lõi FL2 đã gây lỗi 5xx diện rộng mà ban đầu trông giống bị DDoS; <a href="https://aws.amazon.com/message/12721/" target="_blank" rel="noopener">AWS us-east-1 (07/12/2021)</a> cho thấy tác vụ tự động tăng quy mô có thể kích hoạt bão kết nối đồng loạt từ nhiều client nội bộ làm nghẽn thiết bị mạng; <a href="https://discord.com/blog/how-discord-stores-trillions-of-messages" target="_blank" rel="noopener">Discord (06/03/2023)</a> báo cáo tách bạch p99 đọc (<code>40–125 ms &rarr; 15 ms</code>) và ghi (<code>5–70 ms &rarr; 5 ms</code>) thay vì gộp chung; và định tính từ <strong>HealthCare.gov (01/10/2013)</strong> cùng <strong>Ticketmaster (15/11/2022)</strong> nhắc hậu quả của việc đánh giá thấp tải đồng thời thực tế. (3) <strong>&ldquo;Nếu… thì sao?&rdquo; &amp; góc kẻ xấu:</strong> Nếu một PR từ kho rẽ nhánh (fork) sửa <code>perf-m4-ci.yml</code> để trỏ <code>k6</code> sang tên miền nạn nhân hoặc đánh cắp <code>GRAFANA_SA_TOKEN</code> thì sao? Không bao giờ dùng <code>pull_request_target</code> kèm checkout mã lạ, khoá thư mục <code>k6/</code> và <code>.github/workflows/</code> bằng <code>CODEOWNERS</code> + luật bảo vệ nhánh (<a href="/courses/github-actions/learn?lessonSlug=ga-14-1-cong-chat-luong">GitHub Actions 14.1</a>), chỉ mở cổng <code>/api/v1/write</code> của Prometheus trong mạng nội bộ/loopback để kẻ xấu không xả bom lực lượng nhãn làm chết OOM, và đặt giới hạn tần suất trên tuyến xuất báo cáo nặng cùng WebSocket (<a href="/courses/api-design/learn?lessonSlug=api-5-3-rate-limit">Thiết kế API 5.3</a>; phần bảo mật cụm phân tán và phòng thủ lưu lượng sẽ học kỹ ở <a href="/courses/kubernetes">Kubernetes</a> và <a href="/courses/ddos-protection">Chống DDoS</a>).</p></div>
 
-<div class="callout ok"><p><strong>🎯 Mốc dự án 4 — Đạt khi:</strong></p><ul><li>Cả ba tệp trong <code>chay/perf-4-7-lab/</code> chạy thành công trên máy bạn: tệp khởi đầu vạch đủ 6 lỗi, Phần 1 chứng minh <code>dropped=0</code>, chuỗi Luật vàng <code>FIX 1A &rarr; FIX 1B &rarr; FIX 2A &rarr; FIX 2B</code> (<code>exit 99 &rarr; 0</code>), WebSocket <code>FIX 3</code> (giảm <code>8,0&times;</code> khung), cú nhảy TTFB của đầu dò Hybrid và đối chiếu <code>CPU</code> vs. <code>PoolWait</code>, còn Phần 2 chứng minh allowlist <code>exit=2</code>, <code>/bin/bash</code> <code>pipefail</code> thật, khoá concurrency, kiểm chứng <code>ab</code>, <code>0</code> va chạm tài khoản và độ chuẩn của phép cộng xô Prometheus.</li><li>Các tệp <code>k6/m4-suite.js</code>, <code>.github/workflows/perf-m4-ci.yml</code> và <code>k8s/m4-testrun.yaml</code> đã chỉnh khớp đề tài bạn chọn (kèm tệp <code>k6/labflow-pr-smoke.js</code> và bước bật app do bạn tự viết), không cứng bí mật và không để lọt URL động vào nhãn chỉ số.</li><li>Đã commit <code>docs/m4-architecture-and-obs.md</code> cùng <code>perf-log.md</code> cập nhật và gắn thẻ Git <code>milestone-4</code>.</li></ul></div>
+<div class="callout ok"><p><strong>🎯 Mốc dự án 4 — Đạt khi:</strong></p><ul><li>Mã khởi đầu và hai tệp của bạn chạy thành công trên máy bạn: tệp khởi đầu vạch đủ 6 lỗi, <code>scripts/suite-m4.mjs</code> chứng minh <code>dropped=0</code>, chuỗi Luật vàng <code>FIX 1A &rarr; FIX 1B &rarr; FIX 2A &rarr; FIX 2B</code> (<code>exit 99 &rarr; 0</code>), WebSocket <code>FIX 3</code> (giảm <code>8,0&times;</code> khung), cú nhảy TTFB của đầu dò Hybrid và đối chiếu <code>CPU</code> vs. <code>PoolWait</code>, còn <code>scripts/ci-distributed-m4.mjs</code> chứng minh allowlist <code>exit=2</code>, <code>/bin/bash</code> <code>pipefail</code> thật, khoá concurrency, kiểm chứng <code>ab</code>, <code>0</code> va chạm tài khoản và độ chuẩn của phép cộng xô Prometheus.</li><li>Các tệp <code>k6/m4-suite.js</code>, <code>.github/workflows/perf-m4-ci.yml</code> và <code>k8s/m4-testrun.yaml</code> đã chỉnh khớp đề tài bạn chọn (kèm tệp <code>k6/labflow-pr-smoke.js</code> và bước bật app do bạn tự viết), không cứng bí mật và không để lọt URL động vào nhãn chỉ số.</li><li>Đã commit <code>docs/m4-architecture-and-obs.md</code> cùng <code>perf-log.md</code> cập nhật và gắn thẻ Git <code>milestone-4</code>.</li></ul></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <p>Các đội kỹ thuật chuyên nghiệp vận hành trọn bộ Chương 4 theo một nhịp tuần và nhịp phát hành cố định:</p>
@@ -13299,12 +13151,12 @@ spec:
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok">
   <ol>
-    <li><strong>Chạy đủ ba tệp Lab 4.7 trên máy bạn:</strong> Gõ <code>node chay/perf-4-7-lab/01-chapter4-audit-starter.mjs</code>, <code>node chay/perf-4-7-lab/02-chapter4-scenarios-ws-obs-solution.mjs</code> và <code>node chay/perf-4-7-lab/03-ci-distributed-and-ab-solution.mjs</code>. Xác nhận cả ba thoát mã <code>0</code> và không để tiến trình chạy nền nào sót lại.</li>
-    <li><strong>Thử nghiệm định luật Little &amp; cỡ vách ngăn (bulkhead):</strong> Trong <code>chay/perf-4-7-lab/02-chapter4-scenarios-ws-obs-solution.mjs</code>, đổi hằng export <code>USER_POOL_SIZE</code> từ <code>5</code> xuống <code>2</code> rồi chạy lại. Quan sát phản ứng của <code>browse_rooms</code> và <code>book_room</code> dù đã tách vách ngăn, sau đó trả lại <code>USER_POOL_SIZE = 5</code>.</li>
-    <li><strong>Thử nghiệm số phòng WebSocket &amp; ngưỡng smoke CI:</strong> Đổi <code>WS_ROOM_COUNT</code> từ <code>8</code> xuống <code>4</code> trong <code>02-chapter4-scenarios-ws-obs-solution.mjs</code> (xác nhận tỉ lệ giảm khung đổi từ <code>8,0&times;</code> thành <code>4,0&times;</code>), và siết <code>SMOKE_P95_LIMIT_MS</code> từ <code>120</code> xuống <code>5</code> trong <code>03-ci-distributed-and-ab-solution.mjs</code> để tận mắt thấy ngay cả <code>PR #101</code> sạch cũng bị báo trượt giả khi đặt ngưỡng smoke quá chặt. Nhớ trả lại giá trị gốc sau khi thử.</li>
+    <li><strong>Chạy mã khởi đầu và hai tệp của bạn:</strong> Gõ <code>node chay/perf-4-7-lab/01-chapter4-audit-starter.mjs</code>, <code>node scripts/suite-m4.mjs</code> và <code>node scripts/ci-distributed-m4.mjs</code>. Xác nhận cả ba thoát mã <code>0</code> và không để tiến trình chạy nền nào sót lại.</li>
+    <li><strong>Thử nghiệm định luật Little &amp; cỡ vách ngăn (bulkhead):</strong> Trong tệp <code>scripts/suite-m4.mjs</code> của bạn, đổi hằng <code>USER_POOL_SIZE</code> từ <code>5</code> xuống <code>2</code> rồi chạy lại. Quan sát phản ứng của <code>browse_rooms</code> và <code>book_room</code> dù đã tách vách ngăn, sau đó trả lại <code>USER_POOL_SIZE = 5</code>.</li>
+    <li><strong>Thử nghiệm số phòng WebSocket &amp; ngưỡng smoke CI:</strong> Đổi <code>WS_ROOM_COUNT</code> từ <code>8</code> xuống <code>4</code> trong <code>scripts/suite-m4.mjs</code> (xác nhận tỉ lệ giảm khung đổi từ <code>8,0&times;</code> thành <code>4,0&times;</code>), và siết <code>SMOKE_P95_LIMIT_MS</code> từ <code>120</code> xuống <code>5</code> trong <code>scripts/ci-distributed-m4.mjs</code> để tận mắt thấy ngay cả <code>PR #101</code> sạch cũng bị báo trượt giả khi đặt ngưỡng smoke quá chặt. Nhớ trả lại giá trị gốc sau khi thử.</li>
     <li><strong>Ghi nhận Mốc dự án 4 vào kho Git của bạn:</strong> Nối các số đo TRƯỚC &rarr; FIX 1A..3 và phép gộp histogram phân tán vào <code>perf-log.md</code> (từ <a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-4-lab">Lab 0.4</a>), commit đủ tệp Mốc 4, rồi sẵn sàng cho <a href="/courses/performance-load-testing/learn?lessonSlug=perf-4-8-quiz">Kiểm tra Chương 4 (4.8)</a> và <a href="/courses/performance-load-testing/learn?lessonSlug=perf-5-1-jmeter">Chương 5 (JMeter, Gatling &amp; công cụ khác)</a>.</li>
   </ol>
-  <p><strong>Đạt khi:</strong> Cả ba tệp trong <code>chay/perf-4-7-lab/</code> chạy sạch trên máy bạn, bạn đã chạy cả hai thử nghiệm đổi hằng số rồi trả về mặc định, tệp <code>chay/perf-4-7-lab/m4-smoke-summary.json</code> được sinh ra, và commit Mốc dự án 4 đã được gắn thẻ <code>milestone-4</code>.</p>
+  <p><strong>Đạt khi:</strong> Mã khởi đầu và hai tệp của bạn chạy sạch, đạt các tiêu chí ở mục 6, bạn đã chạy cả hai thử nghiệm đổi hằng số rồi trả về mặc định, tệp <code>m4-smoke-summary.json</code> được ghi ra, và commit Mốc dự án 4 đã được gắn thẻ <code>milestone-4</code>.</p>
 </div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>

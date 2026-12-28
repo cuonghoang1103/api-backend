@@ -4837,12 +4837,12 @@ async function projectRoomStats(
 <div class="lz-map">
   <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Run starter suite (0/4 FAIL)</div><div class="lz-nsub">Run <code>node chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</code> to inspect all baseline error counters across Stations 1–4.</div></div></div>
   <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Fix the 4 TODO config builders</div><div class="lz-nsub">Edit only the four <code>TODO</code> functions without altering the grading harness; re-run until every station prints <code>[PASS]</code> (<code>4/4</code>).</div></div></div>
-  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Verify Milestone 8 on real PG 14 + disk</div><div class="lz-nsub">Run <code>03-moc-8-stream-cqrs-that.ts</code> in <code>safe</code>, <code>unsafe</code>, and <code>MUTATION</code> modes against real PostgreSQL 14 OCC and disk checkpoints.</div></div></div>
+  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Verify Milestone 8 on real PG 14 + disk</div><div class="lz-nsub">Run <code>tests/stream-cqrs-check.ts</code> in <code>safe</code>, <code>unsafe</code>, and <code>MUTATION</code> modes against real PostgreSQL 14 OCC and disk checkpoints.</div></div></div>
   <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Commit Milestone 8 artifacts &amp; tag</div><div class="lz-nsub">Add the Kafka Streams/SQL topology, PostgreSQL OCC DDL, runbook, and proof logs to your course project repo and tag <code>milestone-8</code>.</div></div></div>
 </div>
 
 <h3>2. Starter Code — Run Immediately to See All 4 Checks FAIL</h3>
-<p>The starter file <code>chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</code> runs on pure Node.js 22 LTS (use <strong>Node 22.18+</strong> for direct <code>.ts</code> execution in Milestone 8, or add <code>--experimental-strip-types</code> on older 22.x) with zero external packages. It is a deterministic <strong>configuration-audit simulator</strong> whose error counters (such as <code>đếmTrùngHop=5</code>, <code>repartitionThừa=8</code>, <code>alertsSent=4</code>, <code>emailTrùngReplay=6</code>) are <strong>illustrative numbers</strong> modeling each failure mode — not measurements from a live Kafka broker (for a real brokerless Kafka Streams test using <code>TopologyTestDriver</code>, see the Milestone 8 &amp; Reference Blueprints section below). Run it first to observe the exact failing baseline:</p>
+<p>The starter file <code>chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</code> runs on pure Node.js 22 LTS (use <strong>Node 22.18+</strong> for direct <code>.ts</code> execution in Milestone 8, or add <code>--experimental-strip-types</code> on older 22.x) with zero external packages. It is a deterministic <strong>configuration-audit simulator</strong> whose error counters (such as <code>đếmTrùngHop=5</code>, <code>repartitionThừa=8</code>, <code>alertsSent=4</code>, <code>emailTrùngReplay=6</code>) are <strong>illustrative numbers</strong> modeling each failure mode — not measurements from a live Kafka broker (for a real brokerless Kafka Streams test using <code>TopologyTestDriver</code>, see the self-check section below). Run it first to observe the exact failing baseline:</p>
 
 <pre><code class="language-javascript"><span class="tok-comment">// Excerpt of chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs (4 TODO functions to fix)</span>
 <span class="tok-comment">// Pure Node.js config-audit simulator (illustrative error counts) — run: node chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</span>
@@ -4886,6 +4886,213 @@ function buildEventSourcingCqrsConfig() {
   };
 }</code></pre>
 
+<details><summary><strong>Full grader for <code>01-khoi-dau-lab-8.mjs</code> (paste it under the four functions, do not edit it)</strong></summary>
+<p>This part only measures your choices and prints PASS or FAIL.</p>
+<pre><code class="language-javascript">function hashKey(key, parts) {
+  let h = 2166136261;
+  for (let i = 0; i &lt; key.length; i++) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h &gt;&gt;&gt; 0) % parts;
+}
+
+function legacyHashKey(key, parts) {
+  let h = 7;
+  for (let i = 0; i &lt; key.length; i++) h = (h * 31 + key.charCodeAt(i)) | 0;
+  return (h &gt;&gt;&gt; 0) % parts;
+}
+
+function check1StreamsCore(cfg) {
+  const sourcePartitions = 4;
+  const lostState = cfg.roomStatusTopicPolicy === 'compact' ? 0 : 1;
+  const wrongTableMode = cfg.roomStatusMode === 'ktable' ? 0 : 1;
+
+  const bookings = [
+    { bookingId: 'BK-01', roomId: 'LAB-A101' }, { bookingId: 'BK-02', roomId: 'LAB-A101' },
+    { bookingId: 'BK-03', roomId: 'LAB-A101' }, { bookingId: 'BK-04', roomId: 'LAB-B202' },
+    { bookingId: 'BK-05', roomId: 'LAB-B202' }, { bookingId: 'BK-06', roomId: 'LAB-C303' },
+    { bookingId: 'BK-07', roomId: 'LAB-C303' }, { bookingId: 'BK-08', roomId: 'LAB-A101' },
+  ];
+  const roomPartitions = new Map();
+  for (const b of bookings) {
+    const p = cfg.repartitionByRoomKey ? hashKey(b.roomId, sourcePartitions) : hashKey(b.bookingId, sourcePartitions);
+    if (!roomPartitions.has(b.roomId)) roomPartitions.set(b.roomId, new Set());
+    roomPartitions.get(b.roomId).add(p);
+  }
+  let splitRooms = 0;
+  for (const parts of roomPartitions.values()) if (parts.size &gt; 1) splitRooms++;
+
+  const extraRepartition = cfg.transformOp === 'mapValues' ? 0 : bookings.length;
+  const totalThreads = cfg.instances * cfg.threadsPerInstance;
+  const idleThreads = Math.max(0, totalThreads - sourcePartitions);
+  const underThreads = Math.max(0, sourcePartitions - totalThreads);
+
+  const penalties = [40000, 50000, 30000, 60000, 60000, 40000, 20000];
+  const truth = penalties.reduce((a, b) =&gt; a + b, 0);
+  const crashAfter = 5;
+  let total = 0;
+  let coldRestoreReads = 0;
+  if (!cfg.stateDirPersistent &amp;&amp; !cfg.changelogEnabled) {
+    total = penalties.slice(crashAfter).reduce((a, b) =&gt; a + b, 0);
+  } else {
+    coldRestoreReads = cfg.standbyReplicas &gt;= 1 ? 0 : crashAfter;
+    if (cfg.processingGuarantee === 'exactly_once_v2') {
+      total = truth;
+    } else {
+      total = truth + penalties[crashAfter - 1];
+    }
+  }
+  const feeDiff = total - truth;
+
+  const pass =
+    lostState === 0 &amp;&amp; wrongTableMode === 0 &amp;&amp; splitRooms === 0 &amp;&amp;
+    extraRepartition === 0 &amp;&amp; idleThreads === 0 &amp;&amp; underThreads === 0 &amp;&amp;
+    feeDiff === 0 &amp;&amp; coldRestoreReads === 0;
+  return {
+    pass,
+    summary: &#96;mấtTrạngThái=&#36;{lostState} | saiKTable=&#36;{wrongTableMode} | phòngVỡMảnh=&#36;{splitRooms} | repartitionThừa=&#36;{extraRepartition} | threadThừa=&#36;{idleThreads} | saiLệchPhí=&#36;{feeDiff} | restoreNguội=&#36;{coldRestoreReads}&#96;,
+  };
+}
+
+function check2WindowJoin(cfg) {
+  const events = [
+    { id: 'E1', room: 'LAB-A101', evSec: 10, procSec: 11 },
+    { id: 'E2', room: 'LAB-A101', evSec: 25, procSec: 26 },
+    { id: 'E3', room: 'LAB-A101', evSec: 40, procSec: 41 },
+    { id: 'E4', room: 'LAB-A101', evSec: 80, procSec: 81 },
+    { id: 'E5', room: 'LAB-A101', evSec: 50, procSec: 82 },
+    { id: 'E6', room: 'LAB-A101', evSec: 95, procSec: 96 },
+  ];
+  let streamTime = 0;
+  let droppedLate = 0;
+  const bucketCounts = new Map();
+  let updatesAboveThreshold = 0;
+  for (const e of events) {
+    const t = cfg.timeSemantics === 'event_time' ? e.evSec : e.procSec;
+    if (t &gt; streamTime) streamTime = t;
+    const winStart = Math.floor(t / 60) * 60;
+    const winEnd = winStart + 60;
+    if (cfg.timeSemantics === 'event_time' &amp;&amp; streamTime &gt; winEnd + cfg.gracePeriodSec) {
+      droppedLate++;
+      continue;
+    }
+    const next = (bucketCounts.get(winStart) ?? 0) + 1;
+    bucketCounts.set(winStart, next);
+    if (next &gt;= 3) updatesAboveThreshold++;
+  }
+  const minuteZeroCount = bucketCounts.get(0) ?? 0;
+  const minuteSkew = Math.abs(4 - minuteZeroCount);
+  const hopDoubleCount = cfg.windowTypeForBilling === 'tumbling' ? 0 : 5;
+  const alertsSent = cfg.suppressUntilWindowCloses ? 1 : Math.max(updatesAboveThreshold + 2, 4);
+  const stillBuffered = cfg.suppressUntilWindowCloses &amp;&amp; !cfg.emitHeartbeatOnIdlePartition ? 1 : 0;
+
+  const leftParts = 4;
+  const roomKeys = ['LAB-A101', 'LAB-B202', 'LAB-C303', 'LAB-D404'];
+  const coPartStartupErr = cfg.rightTablePartitions === leftParts ? 0 : 1;
+  let joinMissed = 0;
+  if (coPartStartupErr === 0) {
+    for (let i = 0; i &lt; roomKeys.length; i++) {
+      const k = roomKeys[i];
+      const lp = hashKey(k, leftParts);
+      const rp = cfg.rightTablePartitioner === 'murmur2'
+        ? hashKey(k, cfg.rightTablePartitions)
+        : legacyHashKey(k, cfg.rightTablePartitions);
+      const coldRaceMiss = i === 0 &amp;&amp; cfg.maxTaskIdleMs &lt;= 0;
+      if (lp !== rp || coldRaceMiss) joinMissed++;
+    }
+  }
+  const refRepartition = cfg.equipmentRefLookupMode === 'global_ktable' ? 0 : roomKeys.length;
+
+  const pass =
+    minuteSkew === 0 &amp;&amp; droppedLate === 0 &amp;&amp; hopDoubleCount === 0 &amp;&amp;
+    alertsSent === 1 &amp;&amp; stillBuffered === 0 &amp;&amp; coPartStartupErr === 0 &amp;&amp;
+    joinMissed === 0 &amp;&amp; refRepartition === 0;
+  return {
+    pass,
+    summary: &#96;lệchPhút=&#36;{minuteSkew} | droppedLate=&#36;{droppedLate} | đếmTrùngHop=&#36;{hopDoubleCount} | alertsSent=&#36;{alertsSent} | stillBuffered=&#36;{stillBuffered} | lỗiStartCoPart=&#36;{coPartStartupErr} | joinTrượtThầm=&#36;{joinMissed} | refRepartition=&#36;{refRepartition}&#96;,
+  };
+}
+
+function check3KsqlFlink(cfg) {
+  const missedHistory = cfg.ksqlAutoOffsetReset === 'earliest' ? 0 : 4;
+  const hangingHttpStreams = cfg.ksqlQueryMode === 'pull_query' ? 0 : 1;
+  const ksqlVulns = (cfg.ksqlValidateApiInput ? 0 : 1) + (cfg.ksqlRestExposedPublic ? 1 : 0);
+
+  const sourcePartitions = 4;
+  const activeWorkers = cfg.engineForHeavyIot === 'flink' ? cfg.flinkTaskSlots : sourcePartitions;
+  const maxThroughput = activeWorkers * 500;
+  const incoming = 3600;
+  const lagAfter10s = Math.max(0, (incoming - maxThroughput) * 10);
+  const watermarkStalledByIdleSource =
+    cfg.engineForHeavyIot === 'flink' &amp;&amp; cfg.flinkTaskSlots &gt; sourcePartitions &amp;&amp; cfg.flinkSourceIdleTimeoutSec &lt;= 0 ? 1 : 0;
+
+  const normalLateSec = 10;
+  const tooLateSec = 45;
+  const normalLateMissed = cfg.flinkOutOfOrdernessSec &gt;= normalLateSec &amp;&amp; cfg.flinkOutOfOrdernessSec &lt;= 30 ? 0 : 1;
+  const isBeyondWatermark = tooLateSec &gt; cfg.flinkOutOfOrdernessSec;
+  const droppedSilently = isBeyondWatermark &amp;&amp; !cfg.flinkSideOutputEnabled ? 1 : 0;
+  const sideOutputCaptured = isBeyondWatermark &amp;&amp; cfg.flinkSideOutputEnabled ? 1 : 0;
+  const crashLoss = cfg.flinkCheckpointingEnabled ? 0 : -6;
+  const flinkRceRisk = cfg.flinkRestProtected ? 0 : 1;
+
+  const pass =
+    missedHistory === 0 &amp;&amp; hangingHttpStreams === 0 &amp;&amp; ksqlVulns === 0 &amp;&amp;
+    lagAfter10s === 0 &amp;&amp; watermarkStalledByIdleSource === 0 &amp;&amp; normalLateMissed === 0 &amp;&amp;
+    droppedSilently === 0 &amp;&amp; sideOutputCaptured === 1 &amp;&amp;
+    crashLoss === 0 &amp;&amp; flinkRceRisk === 0;
+  return {
+    pass,
+    summary: &#96;thiếuLịchSử=&#36;{missedHistory} | kếtNốiTreo=&#36;{hangingHttpStreams} | lỗHổngKsql=&#36;{ksqlVulns} | lagSau10s=&#36;{lagAfter10s} | treoWatermark=&#36;{watermarkStalledByIdleSource} | hụtTrễThường=&#36;{normalLateMissed} | droppedSilently=&#36;{droppedSilently} | sideOutput=&#36;{sideOutputCaptured} | saiLệchCrash=&#36;{crashLoss} | rceFlink=&#36;{flinkRceRisk}&#96;,
+  };
+}
+
+function check4EventSourcingCqrs(cfg) {
+  const walletEvents = [500000, -150000, 50000, -200000];
+  const expectedBalance = walletEvents.reduce((a, b) =&gt; a + b, 0);
+  let keptEvents = walletEvents;
+  if (cfg.eventLogCleanupPolicy === 'compact') {
+    keptEvents = [walletEvents[walletEvents.length - 1]];
+  } else if (cfg.eventLogRetentionMs !== -1) {
+    keptEvents = walletEvents.slice(1);
+  }
+  const replayedBalance = keptEvents.reduce((a, b) =&gt; a + b, 0);
+  const walletDiff = replayedBalance - expectedBalance;
+  const snapshotLost = cfg.snapshotTopicPolicy === 'compact' ? 0 : 1;
+
+  const staleRead = cfg.readYourOwnWritesGuard ? 0 : 1;
+  const rebuildDowntime = cfg.rebuildStrategy === 'blue_green_new_group' ? 0 : 1;
+  const duplicateEmailsOnReplay = cfg.sideEffectInsideProjection ? 6 : 0;
+
+  const negativeWallet = cfg.writeSideOccStore === 'postgres_occ_outbox' ? 0 : 1;
+  const wastedPartitionScan = cfg.writeSideOccStore === 'postgres_occ_outbox' ? 0 : 5000;
+
+  const pass =
+    walletDiff === 0 &amp;&amp; snapshotLost === 0 &amp;&amp; staleRead === 0 &amp;&amp;
+    rebuildDowntime === 0 &amp;&amp; duplicateEmailsOnReplay === 0 &amp;&amp;
+    negativeWallet === 0 &amp;&amp; wastedPartitionScan === 0;
+  return {
+    pass,
+    summary: &#96;saiLệchVí=&#36;{walletDiff} | mấtSnapshot=&#36;{snapshotLost} | staleRead=&#36;{staleRead} | downtimeRebuild=&#36;{rebuildDowntime} | emailTrùngReplay=&#36;{duplicateEmailsOnReplay} | âmVí=&#36;{negativeWallet} | quétThừa=&#36;{wastedPartitionScan}&#96;,
+  };
+}
+
+console.log('[MÔ PHỎNG CẤU HÌNH — số đếm lỗi mang tính minh hoạ, không phải Kafka thật]');
+console.log('=== Lab 8 (MÃ KHỞI ĐẦU — Ticket LF-801: Streams + Window/Join + ksqlDB/Flink + ES/CQRS) ===');
+const checks = [
+  ['1. Kafka Streams cơ bản: KTable, Repartition, State Store &amp; EOS v2 (8.1)', check1StreamsCore(buildStreamsCoreConfig())],
+  ['2. Cửa sổ thời gian, Suppress &amp; Join đồng phân vùng (8.2)', check2WindowJoin(buildWindowJoinConfig())],
+  ['3. ksqlDB SQL trên luồng &amp; Apache Flink tải cao (8.3)', check3KsqlFlink(buildKsqlFlinkConfig())],
+  ['4. Event Sourcing &amp; CQRS trên Kafka: Retention, Rebuild &amp; OCC (8.4)', check4EventSourcingCqrs(buildEventSourcingCqrsConfig())],
+];
+let passed = 0;
+for (const [name, res] of checks) {
+  if (res.pass) passed++;
+  console.log(&#96;[&#36;{res.pass ? 'PASS' : 'FAIL'}] &#36;{name} -&gt; &#36;{res.summary}&#96;);
+}
+console.log(&#96;TỔNG KẾT: &#36;{passed}/4 kiểm tra ĐẠT (&#36;{(passed * 2).toFixed(1)}/8.0 điểm phần mã; cộng 2.0 điểm Mốc 8 = 10.0)&#96;);</code></pre>
+</details>
+
 <p>Real run output of <code>node chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</code> (measured on the authoring machine: <code>macOS arm64, Node v22.23.3</code> — deterministic configuration simulation with illustrative counters):</p>
 <div class="out">[MÔ PHỎNG CẤU HÌNH — số đếm lỗi mang tính minh hoạ, không phải Kafka thật]
 === Lab 8 (MÃ KHỞI ĐẦU — Ticket LF-801: Streams + Window/Join + ksqlDB/Flink + ES/CQRS) ===
@@ -4898,32 +5105,98 @@ TỔNG KẾT: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.0 đi�
 <p>Watch out for three classic "onion-peeling" traps hidden inside that baseline output! First, in Station 1, cold restore reads look like <code>0</code> only because both persistence and the changelog are turned off — the processor simply threw away 240,000 VND on crash; once you enable the changelog without setting <code>standbyReplicas &gt;= 1</code>, cold restores jump to <code>5</code>, and until you enable <code>exactly_once_v2</code>, the fee skew flips from <code>-240000</code> to <code>+60000</code>. Second, in Station 2, <code>joinTrượtThầm=0</code> looks clean only because <code>lỗiStartCoPart=1</code> (4 vs 6 partitions) already blocked startup with <code>TopologyException</code>! As soon as you fix <code>rightTablePartitions=4</code> without aligning <code>rightTablePartitioner='murmur2'</code> and <code>maxTaskIdleMs &gt; 0</code>, silent join misses immediately surface; likewise, switching to <code>event_time</code> without raising <code>gracePeriodSec &gt;= 20</code> triggers <code>droppedLate=1</code>, and turning on <code>suppressUntilWindowCloses</code> without a heartbeat traps <code>stillBuffered=1</code>. Third, in Station 3, switching to Flink with 12 slots without setting <code>flinkSourceIdleTimeoutSec &gt; 0</code> flips <code>treoWatermark=1</code> because the 8 unassigned source subtasks stall the watermark!</p>
 
 <h3>3. Three-Tier Hints (Try First, Read One Tier at a Time)</h3>
-<p>Attempt all four <code>TODO</code> blocks yourself first. Read Tier 1 only when stuck, then Tier 2, then Tier 3.</p>
+<p>Edit a copy of the starter file and fix the TODO functions yourself first. Open one hint at a time, and only when you are stuck.</p>
 
-<div class="callout ok">
-  <p><strong>💡 Hint Tier 1 — Direction of thought (which lesson &amp; mechanism owns each failure)</strong></p>
-  <ul>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<ul>
     <li><strong>Station 1 (<a href="/courses/kafka/learn?lessonSlug=kafka-8-1-kafka-streams">Lesson 8.1</a>):</strong> Current entity state requires a compacted topic read as a <code>KTable</code>; stateful aggregations grouped by a different field need a repartition step; value-only transforms should never mark the key dirty; active <code>StreamThread</code>s cannot exceed source partition count; and surviving crashes without cold replays or duplicate counts requires persistent <code>state.dir</code>, changelog, warm standby replicas, and <code>exactly_once_v2</code>.</li>
     <li><strong>Station 2 (<a href="/courses/kafka/learn?lessonSlug=kafka-8-2-window-join">Lesson 8.2</a>):</strong> Billing/usage windows must use <code>event_time</code> with a grace period wide enough for out-of-order arrivals (<code>&gt;= 20s</code>) and non-overlapping <code>tumbling</code> buckets; <code>suppress()</code> eliminates duplicate intermediate alerts only if Stream Time keeps advancing via per-partition heartbeats; <code>KStream–KTable</code> joins require identical partition counts (otherwise Kafka Streams fails at startup with <code>TopologyException</code>), matching partitioners/keys (otherwise joins silently miss), plus <code>max.task.idle.ms &gt; 0</code>; and tiny reference tables belong in a <code>GlobalKTable</code>.</li>
     <li><strong>Station 3 (<a href="/courses/kafka/learn?lessonSlug=kafka-8-3-ksqldb-flink">Lesson 8.3</a>):</strong> Materializing a full table in ksqlDB requires reading from <code>earliest</code>; HTTP request/response dashboards call Pull Queries (with API-layer input validation/allowlisting, a least-privilege account, and private port <code>8088</code> — ksqlDB has no prepared-statement bind parameters), not Push Queries; heavy CPU workloads exceeding 4 source partitions belong on Flink (4 active Kafka source subtasks feeding 12 downstream Task Slots via <code>rebalance()</code>/<code>keyBy()</code> plus source idle-timeout); and late data beyond the watermark should route to a DataStream Side Output while checkpoints guard state and port <code>8081</code> stays locked down.</li>
     <li><strong>Station 4 (<a href="/courses/kafka/learn?lessonSlug=kafka-8-4-event-sourcing">Lesson 8.4</a>):</strong> Delta event logs must NEVER use <code>compact</code> — they need <code>delete</code> with infinite retention (<code>-1</code>), reserving <code>compact</code> strictly for full-state snapshots; read-after-write consistency waits for <code>minOffset</code>; zero-downtime rebuilds spin up a Blue/Green consumer group with pure projections (zero email side effects); and per-entity OCC belongs in PostgreSQL + Outbox ahead of Kafka.</li>
   </ul>
-</div>
+</details>
 
-<div class="callout warn">
-  <p><strong>💡 Hint Tier 2 — Exact invariants &amp; parameter targets</strong></p>
-  <ul>
-    <li><strong>Station 1:</strong> Set <code>roomStatusTopicPolicy='compact'</code>, <code>roomStatusMode='ktable'</code>, <code>repartitionByRoomKey=true</code>, <code>transformOp='mapValues'</code>, <code>instances=2</code> and <code>threadsPerInstance=2</code> (4 threads = 4 partitions), <code>stateDirPersistent=true</code>, <code>changelogEnabled=true</code>, <code>standbyReplicas=1</code>, and <code>processingGuarantee='exactly_once_v2'</code>.</li>
-    <li><strong>Station 2:</strong> Set <code>timeSemantics='event_time'</code>, <code>gracePeriodSec=30</code> (must be <code>&gt;= 20</code> to catch the 20s-late <code>E5</code>), <code>windowTypeForBilling='tumbling'</code>, <code>suppressUntilWindowCloses=true</code>, <code>emitHeartbeatOnIdlePartition=true</code>, <code>rightTablePartitions=4</code>, <code>rightTablePartitioner='murmur2'</code>, <code>equipmentRefLookupMode='global_ktable'</code>, and <code>maxTaskIdleMs=5000</code>.</li>
-    <li><strong>Station 3:</strong> Set <code>ksqlAutoOffsetReset='earliest'</code>, <code>ksqlQueryMode='pull_query'</code>, <code>ksqlValidateApiInput=true</code>, <code>ksqlRestExposedPublic=false</code>, <code>engineForHeavyIot='flink'</code>, <code>flinkTaskSlots=12</code> (<code>12 * 500 = 6,000 &gt;= 3,600 ev/s</code> after <code>rebalance()</code>/<code>keyBy()</code>), <code>flinkSourceIdleTimeoutSec=10</code>, <code>flinkOutOfOrdernessSec=15</code> (any value in <code>[10, 30]</code>, e.g., <code>15</code> or <code>20</code>, accepts the 10s normal-jitter record while letting Side Output catch the 45s offline-sensor record), <code>flinkSideOutputEnabled=true</code>, <code>flinkCheckpointingEnabled=true</code>, and <code>flinkRestProtected=true</code>.</li>
-    <li><strong>Station 4:</strong> Set <code>eventLogCleanupPolicy='delete'</code>, <code>eventLogRetentionMs=-1</code>, <code>snapshotTopicPolicy='compact'</code>, <code>readYourOwnWritesGuard=true</code>, <code>rebuildStrategy='blue_green_new_group'</code>, <code>sideEffectInsideProjection=false</code>, and <code>writeSideOccStore='postgres_occ_outbox'</code>.</li>
-  </ul>
-</div>
+<details><summary><strong>Hint 2 of 3 — settings to use and lessons to reread</strong></summary>
+<p>Station 1 comes from <a href="/courses/kafka/learn?lessonSlug=kafka-8-1-kafka-streams">Lesson 8.1</a>, Station 2 from <a href="/courses/kafka/learn?lessonSlug=kafka-8-2-window-join">Lesson 8.2</a>, Station 3 from <a href="/courses/kafka/learn?lessonSlug=kafka-8-3-ksqldb-flink">Lesson 8.3</a> and Station 4 from <a href="/courses/kafka/learn?lessonSlug=kafka-8-4-event-sourcing">Lesson 8.4</a>. These fields map directly to real settings:</p>
+<table>
+  <thead><tr><th>Lab field</th><th>Real setting</th><th>What it decides</th></tr></thead>
+  <tbody>
+    <tr><td><code>roomStatusTopicPolicy</code></td><td><code>cleanup.policy</code></td><td>two values: keep all changes, or keep the last value per key</td></tr>
+    <tr><td><code>processingGuarantee</code></td><td><code>processing.guarantee</code></td><td>the setting that ties state, output and offsets together</td></tr>
+    <tr><td><code>standbyReplicas</code></td><td><code>num.standby.replicas</code></td><td>copies of the state on other instances</td></tr>
+    <tr><td><code>stateDirPersistent</code></td><td><code>state.dir</code></td><td>folder of the RocksDB state store</td></tr>
+    <tr><td><code>gracePeriodSec</code></td><td><code>TimeWindows.ofSizeAndGrace(...)</code></td><td>window size and how long late events are accepted</td></tr>
+    <tr><td><code>suppressUntilWindowCloses</code></td><td><code>Suppressed.untilWindowCloses(...)</code></td><td>one result when the window closes; needs a strict buffer</td></tr>
+    <tr><td><code>maxTaskIdleMs</code></td><td><code>max.task.idle.ms</code></td><td>how long a task waits for the other side of a join</td></tr>
+    <tr><td><code>ksqlAutoOffsetReset</code></td><td><code>SET 'auto.offset.reset'</code></td><td>must be set before you create the table</td></tr>
+    <tr><td><code>flinkOutOfOrdernessSec</code></td><td><code>forBoundedOutOfOrderness(...)</code></td><td>how much delay the watermark accepts</td></tr>
+    <tr><td><code>flinkSourceIdleTimeoutSec</code></td><td><code>withIdleness(...)</code></td><td>ignore a source that has no data</td></tr>
+    <tr><td><code>flinkSideOutputEnabled</code></td><td><code>sideOutputLateData(...)</code></td><td>a separate stream for records that come too late</td></tr>
+    <tr><td><code>eventLogRetentionMs</code></td><td><code>retention.ms</code></td><td>delta log and snapshot need different answers</td></tr>
+    <tr><td><code>writeSideOccStore</code></td><td><code>UNIQUE (aggregate_id, version)</code></td><td>PostgreSQL answers with error 23505</td></tr>
+  </tbody>
+</table>
+</details>
 
-<div class="callout warn">
-  <p><strong>💡 Hint Tier 3 — Final counter checklist before peeking at the reference answer</strong></p>
-  <p>After each edit, run <code>node chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</code> and confirm every line turns <code>[PASS]</code> with zero errors: Station 1 has <code>0</code> lost state, <code>0</code> split rooms, <code>0</code> extra repartitions, <code>0</code> idle threads, <code>0</code> fee skew, and <code>0</code> cold restores; Station 2 has <code>0</code> minute skew, <code>0</code> late drops, <code>alertsSent=1</code>, <code>stillBuffered=0</code>, <code>lỗiStartCoPart=0</code>, <code>joinTrượtThầm=0</code>, and <code>0</code> reference repartitions; Station 3 has <code>0</code> missed history, <code>0</code> hanging streams, <code>0</code> ksql vulns, <code>lagSau10s=0</code>, <code>treoWatermark=0</code>, <code>hụtTrễThường=0</code>, <code>droppedSilently=0</code>, <code>sideOutput=1</code>, <code>0</code> crash loss, and <code>0</code> Flink RCE risk; Station 4 has <code>0</code> wallet skew, <code>0</code> lost snapshots, <code>0</code> stale reads, <code>0</code> rebuild downtime, <code>0</code> replay emails, <code>0</code> negative wallets, and <code>0</code> wasted scans.</p>
-</div>
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>This frame has the right shape but no decisions. Replace each <code>undefined</code> with your value and be ready to explain it in one sentence. As it stands, the checks do not pass.</p>
+<pre><code class="language-javascript">function buildStreamsCoreConfig() {
+  return {
+    roomStatusTopicPolicy: undefined, <span class="tok-comment">// TODO: only the newest status of a room matters: 'compact' | 'delete'</span>
+    roomStatusMode: undefined, <span class="tok-comment">// TODO: a table or a list of changes? 'ktable' | 'kstream'</span>
+    repartitionByRoomKey: undefined, <span class="tok-comment">// TODO: bookings of one room sit in several partitions. Can you count them there?</span>
+    transformOp: undefined, <span class="tok-comment">// TODO: you change only the value: 'mapValues' | 'map'</span>
+    instances: undefined, <span class="tok-comment">// TODO: instances x threads against 4 partitions</span>
+    threadsPerInstance: undefined, <span class="tok-comment">// TODO: see the line above</span>
+    stateDirPersistent: undefined, <span class="tok-comment">// TODO: is /tmp still there after a restart?</span>
+    changelogEnabled: undefined, <span class="tok-comment">// TODO: where does the state come from if the disk is lost?</span>
+    standbyReplicas: undefined, <span class="tok-comment">// TODO: who has a warm copy when an instance dies?</span>
+    processingGuarantee: undefined, <span class="tok-comment">// TODO: 'exactly_once_v2' | 'at_least_once'</span>
+  };
+}
+
+function buildWindowJoinConfig() {
+  return {
+    timeSemantics: undefined, <span class="tok-comment">// TODO: when it happened or when you read it? 'event_time' | 'processing_time'</span>
+    gracePeriodSec: undefined, <span class="tok-comment">// TODO: one event is 20 s late</span>
+    windowTypeForBilling: undefined, <span class="tok-comment">// TODO: may one booking count in two windows? 'tumbling' | 'hopping'</span>
+    suppressUntilWindowCloses: undefined, <span class="tok-comment">// TODO: one alert or one per update?</span>
+    emitHeartbeatOnIdlePartition: undefined, <span class="tok-comment">// TODO: what moves the clock when nobody books?</span>
+    rightTablePartitions: undefined, <span class="tok-comment">// TODO: the left topic has 4</span>
+    rightTablePartitioner: undefined, <span class="tok-comment">// TODO: 'murmur2' | 'legacy_mismatch'</span>
+    equipmentRefLookupMode: undefined, <span class="tok-comment">// TODO: a small table that every instance needs: 'global_ktable' | 'ktable_rekey'</span>
+    maxTaskIdleMs: undefined, <span class="tok-comment">// TODO: 0 or a few seconds? What if the table loads later than the stream?</span>
+  };
+}
+
+function buildKsqlFlinkConfig() {
+  return {
+    ksqlAutoOffsetReset: undefined, <span class="tok-comment">// TODO: 'earliest' | 'latest'</span>
+    ksqlQueryMode: undefined, <span class="tok-comment">// TODO: one HTTP request, one answer: 'pull_query' | 'push_changes'</span>
+    ksqlValidateApiInput: undefined, <span class="tok-comment">// TODO: ksqlDB has no bind parameters</span>
+    ksqlRestExposedPublic: undefined, <span class="tok-comment">// TODO: who may reach port 8088?</span>
+    engineForHeavyIot: undefined, <span class="tok-comment">// TODO: 4 partitions limit one of them: 'flink' | 'kafka_streams'</span>
+    flinkTaskSlots: undefined, <span class="tok-comment">// TODO: slots x 500 events per second must cover 3600</span>
+    flinkSourceIdleTimeoutSec: undefined, <span class="tok-comment">// TODO: some source subtasks have no partition. Who stops them from holding the clock?</span>
+    flinkOutOfOrdernessSec: undefined, <span class="tok-comment">// TODO: accept 10 s of delay, but not much more than 30 s</span>
+    flinkSideOutputEnabled: undefined, <span class="tok-comment">// TODO: where does a record go that is 45 s late?</span>
+    flinkCheckpointingEnabled: undefined, <span class="tok-comment">// TODO: what survives a crash?</span>
+    flinkRestProtected: undefined, <span class="tok-comment">// TODO: what can a stranger upload to port 8081?</span>
+  };
+}
+
+function buildEventSourcingCqrsConfig() {
+  return {
+    eventLogCleanupPolicy: undefined, <span class="tok-comment">// TODO: you need every change, not only the last one: 'delete' | 'compact'</span>
+    eventLogRetentionMs: undefined, <span class="tok-comment">// TODO: which value means keep forever?</span>
+    snapshotTopicPolicy: undefined, <span class="tok-comment">// TODO: here the newest record is enough: 'compact' | 'delete'</span>
+    readYourOwnWritesGuard: undefined, <span class="tok-comment">// TODO: a student books and reloads at once</span>
+    rebuildStrategy: undefined, <span class="tok-comment">// TODO: can users keep reading during a rebuild? 'blue_green_new_group' | 'in_place_truncate'</span>
+    sideEffectInsideProjection: undefined, <span class="tok-comment">// TODO: what happens to emails when you replay from offset 0?</span>
+    writeSideOccStore: undefined, <span class="tok-comment">// TODO: two requests spend the same money: 'postgres_occ_outbox' | 'kafka_direct'</span>
+  };
+}</code></pre>
+</details>
 
 <h3>4. Lab 8 Grading Rubric (10.0 Points Total)</h3>
 <p>Grade your work objectively (or pair-review your PR) against this 10-point rubric combining the four Lab 8 stations (8.0 points) and Project Milestone 8 (2.0 points):</p>
@@ -4960,7 +5233,7 @@ TỔNG KẾT: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.0 đi�
     <tr>
       <td><strong>Project Milestone 8 — Real PG 14 + Disk Suite &amp; Repo Tag</strong></td>
       <td>2.0</td>
-      <td><code>03-moc-8-stream-cqrs-that.ts</code> passes <code>6/6 PASS</code> in <code>safe</code> mode, fails <code>0/6</code> in <code>unsafe</code> mode, catches <code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code> (<code>5/6</code>), plus topology/SQL/DDL/proof committed to your project repo under tag <code>milestone-8</code>.</td>
+      <td><code>tests/stream-cqrs-check.ts</code> passes <code>6/6 PASS</code> in <code>safe</code> mode, fails <code>0/6</code> in <code>unsafe</code> mode, catches <code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code> (<code>5/6</code>), plus topology/SQL/DDL/proof committed to your project repo under tag <code>milestone-8</code>.</td>
     </tr>
   </tbody>
 </table>
@@ -5014,16 +5287,43 @@ TỔNG KẾT: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.0 đi�
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">1. Stream Topology &amp; Streaming SQL</span><span class="lz-v"><code>streams/RoomUsageTopology.java</code> (or <code>streams/ksqldb-room-usage.sql</code> / <code>flink-iot-job.sql</code>): Event-Time Tumbling 1-min window, Grace Period, <code>Suppressed.untilWindowCloses</code>, co-partitioned <code>KTable</code> join, <code>GlobalKTable</code> lookup, and <code>processing.guarantee=exactly_once_v2</code>.</span></div>
   <div class="lz-layer"><span class="lz-k">2. Hybrid Write-Side OCC DDL</span><span class="lz-v"><code>db/milestone-8-occ-events.sql</code>: <code>domain_events</code> with <code>UNIQUE(aggregate_id, version)</code> + B-tree index + <code>outbox_events</code> written in one PostgreSQL transaction so concurrent commands never overdraw balances.</span></div>
-  <div class="lz-layer"><span class="lz-k">3. Real PG 14 + Disk Verification</span><span class="lz-v"><code>chay/kafka-8-5-lab/03-moc-8-stream-cqrs-that.ts</code> runs real PostgreSQL 14 OCC (port <code>20045</code>) + real disk state/checkpoint files in <code>tmp/kafka-8-5-lab/</code> across <code>safe</code>, <code>unsafe</code>, and <code>MUTATION</code> modes.</span></div>
+  <div class="lz-layer"><span class="lz-k">3. Real PG 14 + Disk Verification</span><span class="lz-v"><code>tests/stream-cqrs-check.ts</code> runs real PostgreSQL 14 OCC (port <code>20045</code>) + real disk state/checkpoint files in <code>tmp/kafka-8-5-lab/</code> across <code>safe</code>, <code>unsafe</code>, and <code>MUTATION</code> modes.</span></div>
   <div class="lz-layer"><span class="lz-k">4. Proof Bundle &amp; Git Tag</span><span class="lz-v"><code>docs/milestone-8-streams-cqrs.md</code> (topology diagram, engine choice rationale, Blue/Green rebuild runbook) + <code>docs/milestone-8-proof.txt</code> (Lab 8 <code>4/4 PASS</code> + Milestone 8 <code>6/6 PASS</code>, <code>0/6 unsafe</code>, and <code>MUTATION</code> catch), tagged <code>milestone-8</code>.</span></div>
 </div>
 
-<p><strong>Real End-to-End Verification Script — <code>chay/kafka-8-5-lab/03-moc-8-stream-cqrs-that.ts</code></strong> (requires <code>cong-cu/pg-tam.mjs</code> from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a>; runs directly as TypeScript on <strong>Node 22.18+</strong> — on older Node 22.x add <code>--experimental-strip-types</code>):</p>
+<p><strong>Requirements for <code>tests/stream-cqrs-check.ts</code>.</strong> The script uses a real PostgreSQL 14 and real files on disk. Kafka Streams itself is simulated. CI runs it before every merge.</p>
+<ul>
+  <li>Two requests try to spend <code>150000</code> from a wallet of <code>200000</code>. One succeeds, the other gets <code>BLOCKED_23505</code>, and the balance is <code>50000</code>.</li>
+  <li>Replaying the wallet log gives the exact balance. After a crash the fee total is exact too.</li>
+  <li>The window at 10:00 counts four check-ins, sends one alert and puts one late record into the side output.</li>
+  <li>All four rooms join, and the rebuild sends no email.</li>
+  <li><code>MODE=safe</code> prints <code>6/6</code>, <code>MODE=unsafe</code> prints <code>0/6</code>, and each mutation fails exactly one check.</li>
+</ul>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<ul>
+  <li>Draw the seven check-ins on a time line. Mark the end of the window and the end of the grace period.</li>
+  <li>After a crash you have a total and an offset. What goes wrong if you save only one of them?</li>
+  <li>Both requests read version 1. Who decides which one may write version 2: your code or the database?</li>
+</ul>
+</details>
 
-<pre><code class="language-typescript"><span class="tok-comment">// Excerpt of chay/kafka-8-5-lab/03-moc-8-stream-cqrs-that.ts</span>
-<span class="tok-comment">// Runs REAL PostgreSQL 14.19 (port 20045) for Write-Side OCC + REAL disk State Store/Checkpoint</span>
-<span class="tok-comment">// files in tmp/kafka-8-5-lab/; simulates Kafka Streams Window/Join/Side Output/CQRS Rebuild.</span>
-<span class="tok-comment">// Supports: MODE=safe|unsafe and MUTATION=none|M1_DROP_PG_OCC|M2_NO_GRACE_AND_SUPPRESS|M3_COMPACT_DELTA_LOG|M4_SIDE_EFFECT_REPLAY</span>
+<details><summary><strong>Hint 2 of 3 — APIs and lessons to reread</strong></summary>
+<p>Use <code>UNIQUE (...)</code> and an outbox row in one <code>BEGIN ... COMMIT</code>, <code>fs.writeFileSync</code> and <code>JSON.parse</code>, and <code>Math.floor(t / 60) * 60</code> for the start of a window. Reread <a href="/courses/kafka/learn?lessonSlug=kafka-8-1-kafka-streams">Lesson 8.1</a> for state and recovery, <a href="/courses/kafka/learn?lessonSlug=kafka-8-2-window-join">Lesson 8.2</a> for windows and joins, and <a href="/courses/kafka/learn?lessonSlug=kafka-8-4-event-sourcing">Lesson 8.4</a> for event logs, versions and rebuilds.</p>
+</details>
+
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>The database start, the data and the report are ready. The script stops with a <code>TODO</code> error until you write the eleven parts. It needs PostgreSQL 14 and <code>cong-cu/pg-tam.mjs</code> from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a>, plus Node 22.18 or newer.</p>
+<pre><code class="language-typescript"><span class="tok-comment">// tests/stream-cqrs-check.ts — frame. Real PostgreSQL and real files, simulated Kafka Streams.</span>
+import fs from 'node:fs';
+import path from 'node:path';
+import { batPgTam } from '../cong-cu/pg-tam.mjs';
+
+const MODE = process.env.MODE === 'unsafe' ? 'unsafe' : 'safe';
+const MUTATION = process.env.MUTATION ?? 'none';
+const SAFE = MODE === 'safe';
+const PG_PORT = 20045;
+const TMP_DIR = path.resolve('tmp/kafka-8-5-lab');
+
 const cfg = {
   usePgOccConstraint: SAFE &amp;&amp; MUTATION !== 'M1_DROP_PG_OCC',
   keepInfiniteDeltaLog: SAFE &amp;&amp; MUTATION !== 'M3_COMPACT_DELTA_LOG',
@@ -5032,12 +5332,174 @@ const cfg = {
   coPartitionedJoinAndGlobalRef: SAFE,
   cleanBlueGreenProjection: SAFE &amp;&amp; MUTATION !== 'M4_SIDE_EFFECT_REPLAY',
 };
-<span class="tok-comment">// 1) Real PG 14: 3,000 background events + wallet:SV-201(200,000 VND); two concurrent 150,000 VND</span>
-<span class="tok-comment">//    holds target version=2 -&gt; UNIQUE(aggregate_id, version) blocks REQ_B with SQLSTATE 23505.</span>
-<span class="tok-comment">// 2-6) Verifies infinite delta log vs compact, disk checkpoint recovery, Tumbling 1-min window</span>
-<span class="tok-comment">//      with Grace/Suppress/Side Output, 4p x 4p co-partitioned join + GlobalKTable, and Blue/Green CQRS.</span></code></pre>
 
-<p>Real run output of <code>node chay/kafka-8-5-lab/03-moc-8-stream-cqrs-that.ts</code> (<code>MODE=safe | MUTATION=none</code>, measured on the authoring machine: <code>macOS arm64, PostgreSQL 14.19, Node v22.23.3</code> — disk size/timing on your machine will be similar):</p>
+function hashKey(key: string, parts: number): number {
+  let h = 2166136261;
+  for (let i = 0; i &lt; key.length; i++) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h &gt;&gt;&gt; 0) % parts;
+}
+
+function legacyHashKey(key: string, parts: number): number {
+  let h = 7;
+  for (let i = 0; i &lt; key.length; i++) h = (h * 31 + key.charCodeAt(i)) | 0;
+  return (h &gt;&gt;&gt; 0) % parts;
+}
+
+const timer = setTimeout(() =&gt; {
+  console.error('Quá thời gian 20 giây — tự dừng để tránh treo.');
+  process.exit(1);
+}, 20000);
+timer.unref();
+
+fs.mkdirSync(TMP_DIR, { recursive: true });
+const pg = await batPgTam(PG_PORT, { conf: ['wal_level=logical'] });
+
+try {
+  console.log('[CHẠY THẬT PostgreSQL 14.19 + tệp State Store/Checkpoint trên đĩa | MÔ PHỎNG Kafka Streams/Window/Join/CQRS]');
+  console.log(&#96;=== Mốc dự án 8 (MODE=&#36;{MODE} | MUTATION=&#36;{MUTATION} | PG=&#36;{PG_PORT}) ===&#96;);
+
+  <span class="tok-comment">// CHECK 1: PostgreSQL</span>
+  <span class="tok-comment">// TODO 1: in safe mode, which rule lets only one request create version 2 of a wallet?</span>
+  const uniqueClause = 'CHECK (version &gt; 0)';
+  pg.psql(&#96;
+    CREATE TABLE domain_events (
+      seq BIGSERIAL PRIMARY KEY,
+      aggregate_id TEXT NOT NULL,
+      version INT NOT NULL,
+      event_type TEXT NOT NULL,
+      delta_vnd INT NOT NULL,
+      &#36;{uniqueClause}
+    );
+    CREATE TABLE outbox_events (
+      id BIGSERIAL PRIMARY KEY,
+      aggregate_id TEXT NOT NULL,
+      version INT NOT NULL,
+      event_type TEXT NOT NULL
+    );
+    CREATE INDEX idx_domain_agg_ver ON domain_events (aggregate_id, version);
+    INSERT INTO domain_events (aggregate_id, version, event_type, delta_vnd)
+    SELECT 'wallet:BG-' || g, 1, 'TOPUP', 50000 FROM generate_series(1, 3000) AS g;
+    INSERT INTO domain_events (aggregate_id, version, event_type, delta_vnd) VALUES
+      ('wallet:SV-201', 1, 'DEPOSIT_TOPUP', 200000);
+    ANALYZE domain_events;
+  &#96;);
+
+  const tryHold = (reqName: string): string =&gt; {
+    <span class="tok-comment">// TODO 2: in ONE transaction add version 2 (-150000) to domain_events and one row to outbox_events</span>
+    <span class="tok-comment">// TODO 3: return 'COMMITTED', or 'BLOCKED_23505' when PostgreSQL reports a duplicate key</span>
+    throw new Error('TODO 1-3: tryHold');
+  };
+  const r1 = tryHold('REQ_A');
+  const r2 = tryHold('REQ_B');
+  const balanceStr = pg.psql(&#96;SELECT COALESCE(SUM(delta_vnd), 0) FROM domain_events WHERE aggregate_id = 'wallet:SV-201';&#96;);
+  const outboxCount = Number(pg.psql(&#96;SELECT COUNT(*) FROM outbox_events WHERE aggregate_id = 'wallet:SV-201';&#96;));
+  const plan = pg.psql(&#96;EXPLAIN (COSTS OFF) SELECT version, delta_vnd FROM domain_events WHERE aggregate_id = 'wallet:SV-201' ORDER BY version;&#96;);
+  const balance = Number(balanceStr);
+  const usedIndex = /Index Scan|Bitmap Heap Scan/i.test(plan);
+  const pass1 = r1 === 'COMMITTED' &amp;&amp; r2 === 'BLOCKED_23505' &amp;&amp; balance === 50000 &amp;&amp; outboxCount === 1 &amp;&amp; usedIndex;
+
+  const walletHistory = [
+    { ver: 1, delta: 200000 }, { ver: 2, delta: 300000 }, { ver: 3, delta: -150000 },
+    { ver: 4, delta: 50000 }, { ver: 5, delta: -200000 },
+  ];
+  const expectedWallet = walletHistory.reduce((s, e) =&gt; s + e.delta, 0);
+  <span class="tok-comment">// TODO 4: keep the full history in safe mode; show what compaction leaves in the other mode</span>
+  const retained: typeof walletHistory = [];
+  const replayedWallet = retained.reduce((s, e) =&gt; s + e.delta, 0);
+  const walletDiff = replayedWallet - expectedWallet;
+  const pass2 = walletDiff === 0 &amp;&amp; retained.length === 5;
+
+  const storePath = path.join(TMP_DIR, 'rocksdb-penalty-store.json');
+  const chkPath = path.join(TMP_DIR, 'flink-checkpoint-1.json');
+  const feeEvents = [40000, 60000, 50000, 30000, 70000, 50000];
+  const truthFee = feeEvents.reduce((a, b) =&gt; a + b, 0);
+  const crashAfter = 4;
+  let storeTotal = 0;
+  for (let i = 0; i &lt; crashAfter; i++) storeTotal += feeEvents[i];
+  <span class="tok-comment">// TODO 5: write the total AND the committed offset to storePath, and a checkpoint to chkPath</span>
+  const diskBytes = fs.existsSync(chkPath) ? fs.statSync(chkPath).size : 0;
+  let recoveredTotal = 0;
+  <span class="tok-comment">// TODO 6: after the crash, load the file and add only the events that come after its offset</span>
+  const feeDiff = recoveredTotal - truthFee;
+  const pass3 = feeDiff === 0 &amp;&amp; diskBytes &gt; 0;
+
+  const checkins = [
+    { id: 'C1', room: 'LAB-A101', evSec: 8 },
+    { id: 'C2', room: 'LAB-A101', evSec: 22 },
+    { id: 'C3', room: 'LAB-A101', evSec: 39 },
+    { id: 'C4', room: 'LAB-A101', evSec: 70 },  <span class="tok-comment">// streamTime=70s</span>
+    { id: 'C5', room: 'LAB-A101', evSec: 52 },
+    { id: 'C6', room: 'LAB-A101', evSec: 105 },
+    { id: 'C7', room: 'LAB-A101', evSec: 45 },
+  ];
+  let streamTime = 0;
+  let min0Count = 0;
+  let sideOutput = 0;
+  let droppedSilently = 0;
+  let alertsSent = 0;
+  for (const c of checkins) {
+    if (c.evSec &gt; streamTime) streamTime = c.evSec;
+    <span class="tok-comment">// TODO 7: find the 1-minute window of this event; is it still open when you add 15 s of grace?</span>
+    <span class="tok-comment">// TODO 8: too late: side output in safe mode, a silent drop in the other mode</span>
+    <span class="tok-comment">// TODO 9: one alert when the window closes, not one for every update</span>
+  }
+  const pass4 = min0Count === 4 &amp;&amp; alertsSent === 1 &amp;&amp; sideOutput === 1 &amp;&amp; droppedSilently === 0;
+
+  const rooms = ['LAB-A101', 'LAB-B202', 'LAB-C303', 'LAB-D404'];
+  const rightParts = 4;
+  let matched = 0;
+  <span class="tok-comment">// TODO 10: a room matches only when both sides put it in the same partition (hashKey or legacyHashKey)</span>
+  const partitioner = cfg.coPartitionedJoinAndGlobalRef ? 'murmur2' : 'legacy_mismatch';
+  const refRepartition = cfg.coPartitionedJoinAndGlobalRef ? 0 : rooms.length;
+  const pass5 = matched === 4 &amp;&amp; refRepartition === 0;
+
+  const logEvents = [
+    { offset: 0, room: 'LAB-A101', type: 'BOOKED' },
+    { offset: 1, room: 'LAB-A101', type: 'BOOKED' },
+    { offset: 2, room: 'LAB-A101', type: 'CANCELLED' },
+    { offset: 3, room: 'LAB-A101', type: 'BOOKED' },
+  ];
+  <span class="tok-comment">// TODO 11: build the new read model from offset 0 without sending any email</span>
+  const v2Active = 0;
+  const emailSentDuringRebuild = logEvents.length;
+  const staleRead = 1;
+  const pass6 = v2Active === 2 &amp;&amp; emailSentDuringRebuild === 0 &amp;&amp; staleRead === 0;
+
+  const rows: Array&lt;[string, boolean, string]&gt; = [
+    ['1. PostgreSQL 14 thật — OCC UNIQUE(aggregate_id, version) &amp; Outbox', pass1, &#96;reqA=&#36;{r1} | reqB=&#36;{r2} | sốDư=&#36;{balance} | outbox=&#36;{outboxCount} | indexScan=&#36;{usedIndex}&#96;],
+    ['2. Event Log retention vô hạn vs Compaction phá lịch sử delta', pass2, &#96;sựKiệnCòn=&#36;{retained.length}/5 | sốDưReplay=&#36;{replayedWallet} | saiLệchVí=&#36;{walletDiff}&#96;],
+    ['3. State Store &amp; Checkpoint trên đĩa thật + phục hồi EOS v2', pass3, &#96;chkBytes=&#36;{diskBytes}B | recovered=&#36;{recoveredTotal} | saiLệchPhí=&#36;{feeDiff}&#96;],
+    ['4. Cửa sổ Tumbling 1 phút (Event Time + Grace + Suppress + Side Output)', pass4, &#96;LAB-A101@10:00=&#36;{min0Count} | alertsSent=&#36;{alertsSent} | sideOutput=&#36;{sideOutput} | droppedSilently=&#36;{droppedSilently}&#96;],
+    ['5. Stream-Table Join đồng phân vùng (4p x 4p) &amp; GlobalKTable', pass5, &#96;joinKhớp=&#36;{matched}/4 | rightParts=&#36;{rightParts} | partitioner=&#36;{partitioner} | refRepartition=&#36;{refRepartition}&#96;],
+    ['6. CQRS Read Model Blue/Green Rebuild &amp; Read-Your-Own-Writes', pass6, &#96;v2Active=&#36;{v2Active} | emailTrùngReplay=&#36;{emailSentDuringRebuild} | staleRead=&#36;{staleRead}&#96;],
+  ];
+
+  let passed = 0;
+  for (const [label, ok, detail] of rows) {
+    if (ok) passed++;
+    console.log(&#96;[&#36;{ok ? 'PASS' : 'FAIL'}] &#36;{label} -&gt; &#36;{detail}&#96;);
+  }
+  console.log(&#96;KẾT QUẢ: &#36;{passed}/6 kiểm tra đường ống Stream Processing + CQRS ĐẠT&#96;);
+  console.log(
+    passed === 6
+      ? 'KẾT LUẬN: ĐẠT CHUẨN MỐC 8 (Write Side PG OCC -&gt; Stream Window/Join/State Store -&gt; CQRS Read Model 0 âm ví, 0 mất trạng thái, 0 spam cảnh báo)'
+      : 'KẾT LUẬN: VI PHẠM CHUẨN MỐC 8 (CI chặn merge Pull Request)'
+  );
+} finally {
+  await pg.tat();
+  fs.rmSync(TMP_DIR, { recursive: true, force: true });
+}</code></pre>
+</details>
+
+<p>Run the three cases:</p>
+<pre><code class="language-bash">node tests/stream-cqrs-check.ts
+MODE=unsafe node tests/stream-cqrs-check.ts
+MUTATION=M2_NO_GRACE_AND_SUPPRESS node tests/stream-cqrs-check.ts</code></pre>
+
+<p><strong>Reference result, <code>MODE=safe</code></strong> (your target, from an earlier real run; the file size can differ a little):</p>
 <div class="out">[CHẠY THẬT PostgreSQL 14.19 + tệp State Store/Checkpoint trên đĩa | MÔ PHỎNG Kafka Streams/Window/Join/CQRS]
 === Mốc dự án 8 (MODE=safe | MUTATION=none | PG=20045) ===
 [PASS] 1. PostgreSQL 14 thật — OCC UNIQUE(aggregate_id, version) &amp; Outbox -&gt; reqA=COMMITTED | reqB=BLOCKED_23505 | sốDư=50000 | outbox=1 | indexScan=true
@@ -5049,7 +5511,7 @@ const cfg = {
 KẾT QUẢ: 6/6 kiểm tra đường ống Stream Processing + CQRS ĐẠT
 KẾT LUẬN: ĐẠT CHUẨN MỐC 8 (Write Side PG OCC -&gt; Stream Window/Join/State Store -&gt; CQRS Read Model 0 âm ví, 0 mất trạng thái, 0 spam cảnh báo)</div>
 
-<p>Real run output of <code>MODE=unsafe node chay/kafka-8-5-lab/03-moc-8-stream-cqrs-that.ts</code> (all six checks FAIL immediately — PostgreSQL overdraws to <code>-100000</code>, compaction wipes 4/5 events causing <code>-400000</code> skew, ephemeral disk loses <code>-180000</code>, missing grace/suppress spams <code>2</code> alerts while silently dropping <code>2</code> late check-ins, mismatched <code>legacy_mismatch</code> partitioner on <code>4p x 4p</code> silently misses 2/4 rooms, and rebuild re-sends 4 emails):</p>
+<p><strong>Reference result, <code>MODE=unsafe</code></strong>. The wallet goes below zero, four of five events are lost and four emails are sent again:</p>
 <div class="out">[CHẠY THẬT PostgreSQL 14.19 + tệp State Store/Checkpoint trên đĩa | MÔ PHỎNG Kafka Streams/Window/Join/CQRS]
 === Mốc dự án 8 (MODE=unsafe | MUTATION=none | PG=20045) ===
 [FAIL] 1. PostgreSQL 14 thật — OCC UNIQUE(aggregate_id, version) &amp; Outbox -&gt; reqA=COMMITTED | reqB=COMMITTED | sốDư=-100000 | outbox=2 | indexScan=true
@@ -5061,7 +5523,7 @@ KẾT LUẬN: ĐẠT CHUẨN MỐC 8 (Write Side PG OCC -&gt; Stream Window/Join
 KẾT QUẢ: 0/6 kiểm tra đường ống Stream Processing + CQRS ĐẠT
 KẾT LUẬN: VI PHẠM CHUẨN MỐC 8 (CI chặn merge Pull Request)</div>
 
-<p>Real run output of <code>MUTATION=M2_NO_GRACE_AND_SUPPRESS node chay/kafka-8-5-lab/03-moc-8-stream-cqrs-that.ts</code> (injecting one subtle regression — dropping the grace period, suppress buffer, and Side Output — breaks check #4 cleanly so CI blocks the merge):</p>
+<p><strong>Reference result, <code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code></strong>. Only check 4 fails:</p>
 <div class="out">[CHẠY THẬT PostgreSQL 14.19 + tệp State Store/Checkpoint trên đĩa | MÔ PHỎNG Kafka Streams/Window/Join/CQRS]
 === Mốc dự án 8 (MODE=safe | MUTATION=M2_NO_GRACE_AND_SUPPRESS | PG=20045) ===
 [PASS] 1. PostgreSQL 14 thật — OCC UNIQUE(aggregate_id, version) &amp; Outbox -&gt; reqA=COMMITTED | reqB=BLOCKED_23505 | sốDư=50000 | outbox=1 | indexScan=true
@@ -5073,11 +5535,19 @@ KẾT LUẬN: VI PHẠM CHUẨN MỐC 8 (CI chặn merge Pull Request)</div>
 KẾT QUẢ: 5/6 kiểm tra đường ống Stream Processing + CQRS ĐẠT
 KẾT LUẬN: VI PHẠM CHUẨN MỐC 8 (CI chặn merge Pull Request)</div>
 
+<h4>Common mistakes</h4>
+<ul>
+  <li>Reading the balance first and writing later without a version. Both requests pass the check.</li>
+  <li>Turning on <code>compact</code> for a log of changes. Only the last change of each wallet stays.</li>
+  <li>Closing the window by the clock of your computer. Late events then fall into the wrong minute.</li>
+  <li>Sending emails inside the code that builds the read model. Every rebuild sends them again.</li>
+</ul>
+
 <div class="callout ok">
   <p><strong>🎯 Done when (Milestone 8 acceptance criteria):</strong></p>
   <ul>
     <li>Your modified <code>01-khoi-dau-lab-8.mjs</code> passes <code>4/4 PASS (8.0/8.0)</code> across all four Chapter 8 stations.</li>
-    <li><code>03-moc-8-stream-cqrs-that.ts</code> outputs <code>6/6 PASS</code> in <code>safe</code> mode, <code>0/6</code> in <code>unsafe</code> mode, and catches at least one mutation (e.g., <code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code> or <code>MUTATION=M1_DROP_PG_OCC</code>).</li>
+    <li><code>tests/stream-cqrs-check.ts</code> outputs <code>6/6 PASS</code> in <code>safe</code> mode, <code>0/6</code> in <code>unsafe</code> mode, and catches at least one mutation (e.g., <code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code> or <code>MUTATION=M1_DROP_PG_OCC</code>).</li>
     <li>Your course project repo contains the windowed stream topology (Java Streams or ksqlDB/Flink SQL), PostgreSQL OCC DDL (<code>db/milestone-8-occ-events.sql</code>), and <code>docs/milestone-8-proof.txt</code>, tagged <code>milestone-8</code>.</li>
   </ul>
 </div>
@@ -5168,137 +5638,145 @@ KẾT LUẬN: VI PHẠM CHUẨN MỐC 8 (CI chặn merge Pull Request)</div>
   <strong>Common mistake:</strong> Turning on <code>cleanup.policy=compact</code> on the event-sourcing log "to save disk space", which permanently destroys historical delta events.</li>
 </ol>
 
-<h3>✅ Reference Solution (Read Only After Completing Your Attempt)</h3>
-<p>Compare your edits against <code>chay/kafka-8-5-lab/02-loi-giai-lab-8.mjs</code> — every failure counter across all four stations drops to zero:</p>
+<h3>✅ Self-check: requirements, pass criteria and common mistakes</h3>
+<p>LabFlow is your own project, so this lesson gives you requirements, reference numbers and hints, not a finished solution. Your proof is a run on your machine that meets the criteria below.</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// Excerpt of chay/kafka-8-5-lab/02-loi-giai-lab-8.mjs (all 4 stations fixed)</span>
-function buildStreamsCoreConfig() {
-  return {
-    roomStatusTopicPolicy: 'compact', roomStatusMode: 'ktable',
-    repartitionByRoomKey: true, transformOp: 'mapValues',
-    instances: 2, threadsPerInstance: 2,
-    stateDirPersistent: true, changelogEnabled: true,
-    standbyReplicas: 1, processingGuarantee: 'exactly_once_v2',
-  };
-}
+<h4>Requirements and pass criteria</h4>
+<table>
+  <thead><tr><th>Station</th><th>Requirement</th><th>Pass when the report shows</th></tr></thead>
+  <tbody>
+    <tr><td>Station 1</td><td>The room table is right, one room is counted in one place, no idle thread, exact fees after a crash</td><td>every counter <code>0</code></td></tr>
+    <tr><td>Station 2</td><td>Late events are counted, one alert per window, every room joins</td><td><code>alertsSent=1</code>, every other counter <code>0</code></td></tr>
+    <tr><td>Station 3</td><td>Full history, safe HTTP queries, no lag, late data is kept</td><td><code>lagSau10s=0</code>, <code>sideOutput=1</code>, every other counter <code>0</code></td></tr>
+    <tr><td>Station 4</td><td>Exact balance after a replay, no stale read, no downtime, no repeated email, no negative wallet</td><td>every counter <code>0</code></td></tr>
+  </tbody>
+</table>
 
-function buildWindowJoinConfig() {
-  return {
-    timeSemantics: 'event_time', gracePeriodSec: 30,
-    windowTypeForBilling: 'tumbling', suppressUntilWindowCloses: true,
-    emitHeartbeatOnIdlePartition: true, rightTablePartitions: 4,
-    rightTablePartitioner: 'murmur2',
-    equipmentRefLookupMode: 'global_ktable', maxTaskIdleMs: 5000,
-  };
-}
+<p>Run your edited copy:</p>
+<pre><code class="language-bash">node chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</code></pre>
 
-function buildKsqlFlinkConfig() {
-  return {
-    ksqlAutoOffsetReset: 'earliest', ksqlQueryMode: 'pull_query',
-    ksqlValidateApiInput: true, ksqlRestExposedPublic: false,
-    engineForHeavyIot: 'flink', flinkTaskSlots: 12,
-    flinkSourceIdleTimeoutSec: 10, flinkOutOfOrdernessSec: 15,
-    flinkSideOutputEnabled: true, flinkCheckpointingEnabled: true,
-    flinkRestProtected: true,
-  };
-}
-
-function buildEventSourcingCqrsConfig() {
-  return {
-    eventLogCleanupPolicy: 'delete', eventLogRetentionMs: -1,
-    snapshotTopicPolicy: 'compact', readYourOwnWritesGuard: true,
-    rebuildStrategy: 'blue_green_new_group', sideEffectInsideProjection: false,
-    writeSideOccStore: 'postgres_occ_outbox',
-  };
-}</code></pre>
-
-<p>Real run output of <code>node chay/kafka-8-5-lab/02-loi-giai-lab-8.mjs</code> (measured on the authoring machine: <code>macOS arm64, Node v22.23.3</code>):</p>
+<p><strong>Reference result</strong> (from an earlier real run, Node.js, macOS arm64; use it to compare, your numbers may differ where the note says so):</p>
 <div class="out">[MÔ PHỎNG CẤU HÌNH — số đếm lỗi mang tính minh hoạ, không phải Kafka thật]
-=== Lab 8 (LỜI GIẢI THAM KHẢO — Ticket LF-801: Streams + Window/Join + ksqlDB/Flink + ES/CQRS) ===
+=== Lab 8 (MÃ KHỞI ĐẦU — Ticket LF-801: Streams + Window/Join + ksqlDB/Flink + ES/CQRS) ===
 [PASS] 1. Kafka Streams cơ bản: KTable, Repartition, State Store &amp; EOS v2 (8.1) -&gt; mấtTrạngThái=0 | saiKTable=0 | phòngVỡMảnh=0 | repartitionThừa=0 | threadThừa=0 | saiLệchPhí=0 | restoreNguội=0
 [PASS] 2. Cửa sổ thời gian, Suppress &amp; Join đồng phân vùng (8.2) -&gt; lệchPhút=0 | droppedLate=0 | đếmTrùngHop=0 | alertsSent=1 | stillBuffered=0 | lỗiStartCoPart=0 | joinTrượtThầm=0 | refRepartition=0
 [PASS] 3. ksqlDB SQL trên luồng &amp; Apache Flink tải cao (8.3) -&gt; thiếuLịchSử=0 | kếtNốiTreo=0 | lỗHổngKsql=0 | lagSau10s=0 | treoWatermark=0 | hụtTrễThường=0 | droppedSilently=0 | sideOutput=1 | saiLệchCrash=0 | rceFlink=0
 [PASS] 4. Event Sourcing &amp; CQRS trên Kafka: Retention, Rebuild &amp; OCC (8.4) -&gt; saiLệchVí=0 | mấtSnapshot=0 | staleRead=0 | downtimeRebuild=0 | emailTrùngReplay=0 | âmVí=0 | quétThừa=0
 TỔNG KẾT: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 8 = 10.0)</div>
+<p>The counters are illustrative numbers from a simulation. More than one value can pass, for example any grace period of 20 seconds or more.</p>
 
-<p><strong>Production Blueprints &amp; Real Kafka Streams Exercise (<code>TopologyTestDriver</code> + Application Reset) for your Milestone 8 repository</strong> <em>(not executed inside this lesson because the authoring machine has no cached Kafka/Flink Maven jars or running broker — run <code>mvn test</code> on your machine with zero broker required for <code>TopologyTestDriver</code>, and run the CLI reset against your Apache Kafka 4.4.0 container from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a>; equivalent window, join, state-store, and PostgreSQL OCC invariants were verified live above in <code>02-loi-giai-lab-8.mjs</code> and <code>03-moc-8-stream-cqrs-that.ts</code>)</em>:</p>
+<p><strong>Now with the real tools.</strong> <code>RoomUsageTopologyTest</code> below is your acceptance test. It uses <code>kafka-streams-test-utils</code> 4.4.0 and needs no broker. It fails until <code>RoomUsageTopology.build()</code> is right. Run it with <code>mvn test</code>. It was not run while writing this lesson, because the Kafka and Flink libraries are not on that machine.</p>
 
-<pre><code class="language-java"><span class="tok-comment">// 1) streams/RoomUsageTopology.java (Apache Kafka 4.4.0 Streams DSL — Java / Spring Boot)</span>
-<span class="tok-comment">// Key properties: processing.guarantee=exactly_once_v2, num.standby.replicas=1,</span>
-<span class="tok-comment">//                 state.dir=/var/lib/kafka-streams, max.task.idle.ms=5000</span>
-StreamsBuilder builder = new StreamsBuilder();
+<details><summary><strong>Acceptance test: RoomUsageTopologyTest.java</strong></summary>
+<pre><code class="language-java"><span class="tok-comment">// 2) RoomUsageTopologyTest.java — the acceptance test for your topology. No broker needed.</span>
+class RoomUsageTopologyTest {
+  @Test
+  void onlyOneAlertWhenTheWindowCloses() {
+    Properties props = new Properties();
+    props.put(StreamsConfig.APPLICATION_ID_CONFIG, "labflow-room-usage-test");
+    props.put(StreamsConfig.BOOTSTRAP_SERVERS_CONFIG, "dummy:9092");
 
-<span class="tok-comment">// Co-partitioned KTable (4 partitions, compacted) + small GlobalKTable (0 repartition)</span>
-KTable&lt;String, RoomInfo&gt; roomsTable = builder.table("labflow.rooms.state", Consumed.with(Serdes.String(), roomSerde));
-GlobalKTable&lt;String, EquipmentRef&gt; equipmentRef = builder.globalTable("labflow.equipment.ref", Consumed.with(Serdes.String(), equipSerde));
+    try (TopologyTestDriver driver = new TopologyTestDriver(RoomUsageTopology.build(), props)) {
+      TestInputTopic&lt;String, String&gt; in = driver.createInputTopic(
+          "labflow.checkins.by-room", Serdes.String().serializer(), Serdes.String().serializer());
+      TestOutputTopic&lt;Windowed&lt;String&gt;, Long&gt; out = driver.createOutputTopic(
+          "labflow.room.crowding.alerts",
+          WindowedSerdes.timeWindowedSerdeFrom(String.class, 60_000L).deserializer(),
+          Serdes.Long().deserializer());
 
-KStream&lt;String, CheckInEvent&gt; byRoom = builder
-    .stream("labflow.checkins.events", Consumed.with(Serdes.String(), checkInSerde))
-    .selectKey((bookingId, ev) -&gt; ev.roomId(), Named.as("rekey-by-room"))
-    .repartition(Repartitioned.with(Serdes.String(), checkInSerde).withName("checkins-by-room").withNumberOfPartitions(4));
+      Instant t0 = Instant.parse("2026-10-15T10:00:00Z");
+      in.pipeInput("LAB-A101", "C1", t0.plusSeconds(10));
+      in.pipeInput("LAB-A101", "C2", t0.plusSeconds(25));
+      in.pipeInput("LAB-A101", "C3", t0.plusSeconds(40));
+      assertTrue(out.isEmpty()); <span class="tok-comment">// Suppressed: 0 premature alerts while window [10:00..10:01) is still open</span>
 
-<span class="tok-comment">// Enrich via GlobalKTable (no repartition) + co-partitioned KTable join</span>
-KStream&lt;String, EnrichedCheckIn&gt; enriched = byRoom
-    .leftJoin(equipmentRef, (roomId, ev) -&gt; ev.equipmentId(), EnrichedCheckIn::withEquip)
-    .leftJoin(roomsTable, EnrichedCheckIn::withRoomCap, Joined.with(Serdes.String(), enrichedSerde, roomSerde));
+      in.pipeInput("LAB-A101", "C4", t0.plusSeconds(80)); <span class="tok-comment">// Stream Time = 10:01:20 (&lt; 10:01:30 close)</span>
+      in.pipeInput("LAB-A101", "C5-late-20s", t0.plusSeconds(50)); <span class="tok-comment">// 20s past end, inside 30s grace -&gt; count=4</span>
+      assertTrue(out.isEmpty()); <span class="tok-comment">// Still buffered until Stream Time passes windowEnd + grace (10:01:30)</span>
 
-<span class="tok-comment">// 1-min Event-Time Tumbling Window + 30s Grace + Suppress (strict buffer: shutDownWhenFull or unbounded)</span>
-<span class="tok-comment">// Note: emitEarlyWhenFull() returns EagerBufferConfig and does NOT compile with untilWindowCloses!</span>
-enriched.groupByKey(Grouped.with(Serdes.String(), enrichedSerde))
-    .windowedBy(TimeWindows.ofSizeAndGrace(Duration.ofMinutes(1), Duration.ofSeconds(30)))
-    .count(Named.as("count-room-1m"), Materialized.as("room-usage-1m-store"))
-    .suppress(Suppressed.untilWindowCloses(Suppressed.BufferConfig.maxBytes(16 * 1024 * 1024).shutDownWhenFull()))
-    .toStream()
-    .filter((winKey, count) -&gt; count &gt;= 3)
-    .to("labflow.room.crowding.alerts",
-        Produced.with(WindowedSerdes.timeWindowedSerdeFrom(String.class, 60_000L), Serdes.Long()));</code></pre>
+      in.pipeInput("LAB-A101", "HB", t0.plusSeconds(91)); <span class="tok-comment">// Heartbeat pushes Stream Time to 10:01:31 -&gt; flushes ONCE!</span>
+      List&lt;KeyValue&lt;Windowed&lt;String&gt;, Long&gt;&gt; alerts = out.readKeyValuesToList();
+      assertEquals(1, alerts.size());
+      assertEquals("LAB-A101", alerts.get(0).key.key());
+      assertEquals(4L, alerts.get(0).value);
 
-<pre><code class="language-java"><span class="tok-comment">// 2) Real Kafka Streams Exercise — RoomUsageTopologyTest.java (JUnit 5 + kafka-streams-test-utils 4.4.0)</span>
-<span class="tok-comment">// Zero broker needed! Runs real Kafka Streams Tumbling(1m) + Grace(30s) + Suppress + Heartbeat via mvn test.</span>
-StreamsBuilder builder = new StreamsBuilder();
-builder.stream("labflow.checkins.by-room", Consumed.with(Serdes.String(), Serdes.String()))
-    .groupByKey(Grouped.with(Serdes.String(), Serdes.String()))
-    .windowedBy(TimeWindows.ofSizeAndGrace(Duration.ofMinutes(1), Duration.ofSeconds(30)))
-    .count(Named.as("count-room-1m"), Materialized.as("room-usage-1m-store"))
-    .suppress(Suppressed.untilWindowCloses(Suppressed.BufferConfig.maxBytes(16 * 1024 * 1024).shutDownWhenFull()))
-    .toStream()
-    .filter((winKey, count) -&gt; count &gt;= 3)
-    .to("labflow.room.crowding.alerts",
-        Produced.with(WindowedSerdes.timeWindowedSerdeFrom(String.class, 60_000L), Serdes.Long()));
+      in.pipeInput("LAB-A101", "C6-too-late", t0.plusSeconds(45)); <span class="tok-comment">// Past grace -&gt; dropped (check dropped-records-total)</span>
+      assertTrue(out.isEmpty());
+    }
+  }
+}</code></pre>
+</details>
 
-Properties props = new Properties();
-props.put(StreamsConfig.APPLICATION_ID_CONFIG, "labflow-room-usage-test");
-props.put(StreamsConfig.BOOTSTRAP_SERVERS_CONFIG, "dummy:9092");
+<details><summary><strong>Frames: topology, ksqlDB and Flink SQL, Flink side output, DDL, with TODOs</strong></summary>
+<p>These frames need your own Kafka cluster and installed client packages, so they were not run while writing this lesson. Each <code>TODO</code> is one decision you already made in the simulation.</p>
+<p>Flink SQL drops records that come after the watermark, so late records need the DataStream API. The delta log keeps everything (<code>delete</code> with no time limit), and only the snapshot topic is compacted.</p>
+<pre><code class="language-java"><span class="tok-comment">// 1) streams/RoomUsageTopology.java</span>
+public final class RoomUsageTopology {
 
-try (TopologyTestDriver driver = new TopologyTestDriver(builder.build(), props)) {
-  TestInputTopic&lt;String, String&gt; in = driver.createInputTopic(
-      "labflow.checkins.by-room", Serdes.String().serializer(), Serdes.String().serializer());
-  TestOutputTopic&lt;Windowed&lt;String&gt;, Long&gt; out = driver.createOutputTopic(
-      "labflow.room.crowding.alerts",
-      WindowedSerdes.timeWindowedSerdeFrom(String.class, 60_000L).deserializer(),
-      Serdes.Long().deserializer());
+  <span class="tok-comment">// TODO 1: settings: guarantee, standby copies, state folder, and how long a join waits</span>
+  public static Properties settings() {
+    throw new UnsupportedOperationException("TODO");
+  }
 
-  Instant t0 = Instant.parse("2026-10-15T10:00:00Z");
-  in.pipeInput("LAB-A101", "C1", t0.plusSeconds(10));
-  in.pipeInput("LAB-A101", "C2", t0.plusSeconds(25));
-  in.pipeInput("LAB-A101", "C3", t0.plusSeconds(40));
-  assertTrue(out.isEmpty()); <span class="tok-comment">// Suppressed: 0 premature alerts while window [10:00..10:01) is still open</span>
-
-  in.pipeInput("LAB-A101", "C4", t0.plusSeconds(80)); <span class="tok-comment">// Stream Time = 10:01:20 (&lt; 10:01:30 close)</span>
-  in.pipeInput("LAB-A101", "C5-late-20s", t0.plusSeconds(50)); <span class="tok-comment">// 20s past end, inside 30s grace -&gt; count=4</span>
-  assertTrue(out.isEmpty()); <span class="tok-comment">// Still buffered until Stream Time passes windowEnd + grace (10:01:30)</span>
-
-  in.pipeInput("LAB-A101", "HB", t0.plusSeconds(91)); <span class="tok-comment">// Heartbeat pushes Stream Time to 10:01:31 -&gt; flushes ONCE!</span>
-  List&lt;KeyValue&lt;Windowed&lt;String&gt;, Long&gt;&gt; alerts = out.readKeyValuesToList();
-  assertEquals(1, alerts.size());
-  assertEquals("LAB-A101", alerts.get(0).key.key());
-  assertEquals(4L, alerts.get(0).value);
-
-  in.pipeInput("LAB-A101", "C6-too-late", t0.plusSeconds(45)); <span class="tok-comment">// Past grace -&gt; dropped (check dropped-records-total)</span>
-  assertTrue(out.isEmpty());
+  public static Topology build() {
+    StreamsBuilder builder = new StreamsBuilder();
+    <span class="tok-comment">// TODO 2: read labflow.checkins.by-room, group by key</span>
+    <span class="tok-comment">// TODO 3: 1-minute window with 30 s of grace, then count</span>
+    <span class="tok-comment">// TODO 4: one result when the window closes. Why does emitEarlyWhenFull() not compile here?</span>
+    <span class="tok-comment">// TODO 5: keep counts of 3 or more and write them to labflow.room.crowding.alerts</span>
+    <span class="tok-comment">// TODO 6, later: read labflow.checkins.events, change the key to roomId, repartition to 4, join the room table and the equipment table</span>
+    throw new UnsupportedOperationException("TODO");
+  }
 }</code></pre>
 
-<pre><code class="language-bash"><span class="tok-comment"># 3) Rebuilding a real Kafka Streams app from offset 0 (Apache Kafka 4.4.0 container from Lesson 0.2)</span>
+<pre><code class="language-sql"><span class="tok-comment">-- 3) streams/room-usage.sql (ksqlDB, then Flink SQL)</span>
+<span class="tok-comment">-- [ksqlDB] TODO 1: which offset setting must come BEFORE the table is created?</span>
+<span class="tok-comment">-- TODO 2: CREATE TABLE room_usage_1m: 1-minute tumbling window, 30 s grace, count per room_id, only the final result</span>
+<span class="tok-comment">-- TODO 3: the pull query of the dashboard. Where do you validate room_id, since there are no bind parameters?</span>
+
+<span class="tok-comment">-- [Flink SQL] TODO 4: parallelism, checkpoint interval and the idle timeout of the source</span>
+CREATE TABLE iot_vibration (
+  room_id STRING,
+  rms DOUBLE,
+  event_ts TIMESTAMP(3)
+  <span class="tok-comment">-- TODO 5: a watermark that accepts normal network delay</span>
+) WITH (
+  'connector' = 'kafka',
+  'topic' = 'labflow.iot.vibration'
+  <span class="tok-comment">-- TODO 6: servers, group, start position and format</span>
+);
+<span class="tok-comment">-- TODO 7: count per room and minute with TUMBLE(...)</span></code></pre>
+
+<pre><code class="language-java"><span class="tok-comment">// 4) streams/IotSideOutputJob.java</span>
+public final class IotSideOutputJob {
+
+  static final OutputTag&lt;IotEvent&gt; LATE = new OutputTag&lt;IotEvent&gt;("late-iot-events") {};
+
+  static void build(StreamExecutionEnvironment env, KafkaSource&lt;IotEvent&gt; source, Sink&lt;IotEvent&gt; lateSink) {
+    <span class="tok-comment">// TODO 1: a watermark strategy that accepts normal delay and ignores idle subtasks</span>
+    <span class="tok-comment">// TODO 2: 4 partitions, 12 slots: how do you spread the work after the source?</span>
+    <span class="tok-comment">// TODO 3: key by room, 1-minute event-time window, send late records to LATE</span>
+    <span class="tok-comment">// TODO 4: write the LATE stream to lateSink</span>
+    throw new UnsupportedOperationException("TODO");
+  }
+}</code></pre>
+
+<pre><code class="language-sql"><span class="tok-comment">-- 5) db/milestone-8-occ-events.sql (PostgreSQL 14+)</span>
+CREATE TABLE domain_events (
+  seq BIGSERIAL PRIMARY KEY,
+  aggregate_id TEXT NOT NULL,
+  version INT NOT NULL CHECK (version &gt; 0),
+  event_type TEXT NOT NULL,
+  delta_vnd INT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  <span class="tok-comment">-- TODO 1: one rule that makes a double spend impossible</span>
+);
+<span class="tok-comment">-- TODO 2: outbox_events, written in the same transaction</span>
+<span class="tok-comment">-- TODO 3: the query that rebuilds one wallet. Does it use an index? Check with EXPLAIN</span></code></pre>
+</details>
+
+<p><strong>Rebuild from offset 0.</strong> Stop every instance first, look at the dry run, and only then remove <code>--dry-run</code>:</p>
+<pre><code class="language-bash"><span class="tok-comment"># Rebuilding a real Kafka Streams app from offset 0 (Apache Kafka 4.4.0 container from Lesson 0.2)</span>
 <span class="tok-comment"># Step 1: Stop ALL running instances of application.id=labflow-room-usage first!</span>
 <span class="tok-comment"># Step 2: Preview (--dry-run), then remove --dry-run to reset input offsets &amp; delete internal topics:</span>
 docker exec -it kafka /opt/kafka/bin/kafka-streams-application-reset.sh &#92;
@@ -5310,80 +5788,19 @@ docker exec -it kafka /opt/kafka/bin/kafka-streams-application-reset.sh &#92;
 <span class="tok-comment"># Step 3: Clean local RocksDB state.dir on every node (or call KafkaStreams#cleanUp()) before restarting:</span>
 rm -rf /var/lib/kafka-streams/labflow-room-usage</code></pre>
 
-<pre><code class="language-sql">-- 4) streams/ksqldb-and-flink-blueprints.sql (Streaming SQL — ksqlDB &amp; Apache Flink SQL)
--- [ksqlDB] Always set earliest BEFORE creating a persistent materialized table
-SET 'auto.offset.reset' = 'earliest';
-CREATE TABLE room_usage_1m AS
-  SELECT room_id, WINDOWSTART AS win_start, COUNT(*) AS checkins
-  FROM checkins_stream
-  WINDOW TUMBLING (SIZE 1 MINUTE, GRACE PERIOD 30 SECONDS)
-  GROUP BY room_id
-  EMIT FINAL;
--- Dashboard HTTP endpoint validates/allowlists room_id &amp; timestamp at the API layer (ksqlDB has no
--- prepared-statement bind params), connects via least-privilege account on private port 8088, and runs:
--- SELECT checkins FROM room_usage_1m WHERE room_id = 'LAB-A101' AND WINDOWSTART = 1766890800000;
-
--- [Apache Flink SQL] Kafka Source requires 'format' + 'scan.startup.mode'; idle-timeout prevents unassigned
--- source subtasks (when parallelism=12 &gt; 4 partitions) from stalling Event-Time Watermarks.
--- NOTE: Flink SQL Window TVF drops post-watermark late records — it has NO Side Output (use DataStream API below!).
-SET 'parallelism.default' = '12';
-SET 'execution.checkpointing.interval' = '30s';
-SET 'execution.checkpointing.mode' = 'EXACTLY_ONCE';
-SET 'table.exec.source.idle-timeout' = '10s';
-CREATE TABLE iot_vibration (
-  room_id STRING, rms DOUBLE, event_ts TIMESTAMP(3),
-  WATERMARK FOR event_ts AS event_ts - INTERVAL '15' SECOND
-) WITH (
-  'connector' = 'kafka',
-  'topic' = 'labflow.iot.vibration',
-  'properties.bootstrap.servers' = 'kafka:9092',
-  'properties.group.id' = 'labflow-flink-iot',
-  'scan.startup.mode' = 'earliest-offset',
-  'format' = 'json'
-);
-SELECT window_start, room_id, COUNT(*) AS spikes
-FROM TABLE(TUMBLE(TABLE iot_vibration, DESCRIPTOR(event_ts), INTERVAL '1' MINUTE))
-GROUP BY window_start, window_end, room_id;</code></pre>
-
-<pre><code class="language-java"><span class="tok-comment">// 5) streams/IotSideOutputJob.java (Apache Flink DataStream API — required for Side Output + rebalance)</span>
-<span class="tok-comment">// KafkaSource reads 4 partitions (4 active source subtasks); withIdleness(10s) prevents idle subtasks</span>
-<span class="tok-comment">// from stalling watermarks; rebalance()/keyBy() fans heavy processing across all 12 Task Slots.</span>
-OutputTag&lt;IotEvent&gt; lateTag = new OutputTag&lt;IotEvent&gt;("late-iot-events") {};
-
-DataStream&lt;IotEvent&gt; stream = env.fromSource(
-    kafkaSource,
-    WatermarkStrategy.&lt;IotEvent&gt;forBoundedOutOfOrderness(Duration.ofSeconds(15))
-        .withIdleness(Duration.ofSeconds(10))
-        .withTimestampAssigner((ev, ts) -&gt; ev.eventTsMillis()),
-    "iot-kafka-source"
-).rebalance(); <span class="tok-comment">// fans out to parallelism=12 downstream slots</span>
-
-SingleOutputStreamOperator&lt;RoomSpikeCount&gt; windowed = stream
-    .keyBy(IotEvent::roomId)
-    .window(TumblingEventTimeWindows.of(Duration.ofMinutes(1)))
-    .sideOutputLateData(lateTag) <span class="tok-comment">// captures 45s-late offline sensor records instead of silent drops</span>
-    .aggregate(new SpikeCountAggregator());
-
-windowed.getSideOutput(lateTag).sinkTo(lateEventsDlqSink);</code></pre>
-
-<pre><code class="language-sql">-- 6) db/milestone-8-occ-events.sql + Node.js/TypeScript Read-Side Guard (PostgreSQL 14+)
-CREATE TABLE domain_events (
-  seq BIGSERIAL PRIMARY KEY,
-  aggregate_id TEXT NOT NULL,
-  version INT NOT NULL CHECK (version &gt; 0),
-  event_type TEXT NOT NULL,
-  delta_vnd INT NOT NULL,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  UNIQUE (aggregate_id, version) -- Per-entity OCC: blocks concurrent double-spend with SQLSTATE 23505
-);
-CREATE INDEX idx_domain_events_agg_ver ON domain_events (aggregate_id, version);
--- Event Log topic (infinite delta history): cleanup.policy=delete, retention.ms=-1, retention.bytes=-1
--- Snapshot topic (latest full balance):     cleanup.policy=compact</code></pre>
+<h4>Common mistakes</h4>
+<ul>
+  <li>Fixing one setting and stopping there. Several faults hide behind another one, so run the grader after each change.</li>
+  <li>Using <code>map()</code> when only the value changes. Kafka Streams then repartitions for nothing.</li>
+  <li>Joining two topics with different partition counts. The application does not start.</li>
+  <li>Forgetting the heartbeat. A suppressed window stays closed until a newer event arrives.</li>
+  <li>Giving the event log and the snapshot topic the same clean-up policy.</li>
+</ul>
 
 <h3>🚀 Stretch Challenges</h3>
 <ul>
-  <li><strong>Stretch 1 — Test all four Milestone 8 mutations:</strong> run <code>03-moc-8-stream-cqrs-that.ts</code> with <code>MUTATION=M1_DROP_PG_OCC</code>, <code>MUTATION=M3_COMPACT_DELTA_LOG</code>, and <code>MUTATION=M4_SIDE_EFFECT_REPLAY</code> — verify each mutation trips its exact target check (<code>5/6</code>) while leaving the other five green.</li>
-  <li><strong>Stretch 2 — Add Session Window merging to Milestone 8:</strong> extend <code>03-moc-8-stream-cqrs-that.ts</code> with a 7th check computing a 30-second inactivity Session Window over student LabFlow portal clicks, proving that a late middle click merges two separate sessions into one (<code>sessionMerges=1</code>).</li>
+  <li><strong>Stretch 1 — Test all four Milestone 8 mutations:</strong> run <code>tests/stream-cqrs-check.ts</code> with <code>MUTATION=M1_DROP_PG_OCC</code>, <code>MUTATION=M3_COMPACT_DELTA_LOG</code>, and <code>MUTATION=M4_SIDE_EFFECT_REPLAY</code> — verify each mutation trips its exact target check (<code>5/6</code>) while leaving the other five green.</li>
+  <li><strong>Stretch 2 — Add Session Window merging to Milestone 8:</strong> extend <code>tests/stream-cqrs-check.ts</code> with a 7th check computing a 30-second inactivity Session Window over student LabFlow portal clicks, proving that a late middle click merges two separate sessions into one (<code>sessionMerges=1</code>).</li>
   <li><strong>Stretch 3 — Node.js Read-Your-Own-Writes API guard:</strong> write a small Express/TypeScript middleware that accepts an <code>X-Min-Offset</code> header returned by the Write API and polls your CQRS Read Model's <code>last_applied_offset</code> (with a 2-second timeout) before returning <code>200 OK</code> so users never see <code>404 STALE_READ</code> right after booking a lab room.</li>
 </ul>
 
@@ -5392,11 +5809,11 @@ CREATE INDEX idx_domain_events_agg_ver ON domain_events (aggregate_id, version);
   <ol>
     <li>Run <code>node chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</code> and record the baseline <code>0/4 kiểm tra ĐẠT</code> illustrative counters across all four stations.</li>
     <li>Fix only the four <code>TODO</code> functions in <code>chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</code> one station at a time (notice the "onion-peeling" traps in Stations 1, 2, and 3!) until all four pass (<code>4/4 kiểm tra ĐẠT</code>, <code>8.0/8.0</code>).</li>
-    <li>Run <code>node chay/kafka-8-5-lab/03-moc-8-stream-cqrs-that.ts</code> on <strong>Node 22.18+</strong> (on older Node 22.x add <code>--experimental-strip-types</code>; requires PostgreSQL 14 + <code>cong-cu/pg-tam.mjs</code> from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a>) in three modes: default (<code>safe</code>), <code>MODE=unsafe</code>, and <code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code>. Save all three outputs into <code>docs/milestone-8-proof.txt</code> in your course project repo.</li>
+    <li>Finish <code>tests/stream-cqrs-check.ts</code>, then run it on <strong>Node 22.18+</strong> (on older Node 22.x add <code>--experimental-strip-types</code>; requires PostgreSQL 14 + <code>cong-cu/pg-tam.mjs</code> from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a>) in three modes: default (<code>safe</code>), <code>MODE=unsafe</code>, and <code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code>. Save all three outputs into <code>docs/milestone-8-proof.txt</code> in your course project repo.</li>
     <li>Add <code>RoomUsageTopologyTest.java</code> (using <code>kafka-streams-test-utils</code> 4.4.0 — no broker needed) to your Java/Spring module and run <code>mvn test</code> to verify real Tumbling + 30s Grace + <code>Suppressed.untilWindowCloses</code> + heartbeat flushing, then test <code>kafka-streams-application-reset.sh --dry-run</code> against your Kafka 4.4.0 Docker container from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a>.</li>
     <li>Commit your Milestone 8 stream topology, <code>TopologyTestDriver</code> test, PostgreSQL OCC DDL (<code>db/milestone-8-occ-events.sql</code>), and proof log, then tag <code>milestone-8</code> before proceeding to <a href="/courses/kafka/learn?lessonSlug=kafka-8-6-quiz">Quiz 8.6</a> and <a href="/courses/kafka/learn?lessonSlug=kafka-9-1-giam-sat">Chapter 9 (Operating Kafka in Production)</a>.</li>
   </ol>
-  <p><strong>Done when:</strong> <code>01-khoi-dau-lab-8.mjs</code> prints <code>4/4 kiểm tra ĐẠT (8.0/8.0)</code>, <code>03-moc-8-stream-cqrs-that.ts</code> prints <code>6/6 ĐẠT</code> (safe), <code>0/6</code> (unsafe), and <code>5/6</code> (<code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code>), your <code>TopologyTestDriver</code> unit test is green, and your project repo carries tag <code>milestone-8</code>.</p>
+  <p><strong>Done when:</strong> <code>01-khoi-dau-lab-8.mjs</code> prints <code>4/4 kiểm tra ĐẠT (8.0/8.0)</code>, <code>tests/stream-cqrs-check.ts</code> prints <code>6/6 ĐẠT</code> (safe), <code>0/6</code> (unsafe), and <code>5/6</code> (<code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code>), your <code>TopologyTestDriver</code> unit test is green, and your project repo carries tag <code>milestone-8</code>.</p>
 </div>
 
 <h3>🗂 Key terms</h3>
@@ -5494,12 +5911,12 @@ CREATE INDEX idx_domain_events_agg_ver ON domain_events (aggregate_id, version);
 <div class="lz-map">
   <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Chạy bộ khởi đầu (0/4 FAIL)</div><div class="lz-nsub">Chạy <code>node chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</code> để nhìn rõ từng con số lỗi nền của cả 4 trạm.</div></div></div>
   <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Sửa 4 hàm cấu hình TODO</div><div class="lz-nsub">Chỉ sửa bốn hàm <code>TODO</code> mà không đụng khung chấm điểm; chạy lại tới khi cả 4 trạm in <code>[PASS]</code> (<code>4/4</code>).</div></div></div>
-  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm định Mốc 8 trên PG 14 &amp; đĩa thật</div><div class="lz-nsub">Chạy <code>03-moc-8-stream-cqrs-that.ts</code> ở 3 chế độ <code>safe</code>, <code>unsafe</code> và <code>MUTATION</code> trên PostgreSQL 14 OCC và tệp checkpoint đĩa thật.</div></div></div>
+  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm định Mốc 8 trên PG 14 &amp; đĩa thật</div><div class="lz-nsub">Chạy <code>tests/stream-cqrs-check.ts</code> ở 3 chế độ <code>safe</code>, <code>unsafe</code> và <code>MUTATION</code> trên PostgreSQL 14 OCC và tệp checkpoint đĩa thật.</div></div></div>
   <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Nộp đầu ra Mốc 8 &amp; gắn tag</div><div class="lz-nsub">Đưa Topology/SQL, DDL khoá lạc quan PostgreSQL, runbook và nhật ký bằng chứng vào repo dự án của bạn rồi gắn tag <code>milestone-8</code>.</div></div></div>
 </div>
 
 <h3>2. Mã khởi đầu — Chạy ngay để thấy cả 4 kiểm tra FAIL</h3>
-<p>Tệp khởi đầu <code>chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</code> chạy bằng Node.js 22 LTS thuần (dùng <strong>Node 22.18+</strong> để chạy thẳng tệp <code>.ts</code> ở Mốc 8; bản 22 cũ hơn thêm <code>--experimental-strip-types</code>) không cần cài bất kỳ gói ngoài nào. Đây là <strong>bộ kiểm cấu hình mô phỏng</strong> tất định với các chỉ số lỗi (như <code>đếmTrùngHop=5</code>, <code>repartitionThừa=8</code>, <code>alertsSent=4</code>, <code>emailTrùngReplay=6</code>) là <strong>số minh hoạ</strong> cho từng dạng hỏng — không phải số đo từ broker Kafka thật (bài kiểm chứng Kafka Streams thật không cần broker bằng <code>TopologyTestDriver</code> nằm ngay ở mục Bản thiết kế production &amp; Thực hành bên dưới). Chạy ngay để tận mắt thấy toàn bộ chỉ số đang hỏng:</p>
+<p>Tệp khởi đầu <code>chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</code> chạy bằng Node.js 22 LTS thuần (dùng <strong>Node 22.18+</strong> để chạy thẳng tệp <code>.ts</code> ở Mốc 8; bản 22 cũ hơn thêm <code>--experimental-strip-types</code>) không cần cài bất kỳ gói ngoài nào. Đây là <strong>bộ kiểm cấu hình mô phỏng</strong> tất định với các chỉ số lỗi (như <code>đếmTrùngHop=5</code>, <code>repartitionThừa=8</code>, <code>alertsSent=4</code>, <code>emailTrùngReplay=6</code>) là <strong>số minh hoạ</strong> cho từng dạng hỏng — không phải số đo từ broker Kafka thật (bài kiểm chứng Kafka Streams thật không cần broker bằng <code>TopologyTestDriver</code> nằm ở phần tự kiểm bên dưới). Chạy ngay để tận mắt thấy toàn bộ chỉ số đang hỏng:</p>
 
 <pre><code class="language-javascript"><span class="tok-comment">// Trích chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs (4 hàm TODO cần sửa)</span>
 <span class="tok-comment">// Bộ kiểm cấu hình mô phỏng thuần Node.js (số đếm lỗi minh hoạ) — chạy: node chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</span>
@@ -5543,6 +5960,231 @@ function buildEventSourcingCqrsConfig() {
   };
 }</code></pre>
 
+<details><summary><strong>Bộ chấm đầy đủ của <code>01-khoi-dau-lab-8.mjs</code> (dán dưới bốn hàm, không sửa)</strong></summary>
+<p>Phần này chỉ đo lựa chọn của bạn rồi in PASS hoặc FAIL.</p>
+<pre><code class="language-javascript">function hashKey(key, parts) {
+  let h = 2166136261;
+  for (let i = 0; i &lt; key.length; i++) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h &gt;&gt;&gt; 0) % parts;
+}
+
+function legacyHashKey(key, parts) {
+  let h = 7;
+  for (let i = 0; i &lt; key.length; i++) h = (h * 31 + key.charCodeAt(i)) | 0;
+  return (h &gt;&gt;&gt; 0) % parts;
+}
+
+function check1StreamsCore(cfg) {
+  const sourcePartitions = 4;
+  <span class="tok-comment">// 1a. KTable vs KStream + compaction cho trạng thái phòng</span>
+  const lostState = cfg.roomStatusTopicPolicy === 'compact' ? 0 : 1;
+  const wrongTableMode = cfg.roomStatusMode === 'ktable' ? 0 : 1;
+
+  <span class="tok-comment">// 1b. Topology &amp; Repartition theo roomId trên 4 partition</span>
+  const bookings = [
+    { bookingId: 'BK-01', roomId: 'LAB-A101' }, { bookingId: 'BK-02', roomId: 'LAB-A101' },
+    { bookingId: 'BK-03', roomId: 'LAB-A101' }, { bookingId: 'BK-04', roomId: 'LAB-B202' },
+    { bookingId: 'BK-05', roomId: 'LAB-B202' }, { bookingId: 'BK-06', roomId: 'LAB-C303' },
+    { bookingId: 'BK-07', roomId: 'LAB-C303' }, { bookingId: 'BK-08', roomId: 'LAB-A101' },
+  ];
+  const roomPartitions = new Map();
+  for (const b of bookings) {
+    const p = cfg.repartitionByRoomKey ? hashKey(b.roomId, sourcePartitions) : hashKey(b.bookingId, sourcePartitions);
+    if (!roomPartitions.has(b.roomId)) roomPartitions.set(b.roomId, new Set());
+    roomPartitions.get(b.roomId).add(p);
+  }
+  let splitRooms = 0;
+  for (const parts of roomPartitions.values()) if (parts.size &gt; 1) splitRooms++;
+
+  <span class="tok-comment">// 1c. mapValues() vs map() thừa repartition (số minh hoạ = số bản ghi) &amp; trần thread</span>
+  const extraRepartition = cfg.transformOp === 'mapValues' ? 0 : bookings.length;
+  const totalThreads = cfg.instances * cfg.threadsPerInstance;
+  const idleThreads = Math.max(0, totalThreads - sourcePartitions);
+  const underThreads = Math.max(0, sourcePartitions - totalThreads);
+
+  <span class="tok-comment">// 1d. State Store RocksDB + Changelog + Standby + EOS v2 khi sập sau bản ghi #5</span>
+  const penalties = [40000, 50000, 30000, 60000, 60000, 40000, 20000]; <span class="tok-comment">// chuẩn = 300.000đ</span>
+  const truth = penalties.reduce((a, b) =&gt; a + b, 0);
+  const crashAfter = 5;
+  let total = 0;
+  let coldRestoreReads = 0;
+  if (!cfg.stateDirPersistent &amp;&amp; !cfg.changelogEnabled) {
+    <span class="tok-comment">// Mất sạch 5 bản ghi trước crash, chỉ cộng 2 bản ghi sau</span>
+    total = penalties.slice(crashAfter).reduce((a, b) =&gt; a + b, 0);
+  } else {
+    coldRestoreReads = cfg.standbyReplicas &gt;= 1 ? 0 : crashAfter;
+    if (cfg.processingGuarantee === 'exactly_once_v2') {
+      total = truth;
+    } else {
+      <span class="tok-comment">// at_least_once: bản ghi #5 (60.000đ) đã ghi store nhưng chưa commit offset -&gt; cộng lặp 1 lần</span>
+      total = truth + penalties[crashAfter - 1];
+    }
+  }
+  const feeDiff = total - truth;
+
+  const pass =
+    lostState === 0 &amp;&amp; wrongTableMode === 0 &amp;&amp; splitRooms === 0 &amp;&amp;
+    extraRepartition === 0 &amp;&amp; idleThreads === 0 &amp;&amp; underThreads === 0 &amp;&amp;
+    feeDiff === 0 &amp;&amp; coldRestoreReads === 0;
+  return {
+    pass,
+    summary: &#96;mấtTrạngThái=&#36;{lostState} | saiKTable=&#36;{wrongTableMode} | phòngVỡMảnh=&#36;{splitRooms} | repartitionThừa=&#36;{extraRepartition} | threadThừa=&#36;{idleThreads} | saiLệchPhí=&#36;{feeDiff} | restoreNguội=&#36;{coldRestoreReads}&#96;,
+  };
+}
+
+function check2WindowJoin(cfg) {
+  <span class="tok-comment">// 2a. Event Time vs Processing Time &amp; Grace Period trên 1 phút [10:00..10:01)</span>
+  <span class="tok-comment">// 4 sự kiện gốc trong phút 10:00 (E5 trễ 20s khi streamTime=80s -&gt; cần gracePeriodSec &gt;= 20) + 2 sự kiện phút 10:01</span>
+  const events = [
+    { id: 'E1', room: 'LAB-A101', evSec: 10, procSec: 11 },
+    { id: 'E2', room: 'LAB-A101', evSec: 25, procSec: 26 },
+    { id: 'E3', room: 'LAB-A101', evSec: 40, procSec: 41 },
+    { id: 'E4', room: 'LAB-A101', evSec: 80, procSec: 81 }, <span class="tok-comment">// đẩy streamTime lên 80s (quá mốc đóng 60s đúng 20s)</span>
+    { id: 'E5', room: 'LAB-A101', evSec: 50, procSec: 82 }, <span class="tok-comment">// đến trễ 20s so với cuối cửa sổ 60s</span>
+    { id: 'E6', room: 'LAB-A101', evSec: 95, procSec: 96 },
+  ];
+  let streamTime = 0;
+  let droppedLate = 0;
+  const bucketCounts = new Map();
+  let updatesAboveThreshold = 0;
+  for (const e of events) {
+    const t = cfg.timeSemantics === 'event_time' ? e.evSec : e.procSec;
+    if (t &gt; streamTime) streamTime = t;
+    const winStart = Math.floor(t / 60) * 60;
+    const winEnd = winStart + 60;
+    if (cfg.timeSemantics === 'event_time' &amp;&amp; streamTime &gt; winEnd + cfg.gracePeriodSec) {
+      droppedLate++;
+      continue;
+    }
+    const next = (bucketCounts.get(winStart) ?? 0) + 1;
+    bucketCounts.set(winStart, next);
+    if (next &gt;= 3) updatesAboveThreshold++;
+  }
+  const minuteZeroCount = bucketCounts.get(0) ?? 0;
+  const minuteSkew = Math.abs(4 - minuteZeroCount);
+  const hopDoubleCount = cfg.windowTypeForBilling === 'tumbling' ? 0 : 5; <span class="tok-comment">// số minh hoạ khi dùng hopping chồng lấn</span>
+  const alertsSent = cfg.suppressUntilWindowCloses ? 1 : Math.max(updatesAboveThreshold + 2, 4); <span class="tok-comment">// số minh hoạ bắn lặp</span>
+  const stillBuffered = cfg.suppressUntilWindowCloses &amp;&amp; !cfg.emitHeartbeatOnIdlePartition ? 1 : 0;
+
+  <span class="tok-comment">// 2b. Co-partitioning: khác số partition -&gt; TopologyException lúc start (không phải trượt thầm);</span>
+  <span class="tok-comment">//     cùng số partition (4x4) nhưng khác partitioner hoặc max.task.idle.ms=0 -&gt; join trượt thầm!</span>
+  const leftParts = 4;
+  const roomKeys = ['LAB-A101', 'LAB-B202', 'LAB-C303', 'LAB-D404'];
+  const coPartStartupErr = cfg.rightTablePartitions === leftParts ? 0 : 1;
+  let joinMissed = 0;
+  if (coPartStartupErr === 0) {
+    for (let i = 0; i &lt; roomKeys.length; i++) {
+      const k = roomKeys[i];
+      const lp = hashKey(k, leftParts);
+      const rp = cfg.rightTablePartitioner === 'murmur2'
+        ? hashKey(k, cfg.rightTablePartitions)
+        : legacyHashKey(k, cfg.rightTablePartitions);
+      const coldRaceMiss = i === 0 &amp;&amp; cfg.maxTaskIdleMs &lt;= 0;
+      if (lp !== rp || coldRaceMiss) joinMissed++;
+    }
+  }
+  const refRepartition = cfg.equipmentRefLookupMode === 'global_ktable' ? 0 : roomKeys.length;
+
+  const pass =
+    minuteSkew === 0 &amp;&amp; droppedLate === 0 &amp;&amp; hopDoubleCount === 0 &amp;&amp;
+    alertsSent === 1 &amp;&amp; stillBuffered === 0 &amp;&amp; coPartStartupErr === 0 &amp;&amp;
+    joinMissed === 0 &amp;&amp; refRepartition === 0;
+  return {
+    pass,
+    summary: &#96;lệchPhút=&#36;{minuteSkew} | droppedLate=&#36;{droppedLate} | đếmTrùngHop=&#36;{hopDoubleCount} | alertsSent=&#36;{alertsSent} | stillBuffered=&#36;{stillBuffered} | lỗiStartCoPart=&#36;{coPartStartupErr} | joinTrượtThầm=&#36;{joinMissed} | refRepartition=&#36;{refRepartition}&#96;,
+  };
+}
+
+function check3KsqlFlink(cfg) {
+  <span class="tok-comment">// 3a. ksqlDB: auto.offset.reset + Pull vs Push + Kiểm/allowlist đầu vào lớp API + Bảo mật 8088</span>
+  const missedHistory = cfg.ksqlAutoOffsetReset === 'earliest' ? 0 : 4;
+  const hangingHttpStreams = cfg.ksqlQueryMode === 'pull_query' ? 0 : 1;
+  const ksqlVulns = (cfg.ksqlValidateApiInput ? 0 : 1) + (cfg.ksqlRestExposedPublic ? 1 : 0);
+
+  <span class="tok-comment">// 3b. Apache Flink: source vẫn 1 subtask/partition (4), nhưng sau rebalance()/keyBy() mở ra 12 slot</span>
+  <span class="tok-comment">//     cho 3600 ev/s @ 2ms/ev (500 ev/s mỗi slot) trong 10s; cần idle-timeout để subtask thừa không treo watermark</span>
+  const sourcePartitions = 4;
+  const activeWorkers = cfg.engineForHeavyIot === 'flink' ? cfg.flinkTaskSlots : sourcePartitions;
+  const maxThroughput = activeWorkers * 500;
+  const incoming = 3600;
+  const lagAfter10s = Math.max(0, (incoming - maxThroughput) * 10);
+  const watermarkStalledByIdleSource =
+    cfg.engineForHeavyIot === 'flink' &amp;&amp; cfg.flinkTaskSlots &gt; sourcePartitions &amp;&amp; cfg.flinkSourceIdleTimeoutSec &lt;= 0 ? 1 : 0;
+
+  <span class="tok-comment">// 3c. Tách 2 sự kiện trễ: bản trễ mạng thường 10s (phải nằm trong watermark [10..30s]) và bản quá trễ 45s (phải vào Side Output)</span>
+  const normalLateSec = 10;
+  const tooLateSec = 45;
+  const normalLateMissed = cfg.flinkOutOfOrdernessSec &gt;= normalLateSec &amp;&amp; cfg.flinkOutOfOrdernessSec &lt;= 30 ? 0 : 1;
+  const isBeyondWatermark = tooLateSec &gt; cfg.flinkOutOfOrdernessSec;
+  const droppedSilently = isBeyondWatermark &amp;&amp; !cfg.flinkSideOutputEnabled ? 1 : 0;
+  const sideOutputCaptured = isBeyondWatermark &amp;&amp; cfg.flinkSideOutputEnabled ? 1 : 0;
+  const crashLoss = cfg.flinkCheckpointingEnabled ? 0 : -6; <span class="tok-comment">// số minh hoạ</span>
+  const flinkRceRisk = cfg.flinkRestProtected ? 0 : 1;
+
+  const pass =
+    missedHistory === 0 &amp;&amp; hangingHttpStreams === 0 &amp;&amp; ksqlVulns === 0 &amp;&amp;
+    lagAfter10s === 0 &amp;&amp; watermarkStalledByIdleSource === 0 &amp;&amp; normalLateMissed === 0 &amp;&amp;
+    droppedSilently === 0 &amp;&amp; sideOutputCaptured === 1 &amp;&amp;
+    crashLoss === 0 &amp;&amp; flinkRceRisk === 0;
+  return {
+    pass,
+    summary: &#96;thiếuLịchSử=&#36;{missedHistory} | kếtNốiTreo=&#36;{hangingHttpStreams} | lỗHổngKsql=&#36;{ksqlVulns} | lagSau10s=&#36;{lagAfter10s} | treoWatermark=&#36;{watermarkStalledByIdleSource} | hụtTrễThường=&#36;{normalLateMissed} | droppedSilently=&#36;{droppedSilently} | sideOutput=&#36;{sideOutputCaptured} | saiLệchCrash=&#36;{crashLoss} | rceFlink=&#36;{flinkRceRisk}&#96;,
+  };
+}
+
+function check4EventSourcingCqrs(cfg) {
+  <span class="tok-comment">// 4a. Event Log retention vô hạn vs compaction phá lịch sử delta</span>
+  <span class="tok-comment">// Ví nạp +500k, giữ -150k, hoàn +50k, giữ -200k =&gt; số dư chuẩn = +200.000đ</span>
+  const walletEvents = [500000, -150000, 50000, -200000];
+  const expectedBalance = walletEvents.reduce((a, b) =&gt; a + b, 0); <span class="tok-comment">// +200.000đ</span>
+  let keptEvents = walletEvents;
+  if (cfg.eventLogCleanupPolicy === 'compact') {
+    keptEvents = [walletEvents[walletEvents.length - 1]]; <span class="tok-comment">// chỉ còn -200k -&gt; lệch -400.000đ</span>
+  } else if (cfg.eventLogRetentionMs !== -1) {
+    keptEvents = walletEvents.slice(1); <span class="tok-comment">// mất bản nạp +500k quá 7 ngày -&gt; còn -300k -&gt; lệch -500.000đ</span>
+  }
+  const replayedBalance = keptEvents.reduce((a, b) =&gt; a + b, 0);
+  const walletDiff = replayedBalance - expectedBalance;
+  const snapshotLost = cfg.snapshotTopicPolicy === 'compact' ? 0 : 1;
+
+  <span class="tok-comment">// 4b. CQRS Read Model: Read-Your-Own-Writes, Blue/Green rebuild, không side effect khi replay</span>
+  const staleRead = cfg.readYourOwnWritesGuard ? 0 : 1;
+  const rebuildDowntime = cfg.rebuildStrategy === 'blue_green_new_group' ? 0 : 1;
+  const duplicateEmailsOnReplay = cfg.sideEffectInsideProjection ? 6 : 0; <span class="tok-comment">// số minh hoạ</span>
+
+  <span class="tok-comment">// 4c. Write Side OCC: 2 yêu cầu trừ 150k đồng thời trên ví 200k</span>
+  const negativeWallet = cfg.writeSideOccStore === 'postgres_occ_outbox' ? 0 : 1;
+  const wastedPartitionScan = cfg.writeSideOccStore === 'postgres_occ_outbox' ? 0 : 5000; <span class="tok-comment">// số minh hoạ</span>
+
+  const pass =
+    walletDiff === 0 &amp;&amp; snapshotLost === 0 &amp;&amp; staleRead === 0 &amp;&amp;
+    rebuildDowntime === 0 &amp;&amp; duplicateEmailsOnReplay === 0 &amp;&amp;
+    negativeWallet === 0 &amp;&amp; wastedPartitionScan === 0;
+  return {
+    pass,
+    summary: &#96;saiLệchVí=&#36;{walletDiff} | mấtSnapshot=&#36;{snapshotLost} | staleRead=&#36;{staleRead} | downtimeRebuild=&#36;{rebuildDowntime} | emailTrùngReplay=&#36;{duplicateEmailsOnReplay} | âmVí=&#36;{negativeWallet} | quétThừa=&#36;{wastedPartitionScan}&#96;,
+  };
+}
+
+console.log('[MÔ PHỎNG CẤU HÌNH — số đếm lỗi mang tính minh hoạ, không phải Kafka thật]');
+console.log('=== Lab 8 (MÃ KHỞI ĐẦU — Ticket LF-801: Streams + Window/Join + ksqlDB/Flink + ES/CQRS) ===');
+const checks = [
+  ['1. Kafka Streams cơ bản: KTable, Repartition, State Store &amp; EOS v2 (8.1)', check1StreamsCore(buildStreamsCoreConfig())],
+  ['2. Cửa sổ thời gian, Suppress &amp; Join đồng phân vùng (8.2)', check2WindowJoin(buildWindowJoinConfig())],
+  ['3. ksqlDB SQL trên luồng &amp; Apache Flink tải cao (8.3)', check3KsqlFlink(buildKsqlFlinkConfig())],
+  ['4. Event Sourcing &amp; CQRS trên Kafka: Retention, Rebuild &amp; OCC (8.4)', check4EventSourcingCqrs(buildEventSourcingCqrsConfig())],
+];
+let passed = 0;
+for (const [name, res] of checks) {
+  if (res.pass) passed++;
+  console.log(&#96;[&#36;{res.pass ? 'PASS' : 'FAIL'}] &#36;{name} -&gt; &#36;{res.summary}&#96;);
+}
+console.log(&#96;TỔNG KẾT: &#36;{passed}/4 kiểm tra ĐẠT (&#36;{(passed * 2).toFixed(1)}/8.0 điểm phần mã; cộng 2.0 điểm Mốc 8 = 10.0)&#96;);</code></pre>
+</details>
+
 <p>Output chạy thật của <code>node chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</code> (đo trên máy soạn: <code>macOS arm64, Node v22.23.3</code> — mô phỏng cấu hình tất định với các số đếm minh hoạ):</p>
 <div class="out">[MÔ PHỎNG CẤU HÌNH — số đếm lỗi mang tính minh hoạ, không phải Kafka thật]
 === Lab 8 (MÃ KHỞI ĐẦU — Ticket LF-801: Streams + Window/Join + ksqlDB/Flink + ES/CQRS) ===
@@ -5555,32 +6197,98 @@ TỔNG KẾT: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.0 đi�
 <p>Để ý kỹ ba cái bẫy "bóc vỏ hành" ẩn ngay trong bảng FAIL đó! Thứ nhất, ở Trạm 1, <code>restoreNguội=0</code> trông có vẻ sạch chỉ vì cả lưu đĩa lẫn changelog đều đang tắt — app cứ thế vứt mất 240.000đ khi sập; vừa bật <code>changelogEnabled=true</code> mà quên <code>standbyReplicas &gt;= 1</code> là <code>restoreNguội</code> nhảy lên <code>5</code>, còn chưa bật <code>exactly_once_v2</code> thì <code>saiLệchPhí</code> lật sang <code>+60000</code>. Thứ hai, ở Trạm 2, <code>joinTrượtThầm=0</code> ban đầu bằng 0 chỉ vì <code>lỗiStartCoPart=1</code> (4 vs 6 partition) đã chặn ngay lúc khởi động bằng <code>TopologyException</code>! Vừa sửa <code>rightTablePartitions=4</code> mà quên đồng bộ <code>rightTablePartitioner='murmur2'</code> và <code>maxTaskIdleMs &gt; 0</code> là lỗi join trượt thầm lập tức lộ mặt; tương tự, vừa bật <code>event_time</code> mà quên tăng <code>gracePeriodSec &gt;= 20</code> thì <code>droppedLate=1</code>, còn vừa bật <code>suppressUntilWindowCloses</code> mà thiếu nhịp tim thì <code>stillBuffered=1</code>. Thứ ba, ở Trạm 3, vừa đổi sang Flink 12 slot mà quên <code>flinkSourceIdleTimeoutSec &gt; 0</code> là <code>treoWatermark</code> bật lên <code>1</code> vì 8 subtask nguồn thừa kéo đứng Watermark!</p>
 
 <h3>3. Gợi ý theo 3 bậc (Tự làm trước, kẹt mới mở từng bậc)</h3>
-<p>Tự sửa cả bốn hàm <code>TODO</code> trước. Bí quá mới đọc Gợi ý bậc 1, rồi bậc 2, rồi bậc 3.</p>
+<p>Hãy sửa trên một bản sao của tệp khởi đầu và tự làm các hàm TODO trước. Kẹt ở đâu thì mở từng nấc một, đừng mở cả ba cùng lúc.</p>
 
-<div class="callout ok">
-  <p><strong>💡 Gợi ý bậc 1 — Hướng nghĩ (mỗi lỗi thuộc cơ chế và bài học nào)</strong></p>
-  <ul>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<ul>
     <li><strong>Trạm 1 (<a href="/courses/kafka/learn?lessonSlug=kafka-8-1-kafka-streams">Bài 8.1</a>):</strong> Trạng thái hiện tại của thực thể phải nằm trên topic nén (<code>compact</code>) và đọc bằng <code>KTable</code>; gom nhóm có trạng thái theo trường khác cần repartition; biến đổi chỉ sửa value không được đánh dấu bẩn key; số <code>StreamThread</code> hoạt động không vượt quá số partition nguồn; và sống sót qua sập máy mà không đọc nguội hay cộng lặp cần <code>state.dir</code> bền vững, changelog, standby replica ấm và <code>exactly_once_v2</code>.</li>
     <li><strong>Trạm 2 (<a href="/courses/kafka/learn?lessonSlug=kafka-8-2-window-join">Bài 8.2</a>):</strong> Cửa sổ tính tiền/thống kê phải chạy theo <code>event_time</code> kèm thời gian ân hạn đủ đón gói trễ (<code>&gt;= 20s</code>) và dùng cửa sổ <code>tumbling</code> không chồng lấn; <code>suppress()</code> triệt spam cảnh báo chỉ xả đúng hạn khi Stream Time tiếp tục tiến nhờ nhịp tim bắn vào từng partition; join <code>KStream–KTable</code> buộc cùng số partition (nếu khác Kafka Streams báo lỗi <code>TopologyException</code> ngay lúc start), cùng partitioner/key (nếu khác sẽ join trượt thầm) cộng thêm <code>max.task.idle.ms &gt; 0</code>; còn bảng danh mục nhỏ thuộc về <code>GlobalKTable</code>.</li>
     <li><strong>Trạm 3 (<a href="/courses/kafka/learn?lessonSlug=kafka-8-3-ksqldb-flink">Bài 8.3</a>):</strong> Vật hoá bảng đầy đủ trong ksqlDB phải đọc từ <code>earliest</code>; trang tra cứu HTTP gọi Pull Query (kiểm/allowlist &amp; escape đầu vào ở lớp API, tài khoản quyền tối thiểu, khoá cổng <code>8088</code> nội bộ — ksqlDB không có bind-parameter kiểu prepared statement) thay vì Push Query; tải CPU nặng vượt trần 4 partition nguồn chuyển sang Flink (4 subtask nguồn Kafka đọc partition rồi <code>rebalance()</code>/<code>keyBy()</code> sang 12 Task Slot xử lý kèm source idle-timeout); còn bản ghi quá trễ sau Watermark đi sang Side Output của DataStream API trong lúc Checkpoint bảo vệ trạng thái và cổng <code>8081</code> được khoá chặt.</li>
     <li><strong>Trạm 4 (<a href="/courses/kafka/learn?lessonSlug=kafka-8-4-event-sourcing">Bài 8.4</a>):</strong> Nhật ký delta Event Sourcing TUYỆT ĐỐI không bật <code>compact</code> — phải dùng <code>delete</code> với lưu giữ vô hạn (<code>-1</code>), chỉ dành <code>compact</code> cho topic snapshot; đọc ngay sau ghi chờ đuổi kịp <code>minOffset</code>; dựng lại không downtime dùng nhóm consumer Blue/Green với projection thuần (0 tác dụng phụ gửi email); và khoá lạc quan theo thực thể đặt ở PostgreSQL + Outbox trước Kafka.</li>
   </ul>
-</div>
+</details>
 
-<div class="callout warn">
-  <p><strong>💡 Gợi ý bậc 2 — Bất biến và giá trị tham số cụ thể</strong></p>
-  <ul>
-    <li><strong>Trạm 1:</strong> Đặt <code>roomStatusTopicPolicy='compact'</code>, <code>roomStatusMode='ktable'</code>, <code>repartitionByRoomKey=true</code>, <code>transformOp='mapValues'</code>, <code>instances=2</code> và <code>threadsPerInstance=2</code> (4 luồng = 4 partition), <code>stateDirPersistent=true</code>, <code>changelogEnabled=true</code>, <code>standbyReplicas=1</code> và <code>processingGuarantee='exactly_once_v2'</code>.</li>
-    <li><strong>Trạm 2:</strong> Đặt <code>timeSemantics='event_time'</code>, <code>gracePeriodSec=30</code> (tối thiểu <code>&gt;= 20</code> để hứng <code>E5</code> trễ 20 giây), <code>windowTypeForBilling='tumbling'</code>, <code>suppressUntilWindowCloses=true</code>, <code>emitHeartbeatOnIdlePartition=true</code>, <code>rightTablePartitions=4</code>, <code>rightTablePartitioner='murmur2'</code>, <code>equipmentRefLookupMode='global_ktable'</code> và <code>maxTaskIdleMs=5000</code>.</li>
-    <li><strong>Trạm 3:</strong> Đặt <code>ksqlAutoOffsetReset='earliest'</code>, <code>ksqlQueryMode='pull_query'</code>, <code>ksqlValidateApiInput=true</code>, <code>ksqlRestExposedPublic=false</code>, <code>engineForHeavyIot='flink'</code>, <code>flinkTaskSlots=12</code> (<code>12 * 500 = 6.000 &gt;= 3.600 ev/s</code> sau <code>rebalance()</code>/<code>keyBy()</code>), <code>flinkSourceIdleTimeoutSec=10</code>, <code>flinkOutOfOrdernessSec=15</code> (bất kỳ giá trị trong <code>[10, 30]</code>, vd <code>15</code> hoặc <code>20</code>, đều đón gọn bản trễ mạng thường 10s đồng thời để Side Output hứng bản cảm biến rớt mạng trễ 45s), <code>flinkSideOutputEnabled=true</code>, <code>flinkCheckpointingEnabled=true</code> và <code>flinkRestProtected=true</code>.</li>
-    <li><strong>Trạm 4:</strong> Đặt <code>eventLogCleanupPolicy='delete'</code>, <code>eventLogRetentionMs=-1</code>, <code>snapshotTopicPolicy='compact'</code>, <code>readYourOwnWritesGuard=true</code>, <code>rebuildStrategy='blue_green_new_group'</code>, <code>sideEffectInsideProjection=false</code> và <code>writeSideOccStore='postgres_occ_outbox'</code>.</li>
-  </ul>
-</div>
+<details><summary><strong>Gợi ý nấc 2/3 — khoá cấu hình cần dùng và bài cần ôn</strong></summary>
+<p>Trạm 1 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-8-1-kafka-streams">Bài 8.1</a>, Trạm 2 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-8-2-window-join">Bài 8.2</a>, Trạm 3 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-8-3-ksqldb-flink">Bài 8.3</a>, Trạm 4 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-8-4-event-sourcing">Bài 8.4</a>. Các trường sau ứng thẳng với cấu hình thật:</p>
+<table>
+  <thead><tr><th>Trường trong lab</th><th>Cấu hình thật</th><th>Nó quyết định điều gì</th></tr></thead>
+  <tbody>
+    <tr><td><code>roomStatusTopicPolicy</code></td><td><code>cleanup.policy</code></td><td>hai giá trị: giữ mọi thay đổi, hoặc giữ giá trị cuối của mỗi khoá</td></tr>
+    <tr><td><code>processingGuarantee</code></td><td><code>processing.guarantee</code></td><td>cấu hình gắn trạng thái, kết quả và offset vào một khối</td></tr>
+    <tr><td><code>standbyReplicas</code></td><td><code>num.standby.replicas</code></td><td>bản sao trạng thái ở instance khác</td></tr>
+    <tr><td><code>stateDirPersistent</code></td><td><code>state.dir</code></td><td>thư mục của state store RocksDB</td></tr>
+    <tr><td><code>gracePeriodSec</code></td><td><code>TimeWindows.ofSizeAndGrace(...)</code></td><td>cỡ cửa sổ và thời gian còn nhận tin trễ</td></tr>
+    <tr><td><code>suppressUntilWindowCloses</code></td><td><code>Suppressed.untilWindowCloses(...)</code></td><td>một kết quả khi cửa sổ đóng; cần bộ đệm nghiêm ngặt</td></tr>
+    <tr><td><code>maxTaskIdleMs</code></td><td><code>max.task.idle.ms</code></td><td>task chờ phía bên kia của phép join bao lâu</td></tr>
+    <tr><td><code>ksqlAutoOffsetReset</code></td><td><code>SET 'auto.offset.reset'</code></td><td>phải đặt trước khi tạo bảng</td></tr>
+    <tr><td><code>flinkOutOfOrdernessSec</code></td><td><code>forBoundedOutOfOrderness(...)</code></td><td>watermark chịu được trễ bao nhiêu</td></tr>
+    <tr><td><code>flinkSourceIdleTimeoutSec</code></td><td><code>withIdleness(...)</code></td><td>bỏ qua nguồn không có dữ liệu</td></tr>
+    <tr><td><code>flinkSideOutputEnabled</code></td><td><code>sideOutputLateData(...)</code></td><td>một luồng riêng cho bản ghi tới quá muộn</td></tr>
+    <tr><td><code>eventLogRetentionMs</code></td><td><code>retention.ms</code></td><td>nhật ký thay đổi và bản chụp cần hai câu trả lời khác nhau</td></tr>
+    <tr><td><code>writeSideOccStore</code></td><td><code>UNIQUE (aggregate_id, version)</code></td><td>PostgreSQL trả lỗi 23505</td></tr>
+  </tbody>
+</table>
+</details>
 
-<div class="callout warn">
-  <p><strong>💡 Gợi ý bậc 3 — Danh sách số đếm chuẩn trước khi xem lời giải</strong></p>
-  <p>Sau mỗi lần sửa, chạy <code>node chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</code> và kiểm mọi dòng thành <code>[PASS]</code>: Trạm 1 có <code>mấtTrạngThái=0 | saiKTable=0 | phòngVỡMảnh=0 | repartitionThừa=0 | threadThừa=0 | saiLệchPhí=0 | restoreNguội=0</code>; Trạm 2 có <code>lệchPhút=0 | droppedLate=0 | đếmTrùngHop=0 | alertsSent=1 | stillBuffered=0 | lỗiStartCoPart=0 | joinTrượtThầm=0 | refRepartition=0</code>; Trạm 3 có <code>thiếuLịchSử=0 | kếtNốiTreo=0 | lỗHổngKsql=0 | lagSau10s=0 | treoWatermark=0 | hụtTrễThường=0 | droppedSilently=0 | sideOutput=1 | saiLệchCrash=0 | rceFlink=0</code>; Trạm 4 có <code>saiLệchVí=0 | mấtSnapshot=0 | staleRead=0 | downtimeRebuild=0 | emailTrùngReplay=0 | âmVí=0 | quétThừa=0</code>.</p>
-</div>
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Khung dưới đây đúng hình dạng nhưng chưa có quyết định nào. Thay từng <code>undefined</code> bằng giá trị của bạn và giải thích được mỗi giá trị trong một câu. Để nguyên thì các kiểm tra không đạt.</p>
+<pre><code class="language-javascript">function buildStreamsCoreConfig() {
+  return {
+    roomStatusTopicPolicy: undefined, <span class="tok-comment">// TODO: chỉ cần trạng thái mới nhất của phòng: 'compact' | 'delete'</span>
+    roomStatusMode: undefined, <span class="tok-comment">// TODO: một bảng hay một dãy thay đổi? 'ktable' | 'kstream'</span>
+    repartitionByRoomKey: undefined, <span class="tok-comment">// TODO: lượt đặt của một phòng nằm ở nhiều partition. Đếm tại chỗ được không?</span>
+    transformOp: undefined, <span class="tok-comment">// TODO: chỉ đổi value: 'mapValues' | 'map'</span>
+    instances: undefined, <span class="tok-comment">// TODO: số instance x số thread so với 4 partition</span>
+    threadsPerInstance: undefined, <span class="tok-comment">// TODO: xem dòng trên</span>
+    stateDirPersistent: undefined, <span class="tok-comment">// TODO: khởi động lại thì /tmp còn không?</span>
+    changelogEnabled: undefined, <span class="tok-comment">// TODO: mất đĩa thì lấy trạng thái từ đâu?</span>
+    standbyReplicas: undefined, <span class="tok-comment">// TODO: một instance chết thì ai có sẵn bản sao nóng?</span>
+    processingGuarantee: undefined, <span class="tok-comment">// TODO: 'exactly_once_v2' | 'at_least_once'</span>
+  };
+}
+
+function buildWindowJoinConfig() {
+  return {
+    timeSemantics: undefined, <span class="tok-comment">// TODO: lúc việc xảy ra hay lúc bạn đọc? 'event_time' | 'processing_time'</span>
+    gracePeriodSec: undefined, <span class="tok-comment">// TODO: có một sự kiện trễ 20 giây</span>
+    windowTypeForBilling: undefined, <span class="tok-comment">// TODO: một lượt đặt có được đếm ở hai cửa sổ không? 'tumbling' | 'hopping'</span>
+    suppressUntilWindowCloses: undefined, <span class="tok-comment">// TODO: báo một lần hay báo mỗi lần cập nhật?</span>
+    emitHeartbeatOnIdlePartition: undefined, <span class="tok-comment">// TODO: không ai đặt phòng thì cái gì đẩy đồng hồ?</span>
+    rightTablePartitions: undefined, <span class="tok-comment">// TODO: topic bên trái có 4</span>
+    rightTablePartitioner: undefined, <span class="tok-comment">// TODO: 'murmur2' | 'legacy_mismatch'</span>
+    equipmentRefLookupMode: undefined, <span class="tok-comment">// TODO: bảng nhỏ mà instance nào cũng cần: 'global_ktable' | 'ktable_rekey'</span>
+    maxTaskIdleMs: undefined, <span class="tok-comment">// TODO: 0 hay vài giây? Nếu bảng nạp chậm hơn luồng thì sao?</span>
+  };
+}
+
+function buildKsqlFlinkConfig() {
+  return {
+    ksqlAutoOffsetReset: undefined, <span class="tok-comment">// TODO: 'earliest' | 'latest'</span>
+    ksqlQueryMode: undefined, <span class="tok-comment">// TODO: một yêu cầu HTTP, một câu trả lời: 'pull_query' | 'push_changes'</span>
+    ksqlValidateApiInput: undefined, <span class="tok-comment">// TODO: ksqlDB không có tham số bind</span>
+    ksqlRestExposedPublic: undefined, <span class="tok-comment">// TODO: ai được chạm vào cổng 8088?</span>
+    engineForHeavyIot: undefined, <span class="tok-comment">// TODO: 4 partition là trần của một trong hai: 'flink' | 'kafka_streams'</span>
+    flinkTaskSlots: undefined, <span class="tok-comment">// TODO: số slot x 500 sự kiện mỗi giây phải đủ cho 3600</span>
+    flinkSourceIdleTimeoutSec: undefined, <span class="tok-comment">// TODO: vài subtask nguồn không có partition. Làm sao để chúng không giữ đồng hồ?</span>
+    flinkOutOfOrdernessSec: undefined, <span class="tok-comment">// TODO: chịu được trễ 10 giây, nhưng đừng quá 30 giây nhiều</span>
+    flinkSideOutputEnabled: undefined, <span class="tok-comment">// TODO: bản ghi trễ 45 giây đi về đâu?</span>
+    flinkCheckpointingEnabled: undefined, <span class="tok-comment">// TODO: sập rồi thì còn lại gì?</span>
+    flinkRestProtected: undefined, <span class="tok-comment">// TODO: người lạ tải được gì lên cổng 8081?</span>
+  };
+}
+
+function buildEventSourcingCqrsConfig() {
+  return {
+    eventLogCleanupPolicy: undefined, <span class="tok-comment">// TODO: bạn cần mọi thay đổi, không chỉ cái cuối: 'delete' | 'compact'</span>
+    eventLogRetentionMs: undefined, <span class="tok-comment">// TODO: giá trị nào nghĩa là giữ mãi?</span>
+    snapshotTopicPolicy: undefined, <span class="tok-comment">// TODO: ở đây chỉ cần bản mới nhất: 'compact' | 'delete'</span>
+    readYourOwnWritesGuard: undefined, <span class="tok-comment">// TODO: sinh viên vừa đặt xong là tải lại trang ngay</span>
+    rebuildStrategy: undefined, <span class="tok-comment">// TODO: dựng lại thì người dùng còn đọc được không? 'blue_green_new_group' | 'in_place_truncate'</span>
+    sideEffectInsideProjection: undefined, <span class="tok-comment">// TODO: replay từ offset 0 thì email sẽ ra sao?</span>
+    writeSideOccStore: undefined, <span class="tok-comment">// TODO: hai yêu cầu cùng tiêu một khoản tiền: 'postgres_occ_outbox' | 'kafka_direct'</span>
+  };
+}</code></pre>
+</details>
 
 <h3>4. Rubric chấm điểm Lab 8 (Tổng 10,0 điểm)</h3>
 <p>Tự chấm trung thực (hoặc nhờ đồng đội duyệt PR) theo bảng 10 điểm gồm bốn trạm Lab 8 (8,0 điểm) và Mốc dự án 8 (2,0 điểm):</p>
@@ -5617,7 +6325,7 @@ TỔNG KẾT: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.0 đi�
     <tr>
       <td><strong>Mốc dự án 8 — Bộ kiểm PG 14 + Đĩa thật &amp; Tag repo</strong></td>
       <td>2,0</td>
-      <td><code>03-moc-8-stream-cqrs-that.ts</code> đạt <code>6/6 ĐẠT</code> ở chế độ <code>safe</code>, rớt <code>0/6</code> ở <code>unsafe</code>, bắt đúng <code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code> (<code>5/6</code>), kèm Topology/SQL/DDL/nhật ký bằng chứng đẩy lên repo gắn tag <code>milestone-8</code>.</td>
+      <td><code>tests/stream-cqrs-check.ts</code> đạt <code>6/6 ĐẠT</code> ở chế độ <code>safe</code>, rớt <code>0/6</code> ở <code>unsafe</code>, bắt đúng <code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code> (<code>5/6</code>), kèm Topology/SQL/DDL/nhật ký bằng chứng đẩy lên repo gắn tag <code>milestone-8</code>.</td>
     </tr>
   </tbody>
 </table>
@@ -5671,16 +6379,43 @@ TỔNG KẾT: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.0 đi�
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">1. Topology Luồng &amp; Streaming SQL</span><span class="lz-v"><code>streams/RoomUsageTopology.java</code> (hoặc <code>streams/ksqldb-room-usage.sql</code> / <code>flink-iot-job.sql</code>): cửa sổ Tumbling 1 phút theo Event Time, Grace Period, <code>Suppressed.untilWindowCloses</code>, join <code>KTable</code> đồng phân vùng, tra <code>GlobalKTable</code> và <code>processing.guarantee=exactly_once_v2</code>.</span></div>
   <div class="lz-layer"><span class="lz-k">2. DDL Khoá lạc quan Write Side</span><span class="lz-v"><code>db/milestone-8-occ-events.sql</code>: bảng <code>domain_events</code> gắn <code>UNIQUE(aggregate_id, version)</code> + chỉ mục B-tree + <code>outbox_events</code> ghi chung một giao dịch PostgreSQL để hai yêu cầu đồng thời không bao giờ làm âm ví.</span></div>
-  <div class="lz-layer"><span class="lz-k">3. Bộ kiểm định PG 14 + Đĩa thật</span><span class="lz-v"><code>chay/kafka-8-5-lab/03-moc-8-stream-cqrs-that.ts</code> chạy PostgreSQL 14 OCC thật (cổng <code>20045</code>) + ghi tệp State Store/Checkpoint thật trong <code>tmp/kafka-8-5-lab/</code> qua đủ ba chế độ <code>safe</code>, <code>unsafe</code> và <code>MUTATION</code>.</span></div>
+  <div class="lz-layer"><span class="lz-k">3. Bộ kiểm định PG 14 + Đĩa thật</span><span class="lz-v"><code>tests/stream-cqrs-check.ts</code> chạy PostgreSQL 14 OCC thật (cổng <code>20045</code>) + ghi tệp State Store/Checkpoint thật trong <code>tmp/kafka-8-5-lab/</code> qua đủ ba chế độ <code>safe</code>, <code>unsafe</code> và <code>MUTATION</code>.</span></div>
   <div class="lz-layer"><span class="lz-k">4. Hồ sơ bằng chứng &amp; Git Tag</span><span class="lz-v"><code>docs/milestone-8-streams-cqrs.md</code> (sơ đồ topology, lý do chọn động cơ, runbook dựng lại Blue/Green) + <code>docs/milestone-8-proof.txt</code> (Lab 8 <code>4/4 ĐẠT</code> + Mốc 8 <code>6/6 ĐẠT</code>, <code>0/6 unsafe</code> và bắt <code>MUTATION</code>), gắn tag <code>milestone-8</code>.</span></div>
 </div>
 
-<p><strong>Chương trình kiểm định đầu-cuối chạy thật — <code>chay/kafka-8-5-lab/03-moc-8-stream-cqrs-that.ts</code></strong> (cần <code>cong-cu/pg-tam.mjs</code> đã dựng ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>; chạy thẳng dạng TypeScript trên <strong>Node 22.18+</strong> — bản Node 22 cũ hơn thêm <code>--experimental-strip-types</code>):</p>
+<p><strong>Yêu cầu cho <code>tests/stream-cqrs-check.ts</code>.</strong> Chương trình dùng PostgreSQL 14 thật và tệp thật trên đĩa. Riêng Kafka Streams là mô phỏng. CI chạy nó trước mỗi lần merge.</p>
+<ul>
+  <li>Hai yêu cầu cùng muốn tiêu <code>150000</code> từ ví có <code>200000</code>. Một yêu cầu thành công, yêu cầu kia nhận <code>BLOCKED_23505</code>, số dư còn <code>50000</code>.</li>
+  <li>Phát lại nhật ký ví cho ra đúng số dư. Sập rồi phục hồi thì tổng phí cũng đúng.</li>
+  <li>Cửa sổ 10:00 đếm bốn lượt vào, gửi một cảnh báo và đưa một bản ghi quá muộn vào side output.</li>
+  <li>Cả bốn phòng đều join khớp, và lần dựng lại không gửi email nào.</li>
+  <li><code>MODE=safe</code> in <code>6/6</code>, <code>MODE=unsafe</code> in <code>0/6</code>, và mỗi đột biến làm hỏng đúng một kiểm tra.</li>
+</ul>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<ul>
+  <li>Vẽ bảy lượt vào lên một trục thời gian. Đánh dấu lúc cửa sổ kết thúc và lúc hết thời gian ân hạn.</li>
+  <li>Sau khi sập, bạn có một tổng tiền và một offset. Nếu chỉ lưu một trong hai thì hỏng ở đâu?</li>
+  <li>Cả hai yêu cầu đều đọc thấy phiên bản 1. Ai quyết định yêu cầu nào được ghi phiên bản 2: mã của bạn hay database?</li>
+</ul>
+</details>
 
-<pre><code class="language-typescript"><span class="tok-comment">// Trích chay/kafka-8-5-lab/03-moc-8-stream-cqrs-that.ts</span>
-<span class="tok-comment">// Chạy THẬT PostgreSQL 14.19 (cổng 20045) cho Write-Side OCC + ghi tệp State Store/Checkpoint thật</span>
-<span class="tok-comment">// trong tmp/kafka-8-5-lab/; mô phỏng tầng Kafka Streams Window/Join/Side Output/CQRS Rebuild.</span>
-<span class="tok-comment">// Hỗ trợ: MODE=safe|unsafe và MUTATION=none|M1_DROP_PG_OCC|M2_NO_GRACE_AND_SUPPRESS|M3_COMPACT_DELTA_LOG|M4_SIDE_EFFECT_REPLAY</span>
+<details><summary><strong>Gợi ý nấc 2/3 — API cần dùng và bài cần ôn</strong></summary>
+<p>Dùng <code>UNIQUE (...)</code> và một dòng outbox trong cùng <code>BEGIN ... COMMIT</code>, <code>fs.writeFileSync</code> và <code>JSON.parse</code>, và <code>Math.floor(t / 60) * 60</code> để tìm đầu cửa sổ. Ôn <a href="/courses/kafka/learn?lessonSlug=kafka-8-1-kafka-streams">Bài 8.1</a> về trạng thái và phục hồi, <a href="/courses/kafka/learn?lessonSlug=kafka-8-2-window-join">Bài 8.2</a> về cửa sổ và join, <a href="/courses/kafka/learn?lessonSlug=kafka-8-4-event-sourcing">Bài 8.4</a> về nhật ký sự kiện, phiên bản và dựng lại.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Phần bật database, dữ liệu và báo cáo đã có sẵn. Chương trình dừng ở lỗi <code>TODO</code> cho tới khi bạn viết xong mười một chỗ. Cần PostgreSQL 14 và <code>cong-cu/pg-tam.mjs</code> ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>, cùng Node 22.18 trở lên.</p>
+<pre><code class="language-typescript"><span class="tok-comment">// tests/stream-cqrs-check.ts — khung. PostgreSQL và tệp là thật, Kafka Streams là mô phỏng.</span>
+import fs from 'node:fs';
+import path from 'node:path';
+import { batPgTam } from '../cong-cu/pg-tam.mjs';
+
+const MODE = process.env.MODE === 'unsafe' ? 'unsafe' : 'safe';
+const MUTATION = process.env.MUTATION ?? 'none';
+const SAFE = MODE === 'safe';
+const PG_PORT = 20045;
+const TMP_DIR = path.resolve('tmp/kafka-8-5-lab');
+
 const cfg = {
   usePgOccConstraint: SAFE &amp;&amp; MUTATION !== 'M1_DROP_PG_OCC',
   keepInfiniteDeltaLog: SAFE &amp;&amp; MUTATION !== 'M3_COMPACT_DELTA_LOG',
@@ -5689,12 +6424,176 @@ const cfg = {
   coPartitionedJoinAndGlobalRef: SAFE,
   cleanBlueGreenProjection: SAFE &amp;&amp; MUTATION !== 'M4_SIDE_EFFECT_REPLAY',
 };
-<span class="tok-comment">// 1) PG 14 thật: 3.000 sự kiện nền + wallet:SV-201(200.000đ); hai lệnh giữ cọc 150.000đ đồng thời</span>
-<span class="tok-comment">//    cùng nhắm version=2 -&gt; UNIQUE(aggregate_id, version) chặn cứng REQ_B với mã lỗi SQLSTATE 23505.</span>
-<span class="tok-comment">// 2-6) Kiểm định nhật ký delta vô hạn vs compact, phục hồi tệp checkpoint trên đĩa, Tumbling 1 phút</span>
-<span class="tok-comment">//      kèm Grace/Suppress/Side Output, join đồng phân vùng 4p x 4p + GlobalKTable, và Blue/Green CQRS.</span></code></pre>
 
-<p>Output chạy thật của <code>node chay/kafka-8-5-lab/03-moc-8-stream-cqrs-that.ts</code> (<code>MODE=safe | MUTATION=none</code>, đo trên máy soạn: <code>macOS arm64, PostgreSQL 14.19, Node v22.23.3</code> — kích thước/thời gian trên máy bạn có thể chênh nhẹ):</p>
+function hashKey(key: string, parts: number): number {
+  let h = 2166136261;
+  for (let i = 0; i &lt; key.length; i++) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h &gt;&gt;&gt; 0) % parts;
+}
+
+function legacyHashKey(key: string, parts: number): number {
+  let h = 7;
+  for (let i = 0; i &lt; key.length; i++) h = (h * 31 + key.charCodeAt(i)) | 0;
+  return (h &gt;&gt;&gt; 0) % parts;
+}
+
+const timer = setTimeout(() =&gt; {
+  console.error('Quá thời gian 20 giây — tự dừng để tránh treo.');
+  process.exit(1);
+}, 20000);
+timer.unref();
+
+fs.mkdirSync(TMP_DIR, { recursive: true });
+const pg = await batPgTam(PG_PORT, { conf: ['wal_level=logical'] });
+
+try {
+  console.log('[CHẠY THẬT PostgreSQL 14.19 + tệp State Store/Checkpoint trên đĩa | MÔ PHỎNG Kafka Streams/Window/Join/CQRS]');
+  console.log(&#96;=== Mốc dự án 8 (MODE=&#36;{MODE} | MUTATION=&#36;{MUTATION} | PG=&#36;{PG_PORT}) ===&#96;);
+
+  <span class="tok-comment">// KIỂM TRA 1: PostgreSQL</span>
+  <span class="tok-comment">// TODO 1: ở chế độ safe, luật nào chỉ cho một yêu cầu tạo được phiên bản 2 của ví?</span>
+  const uniqueClause = 'CHECK (version &gt; 0)';
+  pg.psql(&#96;
+    CREATE TABLE domain_events (
+      seq BIGSERIAL PRIMARY KEY,
+      aggregate_id TEXT NOT NULL,
+      version INT NOT NULL,
+      event_type TEXT NOT NULL,
+      delta_vnd INT NOT NULL,
+      &#36;{uniqueClause}
+    );
+    CREATE TABLE outbox_events (
+      id BIGSERIAL PRIMARY KEY,
+      aggregate_id TEXT NOT NULL,
+      version INT NOT NULL,
+      event_type TEXT NOT NULL
+    );
+    CREATE INDEX idx_domain_agg_ver ON domain_events (aggregate_id, version);
+    INSERT INTO domain_events (aggregate_id, version, event_type, delta_vnd)
+    SELECT 'wallet:BG-' || g, 1, 'TOPUP', 50000 FROM generate_series(1, 3000) AS g;
+    INSERT INTO domain_events (aggregate_id, version, event_type, delta_vnd) VALUES
+      ('wallet:SV-201', 1, 'DEPOSIT_TOPUP', 200000);
+    ANALYZE domain_events;
+  &#96;);
+
+  const tryHold = (reqName: string): string =&gt; {
+    <span class="tok-comment">// TODO 2: trong MỘT transaction, thêm phiên bản 2 (-150000) vào domain_events và một dòng vào outbox_events</span>
+    <span class="tok-comment">// TODO 3: trả 'COMMITTED', hoặc 'BLOCKED_23505' khi PostgreSQL báo trùng khoá</span>
+    throw new Error('TODO 1-3: tryHold');
+  };
+  const r1 = tryHold('REQ_A');
+  const r2 = tryHold('REQ_B');
+  const balanceStr = pg.psql(&#96;SELECT COALESCE(SUM(delta_vnd), 0) FROM domain_events WHERE aggregate_id = 'wallet:SV-201';&#96;);
+  const outboxCount = Number(pg.psql(&#96;SELECT COUNT(*) FROM outbox_events WHERE aggregate_id = 'wallet:SV-201';&#96;));
+  const plan = pg.psql(&#96;EXPLAIN (COSTS OFF) SELECT version, delta_vnd FROM domain_events WHERE aggregate_id = 'wallet:SV-201' ORDER BY version;&#96;);
+  const balance = Number(balanceStr);
+  const usedIndex = /Index Scan|Bitmap Heap Scan/i.test(plan);
+  const pass1 = r1 === 'COMMITTED' &amp;&amp; r2 === 'BLOCKED_23505' &amp;&amp; balance === 50000 &amp;&amp; outboxCount === 1 &amp;&amp; usedIndex;
+
+  const walletHistory = [
+    { ver: 1, delta: 200000 }, { ver: 2, delta: 300000 }, { ver: 3, delta: -150000 },
+    { ver: 4, delta: 50000 }, { ver: 5, delta: -200000 },
+  ]; <span class="tok-comment">// tổng chuẩn = 200.000đ</span>
+  const expectedWallet = walletHistory.reduce((s, e) =&gt; s + e.delta, 0);
+  <span class="tok-comment">// TODO 4: chế độ safe giữ đủ lịch sử; chế độ còn lại cho thấy compaction để lại gì</span>
+  const retained: typeof walletHistory = [];
+  const replayedWallet = retained.reduce((s, e) =&gt; s + e.delta, 0);
+  const walletDiff = replayedWallet - expectedWallet;
+  const pass2 = walletDiff === 0 &amp;&amp; retained.length === 5;
+
+  const storePath = path.join(TMP_DIR, 'rocksdb-penalty-store.json');
+  const chkPath = path.join(TMP_DIR, 'flink-checkpoint-1.json');
+  const feeEvents = [40000, 60000, 50000, 30000, 70000, 50000]; <span class="tok-comment">// chuẩn 300.000đ</span>
+  const truthFee = feeEvents.reduce((a, b) =&gt; a + b, 0);
+  const crashAfter = 4;
+  let storeTotal = 0;
+  for (let i = 0; i &lt; crashAfter; i++) storeTotal += feeEvents[i];
+  <span class="tok-comment">// TODO 5: ghi tổng tiền VÀ offset đã commit vào storePath, và một checkpoint vào chkPath</span>
+  const diskBytes = fs.existsSync(chkPath) ? fs.statSync(chkPath).size : 0;
+  let recoveredTotal = 0;
+  <span class="tok-comment">// TODO 6: sau khi sập, đọc tệp và chỉ cộng các sự kiện nằm sau offset đó</span>
+  const feeDiff = recoveredTotal - truthFee;
+  const pass3 = feeDiff === 0 &amp;&amp; diskBytes &gt; 0;
+
+  const checkins = [
+    { id: 'C1', room: 'LAB-A101', evSec: 8 },
+    { id: 'C2', room: 'LAB-A101', evSec: 22 },
+    { id: 'C3', room: 'LAB-A101', evSec: 39 },
+    { id: 'C4', room: 'LAB-A101', evSec: 70 },  <span class="tok-comment">// streamTime=70s</span>
+    { id: 'C5', room: 'LAB-A101', evSec: 52 },  <span class="tok-comment">// trễ 10s so với mốc đóng 60s -&gt; trong grace 15s</span>
+    { id: 'C6', room: 'LAB-A101', evSec: 105 }, <span class="tok-comment">// streamTime=105s (quá 60+15=75s)</span>
+    { id: 'C7', room: 'LAB-A101', evSec: 45 },  <span class="tok-comment">// quá trễ 45s -&gt; Side Output nếu bật, rơi im lặng nếu tắt</span>
+  ];
+  let streamTime = 0;
+  let min0Count = 0;
+  let sideOutput = 0;
+  let droppedSilently = 0;
+  let alertsSent = 0;
+  for (const c of checkins) {
+    if (c.evSec &gt; streamTime) streamTime = c.evSec;
+    <span class="tok-comment">// TODO 7: tìm cửa sổ 1 phút của sự kiện; cộng 15 giây ân hạn thì cửa sổ còn mở không?</span>
+    <span class="tok-comment">// TODO 8: quá muộn: safe thì vào side output, chế độ còn lại thì rơi im lặng</span>
+    <span class="tok-comment">// TODO 9: một cảnh báo khi cửa sổ đóng, không phải mỗi lần cập nhật một cảnh báo</span>
+  }
+  const pass4 = min0Count === 4 &amp;&amp; alertsSent === 1 &amp;&amp; sideOutput === 1 &amp;&amp; droppedSilently === 0;
+
+  <span class="tok-comment">// Lệch số partition (4 vs 6) bị Kafka Streams chặn ngay lúc start (TopologyException);</span>
+  <span class="tok-comment">// còn cùng 4 partition nhưng khác partitioner (vd legacy vs murmur2) mới gây join trượt thầm.</span>
+  const rooms = ['LAB-A101', 'LAB-B202', 'LAB-C303', 'LAB-D404'];
+  const rightParts = 4;
+  let matched = 0;
+  <span class="tok-comment">// TODO 10: một phòng chỉ khớp khi hai bên xếp nó vào cùng partition (hashKey hoặc legacyHashKey)</span>
+  const partitioner = cfg.coPartitionedJoinAndGlobalRef ? 'murmur2' : 'legacy_mismatch';
+  const refRepartition = cfg.coPartitionedJoinAndGlobalRef ? 0 : rooms.length;
+  const pass5 = matched === 4 &amp;&amp; refRepartition === 0;
+
+  const logEvents = [
+    { offset: 0, room: 'LAB-A101', type: 'BOOKED' },
+    { offset: 1, room: 'LAB-A101', type: 'BOOKED' },
+    { offset: 2, room: 'LAB-A101', type: 'CANCELLED' },
+    { offset: 3, room: 'LAB-A101', type: 'BOOKED' },
+  ]; <span class="tok-comment">// active chuẩn = 2</span>
+  <span class="tok-comment">// TODO 11: dựng mô hình đọc mới từ offset 0 mà không gửi email nào</span>
+  const v2Active = 0;
+  const emailSentDuringRebuild = logEvents.length;
+  const staleRead = 1;
+  const pass6 = v2Active === 2 &amp;&amp; emailSentDuringRebuild === 0 &amp;&amp; staleRead === 0;
+
+  const rows: Array&lt;[string, boolean, string]&gt; = [
+    ['1. PostgreSQL 14 thật — OCC UNIQUE(aggregate_id, version) &amp; Outbox', pass1, &#96;reqA=&#36;{r1} | reqB=&#36;{r2} | sốDư=&#36;{balance} | outbox=&#36;{outboxCount} | indexScan=&#36;{usedIndex}&#96;],
+    ['2. Event Log retention vô hạn vs Compaction phá lịch sử delta', pass2, &#96;sựKiệnCòn=&#36;{retained.length}/5 | sốDưReplay=&#36;{replayedWallet} | saiLệchVí=&#36;{walletDiff}&#96;],
+    ['3. State Store &amp; Checkpoint trên đĩa thật + phục hồi EOS v2', pass3, &#96;chkBytes=&#36;{diskBytes}B | recovered=&#36;{recoveredTotal} | saiLệchPhí=&#36;{feeDiff}&#96;],
+    ['4. Cửa sổ Tumbling 1 phút (Event Time + Grace + Suppress + Side Output)', pass4, &#96;LAB-A101@10:00=&#36;{min0Count} | alertsSent=&#36;{alertsSent} | sideOutput=&#36;{sideOutput} | droppedSilently=&#36;{droppedSilently}&#96;],
+    ['5. Stream-Table Join đồng phân vùng (4p x 4p) &amp; GlobalKTable', pass5, &#96;joinKhớp=&#36;{matched}/4 | rightParts=&#36;{rightParts} | partitioner=&#36;{partitioner} | refRepartition=&#36;{refRepartition}&#96;],
+    ['6. CQRS Read Model Blue/Green Rebuild &amp; Read-Your-Own-Writes', pass6, &#96;v2Active=&#36;{v2Active} | emailTrùngReplay=&#36;{emailSentDuringRebuild} | staleRead=&#36;{staleRead}&#96;],
+  ];
+
+  let passed = 0;
+  for (const [label, ok, detail] of rows) {
+    if (ok) passed++;
+    console.log(&#96;[&#36;{ok ? 'PASS' : 'FAIL'}] &#36;{label} -&gt; &#36;{detail}&#96;);
+  }
+  console.log(&#96;KẾT QUẢ: &#36;{passed}/6 kiểm tra đường ống Stream Processing + CQRS ĐẠT&#96;);
+  console.log(
+    passed === 6
+      ? 'KẾT LUẬN: ĐẠT CHUẨN MỐC 8 (Write Side PG OCC -&gt; Stream Window/Join/State Store -&gt; CQRS Read Model 0 âm ví, 0 mất trạng thái, 0 spam cảnh báo)'
+      : 'KẾT LUẬN: VI PHẠM CHUẨN MỐC 8 (CI chặn merge Pull Request)'
+  );
+} finally {
+  await pg.tat();
+  fs.rmSync(TMP_DIR, { recursive: true, force: true });
+}</code></pre>
+</details>
+
+<p>Chạy ba trường hợp:</p>
+<pre><code class="language-bash">node tests/stream-cqrs-check.ts
+MODE=unsafe node tests/stream-cqrs-check.ts
+MUTATION=M2_NO_GRACE_AND_SUPPRESS node tests/stream-cqrs-check.ts</code></pre>
+
+<p><strong>Kết quả tham khảo, <code>MODE=safe</code></strong> (đích của bạn, lấy từ một lần chạy thật trước đó; kích thước tệp có thể chênh nhẹ):</p>
 <div class="out">[CHẠY THẬT PostgreSQL 14.19 + tệp State Store/Checkpoint trên đĩa | MÔ PHỎNG Kafka Streams/Window/Join/CQRS]
 === Mốc dự án 8 (MODE=safe | MUTATION=none | PG=20045) ===
 [PASS] 1. PostgreSQL 14 thật — OCC UNIQUE(aggregate_id, version) &amp; Outbox -&gt; reqA=COMMITTED | reqB=BLOCKED_23505 | sốDư=50000 | outbox=1 | indexScan=true
@@ -5706,7 +6605,7 @@ const cfg = {
 KẾT QUẢ: 6/6 kiểm tra đường ống Stream Processing + CQRS ĐẠT
 KẾT LUẬN: ĐẠT CHUẨN MỐC 8 (Write Side PG OCC -&gt; Stream Window/Join/State Store -&gt; CQRS Read Model 0 âm ví, 0 mất trạng thái, 0 spam cảnh báo)</div>
 
-<p>Output chạy thật của <code>MODE=unsafe node chay/kafka-8-5-lab/03-moc-8-stream-cqrs-that.ts</code> (cả sáu kiểm tra lập tức rớt — PostgreSQL bị rút âm <code>-100000</code>, compaction thổi bay 4/5 sự kiện gây lệch <code>-400000</code>, đĩa tạm làm mất <code>-180000</code>, thiếu grace/suppress vừa spam <code>2</code> cảnh báo vừa làm rơi im lặng <code>2</code> lượt trễ, lệch partitioner <code>legacy_mismatch</code> trên cùng <code>4p x 4p</code> làm trượt thầm 2/4 phòng, và rebuild bắn trùng 4 email):</p>
+<p><strong>Kết quả tham khảo, <code>MODE=unsafe</code></strong>. Ví bị âm, mất bốn trên năm sự kiện và bốn email bị gửi lại:</p>
 <div class="out">[CHẠY THẬT PostgreSQL 14.19 + tệp State Store/Checkpoint trên đĩa | MÔ PHỎNG Kafka Streams/Window/Join/CQRS]
 === Mốc dự án 8 (MODE=unsafe | MUTATION=none | PG=20045) ===
 [FAIL] 1. PostgreSQL 14 thật — OCC UNIQUE(aggregate_id, version) &amp; Outbox -&gt; reqA=COMMITTED | reqB=COMMITTED | sốDư=-100000 | outbox=2 | indexScan=true
@@ -5718,7 +6617,7 @@ KẾT LUẬN: ĐẠT CHUẨN MỐC 8 (Write Side PG OCC -&gt; Stream Window/Join
 KẾT QUẢ: 0/6 kiểm tra đường ống Stream Processing + CQRS ĐẠT
 KẾT LUẬN: VI PHẠM CHUẨN MỐC 8 (CI chặn merge Pull Request)</div>
 
-<p>Output chạy thật của <code>MUTATION=M2_NO_GRACE_AND_SUPPRESS node chay/kafka-8-5-lab/03-moc-8-stream-cqrs-that.ts</code> (tiêm đúng một lỗi hồi quy tinh vi — bỏ thời gian ân hạn, bỏ <code>suppress()</code> và Side Output — lập tức đánh rớt kiểm tra #4 để CI chặn merge PR):</p>
+<p><strong>Kết quả tham khảo, <code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code></strong>. Chỉ kiểm tra 4 thất bại:</p>
 <div class="out">[CHẠY THẬT PostgreSQL 14.19 + tệp State Store/Checkpoint trên đĩa | MÔ PHỎNG Kafka Streams/Window/Join/CQRS]
 === Mốc dự án 8 (MODE=safe | MUTATION=M2_NO_GRACE_AND_SUPPRESS | PG=20045) ===
 [PASS] 1. PostgreSQL 14 thật — OCC UNIQUE(aggregate_id, version) &amp; Outbox -&gt; reqA=COMMITTED | reqB=BLOCKED_23505 | sốDư=50000 | outbox=1 | indexScan=true
@@ -5730,11 +6629,19 @@ KẾT LUẬN: VI PHẠM CHUẨN MỐC 8 (CI chặn merge Pull Request)</div>
 KẾT QUẢ: 5/6 kiểm tra đường ống Stream Processing + CQRS ĐẠT
 KẾT LUẬN: VI PHẠM CHUẨN MỐC 8 (CI chặn merge Pull Request)</div>
 
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Đọc số dư trước rồi mới ghi mà không có phiên bản. Cả hai yêu cầu đều qua được bước kiểm.</li>
+  <li>Bật <code>compact</code> cho nhật ký các thay đổi. Mỗi ví chỉ còn lại thay đổi cuối cùng.</li>
+  <li>Đóng cửa sổ theo đồng hồ máy tính. Sự kiện tới trễ sẽ rơi nhầm sang phút khác.</li>
+  <li>Gửi email ngay trong đoạn mã dựng mô hình đọc. Mỗi lần dựng lại là gửi thêm một lượt.</li>
+</ul>
+
 <div class="callout ok">
   <p><strong>🎯 Đạt khi (tiêu chí nghiệm thu Mốc dự án 8):</strong></p>
   <ul>
     <li>Bản bạn sửa của <code>01-khoi-dau-lab-8.mjs</code> đạt <code>4/4 kiểm tra ĐẠT (8.0/8.0)</code> qua đủ bốn trạm Chương 8.</li>
-    <li><code>03-moc-8-stream-cqrs-that.ts</code> in <code>6/6 ĐẠT</code> ở chế độ <code>safe</code>, <code>0/6</code> ở <code>unsafe</code>, và bắt đúng ít nhất một biến thể lỗi (vd <code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code> hoặc <code>MUTATION=M1_DROP_PG_OCC</code>).</li>
+    <li><code>tests/stream-cqrs-check.ts</code> in <code>6/6 ĐẠT</code> ở chế độ <code>safe</code>, <code>0/6</code> ở <code>unsafe</code>, và bắt đúng ít nhất một biến thể lỗi (vd <code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code> hoặc <code>MUTATION=M1_DROP_PG_OCC</code>).</li>
     <li>Repo dự án của bạn có đủ Topology/SQL cửa sổ thời gian, tệp DDL khoá lạc quan PostgreSQL (<code>db/milestone-8-occ-events.sql</code>) và tệp bằng chứng <code>docs/milestone-8-proof.txt</code>, đã gắn tag <code>milestone-8</code>.</li>
   </ul>
 </div>
@@ -5825,137 +6732,145 @@ KẾT LUẬN: VI PHẠM CHUẨN MỐC 8 (CI chặn merge Pull Request)</div>
   <strong>Lỗi hay gặp:</strong> Bật <code>cleanup.policy=compact</code> trên nhật ký Event Sourcing để "tiết kiệm đĩa", vô tình xoá mất lịch sử giao dịch delta.</li>
 </ol>
 
-<h3>✅ Lời giải tham khảo (làm xong mới đọc)</h3>
-<p>Đối chiếu phần sửa của bạn với <code>chay/kafka-8-5-lab/02-loi-giai-lab-8.mjs</code> — toàn bộ chỉ số lỗi trên cả bốn trạm về 0:</p>
+<h3>✅ Tự kiểm: yêu cầu, tiêu chí đạt và lỗi hay gặp</h3>
+<p>LabFlow là dự án của chính bạn, nên bài này chỉ đưa yêu cầu, con số tham khảo và gợi ý, không đưa lời giải hoàn chỉnh. Bằng chứng bạn làm được là một lần chạy trên máy bạn đạt đủ các tiêu chí bên dưới.</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// Trích chay/kafka-8-5-lab/02-loi-giai-lab-8.mjs (đã sửa trọn vẹn cả 4 trạm)</span>
-function buildStreamsCoreConfig() {
-  return {
-    roomStatusTopicPolicy: 'compact', roomStatusMode: 'ktable',
-    repartitionByRoomKey: true, transformOp: 'mapValues',
-    instances: 2, threadsPerInstance: 2,
-    stateDirPersistent: true, changelogEnabled: true,
-    standbyReplicas: 1, processingGuarantee: 'exactly_once_v2',
-  };
-}
+<h4>Yêu cầu và tiêu chí đạt</h4>
+<table>
+  <thead><tr><th>Trạm</th><th>Yêu cầu</th><th>Đạt khi báo cáo in</th></tr></thead>
+  <tbody>
+    <tr><td>Trạm 1</td><td>Bảng phòng đúng, một phòng đếm ở một chỗ, không thread nào ngồi chơi, sập rồi phí vẫn đúng</td><td>mọi bộ đếm bằng <code>0</code></td></tr>
+    <tr><td>Trạm 2</td><td>Sự kiện trễ vẫn được đếm, mỗi cửa sổ một cảnh báo, phòng nào cũng join khớp</td><td><code>alertsSent=1</code>, các bộ đếm khác <code>0</code></td></tr>
+    <tr><td>Trạm 3</td><td>Đủ lịch sử, truy vấn HTTP an toàn, không tồn đọng, giữ được dữ liệu muộn</td><td><code>lagSau10s=0</code>, <code>sideOutput=1</code>, các bộ đếm khác <code>0</code></td></tr>
+    <tr><td>Trạm 4</td><td>Phát lại ra đúng số dư, không đọc dữ liệu cũ, không ngừng phục vụ, không gửi lại email, không âm ví</td><td>mọi bộ đếm bằng <code>0</code></td></tr>
+  </tbody>
+</table>
 
-function buildWindowJoinConfig() {
-  return {
-    timeSemantics: 'event_time', gracePeriodSec: 30,
-    windowTypeForBilling: 'tumbling', suppressUntilWindowCloses: true,
-    emitHeartbeatOnIdlePartition: true, rightTablePartitions: 4,
-    rightTablePartitioner: 'murmur2',
-    equipmentRefLookupMode: 'global_ktable', maxTaskIdleMs: 5000,
-  };
-}
+<p>Chạy bản bạn đã sửa:</p>
+<pre><code class="language-bash">node chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</code></pre>
 
-function buildKsqlFlinkConfig() {
-  return {
-    ksqlAutoOffsetReset: 'earliest', ksqlQueryMode: 'pull_query',
-    ksqlValidateApiInput: true, ksqlRestExposedPublic: false,
-    engineForHeavyIot: 'flink', flinkTaskSlots: 12,
-    flinkSourceIdleTimeoutSec: 10, flinkOutOfOrdernessSec: 15,
-    flinkSideOutputEnabled: true, flinkCheckpointingEnabled: true,
-    flinkRestProtected: true,
-  };
-}
-
-function buildEventSourcingCqrsConfig() {
-  return {
-    eventLogCleanupPolicy: 'delete', eventLogRetentionMs: -1,
-    snapshotTopicPolicy: 'compact', readYourOwnWritesGuard: true,
-    rebuildStrategy: 'blue_green_new_group', sideEffectInsideProjection: false,
-    writeSideOccStore: 'postgres_occ_outbox',
-  };
-}</code></pre>
-
-<p>Output chạy thật của <code>node chay/kafka-8-5-lab/02-loi-giai-lab-8.mjs</code> (đo trên máy soạn: <code>macOS arm64, Node v22.23.3</code>):</p>
+<p><strong>Kết quả tham khảo</strong> (lấy từ một lần chạy thật trước đó, Node.js, macOS arm64; dùng để so, số của bạn có thể khác ở chỗ có ghi chú):</p>
 <div class="out">[MÔ PHỎNG CẤU HÌNH — số đếm lỗi mang tính minh hoạ, không phải Kafka thật]
-=== Lab 8 (LỜI GIẢI THAM KHẢO — Ticket LF-801: Streams + Window/Join + ksqlDB/Flink + ES/CQRS) ===
+=== Lab 8 (MÃ KHỞI ĐẦU — Ticket LF-801: Streams + Window/Join + ksqlDB/Flink + ES/CQRS) ===
 [PASS] 1. Kafka Streams cơ bản: KTable, Repartition, State Store &amp; EOS v2 (8.1) -&gt; mấtTrạngThái=0 | saiKTable=0 | phòngVỡMảnh=0 | repartitionThừa=0 | threadThừa=0 | saiLệchPhí=0 | restoreNguội=0
 [PASS] 2. Cửa sổ thời gian, Suppress &amp; Join đồng phân vùng (8.2) -&gt; lệchPhút=0 | droppedLate=0 | đếmTrùngHop=0 | alertsSent=1 | stillBuffered=0 | lỗiStartCoPart=0 | joinTrượtThầm=0 | refRepartition=0
 [PASS] 3. ksqlDB SQL trên luồng &amp; Apache Flink tải cao (8.3) -&gt; thiếuLịchSử=0 | kếtNốiTreo=0 | lỗHổngKsql=0 | lagSau10s=0 | treoWatermark=0 | hụtTrễThường=0 | droppedSilently=0 | sideOutput=1 | saiLệchCrash=0 | rceFlink=0
 [PASS] 4. Event Sourcing &amp; CQRS trên Kafka: Retention, Rebuild &amp; OCC (8.4) -&gt; saiLệchVí=0 | mấtSnapshot=0 | staleRead=0 | downtimeRebuild=0 | emailTrùngReplay=0 | âmVí=0 | quétThừa=0
 TỔNG KẾT: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 8 = 10.0)</div>
+<p>Các bộ đếm là số minh hoạ của mô phỏng. Có thể có nhiều giá trị cùng đạt, ví dụ ân hạn từ 20 giây trở lên đều được.</p>
 
-<p><strong>Bản thiết kế production &amp; Bài tập Kafka Streams thật (<code>TopologyTestDriver</code> + Application Reset) cho repo Mốc dự án 8 của bạn</strong> <em>(không chạy trong bài vì máy soạn không có sẵn jar Maven của Kafka/Flink và không có broker chạy nền — bạn chạy <code>mvn test</code> trên máy mình cho <code>TopologyTestDriver</code> mà không cần broker, và chạy lệnh CLI reset vào container Apache Kafka 4.4.0 dựng ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>; hành vi cửa sổ, join, State Store và khoá lạc quan PostgreSQL tương đương đã được kiểm chứng chạy thật phía trên ở <code>02-loi-giai-lab-8.mjs</code> và <code>03-moc-8-stream-cqrs-that.ts</code>)</em>:</p>
+<p><strong>Giờ làm với công cụ thật.</strong> <code>RoomUsageTopologyTest</code> bên dưới là bài nghiệm thu của bạn. Nó dùng <code>kafka-streams-test-utils</code> 4.4.0 và không cần broker. Test đỏ cho tới khi <code>RoomUsageTopology.build()</code> đúng. Chạy bằng <code>mvn test</code>. Test này không chạy khi soạn bài vì máy soạn không có thư viện Kafka và Flink.</p>
 
-<pre><code class="language-java"><span class="tok-comment">// 1) streams/RoomUsageTopology.java (Apache Kafka 4.4.0 Streams DSL — Java / Spring Boot)</span>
-<span class="tok-comment">// Cấu hình chính: processing.guarantee=exactly_once_v2, num.standby.replicas=1,</span>
-<span class="tok-comment">//                 state.dir=/var/lib/kafka-streams, max.task.idle.ms=5000</span>
-StreamsBuilder builder = new StreamsBuilder();
+<details><summary><strong>Bài nghiệm thu: RoomUsageTopologyTest.java</strong></summary>
+<pre><code class="language-java"><span class="tok-comment">// 2) RoomUsageTopologyTest.java — bài kiểm nghiệm thu cho topology của bạn. Không cần broker.</span>
+class RoomUsageTopologyTest {
+  @Test
+  void onlyOneAlertWhenTheWindowCloses() {
+    Properties props = new Properties();
+    props.put(StreamsConfig.APPLICATION_ID_CONFIG, "labflow-room-usage-test");
+    props.put(StreamsConfig.BOOTSTRAP_SERVERS_CONFIG, "dummy:9092");
 
-<span class="tok-comment">// KTable đồng phân vùng (4 partition, compact) + GlobalKTable danh mục nhỏ (0 repartition)</span>
-KTable&lt;String, RoomInfo&gt; roomsTable = builder.table("labflow.rooms.state", Consumed.with(Serdes.String(), roomSerde));
-GlobalKTable&lt;String, EquipmentRef&gt; equipmentRef = builder.globalTable("labflow.equipment.ref", Consumed.with(Serdes.String(), equipSerde));
+    try (TopologyTestDriver driver = new TopologyTestDriver(RoomUsageTopology.build(), props)) {
+      TestInputTopic&lt;String, String&gt; in = driver.createInputTopic(
+          "labflow.checkins.by-room", Serdes.String().serializer(), Serdes.String().serializer());
+      TestOutputTopic&lt;Windowed&lt;String&gt;, Long&gt; out = driver.createOutputTopic(
+          "labflow.room.crowding.alerts",
+          WindowedSerdes.timeWindowedSerdeFrom(String.class, 60_000L).deserializer(),
+          Serdes.Long().deserializer());
 
-KStream&lt;String, CheckInEvent&gt; byRoom = builder
-    .stream("labflow.checkins.events", Consumed.with(Serdes.String(), checkInSerde))
-    .selectKey((bookingId, ev) -&gt; ev.roomId(), Named.as("rekey-by-room"))
-    .repartition(Repartitioned.with(Serdes.String(), checkInSerde).withName("checkins-by-room").withNumberOfPartitions(4));
+      Instant t0 = Instant.parse("2026-10-15T10:00:00Z");
+      in.pipeInput("LAB-A101", "C1", t0.plusSeconds(10));
+      in.pipeInput("LAB-A101", "C2", t0.plusSeconds(25));
+      in.pipeInput("LAB-A101", "C3", t0.plusSeconds(40));
+      assertTrue(out.isEmpty()); <span class="tok-comment">// Suppress giữ lại: 0 cảnh báo sớm khi cửa sổ [10:00..10:01) chưa đóng</span>
 
-<span class="tok-comment">// Làm giàu qua GlobalKTable (không repartition) + join KTable đồng phân vùng</span>
-KStream&lt;String, EnrichedCheckIn&gt; enriched = byRoom
-    .leftJoin(equipmentRef, (roomId, ev) -&gt; ev.equipmentId(), EnrichedCheckIn::withEquip)
-    .leftJoin(roomsTable, EnrichedCheckIn::withRoomCap, Joined.with(Serdes.String(), enrichedSerde, roomSerde));
+      in.pipeInput("LAB-A101", "C4", t0.plusSeconds(80)); <span class="tok-comment">// Stream Time = 10:01:20 (&lt; mốc đóng 10:01:30)</span>
+      in.pipeInput("LAB-A101", "C5-late-20s", t0.plusSeconds(50)); <span class="tok-comment">// Trễ 20s, còn trong 30s grace -&gt; count=4</span>
+      assertTrue(out.isEmpty()); <span class="tok-comment">// Vẫn giữ trong đệm cho tới khi Stream Time vượt windowEnd + grace (10:01:30)</span>
 
-<span class="tok-comment">// Cửa sổ Tumbling 1 phút theo Event Time + 30s Grace + Suppress (bộ đệm strict: shutDownWhenFull hoặc unbounded)</span>
-<span class="tok-comment">// Lưu ý: emitEarlyWhenFull() trả EagerBufferConfig nên KHÔNG biên dịch được với untilWindowCloses!</span>
-enriched.groupByKey(Grouped.with(Serdes.String(), enrichedSerde))
-    .windowedBy(TimeWindows.ofSizeAndGrace(Duration.ofMinutes(1), Duration.ofSeconds(30)))
-    .count(Named.as("count-room-1m"), Materialized.as("room-usage-1m-store"))
-    .suppress(Suppressed.untilWindowCloses(Suppressed.BufferConfig.maxBytes(16 * 1024 * 1024).shutDownWhenFull()))
-    .toStream()
-    .filter((winKey, count) -&gt; count &gt;= 3)
-    .to("labflow.room.crowding.alerts",
-        Produced.with(WindowedSerdes.timeWindowedSerdeFrom(String.class, 60_000L), Serdes.Long()));</code></pre>
+      in.pipeInput("LAB-A101", "HB", t0.plusSeconds(91)); <span class="tok-comment">// Nhịp tim đẩy Stream Time lên 10:01:31 -&gt; xả ĐÚNG 1 lần!</span>
+      List&lt;KeyValue&lt;Windowed&lt;String&gt;, Long&gt;&gt; alerts = out.readKeyValuesToList();
+      assertEquals(1, alerts.size());
+      assertEquals("LAB-A101", alerts.get(0).key.key());
+      assertEquals(4L, alerts.get(0).value);
 
-<pre><code class="language-java"><span class="tok-comment">// 2) Bài tập Kafka Streams thật — RoomUsageTopologyTest.java (JUnit 5 + kafka-streams-test-utils 4.4.0)</span>
-<span class="tok-comment">// Không cần broker! Chạy thật Tumbling(1 phút) + Grace(30s) + Suppress + Nhịp tim bằng mvn test.</span>
-StreamsBuilder builder = new StreamsBuilder();
-builder.stream("labflow.checkins.by-room", Consumed.with(Serdes.String(), Serdes.String()))
-    .groupByKey(Grouped.with(Serdes.String(), Serdes.String()))
-    .windowedBy(TimeWindows.ofSizeAndGrace(Duration.ofMinutes(1), Duration.ofSeconds(30)))
-    .count(Named.as("count-room-1m"), Materialized.as("room-usage-1m-store"))
-    .suppress(Suppressed.untilWindowCloses(Suppressed.BufferConfig.maxBytes(16 * 1024 * 1024).shutDownWhenFull()))
-    .toStream()
-    .filter((winKey, count) -&gt; count &gt;= 3)
-    .to("labflow.room.crowding.alerts",
-        Produced.with(WindowedSerdes.timeWindowedSerdeFrom(String.class, 60_000L), Serdes.Long()));
+      in.pipeInput("LAB-A101", "C6-too-late", t0.plusSeconds(45)); <span class="tok-comment">// Quá grace -&gt; bị loại (xem dropped-records-total)</span>
+      assertTrue(out.isEmpty());
+    }
+  }
+}</code></pre>
+</details>
 
-Properties props = new Properties();
-props.put(StreamsConfig.APPLICATION_ID_CONFIG, "labflow-room-usage-test");
-props.put(StreamsConfig.BOOTSTRAP_SERVERS_CONFIG, "dummy:9092");
+<details><summary><strong>Khung: topology, ksqlDB và Flink SQL, side output của Flink, DDL, có TODO</strong></summary>
+<p>Các khung này cần cụm Kafka ở máy bạn và gói client đã cài, nên không chạy khi soạn bài. Mỗi <code>TODO</code> là một quyết định bạn đã đưa ra ở phần mô phỏng.</p>
+<p>Flink SQL bỏ bản ghi tới sau watermark, nên muốn giữ bản ghi muộn phải dùng DataStream API. Nhật ký thay đổi giữ tất cả (<code>delete</code>, không giới hạn thời gian), chỉ topic bản chụp mới dùng compact.</p>
+<pre><code class="language-java"><span class="tok-comment">// 1) streams/RoomUsageTopology.java</span>
+public final class RoomUsageTopology {
 
-try (TopologyTestDriver driver = new TopologyTestDriver(builder.build(), props)) {
-  TestInputTopic&lt;String, String&gt; in = driver.createInputTopic(
-      "labflow.checkins.by-room", Serdes.String().serializer(), Serdes.String().serializer());
-  TestOutputTopic&lt;Windowed&lt;String&gt;, Long&gt; out = driver.createOutputTopic(
-      "labflow.room.crowding.alerts",
-      WindowedSerdes.timeWindowedSerdeFrom(String.class, 60_000L).deserializer(),
-      Serdes.Long().deserializer());
+  <span class="tok-comment">// TODO 1: cấu hình: mức bảo đảm, bản sao dự phòng, thư mục trạng thái, và thời gian phép join chờ</span>
+  public static Properties settings() {
+    throw new UnsupportedOperationException("TODO");
+  }
 
-  Instant t0 = Instant.parse("2026-10-15T10:00:00Z");
-  in.pipeInput("LAB-A101", "C1", t0.plusSeconds(10));
-  in.pipeInput("LAB-A101", "C2", t0.plusSeconds(25));
-  in.pipeInput("LAB-A101", "C3", t0.plusSeconds(40));
-  assertTrue(out.isEmpty()); <span class="tok-comment">// Suppress giữ lại: 0 cảnh báo sớm khi cửa sổ [10:00..10:01) chưa đóng</span>
-
-  in.pipeInput("LAB-A101", "C4", t0.plusSeconds(80)); <span class="tok-comment">// Stream Time = 10:01:20 (&lt; mốc đóng 10:01:30)</span>
-  in.pipeInput("LAB-A101", "C5-late-20s", t0.plusSeconds(50)); <span class="tok-comment">// Trễ 20s, còn trong 30s grace -&gt; count=4</span>
-  assertTrue(out.isEmpty()); <span class="tok-comment">// Vẫn giữ trong đệm cho tới khi Stream Time vượt windowEnd + grace (10:01:30)</span>
-
-  in.pipeInput("LAB-A101", "HB", t0.plusSeconds(91)); <span class="tok-comment">// Nhịp tim đẩy Stream Time lên 10:01:31 -&gt; xả ĐÚNG 1 lần!</span>
-  List&lt;KeyValue&lt;Windowed&lt;String&gt;, Long&gt;&gt; alerts = out.readKeyValuesToList();
-  assertEquals(1, alerts.size());
-  assertEquals("LAB-A101", alerts.get(0).key.key());
-  assertEquals(4L, alerts.get(0).value);
-
-  in.pipeInput("LAB-A101", "C6-too-late", t0.plusSeconds(45)); <span class="tok-comment">// Quá grace -&gt; bị loại (xem dropped-records-total)</span>
-  assertTrue(out.isEmpty());
+  public static Topology build() {
+    StreamsBuilder builder = new StreamsBuilder();
+    <span class="tok-comment">// TODO 2: đọc labflow.checkins.by-room, gom theo key</span>
+    <span class="tok-comment">// TODO 3: cửa sổ 1 phút, ân hạn 30 giây, rồi đếm</span>
+    <span class="tok-comment">// TODO 4: một kết quả khi cửa sổ đóng. Vì sao emitEarlyWhenFull() không biên dịch được ở đây?</span>
+    <span class="tok-comment">// TODO 5: giữ số đếm từ 3 trở lên và ghi vào labflow.room.crowding.alerts</span>
+    <span class="tok-comment">// TODO 6, làm sau: đọc labflow.checkins.events, đổi key sang roomId, repartition về 4, join bảng phòng và bảng thiết bị</span>
+    throw new UnsupportedOperationException("TODO");
+  }
 }</code></pre>
 
-<pre><code class="language-bash"><span class="tok-comment"># 3) Dựng lại ứng dụng Kafka Streams thật từ offset 0 (container Apache Kafka 4.4.0 dựng ở Bài 0.2)</span>
+<pre><code class="language-sql"><span class="tok-comment">-- 3) streams/room-usage.sql (ksqlDB, rồi Flink SQL)</span>
+<span class="tok-comment">-- [ksqlDB] TODO 1: cấu hình offset nào phải đặt TRƯỚC khi tạo bảng?</span>
+<span class="tok-comment">-- TODO 2: CREATE TABLE room_usage_1m: cửa sổ tumbling 1 phút, ân hạn 30 giây, đếm theo room_id, chỉ lấy kết quả cuối</span>
+<span class="tok-comment">-- TODO 3: câu pull query của dashboard. Kiểm room_id ở đâu khi không có tham số bind?</span>
+
+<span class="tok-comment">-- [Flink SQL] TODO 4: parallelism, chu kỳ checkpoint và idle timeout của nguồn</span>
+CREATE TABLE iot_vibration (
+  room_id STRING,
+  rms DOUBLE,
+  event_ts TIMESTAMP(3)
+  <span class="tok-comment">-- TODO 5: watermark chịu được độ trễ mạng thường</span>
+) WITH (
+  'connector' = 'kafka',
+  'topic' = 'labflow.iot.vibration'
+  <span class="tok-comment">-- TODO 6: máy chủ, group, vị trí bắt đầu và định dạng</span>
+);
+<span class="tok-comment">-- TODO 7: đếm theo phòng và theo phút bằng TUMBLE(...)</span></code></pre>
+
+<pre><code class="language-java"><span class="tok-comment">// 4) streams/IotSideOutputJob.java</span>
+public final class IotSideOutputJob {
+
+  static final OutputTag&lt;IotEvent&gt; LATE = new OutputTag&lt;IotEvent&gt;("late-iot-events") {};
+
+  static void build(StreamExecutionEnvironment env, KafkaSource&lt;IotEvent&gt; source, Sink&lt;IotEvent&gt; lateSink) {
+    <span class="tok-comment">// TODO 1: chiến lược watermark chịu được trễ thường và bỏ qua subtask rảnh</span>
+    <span class="tok-comment">// TODO 2: 4 partition, 12 slot: sau nguồn thì chia việc bằng cách nào?</span>
+    <span class="tok-comment">// TODO 3: key theo phòng, cửa sổ 1 phút theo event time, đưa bản ghi muộn vào LATE</span>
+    <span class="tok-comment">// TODO 4: ghi luồng LATE ra lateSink</span>
+    throw new UnsupportedOperationException("TODO");
+  }
+}</code></pre>
+
+<pre><code class="language-sql"><span class="tok-comment">-- 5) db/milestone-8-occ-events.sql (PostgreSQL 14+)</span>
+CREATE TABLE domain_events (
+  seq BIGSERIAL PRIMARY KEY,
+  aggregate_id TEXT NOT NULL,
+  version INT NOT NULL CHECK (version &gt; 0),
+  event_type TEXT NOT NULL,
+  delta_vnd INT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  <span class="tok-comment">-- TODO 1: một luật khiến không thể tiêu hai lần</span>
+);
+<span class="tok-comment">-- TODO 2: outbox_events, ghi trong cùng transaction</span>
+<span class="tok-comment">-- TODO 3: câu truy vấn dựng lại một ví. Nó có dùng index không? Kiểm bằng EXPLAIN</span></code></pre>
+</details>
+
+<p><strong>Dựng lại từ offset 0.</strong> Dừng mọi instance trước, xem kết quả chạy thử, rồi mới bỏ <code>--dry-run</code>:</p>
+<pre><code class="language-bash"><span class="tok-comment"># Dựng lại ứng dụng Kafka Streams thật từ offset 0 (container Apache Kafka 4.4.0 dựng ở Bài 0.2)</span>
 <span class="tok-comment"># Bước 1: Dừng TẤT CẢ instance đang chạy của application.id=labflow-room-usage trước!</span>
 <span class="tok-comment"># Bước 2: Chạy thử (--dry-run), sau đó bỏ --dry-run để reset offset đầu vào &amp; xoá topic nội bộ:</span>
 docker exec -it kafka /opt/kafka/bin/kafka-streams-application-reset.sh &#92;
@@ -5967,80 +6882,19 @@ docker exec -it kafka /opt/kafka/bin/kafka-streams-application-reset.sh &#92;
 <span class="tok-comment"># Bước 3: Xoá thư mục RocksDB state.dir cục bộ trên từng máy (hoặc gọi KafkaStreams#cleanUp()) trước khi bật lại:</span>
 rm -rf /var/lib/kafka-streams/labflow-room-usage</code></pre>
 
-<pre><code class="language-sql">-- 4) streams/ksqldb-and-flink-blueprints.sql (SQL trên luồng — ksqlDB &amp; Apache Flink SQL)
--- [ksqlDB] Luôn đặt earliest TRƯỚC khi tạo bảng vật hoá bền vững
-SET 'auto.offset.reset' = 'earliest';
-CREATE TABLE room_usage_1m AS
-  SELECT room_id, WINDOWSTART AS win_start, COUNT(*) AS checkins
-  FROM checkins_stream
-  WINDOW TUMBLING (SIZE 1 MINUTE, GRACE PERIOD 30 SECONDS)
-  GROUP BY room_id
-  EMIT FINAL;
--- Endpoint HTTP dashboard kiểm/allowlist room_id &amp; timestamp ở lớp API (ksqlDB không có bind-parameter
--- kiểu prepared statement), kết nối bằng tài khoản quyền tối thiểu qua cổng nội bộ 8088, rồi chạy:
--- SELECT checkins FROM room_usage_1m WHERE room_id = 'LAB-A101' AND WINDOWSTART = 1766890800000;
-
--- [Apache Flink SQL] Kafka Source bắt buộc có 'format' + 'scan.startup.mode'; idle-timeout giúp các subtask
--- nguồn thừa (khi parallelism=12 &gt; 4 partition) không giữ đứng Event-Time Watermark.
--- LƯU Ý: Window TVF trong Flink SQL tự bỏ bản ghi quá trễ — KHÔNG có Side Output (dùng DataStream API bên dưới!).
-SET 'parallelism.default' = '12';
-SET 'execution.checkpointing.interval' = '30s';
-SET 'execution.checkpointing.mode' = 'EXACTLY_ONCE';
-SET 'table.exec.source.idle-timeout' = '10s';
-CREATE TABLE iot_vibration (
-  room_id STRING, rms DOUBLE, event_ts TIMESTAMP(3),
-  WATERMARK FOR event_ts AS event_ts - INTERVAL '15' SECOND
-) WITH (
-  'connector' = 'kafka',
-  'topic' = 'labflow.iot.vibration',
-  'properties.bootstrap.servers' = 'kafka:9092',
-  'properties.group.id' = 'labflow-flink-iot',
-  'scan.startup.mode' = 'earliest-offset',
-  'format' = 'json'
-);
-SELECT window_start, room_id, COUNT(*) AS spikes
-FROM TABLE(TUMBLE(TABLE iot_vibration, DESCRIPTOR(event_ts), INTERVAL '1' MINUTE))
-GROUP BY window_start, window_end, room_id;</code></pre>
-
-<pre><code class="language-java"><span class="tok-comment">// 5) streams/IotSideOutputJob.java (Apache Flink DataStream API — bắt buộc cho Side Output + rebalance)</span>
-<span class="tok-comment">// KafkaSource đọc 4 partition (4 subtask nguồn hoạt động); withIdleness(10s) ngăn subtask thừa kéo đứng</span>
-<span class="tok-comment">// watermark; rebalance()/keyBy() trải phần xử lý nặng ra đủ 12 Task Slot.</span>
-OutputTag&lt;IotEvent&gt; lateTag = new OutputTag&lt;IotEvent&gt;("late-iot-events") {};
-
-DataStream&lt;IotEvent&gt; stream = env.fromSource(
-    kafkaSource,
-    WatermarkStrategy.&lt;IotEvent&gt;forBoundedOutOfOrderness(Duration.ofSeconds(15))
-        .withIdleness(Duration.ofSeconds(10))
-        .withTimestampAssigner((ev, ts) -&gt; ev.eventTsMillis()),
-    "iot-kafka-source"
-).rebalance(); <span class="tok-comment">// trải đều sang parallelism=12 slot phía sau</span>
-
-SingleOutputStreamOperator&lt;RoomSpikeCount&gt; windowed = stream
-    .keyBy(IotEvent::roomId)
-    .window(TumblingEventTimeWindows.of(Duration.ofMinutes(1)))
-    .sideOutputLateData(lateTag) <span class="tok-comment">// hứng bản cảm biến rớt mạng trễ 45s thay vì rơi im lặng</span>
-    .aggregate(new SpikeCountAggregator());
-
-windowed.getSideOutput(lateTag).sinkTo(lateEventsDlqSink);</code></pre>
-
-<pre><code class="language-sql">-- 6) db/milestone-8-occ-events.sql (Khoá lạc quan Write Side trên PostgreSQL 14+)
-CREATE TABLE domain_events (
-  seq BIGSERIAL PRIMARY KEY,
-  aggregate_id TEXT NOT NULL,
-  version INT NOT NULL CHECK (version &gt; 0),
-  event_type TEXT NOT NULL,
-  delta_vnd INT NOT NULL,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  UNIQUE (aggregate_id, version) -- OCC theo thực thể: chặn rút trùng bằng mã lỗi SQLSTATE 23505
-);
-CREATE INDEX idx_domain_events_agg_ver ON domain_events (aggregate_id, version);
--- Topic Event Log (lịch sử delta vô hạn):   cleanup.policy=delete, retention.ms=-1, retention.bytes=-1
--- Topic Snapshot (số dư toàn trạng thái):   cleanup.policy=compact</code></pre>
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Sửa một cấu hình rồi dừng. Nhiều lỗi nấp sau lỗi khác, nên hãy chạy bộ chấm sau mỗi lần sửa.</li>
+  <li>Dùng <code>map()</code> khi chỉ đổi value. Kafka Streams sẽ repartition thừa.</li>
+  <li>Join hai topic khác số partition. Ứng dụng không khởi động được.</li>
+  <li>Quên nhịp tim. Cửa sổ đang bị giữ lại sẽ không xả cho tới khi có sự kiện mới hơn.</li>
+  <li>Đặt cùng một chính sách dọn cho nhật ký sự kiện và topic bản chụp.</li>
+</ul>
 
 <h3>🚀 Thử thách thêm</h3>
 <ul>
-  <li><strong>Thử thách 1 — Kiểm đủ cả bốn biến thể lỗi Mốc 8:</strong> chạy <code>03-moc-8-stream-cqrs-that.ts</code> với <code>MUTATION=M1_DROP_PG_OCC</code>, <code>MUTATION=M3_COMPACT_DELTA_LOG</code> và <code>MUTATION=M4_SIDE_EFFECT_REPLAY</code> — kiểm chứng mỗi biến thể chỉ đánh rớt đúng mục tiêu của nó (<code>5/6</code>) trong khi 5 kiểm tra còn lại vẫn xanh.</li>
-  <li><strong>Thử thách 2 — Thêm cửa sổ Session gộp phiên vào Mốc 8:</strong> mở rộng <code>03-moc-8-stream-cqrs-that.ts</code> thêm kiểm tra #7 tính cửa sổ Session (khoảng trống không hoạt động 30 giây) trên lượt bấm cổng LabFlow, chứng minh một bản ghi đến trễ rơi đúng giữa hai phiên sẽ tự gộp thành một phiên duy nhất (<code>sessionMerges=1</code>).</li>
+  <li><strong>Thử thách 1 — Kiểm đủ cả bốn biến thể lỗi Mốc 8:</strong> chạy <code>tests/stream-cqrs-check.ts</code> với <code>MUTATION=M1_DROP_PG_OCC</code>, <code>MUTATION=M3_COMPACT_DELTA_LOG</code> và <code>MUTATION=M4_SIDE_EFFECT_REPLAY</code> — kiểm chứng mỗi biến thể chỉ đánh rớt đúng mục tiêu của nó (<code>5/6</code>) trong khi 5 kiểm tra còn lại vẫn xanh.</li>
+  <li><strong>Thử thách 2 — Thêm cửa sổ Session gộp phiên vào Mốc 8:</strong> mở rộng <code>tests/stream-cqrs-check.ts</code> thêm kiểm tra #7 tính cửa sổ Session (khoảng trống không hoạt động 30 giây) trên lượt bấm cổng LabFlow, chứng minh một bản ghi đến trễ rơi đúng giữa hai phiên sẽ tự gộp thành một phiên duy nhất (<code>sessionMerges=1</code>).</li>
   <li><strong>Thử thách 3 — Middleware Read-Your-Own-Writes cho Node.js:</strong> viết một middleware Express/TypeScript đọc header <code>X-Min-Offset</code> do API ghi trả về và chờ cột <code>last_applied_offset</code> trên Read Model CQRS đuổi kịp (có timeout 2 giây) trước khi trả <code>200 OK</code>, triệt sạch lỗi <code>404 STALE_READ</code> ngay sau khi sinh viên vừa đặt phòng.</li>
 </ul>
 
@@ -6049,11 +6903,11 @@ CREATE INDEX idx_domain_events_agg_ver ON domain_events (aggregate_id, version);
   <ol>
     <li>Chạy <code>node chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</code> và ghi lại các chỉ số lỗi minh hoạ nền <code>0/4 kiểm tra ĐẠT</code> trên cả bốn trạm.</li>
     <li>Chỉ sửa bốn hàm <code>TODO</code> trong <code>chay/kafka-8-5-lab/01-khoi-dau-lab-8.mjs</code> từng trạm một (chú ý ba cái bẫy "bóc vỏ hành" ở Trạm 1, Trạm 2 và Trạm 3!) cho tới khi cả bốn trạm báo xanh (<code>4/4 kiểm tra ĐẠT</code>, <code>8.0/8.0</code>).</li>
-    <li>Chạy <code>node chay/kafka-8-5-lab/03-moc-8-stream-cqrs-that.ts</code> trên <strong>Node 22.18+</strong> (bản Node 22 cũ hơn thêm <code>--experimental-strip-types</code>; cần PostgreSQL 14 + <code>cong-cu/pg-tam.mjs</code> từ <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>) ở đủ ba chế độ: mặc định (<code>safe</code>), <code>MODE=unsafe</code> và <code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code>. Lưu trọn cả ba output vào tệp <code>docs/milestone-8-proof.txt</code> trong repo dự án của bạn.</li>
+    <li>Viết xong <code>tests/stream-cqrs-check.ts</code> rồi chạy trên <strong>Node 22.18+</strong> (bản Node 22 cũ hơn thêm <code>--experimental-strip-types</code>; cần PostgreSQL 14 + <code>cong-cu/pg-tam.mjs</code> từ <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>) ở đủ ba chế độ: mặc định (<code>safe</code>), <code>MODE=unsafe</code> và <code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code>. Lưu trọn cả ba output vào tệp <code>docs/milestone-8-proof.txt</code> trong repo dự án của bạn.</li>
     <li>Thêm bài test <code>RoomUsageTopologyTest.java</code> (dùng <code>kafka-streams-test-utils</code> 4.4.0 — không cần broker) vào module Java/Spring rồi chạy <code>mvn test</code> để tự tay kiểm chứng cửa sổ Tumbling + 30s Grace + <code>Suppressed.untilWindowCloses</code> + nhịp tim xả cửa sổ thật; sau đó chạy thử <code>kafka-streams-application-reset.sh --dry-run</code> vào container Kafka 4.4.0 dựng ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>.</li>
     <li>Commit Topology cửa sổ thời gian, test <code>TopologyTestDriver</code>, DDL khoá lạc quan PostgreSQL (<code>db/milestone-8-occ-events.sql</code>) và nhật ký bằng chứng, rồi gắn tag <code>milestone-8</code> trước khi sang <a href="/courses/kafka/learn?lessonSlug=kafka-8-6-quiz">Bài kiểm tra 8.6</a> và <a href="/courses/kafka/learn?lessonSlug=kafka-9-1-giam-sat">Chương 9 (Vận hành Kafka trên production)</a>.</li>
   </ol>
-  <p><strong>Đạt khi:</strong> <code>01-khoi-dau-lab-8.mjs</code> in <code>4/4 kiểm tra ĐẠT (8.0/8.0)</code>, <code>03-moc-8-stream-cqrs-that.ts</code> in <code>6/6 ĐẠT</code> (safe), <code>0/6</code> (unsafe) và <code>5/6</code> (<code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code>), test <code>TopologyTestDriver</code> chạy xanh và repo dự án của bạn đã gắn tag <code>milestone-8</code>.</p>
+  <p><strong>Đạt khi:</strong> <code>01-khoi-dau-lab-8.mjs</code> in <code>4/4 kiểm tra ĐẠT (8.0/8.0)</code>, <code>tests/stream-cqrs-check.ts</code> in <code>6/6 ĐẠT</code> (safe), <code>0/6</code> (unsafe) và <code>5/6</code> (<code>MUTATION=M2_NO_GRACE_AND_SUPPRESS</code>), test <code>TopologyTestDriver</code> chạy xanh và repo dự án của bạn đã gắn tag <code>milestone-8</code>.</p>
 </div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>

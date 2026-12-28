@@ -7997,7 +7997,7 @@ try {
 </ol>
 
 <h3>2. Starter code — run now to see all 4 FAIL checks</h3>
-<p>Copy (or open) <code>chay/kafka-2-5-lab/01-khoi-dau-lab-2.mjs</code> and run it with pure Node.js (<strong>Node &gt;= 22.15</strong> LTS — or Node &gt;= 23.8 on the 23.x line — because <code>zlib.zstdCompressSync</code> was added in Node 22.15; older Node 22.x versions will throw <code>zlib.zstdCompressSync is not a function</code> once you run the solution or Demo 03; zero npm packages). This is a <strong>simulation</strong> of Kafka Producer mechanics combined with real <code>node:zlib</code> compression on 120 JSON events (not a real Kafka broker). Your job is to edit <strong>only the 4 <code>TODO</code> config blocks</strong> at the top — do not modify the grading harness below them:</p>
+<p>Copy (or open) <code>chay/kafka-2-5-lab/01-khoi-dau-lab-2.mjs</code> and run it with pure Node.js (<strong>Node &gt;= 22.15</strong> LTS — or Node &gt;= 23.8 on the 23.x line — because <code>zlib.zstdCompressSync</code> was added in Node 22.15; older Node 22.x versions will throw <code>zlib.zstdCompressSync is not a function</code> as soon as you choose <code>zstd</code>; zero npm packages). This is a <strong>simulation</strong> of Kafka Producer mechanics combined with real <code>node:zlib</code> compression on 120 JSON events (not a real Kafka broker). Your job is to edit <strong>only the 4 <code>TODO</code> config blocks</strong> at the top — do not modify the grading harness below them:</p>
 
 <pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-2-5-lab/01-khoi-dau-lab-2.mjs</span>
 <span class="tok-comment">// Pure Node.js SIMULATION (requires Node &gt;= 22.15 for zlib.zstdCompressSync) — not a real Kafka broker.</span>
@@ -8333,7 +8333,7 @@ function main() {
 }
 main();</code></pre>
 
-<p>Real output on the authoring machine (<code>macOS arm64, Node v26.8.1</code>; all check counts, partition distributions, batch counts, and raw bytes are deterministic — starter mode uses <code>none</code> so these lines match identically, while compressed byte totals in the solution and Demo 03 may vary slightly across local <code>zlib</code>/<code>zstd</code> library versions):</p>
+<p>Real output on the authoring machine (<code>macOS arm64, Node v26.8.1</code>; all check counts, partition distributions, batch counts, and raw bytes are deterministic — starter mode uses <code>none</code> so these lines match identically, while compressed byte totals in your fixed version may vary slightly across local <code>zlib</code>/<code>zstd</code> library versions):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Lab 2 (Khởi đầu): Kiểm toán Producer sự kiện LabFlow Chương 2 (Ticket LF-201) ===
 
@@ -8359,24 +8359,19 @@ TỔNG KẾT LAB 2: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
 <div class="pitfall co-tieu-de"><p><strong>Trap — Assuming every Kafka client inherits Kafka 4.x Java defaults (<code>acks=all</code>, <code>enable.idempotence=true</code>, <code>linger.ms=5</code>).</strong> Apache Kafka's official Java client flipped defaults to <code>acks=all</code> + <code>enable.idempotence=true</code> in Kafka 3.0 (KIP-679) and <code>linger.ms=5</code> in Kafka 4.0 (KIP-1030). However, <em>overriding</em> <code>acks=1</code> in Java without explicitly setting <code>enable.idempotence=true</code> can silently turn idempotence off, and non-Java clients behave differently: <code>KafkaJS</code> does not run a background <code>linger.ms</code> accumulator loop (you batch explicitly via arrays in <code>send()</code>/<code>sendBatch()</code>) and marks <code>idempotent: true</code> experimental, while <code>librdkafka</code>-based clients (such as <code>@confluentinc/kafka-javascript</code>) default to <code>enable.idempotence=false</code> and CRC32 partitioning in their librdkafka-style API unless configured to <code>murmur2_random</code>; the KafkaJS-style API of the same package already defaults to <code>murmur2_random</code>. Always verify and set durability and partitioner settings explicitly in every language your team runs.</p></div>
 
 <h3>3. Progressive hints in 3 tiers (try first before reading on)</h3>
-<p>Attempt to fix all 4 blocks in <code>01-khoi-dau-lab-2.mjs</code> on your own first. Use the map below to trace each check back to its lesson, then read Tier 1 → Tier 2 → Tier 3 only when genuinely stuck:</p>
+<p>Edit a copy of the starter file and fix the TODO blocks yourself first. Open one hint at a time, and only when you are stuck.</p>
 
-<div class="lz-map">
-  <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Check 1 → Lesson 2.1 (Serializer &amp; Send Modes)</div><div class="lz-nsub">Validate &amp; enforce <code>max.request.size</code> at client, send asynchronously with callback, flush on shutdown, never block inside callback.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Check 2 → Lesson 2.2 (Keys &amp; Partitioning)</div><div class="lz-nsub">Use entity key <code>bookingId</code>, unify UTF-8 byte format across Node/Java services, avoid sentinel keys on non-ordered streams.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Check 3 → Lesson 2.3 (acks, Retries &amp; Timeouts)</div><div class="lz-nsub">Set <code>acks=all</code>, high <code>retries</code> bounded by valid <code>delivery.timeout.ms</code>, zero outer retry loops.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Check 4 → Lesson 2.4 (Idempotence, Batching &amp; Compression)</div><div class="lz-nsub">Enable <code>enable.idempotence=true</code> (<code>max.in.flight &lt;= 5</code>), fill batches via <code>batch.size</code> + <code>linger.ms</code>, match topic <code>compression.type=producer</code>.</div></div></div>
-</div>
-
-<p><strong>💡 Hint Tier 1 — Engineering direction (no code values yet):</strong></p>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
 <ul>
   <li><strong>TODO 1:</strong> Treat <code>SerializationException</code> and oversized payloads as immediate non-retriable client errors. Choose the send mode that batches records <em>and</em> reports broker failures via callback, always drain the accumulator during shutdown, and offload any slow work out of the callback.</li>
   <li><strong>TODO 2:</strong> Kafka only guarantees order inside a single partition, and hashes raw <em>bytes</em> — not human meanings. Two microservices writing the same booking must produce byte-identical keys, while high-volume sensors that do not need global ordering should spread evenly instead of sharing one fixed string.</li>
-  <li><strong>TODO 3:</strong> Durability requires both broker-side <code>min.insync.replicas=2</code> and producer-side <code>acks=all</code>. Let the producer retry transient blips automatically inside a clean time budget that satisfies Kafka's timeout inequality and stays well below your HTTP edge gateway cutoff.</li>
+  <li><strong>TODO 3:</strong> Durability needs two sides to agree: the broker setting on how many replicas must be in sync, and the producer setting on who must confirm. Let the producer retry transient blips automatically inside a clean time budget that satisfies Kafka's timeout inequality and stays well below your HTTP edge gateway cutoff.</li>
   <li><strong>TODO 4:</strong> Compression only pays off when multiple similar JSON records sit in the same batch: under sparse traffic (and in our simplified simulation), <code>linger.ms=0</code> produces very small batches — often just one tiny envelope at a time — so <code>zstd</code> barely shrinks wire bytes (in real Kafka under heavy traffic, records still batch while the sender is busy, whereas a small positive <code>linger.ms</code> ensures batching even at moderate rates). Separately, setting a different codec on the topic forces broker CPUs to decompress and recompress every incoming batch instead of storing the producer's compressed bytes as-is.</li>
 </ul>
+</details>
 
-<p><strong>💡 Hint Tier 2 — Exact mapping between simulation fields and real Apache Kafka 4.x configs:</strong></p>
+<details><summary><strong>Hint 2 of 3 — settings to use and lessons to reread</strong></summary>
+<p>Check 1 comes from <a href="/courses/kafka/learn?lessonSlug=kafka-2-1-producer-co-ban">Lesson 2.1</a>, Check 2 from <a href="/courses/kafka/learn?lessonSlug=kafka-2-2-key-partition">Lesson 2.2</a>, Check 3 from <a href="/courses/kafka/learn?lessonSlug=kafka-2-3-acks-retry">Lesson 2.3</a> and Check 4 from <a href="/courses/kafka/learn?lessonSlug=kafka-2-4-idempotent-batch">Lesson 2.4</a>. The fields map to real Kafka 4.x settings like this:</p>
 <table>
   <thead>
     <tr>
@@ -8398,14 +8393,41 @@ TỔNG KẾT LAB 2: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <tr><td><code>compressionType</code> / <code>topicCompressionType</code></td><td><code>compression.type</code> (Producer &amp; Topic)</td><td>Producer default <code>none</code> (set <code>lz4</code> or <code>zstd</code> in prod); keep topic at <code>producer</code> to avoid broker recompression.</td></tr>
   </tbody>
 </table>
+</details>
 
-<p><strong>💡 Hint Tier 3 — Near-solution checklist (only read if still failing):</strong></p>
-<ul>
-  <li><strong>TODO 1:</strong> Set <code>validatePayloadBeforeSend: true</code>, <code>sendMode: 'async-callback'</code>, <code>flushOnShutdown: true</code>, and <code>callbackBlockingMs: 0</code>.</li>
-  <li><strong>TODO 2:</strong> Set <code>keyField: 'bookingId'</code>, <code>paymentKeyPrefix: 'BK-'</code>, <code>keyEncodingMatch: true</code>, and <code>sensorRouting: 'null-sticky'</code>.</li>
-  <li><strong>TODO 3:</strong> Set <code>acks: 'all'</code>, <code>retries: 2147483647</code>, <code>lingerMs: 10</code>, <code>requestTimeoutMs: 10000</code>, <code>deliveryTimeoutMs: 30000</code>, and <code>appRetryLoop: 0</code>.</li>
-  <li><strong>TODO 4:</strong> Set <code>enableIdempotence: true</code>, <code>maxInFlight: 5</code>, <code>batchSizeBytes: 16384</code>, <code>lingerMs: 15</code>, <code>compressionType: 'zstd'</code> (or <code>'gzip'</code>), and <code>topicCompressionType: 'producer'</code>.</li>
-</ul>
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>This frame has the right shape but no decisions. Replace each <code>undefined</code> with your value and be ready to explain it in one sentence. As it stands, the checks do not pass.</p>
+<pre><code class="language-javascript">const SEND_CONFIG = {
+  validatePayloadBeforeSend: undefined, <span class="tok-comment">// TODO: where should a bad payload be stopped?</span>
+  maxRequestSizeBytes: 512,
+  sendMode: undefined, <span class="tok-comment">// TODO: which mode batches AND reports broker errors? 'fire-and-forget' | 'sync' | 'async-callback'</span>
+  flushOnShutdown: undefined, <span class="tok-comment">// TODO: what is still in memory when the process stops?</span>
+  callbackBlockingMs: undefined, <span class="tok-comment">// TODO: how long may a callback hold the sender thread?</span>
+};
+const KEY_CONFIG = {
+  partitions: 6,
+  keyField: undefined, <span class="tok-comment">// TODO: which entity needs its steps in order?</span>
+  paymentKeyPrefix: undefined, <span class="tok-comment">// TODO: the Payment Service must produce the same key text as the Booking Service</span>
+  keyEncodingMatch: undefined, <span class="tok-comment">// TODO: must both services send identical key bytes?</span>
+  sensorRouting: undefined, <span class="tok-comment">// TODO: sensors need no global order: 'sentinel-hot' | 'null-sticky'</span>
+};
+const DURABILITY_CONFIG = {
+  acks: undefined, <span class="tok-comment">// TODO: which level survives a leader crash?</span>
+  retries: undefined, <span class="tok-comment">// TODO: cap the number of tries, or cap the time?</span>
+  lingerMs: undefined, <span class="tok-comment">// TODO: a small wait</span>
+  requestTimeoutMs: undefined, <span class="tok-comment">// TODO: time for one attempt</span>
+  deliveryTimeoutMs: undefined, <span class="tok-comment">// TODO: must satisfy &gt;= linger + request timeout, and stay below the HTTP gateway limit</span>
+  appRetryLoop: undefined, <span class="tok-comment">// TODO: who already retries?</span>
+};
+const BATCH_CONFIG = {
+  enableIdempotence: undefined, <span class="tok-comment">// TODO: how does the broker recognise a resent batch?</span>
+  maxInFlight: 5,
+  batchSizeBytes: undefined, <span class="tok-comment">// TODO: big enough for many small JSON events</span>
+  lingerMs: undefined, <span class="tok-comment">// TODO: long enough to fill a batch, short enough for users</span>
+  compressionType: undefined, <span class="tok-comment">// TODO: 'none' | 'gzip' | 'zstd'</span>
+  topicCompressionType: undefined, <span class="tok-comment">// TODO: which value makes the broker store the batch as sent?</span>
+};</code></pre>
+</details>
 
 <h3>4. Scoring rubric for Lab 2 (10 points total)</h3>
 <table>
@@ -8528,7 +8550,7 @@ TỔNG KẾT LAB 2: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
   <p><strong>🎯 Done when (Milestone 2 completion criteria):</strong></p>
   <ul>
     <li>Your edited <code>01-khoi-dau-lab-2.mjs</code> prints <code>TỔNG KẾT LAB 2: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 2 = 10.0)</code>.</li>
-    <li>Your Milestone 2 producer (<code>03-moc-2-labflow-producer.mjs</code> adapted to your capstone theme) rejects malformed keys at the client, keeps <code>0</code> split entities and <code>0</code> out-of-order events, deduplicates a simulated dropped ACK via <code>PID + Seq</code>, and proves real byte reduction with <code>zstd</code>/<code>gzip</code>.</li>
+    <li>Your Milestone 2 producer (<code>labflow/producer.mjs</code>, adapted to your capstone theme) rejects malformed keys at the client, keeps <code>0</code> split entities and <code>0</code> out-of-order events, deduplicates a simulated dropped ACK via <code>PID + Seq</code>, and proves real byte reduction with <code>zstd</code>/<code>gzip</code>.</li>
     <li><code>docs/milestone-2-producer-spec.md</code> and <code>docs/milestone-2-proof.txt</code> are committed to your repository under Git tag <code>milestone-2</code>, alongside your real client snippet tested against your local Kafka 4.4.0 stack.</li>
   </ul>
 </div>
@@ -8586,47 +8608,26 @@ TỔNG KẾT LAB 2: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <br /><em>Common mistake:</em> Claiming <code>enable.idempotence=true</code> guarantees end-to-end exactly-once writes into external databases.</li>
 </ol>
 
-<h3>✅ Reference solution (read only after trying)</h3>
-<p>In <code>chay/kafka-2-5-lab/02-loi-giai-lab-2.mjs</code>, the grading harness is 100% identical to the starter file — only the 4 <code>TODO</code> configuration blocks change:</p>
+<h3>✅ Self-check: requirements, pass criteria and common mistakes</h3>
+<p>LabFlow is your own project, so this lesson gives you requirements, reference numbers and hints, not a finished solution. Your proof is a run on your machine that meets the criteria below.</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-2-5-lab/02-loi-giai-lab-2.mjs (4 fixed configuration blocks)</span>
-const SEND_CONFIG = {
-  validatePayloadBeforeSend: true,
-  maxRequestSizeBytes: 512,
-  sendMode: 'async-callback',
-  flushOnShutdown: true,
-  callbackBlockingMs: 0,
-};
+<h4>Requirements and pass criteria</h4>
+<table>
+  <thead><tr><th>Check</th><th>Requirement</th><th>Pass when the report shows</th></tr></thead>
+  <tbody>
+    <tr><td>Check 1</td><td>Bad payloads are stopped at the client, no error is swallowed, nothing is lost at shutdown</td><td><code>2/2</code> blocked, <code>0</code> lost, <code>0</code> silent errors, <code>ACK=23/23</code>, at most <code>60ms</code> simulated</td></tr>
+    <tr><td>Check 2</td><td>Every booking stays in one partition and no partition is hot</td><td><code>0/20</code> split, ratio at most <code>1.35x</code></td></tr>
+    <tr><td>Check 3</td><td>The timeouts are valid, no ACKed record is lost, a short outage is survived, retries are not multiplied</td><td><code>true</code>, <code>0/4</code>, <code>OK</code>, <code>1x</code></td></tr>
+    <tr><td>Check 4</td><td>No duplicates, no reordering, real compression, no recompression on the broker</td><td><code>0</code>, <code>0</code>, a clear percentage saved, <code>0</code> batches</td></tr>
+  </tbody>
+</table>
 
-const KEY_CONFIG = {
-  partitions: 6,
-  keyField: 'bookingId',
-  paymentKeyPrefix: 'BK-',
-  keyEncodingMatch: true,
-  sensorRouting: 'null-sticky',
-};
+<p>Run your edited copy. The grader is already inside the starter file (Node 22.15 or later, for <code>zstd</code>):</p>
+<pre><code class="language-bash">node chay/kafka-2-5-lab/01-khoi-dau-lab-2.mjs</code></pre>
 
-const DURABILITY_CONFIG = {
-  acks: 'all',
-  retries: 2147483647,
-  lingerMs: 10,
-  requestTimeoutMs: 10000,
-  deliveryTimeoutMs: 30000,
-  appRetryLoop: 0,
-};
-
-const BATCH_CONFIG = {
-  enableIdempotence: true,
-  maxInFlight: 5,
-  batchSizeBytes: 16384,
-  lingerMs: 15,
-  compressionType: 'zstd',
-  topicCompressionType: 'producer',
-};</code></pre>
-
-<p>Real output of running <code>node chay/kafka-2-5-lab/02-loi-giai-lab-2.mjs</code> on the authoring machine (<code>macOS arm64, Node v26.8.1</code>; requires Node &gt;= 22.15 for <code>zstd</code>; exact compressed bytes like <code>3188B</code> may vary slightly by local <code>zlib</code>/<code>zstd</code> version):</p>
+<p><strong>Reference result</strong> (from an earlier real run, Node.js, macOS arm64; use it to compare, your numbers may differ where the note says so):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
-=== Lab 2 (Lời giải): Kiểm toán Producer sự kiện LabFlow Chương 2 (Ticket LF-201) ===
+=== Lab 2 (Khởi đầu): Kiểm toán Producer sự kiện LabFlow Chương 2 (Ticket LF-201) ===
 
 [PASS] Kiểm tra 1 (Bài 2.1 — Serializer, Send &amp; Tắt êm)
        chặn lỗi tại client=2/2 | mất trong buffer=0 | lỗi nuốt im lặng=0 | ACK=23/23 | thời gian mô phỏng=12ms (3 request)
@@ -8638,101 +8639,7 @@ const BATCH_CONFIG = {
        trùng=0 | đảo thứ tự=0 | số lô=12 | thô=19200B -&gt; nén(zstd)=3188B (giảm 83.4%) | broker nén lại=0 lô
 
 TỔNG KẾT LAB 2: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 2 = 10.0)</div>
-
-<p><strong>Equivalent real Kafka 4.4.0 Producer — Java (<code>kafka-clients</code>) &amp; Spring Boot YAML</strong> (not executed inside this lesson — requires your local 3-broker Kafka 4.4.0 Compose stack from <a href="/courses/kafka/learn?lessonSlug=kafka-1-5-lab">Lab 1.5</a> on host ports <code>9092,9094,9096</code> so <code>RF=3 / min.insync.replicas=2</code> actually works; the 1-node container from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a> only listens on <code>127.0.0.1:9092</code> and cannot reach <code>RF=3</code>; equivalent behavior ran in the simulation above):</p>
-
-<pre><code class="language-java"><span class="tok-comment">// Java kafka-clients (Payment Service — shares UTF-8 "BK-NNN" key contract with Node.js)</span>
-Properties props = new Properties();
-props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, "127.0.0.1:9092,127.0.0.1:9094,127.0.0.1:9096");
-props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
-props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
-props.put(ProducerConfig.ACKS_CONFIG, "all");
-props.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, true);
-props.put(ProducerConfig.MAX_IN_FLIGHT_REQUESTS_PER_CONNECTION, 5);
-props.put(ProducerConfig.RETRIES_CONFIG, Integer.MAX_VALUE);
-props.put(ProducerConfig.REQUEST_TIMEOUT_MS_CONFIG, 10_000);
-props.put(ProducerConfig.LINGER_MS_CONFIG, 10);
-props.put(ProducerConfig.DELIVERY_TIMEOUT_MS_CONFIG, 30_000);
-props.put(ProducerConfig.BATCH_SIZE_CONFIG, 16_384);
-props.put(ProducerConfig.COMPRESSION_TYPE_CONFIG, "zstd");
-
-KafkaProducer&lt;String, String&gt; producer = new KafkaProducer&lt;&gt;(props);
-Runtime.getRuntime().addShutdownHook(new Thread(() -&gt; {
-  producer.flush();
-  producer.close(Duration.ofSeconds(10));
-}));
-
-String payload = "{&#92;"bookingId&#92;":&#92;"BK-001&#92;",&#92;"step&#92;":&#92;"PAYMENT_OK&#92;"}";
-ProducerRecord&lt;String, String&gt; record =
-    new ProducerRecord&lt;&gt;("labflow.bookings", "BK-001", payload);
-producer.send(record, (meta, ex) -&gt; {
-  if (ex != null) {
-    <span class="tok-comment">// Non-blocking error handling (log/metric/alert) — never block the Sender thread</span>
-    System.err.println("Send failed: " + ex.getMessage());
-  } else {
-    System.out.printf("ACK p=%d offset=%d%n", meta.partition(), meta.offset());
-  }
-});
-
-<span class="tok-comment">// Equivalent Spring Boot application.yml snippet (covered in depth in Lesson 6.1):</span>
-<span class="tok-comment">// spring:</span>
-<span class="tok-comment">//   kafka:</span>
-<span class="tok-comment">//     bootstrap-servers: 127.0.0.1:9092,127.0.0.1:9094,127.0.0.1:9096</span>
-<span class="tok-comment">//     producer:</span>
-<span class="tok-comment">//       acks: all</span>
-<span class="tok-comment">//       compression-type: zstd</span>
-<span class="tok-comment">//       batch-size: 16384</span>
-<span class="tok-comment">//       properties:</span>
-<span class="tok-comment">//         enable.idempotence: true</span>
-<span class="tok-comment">//         linger.ms: 10</span>
-<span class="tok-comment">//         request.timeout.ms: 10000</span>
-<span class="tok-comment">//         delivery.timeout.ms: 30000</span></code></pre>
-
-<p><strong>Equivalent real Node.js Producer (<code>KafkaJS</code>) on the 3-broker Lab 1.5 stack</strong> (not executed inside this lesson — requires <code>kafkajs</code> and the 3-broker Kafka 4.4.0 stack from <a href="/courses/kafka/learn?lessonSlug=kafka-1-5-lab">Lab 1.5</a>; note that <code>KafkaJS</code> marks <code>idempotent: true</code> as <strong>experimental</strong> — just as covered in <a href="/courses/kafka/learn?lessonSlug=kafka-2-4-idempotent-batch">Lesson 2.4</a> — and does <strong>not</strong> expose Java's <code>delivery.timeout.ms</code> or background <code>linger.ms</code> accumulator: you batch explicitly via the <code>messages</code> array and keep high retries rather than capping at a low retry count; check KafkaJS maintenance status on GitHub/npm or evaluate <code>@confluentinc/kafka-javascript</code> with <code>partitioner: 'murmur2_random'</code> and <code>enable.idempotence: true</code> before production):</p>
-
-<pre><code class="language-javascript"><span class="tok-comment">// Node.js KafkaJS — Booking Service singleton producer (3-broker Lab 1.5 stack)</span>
-import { Kafka, Partitioners, CompressionTypes } from 'kafkajs';
-
-const kafka = new Kafka({
-  clientId: 'labflow-booking-api',
-  brokers: ['127.0.0.1:9092', '127.0.0.1:9094', '127.0.0.1:9096'],
-});
-
-const producer = kafka.producer({
-  createPartitioner: Partitioners.DefaultPartitioner, <span class="tok-comment">// murmur2 compatible with Java for keyed records</span>
-  allowAutoTopicCreation: false,                      <span class="tok-comment">// create labflow.bookings explicitly via CLI below</span>
-  idempotent: true,                                   <span class="tok-comment">// experimental in KafkaJS (Lesson 2.4) — keeps retries high</span>
-  maxInFlightRequests: 1,                             <span class="tok-comment">// required/recommended with KafkaJS idempotent mode</span>
-});
-<span class="tok-comment">// Note: KafkaJS has NO delivery.timeout.ms and NO background linger.ms; batch via messages: [...]</span>
-
-await producer.connect();
-const inFlight = new Set();
-
-function sendBookingBatch(messages) {
-  const task = producer.send({
-    topic: 'labflow.bookings',
-    acks: -1, <span class="tok-comment">// -1 == acks=all</span>
-    compression: CompressionTypes.GZIP, <span class="tok-comment">// built-in in KafkaJS; lz4/zstd need a plugin or confluent-kafka-javascript</span>
-    messages,
-  }).finally(() =&gt; inFlight.delete(task));
-  inFlight.add(task);
-  return task;
-}
-
-await sendBookingBatch([
-  { key: 'BK-001', value: JSON.stringify({ bookingId: 'BK-001', step: 'BOOKING_CREATED' }) },
-  { key: 'BK-001', value: JSON.stringify({ bookingId: 'BK-001', step: 'ROOM_LOCKED' }) },
-]);
-
-async function shutdown(signal) {
-  console.log(&#96;Received &#36;{signal} — draining &#36;{inFlight.size} in-flight send(s)...&#96;);
-  await Promise.allSettled(inFlight);
-  await producer.disconnect();
-  process.exit(0);
-}
-process.on('SIGTERM', () =&gt; shutdown('SIGTERM'));
-process.on('SIGINT', () =&gt; shutdown('SIGINT'));</code></pre>
+<p>The compressed size (<code>3188B</code> here) and the number of batches depend on your codec, your batch settings and your zlib/zstd version.</p>
 
 <p><strong>Create <code>labflow.bookings</code> explicitly (required because <code>allowAutoTopicCreation: false</code>) &amp; verify on your 3-broker Lab 1.5 cluster</strong> (<code>kafka-1</code> container, internal listener <code>kafka-1:29092</code>; host apps connect via <code>127.0.0.1:9092,9094,9096</code> — note that the single-node container named <code>kafka</code> from Lesson 0.2 cannot satisfy <code>--replication-factor 3</code>):</p>
 
@@ -8749,10 +8656,110 @@ docker exec -it kafka-1 /opt/kafka/bin/kafka-console-consumer.sh &#92;
   --property print.partition=true --property print.offset=true --property print.key=true</code></pre>
 <p>When you run those CLI commands on your own machine, command 1 creates the durable 3-replica topic before your producer starts, and command 2 prints columns for partition number, offset, key, and JSON value — letting you verify visually that all steps of <code>BK-001</code> share the exact same partition number with strictly increasing offsets.</p>
 
-<h3>🚀 Stretch challenges</h3>
-<p>Ready to build your Milestone 2 engine and push deeper? Run <code>chay/kafka-2-5-lab/03-moc-2-labflow-producer.mjs</code> — a self-contained Milestone 2 reference Producer for <strong>LabFlow</strong> with client key regex validation, canonical UTF-8 routing (note: uses FNV-1a 32-bit <code>toyHash</code> solely to demonstrate the same-key → same-partition property, not Java's exact <code>murmur2</code> partition numbers), broker-side <code>PID + baseSeq</code> deduplication on a simulated dropped ACK, per-partition batching, real <code>node:zlib</code> compression, and graceful <code>close()</code>:</p>
+<details><summary><strong>Client frames: Java and Node.js (KafkaJS), with TODOs</strong></summary>
+<p>These frames need your own Kafka cluster and installed client packages, so they were not run while writing this lesson. Each <code>TODO</code> is one decision you already made in the simulation.</p>
+<p>Use the 3-broker stack from <a href="/courses/kafka/learn?lessonSlug=kafka-1-5-lab">Lab 1.5</a>; a single node cannot reach a replication factor of 3. KafkaJS has no <code>delivery.timeout.ms</code> and no background <code>linger.ms</code>, so you batch through the <code>messages</code> array.</p>
+<pre><code class="language-java"><span class="tok-comment">// Java kafka-clients (Payment Service — shares UTF-8 "BK-NNN" key contract with Node.js)</span>
+Properties props = new Properties();
+props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, "127.0.0.1:9092,127.0.0.1:9094,127.0.0.1:9096");
+props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
+props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
+props.put(ProducerConfig.ACKS_CONFIG, null); <span class="tok-comment">// TODO: acks level</span>
+props.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, null); <span class="tok-comment">// TODO: protect against duplicates caused by retries</span>
+props.put(ProducerConfig.MAX_IN_FLIGHT_REQUESTS_PER_CONNECTION, null); <span class="tok-comment">// TODO: limit that still keeps order with idempotence</span>
+props.put(ProducerConfig.RETRIES_CONFIG, null); <span class="tok-comment">// TODO: tries or time: which one do you limit?</span>
+props.put(ProducerConfig.REQUEST_TIMEOUT_MS_CONFIG, null); <span class="tok-comment">// TODO: time for one attempt</span>
+props.put(ProducerConfig.LINGER_MS_CONFIG, null); <span class="tok-comment">// TODO: small wait to fill a batch</span>
+props.put(ProducerConfig.DELIVERY_TIMEOUT_MS_CONFIG, null); <span class="tok-comment">// TODO: total time budget; respect the inequality</span>
+props.put(ProducerConfig.BATCH_SIZE_CONFIG, null); <span class="tok-comment">// TODO: batch size in bytes</span>
+props.put(ProducerConfig.COMPRESSION_TYPE_CONFIG, null); <span class="tok-comment">// TODO: codec</span>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-2-5-lab/03-moc-2-labflow-producer.mjs</span>
+KafkaProducer&lt;String, String&gt; producer = new KafkaProducer&lt;&gt;(props);
+Runtime.getRuntime().addShutdownHook(new Thread(() -&gt; {
+  <span class="tok-comment">// TODO: send what is still buffered, then close with a time limit</span>
+  throw new UnsupportedOperationException("TODO shutdown");
+}));
+
+String payload = "{&#92;"bookingId&#92;":&#92;"BK-001&#92;",&#92;"step&#92;":&#92;"PAYMENT_OK&#92;"}";
+ProducerRecord&lt;String, String&gt; record =
+    new ProducerRecord&lt;&gt;("labflow.bookings", /* TODO key */ null, payload);
+producer.send(record, (meta, ex) -&gt; {
+  <span class="tok-comment">// TODO: on error, log and count it without blocking the sender thread; on success, log partition and offset</span>
+  throw new UnsupportedOperationException("TODO callback");
+});</code></pre>
+
+<pre><code class="language-javascript"><span class="tok-comment">// Node.js KafkaJS — Booking Service singleton producer (3-broker Lab 1.5 stack)</span>
+import { Kafka, Partitioners, CompressionTypes } from 'kafkajs';
+
+const kafka = new Kafka({
+  clientId: 'labflow-booking-api',
+  brokers: ['127.0.0.1:9092', '127.0.0.1:9094', '127.0.0.1:9096'],
+});
+
+const producer = kafka.producer({
+  createPartitioner: undefined, <span class="tok-comment">// TODO: a partitioner compatible with the Java client</span>
+  allowAutoTopicCreation: false,
+  idempotent: undefined, <span class="tok-comment">// TODO: should a resent batch be written twice? (experimental in KafkaJS)</span>
+  maxInFlightRequests: undefined, <span class="tok-comment">// TODO: what does the idempotent mode of KafkaJS require?</span>
+});
+<span class="tok-comment">// Note: KafkaJS has NO delivery.timeout.ms and NO background linger.ms; batch via messages: [...]</span>
+
+await producer.connect();
+const inFlight = new Set();
+
+function sendBookingBatch(messages) {
+  <span class="tok-comment">// TODO: call producer.send with the topic, acks, compression and messages</span>
+  <span class="tok-comment">// TODO: remember the promise in inFlight and remove it when it settles</span>
+  throw new Error('TODO sendBookingBatch');
+}
+
+await sendBookingBatch([
+  { key: undefined /* TODO */, value: JSON.stringify({ bookingId: 'BK-001', step: 'BOOKING_CREATED' }) },
+  { key: undefined /* TODO */, value: JSON.stringify({ bookingId: 'BK-001', step: 'ROOM_LOCKED' }) },
+]);
+
+async function shutdown(signal) {
+  <span class="tok-comment">// TODO: wait for every send in inFlight, disconnect, then exit</span>
+  throw new Error('TODO shutdown');
+}
+process.on('SIGTERM', () =&gt; shutdown('SIGTERM'));
+process.on('SIGINT', () =&gt; shutdown('SIGINT'));</code></pre>
+</details>
+
+<h4>Common mistakes</h4>
+<ul>
+  <li>Using <code>status</code> as the key. All events with the same status land in one partition, and one booking is spread over several.</li>
+  <li>Prefixing the key in one service only. <code>BK-001</code> and <code>001</code> hash to different partitions.</li>
+  <li>Doing slow work in the callback. It blocks the sender thread, so every later batch waits.</li>
+  <li>Setting <code>delivery.timeout.ms</code> below <code>linger.ms + request.timeout.ms</code>. The Java client refuses to start.</li>
+  <li>Adding a retry loop around <code>send()</code>. The client already retries, so an outage is multiplied.</li>
+  <li>Turning on <code>zstd</code> with one record per batch. There is almost nothing to compress.</li>
+</ul>
+
+<h3>🚀 Stretch challenges</h3>
+<p><strong>Write the Milestone 2 producer yourself.</strong> Create <code>labflow/producer.mjs</code>, a small LabFlow producer and a mini broker in one file.</p>
+<ul>
+  <li>A key that is not <code>BK-NNN</code> is rejected before anything is sent.</li>
+  <li>15 bookings with 4 steps each arrive in full (<code>60/60</code>). No booking is split across partitions and no step is out of order.</li>
+  <li>One ACK is lost on purpose. The producer resends the batch and the broker recognises it by producer ID and base sequence, so nothing is written twice.</li>
+  <li>Records are batched per partition by <code>BATCH_SIZE</code> and really compressed with <code>node:zlib</code> according to <code>COMPRESSION</code>.</li>
+  <li><code>close()</code> leaves nothing in memory.</li>
+</ul>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<ul>
+  <li>The broker cannot know that a batch is a repeat from its content. What must stay the same when you resend?</li>
+  <li>When exactly is a batch full: before or after you add the next record?</li>
+  <li>Which part of your code runs when the service is told to stop?</li>
+</ul>
+</details>
+
+<details><summary><strong>Hint 2 of 3 — APIs and lessons to reread</strong></summary>
+<p>Use <code>zlib.zstdCompressSync</code>, <code>zlib.gzipSync</code>, <code>Buffer.byteLength</code> and a <code>Map</code> of sequences for each partition. Reread <a href="/courses/kafka/learn?lessonSlug=kafka-2-2-key-partition">Lesson 2.2</a> for keys and <a href="/courses/kafka/learn?lessonSlug=kafka-2-4-idempotent-batch">Lesson 2.4</a> for producer ID, sequence numbers and batching.</p>
+</details>
+
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>The main program and the final report are ready. The methods with TODOs are yours, so running it now stops with a <code>TODO</code> error. The hash is a demonstration, not the <code>murmur2</code> of the Java client.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// labflow/producer.mjs</span>
 <span class="tok-comment">// Pure Node.js SIMULATION (requires Node &gt;= 22.15 for zlib.zstdCompressSync) — not a real Kafka broker.</span>
 <span class="tok-comment">// Milestone 2: LabFlow Booking Event Producer (key guard, PID+Seq dedup, batching, real zstd/gzip, close()).</span>
 
@@ -8783,29 +8790,11 @@ class MiniIdempotentBroker {
   }
 
   appendBatch({ partition, producerId, baseSeq, records, codec, dropAckOnce }) {
-    this.batchesReceived++;
-    const raw = Buffer.from(records.map((r) =&gt; r.valueJson).join('&#92;n'), 'utf8');
-    let wire = raw;
-    if (codec === 'zstd') wire = zlib.zstdCompressSync(raw);
-    else if (codec === 'gzip') wire = zlib.gzipSync(raw);
-    <span class="tok-comment">// Count retried batches too because retransmitting a lost-ACK batch really consumes wire bandwidth</span>
-    this.rawBytes += raw.length;
-    this.wireBytes += wire.length;
-
-    const seqMap = this.seenSeq[partition];
-    const key = &#96;&#36;{producerId}:&#36;{baseSeq}&#96;;
-    if (seqMap.has(key)) {
-      this.dedupCount++;
-      return { status: 'DUPLICATE_ACK', baseOffset: seqMap.get(key) };
-    }
-
-    const baseOffset = this.logs[partition].length;
-    records.forEach((r, idx) =&gt; {
-      this.logs[partition].push({ offset: baseOffset + idx, key: r.key, step: r.step, seq: baseSeq + idx });
-    });
-    seqMap.set(key, baseOffset);
-    if (dropAckOnce) return { status: 'ACK_LOST_IN_FLIGHT' };
-    return { status: 'OK', baseOffset };
+    <span class="tok-comment">// TODO 1: compress the joined records with the codec and add to batchesReceived, rawBytes and wireBytes (resent batches count too)</span>
+    <span class="tok-comment">// TODO 2: if this producerId + baseSeq was already written, count it and answer DUPLICATE_ACK without writing</span>
+    <span class="tok-comment">// TODO 3: otherwise append with increasing offsets, remember the sequence, and answer OK</span>
+    <span class="tok-comment">// TODO 4: when dropAckOnce is set, write the data but answer ACK_LOST_IN_FLIGHT</span>
+    throw new Error('TODO 1-4: appendBatch');
   }
 }
 
@@ -8823,39 +8812,21 @@ class LabFlowBookingProducer {
   }
 
   sendBookingEvent({ bookingId, roomCode, studentCode, step }) {
-    if (!/^BK-&#92;d{3}$/.test(bookingId)) {
-      throw new Error(&#96;SerializationException: key sai chuẩn "&#36;{bookingId}" (phải dạng BK-NNN)&#96;);
-    }
-    const partition = toyHash(bookingId) % PARTITIONS;
-    const valueJson = JSON.stringify({ bookingId, roomCode, studentCode, step, campus: 'UNIV-CAMPUS1', schemaVersion: 1 });
-    const sz = Buffer.byteLength(valueJson, 'utf8');
-    if (this.queueBytes[partition] + sz &gt; this.batchSize &amp;&amp; this.queues[partition].length &gt; 0) {
-      this.flushPartition(partition);
-    }
-    this.queues[partition].push({ key: bookingId, step, valueJson });
-    this.queueBytes[partition] += sz;
+    <span class="tok-comment">// TODO 5: reject a key that is not BK-NNN with an error that starts with "SerializationException: "</span>
+    <span class="tok-comment">// TODO 6: choose the partition from the key and build the JSON value (add campus and schemaVersion)</span>
+    <span class="tok-comment">// TODO 7: flush first when the new record would pass this.batchSize, then queue it</span>
+    throw new Error('TODO 5-7: sendBookingEvent');
   }
 
   flushPartition(partition) {
-    const records = this.queues[partition];
-    if (records.length === 0) return;
-    const baseSeq = this.nextSeq[partition];
-    this.nextSeq[partition] += records.length;
-    this.queues[partition] = [];
-    this.queueBytes[partition] = 0;
-
-    const injectDrop = !this.droppedAckInjected &amp;&amp; partition === 0;
-    if (injectDrop) this.droppedAckInjected = true;
-
-    let res = this.broker.appendBatch({ partition, producerId: this.producerId, baseSeq, records, codec: this.codec, dropAckOnce: injectDrop });
-    if (res.status === 'ACK_LOST_IN_FLIGHT') {
-      this.retries++;
-      res = this.broker.appendBatch({ partition, producerId: this.producerId, baseSeq, records, codec: this.codec, dropAckOnce: false });
-    }
+    <span class="tok-comment">// TODO 8: take the queued records, reserve their sequence numbers, and empty the queue</span>
+    <span class="tok-comment">// TODO 9: lose the ACK once on partition 0 to test yourself; on ACK_LOST_IN_FLIGHT resend with the SAME baseSeq and count a retry</span>
+    throw new Error('TODO 8-9: flushPartition');
   }
 
   close() {
-    for (let p = 0; p &lt; PARTITIONS; p++) this.flushPartition(p);
+    <span class="tok-comment">// TODO 10: what is still in the queues when the service stops?</span>
+    throw new Error('TODO 10: close');
   }
 }
 
@@ -8904,8 +8875,12 @@ function main() {
   console.log(&#96;Idempotence &amp; mạng: retry rớt ACK=&#36;{producer.retries} | broker chặn trùng=&#36;{broker.dedupCount} | số lô gửi=&#36;{broker.batchesReceived} | thô=&#36;{broker.rawBytes}B -&gt; qua mạng=&#36;{broker.wireBytes}B (giảm &#36;{reduction}%)&#96;);
 }
 main();</code></pre>
+</details>
 
-<p>Real output of running <code>node chay/kafka-2-5-lab/03-moc-2-labflow-producer.mjs</code> on the authoring machine (<code>macOS arm64, Node v26.8.1</code>; requires Node &gt;= 22.15 for <code>zstd</code>; exact compressed bytes like <code>1537B</code> may vary slightly by local <code>zlib</code>/<code>zstd</code> version):</p>
+<p>Run it when your methods are ready:</p>
+<pre><code class="language-bash">node labflow/producer.mjs</code></pre>
+
+<p><strong>Reference result</strong> (from an earlier real run, Node.js, macOS arm64; use it to compare, your numbers may differ where the note says so):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 2 — LabFlow Booking Producer (topic=labflow.bookings, 3P, batchSize=2048B, codec=zstd) ===
 
@@ -8916,12 +8891,20 @@ P2: records=24, LEO=24, mẫu booking=[BK-003, BK-005, BK-006, BK-008]
 
 Kiểm chứng toàn vẹn: tổng ghi=60/60 | chặn key lỗi=1 | đơn tách partition=0/15 | sai thứ tự=0
 Idempotence &amp; mạng: retry rớt ACK=1 | broker chặn trùng=1 | số lô gửi=7 | thô=10133B -&gt; qua mạng=1537B (giảm 84.8%)</div>
+<p>Compressed sizes may differ by a few bytes with another zlib/zstd version. The value JSON must have the same fields to reach the same raw size.</p>
+
+<h4>Common mistakes</h4>
+<ul>
+  <li>Taking a new sequence number when resending. The broker then sees a new batch and writes it twice.</li>
+  <li>Checking the batch size after adding the record, so batches grow past the limit.</li>
+  <li>Forgetting <code>close()</code>. The last records of each partition never leave the process.</li>
+</ul>
 
 <p><em>Why do the same 60 logical events show <code>số lô gửi=7</code> &amp; <code>thô=10133B</code> at <code>BATCH_SIZE=2048</code>, versus <code>số lô gửi=61</code> &amp; <code>thô=8191B</code> at <code>BATCH_SIZE=256</code>?</em> Because the simulator counts <strong>every transmitted batch — including the 1 retried batch after the injected dropped ACK</strong> — into both batch count and byte totals (retrying a batch genuinely re-sends it over the wire!). At <code>BATCH_SIZE=2048</code>, <code>7</code> = <code>6</code> initial batches + <code>1</code> large retried P0 batch (~2 KB), so total uncompressed bytes sent is <code>10133 B</code>; at <code>BATCH_SIZE=256</code>, <code>61</code> = <code>60</code> single-record batches + <code>1</code> single-record retry (~134 B), so total uncompressed bytes sent is <code>8191 B</code>.</p>
 
 <p><strong>Three optional stretch challenges for strong learners:</strong></p>
 <ul>
-  <li><strong>Stretch 1 — Prove the compression-without-batching cliff:</strong> Run <code>03-moc-2-labflow-producer.mjs</code> with <code>BATCH_SIZE=256</code> (forcing 1 record per batch) vs default <code>2048</code> and inspect how <code>zstd</code> wire reduction collapses from <code>84.8%</code> down to <code>2.6%</code> across <code>61</code> transmitted batches (<code>60</code> initial 1-record batches + <code>1</code> retried batch, with <code>thô=8191B</code> vs <code>10133B</code> because the retried batch is only 1 record instead of a full ~2 KB batch).</li>
+  <li><strong>Stretch 1 — Prove the compression-without-batching cliff:</strong> Run <code>labflow/producer.mjs</code> with <code>BATCH_SIZE=256</code> (forcing 1 record per batch) vs default <code>2048</code> and inspect how <code>zstd</code> wire reduction collapses from <code>84.8%</code> down to <code>2.6%</code> across <code>61</code> transmitted batches (<code>60</code> initial 1-record batches + <code>1</code> retried batch, with <code>thô=8191B</code> vs <code>10133B</code> because the retried batch is only 1 record instead of a full ~2 KB batch).</li>
   <li><strong>Stretch 2 — Add a second producer instance (restart simulation):</strong> Modify your Milestone 2 script so after <code>BK-001</code> succeeds with <code>producerId = 2001</code>, a restarted producer with <code>producerId = 2002</code> resends <code>BK-001</code> — proving why the broker accepts it as a duplicate and motivating your upcoming consumer deduplication table in <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Lesson 4.2</a>.</li>
   <li><strong>Stretch 3 — Live failover drill on your local 3-broker Docker Compose stack (from Lab 1.5):</strong> First, run <code>kafka-topics.sh --bootstrap-server kafka-1:29092 --describe --topic labflow.bookings</code> to inspect <code>kafka-2</code>'s Leader/Follower role on each partition (leadership is per-partition, so on a 3-partition topic <code>kafka-2</code> may currently lead one partition). Next, publish 20 keyed booking events with <code>acks=all</code> to <code>labflow.bookings</code> (<code>RF=3</code>, <code>min.insync.replicas=2</code>) while stopping 1 broker (<code>docker stop kafka-2</code>; any partition it currently leads elects a new Leader from the remaining ISR and the producer retries automatically), and confirm zero lost records while <code>ISR = 2 &gt;= 2</code> (KRaft quorum still holds with 2/3 nodes). <em>Do not</em> stop a second node on this 3-node combined <code>broker,controller</code> stack expecting an under-replicated ISR error — dropping 2 of 3 combined nodes breaks KRaft quorum so <code>ISR</code> cannot shrink and you will usually just hit a timeout. Instead, bring <code>kafka-2</code> back up (all 3 nodes healthy), create a strict test topic with <code>--replication-factor 3 --config min.insync.replicas=3</code>, and stop <strong>1</strong> broker (<code>docker stop kafka-2</code>): KRaft quorum stays alive (2/3), <code>ISR</code> shrinks cleanly to <code>2 &lt; 3</code>, and producer or broker logs will show <code>NOT_ENOUGH_REPLICAS</code> while the write is not ACKed; the final exception surfaced to application code depends on the client and may be a timeout (because <code>NotEnoughReplicasException</code> is retriable — a Java producer may surface <code>TimeoutException</code> in the callback once <code>delivery.timeout.ms</code> expires, while <code>KafkaJS</code> with <code>idempotent: true</code> defaults to nearly unbounded retries so <code>send()</code> can hang rather than throwing that exact error). If you want to see the error name immediately, send a test record into the strict topic with <code>kafka-console-producer.sh</code> using <code>--producer-property acks=all</code> and read the <code>WARN</code> lines.</li>
 </ul>
@@ -8930,11 +8913,11 @@ Idempotence &amp; mạng: retry rớt ACK=1 | broker chặn trùng=1 | số lô 
 <div class="callout ok">
   <ol>
     <li>Run the starter file unchanged (Node &gt;= 22.15): <code>node chay/kafka-2-5-lab/01-khoi-dau-lab-2.mjs</code>. Confirm it starts with <code>[MÔ PHỎNG — không phải Kafka thật]</code> and fails all 4 checks (<code>0/4</code>).</li>
-    <li>Edit only the 4 <code>TODO</code> blocks in <code>01-khoi-dau-lab-2.mjs</code> (without peeking at <code>02-loi-giai-lab-2.mjs</code> first) until it prints <code>4/4 kiểm tra ĐẠT</code>. Deliberately try leaving <code>callbackBlockingMs: 15</code> with <code>sendMode: 'async-callback'</code> to watch Check 1 catch the blocked sender thread!</li>
-    <li>Run <code>node chay/kafka-2-5-lab/03-moc-2-labflow-producer.mjs</code> four ways to compare real wire bytes (note: compressed byte totals may vary slightly by local <code>zlib</code>/<code>zstd</code> version, and raw/batch totals include the 1 retried batch): default (<code>COMPRESSION=zstd</code>, <code>BATCH_SIZE=2048</code> → <code>1537 B</code> from <code>10133 B</code> raw across <code>7</code> batches, <code>84.8%</code> savings), <code>COMPRESSION=none</code> (<code>10133 B</code>, <code>0%</code>), <code>COMPRESSION=gzip</code> (<code>1547 B</code>, <code>84.7%</code>), and <code>BATCH_SIZE=256</code> (<code>7975 B</code> from <code>8191 B</code> raw across <code>61 = 60 + 1 retry</code> batches, only <code>2.6%</code> savings).</li>
-    <li>Adapt <code>03-moc-2-labflow-producer.mjs</code> to your registered capstone theme, write <code>docs/milestone-2-producer-spec.md</code> and <code>docs/milestone-2-proof.txt</code>, commit them to your project Git repo, and create tag <code>milestone-2</code>.</li>
+    <li>Edit only the 4 <code>TODO</code> blocks in <code>01-khoi-dau-lab-2.mjs</code> until it prints <code>4/4 kiểm tra ĐẠT</code>. Deliberately try leaving <code>callbackBlockingMs: 15</code> with <code>sendMode: 'async-callback'</code> to watch Check 1 catch the blocked sender thread!</li>
+    <li>Finish your producer, then run <code>node labflow/producer.mjs</code> four ways to compare real wire bytes (note: compressed byte totals may vary slightly by local <code>zlib</code>/<code>zstd</code> version, and raw/batch totals include the 1 retried batch): default (<code>COMPRESSION=zstd</code>, <code>BATCH_SIZE=2048</code> → <code>1537 B</code> from <code>10133 B</code> raw across <code>7</code> batches, <code>84.8%</code> savings), <code>COMPRESSION=none</code> (<code>10133 B</code>, <code>0%</code>), <code>COMPRESSION=gzip</code> (<code>1547 B</code>, <code>84.7%</code>), and <code>BATCH_SIZE=256</code> (<code>7975 B</code> from <code>8191 B</code> raw across <code>61 = 60 + 1 retry</code> batches, only <code>2.6%</code> savings).</li>
+    <li>Adapt <code>labflow/producer.mjs</code> to your registered capstone theme, write <code>docs/milestone-2-producer-spec.md</code> and <code>docs/milestone-2-proof.txt</code>, commit them to your project Git repo, and create tag <code>milestone-2</code>.</li>
   </ol>
-  <p><strong>Done when:</strong> your modified <code>01-khoi-dau-lab-2.mjs</code> outputs <code>TỔNG KẾT LAB 2: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 2 = 10.0)</code>, you observed the <code>84.8%</code> vs <code>2.6%</code> batching-compression cliff on <code>03-moc-2-labflow-producer.mjs</code>, and your capstone repo has tag <code>milestone-2</code> with both spec and proof files.</p>
+  <p><strong>Done when:</strong> your modified <code>01-khoi-dau-lab-2.mjs</code> outputs <code>TỔNG KẾT LAB 2: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 2 = 10.0)</code>, you observed the <code>84.8%</code> vs <code>2.6%</code> batching-compression cliff on <code>labflow/producer.mjs</code>, and your capstone repo has tag <code>milestone-2</code> with both spec and proof files.</p>
 </div>
 
 <h3>🗂 Key terms</h3>
@@ -9029,7 +9012,7 @@ Idempotence &amp; mạng: retry rớt ACK=1 | broker chặn trùng=1 | số lô 
 </ol>
 
 <h3>2. Mã khởi đầu — chạy ngay để thấy 4 lỗi FAIL</h3>
-<p>Mở (hoặc chép) tệp <code>chay/kafka-2-5-lab/01-khoi-dau-lab-2.mjs</code> và chạy bằng Node.js thuần (<strong>Node &gt;= 22.15</strong> LTS — hoặc Node &gt;= 23.8 ở nhánh 23 — vì <code>zlib.zstdCompressSync</code> mới có từ Node 22.15; bản Node 22 cũ hơn sẽ báo lỗi <code>zlib.zstdCompressSync is not a function</code> khi chạy lời giải hoặc Demo 03; không cài gói ngoài). Đây là chương trình <strong>mô phỏng</strong> cơ chế Kafka Producer kết hợp đo nén <code>node:zlib</code> thật trên 120 bản ghi JSON (không phải broker Kafka thật). Nhiệm vụ của bạn là <strong>chỉ sửa đúng 4 khối <code>TODO</code></strong> ở đầu tệp — không sửa bộ chấm điểm bên dưới:</p>
+<p>Mở (hoặc chép) tệp <code>chay/kafka-2-5-lab/01-khoi-dau-lab-2.mjs</code> và chạy bằng Node.js thuần (<strong>Node &gt;= 22.15</strong> LTS — hoặc Node &gt;= 23.8 ở nhánh 23 — vì <code>zlib.zstdCompressSync</code> mới có từ Node 22.15; bản Node 22 cũ hơn sẽ báo lỗi <code>zlib.zstdCompressSync is not a function</code> khi bạn đặt chuẩn nén là <code>zstd</code>; không cài gói ngoài). Đây là chương trình <strong>mô phỏng</strong> cơ chế Kafka Producer kết hợp đo nén <code>node:zlib</code> thật trên 120 bản ghi JSON (không phải broker Kafka thật). Nhiệm vụ của bạn là <strong>chỉ sửa đúng 4 khối <code>TODO</code></strong> ở đầu tệp — không sửa bộ chấm điểm bên dưới:</p>
 
 <pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-2-5-lab/01-khoi-dau-lab-2.mjs</span>
 <span class="tok-comment">// MÔ PHỎNG thuần Node.js (yêu cầu Node &gt;= 22.15 để có zlib.zstdCompressSync) — không phải Kafka thật.</span>
@@ -9365,7 +9348,7 @@ function main() {
 }
 main();</code></pre>
 
-<p>Output chạy thật trên máy soạn (<code>macOS arm64, Node v26.8.1</code>; mọi số đếm kiểm tra, phân bố partition, số lô và byte thô đều tất định — bản khởi đầu dùng <code>none</code> nên khớp y hệt, còn số byte sau nén <code>zstd</code>/<code>gzip</code> ở lời giải và Demo 03 có thể lệch nhẹ vài byte tuỳ phiên bản <code>zlib</code>/<code>zstd</code> trên máy bạn):</p>
+<p>Output chạy thật trên máy soạn (<code>macOS arm64, Node v26.8.1</code>; mọi số đếm kiểm tra, phân bố partition, số lô và byte thô đều tất định — bản khởi đầu dùng <code>none</code> nên khớp y hệt, còn số byte sau nén <code>zstd</code>/<code>gzip</code> ở bản bạn sửa có thể lệch nhẹ vài byte tuỳ phiên bản <code>zlib</code>/<code>zstd</code> trên máy bạn):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Lab 2 (Khởi đầu): Kiểm toán Producer sự kiện LabFlow Chương 2 (Ticket LF-201) ===
 
@@ -9391,24 +9374,19 @@ TỔNG KẾT LAB 2: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Tưởng mọi thư viện client Kafka đều tự hưởng mặc định Kafka 4.x của Java (<code>acks=all</code>, <code>enable.idempotence=true</code>, <code>linger.ms=5</code>).</strong> Client Java chính thức của Apache Kafka đã đổi mặc định sang <code>acks=all</code> + <code>enable.idempotence=true</code> từ bản 3.0 (KIP-679) và <code>linger.ms=5</code> từ bản 4.0 (KIP-1030). Tuy nhiên, ngay trong Java nếu bạn ghi đè <code>acks=1</code> mà không đặt tường minh <code>enable.idempotence=true</code>, client có thể âm thầm tắt idempotence; còn các client ngoài Java hành xử rất khác: <code>KafkaJS</code> không có luồng nền tự gom lô theo <code>linger.ms</code> (bạn gom lô bằng mảng <code>messages</code> trong <code>send()</code>/<code>sendBatch()</code>) và đánh dấu <code>idempotent: true</code> là thử nghiệm, trong khi nhóm client bọc <code>librdkafka</code> (như <code>@confluentinc/kafka-javascript</code>) mặc định <code>enable.idempotence=false</code> và dùng bộ băm CRC32 ở API kiểu librdkafka, trừ khi bạn cấu hình <code>partitioner=murmur2_random</code>; còn API kiểu KafkaJS của chính gói đó đã mặc định <code>murmur2_random</code>. Đừng đoán mặc định — luôn khai báo rõ cấu hình độ bền và bộ chia partition ở mọi ngôn ngữ đội bạn dùng.</p></div>
 
 <h3>3. Gợi ý theo 3 bậc (tự làm trước, kẹt mới đọc tiếp)</h3>
-<p>Hãy tự tay sửa 4 khối trong <code>01-khoi-dau-lab-2.mjs</code> trước. Dùng bản đồ bên dưới để đối chiếu từng kiểm tra về đúng bài dạy trong Chương 2, chỉ đọc tiếp Bậc 1 → Bậc 2 → Bậc 3 khi thật sự bí:</p>
+<p>Hãy sửa trên một bản sao của tệp khởi đầu và tự làm các khối TODO trước. Kẹt ở đâu thì mở từng nấc một, đừng mở cả ba cùng lúc.</p>
 
-<div class="lz-map">
-  <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 1 → Bài 2.1 (Serializer &amp; Chế độ gửi)</div><div class="lz-nsub">Kiểm dữ liệu và <code>max.request.size</code> tại client, gửi bất đồng bộ kèm Callback, xả bộ đệm lúc tắt, tuyệt đối không chặn I/O trong Callback.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 2 → Bài 2.2 (Key &amp; Chia partition)</div><div class="lz-nsub">Đặt key theo thực thể <code>bookingId</code>, đồng nhất mảng byte UTF-8 giữa dịch vụ Node và Java, tránh sentinel key cho dòng dữ liệu không cần thứ tự.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 3 → Bài 2.3 (acks, Retry &amp; Timeout)</div><div class="lz-nsub">Dùng <code>acks=all</code>, giữ <code>retries</code> cao bị chặn bởi <code>delivery.timeout.ms</code> hợp lệ, xoá vòng retry ngoài tầng ứng dụng.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 4 → Bài 2.4 (Idempotence, Gom lô &amp; Nén)</div><div class="lz-nsub">Bật <code>enable.idempotence=true</code> (<code>max.in.flight &lt;= 5</code>), gom lô bằng <code>batch.size</code> + <code>linger.ms</code>, khớp <code>compression.type=producer</code> trên topic.</div></div></div>
-</div>
-
-<p><strong>💡 Gợi ý Bậc 1 — Hướng tư duy kỹ thuật (chưa lộ giá trị):</strong></p>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
 <ul>
   <li><strong>TODO 1:</strong> Xem <code>SerializationException</code> và gói tin vượt kích thước là lỗi không thử lại được (<em>non-retriable</em>) phải chặn ngay tại client. Chọn chế độ gửi vừa gom lô nhanh vừa báo lỗi broker qua Callback, luôn xả sạch bộ đệm trước khi tắt app, và đẩy mọi việc tốn I/O ra khỏi Callback.</li>
   <li><strong>TODO 2:</strong> Kafka chỉ giữ thứ tự <em>bên trong một partition</em> và băm trên <em>mảng byte thô</em> — không hiểu ngữ nghĩa con người. Hai microservice ghi cùng một đơn đặt phòng phải tạo ra chuỗi byte key giống nhau từng bit, còn luồng cảm biến không cần thứ tự toàn cục nên để Kafka rải đều thay vì gán một chuỗi cố định.</li>
-  <li><strong>TODO 3:</strong> Độ bền chỉ thành hình khi <code>min.insync.replicas=2</code> phía broker đi cùng <code>acks=all</code> phía Producer. Hãy để Producer tự thử lại trong một khung thời gian hợp lệ vừa đủ vượt nghẽn mạng ngắn vừa nằm an toàn dưới ngưỡng cắt của cổng HTTP.</li>
+  <li><strong>TODO 3:</strong> Độ bền cần hai phía cùng khớp: broker quy định bao nhiêu bản sao phải đồng bộ, Producer quy định ai phải xác nhận. Hãy để Producer tự thử lại trong một khung thời gian hợp lệ vừa đủ vượt nghẽn mạng ngắn vừa nằm an toàn dưới ngưỡng cắt của cổng HTTP.</li>
   <li><strong>TODO 4:</strong> Nén theo lô chỉ phát huy sức mạnh khi nhiều bản ghi JSON giống cấu trúc nằm chung một lô: với <code>linger.ms=0</code> khi tải thưa (và trong mô phỏng đơn giản hoá của bài), lô thường rất nhỏ — hay chỉ 1 phong bì lẻ — nên bật <code>zstd</code> tiết kiệm rất ít băng thông (trên Kafka thật khi tải dày, bản ghi đến lúc sender đang bận vẫn được gom, còn tăng nhẹ <code>linger.ms</code> đảm bảo gom lô tốt ngay cả ở tải vừa). Tách riêng ra, đặt chuẩn nén khác trên topic là gánh nặng CPU Broker vì ép Broker phải giải nén rồi nén lại từng lô.</li>
 </ul>
+</details>
 
-<p><strong>💡 Gợi ý Bậc 2 — Bảng ánh xạ từ trường mô phỏng sang cấu hình Apache Kafka 4.x thật:</strong></p>
+<details><summary><strong>Gợi ý nấc 2/3 — khoá cấu hình cần dùng và bài cần ôn</strong></summary>
+<p>Kiểm tra 1 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-2-1-producer-co-ban">Bài 2.1</a>, Kiểm tra 2 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-2-2-key-partition">Bài 2.2</a>, Kiểm tra 3 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-2-3-acks-retry">Bài 2.3</a>, Kiểm tra 4 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-2-4-idempotent-batch">Bài 2.4</a>. Các trường ứng với cấu hình Kafka 4.x thật như sau:</p>
 <table>
   <thead>
     <tr>
@@ -9430,14 +9408,41 @@ TỔNG KẾT LAB 2: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <tr><td><code>compressionType</code> / <code>topicCompressionType</code></td><td><code>compression.type</code> (Producer &amp; Topic)</td><td>Producer mặc định <code>none</code> (production nên chọn <code>lz4</code>/<code>zstd</code>); giữ topic ở <code>producer</code> để Broker khỏi nén lại.</td></tr>
   </tbody>
 </table>
+</details>
 
-<p><strong>💡 Gợi ý Bậc 3 — Danh sách giá trị gần lời giải (chỉ đọc nếu vẫn còn FAIL):</strong></p>
-<ul>
-  <li><strong>TODO 1:</strong> Đặt <code>validatePayloadBeforeSend: true</code>, <code>sendMode: 'async-callback'</code>, <code>flushOnShutdown: true</code>, và <code>callbackBlockingMs: 0</code>.</li>
-  <li><strong>TODO 2:</strong> Đặt <code>keyField: 'bookingId'</code>, <code>paymentKeyPrefix: 'BK-'</code>, <code>keyEncodingMatch: true</code>, và <code>sensorRouting: 'null-sticky'</code>.</li>
-  <li><strong>TODO 3:</strong> Đặt <code>acks: 'all'</code>, <code>retries: 2147483647</code>, <code>lingerMs: 10</code>, <code>requestTimeoutMs: 10000</code>, <code>deliveryTimeoutMs: 30000</code>, và <code>appRetryLoop: 0</code>.</li>
-  <li><strong>TODO 4:</strong> Đặt <code>enableIdempotence: true</code>, <code>maxInFlight: 5</code>, <code>batchSizeBytes: 16384</code>, <code>lingerMs: 15</code>, <code>compressionType: 'zstd'</code> (hoặc <code>'gzip'</code>), và <code>topicCompressionType: 'producer'</code>.</li>
-</ul>
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Khung dưới đây đúng hình dạng nhưng chưa có quyết định nào. Thay từng <code>undefined</code> bằng giá trị của bạn và giải thích được mỗi giá trị trong một câu. Để nguyên thì các kiểm tra không đạt.</p>
+<pre><code class="language-javascript">const SEND_CONFIG = {
+  validatePayloadBeforeSend: undefined, <span class="tok-comment">// TODO: gói tin hỏng nên bị chặn ở đâu?</span>
+  maxRequestSizeBytes: 512,
+  sendMode: undefined, <span class="tok-comment">// TODO: chế độ nào vừa gom lô vừa báo lỗi broker? 'fire-and-forget' | 'sync' | 'async-callback'</span>
+  flushOnShutdown: undefined, <span class="tok-comment">// TODO: khi tiến trình dừng, còn gì nằm trong bộ nhớ?</span>
+  callbackBlockingMs: undefined, <span class="tok-comment">// TODO: callback được giữ luồng gửi bao lâu?</span>
+};
+const KEY_CONFIG = {
+  partitions: 6,
+  keyField: undefined, <span class="tok-comment">// TODO: thực thể nào cần các bước đúng thứ tự?</span>
+  paymentKeyPrefix: undefined, <span class="tok-comment">// TODO: dịch vụ Thanh toán phải tạo key giống hệt dịch vụ Đặt phòng</span>
+  keyEncodingMatch: undefined, <span class="tok-comment">// TODO: hai dịch vụ có phải gửi mảng byte key giống nhau không?</span>
+  sensorRouting: undefined, <span class="tok-comment">// TODO: cảm biến không cần thứ tự toàn cục: 'sentinel-hot' | 'null-sticky'</span>
+};
+const DURABILITY_CONFIG = {
+  acks: undefined, <span class="tok-comment">// TODO: mức nào sống sót khi leader chết?</span>
+  retries: undefined, <span class="tok-comment">// TODO: nên chặn số lần thử hay chặn thời gian?</span>
+  lingerMs: undefined, <span class="tok-comment">// TODO: một khoảng chờ nhỏ</span>
+  requestTimeoutMs: undefined, <span class="tok-comment">// TODO: thời gian cho một lần thử</span>
+  deliveryTimeoutMs: undefined, <span class="tok-comment">// TODO: phải &gt;= linger + request timeout và nằm dưới giới hạn của cổng HTTP</span>
+  appRetryLoop: undefined, <span class="tok-comment">// TODO: ai đã lo việc thử lại rồi?</span>
+};
+const BATCH_CONFIG = {
+  enableIdempotence: undefined, <span class="tok-comment">// TODO: broker nhận ra lô gửi lại bằng cách nào?</span>
+  maxInFlight: 5,
+  batchSizeBytes: undefined, <span class="tok-comment">// TODO: đủ lớn cho nhiều sự kiện JSON nhỏ</span>
+  lingerMs: undefined, <span class="tok-comment">// TODO: đủ lâu để đầy lô, đủ ngắn cho người dùng</span>
+  compressionType: undefined, <span class="tok-comment">// TODO: 'none' | 'gzip' | 'zstd'</span>
+  topicCompressionType: undefined, <span class="tok-comment">// TODO: giá trị nào khiến broker lưu nguyên lô như lúc gửi?</span>
+};</code></pre>
+</details>
 
 <h3>4. Rubric chấm điểm Lab 2 (tổng 10 điểm)</h3>
 <table>
@@ -9560,7 +9565,7 @@ TỔNG KẾT LAB 2: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
   <p><strong>🎯 Đạt khi (tiêu chí hoàn thành Mốc dự án 2):</strong></p>
   <ul>
     <li>Tệp <code>01-khoi-dau-lab-2.mjs</code> bạn sửa in ra <code>TỔNG KẾT LAB 2: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 2 = 10.0)</code>.</li>
-    <li>Chương trình Producer Mốc 2 (<code>03-moc-2-labflow-producer.mjs</code> điều chỉnh cho đề tài của bạn) chặn được key sai chuẩn tại client, giữ <code>0</code> đơn bị tách partition và <code>0</code> sai thứ tự, chặn trùng khi rớt ACK nhờ <code>PID + Seq</code>, và chứng minh được tỉ lệ nén thật qua <code>zstd</code>/<code>gzip</code>.</li>
+    <li>Chương trình Producer Mốc 2 (<code>labflow/producer.mjs</code>, điều chỉnh cho đề tài của bạn) chặn được key sai chuẩn tại client, giữ <code>0</code> đơn bị tách partition và <code>0</code> sai thứ tự, chặn trùng khi rớt ACK nhờ <code>PID + Seq</code>, và chứng minh được tỉ lệ nén thật qua <code>zstd</code>/<code>gzip</code>.</li>
     <li>Tệp <code>docs/milestone-2-producer-spec.md</code> và <code>docs/milestone-2-proof.txt</code> đã được commit vào kho Git dự án dưới tag <code>milestone-2</code>, kèm đoạn mã client thật thử trên cụm Kafka 4.4.0 ở máy bạn.</li>
   </ul>
 </div>
@@ -9618,47 +9623,26 @@ TỔNG KẾT LAB 2: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <br /><em>Lỗi hay gặp:</em> Khẳng định <code>enable.idempotence=true</code> đảm bảo ghi đúng một lần (exactly-once) từ đầu tới cuối vào CSDL bên ngoài.</li>
 </ol>
 
-<h3>✅ Lời giải tham khảo (làm xong mới đọc)</h3>
-<p>Trong <code>chay/kafka-2-5-lab/02-loi-giai-lab-2.mjs</code>, toàn bộ bộ chấm điểm giữ nguyên 100% như tệp khởi đầu — chỉ 4 khối cấu hình <code>TODO</code> thay đổi:</p>
+<h3>✅ Tự kiểm: yêu cầu, tiêu chí đạt và lỗi hay gặp</h3>
+<p>LabFlow là dự án của chính bạn, nên bài này chỉ đưa yêu cầu, con số tham khảo và gợi ý, không đưa lời giải hoàn chỉnh. Bằng chứng bạn làm được là một lần chạy trên máy bạn đạt đủ các tiêu chí bên dưới.</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-2-5-lab/02-loi-giai-lab-2.mjs (4 khối cấu hình đã sửa đúng)</span>
-const SEND_CONFIG = {
-  validatePayloadBeforeSend: true,
-  maxRequestSizeBytes: 512,
-  sendMode: 'async-callback',
-  flushOnShutdown: true,
-  callbackBlockingMs: 0,
-};
+<h4>Yêu cầu và tiêu chí đạt</h4>
+<table>
+  <thead><tr><th>Kiểm tra</th><th>Yêu cầu</th><th>Đạt khi báo cáo in</th></tr></thead>
+  <tbody>
+    <tr><td>Kiểm tra 1</td><td>Gói tin hỏng bị chặn ở client, không lỗi nào bị nuốt, tắt app không mất gì</td><td>chặn <code>2/2</code>, mất <code>0</code>, lỗi im lặng <code>0</code>, <code>ACK=23/23</code>, mô phỏng tối đa <code>60ms</code></td></tr>
+    <tr><td>Kiểm tra 2</td><td>Mỗi đơn nằm trong một partition và không partition nào bị nóng</td><td>tách <code>0/20</code>, tỉ lệ tối đa <code>1.35x</code></td></tr>
+    <tr><td>Kiểm tra 3</td><td>Bộ timeout hợp lệ, không mất bản ghi đã ACK, vượt được đợt nghẽn ngắn, không nhân tải retry</td><td><code>true</code>, <code>0/4</code>, <code>OK</code>, <code>1x</code></td></tr>
+    <tr><td>Kiểm tra 4</td><td>Không trùng, không đảo thứ tự, nén có tác dụng, broker không phải nén lại</td><td><code>0</code>, <code>0</code>, giảm được rõ rệt, <code>0</code> lô</td></tr>
+  </tbody>
+</table>
 
-const KEY_CONFIG = {
-  partitions: 6,
-  keyField: 'bookingId',
-  paymentKeyPrefix: 'BK-',
-  keyEncodingMatch: true,
-  sensorRouting: 'null-sticky',
-};
+<p>Chạy bản bạn đã sửa. Bộ chấm nằm sẵn trong tệp khởi đầu (cần Node 22.15 trở lên cho <code>zstd</code>):</p>
+<pre><code class="language-bash">node chay/kafka-2-5-lab/01-khoi-dau-lab-2.mjs</code></pre>
 
-const DURABILITY_CONFIG = {
-  acks: 'all',
-  retries: 2147483647,
-  lingerMs: 10,
-  requestTimeoutMs: 10000,
-  deliveryTimeoutMs: 30000,
-  appRetryLoop: 0,
-};
-
-const BATCH_CONFIG = {
-  enableIdempotence: true,
-  maxInFlight: 5,
-  batchSizeBytes: 16384,
-  lingerMs: 15,
-  compressionType: 'zstd',
-  topicCompressionType: 'producer',
-};</code></pre>
-
-<p>Output chạy thật khi chạy <code>node chay/kafka-2-5-lab/02-loi-giai-lab-2.mjs</code> trên máy soạn (<code>macOS arm64, Node v26.8.1</code>; yêu cầu Node &gt;= 22.15 cho <code>zstd</code>; số byte nén như <code>3188B</code> có thể lệch nhẹ vài byte tuỳ phiên bản <code>zlib</code>/<code>zstd</code> trên máy bạn):</p>
+<p><strong>Kết quả tham khảo</strong> (lấy từ một lần chạy thật trước đó, Node.js, macOS arm64; dùng để so, số của bạn có thể khác ở chỗ có ghi chú):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
-=== Lab 2 (Lời giải): Kiểm toán Producer sự kiện LabFlow Chương 2 (Ticket LF-201) ===
+=== Lab 2 (Khởi đầu): Kiểm toán Producer sự kiện LabFlow Chương 2 (Ticket LF-201) ===
 
 [PASS] Kiểm tra 1 (Bài 2.1 — Serializer, Send &amp; Tắt êm)
        chặn lỗi tại client=2/2 | mất trong buffer=0 | lỗi nuốt im lặng=0 | ACK=23/23 | thời gian mô phỏng=12ms (3 request)
@@ -9670,101 +9654,7 @@ const BATCH_CONFIG = {
        trùng=0 | đảo thứ tự=0 | số lô=12 | thô=19200B -&gt; nén(zstd)=3188B (giảm 83.4%) | broker nén lại=0 lô
 
 TỔNG KẾT LAB 2: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 2 = 10.0)</div>
-
-<p><strong>Producer Kafka 4.4.0 thật tương đương — Java (<code>kafka-clients</code>) &amp; Spring Boot YAML</strong> (không chạy trong bài — cần cụm 3 broker Kafka 4.4.0 dựng ở <a href="/courses/kafka/learn?lessonSlug=kafka-1-5-lab">Lab 1.5</a> trên cổng host <code>9092,9094,9096</code> để đạt được <code>RF=3 / min.insync.replicas=2</code>; cụm 1 nút ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a> chỉ mở <code>127.0.0.1:9092</code> và không đạt được <code>RF=3</code>; hành vi tương đương đã chạy ở mô phỏng phía trên):</p>
-
-<pre><code class="language-java"><span class="tok-comment">// Java kafka-clients (Payment Service — dùng chung hợp đồng key UTF-8 "BK-NNN" với Node.js)</span>
-Properties props = new Properties();
-props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, "127.0.0.1:9092,127.0.0.1:9094,127.0.0.1:9096");
-props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
-props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
-props.put(ProducerConfig.ACKS_CONFIG, "all");
-props.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, true);
-props.put(ProducerConfig.MAX_IN_FLIGHT_REQUESTS_PER_CONNECTION, 5);
-props.put(ProducerConfig.RETRIES_CONFIG, Integer.MAX_VALUE);
-props.put(ProducerConfig.REQUEST_TIMEOUT_MS_CONFIG, 10_000);
-props.put(ProducerConfig.LINGER_MS_CONFIG, 10);
-props.put(ProducerConfig.DELIVERY_TIMEOUT_MS_CONFIG, 30_000);
-props.put(ProducerConfig.BATCH_SIZE_CONFIG, 16_384);
-props.put(ProducerConfig.COMPRESSION_TYPE_CONFIG, "zstd");
-
-KafkaProducer&lt;String, String&gt; producer = new KafkaProducer&lt;&gt;(props);
-Runtime.getRuntime().addShutdownHook(new Thread(() -&gt; {
-  producer.flush();
-  producer.close(Duration.ofSeconds(10));
-}));
-
-String payload = "{&#92;"bookingId&#92;":&#92;"BK-001&#92;",&#92;"step&#92;":&#92;"PAYMENT_OK&#92;"}";
-ProducerRecord&lt;String, String&gt; record =
-    new ProducerRecord&lt;&gt;("labflow.bookings", "BK-001", payload);
-producer.send(record, (meta, ex) -&gt; {
-  if (ex != null) {
-    <span class="tok-comment">// Xử lý lỗi không chặn I/O (ghi log/metric/cảnh báo) — tuyệt đối không chặn luồng Sender</span>
-    System.err.println("Send failed: " + ex.getMessage());
-  } else {
-    System.out.printf("ACK p=%d offset=%d%n", meta.partition(), meta.offset());
-  }
-});
-
-<span class="tok-comment">// Bản cấu hình Spring Boot application.yml tương đương (học sâu ở Bài 6.1):</span>
-<span class="tok-comment">// spring:</span>
-<span class="tok-comment">//   kafka:</span>
-<span class="tok-comment">//     bootstrap-servers: 127.0.0.1:9092,127.0.0.1:9094,127.0.0.1:9096</span>
-<span class="tok-comment">//     producer:</span>
-<span class="tok-comment">//       acks: all</span>
-<span class="tok-comment">//       compression-type: zstd</span>
-<span class="tok-comment">//       batch-size: 16384</span>
-<span class="tok-comment">//       properties:</span>
-<span class="tok-comment">//         enable.idempotence: true</span>
-<span class="tok-comment">//         linger.ms: 10</span>
-<span class="tok-comment">//         request.timeout.ms: 10000</span>
-<span class="tok-comment">//         delivery.timeout.ms: 30000</span></code></pre>
-
-<p><strong>Producer Node.js thật tương đương (<code>KafkaJS</code>) trên cụm 3 broker Lab 1.5</strong> (không chạy trong bài — cần gói <code>kafkajs</code> và cụm 3 broker Kafka 4.4.0 dựng ở <a href="/courses/kafka/learn?lessonSlug=kafka-1-5-lab">Lab 1.5</a>; lưu ý <code>KafkaJS</code> đánh dấu <code>idempotent: true</code> là <strong>experimental</strong> — như đã học ở <a href="/courses/kafka/learn?lessonSlug=kafka-2-4-idempotent-batch">Bài 2.4</a> — và <strong>không có</strong> <code>delivery.timeout.ms</code> lẫn luồng nền <code>linger.ms</code> như client Java: bạn gom lô tường minh qua mảng <code>messages</code> và giữ số lần retry cao thay vì cắt cứng xuống mức thấp; trước khi chọn cho production hãy kiểm hoạt động của KafkaJS trên GitHub/npm hoặc cân nhắc <code>@confluentinc/kafka-javascript</code> kèm cấu hình <code>partitioner: 'murmur2_random'</code> và <code>enable.idempotence: true</code>):</p>
-
-<pre><code class="language-javascript"><span class="tok-comment">// Node.js KafkaJS — Producer singleton cho Booking Service (cụm 3 broker Lab 1.5)</span>
-import { Kafka, Partitioners, CompressionTypes } from 'kafkajs';
-
-const kafka = new Kafka({
-  clientId: 'labflow-booking-api',
-  brokers: ['127.0.0.1:9092', '127.0.0.1:9094', '127.0.0.1:9096'],
-});
-
-const producer = kafka.producer({
-  createPartitioner: Partitioners.DefaultPartitioner, <span class="tok-comment">// tương thích murmur2 với Java cho bản ghi có key</span>
-  allowAutoTopicCreation: false,                      <span class="tok-comment">// phải tạo trước topic labflow.bookings bằng CLI bên dưới</span>
-  idempotent: true,                                   <span class="tok-comment">// tính năng experimental ở KafkaJS (Bài 2.4) — giữ retries cao</span>
-  maxInFlightRequests: 1,                             <span class="tok-comment">// bắt buộc/khuyến nghị đi kèm chế độ idempotent của KafkaJS</span>
-});
-<span class="tok-comment">// Lưu ý: KafkaJS KHÔNG có delivery.timeout.ms và KHÔNG có linger.ms nền; gom lô bằng mảng messages</span>
-
-await producer.connect();
-const inFlight = new Set();
-
-function sendBookingBatch(messages) {
-  const task = producer.send({
-    topic: 'labflow.bookings',
-    acks: -1, <span class="tok-comment">// -1 tương đương acks=all</span>
-    compression: CompressionTypes.GZIP, <span class="tok-comment">// tích hợp sẵn trong KafkaJS; lz4/zstd cần plugin hoặc confluent-kafka-javascript</span>
-    messages,
-  }).finally(() =&gt; inFlight.delete(task));
-  inFlight.add(task);
-  return task;
-}
-
-await sendBookingBatch([
-  { key: 'BK-001', value: JSON.stringify({ bookingId: 'BK-001', step: 'BOOKING_CREATED' }) },
-  { key: 'BK-001', value: JSON.stringify({ bookingId: 'BK-001', step: 'ROOM_LOCKED' }) },
-]);
-
-async function shutdown(signal) {
-  console.log(&#96;Nhận &#36;{signal} — đang xả &#36;{inFlight.size} lệnh send() đang bay...&#96;);
-  await Promise.allSettled(inFlight);
-  await producer.disconnect();
-  process.exit(0);
-}
-process.on('SIGTERM', () =&gt; shutdown('SIGTERM'));
-process.on('SIGINT', () =&gt; shutdown('SIGINT'));</code></pre>
+<p>Số byte sau nén (ở đây là <code>3188B</code>) và số lô phụ thuộc chuẩn nén, cấu hình gom lô và phiên bản zlib/zstd trên máy bạn.</p>
 
 <p><strong>Tạo trước topic <code>labflow.bookings</code> (bắt buộc vì <code>allowAutoTopicCreation: false</code>) &amp; kiểm chứng trên cụm 3 broker Lab 1.5</strong> (container <code>kafka-1</code>, cổng nội bộ <code>kafka-1:29092</code>; ứng dụng trên máy host nối qua <code>127.0.0.1:9092,9094,9096</code> — lưu ý container đơn <code>kafka</code> ở Bài 0.2 chỉ có 1 broker nên không đạt được <code>--replication-factor 3</code>):</p>
 
@@ -9781,10 +9671,110 @@ docker exec -it kafka-1 /opt/kafka/bin/kafka-console-consumer.sh &#92;
   --property print.partition=true --property print.offset=true --property print.key=true</code></pre>
 <p>Khi chạy hai lệnh CLI trên ở máy mình, lệnh 1 tạo sẵn topic bền vững 3 bản sao trước khi Producer chạy, còn lệnh 2 in rõ các cột số partition, offset, key và giá trị JSON — giúp bạn tận mắt thấy mọi bước của đơn <code>BK-001</code> cùng nằm chung đúng một số partition với offset tăng dần đều.</p>
 
-<h3>🚀 Thử thách thêm</h3>
-<p>Sẵn sàng tự dựng động cơ Producer cho Mốc dự án 2 và đi sâu hơn? Hãy chạy <code>chay/kafka-2-5-lab/03-moc-2-labflow-producer.mjs</code> — mẫu Producer Mốc 2 hoàn chỉnh cho <strong>LabFlow</strong> có chốt kiểm regex key tại client, định tuyến theo mảng byte UTF-8 chuẩn (lưu ý: hàm <code>toyHash</code> FNV-1a 32-bit chỉ minh hoạ tính chất cùng key → cùng partition khi số partition cố định, không khẳng định số hiệu partition cụ thể của <code>murmur2</code> trên Kafka thật), khử trùng bằng <code>PID + baseSeq</code> khi tiêm lỗi rớt ACK, gom lô theo từng partition, nén thật bằng <code>node:zlib</code> và đóng sạch qua <code>close()</code>:</p>
+<details><summary><strong>Khung client: Java và Node.js (KafkaJS), có TODO</strong></summary>
+<p>Các khung này cần cụm Kafka ở máy bạn và gói client đã cài, nên không chạy khi soạn bài. Mỗi <code>TODO</code> là một quyết định bạn đã đưa ra ở phần mô phỏng.</p>
+<p>Dùng cụm 3 broker ở <a href="/courses/kafka/learn?lessonSlug=kafka-1-5-lab">Lab 1.5</a>; một nút không đạt được hệ số nhân bản 3. KafkaJS không có <code>delivery.timeout.ms</code> và không có <code>linger.ms</code> chạy nền, nên bạn gom lô qua mảng <code>messages</code>.</p>
+<pre><code class="language-java"><span class="tok-comment">// Java kafka-clients (Payment Service — dùng chung hợp đồng key UTF-8 "BK-NNN" với Node.js)</span>
+Properties props = new Properties();
+props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, "127.0.0.1:9092,127.0.0.1:9094,127.0.0.1:9096");
+props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
+props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
+props.put(ProducerConfig.ACKS_CONFIG, null); <span class="tok-comment">// TODO: mức acks</span>
+props.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, null); <span class="tok-comment">// TODO: chống trùng do gửi lại</span>
+props.put(ProducerConfig.MAX_IN_FLIGHT_REQUESTS_PER_CONNECTION, null); <span class="tok-comment">// TODO: giới hạn vẫn giữ thứ tự khi bật idempotence</span>
+props.put(ProducerConfig.RETRIES_CONFIG, null); <span class="tok-comment">// TODO: chặn số lần hay chặn thời gian?</span>
+props.put(ProducerConfig.REQUEST_TIMEOUT_MS_CONFIG, null); <span class="tok-comment">// TODO: thời gian cho một lần thử</span>
+props.put(ProducerConfig.LINGER_MS_CONFIG, null); <span class="tok-comment">// TODO: khoảng chờ nhỏ để đầy lô</span>
+props.put(ProducerConfig.DELIVERY_TIMEOUT_MS_CONFIG, null); <span class="tok-comment">// TODO: tổng ngân sách thời gian; nhớ bất đẳng thức</span>
+props.put(ProducerConfig.BATCH_SIZE_CONFIG, null); <span class="tok-comment">// TODO: cỡ lô tính bằng byte</span>
+props.put(ProducerConfig.COMPRESSION_TYPE_CONFIG, null); <span class="tok-comment">// TODO: chuẩn nén</span>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-2-5-lab/03-moc-2-labflow-producer.mjs</span>
+KafkaProducer&lt;String, String&gt; producer = new KafkaProducer&lt;&gt;(props);
+Runtime.getRuntime().addShutdownHook(new Thread(() -&gt; {
+  <span class="tok-comment">// TODO: gửi nốt những gì còn trong bộ đệm, rồi đóng có giới hạn thời gian</span>
+  throw new UnsupportedOperationException("TODO shutdown");
+}));
+
+String payload = "{&#92;"bookingId&#92;":&#92;"BK-001&#92;",&#92;"step&#92;":&#92;"PAYMENT_OK&#92;"}";
+ProducerRecord&lt;String, String&gt; record =
+    new ProducerRecord&lt;&gt;("labflow.bookings", /* TODO key */ null, payload);
+producer.send(record, (meta, ex) -&gt; {
+  <span class="tok-comment">// TODO: có lỗi thì ghi log và đếm, không chặn luồng gửi; thành công thì ghi partition và offset</span>
+  throw new UnsupportedOperationException("TODO callback");
+});</code></pre>
+
+<pre><code class="language-javascript"><span class="tok-comment">// Node.js KafkaJS — Producer singleton cho Booking Service (cụm 3 broker Lab 1.5)</span>
+import { Kafka, Partitioners, CompressionTypes } from 'kafkajs';
+
+const kafka = new Kafka({
+  clientId: 'labflow-booking-api',
+  brokers: ['127.0.0.1:9092', '127.0.0.1:9094', '127.0.0.1:9096'],
+});
+
+const producer = kafka.producer({
+  createPartitioner: undefined, <span class="tok-comment">// TODO: bộ chia partition tương thích client Java</span>
+  allowAutoTopicCreation: false,
+  idempotent: undefined, <span class="tok-comment">// TODO: lô gửi lại có được ghi hai lần không? (còn thử nghiệm ở KafkaJS)</span>
+  maxInFlightRequests: undefined, <span class="tok-comment">// TODO: chế độ idempotent của KafkaJS đòi giá trị nào?</span>
+});
+<span class="tok-comment">// Lưu ý: KafkaJS KHÔNG có delivery.timeout.ms và KHÔNG có linger.ms nền; gom lô bằng mảng messages</span>
+
+await producer.connect();
+const inFlight = new Set();
+
+function sendBookingBatch(messages) {
+  <span class="tok-comment">// TODO: gọi producer.send với topic, acks, compression và messages</span>
+  <span class="tok-comment">// TODO: giữ promise trong inFlight, xong thì gỡ ra</span>
+  throw new Error('TODO sendBookingBatch');
+}
+
+await sendBookingBatch([
+  { key: undefined /* TODO */, value: JSON.stringify({ bookingId: 'BK-001', step: 'BOOKING_CREATED' }) },
+  { key: undefined /* TODO */, value: JSON.stringify({ bookingId: 'BK-001', step: 'ROOM_LOCKED' }) },
+]);
+
+async function shutdown(signal) {
+  <span class="tok-comment">// TODO: đợi mọi lần gửi trong inFlight, ngắt kết nối rồi thoát</span>
+  throw new Error('TODO shutdown');
+}
+process.on('SIGTERM', () =&gt; shutdown('SIGTERM'));
+process.on('SIGINT', () =&gt; shutdown('SIGINT'));</code></pre>
+</details>
+
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Lấy <code>status</code> làm key. Mọi sự kiện cùng trạng thái dồn vào một partition, còn một đơn lại rải ra nhiều nơi.</li>
+  <li>Chỉ thêm tiền tố key ở một dịch vụ. <code>BK-001</code> và <code>001</code> băm ra hai partition khác nhau.</li>
+  <li>Làm việc chậm trong callback. Luồng gửi bị chặn và mọi lô sau phải chờ.</li>
+  <li>Đặt <code>delivery.timeout.ms</code> nhỏ hơn <code>linger.ms + request.timeout.ms</code>. Client Java từ chối khởi động.</li>
+  <li>Bọc thêm vòng retry quanh <code>send()</code>. Client đã tự thử lại, nên lúc nghẽn tải bị nhân lên.</li>
+  <li>Bật <code>zstd</code> khi mỗi lô chỉ có một bản ghi. Gần như không có gì để nén.</li>
+</ul>
+
+<h3>🚀 Thử thách thêm</h3>
+<p><strong>Tự viết producer của Mốc dự án 2.</strong> Tạo <code>labflow/producer.mjs</code>, gồm một producer LabFlow nhỏ và một broker mini trong cùng một tệp.</p>
+<ul>
+  <li>Key không đúng dạng <code>BK-NNN</code> bị từ chối trước khi gửi bất cứ thứ gì.</li>
+  <li>15 đơn, mỗi đơn 4 bước, tới đủ (<code>60/60</code>). Không đơn nào bị tách partition, không bước nào sai thứ tự.</li>
+  <li>Cố tình làm mất một ACK. Producer gửi lại lô, broker nhận ra nhờ producer ID và số thứ tự đầu lô nên không ghi trùng.</li>
+  <li>Bản ghi được gom lô theo từng partition với <code>BATCH_SIZE</code> và nén thật bằng <code>node:zlib</code> theo <code>COMPRESSION</code>.</li>
+  <li><code>close()</code> không để lại gì trong bộ nhớ.</li>
+</ul>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<ul>
+  <li>Nhìn nội dung thì broker không biết lô này là gửi lại. Khi gửi lại, thứ gì phải giữ nguyên?</li>
+  <li>Lô đầy chính xác vào lúc nào: trước hay sau khi thêm bản ghi kế tiếp?</li>
+  <li>Khi dịch vụ được lệnh dừng, đoạn mã nào của bạn sẽ chạy?</li>
+</ul>
+</details>
+
+<details><summary><strong>Gợi ý nấc 2/3 — API cần dùng và bài cần ôn</strong></summary>
+<p>Dùng <code>zlib.zstdCompressSync</code>, <code>zlib.gzipSync</code>, <code>Buffer.byteLength</code> và một <code>Map</code> số thứ tự cho mỗi partition. Ôn <a href="/courses/kafka/learn?lessonSlug=kafka-2-2-key-partition">Bài 2.2</a> về key và <a href="/courses/kafka/learn?lessonSlug=kafka-2-4-idempotent-batch">Bài 2.4</a> về producer ID, số thứ tự và gom lô.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Chương trình chính và báo cáo cuối đã có sẵn. Các hàm có TODO là phần của bạn, nên chạy ngay bây giờ sẽ dừng ở lỗi <code>TODO</code>. Hàm băm chỉ để minh hoạ, không phải <code>murmur2</code> của client Java.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// labflow/producer.mjs</span>
 <span class="tok-comment">// MÔ PHỎNG thuần Node.js (yêu cầu Node &gt;= 22.15 để có zlib.zstdCompressSync) — không phải Kafka thật.</span>
 <span class="tok-comment">// Mốc dự án 2: Producer sự kiện đặt phòng LabFlow (kiểm key, khử trùng PID+Seq, gom lô, nén thật zstd/gzip, close()).</span>
 
@@ -9815,29 +9805,11 @@ class MiniIdempotentBroker {
   }
 
   appendBatch({ partition, producerId, baseSeq, records, codec, dropAckOnce }) {
-    this.batchesReceived++;
-    const raw = Buffer.from(records.map((r) =&gt; r.valueJson).join('&#92;n'), 'utf8');
-    let wire = raw;
-    if (codec === 'zstd') wire = zlib.zstdCompressSync(raw);
-    else if (codec === 'gzip') wire = zlib.gzipSync(raw);
-    <span class="tok-comment">// Cộng cả lô gửi lại khi retry rớt ACK vì truyền lại thật sự tiêu tốn băng thông mạng</span>
-    this.rawBytes += raw.length;
-    this.wireBytes += wire.length;
-
-    const seqMap = this.seenSeq[partition];
-    const key = &#96;&#36;{producerId}:&#36;{baseSeq}&#96;;
-    if (seqMap.has(key)) {
-      this.dedupCount++;
-      return { status: 'DUPLICATE_ACK', baseOffset: seqMap.get(key) };
-    }
-
-    const baseOffset = this.logs[partition].length;
-    records.forEach((r, idx) =&gt; {
-      this.logs[partition].push({ offset: baseOffset + idx, key: r.key, step: r.step, seq: baseSeq + idx });
-    });
-    seqMap.set(key, baseOffset);
-    if (dropAckOnce) return { status: 'ACK_LOST_IN_FLIGHT' };
-    return { status: 'OK', baseOffset };
+    <span class="tok-comment">// TODO 1: nén các bản ghi đã nối theo codec, cộng vào batchesReceived, rawBytes, wireBytes (lô gửi lại cũng tính)</span>
+    <span class="tok-comment">// TODO 2: nếu cặp producerId + baseSeq này đã ghi rồi thì đếm và trả DUPLICATE_ACK, không ghi thêm</span>
+    <span class="tok-comment">// TODO 3: ngược lại, ghi với offset tăng dần, nhớ số thứ tự và trả OK</span>
+    <span class="tok-comment">// TODO 4: khi có dropAckOnce thì vẫn ghi dữ liệu nhưng trả ACK_LOST_IN_FLIGHT</span>
+    throw new Error('TODO 1-4: appendBatch');
   }
 }
 
@@ -9855,39 +9827,21 @@ class LabFlowBookingProducer {
   }
 
   sendBookingEvent({ bookingId, roomCode, studentCode, step }) {
-    if (!/^BK-&#92;d{3}$/.test(bookingId)) {
-      throw new Error(&#96;SerializationException: key sai chuẩn "&#36;{bookingId}" (phải dạng BK-NNN)&#96;);
-    }
-    const partition = toyHash(bookingId) % PARTITIONS;
-    const valueJson = JSON.stringify({ bookingId, roomCode, studentCode, step, campus: 'UNIV-CAMPUS1', schemaVersion: 1 });
-    const sz = Buffer.byteLength(valueJson, 'utf8');
-    if (this.queueBytes[partition] + sz &gt; this.batchSize &amp;&amp; this.queues[partition].length &gt; 0) {
-      this.flushPartition(partition);
-    }
-    this.queues[partition].push({ key: bookingId, step, valueJson });
-    this.queueBytes[partition] += sz;
+    <span class="tok-comment">// TODO 5: từ chối key không đúng dạng BK-NNN bằng lỗi bắt đầu bằng "SerializationException: "</span>
+    <span class="tok-comment">// TODO 6: chọn partition từ key và dựng giá trị JSON (thêm campus và schemaVersion)</span>
+    <span class="tok-comment">// TODO 7: nếu thêm bản ghi mới sẽ vượt this.batchSize thì xả lô trước, rồi mới xếp hàng</span>
+    throw new Error('TODO 5-7: sendBookingEvent');
   }
 
   flushPartition(partition) {
-    const records = this.queues[partition];
-    if (records.length === 0) return;
-    const baseSeq = this.nextSeq[partition];
-    this.nextSeq[partition] += records.length;
-    this.queues[partition] = [];
-    this.queueBytes[partition] = 0;
-
-    const injectDrop = !this.droppedAckInjected &amp;&amp; partition === 0;
-    if (injectDrop) this.droppedAckInjected = true;
-
-    let res = this.broker.appendBatch({ partition, producerId: this.producerId, baseSeq, records, codec: this.codec, dropAckOnce: injectDrop });
-    if (res.status === 'ACK_LOST_IN_FLIGHT') {
-      this.retries++;
-      res = this.broker.appendBatch({ partition, producerId: this.producerId, baseSeq, records, codec: this.codec, dropAckOnce: false });
-    }
+    <span class="tok-comment">// TODO 8: lấy các bản ghi đang chờ, giữ chỗ số thứ tự cho chúng, rồi làm rỗng hàng đợi</span>
+    <span class="tok-comment">// TODO 9: cố tình làm mất ACK một lần ở partition 0 để tự thử; gặp ACK_LOST_IN_FLIGHT thì gửi lại với CÙNG baseSeq và đếm một lần retry</span>
+    throw new Error('TODO 8-9: flushPartition');
   }
 
   close() {
-    for (let p = 0; p &lt; PARTITIONS; p++) this.flushPartition(p);
+    <span class="tok-comment">// TODO 10: khi dịch vụ dừng, trong hàng đợi còn lại gì?</span>
+    throw new Error('TODO 10: close');
   }
 }
 
@@ -9936,8 +9890,12 @@ function main() {
   console.log(&#96;Idempotence &amp; mạng: retry rớt ACK=&#36;{producer.retries} | broker chặn trùng=&#36;{broker.dedupCount} | số lô gửi=&#36;{broker.batchesReceived} | thô=&#36;{broker.rawBytes}B -&gt; qua mạng=&#36;{broker.wireBytes}B (giảm &#36;{reduction}%)&#96;);
 }
 main();</code></pre>
+</details>
 
-<p>Output chạy thật khi chạy <code>node chay/kafka-2-5-lab/03-moc-2-labflow-producer.mjs</code> trên máy soạn (<code>macOS arm64, Node v26.8.1</code>; yêu cầu Node &gt;= 22.15 cho <code>zstd</code>; số byte nén như <code>1537B</code> có thể lệch nhẹ vài byte tuỳ phiên bản <code>zlib</code>/<code>zstd</code> trên máy bạn):</p>
+<p>Viết xong các hàm thì chạy:</p>
+<pre><code class="language-bash">node labflow/producer.mjs</code></pre>
+
+<p><strong>Kết quả tham khảo</strong> (lấy từ một lần chạy thật trước đó, Node.js, macOS arm64; dùng để so, số của bạn có thể khác ở chỗ có ghi chú):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 2 — LabFlow Booking Producer (topic=labflow.bookings, 3P, batchSize=2048B, codec=zstd) ===
 
@@ -9948,12 +9906,20 @@ P2: records=24, LEO=24, mẫu booking=[BK-003, BK-005, BK-006, BK-008]
 
 Kiểm chứng toàn vẹn: tổng ghi=60/60 | chặn key lỗi=1 | đơn tách partition=0/15 | sai thứ tự=0
 Idempotence &amp; mạng: retry rớt ACK=1 | broker chặn trùng=1 | số lô gửi=7 | thô=10133B -&gt; qua mạng=1537B (giảm 84.8%)</div>
+<p>Số byte sau nén có thể lệch vài byte khi phiên bản zlib/zstd khác. JSON phải có đúng các trường đó thì tổng byte thô mới khớp.</p>
+
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Gửi lại mà cấp số thứ tự mới. Broker coi đó là lô mới và ghi trùng.</li>
+  <li>Thêm bản ghi xong mới kiểm cỡ lô, nên lô vượt quá giới hạn.</li>
+  <li>Quên <code>close()</code>. Những bản ghi cuối của mỗi partition không bao giờ rời khỏi tiến trình.</li>
+</ul>
 
 <p><em>Vì sao cùng 60 sự kiện mà ở <code>BATCH_SIZE=2048</code> lại in <code>số lô gửi=7</code> &amp; <code>thô=10133B</code>, còn ở <code>BATCH_SIZE=256</code> lại in <code>số lô gửi=61</code> &amp; <code>thô=8191B</code>?</em> Vì bộ mô phỏng cộng <strong>mọi lô đã truyền lên mạng — kể cả 1 lô gửi lại do rớt ACK</strong> — vào cả số lô lẫn tổng byte (gửi lại thật sự tốn băng thông mạng!). Ở <code>BATCH_SIZE=2048</code>, <code>7</code> = <code>6</code> lô gốc + <code>1</code> lô lớn gửi lại trên P0 (~2 KB) nên tổng byte thô đã đẩy ra mạng là <code>10133 B</code>; còn ở <code>BATCH_SIZE=256</code>, <code>61</code> = <code>60</code> lô 1 bản ghi + <code>1</code> lần gửi lại đúng 1 bản ghi (~134 B) nên tổng byte thô là <code>8191 B</code>.</p>
 
 <p><strong>Ba thử thách mở rộng cho người muốn tiến xa hơn:</strong></p>
 <ul>
-  <li><strong>Thử thách 1 — Chứng minh vực thẳm "nén mà không gom lô":</strong> Chạy <code>03-moc-2-labflow-producer.mjs</code> với <code>BATCH_SIZE=256</code> (ép mỗi lô chỉ còn 1 bản ghi) so với mặc định <code>2048</code> để tận mắt thấy mức tiết kiệm của <code>zstd</code> rơi tự do từ <code>84.8%</code> xuống chỉ còn <code>2.6%</code> qua <code>61</code> lô gửi (<code>60</code> lô gốc + <code>1</code> lần gửi lại; <code>thô=8191B</code> so với <code>10133B</code> vì lô gửi lại ở 256 chỉ gồm 1 bản ghi thay vì cả lô lớn ~2 KB).</li>
+  <li><strong>Thử thách 1 — Chứng minh vực thẳm "nén mà không gom lô":</strong> Chạy <code>labflow/producer.mjs</code> với <code>BATCH_SIZE=256</code> (ép mỗi lô chỉ còn 1 bản ghi) so với mặc định <code>2048</code> để tận mắt thấy mức tiết kiệm của <code>zstd</code> rơi tự do từ <code>84.8%</code> xuống chỉ còn <code>2.6%</code> qua <code>61</code> lô gửi (<code>60</code> lô gốc + <code>1</code> lần gửi lại; <code>thô=8191B</code> so với <code>10133B</code> vì lô gửi lại ở 256 chỉ gồm 1 bản ghi thay vì cả lô lớn ~2 KB).</li>
   <li><strong>Thử thách 2 — Mô phỏng khởi động lại Producer (cấp PID mới):</strong> Sửa bản Mốc 2 của bạn sao cho sau khi <code>BK-001</code> thành công dưới <code>producerId = 2001</code>, một Producer khởi động lại với <code>producerId = 2002</code> gửi lại <code>BK-001</code> — tận mắt thấy Broker chấp nhận ghi trùng và hiểu vì sao ta cần bảng chống trùng ở Consumer trong <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Bài 4.2</a>.</li>
   <li><strong>Thử thách 3 — Diễn tập tắt broker trực tiếp trên cụm 3 nút Docker Compose (từ Lab 1.5):</strong> Trước hết, chạy <code>kafka-topics.sh --bootstrap-server kafka-1:29092 --describe --topic labflow.bookings</code> để xem vai Leader/Follower của <code>kafka-2</code> trên từng partition (vai trò tính theo từng partition, nên với topic 3 partition thì <code>kafka-2</code> có thể đang làm Leader của một partition). Tiếp theo, bắn 20 sự kiện đặt phòng có key với <code>acks=all</code> vào <code>labflow.bookings</code> (<code>RF=3</code>, <code>min.insync.replicas=2</code>) trong lúc tắt 1 broker (<code>docker stop kafka-2</code>; partition nào <code>kafka-2</code> đang làm Leader sẽ bầu Leader mới từ ISR còn lại và Producer tự retry) và xác nhận mất <code>0</code> bản ghi khi <code>ISR = 2 &gt;= 2</code> (quorum KRaft vẫn còn 2/3 nút). <em>Đừng</em> tắt thêm broker thứ hai trên cụm 3 nút gộp <code>broker,controller</code> này để mong thấy lỗi thiếu ISR — mất 2/3 nút combined sẽ vỡ quorum KRaft khiến <code>ISR</code> không cập nhật được và bạn thường chỉ thấy timeout. Thay vào đó, hãy bật lại <code>kafka-2</code> cho đủ 3 broker sống, tạo một topic thử với <code>--replication-factor 3 --config min.insync.replicas=3</code>, rồi tắt <strong>1</strong> broker (<code>docker stop kafka-2</code>): quorum KRaft vẫn sống (2/3), <code>ISR</code> tụt sạch xuống <code>2 &lt; 3</code>, log của Producer hoặc Broker sẽ cho thấy <code>NOT_ENOUGH_REPLICAS</code> và lệnh ghi không được ACK; ngoại lệ cuối cùng ở ứng dụng tuỳ client, có thể là timeout (vì <code>NotEnoughReplicasException</code> thuộc loại thử lại được — Producer Java có thể trả <code>TimeoutException</code> trong callback khi hết <code>delivery.timeout.ms</code>, còn <code>KafkaJS</code> bật <code>idempotent: true</code> mặc định retry gần như vô hạn nên <code>send()</code> có thể treo thay vì ném đúng lỗi đó). Nếu muốn thấy tên lỗi ngay, hãy gửi thử bằng <code>kafka-console-producer.sh</code> với <code>--producer-property acks=all</code> vào topic thử và đọc các dòng <code>WARN</code>.</li>
 </ul>
@@ -9962,11 +9928,11 @@ Idempotence &amp; mạng: retry rớt ACK=1 | broker chặn trùng=1 | số lô 
 <div class="callout ok">
   <ol>
     <li>Chạy nguyên văn tệp khởi đầu (Node &gt;= 22.15): <code>node chay/kafka-2-5-lab/01-khoi-dau-lab-2.mjs</code>. Xác nhận dòng đầu là <code>[MÔ PHỎNG — không phải Kafka thật]</code> và cả 4 kiểm tra đều báo <code>FAIL</code> (<code>0/4</code>).</li>
-    <li>Chỉ sửa 4 khối <code>TODO</code> trong <code>01-khoi-dau-lab-2.mjs</code> (tự làm trước, chưa xem <code>02-loi-giai-lab-2.mjs</code>) cho tới khi in ra <code>4/4 kiểm tra ĐẠT</code>. Thử cố tình để <code>callbackBlockingMs: 15</code> khi đã bật <code>sendMode: 'async-callback'</code> để thấy Kiểm tra 1 bắt gọn lỗi chặn luồng Sender!</li>
-    <li>Chạy <code>node chay/kafka-2-5-lab/03-moc-2-labflow-producer.mjs</code> theo bốn cấu hình để so số byte qua mạng đo thật (lưu ý: số byte nén có thể lệch nhẹ vài byte tuỳ phiên bản <code>zlib</code>/<code>zstd</code>, và số lô/byte thô đã cộng cả 1 lô gửi lại khi rớt ACK): mặc định (<code>COMPRESSION=zstd</code>, <code>BATCH_SIZE=2048</code> → <code>1537 B</code> từ <code>10133 B</code> thô qua <code>7</code> lô, giảm <code>84.8%</code>), <code>COMPRESSION=none</code> (<code>10133 B</code>, giảm <code>0%</code>), <code>COMPRESSION=gzip</code> (<code>1547 B</code>, giảm <code>84.7%</code>), và <code>BATCH_SIZE=256</code> (<code>7975 B</code> từ <code>8191 B</code> thô qua <code>61 = 60 + 1 retry</code> lô, chỉ giảm <code>2.6%</code>).</li>
-    <li>Chuyển <code>03-moc-2-labflow-producer.mjs</code> sang đề tài dự án cuối khoá bạn đã đăng ký, viết <code>docs/milestone-2-producer-spec.md</code> cùng <code>docs/milestone-2-proof.txt</code>, commit vào kho Git dự án và gắn tag <code>milestone-2</code>.</li>
+    <li>Chỉ sửa 4 khối <code>TODO</code> trong <code>01-khoi-dau-lab-2.mjs</code> cho tới khi in ra <code>4/4 kiểm tra ĐẠT</code>. Thử cố tình để <code>callbackBlockingMs: 15</code> khi đã bật <code>sendMode: 'async-callback'</code> để thấy Kiểm tra 1 bắt gọn lỗi chặn luồng Sender!</li>
+    <li>Hoàn thành producer của bạn rồi chạy <code>node labflow/producer.mjs</code> theo bốn cấu hình để so số byte qua mạng đo thật (lưu ý: số byte nén có thể lệch nhẹ vài byte tuỳ phiên bản <code>zlib</code>/<code>zstd</code>, và số lô/byte thô đã cộng cả 1 lô gửi lại khi rớt ACK): mặc định (<code>COMPRESSION=zstd</code>, <code>BATCH_SIZE=2048</code> → <code>1537 B</code> từ <code>10133 B</code> thô qua <code>7</code> lô, giảm <code>84.8%</code>), <code>COMPRESSION=none</code> (<code>10133 B</code>, giảm <code>0%</code>), <code>COMPRESSION=gzip</code> (<code>1547 B</code>, giảm <code>84.7%</code>), và <code>BATCH_SIZE=256</code> (<code>7975 B</code> từ <code>8191 B</code> thô qua <code>61 = 60 + 1 retry</code> lô, chỉ giảm <code>2.6%</code>).</li>
+    <li>Chuyển <code>labflow/producer.mjs</code> sang đề tài dự án cuối khoá bạn đã đăng ký, viết <code>docs/milestone-2-producer-spec.md</code> cùng <code>docs/milestone-2-proof.txt</code>, commit vào kho Git dự án và gắn tag <code>milestone-2</code>.</li>
   </ol>
-  <p><strong>Đạt khi:</strong> tệp <code>01-khoi-dau-lab-2.mjs</code> bạn sửa in <code>TỔNG KẾT LAB 2: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 2 = 10.0)</code>, bạn tự tay thấy mức chênh <code>84.8%</code> vs <code>2.6%</code> trên <code>03-moc-2-labflow-producer.mjs</code>, và kho Git dự án của bạn đã có tag <code>milestone-2</code> kèm đủ tệp đặc tả và bằng chứng.</p>
+  <p><strong>Đạt khi:</strong> tệp <code>01-khoi-dau-lab-2.mjs</code> bạn sửa in <code>TỔNG KẾT LAB 2: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 2 = 10.0)</code>, bạn tự tay thấy mức chênh <code>84.8%</code> vs <code>2.6%</code> trên <code>labflow/producer.mjs</code>, và kho Git dự án của bạn đã có tag <code>milestone-2</code> kèm đủ tệp đặc tả và bằng chứng.</p>
 </div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>
@@ -10100,7 +10066,7 @@ Idempotence &amp; mạng: retry rớt ACK=1 | broker chặn trùng=1 | số lô 
     <tr>
       <td><strong>0–4 / 8</strong></td>
       <td>Several Producer guarantees (key ordering, retry budgets, <code>PID+Seq</code>, or batch compression) have not clicked yet — Consumer offset and rebalance mechanics in Chapter 3 build directly on them.</td>
-      <td>Re-run the 4-check starter/solution scripts in <a href="/courses/kafka/learn?lessonSlug=kafka-2-5-lab">Lab 2</a> and review Lessons 2.1–2.4 before starting Chapter 3.</td>
+      <td>Re-run the 4-check starter and your own fixed copy in <a href="/courses/kafka/learn?lessonSlug=kafka-2-5-lab">Lab 2</a> and review Lessons 2.1–2.4 before starting Chapter 3.</td>
     </tr>
   </tbody>
 </table>
@@ -10198,7 +10164,7 @@ Idempotence &amp; mạng: retry rớt ACK=1 | broker chặn trùng=1 | số lô 
     <tr>
       <td><strong>0–4 / 8</strong></td>
       <td>Một số đảm bảo quan trọng phía Producer (thứ tự theo key, ngân sách retry, <code>PID+Seq</code> hoặc nén theo lô) chưa liền mạch — phần offset và rebalance của Consumer ở Chương 3 dựa thẳng vào chúng.</td>
-      <td>Chạy lại mã khởi đầu và lời giải 4 kiểm tra ở <a href="/courses/kafka/learn?lessonSlug=kafka-2-5-lab">Lab 2</a>, ôn kỹ Bài 2.1–2.4 trước khi bước sang Chương 3.</td>
+      <td>Chạy lại mã khởi đầu 4 kiểm tra và bản bạn đã sửa ở <a href="/courses/kafka/learn?lessonSlug=kafka-2-5-lab">Lab 2</a>, ôn kỹ Bài 2.1–2.4 trước khi bước sang Chương 3.</td>
     </tr>
   </tbody>
 </table>

@@ -8201,24 +8201,19 @@ TỔNG KẾT LAB 4: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
 <p>Look closely at two sneaky details in that failure output: in Check 1, losing <code>FINE-454</code> (<code>60,000</code>) and <code>FINE-455</code> (<code>45,000</code>) while double-charging <code>FINE-452</code> (<code>50,000</code>) and <code>FINE-453</code> (<code>30,000</code>) leaves a net drift of <code>-25,000 VND</code> — much smaller than the actual <code>185,000 VND</code> of corrupted entries! And in Check 2, <code>billing</code> wrote <code>4</code> rows total, yet only covered <code>3/4</code> distinct fines because <code>FINE-502</code> vanished under mark-first while <code>FINE-504</code> was charged twice across midnight. Row counts alone hide silent financial corruption unless you audit every invariant.</p>
 
 <h3>3. Three-Tier Hints (Try First, Read One Tier at a Time)</h3>
-<p>Attempt all four <code>TODO</code> blocks in <code>01-khoi-dau-lab-4.mjs</code> on your own first. Use the trace map below to jump back to the exact Chapter 4 lesson whenever you need a refresher, then unlock Tier 1 → Tier 2 → Tier 3 only when genuinely stuck:</p>
+<p>Edit a copy of the starter file and fix the TODO blocks yourself first. Open one hint at a time, and only when you are stuck.</p>
 
-<div class="lz-map">
-  <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Check 1 → Lesson 4.1 (Three Delivery Semantics)</div><div class="lz-nsub">Apply the weakest-link rule across Producer (<code>acks=all</code>, <code>enable.idempotence=true</code>), Broker (<code>min.insync.replicas=2</code> on RF=3), Consumer (commit <em>after</em> processing), and Wallet (dedupe by business <code>eventId</code>, not offset).</div></div></div>
-  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Check 2 → Lesson 4.2 (Idempotent Consumers in PostgreSQL)</div><div class="lz-nsub">Scope the PK by <code>consumer_group</code>, run dedupe + debit in one SQL transaction, guard UPSERT with monotonic <code>version</code>, fence zombie offsets with conditional <code>UPDATE</code>, and partition by immutable <code>event_date</code>.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Check 3 → Lesson 4.3 (Kafka Transactions &amp; LSO)</div><div class="lz-nsub">Keep <code>transactional.id</code> stable per worker instance for epoch fencing, disable auto-commit, commit offsets inside the TX via <code>sendOffsetsToTransaction()</code>, set downstream <code>isolation.level=read_committed</code>, <code>seek()</code> on abort, and batch 10–50 records/TX.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Check 4 → Lesson 4.4 (Ordering, Retry Topics &amp; DLT)</div><div class="lz-nsub">Move long retries to Retry Topics + monotonic version guard, send poison pills directly to DLT, pause the partition during DB outages while keeping <code>poll()</code> alive, write DLT <em>before</em> committing <code>offset + 1</code>, and filter DLT replay with a <code>x-replay-count</code> cap.</div></div></div>
-</div>
-
-<p><strong>💡 Tier 1 Hint — Engineering mindset (no exact config values revealed yet):</strong></p>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
 <ul>
   <li><strong>TODO 1:</strong> A leader crash right before replication loses any write acknowledged only by the leader (<code>acks=1</code>) or when only 1 replica is required in-sync. Committing before processing turns a consumer crash into permanent loss. And even with idempotent producers enabled, two separate API pods sending the same business action create <em>two distinct offsets</em> — so offset coordinates cannot catch Producer-side duplicates.</li>
   <li><strong>TODO 2:</strong> Multiple consumer groups often share one database schema — without <code>consumer_group</code> in the primary key, the first group to insert blocks every other group. Marking processed before debiting outside a transaction creates a crash window that silently skips charges forever. Late events from retries need a strict version check on UPSERT, and partitioning by wall-clock processing date breaks right at <code>00:00</code>.</li>
   <li><strong>TODO 3:</strong> If every pod restart generates a brand-new <code>transactional.id</code>, the Transaction Coordinator cannot tell the restarted worker replaces the old one, so epoch fencing never fires. Remember the two distinct fencing paths: a fixed <code>transactional.id</code> per instance fences <em>that same instance</em> on restart (<code>ProducerFencedException</code>); when a partition has already moved to a <em>different</em> instance (with a different <code>transactional.id</code>), fencing is enforced by <code>sendOffsetsToTransaction(offsets, consumer.groupMetadata())</code> (KIP-447, throwing <code>CommitFailedException</code>). Whenever you call <code>abortTransaction()</code> on a recoverable error, the consumer's in-memory position has already advanced — unless you explicitly <code>seek()</code> back, the next <code>poll()</code> skips the aborted records. Finally, opening a 2PC transaction for every single record multiplies coordinator RPC overhead.</li>
   <li><strong>TODO 4:</strong> Sleeping inside <code>poll()</code> for longer than <code>max.poll.interval.ms</code> convinces the broker your consumer is dead, triggering repeated rebalances while nothing finishes. Non-blocking Retry Topics free the partition, but reintroduce out-of-order arrivals — which is why a version guard is mandatory. Never retry a syntax-broken JSON poison pill, and never throw healthy events into DLT just because PostgreSQL is down for 60 seconds.</li>
 </ul>
+</details>
 
-<p><strong>💡 Tier 2 Hint — Exact mapping between Lab 4 rubric config fields and real Apache Kafka 4.x / PostgreSQL 14+ settings</strong> (remember: only Check 2 and Milestone 4 execute real SQL; Checks 3–4 score these config flags via preset rubric counts):</p>
+<details><summary><strong>Hint 2 of 3 — settings to use and lessons to reread</strong></summary>
+<p>Check 1 comes from <a href="/courses/kafka/learn?lessonSlug=kafka-4-1-ba-muc">Lesson 4.1</a>, Check 2 from <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Lesson 4.2</a>, Check 3 from <a href="/courses/kafka/learn?lessonSlug=kafka-4-3-transaction">Lesson 4.3</a> and Check 4 from <a href="/courses/kafka/learn?lessonSlug=kafka-4-4-thu-tu-dlq">Lesson 4.4</a>. The fields map to real Kafka 4.x and PostgreSQL 14+ settings like this:</p>
 <table>
   <thead>
     <tr>
@@ -8238,14 +8233,41 @@ TỔNG KẾT LAB 4: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <tr><td><code>dltWriteBeforeCommit</code></td><td><code>await dltProducer.send({ acks: -1 })</code> → <code>commitOffsets(offset+1)</code></td><td>Guarantees at-least-once delivery into DLT; crashing in between only produces a DLT duplicate, never loss.</td></tr>
   </tbody>
 </table>
+</details>
 
-<p><strong>💡 Tier 3 Hint — Near-solution verification checklist (check your edits against these exact values before jumping to the reference solution):</strong></p>
-<ul>
-  <li><strong>TODO 1:</strong> <code>acks: 'all'</code>, <code>minInsyncReplicas: 2</code>, <code>enableIdempotence: true</code>, <code>commitTiming: 'after-process'</code>, <code>dedupeKeyStrategy: 'business-event-id'</code>.</li>
-  <li><strong>TODO 2:</strong> <code>includeGroupInPk: true</code>, <code>sameTransaction: true</code>, <code>upsertVersionGuard: true</code>, <code>offsetFencing: true</code>, <code>partitionKeyColumn: 'event_date'</code>.</li>
-  <li><strong>TODO 3:</strong> <code>transactionalIdMode: 'stable'</code>, <code>enableAutoCommit: false</code>, <code>commitOffsetsViaTx: true</code>, <code>downstreamIsolationLevel: 'read_committed'</code>, <code>seekOnAbort: true</code>, <code>recordsPerTx: 20</code> (any integer from <code>10</code> to <code>50</code> passes).</li>
-  <li><strong>TODO 4:</strong> <code>retryMode: 'retry-topic'</code>, <code>versionGuardOnRetry: true</code>, <code>poisonPillRoute: 'dlt-immediate'</code>, <code>outageCircuitBreakerPause: true</code>, <code>dltWriteBeforeCommit: true</code>, <code>replayFilterAndMaxCount: true</code>.</li>
-</ul>
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>This frame has the right shape but no decisions. Replace each <code>undefined</code> with your value and be ready to explain it in one sentence. As it stands, the checks do not pass.</p>
+<pre><code class="language-javascript">const DELIVERY_CONFIG = {
+  acks: undefined, <span class="tok-comment">// TODO: must survive a leader crash: '0' | '1' | 'all'</span>
+  minInsyncReplicas: undefined, <span class="tok-comment">// TODO: survive 1 lost broker on RF=3, but keep accepting writes</span>
+  enableIdempotence: undefined, <span class="tok-comment">// TODO: what stops duplicates created by producer retries?</span>
+  commitTiming: undefined, <span class="tok-comment">// TODO: which order can never lose a fee? 'before-process' | 'after-process'</span>
+  dedupeKeyStrategy: undefined, <span class="tok-comment">// TODO: two API pods send the same fee at different offsets: 'none' | 'offset-only' | 'business-event-id'</span>
+};
+const IDEMPOTENT_DB_CONFIG = {
+  includeGroupInPk: undefined, <span class="tok-comment">// TODO: billing and audit share this table</span>
+  sameTransaction: undefined, <span class="tok-comment">// TODO: what if the process dies between marking and charging?</span>
+  upsertVersionGuard: undefined, <span class="tok-comment">// TODO: may an older event overwrite a newer status?</span>
+  offsetFencing: undefined, <span class="tok-comment">// TODO: how do you stop a worker that already lost its partition?</span>
+  partitionKeyColumn: undefined, <span class="tok-comment">// TODO: what changes at midnight? 'processed_day' | 'event_date'</span>
+};
+const TRANSACTION_CONFIG = {
+  transactionalIdMode: undefined, <span class="tok-comment">// TODO: how does the coordinator recognise a restarted worker? 'random' | 'stable'</span>
+  enableAutoCommit: undefined, <span class="tok-comment">// TODO: can a timer commit offsets that belong to a transaction?</span>
+  commitOffsetsViaTx: undefined, <span class="tok-comment">// TODO: offsets and output must succeed or fail together</span>
+  downstreamIsolationLevel: undefined, <span class="tok-comment">// TODO: may the next step see aborted records? 'read_uncommitted' | 'read_committed'</span>
+  seekOnAbort: undefined, <span class="tok-comment">// TODO: after an abort, where will the next poll() start?</span>
+  recordsPerTx: undefined, <span class="tok-comment">// TODO: LabFlow target: 10 to 50</span>
+};
+const RETRY_DLT_CONFIG = {
+  retryMode: undefined, <span class="tok-comment">// TODO: must a long wait hold the partition? 'blocking-long' | 'retry-topic'</span>
+  versionGuardOnRetry: undefined, <span class="tok-comment">// TODO: a retried record may arrive late</span>
+  poisonPillRoute: undefined, <span class="tok-comment">// TODO: can retrying fix broken JSON? 'retry-first' | 'dlt-immediate'</span>
+  outageCircuitBreakerPause: undefined, <span class="tok-comment">// TODO: what do you do with good events while the database is down?</span>
+  dltWriteBeforeCommit: undefined, <span class="tok-comment">// TODO: which step must come first so that nothing is lost?</span>
+  replayFilterAndMaxCount: undefined, <span class="tok-comment">// TODO: what stops a bad record from going around forever?</span>
+};</code></pre>
+</details>
 
 <h3>4. Lab 4 Grading Rubric (10.0 Points Total)</h3>
 <table>
@@ -8338,18 +8360,38 @@ TỔNG KẾT LAB 4: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
 </table>
 
 <div class="lz-stack">
-  <div class="lz-layer"><span class="lz-k">1. End-to-End Pipeline</span><span class="lz-v"><code>billing/fine-delivery-pipeline.mjs</code> (adapted from <code>03-moc-4-labflow-fine-pipeline.mjs</code> below, or Java/Spring equivalent) — proves <code>MODE=safe</code> hits <code>+0 VND</code> drift while <code>MODE=unsafe</code> exposes dirty reads, double charges, state rollback, and wrongful DLT pollution.</span></div>
+  <div class="lz-layer"><span class="lz-k">1. End-to-End Pipeline</span><span class="lz-v"><code>billing/fine-delivery-pipeline.mjs</code> (built from the frame below, or a Java/Spring equivalent) — proves <code>MODE=safe</code> hits <code>+0 VND</code> drift while <code>MODE=unsafe</code> exposes dirty reads, double charges, state rollback, and wrongful DLT pollution.</span></div>
   <div class="lz-layer"><span class="lz-k">2. PostgreSQL 14+ DDL</span><span class="lz-v"><code>db/milestone-4-idempotency.sql</code> — partitioned <code>processed_kafka_events</code> by immutable <code>event_date</code>, atomic ledger + guarded UPSERT SQL, and maintenance script using <code>DETACH PARTITION ... CONCURRENTLY</code>.</span></div>
   <div class="lz-layer"><span class="lz-k">3. Delivery Spec</span><span class="lz-v"><code>docs/milestone-4-delivery-spec.md</code> — table of every topic's <code>RF</code> / <code>min.insync.replicas</code> / retention, boundary between Kafka TX and PostgreSQL idempotency, error taxonomy (Transient vs Poison vs Outage), and DLT replay SOP.</span></div>
   <div class="lz-layer"><span class="lz-k">4. Proof &amp; Git Tag</span><span class="lz-v"><code>docs/milestone-4-proof.txt</code> — real outputs of Lab 4 (<code>4/4 PASS</code>), Milestone 4 (<code>MODE=safe</code> vs <code>MODE=unsafe</code>), plus CLI verification on your local Kafka 4.4.0 Docker cluster, tagged <code>milestone-4</code>.</span></div>
 </div>
 
-<p><strong>Runnable Milestone 4 reference pipeline — <code>chay/kafka-4-5-lab/03-moc-4-labflow-fine-pipeline.mjs</code></strong> (plain Node.js + built-in <code>node:sqlite</code> simulation; run directly on your machine with <code>node --no-warnings chay/kafka-4-5-lab/03-moc-4-labflow-fine-pipeline.mjs</code> and toggle <code>MODE=unsafe</code> to observe every failure mode):</p>
+<p><strong>Requirements for <code>billing/fine-delivery-pipeline.mjs</code>.</strong> It replays the same ten records in two modes. <code>MODE=unsafe</code> shows the damage. <code>MODE=safe</code> is your work.</p>
+<ul>
+  <li>The final balance matches exactly: five charges, <code>250000đ</code>, drift <code>+0đ</code>.</li>
+  <li>A record from an aborted transaction is never charged, and a duplicate from a second pod or a crash is charged once.</li>
+  <li>While the database is down, good events wait. They do not go to the DLT.</li>
+  <li>Broken JSON goes to the DLT and is never replayed as it is.</li>
+  <li><code>F-04</code> stays <code>WAIVED(v2)</code> although version 1 arrives later.</li>
+</ul>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<ul>
+  <li>Follow one event, <code>FIN-405</code>, through a crash before the commit. What is in the database when it arrives again?</li>
+  <li>Name the three kinds of errors: broken data, a short failure, an outage. Each one needs a different reaction.</li>
+  <li>Kafka gives you at-least-once here. Where does "exactly once" for the wallet really come from?</li>
+</ul>
+</details>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-4-5-lab/03-moc-4-labflow-fine-pipeline.mjs</span>
+<details><summary><strong>Hint 2 of 3 — APIs and lessons to reread</strong></summary>
+<p>In <code>node:sqlite</code> use <code>BEGIN IMMEDIATE</code> and <code>COMMIT</code>, <code>ON CONFLICT DO NOTHING RETURNING</code>, and a <code>WHERE</code> clause on <code>DO UPDATE</code>. Reread <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Lesson 4.2</a> for the dedupe table and version guard, <a href="/courses/kafka/learn?lessonSlug=kafka-4-3-transaction">Lesson 4.3</a> for aborted transactions and <a href="/courses/kafka/learn?lessonSlug=kafka-4-4-thu-tu-dlq">Lesson 4.4</a> for retry, pause and DLT.</p>
+</details>
+
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>Events, unsafe mode and report are ready. <code>MODE=unsafe</code> already runs and prints a violation. The default safe mode stops with a <code>TODO</code> error until you finish the ten parts.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// billing/fine-delivery-pipeline.mjs</span>
 <span class="tok-comment">// Plain Node.js + node:sqlite SIMULATION for Project Milestone 4 — LabFlow Late-Fee Pipeline.</span>
-<span class="tok-comment">// Safe run (default): node --no-warnings chay/kafka-4-5-lab/03-moc-4-labflow-fine-pipeline.mjs</span>
-<span class="tok-comment">// Unsafe comparison:  MODE=unsafe node --no-warnings chay/kafka-4-5-lab/03-moc-4-labflow-fine-pipeline.mjs</span>
+<span class="tok-comment">// Safe run (default): node --no-warnings billing/fine-delivery-pipeline.mjs</span>
+<span class="tok-comment">// Unsafe comparison:  MODE=unsafe node --no-warnings billing/fine-delivery-pipeline.mjs</span>
 
 import { DatabaseSync } from 'node:sqlite';
 
@@ -8386,8 +8428,8 @@ db.exec(&#96;
   CREATE TABLE processed_kafka_events (
     consumer_group TEXT NOT NULL,
     event_id TEXT NOT NULL,
-    event_date TEXT NOT NULL,
-    PRIMARY KEY (consumer_group, event_id, event_date)
+    event_date TEXT NOT NULL
+    -- TODO 1: which columns make one event unique for one group?
   );
   CREATE TABLE wallet_ledger (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -8402,17 +8444,13 @@ db.exec(&#96;
   );
 &#96;);
 
-const insertProc = db.prepare(
-  'INSERT INTO processed_kafka_events (consumer_group, event_id, event_date) VALUES (?, ?, ?) ON CONFLICT DO NOTHING RETURNING event_id'
-);
+<span class="tok-comment">// TODO 2: insert the event once; the caller must be able to tell "new" from "already seen"</span>
+const insertProc = null;
 const insertLedger = db.prepare('INSERT INTO wallet_ledger (event_id, student, amount) VALUES (?, ?, ?)');
+<span class="tok-comment">// TODO 3: this version lets an older event overwrite a newer one. SAFE mode needs a condition on version</span>
 const upsertStatus = db.prepare(
-  SAFE
-    ? &#96;INSERT INTO fine_status (fine_id, status, version) VALUES (?, ?, ?)
-       ON CONFLICT(fine_id) DO UPDATE SET status=excluded.status, version=excluded.version
-       WHERE excluded.version &gt; fine_status.version&#96;
-    : &#96;INSERT INTO fine_status (fine_id, status, version) VALUES (?, ?, ?)
-       ON CONFLICT(fine_id) DO UPDATE SET status=excluded.status, version=excluded.version&#96;
+  &#96;INSERT INTO fine_status (fine_id, status, version) VALUES (?, ?, ?)
+   ON CONFLICT(fine_id) DO UPDATE SET status=excluded.status, version=excluded.version&#96;
 );
 
 const retryTopic = [];
@@ -8424,16 +8462,9 @@ const stats = {
 
 function applyToDb(payload) {
   if (SAFE) {
-    db.exec('BEGIN IMMEDIATE');
-    const inserted = insertProc.get(GROUP_ID, payload.eventId, payload.eventDate);
-    if (!inserted) {
-      db.exec('COMMIT');
-      stats.dedupeBlocked++;
-      return;
-    }
-    if (payload.amount &gt; 0) insertLedger.run(payload.eventId, payload.student, payload.amount);
-    upsertStatus.run(payload.fineId, payload.status, payload.version);
-    db.exec('COMMIT');
+    <span class="tok-comment">// TODO 4: mark the event, charge the wallet and update the status in ONE transaction</span>
+    <span class="tok-comment">// TODO 5: if the event was already seen, change nothing and count it in stats.dedupeBlocked</span>
+    throw new Error('TODO 4-5: applyToDb');
   } else {
     if (payload.amount &gt; 0) insertLedger.run(payload.eventId, payload.student, payload.amount);
     upsertStatus.run(payload.fineId, payload.status, payload.version);
@@ -8443,7 +8474,8 @@ function applyToDb(payload) {
 let dbOutageSimulated = true;
 for (const rec of chargesTopic) {
   if (rec.txStatus === 'ABORT') {
-    if (SAFE) { stats.readCommittedFiltered++; continue; }
+    <span class="tok-comment">// TODO 6: a read_committed consumer never sees this record; skip and count it</span>
+    if (SAFE) throw new Error('TODO 6: aborted transaction');
     stats.dirtyReads++;
   }
   let payload;
@@ -8455,12 +8487,14 @@ for (const rec of chargesTopic) {
     continue;
   }
   if (rec.transientFailOnce) {
-    if (SAFE) retryTopic.push({ key: rec.key, payload, attempt: 1 });
+    <span class="tok-comment">// TODO 7: a temporary failure deserves another try without holding the partition</span>
+    if (SAFE) throw new Error('TODO 7: transient failure');
     else dltTopic.push({ key: rec.key, raw: rec.raw, headers: { 'x-error-class': 'TRANSIENT_TIMEOUT', 'x-orig-offset': rec.offset, 'x-replay-count': 0 } });
     continue;
   }
   if (rec.duringDbOutage &amp;&amp; dbOutageSimulated) {
-    if (SAFE) { stats.pauseTicks += 2; dbOutageSimulated = false; applyToDb(payload); }
+    <span class="tok-comment">// TODO 8: the event is good, the database is down. Wait (count 2 pauseTicks), then apply it once the database is back</span>
+    if (SAFE) throw new Error('TODO 8: database outage');
     else { dltTopic.push({ key: rec.key, raw: rec.raw, headers: { 'x-error-class': 'DB_OUTAGE', 'x-orig-offset': rec.offset, 'x-replay-count': 0 } }); stats.wrongfulDltOnOutage++; }
     continue;
   }
@@ -8468,11 +8502,12 @@ for (const rec of chargesTopic) {
   for (let d = 0; d &lt; deliveries; d++) applyToDb(payload);
 }
 
-for (const r of retryTopic) { applyToDb(r.payload); stats.retryRecovered++; }
+<span class="tok-comment">// TODO 10: deliver the records waiting in retryTopic and count them in stats.retryRecovered</span>
 
 if (REPLAY_DLT) {
   for (const d of dltTopic) {
-    if (SAFE &amp;&amp; d.headers['x-error-class'] === 'POISON_DESERIALIZATION') { stats.replayedSkippedPoison++; continue; }
+    <span class="tok-comment">// TODO 9: which DLT records may never be replayed as they are?</span>
+    if (SAFE) throw new Error('TODO 9: replay filter');
     try { applyToDb(JSON.parse(d.raw)); stats.replayedOk++; }
     catch { stats.replayedSkippedPoison++; }
   }
@@ -8493,8 +8528,13 @@ console.log(&#96;DLT &amp; Replay: poison_vào_DLT=&#36;{stats.poisonToDlt} | oa
 console.log(&#96;Trạng thái F-04 (đến ngược thứ tự): &#36;{f04.status}(v&#36;{f04.version}) [chuẩn=WAIVED(v2)]&#96;);
 console.log(&#96;Sổ cái ví: số_dòng_trừ=&#36;{ledgerRows} (chuẩn=5) | đã_trừ=&#36;{totalCharged}đ (chuẩn=250000đ, lệch=&#36;{drift &gt;= 0 ? '+' : ''}&#36;{drift}đ) | số_dư=&#36;{finalBalance}đ&#96;);
 console.log(&#96;KẾT LUẬN MỐC 4: &#36;{drift === 0 &amp;&amp; f04.status === 'WAIVED' &amp;&amp; stats.wrongfulDltOnOutage === 0 &amp;&amp; stats.dirtyReads === 0 ? 'ĐẠT CHUẨN (0 mất phí, 0 thu trùng, đúng thứ tự)' : 'VI PHẠM ĐẢM BẢO GIAO NHẬN'}&#96;);</code></pre>
+</details>
 
-<p>Real output of <code>MODE=safe</code> on the authoring machine (<code>macOS arm64, Node v26.8.1</code>):</p>
+<p>Run both modes. The unsafe run needs no work from you:</p>
+<pre><code class="language-bash">MODE=unsafe node --no-warnings billing/fine-delivery-pipeline.mjs
+node --no-warnings billing/fine-delivery-pipeline.mjs</code></pre>
+
+<p><strong>Reference result, safe mode</strong> (your target, from an earlier real run):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 4 (LabFlow Phí phạt): MODE=safe | REPLAY_DLT=1 ===
 Đọc TX abort: lọc_bằng_read_committed=1 | đọc_bẩn=0
@@ -8504,7 +8544,7 @@ Trạng thái F-04 (đến ngược thứ tự): WAIVED(v2) [chuẩn=WAIVED(v2)]
 Sổ cái ví: số_dòng_trừ=5 (chuẩn=5) | đã_trừ=250000đ (chuẩn=250000đ, lệch=+0đ) | số_dư=750000đ
 KẾT LUẬN MỐC 4: ĐẠT CHUẨN (0 mất phí, 0 thu trùng, đúng thứ tự)</div>
 
-<p>And the exact same events under <code>MODE=unsafe</code> — showing why disabling even one layer explodes into <code>+200,000 VND</code> overcharge and a rolled-back fine status:</p>
+<p><strong>Reference result, unsafe mode</strong> (the same events without protection: <code>+200000đ</code> charged too much and <code>F-04</code> rolled back):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 4 (LabFlow Phí phạt): MODE=unsafe | REPLAY_DLT=1 ===
 Đọc TX abort: lọc_bằng_read_committed=0 | đọc_bẩn=1
@@ -8514,31 +8554,33 @@ Trạng thái F-04 (đến ngược thứ tự): CHARGED(v1) [chuẩn=WAIVED(v2)
 Sổ cái ví: số_dòng_trừ=8 (chuẩn=5) | đã_trừ=450000đ (chuẩn=250000đ, lệch=+200000đ) | số_dư=550000đ
 KẾT LUẬN MỐC 4: VI PHẠM ĐẢM BẢO GIAO NHẬN</div>
 
-<p><strong>Production PostgreSQL 14+ DDL for Milestone 4 — <code>db/milestone-4-idempotency.sql</code></strong> (not executed directly in this lesson — needs a PostgreSQL 14+ server on your machine or <code>cong-cu/pg-tam.mjs</code> from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a>; equivalent atomic deduplication and guarded UPSERT behavior was executed via <code>node:sqlite</code> above):</p>
+<h4>Common mistakes</h4>
+<ul>
+  <li>Marking the event and charging the wallet in two transactions. A crash in between loses the fee for good.</li>
+  <li>Sending good events to the DLT during an outage. They are then charged late, or not at all.</li>
+  <li>Replaying the whole DLT without a filter. Broken records go round again and duplicates are charged again.</li>
+</ul>
 
+<p><strong>PostgreSQL 14+ schema for Milestone 4.</strong> Write <code>db/milestone-4-idempotency.sql</code>. It passes when two sessions that insert the same event for the same group produce exactly one charge, and billing and audit can both process the event. It needs PostgreSQL 14+ on your machine or <code>cong-cu/pg-tam.mjs</code> from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a>.</p>
+<details><summary><strong>SQL frame with TODOs</strong></summary>
 <pre><code class="language-sql"><span class="tok-comment">-- db/milestone-4-idempotency.sql (PostgreSQL 14+)</span>
-<span class="tok-comment">-- Partitioned deduplication table keyed by (consumer_group, event_id, event_date)</span>
-<span class="tok-comment">-- Note: omit a DEFAULT partition so DETACH PARTITION ... CONCURRENTLY works without AccessExclusiveLock.</span>
 CREATE TABLE IF NOT EXISTS processed_kafka_events (
   consumer_group TEXT NOT NULL,
   event_id       TEXT NOT NULL,
   event_date     DATE NOT NULL,
-  processed_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
-  PRIMARY KEY (consumer_group, event_id, event_date)
-) PARTITION BY RANGE (event_date);
-
-CREATE TABLE IF NOT EXISTS processed_kafka_events_2026_12_14
-  PARTITION OF processed_kafka_events
-  FOR VALUES FROM ('2026-12-14') TO ('2026-12-15');
+  processed_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+  <span class="tok-comment">-- TODO 1: primary key that lets billing and audit both process the same event</span>
+) <span class="tok-comment">-- TODO 2: partition by a column that never changes when an event is delivered again</span>
+;
+<span class="tok-comment">-- TODO 3: one partition per day. Should there be a DEFAULT partition if you want DETACH ... CONCURRENTLY?</span>
 
 CREATE TABLE IF NOT EXISTS wallet_ledger (
   id             BIGSERIAL PRIMARY KEY,
   consumer_group TEXT NOT NULL,
   event_id       TEXT NOT NULL,
   student_id     TEXT NOT NULL,
-  amount_vnd     INTEGER NOT NULL CHECK (amount_vnd &gt; 0),
-  created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
-  UNIQUE (consumer_group, event_id)
+  amount_vnd     INTEGER NOT NULL
+  <span class="tok-comment">-- TODO 4: a second safety net: which rule makes a double charge impossible even if the code is wrong?</span>
 );
 
 CREATE TABLE IF NOT EXISTS fine_status (
@@ -8548,19 +8590,10 @@ CREATE TABLE IF NOT EXISTS fine_status (
   updated_at     TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-<span class="tok-comment">-- Atomic consumer handler SQL (run inside BEGIN ... COMMIT; see Lesson 4.2):</span>
-<span class="tok-comment">-- 1) INSERT INTO processed_kafka_events (consumer_group, event_id, event_date)</span>
-<span class="tok-comment">--    VALUES ($1, $2, $3) ON CONFLICT DO NOTHING RETURNING event_id;</span>
-<span class="tok-comment">--    (if 0 rows returned -&gt; duplicate: COMMIT and advance Kafka offset to offset + 1)</span>
-<span class="tok-comment">-- 2) INSERT INTO wallet_ledger (consumer_group, event_id, student_id, amount_vnd) VALUES ($1, $2, $4, $5);</span>
-<span class="tok-comment">-- 3) INSERT INTO fine_status (fine_id, status, event_version) VALUES ($6, $7, $8)</span>
-<span class="tok-comment">--    ON CONFLICT (fine_id) DO UPDATE</span>
-<span class="tok-comment">--      SET status = EXCLUDED.status, event_version = EXCLUDED.event_version, updated_at = now()</span>
-<span class="tok-comment">--      WHERE EXCLUDED.event_version &gt; fine_status.event_version;</span>
-
-<span class="tok-comment">-- Retention cleanup (run outside BEGIN...COMMIT, ONLY after &gt; 30 days + safety buffer — longer than both 7d main topic retention and 30d DLT replay window):</span>
-<span class="tok-comment">-- ALTER TABLE processed_kafka_events DETACH PARTITION processed_kafka_events_2026_11_01 CONCURRENTLY;</span>
-<span class="tok-comment">-- DROP TABLE processed_kafka_events_2026_11_01;</span></code></pre>
+<span class="tok-comment">-- TODO 5: write the three statements of the handler. They run in one transaction:</span>
+<span class="tok-comment">--   mark the event (tell "new" from "duplicate"), charge the wallet, update the status only forward.</span>
+<span class="tok-comment">-- TODO 6: write the cleanup. How many days must a partition live, given topic retention and the DLT replay window?</span></code></pre>
+</details>
 
 <p><strong>Real Apache Kafka 4.4.0 CLI commands to provision &amp; verify Milestone 4 on your local Docker Compose cluster</strong> (not executed here — requires the Kafka 4.4.0 cluster from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a> / <a href="/courses/kafka/learn?lessonSlug=kafka-1-5-lab">Lab 1.5</a>; run on your machine to inspect the <code>CURRENT-OFFSET</code>, <code>LOG-END-OFFSET</code>, <code>LAG</code>, and transaction state columns):</p>
 
@@ -8664,47 +8697,26 @@ kafka-transactions.sh --bootstrap-server 127.0.0.1:9092 find-hanging --broker-id
     <em>Common mistake:</em> Sleeping inside the poll loop longer than <code>max.poll.interval.ms</code> (triggering infinite rebalances) or dumping DB-outage events into DLT.</li>
 </ol>
 
-<h3>✅ Reference Solution (Read Only After Completing Your Attempt)</h3>
-<p>Only the 4 <code>TODO</code> blocks change between <code>01-khoi-dau-lab-4.mjs</code> and <code>02-loi-giai-lab-4.mjs</code>:</p>
+<h3>✅ Self-check: requirements, pass criteria and common mistakes</h3>
+<p>LabFlow is your own project, so this lesson gives you requirements, reference numbers and hints, not a finished solution. Your proof is a run on your machine that meets the criteria below.</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-4-5-lab/02-loi-giai-lab-4.mjs (the 4 fixed TODO blocks)</span>
-const DELIVERY_CONFIG = {
-  acks: 'all',
-  minInsyncReplicas: 2,
-  enableIdempotence: true,
-  commitTiming: 'after-process',
-  dedupeKeyStrategy: 'business-event-id',
-};
+<h4>Requirements and pass criteria</h4>
+<table>
+  <thead><tr><th>Check</th><th>Requirement</th><th>Pass when the report shows</th></tr></thead>
+  <tbody>
+    <tr><td>Check 1</td><td>No fee is lost and none is charged twice from producer to wallet</td><td><code>0</code> lost, <code>0</code> double charges, drift <code>+0đ</code></td></tr>
+    <tr><td>Check 2</td><td>Billing and audit both process every event, no duplicate at midnight, the newer status wins, the zombie is stopped</td><td><code>4/4</code> and <code>4/4</code>, <code>0</code>, <code>FINE_WAIVED(v2)</code>, <code>1/1</code></td></tr>
+    <tr><td>Check 3</td><td>A stale worker is fenced, nothing is skipped after an abort, no dirty read, few coordinator calls</td><td><code>fenced=1</code>, <code>0</code>, <code>0</code>, a small RPC count</td></tr>
+    <tr><td>Check 4</td><td>No rebalance storm, no rollback, no useless retry, good events survive an outage</td><td><code>0</code> everywhere, <code>3/3</code> recovered</td></tr>
+  </tbody>
+</table>
 
-const IDEMPOTENT_DB_CONFIG = {
-  includeGroupInPk: true,
-  sameTransaction: true,
-  upsertVersionGuard: true,
-  offsetFencing: true,
-  partitionKeyColumn: 'event_date',
-};
+<p>Run your edited copy. The grader is already inside the starter file:</p>
+<pre><code class="language-bash">node --no-warnings chay/kafka-4-5-lab/01-khoi-dau-lab-4.mjs</code></pre>
 
-const TRANSACTION_CONFIG = {
-  transactionalIdMode: 'stable',
-  enableAutoCommit: false,
-  commitOffsetsViaTx: true,
-  downstreamIsolationLevel: 'read_committed',
-  seekOnAbort: true,
-  recordsPerTx: 20,
-};
-
-const RETRY_DLT_CONFIG = {
-  retryMode: 'retry-topic',
-  versionGuardOnRetry: true,
-  poisonPillRoute: 'dlt-immediate',
-  outageCircuitBreakerPause: true,
-  dltWriteBeforeCommit: true,
-  replayFilterAndMaxCount: true,
-};</code></pre>
-
-<p>Real output of <code>node --no-warnings chay/kafka-4-5-lab/02-loi-giai-lab-4.mjs</code> on the authoring machine (<code>macOS arm64, Node v26.8.1</code>):</p>
+<p><strong>Reference result</strong> (from an earlier real run, Node.js, macOS arm64; use it to compare, your numbers may differ where the note says so):</p>
 <div class="out">[BẢNG CHẤM CẤU HÌNH + node:sqlite — chỉ Kiểm tra 2 chạy SQL thật; Kiểm tra 3–4 chấm theo cấu hình, không phải số đo Kafka thật]
-=== Lab 4 (Lời giải): Kiểm toán đảm bảo giao nhận LabFlow Chương 4 (Ticket LF-401) ===
+=== Lab 4 (Khởi đầu): Kiểm toán đảm bảo giao nhận LabFlow Chương 4 (Ticket LF-401) ===
 
 [PASS] Kiểm tra 1 (Bài 4.1 — Ba mức giao nhận đầu-cuối)
        mất_broker=0 | mất_ví=0 | trừ_đúp=0 | lệch_ví=+0đ | số_dư=740000đ (chuẩn=740000đ)
@@ -8716,10 +8728,12 @@ const RETRY_DLT_CONFIG = {
        rebalance_kick=0 | ghi_đè_ngược=0 (FINE_WAIVED(v2)) | retry_thừa_poison=0 | oan_DLT=0 (cứu=3/3) | mất_DLT=0 | ping_pong=0
 
 TỔNG KẾT LAB 4: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 4 = 10.0)</div>
+<p>The RPC count and batch size in Check 3 depend on your <code>recordsPerTx</code>. Checks 3 and 4 score your configuration with preset numbers; they do not measure a real Kafka cluster.</p>
 
-<p><strong>Real Apache Kafka 4.x Client Code — Node.js (KafkaJS + PostgreSQL <code>pg</code> pool):</strong> Idempotent consumer with full schema validation, atomic deduplication + guarded UPSERT, routing <em>only</em> poison pills and PostgreSQL SQLSTATE class <code>22</code>/<code>23</code> data/constraint errors (excluding missing-partition <code>23514</code>) to DLT with <code>acks: -1</code> <em>before</em> manual offset commit, while calling <code>consumer.pause()</code> and rethrowing on missing-partition errors (halting for an engineer) and on every other DB/connection error — including codeless <code>pg</code> errors such as <code>Connection terminated unexpectedly</code> or <code>timeout exceeded when trying to connect</code> (not executed in this lesson — requires a Kafka 4.4.0 broker, PostgreSQL 14+, and <code>kafkajs</code>/<code>pg</code> packages; check KafkaJS maintenance status on GitHub/npm or evaluate <code>@confluentinc/kafka-javascript</code> before adopting in production; equivalent SQL behavior was executed in <code>03-moc-4-labflow-fine-pipeline.mjs</code> above):</p>
-
-<pre><code class="language-javascript"><span class="tok-comment">// Node.js (KafkaJS + pg) — LabFlow Idempotent Billing Consumer (Chapter 4 production skeleton)</span>
+<details><summary><strong>Client frames: Node.js (KafkaJS + pg) and a Java transactional worker, with TODOs</strong></summary>
+<p>These frames need your own Kafka cluster and installed client packages, so they were not run while writing this lesson. Each <code>TODO</code> is one decision you already made in the simulation.</p>
+<p>The Node.js consumer writes to PostgreSQL, so its safety comes from SQL. The Java worker reads from Kafka and writes to Kafka, so its safety comes from a Kafka transaction. Two fences protect it: a stable <code>transactional.id</code> stops the old copy of the same instance, and the group metadata stops an instance that already lost the partition.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// Node.js (KafkaJS + pg) — LabFlow Idempotent Billing Consumer (frame)</span>
 import { Kafka } from 'kafkajs';
 import pg from 'pg';
 
@@ -8728,133 +8742,37 @@ const TOPIC = 'labflow.fine-charges.v1';
 const DLT_TOPIC = 'labflow.fine-charges.v1.dlt';
 
 const kafka = new Kafka({ clientId: 'labflow-billing', brokers: ['127.0.0.1:9092'] });
-<span class="tok-comment">// KafkaJS defaults to readUncommitted: false (read_committed), unlike Java kafka-clients (read_uncommitted).</span>
-const consumer = kafka.consumer({ groupId: GROUP_ID, readUncommitted: false });
+const consumer = kafka.consumer({ groupId: GROUP_ID, readUncommitted: undefined /* TODO */ });
 const dltProducer = kafka.producer({ idempotent: true, maxInFlightRequests: 1 });
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
 
 function isMissingPartitionError(err) {
-  const sqlState = typeof err?.code === 'string' ? err.code : '';
-  return sqlState === '23514' &amp;&amp; /no partition of relation/i.test(String(err?.message || ''));
+  <span class="tok-comment">// TODO 1: the row fits no partition. Is that bad data or a missing maintenance step?</span>
+  throw new Error('TODO 1');
 }
 
 function isPermanentDataDbError(err) {
-  if (!err) return false;
-  const sqlState = typeof err.code === 'string' ? err.code : '';
-  <span class="tok-comment">// Route to DLT ONLY on PostgreSQL SQLSTATE class 22 (data exception) or 23 (integrity constraint).</span>
-  <span class="tok-comment">// Any other error — including codeless pg errors ("Connection terminated unexpectedly", pool timeout) — must pause &amp; retry!</span>
-  return sqlState.startsWith('22') || sqlState.startsWith('23');
+  <span class="tok-comment">// TODO 2: which SQLSTATE classes mean the data itself is wrong? What about errors without a code?</span>
+  throw new Error('TODO 2');
 }
 
 function validateEvent(ev) {
-  if (!ev || typeof ev !== 'object') throw new Error('INVALID_PAYLOAD_OBJECT');
-  if (typeof ev.eventId !== 'string' || !ev.eventId) throw new Error('MISSING_EVENT_ID');
-  if (typeof ev.fineId !== 'string' || !ev.fineId) throw new Error('MISSING_FINE_ID');
-  if (typeof ev.eventDate !== 'string' || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(ev.eventDate)) {
-    throw new Error('INVALID_EVENT_DATE');
-  }
-  if (typeof ev.student !== 'string' || !ev.student) throw new Error('MISSING_STUDENT');
-  if (typeof ev.amount !== 'number' || !Number.isInteger(ev.amount) || ev.amount &lt; 0) {
-    throw new Error('INVALID_AMOUNT');
-  }
-  if (typeof ev.status !== 'string' || !ev.status) throw new Error('MISSING_STATUS');
-  if (typeof ev.version !== 'number' || !Number.isInteger(ev.version) || ev.version &lt; 1) {
-    throw new Error('INVALID_VERSION');
-  }
+  <span class="tok-comment">// TODO 3: check every field you rely on later: eventId, fineId, eventDate, student, amount, status, version</span>
+  throw new Error('TODO 3');
 }
 
 async function sendToDltAndCommit(topic, partition, message, errorClass, err) {
-  const nextOffset = String(BigInt(message.offset) + 1n);
-  await dltProducer.send({
-    topic: DLT_TOPIC,
-    acks: -1,
-    messages: [{
-      key: message.key,
-      value: message.value,
-      headers: {
-        'x-error-class': errorClass,
-        'x-error-msg': String(err.message),
-        'x-orig-topic': topic,
-        'x-orig-partition': String(partition),
-        'x-orig-offset': message.offset,
-        'x-replay-count': '0',
-      },
-    }],
-  });
-  await consumer.commitOffsets([{ topic, partition, offset: nextOffset }]);
+  <span class="tok-comment">// TODO 4: write to the DLT with headers that explain the error and where it came from</span>
+  <span class="tok-comment">// TODO 5: commit the next offset. Before or after the DLT write?</span>
+  throw new Error('TODO 4-5');
 }
 
 async function handleRecord(topic, partition, message, heartbeat) {
-  const nextOffset = String(BigInt(message.offset) + 1n);
-  let ev;
-  try {
-    ev = JSON.parse(message.value.toString('utf8'));
-    validateEvent(ev);
-  } catch (err) {
-    <span class="tok-comment">// Poison pill: write DLT with acks=-1 (all) BEFORE committing offset + 1</span>
-    await sendToDltAndCommit(topic, partition, message, 'POISON_DESERIALIZATION', err);
-    return;
-  }
-
-  let client;
-  let txOpen = false;
-  let sentToDlt = false;
-  try {
-    client = await pool.connect(); <span class="tok-comment">// inside try so DB connection failure triggers pause()</span>
-    await client.query('BEGIN');
-    txOpen = true;
-    const ins = await client.query(
-      &#96;INSERT INTO processed_kafka_events (consumer_group, event_id, event_date)
-       VALUES (&#36;1, &#36;2, &#36;3) ON CONFLICT DO NOTHING RETURNING event_id&#96;,
-      [GROUP_ID, ev.eventId, ev.eventDate]
-    );
-    if (ins.rowCount &gt; 0) {
-      if (ev.amount &gt; 0) {
-        await client.query(
-          &#96;INSERT INTO wallet_ledger (consumer_group, event_id, student_id, amount_vnd)
-           VALUES (&#36;1, &#36;2, &#36;3, &#36;4)&#96;,
-          [GROUP_ID, ev.eventId, ev.student, ev.amount]
-        );
-      }
-      await client.query(
-        &#96;INSERT INTO fine_status (fine_id, status, event_version)
-         VALUES (&#36;1, &#36;2, &#36;3)
-         ON CONFLICT (fine_id) DO UPDATE
-           SET status = EXCLUDED.status, event_version = EXCLUDED.event_version, updated_at = now()
-           WHERE EXCLUDED.event_version &gt; fine_status.event_version&#96;,
-        [ev.fineId, ev.status, ev.version]
-      );
-    }
-    await client.query('COMMIT');
-    txOpen = false;
-  } catch (err) {
-    if (client &amp;&amp; txOpen) {
-      try { await client.query('ROLLBACK'); } catch {}
-    }
-    if (isMissingPartitionError(err)) {
-      <span class="tok-comment">// Missing partition (SQLSTATE 23514 "no partition of relation"): check BEFORE class 23 — pause &amp; halt for engineer, do NOT send to DLT</span>
-      consumer.pause([{ topic, partitions: [partition] }]);
-      throw err;
-    }
-    if (isPermanentDataDbError(err)) {
-      <span class="tok-comment">// Permanent data/constraint error (PG SQLSTATE class 22/23): route to DLT and commit offset + 1 so partition never stalls</span>
-      await sendToDltAndCommit(topic, partition, message, 'PERMANENT_DB_ERROR', err);
-      sentToDlt = true;
-    } else {
-      <span class="tok-comment">// All other errors (DB outage, network drop, codeless pg disconnect/pool-timeout): pause, resume after backoff, and rethrow (do NOT dump to DLT!)</span>
-      consumer.pause([{ topic, partitions: [partition] }]);
-      setTimeout(() =&gt; consumer.resume([{ topic, partitions: [partition] }]), 5000);
-      throw err;
-    }
-  } finally {
-    if (client) client.release();
-  }
-
-  if (!sentToDlt) {
-    await consumer.commitOffsets([{ topic, partition, offset: nextOffset }]);
-  }
-  <span class="tok-comment">// In KafkaJS, call await heartbeat() periodically if eachMessage runs long</span>
-  await heartbeat();
+  <span class="tok-comment">// TODO 6: parse and validate; permanent errors go to sendToDltAndCommit</span>
+  <span class="tok-comment">// TODO 7: one SQL transaction with the three statements from db/milestone-4-idempotency.sql</span>
+  <span class="tok-comment">// TODO 8: on any other error roll back, pause the partition, and rethrow so the offset stays</span>
+  <span class="tok-comment">// TODO 9: always release the client; commit the offset only after success; call heartbeat()</span>
+  throw new Error('TODO 6-9');
 }
 
 await dltProducer.connect();
@@ -8866,22 +8784,20 @@ await consumer.run({
     handleRecord(topic, partition, message, heartbeat),
 });</code></pre>
 
-<p><strong>Real Apache Kafka 4.x Client Code — Java (<code>kafka-clients</code>):</strong> Read–Process–Write transactional worker with stable <code>transactional.id</code>, <code>isolation.level=read_committed</code>, <code>sendOffsetsToTransaction(nextOffsets, consumer.groupMetadata())</code>, and mandatory <code>consumer.seek()</code> after <code>abortTransaction()</code> (including on <code>CommitFailedException</code> for any partition still retained in <code>consumer.assignment()</code> under cooperative rebalance). Note how the two fencing layers complement each other: a fixed <code>transactional.id</code> per instance fences <em>that same instance</em> when it restarts (<code>ProducerFencedException</code>), while once a partition rebalances to a <em>different</em> instance (with a different <code>transactional.id</code>), fencing is enforced by <code>sendOffsetsToTransaction(…, consumer.groupMetadata())</code> (KIP-447, throwing <code>CommitFailedException</code>). (Not executed here — requires Kafka 4.4.0 + <code>org.apache.kafka:kafka-clients</code>.)</p>
-
 <pre><code class="language-java"><span class="tok-comment">// Java kafka-clients — LabFlow Transactional Read-Process-Write Worker (Kafka 4.x)</span>
 Properties cProps = new Properties();
 cProps.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, "127.0.0.1:9092");
 cProps.put(ConsumerConfig.GROUP_ID_CONFIG, "labflow-fine-enrich-cg");
-cProps.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, "false");
-cProps.put(ConsumerConfig.ISOLATION_LEVEL_CONFIG, "read_committed");
+cProps.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, null); <span class="tok-comment">// TODO: may a timer commit offsets that belong to a transaction?</span>
+cProps.put(ConsumerConfig.ISOLATION_LEVEL_CONFIG, null); <span class="tok-comment">// TODO: may this step see aborted records?</span>
 cProps.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
 cProps.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
 
 Properties pProps = new Properties();
 pProps.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, "127.0.0.1:9092");
-pProps.put(ProducerConfig.TRANSACTIONAL_ID_CONFIG, "labflow-fine-enrich-tx-pod-1"); <span class="tok-comment">// stable per instance</span>
-pProps.put(ProducerConfig.ACKS_CONFIG, "all");
-pProps.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, "true");
+pProps.put(ProducerConfig.TRANSACTIONAL_ID_CONFIG, null); <span class="tok-comment">// TODO: random or stable for each instance?</span>
+pProps.put(ProducerConfig.ACKS_CONFIG, null); <span class="tok-comment">// TODO: what do transactions require?</span>
+pProps.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, null); <span class="tok-comment">// TODO: what do transactions require?</span>
 pProps.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
 pProps.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
 
@@ -8895,45 +8811,29 @@ try (KafkaConsumer&lt;String, String&gt; consumer = new KafkaConsumer&lt;&gt;(cP
     ConsumerRecords&lt;String, String&gt; batch = consumer.poll(Duration.ofMillis(500));
     if (batch.isEmpty()) continue;
 
-    Map&lt;TopicPartition, Long&gt; firstOffsetPerPartition = new HashMap&lt;&gt;();
-    Map&lt;TopicPartition, OffsetAndMetadata&gt; nextOffsets = new HashMap&lt;&gt;();
-    for (TopicPartition tp : batch.partitions()) {
-      List&lt;ConsumerRecord&lt;String, String&gt;&gt; recs = batch.records(tp);
-      firstOffsetPerPartition.put(tp, recs.get(0).offset());
-      nextOffsets.put(tp, new OffsetAndMetadata(recs.get(recs.size() - 1).offset() + 1));
-    }
-
-    producer.beginTransaction();
-    try {
-      for (ConsumerRecord&lt;String, String&gt; rec : batch) {
-        producer.send(new ProducerRecord&lt;&gt;("labflow.fine-charges.v1", rec.key(), rec.value()));
-      }
-      <span class="tok-comment">// KIP-447: verifies consumer group generationId; fences a stale worker after rebalance to another instance (different id)</span>
-      producer.sendOffsetsToTransaction(nextOffsets, consumer.groupMetadata());
-      producer.commitTransaction();
-    } catch (ProducerFencedException | OutOfOrderSequenceException | AuthorizationException fatal) {
-      throw fatal; <span class="tok-comment">// fenced by same transactional.id or fatal: close immediately, never retry with this producer</span>
-    } catch (CommitFailedException fencedByGroup) {
-      producer.abortTransaction();
-      <span class="tok-comment">// KIP-447 + cooperative rebalance: rewind any partition from this batch STILL in consumer.assignment() so aborted records are not skipped; skip only revoked partitions</span>
-      Set&lt;TopicPartition&gt; stillAssigned = consumer.assignment();
-      firstOffsetPerPartition.forEach((tp, firstOffset) -&gt; {
-        if (stillAssigned.contains(tp)) {
-          consumer.seek(tp, firstOffset);
-        }
-      });
-    } catch (KafkaException recoverable) {
-      producer.abortTransaction();
-      <span class="tok-comment">// MANDATORY: rewind consumer position so the next poll() retries this batch instead of skipping it</span>
-      firstOffsetPerPartition.forEach(consumer::seek);
-    }
+    <span class="tok-comment">// TODO 1: remember the first offset of each partition (to go back) and the next offset (to commit)</span>
+    <span class="tok-comment">// TODO 2: begin a transaction, send the results, add the offsets with the group metadata, commit</span>
+    <span class="tok-comment">// TODO 3: a fenced or fatal producer must stop; never retry with it</span>
+    <span class="tok-comment">// TODO 4: on a recoverable error abort, then move the consumer back. Which partitions may you still seek?</span>
+    throw new UnsupportedOperationException("TODO");
   }
 }</code></pre>
+</details>
+
+<h4>Common mistakes</h4>
+<ul>
+  <li>Using the offset as the dedupe key. Two pods that send the same fee create two offsets, so the fee is charged twice.</li>
+  <li>Leaving the consumer group out of the primary key. The first group that inserts blocks the second one.</li>
+  <li>Partitioning the dedupe table by processing date. An event delivered again after midnight looks new.</li>
+  <li>Forgetting <code>seek()</code> after an abort. The next poll starts after the failed batch and skips it.</li>
+  <li>Retrying a record inside the poll loop for longer than <code>max.poll.interval.ms</code>. The group removes the consumer.</li>
+  <li>Committing the offset before the DLT write. A crash in between loses the record.</li>
+</ul>
 
 <h3>🚀 Stretch Challenges</h3>
 <ol>
-  <li><strong>Break one guard at a time:</strong> In <code>02-loi-giai-lab-4.mjs</code>, flip <em>only</em> <code>seekOnAbort: false</code>, then flip <em>only</em> <code>partitionKeyColumn: 'processed_day'</code>, then flip <em>only</em> <code>versionGuardOnRetry: false</code>. Verify that each single regression breaks the exact corresponding invariant while leaving the others green.</li>
-  <li><strong>Real PostgreSQL concurrency test:</strong> On your local machine with PostgreSQL 14+ (or <code>cong-cu/pg-tam.mjs</code> from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a>), run <code>db/milestone-4-idempotency.sql</code>, open two simultaneous <code>psql</code> sessions running <code>BEGIN; INSERT INTO processed_kafka_events … ON CONFLICT DO NOTHING RETURNING event_id;</code> for the same <code>event_id</code>, and observe how Session 2 blocks on the <code>UNIQUE</code> index lock until Session 1 runs <code>COMMIT</code> (Session 2 gets 0 rows) or <code>ROLLBACK</code> (Session 2 succeeds).</li>
+  <li><strong>Break one guard at a time:</strong> In your copy of <code>01-khoi-dau-lab-4.mjs</code> that already passes, flip <em>only</em> <code>seekOnAbort: false</code>, then flip <em>only</em> <code>partitionKeyColumn: 'processed_day'</code>, then flip <em>only</em> <code>versionGuardOnRetry: false</code>. Verify that each single regression breaks the exact corresponding invariant while leaving the others green.</li>
+  <li><strong>Real PostgreSQL concurrency test:</strong> On your local machine with PostgreSQL 14+ (or <code>cong-cu/pg-tam.mjs</code> from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a>), run your <code>db/milestone-4-idempotency.sql</code>, open two simultaneous <code>psql</code> sessions running <code>BEGIN; INSERT INTO processed_kafka_events … ON CONFLICT DO NOTHING RETURNING event_id;</code> for the same <code>event_id</code>, and observe how Session 2 blocks on the <code>UNIQUE</code> index lock until Session 1 runs <code>COMMIT</code> (Session 2 gets 0 rows) or <code>ROLLBACK</code> (Session 2 succeeds).</li>
   <li><strong>Spring Boot preview:</strong> Preview how Spring for Apache Kafka wires <code>@RetryableTopic</code>, <code>DefaultErrorHandler</code>, and <code>DeadLetterPublishingRecoverer</code> — we will build and test the full Spring Boot + Node.js pair against real Kafka in <a href="/courses/kafka/learn?lessonSlug=kafka-6-2-spring-loi">Lesson 6.2</a> and <a href="/courses/kafka/learn?lessonSlug=kafka-6-4-test">Lesson 6.4</a>.</li>
 </ol>
 
@@ -8941,11 +8841,11 @@ try (KafkaConsumer&lt;String, String&gt; consumer = new KafkaConsumer&lt;&gt;(cP
 <div class="callout ok">
   <ol>
     <li>Run the starter audit <code>node --no-warnings chay/kafka-4-5-lab/01-khoi-dau-lab-4.mjs</code> and confirm all four checks print <code>[FAIL]</code> (<code>0/4</code>).</li>
-    <li>Edit the 4 <code>TODO</code> blocks in <code>01-khoi-dau-lab-4.mjs</code> (without peeking at <code>02-loi-giai-lab-4.mjs</code>) until all four checks print <code>[PASS]</code> (<code>8.0/8.0</code>).</li>
-    <li>Run Milestone 4 in both modes: <code>node --no-warnings chay/kafka-4-5-lab/03-moc-4-labflow-fine-pipeline.mjs</code>, then <code>MODE=unsafe node --no-warnings chay/kafka-4-5-lab/03-moc-4-labflow-fine-pipeline.mjs</code>, and finally <code>MODE=unsafe REPLAY_DLT=0 node --no-warnings chay/kafka-4-5-lab/03-moc-4-labflow-fine-pipeline.mjs</code>. Compare the three balance drifts (<code>+0</code> vs <code>+200,000</code> vs <code>+60,000 VND</code>) and explain why turning off DLT replay in unsafe mode still left a <code>+60,000 VND</code> overcharge.</li>
-    <li>Adapt <code>03-moc-4-labflow-fine-pipeline.mjs</code> and <code>db/milestone-4-idempotency.sql</code> to your registered course project topic, write <code>docs/milestone-4-delivery-spec.md</code>, save proof to <code>docs/milestone-4-proof.txt</code>, and tag <code>milestone-4</code>.</li>
+    <li>Edit the 4 <code>TODO</code> blocks in <code>01-khoi-dau-lab-4.mjs</code> until all four checks print <code>[PASS]</code> (<code>8.0/8.0</code>).</li>
+    <li>Finish the Milestone 4 pipeline, then run it in both modes: <code>node --no-warnings billing/fine-delivery-pipeline.mjs</code>, then <code>MODE=unsafe node --no-warnings billing/fine-delivery-pipeline.mjs</code>, and finally <code>MODE=unsafe REPLAY_DLT=0 node --no-warnings billing/fine-delivery-pipeline.mjs</code>. Compare the three balance drifts (<code>+0</code> vs <code>+200,000</code> vs <code>+60,000 VND</code>) and explain why turning off DLT replay in unsafe mode still left a <code>+60,000 VND</code> overcharge.</li>
+    <li>Adapt <code>billing/fine-delivery-pipeline.mjs</code> and <code>db/milestone-4-idempotency.sql</code> to your registered course project topic, write <code>docs/milestone-4-delivery-spec.md</code>, save proof to <code>docs/milestone-4-proof.txt</code>, and tag <code>milestone-4</code>.</li>
   </ol>
-  <p><strong>Done when:</strong> <code>01-khoi-dau-lab-4.mjs</code> prints <code>4/4 kiểm tra ĐẠT</code>, <code>03-moc-4-labflow-fine-pipeline.mjs</code> prints <code>ĐẠT CHUẨN (0 mất phí, 0 thu trùng, đúng thứ tự)</code> in safe mode and <code>VI PHẠM ĐẢM BẢO GIAO NHẬN</code> in unsafe mode, and your Milestone 4 commit is tagged <code>milestone-4</code>.</p>
+  <p><strong>Done when:</strong> <code>01-khoi-dau-lab-4.mjs</code> prints <code>4/4 kiểm tra ĐẠT</code>, <code>billing/fine-delivery-pipeline.mjs</code> prints <code>ĐẠT CHUẨN (0 mất phí, 0 thu trùng, đúng thứ tự)</code> in safe mode and <code>VI PHẠM ĐẢM BẢO GIAO NHẬN</code> in unsafe mode, and your Milestone 4 commit is tagged <code>milestone-4</code>.</p>
 </div>
 
 <h3>🗂 Key terms</h3>
@@ -9465,24 +9365,19 @@ TỔNG KẾT LAB 4: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
 <p>Hãy để ý hai chi tiết cực kỳ "đánh lừa mắt" trong output hỏng này: ở Kiểm tra 1, hệ thống vừa làm mất <code>FINE-454</code> (<code>60.000đ</code>) + <code>FINE-455</code> (<code>45.000đ</code>), vừa trừ đúp <code>FINE-452</code> (<code>50.000đ</code>) + <code>FINE-453</code> (<code>30.000đ</code>) — tổng tiền cộng trừ bù nhau nên nhìn thoáng qua chỉ lệch <code>-25.000đ</code> trong khi thực tế đã làm hỏng tới <code>185.000đ</code> bút toán! Tương tự ở Kiểm tra 2, bảng sổ cái của <code>billing</code> có đúng <code>4</code> dòng, nhưng thực chất chỉ phủ <code>3/4</code> phiếu gốc vì <code>FINE-502</code> biến mất dưới kiểu <code>mark-first</code> còn <code>FINE-504</code> bị trừ hai lần qua ranh giới 00:00. Chỉ đếm tổng dòng mà không đối soát từng bất biến sẽ che giấu hoàn toàn lỗi tiền bạc.</p>
 
 <h3>3. Gợi ý theo 3 bậc (tự làm trước, kẹt mới đọc tiếp)</h3>
-<p>Hãy tự sửa cả 4 khối <code>TODO</code> trong <code>01-khoi-dau-lab-4.mjs</code> trước. Dùng bản đồ lần dấu bên dưới để mở lại đúng bài học Chương 4 khi cần, rồi chỉ mở dần Bậc 1 → Bậc 2 → Bậc 3 nếu thật sự bí:</p>
+<p>Hãy sửa trên một bản sao của tệp khởi đầu và tự làm các khối TODO trước. Kẹt ở đâu thì mở từng nấc một, đừng mở cả ba cùng lúc.</p>
 
-<div class="lz-map">
-  <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 1 → Bài 4.1 (Ba mức ngữ nghĩa giao nhận)</div><div class="lz-nsub">Áp dụng quy tắc mắt xích yếu nhất xuyên Producer (<code>acks=all</code>, <code>enable.idempotence=true</code>), Broker (<code>min.insync.replicas=2</code> trên RF=3), Consumer (commit <em>sau</em> xử lý) và Ví (khử trùng bằng <code>eventId</code> nghiệp vụ, không dùng offset).</div></div></div>
-  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 2 → Bài 4.2 (Consumer Idempotent trong PostgreSQL)</div><div class="lz-nsub">Đưa <code>consumer_group</code> vào PK, gộp dedupe + trừ ví vào 1 transaction SQL, chốt UPSERT theo <code>version</code> tăng đơn điệu, chặn zombie bằng <code>UPDATE</code> có điều kiện, và phân vùng theo <code>event_date</code> bất biến.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 3 → Bài 4.3 (Kafka Transactions &amp; LSO)</div><div class="lz-nsub">Giữ <code>transactional.id</code> cố định theo instance để kích hoạt epoch fencing, tắt auto-commit, gắn offset qua <code>sendOffsetsToTransaction()</code>, bật <code>isolation.level=read_committed</code> ở tầng sau, <code>seek()</code> khi abort và gom 10–50 bản ghi/TX.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 4 → Bài 4.4 (Thứ tự, Retry Topic &amp; DLT)</div><div class="lz-nsub">Chuyển thử lại lâu sang Retry Topic + chốt phiên bản đơn điệu, đẩy poison pill thẳng sang DLT, gọi <code>pause()</code> khi DB sập nhưng vẫn giữ <code>poll()</code> sống, ghi DLT <em>trước</em> commit <code>offset + 1</code> và replay có lọc + trần <code>x-replay-count</code>.</div></div></div>
-</div>
-
-<p><strong>💡 Gợi ý Bậc 1 — Hướng tư duy kỹ sư (chưa lộ giá trị cụ thể):</strong></p>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
 <ul>
   <li><strong>TODO 1:</strong> Leader sập ngay trước khi chép sang Follower sẽ làm mất mọi bản ghi chỉ chờ một mình Leader xác nhận (<code>acks=1</code>) hoặc chỉ đòi 1 bản sao đồng bộ. Commit trước khi xử lý biến cú sập Consumer thành mất tiền vĩnh viễn. Và kể cả khi bật Producer idempotent, hai pod API riêng biệt gửi cùng một phiếu phạt vẫn tạo ra <em>hai offset khác nhau</em> — nên khoá toạ độ offset không bao giờ bắt được trùng phía Producer.</li>
   <li><strong>TODO 2:</strong> Nhiều Consumer Group hay dùng chung một schema CSDL — quên <code>consumer_group</code> trong khoá chính thì nhóm đọc trước sẽ chặn sạch nhóm đọc sau. Đánh dấu đã xử lý rồi mới trừ tiền ở ngoài transaction tạo ra kẽ hở sập giữa chừng gây mất trừ vĩnh viễn. Sự kiện cũ quay lại từ retry cần điều kiện kiểm phiên bản trong UPSERT, còn phân vùng theo ngày xử lý hiện tại sẽ hở đúng lúc qua <code>00:00</code>.</li>
   <li><strong>TODO 3:</strong> Nếu mỗi lần pod khởi động lại tự sinh một <code>transactional.id</code> mới, Transaction Coordinator không biết worker mới là kẻ thay thế worker cũ nên không tăng epoch để chặn zombie. Cần phân biệt hai lớp chặn: <code>transactional.id</code> cố định theo instance chỉ fence <em>chính instance đó</em> khi khởi động lại (ném <code>ProducerFencedException</code>); còn khi partition đã chuyển sang <em>instance khác</em> (có <code>transactional.id</code> khác), thứ chặn worker cũ là <code>sendOffsetsToTransaction(offsets, consumer.groupMetadata())</code> (KIP-447, ném <code>CommitFailedException</code>). Mỗi khi gọi <code>abortTransaction()</code> vì lỗi tạm, vị trí đọc trong RAM của Consumer đã nhảy qua lô đó — không gọi <code>seek()</code> lùi lại thì vòng <code>poll()</code> sau sẽ bỏ qua mất dữ liệu. Cuối cùng, mở 2PC cho từng bản ghi lẻ một sẽ nhân phụ trội RPC lên gấp nhiều lần.</li>
   <li><strong>TODO 4:</strong> Ngủ trong vòng <code>poll()</code> lâu hơn <code>max.poll.interval.ms</code> khiến broker tưởng Consumer đã chết và đá khỏi nhóm liên tục. Retry Topic không chặn giải phóng partition, nhưng làm sự kiện có thể về sai thứ tự — vì thế bắt buộc phải đi kèm chốt phiên bản. Tuyệt đối không thử lại một JSON hỏng cú pháp, và tuyệt đối không ném sự kiện lành vào DLT chỉ vì PostgreSQL sập 60 giây.</li>
 </ul>
+</details>
 
-<p><strong>💡 Gợi ý Bậc 2 — Bảng ánh xạ chính xác giữa trường cấu hình Lab 4 và cấu hình Apache Kafka 4.x / PostgreSQL 14+ thật</strong> (nhớ rằng chỉ Kiểm tra 2 và Mốc 4 chạy SQL thật; Kiểm tra 3–4 chấm theo cấu hình bằng số minh hoạ đặt sẵn):</p>
+<details><summary><strong>Gợi ý nấc 2/3 — khoá cấu hình cần dùng và bài cần ôn</strong></summary>
+<p>Kiểm tra 1 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-4-1-ba-muc">Bài 4.1</a>, Kiểm tra 2 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Bài 4.2</a>, Kiểm tra 3 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-4-3-transaction">Bài 4.3</a>, Kiểm tra 4 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-4-4-thu-tu-dlq">Bài 4.4</a>. Các trường ứng với cấu hình Kafka 4.x và PostgreSQL 14+ thật như sau:</p>
 <table>
   <thead>
     <tr>
@@ -9502,14 +9397,41 @@ TỔNG KẾT LAB 4: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <tr><td><code>dltWriteBeforeCommit</code></td><td><code>await dltProducer.send({ acks: -1 })</code> → <code>commitOffsets(offset+1)</code></td><td>Bảo đảm at-least-once vào DLT; sập giữa hai bước chỉ sinh trùng trên DLT chứ không bao giờ mất.</td></tr>
   </tbody>
 </table>
+</details>
 
-<p><strong>💡 Gợi ý Bậc 3 — Khung kiểm rà gần lời giải (tự đối chiếu trước khi kéo xuống Mục Lời giải tham khảo):</strong></p>
-<ul>
-  <li><strong>TODO 1:</strong> <code>acks: 'all'</code>, <code>minInsyncReplicas: 2</code>, <code>enableIdempotence: true</code>, <code>commitTiming: 'after-process'</code>, <code>dedupeKeyStrategy: 'business-event-id'</code>.</li>
-  <li><strong>TODO 2:</strong> <code>includeGroupInPk: true</code>, <code>sameTransaction: true</code>, <code>upsertVersionGuard: true</code>, <code>offsetFencing: true</code>, <code>partitionKeyColumn: 'event_date'</code>.</li>
-  <li><strong>TODO 3:</strong> <code>transactionalIdMode: 'stable'</code>, <code>enableAutoCommit: false</code>, <code>commitOffsetsViaTx: true</code>, <code>downstreamIsolationLevel: 'read_committed'</code>, <code>seekOnAbort: true</code>, <code>recordsPerTx: 20</code> (bất kỳ số nguyên nào trong đoạn <code>10..50</code> đều đạt).</li>
-  <li><strong>TODO 4:</strong> <code>retryMode: 'retry-topic'</code>, <code>versionGuardOnRetry: true</code>, <code>poisonPillRoute: 'dlt-immediate'</code>, <code>outageCircuitBreakerPause: true</code>, <code>dltWriteBeforeCommit: true</code>, <code>replayFilterAndMaxCount: true</code>.</li>
-</ul>
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Khung dưới đây đúng hình dạng nhưng chưa có quyết định nào. Thay từng <code>undefined</code> bằng giá trị của bạn và giải thích được mỗi giá trị trong một câu. Để nguyên thì các kiểm tra không đạt.</p>
+<pre><code class="language-javascript">const DELIVERY_CONFIG = {
+  acks: undefined, <span class="tok-comment">// TODO: phải sống sót khi leader sập: '0' | '1' | 'all'</span>
+  minInsyncReplicas: undefined, <span class="tok-comment">// TODO: RF=3 mất 1 broker vẫn an toàn mà vẫn ghi được</span>
+  enableIdempotence: undefined, <span class="tok-comment">// TODO: thứ gì chặn trùng do producer gửi lại?</span>
+  commitTiming: undefined, <span class="tok-comment">// TODO: thứ tự nào không bao giờ làm mất phí? 'before-process' | 'after-process'</span>
+  dedupeKeyStrategy: undefined, <span class="tok-comment">// TODO: hai pod API gửi cùng một phí ở hai offset: 'none' | 'offset-only' | 'business-event-id'</span>
+};
+const IDEMPOTENT_DB_CONFIG = {
+  includeGroupInPk: undefined, <span class="tok-comment">// TODO: billing và audit dùng chung bảng này</span>
+  sameTransaction: undefined, <span class="tok-comment">// TODO: tiến trình chết giữa lúc đánh dấu và lúc trừ tiền thì sao?</span>
+  upsertVersionGuard: undefined, <span class="tok-comment">// TODO: sự kiện cũ có được ghi đè trạng thái mới không?</span>
+  offsetFencing: undefined, <span class="tok-comment">// TODO: làm sao chặn worker đã mất partition?</span>
+  partitionKeyColumn: undefined, <span class="tok-comment">// TODO: qua nửa đêm thì cái gì đổi? 'processed_day' | 'event_date'</span>
+};
+const TRANSACTION_CONFIG = {
+  transactionalIdMode: undefined, <span class="tok-comment">// TODO: coordinator nhận ra worker khởi động lại bằng cách nào? 'random' | 'stable'</span>
+  enableAutoCommit: undefined, <span class="tok-comment">// TODO: bộ hẹn giờ có được commit offset thuộc về transaction không?</span>
+  commitOffsetsViaTx: undefined, <span class="tok-comment">// TODO: offset và kết quả phải cùng thành công hoặc cùng huỷ</span>
+  downstreamIsolationLevel: undefined, <span class="tok-comment">// TODO: bước sau có được thấy bản ghi đã huỷ không? 'read_uncommitted' | 'read_committed'</span>
+  seekOnAbort: undefined, <span class="tok-comment">// TODO: sau khi huỷ, lần poll() kế tiếp bắt đầu từ đâu?</span>
+  recordsPerTx: undefined, <span class="tok-comment">// TODO: mục tiêu của LabFlow: 10 tới 50</span>
+};
+const RETRY_DLT_CONFIG = {
+  retryMode: undefined, <span class="tok-comment">// TODO: chờ lâu có phải giữ partition không? 'blocking-long' | 'retry-topic'</span>
+  versionGuardOnRetry: undefined, <span class="tok-comment">// TODO: bản ghi thử lại có thể tới muộn</span>
+  poisonPillRoute: undefined, <span class="tok-comment">// TODO: thử lại có sửa được JSON hỏng không? 'retry-first' | 'dlt-immediate'</span>
+  outageCircuitBreakerPause: undefined, <span class="tok-comment">// TODO: database đang tắt thì làm gì với sự kiện lành?</span>
+  dltWriteBeforeCommit: undefined, <span class="tok-comment">// TODO: bước nào phải làm trước để không mất gì?</span>
+  replayFilterAndMaxCount: undefined, <span class="tok-comment">// TODO: thứ gì ngăn bản ghi hỏng chạy vòng mãi?</span>
+};</code></pre>
+</details>
 
 <h3>4. Rubric chấm điểm Lab 4 (tổng 10 điểm)</h3>
 <table>
@@ -9602,18 +9524,38 @@ TỔNG KẾT LAB 4: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
 </table>
 
 <div class="lz-stack">
-  <div class="lz-layer"><span class="lz-k">1. Pipeline đầu-cuối</span><span class="lz-v"><code>billing/fine-delivery-pipeline.mjs</code> (chỉnh từ <code>03-moc-4-labflow-fine-pipeline.mjs</code> bên dưới, hoặc bản Java/Spring tương đương) — chứng minh <code>MODE=safe</code> đạt lệch <code>+0đ</code> còn <code>MODE=unsafe</code> lộ rõ đọc bẩn, trừ đúp, lật ngược trạng thái và đổ oan DLT.</span></div>
+  <div class="lz-layer"><span class="lz-k">1. Pipeline đầu-cuối</span><span class="lz-v"><code>billing/fine-delivery-pipeline.mjs</code> (viết tiếp từ khung bên dưới, hoặc bản Java/Spring tương đương) — chứng minh <code>MODE=safe</code> đạt lệch <code>+0đ</code> còn <code>MODE=unsafe</code> lộ rõ đọc bẩn, trừ đúp, lật ngược trạng thái và đổ oan DLT.</span></div>
   <div class="lz-layer"><span class="lz-k">2. DDL PostgreSQL 14+</span><span class="lz-v"><code>db/milestone-4-idempotency.sql</code> — bảng <code>processed_kafka_events</code> phân vùng theo <code>event_date</code> bất biến, câu lệnh trừ ví + UPSERT chốt phiên bản nguyên tử và lệnh dọn phân vùng <code>DETACH PARTITION ... CONCURRENTLY</code>.</span></div>
   <div class="lz-layer"><span class="lz-k">3. Tài liệu đặc tả</span><span class="lz-v"><code>docs/milestone-4-delivery-spec.md</code> — bảng <code>RF</code> / <code>min.insync.replicas</code> / retention của từng topic, ranh giới Kafka TX với DB idempotent, bảng phân loại 3 nhóm lỗi và quy trình replay DLT an toàn.</span></div>
   <div class="lz-layer"><span class="lz-k">4. Bằng chứng &amp; Tag Git</span><span class="lz-v"><code>docs/milestone-4-proof.txt</code> — output thật của Lab 4 (<code>4/4 ĐẠT</code>), Mốc 4 (<code>MODE=safe</code> vs <code>MODE=unsafe</code>), cùng nhật ký CLI trên cụm Kafka 4.4.0 Docker cục bộ, gắn tag <code>milestone-4</code>.</span></div>
 </div>
 
-<p><strong>Chương trình mẫu chạy thật cho Mốc 4 — <code>chay/kafka-4-5-lab/03-moc-4-labflow-fine-pipeline.mjs</code></strong> (mô phỏng thuần Node.js + <code>node:sqlite</code> tích hợp; chạy thẳng trên máy bạn bằng <code>node --no-warnings chay/kafka-4-5-lab/03-moc-4-labflow-fine-pipeline.mjs</code> và bật <code>MODE=unsafe</code> để thấy tận mắt hậu quả khi bỏ lớp bảo vệ):</p>
+<p><strong>Yêu cầu cho <code>billing/fine-delivery-pipeline.mjs</code>.</strong> Chương trình phát lại cùng mười bản ghi ở hai chế độ. <code>MODE=unsafe</code> cho thấy thiệt hại. <code>MODE=safe</code> là phần bạn viết.</p>
+<ul>
+  <li>Số dư cuối khớp tuyệt đối: năm lần trừ, <code>250000đ</code>, lệch <code>+0đ</code>.</li>
+  <li>Bản ghi thuộc transaction đã huỷ không bao giờ bị trừ tiền; bản trùng từ pod thứ hai hoặc do sập chỉ trừ một lần.</li>
+  <li>Khi database tắt, sự kiện lành phải chờ, không bị đẩy vào DLT.</li>
+  <li>JSON hỏng vào DLT và không bao giờ được replay nguyên trạng.</li>
+  <li><code>F-04</code> giữ <code>WAIVED(v2)</code> dù phiên bản 1 tới sau.</li>
+</ul>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<ul>
+  <li>Lần theo một sự kiện, <code>FIN-405</code>, qua cú sập trước khi commit. Khi nó tới lần nữa, trong database đang có gì?</li>
+  <li>Gọi tên ba loại lỗi: dữ liệu hỏng, lỗi ngắn, sập kéo dài. Mỗi loại cần một cách xử lý khác nhau.</li>
+  <li>Ở đây Kafka chỉ giao ít nhất một lần. Vậy "đúng một lần" của ví thật ra đến từ đâu?</li>
+</ul>
+</details>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-4-5-lab/03-moc-4-labflow-fine-pipeline.mjs</span>
+<details><summary><strong>Gợi ý nấc 2/3 — API cần dùng và bài cần ôn</strong></summary>
+<p>Trong <code>node:sqlite</code>, dùng <code>BEGIN IMMEDIATE</code> và <code>COMMIT</code>, <code>ON CONFLICT DO NOTHING RETURNING</code>, và mệnh đề <code>WHERE</code> ở <code>DO UPDATE</code>. Ôn <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Bài 4.2</a> về bảng chống trùng và chốt phiên bản, <a href="/courses/kafka/learn?lessonSlug=kafka-4-3-transaction">Bài 4.3</a> về transaction bị huỷ, <a href="/courses/kafka/learn?lessonSlug=kafka-4-4-thu-tu-dlq">Bài 4.4</a> về retry, pause và DLT.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Sự kiện, chế độ unsafe và báo cáo đã có sẵn. <code>MODE=unsafe</code> chạy được ngay và in ra vi phạm. Chế độ safe mặc định dừng ở lỗi <code>TODO</code> cho tới khi bạn viết xong mười chỗ.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// billing/fine-delivery-pipeline.mjs</span>
 <span class="tok-comment">// MÔ PHỎNG thuần Node.js + node:sqlite cho Mốc dự án 4 — Luồng thu phí phạt trả muộn LabFlow.</span>
-<span class="tok-comment">// Chạy mặc định (an toàn): node --no-warnings chay/kafka-4-5-lab/03-moc-4-labflow-fine-pipeline.mjs</span>
-<span class="tok-comment">// Thử chế độ chưa bảo vệ:  MODE=unsafe node --no-warnings chay/kafka-4-5-lab/03-moc-4-labflow-fine-pipeline.mjs</span>
+<span class="tok-comment">// Chạy mặc định (an toàn): node --no-warnings billing/fine-delivery-pipeline.mjs</span>
+<span class="tok-comment">// Thử chế độ chưa bảo vệ:  MODE=unsafe node --no-warnings billing/fine-delivery-pipeline.mjs</span>
 
 import { DatabaseSync } from 'node:sqlite';
 
@@ -9650,8 +9592,8 @@ db.exec(&#96;
   CREATE TABLE processed_kafka_events (
     consumer_group TEXT NOT NULL,
     event_id TEXT NOT NULL,
-    event_date TEXT NOT NULL,
-    PRIMARY KEY (consumer_group, event_id, event_date)
+    event_date TEXT NOT NULL
+    -- TODO 1: những cột nào làm một sự kiện là duy nhất với một nhóm?
   );
   CREATE TABLE wallet_ledger (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -9666,17 +9608,13 @@ db.exec(&#96;
   );
 &#96;);
 
-const insertProc = db.prepare(
-  'INSERT INTO processed_kafka_events (consumer_group, event_id, event_date) VALUES (?, ?, ?) ON CONFLICT DO NOTHING RETURNING event_id'
-);
+<span class="tok-comment">// TODO 2: chèn sự kiện đúng một lần; nơi gọi phải phân biệt được "mới" và "đã thấy"</span>
+const insertProc = null;
 const insertLedger = db.prepare('INSERT INTO wallet_ledger (event_id, student, amount) VALUES (?, ?, ?)');
+<span class="tok-comment">// TODO 3: câu này để sự kiện cũ ghi đè sự kiện mới. Chế độ SAFE cần điều kiện theo version</span>
 const upsertStatus = db.prepare(
-  SAFE
-    ? &#96;INSERT INTO fine_status (fine_id, status, version) VALUES (?, ?, ?)
-       ON CONFLICT(fine_id) DO UPDATE SET status=excluded.status, version=excluded.version
-       WHERE excluded.version &gt; fine_status.version&#96;
-    : &#96;INSERT INTO fine_status (fine_id, status, version) VALUES (?, ?, ?)
-       ON CONFLICT(fine_id) DO UPDATE SET status=excluded.status, version=excluded.version&#96;
+  &#96;INSERT INTO fine_status (fine_id, status, version) VALUES (?, ?, ?)
+   ON CONFLICT(fine_id) DO UPDATE SET status=excluded.status, version=excluded.version&#96;
 );
 
 const retryTopic = [];
@@ -9688,16 +9626,9 @@ const stats = {
 
 function applyToDb(payload) {
   if (SAFE) {
-    db.exec('BEGIN IMMEDIATE');
-    const inserted = insertProc.get(GROUP_ID, payload.eventId, payload.eventDate);
-    if (!inserted) {
-      db.exec('COMMIT');
-      stats.dedupeBlocked++;
-      return;
-    }
-    if (payload.amount &gt; 0) insertLedger.run(payload.eventId, payload.student, payload.amount);
-    upsertStatus.run(payload.fineId, payload.status, payload.version);
-    db.exec('COMMIT');
+    <span class="tok-comment">// TODO 4: đánh dấu sự kiện, trừ ví và cập nhật trạng thái trong MỘT transaction</span>
+    <span class="tok-comment">// TODO 5: sự kiện đã thấy rồi thì không đổi gì, chỉ đếm vào stats.dedupeBlocked</span>
+    throw new Error('TODO 4-5: applyToDb');
   } else {
     if (payload.amount &gt; 0) insertLedger.run(payload.eventId, payload.student, payload.amount);
     upsertStatus.run(payload.fineId, payload.status, payload.version);
@@ -9707,7 +9638,8 @@ function applyToDb(payload) {
 let dbOutageSimulated = true;
 for (const rec of chargesTopic) {
   if (rec.txStatus === 'ABORT') {
-    if (SAFE) { stats.readCommittedFiltered++; continue; }
+    <span class="tok-comment">// TODO 6: consumer read_committed không bao giờ thấy bản ghi này; bỏ qua và đếm</span>
+    if (SAFE) throw new Error('TODO 6: aborted transaction');
     stats.dirtyReads++;
   }
   let payload;
@@ -9719,12 +9651,14 @@ for (const rec of chargesTopic) {
     continue;
   }
   if (rec.transientFailOnce) {
-    if (SAFE) retryTopic.push({ key: rec.key, payload, attempt: 1 });
+    <span class="tok-comment">// TODO 7: lỗi tạm thời đáng được thử lại mà không giữ partition</span>
+    if (SAFE) throw new Error('TODO 7: transient failure');
     else dltTopic.push({ key: rec.key, raw: rec.raw, headers: { 'x-error-class': 'TRANSIENT_TIMEOUT', 'x-orig-offset': rec.offset, 'x-replay-count': 0 } });
     continue;
   }
   if (rec.duringDbOutage &amp;&amp; dbOutageSimulated) {
-    if (SAFE) { stats.pauseTicks += 2; dbOutageSimulated = false; applyToDb(payload); }
+    <span class="tok-comment">// TODO 8: sự kiện vẫn lành, chỉ database đang tắt. Hãy chờ (đếm 2 pauseTicks) rồi áp dụng khi database sống lại</span>
+    if (SAFE) throw new Error('TODO 8: database outage');
     else { dltTopic.push({ key: rec.key, raw: rec.raw, headers: { 'x-error-class': 'DB_OUTAGE', 'x-orig-offset': rec.offset, 'x-replay-count': 0 } }); stats.wrongfulDltOnOutage++; }
     continue;
   }
@@ -9732,11 +9666,12 @@ for (const rec of chargesTopic) {
   for (let d = 0; d &lt; deliveries; d++) applyToDb(payload);
 }
 
-for (const r of retryTopic) { applyToDb(r.payload); stats.retryRecovered++; }
+<span class="tok-comment">// TODO 10: giao các bản ghi đang chờ trong retryTopic và đếm vào stats.retryRecovered</span>
 
 if (REPLAY_DLT) {
   for (const d of dltTopic) {
-    if (SAFE &amp;&amp; d.headers['x-error-class'] === 'POISON_DESERIALIZATION') { stats.replayedSkippedPoison++; continue; }
+    <span class="tok-comment">// TODO 9: bản ghi DLT nào không bao giờ được replay nguyên trạng?</span>
+    if (SAFE) throw new Error('TODO 9: replay filter');
     try { applyToDb(JSON.parse(d.raw)); stats.replayedOk++; }
     catch { stats.replayedSkippedPoison++; }
   }
@@ -9757,8 +9692,13 @@ console.log(&#96;DLT &amp; Replay: poison_vào_DLT=&#36;{stats.poisonToDlt} | oa
 console.log(&#96;Trạng thái F-04 (đến ngược thứ tự): &#36;{f04.status}(v&#36;{f04.version}) [chuẩn=WAIVED(v2)]&#96;);
 console.log(&#96;Sổ cái ví: số_dòng_trừ=&#36;{ledgerRows} (chuẩn=5) | đã_trừ=&#36;{totalCharged}đ (chuẩn=250000đ, lệch=&#36;{drift &gt;= 0 ? '+' : ''}&#36;{drift}đ) | số_dư=&#36;{finalBalance}đ&#96;);
 console.log(&#96;KẾT LUẬN MỐC 4: &#36;{drift === 0 &amp;&amp; f04.status === 'WAIVED' &amp;&amp; stats.wrongfulDltOnOutage === 0 &amp;&amp; stats.dirtyReads === 0 ? 'ĐẠT CHUẨN (0 mất phí, 0 thu trùng, đúng thứ tự)' : 'VI PHẠM ĐẢM BẢO GIAO NHẬN'}&#96;);</code></pre>
+</details>
 
-<p>Output chạy thật ở chế độ <code>MODE=safe</code> trên máy soạn (<code>macOS arm64, Node v26.8.1</code>):</p>
+<p>Chạy cả hai chế độ. Bản unsafe không cần bạn viết gì:</p>
+<pre><code class="language-bash">MODE=unsafe node --no-warnings billing/fine-delivery-pipeline.mjs
+node --no-warnings billing/fine-delivery-pipeline.mjs</code></pre>
+
+<p><strong>Kết quả tham khảo, chế độ safe</strong> (đích của bạn, lấy từ một lần chạy thật trước đó):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 4 (LabFlow Phí phạt): MODE=safe | REPLAY_DLT=1 ===
 Đọc TX abort: lọc_bằng_read_committed=1 | đọc_bẩn=0
@@ -9768,7 +9708,7 @@ Trạng thái F-04 (đến ngược thứ tự): WAIVED(v2) [chuẩn=WAIVED(v2)]
 Sổ cái ví: số_dòng_trừ=5 (chuẩn=5) | đã_trừ=250000đ (chuẩn=250000đ, lệch=+0đ) | số_dư=750000đ
 KẾT LUẬN MỐC 4: ĐẠT CHUẨN (0 mất phí, 0 thu trùng, đúng thứ tự)</div>
 
-<p>Còn đây là đúng chuỗi sự kiện đó khi chạy <code>MODE=unsafe</code> — tháo lớp bảo vệ là lập tức trừ thừa tới <code>+200.000đ</code> và lật ngược trạng thái phiếu phạt <code>F-04</code>:</p>
+<p><strong>Kết quả tham khảo, chế độ unsafe</strong> (cùng chuỗi sự kiện nhưng không có bảo vệ: trừ thừa <code>+200000đ</code> và <code>F-04</code> bị lật ngược):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 4 (LabFlow Phí phạt): MODE=unsafe | REPLAY_DLT=1 ===
 Đọc TX abort: lọc_bằng_read_committed=0 | đọc_bẩn=1
@@ -9778,31 +9718,33 @@ Trạng thái F-04 (đến ngược thứ tự): CHARGED(v1) [chuẩn=WAIVED(v2)
 Sổ cái ví: số_dòng_trừ=8 (chuẩn=5) | đã_trừ=450000đ (chuẩn=250000đ, lệch=+200000đ) | số_dư=550000đ
 KẾT LUẬN MỐC 4: VI PHẠM ĐẢM BẢO GIAO NHẬN</div>
 
-<p><strong>DDL PostgreSQL 14+ thật cho Mốc 4 — <code>db/milestone-4-idempotency.sql</code></strong> (đoạn này không chạy trực tiếp trong bài — cần máy chủ PostgreSQL 14+ trên máy bạn hoặc <code>cong-cu/pg-tam.mjs</code> dựng ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>; hành vi chống trùng nguyên tử và UPSERT chốt phiên bản tương đương đã chạy qua <code>node:sqlite</code> phía trên):</p>
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Đánh dấu sự kiện và trừ ví ở hai transaction khác nhau. Sập ở giữa là mất khoản phí đó vĩnh viễn.</li>
+  <li>Đẩy sự kiện lành vào DLT lúc database sập. Phí bị thu muộn, hoặc không thu được.</li>
+  <li>Replay cả DLT mà không lọc. Bản ghi hỏng chạy vòng lại và bản trùng bị trừ thêm lần nữa.</li>
+</ul>
 
+<p><strong>Lược đồ PostgreSQL 14+ cho Mốc 4.</strong> Viết <code>db/milestone-4-idempotency.sql</code>. Đạt khi hai phiên cùng chèn một sự kiện cho cùng một nhóm mà chỉ có đúng một lần trừ tiền, và billing với audit đều xử lý được sự kiện đó. Cần PostgreSQL 14+ ở máy bạn hoặc <code>cong-cu/pg-tam.mjs</code> ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>.</p>
+<details><summary><strong>Khung SQL có TODO</strong></summary>
 <pre><code class="language-sql"><span class="tok-comment">-- db/milestone-4-idempotency.sql (PostgreSQL 14+)</span>
-<span class="tok-comment">-- Bảng chống trùng phân vùng theo (consumer_group, event_id, event_date)</span>
-<span class="tok-comment">-- Lưu ý: không tạo phân vùng DEFAULT để chạy được DETACH PARTITION ... CONCURRENTLY không khoá bảng.</span>
 CREATE TABLE IF NOT EXISTS processed_kafka_events (
   consumer_group TEXT NOT NULL,
   event_id       TEXT NOT NULL,
   event_date     DATE NOT NULL,
-  processed_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
-  PRIMARY KEY (consumer_group, event_id, event_date)
-) PARTITION BY RANGE (event_date);
-
-CREATE TABLE IF NOT EXISTS processed_kafka_events_2026_12_14
-  PARTITION OF processed_kafka_events
-  FOR VALUES FROM ('2026-12-14') TO ('2026-12-15');
+  processed_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+  <span class="tok-comment">-- TODO 1: khoá chính để billing và audit cùng xử lý được một sự kiện</span>
+) <span class="tok-comment">-- TODO 2: phân vùng theo cột không bao giờ đổi khi sự kiện được giao lại</span>
+;
+<span class="tok-comment">-- TODO 3: mỗi ngày một phân vùng. Muốn dùng DETACH ... CONCURRENTLY thì có nên có phân vùng DEFAULT không?</span>
 
 CREATE TABLE IF NOT EXISTS wallet_ledger (
   id             BIGSERIAL PRIMARY KEY,
   consumer_group TEXT NOT NULL,
   event_id       TEXT NOT NULL,
   student_id     TEXT NOT NULL,
-  amount_vnd     INTEGER NOT NULL CHECK (amount_vnd &gt; 0),
-  created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
-  UNIQUE (consumer_group, event_id)
+  amount_vnd     INTEGER NOT NULL
+  <span class="tok-comment">-- TODO 4: lớp an toàn thứ hai: luật nào khiến không thể trừ hai lần kể cả khi mã sai?</span>
 );
 
 CREATE TABLE IF NOT EXISTS fine_status (
@@ -9812,19 +9754,10 @@ CREATE TABLE IF NOT EXISTS fine_status (
   updated_at     TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-<span class="tok-comment">-- Luồng SQL nguyên tử trong handler (chạy trong BEGIN ... COMMIT; xem Bài 4.2):</span>
-<span class="tok-comment">-- 1) INSERT INTO processed_kafka_events (consumer_group, event_id, event_date)</span>
-<span class="tok-comment">--    VALUES ($1, $2, $3) ON CONFLICT DO NOTHING RETURNING event_id;</span>
-<span class="tok-comment">--    (trả về 0 dòng -&gt; bản trùng: COMMIT rồi đẩy Kafka offset lên offset + 1)</span>
-<span class="tok-comment">-- 2) INSERT INTO wallet_ledger (consumer_group, event_id, student_id, amount_vnd) VALUES ($1, $2, $4, $5);</span>
-<span class="tok-comment">-- 3) INSERT INTO fine_status (fine_id, status, event_version) VALUES ($6, $7, $8)</span>
-<span class="tok-comment">--    ON CONFLICT (fine_id) DO UPDATE</span>
-<span class="tok-comment">--      SET status = EXCLUDED.status, event_version = EXCLUDED.event_version, updated_at = now()</span>
-<span class="tok-comment">--      WHERE EXCLUDED.event_version &gt; fine_status.event_version;</span>
-
-<span class="tok-comment">-- Dọn phân vùng cũ (chạy NGOÀI BEGIN...COMMIT, chỉ dọn sau &gt; 30 ngày + biên an toàn — dài hơn cả retention 7 ngày của topic chính lẫn cửa sổ replay DLT 30 ngày):</span>
-<span class="tok-comment">-- ALTER TABLE processed_kafka_events DETACH PARTITION processed_kafka_events_2026_11_01 CONCURRENTLY;</span>
-<span class="tok-comment">-- DROP TABLE processed_kafka_events_2026_11_01;</span></code></pre>
+<span class="tok-comment">-- TODO 5: viết ba câu lệnh của hàm xử lý, chạy trong một transaction:</span>
+<span class="tok-comment">--   đánh dấu sự kiện (phân biệt "mới" và "trùng"), trừ ví, cập nhật trạng thái chỉ theo chiều tiến.</span>
+<span class="tok-comment">-- TODO 6: viết lệnh dọn. Phân vùng phải sống bao nhiêu ngày, xét retention của topic và cửa sổ replay DLT?</span></code></pre>
+</details>
 
 <p><strong>Lệnh CLI Apache Kafka 4.4.0 thật để dựng topic và kiểm tra Mốc 4 trên cụm Docker Compose của bạn</strong> (không chạy trong bài — cần cụm Kafka 4.4.0 dựng ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a> / <a href="/courses/kafka/learn?lessonSlug=kafka-1-5-lab">Lab 1.5</a>; chạy trên máy bạn để xem cột <code>CURRENT-OFFSET</code>, <code>LOG-END-OFFSET</code>, <code>LAG</code> và trạng thái transaction):</p>
 
@@ -9928,47 +9861,26 @@ kafka-transactions.sh --bootstrap-server 127.0.0.1:9092 find-hanging --broker-id
     <em>Lỗi hay gặp:</em> Ngủ trong vòng <code>poll()</code> quá <code>max.poll.interval.ms</code> gây rebalance vô tận, hoặc đổ toàn bộ sự kiện lúc DB sập sang DLT.</li>
 </ol>
 
-<h3>✅ Lời giải tham khảo (làm xong mới đọc)</h3>
-<p>Giữa <code>01-khoi-dau-lab-4.mjs</code> và <code>02-loi-giai-lab-4.mjs</code> chỉ thay đổi đúng 4 khối <code>TODO</code> sau:</p>
+<h3>✅ Tự kiểm: yêu cầu, tiêu chí đạt và lỗi hay gặp</h3>
+<p>LabFlow là dự án của chính bạn, nên bài này chỉ đưa yêu cầu, con số tham khảo và gợi ý, không đưa lời giải hoàn chỉnh. Bằng chứng bạn làm được là một lần chạy trên máy bạn đạt đủ các tiêu chí bên dưới.</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-4-5-lab/02-loi-giai-lab-4.mjs (4 khối TODO đã sửa chuẩn)</span>
-const DELIVERY_CONFIG = {
-  acks: 'all',
-  minInsyncReplicas: 2,
-  enableIdempotence: true,
-  commitTiming: 'after-process',
-  dedupeKeyStrategy: 'business-event-id',
-};
+<h4>Yêu cầu và tiêu chí đạt</h4>
+<table>
+  <thead><tr><th>Kiểm tra</th><th>Yêu cầu</th><th>Đạt khi báo cáo in</th></tr></thead>
+  <tbody>
+    <tr><td>Kiểm tra 1</td><td>Không mất và không thu trùng khoản phí nào, từ producer tới ví</td><td>mất <code>0</code>, trừ đúp <code>0</code>, lệch <code>+0đ</code></td></tr>
+    <tr><td>Kiểm tra 2</td><td>Billing và audit đều xử lý đủ, không trùng lúc nửa đêm, trạng thái mới thắng, zombie bị chặn</td><td><code>4/4</code> và <code>4/4</code>, <code>0</code>, <code>FINE_WAIVED(v2)</code>, <code>1/1</code></td></tr>
+    <tr><td>Kiểm tra 3</td><td>Worker cũ bị fence, huỷ xong không bỏ sót, không đọc bẩn, ít lượt gọi coordinator</td><td><code>fenced=1</code>, <code>0</code>, <code>0</code>, số RPC nhỏ</td></tr>
+    <tr><td>Kiểm tra 4</td><td>Không bão rebalance, không ghi ngược, không thử lại vô ích, sự kiện lành sống qua đợt sập</td><td><code>0</code> ở mọi mục, cứu <code>3/3</code></td></tr>
+  </tbody>
+</table>
 
-const IDEMPOTENT_DB_CONFIG = {
-  includeGroupInPk: true,
-  sameTransaction: true,
-  upsertVersionGuard: true,
-  offsetFencing: true,
-  partitionKeyColumn: 'event_date',
-};
+<p>Chạy bản bạn đã sửa. Bộ chấm nằm sẵn trong tệp khởi đầu:</p>
+<pre><code class="language-bash">node --no-warnings chay/kafka-4-5-lab/01-khoi-dau-lab-4.mjs</code></pre>
 
-const TRANSACTION_CONFIG = {
-  transactionalIdMode: 'stable',
-  enableAutoCommit: false,
-  commitOffsetsViaTx: true,
-  downstreamIsolationLevel: 'read_committed',
-  seekOnAbort: true,
-  recordsPerTx: 20,
-};
-
-const RETRY_DLT_CONFIG = {
-  retryMode: 'retry-topic',
-  versionGuardOnRetry: true,
-  poisonPillRoute: 'dlt-immediate',
-  outageCircuitBreakerPause: true,
-  dltWriteBeforeCommit: true,
-  replayFilterAndMaxCount: true,
-};</code></pre>
-
-<p>Output chạy thật khi gõ <code>node --no-warnings chay/kafka-4-5-lab/02-loi-giai-lab-4.mjs</code> trên máy soạn (<code>macOS arm64, Node v26.8.1</code>):</p>
+<p><strong>Kết quả tham khảo</strong> (lấy từ một lần chạy thật trước đó, Node.js, macOS arm64; dùng để so, số của bạn có thể khác ở chỗ có ghi chú):</p>
 <div class="out">[BẢNG CHẤM CẤU HÌNH + node:sqlite — chỉ Kiểm tra 2 chạy SQL thật; Kiểm tra 3–4 chấm theo cấu hình, không phải số đo Kafka thật]
-=== Lab 4 (Lời giải): Kiểm toán đảm bảo giao nhận LabFlow Chương 4 (Ticket LF-401) ===
+=== Lab 4 (Khởi đầu): Kiểm toán đảm bảo giao nhận LabFlow Chương 4 (Ticket LF-401) ===
 
 [PASS] Kiểm tra 1 (Bài 4.1 — Ba mức giao nhận đầu-cuối)
        mất_broker=0 | mất_ví=0 | trừ_đúp=0 | lệch_ví=+0đ | số_dư=740000đ (chuẩn=740000đ)
@@ -9980,10 +9892,12 @@ const RETRY_DLT_CONFIG = {
        rebalance_kick=0 | ghi_đè_ngược=0 (FINE_WAIVED(v2)) | retry_thừa_poison=0 | oan_DLT=0 (cứu=3/3) | mất_DLT=0 | ping_pong=0
 
 TỔNG KẾT LAB 4: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 4 = 10.0)</div>
+<p>Số RPC và cỡ lô ở Kiểm tra 3 phụ thuộc <code>recordsPerTx</code> của bạn. Kiểm tra 3 và 4 chấm theo cấu hình bằng số đặt sẵn, không phải số đo từ cụm Kafka thật.</p>
 
-<p><strong>Mã Client Apache Kafka 4.x thật — Node.js (KafkaJS + PostgreSQL <code>pg</code> pool):</strong> Consumer Idempotent kiểm đủ schema, chống trùng nguyên tử + UPSERT chốt phiên bản, <em>chỉ</em> đẩy poison pill và lỗi dữ liệu/ràng buộc PostgreSQL thuộc SQLSTATE lớp <code>22</code>/<code>23</code> (trừ lỗi thiếu phân vùng <code>23514</code>) sang DLT với <code>acks: -1</code> <em>trước</em> khi commit offset thủ công, còn lỗi thiếu phân vùng (dừng chờ kỹ sư) và mọi lỗi DB/kết nối khác — kể cả lỗi <code>pg</code> không có <code>code</code> như <code>Connection terminated unexpectedly</code> hay <code>timeout exceeded when trying to connect</code> — đều gọi <code>consumer.pause()</code> rồi ném lại (đoạn này không chạy trong bài — cần broker Kafka 4.4.0, PostgreSQL 14+ và gói <code>kafkajs</code>/<code>pg</code> trên máy bạn; nhớ kiểm tra tình trạng bảo trì KafkaJS trên GitHub/npm hoặc cân nhắc <code>@confluentinc/kafka-javascript</code> trước khi chọn cho production; hành vi SQL tương đương đã chạy ở <code>03-moc-4-labflow-fine-pipeline.mjs</code> phía trên):</p>
-
-<pre><code class="language-javascript"><span class="tok-comment">// Node.js (KafkaJS + pg) — LabFlow Idempotent Billing Consumer (khung production Chương 4)</span>
+<details><summary><strong>Khung client: Node.js (KafkaJS + pg) và worker giao dịch Java, có TODO</strong></summary>
+<p>Các khung này cần cụm Kafka ở máy bạn và gói client đã cài, nên không chạy khi soạn bài. Mỗi <code>TODO</code> là một quyết định bạn đã đưa ra ở phần mô phỏng.</p>
+<p>Consumer Node.js ghi vào PostgreSQL nên an toàn nhờ SQL. Worker Java đọc từ Kafka và ghi vào Kafka nên an toàn nhờ transaction của Kafka. Có hai lớp chặn: <code>transactional.id</code> cố định chặn bản cũ của cùng instance, còn group metadata chặn instance đã mất partition.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// Node.js (KafkaJS + pg) — LabFlow Idempotent Billing Consumer (khung)</span>
 import { Kafka } from 'kafkajs';
 import pg from 'pg';
 
@@ -9993,132 +9907,37 @@ const DLT_TOPIC = 'labflow.fine-charges.v1.dlt';
 
 const kafka = new Kafka({ clientId: 'labflow-billing', brokers: ['127.0.0.1:9092'] });
 <span class="tok-comment">// KafkaJS mặc định readUncommitted: false (tức read_committed), khác client Java (mặc định read_uncommitted).</span>
-const consumer = kafka.consumer({ groupId: GROUP_ID, readUncommitted: false });
+const consumer = kafka.consumer({ groupId: GROUP_ID, readUncommitted: undefined /* TODO */ });
 const dltProducer = kafka.producer({ idempotent: true, maxInFlightRequests: 1 });
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
 
 function isMissingPartitionError(err) {
-  const sqlState = typeof err?.code === 'string' ? err.code : '';
-  return sqlState === '23514' &amp;&amp; /no partition of relation/i.test(String(err?.message || ''));
+  <span class="tok-comment">// TODO 1: dòng dữ liệu không thuộc phân vùng nào. Đó là dữ liệu hỏng hay thiếu bước bảo trì?</span>
+  throw new Error('TODO 1');
 }
 
 function isPermanentDataDbError(err) {
-  if (!err) return false;
-  const sqlState = typeof err.code === 'string' ? err.code : '';
-  <span class="tok-comment">// Chỉ đẩy sang DLT khi SQLSTATE thuộc lớp 22 (lỗi dữ liệu) hoặc 23 (vi phạm ràng buộc).</span>
-  <span class="tok-comment">// Mọi lỗi khác — kể cả lỗi pg không có code ("Connection terminated unexpectedly", hết chờ pool) — đều phải pause &amp; retry!</span>
-  return sqlState.startsWith('22') || sqlState.startsWith('23');
+  <span class="tok-comment">// TODO 2: lớp SQLSTATE nào nghĩa là chính dữ liệu sai? Lỗi không có mã thì sao?</span>
+  throw new Error('TODO 2');
 }
 
 function validateEvent(ev) {
-  if (!ev || typeof ev !== 'object') throw new Error('INVALID_PAYLOAD_OBJECT');
-  if (typeof ev.eventId !== 'string' || !ev.eventId) throw new Error('MISSING_EVENT_ID');
-  if (typeof ev.fineId !== 'string' || !ev.fineId) throw new Error('MISSING_FINE_ID');
-  if (typeof ev.eventDate !== 'string' || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(ev.eventDate)) {
-    throw new Error('INVALID_EVENT_DATE');
-  }
-  if (typeof ev.student !== 'string' || !ev.student) throw new Error('MISSING_STUDENT');
-  if (typeof ev.amount !== 'number' || !Number.isInteger(ev.amount) || ev.amount &lt; 0) {
-    throw new Error('INVALID_AMOUNT');
-  }
-  if (typeof ev.status !== 'string' || !ev.status) throw new Error('MISSING_STATUS');
-  if (typeof ev.version !== 'number' || !Number.isInteger(ev.version) || ev.version &lt; 1) {
-    throw new Error('INVALID_VERSION');
-  }
+  <span class="tok-comment">// TODO 3: kiểm mọi trường bạn sẽ dùng về sau: eventId, fineId, eventDate, student, amount, status, version</span>
+  throw new Error('TODO 3');
 }
 
 async function sendToDltAndCommit(topic, partition, message, errorClass, err) {
-  const nextOffset = String(BigInt(message.offset) + 1n);
-  await dltProducer.send({
-    topic: DLT_TOPIC,
-    acks: -1,
-    messages: [{
-      key: message.key,
-      value: message.value,
-      headers: {
-        'x-error-class': errorClass,
-        'x-error-msg': String(err.message),
-        'x-orig-topic': topic,
-        'x-orig-partition': String(partition),
-        'x-orig-offset': message.offset,
-        'x-replay-count': '0',
-      },
-    }],
-  });
-  await consumer.commitOffsets([{ topic, partition, offset: nextOffset }]);
+  <span class="tok-comment">// TODO 4: ghi vào DLT kèm header nói rõ lỗi gì và bản ghi từ đâu tới</span>
+  <span class="tok-comment">// TODO 5: commit offset kế tiếp. Trước hay sau khi ghi DLT?</span>
+  throw new Error('TODO 4-5');
 }
 
 async function handleRecord(topic, partition, message, heartbeat) {
-  const nextOffset = String(BigInt(message.offset) + 1n);
-  let ev;
-  try {
-    ev = JSON.parse(message.value.toString('utf8'));
-    validateEvent(ev);
-  } catch (err) {
-    <span class="tok-comment">// Poison pill: ghi DLT với acks=-1 (all) TRƯỚC khi commit offset + 1</span>
-    await sendToDltAndCommit(topic, partition, message, 'POISON_DESERIALIZATION', err);
-    return;
-  }
-
-  let client;
-  let txOpen = false;
-  let sentToDlt = false;
-  try {
-    client = await pool.connect(); <span class="tok-comment">// đặt trong try để khi DB sập, catch vẫn chạy được consumer.pause()</span>
-    await client.query('BEGIN');
-    txOpen = true;
-    const ins = await client.query(
-      &#96;INSERT INTO processed_kafka_events (consumer_group, event_id, event_date)
-       VALUES (&#36;1, &#36;2, &#36;3) ON CONFLICT DO NOTHING RETURNING event_id&#96;,
-      [GROUP_ID, ev.eventId, ev.eventDate]
-    );
-    if (ins.rowCount &gt; 0) {
-      if (ev.amount &gt; 0) {
-        await client.query(
-          &#96;INSERT INTO wallet_ledger (consumer_group, event_id, student_id, amount_vnd)
-           VALUES (&#36;1, &#36;2, &#36;3, &#36;4)&#96;,
-          [GROUP_ID, ev.eventId, ev.student, ev.amount]
-        );
-      }
-      await client.query(
-        &#96;INSERT INTO fine_status (fine_id, status, event_version)
-         VALUES (&#36;1, &#36;2, &#36;3)
-         ON CONFLICT (fine_id) DO UPDATE
-           SET status = EXCLUDED.status, event_version = EXCLUDED.event_version, updated_at = now()
-           WHERE EXCLUDED.event_version &gt; fine_status.event_version&#96;,
-        [ev.fineId, ev.status, ev.version]
-      );
-    }
-    await client.query('COMMIT');
-    txOpen = false;
-  } catch (err) {
-    if (client &amp;&amp; txOpen) {
-      try { await client.query('ROLLBACK'); } catch {}
-    }
-    if (isMissingPartitionError(err)) {
-      <span class="tok-comment">// Thiếu phân vùng (SQLSTATE 23514 "no partition of relation"): kiểm TRƯỚC nhánh lớp 23 — pause dừng chờ kỹ sư, KHÔNG ghi DLT</span>
-      consumer.pause([{ topic, partitions: [partition] }]);
-      throw err;
-    }
-    if (isPermanentDataDbError(err)) {
-      <span class="tok-comment">// Lỗi dữ liệu / vi phạm ràng buộc (SQLSTATE PG lớp 22/23): ghi DLT rồi commit offset + 1 để không kẹt partition</span>
-      await sendToDltAndCommit(topic, partition, message, 'PERMANENT_DB_ERROR', err);
-      sentToDlt = true;
-    } else {
-      <span class="tok-comment">// Mọi lỗi khác (DB sập, đứt mạng, lỗi pg không có code như đứt kết nối/hết chờ pool): pause, chờ hồi rồi resume và ném lại (KHÔNG đổ DLT!)</span>
-      consumer.pause([{ topic, partitions: [partition] }]);
-      setTimeout(() =&gt; consumer.resume([{ topic, partitions: [partition] }]), 5000);
-      throw err;
-    }
-  } finally {
-    if (client) client.release();
-  }
-
-  if (!sentToDlt) {
-    await consumer.commitOffsets([{ topic, partition, offset: nextOffset }]);
-  }
-  <span class="tok-comment">// Với KafkaJS, nếu eachMessage xử lý lâu thì phải chủ động gọi await heartbeat()</span>
-  await heartbeat();
+  <span class="tok-comment">// TODO 6: đọc và kiểm dữ liệu; lỗi vĩnh viễn thì gọi sendToDltAndCommit</span>
+  <span class="tok-comment">// TODO 7: một transaction SQL gồm ba câu lệnh trong db/milestone-4-idempotency.sql</span>
+  <span class="tok-comment">// TODO 8: gặp lỗi khác thì rollback, pause partition và ném lại lỗi để offset đứng yên</span>
+  <span class="tok-comment">// TODO 9: luôn trả client về pool; chỉ commit offset sau khi thành công; gọi heartbeat()</span>
+  throw new Error('TODO 6-9');
 }
 
 await dltProducer.connect();
@@ -10130,22 +9949,20 @@ await consumer.run({
     handleRecord(topic, partition, message, heartbeat),
 });</code></pre>
 
-<p><strong>Mã Client Apache Kafka 4.x thật — Java (<code>kafka-clients</code>):</strong> Worker Read–Process–Write giao dịch nguyên tử với <code>transactional.id</code> cố định, <code>isolation.level=read_committed</code>, <code>sendOffsetsToTransaction(nextOffsets, consumer.groupMetadata())</code> và bắt buộc gọi <code>consumer.seek()</code> sau <code>abortTransaction()</code> (kể cả trong nhánh <code>CommitFailedException</code> đối với các partition vẫn còn thuộc <code>consumer.assignment()</code> khi cooperative rebalance). Phân biệt rõ hai lớp chặn zombie: <code>transactional.id</code> cố định theo instance chỉ fence <em>chính instance đó</em> khi khởi động lại (ném <code>ProducerFencedException</code>); còn khi partition đã chuyển sang <em>instance khác</em> (mang <code>transactional.id</code> khác), thứ chặn worker cũ là <code>sendOffsetsToTransaction(…, consumer.groupMetadata())</code> (KIP-447, ném <code>CommitFailedException</code>). (Không chạy trong bài — cần Kafka 4.4.0 + thư viện <code>org.apache.kafka:kafka-clients</code>.)</p>
-
 <pre><code class="language-java"><span class="tok-comment">// Java kafka-clients — LabFlow Transactional Read-Process-Write Worker (Kafka 4.x)</span>
 Properties cProps = new Properties();
 cProps.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, "127.0.0.1:9092");
 cProps.put(ConsumerConfig.GROUP_ID_CONFIG, "labflow-fine-enrich-cg");
-cProps.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, "false");
-cProps.put(ConsumerConfig.ISOLATION_LEVEL_CONFIG, "read_committed");
+cProps.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, null); <span class="tok-comment">// TODO: bộ hẹn giờ có được commit offset thuộc về transaction không?</span>
+cProps.put(ConsumerConfig.ISOLATION_LEVEL_CONFIG, null); <span class="tok-comment">// TODO: bước này có được thấy bản ghi đã huỷ không?</span>
 cProps.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
 cProps.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
 
 Properties pProps = new Properties();
 pProps.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, "127.0.0.1:9092");
-pProps.put(ProducerConfig.TRANSACTIONAL_ID_CONFIG, "labflow-fine-enrich-tx-pod-1"); <span class="tok-comment">// cố định theo instance</span>
-pProps.put(ProducerConfig.ACKS_CONFIG, "all");
-pProps.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, "true");
+pProps.put(ProducerConfig.TRANSACTIONAL_ID_CONFIG, null); <span class="tok-comment">// TODO: ngẫu nhiên hay cố định theo từng instance?</span>
+pProps.put(ProducerConfig.ACKS_CONFIG, null); <span class="tok-comment">// TODO: transaction đòi hỏi mức nào?</span>
+pProps.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, null); <span class="tok-comment">// TODO: transaction đòi hỏi gì?</span>
 pProps.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
 pProps.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
 
@@ -10159,45 +9976,29 @@ try (KafkaConsumer&lt;String, String&gt; consumer = new KafkaConsumer&lt;&gt;(cP
     ConsumerRecords&lt;String, String&gt; batch = consumer.poll(Duration.ofMillis(500));
     if (batch.isEmpty()) continue;
 
-    Map&lt;TopicPartition, Long&gt; firstOffsetPerPartition = new HashMap&lt;&gt;();
-    Map&lt;TopicPartition, OffsetAndMetadata&gt; nextOffsets = new HashMap&lt;&gt;();
-    for (TopicPartition tp : batch.partitions()) {
-      List&lt;ConsumerRecord&lt;String, String&gt;&gt; recs = batch.records(tp);
-      firstOffsetPerPartition.put(tp, recs.get(0).offset());
-      nextOffsets.put(tp, new OffsetAndMetadata(recs.get(recs.size() - 1).offset() + 1));
-    }
-
-    producer.beginTransaction();
-    try {
-      for (ConsumerRecord&lt;String, String&gt; rec : batch) {
-        producer.send(new ProducerRecord&lt;&gt;("labflow.fine-charges.v1", rec.key(), rec.value()));
-      }
-      <span class="tok-comment">// KIP-447: kiểm tra generationId của nhóm; chặn worker cũ khi partition đã sang instance khác (id khác)</span>
-      producer.sendOffsetsToTransaction(nextOffsets, consumer.groupMetadata());
-      producer.commitTransaction();
-    } catch (ProducerFencedException | OutOfOrderSequenceException | AuthorizationException fatal) {
-      throw fatal; <span class="tok-comment">// bị chặn theo transactional.id hoặc lỗi nghiêm trọng: đóng ngay, không retry với producer này</span>
-    } catch (CommitFailedException fencedByGroup) {
-      producer.abortTransaction();
-      <span class="tok-comment">// KIP-447 + cooperative rebalance: tua lùi mọi partition trong lô VẪN còn trong consumer.assignment() để không mất bản ghi vừa abort; chỉ bỏ qua partition đã bị thu hồi</span>
-      Set&lt;TopicPartition&gt; stillAssigned = consumer.assignment();
-      firstOffsetPerPartition.forEach((tp, firstOffset) -&gt; {
-        if (stillAssigned.contains(tp)) {
-          consumer.seek(tp, firstOffset);
-        }
-      });
-    } catch (KafkaException recoverable) {
-      producer.abortTransaction();
-      <span class="tok-comment">// BẮT BUỘC: tua lùi vị trí đọc để lần poll() sau xử lý lại lô này thay vì bỏ qua</span>
-      firstOffsetPerPartition.forEach(consumer::seek);
-    }
+    <span class="tok-comment">// TODO 1: nhớ offset đầu của từng partition (để lùi lại) và offset kế tiếp (để commit)</span>
+    <span class="tok-comment">// TODO 2: mở transaction, gửi kết quả, gắn offset kèm group metadata, rồi commit</span>
+    <span class="tok-comment">// TODO 3: producer bị fence hoặc lỗi chết thì phải dừng; không thử lại bằng nó</span>
+    <span class="tok-comment">// TODO 4: lỗi cứu được thì huỷ transaction rồi kéo consumer lùi lại. Còn được seek những partition nào?</span>
+    throw new UnsupportedOperationException("TODO");
   }
 }</code></pre>
+</details>
+
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Dùng offset làm khoá chống trùng. Hai pod gửi cùng một khoản phí tạo ra hai offset, nên phí bị trừ hai lần.</li>
+  <li>Quên consumer group trong khoá chính. Nhóm chèn trước chặn luôn nhóm sau.</li>
+  <li>Phân vùng bảng chống trùng theo ngày xử lý. Sự kiện được giao lại sau nửa đêm trông như mới.</li>
+  <li>Quên <code>seek()</code> sau khi huỷ transaction. Lần poll sau bắt đầu sau lô hỏng và bỏ qua nó.</li>
+  <li>Thử lại ngay trong vòng poll lâu hơn <code>max.poll.interval.ms</code>. Nhóm sẽ loại consumer đó.</li>
+  <li>Commit offset trước khi ghi DLT. Sập ở giữa là mất bản ghi.</li>
+</ul>
 
 <h3>🚀 Thử thách thêm</h3>
 <ol>
-  <li><strong>Phá từng chốt một để kiểm chứng:</strong> Trong <code>02-loi-giai-lab-4.mjs</code>, lần lượt thử lật riêng <code>seekOnAbort: false</code>, rồi riêng <code>partitionKeyColumn: 'processed_day'</code>, rồi riêng <code>versionGuardOnRetry: false</code>. Quan sát đúng chỉ số tương ứng đỏ lên trong khi các chỉ số khác vẫn xanh.</li>
-  <li><strong>Thí nghiệm đồng thời trên PostgreSQL thật:</strong> Trên máy bạn (với PostgreSQL 14+ hoặc <code>cong-cu/pg-tam.mjs</code> từ <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>), chạy <code>db/milestone-4-idempotency.sql</code>, mở song song hai cửa sổ <code>psql</code> cùng chạy <code>BEGIN; INSERT INTO processed_kafka_events … ON CONFLICT DO NOTHING RETURNING event_id;</code> với cùng <code>event_id</code> và xem Phiên 2 bị khoá chờ chỉ mục <code>UNIQUE</code> cho tới khi Phiên 1 <code>COMMIT</code> (Phiên 2 nhận 0 dòng) hoặc <code>ROLLBACK</code> (Phiên 2 chèn thành công).</li>
+  <li><strong>Phá từng chốt một để kiểm chứng:</strong> Trong bản <code>01-khoi-dau-lab-4.mjs</code> của bạn đã đạt đủ, lần lượt thử lật riêng <code>seekOnAbort: false</code>, rồi riêng <code>partitionKeyColumn: 'processed_day'</code>, rồi riêng <code>versionGuardOnRetry: false</code>. Quan sát đúng chỉ số tương ứng đỏ lên trong khi các chỉ số khác vẫn xanh.</li>
+  <li><strong>Thí nghiệm đồng thời trên PostgreSQL thật:</strong> Trên máy bạn (với PostgreSQL 14+ hoặc <code>cong-cu/pg-tam.mjs</code> từ <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>), chạy tệp <code>db/milestone-4-idempotency.sql</code> bạn đã viết, mở song song hai cửa sổ <code>psql</code> cùng chạy <code>BEGIN; INSERT INTO processed_kafka_events … ON CONFLICT DO NOTHING RETURNING event_id;</code> với cùng <code>event_id</code> và xem Phiên 2 bị khoá chờ chỉ mục <code>UNIQUE</code> cho tới khi Phiên 1 <code>COMMIT</code> (Phiên 2 nhận 0 dòng) hoặc <code>ROLLBACK</code> (Phiên 2 chèn thành công).</li>
   <li><strong>Xem trước Spring Boot:</strong> Khám phá cách Spring for Apache Kafka nối <code>@RetryableTopic</code>, <code>DefaultErrorHandler</code> và <code>DeadLetterPublishingRecoverer</code> — chúng ta sẽ dựng trọn cặp dịch vụ Spring Boot + Node.js chạy trên Kafka thật ở <a href="/courses/kafka/learn?lessonSlug=kafka-6-2-spring-loi">Bài 6.2</a> và <a href="/courses/kafka/learn?lessonSlug=kafka-6-4-test">Bài 6.4</a>.</li>
 </ol>
 
@@ -10205,11 +10006,11 @@ try (KafkaConsumer&lt;String, String&gt; consumer = new KafkaConsumer&lt;&gt;(cP
 <div class="callout ok">
   <ol>
     <li>Chạy bản khởi đầu <code>node --no-warnings chay/kafka-4-5-lab/01-khoi-dau-lab-4.mjs</code> và xác nhận cả bốn kiểm tra đều in <code>[FAIL]</code> (<code>0/4</code>).</li>
-    <li>Tự sửa 4 khối <code>TODO</code> trong <code>01-khoi-dau-lab-4.mjs</code> (chưa nhìn sang <code>02-loi-giai-lab-4.mjs</code>) tới khi cả bốn kiểm tra in <code>[PASS]</code> (<code>8.0/8.0</code>).</li>
-    <li>Chạy Mốc dự án 4 ở cả ba biến thể: <code>node --no-warnings chay/kafka-4-5-lab/03-moc-4-labflow-fine-pipeline.mjs</code>, sau đó <code>MODE=unsafe node --no-warnings chay/kafka-4-5-lab/03-moc-4-labflow-fine-pipeline.mjs</code>, và cuối cùng <code>MODE=unsafe REPLAY_DLT=0 node --no-warnings chay/kafka-4-5-lab/03-moc-4-labflow-fine-pipeline.mjs</code>. So sánh ba mức lệch số dư (<code>+0đ</code> vs <code>+200.000đ</code> vs <code>+60.000đ</code>) và giải thích vì sao tắt replay DLT ở chế độ unsafe vẫn bị trừ thừa <code>+60.000đ</code>.</li>
-    <li>Chuyển <code>03-moc-4-labflow-fine-pipeline.mjs</code> và <code>db/milestone-4-idempotency.sql</code> sang đúng đề tài xuyên suốt bạn đã đăng ký, viết <code>docs/milestone-4-delivery-spec.md</code>, lưu bằng chứng vào <code>docs/milestone-4-proof.txt</code> và gắn nhãn Git <code>milestone-4</code>.</li>
+    <li>Tự sửa 4 khối <code>TODO</code> trong <code>01-khoi-dau-lab-4.mjs</code> tới khi cả bốn kiểm tra in <code>[PASS]</code> (<code>8.0/8.0</code>).</li>
+    <li>Viết xong pipeline Mốc 4 rồi chạy cả ba biến thể: <code>node --no-warnings billing/fine-delivery-pipeline.mjs</code>, sau đó <code>MODE=unsafe node --no-warnings billing/fine-delivery-pipeline.mjs</code>, và cuối cùng <code>MODE=unsafe REPLAY_DLT=0 node --no-warnings billing/fine-delivery-pipeline.mjs</code>. So sánh ba mức lệch số dư (<code>+0đ</code> vs <code>+200.000đ</code> vs <code>+60.000đ</code>) và giải thích vì sao tắt replay DLT ở chế độ unsafe vẫn bị trừ thừa <code>+60.000đ</code>.</li>
+    <li>Chuyển <code>billing/fine-delivery-pipeline.mjs</code> và <code>db/milestone-4-idempotency.sql</code> sang đúng đề tài xuyên suốt bạn đã đăng ký, viết <code>docs/milestone-4-delivery-spec.md</code>, lưu bằng chứng vào <code>docs/milestone-4-proof.txt</code> và gắn nhãn Git <code>milestone-4</code>.</li>
   </ol>
-  <p><strong>Đạt khi:</strong> <code>01-khoi-dau-lab-4.mjs</code> in <code>4/4 kiểm tra ĐẠT</code>, <code>03-moc-4-labflow-fine-pipeline.mjs</code> in <code>ĐẠT CHUẨN (0 mất phí, 0 thu trùng, đúng thứ tự)</code> ở chế độ safe và <code>VI PHẠM ĐẢM BẢO GIAO NHẬN</code> ở chế độ unsafe, cùng commit Mốc 4 gắn nhãn <code>milestone-4</code>.</p>
+  <p><strong>Đạt khi:</strong> <code>01-khoi-dau-lab-4.mjs</code> in <code>4/4 kiểm tra ĐẠT</code>, <code>billing/fine-delivery-pipeline.mjs</code> in <code>ĐẠT CHUẨN (0 mất phí, 0 thu trùng, đúng thứ tự)</code> ở chế độ safe và <code>VI PHẠM ĐẢM BẢO GIAO NHẬN</code> ở chế độ unsafe, cùng commit Mốc 4 gắn nhãn <code>milestone-4</code>.</p>
 </div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>

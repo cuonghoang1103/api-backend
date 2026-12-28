@@ -7736,24 +7736,19 @@ TỔNG KẾT LAB 3: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
 <div class="pitfall co-tieu-de"><p><strong>Trap — Assuming Node.js <code>KafkaJS</code> behaves identically to Apache Kafka's official Java <code>KafkaConsumer</code> for heartbeats, commits, and static membership.</strong> Before applying Java rules verbatim in Node.js, remember three crucial client differences from <a href="/courses/kafka/learn?lessonSlug=kafka-3-3-commit-offset">3.3</a> and <a href="/courses/kafka/learn?lessonSlug=kafka-3-4-rebalance">3.4</a>: (1) Java's <code>KafkaConsumer</code> runs heartbeats on a <em>dedicated background thread</em> (decoupled from <code>poll()</code> until <code>max.poll.interval.ms</code> expires), whereas <code>KafkaJS</code> has <strong>no background heartbeat timer</strong> — both slow <code>await</code> I/O inside <code>eachMessage</code> and CPU blocking on the event loop longer than <code>sessionTimeout</code> will drop the consumer from the group (use <code>eachBatch</code> + periodic <code>await heartbeat()</code> + <code>isStale()</code>); (2) Java defaults to timer-based <code>enable.auto.commit=true</code> (5 s) inside <code>poll()</code>, whereas <code>KafkaJS</code> resolves each <code>eachMessage</code> offset in RAM and commits at the end of the fetched batch (or mid-batch if you configure <code>autoCommitInterval</code> / <code>autoCommitThreshold</code>); and (3) <code>KafkaJS</code> does <strong>not</strong> support KIP-345 Static Group Membership (<code>group.instance.id</code>) — if your Node.js team needs static membership, <code>librdkafka</code>-grade heartbeats, or modern protocol features, evaluate <code>@confluentinc/kafka-javascript</code> and check library maintenance status on GitHub/npm before production.</p></div>
 
 <h3>3. Progressive hints in 3 tiers (try first before reading on)</h3>
-<p>Try repairing all 4 <code>TODO</code> blocks in <code>01-khoi-dau-lab-3.mjs</code> yourself first. Use the trace map below to jump back to the relevant Chapter 3 lesson, then unlock Tier 1 → Tier 2 → Tier 3 only when genuinely stuck:</p>
+<p>Edit a copy of the starter file and fix the TODO blocks yourself first. Open one hint at a time, and only when you are stuck.</p>
 
-<div class="lz-map">
-  <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Check 1 → Lesson 3.1 (Poll Loop, Deserializer &amp; Reset)</div><div class="lz-nsub">One poll thread per consumer, <code>earliest</code> for a brand-new group, isolate Poison Pill to DLT + seek past it, shut down via <code>wakeup()</code> + <code>close()</code>.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Check 2 → Lesson 3.2 (Consumer Group &amp; Assignor)</div><div class="lz-nsub">Match active consumers to partitions (no idle pods, meet SLA), pick a sticky balanced assignor, separate <code>group.id</code> per business service.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Check 3 → Lesson 3.3 (Manual Commit &amp; Hybrid Shutdown)</div><div class="lz-nsub">Disable auto-commit, commit after processing a batch (not per record on hot paths), obey <code>lastOffset + 1</code>, use <code>commitSync()</code> on revoke/close.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Check 4 → Lesson 3.4 (Rebalance &amp; Static Membership)</div><div class="lz-nsub">Avoid Eager Stop-the-World, shrink <code>max.poll.records</code> below <code>floor(300000 / 800) = 375</code>, enable unique static <code>group.instance.id</code> within bounded <code>session.timeout.ms</code>.</div></div></div>
-</div>
-
-<p><strong>💡 Hint Tier 1 — Engineering direction (no exact values yet):</strong></p>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
 <ul>
   <li><strong>TODO 1:</strong> Never share a single <code>KafkaConsumer</code> across threads. Give a brand-new notification group a reset policy that reads existing records from offset 0 (remembering the Golden Rule: already-committed groups are unaffected), catch permanent deserialization errors into a DLT and advance the offset, and always wake/close cleanly on <code>SIGTERM</code>.</li>
   <li><strong>TODO 2:</strong> On <code>6</code> partitions with <code>20</code> events each at <code>5</code> events/tick, even <code>5</code> consumers leaves one consumer owning <code>2</code> partitions (<code>8</code> ticks) — only matching consumers to partitions hits <code>4</code> ticks with <code>0</code> idle pods. Choose the assignor that achieves zero multi-topic skew <em>and</em> preserves existing partition owners when a member leaves, and never reuse another service's <code>group.id</code>.</li>
   <li><strong>TODO 3:</strong> Turn off background auto-commit, pick the at-least-once batch strategy (zero data loss, low broker commit RPCs — leaving deduplication to Chapter 4), remember Kafka stores the <em>next</em> offset to read (<code>+ 1</code>), and always finish revoke/shutdown with a synchronous retrying commit.</li>
   <li><strong>TODO 4:</strong> Replace Eager rebalance with incremental cooperative (or Kafka 4.0+ server-driven <code>consumer</code>) protocol, cap <code>max.poll.records</code> so one batch finishes comfortably inside <code>max.poll.interval.ms</code> (leaving headroom for network spikes — do not inflate <code>max.poll.interval.ms</code>), and assign every pod a <em>unique</em> static <code>group.instance.id</code> so a 15-second restart stays inside the 45-second <code>session.timeout.ms</code>.</li>
 </ul>
+</details>
 
-<p><strong>💡 Hint Tier 2 — Exact mapping between simulation fields and real Apache Kafka 4.x configs:</strong></p>
+<details><summary><strong>Hint 2 of 3 — settings to use and lessons to reread</strong></summary>
+<p>Check 1 comes from <a href="/courses/kafka/learn?lessonSlug=kafka-3-1-consumer-co-ban">Lesson 3.1</a>, Check 2 from <a href="/courses/kafka/learn?lessonSlug=kafka-3-2-consumer-group">Lesson 3.2</a>, Check 3 from <a href="/courses/kafka/learn?lessonSlug=kafka-3-3-commit-offset">Lesson 3.3</a> and Check 4 from <a href="/courses/kafka/learn?lessonSlug=kafka-3-4-rebalance">Lesson 3.4</a>. The fields map to real Kafka 4.x settings like this:</p>
 <table>
   <thead>
     <tr>
@@ -7774,14 +7769,37 @@ TỔNG KẾT LAB 3: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <tr><td><code>staticGroupInstanceId</code> &amp; <code>sessionTimeoutMs</code></td><td><code>group.instance.id</code> (KIP-345) / <code>session.timeout.ms</code> / <code>heartbeat.interval.ms</code></td><td>Defaults: unset, <code>45000</code> ms, <code>3000</code> ms; set a unique deterministic ID per pod (e.g., StatefulSet ordinal) so short rolling restarts cause <code>0</code> rebalances.</td></tr>
   </tbody>
 </table>
+</details>
 
-<p><strong>💡 Hint Tier 3 — Near-solution checklist (read only if still failing):</strong></p>
-<ul>
-  <li><strong>TODO 1:</strong> Set <code>autoOffsetReset: 'earliest'</code>, <code>poisonPillPolicy: 'dlt-and-seek'</code>, <code>multiThreadPoll: false</code>, and <code>gracefulWakeupClose: true</code>.</li>
-  <li><strong>TODO 2:</strong> Set <code>partitions: 6</code>, <code>notifyConsumers: 6</code>, <code>assignmentStrategy: 'cooperative-sticky'</code>, and <code>analyticsGroupId: 'labflow-analytics-cg'</code> (any non-empty string different from <code>'labflow-notify-cg'</code>).</li>
-  <li><strong>TODO 3:</strong> Set <code>enableAutoCommit: false</code>, <code>commitTiming: 'after-batch'</code>, <code>commitNextOffsetPlusOne: true</code>, and <code>syncCommitOnRevokeAndClose: true</code>.</li>
-  <li><strong>TODO 4:</strong> Set <code>rebalanceProtocol: 'cooperative-sticky'</code> (or <code>'consumer'</code>), <code>maxPollRecords: 50</code> (any integer from <code>1</code> to <code>375</code> passes math, with <code>50</code> giving healthy headroom at <code>40000 ms</code>), <code>maxPollIntervalMs: 300000</code>, <code>staticGroupInstanceId: true</code>, <code>uniqueInstanceIds: true</code>, and <code>sessionTimeoutMs: 45000</code>.</li>
-</ul>
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>This frame has the right shape but no decisions. Replace each <code>undefined</code> with your value and be ready to explain it in one sentence. As it stands, the checks do not pass.</p>
+<pre><code class="language-javascript">const BASIC_CONSUMER_CONFIG = {
+  autoOffsetReset: undefined, <span class="tok-comment">// TODO: a brand-new group must also see older events: 'latest' | 'earliest' | 'none'</span>
+  poisonPillPolicy: undefined, <span class="tok-comment">// TODO: one corrupt record must not block the partition: 'rethrow-stuck' | 'dlt-and-seek'</span>
+  multiThreadPoll: undefined, <span class="tok-comment">// TODO: may two threads share one KafkaConsumer?</span>
+  gracefulWakeupClose: undefined, <span class="tok-comment">// TODO: what should happen on SIGTERM?</span>
+};
+const GROUP_CONFIG = {
+  partitions: 6,                      <span class="tok-comment">// Keep 6 partitions for labflow.bookings</span>
+  notifyConsumers: undefined, <span class="tok-comment">// TODO: no idle pod, and all partitions drained in time</span>
+  assignmentStrategy: undefined, <span class="tok-comment">// TODO: balanced AND keeps current owners: 'range' | 'round-robin' | 'cooperative-sticky'</span>
+  analyticsGroupId: undefined, <span class="tok-comment">// TODO: may two services share one group.id?</span>
+};
+const COMMIT_CONFIG = {
+  enableAutoCommit: undefined, <span class="tok-comment">// TODO: who decides when a record counts as done?</span>
+  commitTiming: undefined, <span class="tok-comment">// TODO: 'before-process' | 'after-batch' | 'after-each-record'</span>
+  commitNextOffsetPlusOne: undefined, <span class="tok-comment">// TODO: which offset does Kafka store: the last read or the next to read?</span>
+  syncCommitOnRevokeAndClose: undefined, <span class="tok-comment">// TODO: which commit call retries?</span>
+};
+const REBALANCE_CONFIG = {
+  rebalanceProtocol: undefined, <span class="tok-comment">// TODO: must scaling out stop every consumer? 'eager' | 'cooperative-sticky' | 'consumer'</span>
+  maxPollRecords: undefined, <span class="tok-comment">// TODO: records x 800 ms must fit well inside maxPollIntervalMs</span>
+  maxPollIntervalMs: 300000,          <span class="tok-comment">// Kafka 4.x default = 300000ms (LabFlow guardrail &lt;= 300000)</span>
+  staticGroupInstanceId: undefined, <span class="tok-comment">// TODO: should a 15-second restart trigger a rebalance?</span>
+  uniqueInstanceIds: undefined, <span class="tok-comment">// TODO: may two pods use the same ID?</span>
+  sessionTimeoutMs: 45000,            <span class="tok-comment">// Kafka 4.x default = 45000ms (LabFlow guardrail 30000..60000)</span>
+};</code></pre>
+</details>
 
 <h3>4. Scoring rubric for Lab 3 (10 points total)</h3>
 <table>
@@ -7905,7 +7923,7 @@ TỔNG KẾT LAB 3: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
   <p><strong>🎯 Done when (Milestone 3 completion criteria):</strong></p>
   <ul>
     <li>Your edited <code>01-khoi-dau-lab-3.mjs</code> prints <code>TỔNG KẾT LAB 3: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 3 = 10.0)</code>.</li>
-    <li>Your Milestone 3 consumer group (<code>03-moc-3-labflow-notify-cg.mjs</code> adapted to your theme) drains all <code>48/48</code> valid events with <code>lag=0</code>, isolates the Poison Pill to DLT, proves Analytics reads independently, and visibly catches <code>[STALLED]</code> + <code>UNHEALTHY</code> when run with <code>POISON_POLICY=stuck</code>.</li>
+    <li>Your Milestone 3 consumer group (<code>labflow/notify-cg.mjs</code>, adapted to your theme) drains all <code>48/48</code> valid events with <code>lag=0</code>, isolates the Poison Pill to DLT, proves Analytics reads independently, and visibly catches <code>[STALLED]</code> + <code>UNHEALTHY</code> when run with <code>POISON_POLICY=stuck</code>.</li>
     <li><code>docs/milestone-3-consumer-spec.md</code> and <code>docs/milestone-3-proof.txt</code> are committed to your Git repository under tag <code>milestone-3</code>, alongside your real client code and local <code>kafka-consumer-groups.sh --describe</code> verification.</li>
   </ul>
 </div>
@@ -7962,43 +7980,26 @@ TỔNG KẾT LAB 3: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <br /><em>Common mistake:</em> Enabling Static Membership with a hardcoded shared <code>group.instance.id</code> or forgetting that <code>max.poll.interval.ms</code> still applies under KIP-848.</li>
 </ol>
 
-<h3>✅ Reference solution (read only after trying)</h3>
-<p>In <code>chay/kafka-3-5-lab/02-loi-giai-lab-3.mjs</code>, the grading harness is 100% identical to the starter file — only the 4 <code>TODO</code> configuration blocks change:</p>
+<h3>✅ Self-check: requirements, pass criteria and common mistakes</h3>
+<p>LabFlow is your own project, so this lesson gives you requirements, reference numbers and hints, not a finished solution. Your proof is a run on your machine that meets the criteria below.</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-3-5-lab/02-loi-giai-lab-3.mjs (4 fixed configuration blocks)</span>
-const BASIC_CONSUMER_CONFIG = {
-  autoOffsetReset: 'earliest',
-  poisonPillPolicy: 'dlt-and-seek',
-  multiThreadPoll: false,
-  gracefulWakeupClose: true,
-};
+<h4>Requirements and pass criteria</h4>
+<table>
+  <thead><tr><th>Check</th><th>Requirement</th><th>Pass when the report shows</th></tr></thead>
+  <tbody>
+    <tr><td>Check 1</td><td>No history is skipped, one corrupt record does not block the partition, shutdown is clean</td><td><code>0</code> skipped, <code>11/11</code> valid, <code>DLT=1</code>, final lag <code>0</code>, LeaveGroup wait <code>0ms</code></td></tr>
+    <tr><td>Check 2</td><td>No idle consumer, backlog drained in time, few ownership changes, two independent groups</td><td><code>IDLE=0</code>, at most <code>4</code> ticks, skew <code>0</code>, <code>24/24</code> for both groups</td></tr>
+    <tr><td>Check 3</td><td>No loss after a crash, few commit calls, correct offset, clean revoke</td><td><code>0</code> lost, few RPCs, off-by-one <code>0</code>, no duplicates on revoke</td></tr>
+    <tr><td>Check 4</td><td>Scaling out does not stop the group, a batch fits in the poll interval, a short restart causes no rebalance</td><td>throughput above <code>0</code>, batch time below <code>300000ms</code>, <code>rebalance=0</code></td></tr>
+  </tbody>
+</table>
 
-const GROUP_CONFIG = {
-  partitions: 6,
-  notifyConsumers: 6,
-  assignmentStrategy: 'cooperative-sticky',
-  analyticsGroupId: 'labflow-analytics-cg',
-};
+<p>Run your edited copy. The grader is already inside the starter file:</p>
+<pre><code class="language-bash">node chay/kafka-3-5-lab/01-khoi-dau-lab-3.mjs</code></pre>
 
-const COMMIT_CONFIG = {
-  enableAutoCommit: false,
-  commitTiming: 'after-batch',
-  commitNextOffsetPlusOne: true,
-  syncCommitOnRevokeAndClose: true,
-};
-
-const REBALANCE_CONFIG = {
-  rebalanceProtocol: 'cooperative-sticky',
-  maxPollRecords: 50,
-  maxPollIntervalMs: 300000,
-  staticGroupInstanceId: true,
-  uniqueInstanceIds: true,
-  sessionTimeoutMs: 45000,
-};</code></pre>
-
-<p>Real output of running <code>node chay/kafka-3-5-lab/02-loi-giai-lab-3.mjs</code> on the authoring machine (<code>macOS arm64, Node v26.8.1</code>):</p>
+<p><strong>Reference result</strong> (from an earlier real run, Node.js, macOS arm64; use it to compare, your numbers may differ where the note says so):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
-=== Lab 3 (Lời giải): Kiểm toán tầng Consumer LabFlow Chương 3 (Ticket LF-301) ===
+=== Lab 3 (Khởi đầu): Kiểm toán tầng Consumer LabFlow Chương 3 (Ticket LF-301) ===
 
 [PASS] Kiểm tra 1 (Bài 3.1 — Poll loop, Deserializer, Reset &amp; Tắt êm)
        lỗi đa luồng=none | bỏ sót lịch sử=0 | hợp lệ=11/11 | DLT=1 | vòng kẹt=0 | lag cuối=0 | chờ LeaveGroup=0ms
@@ -8010,157 +8011,7 @@ const REBALANCE_CONFIG = {
        thu hồi lúc scale=2/8 (min thông lượng=60/tick) | lô=40000ms/300000ms (bị đá=0, CommitFailed=0) | rolling deploy rebalance=0 (fenced=0)
 
 TỔNG KẾT LAB 3: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 3 = 10.0)</div>
-
-<p><strong>Equivalent real Kafka 4.4.0 Consumer — Java (<code>kafka-clients</code>)</strong> (not executed inside this lesson — requires your local 3-broker Kafka 4.4.0 Compose stack from <a href="/courses/kafka/learn?lessonSlug=kafka-1-5-lab">Lab 1.5</a> on host ports <code>9092,9094,9096</code> and <code>org.apache.kafka:kafka-clients</code>; equivalent behavior ran in the simulations above):</p>
-
-<pre><code class="language-java"><span class="tok-comment">// Java kafka-clients — LabFlow Notification Consumer (Hybrid commit + CooperativeSticky + Static ID + wakeup)</span>
-Properties props = new Properties();
-props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, "127.0.0.1:9092,127.0.0.1:9094,127.0.0.1:9096");
-props.put(ConsumerConfig.GROUP_ID_CONFIG, "labflow-notify-cg");
-props.put(ConsumerConfig.GROUP_INSTANCE_ID_CONFIG, System.getenv().getOrDefault("POD_NAME", "notify-pod-1"));
-props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
-props.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
-props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
-props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
-props.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, 50);
-props.put(ConsumerConfig.MAX_POLL_INTERVAL_MS_CONFIG, 300_000);
-props.put(ConsumerConfig.SESSION_TIMEOUT_MS_CONFIG, 45_000);
-props.put(ConsumerConfig.HEARTBEAT_INTERVAL_MS_CONFIG, 3_000);
-props.put(ConsumerConfig.PARTITION_ASSIGNMENT_STRATEGY_CONFIG,
-    CooperativeStickyAssignor.class.getName());
-<span class="tok-comment">// Note: if you opt into Kafka 4.0+ group.protocol=consumer (KIP-848), REMOVE partition.assignment.strategy,</span>
-<span class="tok-comment">// session.timeout.ms, and heartbeat.interval.ms (managed server-side by the broker).</span>
-
-KafkaConsumer&lt;String, String&gt; consumer = new KafkaConsumer&lt;&gt;(props);
-Map&lt;TopicPartition, OffsetAndMetadata&gt; processedOffsets = new HashMap&lt;&gt;();
-Thread mainThread = Thread.currentThread();
-
-Runtime.getRuntime().addShutdownHook(new Thread(() -&gt; {
-  consumer.wakeup();
-  try { mainThread.join(10_000); } catch (InterruptedException ignored) {}
-}));
-
-ConsumerRebalanceListener listener = new ConsumerRebalanceListener() {
-  @Override
-  public void onPartitionsRevoked(Collection&lt;TopicPartition&gt; revoked) {
-    Map&lt;TopicPartition, OffsetAndMetadata&gt; toCommit = new HashMap&lt;&gt;();
-    for (TopicPartition tp : revoked) {
-      OffsetAndMetadata meta = processedOffsets.get(tp);
-      if (meta != null) toCommit.put(tp, meta);
-    }
-    if (!toCommit.isEmpty()) {
-      try {
-        consumer.commitSync(toCommit);
-        for (TopicPartition tp : revoked) processedOffsets.remove(tp);
-      } catch (RebalanceInProgressException ex) {
-        <span class="tok-comment">// Keep processedOffsets until next retry/commit opportunity (Lesson 3.4)</span>
-      }
-    }
-  }
-  @Override
-  public void onPartitionsLost(Collection&lt;TopicPartition&gt; lost) {
-    for (TopicPartition tp : lost) processedOffsets.remove(tp);
-  }
-  @Override
-  public void onPartitionsAssigned(Collection&lt;TopicPartition&gt; assigned) {}
-};
-
-try {
-  consumer.subscribe(List.of("labflow.bookings"), listener);
-  while (true) {
-    ConsumerRecords&lt;String, String&gt; records = consumer.poll(Duration.ofMillis(500));
-    for (ConsumerRecord&lt;String, String&gt; rec : records) {
-      TopicPartition tp = new TopicPartition(rec.topic(), rec.partition());
-      if (!isValidJson(rec.value())) {
-        sendToDlt("labflow.bookings.dlt", rec); <span class="tok-comment">// Permanent Poison Pill -&gt; DLT</span>
-      } else {
-        sendStudentNotification(rec.value());   <span class="tok-comment">// On temporary outage: seek(tp, rec.offset()) + backoff/pause()</span>
-      }
-      processedOffsets.put(tp, new OffsetAndMetadata(rec.offset() + 1)); <span class="tok-comment">// Next-offset (+1) rule</span>
-    }
-    if (!processedOffsets.isEmpty()) {
-      consumer.commitAsync(new HashMap&lt;&gt;(processedOffsets), (offsets, ex) -&gt; {
-        if (ex != null) System.err.println("Async commit warning: " + ex.getMessage());
-      });
-    }
-  }
-} catch (WakeupException expectedOnShutdown) {
-  <span class="tok-comment">// Expected signal from shutdown hook</span>
-} finally {
-  try {
-    if (!processedOffsets.isEmpty()) consumer.commitSync(processedOffsets);
-  } finally {
-    consumer.close(); <span class="tok-comment">// Sends LeaveGroup (dynamic) or clean close</span>
-  }
-}</code></pre>
-
-<p><strong>Equivalent real Node.js Notification Consumer (<code>KafkaJS</code>) on the 3-broker Lab 1.5 stack</strong> (not executed inside this lesson — requires <code>kafkajs</code> and your local 3-broker Kafka 4.4.0 stack; uses <code>eachBatch</code> with <code>autoCommit: false</code>, explicit <code>resolveOffset()</code> + <code>heartbeat()</code> + <code>isStale()</code> + <code>commitOffsets()</code> with <code>BigInt + 1n</code>; note that <code>KafkaJS</code> does not support <code>group.instance.id</code> static membership or a background heartbeat thread — evaluate <code>@confluentinc/kafka-javascript</code> for production workloads needing those features):</p>
-
-<pre><code class="language-javascript"><span class="tok-comment">// Node.js KafkaJS — LabFlow Notification Consumer (manual batch commit + DLT + heartbeat + SIGTERM)</span>
-import { Kafka } from 'kafkajs';
-
-const kafka = new Kafka({
-  clientId: 'labflow-notify-worker',
-  brokers: ['127.0.0.1:9092', '127.0.0.1:9094', '127.0.0.1:9096'],
-});
-
-const producer = kafka.producer(); <span class="tok-comment">// Used to forward permanent poison pills to labflow.bookings.dlt</span>
-const consumer = kafka.consumer({
-  groupId: 'labflow-notify-cg',
-  sessionTimeout: 45000,
-  heartbeatInterval: 3000,
-});
-
-await producer.connect();
-await consumer.connect();
-await consumer.subscribe({ topic: 'labflow.bookings', fromBeginning: true });
-
-await consumer.run({
-  autoCommit: false,
-  eachBatchAutoResolve: false,
-  eachBatch: async ({ batch, resolveOffset, heartbeat, isRunning, isStale }) =&gt; {
-    let lastProcessedOffset = null;
-    for (const message of batch.messages) {
-      if (!isRunning() || isStale()) break;
-      const raw = message.value ? message.value.toString('utf8') : '';
-      try {
-        const event = JSON.parse(raw);
-        await sendNotification(event);
-      } catch (err) {
-        if (err instanceof SyntaxError) {
-          <span class="tok-comment">// Permanent Poison Pill -&gt; isolate to DLT so partition never stalls</span>
-          await producer.send({
-            topic: 'labflow.bookings.dlt',
-            messages: [{ key: message.key, value: message.value }],
-          });
-        } else {
-          <span class="tok-comment">// Temporary downstream error -&gt; do not commit this offset; let batch retry or seek/pause</span>
-          throw err;
-        }
-      }
-      resolveOffset(message.offset); <span class="tok-comment">// Advances local fetch cursor</span>
-      lastProcessedOffset = message.offset;
-      await heartbeat();             <span class="tok-comment">// Crucial in KafkaJS (no background heartbeat timer)</span>
-    }
-
-    if (lastProcessedOffset !== null &amp;&amp; !isStale()) {
-      await consumer.commitOffsets([{
-        topic: batch.topic,
-        partition: batch.partition,
-        offset: (BigInt(lastProcessedOffset) + 1n).toString(), <span class="tok-comment">// Next-offset (+1) rule</span>
-      }]);
-    }
-  },
-});
-
-async function shutdown(signal) {
-  console.log(&#96;Received &#36;{signal} — disconnecting consumer gracefully...&#96;);
-  await consumer.disconnect();
-  await producer.disconnect();
-  process.exit(0);
-}
-process.on('SIGTERM', () =&gt; shutdown('SIGTERM'));
-process.on('SIGINT', () =&gt; shutdown('SIGINT'));</code></pre>
+<p>The batch time in Check 4 depends on your <code>maxPollRecords</code>. The two duplicates after a crash in Check 3 are expected: at-least-once delivery accepts them, and Chapter 4 removes them.</p>
 
 <p><strong>Create the 6-partition topic + DLT and inspect live Consumer Lag with official CLI tools</strong> on your local 3-broker Lab 1.5 cluster (<code>kafka-1:29092</code> — not executed inside this lesson; run on your own machine to inspect the real output columns):</p>
 
@@ -8185,10 +8036,138 @@ docker exec -it kafka-1 /opt/kafka/bin/kafka-consumer-groups.sh &#92;
   --bootstrap-server kafka-1:29092 --describe --group labflow-notify-cg --members --verbose</code></pre>
 <p>When you run those CLI commands on your own machine, command 2 prints one row per partition with <code>CURRENT-OFFSET</code> (your committed next offset), <code>LOG-END-OFFSET</code> (the consumer-readable High Watermark), <code>LAG</code> (<code>LOG-END-OFFSET - CURRENT-OFFSET</code>), and <code>CONSUMER-ID</code>, while command 3 reveals whether the group is <code>Stable</code> or stuck in <code>PreparingRebalance</code> and which partitions each member currently owns (letting you spot idle members with <code>0</code> partitions immediately).</p>
 
-<h3>🚀 Stretch challenges</h3>
-<p>Ready to run your Milestone 3 Notification Consumer Group and experiment with real failure modes? Run <code>chay/kafka-3-5-lab/03-moc-3-labflow-notify-cg.mjs</code> — a pure-Node.js simulation of <code>labflow-notify-cg</code> + independent <code>labflow-analytics-cg</code> over <code>6</code> partitions with a mid-stream Poison Pill (at <code>P0@0</code>, blocking 3 bookings if unguarded), 1 unreplicated record sitting behind High Watermark (at <code>P4@8</code>), per-partition lag table, and Cloudflare-style offset-progress health check (note: uses FNV-1a 32-bit <code>toyHash</code> solely to show same-key routing, not Java's exact <code>murmur2</code> partition numbers):</p>
+<details><summary><strong>Client frames: Java and Node.js (KafkaJS), with TODOs</strong></summary>
+<p>These frames need your own Kafka cluster and installed client packages, so they were not run while writing this lesson. Each <code>TODO</code> is one decision you already made in the simulation.</p>
+<p>KafkaJS has no static membership and no background heartbeat thread, so <code>heartbeat()</code> inside the batch matters there. If you choose <code>group.protocol=consumer</code> in Java, remove the assignment strategy, session timeout and heartbeat settings, because the broker manages them.</p>
+<pre><code class="language-java"><span class="tok-comment">// Java kafka-clients — LabFlow Notification Consumer (Hybrid commit + CooperativeSticky + Static ID + wakeup)</span>
+Properties props = new Properties();
+props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, "127.0.0.1:9092,127.0.0.1:9094,127.0.0.1:9096");
+props.put(ConsumerConfig.GROUP_ID_CONFIG, "labflow-notify-cg");
+props.put(ConsumerConfig.GROUP_INSTANCE_ID_CONFIG, null); <span class="tok-comment">// TODO: a stable, unique ID per pod</span>
+props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
+props.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
+props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, null); <span class="tok-comment">// TODO: a brand-new group must see older events</span>
+props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, null); <span class="tok-comment">// TODO: who decides when a record is done?</span>
+props.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, null); <span class="tok-comment">// TODO: records x worst processing time must fit in the poll interval</span>
+props.put(ConsumerConfig.MAX_POLL_INTERVAL_MS_CONFIG, 300_000);
+props.put(ConsumerConfig.SESSION_TIMEOUT_MS_CONFIG, null); <span class="tok-comment">// TODO: longer than a short restart</span>
+props.put(ConsumerConfig.HEARTBEAT_INTERVAL_MS_CONFIG, 3_000);
+props.put(ConsumerConfig.PARTITION_ASSIGNMENT_STRATEGY_CONFIG, null); <span class="tok-comment">// TODO: an assignor that does not stop everyone</span>
+<span class="tok-comment">// Note: if you opt into Kafka 4.0+ group.protocol=consumer (KIP-848), REMOVE partition.assignment.strategy,</span>
+<span class="tok-comment">// session.timeout.ms, and heartbeat.interval.ms (managed server-side by the broker).</span>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-3-5-lab/03-moc-3-labflow-notify-cg.mjs</span>
+KafkaConsumer&lt;String, String&gt; consumer = new KafkaConsumer&lt;&gt;(props);
+Map&lt;TopicPartition, OffsetAndMetadata&gt; processedOffsets = new HashMap&lt;&gt;();
+Thread mainThread = Thread.currentThread();
+
+Runtime.getRuntime().addShutdownHook(new Thread(() -&gt; {
+  <span class="tok-comment">// TODO: make poll() return early, then wait for the main thread to finish</span>
+  throw new UnsupportedOperationException("TODO");
+}));
+
+ConsumerRebalanceListener listener = new ConsumerRebalanceListener() {
+  @Override
+  public void onPartitionsRevoked(Collection&lt;TopicPartition&gt; revoked) {
+    <span class="tok-comment">// TODO: before giving partitions away, commit synchronously what was processed on THOSE partitions only</span>
+    throw new UnsupportedOperationException("TODO");
+  }
+  @Override
+  public void onPartitionsLost(Collection&lt;TopicPartition&gt; lost) {
+    <span class="tok-comment">// TODO: these partitions already belong to someone else. May you still commit them?</span>
+    throw new UnsupportedOperationException("TODO");
+  }
+  @Override
+  public void onPartitionsAssigned(Collection&lt;TopicPartition&gt; assigned) {}
+};
+
+try {
+  consumer.subscribe(List.of("labflow.bookings"), listener);
+  while (true) {
+    ConsumerRecords&lt;String, String&gt; records = consumer.poll(Duration.ofMillis(500));
+    <span class="tok-comment">// TODO 1: permanent bad data goes to the DLT; a temporary outage must not</span>
+    <span class="tok-comment">// TODO 2: record the NEXT offset to read for each partition</span>
+    <span class="tok-comment">// TODO 3: commit once per batch without blocking the loop</span>
+    throw new UnsupportedOperationException("TODO");
+  }
+} catch (WakeupException expectedOnShutdown) {
+  <span class="tok-comment">// Expected signal from shutdown hook</span>
+} finally {
+  <span class="tok-comment">// TODO: last commit (which kind?), then always close the consumer</span>
+}</code></pre>
+
+<pre><code class="language-javascript"><span class="tok-comment">// Node.js KafkaJS — LabFlow Notification Consumer (manual batch commit + DLT + heartbeat + SIGTERM)</span>
+import { Kafka } from 'kafkajs';
+
+const kafka = new Kafka({
+  clientId: 'labflow-notify-worker',
+  brokers: ['127.0.0.1:9092', '127.0.0.1:9094', '127.0.0.1:9096'],
+});
+
+const producer = kafka.producer(); <span class="tok-comment">// Used to forward permanent poison pills to labflow.bookings.dlt</span>
+const consumer = kafka.consumer({
+  groupId: 'labflow-notify-cg',
+  sessionTimeout: 45000,
+  heartbeatInterval: 3000,
+});
+
+await producer.connect();
+await consumer.connect();
+await consumer.subscribe({ topic: 'labflow.bookings', fromBeginning: undefined /* TODO */ });
+
+await consumer.run({
+  autoCommit: false,
+  eachBatchAutoResolve: false,
+  eachBatch: async ({ batch, resolveOffset, heartbeat, isRunning, isStale }) =&gt; {
+    <span class="tok-comment">// TODO 1: stop early when the consumer is no longer running or the batch is stale</span>
+    <span class="tok-comment">// TODO 2: parse and handle each message; send only permanently bad data to labflow.bookings.dlt</span>
+    <span class="tok-comment">// TODO 3: after each message call resolveOffset and heartbeat</span>
+    <span class="tok-comment">// TODO 4: at the end commit the next offset to read (BigInt)</span>
+    throw new Error('TODO eachBatch');
+  },
+});
+
+async function shutdown(signal) {
+  <span class="tok-comment">// TODO: leave the group cleanly, disconnect the producer, then exit</span>
+  throw new Error('TODO shutdown');
+}
+process.on('SIGTERM', () =&gt; shutdown('SIGTERM'));
+process.on('SIGINT', () =&gt; shutdown('SIGINT'));</code></pre>
+</details>
+
+<h4>Common mistakes</h4>
+<ul>
+  <li>Starting more consumers than partitions. The extra pods sit idle and cost money.</li>
+  <li>Committing before processing. A crash in between loses the record without any error.</li>
+  <li>Committing <code>lastOffset</code> instead of <code>lastOffset + 1</code>. The last record is read again after every restart.</li>
+  <li>Raising <code>max.poll.interval.ms</code> to hide slow processing. Lower the batch size first.</li>
+  <li>Sending records to the DLT when the database is only down for a moment. Good data ends up in the wrong place.</li>
+  <li>Giving two pods the same <code>group.instance.id</code>. One of them is fenced out.</li>
+</ul>
+
+<h3>🚀 Stretch challenges</h3>
+<p><strong>Write the Milestone 3 consumer group yourself.</strong> Create <code>labflow/notify-cg.mjs</code>, a simulation of <code>labflow-notify-cg</code> and an independent <code>labflow-analytics-cg</code> on 6 partitions.</p>
+<ul>
+  <li>Every valid event is delivered once (<code>48/48</code>) and notify ends with lag <code>0</code>.</li>
+  <li>One corrupt record sits at the start of <code>P0</code>. With <code>POISON_POLICY=dlt</code> it goes to the DLT and reading continues. With <code>stuck</code> only that partition stops, and the health check says so.</li>
+  <li>One record is not replicated yet. Nobody may read past the High Watermark.</li>
+  <li>Offsets are committed once per batch, so <code>commit RPC</code> stays far below the number of records.</li>
+  <li>The analytics group reads at its own pace without affecting notify.</li>
+</ul>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<ul>
+  <li>Which number may a consumer read up to: the end of the leader log or the High Watermark?</li>
+  <li>When a record cannot be parsed, what must happen to the offset so that the next record can be read?</li>
+  <li>How can you tell a slow partition from a stuck one by looking only at offsets?</li>
+</ul>
+</details>
+
+<details><summary><strong>Hint 2 of 3 — APIs and lessons to reread</strong></summary>
+<p>Use a <code>Map</code> per group for offsets, <code>JSON.parse</code> inside <code>try/catch</code>, and <code>slice</code> to take one batch. Reread <a href="/courses/kafka/learn?lessonSlug=kafka-3-1-consumer-co-ban">Lesson 3.1</a> for corrupt records, <a href="/courses/kafka/learn?lessonSlug=kafka-3-2-consumer-group">Lesson 3.2</a> for assignment, <a href="/courses/kafka/learn?lessonSlug=kafka-3-3-commit-offset">Lesson 3.3</a> for commits and <a href="/courses/kafka/learn?lessonSlug=kafka-3-4-rebalance">Lesson 3.4</a> for static membership.</p>
+</details>
+
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>The event generator, the lag table and the final report are ready. The parts with TODOs are yours, so running it now stops with a <code>TODO</code> error. The hash is a demonstration, not the <code>murmur2</code> of the Java client.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// labflow/notify-cg.mjs</span>
 <span class="tok-comment">// Pure Node.js SIMULATION — not a real Kafka broker.</span>
 <span class="tok-comment">// Milestone 3: LabFlow Notification Consumer Group + independent Analytics + Lag &amp; Offset-Progress Health Check.</span>
 
@@ -8217,22 +8196,19 @@ class MiniTopicBroker {
   }
 
   append(key, rawJson, replicatedToIsr = true) {
-    const p = toyHash(key) % this.logs.length;
-    const offset = this.logs[p].length;
-    this.logs[p].push({ partition: p, offset, key, raw: rawJson });
-    if (replicatedToIsr) this.hw[p] = offset + 1;
-    return { partition: p, offset };
+    <span class="tok-comment">// TODO 1: choose the partition from the key and append with the next offset</span>
+    <span class="tok-comment">// TODO 2: move the High Watermark only when the record is replicated; return { partition, offset }</span>
+    throw new Error('TODO 1-2: append');
   }
 
   getCommitted(groupId, p) {
-    if (!this.offsets.has(groupId)) this.offsets.set(groupId, new Map());
-    const gm = this.offsets.get(groupId);
-    return gm.has(p) ? gm.get(p) : 0; <span class="tok-comment">// auto.offset.reset = earliest</span>
+    <span class="tok-comment">// TODO 3: each group has its own offsets. What does a brand-new group start from?</span>
+    throw new Error('TODO 3: getCommitted');
   }
 
   commit(groupId, p, nextOffset) {
-    if (!this.offsets.has(groupId)) this.offsets.set(groupId, new Map());
-    this.offsets.get(groupId).set(p, nextOffset);
+    <span class="tok-comment">// TODO 4: store the NEXT offset to read for this group and partition</span>
+    throw new Error('TODO 4: commit');
   }
 
   describeGroup(groupId, assignment) {
@@ -8258,10 +8234,9 @@ class MiniTopicBroker {
 }
 
 function cooperativeAssign(partitions, workerIds) {
-  const plan = Object.fromEntries(workerIds.map((w) =&gt; [w, []]));
-  const activeCount = Math.min(partitions, workerIds.length);
-  for (let p = 0; p &lt; partitions; p++) plan[workerIds[p % activeCount]].push(p);
-  return plan;
+  <span class="tok-comment">// TODO 5: spread partitions evenly; with more workers than partitions the extra ones get an empty list</span>
+  <span class="tok-comment">// TODO 6: return { workerId: [partitions] }</span>
+  throw new Error('TODO 5-6: cooperativeAssign');
 }
 
 function main() {
@@ -8303,28 +8278,11 @@ function main() {
         const batch = broker.logs[p].slice(beforeCommitted, Math.min(beforeCommitted + MAX_POLL_RECORDS, hw));
         if (batch.length === 0) continue;
 
-        let nextOffset = beforeCommitted;
-        let blocked = false;
-        for (const rec of batch) {
-          try {
-            const ev = JSON.parse(rec.raw);
-            if (ev.bookingId) notifySent++;
-            nextOffset = rec.offset + 1;
-          } catch {
-            if (POISON_POLICY === 'dlt') {
-              broker.dlt.push({ topic: 'labflow.bookings.dlt', sourcePartition: p, sourceOffset: rec.offset, raw: rec.raw });
-              nextOffset = rec.offset + 1;
-            } else {
-              blocked = true;
-              break;
-            }
-          }
-        }
-        if (nextOffset &gt; beforeCommitted) {
-          broker.commit('labflow-notify-cg', p, nextOffset);
-          commitRpc++;
-        }
-        if (blocked &amp;&amp; nextOffset === beforeCommitted) stalledPartitions.add(p);
+        <span class="tok-comment">// TODO 7: handle the batch record by record: count a valid event in notifySent</span>
+        <span class="tok-comment">// TODO 8: a record that cannot be parsed goes to broker.dlt when POISON_POLICY is 'dlt', otherwise it blocks</span>
+        <span class="tok-comment">// TODO 9: commit once per batch, only if there was progress, and count it in commitRpc</span>
+        <span class="tok-comment">// TODO 10: a partition that is blocked without progress belongs in stalledPartitions</span>
+        throw new Error('TODO 7-10: poll loop');
       }
     }
   }
@@ -8364,8 +8322,12 @@ function main() {
   console.log(&#96;  Rolling restart 15s : rebalance=&#36;{rollingRebalances} (static=&#36;{STATIC_MEMBERSHIP}) | Health check=&#36;{healthStatus}&#96;);
 }
 main();</code></pre>
+</details>
 
-<p>Real output of running <code>node chay/kafka-3-5-lab/03-moc-3-labflow-notify-cg.mjs</code> on the authoring machine (<code>macOS arm64, Node v26.8.1</code>):</p>
+<p>Run it when your parts are ready:</p>
+<pre><code class="language-bash">node labflow/notify-cg.mjs</code></pre>
+
+<p><strong>Reference result</strong> (from an earlier real run, Node.js, macOS arm64; use it to compare, your numbers may differ where the note says so):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 3 — LabFlow Notification Consumer Group (6P, workers=3, poison=dlt, maxPoll=4, static=true) ===
 
@@ -8388,13 +8350,21 @@ Tổng kết Mốc 3:
   Lag &amp; High Watermark: tổng lag notify=0 | bản ghi chờ ISR sau HW=1 (P4@8)
   labflow-analytics-cg: đọc độc lập=17 sự kiện | tổng lag analytics=31 (không ảnh hưởng notify)
   Rolling restart 15s : rebalance=0 (static=true) | Health check=HEALTHY (mọi partition đều tiến offset tới High Watermark)</div>
+<p>The run is deterministic, so every number should match.</p>
+
+<h4>Common mistakes</h4>
+<ul>
+  <li>Committing after every record. It works, but the commit count jumps to one per record.</li>
+  <li>Reading up to the leader log end. The record at <code>P4@8</code> is then delivered although it could still be lost.</li>
+  <li>Marking a partition as stalled when it is only empty.</li>
+</ul>
 
 <p><strong>Why did Notify deliver <code>48/48</code> (<code>lag=0</code>) while Analytics read only <code>17</code> events with <code>lag=31</code>?</strong> In the simulation above, <code>labflow-notify-cg</code> runs 5 <code>poll()</code> rounds and drains all 49 readable records up to the High Watermark (48 valid events + 1 poison pill routed to the DLT), whereas <code>labflow-analytics-cg</code> intentionally runs only <strong>1 short poll round</strong> (taking at most 3 records per partition: <code>6 × 3 = 18</code> offsets, skipping the 1 poison pill at <code>P0@0</code> so <code>17</code> valid events are counted and <code>49 - 18 = 31</code> records remain unread). This <code>lag=31</code> is completely <strong>unrelated to and has zero impact on Notify</strong>, because the two consumer groups track their own independent offsets in <code>__consumer_offsets</code> and consume the same topic at their own pace.</p>
 
 <p><strong>Three optional stretch challenges for strong learners:</strong></p>
 <ul>
-  <li><strong>Stretch 1 — Trigger a live Partition Stall and watch the Cloudflare-style Health Check catch it:</strong> Run <code>POISON_POLICY=stuck node chay/kafka-3-5-lab/03-moc-3-labflow-notify-cg.mjs</code>. Watch <code>P0</code> freeze at <code>CURRENT-OFFSET=0</code> (<code>LAG=13</code>, <code>notify-pod-1 [STALLED]</code>), dropping delivered notifications from <code>48/48</code> down to <code>36/48</code> while <code>Health check</code> flips to <code>UNHEALTHY</code> — even though <code>P1..P5</code> stay at <code>LAG=0</code>!</li>
-  <li><strong>Stretch 2 — Prove the idle-consumer ceiling &amp; dynamic rolling rebalance cost:</strong> Run <code>WORKERS=8 node chay/kafka-3-5-lab/03-moc-3-labflow-notify-cg.mjs</code> to see <code>notify-pod-7</code> and <code>notify-pod-8</code> sit <code>IDLE</code> (<code>consumer thừa=2</code>), then run <code>STATIC_MEMBERSHIP=false node chay/kafka-3-5-lab/03-moc-3-labflow-notify-cg.mjs</code> to compare <code>rebalance=2</code> vs <code>0</code> during a 15-second rolling restart.</li>
+  <li><strong>Stretch 1 — Trigger a live Partition Stall and watch the Cloudflare-style Health Check catch it:</strong> Run <code>POISON_POLICY=stuck node labflow/notify-cg.mjs</code>. Watch <code>P0</code> freeze at <code>CURRENT-OFFSET=0</code> (<code>LAG=13</code>, <code>notify-pod-1 [STALLED]</code>), dropping delivered notifications from <code>48/48</code> down to <code>36/48</code> while <code>Health check</code> flips to <code>UNHEALTHY</code> — even though <code>P1..P5</code> stay at <code>LAG=0</code>!</li>
+  <li><strong>Stretch 2 — Prove the idle-consumer ceiling &amp; dynamic rolling rebalance cost:</strong> Run <code>WORKERS=8 node labflow/notify-cg.mjs</code> to see <code>notify-pod-7</code> and <code>notify-pod-8</code> sit <code>IDLE</code> (<code>consumer thừa=2</code>), then run <code>STATIC_MEMBERSHIP=false node labflow/notify-cg.mjs</code> to compare <code>rebalance=2</code> vs <code>0</code> during a 15-second rolling restart.</li>
   <li><strong>Stretch 3 — Live 2-group &amp; lag drill on your local Docker Kafka 4.4.0 cluster:</strong> Create <code>labflow.bookings</code> with <code>6</code> partitions, produce 30 keyed events using your Milestone 2 producer, start two terminal windows running your consumer under <code>labflow-notify-cg</code>, watch <code>kafka-consumer-groups.sh --describe --group labflow-notify-cg --members --verbose</code> show <code>3</code> partitions each, then launch a 7th consumer to confirm it gets <code>0</code> partitions, and launch a separate terminal with <code>labflow-analytics-cg</code> to verify both groups track independent <code>CURRENT-OFFSET</code> and <code>LAG</code> columns.</li>
 </ul>
 
@@ -8402,11 +8372,11 @@ Tổng kết Mốc 3:
 <div class="callout ok">
   <ol>
     <li>Run the starter file unchanged: <code>node chay/kafka-3-5-lab/01-khoi-dau-lab-3.mjs</code>. Confirm it starts with <code>[MÔ PHỎNG — không phải Kafka thật]</code> and fails all 4 checks (<code>0/4</code>).</li>
-    <li>Edit only the 4 <code>TODO</code> blocks in <code>01-khoi-dau-lab-3.mjs</code> (before reading <code>02-loi-giai-lab-3.mjs</code>). Deliberately test two intermediate traps: (a) flip only <code>autoOffsetReset: 'earliest'</code> to watch Check 1 stall at offset <code>4</code> (<code>vòng kẹt=4 | lag cuối=8</code>), and (b) set <code>assignmentStrategy: 'round-robin'</code> to watch Check 2 fail on <code>đổi chủ khi rời=8</code> — then fix all 4 blocks to reach <code>4/4 kiểm tra ĐẠT</code>.</li>
-    <li>Run <code>03-moc-3-labflow-notify-cg.mjs</code> four ways and compare the numbers: default (<code>đã gửi=48/48</code>, <code>tổng lag notify=0</code>, <code>HEALTHY</code>), <code>POISON_POLICY=stuck</code> (<code>đã gửi=36/48</code>, <code>P0 LAG=13 [STALLED]</code>, <code>UNHEALTHY</code>), <code>WORKERS=8</code> (<code>consumer thừa=2</code>: <code>notify-pod-7</code> &amp; <code>notify-pod-8 IDLE</code>), and <code>STATIC_MEMBERSHIP=false</code> (<code>rebalance=2</code> vs <code>0</code>).</li>
-    <li>Adapt <code>03-moc-3-labflow-notify-cg.mjs</code> to your registered capstone theme, write <code>docs/milestone-3-consumer-spec.md</code> and <code>docs/milestone-3-proof.txt</code>, commit them to your project repository, and create Git tag <code>milestone-3</code>.</li>
+    <li>Edit only the 4 <code>TODO</code> blocks in <code>01-khoi-dau-lab-3.mjs</code>. Deliberately test two intermediate traps: (a) flip only <code>autoOffsetReset: 'earliest'</code> to watch Check 1 stall at offset <code>4</code> (<code>vòng kẹt=4 | lag cuối=8</code>), and (b) set <code>assignmentStrategy: 'round-robin'</code> to watch Check 2 fail on <code>đổi chủ khi rời=8</code> — then fix all 4 blocks to reach <code>4/4 kiểm tra ĐẠT</code>.</li>
+    <li>Finish your consumer group, then run <code>labflow/notify-cg.mjs</code> four ways and compare the numbers: default (<code>đã gửi=48/48</code>, <code>tổng lag notify=0</code>, <code>HEALTHY</code>), <code>POISON_POLICY=stuck</code> (<code>đã gửi=36/48</code>, <code>P0 LAG=13 [STALLED]</code>, <code>UNHEALTHY</code>), <code>WORKERS=8</code> (<code>consumer thừa=2</code>: <code>notify-pod-7</code> &amp; <code>notify-pod-8 IDLE</code>), and <code>STATIC_MEMBERSHIP=false</code> (<code>rebalance=2</code> vs <code>0</code>).</li>
+    <li>Adapt <code>labflow/notify-cg.mjs</code> to your registered capstone theme, write <code>docs/milestone-3-consumer-spec.md</code> and <code>docs/milestone-3-proof.txt</code>, commit them to your project repository, and create Git tag <code>milestone-3</code>.</li>
   </ol>
-  <p><strong>Done when:</strong> your modified <code>01-khoi-dau-lab-3.mjs</code> prints <code>TỔNG KẾT LAB 3: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 3 = 10.0)</code>, you observed both the <code>POISON_POLICY=stuck</code> stall (<code>LAG=13</code>, <code>UNHEALTHY</code>) and <code>WORKERS=8</code> idle pods on <code>03-moc-3-labflow-notify-cg.mjs</code>, and your capstone repo has tag <code>milestone-3</code> with spec and proof files.</p>
+  <p><strong>Done when:</strong> your modified <code>01-khoi-dau-lab-3.mjs</code> prints <code>TỔNG KẾT LAB 3: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 3 = 10.0)</code>, you observed both the <code>POISON_POLICY=stuck</code> stall (<code>LAG=13</code>, <code>UNHEALTHY</code>) and <code>WORKERS=8</code> idle pods on <code>labflow/notify-cg.mjs</code>, and your capstone repo has tag <code>milestone-3</code> with spec and proof files.</p>
 </div>
 
 <h3>🗂 Key terms</h3>
@@ -8860,24 +8830,19 @@ TỔNG KẾT LAB 3: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Tưởng <code>KafkaJS</code> trên Node.js hoạt động y hệt <code>KafkaConsumer</code> Java chính thức ở khoản heartbeat, commit và static membership.</strong> Trước khi chép nguyên cấu hình Java sang Node.js, hãy nhớ ba điểm khác biệt cốt tử đã học ở <a href="/courses/kafka/learn?lessonSlug=kafka-3-3-commit-offset">Bài 3.3</a> và <a href="/courses/kafka/learn?lessonSlug=kafka-3-4-rebalance">Bài 3.4</a>: (1) <code>KafkaConsumer</code> Java có <em>luồng nền heartbeat riêng</em> (tách khỏi vòng <code>poll()</code> cho tới khi quá <code>max.poll.interval.ms</code>), còn <code>KafkaJS</code> <strong>không có bộ đếm giờ heartbeat chạy nền</strong> — cả lệnh <code>await</code> I/O chậm trong <code>eachMessage</code> lẫn tác vụ CPU nghẽn event loop quá <code>sessionTimeout</code> đều làm consumer bị đá khỏi nhóm (hãy dùng <code>eachBatch</code> + gọi định kỳ <code>await heartbeat()</code> + kiểm tra <code>isStale()</code>); (2) Java mặc định <code>enable.auto.commit=true</code> hẹn giờ mỗi 5 giây bên trong <code>poll()</code>, còn <code>KafkaJS</code> đánh dấu (<code>resolve</code>) offset trong RAM sau mỗi <code>eachMessage</code> và commit ở cuối lô đã fetch (hoặc commit thêm giữa lô nếu bạn đặt <code>autoCommitInterval</code> / <code>autoCommitThreshold</code>); và (3) <code>KafkaJS</code> <strong>không</strong> hỗ trợ Static Group Membership KIP-345 (<code>group.instance.id</code>) — nếu đội Node.js cần thành viên tĩnh, heartbeat chuẩn <code>librdkafka</code> hay tính năng giao thức mới, hãy đánh giá <code>@confluentinc/kafka-javascript</code> và luôn kiểm tra tình trạng bảo trì của thư viện trên GitHub/npm trước khi đưa lên production.</p></div>
 
 <h3>3. Gợi ý theo 3 bậc (tự làm trước, kẹt mới đọc tiếp)</h3>
-<p>Hãy tự sửa cả 4 khối <code>TODO</code> trong <code>01-khoi-dau-lab-3.mjs</code> trước. Dùng bản đồ lần dấu bên dưới để mở lại đúng bài học Chương 3 nếu cần, rồi chỉ mở dần Bậc 1 → Bậc 2 → Bậc 3 khi thật sự bí:</p>
+<p>Hãy sửa trên một bản sao của tệp khởi đầu và tự làm các khối TODO trước. Kẹt ở đâu thì mở từng nấc một, đừng mở cả ba cùng lúc.</p>
 
-<div class="lz-map">
-  <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 1 → Bài 3.1 (Poll Loop, Deserializer &amp; Reset)</div><div class="lz-nsub">Một luồng <code>poll()</code> cho mỗi consumer, dùng <code>earliest</code> cho nhóm mới, cách ly Poison Pill sang DLT + <code>seek</code> qua nó, tắt êm bằng <code>wakeup()</code> + <code>close()</code>.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 2 → Bài 3.2 (Consumer Group &amp; Assignor)</div><div class="lz-nsub">Chỉnh số consumer khớp số partition (không dư pod ngồi chơi, kịp SLA), chọn assignor vừa cân đều vừa giữ chủ cũ, tách riêng <code>group.id</code> theo từng dịch vụ nghiệp vụ.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 3 → Bài 3.3 (Commit thủ công &amp; Tắt êm Hybrid)</div><div class="lz-nsub">Tắt auto-commit, commit sau khi xử lý xong cả lô (không commit từng bản ghi ở đường tải cao), tuân thủ quy tắc <code>lastOffset + 1</code>, gọi <code>commitSync()</code> khi revoke/close.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 4 → Bài 3.4 (Rebalance &amp; Static Membership)</div><div class="lz-nsub">Tránh Eager Stop-the-World, hạ <code>max.poll.records</code> xuống dưới ngưỡng gãy <code>floor(300000 / 800) = 375</code>, bật mã tĩnh <code>group.instance.id</code> duy nhất trong giới hạn <code>session.timeout.ms</code>.</div></div></div>
-</div>
-
-<p><strong>💡 Gợi ý Bậc 1 — Hướng tư duy kỹ sư (chưa lộ giá trị cụ thể):</strong></p>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
 <ul>
   <li><strong>TODO 1:</strong> Tuyệt đối không dùng chung một <code>KafkaConsumer</code> giữa nhiều luồng. Cấp cho nhóm thông báo mới tinh chính sách reset đọc từ offset 0 (nhớ Luật vàng: nhóm cũ đã có offset không hề bị ảnh hưởng), bắt lỗi giải tuần tự hoá vĩnh viễn để đẩy sang DLT và nhích offset tiếp, và luôn đánh thức/đóng êm khi nhận <code>SIGTERM</code>.</li>
   <li><strong>TODO 2:</strong> Trên <code>6</code> partition, mỗi partition <code>20</code> sự kiện với tốc độ <code>5</code> sự kiện/tick, kể cả chạy <code>5</code> consumer vẫn có một consumer ôm <code>2</code> partition (tốn <code>8</code> tick) — chỉ khi số consumer bằng đúng số partition mới xả xong trong <code>4</code> tick với <code>0</code> pod thừa. Chọn bộ phân chia có độ lệch đa-topic bằng 0 <em>và</em> giữ nguyên chủ cũ khi có thành viên rời đi, đồng thời không bao giờ dùng chung <code>group.id</code> giữa hai dịch vụ khác nghiệp vụ.</li>
   <li><strong>TODO 3:</strong> Tắt auto-commit chạy ngầm, chọn chiến lược commit thủ công sau lô (0 mất dữ liệu, ít lượt RPC commit tới broker — phần chống trùng để Chương 4 xử lý), nhớ Kafka lưu offset <em>kế tiếp</em> sẽ đọc (<code>+ 1</code>), và luôn chốt bước thu hồi/tắt máy bằng commit đồng bộ có tự thử lại.</li>
   <li><strong>TODO 4:</strong> Thay rebalance kiểu Eager bằng giao thức hợp tác tăng dần (hoặc giao thức <code>consumer</code> phía server từ Kafka 4.0+), hạ <code>max.poll.records</code> sao cho thời gian xử lý một lô nằm gọn dưới <code>max.poll.interval.ms</code> (chừa biên an toàn cho lúc mạng chậm — không nới <code>max.poll.interval.ms</code>), và cấp cho mỗi pod một <code>group.instance.id</code> tĩnh <em>duy nhất</em> để cú restart 15 giây lọt gọn trong <code>session.timeout.ms</code> 45 giây.</li>
 </ul>
+</details>
 
-<p><strong>💡 Gợi ý Bậc 2 — Bảng ánh xạ chính xác giữa biến mô phỏng và cấu hình Apache Kafka 4.x thật:</strong></p>
+<details><summary><strong>Gợi ý nấc 2/3 — khoá cấu hình cần dùng và bài cần ôn</strong></summary>
+<p>Kiểm tra 1 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-3-1-consumer-co-ban">Bài 3.1</a>, Kiểm tra 2 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-3-2-consumer-group">Bài 3.2</a>, Kiểm tra 3 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-3-3-commit-offset">Bài 3.3</a>, Kiểm tra 4 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-3-4-rebalance">Bài 3.4</a>. Các trường ứng với cấu hình Kafka 4.x thật như sau:</p>
 <table>
   <thead>
     <tr>
@@ -8898,14 +8863,37 @@ TỔNG KẾT LAB 3: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <tr><td><code>staticGroupInstanceId</code> &amp; <code>sessionTimeoutMs</code></td><td><code>group.instance.id</code> (KIP-345) / <code>session.timeout.ms</code> / <code>heartbeat.interval.ms</code></td><td>Mặc định: không đặt, <code>45000</code> ms, <code>3000</code> ms; gán mã cố định duy nhất theo từng pod (vd số thứ tự StatefulSet) để rolling restart ngắn gây <code>0</code> rebalance.</td></tr>
   </tbody>
 </table>
+</details>
 
-<p><strong>💡 Gợi ý Bậc 3 — Danh sách gần lời giải (chỉ đọc nếu chạy vẫn FAIL):</strong></p>
-<ul>
-  <li><strong>TODO 1:</strong> Đặt <code>autoOffsetReset: 'earliest'</code>, <code>poisonPillPolicy: 'dlt-and-seek'</code>, <code>multiThreadPoll: false</code> và <code>gracefulWakeupClose: true</code>.</li>
-  <li><strong>TODO 2:</strong> Đặt <code>partitions: 6</code>, <code>notifyConsumers: 6</code>, <code>assignmentStrategy: 'cooperative-sticky'</code> và <code>analyticsGroupId: 'labflow-analytics-cg'</code> (bất kỳ chuỗi khác rỗng nào khác với <code>'labflow-notify-cg'</code>).</li>
-  <li><strong>TODO 3:</strong> Đặt <code>enableAutoCommit: false</code>, <code>commitTiming: 'after-batch'</code>, <code>commitNextOffsetPlusOne: true</code> và <code>syncCommitOnRevokeAndClose: true</code>.</li>
-  <li><strong>TODO 4:</strong> Đặt <code>rebalanceProtocol: 'cooperative-sticky'</code> (hoặc <code>'consumer'</code>), <code>maxPollRecords: 50</code> (mọi số nguyên từ <code>1</code> tới <code>375</code> đều qua toán, chọn <code>50</code> cho biên an toàn đẹp ở mức <code>40000 ms</code>), <code>maxPollIntervalMs: 300000</code>, <code>staticGroupInstanceId: true</code>, <code>uniqueInstanceIds: true</code> và <code>sessionTimeoutMs: 45000</code>.</li>
-</ul>
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Khung dưới đây đúng hình dạng nhưng chưa có quyết định nào. Thay từng <code>undefined</code> bằng giá trị của bạn và giải thích được mỗi giá trị trong một câu. Để nguyên thì các kiểm tra không đạt.</p>
+<pre><code class="language-javascript">const BASIC_CONSUMER_CONFIG = {
+  autoOffsetReset: undefined, <span class="tok-comment">// TODO: nhóm mới tinh cũng phải thấy sự kiện cũ: 'latest' | 'earliest' | 'none'</span>
+  poisonPillPolicy: undefined, <span class="tok-comment">// TODO: một bản ghi hỏng không được chặn cả partition: 'rethrow-stuck' | 'dlt-and-seek'</span>
+  multiThreadPoll: undefined, <span class="tok-comment">// TODO: hai luồng có được dùng chung một KafkaConsumer không?</span>
+  gracefulWakeupClose: undefined, <span class="tok-comment">// TODO: nhận SIGTERM thì phải làm gì?</span>
+};
+const GROUP_CONFIG = {
+  partitions: 6,                      <span class="tok-comment">// Keep 6 partitions for labflow.bookings</span>
+  notifyConsumers: undefined, <span class="tok-comment">// TODO: không pod nào ngồi chơi, và xả hết partition kịp giờ</span>
+  assignmentStrategy: undefined, <span class="tok-comment">// TODO: vừa cân vừa giữ chủ cũ: 'range' | 'round-robin' | 'cooperative-sticky'</span>
+  analyticsGroupId: undefined, <span class="tok-comment">// TODO: hai dịch vụ có được chung một group.id không?</span>
+};
+const COMMIT_CONFIG = {
+  enableAutoCommit: undefined, <span class="tok-comment">// TODO: ai quyết định khi nào một bản ghi được coi là xong?</span>
+  commitTiming: undefined, <span class="tok-comment">// TODO: 'before-process' | 'after-batch' | 'after-each-record'</span>
+  commitNextOffsetPlusOne: undefined, <span class="tok-comment">// TODO: Kafka lưu offset nào: cái vừa đọc hay cái sẽ đọc kế tiếp?</span>
+  syncCommitOnRevokeAndClose: undefined, <span class="tok-comment">// TODO: lời gọi commit nào có tự thử lại?</span>
+};
+const REBALANCE_CONFIG = {
+  rebalanceProtocol: undefined, <span class="tok-comment">// TODO: thêm pod có phải dừng mọi consumer không? 'eager' | 'cooperative-sticky' | 'consumer'</span>
+  maxPollRecords: undefined, <span class="tok-comment">// TODO: số bản ghi x 800 ms phải nằm gọn trong maxPollIntervalMs</span>
+  maxPollIntervalMs: 300000,          <span class="tok-comment">// Kafka 4.x default = 300000ms (LabFlow guardrail &lt;= 300000)</span>
+  staticGroupInstanceId: undefined, <span class="tok-comment">// TODO: restart 15 giây có nên gây rebalance không?</span>
+  uniqueInstanceIds: undefined, <span class="tok-comment">// TODO: hai pod có được dùng cùng một ID không?</span>
+  sessionTimeoutMs: 45000,            <span class="tok-comment">// Kafka 4.x default = 45000ms (LabFlow guardrail 30000..60000)</span>
+};</code></pre>
+</details>
 
 <h3>4. Rubric chấm điểm Lab 3 (tổng 10 điểm)</h3>
 <table>
@@ -9029,7 +9017,7 @@ TỔNG KẾT LAB 3: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
   <p><strong>🎯 Đạt khi (tiêu chí hoàn thành Mốc dự án 3):</strong></p>
   <ul>
     <li>Tệp <code>01-khoi-dau-lab-3.mjs</code> bạn tự sửa in ra đúng <code>TỔNG KẾT LAB 3: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 3 = 10.0)</code>.</li>
-    <li>Consumer Group Mốc 3 của bạn (<code>03-moc-3-labflow-notify-cg.mjs</code> chỉnh theo đề tài riêng) xử lý trọn <code>48/48</code> sự kiện hợp lệ với <code>lag=0</code>, cách ly Poison Pill sang DLT, chứng minh Analytics đọc độc lập, và bắt được rõ trạng thái <code>[STALLED]</code> + <code>UNHEALTHY</code> khi chạy với <code>POISON_POLICY=stuck</code>.</li>
+    <li>Consumer Group Mốc 3 của bạn (<code>labflow/notify-cg.mjs</code>, chỉnh theo đề tài riêng) xử lý trọn <code>48/48</code> sự kiện hợp lệ với <code>lag=0</code>, cách ly Poison Pill sang DLT, chứng minh Analytics đọc độc lập, và bắt được rõ trạng thái <code>[STALLED]</code> + <code>UNHEALTHY</code> khi chạy với <code>POISON_POLICY=stuck</code>.</li>
     <li>Hai tệp <code>docs/milestone-3-consumer-spec.md</code> và <code>docs/milestone-3-proof.txt</code> đã được commit vào kho Git dưới nhãn <code>milestone-3</code>, kèm mã client thật và nhật ký chạy <code>kafka-consumer-groups.sh --describe</code> trên máy bạn.</li>
   </ul>
 </div>
@@ -9086,43 +9074,26 @@ TỔNG KẾT LAB 3: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <br /><em>Lỗi hay gặp:</em> Bật Static Membership nhưng gán cứng cùng một <code>group.instance.id</code> cho mọi pod, hoặc quên rằng <code>max.poll.interval.ms</code> vẫn còn hiệu lực dưới KIP-848.</li>
 </ol>
 
-<h3>✅ Lời giải tham khảo (làm xong mới đọc)</h3>
-<p>Trong tệp <code>chay/kafka-3-5-lab/02-loi-giai-lab-3.mjs</code>, khung chấm điểm giữ nguyên 100% như tệp khởi đầu — chỉ 4 khối cấu hình <code>TODO</code> thay đổi:</p>
+<h3>✅ Tự kiểm: yêu cầu, tiêu chí đạt và lỗi hay gặp</h3>
+<p>LabFlow là dự án của chính bạn, nên bài này chỉ đưa yêu cầu, con số tham khảo và gợi ý, không đưa lời giải hoàn chỉnh. Bằng chứng bạn làm được là một lần chạy trên máy bạn đạt đủ các tiêu chí bên dưới.</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-3-5-lab/02-loi-giai-lab-3.mjs (4 khối cấu hình đã sửa đúng)</span>
-const BASIC_CONSUMER_CONFIG = {
-  autoOffsetReset: 'earliest',
-  poisonPillPolicy: 'dlt-and-seek',
-  multiThreadPoll: false,
-  gracefulWakeupClose: true,
-};
+<h4>Yêu cầu và tiêu chí đạt</h4>
+<table>
+  <thead><tr><th>Kiểm tra</th><th>Yêu cầu</th><th>Đạt khi báo cáo in</th></tr></thead>
+  <tbody>
+    <tr><td>Kiểm tra 1</td><td>Không bỏ sót lịch sử, một bản ghi hỏng không chặn partition, tắt êm</td><td>bỏ sót <code>0</code>, hợp lệ <code>11/11</code>, <code>DLT=1</code>, lag cuối <code>0</code>, chờ LeaveGroup <code>0ms</code></td></tr>
+    <tr><td>Kiểm tra 2</td><td>Không consumer nào ngồi chơi, xả hết tồn đọng kịp giờ, ít đổi chủ, hai nhóm độc lập</td><td><code>IDLE=0</code>, tối đa <code>4</code> tick, lệch <code>0</code>, cả hai nhóm <code>24/24</code></td></tr>
+    <tr><td>Kiểm tra 3</td><td>Sập không mất dữ liệu, ít lượt commit, đúng offset, thu hồi sạch</td><td>mất <code>0</code>, ít RPC, lệch off-by-one <code>0</code>, thu hồi không trùng</td></tr>
+    <tr><td>Kiểm tra 4</td><td>Thêm pod không làm cả nhóm dừng, một lô nằm gọn trong hạn poll, restart ngắn không gây rebalance</td><td>thông lượng trên <code>0</code>, thời gian lô dưới <code>300000ms</code>, <code>rebalance=0</code></td></tr>
+  </tbody>
+</table>
 
-const GROUP_CONFIG = {
-  partitions: 6,
-  notifyConsumers: 6,
-  assignmentStrategy: 'cooperative-sticky',
-  analyticsGroupId: 'labflow-analytics-cg',
-};
+<p>Chạy bản bạn đã sửa. Bộ chấm nằm sẵn trong tệp khởi đầu:</p>
+<pre><code class="language-bash">node chay/kafka-3-5-lab/01-khoi-dau-lab-3.mjs</code></pre>
 
-const COMMIT_CONFIG = {
-  enableAutoCommit: false,
-  commitTiming: 'after-batch',
-  commitNextOffsetPlusOne: true,
-  syncCommitOnRevokeAndClose: true,
-};
-
-const REBALANCE_CONFIG = {
-  rebalanceProtocol: 'cooperative-sticky',
-  maxPollRecords: 50,
-  maxPollIntervalMs: 300000,
-  staticGroupInstanceId: true,
-  uniqueInstanceIds: true,
-  sessionTimeoutMs: 45000,
-};</code></pre>
-
-<p>Output chạy thật khi gõ <code>node chay/kafka-3-5-lab/02-loi-giai-lab-3.mjs</code> trên máy soạn (<code>macOS arm64, Node v26.8.1</code>):</p>
+<p><strong>Kết quả tham khảo</strong> (lấy từ một lần chạy thật trước đó, Node.js, macOS arm64; dùng để so, số của bạn có thể khác ở chỗ có ghi chú):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
-=== Lab 3 (Lời giải): Kiểm toán tầng Consumer LabFlow Chương 3 (Ticket LF-301) ===
+=== Lab 3 (Khởi đầu): Kiểm toán tầng Consumer LabFlow Chương 3 (Ticket LF-301) ===
 
 [PASS] Kiểm tra 1 (Bài 3.1 — Poll loop, Deserializer, Reset &amp; Tắt êm)
        lỗi đa luồng=none | bỏ sót lịch sử=0 | hợp lệ=11/11 | DLT=1 | vòng kẹt=0 | lag cuối=0 | chờ LeaveGroup=0ms
@@ -9134,157 +9105,7 @@ const REBALANCE_CONFIG = {
        thu hồi lúc scale=2/8 (min thông lượng=60/tick) | lô=40000ms/300000ms (bị đá=0, CommitFailed=0) | rolling deploy rebalance=0 (fenced=0)
 
 TỔNG KẾT LAB 3: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 3 = 10.0)</div>
-
-<p><strong>Consumer Kafka 4.4.0 thật tương đương — Java (<code>kafka-clients</code>)</strong> (đoạn này không chạy trong bài — cần cụm 3 broker Kafka 4.4.0 Docker Compose dựng ở <a href="/courses/kafka/learn?lessonSlug=kafka-1-5-lab">Lab 1.5</a> trên các cổng <code>9092,9094,9096</code> và thư viện <code>org.apache.kafka:kafka-clients</code>; hành vi tương đương đã chạy ở các mô phỏng phía trên):</p>
-
-<pre><code class="language-java"><span class="tok-comment">// Java kafka-clients — LabFlow Notification Consumer (Hybrid commit + CooperativeSticky + Static ID + wakeup)</span>
-Properties props = new Properties();
-props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, "127.0.0.1:9092,127.0.0.1:9094,127.0.0.1:9096");
-props.put(ConsumerConfig.GROUP_ID_CONFIG, "labflow-notify-cg");
-props.put(ConsumerConfig.GROUP_INSTANCE_ID_CONFIG, System.getenv().getOrDefault("POD_NAME", "notify-pod-1"));
-props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
-props.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
-props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
-props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
-props.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, 50);
-props.put(ConsumerConfig.MAX_POLL_INTERVAL_MS_CONFIG, 300_000);
-props.put(ConsumerConfig.SESSION_TIMEOUT_MS_CONFIG, 45_000);
-props.put(ConsumerConfig.HEARTBEAT_INTERVAL_MS_CONFIG, 3_000);
-props.put(ConsumerConfig.PARTITION_ASSIGNMENT_STRATEGY_CONFIG,
-    CooperativeStickyAssignor.class.getName());
-<span class="tok-comment">// Lưu ý: nếu bật group.protocol=consumer của Kafka 4.0+ (KIP-848), hãy XOÁ 3 dòng partition.assignment.strategy,</span>
-<span class="tok-comment">// session.timeout.ms và heartbeat.interval.ms (được broker quản lý phía server).</span>
-
-KafkaConsumer&lt;String, String&gt; consumer = new KafkaConsumer&lt;&gt;(props);
-Map&lt;TopicPartition, OffsetAndMetadata&gt; processedOffsets = new HashMap&lt;&gt;();
-Thread mainThread = Thread.currentThread();
-
-Runtime.getRuntime().addShutdownHook(new Thread(() -&gt; {
-  consumer.wakeup();
-  try { mainThread.join(10_000); } catch (InterruptedException ignored) {}
-}));
-
-ConsumerRebalanceListener listener = new ConsumerRebalanceListener() {
-  @Override
-  public void onPartitionsRevoked(Collection&lt;TopicPartition&gt; revoked) {
-    Map&lt;TopicPartition, OffsetAndMetadata&gt; toCommit = new HashMap&lt;&gt;();
-    for (TopicPartition tp : revoked) {
-      OffsetAndMetadata meta = processedOffsets.get(tp);
-      if (meta != null) toCommit.put(tp, meta);
-    }
-    if (!toCommit.isEmpty()) {
-      try {
-        consumer.commitSync(toCommit);
-        for (TopicPartition tp : revoked) processedOffsets.remove(tp);
-      } catch (RebalanceInProgressException ex) {
-        <span class="tok-comment">// Giữ lại processedOffsets tới cơ hội retry/commit kế tiếp (Bài 3.4)</span>
-      }
-    }
-  }
-  @Override
-  public void onPartitionsLost(Collection&lt;TopicPartition&gt; lost) {
-    for (TopicPartition tp : lost) processedOffsets.remove(tp);
-  }
-  @Override
-  public void onPartitionsAssigned(Collection&lt;TopicPartition&gt; assigned) {}
-};
-
-try {
-  consumer.subscribe(List.of("labflow.bookings"), listener);
-  while (true) {
-    ConsumerRecords&lt;String, String&gt; records = consumer.poll(Duration.ofMillis(500));
-    for (ConsumerRecord&lt;String, String&gt; rec : records) {
-      TopicPartition tp = new TopicPartition(rec.topic(), rec.partition());
-      if (!isValidJson(rec.value())) {
-        sendToDlt("labflow.bookings.dlt", rec); <span class="tok-comment">// Poison Pill vĩnh viễn -&gt; đẩy sang DLT</span>
-      } else {
-        sendStudentNotification(rec.value());   <span class="tok-comment">// Nếu lỗi tạm thời: seek(tp, rec.offset()) + backoff/pause()</span>
-      }
-      processedOffsets.put(tp, new OffsetAndMetadata(rec.offset() + 1)); <span class="tok-comment">// Quy tắc offset KẾ TIẾP (+1)</span>
-    }
-    if (!processedOffsets.isEmpty()) {
-      consumer.commitAsync(new HashMap&lt;&gt;(processedOffsets), (offsets, ex) -&gt; {
-        if (ex != null) System.err.println("Cảnh báo commitAsync: " + ex.getMessage());
-      });
-    }
-  }
-} catch (WakeupException expectedOnShutdown) {
-  <span class="tok-comment">// Tín hiệu kỳ vọng từ shutdown hook khi tắt êm</span>
-} finally {
-  try {
-    if (!processedOffsets.isEmpty()) consumer.commitSync(processedOffsets);
-  } finally {
-    consumer.close(); <span class="tok-comment">// Gửi LeaveGroup (thành viên động) hoặc đóng êm</span>
-  }
-}</code></pre>
-
-<p><strong>Consumer gửi thông báo Node.js thật tương đương (<code>KafkaJS</code>) trên cụm 3 broker Lab 1.5</strong> (đoạn này không chạy trong bài — cần gói <code>kafkajs</code> và cụm 3 broker Kafka 4.4.0 trên máy bạn; dùng <code>eachBatch</code> với <code>autoCommit: false</code>, gọi tường minh <code>resolveOffset()</code> + <code>heartbeat()</code> + <code>isStale()</code> + <code>commitOffsets()</code> theo chuẩn <code>BigInt + 1n</code>; lưu ý <code>KafkaJS</code> không hỗ trợ static membership <code>group.instance.id</code> hay luồng heartbeat nền — hãy đánh giá <code>@confluentinc/kafka-javascript</code> cho hệ production cần các tính năng đó):</p>
-
-<pre><code class="language-javascript"><span class="tok-comment">// Node.js KafkaJS — LabFlow Notification Consumer (commit thủ công theo lô + DLT + heartbeat + SIGTERM)</span>
-import { Kafka } from 'kafkajs';
-
-const kafka = new Kafka({
-  clientId: 'labflow-notify-worker',
-  brokers: ['127.0.0.1:9092', '127.0.0.1:9094', '127.0.0.1:9096'],
-});
-
-const producer = kafka.producer(); <span class="tok-comment">// Dùng để đẩy poison pill vĩnh viễn sang labflow.bookings.dlt</span>
-const consumer = kafka.consumer({
-  groupId: 'labflow-notify-cg',
-  sessionTimeout: 45000,
-  heartbeatInterval: 3000,
-});
-
-await producer.connect();
-await consumer.connect();
-await consumer.subscribe({ topic: 'labflow.bookings', fromBeginning: true });
-
-await consumer.run({
-  autoCommit: false,
-  eachBatchAutoResolve: false,
-  eachBatch: async ({ batch, resolveOffset, heartbeat, isRunning, isStale }) =&gt; {
-    let lastProcessedOffset = null;
-    for (const message of batch.messages) {
-      if (!isRunning() || isStale()) break;
-      const raw = message.value ? message.value.toString('utf8') : '';
-      try {
-        const event = JSON.parse(raw);
-        await sendNotification(event);
-      } catch (err) {
-        if (err instanceof SyntaxError) {
-          <span class="tok-comment">// Poison Pill vĩnh viễn -&gt; cách ly sang DLT để partition không bao giờ bị kẹt</span>
-          await producer.send({
-            topic: 'labflow.bookings.dlt',
-            messages: [{ key: message.key, value: message.value }],
-          });
-        } else {
-          <span class="tok-comment">// Lỗi downstream tạm thời -&gt; không commit offset này; để lô thử lại hoặc seek/pause</span>
-          throw err;
-        }
-      }
-      resolveOffset(message.offset); <span class="tok-comment">// Nhích con trỏ đọc nội bộ</span>
-      lastProcessedOffset = message.offset;
-      await heartbeat();             <span class="tok-comment">// Bắt buộc trong KafkaJS (không có bộ đếm heartbeat nền)</span>
-    }
-
-    if (lastProcessedOffset !== null &amp;&amp; !isStale()) {
-      await consumer.commitOffsets([{
-        topic: batch.topic,
-        partition: batch.partition,
-        offset: (BigInt(lastProcessedOffset) + 1n).toString(), <span class="tok-comment">// Quy tắc offset KẾ TIẾP (+1)</span>
-      }]);
-    }
-  },
-});
-
-async function shutdown(signal) {
-  console.log(&#96;Nhận tín hiệu &#36;{signal} — đang ngắt kết nối consumer êm...&#96;);
-  await consumer.disconnect();
-  await producer.disconnect();
-  process.exit(0);
-}
-process.on('SIGTERM', () =&gt; shutdown('SIGTERM'));
-process.on('SIGINT', () =&gt; shutdown('SIGINT'));</code></pre>
+<p>Thời gian lô ở Kiểm tra 4 phụ thuộc <code>maxPollRecords</code> của bạn. Hai lần trùng sau khi sập ở Kiểm tra 3 là bình thường: giao ít nhất một lần chấp nhận trùng, và Chương 4 sẽ khử nó.</p>
 
 <p><strong>Tạo topic 6 partition + DLT và soi trực tiếp Consumer Lag bằng công cụ CLI chính thức</strong> trên cụm 3 broker Lab 1.5 ở máy bạn (<code>kafka-1:29092</code> — không chạy trong bài; hãy tự chạy trên máy để nhìn các cột thật):</p>
 
@@ -9309,10 +9130,138 @@ docker exec -it kafka-1 /opt/kafka/bin/kafka-consumer-groups.sh &#92;
   --bootstrap-server kafka-1:29092 --describe --group labflow-notify-cg --members --verbose</code></pre>
 <p>Khi chạy bộ lệnh CLI trên ở máy mình, lệnh 2 sẽ in một dòng cho mỗi partition gồm <code>CURRENT-OFFSET</code> (offset kế tiếp bạn đã commit), <code>LOG-END-OFFSET</code> (mốc High Watermark mà consumer đọc được), <code>LAG</code> (<code>LOG-END-OFFSET - CURRENT-OFFSET</code>) và <code>CONSUMER-ID</code>, còn lệnh 3 cho biết nhóm đang <code>Stable</code> (ổn định) hay mắc kẹt ở <code>PreparingRebalance</code> và mỗi thành viên đang giữ những partition nào (phát hiện ngay thành viên thừa mang <code>0</code> partition).</p>
 
-<h3>🚀 Thử thách thêm</h3>
-<p>Sẵn sàng chạy Consumer Group Mốc dự án 3 và tự tay phá thử các kịch bản lỗi chưa? Hãy chạy <code>chay/kafka-3-5-lab/03-moc-3-labflow-notify-cg.mjs</code> — bản mô phỏng thuần Node.js cho <code>labflow-notify-cg</code> + nhóm độc lập <code>labflow-analytics-cg</code> trên <code>6</code> partition, có cài sẵn 1 Poison Pill giữa dòng (rơi tại <code>P0@0</code>, sẽ chặn đứng 3 đơn đặt phòng nếu không cách ly), 1 bản ghi chưa kịp nhân bản nằm sau High Watermark (tại <code>P4@8</code>), bảng đo lag theo từng partition và kiểm tra sức khoẻ tiến độ offset kiểu Cloudflare (lưu ý: tệp dùng hàm băm FNV-1a 32-bit <code>toyHash</code> chỉ để minh hoạ tính chất cùng key cùng partition, không khẳng định số hiệu partition giống hàm <code>murmur2</code> trên Kafka thật):</p>
+<details><summary><strong>Khung client: Java và Node.js (KafkaJS), có TODO</strong></summary>
+<p>Các khung này cần cụm Kafka ở máy bạn và gói client đã cài, nên không chạy khi soạn bài. Mỗi <code>TODO</code> là một quyết định bạn đã đưa ra ở phần mô phỏng.</p>
+<p>KafkaJS không có static membership và không có luồng heartbeat nền, nên phải gọi <code>heartbeat()</code> trong lô. Nếu chọn <code>group.protocol=consumer</code> ở Java, hãy bỏ cấu hình bộ phân chia, session timeout và heartbeat, vì broker tự quản các mục đó.</p>
+<pre><code class="language-java"><span class="tok-comment">// Java kafka-clients — LabFlow Notification Consumer (Hybrid commit + CooperativeSticky + Static ID + wakeup)</span>
+Properties props = new Properties();
+props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, "127.0.0.1:9092,127.0.0.1:9094,127.0.0.1:9096");
+props.put(ConsumerConfig.GROUP_ID_CONFIG, "labflow-notify-cg");
+props.put(ConsumerConfig.GROUP_INSTANCE_ID_CONFIG, null); <span class="tok-comment">// TODO: mã ổn định và duy nhất cho mỗi pod</span>
+props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
+props.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
+props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, null); <span class="tok-comment">// TODO: nhóm mới tinh phải thấy sự kiện cũ</span>
+props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, null); <span class="tok-comment">// TODO: ai quyết định khi nào một bản ghi là xong?</span>
+props.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, null); <span class="tok-comment">// TODO: số bản ghi x thời gian xử lý xấu nhất phải nằm trong hạn poll</span>
+props.put(ConsumerConfig.MAX_POLL_INTERVAL_MS_CONFIG, 300_000);
+props.put(ConsumerConfig.SESSION_TIMEOUT_MS_CONFIG, null); <span class="tok-comment">// TODO: dài hơn một lần restart ngắn</span>
+props.put(ConsumerConfig.HEARTBEAT_INTERVAL_MS_CONFIG, 3_000);
+props.put(ConsumerConfig.PARTITION_ASSIGNMENT_STRATEGY_CONFIG, null); <span class="tok-comment">// TODO: bộ phân chia không bắt mọi người dừng lại</span>
+<span class="tok-comment">// Lưu ý: nếu bật group.protocol=consumer của Kafka 4.0+ (KIP-848), hãy XOÁ 3 dòng partition.assignment.strategy,</span>
+<span class="tok-comment">// session.timeout.ms và heartbeat.interval.ms (được broker quản lý phía server).</span>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-3-5-lab/03-moc-3-labflow-notify-cg.mjs</span>
+KafkaConsumer&lt;String, String&gt; consumer = new KafkaConsumer&lt;&gt;(props);
+Map&lt;TopicPartition, OffsetAndMetadata&gt; processedOffsets = new HashMap&lt;&gt;();
+Thread mainThread = Thread.currentThread();
+
+Runtime.getRuntime().addShutdownHook(new Thread(() -&gt; {
+  <span class="tok-comment">// TODO: làm cho poll() trả về sớm, rồi đợi luồng chính kết thúc</span>
+  throw new UnsupportedOperationException("TODO");
+}));
+
+ConsumerRebalanceListener listener = new ConsumerRebalanceListener() {
+  @Override
+  public void onPartitionsRevoked(Collection&lt;TopicPartition&gt; revoked) {
+    <span class="tok-comment">// TODO: trước khi trả partition, commit đồng bộ phần đã xử lý của RIÊNG các partition đó</span>
+    throw new UnsupportedOperationException("TODO");
+  }
+  @Override
+  public void onPartitionsLost(Collection&lt;TopicPartition&gt; lost) {
+    <span class="tok-comment">// TODO: các partition này đã thuộc về người khác. Bạn còn được commit chúng không?</span>
+    throw new UnsupportedOperationException("TODO");
+  }
+  @Override
+  public void onPartitionsAssigned(Collection&lt;TopicPartition&gt; assigned) {}
+};
+
+try {
+  consumer.subscribe(List.of("labflow.bookings"), listener);
+  while (true) {
+    ConsumerRecords&lt;String, String&gt; records = consumer.poll(Duration.ofMillis(500));
+    <span class="tok-comment">// TODO 1: dữ liệu hỏng vĩnh viễn thì đưa sang DLT; sự cố tạm thời thì không</span>
+    <span class="tok-comment">// TODO 2: ghi lại offset KẾ TIẾP sẽ đọc của từng partition</span>
+    <span class="tok-comment">// TODO 3: commit một lần mỗi lô, không chặn vòng lặp</span>
+    throw new UnsupportedOperationException("TODO");
+  }
+} catch (WakeupException expectedOnShutdown) {
+  <span class="tok-comment">// Tín hiệu kỳ vọng từ shutdown hook khi tắt êm</span>
+} finally {
+  <span class="tok-comment">// TODO: lần commit cuối (loại nào?), rồi luôn đóng consumer</span>
+}</code></pre>
+
+<pre><code class="language-javascript"><span class="tok-comment">// Node.js KafkaJS — LabFlow Notification Consumer (commit thủ công theo lô + DLT + heartbeat + SIGTERM)</span>
+import { Kafka } from 'kafkajs';
+
+const kafka = new Kafka({
+  clientId: 'labflow-notify-worker',
+  brokers: ['127.0.0.1:9092', '127.0.0.1:9094', '127.0.0.1:9096'],
+});
+
+const producer = kafka.producer(); <span class="tok-comment">// Dùng để đẩy poison pill vĩnh viễn sang labflow.bookings.dlt</span>
+const consumer = kafka.consumer({
+  groupId: 'labflow-notify-cg',
+  sessionTimeout: 45000,
+  heartbeatInterval: 3000,
+});
+
+await producer.connect();
+await consumer.connect();
+await consumer.subscribe({ topic: 'labflow.bookings', fromBeginning: undefined /* TODO */ });
+
+await consumer.run({
+  autoCommit: false,
+  eachBatchAutoResolve: false,
+  eachBatch: async ({ batch, resolveOffset, heartbeat, isRunning, isStale }) =&gt; {
+    <span class="tok-comment">// TODO 1: dừng sớm khi consumer không còn chạy hoặc lô đã cũ</span>
+    <span class="tok-comment">// TODO 2: đọc và xử lý từng tin; chỉ đưa dữ liệu hỏng vĩnh viễn sang labflow.bookings.dlt</span>
+    <span class="tok-comment">// TODO 3: sau mỗi tin gọi resolveOffset và heartbeat</span>
+    <span class="tok-comment">// TODO 4: cuối lô, commit offset kế tiếp sẽ đọc (BigInt)</span>
+    throw new Error('TODO eachBatch');
+  },
+});
+
+async function shutdown(signal) {
+  <span class="tok-comment">// TODO: rời nhóm êm, ngắt producer rồi thoát</span>
+  throw new Error('TODO shutdown');
+}
+process.on('SIGTERM', () =&gt; shutdown('SIGTERM'));
+process.on('SIGINT', () =&gt; shutdown('SIGINT'));</code></pre>
+</details>
+
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Chạy nhiều consumer hơn số partition. Pod thừa ngồi chơi mà vẫn tốn tiền.</li>
+  <li>Commit trước khi xử lý. Sập ở giữa là mất bản ghi mà không có lỗi nào.</li>
+  <li>Commit <code>lastOffset</code> thay vì <code>lastOffset + 1</code>. Lần khởi động nào cũng đọc lại bản ghi cuối.</li>
+  <li>Nới <code>max.poll.interval.ms</code> để che việc xử lý chậm. Hãy giảm cỡ lô trước.</li>
+  <li>Đưa bản ghi sang DLT khi database chỉ tắt chốc lát. Dữ liệu tốt bị để nhầm chỗ.</li>
+  <li>Cấp cùng một <code>group.instance.id</code> cho hai pod. Một trong hai sẽ bị loại.</li>
+</ul>
+
+<h3>🚀 Thử thách thêm</h3>
+<p><strong>Tự viết consumer group của Mốc dự án 3.</strong> Tạo <code>labflow/notify-cg.mjs</code>, mô phỏng <code>labflow-notify-cg</code> và một nhóm độc lập <code>labflow-analytics-cg</code> trên 6 partition.</p>
+<ul>
+  <li>Mọi sự kiện hợp lệ được gửi đủ (<code>48/48</code>) và notify kết thúc với lag <code>0</code>.</li>
+  <li>Một bản ghi hỏng nằm đầu <code>P0</code>. Với <code>POISON_POLICY=dlt</code> nó sang DLT và việc đọc tiếp tục. Với <code>stuck</code> chỉ partition đó dừng, và phần kiểm tra sức khoẻ phải báo ra.</li>
+  <li>Có một bản ghi chưa kịp nhân bản. Không ai được đọc quá High Watermark.</li>
+  <li>Commit một lần mỗi lô, nên <code>commit RPC</code> ít hơn hẳn số bản ghi.</li>
+  <li>Nhóm analytics đọc theo tốc độ riêng, không ảnh hưởng notify.</li>
+</ul>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<ul>
+  <li>Consumer được đọc tới đâu: cuối log của leader hay High Watermark?</li>
+  <li>Khi một bản ghi không đọc được, offset phải thế nào để bản ghi sau được đọc?</li>
+  <li>Chỉ nhìn offset, làm sao phân biệt partition chậm với partition bị kẹt?</li>
+</ul>
+</details>
+
+<details><summary><strong>Gợi ý nấc 2/3 — API cần dùng và bài cần ôn</strong></summary>
+<p>Dùng một <code>Map</code> cho mỗi nhóm để giữ offset, <code>JSON.parse</code> trong <code>try/catch</code>, và <code>slice</code> để lấy một lô. Ôn <a href="/courses/kafka/learn?lessonSlug=kafka-3-1-consumer-co-ban">Bài 3.1</a> về bản ghi hỏng, <a href="/courses/kafka/learn?lessonSlug=kafka-3-2-consumer-group">Bài 3.2</a> về phân chia, <a href="/courses/kafka/learn?lessonSlug=kafka-3-3-commit-offset">Bài 3.3</a> về commit và <a href="/courses/kafka/learn?lessonSlug=kafka-3-4-rebalance">Bài 3.4</a> về static membership.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Phần sinh sự kiện, bảng lag và báo cáo cuối đã có sẵn. Các chỗ TODO là phần của bạn, nên chạy ngay bây giờ sẽ dừng ở lỗi <code>TODO</code>. Hàm băm chỉ để minh hoạ, không phải <code>murmur2</code> của client Java.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// labflow/notify-cg.mjs</span>
 <span class="tok-comment">// MÔ PHỎNG thuần Node.js — không phải Kafka broker thật.</span>
 <span class="tok-comment">// Mốc dự án 3: Consumer Group gửi thông báo (labflow-notify-cg) + nhóm Analytics độc lập + đo Consumer Lag &amp; Health Check tiến độ offset.</span>
 
@@ -9341,22 +9290,19 @@ class MiniTopicBroker {
   }
 
   append(key, rawJson, replicatedToIsr = true) {
-    const p = toyHash(key) % this.logs.length;
-    const offset = this.logs[p].length;
-    this.logs[p].push({ partition: p, offset, key, raw: rawJson });
-    if (replicatedToIsr) this.hw[p] = offset + 1;
-    return { partition: p, offset };
+    <span class="tok-comment">// TODO 1: chọn partition từ key và ghi với offset kế tiếp</span>
+    <span class="tok-comment">// TODO 2: chỉ đẩy High Watermark khi bản ghi đã nhân bản; trả về { partition, offset }</span>
+    throw new Error('TODO 1-2: append');
   }
 
   getCommitted(groupId, p) {
-    if (!this.offsets.has(groupId)) this.offsets.set(groupId, new Map());
-    const gm = this.offsets.get(groupId);
-    return gm.has(p) ? gm.get(p) : 0; <span class="tok-comment">// auto.offset.reset = earliest</span>
+    <span class="tok-comment">// TODO 3: mỗi nhóm giữ offset riêng. Nhóm mới tinh bắt đầu từ đâu?</span>
+    throw new Error('TODO 3: getCommitted');
   }
 
   commit(groupId, p, nextOffset) {
-    if (!this.offsets.has(groupId)) this.offsets.set(groupId, new Map());
-    this.offsets.get(groupId).set(p, nextOffset);
+    <span class="tok-comment">// TODO 4: lưu offset KẾ TIẾP sẽ đọc của nhóm và partition này</span>
+    throw new Error('TODO 4: commit');
   }
 
   describeGroup(groupId, assignment) {
@@ -9382,10 +9328,9 @@ class MiniTopicBroker {
 }
 
 function cooperativeAssign(partitions, workerIds) {
-  const plan = Object.fromEntries(workerIds.map((w) =&gt; [w, []]));
-  const activeCount = Math.min(partitions, workerIds.length);
-  for (let p = 0; p &lt; partitions; p++) plan[workerIds[p % activeCount]].push(p);
-  return plan;
+  <span class="tok-comment">// TODO 5: chia đều partition; worker nhiều hơn partition thì worker thừa nhận mảng rỗng</span>
+  <span class="tok-comment">// TODO 6: trả về { workerId: [các partition] }</span>
+  throw new Error('TODO 5-6: cooperativeAssign');
 }
 
 function main() {
@@ -9427,28 +9372,11 @@ function main() {
         const batch = broker.logs[p].slice(beforeCommitted, Math.min(beforeCommitted + MAX_POLL_RECORDS, hw));
         if (batch.length === 0) continue;
 
-        let nextOffset = beforeCommitted;
-        let blocked = false;
-        for (const rec of batch) {
-          try {
-            const ev = JSON.parse(rec.raw);
-            if (ev.bookingId) notifySent++;
-            nextOffset = rec.offset + 1;
-          } catch {
-            if (POISON_POLICY === 'dlt') {
-              broker.dlt.push({ topic: 'labflow.bookings.dlt', sourcePartition: p, sourceOffset: rec.offset, raw: rec.raw });
-              nextOffset = rec.offset + 1;
-            } else {
-              blocked = true;
-              break;
-            }
-          }
-        }
-        if (nextOffset &gt; beforeCommitted) {
-          broker.commit('labflow-notify-cg', p, nextOffset);
-          commitRpc++;
-        }
-        if (blocked &amp;&amp; nextOffset === beforeCommitted) stalledPartitions.add(p);
+        <span class="tok-comment">// TODO 7: xử lý lô theo từng bản ghi: sự kiện hợp lệ thì cộng notifySent</span>
+        <span class="tok-comment">// TODO 8: bản ghi không đọc được thì đưa vào broker.dlt nếu POISON_POLICY là 'dlt', ngược lại thì bị chặn</span>
+        <span class="tok-comment">// TODO 9: commit một lần mỗi lô, chỉ khi có tiến triển, và đếm vào commitRpc</span>
+        <span class="tok-comment">// TODO 10: partition bị chặn mà không nhích được thì đưa vào stalledPartitions</span>
+        throw new Error('TODO 7-10: poll loop');
       }
     }
   }
@@ -9488,8 +9416,12 @@ function main() {
   console.log(&#96;  Rolling restart 15s : rebalance=&#36;{rollingRebalances} (static=&#36;{STATIC_MEMBERSHIP}) | Health check=&#36;{healthStatus}&#96;);
 }
 main();</code></pre>
+</details>
 
-<p>Output chạy thật khi gõ <code>node chay/kafka-3-5-lab/03-moc-3-labflow-notify-cg.mjs</code> trên máy soạn (<code>macOS arm64, Node v26.8.1</code>):</p>
+<p>Viết xong thì chạy:</p>
+<pre><code class="language-bash">node labflow/notify-cg.mjs</code></pre>
+
+<p><strong>Kết quả tham khảo</strong> (lấy từ một lần chạy thật trước đó, Node.js, macOS arm64; dùng để so, số của bạn có thể khác ở chỗ có ghi chú):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 3 — LabFlow Notification Consumer Group (6P, workers=3, poison=dlt, maxPoll=4, static=true) ===
 
@@ -9512,13 +9444,21 @@ Tổng kết Mốc 3:
   Lag &amp; High Watermark: tổng lag notify=0 | bản ghi chờ ISR sau HW=1 (P4@8)
   labflow-analytics-cg: đọc độc lập=17 sự kiện | tổng lag analytics=31 (không ảnh hưởng notify)
   Rolling restart 15s : rebalance=0 (static=true) | Health check=HEALTHY (mọi partition đều tiến offset tới High Watermark)</div>
+<p>Lần chạy này là tất định, nên mọi con số phải khớp.</p>
+
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Commit sau từng bản ghi. Vẫn chạy đúng, nhưng số lượt commit tăng vọt thành mỗi bản ghi một lượt.</li>
+  <li>Đọc tới tận cuối log của leader. Bản ghi <code>P4@8</code> bị gửi đi dù nó còn có thể mất.</li>
+  <li>Đánh dấu partition bị kẹt trong khi nó chỉ đang trống.</li>
+</ul>
 
 <p><strong>Vì sao Notify gửi đủ <code>48/48</code> (<code>lag=0</code>) còn Analytics chỉ đọc <code>17</code> sự kiện và còn <code>lag=31</code>?</strong> Trong đoạn mô phỏng phía trên, <code>labflow-notify-cg</code> chạy đủ 5 vòng <code>poll()</code> nên đọc hết cả 49 bản ghi đọc được tới High Watermark (48 sự kiện hợp lệ + 1 poison pill đẩy sang DLT), còn <code>labflow-analytics-cg</code> cố tình chỉ chạy <strong>1 vòng poll ngắn</strong> (mỗi partition lấy tối đa 3 bản ghi: <code>6 × 3 = 18</code> offset, bỏ qua 1 poison pill tại <code>P0@0</code> nên đếm <code>17</code> sự kiện hợp lệ và còn <code>49 - 18 = 31</code> bản ghi chưa đọc). Khoản <code>lag=31</code> này hoàn toàn <strong>không liên quan và không ảnh hưởng tới Notify</strong>, vì hai consumer group giữ offset độc lập với nhau trong <code>__consumer_offsets</code> — mỗi nhóm tự đọc cùng một topic theo tốc độ riêng.</p>
 
 <p><strong>Ba thử thách mở rộng cho người muốn đào sâu:</strong></p>
 <ul>
-  <li><strong>Thử thách 1 — Tự kích hoạt kẹt partition và xem Health Check kiểu Cloudflare bắt sống nó:</strong> Chạy <code>POISON_POLICY=stuck node chay/kafka-3-5-lab/03-moc-3-labflow-notify-cg.mjs</code>. Quan sát <code>P0</code> đóng băng ở <code>CURRENT-OFFSET=0</code> (<code>LAG=13</code>, <code>notify-pod-1 [STALLED]</code>), số thông báo gửi được tụt từ <code>48/48</code> xuống <code>36/48</code> trong khi <code>Health check</code> bật đỏ sang <code>UNHEALTHY</code> — dù <code>P1..P5</code> vẫn đang <code>LAG=0</code>!</li>
-  <li><strong>Thử thách 2 — Tự chứng minh trần consumer thừa &amp; cái giá của rebalance động khi rolling restart:</strong> Chạy <code>WORKERS=8 node chay/kafka-3-5-lab/03-moc-3-labflow-notify-cg.mjs</code> để tận mắt thấy <code>notify-pod-7</code> và <code>notify-pod-8</code> ngồi <code>IDLE</code> (<code>consumer thừa=2</code>), sau đó chạy <code>STATIC_MEMBERSHIP=false node chay/kafka-3-5-lab/03-moc-3-labflow-notify-cg.mjs</code> để so sánh <code>rebalance=2</code> với <code>0</code> trong cú restart 15 giây.</li>
+  <li><strong>Thử thách 1 — Tự kích hoạt kẹt partition và xem Health Check kiểu Cloudflare bắt sống nó:</strong> Chạy <code>POISON_POLICY=stuck node labflow/notify-cg.mjs</code>. Quan sát <code>P0</code> đóng băng ở <code>CURRENT-OFFSET=0</code> (<code>LAG=13</code>, <code>notify-pod-1 [STALLED]</code>), số thông báo gửi được tụt từ <code>48/48</code> xuống <code>36/48</code> trong khi <code>Health check</code> bật đỏ sang <code>UNHEALTHY</code> — dù <code>P1..P5</code> vẫn đang <code>LAG=0</code>!</li>
+  <li><strong>Thử thách 2 — Tự chứng minh trần consumer thừa &amp; cái giá của rebalance động khi rolling restart:</strong> Chạy <code>WORKERS=8 node labflow/notify-cg.mjs</code> để tận mắt thấy <code>notify-pod-7</code> và <code>notify-pod-8</code> ngồi <code>IDLE</code> (<code>consumer thừa=2</code>), sau đó chạy <code>STATIC_MEMBERSHIP=false node labflow/notify-cg.mjs</code> để so sánh <code>rebalance=2</code> với <code>0</code> trong cú restart 15 giây.</li>
   <li><strong>Thử thách 3 — Diễn tập 2 nhóm đọc &amp; đo lag trực tiếp trên cụm Docker Kafka 4.4.0 cục bộ:</strong> Tạo <code>labflow.bookings</code> với <code>6</code> partition, bắn 30 sự kiện có key bằng producer Mốc 2, mở hai cửa sổ terminal chạy consumer dưới nhóm <code>labflow-notify-cg</code>, chạy <code>kafka-consumer-groups.sh --describe --group labflow-notify-cg --members --verbose</code> để thấy mỗi cửa sổ cầm <code>3</code> partition, rồi bật tới consumer thứ 7 để kiểm chứng nó nhận <code>0</code> partition, cuối cùng mở một terminal riêng mang tên nhóm <code>labflow-analytics-cg</code> để xác nhận hai nhóm theo dõi cột <code>CURRENT-OFFSET</code> và <code>LAG</code> hoàn toàn độc lập.</li>
 </ul>
 
@@ -9526,11 +9466,11 @@ Tổng kết Mốc 3:
 <div class="callout ok">
   <ol>
     <li>Chạy nguyên bản tệp khởi đầu: <code>node chay/kafka-3-5-lab/01-khoi-dau-lab-3.mjs</code>. Xác nhận dòng đầu in <code>[MÔ PHỎNG — không phải Kafka thật]</code> và cả 4 kiểm tra đều báo <code>FAIL</code> (<code>0/4</code>).</li>
-    <li>Chỉ sửa 4 khối <code>TODO</code> trong <code>01-khoi-dau-lab-3.mjs</code> (trước khi mở <code>02-loi-giai-lab-3.mjs</code>). Chủ động thử hai cái bẫy trung gian: (a) chỉ đổi <code>autoOffsetReset: 'earliest'</code> để tận mắt thấy Kiểm tra 1 kẹt cứng tại offset <code>4</code> (<code>vòng kẹt=4 | lag cuối=8</code>), và (b) đặt <code>assignmentStrategy: 'round-robin'</code> để thấy Kiểm tra 2 vẫn trượt ở <code>đổi chủ khi rời=8</code> — sau đó sửa hoàn chỉnh cả 4 khối đạt <code>4/4 kiểm tra ĐẠT</code>.</li>
-    <li>Chạy <code>03-moc-3-labflow-notify-cg.mjs</code> theo 4 chế độ và đối chiếu con số: mặc định (<code>đã gửi=48/48</code>, <code>tổng lag notify=0</code>, <code>HEALTHY</code>), <code>POISON_POLICY=stuck</code> (<code>đã gửi=36/48</code>, <code>P0 LAG=13 [STALLED]</code>, <code>UNHEALTHY</code>), <code>WORKERS=8</code> (<code>consumer thừa=2</code>: <code>notify-pod-7</code> &amp; <code>notify-pod-8 IDLE</code>), và <code>STATIC_MEMBERSHIP=false</code> (<code>rebalance=2</code> so với <code>0</code>).</li>
-    <li>Điều chỉnh <code>03-moc-3-labflow-notify-cg.mjs</code> theo đề tài cuối khoá bạn đã đăng ký, viết <code>docs/milestone-3-consumer-spec.md</code> cùng <code>docs/milestone-3-proof.txt</code>, commit lên kho dự án của bạn và gắn nhãn Git <code>milestone-3</code>.</li>
+    <li>Chỉ sửa 4 khối <code>TODO</code> trong <code>01-khoi-dau-lab-3.mjs</code>. Chủ động thử hai cái bẫy trung gian: (a) chỉ đổi <code>autoOffsetReset: 'earliest'</code> để tận mắt thấy Kiểm tra 1 kẹt cứng tại offset <code>4</code> (<code>vòng kẹt=4 | lag cuối=8</code>), và (b) đặt <code>assignmentStrategy: 'round-robin'</code> để thấy Kiểm tra 2 vẫn trượt ở <code>đổi chủ khi rời=8</code> — sau đó sửa hoàn chỉnh cả 4 khối đạt <code>4/4 kiểm tra ĐẠT</code>.</li>
+    <li>Hoàn thành consumer group của bạn rồi chạy <code>labflow/notify-cg.mjs</code> theo 4 chế độ và đối chiếu con số: mặc định (<code>đã gửi=48/48</code>, <code>tổng lag notify=0</code>, <code>HEALTHY</code>), <code>POISON_POLICY=stuck</code> (<code>đã gửi=36/48</code>, <code>P0 LAG=13 [STALLED]</code>, <code>UNHEALTHY</code>), <code>WORKERS=8</code> (<code>consumer thừa=2</code>: <code>notify-pod-7</code> &amp; <code>notify-pod-8 IDLE</code>), và <code>STATIC_MEMBERSHIP=false</code> (<code>rebalance=2</code> so với <code>0</code>).</li>
+    <li>Điều chỉnh <code>labflow/notify-cg.mjs</code> theo đề tài cuối khoá bạn đã đăng ký, viết <code>docs/milestone-3-consumer-spec.md</code> cùng <code>docs/milestone-3-proof.txt</code>, commit lên kho dự án của bạn và gắn nhãn Git <code>milestone-3</code>.</li>
   </ol>
-  <p><strong>Đạt khi:</strong> tệp <code>01-khoi-dau-lab-3.mjs</code> bạn sửa in đúng <code>TỔNG KẾT LAB 3: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 3 = 10.0)</code>, bạn đã tự quan sát cả tình huống kẹt <code>POISON_POLICY=stuck</code> (<code>LAG=13</code>, <code>UNHEALTHY</code>) lẫn pod ngồi chơi <code>WORKERS=8</code> trên <code>03-moc-3-labflow-notify-cg.mjs</code>, và kho dự án cuối khoá đã có tag <code>milestone-3</code> kèm đầy đủ đặc tả và nhật ký chứng minh.</p>
+  <p><strong>Đạt khi:</strong> tệp <code>01-khoi-dau-lab-3.mjs</code> bạn sửa in đúng <code>TỔNG KẾT LAB 3: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 3 = 10.0)</code>, bạn đã tự quan sát cả tình huống kẹt <code>POISON_POLICY=stuck</code> (<code>LAG=13</code>, <code>UNHEALTHY</code>) lẫn pod ngồi chơi <code>WORKERS=8</code> trên <code>labflow/notify-cg.mjs</code>, và kho dự án cuối khoá đã có tag <code>milestone-3</code> kèm đầy đủ đặc tả và nhật ký chứng minh.</p>
 </div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>
@@ -9664,7 +9604,7 @@ Tổng kết Mốc 3:
     <tr>
       <td><strong>0–4 / 8</strong></td>
       <td>Key Consumer guarantees (<code>+1</code> committed cursor, auto-commit failure modes, exclusive partition ownership, or <code>max.poll.interval.ms</code>) have not clicked yet — Chapter 4 delivery semantics build directly on them.</td>
-      <td>Re-run the 4-check starter and solution scripts in <a href="/courses/kafka/learn?lessonSlug=kafka-3-5-lab">Lab 3</a> and review Lessons 3.1–3.4 before starting Chapter 4.</td>
+      <td>Re-run the 4-check starter and your own fixed copy in <a href="/courses/kafka/learn?lessonSlug=kafka-3-5-lab">Lab 3</a> and review Lessons 3.1–3.4 before starting Chapter 4.</td>
     </tr>
   </tbody>
 </table>
@@ -9766,7 +9706,7 @@ Tổng kết Mốc 3:
     <tr>
       <td><strong>0–4 / 8</strong></td>
       <td>Một số nguyên lý cốt lõi của Consumer (con trỏ <code>+1</code>, mặt tối auto-commit, sở hữu độc quyền theo partition hoặc đồng hồ <code>max.poll.interval.ms</code>) chưa liền mạch — phần đảm bảo giao nhận ở Chương 4 dựa thẳng vào chúng.</td>
-      <td>Chạy lại mã khởi đầu và lời giải 4 kiểm tra ở <a href="/courses/kafka/learn?lessonSlug=kafka-3-5-lab">Lab 3</a>, ôn kỹ Bài 3.1–3.4 trước khi bước sang Chương 4.</td>
+      <td>Chạy lại mã khởi đầu 4 kiểm tra và bản bạn đã sửa ở <a href="/courses/kafka/learn?lessonSlug=kafka-3-5-lab">Lab 3</a>, ôn kỹ Bài 3.1–3.4 trước khi bước sang Chương 4.</td>
     </tr>
   </tbody>
 </table>

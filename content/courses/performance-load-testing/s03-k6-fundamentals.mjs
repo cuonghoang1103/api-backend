@@ -5179,7 +5179,7 @@ API: 127.0.0.1:19736 | DB: node:sqlite (disk file) | Node: v26.8.1
 </div>
 
 <h3>2. Required tasks</h3>
-<p>Complete these <strong>five required tasks</strong> yourself before consulting the reference solution:</p>
+<p>Complete these <strong>five required tasks</strong> yourself. Hints are in section 4 and pass criteria in section 6:</p>
 <ol>
   <li><strong>Expose all seven Chapter 3 defects in the starter:</strong> Run <code>chay/perf-3-6-lab/01-naive-k6-audit-starter.mjs</code> and explain how each defect creates a false-green &ldquo;exit 0&rdquo; verdict: (1) logging in via <code>scrypt</code> inside <code>default()</code> with no <code>teardown()</code>, (2) <code>check()</code> failing + unguarded <code>JSON.parse</code> throwing <code>SyntaxError</code> on <code>503</code> HTML while still exiting <code>0</code>, (3) <code>POST /api/bookings</code> making up only <code>24/600 = 4.0%</code> (&lt; 5% tail) diluted by 80% fast reads + fast <code>503</code>s on <code>GET /api/rooms</code> hiding slow bookings and Soft HTTP 200 failures, (4) unbounded dynamic URL cardinality and skipping <code>/api/reports/export</code>, (5) <code>sleep()</code> placed inside <code>group(&#39;Browse Rooms&#39;)</code>, (6) using real email <code>khanh@sv.example</code> + leaving junk test rows in the database, and (7) missing CI threshold/<code>pipefail</code> exit-code gating.</li>
   <li><strong>Enforce account guardrails and fix authentication (3.2 &amp; 3.5):</strong> Verify the API rejects non-synthetic emails (<code>khanh@sv.example &rarr; HTTP 403</code>) while allowing <code>@labflow.test</code> (<code>HTTP 200</code>). Measure Strategy A (login every iteration), Strategy B (1 shared token hitting per-user <code>429</code> rate limits), Strategy C (per-VU cached token), and a short-TTL soak run proving proactive refresh eliminates <code>401</code> expiry bursts.</li>
@@ -5188,7 +5188,7 @@ API: 127.0.0.1:19736 | DB: node:sqlite (disk file) | Node: v26.8.1
   <li><strong>Run the independent cross-checks and ship Project Milestone 3:</strong> Measure real <code>SharedArrayBuffer</code> vs. per-VU CSV RAM across isolated <code>worker_threads</code> + deterministic indexing, verify real <code>/bin/bash</code> <code>| tee</code> behavior with vs. without <code>set -o pipefail</code> (using a simulated exit-code worker for k6 codes <code>0/99/107/108</code>), cross-check against real ApacheBench <code>ab</code>, and write the production Grafana k6 script + Milestone 3 repo artifacts under tag <code>milestone-3</code>.</li>
 </ol>
 
-<div class="callout danger"><p><strong>Legal &amp; safety reminder (mandatory):</strong> Every runnable script in this lab targets <code>127.0.0.1</code> only (ports <code>19731–19734</code>), enforces hard exit timers (except the interactive standalone server), cleans up temporary SQLite/CSV files in <code>finally</code>, and blocks non-<code>@labflow.test</code> emails. Never point k6 or <code>ab</code> at external domains, school portals, or production servers without written authorization (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-2-an-toan">Lesson 0.2</a>).</p></div>
+<div class="callout danger"><p><strong>Legal &amp; safety reminder (mandatory):</strong> Every runnable script in this lab targets <code>127.0.0.1</code> only (ports <code>19731–19734</code>), enforces hard exit timers, cleans up temporary SQLite/CSV files in <code>finally</code>, and blocks non-<code>@labflow.test</code> emails. Never point k6 or <code>ab</code> at external domains, school portals, or production servers without written authorization (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-2-an-toan">Lesson 0.2</a>).</p></div>
 
 <h3>3. Starter code (runs for real — Node.js built-ins only)</h3>
 <p>The starter script <code>chay/perf-3-6-lab/01-naive-k6-audit-starter.mjs</code> runs on Node 22+ with zero npm installs (needs Node &ge; 22.13 for <code>node:sqlite</code> without flags). It launches LabFlow v3.0 on <code>127.0.0.1:19731</code> (150 real rows in SQLite, real <code>crypto.scrypt</code> login, fast <code>503</code> HTML responses on <code>GET /api/rooms</code> whenever <code>reqSeq % 8 === 0</code> — producing <code>10</code> HTML <code>503</code>s in this run, or <code>1.67%</code> of total requests, typically ~2% — and 130 ms slow <code>POST /api/bookings</code> with 25% Soft HTTP 200 failures) and executes your teammate&rsquo;s flawed k6-style script:</p>
@@ -5243,14 +5243,66 @@ Naive Verdict : "ALL GREEN — EXIT 0, READY TO MERGE TO MAIN!"
 
 <p><strong>Look closely at how realistic this trap is:</strong> The main reason global <code>p(95) = 17.95 ms</code> completely missed the <code>~130 ms</code> booking endpoint is traffic dilution: <code>POST /api/bookings</code> is only <strong><code>24/600 = 4.0%</code></strong> of total requests — strictly below the 5% tail of <code>p(95)</code> — drowned out by <code>480</code> fast reads (80%) and <code>96</code> logins! On top of that, <code>10</code> fast <code>503</code> HTML responses on <code>GET /api/rooms</code> (<code>1.67%</code> of all requests) triggered <code>10</code> unhandled <code>SyntaxError</code>s, <code>checks</code> dropped to <code>98.02%</code>, <code>6/24</code> (<code>25%</code>) of bookings silently failed with Soft HTTP 200, <code>387</code> unique URL series polluted metrics, <code>96</code> real-account logins burned <code>scrypt</code> CPU, and <code>18</code> junk rows stayed in SQLite forever — yet the script STILL exited <code>0</code>!</p>
 
-<h3>4. Three-tier hints (open one tier at a time)</h3>
-<p>Try designing your fix first. Read Tier 1 for direction, Tier 2 for structure, and Tier 3 only when ready to verify details.</p>
+<h3>4. Hints in three steps (open one at a time)</h3>
+<p>Try your own design first. Open step 1 if you do not know where to start, step 2 for the structure, and step 3 for a code frame.</p>
 
-<div class="lz-stack">
-  <div class="lz-layer"><span class="lz-k">Tier 1 · Direction</span><span class="lz-v">Fix the <strong>measurement &amp; hygiene pipeline</strong> before optimizing backend code. First enforce <code>@labflow.test</code> accounts and move login out of every iteration into a per-VU token cache (not 1 shared token, which trips per-user rate limits). Next, attach fixed <code>tags: { endpoint, name }</code> to every request, move <code>sleep()</code> outside <code>group()</code>, and write explicit <code>thresholds</code> on tagged <code>{expected_response:true}</code> latencies, custom business <code>Rate</code>, and minimum sample <code>count</code>.</span></div>
-  <div class="lz-layer"><span class="lz-k">Tier 2 · Structure</span><span class="lz-v">Split your verification into 4 stages: (1) Auth comparison (login/iter vs. 1 shared token vs. per-VU cache + short-TTL proactive refresh); (2) A strict Golden-Rule loop on <code>:19732</code> where 24 fast reads per booking keep bookings at ~4% of total requests, isolating <strong>one change per step</strong>: <code>FIX 1</code> (paginate export only), <code>FIX 2</code> (remove <code>503</code> only), <code>FIX 3</code> (fix Soft 200 only), and <code>FIX 4</code> (lower simulated booking wait <code>setTimeout</code> <code>110 &rarr; 12 ms</code>); (3) A simulated <code>abortOnFail</code> + <code>delayAbortEval</code> polling loop on <code>:19733</code> illustrating early stop + <code>teardown()</code> safety; (4) On-disk SQLite bloat + idempotent <code>DELETE /api/test-runs/:runId</code> + <code>VACUUM</code>.</span></div>
-  <div class="lz-layer"><span class="lz-k">Tier 3 · Near solution</span><span class="lz-v">Keep <code>thresholds</code> strict: <code>booking_create</code> <code>req p(95) &lt;= 50 ms</code> AND <code>n &gt;= 30</code>, <code>report_export p(95) &lt;= 25 ms</code>, <code>labflow_booking_biz_ok &gt;= 99%</code> (excluding valid <code>409</code> conflicts into a separate <code>Counter</code>), and <code>group:::Browse Rooms p(95) &lt;= 60 ms</code>. In Part 2 (<code>03-ci-exitcode-sharedarray-and-ab.mjs</code>), isolate naive CSV parsing vs. <code>SharedArrayBuffer</code> in separate child processes with 12 <code>worker_threads</code>, run real <code>/bin/bash -c</code> tests comparing <code>| tee</code> with and without <code>set -o pipefail</code>, and run async <code>execFile(&#39;/usr/sbin/ab&#39;)</code> so you never deadlock the Node server&rsquo;s own event loop!</span></div>
-</div>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<p>Fix the <strong>measurement &amp; hygiene pipeline</strong> before optimizing backend code. First enforce <code>@labflow.test</code> accounts and move login out of every iteration into a per-VU token cache (not 1 shared token, which trips per-user rate limits). Next, attach fixed <code>tags: { endpoint, name }</code> to every request, move <code>sleep()</code> outside <code>group()</code>, and write explicit <code>thresholds</code> on tagged <code>{expected_response:true}</code> latencies, custom business <code>Rate</code>, and minimum sample <code>count</code>.</p>
+</details>
+
+<details><summary><strong>Hint 2 of 3 — APIs and lessons to reread</strong></summary>
+<p>Split your verification into 4 stages: (1) Auth comparison (login/iter vs. 1 shared token vs. per-VU cache + short-TTL proactive refresh); (2) A strict Golden-Rule loop on <code>:19732</code> where 24 fast reads per booking keep bookings at ~4% of total requests, isolating <strong>one change per step</strong>: <code>FIX 1</code> (paginate export only), <code>FIX 2</code> (remove <code>503</code> only), <code>FIX 3</code> (fix Soft 200 only), and <code>FIX 4</code> (lower simulated booking wait <code>setTimeout</code> <code>110 &rarr; 12 ms</code>); (3) A simulated <code>abortOnFail</code> + <code>delayAbortEval</code> polling loop on <code>:19733</code> illustrating early stop + <code>teardown()</code> safety; (4) On-disk SQLite bloat + idempotent <code>DELETE /api/test-runs/:runId</code> + <code>VACUUM</code>.</p>
+<p>Useful pieces: <code>fetch</code>, <code>crypto.scrypt</code>, <code>performance.now()</code>, <code>node:sqlite</code>, <code>try ... finally</code>. Reread <a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-2-script-dau">Lesson 3.2</a> for the script life cycle, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-3-threshold">Lesson 3.3</a> for thresholds and exit codes, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-4-metric-tag">Lesson 3.4</a> for tags and custom metrics and <a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-5-auth-data">Lesson 3.5</a> for login, test data and cleanup.</p>
+</details>
+
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>Save this frame as <code>scripts/suite-m3.mjs</code>. It stops at the first <code>TODO</code>. The three numbers at the top are the ones you will change in the experiments.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// scripts/suite-m3.mjs — frame</span>
+const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:19732';
+const BOOKING_P95_SLO_MS = 50;
+const SHORT_JWT_TTL_MS = 160;
+const WARMUP_DELAY_EVAL_MS = 1400;
+
+<span class="tok-comment">// TODO 1: log in once per virtual user and refresh the token BEFORE it expires</span>
+<span class="tok-comment">//   What happens with one token for all users? And with a login in every round?</span>
+async function tokenFor(vu) {
+  throw new Error('TODO 1: tokenFor');
+}
+
+<span class="tok-comment">// TODO 2: one round of a user: rooms, one room, sometimes the export, a booking</span>
+<span class="tok-comment">//   Give every request a FIXED name. Where does the pause go: inside or outside the group?</span>
+async function journey(vu, runId, samples) {
+  throw new Error('TODO 2: journey');
+}
+
+<span class="tok-comment">// TODO 3: all conditions must hold. Return 0 or 99</span>
+<span class="tok-comment">//   Which condition protects you when a tag is misspelled and there are no samples at all?</span>
+<span class="tok-comment">//   Is a clean 409 a failure? Where do you count it?</span>
+function gate(samples) {
+  throw new Error('TODO 3: gate with ' + BOOKING_P95_SLO_MS);
+}
+
+<span class="tok-comment">// TODO 4: stop early during an outage, but give a cold server time first</span>
+async function watchAbort(samples, delayMs = WARMUP_DELAY_EVAL_MS) {
+  throw new Error('TODO 4: watchAbort');
+}
+
+<span class="tok-comment">// TODO 5: delete only the rows of this run. A second call must delete 0 rows</span>
+async function cleanup(runId) {
+  console.error('TODO 5: cleanup ' + runId);
+}
+
+const runId = 'run_m3_' + Date.now();
+const samples = {};
+let code = 99;
+try {
+  await journey({ id: 1 }, runId, samples);
+  code = gate(samples);
+} finally {
+  await cleanup(runId); <span class="tok-comment">// must also run after a failure</span>
+}
+console.log(BASE, SHORT_JWT_TTL_MS, 'exit', code);</code></pre>
+</details>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Trusting &ldquo;exit 0&rdquo; from <code>check()</code> or an unfiltered global <code>http_req_duration p(95)</code>.</strong> In Stage 2B below, global unfiltered <code>p(95)</code> is only <strong><code>14.5 ms</code></strong> (well under 50 ms!) because bookings are only ~4% of total requests while fast reads and fast <code>503</code>s fill the rest — yet Tier-0 <code>booking_create</code> is actually <strong><code>114.6 ms</code></strong> with <strong><code>25%</code> Soft HTTP 200 failures</strong>, and <code>report_export</code> transfers <strong><code>98.3 MB</code></strong>! Even worse, in Part B of the cross-check, piping a failing command through <code>k6 run ... | tee out.log</code> <em>without</em> <code>set -o pipefail</code> turns exit code <strong><code>99</code></strong> back into <strong><code>0</code></strong>, making GitHub Actions show a green checkmark on a broken release (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-3-threshold">Lesson 3.3</a> &amp; <a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-4-metric-tag">3.4</a>).</p></div>
 
@@ -5267,29 +5319,29 @@ Naive Verdict : "ALL GREEN — EXIT 0, READY TO MERGE TO MAIN!"
     <tr><td>2. Metrics, tags, groups &amp; Golden Rule (3.4)</td><td>Illustrates VU <code>data</code> isolation and proves the <code>sleep()</code>-in-<code>group()</code> trap; normalizes URLs (<code>579 &rarr; 4</code> series); separates <code>waiting</code> vs. <code>receiving</code> on <code>report_export</code>; uses all 4 custom metric types; isolates <strong>each</strong> fix (<code>FIX 1</code> &rarr; <code>FIX 4</code>, 1 change/step) until tagged thresholds flip <code>99 &rarr; 0</code>.</td><td>2.0</td></tr>
     <tr><td>3. Thresholds, <code>abortOnFail</code> &amp; CI gate (3.3)</td><td>Enforces <code>{expected_response:true}</code> + minimum sample count + clean <code>409</code> separation (separate <code>Counter</code> + dedicated <code>201</code> latency <code>Trend</code>); simulates outage early-abort + <code>delayAbortEval</code>; verifies real <code>/bin/bash</code> <code>set -o pipefail</code> preserves exit <code>99</code> across <code>| tee</code>.</td><td>2.0</td></tr>
     <tr><td>4. <code>SharedArray</code>, <code>ab</code> &amp; idempotent cleanup (3.1 &amp; 3.5)</td><td>Measures real worker-thread RSS/heap savings + deterministic CSV indexing (<code>0</code> dupes); proves <code>ab</code> false green vs. 2-step check; restores on-disk SQLite DB via idempotent <code>DELETE /api/test-runs/:runId</code> + <code>VACUUM</code> while rejecting bad IDs (<code>400</code>).</td><td>2.0</td></tr>
-    <tr><td>5. Production k6 script &amp; Milestone 3 repo</td><td>Writes complete, valid <code>k6/labflow-m3-suite.js</code> (handling <code>409</code> cleanly, zero Node-only imports), runs/documents standalone server + CSV setup, exports Milestone 3 JSON report, notes measurement limits, updates <code>perf-log.md</code>, and tags <code>milestone-3</code>.</td><td>2.0</td></tr>
+    <tr><td>5. Production k6 script &amp; Milestone 3 repo</td><td>Writes complete, valid <code>k6/labflow-m3-suite.js</code> (handling <code>409</code> cleanly, zero Node-only imports), documents how to start the API and create the CSV, exports Milestone 3 JSON report, notes measurement limits, updates <code>perf-log.md</code>, and tags <code>milestone-3</code>.</td><td>2.0</td></tr>
   </tbody>
 </table>
 
-<h3>✅ Reference solution (read only after trying)</h3>
-<h4>Part 1 — Complete Chapter 3 audit &amp; Golden Rule suite (<code>02-chapter3-complete-suite-solution.mjs</code>)</h4>
-<p>This script uses Node.js built-ins only (no npm installs) and runs all five stages in ~13 seconds across two loopback ports (<code>127.0.0.1:19732</code> for LabFlow v3.0 API + on-disk SQLite, <code>127.0.0.1:19733</code> for the simulated <code>abortOnFail</code>/<code>delayAbortEval</code> loop). Notice clearly what is <strong>measured for real</strong> (HTTP over loopback, <code>crypto.scrypt</code>, 16 MB payload transfer, on-disk SQLite bloat + <code>VACUUM</code>) versus what is <strong>simulated in JS</strong> to illustrate k6 semantics (<code>JSON.parse(JSON.stringify())</code> VU cloning, <code>setInterval</code> abort polling, <code>status === 409</code> check, and lowering <code>setTimeout</code> <code>110 &rarr; 12 ms</code> rather than real SQL tuning):</p>
+<h3>✅ Self-check: requirements, pass criteria and common mistakes</h3>
+<p>LabFlow is your own project, so this lesson gives you requirements, reference numbers and hints, not a finished solution. Your proof is a run on your machine that meets the criteria below.</p>
 
-<pre><code class="language-javascript">// chay/perf-3-6-lab/02-chapter3-complete-suite-solution.mjs (core tagged-threshold excerpt)
-const passBookCount = bookCount &gt;= 30;                 // Lesson 3.3: block 0-sample false PASS
-const passBookSlo   = bookP95 &lt;= BOOKING_P95_SLO_MS;   // {endpoint:booking_create,expected_response:true}
-const passExpSlo    = expDurP95 &lt;= EXPORT_P95_SLO_MS;  // catches high http_req_receiving bloat
-const passFailRate  = failPct &lt; 1.0;                   // http_req_failed rate &lt; 0.01
-const passBizRate   = bizPct &gt;= 99.0;                  // custom Rate catches Soft HTTP 200
-const passGroup     = grpP95 &lt;= BROWSE_GROUP_P95_SLO_MS; // group_duration{group:::Browse Rooms}
-const allPass = passBookCount &amp;&amp; passBookSlo &amp;&amp; passExpSlo &amp;&amp; passFailRate &amp;&amp; passBizRate &amp;&amp; passGroup;
-const k6Exit  = allPass ? 0 : 99;                      // simulated k6 exit (Node runner exits 0)</code></pre>
+<h4>Part 1 — The Chapter 3 audit, one change at a time</h4>
+<table>
+  <thead><tr><th>Stage</th><th>Requirement</th><th>Pass when</th></tr></thead>
+  <tbody>
+    <tr><td>1. Accounts and login</td><td>Block real e-mail addresses. Compare three ways to log in.</td><td>Real address <code>403</code>, test address <code>200</code>. One token per user gives no <code>429</code> and is clearly faster than a login in every round. With refresh, no <code>401</code>.</td></tr>
+    <tr><td>2. One change per step</td><td>Fix export, <code>503</code>, Soft 200 and slow booking, one by one.</td><td>2A to 2E end with <code>99</code>. Only 2F ends with <code>0</code>.</td></tr>
+    <tr><td>3. Early stop</td><td>Stop during an outage, but not during warm-up.</td><td>Row B stops early, row C2 finishes with <code>0</code>, and the cleanup runs in every row.</td></tr>
+    <tr><td>4. Cleanup</td><td>Delete only the rows of this run.</td><td>Real rows stay at 200. The second call deletes 0 rows. A wrong run id gives <code>400</code>.</td></tr>
+  </tbody>
+</table>
 
-<pre><code class="language-bash">node chay/perf-3-6-lab/02-chapter3-complete-suite-solution.mjs</code></pre>
+<p>Write <code>scripts/suite-m3.mjs</code> and run it against your own API or a small mock with the same routes:</p>
+<pre><code class="language-bash">node scripts/suite-m3.mjs</code></pre>
 
-<p>Real output measured on the authoring machine (macOS arm64, Node v26.8.1, one run — your machine will differ):</p>
-<div class="out">=== Lab 3.6 Reference Solution — End-to-End Chapter 3 k6 Audit on LabFlow v3.0 ===
-Env: darwin arm64 | Node v26.8.1 | Ports: API :19732, Abort :19733
+<p><strong>Reference result</strong> (from an earlier real run, Node.js, macOS arm64; use it to compare, your numbers may differ where the note says so):</p>
+<div class="out">Env: darwin arm64 | Node v26.8.1 | Ports: API :19732, Abort :19733
 
 --- [Stage 1] Account Guardrail, Auth Strategies &amp; Proactive Refresh (Lessons 3.2 &amp; 3.5) ---
   Guardrail Real Account : khanh@sv.example     -&gt; HTTP 403 (blocked_real_account_in_load_test)
@@ -5426,6 +5478,7 @@ Env: darwin arm64 | Node v26.8.1 | Ports: API :19732, Abort :19733
   },
   "overall_verdict": "PASS"
 }</div>
+<p>In the reference run, HTTP, password hashing, the 16 MB export and the SQLite file were real. The copy of the data per virtual user, the early stop, the <code>409</code> case and the booking wait (<code>110 &rarr; 12 ms</code>) were imitated in JavaScript.</p>
 
 <h4>Reading the Chapter 3 evidence like a senior engineer</h4>
 <table>
@@ -5486,194 +5539,98 @@ Env: darwin arm64 | Node v26.8.1
 
 <p><strong>Takeaways from the three cross-checks:</strong> (1) Sharing one read-only backing buffer across 12 V8 worker threads cut total process RSS <strong><code>1.90&times;</code></strong> (<code>354.1 &rarr; 186.8 MB</code>) and total VU heap from <code>226.5 &rarr; 122.9 MB</code> (note: exact MB figures are V8&rsquo;s and illustrate the linear <code>O(VU &times; rows)</code> trend — real k6 Goja&rsquo;s memory per object differs, yet scales linearly the same way without <code>SharedArray</code>), while deterministic indexing eliminated all <code>38/100</code> random duplicate picks. (2) Real <code>/bin/bash</code> proved that piping a failing exit-<code>99</code> command through <code>| tee</code> silently turns <strong><code>99</code></strong> into <strong><code>0</code></strong> unless <code>set -o pipefail</code> is enabled (remember that lines 1, 2, 5, and 6 use a hardcoded <code>process.exit</code> simulator to illustrate k6&rsquo;s documented exit codes, whereas lines 3–4 verify real bash pipe behavior). (3) Real <code>ab</code> blasted <code>GET /api/rooms</code> at <strong><code>29,832.62 RPS</code></strong> with <code>Failed=0</code> and <code>p95=0 ms</code> on a server whose booking endpoint was failing <code>20%</code> of orders with Soft HTTP 200 — caught immediately by a 2-step check (<code>exit = 99</code>).</p>
 
-<h4>Part 3 — Complete production Grafana k6 script (<code>k6/labflow-m3-suite.js</code>) + standalone server, CI &amp; PostgreSQL cleanup</h4>
-<p><em>(Honesty note: <code>k6</code> is not installed on the authoring machine, so <code>k6/labflow-m3-suite.js</code> and the PostgreSQL SQL below are reference syntax verified against official k6/PostgreSQL docs rather than executed here. In Parts 1–2 above, HTTP traffic, <code>crypto.scrypt</code>, 16 MB payload <code>receiving</code>, on-disk SQLite <code>VACUUM</code>, V8 <code>worker_threads</code> memory, real <code>/bin/bash</code> <code>| tee</code> + <code>pipefail</code>, and <code>ab 2.3</code> ran for real — whereas VU JSON cloning, <code>setInterval</code> abort polling, hardcoded <code>process.exit(99/107/108)</code>, <code>status === 409</code> checks, and changing <code>setTimeout(110 &rarr; 12 ms)</code> were <strong>JavaScript simulations</strong> illustrating k6 rules, not proofs of real k6 internals or SQL optimization. To run this k6 script for real on your machine, use the standalone server <code>chay/perf-3-6-lab/labflow-standalone-server.mjs</code> + CSV setup below, or point <code>BASE_URL</code> at your own staging API.)</em></p>
-
-<pre><code class="language-javascript">// k6/labflow-m3-suite.js — Production Chapter 3 Suite for LabFlow v3.0 (Milestone 3)
+<h4>Part 3 — The same journey as a k6 script (<code>k6/labflow-m3-suite.js</code>)</h4>
+<p><em>(k6 and PostgreSQL were not run for this part while writing the lesson. The pass criteria below come from the requirements, not from a measured k6 run.)</em></p>
+<ul>
+  <li><code>k6 inspect k6/labflow-m3-suite.js</code> reads the file without an error.</li>
+  <li>A run of 3 minutes ends with <code>exit=0</code> on a healthy API and with <code>exit=99</code> after you break one route on purpose.</li>
+  <li>The summary shows at least 300 bookings, and no user name or password is in the file.</li>
+  <li>A correct <code>409</code> is counted on its own. It does not lower the share of correct bookings.</li>
+  <li>After the run, no row of this run is left.</li>
+</ul>
+<details><summary><strong>Hint — k6 frame with TODOs</strong></summary>
+<pre><code class="language-javascript"><span class="tok-comment">// k6/labflow-m3-suite.js — frame</span>
 import http from 'k6/http';
 import { check, group, sleep } from 'k6';
 import { SharedArray } from 'k6/data';
 import { Counter, Gauge, Rate, Trend } from 'k6/metrics';
 import exec from 'k6/execution';
 
-// 1. Load CSV ONCE in init phase via SharedArray (O(rows), read-only across all VUs)
-const users = new SharedArray('labflow_test_users', () =&gt;
-  open('./data/test-users.csv').trim().split('&#92;n').slice(1).map((line) =&gt; {
-    const [email, studentCode, preferredRoom] = line.split(',');
-    return { email, studentCode, preferredRoom: Number(preferredRoom) };
-  })
-);
-
-// 2. Declare custom metrics in init phase (separate 409 counter &amp; 201-only duration Trend!)
-const bookingsConfirmed      = new Counter('labflow_bookings_confirmed');
-const bookingsConflict409    = new Counter('labflow_bookings_conflict_409');
-const roomSlotsLeft          = new Gauge('labflow_room_slots_left');
-const bookingBizOk           = new Rate('labflow_booking_biz_ok');
-const bookingCreatedDuration = new Trend('labflow_booking_created_duration', true);
-const bookingDbWaitMs        = new Trend('labflow_booking_db_wait_ms', true);
-
 const BASE_URL = __ENV.BASE_URL || 'http://127.0.0.1:19732';
-const TEST_PASSWORD = __ENV.LOADTEST_USER_PASSWORD; // Injected via env/CI Secrets — NEVER committed!
-// Marks 201 and 409 as expected_response:true (so 409 does not trip http_req_failed)
-const bookingExpected = http.expectedStatuses(201, 409);
+const TEST_PASSWORD = __ENV.LOADTEST_USER_PASSWORD; <span class="tok-comment">// never written in the file</span>
+
+<span class="tok-comment">// TODO 1: read data/test-users.csv once and share it between all VUs</span>
+const users = new SharedArray('labflow_test_users', () =&gt; []);
+
+<span class="tok-comment">// TODO 2: which type fits each one: Counter, Gauge, Rate or Trend?</span>
+<span class="tok-comment">//   confirmed bookings, conflicts (409), free slots, share of correct bookings, time of created bookings</span>
 
 export const options = {
   vus: 10,
-  duration: '3m', // Closed-model shorthand (subject to Coordinated Omission); Chapter 4.1 upgrades to arrival-rate
-  summaryTrendStats: ['avg', 'min', 'med', 'p(90)', 'p(95)', 'p(99)', 'max'],
+  duration: '3m',
   thresholds: {
-    // Minimum sample-count guards prevent 0-sample false PASS from tag typos
-    'http_reqs{endpoint:booking_create}': ['count&gt;=300'],
-    'http_reqs{endpoint:report_export}': ['count&gt;=30'],
-    // Gate 201-only duration in dedicated Trend so fast 409 responses cannot dilute booking p(95)!
-    labflow_booking_created_duration: [
-      'p(95)&lt;300',
-      { threshold: 'p(95)&lt;800', abortOnFail: true, delayAbortEval: '30s' },
-    ],
-    // Also track combined expected_response (201+409) latency on the endpoint tag
-    'http_req_duration{endpoint:booking_create,expected_response:true}': ['p(95)&lt;300'],
-    'http_req_duration{endpoint:report_export,expected_response:true}': ['p(95)&lt;250'],
-    'http_req_failed{endpoint:booking_create}': ['rate&lt;0.01'],
-    http_req_failed: [
-      'rate&lt;0.01',
-      { threshold: 'rate&lt;0.10', abortOnFail: true, delayAbortEval: '30s' }, // safety circuit breaker
-    ],
-    // Business correctness (catches Soft HTTP 200; valid 409 conflicts are NOT added to this Rate)
-    labflow_booking_biz_ok: ['rate&gt;=0.99'],
-    checks: ['rate&gt;0.99'],
-    'group_duration{group:::Browse Rooms}': ['p(95)&lt;200'],
+    <span class="tok-comment">// TODO 3: enough samples: at least 300 bookings and 30 exports</span>
+    <span class="tok-comment">// TODO 4: p95 for bookings and exports, only for expected responses</span>
+    <span class="tok-comment">// TODO 5: under 1% failed, at least 99% correct bookings</span>
+    <span class="tok-comment">// TODO 6: an emergency stop with abortOnFail and delayAbortEval</span>
   },
 };
 
-// 3. setup() runs ONCE — generates unique runId for teardown() cleanup
 export function setup() {
-  if (!TEST_PASSWORD) throw new Error('Missing LOADTEST_USER_PASSWORD env var');
-  return { runId: &#96;run_m3_&#36;{Date.now()}&#96; };
+  <span class="tok-comment">// TODO 7: stop when the password is missing, then create the id of this run</span>
+  return { runId: null };
 }
 
-// Per-VU cached JWT state (lives inside each VU's isolated JS runtime)
-let vuToken = null;
-let vuTokenExpiresAt = 0;
-
+let vuToken = null; <span class="tok-comment">// each VU has its own copy</span>
 function ensureToken(user) {
-  if (vuToken &amp;&amp; Date.now() &lt; vuTokenExpiresAt - 30000) return vuToken; // proactive refresh 30s early
-  const res = http.post(
-    &#96;&#36;{BASE_URL}/api/auth/login&#96;,
-    JSON.stringify({ email: user.email, password: TEST_PASSWORD }),
-    { headers: { 'Content-Type': 'application/json' }, tags: { endpoint: 'auth_login', name: 'POST /api/auth/login' } }
-  );
-  const ok = check(res, { 'login 200': (r) =&gt; r.status === 200 });
-  if (!ok) { sleep(1); return null; }
-  const body = res.json();
-  vuToken = body.token;
-  vuTokenExpiresAt = Date.now() + (body.expiresInMs || 900000);
-  return vuToken;
+  <span class="tok-comment">// TODO 8: reuse the token while it is fresh, renew it 30 seconds before the end</span>
+  throw new Error('TODO 8');
 }
 
 export default function (data) {
-  // Deterministic 1-based VU index into SharedArray (no random collisions)
-  const user = users[(exec.vu.idInTest - 1) % users.length];
-  const token = ensureToken(user);
-  if (!token) return;
-  const authHeaders = { Authorization: &#96;Bearer &#36;{token}&#96;, 'Content-Type': 'application/json' };
-
-  // 4. group() contains ONLY API calls — NEVER put sleep() inside group()!
-  group('Browse Rooms', () =&gt; {
-    const listRes = http.get(&#96;&#36;{BASE_URL}/api/rooms&#96;, {
-      headers: authHeaders, tags: { endpoint: 'rooms_list', name: 'GET /api/rooms' },
-    });
-    const listOk = check(listRes, {
-      'rooms 200': (r) =&gt; r.status === 200,
-      'rooms ok json': (r) =&gt; { try { return r.status === 200 &amp;&amp; r.json('ok') === true; } catch { return false; } },
-    });
-    if (!listOk) return;
-
-    // Normalized URL tag prevents high-cardinality explosion from dynamic room IDs
-    const roomId = user.preferredRoom;
-    http.get(http.url&#96;&#36;{BASE_URL}/api/rooms/&#36;{roomId}&#96;, {
-      headers: authHeaders, tags: { endpoint: 'room_detail', name: 'GET /api/rooms/:id' },
-    });
-  });
-
-  // Jittered think time in SECONDS (NOT ms!) OUTSIDE group()
-  sleep(0.5 + Math.random() * 0.5);
-
-  if (exec.scenario.iterationInTest % 10 === 0) {
-    const expRes = http.get(&#96;&#36;{BASE_URL}/api/reports/export?page=1&amp;limit=20&#96;, {
-      headers: authHeaders, tags: { endpoint: 'report_export', name: 'GET /api/reports/export' },
-    });
-    check(expRes, { 'export 200': (r) =&gt; r.status === 200 });
-  }
-
-  const bookRes = http.post(
-    &#96;&#36;{BASE_URL}/api/bookings&#96;,
-    JSON.stringify({ roomId: user.preferredRoom, runId: data.runId }),
-    {
-      headers: authHeaders,
-      responseCallback: bookingExpected,
-      tags: { endpoint: 'booking_create', name: 'POST /api/bookings' },
-    }
-  );
-  let parsed = null;
-  try {
-    if (bookRes.status === 201 || bookRes.status === 200 || bookRes.status === 409) {
-      parsed = bookRes.json();
-    }
-  } catch {}
-  const isCreated = bookRes.status === 201 &amp;&amp; parsed !== null &amp;&amp; parsed.ok === true;
-  const isExpectedConflict =
-    bookRes.status === 409 &amp;&amp; parsed !== null &amp;&amp; parsed.ok === false &amp;&amp; typeof parsed.error === 'string';
-
-  if (isExpectedConflict) {
-    // Expected slot-full conflict: count separately, do NOT penalize bookingBizOk Rate or dilute 201 Trend!
-    bookingsConflict409.add(1);
-  } else {
-    bookingBizOk.add(isCreated);
-    if (isCreated) {
-      bookingsConfirmed.add(1);
-      bookingCreatedDuration.add(bookRes.timings.duration);
-      if (typeof parsed.slotsLeft === 'number') roomSlotsLeft.add(parsed.slotsLeft);
-      if (typeof parsed.dbWaitMs === 'number') bookingDbWaitMs.add(parsed.dbWaitMs);
-    }
-  }
-  check(bookRes, {
-    'booking 201 ok:true or valid 409 conflict': () =&gt; isCreated || isExpectedConflict,
-  });
+  <span class="tok-comment">// TODO 9: pick the user by VU number, not at random. Why?</span>
+  <span class="tok-comment">// TODO 10: a group with the two room calls. Fixed name tag for /api/rooms/:id</span>
+  <span class="tok-comment">// TODO 11: a pause outside the group, in seconds</span>
+  <span class="tok-comment">// TODO 12: the booking. Accept 201 and 409, read the body safely, update your metrics</span>
+  throw new Error('TODO');
 }
 
-// 5. teardown() ALWAYS runs (even after abortOnFail) — idempotent run_id cleanup!
 export function teardown(data) {
-  const res = http.del(&#96;&#36;{BASE_URL}/api/test-runs/&#36;{data.runId}&#96;, null, {
-    tags: { endpoint: 'test_cleanup', name: 'DELETE /api/test-runs/:runId' },
-  });
-  check(res, { 'teardown cleanup 200': (r) =&gt; r.status === 200 });
+  <span class="tok-comment">// TODO 13: DELETE /api/test-runs/:runId and check the answer</span>
 }</code></pre>
+</details>
 
-<p><strong>How to run <code>k6/labflow-m3-suite.js</code> for real on your machine:</strong> Note that demo <code>02</code> only runs its API server on port <code>19732</code> for ~13 seconds and caps each user at 25 bookings (to demonstrate the <code>429</code> trap). Instead, start the persistent standalone server <code>chay/perf-3-6-lab/labflow-standalone-server.mjs</code> (default limit <code>5000</code> bookings/user, stays alive until Ctrl+C) in Terminal 1, generate <code>k6/data/test-users.csv</code>, export <code>BASE_URL</code> and <code>LOADTEST_USER_PASSWORD</code>, and run k6 inside a subshell with <code>set -euo pipefail</code> in Terminal 2 — or point <code>BASE_URL</code> at your own staging API. <em>Interactive shell note:</em> put a standalone <code>set -euo pipefail</code> line only inside a script file or CI step, never directly in an interactive terminal — otherwise <code>-e</code> immediately exits your shell when k6 returns <code>99</code> (or any command fails), potentially closing the terminal window and losing both output and <code>$?</code>:</p>
-<pre><code class="language-bash"># Terminal 1 — Start the persistent standalone LabFlow server (separate process from k6!)
-LOADTEST_USER_PASSWORD=labflow-dev-pass node chay/perf-3-6-lab/labflow-standalone-server.mjs
+<details><summary><strong>Hint — frame for the cleanup in PostgreSQL</strong></summary>
+<pre><code class="language-sql"><span class="tok-comment">-- Frame. As written it deletes nothing.</span>
+DELETE FROM bookings b
+USING users u
+WHERE b.user_id = u.id
+  AND FALSE; <span class="tok-comment">-- TODO: replace FALSE with three conditions: this run, marked as load test, synthetic e-mail</span>
+<span class="tok-comment">-- TODO: which command makes the space reusable and refreshes the statistics?</span></code></pre>
+</details>
 
-# Terminal 2 — Generate synthetic CSV, export env vars, and run k6 inside a subshell with pipefail
+<p><strong>How to run it:</strong> create test users, set the two variables and start k6 in a subshell. Your API needs these routes: login, room list, one room, export, booking and <code>DELETE /api/test-runs/:runId</code>. Put a separate <code>set -euo pipefail</code> line only in a script file or a CI step. In an open terminal it closes the window as soon as k6 returns <code>99</code>.</p>
+<pre><code class="language-bash"><span class="tok-comment"># Your API runs in another terminal, in its own process</span>
 mkdir -p k6/data
 node -e "const fs=require('fs');const rows=['email,student_code,preferred_room'];for(let i=1;i&lt;=50;i++)rows.push('lt_u'+String(i).padStart(3,'0')+'@labflow.test,SE'+(180000+i)+','+((i%10)+1));fs.writeFileSync('k6/data/test-users.csv',rows.join('&#92;n')+'&#92;n');"
 export BASE_URL=http://127.0.0.1:19732
 export LOADTEST_USER_PASSWORD=labflow-dev-pass
 ( set -euo pipefail; k6 run --summary-export=k6-summary.json k6/labflow-m3-suite.js | tee k6-run.log ); echo "exit=$?"</code></pre>
 
-<pre><code class="language-sql">-- Production-safe PostgreSQL teardown SQL (double-guarded by run_id + is_load_test = TRUE)
-DELETE FROM bookings b
-USING users u
-WHERE b.user_id = u.id
-  AND b.run_id = $1
-  AND b.is_load_test = TRUE
-  AND u.email LIKE '%@labflow.test';
--- Reclaim dead tuples for reuse &amp; refresh planner stats (use cong-cu/pg-tam.mjs from Lesson 0.3 for local PG)
-VACUUM ANALYZE bookings;</code></pre>
+<h4>Common mistakes</h4>
+<ul>
+  <li>Trusting <code>check()</code>. It counts failures but does not change the exit code. Only thresholds do.</li>
+  <li>A tag with a spelling mistake. The threshold sees no samples and passes. Always add a minimum count.</li>
+  <li><code>sleep()</code> inside <code>group()</code>. The pause is counted as server time.</li>
+  <li>One token for all users. The rate limit answers, not your API.</li>
+  <li>Collecting ids in <code>default()</code> for <code>teardown()</code>. They never arrive, because each VU has its own copy.</li>
+  <li><code>k6 run ... | tee log</code> without <code>pipefail</code>. A red run turns green.</li>
+</ul>
 
 <h3>🚀 Stretch challenges</h3>
 <ul>
-  <li><strong>Stretch 1 — Prove the 0-sample tag typo trap:</strong> In <code>02-chapter3-complete-suite-solution.mjs</code>, temporarily change the minimum sample guard <code>bookCount &gt;= 30</code> to <code>0</code> and skip pushing <code>booking_create</code> samples as if you misspelled <code>endpoint:booking_cretae</code>. Confirm how a broken threshold silently reports <code>PASS</code> unless paired with a minimum <code>count</code> guard (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-3-threshold">Lesson 3.3</a>).</li>
-  <li><strong>Stretch 2 — Trigger real <code>401</code> reactive retry alongside proactive refresh:</strong> In <code>02-chapter3-complete-suite-solution.mjs</code>, shrink <code>SHORT_JWT_TTL_MS</code> from <code>160</code> to <code>60</code> ms and simulate an unexpected server key rotation mid-soak. Add a reactive <code>if (res.status === 401) { vuToken = null; retryOnce(); }</code> fallback and verify <code>0</code> final request errors.</li>
+  <li><strong>Stretch 1 — Prove the 0-sample tag typo trap:</strong> In your <code>scripts/suite-m3.mjs</code>, temporarily change the minimum sample guard <code>bookCount &gt;= 30</code> to <code>0</code> and skip pushing <code>booking_create</code> samples as if you misspelled <code>endpoint:booking_cretae</code>. Confirm how a broken threshold silently reports <code>PASS</code> unless paired with a minimum <code>count</code> guard (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-3-threshold">Lesson 3.3</a>).</li>
+  <li><strong>Stretch 2 — Trigger real <code>401</code> reactive retry alongside proactive refresh:</strong> In your <code>scripts/suite-m3.mjs</code>, shrink <code>SHORT_JWT_TTL_MS</code> from <code>160</code> to <code>60</code> ms and simulate an unexpected server key rotation mid-soak. Add a reactive <code>if (res.status === 401) { vuToken = null; retryOnce(); }</code> fallback and verify <code>0</code> final request errors.</li>
   <li><strong>Stretch 3 — Scale <code>SharedArray</code> to 20 workers and estimate 200-VU RAM:</strong> In <code>03-ci-exitcode-sharedarray-and-ab.mjs</code>, raise <code>NUM_WORKERS</code> from <code>12</code> to <code>20</code> (keeping <code>CSV_ROWS = 45000</code>), measure the exact per-worker incremental heap delta, and compute a documented back-of-the-envelope RAM estimate for 200 VUs on your laptop vs. a 2 GB CI runner.</li>
 </ul>
 
@@ -5704,7 +5661,7 @@ VACUUM ANALYZE bookings;</code></pre>
 
 <div class="note-ct"><p><strong>Real incidents, &ldquo;What if…?&rdquo;, and attacker perspective for Milestone 3:</strong> (1) Real-world lessons: in a very common mishap, running dev/test locally with live R2 and email credentials left <strong>junk files</strong> on the production R2 bucket and sent real bounced emails to fake addresses — the exact reason Milestone 3 requires <code>@labflow.test</code> accounts, <code>__ENV</code> secrets, sandboxed storage/email, and idempotent <code>run_id</code> cleanup. On <strong>02/07/2026</strong> (stale build missing <code>/api/v1/gifs</code> returning <code>404</code>) and <strong>18/08/2026</strong> (Alpine/musl vs. Prisma glibc causing ~7 min of <code>502</code> outages), a smoke test with <code>checks</code> + thresholds (exit code <code>99</code>) run against the <strong>actual built container image or deployed artifact</strong> can catch such failures before switching production traffic (whereas a CI test running only against dev code or a different build cannot detect Dockerfile/packaging regressions). Remember also that Cloudflare cuts requests past ~100–125 s with HTTP <code>524</code>, so separating <code>http_req_waiting</code> vs. <code>receiving</code> matters for long responses. (2) <strong>Public postmortems:</strong> <a href="https://discord.com/blog/how-discord-stores-trillions-of-messages" target="_blank" rel="noopener">Discord (06/03/2023)</a> reported read and write <code>p99</code> separately (historical reads <code>40–125 ms &rarr; 15 ms</code>, writes <code>5–70 ms &rarr; 5 ms</code>) instead of hiding writes inside blended reads; <a href="https://blog.cloudflare.com/18-november-2025-outage/" target="_blank" rel="noopener">Cloudflare (18/11/2025)</a> showed how unbounded internal data growth (a Bot Management feature file doubling past a 200-feature limit in FL2) can cause widespread <code>5xx</code> failures; <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener">GitLab.com (31/01/2017)</a> underscored why destructive cleanup/maintenance commands must carry strict guards (never run an unguarded delete like <code>all_rows</code>); and qualitatively, <strong>HealthCare.gov (01/10/2013)</strong> and <strong>Ticketmaster (15/11/2022)</strong> remind us what happens when load behavior is verified too late. (3) <strong>&ldquo;What if…?&rdquo; edge cases &amp; attacker angle:</strong> What if a CI runner gets killed mid-test before <code>teardown()</code> runs? Schedule a nightly staging sweeper job deleting rows where <code>is_load_test = TRUE AND created_at &lt; NOW() - INTERVAL &#39;2 hours&#39;</code>. What do attackers exploit? Credential stuffing against <code>scrypt</code>/<code>bcrypt</code> login routes (CPU exhaustion), randomized URL query strings causing observability cardinality DoS, or leaked test accounts/cleanup endpoints exposed in production. <strong>Defend by:</strong> enforcing per-IP &amp; per-account rate limits (<a href="/courses/api-design/learn?lessonSlug=api-5-3-rate-limit">API Design 5.3</a>; traffic defense in depth in <a href="/courses/ddos-protection">DDoS Protection</a> once published), normalizing metric labels, disabling <code>/api/test-runs/*</code> unless <code>LOAD_TEST_MODE=true</code> on isolated staging, and protecting <code>k6/</code> threshold files via GitHub branch rulesets (<a href="/courses/github-actions/learn?lessonSlug=ga-14-1-cong-chat-luong">GitHub Actions 14.1</a>).</p></div>
 
-<div class="callout ok"><p><strong>🎯 Project Milestone 3 — Done when:</strong></p><ul><li><code>k6/m3-suite.js</code> passes syntax/review checks with zero Node-only APIs, zero hardcoded passwords, <code>SharedArray</code> synthetic data, per-VU auth + refresh, custom metrics (separating <code>409</code> conflicts from <code>201</code> success Rate/Trend), normalized tags, <code>sleep()</code> outside <code>group()</code>, <code>{expected_response:true}</code> + <code>count</code> + <code>abortOnFail</code> thresholds, and idempotent <code>teardown()</code>.</li><li>All three verification scripts in <code>chay/perf-3-6-lab/</code> run cleanly on your machine and prove BEFORE &rarr; FIX 1..FIX 4 (1 change/step), real <code>/bin/bash</code> <code>pipefail</code> catching exit <code>99</code>, and <code>0</code> leftover test rows.</li><li><code>docs/m3-k6-audit-and-hygiene.md</code>, <code>manifests/m3-k6-audit-report.json</code>, and updated <code>perf-log.md</code> are committed and tagged <code>milestone-3</code>.</li></ul></div>
+<div class="callout ok"><p><strong>🎯 Project Milestone 3 — Done when:</strong></p><ul><li><code>k6/m3-suite.js</code> passes syntax/review checks with zero Node-only APIs, zero hardcoded passwords, <code>SharedArray</code> synthetic data, per-VU auth + refresh, custom metrics (separating <code>409</code> conflicts from <code>201</code> success Rate/Trend), normalized tags, <code>sleep()</code> outside <code>group()</code>, <code>{expected_response:true}</code> + <code>count</code> + <code>abortOnFail</code> thresholds, and idempotent <code>teardown()</code>.</li><li>The starter, your <code>scripts/suite-m3.mjs</code> and the cross-check run cleanly on your machine and prove BEFORE &rarr; FIX 1..FIX 4 (1 change/step), real <code>/bin/bash</code> <code>pipefail</code> catching exit <code>99</code>, and <code>0</code> leftover test rows.</li><li><code>docs/m3-k6-audit-and-hygiene.md</code>, <code>manifests/m3-k6-audit-report.json</code>, and updated <code>perf-log.md</code> are committed and tagged <code>milestone-3</code>.</li></ul></div>
 
 <h3>How companies do this</h3>
 <p>Engineering teams running k6 in production workflows treat load-test code with the same discipline as application code:</p>
@@ -5739,15 +5696,15 @@ VACUUM ANALYZE bookings;</code></pre>
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
 <li>Run the starter <code>node chay/perf-3-6-lab/01-naive-k6-audit-starter.mjs</code>. Record how <code>global p(95) = 17.95 ms</code> (because bookings are only <code>24/600 = 4.0%</code> &lt; 5% tail) and <code>exit_code = 0</code> hid <code>96</code> per-iteration logins, <code>10</code> HTML <code>503</code> parse errors on <code>GET /api/rooms</code> (<code>1.67%</code> of total), <code>6/24</code> Soft HTTP 200 booking failures, <code>387</code> unbounded URL series, <code>86.43 ms</code> group inflation, and <code>18</code> leftover DB rows.</li>
-<li>Run the full reference solution <code>node chay/perf-3-6-lab/02-chapter3-complete-suite-solution.mjs</code>. Trace all 5 stages: <code>403</code> real-account guardrail &amp; Strategy C (<code>21.5 ms</code> vs. Strategy A <code>45.2 ms</code> &amp; Strategy B <code>151</code> <code>429</code>s), Stage 2 Golden Rule 1 change/step (<code>2A</code> sleep-in-group FAIL &rarr; <code>2B</code> BEFORE &rarr; <code>2C</code> FIX 1 paginate cutting <code>Browse Rooms</code> <code>112.4 &rarr; 34.6 ms</code> &rarr; <code>2D</code> FIX 2 removing <code>503</code> &rarr; <code>2E</code> FIX 3 fixing Soft 200 while exit stays <code>99</code> &rarr; <code>2F</code> FIX 4 lowering simulated booking wait <code>110 &rarr; 12 ms</code> so request <code>p(95)</code> drops <code>114.7 &rarr; 15.5 ms</code> and exit flips <code>0</code>), Stage 3 simulated <code>abortOnFail</code> saving <code>78.2%</code> outage requests + <code>delayAbortEval</code>, and Stage 4 idempotent SQLite <code>teardown()</code> shrinking the DB file from <code>1180.0 &rarr; 80.0 kB</code>.</li>
+<li>Run your own suite <code>node scripts/suite-m3.mjs</code> and compare it with the reference result in section 6. Check all the stages: <code>403</code> real-account guardrail &amp; Strategy C (<code>21.5 ms</code> vs. Strategy A <code>45.2 ms</code> &amp; Strategy B <code>151</code> <code>429</code>s), Stage 2 Golden Rule 1 change/step (<code>2A</code> sleep-in-group FAIL &rarr; <code>2B</code> BEFORE &rarr; <code>2C</code> FIX 1 paginate cutting <code>Browse Rooms</code> <code>112.4 &rarr; 34.6 ms</code> &rarr; <code>2D</code> FIX 2 removing <code>503</code> &rarr; <code>2E</code> FIX 3 fixing Soft 200 while exit stays <code>99</code> &rarr; <code>2F</code> FIX 4 lowering simulated booking wait <code>110 &rarr; 12 ms</code> so request <code>p(95)</code> drops <code>114.7 &rarr; 15.5 ms</code> and exit flips <code>0</code>), Stage 3 simulated <code>abortOnFail</code> saving <code>78.2%</code> outage requests + <code>delayAbortEval</code>, and Stage 4 idempotent SQLite <code>teardown()</code> shrinking the DB file from <code>1180.0 &rarr; 80.0 kB</code>.</li>
 <li>Run the independent cross-check <code>node chay/perf-3-6-lab/03-ci-exitcode-sharedarray-and-ab.mjs</code> (requires <code>/bin/bash</code> and <code>/usr/sbin/ab</code>). Observe <code>SharedArray</code> cutting RSS <code>1.90&times;</code> across 12 workers, real <code>/bin/bash</code> <code>| tee</code> without <code>pipefail</code> swallowing exit <code>99</code> into <code>0</code>, and <code>ab</code> reporting <code>29,832.62 RPS / Failed=0</code> on a broken booking API.</li>
-<li>Hands-on experiment: in <code>02-chapter3-complete-suite-solution.mjs</code>, tighten <code>BOOKING_P95_SLO_MS</code> from <code>50.0</code> to <code>10.0</code> (or lower <code>WARMUP_DELAY_EVAL_MS</code> from <code>1400</code> to <code>200</code>) and re-run to verify that Stage 2F (or Stage 3 C2) flips from <code>exit=0 (PASS)</code> to <code>exit=99 (FAIL)</code> — proving your gate really turns red when SLOs break (then restore the original values).</li>
+<li>Hands-on experiment: in your <code>scripts/suite-m3.mjs</code>, tighten <code>BOOKING_P95_SLO_MS</code> from <code>50.0</code> to <code>10.0</code> (or lower <code>WARMUP_DELAY_EVAL_MS</code> from <code>1400</code> to <code>200</code>) and re-run to verify that Stage 2F (or Stage 3 C2) flips from <code>exit=0 (PASS)</code> to <code>exit=99 (FAIL)</code> — proving your gate really turns red when SLOs break (then restore the original values).</li>
 <li>Commit <code>k6/m3-suite.js</code>, <code>k6/data/test-users.csv</code>, <code>docs/m3-k6-audit-and-hygiene.md</code>, <code>manifests/m3-k6-audit-report.json</code>, and your updated <code>perf-log.md</code> in your course project repository under Git tag <code>milestone-3</code>.</li>
 </ol>
 <pre><code class="language-bash">node chay/perf-3-6-lab/01-naive-k6-audit-starter.mjs
-node chay/perf-3-6-lab/02-chapter3-complete-suite-solution.mjs
+node scripts/suite-m3.mjs
 node chay/perf-3-6-lab/03-ci-exitcode-sharedarray-and-ab.mjs</code></pre>
-<p><strong>Done when:</strong> All three scripts exit with code <code>0</code> on your machine; <code>02-chapter3-complete-suite-solution.mjs</code> prints <code>2B..2E =&gt; Simulated k6 Exit Code : 99 (FAIL)</code>, <code>2F =&gt; Simulated k6 Exit Code : 0 (PASS)</code>, <code>teardown() #2 =&gt; deletedRows=0 (idempotent!)</code>, and <code>"overall_verdict": "PASS"</code>; <code>03-ci-exitcode-sharedarray-and-ab.mjs</code> prints <code>Real bash | tee WITH set -o pipefail =&gt; $?=99 (CAUGHT!)</code>; and your project repo is tagged <code>milestone-3</code>.</p></div>
+<p><strong>Done when:</strong> All three scripts exit with code <code>0</code> on your machine; your <code>scripts/suite-m3.mjs</code> prints <code>2B..2E =&gt; Simulated k6 Exit Code : 99 (FAIL)</code>, <code>2F =&gt; Simulated k6 Exit Code : 0 (PASS)</code>, <code>teardown() #2 =&gt; deletedRows=0 (idempotent!)</code>, and <code>"overall_verdict": "PASS"</code>; <code>03-ci-exitcode-sharedarray-and-ab.mjs</code> prints <code>Real bash | tee WITH set -o pipefail =&gt; $?=99 (CAUGHT!)</code>; and your project repo is tagged <code>milestone-3</code>.</p></div>
 
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
@@ -5820,7 +5777,7 @@ node chay/perf-3-6-lab/03-ci-exitcode-sharedarray-and-ab.mjs</code></pre>
 </div>
 
 <h3>2. Yêu cầu bắt buộc</h3>
-<p>Hãy tự giải quyết <strong>năm yêu cầu đánh số</strong> dưới đây trước khi đọc lời giải tham khảo:</p>
+<p>Hãy tự giải quyết <strong>năm yêu cầu đánh số</strong> dưới đây. Gợi ý nằm ở mục 4, tiêu chí đạt nằm ở mục 6:</p>
 <ol>
   <li><strong>Vạch trần trọn 7 lỗi Chương 3 trong mã khởi đầu:</strong> Chạy <code>chay/perf-3-6-lab/01-naive-k6-audit-starter.mjs</code> và giải thích vì sao từng lỗi tạo ra kết quả &ldquo;thoát mã 0&rdquo; giả tạo: (1) gọi đăng nhập <code>scrypt</code> trong <code>default()</code> và không có <code>teardown()</code>, (2) <code>check()</code> trượt + <code>JSON.parse</code> trần văng <code>SyntaxError</code> khi gặp trang HTML <code>503</code> nhưng vẫn thoát <code>0</code>, (3) <code>POST /api/bookings</code> chỉ chiếm <code>24/600 = 4,0%</code> (dưới đuôi 5% của <code>p(95)</code>), bị 80% lượt đọc nhanh cùng các lượt <code>503</code> trả nhanh trên <code>GET /api/rooms</code> pha loãng nên giấu luôn đặt phòng chậm và lỗi mềm Soft HTTP 200, (4) URL động làm nổ lực lượng nhãn và bỏ qua hoàn toàn <code>/api/reports/export</code>, (5) đặt <code>sleep()</code> bên trong <code>group(&#39;Browse Rooms&#39;)</code>, (6) dùng email thật <code>khanh@sv.example</code> + bỏ lại rác trong CSDL, và (7) thiếu cổng ngưỡng/<code>pipefail</code> nên CI không thấy mã thoát <code>99</code>.</li>
   <li><strong>Bật rào chắn tài khoản và sửa luồng xác thực (3.2 &amp; 3.5):</strong> Xác minh API chặn email không phải miền test (<code>khanh@sv.example &rarr; HTTP 403</code>) và cho phép <code>@labflow.test</code> (<code>HTTP 200</code>). Đo Chiến lược A (đăng nhập mỗi vòng), Chiến lược B (1 token dùng chung dính giới hạn tần suất <code>429</code>), Chiến lược C (cache token theo từng VU), và lượt soak TTL ngắn chứng minh làm mới chủ động (proactive refresh) triệt tiêu lỗi <code>401</code> hết hạn.</li>
@@ -5829,7 +5786,7 @@ node chay/perf-3-6-lab/03-ci-exitcode-sharedarray-and-ab.mjs</code></pre>
   <li><strong>Chạy kiểm chéo độc lập và chốt Mốc dự án 3:</strong> Đo thật bộ nhớ <code>SharedArrayBuffer</code> so với đọc CSV từng VU trên các <code>worker_threads</code> cô lập + chỉ số xác định, kiểm chứng hành vi <code>| tee</code> của <code>/bin/bash</code> thật có/không có <code>set -o pipefail</code> (dùng worker mô phỏng mã thoát k6 <code>0/99/107/108</code>), kiểm chéo với ApacheBench <code>ab</code> thật, rồi viết kịch bản Grafana k6 chuẩn sản xuất và nộp Mốc dự án 3 dưới thẻ Git <code>milestone-3</code>.</li>
 </ol>
 
-<div class="callout danger"><p><strong>Nhắc nhở an toàn &amp; pháp lý (bắt buộc):</strong> Mọi kịch bản chạy thật trong bài chỉ trỏ tới <code>127.0.0.1</code> (các cổng <code>19731–19734</code>), có hẹn giờ tự thoát (trừ máy chủ độc lập chạy tương tác), dọn sạch tệp SQLite/CSV tạm trong khối <code>finally</code> và chặn mọi email ngoài <code>@labflow.test</code>. Tuyệt đối không bắn k6 hay <code>ab</code> vào tên miền ngoài, cổng trường học hay máy chủ thật khi chưa có văn bản đồng ý (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-2-an-toan">Bài 0.2</a>).</p></div>
+<div class="callout danger"><p><strong>Nhắc nhở an toàn &amp; pháp lý (bắt buộc):</strong> Mọi kịch bản chạy thật trong bài chỉ trỏ tới <code>127.0.0.1</code> (các cổng <code>19731–19734</code>), có hẹn giờ tự thoát, dọn sạch tệp SQLite/CSV tạm trong khối <code>finally</code> và chặn mọi email ngoài <code>@labflow.test</code>. Tuyệt đối không bắn k6 hay <code>ab</code> vào tên miền ngoài, cổng trường học hay máy chủ thật khi chưa có văn bản đồng ý (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-2-an-toan">Bài 0.2</a>).</p></div>
 
 <h3>3. Mã khởi đầu (chạy thật — chỉ dùng mô-đun có sẵn của Node.js)</h3>
 <p>Tệp khởi đầu <code>chay/perf-3-6-lab/01-naive-k6-audit-starter.mjs</code> chạy thẳng trên Node 22+ không cần cài thêm gói (cần Node &ge; 22.13 cho <code>node:sqlite</code> không cần cờ). Kịch bản tự bật LabFlow v3.0 tại <code>127.0.0.1:19731</code> (150 dòng thật trong SQLite, đăng nhập <code>crypto.scrypt</code> thật, trả lỗi <code>503</code> HTML nhanh trên <code>GET /api/rooms</code> khi <code>reqSeq % 8 === 0</code> — lần chạy này phát sinh <code>10</code> lượt <code>503</code> HTML trên <code>GET /api/rooms</code>, tương đương <code>1,67%</code> tổng request, thường rơi quanh ~2% — và <code>POST /api/bookings</code> chậm 130 ms có 25% lỗi mềm Soft HTTP 200) rồi chạy kịch bản lỗi của bạn cùng nhóm:</p>
@@ -5884,14 +5841,66 @@ Naive Verdict : "ALL GREEN — EXIT 0, READY TO MERGE TO MAIN!"
 
 <p><strong>Nhìn kỹ hiện trường từng dòng:</strong> Nguyên nhân <em>chính</em> khiến <code>p(95) = 17,95 ms</code> bỏ lọt hoàn toàn tuyến đặt phòng <code>~130 ms</code> là do pha loãng lưu lượng: <code>POST /api/bookings</code> chỉ chiếm <strong><code>24/600 = 4,0%</code></strong> tổng số request — thấp hơn hẳn đuôi 5% của <code>p(95)</code> — nên bị <code>480</code> lượt đọc nhanh (80%) và <code>96</code> lượt đăng nhập che khuất! Cộng thêm <code>10</code> lượt <code>503</code> HTML trả nhanh trên <code>GET /api/rooms</code> (<code>1,67%</code> tổng request) gây <code>10</code> lỗi phân tích JSON, <code>checks</code> tụt xuống <code>98,02%</code>, <code>6/24</code> (<code>25%</code>) lượt đặt phòng hỏng âm thầm bằng Soft HTTP 200, <code>387</code> chuỗi URL động làm phình nhãn, <code>96</code> lượt đăng nhập bằng email thật đốt CPU <code>scrypt</code>, và <code>18</code> dòng rác nằm lì trong SQLite — vậy mà kịch bản vẫn thoát mã <code>0</code>!</p>
 
-<h3>4. Gợi ý theo 3 bậc (mở từng bậc một)</h3>
-<p>Tự phác thảo giải pháp trước. Kẹt hướng nghĩ mới xem Bậc 1, cần khung kiến trúc xem Bậc 2, gần viết xong mới đối chiếu Bậc 3.</p>
+<h3>4. Gợi ý theo ba nấc (mở từng nấc một)</h3>
+<p>Hãy tự thiết kế trước. Chưa biết bắt đầu từ đâu thì mở nấc 1, cần cấu trúc thì mở nấc 2, cần khung mã thì mở nấc 3.</p>
 
-<div class="lz-stack">
-  <div class="lz-layer"><span class="lz-k">Bậc 1 · Hướng nghĩ</span><span class="lz-v">Đừng vội sửa mã backend — hãy sửa <strong>bộ thước đo và vệ sinh dữ liệu</strong> trước. Đầu tiên bật rào chắn tài khoản <code>@labflow.test</code> và đưa đăng nhập ra khỏi từng vòng lặp vào biến bộ đệm JWT riêng của từng VU (đừng dùng chung 1 token kẻo dính giới hạn tần suất <code>429</code>). Tiếp theo gắn <code>tags: { endpoint, name }</code> cố định cho mọi request, chuyển <code>sleep()</code> ra ngoài <code>group()</code>, và viết <code>thresholds</code> tường minh trên <code>{expected_response:true}</code>, chỉ số <code>Rate</code> nghiệp vụ và số mẫu tối thiểu <code>count</code>.</span></div>
-  <div class="lz-layer"><span class="lz-k">Bậc 2 · Cấu trúc</span><span class="lz-v">Tách bài giải thành 4 chặng: (1) So sánh đăng nhập (mỗi vòng vs 1 token chung vs cache theo VU + làm mới trước khi hết TTL); (2) Vòng Luật vàng nghiêm ngặt trên cổng <code>:19732</code> với 24 lượt đọc nhanh trên mỗi lượt đặt phòng (~4% tổng lưu lượng), cô lập <strong>đúng từng thay đổi một</strong>: <code>FIX 1</code> (chỉ phân trang export), <code>FIX 2</code> (chỉ bỏ <code>503</code>), <code>FIX 3</code> (chỉ sửa Soft 200) và <code>FIX 4</code> (chỉ hạ chờ đặt phòng mô phỏng <code>setTimeout 110 &rarr; 12 ms</code>); (3) Vòng lặp mô phỏng <code>abortOnFail</code> + <code>delayAbortEval</code> tại <code>:19733</code> minh hoạ dừng sớm mà vẫn chạy <code>teardown()</code>; (4) Đo tệp SQLite phình trên đĩa + <code>DELETE /api/test-runs/:runId</code> bất biến + <code>VACUUM</code>.</span></div>
-  <div class="lz-layer"><span class="lz-k">Bậc 3 · Gần lời giải</span><span class="lz-v">Đặt ngưỡng chặt: <code>booking_create</code> <code>req p(95) &lt;= 50 ms</code> VÀ <code>n &gt;= 30</code>, <code>report_export p(95) &lt;= 25 ms</code>, <code>labflow_booking_biz_ok &gt;= 99%</code> (tách xung đột <code>409</code> hợp lệ sang <code>Counter</code> riêng), và <code>group:::Browse Rooms p(95) &lt;= 60 ms</code>. Ở Phần 2 (<code>03-ci-exitcode-sharedarray-and-ab.mjs</code>), tách việc đọc CSV từng VU vs <code>SharedArrayBuffer</code> ra hai tiến trình con sạch gồm 12 <code>worker_threads</code>, gọi <code>/bin/bash -c</code> thật kiểm <code>| tee</code> có/không có <code>set -o pipefail</code>, và gọi <code>/usr/sbin/ab</code> bằng hàm bất đồng bộ <code>execFile</code> (không dùng <code>execFileSync</code> kẻo chặn luôn vòng lặp sự kiện của máy chủ Node trong cùng tiến trình!).</span></div>
-</div>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<p>Đừng vội sửa mã backend — hãy sửa <strong>bộ thước đo và vệ sinh dữ liệu</strong> trước. Đầu tiên bật rào chắn tài khoản <code>@labflow.test</code> và đưa đăng nhập ra khỏi từng vòng lặp vào biến bộ đệm JWT riêng của từng VU (đừng dùng chung 1 token kẻo dính giới hạn tần suất <code>429</code>). Tiếp theo gắn <code>tags: { endpoint, name }</code> cố định cho mọi request, chuyển <code>sleep()</code> ra ngoài <code>group()</code>, và viết <code>thresholds</code> tường minh trên <code>{expected_response:true}</code>, chỉ số <code>Rate</code> nghiệp vụ và số mẫu tối thiểu <code>count</code>.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 2/3 — API cần dùng và bài cần ôn</strong></summary>
+<p>Tách bài giải thành 4 chặng: (1) So sánh đăng nhập (mỗi vòng vs 1 token chung vs cache theo VU + làm mới trước khi hết TTL); (2) Vòng Luật vàng nghiêm ngặt trên cổng <code>:19732</code> với 24 lượt đọc nhanh trên mỗi lượt đặt phòng (~4% tổng lưu lượng), cô lập <strong>đúng từng thay đổi một</strong>: <code>FIX 1</code> (chỉ phân trang export), <code>FIX 2</code> (chỉ bỏ <code>503</code>), <code>FIX 3</code> (chỉ sửa Soft 200) và <code>FIX 4</code> (chỉ hạ chờ đặt phòng mô phỏng <code>setTimeout 110 &rarr; 12 ms</code>); (3) Vòng lặp mô phỏng <code>abortOnFail</code> + <code>delayAbortEval</code> tại <code>:19733</code> minh hoạ dừng sớm mà vẫn chạy <code>teardown()</code>; (4) Đo tệp SQLite phình trên đĩa + <code>DELETE /api/test-runs/:runId</code> bất biến + <code>VACUUM</code>.</p>
+<p>Các mảnh cần dùng: <code>fetch</code>, <code>crypto.scrypt</code>, <code>performance.now()</code>, <code>node:sqlite</code>, <code>try ... finally</code>. Ôn <a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-2-script-dau">Bài 3.2</a> về vòng đời kịch bản, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-3-threshold">Bài 3.3</a> về ngưỡng và mã thoát, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-4-metric-tag">Bài 3.4</a> về nhãn và chỉ số tự tạo, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-5-auth-data">Bài 3.5</a> về đăng nhập, dữ liệu thử và dọn dẹp.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Lưu khung này thành <code>scripts/suite-m3.mjs</code>. Nó dừng ở <code>TODO</code> đầu tiên. Ba con số ở đầu tệp là những số bạn sẽ đổi trong phần thử nghiệm.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// scripts/suite-m3.mjs — khung</span>
+const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:19732';
+const BOOKING_P95_SLO_MS = 50;
+const SHORT_JWT_TTL_MS = 160;
+const WARMUP_DELAY_EVAL_MS = 1400;
+
+<span class="tok-comment">// TODO 1: mỗi người dùng ảo đăng nhập một lần và làm mới token TRƯỚC khi hết hạn</span>
+<span class="tok-comment">//   Dùng một token cho tất cả thì sao? Còn đăng nhập ở mỗi vòng thì sao?</span>
+async function tokenFor(vu) {
+  throw new Error('TODO 1: tokenFor');
+}
+
+<span class="tok-comment">// TODO 2: một vòng của người dùng: danh sách phòng, một phòng, thỉnh thoảng xuất báo cáo, đặt phòng</span>
+<span class="tok-comment">//   Đặt cho mỗi yêu cầu một tên CỐ ĐỊNH. Khoảng nghỉ đặt trong hay ngoài group?</span>
+async function journey(vu, runId, samples) {
+  throw new Error('TODO 2: journey');
+}
+
+<span class="tok-comment">// TODO 3: mọi điều kiện đều phải đạt. Trả 0 hoặc 99</span>
+<span class="tok-comment">//   Điều kiện nào bảo vệ bạn khi gõ sai tên nhãn và không có mẫu nào?</span>
+<span class="tok-comment">//   409 đúng quy tắc có phải là lỗi không? Đếm nó vào đâu?</span>
+function gate(samples) {
+  throw new Error('TODO 3: gate with ' + BOOKING_P95_SLO_MS);
+}
+
+<span class="tok-comment">// TODO 4: dừng sớm khi có sự cố, nhưng cho server nguội một khoảng làm nóng trước</span>
+async function watchAbort(samples, delayMs = WARMUP_DELAY_EVAL_MS) {
+  throw new Error('TODO 4: watchAbort');
+}
+
+<span class="tok-comment">// TODO 5: chỉ xoá các dòng của lượt chạy này. Gọi lần hai phải xoá 0 dòng</span>
+async function cleanup(runId) {
+  console.error('TODO 5: cleanup ' + runId);
+}
+
+const runId = 'run_m3_' + Date.now();
+const samples = {};
+let code = 99;
+try {
+  await journey({ id: 1 }, runId, samples);
+  code = gate(samples);
+} finally {
+  await cleanup(runId); <span class="tok-comment">// phải chạy cả khi có lỗi</span>
+}
+console.log(BASE, SHORT_JWT_TTL_MS, 'exit', code);</code></pre>
+</details>
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Tin vào mã thoát <code>0</code> của <code>check()</code> hoặc <code>http_req_duration p(95)</code> toàn cục chưa lọc.</strong> Ở Chặng 2B bên dưới, <code>p(95)</code> toàn cục chỉ là <strong><code>14,5 ms</code></strong> (thấp hơn hẳn ngưỡng 50 ms!) vì lượt đặt phòng chỉ chiếm ~4% tổng request trong khi lượt đọc nhanh và lỗi <code>503</code> trả nhanh chiếm phần còn lại — nhưng thực tế tuyến cốt lõi <code>booking_create</code> đang chậm tới <strong><code>114,6 ms</code></strong> kèm <strong><code>25%</code> lỗi mềm Soft HTTP 200</strong>, còn <code>report_export</code> truyền tới <strong><code>98,3 MB</code></strong>! Nặng hơn, ở Phần B bài kiểm chéo, dẫn đầu ra lệnh lỗi qua <code>k6 run ... | tee out.log</code> mà <em>quên</em> <code>set -o pipefail</code> sẽ biến mã thoát <strong><code>99</code></strong> thành <strong><code>0</code></strong>, khiến GitHub Actions hiện tích xanh trên bản phát hành hỏng (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-3-threshold">Bài 3.3</a> &amp; <a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-4-metric-tag">Bài 3.4</a>).</p></div>
 
@@ -5908,29 +5917,29 @@ Naive Verdict : "ALL GREEN — EXIT 0, READY TO MERGE TO MAIN!"
     <tr><td>2. Chỉ số, tag, group &amp; Luật vàng (3.4)</td><td>Minh hoạ cô lập <code>data</code> giữa các VU và chứng minh bẫy <code>sleep()</code> trong <code>group()</code>; chuẩn hoá URL (<code>579 &rarr; 4</code> chuỗi); tách <code>waiting</code> vs <code>receiving</code> trên <code>report_export</code>; dùng đủ 4 chỉ số tự định nghĩa; tách riêng <strong>từng</strong> sửa đổi (<code>FIX 1</code> &rarr; <code>FIX 4</code>, mỗi bước 1 thay đổi) tới khi mã thoát lật <code>99 &rarr; 0</code>.</td><td>2.0</td></tr>
     <tr><td>3. Threshold, <code>abortOnFail</code> &amp; cổng CI (3.3)</td><td>Đặt đủ <code>{expected_response:true}</code> + số mẫu tối thiểu + tách sạch <code>409</code> (<code>Counter</code> riêng + <code>Trend</code> riêng cho <code>201</code>); mô phỏng dừng sớm + <code>delayAbortEval</code>; kiểm chứng <code>/bin/bash</code> thật giữ mã <code>99</code> qua <code>| tee</code> nhờ <code>set -o pipefail</code>.</td><td>2.0</td></tr>
     <tr><td>4. <code>SharedArray</code>, <code>ab</code> &amp; dọn dữ liệu bất biến (3.1 &amp; 3.5)</td><td>Đo giảm RSS/heap thật qua <code>worker_threads</code> + chỉ số CSV xác định (<code>0</code> trùng); chứng minh <code>ab</code> xanh giả vs kiểm tra 2 bước; phục hồi tệp SQLite qua <code>DELETE /api/test-runs/:runId</code> bất biến + <code>VACUUM</code> và chặn ID sai (<code>400</code>).</td><td>2.0</td></tr>
-    <tr><td>5. Kịch bản k6 chuẩn &amp; kho Mốc dự án 3</td><td>Viết đủ <code>k6/labflow-m3-suite.js</code> (xử lý <code>409</code> sạch, không import mô-đun Node), chạy/ghi rõ cách dựng server độc lập + CSV, xuất báo cáo JSON Mốc 3, nêu giới hạn số đo, cập nhật <code>perf-log.md</code> và gắn thẻ Git <code>milestone-3</code>.</td><td>2.0</td></tr>
+    <tr><td>5. Kịch bản k6 chuẩn &amp; kho Mốc dự án 3</td><td>Viết đủ <code>k6/labflow-m3-suite.js</code> (xử lý <code>409</code> sạch, không import mô-đun Node), ghi rõ cách bật API và tạo CSV, xuất báo cáo JSON Mốc 3, nêu giới hạn số đo, cập nhật <code>perf-log.md</code> và gắn thẻ Git <code>milestone-3</code>.</td><td>2.0</td></tr>
   </tbody>
 </table>
 
-<h3>✅ Lời giải tham khảo (làm xong mới đọc)</h3>
-<h4>Phần 1 — Bộ kiểm toán trọn Chương 3 &amp; Luật vàng (<code>02-chapter3-complete-suite-solution.mjs</code>)</h4>
-<p>Tệp chỉ dùng mô-đun tích hợp sẵn của Node.js (không cần cài gói npm) và chạy đủ năm chặng trong ~13 giây trên hai cổng nội bộ (<code>127.0.0.1:19732</code> cho API LabFlow v3.0 + SQLite trên đĩa, <code>127.0.0.1:19733</code> cho vòng lặp mô phỏng <code>abortOnFail</code>/<code>delayAbortEval</code>). Cần phân biệt rõ phần <strong>đo thật</strong> (HTTP qua loopback, <code>crypto.scrypt</code>, tải payload 16 MB, phình tệp SQLite trên đĩa + <code>VACUUM</code>) với phần <strong>mô phỏng bằng JavaScript</strong> để minh hoạ quy tắc của k6 (cô lập VU bằng <code>JSON.parse(JSON.stringify())</code>, vòng lặp <code>setInterval</code> cho <code>abortOnFail</code>, kiểm <code>status === 409</code>, và hạ <code>setTimeout</code> <code>110 &rarr; 12 ms</code> chứ không phải tối ưu truy vấn SQL thật):</p>
+<h3>✅ Tự kiểm: yêu cầu, tiêu chí đạt và lỗi hay gặp</h3>
+<p>LabFlow là dự án của chính bạn, nên bài này chỉ đưa yêu cầu, con số tham khảo và gợi ý, không đưa lời giải hoàn chỉnh. Bằng chứng bạn làm được là một lần chạy trên máy bạn đạt đủ các tiêu chí bên dưới.</p>
 
-<pre><code class="language-javascript">// chay/perf-3-6-lab/02-chapter3-complete-suite-solution.mjs (đoạn trích bộ đánh giá ngưỡng gắn tag)
-const passBookCount = bookCount &gt;= 30;                 // Bài 3.3: chặn đạt giả 0 mẫu khi gõ sai tên tag
-const passBookSlo   = bookP95 &lt;= BOOKING_P95_SLO_MS;   // {endpoint:booking_create,expected_response:true}
-const passExpSlo    = expDurP95 &lt;= EXPORT_P95_SLO_MS;  // bắt phình payload ở pha http_req_receiving
-const passFailRate  = failPct &lt; 1.0;                   // http_req_failed rate &lt; 0.01
-const passBizRate   = bizPct &gt;= 99.0;                  // chỉ số Rate tự định nghĩa bắt Soft HTTP 200
-const passGroup     = grpP95 &lt;= BROWSE_GROUP_P95_SLO_MS; // group_duration{group:::Browse Rooms}
-const allPass = passBookCount &amp;&amp; passBookSlo &amp;&amp; passExpSlo &amp;&amp; passFailRate &amp;&amp; passBizRate &amp;&amp; passGroup;
-const k6Exit  = allPass ? 0 : 99;                      // mã thoát k6 mô phỏng (tiến trình Node vẫn thoát 0)</code></pre>
+<h4>Phần 1 — Kiểm toán Chương 3, mỗi bước một thay đổi</h4>
+<table>
+  <thead><tr><th>Chặng</th><th>Yêu cầu</th><th>Đạt khi</th></tr></thead>
+  <tbody>
+    <tr><td>1. Tài khoản và đăng nhập</td><td>Chặn email thật. So ba cách đăng nhập.</td><td>Email thật <code>403</code>, email thử <code>200</code>. Mỗi người dùng một token thì không có <code>429</code> và nhanh hơn rõ so với đăng nhập mỗi vòng. Có làm mới thì không còn <code>401</code>.</td></tr>
+    <tr><td>2. Mỗi bước một thay đổi</td><td>Sửa lần lượt: xuất báo cáo, <code>503</code>, Soft 200, đặt phòng chậm.</td><td>2A tới 2E kết thúc bằng <code>99</code>. Chỉ 2F kết thúc bằng <code>0</code>.</td></tr>
+    <tr><td>3. Dừng sớm</td><td>Dừng khi có sự cố, nhưng không dừng lúc làm nóng.</td><td>Dòng B dừng sớm, dòng C2 chạy hết với <code>0</code>, và mọi dòng đều có dọn dẹp.</td></tr>
+    <tr><td>4. Dọn dẹp</td><td>Chỉ xoá các dòng của lượt chạy này.</td><td>200 dòng thật còn nguyên. Gọi lần hai xoá 0 dòng. Mã lượt chạy sai trả <code>400</code>.</td></tr>
+  </tbody>
+</table>
 
-<pre><code class="language-bash">node chay/perf-3-6-lab/02-chapter3-complete-suite-solution.mjs</code></pre>
+<p>Bạn viết <code>scripts/suite-m3.mjs</code> rồi chạy vào API của mình hoặc một API giả nhỏ có cùng các route:</p>
+<pre><code class="language-bash">node scripts/suite-m3.mjs</code></pre>
 
-<p>Kết quả đo thật trên máy soạn (macOS arm64, Node v26.8.1, một lần chạy — máy bạn sẽ khác):</p>
-<div class="out">=== Lab 3.6 Reference Solution — End-to-End Chapter 3 k6 Audit on LabFlow v3.0 ===
-Env: darwin arm64 | Node v26.8.1 | Ports: API :19732, Abort :19733
+<p><strong>Kết quả tham khảo</strong> (lấy từ một lần chạy thật trước đó, Node.js, macOS arm64; dùng để so, số của bạn có thể khác ở chỗ có ghi chú):</p>
+<div class="out">Env: darwin arm64 | Node v26.8.1 | Ports: API :19732, Abort :19733
 
 --- [Stage 1] Account Guardrail, Auth Strategies &amp; Proactive Refresh (Lessons 3.2 &amp; 3.5) ---
   Guardrail Real Account : khanh@sv.example     -&gt; HTTP 403 (blocked_real_account_in_load_test)
@@ -6067,6 +6076,7 @@ Env: darwin arm64 | Node v26.8.1 | Ports: API :19732, Abort :19733
   },
   "overall_verdict": "PASS"
 }</div>
+<p>Trong lần chạy tham khảo, HTTP, băm mật khẩu, lượt xuất 16 MB và tệp SQLite là thật. Bản sao dữ liệu theo người dùng ảo, việc dừng sớm, ca <code>409</code> và thời gian chờ đặt phòng (<code>110 &rarr; 12 ms</code>) được mô phỏng bằng JavaScript.</p>
 
 <h4>Đọc bằng chứng Chương 3 như một kỹ sư có kinh nghiệm</h4>
 <table>
@@ -6127,194 +6137,98 @@ Env: darwin arm64 | Node v26.8.1
 
 <p><strong>Bài học từ ba phép kiểm chéo:</strong> (1) Dùng chung một bộ đệm chỉ-đọc giữa 12 luồng V8 giảm tổng bộ nhớ RSS tới <strong><code>1,90&times;</code></strong> (<code>354,1 &rarr; 186,8 MB</code>) và tổng heap các VU từ <code>226,5 &rarr; 122,9 MB</code> (lưu ý: số MB là của V8 chỉ minh hoạ xu hướng tăng tuyến tính <code>O(VU &times; dòng)</code>, không dùng để dự toán chính xác RAM của máy ảo Goja trong k6 thật), đồng thời chia chỉ số xác định xoá sạch toàn bộ <code>38/100</code> lượt bốc trùng. (2) Shell <code>/bin/bash</code> thật chứng minh việc dẫn một lệnh thoát mã <strong><code>99</code></strong> qua <code>| tee</code> sẽ âm thầm biến thành <strong><code>0</code></strong> nếu thiếu <code>set -o pipefail</code> (lưu ý các dòng 1, 2, 5, 6 dùng worker <code>process.exit</code> viết cứng để minh hoạ mã thoát theo tài liệu k6, còn dòng 3–4 mới là kiểm chứng bash thật). (3) Công cụ <code>ab</code> thật bắn <code>GET /api/rooms</code> đạt <strong><code>29.832,62 RPS</code></strong>, <code>Failed=0</code>, <code>p95=0 ms</code> trên đúng máy chủ đang làm hỏng <code>20%</code> đơn đặt phòng bằng Soft HTTP 200 — lỗi mà phép kiểm tra 2 bước kiểu k6 bắt gọn ngay (<code>exit = 99</code>).</p>
 
-<h4>Phần 3 — Kịch bản Grafana k6 chuẩn sản xuất (<code>k6/labflow-m3-suite.js</code>) + máy chủ độc lập, lệnh CI &amp; SQL PostgreSQL</h4>
-<p><em>(Ghi chú trung thực: máy soạn không cài <code>k6</code> nên <code>k6/labflow-m3-suite.js</code> và đoạn SQL PostgreSQL dưới đây là cú pháp tham chiếu đối chiếu tài liệu chính thức, chưa chạy trực tiếp bằng nhị phân <code>k6</code> trên máy soạn. Ở Phần 1–2 phía trên, các phần chạy đo thật là HTTP qua loopback, băm <code>crypto.scrypt</code>, tải payload 16 MB, SQLite <code>VACUUM</code> trên đĩa, bộ nhớ V8 <code>worker_threads</code>, đường ống <code>| tee</code> + <code>pipefail</code> trong <code>/bin/bash</code> thật và <code>ab 2.3</code> — còn cô lập VU bằng <code>JSON.parse(JSON.stringify())</code>, vòng lặp <code>setInterval</code> cho <code>abortOnFail</code>, <code>process.exit(99/107/108)</code> viết cứng, kiểm <code>status === 409</code> và đổi <code>setTimeout(110 &rarr; 12 ms)</code> chỉ là <strong>mô phỏng bằng JavaScript</strong> để minh hoạ quy tắc, không chứng minh hành vi lõi k6 hay tối ưu CSDL thật. Để chạy k6 thật trên máy bạn, hãy bật máy chủ độc lập <code>chay/perf-3-6-lab/labflow-standalone-server.mjs</code> + tạo CSV như hướng dẫn bên dưới, hoặc trỏ <code>BASE_URL</code> sang API staging của riêng bạn.)</em></p>
-
-<pre><code class="language-javascript">// k6/labflow-m3-suite.js — Bộ kịch bản Chương 3 chuẩn sản xuất cho LabFlow v3.0 (Mốc dự án 3)
+<h4>Phần 3 — Cùng hành trình đó viết bằng k6 (<code>k6/labflow-m3-suite.js</code>)</h4>
+<p><em>(Phần này không chạy k6 và PostgreSQL khi soạn bài. Tiêu chí đạt bên dưới lấy từ yêu cầu, không phải từ một lần đo k6.)</em></p>
+<ul>
+  <li><code>k6 inspect k6/labflow-m3-suite.js</code> đọc tệp không báo lỗi.</li>
+  <li>Chạy 3 phút: API khoẻ thì <code>exit=0</code>, cố ý làm hỏng một route thì <code>exit=99</code>.</li>
+  <li>Bản tóm tắt có ít nhất 300 lượt đặt phòng, và trong tệp không có tên hay mật khẩu nào.</li>
+  <li><code>409</code> đúng quy tắc được đếm riêng, không làm giảm tỉ lệ đơn đúng.</li>
+  <li>Chạy xong, không còn dòng nào của lượt chạy này.</li>
+</ul>
+<details><summary><strong>Gợi ý — khung k6 có TODO</strong></summary>
+<pre><code class="language-javascript"><span class="tok-comment">// k6/labflow-m3-suite.js — khung</span>
 import http from 'k6/http';
 import { check, group, sleep } from 'k6';
 import { SharedArray } from 'k6/data';
 import { Counter, Gauge, Rate, Trend } from 'k6/metrics';
 import exec from 'k6/execution';
 
-// 1. Nạp CSV MỘT LẦN ở pha init qua SharedArray (tốn O(dòng), chỉ-đọc giữa mọi VU)
-const users = new SharedArray('labflow_test_users', () =&gt;
-  open('./data/test-users.csv').trim().split('&#92;n').slice(1).map((line) =&gt; {
-    const [email, studentCode, preferredRoom] = line.split(',');
-    return { email, studentCode, preferredRoom: Number(preferredRoom) };
-  })
-);
-
-// 2. Khai báo chỉ số tự định nghĩa ở pha init (tách riêng Counter 409 &amp; Trend độ trễ chỉ cho 201!)
-const bookingsConfirmed      = new Counter('labflow_bookings_confirmed');
-const bookingsConflict409    = new Counter('labflow_bookings_conflict_409');
-const roomSlotsLeft          = new Gauge('labflow_room_slots_left');
-const bookingBizOk           = new Rate('labflow_booking_biz_ok');
-const bookingCreatedDuration = new Trend('labflow_booking_created_duration', true);
-const bookingDbWaitMs        = new Trend('labflow_booking_db_wait_ms', true);
-
 const BASE_URL = __ENV.BASE_URL || 'http://127.0.0.1:19732';
-const TEST_PASSWORD = __ENV.LOADTEST_USER_PASSWORD; // Tiêm qua biến môi trường/CI Secrets — KHÔNG lưu trong Git!
-// Coi cả 201 và 409 là expected_response:true (để 409 hết chỗ không kích hoạt http_req_failed)
-const bookingExpected = http.expectedStatuses(201, 409);
+const TEST_PASSWORD = __ENV.LOADTEST_USER_PASSWORD; <span class="tok-comment">// không bao giờ viết thẳng trong tệp</span>
+
+<span class="tok-comment">// TODO 1: đọc data/test-users.csv một lần và dùng chung cho mọi VU</span>
+const users = new SharedArray('labflow_test_users', () =&gt; []);
+
+<span class="tok-comment">// TODO 2: mỗi chỉ số hợp với loại nào: Counter, Gauge, Rate hay Trend?</span>
+<span class="tok-comment">//   đơn đã xác nhận, xung đột (409), chỗ còn trống, tỉ lệ đơn đúng, thời gian của đơn tạo được</span>
 
 export const options = {
   vus: 10,
-  duration: '3m', // Lối viết gọn mô hình Đóng (dính Coordinated Omission); Bài 4.1 sẽ nâng lên arrival-rate
-  summaryTrendStats: ['avg', 'min', 'med', 'p(90)', 'p(95)', 'p(99)', 'max'],
+  duration: '3m',
   thresholds: {
-    // Ngưỡng cỡ mẫu tối thiểu chặn đạt giả 0 mẫu do gõ sai tên tag
-    'http_reqs{endpoint:booking_create}': ['count&gt;=300'],
-    'http_reqs{endpoint:report_export}': ['count&gt;=30'],
-    // Đặt cổng SLO riêng trên Trend chỉ tính 201 để phản hồi 409 trả nhanh không làm loãng p(95) đặt thành công!
-    labflow_booking_created_duration: [
-      'p(95)&lt;300',
-      { threshold: 'p(95)&lt;800', abortOnFail: true, delayAbortEval: '30s' },
-    ],
-    // Theo dõi thêm độ trễ tổng hợp expected_response (201+409) theo tag endpoint
-    'http_req_duration{endpoint:booking_create,expected_response:true}': ['p(95)&lt;300'],
-    'http_req_duration{endpoint:report_export,expected_response:true}': ['p(95)&lt;250'],
-    'http_req_failed{endpoint:booking_create}': ['rate&lt;0.01'],
-    http_req_failed: [
-      'rate&lt;0.01',
-      { threshold: 'rate&lt;0.10', abortOnFail: true, delayAbortEval: '30s' }, // cầu dao an toàn
-    ],
-    // Đúng nghiệp vụ (bắt Soft HTTP 200; xung đột 409 hợp lệ KHÔNG cộng vào Rate này)
-    labflow_booking_biz_ok: ['rate&gt;=0.99'],
-    checks: ['rate&gt;0.99'],
-    'group_duration{group:::Browse Rooms}': ['p(95)&lt;200'],
+    <span class="tok-comment">// TODO 3: đủ mẫu: ít nhất 300 lượt đặt và 30 lượt xuất</span>
+    <span class="tok-comment">// TODO 4: p95 cho đặt phòng và xuất báo cáo, chỉ tính phản hồi mong đợi</span>
+    <span class="tok-comment">// TODO 5: dưới 1% lỗi, ít nhất 99% đơn đúng</span>
+    <span class="tok-comment">// TODO 6: dừng khẩn cấp bằng abortOnFail và delayAbortEval</span>
   },
 };
 
-// 3. setup() chạy MỘT LẦN — sinh runId duy nhất để teardown() dọn sạch
 export function setup() {
-  if (!TEST_PASSWORD) throw new Error('Missing LOADTEST_USER_PASSWORD env var');
-  return { runId: &#96;run_m3_&#36;{Date.now()}&#96; };
+  <span class="tok-comment">// TODO 7: dừng nếu thiếu mật khẩu, rồi tạo mã của lượt chạy này</span>
+  return { runId: null };
 }
 
-// Bộ đệm JWT riêng từng VU (nằm trong máy ảo JS cô lập của từng VU)
-let vuToken = null;
-let vuTokenExpiresAt = 0;
-
+let vuToken = null; <span class="tok-comment">// mỗi VU có bản riêng</span>
 function ensureToken(user) {
-  if (vuToken &amp;&amp; Date.now() &lt; vuTokenExpiresAt - 30000) return vuToken; // làm mới chủ động sớm 30 giây
-  const res = http.post(
-    &#96;&#36;{BASE_URL}/api/auth/login&#96;,
-    JSON.stringify({ email: user.email, password: TEST_PASSWORD }),
-    { headers: { 'Content-Type': 'application/json' }, tags: { endpoint: 'auth_login', name: 'POST /api/auth/login' } }
-  );
-  const ok = check(res, { 'login 200': (r) =&gt; r.status === 200 });
-  if (!ok) { sleep(1); return null; }
-  const body = res.json();
-  vuToken = body.token;
-  vuTokenExpiresAt = Date.now() + (body.expiresInMs || 900000);
-  return vuToken;
+  <span class="tok-comment">// TODO 8: dùng lại token khi còn hạn, làm mới trước khi hết hạn 30 giây</span>
+  throw new Error('TODO 8');
 }
 
 export default function (data) {
-  // Chia tài khoản xác định theo số VU (đánh số từ 1) trong SharedArray — không bốc trùng ngẫu nhiên
-  const user = users[(exec.vu.idInTest - 1) % users.length];
-  const token = ensureToken(user);
-  if (!token) return;
-  const authHeaders = { Authorization: &#96;Bearer &#36;{token}&#96;, 'Content-Type': 'application/json' };
-
-  // 4. group() CHỈ chứa lệnh gọi API — TUYỆT ĐỐI không đặt sleep() bên trong!
-  group('Browse Rooms', () =&gt; {
-    const listRes = http.get(&#96;&#36;{BASE_URL}/api/rooms&#96;, {
-      headers: authHeaders, tags: { endpoint: 'rooms_list', name: 'GET /api/rooms' },
-    });
-    const listOk = check(listRes, {
-      'rooms 200': (r) =&gt; r.status === 200,
-      'rooms ok json': (r) =&gt; { try { return r.status === 200 &amp;&amp; r.json('ok') === true; } catch { return false; } },
-    });
-    if (!listOk) return;
-
-    // Chuẩn hoá nhãn URL chặn nổ lực lượng nhãn do mã phòng động
-    const roomId = user.preferredRoom;
-    http.get(http.url&#96;&#36;{BASE_URL}/api/rooms/&#36;{roomId}&#96;, {
-      headers: authHeaders, tags: { endpoint: 'room_detail', name: 'GET /api/rooms/:id' },
-    });
-  });
-
-  // Thời gian nghĩ có dao động ngẫu nhiên tính bằng GIÂY (KHÔNG phải ms!) đặt NGOÀI group()
-  sleep(0.5 + Math.random() * 0.5);
-
-  if (exec.scenario.iterationInTest % 10 === 0) {
-    const expRes = http.get(&#96;&#36;{BASE_URL}/api/reports/export?page=1&amp;limit=20&#96;, {
-      headers: authHeaders, tags: { endpoint: 'report_export', name: 'GET /api/reports/export' },
-    });
-    check(expRes, { 'export 200': (r) =&gt; r.status === 200 });
-  }
-
-  const bookRes = http.post(
-    &#96;&#36;{BASE_URL}/api/bookings&#96;,
-    JSON.stringify({ roomId: user.preferredRoom, runId: data.runId }),
-    {
-      headers: authHeaders,
-      responseCallback: bookingExpected,
-      tags: { endpoint: 'booking_create', name: 'POST /api/bookings' },
-    }
-  );
-  let parsed = null;
-  try {
-    if (bookRes.status === 201 || bookRes.status === 200 || bookRes.status === 409) {
-      parsed = bookRes.json();
-    }
-  } catch {}
-  const isCreated = bookRes.status === 201 &amp;&amp; parsed !== null &amp;&amp; parsed.ok === true;
-  const isExpectedConflict =
-    bookRes.status === 409 &amp;&amp; parsed !== null &amp;&amp; parsed.ok === false &amp;&amp; typeof parsed.error === 'string';
-
-  if (isExpectedConflict) {
-    // Xung đột hết chỗ hợp lệ: đếm bằng Counter riêng, KHÔNG cộng trượt vào bookingBizOk hay làm loãng Trend 201!
-    bookingsConflict409.add(1);
-  } else {
-    bookingBizOk.add(isCreated);
-    if (isCreated) {
-      bookingsConfirmed.add(1);
-      bookingCreatedDuration.add(bookRes.timings.duration);
-      if (typeof parsed.slotsLeft === 'number') roomSlotsLeft.add(parsed.slotsLeft);
-      if (typeof parsed.dbWaitMs === 'number') bookingDbWaitMs.add(parsed.dbWaitMs);
-    }
-  }
-  check(bookRes, {
-    'booking 201 ok:true or valid 409 conflict': () =&gt; isCreated || isExpectedConflict,
-  });
+  <span class="tok-comment">// TODO 9: chọn người dùng theo số VU, không chọn ngẫu nhiên. Vì sao?</span>
+  <span class="tok-comment">// TODO 10: một group chứa hai lời gọi phòng. Nhãn name cố định cho /api/rooms/:id</span>
+  <span class="tok-comment">// TODO 11: nghỉ bên ngoài group, tính bằng giây</span>
+  <span class="tok-comment">// TODO 12: đặt phòng. Chấp nhận 201 và 409, đọc thân an toàn, cập nhật các chỉ số</span>
+  throw new Error('TODO');
 }
 
-// 5. teardown() LUÔN chạy (kể cả khi dừng sớm bởi abortOnFail) — dọn run_id bất biến!
 export function teardown(data) {
-  const res = http.del(&#96;&#36;{BASE_URL}/api/test-runs/&#36;{data.runId}&#96;, null, {
-    tags: { endpoint: 'test_cleanup', name: 'DELETE /api/test-runs/:runId' },
-  });
-  check(res, { 'teardown cleanup 200': (r) =&gt; r.status === 200 });
+  <span class="tok-comment">// TODO 13: DELETE /api/test-runs/:runId và kiểm câu trả lời</span>
 }</code></pre>
+</details>
 
-<p><strong>Cách chạy thật <code>k6/labflow-m3-suite.js</code> trên máy của bạn:</strong> Lưu ý máy chủ cổng <code>19732</code> trong demo <code>02</code> tự tắt sau ~13 giây và chỉ cho tối đa 25 lượt đặt/user (để minh hoạ bẫy <code>429</code>). Hãy chạy máy chủ độc lập <code>chay/perf-3-6-lab/labflow-standalone-server.mjs</code> (giới hạn mặc định <code>5000</code> lượt/user, chạy liên tục tới khi nhấn Ctrl+C) ở Terminal 1, sinh tệp <code>k6/data/test-users.csv</code>, xuất <code>BASE_URL</code> và <code>LOADTEST_USER_PASSWORD</code> rồi bọc lệnh chạy <code>k6</code> kèm <code>set -euo pipefail</code> trong subshell ở Terminal 2 — hoặc đổi <code>BASE_URL</code> sang API staging của riêng bạn. <em>Lưu ý shell tương tác:</em> chỉ đặt <code>set -euo pipefail</code> ở đầu dòng riêng trong tệp script hoặc bước CI, không gõ thẳng vào shell tương tác vì khi <code>k6</code> trả <code>99</code> (hoặc một lệnh bất kỳ lỗi), <code>-e</code> sẽ làm shell thoát ngay, có thể đóng cửa sổ terminal và làm mất cả kết quả lẫn <code>$?</code>:</p>
-<pre><code class="language-bash"># Terminal 1 — Bật máy chủ LabFlow độc lập (tách hẳn tiến trình khỏi k6!)
-LOADTEST_USER_PASSWORD=labflow-dev-pass node chay/perf-3-6-lab/labflow-standalone-server.mjs
+<details><summary><strong>Gợi ý — khung dọn dẹp trên PostgreSQL</strong></summary>
+<pre><code class="language-sql"><span class="tok-comment">-- Khung. Để nguyên thì không xoá dòng nào.</span>
+DELETE FROM bookings b
+USING users u
+WHERE b.user_id = u.id
+  AND FALSE; <span class="tok-comment">-- TODO: thay FALSE bằng ba điều kiện: đúng lượt chạy này, có dấu load test, email giả lập</span>
+<span class="tok-comment">-- TODO: lệnh nào cho dùng lại chỗ trống và làm mới thống kê?</span></code></pre>
+</details>
 
-# Terminal 2 — Sinh CSV giả lập, xuất biến môi trường và chạy k6 trong subshell với pipefail
+<p><strong>Cách chạy:</strong> tạo người dùng thử, đặt hai biến môi trường rồi chạy k6 trong subshell. API của bạn cần các route: đăng nhập, danh sách phòng, một phòng, xuất báo cáo, đặt phòng và <code>DELETE /api/test-runs/:runId</code>. Dòng <code>set -euo pipefail</code> đứng riêng chỉ đặt trong tệp script hoặc bước CI. Gõ thẳng vào terminal đang mở thì cửa sổ sẽ đóng ngay khi k6 trả <code>99</code>.</p>
+<pre><code class="language-bash"><span class="tok-comment"># API của bạn chạy ở terminal khác, trong tiến trình riêng</span>
 mkdir -p k6/data
 node -e "const fs=require('fs');const rows=['email,student_code,preferred_room'];for(let i=1;i&lt;=50;i++)rows.push('lt_u'+String(i).padStart(3,'0')+'@labflow.test,SE'+(180000+i)+','+((i%10)+1));fs.writeFileSync('k6/data/test-users.csv',rows.join('&#92;n')+'&#92;n');"
 export BASE_URL=http://127.0.0.1:19732
 export LOADTEST_USER_PASSWORD=labflow-dev-pass
 ( set -euo pipefail; k6 run --summary-export=k6-summary.json k6/labflow-m3-suite.js | tee k6-run.log ); echo "exit=$?"</code></pre>
 
-<pre><code class="language-sql">-- SQL dọn dữ liệu an toàn trên PostgreSQL (khoá kép theo run_id + is_load_test = TRUE)
-DELETE FROM bookings b
-USING users u
-WHERE b.user_id = u.id
-  AND b.run_id = $1
-  AND b.is_load_test = TRUE
-  AND u.email LIKE '%@labflow.test';
--- Đánh dấu chỗ trống để tái sử dụng &amp; cập nhật thống kê planner (dùng cong-cu/pg-tam.mjs ở Bài 0.3 nếu chạy PG cục bộ)
-VACUUM ANALYZE bookings;</code></pre>
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Tin vào <code>check()</code>. Nó đếm lỗi nhưng không đổi mã thoát. Chỉ ngưỡng mới làm được việc đó.</li>
+  <li>Gõ sai tên nhãn. Ngưỡng không thấy mẫu nào nên vẫn đạt. Luôn thêm số mẫu tối thiểu.</li>
+  <li>Đặt <code>sleep()</code> trong <code>group()</code>. Khoảng nghỉ bị tính thành thời gian của server.</li>
+  <li>Dùng một token cho mọi người dùng. Khi đó bộ giới hạn tần suất trả lời, không phải API của bạn.</li>
+  <li>Gom mã đơn trong <code>default()</code> để dùng ở <code>teardown()</code>. Chúng không bao giờ tới nơi, vì mỗi VU có bản sao riêng.</li>
+  <li>Chạy <code>k6 run ... | tee log</code> mà thiếu <code>pipefail</code>. Lượt chạy đỏ hoá xanh.</li>
+</ul>
 
 <h3>🚀 Thử thách thêm</h3>
 <ul>
-  <li><strong>Thử thách 1 — Chứng minh bẫy đạt giả 0 mẫu do gõ sai tên tag:</strong> Trong <code>02-chapter3-complete-suite-solution.mjs</code>, tạm sửa ngưỡng mẫu tối thiểu <code>bookCount &gt;= 30</code> thành <code>0</code> và bỏ qua việc đẩy mẫu vào mảng <code>booking_create</code> như khi gõ nhầm <code>endpoint:booking_cretae</code>. Xác nhận ngưỡng sẽ lặng lẽ báo <code>PASS</code> nếu thiếu lá chắn <code>count</code> (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-3-threshold">Bài 3.3</a>).</li>
-  <li><strong>Thử thách 2 — Bổ sung thử lại phản ứng khi gặp <code>401</code> bên cạnh làm mới chủ động:</strong> Trong <code>02-chapter3-complete-suite-solution.mjs</code>, rút <code>SHORT_JWT_TTL_MS</code> từ <code>160</code> xuống <code>60</code> ms và giả lập xoay khoá bí mật bất ngờ giữa lượt soak. Thêm nhánh dự phòng <code>if (res.status === 401) { vuToken = null; retryOnce(); }</code> và kiểm chứng kết quả cuối đạt <code>0</code> lỗi.</li>
+  <li><strong>Thử thách 1 — Chứng minh bẫy đạt giả 0 mẫu do gõ sai tên tag:</strong> Trong tệp <code>scripts/suite-m3.mjs</code> của bạn, tạm sửa ngưỡng mẫu tối thiểu <code>bookCount &gt;= 30</code> thành <code>0</code> và bỏ qua việc đẩy mẫu vào mảng <code>booking_create</code> như khi gõ nhầm <code>endpoint:booking_cretae</code>. Xác nhận ngưỡng sẽ lặng lẽ báo <code>PASS</code> nếu thiếu lá chắn <code>count</code> (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-3-3-threshold">Bài 3.3</a>).</li>
+  <li><strong>Thử thách 2 — Bổ sung thử lại phản ứng khi gặp <code>401</code> bên cạnh làm mới chủ động:</strong> Trong tệp <code>scripts/suite-m3.mjs</code> của bạn, rút <code>SHORT_JWT_TTL_MS</code> từ <code>160</code> xuống <code>60</code> ms và giả lập xoay khoá bí mật bất ngờ giữa lượt soak. Thêm nhánh dự phòng <code>if (res.status === 401) { vuToken = null; retryOnce(); }</code> và kiểm chứng kết quả cuối đạt <code>0</code> lỗi.</li>
   <li><strong>Thử thách 3 — Tăng quy mô <code>SharedArray</code> lên 20 luồng và ước lượng RAM cho 200 VU:</strong> Trong <code>03-ci-exitcode-sharedarray-and-ab.mjs</code>, nâng <code>NUM_WORKERS</code> từ <code>12</code> lên <code>20</code> (giữ <code>CSV_ROWS = 45000</code>), đo mức tăng heap trên mỗi luồng rồi tự tính phép ước lượng RAM minh bạch (back-of-the-envelope) cho 200 VU trên máy cá nhân so với máy chạy CI 2 GB RAM.</li>
 </ul>
 
@@ -6345,7 +6259,7 @@ VACUUM ANALYZE bookings;</code></pre>
 
 <div class="note-ct"><p><strong>Sự cố thật, tình huống &ldquo;Nếu… thì sao?&rdquo; và góc kẻ xấu cho Mốc dự án 3:</strong> (1) Bài học ngoài đời: một lỗi rất hay gặp là chạy test/dev ở máy cá nhân với khoá R2 và email thật đã để lại <strong>tệp rác</strong> trên bucket R2 production và gửi hàng chục thư trả về tới địa chỉ giả — đúng lý do Mốc 3 bắt buộc tài khoản <code>@labflow.test</code>, bí mật qua <code>__ENV</code>, hộp cát lưu trữ/email và dọn <code>run_id</code> bất biến. Các sự cố <strong>02/07/2026</strong> (bản build cũ thiếu <code>/api/v1/gifs</code> trả <code>404</code>) và <strong>18/08/2026</strong> (nhầm Dockerfile Alpine/musl với Prisma glibc gây API chết <code>502</code> ~7 phút) cho thấy bài kiểm tra khói (smoke test) có <code>checks</code> + ngưỡng thoát mã <code>99</code> chạy trên <strong>đúng image/bản deploy thực tế</strong> có thể phát hiện sớm lỗi trước khi chuyển lưu lượng production (còn bài test CI chỉ chạy trên mã dev hoặc bản build khác sẽ không bắt được lỗi đóng gói/Dockerfile). Nhớ thêm Cloudflare cắt request quá ~100–125 giây (lỗi <code>524</code>), nên tách <code>http_req_waiting</code> với <code>receiving</code> rất quan trọng với tuyến trả dữ liệu lớn. (2) <strong>Sự cố công khai đã kiểm nguồn:</strong> <a href="https://discord.com/blog/how-discord-stores-trillions-of-messages" target="_blank" rel="noopener">Discord (06/03/2023)</a> báo cáo riêng <code>p99</code> đọc và ghi (đọc tin cũ <code>40–125 ms &rarr; 15 ms</code>, ghi <code>5–70 ms &rarr; 5 ms</code>) chứ không trộn chung vào một số toàn cục; <a href="https://blog.cloudflare.com/18-november-2025-outage/" target="_blank" rel="noopener">Cloudflare (18/11/2025)</a> cho thấy dữ liệu tự sinh phình ngoài giới hạn (tệp đặc trưng Bot Management vượt trần 200 feature trong proxy lõi FL2) có thể kéo sập <code>5xx</code> diện rộng; <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener">GitLab.com (31/01/2017)</a> nhắc nhở lệnh dọn/bảo trì CSDL phải có rào chắn chặt (không bao giờ chấp nhận tham số nguy hiểm kiểu <code>all_rows</code>); và định tính từ <strong>HealthCare.gov (01/10/2013)</strong> cùng <strong>Ticketmaster (15/11/2022)</strong> nhắc hậu quả của việc kiểm chứng tải quá muộn. (3) <strong>Tình huống &ldquo;Nếu… thì sao?&rdquo; &amp; góc kẻ xấu:</strong> Nếu runner CI bị ngắt giữa chừng trước khi <code>teardown()</code> kịp chạy thì sao? Đặt thêm tác vụ quét hằng đêm trên staging xoá các dòng có <code>is_load_test = TRUE AND created_at &lt; NOW() - INTERVAL &#39;2 hours&#39;</code>. Kẻ xấu lợi dụng gì? Nhồi đăng nhập (credential stuffing) đánh cạn CPU hàm <code>scrypt</code>/<code>bcrypt</code>, gửi tham số truy vấn ngẫu nhiên làm nổ lực lượng nhãn hệ thống giám sát (cardinality DoS), hoặc dò tài khoản test/tuyến dọn dữ liệu bị lộ lên production. <strong>Cách phòng:</strong> giới hạn tần suất theo IP &amp; theo tài khoản (<a href="/courses/api-design/learn?lessonSlug=api-5-3-rate-limit">Thiết kế API 5.3</a>; sẽ học kỹ phòng thủ lưu lượng ở <a href="/courses/ddos-protection">Chống DDoS</a>), chuẩn hoá nhãn chỉ số, khoá tuyến <code>/api/test-runs/*</code> chỉ bật khi <code>LOAD_TEST_MODE=true</code> trên staging nội bộ, và khoá thư mục ngưỡng <code>k6/</code> bằng luật bảo vệ nhánh (<a href="/courses/github-actions/learn?lessonSlug=ga-14-1-cong-chat-luong">GitHub Actions 14.1</a>).</p></div>
 
-<div class="callout ok"><p><strong>🎯 Mốc dự án 3 — Đạt khi:</strong></p><ul><li><code>k6/m3-suite.js</code> sạch lỗi cú pháp, không dùng API riêng của Node, không cứng mật khẩu, có <code>SharedArray</code> giả lập, xác thực theo VU + làm mới chủ động, chỉ số tự định nghĩa (tách xung đột <code>409</code> khỏi Rate/Trend thành công <code>201</code>), tag chuẩn hoá, <code>sleep()</code> ngoài <code>group()</code>, ngưỡng <code>{expected_response:true}</code> + <code>count</code> + <code>abortOnFail</code> và <code>teardown()</code> bất biến.</li><li>Cả ba kịch bản trong <code>chay/perf-3-6-lab/</code> chạy thành công trên máy bạn, chứng minh tiến trình TRƯỚC &rarr; FIX 1..FIX 4 (1 thay đổi/bước), <code>/bin/bash</code> <code>pipefail</code> thật bắt mã <code>99</code>, và còn <code>0</code> dòng rác sau dọn.</li><li>Đã commit <code>docs/m3-k6-audit-and-hygiene.md</code>, <code>manifests/m3-k6-audit-report.json</code> cùng <code>perf-log.md</code> cập nhật và gắn thẻ Git <code>milestone-3</code>.</li></ul></div>
+<div class="callout ok"><p><strong>🎯 Mốc dự án 3 — Đạt khi:</strong></p><ul><li><code>k6/m3-suite.js</code> sạch lỗi cú pháp, không dùng API riêng của Node, không cứng mật khẩu, có <code>SharedArray</code> giả lập, xác thực theo VU + làm mới chủ động, chỉ số tự định nghĩa (tách xung đột <code>409</code> khỏi Rate/Trend thành công <code>201</code>), tag chuẩn hoá, <code>sleep()</code> ngoài <code>group()</code>, ngưỡng <code>{expected_response:true}</code> + <code>count</code> + <code>abortOnFail</code> và <code>teardown()</code> bất biến.</li><li>Mã khởi đầu, tệp <code>scripts/suite-m3.mjs</code> của bạn và phép kiểm chéo chạy thành công trên máy bạn, chứng minh tiến trình TRƯỚC &rarr; FIX 1..FIX 4 (1 thay đổi/bước), <code>/bin/bash</code> <code>pipefail</code> thật bắt mã <code>99</code>, và còn <code>0</code> dòng rác sau dọn.</li><li>Đã commit <code>docs/m3-k6-audit-and-hygiene.md</code>, <code>manifests/m3-k6-audit-report.json</code> cùng <code>perf-log.md</code> cập nhật và gắn thẻ Git <code>milestone-3</code>.</li></ul></div>
 
 <h3>Ở công ty làm thế nào</h3>
 <p>Các đội kỹ thuật vận hành k6 chuyên nghiệp quản trị mã kiểm thử tải nghiêm ngặt như mã sản phẩm:</p>
@@ -6380,15 +6294,15 @@ VACUUM ANALYZE bookings;</code></pre>
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
 <li>Chạy mã khởi đầu <code>node chay/perf-3-6-lab/01-naive-k6-audit-starter.mjs</code>. Ghi lại cách <code>global p(95) = 17,95 ms</code> (chủ yếu vì lượt đặt phòng chỉ chiếm <code>24/600 = 4,0%</code> &lt; đuôi 5%) và <code>exit_code = 0</code> đã che giấu <code>96</code> lượt đăng nhập mỗi vòng, <code>10</code> lỗi phân tích HTML <code>503</code> trên <code>GET /api/rooms</code> (<code>1,67%</code> tổng request), <code>6/24</code> lỗi mềm Soft HTTP 200, <code>387</code> chuỗi URL động, <code>86,43 ms</code> độ trễ nhóm bị độn và <code>18</code> dòng rác nằm lại CSDL.</li>
-<li>Chạy trọn lời giải tham khảo <code>node chay/perf-3-6-lab/02-chapter3-complete-suite-solution.mjs</code>. Theo dõi đủ 5 chặng: rào chắn <code>403</code> &amp; Chiến lược C (<code>21,5 ms</code> vs A <code>45,2 ms</code> &amp; B dính <code>151</code> lỗi <code>429</code>), Chặng 2 Luật vàng 1 thay đổi/bước (<code>2A</code> lỗi <code>sleep</code> trong <code>group</code> &rarr; <code>2B</code> TRƯỚC &rarr; <code>2C</code> FIX 1 phân trang kéo <code>Browse Rooms</code> <code>112,4 &rarr; 34,6 ms</code> &rarr; <code>2D</code> FIX 2 bỏ <code>503</code> &rarr; <code>2E</code> FIX 3 sửa Soft 200 nhưng vẫn thoát <code>99</code> &rarr; <code>2F</code> FIX 4 hạ chờ đặt phòng mô phỏng <code>110 &rarr; 12 ms</code> làm <code>p(95)</code> request giảm <code>114,7 &rarr; 15,5 ms</code> và thoát <code>0</code>), Chặng 3 mô phỏng <code>abortOnFail</code> tiết kiệm <code>78,2%</code> yêu cầu sự cố + <code>delayAbortEval</code>, và Chặng 4 <code>teardown()</code> bất biến thu nhỏ tệp SQLite từ <code>1180,0 &rarr; 80,0 kB</code>.</li>
+<li>Chạy bộ kiểm của chính bạn <code>node scripts/suite-m3.mjs</code> rồi so với kết quả tham khảo ở mục 6. Xem đủ các chặng: rào chắn <code>403</code> &amp; Chiến lược C (<code>21,5 ms</code> vs A <code>45,2 ms</code> &amp; B dính <code>151</code> lỗi <code>429</code>), Chặng 2 Luật vàng 1 thay đổi/bước (<code>2A</code> lỗi <code>sleep</code> trong <code>group</code> &rarr; <code>2B</code> TRƯỚC &rarr; <code>2C</code> FIX 1 phân trang kéo <code>Browse Rooms</code> <code>112,4 &rarr; 34,6 ms</code> &rarr; <code>2D</code> FIX 2 bỏ <code>503</code> &rarr; <code>2E</code> FIX 3 sửa Soft 200 nhưng vẫn thoát <code>99</code> &rarr; <code>2F</code> FIX 4 hạ chờ đặt phòng mô phỏng <code>110 &rarr; 12 ms</code> làm <code>p(95)</code> request giảm <code>114,7 &rarr; 15,5 ms</code> và thoát <code>0</code>), Chặng 3 mô phỏng <code>abortOnFail</code> tiết kiệm <code>78,2%</code> yêu cầu sự cố + <code>delayAbortEval</code>, và Chặng 4 <code>teardown()</code> bất biến thu nhỏ tệp SQLite từ <code>1180,0 &rarr; 80,0 kB</code>.</li>
 <li>Chạy kiểm chéo độc lập <code>node chay/perf-3-6-lab/03-ci-exitcode-sharedarray-and-ab.mjs</code> (cần <code>/bin/bash</code> và <code>/usr/sbin/ab</code>). Quan sát <code>SharedArray</code> giảm RSS <code>1,90&times;</code> trên 12 luồng, <code>/bin/bash</code> thật với <code>| tee</code> thiếu <code>pipefail</code> nuốt mã <code>99</code> thành <code>0</code>, và <code>ab</code> báo <code>29.832,62 RPS / Failed=0</code> trên API đặt phòng đang hỏng.</li>
-<li>Thí nghiệm tự tay: mở <code>02-chapter3-complete-suite-solution.mjs</code>, siết hằng số <code>BOOKING_P95_SLO_MS</code> từ <code>50.0</code> xuống <code>10.0</code> (hoặc hạ <code>WARMUP_DELAY_EVAL_MS</code> từ <code>1400</code> xuống <code>200</code>) rồi chạy lại để thấy Chặng 2F (hoặc Chặng 3 C2) lật từ <code>exit=0 (PASS)</code> sang <code>exit=99 (FAIL)</code> — xác nhận cổng thật sự bật đỏ khi vi phạm SLO (xong nhớ trả lại giá trị cũ).</li>
+<li>Thí nghiệm tự tay: mở tệp <code>scripts/suite-m3.mjs</code> của bạn, siết hằng số <code>BOOKING_P95_SLO_MS</code> từ <code>50.0</code> xuống <code>10.0</code> (hoặc hạ <code>WARMUP_DELAY_EVAL_MS</code> từ <code>1400</code> xuống <code>200</code>) rồi chạy lại để thấy Chặng 2F (hoặc Chặng 3 C2) lật từ <code>exit=0 (PASS)</code> sang <code>exit=99 (FAIL)</code> — xác nhận cổng thật sự bật đỏ khi vi phạm SLO (xong nhớ trả lại giá trị cũ).</li>
 <li>Commit <code>k6/m3-suite.js</code>, <code>k6/data/test-users.csv</code>, <code>docs/m3-k6-audit-and-hygiene.md</code>, <code>manifests/m3-k6-audit-report.json</code> cùng <code>perf-log.md</code> cập nhật vào kho dự án của bạn dưới thẻ Git <code>milestone-3</code>.</li>
 </ol>
 <pre><code class="language-bash">node chay/perf-3-6-lab/01-naive-k6-audit-starter.mjs
-node chay/perf-3-6-lab/02-chapter3-complete-suite-solution.mjs
+node scripts/suite-m3.mjs
 node chay/perf-3-6-lab/03-ci-exitcode-sharedarray-and-ab.mjs</code></pre>
-<p><strong>Đạt khi:</strong> Cả ba tệp thoát mã <code>0</code> trên máy bạn; <code>02-chapter3-complete-suite-solution.mjs</code> in <code>2B..2E =&gt; Simulated k6 Exit Code : 99 (FAIL)</code>, <code>2F =&gt; Simulated k6 Exit Code : 0 (PASS)</code>, <code>teardown() #2 =&gt; deletedRows=0 (idempotent!)</code> và <code>"overall_verdict": "PASS"</code>; <code>03-ci-exitcode-sharedarray-and-ab.mjs</code> in <code>Real bash | tee WITH set -o pipefail =&gt; $?=99 (CAUGHT!)</code>; và kho dự án đã gắn thẻ <code>milestone-3</code>.</p></div>
+<p><strong>Đạt khi:</strong> Cả ba tệp thoát mã <code>0</code> trên máy bạn; tệp <code>scripts/suite-m3.mjs</code> của bạn in <code>2B..2E =&gt; Simulated k6 Exit Code : 99 (FAIL)</code>, <code>2F =&gt; Simulated k6 Exit Code : 0 (PASS)</code>, <code>teardown() #2 =&gt; deletedRows=0 (idempotent!)</code> và <code>"overall_verdict": "PASS"</code>; <code>03-ci-exitcode-sharedarray-and-ab.mjs</code> in <code>Real bash | tee WITH set -o pipefail =&gt; $?=99 (CAUGHT!)</code>; và kho dự án đã gắn thẻ <code>milestone-3</code>.</p></div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">

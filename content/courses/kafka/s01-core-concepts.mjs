@@ -3709,10 +3709,9 @@ import path from 'node:path';
 
 <span class="tok-comment">// ============================================================================</span>
 <span class="tok-comment">// TODO 1 (Lesson 1.1 — Topic, Partition, Offset):</span>
-<span class="tok-comment">// - Keep 3 partitions for the 3-broker cluster.</span>
-<span class="tok-comment">// - Set partitionKey = 'bookingId' so every step of a booking lands in the same partition.</span>
-<span class="tok-comment">// - Do not resize partition count mid-stream (resizeToMidStream = null).</span>
-<span class="tok-comment">// - Deleting old segments on retention NEVER resets offsets to 0 (resetOffsetOnRetention = false).</span>
+<span class="tok-comment">// - Every step of one booking must land in the same partition: which field identifies the booking?</span>
+<span class="tok-comment">// - What happens to key -&gt; partition mapping if the partition count changes mid-stream?</span>
+<span class="tok-comment">// - After retention deletes old segments, may the surviving records be renumbered?</span>
 <span class="tok-comment">// ============================================================================</span>
 const LOG_CONFIG = {
   partitions: 3,
@@ -3723,9 +3722,9 @@ const LOG_CONFIG = {
 
 <span class="tok-comment">// ============================================================================</span>
 <span class="tok-comment">// TODO 2 (Lesson 1.2 — Broker, Cluster, KRaft Quorum &amp; Leader Epoch):</span>
-<span class="tok-comment">// - Choose an odd KRaft controller count tolerating 1 node failure (kraftControllers = 3).</span>
-<span class="tok-comment">// - Spread preferred leaders evenly across 3 brokers [1, 2, 3] (avoid Leader Skew).</span>
-<span class="tok-comment">// - Set fenceStaleLeaderEpoch = true (NOTE: real Kafka has NO toggle to disable this;</span>
+<span class="tok-comment">// - How many controllers survive the loss of 1 node? Compute quorum = floor(N/2) + 1 first.</span>
+<span class="tok-comment">// - Each broker must carry the same share of writes (no Leader Skew).</span>
+<span class="tok-comment">// - A stale leader must be rejected (NOTE: real Kafka has NO toggle to disable this;</span>
 <span class="tok-comment">//   fencing is always on — Produce to a stale leader gets NOT_LEADER_OR_FOLLOWER</span>
 <span class="tok-comment">//   or cannot commit without ISR under acks=all, while stale Fetch/replication gets</span>
 <span class="tok-comment">//   FENCED_LEADER_EPOCH. This flag only simulates "what if fencing were missing").</span>
@@ -3738,10 +3737,9 @@ const CLUSTER_CONFIG = {
 
 <span class="tok-comment">// ============================================================================</span>
 <span class="tok-comment">// TODO 3 (Lesson 1.3 — Replication, ISR, High Watermark, min.insync.replicas):</span>
-<span class="tok-comment">// - Keep replicationFactor = 3 on the 3-broker cluster.</span>
-<span class="tok-comment">// - Set minInsyncReplicas = 2 (tolerates 1 broker down for maintenance while protecting data).</span>
-<span class="tok-comment">// - Set producerAcks = 'all' so ACKed records survive a sudden leader crash.</span>
-<span class="tok-comment">// - Set uncleanLeaderElection = false to avoid losing &amp; truncating committed log data.</span>
+<span class="tok-comment">// - Writes must continue while 1 broker is down for maintenance.</span>
+<span class="tok-comment">// - A record that was ACKed must survive a sudden leader crash.</span>
+<span class="tok-comment">// - A lagging replica must never become leader and truncate committed data.</span>
 <span class="tok-comment">// ============================================================================</span>
 const DURABILITY_CONFIG = {
   replicationFactor: 3,
@@ -3752,10 +3750,10 @@ const DURABILITY_CONFIG = {
 
 <span class="tok-comment">// ============================================================================</span>
 <span class="tok-comment">// TODO 4 (Lesson 1.4 — Disk Segments, Sparse Index, Retention &amp; OS Page Cache):</span>
-<span class="tok-comment">// - Choose sensible segmentBytes (1000..2000 B for 36 x 100 B records -&gt; ~2-4 segments).</span>
-<span class="tok-comment">// - Set a positive retentionBytesPerPartition &gt; 0 (avoid -1 unlimited on finite disks).</span>
-<span class="tok-comment">// - Do not force per-record fsync (fsyncEveryRecord = false); rely on ISR + Page Cache.</span>
-<span class="tok-comment">// - Keep JVM Heap lean at 4..6 GiB on a 32 GiB host (brokerHeapGb) to leave RAM for Page Cache.</span>
+<span class="tok-comment">// - 36 records x 100 B: pick a segment size that gives a handful of segments, not 18.</span>
+<span class="tok-comment">// - The disk is finite: retention needs an upper bound.</span>
+<span class="tok-comment">// - Who guarantees durability in Kafka: fsync on every record, or replication?</span>
+<span class="tok-comment">// - The host has 32 GiB and a 12 GiB hot read set: how much RAM may the JVM Heap take?</span>
 <span class="tok-comment">// ============================================================================</span>
 const STORAGE_CONFIG = {
   segmentBytes: 256,
@@ -4026,16 +4024,9 @@ TỔNG KẾT LAB 1: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
 <div class="pitfall co-tieu-de"><p><strong>Trap — Overcorrecting Check 3 by setting <code>min.insync.replicas = 3</code> on a 3-broker cluster (<code>RF = 3</code>).</strong> Students often think "if <code>2</code> is safe, <code>3</code> must be even safer!" It is not: with <code>RF = 3</code> and <code>min.insync.replicas = 3</code> + <code>acks = all</code>, stopping a <em>single</em> broker for a routine security patch shrinks ISR to <code>2 &lt; 3</code> and immediately halts ALL writes with <code>NOT_ENOUGH_REPLICAS</code> — turning every planned maintenance window into production downtime (you can test this yourself by setting <code>minInsyncReplicas: 3</code> and watching <code>bảo trì mất 1 broker ghi được</code> drop to <code>0/4</code>!). The production sweet spot is <code>replication.factor = 3</code> + <code>min.insync.replicas = 2</code> + <code>acks = all</code> + <code>unclean.leader.election.enable = false</code>.</p></div>
 
 <h3>3. Progressive hints in 3 tiers (try first before reading on)</h3>
-<p>Copy the complete starter script from Section 2 (<code>chay/kafka-1-5-lab/01-khoi-dau-lab-1.mjs</code>) into a working file and fix the 4 TODO blocks yourself first. If you get stuck, read Tier 1, then Tier 2, then Tier 3 — avoid jumping straight to the reference solution.</p>
+<p>Copy the starter script from Section 2 into a working file and fix the 4 TODO blocks yourself first. Open one hint at a time, and only when you are stuck.</p>
 
-<div class="lz-map">
-  <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Check 1 → Review Lesson 1.1</div><div class="lz-nsub">Per-entity order requires a consistent partition key AND a stable partition count; retention advances <code>logStartOffset</code> without ever renumbering surviving records.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Check 2 → Review Lesson 1.2</div><div class="lz-nsub">KRaft requires odd controller counts (<code>3</code> or <code>5</code>), spread preferred leaders evenly across brokers, and Kafka always enforces stale-leader fencing (<code>NOT_LEADER_OR_FOLLOWER</code> / <code>FENCED_LEADER_EPOCH</code>).</div></div></div>
-  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Check 3 → Review Lesson 1.3</div><div class="lz-nsub">Balance durability and availability with <code>RF = 3</code>, <code>min.insync.replicas = 2</code>, <code>acks = all</code>, and <code>unclean.leader.election.enable = false</code>.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Check 4 → Review Lesson 1.4</div><div class="lz-nsub">Avoid tiny segments (FD explosion), cap disk with per-partition <code>retention.bytes</code>, trust ISR instead of per-record <code>fsync()</code>, and keep JVM Heap lean (<code>4–6 GiB</code>) for OS Page Cache.</div></div></div>
-</div>
-
-<h4>Tier 1 — Thinking direction (check the core principles)</h4>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
 <div class="callout warn">
   <ul>
     <li><strong>Requirement 1:</strong> Two separate bugs split bookings across partitions: missing key AND doubling the partition count mid-stream. Fix BOTH, and remember Kafka offsets are immutable 64-bit monotonic coordinates.</li>
@@ -4044,25 +4035,17 @@ TỔNG KẾT LAB 1: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <li><strong>Requirement 4:</strong> <code>36</code> records × <code>100</code> bytes = <code>3600</code> bytes total. How big should <code>segmentBytes</code> be so they pack into roughly <code>3</code> neat segments? And on a <code>32 GiB</code> host with a <code>12 GiB</code> hot read window, how small should JVM Heap stay?</li>
   </ul>
 </div>
+</details>
 
-<h4>Tier 2 — Specific mechanisms &amp; real Kafka 4.x parameter mapping</h4>
-<div class="callout warn">
-  <ul>
-    <li><strong>Requirement 1:</strong> Set <code>partitionKey: 'bookingId'</code>, <code>resizeToMidStream: null</code>, and <code>resetOffsetOnRetention: false</code>.</li>
-    <li><strong>Requirement 2:</strong> Set <code>kraftControllers: 3</code> (quorum <code>2</code>, tolerates <code>1</code> failure), <code>preferredLeaders: [1, 2, 3]</code> (one leader per broker), and <code>fenceStaleLeaderEpoch: true</code> (simulator-only toggle modeling Kafka's always-on fencing; real Kafka has no setting to disable it).</li>
-    <li><strong>Requirement 3:</strong> Keep <code>replicationFactor: 3</code>, raise <code>minInsyncReplicas: 2</code>, switch <code>producerAcks: 'all'</code>, and set <code>uncleanLeaderElection: false</code>.</li>
-    <li><strong>Requirement 4:</strong> Raise <code>segmentBytes</code> to <code>1200</code> (giving <code>3</code> segments = <code>6</code> files), set a positive <code>retentionBytesPerPartition</code> (e.g., <code>3600</code>), set <code>fsyncEveryRecord: false</code>, and lower <code>brokerHeapGb</code> to <code>6</code> (leaving <code>26 GiB</code> for OS Page Cache).</li>
-  </ul>
-</div>
-
-<p><strong>Mapping table — simulation fields vs real Apache Kafka 4.4.0 configuration (defaults verified for Kafka 4.x):</strong></p>
+<details><summary><strong>Hint 2 of 3 — settings to use and lessons to reread</strong></summary>
+<p>Requirement 1 uses <code>partitionKey</code>, <code>resizeToMidStream</code> and <code>resetOffsetOnRetention</code> (<a href="/courses/kafka/learn?lessonSlug=kafka-1-1-topic-partition">Lesson 1.1</a>). Requirement 2 uses <code>kraftControllers</code>, <code>preferredLeaders</code> and <code>fenceStaleLeaderEpoch</code> (<a href="/courses/kafka/learn?lessonSlug=kafka-1-2-broker-cluster">Lesson 1.2</a>). The other fields map to real Kafka parameters like this (defaults verified for Kafka 4.x):</p>
 <table>
   <thead>
     <tr>
       <th>Simulation field (Lab 1)</th>
       <th>Real Kafka 4.4.0 parameter</th>
       <th>Kafka 4.x default</th>
-      <th>Recommended production baseline</th>
+      <th>Read again</th>
     </tr>
   </thead>
   <tbody>
@@ -4070,53 +4053,75 @@ TỔNG KẾT LAB 1: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
       <td><code>replicationFactor</code></td>
       <td><code>default.replication.factor</code> / topic RF</td>
       <td><code>1</code></td>
-      <td><code>3</code> on a ≥ 3-broker cluster</td>
+      <td><a href="/courses/kafka/learn?lessonSlug=kafka-1-3-replication">Lesson 1.3</a></td>
     </tr>
     <tr>
       <td><code>minInsyncReplicas</code></td>
       <td><code>min.insync.replicas</code></td>
       <td><code>1</code></td>
-      <td><code>2</code> (paired with <code>RF = 3</code> + <code>acks = all</code>)</td>
+      <td><a href="/courses/kafka/learn?lessonSlug=kafka-1-3-replication">Lesson 1.3</a></td>
     </tr>
     <tr>
       <td><code>producerAcks</code></td>
       <td><code>acks</code> (producer)</td>
       <td><code>all</code> (Java client since 3.0)</td>
-      <td><code>all</code> (set explicitly in KafkaJS as <code>acks: -1</code>)</td>
+      <td><a href="/courses/kafka/learn?lessonSlug=kafka-1-3-replication">Lesson 1.3</a></td>
     </tr>
     <tr>
       <td><code>uncleanLeaderElection</code></td>
       <td><code>unclean.leader.election.enable</code></td>
       <td><code>false</code></td>
-      <td><code>false</code> for critical financial/booking topics</td>
+      <td><a href="/courses/kafka/learn?lessonSlug=kafka-1-3-replication">Lesson 1.3</a></td>
     </tr>
     <tr>
       <td><code>segmentBytes</code></td>
       <td><code>segment.bytes</code></td>
       <td><code>1073741824</code> (1 GiB)</td>
-      <td>Keep near default (or tuned per traffic — never tiny KiB)</td>
+      <td><a href="/courses/kafka/learn?lessonSlug=kafka-1-4-luu-tru">Lesson 1.4</a></td>
     </tr>
     <tr>
       <td><code>retentionBytesPerPartition</code></td>
       <td><code>retention.bytes</code> (per partition!)</td>
       <td><code>-1</code> (unlimited)</td>
-      <td>Positive byte cap sized by disk ÷ (partitions × RF)</td>
+      <td><a href="/courses/kafka/learn?lessonSlug=kafka-1-4-luu-tru">Lesson 1.4</a></td>
     </tr>
     <tr>
       <td><code>brokerHeapGb</code></td>
       <td><code>KAFKA_HEAP_OPTS</code> (<code>-Xms -Xmx</code>)</td>
       <td>JVM/image default</td>
-      <td>Lean <code>4–6 GiB</code> on 32–64 GiB hosts; rest to OS Page Cache</td>
+      <td><a href="/courses/kafka/learn?lessonSlug=kafka-1-4-luu-tru">Lesson 1.4</a></td>
     </tr>
   </tbody>
 </table>
-
 <p><strong>Simulator-only flags (NOT real Kafka configs):</strong> Neither <code>fenceStaleLeaderEpoch</code> nor <code>resetOffsetOnRetention</code> exists as a broker setting in Apache Kafka — monotonic offsets and stale-leader fencing are <strong>always enabled</strong> and cannot be turned off. Our starter script exposes <code>fenceStaleLeaderEpoch: false</code> solely to simulate <em>"what breaks if this built-in protection were missing."</em> As taught in <a href="/courses/kafka/learn?lessonSlug=kafka-1-2-broker-cluster">Lesson 1.2</a>, real Kafka enforces stale-leader protection at two distinct layers: (1) a <strong>Produce</strong> request (which does not carry a leader epoch) sent to a former leader receives <code>NOT_LEADER_OR_FOLLOWER</code> — or, if the old leader is network-partitioned and still thinks it leads, cannot commit under <code>acks=all</code> because it lacks ISR quorum; (2) <strong>Fetch / replication</strong> requests carrying an older <code>leaderEpoch</code> are rejected with <code>FENCED_LEADER_EPOCH</code>.</p>
+</details>
 
-<h4>Tier 3 — Near-solution verification checklist</h4>
-<div class="callout warn">
-  <p>Before checking the reference solution, verify your modified script satisfies every invariant: (1) <code>splitBookings = 0/6</code>, <code>outOfOrder = 0</code>, <code>logStartOffset = 3</code>, <code>LEO = 6</code>, <code>lag = 0</code>; (2) <code>KRaft = 3</code>, <code>B1=6/B2=6/B3=6</code>, <code>zombieRejected = 2</code>; (3) <code>maintAccepted = 4/4</code>, <code>ackedLost = 0/5</code>, <code>uncleanPromoted = 0</code>, <code>truncatedCommitted = 0</code>; (4) <code>segment = 3 (6 files)</code>, <code>offset 27 = OK</code>, <code>retentionBytes &gt; 0</code>, <code>fsync = 0</code>, <code>PageCache = 26 GiB</code>.</p>
-</div>
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>This frame has the right shape but no values. Replace each <code>undefined</code> with your decision and be ready to explain it in one sentence. As it stands, the checks still print <code>FAIL</code>.</p>
+<pre><code class="language-javascript">const LOG_CONFIG = {
+  partitions: 3,
+  partitionKey: undefined, <span class="tok-comment">// TODO: Which field identifies the entity whose events must stay in order?</span>
+  resizeToMidStream: undefined, <span class="tok-comment">// TODO: What must never change while keys are in use?</span>
+  resetOffsetOnRetention: undefined, <span class="tok-comment">// TODO: Does Kafka ever renumber surviving records?</span>
+};
+const CLUSTER_CONFIG = {
+  kraftControllers: undefined, <span class="tok-comment">// TODO: smallest N where N - (floor(N/2) + 1) &gt;= 1</span>
+  preferredLeaders: [], <span class="tok-comment">// TODO: one entry per partition: P0, P1, P2</span>
+  fenceStaleLeaderEpoch: undefined, <span class="tok-comment">// TODO: simulator flag; always on in real Kafka</span>
+};
+const DURABILITY_CONFIG = {
+  replicationFactor: 3,
+  minInsyncReplicas: undefined, <span class="tok-comment">// TODO: Survive maintenance of 1 broker AND never lose an ACKed record</span>
+  producerAcks: undefined, <span class="tok-comment">// TODO: who must have the record before the ACK?</span>
+  uncleanLeaderElection: undefined, <span class="tok-comment">// TODO: may a replica outside the ISR become leader?</span>
+};
+const STORAGE_CONFIG = {
+  segmentBytes: undefined, <span class="tok-comment">// TODO: aim for about 3600 / 3 bytes</span>
+  retentionBytesPerPartition: undefined, <span class="tok-comment">// TODO: any finite upper bound</span>
+  fsyncEveryRecord: undefined, <span class="tok-comment">// TODO: what does replication already guarantee?</span>
+  brokerHeapGb: undefined, <span class="tok-comment">// TODO: 32 GiB host minus heap must cover the 12 GiB hot set</span>
+};</code></pre>
+</details>
 
 <h3>4. Scoring rubric for Lab 1 (10 points total)</h3>
 <p>Grade your work honestly against this 10-point rubric: the automated Node.js audit scores Checks 1–4 directly (<code>2.0 × 4 = 8.0</code> points, i.e., <code>4/4 PASS</code>), and the final <code>2.0</code> points cover your Project Milestone 1 persistent Mini-Log and cluster specification (<code>8.0 + 2.0 = 10.0</code>):</p>
@@ -4216,26 +4221,26 @@ TỔNG KẾT LAB 1: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
   <div class="lz-layer"><span class="lz-k">4. Proof Log</span><span class="lz-v"><code>docs/milestone-1-proof.txt</code> — Output of your Mini-Log (including restart &amp; retention) plus real <code>kafka-topics.sh --describe</code> / <code>kafka-metadata-quorum.sh</code> / <code>ls -lh</code> output from your local Docker stack.</span></div>
 </div>
 
-<p><strong>Minimal template — <code>docs/milestone-1-core-spec.md</code> (LabFlow example):</strong></p>
+<p><strong>Template to fill in — <code>docs/milestone-1-core-spec.md</code>:</strong> replace every <code>...</code> with your own decision and calculation.</p>
 <pre><code class="language-text"># Milestone 1 — LabFlow Core Cluster &amp; Storage Spec (Kafka 4.4.0 KRaft)
 
 ## 1. Topic &amp; Partitioning (Lesson 1.1)
-- Topic: labflow.bookings | Partitions: 3 | Key: bookingId
-- Ordering contract: per-bookingId only; partition count frozen unless new topic version (.v2)
+- Topic: labflow.bookings | Partitions: ... | Key: ...
+- Ordering contract: order is guaranteed per ... only; if we need more partitions later we will ...
 
 ## 2. 3-Broker KRaft Topology (Lesson 1.2)
-- Controllers: 3 voters (node 1, 2, 3) -&gt; quorum = 2, tolerates 1 controller failure
-- Preferred Leaders: P0 -&gt; B1, P1 -&gt; B2, P2 -&gt; B3 (balanced)
+- Controllers: ... voters -&gt; quorum = ..., tolerates ... controller failure(s)
+- Preferred Leaders: P0 -&gt; ..., P1 -&gt; ..., P2 -&gt; ... (why this is balanced: ...)
 
 ## 3. Replication &amp; Durability (Lesson 1.3)
-- replication.factor = 3 | min.insync.replicas = 2 | producer acks = all
-- unclean.leader.election.enable = false (prefer brief write pause over silent data loss)
+- replication.factor = ... | min.insync.replicas = ... | producer acks = ...
+- unclean.leader.election.enable = ... because ...
 
 ## 4. Storage &amp; Disk Ceiling Math (Lesson 1.4)
 - Remember: retention.bytes applies PER PARTITION!
-- Example budget (assumption): 10 GiB per partition x 3 partitions x RF 3 = 90 GiB
-  (plus up to 1 active segment of segment.bytes = 1 GiB per partition replica)
-- Broker host assumption (32 GiB RAM): KAFKA_HEAP_OPTS="-Xms6g -Xmx6g" -&gt; 26 GiB for OS Page Cache</code></pre>
+- Budget: ... GiB per partition x ... partitions x RF ... = ... GiB
+  (plus up to 1 active segment of segment.bytes per partition replica)
+- Broker host RAM: ... GiB -&gt; heap ... GiB, OS Page Cache ... GiB</code></pre>
 
 <div class="note-ct"><strong>Real operations lesson from <code>cuongthai.com</code>:</strong> On <code>18/08/2026</code>, a <code>cuongthai.com</code> deploy crashed mid-flight with <code>no space left on device</code> when VPS disk dropped to <code>1.8 GB</code>, and Docker builds had previously been moved to a separate build machine after parallel builds on the <code>6 GB</code> VPS were killed by the OS with OOM <code>exit 137</code> (now guarded by a weekly GitHub Actions disk-cleanup cron). Meanwhile, CT Work's AI agent module uses time-bounded <em>leases</em> with heartbeats and a 60-second scanner to flag stalled agents as <code>Blocked</code>. Both habits carry straight into Kafka: never leave <code>retention.bytes = -1</code> without disk alerts, never starve the OS Page Cache with an oversized JVM Heap, and treat broker heartbeats + <code>leaderEpoch</code> fencing as your defense against stalled nodes!</div>
 
@@ -4301,42 +4306,26 @@ TỔNG KẾT LAB 1: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <br /><em>Common mistake:</em> Claiming Kafka caches messages inside a giant JVM Heap or claiming Zero-Copy still applies unchanged over TLS.</li>
 </ol>
 
-<h3>✅ Reference solution (read only after trying)</h3>
-<p>Below are the four fixed configuration blocks in <code>chay/kafka-1-5-lab/02-loi-giai-lab-1.mjs</code> (the rest of <code>02-loi-giai-lab-1.mjs</code> — <code>toyHash</code> and <code>runCheck1</code>–<code>runCheck4</code> — is identical to the complete starter script in Section 2, so you can simply replace the four config blocks in your copy of <code>01-khoi-dau-lab-1.mjs</code>), its real execution output confirming <code>4/4 PASS</code>, followed by the equivalent real Apache Kafka 4.4.0 CLI and Node.js / Spring Boot configurations to run on your local 3-broker Docker Compose stack.</p>
+<h3>✅ Self-check: requirements, pass criteria and common mistakes</h3>
+<p>LabFlow is your own project, so this lesson gives you requirements, reference numbers and hints, not a finished solution. Your proof is a run on your machine that meets the criteria below.</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// Key fixed blocks in chay/kafka-1-5-lab/02-loi-giai-lab-1.mjs</span>
-const LOG_CONFIG = {
-  partitions: 3,
-  partitionKey: 'bookingId',
-  resizeToMidStream: null,
-  resetOffsetOnRetention: false,
-};
+<h4>Requirements and pass criteria</h4>
+<table>
+  <thead><tr><th>Check</th><th>Requirement</th><th>Pass when the report shows</th></tr></thead>
+  <tbody>
+    <tr><td>Check 1</td><td>No booking is split across partitions, no step is out of order, retention moves <code>logStartOffset</code> without renumbering</td><td><code>0/6</code>, <code>0</code>, <code>logStartOffset=3, LEO=6, lag=0</code></td></tr>
+    <tr><td>Check 2</td><td>The KRaft quorum survives 1 lost controller, the three brokers share writes equally, a stale leader is always rejected</td><td>fault tolerance <code>1</code>, <code>6/6/6</code>, <code>0</code> accepted, <code>2</code> rejected</td></tr>
+    <tr><td>Check 3</td><td>Writing continues during maintenance and no ACKed record is lost</td><td><code>4/4</code>, <code>0/5</code>, no unclean election, nothing truncated</td></tr>
+    <tr><td>Check 4</td><td>A few segments, offset <code>27</code> can be found, retention has an upper bound, no fsync per record, enough Page Cache for the hot set</td><td><code>2</code> to <code>6</code> segments, <code>OK</code>, a positive number, <code>0</code>, at least <code>12 GiB</code></td></tr>
+  </tbody>
+</table>
 
-const CLUSTER_CONFIG = {
-  kraftControllers: 3,
-  preferredLeaders: [1, 2, 3],
-  fenceStaleLeaderEpoch: true, <span class="tok-comment">// simulator flag (always on in real Kafka; cannot be disabled)</span>
-};
+<p>Run your edited copy. The grader is already inside the starter file:</p>
+<pre><code class="language-bash">node chay/kafka-1-5-lab/01-khoi-dau-lab-1.mjs</code></pre>
 
-const DURABILITY_CONFIG = {
-  replicationFactor: 3,
-  minInsyncReplicas: 2,
-  producerAcks: 'all',
-  uncleanLeaderElection: false,
-};
-
-const STORAGE_CONFIG = {
-  segmentBytes: 1200,
-  retentionBytesPerPartition: 3600,
-  fsyncEveryRecord: false,
-  brokerHeapGb: 6,
-};</code></pre>
-
-<pre><code class="language-bash">node chay/kafka-1-5-lab/02-loi-giai-lab-1.mjs</code></pre>
-
-<p>Real execution output (measured on the authoring machine — macOS arm64, Node v26.8.1; deterministic across machines):</p>
+<p><strong>Reference result</strong> (from an earlier real run, Node.js, macOS arm64; use it to compare, your numbers may differ where the note says so):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
-=== Lab 1 (Lời giải): Kiểm toán kiến trúc lõi LabFlow sau khi vá đủ 4 lớp ===
+=== Lab 1 (Khởi đầu): Kiểm toán kiến trúc lõi LabFlow Chương 1 (Ticket LF-101) ===
 
 [Kiểm tra 1 — Partition, Key &amp; Trục Offset (Bài 1.1)] PASS (2.0/2.0 điểm)
   đơn bị tách partition=0/6 | sai thứ tự=0 | sau retention: logStartOffset=3, LEO=6, lag=0
@@ -4348,8 +4337,9 @@ const STORAGE_CONFIG = {
   segment=3 (6 tệp thật) | tìm offset 27=OK | retentionBytes=3600 | fsync lẻ=0 | PageCache=26GiB (hit~100%)
 
 TỔNG KẾT LAB 1: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 1 = 10.0)</div>
+<p>The segment count, <code>retentionBytes</code> and Page Cache figures in Check 4 depend on the values you picked. The other numbers are deterministic.</p>
 
-<p><strong>Real Apache Kafka 4.4.0 CLI verification on your 3-broker KRaft Compose stack:</strong> Before starting the 3-broker cluster from <a href="/courses/kafka/learn?lessonSlug=kafka-1-2-broker-cluster">Lesson 1.2</a>, do two quick prep steps: (1) <strong>stop the 1-node container from <a href="/courses/kafka/learn?lessonSlug=kafka-0-3-lab">Lab 0.3</a></strong> (<code>docker compose down</code>) so host port <code>9092</code> does not collide; and (2) add <code>KAFKA_LOG_DIRS: /var/lib/kafka/data</code> under <code>environment:</code> for all 3 services (<code>kafka-1</code>, <code>kafka-2</code>, <code>kafka-3</code>) in <code>infra/docker-compose.cluster.yml</code> and recreate the cluster (<code>docker compose -f infra/docker-compose.cluster.yml down &amp;&amp; docker compose -f infra/docker-compose.cluster.yml up -d</code>) — Lesson 1.2's compose did not set <code>KAFKA_LOG_DIRS</code> or volumes (the <code>/var/lib/kafka/data</code> path was from Lesson 0.2), so without adding it, command 5 below will fail with <code>No such file or directory</code>! <em>(Not executed inside the authoring sandbox — requires your local 3-broker Docker Compose stack; equivalent invariants ran in the simulation above.)</em></p>
+<p><strong>Real Apache Kafka 4.4.0 CLI verification on your 3-broker KRaft Compose stack:</strong> Before starting the 3-broker cluster from <a href="/courses/kafka/learn?lessonSlug=kafka-1-2-broker-cluster">Lesson 1.2</a>, do two quick prep steps: (1) <strong>stop the 1-node container from <a href="/courses/kafka/learn?lessonSlug=kafka-0-3-lab">Lab 0.3</a></strong> (<code>docker compose down</code>) so host port <code>9092</code> does not collide; and (2) add <code>KAFKA_LOG_DIRS: /var/lib/kafka/data</code> under <code>environment:</code> for all 3 services (<code>kafka-1</code>, <code>kafka-2</code>, <code>kafka-3</code>) in <code>infra/docker-compose.cluster.yml</code> and recreate the cluster (<code>docker compose -f infra/docker-compose.cluster.yml down &amp;&amp; docker compose -f infra/docker-compose.cluster.yml up -d</code>) — Lesson 1.2's compose did not set <code>KAFKA_LOG_DIRS</code> or volumes (the <code>/var/lib/kafka/data</code> path was from Lesson 0.2), so without adding it, command 5 below will fail with <code>No such file or directory</code>! <em>(Not executed inside the authoring sandbox — requires your local 3-broker Docker Compose stack; the simulation above checks the equivalent rules.)</em></p>
 
 <pre><code class="language-bash"><span class="tok-comment"># 1. Verify KRaft 3-controller quorum health (Lesson 1.2)</span>
 docker exec -it kafka-1 /opt/kafka/bin/kafka-metadata-quorum.sh &#92;
@@ -4376,44 +4366,72 @@ docker exec -it kafka-1 ls -lh /var/lib/kafka/data/labflow.bookings.m1-0</code><
 
 <p><strong>What you will observe on your terminal (run locally to see):</strong> <code>kafka-metadata-quorum.sh</code> reports one active <code>LeaderId</code> and <code>3</code> voters; <code>kafka-topics.sh --describe</code> prints columns <code>Partition</code>, <code>Leader</code> (spread across <code>1</code>, <code>2</code>, <code>3</code>), <code>Replicas</code> (3 broker IDs per partition), and <code>Isr</code> (matching all 3 healthy brokers); and <code>ls -lh</code> reveals <code>00000000000000000000.log</code> plus its <code>.index</code> and <code>.timeindex</code> files (pre-allocated to <code>10M</code> on the active segment until rolled and truncated).</p>
 
-<p><strong>Real multi-broker client configuration preview (Node.js &amp; Spring Boot):</strong> Both Node.js (KafkaJS — remember to check recent maintenance activity on GitHub/npm or consider <code>@confluentinc/kafka-javascript</code> for production) and Java/Spring Boot should pass <em>multiple</em> seed brokers in <code>bootstrap.servers</code> (so client discovery survives any single broker being down) and confirm <code>acks = all</code>. <em>(Not executed inside the authoring sandbox — requires your local Kafka broker and installed client packages; full producer code is taught in Chapter 2 and Chapter 6.)</em></p>
-
-<pre><code class="language-javascript"><span class="tok-comment">// Node.js (KafkaJS) — multi-broker seed list + acks=-1 (all) + keyed send (not standalone)</span>
-import { Kafka } from 'kafkajs';
+<details><summary><strong>Client configuration frame (Node.js and Spring Boot, with TODOs)</strong></summary>
+<p>Both clients need the same three decisions: several seed brokers, an <code>acks</code> level, and a message key. The frame shows where each decision goes. Producer code is taught in Chapter 2 and Chapter 6. It needs your own Kafka broker, so it was not run while writing this lesson.</p>
+<pre><code class="language-javascript">import { Kafka } from 'kafkajs';
 
 const kafka = new Kafka({
   clientId: 'labflow-booking-api',
-  brokers: ['127.0.0.1:9092', '127.0.0.1:9094', '127.0.0.1:9096'],
+  brokers: [], <span class="tok-comment">// TODO: list more than one seed broker, so discovery survives one broker being down</span>
 });
 
 const producer = kafka.producer();
 await producer.connect();
 await producer.send({
   topic: 'labflow.bookings.m1',
-  acks: -1, <span class="tok-comment">// acks=all — mandatory to enforce min.insync.replicas=2</span>
+  acks: undefined, <span class="tok-comment">// TODO: the acks level that makes min.insync.replicas count</span>
   messages: [
     {
-      key: 'BK-01', <span class="tok-comment">// KafkaJS 2.x default partitioner uses murmur2 (same key -&gt; same partition)</span>
+      key: undefined, <span class="tok-comment">// TODO: the field that keeps one booking in one partition</span>
       value: JSON.stringify({ bookingId: 'BK-01', event: 'BOOKING_CREATED', room: 'A101' }),
     },
   ],
 });</code></pre>
 
-<pre><code class="language-yaml"><span class="tok-comment"># Spring Boot (application.yml) — multi-broker seed list + acks=all (default in Java client 3.0+/4.x)</span>
-spring:
+<pre><code class="language-yaml">spring:
   kafka:
-    bootstrap-servers: 127.0.0.1:9092,127.0.0.1:9094,127.0.0.1:9096
+    bootstrap-servers: <span class="tok-comment"># TODO: several seed brokers, comma separated</span>
     producer:
-      acks: all
+      acks: <span class="tok-comment"># TODO: acks level</span>
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer</code></pre>
+</details>
+
+<h4>Common mistakes</h4>
+<ul>
+  <li>Fixing only the missing key and leaving the mid-stream partition resize. Both break the order of one booking.</li>
+  <li>Choosing <code>4</code> controllers "to be safer". The quorum becomes <code>3</code>, so the cluster still survives only one failure and costs one more node.</li>
+  <li>Setting <code>min.insync.replicas</code> equal to the replication factor. The first maintenance window then blocks every write.</li>
+  <li>Believing <code>acks=all</code> alone is enough. If the ISR shrinks to the leader, <code>min.insync.replicas=1</code> still accepts the write and the record can be lost.</li>
+  <li>Giving most of the RAM to the JVM Heap. Kafka reads through the OS Page Cache, so a large heap makes reads slower.</li>
+  <li>Forgetting that <code>retention.bytes</code> applies per partition. Multiply by partitions and by the replication factor before you size the disk.</li>
+</ul>
 
 <h3>🚀 Stretch challenges</h3>
-<ol>
-  <li><strong>Run &amp; inspect the Milestone 1 persistent disk Mini-Log (<code>03-moc-1-mini-log-dia.mjs</code>):</strong> Save the complete ~190-line standalone Node.js script below as <code>chay/kafka-1-5-lab/03-moc-1-mini-log-dia.mjs</code> (or <code>03-moc-1-mini-log-dia.mjs</code>). It writes real 20-digit <code>.log</code> and sparse <code>.index</code> segment files across 3 partition directories (<code>labflow.bookings-0..2</code>), simulates a full broker restart by reloading every segment from disk, executes 2-phase binary-search lookup, deletes the oldest segment in O(1) via <code>fs.unlinkSync</code> while preserving remaining offsets, and measures independent consumer group lag. Pass <code>KEEP_DATA=1</code> on your laptop if you want to inspect the generated files in <code>tmp/kafka-1-5-lab/milestone1/</code> afterward!</li>
-</ol>
+<p><strong>1. Write the Milestone 1 Mini-Log yourself.</strong> Create <code>mini-log/mini-log.mjs</code>, a small partitioned log that stores real files on disk.</p>
+<ul>
+  <li>Three partition directories, <code>labflow.bookings-0</code> to <code>labflow.bookings-2</code>. Each holds 20-digit <code>.log</code> and sparse <code>.index</code> files.</li>
+  <li>Appending 24 events (8 bookings, 3 steps each) keeps every booking in one partition and rolls to a new segment at <code>SEGMENT_BYTES</code> (default <code>420</code>, index interval <code>180</code>).</li>
+  <li>A new instance on the same directory recovers <code>logStartOffset</code> and <code>LEO</code> from disk alone.</li>
+  <li>Reading an offset takes two steps: find the segment, then use the sparse index and scan.</li>
+  <li>Deleting the oldest segment moves <code>logStartOffset</code> and leaves the other offsets unchanged.</li>
+  <li>Two consumer groups on one partition report independent lag.</li>
+</ul>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<ul>
+  <li>The file name is the base offset of a segment. What does that let you decide without opening the file?</li>
+  <li>Recovery must not rely on anything held in memory. Which numbers can you rebuild from file names and the last line?</li>
+  <li>A sparse index does not store every offset. After the lookup, how far do you still have to scan?</li>
+</ul>
+</details>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-1-5-lab/03-moc-1-mini-log-dia.mjs</span>
+<details><summary><strong>Hint 2 of 3 — APIs and lessons to reread</strong></summary>
+<p>Use <code>fs.readdirSync</code>, <code>fs.appendFileSync</code>, <code>fs.readFileSync</code>, <code>fs.unlinkSync</code> and <code>Buffer.byteLength</code> (positions are bytes, not characters). Reread <a href="/courses/kafka/learn?lessonSlug=kafka-1-4-luu-tru">Lesson 1.4</a> for segments, the sparse index and retention, and <a href="/courses/kafka/learn?lessonSlug=kafka-1-1-topic-partition">Lesson 1.1</a> for offsets, <code>LEO</code> and lag.</p>
+</details>
+
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>The main program below already prints the report. The five methods with TODOs are yours, so running it now stops with a <code>TODO</code> error.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// mini-log/mini-log.mjs</span>
 <span class="tok-comment">// Pure Node.js SIMULATION — not real Apache Kafka.</span>
 <span class="tok-comment">// Project Milestone 1 (LabFlow): Persistent multi-partition Mini-Log on real disk files,</span>
 <span class="tok-comment">// 20-digit segment rolling (.log + sparse .index), crash-restart recovery from disk,</span>
@@ -4450,26 +4468,10 @@ class DiskPartitionLog {
   }
 
   recoverFromDisk() {
-    const logFiles = fs.readdirSync(this.dir).filter((f) =&gt; f.endsWith('.log')).sort();
-    if (logFiles.length === 0) {
-      this.openSegment(0);
-      return;
-    }
-    this.segments = [];
-    let maxOffset = -1;
-    for (const file of logFiles) {
-      const base = Number(file.replace('.log', ''));
-      const logPath = path.join(this.dir, file);
-      const idxPath = path.join(this.dir, &#96;&#36;{pad20(base)}.index&#96;);
-      const content = fs.readFileSync(logPath, 'utf8');
-      const lines = content ? content.trim().split('&#92;n') : [];
-      for (const line of lines) {
-        const rec = JSON.parse(line);
-        if (rec.offset &gt; maxOffset) maxOffset = rec.offset;
-      }
-      this.segments.push({ base, logPath, idxPath, size: Buffer.byteLength(content, 'utf8') });
-    }
-    this.nextOffset = maxOffset + 1;
+    <span class="tok-comment">// TODO 1: list the .log files in this.dir in ascending order; if there are none, open segment 0</span>
+    <span class="tok-comment">// TODO 2: for each file read baseOffset from its name, its size, and the highest offset inside</span>
+    <span class="tok-comment">// TODO 3: rebuild this.segments and set this.nextOffset to the highest offset + 1</span>
+    throw new Error('TODO 1-3: recoverFromDisk');
   }
 
   openSegment(base) {
@@ -4484,64 +4486,28 @@ class DiskPartitionLog {
   }
 
   append(key, payload) {
-    const offset = this.nextOffset++;
-    const line = JSON.stringify({ offset, key, payload }) + '&#92;n';
-    const len = Buffer.byteLength(line, 'utf8');
-    let active = this.segments[this.segments.length - 1];
-    if (active.size &gt; 0 &amp;&amp; active.size + len &gt; this.segmentBytes) {
-      active = this.openSegment(offset);
-    }
-    const pos = active.size;
-    fs.appendFileSync(active.logPath, line);
-    if (this.bytesSinceIndex &gt;= this.indexInterval) {
-      fs.appendFileSync(active.idxPath, &#96;&#36;{offset}:&#36;{pos}&#92;n&#96;);
-      this.bytesSinceIndex = 0;
-    }
-    active.size += len;
-    this.bytesSinceIndex += len;
-    return offset;
+    <span class="tok-comment">// TODO 4: assign the next offset and serialise { offset, key, payload } as one JSON line</span>
+    <span class="tok-comment">// TODO 5: roll to a new segment (openSegment) when the active one would pass this.segmentBytes</span>
+    <span class="tok-comment">// TODO 6: write the line, and write a sparse index row "offset:position" only every this.indexInterval bytes</span>
+    <span class="tok-comment">// TODO 7: update the segment size and return the offset</span>
+    throw new Error('TODO 4-7: append');
   }
 
   logStartOffset() { return this.segments[0]?.base ?? 0; }
   logEndOffset() { return this.nextOffset; }
 
   readByOffset(target) {
-    if (target &lt; this.logStartOffset() || target &gt;= this.nextOffset) return null;
-    <span class="tok-comment">// Phase 1: binary search segment with largest baseOffset &lt;= target</span>
-    let lo = 0, hi = this.segments.length - 1, idx = 0, segSteps = 0;
-    while (lo &lt;= hi) {
-      segSteps++;
-      const mid = (lo + hi) &gt;&gt; 1;
-      if (this.segments[mid].base &lt;= target) { idx = mid; lo = mid + 1; } else hi = mid - 1;
-    }
-    const seg = this.segments[idx];
-    <span class="tok-comment">// Phase 2: binary search sparse .index, then short sequential scan in .log</span>
-    const rows = fs.readFileSync(seg.idxPath, 'utf8').trim().split('&#92;n')
-      .filter(Boolean).map((l) =&gt; l.split(':').map(Number));
-    let ilo = 0, ihi = rows.length - 1, startPos = 0, idxSteps = 0;
-    while (ilo &lt;= ihi) {
-      idxSteps++;
-      const mid = (ilo + ihi) &gt;&gt; 1;
-      if (rows[mid][0] &lt;= target) { startPos = rows[mid][1]; ilo = mid + 1; } else ihi = mid - 1;
-    }
-    const buf = fs.readFileSync(seg.logPath).subarray(startPos).toString('utf8').trim().split('&#92;n');
-    let scanSteps = 0;
-    for (const line of buf) {
-      scanSteps++;
-      const rec = JSON.parse(line);
-      if (rec.offset === target) {
-        return { rec, segFile: path.basename(seg.logPath), segSteps, idxSteps, scanSteps };
-      }
-    }
-    return null;
+    <span class="tok-comment">// TODO 8: return null when target is outside [logStartOffset, logEndOffset)</span>
+    <span class="tok-comment">// TODO 9: phase 1, binary search for the last segment whose base &lt;= target</span>
+    <span class="tok-comment">// TODO 10: phase 2, binary search the sparse index, then scan the .log from that position</span>
+    <span class="tok-comment">// TODO 11: return { rec, segFile, segSteps, idxSteps, scanSteps }</span>
+    throw new Error('TODO 8-11: readByOffset');
   }
 
   deleteOldestSegment() {
-    if (this.segments.length &lt;= 1) return null;
-    const old = this.segments.shift();
-    fs.unlinkSync(old.logPath);
-    fs.unlinkSync(old.idxPath);
-    return path.basename(old.logPath);
+    <span class="tok-comment">// TODO 12: never delete the active segment; remove both files of the oldest one</span>
+    <span class="tok-comment">// TODO 13: return the deleted .log file name. Which offsets must change? (none)</span>
+    throw new Error('TODO 12-13: deleteOldestSegment');
   }
 }
 
@@ -4553,9 +4519,8 @@ class MiniTopicCluster {
     );
   }
   produce(key, payload) {
-    const p = toyHash(key) % this.partitions.length;
-    const offset = this.partitions[p].append(key, payload);
-    return { partition: p, offset };
+    <span class="tok-comment">// TODO 14: choose the partition from the key, append there, return { partition, offset }</span>
+    throw new Error('TODO 14: produce');
   }
 }
 
@@ -4602,10 +4567,12 @@ try {
 } finally {
   if (!KEEP_DATA) fs.rmSync(DATA_DIR, { recursive: true, force: true });
 }</code></pre>
+</details>
 
-<pre><code class="language-bash">node chay/kafka-1-5-lab/03-moc-1-mini-log-dia.mjs</code></pre>
+<p>Run it when your methods are ready. Add <code>KEEP_DATA=1</code> to keep the files in <code>tmp/kafka-1-5-lab/milestone1/</code> and open them.</p>
+<pre><code class="language-bash">node mini-log/mini-log.mjs</code></pre>
 
-<p>Real execution output (measured on the authoring machine — macOS arm64, Node v26.8.1; deterministic across machines; note that <code>toyHash</code> is a simple demonstration hash, NOT Java client's <code>murmur2</code>, so real Kafka may assign <code>BK-04</code> to a different partition number while still keeping every <code>BK-04</code> event together):</p>
+<p><strong>Reference result</strong> (from an earlier real run, Node.js, macOS arm64; use it to compare, your numbers may differ where the note says so):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 1 (LabFlow): Mini-Log lưu đĩa thật (segmentBytes=420B, indexInterval=180B) ===
 
@@ -4623,19 +4590,28 @@ try {
 4) Đo lag 2 consumer group độc lập trên P1:
    email-group:     committed=9 | LEO=9 | LAG=0
    analytics-group: committed=6 | LEO=9 | LAG=3</div>
+<p>The result is deterministic with these settings. <code>toyHash</code> is a demonstration hash, not the <code>murmur2</code> of the Java client, so real Kafka may pick another partition number for <code>BK-04</code> while still keeping all its events together.</p>
+
+<h4>Common mistakes</h4>
+<ul>
+  <li>Counting characters instead of bytes. Vietnamese text makes index positions wrong.</li>
+  <li>Starting a new segment at offset <code>0</code> instead of the offset of its first record.</li>
+  <li>Computing <code>LEO</code> from the number of remaining lines. After retention that number is too small.</li>
+  <li>Deleting the <code>.log</code> file but leaving its <code>.index</code> behind.</li>
+</ul>
 
 <ol start="2">
   <li><strong>Live 3-broker failover drill on your laptop:</strong> On your Lesson 1.2 Docker Compose stack, stop one broker (<code>docker stop kafka-2</code>), run <code>kafka-topics.sh --describe --topic labflow.bookings.m1</code> to watch <code>Isr</code> shrink from 3 brokers to 2 and see any partition led by <code>2</code> switch automatically to another ISR broker, verify producing with <code>acks=all</code> still succeeds, then run <code>docker start kafka-2</code> and watch <code>Isr</code> expand back to 3!</li>
-  <li><strong>Add a <code>.timeindex</code> file to your Milestone 1 Mini-Log:</strong> Extend <code>03-moc-1-mini-log-dia.mjs</code> so each record stores a millisecond <code>timestamp</code> (just as Kafka added in 0.10), writes sparse <code>timestamp:offset</code> rows into <code>&lt;base&gt;.timeindex</code>, and supports a <code>findOffsetByTimestamp(ts)</code> lookup — the exact mechanism behind <code>--reset-offsets --to-datetime</code>!</li>
+  <li><strong>Add a <code>.timeindex</code> file to your Milestone 1 Mini-Log:</strong> Extend <code>mini-log/mini-log.mjs</code> so each record stores a millisecond <code>timestamp</code> (just as Kafka added in 0.10), writes sparse <code>timestamp:offset</code> rows into <code>&lt;base&gt;.timeindex</code>, and supports a <code>findOffsetByTimestamp(ts)</code> lookup — the exact mechanism behind <code>--reset-offsets --to-datetime</code>!</li>
 </ol>
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok">
   <ol>
     <li>Save and run the starter script from Section 2 (<code>node chay/kafka-1-5-lab/01-khoi-dau-lab-1.mjs</code>) and examine every broken metric in the 4 <code>FAIL</code> sections — especially <code>lag=-3</code>, <code>quorum=2, chịu hỏng=0</code>, and <code>mất bản ghi đã ACK=3/5</code>.</li>
-    <li>Duplicate <code>01-khoi-dau-lab-1.mjs</code> into a working copy and patch all 4 TODO blocks yourself until you reach <code>4/4 PASS</code>. As an experiment, temporarily set <code>minInsyncReplicas: 3</code> and re-run to observe <code>bảo trì mất 1 broker ghi được=0/4</code> firsthand, then restore it to <code>2</code> (compare with the 4 fixed blocks in <code>✅ Reference solution</code> only afterward).</li>
-    <li>Save and run the Milestone 1 disk Mini-Log from Stretch challenges with a smaller segment threshold: <code>SEGMENT_BYTES=250 node chay/kafka-1-5-lab/03-moc-1-mini-log-dia.mjs</code>. Confirm that <code>labflow.bookings-1</code> now rolls into <code>3</code> segments, <code>offset=7</code> lands in <code>00000000000000000006.log</code>, and deleting the oldest segment advances <code>logStartOffset</code> to <code>3</code> while keeping <code>LEO = 9</code>. (Optional: add <code>KEEP_DATA=1</code> to inspect the files in <code>tmp/kafka-1-5-lab/milestone1/</code>, then delete that temp folder when finished.)</li>
-    <li>Adapt <code>03-moc-1-mini-log-dia.mjs</code> to your registered capstone topic/events, write <code>docs/milestone-1-core-spec.md</code> with your per-partition <code>retention.bytes</code> math, verify the topic on your local Kafka 4.4.0 Compose stack, and tag the commit <code>milestone-1</code>.</li>
+    <li>Duplicate <code>01-khoi-dau-lab-1.mjs</code> into a working copy and patch all 4 TODO blocks yourself until you reach <code>4/4 PASS</code>. As an experiment, temporarily set <code>minInsyncReplicas: 3</code> and re-run to observe <code>bảo trì mất 1 broker ghi được=0/4</code> firsthand, then restore it to <code>2</code> (then compare your report with the table in "Self-check").</li>
+    <li>Finish the Milestone 1 Mini-Log from the frame in Stretch challenges, then run it with a smaller segment threshold: <code>SEGMENT_BYTES=250 node mini-log/mini-log.mjs</code>. Confirm that <code>labflow.bookings-1</code> now rolls into <code>3</code> segments, <code>offset=7</code> lands in <code>00000000000000000006.log</code>, and deleting the oldest segment advances <code>logStartOffset</code> to <code>3</code> while keeping <code>LEO = 9</code>. (Optional: add <code>KEEP_DATA=1</code> to inspect the files in <code>tmp/kafka-1-5-lab/milestone1/</code>, then delete that temp folder when finished.)</li>
+    <li>Adapt <code>mini-log/mini-log.mjs</code> to your registered capstone topic/events, write <code>docs/milestone-1-core-spec.md</code> with your per-partition <code>retention.bytes</code> math, verify the topic on your local Kafka 4.4.0 Compose stack, and tag the commit <code>milestone-1</code>.</li>
   </ol>
   <p><strong>Done when:</strong> Your patched Lab 1 script outputs <code>TỔNG KẾT LAB 1: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 1 = 10.0)</code>, your <code>SEGMENT_BYTES=250</code> run confirms <code>segments=3</code> and <code>logStartOffset mới=3 | LEO giữ nguyên=9</code> on P1, and your repository contains <code>mini-log/</code> + <code>docs/milestone-1-core-spec.md</code> + <code>docs/milestone-1-proof.txt</code> tagged <code>milestone-1</code>.</p>
 </div>
@@ -4733,10 +4709,9 @@ import path from 'node:path';
 
 <span class="tok-comment">// ============================================================================</span>
 <span class="tok-comment">// TODO 1 (Bài 1.1 — Topic, Partition, Offset):</span>
-<span class="tok-comment">// - Giữ 3 partition cho cụm 3 broker.</span>
-<span class="tok-comment">// - Chọn partitionKey = 'bookingId' để mọi bước của 1 đơn đặt phòng vào chung 1 partition.</span>
-<span class="tok-comment">// - Không đổi số partition giữa luồng (resizeToMidStream = null).</span>
-<span class="tok-comment">// - Xoá segment cũ theo retention KHÔNG reset offset về 0 (resetOffsetOnRetention = false).</span>
+<span class="tok-comment">// - Mọi bước của một đơn phải vào chung 1 partition: trường nào định danh đơn đặt phòng?</span>
+<span class="tok-comment">// - Đổi số partition giữa luồng thì phép ánh xạ key -&gt; partition ra sao?</span>
+<span class="tok-comment">// - Retention xoá segment cũ xong, các bản ghi còn lại có được đánh số lại không?</span>
 <span class="tok-comment">// ============================================================================</span>
 const LOG_CONFIG = {
   partitions: 3,
@@ -4747,9 +4722,9 @@ const LOG_CONFIG = {
 
 <span class="tok-comment">// ============================================================================</span>
 <span class="tok-comment">// TODO 2 (Bài 1.2 — Broker, Cluster, KRaft Quorum &amp; Leader Epoch):</span>
-<span class="tok-comment">// - Chọn số lẻ KRaft controller chịu được mất 1 nút (kraftControllers = 3).</span>
-<span class="tok-comment">// - Rải đều preferred leader cho 3 partition trên 3 broker [1, 2, 3] (tránh Leader Skew).</span>
-<span class="tok-comment">// - Đặt fenceStaleLeaderEpoch = true (CHÚ Ý: Kafka thật KHÔNG có cờ bật/tắt cấu hình này;</span>
+<span class="tok-comment">// - Cần mấy controller để chịu mất 1 nút? Tính quorum = floor(N/2) + 1 trước.</span>
+<span class="tok-comment">// - Mỗi broker phải gánh lượng ghi bằng nhau (không Leader Skew).</span>
+<span class="tok-comment">// - Leader cũ phải bị từ chối (CHÚ Ý: Kafka thật KHÔNG có cờ bật/tắt cấu hình này;</span>
 <span class="tok-comment">//   cơ chế chặn leader cũ luôn bật — Produce tới leader cũ nhận NOT_LEADER_OR_FOLLOWER</span>
 <span class="tok-comment">//   hoặc không commit được vì thiếu ISR với acks=all, còn Fetch/nhân bản mang epoch cũ nhận</span>
 <span class="tok-comment">//   FENCED_LEADER_EPOCH. Cờ này chỉ để mô phỏng "nếu thiếu cơ chế").</span>
@@ -4762,10 +4737,9 @@ const CLUSTER_CONFIG = {
 
 <span class="tok-comment">// ============================================================================</span>
 <span class="tok-comment">// TODO 3 (Bài 1.3 — Replication, ISR, High Watermark, min.insync.replicas):</span>
-<span class="tok-comment">// - Giữ replicationFactor = 3 trên cụm 3 broker.</span>
-<span class="tok-comment">// - Đặt minInsyncReplicas = 2 (chịu mất 1 broker khi bảo trì, vẫn bảo vệ dữ liệu).</span>
-<span class="tok-comment">// - Đặt producerAcks = 'all' để không mất bản ghi đã ACK khi leader chết đột ngột.</span>
-<span class="tok-comment">// - Tắt bầu leader bẩn (uncleanLeaderElection = false) để không mất &amp; cắt bỏ log đã commit.</span>
+<span class="tok-comment">// - Tắt 1 broker để bảo trì thì vẫn phải ghi được.</span>
+<span class="tok-comment">// - Bản ghi đã ACK phải còn nguyên khi leader chết đột ngột.</span>
+<span class="tok-comment">// - Bản sao đang tụt lại không bao giờ được lên leader rồi cắt bỏ dữ liệu đã commit.</span>
 <span class="tok-comment">// ============================================================================</span>
 const DURABILITY_CONFIG = {
   replicationFactor: 3,
@@ -4776,10 +4750,10 @@ const DURABILITY_CONFIG = {
 
 <span class="tok-comment">// ============================================================================</span>
 <span class="tok-comment">// TODO 4 (Bài 1.4 — Segment, Index trên đĩa, Retention &amp; OS Page Cache):</span>
-<span class="tok-comment">// - Đặt segmentBytes hợp lý (1000..2000 B cho bài test 36 bản ghi 100 B -&gt; ~2-4 segment).</span>
-<span class="tok-comment">// - Đặt trần retentionBytesPerPartition &gt; 0 (không để -1 vô hạn trên đĩa hữu hạn).</span>
-<span class="tok-comment">// - Không ép fsync từng bản ghi lẻ (fsyncEveryRecord = false), dựa vào ISR + Page Cache.</span>
-<span class="tok-comment">// - Giữ JVM Heap gọn 4..6 GiB trên máy 32 GiB (brokerHeapGb) để nhường RAM cho Page Cache.</span>
+<span class="tok-comment">// - 36 bản ghi x 100 B: chọn cỡ segment để ra vài segment, không phải 18.</span>
+<span class="tok-comment">// - Đĩa có hạn: retention phải có trần.</span>
+<span class="tok-comment">// - Kafka giữ độ bền nhờ fsync từng bản ghi hay nhờ nhân bản?</span>
+<span class="tok-comment">// - Máy 32 GiB, tập đọc nóng 12 GiB: JVM Heap được chiếm bao nhiêu RAM?</span>
 <span class="tok-comment">// ============================================================================</span>
 const STORAGE_CONFIG = {
   segmentBytes: 256,
@@ -5050,16 +5024,9 @@ TỔNG KẾT LAB 1: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Sửa quá tay ở Kiểm tra 3 bằng cách đặt <code>min.insync.replicas = 3</code> trên cụm 3 broker (<code>RF = 3</code>).</strong> Rất nhiều bạn nghĩ "2 đã an toàn thì đặt 3 càng chắc ăn!" Hoàn toàn sai: với <code>RF = 3</code>, <code>min.insync.replicas = 3</code> và <code>acks = all</code>, chỉ cần tắt <em>đúng một</em> broker để vá bảo mật hay nâng cấp cuốn chiếu là ISR tụt xuống <code>2 &lt; 3</code> và toàn bộ lệnh ghi bị từ chối ngay lập tức với lỗi <code>NOT_ENOUGH_REPLICAS</code> — biến mọi ca bảo trì định kỳ thành sự cố sập production (bạn thử đặt <code>minInsyncReplicas: 3</code> chạy lại là thấy ngay <code>bảo trì mất 1 broker ghi được=0/4</code>!). Điểm cân bằng vàng của production là <code>replication.factor = 3</code> + <code>min.insync.replicas = 2</code> + <code>acks = all</code> + <code>unclean.leader.election.enable = false</code>.</p></div>
 
 <h3>3. Gợi ý theo 3 bậc (tự làm trước, kẹt mới đọc tiếp)</h3>
-<p>Hãy sao chép trọn vẹn mã khởi đầu ở Mục 2 (<code>chay/kafka-1-5-lab/01-khoi-dau-lab-1.mjs</code>) sang một tệp làm việc riêng và tự sửa 4 khối TODO trước. Kẹt ở đâu hãy đọc lần lượt Bậc 1 → Bậc 2 → Bậc 3, khoan xem lời giải ngay.</p>
+<p>Hãy sao chép mã khởi đầu ở Mục 2 sang một tệp làm việc riêng và tự sửa 4 khối TODO trước. Kẹt ở đâu thì mở từng nấc một, đừng mở cả ba cùng lúc.</p>
 
-<div class="lz-map">
-  <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 1 → Ôn Bài 1.1</div><div class="lz-nsub">Giữ thứ tự theo thực thể đòi hỏi CẢ partition key cố định lẫn số partition không đổi giữa luồng; retention chỉ đẩy <code>logStartOffset</code> chứ không đánh lại số offset.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 2 → Ôn Bài 1.2</div><div class="lz-nsub">KRaft cần số lẻ controller (<code>3</code> hoặc <code>5</code>), chia đều preferred leader ra các broker, và Kafka luôn bật cơ chế chặn leader cũ (<code>NOT_LEADER_OR_FOLLOWER</code> / <code>FENCED_LEADER_EPOCH</code>).</div></div></div>
-  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 3 → Ôn Bài 1.3</div><div class="lz-nsub">Cân bằng độ bền và độ sẵn sàng bằng <code>RF = 3</code>, <code>min.insync.replicas = 2</code>, <code>acks = all</code> và <code>unclean.leader.election.enable = false</code>.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 4 → Ôn Bài 1.4</div><div class="lz-nsub">Tránh cắt segment quá nhỏ (vỡ file descriptor), đặt trần <code>retention.bytes</code> theo mỗi partition, tin vào ISR thay vì ép <code>fsync()</code> lẻ, và giữ JVM Heap gọn (<code>4–6 GiB</code>) cho OS Page Cache.</div></div></div>
-</div>
-
-<h4>Bậc 1 — Hướng nghĩ (kiểm tra lại nguyên lý)</h4>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
 <div class="callout warn">
   <ul>
     <li><strong>Yêu cầu 1:</strong> Có tới HAI lỗi cùng làm vỡ thứ tự: gửi <code>key = null</code> VÀ tăng số partition từ 3 lên 6 giữa luồng. Phải vá cả hai, đồng thời nhớ trục offset 64-bit của Kafka là bất biến.</li>
@@ -5068,25 +5035,17 @@ TỔNG KẾT LAB 1: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <li><strong>Yêu cầu 4:</strong> <code>36</code> bản ghi × <code>100</code> byte = <code>3600</code> byte. Chọn <code>segmentBytes</code> cỡ nào để chia gọn thành khoảng <code>3</code> segment? Và trên máy chủ <code>32 GiB</code> có tập dữ liệu đọc nóng <code>12 GiB</code>, JVM Heap nên gọn cỡ nào?</li>
   </ul>
 </div>
+</details>
 
-<h4>Bậc 2 — Cơ chế cụ thể &amp; bảng ánh xạ tham số Kafka 4.x thật</h4>
-<div class="callout warn">
-  <ul>
-    <li><strong>Yêu cầu 1:</strong> Đặt <code>partitionKey: 'bookingId'</code>, <code>resizeToMidStream: null</code> và <code>resetOffsetOnRetention: false</code>.</li>
-    <li><strong>Yêu cầu 2:</strong> Đặt <code>kraftControllers: 3</code> (quorum <code>2</code>, chịu mất <code>1</code> nút), <code>preferredLeaders: [1, 2, 3]</code> (mỗi broker gánh 1 leader) và <code>fenceStaleLeaderEpoch: true</code> (chỉ là cờ trong bộ mô phỏng — Kafka thật không có tuỳ chọn tắt cơ chế này).</li>
-    <li><strong>Yêu cầu 3:</strong> Giữ <code>replicationFactor: 3</code>, nâng <code>minInsyncReplicas: 2</code>, đổi <code>producerAcks: 'all'</code> và đặt <code>uncleanLeaderElection: false</code>.</li>
-    <li><strong>Yêu cầu 4:</strong> Nâng <code>segmentBytes</code> lên <code>1200</code> (ra đúng <code>3</code> segment = <code>6</code> tệp thật), đặt trần dương <code>retentionBytesPerPartition</code> (ví dụ <code>3600</code>), đặt <code>fsyncEveryRecord: false</code>, và hạ <code>brokerHeapGb</code> xuống <code>6</code> (chừa <code>26 GiB</code> cho OS Page Cache).</li>
-  </ul>
-</div>
-
-<p><strong>Bảng đối chiếu tên trường trong mô phỏng → tham số Apache Kafka 4.4.0 thật (mặc định Kafka 4.x đã kiểm):</strong></p>
+<details><summary><strong>Gợi ý nấc 2/3 — khoá cấu hình cần dùng và bài cần ôn</strong></summary>
+<p>Yêu cầu 1 dùng <code>partitionKey</code>, <code>resizeToMidStream</code> và <code>resetOffsetOnRetention</code> (<a href="/courses/kafka/learn?lessonSlug=kafka-1-1-topic-partition">Bài 1.1</a>). Yêu cầu 2 dùng <code>kraftControllers</code>, <code>preferredLeaders</code> và <code>fenceStaleLeaderEpoch</code> (<a href="/courses/kafka/learn?lessonSlug=kafka-1-2-broker-cluster">Bài 1.2</a>). Các trường còn lại ứng với tham số Kafka thật như sau (mặc định Kafka 4.x đã kiểm):</p>
 <table>
   <thead>
     <tr>
       <th>Trường mô phỏng (Lab 1)</th>
       <th>Tham số Kafka 4.4.0 thật</th>
       <th>Mặc định Kafka 4.x</th>
-      <th>Mức khuyến nghị production</th>
+      <th>Bài cần ôn</th>
     </tr>
   </thead>
   <tbody>
@@ -5094,53 +5053,75 @@ TỔNG KẾT LAB 1: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
       <td><code>replicationFactor</code></td>
       <td><code>default.replication.factor</code> / RF topic</td>
       <td><code>1</code></td>
-      <td><code>3</code> trên cụm ≥ 3 broker</td>
+      <td><a href="/courses/kafka/learn?lessonSlug=kafka-1-3-replication">Bài 1.3</a></td>
     </tr>
     <tr>
       <td><code>minInsyncReplicas</code></td>
       <td><code>min.insync.replicas</code></td>
       <td><code>1</code></td>
-      <td><code>2</code> (đi kèm <code>RF = 3</code> + <code>acks = all</code>)</td>
+      <td><a href="/courses/kafka/learn?lessonSlug=kafka-1-3-replication">Bài 1.3</a></td>
     </tr>
     <tr>
       <td><code>producerAcks</code></td>
       <td><code>acks</code> (producer)</td>
       <td><code>all</code> (client Java từ 3.0)</td>
-      <td><code>all</code> (trên KafkaJS đặt tường minh <code>acks: -1</code>)</td>
+      <td><a href="/courses/kafka/learn?lessonSlug=kafka-1-3-replication">Bài 1.3</a></td>
     </tr>
     <tr>
       <td><code>uncleanLeaderElection</code></td>
       <td><code>unclean.leader.election.enable</code></td>
       <td><code>false</code></td>
-      <td><code>false</code> với topic tài chính/đặt phòng quan trọng</td>
+      <td><a href="/courses/kafka/learn?lessonSlug=kafka-1-3-replication">Bài 1.3</a></td>
     </tr>
     <tr>
       <td><code>segmentBytes</code></td>
       <td><code>segment.bytes</code></td>
       <td><code>1073741824</code> (1 GiB)</td>
-      <td>Giữ gần mặc định (hoặc chỉnh theo tải — không cắt nhỏ KiB)</td>
+      <td><a href="/courses/kafka/learn?lessonSlug=kafka-1-4-luu-tru">Bài 1.4</a></td>
     </tr>
     <tr>
       <td><code>retentionBytesPerPartition</code></td>
       <td><code>retention.bytes</code> (tính theo MỖI partition!)</td>
       <td><code>-1</code> (không giới hạn)</td>
-      <td>Giá trị dương tính theo dung lượng đĩa ÷ (số partition × RF)</td>
+      <td><a href="/courses/kafka/learn?lessonSlug=kafka-1-4-luu-tru">Bài 1.4</a></td>
     </tr>
     <tr>
       <td><code>brokerHeapGb</code></td>
       <td><code>KAFKA_HEAP_OPTS</code> (<code>-Xms -Xmx</code>)</td>
       <td>Mặc định JVM/ảnh</td>
-      <td>Gọn <code>4–6 GiB</code> trên máy 32–64 GiB; phần còn lại cho OS Page Cache</td>
+      <td><a href="/courses/kafka/learn?lessonSlug=kafka-1-4-luu-tru">Bài 1.4</a></td>
     </tr>
   </tbody>
 </table>
-
 <p><strong>Cờ chỉ có trong mô phỏng (KHÔNG phải cấu hình Kafka thật):</strong> Cả <code>fenceStaleLeaderEpoch</code> lẫn <code>resetOffsetOnRetention</code> đều <strong>không tồn tại</strong> dưới dạng tham số cấu hình trong Apache Kafka — trục offset đơn điệu và cơ chế chặn leader cũ <strong>luôn bật</strong>, không thể tắt. Script khởi đầu chỉ đặt cờ <code>fenceStaleLeaderEpoch: false</code> để mô phỏng <em>"nếu thiếu cơ chế này thì hậu quả ra sao"</em>. Như đã học ở <a href="/courses/kafka/learn?lessonSlug=kafka-1-2-broker-cluster">Bài 1.2</a>, Kafka thật bảo vệ qua hai lớp rõ ràng: (1) lệnh <strong>Produce</strong> (không mang leader epoch) gửi tới leader cũ nhận lỗi <code>NOT_LEADER_OR_FOLLOWER</code> — hoặc nếu leader cũ bị cô lập mạng và vẫn tưởng mình là leader, nó không thể commit vì thiếu ISR với <code>acks=all</code>; (2) lệnh <strong>Fetch / nhân bản</strong> mang <code>leaderEpoch</code> cũ bị chặn bằng lỗi <code>FENCED_LEADER_EPOCH</code>.</p>
+</details>
 
-<h4>Bậc 3 — Danh sách tự kiểm gần lời giải</h4>
-<div class="callout warn">
-  <p>Trước khi mở mục lời giải, hãy kiểm bản sửa của bạn đạt đủ mọi chỉ số sau: (1) <code>đơn bị tách=0/6</code>, <code>sai thứ tự=0</code>, <code>logStartOffset=3</code>, <code>LEO=6</code>, <code>lag=0</code>; (2) <code>KRaft=3</code>, <code>B1=6/B2=6/B3=6</code>, <code>zombie bị chặn=2</code>; (3) <code>bảo trì ghi được=4/4</code>, <code>mất ACK=0/5</code>, <code>bầu bẩn=0</code>, <code>cắt log=0</code>; (4) <code>segment=3 (6 tệp)</code>, <code>tìm offset 27=OK</code>, <code>retentionBytes &gt; 0</code>, <code>fsync lẻ=0</code>, <code>PageCache=26GiB</code>.</p>
-</div>
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Khung dưới đây đúng hình dạng nhưng chưa có giá trị. Thay từng <code>undefined</code> bằng quyết định của bạn và giải thích được mỗi quyết định trong một câu. Để nguyên thì các kiểm tra vẫn in <code>FAIL</code>.</p>
+<pre><code class="language-javascript">const LOG_CONFIG = {
+  partitions: 3,
+  partitionKey: undefined, <span class="tok-comment">// TODO: trường nào định danh thực thể cần giữ thứ tự?</span>
+  resizeToMidStream: undefined, <span class="tok-comment">// TODO: điều gì không được đổi khi key đang được dùng?</span>
+  resetOffsetOnRetention: undefined, <span class="tok-comment">// TODO: Kafka có bao giờ đánh số lại bản ghi còn sống không?</span>
+};
+const CLUSTER_CONFIG = {
+  kraftControllers: undefined, <span class="tok-comment">// TODO: N nhỏ nhất sao cho N - (floor(N/2) + 1) &gt;= 1</span>
+  preferredLeaders: [], <span class="tok-comment">// TODO: mỗi partition một phần tử: P0, P1, P2</span>
+  fenceStaleLeaderEpoch: undefined, <span class="tok-comment">// TODO: cờ mô phỏng; Kafka thật luôn bật</span>
+};
+const DURABILITY_CONFIG = {
+  replicationFactor: 3,
+  minInsyncReplicas: undefined, <span class="tok-comment">// TODO: vừa chịu bảo trì 1 broker, vừa không mất bản ghi đã ACK</span>
+  producerAcks: undefined, <span class="tok-comment">// TODO: những ai phải có bản ghi rồi mới được ACK?</span>
+  uncleanLeaderElection: undefined, <span class="tok-comment">// TODO: bản sao ngoài ISR có được lên leader không?</span>
+};
+const STORAGE_CONFIG = {
+  segmentBytes: undefined, <span class="tok-comment">// TODO: nhắm khoảng 3600 / 3 byte</span>
+  retentionBytesPerPartition: undefined, <span class="tok-comment">// TODO: một trần hữu hạn bất kỳ</span>
+  fsyncEveryRecord: undefined, <span class="tok-comment">// TODO: nhân bản đã bảo đảm điều gì rồi?</span>
+  brokerHeapGb: undefined, <span class="tok-comment">// TODO: 32 GiB trừ heap phải đủ chứa 12 GiB đọc nóng</span>
+};</code></pre>
+</details>
 
 <h3>4. Rubric chấm điểm Lab 1 (tổng 10 điểm)</h3>
 <p>Tự chấm bài trung thực theo bảng rubric 10 điểm dưới đây: script Node tự kiểm chấm thẳng 4 bài kiểm tra mã (<code>2,0 × 4 = 8,0</code> điểm, tức <code>4/4 PASS</code>), còn <code>2,0</code> điểm cuối dành cho sản phẩm Mốc dự án 1 (Mini-Log lưu đĩa + đặc tả cụm + bằng chứng CLI thật; tổng <code>8,0 + 2,0 = 10,0</code>):</p>
@@ -5240,26 +5221,26 @@ TỔNG KẾT LAB 1: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
   <div class="lz-layer"><span class="lz-k">4. Bằng chứng chạy</span><span class="lz-v"><code>docs/milestone-1-proof.txt</code> — Output chạy Mini-Log (gồm khởi động lại &amp; xoá retention) kèm output thật của <code>kafka-topics.sh --describe</code> / <code>kafka-metadata-quorum.sh</code> / <code>ls -lh</code> trên máy bạn.</span></div>
 </div>
 
-<p><strong>Khung mẫu tối thiểu — <code>docs/milestone-1-core-spec.md</code> (ví dụ cho LabFlow):</strong></p>
+<p><strong>Khung để điền — <code>docs/milestone-1-core-spec.md</code>:</strong> thay từng <code>...</code> bằng quyết định và phép tính của bạn.</p>
 <pre><code class="language-text"># Mốc 1 — Đặc tả cụm lõi &amp; lưu trữ LabFlow (Kafka 4.4.0 KRaft)
 
 ## 1. Topic &amp; Chia Partition (Bài 1.1)
-- Topic: labflow.bookings | Số partition: 3 | Key: bookingId
-- Hợp đồng thứ tự: giữ thứ tự theo từng bookingId; không đổi số partition trực tiếp (nếu cần tạo .v2)
+- Topic: labflow.bookings | Số partition: ... | Key: ...
+- Hợp đồng thứ tự: chỉ giữ thứ tự theo từng ...; sau này cần thêm partition thì sẽ ...
 
 ## 2. Cấu trúc cụm 3 Broker KRaft (Bài 1.2)
-- Controllers: 3 voter (nút 1, 2, 3) -&gt; quorum = 2, chịu hỏng 1 controller
-- Preferred Leaders: P0 -&gt; B1, P1 -&gt; B2, P2 -&gt; B3 (cân tải đều)
+- Controllers: ... voter -&gt; quorum = ..., chịu hỏng ... controller
+- Preferred Leaders: P0 -&gt; ..., P1 -&gt; ..., P2 -&gt; ... (vì sao như vậy là cân: ...)
 
 ## 3. Nhân bản &amp; Độ bền (Bài 1.3)
-- replication.factor = 3 | min.insync.replicas = 2 | producer acks = all
-- unclean.leader.election.enable = false (thà tạm dừng ghi còn hơn mất dữ liệu đã commit)
+- replication.factor = ... | min.insync.replicas = ... | producer acks = ...
+- unclean.leader.election.enable = ... vì ...
 
 ## 4. Lưu trữ &amp; Tính trần đĩa (Bài 1.4)
 - Nhớ: retention.bytes tính theo MỖI PARTITION!
-- Giả định ví dụ: 10 GiB/partition x 3 partition x RF 3 = 90 GiB toàn cụm
-  (cộng thêm tối đa 1 active segment cỡ segment.bytes = 1 GiB cho mỗi bản sao partition)
-- Giả định máy chủ 32 GiB RAM: KAFKA_HEAP_OPTS="-Xms6g -Xmx6g" -&gt; 26 GiB cho OS Page Cache</code></pre>
+- Ngân sách: ... GiB/partition x ... partition x RF ... = ... GiB
+  (cộng thêm tối đa 1 active segment cỡ segment.bytes cho mỗi bản sao partition)
+- RAM máy chủ: ... GiB -&gt; heap ... GiB, OS Page Cache ... GiB</code></pre>
 
 <div class="note-ct"><strong>Bài học vận hành thật từ <code>cuongthai.com</code>:</strong> Ngày <code>18/08/2026</code>, một lần deploy <code>cuongthai.com</code> chết giữa chừng với lỗi <code>no space left on device</code> khi đĩa VPS tụt còn <code>1,8 GB</code>, còn bước build Docker trước đó đã phải chuyển về một máy build riêng sau khi build song song trên VPS <code>6 GB</code> bị hệ điều hành giết bằng OOM <code>exit 137</code> (hiện có GitHub Actions cron dọn đĩa hằng tuần làm lá chắn). Song song, module CT Work của <code>cuongthai.com</code> quản lý agent AI bằng cơ chế <em>lease</em> (thuê việc có hạn) gửi heartbeat định kỳ kèm bộ quét 60 giây đánh dấu <code>Blocked</code> nếu quá hạn. Cả hai bài học đó áp thẳng vào Kafka: đừng bao giờ để <code>retention.bytes = -1</code> mà thiếu cảnh báo đĩa, đừng ôm Heap phình to bỏ đói OS Page Cache, và hãy xem heartbeat + rào chắn <code>leaderEpoch</code> là lá chắn sống còn chống nút treo!</div>
 
@@ -5325,42 +5306,26 @@ TỔNG KẾT LAB 1: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <br /><em>Lỗi hay gặp:</em> Nói Kafka lưu đệm tin nhắn bên trong JVM Heap thật to, hoặc khẳng định Zero-Copy vẫn giữ nguyên khi bật TLS.</li>
 </ol>
 
-<h3>✅ Lời giải tham khảo (làm xong mới đọc)</h3>
-<p>Dưới đây là 4 khối cấu hình đã vá trong <code>chay/kafka-1-5-lab/02-loi-giai-lab-1.mjs</code> (phần thân còn lại của <code>02-loi-giai-lab-1.mjs</code> — <code>toyHash</code> và <code>runCheck1</code>–<code>runCheck4</code> — giống hệt tệp khởi đầu đầy đủ ở Mục 2, nên bạn chỉ cần thay 4 khối cấu hình này vào bản sao của <code>01-khoi-dau-lab-1.mjs</code>), output chạy thật xác nhận đạt <code>4/4 PASS</code>, kèm bộ lệnh CLI Apache Kafka 4.4.0 thật và cấu hình client Node.js / Spring Boot để bạn thực hành tiếp trên cụm Docker 3 broker ở máy mình.</p>
+<h3>✅ Tự kiểm: yêu cầu, tiêu chí đạt và lỗi hay gặp</h3>
+<p>LabFlow là dự án của chính bạn, nên bài này chỉ đưa yêu cầu, con số tham khảo và gợi ý, không đưa lời giải hoàn chỉnh. Bằng chứng bạn làm được là một lần chạy trên máy bạn đạt đủ các tiêu chí bên dưới.</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// Các khối đã vá trong chay/kafka-1-5-lab/02-loi-giai-lab-1.mjs</span>
-const LOG_CONFIG = {
-  partitions: 3,
-  partitionKey: 'bookingId',
-  resizeToMidStream: null,
-  resetOffsetOnRetention: false,
-};
+<h4>Yêu cầu và tiêu chí đạt</h4>
+<table>
+  <thead><tr><th>Kiểm tra</th><th>Yêu cầu</th><th>Đạt khi báo cáo in</th></tr></thead>
+  <tbody>
+    <tr><td>Kiểm tra 1</td><td>Không đơn nào bị tách partition, không bước nào sai thứ tự, retention đẩy <code>logStartOffset</code> mà không đánh số lại</td><td><code>0/6</code>, <code>0</code>, <code>logStartOffset=3, LEO=6, lag=0</code></td></tr>
+    <tr><td>Kiểm tra 2</td><td>Quorum KRaft chịu được mất 1 controller, ba broker chia đều lượt ghi, leader cũ luôn bị từ chối</td><td>chịu hỏng <code>1</code>, <code>6/6/6</code>, lọt <code>0</code>, bị chặn <code>2</code></td></tr>
+    <tr><td>Kiểm tra 3</td><td>Bảo trì vẫn ghi được và không mất bản ghi đã ACK</td><td><code>4/4</code>, <code>0/5</code>, không bầu bẩn, không cắt log</td></tr>
+    <tr><td>Kiểm tra 4</td><td>Vài segment, tìm được offset <code>27</code>, retention có trần, không fsync từng bản ghi, Page Cache đủ cho tập đọc nóng</td><td>từ <code>2</code> tới <code>6</code> segment, <code>OK</code>, một số dương, <code>0</code>, ít nhất <code>12 GiB</code></td></tr>
+  </tbody>
+</table>
 
-const CLUSTER_CONFIG = {
-  kraftControllers: 3,
-  preferredLeaders: [1, 2, 3],
-  fenceStaleLeaderEpoch: true, <span class="tok-comment">// cờ mô phỏng (Kafka thật luôn bật cơ chế chặn, không có tuỳ chọn tắt)</span>
-};
+<p>Chạy bản bạn đã sửa. Bộ chấm nằm sẵn trong tệp khởi đầu:</p>
+<pre><code class="language-bash">node chay/kafka-1-5-lab/01-khoi-dau-lab-1.mjs</code></pre>
 
-const DURABILITY_CONFIG = {
-  replicationFactor: 3,
-  minInsyncReplicas: 2,
-  producerAcks: 'all',
-  uncleanLeaderElection: false,
-};
-
-const STORAGE_CONFIG = {
-  segmentBytes: 1200,
-  retentionBytesPerPartition: 3600,
-  fsyncEveryRecord: false,
-  brokerHeapGb: 6,
-};</code></pre>
-
-<pre><code class="language-bash">node chay/kafka-1-5-lab/02-loi-giai-lab-1.mjs</code></pre>
-
-<p>Output chạy thật (đo trên máy soạn — macOS arm64, Node v26.8.1; kết quả tất định trên mọi máy):</p>
+<p><strong>Kết quả tham khảo</strong> (lấy từ một lần chạy thật trước đó, Node.js, macOS arm64; dùng để so, số của bạn có thể khác ở chỗ có ghi chú):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
-=== Lab 1 (Lời giải): Kiểm toán kiến trúc lõi LabFlow sau khi vá đủ 4 lớp ===
+=== Lab 1 (Khởi đầu): Kiểm toán kiến trúc lõi LabFlow Chương 1 (Ticket LF-101) ===
 
 [Kiểm tra 1 — Partition, Key &amp; Trục Offset (Bài 1.1)] PASS (2.0/2.0 điểm)
   đơn bị tách partition=0/6 | sai thứ tự=0 | sau retention: logStartOffset=3, LEO=6, lag=0
@@ -5372,8 +5337,9 @@ const STORAGE_CONFIG = {
   segment=3 (6 tệp thật) | tìm offset 27=OK | retentionBytes=3600 | fsync lẻ=0 | PageCache=26GiB (hit~100%)
 
 TỔNG KẾT LAB 1: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 1 = 10.0)</div>
+<p>Số segment, <code>retentionBytes</code> và Page Cache ở Kiểm tra 4 phụ thuộc giá trị bạn chọn. Các con số còn lại là tất định.</p>
 
-<p><strong>Kiểm chứng CLI Apache Kafka 4.4.0 thật trên cụm 3 broker KRaft ở máy bạn:</strong> Trước khi bật cụm 3 broker lấy từ <a href="/courses/kafka/learn?lessonSlug=kafka-1-2-broker-cluster">Bài 1.2</a>, làm trước hai bước chuẩn bị: (1) <strong>tắt container 1 node của <a href="/courses/kafka/learn?lessonSlug=kafka-0-3-lab">Lab 0.3</a></strong> (<code>docker compose down</code>) để khỏi trùng cổng <code>9092</code> trên máy host; và (2) thêm <code>KAFKA_LOG_DIRS: /var/lib/kafka/data</code> vào mục <code>environment:</code> của cả 3 service (<code>kafka-1</code>, <code>kafka-2</code>, <code>kafka-3</code>) trong <code>infra/docker-compose.cluster.yml</code> rồi tạo lại cụm (<code>docker compose -f infra/docker-compose.cluster.yml down &amp;&amp; docker compose -f infra/docker-compose.cluster.yml up -d</code>) — tệp compose 3 broker ở Bài 1.2 không đặt <code>KAFKA_LOG_DIRS</code> hay volume (đường dẫn <code>/var/lib/kafka/data</code> là cấu hình của Bài 0.2), nên nếu chưa thêm thì lệnh số 5 bên dưới sẽ báo không tìm thấy thư mục! <em>(Không chạy trong bài — cần cụm Docker Compose 3 broker ở máy bạn; các bất biến tương đương đã chạy ở mô phỏng phía trên.)</em></p>
+<p><strong>Kiểm chứng CLI Apache Kafka 4.4.0 thật trên cụm 3 broker KRaft ở máy bạn:</strong> Trước khi bật cụm 3 broker lấy từ <a href="/courses/kafka/learn?lessonSlug=kafka-1-2-broker-cluster">Bài 1.2</a>, làm trước hai bước chuẩn bị: (1) <strong>tắt container 1 node của <a href="/courses/kafka/learn?lessonSlug=kafka-0-3-lab">Lab 0.3</a></strong> (<code>docker compose down</code>) để khỏi trùng cổng <code>9092</code> trên máy host; và (2) thêm <code>KAFKA_LOG_DIRS: /var/lib/kafka/data</code> vào mục <code>environment:</code> của cả 3 service (<code>kafka-1</code>, <code>kafka-2</code>, <code>kafka-3</code>) trong <code>infra/docker-compose.cluster.yml</code> rồi tạo lại cụm (<code>docker compose -f infra/docker-compose.cluster.yml down &amp;&amp; docker compose -f infra/docker-compose.cluster.yml up -d</code>) — tệp compose 3 broker ở Bài 1.2 không đặt <code>KAFKA_LOG_DIRS</code> hay volume (đường dẫn <code>/var/lib/kafka/data</code> là cấu hình của Bài 0.2), nên nếu chưa thêm thì lệnh số 5 bên dưới sẽ báo không tìm thấy thư mục! <em>(Không chạy trong bài — cần cụm Docker Compose 3 broker ở máy bạn; mô phỏng phía trên kiểm các quy tắc tương đương.)</em></p>
 
 <pre><code class="language-bash"><span class="tok-comment"># 1. Kiểm sức khoẻ quorum KRaft 3 controller (Bài 1.2)</span>
 docker exec -it kafka-1 /opt/kafka/bin/kafka-metadata-quorum.sh &#92;
@@ -5400,44 +5366,72 @@ docker exec -it kafka-1 ls -lh /var/lib/kafka/data/labflow.bookings.m1-0</code><
 
 <p><strong>Chạy ở máy bạn để thấy:</strong> <code>kafka-metadata-quorum.sh</code> in ra một <code>LeaderId</code> đang hoạt động cùng <code>3</code> voter; <code>kafka-topics.sh --describe</code> hiển thị các cột <code>Partition</code>, <code>Leader</code> (rải đều trên <code>1</code>, <code>2</code>, <code>3</code>), <code>Replicas</code> (3 ID broker mỗi partition) và <code>Isr</code> (đủ cả 3 broker khoẻ); còn <code>ls -lh</code> cho thấy tệp <code>00000000000000000000.log</code> cùng cặp <code>.index</code> và <code>.timeindex</code> (cấp phát trước <code>10M</code> trên active segment tới khi đóng và cắt gọn).</p>
 
-<p><strong>Đối chiếu cấu hình client đa-broker (Node.js &amp; Spring Boot):</strong> Cả Node.js (KafkaJS — nhớ kiểm hoạt động bảo trì trên GitHub/npm trước khi chọn cho production hoặc cân nhắc <code>@confluentinc/kafka-javascript</code>) lẫn Java/Spring Boot đều phải truyền <em>nhiều</em> broker mồi trong <code>bootstrap.servers</code> (để quá trình dò Metadata sống sót khi một broker đang tắt) và chốt <code>acks = all</code>. <em>(Không chạy trong bài — cần broker Kafka thật ở máy bạn và gói client đã cài; mã producer đầy đủ sẽ học ở Chương 2 và Chương 6.)</em></p>
-
-<pre><code class="language-javascript"><span class="tok-comment">// Node.js (KafkaJS) — danh sách nhiều broker mồi + acks=-1 (all) + gửi có key (mảnh minh hoạ)</span>
-import { Kafka } from 'kafkajs';
+<details><summary><strong>Khung cấu hình client (Node.js và Spring Boot, có TODO)</strong></summary>
+<p>Cả hai client cần chung ba quyết định: nhiều broker mồi, mức <code>acks</code> và key của tin. Khung dưới đây chỉ chỗ đặt từng quyết định. Mã producer được dạy ở Chương 2 và Chương 6. Phần này cần broker Kafka ở máy bạn nên không chạy khi soạn bài.</p>
+<pre><code class="language-javascript">import { Kafka } from 'kafkajs';
 
 const kafka = new Kafka({
   clientId: 'labflow-booking-api',
-  brokers: ['127.0.0.1:9092', '127.0.0.1:9094', '127.0.0.1:9096'],
+  brokers: [], <span class="tok-comment">// TODO: liệt kê nhiều broker mồi để vẫn dò được cụm khi một broker tắt</span>
 });
 
 const producer = kafka.producer();
 await producer.connect();
 await producer.send({
   topic: 'labflow.bookings.m1',
-  acks: -1, <span class="tok-comment">// acks=all — bắt buộc để min.insync.replicas=2 có hiệu lực</span>
+  acks: undefined, <span class="tok-comment">// TODO: mức acks khiến min.insync.replicas có tác dụng</span>
   messages: [
     {
-      key: 'BK-01', <span class="tok-comment">// Bộ chia mặc định của KafkaJS 2.x dùng murmur2 (cùng key -&gt; cùng partition)</span>
+      key: undefined, <span class="tok-comment">// TODO: trường giữ một đơn nằm trong một partition</span>
       value: JSON.stringify({ bookingId: 'BK-01', event: 'BOOKING_CREATED', room: 'A101' }),
     },
   ],
 });</code></pre>
 
-<pre><code class="language-yaml"><span class="tok-comment"># Spring Boot (application.yml) — nhiều broker mồi + acks=all (mặc định ở Java client 3.0+/4.x)</span>
-spring:
+<pre><code class="language-yaml">spring:
   kafka:
-    bootstrap-servers: 127.0.0.1:9092,127.0.0.1:9094,127.0.0.1:9096
+    bootstrap-servers: <span class="tok-comment"># TODO: nhiều broker mồi, cách nhau bằng dấu phẩy</span>
     producer:
-      acks: all
+      acks: <span class="tok-comment"># TODO: mức acks</span>
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer</code></pre>
+</details>
+
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Chỉ vá key bị thiếu mà để nguyên việc tăng partition giữa luồng. Cả hai đều phá thứ tự của một đơn.</li>
+  <li>Chọn <code>4</code> controller "cho chắc". Quorum thành <code>3</code>, cụm vẫn chỉ chịu mất một nút mà tốn thêm một máy.</li>
+  <li>Đặt <code>min.insync.replicas</code> bằng đúng hệ số nhân bản. Lần bảo trì đầu tiên sẽ chặn mọi lượt ghi.</li>
+  <li>Tin rằng chỉ cần <code>acks=all</code>. Khi ISR co lại còn mình leader, <code>min.insync.replicas=1</code> vẫn nhận ghi và bản ghi có thể mất.</li>
+  <li>Dành gần hết RAM cho JVM Heap. Kafka đọc qua OS Page Cache, heap càng to thì đọc càng chậm.</li>
+  <li>Quên rằng <code>retention.bytes</code> tính theo từng partition. Phải nhân với số partition và hệ số nhân bản rồi mới tính cỡ đĩa.</li>
+</ul>
 
 <h3>🚀 Thử thách thêm</h3>
-<ol>
-  <li><strong>Chạy và mổ xẻ Mini-Log lưu đĩa thật của Mốc dự án 1 (<code>03-moc-1-mini-log-dia.mjs</code>):</strong> Lưu trọn vẹn tệp Node.js độc lập khoảng 190 dòng ngay bên dưới thành <code>chay/kafka-1-5-lab/03-moc-1-mini-log-dia.mjs</code> (hoặc <code>03-moc-1-mini-log-dia.mjs</code>). Script tự ghi các tệp segment 20 chữ số <code>.log</code> và chỉ mục thưa <code>.index</code> thật trong 3 thư mục partition (<code>labflow.bookings-0..2</code>), giả lập khởi động lại broker để khôi phục toàn bộ từ đĩa, chạy tra cứu nhị phân 2 pha, xoá segment cũ nhất trong O(1) bằng <code>fs.unlinkSync</code> mà giữ nguyên trục offset, và tính lag của 2 consumer group độc lập. Chạy kèm <code>KEEP_DATA=1</code> trên máy bạn nếu muốn mở thư mục <code>tmp/kafka-1-5-lab/milestone1/</code> ra xem tận mắt các tệp vừa sinh!</li>
-</ol>
+<p><strong>1. Tự viết Mini-Log của Mốc dự án 1.</strong> Tạo <code>mini-log/mini-log.mjs</code>, một log nhỏ có chia partition và lưu thành tệp thật trên đĩa.</p>
+<ul>
+  <li>Ba thư mục partition, từ <code>labflow.bookings-0</code> tới <code>labflow.bookings-2</code>. Mỗi thư mục chứa tệp <code>.log</code> và chỉ mục thưa <code>.index</code> tên 20 chữ số.</li>
+  <li>Ghi 24 sự kiện (8 đơn, mỗi đơn 3 bước): mỗi đơn nằm trọn trong một partition, và mở segment mới khi chạm <code>SEGMENT_BYTES</code> (mặc định <code>420</code>, khoảng cách chỉ mục <code>180</code>).</li>
+  <li>Tạo đối tượng mới trên cùng thư mục thì khôi phục được <code>logStartOffset</code> và <code>LEO</code> chỉ từ đĩa.</li>
+  <li>Đọc một offset theo hai pha: tìm segment, rồi dùng chỉ mục thưa và quét tiếp.</li>
+  <li>Xoá segment cũ nhất chỉ đẩy <code>logStartOffset</code>, các offset còn lại giữ nguyên.</li>
+  <li>Hai consumer group trên cùng partition báo lag độc lập.</li>
+</ul>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<ul>
+  <li>Tên tệp chính là offset gốc của segment. Nhờ vậy bạn quyết định được điều gì mà chưa cần mở tệp?</li>
+  <li>Khôi phục không được dựa vào thứ gì còn trong bộ nhớ. Con số nào dựng lại được từ tên tệp và dòng cuối?</li>
+  <li>Chỉ mục thưa không ghi mọi offset. Tra xong chỉ mục, bạn còn phải quét bao xa?</li>
+</ul>
+</details>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-1-5-lab/03-moc-1-mini-log-dia.mjs</span>
+<details><summary><strong>Gợi ý nấc 2/3 — API cần dùng và bài cần ôn</strong></summary>
+<p>Dùng <code>fs.readdirSync</code>, <code>fs.appendFileSync</code>, <code>fs.readFileSync</code>, <code>fs.unlinkSync</code> và <code>Buffer.byteLength</code> (vị trí tính bằng byte, không phải ký tự). Ôn <a href="/courses/kafka/learn?lessonSlug=kafka-1-4-luu-tru">Bài 1.4</a> về segment, chỉ mục thưa, retention và <a href="/courses/kafka/learn?lessonSlug=kafka-1-1-topic-partition">Bài 1.1</a> về offset, <code>LEO</code>, lag.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Chương trình chính bên dưới đã in sẵn báo cáo. Năm hàm có TODO là phần của bạn, nên chạy ngay bây giờ sẽ dừng ở lỗi <code>TODO</code>.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// mini-log/mini-log.mjs</span>
 <span class="tok-comment">// MÔ PHỎNG thuần Node.js — không phải Kafka thật.</span>
 <span class="tok-comment">// Mốc dự án 1 (LabFlow): Tự viết Mini-Log lưu trên đĩa thật gồm nhiều partition,</span>
 <span class="tok-comment">// cắt segment tên 20 chữ số (.log + .index thưa), khởi động lại khôi phục từ đĩa,</span>
@@ -5474,26 +5468,10 @@ class DiskPartitionLog {
   }
 
   recoverFromDisk() {
-    const logFiles = fs.readdirSync(this.dir).filter((f) =&gt; f.endsWith('.log')).sort();
-    if (logFiles.length === 0) {
-      this.openSegment(0);
-      return;
-    }
-    this.segments = [];
-    let maxOffset = -1;
-    for (const file of logFiles) {
-      const base = Number(file.replace('.log', ''));
-      const logPath = path.join(this.dir, file);
-      const idxPath = path.join(this.dir, &#96;&#36;{pad20(base)}.index&#96;);
-      const content = fs.readFileSync(logPath, 'utf8');
-      const lines = content ? content.trim().split('&#92;n') : [];
-      for (const line of lines) {
-        const rec = JSON.parse(line);
-        if (rec.offset &gt; maxOffset) maxOffset = rec.offset;
-      }
-      this.segments.push({ base, logPath, idxPath, size: Buffer.byteLength(content, 'utf8') });
-    }
-    this.nextOffset = maxOffset + 1;
+    <span class="tok-comment">// TODO 1: liệt kê các tệp .log trong this.dir theo thứ tự tăng; chưa có tệp nào thì mở segment 0</span>
+    <span class="tok-comment">// TODO 2: với mỗi tệp, lấy baseOffset từ tên tệp, kích thước và offset lớn nhất bên trong</span>
+    <span class="tok-comment">// TODO 3: dựng lại this.segments và đặt this.nextOffset = offset lớn nhất + 1</span>
+    throw new Error('TODO 1-3: recoverFromDisk');
   }
 
   openSegment(base) {
@@ -5508,64 +5486,28 @@ class DiskPartitionLog {
   }
 
   append(key, payload) {
-    const offset = this.nextOffset++;
-    const line = JSON.stringify({ offset, key, payload }) + '&#92;n';
-    const len = Buffer.byteLength(line, 'utf8');
-    let active = this.segments[this.segments.length - 1];
-    if (active.size &gt; 0 &amp;&amp; active.size + len &gt; this.segmentBytes) {
-      active = this.openSegment(offset);
-    }
-    const pos = active.size;
-    fs.appendFileSync(active.logPath, line);
-    if (this.bytesSinceIndex &gt;= this.indexInterval) {
-      fs.appendFileSync(active.idxPath, &#96;&#36;{offset}:&#36;{pos}&#92;n&#96;);
-      this.bytesSinceIndex = 0;
-    }
-    active.size += len;
-    this.bytesSinceIndex += len;
-    return offset;
+    <span class="tok-comment">// TODO 4: cấp offset kế tiếp và ghi { offset, key, payload } thành một dòng JSON</span>
+    <span class="tok-comment">// TODO 5: mở segment mới (openSegment) khi segment đang ghi sắp vượt this.segmentBytes</span>
+    <span class="tok-comment">// TODO 6: ghi dòng đó, và chỉ ghi dòng chỉ mục thưa "offset:vị trí" sau mỗi this.indexInterval byte</span>
+    <span class="tok-comment">// TODO 7: cập nhật kích thước segment rồi trả về offset</span>
+    throw new Error('TODO 4-7: append');
   }
 
   logStartOffset() { return this.segments[0]?.base ?? 0; }
   logEndOffset() { return this.nextOffset; }
 
   readByOffset(target) {
-    if (target &lt; this.logStartOffset() || target &gt;= this.nextOffset) return null;
-    <span class="tok-comment">// Pha 1: tìm nhị phân segment có base lớn nhất &lt;= target</span>
-    let lo = 0, hi = this.segments.length - 1, idx = 0, segSteps = 0;
-    while (lo &lt;= hi) {
-      segSteps++;
-      const mid = (lo + hi) &gt;&gt; 1;
-      if (this.segments[mid].base &lt;= target) { idx = mid; lo = mid + 1; } else hi = mid - 1;
-    }
-    const seg = this.segments[idx];
-    <span class="tok-comment">// Pha 2: tìm nhị phân trong .index thưa rồi quét tuần tự đoạn ngắn</span>
-    const rows = fs.readFileSync(seg.idxPath, 'utf8').trim().split('&#92;n')
-      .filter(Boolean).map((l) =&gt; l.split(':').map(Number));
-    let ilo = 0, ihi = rows.length - 1, startPos = 0, idxSteps = 0;
-    while (ilo &lt;= ihi) {
-      idxSteps++;
-      const mid = (ilo + ihi) &gt;&gt; 1;
-      if (rows[mid][0] &lt;= target) { startPos = rows[mid][1]; ilo = mid + 1; } else ihi = mid - 1;
-    }
-    const buf = fs.readFileSync(seg.logPath).subarray(startPos).toString('utf8').trim().split('&#92;n');
-    let scanSteps = 0;
-    for (const line of buf) {
-      scanSteps++;
-      const rec = JSON.parse(line);
-      if (rec.offset === target) {
-        return { rec, segFile: path.basename(seg.logPath), segSteps, idxSteps, scanSteps };
-      }
-    }
-    return null;
+    <span class="tok-comment">// TODO 8: trả null khi target nằm ngoài [logStartOffset, logEndOffset)</span>
+    <span class="tok-comment">// TODO 9: pha 1, tìm nhị phân segment cuối cùng có base &lt;= target</span>
+    <span class="tok-comment">// TODO 10: pha 2, tìm nhị phân trong chỉ mục thưa rồi quét .log từ vị trí đó</span>
+    <span class="tok-comment">// TODO 11: trả về { rec, segFile, segSteps, idxSteps, scanSteps }</span>
+    throw new Error('TODO 8-11: readByOffset');
   }
 
   deleteOldestSegment() {
-    if (this.segments.length &lt;= 1) return null;
-    const old = this.segments.shift();
-    fs.unlinkSync(old.logPath);
-    fs.unlinkSync(old.idxPath);
-    return path.basename(old.logPath);
+    <span class="tok-comment">// TODO 12: không bao giờ xoá segment đang ghi; xoá cả hai tệp của segment cũ nhất</span>
+    <span class="tok-comment">// TODO 13: trả về tên tệp .log đã xoá. Offset nào phải đổi? (không cái nào)</span>
+    throw new Error('TODO 12-13: deleteOldestSegment');
   }
 }
 
@@ -5577,9 +5519,8 @@ class MiniTopicCluster {
     );
   }
   produce(key, payload) {
-    const p = toyHash(key) % this.partitions.length;
-    const offset = this.partitions[p].append(key, payload);
-    return { partition: p, offset };
+    <span class="tok-comment">// TODO 14: chọn partition từ key, ghi vào đó, trả về { partition, offset }</span>
+    throw new Error('TODO 14: produce');
   }
 }
 
@@ -5626,10 +5567,12 @@ try {
 } finally {
   if (!KEEP_DATA) fs.rmSync(DATA_DIR, { recursive: true, force: true });
 }</code></pre>
+</details>
 
-<pre><code class="language-bash">node chay/kafka-1-5-lab/03-moc-1-mini-log-dia.mjs</code></pre>
+<p>Viết xong các hàm thì chạy. Thêm <code>KEEP_DATA=1</code> nếu muốn giữ các tệp trong <code>tmp/kafka-1-5-lab/milestone1/</code> để mở ra xem.</p>
+<pre><code class="language-bash">node mini-log/mini-log.mjs</code></pre>
 
-<p>Output chạy thật (đo trên máy soạn — macOS arm64, Node v26.8.1; kết quả tất định trên mọi máy; lưu ý <code>toyHash</code> chỉ là hàm băm minh hoạ chứ không phải <code>murmur2</code> của client Java thật, nên trên Kafka thật <code>BK-04</code> có thể rơi vào số hiệu partition khác nhưng vẫn luôn gom chung một partition):</p>
+<p><strong>Kết quả tham khảo</strong> (lấy từ một lần chạy thật trước đó, Node.js, macOS arm64; dùng để so, số của bạn có thể khác ở chỗ có ghi chú):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 1 (LabFlow): Mini-Log lưu đĩa thật (segmentBytes=420B, indexInterval=180B) ===
 
@@ -5647,19 +5590,28 @@ try {
 4) Đo lag 2 consumer group độc lập trên P1:
    email-group:     committed=9 | LEO=9 | LAG=0
    analytics-group: committed=6 | LEO=9 | LAG=3</div>
+<p>Với cấu hình này kết quả là tất định. <code>toyHash</code> chỉ là hàm băm minh hoạ, không phải <code>murmur2</code> của client Java, nên Kafka thật có thể xếp <code>BK-04</code> vào partition khác nhưng mọi sự kiện của nó vẫn nằm chung một chỗ.</p>
+
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Đếm ký tự thay vì byte. Có chữ tiếng Việt là vị trí trong chỉ mục sai ngay.</li>
+  <li>Đặt tên segment mới là <code>0</code> thay vì offset của bản ghi đầu tiên trong nó.</li>
+  <li>Tính <code>LEO</code> từ số dòng còn lại. Sau retention con số đó bị hụt.</li>
+  <li>Xoá tệp <code>.log</code> mà bỏ quên tệp <code>.index</code> đi kèm.</li>
+</ul>
 
 <ol start="2">
   <li><strong>Diễn tập failover 3 broker thật trên máy bạn:</strong> Trên cụm Docker Compose 3 broker của Bài 1.2, tắt một broker (<code>docker stop kafka-2</code>), chạy <code>kafka-topics.sh --describe --topic labflow.bookings.m1</code> để thấy cột <code>Isr</code> co từ 3 còn 2 và partition từng do <code>2</code> làm leader tự chuyển sang một nút ISR khác, xác nhận gửi tin với <code>acks=all</code> vẫn thành công, rồi bật lại <code>docker start kafka-2</code> để xem <code>Isr</code> tự giãn lại đủ 3!</li>
-  <li><strong>Bổ sung tệp <code>.timeindex</code> cho Mini-Log Mốc 1:</strong> Mở rộng <code>03-moc-1-mini-log-dia.mjs</code> để mỗi bản ghi lưu thêm <code>timestamp</code> mili-giây (giống Kafka thêm từ bản 0.10), ghi các dòng thưa <code>timestamp:offset</code> vào <code>&lt;base&gt;.timeindex</code>, và viết hàm <code>findOffsetByTimestamp(ts)</code> — đúng cơ chế phía sau lệnh <code>--reset-offsets --to-datetime</code>!</li>
+  <li><strong>Bổ sung tệp <code>.timeindex</code> cho Mini-Log Mốc 1:</strong> Mở rộng <code>mini-log/mini-log.mjs</code> để mỗi bản ghi lưu thêm <code>timestamp</code> mili-giây (giống Kafka thêm từ bản 0.10), ghi các dòng thưa <code>timestamp:offset</code> vào <code>&lt;base&gt;.timeindex</code>, và viết hàm <code>findOffsetByTimestamp(ts)</code> — đúng cơ chế phía sau lệnh <code>--reset-offsets --to-datetime</code>!</li>
 </ol>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok">
   <ol>
     <li>Lưu và chạy tệp khởi đầu ở Mục 2 (<code>node chay/kafka-1-5-lab/01-khoi-dau-lab-1.mjs</code>) rồi đọc kỹ mọi con số hỏng trong 4 mục <code>FAIL</code> — đặc biệt là <code>lag=-3</code>, <code>quorum=2, chịu hỏng=0</code> và <code>mất bản ghi đã ACK=3/5</code>.</li>
-    <li>Sao chép <code>01-khoi-dau-lab-1.mjs</code> sang một tệp làm việc riêng và tự tay sửa cả 4 khối TODO cho tới khi đạt <code>4/4 PASS</code>. Thử đặt tạm <code>minInsyncReplicas: 3</code> rồi chạy lại để tận mắt thấy <code>bảo trì mất 1 broker ghi được=0/4</code>, sau đó trả về <code>2</code> (chỉ đối chiếu với 4 khối đã vá ở mục <code>✅ Lời giải tham khảo</code> sau khi tự làm xong).</li>
-    <li>Lưu và chạy Mini-Log Mốc 1 ở mục Thử thách thêm với ngưỡng segment nhỏ hơn: <code>SEGMENT_BYTES=250 node chay/kafka-1-5-lab/03-moc-1-mini-log-dia.mjs</code>. Xác nhận <code>labflow.bookings-1</code> cắt thành <code>3</code> segment, <code>offset=7</code> nằm trong <code>00000000000000000006.log</code>, và xoá segment cũ nhất đẩy <code>logStartOffset</code> lên <code>3</code> trong khi <code>LEO</code> giữ nguyên <code>9</code>. (Tuỳ chọn: thêm <code>KEEP_DATA=1</code> để mở xem tệp trong <code>tmp/kafka-1-5-lab/milestone1/</code>, xong nhớ xoá thư mục tạm đó.)</li>
-    <li>Đổi tên topic và chuỗi sự kiện trong bản sao của <code>03-moc-1-mini-log-dia.mjs</code> theo đúng đề tài cuối khoá bạn đã đăng ký, viết <code>docs/milestone-1-core-spec.md</code> kèm phép tính <code>retention.bytes</code> theo từng partition, kiểm chứng CLI trên cụm Kafka 4.4.0 ở máy mình, và gắn tag Git <code>milestone-1</code>.</li>
+    <li>Sao chép <code>01-khoi-dau-lab-1.mjs</code> sang một tệp làm việc riêng và tự tay sửa cả 4 khối TODO cho tới khi đạt <code>4/4 PASS</code>. Thử đặt tạm <code>minInsyncReplicas: 3</code> rồi chạy lại để tận mắt thấy <code>bảo trì mất 1 broker ghi được=0/4</code>, sau đó trả về <code>2</code> (rồi so báo cáo của bạn với bảng ở mục "Tự kiểm").</li>
+    <li>Hoàn thành Mini-Log Mốc 1 từ khung ở mục Thử thách thêm, rồi chạy với ngưỡng segment nhỏ hơn: <code>SEGMENT_BYTES=250 node mini-log/mini-log.mjs</code>. Xác nhận <code>labflow.bookings-1</code> cắt thành <code>3</code> segment, <code>offset=7</code> nằm trong <code>00000000000000000006.log</code>, và xoá segment cũ nhất đẩy <code>logStartOffset</code> lên <code>3</code> trong khi <code>LEO</code> giữ nguyên <code>9</code>. (Tuỳ chọn: thêm <code>KEEP_DATA=1</code> để mở xem tệp trong <code>tmp/kafka-1-5-lab/milestone1/</code>, xong nhớ xoá thư mục tạm đó.)</li>
+    <li>Đổi tên topic và chuỗi sự kiện trong <code>mini-log/mini-log.mjs</code> theo đúng đề tài cuối khoá bạn đã đăng ký, viết <code>docs/milestone-1-core-spec.md</code> kèm phép tính <code>retention.bytes</code> theo từng partition, kiểm chứng CLI trên cụm Kafka 4.4.0 ở máy mình, và gắn tag Git <code>milestone-1</code>.</li>
   </ol>
   <p><strong>Đạt khi:</strong> Bản sửa Lab 1 của bạn in ra <code>TỔNG KẾT LAB 1: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 1 = 10.0)</code>, lần chạy <code>SEGMENT_BYTES=250</code> xác nhận <code>segments=3</code> và <code>logStartOffset mới=3 | LEO giữ nguyên=9</code> trên P1, và kho dự án có đủ <code>mini-log/</code> + <code>docs/milestone-1-core-spec.md</code> + <code>docs/milestone-1-proof.txt</code> gắn tag <code>milestone-1</code>.</p>
 </div>

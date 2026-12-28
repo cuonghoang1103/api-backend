@@ -4493,7 +4493,7 @@ location = /_shadow_rooms {
 </div>
 
 <h3>2. Required tasks</h3>
-<p>Complete these <strong>five required tasks</strong> on your own before opening the reference solution:</p>
+<p>Complete these <strong>five required tasks</strong> on your own. Hints are in section 4 and pass criteria in section 6:</p>
 <ol>
   <li><strong>Expose all five Chapter 2 test-design flaws in the starter:</strong> Run <code>chay/perf-2-6-lab/01-naive-staging-plan-starter.mjs</code> and explain how each of the five flaws creates a false &ldquo;ALL GREEN&rdquo; sign-off: (a) skipping Smoke &amp; Soak (<code>POST /api/bookings</code> called 0 times while returning Soft HTTP 200 errors), (b) closed-model <code>c=4</code> self-throttling, (c) unrealistic route mix + 1-key 100% cache hit, (d) blended Global <code>p95</code> with no 4-layer gate or <code>BizCheck</code>, and (e) tiny uniform 400-row staging with 0 ms RTT and hidden config drift.</li>
   <li><strong>Build the log-to-profile extractor and lock the 4-layer Test Charter:</strong> Parse a peak Nginx access log (<code>sample-labflow-v2-peak.log</code>), strip noise (<code>/api/health</code>, static assets, bot <code>404</code>s), normalize <code>/api/rooms/:id</code>, compute READ/AUTH/WRITE mix, think time, and Zipf top-20% skew. Lock a 4-layer gate <em>before running</em>, explicitly stating the <strong>measurement vantage point &amp; RTT budget</strong> (where latency is measured — client-side over the ~24 ms WAN proxy vs. server-side — and whether network RTT sits inside or outside the SLO budget; in this lab, the <code>50 / 45 / 70 ms</code> targets are client-side budgets <em>including</em> ~24 ms WAN RTT): L1 Validity (<code>dropped=0</code>, <code>sent &gt;= 90 RPS</code>), L2 Correctness (<code>BizCheck = 100%</code>), L3 Per-Endpoint SLO (<code>rooms/:id &lt;= 50 ms</code>, <code>search &lt;= 45 ms</code>, <code>bookings &lt;= 70 ms</code>, <code>Err &lt;= 1%</code>), and L4 Guardrail (<code>ELD_p99 &lt;= 25 ms</code>, where <strong>ELD = Event Loop Delay</strong> measures how long Node.js&rsquo;s single-threaded event loop is stalled by synchronous work via the built-in <code>perf_hooks.monitorEventLoopDelay({ resolution: 10 })</code>; <code>25 ms</code> is a threshold chosen specifically for this lab, not a universal standard). Gate everything behind a Smoke check that stops on <code>NO-GO</code>.</li>
@@ -4545,14 +4545,65 @@ Naive Verdict : "ALL GREEN — SHIP LABFLOW v2.0 FOR REGISTRATION WEEK!"
 
 <p><strong>Read the crime scene line by line:</strong> That single run boasted <code>14,115 RPS</code> and <code>Global_p95 = 0.48 ms</code> — yet <code>POST /api/bookings</code> (the core revenue/registration action!) was called <strong>0 times</strong> and was returning <code>{ ok: false }</code> with HTTP 200; <code>GET /api/rooms/search</code> was called <strong>0 times</strong>; <code>room/1</code> hit memory cache <strong>100.0%</strong> of the time; the database had only <strong>400 rows</strong>; and loopback <code>127.0.0.1</code> hid every millisecond of WAN RTT and TCP handshake overhead.</p>
 
-<h3>4. Three-tier hints (open one tier at a time)</h3>
-<p>Attempt the design yourself first. Read Tier 1 if stuck on direction, Tier 2 for architecture, and Tier 3 only when close to coding.</p>
+<h3>4. Hints in three steps (open one at a time)</h3>
+<p>Try your own design first. Open step 1 if you do not know where to start, step 2 for the structure, and step 3 for a code frame.</p>
 
-<div class="lz-stack">
-  <div class="lz-layer"><span class="lz-k">Tier 1 · Direction</span><span class="lz-v">Never start by tuning code — start by fixing the <strong>test plan</strong>. Extract the real endpoint ratios and room-ID skew from peak Nginx logs (stripping <code>/api/health</code>, static files, and bot <code>404</code>s). Write a 4-layer Test Charter before touching the server, then put a 7-route <strong>Smoke test</strong> (checking both HTTP status and JSON <code>ok === true</code>) right at the gate so broken routes fail in milliseconds.</span></div>
-  <div class="lz-layer"><span class="lz-k">Tier 2 · Structure</span><span class="lz-v">Put both a 400-row uniform database and a 160,000-row skewed database (45% of rows in <code>room_id = 1</code>, 90% <code>confirmed</code>) inside your API subprocess on <code>:19711</code>, and sit a Node <code>net.createServer</code> WAN delay proxy (+12 ms each way &asymp; 24 ms RTT) in front on <code>:19712</code>. In your open-model runner, enforce a <code>maxVUs</code> cap that counts <code>dropped</code> arrivals, measure <code>performance.now() - intended</code>, and evaluate all 4 gate layers (L1 Validity, L2 BizCheck, L3 Per-Endpoint SLO, L4 <code>ELD_p99</code>) on every run.</span></div>
-  <div class="lz-layer"><span class="lz-k">Tier 3 · Near solution</span><span class="lz-v">Run 5 scenarios at 100 RPS Open: (A) 400-row direct staging (proves false green), (B) 160k + WAN with <code>maxVUs=4</code> (proves L1 <code>INVALID</code> when arrivals drop), (C) 160k + WAN with <code>gzip-9</code>/debug drift and only single-column indexes (fails L3 SLO &amp; L4 ELD), (D) <code>FIX 1</code> switching to prod config parity (<code>gzip-1</code>, no debug spam &rarr; <code>Book95</code> drops to <code>55.0 ms</code> in the compressed sample, though still far too few samples to sign off Tier 0, while <code>Srch95</code> &amp; <code>ELD99</code> still fail), and (E) <code>FIX 2</code> adding <code>CREATE INDEX idx_bookings_room_status_created ON bookings(room_id, status, created_at DESC)</code> (removes <code>USE TEMP B-TREE FOR ORDER BY</code>, passes 4/4 layers in the mechanism demo). Follow with a 5-window Soak leak check on <code>:19713</code> and a Breakpoint ramp with a separate safety-cutoff <code>abortOnFail</code>.</span></div>
-</div>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<p>Never start by tuning code — start by fixing the <strong>test plan</strong>. Extract the real endpoint ratios and room-ID skew from peak Nginx logs (stripping <code>/api/health</code>, static files, and bot <code>404</code>s). Write a 4-layer Test Charter before touching the server, then put a 7-route <strong>Smoke test</strong> (checking both HTTP status and JSON <code>ok === true</code>) right at the gate so broken routes fail in milliseconds.</p>
+</details>
+
+<details><summary><strong>Hint 2 of 3 — APIs and lessons to reread</strong></summary>
+<p>Put both a 400-row uniform database and a 160,000-row skewed database (45% of rows in <code>room_id = 1</code>, 90% <code>confirmed</code>) inside your API subprocess on <code>:19711</code>, and sit a Node <code>net.createServer</code> WAN delay proxy (+12 ms each way &asymp; 24 ms RTT) in front on <code>:19712</code>. In your open-model runner, enforce a <code>maxVUs</code> cap that counts <code>dropped</code> arrivals, measure <code>performance.now() - intended</code>, and evaluate all 4 gate layers (L1 Validity, L2 BizCheck, L3 Per-Endpoint SLO, L4 <code>ELD_p99</code>) on every run.</p>
+<p>Useful pieces: <code>performance.now()</code>, <code>setTimeout</code>, <code>monitorEventLoopDelay</code>, an <code>http.Agent</code> with keep-alive. Reread <a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-1-loai-test">Lesson 2.1</a> for smoke, soak and breakpoint, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-2-mo-dong">Lesson 2.2</a> for the open model, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-3-kich-ban">Lesson 2.3</a> for the log, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-4-tieu-chi">Lesson 2.4</a> for the four layers and <a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-5-moi-truong">Lesson 2.5</a> for parity.</p>
+</details>
+
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>Save this frame as <code>scripts/suite-m2.mjs</code>. It stops at the first <code>TODO</code>. You also need the API under test and the delay proxy from step 2.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// scripts/suite-m2.mjs — frame</span>
+import { readFileSync } from 'node:fs';
+
+<span class="tok-comment">// Lock these numbers before the first run. Do not change them after you see a result.</span>
+const CHARTER = {
+  targetRps: 100,
+  roomP95: null, searchP95: null, bookP95: null, <span class="tok-comment">// TODO 0: milliseconds, measured where?</span>
+  maxErrPct: null, minBizPct: null, eldP99: null, <span class="tok-comment">// TODO 0</span>
+};
+
+<span class="tok-comment">// TODO 1: from the log to { mix, thinkTime, roomSkew }. What is noise? How do you group /api/rooms/17?</span>
+function readProfile(logText) {
+  throw new Error('TODO 1: readProfile');
+}
+
+<span class="tok-comment">// TODO 2: call every route once. Return GO or NO-GO. A 200 with ok:false is a failure</span>
+async function smoke(baseUrl) {
+  throw new Error('TODO 2: smoke');
+}
+
+async function runOpenMixed(baseUrl, profile, { targetRps, seconds, maxVUs }) {
+  const intervalMs = 1000 / targetRps;
+  const t0 = performance.now();
+  for (let i = 0; i &lt; targetRps * seconds; i++) {
+    const intended = t0 + i * intervalMs; <span class="tok-comment">// the moment at which this request SHOULD leave</span>
+    <span class="tok-comment">// TODO 3a: wait until that moment, not until the last answer</span>
+    <span class="tok-comment">// TODO 3b: all VUs are busy: what do you count?</span>
+    <span class="tok-comment">// TODO 3c: from which moment do you measure the latency?</span>
+    <span class="tok-comment">// TODO 3d: keep times per route, and count wrong bodies</span>
+    throw new Error('TODO 3: runOpenMixed at ' + intended);
+  }
+}
+
+<span class="tok-comment">// TODO 4: INVALID, PASS or FAIL. Which layer do you check first, and why?</span>
+function judge(run) {
+  throw new Error('TODO 4: judge');
+}
+
+<span class="tok-comment">// TODO 5: soak in five windows. Print the free pool slots and the size of the audit list after each one</span>
+<span class="tok-comment">// TODO 6: breakpoint in steps. Use one limit for the SLO and a higher one that stops the run</span>
+
+const profile = readProfile(readFileSync('sample-labflow-v2-peak.log', 'utf8'));
+if ((await smoke(process.env.BASE_URL)) !== 'GO') process.exit(1);
+console.log(judge(await runOpenMixed(process.env.BASE_URL, profile, { targetRps: CHARTER.targetRps, seconds: 1.5, maxVUs: 60 })));</code></pre>
+</details>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — Trusting a &ldquo;green&rdquo; small-staging run or a Blended Global <code>p95</code> without <code>BizCheck</code>.</strong> In Stage 3 below, the exact same 100 RPS mixed workload passes easily on 400-row direct staging (<code>Srch95 = 3.1 ms</code>, <code>Book95 = 13.1 ms</code>) yet collapses on 160,000 skewed rows over 24 ms WAN RTT (<code>Srch95 = 61.4 ms</code>, <code>Book95 = 83.5 ms</code> — both breaking SLO). Worse, notice in Row C that <code>Global95</code> is only <code>58.3 ms</code> while Tier-0 <code>POST /api/bookings</code> is already at <code>83.5 ms</code>, and in Stage 2 <code>POST /api/bookings</code> returned HTTP <code>200</code> with <code>{ ok: false }</code>! Without production-like data skew, per-endpoint thresholds, and response-body checks, broken launches sail right past your gate (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-4-tieu-chi">Lesson 2.4</a> &amp; <a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-5-moi-truong">2.5</a>).</p></div>
 
@@ -4573,38 +4624,26 @@ Naive Verdict : "ALL GREEN — SHIP LABFLOW v2.0 FOR REGISTRATION WEEK!"
   </tbody>
 </table>
 
-<h3>✅ Reference solution (read only after trying)</h3>
-<h4>Part 1 — Full Chapter 2 workflow: Log &rarr; Charter &rarr; Smoke &rarr; Open Parity Load &rarr; Soak &rarr; Breakpoint (<code>02-log-to-charter-and-suite-solution.mjs</code>)</h4>
-<p>This script uses Node.js built-ins only (no npm packages) and runs all five stages in ~18 seconds across three local ports (<code>19711</code> API, <code>19712</code> WAN ~24 ms RTT proxy, <code>19713</code> Soak server):</p>
+<h3>✅ Self-check: requirements, pass criteria and common mistakes</h3>
+<p>LabFlow is your own project, so this lesson gives you requirements, reference numbers and hints, not a finished solution. Your proof is a run on your machine that meets the criteria below.</p>
 
-<pre><code class="language-javascript">// chay/perf-2-6-lab/02-log-to-charter-and-suite-solution.mjs (core 4-layer open gate excerpt)
-for (let i = 0; i &lt; totalSched; i++) {
-  const intended = t0 + i * intervalMs;
-  const wait = intended - performance.now();
-  if (wait &gt; 1.5) await new Promise((r) =&gt; setTimeout(r, Math.floor(wait)));
-  const step = pickStep(); // weighted route mix + Zipf roomId extracted from peak log
-  if (activeVUs &gt;= maxVUs) { dropped++; continue; } // Lesson 2.2: detect VU starvation!
-  activeVUs++;
-  sent++;
-  inflight.push(callJson(port, step.path, step.method, agent).then((res) =&gt; {
-    activeVUs--;
-    const trueMs = performance.now() - intended; // open-model response time
-    const isBizOk = res.status &gt;= 200 &amp;&amp; res.status &lt; 300 &amp;&amp; res.json &amp;&amp; res.json.ok === true;
-    // record per-route OK latencies &amp; business failures
-  }));
-}
-// Pre-locked 4-Layer Charter Gate (Lesson 2.4):
-const l1Valid   = dropped === 0 &amp;&amp; sentRps &gt;= targetRps * 0.90;
-const l2Correct = bizPct === 100;
-const l3Slo     = errPct &lt;= 1.0 &amp;&amp; roomP95 &lt;= 50 &amp;&amp; searchP95 &lt;= 45 &amp;&amp; bookP95 &lt;= 70;
-const l4Guard   = adm.eldP99Ms &lt;= 25;
-const verdict   = !l1Valid ? 'INVALID' : (l2Correct &amp;&amp; l3Slo &amp;&amp; l4Guard ? 'PASS' : 'FAIL');</code></pre>
+<h4>Part 1 — The whole Chapter 2 workflow in one script</h4>
+<table>
+  <thead><tr><th>Stage</th><th>Requirement</th><th>Pass when</th></tr></thead>
+  <tbody>
+    <tr><td>1. Profile</td><td>Read the peak log, remove noise, group URLs.</td><td><code>/api/health</code> is gone, <code>GET /api/rooms/:id</code> is about 40% of the traffic, and the top 20% of the rooms get about 84% of the views.</td></tr>
+    <tr><td>2. Smoke</td><td>Check all seven routes before any load.</td><td>The broken build gives <code>NO-GO</code>. The repaired build gives <code>7/7</code> and <code>GO</code>.</td></tr>
+    <tr><td>3. Load</td><td>Run the same 100 RPS plan in five scenarios.</td><td>A <code>PASS</code> (false green), B <code>INVALID</code>, C <code>FAIL</code>, D <code>FAIL</code>, E <code>PASS</code>.</td></tr>
+    <tr><td>4A. Soak</td><td>Five windows, before and after the leak fix.</td><td>Before: free slots fall to 0 and <code>503</code> appears. After: <code>PoolFree=8/8</code> and <code>Leaked=0</code> in every window.</td></tr>
+    <tr><td>4B. Breakpoint</td><td>Raise the load step by step and stop safely.</td><td>The report names the last step that meets the SLO, the step that stopped the run, and 70% of the first number.</td></tr>
+  </tbody>
+</table>
 
-<pre><code class="language-bash">node chay/perf-2-6-lab/02-log-to-charter-and-suite-solution.mjs</code></pre>
+<p>Write <code>scripts/suite-m2.mjs</code> and run it against your own API or a small mock:</p>
+<pre><code class="language-bash">node scripts/suite-m2.mjs</code></pre>
 
-<p>Real output measured on the authoring machine (macOS arm64, Node v26.8.1, one run — your machine will differ):</p>
-<div class="out">=== Lab 2.6 Reference Solution — End-to-End Chapter 2 Test Design &amp; Parity Audit ===
-Env: darwin arm64 | Node v26.8.1 | Ports: API :19711, WAN Proxy :19712 (~24ms RTT), Soak :19713
+<p><strong>Reference result</strong> (from an earlier real run, Node.js, macOS arm64; use it to compare, your numbers may differ where the note says so):</p>
+<div class="out">Env: darwin arm64 | Node v26.8.1 | Ports: API :19711, WAN Proxy :19712 (~24ms RTT), Soak :19713
 
 --- [Stage 1] Workload Profile Extracted from Peak Nginx Log (Lesson 2.3) ---
   Log lines=2295 | Noise filtered=740 (32.2%) | Kept=1555
@@ -4725,7 +4764,7 @@ E. FIX 2 (+composite index)    | 150/0    |     37ms | 27.3ms | 28.1ms | 49.9ms 
     <tr><td><strong>E. FIX 2</strong> (+ composite index)</td><td>150 / 0</td><td><strong>28.1 ms</strong></td><td><strong>49.9 ms*</strong></td><td><strong>12.70 ms</strong></td><td><strong>PASS (4/4 layers, mechanism demo)</strong></td></tr>
   </tbody>
 </table>
-<p><em>*Compressed-window sample-size warning:</em> Each Stage 3 run lasts only <code>1.5 s</code> (<code>150</code> total requests). At the peak log&rsquo;s <code>6.5%</code> write share (<code>~10</code> writes; ~18 in script 02&rsquo;s 12% write weight), <code>Book95</code> has far too few samples — nowhere near the Rule-of-3 floor (<code>3 / 0.01 = 300</code> requests for a <code>&lt; 1%</code> error budget) — so treat <code>Book95</code> (<code>83.5 &rarr; 55.0 &rarr; 49.9 ms</code>) strictly as a <strong>mechanism illustration</strong>, never as statistical proof that Tier 0 &ldquo;passed&rdquo; from a 1.5-second window.</p>
+<p><em>*Compressed-window sample-size warning:</em> Each Stage 3 run lasts only <code>1.5 s</code> (<code>150</code> total requests). At the peak log&rsquo;s <code>6.5%</code> write share (<code>~10</code> writes; ~18 with the 12% write weight of the reference run), <code>Book95</code> has far too few samples — nowhere near the Rule-of-3 floor (<code>3 / 0.01 = 300</code> requests for a <code>&lt; 1%</code> error budget) — so treat <code>Book95</code> (<code>83.5 &rarr; 55.0 &rarr; 49.9 ms</code>) strictly as a <strong>mechanism illustration</strong>, never as statistical proof that Tier 0 &ldquo;passed&rdquo; from a 1.5-second window.</p>
 
 <p><strong>Four honest engineering takeaways you must be able to defend:</strong></p>
 <ol>
@@ -4761,77 +4800,59 @@ Env: darwin arm64 | Node v26.8.1
 
 <p>All three cross-checks reinforce Chapter 2 directly: (1) On real Redis 8 (<code>2 MB allkeys-lru</code>), hammering <code>room:1</code> produces <code>99.8%</code> hits and <code>DBSIZE=1</code> (hiding the database), Uniform <code>1..800</code> triggers an eviction storm (<code>+320</code> evictions, <code>14.8%</code> hit), while realistic Zipf 80/20 reveals the true bimodal latency (<code>p50 = 0.12 ms</code> on cache hits vs. <code>p95 = 2.92 ms</code> on misses, with only <code>9</code> evictions). (2) On a slow 50 ms server capped at ~100 RPS, at <strong>150 scheduled open RPS</strong> (above the server&rsquo;s ceiling) the server rejects <code>24.9%</code> (<code>56/225</code>) and queues to <code>MaxQ = 20</code>; by contrast, closed <code>ab -c 6</code> waits for each reply before sending the next so it only self-pushes <code>89.34 RPS</code> (below the ~100 RPS cap) and reports <strong>0 errors</strong> with <code>MaxQ = 1</code> — note these are <em>two different offered load levels</em> (~89 vs. 150 RPS), so do not compare their <code>p95</code> values directly. (3) Adding ~24 ms WAN RTT lifts <code>p95</code> from <code>6.8 &rarr; 34.2 ms</code> and quadruples <code>PeakInFl</code> (<code>1 &rarr; 4</code>, tracking Little&rsquo;s Law <code>L = &lambda; &times; W</code> from <a href="/courses/performance-load-testing/learn?lessonSlug=perf-1-2-thong-luong">Lesson 1.2</a>); disabling Keep-Alive forces <strong>120 new TCP handshakes</strong> (a <strong>30&times;</strong> jump over <code>4</code>) and adds another ~12 ms to <code>p95</code>.</p>
 
-<h4>Grafana k6 weighted-mix script matching the 7-route log profile (preview for Chapters 3 &amp; 4)</h4>
-<p><em>(This script is not executed in this lesson — it requires installing <code>k6</code>; it translates the exact 7-route log ratios from Stage 1 into a single weighted <code>constant-arrival-rate</code> dispatcher at 100 RPS and separates SLO thresholds from harsher safety-cutoff <code>abortOnFail</code> thresholds — <strong>SLO breach &ne; abort</strong>, matching the mechanism demonstrated in <code>02-log-to-charter-and-suite-solution.mjs</code> above.)</em></p>
-<pre><code class="language-javascript">// labflow-m2-suite.js — Chapter 2 Test Charter in Grafana k6 (7-route log mix + SLO != abort)
+<h4>Part 3 — The same plan as a k6 script (a first look at Chapters 3 and 4)</h4>
+<p><em>(k6 was not run while writing this lesson. Check your script with <code>k6 inspect k6/m2-suite.js</code>, then start with 30 seconds before you try 15 minutes.)</em></p>
+<ul>
+  <li>Use the seven routes and weights from your own log.</li>
+  <li>One iteration sends one request, so 100 iterations per second are 100 RPS.</li>
+  <li>A slow server must not lower the arrival rate.</li>
+  <li>Breaking the SLO makes the run red. Only a much worse result stops the run early.</li>
+</ul>
+<details><summary><strong>Hint — k6 frame with TODOs</strong></summary>
+<pre><code class="language-javascript"><span class="tok-comment">// k6/m2-suite.js — frame</span>
 import http from 'k6/http';
 import { check } from 'k6';
 import { SharedArray } from 'k6/data';
 
-// Precomputed Zipf room IDs (45% room 1, 35% rooms 2..20, 20% rooms 21..100)
-const roomIds = new SharedArray('zipf_rooms', () =&gt; {
-  const arr = [];
-  for (let i = 0; i &lt; 450; i++) arr.push(1);
-  for (let i = 0; i &lt; 350; i++) arr.push(2 + (i % 19));
-  for (let i = 0; i &lt; 200; i++) arr.push(21 + (i % 80));
-  return arr;
-});
+const BASE = __ENV.TARGET_URL || 'http://127.0.0.1:19712';
+
+<span class="tok-comment">// TODO 1: room ids with the skew from your log. A few rooms get most of the views</span>
+const roomIds = new SharedArray('rooms', () =&gt; []);
 
 export const options = {
   scenarios: {
-    peak_mix_100rps: {
-      executor: 'constant-arrival-rate',
-      rate: 100, timeUnit: '1s', duration: '15m', // 1 HTTP req/iter =&gt; true 100 RPS
-      preAllocatedVUs: 50, maxVUs: 250,
+    peak_mix: {
+      executor: null, <span class="tok-comment">// TODO 2: which executor keeps 100 new requests per second, even when the server is slow?</span>
       exec: 'weightedMixFlow',
+      <span class="tok-comment">// TODO 3: rate, duration, preAllocatedVUs and maxVUs. Estimate the VUs with L = rate x latency</span>
     },
   },
   thresholds: {
-    dropped_iterations: ['count==0'], // L1 Validity (no VU starvation)
-    checks: ['rate==1.0'],            // L2 Correctness (catches Soft HTTP 200)
-    // L3 Per-Endpoint SLOs (client-side over WAN ~24ms RTT — FAIL gate at end, do NOT abort)
-    'http_req_duration{endpoint:room_detail,expected_response:true}': ['p(95)&lt;50'],
-    'http_req_duration{endpoint:room_search,expected_response:true}': ['p(95)&lt;45'],
-    'http_req_duration{endpoint:bookings,expected_response:true}': [
-      'p(95)&lt;70', // SLO threshold (no abortOnFail)
-      { threshold: 'p(95)&lt;120', abortOnFail: true, delayAbortEval: '30s' }, // Safety cutoff (SLO breach != abort)
-    ],
-    http_req_failed: [
-      'rate&lt;0.01', // Error SLO (1% — records FAIL without killing ramp early)
-      { threshold: 'rate&lt;0.05', abortOnFail: true, delayAbortEval: '30s' }, // Safety cutoff (5% — aborts to protect staging)
-    ],
+    <span class="tok-comment">// TODO 4: layer 1 (nothing dropped) and layer 2 (every body correct)</span>
+    <span class="tok-comment">// TODO 5: layer 3, one p95 for each important route, using the endpoint tag</span>
+    <span class="tok-comment">// TODO 6: a second, higher limit with abortOnFail and delayAbortEval</span>
   },
 };
 
-const BASE = __ENV.TARGET_URL || 'http://127.0.0.1:19712';
-
-// Exact 7-route weights from Stage 1 peak Nginx log:
-// rooms/:id 39.9% | login 12.9% | rooms 12.9% | search 12.9% | / 8.6% | bookings 6.5% | bookings/me 6.3% (6.5% rounded)
 export function weightedMixFlow() {
-  const r = Math.random();
-  const id = roomIds[Math.floor(Math.random() * roomIds.length)];
-  let res;
-  if (r &lt; 0.399) {
-    res = http.get(&#96;&#36;{BASE}/api/rooms/&#36;{id}&#96;, { tags: { endpoint: 'room_detail' } });
-  } else if (r &lt; 0.528) {
-    res = http.post(&#96;&#36;{BASE}/api/auth/login&#96;, null, { tags: { endpoint: 'auth_login' } });
-  } else if (r &lt; 0.657) {
-    res = http.get(&#96;&#36;{BASE}/api/rooms&#96;, { tags: { endpoint: 'room_list' } });
-  } else if (r &lt; 0.786) {
-    res = http.get(&#96;&#36;{BASE}/api/rooms/search?roomId=&#36;{id}&amp;status=confirmed&#96;, { tags: { endpoint: 'room_search' } });
-  } else if (r &lt; 0.872) {
-    res = http.get(&#96;&#36;{BASE}/&#96;, { tags: { endpoint: 'home' } });
-  } else if (r &lt; 0.937) {
-    res = http.post(&#96;&#36;{BASE}/api/bookings?roomId=&#36;{id}&#96;, null, { tags: { endpoint: 'bookings' } });
-  } else {
-    res = http.get(&#96;&#36;{BASE}/api/bookings/me&#96;, { tags: { endpoint: 'bookings_me' } });
-  }
-  check(res, { 'biz ok': (x) =&gt; x.status === 200 &amp;&amp; x.json('ok') === true });
+  <span class="tok-comment">// TODO 7: choose one of the seven routes by weight, and tag the request</span>
+  <span class="tok-comment">// TODO 8: check the status AND ok === true in the body</span>
+  throw new Error('TODO');
 }</code></pre>
+</details>
+
+<h4>Common mistakes</h4>
+<ul>
+  <li>Starting the clock when the request leaves. In an open model the clock starts at the planned time, or the waiting time disappears.</li>
+  <li>Reading a run with dropped requests as PASS. It is <code>INVALID</code>: the plan was not carried out.</li>
+  <li>Fixing the configuration and the index in one run. Then you cannot say which change helped.</li>
+  <li>Trusting the p95 of a route that was called ten times. Collect at least 300 requests before you sign off.</li>
+  <li>Using the same limit for the SLO and for the emergency stop. The run ends before you see where the system breaks.</li>
+</ul>
 
 <h3>🚀 Stretch challenges</h3>
 <ul>
-  <li><strong>Stretch 1 — Prove Poisson micro-bursts on top of Stage 3:</strong> In <code>02-log-to-charter-and-suite-solution.mjs</code>, replace the constant inter-arrival spacing <code>i * intervalMs</code> in <code>runOpenMixed</code> with exponential Poisson gaps (<code>-Math.log(1 - rng()) * intervalMs</code>) at the same average 100 RPS. Compare <code>Srch95</code> and <code>Book95</code> against steady spacing — notice how random clustering pushes tail latency up even when average RPS is identical (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-2-mo-dong">Lesson 2.2</a>).</li>
+  <li><strong>Stretch 1 — Prove Poisson micro-bursts on top of Stage 3:</strong> In your <code>scripts/suite-m2.mjs</code>, replace the constant inter-arrival spacing <code>i * intervalMs</code> in <code>runOpenMixed</code> with exponential Poisson gaps (<code>-Math.log(1 - rng()) * intervalMs</code>) at the same average 100 RPS. Compare <code>Srch95</code> and <code>Book95</code> against steady spacing — notice how random clustering pushes tail latency up even when average RPS is identical (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-2-mo-dong">Lesson 2.2</a>).</li>
   <li><strong>Stretch 2 — Run the skewed 160k query plan on real PostgreSQL 14:</strong> Using <code>cong-cu/pg-tam.mjs</code> from <a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-3-cai-lab">Lesson 0.3</a>, load 160,000 skewed rows into PostgreSQL 14, run <code>ANALYZE bookings;</code>, inspect <code>pg_stats</code> for <code>most_common_vals</code> on <code>room_id</code>, and compare <code>EXPLAIN (ANALYZE, BUFFERS)</code> before and after creating <code>idx_bookings_room_status_created</code>.</li>
   <li><strong>Stretch 3 — Add Rule-of-3 sample-size gating to Layer 1:</strong> In <code>runOpenMixed</code>, add a check that Tier-0 <code>POST /api/bookings</code> receives at least <code>300</code> requests (<code>3 / 0.01</code> for 95% confidence on a <code>&lt; 1%</code> error budget from <a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-4-tieu-chi">Lesson 2.4</a>). Observe how a 1.5-second window flags <code>INSUFFICIENT_SAMPLES</code> for Tier 0, proving why real staging sign-offs need longer steady-state runs.</li>
 </ul>
@@ -4898,15 +4919,15 @@ export function weightedMixFlow() {
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
 <li>Run the starter <code>node chay/perf-2-6-lab/01-naive-staging-plan-starter.mjs</code>. Note how <code>Global_p95 = 0.48 ms</code> hides <code>POST /api/bookings called=0</code>, <code>GET /api/rooms/search called=0</code>, <code>cacheHit=100.0%</code>, and the 400-row staging database.</li>
-<li>Run the full Chapter 2 reference suite <code>node chay/perf-2-6-lab/02-log-to-charter-and-suite-solution.mjs</code>. Trace all five stages: raw <code>/api/health</code> noise removal in Stage 1, Smoke catching Soft HTTP 200 in Stage 2, the 5-row progression <code>A (false green) &rarr; B (INVALID) &rarr; C (FAIL) &rarr; D (FIX 1 still FAIL) &rarr; E (FIX 2 PASS)</code> in Stage 3, the Window-5 pool exhaustion in Stage 4A, and the <code>abortOnFail</code> safe target in Stage 4B.</li>
+<li>Run your own suite <code>node scripts/suite-m2.mjs</code> and compare it with the reference result in section 6. Check all five stages: raw <code>/api/health</code> noise removal in Stage 1, Smoke catching Soft HTTP 200 in Stage 2, the 5-row progression <code>A (false green) &rarr; B (INVALID) &rarr; C (FAIL) &rarr; D (FIX 1 still FAIL) &rarr; E (FIX 2 PASS)</code> in Stage 3, the Window-5 pool exhaustion in Stage 4A, and the <code>abortOnFail</code> safe target in Stage 4B.</li>
 <li>Run the independent cross-check <code>node chay/perf-2-6-lab/03-redis-zipf-and-network-parity.mjs</code> (requires <code>cong-cu/redis-tam.mjs</code> from Lesson 0.3, local Redis, and <code>ab</code>). Compare Redis <code>+Evict</code> across Constant/Uniform/Zipf, closed <code>ab</code> vs. open 150 RPS, and <code>NewTCP</code> with Keep-Alive ON vs. OFF over ~24 ms WAN RTT.</li>
-<li>Experiment: in <code>02-log-to-charter-and-suite-solution.mjs</code>, tighten the locked Charter threshold for <code>searchP95</code> from <code>45</code> to <code>15</code> ms (below the ~24 ms WAN RTT!) and re-run to confirm Row E flips from <code>PASS</code> to <code>FAIL</code> — proving why every Test Charter must state where latency is measured and whether WAN RTT sits inside or outside the SLO budget (then restore <code>45</code>).</li>
+<li>Experiment: in your <code>scripts/suite-m2.mjs</code>, tighten the locked Charter threshold for <code>searchP95</code> from <code>45</code> to <code>15</code> ms (below the ~24 ms WAN RTT!) and re-run to confirm Row E flips from <code>PASS</code> to <code>FAIL</code> — proving why every Test Charter must state where latency is measured and whether WAN RTT sits inside or outside the SLO budget (then restore <code>45</code>).</li>
 <li>Create <code>docs/m2-test-charter-and-parity.md</code> and <code>manifests/m2-test-plan-report.json</code> in your course project repository, append your Chapter 2 measurements to <code>perf-log.md</code>, and tag the commit <code>milestone-2</code>.</li>
 </ol>
 <pre><code class="language-bash">node chay/perf-2-6-lab/01-naive-staging-plan-starter.mjs
-node chay/perf-2-6-lab/02-log-to-charter-and-suite-solution.mjs
+node scripts/suite-m2.mjs
 node chay/perf-2-6-lab/03-redis-zipf-and-network-parity.mjs</code></pre>
-<p><strong>Done when:</strong> All three scripts exit with code <code>0</code> on your machine; <code>02-log-to-charter-and-suite-solution.mjs</code> prints <code>Smoke BEFORE =&gt; NO-GO</code>, <code>B =&gt; INVALID</code>, <code>C/D =&gt; FAIL</code>, <code>E =&gt; PASS (4/4 layers)</code>, <code>Soak AFTER =&gt; PASS</code>, and <code>overall_verdict: "PASS"</code>; and your project repo has <code>docs/m2-test-charter-and-parity.md</code> tagged <code>milestone-2</code>.</p></div>
+<p><strong>Done when:</strong> All three scripts exit with code <code>0</code> on your machine; your <code>scripts/suite-m2.mjs</code> prints <code>Smoke BEFORE =&gt; NO-GO</code>, <code>B =&gt; INVALID</code>, <code>C/D =&gt; FAIL</code>, <code>E =&gt; PASS (4/4 layers)</code>, <code>Soak AFTER =&gt; PASS</code>, and <code>overall_verdict: "PASS"</code>; and your project repo has <code>docs/m2-test-charter-and-parity.md</code> tagged <code>milestone-2</code>.</p></div>
 
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
@@ -4978,7 +4999,7 @@ node chay/perf-2-6-lab/03-redis-zipf-and-network-parity.mjs</code></pre>
 </div>
 
 <h3>2. Yêu cầu bắt buộc</h3>
-<p>Hãy tự tay hoàn thành <strong>năm yêu cầu bắt buộc</strong> sau trước khi đọc lời giải tham khảo:</p>
+<p>Hãy tự tay hoàn thành <strong>năm yêu cầu bắt buộc</strong> sau. Gợi ý nằm ở mục 4, tiêu chí đạt nằm ở mục 6:</p>
 <ol>
   <li><strong>Vạch trần đủ 5 lỗi thiết kế Chương 2 ở mã khởi đầu:</strong> Chạy <code>chay/perf-2-6-lab/01-naive-staging-plan-starter.mjs</code> và giải thích vì sao năm lỗ hổng tạo ra kết luận &ldquo;ALL GREEN&rdquo; giả tạo: (a) bỏ qua Smoke &amp; Soak (<code>POST /api/bookings</code> được gọi 0 lần trong khi đang trả lỗi mềm Soft HTTP 200), (b) mô hình đóng <code>c=4</code> tự hãm tải, (c) hỗn hợp endpoint phi thực tế + bẫy 1 khoá trúng cache 100%, (d) chỉ chấm <code>Global_p95</code> gộp không có cổng 4 lớp hay <code>BizCheck</code>, và (e) staging nhỏ đều 400 dòng, 0 ms RTT và giấu lệch cấu hình (config drift).</li>
   <li><strong>Xây bộ rút hồ sơ tải từ log Nginx và khoá Bản cam kết đo 4 lớp (Test Charter):</strong> Phân tích tệp log giờ cao điểm (<code>sample-labflow-v2-peak.log</code>), lọc nhiễu (<code>/api/health</code>, tệp tĩnh, bot <code>404</code>), chuẩn hoá <code>/api/rooms/:id</code>, rút tỉ lệ READ/AUTH/WRITE, thời gian nghĩ và độ lệch Zipf top 20%. Khoá cổng 4 lớp <em>trước khi chạy</em>, đồng thời ghi rõ <strong>điểm đo &amp; ngân sách RTT</strong> (đo tại điểm nào — phía client qua WAN proxy ~24 ms RTT hay phía server — và RTT tính <em>trong</em> hay <em>ngoài</em> ngân sách SLO; trong bài lab này các ngưỡng <code>50 / 45 / 70 ms</code> là độ trễ client-side đã gồm ~24 ms WAN RTT): Lớp 1 Hợp lệ — Validity (<code>dropped=0</code>, <code>sent &gt;= 90 RPS</code>), Lớp 2 Đúng nghiệp vụ — Correctness (<code>BizCheck = 100%</code>), Lớp 3 SLO từng endpoint (<code>rooms/:id &lt;= 50 ms</code>, <code>search &lt;= 45 ms</code>, <code>bookings &lt;= 70 ms</code>, <code>Err &lt;= 1%</code>), và Lớp 4 Hàng rào tài nguyên — Guardrail (<code>ELD_p99 &lt;= 25 ms</code>, trong đó <strong>ELD = Event Loop Delay</strong> — độ trễ vòng lặp sự kiện Node.js, đo bằng API tích hợp <code>perf_hooks.monitorEventLoopDelay({ resolution: 10 })</code> để phát hiện code đồng bộ chặn luồng chính; mốc <code>25 ms</code> là ngưỡng chọn riêng cho bài lab này, không phải chuẩn chung cho mọi hệ thống). Đặt Smoke test chặn cửa: lỗi là dừng <code>NO-GO</code> ngay.</li>
@@ -5030,14 +5051,65 @@ Naive Verdict : "ALL GREEN — SHIP LABFLOW v2.0 FOR REGISTRATION WEEK!"
 
 <p><strong>Đọc kỹ hiện trường ngay trong khối output trên:</strong> Bài đo khoe <code>14.115 RPS</code> và <code>Global_p95 = 0,48 ms</code> — vậy mà <code>POST /api/bookings</code> (thao tác đặt phòng sống còn của cả tuần mở đăng ký!) bị gọi đúng <strong>0 lần</strong> và đang trả <code>{ ok: false }</code> kèm mã HTTP 200; <code>GET /api/rooms/search</code> bị gọi <strong>0 lần</strong>; <code>room/1</code> trúng bộ đệm RAM <strong>100,0%</strong>; cơ sở dữ liệu staging chỉ có vỏn vẹn <strong>400 dòng</strong>; và việc đo trực tiếp qua loopback <code>127.0.0.1</code> đã giấu sạch từng mili-giây độ trễ mạng WAN RTT và chi phí bắt tay TCP.</p>
 
-<h3>4. Gợi ý theo 3 bậc (đọc từng tầng một)</h3>
-<p>Hãy tự thiết kế trước. Kẹt hướng đi mới mở Bậc 1, cần khung kiến trúc đọc Bậc 2, và sát bước code mới mở Bậc 3.</p>
+<h3>4. Gợi ý theo ba nấc (mở từng nấc một)</h3>
+<p>Hãy tự thiết kế trước. Chưa biết bắt đầu từ đâu thì mở nấc 1, cần cấu trúc thì mở nấc 2, cần khung mã thì mở nấc 3.</p>
 
-<div class="lz-stack">
-  <div class="lz-layer"><span class="lz-k">Bậc 1 · Hướng nghĩ</span><span class="lz-v">Đừng vội nhảy vào sửa code — hãy sửa <strong>kế hoạch đo</strong> trước. Rút tỉ lệ endpoint thật và độ lệch mã phòng từ log Nginx giờ cao điểm (lọc bỏ <code>/api/health</code>, tệp tĩnh, bot <code>404</code>). Viết Bản cam kết đo 4 lớp (Test Charter) trước khi chạm tới server, rồi đặt một bài <strong>Smoke test</strong> quét đủ 7 route (kiểm cả mã HTTP lẫn nội dung JSON <code>ok === true</code>) ngay ngoài cửa để bản dựng hỏng bị chặn trong vài chục mili-giây.</span></div>
-  <div class="lz-layer"><span class="lz-k">Bậc 2 · Cấu trúc</span><span class="lz-v">Đặt song song cả hai cơ sở dữ liệu trong tiến trình API ở <code>:19711</code>: một bảng staging nhỏ 400 dòng đều và một bảng prod lệch 160.000 dòng (45% số dòng dồn vào <code>room_id = 1</code>, 90% là <code>confirmed</code>), rồi dựng một TCP WAN delay proxy bằng <code>net.createServer</code> (+12 ms mỗi chiều &asymp; 24 ms RTT) đứng trước ở <code>:19712</code>. Ở máy phát tải mô hình mở, thêm trần <code>maxVUs</code> đếm lượt bị rơi (<code>dropped</code>), đo độ trễ thật <code>performance.now() - intended</code>, và chấm trọn 4 lớp cổng (L1 Hợp lệ, L2 BizCheck, L3 SLO từng route, L4 <code>ELD_p99</code>) sau mỗi lần chạy.</span></div>
-  <div class="lz-layer"><span class="lz-k">Bậc 3 · Gần lời giải</span><span class="lz-v">Chạy 5 kịch bản ở 100 RPS tải mở: (A) staging 400 dòng chạy thẳng <code>127.0.0.1</code> (chứng minh xanh giả), (B) prod 160k + WAN với <code>maxVUs=4</code> (chứng minh L1 <code>INVALID</code> khi rơi lượt), (C) prod 160k + WAN có lệch cấu hình <code>gzip-9</code>/debug và chỉ có index đơn cột (FAIL L3 SLO &amp; L4 ELD), (D) <code>FIX 1</code> đồng bộ cấu hình prod (<code>gzip-1</code>, tắt log debug &rarr; <code>Book95</code> hạ xuống <code>55,0 ms</code> trong mẫu nén minh hoạ, chưa đủ cỡ mẫu để kết luận đạt Tier 0, trong khi <code>Srch95</code> &amp; <code>ELD99</code> vẫn FAIL), và (E) <code>FIX 2</code> tạo <code>CREATE INDEX idx_bookings_room_status_created ON bookings(room_id, status, created_at DESC)</code> (xoá <code>USE TEMP B-TREE FOR ORDER BY</code>, PASS 4/4 lớp ở bản minh hoạ cơ chế). Tiếp nối bằng Soak 5 cửa sổ trên <code>:19713</code> và Breakpoint tăng bậc có ngưỡng tự ngắt <code>abortOnFail</code> tách riêng khỏi SLO.</span></div>
-</div>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<p>Đừng vội nhảy vào sửa code — hãy sửa <strong>kế hoạch đo</strong> trước. Rút tỉ lệ endpoint thật và độ lệch mã phòng từ log Nginx giờ cao điểm (lọc bỏ <code>/api/health</code>, tệp tĩnh, bot <code>404</code>). Viết Bản cam kết đo 4 lớp (Test Charter) trước khi chạm tới server, rồi đặt một bài <strong>Smoke test</strong> quét đủ 7 route (kiểm cả mã HTTP lẫn nội dung JSON <code>ok === true</code>) ngay ngoài cửa để bản dựng hỏng bị chặn trong vài chục mili-giây.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 2/3 — API cần dùng và bài cần ôn</strong></summary>
+<p>Đặt song song cả hai cơ sở dữ liệu trong tiến trình API ở <code>:19711</code>: một bảng staging nhỏ 400 dòng đều và một bảng prod lệch 160.000 dòng (45% số dòng dồn vào <code>room_id = 1</code>, 90% là <code>confirmed</code>), rồi dựng một TCP WAN delay proxy bằng <code>net.createServer</code> (+12 ms mỗi chiều &asymp; 24 ms RTT) đứng trước ở <code>:19712</code>. Ở máy phát tải mô hình mở, thêm trần <code>maxVUs</code> đếm lượt bị rơi (<code>dropped</code>), đo độ trễ thật <code>performance.now() - intended</code>, và chấm trọn 4 lớp cổng (L1 Hợp lệ, L2 BizCheck, L3 SLO từng route, L4 <code>ELD_p99</code>) sau mỗi lần chạy.</p>
+<p>Các mảnh cần dùng: <code>performance.now()</code>, <code>setTimeout</code>, <code>monitorEventLoopDelay</code>, <code>http.Agent</code> có keep-alive. Ôn <a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-1-loai-test">Bài 2.1</a> về smoke, soak và breakpoint, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-2-mo-dong">Bài 2.2</a> về mô hình mở, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-3-kich-ban">Bài 2.3</a> về cách đọc log, <a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-4-tieu-chi">Bài 2.4</a> về bốn lớp và <a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-5-moi-truong">Bài 2.5</a> về staging giống production.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Lưu khung này thành <code>scripts/suite-m2.mjs</code>. Nó dừng ở <code>TODO</code> đầu tiên. Bạn cũng cần API để đo và proxy tạo độ trễ ở nấc 2.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// scripts/suite-m2.mjs — khung</span>
+import { readFileSync } from 'node:fs';
+
+<span class="tok-comment">// Chốt các con số này trước lần chạy đầu tiên. Thấy kết quả rồi thì không đổi nữa.</span>
+const CHARTER = {
+  targetRps: 100,
+  roomP95: null, searchP95: null, bookP95: null, <span class="tok-comment">// TODO 0: mili-giây, đo ở đâu?</span>
+  maxErrPct: null, minBizPct: null, eldP99: null, <span class="tok-comment">// TODO 0</span>
+};
+
+<span class="tok-comment">// TODO 1: từ log ra { mix, thinkTime, roomSkew }. Dòng nào là nhiễu? Gộp /api/rooms/17 thế nào?</span>
+function readProfile(logText) {
+  throw new Error('TODO 1: readProfile');
+}
+
+<span class="tok-comment">// TODO 2: gọi mỗi route một lần. Trả GO hoặc NO-GO. Trả 200 mà ok:false cũng là hỏng</span>
+async function smoke(baseUrl) {
+  throw new Error('TODO 2: smoke');
+}
+
+async function runOpenMixed(baseUrl, profile, { targetRps, seconds, maxVUs }) {
+  const intervalMs = 1000 / targetRps;
+  const t0 = performance.now();
+  for (let i = 0; i &lt; targetRps * seconds; i++) {
+    const intended = t0 + i * intervalMs; <span class="tok-comment">// thời điểm yêu cầu này PHẢI được gửi</span>
+    <span class="tok-comment">// TODO 3a: chờ tới thời điểm đó, không chờ câu trả lời trước</span>
+    <span class="tok-comment">// TODO 3b: mọi VU đang bận: bạn đếm vào đâu?</span>
+    <span class="tok-comment">// TODO 3c: độ trễ tính từ thời điểm nào?</span>
+    <span class="tok-comment">// TODO 3d: giữ số đo theo từng route, và đếm phản hồi có thân sai</span>
+    throw new Error('TODO 3: runOpenMixed at ' + intended);
+  }
+}
+
+<span class="tok-comment">// TODO 4: INVALID, PASS hoặc FAIL. Xét lớp nào trước, vì sao?</span>
+function judge(run) {
+  throw new Error('TODO 4: judge');
+}
+
+<span class="tok-comment">// TODO 5: soak năm cửa sổ. Sau mỗi cửa sổ, in số chỗ trống của pool và độ dài danh sách audit</span>
+<span class="tok-comment">// TODO 6: breakpoint theo bậc. Một giới hạn cho SLO và một giới hạn cao hơn để dừng</span>
+
+const profile = readProfile(readFileSync('sample-labflow-v2-peak.log', 'utf8'));
+if ((await smoke(process.env.BASE_URL)) !== 'GO') process.exit(1);
+console.log(judge(await runOpenMixed(process.env.BASE_URL, profile, { targetRps: CHARTER.targetRps, seconds: 1.5, maxVUs: 60 })));</code></pre>
+</details>
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — Tin kết quả &ldquo;xanh&rdquo; trên staging nhỏ hoặc dùng <code>Global_p95</code> gộp không có <code>BizCheck</code>.</strong> Ở Chặng 3 bên dưới, đúng cùng hỗn hợp 100 RPS vượt dễ dàng trên staging nhỏ 400 dòng (<code>Srch95 = 3,1 ms</code>, <code>Book95 = 13,1 ms</code>) nhưng vỡ trận trên bảng 160.000 dòng lệch qua WAN 24 ms RTT (<code>Srch95 = 61,4 ms</code>, <code>Book95 = 83,5 ms</code> — cả hai đều vỡ SLO). Nguy hiểm hơn, ở dòng C, <code>Global95</code> toàn cục chỉ báo <code>58,3 ms</code> trong khi route Tier 0 <code>POST /api/bookings</code> đã vọt lên <code>83,5 ms</code>, còn ở Chặng 2 chính <code>POST /api/bookings</code> trả mã HTTP <code>200</code> nhưng thân JSON ghi <code>{ ok: false }</code>! Thiếu dữ liệu lệch cỡ production, thiếu ngưỡng riêng từng endpoint và thiếu kiểm thân phản hồi, bản phát hành hỏng sẽ lọt thẳng qua cổng kiểm duyệt (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-4-tieu-chi">Bài 2.4</a> &amp; <a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-5-moi-truong">Bài 2.5</a>).</p></div>
 
@@ -5058,38 +5130,26 @@ Naive Verdict : "ALL GREEN — SHIP LABFLOW v2.0 FOR REGISTRATION WEEK!"
   </tbody>
 </table>
 
-<h3>✅ Lời giải tham khảo (làm xong mới đọc)</h3>
-<h4>Phần 1 — Quy trình trọn Chương 2: Log &rarr; Charter &rarr; Smoke &rarr; Load mở Parity &rarr; Soak &rarr; Breakpoint (<code>02-log-to-charter-and-suite-solution.mjs</code>)</h4>
-<p>Script này chỉ dùng mô-đun có sẵn của Node.js (không cài gói ngoài) và chạy trọn năm chặng trong khoảng 18 giây trên ba cổng cục bộ (<code>19711</code> API, <code>19712</code> WAN ~24 ms RTT proxy, <code>19713</code> server Soak):</p>
+<h3>✅ Tự kiểm: yêu cầu, tiêu chí đạt và lỗi hay gặp</h3>
+<p>LabFlow là dự án của chính bạn, nên bài này chỉ đưa yêu cầu, con số tham khảo và gợi ý, không đưa lời giải hoàn chỉnh. Bằng chứng bạn làm được là một lần chạy trên máy bạn đạt đủ các tiêu chí bên dưới.</p>
 
-<pre><code class="language-javascript">// chay/perf-2-6-lab/02-log-to-charter-and-suite-solution.mjs (trích đoạn lõi cổng 4 lớp tải mở)
-for (let i = 0; i &lt; totalSched; i++) {
-  const intended = t0 + i * intervalMs;
-  const wait = intended - performance.now();
-  if (wait &gt; 1.5) await new Promise((r) =&gt; setTimeout(r, Math.floor(wait)));
-  const step = pickStep(); // hỗn hợp route có trọng số + roomId phân phối Zipf rút từ log cao điểm
-  if (activeVUs &gt;= maxVUs) { dropped++; continue; } // Bài 2.2: bắt bẫy đói VU!
-  activeVUs++;
-  sent++;
-  inflight.push(callJson(port, step.path, step.method, agent).then((res) =&gt; {
-    activeVUs--;
-    const trueMs = performance.now() - intended; // độ trễ phản hồi mô hình mở
-    const isBizOk = res.status &gt;= 200 &amp;&amp; res.status &lt; 300 &amp;&amp; res.json &amp;&amp; res.json.ok === true;
-    // ghi nhận độ trễ 2xx hợp lệ từng route &amp; lỗi nghiệp vụ
-  }));
-}
-// Cổng Test Charter 4 lớp khoá TRƯỚC khi chạy (Bài 2.4):
-const l1Valid   = dropped === 0 &amp;&amp; sentRps &gt;= targetRps * 0.90;
-const l2Correct = bizPct === 100;
-const l3Slo     = errPct &lt;= 1.0 &amp;&amp; roomP95 &lt;= 50 &amp;&amp; searchP95 &lt;= 45 &amp;&amp; bookP95 &lt;= 70;
-const l4Guard   = adm.eldP99Ms &lt;= 25;
-const verdict   = !l1Valid ? 'INVALID' : (l2Correct &amp;&amp; l3Slo &amp;&amp; l4Guard ? 'PASS' : 'FAIL');</code></pre>
+<h4>Phần 1 — Trọn quy trình Chương 2 trong một script</h4>
+<table>
+  <thead><tr><th>Chặng</th><th>Yêu cầu</th><th>Đạt khi</th></tr></thead>
+  <tbody>
+    <tr><td>1. Hồ sơ tải</td><td>Đọc log giờ cao điểm, bỏ nhiễu, gộp URL.</td><td><code>/api/health</code> biến mất, <code>GET /api/rooms/:id</code> chiếm khoảng 40% lưu lượng, và 20% phòng đứng đầu nhận khoảng 84% lượt xem.</td></tr>
+    <tr><td>2. Smoke</td><td>Kiểm đủ bảy route trước khi bắn tải.</td><td>Bản hỏng ra <code>NO-GO</code>. Bản đã sửa ra <code>7/7</code> và <code>GO</code>.</td></tr>
+    <tr><td>3. Load</td><td>Chạy cùng một kế hoạch 100 RPS qua năm kịch bản.</td><td>A <code>PASS</code> (xanh giả), B <code>INVALID</code>, C <code>FAIL</code>, D <code>FAIL</code>, E <code>PASS</code>.</td></tr>
+    <tr><td>4A. Soak</td><td>Năm cửa sổ, trước và sau khi sửa rò rỉ.</td><td>Trước: chỗ trống của pool tụt về 0 và xuất hiện <code>503</code>. Sau: mọi cửa sổ đều <code>PoolFree=8/8</code> và <code>Leaked=0</code>.</td></tr>
+    <tr><td>4B. Breakpoint</td><td>Tăng tải theo từng bậc và dừng an toàn.</td><td>Báo cáo nêu bậc cuối còn đạt SLO, bậc làm lượt chạy phải dừng, và 70% của con số đầu.</td></tr>
+  </tbody>
+</table>
 
-<pre><code class="language-bash">node chay/perf-2-6-lab/02-log-to-charter-and-suite-solution.mjs</code></pre>
+<p>Bạn viết <code>scripts/suite-m2.mjs</code> rồi chạy vào API của mình hoặc một API giả nhỏ:</p>
+<pre><code class="language-bash">node scripts/suite-m2.mjs</code></pre>
 
-<p>Output chạy thật đo trên máy soạn (macOS arm64, Node v26.8.1, một lần chạy — máy bạn sẽ khác):</p>
-<div class="out">=== Lab 2.6 Reference Solution — End-to-End Chapter 2 Test Design &amp; Parity Audit ===
-Env: darwin arm64 | Node v26.8.1 | Ports: API :19711, WAN Proxy :19712 (~24ms RTT), Soak :19713
+<p><strong>Kết quả tham khảo</strong> (lấy từ một lần chạy thật trước đó, Node.js, macOS arm64; dùng để so, số của bạn có thể khác ở chỗ có ghi chú):</p>
+<div class="out">Env: darwin arm64 | Node v26.8.1 | Ports: API :19711, WAN Proxy :19712 (~24ms RTT), Soak :19713
 
 --- [Stage 1] Workload Profile Extracted from Peak Nginx Log (Lesson 2.3) ---
   Log lines=2295 | Noise filtered=740 (32.2%) | Kept=1555
@@ -5210,7 +5270,7 @@ E. FIX 2 (+composite index)    | 150/0    |     37ms | 27.3ms | 28.1ms | 49.9ms 
     <tr><td><strong>E. FIX 2</strong> (+ chỉ mục tổ hợp)</td><td>150 / 0</td><td><strong>28,1 ms</strong></td><td><strong>49,9 ms*</strong></td><td><strong>12,70 ms</strong></td><td><strong>PASS (4/4 lớp, minh hoạ cơ chế)</strong></td></tr>
   </tbody>
 </table>
-<p><em>*Cảnh báo cỡ mẫu cửa sổ nén:</em> Mỗi lượt Chặng 3 chỉ chạy <code>1,5 giây</code> (<code>150</code> request tổng). Với tỉ lệ ghi nhỏ (<code>6,5%</code> trong log gốc &asymp; <code>10</code> mẫu; ~18 mẫu với trọng số ghi 12% trong script 02), <code>Book95</code> còn quá ít mẫu — chưa đạt sàn Quy tắc <code>3/N = 300</code> request cho ngưỡng lỗi <code>&lt; 1%</code> — nên chuỗi <code>Book95</code> (<code>83,5 &rarr; 55,0 &rarr; 49,9 ms</code>) <strong>chỉ minh hoạ cơ chế</strong>; tuyệt đối không dùng cửa sổ nén 1,5 giây để kết luận chính thức Tier 0 đã &ldquo;đạt&rdquo; SLO.</p>
+<p><em>*Cảnh báo cỡ mẫu cửa sổ nén:</em> Mỗi lượt Chặng 3 chỉ chạy <code>1,5 giây</code> (<code>150</code> request tổng). Với tỉ lệ ghi nhỏ (<code>6,5%</code> trong log gốc &asymp; <code>10</code> mẫu; ~18 mẫu với trọng số ghi 12% của lần chạy tham khảo), <code>Book95</code> còn quá ít mẫu — chưa đạt sàn Quy tắc <code>3/N = 300</code> request cho ngưỡng lỗi <code>&lt; 1%</code> — nên chuỗi <code>Book95</code> (<code>83,5 &rarr; 55,0 &rarr; 49,9 ms</code>) <strong>chỉ minh hoạ cơ chế</strong>; tuyệt đối không dùng cửa sổ nén 1,5 giây để kết luận chính thức Tier 0 đã &ldquo;đạt&rdquo; SLO.</p>
 
 <p><strong>Bốn điểm trung thực kỹ thuật bạn PHẢI giải thích trôi chảy khi bảo vệ báo cáo:</strong></p>
 <ol>
@@ -5246,77 +5306,59 @@ Env: darwin arm64 | Node v26.8.1
 
 <p>Cả ba phép kiểm chéo đều củng cố trực diện kiến thức Chương 2: (1) Trên Redis 8 thật (<code>2 MB allkeys-lru</code>), bắn mãi <code>room:1</code> cho tỉ lệ trúng <code>99,8%</code> với <code>DBSIZE=1</code> (giấu sạch CSDL), ngẫu nhiên đều <code>1..800</code> gây bão đẩy khoá (<code>+320</code> lượt đẩy, hit còn <code>14,8%</code>), còn phân phối Zipf 80/20 thực tế phơi bày đúng phân phối hai đỉnh (<code>p50 = 0,12 ms</code> ở nhánh trúng cache vs <code>p95 = 2,92 ms</code> ở nhánh trượt cache, chỉ <code>9</code> lượt đẩy). (2) Trên server chậm 50 ms có trần ~100 RPS, ở <strong>150 RPS đến theo lịch</strong> (vượt trần server), server từ chối <code>24,9%</code> (<code>56/225</code>) và đẩy hàng đợi lên <code>MaxQ = 20</code>; ngược lại, <code>ab -c 6</code> chờ phản hồi rồi mới gửi tiếp nên chỉ tự đẩy được <code>89,34 RPS</code> (dưới trần ~100 RPS) và báo <strong>0 lỗi</strong> với <code>MaxQ = 1</code> — lưu ý đây là <em>hai mức tải đầu vào khác nhau</em> (~89 vs 150 RPS), không được so trực tiếp con số <code>p95</code> giữa hai lượt này. (3) Chèn WAN RTT ~24 ms đẩy <code>p95</code> từ <code>6,8 &rarr; 34,2 ms</code> và tăng gấp 4 lần <code>PeakInFl</code> (<code>1 &rarr; 4</code>, bám sát Định luật Little <code>L = &lambda; &times; W</code> ở <a href="/courses/performance-load-testing/learn?lessonSlug=perf-1-2-thong-luong">Bài 1.2</a>); tắt Keep-Alive ép mở <strong>120 kết nối TCP mới</strong> (tăng gấp <strong>30 lần</strong> so với <code>4</code>) và đội thêm ~12 ms vào <code>p95</code>.</p>
 
-<h4>Kịch bản Grafana k6 theo đúng hồ sơ tải 7 route từ log (xem trước Chương 3 &amp; 4)</h4>
-<p><em>(Đoạn này không chạy trong bài — cần cài <code>k6</code>; kịch bản dựng đúng 7 route theo trọng số log Chặng 1 bằng một hàm <code>exec</code> tại 100 RPS và tách ngưỡng SLO khỏi ngưỡng tự ngắt <code>abortOnFail</code> — <strong>vi phạm SLO &ne; tự ngắt</strong>, cùng cơ chế cổng 4 lớp và tự ngắt đã chạy thật ở <code>02-log-to-charter-and-suite-solution.mjs</code> phía trên.)</em></p>
-<pre><code class="language-javascript">// labflow-m2-suite.js — Test Charter Chương 2 bằng Grafana k6 (đủ 7 route từ log + SLO != abort)
+<h4>Phần 3 — Cùng kế hoạch đó viết bằng k6 (làm quen trước Chương 3 và 4)</h4>
+<p><em>(k6 không chạy khi soạn bài. Kiểm kịch bản của bạn bằng <code>k6 inspect k6/m2-suite.js</code>, rồi chạy thử 30 giây trước khi chạy 15 phút.)</em></p>
+<ul>
+  <li>Dùng bảy route và trọng số lấy từ log của chính bạn.</li>
+  <li>Mỗi vòng lặp gửi một yêu cầu, nên 100 vòng mỗi giây là 100 RPS.</li>
+  <li>Server chậm không được làm giảm nhịp gửi.</li>
+  <li>Vỡ SLO thì lượt chạy đỏ. Chỉ khi tệ hơn nhiều mới dừng sớm.</li>
+</ul>
+<details><summary><strong>Gợi ý — khung k6 có TODO</strong></summary>
+<pre><code class="language-javascript"><span class="tok-comment">// k6/m2-suite.js — khung</span>
 import http from 'k6/http';
 import { check } from 'k6';
 import { SharedArray } from 'k6/data';
 
-// Mảng mã phòng Zipf dựng sẵn (45% phòng 1, 35% phòng 2..20, 20% phòng 21..100)
-const roomIds = new SharedArray('zipf_rooms', () =&gt; {
-  const arr = [];
-  for (let i = 0; i &lt; 450; i++) arr.push(1);
-  for (let i = 0; i &lt; 350; i++) arr.push(2 + (i % 19));
-  for (let i = 0; i &lt; 200; i++) arr.push(21 + (i % 80));
-  return arr;
-});
+const BASE = __ENV.TARGET_URL || 'http://127.0.0.1:19712';
+
+<span class="tok-comment">// TODO 1: mã phòng có độ lệch như trong log. Vài phòng nhận phần lớn lượt xem</span>
+const roomIds = new SharedArray('rooms', () =&gt; []);
 
 export const options = {
   scenarios: {
-    peak_mix_100rps: {
-      executor: 'constant-arrival-rate',
-      rate: 100, timeUnit: '1s', duration: '15m', // 1 HTTP req/lượt =&gt; đúng 100 RPS
-      preAllocatedVUs: 50, maxVUs: 250,
+    peak_mix: {
+      executor: null, <span class="tok-comment">// TODO 2: executor nào giữ 100 yêu cầu mới mỗi giây, kể cả khi server chậm?</span>
       exec: 'weightedMixFlow',
+      <span class="tok-comment">// TODO 3: rate, duration, preAllocatedVUs và maxVUs. Ước lượng số VU bằng L = nhịp x độ trễ</span>
     },
   },
   thresholds: {
-    dropped_iterations: ['count==0'], // L1 Hợp lệ (không đói VU)
-    checks: ['rate==1.0'],            // L2 Đúng nghiệp vụ (bắt Soft HTTP 200)
-    // L3 SLO từng endpoint (đo phía client qua WAN ~24ms RTT — chỉ FAIL cổng, KHÔNG tự ngắt sớm)
-    'http_req_duration{endpoint:room_detail,expected_response:true}': ['p(95)&lt;50'],
-    'http_req_duration{endpoint:room_search,expected_response:true}': ['p(95)&lt;45'],
-    'http_req_duration{endpoint:bookings,expected_response:true}': [
-      'p(95)&lt;70', // Ngưỡng SLO (không gắn abortOnFail)
-      { threshold: 'p(95)&lt;120', abortOnFail: true, delayAbortEval: '30s' }, // Ngưỡng ngắt an toàn (SLO breach != abort)
-    ],
-    http_req_failed: [
-      'rate&lt;0.01', // Ngưỡng SLO lỗi 1% (ghi FAIL, không cắt bài sớm)
-      { threshold: 'rate&lt;0.05', abortOnFail: true, delayAbortEval: '30s' }, // Ngưỡng ngắt an toàn 5% bảo vệ staging
-    ],
+    <span class="tok-comment">// TODO 4: lớp 1 (không rơi lượt nào) và lớp 2 (mọi thân phản hồi đúng)</span>
+    <span class="tok-comment">// TODO 5: lớp 3, mỗi route quan trọng một p95, dùng nhãn endpoint</span>
+    <span class="tok-comment">// TODO 6: một giới hạn thứ hai, cao hơn, có abortOnFail và delayAbortEval</span>
   },
 };
 
-const BASE = __ENV.TARGET_URL || 'http://127.0.0.1:19712';
-
-// Trọng số khớp đủ 7 route từ log Nginx giờ cao điểm Chặng 1:
-// rooms/:id 39,9% | login 12,9% | rooms 12,9% | search 12,9% | / 8,6% | bookings 6,5% | bookings/me 6,3% (làm tròn từ 6,5%)
 export function weightedMixFlow() {
-  const r = Math.random();
-  const id = roomIds[Math.floor(Math.random() * roomIds.length)];
-  let res;
-  if (r &lt; 0.399) {
-    res = http.get(&#96;&#36;{BASE}/api/rooms/&#36;{id}&#96;, { tags: { endpoint: 'room_detail' } });
-  } else if (r &lt; 0.528) {
-    res = http.post(&#96;&#36;{BASE}/api/auth/login&#96;, null, { tags: { endpoint: 'auth_login' } });
-  } else if (r &lt; 0.657) {
-    res = http.get(&#96;&#36;{BASE}/api/rooms&#96;, { tags: { endpoint: 'room_list' } });
-  } else if (r &lt; 0.786) {
-    res = http.get(&#96;&#36;{BASE}/api/rooms/search?roomId=&#36;{id}&amp;status=confirmed&#96;, { tags: { endpoint: 'room_search' } });
-  } else if (r &lt; 0.872) {
-    res = http.get(&#96;&#36;{BASE}/&#96;, { tags: { endpoint: 'home' } });
-  } else if (r &lt; 0.937) {
-    res = http.post(&#96;&#36;{BASE}/api/bookings?roomId=&#36;{id}&#96;, null, { tags: { endpoint: 'bookings' } });
-  } else {
-    res = http.get(&#96;&#36;{BASE}/api/bookings/me&#96;, { tags: { endpoint: 'bookings_me' } });
-  }
-  check(res, { 'biz ok': (x) =&gt; x.status === 200 &amp;&amp; x.json('ok') === true });
+  <span class="tok-comment">// TODO 7: chọn một trong bảy route theo trọng số, và gắn nhãn cho yêu cầu</span>
+  <span class="tok-comment">// TODO 8: kiểm cả mã trạng thái LẪN ok === true trong thân</span>
+  throw new Error('TODO');
 }</code></pre>
+</details>
+
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Bấm giờ lúc yêu cầu rời máy. Với mô hình mở, đồng hồ chạy từ thời điểm đã lên lịch, nếu không phần chờ sẽ biến mất.</li>
+  <li>Coi lượt chạy có yêu cầu bị rơi là PASS. Nó là <code>INVALID</code>, vì kế hoạch chưa được thực hiện đủ.</li>
+  <li>Sửa cấu hình và thêm chỉ mục trong cùng một lượt đo. Khi đó bạn không biết thay đổi nào có tác dụng.</li>
+  <li>Tin p95 của một route mới được gọi mười lần. Cần ít nhất 300 yêu cầu trước khi ký duyệt.</li>
+  <li>Dùng chung một giới hạn cho SLO và cho dừng khẩn cấp. Lượt chạy tắt trước khi bạn thấy hệ thống gãy ở đâu.</li>
+</ul>
 
 <h3>🚀 Thử thách thêm</h3>
 <ul>
-  <li><strong>Thử thách 1 — Kiểm chứng vi-chùm Poisson ngay trên Chặng 3:</strong> Trong <code>02-log-to-charter-and-suite-solution.mjs</code>, thay khoảng gửi đều <code>i * intervalMs</code> ở hàm <code>runOpenMixed</code> bằng khoảng đến ngẫu nhiên theo phân phối mũ Poisson (<code>-Math.log(1 - rng()) * intervalMs</code>) ở cùng trung bình 100 RPS. So sánh <code>Srch95</code> và <code>Book95</code> với nhịp đều — để ý cách các chùm request ngẫu nhiên đẩy độ trễ đuôi tăng lên ngay cả khi RPS trung bình giữ nguyên (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-2-mo-dong">Bài 2.2</a>).</li>
+  <li><strong>Thử thách 1 — Kiểm chứng vi-chùm Poisson ngay trên Chặng 3:</strong> Trong tệp <code>scripts/suite-m2.mjs</code> của bạn, thay khoảng gửi đều <code>i * intervalMs</code> ở hàm <code>runOpenMixed</code> bằng khoảng đến ngẫu nhiên theo phân phối mũ Poisson (<code>-Math.log(1 - rng()) * intervalMs</code>) ở cùng trung bình 100 RPS. So sánh <code>Srch95</code> và <code>Book95</code> với nhịp đều — để ý cách các chùm request ngẫu nhiên đẩy độ trễ đuôi tăng lên ngay cả khi RPS trung bình giữ nguyên (<a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-2-mo-dong">Bài 2.2</a>).</li>
   <li><strong>Thử thách 2 — Chạy kế hoạch truy vấn 160.000 dòng lệch trên PostgreSQL 14 thật:</strong> Dùng <code>cong-cu/pg-tam.mjs</code> từ <a href="/courses/performance-load-testing/learn?lessonSlug=perf-0-3-cai-lab">Bài 0.3</a>, nạp 160.000 dòng lệch vào PostgreSQL 14, chạy <code>ANALYZE bookings;</code>, soi cột <code>most_common_vals</code> của <code>room_id</code> trong <code>pg_stats</code>, rồi đối chiếu <code>EXPLAIN (ANALYZE, BUFFERS)</code> trước và sau khi tạo <code>idx_bookings_room_status_created</code>.</li>
   <li><strong>Thử thách 3 — Thêm chốt cỡ mẫu Quy tắc <code>3/N</code> vào Lớp 1:</strong> Trong <code>runOpenMixed</code>, thêm kiểm tra yêu cầu Tier 0 <code>POST /api/bookings</code> phải nhận tối thiểu <code>300</code> request (<code>3 / 0,01</code> cho độ tin cậy 95% với ngưỡng lỗi <code>&lt; 1%</code> ở <a href="/courses/performance-load-testing/learn?lessonSlug=perf-2-4-tieu-chi">Bài 2.4</a>). Quan sát cách cửa sổ ngắn 1,5 giây lập tức gắn cờ <code>INSUFFICIENT_SAMPLES</code> cho Tier 0 — chứng minh vì sao kiểm duyệt staging thật cần cửa sổ ổn định dài hơn.</li>
 </ul>
@@ -5383,15 +5425,15 @@ export function weightedMixFlow() {
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
 <li>Chạy mã khởi đầu <code>node chay/perf-2-6-lab/01-naive-staging-plan-starter.mjs</code>. Ghi lại cách <code>Global_p95 = 0,48 ms</code> che giấu <code>POST /api/bookings called=0</code>, <code>GET /api/rooms/search called=0</code>, <code>cacheHit=100,0%</code> và bảng staging 400 dòng.</li>
-<li>Chạy lời giải trọn Chương 2: <code>node chay/perf-2-6-lab/02-log-to-charter-and-suite-solution.mjs</code>. Theo dõi đủ năm chặng: lọc nhiễu <code>/api/health</code> ở Chặng 1, Smoke bắt Soft HTTP 200 ở Chặng 2, tiến trình 5 dòng <code>A (xanh giả) &rarr; B (INVALID) &rarr; C (FAIL) &rarr; D (FIX 1 vẫn FAIL) &rarr; E (FIX 2 PASS)</code> ở Chặng 3, cạn pool ở Cửa sổ 5 Chặng 4A, và tải an toàn 70% sau <code>abortOnFail</code> ở Chặng 4B.</li>
+<li>Chạy bộ kiểm của chính bạn <code>node scripts/suite-m2.mjs</code> rồi so với kết quả tham khảo ở mục 6. Xem đủ năm chặng: lọc nhiễu <code>/api/health</code> ở Chặng 1, Smoke bắt Soft HTTP 200 ở Chặng 2, tiến trình 5 dòng <code>A (xanh giả) &rarr; B (INVALID) &rarr; C (FAIL) &rarr; D (FIX 1 vẫn FAIL) &rarr; E (FIX 2 PASS)</code> ở Chặng 3, cạn pool ở Cửa sổ 5 Chặng 4A, và tải an toàn 70% sau <code>abortOnFail</code> ở Chặng 4B.</li>
 <li>Chạy script kiểm chéo độc lập <code>node chay/perf-2-6-lab/03-redis-zipf-and-network-parity.mjs</code> (cần <code>cong-cu/redis-tam.mjs</code> từ Bài 0.3, Redis cục bộ và <code>ab</code>). So <code>+Evict</code> trên Redis 8 giữa Cố định/Đều/Zipf, so <code>ab</code> đóng vs mở 150 RPS, và so <code>NewTCP</code> khi BẬT vs TẮT Keep-Alive qua WAN RTT ~24 ms.</li>
-<li>Thử nghiệm: trong <code>02-log-to-charter-and-suite-solution.mjs</code>, siết ngưỡng <code>searchP95</code> trong Test Charter từ <code>45</code> xuống <code>15</code> ms (nhỏ hơn chính sàn WAN RTT ~24 ms!) rồi chạy lại để thấy dòng E lật từ <code>PASS</code> sang <code>FAIL</code> — chứng minh vì sao Test Charter phải ghi rõ điểm đo và RTT nằm trong hay ngoài ngân sách SLO (sau đó trả về <code>45</code>).</li>
+<li>Thử nghiệm: trong tệp <code>scripts/suite-m2.mjs</code> của bạn, siết ngưỡng <code>searchP95</code> trong Test Charter từ <code>45</code> xuống <code>15</code> ms (nhỏ hơn chính sàn WAN RTT ~24 ms!) rồi chạy lại để thấy dòng E lật từ <code>PASS</code> sang <code>FAIL</code> — chứng minh vì sao Test Charter phải ghi rõ điểm đo và RTT nằm trong hay ngoài ngân sách SLO (sau đó trả về <code>45</code>).</li>
 <li>Tạo <code>docs/m2-test-charter-and-parity.md</code> và <code>manifests/m2-test-plan-report.json</code> trong kho dự án xuyên suốt của bạn, nối các dòng số đo Chương 2 vào <code>perf-log.md</code>, và gắn thẻ commit <code>milestone-2</code>.</li>
 </ol>
 <pre><code class="language-bash">node chay/perf-2-6-lab/01-naive-staging-plan-starter.mjs
-node chay/perf-2-6-lab/02-log-to-charter-and-suite-solution.mjs
+node scripts/suite-m2.mjs
 node chay/perf-2-6-lab/03-redis-zipf-and-network-parity.mjs</code></pre>
-<p><strong>Đạt khi:</strong> Cả ba script thoát mã <code>0</code> trên máy bạn; <code>02-log-to-charter-and-suite-solution.mjs</code> in <code>Smoke BEFORE =&gt; NO-GO</code>, <code>B =&gt; INVALID</code>, <code>C/D =&gt; FAIL</code>, <code>E =&gt; PASS (4/4 layers)</code>, <code>Soak AFTER =&gt; PASS</code> và <code>overall_verdict: "PASS"</code>; và kho dự án của bạn đã có <code>docs/m2-test-charter-and-parity.md</code> gắn thẻ <code>milestone-2</code>.</p></div>
+<p><strong>Đạt khi:</strong> Cả ba script thoát mã <code>0</code> trên máy bạn; tệp <code>scripts/suite-m2.mjs</code> của bạn in <code>Smoke BEFORE =&gt; NO-GO</code>, <code>B =&gt; INVALID</code>, <code>C/D =&gt; FAIL</code>, <code>E =&gt; PASS (4/4 layers)</code>, <code>Soak AFTER =&gt; PASS</code> và <code>overall_verdict: "PASS"</code>; và kho dự án của bạn đã có <code>docs/m2-test-charter-and-parity.md</code> gắn thẻ <code>milestone-2</code>.</p></div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">

@@ -6048,7 +6048,297 @@ const RETENTION_COMPACTION_CONFIG = {
 };
 
 <span class="tok-comment">// ==================== AUTOMATED AUDITOR (DO NOT MODIFY BELOW) ====================</span>
-<span class="tok-comment">// Full runnable harness in chay/kafka-5-5-lab/01-khoi-dau-lab-5.mjs (check1..check4).</span></code></pre>
+<span class="tok-comment">// Paste the grader from the box below here.</span></code></pre>
+
+<details><summary><strong>Full grader for <code>01-khoi-dau-lab-5.mjs</code> (paste it under the TODO blocks, do not edit it)</strong></summary>
+<p>This part only measures your choices and prints PASS or FAIL.</p>
+<pre><code class="language-javascript">function hashBucket(key, partitions) {
+  let h = 2166136261;
+  for (let i = 0; i &lt; key.length; i++) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h &gt;&gt;&gt; 0) % partitions;
+}
+
+<span class="tok-comment">// Check 1</span>
+function check1EventDesign(cfg) {
+  const falseEmails = cfg.topicStyle === 'domain-event' ? 0 : 5;
+  const emittedRecords = cfg.topicStyle === 'domain-event' ? 45 : 150;
+
+  const httpCallbacks = cfg.payloadStyle === 'fat-ecst' ? 0 : 600;
+  const staleLagReads = cfg.payloadStyle === 'fat-ecst' ? 0 : 60;
+
+  const PARTITIONS = 6;
+  const counts = Array(PARTITIONS).fill(0);
+  const loanParts = new Map();
+  let splitLoans = 0;
+  for (let i = 1; i &lt;= 24; i++) {
+    const loanId = &#96;LOAN-&#36;{8000 + i}&#96;;
+    const room = i &lt;= 20 ? 'ROOM-A301' : &#96;ROOM-B20&#36;{i - 20}&#96;;
+    const seen = new Set();
+    for (let step = 1; step &lt;= 3; step++) {
+      const eventId = &#96;&#36;{loanId}-evt-&#36;{step}&#96;;
+      const key =
+        cfg.partitionKeyField === 'loanId'
+          ? loanId
+          : cfg.partitionKeyField === 'labRoom'
+            ? room
+            : eventId;
+      const p = hashBucket(key, PARTITIONS);
+      counts[p]++;
+      seen.add(p);
+    }
+    loanParts.set(loanId, seen.size);
+    if (seen.size &gt; 1) splitLoans++;
+  }
+  const hotPct = Math.round((Math.max(...counts) / 72) * 100);
+
+  const jsonParses = cfg.filterByKafkaHeaders ? 50 : 1000;
+
+  const MAX_BYTES = 1048576;
+  let rejectedTooLarge = 0;
+  let totalLogBytes = 0;
+  let sha256Verified = 0;
+  for (let i = 1; i &lt;= 20; i++) {
+    const rawPhotoBytes = i &lt;= 15 ? 300_000 : 900_000;
+    const digest = crypto.createHash('sha256').update(&#96;photo-&#36;{i}-&#36;{rawPhotoBytes}&#96;).digest('hex');
+    if (cfg.largePhotoMode === 'claim-check-r2') {
+      const rec = JSON.stringify({
+        eventId: &#96;INSP-&#36;{i}&#96;,
+        equipmentId: &#96;EQP-&#36;{200 + i}&#96;,
+        studentRef: cfg.stripRawPii ? &#96;usr_hash_&#36;{i}&#96; : &#96;sv&#36;{i}@sv.example&#96;,
+        photoRef: { bucket: 'labflow-r2', key: &#96;insp/&#36;{i}.jpg&#96;, sha256: digest },
+      });
+      const len = Buffer.byteLength(rec);
+      if (len &gt; MAX_BYTES) rejectedTooLarge++;
+      else {
+        totalLogBytes += len;
+        sha256Verified++;
+      }
+    } else {
+      const base64Len = Math.ceil((rawPhotoBytes * 4) / 3) + 180;
+      if (base64Len &gt; MAX_BYTES) rejectedTooLarge++;
+      else totalLogBytes += base64Len;
+    }
+  }
+  const rawPiiLeaks = cfg.stripRawPii ? 0 : 20;
+
+  const pass =
+    falseEmails === 0 &amp;&amp;
+    httpCallbacks === 0 &amp;&amp;
+    staleLagReads === 0 &amp;&amp;
+    splitLoans === 0 &amp;&amp;
+    hotPct &lt;= 35 &amp;&amp;
+    jsonParses === 50 &amp;&amp;
+    rejectedTooLarge === 0 &amp;&amp;
+    rawPiiLeaks === 0 &amp;&amp;
+    sha256Verified === 20;
+
+  return {
+    pass,
+    detail: &#96;email_sai=&#36;{falseEmails} | rec=&#36;{emittedRecords} | http_gọi_ngược=&#36;{httpCallbacks} | xé_phiếu=&#36;{splitLoans}/24 | nóng=&#36;{hotPct}% | parse=&#36;{jsonParses}/1000 | vượt_1MB=&#36;{rejectedTooLarge}/20 | lộ_PII=&#36;{rawPiiLeaks}/20 | log=&#36;{totalLogBytes}B&#96;,
+  };
+}
+
+<span class="tok-comment">// Check 2</span>
+function check2PartitionsAndNaming(cfg) {
+  const requiredMin = Math.ceil((2400 * 1.5) / 350);
+  const p = cfg.loanTopicPartitions;
+  const meetsThroughput = p &gt;= requiredMin &amp;&amp; p &lt;= 36;
+  const balancedAcross3Brokers = p % 3 === 0;
+  const minPerC = Math.floor(p / 6);
+  const maxPerC = Math.ceil(p / 6);
+  const skewAt6 = minPerC === 0 ? 100 : Math.round(((maxPerC - minPerC) / minPerC) * 100);
+
+  const shrinkBlocked = cfg.allowShrinkPartitions === false;
+  let compactedKeyJumps = 0;
+  if (cfg.compactedScaleStrategy !== 'migrate-new-v2-topic') {
+    for (let i = 1; i &lt;= 200; i++) {
+      const k = &#96;EQP-&#36;{String(i).padStart(4, '0')}&#96;;
+      if (hashBucket(k, 6) !== hashBucket(k, 12)) compactedKeyJumps++;
+    }
+  }
+
+  const candidateNames =
+    cfg.topicNamingPattern === 'domain-dot-canonical'
+      ? [
+          'labflow.booking.events',
+          'labflow.loan.events',
+          'labflow.equipment.state',
+          'labflow.telemetry.raw',
+          'labflow.notification.dlq',
+        ]
+      : [
+          'labflow.loan_events',
+          'labflow_loan.events',
+          'LabFlow-Booking',
+          '__labflow_internal',
+          'labflow.telemetry.raw',
+        ];
+  const canonicalRe = /^[a-z0-9]+(&#92;.[a-z0-9-]+){2,3}$/;
+  const invalidNames = candidateNames.filter((n) =&gt; !canonicalRe.test(n) || n.startsWith('__')).length;
+  const jmxNormalized = new Set(candidateNames.map((n) =&gt; n.replace(/&#92;./g, '_')));
+  const jmxCollisions = candidateNames.length - jmxNormalized.size;
+
+  const allTopics = [
+    'labflow.loan.events',
+    'labflow.loan.retry-30s',
+    'labflow.loan-audit-secret.internal',
+    'labflow.loan_legacy.temp',
+  ];
+  const matched = allTopics.filter((t) =&gt; t.startsWith(cfg.loanPrefixAcl));
+  const leakedAclTopics = matched.filter((t) =&gt; !t.startsWith('labflow.loan.')).length;
+
+  const pass =
+    cfg.autoCreateTopicsEnable === false &amp;&amp;
+    meetsThroughput &amp;&amp;
+    balancedAcross3Brokers &amp;&amp;
+    skewAt6 === 0 &amp;&amp;
+    shrinkBlocked &amp;&amp;
+    compactedKeyJumps === 0 &amp;&amp;
+    invalidNames === 0 &amp;&amp;
+    jmxCollisions === 0 &amp;&amp;
+    leakedAclTopics === 0 &amp;&amp;
+    matched.length === 2;
+
+  return {
+    pass,
+    detail: &#96;autoCreate=&#36;{cfg.autoCreateTopicsEnable} | P=&#36;{p} (lệch@6C=&#36;{skewAt6}%) | chặn_giảm=&#36;{shrinkBlocked ? 'OK' : 'SAI'} | nhảy_key_compact=&#36;{compactedKeyJumps}/200 | tên_lỗi=&#36;{invalidNames} | đụng_JMX=&#36;{jmxCollisions} | lọt_ACL=&#36;{leakedAclTopics}&#96;,
+  };
+}
+
+function encodeAvroZigZagInt(n) {
+  let u = ((n &lt;&lt; 1) ^ (n &gt;&gt; 31)) &gt;&gt;&gt; 0;
+  const out = [];
+  while ((u &amp; ~0x7f) !== 0) {
+    out.push((u &amp; 0x7f) | 0x80);
+    u &gt;&gt;&gt;= 7;
+  }
+  out.push(u);
+  return Buffer.from(out);
+}
+
+function encodeAvroString(s) {
+  const utf8 = Buffer.from(s, 'utf8');
+  return Buffer.concat([encodeAvroZigZagInt(utf8.length), utf8]);
+}
+
+function encodeAvroNullableString(s) {
+  if (s === null) return encodeAvroZigZagInt(0);
+  return Buffer.concat([encodeAvroZigZagInt(1), encodeAvroString(s)]);
+}
+
+function encodeLoanCheckedOutAvroFrame(rec, schemaId = 42) {
+  const header = Buffer.alloc(5);
+  header[0] = 0x00;
+  header.writeUInt32BE(schemaId, 1);
+  return Buffer.concat([
+    header,
+    encodeAvroString(rec.loanId),
+    encodeAvroString(rec.equipmentId),
+    encodeAvroString(rec.studentRef),
+    encodeAvroZigZagInt(rec.priority),
+    encodeAvroNullableString(rec.photoClaimRef),
+  ]);
+}
+
+<span class="tok-comment">// Check 3</span>
+function check3SchemaRegistry(cfg) {
+  const sampleLoanRecord = {
+    loanId: 'LOAN-8001',
+    equipmentId: 'EQP-0201',
+    studentRef: 'usr_a8f21',
+    priority: 1,
+    photoClaimRef: 'r2://labflow-r2/insp/8001.jpg',
+  };
+  const jsonBytesPerRec = Buffer.byteLength(JSON.stringify(sampleLoanRecord), 'utf8');
+  const avroBytesPerRec = encodeLoanCheckedOutAvroFrame(sampleLoanRecord, 42).length;
+  const bytesPerRec = cfg.wireFormat === 'avro-5byte-id' ? avroBytesPerRec : jsonBytesPerRec;
+  const wireRatio = Number((jsonBytesPerRec / bytesPerRec).toFixed(2));
+
+  const registeredEventTypes = cfg.subjectNameStrategy === 'TopicRecordNameStrategy' ? 3 : 1;
+
+  const blocksThreeVersionTrap =
+    cfg.compatibilityMode === 'BACKWARD_TRANSITIVE' || cfg.compatibilityMode === 'FULL_TRANSITIVE';
+
+  let rollingDecodeErrors = 0;
+  if (cfg.compatibilityMode === 'FULL_TRANSITIVE') {
+    rollingDecodeErrors = 0;
+  } else if (cfg.compatibilityMode === 'BACKWARD' || cfg.compatibilityMode === 'BACKWARD_TRANSITIVE') {
+    rollingDecodeErrors = cfg.rollingUpgradeOrder === 'consumers-first' ? 0 : 10;
+  } else {
+    rollingDecodeErrors = 10;
+  }
+
+  const poisonCrashLoops = cfg.deserializationErrorMode === 'error-handling-dlt' ? 0 : 2;
+
+  const pass =
+    cfg.wireFormat === 'avro-5byte-id' &amp;&amp;
+    cfg.autoRegisterSchemasProd === false &amp;&amp;
+    registeredEventTypes === 3 &amp;&amp;
+    blocksThreeVersionTrap &amp;&amp;
+    rollingDecodeErrors === 0 &amp;&amp;
+    poisonCrashLoops === 0;
+
+  return {
+    pass,
+    detail: &#96;gọn=&#36;{wireRatio}x (&#36;{bytesPerRec}B/rec) | autoReg=&#36;{cfg.autoRegisterSchemasProd} | loại_sự_kiện=&#36;{registeredEventTypes}/3 | chặn_bẫy_3_bản=&#36;{blocksThreeVersionTrap ? 'OK' : 'LỌT'} | lỗi_nâng_cấp=&#36;{rollingDecodeErrors}/30 | crash_loop=&#36;{poisonCrashLoops}&#96;,
+  };
+}
+
+<span class="tok-comment">// Check 4</span>
+function check4RetentionCompaction(cfg) {
+  const PARTITIONS = 24;
+  const RF = 3;
+  const ACTIVE_SEG_GIB = 1;
+  const clusterCeilingGiB = PARTITIONS * RF * (cfg.telemetryRetentionPerPartGiB + ACTIVE_SEG_GIB);
+  const withinDiskBudget = cfg.telemetryRetentionPerPartGiB &gt;= 3 &amp;&amp; clusterCeilingGiB &lt;= 500;
+
+  const maxQuietRecordAgeHours = cfg.quietTopicSegmentHours + 72;
+  const quietTopicCompliant = maxQuietRecordAgeHours &lt;= 96;
+
+  const lostActiveDevices =
+    cfg.equipmentCleanupPolicy === 'compact' ? 0 : cfg.equipmentCleanupPolicy === 'compact,delete' ? 2 : 5;
+
+  const isRealTombstone = cfg.tombstonePayload === null;
+  const deletedRemovedOnFreshConsumer = isRealTombstone ? 1 : 0;
+  const zombieRecordsOnConsumerC = !isRealTombstone || cfg.deleteRetentionHours &lt;= 36 ? 1 : 0;
+
+  const pass =
+    withinDiskBudget &amp;&amp;
+    quietTopicCompliant &amp;&amp;
+    lostActiveDevices === 0 &amp;&amp;
+    isRealTombstone &amp;&amp;
+    deletedRemovedOnFreshConsumer === 1 &amp;&amp;
+    zombieRecordsOnConsumerC === 0;
+
+  return {
+    pass,
+    detail: &#96;trần_đĩa=&#36;{clusterCeilingGiB}GiB (min=3GiB/part, ngân_sách=500GiB) | tuổi_tối_đa=&#36;{maxQuietRecordAgeHours}h | mất_thiết_bị=&#36;{lostActiveDevices}/5 | tombstone_null=&#36;{isRealTombstone ? 'OK' : 'SAI'} | zombie_36h=&#36;{zombieRecordsOnConsumerC}&#96;,
+  };
+}
+
+console.log('[MÔ PHỎNG — không phải Kafka thật]');
+console.log('=== Lab 5 (Khởi đầu): Kiểm toán kiến trúc Topic, Sự kiện, Schema &amp; Vòng đời LabFlow (Ticket LF-501) ===&#92;n');
+
+const checks = [
+  ['Kiểm tra 1 (Bài 5.1 — Thiết kế sự kiện, Key, Headers &amp; Claim-Check)', check1EventDesign(EVENT_PAYLOAD_CONFIG)],
+  ['Kiểm tra 2 (Bài 5.2 — Định cỡ partition, bất biến, tên topic &amp; ACL)', check2PartitionsAndNaming(PARTITION_NAMING_CONFIG)],
+  ['Kiểm tra 3 (Bài 5.3 — Wire format, Schema Registry &amp; nâng cấp)', check3SchemaRegistry(SCHEMA_REGISTRY_CONFIG)],
+  ['Kiểm tra 4 (Bài 5.4 — Retention, Compaction, Tombstone &amp; Zombie)', check4RetentionCompaction(RETENTION_COMPACTION_CONFIG)],
+];
+
+let passed = 0;
+for (const [label, res] of checks) {
+  if (res.pass) passed++;
+  console.log(&#96;[&#36;{res.pass ? 'PASS' : 'FAIL'}] &#36;{label}&#96;);
+  console.log(&#96;       &#36;{res.detail}&#96;);
+}
+
+const score = (passed * 2).toFixed(1);
+console.log(&#96;&#92;nTỔNG KẾT LAB 5: &#36;{passed}/4 kiểm tra ĐẠT (&#36;{score}/8.0 điểm phần mã; cộng 2.0 điểm Mốc 5 = 10.0)&#96;);</code></pre>
+</details>
 
 <p>Real output when running <code>node chay/kafka-5-5-lab/01-khoi-dau-lab-5.mjs</code> on the authoring machine (<code>macOS arm64, Node v26.8.1</code> — your machine produces the same deterministic counts):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
@@ -6068,24 +6358,19 @@ TỔNG KẾT LAB 5: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
 <p>Pause and study two deceptive traps right inside that failure output: in Check 1, keying by <code>labRoom</code> reported <code>xé_phiếu=0/24</code> (zero split loans), which tricks beginners into thinking it is safe — yet because 85% of bookings happen in Room A301, <code>88%</code> of all traffic slammed into one hot partition! (Conversely, keying by random <code>eventId</code> flattens the hot partition but splits nearly every loan across multiple partitions, destroying per-loan ordering.) And in Check 4, setting <code>telemetryRetentionPerPartGiB: 20</code> looks tiny until you multiply <code>24 partitions &times; RF=3 &times; (20 + 1 GiB active segment) = 1,512 GiB</code> — triple the cluster's <code>500 GiB</code> disk budget!</p>
 
 <h3>3. Three-Tier Hints (Try First, Read One Tier at a Time)</h3>
-<p>Attempt all four <code>TODO</code> blocks in <code>01-khoi-dau-lab-5.mjs</code> before peeking. Use the map below to revisit the exact Chapter 5 lesson if a rule feels rusty, then unlock Tier 1 &rarr; Tier 2 &rarr; Tier 3 one layer at a time:</p>
+<p>Edit a copy of the starter file and fix the TODO blocks yourself first. Open one hint at a time, and only when you are stuck.</p>
 
-<div class="lz-map">
-  <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Check 1 &rarr; Lesson 5.1 (Designing Event Payloads)</div><div class="lz-nsub">Emit past-tense domain events only after the owning service commits truth, carry Fat (ECST) snapshots to eliminate lag-era callbacks, key by aggregate ID (<code>loanId</code>), filter by Kafka Headers before parsing JSON, and move photos to Claim-Check + strip raw PII.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Check 2 &rarr; Lesson 5.2 (Partition Count &amp; Naming Conventions)</div><div class="lz-nsub">Compute <code>max(ceil(T/P), ceil(T/C))</code> and round to a clean multiple of broker count (<code>12</code> on 3 brokers), never shrink partitions or alter compacted topics in-place, ban mixed <code>.</code>/<code>_</code> JMX collisions, disable auto-topic creation, and end Prefix ACLs with a dot.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Check 3 &rarr; Lesson 5.3 (Schemas &amp; Schema Registry)</div><div class="lz-nsub">Encode with Avro 5-byte magic + Schema ID, disable <code>auto.register.schemas</code> in production, pick <code>TopicRecordNameStrategy</code> for multi-event topics, enforce <code>*_TRANSITIVE</code> compatibility, upgrade Consumers before Producers for <code>BACKWARD*</code>, and wrap deserialization with DLT routing.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Check 4 &rarr; Lesson 5.4 (Retention &amp; Log Compaction)</div><div class="lz-nsub">Budget disk by <code>P &times; RF &times; (retention.bytes + segment.bytes)</code>, shrink <code>segment.ms</code> on quiet compliance topics, use pure <code>compact</code> for state topics, emit <code>value = null</code> Tombstones, and set <code>delete.retention.ms</code> strictly longer than max consumer downtime.</div></div></div>
-</div>
-
-<p><strong>💡 Tier 1 Hint — Architectural reasoning (no exact strings revealed yet):</strong></p>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
 <ul>
   <li><strong>TODO 1:</strong> A command topic tells another service what to do <em>before</em> the owning service confirms success — if inventory rejects 5 loans, notification already emailed 5 students a lie. Thin events force every lagging consumer group to call back over HTTP and read <em>future</em> state. Keying by a popular room creates a hot partition, while keying by a per-event UUID destroys per-loan ordering. Large binaries break batching (<code>batch.size=16384</code>) and hit Kafka's ~1 MB record limit.</li>
   <li><strong>TODO 2:</strong> Peak throughput <code>2,400 &times; 1.5 = 3,600 msg/s</code> divided by <code>350 msg/s</code> per consumer requires at least <code>11</code> partitions — rounding up to a multiple of <code>3</code> brokers that also divides cleanly by <code>2, 3, 4, 6, 12</code> consumers gives zero skew. Kafka forbids shrinking partitions, and increasing partitions in-place on a compacted topic splits the same key across two partitions so compaction can no longer deduplicate it. Finally, prefix <code>"labflow.loan"</code> without a trailing dot matches <code>labflow.loan-audit-secret.internal</code>!</li>
   <li><strong>TODO 3:</strong> Default <code>TopicNameStrategy</code> binds an entire topic to a single schema subject (<code>&lt;topic&gt;-value</code>), blocking multi-event topics like <code>labflow.loan.events</code>. Default <code>BACKWARD</code> only checks version <code>N</code> against <code>N-1</code>, so deleting <code>priority: int</code> in v2 and re-adding <code>priority: string</code> in v3 slips right through and crashes any consumer replaying v1! Under <code>BACKWARD*</code>, new Consumers can read old + new data, whereas old Consumers cannot read new data — so Consumers must upgrade first.</li>
-  <li><strong>TODO 4:</strong> With <code>24</code> partitions and <code>RF=3</code>, there are <code>72</code> partition replicas on disk; each replica holds up to <code>retention.bytes + 1 active segment</code>. Each partition must hold <strong>at least <code>3 GiB</code></strong> (the lab's 3-day telemetry requirement), while <code>72 &times; 6 = 432 GiB &le; 500 GiB</code> and <code>72 &times; 7 = 504 GiB &gt; 500 GiB</code> — leaving a narrow safe band of <code>3</code> to <code>5 GiB</code> per partition! On a quiet topic with 72h retention, default <code>segment.ms=168h</code> keeps records alive up to <code>240h</code>. On a state topic, <code>compact,delete</code> erases quiet active devices, <code>"{}"</code> is just an ordinary non-null value (not a Tombstone), and <code>delete.retention.ms</code> must beat the 36h maintenance window.</li>
+  <li><strong>TODO 4:</strong> With <code>24</code> partitions and <code>RF=3</code>, there are <code>72</code> partition replicas on disk; each replica holds up to <code>retention.bytes + 1 active segment</code>. Each partition must hold <strong>at least <code>3 GiB</code></strong> (the lab's 3-day telemetry requirement), while <code>72 &times; 6 = 432 GiB &le; 500 GiB</code> and <code>72 &times; 7 = 504 GiB &gt; 500 GiB</code>. Work out the range that is left. On a quiet topic with 72h retention, default <code>segment.ms=168h</code> keeps records alive up to <code>240h</code>. On a state topic, <code>compact,delete</code> erases quiet active devices, <code>"{}"</code> is just an ordinary non-null value (not a Tombstone), and <code>delete.retention.ms</code> must beat the 36h maintenance window.</li>
 </ul>
+</details>
 
-<p><strong>💡 Tier 2 Hint — Exact mapping between Lab 5 simulation fields and real Apache Kafka 4.x / Schema Registry settings:</strong></p>
+<details><summary><strong>Hint 2 of 3 — settings to use and lessons to reread</strong></summary>
+<p>Check 1 comes from <a href="/courses/kafka/learn?lessonSlug=kafka-5-1-thiet-ke-su-kien">Lesson 5.1</a>, Check 2 from <a href="/courses/kafka/learn?lessonSlug=kafka-5-2-so-partition">Lesson 5.2</a>, Check 3 from <a href="/courses/kafka/learn?lessonSlug=kafka-5-3-schema">Lesson 5.3</a> and Check 4 from <a href="/courses/kafka/learn?lessonSlug=kafka-5-4-retention-compaction">Lesson 5.4</a>. The fields map to real Kafka 4.x and Schema Registry settings like this:</p>
 <table>
   <thead>
     <tr>
@@ -6098,7 +6383,7 @@ TỔNG KẾT LAB 5: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <tr><td><code>filterByKafkaHeaders</code></td><td><code>RecordHeaders</code> (<code>eventId</code>, <code>eventType</code>, <code>traceparent</code>)</td><td>Inspect lightweight header bytes before deserializing/parsing the full value payload.</td></tr>
     <tr><td><code>largePhotoMode</code></td><td>Claim-Check on Cloudflare R2/S3 + <code>max.message.bytes</code></td><td>Keep Kafka records tiny (URL + SHA-256) so <code>batch.size=16384</code> and <code>RF=3</code> stay fast.</td></tr>
     <tr><td><code>autoCreateTopicsEnable</code></td><td>Broker <code>auto.create.topics.enable</code></td><td>Kafka 4.x default: <code>true</code> (with <code>num.partitions=1</code>). Always set <code>false</code> in production.</td></tr>
-    <tr><td><code>loanTopicPartitions</code></td><td>Topic <code>--partitions</code></td><td><code>max(ceil(3600/350)) = 11</code> &rarr; round to <code>12</code> (divisible by 3 brokers and 1, 2, 3, 4, 6, 12 consumers).</td></tr>
+    <tr><td><code>loanTopicPartitions</code></td><td>Topic <code>--partitions</code></td><td><code>max(ceil(3600/350))</code>, then round up to a multiple of the 3 brokers.</td></tr>
     <tr><td><code>autoRegisterSchemasProd</code></td><td>Serializer <code>auto.register.schemas</code></td><td>Confluent default: <code>true</code>. Always set <code>false</code> in production; register schemas via CI/CD only.</td></tr>
     <tr><td><code>subjectNameStrategy</code></td><td><code>value.subject.name.strategy</code></td><td>Default: <code>TopicNameStrategy</code>. Use <code>TopicRecordNameStrategy</code> for multi-event topics.</td></tr>
     <tr><td><code>compatibilityMode</code></td><td>Schema Registry compatibility level</td><td>Default: <code>BACKWARD</code> (non-transitive). Use <code>BACKWARD_TRANSITIVE</code> or <code>FULL_TRANSITIVE</code>.</td></tr>
@@ -6107,14 +6392,42 @@ TỔNG KẾT LAB 5: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <tr><td><code>tombstonePayload</code> &amp; <code>deleteRetentionHours</code></td><td><code>value = null</code> + Topic <code>delete.retention.ms</code></td><td>Default <code>delete.retention.ms=86400000</code> ms (24h). Raise to <code>172800000</code> ms (48h+) for 36h maintenance.</td></tr>
   </tbody>
 </table>
+</details>
 
-<p><strong>💡 Tier 3 Hint — Near-solution verification checklist (verify your edits before scrolling to the reference solution):</strong></p>
-<ul>
-  <li><strong>TODO 1:</strong> <code>topicStyle: 'domain-event'</code>, <code>payloadStyle: 'fat-ecst'</code>, <code>partitionKeyField: 'loanId'</code>, <code>filterByKafkaHeaders: true</code>, <code>largePhotoMode: 'claim-check-r2'</code>, <code>stripRawPii: true</code>.</li>
-  <li><strong>TODO 2:</strong> <code>autoCreateTopicsEnable: false</code>, <code>loanTopicPartitions: 12</code>, <code>allowShrinkPartitions: false</code>, <code>compactedScaleStrategy: 'migrate-new-v2-topic'</code>, <code>topicNamingPattern: 'domain-dot-canonical'</code>, <code>loanPrefixAcl: 'labflow.loan.'</code>.</li>
-  <li><strong>TODO 3:</strong> <code>wireFormat: 'avro-5byte-id'</code>, <code>autoRegisterSchemasProd: false</code>, <code>subjectNameStrategy: 'TopicRecordNameStrategy'</code>, <code>compatibilityMode: 'BACKWARD_TRANSITIVE'</code> (or <code>'FULL_TRANSITIVE'</code>), <code>rollingUpgradeOrder: 'consumers-first'</code>, <code>deserializationErrorMode: 'error-handling-dlt'</code>.</li>
-  <li><strong>TODO 4:</strong> <code>telemetryRetentionPerPartGiB: 5</code> (any integer from <code>3</code> to <code>5</code> satisfies both the <code>&ge; 3 GiB</code> minimum for 3 days of telemetry and the <code>&le; 500 GiB</code> cluster budget), <code>quietTopicSegmentHours: 24</code> (any &le; <code>24</code>), <code>equipmentCleanupPolicy: 'compact'</code>, <code>tombstonePayload: null</code>, <code>deleteRetentionHours: 48</code> (any &gt; <code>36</code>).</li>
-</ul>
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>This frame has the right shape but no decisions. Replace each <code>undefined</code> with your value and be ready to explain it in one sentence. As it stands, the checks do not pass.</p>
+<pre><code class="language-javascript">const EVENT_PAYLOAD_CONFIG = {
+  topicStyle: undefined, <span class="tok-comment">// TODO: who may announce a loan, and when? 'command-per-service' | 'domain-event'</span>
+  payloadStyle: undefined, <span class="tok-comment">// TODO: must lagging consumers call back over HTTP? 'thin-id-only' | 'fat-ecst'</span>
+  partitionKeyField: undefined, <span class="tok-comment">// TODO: keep order per loan AND spread the load: 'eventId' | 'labRoom' | 'loanId'</span>
+  filterByKafkaHeaders: undefined, <span class="tok-comment">// TODO: must you parse 1000 bodies to use 50?</span>
+  largePhotoMode: undefined, <span class="tok-comment">// TODO: does a 1 MB photo belong in the log? 'inline-base64' | 'claim-check-r2'</span>
+  stripRawPii: undefined, <span class="tok-comment">// TODO: can you delete an email from an immutable log later?</span>
+};
+const PARTITION_NAMING_CONFIG = {
+  autoCreateTopicsEnable: undefined, <span class="tok-comment">// TODO: what does a typo in a topic name create?</span>
+  loanTopicPartitions: undefined, <span class="tok-comment">// TODO: peak x headroom / one consumer, rounded up to a multiple of the brokers</span>
+  allowShrinkPartitions: undefined, <span class="tok-comment">// TODO: does Kafka support this at all?</span>
+  compactedScaleStrategy: undefined, <span class="tok-comment">// TODO: what happens to old keys when the partition count changes? 'alter-in-place' | 'migrate-new-v2-topic'</span>
+  topicNamingPattern: undefined, <span class="tok-comment">// TODO: why do . and _ collide in metrics? 'mixed-dot-underscore' | 'domain-dot-canonical'</span>
+  loanPrefixAcl: undefined, <span class="tok-comment">// TODO: which other topics start with the same letters?</span>
+};
+const SCHEMA_REGISTRY_CONFIG = {
+  wireFormat: undefined, <span class="tok-comment">// TODO: how does a reader find the schema? 'raw-json' | 'avro-5byte-id'</span>
+  autoRegisterSchemasProd: undefined, <span class="tok-comment">// TODO: who should register schemas: the app or CI?</span>
+  subjectNameStrategy: undefined, <span class="tok-comment">// TODO: three event types share one topic: 'TopicNameStrategy' | 'TopicRecordNameStrategy'</span>
+  compatibilityMode: undefined, <span class="tok-comment">// TODO: compare with one old version or all of them? 'NONE' | 'BACKWARD' | 'BACKWARD_TRANSITIVE' | 'FULL_TRANSITIVE'</span>
+  rollingUpgradeOrder: undefined, <span class="tok-comment">// TODO: who must understand both formats first? 'producers-first' | 'consumers-first'</span>
+  deserializationErrorMode: undefined, <span class="tok-comment">// TODO: can a restart fix a broken record? 'crash-loop' | 'error-handling-dlt'</span>
+};
+const RETENTION_COMPACTION_CONFIG = {
+  telemetryRetentionPerPartGiB: undefined, <span class="tok-comment">// TODO: at least 3, and 24 x 3 x (X + 1) must stay within 500</span>
+  quietTopicSegmentHours: undefined, <span class="tok-comment">// TODO: the open segment is never deleted. How long may it stay open?</span>
+  equipmentCleanupPolicy: undefined, <span class="tok-comment">// TODO: may a quiet device disappear? 'delete' | 'compact' | 'compact,delete'</span>
+  tombstonePayload: undefined, <span class="tok-comment">// TODO: which value means deleted? '{}' | null</span>
+  deleteRetentionHours: undefined, <span class="tok-comment">// TODO: longer than the longest time a consumer is off</span>
+};</code></pre>
+</details>
 
 <h3>4. Lab 5 Grading Rubric (10.0 Points Total)</h3>
 <table>
@@ -6227,39 +6540,133 @@ TỔNG KẾT LAB 5: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
   </tbody>
 </table>
 <p><strong>Total across 5 LabFlow topics:</strong> <code>51</code> partitions (<code>17</code> leaders per broker) and <code>600.3 GiB</code> total planned cluster storage (~<code>200.1 GiB/broker</code>) — well inside a <code>650 GiB</code> cluster budget. Note the distinction: a pure <code>compact</code> topic (<code>labflow.equipment.state</code>) is <strong>not</strong> capped by <code>retention.bytes</code>; its real size depends on active key count, average value size, and Log Cleaner progress, so its <code>~10.8 GiB</code> figure is a capacity <em>estimate</em> (assuming &le; <code>0.5 GiB</code> live data/partition + <code>0.1 GiB</code> active segment), and the <code>600.3 GiB</code> total combines <code>589.5 GiB</code> of hard <code>delete</code> ceilings plus this <code>10.8 GiB</code> estimate.</p>
-<p><em>Scope note on Chapter 6 supplementary DLQ:</em> the Spring Boot reference snippet at the end of this lab introduces an extra 6-partition DLQ (<code>labflow.equipment.dlq</code>, <code>1 GiB/part</code> + <code>0.5 GiB</code> seg = <code>27.0 GiB</code> hard ceiling) for Chapter 6's <code>EquipmentStateConsumer</code>. It is <strong>not</strong> yet counted in the 5 topics, <code>51</code> partitions, or <code>600.3 GiB</code> total above (nor in Milestone 5's <code>CATALOG</code>); before using it in production, add it to <code>catalog/topics.yaml</code> and <code>CATALOG</code> and recalculate the cluster budget (<code>57</code> partitions, <code>627.3 GiB</code> total).</p>
+<p><em>Scope note on Chapter 6 supplementary DLQ:</em> the Spring Boot frame in the self-check section introduces an extra 6-partition DLQ (<code>labflow.equipment.dlq</code>, <code>1 GiB/part</code> + <code>0.5 GiB</code> seg = <code>27.0 GiB</code> hard ceiling) for Chapter 6's <code>EquipmentStateConsumer</code>. It is <strong>not</strong> yet counted in the 5 topics, <code>51</code> partitions, or <code>600.3 GiB</code> total above (nor in Milestone 5's <code>CATALOG</code>); before using it in production, add it to <code>catalog/topics.yaml</code> and <code>CATALOG</code> and recalculate the cluster budget (<code>57</code> partitions, <code>627.3 GiB</code> total).</p>
 
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">1. GitOps Catalog &amp; Schemas</span><span class="lz-v"><code>catalog/topics.yaml</code> (declarative topic configs, owners, Prefix ACLs, disk budgets) + <code>schemas/com.labflow.LoanCheckedOut.avsc</code> (v1 &amp; v2) and <code>schemas/equipment_state.proto</code> (or <code>.avsc</code>).</span></div>
-  <div class="lz-layer"><span class="lz-k">2. Executable CI Validator</span><span class="lz-v"><code>catalog/validate-catalog.mjs</code> (adapted from <code>03-moc-5-labflow-catalog-validator.mjs</code> below) — proves <code>MODE=safe</code> reports <code>0</code> violations while <code>MODE=unsafe</code> catches <code>21</code> governance violations and blocks PR merge.</span></div>
+  <div class="lz-layer"><span class="lz-k">2. Executable CI Validator</span><span class="lz-v"><code>catalog/validate-catalog.mjs</code> (built from the frame below) — proves <code>MODE=safe</code> reports <code>0</code> violations while <code>MODE=unsafe</code> catches <code>21</code> governance violations and blocks PR merge.</span></div>
   <div class="lz-layer"><span class="lz-k">3. Event Catalog Spec</span><span class="lz-v"><code>docs/milestone-5-event-catalog.md</code> — topic table, throughput sizing math, mandatory headers (<code>eventId</code>, <code>eventType</code>, <code>traceparent</code>), PII &amp; Claim-Check policy, rolling-upgrade order, and Tombstone retention SLA.</span></div>
   <div class="lz-layer"><span class="lz-k">4. Proof &amp; Git Tag</span><span class="lz-v"><code>docs/milestone-5-proof.txt</code> — real outputs of Lab 5 (<code>4/4 PASS</code>), Milestone 5 validator (<code>MODE=safe</code>, <code>MODE=unsafe</code>, and tighter budget/maintenance test), plus CLI creation output from your local Kafka 4.4.0 Docker setup, tagged <code>milestone-5</code>.</span></div>
 </div>
 
-<p><strong>Runnable Milestone 5 CI Catalog Validator — <code>chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code></strong> (zero-dependency plain Node.js simulation — it validates the inline <code>CATALOG</code> object inside the script rather than parsing YAML; run <code>node chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code> for safe mode and <code>MODE=unsafe node chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code> to see CI block a defective PR):</p>
+<p><strong>Requirements for <code>catalog/validate-catalog.mjs</code>.</strong> CI runs this script on every pull request. It reads the catalog, prints each broken rule and refuses the merge.</p>
+<ul>
+  <li>On your catalog it prints <code>Vi phạm phát hiện: 0</code>, <code>51</code> partitions and <code>600.3 GiB</code>.</li>
+  <li>On the broken pull request it finds all <code>21</code> violations in one run.</li>
+  <li>It compares the newest schema with every older version, not only the previous one.</li>
+  <li>With <code>MAINTENANCE_HOURS=72 CLUSTER_DISK_BUDGET_GIB=550</code> it reports exactly two violations.</li>
+  <li>Add a non-zero exit code when a rule is broken, so CI really stops.</li>
+</ul>
+<details><summary><strong>Hint 1 of 3 — how to think</strong></summary>
+<ul>
+  <li>Write each rule from this chapter as one sentence that is true or false for a topic. Each sentence becomes one <code>if</code>.</li>
+  <li>Which rules look at one topic, and which need the whole catalog?</li>
+  <li>A schema went <code>int</code>, then removed, then <code>string</code>. Which two versions must you compare to see the problem?</li>
+</ul>
+</details>
 
-<pre><code class="language-javascript"><span class="tok-comment">// Excerpt from chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</span>
-<span class="tok-comment">// Note: checks the inline CATALOG object (zero npm deps; does NOT parse catalog/topics.yaml).</span>
-<span class="tok-comment">// Validates: topic naming, JMX collisions (. vs _), broker divisibility, RF/minISR, trailing-dot ACLs,</span>
-<span class="tok-comment">// cluster disk budget (hard ceilings + compact estimate), headers/PII/Claim-Check, transitive schemas, and tombstone SLA.</span>
-const canonicalRe = /^[a-z0-9]+(&#92;.[a-z0-9-]+){2,3}$/;
+<details><summary><strong>Hint 2 of 3 — APIs and lessons to reread</strong></summary>
+<p>You need a regular expression for names, a <code>Map</code> for metric names after replacing <code>.</code> with <code>_</code>, <code>endsWith</code>, <code>Buffer.byteLength</code> and <code>Object.entries</code>. Reread <a href="/courses/kafka/learn?lessonSlug=kafka-5-1-thiet-ke-su-kien">Lesson 5.1</a> for headers and personal data, <a href="/courses/kafka/learn?lessonSlug=kafka-5-2-so-partition">Lesson 5.2</a> for names and partitions, <a href="/courses/kafka/learn?lessonSlug=kafka-5-3-schema">Lesson 5.3</a> for compatibility and <a href="/courses/kafka/learn?lessonSlug=kafka-5-4-retention-compaction">Lesson 5.4</a> for disk and tombstones.</p>
+</details>
+
+<details><summary><strong>Hint 3 of 3 — code frame with TODOs</strong></summary>
+<p>The broken pull request and the report are ready. The script stops with a <code>TODO</code> error until you write the catalog and the checks. Delete the <code>throw</code> line when you finish.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// catalog/validate-catalog.mjs — frame</span>
+const SAFE = (process.env.MODE ?? 'safe') !== 'unsafe';
+const CLUSTER_DISK_BUDGET_GIB = Number(process.env.CLUSTER_DISK_BUDGET_GIB ?? 650);
+const MAINTENANCE_HOURS = Number(process.env.MAINTENANCE_HOURS ?? 36);
+const BROKERS = 3;
+
+<span class="tok-comment">// A broken pull request, used to test your checks.</span>
+const BAD_PR = {
+  topics: [
+    { name: 'labflow.booking.events', key: 'bookingId', partitions: 6, rf: 3, minIsr: 2, policy: 'delete', retentionDays: 7, retentionPerPartGiB: 1, segmentGiB: 1, aclPrefix: 'labflow.booking' },
+    { name: 'labflow.loan_events', key: 'labRoom', partitions: 10, rf: 3, minIsr: 1, policy: 'delete', retentionDays: 7, retentionPerPartGiB: 2, segmentGiB: 1, aclPrefix: 'labflow.loan' },
+    { name: 'labflow_loan.events', key: 'equipmentId', partitions: 6, rf: 3, minIsr: 2, policy: 'compact,delete', retentionDays: 7, retentionPerPartGiB: 0.5, segmentGiB: 1, deleteRetentionHours: 12, aclPrefix: 'labflow.equipment' },
+    { name: 'labflow.telemetry.raw', key: 'deviceId', partitions: 24, rf: 3, minIsr: 2, policy: 'delete', retentionDays: 3, retentionPerPartGiB: 12, segmentGiB: 1, aclPrefix: 'labflow.telemetry' },
+    { name: 'labflow.notification.dlq', key: 'originalKey', partitions: 3, rf: 3, minIsr: 2, policy: 'delete', retentionDays: 30, retentionPerPartGiB: 1, segmentGiB: 0.5, aclPrefix: 'labflow.notification' },
+  ],
+  schemaPolicy: {
+    format: 'RAW_JSON',
+    autoRegisterSchemas: true,
+    subjectStrategy: 'TopicNameStrategy',
+    compatibility: 'BACKWARD',
+    loanEventVersions: [
+      { version: 1, fields: { loanId: 'string', equipmentId: 'string', priority: 'int' } },
+      { version: 2, fields: { loanId: 'string', equipmentId: 'string' } },
+      { version: 3, fields: { loanId: 'string', equipmentId: 'string', priority: 'string="NORMAL"' } },
+    ],
+  },
+  sampleEnvelope: {
+    headers: {},
+    payload: { loanId: 'LOAN-9001', studentEmail: 'an@sv.example', photoBase64: 'A'.repeat(1_200_000) },
+  },
+  tombstoneValue: '{}',
+};
+
+const MY_CATALOG = {
+  topics: [
+    { name: 'labflow.booking.events', key: 'bookingId', partitions: 6, rf: 3, minIsr: 2, policy: 'delete', retentionDays: 7, retentionPerPartGiB: 1, segmentGiB: 1, aclPrefix: 'labflow.booking.' },
+    <span class="tok-comment">// TODO 1: add the other four topics from the blueprint table</span>
+    <span class="tok-comment">// a compact topic uses estimatedLivePerPartGiB and deleteRetentionHours instead of retentionPerPartGiB</span>
+  ],
+  schemaPolicy: {
+    format: 'AVRO',
+    autoRegisterSchemas: undefined, <span class="tok-comment">// TODO 2</span>
+    subjectStrategy: undefined,     <span class="tok-comment">// TODO 2</span>
+    compatibility: undefined,       <span class="tok-comment">// TODO 2</span>
+    loanEventVersions: [
+      { version: 1, fields: { loanId: 'string', equipmentId: 'string', priority: 'int' } },
+      <span class="tok-comment">// TODO 3: version 2 adds photoClaimRef without breaking readers of version 1</span>
+    ],
+  },
+  sampleEnvelope: {
+    headers: {}, <span class="tok-comment">// TODO 4: the three mandatory headers</span>
+    payload: {}, <span class="tok-comment">// TODO 4: no raw email, no photo bytes</span>
+  },
+  tombstoneValue: undefined, <span class="tok-comment">// TODO 4</span>
+};
+
+const CATALOG = SAFE ? MY_CATALOG : BAD_PR;
+const violations = [];
+let totalPartitions = 0;
+let totalClusterDiskGiB = 0;
+let compactEstimatedDiskGiB = 0;
+
 for (const t of CATALOG.topics) {
-  if (!canonicalRe.test(t.name) || t.name.startsWith('__')) {
-    violations.push(&#96;TEN_TOPIC: "&#36;{t.name}" vi pham chuan &lt;domain&gt;.&lt;entity&gt;.&lt;category&gt;&#96;);
-  }
-  const jmxKey = t.name.replace(/&#92;./g, '_');
-  if (jmxSeen.has(jmxKey)) {
-    violations.push(&#96;DUNG_JMX: "&#36;{t.name}" xung dot metric JMX "&#36;{jmxKey}" voi "&#36;{jmxSeen.get(jmxKey)}"&#96;);
-  }
-  jmxSeen.set(jmxKey, t.name);
-  if (t.partitions % BROKERS !== 0) violations.push(&#96;PARTITION_LECH: P=&#36;{t.partitions}&#96;);
-  if (!t.aclPrefix.endsWith('.')) violations.push(&#96;ACL_LONG: "&#36;{t.aclPrefix}"&#96;);
-  const perPartGiB = t.policy === 'compact' ? t.estimatedLivePerPartGiB : t.retentionPerPartGiB;
-  totalClusterDiskGiB += t.partitions * t.rf * (perPartGiB + t.segmentGiB);
+  totalPartitions += t.partitions;
+  <span class="tok-comment">// TODO 5: push one message for each broken rule</span>
+  <span class="tok-comment">//   TEN_TOPIC, DUNG_JMX, PARTITION_LECH, DO_BEN_YEU, ACL_LONG</span>
+  <span class="tok-comment">// TODO 6: add the disk of this topic: partitions x rf x (data + one open segment)</span>
 }
-<span class="tok-comment">// Full runnable validator in chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</span></code></pre>
+<span class="tok-comment">// TODO 7: TRAN_DIA when the total is over CLUSTER_DISK_BUDGET_GIB</span>
+<span class="tok-comment">// TODO 8: THIEU_HEADER, PAYLOAD_QUA_LON, LO_PII</span>
+<span class="tok-comment">// TODO 9: AUTO_REGISTER, SUBJECT_STRATEGY, TUONG_THICH, and VO_SCHEMA_BAC_CAU (compare the newest version with EVERY older one)</span>
+<span class="tok-comment">// TODO 10: CHINH_SACH_STATE, TOMBSTONE_GIA, ZOMBIE_RECORD (compare with MAINTENANCE_HOURS)</span>
+throw new Error('TODO 1-10: validate-catalog');
 
-<p>Real output of <code>node chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code> (<code>MODE=safe</code>) on the authoring machine (<code>macOS arm64, Node v26.8.1</code>):</p>
+const sp = CATALOG.schemaPolicy;
+console.log('[MÔ PHỎNG — không phải Kafka thật]');
+console.log(&#96;=== Mốc dự án 5 (MODE=&#36;{SAFE ? 'safe' : 'unsafe'} | ngân_sách_đĩa=&#36;{CLUSTER_DISK_BUDGET_GIB}GiB | bảo_trì=&#36;{MAINTENANCE_HOURS}h) ===&#96;);
+console.log(&#96;Danh mục LabFlow: &#36;{CATALOG.topics.length} topic | tổng_partition=&#36;{totalPartitions} | tổng_đĩa_cụm=&#36;{totalClusterDiskGiB} GiB (gồm &#36;{compactEstimatedDiskGiB} GiB ước lượng compact | ~&#36;{(totalClusterDiskGiB / BROKERS).toFixed(1)} GiB/broker)&#96;);
+console.log(&#96;Schema Registry: format=&#36;{sp.format} | strategy=&#36;{sp.subjectStrategy} | compatibility=&#36;{sp.compatibility} | autoReg=&#36;{sp.autoRegisterSchemas}&#96;);
+
+if (violations.length === 0) {
+  console.log('Vi phạm phát hiện: 0');
+  console.log('KẾT LUẬN: ĐẠT CHUẨN MỐC 5 (danh mục 5 topic sạch chuẩn, schema bắc cầu an toàn, trần đĩa và vòng đời tombstone hợp lệ)');
+} else {
+  console.log(&#96;Vi phạm phát hiện: &#36;{violations.length}&#96;);
+  for (const v of violations) console.log(&#96;  - [VI_PHAM] &#36;{v}&#96;);
+  console.log('KẾT LUẬN: VI PHẠM HỢP ĐỒNG CHƯƠNG 5 (CI chặn merge Pull Request)');
+}</code></pre>
+</details>
+
+<p>Run the three cases:</p>
+<pre><code class="language-bash">node catalog/validate-catalog.mjs
+MODE=unsafe node catalog/validate-catalog.mjs
+MAINTENANCE_HOURS=72 CLUSTER_DISK_BUDGET_GIB=550 node catalog/validate-catalog.mjs</code></pre>
+
+<p><strong>Reference result, your catalog</strong> (from an earlier real run):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 5 (MODE=safe | ngân_sách_đĩa=650GiB | bảo_trì=36h) ===
 Danh mục LabFlow: 5 topic | tổng_partition=51 | tổng_đĩa_cụm=600.3 GiB (gồm 10.8 GiB ước lượng compact | ~200.1 GiB/broker)
@@ -6267,7 +6674,7 @@ Schema Registry: format=AVRO | strategy=TopicRecordNameStrategy | compatibility=
 Vi phạm phát hiện: 0
 KẾT LUẬN: ĐẠT CHUẨN MỐC 5 (danh mục 5 topic sạch chuẩn, schema bắc cầu an toàn, trần đĩa và vòng đời tombstone hợp lệ)</div>
 
-<p>Real output of <code>MODE=unsafe node chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code> (catching 21 violations across all four Chapter 5 lessons in one CI pass):</p>
+<p><strong>Reference result, <code>MODE=unsafe</code></strong> (21 violations, some lines are cut here):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 5 (MODE=unsafe | ngân_sách_đĩa=650GiB | bảo_trì=36h) ===
 Danh mục LabFlow: 5 topic | tổng_partition=49 | tổng_đĩa_cụm=1102.5 GiB (gồm 0 GiB ước lượng compact | ~367.5 GiB/broker)
@@ -6294,10 +6701,18 @@ Vi phạm phát hiện: 21
   - [VI_PHAM] ZOMBIE_RECORD: delete.retention.ms=12h &lt;= bảo trì consumer 36h
 KẾT LUẬN: VI PHẠM HỢP ĐỒNG CHƯƠNG 5 (CI chặn merge Pull Request)</div>
 
-<p><strong>Real GitOps Catalog (excerpt: 2/5 topics) &amp; Avro Schema v2 for your repository</strong> (not executed in this lesson — committed to your Milestone 5 repo alongside the remaining 3 topics from the blueprint table above and applied against your local Kafka 4.4.0 + Schema Registry stack from <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a>). <strong>Important:</strong> because <code>03-moc-5-labflow-catalog-validator.mjs</code> has zero npm dependencies, it validates the hardcoded <code>CATALOG</code> object inside the script and does <em>not</em> read <code>catalog/topics.yaml</code> directly. When adapting Milestone 5 to your own project — or solving the tighter disk-budget / longer maintenance-window exercises below — editing YAML alone will not change validator output; update <code>CATALOG</code> in the script to match (or add a YAML parser / load a <code>catalog/topics.json</code> file via <code>fs.readFileSync</code> so CI reads the file directly):</p>
+<h4>Common mistakes</h4>
+<ul>
+  <li>Forgetting the open segment in the disk sum. The real disk is larger than <code>retention.bytes</code> says.</li>
+  <li>Treating the size of a compacted topic as a hard limit. It is only an estimate.</li>
+  <li>Changing <code>topics.yaml</code> but not the object the script reads. The result stays the same and you trust the wrong file.</li>
+  <li>Checking the new schema only against the previous version.</li>
+</ul>
 
-<pre><code class="language-yaml"><span class="tok-comment"># catalog/topics.yaml — Excerpt (2/5 topics) of declarative Kafka 4.x Topic Catalog (GitOps target)</span>
-<span class="tok-comment"># Add labflow.booking.events, labflow.telemetry.raw, and labflow.notification.dlq from the blueprint table above.</span>
+<p><strong>Catalog and schema files for your repository.</strong> Fill <code>catalog/topics.yaml</code> from the blueprint table and write <code>schemas/com.labflow.LoanCheckedOut.avsc</code>. Version 2 needs five fields: <code>loanId</code>, <code>equipmentId</code>, <code>studentRef</code>, <code>priority</code> (a number) and <code>photoClaimRef</code> (may be empty, so an old record can still be read). They pass when the Schema Registry command below answers <code>{"is_compatible":true}</code>. The frame above reads the object inside the script. If you want one source of truth, load the file with <code>fs.readFileSync</code>.</p>
+<details><summary><strong>Frames for topics.yaml and the Avro schema</strong></summary>
+<p>Replace each <code>null</code>. In the schema, add the three missing fields and think about which one needs a default value.</p>
+<pre><code class="language-yaml"><span class="tok-comment"># catalog/topics.yaml — frame, 2 of 5 topics. Add the other three from the blueprint table.</span>
 cluster:
   brokers: 3
   auto_create_topics_enable: false
@@ -6312,15 +6727,15 @@ topics:
     acl_prefix: "labflow.loan."
     schema:
       format: AVRO
-      subject_strategy: TopicRecordNameStrategy
-      compatibility: BACKWARD_TRANSITIVE
-      auto_register_schemas: false
+      subject_strategy: null           <span class="tok-comment"># TODO: several event types share this topic</span>
+      compatibility: null              <span class="tok-comment"># TODO: one old version or all of them?</span>
+      auto_register_schemas: null      <span class="tok-comment"># TODO</span>
     config:
       min.insync.replicas: 2
       cleanup.policy: delete
-      retention.ms: 604800000          <span class="tok-comment"># 7 days</span>
-      retention.bytes: 2147483648      <span class="tok-comment"># 2 GiB per partition replica</span>
-      segment.bytes: 1073741824        <span class="tok-comment"># 1 GiB active segment</span>
+      retention.ms: null               <span class="tok-comment"># TODO: 7 days in ms</span>
+      retention.bytes: null            <span class="tok-comment"># TODO: per partition copy</span>
+      segment.bytes: null              <span class="tok-comment"># TODO</span>
 
   - name: labflow.equipment.state
     owner: team-labflow-inventory
@@ -6332,14 +6747,14 @@ topics:
       format: AVRO
       subject_strategy: TopicNameStrategy
       compatibility: FULL_TRANSITIVE
-      auto_register_schemas: false
+      auto_register_schemas: null      <span class="tok-comment"># TODO</span>
     config:
       min.insync.replicas: 2
-      cleanup.policy: compact          <span class="tok-comment"># pure compact: never erase quiet active devices</span>
-      segment.bytes: 104857600         <span class="tok-comment"># 100 MiB for prompt compaction</span>
-      segment.ms: 86400000             <span class="tok-comment"># 24h roll window</span>
+      cleanup.policy: null             <span class="tok-comment"># TODO: may a quiet device disappear?</span>
+      segment.bytes: null              <span class="tok-comment"># TODO</span>
+      segment.ms: null                 <span class="tok-comment"># TODO</span>
       min.cleanable.dirty.ratio: 0.5
-      delete.retention.ms: 172800000   <span class="tok-comment"># 48h (&gt; 36h weekend consumer maintenance)</span></code></pre>
+      delete.retention.ms: null        <span class="tok-comment"># TODO: longer than the 36h maintenance</span></code></pre>
 
 <pre><code class="language-json">{
   "type": "record",
@@ -6347,12 +6762,10 @@ topics:
   "namespace": "com.labflow",
   "fields": [
     { "name": "loanId", "type": "string" },
-    { "name": "equipmentId", "type": "string" },
-    { "name": "studentRef", "type": "string" },
-    { "name": "priority", "type": "int" },
-    { "name": "photoClaimRef", "type": ["null", "string"], "default": null }
+    { "name": "equipmentId", "type": "string" }
   ]
 }</code></pre>
+</details>
 
 <p><strong>Real Apache Kafka 4.4.0 CLI &amp; Confluent Schema Registry REST API commands</strong> to materialize the catalog and run the CI compatibility check on your own machine (not executed here — requires local Docker Kafka <code>apache/kafka:4.4.0</code> + Schema Registry; run locally to observe <code>Created topic ...</code>, <code>Dynamic configs for topic ...</code>, and <code>{"is_compatible":true}</code>):</p>
 
@@ -6430,7 +6843,7 @@ curl -s -X POST http://127.0.0.1:8081/compatibility/subjects/labflow.loan.events
 
 <h3>How Companies Do It in Production</h3>
 <ul>
-  <li><strong>Topics-as-Code (GitOps) + PR CI Linter:</strong> Engineers never click "Create Topic" in a UI on production. Every topic lives in a Git YAML/Terraform repository (you will practice Infrastructure as Code in <a href="/courses/infrastructure-as-code">Infrastructure as Code</a>) gated by a CI script just like <code>03-moc-5-labflow-catalog-validator.mjs</code> that rejects bad names, JMX collisions, broker-skewed partition counts, missing owners, and disk-budget overruns.</li>
+  <li><strong>Topics-as-Code (GitOps) + PR CI Linter:</strong> Engineers never click "Create Topic" in a UI on production. Every topic lives in a Git YAML/Terraform repository (you will practice Infrastructure as Code in <a href="/courses/infrastructure-as-code">Infrastructure as Code</a>) gated by a CI script just like <code>catalog/validate-catalog.mjs</code> that rejects bad names, JMX collisions, broker-skewed partition counts, missing owners, and disk-budget overruns.</li>
   <li><strong>CI Schema Registry Gate:</strong> Every <code>.avsc</code> / <code>.proto</code> PR runs <code>POST /compatibility/subjects/{subject}/versions</code> against a staging/prod Schema Registry before merge. Production apps always boot with <code>auto.register.schemas=false</code> and <code>use.latest.version=true</code> (or pinned IDs) so runtime code can never mutate contracts.</li>
   <li><strong>Explicit Event Catalog Portal:</strong> Every topic documents its owning team, Slack/on-call channel, key field, Avro/Protobuf subject, retention/compaction SLA, and PII classification so downstream data teams (see <a href="/courses/data-engineering">Data Engineering</a>) never guess what a field means.</li>
   <li><strong>Automated Disk &amp; Cleaner Monitoring:</strong> SRE teams monitor per-broker disk usage against the sum of <code>P &times; RF &times; (retention.bytes + segment.bytes)</code> and alert immediately if Kafka's Log Cleaner thread dies (<code>DeadThreadCount &gt; 0</code> — covered in <a href="/courses/kafka/learn?lessonSlug=kafka-9-1-giam-sat">Lesson 9.1</a>) so compacted topics never silently swell until the disk fills.</li>
@@ -6460,48 +6873,26 @@ curl -s -X POST http://127.0.0.1:8081/compatibility/subjects/labflow.loan.events
     <em>Common mistake:</em> Recommending manual deletion of broker log files or sending <code>"{}"</code> as a tombstone payload.</li>
 </ol>
 
-<h3>✅ Reference Solution (Read Only After Completing Your Attempt)</h3>
-<p>Only the 4 <code>TODO</code> blocks change between <code>01-khoi-dau-lab-5.mjs</code> and <code>02-loi-giai-lab-5.mjs</code>:</p>
+<h3>✅ Self-check: requirements, pass criteria and common mistakes</h3>
+<p>LabFlow is your own project, so this lesson gives you requirements, reference numbers and hints, not a finished solution. Your proof is a run on your machine that meets the criteria below.</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-5-5-lab/02-loi-giai-lab-5.mjs (the 4 fixed TODO blocks)</span>
-const EVENT_PAYLOAD_CONFIG = {
-  topicStyle: 'domain-event',
-  payloadStyle: 'fat-ecst',
-  partitionKeyField: 'loanId',
-  filterByKafkaHeaders: true,
-  largePhotoMode: 'claim-check-r2',
-  stripRawPii: true,
-};
+<h4>Requirements and pass criteria</h4>
+<table>
+  <thead><tr><th>Check</th><th>Requirement</th><th>Pass when the report shows</th></tr></thead>
+  <tbody>
+    <tr><td>Check 1</td><td>No false email, no HTTP call back, order per loan, load spread out, small records, no personal data</td><td><code>0</code> false emails, <code>0</code> calls, <code>0/24</code> split, hot partition at most <code>35%</code>, <code>50/1000</code> parsed, <code>0</code> leaks</td></tr>
+    <tr><td>Check 2</td><td>Enough partitions, even split, no shrink, clean names, ACL matches only loan topics</td><td>skew <code>0%</code>, <code>0/200</code> key jumps, <code>0</code> name errors, <code>0</code> ACL leaks</td></tr>
+    <tr><td>Check 3</td><td>Small binary records, three event types on one topic, the three-version trap is blocked, safe upgrade</td><td><code>3/3</code> types, trap <code>OK</code>, <code>0/30</code> errors, <code>0</code> crash loops</td></tr>
+    <tr><td>Check 4</td><td>Disk within the budget, old records removed in time, no lost device, no zombie</td><td>at most <code>500GiB</code>, at most <code>96h</code>, <code>0/5</code> lost, <code>zombie_36h=0</code></td></tr>
+  </tbody>
+</table>
 
-const PARTITION_NAMING_CONFIG = {
-  autoCreateTopicsEnable: false,
-  loanTopicPartitions: 12,
-  allowShrinkPartitions: false,
-  compactedScaleStrategy: 'migrate-new-v2-topic',
-  topicNamingPattern: 'domain-dot-canonical',
-  loanPrefixAcl: 'labflow.loan.',
-};
+<p>Run your edited copy:</p>
+<pre><code class="language-bash">node chay/kafka-5-5-lab/01-khoi-dau-lab-5.mjs</code></pre>
 
-const SCHEMA_REGISTRY_CONFIG = {
-  wireFormat: 'avro-5byte-id',
-  autoRegisterSchemasProd: false,
-  subjectNameStrategy: 'TopicRecordNameStrategy',
-  compatibilityMode: 'BACKWARD_TRANSITIVE',
-  rollingUpgradeOrder: 'consumers-first',
-  deserializationErrorMode: 'error-handling-dlt',
-};
-
-const RETENTION_COMPACTION_CONFIG = {
-  telemetryRetentionPerPartGiB: 5,
-  quietTopicSegmentHours: 24,
-  equipmentCleanupPolicy: 'compact',
-  tombstonePayload: null,
-  deleteRetentionHours: 48,
-};</code></pre>
-
-<p>Real output of <code>node chay/kafka-5-5-lab/02-loi-giai-lab-5.mjs</code> on the authoring machine (<code>macOS arm64, Node v26.8.1</code>):</p>
+<p><strong>Reference result</strong> (from an earlier real run, Node.js, macOS arm64; use it to compare, your numbers may differ where the note says so):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
-=== Lab 5 (Lời giải): Kiểm toán kiến trúc Topic, Sự kiện, Schema &amp; Vòng đời LabFlow (Ticket LF-501) ===
+=== Lab 5 (Khởi đầu): Kiểm toán kiến trúc Topic, Sự kiện, Schema &amp; Vòng đời LabFlow (Ticket LF-501) ===
 
 [PASS] Kiểm tra 1 (Bài 5.1 — Thiết kế sự kiện, Key, Headers &amp; Claim-Check)
        email_sai=0 | rec=45 | http_gọi_ngược=0 | xé_phiếu=0/24 | nóng=21% | parse=50/1000 | vượt_1MB=0/20 | lộ_PII=0/20 | log=4033B
@@ -6513,23 +6904,24 @@ const RETENTION_COMPACTION_CONFIG = {
        trần_đĩa=432GiB (min=3GiB/part, ngân_sách=500GiB) | tuổi_tối_đa=96h | mất_thiết_bị=0/5 | tombstone_null=OK | zombie_36h=0
 
 TỔNG KẾT LAB 5: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 5 = 10.0)</div>
+<p>The disk number and the maximum age in Check 4 depend on the values you choose. Other values can pass too if they stay inside the limits.</p>
 
-<p><strong>Real Apache Kafka 4.x Client Code — Node.js (KafkaJS + Schema Registry):</strong> Long-lived producer emitting a Claim-Check Avro event with Kafka Headers on <code>labflow.loan.events</code> AND emitting a true <code>value: null</code> Tombstone on <code>labflow.equipment.state</code> (not executed in this lesson — requires a Kafka 4.4.0 broker, Schema Registry, and npm packages; check KafkaJS maintenance activity on GitHub/npm or evaluate <code>@confluentinc/kafka-javascript</code> before production adoption; equivalent behavior was executed in Lab 5 checks above):</p>
-
+<details><summary><strong>Client frames: Node.js producer and Spring consumer, with TODOs</strong></summary>
+<p>These frames need your own Kafka cluster and installed client packages, so they were not run while writing this lesson. Each <code>TODO</code> is one decision you already made in the simulation.</p>
+<p>The consumer keeps its table in memory, one map per partition. After a restart it must rebuild the table, and after a rebalance it must forget the partitions it lost. If every instance needs the whole table, use PostgreSQL or a <code>GlobalKTable</code> instead. <code>labflow.equipment.dlq</code> is extra: add it to your catalog and count its <code>27.0 GiB</code> before you use it. You will wire this in <a href="/courses/kafka/learn?lessonSlug=kafka-6-1-spring-kafka">Lesson 6.1</a>.</p>
 <pre><code class="language-typescript"><span class="tok-comment">// Node.js / TypeScript (KafkaJS + Confluent Schema Registry) — LabFlow Chapter 5 Contract Producer</span>
 import { Kafka } from 'kafkajs';
 import { SchemaRegistry } from '@kafkajs/confluent-schema-registry';
 
 const kafka = new Kafka({ clientId: 'labflow-catalog-publisher', brokers: ['127.0.0.1:9092'] });
-const producer = kafka.producer({ idempotent: true });
+const producer = kafka.producer({ idempotent: undefined /* TODO */ });
 const registry = new SchemaRegistry({ host: 'http://127.0.0.1:8081' });
 
 let loanCheckedOutSchemaId: number;
 
 export async function startPublisher() {
-  await producer.connect();
-  <span class="tok-comment">// auto.register.schemas is OFF in production: look up the CI-registered schema ID by TopicRecordNameStrategy</span>
-  loanCheckedOutSchemaId = await registry.getLatestSchemaId('labflow.loan.events-com.labflow.LoanCheckedOut');
+  <span class="tok-comment">// TODO 1: connect once, then look up the schema ID that CI registered. Which subject name does the strategy give?</span>
+  throw new Error('TODO 1');
 }
 
 export async function publishLoanCheckedOut(
@@ -6539,42 +6931,20 @@ export async function publishLoanCheckedOut(
   photoClaimRef: string | null,
   traceparent: string
 ) {
-  const encodedValue = await registry.encode(loanCheckedOutSchemaId, {
-    loanId,
-    equipmentId,
-    studentRef,
-    priority: 1,
-    photoClaimRef, <span class="tok-comment">// Cloudflare R2 Claim-Check URL + SHA-256 reference, never Base64 bytes</span>
-  });
-  await producer.send({
-    topic: 'labflow.loan.events',
-    acks: -1,
-    messages: [{
-      key: loanId,
-      value: encodedValue,
-      headers: {
-        eventId: crypto.randomUUID(),
-        eventType: 'LoanCheckedOut',
-        traceparent,
-      },
-    }],
-  });
+  <span class="tok-comment">// TODO 2: encode the value; the photo is only a reference</span>
+  <span class="tok-comment">// TODO 3: send with the right key, acks and the three mandatory headers</span>
+  throw new Error('TODO 2-3');
 }
 
 export async function decommissionEquipment(equipmentId: string) {
-  <span class="tok-comment">// True Kafka Tombstone on compacted topic: non-null key + value === null (NEVER "{}")</span>
-  await producer.send({
-    topic: 'labflow.equipment.state',
-    acks: -1,
-    messages: [{ key: equipmentId, value: null }],
-  });
+  <span class="tok-comment">// TODO 4: tell the compacted topic that this device is gone</span>
+  throw new Error('TODO 4');
 }
 
 export async function stopPublisher() {
-  await producer.disconnect();
+  <span class="tok-comment">// TODO 5</span>
+  throw new Error('TODO 5');
 }</code></pre>
-
-<p><strong>Real Apache Kafka 4.x Client Code — Java / Spring for Apache Kafka:</strong> Declarative compacted state topic + supplementary pre-declared DLQ topic (<code>labflow.equipment.dlq</code> for Chapter 6's consumer — matching the catalog's <code>&lt;domain&gt;.&lt;entity&gt;.dlq</code> convention with explicit <code>retention.bytes</code>/<code>segment.bytes</code>, because <code>auto.create.topics.enable=false</code> causes Spring's default <code>&lt;topic&gt;-dlt</code> destination to fail if not pre-created), explicit destination resolver on <code>DeadLetterPublishingRecoverer</code>, and Tombstone-aware <code>@KafkaListener</code> implementing <code>ConsumerSeekAware</code> (<code>onPartitionsAssigned</code> + <code>onPartitionsRevoked</code>) to keep its per-partition in-memory map clean across restarts and rebalances (not executed here — requires Kafka 4.4.0 + Spring Boot / <code>spring-kafka</code>; we will wire and test it live in <a href="/courses/kafka/learn?lessonSlug=kafka-6-1-spring-kafka">Lessons 6.1–6.2</a>):</p>
 
 <pre><code class="language-java"><span class="tok-comment">// Java / Spring for Apache Kafka — Compacted State Topic + Supplementary DLQ + Partition-Scoped Seek-Aware Listener</span>
 @Configuration
@@ -6582,39 +6952,20 @@ public class LabFlowCatalogConfig {
 
   @Bean
   public NewTopic equipmentStateTopic() {
-    return TopicBuilder.name("labflow.equipment.state")
-        .partitions(6)
-        .replicas(3)
-        .compact()
-        .config(TopicConfig.MIN_IN_SYNC_REPLICAS_CONFIG, "2")
-        .config(TopicConfig.SEGMENT_BYTES_CONFIG, "104857600")
-        .config(TopicConfig.SEGMENT_MS_CONFIG, "86400000")
-        .config(TopicConfig.DELETE_RETENTION_MS_CONFIG, "172800000")
-        .build();
+    <span class="tok-comment">// TODO 1: 6 partitions, RF=3, compact. Which segment and delete.retention values fit the 36h maintenance?</span>
+    throw new UnsupportedOperationException("TODO");
   }
 
   @Bean
   public NewTopic equipmentDlqTopic() {
-    <span class="tok-comment">// Supplementary DLQ for Chapter 6's consumer (NOT yet counted in Milestone 5's 5 topics / 51P / 600.3 GiB).</span>
-    <span class="tok-comment">// Before enabling it, add it to catalog/topics.yaml &amp; CATALOG and recalculate budget (+6P, +27.0 GiB ceiling).</span>
-    return TopicBuilder.name("labflow.equipment.dlq")
-        .partitions(6)
-        .replicas(3)
-        .config(TopicConfig.MIN_IN_SYNC_REPLICAS_CONFIG, "2")
-        .config(TopicConfig.RETENTION_MS_CONFIG, "2592000000")     <span class="tok-comment">// 30 days</span>
-        .config(TopicConfig.RETENTION_BYTES_CONFIG, "1073741824")  <span class="tok-comment">// 1 GiB/partition hard cap</span>
-        .config(TopicConfig.SEGMENT_BYTES_CONFIG, "536870912")     <span class="tok-comment">// 512 MiB (0.5 GiB) active segment</span>
-        .build();
+    <span class="tok-comment">// TODO 2: create it first, because auto-create is off. Give it a size limit</span>
+    throw new UnsupportedOperationException("TODO");
   }
 
   @Bean
   public DefaultErrorHandler kafkaErrorHandler(KafkaTemplate&lt;String, byte[]&gt; dltTemplate) {
-    <span class="tok-comment">// Explicit resolver avoids default "&lt;topic&gt;-dlt" (older Spring: ".DLT") missing when auto-create is OFF.</span>
-    <span class="tok-comment">// Use partition -1 instead of record.partition() if routing into a shared .dlq with fewer partitions.</span>
-    var recoverer = new DeadLetterPublishingRecoverer(
-        dltTemplate,
-        (record, ex) -&gt; new TopicPartition("labflow.equipment.dlq", record.partition()));
-    return new DefaultErrorHandler(recoverer, new FixedBackOff(0L, 0L));
+    <span class="tok-comment">// TODO 3: DeadLetterPublishingRecoverer with an explicit destination, plus a back-off</span>
+    throw new UnsupportedOperationException("TODO");
   }
 }
 
@@ -6627,15 +6978,14 @@ public class EquipmentStateConsumer implements ConsumerSeekAware {
   @Override
   public void onPartitionsAssigned(
       Map&lt;TopicPartition, Long&gt; assignments, ConsumerSeekCallback callback) {
-    <span class="tok-comment">// Reset each assigned partition's map and rewind to offset 0 to rebuild all prior equipment state</span>
-    assignments.keySet().forEach(tp -&gt; stateTable.put(tp.partition(), new ConcurrentHashMap&lt;&gt;()));
-    callback.seekToBeginning(assignments.keySet());
+    <span class="tok-comment">// TODO 4: the map lives in memory. Where must reading start to rebuild it?</span>
+    throw new UnsupportedOperationException("TODO");
   }
 
   @Override
   public void onPartitionsRevoked(Collection&lt;TopicPartition&gt; partitions) {
-    <span class="tok-comment">// Evict revoked partitions immediately so stale keys never linger if their Tombstone is cleaned later</span>
-    partitions.forEach(tp -&gt; stateTable.remove(tp.partition()));
+    <span class="tok-comment">// TODO 5: drop what this instance no longer owns</span>
+    throw new UnsupportedOperationException("TODO");
   }
 
   @KafkaListener(topics = "labflow.equipment.state", groupId = "cg.labflow-ui.equipment-state")
@@ -6643,20 +6993,25 @@ public class EquipmentStateConsumer implements ConsumerSeekAware {
       @Header(KafkaHeaders.RECEIVED_PARTITION) int partition,
       @Header(KafkaHeaders.RECEIVED_KEY) String equipmentId,
       @Payload(required = false) Object avroRecord) {
-    var partitionState = stateTable.computeIfAbsent(partition, p -&gt; new ConcurrentHashMap&lt;&gt;());
-    if (avroRecord == null) {
-      partitionState.remove(equipmentId); <span class="tok-comment">// Real Tombstone (value == null) -&gt; evict from this partition's State Table</span>
-    } else {
-      partitionState.put(equipmentId, avroRecord); <span class="tok-comment">// Idempotent upsert by key within its partition</span>
-    }
+    <span class="tok-comment">// TODO 6: null means deleted, anything else is an upsert</span>
+    throw new UnsupportedOperationException("TODO");
   }
 }</code></pre>
-<p><em>Important design note on <code>EquipmentStateConsumer</code> &amp; <code>equipmentDlqTopic</code>:</em> because <code>stateTable</code> lives in JVM memory, resuming from a committed offset after a restart would miss older devices — implementing <code>ConsumerSeekAware</code>, resetting each assigned partition's map and calling <code>seekToBeginning</code> in <code>onPartitionsAssigned</code> rebuilds the map cleanly. Just as important, storing keys per partition (<code>Map&lt;Integer, Map&lt;String, Object&gt;&gt;</code> via <code>@Header(KafkaHeaders.RECEIVED_PARTITION)</code>) and overriding <code>onPartitionsRevoked</code> to drop revoked partitions ensures this instance truly holds <em>only</em> its currently assigned partitions; without <code>onPartitionsRevoked</code>, keys from a revoked partition would linger in RAM after a rebalance, and if a key's Tombstone were purged before that partition returned, <code>seekToBeginning</code> could never erase that stale entry. In a multi-instance deployment with a fixed <code>groupId</code>, each instance only holds keys from its assigned partitions; if every instance needs the complete equipment table, store state in a durable database (PostgreSQL) or use a per-instance group ID / Kafka Streams <code>GlobalKTable</code>. Finally, note that <code>labflow.equipment.dlq</code> (6 partitions, <code>retention.bytes=1 GiB/part</code> + <code>segment.bytes=0.5 GiB</code> &rArr; <code>27.0 GiB</code> ceiling) is a <strong>supplementary DLQ</strong> for Chapter 6's consumer and is <strong>not</strong> yet counted in Milestone 5's 5 topics, <code>51</code> partitions, or <code>600.3 GiB</code> total; because <code>auto.create.topics.enable=false</code>, when you enable it you must add it to <code>catalog/topics.yaml</code> and <code>CATALOG</code> first (with explicit <code>retention.bytes</code> and enough partitions, or route with partition <code>-1</code>) and recalculate the cluster budget (<code>57</code> partitions, <code>627.3 GiB</code> total).</p>
+</details>
+
+<h4>Common mistakes</h4>
+<ul>
+  <li>Choosing the room as the key because no loan is split. Look at the hot partition number too.</li>
+  <li>Reading <code>retention.bytes</code> as the limit for the whole topic. It applies to each partition copy.</li>
+  <li>Writing the ACL prefix without the final dot. Other topics with the same first letters become readable.</li>
+  <li>Sending <code>"{}"</code> to delete a key. Only a <code>null</code> value removes it.</li>
+  <li>Upgrading producers first under <code>BACKWARD</code>. Old consumers cannot read the new records.</li>
+</ul>
 
 <h3>🚀 Stretch Challenges</h3>
 <ol>
-  <li><strong>Test every key strategy in Check 1:</strong> In <code>02-loi-giai-lab-5.mjs</code>, temporarily change <code>partitionKeyField</code> to <code>'eventId'</code> and run it. Observe how <code>nóng</code> stays low while <code>xé_phiếu</code> explodes — proving that <code>loanId</code> is the only key balancing both per-entity ordering and partition spread.</li>
-  <li><strong>Tighten the cluster disk budget &amp; holiday outage SLA:</strong> Run <code>MAINTENANCE_HOURS=72 CLUSTER_DISK_BUDGET_GIB=550 node chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code>. Watch CI immediately flag both <code>TRAN_DIA</code> (<code>600.3 GiB &gt; 550 GiB</code>) and <code>ZOMBIE_RECORD</code> (<code>48h &le; 72h</code>), then calculate the exact <code>retention.bytes</code> per partition on <code>labflow.telemetry.raw</code> and <code>delete.retention.ms</code> on <code>labflow.equipment.state</code> needed to pass again, and update <code>CATALOG</code> inside <code>03-moc-5-labflow-catalog-validator.mjs</code> (alongside <code>catalog/topics.yaml</code>) to verify <code>0</code> violations.</li>
+  <li><strong>Test every key strategy in Check 1:</strong> In your copy that already passes, temporarily change <code>partitionKeyField</code> to <code>'eventId'</code> and run it. Observe how <code>nóng</code> stays low while <code>xé_phiếu</code> explodes — proving that <code>loanId</code> is the only key balancing both per-entity ordering and partition spread.</li>
+  <li><strong>Tighten the cluster disk budget &amp; holiday outage SLA:</strong> Run <code>MAINTENANCE_HOURS=72 CLUSTER_DISK_BUDGET_GIB=550 node catalog/validate-catalog.mjs</code>. Watch CI immediately flag both <code>TRAN_DIA</code> (<code>600.3 GiB &gt; 550 GiB</code>) and <code>ZOMBIE_RECORD</code> (<code>48h &le; 72h</code>), then calculate the exact <code>retention.bytes</code> per partition on <code>labflow.telemetry.raw</code> and <code>delete.retention.ms</code> on <code>labflow.equipment.state</code> needed to pass again, and update <code>CATALOG</code> inside <code>catalog/validate-catalog.mjs</code> (alongside <code>catalog/topics.yaml</code>) to verify <code>0</code> violations.</li>
   <li><strong>Live Schema Registry drill on Docker:</strong> If you have Docker running locally, add Confluent Schema Registry to your <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Lesson 0.2</a> Compose stack, register <code>LoanCheckedOut</code> v1 (<code>priority: int</code>), v2 (drop <code>priority</code>), and attempt registering v3 (<code>priority: string</code>) under <code>BACKWARD</code> vs <code>BACKWARD_TRANSITIVE</code> using <code>curl</code>.</li>
 </ol>
 
@@ -6664,9 +7019,9 @@ public class EquipmentStateConsumer implements ConsumerSeekAware {
 <div class="callout ok">
   <ol>
     <li>Run the starter audit <code>node chay/kafka-5-5-lab/01-khoi-dau-lab-5.mjs</code> and confirm all four checks print <code>[FAIL]</code> (<code>0/4</code>).</li>
-    <li>Edit only the 4 <code>TODO</code> blocks in <code>01-khoi-dau-lab-5.mjs</code> (without peeking at <code>02-loi-giai-lab-5.mjs</code>) until all four checks print <code>[PASS]</code> (<code>8.0/8.0</code>).</li>
-    <li>Run the Milestone 5 CI validator across all three scenarios: <code>node chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code>, then <code>MODE=unsafe node chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code>, and finally <code>MAINTENANCE_HOURS=72 CLUSTER_DISK_BUDGET_GIB=550 node chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code>. Note the exact violation counts (<code>0</code> vs <code>21</code> vs <code>2</code>) and explain why tightening the disk budget by 100 GiB forces adjusting <code>labflow.telemetry.raw</code> first (it accounts for <code>432 / 600.3 GiB = 72%</code> of the cluster disk budget total). Remember to edit <code>CATALOG</code> in the validator script if you want to verify your tightened values!</li>
-    <li>Adapt <code>catalog/topics.yaml</code> (including all 5 topics of your project), <code>schemas/*.avsc</code>, and <code>CATALOG</code> inside <code>03-moc-5-labflow-catalog-validator.mjs</code> (or wire a YAML/JSON file reader so the validator reads your catalog file directly), write <code>docs/milestone-5-event-catalog.md</code>, save outputs into <code>docs/milestone-5-proof.txt</code>, and tag your Git commit <code>milestone-5</code>.</li>
+    <li>Edit only the 4 <code>TODO</code> blocks in <code>01-khoi-dau-lab-5.mjs</code> until all four checks print <code>[PASS]</code> (<code>8.0/8.0</code>).</li>
+    <li>Finish <code>catalog/validate-catalog.mjs</code>, then run it across all three scenarios: <code>node catalog/validate-catalog.mjs</code>, then <code>MODE=unsafe node catalog/validate-catalog.mjs</code>, and finally <code>MAINTENANCE_HOURS=72 CLUSTER_DISK_BUDGET_GIB=550 node catalog/validate-catalog.mjs</code>. Note the exact violation counts (<code>0</code> vs <code>21</code> vs <code>2</code>) and explain why tightening the disk budget by 100 GiB forces adjusting <code>labflow.telemetry.raw</code> first (it accounts for <code>432 / 600.3 GiB = 72%</code> of the cluster disk budget total). Remember to edit <code>CATALOG</code> in the validator script if you want to verify your tightened values!</li>
+    <li>Adapt <code>catalog/topics.yaml</code> (including all 5 topics of your project), <code>schemas/*.avsc</code>, and <code>CATALOG</code> inside <code>catalog/validate-catalog.mjs</code> (or wire a YAML/JSON file reader so the validator reads your catalog file directly), write <code>docs/milestone-5-event-catalog.md</code>, save outputs into <code>docs/milestone-5-proof.txt</code>, and tag your Git commit <code>milestone-5</code>.</li>
   </ol>
   <p><strong>Done when:</strong> <code>01-khoi-dau-lab-5.mjs</code> prints <code>4/4 kiểm tra ĐẠT</code>, your Milestone 5 validator prints <code>Vi phạm phát hiện: 0</code> (<code>ĐẠT CHUẨN MỐC 5</code>) in safe mode and blocks <code>MODE=unsafe</code>, and your repository is tagged <code>milestone-5</code>.</p>
 </div>
@@ -6820,7 +7175,320 @@ const RETENTION_COMPACTION_CONFIG = {
 };
 
 <span class="tok-comment">// ==================== BỘ KIỂM TOÁN TỰ ĐỘNG (KHÔNG SỬA PHẦN DƯỚI) ====================</span>
-<span class="tok-comment">// Toàn văn bộ kiểm chạy thật nằm trong chay/kafka-5-5-lab/01-khoi-dau-lab-5.mjs (check1..check4).</span></code></pre>
+<span class="tok-comment">// Dán bộ chấm trong khung bên dưới vào đây.</span></code></pre>
+
+<details><summary><strong>Bộ chấm đầy đủ của <code>01-khoi-dau-lab-5.mjs</code> (dán dưới các khối TODO, không sửa)</strong></summary>
+<p>Phần này chỉ đo lựa chọn của bạn rồi in PASS hoặc FAIL.</p>
+<pre><code class="language-javascript">function hashBucket(key, partitions) {
+  let h = 2166136261;
+  for (let i = 0; i &lt; key.length; i++) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h &gt;&gt;&gt; 0) % partitions;
+}
+
+<span class="tok-comment">// Kiểm tra 1: Bài 5.1 — Thiết kế nội dung sự kiện, Key, Headers, Claim-Check &amp; PII</span>
+function check1EventDesign(cfg) {
+  <span class="tok-comment">// A) Event vs Command: 50 yêu cầu mượn, 5 phiếu bị kho từ chối</span>
+  const falseEmails = cfg.topicStyle === 'domain-event' ? 0 : 5;
+  const emittedRecords = cfg.topicStyle === 'domain-event' ? 45 : 150;
+
+  <span class="tok-comment">// B) Fat vs Thin trên 150 sự kiện, 4 consumer group, 40% có lag</span>
+  const httpCallbacks = cfg.payloadStyle === 'fat-ecst' ? 0 : 600;
+  const staleLagReads = cfg.payloadStyle === 'fat-ecst' ? 0 : 60;
+
+  <span class="tok-comment">// C) Key partitioning trên 24 phiếu mượn (3 sự kiện/phiếu = 72 bản ghi), 85% thuộc phòng A301</span>
+  const PARTITIONS = 6;
+  const counts = Array(PARTITIONS).fill(0);
+  const loanParts = new Map();
+  let splitLoans = 0;
+  for (let i = 1; i &lt;= 24; i++) {
+    const loanId = &#96;LOAN-&#36;{8000 + i}&#96;;
+    const room = i &lt;= 20 ? 'ROOM-A301' : &#96;ROOM-B20&#36;{i - 20}&#96;;
+    const seen = new Set();
+    for (let step = 1; step &lt;= 3; step++) {
+      const eventId = &#96;&#36;{loanId}-evt-&#36;{step}&#96;;
+      const key =
+        cfg.partitionKeyField === 'loanId'
+          ? loanId
+          : cfg.partitionKeyField === 'labRoom'
+            ? room
+            : eventId;
+      const p = hashBucket(key, PARTITIONS);
+      counts[p]++;
+      seen.add(p);
+    }
+    loanParts.set(loanId, seen.size);
+    if (seen.size &gt; 1) splitLoans++;
+  }
+  const hotPct = Math.round((Math.max(...counts) / 72) * 100);
+
+  <span class="tok-comment">// D) Header filter trên 1000 sự kiện (chỉ 50 là EquipmentDamaged cần parse)</span>
+  const jsonParses = cfg.filterByKafkaHeaders ? 50 : 1000;
+
+  <span class="tok-comment">// E) Claim-Check + PII trên 20 ảnh kiểm tra thiết bị (5 ảnh &gt; 1 MiB khi Base64)</span>
+  const MAX_BYTES = 1048576;
+  let rejectedTooLarge = 0;
+  let totalLogBytes = 0;
+  let sha256Verified = 0;
+  for (let i = 1; i &lt;= 20; i++) {
+    const rawPhotoBytes = i &lt;= 15 ? 300_000 : 900_000;
+    const digest = crypto.createHash('sha256').update(&#96;photo-&#36;{i}-&#36;{rawPhotoBytes}&#96;).digest('hex');
+    if (cfg.largePhotoMode === 'claim-check-r2') {
+      const rec = JSON.stringify({
+        eventId: &#96;INSP-&#36;{i}&#96;,
+        equipmentId: &#96;EQP-&#36;{200 + i}&#96;,
+        studentRef: cfg.stripRawPii ? &#96;usr_hash_&#36;{i}&#96; : &#96;sv&#36;{i}@sv.example&#96;,
+        photoRef: { bucket: 'labflow-r2', key: &#96;insp/&#36;{i}.jpg&#96;, sha256: digest },
+      });
+      const len = Buffer.byteLength(rec);
+      if (len &gt; MAX_BYTES) rejectedTooLarge++;
+      else {
+        totalLogBytes += len;
+        sha256Verified++;
+      }
+    } else {
+      const base64Len = Math.ceil((rawPhotoBytes * 4) / 3) + 180;
+      if (base64Len &gt; MAX_BYTES) rejectedTooLarge++;
+      else totalLogBytes += base64Len;
+    }
+  }
+  const rawPiiLeaks = cfg.stripRawPii ? 0 : 20;
+
+  const pass =
+    falseEmails === 0 &amp;&amp;
+    httpCallbacks === 0 &amp;&amp;
+    staleLagReads === 0 &amp;&amp;
+    splitLoans === 0 &amp;&amp;
+    hotPct &lt;= 35 &amp;&amp;
+    jsonParses === 50 &amp;&amp;
+    rejectedTooLarge === 0 &amp;&amp;
+    rawPiiLeaks === 0 &amp;&amp;
+    sha256Verified === 20;
+
+  return {
+    pass,
+    detail: &#96;email_sai=&#36;{falseEmails} | rec=&#36;{emittedRecords} | http_gọi_ngược=&#36;{httpCallbacks} | xé_phiếu=&#36;{splitLoans}/24 | nóng=&#36;{hotPct}% | parse=&#36;{jsonParses}/1000 | vượt_1MB=&#36;{rejectedTooLarge}/20 | lộ_PII=&#36;{rawPiiLeaks}/20 | log=&#36;{totalLogBytes}B&#96;,
+  };
+}
+
+<span class="tok-comment">// Kiểm tra 2: Bài 5.2 — Định cỡ partition, bất biến, quy ước tên &amp; Prefix ACL</span>
+function check2PartitionsAndNaming(cfg) {
+  <span class="tok-comment">// A) Thông lượng: peak 2400 × 1.5 = 3600 msg/s; consumer = 350 msg/s</span>
+  const requiredMin = Math.ceil((2400 * 1.5) / 350);
+  const p = cfg.loanTopicPartitions;
+  const meetsThroughput = p &gt;= requiredMin &amp;&amp; p &lt;= 36;
+  const balancedAcross3Brokers = p % 3 === 0;
+  <span class="tok-comment">// Kiểm tra độ lệch khi scale C = 6 consumer</span>
+  const minPerC = Math.floor(p / 6);
+  const maxPerC = Math.ceil(p / 6);
+  const skewAt6 = minPerC === 0 ? 100 : Math.round(((maxPerC - minPerC) / minPerC) * 100);
+
+  <span class="tok-comment">// B) Không giảm partition &amp; không tăng tại chỗ compacted topic</span>
+  const shrinkBlocked = cfg.allowShrinkPartitions === false;
+  <span class="tok-comment">// Mô phỏng tăng tại chỗ 6 -&gt; 12 trên 200 khoá thiết bị</span>
+  let compactedKeyJumps = 0;
+  if (cfg.compactedScaleStrategy !== 'migrate-new-v2-topic') {
+    for (let i = 1; i &lt;= 200; i++) {
+      const k = &#96;EQP-&#36;{String(i).padStart(4, '0')}&#96;;
+      if (hashBucket(k, 6) !== hashBucket(k, 12)) compactedKeyJumps++;
+    }
+  }
+
+  <span class="tok-comment">// C) Linter tên topic &amp; xung đột JMX (. vs _)</span>
+  const candidateNames =
+    cfg.topicNamingPattern === 'domain-dot-canonical'
+      ? [
+          'labflow.booking.events',
+          'labflow.loan.events',
+          'labflow.equipment.state',
+          'labflow.telemetry.raw',
+          'labflow.notification.dlq',
+        ]
+      : [
+          'labflow.loan_events',
+          'labflow_loan.events',
+          'LabFlow-Booking',
+          '__labflow_internal',
+          'labflow.telemetry.raw',
+        ];
+  const canonicalRe = /^[a-z0-9]+(&#92;.[a-z0-9-]+){2,3}$/;
+  const invalidNames = candidateNames.filter((n) =&gt; !canonicalRe.test(n) || n.startsWith('__')).length;
+  const jmxNormalized = new Set(candidateNames.map((n) =&gt; n.replace(/&#92;./g, '_')));
+  const jmxCollisions = candidateNames.length - jmxNormalized.size;
+
+  <span class="tok-comment">// D) Prefix ACL trên 4 topic</span>
+  const allTopics = [
+    'labflow.loan.events',
+    'labflow.loan.retry-30s',
+    'labflow.loan-audit-secret.internal',
+    'labflow.loan_legacy.temp',
+  ];
+  const matched = allTopics.filter((t) =&gt; t.startsWith(cfg.loanPrefixAcl));
+  const leakedAclTopics = matched.filter((t) =&gt; !t.startsWith('labflow.loan.')).length;
+
+  const pass =
+    cfg.autoCreateTopicsEnable === false &amp;&amp;
+    meetsThroughput &amp;&amp;
+    balancedAcross3Brokers &amp;&amp;
+    skewAt6 === 0 &amp;&amp;
+    shrinkBlocked &amp;&amp;
+    compactedKeyJumps === 0 &amp;&amp;
+    invalidNames === 0 &amp;&amp;
+    jmxCollisions === 0 &amp;&amp;
+    leakedAclTopics === 0 &amp;&amp;
+    matched.length === 2;
+
+  return {
+    pass,
+    detail: &#96;autoCreate=&#36;{cfg.autoCreateTopicsEnable} | P=&#36;{p} (lệch@6C=&#36;{skewAt6}%) | chặn_giảm=&#36;{shrinkBlocked ? 'OK' : 'SAI'} | nhảy_key_compact=&#36;{compactedKeyJumps}/200 | tên_lỗi=&#36;{invalidNames} | đụng_JMX=&#36;{jmxCollisions} | lọt_ACL=&#36;{leakedAclTopics}&#96;,
+  };
+}
+
+<span class="tok-comment">// Mã hoá nhị phân Avro thật theo đặc tả Apache Avro (zigzag varint + length-prefixed UTF-8 + union index)</span>
+<span class="tok-comment">// kèm 5-byte Confluent Schema Registry wire header (0x00 + 4-byte schemaId) để đo kích thước thật trên bản ghi mẫu.</span>
+function encodeAvroZigZagInt(n) {
+  let u = ((n &lt;&lt; 1) ^ (n &gt;&gt; 31)) &gt;&gt;&gt; 0;
+  const out = [];
+  while ((u &amp; ~0x7f) !== 0) {
+    out.push((u &amp; 0x7f) | 0x80);
+    u &gt;&gt;&gt;= 7;
+  }
+  out.push(u);
+  return Buffer.from(out);
+}
+
+function encodeAvroString(s) {
+  const utf8 = Buffer.from(s, 'utf8');
+  return Buffer.concat([encodeAvroZigZagInt(utf8.length), utf8]);
+}
+
+function encodeAvroNullableString(s) {
+  if (s === null) return encodeAvroZigZagInt(0); <span class="tok-comment">// nhánh union 0 = null</span>
+  return Buffer.concat([encodeAvroZigZagInt(1), encodeAvroString(s)]); <span class="tok-comment">// nhánh union 1 = string</span>
+}
+
+function encodeLoanCheckedOutAvroFrame(rec, schemaId = 42) {
+  const header = Buffer.alloc(5);
+  header[0] = 0x00;
+  header.writeUInt32BE(schemaId, 1);
+  return Buffer.concat([
+    header,
+    encodeAvroString(rec.loanId),
+    encodeAvroString(rec.equipmentId),
+    encodeAvroString(rec.studentRef),
+    encodeAvroZigZagInt(rec.priority),
+    encodeAvroNullableString(rec.photoClaimRef),
+  ]);
+}
+
+<span class="tok-comment">// Kiểm tra 3: Bài 5.3 — Wire format, Schema Registry, Transitive compatibility &amp; Rolling upgrade</span>
+function check3SchemaRegistry(cfg) {
+  <span class="tok-comment">// A) Đo thật trên 1 bản ghi mẫu LoanCheckedOut v2: JSON thô vs Avro nhị phân + khung dây 5 byte</span>
+  <span class="tok-comment">//    (Tỉ lệ tiết kiệm thật ngoài production còn phụ thuộc schema và độ dài dữ liệu từng bản ghi)</span>
+  const sampleLoanRecord = {
+    loanId: 'LOAN-8001',
+    equipmentId: 'EQP-0201',
+    studentRef: 'usr_a8f21',
+    priority: 1,
+    photoClaimRef: 'r2://labflow-r2/insp/8001.jpg',
+  };
+  const jsonBytesPerRec = Buffer.byteLength(JSON.stringify(sampleLoanRecord), 'utf8');
+  const avroBytesPerRec = encodeLoanCheckedOutAvroFrame(sampleLoanRecord, 42).length;
+  const bytesPerRec = cfg.wireFormat === 'avro-5byte-id' ? avroBytesPerRec : jsonBytesPerRec;
+  const wireRatio = Number((jsonBytesPerRec / bytesPerRec).toFixed(2));
+
+  <span class="tok-comment">// B) Subject Name Strategy trên topic đa sự kiện labflow.loan.events (3 loại record)</span>
+  const registeredEventTypes = cfg.subjectNameStrategy === 'TopicRecordNameStrategy' ? 3 : 1;
+
+  <span class="tok-comment">// C) Bẫy tương thích 3 phiên bản: v1(priority:int) -&gt; v2(xoá priority) -&gt; v3(priority:string="NORMAL")</span>
+  const blocksThreeVersionTrap =
+    cfg.compatibilityMode === 'BACKWARD_TRANSITIVE' || cfg.compatibilityMode === 'FULL_TRANSITIVE';
+
+  <span class="tok-comment">// D) Thứ tự nâng cấp cuốn chiếu (30 sự kiện gửi xen kẽ trong lúc rolling upgrade)</span>
+  let rollingDecodeErrors = 0;
+  if (cfg.compatibilityMode === 'FULL_TRANSITIVE') {
+    rollingDecodeErrors = 0;
+  } else if (cfg.compatibilityMode === 'BACKWARD' || cfg.compatibilityMode === 'BACKWARD_TRANSITIVE') {
+    rollingDecodeErrors = cfg.rollingUpgradeOrder === 'consumers-first' ? 0 : 10;
+  } else {
+    rollingDecodeErrors = 10;
+  }
+
+  <span class="tok-comment">// E) Bản ghi hỏng wire frame (2 bản ghi gửi nhầm JSON thô vào topic Avro)</span>
+  const poisonCrashLoops = cfg.deserializationErrorMode === 'error-handling-dlt' ? 0 : 2;
+
+  const pass =
+    cfg.wireFormat === 'avro-5byte-id' &amp;&amp;
+    cfg.autoRegisterSchemasProd === false &amp;&amp;
+    registeredEventTypes === 3 &amp;&amp;
+    blocksThreeVersionTrap &amp;&amp;
+    rollingDecodeErrors === 0 &amp;&amp;
+    poisonCrashLoops === 0;
+
+  return {
+    pass,
+    detail: &#96;gọn=&#36;{wireRatio}x (&#36;{bytesPerRec}B/rec) | autoReg=&#36;{cfg.autoRegisterSchemasProd} | loại_sự_kiện=&#36;{registeredEventTypes}/3 | chặn_bẫy_3_bản=&#36;{blocksThreeVersionTrap ? 'OK' : 'LỌT'} | lỗi_nâng_cấp=&#36;{rollingDecodeErrors}/30 | crash_loop=&#36;{poisonCrashLoops}&#96;,
+  };
+}
+
+<span class="tok-comment">// Kiểm tra 4: Bài 5.4 — Retention, Compaction, Tombstone &amp; Zombie Record</span>
+function check4RetentionCompaction(cfg) {
+  <span class="tok-comment">// A) Trần đĩa cụm cho labflow.telemetry.raw (24 partition, RF=3, active segment 1 GiB, ngân sách 500 GiB)</span>
+  const PARTITIONS = 24;
+  const RF = 3;
+  const ACTIVE_SEG_GIB = 1;
+  const clusterCeilingGiB = PARTITIONS * RF * (cfg.telemetryRetentionPerPartGiB + ACTIVE_SEG_GIB);
+  const withinDiskBudget = cfg.telemetryRetentionPerPartGiB &gt;= 3 &amp;&amp; clusterCeilingGiB &lt;= 500;
+
+  <span class="tok-comment">// B) Topic ít ghi tuân thủ 3 ngày (72h): tuổi tối đa ~ segment.ms + retention.ms phải &lt;= 96h (4 ngày)</span>
+  const maxQuietRecordAgeHours = cfg.quietTopicSegmentHours + 72;
+  const quietTopicCompliant = maxQuietRecordAgeHours &lt;= 96;
+
+  <span class="tok-comment">// C) Compacted topic labflow.equipment.state: 5 thiết bị, 2 thiết bị đứng yên 10 ngày</span>
+  const lostActiveDevices =
+    cfg.equipmentCleanupPolicy === 'compact' ? 0 : cfg.equipmentCleanupPolicy === 'compact,delete' ? 2 : 5;
+
+  <span class="tok-comment">// D) Tombstone cho EQP-003 (thanh lý) &amp; Consumer C tắt bảo trì cuối tuần 36 giờ</span>
+  const isRealTombstone = cfg.tombstonePayload === null;
+  const deletedRemovedOnFreshConsumer = isRealTombstone ? 1 : 0;
+  const zombieRecordsOnConsumerC = !isRealTombstone || cfg.deleteRetentionHours &lt;= 36 ? 1 : 0;
+
+  const pass =
+    withinDiskBudget &amp;&amp;
+    quietTopicCompliant &amp;&amp;
+    lostActiveDevices === 0 &amp;&amp;
+    isRealTombstone &amp;&amp;
+    deletedRemovedOnFreshConsumer === 1 &amp;&amp;
+    zombieRecordsOnConsumerC === 0;
+
+  return {
+    pass,
+    detail: &#96;trần_đĩa=&#36;{clusterCeilingGiB}GiB (min=3GiB/part, ngân_sách=500GiB) | tuổi_tối_đa=&#36;{maxQuietRecordAgeHours}h | mất_thiết_bị=&#36;{lostActiveDevices}/5 | tombstone_null=&#36;{isRealTombstone ? 'OK' : 'SAI'} | zombie_36h=&#36;{zombieRecordsOnConsumerC}&#96;,
+  };
+}
+
+console.log('[MÔ PHỎNG — không phải Kafka thật]');
+console.log('=== Lab 5 (Khởi đầu): Kiểm toán kiến trúc Topic, Sự kiện, Schema &amp; Vòng đời LabFlow (Ticket LF-501) ===&#92;n');
+
+const checks = [
+  ['Kiểm tra 1 (Bài 5.1 — Thiết kế sự kiện, Key, Headers &amp; Claim-Check)', check1EventDesign(EVENT_PAYLOAD_CONFIG)],
+  ['Kiểm tra 2 (Bài 5.2 — Định cỡ partition, bất biến, tên topic &amp; ACL)', check2PartitionsAndNaming(PARTITION_NAMING_CONFIG)],
+  ['Kiểm tra 3 (Bài 5.3 — Wire format, Schema Registry &amp; nâng cấp)', check3SchemaRegistry(SCHEMA_REGISTRY_CONFIG)],
+  ['Kiểm tra 4 (Bài 5.4 — Retention, Compaction, Tombstone &amp; Zombie)', check4RetentionCompaction(RETENTION_COMPACTION_CONFIG)],
+];
+
+let passed = 0;
+for (const [label, res] of checks) {
+  if (res.pass) passed++;
+  console.log(&#96;[&#36;{res.pass ? 'PASS' : 'FAIL'}] &#36;{label}&#96;);
+  console.log(&#96;       &#36;{res.detail}&#96;);
+}
+
+const score = (passed * 2).toFixed(1);
+console.log(&#96;&#92;nTỔNG KẾT LAB 5: &#36;{passed}/4 kiểm tra ĐẠT (&#36;{score}/8.0 điểm phần mã; cộng 2.0 điểm Mốc 5 = 10.0)&#96;);</code></pre>
+</details>
 
 <p>Output chạy thật của lệnh <code>node chay/kafka-5-5-lab/01-khoi-dau-lab-5.mjs</code> trên máy soạn (<code>macOS arm64, Node v26.8.1</code> — máy bạn sẽ cho cùng số đếm tất định):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
@@ -6840,24 +7508,19 @@ TỔNG KẾT LAB 5: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
 <p>Hãy soi kỹ hai cái bẫy cực tinh vi nằm ngay trong output lỗi trên: ở Kiểm tra 1, chọn key là <code>labRoom</code> vẫn báo <code>xé_phiếu=0/24</code> khiến người mới tưởng là an toàn — nhưng vì 85% lượt mượn rơi vào Phòng A301 nên <code>88%</code> lưu lượng dồn nghẹt vào đúng một partition nóng! (Ngược lại, nếu đổi sang <code>eventId</code> thì partition hết nóng nhưng gần như mọi phiếu bị xé ra nhiều partition, mất sạch thứ tự theo từng phiếu.) Còn ở Kiểm tra 4, con số <code>telemetryRetentionPerPartGiB: 20</code> nhìn tưởng nhỏ, tới lúc nhân đúng công thức <code>24 partition &times; RF=3 &times; (20 + 1 GiB active segment) = 1.512 GiB</code> mới giật mình thấy vượt gấp 3 lần ngân sách đĩa <code>500 GiB</code> của cả cụm!</p>
 
 <h3>3. Gợi ý theo 3 bậc (tự làm trước, kẹt mới đọc tiếp)</h3>
-<p>Hãy tự sửa cả 4 khối <code>TODO</code> trong <code>01-khoi-dau-lab-5.mjs</code> trước. Dùng bản đồ bên dưới để tra nhanh về đúng bài Chương 5 khi quên một luật, rồi mới mở dần Bậc 1 &rarr; Bậc 2 &rarr; Bậc 3 nếu thật sự kẹt:</p>
+<p>Hãy sửa trên một bản sao của tệp khởi đầu và tự làm các khối TODO trước. Kẹt ở đâu thì mở từng nấc một, đừng mở cả ba cùng lúc.</p>
 
-<div class="lz-map">
-  <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 1 &rarr; Bài 5.1 (Thiết kế nội dung sự kiện)</div><div class="lz-nsub">Phát sự kiện miền ở thì quá khứ sau khi dịch vụ chủ chốt sự thật, mang snapshot Fat (ECST) để dẹp lời gọi ngược HTTP, dùng khoá thực thể (<code>loanId</code>), lọc bằng Kafka Headers trước khi parse JSON, chuyển ảnh sang Claim-Check + gỡ PII thô.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 2 &rarr; Bài 5.2 (Số partition &amp; Quy ước đặt tên)</div><div class="lz-nsub">Tính <code>max(ceil(T/P), ceil(T/C))</code> rồi làm tròn bội số đẹp của số broker (<code>12</code> trên 3 broker), cấm giảm partition và cấm tăng tại chỗ topic <code>compact</code>, tránh trộn <code>.</code>/<code>_</code> gây đụng JMX, tắt tự sinh topic, và chốt dấu chấm cuối Prefix ACL.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 3 &rarr; Bài 5.3 (Schema &amp; Schema Registry)</div><div class="lz-nsub">Dùng khung dây Avro 5 byte, tắt <code>auto.register.schemas</code> trên production, dùng <code>TopicRecordNameStrategy</code> cho topic đa sự kiện, bật <code>*_TRANSITIVE</code>, nâng Consumer trước Producer với <code>BACKWARD*</code>, và bọc giải mã lỗi đẩy sang DLT.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Kiểm tra 4 &rarr; Bài 5.4 (Retention &amp; Log Compaction)</div><div class="lz-nsub">Tính trần đĩa theo <code>P &times; RF &times; (retention.bytes + segment.bytes)</code>, siết <code>segment.ms</code> cho topic ít ghi, dùng <code>compact</code> thuần cho bảng trạng thái, phát Tombstone <code>value = null</code>, và đặt <code>delete.retention.ms</code> dài hơn thời gian bảo trì consumer.</div></div></div>
-</div>
-
-<p><strong>💡 Gợi ý Bậc 1 — Hướng tư duy kiến trúc (chưa tiết lộ tên giá trị cụ thể):</strong></p>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
 <ul>
   <li><strong>TODO 1:</strong> Topic lệnh ra lệnh cho dịch vụ khác <em>trước khi</em> dịch vụ chủ xác nhận xong — nên khi kho từ chối 5 phiếu, bên thông báo đã lỡ gửi 5 email báo mượn thành công. Payload mỏng ép mọi consumer group đang lag gọi ngược HTTP và đọc nhầm trạng thái tương lai. Key theo phòng tạo hot partition, key theo <code>eventId</code> lại xé thứ tự. Ảnh nhị phân nhét thẳng làm vỡ gom lô (<code>batch.size=16384</code>) và đụng trần ~1 MB của broker.</li>
   <li><strong>TODO 2:</strong> Tải đỉnh <code>2.400 &times; 1,5 = 3.600 msg/s</code> chia cho <code>350 msg/s</code> mỗi consumer cần tối thiểu <code>11</code> partition — làm tròn lên bội số của <code>3</code> broker mà chia hết luôn cho <code>2, 3, 4, 6, 12</code> consumer sẽ cho độ lệch 0%. Kafka cấm giảm partition; còn tăng partition tại chỗ trên topic <code>compact</code> làm một mã thiết bị nằm ở hai partition khác nhau khiến Log Compaction không khử trùng được nữa. Cuối cùng, tiền tố <code>"labflow.loan"</code> thiếu dấu chấm cuối sẽ khớp nhầm sang cả <code>labflow.loan-audit-secret.internal</code>!</li>
   <li><strong>TODO 3:</strong> Mặc định <code>TopicNameStrategy</code> khoá cứng cả topic vào một subject duy nhất (<code>&lt;topic&gt;-value</code>), nên topic đa sự kiện <code>labflow.loan.events</code> bị chặn từ loại sự kiện thứ 2. Mặc định <code>BACKWARD</code> chỉ so bản <code>N</code> với <code>N-1</code>, nên xoá <code>priority: int</code> ở v2 rồi thêm <code>priority: string</code> ở v3 vẫn lọt qua và đánh sập consumer khi đọc lại bản ghi v1! Với <code>BACKWARD*</code>, Consumer mới đọc được cả tin cũ lẫn tin mới, còn Consumer cũ không đọc được tin mới — nên bắt buộc nâng cấp Consumer trước.</li>
-  <li><strong>TODO 4:</strong> Với <code>24</code> partition và <code>RF=3</code>, cụm có tới <code>72</code> bản sao partition trên đĩa; mỗi bản sao chiếm tối đa <code>retention.bytes + 1 active segment</code>. Mỗi partition cần giữ <strong>tối thiểu <code>3 GiB</code></strong> (giả định lab đủ chứa 3 ngày dữ liệu telemetry), trong khi <code>72 &times; 6 = 432 GiB &le; 500 GiB</code> còn <code>72 &times; 7 = 504 GiB &gt; 500 GiB</code> — nên khoảng an toàn hẹp đúng từ <code>3</code> đến <code>5 GiB</code> mỗi partition! Trên topic ít ghi có retention 72h, mặc định <code>segment.ms=168h</code> khiến tin sống tới <code>240h</code>. Trên topic trạng thái, <code>compact,delete</code> xoá mất thiết bị ít đổi trạng thái, <code>"{}"</code> chỉ là chuỗi thường (không phải Tombstone), và <code>delete.retention.ms</code> phải thắng mốc bảo trì 36h.</li>
+  <li><strong>TODO 4:</strong> Với <code>24</code> partition và <code>RF=3</code>, cụm có tới <code>72</code> bản sao partition trên đĩa; mỗi bản sao chiếm tối đa <code>retention.bytes + 1 active segment</code>. Mỗi partition cần giữ <strong>tối thiểu <code>3 GiB</code></strong> (giả định lab đủ chứa 3 ngày dữ liệu telemetry), trong khi <code>72 &times; 6 = 432 GiB &le; 500 GiB</code> còn <code>72 &times; 7 = 504 GiB &gt; 500 GiB</code>. Hãy tự tính khoảng còn lại. Trên topic ít ghi có retention 72h, mặc định <code>segment.ms=168h</code> khiến tin sống tới <code>240h</code>. Trên topic trạng thái, <code>compact,delete</code> xoá mất thiết bị ít đổi trạng thái, <code>"{}"</code> chỉ là chuỗi thường (không phải Tombstone), và <code>delete.retention.ms</code> phải thắng mốc bảo trì 36h.</li>
 </ul>
+</details>
 
-<p><strong>💡 Gợi ý Bậc 2 — Bảng ánh xạ từ trường mô phỏng sang cấu hình thật Apache Kafka 4.x / Schema Registry:</strong></p>
+<details><summary><strong>Gợi ý nấc 2/3 — khoá cấu hình cần dùng và bài cần ôn</strong></summary>
+<p>Kiểm tra 1 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-5-1-thiet-ke-su-kien">Bài 5.1</a>, Kiểm tra 2 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-5-2-so-partition">Bài 5.2</a>, Kiểm tra 3 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-5-3-schema">Bài 5.3</a>, Kiểm tra 4 thuộc <a href="/courses/kafka/learn?lessonSlug=kafka-5-4-retention-compaction">Bài 5.4</a>. Các trường ứng với cấu hình Kafka 4.x và Schema Registry thật như sau:</p>
 <table>
   <thead>
     <tr>
@@ -6870,7 +7533,7 @@ TỔNG KẾT LAB 5: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <tr><td><code>filterByKafkaHeaders</code></td><td><code>RecordHeaders</code> (<code>eventId</code>, <code>eventType</code>, <code>traceparent</code>)</td><td>Đọc vài chục byte Header trước khi tốn CPU giải mã/parse toàn bộ Value.</td></tr>
     <tr><td><code>largePhotoMode</code></td><td>Claim-Check trên Cloudflare R2/S3 + <code>max.message.bytes</code></td><td>Giữ bản ghi Kafka gọn nhẹ (URL + SHA-256) để <code>batch.size=16384</code> và <code>RF=3</code> chạy mượt.</td></tr>
     <tr><td><code>autoCreateTopicsEnable</code></td><td>Broker <code>auto.create.topics.enable</code></td><td>Mặc định Kafka 4.x: <code>true</code> (kèm <code>num.partitions=1</code>). Production luôn đặt <code>false</code>.</td></tr>
-    <tr><td><code>loanTopicPartitions</code></td><td>Topic <code>--partitions</code></td><td><code>max(ceil(3600/350)) = 11</code> &rarr; làm tròn <code>12</code> (chia đều 3 broker và 1, 2, 3, 4, 6, 12 consumer).</td></tr>
+    <tr><td><code>loanTopicPartitions</code></td><td>Topic <code>--partitions</code></td><td><code>max(ceil(3600/350))</code>, rồi làm tròn lên bội số của 3 broker.</td></tr>
     <tr><td><code>autoRegisterSchemasProd</code></td><td>Serializer <code>auto.register.schemas</code></td><td>Mặc định Confluent: <code>true</code>. Production luôn đặt <code>false</code>; chỉ CI/CD được đăng ký schema.</td></tr>
     <tr><td><code>subjectNameStrategy</code></td><td><code>value.subject.name.strategy</code></td><td>Mặc định: <code>TopicNameStrategy</code>. Dùng <code>TopicRecordNameStrategy</code> cho topic đa sự kiện.</td></tr>
     <tr><td><code>compatibilityMode</code></td><td>Chế độ tương thích Schema Registry</td><td>Mặc định: <code>BACKWARD</code> (không bắc cầu). Chọn <code>BACKWARD_TRANSITIVE</code> hoặc <code>FULL_TRANSITIVE</code>.</td></tr>
@@ -6879,14 +7542,42 @@ TỔNG KẾT LAB 5: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
     <tr><td><code>tombstonePayload</code> &amp; <code>deleteRetentionHours</code></td><td><code>value = null</code> + Topic <code>delete.retention.ms</code></td><td>Mặc định <code>delete.retention.ms=86400000</code> ms (24h). Nâng lên <code>172800000</code> ms (48h+) cho bảo trì 36h.</td></tr>
   </tbody>
 </table>
+</details>
 
-<p><strong>💡 Gợi ý Bậc 3 — Bảng đối chiếu gần lời giải (so lại phần bạn vừa sửa trước khi kéo xuống xem lời giải mẫu):</strong></p>
-<ul>
-  <li><strong>TODO 1:</strong> <code>topicStyle: 'domain-event'</code>, <code>payloadStyle: 'fat-ecst'</code>, <code>partitionKeyField: 'loanId'</code>, <code>filterByKafkaHeaders: true</code>, <code>largePhotoMode: 'claim-check-r2'</code>, <code>stripRawPii: true</code>.</li>
-  <li><strong>TODO 2:</strong> <code>autoCreateTopicsEnable: false</code>, <code>loanTopicPartitions: 12</code>, <code>allowShrinkPartitions: false</code>, <code>compactedScaleStrategy: 'migrate-new-v2-topic'</code>, <code>topicNamingPattern: 'domain-dot-canonical'</code>, <code>loanPrefixAcl: 'labflow.loan.'</code>.</li>
-  <li><strong>TODO 3:</strong> <code>wireFormat: 'avro-5byte-id'</code>, <code>autoRegisterSchemasProd: false</code>, <code>subjectNameStrategy: 'TopicRecordNameStrategy'</code>, <code>compatibilityMode: 'BACKWARD_TRANSITIVE'</code> (hoặc <code>'FULL_TRANSITIVE'</code>), <code>rollingUpgradeOrder: 'consumers-first'</code>, <code>deserializationErrorMode: 'error-handling-dlt'</code>.</li>
-  <li><strong>TODO 4:</strong> <code>telemetryRetentionPerPartGiB: 5</code> (mọi số nguyên từ <code>3</code> đến <code>5</code> đều thoả cả mức sàn <code>&ge; 3 GiB</code> cho 3 ngày dữ liệu telemetry lẫn trần cụm <code>&le; 500 GiB</code>), <code>quietTopicSegmentHours: 24</code> (mọi giá trị &le; <code>24</code>), <code>equipmentCleanupPolicy: 'compact'</code>, <code>tombstonePayload: null</code>, <code>deleteRetentionHours: 48</code> (mọi giá trị &gt; <code>36</code>).</li>
-</ul>
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Khung dưới đây đúng hình dạng nhưng chưa có quyết định nào. Thay từng <code>undefined</code> bằng giá trị của bạn và giải thích được mỗi giá trị trong một câu. Để nguyên thì các kiểm tra không đạt.</p>
+<pre><code class="language-javascript">const EVENT_PAYLOAD_CONFIG = {
+  topicStyle: undefined, <span class="tok-comment">// TODO: ai được báo là đã mượn xong, và lúc nào? 'command-per-service' | 'domain-event'</span>
+  payloadStyle: undefined, <span class="tok-comment">// TODO: consumer đang lag có phải gọi ngược HTTP không? 'thin-id-only' | 'fat-ecst'</span>
+  partitionKeyField: undefined, <span class="tok-comment">// TODO: giữ thứ tự từng phiếu VÀ chia đều tải: 'eventId' | 'labRoom' | 'loanId'</span>
+  filterByKafkaHeaders: undefined, <span class="tok-comment">// TODO: có cần đọc 1000 nội dung để dùng 50 không?</span>
+  largePhotoMode: undefined, <span class="tok-comment">// TODO: ảnh 1 MB có nên nằm trong log không? 'inline-base64' | 'claim-check-r2'</span>
+  stripRawPii: undefined, <span class="tok-comment">// TODO: sau này có xoá được email khỏi log bất biến không?</span>
+};
+const PARTITION_NAMING_CONFIG = {
+  autoCreateTopicsEnable: undefined, <span class="tok-comment">// TODO: gõ sai tên topic thì sinh ra cái gì?</span>
+  loanTopicPartitions: undefined, <span class="tok-comment">// TODO: tải đỉnh x dự phòng / một consumer, làm tròn lên bội số của số broker</span>
+  allowShrinkPartitions: undefined, <span class="tok-comment">// TODO: Kafka có hỗ trợ việc này không?</span>
+  compactedScaleStrategy: undefined, <span class="tok-comment">// TODO: đổi số partition thì khoá cũ ra sao? 'alter-in-place' | 'migrate-new-v2-topic'</span>
+  topicNamingPattern: undefined, <span class="tok-comment">// TODO: vì sao . và _ đụng nhau trong metric? 'mixed-dot-underscore' | 'domain-dot-canonical'</span>
+  loanPrefixAcl: undefined, <span class="tok-comment">// TODO: những topic nào khác cũng bắt đầu bằng các chữ này?</span>
+};
+const SCHEMA_REGISTRY_CONFIG = {
+  wireFormat: undefined, <span class="tok-comment">// TODO: bên đọc tìm schema bằng cách nào? 'raw-json' | 'avro-5byte-id'</span>
+  autoRegisterSchemasProd: undefined, <span class="tok-comment">// TODO: ai nên đăng ký schema: ứng dụng hay CI?</span>
+  subjectNameStrategy: undefined, <span class="tok-comment">// TODO: ba loại sự kiện chung một topic: 'TopicNameStrategy' | 'TopicRecordNameStrategy'</span>
+  compatibilityMode: undefined, <span class="tok-comment">// TODO: so với một bản cũ hay mọi bản cũ? 'NONE' | 'BACKWARD' | 'BACKWARD_TRANSITIVE' | 'FULL_TRANSITIVE'</span>
+  rollingUpgradeOrder: undefined, <span class="tok-comment">// TODO: ai phải hiểu cả hai định dạng trước? 'producers-first' | 'consumers-first'</span>
+  deserializationErrorMode: undefined, <span class="tok-comment">// TODO: khởi động lại có sửa được bản ghi hỏng không? 'crash-loop' | 'error-handling-dlt'</span>
+};
+const RETENTION_COMPACTION_CONFIG = {
+  telemetryRetentionPerPartGiB: undefined, <span class="tok-comment">// TODO: ít nhất 3, và 24 x 3 x (X + 1) không vượt 500</span>
+  quietTopicSegmentHours: undefined, <span class="tok-comment">// TODO: segment đang mở không bao giờ bị xoá. Nên để nó mở bao lâu?</span>
+  equipmentCleanupPolicy: undefined, <span class="tok-comment">// TODO: thiết bị ít đổi có được biến mất không? 'delete' | 'compact' | 'compact,delete'</span>
+  tombstonePayload: undefined, <span class="tok-comment">// TODO: giá trị nào nghĩa là đã xoá? '{}' | null</span>
+  deleteRetentionHours: undefined, <span class="tok-comment">// TODO: dài hơn thời gian lâu nhất một consumer nghỉ</span>
+};</code></pre>
+</details>
 
 <h3>4. Rubric chấm điểm Lab 5 (tổng 10 điểm)</h3>
 <table>
@@ -6999,39 +7690,133 @@ TỔNG KẾT LAB 5: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
   </tbody>
 </table>
 <p><strong>Tổng cộng trên 5 topic LabFlow:</strong> <code>51</code> partition (đúng <code>17</code> leader mỗi broker) và tổng dự toán đĩa cụm là <code>600,3 GiB</code> (~<code>200,1 GiB/broker</code>) — nằm gọn trong ngân sách <code>650 GiB</code>. Cần phân biệt rõ: topic <code>compact</code> thuần (<code>labflow.equipment.state</code>) <strong>không</strong> bị <code>retention.bytes</code> giới hạn; dung lượng thật phụ thuộc số khoá sống, kích thước giá trị và tiến độ Log Cleaner nên con số <code>~10,8 GiB</code> là <em>ước lượng</em> (giả định &le; <code>0,5 GiB</code> dữ liệu sống/partition + <code>0,1 GiB</code> active segment), không phải trần cứng; tổng <code>600,3 GiB</code> gồm <code>589,5 GiB</code> trần cứng của 4 topic <code>delete</code> cộng thêm phần ước lượng <code>10,8 GiB</code> này.</p>
-<p><em>Lưu ý phạm vi về DLQ bổ sung cho Chương 6:</em> đoạn mã Spring Boot tham khảo ở cuối bài có minh hoạ thêm topic <code>labflow.equipment.dlq</code> (6 partition, <code>1 GiB/part</code> + <code>0,5 GiB</code> seg = trần cứng <code>27,0 GiB</code>) làm DLQ bổ sung cho <code>EquipmentStateConsumer</code> của Chương 6. Topic này <strong>chưa</strong> được tính vào danh mục 5 topic, <code>51</code> partition hay tổng <code>600,3 GiB</code> ở trên (cũng như đối tượng <code>CATALOG</code> của Mốc 5); khi đưa vào dùng thật, bạn phải thêm nó vào <code>catalog/topics.yaml</code> và <code>CATALOG</code> trước rồi tính lại ngân sách cụm (<code>57</code> partition, tổng <code>627,3 GiB</code>).</p>
+<p><em>Lưu ý phạm vi về DLQ bổ sung cho Chương 6:</em> khung Spring Boot ở phần tự kiểm có thêm topic <code>labflow.equipment.dlq</code> (6 partition, <code>1 GiB/part</code> + <code>0,5 GiB</code> seg = trần cứng <code>27,0 GiB</code>) làm DLQ bổ sung cho <code>EquipmentStateConsumer</code> của Chương 6. Topic này <strong>chưa</strong> được tính vào danh mục 5 topic, <code>51</code> partition hay tổng <code>600,3 GiB</code> ở trên (cũng như đối tượng <code>CATALOG</code> của Mốc 5); khi đưa vào dùng thật, bạn phải thêm nó vào <code>catalog/topics.yaml</code> và <code>CATALOG</code> trước rồi tính lại ngân sách cụm (<code>57</code> partition, tổng <code>627,3 GiB</code>).</p>
 
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">1. Danh mục GitOps &amp; Schema</span><span class="lz-v"><code>catalog/topics.yaml</code> (cấu hình khai báo topic, chủ sở hữu, Prefix ACL, ngân sách đĩa) + <code>schemas/com.labflow.LoanCheckedOut.avsc</code> (v1 &amp; v2) và <code>schemas/equipment_state.proto</code> (hoặc <code>.avsc</code>).</span></div>
-  <div class="lz-layer"><span class="lz-k">2. Bộ kiểm định CI chạy thật</span><span class="lz-v"><code>catalog/validate-catalog.mjs</code> (biến thể từ <code>03-moc-5-labflow-catalog-validator.mjs</code> bên dưới) — chứng minh <code>MODE=safe</code> báo <code>0</code> vi phạm còn <code>MODE=unsafe</code> bắt trọn <code>21</code> vi phạm và chặn merge Pull Request.</span></div>
+  <div class="lz-layer"><span class="lz-k">2. Bộ kiểm định CI chạy thật</span><span class="lz-v"><code>catalog/validate-catalog.mjs</code> (viết tiếp từ khung bên dưới) — chứng minh <code>MODE=safe</code> báo <code>0</code> vi phạm còn <code>MODE=unsafe</code> bắt trọn <code>21</code> vi phạm và chặn merge Pull Request.</span></div>
   <div class="lz-layer"><span class="lz-k">3. Đặc tả danh mục sự kiện</span><span class="lz-v"><code>docs/milestone-5-event-catalog.md</code> — bảng topic, phép tính định cỡ theo thông lượng, danh sách Header bắt buộc (<code>eventId</code>, <code>eventType</code>, <code>traceparent</code>), quy định PII/Claim-Check, thứ tự nâng cấp cuốn chiếu và SLA Tombstone.</span></div>
   <div class="lz-layer"><span class="lz-k">4. Bằng chứng &amp; Tag Git</span><span class="lz-v"><code>docs/milestone-5-proof.txt</code> — output thật của Lab 5 (<code>4/4 PASS</code>), bộ kiểm định Mốc 5 (<code>MODE=safe</code>, <code>MODE=unsafe</code> và bài thử siết đĩa/bảo trì), kèm kết quả tạo topic bằng CLI trên Docker Kafka 4.4.0 cục bộ, gắn tag <code>milestone-5</code>.</span></div>
 </div>
 
-<p><strong>Bộ kiểm định CI Mốc 5 chạy thật — <code>chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code></strong> (mô phỏng thuần Node.js không cài gói ngoài — script kiểm trực tiếp đối tượng <code>CATALOG</code> viết sẵn trong mã thay vì đọc file YAML; chạy <code>node chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code> ở chế độ chuẩn và <code>MODE=unsafe node chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code> để xem CI chặn một PR đầy lỗi):</p>
+<p><strong>Yêu cầu cho <code>catalog/validate-catalog.mjs</code>.</strong> CI chạy script này ở mỗi Pull Request. Nó đọc danh mục, in từng luật bị phạm và từ chối merge.</p>
+<ul>
+  <li>Với danh mục của bạn, script in <code>Vi phạm phát hiện: 0</code>, <code>51</code> partition và <code>600.3 GiB</code>.</li>
+  <li>Với Pull Request hỏng, script tìm đủ <code>21</code> vi phạm trong một lần chạy.</li>
+  <li>Script so schema mới nhất với mọi phiên bản cũ, không chỉ bản liền trước.</li>
+  <li>Với <code>MAINTENANCE_HOURS=72 CLUSTER_DISK_BUDGET_GIB=550</code>, script báo đúng hai vi phạm.</li>
+  <li>Thêm mã thoát khác 0 khi có vi phạm để CI dừng thật.</li>
+</ul>
+<details><summary><strong>Gợi ý nấc 1/3 — hướng nghĩ</strong></summary>
+<ul>
+  <li>Viết mỗi luật của chương thành một câu chỉ có đúng hoặc sai với một topic. Mỗi câu thành một lệnh <code>if</code>.</li>
+  <li>Luật nào chỉ cần nhìn một topic, luật nào cần cả danh mục?</li>
+  <li>Một trường đi từ <code>int</code>, bị xoá, rồi quay lại là <code>string</code>. Phải so hai phiên bản nào mới thấy lỗi?</li>
+</ul>
+</details>
 
-<pre><code class="language-javascript"><span class="tok-comment">// Trích từ chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</span>
-<span class="tok-comment">// Lưu ý: kiểm trực tiếp đối tượng CATALOG trong mã (không cần gói ngoài, chưa đọc catalog/topics.yaml).</span>
-<span class="tok-comment">// Kiểm định: tên topic, xung đột JMX (. vs _), chia đều broker, RF/minISR, Prefix ACL có dấu chấm cuối,</span>
-<span class="tok-comment">// tổng đĩa cụm (trần cứng delete + ước lượng compact), Header/PII/Claim-Check, schema bắc cầu và SLA tombstone.</span>
-const canonicalRe = /^[a-z0-9]+(&#92;.[a-z0-9-]+){2,3}$/;
+<details><summary><strong>Gợi ý nấc 2/3 — API cần dùng và bài cần ôn</strong></summary>
+<p>Bạn cần biểu thức chính quy cho tên, một <code>Map</code> cho tên metric sau khi đổi <code>.</code> thành <code>_</code>, <code>endsWith</code>, <code>Buffer.byteLength</code> và <code>Object.entries</code>. Ôn <a href="/courses/kafka/learn?lessonSlug=kafka-5-1-thiet-ke-su-kien">Bài 5.1</a> về header và dữ liệu cá nhân, <a href="/courses/kafka/learn?lessonSlug=kafka-5-2-so-partition">Bài 5.2</a> về tên và partition, <a href="/courses/kafka/learn?lessonSlug=kafka-5-3-schema">Bài 5.3</a> về tương thích, <a href="/courses/kafka/learn?lessonSlug=kafka-5-4-retention-compaction">Bài 5.4</a> về đĩa và tombstone.</p>
+</details>
+
+<details><summary><strong>Gợi ý nấc 3/3 — khung mã có TODO</strong></summary>
+<p>Pull Request hỏng và phần in báo cáo đã có sẵn. Script dừng ở lỗi <code>TODO</code> cho tới khi bạn viết danh mục và các kiểm tra. Viết xong thì xoá dòng <code>throw</code>.</p>
+<pre><code class="language-javascript"><span class="tok-comment">// catalog/validate-catalog.mjs — khung</span>
+const SAFE = (process.env.MODE ?? 'safe') !== 'unsafe';
+const CLUSTER_DISK_BUDGET_GIB = Number(process.env.CLUSTER_DISK_BUDGET_GIB ?? 650);
+const MAINTENANCE_HOURS = Number(process.env.MAINTENANCE_HOURS ?? 36);
+const BROKERS = 3;
+
+<span class="tok-comment">// Một Pull Request hỏng, dùng để thử các kiểm tra của bạn.</span>
+const BAD_PR = {
+  topics: [
+    { name: 'labflow.booking.events', key: 'bookingId', partitions: 6, rf: 3, minIsr: 2, policy: 'delete', retentionDays: 7, retentionPerPartGiB: 1, segmentGiB: 1, aclPrefix: 'labflow.booking' },
+    { name: 'labflow.loan_events', key: 'labRoom', partitions: 10, rf: 3, minIsr: 1, policy: 'delete', retentionDays: 7, retentionPerPartGiB: 2, segmentGiB: 1, aclPrefix: 'labflow.loan' },
+    { name: 'labflow_loan.events', key: 'equipmentId', partitions: 6, rf: 3, minIsr: 2, policy: 'compact,delete', retentionDays: 7, retentionPerPartGiB: 0.5, segmentGiB: 1, deleteRetentionHours: 12, aclPrefix: 'labflow.equipment' },
+    { name: 'labflow.telemetry.raw', key: 'deviceId', partitions: 24, rf: 3, minIsr: 2, policy: 'delete', retentionDays: 3, retentionPerPartGiB: 12, segmentGiB: 1, aclPrefix: 'labflow.telemetry' },
+    { name: 'labflow.notification.dlq', key: 'originalKey', partitions: 3, rf: 3, minIsr: 2, policy: 'delete', retentionDays: 30, retentionPerPartGiB: 1, segmentGiB: 0.5, aclPrefix: 'labflow.notification' },
+  ],
+  schemaPolicy: {
+    format: 'RAW_JSON',
+    autoRegisterSchemas: true,
+    subjectStrategy: 'TopicNameStrategy',
+    compatibility: 'BACKWARD',
+    loanEventVersions: [
+      { version: 1, fields: { loanId: 'string', equipmentId: 'string', priority: 'int' } },
+      { version: 2, fields: { loanId: 'string', equipmentId: 'string' } },
+      { version: 3, fields: { loanId: 'string', equipmentId: 'string', priority: 'string="NORMAL"' } },
+    ],
+  },
+  sampleEnvelope: {
+    headers: {},
+    payload: { loanId: 'LOAN-9001', studentEmail: 'an@sv.example', photoBase64: 'A'.repeat(1_200_000) },
+  },
+  tombstoneValue: '{}',
+};
+
+const MY_CATALOG = {
+  topics: [
+    { name: 'labflow.booking.events', key: 'bookingId', partitions: 6, rf: 3, minIsr: 2, policy: 'delete', retentionDays: 7, retentionPerPartGiB: 1, segmentGiB: 1, aclPrefix: 'labflow.booking.' },
+    <span class="tok-comment">// TODO 1: thêm bốn topic còn lại theo bảng kiến trúc</span>
+    <span class="tok-comment">// topic compact dùng estimatedLivePerPartGiB và deleteRetentionHours thay cho retentionPerPartGiB</span>
+  ],
+  schemaPolicy: {
+    format: 'AVRO',
+    autoRegisterSchemas: undefined, <span class="tok-comment">// TODO 2</span>
+    subjectStrategy: undefined,     <span class="tok-comment">// TODO 2</span>
+    compatibility: undefined,       <span class="tok-comment">// TODO 2</span>
+    loanEventVersions: [
+      { version: 1, fields: { loanId: 'string', equipmentId: 'string', priority: 'int' } },
+      <span class="tok-comment">// TODO 3: phiên bản 2 thêm photoClaimRef mà không làm hỏng bên đọc phiên bản 1</span>
+    ],
+  },
+  sampleEnvelope: {
+    headers: {}, <span class="tok-comment">// TODO 4: ba header bắt buộc</span>
+    payload: {}, <span class="tok-comment">// TODO 4: không email thô, không nhét ảnh</span>
+  },
+  tombstoneValue: undefined, <span class="tok-comment">// TODO 4</span>
+};
+
+const CATALOG = SAFE ? MY_CATALOG : BAD_PR;
+const violations = [];
+let totalPartitions = 0;
+let totalClusterDiskGiB = 0;
+let compactEstimatedDiskGiB = 0;
+
 for (const t of CATALOG.topics) {
-  if (!canonicalRe.test(t.name) || t.name.startsWith('__')) {
-    violations.push(&#96;TEN_TOPIC: "&#36;{t.name}" vi pham chuan &lt;domain&gt;.&lt;entity&gt;.&lt;category&gt;&#96;);
-  }
-  const jmxKey = t.name.replace(/&#92;./g, '_');
-  if (jmxSeen.has(jmxKey)) {
-    violations.push(&#96;DUNG_JMX: "&#36;{t.name}" xung dot metric JMX "&#36;{jmxKey}" voi "&#36;{jmxSeen.get(jmxKey)}"&#96;);
-  }
-  jmxSeen.set(jmxKey, t.name);
-  if (t.partitions % BROKERS !== 0) violations.push(&#96;PARTITION_LECH: P=&#36;{t.partitions}&#96;);
-  if (!t.aclPrefix.endsWith('.')) violations.push(&#96;ACL_LONG: "&#36;{t.aclPrefix}"&#96;);
-  const perPartGiB = t.policy === 'compact' ? t.estimatedLivePerPartGiB : t.retentionPerPartGiB;
-  totalClusterDiskGiB += t.partitions * t.rf * (perPartGiB + t.segmentGiB);
+  totalPartitions += t.partitions;
+  <span class="tok-comment">// TODO 5: mỗi luật bị phạm thì push một dòng</span>
+  <span class="tok-comment">//   TEN_TOPIC, DUNG_JMX, PARTITION_LECH, DO_BEN_YEU, ACL_LONG</span>
+  <span class="tok-comment">// TODO 6: cộng dung lượng đĩa của topic: partition x rf x (dữ liệu + một segment đang mở)</span>
 }
-<span class="tok-comment">// Toàn văn bộ kiểm chạy thật nằm trong chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</span></code></pre>
+<span class="tok-comment">// TODO 7: TRAN_DIA khi tổng vượt CLUSTER_DISK_BUDGET_GIB</span>
+<span class="tok-comment">// TODO 8: THIEU_HEADER, PAYLOAD_QUA_LON, LO_PII</span>
+<span class="tok-comment">// TODO 9: AUTO_REGISTER, SUBJECT_STRATEGY, TUONG_THICH, và VO_SCHEMA_BAC_CAU (so bản mới nhất với MỌI bản cũ)</span>
+<span class="tok-comment">// TODO 10: CHINH_SACH_STATE, TOMBSTONE_GIA, ZOMBIE_RECORD (so với MAINTENANCE_HOURS)</span>
+throw new Error('TODO 1-10: validate-catalog');
 
-<p>Output chạy thật của <code>node chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code> (<code>MODE=safe</code>) trên máy soạn (<code>macOS arm64, Node v26.8.1</code>):</p>
+const sp = CATALOG.schemaPolicy;
+console.log('[MÔ PHỎNG — không phải Kafka thật]');
+console.log(&#96;=== Mốc dự án 5 (MODE=&#36;{SAFE ? 'safe' : 'unsafe'} | ngân_sách_đĩa=&#36;{CLUSTER_DISK_BUDGET_GIB}GiB | bảo_trì=&#36;{MAINTENANCE_HOURS}h) ===&#96;);
+console.log(&#96;Danh mục LabFlow: &#36;{CATALOG.topics.length} topic | tổng_partition=&#36;{totalPartitions} | tổng_đĩa_cụm=&#36;{totalClusterDiskGiB} GiB (gồm &#36;{compactEstimatedDiskGiB} GiB ước lượng compact | ~&#36;{(totalClusterDiskGiB / BROKERS).toFixed(1)} GiB/broker)&#96;);
+console.log(&#96;Schema Registry: format=&#36;{sp.format} | strategy=&#36;{sp.subjectStrategy} | compatibility=&#36;{sp.compatibility} | autoReg=&#36;{sp.autoRegisterSchemas}&#96;);
+
+if (violations.length === 0) {
+  console.log('Vi phạm phát hiện: 0');
+  console.log('KẾT LUẬN: ĐẠT CHUẨN MỐC 5 (danh mục 5 topic sạch chuẩn, schema bắc cầu an toàn, trần đĩa và vòng đời tombstone hợp lệ)');
+} else {
+  console.log(&#96;Vi phạm phát hiện: &#36;{violations.length}&#96;);
+  for (const v of violations) console.log(&#96;  - [VI_PHAM] &#36;{v}&#96;);
+  console.log('KẾT LUẬN: VI PHẠM HỢP ĐỒNG CHƯƠNG 5 (CI chặn merge Pull Request)');
+}</code></pre>
+</details>
+
+<p>Chạy ba trường hợp:</p>
+<pre><code class="language-bash">node catalog/validate-catalog.mjs
+MODE=unsafe node catalog/validate-catalog.mjs
+MAINTENANCE_HOURS=72 CLUSTER_DISK_BUDGET_GIB=550 node catalog/validate-catalog.mjs</code></pre>
+
+<p><strong>Kết quả tham khảo, danh mục của bạn</strong> (lấy từ một lần chạy thật trước đó):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 5 (MODE=safe | ngân_sách_đĩa=650GiB | bảo_trì=36h) ===
 Danh mục LabFlow: 5 topic | tổng_partition=51 | tổng_đĩa_cụm=600.3 GiB (gồm 10.8 GiB ước lượng compact | ~200.1 GiB/broker)
@@ -7039,7 +7824,7 @@ Schema Registry: format=AVRO | strategy=TopicRecordNameStrategy | compatibility=
 Vi phạm phát hiện: 0
 KẾT LUẬN: ĐẠT CHUẨN MỐC 5 (danh mục 5 topic sạch chuẩn, schema bắc cầu an toàn, trần đĩa và vòng đời tombstone hợp lệ)</div>
 
-<p>Output chạy thật của <code>MODE=unsafe node chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code> (bắt trọn 21 vi phạm trải khắp cả 4 bài Chương 5 trong một lần chạy CI):</p>
+<p><strong>Kết quả tham khảo, <code>MODE=unsafe</code></strong> (21 vi phạm, ở đây lược bớt vài dòng):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 5 (MODE=unsafe | ngân_sách_đĩa=650GiB | bảo_trì=36h) ===
 Danh mục LabFlow: 5 topic | tổng_partition=49 | tổng_đĩa_cụm=1102.5 GiB (gồm 0 GiB ước lượng compact | ~367.5 GiB/broker)
@@ -7066,10 +7851,18 @@ Vi phạm phát hiện: 21
   - [VI_PHAM] ZOMBIE_RECORD: delete.retention.ms=12h &lt;= bảo trì consumer 36h
 KẾT LUẬN: VI PHẠM HỢP ĐỒNG CHƯƠNG 5 (CI chặn merge Pull Request)</div>
 
-<p><strong>Danh mục GitOps YAML (trích 2/5 topic) &amp; Schema Avro v2 thật để đưa vào kho mã của bạn</strong> (không chạy trong bài — khi đưa vào repo Mốc 5 bạn cần bổ sung đủ 3 topic còn lại theo bảng kiến trúc ở trên và áp lên cụm Kafka 4.4.0 + Schema Registry dựng ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>). <strong>Lưu ý quan trọng:</strong> vì <code>03-moc-5-labflow-catalog-validator.mjs</code> không cài gói ngoài nên nó kiểm đối tượng <code>CATALOG</code> viết cứng trong mã chứ <em>không</em> tự đọc tệp <code>catalog/topics.yaml</code>. Khi áp vào đề tài của bạn — cũng như ở bài tập siết ngân sách đĩa / kéo dài cửa sổ bảo trì bên dưới — chỉ sửa file YAML sẽ không làm validator đổi kết quả; bạn phải sửa <code>CATALOG</code> trong script cho khớp (hoặc viết thêm phần đọc YAML / chuyển sang <code>catalog/topics.json</code> đọc qua <code>fs.readFileSync</code> để CI kiểm trực tiếp từ tệp):</p>
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Quên segment đang mở khi cộng đĩa. Đĩa thật lớn hơn con số <code>retention.bytes</code>.</li>
+  <li>Coi dung lượng của topic compact là trần cứng. Đó chỉ là ước lượng.</li>
+  <li>Sửa <code>topics.yaml</code> mà quên đối tượng script đang đọc. Kết quả không đổi và bạn tin nhầm tệp.</li>
+  <li>Chỉ so schema mới với bản liền trước.</li>
+</ul>
 
-<pre><code class="language-yaml"><span class="tok-comment"># catalog/topics.yaml — Trích 2/5 topic của Danh mục Topic khai báo (mẫu GitOps) cho Kafka 4.x</span>
-<span class="tok-comment"># Bổ sung thêm labflow.booking.events, labflow.telemetry.raw và labflow.notification.dlq theo bảng kiến trúc ở trên.</span>
+<p><strong>Tệp danh mục và schema cho kho mã của bạn.</strong> Điền <code>catalog/topics.yaml</code> theo bảng kiến trúc và viết <code>schemas/com.labflow.LoanCheckedOut.avsc</code>. Phiên bản 2 cần năm trường: <code>loanId</code>, <code>equipmentId</code>, <code>studentRef</code>, <code>priority</code> (kiểu số) và <code>photoClaimRef</code> (được để trống, để bản ghi cũ vẫn đọc được). Đạt khi lệnh Schema Registry bên dưới trả <code>{"is_compatible":true}</code>. Khung ở trên đọc đối tượng nằm trong script. Nếu muốn chỉ có một nguồn sự thật, hãy đọc tệp bằng <code>fs.readFileSync</code>.</p>
+<details><summary><strong>Khung topics.yaml và schema Avro</strong></summary>
+<p>Thay từng <code>null</code>. Trong schema, thêm ba trường còn thiếu và nghĩ xem trường nào cần giá trị mặc định.</p>
+<pre><code class="language-yaml"><span class="tok-comment"># catalog/topics.yaml — khung, 2/5 topic. Thêm ba topic còn lại theo bảng kiến trúc.</span>
 cluster:
   brokers: 3
   auto_create_topics_enable: false
@@ -7084,15 +7877,15 @@ topics:
     acl_prefix: "labflow.loan."
     schema:
       format: AVRO
-      subject_strategy: TopicRecordNameStrategy
-      compatibility: BACKWARD_TRANSITIVE
-      auto_register_schemas: false
+      subject_strategy: null           <span class="tok-comment"># TODO: nhiều loại sự kiện chung topic này</span>
+      compatibility: null              <span class="tok-comment"># TODO: một bản cũ hay mọi bản cũ?</span>
+      auto_register_schemas: null      <span class="tok-comment"># TODO</span>
     config:
       min.insync.replicas: 2
       cleanup.policy: delete
-      retention.ms: 604800000          <span class="tok-comment"># 7 ngày</span>
-      retention.bytes: 2147483648      <span class="tok-comment"># 2 GiB mỗi bản sao partition</span>
-      segment.bytes: 1073741824        <span class="tok-comment"># 1 GiB active segment</span>
+      retention.ms: null               <span class="tok-comment"># TODO: 7 ngày tính bằng ms</span>
+      retention.bytes: null            <span class="tok-comment"># TODO: tính trên mỗi bản sao partition</span>
+      segment.bytes: null              <span class="tok-comment"># TODO</span>
 
   - name: labflow.equipment.state
     owner: team-labflow-inventory
@@ -7104,14 +7897,14 @@ topics:
       format: AVRO
       subject_strategy: TopicNameStrategy
       compatibility: FULL_TRANSITIVE
-      auto_register_schemas: false
+      auto_register_schemas: null      <span class="tok-comment"># TODO</span>
     config:
       min.insync.replicas: 2
-      cleanup.policy: compact          <span class="tok-comment"># compact thuần: không bao giờ xoá thiết bị đứng yên</span>
-      segment.bytes: 104857600         <span class="tok-comment"># 100 MiB để nén kịp thời</span>
-      segment.ms: 86400000             <span class="tok-comment"># cuộn segment sau 24 giờ</span>
+      cleanup.policy: null             <span class="tok-comment"># TODO: thiết bị ít đổi có được biến mất không?</span>
+      segment.bytes: null              <span class="tok-comment"># TODO</span>
+      segment.ms: null                 <span class="tok-comment"># TODO</span>
       min.cleanable.dirty.ratio: 0.5
-      delete.retention.ms: 172800000   <span class="tok-comment"># 48 giờ (&gt; cửa sổ bảo trì cuối tuần 36 giờ)</span></code></pre>
+      delete.retention.ms: null        <span class="tok-comment"># TODO: dài hơn 36 giờ bảo trì</span></code></pre>
 
 <pre><code class="language-json">{
   "type": "record",
@@ -7119,12 +7912,10 @@ topics:
   "namespace": "com.labflow",
   "fields": [
     { "name": "loanId", "type": "string" },
-    { "name": "equipmentId", "type": "string" },
-    { "name": "studentRef", "type": "string" },
-    { "name": "priority", "type": "int" },
-    { "name": "photoClaimRef", "type": ["null", "string"], "default": null }
+    { "name": "equipmentId", "type": "string" }
   ]
 }</code></pre>
+</details>
 
 <p><strong>Lệnh CLI Apache Kafka 4.4.0 &amp; REST API Schema Registry thật</strong> để tạo topic và chạy chốt kiểm tương thích trên máy bạn (không chạy trong bài — cần Docker Kafka <code>apache/kafka:4.4.0</code> + Schema Registry ở máy bạn; chạy trực tiếp để thấy các dòng <code>Created topic ...</code>, <code>Dynamic configs for topic ...</code> và <code>{"is_compatible":true}</code>):</p>
 
@@ -7202,7 +7993,7 @@ curl -s -X POST http://127.0.0.1:8081/compatibility/subjects/labflow.loan.events
 
 <h3>Ở công ty làm thế nào</h3>
 <ul>
-  <li><strong>Quản trị Topic bằng mã (GitOps) + Linter trong CI:</strong> Kỹ sư không bao giờ bấm tay tạo topic trên giao diện UI của production. Mọi topic khai báo trong kho Git YAML/Terraform (bạn sẽ học bài bản ở <a href="/courses/infrastructure-as-code">Infrastructure as Code</a>) và đi qua bộ kiểm định CI giống hệt <code>03-moc-5-labflow-catalog-validator.mjs</code> để chặn tên sai chuẩn, xung đột JMX, số partition lệch broker, thiếu chủ sở hữu và vượt ngân sách đĩa.</li>
+  <li><strong>Quản trị Topic bằng mã (GitOps) + Linter trong CI:</strong> Kỹ sư không bao giờ bấm tay tạo topic trên giao diện UI của production. Mọi topic khai báo trong kho Git YAML/Terraform (bạn sẽ học bài bản ở <a href="/courses/infrastructure-as-code">Infrastructure as Code</a>) và đi qua bộ kiểm định CI giống hệt <code>catalog/validate-catalog.mjs</code> để chặn tên sai chuẩn, xung đột JMX, số partition lệch broker, thiếu chủ sở hữu và vượt ngân sách đĩa.</li>
   <li><strong>Chốt kiểm Schema Registry trong CI:</strong> Mọi Pull Request sửa <code>.avsc</code> / <code>.proto</code> đều chạy lệnh <code>POST /compatibility/subjects/{subject}/versions</code> vào Schema Registry trước khi merge. Ứng dụng production luôn bật <code>auto.register.schemas=false</code> để mã chạy thật không bao giờ tự ý sửa hợp đồng.</li>
   <li><strong>Cổng danh mục sự kiện nội bộ (Event Catalog):</strong> Mỗi topic ghi rõ đội sở hữu, kênh trực sự cố, trường key, subject Avro/Protobuf, SLA lưu trữ/nén và mức phân loại PII để các đội dữ liệu phía sau (xem thêm khoá <a href="/courses/data-engineering">Data Engineering</a>) đọc hiểu ngay mà không phải đoán mò.</li>
   <li><strong>Giám sát ngân sách đĩa &amp; luồng Log Cleaner:</strong> Đội SRE đối chiếu dung lượng đĩa từng broker với tổng <code>P &times; RF &times; (retention.bytes + segment.bytes)</code> và đặt cảnh báo ngay khi luồng Log Cleaner chết (<code>DeadThreadCount &gt; 0</code> — sẽ học ở <a href="/courses/kafka/learn?lessonSlug=kafka-9-1-giam-sat">Bài 9.1</a>) để topic <code>compact</code> không âm thầm phình cho tới khi hết sạch ổ cứng.</li>
@@ -7232,48 +8023,26 @@ curl -s -X POST http://127.0.0.1:8081/compatibility/subjects/labflow.loan.events
     <em>Lỗi hay gặp:</em> Khuyên xoá tay tệp <code>.log</code> trong thư mục dữ liệu broker hoặc gửi <code>"{}"</code> làm Tombstone.</li>
 </ol>
 
-<h3>✅ Lời giải tham khảo (làm xong mới đọc)</h3>
-<p>Giữa <code>01-khoi-dau-lab-5.mjs</code> và <code>02-loi-giai-lab-5.mjs</code> chỉ thay đổi đúng 4 khối <code>TODO</code>:</p>
+<h3>✅ Tự kiểm: yêu cầu, tiêu chí đạt và lỗi hay gặp</h3>
+<p>LabFlow là dự án của chính bạn, nên bài này chỉ đưa yêu cầu, con số tham khảo và gợi ý, không đưa lời giải hoàn chỉnh. Bằng chứng bạn làm được là một lần chạy trên máy bạn đạt đủ các tiêu chí bên dưới.</p>
 
-<pre><code class="language-javascript"><span class="tok-comment">// chay/kafka-5-5-lab/02-loi-giai-lab-5.mjs (4 khối TODO đã sửa chuẩn)</span>
-const EVENT_PAYLOAD_CONFIG = {
-  topicStyle: 'domain-event',
-  payloadStyle: 'fat-ecst',
-  partitionKeyField: 'loanId',
-  filterByKafkaHeaders: true,
-  largePhotoMode: 'claim-check-r2',
-  stripRawPii: true,
-};
+<h4>Yêu cầu và tiêu chí đạt</h4>
+<table>
+  <thead><tr><th>Kiểm tra</th><th>Yêu cầu</th><th>Đạt khi báo cáo in</th></tr></thead>
+  <tbody>
+    <tr><td>Kiểm tra 1</td><td>Không email sai, không gọi ngược HTTP, đúng thứ tự từng phiếu, tải chia đều, bản ghi nhỏ, không lộ dữ liệu cá nhân</td><td>email sai <code>0</code>, gọi ngược <code>0</code>, xé phiếu <code>0/24</code>, nóng tối đa <code>35%</code>, parse <code>50/1000</code>, lộ <code>0</code></td></tr>
+    <tr><td>Kiểm tra 2</td><td>Đủ partition, chia đều, không giảm partition, tên sạch, ACL chỉ khớp topic loan</td><td>lệch <code>0%</code>, nhảy key <code>0/200</code>, tên lỗi <code>0</code>, lọt ACL <code>0</code></td></tr>
+    <tr><td>Kiểm tra 3</td><td>Bản ghi nhị phân gọn, ba loại sự kiện chung một topic, chặn bẫy ba phiên bản, nâng cấp an toàn</td><td>loại sự kiện <code>3/3</code>, bẫy <code>OK</code>, lỗi <code>0/30</code>, crash loop <code>0</code></td></tr>
+    <tr><td>Kiểm tra 4</td><td>Đĩa trong ngân sách, tin cũ bị xoá đúng hạn, không mất thiết bị, không có zombie</td><td>tối đa <code>500GiB</code>, tối đa <code>96h</code>, mất <code>0/5</code>, <code>zombie_36h=0</code></td></tr>
+  </tbody>
+</table>
 
-const PARTITION_NAMING_CONFIG = {
-  autoCreateTopicsEnable: false,
-  loanTopicPartitions: 12,
-  allowShrinkPartitions: false,
-  compactedScaleStrategy: 'migrate-new-v2-topic',
-  topicNamingPattern: 'domain-dot-canonical',
-  loanPrefixAcl: 'labflow.loan.',
-};
+<p>Chạy bản bạn đã sửa:</p>
+<pre><code class="language-bash">node chay/kafka-5-5-lab/01-khoi-dau-lab-5.mjs</code></pre>
 
-const SCHEMA_REGISTRY_CONFIG = {
-  wireFormat: 'avro-5byte-id',
-  autoRegisterSchemasProd: false,
-  subjectNameStrategy: 'TopicRecordNameStrategy',
-  compatibilityMode: 'BACKWARD_TRANSITIVE',
-  rollingUpgradeOrder: 'consumers-first',
-  deserializationErrorMode: 'error-handling-dlt',
-};
-
-const RETENTION_COMPACTION_CONFIG = {
-  telemetryRetentionPerPartGiB: 5,
-  quietTopicSegmentHours: 24,
-  equipmentCleanupPolicy: 'compact',
-  tombstonePayload: null,
-  deleteRetentionHours: 48,
-};</code></pre>
-
-<p>Output chạy thật của <code>node chay/kafka-5-5-lab/02-loi-giai-lab-5.mjs</code> trên máy soạn (<code>macOS arm64, Node v26.8.1</code>):</p>
+<p><strong>Kết quả tham khảo</strong> (lấy từ một lần chạy thật trước đó, Node.js, macOS arm64; dùng để so, số của bạn có thể khác ở chỗ có ghi chú):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
-=== Lab 5 (Lời giải): Kiểm toán kiến trúc Topic, Sự kiện, Schema &amp; Vòng đời LabFlow (Ticket LF-501) ===
+=== Lab 5 (Khởi đầu): Kiểm toán kiến trúc Topic, Sự kiện, Schema &amp; Vòng đời LabFlow (Ticket LF-501) ===
 
 [PASS] Kiểm tra 1 (Bài 5.1 — Thiết kế sự kiện, Key, Headers &amp; Claim-Check)
        email_sai=0 | rec=45 | http_gọi_ngược=0 | xé_phiếu=0/24 | nóng=21% | parse=50/1000 | vượt_1MB=0/20 | lộ_PII=0/20 | log=4033B
@@ -7285,23 +8054,24 @@ const RETENTION_COMPACTION_CONFIG = {
        trần_đĩa=432GiB (min=3GiB/part, ngân_sách=500GiB) | tuổi_tối_đa=96h | mất_thiết_bị=0/5 | tombstone_null=OK | zombie_36h=0
 
 TỔNG KẾT LAB 5: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 5 = 10.0)</div>
+<p>Số đĩa và tuổi tối đa ở Kiểm tra 4 phụ thuộc giá trị bạn chọn. Giá trị khác vẫn đạt nếu nằm trong giới hạn.</p>
 
-<p><strong>Mã client Apache Kafka 4.x thật — Node.js (KafkaJS + Schema Registry):</strong> Producer sống suốt vòng đời ứng dụng phát sự kiện Avro kèm Claim-Check + Kafka Headers lên <code>labflow.loan.events</code> VÀ phát Tombstone chuẩn <code>value: null</code> lên <code>labflow.equipment.state</code> (không chạy trong bài — cần broker Kafka 4.4.0, Schema Registry và gói npm; nhớ kiểm hoạt động bảo trì của KafkaJS trên GitHub/npm hoặc cân nhắc <code>@confluentinc/kafka-javascript</code> trước khi đưa lên production; hành vi tương đương đã chạy ở các kiểm tra Lab 5 phía trên):</p>
-
+<details><summary><strong>Khung client: producer Node.js và consumer Spring, có TODO</strong></summary>
+<p>Các khung này cần cụm Kafka ở máy bạn và gói client đã cài, nên không chạy khi soạn bài. Mỗi <code>TODO</code> là một quyết định bạn đã đưa ra ở phần mô phỏng.</p>
+<p>Consumer giữ bảng trạng thái trong RAM, mỗi partition một map. Khởi động lại thì phải dựng lại bảng, còn sau rebalance thì phải quên các partition đã mất. Nếu mọi instance cần cả bảng, hãy dùng PostgreSQL hoặc <code>GlobalKTable</code>. <code>labflow.equipment.dlq</code> là topic thêm: đưa nó vào danh mục và cộng <code>27,0 GiB</code> trước khi dùng. Bạn sẽ nối phần này ở <a href="/courses/kafka/learn?lessonSlug=kafka-6-1-spring-kafka">Bài 6.1</a>.</p>
 <pre><code class="language-typescript"><span class="tok-comment">// Node.js / TypeScript (KafkaJS + Confluent Schema Registry) — Producer theo hợp đồng Chương 5 LabFlow</span>
 import { Kafka } from 'kafkajs';
 import { SchemaRegistry } from '@kafkajs/confluent-schema-registry';
 
 const kafka = new Kafka({ clientId: 'labflow-catalog-publisher', brokers: ['127.0.0.1:9092'] });
-const producer = kafka.producer({ idempotent: true });
+const producer = kafka.producer({ idempotent: undefined /* TODO */ });
 const registry = new SchemaRegistry({ host: 'http://127.0.0.1:8081' });
 
 let loanCheckedOutSchemaId: number;
 
 export async function startPublisher() {
-  await producer.connect();
-  <span class="tok-comment">// Production tắt auto.register.schemas: chỉ tra Schema ID đã được CI đăng ký theo TopicRecordNameStrategy</span>
-  loanCheckedOutSchemaId = await registry.getLatestSchemaId('labflow.loan.events-com.labflow.LoanCheckedOut');
+  <span class="tok-comment">// TODO 1: kết nối một lần, rồi tra ID schema do CI đã đăng ký. Chiến lược đặt tên cho ra subject nào?</span>
+  throw new Error('TODO 1');
 }
 
 export async function publishLoanCheckedOut(
@@ -7311,42 +8081,20 @@ export async function publishLoanCheckedOut(
   photoClaimRef: string | null,
   traceparent: string
 ) {
-  const encodedValue = await registry.encode(loanCheckedOutSchemaId, {
-    loanId,
-    equipmentId,
-    studentRef,
-    priority: 1,
-    photoClaimRef, <span class="tok-comment">// Đường dẫn Claim-Check Cloudflare R2 + mã băm SHA-256, không nhét Base64</span>
-  });
-  await producer.send({
-    topic: 'labflow.loan.events',
-    acks: -1,
-    messages: [{
-      key: loanId,
-      value: encodedValue,
-      headers: {
-        eventId: crypto.randomUUID(),
-        eventType: 'LoanCheckedOut',
-        traceparent,
-      },
-    }],
-  });
+  <span class="tok-comment">// TODO 2: mã hoá giá trị; ảnh chỉ là tham chiếu</span>
+  <span class="tok-comment">// TODO 3: gửi với key đúng, acks đúng và ba header bắt buộc</span>
+  throw new Error('TODO 2-3');
 }
 
 export async function decommissionEquipment(equipmentId: string) {
-  <span class="tok-comment">// Tombstone chuẩn Kafka trên topic compact: key khác null + value === null (TUYỆT ĐỐI không gửi "{}")</span>
-  await producer.send({
-    topic: 'labflow.equipment.state',
-    acks: -1,
-    messages: [{ key: equipmentId, value: null }],
-  });
+  <span class="tok-comment">// TODO 4: báo cho topic compact biết thiết bị này không còn</span>
+  throw new Error('TODO 4');
 }
 
 export async function stopPublisher() {
-  await producer.disconnect();
+  <span class="tok-comment">// TODO 5</span>
+  throw new Error('TODO 5');
 }</code></pre>
-
-<p><strong>Mã client Apache Kafka 4.x thật — Java / Spring for Apache Kafka:</strong> Khai báo topic trạng thái <code>compact</code> kèm topic DLQ bổ sung khai báo trước (<code>labflow.equipment.dlq</code> cho consumer của Chương 6 — theo quy ước <code>&lt;domain&gt;.&lt;entity&gt;.dlq</code> với <code>retention.bytes</code>/<code>segment.bytes</code> rõ ràng vì khi đặt <code>auto.create.topics.enable=false</code> thì đích mặc định <code>&lt;topic&gt;-dlt</code> của Spring sẽ gửi thất bại nếu chưa tồn tại), truyền destination resolver tường minh cho <code>DeadLetterPublishingRecoverer</code>, và <code>@KafkaListener</code> hiện thực <code>ConsumerSeekAware</code> (<code>onPartitionsAssigned</code> + <code>onPartitionsRevoked</code>) để giữ bảng trạng thái trong RAM sạch theo đúng partition được gán qua mọi lần restart và rebalance (không chạy trong bài — cần Kafka 4.4.0 + Spring Boot / <code>spring-kafka</code>; ta sẽ nối và kiểm thử thật ở <a href="/courses/kafka/learn?lessonSlug=kafka-6-1-spring-kafka">Bài 6.1–6.2</a>):</p>
 
 <pre><code class="language-java"><span class="tok-comment">// Java / Spring for Apache Kafka — Topic trạng thái Compact + DLQ bổ sung có trần đĩa + Listener tách trạng thái theo partition</span>
 @Configuration
@@ -7354,39 +8102,20 @@ public class LabFlowCatalogConfig {
 
   @Bean
   public NewTopic equipmentStateTopic() {
-    return TopicBuilder.name("labflow.equipment.state")
-        .partitions(6)
-        .replicas(3)
-        .compact()
-        .config(TopicConfig.MIN_IN_SYNC_REPLICAS_CONFIG, "2")
-        .config(TopicConfig.SEGMENT_BYTES_CONFIG, "104857600")
-        .config(TopicConfig.SEGMENT_MS_CONFIG, "86400000")
-        .config(TopicConfig.DELETE_RETENTION_MS_CONFIG, "172800000")
-        .build();
+    <span class="tok-comment">// TODO 1: 6 partition, RF=3, compact. Giá trị segment và delete.retention nào hợp với 36 giờ bảo trì?</span>
+    throw new UnsupportedOperationException("TODO");
   }
 
   @Bean
   public NewTopic equipmentDlqTopic() {
-    <span class="tok-comment">// DLQ bổ sung cho consumer của Chương 6 (CHƯA tính vào 5 topic / 51P / 600,3 GiB của Mốc 5).</span>
-    <span class="tok-comment">// Khi bật dùng thật phải thêm vào catalog/topics.yaml &amp; CATALOG và tính lại ngân sách (+6P, +27,0 GiB trần đĩa).</span>
-    return TopicBuilder.name("labflow.equipment.dlq")
-        .partitions(6)
-        .replicas(3)
-        .config(TopicConfig.MIN_IN_SYNC_REPLICAS_CONFIG, "2")
-        .config(TopicConfig.RETENTION_MS_CONFIG, "2592000000")     <span class="tok-comment">// 30 ngày</span>
-        .config(TopicConfig.RETENTION_BYTES_CONFIG, "1073741824")  <span class="tok-comment">// Trần cứng 1 GiB/partition</span>
-        .config(TopicConfig.SEGMENT_BYTES_CONFIG, "536870912")     <span class="tok-comment">// Active segment 512 MiB (0,5 GiB)</span>
-        .build();
+    <span class="tok-comment">// TODO 2: tạo trước vì auto-create đã tắt. Đặt giới hạn dung lượng</span>
+    throw new UnsupportedOperationException("TODO");
   }
 
   @Bean
   public DefaultErrorHandler kafkaErrorHandler(KafkaTemplate&lt;String, byte[]&gt; dltTemplate) {
-    <span class="tok-comment">// Resolver tường minh tránh đích mặc định "&lt;topic&gt;-dlt" (bản cũ ".DLT") bị lỗi khi tắt auto-create.</span>
-    <span class="tok-comment">// Truyền partition -1 thay cho record.partition() nếu đẩy chung vào một .dlq có ít partition hơn.</span>
-    var recoverer = new DeadLetterPublishingRecoverer(
-        dltTemplate,
-        (record, ex) -&gt; new TopicPartition("labflow.equipment.dlq", record.partition()));
-    return new DefaultErrorHandler(recoverer, new FixedBackOff(0L, 0L));
+    <span class="tok-comment">// TODO 3: DeadLetterPublishingRecoverer với đích rõ ràng, kèm back-off</span>
+    throw new UnsupportedOperationException("TODO");
   }
 }
 
@@ -7399,15 +8128,14 @@ public class EquipmentStateConsumer implements ConsumerSeekAware {
   @Override
   public void onPartitionsAssigned(
       Map&lt;TopicPartition, Long&gt; assignments, ConsumerSeekCallback callback) {
-    <span class="tok-comment">// Làm mới map của từng partition được gán rồi tua về offset 0 để dựng lại đủ mọi thiết bị cũ</span>
-    assignments.keySet().forEach(tp -&gt; stateTable.put(tp.partition(), new ConcurrentHashMap&lt;&gt;()));
-    callback.seekToBeginning(assignments.keySet());
+    <span class="tok-comment">// TODO 4: map nằm trong RAM. Phải đọc lại từ đâu để dựng lại?</span>
+    throw new UnsupportedOperationException("TODO");
   }
 
   @Override
   public void onPartitionsRevoked(Collection&lt;TopicPartition&gt; partitions) {
-    <span class="tok-comment">// Xoá ngay map của partition bị thu hồi để khoá cũ không sót lại nếu Tombstone bị dọn trước khi partition quay về</span>
-    partitions.forEach(tp -&gt; stateTable.remove(tp.partition()));
+    <span class="tok-comment">// TODO 5: bỏ phần instance này không còn giữ</span>
+    throw new UnsupportedOperationException("TODO");
   }
 
   @KafkaListener(topics = "labflow.equipment.state", groupId = "cg.labflow-ui.equipment-state")
@@ -7415,20 +8143,25 @@ public class EquipmentStateConsumer implements ConsumerSeekAware {
       @Header(KafkaHeaders.RECEIVED_PARTITION) int partition,
       @Header(KafkaHeaders.RECEIVED_KEY) String equipmentId,
       @Payload(required = false) Object avroRecord) {
-    var partitionState = stateTable.computeIfAbsent(partition, p -&gt; new ConcurrentHashMap&lt;&gt;());
-    if (avroRecord == null) {
-      partitionState.remove(equipmentId); <span class="tok-comment">// Tombstone thật (value == null) -&gt; xoá khỏi bảng trạng thái của partition này</span>
-    } else {
-      partitionState.put(equipmentId, avroRecord); <span class="tok-comment">// Ghi đè idempotent theo khoá trong đúng partition</span>
-    }
+    <span class="tok-comment">// TODO 6: null nghĩa là đã xoá, còn lại là ghi đè theo khoá</span>
+    throw new UnsupportedOperationException("TODO");
   }
 }</code></pre>
-<p><em>Lưu ý kiến trúc về <code>EquipmentStateConsumer</code> &amp; <code>equipmentDlqTopic</code>:</em> vì <code>stateTable</code> nằm trong RAM của JVM, nếu consumer dùng group cố định mà đọc tiếp từ offset đã commit sau khi restart thì bảng sẽ thiếu toàn bộ thiết bị cũ — hiện thực <code>ConsumerSeekAware</code>, làm mới map của từng partition được gán và gọi <code>seekToBeginning</code> trong <code>onPartitionsAssigned</code> giúp dựng lại đủ trạng thái. Quan trọng không kém, việc lưu khoá theo từng partition (<code>Map&lt;Integer, Map&lt;String, Object&gt;&gt;</code> kèm <code>@Header(KafkaHeaders.RECEIVED_PARTITION)</code>) và override <code>onPartitionsRevoked</code> để xoá map của partition bị thu hồi bảo đảm instance này thực sự <em>chỉ</em> giữ các partition đang được chia cho mình; nếu thiếu <code>onPartitionsRevoked</code>, khoá của partition đã mất sau rebalance vẫn nằm lại trong RAM, và nếu Tombstone của khoá đó bị Log Cleaner dọn trước khi partition quay lại thì <code>seekToBeginning</code> cũng không thể xoá nó. Khi chạy nhiều instance trong cùng <code>groupId</code>, mỗi instance chỉ giữ các khoá thuộc partition được chia cho mình; nếu mọi instance cần nhìn toàn bộ danh bạ thiết bị, hãy lưu bảng trạng thái vào DB bền (PostgreSQL) hoặc dùng group ID riêng từng instance / Kafka Streams <code>GlobalKTable</code>. Cuối cùng, cần lưu ý <code>labflow.equipment.dlq</code> (6 partition, <code>retention.bytes=1 GiB/part</code> + <code>segment.bytes=0,5 GiB</code> &rArr; trần cứng <code>27,0 GiB</code>) là <strong>DLQ bổ sung</strong> cho consumer của Chương 6 và <strong>chưa</strong> được tính vào 5 topic, <code>51</code> partition hay tổng <code>600,3 GiB</code> của Mốc 5; vì <code>auto.create.topics.enable=false</code>, khi đưa vào dùng thật bạn phải thêm nó vào <code>catalog/topics.yaml</code> và <code>CATALOG</code> trước (đặt rõ <code>retention.bytes</code> và đủ partition, hoặc truyền partition <code>-1</code>) rồi tính lại ngân sách cụm (<code>57</code> partition, tổng <code>627,3 GiB</code>).</p>
+</details>
+
+<h4>Lỗi hay gặp</h4>
+<ul>
+  <li>Chọn phòng làm key vì thấy không phiếu nào bị xé. Hãy nhìn thêm số partition nóng.</li>
+  <li>Tưởng <code>retention.bytes</code> là trần của cả topic. Nó áp cho từng bản sao partition.</li>
+  <li>Viết tiền tố ACL thiếu dấu chấm cuối. Topic khác có cùng các chữ đầu cũng đọc được.</li>
+  <li>Gửi <code>"{}"</code> để xoá một khoá. Chỉ giá trị <code>null</code> mới xoá được.</li>
+  <li>Nâng cấp producer trước khi dùng <code>BACKWARD</code>. Consumer cũ không đọc được bản ghi mới.</li>
+</ul>
 
 <h3>🚀 Thử thách thêm</h3>
 <ol>
-  <li><strong>So sánh trực tiếp cả 3 chiến lược Key ở Kiểm tra 1:</strong> Trong <code>02-loi-giai-lab-5.mjs</code>, tạm đổi <code>partitionKeyField</code> sang <code>'eventId'</code> rồi chạy lại. Quan sát chỉ số <code>nóng</code> hạ xuống nhưng <code>xé_phiếu</code> tăng vọt — chứng minh <code>loanId</code> là điểm cân bằng duy nhất vừa giữ thứ tự theo phiếu vừa phân tải đều.</li>
-  <li><strong>Siết ngân sách đĩa cụm &amp; kéo dài cửa sổ bảo trì lễ:</strong> Chạy <code>MAINTENANCE_HOURS=72 CLUSTER_DISK_BUDGET_GIB=550 node chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code>. Xem CI báo ngay 2 vi phạm <code>TRAN_DIA</code> (<code>600.3 GiB &gt; 550 GiB</code>) và <code>ZOMBIE_RECORD</code> (<code>48h &le; 72h</code>), sau đó tự tính xem cần hạ <code>retention.bytes</code> của <code>labflow.telemetry.raw</code> và nâng <code>delete.retention.ms</code> của <code>labflow.equipment.state</code> lên bao nhiêu, rồi sửa trực tiếp đối tượng <code>CATALOG</code> trong <code>03-moc-5-labflow-catalog-validator.mjs</code> (song song với <code>catalog/topics.yaml</code>) để chạy lại kiểm chứng <code>0</code> vi phạm.</li>
+  <li><strong>So sánh trực tiếp cả 3 chiến lược Key ở Kiểm tra 1:</strong> Trong bản của bạn đã đạt đủ, tạm đổi <code>partitionKeyField</code> sang <code>'eventId'</code> rồi chạy lại. Quan sát chỉ số <code>nóng</code> hạ xuống nhưng <code>xé_phiếu</code> tăng vọt — chứng minh <code>loanId</code> là điểm cân bằng duy nhất vừa giữ thứ tự theo phiếu vừa phân tải đều.</li>
+  <li><strong>Siết ngân sách đĩa cụm &amp; kéo dài cửa sổ bảo trì lễ:</strong> Chạy <code>MAINTENANCE_HOURS=72 CLUSTER_DISK_BUDGET_GIB=550 node catalog/validate-catalog.mjs</code>. Xem CI báo ngay 2 vi phạm <code>TRAN_DIA</code> (<code>600.3 GiB &gt; 550 GiB</code>) và <code>ZOMBIE_RECORD</code> (<code>48h &le; 72h</code>), sau đó tự tính xem cần hạ <code>retention.bytes</code> của <code>labflow.telemetry.raw</code> và nâng <code>delete.retention.ms</code> của <code>labflow.equipment.state</code> lên bao nhiêu, rồi sửa trực tiếp đối tượng <code>CATALOG</code> trong <code>catalog/validate-catalog.mjs</code> (song song với <code>catalog/topics.yaml</code>) để chạy lại kiểm chứng <code>0</code> vi phạm.</li>
   <li><strong>Thực chiến Schema Registry trên Docker:</strong> Nếu máy bạn đang có Docker, hãy thêm dịch vụ Confluent Schema Registry vào tệp Compose ở <a href="/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat">Bài 0.2</a>, đăng ký <code>LoanCheckedOut</code> v1 (<code>priority: int</code>), v2 (xoá <code>priority</code>), rồi thử đẩy v3 (<code>priority: string</code>) bằng <code>curl</code> dưới hai chế độ <code>BACKWARD</code> và <code>BACKWARD_TRANSITIVE</code> để tận mắt thấy phản hồi từ máy chủ thật.</li>
 </ol>
 
@@ -7436,9 +8169,9 @@ public class EquipmentStateConsumer implements ConsumerSeekAware {
 <div class="callout ok">
   <ol>
     <li>Chạy bài kiểm khởi đầu <code>node chay/kafka-5-5-lab/01-khoi-dau-lab-5.mjs</code> và xác nhận cả 4 kiểm tra đều in <code>[FAIL]</code> (<code>0/4</code>).</li>
-    <li>Chỉ sửa 4 khối <code>TODO</code> trong <code>01-khoi-dau-lab-5.mjs</code> (chưa nhìn sang <code>02-loi-giai-lab-5.mjs</code>) cho tới khi cả 4 kiểm tra in <code>[PASS]</code> (<code>8.0/8.0</code>).</li>
-    <li>Chạy bộ kiểm định Mốc 5 theo cả 3 kịch bản: <code>node chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code>, tiếp theo <code>MODE=unsafe node chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code>, và cuối cùng <code>MAINTENANCE_HOURS=72 CLUSTER_DISK_BUDGET_GIB=550 node chay/kafka-5-5-lab/03-moc-5-labflow-catalog-validator.mjs</code>. Ghi lại số vi phạm (<code>0</code> vs <code>21</code> vs <code>2</code>) và giải thích vì sao khi cắt ngân sách đĩa đi 100 GiB thì <code>labflow.telemetry.raw</code> là topic cần cân chỉnh đầu tiên (chiếm tới <code>432 / 600,3 GiB = 72%</code> tổng dự toán đĩa cụm). Nhớ sửa đối tượng <code>CATALOG</code> trong script validator nếu muốn tự chạy kiểm lại mức thông số mới!</li>
-    <li>Áp <code>catalog/topics.yaml</code> (khai báo đủ cả 5 topic của đề tài bạn), <code>schemas/*.avsc</code> và sửa đối tượng <code>CATALOG</code> trong <code>03-moc-5-labflow-catalog-validator.mjs</code> cho khớp (hoặc viết thêm phần đọc YAML/JSON trực tiếp từ tệp), viết <code>docs/milestone-5-event-catalog.md</code>, lưu bằng chứng vào <code>docs/milestone-5-proof.txt</code> và gắn tag Git <code>milestone-5</code>.</li>
+    <li>Chỉ sửa 4 khối <code>TODO</code> trong <code>01-khoi-dau-lab-5.mjs</code> cho tới khi cả 4 kiểm tra in <code>[PASS]</code> (<code>8.0/8.0</code>).</li>
+    <li>Viết xong <code>catalog/validate-catalog.mjs</code> rồi chạy theo cả 3 kịch bản: <code>node catalog/validate-catalog.mjs</code>, tiếp theo <code>MODE=unsafe node catalog/validate-catalog.mjs</code>, và cuối cùng <code>MAINTENANCE_HOURS=72 CLUSTER_DISK_BUDGET_GIB=550 node catalog/validate-catalog.mjs</code>. Ghi lại số vi phạm (<code>0</code> vs <code>21</code> vs <code>2</code>) và giải thích vì sao khi cắt ngân sách đĩa đi 100 GiB thì <code>labflow.telemetry.raw</code> là topic cần cân chỉnh đầu tiên (chiếm tới <code>432 / 600,3 GiB = 72%</code> tổng dự toán đĩa cụm). Nhớ sửa đối tượng <code>CATALOG</code> trong script validator nếu muốn tự chạy kiểm lại mức thông số mới!</li>
+    <li>Áp <code>catalog/topics.yaml</code> (khai báo đủ cả 5 topic của đề tài bạn), <code>schemas/*.avsc</code> và sửa đối tượng <code>CATALOG</code> trong <code>catalog/validate-catalog.mjs</code> cho khớp (hoặc viết thêm phần đọc YAML/JSON trực tiếp từ tệp), viết <code>docs/milestone-5-event-catalog.md</code>, lưu bằng chứng vào <code>docs/milestone-5-proof.txt</code> và gắn tag Git <code>milestone-5</code>.</li>
   </ol>
   <p><strong>Đạt khi:</strong> <code>01-khoi-dau-lab-5.mjs</code> in <code>4/4 kiểm tra ĐẠT</code>, bộ kiểm định Mốc 5 in <code>Vi phạm phát hiện: 0</code> (<code>ĐẠT CHUẨN MỐC 5</code>) ở chế độ chuẩn và chặn lỗi ở <code>MODE=unsafe</code>, và kho mã của bạn đã gắn tag <code>milestone-5</code>.</p>
 </div>

@@ -16,8 +16,8 @@ const LA_DE_CUONG = /This lesson is being written/;
  * thấy, chủ trang quyết: muốn gắn thì chuyển tên sang _dang-soan.json, soạn xong thì xoá dòng ở đây. Khoá MỚI rơi vào cảnh này thì đỏ.
  */
 const CHO_QUYET: Record<string, string> = {
-  'cloud-aws': '25 bài chữ là đề cương, cả 25 đã có video', kafka: '40/52 bài đề cương', 'nang-cap-ban-than': 'khoá riêng, 4 bài',
-  'performance-load-testing': '50/78 bài đề cương', 'software-architecture': '30/92', 'system-design': '14/76', 'van-hanh-he-thong-lon': '51/69',
+  'cloud-aws': '25 bài chữ là đề cương, cả 25 đã có video', 'nang-cap-ban-than': 'khoá riêng, 4 bài',
+  'software-architecture': '30/92', 'system-design': '14/76', 'van-hanh-he-thong-lon': '51/69',
 };
 
 it('khoá tự khai thì còn nhãn dù quá 20%; khoá khác theo tỉ lệ như cũ; không có số liệu ⇒ không đoán', () => {

@@ -8,11 +8,16 @@ const TEN: Record<string, string> = {
   '3-nghe': 'Listen: a phone call on a noisy street', '3-noi-theo': 'Repeat and swap: ask about the one part you missed', '3-tu-noi': 'Ask back fast and pass on a voice message',
   '4-nghe': 'Listen: the floating market and the mic', '4-noi-theo': 'Repeat and swap: tell a story, ask for more', '4-tu-noi': 'Surprise questions and your weekend in one minute',
   '5-nghe': 'Listen: a photo at the café', '5-noi-theo': 'Review and connect: four days in one talk', '5-tu-noi': 'One-minute talk: me and my week', '5-kiem-tra': 'Checkpoint test 1 (Days 1–4)',
+  '6-nghe': 'Listen: what are you doing this weekend?', '6-noi-theo': 'Repeat and swap: sure, planned or maybe', '6-tu-noi': 'Surprise questions and your weekend plans',
+  '7-nghe': 'Listen: finding a time for two', '7-noi-theo': 'Repeat and swap: suggest, change, confirm', '7-tu-noi': 'Surprise invitations and a full arrangement',
+  '8-nghe': 'Listen: getting the room ready', '8-noi-theo': 'Repeat and swap: ask, agree, say not now', '8-tu-noi': 'Surprise requests and voice commands for your computer',
+  '9-nghe': 'Listen: a lost visitor', '9-noi-theo': 'Repeat and swap: look for, go along, arrive', '9-tu-noi': 'Repeat directions back and guide someone near your home',
+  '10-nghe': 'Listen: four friends, one morning', '10-noi-theo': 'Review and connect: a plan people can follow', '10-tu-noi': 'Longer talk: plan a day out', '10-kiem-tra': 'Checkpoint test 2 (Days 6–9)',
+  '11-nghe': 'Listen: headphones for the flight', '11-noi-theo': 'Repeat and swap: this one, that one, another one', '11-tu-noi': 'Surprise questions and something you bought',
+  '12-nghe': 'Listen: two microphones', '12-noi-theo': 'Repeat and swap: better, best, not as good', '12-tu-noi': 'Surprise questions and choosing one of two',
 };
 /** Ngày chưa soạn: [chủ đề, bài tự nói], cùng thứ tự với MUC_LUC ở data.ts. */
 const SAP_CO: Record<number, [string, string]> = {
-  6: ['plans', 'weekend plans and reasons'], 7: ['making arrangements', 'invite, pick a time, confirm'], 8: ['asking for help and short computer commands', 'ask a favor and say yes'],
-  9: ['asking the way outdoors', 'directions near your home'], 10: ['review of Days 6–9', 'plan a day out'], 11: ['shopping', 'ask, try, buy or walk away'], 12: ['comparing two things', 'choose one and say why'],
   13: ['health', 'say what is wrong and ask to go home'], 14: ['work', 'describe your job in one minute'], 15: ['review of Days 11–14', 'present a product or a job'],
   16: ['explaining a step on screen', 'guide someone through four steps'], 17: ['short stories', 'a one-minute story'], 18: ['simple opinions', 'opinion, reason, example'],
   19: ['making a short video', 'record 60 seconds and recover from mistakes'], 20: ['full review', 'a two-minute talk'],

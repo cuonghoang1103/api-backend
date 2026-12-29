@@ -45,6 +45,7 @@ export const GIAO_TIEP_EN: KhoaEn = {
     return t ? { title: t } : undefined;
   },
   chuoi: {
+    '🌉 Nghe nói còn chậm? Học Bắc cầu nghe nói A1 → A2 trước (đang có Ngày 1–12)': '🌉 Listening and speaking still slow? Take the A1 → A2 bridge first (Days 1–12 ready)',
     '🌱 Chưa đọc được câu đơn giản? Học Tiếng Anh từ số 0 (Nền tảng A0) trước': '🌱 Can’t read a simple sentence yet? Start with English from zero (A0)', '🎭 Nhập vai với AI — luyện cảnh vừa học': '🎭 Role play with AI: practise today’s scene',
     '💬 Trò chuyện tự do với AI': '💬 Free chat with AI', '📊 Nhận xét tuần của CuongMini — số liệu, điểm yếu, kế hoạch tuần sau': '📊 Weekly review by CuongMini: your numbers, weak spots and a plan for next week',
     '📘 IELTS Tập 1–5 (mất gốc → band 8.0)': '📘 IELTS Books 1–5 (beginner → band 8.0)', '💼 Technical English at Work — tiếng Anh kỹ thuật khi đi làm': '💼 Technical English at Work',

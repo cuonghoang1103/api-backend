@@ -279,7 +279,7 @@ export const NGAY_3: Lesson[] = [
         questions: [
           'You are Vy. What did Quân say in his message? Tell me everything.',
           'Tell me your plan for one day this week. Say the day, the time and the place.',
-          'Did you ever miss something on the phone? What did you do?',
+          'You are on the phone and it is noisy. You miss the time. What do you say?',
         ],
       },
       { t: 'h', text: '3. Dùng ngay: khi máy nghe nhầm' },

@@ -269,7 +269,7 @@ export const NGAY_4: Lesson[] = [
         muc: 'a0',
         questions: [
           'What did you do last weekend? Tell me the story.',
-          'Did you ever forget something important? What happened?',
+          'Did you forget something important last week? What happened?',
           'Tell me about a trip you took. Where did you go, and who did you go with?',
         ],
       },

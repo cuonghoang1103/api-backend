@@ -329,8 +329,8 @@ export const NGAY_5: Lesson[] = [
         t: 'note',
         title: 'Xong chặng 1',
         items: [
-          'Bạn vừa đi hết phần đã có của khoá. **Ngày 6 trở đi đang soạn.**',
-          'Trong lúc chờ: mỗi ngày nói lại bài 1 phút một lần, thay chuyện mới của hôm đó. Muốn thêm câu ngắn để luyện miệng thì mở **1000 câu nền**.',
+          'Bạn đã nói được một phút về mình. Mỗi ngày nói lại một lần và thay chuyện mới của hôm đó thì bài sẽ trôi dần.',
+          '**Ngày 6** sang chặng 2: nói **dự định**, việc nào đã chắc, việc nào chưa. Muốn thêm câu ngắn để luyện miệng thì mở **1000 câu nền**.',
         ],
       },
     ],

@@ -70,7 +70,7 @@
       "np": [
         {
           "mau": "A 还是 B？",
-          "giai": "还是 dùng trong câu hỏi lựa chọn \"A hay B?\". Câu đã có 还是 thì KHÔNG thêm 吗. (Câu kể \"hoặc\" dùng 或者.)",
+          "giai": "还是 dùng trong câu hỏi lựa chọn \"A hay B?\". Đã nối A 还是 B trong một câu thì không thêm 吗 ở cuối. (Câu kể \"hoặc\" dùng 或者.)",
           "vd": "你喝茶还是喝咖啡？",
           "vdDoc": "Nǐ hē chá háishi hē kāfēi?",
           "vdV": "Bạn uống trà hay cà phê?"
@@ -347,7 +347,7 @@
   "yNghia": "Đi taxi ở nơi lạ chỉ cần năm câu: nói nơi đến, trả lời giờ tàu, hỏi giá, hỏi trả tiền, hỏi đường. Và một câu nhỏ — nhắc lại chỉ dẫn để xác nhận — giúp bạn không lạc. Hỏi lại không phải là kém, mà là cách người cẩn thận đi đường.",
   "meo": [
     "Lên taxi: 师傅，去 + nơi đến. Muốn lịch sự hơn: 师傅，麻烦您去…",
-    "Câu hỏi lựa chọn dùng 还是 và KHÔNG có 吗: 北京站还是北京西站？",
+    "Câu hỏi lựa chọn “A 还是 B？” không thêm 吗 ở cuối: 北京站还是北京西站？",
     "Chỉ đường: 往前走 (đi thẳng), 往左/往右 (rẽ trái/phải), 到路口 (đến ngã tư), 就到了 (là tới).",
     "东西 đọc dōngxi (xi nhẹ) là \"đồ đạc\"; đọc dōngxī là \"phía đông và phía tây\"."
   ],

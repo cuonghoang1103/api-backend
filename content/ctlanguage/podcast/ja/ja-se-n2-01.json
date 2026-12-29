@@ -278,8 +278,8 @@
       "v": "Khi đó, tôi nghĩ buộc phải thiết kế sao cho dù cùng một thông điệp đến hai lần thì kết quả cũng không đổi.",
       "np": [
         {
-          "mau": "V-ない + ざるを得ない",
-          "giai": "Buộc phải V (không còn cách nào khác). Ngoại lệ: する → せざるを得ない.",
+          "mau": "V-ない (bỏ ない) + ざるを得ない",
+          "giai": "Buộc phải V (không còn cách nào khác). Lấy thể ない, bỏ ない rồi thêm ざるを得ない: 行かない → 行かざるを得ない. Ngoại lệ: する → せざるを得ない.",
           "vd": "雨なので、試合は中止せざるを得ない。",
           "vdDoc": "あめなので、しあいはちゅうしせざるをえない。",
           "vdV": "Vì mưa nên buộc phải huỷ trận đấu."

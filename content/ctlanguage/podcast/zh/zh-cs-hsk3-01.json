@@ -116,7 +116,7 @@
       "doc": "Bǐrú wǒ shuō “wǒ chīfàn le yǐjīng”, tā jiù shuō: “Ò, nǐ yǐjīng chī guo fàn le a.”",
       "v": "Ví dụ mình nói \"em ăn cơm rồi đã\" (kiểu tiếng Việt), cô sẽ nói: \"À, cháu đã ăn cơm rồi à.\"",
       "np": [
-        { "mau": "已经 + V + 了", "giai": "已经 (đã) luôn đứng TRƯỚC động từ, 了 ở sau. Người Việt hay đặt sai thứ tự theo kiểu \"ăn rồi đã\".", "vd": "他已经下班了。", "vdDoc": "Tā yǐjīng xiàbān le.", "vdV": "Anh ấy đã tan làm rồi." }
+        { "mau": "已经 + V + 了", "giai": "已经 (đã) đứng TRƯỚC động từ, 了 ở sau. Người Việt hay đặt sai thứ tự theo kiểu \"ăn rồi đã\". 已经 cũng đứng trước con số chỉ giờ, tuổi: 已经三点了 (đã ba giờ rồi).", "vd": "他已经下班了。", "vdDoc": "Tā yǐjīng xiàbān le.", "vdV": "Anh ấy đã tan làm rồi." }
       ]
     },
     {
@@ -214,7 +214,7 @@
   "yNghia": "Học ngoại ngữ không cần thông minh hơn người khác; cần dám nói sai và nói đều đặn mỗi ngày. Một người kiên nhẫn sửa câu cho bạn — không cười, chỉ nói lại câu đúng — có giá trị hơn nhiều giờ học một mình. Mười lăm phút mỗi ngày thắng ba tiếng mỗi tuần.",
   "meo": [
     "Câu cứu cánh khi nghe không kịp: 不好意思，您能说慢一点儿吗？/ 您能再说一遍吗？ — học thuộc trước khi ra đường.",
-    "已经 luôn đứng trước động từ: 我已经吃过饭了 (không nói *我吃饭了已经*). Lỗi kinh điển của người Việt.",
+    "已经 đứng trước động từ: 我已经吃过饭了 (không nói “我吃饭了已经”). Lỗi kinh điển của người Việt.",
     "有点儿 + tính từ (hơi… — không như ý): 有点儿冷. Tính từ + 一点儿 (…hơn chút — so sánh/yêu cầu): 慢一点儿.",
     "Thanh điệu đổi nghĩa: 问 wèn (hỏi) ≠ 吻 wěn (hôn); 买 mǎi (mua) ≠ 卖 mài (bán). Luyện cặp đôi tối thiểu như vậy rất hiệu quả."
   ],

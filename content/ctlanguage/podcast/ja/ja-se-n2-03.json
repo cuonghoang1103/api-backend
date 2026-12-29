@@ -325,8 +325,8 @@
       "v": "Như vậy là đúng. Em không dừng ở “không làm được” mà đưa ra cả “làm thế này thì được”, nên câu chuyện mới tiến lên được.",
       "np": [
         {
-          "mau": "V-ない + ずに",
-          "giai": "Không làm V mà … (= 〜ないで, trang trọng hơn).",
+          "mau": "V-ない (bỏ ない) + ずに",
+          "giai": "Không làm V mà … (= 〜ないで, trang trọng hơn). Lấy thể ない, bỏ ない rồi thêm ずに: 使わない → 使わずに. する → せずに.",
           "vd": "辞書を使わずに読めるようになった。",
           "vdDoc": "じしょをつかわずによめるようになった。",
           "vdV": "Tôi đã đọc được mà không cần từ điển."

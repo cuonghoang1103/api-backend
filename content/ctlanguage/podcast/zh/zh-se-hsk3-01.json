@@ -45,7 +45,7 @@
       "doc": "Huānyíng huānyíng! Wǒ xìng Wáng, shì cèshì zǔ de, dàjiā dōu jiào wǒ Wáng jiě.",
       "v": "Chào mừng em! Chị họ Vương, ở nhóm kiểm thử, mọi người đều gọi chị là chị Vương.",
       "np": [
-        { "mau": "姓 + họ / 叫 + tên", "giai": "姓 chỉ đi với họ (我姓王), 叫 đi với tên hoặc họ tên đầy đủ (我叫王丽). Không nói *我姓王丽*.", "vd": "我姓陈，叫陈静。", "vdDoc": "Wǒ xìng Chén, jiào Chén Jìng.", "vdV": "Tôi họ Trần, tên là Trần Tĩnh." }
+        { "mau": "姓 + họ / 叫 + tên", "giai": "姓 chỉ đi với họ (我姓王), 叫 đi với tên hoặc họ tên đầy đủ (我叫王丽). Không nói “我姓王丽”.", "vd": "我姓陈，叫陈静。", "vdDoc": "Wǒ xìng Chén, jiào Chén Jìng.", "vdV": "Tôi họ Trần, tên là Trần Tĩnh." }
       ]
     },
     {
@@ -54,7 +54,7 @@
       "doc": "Nǐ de Zhōngwén shuō de zhēn hǎo, zài nǎr xué de?",
       "v": "Tiếng Trung của em nói hay thật, em học ở đâu thế?",
       "np": [
-        { "mau": "V + 得 + 真/很 + adj", "giai": "Bổ ngữ trạng thái: nhận xét việc làm ra sao. Có tân ngữ thì đưa tân ngữ lên trước: 中文说得好 (không nói *说中文得好*).", "vd": "他代码写得很快。", "vdDoc": "Tā dàimǎ xiě de hěn kuài.", "vdV": "Anh ấy viết code rất nhanh." },
+        { "mau": "V + 得 + 真/很 + adj", "giai": "Bổ ngữ trạng thái: nhận xét việc làm ra sao. Có tân ngữ thì đưa tân ngữ lên trước: 中文说得好 (không nói “说中文得好”).", "vd": "他代码写得很快。", "vdDoc": "Tā dàimǎ xiě de hěn kuài.", "vdV": "Anh ấy viết code rất nhanh." },
         { "mau": "(是) + nơi chốn/thời gian + V + 的", "giai": "Hỏi/nhấn mạnh chi tiết của việc ĐÃ xảy ra (ở đâu, khi nào, bằng cách nào). 是 hay bị lược bỏ trong văn nói.", "vd": "你是什么时候来的？", "vdDoc": "Nǐ shì shénme shíhou lái de?", "vdV": "Bạn đến lúc nào vậy?" }
       ]
     },

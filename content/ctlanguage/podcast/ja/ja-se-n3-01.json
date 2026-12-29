@@ -342,10 +342,10 @@
       "np": [
         {
           "mau": "V-る + ための + N",
-          "giai": "N dùng để/nhằm mục đích V. Trước ため là thể từ điển hoặc thể ない.",
-          "vd": "これは留学生のための奨学金です。",
-          "vdDoc": "これはりゅうがくせいのためのしょうがくきんです。",
-          "vdV": "Đây là học bổng dành cho du học sinh."
+          "giai": "N dùng để / nhằm V. Trước ため là thể từ điển hoặc thể ない (怒られないための技術). Trước ため là danh từ thì thêm の: 留学生のための奨学金 (học bổng dành cho du học sinh).",
+          "vd": "これは漢字を覚えるためのアプリです。",
+          "vdDoc": "これはかんじをおぼえるためのアプリです。",
+          "vdV": "Đây là ứng dụng để nhớ chữ Hán."
         }
       ]
     },

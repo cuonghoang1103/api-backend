@@ -226,10 +226,10 @@
       "np": [
         {
           "mau": "V られる (bị động) ＋ って",
-          "giai": "聞かれる là bị động của 聞く (bị hỏi). って ở đây = と聞いた: “nghe nói là …”.",
-          "vd": "このお店は人気だって、友だちに言われました。",
-          "vdDoc": "このおみせはにんきだって、ともだちにいわれました。",
-          "vdV": "Bạn tôi bảo là quán này đông khách lắm."
+          "giai": "聞かれる là bị động của 聞く (bị hỏi). って ở đây = と trong văn nói: thuật lại điều nghe được, “nghe nói là …”, “bảo là …”.",
+          "vd": "この駅ではよく道を聞かれるって、友だちが言っていました。",
+          "vdDoc": "このえきではよくみちをきかれるって、ともだちがいっていました。",
+          "vdV": "Bạn tôi bảo là ở ga này hay bị hỏi đường lắm."
         }
       ]
     },

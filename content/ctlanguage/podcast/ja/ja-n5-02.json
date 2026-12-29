@@ -117,14 +117,14 @@
       "ai": "Y",
       "t": "水曜日です。毎週水曜日の朝、8時までに出してください。",
       "doc": "すいようびです。まいしゅうすいようびのあさ、はちじまでにだしてください。",
-      "v": "Thứ Tư. Mỗi sáng thứ Tư hằng tuần, cậu mang ra trước 8 giờ nhé.",
+      "v": "Thứ Tư. Mỗi sáng thứ Tư hằng tuần, cậu mang ra chậm nhất là 8 giờ nhé.",
       "np": [
         {
-          "mau": "〜までに (trước hạn)",
-          "giai": "までに = trước (một mốc), làm xong trước lúc đó. Khác まで = cho đến (làm liên tục tới lúc đó): 8時まで寝る = ngủ đến 8 giờ.",
+          "mau": "〜までに (hạn chót)",
+          "giai": "までに = chậm nhất là (một mốc), tính cả mốc đó. Khác まで = cho đến (làm liên tục tới lúc đó): 8時まで寝る = ngủ đến 8 giờ.",
           "vd": "金曜日までに宿題を出してください。",
           "vdDoc": "きんようびまでにしゅくだいをだしてください。",
-          "vdV": "Hãy nộp bài tập trước thứ Sáu."
+          "vdV": "Hãy nộp bài tập chậm nhất là thứ Sáu."
         }
       ]
     },
@@ -271,7 +271,7 @@
     {
       "chu": "までに",
       "doc": "までに",
-      "nghia": "trước (mốc thời gian), muộn nhất là",
+      "nghia": "chậm nhất là (mốc thời gian)",
       "vd": "5時までに来てください。"
     },
     {
@@ -314,7 +314,7 @@
   "yNghia": "Ở Nhật, đổ rác đúng ngày là một cách nói “tôi tôn trọng hàng xóm”. Nhưng chẳng ai đúng ngay từ đầu — kể cả người Nhật. Nhận sai một cách vui vẻ và hỏi người bên cạnh, nhiều khi bạn nhận lại cả một người hàng xóm tốt.",
   "meo": [
     "Hỏi thứ: 「何曜日ですか」. Các thứ: 月曜日 (T2), 火曜日 (T3), 水曜日 (T4), 木曜日 (T5), 金曜日 (T6), 土曜日 (T7), 日曜日 (CN).",
-    "まで = cho đến (kéo dài tới lúc đó); までに = trước, muộn nhất là lúc đó. 「8時までに出してください」 = đổ trước 8 giờ.",
+    "まで = cho đến (kéo dài tới lúc đó); までに = chậm nhất là lúc đó. 「8時までに出してください」 = đổ chậm nhất là 8 giờ.",
     "Nhờ lịch sự: động từ thể て + ください: 取ってください, 聞いてください, 出してください.",
     "Trước khi đổ rác, nên hỏi ban quản lý hoặc toà thị chính xin “ゴミのカレンダー” vì mỗi khu có lịch khác nhau."
   ],
@@ -332,9 +332,9 @@
     {
       "hoi": "Chai nhựa đổ vào lúc nào?",
       "chon": [
-        "Sáng thứ Hai, trước 8 giờ",
+        "Sáng thứ Hai, chậm nhất 8 giờ",
         "Tối thứ Tư",
-        "Sáng thứ Tư, trước 8 giờ",
+        "Sáng thứ Tư, chậm nhất 8 giờ",
         "Bất cứ lúc nào"
       ],
       "dung": 2,
@@ -356,10 +356,10 @@
         "Từ 8 giờ",
         "Đúng 8 giờ",
         "Sau 8 giờ",
-        "Trước 8 giờ (muộn nhất là 8 giờ)"
+        "Chậm nhất là 8 giờ"
       ],
       "dung": 3,
-      "giai": "までに chỉ hạn chót: phải xong trước mốc đó."
+      "giai": "までに chỉ hạn chót: chậm nhất là mốc đó phải xong."
     }
   ]
 }

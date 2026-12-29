@@ -334,7 +334,7 @@
       "ai": "I",
       "t": "わかりました。では、ティエンさんの案を軸に、来週までに移行計画を具体化してください。",
       "doc": "わかりました。では、ティエンさんのあんをじくに、らいしゅうまでにいこうけいかくをぐたいかしてください。",
-      "v": "Được rồi. Vậy lấy phương án của chị Thiên làm trục, trước tuần sau chị cụ thể hoá kế hoạch chuyển đổi nhé.",
+      "v": "Được rồi. Vậy lấy phương án của chị Thiên làm trục, chậm nhất là trong tuần sau chị cụ thể hoá kế hoạch chuyển đổi nhé.",
       "np": [
         {
           "mau": "N + を軸に",
@@ -355,7 +355,7 @@
           "kieu": "văn viết",
           "t": "判断基準の案は、来週月曜日までに資料にてご共有いたします。",
           "doc": "はんだんきじゅんのあんは、らいしゅうげつようびまでにしりょうにてごきょうゆういたします。",
-          "v": "Bản dự thảo tiêu chí sẽ được gửi bằng tài liệu trước thứ Hai tuần sau.",
+          "v": "Bản dự thảo tiêu chí sẽ được gửi bằng tài liệu chậm nhất là thứ Hai tuần sau.",
           "ghiChu": "にて = で (văn viết trang trọng)"
         }
       ],

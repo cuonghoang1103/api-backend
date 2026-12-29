@@ -25,7 +25,7 @@ const CHI_VIET = /[ăâđêôơưạảãậấầẩẫặắằẳẵẹẻẽ
 const viet = (goc: string, coPinyin = false) => { const s = goc.replace(/Tết|Hoàng Nghĩa Cường/g, ' '); return (coPinyin ? CHI_VIET.test(s) : coDauViet(s)) || (chuVietLot(s) as string[]).length > 0; };
 
 test('bảng nội dung: câu gốc là tiếng Việt, bản EN sạch chữ Việt', () => {
-  for (const [ten, b, soMuc, coAm] of [['chuCai', CHU_CAI, 267, true], ['chuyenNganh', CHUYEN_NGANH, 292, true], ['hoiThoai', HOI_THOAI, 157, true], ['nguPhap', NGU_PHAP, 1020, true], ['nhomNghe', NHOM_NGHE, 720, false], ['podcast', PODCAST, 202, true]] as const) {
+  for (const [ten, b, soMuc, coAm] of [['chuCai', CHU_CAI, 267, true], ['chuyenNganh', CHUYEN_NGANH, 292, true], ['hoiThoai', HOI_THOAI, 157, true], ['nguPhap', NGU_PHAP, 1020, true], ['nhomNghe', NHOM_NGHE, 720, false], ['podcast', PODCAST, 238, true]] as const) {
     assert.equal(Object.keys(b).length, soMuc, ten);
     for (const [v, e] of Object.entries(b)) {
       assert.ok(e.trim() && !viet(e, coAm), `${ten}: ${e}`);

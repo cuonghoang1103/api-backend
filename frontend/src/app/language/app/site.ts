@@ -3,7 +3,7 @@
  *
  * Mọi câu phải khớp tính năng CÓ THẬT trong bản trên store. Nguồn đối chiếu: chữ App Store
  * (`ios-app/app-store/ctlanguage/metadata.json`), ghi chú duyệt (`NOTES-FOR-REVIEW.txt`), lịch sử commit 1.0.1.
- * Con số chỉ lấy số đếm được (1.071 điểm ngữ pháp, 214 bộ thủ, 124 tập podcast = số tệp trong content/ctlanguage/podcast).
+ * Con số chỉ lấy số đếm được (1.071 điểm ngữ pháp, 214 bộ thủ, 142 tập podcast = số tệp trong content/ctlanguage/podcast).
  */
 import type { AppSite } from '@/components/appsite/types';
 
@@ -25,7 +25,7 @@ export const CTLANGUAGE_SITE: AppSite = {
   conSo: [
     { so: '3', nhan: 'ngôn ngữ trong một app' },
     { so: '1.071', nhan: 'điểm ngữ pháp N5–N1 · HSK 1–6 · A1–C1' },
-    { so: '124', nhan: 'tập podcast theo cấp' },
+    { so: '142', nhan: 'tập podcast theo cấp' },
     { so: '214', nhan: 'bộ thủ có thứ tự nét' },
     { so: '5', nhan: 'trò chơi học từ' },
   ],
@@ -87,7 +87,7 @@ export const CTLANGUAGE_SITE: AppSite = {
     },
     {
       id: 'podcast', emoji: '🎧', ten: 'Podcast theo cấp', nhan: 'MỚI',
-      ngan: '124 tập nghe theo trình độ, câu được tô sáng khi đọc, chạm từ để tra.',
+      ngan: '142 tập nghe theo trình độ, câu được tô sáng khi đọc, chạm từ để tra.',
       chiTiet: [
         'Song ngữ hoặc nghe trước rồi mới xem chữ',
         'Nghe chậm, lặp câu, nói theo; cách nói khác và ngữ pháp từng câu',
@@ -306,7 +306,7 @@ export const CTLANGUAGE_SITE: AppSite = {
       muc: [
         'Học từ vựng mỗi ngày: mục tiêu ngày, kiểm tra trộn 6 dạng, tim, tổng kết, nhắc ôn sau 4 ngày',
         'Học qua video YouTube/TikTok: phụ đề song ngữ, lặp câu A–B, nghe chép, nhại theo, thẻ học từ CuongMini',
-        'Podcast 124 tập theo cấp, chạm tên riêng để xem cách đọc và giới thiệu',
+        'Podcast 142 tập theo cấp, chạm tên riêng để xem cách đọc và giới thiệu',
         'Trang chủ mới, chuỗi ngày và vòng quay mỗi ngày',
         'Đăng nhập bằng Google và GitHub (ngoài Apple)',
         'Chọn giọng đọc từng ngôn ngữ và tốc độ 0,5–1,5×; giọng CuongMini mới',

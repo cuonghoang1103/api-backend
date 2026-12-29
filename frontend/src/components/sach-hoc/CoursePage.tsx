@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
+import { baoHoc } from '../cuongmini/gan/baoHoc';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Check, List, X, Clock, CalendarDays, BookOpen, Wrench, RotateCcw } from 'lucide-react';
@@ -494,7 +495,8 @@ export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tra
     quenBaiLam(course.storageKey, baiTapIds);
     setLuotLam((n) => n + 1); // dựng lại các bài tập ở trạng thái trống
   };
-  const markDone = () => lesson && tien.setDone(lesson.id, !tien.done.includes(lesson.id));
+  const xongBai = () => { if (lesson && !tien.done.includes(lesson.id)) { tien.setDone(lesson.id, true); baoHoc('xong'); } };
+  const markDone = () => { if (!lesson) return; if (tien.done.includes(lesson.id)) tien.setDone(lesson.id, false); else xongBai(); };
   // Video theo MỤC của bài đang mở (videoNeo) — hàm thuần, tính một lần mỗi lần vẽ.
   const neoBai = lesson ? chiaNeo(lesson.id, course.videoNeo?.[lesson.id], full?.blocks) : null;
 
@@ -942,7 +944,7 @@ export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tra
                         type="button"
                         className={s.btn}
                         onClick={() => {
-                          if (!tien.done.includes(lesson.id)) tien.setDone(lesson.id, true);
+                          xongBai();
                           open(next);
                         }}
                       >
@@ -953,7 +955,7 @@ export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tra
                         type="button"
                         className={s.btn}
                         onClick={() => {
-                          if (!tien.done.includes(lesson.id)) tien.setDone(lesson.id, true);
+                          xongBai();
                           go({ t: 'day', n: day.n });
                         }}
                       >

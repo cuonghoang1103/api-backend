@@ -1,6 +1,6 @@
 'use client';
 
-/** Nút "⋯" trên đầu khung CuongMini: ẩn robot ở góc màn hình, bật tắt tiếng tuyết, tới Cài đặt. Trước 24/12/2026 các nút này nằm cạnh robot, bấm nhầm là mất. */
+/** Nút "⋯" trên đầu khung CuongMini: ẩn robot ở góc màn hình, bật tắt tiếng tuyết, tới khối cài đặt CuongMini. Trước 24/12/2026 các nút này nằm cạnh robot, bấm nhầm là mất. */
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { EyeOff, MoreHorizontal, Settings, Volume2, VolumeX } from 'lucide-react';
@@ -23,7 +23,7 @@ export default function MenuKhung({ onDong }: { onDong: () => void }) {
         <div role="menu" className="cmk-menu-bang">
           <button type="button" role="menuitemcheckbox" aria-checked={loa.bat} onClick={() => { loa.doi(); datMo(false); }}>{loa.bat ? <Volume2 size={16} aria-hidden /> : <VolumeX size={16} aria-hidden />}{loa.bat ? L('Tắt tiếng CuongMini', 'Mute CuongMini') : L('Bật tiếng CuongMini', 'Unmute CuongMini')}</button>
           {tieng && <button type="button" role="menuitemcheckbox" aria-checked={tieng.bat} onClick={() => { tieng.doi(); datMo(false); }}>{tieng.bat ? <Volume2 size={16} aria-hidden /> : <VolumeX size={16} aria-hidden />}{tieng.bat ? L('Tắt tiếng tuyết rơi', 'Turn off the snow sound') : L('Bật tiếng tuyết rơi', 'Turn on the snow sound')}</button>}
-          <Link role="menuitem" href="/settings/appearance" onClick={() => { datMo(false); onDong(); }}><Settings size={16} aria-hidden />{L('Cài đặt giao diện', 'Appearance settings')}</Link>
+          <Link role="menuitem" href="/settings/appearance#cuongmini" onClick={() => { datMo(false); onDong(); }}><Settings size={16} aria-hidden />{L('Cài đặt CuongMini', 'CuongMini settings')}</Link>
           <button type="button" role="menuitem" onClick={() => { datMo(false); onDong(); anCuongMini(en); }}><EyeOff size={16} aria-hidden />{L('Ẩn CuongMini ở góc màn hình', 'Hide CuongMini from the corner')}</button>
         </div>
       )}

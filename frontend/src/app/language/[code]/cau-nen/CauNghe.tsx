@@ -6,6 +6,7 @@
  * câu Anh của lộ trình (ví dụ, câu luyện, từ vựng, hội thoại, đoạn mẫu).
  */
 import { useEffect, useState, type ReactNode } from 'react';
+import { baoDiem } from '@/components/cuongmini/gan/baoHoc';
 import { Mic, Square, Volume2, Snail } from 'lucide-react';
 import api from '@/lib/api';
 import { play, AI_TIMEOUT, type Voice } from '@/components/sach-hoc/audio';
@@ -56,7 +57,7 @@ export function NoiTheo({ text, onDiem }: { text: string; onDiem?: (d: number) =
       fd.append('giong', 'us');
       const r = await api.post('/ielts/ai/cham-phat-am', fd, { headers: { 'Content-Type': 'multipart/form-data' }, ...AI_TIMEOUT });
       const d = r.data?.data as { ketQua: KetQua | null; lyDo?: string };
-      if (d?.ketQua) { setKq(d.ketQua); onDiem?.(d.ketQua.diem.tong); } else setErr(LOI(lg)[d?.lyDo ?? ''] ?? tx.chuaCham);
+      if (d?.ketQua) { setKq(d.ketQua); baoDiem(d.ketQua.diem.tong, 1, { cau: text }); onDiem?.(d.ketQua.diem.tong); } else setErr(LOI(lg)[d?.lyDo ?? ''] ?? tx.chuaCham);
     } catch (e) {
       const m = (e as { response?: { status?: number; data?: { message?: string } } })?.response;
       setErr(m?.status === 401 ? tx.dangNhapPa : m?.data?.message || tx.loiGuiGhi);

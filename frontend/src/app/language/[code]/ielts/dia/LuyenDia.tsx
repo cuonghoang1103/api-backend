@@ -5,6 +5,7 @@
  * (cauLuyen.ts), giọng là giọng web đang có, câu sai vào Sổ lỗi, phần đọc dùng máy chấm phát âm sẵn có.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import { phanDaPhat, play, stopAudio, type Voice } from '@/components/sach-hoc/audio';
 import { CauPhatAm } from '@/components/sach-hoc/PhatAm';
 import { keu, useIm } from '@/lib/amThanhHoc';
@@ -63,7 +64,7 @@ export default function LuyenDia({ ma, course, day, lessons, loggedIn, onDoi, on
   const traLoi = (t: string) => {
     if (!L || dung) return;
     setTra({ ...tra, [dong]: t }); setKeo(null);
-    if (t === L.dung) { nghe(dong); return; }
+    baoHoc(t === L.dung ? 'dung' : 'sai', { cau: `${day.n}-${dong}`, im: true, chiMoc: true }); if (t === L.dung) { nghe(dong); return; }
     keu('diaXuoc');
     setRung((n) => n + 1);
     if (sai.includes(dong)) return;
@@ -73,7 +74,7 @@ export default function LuyenDia({ ma, course, day, lessons, loggedIn, onDoi, on
     }
   };
   const im = useIm();
-  const tiep = () => { stopAudio(); setThe(null); if (dong >= cau.length - 1) { setHet(true); keu('mayBam'); } else { setDong(dong + 1); keu('cassette'); } };
+  const tiep = () => { stopAudio(); setThe(null); if (dong >= cau.length - 1) { setHet(true); keu('mayBam'); baoHoc('xong', { im: true, diem: 1 - sai.length / cau.length }); } else { setDong(dong + 1); keu('cassette'); } };
 
   const xemTu = (manh: string) => {
     const t = manh.toLowerCase().replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '');

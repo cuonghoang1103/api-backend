@@ -5,7 +5,7 @@
  */
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
-import { useLocaleContext } from '@/context/LocaleContext';
+import { usePhuDe } from '../phanUng/usePhuDe';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { dangCuon } from '../giacQuan';
 import { trangEm } from '../dieuKhienRobot';
@@ -18,8 +18,8 @@ const BongLoiNhan = dynamic(() => import('./BongLoiNhan').catch(() => ({ default
 const THU_LAI = 10_000;
 
 export default function CanhLoiNhan({ duong: diaChi, banChat }: { duong: string; banChat: boolean }) {
-  const duong = boNgon(diaChi); const en = useLocaleContext().locale === 'en'; // đúng nguồn mà cả trang đang dùng, đổi là đổi theo ngay
-  const bat = usePreferencesStore((s) => s.loiNhan) !== false; const manDay = useNutNoiStore((s) => s.manDay > 0); const [mo, datMo] = useState(false); const luc = useRef({ banChat, manDay }); luc.current = { banChat, manDay };
+  const duong = boNgon(diaChi); const phuDe = usePhuDe(); const en = phuDe === 'en'; // chữ của CuongMini theo Cài đặt → CuongMini, không theo ngôn ngữ giao diện
+  const bat = usePreferencesStore((s) => s.loiNhan) !== false && phuDe !== 'tat'; const manDay = useNutNoiStore((s) => s.manDay > 0); const [mo, datMo] = useState(false); const luc = useRef({ banChat, manDay }); luc.current = { banChat, manDay };
   useEffect(() => { vangNgay(Date.now()); }, []);
   useEffect(() => {
     if (!bat || mo || trangCam(duong) || docLan() >= MOI_PHIEN) return undefined;

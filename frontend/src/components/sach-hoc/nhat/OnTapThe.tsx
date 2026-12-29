@@ -13,6 +13,7 @@
  * thành "đã thuộc"); furigana bật mặc định vì người học mới đọc được kana, tắt để luyện chữ Hán.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { baoHoc } from '../../cuongmini/gan/baoHoc';
 import { Volume2 } from 'lucide-react';
 import { Inline } from '../Blocks';
 import { play } from '../audio';
@@ -400,7 +401,7 @@ function Hoc({ pool, dir, store }: { pool: Card[]; dir: Dir; store: ReturnType<t
   const done = Object.values(score).reduce((a, b) => a + b, 0);
   const onDone = (ok: boolean) => {
     if (!cur) return;
-    setTurn(turn + 1);
+    setTurn(turn + 1); baoHoc(ok ? 'dung' : 'sai', { cau: cur.card.id });
     if (ok) {
       const st = cur.stage + 1;
       setScore({ ...score, [cur.card.id]: st });
@@ -622,11 +623,11 @@ function KiemTra({ pool, caus, dir, store }: { pool: Card[]; caus: Cau[]; dir: D
   const [v, setV] = useState('');
   useEffect(() => { setI(0); setKq([]); setV(''); }, [de]);
   const cur = de[i];
-  const ghi = (ok: boolean, tl: string) => { setKq([...kq, { cau: cur, ok, tl }]); setI(i + 1); setV(''); };
+  const ghi = (ok: boolean, tl: string) => { baoHoc(ok ? 'dung' : 'sai', { cau: cur.id }); setKq([...kq, { cau: cur, ok, tl }]); setI(i + 1); setV(''); };
   const xong = de.length > 0 && i >= de.length;
   useEffect(() => {
     if (!xong) return;
-    kq.filter((x) => !x.ok).forEach((x) => store.sai(x.cau.id));
+    kq.filter((x) => !x.ok).forEach((x) => store.sai(x.cau.id)); baoHoc('xong', { diem: kq.filter((x) => x.ok).length / kq.length });
     tutor.report('dekiru-on-tap-the-kiem-tra', Math.round((kq.filter((x) => x.ok).length / kq.length) * 100));
   }, [xong]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!de.length) return <Empty>{cx.chuaCoThe}</Empty>;

@@ -74,6 +74,15 @@ const TAI = {
   truot: () => import('./dongTac/truot.json'),
   hungTuyet: () => import('./dongTac/hungTuyet.json'),
   nem: () => import('./dongTac/nem.json'),
+  // Vẽ thêm 29/12/2026 cho con 2D
+  thaTim: () => import('./dongTac/thaTim.json'),
+  voTay: () => import('./dongTac/voTay.json'),
+  nhayXoay: () => import('./dongTac/nhayXoay.json'),
+  anUi: () => import('./dongTac/anUi.json'),
+  gaiDau: () => import('./dongTac/gaiDau.json'),
+  muaMung: () => import('./dongTac/muaMung.json'),
+  vuonVai: () => import('./dongTac/vuonVai.json'),
+  vayHaiTay: () => import('./dongTac/vayHaiTay.json'),
 } as const;
 export type TenNet = keyof typeof import('./netMat.json'); let netMat: Promise<Record<TenNet, NetMat>> | null = null;
 let khoTieng: Promise<KhoTieng> | null = null; export const layTieng = (): Promise<KhoTieng> => (khoTieng ??= import('./tiengNana.json').then((m) => ((m as { default?: unknown }).default ?? m) as unknown as KhoTieng));

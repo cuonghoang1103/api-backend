@@ -16,6 +16,8 @@
  * Phím: 1–4 chọn đáp án · Enter kiểm tra / tiếp tục · Esc thoát.
  */
 import CuongMiniRobot from '@/components/cuongmini/CuongMiniRobot';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
+import { useBaoKhi } from '@/components/cuongmini/gan/useBaoKhi';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { BookOpenCheck, Check, Flame, Heart, Volume2, X } from 'lucide-react';
 import { GIONG_MAC_DINH, NutNghe, css as s, phat } from './chung';
@@ -213,6 +215,7 @@ export function PhienHoc({ nn, tenBai, baiId, tu, cheDo, dong, baiKe, daGap, ngu
 
   /** Thưởng / phạt nhẹ của một câu. */
   const thuong = (dung: boolean) => {
+    baoHoc(dung ? 'dung' : 'sai');
     if (dung) {
       const c = chuoi + 1;
       setChuoi(c);
@@ -628,6 +631,7 @@ function TongKet({ cheDo, daHoc, biet, dungNgay, sai, gap, chuoiMax, homNay, muc
   const nt = useTieng();
   const pt = gap ? Math.round(([...dungNgay].filter((k) => !sai.has(k)).length / gap) * 100) : 100;
   const canOn = tu.filter((w) => sai.has(w.k));
+  useBaoKhi(true, cheDo === 'on' ? 'xongThe' : 'xong', { diem: pt / 100 });
   const thuocMoi = cheDo === 'kiemTraDot' ? tu.filter((w) => dungNgay.has(w.k) && !sai.has(w.k)) : [];
   const tieuDe = cheDo === 'hoc' ? (daHoc.length || biet ? tx.xongBai : tx.xongLuot) : cheDo === 'on' ? tx.onXong
     : cheDo === 'kiemTraDot' ? (sai.size ? tx.daKtXong : tx.nhoHet) : tx.ktXong;

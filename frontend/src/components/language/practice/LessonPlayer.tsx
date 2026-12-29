@@ -12,6 +12,7 @@
  * Theme-aware (CSS vars, never `dark:`).
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { X, Heart, Volume2, Loader2, Flame, Zap, Crown, ArrowRight, Mic, Square, Target } from 'lucide-react';
 import { languageApi, type PracticeLesson, type PracticeCompleteResult, type PronunciationResult } from '@/lib/language-api';
@@ -207,6 +208,7 @@ export default function LessonPlayer({
   // Record a graded outcome + remember the word for SRS. This runs inside the
   // tap that answered, so the coach's chirp satisfies iOS's gesture rule.
   const mark = useCallback((ok: boolean, wordId: number) => {
+    baoHoc(ok ? 'dung' : 'sai', { cau: wordId, im: true, chiMoc: true }); // bài này đã có linh vật khen từng câu và có tiếng riêng
     if (ok) {
       setCorrect((c) => c + 1);
       setRightIds((a) => [...a, wordId]);
@@ -282,7 +284,7 @@ export default function LessonPlayer({
   const finish = useCallback(async (finalCorrect: number, finalMistakes: number) => {
     setFinishing(true);
     // Fires inside the "Hoàn thành" tap → allowed to make noise on iOS.
-    playMascotSound(finalMistakes === 0 ? 'wow' : 'cheer');
+    playMascotSound(finalMistakes === 0 ? 'wow' : 'cheer'); baoHoc('xong', { im: true, diem: total ? finalCorrect / total : undefined });
     try {
       const res = await languageApi.practiceComplete({
         languageCode: code, lessonKey: lesson.lessonKey, correct: finalCorrect, total, mistakes: finalMistakes,

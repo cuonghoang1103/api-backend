@@ -2,8 +2,8 @@
 
 /**
  * Giác quan của CuongMini: cả trang dùng chung một bộ nghe, chỉ gắn khi có robot đang chơi.
- *   · 75 giây không ai đụng tới robot ⇒ ngáp rồi ngủ. Rê chuột lại gần, bấm vào, hoặc đi lâu mới quay lại trang ⇒ giật mình, dụi mắt, vẫy tay.
- *     Người dùng vẫn đọc trang mà không để ý tới nó thì ngủ chừng hai phút rồi tự dậy chơi tiếp.
+ *   · Ba phút rưỡi không ai đụng tới robot ⇒ ngáp rồi ngủ một giấc ngắn. Rê chuột lại gần, bấm vào, hoặc đi lâu mới quay lại trang ⇒ giật mình, dụi mắt, vẫy tay.
+ *     Người dùng vẫn đọc trang mà không để ý tới nó thì ngủ chưa tới một phút rồi tự dậy chơi tiếp.
  *   · Đang gõ chữ ⇒ nghiêng đầu tò mò. Con trỏ ở ô mật khẩu ⇒ bịt mắt. Có nhạc ⇒ nhún nhảy. Đang cuộn ⇒ đứng yên cho trang mượt.
  *   · Nơi khác báo chuyện vừa xảy ra bằng `dien('coVu')` (làm đúng quiz), `dien('ngai')` (được cảm ơn).
  * Sự kiện chuột, cuộn chỉ ghi lại mốc giờ, không vẽ lại gì; chỉ báo cho robot khi trạng thái thật sự đổi.
@@ -12,7 +12,7 @@
 import { useSyncExternalStore } from 'react';
 import type { ViecRobot } from './dang';
 
-export const NGU_SAU = 75_000; export const NGU_TOI_DA = 120_000; const NGAP = 2600; const GIAT = 700; const DUI = 1900; const CHAO = 2200; const THOI_GO = 2600;
+export const NGU_SAU = 210_000; export const NGU_TOI_DA = 45_000; const NGAP = 2600; const GIAT = 700; const DUI = 1900; const CHAO = 2200; const THOI_GO = 2600;
 export type Giac = 'thuc' | 'ngap' | 'ngu' | 'giat' | 'dui' | 'vay';
 export interface GiacQuan { giac: Giac; go: boolean; matKhau: boolean; nhac: boolean; su: ViecRobot | null }
 const DAU: GiacQuan = { giac: 'thuc', go: false, matKhau: false, nhac: false, su: null };
@@ -42,7 +42,7 @@ function canhNgu() {
 }
 /** Có người đang xem trang mà không gọi: ngủ đủ giấc thì tự dậy, chơi một lúc rồi lại ngủ. Không có ai thì ngủ luôn. */
 function tuDay() {
-  henNgu = hen(() => { if (Date.now() - lucTrang < 20_000) { lucDung = Date.now() - NGU_SAU + 45_000; doi({ giac: 'dui' }); henNgu = hen(() => { doi({ giac: 'thuc' }); canhNgu(); }, DUI); } else tuDay(); }, NGU_TOI_DA);
+  henNgu = hen(() => { if (Date.now() - lucTrang < 20_000) { lucDung = Date.now(); doi({ giac: 'dui' }); henNgu = hen(() => { doi({ giac: 'thuc' }); canhNgu(); }, DUI); } else tuDay(); }, NGU_TOI_DA);
 }
 function tinhDay() {
   window.clearTimeout(henNgu); doi({ giac: 'giat' });

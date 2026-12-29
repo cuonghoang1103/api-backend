@@ -1,0 +1,84 @@
+{
+  "ten": "nhayXoay",
+  "phien": 1,
+  "moTa": "Nhảy xoay một vòng: thu người, bật lên quay lưng rồi quay lại, chạm đất nén xuống, giơ hai tay thành chữ V",
+  "dai": 3.0,
+  "ket": "nghi",
+  "nhom": "Kết quả",
+  "tieng": [
+    [
+      0.9,
+      "phanKhich"
+    ]
+  ],
+  "vuon": "TP",
+  "vuonToi": 1.6,
+  "nhay": [
+    {
+      "t": 0.3,
+      "cao": 27,
+      "dai": 0.56
+    }
+  ],
+  "nguc": [
+    [
+      0.95,
+      "sao"
+    ],
+    [
+      2.4,
+      "dau"
+    ]
+  ],
+  "hat": [
+    {
+      "t": 1.0,
+      "ten": "sao",
+      "so": 6,
+      "x": 84,
+      "y": 34,
+      "xa": 58,
+      "dai": 1.0
+    },
+    {
+      "t": 0.86,
+      "ten": "tia",
+      "so": 4,
+      "x": 84,
+      "y": 150,
+      "xa": 30,
+      "dai": 0.35
+    }
+  ],
+  "chop": [
+    2.5
+  ],
+  "tinh": {
+    "tT": [
+      24,
+      86
+    ],
+    "tP": [
+      144,
+      86
+    ],
+    "mat": "cuoi",
+    "mieng": "to",
+    "ma": 0.7
+  },
+  "moc": [
+    {"t": 0, "dai": 0.3, "den": {"s": 0.84, "hs": 0.95, "hy": 2.5, "r": -3, "mat": "nheo", "tT": [36, 134], "tP": [120, 136]}},
+    {"t": 0.3, "dai": 0.26, "nay": 0.1, "den": {"s": 1.08, "hs": 1.03, "hy": -2, "r": 0, "mat": "to", "mieng": "o", "ma": 0.5, "tT": [24, 116], "tP": [144, 116]}},
+    {"t": 0.28, "dai": 0.3, "kieu": "deu", "den": {"lung": 1}},
+    {"t": 0.58, "dai": 0.28, "kieu": "deu", "den": {"lung": 0}},
+    {"t": 0.86, "dai": 0.14, "den": {"s": 0.84, "hs": 0.95, "hy": 3, "mat": "nham"}},
+    {"t": 1.0, "dai": 0.32, "nay": 0.34, "den": {"s": 1.07, "hs": 1.03, "hy": -2, "mat": "cuoi", "mieng": "to", "ma": 0.8}},
+    {"t": 1.0, "dai": 0.24, "nay": 0.08, "den": {"tT": [20, 78], "tP": [148, 78], "eT": 0.5, "eP": 0.5, "moT": 1, "moP": 1}},
+    {"t": 1.36, "dai": 0.4, "nay": 0.2, "den": {"s": 1, "hs": 1, "hy": 0}},
+    {"t": 1.55, "dai": 0.24, "den": {"hr": -5, "r": -2}},
+    {"t": 1.79, "dai": 0.24, "den": {"hr": 5, "r": 2}},
+    {"t": 2.03, "dai": 0.26, "den": {"hr": 0, "r": 0}},
+    {"t": 2.1, "dai": 0.5, "den": {"tT": [42, 137], "tP": [126, 137], "moT": 0, "moP": 0}},
+    {"t": 2.35, "dai": 0.35, "den": {"mat": "lim", "mieng": "khong", "ma": 0.1}}
+  ]
+}

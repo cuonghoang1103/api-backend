@@ -33,9 +33,7 @@
 // `--accent-color`, `--exam-ok/bad`.
 
 import { thoatDauNhoHon } from '@/lib/dauNhoHon';
-import { dien } from '@/components/cuongmini/giacQuan';
-import { baoTinhHuong } from '@/components/cuongmini/gan/tinhHuong';
-import { phatTieng } from '@/components/cuongmini/tieng/phatTieng';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import {
   FileQuestion, Loader2, Shuffle, ListChecks, X, CheckCircle2, XCircle, RotateCcw, Languages,
@@ -535,8 +533,8 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
   const soDaLam = soDung + soSai;
   const tong = qs?.length ?? 0;
   useEffect(() => {
-    const dung = soDung > dungTruoc.current; const sai = soSai > saiTruoc.current; dungTruoc.current = soDung; saiTruoc.current = soSai; if (dung) dien('coVu');
-    if (!dung && !sai) return; const xong = soDaLam === tong && soDung / tong >= 0.8; if (!baoTinhHuong(xong ? 'bai.xong' : dung ? 'bai.dung' : 'bai.sai')) phatTieng(xong ? 'xongBai' : dung ? 'dung' : 'tiec');
+    const dung = soDung > dungTruoc.current; const sai = soSai > saiTruoc.current; dungTruoc.current = soDung; saiTruoc.current = soSai; 
+    if (!dung && !sai) return; if (soDaLam === tong && soDung / tong >= 0.8) baoHoc('xongChuong'); else baoHoc(dung ? 'dung' : 'sai');
   }, [soDung, soSai, soDaLam, tong]);
 
   /* Cuộn về đầu câu khi đổi câu — nhưng chỉ khi đầu câu đã trôi khỏi tầm mắt

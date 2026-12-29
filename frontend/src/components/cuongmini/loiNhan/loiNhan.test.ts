@@ -75,7 +75,7 @@ it('chỉ có chữ, không phát tiếng, không hỏi vòng, tôn trọng gi�
 });
 it('ngôn ngữ lấy từ đúng nguồn của trang, đổi giữa chừng thì đổi theo; /vi/… là cùng một trang', () => {
   const canh = fs.readFileSync(new URL('./CanhLoiNhan.tsx', import.meta.url), 'utf8'); const bong = fs.readFileSync(new URL('./BongLoiNhan.tsx', import.meta.url), 'utf8');
-  assert.match(canh, /en = useLocaleContext\(\)\.locale === 'en'/); assert.match(canh, /<BongLoiNhan [^>]*en=\{en\}/); assert.match(bong, /useLayoutEffect\([^]*?\[dat, en\]\)/); assert.doesNotMatch(bong, /useState\(en|useRef\(en|document\.cookie/); // không giữ lại ngôn ngữ lúc mở
+  assert.match(canh, /phuDe = usePhuDe\(\); const en = phuDe === 'en'/); assert.match(canh, /<BongLoiNhan [^>]*en=\{en\}/); assert.match(bong, /useLayoutEffect\([^]*?\[dat, en\]\)/); assert.doesNotMatch(bong, /useState\(en|useRef\(en|document\.cookie/); // không giữ lại ngôn ngữ lúc mở
   assert.match(bong, /loi\.cau\[k\]/); assert.match(bong, /loi\.dan\[k\]/);
   assert.deepEqual(['/vi/courses/git/giao-trinh/a', '/vi', '/viec', '/', '/courses'].map(boNgon), ['/courses/git/giao-trinh/a', '/', '/viec', '/', '/courses']);
 });

@@ -13,6 +13,8 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
+import { useBaoKhi } from '@/components/cuongmini/gan/useBaoKhi';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -867,6 +869,7 @@ function FlashcardsView({
     return () => clearTimeout(t);
   }, [flipped, showBack, flipDur]);
 
+  useBaoKhi(done, 'xongThe');
   const advance = useCallback(() => {
     setFlipped(false);
     setIndex((i) => {
@@ -1111,6 +1114,7 @@ function QuizView({
     }
   }, [isPro, router, languageCode, categoryId, resetProgress, nt, tx]);
 
+  useBaoKhi(finished, 'xong', { diem: questions.length ? score / questions.length : undefined });
   // Persist quiz result once at the end.
   useEffect(() => {
     if (!finished || submittedRef.current) return;
@@ -1161,7 +1165,7 @@ function QuizView({
 
   const choose = (opt: string) => {
     if (answered) return;
-    setSelected(opt);
+    setSelected(opt); baoHoc(opt === q.correct ? 'dung' : 'sai');
     if (opt === q.correct) setScore((s) => s + 1);
   };
 

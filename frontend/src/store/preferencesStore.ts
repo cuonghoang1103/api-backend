@@ -23,7 +23,8 @@ import { phaiDayCaiDat } from '@/lib/nhipMoTrang';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import type { SoundKind } from '@/lib/soundStorage';
-import { AM_MAC_DINH, docGiong, GIONG_MAC_DINH, type GiongRobot } from '@/components/cuongmini/tieng/boTieng';
+import { AM_MAC_DINH, docGiong, docPhuDe, GIONG_MAC_DINH, type GiongRobot, type PhuDe } from '@/components/cuongmini/tieng/boTieng';
+import { docMucVui, type MucVui } from '@/components/cuongmini/gan/mucVui';
 import { configureSoundSources, invalidateCustomSoundCache, stopAll, applyVolume } from '@/lib/sound';
 import type { PrefNotifyType, ServerPreferences, ServerPreferencesPatch } from '@/lib/api';
 import { dich } from '../lib/dich';
@@ -163,6 +164,10 @@ interface PreferencesState {
   tiengRobot: boolean;
   giongRobot: GiongRobot;
   amRobot: number;
+  /** CuongMini hoạt bát tới đâu: 'vui' (mặc định) nhảy ra ăn mừng mọi lúc, 'vua' chỉ mốc lớn, 'yen' ít cử động. */
+  mucCuongMini: MucVui;
+  /** Chữ trên đầu CuongMini: 'vi' (mặc định, kể cả khi web để tiếng Anh), 'en', 'tat'. */
+  phuDe: PhuDe;
 
   /** Server sync bookkeeping. Not persisted — recomputed each load. */
   syncStatus: SyncStatus;
@@ -186,6 +191,8 @@ interface PreferencesState {
   setTiengRobot: (v: boolean) => void;
   setGiongRobot: (v: GiongRobot) => void;
   setAmRobot: (v: number) => void;
+  setMucCuongMini: (v: MucVui) => void;
+  setPhuDe: (v: PhuDe) => void;
   reset: () => void;
 
   /** Pull the account copy and reconcile (newest wins). Called once
@@ -267,6 +274,8 @@ export const usePreferencesStore = create<PreferencesState>()(
         tiengRobot: true,
         giongRobot: GIONG_MAC_DINH,
         amRobot: AM_MAC_DINH,
+        mucCuongMini: 'vui',
+        phuDe: 'vi',
         syncStatus: 'idle' as SyncStatus,
         serverUpdatedAt: null,
         localUpdatedAt: null,
@@ -326,6 +335,14 @@ export const usePreferencesStore = create<PreferencesState>()(
         },
         setAmRobot: (v) => {
           set({ amRobot: Math.max(0, Math.min(1, v)) });
+          touch();
+        },
+        setMucCuongMini: (v) => {
+          set({ mucCuongMini: v });
+          touch();
+        },
+        setPhuDe: (v) => {
+          set({ phuDe: v });
           touch();
         },
         setHienTroLy: (v) => {
@@ -407,6 +424,8 @@ export const usePreferencesStore = create<PreferencesState>()(
               loiNhan: remote.ui.loiNhan !== false,
               // Máy chủ cũ chưa có mấy khoá này thì giữ lựa chọn trên máy, đừng ghi đè.
               ...(typeof remote.ui.tiengRobot === 'boolean' ? { tiengRobot: remote.ui.tiengRobot, giongRobot: docGiong(remote.ui.giongRobot), amRobot: remote.ui.amRobot ?? AM_MAC_DINH } : {}),
+              ...(remote.ui.mucCuongMini ? { mucCuongMini: docMucVui(remote.ui.mucCuongMini) } : {}),
+              ...(remote.ui.phuDe ? { phuDe: docPhuDe(remote.ui.phuDe) } : {}),
               serverUpdatedAt: remoteAt,
               localUpdatedAt: remoteAt,
               syncStatus: 'idle',
@@ -451,7 +470,7 @@ export const usePreferencesStore = create<PreferencesState>()(
                   customFileName: s.customFileName,
                 },
                 notify: { types: s.notifyTypes, browserPush: s.browserPush },
-                ui: { reduceMotion: s.reduceMotion, hienTroLy: s.hienTroLy, hieuUngTen: s.hieuUngTen !== false, loiNhan: s.loiNhan !== false, tiengRobot: s.tiengRobot !== false, giongRobot: docGiong(s.giongRobot), amRobot: s.amRobot ?? AM_MAC_DINH },
+                ui: { reduceMotion: s.reduceMotion, hienTroLy: s.hienTroLy, hieuUngTen: s.hieuUngTen !== false, loiNhan: s.loiNhan !== false, tiengRobot: s.tiengRobot !== false, giongRobot: docGiong(s.giongRobot), amRobot: s.amRobot ?? AM_MAC_DINH, mucCuongMini: docMucVui(s.mucCuongMini), phuDe: docPhuDe(s.phuDe) },
               };
               const res = await preferencesApi.update({ preferences: patch });
               const updatedAt = res.data?.data?.preferences?.updatedAt ?? null;
@@ -508,6 +527,8 @@ export const usePreferencesStore = create<PreferencesState>()(
         tiengRobot: s.tiengRobot,
         giongRobot: s.giongRobot,
         amRobot: s.amRobot,
+        mucCuongMini: s.mucCuongMini,
+        phuDe: s.phuDe,
         localUpdatedAt: s.localUpdatedAt,
         serverUpdatedAt: s.serverUpdatedAt,
       }),

@@ -1,6 +1,7 @@
 'use client';
 
 import { Fragment, useContext, useState } from 'react';
+import { baoDiem, baoHoc } from '../cuongmini/gan/baoHoc';
 import { Volume2, Check, X, RotateCcw, Sparkles, Lightbulb } from 'lucide-react';
 import type { Block } from './types';
 import { useTutor, useCourse, VoMoiCtx } from './tutorContext';
@@ -417,7 +418,7 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
             className={s.btn}
             onClick={() => {
               setChecked(true);
-              tutor.report(b.id, Math.round((score / b.items.length) * 100));
+              tutor.report(b.id, Math.round((score / b.items.length) * 100)); if (vals.some((v) => v.trim())) baoDiem(Math.round((score / b.items.length) * 100), b.items.length, { cau: b.id });
             }}
           >
             {voMoi ? cx.kiemCaBai : cx.kiemTra}
@@ -501,7 +502,7 @@ function Dictation({ b }: { b: Extract<Block, { t: 'dictation' }> }) {
   const grade = (i: number) => {
     if (!vals[i].trim()) return;
     const next = { ...checked, [i]: true };
-    setChecked(next);
+    setChecked(next); baoHoc(same(vals[i], b.items[i]) ? 'dung' : 'sai', { cau: `${b.id}-${i}` });
     if (!same(vals[i], b.items[i])) setLanSai((x) => ({ ...x, [i]: (x[i] ?? 0) + 1 }));
     const right = b.items.filter((it, k) => next[k] && same(vals[k], it)).length;
     tutor.report(b.id, Math.round((right / b.items.length) * 100));

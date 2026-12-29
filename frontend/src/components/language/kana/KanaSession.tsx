@@ -4,6 +4,8 @@
  * a time with a live progress bar + score, then hands off to the results screen.
  */
 import { useCallback, useMemo, useRef, useState } from 'react';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
+import { useBaoKhi } from '@/components/cuongmini/gan/useBaoKhi';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LogOut, Check } from 'lucide-react';
 import { toast } from 'sonner';
@@ -54,11 +56,12 @@ export function KanaSession({
   const current = questions[index];
   const total = questions.length;
   const score = results.filter((r) => r.correct).length;
+  useBaoKhi(done, 'xong', { diem: total ? score / total : undefined });
 
   const handleResult = useCallback(
     (correct: boolean) => {
       if (resultLocked.current || !current) return;
-      resultLocked.current = true;
+      resultLocked.current = true; baoHoc(correct ? 'dung' : 'sai');
       setResults((prev) => [...prev, { stage: current.stage, correct }]);
     },
     [current],

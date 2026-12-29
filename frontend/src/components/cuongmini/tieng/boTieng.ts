@@ -15,10 +15,16 @@ export const GIONG_MAC_DINH: GiongRobot = 'nana';
 export const docGiong = (x: unknown): GiongRobot => ((CAC_GIONG as readonly unknown[]).includes(x) ? (x as GiongRobot) : GIONG_MAC_DINH);
 export const AM_MAC_DINH = 0.7;
 
-/** Trang ngoại ngữ nào thì nói đúng tiếng đó; mọi nơi khác theo giọng người dùng chọn. Người chọn giọng Trung robot thì khoá tiếng Trung cũng giữ bản robot. */
-export function giongCho(duong: string, chon: GiongRobot): GiongRobot { const m = /^\/language\/(en|ja|zh)(?:\/|$)/.exec(duong)?.[1]; return m === 'en' ? 'mochi' : m === 'ja' ? 'nana' : m === 'zh' ? (chon === 'trung-robot' ? 'trung-robot' : 'trung') : chon; }
-/** Bị chọc: hai lần đầu nhột, rồi thích chí, chọc nữa thì dỗi, chọc mãi thì chóng mặt. Việc khác không có tiếng: robot tự diễn lúc rảnh là im. */
-export const TIENG_KHI_CHOC: Partial<Record<ViecRobot, TenTieng>> = { nhot: 'cuoiTit', nhay: 'phanKhich', doi: 'hoi', chong: 'tiec' };
+/** MỘT GIỌNG ở mọi trang (29/12/2026): không trang nào tự đổi. Giọng này có thu câu nói bằng tiếng gì; null là chưa thu, chỉ kêu cảm thán, không mượn giọng khác nói hộ. */
+export type TiengCau = 'ja' | 'vi' | 'en';
+export const TIENG_CAU: Record<GiongRobot, TiengCau | null> = { nana: 'ja', viet: 'vi', mochi: 'en', trung: null, 'trung-robot': null };
+/** Câu thu riêng ở sảnh ngoại ngữ: tiếng nào do giọng nào đọc. Người dùng chọn giọng khác thì câu đó chỉ hiện chữ. */
+export const GIONG_SANH = { en: 'mochi', ja: 'nana', zh: 'trung' } as const satisfies Record<string, GiongRobot>;
+/** Chữ trên đầu CuongMini. Không theo ngôn ngữ của giao diện: có người để web tiếng Anh mà muốn đọc lời nó bằng tiếng Việt. */
+export const CAC_PHU_DE = ['vi', 'en', 'tat'] as const; export type PhuDe = (typeof CAC_PHU_DE)[number];
+export const docPhuDe = (x: unknown): PhuDe => ((CAC_PHU_DE as readonly unknown[]).includes(x) ? (x as PhuDe) : 'vi');
+/** Bị bấm: mỗi phản ứng (ranh.ts › phanUngBam) một tiếng hợp với nó. */
+export const TIENG_KHI_CHOC: Partial<Record<ViecRobot, TenTieng>> = { nhot: 'cuoiTit', nhay: 'phanKhich', doi: 'hoi', chong: 'tiec', vay: 'chao', ngai: 'ngai', coVu: 'coVu', nhayMat: 'cuoiTit', ngacNhien: 'ngacNhien', chupAnh: 'tuHao' };
 
 /** hai tiếng bất kỳ cách nhau */ export const GIAN_CACH = 1_500;
 /** cùng một tiếng cách nhau */ export const LAP_LAI = 8_000;

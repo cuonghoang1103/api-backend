@@ -6,7 +6,7 @@
  * Tệp hỏng hay mất mạng thì im lặng bỏ qua, chữ vẫn hiện.
  */
 import { usePreferencesStore } from '@/store/preferencesStore';
-import { heSoDem } from '@/components/cuongmini/tieng/boTieng';
+import { docGiong, GIONG_SANH, heSoDem } from '@/components/cuongmini/tieng/boTieng';
 import { dangThuAm, datTiengSanh, dungTieng, keuSanh } from '@/components/cuongmini/tieng/phatTieng';
 import { datTiengTat, tiengDangTat } from '@/components/cuongmini/tieng/useTiengRobot';
 
@@ -35,8 +35,13 @@ export function dung() { thoiHa(); lan += 1; if (the && !the.paused) the.pause()
 /** Dừng êm câu đang nói: nhỏ dần trong 120 ms rồi thôi, không cụp ngang. iPhone không cho trang chỉnh âm lượng thẻ audio, ở đó thì chỉ dừng. */
 export function dungEm() { const a = the; if (!a || a.paused || haDan) return; lan += 1; const v = a.volume; let n = 0; haDan = window.setInterval(() => { n += 1; a.volume = Math.max(0, v * (1 - n / 6)); if (n >= 6) { thoiHa(); a.pause(); } }, 20); }
 const doLon = () => Math.min(1, (usePreferencesStore.getState().amRobot ?? 0.7) / 0.7) * heSoDem(new Date().getHours());
+/** MỘT GIỌNG (29/12/2026): câu ở sảnh mỗi tiếng do một giọng đọc. Chỉ phát câu của đúng giọng đang chọn; câu khác thì chữ vẫn hiện, còn nó chỉ kêu cảm thán bằng giọng đang chọn. */
+export const noiDuoc = (tieng: 'en' | 'ja' | 'zh'): boolean => GIONG_SANH[tieng] === docGiong(usePreferencesStore.getState().giongRobot);
 /** Tiếng cảm thán ngắn lúc robot chạy sang tiệm khác. */
-export function keuDuongDi(tieng: 'en' | 'ja' | 'zh', lanThu: number) { if (!daCham || dangTat() || dangThuAm()) return; keuSanh(tieng === 'en' ? 'mochi' : tieng === 'ja' ? 'nana' : 'trung', (['phanKhich', 'cuoiTit', 'ngacNhien'] as const)[lanThu % 3], doLon()); }
+export function keuDuongDi(lanThu: number) { if (!daCham || dangTat() || dangThuAm()) return; void keuSanh((['phanKhich', 'cuoiTit', 'ngacNhien'] as const)[lanThu % 3], doLon()); }
+/** Thay cho câu mà giọng đang chọn chưa thu. Thưa, để sảnh không thành tiếng kêu liên hồi. */
+let lucThay = 0; const THAY = ['chao', 'cuoiTit', 'hoi', 'tuHao'] as const;
+export function keuThay() { const nay = Date.now(); if (!daCham || dangTat() || dangThuAm() || nay - lucThay < 20_000) return; const lanThu = Math.floor(nay / 1000) % THAY.length; lucThay = nay; void keuSanh(THAY[lanThu], doLon()); }
 
 /** Phát một câu; `id` null là câu chưa thu tiếng: chỉ phát tiếng nền nếu có. `noi(true)` lúc có tiếng, `noi(false)` lúc hết hoặc không phát được. Trả về false nếu chưa được phép phát. */
 export function phat(id: string | null, noi: (dangNoi: boolean) => void, nen?: string): boolean {

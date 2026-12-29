@@ -10,6 +10,7 @@
  * lệch thì hiện chấm tròn không tên, không đoán. Giọng Mỹ thì Azure tự trả IPA.
  */
 import { useEffect, useState } from 'react';
+import { baoDiem } from '../cuongmini/gan/baoHoc';
 import { Mic, Square, Volume2 } from 'lucide-react';
 import api from '@/lib/api';
 import { play, AI_TIMEOUT, ngonNguKhoa } from './audio';
@@ -69,7 +70,7 @@ function MotCau({ it, giong, onDiem }: { it: { text: string; ipa: string; vi?: s
       fd.append('giong', giong);
       const r = await api.post('/ielts/ai/cham-phat-am', fd, { headers: { 'Content-Type': 'multipart/form-data' }, ...AI_TIMEOUT });
       const d = r.data?.data as { ketQua: KetQua | null; lyDo?: string };
-      if (d?.ketQua) { setKq(d.ketQua); onDiem?.(d.ketQua.diem.tong); } else setErr((cx.loiPhatAm as Record<string, string>)[d?.lyDo ?? ''] ?? cx.chuaChamDuoc);
+      if (d?.ketQua) { setKq(d.ketQua); baoDiem(d.ketQua.diem.tong, 1, { cau: it.text }); onDiem?.(d.ketQua.diem.tong); } else setErr((cx.loiPhatAm as Record<string, string>)[d?.lyDo ?? ''] ?? cx.chuaChamDuoc);
     } catch (e) {
       const m = (e as { response?: { status?: number; data?: { message?: string } } })?.response;
       setErr(m?.status === 401 ? cx.dangNhapPa : m?.data?.message || cx.khongGuiGhi);

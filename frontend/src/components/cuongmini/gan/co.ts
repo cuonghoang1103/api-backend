@@ -1,13 +1,12 @@
 /**
- * CỜ "máy diễn mới". MẶC ĐỊNH TẮT: web vẽ CuongMini bằng bản cũ y như trước, và tệp của máy mới không được tải.
+ * CỜ "máy diễn mới". MẶC ĐỊNH BẬT từ 29/12/2026 (chủ web duyệt kho động tác 25/12): vẫn con 2D cũ, cùng dáng cùng màu, thêm kho động tác. Tệp của máy mới chỉ tải khi trang đã yên.
  *
- * Bật thử trên một máy:      mở trang bất kỳ với ?cm-dien=moi   (nhớ ở localStorage; ?cm-dien=cu để về bản cũ, ?cm-dien=macdinh để thôi ép)
- * Bật cho mọi người:         đổi MAC_DINH thành 'bat' rồi deploy (chờ chủ web đồng ý; nhánh web/cuongmini-bat-co-2512 là đúng một dòng đó)
- * ĐƯỜNG LÙI khi đã bật:      đổi lại 'tat' rồi deploy; 'tatCung' thì thắng cả máy đã tự bật thử. Không dùng biến NEXT_PUBLIC_*: deploy-nha.sh không truyền biến vào lúc dựng ảnh.
+ * Về bản cũ trên một máy:    mở trang bất kỳ với ?cm-dien=cu   (nhớ ở localStorage; ?cm-dien=moi để ép bản mới, ?cm-dien=macdinh để thôi ép)
+ * ĐƯỜNG LÙI cho mọi người:   đổi MAC_DINH thành 'tat' rồi deploy; 'tatCung' thì thắng cả máy đã tự bật thử. Không dùng biến NEXT_PUBLIC_*: deploy-nha.sh không truyền biến vào lúc dựng ảnh.
  * Máy mới hỏng giữa chừng (không tải được, lỗi khi vẽ): tự về bản cũ cho tới khi tải lại trang.
  */
 export type MacDinh = 'tat' | 'bat' | 'tatCung';
-export const MAC_DINH = 'tat' as MacDinh;
+export const MAC_DINH = 'bat' as MacDinh;
 const KHOA = 'cm.dienMoi'; const nghe = new Set<() => void>(); let hong = false; let nho: boolean | null = null;
 /** Luật thuần, để thử: `macDinh` = hằng ở trên, `may` = lựa chọn của máy này. */
 export const quyetCo = (macDinh: MacDinh, may: string | null): boolean => (macDinh === 'tatCung' ? false : may === 'moi' ? true : may === 'cu' ? false : macDinh === 'bat');

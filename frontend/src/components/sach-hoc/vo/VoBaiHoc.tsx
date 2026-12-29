@@ -6,6 +6,7 @@
  * lật đi lật lại không mất chữ đang gõ, bản ghi âm hay bài đang làm, và "Trải cả bài" chỉ là bỏ `hidden`.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { baoHoc } from '../../cuongmini/gan/baoHoc';
 import NenTran from '@/components/common/NenTran';
 import { isReady } from '../course';
 import type { Lesson } from '../types';
@@ -116,7 +117,7 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
   const cachLuyen = useMemo(() => (p.noiDung ? ao.luyen?.(p.noiDung) ?? [] : []), [ao, p.noiDung]);
   const moLuyen = (ma: string) => { stopAudio(); setLuyen(ma); setMenu(false); lenDau(); };
   const veBai = useCallback(() => { stopAudio(); setLuyen(null); lenDau(); }, [lenDau]);
-  const danhDau = (id: string, xong: boolean) => { if (xong && ao.tiengXong) keu(ao.tiengXong); p.onDanhDau(id, xong); };
+  const danhDau = (id: string, xong: boolean) => { if (xong && ao.tiengXong) keu(ao.tiengXong); if (xong) baoHoc('xong', { im: !!ao.tiengXong }); p.onDanhDau(id, xong); };
   const xongVaSang = () => {
     if (lesson && !daHoc(lesson)) danhDau(lesson.id, true);
     if (baiSau) p.onMoBai(baiSau); else p.onMoNgay();

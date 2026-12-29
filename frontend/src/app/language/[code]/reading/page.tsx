@@ -8,6 +8,7 @@
  *    (tokenizes the article, underlines dictionary words, tap → sheet).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -305,7 +306,7 @@ function ReadingQuestions({ questions, code }: { questions: ReadingQuestion[]; c
                 picked={picked[q.id]}
                 isChecked={!!checked[q.id]}
                 onPick={(oi) => !checked[q.id] && setPicked((p) => ({ ...p, [q.id]: oi }))}
-                onCheck={() => picked[q.id] != null && setChecked((c) => ({ ...c, [q.id]: true }))}
+                onCheck={() => { if (picked[q.id] == null) return; setChecked((c) => ({ ...c, [q.id]: true })); baoHoc(q.correctIndex === picked[q.id] ? 'dung' : 'sai', { cau: q.id }); }}
               />
             ) : (
               <OpenBlock

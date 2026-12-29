@@ -9,6 +9,7 @@
 html.theme-dark .cmr { --cmr-tuyet: #fff; --cmr-z: #c3cdff; }
 /* Bấm trúng thẻ .cmr chứ không trúng một phần bên trong: hình bị thay giữa lúc nhấn và lúc nhả thì trình duyệt bỏ luôn cú bấm. */
 .cmr > * { pointer-events: none; }
+.cmr-ba { position: absolute; max-width: none; transition: transform .28s cubic-bezier(.2, .8, .3, 1); transform-origin: 50% 90%; }
 .cmr svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: block; }
 
 /* ══ Nút trợ lý nổi (FloatingAIAssistant) ══ */

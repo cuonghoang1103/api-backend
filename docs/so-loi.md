@@ -5,6 +5,27 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Toàn web — CuongMini lẫn hai ba giọng, chữ trên đầu chạy theo giao diện (CMGIONG2912)
+- **Triệu chứng:** cùng một buổi học, CuongMini kêu bằng giọng Nhật rồi nói câu tiếng Việt hoặc tiếng Anh; vào khoá tiếng Anh, tiếng Trung lại đổi sang giọng khác. Ai để giao diện tiếng Anh thì chữ trên đầu nó cũng thành tiếng Anh.
+- **Nguyên nhân:** tiếng cảm thán theo giọng trong Cài đặt nhưng lại đổi theo đường dẫn từng khoá, còn câu nói theo ngôn ngữ giao diện. Ba nguồn, không nguồn nào là chính.
+- **Cách sửa (commit cùng mục này):** một nơi quyết định giọng (`giongNay()` trong `tieng/phatTieng.ts`), dùng cho cả cảm thán lẫn câu nói ở mọi trang; giọng nào chưa thu câu thì chỉ kêu, không mượn giọng khác. Phụ đề là lựa chọn riêng, mặc định tiếng Việt. Thêm nút tắt tiếng ngay trên bong bóng và gom mọi thứ về CuongMini vào một khối trong Cài đặt.
+- **Ảnh hưởng:** chỉ khó nghe, không mất dữ liệu. Ai đã tự chọn giọng thì vẫn giữ giọng đó.
+- **Bài học:** một nhân vật thì một giọng. Thêm nguồn tiếng mới phải hỏi "ai quyết định giọng" trước khi thu.
+
+### 29/12/2026 — Toàn web — lần đầu CuongMini kêu thì trang khựng một phần ba giây (CMTIENG2912)
+- **Triệu chứng:** đo khung hình lúc trả lời đúng lần đầu trong trang có một khung dài 334 ms, đúng lúc CuongMini đang nhảy ra; các lần sau thì mượt.
+- **Nguyên nhân:** tiếng đầu tiên mới tạo `AudioContext`, trình duyệt mở thiết bị âm thanh ngay trên luồng chính (đo 372 ms trong Chrome ẩn trên Mac).
+- **Cách sửa (commit cùng mục này):** ở chỗ học, sau cú chạm đầu và khi trang rảnh, mở sẵn rồi cho ngủ lại (`hamTieng` trong `tieng/phatTieng.ts`). Đang im vì bất cứ luật nào thì không mở. Khung dài nhất còn khoảng 40 ms.
+- **Ảnh hưởng:** chỉ khựng hình, không mất dữ liệu. Ai trả lời ngay ở cú bấm đầu tiên vẫn có thể gặp một lần.
+- **Bài học:** đo khung ở LẦN ĐẦU riêng, đừng lấy trung bình: tỉ lệ khung chậm cả đoạn chỉ 0,03 % nên suýt không thấy.
+
+### 29/12/2026 — Toàn web — CuongMini đứng yên quá lâu, trả lời đúng hay sai gần như không thấy phản ứng (CMSONG2912)
+- **Triệu chứng:** mở trang khoá học 40 giây, CuongMini chỉ diễn một trò. Trả lời đúng ở phần lớn khu ngoại ngữ thì nó không phản ứng gì.
+- **Nguyên nhân:** nhịp lúc rảnh đặt 22 tới 34 giây, sau 75 giây là ngủ, chỉ dùng 9 trong khoảng 70 động tác. Chuyện đúng, sai mới nối ở Code Lab và quiz chương; con ở góc lại chỉ cao 66 px nên diễn cũng khó thấy.
+- **Cách sửa (commit cùng mục này):** một hàm chung `gan/baoHoc.ts` cho mọi chỗ học, tự đếm chuỗi đúng và biết "sai rồi làm đúng"; con lớn nhảy ra tại góc rồi thu về, không chặn bấm; lúc rảnh trò đầu sau 5 tới 7 giây, không lặp trong 8 lần gần nhất. Đang thi và thanh toán vẫn im.
+- **Ảnh hưởng:** không mất dữ liệu; người dùng chỉnh được mức Vui nhộn, Vừa, Yên tĩnh trong Cài đặt giao diện.
+- **Bài học:** làm xong kho động tác chưa phải là xong. Phải đo xem người dùng thật nhìn thấy bao nhiêu trò trong một phút, và mỗi chỗ học có báo chuyện hay chưa.
+
 ### 29/12/2026 — Web — robot gom dữ liệu chiếm gần một phần ba băng thông, trang nào cũng tải sẵn trang đăng nhập (ROBOT2912)
 - **Triệu chứng:** đo 6 giờ sáng 29/12: 130.400 lượt gọi, 2.267 MB; một robot tự khai tên lấy 679 MB. Hơn 17.000 lượt vào `/login` và `/register` nhưng không có lượt đăng nhập nào.
 - **Nguyên nhân:** `robots.txt` cho mọi robot vào, nginx không có hàng rào theo loại robot. Nút Đăng nhập, Đăng ký ở thanh đầu và trong khoá dùng `Link` mặc định nên mở trang nào cũng tải sẵn hai trang đó.

@@ -3,23 +3,17 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { it } from 'node:test';
 import { DANG, KICH_BAN, TAM_VOI, TAY, TRANG_THAI, VAI_TRONG, canhTay, quaThan, daiKichBan, moiDang, vai } from './dang';
-import { chonMat, chonViec, huongNhin, nghiGiua, trangEm, viecKhiBam } from './dieuKhienRobot';
-import { NGU_SAU, laCamOn, laKhuya } from './giacQuan';
+import { chonMat, huongNhin, trangEm } from './dieuKhienRobot';
+import { NGU_SAU, NGU_TOI_DA, laCamOn, laKhuya } from './giacQuan';
 import { quyetNac } from './mucMay';
 
 const css = fs.readFileSync(new URL('./cuongMiniRobot.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const hinh = fs.readFileSync(new URL('./hinhRobot.tsx', import.meta.url), 'utf8');
 const khop = fs.readFileSync(new URL('./RobotKhop.tsx', import.meta.url), 'utf8');
-const moi = (c: Parameters<typeof chonViec>[1]) => new Set(Array.from({ length: 100 }, (_, i) => chonViec(null, c, i / 100)));
-it('việc lúc rảnh: không lặp việc vừa làm, hứng tuyết chỉ có mùa đông, trang học chỉ có trò êm', () => {
-  for (let i = 0; i < 100; i += 1) { assert.notEqual(chonViec('sach', { dong: true }, i / 100), 'sach'); assert.notEqual(chonViec(null, {}, i / 100), 'tuyet'); }
-  assert.ok(moi({ dong: true }).has('tuyet')); assert.ok(moi({}).size >= 7); assert.deepEqual([...moi({ em: true, dong: true, nhac: true })].sort(), ['ngap', 'sach', 'viet']); assert.ok(moi({ khuya: true }).has('khuya')); assert.ok(moi({ nhac: true }).has('nhunNhay'));
-});
-it('nhịp: trò đầu sau 9 tới 13 giây, trang học thưa hơn, 75 giây không ai dùng thì ngủ', () => {
-  assert.ok(nghiGiua(true, 0) >= 9000 && nghiGiua(true, 1) <= 15_000); assert.ok(nghiGiua(false, 0) >= 20_000 && nghiGiua(false, 1) <= 34_000); assert.ok(nghiGiua(true, 0, true) >= 20_000); assert.ok(NGU_SAU >= 60_000 && NGU_SAU <= 90_000);
+it('lâu không ai dùng mới ngủ, ngủ ngắn thôi (chủ web 29/12: đứng yên một chỗ chán lắm); trang học và phòng thi nhận đúng. Trò lúc rảnh, nhịp, bị bấm: phanUng.test.ts', () => {
+  assert.ok(NGU_SAU >= 180_000 && NGU_SAU <= 300_000); assert.ok(NGU_TOI_DA <= 60_000);
   for (const d of ['/courses/linux-bash/learn', '/exam/SWT301', '/exam']) assert.ok(trangEm(d), d); for (const d of ['/', '/courses', '/roadmap/backend', '/chat']) assert.ok(!trangEm(d), d);
 });
-it('chọc nhiều thì dỗi rồi chóng mặt', () => assert.deepEqual([1, 2, 3, 4, 6, 7, 20].map(viecKhiBam), ['nhot', 'nhot', 'nhay', 'doi', 'doi', 'chong', 'chong']));
 it('nhận ra lời cảm ơn và giờ khuya', () => {
   for (const s of ['cảm ơn bạn', 'Cám ơn nhé', 'cam on nha', 'ok thanks!', 'Thank you', 'tks']) assert.ok(laCamOn(s), s); for (const s of ['camera on hay off', 'Giải thích giúp mình', 'thankful là gì']) assert.ok(!laCamOn(s), s);
   const g = (h: number) => laKhuya(new Date(2026, 11, 24, h, 30)); assert.deepEqual([22, 23, 0, 4, 5, 12].map(g), [false, true, true, true, false, false]);

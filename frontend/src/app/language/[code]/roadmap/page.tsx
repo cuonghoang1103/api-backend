@@ -10,6 +10,7 @@
  * JA 0→N2). Theme-aware (CSS vars, never `dark:`).
  */
 import { noiCong } from '@/components/language/ao/noiCong';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useParams } from 'next/navigation';
@@ -134,7 +135,7 @@ function RoadmapApi({ code }: { code: string }) {
     });
     try {
       const res = await languageApi.roadmapToggleDone(nodeId);
-      const isDone = res.data.data?.done;
+      const isDone = res.data.data?.done; if (isDone) baoHoc('xong');
       setDone((prev) => {
         const next = new Set(prev);
         if (isDone) next.add(nodeId); else next.delete(nodeId);

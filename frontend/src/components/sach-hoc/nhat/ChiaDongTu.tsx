@@ -11,6 +11,7 @@
  * Thuật toán: chia.ts (kiểm thử chia.test.ts). Câu ví dụ viết mới, có romaji.
  */
 import { useMemo, useState } from 'react';
+import { baoHoc } from '../../cuongmini/gan/baoHoc';
 import { Check, RotateCcw, Search, Shuffle, Volume2, X } from 'lucide-react';
 import { Inline } from '../Blocks';
 import { play } from '../audio';
@@ -477,7 +478,7 @@ function Drill() {
     let a = ans.normalize('NFKC').trim().replace(/[。\s]/g, '');
     if (/^[a-z']+$/i.test(a)) a = romajiToKana(a);
     const ok = a === bare(right) || a === reading(right);
-    setRes(ok);
+    setRes(ok); baoHoc(ok ? 'dung' : 'sai', { cau: `${q.v.d}-${q.k}` });
     const sc = { ok: score.ok + (ok ? 1 : 0), all: score.all + 1 };
     setScore(sc);
     if (sc.all % 10 === 0) tutor.report('chia-dong-tu-luyen', Math.round((sc.ok / sc.all) * 100));

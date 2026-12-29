@@ -12,6 +12,7 @@
  * Tiến độ lưu trên máy (localStorage). Chỉ tiếng Trung: `/language/ja/viet-chu` chỉ dẫn sang trang phù hợp.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { Check, ChevronLeft, ChevronRight, Loader2, PenTool, Play, RotateCcw, Search, Trophy } from 'lucide-react';
@@ -243,7 +244,7 @@ function TheLuyen({ muc, tienDo, coTruoc, coSau, onTruoc, onSau, onDong, onXong 
           onError={setLoi}
           onStrokeRight={(i) => setDung(i + 1)}
           onStrokeWrong={() => setSai((x) => x + 1)}
-          onQuizComplete={({ mistakes }) => { setKetQua(mistakes); onXong(mistakes, chang === 'nho'); }}
+          onQuizComplete={({ mistakes }) => { setKetQua(mistakes); baoHoc(mistakes <= 1 ? 'dung' : 'sai', { cau: muc.c }); onXong(mistakes, chang === 'nho'); }}
         />
         <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-sm">
           {chang === 'xem' ? (

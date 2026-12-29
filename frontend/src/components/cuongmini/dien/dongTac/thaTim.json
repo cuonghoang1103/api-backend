@@ -1,0 +1,82 @@
+{
+  "ten": "thaTim",
+  "phien": 1,
+  "moTa": "Thả tim: hai tay áp má lắc lư, thu người lấy đà rồi mở tay thả tim bay lên, nháy một mắt",
+  "dai": 3.0,
+  "ket": "nghi",
+  "nhom": "Kết quả",
+  "tieng": [
+    [
+      0.3,
+      "cuoiTit"
+    ]
+  ],
+  "nguc": [
+    [
+      0.3,
+      "tim"
+    ],
+    [
+      2.5,
+      "dau"
+    ]
+  ],
+  "hat": [
+    {
+      "t": 1.12,
+      "ten": "tim",
+      "so": 3,
+      "x": 20,
+      "y": 84,
+      "xa": 34,
+      "dai": 1.3
+    },
+    {
+      "t": 1.2,
+      "ten": "tim",
+      "so": 3,
+      "x": 148,
+      "y": 84,
+      "xa": 34,
+      "dai": 1.3
+    },
+    {
+      "t": 1.3,
+      "ten": "tim",
+      "so": 3,
+      "x": 84,
+      "y": 14,
+      "xa": 32,
+      "dai": 1.2
+    }
+  ],
+  "chop": [
+    2.45
+  ],
+  "tinh": {
+    "tT": [
+      17,
+      95
+    ],
+    "tP": [
+      151,
+      95
+    ],
+    "mat": "cuoi",
+    "mieng": "to",
+    "ma": 0.7
+  },
+  "moc": [
+    {"t": 0, "dai": 0.24, "den": {"s": 0.93, "hy": 2.5, "mat": "nham", "ma": 0.4}},
+    {"t": 0.12, "dai": 0.36, "nay": 0.08, "den": {"tT": [43, 96], "tP": [125, 96], "eT": 0.8, "eP": 0.8}},
+    {"t": 0.2, "dai": 0.4, "nay": 0.3, "den": {"s": 1.02, "hy": -1, "hr": -6, "r": -2, "mat": "cuoi", "mieng": "cuoi", "ma": 0.7}},
+    {"t": 0.58, "dai": 0.34, "nay": 0.15, "den": {"hr": 6, "r": 2}},
+    {"t": 0.92, "dai": 0.2, "den": {"s": 0.9, "hs": 0.96, "hy": 3, "hr": 0, "r": 0, "mat": "nham"}},
+    {"t": 1.06, "dai": 0.36, "nay": 0.1, "den": {"tT": [17, 95], "tP": [151, 95], "eT": 0.5, "eP": 0.5, "moT": 1, "moP": 1}},
+    {"t": 1.08, "dai": 0.34, "nay": 0.34, "den": {"s": 1.07, "hs": 1.03, "hy": -2, "mat": "cuoi", "mieng": "to", "ma": 0.8}},
+    {"t": 1.4, "dai": 0.4, "nay": 0.2, "den": {"s": 1, "hs": 1, "hy": 0}},
+    {"t": 1.55, "dai": 0.3, "nay": 0.2, "den": {"hr": -6, "mat": ["cuoi", "nham"]}},
+    {"t": 1.95, "dai": 0.3, "den": {"hr": 0, "mat": "cuoi", "mieng": "cuoi"}},
+    {"t": 2.2, "dai": 0.5, "den": {"tT": [42, 137], "tP": [126, 137], "moT": 0, "moP": 0, "ma": 0.1, "mieng": "khong", "mat": "lim"}}
+  ]
+}

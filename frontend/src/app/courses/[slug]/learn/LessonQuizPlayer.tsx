@@ -1,6 +1,7 @@
 'use client';
 
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useBaoKhi } from '@/components/cuongmini/gan/useBaoKhi';
 import { CheckCircle, XCircle, Clock, Play, RotateCcw, Trophy, Lightbulb } from 'lucide-react';
 import { CodeBlock } from '@/components/social/CodeBlock';
 import { pickLang } from '@/lib/utils';
@@ -144,6 +145,7 @@ export default function LessonQuizPlayer({
 
   const score = submitted ? mcQuestions.reduce((s, q) => s + (laDung(q, mcAnswers[q.id] ?? []) ? (Number(q.points) || 0) : 0), 0) : 0;
   const correctCount = mcQuestions.filter((q) => laDung(q, mcAnswers[q.id] ?? [])).length;
+  useBaoKhi(submitted, 'xong', mcQuestions.length ? { diem: correctCount / mcQuestions.length } : undefined);
 
   const chon = (qid: string, oi: number, nhieu: boolean) =>
     setMcAnswers((a) => {

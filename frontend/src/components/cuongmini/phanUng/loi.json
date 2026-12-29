@@ -1,0 +1,120 @@
+{
+  "dung": [
+    ["Đúng rồi nè!", "Yes, that's it!"],
+    ["Đúng luôn rồi!", "Nailed it!"],
+    ["Giỏi ghê ta!", "Nice one!"],
+    ["Hay quá đi!", "That's right!"],
+    ["Trúng phóc luôn!", "You got it!"],
+    ["Bạn nhớ bài ghê!", "So smart!"],
+    ["Chính xác nha!", "Perfect!"],
+    ["Ôi, đỉnh thế!", "Wow, so good!"]
+  ],
+  "dung3": [
+    ["Ba câu liền luôn!", "Three in a row!"],
+    ["Đang vào đà rồi!", "You're warming up!"],
+    ["Ba câu đúng, hay quá!", "Three for three, nice!"],
+    ["Tiếp nữa nào bạn ơi!", "Keep it going!"]
+  ],
+  "dung5": [
+    ["Năm câu liền, siêu ghê!", "Five in a row, wow!"],
+    ["Bạn đang bay luôn!", "You're on fire!"],
+    ["Năm phát trúng cả năm!", "Five straight! So good!"],
+    ["Năm câu rồi, giỏi quá trời!", "High five, superstar!"]
+  ],
+  "dung10": [
+    ["Mười câu liền, đỉnh thật!", "Ten in a row, amazing!"],
+    ["Mười điểm cho bạn nè!", "Ten out of ten!"],
+    ["Mình phục bạn luôn đó!", "You're unstoppable!"],
+    ["Mười câu đúng hết luôn!", "Wow, not one miss!"]
+  ],
+  "sai": [
+    ["Không sao, thử lại nha!", "That's okay, try again!"],
+    ["Mình xem lại chút nha!", "Let's look at it again."],
+    ["Câu này khó thật mà!", "That one's tricky."],
+    ["Sai một lần, nhớ lâu hơn!", "Mistakes help you remember!"],
+    ["Từ từ thôi, mình chờ!", "Take your time."],
+    ["Không sao, có mình đây!", "No worries, I'm here."],
+    ["Đọc lại đề chút nào!", "Read it once more?"],
+    ["Ôm cái rồi làm tiếp!", "Hug first, then next!"]
+  ],
+  "saiDung": [
+    ["Thấy chưa, bạn làm được mà!", "See? You did it!"],
+    ["Sửa được rồi, giỏi quá!", "You fixed it! Great!"],
+    ["Lần này trúng rồi nè!", "Got it this time!"],
+    ["Kiên trì là ra liền!", "You kept going. Love it!"],
+    ["Bạn không bỏ cuộc, hay ghê!", "You never gave up!"],
+    ["Mình biết bạn làm được!", "I knew you could!"]
+  ],
+  "sai3": [
+    ["Hỏi mình một câu nha?", "Want a little hint?"],
+    ["Để mình gợi ý cho nhé!", "Ask me about this one!"],
+    ["Bấm vào mình, mình giúp!", "Tap me, I'll help!"],
+    ["Câu này mình làm chung nha!", "Let's do this together!"]
+  ],
+  "moBai": [
+    ["Bắt đầu thôi nào!", "Let's get started!"],
+    ["Mình học cùng bạn nha!", "I'll study with you!"],
+    ["Bài này hay lắm đó!", "This one's a good one!"],
+    ["Cùng học bài mới nha!", "Ready? Let's go!"],
+    ["Hôm nay học gì đây ta?", "What are we learning today?"]
+  ],
+  "xongBai": [
+    ["Xong bài rồi, giỏi quá!", "Lesson done! Great job!"],
+    ["Thêm một bài nữa nè!", "One more in the bag!"],
+    ["Xong rồi bạn ơi!", "Yay, we finished!"],
+    ["Tự hào về bạn ghê!", "So proud of you!"],
+    ["Bài này xong đẹp luôn!", "That was lovely work!"],
+    ["Uống miếng nước rồi tiếp nha!", "Water break, then more?"]
+  ],
+  "xongChuong": [
+    ["Hết cả chương rồi, đỉnh ghê!", "Whole chapter done! Wow!"],
+    ["Hết chương này rồi, vui quá!", "Chapter complete! Let's celebrate!"],
+    ["Một chương trọn vẹn luôn nè!", "You finished the chapter!"],
+    ["Chương này bạn chinh phục rồi!", "That chapter is yours!"]
+  ],
+  "xongThe": [
+    ["Hết thẻ ôn rồi nè!", "All cards done!"],
+    ["Ôn xong hết, nhẹ cả người!", "Reviews finished! Feels good!"],
+    ["Sạch thẻ rồi, giỏi quá!", "No cards left. Nice!"],
+    ["Mai mình ôn tiếp nha!", "Same time tomorrow?"],
+    ["Bạn nhớ giỏi thật đó!", "Your memory is awesome!"]
+  ],
+  "quayLai": [
+    ["Bạn quay lại rồi nè!", "Welcome back, friend!"],
+    ["Mình nhớ bạn ghê luôn!", "I missed you!"],
+    ["Lâu quá không gặp nha!", "Long time no see!"],
+    ["Bạn về là mình vui!", "So happy you're here!"],
+    ["Mình để dành bài cho bạn!", "I saved your spot!"]
+  ],
+  "nghi": [
+    ["Nghỉ mắt chút nha bạn!", "Rest your eyes a bit!"],
+    ["Đứng dậy vươn vai nào!", "Time for a stretch!"],
+    ["Uống nước đi bạn ơi!", "Drink some water, okay?"],
+    ["Học lâu rồi, nghỉ tí nha!", "Long session! Quick break?"],
+    ["Nhìn ra xa chút nào!", "Look far away a moment!"]
+  ],
+  "videoHet": [
+    ["Xem xong rồi, thử luyện nha!", "Video done! Try some practice?"],
+    ["Hết video rồi, giỏi ghê!", "That's a wrap! Nice!"],
+    ["Giờ mình thử làm nhé!", "Your turn to try!"],
+    ["Bạn nhớ được gì nào?", "What do you remember?"]
+  ],
+  "ranh": [
+    ["Mình ở đây nè!", "I'm right here!"],
+    ["Có gì cứ hỏi mình!", "Ask me anything!"],
+    ["Hôm nay bạn ổn không?", "How are you today?"],
+    ["Mình đang tập nhảy nè!", "Just practicing my dance!"],
+    ["Bạn cười cái coi nào!", "Smile for me!"],
+    ["Học tí rồi chơi nha!", "Study a bit, then play!"]
+  ],
+  "choc": [
+    ["Hi hi, nhột quá à!", "Hee hee, that tickles!"],
+    ["Bạn gọi mình đó hả?", "Oh, you called me?"],
+    ["Có mình đây nè!", "Here I am!"],
+    ["Này, nhột lắm đó nha!", "Hey, I'll get grumpy!"],
+    ["Đập tay cái nào!", "High five!"],
+    ["Á, giật cả mình!", "Eek, you scared me!"],
+    ["Thương bạn nhiều nha!", "You're the best!"],
+    ["Chóng mặt quá bạn ơi!", "Whoa, I'm dizzy!"]
+  ]
+}

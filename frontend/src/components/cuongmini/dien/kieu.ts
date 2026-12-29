@@ -13,7 +13,7 @@ export type TenVat = 'bang' | 'but' | 'coLe' | 'denPin' | 'coc' | 'ngon' | 'bong
   | 'laptop' | 'cuaSo' | 'kinhLup' | 'conBo' | 'lo' | 'loMat' | 'napLo' | 'vit' | 'vitNham' | 'be' | 'nut' | 'tenLua' | 'hopCommit' | 'hopA' | 'hopB'
   | 'mayAnh' | 'chopSang' | 'loXaPhong' | 'que' | 'goi' | 'hopQua' | 'gay' | 'denLong' | 'phich' | 'oCam'
   | 'binhTuoi' | 'chau' | 'mam' | 'nuNo' | 'thanTuyet' | 'dauTuyet' | 'matTuyet' | 'khanTuyet' | 'cauTuyet' | 'dongTuyet' | 'bongTuyet' | 'giayTruot' | 'matBang' | 'tuaT' | 'tuaP' | 'sachKhep' | 'ngonV' | 'banTay' | 'matXoay';
-export type TenHat = 'pixel' | 'sao' | 'tia' | 'hoi' | 'khoi' | 'bong' | 'zz' | /** đốm bụi dưới chân: ở lại trên đất khi người chạy tới, `xa` = quãng lùi lại */ 'bui' | /** tia nước: rơi thẳng xuống `xa` px, giọt nối giọt suốt `dai` giây */ 'nuoc' | /** vụn tuyết: bắn ra rồi rơi */ 'vun';
+export type TenHat = 'pixel' | 'sao' | 'tia' | 'hoi' | 'khoi' | 'bong' | 'zz' | /** đốm bụi dưới chân: ở lại trên đất khi người chạy tới, `xa` = quãng lùi lại */ 'bui' | /** tia nước: rơi thẳng xuống `xa` px, giọt nối giọt suốt `dai` giây */ 'nuoc' | /** vụn tuyết: bắn ra rồi rơi */ 'vun' | 'tim' | /** nốt nhạc */ 'not';
 
 /** Những gì một mốc được đổi. Không nhắc tới kênh nào thì kênh đó giữ nguyên. */
 export interface DoiKenh {

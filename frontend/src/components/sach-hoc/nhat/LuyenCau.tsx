@@ -16,6 +16,7 @@
  * % câu đã thuộc báo lên trang (report) để tổng quan buổi + đồng bộ tiến độ.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { baoHoc } from '../../cuongmini/gan/baoHoc';
 import { Eye, EyeOff, Lightbulb, Mic, Printer, RotateCcw, Snail, Volume2 } from 'lucide-react';
 import { Inline } from '../Blocks';
 import { play } from '../audio';
@@ -298,7 +299,7 @@ function Card({ mode, x, i, pos, tong, kq, td, cau, viet, doiViet, ghi, tiep }: 
   const kiem = () => {
     if (!go.trim()) return;
     const r = chamCau(go, x.ja, x.alt, td);
-    setKetQua(r); setMo(true);
+    setKetQua(r); setMo(true); baoHoc(r.kq === 'dung' ? 'dung' : 'sai', { cau: x.ja });
     if (!daGhi) { ghi(i, r.kq === 'dung', 10); setDaGhi(true); }
   };
   const tuCham = (dung: boolean) => { if (!daGhi) { ghi(i, dung, 10); setDaGhi(true); } tiep(); };

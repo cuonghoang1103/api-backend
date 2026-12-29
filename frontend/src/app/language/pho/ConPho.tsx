@@ -29,7 +29,7 @@ import { DanhSach } from '../DanhSach';
 import { LoiCuongMini } from '../linh-vat-sanh/LoiCuongMini';
 import { NguonGiong } from '../linh-vat-sanh/NguonGiong';
 import { CAU_NOI, CO_TIENG, NHOM_VAO } from '../linh-vat-sanh/cauNoi';
-import { napTruoc } from '../linh-vat-sanh/tiengCuongMini';
+import { napTruoc, noiDuoc } from '../linh-vat-sanh/tiengCuongMini';
 import { useChoCuaTrang } from '../linh-vat-sanh/useChoCuaTrang';
 import { useCuongMiniSanh } from '../linh-vat-sanh/useCuongMiniSanh';
 import { doTrenQuay } from '../doNghe';
@@ -97,7 +97,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
 
   /** Vừa chạm là tải ngay trang học và ảnh trong tiệm; bấm xong thì diễn cảnh vào cửa, chạm lần nữa thì vào luôn. */
   const router = useRouter(); const daTai = useRef(new Set<string>()); const dangMo = useRef(false); useEffect(() => { dangMo.current = mo !== null; }, [mo]);
-  const taiTruoc = useCallback((t: Tiem) => { if (daTai.current.has(t.href)) return; daTai.current.add(t.href); if (!t.hoi) router.prefetch(t.href, { kind: PrefetchKind.FULL }); const a = ANH_TRONG[t.code]; if (a) { const i = new Image(); i.src = a; void i.decode().catch(() => undefined); } const q = san.current?.closest<HTMLElement>('[data-may-quay]'); if (q && docMuc() !== 'nhe') q.style.willChange = 'transform'; /* giữ cỡ vẽ hiện tại lúc phóng: không phải vẽ lại cả phố ở cỡ lớn */ if (CO_TIENG[t.code]) CAU_NOI.forEach((x) => { if (x.nhom === NHOM_VAO[t.code]) napTruoc(x.id); }); napTruoc(`cua-${t.code}`); }, [router]);
+  const taiTruoc = useCallback((t: Tiem) => { if (daTai.current.has(t.href)) return; daTai.current.add(t.href); if (!t.hoi) router.prefetch(t.href, { kind: PrefetchKind.FULL }); const a = ANH_TRONG[t.code]; if (a) { const i = new Image(); i.src = a; void i.decode().catch(() => undefined); } const q = san.current?.closest<HTMLElement>('[data-may-quay]'); if (q && docMuc() !== 'nhe') q.style.willChange = 'transform'; /* giữ cỡ vẽ hiện tại lúc phóng: không phải vẽ lại cả phố ở cỡ lớn */ if (CO_TIENG[t.code] && noiDuoc(t.code)) CAU_NOI.forEach((x) => { if (x.nhom === NHOM_VAO[t.code]) napTruoc(x.id); }); napTruoc(`cua-${t.code}`); }, [router]);
   /** Diễn cảnh vào cửa rồi sang `den`. false = để trình duyệt (hoặc người gọi) tự chuyển trang. */
   const vaoCua = useCallback((e: MouseEvent, code: MaTieng, den: string) => {
     if (!nenDien(e.nativeEvent, window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return false;

@@ -1,6 +1,7 @@
 'use client';
 
 import { Fragment, useId, type ComponentType, type RefObject, type ReactNode } from 'react';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import dynamic from 'next/dynamic';
 import {
   Award,
@@ -373,7 +374,7 @@ export function NoiDungBaiV2({
 
   const onKetThucVideo = () => {
     if (laCongCu) return; // video chung của bài Bộ công cụ: đọc tiếp bên dưới, không nhảy bài
-    if (!isCompleted(currentLesson.id)) void markComplete();
+    if (!isCompleted(currentLesson.id)) void markComplete(); else baoHoc('videoHet');
     if (nextLesson) {
       toast.info(h.chuyenBaiTiep);
       window.setTimeout(() => onChonBai(nextLesson), 1500);

@@ -6,6 +6,7 @@
  * Phím: Space lật · 1–4 chấm · Esc thoát.
  */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useBaoKhi } from '@/components/cuongmini/gan/useBaoKhi';
 import { RotateCcw, X } from 'lucide-react';
 import { GIONG_MAC_DINH, NutNghe, css as s, phat } from './chung';
 import { chamOnThe } from '@/lib/ctlanguage/dongBo';
@@ -22,7 +23,7 @@ export function OnThe({ nn, the, dong, tuDoc }: { nn: NnCTL; the: TheTuCTL[]; do
   const [lat, setLat] = useState(false);
   const [dem, setDem] = useState<Record<ChamOn, number>>({ quen: 0, kho: 0, nho: 0, de: 0 });
   const daLapLai = useRef(new Set<string>());
-  const t = hang[i];
+  const t = hang[i]; useBaoKhi(!t && i > 0, 'xongThe');
 
   useEffect(() => { if (t && tuDoc) void phat({ text: t.muc.chu, voice: GIONG_MAC_DINH[nn] }); }, [t, nn, tuDoc]);
 

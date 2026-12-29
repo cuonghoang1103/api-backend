@@ -3173,6 +3173,10 @@ export interface ServerPreferences {
     tiengRobot?: boolean;
     giongRobot?: string;
     amRobot?: number;
+    /** CuongMini hoạt bát tới đâu. Máy chủ cũ không trả ⇒ giữ lựa chọn trên máy. */
+    mucCuongMini?: string;
+    /** Chữ trên đầu CuongMini: vi, en, tat. Máy chủ cũ không trả ⇒ giữ lựa chọn trên máy. */
+    phuDe?: string;
   };
   /** Academy onboarding (robot): FPTU student? which major? which combo?
    *  Mirrors `academy` in the backend's userPreferences.service.ts. */

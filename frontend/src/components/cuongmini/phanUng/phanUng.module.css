@@ -1,0 +1,38 @@
+/* Con lớn nhảy ra: một lớp nổi, không nhận chuột, không chiếm chỗ của trang. Chỉ động transform và opacity. */
+.lop { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 260; pointer-events: none; contain: layout style; }
+.lop * { pointer-events: none !important; }
+.cho { position: absolute; }
+.than { position: absolute; inset: 0; transform-origin: var(--gx) var(--gy); animation: ra .46s cubic-bezier(.2, 1.35, .42, 1) both; will-change: transform; }
+.dem { position: absolute; inset: 0; animation: tung .62s .4s ease-out 1; transform-origin: 50% 100%; }
+.lop[data-thu] .than { animation: vao .2s ease-in both; }
+.lop[data-thu] :is(.bong, .hat, .huy, .quang, [data-cm-phao]) { opacity: 0 !important; transition: opacity .12s; animation: none; }
+@keyframes ra { from { transform: scale(var(--s0)); } to { transform: none; } }
+@keyframes vao { from { transform: none; } to { transform: scale(var(--s0)); } } /* co khít vào đúng con nhỏ rồi mới gỡ, nên không mờ, không hở */
+@keyframes tung { 0%, 100% { transform: none; } 30% { transform: translateY(-7%) scale(.98, 1.03); } 62% { transform: scale(1.04, .95); } }
+.quang { position: absolute; inset: -14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 196, 92, .5), rgba(255, 196, 92, .16) 58%, transparent); animation: sang 1s ease-out both; }
+.quang[data-nhe] { background: radial-gradient(closest-side, rgba(255, 150, 180, .34), rgba(255, 150, 180, .1) 58%, transparent); }
+@keyframes sang { from { opacity: 0; transform: scale(.5); } 45% { opacity: 1; transform: scale(1.06); } to { opacity: .8; transform: none; } }
+.hat { position: absolute; left: 50%; top: 48%; margin: calc(var(--c) / -2) 0 0 calc(var(--c) / -2); width: var(--c); height: var(--c); opacity: 0; animation: bay var(--d) var(--t) cubic-bezier(.18, .8, .4, 1) both; will-change: transform, opacity; }
+.hat[data-h='khoi'] { border-radius: 50%; border: 2.5px solid currentColor; border-color: transparent transparent currentColor; opacity: 0; color: var(--text-muted, #999); }
+@keyframes bay { 0% { opacity: 0; transform: scale(.2); } 18% { opacity: 1; } 45% { opacity: 1; transform: translate(var(--x1), var(--y1)) rotate(calc(var(--r) * .6)) scale(1.12); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x2), var(--y2)) rotate(var(--r)) scale(.7); } }
+.huy { position: absolute; left: -4%; top: 2%; width: 34%; height: 34%; min-width: 42px; min-height: 42px; display: grid; place-items: center; color: #fff; font: 700 calc(var(--co) * .125px)/1 var(--font-sans, system-ui), sans-serif; font-variant-numeric: tabular-nums; animation: dong .5s .3s cubic-bezier(.2, 1.8, .4, 1) both; }
+.huy svg { position: absolute; inset: 0; width: 100%; height: 100%; } .huy b { position: relative; font-weight: 700; font-size: max(16px, 1em); }
+@keyframes dong { from { opacity: 0; transform: scale(0) rotate(-70deg); } to { opacity: 1; transform: rotate(-9deg); } }
+.bong { position: absolute; display: flex; align-items: center; width: max-content; padding: 9px 14px 10px; border: 1px solid var(--border-color, #ddd); border-radius: 18px; background: var(--bg-card, #fff); color: var(--text-primary, #1a1a2e); box-shadow: 0 8px 24px rgba(15, 18, 40, .16); font-size: 16px; font-weight: 600; line-height: 1.35; text-wrap: balance; animation: no .32s .2s cubic-bezier(.2, 1.5, .4, 1) both; }
+.bong::after { content: ''; position: absolute; width: 10px; height: 10px; background: inherit; border: solid var(--border-color, #ddd); transform: rotate(45deg); }
+.bong[data-duoi='day'] { transform-origin: calc(100% - 50px) 100%; } .bong[data-duoi='day']::after { right: var(--dx, 60px); bottom: -6px; border-width: 0 1px 1px 0; }
+.bong[data-duoi='phai'] { transform-origin: 100% 60%; } .bong[data-duoi='phai']::after { right: -6px; top: calc(50% - 5px); border-width: 1px 1px 0 0; }
+@keyframes no { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+/* Nút tắt tiếng: thứ duy nhất ở lớp này nhận bấm. Trên màn cảm ứng vùng bấm 44 px, nằm gọn trong bong bóng nên không đè lên gì của trang. */
+.bong > span { flex: 1 1 auto; min-width: 0; }
+.nutIm { flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin: -4px -8px -5px 6px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-muted, #777); cursor: pointer; } .lop .nutIm { pointer-events: auto !important; }
+.nutIm:hover { background: var(--bg-surface-hover, rgba(120, 120, 160, .14)); color: var(--text-primary, #1a1a2e); } .nutIm:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -2px; }
+.bong[data-tron] { padding: 6px; border-radius: 22px; } .bong[data-tron] .nutIm { margin: -2px; }
+@media (pointer: coarse) { .nutIm { width: 44px; height: 44px; margin: -7px -12px -8px 2px; } .bong { min-height: 46px; } .bong[data-tron] { padding: 1px; border-radius: 24px; } .bong[data-tron] .nutIm { margin: 0; } }
+.lop[data-thu] .nutIm { pointer-events: none !important; }
+/* Phụ đề của con ở góc: chữ thôi, không bấm được. */
+.nho { position: fixed; z-index: 261; left: 0; top: 0; width: max-content; max-width: min(240px, calc(100vw - 24px)); padding: 7px 12px 8px; border: 1px solid var(--border-color, #ddd); border-radius: 15px; background: var(--bg-card, #fff); color: var(--text-primary, #1a1a2e); box-shadow: 0 6px 18px rgba(15, 18, 40, .14); font-size: 14px; font-weight: 600; line-height: 1.35; text-wrap: balance; pointer-events: none; animation: no .28s cubic-bezier(.2, 1.5, .4, 1) both; }
+.nho::after { content: ''; position: absolute; width: 9px; height: 9px; background: inherit; border: solid var(--border-color, #ddd); transform: rotate(45deg); }
+.nho[data-duoi='day'] { transform-origin: calc(100% - 38px) 100%; } .nho[data-duoi='day']::after { right: 34px; bottom: -5.5px; border-width: 0 1px 1px 0; }
+.nho[data-duoi='phai'] { transform-origin: 100% 50%; } .nho[data-duoi='phai']::after { right: -5.5px; top: 14px; border-width: 1px 1px 0 0; }
+.nho[data-duoi='tren'] { transform-origin: 20px 0; } .nho[data-duoi='tren']::after { left: 16px; top: -5.5px; border-width: 1px 0 0 1px; }

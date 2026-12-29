@@ -15,6 +15,7 @@
 // • Mobile-friendly: large tap targets, swipe / arrow keys for nav.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import {
   ArrowLeft, ArrowRight, RotateCw, Check, X, Volume2, Loader2, GraduationCap, RefreshCcw,
 } from 'lucide-react';
@@ -131,9 +132,9 @@ export default function FlashcardReview({ noteId, onClose }: Props) {
     try {
       await notesApi.gradeFlashcard(current.id, known);
     } catch { /* will reconcile on next reload */ }
-    setBusy(false);
+    setBusy(false); if (index + 1 >= total) baoHoc('xongThe');
     goNext();
-  }, [current, busy, index, goNext]);
+  }, [current, busy, index, total, goNext]);
 
   const resetAll = useCallback(async () => {
     if (!deck || busy) return;

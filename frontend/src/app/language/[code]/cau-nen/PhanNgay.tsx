@@ -5,6 +5,7 @@
  * 💬 Hội thoại & trò chơi · ✍️ Viết tay · 📄 Bản in. (Việt→Anh, Anh→Việt, Ôn, Kiểm tra dùng PhienLuyen.)
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import { Play, Square, Eye, EyeOff, Printer, Timer, ArrowRight, Check, X } from 'lucide-react';
 import { Blocks } from '@/components/sach-hoc/Blocks';
 import { play, stopAudio } from '@/components/sach-hoc/audio';
@@ -126,7 +127,7 @@ function DoanTu({ ds }: { ds: TuVung[] }) {
       <div className={s.opts} style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
         {opts.map((o) => (
           <button key={o.w} type="button" disabled={!!chon} className={`${s.opt} ${chon ? (o.w === t.w ? s.optGood : o.w === chon ? s.optBad : '') : ''}`}
-            onClick={() => { setChon(o.w); if (o.w === t.w) setDiem((d) => d + 1); doc(t.w); }}>{o.w}</button>
+            onClick={() => { setChon(o.w); baoHoc(o.w === t.w ? 'dung' : 'sai', { cau: t.w }); if (o.w === t.w) setDiem((d) => d + 1); doc(t.w); }}>{o.w}</button>
         ))}
       </div>
       {chon && <NutTiep nhan={tx.tiep} onClick={() => { setChon(null); setI((x) => x + 1); }} />}

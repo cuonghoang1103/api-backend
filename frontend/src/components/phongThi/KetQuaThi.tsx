@@ -2,6 +2,7 @@
 
 /** Kết quả một lượt: điểm, theo chương và chuẩn đầu ra, xem lại từng câu, lọc "Chỉ câu sai", đưa câu sai vào sổ tay. */
 import { useEffect, useMemo, useState } from 'react';
+import { useBaoKhi } from '@/components/cuongmini/gan/useBaoKhi';
 import NenTran from '@/components/common/NenTran';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -58,6 +59,9 @@ export default function KetQuaThi({ luot }: { luot: number }) {
     return () => { song = false; };
   }, [luot, router]);
 
+  /* Vừa nộp xong (trong mười phút) thì CuongMini mừng hoặc động viên; mở lại bài cũ để xem thì đứng yên. */
+  const diemThi = d?.attempt.score != null ? d.attempt.score / Math.max(1, d.attempt.maxScore ?? d.exam.totalPoints) : undefined; const vuaNop = !!d?.attempt.submittedAt && Math.abs(Date.now() - Date.parse(d.attempt.submittedAt)) < 600_000;
+  useBaoKhi(vuaNop, 'xong', { sauNop: true, diem: diemThi });
   const ma = d ? d.mock?.courseCode ?? d.course?.courseCode ?? d.course?.slug ?? '' : '';
   const tenDe = d ? ten(d.exam.nhan || d.exam.title, L) : '';
   useEffect(() => { if (d) document.title = `${t('Kết quả', 'Result')}: ${[d.exam.nhan ? ma : '', tenDe].filter(Boolean).join(', ')} | CuongThai`; }, [d, ma, tenDe, t]);

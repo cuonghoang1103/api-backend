@@ -9,6 +9,7 @@
  * "Ôn sổ lỗi" = làm lại câu sai có giãn cách: chỉ câu đã qua ≥ 2 ngày (rồi 7 ngày) — máy chủ chặn làm sớm.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import Link from 'next/link';
 import { MenuTren, useHienThi } from '../chung/MenuTren';
 import { loiDs, loiSua, loiXoa, loiLamLai, loiGoiY, loiMang, LY_DO_NHAN, TEN_KY_NANG_LOI, type DsLoi, type MucLoi, type KyNangLoi } from '../chung/api';
@@ -256,7 +257,7 @@ function MotCauOn({ m, tiep }: { m: MucLoi; tiep: (m?: MucLoi) => void }) {
   const chiCau = nhom?.nhieu ? nhom.nhieu.ns : dl.n != null ? [dl.n] : [];
 
   const gui = async (dung: boolean, traLoi: string) => {
-    setKq(dung);
+    setKq(dung); baoHoc(dung ? 'dung' : 'sai', { cau: m.id });
     try { tiepRef.current = await loiLamLai(m.id, dung, traLoi); } catch (e) { setLoi(loiMang(e).message ?? tx.loiKetQua); }
   };
 

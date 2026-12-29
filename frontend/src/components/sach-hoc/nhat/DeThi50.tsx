@@ -22,6 +22,8 @@ import {
   type CheDoThi, type KetQuaThi, type KhoDT, type LuotThi,
 } from './deThiThuan';
 import { useImKhiThi } from '@/lib/amThanhHoc';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
+import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import st from './dethi.module.css';
 import { useChuNhat } from '../chu/useChuNhat';
 import { Dam } from '../chu/nen';
@@ -107,12 +109,16 @@ export default function DeThi50({
     setXacNhan(false);
     setLuot(null);
     setKq({ l, r });
+    if (l.cheDo === 'luyen') baoHoc('xong', { diem: r.tong ? r.dung / r.tong : 0 });
     veDau();
   }, []);
 
   // Đồng hồ: cộng dồn thời gian thật giữa hai nhịp (tab ẩn vẫn tính — như phòng thi). Hết giờ ⇒ tự nộp.
   const dangThi = !!luot;
   useImKhiThi(dangThi);
+  /* Thi thật: CuongMini lui đi và im hẳn tới khi nộp. */
+  const thiThat = luot?.cheDo === 'thi'; const doiManDay = useNutNoiStore((s) => s.doiManDay);
+  useEffect(() => { if (!thiThat) return; doiManDay(1); return () => doiManDay(-1); }, [thiThat, doiManDay]);
   useEffect(() => {
     if (!dangThi) return;
     let truoc = Date.now();
@@ -156,7 +162,11 @@ export default function DeThi50({
     if (!luot) return;
     if (luot.cur < luot.qs.length - 1) sang(luot.cur + 1); else setXacNhan(true);
   };
-  const traLoi = (j: number) => setLuot((l) => (l ? chonDapAn(l, j) : l));
+  const traLoi = (j: number) => {
+    /* Chế độ luyện báo đúng sai ngay từng câu thì CuongMini cũng vui theo; thi thật thì im. */
+    if (luot?.cheDo === 'luyen' && luot.ans[luot.cur] == null) baoHoc(j === luot.qs[luot.cur].dung ? 'dung' : 'sai', { cau: `de50-${luot.ten}-${luot.cur}` });
+    setLuot((l) => (l ? chonDapAn(l, j) : l));
+  };
   const datCo = () => setLuot((l) => (l ? { ...l, co: l.co.map((x, i) => (i === l.cur ? !x : x)) } : l));
 
   // Phím: 1–4 / A–D chọn · Enter, → câu tiếp · ← câu trước · F đánh dấu · Esc đóng hộp nộp.

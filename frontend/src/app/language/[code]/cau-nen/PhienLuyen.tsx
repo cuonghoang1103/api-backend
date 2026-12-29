@@ -11,6 +11,8 @@
  * Kết quả mỗi câu chỉ báo ra ngoài (`onTraLoi`) khi bấm "Tiếp" — để lời phán của CuongMini kịp đổi kết quả.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
+import { useBaoKhi } from '@/components/cuongmini/gan/useBaoKhi';
 import { Check, X, Sparkles, Volume2, Snail, Mic, Square, ArrowRight, RotateCcw, Eye, Keyboard, Puzzle, Ear, BookOpen } from 'lucide-react';
 import api from '@/lib/api';
 import { languageApi } from '@/lib/language-api';
@@ -75,6 +77,7 @@ export function PhienLuyen({ ds, kho, tieuDe, choGhep = true, onTraLoi, onXong, 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { setDanhSach(ds); setI(0); setKq([]); setCombo(0); }, [khoaDs]);
 
+  useBaoKhi(danhSach.length > 0 && i >= danhSach.length, 'xong', { diem: kq.filter(Boolean).length / (danhSach.length || 1) });
   if (!danhSach.length) return <div className={s.card}><div className={s.muted}>{tx.trong}</div></div>;
 
   const xong = i >= danhSach.length;
@@ -196,7 +199,7 @@ function CauVE({ cau, kho, cd, onTiep }: { cau: Cau; kho: Cau[]; cd: CheDo; onTi
   const kiem = (bai = baiLam) => {
     if (!bai.trim()) return;
     const r = cham(lg, bai, cau);
-    setKq(r);
+    setKq(r); baoHoc(r.dung ? 'dung' : 'sai', { cau: cau.id });
     doc(cau.en);
   };
 
@@ -277,7 +280,7 @@ function CauVE({ cau, kho, cd, onTiep }: { cau: Cau; kho: Cau[]; cd: CheDo; onTi
       {!kq ? (
         <div className={s.qActions}>
           {cd !== 'noi' && <button type="button" className={s.btn} disabled={!baiLam.trim()} onClick={() => kiem()}><Check size={16} />{' '}{tx.kiemTra}</button>}
-          <button type="button" className={s.btnGhost} onClick={() => { setKq({ dung: false, gan: cau.en, manh: [], giong: 0, nhanXet: tx.chonXem, xemDapAn: true }); doc(cau.en); }}><Eye size={15} />{' '}{tx.khongBiet}</button>
+          <button type="button" className={s.btnGhost} onClick={() => { setKq({ dung: false, gan: cau.en, manh: [], giong: 0, nhanXet: tx.chonXem, xemDapAn: true }); baoHoc('sai', { cau: cau.id, im: true }); doc(cau.en); }}><Eye size={15} />{' '}{tx.khongBiet}</button>
         </div>
       ) : (
         <div className={`${s.fb} ${dung ? s.fbGood : s.fbBad}`}>
@@ -328,7 +331,7 @@ function CauEV({ cau, kho, cd, onTiep }: { cau: Cau; kho: Cau[]; cd: CheDoEV; on
         <div className={s.opts}>
           {opts.map((o, k) => {
             const cls = daTra && chonK != null ? (o === cau.vi ? s.optGood : k === chonK ? s.optBad : '') : '';
-            return <button key={k} type="button" className={`${s.opt} ${cls}`} disabled={daTra} onClick={() => setChonK(k)}>{o}</button>;
+            return <button key={k} type="button" className={`${s.opt} ${cls}`} disabled={daTra} onClick={() => { setChonK(k); baoHoc(o === cau.vi ? 'dung' : 'sai', { cau: cau.id }); }}>{o}</button>;
           })}
         </div>
       ) : (

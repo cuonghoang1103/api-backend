@@ -11,11 +11,12 @@ import { khiNgungCuon } from './giacQuan';
 import NutLoa from './tieng/NutLoa';
 import { phatTieng } from './tieng/phatTieng';
 import { useNutNoiStore } from './nutNoiStore';
+import { usePhuDe } from './phanUng/usePhuDe';
 
 const KHOA = 'cm.daChao';
 export default function ChoTrangChu({ en }: { en: boolean }) {
   const bat = usePreferencesStore((s) => s.hienTroLy) !== false; const ref = useRef<HTMLButtonElement>(null); const datChoTrang = useNutNoiStore((s) => s.datChoTrang); const mo = useNutNoiStore((s) => s.mo); const ban = useNutNoiStore((s) => s.ban); const coSan = useNutNoiStore((s) => s.coSan);
-  const [re, datRe] = useState(false); const [chao, datChao] = useState(false);
+  const [re, datRe] = useState(false); const [chao, datChao] = useState(false); const phuDe = usePhuDe();
   useEffect(() => {
     const el = ref.current; if (!bat || !el) return undefined; const io = new IntersectionObserver(([x]) => { const thay = x.isIntersecting; khiNgungCuon(el, () => datChoTrang(thay)); }, { rootMargin: '-64px 0px 0px 0px', threshold: 0.35 }); io.observe(el);
     return () => { io.disconnect(); khiNgungCuon(el, () => undefined); datChoTrang(false); };
@@ -28,8 +29,8 @@ export default function ChoTrangChu({ en }: { en: boolean }) {
   const ten = en ? 'Ask CuongMini' : 'Hỏi CuongMini';
   return (
     <div className="cm-cho" style={coSan ? { visibility: 'hidden' } : undefined}>
-      <span className="cm-cho-chao" data-hien={chao || undefined} role="status">{chao && (en ? 'I am CuongMini. Ask me anything.' : 'Mình là CuongMini, hỏi mình gì cũng được.')}</span>
-      <button ref={ref} type="button" className="cmr-fab cm-cho-nut" onClick={() => { datChao(false); phatTieng('chao'); mo(); }} onMouseEnter={() => datRe(true)} onMouseLeave={() => datRe(false)} aria-label={ten} title={ten}>
+      <span className="cm-cho-chao" data-hien={chao || undefined} role="status">{chao && phuDe !== 'tat' && (phuDe === 'en' ? 'I am CuongMini. Ask me anything.' : 'Mình là CuongMini, hỏi mình gì cũng được.')}</span>
+      <button ref={ref} type="button" className="cmr-fab cm-cho-nut" onClick={(e) => { datChao(false); if (e.detail === 0) phatTieng('chao'); mo(); }} onMouseEnter={() => datRe(true)} onMouseLeave={() => datRe(false)} aria-label={ten} title={ten}>
         {/* có cảnh theo mùa thì gỡ hẳn, không chỉ ẩn: ẩn vẫn diễn trò, tốn 1,3% luồng chính (đo 24/12/2026) */}
         {!coSan && <CuongMiniRobot size={84} mood={chao ? 'vay' : 'thuong'} hover={re && !ban} tinh={ban} />}
       </button>

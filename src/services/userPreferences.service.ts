@@ -75,6 +75,12 @@ export type NotifyType = (typeof NOTIFY_TYPES)[number];
 /** Giọng CuongMini người dùng được chọn. Trùng CAC_GIONG ở frontend/src/components/cuongmini/tieng/boTieng.ts (có test). */
 export const GIONG_ROBOT = ['nana', 'viet', 'mochi', 'trung', 'trung-robot'] as const;
 export type GiongRobot = (typeof GIONG_ROBOT)[number];
+/** Mức hoạt bát của CuongMini. Trùng CAC_MUC ở frontend/src/components/cuongmini/gan/mucVui.ts (có test). */
+export const MUC_CUONGMINI = ['vui', 'vua', 'yen'] as const;
+export type MucCuongMini = (typeof MUC_CUONGMINI)[number];
+/** Chữ trên đầu CuongMini. Trùng CAC_PHU_DE ở boTieng.ts (có test). */
+export const PHU_DE = ['vi', 'en', 'tat'] as const;
+export type PhuDe = (typeof PHU_DE)[number];
 
 export interface UserPreferences {
   sound: {
@@ -103,6 +109,8 @@ export interface UserPreferences {
     tiengRobot: boolean;
     giongRobot: GiongRobot;
     amRobot: number;
+    mucCuongMini: MucCuongMini;
+    phuDe: PhuDe;
   };
   /** Academy onboarding: which FPTU major (and, for SE, which combo) the
    *  student picked, so /academy can show their own curriculum first.
@@ -238,6 +246,8 @@ export function defaultPreferences(): UserPreferences {
       tiengRobot: true,
       giongRobot: 'nana',
       amRobot: 0.7,
+      mucCuongMini: 'vui',
+      phuDe: 'vi',
     },
     academy: {
       isStudent: null,
@@ -345,6 +355,8 @@ export function sanitize(input: unknown, base: UserPreferences): UserPreferences
     if ('tiengRobot' in u) out.ui.tiengRobot = asBool(u.tiengRobot, out.ui.tiengRobot);
     if ((GIONG_ROBOT as readonly unknown[]).includes(u.giongRobot)) out.ui.giongRobot = u.giongRobot as GiongRobot;
     if ('amRobot' in u) out.ui.amRobot = asVolume(u.amRobot, out.ui.amRobot);
+    if ((MUC_CUONGMINI as readonly unknown[]).includes(u.mucCuongMini)) out.ui.mucCuongMini = u.mucCuongMini as MucCuongMini;
+    if ((PHU_DE as readonly unknown[]).includes(u.phuDe)) out.ui.phuDe = u.phuDe as PhuDe;
   }
 
   if (src.academy && typeof src.academy === 'object') {

@@ -11,6 +11,7 @@
  * PronounceButton — this modal only opens for Pro users.
  */
 import { noiCong } from '@/components/language/ao/noiCong';
+import { baoDiem } from '@/components/cuongmini/gan/baoHoc';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -113,7 +114,7 @@ export function PronunciationTrainer({
       setScoring(true);
       try {
         const r = await languageApi.pronounce({ audio: blob, languageCode, target, reading: reading ?? undefined });
-        setResult(r.data.data ?? null);
+        const kq = r.data.data ?? null; setResult(kq); if (kq) baoDiem(kq.score, 1, { cau: target });
       } catch (e: unknown) {
         const msg =
           loiMayChu(e, nt, tx.loiCham);

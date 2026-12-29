@@ -1,0 +1,56 @@
+{
+  "ten": "gaiDau",
+  "phien": 1,
+  "moTa": "Gãi đầu: nhìn lên nghĩ xem sai ở đâu, gãi bốn cái, rồi cười xoà",
+  "dai": 3.0,
+  "ket": "nghi",
+  "nhom": "Kết quả",
+  "tieng": [
+    [
+      0.4,
+      "hoi"
+    ]
+  ],
+  "vuon": "P",
+  "nguc": [
+    [
+      0.3,
+      "hoi"
+    ],
+    [
+      1.75,
+      "tim"
+    ],
+    [
+      2.6,
+      "dau"
+    ]
+  ],
+  "chop": [
+    1.2,
+    2.6
+  ],
+  "tinh": {
+    "tP": [
+      139,
+      71
+    ],
+    "hr": -7,
+    "mat": "to",
+    "mieng": "mimLech"
+  },
+  "moc": [
+    {"t": 0, "dai": 0.26, "den": {"s": 0.95, "hy": 2, "mat": "nham", "mieng": "m"}},
+    {"t": 0.16, "dai": 0.44, "nay": 0.08, "den": {"tP": [139, 71], "eP": 0.6, "wP": -14}},
+    {"t": 0.24, "dai": 0.4, "nay": 0.2, "den": {"s": 1, "hy": 0, "hr": -7, "r": -2, "mat": "to", "lx": -3, "ly": -4, "mieng": "mimLech", "may": 1, "mayY": -2}},
+    {"t": 0.66, "dai": 0.11, "kieu": "deu", "den": {"tP": [142, 75], "wP": -20}},
+    {"t": 0.88, "dai": 0.11, "kieu": "deu", "den": {"tP": [136, 66], "wP": -4}},
+    {"t": 1.1, "dai": 0.11, "kieu": "deu", "den": {"tP": [142, 75], "wP": -20}},
+    {"t": 1.32, "dai": 0.11, "kieu": "deu", "den": {"tP": [136, 66], "wP": -4}},
+    {"t": 1.0, "dai": 0.4, "den": {"hr": 5, "lx": 3}},
+    {"t": 1.62, "dai": 0.36, "den": {"tP": [139, 71]}},
+    {"t": 1.75, "dai": 0.3, "nay": 0.3, "den": {"mat": "cuoi", "mieng": "to", "ma": 0.5, "lx": 0, "ly": 0, "hr": -3, "may": 0, "mayY": 0, "s": 1.02}},
+    {"t": 2.15, "dai": 0.5, "den": {"tT": [42, 137], "tP": [126, 137], "wP": 0, "hr": 0, "r": 0, "s": 1}},
+    {"t": 2.5, "dai": 0.35, "den": {"mat": "lim", "mieng": "khong", "ma": 0.1}}
+  ]
+}

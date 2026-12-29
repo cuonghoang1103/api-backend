@@ -1,7 +1,7 @@
 'use client';
 
 import { useMoTaBaiEn } from '@/lib/useMoTaBaiEn';
-import { baoTinhHuong } from '@/components/cuongmini/gan/tinhHuong';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
@@ -19,7 +19,6 @@ import { KhoiLuyenChuong } from '@/components/academy/ChapterQuiz';
 import { useAuthStore } from '@/store/authStore';
 import { useSession } from 'next-auth/react';
 import { toast } from 'sonner';
-import { phatTieng } from '@/components/cuongmini/tieng/phatTieng';
 import { sanitizeHtml, stripInlineColors, pickLang } from '@/lib/utils';
 import { altAnhSlide } from '@/lib/altAnhSlide';
 import { useTranslation } from '@/context/LocaleContext';
@@ -490,6 +489,9 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
   // Bản ổn định cho sơ đồ lộ trình (chỉ đổi khi tiến độ đổi ⇒ sơ đồ không dựng lại mỗi lần render).
   const daXongBai = useCallback((lessonId: number) => progress.some(p => p.lessonId === lessonId && p.isCompleted), [progress]);
 
+  /* Mở bài: CuongMini vẫy chào, đợi bài hiện xong đã. Luật thưa ở gan/tinhHuong.ts. */
+  const baiDangMo = currentLesson?.id; useEffect(() => { if (!baiDangMo) return undefined; const h = window.setTimeout(() => baoHoc('mo'), 1600); return () => window.clearTimeout(h); }, [baiDangMo]);
+
   const markComplete = async () => {
     if (!course || !currentLesson || savingProgress || xemThu || laBaiCongCu(currentLesson)) return; // bài Bộ công cụ không tính tiến độ
     setSavingProgress(true);
@@ -508,7 +510,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
       }]);
       setVideoCompleted(true);
       quenDiemCay();
-      toast.success('Lesson completed!'); if (!baoTinhHuong('bai.xong')) phatTieng('xongBai');
+      toast.success('Lesson completed!'); { const chuong = course.sections?.find((x) => x.lessons?.some((l) => l.id === currentLesson.id))?.lessons ?? []; baoHoc(chuong.length > 1 && chuong.every((l) => l.id === currentLesson.id || isCompleted(l.id)) ? 'xongChuong' : 'xong'); }
     } catch {
       toast.error('Unable to save progress');
     } finally {
@@ -1188,7 +1190,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                               // Native video fires a real 'ended' — this is
                               // genuine completion (unlike the old YouTube
                               // 1.5s-after-load hack we removed).
-                              if (!isCompleted(currentLesson.id)) markComplete();
+                              if (!isCompleted(currentLesson.id)) markComplete(); else baoHoc('videoHet');
                               // Professional touch: auto-advance to the next
                               // lesson so a binge session flows hands-free.
                               if (nextLesson) {
@@ -1211,7 +1213,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                             title={currentLesson.title}
                             dangKy={dangKyPlayer}
                             onEnded={() => {
-                              if (!isCompleted(currentLesson.id)) markComplete();
+                              if (!isCompleted(currentLesson.id)) markComplete(); else baoHoc('videoHet');
                               if (nextLesson) {
                                 toast.info(noi('Chuyển sang bài tiếp theo…', 'Moving to the next lesson…'));
                                 window.setTimeout(() => selectLesson(nextLesson), 1500);

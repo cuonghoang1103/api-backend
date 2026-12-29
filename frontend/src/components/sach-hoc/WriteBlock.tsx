@@ -15,6 +15,7 @@
  * (KanjiVG © Ulrich Apel, CC BY-SA 3.0 — dòng ghi công ở cuối khối là bắt buộc).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { baoDiem } from '../cuongmini/gan/baoHoc';
 import { ChevronLeft, ChevronRight, Eye, EyeOff, Play, RotateCcw, Sparkles, Undo2, Volume2, X } from 'lucide-react';
 import api from '@/lib/api';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
@@ -424,6 +425,7 @@ export default function WriteBlock({ b }: { b: Extract<Block, { t: 'write' }> })
       const d = r.data?.data as { ketQua: string | null; diem?: number | null; lyDo?: string };
       if (d?.ketQua) {
         setRes({ text: d.ketQua, diem: d.diem ?? null });
+        if (typeof d.diem === 'number') baoDiem(d.diem, 1, { cau: b.id });
         if (typeof d.diem === 'number') tutor.report(b.id, Math.max(0, Math.min(100, Math.round(d.diem))));
       } else setErr(d?.lyDo === 'ai_unavailable' ? cx.aiXemTat : cx.aiChuaXem);
     } catch (e) {

@@ -9,6 +9,7 @@
  * (+ romaji, 🔊) và câu đó quay lại cuối lượt; đúng ngay lần đầu mới tính điểm.
  */
 import { useEffect, useMemo, useState } from 'react';
+import { baoHoc } from '../../cuongmini/gan/baoHoc';
 import { Volume2, RotateCcw, Shuffle } from 'lucide-react';
 import { Inline } from '../Blocks';
 import { play } from '../audio';
@@ -80,8 +81,8 @@ export default function GhepCau({ bai }: { bai: number[] }) {
   const cauGhep = chon.map((k) => manh[k]);
   const dungKhong = () => {
     const ok = [cau.answer, ...(cau.alt ?? [])].some((a) => a.join('') === cauGhep.join(''));
-    setKq(ok);
     const so = hang[i];
+    setKq(ok); baoHoc(ok ? 'dung' : 'sai', { cau: so });
     if (ok && !diem.saiLan.has(so)) setDiem((d) => ({ ...d, dung: d.dung + 1 }));
     if (!ok) setDiem((d) => ({ ...d, saiLan: new Set(d.saiLan).add(so) }));
     play({ text: docDuoc(cau.answer.join('')) });

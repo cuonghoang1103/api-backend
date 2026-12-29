@@ -5,6 +5,7 @@
  * riêng (khoá tiếng Nhật: cổng soát vé) mà cách chấm, lúc báo điểm và bài làm được nhớ vẫn là MỘT.
  */
 import { createContext, useContext, useState, type ComponentType } from 'react';
+import { baoHoc } from '../cuongmini/gan/baoHoc';
 import type { Block } from './types';
 import { useBanNho } from './nhoBaiLam';
 import { useTutor } from './tutorContext';
@@ -27,6 +28,7 @@ export function useTracNghiem(b: KhoiMcq) {
     setPick(next);
     const { diem } = chamMcq(b.items, next);
     if (diem !== null) tutor.report(b.id, diem);
+    if (diem !== null && b.items.length >= 4 && diem >= 50) baoHoc('xong', { diem: diem / 100 }); else baoHoc(j === b.items[i].correct ? 'dung' : 'sai', { cau: `${b.id}-${i}` });
   };
   return { pick, choose, done: Object.keys(pick).length, score: chamMcq(b.items, pick).dung, lamLai: () => setPick({}) };
 }

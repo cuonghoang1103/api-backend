@@ -11,6 +11,7 @@ import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import dynamic from 'next/dynamic';
 import { CuongMiniRobot, type CamXucCuongMini } from '@/components/cuongmini/CuongMiniRobot';
 import { KHACH_GHE_BAT } from '@/components/cuongmini/ban/lichKhach';
+import SanPhanUng from '@/components/cuongmini/phanUng/SanPhanUng';
 import CanhLoiNhan from '@/components/cuongmini/loiNhan/CanhLoiNhan';
 import NutLoa from '@/components/cuongmini/tieng/NutLoa';
 import { phatTieng } from '@/components/cuongmini/tieng/phatTieng';
@@ -122,14 +123,16 @@ export default function FloatingAIAssistant() {
 
   const [isOpen, setIsOpen] = useState(false);
   const [hover, setHover] = useState(false);
-  /** Vừa bấm ⇒ CuongMini nhảy tưng một nhịp. */
+  /** Vừa bấm ⇒ robot phản ứng xong (mỗi lần một kiểu, ranh.ts › phanUngBam) rồi mới đứng yên nhường khung chat. */
   const [vuaBam, setVuaBam] = useState(false);
   /** Mờ dần khi xuất hiện — CHỈ lần đầu trong một lần tải trang (xem chú thích ở JSX). */
   const [lanDau, setLanDau] = useState(() => { const l = !daHienLanDau; daHienLanDau = true; return l; });
 
   /** Câu trả lời đã có chữ chưa: chưa thì nghĩ, có rồi thì viết. Chỉ là một cờ nên chữ chảy về không vẽ lại nút. */
   const coChu = useChatStore((s) => { const ds = s.messages.__modal__; const c = ds?.[ds.length - 1]; return c?.role === 'assistant' && !!c.content; });
-  const mood: CamXucCuongMini = isStreaming ? (coChu ? 'noi' : 'nghi') : vuaBam ? 'vui' : 'thuong';
+  const mood: CamXucCuongMini = isStreaming ? (coChu ? 'noi' : 'nghi') : 'thuong';
+  /** CuongMini đang nhảy ra to: lời nhắn trên đầu con nhỏ nhường chỗ. */
+  const [dangNhay, setDangNhay] = useState(false);
 
   /*
    * ── Nút nổi CÓ MẶT hay không: báo cho kho gia sư ──
@@ -152,11 +155,11 @@ export default function FloatingAIAssistant() {
   const dangHoi = isStreaming && !coChu; const daHoi = useRef(false);
   useEffect(() => { if (dangHoi) { daHoi.current = true; phatTieng('dangNghi'); } else if (daHoi.current) { daHoi.current = false; if (isStreaming) phatTieng('nghiRa'); } }, [dangHoi, isStreaming]);
 
-  const handleOpen = () => {
-    phatTieng('chao');
+  const handleOpen = (e: React.MouseEvent) => {
+    if (e.detail === 0) phatTieng('chao'); // mở bằng bàn phím: không có cú chạm nào vào robot để nó tự kêu
     setIsOpen(true);
     setVuaBam(true);
-    window.setTimeout(() => setVuaBam(false), 950);
+    window.setTimeout(() => setVuaBam(false), 2600);
   };
 
   /* Bấm robot ở chỗ đứng của trang chủ ⇒ mở khung. */
@@ -193,7 +196,8 @@ export default function FloatingAIAssistant() {
 
   // Route-based hide happens HERE — after every hook has run — so the hook
   // order stays identical whether or not the bubble is shown (see `hidden`).
-  if (hidden) return !anTheoTrang && !nguoiDungBat ? <button type="button" className="cm-vet" onClick={hienCuongMini} aria-label={chu.moLai} title={chu.moLai} /> : null;
+  const san = <SanPhanUng duong={pathname || '/'} ban={isOpen || isStreaming} bat={nguoiDungBat} nn={locale === 'en' ? 'en' : 'vi'} dangNhay={setDangNhay} />;
+  if (hidden) return !anTheoTrang && !nguoiDungBat ? <button type="button" className="cm-vet" onClick={hienCuongMini} aria-label={chu.moLai} title={chu.moLai} /> : san;
 
   /*
    * ⚠️⚠️ NÚT NỔI PHẢI ĐỨNG YÊN MỘT CHỖ, MỘT HÌNH (17/11/2026 — "icon hiện rồi biến").
@@ -237,7 +241,10 @@ export default function FloatingAIAssistant() {
       </div>
 
       {/* Thỉnh thoảng nói một câu trên đầu: theo giờ, ngày lễ, trang đang mở. Kho câu và luật ở cuongmini/loiNhan. */}
-      <CanhLoiNhan duong={pathname || '/'} banChat={isOpen || isStreaming} />
+      <CanhLoiNhan duong={pathname || '/'} banChat={isOpen || isStreaming || dangNhay} />
+
+      {/* Đúng, sai, xong bài: con lớn nhảy ra ngay tại góc. Luật và cảnh ở cuongmini/phanUng. */}
+      {san}
 
       {KHACH_GHE_BAT && <KhachGhe duong={pathname || '/'} />}
 

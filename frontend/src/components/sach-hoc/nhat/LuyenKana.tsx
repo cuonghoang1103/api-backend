@@ -13,6 +13,7 @@
  * Tiến độ lưu trên máy (localStorage) — không cần đăng nhập, web và app như nhau.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { baoHoc } from '../../cuongmini/gan/baoHoc';
 import { Volume2, RotateCcw } from 'lucide-react';
 import { play } from '../audio';
 import { HIRAGANA, KATAKANA, DE_NHAM, type KanaChu, type KanaHang } from './kanaData';
@@ -129,7 +130,7 @@ function PhienLuyen({ ds, pool, cheDo, soCau, tk, ghiNhan, onXong, onChonLai }: 
 
   const cham = (dung: boolean, chon?: string) => {
     const ms = Date.now() - batDau.current;
-    ghiNhan(hien.k, dung, ms);
+    ghiNhan(hien.k, dung, ms); baoHoc(dung ? 'dung' : 'sai', { cau: hien.k });
     const kq2 = { dung: kq.dung + (dung ? 1 : 0), sai: kq.sai + (dung ? 0 : 1), saiChu: dung || kq.saiChu.some((x) => x.k === hien.k) ? kq.saiChu : [...kq.saiChu, hien], ms: [...kq.ms, ms] };
     setKq(kq2);
     setChuoi((x) => (dung ? x + 1 : 0));
@@ -314,7 +315,7 @@ export default function LuyenKana() {
       <div className={c.root} ref={goc}>
         <PhienLuyen key={luot} ds={muc1} pool={onSai ? ds : undefined} cheDo={tc.cheDo}
           soCau={onSai ? Math.max(10, onSai.length * 3) : tc.soCau} tk={tk} ghiNhan={ghiNhan}
-          onXong={(r) => { setKq(r); setMan('ketqua'); }} onChonLai={() => setMan('chon')} />
+          onXong={(r) => { setKq(r); setMan('ketqua'); baoHoc('xong', { diem: r.dung / Math.max(1, r.dung + r.sai) }); }} onChonLai={() => setMan('chon')} />
       </div>
     );
   }

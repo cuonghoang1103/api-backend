@@ -13,6 +13,8 @@
  * Trạng thái SRS lưu MÁY CHỦ theo người (web + app desktop dùng chung).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
+import { useBaoKhi } from '@/components/cuongmini/gan/useBaoKhi';
 import { MenuTren, useHienThi } from '../chung/MenuTren';
 import { BO_TU, taiKho, type Tu } from './boTu';
 import { tuHomNay, tuThongKe, tuDanhGia, tuMucTieu, loiGhi, loiMang, type HomNay, type ThongKeTu } from '../chung/api';
@@ -81,7 +83,7 @@ export default function TheTu() {
     // Chỉ dựng lại khi đổi bộ / tải lại dữ liệu ngày — không dựng lại sau mỗi lần chấm.
   }, [kho, hn, bo, isAuthenticated, tuBo, theoKhoa]);
 
-  const the = hang[vt];
+  const the = hang[vt]; useBaoKhi(cheDo === 'hoc' && hang.length > 0 && vt >= hang.length, 'xongThe');
   const tu = the ? theoKhoa.get(the.k) : undefined;
 
   const cham = useCallback((diem: 1 | 2 | 3 | 4) => {
@@ -296,7 +298,7 @@ function Match({ tuDs }: { tuDs: Tu[] }) {
       setXong(moi); setChon(null);
       if (moi.size === o.length) {
         const giay = (Date.now() - batDau) / 1000 + phat;
-        setKetThuc(giay);
+        setKetThuc(giay); baoHoc('xong');
         if (!kyLuc || giay < kyLuc) { setKyLuc(giay); ghiLS(KHOA_MATCH, String(giay)); }
       }
     } else {
@@ -347,7 +349,7 @@ function GoLai({ tuDs, dangNhap }: { tuDs: Tu[]; dangNhap: boolean }) {
   const kiem = () => {
     if (kq !== null) { setI((x) => x + 1); setGo(''); setKq(null); return; }
     const dung = go.trim().toLowerCase().replace(/\s+/g, ' ') === t.w.trim().toLowerCase().replace(/\s+/g, ' ');
-    setKq(dung);
+    setKq(dung); baoHoc(dung ? 'dung' : 'sai', { cau: t.k });
     setDem((d) => ({ dung: d.dung + (dung ? 1 : 0), sai: d.sai + (dung ? 0 : 1) }));
     if (!dung && dangNhap) {
       void loiGhi([{ nguon: `tu:${t.k}`, kyNang: 'tuvung', dang: 'Chính tả (nghe – gõ)', cauHoi: `Nghe và gõ lại từ: ${t.vi} (${t.pos})`, daChon: go.trim() || '(bỏ trống)', dapAn: t.w, giaiThich: `${t.w} ${t.ipa} — ${t.vi}${t.ex ? `. Ví dụ: ${t.ex}` : ''}`, lyDo: 'chinh-ta', duLieu: { loai: 'tu', tu: t.w } }]).catch(() => {});

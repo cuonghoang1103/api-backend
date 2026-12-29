@@ -10,7 +10,7 @@
  * write through the same providers, so they stay in step with this page.
  */
 
-import { Monitor, Moon, Sun, Languages, Sparkles, Check, Bot, Crown } from 'lucide-react';
+import { Monitor, Moon, Sun, Languages, Sparkles, Check, Crown } from 'lucide-react';
 import { anCuongMini, hienCuongMini } from '@/components/cuongmini/anHien';
 import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import { useTheme } from '@/context/ThemeContext';
@@ -25,6 +25,7 @@ import { usePro } from '@/hooks/usePro';
 import { useAuthStore } from '@/store/authStore';
 import CaiDatChuDeMua from '@/components/chuDeMua/CaiDatChuDeMua';
 import CaiDatTieng from '@/components/cuongmini/tieng/CaiDatTieng';
+import MucCuongMini from '@/components/cuongmini/MucCuongMini';
 import { useDich } from '@/lib/useDich';
 
 function OptionCard({
@@ -156,23 +157,26 @@ export default function AppearanceSettingsPage() {
         </div>
       </SettingsCard>
 
-      <SettingsCard title={tr('Trợ lý AI', 'AI assistant')} icon={<Bot className="h-4 w-4" />}>
-        <SettingsRow
-          label={tr('Hiện trợ lý ở góc màn hình', 'Show the assistant in the corner')}
-          description={tr('Bong bóng CuongMini nổi ở góc dưới bên phải. Tắt đi thì nó biến mất khỏi mọi trang — bạn vẫn mở được trang AI Chat đầy đủ ở /chat. Cài đặt này đi theo tài khoản nên máy nào bạn đăng nhập cũng giống nhau.', 'The CuongMini bubble in the bottom-right corner. Turn it off and it disappears from every page; the full AI Chat page at /chat still works. This setting follows your account, so it is the same on every device you log in on.')}
-          control={
-            <Toggle
-              checked={hienTroLy}
-              onChange={(v) => { if (v) hienCuongMini(); else anCuongMini(locale === 'en'); }}
-              label={tr('Hiện trợ lý ở góc màn hình', 'Show the assistant in the corner')}
-            />
-          }
-        />
-        {hienTroLy && <SettingsRow label={tr('Lời nhắn của CuongMini', 'Messages from CuongMini')} description={tr('Lúc bạn nghỉ tay, thỉnh thoảng CuongMini nói một câu ngắn trên đầu: hỏi thăm, mẹo dùng web, lời chúc ngày lễ. Chỉ có chữ, tự tắt sau vài giây. Không hiện khi bạn đang gõ, xem video, đọc bài hay thi.', 'When you pause, CuongMini sometimes shows a short line above its head: a hello, a tip, a holiday wish. Text only, gone in a few seconds. Never while you type, watch a video, read a lesson or take an exam.')} control={<Toggle checked={loiNhan} onChange={setLoiNhan} label={tr('Lời nhắn của CuongMini', 'Messages from CuongMini')} />} />}
-        {tieng && <SettingsRow label={tr('Tiếng tuyết rơi', 'Snowfall sounds')} description={tr('Tiếng gió và chuông rất khẽ khi đang ở chủ đề mùa đông. Tự tắt khi có video hoặc nhạc.', 'Very soft wind and bells while the winter theme is on. Stops by itself when a video or music plays.')} control={<Toggle checked={tieng.bat} onChange={tieng.doi} label={tr('Tiếng tuyết rơi', 'Snowfall sounds')} />} />}
-      </SettingsCard>
-
-      <CaiDatTieng />
+      <CaiDatTieng
+        dau={
+          <SettingsRow
+            label={tr('Hiện trợ lý ở góc màn hình', 'Show the assistant in the corner')}
+            description={tr('Bong bóng CuongMini nổi ở góc dưới bên phải. Tắt đi thì nó biến mất khỏi mọi trang — bạn vẫn mở được trang AI Chat đầy đủ ở /chat. Cài đặt này đi theo tài khoản nên máy nào bạn đăng nhập cũng giống nhau.', 'The CuongMini bubble in the bottom-right corner. Turn it off and it disappears from every page; the full AI Chat page at /chat still works. This setting follows your account, so it is the same on every device you log in on.')}
+            control={
+              <Toggle
+                checked={hienTroLy}
+                onChange={(v) => { if (v) hienCuongMini(); else anCuongMini(locale === 'en'); }}
+                label={tr('Hiện trợ lý ở góc màn hình', 'Show the assistant in the corner')}
+              />
+            }
+          />
+        }
+        giua={hienTroLy && <MucCuongMini />}
+        cuoi={<>
+          {hienTroLy && <SettingsRow label={tr('Lời nhắn của CuongMini', 'Messages from CuongMini')} description={tr('Lúc bạn nghỉ tay, thỉnh thoảng CuongMini nói một câu ngắn trên đầu: hỏi thăm, mẹo dùng web, lời chúc ngày lễ. Chỉ có chữ, tự tắt sau vài giây. Không hiện khi bạn đang gõ, xem video, đọc bài hay thi.', 'When you pause, CuongMini sometimes shows a short line above its head: a hello, a tip, a holiday wish. Text only, gone in a few seconds. Never while you type, watch a video, read a lesson or take an exam.')} control={<Toggle checked={loiNhan} onChange={setLoiNhan} label={tr('Lời nhắn của CuongMini', 'Messages from CuongMini')} />} />}
+          {tieng && <SettingsRow label={tr('Tiếng tuyết rơi', 'Snowfall sounds')} description={tr('Tiếng gió và chuông rất khẽ khi đang ở chủ đề mùa đông. Tự tắt khi có video hoặc nhạc.', 'Very soft wind and bells while the winter theme is on. Stops by itself when a video or music plays.')} control={<Toggle checked={tieng.bat} onChange={tieng.doi} label={tr('Tiếng tuyết rơi', 'Snowfall sounds')} />} />}
+        </>}
+      />
 
       {mucToi && (
         <SettingsCard title={tr('Khung ảnh và tên', 'Avatar frame and name')} icon={<Crown className="h-4 w-4" />}>

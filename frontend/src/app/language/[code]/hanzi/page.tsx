@@ -7,6 +7,7 @@
  * one counts as learned; tracing with the outline showing proves nothing.
  */
 import { noiCong } from '@/components/language/ao/noiCong';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -256,7 +257,7 @@ function CharModal({
       setDone({ mistakes });
       const fromMemory = stage === 'memory';
       const clean = mistakes === 0;
-      playMascotSound(clean ? (fromMemory ? 'cheer' : 'praise') : 'sad');
+      playMascotSound(clean ? (fromMemory ? 'cheer' : 'praise') : 'sad'); baoHoc(clean ? 'dung' : 'sai', { cau: char.id, im: true });
 
       if (!isAuthenticated) return;
       setSaving(true);

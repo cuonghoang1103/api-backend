@@ -6,6 +6,7 @@
  * tệp giữ được một việc — Blocks.tsx là phần "sách" (lý thuyết + bài tập).
  */
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { baoHoc } from '../cuongmini/gan/baoHoc';
 import { Play, Square, Eye, EyeOff, Mic, Volume2, Sparkles, RotateCcw } from 'lucide-react';
 import api from '@/lib/api';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
@@ -614,7 +615,7 @@ function Build({ b }: { b: Extract<Block, { t: 'build' }> }) {
           onDoi={(x) => setXep((m) => ({ ...m, [i]: x }))}
           onDone={(ok) => {
             const next = { ...done, [i]: ok };
-            setDone(next);
+            setDone(next); baoHoc(ok ? 'dung' : 'sai', { cau: `${b.id}-${i}` });
             if (Object.keys(next).length === b.items.length) tutor.report(b.id, Math.round((Object.values(next).filter(Boolean).length / b.items.length) * 100));
           }}
         />
@@ -648,7 +649,7 @@ function ReadKanji({ b }: { b: Extract<Block, { t: 'readkanji' }> }) {
     setShown(false);
     if (!next.length) {
       const right = Object.values(f).filter(Boolean).length;
-      tutor.report(b.id, Math.round((right / b.items.length) * 100));
+      tutor.report(b.id, Math.round((right / b.items.length) * 100)); baoHoc('xongThe');
     }
   };
   const right = Object.values(first).filter(Boolean).length;

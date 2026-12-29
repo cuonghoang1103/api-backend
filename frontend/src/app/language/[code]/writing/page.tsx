@@ -5,6 +5,7 @@
  * lists specific corrections, and returns an improved rewrite.
  */
 import { useMemo, useRef, useState } from 'react';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import { useParams, useRouter } from 'next/navigation';
 import { PenLine, Sparkles, Loader2, AlertTriangle, BookmarkPlus, Check, BookOpen, ChevronDown, ArrowRight, Eye } from 'lucide-react';
 import { toast } from 'sonner';
@@ -205,7 +206,7 @@ export default function WritingPage() {
     setSaved(false);
     try {
       const r = await languageApi.gradeWriting({ languageCode: code, text, prompt: prompt.trim() || undefined });
-      setResult(r.data.data ?? null);
+      setResult(r.data.data ?? null); if (r.data.data) baoHoc('xong', { diem: r.data.data.score / 100 });
     } catch (e: unknown) {
       const msg = loiMayChu(e, nt, tx.loiCham);
       setError(msg);

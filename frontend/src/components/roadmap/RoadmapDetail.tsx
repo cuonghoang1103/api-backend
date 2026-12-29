@@ -9,6 +9,7 @@
  *     bấm sang bài học rồi Back vẫn về đúng bước, và chia sẻ link được.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import { useNguCanhTrang } from '@/store/nguCanhTrangStore';
 import Link from 'next/link';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
@@ -184,7 +185,7 @@ export default function RoadmapDetail({ slug }: { slug: string }) {
     setDone(dao);
     try {
       const res = await roadmapApi.toggleDone(nodeId);
-      const isDone = res.data.data?.done;
+      const isDone = res.data.data?.done; if (isDone) baoHoc('xong');
       setDone((prev) => { const next = new Set(prev); isDone ? next.add(nodeId) : next.delete(nodeId); return next; });
     } catch {
       setDone(dao);

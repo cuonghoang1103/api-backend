@@ -19,9 +19,9 @@ const dangKy = (f: () => void) => {
   return () => { nghe.delete(f); if (!nghe.size) { mo?.disconnect(); mo = null; } };
 };
 /** Bản lớp mùa cũ chỉ đặt data-mua: mùa đông thì đội mũ Noel. */
-const doc = (): DoRobot | null => { const h = document.documentElement; const x = h.getAttribute('data-do'); return laDo(x) ? x : x === null && h.getAttribute('data-mua') === 'dong' ? 'noel' : null; };
+export const docDo = (): DoRobot | null => { const h = document.documentElement; const x = h.getAttribute('data-do'); return laDo(x) ? x : x === null && h.getAttribute('data-mua') === 'dong' ? 'noel' : null; };
 /** `ep`: ép một món, `null` = không đội gì, bỏ trống = theo mùa của trang. */
-export function useDo(ep: DoRobot | null | undefined): DoRobot | null { const mua = useSyncExternalStore(dangKy, doc, () => null); return ep === undefined ? mua : ep; }
+export function useDo(ep: DoRobot | null | undefined): DoRobot | null { const mua = useSyncExternalStore(dangKy, docDo, () => null); return ep === undefined ? mua : ep; }
 
 // ── Mảnh dùng chung ──
 const Hoa = ({ x, y, r, mau, nhuy = '#ffd166', xoay = 0 }: { x: number; y: number; r: number; mau: string; nhuy?: string; xoay?: number }) => <g transform={`translate(${x} ${y}) rotate(${xoay})`}>{[0, 72, 144, 216, 288].map((g) => <path key={g} d={`M0 0 C${-r * 0.62} ${-r * 0.35} ${-r * 0.6} ${-r * 1.05} ${-r * 0.16} ${-r * 1.04} L0 ${-r * 0.88} L${r * 0.16} ${-r * 1.04} C${r * 0.6} ${-r * 1.05} ${r * 0.62} ${-r * 0.35} 0 0z`} fill={mau} stroke="#e8749b" strokeWidth=".9" transform={`rotate(${g})`} />)}<circle r={r * 0.26} fill={nhuy} /></g>;

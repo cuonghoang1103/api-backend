@@ -13,6 +13,7 @@ import { toast } from 'sonner';
 import { fetchAllPages, languageApi } from '@/lib/language-api';
 import type { GrammarPoint } from '@/types/language';
 import { usePro } from '@/hooks/usePro';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import { AiExplainButton, AiExplainModal } from '@/components/language/AiExplainModal';
 import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import {
@@ -98,7 +99,7 @@ function GrammarInner() {
     try {
       await languageApi.recordProgress({ itemType: 'GRAMMAR', itemId: point.id, status: 'MASTERED' });
       setLearned((prev) => new Set(prev).add(point.id));
-      toast.success(tx.daDanhDau);
+      toast.success(tx.daDanhDau); baoHoc('dung', { cau: `np-${point.id}` });
     } catch {
       toast.error(tx.loiTienDo);
     }

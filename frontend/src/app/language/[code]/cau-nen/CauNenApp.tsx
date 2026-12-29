@@ -10,6 +10,7 @@
  *   ?on=1            ôn mọi câu đến hạn của cả lộ trình
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import Link from 'next/link';
 import { ArrowLeft, Flame, Zap, CheckCircle2, RotateCcw, Play } from 'lucide-react';
 import { setDefaultVoice, stopAudio } from '@/components/sach-hoc/audio';
@@ -308,7 +309,7 @@ function PhanKiem({ ngay, td, di }: { ngay: NgayCauNen; td: TD; di: (v: View) =>
     <>
       <div className={s.cardSub}>{tx.kiemMo}</div>
       <PhienLuyen key={lan} ds={ds} kho={ngay.cau} tieuDe={tx.kiemNgay(ngay.n)} choGhep={false} onTraLoi={td.traLoi}
-        onXong={(d, t) => { const p = Math.round((d / t) * 100); td.ghiKiem(ngay.n, p); setKq(p); }} nhan={tx.xemKq} />
+        onXong={(d, t) => { const p = Math.round((d / t) * 100); td.ghiKiem(ngay.n, p); setKq(p); if (p >= 80) baoHoc('xongChuong'); }} nhan={tx.xemKq} />
     </>
   );
 }

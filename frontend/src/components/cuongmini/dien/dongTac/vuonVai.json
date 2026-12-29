@@ -1,0 +1,65 @@
+{
+  "ten": "vuonVai",
+  "phien": 1,
+  "moTa": "Vươn vai: hít một hơi, hai tay giơ cao giãn người, nghiêng hai bên, thở ra nhẹ nhõm",
+  "dai": 4.2,
+  "ket": "nghi",
+  "nhom": "Sinh hoạt",
+  "tieng": [
+    [
+      0.6,
+      "ngap"
+    ]
+  ],
+  "vuon": "TP",
+  "nguc": [
+    [
+      0.4,
+      "mua"
+    ],
+    [
+      3.2,
+      "dau"
+    ]
+  ],
+  "hat": [
+    {
+      "t": 2.75,
+      "ten": "hoi",
+      "so": 2,
+      "x": 108,
+      "y": 92,
+      "xa": 20,
+      "dai": 0.8
+    }
+  ],
+  "chop": [
+    3.6
+  ],
+  "tinh": {
+    "tT": [
+      33,
+      68
+    ],
+    "tP": [
+      135,
+      68
+    ],
+    "s": 1.06,
+    "mat": "nham",
+    "mieng": "cuoi",
+    "ma": 0.3
+  },
+  "moc": [
+    {"t": 0, "dai": 0.4, "den": {"s": 0.95, "hy": 2, "mat": "lim"}},
+    {"t": 0.36, "dai": 0.85, "den": {"tT": [33, 68], "tP": [135, 68], "eT": 0.6, "eP": 0.6, "moT": 1, "moP": 1}},
+    {"t": 0.5, "dai": 0.8, "den": {"s": 1.09, "hs": 1.02, "hy": -3, "hr": -3, "mat": "nham", "mieng": "ngap", "ma": 0.35}},
+    {"t": 1.4, "dai": 0.6, "den": {"r": -5, "hr": -6}},
+    {"t": 2.0, "dai": 0.7, "den": {"r": 5, "hr": 6}},
+    {"t": 2.3, "dai": 0.35, "den": {"mieng": "cuoi"}},
+    {"t": 2.65, "dai": 0.5, "nay": 0.12, "den": {"r": 0, "hr": 0, "s": 0.95, "hs": 1, "hy": 2.5, "mat": "cuoi"}},
+    {"t": 2.65, "dai": 0.65, "den": {"tT": [42, 137], "tP": [126, 137], "moT": 0, "moP": 0}},
+    {"t": 3.15, "dai": 0.45, "nay": 0.2, "den": {"s": 1, "hy": 0}},
+    {"t": 3.4, "dai": 0.4, "den": {"mat": "lim", "mieng": "khong", "ma": 0.1}}
+  ]
+}

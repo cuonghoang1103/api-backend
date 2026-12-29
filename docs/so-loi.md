@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Ngoại ngữ — bài xếp câu tiếng Anh đọc mẫu dính liền các từ (GHEPDOC2912)
+- **Triệu chứng:** xếp đúng câu tiếng Anh, máy đọc mẫu nhận một chuỗi không có dấu cách, ví dụ "Didyousayfiveornine?". Thấy khi đọc mã, chưa nghe lại bằng tai.
+- **Nguyên nhân:** `BuildItem` trong `sach-hoc/Blocks2.tsx` ghép mảnh bằng `join('')`. Khối này viết cho tiếng Nhật và tiếng Trung, sau dùng lại cho tiếng Anh mà chỗ đọc không đổi theo.
+- **Cách sửa (commit cùng mục này):** hàm `ghepDoc` trong `sach-hoc/ghepDoc.ts` thêm dấu cách giữa chữ Latin, giữ liền chữ Nhật, Trung và mảnh có phiên âm `{我|wǒ}`. Cách so đáp án giữ nguyên. Có `ghepDoc.test.ts`.
+- **Ảnh hưởng:** mọi bài xếp câu của các khoá tiếng Anh; chỉ sai tiếng đọc, điểm và tiến độ không đổi.
+- **Bài học:** khối dùng chung nhiều thứ tiếng phải thử với cả chữ có dấu cách lẫn chữ viết liền.
+
 ### 29/12/2026 — Web khoá học — thẻ bước dính chữ, cột cuối bảng lệnh quá hẹp (THEBUOC2912)
 - **Triệu chứng:** bài 21.1, 21.12 khoá Linux: trong thẻ `lz-step` số, tiêu đề, chú thích dính liền nhau; bảng bốn cột ép cột Linux còn 93 điểm, lệnh xuống nhiều dòng.
 - **Nguyên nhân:** CSS viết cho `<div>`, còn hầu hết bài dùng `<span>` cho `lz-k`, `lz-t`, `lz-d`, mà `<span>` thì nằm chung một dòng nên `margin-top` cũng không có tác dụng. Bảng không có bề rộng tối thiểu cho cột lệnh.

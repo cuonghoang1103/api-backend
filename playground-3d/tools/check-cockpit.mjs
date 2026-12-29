@@ -34,7 +34,8 @@ page.on('pageerror', (error) => console.log('  [lỗi trang]', error.message))
 
 await page.goto(`${BASE}/#skip`, { waitUntil: 'load' })
 await page.waitForFunction(() => window.game?.world?.cockpit, null, { timeout: 60000 })
-await page.waitForSelector('.js-welcome-play', { timeout: 60000 })
+// `#skip` tự mở màn chào: bản mới gỡ hẳn nút, không có thì đi tiếp
+await page.waitForSelector('.js-welcome-play', { state: 'attached', timeout: 5000 }).catch(() => {})
 await page.evaluate(() => document.querySelector('.js-welcome-play')?.click())
 await page.waitForFunction(() => (window.game?.reveal?.distance?.value ?? 0) > 1000, null, { timeout: 60000 })
 await page.waitForTimeout(1200)

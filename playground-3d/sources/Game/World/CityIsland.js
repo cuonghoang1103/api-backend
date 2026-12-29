@@ -63,20 +63,34 @@ export class CityIsland
 
         /** Sổ instance: tên mảnh → danh sách ma trận. `place()` ghi vào đây. */
         this.instances = new Map()
+    }
 
+    /** Phần dựng nặng, chia lát — `World.build()` chạy. */
+    * build()
+    {
         this.indexPieces()
+        yield
 
         this.setIsland()
+        yield
         this.setBridge()
+        yield
         this.setStreets()
+        yield
         this.setRoadMarkings()
+        yield
         this.setBlocks()
+        yield
         this.setTowers()
+        yield
         this.setPlaza()
+        yield
         this.setStreetFurniture()
+        yield
 
         // SAU CÙNG, khi sổ instance đã đầy — gọi sớm là mất trọn phần dựng sau đó
         this.buildInstances()
+        yield
     }
 
     /**

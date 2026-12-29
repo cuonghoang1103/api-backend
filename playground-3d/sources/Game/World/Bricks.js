@@ -17,6 +17,9 @@ export class Bricks
         // lời gọi ask() thành vô hại. Gạch vẫn vỡ như thường.
         this.vocabQuiz = new VocabQuiz()
 
+        // Hồi sinh ⇒ đóng câu hỏi đang mở, không tính là trả lời sai
+        this.game.player.events.on('respawn', () => this.vocabQuiz.close())
+
         // Base and references
         const [ base, references ] = InstancedGroup.getBaseAndReferencesFromInstances(this.game.resources.bricksModel.scene.children)
 
@@ -81,6 +84,10 @@ export class Bricks
     consume(object, force)
     {
         if(object.consumed || force < Bricks.CONSUME_FORCE)
+            return
+
+        // Vừa xuất hiện đã tông trúng: gạch văng như thường, để dành câu hỏi
+        if(this.game.player.hasJustSpawned())
             return
 
         object.consumed = true

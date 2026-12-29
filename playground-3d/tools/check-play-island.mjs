@@ -289,7 +289,7 @@ const report = await page.evaluate(() =>
 
         const sweep = (name, points) =>
         {
-            const blockers = new global.Map()
+            const blockers = new globalThis.Map()
             for(const [ x, z ] of points)
             {
                 const ground = ray(x, z)

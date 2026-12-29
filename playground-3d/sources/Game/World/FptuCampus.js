@@ -113,44 +113,69 @@ export class FptuCampus
         // Dời chướng ngại vật của bản mẫu ra khỏi lối vào trường. Hoãn sang
         // nhịp sau vì `Objects` dựng thân vật lý LƯỜI — trong hàm dựng nó chưa có.
         this.game.ticker.wait(2, () => this.relocateSampleObstacles())
+    }
 
+    /** Phần dựng nặng, chia lát — `World.build()` chạy. */
+    * build()
+    {
         this.setIsland()
+        yield
         this.setBridge()
+        yield
         this.setFrontage()
+        yield
         this.setGround()
+        yield
         this.setAlpha()
+        yield
         this.setBuildings()
+        yield
         this.setDorms()
+        yield
         this.setLake()
+        yield
         this.setSports()
+        yield
         this.setCanteen()
+        yield
         this.setParking()
+        yield
         this.setPalms()
+        yield
         this.setTrees()
+        yield
 
         this.setSwanLake()
+        yield
 
         this.pineHill = new FptuPineHill(this)
+        yield
         this.swans = new FptuSwans(this)
+        yield
 
         // Đồ đạc sân trường — đặt SAU mọi công trình vì nó đọc vùng cấm từ
         // chính các công trình đó để tự tránh
         this.props = new FptuProps(this)
+        yield
 
         // Người phải dựng SAU đồ đạc: nó dùng chung `props.blocked()` để khỏi
         // đứng giữa lòng đường hay lọt vào trong tường
         this.people = new FptuPeople(this)
+        yield
 
         // Đèn dựng SAU cột đèn của props (nó cần danh sách mặt kính) và sau
         // đồi/cù lao (đèn phải đứng đúng cao độ mặt đất đã đổi)
         this.lights = new FptuLights(this)
+        yield
 
         // Biển xếp hạng + bệ kê hàng chữ. Dựng SAU `canopy()` gom mốc lá vì nó
         // trồng thêm bụi hoa dưới chân biển, và TRƯỚC khi hệ lá chung dựng.
         this.signs = new FptuSigns(this)
+        yield
 
         // Hàng chữ nạp SAU khi có bệ — nó đặt chữ lên `signs.plinthTop`
         this.setSign()
+        yield
 
         /**
          * Hệ lá chung — dựng SAU CÙNG để gom đủ mốc từ mọi nơi (kể cả hàng rào
@@ -159,10 +184,19 @@ export class FptuCampus
          * tất cả nay đi qua đây.
          */
         this.leafClusters = new Foliage(this.canopySpots, uniform(color('#7fb43f')), uniform(color('#b4d150')))
+        yield
 
         this.quiz = new FptuQuiz()
+        this.game.player.events.on('respawn', () =>
+        {
+            this.quiz.close()
+            this.quiz.closeGate()
+        })
+        yield
         this.setGateZone()
+        yield
         this.setQuestionBlocks()
+        yield
 
         /**
          * HỆ PHÁ HUỶ — dựng SAU CÙNG, khi sổ đăng ký đã đầy và mọi cây, cụm lá,
@@ -170,6 +204,7 @@ export class FptuCampus
          * thêm hình nào, nên không đẻ ra va chạm mới.
          */
         this.destruction = new FptuDestruction(this)
+        yield
     }
 
     /**
@@ -1576,7 +1611,7 @@ export class FptuCampus
 
     hitBlock(entry)
     {
-        if(entry.used || !this.quiz.active)
+        if(entry.used || !this.quiz.active || this.game.player.hasJustSpawned())
             return
 
         if(!this.quiz.ask())

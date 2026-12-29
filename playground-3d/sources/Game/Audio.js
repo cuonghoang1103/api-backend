@@ -15,8 +15,10 @@ export class Audio
         this.initiated = false
         this.groups = new Map()
         this.events = new Events()
+        this.toPreload = []
 
         this.setMute()
+        this.setUnlock()
 
         this.game.ticker.events.on('tick', () =>
         {
@@ -41,6 +43,46 @@ export class Audio
                     item.play()
             }
         })
+
+        this.preloadNext(3)
+    }
+
+    /**
+     * Tải dần các hiệu ứng, `parallel` tệp một lúc, SAU khi người chơi đã vào
+     * (29/12/2026). Trước đây hơn trăm tệp tiếng được tải ngay lúc mở trang, giành
+     * đường truyền và luồng giải mã với chính thế giới 3D. Tiếng nào cần sớm hơn
+     * thì `item.play()` tự tải; khai `preload: true` là tải ngay lúc mở trang.
+     */
+    preloadNext(parallel = 1)
+    {
+        for(let i = 0; i < parallel; i++)
+        {
+            const item = this.toPreload.shift()
+            if(!item)
+                return
+
+            if(item.loaded)
+            {
+                i--
+                continue
+            }
+
+            item.loaded = true
+            const next = () => this.preloadNext()
+            item.howl.once('load', next)
+            item.howl.once('loaderror', next)
+            item.howl.load()
+        }
+    }
+
+    /**
+     * Nút Play là cú chạm mở khoá âm thanh. Phải gọi NGAY trong sự kiện đó, vì
+     * `init()` có thể chạy muộn hơn vài trăm ms.
+     */
+    setUnlock()
+    {
+        window.addEventListener('playground:enter', () => Howler.ctx?.resume(), { once: true })
+        window.addEventListener('playground:sound', () => this.mute.toggle())
     }
 
     register(options = {})
@@ -73,13 +115,15 @@ export class Audio
         }
 
         const item = {}
+        const autoplay = (this.initiated && options.autoplay) ?? false
+        const preload = options.preload === true || autoplay
         item.howl = new Howl({
             src: [ options.path ],
             pool: 2,
-            autoplay: (this.initiated && options.autoplay) ?? false,
+            autoplay,
             loop: options.loop ?? false,
             volume: options.volume ?? 0.5,
-            preload: options.preload ?? true,
+            preload,
             onloaderror: () =>
             {
                 console.error(`Audio > Load error > ${options.path}`, options)
@@ -99,7 +143,7 @@ export class Audio
         item.lastPlay = -Infinity
         item.onPlaying = options.onPlaying ?? null
         item.onPlay = options.onPlay ?? null
-        item.loaded = options.preload ?? true
+        item.loaded = preload
         item.autoplay = options.autoplay ?? false
         item.playing = (this.initiated && options.autoplay) ?? false
         item.id = group.items.length
@@ -141,6 +185,15 @@ export class Audio
         }
 
         group.items.push(item)
+
+        if(!preload && options.preload !== false)
+        {
+            this.toPreload.push(item)
+
+            // Khu dựng sau khi đã vào chơi
+            if(this.initiated)
+                this.preloadNext()
+        }
 
         return item
     }
@@ -363,7 +416,7 @@ export class Audio
 
         /**
          * Bắt đầu nhạc khi THẾ GIỚI mở ra — do `Reveal` gọi ở bước 1, tức ngay
-         * sau khi người chơi bấm vào vòng tròn "Click to Start".
+         * sau khi người chơi bấm Play ở màn chào.
          *
          * ⚠️ TUYỆT ĐỐI KHÔNG phát nhạc ngay trong `setPlaylist()`. `audio.init()`
          *    chạy ở đúng khoảnh khắc bấm, lúc đó nhãn intro còn đang mờ đi và
@@ -379,9 +432,9 @@ export class Audio
                 return
 
             /**
-             * Tắt loa ở màn "Click to Start" ⇒ TẮT HẲN nhạc nền.
+             * Tắt loa ở màn chào ⇒ TẮT HẲN nhạc nền.
              *
-             * Nút loa đó gọi `audio.mute.toggle()` (xem `World/Intro.js`), tức
+             * Nút loa ở màn chào (`index.html`) gọi `audio.mute.toggle()`, tức
              * tắt tiếng TOÀN CỤC. Nếu chỉ dựa vào cái tắt tiếng toàn cục thì mở
              * loa lại là nhạc bật lên theo — không phải ý người dùng. Nên ở đây
              * hạ hẳn cờ `enabled` và ghi nhớ, đúng nghĩa "tắt nhạc nền full":

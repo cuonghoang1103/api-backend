@@ -10,6 +10,7 @@ import { alea } from 'seedrandom'
 import { InputFlag } from '../../InputFlag.js'
 import { Area } from './Area.js'
 import { timeToRaceString, timeToReadableString } from '../../utilities/time.js'
+import { LocalScores } from '../../LocalScores.js'
 
 export class CircuitArea extends Area
 {
@@ -50,6 +51,7 @@ export class CircuitArea extends Area
         this.setBanners()
         this.setMenu()
         this.setEndModal()
+        this.localScores = this.game.server.available ? null : new LocalScores()
         this.setLeaderboard()
         this.setResetTime()
         this.setPodium()
@@ -875,7 +877,7 @@ export class CircuitArea extends Area
                     context.fillStyle = '#ffffff'
                     context.textBaseline = 'middle'
                     context.textAlign = 'center'
-                    context.fillText('NO SCORE YET TODAY', resolution * 0.5, resolution * 0.5)
+                    context.fillText(this.localScores ? 'NO SCORE YET' : 'NO SCORE YET TODAY', resolution * 0.5, resolution * 0.5)
                 }
                 else
                 {
@@ -1284,16 +1286,26 @@ export class CircuitArea extends Area
         {
             const sanatized = sanatize(this.menu.input.value, true, true, true, true)
             
-            if(sanatized.length === 3 && this.game.server.connected)
+            if(sanatized.length === 3 && this.canSaveScore())
             {
+                const countryCode = this.menu.inputFlag.country ? this.menu.inputFlag.country.code : ''
+                const duration = Math.round(this.timer.elapsedTime * 1000)
+
                 // Insert
-                this.game.server.send({
-                    type: 'circuitInsert',
-                    countryCode: this.menu.inputFlag.country ? this.menu.inputFlag.country.code : '',
-                    tag: sanatized,
-                    duration: Math.round(this.timer.elapsedTime * 1000),
-                    checkpointTimings: this.checkpoints.timings
-                })
+                if(this.localScores)
+                {
+                    this.updateScores(this.localScores.insert(sanatized, countryCode, duration))
+                }
+                else
+                {
+                    this.game.server.send({
+                        type: 'circuitInsert',
+                        countryCode,
+                        tag: sanatized,
+                        duration,
+                        checkpointTimings: this.checkpoints.timings
+                    })
+                }
 
                 // Achievement
                 this.game.achievements.setProgress('circuitLeaderboard', 1)
@@ -1305,7 +1317,7 @@ export class CircuitArea extends Area
 
         const updateGroup = () =>
         {
-            if(this.menu.input.value.length === 3 && this.game.server.connected)
+            if(this.menu.input.value.length === 3 && this.canSaveScore())
                 this.menu.inputGroup.classList.add('is-valide')
             else
                 this.menu.inputGroup.classList.remove('is-valide')
@@ -1463,8 +1475,25 @@ export class CircuitArea extends Area
         })
     }
 
+    canSaveScore()
+    {
+        return this.localScores !== null || this.game.server.connected
+    }
+
+    updateScores(scores)
+    {
+        this.leaderboard.update(scores)
+        this.menu.updateLeaderboard(scores)
+    }
+
     setData()
     {
+        if(this.localScores)
+        {
+            this.updateScores(this.localScores.items)
+            return
+        }
+
         // Server message event
         this.game.server.events.on('message', (data) =>
         {
@@ -1602,8 +1631,8 @@ export class CircuitArea extends Area
                     })
                 }
 
-                // Circuit en modal (if server connected)
-                if(this.game.server.connected && !forced)
+                // Circuit en modal (if the score can be saved somewhere)
+                if(this.canSaveScore() && !forced)
                 {
                     gsap.delayedCall(1, () =>
                     {

@@ -62,12 +62,20 @@ export class PlayIsland
 
         /** Mốc tán lá — gom hết rồi cuối hàm dựng mới tạo MỘT hệ `Foliage`. */
         this.canopySpots = []
+    }
 
+    /** Phần dựng nặng, chia lát — `World.build()` chạy. */
+    * build()
+    {
         this.setIsland()
+        yield
         this.setBridge()
+        yield
         this.setRoads()
+        yield
 
         this.arena = new FootballArena(this)
+        yield
 
         /**
          * Sân khấu nhạc hội — khu thứ nhất trong ba ô đất chừa sẵn (`PLOTS`).
@@ -75,8 +83,10 @@ export class PlayIsland
          * kịp cho `Foliage` gom ở cuối hàm dựng.
          */
         this.concert = new PlayConcert(this)
+        yield
 
         this.setScenery()
+        yield
 
         /**
          * Hệ lá chung — dựng SAU CÙNG để gom đủ mốc từ mọi nơi. Đắp hộp xanh
@@ -84,6 +94,7 @@ export class PlayIsland
          * qua `canopy()`.
          */
         this.leafClusters = new Foliage(this.canopySpots, uniform(color('#7fb43f')), uniform(color('#b4d150')))
+        yield
     }
 
     getMaterial(hex)

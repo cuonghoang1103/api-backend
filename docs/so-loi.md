@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Playground 3D — bấm Play rồi đứng hơn một phút mới lái được (SANCHOI2912)
+- **Triệu chứng:** máy chưa có đệm shader thì 76,5 giây sau khi bấm Play xe mới chạy (3 lượt đo đều vậy), có đệm vẫn 2,6 tới 3,2 giây. JS rảnh, không có tác vụ dài, chỉ thấy màn hình đứng. Kèm hai lỗi nhỏ: hồi sinh rồi mà hộp câu hỏi còn treo, và Circuit báo "Server currently offline".
+- **Nguyên nhân:** `PreRenderer` dựng sẵn shader bằng cube camera 32px, nhưng khung thật dùng định dạng màu và số mẫu khử răng cưa khác, nên khoảng 480 pipeline dựng sẵn không dùng lại được cái nào. Khung thật lại dựng đồng bộ, tiến trình GPU của trình duyệt đứng 53 giây liền. Máy chủ điểm thì chưa từng có.
+- **Cách sửa (commit cùng mục này):** bỏ `PreRenderer`; `ShaderStream.js` dựng shader ngay trong lượt vẽ thật, bất đồng bộ, chia theo khung, phần quanh xe trước; đảo xa dựng tiếp lúc đang chơi. Đóng câu hỏi khi hồi sinh, điểm Circuit lưu trên máy người chơi, tệp hỏng thì thử lại rồi bỏ qua riêng khu đó.
+- **Ảnh hưởng:** ai mở lần đầu, đổi trình duyệt hoặc cập nhật trình duyệt. Sau sửa: 2,3 tới 3,0 giây khi máy lạnh (6 lượt), khoảng 0,8 giây khi có đệm.
+- **Bài học:** hồ sơ Chrome mới không có nghĩa là máy lạnh, macOS giữ đệm shader chung; phải làm shader khác đi mỗi lần đo. Và requestAnimationFrame vẫn báo 60 khi GPU đứng, nên đo thêm `queue.onSubmittedWorkDone()`.
+
 ### 29/12/2026 — Web cả trang — mùa đông: cuộn rớt vài khung dù không việc nào chạy lâu (TUYETKHUNG2912)
 - **Triệu chứng:** đo trên web thật bằng `scripts/do-muot.mjs`, máy thường: trang chủ 1,2 tới 2,0% khung dài hơn 25 ms, /language 1,2 tới 2,7%; tắt hiệu ứng thì còn 0,2%. Việc dài nhất ở luồng chính chỉ 4,6 ms.
 - **Nguyên nhân:** `chuDeMua/v2/tuyetRoi.ts` giao hẳn canvas của trang cho luồng phụ (`transferControlToOffscreen`). Chỉ cần có một canvas như vậy là trang rớt khung lúc cuộn, kể cả khi luồng phụ đang nghỉ và canvas đang giấu.

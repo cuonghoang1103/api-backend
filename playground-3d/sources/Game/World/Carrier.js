@@ -44,7 +44,11 @@ export class Carrier
         this.coneGeometry = new THREE.ConeGeometry(0.5, 1, 4)
         this.materials = new Map()
         this.instanceBatches = new Map()
+    }
 
+    /** Phần dựng nặng, chia lát — `World.build()` chạy. */
+    * build()
+    {
         /**
          * MODEL THẬT LÀM PHẦN NHÌN, KHỐI TỰ DỰNG LÀM PHẦN VA CHẠM.
          *
@@ -64,6 +68,7 @@ export class Carrier
          * cái nhìn, còn boong + cầu dẫn + hộp va chạm vẫn do mã dựng.
          */
         this.setModel()
+        yield
 
         /**
          * ⚠️ Có model thì BỎ HẲN thân tự dựng. Mũi vát tự dựng trải tới
@@ -71,14 +76,22 @@ export class Carrier
          * lối lên — thuần hình nên không chặn xe, nhưng nhìn thì tưởng cụt.
          */
         if(!this.usingModel) this.setHull()
+        yield
 
         this.setDeck()
+        yield
         this.setDeckMarkings()
+        yield
         this.setRamp()
+        yield
         this.setBowRamp()
+        yield
         this.setEquipment()
+        yield
         this.setNavLights()
+        yield
         this.setSoftSprites()
+        yield
 
         /**
          * Máy bay dựng bằng mã CHẠY CẢ KHI CÓ MODEL — boong của model trống
@@ -87,11 +100,14 @@ export class Carrier
          * máy bay riêng.
          */
         this.setPlanes()
+        yield
 
         // Đảo chỉ huy thì model có sẵn (kèm cột radar) — chỉ dựng khi không model
         if(!this.usingModel) this.setIsland()
+        yield
 
         this.buildInstances()
+        yield
 
         this.tickCallback = () => this.update()
         this.game.ticker.events.on('tick', this.tickCallback, 12)

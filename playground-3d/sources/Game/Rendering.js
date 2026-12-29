@@ -198,7 +198,9 @@ export class Rendering
     async render()
     {
         // this.renderer.render(this.game.scene, this.game.view.camera)
+        this.game.shaderStream?.beginFrame()
         this.postProcessing.render()
+        this.game.shaderStream?.endFrame()
 
         if(this.stats)
             this.stats.update()

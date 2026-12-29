@@ -138,6 +138,8 @@ export class VocabQuiz
         if(!entry)
             return false
 
+        // Hẹn giờ đóng của câu TRƯỚC mà còn chạy thì sẽ đóng nhầm câu này
+        clearTimeout(this.closeTimeout)
         this.asking = true
         this.current = entry
 
@@ -196,6 +198,7 @@ export class VocabQuiz
     {
         if(!this.element)
             return
+        clearTimeout(this.closeTimeout)
         this.element.classList.remove('is-open')
         this.asking = false
     }
@@ -206,7 +209,8 @@ export class VocabQuiz
         // bắt rời tay sang chuột thì phá nhịp chơi.
         window.addEventListener('keydown', (event) =>
         {
-            if(!this.asking)
+            // Đang gõ trong menu/hộp thoại thì phím số không phải câu trả lời
+            if(!this.asking || document.documentElement.matches('.input-filter-menu, .input-filter-modal'))
                 return
 
             const index = [ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].indexOf(event.code)

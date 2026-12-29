@@ -113,7 +113,7 @@ export const NGAY_14: NgayCauNen = {
   },
   viet: {
     y: [
-      'Kể chuyện quá khứ: **mọi động từ** đều ở quá khứ — đọc soát từng động từ một.',
+      'Kể chuyện quá khứ: **các động từ kể việc đã xảy ra** đều ở quá khứ — đọc soát từng động từ một. (Sau did / didn\'t và sau to thì giữ nguyên mẫu.)',
       'Dùng từ nối thời gian để câu chuyện trôi: **First, … Then, … After that, … Finally, …** (mỗi từ có dấu phẩy sau).',
       'Bất quy tắc: viết cặp **V – V2** ra lề vở mỗi khi gặp từ mới.',
     ],

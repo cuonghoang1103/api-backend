@@ -15,7 +15,7 @@ export const NGAY_24: NgayCauNen = {
     y: [
       'Tiếng Việt thêm "**phải không? / nhỉ? / đúng không?**" vào cuối. Tiếng Anh thêm **câu hỏi đuôi** = trợ động từ + đại từ, và **đảo dấu**: câu khẳng định ⇒ đuôi phủ định, câu phủ định ⇒ đuôi khẳng định.',
       'Chọn trợ động từ theo động từ chính: **be** ⇒ is/are/was · động từ thường ⇒ **do/does/did** · can, will, have ⇒ giữ nguyên: You **can** swim, **can\'t** you?',
-      'Trả lời ngắn = **Yes/No + chủ ngữ + trợ động từ**, KHÔNG lặp lại cả câu và KHÔNG chỉ nói "Yes": Do you like it? — **Yes, I do.** Have you finished? — **No, I haven\'t.**',
+      'Trả lời ngắn = **Yes/No + chủ ngữ + trợ động từ**, không cần lặp lại cả câu; chỉ nói "Yes" thì đúng nhưng nghe cụt: Do you like it? — **Yes, I do.** Have you finished? — **No, I haven\'t.**',
       'Đồng tình: "mình cũng vậy" = **So do I / So am I / Me too** · "mình cũng không" = **Neither do I / Me neither**.',
       'Đáp gọn ý kiến: **I think so** (mình nghĩ vậy) · **I don\'t think so** · **I hope so** · **I guess so**.',
     ],

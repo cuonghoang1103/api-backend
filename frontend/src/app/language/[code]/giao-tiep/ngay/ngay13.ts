@@ -456,7 +456,7 @@ export const NGAY_13: Lesson[] = [
           'Tìm điểm chung là cách nhanh nhất để người lạ thành đồng nghiệp. Mỗi lần nghe người kia kể, tự hỏi: **mình có gì giống không?** → "Oh, I\'m … **too**!"',
           '**also** còn nối thêm thông tin về chính mình: "I\'m on the Osaka project. I\'m **also** helping the QA team." (Không phải điểm chung, mà là "ngoài ra".)',
           'Đáp lại người khác bằng đủ câu thì tự nhiên hơn chỉ "Me too": "**My mum is also a teacher.**" cho người kia thêm một chi tiết để hỏi tiếp.',
-          '"**So do I / So am I**" phải đổi theo động từ của người kia: I love Đà Lạt. — **So do I.** · I\'m tired. — **So am I.** Chưa chắc thì "Me too" luôn đúng.',
+          '"**So do I / So am I**" phải đổi theo động từ của người kia: I love Đà Lạt. — **So do I.** · I\'m tired. — **So am I.** Chưa chắc thì nói "Me too" (sau câu phủ định thì "Me neither").',
         ],
       },
       {

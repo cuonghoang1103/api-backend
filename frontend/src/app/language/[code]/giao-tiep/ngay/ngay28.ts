@@ -462,7 +462,7 @@ export const NGAY_28: Lesson[] = [
           ['like, love, want', '❌ Thường không', "I've always loved maths. (~~I've been loving~~)"],
           ['be', '❌ Không (dùng been)', "I've been an intern here for three months."],
         ],
-        caption: "Động từ chỉ **trạng thái** (biết, có, thích, là) không dùng dạng -ing. Dùng hiện tại hoàn thành thường: I've known, I've had, I've been.",
+        caption: "Động từ chỉ **trạng thái** (biết, có, thích, là) thường không chia tiếp diễn (have been + V-ing). Dùng hiện tại hoàn thành thường: I've known, I've had, I've been.",
       },
       {
         t: 'rule',
@@ -501,7 +501,7 @@ export const NGAY_28: Lesson[] = [
         title: 'Người Việt hay nói sai — 9 lỗi thật khi nói về bản thân',
         items: [
           "~~I study here since 2022.~~ / ~~I am studying here since 2022.~~ → **I've been studying here since 2022.** Có since / for kéo tới nay thì dùng hiện tại hoàn thành (tiếp diễn).",
-          "~~I have been knowing him for two years.~~ → **I've known him for two years.** Động từ chỉ trạng thái (know, like, own, have nghĩa là \"có\") không dùng -ing. (have nghĩa là \"ăn, trải qua\" thì vẫn được: I'm having lunch.)",
+          "~~I have been knowing him for two years.~~ → **I've known him for two years.** Động từ chỉ trạng thái (know, like, own, have nghĩa là \"có\") thường không chia tiếp diễn. (have nghĩa là \"ăn, trải qua\" thì vẫn được: I'm having lunch.)",
           '~~I was born in 2004 in… In 2022 I entered university…~~ → mở bằng **hiện tại**: "At the moment I\'m in my final year…". Kể theo năm là đọc CV.',
           "~~I'm a fresher.~~ → **I'm a recent graduate. / a junior developer.** Ở Việt Nam \"fresher\" là người mới vào nghề; ở Anh, fresher là **sinh viên năm nhất**.",
           '~~My hobbies are reading books, listening to music and travelling.~~ → chọn **một** sở thích có chi tiết: "**I\'ve been getting into** street photography lately." Ba sở thích chung chung không ai nhớ.',
@@ -941,7 +941,7 @@ export const NGAY_28: Lesson[] = [
             q: 'Câu nào đúng?',
             options: ["I've been knowing Margot since March.", "I've known Margot since March.", 'I know Margot since March.', "I'm knowing Margot since March."],
             correct: 1,
-            why: "**know** là động từ trạng thái, không dùng -ing: I've known.",
+            why: "**know** là động từ trạng thái, không chia tiếp diễn: I've known.",
           },
           {
             q: 'Người tuyển dụng hỏi: "What are you hoping to do after you graduate?" Câu trả lời tự nhiên nhất:',

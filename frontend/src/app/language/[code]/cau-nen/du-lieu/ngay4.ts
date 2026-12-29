@@ -108,7 +108,7 @@ export const NGAY_4: NgayCauNen = {
   },
   viet: {
     y: [
-      'Mỗi câu một **động từ chính**. Viết xong, gạch chân chủ ngữ: là he/she/it/một người ⇒ kiểm tra **-s**.',
+      'Câu ngắn kiểu này chỉ có một **động từ chính**. Viết xong, gạch chân chủ ngữ: là he/she/it/một người ⇒ kiểm tra **-s**.',
       'Giờ giấc: **at** + giờ (at six, at 7:30) · thứ: **on** Monday · buổi: **in** the morning.',
       'Trạng từ tần suất đặt **giữa** chủ ngữ và động từ: I **often** cook.',
       'Cụm thời gian (every day, on weekends) thường đặt **cuối câu**.',

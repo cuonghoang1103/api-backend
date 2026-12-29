@@ -407,7 +407,7 @@ export const NGAY_13: Lesson[] = [
       {
         "t": "rule",
         "formula": "Can / Could I have + N, please? | I'd like + N. | How much is (số ít) / are (số nhiều)?",
-        "vi": "Khi gọi đồ ở căng-tin hay quán ăn, luôn dùng **Can I have…**, **Could I have…** hoặc **I'd like…** (= **I would like…**). Hỏi giá 1 thứ dùng **How much is**, nhiều thứ dùng **How much are**. Đọc tiền Việt theo công thức **số + thousand + dong** (ví dụ: 45,000 = **forty-five thousand dong**). Khi đưa đồ hoặc đưa tiền, nói **Here you are.** (Của bạn đây.)."
+        "vi": "Khi gọi đồ ở căng-tin hay quán ăn, hãy dùng **Can I have…**, **Could I have…** hoặc **I'd like…** (= **I would like…**). Hỏi giá 1 thứ dùng **How much is**, nhiều thứ dùng **How much are**. Đọc tiền Việt theo công thức **số + thousand + dong** (ví dụ: 45,000 = **forty-five thousand dong**). Khi đưa đồ hoặc đưa tiền, nói **Here you are.** (Của bạn đây.)."
       },
       {
         "t": "table",
@@ -455,7 +455,7 @@ export const NGAY_13: Lesson[] = [
         "items": [
           "Dùng ~~I want rice.~~ khi gọi món: nghe cộc lốc, thiếu lịch sự với nhân viên → sửa: ==I'd like rice, please.== hoặc ==Can I have rice, please?==",
           "Dùng ~~How much is these?~~: sai động từ to be vì **these** là số nhiều → sửa: ==How much are these?==",
-          "Nói ~~a water~~: sai vì **water** (nước), **tea** (trà), **coffee** (cà phê), **juice** (nước ép), **rice** (cơm), **bread** (bánh mì) không đếm từng cái được → sửa: ==a bottle of water== (một chai nước), ==a glass of water== (một ly nước) hoặc ==some water== (một chút nước)."
+          "Nói ~~a water~~: sai vì **water** (nước), **tea** (trà), **coffee** (cà phê), **juice** (nước ép), **rice** (cơm), **bread** (bánh mì) không đếm từng cái được → sửa: ==a bottle of water== (một chai nước), ==a glass of water== (một ly nước) hoặc ==some water== (một chút nước). Riêng khi gọi đồ uống ở quán, người bản xứ hay nói tắt **a coffee, two teas** (= một ly, hai ly); nghe thấy thì hiểu, còn mới học thì cứ nói đủ **a cup of coffee**."
         ]
       },
       {
@@ -988,7 +988,7 @@ export const NGAY_13: Lesson[] = [
           {
             "q": "Câu nào ĐÚNG ngữ pháp khi gọi nước uống?",
             "options": [
-              "I'd like a water, please.",
+              "I'd like bottle of water, please.",
               "I'd like a bottle of water, please.",
               "Can I have a waters, please?",
               "I'd like two water, please."

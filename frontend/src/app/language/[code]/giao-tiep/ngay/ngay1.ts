@@ -400,7 +400,7 @@ export const NGAY_1: Lesson[] = [
           },
           {
             formula: 'S + am / is / are + adj',
-            vi: 'Nói mình đang thế nào. Tiếng Việt không có "là", tiếng Anh bắt buộc có be.',
+            vi: 'Nói mình đang thế nào. Tiếng Việt không có "là", nhưng trước tính từ tiếng Anh cần be.',
             examples: [
               { en: "I'm a little nervous.", vi: 'Mình hơi hồi hộp.' },
               { en: "Everyone is really friendly.", vi: 'Mọi người rất thân thiện.' },

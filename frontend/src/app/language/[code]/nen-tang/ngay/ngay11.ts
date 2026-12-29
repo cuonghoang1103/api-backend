@@ -416,9 +416,9 @@ export const NGAY_11: Lesson[] = [
         "t": "note",
         "title": "4 lỗi sai người Việt rất hay nhầm",
         "items": [
-          "~~There have a printer in the office.~~ → **There is** a printer in the office. (Tiếng Việt dùng chữ \"có\" nên dễ dịch sang have, nhưng để tả \"ở đâu có vật gì\" bắt buộc dùng **There is / There are**.)",
+          "~~There have a printer in the office.~~ → **There is** a printer in the office. (Tiếng Việt dùng chữ \"có\" nên dễ dịch sang have, nhưng để tả \"ở đâu có vật gì\" thì dùng **There is / There are**. Muốn dùng have thì chủ ngữ phải là nơi đó: **The office has a printer.**)",
           "~~This are my books.~~ → **These are** my books. (**This / That** chỉ đi với số ít + **is**; số nhiều phải dùng **These / Those** + **are**.)",
-          "~~There is two meeting rooms.~~ → **There are** two meeting rooms. (Từ hai vật trở lên luôn dùng **There are** và thêm **-s** vào danh từ.)",
+          "~~There is two meeting rooms.~~ → **There are** two meeting rooms. (Nói hai vật trở lên như câu này thì dùng **There are** và thêm **-s** vào danh từ.)",
           "Phát âm: **this** /ðɪs/ (âm /ɪ/ ngắn, cuối /s/) khác **these** /ðiːz/ (âm /iː/ dài, cuối /z/); **that** /ðæt/ mở rộng miệng ở âm /æ/."
         ]
       },

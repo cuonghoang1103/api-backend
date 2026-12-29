@@ -12,9 +12,10 @@ export const NGAY_1: NgayCauNen = {
   mucTieu: 'Nói được "tôi là…", "cô ấy…", "chúng tôi…" với am / is / are và a / an — câu tiếng Anh đầu tiên không thiếu chữ.',
   bai: {
     y: [
-      'Tiếng Việt nói "Tôi sinh viên", "Cô ấy mệt" — không cần chữ "là". Tiếng Anh **bắt buộc** có động từ **be**: **am / is / are**. Câu không có động từ là câu sai.',
+      'Tiếng Việt nói "Tôi sinh viên", "Cô ấy mệt" — không cần chữ "là". Ở mẫu câu này, tiếng Anh dùng **be** (**am / is / are**) để nối chủ ngữ với **danh từ** (I\'m a student), **tính từ** (She\'s tired) hoặc **nơi chốn** (We\'re at home).',
+      'Câu đã có **động từ thường** (work, like, live…) thì **không thêm be**: I work. (không phải ~~I am work~~) — loại câu này học ở Ngày 4.',
       '**I → am** · **he / she / it / một người, một vật → is** · **you / we / they / nhiều người, nhiều vật → are**.',
-      'Danh từ **đếm được, số ít** phải có **a / an** đứng trước: a student, an engineer. **an** đứng trước ÂM nguyên âm (an apple, an hour) — tính theo âm đọc, không theo chữ cái.',
+      'Nói ai đó làm nghề gì, là gì: danh từ **đếm được, số ít** cần **a / an** đứng trước: a student, an engineer. (Đã có my, the… thì thôi a/an: She\'s **my** teacher.) **an** đứng trước ÂM nguyên âm (an apple, an hour) — tính theo âm đọc, không theo chữ cái.',
       'Tính từ (mệt, đói, bận) đứng sau be, **không** có a/an: I\'m tired. Nhưng khi có danh từ thì tính từ đứng **trước** danh từ: a **good** teacher — ngược hẳn tiếng Việt ("giáo viên giỏi").',
       'Phủ định: thêm **not** sau be (I\'m not tired). Câu hỏi: đưa be lên đầu (**Are** you a student?).',
       'Người Mỹ nói gần như luôn dùng dạng rút gọn: **I\'m, you\'re, he\'s, she\'s, it\'s, we\'re, they\'re**. Gõ dạng đầy đủ (I am) vẫn được chấm đúng.',
@@ -26,8 +27,8 @@ export const NGAY_1: NgayCauNen = {
       { mau: Q, vi: 'Câu hỏi: be lên đầu câu' },
     ],
     soSanh: [
-      { vi: 'Tôi là sinh viên.', tungChu: 'I student.', en: 'I\'m a student.', viSao: 'Thiếu động từ am và thiếu a — danh từ số ít đếm được luôn cần a/an.' },
-      { vi: 'Cô ấy mệt.', tungChu: 'She tired.', en: 'She\'s tired.', viSao: 'Tiếng Việt không cần "thì/là" trước tính từ; tiếng Anh phải có is.' },
+      { vi: 'Tôi là sinh viên.', tungChu: 'I student.', en: 'I\'m a student.', viSao: 'Thiếu am (nối "I" với danh từ) và thiếu a (danh từ số ít đếm được không đứng trơ một mình).' },
+      { vi: 'Cô ấy mệt.', tungChu: 'She tired.', en: 'She\'s tired.', viSao: 'Tiếng Việt không cần "thì/là" trước tính từ; tiếng Anh nối "she" với tính từ bằng is.' },
       { vi: 'Anh ấy là kỹ sư giỏi.', tungChu: 'He is engineer good.', en: 'He\'s a good engineer.', viSao: 'Tính từ (good) đứng TRƯỚC danh từ; và vì "good" đứng đầu nên dùng a, không phải an.' },
     ],
     viDu: [
@@ -37,7 +38,7 @@ export const NGAY_1: NgayCauNen = {
       { en: 'It\'s an old phone.', vi: 'Đó là một chiếc điện thoại cũ.' },
     ],
     meo: [
-      'Mỗi lần định nói tiếng Anh, tự hỏi: **động từ của câu này đâu?** Không thấy ⇒ thêm am/is/are.',
+      'Mỗi lần định nói tiếng Anh, tự hỏi: **động từ của câu này đâu?** Chưa có, và câu nói "là ai, thế nào, ở đâu" ⇒ thêm **am / is / are**. Đã có động từ thường (work, like…) ⇒ không thêm.',
       'Thấy danh từ số ít (student, doctor, phone) ⇒ tự hỏi: **a hay an?**',
     ],
   },
@@ -51,6 +52,15 @@ export const NGAY_1: NgayCauNen = {
         ['You · We · They · Lan and Nam · nhiều vật', '**are**', 'We are friends.', 'we\'re · they\'re'],
       ],
       caption: 'Tiếng Việt chỉ có một chữ "là" (và nhiều khi bỏ luôn). Tiếng Anh có ba dạng — nhìn chủ ngữ mà chọn.',
+    },
+    {
+      t: 'table', head: ['Sau chủ ngữ là…', 'Cần be?', 'Ví dụ'],
+      rows: [
+        ['danh từ (là ai, là gì)', '**có**', 'He **is** a doctor. — Anh ấy là bác sĩ.'],
+        ['tính từ (thế nào)', '**có**', 'She **is** tired. — Cô ấy mệt.'],
+        ['nơi chốn (ở đâu)', '**có**', 'They **are** at home. — Họ ở nhà.'],
+        ['động từ thường (làm gì)', '**không**', 'I work. — Tôi đi làm. (~~I am work~~)'],
+      ],
     },
     { t: 'h', text: '2. a hay an?' },
     {

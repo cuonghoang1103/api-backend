@@ -13,7 +13,7 @@ export const NGAY_5: NgayCauNen = {
   bai: {
     y: [
       'Hôm nay **không có khung mới** — ta ghép bốn khung của Ngày 1–4 vào một việc thật: **tự giới thiệu**.',
-      'Câu hỏi quan trọng nhất trước khi nói: câu này cần **be** (am/is/are) hay **động từ thường** (work, study, live)? **Không bao giờ cả hai**: ~~I am live~~.',
+      'Câu hỏi quan trọng nhất trước khi nói: câu này cần **be** (am/is/are) hay **động từ thường** (work, study, live)? **Không ghép be với động từ nguyên mẫu**: ~~I am live~~. (be + V-**ing** là mẫu khác, học ở Ngày 11.)',
       'Nói **là ai / thế nào / ở đâu** ⇒ be: I\'m a student. I\'m from Hanoi. My room is small.',
       'Nói **làm gì (thói quen)** ⇒ động từ thường: I study at FPT. My mom works at a hospital (**-s**!).',
       'Nói **"có …" ở đâu đó** ⇒ there is/are · nói **"của ai"** ⇒ my / your / Nam\'s đứng trước danh từ.',

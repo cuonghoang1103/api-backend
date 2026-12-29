@@ -26,7 +26,7 @@ export const NGAY_16: NgayCauNen = {
     soSanh: [
       { vi: 'Tôi sẽ gọi lại cho bạn.', tungChu: 'I will call back you.', en: 'I\'ll call you back.', viSao: 'Người (you) đứng giữa call và back.' },
       { vi: 'Năm sau tôi định đi thực tập.', tungChu: 'Next year I intend go intern.', en: 'I\'m going to do an internship next year.', viSao: '"định" (kế hoạch) = be going to; "đi thực tập" = do an internship.' },
-      { vi: 'Ngày mai tôi đi Đà Lạt.', tungChu: 'Tomorrow I go Da Lat.', en: 'I\'m going to Da Lat tomorrow.', viSao: 'Việc tương lai không dùng hiện tại đơn như tiếng Việt; dùng going to / tiếp diễn.' },
+      { vi: 'Ngày mai tôi đi Đà Lạt.', tungChu: 'Tomorrow I go Da Lat.', en: 'I\'m going to Da Lat tomorrow.', viSao: 'Kế hoạch của mình thì dùng going to / tiếp diễn, không để động từ trơn như tiếng Việt. (Lịch cố định của tàu xe, lớp học thì hiện tại đơn được: The train leaves at 7 tomorrow.)' },
     ],
     viDu: [
       { en: 'I\'ll call you back.', vi: 'Tôi sẽ gọi lại cho bạn.' },

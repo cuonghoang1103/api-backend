@@ -387,7 +387,7 @@ export const NGAY_26: Lesson[] = [
       { t: 'h', text: '3. 🧱 Câu này ghép thế nào' },
       {
         t: 'p',
-        text: 'Từ chuyển ý luôn đứng **đầu câu**, theo sau là **dấu phẩy** (khi viết) hoặc một **nhịp ngắt nhẹ** (khi nói). Khác nhau ở chỗ phía sau nó cần gì: một **danh từ** hay cả một **câu**.',
+        text: 'Từ chuyển ý hay đứng **đầu câu**, theo sau là **dấu phẩy** (khi viết) hoặc một **nhịp ngắt nhẹ** (khi nói). Khác nhau ở chỗ phía sau nó cần gì: một **danh từ** hay cả một **câu**.',
       },
       {
         t: 'patterns',

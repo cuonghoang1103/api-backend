@@ -477,7 +477,7 @@ export const NGAY_7: Lesson[] = [
           '~~I have it since two days.~~ → **I\'ve had it for two days.** **for** + bao lâu, **since** + từ mốc nào. "since two days" là lỗi kinh điển của người Việt lẫn người Pháp.',
           '~~I\'m cold~~ (ý là "bị cảm") → **I\'ve got a cold.** "I\'m cold" chỉ là "tôi thấy lạnh", người ta sẽ đưa bạn cái áo khoác.',
           '~~I go to hospital~~ (đau bụng, cảm cúm) → **I\'m going to see a doctor / the GP.** Ở Anh, Mỹ, Úc **hospital** là chuyện nặng: cấp cứu, mổ, nằm viện. Ai nghe bạn nói "I went to hospital" vì cảm cúm sẽ rất lo.',
-          '~~You must go to the doctor!~~ (khuyên bạn) → **You should see a doctor.** "must" là ra lệnh hoặc bắt buộc. Khuyên người khác thì dùng **should**.',
+          '~~You must go to the doctor!~~ (khuyên bạn) → **You should see a doctor.** "must" ở đây nghe như ra lệnh. Khuyên người khác thì dùng **should**.',
         ],
       },
 
@@ -779,7 +779,7 @@ export const NGAY_7: Lesson[] = [
             q: 'Đồng nghiệp ho liên tục ở bàn làm việc. Lời khuyên nào tự nhiên và vừa mức?',
             options: ['You must go home now!', 'Maybe you should go home and rest.', 'Go to hospital.', 'You are sick, go.'],
             correct: 1,
-            why: '**Maybe you should…** là lời khuyên mềm, hợp với đồng nghiệp. "must" là ra lệnh; "hospital" là chuyện nặng.',
+            why: '**Maybe you should…** là lời khuyên mềm, hợp với đồng nghiệp. "must" nghe như ra lệnh; "hospital" là chuyện nặng.',
           },
           {
             q: 'Dược sĩ hỏi: "How long have you had it?" Câu trả lời nào đúng?',

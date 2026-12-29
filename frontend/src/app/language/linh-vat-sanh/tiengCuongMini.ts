@@ -16,7 +16,7 @@ const PHIEN = 1; const duong = (id: string) => `/sounds/cuongmini/${id}.mp3?v=${
 
 /** Loa ở sảnh là loa chung của CuongMini: tắt ở đây thì cả web im, và ngược lại. */
 export const dangTat = tiengDangTat;
-export function datTat(tat: boolean) { datTiengTat(tat); if (tat) dung(); }
+export const datTat = datTiengTat;
 
 let the: HTMLAudioElement | null = null; let theNen: HTMLAudioElement | null = null; let lan = 0; let daCham = false;
 const may = () => { if (!the) { the = new Audio(); the.preload = 'auto'; } return the; }; const mayNen = () => { if (!theNen) { theNen = new Audio(); theNen.volume = 0.5; } return theNen; };
@@ -36,6 +36,9 @@ datTiengSanh(dangNoiThanhCau);
 /** Tiếng động của khoá nhỏ xuống khi câu thật sự ra loa: còn đang tải, hay chỉ là tệp im lặng để mở khoá, thì chưa. */
 themTiengRobot(() => !!the && phaThe(the) === 'phat' && !the.src.endsWith(IM_LANG) && !dangTat());
 let thoiCanh = () => {}; let haDan = 0; const thoiHa = () => { window.clearInterval(haDan); haDan = 0; };
+let baoThoi: (() => void) | null = null;
+/** Tắt ở nút nào, trong Cài đặt hay từ máy khác đồng bộ về cũng qua đây: im ngay, không nhỏ dần, và báo nơi gọi là đã thôi nói để chữ đi tiếp. */
+usePreferencesStore.subscribe((s, t) => { if (s.tiengRobot !== false || t.tiengRobot === false) return; const f = the && !the.paused ? baoThoi : null; theNen?.pause(); dung(); f?.(); });
 export function dung() { thoiHa(); thoiCanh(); lan += 1; if (the && !the.paused) the.pause(); }
 /** Dừng êm câu đang nói: nhỏ dần trong 120 ms rồi thôi, không cụp ngang. iPhone không cho trang chỉnh âm lượng thẻ audio, ở đó thì chỉ dừng. */
 export function dungEm() { if (!the || the.paused || haDan) return; lan += 1; haNhoRoiThoi(); }
@@ -55,7 +58,7 @@ export function keuThay() { const nay = Date.now(); if (!daCham || dangTat() || 
 export function phat(id: string | null, noi: (dangNoi: boolean) => void, nen?: string, cuThu = false): boolean {
   if (typeof window === 'undefined' || !(daCham || (cuThu && navigator.userActivation?.hasBeenActive)) || dangTat() || dangThuAm() || banTieng()) return false; thoiHa(); thoiCanh(); dungTieng();
   if (nen) { const n = mayNen(); n.src = duong(nen); void n.play().catch(() => undefined); }
-  if (!id) { dung(); return false; } const a = may(); lan += 1; const toi = lan; const xong = () => { if (toi === lan) { thoiCanh(); noi(false); } };
+  if (!id) { dung(); return false; } const a = may(); lan += 1; const toi = lan; const xong = () => { if (toi === lan) { thoiCanh(); noi(false); } }; baoThoi = () => noi(false);
   a.onplaying = () => { if (toi === lan) noi(true); }; a.onended = xong; a.onerror = xong; a.onpause = () => { if (a.ended || toi !== lan) return; xong(); };
   a.volume = doLon(); a.src = duong(id); void a.play().catch(xong); thoiCanh = khiBanTieng(haNhoRoiThoi); return true;
 }

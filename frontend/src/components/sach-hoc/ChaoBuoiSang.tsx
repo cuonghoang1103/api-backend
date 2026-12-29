@@ -126,7 +126,7 @@ export default function ChaoBuoiSang({ stage, nn, tenKhoa, xong, tong, baiTiep, 
   useEffect(() => {
     if (!cau.length) return undefined;
     stopAudio(); let henDong = 0;
-    const may = noiChao(cau, nn, { phat: (id, noi) => DA_THU[nn] && phat(id, noi, undefined, true), dung: dungNoi, hen: (f, ms) => window.setTimeout(f, ms), huy: (h) => window.clearTimeout(h as number), nay: () => Date.now() }, {
+    const may = noiChao(cau, nn, { phat: (id, noi) => DA_THU[nn] && phat(id, noi, undefined, true), dung: dungNoi, hen: (f, ms) => window.setTimeout(f, ms), huy: (h) => window.clearTimeout(h as number), nay: () => Date.now(), tat: dangTat }, {
       buoc: (i) => { window.clearTimeout(henDong); setBuoc(i); setCamXuc(i === 1 ? (chuoi && chuoi.chuoi > 0 ? 'tim' : 'vui') : i === 2 ? 'noi' : 'chao'); },
       xong: () => { henDong = window.setTimeout(() => dong(), 5000); },
     });

@@ -50,6 +50,7 @@ export function useCuongMiniSanh(tinhHinh: TinhHinhSanh | null, dangO?: () => Ti
     const nghi = nghiSanh(yen()); if (nghi !== null) hen(nghi); const P = { passive: true } as const; const DS = ['pointermove', 'pointerdown', 'keydown', 'scroll'] as const; DS.forEach((t) => window.addEventListener(t, cham, P)); return () => { window.clearTimeout(h); DS.forEach((t) => window.removeEventListener(t, cham)); };
   }, [cau, dangNoi, noiCau]);
 
-  const doiLoa = useCallback(() => { const m = !dangTat(); datTat(m); if (m) datDangNoi(false); else if (cau) noiCau(cau); }, [cau, noiCau]);
+  /** Bật lại thì không đọc câu cũ; câu sau của nhịp nói lúc rảnh sẽ có tiếng. */
+  const doiLoa = useCallback(() => { const m = !dangTat(); datTat(m); if (m) datDangNoi(false); }, []);
   return { cau, dangNoi, tat, coNhac, noi, noiCau, noiRanh, sangTiem, toiTiem, doiLoa, im: dung };
 }

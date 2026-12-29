@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web — Bấm tắt tiếng mà CuongMini vẫn nói nốt câu (TATNGAY2912)
+- **Triệu chứng:** Tắt tiếng ở con robot nổi hay trong Cài đặt lúc CuongMini đang chào thì nó nói hết câu mới im. Ở sảnh, bật lại thì nó đọc lại câu cũ.
+- **Nguyên nhân:** CuongMini có hai máy phát. Nút tắt chỉ dừng máy phát phản ứng, không biết thẻ audio của bảng chào và sảnh. Tắt bằng đường khác (đồng bộ từ máy khác) thì không máy nào dừng.
+- **Cách sửa (commit cùng mục này):** Mỗi máy phát tự nghe cài đặt `tiengRobot`, thấy tắt là im ngay và báo nơi gọi để chữ đi tiếp. Câu bị tắt giữa chừng thì chữ đứng đủ lâu để đọc rồi mới sang câu sau. Bật lại không đọc câu cũ. Bấm nút loa ở con nhỏ cũng không làm mất chữ của câu phản ứng.
+- **Ảnh hưởng:** Bảng chào khoá, sảnh ngoại ngữ, câu phản ứng ở mọi trang.
+- **Bài học:** Tắt tiếng là đổi trạng thái, nơi phát phải nghe trạng thái; đừng bắt từng nút nhớ gọi đủ các hàm dừng.
+
 ### 29/12/2026 — Web — Tiếng tàu vào ga đè lên lời chào của CuongMini (TIENGDONGNHUONG2912)
 - **Triệu chứng:** Mở khoá Nhật, tiếng tàu dài 2,7 giây kêu cùng 2,6 giây đầu của lời chào.
 - **Nguyên nhân:** Máy phát tiếng động chỉ nhường giọng đọc của bài và video. CuongMini nói bằng máy phát riêng, không ai báo.

@@ -49,6 +49,9 @@ async function keu(g: GiongRobot, t: TenTieng, to: number): Promise<boolean> {
 /** Dừng tiếng đang kêu và bỏ tiếng đang tải. */
 export function dungTieng(boTai = true): void { if (boTai) lan += 1; thoiCanh(); const ds = [phu, dang]; phu = dang = null; ds.forEach((s) => { try { s?.stop(); } catch { /* đã dừng */ } }); }
 
+/** Tắt ở nút nào, trong Cài đặt hay từ máy khác đồng bộ về: im ngay giữa câu, bỏ cả tệp đang tải. Bật lại không nói bù. */
+usePreferencesStore.subscribe((s, t) => { if (s.tiengRobot === false && t.tiengRobot !== false) dungTieng(); });
+
 /** Phát nối tiếp: tiếng cảm thán rồi câu nói. Tệp nào không tải được thì bỏ tệp đó. */
 async function keuChuoi(ds: Array<{ url: string; ten: TenTieng; g: GiongRobot; cach: 1 | 2; cau?: CauNoi }>, to: number, tre: number): Promise<void> {
   const c = moAm(); if (!c || to <= 0 || !ds.length) return; lan += 1; const toi = lan; window.clearTimeout(nguDi); const thuc = c.resume(); const hen = c.currentTime + tre;

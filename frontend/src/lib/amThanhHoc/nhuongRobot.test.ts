@@ -1,5 +1,5 @@
 /**
- * Tiếng động của khoá (tàu, tiếng nền, mưa) nhỏ xuống lúc CuongMini nói rồi trở lại đúng cỡ. Chạy máy phát thật trên Web Audio giả.
+ * Tiếng động của khoá (tàu, tiếng nền, mưa) nhỏ xuống lúc CuongMini nói rồi trở lại đúng cỡ; nút tắt CuongMini làm nó im ngay. Chạy máy phát thật trên Web Audio giả.
  * npx tsx --test frontend/src/lib/amThanhHoc/nhuongRobot.test.ts (tự chạy lại một lượt có alias @/).
  */
 import assert from 'node:assert/strict';
@@ -60,5 +60,21 @@ function chay() {
     const { batAmNen, tatAmNen, toAmNen } = await import('@/components/sach-hoc/vo/khung-canh/amNen'); const sanh = await import('@/app/language/linh-vat-sanh/tiengCuongMini'); const { usePreferencesStore } = await import('@/store/preferencesStore'); usePreferencesStore.setState({ tiengRobot: true });
     const truoc = tatCa.length; toAmNen(0.5); batAmNen('mua'); const ra = tatCa.slice(truoc).find((n) => n.kieu === 'gain')!.gain; await cho(700); assert.equal(ra.dich, 0.5);
     assert.ok(sanh.phat('chao-khoa/ja/chao-0', () => undefined, undefined, true)); loa[0].ra(); await cho(400); assert.equal(ra.dich, 0.06); sanh.dung(); await cho(1300); assert.equal(ra.dich, 0.5); tatAmNen();
+  });
+  it('bấm tắt ở đâu cũng im ngay giữa câu, chữ vẫn chạy đủ lâu để đọc; bật lại không đọc tiếp câu cũ', async () => {
+    const sanh = await import('@/app/language/linh-vat-sanh/tiengCuongMini'); const robot = await import('@/components/cuongmini/tieng/phatTieng'); const { usePreferencesStore } = await import('@/store/preferencesStore'); const { datTiengTat } = await import('@/components/cuongmini/tieng/useTiengRobot'); const { docBangMat, noiChao } = await import('@/components/sach-hoc/chaoNoi');
+    const kho = usePreferencesStore; const the = loa[0]; const nguon = () => tatCa.filter((n) => n.kieu === 'nguon' && n.onended).length;
+    for (const [ten, tat] of [['nút ở robot', () => datTiengTat(true)], ['Cài đặt', () => kho.getState().setTiengRobot(false)], ['máy khác đồng bộ về', () => kho.setState({ tiengRobot: false })]] as const) {
+      kho.setState({ tiengRobot: true }); await cho(5); const bao: boolean[] = []; the.readyState = 0; assert.ok(sanh.phat('chao-khoa/ja/chao-0', (x) => bao.push(x), 'cua-ja', true)); the.ra(); assert.equal(the.paused, false);
+      tat(); assert.equal(the.paused, true, `${ten}: bảng chào phải im ngay`); assert.ok(loa.every((l) => l.paused), `${ten}: cả tiếng nền đi kèm câu`); assert.deepEqual(bao, [true, false], `${ten}: báo thôi nói đúng một lần để chữ đi tiếp`);
+      kho.setState({ tiengRobot: true }); await cho(120); assert.equal(the.paused, true, `${ten}: bật lại không đọc nối`);
+      lech += 60_000; const truoc = nguon(); assert.ok(robot.phatPhanUng('dung', ['dung', 0])); await cho(50); assert.ok(nguon() > truoc); tat(); assert.equal(nguon(), truoc, `${ten}: câu phản ứng phải im ngay`);
+      kho.setState({ tiengRobot: true }); lech += 60_000; assert.ok(robot.phatPhanUng('dung', ['dung', 1])); tat(); await cho(50); assert.equal(nguon(), truoc, `${ten}: tệp đang tải dở thì bỏ`); kho.setState({ tiengRobot: true }); await cho(50); assert.equal(nguon(), truoc);
+    }
+    /* cả bảng chào: hai câu, câu đầu hai tệp; tắt giữa tệp đầu, bật lại ngay */
+    const cau = [{ noi: '一', nghia: 'một', tep: ['a', 'b'] }, { noi: '二', nghia: 'hai', tep: ['c'] }] as unknown as Parameters<typeof noiChao>[0]; const buoc: Array<[number, number]> = []; const tu = Date.now();
+    const m = noiChao(cau, 'ja', { phat: (id, noi) => sanh.phat(id, noi, undefined, true), dung: sanh.dung, hen: (f, ms) => setTimeout(f, ms), huy: (h) => clearTimeout(h as NodeJS.Timeout), nay: () => Date.now(), tat: sanh.dangTat }, { buoc: (i) => buoc.push([i, Date.now() - tu]), xong: () => undefined });
+    the.ra(); await cho(300); datTiengTat(true); assert.equal(the.paused, true); await cho(700); assert.equal(buoc.length, 1, 'chữ đứng đủ lâu để đọc'); datTiengTat(false); await cho(100); assert.equal(the.paused, true, 'không đọc nốt tệp sau của câu cũ');
+    await cho(docBangMat('ja', '一') - 1000); assert.deepEqual(buoc.map((x) => x[0]), [0, 1], 'chữ sang câu sau'); assert.match(the.src, /\/c\.mp3/, 'câu mới thì được nói'); m.thoi();
   });
 }

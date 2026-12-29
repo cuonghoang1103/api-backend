@@ -19,6 +19,8 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Flame, Play, X, Trophy } from 'lucide-react';
 import api from '@/lib/api';
 import { useManDay } from '@/components/cuongmini/nutNoiStore';
+import NutLoaRobot from '@/components/cuongmini/tieng/NutLoa';
+import { useTranslation } from '@/context/LocaleContext';
 import NhanVat3D, { type CamXuc } from './goi/NhanVat3D';
 import { dangTat, dung as dungNoi, phat } from '@/app/language/linh-vat-sanh/tiengCuongMini';
 import { NguonGiong } from '@/app/language/linh-vat-sanh/NguonGiong';
@@ -89,7 +91,7 @@ export default function ChaoBuoiSang({ stage, nn, tenKhoa, xong, tong, baiTiep, 
   onDong: () => void;
   onMoBai: (id: string) => void;
 }) {
-  const cx = useChu(); useManDay();
+  const cx = useChu(); useManDay(); const en = useTranslation().locale !== 'vi';
   const [chuoi, setChuoi] = useState<Chuoi | null>(null);
   const [camXuc, setCamXuc] = useState<CamXuc>('chao');
   const [buoc, setBuoc] = useState(0);
@@ -152,6 +154,7 @@ export default function ChaoBuoiSang({ stage, nn, tenKhoa, xong, tong, baiTiep, 
       <PhaoHoa ban={chuoi && chuoi.chuoi > 0 && buoc >= 1 ? 1 : 0} />
       <div className={s.chaoKhoi}>
         <button type="button" className={s.chaoDong} onClick={() => dong()} aria-label={cx.dong}><X size={18} /></button>
+        <NutLoaRobot en={en} lop={`${s.chaoDong} ${s.chaoLoa}`} co={18} />
         <div className={s.chaoNhanVat}><NhanVat3D camXuc={camXuc} mucRef={mucRef} phaoSaoKey={buoc >= 1 && chuoi?.chuoi ? 1 : 0} /></div>
         <div className={s.chaoNoiDung}>
           <p className={s.chaoKhoa}>{tenKhoa}</p>

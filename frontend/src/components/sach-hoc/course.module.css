@@ -1882,6 +1882,7 @@
 .chaoThuNho .chaoKhoi { transform: translate(42vw, 40vh) scale(0.08); opacity: 0; }
 .chaoDong { position: absolute; top: 14px; right: 14px; z-index: 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; color: #ddd6fe; background: rgba(255, 255, 255, 0.08); }
 .chaoDong:hover { background: rgba(255, 255, 255, 0.16); }
+.chaoLoa { right: auto; left: 14px; width: 44px; height: 44px; } /* góc trái, phía trên robot: góc phải là nút đóng và chữ */
 .chaoNhanVat { position: relative; height: 300px; }
 .chaoNoiDung { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .chaoKhoa { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #c4b5fd; }

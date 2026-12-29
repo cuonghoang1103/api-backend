@@ -2,6 +2,7 @@
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { gunzipSync } from 'node:zlib';
 import { CAN_SUA, docThamSo, suaCap } from './sua-cap-chu-han.mjs';
 
 const khop = (r, w) => Object.entries(w).every(([k, v]) => (v && typeof v === 'object' ? v.in.includes(r[k]) : r[k] === v));
@@ -74,4 +75,13 @@ test('tham số lạ hoặc id hỏng thì dừng, không chạy', () => {
   assert.throws(() => docThamSo(['--gi']));
   assert.throws(() => docThamSo(['--tieng', 'en']));
   assert.throws(() => docThamSo(['--hoan-tac', '--ghi']));
+});
+
+test('data/hanzi-levels.json.gz ghi đúng cấp mà script này đặt (lượt nạp sau không ghi ngược)', () => {
+  const d = JSON.parse(gunzipSync(readFileSync(new URL('../data/hanzi-levels.json.gz', import.meta.url))).toString('utf8'));
+  for (const [nn, ds] of Object.entries(CAN_SUA)) for (const [c, , dung] of ds) assert.equal(d[nn][c]?.lv, dung, `${nn} ${c}`);
+  assert.equal(d.ja['分'].lv, 'N5');
+  assert.equal(Object.keys(d.ja).length, 2212);
+  assert.equal(Object.keys(d.zh).length, 1800);
+  for (let i = 1; i <= 6; i++) assert.equal(Object.values(d.zh).filter((x) => x.lv === `HSK${i}`).length, 300, `HSK${i}`);
 });

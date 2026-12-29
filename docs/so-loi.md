@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web — bài học ngoại ngữ hiện nguyên ký hiệu `**…**` và `{漢字|かな}` ở tiêu đề, gợi ý, công thức (DAUSOAN2912)
+- **Triệu chứng:** khoảng một phần tư số bài Anh và Nhật có tiêu đề đoạn, dòng gợi ý phát âm hoặc công thức in cả dấu sao và ngoặc nhọn. Khung tóm tắt có hai biểu tượng 🎯.
+- **Nguyên nhân:** các ô này in thẳng chuỗi, không qua `Inline`. Người soạn vẫn dùng ký hiệu ở đó vì các ô khác hiểu được.
+- **Cách sửa (commit cùng mục này):** `ChuHan`, `ChuTho` hỏi `coDauSoan` (dauSoan.ts), có ký hiệu thì đưa qua `Inline`, chuỗi thường giữ y nguyên. Tiêu đề đã có 🎯 thì khung không thêm nữa.
+- **Ảnh hưởng:** mọi khoá dùng khung `sach-hoc`, kể cả bài Nhật đã lên web từ trước.
+- **Bài học:** mở máy từng bài rồi tìm ký hiệu thô trong chữ hiện ra. Soát dữ liệu hoặc mở vài trang mẫu không thấy lỗi này.
+
 ### 29/12/2026 — Web — điện thoại: CuongMini che nút tốc độ ở bài đọc, bài nghe, podcast; ô Học tiếp ghi "Bắt đầu: Bắt đầu:" (THANHNGHE2912)
 - **Triệu chứng:** ở màn hẹp, robot nổi nằm đúng trên nút chọn tốc độ của thanh "Nghe cả bài". Khoá tiếng Anh mới hiện "Bắt đầu: Bắt đầu: từ câu đơn…".
 - **Nguyên nhân:** thanh nghe dính đáy nhưng không báo cho robot như thanh đáy của trang học. Tên mục đã mở đầu bằng chính nhãn của nó.

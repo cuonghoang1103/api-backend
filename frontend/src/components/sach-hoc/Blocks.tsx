@@ -10,7 +10,7 @@ import { useBanNho } from './nhoBaiLam';
 import { useKieuTracNghiem, useTracNghiem, type KhoiMcq } from './tracNghiem';
 import { renderBlock2 } from './Blocks2';
 import { anhUrl } from './HinhSlide';
-import { ChuHan, CongThuc, NgatDong, OBangTrung, useTrungMoi } from './vo/khoiTrung';
+import { ChuHan, ChuTho, CongThuc, NgatDong, OBangTrung, useTrungMoi } from './vo/khoiTrung';
 import { cauDocDuoc, coSoRieng, tachBoSung } from './vo/chuBoSung';
 import s from './course.module.css';
 import { useChu } from './chu/useChu';
@@ -648,7 +648,7 @@ function Vocab({ b }: { b: Extract<Block, { t: 'vocab' }> }) {
 function renderBlock(b: Block, i: number, cx: Chu) {
         switch (b.t) {
           case 'h':
-            return <h2 key={i} className={s.h2}><span className={s.pill}>{b.text}</span></h2>;
+            return <h2 key={i} className={s.h2}><span className={s.pill}><ChuTho text={b.text} /></span></h2>;
           case 'p':
             return <p key={i} className={s.p}><ChuBoSung text={b.text} /></p>;
           case 'patterns':
@@ -718,7 +718,7 @@ function renderBlock(b: Block, i: number, cx: Chu) {
                 <details key={i} className={`${s.note} ${s.note_info} ${s.noteGon}`}>
                   <summary className={s.noteGonTom}>
                     <span className={s.noteIcon} aria-hidden>📌</span>
-                    <span className={s.noteTitle}>{b.title}</span>
+                    <span className={s.noteTitle}><ChuTho text={b.title} /></span>
                     <span className={s.noteGonGoi}>{cx.lamXongMo}</span>
                   </summary>
                   <ul className={s.noteList}>
@@ -762,7 +762,7 @@ function renderBlock(b: Block, i: number, cx: Chu) {
           case 'recap':
             return (
               <div key={i} className={s.recap}>
-                <div className={s.recapTitle}><span aria-hidden>🎯</span> {b.title ?? cx.tomTat}</div>
+                <div className={s.recapTitle}>{b.title?.startsWith('🎯') ? null : <><span aria-hidden>🎯</span> </>}<ChuTho text={b.title ?? cx.tomTat} /></div>
                 <ol className={s.recapList}>
                   {b.items.map((it, j) => <li key={j}><Inline text={it} /></li>)}
                 </ol>
@@ -772,7 +772,7 @@ function renderBlock(b: Block, i: number, cx: Chu) {
             return (
               <div key={i} className={s.rule}>
                 <span className={s.ruleTag}>{cx.congThuc1}</span>
-                <span className={`${s.formula} ${s.ruleFormula}`}><CongThuc text={b.formula}><Formula text={b.formula} /></CongThuc></span>
+                <span className={`${s.formula} ${s.ruleFormula}`}><CongThuc text={b.formula}>{b.formula.includes('{') ? <Inline text={b.formula} /> : <Formula text={b.formula} />}</CongThuc></span>
                 {b.vi && <span className={s.ruleVi}><Inline text={b.vi} /></span>}
               </div>
             );
@@ -836,7 +836,7 @@ export function Blocks({ blocks, framed = false, sauTieuDe, moc }: {
     if (!box) return;
     out.push(
       <section key={`box-${out.length}`} className={s.gbox}>
-        <div className={s.gboxTitle}>{box.title}</div>
+        <div className={s.gboxTitle}><ChuTho text={box.title} /></div>
         {box.items}
       </section>,
     );

@@ -27,7 +27,7 @@ import PhatAm from './PhatAm';
 import VietHanZh from './VietHanZh';
 import { HinhTu, Canh, BoSlide } from './HinhSlide';
 import { SoDo, HinhTask1 } from './SoDo';
-import { ChuHan, ConDau, LoaDoan, useTrungMoi } from './vo/khoiTrung';
+import { ChuHan, ChuTho, ConDau, LoaDoan, useTrungMoi } from './vo/khoiTrung';
 import s from './course.module.css';
 import { useChu } from './chu/useChu';
 import type { Chu } from './chu/chung';
@@ -408,7 +408,7 @@ function Chart({ b }: { b: Extract<Block, { t: 'chart' }> }) {
   const bw = ((W - L - R) / b.labels.length) * 0.7 / b.series.length;
   return (
     <figure className={s.chart}>
-      <figcaption className={s.chartTitle}>{b.title}</figcaption>
+      <figcaption className={s.chartTitle}><ChuTho text={b.title} /></figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} className={s.chartSvg} role="img" aria-label={b.title}>
         {ticks.map((t) => (
           <g key={t}>
@@ -704,7 +704,7 @@ function MoBai({ b }: { b: Extract<Block, { t: 'moBai' }> }) {
   if (!ds.length) return null;
   return (
     <div className={s.moBai}>
-      {b.title && <div className={s.moBaiTitle}>{b.title}</div>}
+      {b.title && <div className={s.moBaiTitle}><ChuTho text={b.title} /></div>}
       <div className={s.moBaiList}>
         {ds.map((x) => (
           <button key={x.id} type="button" className={s.moBaiBtn} onClick={() => window.dispatchEvent(new CustomEvent('sachhoc:mo-bai', { detail: x.id }))}>

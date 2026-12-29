@@ -185,7 +185,7 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
                   return (
                     <button key={q.id} type="button" className={s.checkRow} onClick={() => l && onOpen(l)}>
                       <span className="min-w-0 flex-1 text-left">
-                        {q.title}
+                        <Inline text={q.title} />
                         <span className={s.tocKind}>{cx.soCau(q.count)}</span>
                       </span>
                       <span className={sc == null ? s.muted : sc >= 80 ? s.good : s.bad} style={{ fontWeight: 600, fontSize: 14 }}>

@@ -212,7 +212,7 @@ export const NGAY_5: Lesson[] = [
         items: [
           { en: "~~Having analysed the data, the results were surprising.~~ → Having analysed the data, **the researchers** found the results surprising.", vi: "“results” không phân tích dữ liệu → chủ ngữ treo. Chủ ngữ mệnh đề chính phải là người làm việc analyse." },
           { en: "~~Walking through the old town, the buildings look neglected.~~ → Walking through the old town, **visitors** notice how neglected the buildings look.", vi: "Toà nhà không đi bộ." },
-          { en: "Prices rose sharply, **forcing** many families to cut back. (chủ ngữ ngầm của forcing = cả sự việc “prices rose”)", vi: "Phân từ cuối câu chỉ kết quả được phép lấy cả mệnh đề trước làm chủ ngữ ngầm — đây là ngoại lệ duy nhất, và rất hay dùng trong Task 1." },
+          { en: "Prices rose sharply, **forcing** many families to cut back. (chủ ngữ ngầm của forcing = cả sự việc “prices rose”)", vi: "Phân từ cuối câu chỉ kết quả được phép lấy cả mệnh đề trước làm chủ ngữ ngầm — đây là ngoại lệ hay gặp nhất, rất hay dùng trong Task 1. (Vài cụm cố định cũng được miễn: Generally speaking, … — Nói chung thì…)" },
           { en: "**Having been warned** twice, the company could not claim ignorance.", vi: "Bị động + xong trước → Having been + V3." },
         ],
       },
@@ -286,7 +286,7 @@ export const NGAY_5: Lesson[] = [
         t: "note",
         title: "⚠️ Bốn lỗi danh ngữ của người Việt",
         items: [
-          "~~The reason is because wages are low.~~ → The reason is **that** wages are low.",
+          "The reason is because wages are low (chỉ hợp văn nói) → bài viết: The reason is **that** wages are low.",
           "~~Nobody knows why did the project fail.~~ → Nobody knows why the project **failed**. (trật tự câu kể)",
           "~~Despite that funding has doubled…~~ → **Despite the fact that** funding has doubled… / **Although** funding has doubled…",
           "~~What the residents want are more buses.~~ → What the residents want **is** more buses. (What-clause làm chủ ngữ → số ít là chuẩn an toàn; “are” trước bổ ngữ số nhiều có gặp trong văn nói, nhưng trong bài thi dùng **is**)",

@@ -30,7 +30,7 @@ export const TRA_CONG_THUC_CHANG5: Block[] = [
       { formula: 'adv / adj / N + gạch nối + V-ing / V3 / adj + N', vi: 'Tính từ ghép.', examples: [{ en: 'a well-paid job · a fast-growing city · low-income families', vi: 'công việc lương cao · thành phố phát triển nhanh · gia đình thu nhập thấp' }] },
     ],
   },
-  { t: 'rule', formula: 'a / the + (số-N số ít) + adj + N số ít + N chính', vi: 'Mọi thứ đứng trước danh từ chính đều không thêm -s. Sở hữu của người dùng \'s: children\'s education.' },
+  { t: 'rule', formula: 'a / the + (số-N số ít) + adj + N số ít + N chính', vi: 'Từ bổ nghĩa đứng trước danh từ chính thường không thêm -s (trừ vài cụm: sports car, savings account). Sở hữu của người dùng \'s: children\'s education.' },
 
   { t: 'h', text: '3. (Ngày 25 · mục 4) Bổ nghĩa sau danh từ + chia động từ theo danh từ chính' },
   {

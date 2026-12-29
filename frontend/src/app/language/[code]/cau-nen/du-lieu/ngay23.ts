@@ -115,7 +115,7 @@ export const NGAY_23: NgayCauNen = {
     y: [
       'Viết đoạn văn bằng câu NỐI thay vì nhiều câu ngắn rời rạc: ~~I was tired. I went to bed.~~ → I was tired, **so** I went to bed.',
       'Dấu phẩy: đặt **trước so / but**; đặt **sau** vế If / When / Before / After khi vế đó đứng đầu câu.',
-      'Mỗi câu chỉ một từ nối chính — đừng chồng because + so, although + but.',
+      'Hai vế chỉ cần **một** từ nối — đừng chồng because + so, although + but.',
       'Soát thì: vế **if / when** nói về tương lai vẫn dùng **hiện tại đơn**.',
     ],
     chinhTa: ['~~becouse~~ / ~~beacause~~ → **because**', '~~untill~~ → **until**', '~~befor~~ → **before**', '~~If it will~~ → **If it** + hiện tại đơn'],

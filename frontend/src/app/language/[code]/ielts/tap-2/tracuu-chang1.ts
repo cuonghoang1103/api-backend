@@ -23,7 +23,7 @@ export const TRA_CONG_THUC_CHANG1: Block[] = [
   {
     t: 'rule',
     formula: 'the + N đã xác định · a / an + N đếm được số ít (lần đầu, nghề) · Ø + N số nhiều / không đếm được nói chung',
-    vi: 'Chữ "những, các, sự, việc" của tiếng Việt KHÔNG dịch thành the. Danh từ đếm được số ít không bao giờ đứng trần.',
+    vi: 'Chữ "những, các, sự, việc" của tiếng Việt KHÔNG dịch thành the. Danh từ đếm được số ít không đứng trần, trừ cụm cố định (by bus, go to school).',
   },
 
   { t: 'h', text: '2. Mạo từ với địa danh (Ngày 1 · mục 5)' },

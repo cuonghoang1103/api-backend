@@ -211,23 +211,23 @@
       "ai": "S",
       "t": "そうそう。それから、毎週金曜日にリリースがあるので、木曜日までにレビューを終わらせてね。",
       "doc": "そうそう。それから、まいしゅうきんようびにリリースがあるので、もくようびまでにレビューをおわらせてね。",
-      "v": "Đúng rồi. Còn nữa, thứ Sáu hằng tuần có release, nên nhớ xong review trước thứ Năm nhé.",
+      "v": "Đúng rồi. Còn nữa, thứ Sáu hằng tuần có release, nên nhớ xong review chậm nhất là thứ Năm nhé.",
       "khac": [
         {
           "kieu": "lịch sự",
           "t": "毎週金曜日にリリースがありますので、木曜日までにレビューを終わらせてください。",
           "doc": "まいしゅうきんようびにリリースがありますので、もくようびまでにレビューをおわらせてください。",
-          "v": "Thứ Sáu hằng tuần có release, nên xin hãy hoàn thành review trước thứ Năm.",
+          "v": "Thứ Sáu hằng tuần có release, nên xin hãy hoàn thành review chậm nhất là thứ Năm.",
           "ghiChu": "nói với người mới không thân, hoặc cấp trên"
         }
       ],
       "np": [
         {
           "mau": "〜までに",
-          "giai": "Hạn chót: phải xong trước (hoặc đúng) thời điểm đó. Khác 〜まで = làm liên tục cho tới thời điểm đó.",
+          "giai": "Hạn chót: chậm nhất là thời điểm đó phải xong. Khác 〜まで = làm liên tục cho tới thời điểm đó.",
           "vd": "金曜日までに出してください。",
           "vdDoc": "きんようびまでにだしてください。",
-          "vdV": "Hãy nộp trước thứ Sáu."
+          "vdV": "Hãy nộp chậm nhất là thứ Sáu."
         }
       ]
     },
@@ -409,7 +409,7 @@
     "Tự giới thiệu ở công ty: はじめまして → 〈nơi đến〉から来た〈tên〉と申します → kinh nghiệm (〜ていました) → どうぞよろしくお願いいたします.",
     "Từ IT viết bằng katakana và đọc theo kiểu Nhật: サーバー, バグ, チケット, リリース, レビュー. Nói đúng âm Nhật thì người Nhật nghe dễ hơn nói kiểu tiếng Anh.",
     "テスト環境 (môi trường test) ↔ 本番環境 (production). 本番 vốn nghĩa là \"buổi diễn chính thức\".",
-    "〜までに = hạn chót (trước thời điểm đó); 〜まで = suốt cho tới thời điểm đó: 五時まで働く ↔ 五時までに出す."
+    "〜までに = hạn chót (chậm nhất là thời điểm đó); 〜まで = suốt cho tới thời điểm đó: 五時まで働く ↔ 五時までに出す."
   ],
   "cauHoi": [
     {
@@ -435,7 +435,7 @@
       "giai": "「バグが見つかったら、まずチケットを作ってください」."
     },
     {
-      "hoi": "Vì sao phải xong review trước thứ Năm?",
+      "hoi": "Vì sao phải xong review chậm nhất là thứ Năm?",
       "chon": [
         "Vì thứ Sáu hằng tuần có release",
         "Vì thứ Năm có họp",

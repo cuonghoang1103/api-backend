@@ -119,7 +119,7 @@ export const NGAY_21: Lesson[] = [
           "Dùng V-ing thay danh từ gốc: ~~the increasing of prices~~ → **the increase in prices**; ~~the developing of technology~~ → **the development of technology**. Có danh từ gốc thì dùng danh từ gốc.",
           "Quên đổi trạng từ: ~~the rapidly growth~~ → **the rapid growth**.",
           "Động từ chia theo danh từ đứng gần: ~~The growth of cities **have** created…~~ → **The growth** of cities **has** created… (chủ ngữ thật là growth).",
-          "Mất mạo từ: ~~Rise in prices led to…~~ → **The / A** rise in prices led to… (danh từ đếm được số ít luôn cần mạo từ).",
+          "Mất mạo từ: ~~Rise in prices led to…~~ → **The / A** rise in prices led to… (danh từ đếm được số ít cần a / the, hoặc this, its…).",
           "Sai giới từ: ~~a rise of prices~~ (of chỉ dùng với con số: a rise **of 5%**) · ~~the reason of~~ → the reason **for** · ~~solution of~~ → a solution **to**.",
           "Giữ nguyên because sau khi đã danh hoá: ~~Because the rise in prices, …~~ → **Because of / Owing to** the rise in prices, …",
         ],
@@ -304,7 +304,7 @@ export const NGAY_21: Lesson[] = [
           { label: "4", text: "A high street is not only a place to shop; it's cafés and markets are where neighbours meet." },
           { label: "5", text: "Local councils should therefore find out why shops are leaving and cut down on the taxes that small businesses pay." },
           { label: "6", text: "Having reduced these costs, empty buildings could then be turned into libraries, clinics or studios." },
-          { label: "7", text: "Such measures would not reverse the trend, but they would make a solution for the problem of empty streets more likely." },
+          { label: "7", text: "Such measures would not reverse the trend, but they would make a solution about the problem of empty streets more likely." },
         ],
       },
       {
@@ -324,7 +324,7 @@ export const NGAY_21: Lesson[] = [
           { q: "Câu 5: should therefore [find out] why shops are leaving (một từ)", answers: ["establish", "investigate", "determine", "discover"], hint: "Lượt 5 — register: find out → establish / investigate / determine." },
           { q: "Câu 5: and [cut down on] the taxes (một từ)", answers: ["reduce", "lower", "cut"], hint: "Lượt 5 — register: cut down on → reduce / lower." },
           { q: "Câu 6: [Having reduced these costs, empty buildings could then be turned] into libraries — viết lại bắt đầu bằng “Once these costs have been reduced,”", answers: ["Once these costs have been reduced, empty buildings could then be turned", "Once these costs have been reduced, empty buildings could be turned"], hint: "Lượt 4 — dangling modifier: người giảm chi phí là hội đồng, không phải toà nhà. Đổi cụm V-ing thành mệnh đề bị động." },
-          { q: "Câu 7: [make a solution for] the problem", answers: ["make a solution to"], hint: "Lượt 2 — a solution TO a problem." },
+          { q: "Câu 7: [make a solution about] the problem", answers: ["make a solution to", "make a solution for"], hint: "Lượt 2 — a solution TO a problem (for cũng gặp, to chuẩn hơn)." },
         ],
       },
 

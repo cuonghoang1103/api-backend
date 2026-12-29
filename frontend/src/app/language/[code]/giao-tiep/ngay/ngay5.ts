@@ -480,7 +480,7 @@ export const NGAY_5: Lesson[] = [
         title: 'Nối câu hôm nay: or · than · instead of',
         items: [
           '**or** đưa lựa chọn: "Do you want a contract **or** pay as you go?" · "Is that per month **or** in total?" Ngữ điệu lên ở lựa chọn đầu, xuống ở lựa chọn cuối.',
-          '**than** nối hai vế so sánh: "This one is cheaper **than** that one." Đã có than thì bắt buộc có -er hoặc more đi trước.',
+          '**than** nối hai vế so sánh: "This one is cheaper **than** that one." Có than thì tính từ đứng trước phải ở dạng so sánh: **-er**, **more**, **less** hoặc **better / worse**.',
           '**instead of** = thay vì: "Sixty-five **instead of** seventy-nine." · "Can I have a refund **instead of** store credit?"',
           'Ôn lại **but** (Ngày 3): "It\'s cheaper, **but** it isn\'t as warm."',
         ],

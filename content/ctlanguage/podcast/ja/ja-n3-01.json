@@ -63,7 +63,10 @@
         },
         {
           "mau": "A も B も",
-          "giai": "Cả A lẫn B: 壁も床も薄い = cả tường lẫn sàn đều mỏng."
+          "giai": "Cả A lẫn B: 壁も床も薄い = cả tường lẫn sàn đều mỏng.",
+          "vd": "私は肉も魚も好きです。",
+          "vdDoc": "わたしはにくもさかなもすきです。",
+          "vdV": "Tôi thích cả thịt lẫn cá."
         }
       ]
     },
@@ -171,10 +174,10 @@
         },
         {
           "mau": "V なきゃいけない",
-          "giai": "Văn nói của 〜なければいけない: phải ….",
-          "vd": "もう帰らなきゃ。",
-          "vdDoc": "もうかえらなきゃ。",
-          "vdV": "Phải về thôi."
+          "giai": "Văn nói của 〜なければいけない: phải …. Nói gọn nữa thì bỏ いけない: もう帰らなきゃ (phải về thôi).",
+          "vd": "明日は早く起きなきゃいけない。",
+          "vdDoc": "あしたははやくおきなきゃいけない。",
+          "vdV": "Mai tôi phải dậy sớm."
         }
       ]
     },

@@ -100,3 +100,5 @@ Thêm `case N` vào `bai/index.ts` cho mỗi bài mới.
 | Bài | Trạng thái |
 |---|---|
 | 0–5 | đợt 1 (05/10/2026) |
+| 6–8 | đợt 2 (29/12/2026) |
+| 9–11 | đợt 3 (29/12/2026), Bài 10 có Kiểm tra chặng 2 |

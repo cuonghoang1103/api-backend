@@ -225,7 +225,7 @@ export const TRA_CONG_THUC_CHANG3: Block[] = [
       ["3", "tưởng tượng, trái quá khứ", "had + V3", "would / could / might + have + V3", "If the city **had built** a metro, traffic **would have improved**."],
     ],
   },
-  { t: "rule", formula: "If + S + V-ed / were, S + would / could / might + V", vi: "Loại 2: tưởng tượng trái với hiện tại hoặc khó xảy ra. Mệnh đề if không bao giờ có would." },
+  { t: "rule", formula: "If + S + V-ed / were, S + would / could / might + V", vi: "Loại 2: tưởng tượng trái với hiện tại hoặc khó xảy ra. Ở loại 2, would chỉ đứng ở vế chính, không đứng trong vế if." },
   { t: "rule", formula: "If + S + had (not) + V3, S + would / could / might + have + V3", vi: "Loại 3: tưởng tượng trái với một việc đã xong trong quá khứ — nuối tiếc, phê bình, phân tích nguyên nhân." },
 
   { t: "h", text: "(Ngày 15 · Ngữ pháp mục 4) wish / if only" },

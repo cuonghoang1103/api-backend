@@ -76,7 +76,7 @@ const T2D3_GRAMMAR: Lesson = {
       t: 'note',
       title: 'Người Việt hay nhầm',
       items: [
-        '**by** ≠ **until**: "Nộp bài **trước thứ Sáu**" → hand it in **by** Friday (một hành động, hạn chót). "Ở đây **đến thứ Sáu**" → stay here **until** Friday (kéo dài).',
+        '**by** ≠ **until**: "Nộp bài **chậm nhất là thứ Sáu**" → hand it in **by** Friday (một hành động, hạn chót; nộp đúng thứ Sáu vẫn kịp). "Ở đây **đến thứ Sáu**" → stay here **until** Friday (kéo dài).',
         '**for** ≠ **during**: **for** trả lời "bao lâu?" (for two hours); **during** trả lời "khi nào?" (during the meeting). ~~during two hours~~ là sai.',
         '**in ten minutes** = **mười phút nữa** (không phải "trong vòng mười phút" — đó là **within** ten minutes).',
         'Ngày tháng: **on** 21 March (Anh: on the twenty-first of March) — ~~in 21 March~~.',
@@ -162,7 +162,7 @@ const T2D3_GRAMMAR: Lesson = {
     { t: 'h', text: '3. Giới từ chuyển động' },
     {
       t: 'p',
-      text: 'Giới từ chuyển động trả lời câu hỏi "**đi về đâu / đi qua đâu?**", luôn đi với động từ chuyển động: go, walk, drive, run, come, cross… Đây là ngôn ngữ của **chỉ đường** (Listening Part 2 bản đồ, Ngày 7) và **Task 1 bản đồ** (Ngày 22).',
+      text: 'Giới từ chuyển động trả lời câu hỏi "**đi về đâu / đi qua đâu?**", nên hay đi với động từ chuyển động: go, walk, drive, run, come, cross… Đây là ngôn ngữ của **chỉ đường** (Listening Part 2 bản đồ, Ngày 7) và **Task 1 bản đồ** (Ngày 22).',
     },
     {
       t: 'table',
@@ -259,7 +259,7 @@ const T2D3_GRAMMAR: Lesson = {
         '~~depend in~~ / ~~depend of~~ → **depend on** ("phụ thuộc **vào**" — dịch "vào" thành in là sai).',
         '~~discuss about~~ → **discuss** sth (không giới từ). Nhưng **a discussion about** sth (danh từ có about).',
         '~~married with~~ → **married to** sb. ~~different with~~ → **different from**.',
-        '~~the impact to~~ → **the impact on**. ~~the reason of~~ → **the reason for**. ~~the solution for~~ → **the solution to**.',
+        '~~the impact to~~ → **the impact on**. ~~the reason of~~ → **the reason for**. Nên viết **the solution to** the problem; the solution for the problem cũng gặp, nhưng ít trang trọng hơn. Trước **người** thì dùng for: a solution **for** small farmers (giải pháp cho nông dân nhỏ).',
         'Sau giới từ dùng V-ing: ~~interested in learn~~ → interested in **learning**.',
       ],
     },

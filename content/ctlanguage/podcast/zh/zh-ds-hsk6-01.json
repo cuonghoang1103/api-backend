@@ -1,0 +1,555 @@
+{
+  "id": "zh-ds-hsk6-01",
+  "nn": "zh",
+  "danhMuc": "doi-song",
+  "cap": "HSK6",
+  "so": 1,
+  "tieuDe": "报喜不报忧",
+  "tieuDeViet": "Chỉ kể chuyện vui, giấu chuyện buồn",
+  "moTa": "Mẫn gọi về nhà, bố khoe vừa ăn hai bát thịt kho. Nhưng sau lưng ông có tiếng ai đó gọi \"giường ba mươi hai thay thuốc\". Một cuộc điện thoại mà cả hai bố con đều đang giấu nhau, và vì sao giấu để khỏi lo lại khiến người ta lo hơn. Khẩu ngữ gia đình HSK6: 未免, 犯不着, 难怪, 反倒, 顶多, 与其…不如…, 免得.",
+  "chuDe": "Bố mẹ và con cái",
+  "bieuTuong": "phone.fill",
+  "nguoi": [
+    {
+      "ma": "F",
+      "ten": "Lão Chu",
+      "giong": "zh-nam",
+      "vai": "người bố ở quê"
+    },
+    {
+      "ma": "D",
+      "ten": "Chu Mẫn",
+      "giong": "zh-nu",
+      "vai": "con gái làm việc xa nhà"
+    }
+  ],
+  "loi": [
+    {
+      "ai": "D",
+      "t": "爸，吃饭了吗？",
+      "doc": "Bà, chī fàn le ma?",
+      "v": "Bố ơi, bố ăn cơm chưa?"
+    },
+    {
+      "ai": "F",
+      "t": "吃了吃了。你妈做的红烧肉，我吃了两大碗。你呢，这么晚了还没下班？",
+      "doc": "Chī le chī le. Nǐ mā zuò de hóngshāoròu, wǒ chī le liǎng dà wǎn. Nǐ ne, zhème wǎn le hái méi xiàbān?",
+      "v": "Ăn rồi, ăn rồi. Thịt kho mẹ con nấu, bố chén hai bát to. Còn con, muộn thế này chưa tan làm à?"
+    },
+    {
+      "ai": "D",
+      "t": "嗯……今天走得早，已经到家了。",
+      "doc": "Ǹg…… jīntiān zǒu de zǎo, yǐjīng dào jiā le.",
+      "v": "Dạ… hôm nay con về sớm, tới nhà rồi ạ."
+    },
+    {
+      "ai": "F",
+      "t": "走得早？你们公司不是一向拖到八九点吗？",
+      "doc": "Zǒu de zǎo? Nǐmen gōngsī bú shì yíxiàng tuō dào bā jiǔ diǎn ma?",
+      "v": "Về sớm? Công ty con xưa nay toàn kéo tới tám chín giờ cơ mà?",
+      "np": [
+        {
+          "mau": "一向 + V",
+          "giai": "一向 = xưa nay vẫn, trước giờ luôn (thói quen, tính cách kéo dài tới nay).",
+          "vd": "他一向不喜欢迟到。",
+          "vdDoc": "Tā yíxiàng bù xǐhuan chídào.",
+          "vdV": "Anh ấy xưa nay không thích đến muộn."
+        }
+      ]
+    },
+    {
+      "ai": "D",
+      "t": "最近项目刚结束，比较清闲。对了，我妈呢？怎么不见她说话？",
+      "doc": "Zuìjìn xiàngmù gāng jiéshù, bǐjiào qīngxián. Duì le, wǒ mā ne? Zěnme bú jiàn tā shuōhuà?",
+      "v": "Dạo này dự án vừa xong nên con khá rảnh. À, mẹ đâu bố? Sao không thấy mẹ nói gì?"
+    },
+    {
+      "ai": "F",
+      "t": "你妈……去邻居家串门了。",
+      "doc": "Nǐ mā…… qù línjū jiā chuànmén le.",
+      "v": "Mẹ con… sang hàng xóm chơi rồi."
+    },
+    {
+      "ai": "D",
+      "t": "都九点半了，还串门？爸，您那边怎么这么吵？好像有人在喊几号几号的。",
+      "doc": "Dōu jiǔ diǎn bàn le, hái chuànmén? Bà, nín nàbiān zěnme zhème chǎo? Hǎoxiàng yǒu rén zài hǎn jǐ hào jǐ hào de.",
+      "v": "Chín rưỡi rồi mà còn sang chơi? Bố ơi, sao bên bố ồn thế? Hình như có ai đang gọi số mấy số mấy ấy."
+    },
+    {
+      "ai": "F",
+      "t": "电视，是电视。",
+      "doc": "Diànshì, shì diànshì.",
+      "v": "Ti vi, ti vi đấy."
+    },
+    {
+      "ai": "D",
+      "t": "电视里喊“三十二床该换药了”？",
+      "doc": "Diànshì li hǎn “sānshí'èr chuáng gāi huàn yào le”?",
+      "v": "Ti vi gọi \"giường ba mươi hai tới giờ thay thuốc\" ạ?"
+    },
+    {
+      "ai": "F",
+      "t": "……现在的电视剧，拍得未免也太真实了。",
+      "doc": "…… Xiànzài de diànshìjù, pāi de wèimiǎn yě tài zhēnshí le.",
+      "v": "…Phim truyền hình bây giờ quay thật quá mức nhỉ.",
+      "np": [
+        {
+          "mau": "未免 + (也) 太……",
+          "giai": "未免 = e là hơi…, có phần quá: chê nhẹ một việc quá mức.",
+          "vd": "你这样说，未免太不客气了。",
+          "vdDoc": "Nǐ zhèyàng shuō, wèimiǎn tài bú kèqi le.",
+          "vdV": "Anh nói thế e là hơi quá lời."
+        }
+      ]
+    },
+    {
+      "ai": "D",
+      "t": "爸！您在医院？到底是您还是我妈？",
+      "doc": "Bà! Nín zài yīyuàn? Dàodǐ shì nín háishi wǒ mā?",
+      "v": "Bố! Bố đang ở bệnh viện à? Rốt cuộc là bố hay mẹ?"
+    },
+    {
+      "ai": "F",
+      "t": "你别急，是我。小手术，胆囊里长了几块石头，昨天上午取出来的。医生说再住两天就能回家。",
+      "doc": "Nǐ bié jí, shì wǒ. Xiǎo shǒushù, dǎnnáng li zhǎng le jǐ kuài shítou, zuótiān shàngwǔ qǔ chūlai de. Yīshēng shuō zài zhù liǎng tiān jiù néng huí jiā.",
+      "v": "Con đừng cuống, là bố. Mổ nhỏ thôi, túi mật có mấy viên sỏi, sáng hôm qua lấy ra rồi. Bác sĩ bảo nằm hai hôm nữa là về được."
+    },
+    {
+      "ai": "D",
+      "t": "昨天上午动的手术，今天您还跟我说吃了两大碗红烧肉？",
+      "doc": "Zuótiān shàngwǔ dòng de shǒushù, jīntiān nín hái gēn wǒ shuō chī le liǎng dà wǎn hóngshāoròu?",
+      "v": "Sáng hôm qua mổ mà hôm nay bố còn bảo con là ăn hai bát to thịt kho?"
+    },
+    {
+      "ai": "F",
+      "t": "红烧肉是上个礼拜吃的，也不算骗你。",
+      "doc": "Hóngshāoròu shì shàng ge lǐbài chī de, yě bú suàn piàn nǐ.",
+      "v": "Thịt kho là ăn tuần trước, cũng không tính là lừa con."
+    },
+    {
+      "ai": "D",
+      "t": "您怎么不早说呢？我好歹可以请假回去。",
+      "doc": "Nín zěnme bù zǎo shuō ne? Wǒ hǎodǎi kěyǐ qǐngjià huíqu.",
+      "v": "Sao bố không nói sớm? Dù sao con cũng xin nghỉ về được mà.",
+      "khac": [
+        {
+          "kieu": "mềm mỏng",
+          "t": "您要是早点儿告诉我，我就能回去陪您了。",
+          "doc": "Nín yàoshi zǎodiǎnr gàosu wǒ, wǒ jiù néng huíqu péi nín le.",
+          "v": "Giá bố báo con sớm một chút thì con đã về với bố được rồi."
+        }
+      ],
+      "np": [
+        {
+          "mau": "好歹 + V",
+          "giai": "好歹 = dù gì thì cũng, ít ra cũng (mức tối thiểu).",
+          "vd": "你好歹吃一点儿再走。",
+          "vdDoc": "Nǐ hǎodǎi chī yìdiǎnr zài zǒu.",
+          "vdV": "Dù gì con cũng ăn một chút rồi hẵng đi."
+        }
+      ]
+    },
+    {
+      "ai": "F",
+      "t": "就是怕你请假，才没说。你一个人在外面打拼，犯不着为这点儿小事来回折腾。",
+      "doc": "Jiùshì pà nǐ qǐngjià, cái méi shuō. Nǐ yí ge rén zài wàimiàn dǎpīn, fànbuzháo wèi zhè diǎnr xiǎoshì láihuí zhēteng.",
+      "v": "Chính vì sợ con xin nghỉ nên bố mới không nói. Con một mình bươn chải bên ngoài, việc gì phải chạy đi chạy lại vì chút chuyện cỏn con này.",
+      "np": [
+        {
+          "mau": "犯不着 + V",
+          "giai": "犯不着 = không đáng, việc gì phải… (khẩu ngữ; trái nghĩa: 犯得着).",
+          "vd": "犯不着为这种人生气。",
+          "vdDoc": "Fànbuzháo wèi zhè zhǒng rén shēngqì.",
+          "vdV": "Không đáng phải tức giận vì loại người đó."
+        }
+      ]
+    },
+    {
+      "ai": "D",
+      "t": "开刀还叫小事？要不是我听见护士喊，您打算瞒到什么时候？",
+      "doc": "Kāidāo hái jiào xiǎoshì? Yào bú shì wǒ tīngjiàn hùshi hǎn, nín dǎsuan mán dào shénme shíhou?",
+      "v": "Mổ xẻ mà gọi là chuyện nhỏ? Nếu con không nghe thấy y tá gọi thì bố định giấu tới bao giờ?",
+      "np": [
+        {
+          "mau": "要不是……，……",
+          "giai": "Nếu không phải vì… thì (kết quả trái với thực tế).",
+          "vd": "要不是你提醒我，我就忘了。",
+          "vdDoc": "Yào bú shì nǐ tíxǐng wǒ, wǒ jiù wàng le.",
+          "vdV": "Nếu bạn không nhắc thì tôi quên mất rồi."
+        }
+      ]
+    },
+    {
+      "ai": "F",
+      "t": "瞒到出院。你妈的意思是，等你过年回来，再当笑话讲给你听。",
+      "doc": "Mán dào chūyuàn. Nǐ mā de yìsi shì, děng nǐ guònián huílai, zài dàng xiàohua jiǎng gěi nǐ tīng.",
+      "v": "Giấu tới lúc ra viện. Ý mẹ con là đợi Tết con về rồi kể cho con nghe như chuyện cười."
+    },
+    {
+      "ai": "D",
+      "t": "难怪她这几天总说信号不好，没说两句就要挂电话。她那个人，一撒谎就结巴。",
+      "doc": "Nánguài tā zhè jǐ tiān zǒng shuō xìnhào bù hǎo, méi shuō liǎng jù jiù yào guà diànhuà. Tā nàge rén, yì sāhuǎng jiù jiēba.",
+      "v": "Thảo nào mấy hôm nay mẹ cứ kêu sóng kém, chưa nói được hai câu đã đòi cúp máy. Mẹ thì hễ nói dối là lắp bắp ngay.",
+      "np": [
+        {
+          "mau": "难怪……",
+          "giai": "难怪 = thảo nào, hèn gì (vừa biết lý do nên hết lạ).",
+          "vd": "他病了，难怪今天没来。",
+          "vdDoc": "Tā bìng le, nánguài jīntiān méi lái.",
+          "vdV": "Anh ấy ốm, thảo nào hôm nay không tới."
+        }
+      ]
+    },
+    {
+      "ai": "F",
+      "t": "可不是嘛。所以我们商量好了，由我来接电话。我比她沉得住气。",
+      "doc": "Kě bú shì ma. Suǒyǐ wǒmen shāngliang hǎo le, yóu wǒ lái jiē diànhuà. Wǒ bǐ tā chén de zhù qì.",
+      "v": "Chứ còn gì nữa. Nên bố mẹ bàn rồi, để bố nghe máy. Bố giữ bình tĩnh giỏi hơn mẹ."
+    },
+    {
+      "ai": "D",
+      "t": "您沉得住气，可惜三十二床沉不住气。",
+      "doc": "Nín chén de zhù qì, kěxī sānshí'èr chuáng chén bu zhù qì.",
+      "v": "Bố thì bình tĩnh, tiếc là giường ba mươi hai không bình tĩnh nổi."
+    },
+    {
+      "ai": "F",
+      "t": "哈哈……哎哟，别逗我笑，伤口疼。",
+      "doc": "Hāhā…… Āiyō, bié dòu wǒ xiào, shāngkǒu téng.",
+      "v": "Ha ha… Ối, đừng chọc bố cười, đau vết mổ."
+    },
+    {
+      "ai": "D",
+      "t": "爸，您以后有什么事，能不能第一时间告诉我？知道了，我顶多担心一阵子；不知道，我反倒天天都得担心。",
+      "doc": "Bà, nín yǐhòu yǒu shénme shì, néng bu néng dì yī shíjiān gàosu wǒ? Zhīdào le, wǒ dǐngduō dānxīn yí zhènzi; bù zhīdào, wǒ fǎndào tiāntiān dōu děi dānxīn.",
+      "v": "Bố ơi, sau này có chuyện gì, bố báo con ngay được không? Biết thì con lo nhiều lắm là một dạo; không biết thì ngược lại ngày nào con cũng phải lo.",
+      "np": [
+        {
+          "mau": "顶多 + V/số lượng",
+          "giai": "顶多 = nhiều nhất cũng chỉ, cùng lắm là.",
+          "vd": "这件事顶多三天就能做完。",
+          "vdDoc": "Zhè jiàn shì dǐngduō sān tiān jiù néng zuò wán.",
+          "vdV": "Việc này nhiều nhất ba ngày là xong."
+        }
+      ]
+    },
+    {
+      "ai": "F",
+      "t": "这话说得有道理。那我也问你一句，你得说实话。",
+      "doc": "Zhè huà shuō de yǒu dàolǐ. Nà wǒ yě wèn nǐ yí jù, nǐ děi shuō shíhuà.",
+      "v": "Con nói có lý. Vậy bố cũng hỏi con một câu, con phải nói thật."
+    },
+    {
+      "ai": "D",
+      "t": "您问吧。",
+      "doc": "Nín wèn ba.",
+      "v": "Bố hỏi đi ạ."
+    },
+    {
+      "ai": "F",
+      "t": "你是真的清闲，还是没活儿干了？",
+      "doc": "Nǐ shì zhēn de qīngxián, háishi méi huór gàn le?",
+      "v": "Con rảnh thật, hay là hết việc làm rồi?"
+    },
+    {
+      "ai": "D",
+      "t": "……您怎么看出来的？",
+      "doc": "…… Nín zěnme kàn chūlai de?",
+      "v": "…Sao bố nhìn ra ạ?"
+    },
+    {
+      "ai": "F",
+      "t": "上个月你给家里寄了三箱水果，又给你妈买了围巾。你从小就这样，心里越没底，手里越大方。",
+      "doc": "Shàng ge yuè nǐ gěi jiā li jì le sān xiāng shuǐguǒ, yòu gěi nǐ mā mǎi le wéijīn. Nǐ cóngxiǎo jiù zhèyàng, xīnli yuè méi dǐ, shǒu li yuè dàfang.",
+      "v": "Tháng trước con gửi về nhà ba thùng hoa quả, lại mua khăn cho mẹ. Từ bé con đã thế, trong lòng càng bất an thì tay càng rộng rãi."
+    },
+    {
+      "ai": "D",
+      "t": "公司裁员，我们整个部门都撤了。上个月二十号的事。",
+      "doc": "Gōngsī cáiyuán, wǒmen zhěnggè bùmén dōu chè le. Shàng ge yuè èrshí hào de shì.",
+      "v": "Công ty cắt giảm người, cả phòng con bị giải thể. Chuyện từ ngày hai mươi tháng trước ạ."
+    },
+    {
+      "ai": "F",
+      "t": "那都快一个月了。你怎么不早说呢？",
+      "doc": "Nà dōu kuài yí ge yuè le. Nǐ zěnme bù zǎo shuō ne?",
+      "v": "Thế là gần một tháng rồi. Sao con không nói sớm?"
+    },
+    {
+      "ai": "D",
+      "t": "您刚才不也没说吗？",
+      "doc": "Nín gāngcái bù yě méi shuō ma?",
+      "v": "Vừa nãy bố cũng có nói đâu?"
+    },
+    {
+      "ai": "F",
+      "t": "得，咱们父女俩，半斤八两。",
+      "doc": "Dé, zánmen fùnǚ liǎ, bàn jīn bā liǎng.",
+      "v": "Thôi được, hai bố con mình đúng là kẻ tám lạng người nửa cân."
+    },
+    {
+      "ai": "D",
+      "t": "我是想等找到新工作，再一块儿告诉你们，免得你们白担心一场。",
+      "doc": "Wǒ shì xiǎng děng zhǎodào xīn gōngzuò, zài yíkuàir gàosu nǐmen, miǎnde nǐmen bái dānxīn yì chǎng.",
+      "v": "Con định đợi tìm được việc mới rồi báo một thể, để bố mẹ khỏi lo hão một phen.",
+      "np": [
+        {
+          "mau": "……，免得……",
+          "giai": "免得 = để khỏi, để tránh (điều không mong muốn).",
+          "vd": "你给他打个电话，免得他着急。",
+          "vdDoc": "Nǐ gěi tā dǎ ge diànhuà, miǎnde tā zháojí.",
+          "vdV": "Bạn gọi cho anh ấy đi, để anh ấy khỏi sốt ruột."
+        }
+      ]
+    },
+    {
+      "ai": "F",
+      "t": "你看，你怕我们白担心，我们怕你白跑一趟。说来说去，担心一点儿没少，就是没人说出来。",
+      "doc": "Nǐ kàn, nǐ pà wǒmen bái dānxīn, wǒmen pà nǐ bái pǎo yí tàng. Shuō lái shuō qù, dānxīn yìdiǎnr méi shǎo, jiùshì méi rén shuō chūlai.",
+      "v": "Con thấy chưa, con sợ bố mẹ lo hão, bố mẹ sợ con mất công chạy về. Nói đi nói lại, lo thì chẳng bớt chút nào, chỉ là không ai nói ra."
+    },
+    {
+      "ai": "D",
+      "t": "其实……面试也去了几家。有一家让我等通知，等了十天，我估计是没戏了。",
+      "doc": "Qíshí…… miànshì yě qù le jǐ jiā. Yǒu yì jiā ràng wǒ děng tōngzhī, děng le shí tiān, wǒ gūjì shì méixì le.",
+      "v": "Thật ra… con cũng đi phỏng vấn mấy nơi rồi. Có một chỗ bảo con đợi báo, đợi mười ngày rồi, chắc là hết hy vọng."
+    },
+    {
+      "ai": "F",
+      "t": "没戏就没戏。与其一个人闷在出租屋里等电话，不如回来住几天。我这儿正缺个削苹果的。",
+      "doc": "Méixì jiù méixì. Yǔqí yí ge rén mēn zài chūzūwū li děng diànhuà, bùrú huílai zhù jǐ tiān. Wǒ zhèr zhèng quē ge xiāo píngguǒ de.",
+      "v": "Hết thì thôi. Ngồi bí bách một mình trong phòng trọ đợi điện thoại, chi bằng về đây ở mấy hôm. Chỗ bố đang thiếu người gọt táo.",
+      "np": [
+        {
+          "mau": "与其 A，不如 B",
+          "giai": "Thay vì A, chi bằng B (chọn B tốt hơn).",
+          "vd": "与其在家等，不如去看看。",
+          "vdDoc": "Yǔqí zài jiā děng, bùrú qù kànkan.",
+          "vdV": "Thay vì ngồi nhà đợi, chi bằng đi xem sao."
+        }
+      ]
+    },
+    {
+      "ai": "D",
+      "t": "您刚才不是说，犯不着来回折腾吗？",
+      "doc": "Nín gāngcái bú shì shuō, fànbuzháo láihuí zhēteng ma?",
+      "v": "Vừa nãy bố bảo việc gì phải chạy đi chạy lại cơ mà?"
+    },
+    {
+      "ai": "F",
+      "t": "那是你有班上的时候。再说了，我躺在这儿，你妈一个人两头跑，我看着也心疼。",
+      "doc": "Nà shì nǐ yǒu bān shàng de shíhou. Zàishuō le, wǒ tǎng zài zhèr, nǐ mā yí ge rén liǎng tóu pǎo, wǒ kàn zhe yě xīnténg.",
+      "v": "Đó là lúc con còn đi làm. Với lại bố nằm đây, mẹ con một mình chạy hai đầu, bố nhìn cũng xót."
+    },
+    {
+      "ai": "D",
+      "t": "您早说心疼我妈，我不就早回来了？",
+      "doc": "Nín zǎo shuō xīnténg wǒ mā, wǒ bú jiù zǎo huílai le?",
+      "v": "Bố nói xót mẹ sớm hơn thì con chẳng về từ lâu rồi sao?"
+    },
+    {
+      "ai": "F",
+      "t": "你这孩子，什么事都得让人把话说透。",
+      "doc": "Nǐ zhè háizi, shénme shì dōu děi ràng rén bǎ huà shuō tòu.",
+      "v": "Con bé này, chuyện gì cũng phải bắt người ta nói toạc ra."
+    },
+    {
+      "ai": "D",
+      "t": "行，我明天一早就买票。不过咱们得约法三章。",
+      "doc": "Xíng, wǒ míngtiān yìzǎo jiù mǎi piào. Búguò zánmen děi yuē fǎ sān zhāng.",
+      "v": "Được, sáng mai con mua vé luôn. Nhưng bố con mình phải giao kèo ba điều."
+    },
+    {
+      "ai": "F",
+      "t": "你说。",
+      "doc": "Nǐ shuō.",
+      "v": "Con nói đi."
+    },
+    {
+      "ai": "D",
+      "t": "第一，往后报喜也得报忧。第二，谁也不许替谁决定“这是小事”。",
+      "doc": "Dì yī, wǎnghòu bào xǐ yě děi bào yōu. Dì èr, shéi yě bùxǔ tì shéi juédìng “zhè shì xiǎoshì”.",
+      "v": "Một, từ nay kể chuyện vui thì cũng phải kể cả chuyện buồn. Hai, không ai được quyết thay ai rằng \"đây là chuyện nhỏ\"."
+    },
+    {
+      "ai": "F",
+      "t": "第三呢？",
+      "doc": "Dì sān ne?",
+      "v": "Còn điều thứ ba?"
+    },
+    {
+      "ai": "D",
+      "t": "第三，红烧肉，出院一个月以内不许碰。",
+      "doc": "Dì sān, hóngshāoròu, chūyuàn yí ge yuè yǐnèi bùxǔ pèng.",
+      "v": "Ba, thịt kho, ra viện rồi một tháng cũng không được động vào."
+    },
+    {
+      "ai": "F",
+      "t": "前两条我都答应，第三条嘛……信号不太好，我先挂了啊。",
+      "doc": "Qián liǎng tiáo wǒ dōu dāying, dì sān tiáo ma…… xìnhào bú tài hǎo, wǒ xiān guà le a.",
+      "v": "Hai điều đầu bố đồng ý, còn điều thứ ba thì… sóng kém quá, bố cúp máy đây."
+    }
+  ],
+  "tuVung": [
+    {
+      "chu": "红烧肉",
+      "doc": "hóngshāoròu",
+      "nghia": "thịt kho tàu",
+      "vd": "妈妈做的红烧肉最好吃。"
+    },
+    {
+      "chu": "清闲",
+      "doc": "qīngxián",
+      "nghia": "rảnh rỗi, thong thả",
+      "vd": "退休以后，他过得很清闲。"
+    },
+    {
+      "chu": "串门",
+      "doc": "chuànmén",
+      "nghia": "sang nhà hàng xóm chơi",
+      "vd": "奶奶喜欢去邻居家串门。"
+    },
+    {
+      "chu": "手术",
+      "doc": "shǒushù",
+      "nghia": "phẫu thuật",
+      "vd": "手术很成功。"
+    },
+    {
+      "chu": "打拼",
+      "doc": "dǎpīn",
+      "nghia": "bươn chải, phấn đấu",
+      "vd": "他一个人在大城市打拼。"
+    },
+    {
+      "chu": "折腾",
+      "doc": "zhēteng",
+      "nghia": "làm cho vất vả, hành nhau",
+      "vd": "别折腾了，早点儿睡吧。"
+    },
+    {
+      "chu": "瞒",
+      "doc": "mán",
+      "nghia": "giấu",
+      "vd": "这件事不能瞒着他。"
+    },
+    {
+      "chu": "撒谎",
+      "doc": "sāhuǎng",
+      "nghia": "nói dối",
+      "vd": "孩子撒谎，一眼就能看出来。"
+    },
+    {
+      "chu": "结巴",
+      "doc": "jiēba",
+      "nghia": "nói lắp, lắp bắp",
+      "vd": "他一紧张就结巴。"
+    },
+    {
+      "chu": "沉得住气",
+      "doc": "chén de zhù qì",
+      "nghia": "giữ được bình tĩnh",
+      "vd": "遇到急事要沉得住气。"
+    },
+    {
+      "chu": "没底",
+      "doc": "méi dǐ",
+      "nghia": "không chắc, bất an trong lòng",
+      "vd": "明天考试，我心里没底。"
+    },
+    {
+      "chu": "裁员",
+      "doc": "cáiyuán",
+      "nghia": "cắt giảm nhân sự",
+      "vd": "公司今年又裁员了。"
+    },
+    {
+      "chu": "半斤八两",
+      "doc": "bàn jīn bā liǎng",
+      "nghia": "kẻ tám lạng người nửa cân (ngang nhau, hay dùng ý chê)",
+      "vd": "你们俩半斤八两，谁也别说谁。"
+    },
+    {
+      "chu": "没戏",
+      "doc": "méixì",
+      "nghia": "hết hy vọng, không ăn thua (khẩu ngữ)",
+      "vd": "这次比赛我们没戏了。"
+    },
+    {
+      "chu": "心疼",
+      "doc": "xīnténg",
+      "nghia": "xót, thương",
+      "vd": "看你这么累，妈妈很心疼。"
+    },
+    {
+      "chu": "约法三章",
+      "doc": "yuē fǎ sān zhāng",
+      "nghia": "giao kèo mấy điều với nhau",
+      "vd": "我们约法三章，谁迟到谁请客。"
+    }
+  ],
+  "yNghia": "Giấu chuyện buồn để người nhà khỏi lo, rốt cuộc hai đầu dây vẫn lo như nhau, chỉ là lo một mình. Thương nhau không phải là quyết thay rằng \"chuyện này nhỏ, đừng nói\"; đó là cho người kia được biết để cùng gánh.",
+  "meo": [
+    "报喜不报忧 là thành ngữ rất hay dùng cho con cái đi xa: báo tin vui, giấu tin buồn.",
+    "半斤八两: ngày xưa một cân bằng mười sáu lạng, nên nửa cân đúng bằng tám lạng; nghĩa là hai bên như nhau.",
+    "Chữ đa âm trong bài: 犯不着 fànbuzháo (着 = zháo), 看着 kàn zhe (着 = zhe), 着急 zháojí; 得 trong 我得 đọc děi, trong 走得早 đọc de, trong tiếng 得！ đọc dé.",
+    "Hỏi ngược để trách yêu: 您刚才不也没说吗？ / 我不就早回来了？"
+  ],
+  "cauHoi": [
+    {
+      "hoi": "Vì sao Mẫn bắt đầu nghi bố đang ở bệnh viện?",
+      "chon": [
+        "Vì bố kể thịt kho quá ngon so với mọi khi",
+        "Vì nghe thấy tiếng y tá gọi số giường thay thuốc",
+        "Vì mẹ gọi cho cô trước đó và lỡ lời",
+        "Vì giọng bố yếu hẳn đi"
+      ],
+      "dung": 1,
+      "giai": "Cô nghe có tiếng gọi giường ba mươi hai thay thuốc, trong khi bố bảo đó là tiếng ti vi."
+    },
+    {
+      "hoi": "Câu \"现在的电视剧，拍得未免也太真实了\" cho thấy bố đang làm gì?",
+      "chon": [
+        "Khen một bộ phim ông đang xem cùng mẹ",
+        "Chê truyền hình bây giờ làm người xem sợ",
+        "Biết bị lộ mà vẫn cố đùa để chống chế",
+        "Đổi đề tài vì không nghe rõ câu hỏi"
+      ],
+      "dung": 2,
+      "giai": "Bị bắt bài, ông vẫn cố chống chế bằng một câu đùa."
+    },
+    {
+      "hoi": "Bố đoán ra con mất việc nhờ điều gì?",
+      "chon": [
+        "Con gửi quà nhiều hơn bình thường",
+        "Con về nhà sớm mấy ngày liền",
+        "Đồng nghiệp của con lỡ kể",
+        "Con hỏi vay tiền bố mẹ hồi tháng trước"
+      ],
+      "dung": 0,
+      "giai": "心里越没底，手里越大方: gửi quà nhiều bất thường."
+    },
+    {
+      "hoi": "Bố bảo con về vì \"đang thiếu người gọt táo\". Thật ra ông muốn gì?",
+      "chon": [
+        "Muốn có người chăm vì mẹ bỏ mặc ông",
+        "Muốn con về hẳn quê tìm việc",
+        "Muốn con mua hoa quả mang về bệnh viện",
+        "Muốn con về nhà cho khỏi buồn một mình"
+      ],
+      "dung": 3,
+      "giai": "Ông tìm cớ nhẹ nhàng để con về nghỉ, khỏi ở một mình lo lắng."
+    },
+    {
+      "hoi": "Chi tiết \"sóng kém quá\" ở cuối bài hài ở chỗ nào?",
+      "chon": [
+        "Bệnh viện lúc nào cũng có sóng kém nên ai cũng phải cúp máy",
+        "Ông dùng lại đúng cái cớ mà mẹ hay dùng",
+        "Mẫn cúp máy trước khi bố kịp trả lời",
+        "Ông quên mất điều thứ ba là gì"
+      ],
+      "dung": 1,
+      "giai": "Đó chính là cớ mẹ vẫn dùng để cúp máy, mà bố vừa hứa không giấu nữa."
+    }
+  ]
+}

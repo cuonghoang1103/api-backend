@@ -196,7 +196,7 @@ export const MANIFEST: CourseManifest = {
     grammar: [
       "Ôn 5 phút — ba câu hỏi của Tập 2 Ngày 1",
       "Ba cách nói CHUNG về một loại — Computers · The computer · A computer",
-      "Nhóm danh từ chung LUÔN có the — và nhóm KHÔNG BAO GIỜ có",
+      "Khi nói chung: nhóm danh từ đi với the — và nhóm không có the",
       "the + tính từ = cả một nhóm người",
       "Danh từ có cụm chỉ rõ phía sau — the education of children",
       "Danh từ không đếm được — không a / an, không -s",

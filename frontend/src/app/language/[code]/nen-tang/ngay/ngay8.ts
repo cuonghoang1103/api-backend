@@ -493,14 +493,14 @@ export const NGAY_8: Lesson[] = [
       {
         "t": "rule",
         "formula": "at + giờ cụ thể  ·  on + thứ trong tuần  ·  in + buổi (in the morning / afternoon / evening) hoặc tháng (in May)",
-        "vi": "Nhớ theo cỡ thời gian từ NHỎ đến LỚN: điểm giờ nhỏ nhất dùng **at** → một ngày/thứ dùng **on** → khoảng dài hơn (tháng) dùng **in**. Lưu ý riêng: 3 buổi trong ngày cũng luôn dùng **in** (**in the morning / afternoon / evening**)."
+        "vi": "Nhớ theo cỡ thời gian từ NHỎ đến LỚN: điểm giờ nhỏ nhất dùng **at** → một ngày/thứ dùng **on** → khoảng dài hơn (tháng) dùng **in**. Lưu ý riêng: 3 buổi trong ngày cũng dùng **in** (**in the morning / afternoon / evening**); riêng ban đêm là **at night**, và có thêm thứ thì dùng **on**: **on Monday morning** (sáng thứ Hai)."
       },
       {
         "t": "note",
         "title": "Lỗi sai người Việt rất hay mắc",
         "items": [
           "~~in Monday~~ → **on Monday** (thứ trong tuần luôn dùng **on**, không dịch \"vào thứ Hai\" thành in).",
-          "~~at the morning~~ → **in the morning** (ba buổi luôn đi với **in the**: **in the morning**, **in the afternoon**, **in the evening**).",
+          "~~at the morning~~ → **in the morning** (ba buổi đi với **in the**: **in the morning**, **in the afternoon**, **in the evening**).",
           "~~It's 9 hours.~~ → **It's nine o'clock.** (khi báo giờ không dịch chữ \"giờ\" thành hours).",
           "Dùng thừa **at** khi báo giờ hiện tại: ~~It's at nine thirty.~~ → **It's nine thirty.** (chỉ dùng **at** khi nói một sự kiện diễn ra lúc mấy giờ: **The class is at nine thirty.**)."
         ]

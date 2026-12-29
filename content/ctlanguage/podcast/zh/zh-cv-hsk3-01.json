@@ -53,7 +53,7 @@
         { "kieu": "chuyên nghiệp", "t": "要不要我请他开完会给您回电话？", "doc": "Yào bu yào wǒ qǐng tā kāi wán huì gěi nín huí diànhuà?", "v": "Có cần tôi nhắn anh ấy họp xong gọi lại cho anh không?", "ghiChu": "chủ động đề nghị — khách đỡ phải gọi lại" }
       ],
       "np": [
-        { "mau": "A 吗？还是 B？", "giai": "Đưa hai lựa chọn cho người nghe; 还是 dùng trong câu hỏi.", "vd": "你现在走，还是吃完饭再走？", "vdDoc": "Nǐ xiànzài zǒu, háishi chī wán fàn zài zǒu?", "vdV": "Bạn đi bây giờ, hay ăn cơm xong rồi đi?" }
+        { "mau": "A 吗？还是 B？", "giai": "Hỏi hai câu liền nhau: câu đầu hỏi có / không (có 吗), câu sau đưa thêm lựa chọn bằng 还是. Nếu gộp vào một câu “A 还是 B？” thì bỏ 吗: 你现在走还是吃完饭再走？", "vd": "你现在走吗？还是吃完饭再走？", "vdDoc": "Nǐ xiànzài zǒu ma? Háishi chī wán fàn zài zǒu?", "vdV": "Bạn đi bây giờ à? Hay ăn cơm xong rồi đi?" }
       ]
     },
     {

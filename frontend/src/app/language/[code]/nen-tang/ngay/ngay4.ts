@@ -372,7 +372,7 @@ export const NGAY_4: Lesson[] = [
           },
           {
             "formula": "S + am / is / are + a / an + N (nghề / danh từ số ít)",
-            "vi": "Giới thiệu nghề nghiệp của mình hoặc người khác. Luôn có **a** hoặc **an** trước danh từ số ít.",
+            "vi": "Giới thiệu nghề nghiệp của mình hoặc người khác. Trước nghề nghiệp số ít có **a** hoặc **an** (trừ khi đã có my, the…: She is **my** teacher).",
             "examples": [
               {
                 "en": "I'm a second-year student at FPT University.",
@@ -425,7 +425,7 @@ export const NGAY_4: Lesson[] = [
       {
         "t": "rule",
         "formula": "a + âm phụ âm  |  an + âm nguyên âm",
-        "vi": "==Mạo từ== (**a / an**, nghĩa là 'một') BẮT BUỘC đứng trước tên nghề nghiệp và ==danh từ số ít đếm được== (những thứ đếm được 1, 2, 3 như student, engineer). Chọn **a** hay **an** dựa vào **ÂM ĐỌC ĐẦU TIÊN**, không chỉ nhìn chữ cái: **an IT student** (vì IT đọc /ˌaɪ ˈtiː/ — bắt đầu bằng nguyên âm /aɪ/), nhưng **a university** (vì university đọc /ˌjuːnɪˈvɜːsəti/ — bắt đầu bằng phụ âm /j/)."
+        "vi": "==Mạo từ== (**a / an**, nghĩa là 'một') đứng trước tên nghề nghiệp và ==danh từ số ít đếm được== (những thứ đếm được 1, 2, 3 như student, engineer). Danh từ loại này không đứng trơ một mình: phải có **a / an**, hoặc một từ như **my, the** (a teacher, my teacher). Chọn **a** hay **an** dựa vào **ÂM ĐỌC ĐẦU TIÊN**, không chỉ nhìn chữ cái: **an IT student** (vì IT đọc /ˌaɪ ˈtiː/ — bắt đầu bằng nguyên âm /aɪ/), nhưng **a university** (vì university đọc /ˌjuːnɪˈvɜːsəti/ — bắt đầu bằng phụ âm /j/)."
       },
       {
         "t": "table",

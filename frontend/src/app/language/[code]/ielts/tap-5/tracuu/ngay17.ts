@@ -35,7 +35,7 @@ export const TRA_17: Block[] = [
       ["million / per cent", "5 million people · millions of people · 40 per cent"],
     ],
   },
-  { t: "rule", formula: "N không đếm được: much / little / a piece of + N + V số ít      |      one of the + N số nhiều + V số ít", vi: "another + số ít · other + số nhiều · others đứng một mình." },
+  { t: "rule", formula: "N không đếm được: much / little / a piece of + N + V số ít      |      one of the + N số nhiều + V số ít", vi: "another + số ít (có con số thì số nhiều: another five years) · other + số nhiều · others đứng một mình." },
 
   { t: "h", text: "(Ngày 17 · mục 4) Giới từ vòng 3 — con số · to + V-ing · giới từ + which" },
   {

@@ -14,7 +14,7 @@ export const NGAY_11: NgayCauNen = {
       'Tiếng Việt chỉ cần thêm "**đang**". Tiếng Anh cần **hai mảnh**: **am / is / are + V-ing**. Thiếu be là sai: ~~I working~~.',
       'Dùng khi: (1) việc **đang diễn ra ngay lúc nói** (It\'s raining) · (2) việc **dạo này, tạm thời** (I\'m learning Python these days) · (3) **kế hoạch đã hẹn** (I\'m meeting Lan tonight).',
       'Phủ định: **isn\'t / aren\'t / am not + V-ing** · Câu hỏi: **Are you + V-ing?** · Hỏi thông tin: **What are you doing?**',
-      'Động từ chỉ **trạng thái** (know, like, want, need, understand, have = sở hữu) **không** dùng -ing dù tiếng Việt có "đang": ~~I\'m knowing~~ → I know.',
+      'Động từ chỉ **trạng thái** (know, like, want, need, understand, have = sở hữu) thường **không** chia be + V-ing dù tiếng Việt có "đang": ~~I\'m knowing~~ → I know. (have = ăn, uống thì được: I\'m **having** lunch.)',
       'So với hiện tại đơn (Ngày 4): **I work** = thói quen; **I\'m working** = đang làm lúc này.',
     ],
     khung: [
@@ -65,7 +65,7 @@ export const NGAY_11: NgayCauNen = {
       ],
     },
     {
-      t: 'sodo', kind: 'compare', title: 'Động từ KHÔNG dùng -ing',
+      t: 'sodo', kind: 'compare', title: 'Động từ trạng thái: không chia be + V-ing',
       cols: [
         { title: '✗ Sai', items: ['~~I\'m knowing~~', '~~She\'s wanting a coffee~~', '~~I\'m understanding~~'] },
         { title: '✓ Đúng', items: ['I **know**.', 'She **wants** a coffee.', 'I **understand**.'] },

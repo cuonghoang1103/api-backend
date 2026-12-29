@@ -514,9 +514,9 @@ export const NGAY_3: Lesson[] = [
         title: 'Người Việt hay nói sai — 9 lỗi thật',
         items: [
           '~~I very like football.~~ → **I really like football.** / **I like football a lot.** "very" không đứng trước động từ. Đây là lỗi dịch thẳng "rất thích" phổ biến nhất.',
-          '~~I like play badminton.~~ → **I like playing badminton.** Sau like / love / enjoy cần **V-ing** (like còn đi được với to + V, nhưng không bao giờ là V trơn).',
+          '~~I like play badminton.~~ → **I like playing badminton.** Sau like / love / enjoy dùng **V-ing**, không để động từ trơn. (like, love còn đi được với to + V: **I like to play**. enjoy thì chỉ V-ing.)',
           '~~She go hiking every month.~~ → **She goes hiking every month.** Quên -s ở ngôi thứ ba. Khi nói nhanh ai cũng quên, nên hãy luyện chậm câu có she / he trước.',
-          '~~Weather today very hot.~~ → **It\'s really hot today.** Tiếng Anh cần chủ ngữ giả **It** và động từ **be**. Không có câu nào thiếu cả hai.',
+          '~~Weather today very hot.~~ → **It\'s really hot today.** Nói thời tiết, tiếng Anh mở bằng chủ ngữ giả **It** + **be**. Hoặc nói đủ: **The weather is very hot today.** Cách nào cũng phải có be trước tính từ.',
           '~~Do you free this weekend?~~ → **Are you free this weekend?** "free" là tính từ, nên câu hỏi mượn **are**, không mượn do.',
           '~~I\'m boring.~~ → **I\'m bored.** "I\'m boring" = "Tôi là người nhạt nhẽo". Cảm thấy chán thì dùng **bored**. Tương tự: interesting / interested, tiring / tired.',
           '~~My hobby is listen to music.~~ → **In my free time, I listen to music a lot.** Câu "My hobby is…" nghe như bài văn tiểu học. Nếu vẫn dùng thì phải là **listening**.',

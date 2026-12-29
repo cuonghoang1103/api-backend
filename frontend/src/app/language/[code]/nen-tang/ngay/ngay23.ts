@@ -403,7 +403,7 @@ export const NGAY_23: Lesson[] = [
       {
         "t": "rule",
         "formula": "STAR = S (was/were) → T (I was responsible for...) → A (I + V-ed/V2) → R (we finished / I learned)",
-        "vi": "Khi kể dự án đã xong, **toàn bộ động từ** đều chia **quá khứ đơn** (**was/were**, **V-ed**, **built**, **had**). Kết hợp từ nối **First → Then → After that → Finally** để bài nói có cấu trúc rõ ràng."
+        "vi": "Khi kể dự án đã xong, **các động từ kể việc đã làm** đều chia **quá khứ đơn** (**was/were**, **V-ed**, **built**, **had**). Kết hợp từ nối **First → Then → After that → Finally** để bài nói có cấu trúc rõ ràng."
       },
       {
         "t": "note",

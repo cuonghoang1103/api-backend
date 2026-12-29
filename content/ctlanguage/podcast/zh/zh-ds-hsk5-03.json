@@ -1,0 +1,509 @@
+{
+  "id": "zh-ds-hsk5-03",
+  "nn": "zh",
+  "danhMuc": "doi-song",
+  "cap": "HSK5",
+  "so": 3,
+  "tieuDe": "楼上的脚步声",
+  "tieuDeViet": "Tiếng bước chân trên lầu",
+  "moTa": "Mười một giờ đêm nào trên lầu cũng có tiếng bước chân. Quách Lỗi định lên nói cho ra lẽ, nhưng người mở cửa là một cô gái có con vừa ngủ. Hai bên cùng sai một chút, cùng hiểu lầm một chút. Khẩu ngữ hàng xóm HSK5: 忍不住, 其实, 难道, 既然…就…, 哪怕…也…, 差点儿, 毕竟.",
+  "chuDe": "Hàng xóm, tiếng ồn",
+  "bieuTuong": "figure.walk",
+  "nguoi": [
+    {
+      "ma": "G",
+      "ten": "Quách Lỗi",
+      "giong": "zh-nam",
+      "vai": "sống ở tầng năm"
+    },
+    {
+      "ma": "W",
+      "ten": "Vương Duyệt",
+      "giong": "zh-nu",
+      "vai": "sống ở tầng sáu"
+    }
+  ],
+  "loi": [
+    {
+      "ai": "G",
+      "t": "您好，我是楼下五零二的。不好意思，这么晚来敲门。",
+      "doc": "Nín hǎo, wǒ shì lóuxià wǔ líng èr de. Bù hǎoyìsi, zhème wǎn lái qiāo mén.",
+      "v": "Chào chị, tôi ở phòng 502 tầng dưới. Xin lỗi, muộn thế này còn sang gõ cửa."
+    },
+    {
+      "ai": "W",
+      "t": "您好，您小声一点儿，孩子刚睡着。有什么事吗？",
+      "doc": "Nín hǎo, nín xiǎoshēng yìdiǎnr, háizi gāng shuì zháo. Yǒu shénme shì ma?",
+      "v": "Chào anh, anh nói nhỏ một chút, bé vừa ngủ. Có việc gì không ạ?"
+    },
+    {
+      "ai": "G",
+      "t": "是这样，最近每天晚上十一点以后，楼上总有脚步声，走过来，走过去，一直走到半夜。",
+      "doc": "Shì zhèyàng, zuìjìn měitiān wǎnshang shíyī diǎn yǐhòu, lóushàng zǒng yǒu jiǎobù shēng, zǒu guòlai, zǒu guòqu, yìzhí zǒu dào bànyè.",
+      "v": "Chuyện là dạo này đêm nào sau mười một giờ, trên lầu cũng có tiếng bước chân, đi qua, đi lại, đi mãi tới nửa đêm."
+    },
+    {
+      "ai": "W",
+      "t": "啊……真对不起，那是我。",
+      "doc": "À…… zhēn duìbuqǐ, nà shì wǒ.",
+      "v": "Ôi… thật xin lỗi anh, đó là tôi."
+    },
+    {
+      "ai": "G",
+      "t": "我忍了两个礼拜，今天实在忍不住了。我明天早上六点还得上班呢。",
+      "doc": "Wǒ rěn le liǎng ge lǐbài, jīntiān shízài rěn bu zhù le. Wǒ míngtiān zǎoshang liù diǎn hái děi shàngbān ne.",
+      "v": "Tôi nhịn hai tuần rồi, hôm nay thật sự không nhịn được nữa. Sáu giờ sáng mai tôi còn phải đi làm.",
+      "np": [
+        {
+          "mau": "V + 不住",
+          "giai": "Bổ ngữ khả năng phủ định: không giữ được, không kìm được (忍不住, 记不住, 拿不住).",
+          "vd": "听到这个消息，她忍不住哭了。",
+          "vdDoc": "Tīngdào zhège xiāoxi, tā rěn bu zhù kū le.",
+          "vdV": "Nghe tin ấy, cô ấy không kìm được mà bật khóc."
+        }
+      ]
+    },
+    {
+      "ai": "W",
+      "t": "孩子才四个月，一放到床上就哭，非得抱着走才肯睡。",
+      "doc": "Háizi cái sì ge yuè, yí fàng dào chuáng shang jiù kū, fēiděi bào zhe zǒu cái kěn shuì.",
+      "v": "Bé mới bốn tháng, cứ đặt xuống giường là khóc, nhất định phải bế đi thì mới chịu ngủ.",
+      "np": [
+        {
+          "mau": "非得……才……",
+          "giai": "Nhất định phải… thì mới… (không còn cách nào khác).",
+          "vd": "他非得看完书才睡觉。",
+          "vdDoc": "Tā fēiděi kàn wán shū cái shuìjiào.",
+          "vdV": "Cậu ấy nhất định phải đọc xong sách mới ngủ."
+        }
+      ]
+    },
+    {
+      "ai": "G",
+      "t": "原来是这样。我还以为……算了，不说了。",
+      "doc": "Yuánlái shì zhèyàng. Wǒ hái yǐwéi…… suàn le, bù shuō le.",
+      "v": "Hoá ra là vậy. Tôi còn tưởng… thôi, không nói nữa."
+    },
+    {
+      "ai": "W",
+      "t": "您以为什么？",
+      "doc": "Nín yǐwéi shénme?",
+      "v": "Anh tưởng gì ạ?"
+    },
+    {
+      "ai": "G",
+      "t": "以为您半夜在家跳舞。我还在楼道里贴了张纸条。",
+      "doc": "Yǐwéi nín bànyè zài jiā tiàowǔ. Wǒ hái zài lóudào li tiē le zhāng zhǐtiáo.",
+      "v": "Tưởng nửa đêm chị nhảy nhót ở nhà. Tôi còn dán một mẩu giấy ở hành lang."
+    },
+    {
+      "ai": "W",
+      "t": "那张“请某些人半夜不要跳舞”，是您写的？",
+      "doc": "Nà zhāng “qǐng mǒu xiē rén bànyè bú yào tiàowǔ”, shì nín xiě de?",
+      "v": "Tờ \"Yêu cầu một số người nửa đêm đừng nhảy nhót\" là anh viết ạ?"
+    },
+    {
+      "ai": "G",
+      "t": "……是我写的。",
+      "doc": "…… Shì wǒ xiě de.",
+      "v": "…Là tôi viết."
+    },
+    {
+      "ai": "W",
+      "t": "我看了还觉得奇怪，心想谁这么没礼貌，三更半夜跳舞。",
+      "doc": "Wǒ kàn le hái juéde qíguài, xīn xiǎng shéi zhème méi lǐmào, sān gēng bànyè tiàowǔ.",
+      "v": "Tôi đọc còn thấy lạ, bụng nghĩ ai mà bất lịch sự thế, đêm hôm khuya khoắt lại đi nhảy."
+    },
+    {
+      "ai": "G",
+      "t": "哈哈……对不起，其实我应该早点儿来问一声。",
+      "doc": "Hāhā…… duìbuqǐ, qíshí wǒ yīnggāi zǎodiǎnr lái wèn yì shēng.",
+      "v": "Ha ha… xin lỗi chị, thật ra tôi nên sang hỏi sớm hơn một tiếng."
+    },
+    {
+      "ai": "W",
+      "t": "该道歉的是我。我知道地板响，可夜里抱着他，脑子根本转不动。",
+      "doc": "Gāi dàoqiàn de shì wǒ. Wǒ zhīdào dìbǎn xiǎng, kě yèli bào zhe tā, nǎozi gēnběn zhuàn bu dòng.",
+      "v": "Người phải xin lỗi là tôi. Tôi biết sàn nhà kêu, nhưng ban đêm bế con, đầu óc chẳng nghĩ được gì."
+    },
+    {
+      "ai": "G",
+      "t": "您一个人带孩子？",
+      "doc": "Nín yí ge rén dài háizi?",
+      "v": "Chị trông con một mình à?"
+    },
+    {
+      "ai": "W",
+      "t": "我先生在外地工作，两个星期回来一次。我妈来帮过一阵，前几天腰疼，回老家了。",
+      "doc": "Wǒ xiānsheng zài wàidì gōngzuò, liǎng ge xīngqī huílai yí cì. Wǒ mā lái bāng guo yí zhèn, qián jǐ tiān yāo téng, huí lǎojiā le.",
+      "v": "Chồng tôi làm ở tỉnh khác, hai tuần về một lần. Mẹ tôi lên giúp một dạo, mấy hôm trước đau lưng nên về quê rồi."
+    },
+    {
+      "ai": "G",
+      "t": "难道您每天晚上都这么走？",
+      "doc": "Nándào nín měitiān wǎnshang dōu zhème zǒu?",
+      "v": "Chẳng lẽ đêm nào chị cũng đi như thế?",
+      "np": [
+        {
+          "mau": "难道……(吗)？",
+          "giai": "难道 = chẳng lẽ, lẽ nào (câu hỏi tỏ ý ngạc nhiên hoặc không tin).",
+          "vd": "难道你不知道吗？",
+          "vdDoc": "Nándào nǐ bù zhīdào ma?",
+          "vdV": "Chẳng lẽ bạn không biết sao?"
+        }
+      ]
+    },
+    {
+      "ai": "W",
+      "t": "差不多。有一天晚上，我差点儿抱着他站着睡着了。",
+      "doc": "Chàbuduō. Yǒu yì tiān wǎnshang, wǒ chàdiǎnr bào zhe tā zhàn zhe shuì zháo le.",
+      "v": "Gần như vậy. Có đêm tôi suýt nữa thì ôm con đứng mà ngủ.",
+      "np": [
+        {
+          "mau": "差点儿 + V",
+          "giai": "Suýt nữa thì… (việc đã không xảy ra).",
+          "vd": "我差点儿迟到了。",
+          "vdDoc": "Wǒ chàdiǎnr chídào le.",
+          "vdV": "Tôi suýt nữa thì muộn."
+        }
+      ]
+    },
+    {
+      "ai": "G",
+      "t": "这太危险了。……要不这样，您家的地板，我来想想办法。",
+      "doc": "Zhè tài wēixiǎn le. …… Yàobù zhèyàng, nín jiā de dìbǎn, wǒ lái xiǎngxiang bànfǎ.",
+      "v": "Thế thì nguy hiểm quá. …Hay thế này, sàn nhà chị để tôi nghĩ cách."
+    },
+    {
+      "ai": "W",
+      "t": "您会修地板？",
+      "doc": "Nín huì xiū dìbǎn?",
+      "v": "Anh biết sửa sàn ạ?"
+    },
+    {
+      "ai": "G",
+      "t": "不会。但是我家有两块旧地毯，铺上以后，哪怕您在上面跑步，我也听不见。",
+      "doc": "Bú huì. Dànshì wǒ jiā yǒu liǎng kuài jiù dìtǎn, pū shang yǐhòu, nǎpà nín zài shàngmiàn pǎobù, wǒ yě tīng bu jiàn.",
+      "v": "Không. Nhưng nhà tôi có hai tấm thảm cũ, trải lên rồi thì dù chị có chạy bộ trên đó tôi cũng không nghe thấy.",
+      "np": [
+        {
+          "mau": "哪怕……，也……",
+          "giai": "哪怕 = dù cho, kể cả (giả định cực đoan).",
+          "vd": "哪怕再忙，他也每天运动。",
+          "vdDoc": "Nǎpà zài máng, tā yě měitiān yùndòng.",
+          "vdV": "Dù bận đến mấy, anh ấy cũng tập thể dục mỗi ngày."
+        }
+      ]
+    },
+    {
+      "ai": "W",
+      "t": "这怎么好意思呢？吵到您的是我，您还送我东西。",
+      "doc": "Zhè zěnme hǎoyìsi ne? Chǎo dào nín de shì wǒ, nín hái sòng wǒ dōngxi.",
+      "v": "Thế thì ngại quá. Làm ồn anh là tôi, vậy mà anh còn cho tôi đồ."
+    },
+    {
+      "ai": "G",
+      "t": "您别客气，我是为了自己能睡觉。",
+      "doc": "Nín bié kèqi, wǒ shì wèile zìjǐ néng shuìjiào.",
+      "v": "Chị đừng khách sáo, tôi làm vậy là để mình ngủ được thôi."
+    },
+    {
+      "ai": "W",
+      "t": "哈哈，您真会说话。既然这样，我就不客气了。",
+      "doc": "Hāhā, nín zhēn huì shuōhuà. Jìrán zhèyàng, wǒ jiù bú kèqi le.",
+      "v": "Ha ha, anh khéo nói thật. Đã vậy thì tôi không khách sáo nữa.",
+      "np": [
+        {
+          "mau": "既然……，就……",
+          "giai": "既然 = đã (như thế) thì… (lý do đã rõ, từ đó suy ra).",
+          "vd": "既然你累了，就早点儿休息吧。",
+          "vdDoc": "Jìrán nǐ lèi le, jiù zǎodiǎnr xiūxi ba.",
+          "vdV": "Bạn đã mệt thì nghỉ sớm đi."
+        }
+      ]
+    },
+    {
+      "ai": "G",
+      "t": "还有一件事，我想问问，您别生气。",
+      "doc": "Hái yǒu yí jiàn shì, wǒ xiǎng wènwen, nín bié shēngqì.",
+      "v": "Còn một chuyện nữa tôi muốn hỏi, chị đừng giận."
+    },
+    {
+      "ai": "W",
+      "t": "您说。",
+      "doc": "Nín shuō.",
+      "v": "Anh nói đi."
+    },
+    {
+      "ai": "G",
+      "t": "早上五点多，楼上还有一种声音，咚、咚、咚的，那是什么？",
+      "doc": "Zǎoshang wǔ diǎn duō, lóushàng hái yǒu yì zhǒng shēngyīn, dōng, dōng, dōng de, nà shì shénme?",
+      "v": "Hơn năm giờ sáng, trên lầu còn có một tiếng nữa, cứ thịch, thịch, thịch, đó là gì ạ?"
+    },
+    {
+      "ai": "W",
+      "t": "五点？五点我跟孩子都在睡觉。而且我也听见了，我还以为是您家呢！",
+      "doc": "Wǔ diǎn? Wǔ diǎn wǒ gēn háizi dōu zài shuìjiào. Érqiě wǒ yě tīngjiàn le, wǒ hái yǐwéi shì nín jiā ne!",
+      "v": "Năm giờ? Năm giờ mẹ con tôi đều đang ngủ. Mà tôi cũng nghe thấy, tôi còn tưởng là nhà anh đấy!"
+    },
+    {
+      "ai": "G",
+      "t": "我家？我六点才起床。",
+      "doc": "Wǒ jiā? Wǒ liù diǎn cái qǐchuáng.",
+      "v": "Nhà tôi? Sáu giờ tôi mới dậy."
+    },
+    {
+      "ai": "W",
+      "t": "那会是谁呢？难道是七楼的？",
+      "doc": "Nà huì shì shéi ne? Nándào shì qī lóu de?",
+      "v": "Thế thì là ai nhỉ? Chẳng lẽ là tầng bảy?"
+    },
+    {
+      "ai": "G",
+      "t": "七楼住的是李大爷，八十多岁了，走路都慢慢的。",
+      "doc": "Qī lóu zhù de shì Lǐ dàye, bāshí duō suì le, zǒulù dōu mànmàn de.",
+      "v": "Tầng bảy là cụ Lý, hơn tám mươi rồi, đi đứng còn chậm rãi."
+    },
+    {
+      "ai": "W",
+      "t": "他前几天在电梯里跟我说，他最近在学做包子。",
+      "doc": "Tā qián jǐ tiān zài diàntī li gēn wǒ shuō, tā zuìjìn zài xué zuò bāozi.",
+      "v": "Mấy hôm trước trong thang máy cụ bảo tôi là dạo này cụ đang học làm bánh bao."
+    },
+    {
+      "ai": "G",
+      "t": "做包子……咚、咚、咚……他在剁肉！",
+      "doc": "Zuò bāozi…… dōng, dōng, dōng…… tā zài duò ròu!",
+      "v": "Làm bánh bao… thịch, thịch, thịch… cụ đang băm thịt!"
+    },
+    {
+      "ai": "W",
+      "t": "哈哈哈！小声点儿，小声点儿，孩子……",
+      "doc": "Hāhāhā! Xiǎoshēng diǎnr, xiǎoshēng diǎnr, háizi……",
+      "v": "Ha ha ha! Nhỏ thôi, nhỏ thôi, em bé…"
+    },
+    {
+      "ai": "G",
+      "t": "这回我可不敢再贴纸条了。",
+      "doc": "Zhè huí wǒ kě bù gǎn zài tiē zhǐtiáo le.",
+      "v": "Lần này thì tôi không dám dán giấy nữa đâu."
+    },
+    {
+      "ai": "W",
+      "t": "咱们周末一起上去看看他吧。毕竟是八十多岁的人了，说话得客气点儿。",
+      "doc": "Zánmen zhōumò yìqǐ shàngqu kànkan tā ba. Bìjìng shì bāshí duō suì de rén le, shuōhuà děi kèqi diǎnr.",
+      "v": "Cuối tuần mình cùng lên thăm cụ đi. Dù sao cũng là người hơn tám mươi, nói năng phải nhã nhặn một chút.",
+      "khac": [
+        {
+          "kieu": "lịch sự",
+          "t": "大爷，我们不是来提意见的，是来看看您。",
+          "doc": "Dàye, wǒmen bú shì lái tí yìjiàn de, shì lái kànkan nín.",
+          "v": "Cụ ơi, chúng cháu không phải tới góp ý đâu, chúng cháu tới thăm cụ ạ."
+        }
+      ],
+      "np": [
+        {
+          "mau": "毕竟 + V",
+          "giai": "毕竟 = dù sao thì, suy cho cùng (nêu sự thật cần tính tới).",
+          "vd": "他毕竟是孩子，别太严格。",
+          "vdDoc": "Tā bìjìng shì háizi, bié tài yángé.",
+          "vdV": "Dù sao nó cũng là trẻ con, đừng nghiêm quá."
+        }
+      ]
+    },
+    {
+      "ai": "G",
+      "t": "好。说不定还能吃上两个包子。",
+      "doc": "Hǎo. Shuōbudìng hái néng chī shang liǎng ge bāozi.",
+      "v": "Được. Biết đâu lại được ăn vài cái bánh bao."
+    },
+    {
+      "ai": "W",
+      "t": "那地毯……",
+      "doc": "Nà dìtǎn……",
+      "v": "Vậy còn tấm thảm…"
+    },
+    {
+      "ai": "G",
+      "t": "我现在就下去拿。今天晚上，咱们都能睡个好觉。",
+      "doc": "Wǒ xiànzài jiù xiàqu ná. Jīntiān wǎnshang, zánmen dōu néng shuì ge hǎo jiào.",
+      "v": "Tôi xuống lấy ngay đây. Tối nay mình đều được ngủ một giấc ngon.",
+      "khac": [
+        {
+          "kieu": "thân mật",
+          "t": "等着，我马上拿上来。",
+          "doc": "Děng zhe, wǒ mǎshàng ná shànglai.",
+          "v": "Đợi nhé, tôi mang lên ngay."
+        }
+      ]
+    },
+    {
+      "ai": "W",
+      "t": "要是十一点他又醒了呢？",
+      "doc": "Yàoshi shíyī diǎn tā yòu xǐng le ne?",
+      "v": "Thế nhỡ mười một giờ bé lại thức thì sao?"
+    },
+    {
+      "ai": "G",
+      "t": "那您就放心走，走到天亮都行。",
+      "doc": "Nà nín jiù fàngxīn zǒu, zǒu dào tiānliàng dōu xíng.",
+      "v": "Thì chị cứ yên tâm mà đi, đi tới sáng cũng được."
+    }
+  ],
+  "tuVung": [
+    {
+      "chu": "敲门",
+      "doc": "qiāo mén",
+      "nghia": "gõ cửa",
+      "vd": "进去以前请先敲门。"
+    },
+    {
+      "chu": "脚步声",
+      "doc": "jiǎobù shēng",
+      "nghia": "tiếng bước chân",
+      "vd": "我听见楼道里有脚步声。"
+    },
+    {
+      "chu": "半夜",
+      "doc": "bànyè",
+      "nghia": "nửa đêm",
+      "vd": "他常常半夜才回家。"
+    },
+    {
+      "chu": "实在",
+      "doc": "shízài",
+      "nghia": "thật sự, quả thực",
+      "vd": "我实在太累了。"
+    },
+    {
+      "chu": "楼道",
+      "doc": "lóudào",
+      "nghia": "hành lang, lối cầu thang",
+      "vd": "楼道里不能放东西。"
+    },
+    {
+      "chu": "纸条",
+      "doc": "zhǐtiáo",
+      "nghia": "mẩu giấy nhắn",
+      "vd": "她在门上贴了一张纸条。"
+    },
+    {
+      "chu": "三更半夜",
+      "doc": "sān gēng bànyè",
+      "nghia": "đêm hôm khuya khoắt",
+      "vd": "三更半夜的，你去哪儿？"
+    },
+    {
+      "chu": "道歉",
+      "doc": "dàoqiàn",
+      "nghia": "xin lỗi",
+      "vd": "他向我道歉了。"
+    },
+    {
+      "chu": "地板",
+      "doc": "dìbǎn",
+      "nghia": "sàn nhà",
+      "vd": "地板有点儿湿，小心。"
+    },
+    {
+      "chu": "地毯",
+      "doc": "dìtǎn",
+      "nghia": "tấm thảm",
+      "vd": "客厅里铺着一块地毯。"
+    },
+    {
+      "chu": "铺",
+      "doc": "pū",
+      "nghia": "trải, lát",
+      "vd": "床上铺着新床单。"
+    },
+    {
+      "chu": "老家",
+      "doc": "lǎojiā",
+      "nghia": "quê",
+      "vd": "春节我要回老家。"
+    },
+    {
+      "chu": "大爷",
+      "doc": "dàye",
+      "nghia": "bác, cụ (gọi đàn ông lớn tuổi)",
+      "vd": "楼下的大爷每天早上散步。"
+    },
+    {
+      "chu": "剁",
+      "doc": "duò",
+      "nghia": "băm, chặt",
+      "vd": "妈妈在厨房里剁肉。"
+    },
+    {
+      "chu": "说不定",
+      "doc": "shuōbudìng",
+      "nghia": "biết đâu, không chừng",
+      "vd": "说不定他已经到了。"
+    }
+  ],
+  "yNghia": "Tiếng ồn làm ta bực gấp đôi khi không biết vì sao có nó. Mẩu giấy dán tường chỉ làm người đọc tự hỏi \"đang nói ai thế\"; một lần gõ cửa thì ra được chuyện đứa bé bốn tháng, tấm thảm cũ và mẻ bánh bao của ông cụ tầng bảy.",
+  "meo": [
+    "Mở lời khi phàn nàn: 不好意思，这么晚来敲门 (xin lỗi trước), rồi 是这样 (chuyện là thế này).",
+    "Số phòng đọc từng chữ số: 五零二 wǔ líng èr.",
+    "睡着 đọc shuì zháo (ngủ được rồi); 站着 đọc zhàn zhe (đang đứng). Cùng một chữ 着.",
+    "大爷 đọc dàye (chữ 爷 thanh nhẹ) khi gọi người lớn tuổi."
+  ],
+  "cauHoi": [
+    {
+      "hoi": "Vì sao đêm nào Vương Duyệt cũng đi lại trong nhà?",
+      "chon": [
+        "Vì chị tập thể dục sau giờ làm",
+        "Vì em bé phải được bế đi mới chịu ngủ",
+        "Vì chị lo cho mẹ đang ốm ở quê",
+        "Vì chị đợi chồng về muộn"
+      ],
+      "dung": 1,
+      "giai": "非得抱着走才肯睡."
+    },
+    {
+      "hoi": "Chuyện mẩu giấy buồn cười ở chỗ nào?",
+      "chon": [
+        "Anh Quách viết sai chữ nên không ai đọc được",
+        "Ông cụ tầng bảy là người gỡ tờ giấy xuống",
+        "Chị Vương biết rõ ai viết nhưng giả vờ không hay",
+        "Chị Vương đọc mà không biết giấy nói về mình"
+      ],
+      "dung": 3,
+      "giai": "Chị đọc mà không biết giấy nói mình, còn chê người nhảy nhót là bất lịch sự."
+    },
+    {
+      "hoi": "Câu \"我是为了自己能睡觉\" của Quách Lỗi có ý gì?",
+      "chon": [
+        "Nói vui để chị nhận thảm mà khỏi ngại",
+        "Nhắc rằng anh vẫn còn đang giận chị",
+        "Muốn chị trả tiền tấm thảm cũ",
+        "Cho biết anh chỉ nghĩ tới bản thân mình"
+      ],
+      "dung": 0,
+      "giai": "Anh nói đùa để người nhận khỏi áy náy."
+    },
+    {
+      "hoi": "Tiếng \"thịch, thịch\" lúc năm giờ sáng do đâu mà có?",
+      "chon": [
+        "Em bé làm rơi đồ chơi xuống sàn",
+        "Quách Lỗi dậy sớm chuẩn bị đi làm",
+        "Cụ Lý tầng bảy băm thịt làm bánh bao",
+        "Có người sửa thang máy"
+      ],
+      "dung": 2,
+      "giai": "Cụ Lý tầng bảy đang học làm bánh bao và băm thịt."
+    },
+    {
+      "hoi": "Lần này họ định xử lý khác lần trước ra sao?",
+      "chon": [
+        "Dán giấy ngay trước cửa nhà cụ cho cụ dễ thấy",
+        "Mặc kệ, vì cụ đã lớn tuổi",
+        "Nhờ ban quản lý toà nhà nói giúp",
+        "Tới tận nơi thăm và nói chuyện"
+      ],
+      "dung": 3,
+      "giai": "这回我可不敢再贴纸条了; hai người sẽ cùng lên thăm cụ và nói nhã nhặn."
+    }
+  ]
+}

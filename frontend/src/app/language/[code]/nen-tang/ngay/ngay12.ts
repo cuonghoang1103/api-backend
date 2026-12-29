@@ -541,7 +541,7 @@ export const NGAY_12: Lesson[] = [
         "items": [
           "Nói ~~It's in the second floor.~~ → sai giới từ! Tầng nhà luôn dùng **on**: **It's ==on== the second floor.**",
           "Nói ~~It's next the lift.~~ → thiếu **to**! Cụm đúng luôn là **next to**: **It's ==next to== the lift.**",
-          "Nói ~~You go straight.~~ hay ~~Turn to left.~~ → chỉ đường tự nhiên bỏ **you** và không thêm **to** trước **left/right**: **Go straight. Turn left.**"
+          "Nói ~~Turn to left.~~ → không thêm **to** trước **left/right**: **Turn left.** Chỉ đường cũng thường bỏ **you** cho gọn: nói **Go straight.** thay vì **You go straight.**"
         ]
       },
       {

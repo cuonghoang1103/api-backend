@@ -31,6 +31,7 @@ const RIENG: Record<MaTieng, DoNghe[]> = {
     { href: '/language/en/ielts/thi-may', hinh: 'thi', ten: h('Thi thử', 'Mock tests'), mo: h('Đề IELTS trên máy, có tính giờ', 'IELTS on computer, timed') },
     { href: '/language/en/de-thi', hinh: 'sach', ten: h('Bài xếp lớp', 'Placement test'), mo: h('Xem mình đang ở mức A1 đến B2', 'Find your level, A1 to B2') },
     { href: '/language/en/nen-tang', hinh: 'abc', ten: h('Bắt đầu từ số 0', 'Start from zero'), mo: h('28 ngày cho người chưa biết gì', '28 days for complete beginners') },
+    { href: '/language/en/bac-cau', ten: h('Bắc cầu nghe nói', 'A1 to A2 bridge'), mo: h('Đã có 15 ngày đầu, đang soạn tiếp', 'First 15 days ready, more on the way') },
     { href: '/language/en/cau-nen', hinh: 'cau', ten: h('1000 câu nền', '1000 core sentences'), mo: h('30 ngày, dịch hai chiều', '30 days, both directions') },
     { href: '/language/en/giao-tiep', hinh: 'coc', ten: h('Giao tiếp', 'Conversation'), mo: h('30 ngày hội thoại đời thường', '30 days of everyday talk') },
     { href: '/language/en/nhan-xet-tuan', hinh: 'thu', ten: h('Nhận xét tuần', 'Weekly review'), mo: h('Điểm yếu và kế hoạch tuần sau', 'Weak spots and a plan') },

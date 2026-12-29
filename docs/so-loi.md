@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Ngoại ngữ — bài xếp câu tiếng Anh đọc mẫu dính liền các từ (GHEPDOC2912)
+- **Triệu chứng:** xếp đúng câu tiếng Anh, máy đọc mẫu nhận một chuỗi không có dấu cách, ví dụ "Didyousayfiveornine?". Thấy khi đọc mã, chưa nghe lại bằng tai.
+- **Nguyên nhân:** `BuildItem` trong `sach-hoc/Blocks2.tsx` ghép mảnh bằng `join('')`. Khối này viết cho tiếng Nhật và tiếng Trung, sau dùng lại cho tiếng Anh mà chỗ đọc không đổi theo.
+- **Cách sửa (commit cùng mục này):** hàm `ghepDoc` trong `sach-hoc/ghepDoc.ts` thêm dấu cách giữa chữ Latin, giữ liền chữ Nhật, Trung và mảnh có phiên âm `{我|wǒ}`. Cách so đáp án giữ nguyên. Có `ghepDoc.test.ts`.
+- **Ảnh hưởng:** mọi bài xếp câu của các khoá tiếng Anh; chỉ sai tiếng đọc, điểm và tiến độ không đổi.
+- **Bài học:** khối dùng chung nhiều thứ tiếng phải thử với cả chữ có dấu cách lẫn chữ viết liền.
+
 ### 29/12/2026 — Web khu ngoại ngữ — Bộ từ, bộ câu báo "chưa đủ ảnh/câu" dù nội dung có sẵn (TROKHONGANH2912)
 - **Triệu chứng:** Gấu Câu Chữ: bộ "Bù N4" chỉ 3–4 từ. Gấu Đối Đáp: Dekiru Bài 1, Bài 3 và thư viện N5–N1 bị khoá.
 - **Nguyên nhân:** Máy chủ chỉ trả từ có ảnh, trong khi Câu Chữ chơi bằng nghĩa và tiếng. Đối Đáp mặc định ở kiểu "hỏi–đáp", bộ chỉ có câu ngữ pháp thì đếm ra 0. Hàm chọn mồi còn coi hai từ cùng không ảnh là trùng nhau.

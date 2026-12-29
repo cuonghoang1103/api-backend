@@ -1,0 +1,530 @@
+{
+  "id": "zh-cv-hsk6-01",
+  "nn": "zh",
+  "danhMuc": "cong-viec",
+  "cap": "HSK6",
+  "so": 1,
+  "tieuDe": "能者多劳",
+  "tieuDeViet": "Người giỏi thì làm nhiều",
+  "moTa": "Trưởng phòng Phương khen Hứa Tĩnh hết lời, rồi giao thêm cho cô một dự án của người khác. Cô không từ chối thẳng: cô đưa ra tờ kê việc và hỏi bỏ bớt cái nào. Ngôn ngữ công sở HSK6: 固然, 难免, 何况, 倘若, 无非, 未必, 宁可, 索性, 以……为准.",
+  "chuDe": "Từ chối khéo cấp trên",
+  "bieuTuong": "tray.full.fill",
+  "nguoi": [
+    {
+      "ma": "F",
+      "ten": "Trưởng phòng Phương",
+      "giong": "zh-nam",
+      "vai": "trưởng phòng"
+    },
+    {
+      "ma": "X",
+      "ten": "Hứa Tĩnh",
+      "giong": "zh-nu",
+      "vai": "nhân viên lâu năm trong phòng"
+    }
+  ],
+  "loi": [
+    {
+      "ai": "F",
+      "t": "小许，坐坐坐。喝茶还是喝咖啡？",
+      "doc": "Xiǎo Xǔ, zuò zuò zuò. Hē chá háishi hē kāfēi?",
+      "v": "Tiểu Hứa, ngồi đi, ngồi đi. Trà hay cà phê?"
+    },
+    {
+      "ai": "X",
+      "t": "方主任，您一给我倒茶，我心里就发慌。",
+      "doc": "Fāng zhǔrèn, nín yì gěi wǒ dào chá, wǒ xīnli jiù fāhuāng.",
+      "v": "Trưởng phòng Phương, hễ anh rót trà cho em là em thấy lo rồi."
+    },
+    {
+      "ai": "F",
+      "t": "哈哈，你这张嘴。我就是想当面夸夸你，上个季度的报告，上面非常满意。",
+      "doc": "Hāhā, nǐ zhè zhāng zuǐ. Wǒ jiùshì xiǎng dāngmiàn kuākua nǐ, shàng ge jìdù de bàogào, shàngmiàn fēicháng mǎnyì.",
+      "v": "Ha ha, cái miệng cô. Tôi chỉ muốn khen cô trực tiếp thôi, báo cáo quý trước, cấp trên rất hài lòng."
+    },
+    {
+      "ai": "X",
+      "t": "谢谢主任。报告是我跟小林一起做的，数据基本上都是他整理的。",
+      "doc": "Xièxie zhǔrèn. Bàogào shì wǒ gēn Xiǎo Lín yìqǐ zuò de, shùjù jīběnshang dōu shì tā zhěnglǐ de.",
+      "v": "Cảm ơn anh. Báo cáo là em làm cùng Tiểu Lâm, số liệu hầu như do cậu ấy sắp xếp cả."
+    },
+    {
+      "ai": "F",
+      "t": "你看，不抢功，这就叫格局。所以有件事，我头一个就想到了你。",
+      "doc": "Nǐ kàn, bù qiǎng gōng, zhè jiù jiào géjú. Suǒyǐ yǒu jiàn shì, wǒ tóu yí ge jiù xiǎngdào le nǐ.",
+      "v": "Đấy, không giành công, thế mới gọi là tầm. Cho nên có một việc, người đầu tiên tôi nghĩ tới là cô."
+    },
+    {
+      "ai": "X",
+      "t": "您说。",
+      "doc": "Nín shuō.",
+      "v": "Anh cứ nói ạ."
+    },
+    {
+      "ai": "F",
+      "t": "老马下个月要休长假，他手上那个培训项目，总得有人接。我想来想去，还是你最合适。",
+      "doc": "Lǎo Mǎ xià ge yuè yào xiū chángjià, tā shǒu shang nàge péixùn xiàngmù, zǒngděi yǒu rén jiē. Wǒ xiǎng lái xiǎng qù, háishi nǐ zuì héshì.",
+      "v": "Tháng sau anh Mã nghỉ dài ngày, dự án đào tạo anh ấy đang giữ thế nào cũng phải có người nhận. Tôi nghĩ đi nghĩ lại, vẫn là cô hợp nhất."
+    },
+    {
+      "ai": "X",
+      "t": "主任，我能先问一下吗？这个项目，现在做到哪一步了？",
+      "doc": "Zhǔrèn, wǒ néng xiān wèn yíxià ma? Zhège xiàngmù, xiànzài zuò dào nǎ yí bù le?",
+      "v": "Anh cho em hỏi trước một chút được không? Dự án này giờ làm tới bước nào rồi ạ?"
+    },
+    {
+      "ai": "F",
+      "t": "框架都搭好了，剩下的无非是找找老师、排排课，没什么难度。",
+      "doc": "Kuàngjià dōu dā hǎo le, shèng xià de wúfēi shì zhǎozhao lǎoshī, páipai kè, méi shénme nándù.",
+      "v": "Khung dựng xong cả rồi, phần còn lại chẳng qua là tìm giảng viên, xếp lịch học, không có gì khó.",
+      "np": [
+        {
+          "mau": "无非 + 是/V",
+          "giai": "无非 = chẳng qua chỉ là, không ngoài (coi nhẹ sự việc).",
+          "vd": "他来找我，无非是想借钱。",
+          "vdDoc": "Tā lái zhǎo wǒ, wúfēi shì xiǎng jiè qián.",
+          "vdV": "Anh ta tới tìm tôi chẳng qua là muốn vay tiền."
+        }
+      ]
+    },
+    {
+      "ai": "X",
+      "t": "可我听老马说，十二门课，到现在只定下来三门，上课的人还没找齐。",
+      "doc": "Kě wǒ tīng Lǎo Mǎ shuō, shí'èr mén kè, dào xiànzài zhǐ dìng xiàlai sān mén, shàngkè de rén hái méi zhǎo qí.",
+      "v": "Nhưng em nghe anh Mã bảo, mười hai khoá mà tới giờ mới chốt được ba, người dạy còn chưa tìm đủ."
+    },
+    {
+      "ai": "F",
+      "t": "……这个老马，嘴倒是挺快。困难嘛，固然是有一点儿，不过能者多劳嘛。",
+      "doc": "…… Zhège Lǎo Mǎ, zuǐ dàoshi tǐng kuài. Kùnnan ma, gùrán shì yǒu yìdiǎnr, búguò néngzhě duō láo ma.",
+      "v": "…Cái anh Mã này, mau miệng thật. Khó khăn thì đúng là có một chút, nhưng người giỏi thì làm nhiều mà.",
+      "np": [
+        {
+          "mau": "A 固然……，不过/但是……",
+          "giai": "固然 = đúng là, tất nhiên là (thừa nhận trước rồi mới nêu ý chính).",
+          "vd": "钱固然重要，但是健康更重要。",
+          "vdDoc": "Qián gùrán zhòngyào, dànshì jiànkāng gèng zhòngyào.",
+          "vdV": "Tiền đúng là quan trọng, nhưng sức khoẻ quan trọng hơn."
+        }
+      ]
+    },
+    {
+      "ai": "X",
+      "t": "主任，您这么看得起我，我是真的感激。正因为这样，我才不敢随口答应。",
+      "doc": "Zhǔrèn, nín zhème kàn de qǐ wǒ, wǒ shì zhēn de gǎnjī. Zhèng yīnwèi zhèyàng, wǒ cái bù gǎn suíkǒu dāying.",
+      "v": "Anh coi trọng em như vậy, em thật lòng biết ơn. Chính vì thế em mới không dám buột miệng nhận bừa."
+    },
+    {
+      "ai": "F",
+      "t": "你有什么顾虑，尽管说。",
+      "doc": "Nǐ yǒu shénme gùlǜ, jǐnguǎn shuō.",
+      "v": "Cô có gì băn khoăn, cứ nói thoải mái.",
+      "np": [
+        {
+          "mau": "尽管 + V",
+          "giai": "尽管 = cứ việc, đừng ngại (đứng trước động từ). Khi mở đầu mệnh đề, 尽管 lại có nghĩa là \"mặc dù\".",
+          "vd": "有问题尽管问。",
+          "vdDoc": "Yǒu wèntí jǐnguǎn wèn.",
+          "vdV": "Có gì cứ hỏi, đừng ngại."
+        }
+      ]
+    },
+    {
+      "ai": "X",
+      "t": "我把手上的活儿列了一下，您看看这张表。",
+      "doc": "Wǒ bǎ shǒu shang de huór liè le yíxià, nín kànkan zhè zhāng biǎo.",
+      "v": "Em có liệt kê việc em đang làm, anh xem tờ này ạ."
+    },
+    {
+      "ai": "F",
+      "t": "嚯，你这是有备而来啊。",
+      "doc": "Huò, nǐ zhè shì yǒu bèi ér lái a.",
+      "v": "Chà, cô chuẩn bị sẵn rồi mới tới đấy nhỉ."
+    },
+    {
+      "ai": "X",
+      "t": "不瞒您说，老马请假的事一定下来，我就估计您会找我。",
+      "doc": "Bù mán nín shuō, Lǎo Mǎ qǐngjià de shì yí dìng xiàlai, wǒ jiù gūjì nín huì zhǎo wǒ.",
+      "v": "Không giấu gì anh, việc anh Mã xin nghỉ vừa chốt xong là em đoán anh sẽ tìm em."
+    },
+    {
+      "ai": "F",
+      "t": "我看看……新员工手册、客户回访、季度报告，还有年会？年会怎么也在你这儿？",
+      "doc": "Wǒ kànkan…… xīn yuángōng shǒucè, kèhù huífǎng, jìdù bàogào, hái yǒu niánhuì? Niánhuì zěnme yě zài nǐ zhèr?",
+      "v": "Để tôi xem… sổ tay nhân viên mới, gọi lại khách hàng, báo cáo quý, cả tiệc cuối năm nữa? Sao tiệc cuối năm cũng ở chỗ cô?"
+    },
+    {
+      "ai": "X",
+      "t": "去年您也说过，能者多劳。",
+      "doc": "Qùnián nín yě shuō guo, néngzhě duō láo.",
+      "v": "Năm ngoái anh cũng bảo, người giỏi thì làm nhiều."
+    },
+    {
+      "ai": "F",
+      "t": "……是吗？我还说过这话？",
+      "doc": "…… Shì ma? Wǒ hái shuō guo zhè huà?",
+      "v": "…Thế à? Tôi có nói câu đó sao?"
+    },
+    {
+      "ai": "X",
+      "t": "您说过四回。主任，我不是不愿意干，我是怕样样都接，样样都干不好。",
+      "doc": "Nín shuō guo sì huí. Zhǔrèn, wǒ bú shì bú yuànyì gàn, wǒ shì pà yàngyàng dōu jiē, yàngyàng dōu gàn bu hǎo.",
+      "v": "Anh nói bốn lần rồi ạ. Không phải em không muốn làm, em sợ cái gì cũng nhận thì cái gì cũng làm không tới nơi."
+    },
+    {
+      "ai": "F",
+      "t": "年轻人嘛，忙一点儿难免，咬咬牙也就过去了。",
+      "doc": "Niánqīngrén ma, máng yìdiǎnr nánmiǎn, yǎoyao yá yě jiù guòqu le.",
+      "v": "Người trẻ mà, bận một chút là khó tránh, cắn răng một cái là qua thôi.",
+      "np": [
+        {
+          "mau": "难免",
+          "giai": "难免 = khó tránh khỏi; đứng trước động từ hoặc làm vị ngữ.",
+          "vd": "第一次做，难免出错。",
+          "vdDoc": "Dì yī cì zuò, nánmiǎn chū cuò.",
+          "vdV": "Lần đầu làm thì khó tránh khỏi sai."
+        }
+      ]
+    },
+    {
+      "ai": "X",
+      "t": "我咬牙倒没什么，可培训要是办砸了，丢的是整个部门的脸。何况来听课的，都是刚进公司的新人。",
+      "doc": "Wǒ yǎoyá dào méi shénme, kě péixùn yàoshi bàn zá le, diū de shì zhěnggè bùmén de liǎn. Hékuàng lái tīngkè de, dōu shì gāng jìn gōngsī de xīnrén.",
+      "v": "Em cắn răng thì không sao, nhưng nếu đào tạo mà hỏng thì mất mặt cả phòng. Huống hồ người tới học toàn là nhân viên vừa vào công ty.",
+      "np": [
+        {
+          "mau": "……，何况……",
+          "giai": "何况 = huống hồ, huống chi (thêm lý do mạnh hơn).",
+          "vd": "大人都怕，何况孩子。",
+          "vdDoc": "Dàrén dōu pà, hékuàng háizi.",
+          "vdV": "Người lớn còn sợ, huống hồ trẻ con."
+        }
+      ]
+    },
+    {
+      "ai": "F",
+      "t": "嗯，这倒是。第一印象坏了，往后就不好带了。",
+      "doc": "Ǹg, zhè dàoshi. Dì yī yìnxiàng huài le, wǎnghòu jiù bù hǎo dài le.",
+      "v": "Ừ, cũng phải. Ấn tượng đầu mà hỏng thì về sau khó dẫn dắt."
+    },
+    {
+      "ai": "X",
+      "t": "所以我想跟您商量：倘若您一定要我接，那表上这四件事，您帮我去掉两件。去掉哪两件，由您定。",
+      "doc": "Suǒyǐ wǒ xiǎng gēn nín shāngliang: tǎngruò nín yídìng yào wǒ jiē, nà biǎo shang zhè sì jiàn shì, nín bāng wǒ qùdiào liǎng jiàn. Qùdiào nǎ liǎng jiàn, yóu nín dìng.",
+      "v": "Nên em muốn bàn với anh: nếu anh nhất định muốn em nhận, vậy trong bốn việc ở tờ này, anh bớt giúp em hai việc. Bớt hai việc nào, tuỳ anh quyết.",
+      "khac": [
+        {
+          "kieu": "mềm mỏng",
+          "t": "您看这几件事，哪件可以先放一放？",
+          "doc": "Nín kàn zhè jǐ jiàn shì, nǎ jiàn kěyǐ xiān fàng yi fàng?",
+          "v": "Anh xem trong mấy việc này, việc nào có thể tạm gác lại ạ?"
+        }
+      ],
+      "np": [
+        {
+          "mau": "倘若……，(那/就)……",
+          "giai": "倘若 = nếu như (trang trọng hơn 如果).",
+          "vd": "倘若明天下雨，活动就改到下周。",
+          "vdDoc": "Tǎngruò míngtiān xià yǔ, huódòng jiù gǎi dào xià zhōu.",
+          "vdV": "Nếu mai mưa thì hoạt động dời sang tuần sau."
+        }
+      ]
+    },
+    {
+      "ai": "F",
+      "t": "你这是把难题又推回给我了。",
+      "doc": "Nǐ zhè shì bǎ nántí yòu tuī huí gěi wǒ le.",
+      "v": "Thế là cô lại đẩy bài toán khó về cho tôi."
+    },
+    {
+      "ai": "X",
+      "t": "不敢。只是哪件要紧，哪件可以缓一缓，您比我看得清楚。",
+      "doc": "Bù gǎn. Zhǐshì nǎ jiàn yàojǐn, nǎ jiàn kěyǐ huǎn yi huǎn, nín bǐ wǒ kàn de qīngchu.",
+      "v": "Em không dám. Chỉ là việc nào gấp, việc nào hoãn được, anh nhìn rõ hơn em."
+    },
+    {
+      "ai": "F",
+      "t": "年会……年会让小林去办吧，他点子多。季度报告嘛，还得是你。",
+      "doc": "Niánhuì…… niánhuì ràng Xiǎo Lín qù bàn ba, tā diǎnzi duō. Jìdù bàogào ma, hái děi shì nǐ.",
+      "v": "Tiệc cuối năm… để Tiểu Lâm làm đi, cậu ấy lắm ý tưởng. Còn báo cáo quý thì vẫn phải là cô."
+    },
+    {
+      "ai": "X",
+      "t": "那小林那边，是您跟他说，还是我跟他说？",
+      "doc": "Nà Xiǎo Lín nàbiān, shì nín gēn tā shuō, háishi wǒ gēn tā shuō?",
+      "v": "Vậy phía Tiểu Lâm, anh nói với cậu ấy hay để em nói ạ?"
+    },
+    {
+      "ai": "F",
+      "t": "你说吧，你们熟。",
+      "doc": "Nǐ shuō ba, nǐmen shú.",
+      "v": "Cô nói đi, hai người thân nhau."
+    },
+    {
+      "ai": "X",
+      "t": "主任，这个恐怕得您来说。我去说，是推活儿；您去说，是信任他。",
+      "doc": "Zhǔrèn, zhège kǒngpà děi nín lái shuō. Wǒ qù shuō, shì tuī huór; nín qù shuō, shì xìnrèn tā.",
+      "v": "Cái này e là phải anh nói ạ. Em nói thì thành đùn việc; anh nói thì là tin tưởng cậu ấy."
+    },
+    {
+      "ai": "F",
+      "t": "有道理，有道理。那客户回访呢？",
+      "doc": "Yǒu dàolǐ, yǒu dàolǐ. Nà kèhù huífǎng ne?",
+      "v": "Có lý, có lý. Thế còn việc gọi lại khách hàng?"
+    },
+    {
+      "ai": "X",
+      "t": "回访可以推迟到下个月，客户那边未必介意，可是得提前打个招呼。",
+      "doc": "Huífǎng kěyǐ tuīchí dào xià ge yuè, kèhù nàbiān wèibì jièyì, kěshì děi tíqián dǎ ge zhāohu.",
+      "v": "Có thể lùi sang tháng sau, phía khách hàng chưa chắc đã phiền, nhưng phải báo trước một tiếng.",
+      "np": [
+        {
+          "mau": "未必 + V",
+          "giai": "未必 = chưa chắc, không hẳn (phủ định nhẹ).",
+          "vd": "贵的东西未必好。",
+          "vdDoc": "Guì de dōngxi wèibì hǎo.",
+          "vdV": "Đồ đắt chưa chắc đã tốt."
+        }
+      ]
+    },
+    {
+      "ai": "F",
+      "t": "好，就这么办。这下你可以痛痛快快地答应了吧？",
+      "doc": "Hǎo, jiù zhème bàn. Zhè xià nǐ kěyǐ tòngtòng kuàikuài de dāying le ba?",
+      "v": "Được, cứ thế mà làm. Giờ thì cô nhận lời cho sảng khoái được rồi chứ?"
+    },
+    {
+      "ai": "X",
+      "t": "还有最后一条。剩下九门课，下个月全开，我做不到。我宁可先开五门，也不愿意凑数。",
+      "doc": "Hái yǒu zuìhòu yì tiáo. Shèng xià jiǔ mén kè, xià ge yuè quán kāi, wǒ zuò bu dào. Wǒ nìngkě xiān kāi wǔ mén, yě bú yuànyì còushù.",
+      "v": "Còn điều cuối. Chín khoá còn lại mà mở hết trong tháng sau thì em không làm được. Em thà mở năm khoá trước, chứ không muốn làm cho đủ số.",
+      "np": [
+        {
+          "mau": "宁可 A，也不 B",
+          "giai": "Thà A chứ không B (chọn cái chịu thiệt hơn).",
+          "vd": "我宁可走路，也不坐他的车。",
+          "vdDoc": "Wǒ nìngkě zǒulù, yě bú zuò tā de chē.",
+          "vdV": "Tôi thà đi bộ chứ không ngồi xe anh ta."
+        }
+      ]
+    },
+    {
+      "ai": "F",
+      "t": "五门……跟上面不太好交代啊。",
+      "doc": "Wǔ mén…… gēn shàngmiàn bú tài hǎo jiāodài a.",
+      "v": "Năm khoá… khó ăn nói với cấp trên đấy."
+    },
+    {
+      "ai": "X",
+      "t": "那您索性这么跟他们说：先开五门，听听新人的意见，再决定后面四门怎么改。这不叫慢，叫稳。",
+      "doc": "Nà nín suǒxìng zhème gēn tāmen shuō: xiān kāi wǔ mén, tīngting xīnrén de yìjiàn, zài juédìng hòumiàn sì mén zěnme gǎi. Zhè bú jiào màn, jiào wěn.",
+      "v": "Vậy anh cứ nói thẳng với họ thế này: mở năm khoá trước, nghe ý kiến người mới, rồi quyết bốn khoá sau sửa ra sao. Thế không gọi là chậm, mà gọi là chắc.",
+      "np": [
+        {
+          "mau": "索性 + V",
+          "giai": "索性 = thôi thì cứ… luôn, dứt khoát làm hẳn.",
+          "vd": "睡不着，我索性起来看书。",
+          "vdDoc": "Shuì bu zháo, wǒ suǒxìng qǐlai kàn shū.",
+          "vdV": "Không ngủ được, tôi dậy đọc sách luôn."
+        }
+      ]
+    },
+    {
+      "ai": "F",
+      "t": "小许啊，我本来是想夸你两句，让你帮个忙。怎么聊着聊着，变成你教我怎么汇报了？",
+      "doc": "Xiǎo Xǔ a, wǒ běnlái shì xiǎng kuā nǐ liǎng jù, ràng nǐ bāng ge máng. Zěnme liáo zhe liáo zhe, biànchéng nǐ jiāo wǒ zěnme huìbào le?",
+      "v": "Tiểu Hứa này, vốn tôi định khen cô đôi câu rồi nhờ giúp một việc. Sao nói một hồi lại thành cô dạy tôi cách báo cáo thế?"
+    },
+    {
+      "ai": "X",
+      "t": "您夸我的那两句，我都记着呢。今天说定的这几条，我回去也发封邮件给您，咱们以邮件为准。",
+      "doc": "Nín kuā wǒ de nà liǎng jù, wǒ dōu jì zhe ne. Jīntiān shuōdìng de zhè jǐ tiáo, wǒ huíqu yě fā fēng yóujiàn gěi nín, zánmen yǐ yóujiàn wéi zhǔn.",
+      "v": "Hai câu anh khen, em vẫn nhớ mà. Mấy điều chốt hôm nay, em về cũng gửi email cho anh, mình cứ lấy email làm chuẩn ạ.",
+      "khac": [
+        {
+          "kieu": "chuyên nghiệp",
+          "t": "会后我整理一份纪要，请您确认。",
+          "doc": "Huì hòu wǒ zhěnglǐ yí fèn jìyào, qǐng nín quèrèn.",
+          "v": "Sau buổi họp em sẽ gửi bản tóm tắt, nhờ anh xác nhận."
+        }
+      ],
+      "np": [
+        {
+          "mau": "以 A 为 B",
+          "giai": "Lấy A làm B (chuẩn, trung tâm, mục tiêu…).",
+          "vd": "时间以通知为准。",
+          "vdDoc": "Shíjiān yǐ tōngzhī wéi zhǔn.",
+          "vdV": "Thời gian lấy thông báo làm chuẩn."
+        }
+      ]
+    },
+    {
+      "ai": "F",
+      "t": "……行。茶凉了，我再给你倒一杯。",
+      "doc": "…… Xíng. Chá liáng le, wǒ zài gěi nǐ dào yì bēi.",
+      "v": "…Được. Trà nguội rồi, để tôi rót cho cô chén nữa."
+    },
+    {
+      "ai": "X",
+      "t": "主任，您可别再倒了，我害怕。",
+      "doc": "Zhǔrèn, nín kě bié zài dào le, wǒ hàipà.",
+      "v": "Anh đừng rót nữa, em sợ lắm ạ."
+    }
+  ],
+  "tuVung": [
+    {
+      "chu": "能者多劳",
+      "doc": "néngzhě duō láo",
+      "nghia": "người giỏi thì làm nhiều (khen, nhưng hay dùng để giao thêm việc)",
+      "vd": "他总说能者多劳，把活儿都给我。"
+    },
+    {
+      "chu": "发慌",
+      "doc": "fāhuāng",
+      "nghia": "hoang mang, thấy lo",
+      "vd": "一上台我就发慌。"
+    },
+    {
+      "chu": "季度",
+      "doc": "jìdù",
+      "nghia": "quý (ba tháng)",
+      "vd": "这个季度的任务完成了。"
+    },
+    {
+      "chu": "抢功",
+      "doc": "qiǎng gōng",
+      "nghia": "giành công",
+      "vd": "他喜欢抢功，大家都不服。"
+    },
+    {
+      "chu": "格局",
+      "doc": "géjú",
+      "nghia": "tầm nhìn, độ rộng rãi của một người",
+      "vd": "做人要有格局。"
+    },
+    {
+      "chu": "框架",
+      "doc": "kuàngjià",
+      "nghia": "khung, sườn",
+      "vd": "先把文章的框架搭好。"
+    },
+    {
+      "chu": "随口",
+      "doc": "suíkǒu",
+      "nghia": "buột miệng, tiện miệng",
+      "vd": "我只是随口一说。"
+    },
+    {
+      "chu": "顾虑",
+      "doc": "gùlǜ",
+      "nghia": "điều băn khoăn, e ngại",
+      "vd": "你有什么顾虑吗？"
+    },
+    {
+      "chu": "有备而来",
+      "doc": "yǒu bèi ér lái",
+      "nghia": "tới với sự chuẩn bị sẵn",
+      "vd": "对方显然是有备而来。"
+    },
+    {
+      "chu": "回访",
+      "doc": "huífǎng",
+      "nghia": "gọi lại, thăm lại (khách hàng)",
+      "vd": "我们每个月回访一次客户。"
+    },
+    {
+      "chu": "办砸",
+      "doc": "bàn zá",
+      "nghia": "làm hỏng việc (khẩu ngữ)",
+      "vd": "这件事千万别办砸了。"
+    },
+    {
+      "chu": "点子",
+      "doc": "diǎnzi",
+      "nghia": "ý tưởng, sáng kiến",
+      "vd": "她的点子特别多。"
+    },
+    {
+      "chu": "凑数",
+      "doc": "còushù",
+      "nghia": "làm cho đủ số",
+      "vd": "质量不好的，别拿来凑数。"
+    },
+    {
+      "chu": "交代",
+      "doc": "jiāodài",
+      "nghia": "ăn nói, giải trình (với ai)",
+      "vd": "这件事我没法跟家里交代。"
+    },
+    {
+      "chu": "汇报",
+      "doc": "huìbào",
+      "nghia": "báo cáo",
+      "vd": "他每周向经理汇报工作。"
+    }
+  ],
+  "yNghia": "Lời khen có khi là giấy gói của một việc nặng. Từ chối giỏi không phải là nói \"không\", mà là bày ra cái giá của chữ \"có\": nhận thêm thì bớt gì, ai quyết, tới đâu là đủ. Làm vậy giữ được cả chất lượng lẫn thể diện của người giao việc.",
+  "meo": [
+    "Từ chối khéo với sếp: biết ơn trước (您这么看得起我，我是真的感激), rồi đưa việc cụ thể, rồi để sếp chọn (由您定).",
+    "倒 có hai cách đọc: 倒茶 dào chá (rót trà), 倒是 dàoshi (thì đúng là); còn dǎo dùng trong 摔倒 (ngã).",
+    "有人接 (nhận việc), 有备而来 và 以……为准 là khẩu ngữ công sở, viết email cũng dùng được.",
+    "交代 trong bài là \"ăn nói với cấp trên\", không phải \"dặn dò\"."
+  ],
+  "cauHoi": [
+    {
+      "hoi": "Vì sao Hứa Tĩnh nói hễ sếp rót trà là cô thấy lo?",
+      "chon": [
+        "Vì cô không quen uống trà vào giờ làm",
+        "Vì cô đoán sếp sắp nhờ thêm việc",
+        "Vì cô sợ bị phê bình về bản báo cáo",
+        "Vì sếp hiếm khi tiếp ai trong phòng riêng"
+      ],
+      "dung": 1,
+      "giai": "Cô biết sự ân cần ấy thường mở đầu cho một việc sắp giao."
+    },
+    {
+      "hoi": "Câu \"您说过四回\" có hàm ý gì?",
+      "chon": [
+        "Lời khen đó đã nhiều lần là cớ giao thêm việc",
+        "Cô tự hào vì được sếp khen nhiều đến thế",
+        "Cô muốn sếp nhắc lại lời khen đó trước mặt cả phòng",
+        "Cô nhớ dai nên hợp với việc báo cáo số liệu"
+      ],
+      "dung": 0,
+      "giai": "Sếp lặp đi lặp lại câu khen ấy mỗi lần giao thêm việc, và cô nhớ rõ."
+    },
+    {
+      "hoi": "Vì sao cô muốn chính sếp nói với Tiểu Lâm?",
+      "chon": [
+        "Vì cô và Tiểu Lâm đang giận nhau",
+        "Vì sếp thân với Tiểu Lâm hơn cô, nói gì cũng dễ",
+        "Vì Tiểu Lâm chỉ nghe lời người lớn tuổi",
+        "Vì cùng một việc, lời sếp nghe như sự tin cậy"
+      ],
+      "dung": 3,
+      "giai": "我去说，是推活儿；您去说，是信任他."
+    },
+    {
+      "hoi": "Cô giúp sếp \"ăn nói với cấp trên\" bằng cách nào?",
+      "chon": [
+        "Đề nghị giấu số khoá thật cho tới cuối năm",
+        "Nhận tự mình lên trình bày thay",
+        "Biến việc mở ít khoá thành một bước đi chắc chắn",
+        "Đổ lỗi chậm trễ cho anh Mã"
+      ],
+      "dung": 2,
+      "giai": "Cô đổi cách gọi: mở năm khoá trước để nghe góp ý, 不叫慢，叫稳."
+    },
+    {
+      "hoi": "Thái độ chung của Hứa Tĩnh trong cuộc nói chuyện là gì?",
+      "chon": [
+        "Bực bội nhưng cố nén, chỉ mong nói cho xong chuyện",
+        "Mềm lời mà giữ chắc giới hạn",
+        "Rụt rè, sếp bảo gì cũng nghe",
+        "Lạnh nhạt, muốn xin sang phòng khác"
+      ],
+      "dung": 1,
+      "giai": "Cô nhã nhặn, có đùa, nhưng không lùi ở điều kiện nào và chốt bằng email."
+    }
+  ]
+}

@@ -496,7 +496,7 @@ export const NGAY_11: Lesson[] = [
           '~~I didn\'t went.~~ · ~~Did you went?~~ → **I didn\'t go. · Did you go?** Có did / didn\'t rồi thì động từ về nguyên mẫu.',
           '~~I losed my bag.~~ → **I lost my bag.** Động từ bất quy tắc không thêm -ed. Hay gặp: ~~buyed~~ → bought, ~~leaved~~ → left, ~~goed~~ → went.',
           '~~Before two days, I…~~ → **Two days ago, I…** "Hai ngày trước" là **ago**, và ago đứng **sau**. "before" cần một mốc: before Friday, before the party.',
-          '~~At the end, the driver found my bag.~~ → **In the end, the driver found my bag.** "at the end" phải có **of + cái gì** đi sau.',
+          '~~At the end, the driver found my bag.~~ → **In the end, the driver found my bag.** "in the end" = cuối cùng thì. "at the end" = ở đoạn cuối, thường có **of + cái gì** đi sau: at the end of the day.',
           '~~Yesterday I am very tired.~~ → **Yesterday I was really tired.** be cũng đổi: am / is → **was**, are → **were**.',
           '~~The engine was died.~~ · ~~I was forgot.~~ → **The engine died. · I forgot.** Đừng thêm was trước động từ quá khứ. Câu có V2 rồi thì không cần be.',
           '(Im lặng suốt khi người khác kể) → **Oh no! · Really? · Then what?** Người Việt lịch sự bằng cách ngồi im nghe. Người Anh – Mỹ – Úc thì nghĩ bạn chán hoặc không hiểu.',

@@ -55,7 +55,7 @@
       "doc": "Yí kuài pǔtōng de mùtou, jīngguò bào, jù, dǎmó, mànmàn biàn chéng yì bǎ yǐzi. Nà zhǒng tāshi gǎn, shì rènhé bàobiǎo dōu gěi bu liǎo wǒ de.",
       "v": "Một khúc gỗ bình thường, qua bào, cưa, đánh nhẵn, dần dần thành một chiếc ghế. Cảm giác vững chãi ấy, không bảng báo cáo nào cho tôi được.",
       "np": [
-        { "mau": "任何 + N + 都 + (不) + V", "giai": "任何 = bất kỳ… nào; luôn đi với 都 phía sau: 任何人都可以, 任何报表都给不了.", "vd": "任何问题都可以问我。", "vdDoc": "Rènhé wèntí dōu kěyǐ wèn wǒ.", "vdV": "Bất kỳ câu hỏi nào cũng có thể hỏi tôi." }
+        { "mau": "任何 + N + 都 + (不) + V", "giai": "任何 = bất kỳ… nào. Khi đứng đầu câu hay làm chủ ngữ thì thường có 都 (hoặc 也) phía sau: 任何人都可以, 任何报表都给不了. Đứng sau động từ thì không cần 都: 没有任何问题 (không có vấn đề gì).", "vd": "任何问题都可以问我。", "vdDoc": "Rènhé wèntí dōu kěyǐ wèn wǒ.", "vdV": "Bất kỳ câu hỏi nào cũng có thể hỏi tôi." }
       ]
     },
     {
@@ -111,7 +111,7 @@
       "v": "Những ngày đó, không chỉ một lần tôi tự hỏi lúc nửa đêm: giả như ngày ấy không nghỉ việc, liệu tôi bây giờ có hạnh phúc hơn không?",
       "np": [
         { "mau": "倘若…，(就)…", "giai": "倘若 = giả như, nếu như — văn viết, trang trọng hơn 如果/要是.", "vd": "倘若有机会，我还想再去一次。", "vdDoc": "Tǎngruò yǒu jīhuì, wǒ hái xiǎng zài qù yí cì.", "vdV": "Giả như có cơ hội, tôi vẫn muốn đi thêm lần nữa." },
-        { "mau": "不止 + số lượng", "giai": "不止 = không chỉ, hơn cả (con số đó): 不止一次 (không chỉ một lần), 不止十个人.", "vd": "这个问题我问过不止三次了。", "vdDoc": "Zhège wèntí wǒ wèn guo bùzhǐ sān cì le.", "vdV": "Câu này tôi hỏi không dưới ba lần rồi." }
+        { "mau": "不止 + số lượng", "giai": "不止 = không chỉ, hơn cả (con số đó): 不止一次 (không chỉ một lần), 不止十个人.", "vd": "这个问题我问过不止三次了。", "vdDoc": "Zhège wèntí wǒ wèn guo bùzhǐ sān cì le.", "vdV": "Câu này tôi hỏi hơn ba lần rồi." }
       ]
     },
     {

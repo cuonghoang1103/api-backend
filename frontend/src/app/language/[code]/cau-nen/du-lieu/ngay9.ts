@@ -34,7 +34,7 @@ export const NGAY_9: NgayCauNen = {
       { en: 'We need to talk.', vi: 'Chúng ta cần nói chuyện.' },
       { en: 'Do you want something to drink?', vi: 'Bạn có muốn uống gì không?' },
     ],
-    meo: ['Hai động từ đứng cạnh nhau trong câu Việt ⇒ động từ thứ hai phải đổi: **to V** (sau want, need) hoặc **V-ing** (sau like, enjoy, love, hate).'],
+    meo: ['Hai động từ đứng cạnh nhau trong câu Việt ⇒ động từ thứ hai phải đổi: **to V** (sau want, need) hoặc **V-ing** (sau like, enjoy, love, hate). Riêng sau **can / can\'t** thì giữ nguyên: I can swim (Ngày 8).'],
   },
   nguPhap: [
     { t: 'h', text: '1. Động từ nào đi với gì?' },

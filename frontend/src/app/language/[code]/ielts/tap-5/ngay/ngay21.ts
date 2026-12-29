@@ -132,7 +132,7 @@ export const NGAY_21: Lesson[] = [
           "~~What I worry is the cost.~~ → What I worry **about** is the cost. Động từ có giới từ (worry about, care about, object to) phải giữ giới từ trong mệnh đề What.",
           "~~What makes me surprised it is the price.~~ → What surprises me is the price. Không thêm **it** sau mệnh đề What; và dùng động từ cảm xúc thẳng (surprises, bothers, strikes).",
           "~~It is the parents that makes the decision.~~ → It's the parents **who make** the decision. Động từ sau that / who hoà hợp với danh từ được chẻ (parents ⇒ make).",
-          "~~The reason is because…~~ → The reason is **that**… — lỗi rất hay nghe ở band 6–7.",
+          "“The reason is because…”: người bản ngữ cũng nói, nên trong phòng thi nói không đáng lo. Muốn chuẩn hơn, và khi viết: The reason is **that**…",
           "Lặp “is is” (What matters is is…) khi nói nhanh: người bản ngữ cũng mắc, giám khảo ít trừ, nhưng đừng tập thành thói quen.",
         ],
       },

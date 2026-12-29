@@ -52,7 +52,7 @@ export const NGAY_1: Lesson[] = [
         rows: [
           ["1", "Từ hạn định (determiner)", "**the** / a / this / many / several", "Mạo từ nằm ở ô này"],
           ["2", "Tính từ (và trạng từ đứng trước nó)", "**rapidly growing** / significant", "Ý kiến → kích cỡ → tuổi → màu → nguồn gốc → chất liệu"],
-          ["3", "Danh từ làm tính từ", "**tourism** industry / **government** policy", "Luôn số ít: a **car** factory (~~cars factory~~)"],
+          ["3", "Danh từ làm tính từ", "**tourism** industry / **government** policy", "Thường số ít: a **car** factory (~~cars factory~~). Vài cụm giữ -s: a **sports** car"],
           ["4", "==Danh từ chính== (head noun)", "**industry**", "Động từ chia theo từ này"],
           ["5", "Phần bổ nghĩa sau", "**in South-East Asia** / that employs millions", "Giới từ + N · mệnh đề quan hệ · V-ing / V3 · to V"],
         ],
@@ -121,7 +121,7 @@ export const NGAY_1: Lesson[] = [
           "Khi nói (Speaking), đừng dừng lại để nghĩ mạo từ. Hãy học thuộc cả cụm: **play an important role**, **have a negative effect on**, **the vast majority of** — cụm đúng thì mạo từ đúng theo.",
         ],
       },
-      { t: "rule", formula: "N đếm được số ít KHÔNG BAO GIỜ đứng trần: phải có a / an / the / this / my…", vi: "~~It has positive effect~~ → It has a positive effect. Đây là lỗi thiếu mạo từ hay gặp nhất." },
+      { t: "rule", formula: "N đếm được số ít không đứng trần: cần a / an / the / this / my… (trừ cụm cố định: by car, at university)", vi: "~~It has positive effect~~ → It has a positive effect. Đây là lỗi thiếu mạo từ hay gặp nhất." },
 
       /* ── 3 ── */
       { t: "h", text: "3. Bổ nghĩa TRƯỚC danh từ ở band 7: trạng từ + tính từ, tính từ ghép, danh từ làm tính từ" },
@@ -268,7 +268,7 @@ export const NGAY_1: Lesson[] = [
           ["**One of the** + N số nhiều", "số ÍT", "One of the causes **is** poor diet."],
           ["**The majority of / Most of the** + N số nhiều", "số NHIỀU", "The majority of residents **support** the plan."],
           ["**The proportion / percentage / level / amount of** + N", "số ÍT", "The proportion of women in parliament **remains** low."],
-          ["**A range / variety / series of** + N số nhiều", "thường số ÍT trong văn viết", "A range of measures **has** been proposed. (have cũng gặp)"],
+          ["**A range / variety / series of** + N số nhiều", "số ÍT hoặc số NHIỀU đều gặp; riêng series thường số ít", "A range of measures **has / have** been proposed. · A series of tests **was** carried out."],
           ["N không đếm được + bổ nghĩa số nhiều", "số ÍT", "Research into sleep disorders **shows** that…"],
           ["**Each / Every** + N số ít · **Each of the** + N số nhiều", "số ÍT", "Each of these factors **plays** a part."],
         ],

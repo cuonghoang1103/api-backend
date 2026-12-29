@@ -102,7 +102,7 @@ export const NGAY_3: Lesson[] = [
         items: [
           "Chia theo danh từ **gần nhất**: ~~The quality of the roads have improved.~~ → **has** improved.",
           "Quên -s sau mệnh đề quan hệ dài: ~~A child who spends hours on screens and rarely plays outside tend to…~~ → **tends**.",
-          "Chủ ngữ là V-ing hoặc cả một mệnh đề ⇒ **luôn số ít**: **Raising** taxes on sugary drinks **is** unpopular. · **What matters** most **is** consistency.",
+          "Chủ ngữ là một V-ing hoặc cả một mệnh đề ⇒ **số ít**: **Raising** taxes on sugary drinks **is** unpopular. · **What matters** most **is** consistency. (Hai việc khác nhau nối bằng and thì số nhiều: **Reading and writing are** different skills.)",
           "Đảo ngữ và There: động từ theo danh từ **đứng sau**: There **are** a number of reasons. · Among the causes **is** a lack of funding.",
         ],
       },
@@ -124,7 +124,7 @@ export const NGAY_3: Lesson[] = [
         rows: [
           ["**The number of** + N số nhiều", "số ít", "The number of applicants **has** fallen.", "Nói về một con số"],
           ["**A number of** + N số nhiều", "số nhiều", "A number of studies **have** shown this.", "= several"],
-          ["A range / variety / series **of** + N số nhiều", "thường số ít trong văn viết trang trọng", "A range of measures **has** been proposed. (have cũng gặp)", "Chọn một cách và giữ suốt bài"],
+          ["A range / variety / series **of** + N số nhiều", "số ít hoặc số nhiều đều gặp; riêng series thường số ít", "A range of measures **has / have** been proposed. · A series of tests **was** carried out.", "Chọn một cách và giữ suốt bài"],
           ["**Each / Every / Either / Neither** (+ of…)", "số ít", "Each of these solutions **has** a cost.", "Xét từng cái một"],
           ["Danh từ không đếm được: research, evidence, advice, information, equipment, knowledge, progress", "số ít", "The evidence **suggests** otherwise.", "Không thêm -s, không a / an"],
           ["data · media · criteria · phenomena", "số nhiều trong văn học thuật (data, media dùng số ít cũng được chấp nhận)", "The criteria **are** unclear. · The data **show** / shows…", "Số ít: criterion, phenomenon"],
@@ -172,7 +172,7 @@ export const NGAY_3: Lesson[] = [
           ["~~Number of cars rose.~~ · ~~Majority of people~~", "**The number of** cars · **The majority of** people", "the + N + of: number, rate, proportion, percentage, amount, level, majority, rest"],
           ["~~He is engineer.~~ · ~~as teacher~~", "He is **an** engineer. · as **a** teacher", "Nghề nghiệp, vai trò: đếm được số ít ⇒ a / an"],
           ["~~the UK and the Vietnam~~", "**the UK**, **the US**, **the Netherlands**, **the Philippines** · **Vietnam**, **Japan**", "the chỉ khi tên có Kingdom / States / Republic hoặc số nhiều"],
-          ["~~Same problem exists…~~ · ~~Most important factor~~", "**The same** problem · **The most** important factor · **the only**, **the first**, **the main**", "Từ xác định duy nhất ⇒ the"],
+          ["~~Same problem exists…~~ · ~~Most important factor~~", "**The same** problem · **The most** important factor · **the only**, **the first**, **the main**", "Từ xác định duy nhất ⇒ the. Riêng only: có my / her thì bỏ the (**my only** brother); con một là **an only** child"],
         ],
       },
       {
@@ -191,7 +191,7 @@ export const NGAY_3: Lesson[] = [
           "Thấy **of** sau danh từ ⇒ phần lớn cần the ở trước: the cost of living, the role of parents, the spread of misinformation.",
         ],
       },
-      { t: "rule", formula: "N đếm được số ít ⇒ luôn có a / an / the · N trừu tượng nói chung ⇒ không mạo từ · N + of … ⇒ the", vi: "Ba kiểm tra này bắt được phần lớn lỗi mạo từ của người Việt ở band 7." },
+      { t: "rule", formula: "N đếm được số ít ⇒ cần a / an / the (hoặc my, this, its…) · N trừu tượng nói chung ⇒ không mạo từ · N + of … ⇒ the", vi: "Ba kiểm tra này bắt được phần lớn lỗi mạo từ của người Việt ở band 7." },
       {
         t: "quiz", id: "t5d3-mao-tu-dich", kind: "translate", title: "Dịch sang tiếng Anh — mạo từ (5 câu)", grammar: "Bốn câu hỏi chọn mạo từ",
         items: [
@@ -212,7 +212,7 @@ export const NGAY_3: Lesson[] = [
           { q: "Rising sea levels are a threat to ___ Netherlands and ___ Bangladesh.", options: ["the / the", "the / Ø", "Ø / Ø"], correct: 1, why: "Tên nước số nhiều có the: the Netherlands. Bangladesh không có." },
           { q: "___ internet has made ___ information far easier to find.", options: ["The / the", "Ø / the", "The / Ø"], correct: 2, why: "the internet (duy nhất); information nói chung không mạo từ." },
           { q: "He was sent to ___ prison for three years; his wife went to ___ prison every week to visit him.", options: ["Ø / the", "the / Ø", "a / a"], correct: 0, why: "Đi tù (chức năng): to prison. Đến toà nhà nhà tù để thăm: to the prison." },
-          { q: "This is ___ only study that has followed ___ same families for forty years.", options: ["an / a", "the / the", "the / a"], correct: 1, why: "only và same luôn đi với the." },
+          { q: "This is ___ only study that has followed ___ same families for forty years.", options: ["an / a", "the / the", "the / a"], correct: 1, why: "Chỉ có một nghiên cứu như vậy ⇒ the only study; đúng những gia đình đó ⇒ the same families." },
         ],
       },
 
@@ -294,7 +294,7 @@ export const NGAY_3: Lesson[] = [
         caption: "Mẫu — ba dòng của một người học band 7. Bạn tự lập bảng của mình với ít nhất 6 dòng.",
         rows: [
           ["~~The amount of cars have increased.~~", "The **number** of cars **has** increased.", "Chủ – vị", "The number of… ⇒ has. (Và cars đếm được ⇒ number, không amount.)"],
-          ["~~Government should protect the nature.~~", "**The** government should protect **nature**.", "Mạo từ", "Government luôn có the. Nature / society không bao giờ có the."],
+          ["~~Government should protect the nature.~~", "**The** government should protect **nature**.", "Mạo từ", "Chính phủ của một nước ⇒ the government. Nature / society nói chung ⇒ không the."],
           ["~~This will affect to young people.~~", "This will **affect** young people.", "Giới từ", "affect + người luôn. Effect ON — affect không gì cả."],
         ],
       },

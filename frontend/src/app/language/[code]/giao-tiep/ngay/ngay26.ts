@@ -387,7 +387,7 @@ export const NGAY_26: Lesson[] = [
       { t: 'h', text: '3. 🧱 Câu này ghép thế nào' },
       {
         t: 'p',
-        text: 'Từ chuyển ý luôn đứng **đầu câu**, theo sau là **dấu phẩy** (khi viết) hoặc một **nhịp ngắt nhẹ** (khi nói). Khác nhau ở chỗ phía sau nó cần gì: một **danh từ** hay cả một **câu**.',
+        text: 'Từ chuyển ý hay đứng **đầu câu**, theo sau là **dấu phẩy** (khi viết) hoặc một **nhịp ngắt nhẹ** (khi nói). Khác nhau ở chỗ phía sau nó cần gì: một **danh từ** hay cả một **câu**.',
       },
       {
         t: 'patterns',
@@ -515,7 +515,7 @@ export const NGAY_26: Lesson[] = [
         items: [
           '~~By the way, as I said, the call centre…~~ (để quay về) → **Anyway, as I was saying, the call centre…** Tiếng Việt "à mà" dùng cho cả rẽ lẫn quay về. Tiếng Anh: by the way = **rẽ đi**, anyway = **quay về**.',
           '~~Speaking of, I want to ask…~~ → **Speaking of food, I wanted to ask…** Sau "speaking of" phải có danh từ (hoặc "which").',
-          '~~Speaking about the trip, …~~ → **Speaking of the trip, …** Cụm chuyển ý cố định là "speaking **of**".',
+          '~~Talk about the trip, …~~ (dịch thẳng "nói về chuyến đi thì…") → **Speaking of the trip, …** Cụm chuyển ý quen tai nhất là "speaking **of**". "Speaking about the trip, …" cũng đúng, chỉ ít gặp hơn.',
           '~~As I said, the train arrives at six.~~ (với người vừa hỏi lại) → **Like I mentioned, …** hoặc nói lại bình thường. "As I said" nhấn vào "tôi đã nói rồi", dễ nghe như trách người kia không chú ý. "As I was saying" thì khác: chỉ là quay lại mạch.',
           '~~(đang nói chuyện vui, bỗng) À mà anh lương bao nhiêu?~~ → đổi chủ đề **có cầu nối** và tránh chủ đề riêng tư. Nhảy chủ đề không báo trước làm người nghe hụt hẫng; nhảy sang tiền, tuổi, chuyện tình thì càng khó xử.',
           '~~(Người kia: "It\'s a long story. Anyway!") Oh, tell me, tell me!~~ → **theo chủ đề mới họ mở**. Họ vừa đóng cửa chủ đề đó. Muốn tỏ ra quan tâm thì để họ tự kể sau.',

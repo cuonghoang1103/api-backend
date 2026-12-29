@@ -39,10 +39,10 @@ export const TRA_CONG_THUC_CHANG5: Block[] = [
       ['would (later) + V', 'CÓ', 'The technique would later be adopted across Europe.'],
       ['was going to + V', 'thường KHÔNG', 'The city was going to build a second line, but funds ran out.'],
       ['was to have + V3', 'KHÔNG', 'The bridge was to have opened in 1998.'],
-      ['would have + V3', 'KHÔNG (giả định)', 'Without the grant, the study would have been abandoned.'],
+      ['would have + V3 (có if / without…)', 'KHÔNG (giả định)', 'Without the grant, the study would have been abandoned.'],
     ],
   },
-  { t: 'rule', formula: 'was to + V / would later + V = đã xảy ra  ·  was to have + V3 / would have + V3 = đã KHÔNG xảy ra', vi: 'Có “have + V3” sau was to / would ⇒ đảo ngược kết cục.' },
+  { t: 'rule', formula: 'was to + V / would later + V = đã xảy ra  ·  was to have + V3 / would have + V3 = đã KHÔNG xảy ra', vi: 'Có “have + V3” sau was to / would ⇒ đảo ngược kết cục. Riêng would have + V3 không kèm if / without có thể là suy đoán “hẳn đã”.' },
 
   { t: 'h', text: '(Ngày 25 · mục 5) to have + V3 · having + V3 — trước động từ đứng trước nó' },
   {

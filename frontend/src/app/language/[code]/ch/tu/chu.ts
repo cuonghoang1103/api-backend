@@ -10,12 +10,24 @@ const KHOI_EN: Record<string, string> = {
   宀: 'roof', 生: 'birth', 讠: 'speech', 囗: 'enclosure', 玉: 'jade', 那: 'that', 尼: 'sound ní', 艹: 'grass', 央: 'centre', 氵: 'water', 去: 'go', 我: 'I, me',
   父: 'father', 巴: 'sound bā', 可: 'can', 且: 'sound qiě', 未: 'not yet', 山: 'mountain', 乍: 'sound zhà', 其: 'sound qí', 八: 'eight', 刀: 'knife', 广: 'shelter', 占: 'occupy',
   灬: 'fire', 走: 'walk', 己: 'self', 目: 'eye', 尔: 'sound ěr', 乞: 'beg',
+  土: 'earth', 夬: 'sound guài', 钅: 'metal', 戋: 'sound jiān', 文: 'writing', 辶: 'road',
+  不: 'not', 饣: 'food', 反: 'sound fǎn', 采: 'sound cǎi', 曷: 'sound hé', 石: 'stone', 宛: 'sound wǎn', 相: 'sound xiāng', 心: 'heart',
+  力: 'strength', 户: 'door leaf', 方: 'sound fāng', 卜: 'divination',
+  人: 'person', 几: 'sound jī', 元: 'sound yuán', 斤: 'sound jīn', 至: 'reach', 刂: 'knife', 足: 'foot', 各: 'each',
+  忄: 'heart', 亡: 'sound wáng', 主: 'sound zhǔ', 交: 'sound jiāo', 果: 'sound guǒ', 又: 'again', 隹: 'bird', 孝: 'filial duty', 攵: 'hand with a stick', 故: 'sound gù',
+  云: 'cloud', 欠: 'open mouth', 舌: 'tongue', 兑: 'sound duì', 吾: 'sound wú', 卖: 'sell',
 };
 /** Nghĩa của chữ ghép được bằng hai khối, cùng bộ khoá với GHEP. */
 const NGHIA_EN: Record<string, string> = {
   好: 'good', 明: 'bright', 休: 'rest', 林: 'woods', 吗: 'question word', 妈: 'mum', 你: 'you', 他: 'he', 她: 'she', 们: 'plural ending', 什: 'what (in 什么)', 名: 'name', 字: 'character', 姓: 'surname', 朋: 'friend (in 朋友)',
   国: 'country', 哪: 'which', 呢: 'follow-up question word', 英: 'England (in 英国)', 法: 'France (in 法国)', 俄: 'Russia (in 俄国)', 爸: 'dad', 哥: 'older brother', 姐: 'older sister', 妹: 'younger sister',
   岁: 'years old', 多: 'many', 昨: 'yesterday (in 昨天)', 星: 'star', 期: 'period', 回: 'return', 分: 'minute', 早: 'early', 床: 'bed', 点: 'o’clock', 起: 'get up', 吃: 'eat',
+  块: 'yuan (spoken)', 钱: 'money', 这: 'this',
+  还: 'or (in 还是); also', 饭: 'meal, rice', 杯: 'cup', 菜: 'dish, vegetable', 喝: 'drink', 碗: 'bowl', 想: 'want to, miss',
+  外: 'outside', 边: 'side', 店: 'shop', 房: 'house, room',
+  从: 'from', 机: 'machine', 远: 'far', 近: 'near', 到: 'arrive, to', 怎: 'how (in 怎么)', 路: 'road',
+  忙: 'busy', 作: 'work (in 工作)', 住: 'live, stay', 校: 'school', 课: 'lesson', 难: 'difficult', 教: 'teach', 做: 'do',
+  汉: 'Chinese (Han)', 会: 'can, know how to', 欢: 'joyful (in 喜欢)', 听: 'listen', 话: 'words', 说: 'speak', 语: 'language', 读: 'read',
 };
 const THANH_EN = ['High and level.', 'Rises from the middle.', 'Dips low, then lifts.', 'Falls straight from the top.'];
 const LUOT_EN: Record<string, string> = { 妈: 'mum', 茶: 'tea', 马: 'horse', 是: 'to be', 书: 'book' };

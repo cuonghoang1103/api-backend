@@ -303,7 +303,7 @@ export const NGAY_27: Lesson[] = [
           ["an impact / an effect / an influence **on**", "depend / rely / focus **on**", "aware **of** · capable **of**"],
           ["a solution / an approach / access **to**", "benefit **from** · result **in** · result **from**", "dependent **on** · reliant **on**"],
           ["a reason / a demand / a need **for**", "account **for** (chiếm / giải thích)", "similar **to** · different **from**"],
-          ["an emphasis / a ban / a tax **on**", "object **to** + V-ing · be committed **to** + V-ing", "familiar **with** (người) · familiar **to** (với ai đó)"],
+          ["an emphasis / a ban / a tax **on**", "object **to** + V-ing · be committed **to** + V-ing", "familiar **with** (ai quen cái gì) · familiar **to** (cái gì quen với ai)"],
           ["a cause **of** · the role **of** X **in** Y", "invest **in** · participate **in**", "concerned **about** (lo) · concerned **with** (liên quan)"],
         ],
         caption: "Mỗi ô là một lỗi thật hay gặp — chép ba cụm bạn hay sai nhất lên đầu Sổ lỗi",

@@ -390,7 +390,7 @@ const D3_GRAMMAR: Lesson = {
         '**whose** (của ai) ≠ **who\'s** (= who is / who has): ***Whose** bag is this?* nhưng ***Who\'s** your teacher?*',
         '**which** hay **what**? Có sẵn vài lựa chọn → **which** (**Which colour, red or blue?**). Hỏi mở → **what** (**What colour is your car?**).',
         'Trong **câu hỏi gián tiếp** (câu hỏi nằm trong một câu khác), trật tự trở lại như câu thường: ~~I don\'t know what is the answer.~~ → **I don\'t know what the answer is.** Dạng này hay dùng ở mở bài Task 2.',
-        'Khi **Who / What làm chủ ngữ** (hỏi "ai đã làm"), KHÔNG thêm do/did: ~~Who did write this report?~~ → **Who wrote this report?** Còn khi hỏi tân ngữ thì cần trợ động từ: **Who did you meet?**',
+        'Khi **Who / What làm chủ ngữ** (hỏi "ai đã làm"), câu khẳng định KHÔNG thêm do/did: ~~Who did write this report?~~ → **Who wrote this report?** Còn khi hỏi tân ngữ thì cần trợ động từ: **Who did you meet?** Câu phủ định cũng cần: **Who didn\'t come?** — Ai không đến?',
       ],
     },
     {
@@ -459,6 +459,7 @@ const D3_GRAMMAR: Lesson = {
       items: [
         'Dùng **which** cho người: ~~the teacher which taught me~~ → **the teacher who taught me**.',
         'Giữ lại đại từ cũ sau khi đã nối: ~~This is the book which I bought it yesterday.~~ → **This is the book which I bought yesterday.** (which đã thay cho "it").',
+        'Được **bỏ** who / which / that khi ngay sau nó là một chủ ngữ khác: **The course (that) I chose starts next week.** — Khoá học tôi chọn bắt đầu tuần sau. Còn khi nó đứng trước động từ thì phải giữ: ~~The app helped me is free.~~ → **The app that helped me is free.**',
         'Không dùng **that** sau dấu phẩy: ~~Hanoi, that is the capital, …~~ → **Hanoi, which is the capital, …**',
         'Động từ sau who/which/that chia theo **danh từ đứng trước**: *a student who **studies*** nhưng *students who **study***.',
       ],
@@ -498,7 +499,7 @@ const D3_GRAMMAR: Lesson = {
     { t: 'h', text: '8. "It" làm chủ ngữ giả và "one" chỉ người nói chung' },
     {
       t: 'p',
-      text: 'Phần này sách chưa giảng nhưng **có trong bài tập về nhà**, nên bạn cần biết trước. Tiếng Anh bắt buộc câu có chủ ngữ. Khi chủ ngữ thật là một cụm dài (to + động từ…), ta đặt **It** ở đầu câu làm **chủ ngữ giả**, còn cụm dài đẩy ra sau.',
+      text: 'Phần này sách chưa giảng nhưng **có trong bài tập về nhà**, nên bạn cần biết trước. Câu kể tiếng Anh cần có chủ ngữ (chỉ câu ra lệnh như **Sit down!** mới ẩn đi). Khi chủ ngữ thật là một cụm dài (to + động từ…), ta đặt **It** ở đầu câu làm **chủ ngữ giả**, còn cụm dài đẩy ra sau.',
     },
     {
       t: 'patterns',

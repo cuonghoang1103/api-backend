@@ -54,7 +54,7 @@ export const TRA_5: Block[] = [
   {
     t: "note", title: "⚠️ Bốn lỗi danh ngữ hay sai",
     items: [
-      "~~The reason is because…~~ → The reason is **that**…",
+      "The reason is because… (chỉ hợp văn nói) → bài viết: The reason is **that**…",
       "~~Nobody knows why did the project fail.~~ → …why the project **failed**.",
       "~~Despite that funding has doubled…~~ → **Despite the fact that** / **Although**…",
       "~~What the residents want are…~~ → What the residents want **is**…",

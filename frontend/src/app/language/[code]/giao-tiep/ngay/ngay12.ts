@@ -471,7 +471,7 @@ export const NGAY_12: Lesson[] = [
           '**such + (a / an) + tính từ + danh từ + that**: "It was **such a long trip that** I\'m still tired." Danh từ số nhiều hoặc không đếm được thì bỏ a: "such nice people", "such good news".',
           'Khi nói, **that** thường bị bỏ: "It was so good I ate three pieces."',
           'Muốn chỉ nhấn mạnh, không cần vế sau: "You\'re **so** kind!" · "It was **such** a lovely card!" Đây là cách khen, cảm ơn nghe ấm hơn hẳn.',
-          'Đừng lẫn: ~~so a long trip~~ · ~~such long~~. Có a + danh từ → such. Chỉ có tính từ → so.',
+          'Đừng lẫn: ~~so a long trip~~ · ~~such long~~. Có danh từ đi cùng → such. Chỉ có tính từ → so. Riêng **many / much** thì đi với so: **so many people**, **so much work**.',
         ],
       },
       {

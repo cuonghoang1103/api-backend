@@ -1,0 +1,505 @@
+{
+  "id": "ja-ds-n2-03",
+  "nn": "ja",
+  "danhMuc": "doi-song",
+  "cap": "N2",
+  "so": 3,
+  "tieuDe": "猫と鍵を預かる",
+  "tieuDeViet": "Giữ hộ con mèo và chiếc chìa khoá",
+  "moTa": "Bà Umehara sắp nằm viện mười ngày và nhờ Trâm, cô hàng xóm chưa nuôi mèo bao giờ, trông giúp con Maru. Trâm nhận lời nhưng hỏi rất kỹ, rồi hỏi luôn điều bà chưa dám nói với con gái. N2: 〜どころか, 〜に〜ない, 〜たって, 〜までもない, 〜うちに, 〜ことにする.",
+  "chuDe": "Hàng xóm, nhờ vả",
+  "bieuTuong": "key.fill",
+  "nguoi": [
+    {
+      "ma": "U",
+      "ten": "梅原",
+      "giong": "ja-nu",
+      "vai": "bà hàng xóm sống một mình"
+    },
+    {
+      "ma": "T",
+      "ten": "チャム",
+      "giong": "ja2-nu",
+      "vai": "người Việt, làm việc theo ca"
+    }
+  ],
+  "loi": [
+    {
+      "ai": "U",
+      "t": "チャムさん、今、ちょっといいかしら。立ち話も何だから、上がっていって。",
+      "doc": "チャムさん、いま、ちょっといいかしら。たちばなしもなんだから、あがっていって。",
+      "v": "Trâm ơi, rảnh một chút không cháu? Đứng nói ngoài này cũng không tiện, vào nhà đi."
+    },
+    {
+      "ai": "T",
+      "t": "はい、おじゃまします。……あれ、梅原さん、その荷物、ご旅行ですか。",
+      "doc": "はい、おじゃまします。……あれ、うめはらさん、そのにもつ、ごりょこうですか。",
+      "v": "Vâng, cháu xin phép. …Ơ, bác Umehara, đồ đạc thế kia, bác đi du lịch ạ?"
+    },
+    {
+      "ai": "U",
+      "t": "旅行だったらいいんだけどね。来週から、十日ほど入院することになったの。",
+      "doc": "りょこうだったらいいんだけどね。らいしゅうから、とおかほどにゅういんすることになったの。",
+      "v": "Giá là du lịch thì hay. Từ tuần sau bác phải nằm viện chừng mười ngày."
+    },
+    {
+      "ai": "T",
+      "t": "えっ、入院ですか。どこか悪いんですか。",
+      "doc": "えっ、にゅういんですか。どこかわるいんですか。",
+      "v": "Ơ, nằm viện ạ? Bác bị làm sao ạ?"
+    },
+    {
+      "ai": "U",
+      "t": "大したことじゃないのよ。膝の手術。前から勧められてたんだけど、この子がいるから、延ばし延ばしにしてきたの。",
+      "doc": "たいしたことじゃないのよ。ひざのしゅじゅつ。まえからすすめられてたんだけど、このこがいるから、のばしのばしにしてきたの。",
+      "v": "Không có gì to tát đâu. Mổ đầu gối ấy mà. Bác sĩ khuyên từ lâu rồi, nhưng có đứa này nên bác cứ lần lữa mãi."
+    },
+    {
+      "ai": "T",
+      "t": "この子って、猫のまるちゃんですね。",
+      "doc": "このこって、ねこのまるちゃんですね。",
+      "v": "\"Đứa này\" là bé mèo Maru ạ."
+    },
+    {
+      "ai": "U",
+      "t": "そう。それで、こんなことをお願いできる立場じゃないんだけど……。",
+      "doc": "そう。それで、こんなことをおねがいできるたちばじゃないんだけど……。",
+      "v": "Ừ. Chuyện là, bác cũng chẳng có tư cách gì mà nhờ cháu, nhưng…"
+    },
+    {
+      "ai": "T",
+      "t": "もしかして、まるちゃんのお世話ですか。",
+      "doc": "もしかして、まるちゃんのおせわですか。",
+      "v": "Có phải bác muốn nhờ cháu trông Maru không ạ?"
+    },
+    {
+      "ai": "U",
+      "t": "察しがいいわねえ。朝晩、えさと水だけでいいの。無理なら無理って、はっきり言ってちょうだい。",
+      "doc": "さっしがいいわねえ。あさばん、えさとみずだけでいいの。むりならむりって、はっきりいってちょうだい。",
+      "v": "Cháu tinh ý thật. Sáng tối cho ăn với cho nước là được. Không làm được thì cứ nói thẳng là không được nhé.",
+      "khac": [
+        {
+          "kieu": "lịch sự",
+          "t": "ご無理でしたら、遠慮なくおっしゃってください。",
+          "doc": "ごむりでしたら、えんりょなくおっしゃってください。",
+          "v": "Nếu không tiện thì anh chị cứ nói, đừng ngại ạ.",
+          "ghiChu": "người ít quen, công việc"
+        }
+      ]
+    },
+    {
+      "ai": "T",
+      "t": "猫は好きです。ただ、一つ心配なことがあって。私、猫を飼ったことが一度もないんです。",
+      "doc": "ねこはすきです。ただ、ひとつしんぱいなことがあって。わたし、ねこをかったことがいちどもないんです。",
+      "v": "Cháu thích mèo ạ. Chỉ có điều cháu hơi lo. Cháu chưa nuôi mèo bao giờ."
+    },
+    {
+      "ai": "U",
+      "t": "大丈夫。飼ったことがないどころか、私なんて、嫌いだったんだから。",
+      "doc": "だいじょうぶ。かったことがないどころか、わたしなんて、きらいだったんだから。",
+      "v": "Không sao. Đừng nói là chưa nuôi, bác hồi trước còn ghét mèo kia.",
+      "np": [
+        {
+          "mau": "AどころかB",
+          "giai": "Đâu chỉ (không) A, mà còn B: vế sau mạnh hơn hẳn.",
+          "vd": "漢字どころか、ひらがなも書けなかった。",
+          "vdDoc": "かんじどころか、ひらがなもかけなかった。",
+          "vdV": "Đừng nói Kanji, đến Hiragana tôi còn không viết được."
+        }
+      ]
+    },
+    {
+      "ai": "T",
+      "t": "梅原さんが？信じられません。",
+      "doc": "うめはらさんが？しんじられません。",
+      "v": "Bác á? Cháu không tin nổi."
+    },
+    {
+      "ai": "U",
+      "t": "主人が亡くなった年の冬に、勝手に入ってきて、こたつの中で寝てたの。追い出すに追い出せなくて、それから九年。",
+      "doc": "しゅじんがなくなったとしのふゆに、かってにはいってきて、こたつのなかでねてたの。おいだすにおいだせなくて、それからきゅうねん。",
+      "v": "Mùa đông năm ông nhà bác mất, nó tự tiện chui vào, nằm ngủ trong bàn sưởi. Muốn đuổi mà không đuổi nổi, thế là chín năm rồi.",
+      "np": [
+        {
+          "mau": "V-るに + V thể khả năng phủ định",
+          "giai": "Muốn làm mà không làm được, vì hoàn cảnh hoặc tình cảm.",
+          "vd": "今さら断るに断れない。",
+          "vdDoc": "いまさらことわるにことわれない。",
+          "vdV": "Giờ muốn từ chối cũng không từ chối được nữa."
+        }
+      ]
+    },
+    {
+      "ai": "T",
+      "t": "九年……。じゃあ、まるちゃんも、もうおばあさんなんですね。",
+      "doc": "きゅうねん……。じゃあ、まるちゃんも、もうおばあさんなんですね。",
+      "v": "Chín năm… Vậy là Maru cũng thành bà cụ rồi nhỉ."
+    },
+    {
+      "ai": "U",
+      "t": "私の前で「おばあさん」とは、いい度胸ね。",
+      "doc": "わたしのまえで「おばあさん」とは、いいどきょうね。",
+      "v": "Dám nói \"bà cụ\" trước mặt bác, cháu gan thật."
+    },
+    {
+      "ai": "T",
+      "t": "あっ、いえ、そういう意味では！",
+      "doc": "あっ、いえ、そういういみでは！",
+      "v": "Ôi, không, ý cháu không phải thế!"
+    },
+    {
+      "ai": "U",
+      "t": "冗談よ。それでね、えさの量は、ここに書いておいたから。どんなに鳴いても、これ以上はあげないで。",
+      "doc": "じょうだんよ。それでね、えさのりょうは、ここにかいておいたから。どんなにないても、これいじょうはあげないで。",
+      "v": "Bác đùa thôi. À, lượng thức ăn bác ghi sẵn ở đây rồi. Nó có kêu thế nào cũng đừng cho hơn.",
+      "np": [
+        {
+          "mau": "どんなに〜ても",
+          "giai": "Dù có… đến đâu đi nữa.",
+          "vd": "どんなに忙しくても、朝ご飯は食べる。",
+          "vdDoc": "どんなにいそがしくても、あさごはんはたべる。",
+          "vdV": "Dù bận đến đâu tôi cũng ăn sáng."
+        }
+      ]
+    },
+    {
+      "ai": "T",
+      "t": "どんなに鳴いても、ですね。鳴かれたら、負けそうです。",
+      "doc": "どんなにないても、ですね。なかれたら、まけそうです。",
+      "v": "Dù kêu thế nào cũng không, vâng ạ. Bị nó kêu chắc cháu đầu hàng mất."
+    },
+    {
+      "ai": "U",
+      "t": "負けるわよ、絶対。だから、計量カップも置いておくわ。",
+      "doc": "まけるわよ、ぜったい。だから、けいりょうカップもおいておくわ。",
+      "v": "Đầu hàng chứ, chắc luôn. Thế nên bác để sẵn cả cốc đong."
+    },
+    {
+      "ai": "T",
+      "t": "あの、先に確認しておきたいんですが、私、水曜日は夜勤なんです。その日だけ、朝が十時ごろになってしまいます。それでも大丈夫でしょうか。",
+      "doc": "あの、さきにかくにんしておきたいんですが、わたし、すいようびはやきんなんです。そのひだけ、あさがじゅうじごろになってしまいます。それでもだいじょうぶでしょうか。",
+      "v": "Dạ, cháu muốn hỏi trước cho chắc: thứ Tư cháu làm ca đêm. Riêng hôm đó, buổi sáng phải tầm mười giờ cháu mới sang được. Như vậy có sao không ạ?"
+    },
+    {
+      "ai": "U",
+      "t": "二、三時間ぐらい遅れたって、平気よ。そういうことを前もって言ってくれるから、安心して頼めるの。",
+      "doc": "に、さんじかんぐらいおくれたって、へいきよ。そういうことをまえもっていってくれるから、あんしんしてたのめるの。",
+      "v": "Muộn hai ba tiếng cũng chẳng sao. Cháu chịu nói trước như thế nên bác mới yên tâm nhờ.",
+      "np": [
+        {
+          "mau": "V-たって",
+          "giai": "Dù có… cũng (văn nói của 〜ても).",
+          "vd": "今から走ったって、間に合わないよ。",
+          "vdDoc": "いまからはしったって、まにあわないよ。",
+          "vdV": "Giờ có chạy cũng không kịp đâu."
+        }
+      ]
+    },
+    {
+      "ai": "T",
+      "t": "それから、もし具合が悪そうだったら、どうすればいいですか。",
+      "doc": "それから、もしぐあいがわるそうだったら、どうすればいいですか。",
+      "v": "Còn nếu trông nó có vẻ không khoẻ thì cháu phải làm sao ạ?"
+    },
+    {
+      "ai": "U",
+      "t": "駅前の動物病院に話をしてあるわ。費用は後で私が払うから、迷わず連れていって。いちいち私に相談するまでもないから。",
+      "doc": "えきまえのどうぶつびょういんにはなしをしてあるわ。ひようはあとでわたしがはらうから、まよわずつれていって。いちいちわたしにそうだんするまでもないから。",
+      "v": "Bác đã nói trước với phòng khám thú y trước ga rồi. Tiền nong sau bác trả, cứ đưa nó đi ngay, đừng chần chừ. Không cần chuyện gì cũng hỏi bác đâu.",
+      "np": [
+        {
+          "mau": "V-るまでもない",
+          "giai": "Không cần phải…, vì đã rõ hoặc quá nhỏ.",
+          "vd": "簡単な料理だから、本を見るまでもない。",
+          "vdDoc": "かんたんなりょうりだから、ほんをみるまでもない。",
+          "vdV": "Món dễ mà, chẳng cần xem sách."
+        }
+      ]
+    },
+    {
+      "ai": "T",
+      "t": "わかりました。一応、そのときは、写真を送りますね。",
+      "doc": "わかりました。いちおう、そのときは、しゃしんをおくりますね。",
+      "v": "Cháu hiểu rồi ạ. Nhưng lúc đó cháu cứ gửi ảnh cho bác nhé."
+    },
+    {
+      "ai": "U",
+      "t": "ありがとう。……それとね、これ、うちの鍵。",
+      "doc": "ありがとう。……それとね、これ、うちのかぎ。",
+      "v": "Cảm ơn cháu. …À, còn đây là chìa khoá nhà bác."
+    },
+    {
+      "ai": "T",
+      "t": "鍵まで預かっていいんですか。なくしたら大変だし、責任が重い気がします。",
+      "doc": "かぎまであずかっていいんですか。なくしたらたいへんだし、せきにんがおもいきがします。",
+      "v": "Cháu giữ cả chìa khoá ạ? Lỡ làm mất thì chết, cháu thấy trách nhiệm nặng quá."
+    },
+    {
+      "ai": "U",
+      "t": "鍵なしで、どうやってえさをやるの。",
+      "doc": "かぎなしで、どうやってえさをやるの。",
+      "v": "Không có chìa khoá thì cháu cho ăn kiểu gì?",
+      "np": [
+        {
+          "mau": "N + なしで",
+          "giai": "Mà không có…",
+          "vd": "眼鏡なしで本は読めない。",
+          "vdDoc": "めがねなしでほんはよめない。",
+          "vdV": "Không có kính thì tôi không đọc sách được."
+        }
+      ]
+    },
+    {
+      "ai": "T",
+      "t": "それはそうですけど……。梅原さん、私たち、知り合って、まだ一年ですよ。",
+      "doc": "それはそうですけど……。うめはらさん、わたしたち、しりあって、まだいちねんですよ。",
+      "v": "Thì đúng là thế ạ… Nhưng bác ơi, bác cháu mình mới quen nhau có một năm."
+    },
+    {
+      "ai": "U",
+      "t": "一年も見ていれば、わかるものよ。チャムさん、ごみの日に、隣の分までネットを直してるでしょう。",
+      "doc": "いちねんもみていれば、わかるものよ。チャムさん、ごみのひに、となりのぶんまでネットをなおしてるでしょう。",
+      "v": "Nhìn cả năm trời thì phải biết chứ. Hôm đổ rác, cháu vẫn sửa lại lưới che cho cả phần nhà bên cạnh, đúng không?"
+    },
+    {
+      "ai": "T",
+      "t": "見てたんですか。",
+      "doc": "みてたんですか。",
+      "v": "Bác thấy ạ?"
+    },
+    {
+      "ai": "U",
+      "t": "年寄りは早起きなの。それに、頼める人がいるうちに手術を受けておかないと、私だって困るのよ。",
+      "doc": "としよりははやおきなの。それに、たのめるひとがいるうちにしゅじゅつをうけておかないと、わたしだってこまるのよ。",
+      "v": "Người già dậy sớm mà. Với lại, không mổ cho xong trong lúc còn có người để nhờ thì bác cũng khổ.",
+      "np": [
+        {
+          "mau": "〜うちに",
+          "giai": "Trong lúc còn… (kẻo muộn).",
+          "vd": "若いうちに、いろいろな国へ行きたい。",
+          "vdDoc": "わかいうちに、いろいろなくにへいきたい。",
+          "vdV": "Tôi muốn đi nhiều nước lúc còn trẻ."
+        }
+      ]
+    },
+    {
+      "ai": "T",
+      "t": "わかりました。責任を持って、お預かりします。その代わり、私からも一つ、お願いがあります。",
+      "doc": "わかりました。せきにんをもって、おあずかりします。そのかわり、わたしからもひとつ、おねがいがあります。",
+      "v": "Cháu hiểu rồi ạ. Cháu xin nhận giữ cẩn thận. Đổi lại, cháu cũng có một điều muốn nhờ bác."
+    },
+    {
+      "ai": "U",
+      "t": "何かしら。お礼なら、ちゃんと用意してるわよ。",
+      "doc": "なにかしら。おれいなら、ちゃんとよういしてるわよ。",
+      "v": "Gì thế? Nếu là quà cảm ơn thì bác chuẩn bị rồi."
+    },
+    {
+      "ai": "T",
+      "t": "お礼は要りません。退院する日を教えてください。迎えに行きますから。",
+      "doc": "おれいはいりません。たいいんするひをおしえてください。むかえにいきますから。",
+      "v": "Cháu không cần quà đâu ạ. Bác cho cháu biết hôm nào ra viện. Cháu tới đón bác."
+    },
+    {
+      "ai": "U",
+      "t": "まあ……。娘だって、そんなこと言わないわよ。",
+      "doc": "まあ……。むすめだって、そんなこといわないわよ。",
+      "v": "Trời… Con gái bác còn chẳng nói được thế."
+    },
+    {
+      "ai": "T",
+      "t": "娘さんには、手術のこと、話しましたか。",
+      "doc": "むすめさんには、しゅじゅつのこと、はなしましたか。",
+      "v": "Bác đã nói với chị ấy chuyện mổ chưa ạ?"
+    },
+    {
+      "ai": "U",
+      "t": "……心配させるだけだもの。",
+      "doc": "……しんぱいさせるだけだもの。",
+      "v": "…Nói ra chỉ làm nó lo thôi."
+    },
+    {
+      "ai": "T",
+      "t": "梅原さん。「無理なら無理って、はっきり言って」って、さっきおっしゃいましたよね。",
+      "doc": "うめはらさん。「むりならむりって、はっきりいって」って、さっきおっしゃいましたよね。",
+      "v": "Bác Umehara. Vừa nãy bác bảo cháu \"không được thì cứ nói thẳng là không được\" mà."
+    },
+    {
+      "ai": "U",
+      "t": "……今晩、電話するわ。この子に頼まれたことにして。",
+      "doc": "……こんばん、でんわするわ。このこにたのまれたことにして。",
+      "v": "…Tối nay bác gọi vậy. Cứ coi như là con mèo này nhờ bác gọi.",
+      "np": [
+        {
+          "mau": "V-たことにする",
+          "giai": "Coi như là đã…, dù thật ra không phải.",
+          "vd": "今日は会わなかったことにしよう。",
+          "vdDoc": "きょうはあわなかったことにしよう。",
+          "vdV": "Cứ coi như hôm nay mình không gặp nhau nhé."
+        }
+      ]
+    },
+    {
+      "ai": "T",
+      "t": "はい。まるちゃんも、そうしてほしそうな顔をしています。",
+      "doc": "はい。まるちゃんも、そうしてほしそうなかおをしています。",
+      "v": "Vâng. Trông mặt Maru cũng muốn thế đấy ạ."
+    }
+  ],
+  "tuVung": [
+    {
+      "chu": "立ち話",
+      "doc": "たちばなし",
+      "nghia": "đứng nói chuyện",
+      "vd": "駅前で立ち話をした。"
+    },
+    {
+      "chu": "延ばし延ばし",
+      "doc": "のばしのばし",
+      "nghia": "lần lữa mãi",
+      "vd": "返事を延ばし延ばしにする。"
+    },
+    {
+      "chu": "立場",
+      "doc": "たちば",
+      "nghia": "vị thế, tư cách",
+      "vd": "私は意見を言える立場ではない。"
+    },
+    {
+      "chu": "察しがいい",
+      "doc": "さっしがいい",
+      "nghia": "tinh ý, đoán được ý người khác",
+      "vd": "彼女は本当に察しがいい。"
+    },
+    {
+      "chu": "えさ",
+      "doc": "えさ",
+      "nghia": "thức ăn cho vật nuôi",
+      "vd": "猫にえさをやる。"
+    },
+    {
+      "chu": "飼った",
+      "doc": "かった",
+      "nghia": "nuôi (con vật) (飼う)",
+      "vd": "子どものころ、犬を飼っていた。"
+    },
+    {
+      "chu": "勝手に",
+      "doc": "かってに",
+      "nghia": "tự tiện",
+      "vd": "勝手に部屋に入らないで。"
+    },
+    {
+      "chu": "度胸",
+      "doc": "どきょう",
+      "nghia": "gan dạ, sự bạo gan",
+      "vd": "大勢の前で歌うとは度胸がある。"
+    },
+    {
+      "chu": "計量カップ",
+      "doc": "けいりょうカップ",
+      "nghia": "cốc đong",
+      "vd": "計量カップで水を量る。"
+    },
+    {
+      "chu": "夜勤",
+      "doc": "やきん",
+      "nghia": "ca đêm",
+      "vd": "夜勤の後は一日中眠い。"
+    },
+    {
+      "chu": "平気",
+      "doc": "へいき",
+      "nghia": "không sao, chẳng hề gì",
+      "vd": "寒くても平気だ。"
+    },
+    {
+      "chu": "前もって",
+      "doc": "まえもって",
+      "nghia": "trước, báo trước",
+      "vd": "休むときは前もって言ってください。"
+    },
+    {
+      "chu": "預かって",
+      "doc": "あずかって",
+      "nghia": "giữ hộ, trông hộ (預かる)",
+      "vd": "荷物を預かってもらえますか。"
+    },
+    {
+      "chu": "年寄り",
+      "doc": "としより",
+      "nghia": "người già",
+      "vd": "年寄りを大切にする。"
+    },
+    {
+      "chu": "退院",
+      "doc": "たいいん",
+      "nghia": "ra viện",
+      "vd": "祖父は来週退院する。"
+    }
+  ],
+  "yNghia": "Nhận lời giúp ai không chỉ là gật đầu cho đẹp lòng. Hỏi trước những gì mình chưa biết, nói trước những hôm mình không làm được: thế mới là đáng tin. Và người luôn sợ làm phiền người khác nhiều khi chỉ cần ai đó trả lại đúng câu mà họ vẫn khuyên mọi người.",
+  "meo": [
+    "Nhờ vả nhẹ nhàng: 「こんなことをお願いできる立場じゃないんだけど……」 rồi bỏ lửng, người nghe tự hiểu.",
+    "Nhận việc có trách nhiệm: 「先に確認しておきたいんですが……」 nói ra giới hạn trước khi nhận.",
+    "〜わ, 〜わよ, 〜かしら là giọng phụ nữ lớn tuổi; người trẻ bây giờ ít dùng, nghe hiểu là đủ.",
+    "「この子」 ở Nhật hay dùng để chỉ thú cưng, thân thương như \"bé nhà tôi\"."
+  ],
+  "cauHoi": [
+    {
+      "hoi": "Vì sao bà Umehara lần lữa chuyện mổ?",
+      "chon": [
+        "Vì sợ tốn tiền viện phí",
+        "Vì con gái bà không đồng ý",
+        "Vì không có ai trông mèo",
+        "Vì bệnh không nặng"
+      ],
+      "dung": 2,
+      "giai": "この子がいるから、延ばし延ばしにしてきた."
+    },
+    {
+      "hoi": "Điều gì làm bà yên tâm giao việc cho Trâm?",
+      "chon": [
+        "Cô nói trước giới hạn, và bà đã để ý nết của cô",
+        "Cô từng chăm mèo cho nhiều nhà trong khu phố",
+        "Cô không hỏi gì mà nhận lời ngay",
+        "Cô ở sát vách nên sang lúc nào cũng được"
+      ],
+      "dung": 0,
+      "giai": "そういうことを前もって言ってくれるから、安心して頼める; ngoài ra bà đã thấy cô sửa lưới rác."
+    },
+    {
+      "hoi": "Câu 「いい度胸ね」 của bà mang giọng gì?",
+      "chon": [
+        "Thật sự khen lòng dũng cảm của Trâm",
+        "Giận vì Trâm nói xấu con mèo",
+        "Buồn vì nhớ người chồng đã mất",
+        "Đùa, giả vờ phật ý vì chữ \"bà cụ\""
+      ],
+      "dung": 3,
+      "giai": "Ngay sau đó bà nói 冗談よ: bà đùa vì bị gián tiếp gọi là bà cụ."
+    },
+    {
+      "hoi": "Trâm nhắc lại câu \"không được thì cứ nói thẳng\" để làm gì?",
+      "chon": [
+        "Để rút lại lời nhận trông mèo cho bà",
+        "Để bà thấy chính bà cũng nên nói thật",
+        "Để hỏi xem bà có thật sự cần mổ không",
+        "Để trách bà giao cho cô quá nhiều việc"
+      ],
+      "dung": 1,
+      "giai": "Cô dùng chính lời bà để khuyên bà cũng nên nói thật với con gái."
+    },
+    {
+      "hoi": "\"Coi như con mèo này nhờ bác gọi\" cho thấy điều gì?",
+      "chon": [
+        "Bà tin là mèo hiểu tiếng người",
+        "Bà không định gọi, chỉ nói cho qua chuyện",
+        "Bà mượn cớ cho đỡ ngượng khi chịu gọi",
+        "Bà muốn con gái sang nuôi mèo thay Trâm"
+      ],
+      "dung": 2,
+      "giai": "この子に頼まれたことにして: bà mượn cớ để đỡ ngượng khi phải làm điều mình né tránh."
+    }
+  ]
+}

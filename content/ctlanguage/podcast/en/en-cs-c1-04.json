@@ -1,0 +1,495 @@
+{
+  "id": "en-cs-c1-04",
+  "nn": "en",
+  "danhMuc": "chia-se",
+  "cap": "C1",
+  "so": 4,
+  "tieuDe": "Nobody Finished Lesson Three",
+  "tieuDeViet": "Không ai học xong bài ba",
+  "moTa": "Rosa dạy người mới tự làm trang web đầu tiên. Khoá của cô có bốn mươi hai bài quay rất đẹp, và chín phần mười học viên bỏ trước khi xong bài ba. Cô kể với Dominic vì sao im lặng không phải là hài lòng, người chủ tiệm bánh đã dạy lại cô điều gì, và vì sao khoá mới bắt đầu bằng một thứ xấu xí.",
+  "chuDe": "Dạy khoá học",
+  "bieuTuong": "graduationcap.fill",
+  "nguoi": [
+    {
+      "ma": "D",
+      "ten": "Dominic",
+      "giong": "uk-nam",
+      "vai": "người dẫn chương trình"
+    },
+    {
+      "ma": "R",
+      "ten": "Rosa",
+      "giong": "us-nu",
+      "vai": "người dạy làm trang web"
+    }
+  ],
+  "loi": [
+    {
+      "ai": "D",
+      "t": "Welcome to Second Draft, the show about things that only worked once somebody had the nerve to redo them. I'm Dominic, and my guest today is Rosa, who teaches people to build their first website.",
+      "v": "Chào mừng đến với Bản Nháp Thứ Hai, chương trình về những thứ chỉ thành công khi có người đủ gan làm lại. Tôi là Dominic, khách mời hôm nay là Rosa, người dạy mọi người tự làm trang web đầu tiên.",
+      "np": [
+        {
+          "mau": "have the nerve to + V",
+          "giai": "Có gan làm gì. Tuỳ ngữ cảnh: khen là dũng cảm, hoặc chê là trơ tráo.",
+          "vd": "She had the nerve to tell the boss he was wrong.",
+          "vdV": "Cô ấy có gan nói với sếp là ông sai."
+        }
+      ]
+    },
+    {
+      "ai": "R",
+      "t": "Hello. I should say up front that this is a story about being wrong for nineteen months.",
+      "v": "Chào anh. Tôi xin nói trước đây là câu chuyện về việc sai suốt mười chín tháng."
+    },
+    {
+      "ai": "D",
+      "t": "That's admirably precise.",
+      "v": "Con số chính xác đến đáng nể."
+    },
+    {
+      "ai": "R",
+      "t": "I have the spreadsheet to prove it.",
+      "v": "Tôi có cả bảng tính làm bằng chứng."
+    },
+    {
+      "ai": "D",
+      "t": "Let's start with the course itself. By all accounts, it was good.",
+      "v": "Bắt đầu từ chính khoá học nhé. Nghe ai cũng bảo là nó hay."
+    },
+    {
+      "ai": "R",
+      "t": "It was thorough. I'd have told you it was good. Forty-two lessons, beautifully filmed, each one building on the last. I was insufferably proud of it.",
+      "v": "Nó kỹ lưỡng. Hồi đó thì tôi sẽ bảo anh là nó hay. Bốn mươi hai bài, quay rất đẹp, bài sau xây trên bài trước. Tôi tự hào về nó đến phát ghét.",
+      "np": [
+        {
+          "mau": "N + V-ing (mệnh đề tuyệt đối)",
+          "giai": "\"each one building on the last\": thêm chi tiết bằng chủ ngữ riêng + V-ing, không cần liên từ.",
+          "vd": "They sat in a circle, each one holding a candle.",
+          "vdV": "Họ ngồi thành vòng tròn, mỗi người cầm một cây nến."
+        }
+      ]
+    },
+    {
+      "ai": "D",
+      "t": "And then?",
+      "v": "Rồi sao nữa?"
+    },
+    {
+      "ai": "R",
+      "t": "And then, about a year and a half in, I finally looked at how far people were getting. Of the people who'd paid, nine in ten had never finished lesson three.",
+      "v": "Rồi chừng một năm rưỡi sau, tôi mới chịu nhìn xem mọi người học được tới đâu. Trong số người đã trả tiền, chín phần mười chưa bao giờ học xong bài ba."
+    },
+    {
+      "ai": "D",
+      "t": "Nine in ten! Out of forty-two lessons.",
+      "v": "Chín phần mười! Trong khi có tới bốn mươi hai bài."
+    },
+    {
+      "ai": "R",
+      "t": "Lesson three, which was called, and I wish I were making this up, \"A Brief History of the Browser\".",
+      "v": "Bài ba, và tôi ước gì mình đang bịa, có tên là \"Lược sử trình duyệt web\".",
+      "np": [
+        {
+          "mau": "I wish + S + were/V2",
+          "giai": "Ước điều trái với hiện tại; dùng \"were\" cho mọi ngôi khi nói trang trọng, chuẩn mực.",
+          "vd": "I wish I were better at saying no.",
+          "vdV": "Ước gì tôi giỏi từ chối hơn."
+        }
+      ]
+    },
+    {
+      "ai": "D",
+      "t": "Oh dear.",
+      "v": "Ôi trời."
+    },
+    {
+      "ai": "R",
+      "t": "You see, I'd built it the way I'd have wanted it. Foundations first, everything in its proper place. It never crossed my mind that I was answering questions nobody had asked yet.",
+      "v": "Anh thấy đấy, tôi làm khoá học theo kiểu chính tôi muốn được học. Nền tảng trước, thứ gì cũng đúng chỗ của nó. Tôi chưa từng nghĩ là mình đang trả lời những câu chưa ai hỏi.",
+      "np": [
+        {
+          "mau": "it never crossed my mind that + mệnh đề",
+          "giai": "Tôi chưa hề nghĩ tới việc… Dạng khẳng định: \"It crossed my mind that…\".",
+          "vd": "It never crossed my mind that the shop might be closed.",
+          "vdV": "Tôi chưa hề nghĩ là tiệm có thể đóng cửa."
+        }
+      ]
+    },
+    {
+      "ai": "D",
+      "t": "Did you not get complaints?",
+      "v": "Chị không nhận được lời phàn nàn nào sao?",
+      "khac": [
+        {
+          "kieu": "thân mật",
+          "t": "Didn't anyone complain?",
+          "v": "Không ai phàn nàn à?"
+        }
+      ]
+    },
+    {
+      "ai": "R",
+      "t": "None. That's what's so dangerous about it. When people lose interest, they don't write to you. They assume it's their own fault and quietly disappear.",
+      "v": "Không một lời. Nguy hiểm là ở đó. Khi người ta mất hứng, họ không viết thư cho mình. Họ cho là lỗi tại họ, rồi lặng lẽ biến mất."
+    },
+    {
+      "ai": "D",
+      "t": "That's rather a sobering thought for anyone who teaches.",
+      "v": "Ai đi dạy mà nghe điều đó chắc cũng phải giật mình."
+    },
+    {
+      "ai": "R",
+      "t": "It is. I'd been reading the silence as satisfaction. I had lovely reviews, but when I checked, nearly all of them had been written in the first week.",
+      "v": "Đúng thế. Tôi đã hiểu sự im lặng là hài lòng. Tôi có những lời nhận xét rất đẹp, nhưng khi kiểm lại thì gần như tất cả đều viết trong tuần đầu tiên.",
+      "np": [
+        {
+          "mau": "read + O + as + N/adj",
+          "giai": "Hiểu, diễn giải cái gì thành cái gì (không phải \"đọc\").",
+          "vd": "Don't read her silence as agreement.",
+          "vdV": "Đừng hiểu sự im lặng của cô ấy là đồng ý."
+        }
+      ]
+    },
+    {
+      "ai": "D",
+      "t": "So what did you do? Start again from scratch?",
+      "v": "Vậy chị làm gì? Làm lại từ đầu à?"
+    },
+    {
+      "ai": "R",
+      "t": "Not straight away. First I did what I ought to have done at the beginning: I called people. Thirty of them. I asked them to show me where they'd got stuck.",
+      "v": "Chưa ngay. Trước hết tôi làm điều đáng lẽ phải làm từ đầu: gọi điện cho mọi người. Ba mươi người. Tôi nhờ họ chỉ cho tôi xem họ bị kẹt ở đâu.",
+      "np": [
+        {
+          "mau": "ought to have + V3",
+          "giai": "Đáng lẽ đã phải làm mà không làm; tương đương \"should have + V3\", trang trọng hơn một chút.",
+          "vd": "I ought to have written it down.",
+          "vdV": "Đáng lẽ tôi phải ghi lại."
+        }
+      ]
+    },
+    {
+      "ai": "D",
+      "t": "And what did they show you?",
+      "v": "Và họ cho chị thấy điều gì?"
+    },
+    {
+      "ai": "R",
+      "t": "One man had the course open in one window and a half-built page for his bakery in the other. He said, \"I don't want to understand the web. I want people to find out what time I open.\"",
+      "v": "Có một anh mở khoá học ở một cửa sổ, còn cửa sổ kia là trang web làm dở cho tiệm bánh của anh. Anh bảo: \"Tôi không muốn hiểu về web. Tôi muốn mọi người biết mấy giờ tiệm tôi mở cửa.\""
+    },
+    {
+      "ai": "D",
+      "t": "That's it in a nutshell, isn't it?",
+      "v": "Gói gọn vấn đề trong một câu, nhỉ?"
+    },
+    {
+      "ai": "R",
+      "t": "I wrote it on a sticky note. It's still on my monitor.",
+      "v": "Tôi chép câu đó ra giấy nhớ. Giờ nó vẫn dán trên màn hình của tôi."
+    },
+    {
+      "ai": "D",
+      "t": "Here's where I'd push back a little, though. Surely there's value in the foundations? If you only ever give people what they ask for, don't they end up with a very shallow understanding?",
+      "v": "Nhưng chỗ này tôi xin phản biện một chút. Nền tảng hẳn phải có giá trị chứ? Nếu lúc nào cũng chỉ cho người ta thứ họ xin, chẳng phải rốt cuộc họ hiểu rất hời hợt sao?",
+      "khac": [
+        {
+          "kieu": "trang trọng",
+          "t": "If I may play devil's advocate for a moment, isn't there a risk of superficial learning?",
+          "v": "Cho phép tôi đóng vai người phản biện một lát: liệu có nguy cơ học hời hợt không?"
+        },
+        {
+          "kieu": "mềm mỏng",
+          "t": "I wonder whether something gets lost if we skip the foundations.",
+          "v": "Tôi băn khoăn liệu bỏ qua nền tảng thì có mất mát gì không."
+        }
+      ]
+    },
+    {
+      "ai": "R",
+      "t": "That was my husband's argument too, and there's something in it. But it's a question of order, not of importance. The bakery man did learn about browsers, eventually. He learned the day his page looked terrible on his mother's phone.",
+      "v": "Chồng tôi cũng lập luận thế, và nói vậy có phần đúng. Nhưng đây là chuyện thứ tự, không phải chuyện quan trọng hay không. Cuối cùng anh chủ tiệm bánh cũng học về trình duyệt đấy chứ. Anh học đúng hôm trang web của anh trông thảm hại trên điện thoại của mẹ.",
+      "np": [
+        {
+          "mau": "there's something in it",
+          "giai": "\"Nói vậy cũng có lý phần nào\": thừa nhận một phần ý kiến đối phương trước khi phản bác.",
+          "vd": "I don't agree with him, but there's something in it.",
+          "vdV": "Tôi không đồng ý với anh ấy, nhưng nói vậy cũng có phần đúng."
+        }
+      ]
+    },
+    {
+      "ai": "D",
+      "t": "Because by then he had a reason to care.",
+      "v": "Vì tới lúc đó anh ấy có lý do để quan tâm."
+    },
+    {
+      "ai": "R",
+      "t": "Exactly. Theory sticks when it arrives as an answer. When it arrives as an introduction, it just sits there.",
+      "v": "Chính xác. Lý thuyết bám lại khi nó tới như một câu trả lời. Khi nó tới như lời giới thiệu, nó chỉ nằm trơ ra đó."
+    },
+    {
+      "ai": "D",
+      "t": "So how does the new version begin?",
+      "v": "Vậy bản mới bắt đầu thế nào?"
+    },
+    {
+      "ai": "R",
+      "t": "Within ten minutes, you've put something ugly online. With your own name on it. We don't explain why it works until lesson four.",
+      "v": "Trong vòng mười phút, bạn đã đưa được một thứ xấu xí lên mạng. Có tên bạn trên đó. Mãi tới bài bốn bọn tôi mới giải thích vì sao nó chạy được."
+    },
+    {
+      "ai": "D",
+      "t": "Ugly on purpose?",
+      "v": "Cố ý cho xấu à?"
+    },
+    {
+      "ai": "R",
+      "t": "Ugly on purpose. If the first thing you make is polished, you've mostly been copying me. If it's ugly, it's yours, and you can't wait to fix it.",
+      "v": "Cố ý. Nếu thứ đầu tiên bạn làm ra mà bóng bẩy thì chủ yếu là bạn chép tôi. Còn nếu nó xấu thì nó là của bạn, và bạn nóng lòng muốn sửa."
+    },
+    {
+      "ai": "D",
+      "t": "And the numbers?",
+      "v": "Thế còn các con số?"
+    },
+    {
+      "ai": "R",
+      "t": "Better. Not miraculous. A little over half now get to the end, which means a good many still don't, and I've stopped pretending they're all just busy.",
+      "v": "Khá hơn. Không thần kỳ. Giờ hơn một nửa một chút học tới cuối, nghĩa là vẫn còn khá nhiều người không học hết, và tôi thôi tự dối mình rằng họ chỉ bận.",
+      "np": [
+        {
+          "mau": "stop + V-ing",
+          "giai": "Thôi không làm việc đang làm. Khác \"stop to V\" = dừng lại để làm việc khác.",
+          "vd": "I've stopped checking my phone at dinner.",
+          "vdV": "Tôi đã thôi xem điện thoại lúc ăn tối."
+        }
+      ]
+    },
+    {
+      "ai": "D",
+      "t": "I'm struck that you don't call it a success story.",
+      "v": "Tôi để ý là chị không gọi đây là câu chuyện thành công."
+    },
+    {
+      "ai": "R",
+      "t": "I'm wary of those. They tend to skip the part where you were confidently wrong, and that's the only part anyone else can use.",
+      "v": "Tôi dè chừng loại chuyện đó. Chúng thường bỏ qua đoạn mình sai mà vẫn đầy tự tin, trong khi đó mới là đoạn duy nhất người khác dùng được."
+    },
+    {
+      "ai": "D",
+      "t": "Was it hard, deleting the old material?",
+      "v": "Xoá phần bài cũ đi có khó không?"
+    },
+    {
+      "ai": "R",
+      "t": "Lesson three took me eleven days to film. Deleting it took one click, and I went for a very long walk afterwards.",
+      "v": "Quay bài ba mất của tôi mười một ngày. Xoá nó chỉ mất một cú bấm, và sau đó tôi đi bộ một quãng rất dài.",
+      "np": [
+        {
+          "mau": "it/sth + take + sb + thời gian + to V",
+          "giai": "Ai mất bao lâu để làm gì; chủ ngữ có thể là chính công việc đó.",
+          "vd": "The report took me three days to finish.",
+          "vdV": "Bản báo cáo mất của tôi ba ngày mới xong."
+        }
+      ]
+    },
+    {
+      "ai": "D",
+      "t": "For somebody listening who's about to make their first course, or video, or workshop: what would you have them do tomorrow morning?",
+      "v": "Với người đang nghe và sắp làm khoá học, video hay buổi hướng dẫn đầu tiên: chị muốn họ làm gì vào sáng mai?",
+      "np": [
+        {
+          "mau": "have + sb + V",
+          "giai": "Bảo, nhờ, để ai làm gì (động từ nguyên mẫu không \"to\").",
+          "vd": "The coach had us run ten laps.",
+          "vdV": "Huấn luyện viên bắt bọn tôi chạy mười vòng."
+        }
+      ]
+    },
+    {
+      "ai": "R",
+      "t": "Teach it to one person, live, before you record a thing. Watch their face, not your notes. The moment their eyes go to the window, that's your lesson three.",
+      "v": "Dạy thử cho một người, trực tiếp, trước khi quay bất cứ thứ gì. Nhìn mặt họ, đừng nhìn ghi chú. Giây phút mắt họ hướng ra cửa sổ, đó chính là bài ba của bạn.",
+      "khac": [
+        {
+          "kieu": "ngắn gọn",
+          "t": "Teach one person first, and watch their face.",
+          "v": "Dạy thử một người trước đã, và nhìn nét mặt họ."
+        }
+      ]
+    },
+    {
+      "ai": "D",
+      "t": "Rosa, thank you. I notice, incidentally, that we've kept this under ten minutes.",
+      "v": "Cảm ơn chị Rosa. Nhân tiện, tôi để ý là ta nói chưa tới mười phút."
+    },
+    {
+      "ai": "R",
+      "t": "I did notice your eyes hadn't gone to the window.",
+      "v": "Tôi cũng để ý là mắt anh chưa lần nào hướng ra cửa sổ."
+    },
+    {
+      "ai": "D",
+      "t": "I'll take that as a review.",
+      "v": "Tôi xin coi đó là một lời nhận xét."
+    }
+  ],
+  "tuVung": [
+    {
+      "chu": "up front",
+      "doc": "/ʌp frʌnt/",
+      "nghia": "nói thẳng ngay từ đầu",
+      "vd": "Tell me the price up front."
+    },
+    {
+      "chu": "spreadsheet",
+      "doc": "/ˈspredʃiːt/",
+      "nghia": "bảng tính",
+      "vd": "I keep my expenses in a spreadsheet."
+    },
+    {
+      "chu": "By all accounts",
+      "doc": "/baɪ ɔːl əˈkaʊnts/",
+      "nghia": "theo như ai cũng nói",
+      "vd": "By all accounts, he was a gifted teacher."
+    },
+    {
+      "chu": "insufferably",
+      "doc": "/ɪnˈsʌfrəbli/",
+      "nghia": "đến mức không chịu nổi",
+      "vd": "He was insufferably pleased with himself."
+    },
+    {
+      "chu": "Foundations",
+      "doc": "/faʊnˈdeɪʃnz/",
+      "nghia": "nền tảng (foundation)",
+      "vd": "Good foundations take time to build."
+    },
+    {
+      "chu": "sobering",
+      "doc": "/ˈsəʊbərɪŋ/",
+      "nghia": "khiến ta tỉnh ra, phải nghĩ lại",
+      "vd": "The figures were a sobering reminder."
+    },
+    {
+      "chu": "from scratch",
+      "doc": "/frəm skrætʃ/",
+      "nghia": "từ con số không",
+      "vd": "I baked the cake from scratch."
+    },
+    {
+      "chu": "in a nutshell",
+      "doc": "/ɪn ə ˈnʌtʃel/",
+      "nghia": "gói gọn trong một câu",
+      "vd": "In a nutshell, we ran out of time."
+    },
+    {
+      "chu": "push back",
+      "doc": "/pʊʃ bæk/",
+      "nghia": "phản biện, không chịu ngay",
+      "vd": "Don't be afraid to push back in meetings."
+    },
+    {
+      "chu": "shallow",
+      "doc": "/ˈʃæləʊ/",
+      "nghia": "nông, hời hợt",
+      "vd": "It was a shallow explanation."
+    },
+    {
+      "chu": "sticks",
+      "doc": "/stɪks/",
+      "nghia": "bám lại trong đầu, nhớ được (stick)",
+      "vd": "A story sticks better than a rule."
+    },
+    {
+      "chu": "polished",
+      "doc": "/ˈpɒlɪʃt/",
+      "nghia": "trau chuốt, bóng bẩy",
+      "vd": "It was a polished performance."
+    },
+    {
+      "chu": "miraculous",
+      "doc": "/mɪˈrækjələs/",
+      "nghia": "thần kỳ",
+      "vd": "Her recovery was almost miraculous."
+    },
+    {
+      "chu": "wary of",
+      "doc": "/ˈweəri əv/",
+      "nghia": "dè chừng, cảnh giác",
+      "vd": "Be wary of easy answers."
+    },
+    {
+      "chu": "incidentally",
+      "doc": "/ˌɪnsɪˈdentəli/",
+      "nghia": "nhân tiện",
+      "vd": "Incidentally, have you seen my keys?"
+    }
+  ],
+  "yNghia": "Học viên bỏ học thường không phàn nàn; họ chỉ biến mất và tự trách mình. Người dạy phải đi tìm sự im lặng đó. Lý thuyết đúng mà tới sai lúc thì vẫn trôi tuột. Hãy cho người học làm ra một thứ của riêng họ trước, dù xấu, rồi giải thích khi họ đã có lý do để hỏi.",
+  "meo": [
+    "Phản biện mà vẫn tôn trọng: \"Here's where I'd push back a little\", rồi nhận phần đúng của người kia bằng \"there's something in it\".",
+    "Trước khi quay khoá học, dạy trực tiếp một người và nhìn mặt họ. Chỗ mắt họ rời đi là chỗ phải sửa.",
+    "\"By all accounts\" ngầm báo rằng người nói chỉ thuật lại lời người khác, chưa chắc tự mình xác nhận.",
+    "Nói về thất bại cho đáng tin: nêu số cụ thể (nineteen months, nine in ten), không thanh minh."
+  ],
+  "cauHoi": [
+    {
+      "hoi": "Vì sao Rosa gọi việc không ai phàn nàn là \"nguy hiểm\"?",
+      "chon": [
+        "Người bỏ cuộc tự trách mình rồi đi, nên cô không hay biết",
+        "Học viên sợ cô nên không dám viết thư phàn nàn với cô",
+        "Người ta sẽ đòi lại tiền mà không báo trước",
+        "Các đối thủ sẽ lợi dụng sự im lặng đó để cướp học viên"
+      ],
+      "dung": 0,
+      "giai": "\"They assume it's their own fault and quietly disappear\": im lặng che mất vấn đề."
+    },
+    {
+      "hoi": "Chi tiết các nhận xét khen \"đều viết trong tuần đầu\" gợi ý điều gì?",
+      "chon": [
+        "Khoá học hay nhất ở tuần đầu, sau đó giáo viên lơ là",
+        "Rosa nhờ người quen viết nhận xét ngay khi mở khoá",
+        "Lời khen đến trước khi học viên thật sự gặp chỗ khó",
+        "Người học chỉ được phép viết nhận xét trong tuần đầu"
+      ],
+      "dung": 2,
+      "giai": "Khen lúc mới học không chứng minh khoá học có ích tới cuối."
+    },
+    {
+      "hoi": "Rosa trả lời thế nào trước lập luận \"bỏ nền tảng thì học hời hợt\"?",
+      "chon": [
+        "Bác bỏ hoàn toàn, vì nền tảng không còn cần thiết",
+        "Nhận một phần là đúng, nhưng vấn đề nằm ở thứ tự",
+        "Đồng ý, và đưa bài lịch sử trình duyệt trở lại",
+        "Né câu hỏi bằng cách kể chuyện chồng mình"
+      ],
+      "dung": 1,
+      "giai": "\"It's a question of order, not of importance.\""
+    },
+    {
+      "hoi": "Vì sao cô muốn sản phẩm đầu tiên \"xấu có chủ ý\"?",
+      "chon": [
+        "Để học viên thấy khoá học còn nhiều bài phía sau",
+        "Vì làm đẹp cần công cụ trả phí mà người mới chưa có",
+        "Vì cô muốn học viên biết khiêm tốn",
+        "Vì đẹp ngay thường là chép; xấu mới là của mình"
+      ],
+      "dung": 3,
+      "giai": "\"If the first thing you make is polished, you've mostly been copying me.\""
+    },
+    {
+      "hoi": "Thái độ của Rosa khi nói về kết quả mới là gì?",
+      "chon": [
+        "Tự hào và coi như đã xong",
+        "Thất vọng, muốn bỏ nghề dạy",
+        "Dè dặt và thành thật",
+        "Đổ lỗi cho sự bận rộn của học viên"
+      ],
+      "dung": 2,
+      "giai": "\"Better. Not miraculous\": có tiến bộ, vẫn thừa nhận nhiều người chưa học hết."
+    }
+  ]
+}

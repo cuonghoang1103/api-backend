@@ -507,7 +507,7 @@ export const NGAY_19: Lesson[] = [
         title: 'Người Việt hay nói sai — 8 lỗi thật khi networking',
         items: [
           '~~I used to go to the gym.~~ (ý: bây giờ vẫn đi đều) → **I usually go to the gym.** Chữ "thường" trong tiếng Việt dịch thành used to là sai nghĩa: người nghe hiểu là bạn **đã bỏ** tập.',
-          '~~I\'m used to wake up early.~~ → **I used to wake up early.** (hồi trước) hoặc **I\'m used to waking up early.** (đã quen). Có **be** thì sau đó là **V-ing**.',
+          '~~I\'m used to wake up early.~~ → **I used to wake up early.** (hồi trước) hoặc **I\'m used to waking up early.** (đã quen). Có **be** (đã quen) thì sau to là **V-ing** hoặc danh từ: I\'m used to **the noise**.',
           '~~Did you used to live here?~~ → **Did you use to live here?** Có did rồi thì use không thêm d (giống "Did you went" là sai).',
           '~~Can you introduce yourself?~~ (với người lạ ở meetup) → **So, what brings you here?** Câu đầu nghe như phỏng vấn xin việc, người kia sẽ lúng túng.',
           '~~What is your company?~~ → **Who do you work for?** hoặc **Where do you work?** Câu sai nghe như hỏi "công ty của anh là cái gì".',

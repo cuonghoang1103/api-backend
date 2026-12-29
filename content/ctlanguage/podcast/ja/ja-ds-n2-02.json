@@ -1,0 +1,523 @@
+{
+  "id": "ja-ds-n2-02",
+  "nn": "ja",
+  "danhMuc": "doi-song",
+  "cap": "N2",
+  "so": 2,
+  "tieuDe": "「行けたら行く」の正体",
+  "tieuDeViet": "\"Đi được thì tớ đi\" nghĩa là gì?",
+  "moTa": "Minh mời mười hai người đến ăn phở, nấu hai mươi suất, và có ba người tới. Không ai từ chối cả: ai cũng nói 「行けたら行く」. Saori giải thích câu nói ấy, cho tới khi Minh nhớ ra chính cô cũng đã nói y như vậy. Hội thoại bạn bè N2: まず〜ない, 〜からこそ, 〜とたん, 〜次第, 〜とは限らない, 〜ばかりに.",
+  "chuDe": "Hẹn hò, từ chối khéo",
+  "bieuTuong": "fork.knife",
+  "nguoi": [
+    {
+      "ma": "M",
+      "ten": "ミン",
+      "giong": "ja-nam",
+      "vai": "người Việt, đồng nghiệp của Saori"
+    },
+    {
+      "ma": "S",
+      "ten": "沙織",
+      "giong": "ja-nu",
+      "vai": "đồng nghiệp người Nhật"
+    }
+  ],
+  "loi": [
+    {
+      "ai": "S",
+      "t": "ミンさん、どうしたの。さっきからため息ばかりついて。",
+      "doc": "ミンさん、どうしたの。さっきからためいきばかりついて。",
+      "v": "Minh sao thế? Nãy giờ cứ thở dài suốt."
+    },
+    {
+      "ai": "M",
+      "t": "沙織さん……。日曜日に、うちでフォーのパーティーをしたんです。十二人誘って、二十人分作ったのに、来たのは三人でした。",
+      "doc": "さおりさん……。にちようびに、うちでフォーのパーティーをしたんです。じゅうににんさそって、にじゅうにんぶんつくったのに、きたのはさんにんでした。",
+      "v": "Chị Saori ơi… Chủ nhật em làm tiệc phở ở nhà. Mời mười hai người, nấu hai mươi suất, vậy mà có ba người tới."
+    },
+    {
+      "ai": "S",
+      "t": "二十人分？それは大変だったね。",
+      "doc": "にじゅうにんぶん？それはたいへんだったね。",
+      "v": "Hai mươi suất? Khổ thân em."
+    },
+    {
+      "ai": "M",
+      "t": "三日間、フォーを食べ続けました。もう、しばらく見たくもありません。",
+      "doc": "みっかかん、フォーをたべつづけました。もう、しばらくみたくもありません。",
+      "v": "Em ăn phở ba ngày liền. Giờ nhìn em cũng chẳng muốn nhìn nữa."
+    },
+    {
+      "ai": "S",
+      "t": "来られない人からは、連絡があったの？",
+      "doc": "こられないひとからは、れんらくがあったの？",
+      "v": "Những người không tới có báo không?"
+    },
+    {
+      "ai": "M",
+      "t": "それが、わからないんです。断った人は一人もいないんですよ。みんな、「行けたら行く」って言ってくれたんですから。",
+      "doc": "それが、わからないんです。ことわったひとはひとりもいないんですよ。みんな、「いけたらいく」っていってくれたんですから。",
+      "v": "Em không hiểu ở chỗ đó. Không một ai từ chối cả. Ai cũng bảo \"đi được thì tớ đi\" mà."
+    },
+    {
+      "ai": "S",
+      "t": "あー……。「行けたら行く」かあ。",
+      "doc": "あー……。「いけたらいく」かあ。",
+      "v": "À… \"Đi được thì đi\" à."
+    },
+    {
+      "ai": "M",
+      "t": "何ですか、その顔は。",
+      "doc": "なんですか、そのかおは。",
+      "v": "Mặt chị thế là sao?"
+    },
+    {
+      "ai": "S",
+      "t": "言いにくいんだけど、「行けたら行く」って言う人は、まず来ないよ。",
+      "doc": "いいにくいんだけど、「いけたらいく」っていうひとは、まずこないよ。",
+      "v": "Hơi khó nói, nhưng người mà bảo \"đi được thì đi\" thì hầu như không tới đâu.",
+      "np": [
+        {
+          "mau": "まず + 〜ない",
+          "giai": "Hầu như chắc chắn không… (phán đoán khá tự tin).",
+          "vd": "この時間なら、道はまず混まない。",
+          "vdDoc": "このじかんなら、みちはまずこまない。",
+          "vdV": "Giờ này thì đường hầu như không tắc đâu."
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "え、でも、「行く」って言ってるじゃないですか。",
+      "doc": "え、でも、「いく」っていってるじゃないですか。",
+      "v": "Ơ, nhưng họ nói \"đi\" mà chị."
+    },
+    {
+      "ai": "S",
+      "t": "文法の上ではね。でも実際は、「行く気はあまりないけど、はっきり断るのは悪い」っていう意味で使う人が多いの。",
+      "doc": "ぶんぽうのうえではね。でもじっさいは、「いくきはあまりないけど、はっきりことわるのはわるい」っていういみでつかうひとがおおいの。",
+      "v": "Về ngữ pháp thì thế. Nhưng thực tế nhiều người dùng với nghĩa \"không muốn đi lắm, mà từ chối thẳng thì ngại\".",
+      "np": [
+        {
+          "mau": "〜気はない",
+          "giai": "Không có ý định, không muốn làm gì.",
+          "vd": "今の会社を辞める気はない。",
+          "vdDoc": "いまのかいしゃをやめるきはない。",
+          "vdV": "Tôi không có ý định bỏ công ty hiện tại."
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "じゃあ、「行けたら行く」の正体は、うそってことですか。",
+      "doc": "じゃあ、「いけたらいく」のしょうたいは、うそってことですか。",
+      "v": "Vậy bộ mặt thật của câu \"đi được thì đi\" là lời nói dối ạ?"
+    },
+    {
+      "ai": "S",
+      "t": "うそというより、クッションみたいなものかな。相手をがっかりさせたくないからこそ、ぼかすんだよ。",
+      "doc": "うそというより、クッションみたいなものかな。あいてをがっかりさせたくないからこそ、ぼかすんだよ。",
+      "v": "Không hẳn là nói dối, giống như cái đệm lót hơn. Chính vì không muốn em thất vọng nên họ mới nói lửng.",
+      "np": [
+        {
+          "mau": "〜からこそ",
+          "giai": "Chính vì… nên mới (nhấn mạnh lý do).",
+          "vd": "あなたを信じているからこそ、本当のことを言うんです。",
+          "vdDoc": "あなたをしんじているからこそ、ほんとうのことをいうんです。",
+          "vdV": "Chính vì tin bạn nên tôi mới nói thật."
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "でも、そのせいで、僕はもっとがっかりしました。鍋いっぱいに。",
+      "doc": "でも、そのせいで、ぼくはもっとがっかりしました。なべいっぱいに。",
+      "v": "Nhưng vì thế mà em còn thất vọng hơn. Thất vọng đầy cả một nồi."
+    },
+    {
+      "ai": "S",
+      "t": "ふふ、ごめん。笑っちゃいけないのに。",
+      "doc": "ふふ、ごめん。わらっちゃいけないのに。",
+      "v": "Ôi, chị xin lỗi. Đáng ra không được cười."
+    },
+    {
+      "ai": "M",
+      "t": "ベトナム人だったら、行けないときは「行けない」って……。いや、待ってください。言わないかもしれません。",
+      "doc": "ベトナムじんだったら、いけないときは「いけない」って……。いや、まってください。いわないかもしれません。",
+      "v": "Người Việt thì khi không đi được sẽ nói \"không đi được\"… Khoan, đợi đã. Có khi cũng không nói."
+    },
+    {
+      "ai": "S",
+      "t": "え、そうなの？",
+      "doc": "え、そうなの？",
+      "v": "Ơ, thế à?"
+    },
+    {
+      "ai": "M",
+      "t": "「あとで連絡するね」って言います。で、連絡しません。",
+      "doc": "「あとでれんらくするね」っていいます。で、れんらくしません。",
+      "v": "Họ bảo \"để tớ nhắn lại sau nhé\". Rồi không nhắn."
+    },
+    {
+      "ai": "S",
+      "t": "同じじゃない！",
+      "doc": "おなじじゃない！",
+      "v": "Thì cũng y hệt còn gì!"
+    },
+    {
+      "ai": "M",
+      "t": "同じですね……。自分の国の「あとで連絡する」はすぐわかるのに、日本語になったとたん、言葉どおりに受け取ってしまうんです。",
+      "doc": "おなじですね……。じぶんのくにの「あとでれんらくする」はすぐわかるのに、にほんごになったとたん、ことばどおりにうけとってしまうんです。",
+      "v": "Y hệt thật… Câu \"nhắn lại sau\" của nước mình thì em hiểu ngay, vậy mà hễ sang tiếng Nhật là em lại hiểu đúng từng chữ.",
+      "np": [
+        {
+          "mau": "V-た + とたん",
+          "giai": "Vừa… thì ngay lập tức (điều bất ngờ xảy ra).",
+          "vd": "外に出たとたん、雨が降り出した。",
+          "vdDoc": "そとにでたとたん、あめがふりだした。",
+          "vdV": "Vừa bước ra ngoài thì trời đổ mưa."
+        }
+      ]
+    },
+    {
+      "ai": "S",
+      "t": "それは無理もないよ。外国語だと、まず言葉の意味を取るので精いっぱいだもん。",
+      "doc": "それはむりもないよ。がいこくごだと、まずことばのいみをとるのでせいいっぱいだもん。",
+      "v": "Cũng phải thôi. Tiếng nước ngoài thì riêng hiểu nghĩa câu chữ đã hết sức rồi."
+    },
+    {
+      "ai": "M",
+      "t": "じゃあ、本当に行きたいのに、予定がはっきりしないときは、どう言えばいいんですか。",
+      "doc": "じゃあ、ほんとうにいきたいのに、よていがはっきりしないときは、どういえばいいんですか。",
+      "v": "Thế khi thật sự muốn đi mà lịch chưa rõ thì phải nói thế nào ạ?"
+    },
+    {
+      "ai": "S",
+      "t": "いい質問。私なら、理由と、いつ返事できるかを言うかな。「仕事が終わり次第、連絡するね」とか。",
+      "doc": "いいしつもん。わたしなら、りゆうと、いつへんじできるかをいうかな。「しごとがおわりしだい、れんらくするね」とか。",
+      "v": "Câu hỏi hay. Là chị thì chị nói lý do và bao giờ trả lời được. Kiểu \"xong việc là tớ nhắn ngay nhé\".",
+      "khac": [
+        {
+          "kieu": "lịch sự",
+          "t": "予定がわかり次第、ご連絡します。",
+          "doc": "よていがわかりしだい、ごれんらくします。",
+          "v": "Biết lịch là tôi sẽ liên lạc ngay ạ.",
+          "ghiChu": "cấp trên, khách"
+        }
+      ],
+      "np": [
+        {
+          "mau": "V-ます + 次第",
+          "giai": "Ngay sau khi… (sẽ làm). Dùng cho việc sắp tới.",
+          "vd": "決まり次第、お知らせします。",
+          "vdDoc": "きまりしだい、おしらせします。",
+          "vdV": "Có quyết định là tôi báo ngay."
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "なるほど。期限があれば、信じてもいいんですね。",
+      "doc": "なるほど。きげんがあれば、しんじてもいいんですね。",
+      "v": "Ra vậy. Có hẹn thời hạn thì tin được ạ."
+    },
+    {
+      "ai": "S",
+      "t": "絶対とは限らないけど、かなり本気だと思っていいよ。",
+      "doc": "ぜったいとはかぎらないけど、かなりほんきだとおもっていいよ。",
+      "v": "Không phải lúc nào cũng chắc, nhưng có thể coi là khá thật lòng.",
+      "np": [
+        {
+          "mau": "〜とは限らない",
+          "giai": "Không hẳn lúc nào cũng…",
+          "vd": "高いものがいいとは限らない。",
+          "vdDoc": "たかいものがいいとはかぎらない。",
+          "vdV": "Đồ đắt chưa chắc đã tốt."
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "反対に、僕が誘う側のときは、どうすればいいですか。「来るか来ないか、はっきりしてください」とは言いにくいし。",
+      "doc": "はんたいに、ぼくがさそうがわのときは、どうすればいいですか。「くるかこないか、はっきりしてください」とはいいにくいし。",
+      "v": "Ngược lại, khi em là người mời thì làm thế nào ạ? Nói \"đến hay không, nói rõ đi\" thì khó quá."
+    },
+    {
+      "ai": "S",
+      "t": "「料理の準備があるから、木曜までに人数を教えてくれると助かる」って言えばいいんじゃない？そうすれば、相手も断りやすいでしょう。",
+      "doc": "「りょうりのじゅんびがあるから、もくようまでににんずうをおしえてくれるとたすかる」っていえばいいんじゃない？そうすれば、あいてもことわりやすいでしょう。",
+      "v": "Em cứ nói \"tớ còn phải chuẩn bị đồ ăn, báo tớ số người chậm nhất là thứ Năm thì tốt quá\". Vậy thì người ta cũng dễ từ chối."
+    },
+    {
+      "ai": "M",
+      "t": "断りやすくするんですか。来てほしいのに？",
+      "doc": "ことわりやすくするんですか。きてほしいのに？",
+      "v": "Làm cho dễ từ chối ạ? Trong khi mình muốn họ tới?"
+    },
+    {
+      "ai": "S",
+      "t": "そう。断りやすい誘いほど、返事がちゃんと来るものだよ。",
+      "doc": "そう。ことわりやすいさそいほど、へんじがちゃんとくるものだよ。",
+      "v": "Ừ. Lời mời càng dễ từ chối thì người ta càng trả lời đàng hoàng.",
+      "np": [
+        {
+          "mau": "〜ものだ",
+          "giai": "Vốn là thế, thường là thế: nói lẽ thường.",
+          "vd": "人の気持ちは変わるものだ。",
+          "vdDoc": "ひとのきもちはかわるものだ。",
+          "vdV": "Lòng người vốn hay thay đổi."
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "深いですね……。ところで、沙織さんは、日曜日、どうして来なかったんですか。",
+      "doc": "ふかいですね……。ところで、さおりさんは、にちようび、どうしてこなかったんですか。",
+      "v": "Thâm thuý thật… Mà này, Chủ nhật sao chị Saori không tới ạ?"
+    },
+    {
+      "ai": "S",
+      "t": "えっ。",
+      "doc": "えっ。",
+      "v": "Ơ."
+    },
+    {
+      "ai": "M",
+      "t": "沙織さんも、「行けたら行く」って言いましたよ。",
+      "doc": "さおりさんも、「いけたらいく」っていいましたよ。",
+      "v": "Chị Saori cũng bảo \"đi được thì đi\" đấy."
+    },
+    {
+      "ai": "S",
+      "t": "……言ったっけ。",
+      "doc": "……いったっけ。",
+      "v": "…Chị có nói à?"
+    },
+    {
+      "ai": "M",
+      "t": "言いました。三秒くらい考えてから、笑って言いました。",
+      "doc": "いいました。さんびょうくらいかんがえてから、わらっていいました。",
+      "v": "Có ạ. Chị nghĩ chừng ba giây rồi cười và nói."
+    },
+    {
+      "ai": "S",
+      "t": "ごめん！本当にごめんなさい。あの日、実は、朝から何もしたくなくて、一日中寝てたの。",
+      "doc": "ごめん！ほんとうにごめんなさい。あのひ、じつは、あさからなにもしたくなくて、いちにちじゅうねてたの。",
+      "v": "Chị xin lỗi! Xin lỗi em thật đấy. Thật ra hôm đó từ sáng chị chẳng muốn làm gì, nằm ngủ cả ngày."
+    },
+    {
+      "ai": "M",
+      "t": "そう言ってくれればよかったのに。「疲れてるから、今日は寝ます」で、全然かまわないですよ。",
+      "doc": "そういってくれればよかったのに。「つかれてるから、きょうはねます」で、ぜんぜんかまわないですよ。",
+      "v": "Giá chị nói thế thì tốt rồi. Chỉ cần \"chị mệt, hôm nay chị ngủ\" là được, em không sao hết.",
+      "np": [
+        {
+          "mau": "〜ばよかったのに",
+          "giai": "Giá mà (ai đó) đã… thì hay (trách nhẹ, tiếc).",
+          "vd": "もっと早く起きればよかったのに。",
+          "vdDoc": "もっとはやくおきればよかったのに。",
+          "vdV": "Giá mà dậy sớm hơn thì tốt rồi."
+        }
+      ]
+    },
+    {
+      "ai": "S",
+      "t": "そうだよね。悪いと思ってぼかしたばかりに、かえって悪いことをしちゃった。",
+      "doc": "そうだよね。わるいとおもってぼかしたばかりに、かえってわるいことをしちゃった。",
+      "v": "Đúng nhỉ. Chỉ vì ngại nên nói lửng mà rốt cuộc lại thành có lỗi hơn.",
+      "np": [
+        {
+          "mau": "V-た + ばかりに",
+          "giai": "Chỉ vì… mà (dẫn tới kết quả xấu).",
+          "vd": "うそをついたばかりに、友だちをなくした。",
+          "vdDoc": "うそをついたばかりに、ともだちをなくした。",
+          "vdV": "Chỉ vì nói dối mà tôi mất bạn."
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "では、来月もう一回やりますから、木曜日までに返事をください。",
+      "doc": "では、らいげつもういっかいやりますから、もくようびまでにへんじをください。",
+      "v": "Vậy tháng sau em làm lại một lần nữa, chậm nhất là thứ Năm chị trả lời em nhé."
+    },
+    {
+      "ai": "S",
+      "t": "今、返事する。行く。「行けたら」はなし。",
+      "doc": "いま、へんじする。いく。「いけたら」はなし。",
+      "v": "Chị trả lời luôn. Chị đi. Không có \"đi được thì\" nữa.",
+      "khac": [
+        {
+          "kieu": "trang trọng",
+          "t": "ぜひ伺います。楽しみにしております。",
+          "doc": "ぜひうかがいます。たのしみにしております。",
+          "v": "Tôi nhất định sẽ tới. Tôi rất mong chờ ạ.",
+          "ghiChu": "nhận lời người trên"
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "わかりました。でも念のため、十人分にしておきます。",
+      "doc": "わかりました。でもねんのため、じゅうにんぶんにしておきます。",
+      "v": "Em hiểu rồi ạ. Nhưng để cho chắc, em nấu mười suất thôi."
+    }
+  ],
+  "tuVung": [
+    {
+      "chu": "正体",
+      "doc": "しょうたい",
+      "nghia": "bộ mặt thật, bản chất",
+      "vd": "あの音の正体は風だった。"
+    },
+    {
+      "chu": "ため息",
+      "doc": "ためいき",
+      "nghia": "tiếng thở dài",
+      "vd": "母は深いため息をついた。"
+    },
+    {
+      "chu": "誘って",
+      "doc": "さそって",
+      "nghia": "rủ, mời (誘う)",
+      "vd": "友だちを食事に誘った。"
+    },
+    {
+      "chu": "がっかり",
+      "doc": "がっかり",
+      "nghia": "thất vọng",
+      "vd": "試合に負けてがっかりした。"
+    },
+    {
+      "chu": "ぼかす",
+      "doc": "ぼかす",
+      "nghia": "nói lửng, làm mờ đi",
+      "vd": "答えをぼかさないでください。"
+    },
+    {
+      "chu": "鍋",
+      "doc": "なべ",
+      "nghia": "cái nồi",
+      "vd": "大きい鍋でスープを作る。"
+    },
+    {
+      "chu": "言葉どおりに",
+      "doc": "ことばどおりに",
+      "nghia": "đúng theo câu chữ",
+      "vd": "言葉どおりに受け取る。"
+    },
+    {
+      "chu": "受け取って",
+      "doc": "うけとって",
+      "nghia": "hiểu là, đón nhận (受け取る)",
+      "vd": "冗談を本気に受け取った。"
+    },
+    {
+      "chu": "無理もない",
+      "doc": "むりもない",
+      "nghia": "cũng phải thôi, dễ hiểu",
+      "vd": "怒るのも無理もない。"
+    },
+    {
+      "chu": "精いっぱい",
+      "doc": "せいいっぱい",
+      "nghia": "hết sức, vừa đủ sức",
+      "vd": "聞くだけで精いっぱいだ。"
+    },
+    {
+      "chu": "本気",
+      "doc": "ほんき",
+      "nghia": "nghiêm túc, thật lòng",
+      "vd": "彼は本気で怒っている。"
+    },
+    {
+      "chu": "期限",
+      "doc": "きげん",
+      "nghia": "thời hạn",
+      "vd": "返事の期限は木曜日だ。"
+    },
+    {
+      "chu": "人数",
+      "doc": "にんずう",
+      "nghia": "số người",
+      "vd": "参加する人数を数える。"
+    },
+    {
+      "chu": "かえって",
+      "doc": "かえって",
+      "nghia": "ngược lại, trái lại còn",
+      "vd": "急いだら、かえって遅くなった。"
+    },
+    {
+      "chu": "念のため",
+      "doc": "ねんのため",
+      "nghia": "để cho chắc",
+      "vd": "念のため、傘を持っていこう。"
+    }
+  ],
+  "yNghia": "Lời từ chối khéo có ở nước nào cũng vậy; chỉ khi nghe bằng ngoại ngữ ta mới tin từng chữ. Muốn đỡ thất vọng, đừng ép người ta nói thẳng, hãy mời sao cho họ dễ từ chối. Còn khi mình là người được mời, một câu \"hôm nay tôi mệt\" thật thà tử tế hơn một lời hứa lửng.",
+  "meo": [
+    "Dấu hiệu thật lòng: có lý do + có thời hạn trả lời (〜次第、連絡する). Chỉ có 「行けたら行く」 thì nên coi là không tới.",
+    "Mời cho dễ trả lời: 「準備があるから、木曜までに人数を教えてくれると助かる」.",
+    "Từ chối nhẹ mà rõ: 「行きたいんだけど、今日は疲れてるから、また誘って」.",
+    "「まず」 có hai nghĩa trong bài: まず来ない (hầu như không) và まず意味を取る (trước hết)."
+  ],
+  "cauHoi": [
+    {
+      "hoi": "Theo Saori, vì sao người ta nói 「行けたら行く」 thay vì từ chối?",
+      "chon": [
+        "Vì họ chưa biết lịch của mình hôm đó",
+        "Vì trong ngữ pháp đó là câu từ chối",
+        "Vì họ ngại làm người mời thất vọng",
+        "Vì họ muốn được mời thêm lần nữa"
+      ],
+      "dung": 2,
+      "giai": "相手をがっかりさせたくないからこそ、ぼかす."
+    },
+    {
+      "hoi": "Minh nhận ra điều gì về chính người nước mình?",
+      "chon": [
+        "Cũng có lời từ chối khéo tương tự",
+        "Thẳng thắn hơn hẳn người Nhật",
+        "Hay quên nhắn tin cho bạn bè",
+        "Ít khi tổ chức tiệc tại nhà"
+      ],
+      "dung": 0,
+      "giai": "\"Để tớ nhắn lại sau\" cũng là một lời từ chối khéo."
+    },
+    {
+      "hoi": "Vì sao nên mời sao cho người ta dễ từ chối?",
+      "chon": [
+        "Vì như thế sẽ có ít khách, đỡ phải nấu nhiều",
+        "Vì khi đó họ mới trả lời đàng hoàng",
+        "Vì từ chối là phép lịch sự ở Nhật",
+        "Vì người từ chối sẽ thấy có lỗi mà đi"
+      ],
+      "dung": 1,
+      "giai": "断りやすい誘いほど、返事がちゃんと来るものだよ."
+    },
+    {
+      "hoi": "Câu hỏi 「どうして来なかったんですか」 của Minh khiến tình huống đảo ngược thế nào?",
+      "chon": [
+        "Minh cho thấy mình đã biết hết từ trước và nãy giờ chỉ giả vờ hỏi",
+        "Saori nhớ ra mình đã báo trước mà Minh quên",
+        "Saori giận vì bị nghi ngờ",
+        "Người giảng giải hoá ra cũng từng nói câu ấy"
+      ],
+      "dung": 3,
+      "giai": "Người đang giảng giải về lời hứa lửng lại chính là người đã hứa lửng."
+    },
+    {
+      "hoi": "Câu cuối \"nấu mười suất thôi\" cho thấy Minh đang nghĩ gì?",
+      "chon": [
+        "Anh giận nên không muốn mời nhiều người",
+        "Anh nghĩ Saori ăn rất ít",
+        "Anh vẫn phòng xa, đùa rằng chưa tin hẳn",
+        "Anh đã chán nấu phở và muốn đổi món khác"
+      ],
+      "dung": 2,
+      "giai": "Vui vẻ mà rút kinh nghiệm: tin Saori nhưng vẫn phòng xa."
+    }
+  ]
+}

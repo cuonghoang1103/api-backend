@@ -303,7 +303,7 @@ const T2D7_NGU_PHAP: Lesson = {
       title: "Bốn cách — một bảng nhìn",
       cols: [
         { title: "Hiện tại đơn", anh: "bullet-train", items: ["**Lịch trình** cố định", "The train **leaves** at 6.", "leave · start · open · arrive"] },
-        { title: "Hiện tại tiếp diễn", anh: "spiral-calendar", items: ["**Đã hẹn / đã đặt**", "I**'m meeting** Lan at 6.", "luôn kèm mốc tương lai"] },
+        { title: "Hiện tại tiếp diễn", anh: "spiral-calendar", items: ["**Đã hẹn / đã đặt**", "I**'m meeting** Lan at 6.", "thường kèm mốc tương lai"] },
         { title: "be going to", anh: "thought-balloon", items: ["**Đã định** · **bằng chứng**", "I**'m going to** move.", "Look! It's going to…"] },
         { title: "will", anh: "light-bulb", items: ["**Vừa nghĩ ra** · ý kiến · hứa", "I**'ll** call you.", "I think… will…"] },
       ],

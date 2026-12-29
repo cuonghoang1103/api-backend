@@ -421,7 +421,7 @@ export const NGAY_2: Lesson[] = [
       {
         t: 'rule',
         formula: '(Wh-) + do / does / did / is / are / could + S + V …?',
-        vi: 'Mọi câu hỏi tiếng Anh đều có một "từ hỏi nhỏ" đứng trước chủ ngữ. Thiếu nó là sai: ~~What means hyphen?~~ → What **does** hyphen mean?',
+        vi: 'Câu hỏi đầy đủ thường có một "từ hỏi nhỏ" đứng trước chủ ngữ: ~~What means hyphen?~~ → What **does** hyphen mean? Ngoại lệ: khi **Who / What chính là chủ ngữ** thì không cần: **Who teaches this class?** (Ai dạy lớp này?)',
       },
       {
         t: 'note',

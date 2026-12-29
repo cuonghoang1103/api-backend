@@ -115,7 +115,7 @@ export const NGAY_2: NgayCauNen = {
   },
   viet: {
     y: [
-      'Từ sở hữu đứng **ngay trước** danh từ: my **phone**, her **name** — không bao giờ viết "of me".',
+      'Từ sở hữu đứng **ngay trước** danh từ: my **phone**, her **name** — nói "của tôi" thì dùng my, không viết ~~phone of me~~.',
       'Sở hữu của tên người: **\'s** viết liền, dấu nháy TRƯỚC chữ s — Nam**\'s** phone, Lan**\'s** mom.',
       '**This / That** + danh từ số ít + **is**; **These / Those** + danh từ số nhiều (thêm s) + **are**.',
       'Câu hỏi Yes/No với be bắt đầu bằng **Is / Are** và kết thúc bằng **dấu hỏi ?**',

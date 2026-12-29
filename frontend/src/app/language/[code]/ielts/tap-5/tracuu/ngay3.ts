@@ -27,7 +27,7 @@ export const TRA_3: Block[] = [
       { formula: "one of + N số nhiều + V số ít · one of + N số nhiều + who / that + V số nhiều", vi: "Động từ chính theo one; động từ trong mệnh đề quan hệ theo danh từ số nhiều.", examples: [{ en: "Cost is one of the factors that influence this decision.", vi: "Chi phí là một trong những yếu tố ảnh hưởng tới quyết định này." }] },
     ],
   },
-  { t: "rule", formula: "Gạch cụm giới từ + mệnh đề quan hệ → N chính + V", vi: "V-ing và mệnh đề What… làm chủ ngữ ⇒ luôn số ít." },
+  { t: "rule", formula: "Gạch cụm giới từ + mệnh đề quan hệ → N chính + V", vi: "Một V-ing hoặc mệnh đề What… làm chủ ngữ ⇒ số ít. Hai V-ing khác nhau nối bằng and ⇒ số nhiều." },
 
   { t: "h", text: "(Ngày 3 · mục 3) Mười chủ ngữ bẫy" },
   {
@@ -57,7 +57,7 @@ export const TRA_3: Block[] = [
       ["④ Cụm cố định?", "thuộc lòng", "in recent years · most people · at university · the number of · the UK"],
     ],
   },
-  { t: "rule", formula: "N đếm được số ít ⇒ luôn có a / an / the · N trừu tượng nói chung ⇒ không mạo từ · N + of … ⇒ the", vi: "Ba kiểm tra bắt được phần lớn lỗi mạo từ của người Việt ở band 7." },
+  { t: "rule", formula: "N đếm được số ít ⇒ cần a / an / the (hoặc my, this, its…) · N trừu tượng nói chung ⇒ không mạo từ · N + of … ⇒ the", vi: "Ba kiểm tra bắt được phần lớn lỗi mạo từ của người Việt ở band 7." },
 
   { t: "h", text: "(Ngày 3 · mục 5–6) Giới từ sau danh từ · động từ · tính từ" },
   {

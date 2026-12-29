@@ -13,7 +13,7 @@ export const NGAY_18: NgayCauNen = {
   bai: {
     y: [
       'Tiếng Việt chỉ thêm chữ **hơn / nhất**. Tiếng Anh **đổi chính tính từ**: tính từ ngắn thêm **-er / -est** (tall → taller → the tallest), tính từ dài dùng **more / the most** (important → more important → the most important).',
-      'So sánh hơn luôn có **than** (hơn ai/cái gì): My brother is taller **than** me. So sánh nhất luôn có **the**: the best, the most expensive.',
+      'Nói rõ "hơn ai / cái gì" thì dùng **than**: My brother is taller **than** me. (Đã rõ rồi thì bỏ: That one is cheaper.) So sánh nhất có **the** đứng trước: **the** best, **the** most expensive. (Có my / his… rồi thì thôi the: my best friend.)',
       'Bất quy tắc phải thuộc: **good → better → the best** · **bad → worse → the worst** · **far → farther → the farthest**.',
       '**bằng** = **as + Adj + as**: I\'m not **as tall as** my brother. (không cao bằng)',
       'Không bao giờ dùng hai lần: ~~more taller~~, ~~the most best~~ — chọn MỘT cách: -er HOẶC more.',
@@ -51,7 +51,7 @@ export const NGAY_18: NgayCauNen = {
         ['tận cùng **-e**', '+ **-r**', 'the + **-st**', 'nice → nicer → the nicest'],
         ['phụ âm – nguyên âm – phụ âm', '**gấp đôi** phụ âm + -er', 'the + gấp đôi + -est', 'big → bigger → the biggest · hot → hotter'],
         ['tận cùng **-y**', 'y → **-ier**', 'the + **-iest**', 'easy → easier → the easiest · happy → happier'],
-        ['2 âm tiết trở lên', '**more** + Adj', '**the most** + Adj', 'important → more important → the most important'],
+        ['2 âm tiết trở lên (đa số)', '**more** + Adj', '**the most** + Adj', 'important → more important → the most important'],
       ],
     },
     {
@@ -118,7 +118,7 @@ export const NGAY_18: NgayCauNen = {
   viet: {
     y: [
       'So sánh hai thứ: viết theo cặp **A is -er / more … than B**, rồi một câu **But B is …** để cân bằng.',
-      'Đếm âm tiết trước khi viết: 1 âm tiết ⇒ -er; từ 2 âm tiết (trừ đuôi -y) ⇒ more.',
+      'Đếm âm tiết trước khi viết: 1 âm tiết ⇒ -er; từ 2 âm tiết (trừ đuôi -y) ⇒ thường là more. Vài từ hay gặp vẫn thêm -er: quiet → quieter, simple → simpler.',
       'Câu "nhất" nhớ **the** và nơi chốn/nhóm: **in** the class, **in** the city, **of** the year.',
       'Kết bằng lựa chọn của mình: **I prefer … because …**',
     ],

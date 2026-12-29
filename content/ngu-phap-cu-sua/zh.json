@@ -1,0 +1,5113 @@
+[
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Chỉ thị từ 这/那 + (lượng từ) + danh từ",
+  "truong": "explanation",
+  "cu": "Đây là cấu trúc chỉ thị dùng để chỉ định sự vật gần (这) hoặc xa (那) người nói. Đây phải đi kèm lượng từ trước danh từ, không thể dùng đơn lẻ như trong tiếng Việt.",
+  "moi": "Đây là cấu trúc chỉ thị dùng để chỉ định sự vật gần (这) hoặc xa (那) người nói. Khi đứng trước danh từ thường phải có lượng từ ở giữa (这本书); còn khi làm chủ ngữ thì 这/那 đứng một mình được (这是我的书).",
+  "loai": "giai-thich",
+  "lyDo": "这/那 vẫn đứng một mình được khi làm chủ ngữ",
+  "muc": "B",
+  "nguon": [
+   "T:zh005"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Rất/Quá...了 (cường độ)",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường hiểu sai rằng 很 chỉ có nghĩa là 'rất', nhưng trong câu 主语+很+tính từ thì 很 chỉ là trợ từ, không nhấn mạnh mức độ. So sánh: 他很高 (Anh ấy cao) vs 他太高了 (Anh ấy cao quá).",
+  "moi": "Học sinh thường hiểu sai rằng 很 chỉ có nghĩa là 'rất', nhưng trong câu 主语+很+tính từ thì 很 là phó từ, thường đọc nhẹ, không nhấn mạnh mức độ. So sánh: 他很高 (Anh ấy cao) vs 他太高了 (Anh ấy cao quá).",
+  "loai": "giai-thich",
+  "lyDo": "很 là phó từ, không phải trợ từ",
+  "muc": "B",
+  "nguon": [
+   "M:很"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Rất/Quá...了 (cường độ)",
+  "truong": "examples[1].pronunciation",
+  "cu": "Jīntiān tài rèle!",
+  "moi": "Jīntiān tài rè le!",
+  "loai": "phien-am",
+  "lyDo": "tách trợ từ 了",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Rất/Quá...了 (cường độ)",
+  "truong": "examples[2].pronunciation",
+  "cu": "Tā tài gāole, wǒ gòu bù dào.",
+  "moi": "Tā tài gāo le, wǒ gòu bù dào.",
+  "loai": "phien-am",
+  "lyDo": "tách trợ từ 了",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "A还是B？ (câu hỏi lựa chọn)",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường dùng 和 thay cho 还是 trong câu hỏi lựa chọn. Sai: 你喝咖啡和茶？ Đúng: 你喝咖啡还是茶？ 和 chỉ dùng trong câu trần thuật (và).",
+  "moi": "Học sinh thường dùng 和 thay cho 还是 trong câu hỏi lựa chọn. Sai: 你喝咖啡和茶？ Đúng: 你喝咖啡还是茶？ 和 nghĩa là \"và\", chỉ nối hai thứ chứ không hỏi chọn một trong hai.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "和 vẫn dùng được trong câu hỏi",
+  "muc": "B",
+  "nguon": [
+   "T:zh010",
+   "M:或者"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "A还是B？ (câu hỏi lựa chọn)",
+  "truong": "comparedWith",
+  "cu": "吗 dùng cho câu hỏi Yes/No, còn 还是 dùng cho câu hỏi lựa chọn. 和 có nghĩa 'và', dùng trong câu trần thuật chứ không phải câu hỏi.",
+  "moi": "吗 dùng cho câu hỏi Yes/No, còn 还是 dùng cho câu hỏi lựa chọn. 和 có nghĩa 'và', nối hai thứ ngang hàng, không mang nghĩa lựa chọn. Trong câu trần thuật, 'hoặc' là 或者.",
+  "loai": "so-sanh",
+  "lyDo": "和 vẫn dùng được trong câu hỏi; bổ sung 或者 cho đúng chỗ dễ nhầm",
+  "muc": "B",
+  "nguon": [
+   "T:zh010",
+   "M:或者"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Cũng (thêm vào)",
+  "truong": "examples[2].pronunciation",
+  "cu": "Tā huì shuō zhōngwén, yě huì shuō yīngwén.",
+  "moi": "Tā huì shuō Zhōngwén, yě huì shuō Yīngwén.",
+  "loai": "phien-am",
+  "lyDo": "tên ngôn ngữ, tên nước viết hoa",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Địa chỉ, họ tên (cách đọc)",
+  "truong": "structure",
+  "cu": "姓 + tên, 叫/是 + tên, 住在 + địa chỉ",
+  "moi": "姓 + họ, 叫 + tên (hoặc họ tên), 住在 + địa chỉ",
+  "loai": "cau-truc",
+  "lyDo": "姓 đi với họ, không đi với tên",
+  "muc": "B",
+  "nguon": [
+   "M:姓"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Cách hỏi số lượng nhỏ (几)",
+  "truong": "structure",
+  "cu": "几 + lượng từ + danh từ？ / 几 + danh từ？",
+  "moi": "几 + lượng từ + danh từ？｜几月 / 几号 / 几点？",
+  "loai": "cau-truc",
+  "lyDo": "几 không đứng thẳng trước danh từ thường, trừ từ chỉ thời gian",
+  "muc": "B",
+  "nguon": [
+   "T:zh014"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Cách hỏi số lượng nhỏ (几)",
+  "truong": "examples[2].meaningVi",
+  "cu": "Hôm nay là mùng mấy?",
+  "moi": "Hôm nay là ngày mấy tháng mấy?",
+  "loai": "nghia",
+  "lyDo": "几月几号 hỏi cả ngày lẫn tháng",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Làm sao / Như thế nào (怎么)",
+  "truong": "structure",
+  "cu": "怎么 + động từ？ / 怎么 + tính từ？",
+  "moi": "怎么 + động từ？(hỏi cách làm)｜Chủ ngữ + 怎么样？(hỏi tình trạng, ý kiến)",
+  "loai": "cau-truc",
+  "lyDo": "怎么 + tính từ không hỏi trạng thái",
+  "muc": "B",
+  "nguon": [
+   "T:zh009"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Làm sao / Như thế nào (怎么)",
+  "truong": "explanation",
+  "cu": "怎么 dùng để hỏi về cách thức thực hiện một hành động hoặc trạng thái. Tương đương với 'làm sao/làm thế nào/như thế nào' trong tiếng Việt. Đặt trước động từ để hỏi cách làm, trước tính từ để hỏi trạng thái.",
+  "moi": "怎么 dùng để hỏi về cách thức thực hiện một hành động hoặc trạng thái. Tương đương với 'làm sao/làm thế nào/như thế nào' trong tiếng Việt. Đặt trước động từ để hỏi cách làm; muốn hỏi tình trạng hoặc ý kiến thì dùng 怎么样 ở cuối câu.",
+  "loai": "giai-thich",
+  "lyDo": "怎么 đứng trước tính từ (怎么这么贵) là hỏi lý do, không hỏi trạng thái",
+  "muc": "B",
+  "nguon": [
+   "T:zh009"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Làm sao / Như thế nào (怎么)",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường nhầm 怎么 với 为什么. 怎么 hỏi CÁCH THỨC (làm sao/như thế nào), còn 为什么 hỏi LÝ DO (tại sao). Sai: 你怎么来学校？ (hỏi lý do). Đúng: 你怎么来学校？ (hỏi cách đến - đi xe bus, đi bộ...). Để hỏi lý do: 你为什么来学校？",
+  "moi": "Học sinh thường nhầm 怎么 với 为什么. 怎么 hỏi CÁCH THỨC (làm sao/như thế nào), còn 为什么 hỏi LÝ DO (tại sao). 你怎么来学校？ là hỏi đến bằng cách nào (xe bus, đi bộ...). Hỏi lý do thì nói 你为什么来学校？ Lưu ý: trong khẩu ngữ, 怎么 cũng hỏi lý do với ý ngạc nhiên, ví dụ 你怎么来了？ (Sao bạn lại đến?).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu sai và câu đúng cũ giống hệt nhau; bỏ sót nghĩa hỏi lý do",
+  "muc": "B",
+  "nguon": [
+   "T:zh009"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Hỏi vật — 什么",
+  "truong": "structure",
+  "cu": "什么 + danh từ / 做什么事",
+  "moi": "什么 + danh từ？｜Động từ + 什么？",
+  "loai": "cau-truc",
+  "lyDo": "cấu trúc cũ không khớp ví dụ",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Hỏi vật — 什么",
+  "truong": "commonMistakes",
+  "cu": "Người học thường quên thêm 的 giữa 什么 và danh từ: nên nói '什么人' thay vì '什么 人' tách rời.",
+  "moi": "Không thêm 的 giữa 什么 và danh từ. Sai: 你叫什么的名字？ Đúng: 你叫什么名字？ Trật tự cũng ngược tiếng Việt: 什么 đứng TRƯỚC danh từ (什么书 = sách gì).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ bảo phải thêm 的, ngược với đúng",
+  "muc": "B",
+  "nguon": [
+   "M:什麼"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Từ chỉ số lượng đứng trước động từ — 都",
+  "truong": "explanation",
+  "cu": "都 có nghĩa 'đều, tất cả' và thường đặt trước động từ hoặc tính từ để nhấn mạnh sự bao quát. Khi đặt trước phủ định, 都 nhấn mạnh 'không... gì cả'.",
+  "moi": "都 có nghĩa 'đều, tất cả' và thường đặt trước động từ hoặc tính từ để nhấn mạnh sự bao quát. Đặt trước từ phủ định, 都不 nghĩa là 'tất cả đều không'; còn 不都 là 'không phải tất cả đều'.",
+  "loai": "giai-thich",
+  "lyDo": "nghĩa của 都不 ghi sai",
+  "muc": "B",
+  "nguon": [
+   "M:都"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Từ chỉ số lượng đứng trước động từ — 都",
+  "truong": "examples[1].sentence",
+  "cu": "我都不认识他。",
+  "moi": "我们都不认识他。",
+  "loai": "vi-du",
+  "lyDo": "都 cần chủ ngữ số nhiều",
+  "muc": "B",
+  "nguon": [
+   "M:都"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Từ chỉ số lượng đứng trước động từ — 都",
+  "truong": "examples[1].pronunciation",
+  "cu": "Wǒ dōu bù rènshi tā.",
+  "moi": "Wǒmen dōu bú rènshi tā.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Từ chỉ số lượng đứng trước động từ — 都",
+  "truong": "examples[1].meaningVi",
+  "cu": "Tôi không quen biết anh ấy (không ai trong số tôi quen).",
+  "moi": "Chúng tôi đều không quen anh ấy.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới; lời dịch cũ tự giải thích vòng vo",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Từ chỉ số lượng đứng trước động từ — 都",
+  "truong": "commonMistakes",
+  "cu": "Đặt 都 quá xa chủ ngữ. 都 phải đứng ngay sau chủ ngữ và trước động từ/tính từ.",
+  "moi": "都 đứng sau nhóm người/vật mà nó bao quát và trước động từ, tính từ. Sai: 都他们很忙。 Đúng: 他们都很忙。 Chủ ngữ chỉ một người (我, 他) thường không dùng 都 với nghĩa này.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "bổ sung điều kiện chủ ngữ số nhiều, có câu sai đúng cụ thể",
+  "muc": "B",
+  "nguon": [
+   "M:都"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Từ hỏi đếm lượng — 多少",
+  "truong": "explanation",
+  "cu": "多少 dùng để hỏi số lượng, thường đặt trước danh từ hoặc sau lượng từ. Khi hỏi số nhỏ (1-9) nên dùng 几, còn số lớn hoặc không rõ thì dùng 多少.",
+  "moi": "多少 dùng để hỏi số lượng, đặt trước danh từ, lượng từ ở giữa có thể bỏ. Khi hỏi số nhỏ (1-9) nên dùng 几, còn số lớn hoặc không rõ thì dùng 多少.",
+  "loai": "giai-thich",
+  "lyDo": "多少 không đứng sau lượng từ",
+  "muc": "B",
+  "nguon": [
+   "T:zh014"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Từ hỏi đếm lượng — 多少",
+  "truong": "examples[0].pronunciation",
+  "cu": "Nǐmen bān yǒu duōshao xuéshēng?",
+  "moi": "Nǐmen bān yǒu duōshao xuésheng?",
+  "loai": "phien-am",
+  "lyDo": "学生 đọc xuésheng (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Khả năng — 会",
+  "truong": "examples[1].meaningVi",
+  "cu": "Bạn nấu cơm được không?",
+  "moi": "Bạn có biết nấu cơm không?",
+  "loai": "nghia",
+  "lyDo": "会 hỏi kỹ năng",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Khả năng — 会",
+  "truong": "examples[0].pronunciation",
+  "cu": "Wǒ huì shuō zhōngwén.",
+  "moi": "Wǒ huì shuō Zhōngwén.",
+  "loai": "phien-am",
+  "lyDo": "tên ngôn ngữ, tên nước viết hoa",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Sự tồn tại có hay không — 有",
+  "truong": "examples[1].pronunciation",
+  "cu": "Jiàoshì lǐ yǒu èrshí ge xuéshēng.",
+  "moi": "Jiàoshì lǐ yǒu èrshí ge xuésheng.",
+  "loai": "phien-am",
+  "lyDo": "学生 đọc xuésheng (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Định ngữ với 的",
+  "truong": "explanation",
+  "cu": "的 khi nối danh từ với danh từ tạo thành cụm định ngữ, cho biết A thuộc về B, A là đặc điểm của B, hoặc công việc của A đối với B.",
+  "moi": "的 khi nối danh từ với danh từ tạo thành cụm định ngữ, cho biết B thuộc về A, hoặc A nêu đặc điểm của B.",
+  "loai": "giai-thich",
+  "lyDo": "ghi ngược quan hệ sở hữu",
+  "muc": "B",
+  "nguon": [
+   "T:zh006"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Mệnh lệnh, yêu cầu — 别, 不要",
+  "truong": "comparedWith",
+  "cu": "别/不要 'đừng' (mệnh lệnh cấm), 不/没 'không' (phủ định thông thường). 别 mang tính mạnh hơn về mệnh lệnh.",
+  "moi": "别/不要 'đừng' (mệnh lệnh cấm), 不/没 'không' (phủ định thông thường). 别 hay dùng trong khẩu ngữ, 不要 dùng được cả trong biển báo, quy định.",
+  "loai": "so-sanh",
+  "lyDo": "mâu thuẫn với phần giải thích",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "连词 和 — và, với",
+  "truong": "commonMistakes",
+  "cu": "Dùng 和 để nối hai mệnh đề (câu) — phải dùng ，(dấu phẩy) hoặc vào mệnh đề khác. Không dùng 和 đứng cuối câu.",
+  "moi": "Dùng 和 để nối hai câu. 和 chỉ nối danh từ, đại từ, cụm danh từ; giữa hai câu thì dùng dấu phẩy hoặc 也, 还. Sai: 我喝茶和他喝咖啡。 Đúng: 我喝茶，他喝咖啡。",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ viết hỏng, không hiểu được",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "连词 和 — và, với",
+  "truong": "examples[0].pronunciation",
+  "cu": "Wǒ hé péngyǒu qù shāngdiàn.",
+  "moi": "Wǒ hé péngyou qù shāngdiàn.",
+  "loai": "phien-am",
+  "lyDo": "朋友 đọc péngyou (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "时间词 以前/以后 — trước/sau",
+  "truong": "structure",
+  "cu": "以前/以后 + (的) + N / S + 以前/以后",
+  "moi": "以前/以后，+ câu｜Mốc thời gian/động từ + 以前/以后｜以前/以后 + 的 + danh từ",
+  "loai": "cau-truc",
+  "lyDo": "cấu trúc cũ không khớp ví dụ",
+  "muc": "B",
+  "nguon": [
+   "M:以前"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "时间词 以前/以后 — trước/sau",
+  "truong": "explanation",
+  "cu": "以前 nghĩa là \"trước đây, trước khi\", 以后 nghĩa là \"sau đó, sau khi\". Có thể đứng trước hoặc sau câu để chỉ thời gian. Khi đứng trước danh từ cần thêm 的.",
+  "moi": "以前 nghĩa là \"trước đây, trước khi\", 以后 nghĩa là \"sau đó, sau khi\". Đứng đầu câu (以前我...) hoặc ngay sau mốc thời gian, động từ (吃饭以前, 三年以后). Khi đứng trước danh từ cần thêm 的.",
+  "loai": "giai-thich",
+  "lyDo": "không đứng cuối câu tuỳ ý như lời cũ",
+  "muc": "B",
+  "nguon": [
+   "M:以前"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "时间词 以前/以后 — trước/sau",
+  "truong": "commonMistakes",
+  "cu": "Quên thêm 的 khi 以前/以后 đứng trước danh từ (sai: 吃饭以前要洗手 → đúng).",
+  "moi": "Đặt sai trật tự theo tiếng Việt: \"trước khi ăn cơm\" là 吃饭以前, không phải 以前吃饭 (= trước đây ăn cơm). Trước danh từ thì cần 的: 以前的老师.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ đánh dấu sai một câu đúng rồi ghi đúng y câu đó",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "介词 从...到... — từ...đến...",
+  "truong": "examples[2].sentence",
+  "cu": "这本书从十元到二十元。",
+  "moi": "这里的书从十元到二十元。",
+  "loai": "vi-du",
+  "lyDo": "một cuốn sách không thể có giá \"từ... đến...\"",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "介词 从...到... — từ...đến...",
+  "truong": "examples[2].pronunciation",
+  "cu": "Zhè běn shū cóng shí yuán dào èrshí yuán.",
+  "moi": "Zhèlǐ de shū cóng shí yuán dào èrshí yuán.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "介词 从...到... — từ...đến...",
+  "truong": "examples[2].meaningVi",
+  "cu": "Cuốn sách này từ mười đến hai mươi đồng.",
+  "moi": "Sách ở đây giá từ mười đến hai mươi tệ.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "能愿动词 能 — có thể, được phép",
+  "truong": "explanation",
+  "cu": "能 là trợ từ động từ (能愿动词) diễn tả: (1) khả năng làm được điều gì, (2) được phép làm điều gì. Khác với 会 (kỹ năng đã học) và 可以 (được phép nhẹ nhàng hơn).",
+  "moi": "能 là trợ động từ (能愿动词) diễn tả: (1) khả năng làm được điều gì, (2) được phép làm điều gì. Khác với 会 (kỹ năng đã học) và 可以 (được phép nhẹ nhàng hơn).",
+  "loai": "giai-thich",
+  "lyDo": "tên từ loại",
+  "muc": "B",
+  "nguon": [
+   "M:能"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "能愿动词 能 — có thể, được phép",
+  "truong": "comparedWith",
+  "cu": "可以 cũng diễn tả được phép nhưng nhẹ nhàng hơn 能. 能 mang nghĩa \"bắt buộc được phép\" hoặc \"có năng lực\".",
+  "moi": "可以 cũng diễn tả được phép và hay dùng để cho phép, xin phép. 能 thiên về có năng lực hoặc điều kiện làm được; ở dạng phủ định, 不能 thường mang nghĩa cấm (这里不能吸烟).",
+  "loai": "so-sanh",
+  "lyDo": "能 không có nghĩa \"bắt buộc được phép\"",
+  "muc": "B",
+  "nguon": [
+   "T:zh034"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "副词 都 — đều, tất cả",
+  "truong": "explanation",
+  "cu": "都 diễn tả ý nghĩa \"đều, tất cả\". Khi đứng trước động từ/tính từ, nó nhấn mạnh rằng tất cả chủ ngữ đều thực hiện hành động hoặc có đặc điểm giống nhau. Thường đi với 每, các, 两, ba... hoặc một nhóm danh từ.",
+  "moi": "都 diễn tả ý nghĩa \"đều, tất cả\". Khi đứng trước động từ/tính từ, nó nhấn mạnh rằng tất cả chủ ngữ đều thực hiện hành động hoặc có đặc điểm giống nhau. Thường đi với 每, 各, hoặc số nhiều như 两个人, 三个人... hoặc một nhóm danh từ.",
+  "loai": "dien-dat",
+  "lyDo": "lẫn chữ Việt vào danh sách từ Trung",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "副词 都 — đều, tất cả",
+  "truong": "examples[0].pronunciation",
+  "cu": "Wǒmen dōu shì xuéshēng.",
+  "moi": "Wǒmen dōu shì xuésheng.",
+  "loai": "phien-am",
+  "lyDo": "学生 đọc xuésheng (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Sự khác biệt giữa 不 và 没(有) trong phủ định",
+  "truong": "structure",
+  "cu": "不 + động từ/tính từ (phủ định thói quen, ý chí, khả năng) / 没(有) + động từ (phủ định hành động đã xảy ra)",
+  "moi": "不 + động từ/tính từ (phủ định thói quen, ý chí, khả năng) / 没(有) + động từ (nói rằng hành động chưa hoặc không xảy ra)",
+  "loai": "cau-truc",
+  "lyDo": "没 nói việc chưa/không xảy ra",
+  "muc": "B",
+  "nguon": [
+   "M:沒"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Sự khác biệt giữa 不 và 没(有) trong phủ định",
+  "truong": "explanation",
+  "cu": "不 dùng để phủ định hành động hoặc trạng thái hiện tại, thói quen thường ngày, hoặc ý chí muốn làm gì. Trong khi đó, 没(有) dùng để phủ định một hành động đã xảy ra trong quá khứ, nhấn mạnh việc hành động đó chưa từng được thực hiện.",
+  "moi": "不 dùng để phủ định hành động hoặc trạng thái hiện tại, thói quen thường ngày, hoặc ý chí muốn làm gì. Trong khi đó, 没(有) dùng để nói một hành động chưa hoặc đã không xảy ra (昨天我没去 = hôm qua tôi không đi). 没 cũng là dạng phủ định của 有 (没有时间).",
+  "loai": "giai-thich",
+  "lyDo": "diễn đạt cũ tự mâu thuẫn",
+  "muc": "B",
+  "nguon": [
+   "M:沒"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Câu hỏi yes-no với đảo ngữ A...吗？",
+  "truong": "examples[0].meaningVi",
+  "cu": "Bạn là học sinh sao?",
+  "moi": "Bạn là học sinh phải không?",
+  "loai": "nghia",
+  "lyDo": "\"sao\" mang ý ngạc nhiên, câu gốc hỏi bình thường",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Câu hỏi yes-no với đảo ngữ A...吗？",
+  "truong": "comparedWith",
+  "cu": "Khác với 吗, trợ từ 呢 dùng để hỏi ngược lại hoặc tiếp tục câu hỏi, không phải để tạo câu hỏi yes-no hoàn chảo.",
+  "moi": "Khác với 吗, trợ từ 呢 dùng để hỏi ngược lại hoặc tiếp tục câu hỏi, không dùng để tạo câu hỏi có/không.",
+  "loai": "dien-dat",
+  "lyDo": "lỗi chữ",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Câu hỏi yes-no với đảo ngữ A...吗？",
+  "truong": "examples[0].pronunciation",
+  "cu": "Nǐ shì xuéshēng ma?",
+  "moi": "Nǐ shì xuésheng ma?",
+  "loai": "phien-am",
+  "lyDo": "学生 đọc xuésheng (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Trợ từ 的 trong cấu trúc sở hữu và bổ nghĩa",
+  "truong": "explanation",
+  "cu": "Trợ từ 的 là một trong những trợ từ quan trọng nhất trong tiếng Trung. Nó dùng để biểu thị sự sở hữu (của ai), đồng thời cũng biến câu thành danh từ khi đứng sau tính từ hoặc mệnh đề. Khi chủ ngữ và bổ ngữ cùng là đại từ nhân xưng thường dùng, ta có thể bỏ 的.",
+  "moi": "Trợ từ 的 là một trong những trợ từ quan trọng nhất trong tiếng Trung. Nó dùng để biểu thị sự sở hữu (của ai), đồng thời cũng biến câu thành danh từ khi đứng sau tính từ hoặc mệnh đề. Khi đại từ nhân xưng đứng trước danh từ chỉ người thân hoặc nơi mình gắn bó (我妈妈, 我们学校), thường bỏ 的.",
+  "loai": "giai-thich",
+  "lyDo": "điều kiện bỏ 的 ghi sai",
+  "muc": "B",
+  "nguon": [
+   "T:zh006"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Trợ từ 的 trong cấu trúc sở hữu và bổ nghĩa",
+  "truong": "examples[1].meaningVi",
+  "cu": "Màu đỏ thì nhìn rất đẹp.",
+  "moi": "Cái màu đỏ rất đẹp.",
+  "loai": "nghia",
+  "lyDo": "红色的 là \"cái màu đỏ\"",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Trợ từ 的 trong cấu trúc sở hữu và bổ nghĩa",
+  "truong": "comparedWith",
+  "cu": "So sánh với câu vị ngữ tính từ đã học: trong câu vị ngữ tính từ, tính từ đứng trực tiếp sau chủ ngữ không cần 的, nhưng khi tính từ bổ nghĩa cho danh từ thì cần 的.",
+  "moi": "So sánh với câu vị ngữ tính từ đã học: trong câu vị ngữ tính từ, tính từ đứng trực tiếp sau chủ ngữ không cần 的, nhưng khi tính từ hai âm tiết hoặc có 很 bổ nghĩa cho danh từ thì thường cần 的 (漂亮的衣服, 很好的书); tính từ một âm tiết hay bỏ 的 (好人, 新书).",
+  "loai": "so-sanh",
+  "lyDo": "không phải tính từ nào cũng cần 的",
+  "muc": "B",
+  "nguon": [
+   "T:zh006"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Đếm số lượng — 两 và 二",
+  "truong": "structure",
+  "cu": "两 + lượng từ + danh từ (2 vật) / 二 + số cụ thể, số điện thoại, giá tiền",
+  "moi": "两 + lượng từ + danh từ｜二: đọc dãy số, số điện thoại, số thứ tự (第二), hàng đơn vị và hàng chục (十二, 二十)",
+  "loai": "cau-truc",
+  "lyDo": "giá 2 tệ nói 两块, không phải 二",
+  "muc": "B",
+  "nguon": [
+   "T:zh018",
+   "Z:lianger"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Đếm số lượng — 两 và 二",
+  "truong": "explanation",
+  "cu": "Trong tiếng Trung, có hai cách nói số 2: 两 và 二. 两 thường dùng khi đứng trước lượng từ để chỉ số lượng cụ thể của vật (hai cái, hai người...). 二 dùng khi đọc số cụ thể, số điện thoại, giá tiền hoặc trong các biểu thức toán học.",
+  "moi": "Trong tiếng Trung, có hai cách nói số 2: 两 và 二. 两 thường dùng khi đứng trước lượng từ để chỉ số lượng cụ thể của vật (hai cái, hai người...). 二 dùng khi đếm số, đọc số điện thoại, số thứ tự (第二), trong 十二, 二十 hoặc phép tính. Giá tiền cũng theo quy tắc lượng từ: 两块钱.",
+  "loai": "giai-thich",
+  "lyDo": "giá tiền đứng trước 块 dùng 两",
+  "muc": "B",
+  "nguon": [
+   "T:zh018",
+   "Z:lianger"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Đếm số lượng — 两 và 二",
+  "truong": "examples[1].sentence",
+  "cu": "我的电话号码是138二3345678。",
+  "moi": "我的电话号码是13823345678。",
+  "loai": "vi-du",
+  "lyDo": "số điện thoại lẫn chữ 二, thừa chữ số",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Cấu trúc chỉ thị 这/那 kết hợp lượng từ và danh từ",
+  "truong": "examples[2].pronunciation",
+  "cu": "Wǒ yào nàibēi kāfēi.",
+  "moi": "Wǒ yào nà bēi kāfēi.",
+  "loai": "phien-am",
+  "lyDo": "sai âm và viết dính",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "Lặp động từ một lần với 一下",
+  "truong": "explanation",
+  "cu": "Khi thêm 一下 sau động từ, nó biểu thị hành động diễn ra trong thời gian ngắn, nhẹ nhàng hoặc mang tính thử thách. Cấu trúc này thường dùng để yêu cầu ai đó làm gì một cách lịch sự, hoặc đề nghị ai đó thử làm việc gì đó.",
+  "moi": "Khi thêm 一下 sau động từ, nó biểu thị hành động diễn ra trong thời gian ngắn, nhẹ nhàng hoặc mang ý làm thử. Cấu trúc này thường dùng để yêu cầu ai đó làm gì một cách lịch sự, hoặc đề nghị ai đó thử làm việc gì đó.",
+  "loai": "giai-thich",
+  "lyDo": "\"thử thách\" là nghĩa khác hẳn",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "会 — khả năng dự đoán và thói quen",
+  "truong": "explanation",
+  "cu": "Trợ từ 会 trong HSK2 biểu thị khả năng có thể xảy ra trong tương lai (dự đoán) hoặc khả năng có được do đã học/học được. Ở mức HSK2, chủ yếu dùng 会 để nói về những gì có thể sẽ xảy ra.",
+  "moi": "Trợ động từ 会 trong HSK2 biểu thị khả năng có thể xảy ra trong tương lai (dự đoán) hoặc khả năng có được do đã học/học được. Ở mức HSK2, chủ yếu dùng 会 để nói về những gì có thể sẽ xảy ra.",
+  "loai": "giai-thich",
+  "lyDo": "tên từ loại",
+  "muc": "B",
+  "nguon": [
+   "M:會"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "跟...一样 — giống như, bằng nhau",
+  "truong": "explanation",
+  "cu": "Cấu trúc 跟...一样 dùng để so sánh sự giống nhau giữa hai người hoặc hai vật. Khi so sánh hơn kém, thêm 比 vào: A 跟 B 一样高 (cao bằng nhau).",
+  "moi": "Cấu trúc 跟...一样 dùng để so sánh sự giống nhau giữa hai người hoặc hai vật. Có thể thêm tính từ phía sau: A 跟 B 一样高 (A cao bằng B). Khi so sánh hơn kém thì dùng câu 比, không dùng 一样.",
+  "loai": "giai-thich",
+  "lyDo": "一样 không đi với 比",
+  "muc": "B",
+  "nguon": [
+   "T:zh060"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "跟...一样 — giống như, bằng nhau",
+  "truong": "examples[1].pronunciation",
+  "cu": "Zhège píngguǒ gēn nàgè yíyàng dà.",
+  "moi": "Zhège píngguǒ gēn nàge yíyàng dà.",
+  "loai": "phien-am",
+  "lyDo": "那个 đọc nhẹ",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "喜欢 — thích",
+  "truong": "commonMistakes",
+  "cu": "Khi muốn nói rất thích, không dùng 很喜欢 mà nên dùng 特别喜欢 hoặc 非常喜欢 vì 很喜欢 có thể trở thành câu mô tả tính chất hơn là sở thích.",
+  "moi": "喜欢 nhận phó từ mức độ nên nói 很喜欢, 非常喜欢, 特别喜欢 đều đúng. Lỗi hay gặp là đặt 很 sau động từ theo tiếng Việt \"thích lắm\". Sai: 我喜欢很。 Đúng: 我很喜欢。",
+  "loai": "loi-thuong-gap",
+  "lyDo": "很喜欢 hoàn toàn đúng, lời cũ cấm sai",
+  "muc": "B",
+  "nguon": [
+   "M:很"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "每天 — mỗi ngày, hằng ngày",
+  "truong": "structure",
+  "cu": "Mỗi ngày + Hành động",
+  "moi": "Chủ ngữ + 每天 + (都) + động từ",
+  "loai": "cau-truc",
+  "lyDo": "cấu trúc cũ ghi bằng tiếng Việt, thiếu từ 每天",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "方位词 — danh từ chỉ phương hướng",
+  "truong": "explanation",
+  "cu": "方位 từ chỉ vị trí không gian gắn sau danh từ để xác định nơi chốn. Trong HSK2, các方位 từ phổ biến nhất là 上 (trên), 下 (dưới), 里 (trong), 外 (ngoài).",
+  "moi": "方位 từ chỉ vị trí không gian gắn sau danh từ để xác định nơi chốn. Trong HSK2, các 方位词 phổ biến nhất là 上 (trên), 下 (dưới), 里 (trong), 外 (ngoài).",
+  "loai": "dien-dat",
+  "lyDo": "chữ dính, thiếu",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "认识 — nhận biết, quen biết",
+  "truong": "commonMistakes",
+  "cu": "Phân biệt giữa 认识 (quen biết người) và 知道 (biết thông tin). Nói 我知道他不 đúng phải là 我认识他 hoặc 我知道他.",
+  "moi": "认识 dùng khi đã gặp, quen biết người đó (cũng dùng cho chữ, đường: 认识这个字). 我认识他 = tôi quen anh ấy; 我知道他 = tôi biết có người đó nhưng chưa chắc quen. Biết sự việc thì dùng 知道: 我知道他在哪儿, không nói 我认识他在哪儿.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ viết hỏng và tự mâu thuẫn",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "认识 — nhận biết, quen biết",
+  "truong": "comparedWith",
+  "cu": "Từ hỏi đếm lượng — 多少",
+  "moi": "知道 = biết thông tin, sự việc; 了解 = hiểu rõ.",
+  "loai": "so-sanh",
+  "lyDo": "mục so sánh cũ trỏ sang 多少, không liên quan",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "都...了 — tất cả...rồi",
+  "truong": "explanation",
+  "cu": "Trạng từ 都 khi đứng trước một trạng thái đã hoàn thành nhấn mạnh rằng tất cả đều đã xảy ra. Cấu trúc này thường dùng trong câu phủ định hoặc hỏi để diễn tả sự ngạc nhiên.",
+  "moi": "都...了 có hai cách dùng: (1) \"tất cả đều... rồi\", khi chủ ngữ là nhiều người, nhiều vật (他们都走了); (2) \"đã... rồi\", nhấn mạnh muộn, nhiều hoặc quá mức mong đợi, thường kèm giờ giấc, tuổi tác, số lượng (都十二点了, 都三十岁了).",
+  "loai": "giai-thich",
+  "lyDo": "都...了 không phải \"thường dùng trong câu phủ định hoặc hỏi\"; thiếu nghĩa thứ hai dù có ví dụ",
+  "muc": "B",
+  "nguon": [
+   "M:都"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "都...了 — tất cả...rồi",
+  "truong": "commonMistakes",
+  "cu": "都 trong cấu trúc này khác với 都 trong cấu trúc chủ ngữ kép (我和他都是学生). Ở đây 都...了 nhấn mạnh mức độ hoàn thành của tất cả.",
+  "moi": "都 trong cấu trúc này khác với 都 trong cấu trúc chủ ngữ kép (我和他都是学生). Trong 都十二点了, 都 không có nghĩa \"tất cả\" mà nghĩa là \"đã\", kèm ý sốt ruột hoặc ngạc nhiên.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "giải thích chung chung, sai với ví dụ 2",
+  "muc": "B",
+  "nguon": [
+   "M:都"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "因为...所以... — vì... nên... (kết nối nguyên nhân-kết quả)",
+  "truong": "examples[2].sentence",
+  "cu": "所以我现在很忙。",
+  "moi": "因为快考试了，所以我现在很忙。",
+  "loai": "vi-du",
+  "lyDo": "ví dụ cũ thiếu hẳn vế 因为",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "因为...所以... — vì... nên... (kết nối nguyên nhân-kết quả)",
+  "truong": "examples[2].pronunciation",
+  "cu": "Suǒyǐ wǒ xiànzài hěn máng.",
+  "moi": "Yīnwèi kuài kǎoshì le, suǒyǐ wǒ xiànzài hěn máng.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "因为...所以... — vì... nên... (kết nối nguyên nhân-kết quả)",
+  "truong": "examples[2].meaningVi",
+  "cu": "Nên bây giờ tôi rất bận.",
+  "moi": "Vì sắp thi nên bây giờ tôi rất bận.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Bổ ngữ trạng thái với 得",
+  "truong": "examples[2].sentence",
+  "cu": "我们玩得开心。",
+  "moi": "我们玩得很开心。",
+  "loai": "vi-du",
+  "lyDo": "bổ ngữ trạng thái khẳng định cần 很; thiếu 很 dễ hiểu thành câu mệnh lệnh/khả năng",
+  "muc": "B",
+  "nguon": [
+   "T:zh056"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Bổ ngữ trạng thái với 得",
+  "truong": "examples[2].pronunciation",
+  "cu": "Wǒmen wán de kāixīn.",
+  "moi": "Wǒmen wán de hěn kāixīn.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Bổ ngữ trạng thái với 得",
+  "truong": "examples[2].meaningVi",
+  "cu": "Chúng tôi chơi vui vẻ.",
+  "moi": "Chúng tôi chơi rất vui.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Bổ ngữ trạng thái với 得",
+  "truong": "commonMistakes",
+  "cu": "Không nhầm lẫn với bổ ngữ khả năng. Bổ ngữ trạng thái cho biết 'như thế nào', còn bổ ngữ khả năng cho biết 'có thể hay không'. Ví dụ: 说得很好 (nói tốt) ≠ 说得说不得 (nói được hay không).",
+  "moi": "Không nhầm lẫn với bổ ngữ khả năng. Bổ ngữ trạng thái cho biết 'như thế nào', còn bổ ngữ khả năng cho biết 'có thể hay không'. Ví dụ: 写得很清楚 (viết rất rõ) ≠ 写得清楚 / 写不清楚 (viết rõ được / không viết rõ được).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "说得说不得 không phải bổ ngữ khả năng",
+  "muc": "B",
+  "nguon": [
+   "T:zh054"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Bổ ngữ khả năng V得/不",
+  "truong": "structure",
+  "cu": "Chủ ngữ + V + 得/不 + Động từ/khác",
+  "moi": "Chủ ngữ + V + 得/不 + bổ ngữ kết quả hoặc xu hướng (懂, 完, 到, 见, 出来...)",
+  "loai": "cau-truc",
+  "lyDo": "cấu trúc cũ ghi \"Động từ/khác\", không viết được câu",
+  "muc": "B",
+  "nguon": [
+   "T:zh054"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Bổ ngữ khả năng V得/不",
+  "truong": "comparedWith",
+  "cu": "Bổ ngữ trạng thái V得Adj — diễn tả cách thức, không phải khả năng. Ví dụ: 说得清楚 (nói rõ ràng) ≠ 说得说清楚 (có thể nói rõ không).",
+  "moi": "Bổ ngữ trạng thái V得Adj — diễn tả cách thức, không phải khả năng. Ví dụ: 说得很清楚 (nói rất rõ ràng) ≠ 说得清楚 (nói rõ được); phủ định lần lượt là 说得不清楚 và 说不清楚.",
+  "loai": "so-sanh",
+  "lyDo": "说得说清楚 không phải tiếng Trung",
+  "muc": "B",
+  "nguon": [
+   "T:zh054"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Câu tiến hành 正在／在...呢",
+  "truong": "explanation",
+  "cu": "Cấu trúc chỉ hành động đang diễn ra tại thời điểm nói. 正在 ngắn gọn hơn, 在...呢 nhấn mạnh hơn. Thường dùng với các từ chỉ thời gian như 现在, 这会儿.",
+  "moi": "Cấu trúc chỉ hành động đang diễn ra tại thời điểm nói. 正在 nhấn mạnh đúng lúc đó đang làm; 在 chỉ việc đang làm nói chung; thêm 呢 ở cuối cho câu mềm, hay gặp khi nói. Thường dùng với các từ chỉ thời gian như 现在, 这会儿.",
+  "loai": "giai-thich",
+  "lyDo": "so sánh cũ ghi ngược",
+  "muc": "B",
+  "nguon": [
+   "T:zh045"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Trợ từ 过 chỉ kinh nghiệm",
+  "truong": "examples[0].meaningVi",
+  "cu": "Tôi đã từng đi Quảng Châu.",
+  "moi": "Tôi đã từng đi Thượng Hải.",
+  "loai": "nghia",
+  "lyDo": "上海 bị dịch thành Quảng Châu",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Trợ từ 了 chỉ sự thay đổi",
+  "truong": "structure",
+  "cu": "Chủ ngữ + (Adv) + V/O + 了 (+ Đối tượng/Trạng từ)",
+  "moi": "Câu + 了 (了 đứng cuối câu)",
+  "loai": "cau-truc",
+  "lyDo": "sau 了 cuối câu không có đối tượng",
+  "muc": "B",
+  "nguon": [
+   "T:zh042"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Trợ từ 了 chỉ sự thay đổi",
+  "truong": "examples[0].meaningVi",
+  "cu": "Trời đã mưa (trời bắt đầu mưa).",
+  "moi": "Trời mưa rồi.",
+  "loai": "nghia",
+  "lyDo": "下雨了 báo tình hình mới, không phải mưa đã tạnh",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Trợ từ 了 chỉ sự thay đổi",
+  "truong": "comparedWith",
+  "cu": "过 chỉ kinh nghiệm (đã từng), 了 chỉ hoàn thành/thay đổi. 我吃了饭 (đã ăn xong) vs 我吃过饭 (đã từng ăn). Cả hai đều dùng 了 nhưng ý nghĩa khác nhau tùy ngữ cảnh.",
+  "moi": "过 chỉ kinh nghiệm (đã từng), 了 chỉ hoàn thành/thay đổi. 我吃了饭 (đã ăn xong) vs 我吃过饭 (đã từng ăn). Hai câu dịch gần giống nhau nhưng 了 nói về một lần cụ thể, 过 nói về kinh nghiệm.",
+  "loai": "so-sanh",
+  "lyDo": "câu thứ hai dùng 过, không dùng 了",
+  "muc": "B",
+  "nguon": [
+   "T:zh039"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Câu tồn tại 有 và 是",
+  "truong": "examples[1].sentence",
+  "cu": "图书馆在哪儿？是在这儿吗？",
+  "moi": "学校前边是一个公园。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ dùng 在, không phải câu tồn tại với 是",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Câu tồn tại 有 và 是",
+  "truong": "examples[1].pronunciation",
+  "cu": "Túshūguǎn zài nǎr? Shì zài zhèr ma?",
+  "moi": "Xuéxiào qiánbian shì yí gè gōngyuán.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Câu tồn tại 有 và 是",
+  "truong": "examples[1].meaningVi",
+  "cu": "Thư viện ở đâu? Ở đây phải không?",
+  "moi": "Phía trước trường là một công viên.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Câu tồn tại 有 và 是",
+  "truong": "examples[0].pronunciation",
+  "cu": "Jiàoshì lǐ yǒu èrshí ge xuéshēng.",
+  "moi": "Jiàoshì lǐ yǒu èrshí ge xuésheng.",
+  "loai": "phien-am",
+  "lyDo": "学生 đọc xuésheng (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Cấu trúc chỉ định vị trí gần — 这儿 / 那里",
+  "truong": "examples[1].pronunciation",
+  "cu": "Wǒ de péngyou zài nàli gōngzuò.",
+  "moi": "Wǒ de péngyou zài nàr gōngzuò.",
+  "loai": "phien-am",
+  "lyDo": "chữ là 那儿, đọc nàr",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Cấu trúc chỉ định vị trí gần — 这儿 / 那里",
+  "truong": "examples[2].sentence",
+  "cu": "商店在那边，很近。",
+  "moi": "商店在那儿，很近。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ dùng 那边, không có từ đang học",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Cấu trúc chỉ định vị trí gần — 这儿 / 那里",
+  "truong": "examples[2].pronunciation",
+  "cu": "Shāngdiàn zài nàbiān, hěn jìn.",
+  "moi": "Shāngdiàn zài nàr, hěn jìn.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Cấu trúc chỉ định vị trí gần — 这儿 / 那里",
+  "truong": "examples[2].meaningVi",
+  "cu": "Cửa hàng ở bên kia, rất gần.",
+  "moi": "Cửa hàng ở đằng kia, rất gần.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Cấu trúc chỉ định vị trí gần — 这儿 / 那里",
+  "truong": "commonMistakes",
+  "cu": "Lỗi thường gặp là nhầm lẫn giữa 这儿/这里 và 那里/那里, cần phân biệt rõ vị trí gần (这儿) và xa (那里) với người nói.",
+  "moi": "Lỗi thường gặp là nhầm lẫn giữa 这儿/这里 và 那儿/那里, cần phân biệt rõ vị trí gần (这儿) và xa (那里) với người nói.",
+  "loai": "dien-dat",
+  "lyDo": "gõ trùng",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Câu điều kiện — 如果...就...",
+  "truong": "structure",
+  "cu": "如果 + 从句 , (那么) + 主句",
+  "moi": "如果 + điều kiện，(chủ ngữ) + 就 + kết quả",
+  "loai": "cau-truc",
+  "lyDo": "cấu trúc cũ thiếu 就 dù tên mục là 如果...就...",
+  "muc": "B",
+  "nguon": [
+   "T:zh071"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Câu điều kiện — 如果...就...",
+  "truong": "explanation",
+  "cu": "Cấu trúc 如果...就... dùng để diễn đạt mối quan hệ điều kiện - kết quả, tương đương với 'nếu... thì...' trong tiếng Việt. Nếu điều kiện được đáp ứng, kết quả sẽ xảy ra. Phần 那样/那么 có thể thêm vào để nhấn mạnh kết quả.",
+  "moi": "Cấu trúc 如果...就... dùng để diễn đạt mối quan hệ điều kiện - kết quả, tương đương với 'nếu... thì...' trong tiếng Việt. Nếu điều kiện được đáp ứng, kết quả sẽ xảy ra. Từ 那么 có thể thêm vào để nhấn mạnh kết quả.",
+  "loai": "dien-dat",
+  "lyDo": "那样 không dùng ở vị trí này",
+  "muc": "B",
+  "nguon": [
+   "T:zh071"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Câu điều kiện — 如果...就...",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường quên dùng 就 sau 如果, hoặc nhầm với 因为...所以... Cần nhớ: 如果 diễn tả điều kiện chưa chắc chắn, còn 因为 là nguyên nhân đã xác định.",
+  "moi": "Học sinh thường đặt 就 trước chủ ngữ (sai: 就我们去; đúng: 我们就去), hoặc nhầm với 因为...所以... Cần nhớ: 如果 diễn tả điều kiện chưa chắc chắn, còn 因为 là nguyên nhân đã xác định.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "就 nằm ở vế sau, đứng sau chủ ngữ",
+  "muc": "B",
+  "nguon": [
+   "T:zh071"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Trạng từ chỉ giới hạn — 只 / 仅仅",
+  "truong": "structure",
+  "cu": "只 + 动词/名词/形容词",
+  "moi": "只 + động từ｜只有 + danh từ/số lượng",
+  "loai": "cau-truc",
+  "lyDo": "只 là phó từ, không đứng thẳng trước danh từ thường",
+  "muc": "B",
+  "nguon": [
+   "M:只"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Trạng từ chỉ giới hạn — 只 / 仅仅",
+  "truong": "explanation",
+  "cu": "只 (zhǐ) là trạng từ chỉ sự giới hạn, dùng để nhấn mạnh chỉ có cái được đề cập mà thôi, tương đương với 'chỉ / chỉ có' trong tiếng Việt. 只 đặt trước động từ, danh từ hoặc tính từ để giới hạn phạm vi, số lượng.",
+  "moi": "只 (zhǐ) là trạng từ chỉ sự giới hạn, dùng để nhấn mạnh chỉ có cái được đề cập mà thôi, tương đương với 'chỉ / chỉ có' trong tiếng Việt. 只 đặt trước động từ; muốn giới hạn danh từ thì dùng 只有 (只有我去).",
+  "loai": "giai-thich",
+  "lyDo": "只 không đứng thẳng trước danh từ, đại từ",
+  "muc": "B",
+  "nguon": [
+   "M:只"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Trạng từ chỉ giới hạn — 只 / 仅仅",
+  "truong": "commonMistakes",
+  "cu": "Thường nhầm 只 với 都 (đều). 只 giới hạn phạm vi, còn 都 nhấn mạnh tất cả đều. Ví dụ: 只我去 (chỉ có tôi đi) khác với 我们都去 (chúng tôi đều đi).",
+  "moi": "Thường nhầm 只 với 都 (đều). 只 giới hạn phạm vi, còn 都 nhấn mạnh tất cả đều. Ví dụ: 只有我去 (chỉ có tôi đi) khác với 我们都去 (chúng tôi đều đi).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "只我去 sai ngữ pháp",
+  "muc": "B",
+  "nguon": [
+   "M:只"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "Trạng từ chỉ giới hạn — 只 / 仅仅",
+  "truong": "examples[2].pronunciation",
+  "cu": "Tā zhǐ huì shuō yìdiǎndiǎn zhōngwén.",
+  "moi": "Tā zhǐ huì shuō yìdiǎndiǎn Zhōngwén.",
+  "loai": "phien-am",
+  "lyDo": "tên ngôn ngữ, tên nước viết hoa",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "各 — mỗi, các (nhấn mạnh từng cái riêng lẻ)",
+  "truong": "examples[0].pronunciation",
+  "cu": "Gè guó jiā yǒu bùtóng de wénhuà.",
+  "moi": "Gègè guójiā yǒu bùtóng de wénhuà.",
+  "loai": "phien-am",
+  "lyDo": "thiếu một âm tiết so với 各个国家",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "各 — mỗi, các (nhấn mạnh từng cái riêng lẻ)",
+  "truong": "examples[1].meaningVi",
+  "cu": "Cậu ấy học giỏi mỗi môn học.",
+  "moi": "Môn nào cậu ấy cũng học rất giỏi.",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ sai ngữ pháp",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "当…的时候 — khi, trong lúc",
+  "truong": "examples[1].sentence",
+  "cu": "我小时候当很调皮。",
+  "moi": "当我生病的时候，妈妈一直照顾我。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ sai ngữ pháp, không có 的时候",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "当…的时候 — khi, trong lúc",
+  "truong": "examples[1].pronunciation",
+  "cu": "Wǒ xiǎo shíhou dāng hěn tiáopí.",
+  "moi": "Dāng wǒ shēngbìng de shíhou, māma yìzhí zhàogù wǒ.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "当…的时候 — khi, trong lúc",
+  "truong": "examples[1].meaningVi",
+  "cu": "Khi còn nhỏ, tôi rất nghịch ngợm.",
+  "moi": "Khi tôi ốm, mẹ luôn chăm sóc tôi.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "只要…就… — chỉ cần… thì…",
+  "truong": "examples[0].pronunciation",
+  "cu": "Zhǐyào nǐ nǔlì, jiù huì yǒu hǎo chéngjī.",
+  "moi": "Zhǐyào nǐ nǔlì, jiù huì yǒu hǎo chéngjì.",
+  "loai": "phien-am",
+  "lyDo": "成绩 đọc chéngjì theo từ điển Hán ngữ hiện đại",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "除了…都… — trừ…ra thì…đều…",
+  "truong": "structure",
+  "cu": "除了 + danh từ / động từ + 都 + vị ngữ",
+  "moi": "除了 + danh từ / động từ + (以外)，+ chủ ngữ + 都 + vị ngữ",
+  "loai": "cau-truc",
+  "lyDo": "thiếu chủ ngữ ở vế sau",
+  "muc": "B",
+  "nguon": [
+   "T:zh030"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "除了…都… — trừ…ra thì…đều…",
+  "truong": "examples[1].pronunciation",
+  "cu": "Chúle shùxué, wǒ de chéngjī dōu hěn hǎo.",
+  "moi": "Chúle shùxué, wǒ de chéngjì dōu hěn hǎo.",
+  "loai": "phien-am",
+  "lyDo": "成绩 đọc chéngjì theo từ điển Hán ngữ hiện đại",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "越来越… — càng ngày càng…",
+  "truong": "commonMistakes",
+  "cu": "Thêm sai 「了」 ở giữa: phải là 「越来越…」 không phải 「越来越…了」 (trừ khi muốn nhấn mạnh sự thay đổi đã xảy ra).",
+  "moi": "Thêm phó từ mức độ sau 越来越. Sai: 天气越来越很冷。 Đúng: 天气越来越冷了。 Cuối câu thường có 了 để báo sự thay đổi.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ coi 了 là lỗi trong khi cả hai ví dụ đều có 了",
+  "muc": "B",
+  "nguon": [
+   "T:zh072"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "V得/不得了 — cường độ cực độ",
+  "truong": "examples[2].sentence",
+  "cu": "这道题难的要命，我算了三遍都错了。",
+  "moi": "这道题难得要命，我算了三遍都错了。",
+  "loai": "vi-du",
+  "lyDo": "phải là 得, và chính mục này dạy 得",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "没(有)…过 — chưa từng, chưa bao giờ",
+  "truong": "commonMistakes",
+  "cu": "Nhầm lẫn giữa 没…过 (chưa từng, kinh nghiệm) và 不…过 (không bao giờ tùy ý). Đặc biệt quên thêm 有 trong câu phủ định kinh nghiệm.",
+  "moi": "Dùng 不 thay cho 没. Sai: 我不去过北京。 Đúng: 我没去过北京。 Tiếng Trung không có dạng 不 + động từ + 过. 没 và 没有 dùng như nhau.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "不…过 không tồn tại; 有 trong 没有 không bắt buộc",
+  "muc": "B",
+  "nguon": [
+   "T:zh039"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "没(有)…过 — chưa từng, chưa bao giờ",
+  "truong": "comparedWith",
+  "cu": "Khác với 不+Động từ+过 (phủ định thói quen, không bao giờ), 没…过 phủ định kinh nghiệm đã trải qua hay chưa.",
+  "moi": "没 + động từ (không có 过) nói một lần cụ thể không xảy ra: 昨天我没去. 没 + động từ + 过 nói chưa từng: 我没去过. Thói quen \"không bao giờ\" thì dùng 从来不: 我从来不喝酒.",
+  "loai": "so-sanh",
+  "lyDo": "mục cũ so với 不+động từ+过, dạng này không có",
+  "muc": "B",
+  "nguon": [
+   "T:zh039"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "再 — lại, lần nữa / rồi hãy",
+  "truong": "structure",
+  "cu": "再+Động từ / Động từ+再",
+  "moi": "再 + động từ (làm lại)｜Thời gian / việc phải xong trước + 再 + động từ (rồi hãy)",
+  "loai": "cau-truc",
+  "lyDo": "再 không đứng sau động từ",
+  "muc": "B",
+  "nguon": [
+   "M:再"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "再 — lại, lần nữa / rồi hãy",
+  "truong": "explanation",
+  "cu": "Trợ từ 再 có hai nghĩa chính: (1) lặp lại hành động, làm lại lần nữa; (2) chỉ thời điểm tiếp theo, 'rồi hãy' dùng để nhờ ai đó chờ đợi.",
+  "moi": "Phó từ 再 có hai nghĩa chính: (1) lặp lại hành động, làm lại lần nữa; (2) chỉ thời điểm tiếp theo, 'rồi hãy' dùng khi để việc lại làm sau.",
+  "loai": "giai-thich",
+  "lyDo": "tên từ loại; không chỉ dùng khi nhờ người khác",
+  "muc": "B",
+  "nguon": [
+   "M:再"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "跟(着)… — đi theo, theo dõi, học theo",
+  "truong": "examples[0].pronunciation",
+  "cu": "Wǒ gēn péngyǒu yīqǐ qù Shànghǎi lǚxíng.",
+  "moi": "Wǒ gēn péngyou yīqǐ qù Shànghǎi lǚxíng.",
+  "loai": "phien-am",
+  "lyDo": "朋友 đọc péngyou (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "不一样 — không giống nhau, khác nhau",
+  "truong": "examples[2].meaningVi",
+  "cu": "Anh ấy nghĩ không giống như tôi nghĩ.",
+  "moi": "Anh ấy không giống như tôi tưởng.",
+  "loai": "nghia",
+  "lyDo": "dịch sai: 我想的 là \"điều tôi tưởng\"",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "不一样 — không giống nhau, khác nhau",
+  "truong": "commonMistakes",
+  "cu": "Quên trợ từ 得 trong cấu trúc so sánh, hoặc dùng sai giới từ. Lưu ý: '不一样' viết liền, không tách thành '不 一样'.",
+  "moi": "Dùng 比 thay cho 跟. Sai: 这件比那件不一样。 Đúng: 这件跟那件不一样。 Muốn nói rất khác thì đặt phó từ trước 不一样: 很不一样.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "cấu trúc này không có 得; lời cũ sai",
+  "muc": "B",
+  "nguon": [
+   "T:zh060"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "极了 / …得多 — cực kỳ, rất nhiều",
+  "truong": "explanation",
+  "cu": "Hai cách diễn tả mức độ cao: 'Adj.+极了' dùng cho tính từ ngắn, diễn tả cường độ cực độ; 'Adj.+得多' dùng trong so sánh, diễn tả 'hơn nhiều'.",
+  "moi": "Hai cách diễn tả mức độ cao: 'Adj.+极了' đặt sau tính từ hoặc động từ tâm lý, diễn tả mức cực cao; 'Adj.+得多' dùng trong so sánh, diễn tả 'hơn nhiều'.",
+  "loai": "giai-thich",
+  "lyDo": "精彩极了, 高兴极了 đều là tính từ hai âm tiết",
+  "muc": "B",
+  "nguon": [
+   "T:zh057"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "极了 / …得多 — cực kỳ, rất nhiều",
+  "truong": "commonMistakes",
+  "cu": "Dùng 极了 với tính từ dài (hai âm tiết). Lưu ý: chỉ tính từ ngắn mới kết hợp với 极了. Quên 得 trong cấu trúc得多.",
+  "moi": "Thêm 很 trước tính từ đã có 极了. Sai: 很好极了。 Đúng: 好极了。 Ở 得多 thì không được thiếu 得 và thường có 比: 今天比昨天冷得多.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ cấm tính từ hai âm tiết, ngược với chính ví dụ",
+  "muc": "B",
+  "nguon": [
+   "T:zh057"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "极了 / …得多 — cực kỳ, rất nhiều",
+  "truong": "comparedWith",
+  "cu": "极了 nhấn mạnh mức độ tuyệt đối, thường dùng trong câu cảm thán;得多 dùng trong so sánh hơn kém, nhấn mạnh sự chênh lệch.",
+  "moi": "极了 nhấn mạnh mức độ tuyệt đối, thường dùng trong câu cảm thán; 得多 dùng trong so sánh hơn kém, nhấn mạnh sự chênh lệch.",
+  "loai": "dien-dat",
+  "lyDo": "thiếu dấu cách",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "还 — còn, vẫn, cũng",
+  "truong": "structure",
+  "cu": "还+Adj./Động từ / 还+Adj.+呢",
+  "moi": "还 + (在) + động từ｜还 + động từ/tính từ (thêm ý)｜还 + 可以 / 不错",
+  "loai": "cau-truc",
+  "lyDo": "còn \"Adj + 呢\" cũ không khớp ví dụ",
+  "muc": "B",
+  "nguon": [
+   "M:還"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "还 — còn, vẫn, cũng",
+  "truong": "explanation",
+  "cu": "Trợ từ 还 có nhiều nghĩa: (1) còn, vẫn (chưa kết thúc); (2) cũng, thêm nữa (tương tự); (3) thậm chí, th居然.",
+  "moi": "Phó từ 还 có mấy nghĩa hay gặp: (1) vẫn, còn (chưa kết thúc); (2) còn, lại còn (thêm một ý nữa); (3) cũng khá, tạm được khi đứng trước 可以, 不错.",
+  "loai": "giai-thich",
+  "lyDo": "sai từ loại, câu cũ lẫn chữ hỏng \"th居然\"",
+  "muc": "B",
+  "nguon": [
+   "M:還"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "还 — còn, vẫn, cũng",
+  "truong": "examples[1].meaningVi",
+  "cu": "Món này ngon, cũng rẻ nữa.",
+  "moi": "Món này ngon, lại còn rẻ nữa.",
+  "loai": "nghia",
+  "lyDo": "还 ở đây là thêm ý",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "还 — còn, vẫn, cũng",
+  "truong": "examples[2].sentence",
+  "cu": "这个问题还难，你应该能回答。",
+  "moi": "这个电影还不错。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ 这个问题还难 sai và nghĩa Việt không khớp",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "还 — còn, vẫn, cũng",
+  "truong": "examples[2].pronunciation",
+  "cu": "Zhège wèntí hái nán, nǐ yīnggāi néng huídá.",
+  "moi": "Zhège diànyǐng hái búcuò.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "还 — còn, vẫn, cũng",
+  "truong": "examples[2].meaningVi",
+  "cu": "Câu hỏi này có khó gì đâu, cậu phải trả lời được chứ.",
+  "moi": "Bộ phim này cũng khá hay.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "更 — hơn, còn hơn, càng",
+  "truong": "examples[0].meaningVi",
+  "cu": "Hôm nay nóng hơn hôm qua.",
+  "moi": "Hôm nay còn nóng hơn hôm qua.",
+  "loai": "nghia",
+  "lyDo": "更 hàm ý hôm qua đã nóng",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "更 — hơn, còn hơn, càng",
+  "truong": "commonMistakes",
+  "cu": "Dùng 更 trong so sánh mà thiếu từ so sánh 比. 最 dùng cho so sánh nhất, còn 更 chỉ dùng khi so sánh hai đối tượng.",
+  "moi": "Đặt 更 sau tính từ theo trật tự \"nóng hơn\". Sai: 今天热更。 Đúng: 今天更热。 Đã rõ so với ai, với lúc nào thì không cần 比 (这道题更难). Không dùng 很 cùng 更.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu có 更 không bắt buộc có 比, chính ví dụ 2 và 3 cũng không có",
+  "muc": "B",
+  "nguon": [
+   "M:更",
+   "T:zh058"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "最 — nhất, nhất, tốt nhất",
+  "truong": "examples[0].pronunciation",
+  "cu": "Tā shì bān lǐ zuì piàoliang de xuéshēng.",
+  "moi": "Tā shì bān lǐ zuì piàoliang de xuésheng.",
+  "loai": "phien-am",
+  "lyDo": "学生 đọc xuésheng (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "虽然...但是... — Mặc dù...nhưng... (Mệnh đề tương phản)",
+  "truong": "examples[0].pronunciation",
+  "cu": "Suīrán tiānqì hěn lěng, dànshì tā háishì qù pǎobù le.",
+  "moi": "Suīrán tiānqì hěn lěng, dànshì tā háishi qù pǎobù le.",
+  "loai": "phien-am",
+  "lyDo": "还是 đọc háishi (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "虽然...但是... — Mặc dù...nhưng... (Mệnh đề tương phản)",
+  "truong": "examples[1].pronunciation",
+  "cu": "Suīrán wǒ hěn máng, dànshì wǒ háishì xiǎng jiàn nǐ.",
+  "moi": "Suīrán wǒ hěn máng, dànshì wǒ háishi xiǎng jiàn nǐ.",
+  "loai": "phien-am",
+  "lyDo": "还是 đọc háishi (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "被字句 — Câu bị động (Thể bị động)",
+  "truong": "examples[1].sentence",
+  "cu": "这道题被老师表扬了。",
+  "moi": "他被老师表扬了。",
+  "loai": "vi-du",
+  "lyDo": "bài tập không thể được khen; người mới được khen",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "被字句 — Câu bị động (Thể bị động)",
+  "truong": "examples[1].pronunciation",
+  "cu": "Zhè dào tí bèi lǎoshī biǎoyáng le.",
+  "moi": "Tā bèi lǎoshī biǎoyáng le.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "被字句 — Câu bị động (Thể bị động)",
+  "truong": "examples[1].meaningVi",
+  "cu": "Bài tập này được thầy cô khen.",
+  "moi": "Cậu ấy được thầy cô khen.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "被字句 — Câu bị động (Thể bị động)",
+  "truong": "commonMistakes",
+  "cu": "Quên thêm trạng từ hoặc bổ ngữ sau động từ. Không nhầm lẫn '被' với '给' khi diễn tả bị động.",
+  "moi": "Để động từ trần sau 被. Sai: 我的书被他拿。 Đúng: 我的书被他拿走了。 Sau động từ phải có thêm 了, bổ ngữ hoặc thành phần khác. Từ phủ định và trợ động từ đứng trước 被: 没被发现.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ nói \"thiếu trạng từ\" là sai và mâu thuẫn với mục so sánh",
+  "muc": "B",
+  "nguon": [
+   "T:zh069"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "如果...的话 — Nếu...thì... (Điều kiện giả định)",
+  "truong": "structure",
+  "cu": "如果 + mệnh đề điều kiện 的话, (thì) + mệnh đề kết quả",
+  "moi": "如果 + mệnh đề điều kiện 的话, (就) + mệnh đề kết quả",
+  "loai": "cau-truc",
+  "lyDo": "lẫn chữ Việt trong công thức",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "差不多 — Gần như, Xấp xỉ (Trạng từ chỉ mức độ xấp xỉ)",
+  "truong": "examples[1].meaningVi",
+  "cu": "Bộ quần áo này xấp xỉ một trăm đồng.",
+  "moi": "Chiếc áo này xấp xỉ một trăm đồng.",
+  "loai": "nghia",
+  "lyDo": "lượng từ 件 chỉ một chiếc",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "原来 — Hóa ra, Nguyên lai (Trạng từ chỉ phát hiện)",
+  "truong": "structure",
+  "cu": "原来 + mệnh đề\n原来 + là/có + danh từ",
+  "moi": "原来 + mệnh đề\n原来 + 是/有 + danh từ",
+  "loai": "dien-dat",
+  "lyDo": "lẫn chữ Việt trong công thức",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "得 (de) — Trợ từ cấu trúc (Liên kết bổ ngữ)",
+  "truong": "explanation",
+  "cu": "Trợ từ '得' đặt sau động từ để liên kết với bổ ngữ. Bổ ngữ sau '得' mô tả cách thức, mức độ hoặc kết quả của hành động. Cấu trúc này khác với '得' trong 'được' (khả năng).",
+  "moi": "Trợ từ '得' đặt sau động từ để liên kết với bổ ngữ. Bổ ngữ sau '得' mô tả cách thức, mức độ hoặc kết quả của hành động. 得 cũng dùng trong bổ ngữ khả năng: 听得懂 (nghe hiểu được).",
+  "loai": "giai-thich",
+  "lyDo": "mâu thuẫn với công thức có ghi bổ ngữ khả năng",
+  "muc": "B",
+  "nguon": [
+   "T:zh054",
+   "T:zh056"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "得 (de) — Trợ từ cấu trúc (Liên kết bổ ngữ)",
+  "truong": "comparedWith",
+  "cu": "Khi phủ định, để '不' trước động từ: 他说不好 (anh ấy nói không hay). Khi nghi vấn, dùng '吗' hoặc '怎么样': 他说得好吗?",
+  "moi": "Khi phủ định, đặt '不' sau 得, trước tính từ: 他说得不好 (anh ấy nói không hay). 他说不好 lại nghĩa là 'anh ấy nói không tốt được'. Khi hỏi, dùng '吗' hoặc '怎么样': 他说得好吗？ 他说得怎么样？",
+  "loai": "so-sanh",
+  "lyDo": "vị trí 不 ghi sai, đổi hẳn nghĩa",
+  "muc": "B",
+  "nguon": [
+   "T:zh054",
+   "T:zh056"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "看来",
+  "truong": "examples[0].pronunciation",
+  "cu": "Kàn lái jīntiān yào xiàyǔ.",
+  "moi": "Kànlái jīntiān yào xiàyǔ.",
+  "loai": "phien-am",
+  "lyDo": "viết liền một từ, thống nhất với câu 2",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "简直",
+  "truong": "examples[0].meaningVi",
+  "cu": "Điều này hầu như quá tuyệt vời!",
+  "moi": "Thế này thì quá tuyệt vời!",
+  "loai": "nghia",
+  "lyDo": "\"hầu như quá tuyệt vời\" sai nghĩa",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "简直",
+  "truong": "examples[1].meaningVi",
+  "cu": "Tôi hoàn toàn không thể tin được.",
+  "moi": "Tôi quả thực không dám tin.",
+  "loai": "nghia",
+  "lyDo": "dịch sát 简直 và 不敢",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "不管...都...",
+  "truong": "structure",
+  "cu": "不管 + Điều kiện, 都 + Kết quả",
+  "moi": "不管 + từ hỏi (谁, 什么, 多...) / dạng lựa chọn (A 还是 B, 去不去)，chủ ngữ + 都 + kết quả",
+  "loai": "cau-truc",
+  "lyDo": "thiếu điều kiện bắt buộc sau 不管",
+  "muc": "B",
+  "nguon": [
+   "T:zh071",
+   "Z:buguan"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "不管...都...",
+  "truong": "examples[0].meaningVi",
+  "cu": "Dù trời có lạnh đến đâu, tôi đều muốn đi.",
+  "moi": "Dù trời lạnh đến đâu tôi cũng đi.",
+  "loai": "nghia",
+  "lyDo": "\"đều muốn đi\" sai nghĩa",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "不管...都...",
+  "truong": "commonMistakes",
+  "cu": "Sử dụng 都 sai vị trí — phải đặt ngay sau chủ ngữ của mệnh đề kết quả.",
+  "moi": "Để câu kể thường sau 不管: sai 不管天气很冷, đúng 不管天气多冷. Sử dụng 都 sai vị trí — phải đặt ngay sau chủ ngữ của mệnh đề kết quả.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "bổ sung lỗi chính của mẫu này",
+  "muc": "B",
+  "nguon": [
+   "T:zh071",
+   "Z:buguan"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "顺便",
+  "truong": "commonMistakes",
+  "cu": "Nhầm lẫn với 顺便 (tiện thể, cùng lúc) và 专门 (chuyên专门, cố ý làm riêng).",
+  "moi": "Nhầm 顺便 (tiện thể, làm kèm một việc chính) với 专门 (đi làm riêng việc đó). Phải có việc chính trước rồi mới 顺便.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ lẫn chữ và so 顺便 với chính nó",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "为了...而...",
+  "truong": "examples[0].sentence",
+  "cu": "为了学习中文，我来到中国。",
+  "moi": "他为了学习中文而来到中国。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ không có 而",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "为了...而...",
+  "truong": "examples[0].pronunciation",
+  "cu": "Wèile xuéxí Zhōngwén, wǒ láidào Zhōngguó.",
+  "moi": "Tā wèile xuéxí Zhōngwén ér láidào Zhōngguó.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "为了...而...",
+  "truong": "examples[0].meaningVi",
+  "cu": "Vì học tiếng Trung, tôi đến Trung Quốc.",
+  "moi": "Anh ấy đến Trung Quốc để học tiếng Trung.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "为了...而...",
+  "truong": "examples[1].sentence",
+  "cu": "他努力工作而生活。",
+  "moi": "他们为了孩子的将来而努力工作。",
+  "loai": "vi-du",
+  "lyDo": "他努力工作而生活 sai ngữ pháp",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "为了...而...",
+  "truong": "examples[1].pronunciation",
+  "cu": "Tā nǔlì gōngzuò ér shēnghuó.",
+  "moi": "Tāmen wèile háizi de jiānglái ér nǔlì gōngzuò.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "为了...而...",
+  "truong": "examples[1].meaningVi",
+  "cu": "Anh ấy chăm chỉ làm việc để sống.",
+  "moi": "Họ chăm chỉ làm việc vì tương lai của con.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "何况",
+  "truong": "explanation",
+  "cu": "Liên từ chỉ suy luận lạc quan, diễn đạt ý 'huống chi', 'chứ đừng nói', 'huống là'. Dùng để nhấn mạnh điều càng khó hơn.",
+  "moi": "Liên từ chỉ ý tăng tiến, diễn đạt ý 'huống chi', 'chứ đừng nói', 'huống là'. Dùng để nhấn mạnh điều càng khó hơn.",
+  "loai": "giai-thich",
+  "lyDo": "何况 không liên quan tới lạc quan",
+  "muc": "B",
+  "nguon": [
+   "M:何況"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "何况",
+  "truong": "examples[0].sentence",
+  "cu": "这点小事他都不会，何况是大任务呢？",
+  "moi": "这点小事他都不会做，何况是大任务呢？",
+  "loai": "vi-du",
+  "lyDo": "thiếu động từ",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "何况",
+  "truong": "examples[0].pronunciation",
+  "cu": "Zhè diǎn xiǎoshì tā dōu bú huì, hékuàng shì dà rènwu ne?",
+  "moi": "Zhè diǎn xiǎoshì tā dōu bú huì zuò, hékuàng shì dà rènwu ne?",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "何况",
+  "truong": "examples[1].sentence",
+  "cu": "大学生都难，何况是小学生呢？",
+  "moi": "大学生都觉得难，何况是小学生呢？",
+  "loai": "vi-du",
+  "lyDo": "大学生都难 nghĩa là \"sinh viên đều khó\", sai",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "何况",
+  "truong": "examples[1].pronunciation",
+  "cu": "Dàxuéshēng dōu nán, hékuàng shì xiǎoxuéshēng ne?",
+  "moi": "Dàxuésheng dōu juéde nán, hékuàng shì xiǎoxuésheng ne?",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới; 学生 đọc xuésheng (âm sau đọc nhẹ)",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "何况",
+  "truong": "examples[1].meaningVi",
+  "cu": "Sinh viên đại học còn khó, huống chi là học sinh tiểu học chứ?",
+  "moi": "Sinh viên đại học còn thấy khó, huống chi học sinh tiểu học?",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "V得出来/不出来",
+  "truong": "explanation",
+  "cu": "Bổ ngữ khả năng chỉ sự thực hiện được hay không một hành động có tính chất trừu tượng như suy nghĩ, đoán, tính toán. Đọc là de.",
+  "moi": "Bổ ngữ khả năng chỉ sự thực hiện được hay không một hành động có tính chất trừu tượng như suy nghĩ, đoán, tính toán. 得 ở đây đọc nhẹ là de.",
+  "loai": "giai-thich",
+  "lyDo": "câu cũ không rõ chữ nào",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "V得出来/不出来",
+  "truong": "examples[0].sentence",
+  "cu": "你能猜出来这是什么意思吗？",
+  "moi": "你猜得出来这是什么意思吗？",
+  "loai": "vi-du",
+  "lyDo": "câu cũ không có V得出来",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "V得出来/不出来",
+  "truong": "examples[0].pronunciation",
+  "cu": "Nǐ néng cāi chūlái zhè shì shénme yìsi ma?",
+  "moi": "Nǐ cāi de chūlái zhè shì shénme yìsi ma?",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "V得出来/不出来",
+  "truong": "examples[1].sentence",
+  "cu": "我想不出来他的名字。",
+  "moi": "想了半天，我还是想不出来。",
+  "loai": "vi-du",
+  "lyDo": "không nhớ ra tên phải là 想不起来",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "V得出来/不出来",
+  "truong": "examples[1].pronunciation",
+  "cu": "Wǒ xiǎng bù chūlái tā de míngzi.",
+  "moi": "Xiǎng le bàntiān, wǒ háishi xiǎng bù chūlái.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "V得出来/不出来",
+  "truong": "examples[1].meaningVi",
+  "cu": "Tôi không nhớ ra được tên của anh ấy.",
+  "moi": "Nghĩ mãi mà tôi vẫn không nghĩ ra.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "说不定",
+  "truong": "commonMistakes",
+  "cu": "Đặt 说不定 ở giữa câu khi muốn diễn đạt sự bất định — nên đặt ở đầu câu cho rõ ràng.",
+  "moi": "Tưởng 说不定 chỉ đứng đầu câu. Nó đứng đầu câu hoặc sau chủ ngữ đều được: 说不定他会来 / 他说不定会来. Không thêm 可能 ngay cạnh vì trùng ý.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ bảo đặt giữa câu là sai, mâu thuẫn với ví dụ 2",
+  "muc": "B",
+  "nguon": [
+   "M:說不定"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "明明...却/偏...",
+  "truong": "examples[0].pronunciation",
+  "cu": "Míngmíng tā yǐjīng hěn nǔlì le, què háishì méiyǒu tōngguò kǎoshì.",
+  "moi": "Míngmíng tā yǐjīng hěn nǔlì le, què háishi méiyǒu tōngguò kǎoshì.",
+  "loai": "phien-am",
+  "lyDo": "还是 đọc háishi (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "千万...",
+  "truong": "structure",
+  "cu": "千万 + động từ/ câu cấm / câu cảnh cáo",
+  "moi": "千万 + 别 / 不要 + động từ｜千万 + 要 + động từ",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ không viết được câu",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "千万...",
+  "truong": "explanation",
+  "cu": "Trạng từ phủ định mạnh dùng để nhấn mạnh lời khuyên hoặc cảnh báo, nghĩa là 'nhất định phải...', 'tuyệt đối đừng...'. Thường dùng trong lời khuyên hoặc cảnh báo quan trọng.",
+  "moi": "Phó từ dùng để nhấn mạnh lời khuyên hoặc cảnh báo, nghĩa là 'nhất định phải...', 'tuyệt đối đừng...'. Thường dùng trong lời khuyên hoặc cảnh báo quan trọng.",
+  "loai": "giai-thich",
+  "lyDo": "千万 không mang nghĩa phủ định",
+  "muc": "B",
+  "nguon": [
+   "M:千萬"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "千万...",
+  "truong": "comparedWith",
+  "cu": "别 cũng biểu thị phủ định cấm, nhưng 千万 nhấn mạnh mức độ quan trọng hơn nhiều so với 别.",
+  "moi": "别 tự nó đã là \"đừng\"; 千万 chỉ nhấn mạnh nên phải đi kèm 别, 不要 hoặc 要. 一定 dùng rộng hơn, cả khi hứa hoặc phán đoán; 千万 chỉ để dặn dò người khác.",
+  "loai": "so-sanh",
+  "lyDo": "千万 không thay được cho 别",
+  "muc": "B",
+  "nguon": [
+   "M:千萬"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "差点儿...",
+  "truong": "comparedWith",
+  "cu": "几乎与 cũng chỉ gần như xảy ra, nhưng 差点儿 nhấn mạnh kết quả cuối cùng là không xảy ra (hoặc vừa kịp xảy ra) rõ hơn.",
+  "moi": "几乎 cũng chỉ việc gần như xảy ra, nhưng 差点儿 nhấn mạnh kết quả cuối cùng là không xảy ra (hoặc vừa kịp xảy ra) rõ hơn.",
+  "loai": "so-sanh",
+  "lyDo": "thừa chữ",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "尤其/特别是...",
+  "truong": "examples[1].pronunciation",
+  "cu": "Zhège gōngzuò hěn xīnkǔ, tèshì shì zhōumò yào jiābān.",
+  "moi": "Zhège gōngzuò hěn xīnkǔ, tèbié shì zhōumò yào jiābān.",
+  "loai": "phien-am",
+  "lyDo": "特别 đọc tèbié",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "根本...",
+  "truong": "structure",
+  "cu": "根本 + không/没 + V/Adj",
+  "moi": "根本 + 不/没 + V/Adj",
+  "loai": "dien-dat",
+  "lyDo": "lẫn chữ Việt trong công thức",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "根本...",
+  "truong": "explanation",
+  "cu": "Trạng từ nhấn mạnh sự phủ định hoàn toàn, nghĩa là 'hoàn toàn không...', 'từ đầu đã không...'. Thường kết hợp với phủ định để biểu thị mức độ tuyệt đối.",
+  "moi": "Trạng từ nhấn mạnh sự phủ định hoàn toàn, nghĩa là 'hoàn toàn không...', 'chẳng hề...'. Thường kết hợp với phủ định để biểu thị mức độ tuyệt đối.",
+  "loai": "giai-thich",
+  "lyDo": "根本 không chỉ thời điểm",
+  "muc": "B",
+  "nguon": [
+   "D:根本"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "根本...",
+  "truong": "examples[0].meaningVi",
+  "cu": "Tôi từ đầu đã không quen biết anh ấy, bạn nhầm người rồi.",
+  "moi": "Tôi hoàn toàn không quen anh ấy, bạn nhận nhầm người rồi thì phải.",
+  "loai": "nghia",
+  "lyDo": "\"từ đầu đã không\" sai nghĩa",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "首先...其次...最后...",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường nhầm thứ tự các liên từ, dùng 最后 ở giữa hoặc bỏ qua 依次 khiến lập luận không mạch lạc.",
+  "moi": "Học sinh thường nhầm thứ tự các liên từ, dùng 最后 ở giữa hoặc bỏ qua 其次 khiến lập luận không mạch lạc.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "nhầm từ",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "首先...其次...最后...",
+  "truong": "examples[1].pronunciation",
+  "cu": "Shǒuxiān, bǎ shuǐwēn tiáo dào sìshí dù. Qícì jiārù mùyùlù. Zuìhòu chōngxǐ gànjìng.",
+  "moi": "Shǒuxiān, bǎ shuǐwēn tiáo dào sìshí dù. Qícì jiārù mùyùlù. Zuìhòu chōngxǐ gānjìng.",
+  "loai": "phien-am",
+  "lyDo": "干净 đọc gānjìng",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "怪不得...",
+  "truong": "explanation",
+  "cu": "Biểu thị sự bừng tỉnh hiểu ra nguyên nhân, nghĩa là 'đúng难怪...', 'hóa ra là...', 'không trách được...'. Thường dùng khi giải thích sự việc vừa được biết.",
+  "moi": "Biểu thị sự bừng tỉnh hiểu ra nguyên nhân, nghĩa là 'thảo nào...', 'hèn chi...', 'chẳng trách...'. Thường dùng khi giải thích sự việc vừa được biết.",
+  "loai": "giai-thich",
+  "lyDo": "lẫn chữ Trung; \"hoá ra\" là 原来",
+  "muc": "B",
+  "nguon": [
+   "M:怪不得",
+   "D:怪不得"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "怪不得...",
+  "truong": "examples[0].pronunciation",
+  "cu": "Guàibùdé tā jīntiān xīnqíng zhème hǎo, yuánlái shì tā shēngzhí le.",
+  "moi": "Guàibude tā jīntiān xīnqíng zhème hǎo, yuánlái shì tā shēngzhí le.",
+  "loai": "phien-am",
+  "lyDo": "不得 trong 怪不得 đọc nhẹ",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "怪不得...",
+  "truong": "examples[0].meaningVi",
+  "cu": "Đúng难怪 hôm nay tâm trạng anh ấy vui thế, hóa ra là được thăng chức rồi.",
+  "moi": "Thảo nào hôm nay tâm trạng anh ấy vui thế, hóa ra là được thăng chức rồi.",
+  "loai": "nghia",
+  "lyDo": "lẫn chữ Trung trong câu dịch",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "怪不得...",
+  "truong": "examples[1].pronunciation",
+  "cu": "Guàibùdé tā nàme lèi, liánxù jiābān yì zhōu le.",
+  "moi": "Guàibude tā nàme lèi, liánxù jiābān yì zhōu le.",
+  "loai": "phien-am",
+  "lyDo": "không đọc bùdé",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "难怪...",
+  "truong": "explanation",
+  "cu": "Biểu thị sự hiểu ra lý do hợp lý của một sự việc, nghĩa là 'không lạ gì...', 'đúng là...'. Thường dùng để giải thích điều gì đó là hợp lý khi có thêm thông tin.",
+  "moi": "Biểu thị sự hiểu ra lý do hợp lý của một sự việc, nghĩa là 'không lạ gì...', 'thảo nào...'. Thường dùng để giải thích điều gì đó là hợp lý khi có thêm thông tin.",
+  "loai": "giai-thich",
+  "lyDo": "难怪 không có nghĩa \"đúng là\"",
+  "muc": "B",
+  "nguon": [
+   "M:難怪",
+   "D:难怪"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "除此之外...",
+  "truong": "structure",
+  "cu": "除了...之外，+ Ngoài ra.../Còn...",
+  "moi": "除了 + A + 之外，(chủ ngữ) + 还/也 + B｜Câu 1，除此之外，还 + B",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ lẫn chữ Việt, thiếu mẫu 除此之外 nêu ở tên mục",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "除此之外...",
+  "truong": "examples[1].sentence",
+  "cu": "除了工作之外，他还喜欢摄影和旅行。",
+  "moi": "他喜欢摄影，除此之外，还喜欢旅行。",
+  "loai": "vi-du",
+  "lyDo": "chưa có ví dụ nào dùng 除此之外",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "除此之外...",
+  "truong": "examples[1].pronunciation",
+  "cu": "Chúle gōngzuò zhīwài, tā hái xǐhuan shèyǐng hé lǚxíng.",
+  "moi": "Tā xǐhuan shèyǐng, chú cǐ zhī wài, hái xǐhuan lǚxíng.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "除此之外...",
+  "truong": "examples[1].meaningVi",
+  "cu": "Ngoài công việc ra, anh ấy còn thích chụp ảnh và du lịch.",
+  "moi": "Anh ấy thích chụp ảnh, ngoài ra còn thích du lịch.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "不仅...而且...",
+  "truong": "examples[1].pronunciation",
+  "cu": "Tā bùjǐn shì wǒ de lǎoshī, érqiě shì wǒ de péngyǒu.",
+  "moi": "Tā bùjǐn shì wǒ de lǎoshī, érqiě shì wǒ de péngyou.",
+  "loai": "phien-am",
+  "lyDo": "朋友 đọc péngyou (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "倒是...",
+  "truong": "explanation",
+  "cu": "Trạng từ dùng để nhấn mạnh ngược hoặc biểu thị sự so sánh bất ngờ, nghĩa là 'ngược lại...', 'đáng lẽ...nhưng...'. Thường mang sắc thái ngạc nhiên hoặc phản bác nhẹ.",
+  "moi": "Trạng từ dùng để nhấn mạnh ngược hoặc biểu thị sự so sánh bất ngờ, nghĩa là 'lại...', 'thì... đấy (nhưng...)'. Thường mang sắc thái ngạc nhiên hoặc phản bác nhẹ.",
+  "loai": "giai-thich",
+  "lyDo": "\"đáng lẽ\" sai nghĩa",
+  "muc": "B",
+  "nguon": [
+   "M:倒是"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "倒是...",
+  "truong": "examples[1].meaningVi",
+  "cu": "Đồ đắt tiền thì chất lượng ngược lại tốt thật, chỉ là quá đắt thôi.",
+  "moi": "Đồ đắt tiền thì chất lượng tốt đấy, có điều đắt quá.",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ khó hiểu",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "比字句 — Cấu trúc so sánh với 比",
+  "truong": "structure",
+  "cu": "A + 比 + B + [更/还/Adj]",
+  "moi": "A + 比 + B + (更/还) + Adj + (得多 / 一点儿)",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ xếp 更/还 ngang hàng với tính từ",
+  "muc": "B",
+  "nguon": [
+   "T:zh058"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "比字句 — Cấu trúc so sánh với 比",
+  "truong": "commonMistakes",
+  "cu": "Sai: 她比我很高。正确: 她比我高/她比我高得多。Không dùng 很 giữa 比 và tính từ vì 比 đã biểu thị sự so sánh rồi.",
+  "moi": "Sai: 她比我很高。Đúng: 她比我高/她比我高得多。Không dùng 很 giữa 比 và tính từ vì 比 đã biểu thị sự so sánh rồi.",
+  "loai": "dien-dat",
+  "lyDo": "lẫn chữ Trung",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "V得/不完 — Bổ ngữ khả năng hoàn thành với 完",
+  "truong": "explanation",
+  "cu": "Bổ ngữ khả năng 完 biểu thị khả năng hoàn thành hoặc không thể hoàn thành một hành động. 得完 = có thể xong, 不完 = không thể xong, chưa xong.",
+  "moi": "Bổ ngữ khả năng 完 biểu thị khả năng hoàn thành hoặc không thể hoàn thành một hành động. 得完 = có thể xong, 不完 = không thể xong. Còn \"chưa xong\" là 没 + V + 完 (没吃完).",
+  "loai": "giai-thich",
+  "lyDo": "V不完 không có nghĩa \"chưa xong\"",
+  "muc": "B",
+  "nguon": [
+   "T:zh054"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "V得/不完 — Bổ ngữ khả năng hoàn thành với 完",
+  "truong": "examples[2].sentence",
+  "cu": "我们一定完成任务！",
+  "moi": "作业太多了，我今天做不完。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ dùng động từ 完成, không có bổ ngữ khả năng",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "V得/不完 — Bổ ngữ khả năng hoàn thành với 完",
+  "truong": "examples[2].pronunciation",
+  "cu": "Wǒmen yīdìng wánchéng rènwu!",
+  "moi": "Zuòyè tài duō le, wǒ jīntiān zuò bu wán.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "V得/不完 — Bổ ngữ khả năng hoàn thành với 完",
+  "truong": "examples[2].meaningVi",
+  "cu": "Chúng tôi nhất định hoàn thành nhiệm vụ!",
+  "moi": "Nhiều bài tập quá, hôm nay tôi làm không hết.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "下来 — Bổ ngữ định hướng xuống",
+  "truong": "examples[2].sentence",
+  "cu": "灯亮起来了。",
+  "moi": "车慢慢地停下来了。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ dùng 起来, không phải 下来",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "下来 — Bổ ngữ định hướng xuống",
+  "truong": "examples[2].pronunciation",
+  "cu": "Dēng liàng qǐláile.",
+  "moi": "Chē mànmàn de tíng xiàlái le.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "下来 — Bổ ngữ định hướng xuống",
+  "truong": "examples[2].meaningVi",
+  "cu": "Đèn bật sáng lên rồi.",
+  "moi": "Xe từ từ dừng lại.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "下来 — Bổ ngữ định hướng xuống",
+  "truong": "commonMistakes",
+  "cu": "Quên thêm 了 khi diễn tả sự thay đổi: 记下来 rồi, 停下来 đứng lại. Động từ có 下来 nhưng không nhất thiết có nghĩa đen là xuống dưới.",
+  "moi": "Dịch 下来 lúc nào cũng là \"xuống\". Trong 记下来 (ghi lại), 停下来 (dừng lại), 下来 không chỉ hướng xuống mà chỉ kết quả được giữ lại hoặc chuyển sang trạng thái tĩnh.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ viết hỏng",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "被字句 — Câu bị động",
+  "truong": "commonMistakes",
+  "cu": "Sai: 我被他手机摔坏了。正确: 我的手机被他摔坏了。Tân ngữ (đối tượng) phải đặt trước 被, không phải sau.",
+  "moi": "Sai: 我被他手机摔坏了。Đúng: 我的手机被他摔坏了。Tân ngữ (đối tượng) phải đặt trước 被, không phải sau.",
+  "loai": "dien-dat",
+  "lyDo": "lẫn chữ Trung",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "被字句 — Câu bị động",
+  "truong": "examples[1].pronunciation",
+  "cu": "Nàiběn shū yǐjīng bèi rén jièzǒu le.",
+  "moi": "Nà běn shū yǐjīng bèi rén jièzǒu le.",
+  "loai": "phien-am",
+  "lyDo": "sai âm, viết dính",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "把字句 (Câu chủ động với 把)",
+  "truong": "explanation",
+  "cu": "Cấu trúc 把 dùng để đưa đối tượng chịu tác động lên vị trí đầu câu, nhấn mạnh việc xử lý hay thay đổi đối tượng nào đó. Động từ sau 把 phải có thêm bổ ngữ.",
+  "moi": "Cấu trúc 把 dùng để đưa đối tượng chịu tác động lên trước động từ, nhấn mạnh việc xử lý hay thay đổi đối tượng nào đó. Sau động từ phải có thêm thành phần khác: bổ ngữ, 了, tân ngữ thứ hai hoặc dạng lặp.",
+  "loai": "giai-thich",
+  "lyDo": "tân ngữ của 把 đứng sau chủ ngữ, trước động từ; không nhất thiết là bổ ngữ",
+  "muc": "B",
+  "nguon": [
+   "T:zh068"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "把字句 (Câu chủ động với 把)",
+  "truong": "commonMistakes",
+  "cu": "Động từ sau 把 không được để độc thân, phải có bổ ngữ đứng sau. Không dùng 把 với động từ chỉ trạng thái như 是、在、有.",
+  "moi": "Để động từ trần sau 把. Sai: 我把作业写。 Đúng: 我把作业写完了。 Không dùng 把 với động từ chỉ trạng thái như 是、在、有.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "nêu câu sai đúng cụ thể, bớt \"phải có bổ ngữ\"",
+  "muc": "B",
+  "nguon": [
+   "T:zh068"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "才 (cái) — Trạng từ chỉ thời gian và số lượng",
+  "truong": "explanation",
+  "cu": "才 có nhiều nghĩa: 1) mới vừa (chỉ thời gian ngắn), 2) chỉ...thôi (nhấn mạnh số lượng ít), 3) đấy mới là (nhấn mạnh điều kiện).",
+  "moi": "才 có nhiều nghĩa: 1) mới vừa (chỉ thời gian ngắn), 2) chỉ...thôi (nhấn mạnh số lượng ít), 3) (điều kiện) mới..., hay đi với 只有, 4) mãi mới, khi đứng sau mốc thời gian (他八点才来 = mãi 8 giờ anh ấy mới đến).",
+  "loai": "giai-thich",
+  "lyDo": "thiếu nghĩa \"muộn\", là chỗ đối lập với 就",
+  "muc": "B",
+  "nguon": [
+   "Z:caijiu"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "才 (cái) — Trạng từ chỉ thời gian và số lượng",
+  "truong": "comparedWith",
+  "cu": "就 nhấn mạnh thời gian ngắn hoặc kết quả nhanh đạt được, còn 才 nhấn mạnh thời gian thực tế ngắn hoặc số lượng ít.",
+  "moi": "Sau mốc thời gian, 就 cho là sớm, nhanh (他八点就来了), còn 才 cho là muộn, chậm (他八点才来, thường không có 了). Trước số lượng, 才 cho là ít (才五十块).",
+  "loai": "so-sanh",
+  "lyDo": "so sánh cũ nói cả hai đều \"ngắn\", không phân biệt được",
+  "muc": "B",
+  "nguon": [
+   "Z:caijiu"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "好不容易/好不容易才",
+  "truong": "structure",
+  "cu": "好不容易 + V + 才",
+  "moi": "好不容易 + (才) + V + kết quả",
+  "loai": "cau-truc",
+  "lyDo": "才 đứng trước động từ, không đứng sau",
+  "muc": "B",
+  "nguon": [
+   "M:好不容易"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "好不容易/好不容易才",
+  "truong": "examples[1].meaningVi",
+  "cu": "Bài toán này khó quá mới làm ra được.",
+  "moi": "Vất vả lắm mới giải được bài này.",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ sai nghĩa",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "好不容易/好不容易才",
+  "truong": "commonMistakes",
+  "cu": "Quên thêm 才 sau 好不容易 khi diễn tả kết quả đến muộn. Cấu trúc này luôn mang nghĩa kết quả khó đạt được.",
+  "moi": "Hiểu 好不容易 là \"rất không dễ\" rồi đặt trước việc chưa làm được. Nó nói về việc cuối cùng ĐÃ làm được. Thường có 才 trước động từ nhưng không bắt buộc. 好容易才 cũng cùng nghĩa.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "ví dụ 2 không có 才 mà vẫn đúng",
+  "muc": "B",
+  "nguon": [
+   "M:好不容易"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "越来越...",
+  "truong": "commonMistakes",
+  "cu": "Thêm 多/少 sau tính từ: phải là 越来越冷 không phải 越来越冷多了. Không dùng trong câu đã qua.",
+  "moi": "Thêm phó từ hoặc từ chỉ mức độ khác. Sai: 越来越很冷, 越来越冷得多。 Đúng: 越来越冷。 Dùng được cho cả chuyện đã qua: 那几天越来越冷.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "越来越 vẫn dùng được trong câu quá khứ",
+  "muc": "B",
+  "nguon": [
+   "T:zh072"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "一...就...",
+  "truong": "structure",
+  "cu": "一 + Động từ / Số lượng + 就 + Kết quả",
+  "moi": "(Chủ ngữ) + 一 + động từ，(chủ ngữ) + 就 + Kết quả",
+  "loai": "cau-truc",
+  "lyDo": "sau 一 là động từ",
+  "muc": "B",
+  "nguon": [
+   "T:zh074"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "正在...呢",
+  "truong": "explanation",
+  "cu": "Cấu trúc tiến hành nhấn mạnh hành động đang diễn ra tại thời điểm nói. 正在 mang tính chất cứng nhắc hơn 在, còn 呢 dùng để đáp trả hoặc nhấn mạnh.",
+  "moi": "Cấu trúc tiến hành nhấn mạnh hành động đang diễn ra tại thời điểm nói. 正在 nhấn mạnh đúng lúc đó; 呢 ở cuối làm câu mềm, hay gặp khi nói và có thể bỏ.",
+  "loai": "giai-thich",
+  "lyDo": "\"cứng nhắc\", \"đáp trả\" là sai",
+  "muc": "B",
+  "nguon": [
+   "T:zh045"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "正在...呢",
+  "truong": "commonMistakes",
+  "cu": "Thêm 着 sau động từ: phải là 正在 V 呢 không phải 正在 V着 呢. Cấu trúc này thường dùng trong hội thoại.",
+  "moi": "Phủ định bằng 不. Sai: 妈妈不正在做饭。 Đúng: 妈妈没在做饭。 Cũng không thêm 了 vào câu đang tiến hành.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "正在V着呢 vẫn đúng (外面正在下着雨呢), lời cũ cấm sai",
+  "muc": "B",
+  "nguon": [
+   "M:正"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "难道 — Chẳng lẽ, Đâu nào",
+  "truong": "examples[1].meaningVi",
+  "cu": "Đâu nào cậu ấy lại không biết chuyện này chứ?",
+  "moi": "Chẳng lẽ cậu ấy không biết chuyện này?",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ không tự nhiên",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "突然 — Đột nhiên, Bất chợt",
+  "truong": "structure",
+  "cu": "突然 + Động từ / Đột nhiên + Tính từ",
+  "moi": "突然 + động từ (phó từ)｜很 / 太 + 突然 (tính từ)",
+  "loai": "cau-truc",
+  "lyDo": "lẫn chữ Việt trong công thức",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "突然 — Đột nhiên, Bất chợt",
+  "truong": "examples[1].sentence",
+  "cu": "天下突然下起了大雨。",
+  "moi": "天突然下起了大雨。",
+  "loai": "vi-du",
+  "lyDo": "thừa chữ 下",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "突然 — Đột nhiên, Bất chợt",
+  "truong": "examples[1].pronunciation",
+  "cu": "Tiān xià tūrán xià qǐle dà yǔ.",
+  "moi": "Tiān tūrán xià qǐle dà yǔ.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "突然 — Đột nhiên, Bất chợt",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường dùng 突然 như tính từ đứng độc lập, cần nhớ nó thường đứng trước động từ làm trạng từ.",
+  "moi": "Không biết 突然 còn là tính từ: 这件事很突然 (chuyện này rất đột ngột), 突然的变化. Khi làm phó từ, 突然 đứng trước động từ hoặc đầu câu.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "突然 dùng như tính từ là đúng, lời cũ coi là lỗi",
+  "muc": "B",
+  "nguon": [
+   "M:突然"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "突然 — Đột nhiên, Bất chợt",
+  "truong": "comparedWith",
+  "cu": "突然 ≈ 忽然, đều nghĩa 'đột nhiên', nhưng 忽然书面语更强，突然更口语化.",
+  "moi": "突然 ≈ 忽然, đều nghĩa 'đột nhiên'. 忽然 chỉ làm phó từ; 突然 còn làm tính từ (很突然) và sắc thái bất ngờ mạnh hơn.",
+  "loai": "so-sanh",
+  "lyDo": "nửa câu chưa dịch; khác biệt chính là từ loại",
+  "muc": "B",
+  "nguon": [
+   "M:突然"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "当然 — Tất nhiên, Đương nhiên",
+  "truong": "comparedWith",
+  "cu": "当然 ≈ 必须, nhưng 必须 nhấn mạnh sự bắt buộc, 当然 nhấn mạnh sự hiển nhiên, hiển nhiên là đúng.",
+  "moi": "当然 nói điều hiển nhiên, ai cũng thấy là đúng; 必须 nói điều bắt buộc phải làm. Hai từ không thay nhau được: 我当然会去 (tất nhiên tôi sẽ đi) khác 我必须去 (tôi buộc phải đi).",
+  "loai": "so-sanh",
+  "lyDo": "当然 không gần nghĩa với 必须",
+  "muc": "B",
+  "nguon": [
+   "M:當然"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "不然…就… — Nếu không thì… sẽ…",
+  "truong": "structure",
+  "cu": "不然 + Hậu quả tiêu cực，就 + Điều xấu",
+  "moi": "Lời khuyên / tình huống，不然 + (chủ ngữ) + 就 + hậu quả",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ đặt hậu quả ở cả hai vế",
+  "muc": "B",
+  "nguon": [
+   "M:不然"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "不然…就… — Nếu không thì… sẽ…",
+  "truong": "examples[0].meaningVi",
+  "cu": "Học mau đi, không thì thi sẽ xong đấy.",
+  "moi": "Mau ôn bài đi, không thì thi hỏng mất.",
+  "loai": "nghia",
+  "lyDo": "\"thi sẽ xong đấy\" sai nghĩa 完了",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK4",
+  "title": "都…了 — Đã… rồi (nhấn mạnh)",
+  "truong": "explanation",
+  "cu": "Trợ từ 都 kết hợp với 了 diễn tả sự bất ngờ hoặc phủ định vì đã quá muộn/quá sớm. Mang nghĩa 'đã… rồi mà…', dùng để nhấn mạnh thời điểm.",
+  "moi": "Phó từ 都 kết hợp với 了 nhấn mạnh đã muộn, đã nhiều hoặc đã đến mức nào đó, kèm ý sốt ruột, ngạc nhiên hay trách móc. Mang nghĩa 'đã… rồi mà…', dùng để nhấn mạnh thời điểm.",
+  "loai": "giai-thich",
+  "lyDo": "都 là phó từ; mẫu này không mang nghĩa phủ định",
+  "muc": "B",
+  "nguon": [
+   "M:都"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "甚至 — Thậm chí",
+  "truong": "structure",
+  "cu": "甚至 + động từ/giới từ/tính từ",
+  "moi": "甚至 + động từ / tính từ｜甚至 + danh từ + 都/也 + động từ",
+  "loai": "cau-truc",
+  "lyDo": "甚至 không đi với \"giới từ\"; thiếu 都/也",
+  "muc": "B",
+  "nguon": [
+   "M:甚至"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "简直 — Đơn giản là, thậm chí là",
+  "truong": "examples[0].meaningVi",
+  "cu": "Phong cảnh ở đây đơn giản là quá đẹp!",
+  "moi": "Phong cảnh ở đây quả thực quá đẹp!",
+  "loai": "nghia",
+  "lyDo": "sai nghĩa 简直",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "简直 — Đơn giản là, thậm chí là",
+  "truong": "examples[1].meaningVi",
+  "cu": "Anh ấy đơn giản là không dám tin đây là thật.",
+  "moi": "Anh ấy quả thực không dám tin đây là thật.",
+  "loai": "nghia",
+  "lyDo": "sai nghĩa 简直",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "简直 — Đơn giản là, thậm chí là",
+  "truong": "examples[2].meaningVi",
+  "cu": "Bộ phim đó đơn giản là chán ngắt.",
+  "moi": "Bộ phim đó đúng là chán ngắt.",
+  "loai": "nghia",
+  "lyDo": "sai nghĩa 简直",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "偏偏 — Cứ phải, không ngờ là",
+  "truong": "examples[1].meaningVi",
+  "cu": "Người khác không ai đến, cứ anh đến.",
+  "moi": "Người khác đều không đến, lại đúng anh đến.",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ thiếu ý",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "偏偏 — Cứ phải, không ngờ là",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường nhầm '偏偏' với '偏偏' mang nghĩa 'thiên vị'. Cần phân biệt: '偏偏' trong ngữ cảnh này luôn mang nghĩa về sự trái ý muốn.",
+  "moi": "Phân biệt '偏偏' với '偏'. '偏' (偏要, 偏不) hay nói về cố ý làm trái: 我偏不去 (tôi cứ không đi đấy). '偏偏' hay nói sự việc xảy ra trái ý muốn: 他偏偏不在.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ so 偏偏 với chính nó",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "何况 — Huống chi, huống hồ",
+  "truong": "structure",
+  "cu": "何况 + câu đầy đủ",
+  "moi": "Câu 1，(更) + 何况 + danh từ / câu + (呢)？",
+  "loai": "cau-truc",
+  "lyDo": "sau 何况 thường chỉ là danh từ, như cả ba ví dụ",
+  "muc": "B",
+  "nguon": [
+   "M:何況"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "何况 — Huống chi, huống hồ",
+  "truong": "examples[0].pronunciation",
+  "cu": "Dàxuéshēng dōu zhǎo bù dào gōngzuò, hékuàng gāozhōngshēng ne?",
+  "moi": "Dàxuésheng dōu zhǎo bù dào gōngzuò, hékuàng gāozhōngshēng ne?",
+  "loai": "phien-am",
+  "lyDo": "学生 đọc xuésheng (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "既然...就... — Đã... thì...",
+  "truong": "examples[0].meaningVi",
+  "cu": "Đã từ khi anh quyết định rồi, tôi không nói nhiều nữa.",
+  "moi": "Anh đã quyết định rồi thì tôi không nói thêm nữa.",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ sai ngữ pháp",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "既然...就... — Đã... thì...",
+  "truong": "examples[2].meaningVi",
+  "cu": "Đã mọi người không có ý kiến gì, vậy cứ làm thế này đi.",
+  "moi": "Mọi người đã không có ý kiến gì thì cứ làm thế này đi.",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ sai ngữ pháp",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "尽管...还是... — Mặc dù... vẫn...",
+  "truong": "explanation",
+  "cu": "Cấu trúc nhượng bộ, chỉ mặc dù có hoàn cảnh khó khăn hay sự thật trái ý, kết quả vẫn không thay đổi. Tương đương với 'mặc dù... nhưng vẫn...'. Có thể thay '还是' bằng '仍然/仍然 là'",
+  "moi": "Cấu trúc nhượng bộ, chỉ mặc dù có hoàn cảnh khó khăn hay sự thật trái ý, kết quả vẫn không thay đổi. Tương đương với 'mặc dù... nhưng vẫn...'. Có thể thay '还是' bằng '仍然'",
+  "loai": "dien-dat",
+  "lyDo": "gõ trùng, lẫn chữ Việt",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "尽管...还是... — Mặc dù... vẫn...",
+  "truong": "examples[0].pronunciation",
+  "cu": "Jǐnguǎn xià yǔle, wǒmen háishì chūfā le.",
+  "moi": "Jǐnguǎn xià yǔle, wǒmen háishi chūfā le.",
+  "loai": "phien-am",
+  "lyDo": "还是 đọc háishi (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "尽管...还是... — Mặc dù... vẫn...",
+  "truong": "examples[1].pronunciation",
+  "cu": "Jǐnguǎn hěn máng, tā háishì chōu shíjiān duànliàn shēntǐ.",
+  "moi": "Jǐnguǎn hěn máng, tā háishi chōu shíjiān duànliàn shēntǐ.",
+  "loai": "phien-am",
+  "lyDo": "还是 đọc háishi (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "无论/不论...都... — Dù... đều...",
+  "truong": "structure",
+  "cu": "无论/不论 + điều kiện + 都/也 + kết quả",
+  "moi": "无论/不论 + từ hỏi / dạng lựa chọn (…还是…)，chủ ngữ + 都/也 + kết quả",
+  "loai": "cau-truc",
+  "lyDo": "thiếu điều kiện bắt buộc sau 无论",
+  "muc": "B",
+  "nguon": [
+   "T:zh071",
+   "M:無論"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "无论/不论...都... — Dù... đều...",
+  "truong": "explanation",
+  "cu": "Cấu trúc liệt kê điều kiện phủ định bất kể trường hợp nào, kết quả đều không đổi. Mang nghĩa 'dù... hay... thì đều...'. Dùng để khẳng định tính phổ quát, không phụ thuộc vào điều kiện.",
+  "moi": "Cấu trúc nói rằng dù ở trường hợp nào, kết quả cũng không đổi. Sau 无论/不论 phải là từ hỏi (谁, 什么, 多...) hoặc dạng lựa chọn (A 还是 B). Mang nghĩa 'dù... hay... thì đều...'. Dùng để khẳng định tính phổ quát, không phụ thuộc vào điều kiện.",
+  "loai": "giai-thich",
+  "lyDo": "không phải \"điều kiện phủ định\"",
+  "muc": "B",
+  "nguon": [
+   "T:zh071",
+   "M:無論"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "万一...呢 — Nếu... thì sao",
+  "truong": "examples[2].meaningVi",
+  "cu": "Phòng trường hợp kẹt xe trên đường, chúng ta sẽ bị trễ.",
+  "moi": "Lỡ trên đường tắc xe thì chúng ta sẽ muộn mất.",
+  "loai": "nghia",
+  "lyDo": "\"phòng trường hợp\" sai nghĩa ở câu này",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "再说 — Huống chi, Thêm vào đó",
+  "truong": "examples[0].meaningVi",
+  "cu": "Hôm nay mệt quá, tôi không muốn ra ngoài, huống chi bên ngoài vẫn đang mưa.",
+  "moi": "Hôm nay mệt quá, tôi không muốn ra ngoài, vả lại bên ngoài vẫn đang mưa.",
+  "loai": "nghia",
+  "lyDo": "sai nghĩa",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "再说 — Huống chi, Thêm vào đó",
+  "truong": "examples[1].meaningVi",
+  "cu": "Công việc này待遇 tốt lắm, thêm vào đó cách nhà cũng không xa.",
+  "moi": "Công việc này đãi ngộ rất tốt, vả lại cách nhà cũng không xa.",
+  "loai": "nghia",
+  "lyDo": "lẫn chữ Trung 待遇 trong câu dịch",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "只不过 — Chỉ là, Chẳng qua",
+  "truong": "examples[0].pronunciation",
+  "cu": "Wǒ zhǐguòguo kāi gè xiǎo wánxiào, nǐ bié shēngqì。",
+  "moi": "Wǒ zhǐ búguò kāi gè xiǎo wánxiào, nǐ bié shēngqì。",
+  "loai": "phien-am",
+  "lyDo": "只不过 đọc zhǐ búguò",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "只不过 — Chỉ là, Chẳng qua",
+  "truong": "examples[1].pronunciation",
+  "cu": "Zhè jiàn shì zhǐguòguo shì gè wùhuì éryǐ。",
+  "moi": "Zhè jiàn shì zhǐ búguò shì gè wùhuì éryǐ。",
+  "loai": "phien-am",
+  "lyDo": "只不过 đọc zhǐ búguò",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "除了...以外 — Ngoài...ra",
+  "truong": "structure",
+  "cu": "除了…以外，…",
+  "moi": "除了 + A + 以外，(chủ ngữ) + 还/也 + ... (ngoài A còn...)｜除了 + A + 以外，(chủ ngữ) + 都/没有 + ... (trừ A ra)",
+  "loai": "cau-truc",
+  "lyDo": "hai nghĩa phân biệt bằng 还/也 hay 都",
+  "muc": "B",
+  "nguon": [
+   "T:zh030"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "除了...以外 — Ngoài...ra",
+  "truong": "commonMistakes",
+  "cu": "Không nhầm với 除了...以外...也..., cấu trúc sau thêm sắc thái \"cũng\".",
+  "moi": "Lẫn hai nghĩa. Có 还/也 ở vế sau là cộng thêm A: 除了他，我们也去 (anh ấy đi, chúng tôi cũng đi). Có 都 là loại trừ A: 除了他，我们都去 (chỉ anh ấy không đi).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ không giúp phân biệt",
+  "muc": "B",
+  "nguon": [
+   "T:zh030"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "除了...以外 — Ngoài...ra",
+  "truong": "examples[0].pronunciation",
+  "cu": "Chúle yīngyǔ yǐwài, wǒ hái huì shuō rìyǔ。",
+  "moi": "Chúle Yīngyǔ yǐwài, wǒ hái huì shuō Rìyǔ。",
+  "loai": "phien-am",
+  "lyDo": "tên ngôn ngữ, tên nước viết hoa",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "与其...不如... — Thay vì...不如...",
+  "truong": "examples[1].pronunciation",
+  "cu": "Yǔqí bàoyuàn, bùrú xiǎng bànfǎ juéjué wèntí。",
+  "moi": "Yǔqí bàoyuàn, bùrú xiǎng bànfǎ jiějué wèntí。",
+  "loai": "phien-am",
+  "lyDo": "解决 đọc jiějué",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "为了...而... — Để...mà.../Vì...mà...",
+  "truong": "examples[0].pronunciation",
+  "cu": "Tā wèile xuéxí zhōngwén ér láidào zhōngguó。",
+  "moi": "Tā wèile xuéxí Zhōngwén ér láidào Zhōngguó。",
+  "loai": "phien-am",
+  "lyDo": "tên ngôn ngữ, tên nước viết hoa",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "顺便 — Tiện thể, Nhân tiện",
+  "truong": "explanation",
+  "cu": "Diễn tả hành động được thực hiện trong lúc đang làm việc khác, không cần nhiều công sức thêm. Mang nghĩa \"tiện thể\", \"nhân tiện\", \"mượn cớ\".",
+  "moi": "Diễn tả hành động được thực hiện trong lúc đang làm việc khác, không cần nhiều công sức thêm. Mang nghĩa \"tiện thể\", \"nhân tiện\".",
+  "loai": "giai-thich",
+  "lyDo": "顺便 không có nghĩa \"mượn cớ\"",
+  "muc": "B",
+  "nguon": [
+   "M:順便"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "顺便 — Tiện thể, Nhân tiện",
+  "truong": "examples[0].sentence",
+  "cu": "我顺路买了点东西。",
+  "moi": "我去上班的路上，顺便买了早饭。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ dùng 顺路, không có 顺便",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "顺便 — Tiện thể, Nhân tiện",
+  "truong": "examples[0].pronunciation",
+  "cu": "Wǒ shùnlù mǎile diǎn dōngxi。",
+  "moi": "Wǒ qù shàngbān de lùshang, shùnbiàn mǎi le zǎofàn.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "顺便 — Tiện thể, Nhân tiện",
+  "truong": "examples[0].meaningVi",
+  "cu": "Tôi tiện thể mua một ít đồ.",
+  "moi": "Trên đường đi làm, tôi tiện thể mua bữa sáng.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "顺便 — Tiện thể, Nhân tiện",
+  "truong": "commonMistakes",
+  "cu": "Phân biệt với 顺便 (shùnbiàn) và 顺便 (shùnshǒu) - cả hai đều là từ đúng nhưng nghĩa hơi khác. 顺便 nhấn mạnh hành động không cần nhiều công sức thêm.",
+  "moi": "Phân biệt 顺便 (shùnbiàn, tiện làm việc này thì làm luôn việc kia), 顺路 (shùnlù, tiện đường) và 顺手 (shùnshǒu, tiện tay). 顺便 đứng trước động từ thứ hai, sau khi đã có một việc chính.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ ghi 顺便 đọc là shùnshǒu, so 顺便 với chính nó",
+  "muc": "B",
+  "nguon": [
+   "M:順便"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "是...的 (Cấu trúc nhấn mạnh)",
+  "truong": "structure",
+  "cu": "S + 是 + [thời gian/cách thức/địa điểm] + 的",
+  "moi": "S + 是 + [thời gian/cách thức/địa điểm] + động từ + 的",
+  "loai": "cau-truc",
+  "lyDo": "công thức thiếu động từ",
+  "muc": "B",
+  "nguon": [
+   "T:zh070"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "是...的 (Cấu trúc nhấn mạnh)",
+  "truong": "examples[2].sentence",
+  "cu": "她是在上海工作的。",
+  "moi": "她是在上海出生的。",
+  "loai": "vi-du",
+  "lyDo": "是...的 nói việc đã xảy ra; câu cũ dễ hiểu là việc hiện tại",
+  "muc": "B",
+  "nguon": [
+   "T:zh070"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "是...的 (Cấu trúc nhấn mạnh)",
+  "truong": "examples[2].pronunciation",
+  "cu": "Tā shì zài Shànghǎi gōngzuò de.",
+  "moi": "Tā shì zài Shànghǎi chūshēng de.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "是...的 (Cấu trúc nhấn mạnh)",
+  "truong": "examples[2].meaningVi",
+  "cu": "Cô ấy làm việc ở Thượng Hải.",
+  "moi": "Cô ấy sinh ra ở Thượng Hải.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "是...的 (Cấu trúc nhấn mạnh)",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường quên dùng 是...c khi muốn nhấn mạnh, hoặc nhầm lẫn với câu tường thuật đơn giản trong quá khứ (了). Lưu ý: dùng 是...的 khi muốn nhấn mạnh, còn 了 đơn thuần chỉ đánh dấu hành động đã xảy ra.",
+  "moi": "Học sinh thường quên dùng 是...的 khi muốn nhấn mạnh, hoặc nhầm lẫn với câu tường thuật đơn giản trong quá khứ (了). Lưu ý: dùng 是...的 khi muốn nhấn mạnh, còn 了 đơn thuần chỉ đánh dấu hành động đã xảy ra.",
+  "loai": "dien-dat",
+  "lyDo": "lỗi chữ",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "是...的 (Cấu trúc nhấn mạnh)",
+  "truong": "comparedWith",
+  "cu": "Cấu trúc này khác với 了 ở chỗ: 是...dùng để nhấn mạnh, còn 了 chỉ đánh dấu hành động đã hoàn thành.",
+  "moi": "Cấu trúc này khác với 了 ở chỗ: 是...的 dùng để nhấn mạnh, còn 了 chỉ đánh dấu hành động đã hoàn thành.",
+  "loai": "dien-dat",
+  "lyDo": "thiếu chữ 的",
+  "muc": "B",
+  "nguon": [
+   "T:zh070"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "正反疑问句 (Câu hỏi đúng-sai)",
+  "truong": "structure",
+  "cu": "V/Adj + 不 + V/Adj? (không + V/Adj sao?)",
+  "moi": "V/Adj + 不 + V/Adj？｜V + 没 + V？(việc đã xảy ra)",
+  "loai": "cau-truc",
+  "lyDo": "phần trong ngoặc cũ vô nghĩa",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "正反疑问句 (Câu hỏi đúng-sai)",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường quên dấu phẩy giữa hai thành phần. Cấu trúc đúng là 'V不V' hoặc 'Adj不Adj', không cần dấu phẩy.",
+  "moi": "Thêm 吗 vào cuối câu. Sai: 你吃不吃米饭吗？ Đúng: 你吃不吃米饭？ Từ hai âm tiết thường rút gọn vế đầu: 喜不喜欢, 可不可以.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ tự mâu thuẫn (quên dấu phẩy / không cần dấu phẩy)",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "又...又... — Vừa...vừa... (Liên từ đẳng lập)",
+  "truong": "examples[1].meaningVi",
+  "cu": "Chiếc áo này vừa rẻ vừa đẹp.",
+  "moi": "Chiếc áo này vừa rẻ vừa tốt.",
+  "loai": "nghia",
+  "lyDo": "好 là \"tốt\"",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "数词+量词+名词 — Số + lượng từ + danh từ",
+  "truong": "comparedWith",
+  "cu": "Trong tiếng Việt, danh từ có thể đứng độc lập với số (ba quả táo), còn tiếng Trung bắt buộc phải có lượng từ giữa số và danh từ.",
+  "moi": "Tiếng Việt cũng có từ chỉ đơn vị (ba QUẢ táo, hai CUỐN sách) nên trật tự giống tiếng Trung. Khác ở chỗ tiếng Việt nhiều khi bỏ được (hai sinh viên), còn tiếng Trung thường không bỏ: 两个学生.",
+  "loai": "so-sanh",
+  "lyDo": "\"quả\" trong \"ba quả táo\" chính là loại từ, ví dụ cũ phản lại lời giải thích",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "V了 — Động từ + 了 (Hoàn thành)",
+  "truong": "explanation",
+  "cu": "Trạng từ 了 khi đứng sau động từ biểu thị hành động đã hoàn thành trong quá khứ. Đây là cách dùng khác với 了 phân biệt câu. Trong HSK2, cần phân biệt rõ V了 (hoàn thành) với các ngữ cảnh khác của 了.",
+  "moi": "Trợ từ 了 đứng ngay sau động từ cho biết hành động đã hoàn thành. Tân ngữ thường có số lượng hoặc phần xác định đi kèm (吃了两碗饭, 看了那本书). Khác với 了 ở cuối câu, vốn báo tình hình đã thay đổi.",
+  "loai": "giai-thich",
+  "lyDo": "了 là trợ từ, không phải trạng từ; \"了 phân biệt câu\" không phải thuật ngữ",
+  "muc": "B",
+  "nguon": [
+   "T:zh041",
+   "M:了"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "V了 — Động từ + 了 (Hoàn thành)",
+  "truong": "examples[0].sentence",
+  "cu": "我吃了饭。",
+  "moi": "我吃了两碗饭。",
+  "loai": "vi-du",
+  "lyDo": "我吃了饭 đứng một mình nghe chưa trọn câu",
+  "muc": "B",
+  "nguon": [
+   "T:zh041"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "V了 — Động từ + 了 (Hoàn thành)",
+  "truong": "examples[0].pronunciation",
+  "cu": "Wǒ chī le fàn.",
+  "moi": "Wǒ chī le liǎng wǎn fàn.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "V了 — Động từ + 了 (Hoàn thành)",
+  "truong": "examples[0].meaningVi",
+  "cu": "Tôi đã ăn cơm.",
+  "moi": "Tôi đã ăn hai bát cơm.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "V了 — Động từ + 了 (Hoàn thành)",
+  "truong": "commonMistakes",
+  "cu": "Nhầm lẫn với 了 phân biệt câu. V了 diễn tả hoàn thành, còn 了 phân biệt đứng cuối câu thể hiện sự thay đổi. Nhiều học sinh thêm cả hai vào cùng một vị trí.",
+  "moi": "Phủ định mà vẫn giữ 了. Sai: 我没吃了饭。 Đúng: 我没吃饭。 Cũng đừng coi 了 là \"đã\" cho mọi câu quá khứ: thói quen, trạng thái trong quá khứ không dùng 了 (以前我常常去).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ dùng thuật ngữ sai, không nêu lỗi cụ thể",
+  "muc": "B",
+  "nguon": [
+   "T:zh041",
+   "M:了"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "的 (字短语) — Cụm danh từ với 的",
+  "truong": "comparedWith",
+  "cu": "Trong tiếng Việt có cách dùng tương tự nhưng không bắt buộc (của tôi có thể thay bằng tôi), còn tiếng Trung bắt buộc phải dùng 的.",
+  "moi": "Tiếng Việt nói \"của tôi\", \"cái đỏ\"; tiếng Trung đặt 的 ở SAU: 我的, 红的. Không có 的 thì câu sai: 那是他的, không nói 那是他 (= kia là anh ấy).",
+  "loai": "so-sanh",
+  "lyDo": "\"của tôi thay bằng tôi\" là sai",
+  "muc": "B",
+  "nguon": [
+   "T:zh006"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "在 + Địa điểm + V (Trạng từ chỉ vị trí)",
+  "truong": "structure",
+  "cu": "在 + địa điểm + động từ / ở tại + địa điểm + động từ",
+  "moi": "Chủ ngữ + 在 + địa điểm + động từ",
+  "loai": "dien-dat",
+  "lyDo": "lẫn công thức tiếng Việt",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "在 + Địa điểm + V (Trạng từ chỉ vị trí)",
+  "truong": "examples[0].sentence",
+  "cu": "我住在河内。",
+  "moi": "我在河内工作。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ 住在河内 không phải mẫu 在 + địa điểm + động từ",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "在 + Địa điểm + V (Trạng từ chỉ vị trí)",
+  "truong": "examples[0].pronunciation",
+  "cu": "Wǒ zhù zài Hénán.",
+  "moi": "Wǒ zài Hénèi gōngzuò.",
+  "loai": "phien-am",
+  "lyDo": "河内 đọc Hénèi, không phải Hénán (河南)",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "在 + Địa điểm + V (Trạng từ chỉ vị trí)",
+  "truong": "examples[0].meaningVi",
+  "cu": "Tôi ở tại Hà Nội.",
+  "moi": "Tôi làm việc ở Hà Nội.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "在 + Địa điểm + V (Trạng từ chỉ vị trí)",
+  "truong": "comparedWith",
+  "cu": "Trái với 有 (có) chỉ sự tồn tại, 在 dùng để nói hành động xảy ra ở đâu. So sánh: '有书在桌子上' (Có sách trên bàn) với '我在桌子上写字' (Tôi viết chữ trên bàn).",
+  "moi": "Trái với 有 (có) chỉ sự tồn tại, 在 dùng để nói hành động xảy ra ở đâu. So sánh: '桌子上有书' (Trên bàn có sách) với '我在桌子上写字' (Tôi viết chữ trên bàn).",
+  "loai": "so-sanh",
+  "lyDo": "câu tồn tại đặt nơi chốn lên đầu",
+  "muc": "B",
+  "nguon": [
+   "T:zh062",
+   "T:zh021"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "要不是...",
+  "truong": "structure",
+  "cu": "要不是+分句, 主句",
+  "moi": "要不是 + danh từ / câu (điều đã xảy ra)，(chủ ngữ) + (早)就 / 真... + kết quả đã không xảy ra",
+  "loai": "cau-truc",
+  "lyDo": "nêu rõ vế nào là thật, vế nào không xảy ra",
+  "muc": "B",
+  "nguon": [
+   "Z:yaobushi",
+   "D:要不是"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "要不是...",
+  "truong": "comparedWith",
+  "cu": "如果... — 要不是 nhấn mạnh điều kiện không may mắn đã xảy ra, còn 如果 chỉ là giả định chung.",
+  "moi": "如果 — giả định chung, có thể xảy ra hoặc không (如果下雨); 要不是 — chỉ dùng cho việc đã xảy ra rồi, giả định là nó không xảy ra (要不是下雨).",
+  "loai": "so-sanh",
+  "lyDo": "\"điều kiện không may mắn\" là sai",
+  "muc": "B",
+  "nguon": [
+   "Z:yaobushi",
+   "D:要不是"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "动不动就...",
+  "truong": "examples[1].meaningVi",
+  "cu": "Đừng có hễ sao là xin nghỉ, công việc quan trọng lắm.",
+  "moi": "Đừng có hơi tí là xin nghỉ, công việc quan trọng.",
+  "loai": "nghia",
+  "lyDo": "\"hễ sao là\" không phải tiếng Việt",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "所谓...",
+  "truong": "structure",
+  "cu": "所谓+名词/代词, 就是...",
+  "moi": "所谓 + khái niệm，就是 + giải thích｜所谓的 + danh từ (ý mỉa, không công nhận)",
+  "loai": "cau-truc",
+  "lyDo": "hai cách dùng khác nhau, không đi với đại từ",
+  "muc": "B",
+  "nguon": [
+   "M:所謂"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "要么...要么...",
+  "truong": "examples[1].pronunciation",
+  "cu": "Zhōumò wǒmen yàome qù páshān, yàome zài jiā xiūxí, nǐ zìjǐ juédìng ba.",
+  "moi": "Zhōumò wǒmen yàome qù páshān, yàome zài jiā xiūxi, nǐ zìjǐ juédìng ba.",
+  "loai": "phien-am",
+  "lyDo": "休息 đọc xiūxi (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "到...为止",
+  "truong": "comparedWith",
+  "cu": "直到... — Cả hai đều có nghĩa 'cho đến khi', nhưng 到...为止 thường dùng trong câu tường thuật, còn 直到... có thể dùng trong câu mệnh lệnh.",
+  "moi": "到...为止 khép lại một khoảng, đứng trước câu hoặc trước động từ. 直到 nhấn mạnh mãi đến lúc đó, thường đi với 才 hoặc 都: 直到十点他才回来.",
+  "loai": "so-sanh",
+  "lyDo": "直到 không liên quan câu mệnh lệnh",
+  "muc": "B",
+  "nguon": [
+   "M:直到"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "出于...",
+  "truong": "examples[1].pronunciation",
+  "cu": "Chūyú duì huánjìng de bǎohù, wǒmen juédìng shǎo yòng yí cìxìng sùliào.",
+  "moi": "Chūyú duì huánjìng de bǎohù, wǒmen juédìng shǎo yòng yícìxìng sùliào.",
+  "loai": "phien-am",
+  "lyDo": "一次性 là một từ",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "所...的",
+  "truong": "explanation",
+  "cu": "Cấu trúc trạng ngữ chỉ người hoặc vật liên quan đến hành động, tạo thành cụm danh từ. '所...的' làm chủ ngữ hoặc tân ngữ, đặc biệt phổ biến trong văn viết trang trọng.",
+  "moi": "Trợ từ 所 đứng trước động từ, cùng với 的 tạo thành định ngữ hoặc cụm danh từ: \"điều/người mà ai đó...\". Bỏ 所 thì nghĩa không đổi, chỉ bớt trang trọng. Phổ biến trong văn viết trang trọng.",
+  "loai": "giai-thich",
+  "lyDo": "所...的 là định ngữ, không phải trạng ngữ",
+  "muc": "B",
+  "nguon": [
+   "M:所"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "所...的",
+  "truong": "examples[0].pronunciation",
+  "cu": "Wǒ suǒ rènshí de rén lǐmiàn, méiyǒu bǐ tā gèng kěkào de.",
+  "moi": "Wǒ suǒ rènshi de rén lǐmiàn, méiyǒu bǐ tā gèng kěkào de.",
+  "loai": "phien-am",
+  "lyDo": "认识 đọc rènshi (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "再...不过",
+  "truong": "structure",
+  "cu": "再+形容词+不过",
+  "moi": "再 + tính từ + 不过 + (了 / 的)",
+  "loai": "cau-truc",
+  "lyDo": "thường có 了 ở cuối câu",
+  "muc": "B",
+  "nguon": [
+   "Z:zaibuguo"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "再...不过",
+  "truong": "examples[0].sentence",
+  "cu": "这个办法简单再简单不过了。",
+  "moi": "这个办法再简单不过了。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ lặp thừa 简单",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "再...不过",
+  "truong": "examples[0].pronunciation",
+  "cu": "Zhège bànfǎ jiǎndān zài jiǎndān bùguò le.",
+  "moi": "Zhège bànfǎ zài jiǎndān búguò le.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "再...不过",
+  "truong": "examples[0].meaningVi",
+  "cu": "Cách này đơn giản không thể đơn giản hơn được nữa.",
+  "moi": "Cách này không thể đơn giản hơn được nữa.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "再...不过",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường quên trợ từ 再 trước tính từ, chỉ dùng 形容词+不过 mà không đủ ý nghĩa cường độ. Phải có 再 mới tạo thành cấu trúc đúng.",
+  "moi": "Học sinh thường quên phó từ 再 trước tính từ, chỉ dùng 形容词+不过 mà không đủ ý nghĩa cường độ. Phải có 再 mới tạo thành cấu trúc đúng.",
+  "loai": "dien-dat",
+  "lyDo": "tên từ loại",
+  "muc": "B",
+  "nguon": [
+   "Z:zaibuguo"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "可以 — Có thể, được phép",
+  "truong": "explanation",
+  "cu": "「可以」là trợ từ chỉ khả năng hoặc sự cho phép. Cấu trúc này dùng để nói rằng ai đó được phép làm gì hoặc có khả năng làm gì. 「可以」có thể dùng cho cả phép xã giao hoặc nói về kỹ năng.",
+  "moi": "「可以」là trợ động từ chỉ khả năng hoặc sự cho phép. Cấu trúc này dùng để nói rằng ai đó được phép làm gì hoặc hoàn cảnh cho phép làm gì. Kỹ năng đã học thì dùng 「会」, không dùng 「可以」.",
+  "loai": "giai-thich",
+  "lyDo": "tên từ loại; mâu thuẫn với phần lỗi thường gặp ngay bên dưới",
+  "muc": "B",
+  "nguon": [
+   "T:zh034"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "可以 — Có thể, được phép",
+  "truong": "examples[1].sentence",
+  "cu": "他会说中文。",
+  "moi": "你可以在这里休息。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ dùng 会, không có 可以",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "可以 — Có thể, được phép",
+  "truong": "examples[1].pronunciation",
+  "cu": "Tā huì shuō zhōngwén.",
+  "moi": "Nǐ kěyǐ zài zhèlǐ xiūxi.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK1",
+  "title": "可以 — Có thể, được phép",
+  "truong": "examples[1].meaningVi",
+  "cu": "Anh ấy có thể nói tiếng Trung.",
+  "moi": "Bạn có thể nghỉ ở đây.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "极了 — Cực kỳ, vô cùng (Bổ ngữ chỉ mức độ cao)",
+  "truong": "examples[0].meaningVi",
+  "cu": "Hôm nay nóng cực kỳ, cả ngày tôi chỉ uống nước.",
+  "moi": "Hôm nay nóng cực kỳ, cả ngày tôi uống nước suốt.",
+  "loai": "nghia",
+  "lyDo": "都在喝水 là \"uống liên tục\", không phải \"chỉ\"",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "V得 + Adj — Bổ ngữ chỉ mức độ (Trạng ngữ kết quả)",
+  "truong": "examples[1].meaningVi",
+  "cu": "Chiếc áo này đắt đến mức đáng sợ, tôi vẫn không mua.",
+  "moi": "Chiếc áo này đắt đến mức đáng sợ, thôi tôi không mua nữa.",
+  "loai": "nghia",
+  "lyDo": "还是不买了 là đổi ý, thôi không mua",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "V得 + Adj — Bổ ngữ chỉ mức độ (Trạng ngữ kết quả)",
+  "truong": "commonMistakes",
+  "cu": "Nhầm lẫn giữa 得 làm bổ ngữ khả năng (có thể làm gì) và 得 làm bổ ngữ chỉ mức độ. Bổ ngữ khả năng thường đứng trước tân ngữ, còn bổ ngữ mức độ thì không.",
+  "moi": "Đặt 得 sau tân ngữ. Sai: 她跳舞得很好 (tân ngữ 舞 chen giữa động từ và 得). Đúng: 她跳舞跳得很好 / 她舞跳得很好. 得 phải đứng ngay sau động từ nên có tân ngữ thì lặp lại động từ.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ về vị trí tân ngữ sai, không nêu lỗi chính",
+  "muc": "B",
+  "nguon": [
+   "T:zh056"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "V+着 — Trạng từ chỉ trạng thái đang tiến hành",
+  "truong": "explanation",
+  "cu": "Trạng từ 着 được thêm vào sau động từ để diễn tả hành động đang xảy ra hoặc trạng thái kéo dài. Cấu trúc này khác với 正在 vì 着 nhấn mạnh sự liên tục.",
+  "moi": "Trợ từ 着 được thêm vào sau động từ để diễn tả hành động đang xảy ra hoặc trạng thái kéo dài. Cấu trúc này khác với 正在 vì 着 nhấn mạnh sự liên tục.",
+  "loai": "giai-thich",
+  "lyDo": "tên từ loại",
+  "muc": "B",
+  "nguon": [
+   "T:zh046"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "V+着 — Trạng từ chỉ trạng thái đang tiến hành",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường quên thêm 着 khi muốn diễn tả hành động đang tiến hành, hoặc dùng 着 với động từ tĩnh thay vì động từ chỉ chuyển động.",
+  "moi": "Thêm 着 vào động từ đã có bổ ngữ hoặc 了. Sai: 他坐在着椅子上, 门开着了. Đúng: 他坐在椅子上, 门开着. 着 hợp nhất với động từ chỉ tư thế, trạng thái giữ nguyên: 坐着, 站着, 挂着, 开着.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ nói không dùng 着 với động từ tĩnh là ngược, xem ví dụ 挂着",
+  "muc": "B",
+  "nguon": [
+   "T:zh046"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "V+过 — Trạng từ chỉ trạng thái đã trải qua",
+  "truong": "explanation",
+  "cu": "过 dùng để diễn tả một trải nghiệm đã xảy ra trong quá khứ. Thường có các trạng từ chỉ thời gian đi kèm để xác định thời điểm. Câu phủ định là 没(有)...过.",
+  "moi": "过 dùng để diễn tả một trải nghiệm đã xảy ra trong quá khứ. Điểm chính là đã từng hay chưa, không phải làm lúc nào. Câu phủ định là 没(有)...过.",
+  "loai": "giai-thich",
+  "lyDo": "mẫu 过 thường không nêu thời điểm cụ thể",
+  "muc": "B",
+  "nguon": [
+   "T:zh039"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "V+过 — Trạng từ chỉ trạng thái đã trải qua",
+  "truong": "examples[0].meaningVi",
+  "cu": "Tôi đã ăn thịt vịt quay Bắc Kinh rồi, hương vị thật sự rất tuyệt.",
+  "moi": "Tôi từng ăn vịt quay Bắc Kinh rồi, hương vị thật sự rất tuyệt.",
+  "loai": "nghia",
+  "lyDo": "过 là \"đã từng\"",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "V+过 — Trạng từ chỉ trạng thái đã trải qua",
+  "truong": "commonMistakes",
+  "cu": "Học sinh hay quên thêm 有 trong câu phủ định (没(有)...) hoặc dùng sai 了 thay cho 过. 吃了饭 nghĩa là 'đã ăn cơm xong', còn 吃过饭 nghĩa là 'đã từng ăn cơm (trải nghiệm)'.",
+  "moi": "Học sinh hay phủ định bằng 不 (sai: 我不看过; đúng: 我没看过, có hay không có 有 đều được) hoặc dùng sai 了 thay cho 过. 吃了饭 nghĩa là 'đã ăn cơm xong', còn 吃过饭 nghĩa là 'đã từng ăn cơm (trải nghiệm)'.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "有 không bắt buộc, chính ví dụ 3 không có 有",
+  "muc": "B",
+  "nguon": [
+   "T:zh039"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "过来/过去 — Bổ ngữ chỉ hướng đến/nói từ vị trí người nói",
+  "truong": "comparedWith",
+  "cu": "出去 nghĩa là 'ra ngoài', mang tính chất rời khỏi không gian hiện tại, không nhất thiết liên quan đến vị trí người nói.",
+  "moi": "出去 nghĩa là 'ra ngoài', chỉ việc từ trong ra ngoài và xa người nói; nếu người nói đang ở ngoài thì dùng 出来. 来/去 trong các bổ ngữ này luôn tính theo vị trí người nói.",
+  "loai": "so-sanh",
+  "lyDo": "去 trong 出去 vẫn tính theo người nói",
+  "muc": "B",
+  "nguon": [
+   "T:zh049"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "起来 — Bổ ngữ chỉ hướng lên/trạng thái bắt đầu",
+  "truong": "explanation",
+  "cu": "起来 có hai nghĩa chính: (1) chỉ hướng chuyển động từ dưới lên trên, (2) chỉ hành động/tính chất bắt đầu xuất hiện. Tùy ngữ cảnh mà có nghĩa khác nhau.",
+  "moi": "起来 có ba nghĩa hay gặp: (1) hướng từ dưới lên (站起来), (2) hành động/trạng thái bắt đầu rồi tiếp tục (笑起来), (3) nhận xét khi làm việc gì (看起来 = trông có vẻ). Tùy ngữ cảnh mà có nghĩa khác nhau.",
+  "loai": "giai-thich",
+  "lyDo": "thiếu nghĩa thứ ba dù có ví dụ",
+  "muc": "B",
+  "nguon": [
+   "T:zh052"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "起来 — Bổ ngữ chỉ hướng lên/trạng thái bắt đầu",
+  "truong": "examples[0].sentence",
+  "cu": "每天早上我六点起床，然后去跑步。",
+  "moi": "听到铃声，大家都站起来了。",
+  "loai": "vi-du",
+  "lyDo": "起床 không phải bổ ngữ 起来",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "起来 — Bổ ngữ chỉ hướng lên/trạng thái bắt đầu",
+  "truong": "examples[0].pronunciation",
+  "cu": "Měitiān zǎoshang wǒ liù diǎn qǐchuáng, ránhòu qù pǎobù.",
+  "moi": "Tīngdào língshēng, dàjiā dōu zhàn qǐlái le.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "起来 — Bổ ngữ chỉ hướng lên/trạng thái bắt đầu",
+  "truong": "examples[0].meaningVi",
+  "cu": "Mỗi sáng tôi dậy lúc sáu giờ, sau đó đi chạy bộ.",
+  "moi": "Nghe thấy tiếng chuông, mọi người đều đứng dậy.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "起来 — Bổ ngữ chỉ hướng lên/trạng thái bắt đầu",
+  "truong": "examples[1].sentence",
+  "cu": "说起中国菜，我口水都要流下来了。",
+  "moi": "听了他的话，大家都笑起来了。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ dùng 说起, không phải 起来, và thiếu ví dụ cho nghĩa \"bắt đầu\"",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "起来 — Bổ ngữ chỉ hướng lên/trạng thái bắt đầu",
+  "truong": "examples[1].pronunciation",
+  "cu": "Shuō qǐ Zhōngguó cài, wǒ kǒushuǐ dōu yào liú xiàlai le.",
+  "moi": "Tīng le tā de huà, dàjiā dōu xiào qǐlái le.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "起来 — Bổ ngữ chỉ hướng lên/trạng thái bắt đầu",
+  "truong": "examples[1].meaningVi",
+  "cu": "Nhắc đến đồ ăn Trung Quốc, nước bọt tôi muốn chảy ra rồi.",
+  "moi": "Nghe anh ấy nói, mọi người đều bật cười.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "能 — Có thể, có năng lực (Trợ từ chỉ khả năng)",
+  "truong": "explanation",
+  "cu": "能 là trợ từ chỉ khả năng, có nghĩa 'có thể, có năng lực làm việc gì đó'. Khác với 会 chỉ kỹ năng đã học được, 能 nhấn mạnh khả năng về mặt thể chất hoặc điều kiện cho phép.",
+  "moi": "能 là trợ động từ chỉ khả năng, có nghĩa 'có thể, có năng lực làm việc gì đó'. Khác với 会 chỉ kỹ năng đã học được, 能 nhấn mạnh khả năng về mặt thể chất hoặc điều kiện cho phép.",
+  "loai": "giai-thich",
+  "lyDo": "tên từ loại",
+  "muc": "B",
+  "nguon": [
+   "T:zh034"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "能 — Có thể, có năng lực (Trợ từ chỉ khả năng)",
+  "truong": "examples[0].sentence",
+  "cu": "我会说中文和英文，但不能说日语。",
+  "moi": "他生病了，今天不能来上课。",
+  "loai": "vi-du",
+  "lyDo": "không biết nói tiếng Nhật là kỹ năng, phải dùng 不会",
+  "muc": "B",
+  "nguon": [
+   "T:zh034"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "能 — Có thể, có năng lực (Trợ từ chỉ khả năng)",
+  "truong": "examples[0].pronunciation",
+  "cu": "Wǒ huì shuō Zhōngwén hé Yīngwén, dàn bù néng shuō Rìyǔ.",
+  "moi": "Tā shēngbìng le, jīntiān bù néng lái shàngkè.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "能 — Có thể, có năng lực (Trợ từ chỉ khả năng)",
+  "truong": "examples[0].meaningVi",
+  "cu": "Tôi nói được tiếng Trung và tiếng Anh, nhưng không nói được tiếng Nhật.",
+  "moi": "Anh ấy ốm, hôm nay không đến lớp được.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "好像 — Có vẻ như, dường như",
+  "truong": "structure",
+  "cu": "好像 + (S) + Adj/V/_clause",
+  "moi": "好像 + (S) + Adj / V / câu",
+  "loai": "dien-dat",
+  "lyDo": "sót chữ tiếng Anh",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "好像 — Có vẻ như, dường như",
+  "truong": "examples[2].meaningVi",
+  "cu": "Tôi có vẻ đã gặp bạn ở đâu đó rồi, nhưng không nhớ ra được.",
+  "moi": "Hình như tôi đã gặp bạn ở đâu đó rồi, nhưng không nhớ ra.",
+  "loai": "nghia",
+  "lyDo": "\"tôi có vẻ đã gặp\" không tự nhiên, dễ hiểu sai",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "虽然...但是...",
+  "truong": "explanation",
+  "cu": "Cấu trúc liên từ diễn tả quan hệ đối lập, dịch là 'tuy...nhưng...'. Phần sau 使用 但是 nhấn mạnh sự tương phản giữa hai ý, không phụ thuộc vào mức độ của Câu A.",
+  "moi": "Cấu trúc liên từ diễn tả quan hệ đối lập, dịch là 'tuy...nhưng...'. Phần sau dùng 但是 nhấn mạnh sự tương phản giữa hai ý, không phụ thuộc vào mức độ của Câu A.",
+  "loai": "dien-dat",
+  "lyDo": "lẫn chữ Trung",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "虽然...但是...",
+  "truong": "comparedWith",
+  "cu": "Khác với 尽管...还是... ở chỗ 虽然...但是... nhấn mạnh sự tương phản rõ ràng hơn, còn 尽管...还是... nhấn mạnh sự thái độ hoặc hành động vẫn tiếp tục dù có trở ngại.",
+  "moi": "Khác với 尽管...还是... ở chỗ 虽然...但是... nhấn mạnh sự tương phản rõ ràng hơn, còn 尽管...还是... nhấn mạnh thái độ hoặc hành động vẫn tiếp tục dù có trở ngại.",
+  "loai": "dien-dat",
+  "lyDo": "thừa chữ",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "虽然...但是...",
+  "truong": "examples[1].pronunciation",
+  "cu": "Suīrán tā bù huì shuō zhōngwén, dànshì tā zài xué.",
+  "moi": "Suīrán tā bù huì shuō Zhōngwén, dànshì tā zài xué.",
+  "loai": "phien-am",
+  "lyDo": "tên ngôn ngữ, tên nước viết hoa",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "差不多",
+  "truong": "examples[1].meaningVi",
+  "cu": "Trình độ của anh ấy xấp xỉ là đủ rồi.",
+  "moi": "Trình độ của anh ấy coi như gần đủ rồi.",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ sai ngữ pháp",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "听说",
+  "truong": "structure",
+  "cu": "听说(+Câu)",
+  "moi": "(Chủ ngữ) + 听说 + câu",
+  "loai": "cau-truc",
+  "lyDo": "thiếu chủ ngữ như ví dụ 2",
+  "muc": "B",
+  "nguon": [
+   "M:聽說"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "听说",
+  "truong": "explanation",
+  "cu": "Trạng từ chỉ nguồn thông tin, dịch là 'nghe nói rằng, được biết rằng'. Cấu trúc này cho thấy thông tin không phải do người nói trực tiếp biết mà được nghe từ người khác.",
+  "moi": "Động từ dùng để dẫn tin nghe được, dịch là 'nghe nói rằng, được biết rằng'. Cấu trúc này cho thấy thông tin không phải do người nói trực tiếp biết mà được nghe từ người khác.",
+  "loai": "giai-thich",
+  "lyDo": "听说 là động từ",
+  "muc": "B",
+  "nguon": [
+   "M:聽說"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "听说",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường quên rằng 听说 không phải là động từ chỉ hành động nghe trực tiếp mà là trạng từ chỉ nguồn tin.",
+  "moi": "Muốn nêu ai là người nói tin thì phải tách ra: 听 + người + 说. Sai: 我听说从小王他要走. Đúng: 我听小王说他要走.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ nói 听说 là trạng từ, sai",
+  "muc": "B",
+  "nguon": [
+   "M:聽說"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "要是...的话 — Nếu... thì",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường quên đứng giữa 要是 và 的话, phải có một mệnh đề hoàn chỉnh ở giữa. Ví dụ sai: 要是的话 → Đúng: 要是...的话.",
+  "moi": "Đặt 的话 ngay sau 要是. Sai: 要是的话下雨，... Đúng: 要是下雨的话，... Giữa 要是 và 的话 phải có điều kiện.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ viết hỏng",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "都 (强调) — Đều, Tất cả đều",
+  "truong": "explanation",
+  "cu": "Trợ từ 都 nhấn mạnh rằng tất cả mọi người hoặc mọi thứ trong nhóm đều thực hiện hành động hoặc có tính chất giống nhau. Đây là cách nhấn mạnh phổ biến trong tiếng Trung, luôn đặt sau chủ ngữ và trước vị ngữ.",
+  "moi": "Phó từ 都 nhấn mạnh rằng tất cả mọi người hoặc mọi thứ trong nhóm đều thực hiện hành động hoặc có tính chất giống nhau. Đây là cách nhấn mạnh phổ biến trong tiếng Trung, luôn đặt sau chủ ngữ và trước vị ngữ.",
+  "loai": "giai-thich",
+  "lyDo": "tên từ loại",
+  "muc": "B",
+  "nguon": [
+   "M:都"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "都 (强调) — Đều, Tất cả đều",
+  "truong": "examples[0].pronunciation",
+  "cu": "Wǒmen dōu shì xuéshēng.",
+  "moi": "Wǒmen dōu shì xuésheng.",
+  "loai": "phien-am",
+  "lyDo": "学生 đọc xuésheng (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "不由得",
+  "truong": "explanation",
+  "cu": "Diễn tả việc không thể kiềm chế được, không thể không làm gì đó, thường là do cảm xúc hoặc hoàn cảnh tác động. Trong tiếng Việt: 'Không khỏi', 'không thể không', 'động lòng'.",
+  "moi": "Diễn tả việc không thể kiềm chế được, không thể không làm gì đó, thường là do cảm xúc hoặc hoàn cảnh tác động. Trong tiếng Việt: 'Không khỏi', 'bất giác', 'tự nhiên mà'.",
+  "loai": "giai-thich",
+  "lyDo": "\"động lòng\" sai nghĩa",
+  "muc": "B",
+  "nguon": [
+   "M:不由得"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "不由得",
+  "truong": "examples[1].meaningVi",
+  "cu": "Nhìn ảnh cũ, tôi không thể không nhớ về tuổi thơ.",
+  "moi": "Nhìn những tấm ảnh cũ, tôi bất giác nhớ lại tuổi thơ.",
+  "loai": "nghia",
+  "lyDo": "\"không thể không\" dễ lẫn với 不得不",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "不管...都.../不管...也...",
+  "truong": "structure",
+  "cu": "不管 + Điều kiện + 都/也 + Kết quả",
+  "moi": "不管 + từ hỏi / dạng lựa chọn (好不好, A 还是 B)，(chủ ngữ) + 都/也 + kết quả",
+  "loai": "cau-truc",
+  "lyDo": "thiếu điều kiện bắt buộc sau 不管",
+  "muc": "B",
+  "nguon": [
+   "T:zh071",
+   "Z:buguan"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "大不了",
+  "truong": "structure",
+  "cu": "大不了 + (O)",
+  "moi": "大不了 + câu (cùng lắm thì...)｜没什么大不了的 (chẳng có gì ghê gớm)",
+  "loai": "cau-truc",
+  "lyDo": "sau 大不了 không phải tân ngữ; hai nghĩa dùng ở hai mẫu",
+  "muc": "B",
+  "nguon": [
+   "M:大不了"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "大不了",
+  "truong": "examples[0].meaningVi",
+  "cu": "Nhiều lắm thì chúng ta ngày mai làm lại một lần nữa.",
+  "moi": "Cùng lắm thì mai chúng ta làm lại một lần nữa.",
+  "loai": "nghia",
+  "lyDo": "dịch sát 大不了",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "大不了",
+  "truong": "examples[1].meaningVi",
+  "cu": "Mất thì mất thôi, chẳng có gì đáng ngại, mua lại một cái là được.",
+  "moi": "Mất thì thôi, cùng lắm thì mua cái khác.",
+  "loai": "nghia",
+  "lyDo": "dịch sát 大不了",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "好不容易",
+  "truong": "structure",
+  "cu": "好不容易 + V + (了)",
+  "moi": "好不容易 + (才) + V + kết quả",
+  "loai": "cau-truc",
+  "lyDo": "nêu vị trí của 才",
+  "muc": "B",
+  "nguon": [
+   "M:好不容易"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "好不容易",
+  "truong": "explanation",
+  "cu": "Diễn tả việc đạt được kết quả sau nhiều khó khăn, trở ngại. Mang ý nghĩa 'vất vả lắm mới', 'khó khăn lắm mới'. Có thể nói ngược lại là '好不容易才'.",
+  "moi": "Diễn tả việc đạt được kết quả sau nhiều khó khăn, trở ngại. Mang ý nghĩa 'vất vả lắm mới', 'khó khăn lắm mới'. Hay có 才 đi sau: '好不容易才'. '好容易才' cũng cùng nghĩa này.",
+  "loai": "giai-thich",
+  "lyDo": "không phải \"nói ngược lại\"",
+  "muc": "B",
+  "nguon": [
+   "M:好不容易"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "说...就...",
+  "truong": "examples[0].sentence",
+  "cu": "妈妈一喊，我们就跑。",
+  "moi": "说走就走，我们现在就出发。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ là mẫu 一...就..., không có 说",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "说...就...",
+  "truong": "examples[0].pronunciation",
+  "cu": "Māma yì hǎn, wǒmen jiù pǎo.",
+  "moi": "Shuō zǒu jiù zǒu, wǒmen xiànzài jiù chūfā.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "说...就...",
+  "truong": "examples[0].meaningVi",
+  "cu": "Mẹ vừa gọi, chúng tôi liền chạy ngay.",
+  "moi": "Nói đi là đi, chúng ta xuất phát ngay bây giờ.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "未免...了",
+  "truong": "structure",
+  "cu": "未免 + Adj + 了",
+  "moi": "未免 + (太 / 有点儿) + Adj + (了)",
+  "loai": "cau-truc",
+  "lyDo": "cả hai ví dụ đều có 太",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "怪不得",
+  "truong": "explanation",
+  "cu": "Dùng để diễn tả nguyên nhân đã được giải thích cho một sự thật, khi hiểu ra nguyên nhân thì mọi thứ trở nên hợp lý. Trong tiếng Việt: 'Đâu怪得', 'Thì ra là vì...', 'Không怪 được'.",
+  "moi": "Dùng khi vừa biết nguyên nhân nên thấy điều mình đã thấy là hợp lý, không còn lạ nữa. Sau 怪不得 là kết quả. Trong tiếng Việt: 'Thảo nào...', 'Hèn chi...', 'Chẳng trách...'.",
+  "loai": "giai-thich",
+  "lyDo": "lẫn chữ Trung, sai nghĩa \"thì ra là vì\"",
+  "muc": "B",
+  "nguon": [
+   "M:怪不得",
+   "D:怪不得"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "怪不得",
+  "truong": "examples[0].pronunciation",
+  "cu": "Guàibùdé tā jīntiān jīngshén zhème hǎo, yuánlái shì zuówǎn shuì de zǎo.",
+  "moi": "Guàibude tā jīntiān jīngshén zhème hǎo, yuánlái shì zuówǎn shuì de zǎo.",
+  "loai": "phien-am",
+  "lyDo": "不得 trong 怪不得 đọc nhẹ",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "怪不得",
+  "truong": "examples[0].meaningVi",
+  "cu": "Đâu怪 được anh ấy hôm nay tinh thần tốt như vậy, thì ra là vì tối qua ngủ sớm.",
+  "moi": "Thảo nào hôm nay anh ấy khoẻ khoắn thế, thì ra tối qua ngủ sớm.",
+  "loai": "nghia",
+  "lyDo": "lẫn chữ Trung trong câu dịch",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "怪不得",
+  "truong": "examples[1].pronunciation",
+  "cu": "Wàimiàn xià nàme dà de yǔ, guàibùdé lùshàng méi shénme rén.",
+  "moi": "Wàimiàn xià nàme dà de yǔ, guàibude lùshàng méi shénme rén.",
+  "loai": "phien-am",
+  "lyDo": "不得 trong 怪不得 đọc nhẹ",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "怪不得",
+  "truong": "examples[1].meaningVi",
+  "cu": "Bên ngoài mưa to như vậy, đâu怪 được đường phố không có mấy người.",
+  "moi": "Bên ngoài mưa to thế kia, thảo nào trên đường chẳng có mấy người.",
+  "loai": "nghia",
+  "lyDo": "lẫn chữ Trung trong câu dịch",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "眼看",
+  "truong": "structure",
+  "cu": "眼看 + (N) + V/Adj + 了",
+  "moi": "眼看 + (chủ ngữ) + (就要 / 快) + V/Adj + 了",
+  "loai": "cau-truc",
+  "lyDo": "thiếu 就要 dù cả hai ví dụ đều có",
+  "muc": "B",
+  "nguon": [
+   "D:眼看"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "眼看",
+  "truong": "examples[0].meaningVi",
+  "cu": "Sắp sửa muộn rồi, anh ấy加快脚步.",
+  "moi": "Sắp muộn đến nơi rồi, anh ấy rảo bước nhanh hơn.",
+  "loai": "nghia",
+  "lyDo": "câu dịch còn nguyên chữ Trung 加快脚步",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "眼看",
+  "truong": "examples[1].meaningVi",
+  "cu": "Nhìn trời sắp tối rồi, chúng ta phải đi nhanh thôi.",
+  "moi": "Trời sắp tối đến nơi rồi, chúng ta phải đi nhanh lên.",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ khó hiểu",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "对...来说",
+  "truong": "examples[0].pronunciation",
+  "cu": "Duì wǒ láishuō, xué zhōngwén shì zuì zhòngyào de shìqíng.",
+  "moi": "Duì wǒ láishuō, xué Zhōngwén shì zuì zhòngyào de shìqing.",
+  "loai": "phien-am",
+  "lyDo": "事情 đọc shìqing (âm sau đọc nhẹ); tên ngôn ngữ, tên nước viết hoa",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "对...来说",
+  "truong": "examples[1].pronunciation",
+  "cu": "Duì xuéshēng láishuō, kǎoshì chéngjī fēicháng zhòngyào.",
+  "moi": "Duì xuésheng láishuō, kǎoshì chéngjì fēicháng zhòngyào.",
+  "loai": "phien-am",
+  "lyDo": "学生 đọc xuésheng (âm sau đọc nhẹ); 成绩 đọc chéngjì theo từ điển Hán ngữ hiện đại",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "要不然",
+  "truong": "structure",
+  "cu": "要不然 + Câu mệnh lệnh/đề nghị",
+  "moi": "Câu 1，要不然 + hậu quả / đề nghị khác",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ thiếu vế trước",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "要不然",
+  "truong": "examples[0].sentence",
+  "cu": "快点儿走吧，要不就迟到了。",
+  "moi": "快点儿走吧，要不然就迟到了。",
+  "loai": "vi-du",
+  "lyDo": "câu viết 要不 nhưng phiên âm là yàobùrán, không khớp mục",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "要不然",
+  "truong": "examples[1].sentence",
+  "cu": "你不想去的话，要不等下次再说？",
+  "moi": "你不想去的话，要不然等下次再说？",
+  "loai": "vi-du",
+  "lyDo": "câu viết 要不, không khớp mục",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "要不然",
+  "truong": "examples[1].pronunciation",
+  "cu": "Nǐ bù xiǎng qù dehuà, yàobùděng xià cì zàishuō?",
+  "moi": "Nǐ bù xiǎng qù dehuà, yàobùrán děng xià cì zàishuō?",
+  "loai": "phien-am",
+  "lyDo": "phiên âm dính và thiếu chữ",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "要不然",
+  "truong": "examples[1].meaningVi",
+  "cu": "Nếu cậu không muốn đi thì không bằng để lần sau nói lại nhỉ?",
+  "moi": "Nếu cậu không muốn đi thì hay là để lần sau?",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ sai nghĩa",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "要不然",
+  "truong": "commonMistakes",
+  "cu": "Nhầm với '要不然' với '要不' đều có nghĩa tương tự nhưng '要不然' mang tính giả định mạnh hơn.",
+  "moi": "Đặt 要不然 ở vế đầu như 如果. Nó mở đầu vế sau: 快走吧，要不然就迟到了. '要不' là dạng ngắn, hay dùng để gợi ý (要不我们走吧 = hay là mình đi thôi).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ viết hỏng",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "不得了",
+  "truong": "structure",
+  "cu": "不得了 + 了 / 形容词 + 不得了",
+  "moi": "(真) 不得了 (了)｜Tính từ / động từ tâm lý + 得 + 不得了",
+  "loai": "cau-truc",
+  "lyDo": "thiếu 得, công thức cũ không viết được câu",
+  "muc": "B",
+  "nguon": [
+   "T:zh057"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "再加上",
+  "truong": "examples[1].pronunciation",
+  "cu": "Tā zhōngwén shuō de hǎo, zàijiāshàng hěn yǒu nàixīn, hěn duō rén dōu xǐhuan tā.",
+  "moi": "Tā Zhōngwén shuō de hǎo, zàijiāshàng hěn yǒu nàixīn, hěn duō rén dōu xǐhuan tā.",
+  "loai": "phien-am",
+  "lyDo": "tên ngôn ngữ, tên nước viết hoa",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "甚至",
+  "truong": "examples[0].pronunciation",
+  "cu": "Tā shènzhì bù huì xiě zìjǐ de míngzì.",
+  "moi": "Tā shènzhì bù huì xiě zìjǐ de míngzi.",
+  "loai": "phien-am",
+  "lyDo": "名字 đọc míngzi (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "倒是",
+  "truong": "examples[0].meaningVi",
+  "cu": "Tưởng dễ lắm, làm ra thì đáng ngạc nhiên là khó đấy.",
+  "moi": "Cứ tưởng dễ lắm, bắt tay vào làm mới thấy khá khó.",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ khó hiểu",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "倒是",
+  "truong": "examples[1].meaningVi",
+  "cu": "Giá không rẻ, nhưng đồ thì ngược lại khá tốt.",
+  "moi": "Giá không rẻ, nhưng được cái đồ khá tốt.",
+  "loai": "nghia",
+  "lyDo": "\"ngược lại khá tốt\" không tự nhiên",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "其实",
+  "truong": "examples[0].pronunciation",
+  "cu": "Qíshí, shìqíng méiyǒu nàme jiǎndān.",
+  "moi": "Qíshí, shìqing méiyǒu nàme jiǎndān.",
+  "loai": "phien-am",
+  "lyDo": "事情 đọc shìqing (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "自从",
+  "truong": "structure",
+  "cu": "自从 + Thời gian/Điểm bắt đầu + V/N",
+  "moi": "自从 + mốc thời gian / câu + (以后 / 以来)，+ câu chính",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ không cho thấy có hai vế",
+  "muc": "B",
+  "nguon": [
+   "M:自從"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "自从",
+  "truong": "examples[1].meaningVi",
+  "cu": "Từ khi chúng tôi nhận biết nhau, quan hệ vẫn luôn tốt.",
+  "moi": "Từ khi chúng tôi quen nhau, quan hệ vẫn luôn tốt.",
+  "loai": "nghia",
+  "lyDo": "认识 ở đây là quen",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "不但...而且... — Không những... mà còn...",
+  "truong": "explanation",
+  "cu": "Cấu trúc liên quan mạo từ “không những... mà còn...” dùng để liên kết hai mệnh đề, trong đó mệnh đề sau còn nhấn mạnh hơn hoặc bổ sung thêm thông tin.",
+  "moi": "Cặp liên từ “không những... mà còn...” dùng để liên kết hai mệnh đề, trong đó mệnh đề sau còn nhấn mạnh hơn hoặc bổ sung thêm thông tin.",
+  "loai": "giai-thich",
+  "lyDo": "tiếng Trung không có mạo từ",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "无论...都.../无论...也... — Bất kể...đều...",
+  "truong": "structure",
+  "cu": "无论 + Điều kiện，都/也 + Kết quả",
+  "moi": "无论 + từ hỏi (谁, 什么, 多...) / dạng lựa chọn (好不好, A 还是 B)，(chủ ngữ) + 都/也 + kết quả",
+  "loai": "cau-truc",
+  "lyDo": "thiếu điều kiện bắt buộc sau 无论",
+  "muc": "B",
+  "nguon": [
+   "T:zh071"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "简直 — Đúng là, hoàn toàn, không thể tin được",
+  "truong": "structure",
+  "cu": "简直 + Động từ/Tính từ/整个句子",
+  "moi": "简直 + động từ / tính từ｜简直 + 像 / 是 + danh từ",
+  "loai": "dien-dat",
+  "lyDo": "lẫn chữ Trung trong công thức",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "简直 — Đúng là, hoàn toàn, không thể tin được",
+  "truong": "explanation",
+  "cu": "Trạng từ phó từ “简直” dùng để nhấn mạnh mức độ cao một cách cực đoan, thường kèm theo cảm xúc ngạc nhiên hoặc không thể tin nổi. Tương đương với “hoàn toàn, đúng là, chẳng khác gì”.",
+  "moi": "Phó từ “简直” dùng để nhấn mạnh mức độ cao một cách cực đoan, thường kèm theo cảm xúc ngạc nhiên hoặc không thể tin nổi. Tương đương với “hoàn toàn, đúng là, chẳng khác gì”.",
+  "loai": "dien-dat",
+  "lyDo": "lặp thuật ngữ",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "难怪 — Đâu có gì lạ, không có gì ngạc nhiên",
+  "truong": "explanation",
+  "cu": "Phó từ “难怪” dùng để diễn tả việc hiểu ra nguyên nhân của một sự việc, mang nghĩa “đâu có gì lạ”, “không có gì ngạc nhiên”, “hóa ra là”. Thường đi kèm với “原来” để giải thích nguyên nhân.",
+  "moi": "Phó từ “难怪” dùng để diễn tả việc hiểu ra nguyên nhân của một sự việc, mang nghĩa “đâu có gì lạ”, “không có gì ngạc nhiên”, “thảo nào”. Thường đi kèm với “原来” để giải thích nguyên nhân.",
+  "loai": "giai-thich",
+  "lyDo": "\"hoá ra là\" là 原来",
+  "muc": "B",
+  "nguon": [
+   "M:難怪",
+   "D:难怪"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "难怪 — Đâu có gì lạ, không có gì ngạc nhiên",
+  "truong": "examples[0].meaningVi",
+  "cu": "Đâu có gì lạ anh ấy hôm nay không đến, hóa ra là bị ốm.",
+  "moi": "Thảo nào hôm nay anh ấy không đến, hóa ra là bị ốm.",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ sai ngữ pháp",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "难怪 — Đâu có gì lạ, không có gì ngạc nhiên",
+  "truong": "examples[1].meaningVi",
+  "cu": "Đồ ở đây rẻ thế này, đâu có gì lạ sao đông người thế.",
+  "moi": "Đồ ở đây rẻ thế này, thảo nào đông người thế.",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ lủng củng",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "难怪 — Đâu có gì lạ, không có gì ngạc nhiên",
+  "truong": "comparedWith",
+  "cu": "So sánh với “怪不得” — cả hai đều có nghĩa \"đâu có gì lạ\" nhưng “怪不得” còn mang nghĩa miễn cưỡng thừa nhận, còn “难怪” thiên về hiểu ra lý do.",
+  "moi": "“怪不得” cùng nghĩa, thay nhau được. Riêng “难怪” còn làm vị ngữ: 这也难怪 (chuyện này cũng khó trách).",
+  "loai": "so-sanh",
+  "lyDo": "\"miễn cưỡng thừa nhận\" không phải nghĩa của 怪不得",
+  "muc": "B",
+  "nguon": [
+   "M:怪不得",
+   "D:怪不得"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "偏偏 — Ai biết, ngặt nỗi, cố tình",
+  "truong": "examples[1].meaningVi",
+  "cu": "Mọi người đều không thích anh ấy, cố tình anh ấy lại muốn làm lớp trưởng.",
+  "moi": "Mọi người đều không thích anh ấy, thế mà anh ấy cứ muốn làm lớp trưởng.",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ sai ngữ pháp",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "除非...不.../除非...才... — Trừ phi...không.../Trừ phi...mới...",
+  "truong": "structure",
+  "cu": "除非 + Điều kiện + 不/才 + Kết quả",
+  "moi": "除非 + điều kiện，(chủ ngữ) + 才 + kết quả｜除非 + điều kiện，(chủ ngữ) + 不 / 不会 + kết quả",
+  "loai": "cau-truc",
+  "lyDo": "tách rõ hai mẫu ngược nghĩa nhau",
+  "muc": "B",
+  "nguon": [
+   "M:除非"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "除非...不.../除非...才... — Trừ phi...không.../Trừ phi...mới...",
+  "truong": "explanation",
+  "cu": "Đây là biến thể khác của cấu trúc “除非...否则...”, dùng để nhấn mạnh điều kiện cần thiết duy nhất. “才” diễn tả điều kiện đủ để xảy ra, “不” diễn tả điều kiện không thỏa mãn.",
+  "moi": "Đây là biến thể khác của cấu trúc “除非...否则...”, dùng để nhấn mạnh điều kiện cần thiết duy nhất. Với “才”: có điều kiện đó thì kết quả MỚI xảy ra. Với “不”: nếu không có điều kiện đó thì kết quả không xảy ra.",
+  "loai": "giai-thich",
+  "lyDo": "除非 nêu điều kiện cần, không phải điều kiện đủ",
+  "muc": "B",
+  "nguon": [
+   "M:除非"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "除非...不.../除非...才... — Trừ phi...không.../Trừ phi...mới...",
+  "truong": "examples[0].sentence",
+  "cu": "除非你自己想改变，否则没有人能帮你。",
+  "moi": "除非他来道歉，我不会原谅他。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ dùng 否则, thuộc mục khác",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "除非...不.../除非...才... — Trừ phi...không.../Trừ phi...mới...",
+  "truong": "examples[0].pronunciation",
+  "cu": "Chúfēi nǐ zìjǐ xiǎng gǎibiàn, fǒuzé méiyǒu rén néng bāng nǐ.",
+  "moi": "Chúfēi tā lái dàoqiàn, wǒ bú huì yuánliàng tā.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "除非...不.../除非...才... — Trừ phi...không.../Trừ phi...mới...",
+  "truong": "examples[0].meaningVi",
+  "cu": "Trừ phi chính bạn muốn thay đổi, nếu không thì không ai giúp được bạn.",
+  "moi": "Trừ phi anh ấy đến xin lỗi, tôi sẽ không tha thứ cho anh ấy.",
+  "loai": "nghia",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK5",
+  "title": "除非...不.../除非...才... — Trừ phi...không.../Trừ phi...mới...",
+  "truong": "commonMistakes",
+  "cu": "Quên dùng “才” khi cần diễn tả điều kiện đủ — phải nhớ rằng “除非...才...” nhấn mạnh sự cần thiết phải có điều kiện.",
+  "moi": "Lẫn “才” với “不”: 除非下雨，我们才取消 (mưa mới hủy) và 除非下雨，我们不取消 (không mưa thì không hủy) cùng một ý. Điều sau 除非 là điều kiện CẦN.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "không phải điều kiện đủ",
+  "muc": "B",
+  "nguon": [
+   "M:除非"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "哪怕...也... — Dù...cũng..., Cho dù...cũng...",
+  "truong": "structure",
+  "cu": "哪怕 + S + 也/都 + V",
+  "moi": "哪怕 + giả định，S + 也/都 + V",
+  "loai": "cau-truc",
+  "lyDo": "thiếu vế giả định",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "哪怕...也... — Dù...cũng..., Cho dù...cũng...",
+  "truong": "explanation",
+  "cu": "Cấu trúc nhượng bộ, diễn tả giả định một tình huống bất lợi nhưng kết quả vẫn không thay đổi. Tương tự '无论' nhưng mang nghĩa mạnh hơn, nhấn mạnh sự cố chấp.",
+  "moi": "Cấu trúc nhượng bộ, diễn tả giả định một tình huống bất lợi nhưng kết quả vẫn không thay đổi. Gần với '即使' nhưng khẩu ngữ hơn, hay nêu trường hợp cực đoan.",
+  "loai": "giai-thich",
+  "lyDo": "哪怕 không cùng loại với 无论 (无论 phải có từ hỏi)",
+  "muc": "B",
+  "nguon": [
+   "M:哪怕",
+   "T:zh071"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "哪怕...也... — Dù...cũng..., Cho dù...cũng...",
+  "truong": "examples[0].pronunciation",
+  "cu": "nǎipà tiān xià yǔ, wǒ yě yào qù.",
+  "moi": "Nǎpà tiān xià yǔ, wǒ yě yào qù.",
+  "loai": "phien-am",
+  "lyDo": "哪怕 đọc nǎpà",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "哪怕...也... — Dù...cũng..., Cho dù...cũng...",
+  "truong": "examples[1].pronunciation",
+  "cu": "nǎipà zài nán, wǒ yě bù huì fàngqì.",
+  "moi": "Nǎpà zài nán, wǒ yě bù huì fàngqì.",
+  "loai": "phien-am",
+  "lyDo": "哪怕 đọc nǎpà",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "宁可...也不... — Thà...còn hơn..., Thà...cũng không...",
+  "truong": "structure",
+  "cu": "宁可 + A/结果 + 也不 + B/行为",
+  "moi": "宁可 + phương án A，也不 + phương án B",
+  "loai": "dien-dat",
+  "lyDo": "lẫn chữ Trung trong công thức",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "宁可...也不... — Thà...còn hơn..., Thà...cũng không...",
+  "truong": "examples[0].pronunciation",
+  "cu": "tā níngkě zìjǐ chīkuī, yě bù yuànyì máfan biéren.",
+  "moi": "tā nìngkě zìjǐ chīkuī, yě bù yuànyì máfan biéren.",
+  "loai": "phien-am",
+  "lyDo": "宁 trong 宁可 đọc thanh 4",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "宁可...也不... — Thà...còn hơn..., Thà...cũng không...",
+  "truong": "examples[1].pronunciation",
+  "cu": "níngkě fàngqì, yě bù chūmài péngyou.",
+  "moi": "nìngkě fàngqì, yě bù chūmài péngyou.",
+  "loai": "phien-am",
+  "lyDo": "宁 trong 宁可 đọc thanh 4",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "以...为... — Lấy...làm..., Coi...như...",
+  "truong": "comparedWith",
+  "cu": "把...当... cũng diễn tả coi cái gì là cái gì nhưng mang tính thực dụng hơn, còn 以...为... trang trọng và văn hoa hơn.",
+  "moi": "把...当... cũng diễn tả coi cái gì là cái gì nhưng thông dụng hơn, hay dùng khi nói, còn 以...为... trang trọng và văn hoa hơn.",
+  "loai": "so-sanh",
+  "lyDo": "\"thực dụng\" sai nghĩa",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "然后... — Sau đó..., Rồi thì...",
+  "truong": "structure",
+  "cu": "S1 + 后 + S2",
+  "moi": "S1，然后 + S2",
+  "loai": "cau-truc",
+  "lyDo": "ghi sai từ",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "何况... — Huống chi..., Nói gì đến...",
+  "truong": "examples[0].pronunciation",
+  "cu": "",
+  "moi": "Zhè diǎn xiǎoshì tā dōu bù kěn bāng, hékuàng dàshì ne?",
+  "loai": "phien-am",
+  "lyDo": "phiên âm bị bỏ trống",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "何况... — Huống chi..., Nói gì đến...",
+  "truong": "commonMistakes",
+  "cu": "Phải có câu đối chiếu trước đó. 常与 '况且' 混用，但何况 mang tính hỏi tu từ mạnh hơn.",
+  "moi": "Phải có câu đối chiếu trước đó, thường có 都 / 连...都. Hay lẫn với '况且': 况且 chỉ thêm lý do, không có ý so mức độ.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "nửa câu còn nguyên tiếng Trung",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "何况... — Huống chi..., Nói gì đến...",
+  "truong": "examples[1].pronunciation",
+  "cu": "dàxuéshēng dōu kǎo bù guò, hékuàng wǒmen zhèxiē chūxuézhě.",
+  "moi": "dàxuésheng dōu kǎo bù guò, hékuàng wǒmen zhèxiē chūxuézhě.",
+  "loai": "phien-am",
+  "lyDo": "学生 đọc xuésheng (âm sau đọc nhẹ)",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "只要...就... — Chỉ cần...thì...",
+  "truong": "explanation",
+  "cu": "Diễn tả điều kiện đủ để đạt kết quả. Miễn là S1 được thỏa mãn thì S2 sẽ xảy ra. Nhấn mạnh điều kiện cần thiết duy nhất, không đề cập các điều kiện khác.",
+  "moi": "Diễn tả điều kiện đủ để đạt kết quả. Miễn là S1 được thỏa mãn thì S2 sẽ xảy ra. Có điều kiện này là đủ; không có nghĩa là không còn cách nào khác. Điều kiện duy nhất phải dùng 只有...才....",
+  "loai": "giai-thich",
+  "lyDo": "只要 là điều kiện đủ, lời cũ mô tả 只有",
+  "muc": "B",
+  "nguon": [
+   "T:zh071"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "与其...不如... — So với...thì...hơn",
+  "truong": "examples[0].meaningVi",
+  "cu": "So với than vãn thì nghĩ cách giải quyết vấn đề hơn.",
+  "moi": "Thay vì than vãn, chi bằng nghĩ cách giải quyết vấn đề.",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ sai ngữ pháp",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "与其...不如... — So với...thì...hơn",
+  "truong": "examples[1].meaningVi",
+  "cu": "So với ngồi chờ chết thì chủ động tấn công hơn.",
+  "moi": "Thay vì ngồi chờ chết, chi bằng chủ động ra tay.",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ sai ngữ pháp",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "充其量",
+  "truong": "structure",
+  "cu": "充其量 + S + V/A",
+  "moi": "充其量 + (也就是 / 只 / 不过) + mức tối đa",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ không cho thấy cách dùng",
+  "muc": "B",
+  "nguon": [
+   "M:充其量"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "权当",
+  "truong": "structure",
+  "cu": "权当 + N + là + N / 权当...了",
+  "moi": "权当 + (是) + danh từ / cụm động từ + (了)",
+  "loai": "cau-truc",
+  "lyDo": "lẫn chữ Việt trong công thức",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "一举",
+  "truong": "explanation",
+  "cu": "Phó từ chỉ một lần hành động mà đạt được nhiều kết quả, nghĩa là 'một mạch', 'một lần'. Thường dùng trong các thành ngữ như 一举两得 (một mũi tên trúng hai đích), 一举成名 (nổi danh trong một lần).",
+  "moi": "Phó từ chỉ một lần hành động mà đạt được nhiều kết quả, nghĩa là 'chỉ một lần hành động', 'một mẻ'. Thường dùng trong các thành ngữ như 一举两得 (một mũi tên trúng hai đích), 一举成名 (nổi danh trong một lần).",
+  "loai": "giai-thich",
+  "lyDo": "\"một mạch\" là liên tục, khác nghĩa",
+  "muc": "B",
+  "nguon": [
+   "M:一舉"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "乃至",
+  "truong": "explanation",
+  "cu": "Liên từ/giới từ chỉ mức cực đại, nghĩa là 'cho đến tận', 'kể cả', 'thậm chí là'. Dùng để nói đến một mức độ cao nhất hoặc một phạm vi rộng nhất, mang tính văn vẻ và trang trọng.",
+  "moi": "Liên từ nối phần cuối và cũng là phần rộng nhất, cao nhất, nghĩa là 'cho đến tận', 'kể cả', 'thậm chí là'. Dùng để nói đến một mức độ cao nhất hoặc một phạm vi rộng nhất, mang tính văn vẻ và trang trọng.",
+  "loai": "giai-thich",
+  "lyDo": "乃至 là liên từ",
+  "muc": "B",
+  "nguon": [
+   "M:乃至"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "乃至",
+  "truong": "examples[0].meaningVi",
+  "cu": "Hoạt động này thu hút sự quan tâm của cả nước, kể cả là cả thế giới.",
+  "moi": "Hoạt động này thu hút sự quan tâm của cả nước, thậm chí cả thế giới.",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ lủng củng",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "不失为",
+  "truong": "structure",
+  "cu": "不失为 + 一 + MĐ + 好 + N",
+  "moi": "不失为 + 一 + lượng từ + (định ngữ) + danh từ",
+  "loai": "cau-truc",
+  "lyDo": "\"MĐ + 好\" không viết được câu",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "不失为",
+  "truong": "examples[0].sentence",
+  "cu": "这本教材不失为一部学习中文的好材料。",
+  "moi": "这本教材不失为一份学习中文的好材料。",
+  "loai": "vi-du",
+  "lyDo": "lượng từ của 材料 là 份, không phải 部",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "不失为",
+  "truong": "examples[0].pronunciation",
+  "cu": "Zhè běn jiàocái bùshīwéi yī bù xuéxí Zhōngwén de hǎo cáiliào.",
+  "moi": "Zhè běn jiàocái bùshīwéi yí fèn xuéxí Zhōngwén de hǎo cáiliào.",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "不失为",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường hiểu nhầm 不失为 là 'không nên làm'. Thực ra nó mang nghĩa tích cực, nghĩa là 'cũng có thể coi là (tốt)'. Cần chú ý ngữ cảnh và intonation để hiểu đúng.",
+  "moi": "Học sinh thường hiểu nhầm 不失为 là 'không nên làm'. Thực ra nó mang nghĩa tích cực, nghĩa là 'cũng có thể coi là (tốt)'. 失为 là \"mất đi tư cách là\", thêm 不 thành \"vẫn đáng là\".",
+  "loai": "dien-dat",
+  "lyDo": "sót chữ tiếng Anh, không giúp hiểu",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "不失为",
+  "truong": "examples[1].pronunciation",
+  "cu": "Zhè zhǒng zuòfǎ bùshīwéi yī zhǒng yǒuxiào de jiějué fāngàn.",
+  "moi": "Zhè zhǒng zuòfǎ bùshīwéi yī zhǒng yǒuxiào de jiějué fāng'àn.",
+  "loai": "phien-am",
+  "lyDo": "方案 cần dấu cách âm, nếu không sẽ đọc thành fān-gàn",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "不乏",
+  "truong": "structure",
+  "cu": "不乏 + N / 不乏 + V + N",
+  "moi": "不乏 + danh từ (có thể kèm định ngữ)",
+  "loai": "cau-truc",
+  "lyDo": "sau 不乏 là danh từ; 有真才实学的 trong ví dụ là định ngữ của 专家",
+  "muc": "B",
+  "nguon": [
+   "M:不乏"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "不乏",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường dùng 不乏 như một cấu trúc phủ định. Thực ra 不乏 là khẳng định, nghĩa là 'có nhiều', phủ định trong 不乏 chỉ là phủ định bộ phận không phủ định toàn bộ.",
+  "moi": "Học sinh thường dùng 不乏 như một cấu trúc phủ định. 乏 là 'thiếu', nên 不乏 là 'không thiếu', tức là có khá nhiều. Dùng cho nhóm người, vật, ví dụ; không dùng cho một cá thể.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "giải thích \"phủ định bộ phận\" sai",
+  "muc": "B",
+  "nguon": [
+   "M:不乏"
+  ]
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "在…之际 — vào lúc, nhân dịp…",
+  "truong": "examples[1].pronunciation",
+  "cu": "Zài xiàngmù jíjiāng qǐdòng zhī jì, tuánduì réng zài tiáozhěng yùsuàn fāngàn.",
+  "moi": "Zài xiàngmù jíjiāng qǐdòng zhī jì, tuánduì réng zài tiáozhěng yùsuàn fāng'àn.",
+  "loai": "phien-am",
+  "lyDo": "方案 cần dấu cách âm, nếu không sẽ đọc thành fān-gàn",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "看似…实则… — nhìn có vẻ… nhưng thực ra…",
+  "truong": "examples[0].pronunciation",
+  "cu": "Zhège fāngàn kànsì jiéshěng chéngběn, shízé huì zēngjiā hòuqī wéihù de fùdān.",
+  "moi": "Zhège fāng'àn kànsì jiéshěng chéngběn, shízé huì zēngjiā hòuqī wéihù de fùdān.",
+  "loai": "phien-am",
+  "lyDo": "方案 cần dấu cách âm, nếu không sẽ đọc thành fān-gàn",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "动辄 — hễ là, thường xuyên là đã…",
+  "truong": "examples[1].meaningVi",
+  "cu": "Không thể chỉ vì một lỗi nhỏ mà hễ là phủ nhận năng lực của một người.",
+  "moi": "Không thể chỉ vì một lỗi nhỏ mà động tí là phủ nhận năng lực của một người.",
+  "loai": "nghia",
+  "lyDo": "câu Việt cũ sai ngữ pháp",
+  "muc": "B",
+  "canCu": "theo-bai"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "为……所…… — Câu bị động trang trọng",
+  "truong": "examples[0].pronunciation",
+  "cu": "Zhè xiàng jiélùn wèi hòuxù shíyàn suǒ zhèngshí.",
+  "moi": "Zhè xiàng jiélùn wéi hòuxù shíyàn suǒ zhèngshí.",
+  "loai": "phien-am",
+  "lyDo": "为...所... đọc wéi",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK6",
+  "title": "为……所…… — Câu bị động trang trọng",
+  "truong": "examples[1].pronunciation",
+  "cu": "Tā de gòngxiàn bù yīng wèi yīshí de zhēngyì suǒ yǎngài.",
+  "moi": "Tā de gòngxiàn bù yīng wéi yīshí de zhēngyì suǒ yǎngài.",
+  "loai": "phien-am",
+  "lyDo": "为...所... đọc wéi",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK2",
+  "title": "正在／在…(呢) — đang làm gì",
+  "truong": "commonMistakes",
+  "cu": "❌ 我正在去学校 mỗi ngày (thói quen không dùng 正在) → ✅ 我每天去学校",
+  "moi": "❌ 我每天正在去学校 (thói quen không dùng 正在) → ✅ 我每天去学校",
+  "loai": "dien-dat",
+  "lyDo": "lẫn chữ Việt trong câu mẫu",
+  "muc": "A",
+  "canCu": "kiem-duoc"
+ },
+ {
+  "nn": "zh",
+  "level": "HSK3",
+  "title": "因为…所以… — vì… nên…",
+  "truong": "commonMistakes",
+  "cu": "❌ Chỉ chép nửa cặp khi cần cả câu dài dễ lạc: nhớ 因为 đi với 所以, KHÔNG đi với 但是",
+  "moi": "❌ 因为下雨，但是我没去 → ✅ 因为下雨，所以我没去 (因为 đi với 所以, KHÔNG đi với 但是)",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ khó hiểu, thiếu câu sai đúng",
+  "muc": "B",
+  "canCu": "theo-bai"
+ }
+]

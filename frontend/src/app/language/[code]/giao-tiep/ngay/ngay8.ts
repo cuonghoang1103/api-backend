@@ -477,8 +477,8 @@ export const NGAY_8: Lesson[] = [
         title: 'Người Việt hay nói sai — 8 lỗi thật',
         items: [
           '~~In my room have a big window.~~ → **There\'s a big window in my room.** Dịch thẳng chữ "có" thành "have" là lỗi số một. Phòng không "sở hữu" cửa sổ; ở đó **có** cửa sổ.',
-          '~~Have any shops near here?~~ → **Are there any shops near here?** Câu hỏi "có… không" về một nơi luôn bắt đầu bằng **Is there / Are there**.',
-          '~~The tap is leak.~~ / ~~The tap leak water.~~ → **The tap is leaking.** Sau is / are phải là **V-ing**. leak đã có nghĩa là rò nước, không cần thêm "water".',
+          '~~Have any shops near here?~~ → **Are there any shops near here?** Hỏi một nơi "có… không" thì bắt đầu bằng **Is there / Are there**.',
+          '~~The tap is leak.~~ / ~~The tap leak water.~~ → **The tap is leaking.** Sau is / are không để động từ dạng gốc; việc đang xảy ra thì dùng **V-ing**. leak đã có nghĩa là rò nước, không cần thêm "water".',
           '~~The aircon doesn\'t cold.~~ → **The aircon isn\'t working / isn\'t cooling.** "cold" là tính từ, không làm động từ được.',
           '~~Open the heating. Close the light.~~ → **Turn on the heating. Turn off the light.** Thiết bị điện dùng **turn on / turn off** (hoặc switch on / off). open / close chỉ dùng cho cửa, cửa sổ, hộp.',
           '~~The light is die.~~ / ~~The light is broken~~ (chỉ hết bóng) → **The bulb has gone. / The light isn\'t working.** "broken" nghe như vỡ, gãy.',

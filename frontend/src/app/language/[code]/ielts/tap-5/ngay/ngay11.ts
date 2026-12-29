@@ -147,7 +147,7 @@ export const NGAY_11: Lesson[] = [
           "**Sai thì:** ~~I didn't revise, but I should.~~ → …but I **should have**. “I should” = bây giờ / sắp tới nên làm; “I should have” = lẽ ra đã nên làm.",
           "**Thừa động từ sau wh-:** ~~I can't remember who was.~~ ~~Nobody told us why is.~~ → …who. · …why.",
           "**Thừa to sau would rather / had better:** ~~I'd rather not to.~~ → I'd rather **not**. Nhưng: I decided **not to**. · I'd prefer **not to**.",
-          "**if any / if ever** chỉ đi với từ mang nghĩa ít / hiếm (few, little, hardly any, seldom, rarely). ~~Many people, if any, …~~ là vô nghĩa.",
+          "**if any / if ever** đi với từ mang nghĩa ít / hiếm (few, little, hardly any, seldom, rarely), hoặc với câu hỏi: What effect, **if any**, did it have? (Nó có tác động gì không, nếu có?) ~~Many people, if any, …~~ là vô nghĩa.",
         ],
       },
       { t: "rule", formula: "…V + who / why / where  ·  should / might / must + have (+ been)  ·  meant to / not to  ·  few…, if any,  ·  rarely, if ever,", vi: "Giữ đúng một “cái móc” (từ hỏi, have, to, if any) rồi dừng. Việc quá khứ thì móc phải có have." },
@@ -288,7 +288,7 @@ export const NGAY_11: Lesson[] = [
         t: "note", title: "⚠️ Ba chỗ dễ trượt",
         items: [
           "**I'd have thought** = I **would** have thought (không phải I had). Sau nó là **would + V** hoặc quá khứ: ~~I'd have thought the bus will come.~~ → …would come.",
-          "**can't have + V3** (chắc chắn không) đối với **must have + V3** (chắc chắn có). Không có ~~mustn't have~~ với nghĩa suy đoán.",
+          "**can't have + V3** (chắc chắn không) đối với **must have + V3** (chắc chắn có). Để đoán “chắc chắn không”, đừng dùng mustn't have: tiếng Anh–Anh nói **can't have** (người Mỹ có nói must not have).",
           "Đừng mở MỌI câu Part 3 bằng “You'd think…”. Mỗi lượt Part 3 (4–5 câu hỏi) dùng mỗi khung một lần.",
         ],
       },

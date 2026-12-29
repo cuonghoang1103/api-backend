@@ -21,7 +21,7 @@
       ] },
     { "ai": "D", "t": "Not too busy. What's up?", "v": "Không bận lắm. Có chuyện gì thế?" },
     { "ai": "A", "t": "I'm trying to merge my branch, and Git says there's a merge conflict. I've been stuck for about an hour.", "v": "Em đang cố merge nhánh của em, mà Git báo có merge conflict. Em kẹt khoảng một tiếng rồi.",
-      "np": [{ "mau": "have been + tính từ + for + thời gian", "giai": "Hiện tại hoàn thành với \"be\": trạng thái bắt đầu trong quá khứ và vẫn kéo dài tới giờ. \"I've been stuck for an hour\" = em kẹt từ một tiếng trước tới giờ.", "vd": "She's been sick since Monday.", "vdV": "Cô ấy ốm từ thứ Hai tới giờ." }],
+      "np": [{ "mau": "have been + tính từ + for + thời gian", "giai": "Hiện tại hoàn thành với \"be\": trạng thái bắt đầu trong quá khứ và vẫn kéo dài tới giờ. \"I've been stuck for an hour\" = em kẹt từ một tiếng trước tới giờ.", "vd": "She's been sick for three days.", "vdV": "Cô ấy ốm ba ngày nay rồi." }],
       "khac": [
         { "kieu": "mềm mỏng", "t": "I think I've messed something up with my branch. Could you take a look?", "v": "Hình như em làm rối nhánh của em rồi. Anh xem giúp em được không?" }
       ] },

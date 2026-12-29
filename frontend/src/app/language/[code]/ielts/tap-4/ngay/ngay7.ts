@@ -31,7 +31,7 @@ export const NGAY_7: Lesson[] = [
           "**Đảo ngữ** (inversion) = đưa trợ động từ lên **trước chủ ngữ** như trong câu hỏi, sau một cụm phủ định / giới hạn đứng đầu câu: **Rarely do** governments admit… ; hoặc thay if: **Had** the law **been** passed earlier, … (nối Tập 3 Ngày 15).",
           "Cả hai là công cụ **nhấn mạnh** — cùng một ý, nhưng người đọc biết ngay đâu là điểm chính. Band 7 GRA đòi “a variety of complex structures” và “frequent error-free sentences”: một câu chẻ + một câu đảo ngữ **đúng** trong bài là đủ; ba bốn câu là thừa.",
           "Ôn kèm **giới từ phụ thuộc** (depend on, result in, contribute to — Tập 2 Ngày 3, Tập 3 Ngày 9): khi chẻ câu, giới từ phải đi theo — It is **on** public funding **that** these schools depend.",
-          "Lỗi band 6.5 hay gặp nhất: ~~Not only it reduces costs~~ (quên đảo) · ~~Only when did the war end, people returned~~ (đảo nhầm mệnh đề) · ~~What we need are more time~~ · ~~The reason is because~~.",
+          "Lỗi band 6.5 hay gặp nhất: ~~Not only it reduces costs~~ (quên đảo) · ~~Only when did the war end, people returned~~ (đảo nhầm mệnh đề) · ~~What we need are more time~~ · viết “The reason is because” (chỉ hợp văn nói).",
           "Tiêu chí được đẩy: **GRA** (Writing + Speaking) và **CC** — câu chẻ còn là cách chuyển ý tự nhiên khi nói: What worries me most is…",
         ],
       },
@@ -216,7 +216,7 @@ export const NGAY_7: Lesson[] = [
         title: "⚠️ Người Việt hay sai với Wh-cleft",
         items: [
           "~~What we need are more time.~~ → What we need **is** more time. Mệnh đề What làm chủ ngữ ⇒ động từ **số ít** (Tập 3 Ngày 23). Khi danh từ sau là số nhiều (What we need **is / are** more teachers), cả hai đều gặp; trong bài thi chọn **is** cho an toàn.",
-          "~~The reason is because prices rose.~~ → The reason is **that** prices rose. Đã có reason thì không thêm because (thừa nghĩa). Hoặc bỏ reason: **This is because** prices rose.",
+          "“The reason is **because** prices rose” không sai hẳn: người bản ngữ nói vậy rất nhiều. Nhưng nhiều sách và giám khảo coi là thừa nghĩa, nên bài viết hãy dùng: The reason is **that** prices rose, hoặc **This is because** prices rose. (Lý do là giá tăng.)",
           "~~What the council did was built a new road.~~ → …was **build** / **to build**… Sau is / was là **nguyên mẫu**, không chia thì lần nữa.",
           "What happened was the price increased sharply — bỏ that thì chấp nhận được khi nói; khi viết thêm **that** cho rõ: What happened was **that** the price…",
           "~~All what we need is money.~~ → **All (that)** we need… hoặc **What** we need… Không ghép all + what.",
@@ -233,7 +233,7 @@ export const NGAY_7: Lesson[] = [
           { title: "X is what…", items: ["Phần nhấn ở đầu, nhẹ hơn It-cleft", "Hợp: câu **chốt** đoạn, nối với ý vừa nói", "**This** is what makes the policy unfair."] },
         ],
       },
-      { t: "rule", formula: "What + S + V + is + N / that-clause  ·  What + S + do + is + (to) V  ·  All (that) + S + V + is…  ·  The reason (why)… is that…", vi: "Mệnh đề What / All / The reason làm chủ ngữ ⇒ is / was số ít; sau The reason is dùng that, không dùng because." },
+      { t: "rule", formula: "What + S + V + is + N / that-clause  ·  What + S + do + is + (to) V  ·  All (that) + S + V + is…  ·  The reason (why)… is that…", vi: "Mệnh đề What / All / The reason làm chủ ngữ ⇒ is / was số ít; sau The reason is, bài viết dùng that (because chỉ hợp văn nói)." },
       {
         t: "quiz",
         id: "t4d7-wh-cleft-dich",
@@ -243,7 +243,7 @@ export const NGAY_7: Lesson[] = [
         items: [
           { q: "Thứ người trẻ cần là kinh nghiệm, không phải thêm một tấm bằng nữa.", answers: ["What young people need is experience, not another degree.", "What young people need is experience, not one more degree.", "What young people need is experience rather than another degree.", "What young people need is experience, rather than another degree."], hint: "What young people need is…" },
           { q: "Việc công ty đã làm là cắt giảm lương thay vì cắt giảm việc làm.", answers: ["What the company did was cut wages instead of cutting jobs.", "What the company did was to cut wages instead of cutting jobs.", "What the company did was cut salaries instead of cutting jobs.", "What the company did was cut wages rather than cut jobs.", "What the company did was cut wages rather than jobs.", "What the company did was to cut wages rather than jobs.", "What the company did was cut wages instead of jobs."], hint: "What the company did was (to) cut…" },
-          { q: "Lý do nhiều người rời nông thôn là vì ở đó có ít việc làm.", answers: ["The reason why many people leave the countryside is that there are few jobs there.", "The reason many people leave the countryside is that there are few jobs there.", "The reason why many people leave rural areas is that there are few jobs there.", "The reason many people leave rural areas is that there are few jobs there.", "The reason why many people leave the countryside is that few jobs are available there."], hint: "The reason why… is that… (không because)" },
+          { q: "Lý do nhiều người rời nông thôn là vì ở đó có ít việc làm.", answers: ["The reason why many people leave the countryside is that there are few jobs there.", "The reason many people leave the countryside is that there are few jobs there.", "The reason why many people leave rural areas is that there are few jobs there.", "The reason many people leave rural areas is that there are few jobs there.", "The reason why many people leave the countryside is that few jobs are available there.", "The reason why many people leave the countryside is because there are few jobs there.", "The reason many people leave the countryside is because there are few jobs there."], hint: "The reason why… is that… (because hợp văn nói; bài viết nên dùng that)" },
           { q: "Điều làm tôi ngạc nhiên là rất ít người phàn nàn.", answers: ["What surprised me was that very few people complained.", "What surprised me was that so few people complained.", "What surprised me is that very few people complained.", "What surprised me was how few people complained.", "The thing that surprised me was that very few people complained."], hint: "What surprised me was that…" },
           { q: "Thứ duy nhất chính sách này làm được là làm giá tăng.", answers: ["All this policy did was raise prices.", "All that this policy did was raise prices.", "All this policy did was to raise prices.", "All this policy did was increase prices.", "All this policy did was push up prices.", "All this policy has done is raise prices.", "All this policy has done is increase prices."], hint: "All (that) this policy did was + V" },
         ],
@@ -253,7 +253,7 @@ export const NGAY_7: Lesson[] = [
       { t: "h", text: "4. do / does / did nhấn mạnh — “quả thật là có”" },
       {
         t: "p",
-        text: "Trong câu **khẳng định**, thêm ==do / does / did== trước động từ nguyên mẫu để nhấn rằng điều đó **có thật** — thường là sau khi vừa nhượng bộ hoặc khi phản bác người cho là không. Khi nói, **do** được đọc mạnh. Chỉ dùng với hiện tại đơn và quá khứ đơn; các thì khác đã có trợ động từ (is, has, will) — ta chỉ cần nhấn giọng vào trợ động từ đó.",
+        text: "Trong câu **khẳng định**, thêm ==do / does / did== trước động từ nguyên mẫu để nhấn rằng điều đó **có thật** — thường là sau khi vừa nhượng bộ hoặc khi phản bác người cho là không. Khi nói, **do** được đọc mạnh. Dùng với hiện tại đơn và quá khứ đơn (và trong lời mời, lời nhắc: **Do sit down** — Mời ngồi ạ); các thì khác đã có trợ động từ (is, has, will) — ta chỉ cần nhấn giọng vào trợ động từ đó.",
       },
       {
         t: "examples",
@@ -325,7 +325,7 @@ export const NGAY_7: Lesson[] = [
         items: [
           "~~discuss about / mention about / emphasise on / lack of (động từ) / contact with (động từ)~~ → **discuss** the issue · **mention** the cost · **emphasise** the need · the area **lacks** jobs · **contact** the office. (Danh từ thì có giới từ: a discussion **about**, an emphasis **on**, a lack **of**, contact **with**.)",
           "~~This leads to increase prices.~~ → leads to **an increase in** prices / leads to prices **increasing**. Sau giới từ to là danh từ hoặc V-ing.",
-          "~~the reason of the decline~~ → the reason **for** the decline · ~~the solution for this problem~~ → the solution **to** this problem.",
+          "~~the reason of the decline~~ → the reason **for** the decline · the solution for this problem (vẫn gặp) → bài viết nên dùng the solution **to** this problem.",
           "~~an increase of crime~~ → an increase **in** crime (tăng **cái gì**: in) · an increase **of** 5% (tăng **bao nhiêu**: of).",
           "~~result to / result of (động từ)~~ → result **in** (hậu quả) / result **from** (nguyên nhân); danh từ: as a result **of**.",
           "~~different with / similar with~~ → different **from** · similar **to**.",

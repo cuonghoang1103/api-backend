@@ -81,7 +81,7 @@ export const NGAY_22: NgayCauNen = {
         ['fix / finish / work', 'fixed …', '**fixed / finished / worked**', 'có quy tắc: V3 = V2 = -ed'],
       ],
     },
-    { t: 'note', title: 'Lỗi người Việt hay mắc', items: ['~~I have went~~ → I have **gone** (V3, không phải V2)', '~~I\'ve seen him yesterday~~ → I **saw** him yesterday', '~~I live here since 2020~~ → I**\'ve lived** here since 2020', '~~since three years~~ → **for** three years', '~~I didn\'t finish yet~~ (sách vở) → I **haven\'t finished** yet'] },
+    { t: 'note', title: 'Lỗi người Việt hay mắc', items: ['~~I have went~~ → I have **gone** (V3, không phải V2)', '~~I\'ve seen him yesterday~~ → I **saw** him yesterday', '~~I live here since 2020~~ → I**\'ve lived** here since 2020', '~~since three years~~ → **for** three years', 'I didn\'t finish yet (người Mỹ hay nói) → đi thi và viết nên dùng I **haven\'t finished** yet'] },
   ],
   tuVung: [
     { w: 'finish', loai: 'v', vi: 'làm xong', anh: 'check-mark-button', ex: 'Have you finished your lunch?', exVi: 'Bạn ăn trưa xong chưa?' },

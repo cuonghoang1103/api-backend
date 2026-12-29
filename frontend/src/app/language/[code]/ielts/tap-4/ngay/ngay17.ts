@@ -269,7 +269,7 @@ export const NGAY_17: Lesson[] = [
           "~~Advertising causes children want more toys.~~ → **causes** children **to want**… · ~~prevent people to drive~~ → prevent people **from driving**.",
         ],
       },
-      { t: "rule", formula: "make / let / have + O + V · get / allow / enable / cause / force + O + to V · be made / allowed / forced + to V · prevent + O + from V-ing", vi: "Ba động từ không to (make, let, have); mọi động từ còn lại có to; bị động của make lấy lại to; let mượn be allowed to." },
+      { t: "rule", formula: "make / let / have + O + V · get / allow / enable / cause / force + O + to V · be made / allowed / forced + to V · prevent + O + from V-ing", vi: "Ba động từ không to: make, let, have. Nhóm cho phép – khiến – buộc còn lại có to; riêng help dùng cả hai cách (help people (to) save); bị động của make lấy lại to; let mượn be allowed to." },
       {
         t: "quiz", id: "t4d17-causative-dich", kind: "translate", title: "Dịch Việt → Anh — causative (5 câu)", grammar: "make / let + O + V · enable / force + O + to V · have + O + V3 · be made to V",
         items: [

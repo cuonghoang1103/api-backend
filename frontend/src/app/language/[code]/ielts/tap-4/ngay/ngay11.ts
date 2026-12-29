@@ -272,8 +272,8 @@ export const NGAY_11: Lesson[] = [
         t: "note",
         title: "💡 Mẹo nhớ + phân biệt hai nghĩa của suggest",
         items: [
-          "==suggest / recommend / propose / insist / demand== = nhóm “**SRPID**” — sau chúng không bao giờ là O + to V.",
-          "**suggest** còn nghĩa thứ hai là “cho thấy” (= indicate). Nghĩa này dùng thì bình thường, KHÔNG nguyên mẫu: The data **suggest that** the policy **is** working. (không phải ~~be working~~). Phép thử: thay bằng indicate được ⇒ chia thì như thường.",
+          "==suggest / recommend / propose / insist / demand== = nhóm “**SRPID**” — sau chúng đừng dùng O + to V. (Riêng recommend sb to V có người Anh dùng, nhưng bài thi nên tránh.)",
+          "**suggest** còn nghĩa thứ hai là “cho thấy” (= indicate). Nghĩa này dùng thì bình thường, KHÔNG nguyên mẫu: The data **suggest that** the policy **is** working. (không phải ~~be working~~). Phép thử: thay bằng indicate được ⇒ chia thì như thường. **insist** cũng vậy khi nghĩa là “khăng khăng rằng”: She insisted that she **was** right.",
           "Khi nói (Part 3), dùng **should** cho tự nhiên: I'd suggest that schools **should** teach… Khi viết, cả hai đều đúng; bỏ should nghe trang trọng hơn.",
         ],
       },

@@ -131,7 +131,7 @@ const D11_GRAMMAR: Lesson = {
         ["I", "review", "my notes", "carefully", "at the library", "every evening."],
         ["She", "speaks", "English", "very well", "—", "—"],
         ["We", "met", "our tutor", "—", "in her office", "yesterday."],
-        ["My father", "goes", "—", "by motorbike", "to work", "every day."],
+        ["He", "does", "his homework", "quietly", "in his room", "after dinner."],
       ],
     },
     {
@@ -140,6 +140,7 @@ const D11_GRAMMAR: Lesson = {
       items: [
         "Chen trạng từ vào giữa **V và O**: ~~I like very much football.~~ → **I like football very much.** / **I really like football.** · ~~She speaks very well English.~~ → **She speaks English very well.**",
         "Thời gian đứng trước nơi chốn: ~~I went yesterday to Hanoi.~~ → **I went to Hanoi yesterday.**",
+        "Với động từ **đi lại** (go, come, drive, travel…), nơi đến đứng **ngay sau động từ**, rồi mới tới phương tiện: **My father goes to work by motorbike every day.** — Bố tôi đi làm bằng xe máy mỗi ngày.",
         "Đảo trạng từ tần suất ra sau động từ (đã học Ngày 10): ~~I go usually…~~ → **I usually go…**",
         "Câu hỏi quên đảo trợ động từ: ~~Where you live?~~ → **Where do you live?** · ~~What time the class starts?~~ → **What time does the class start?**",
         "Tính từ đứng sau danh từ như tiếng Việt: ~~a bag black~~ → **a black bag** (xem mục 3).",
@@ -148,7 +149,7 @@ const D11_GRAMMAR: Lesson = {
     {
       t: "rule",
       formula: "S + V + O + cách thức + nơi chốn + thời gian  ·  (Thời gian), S + V + O…",
-      vi: "Không bao giờ chen trạng từ giữa động từ và tân ngữ.",
+      vi: "Không chen trạng từ vào giữa động từ và tân ngữ. (Đặt từ đuôi -ly trước động từ thì được: She **carefully** reviewed her notes.)",
     },
     {
       t: "quiz",
@@ -437,7 +438,7 @@ const D11_GRAMMAR: Lesson = {
         "~~I very agree.~~ → **I strongly agree.** / **I completely agree.** (very không đứng trước động từ).",
         "~~She works hardly.~~ → **She works hard.** — **hardly** nghĩa là **hầu như không** (She hardly works = cô ấy hầu như không làm gì!).",
         "~~highly cold~~, ~~deeply happy~~ → **extremely cold / bitterly cold**, **really happy / extremely happy**. highly và deeply chỉ đi với một số tính từ nhất định.",
-        "~~rise very sharply~~ nghe thừa: **sharply** đã là “mạnh”. Muốn mạnh hơn dùng **dramatically**.",
+        "rise **very sharply** không sai, nhưng **sharply** đã là “mạnh” rồi nên thêm very không được bao nhiêu. Muốn nhấn hơn, dùng **dramatically**.",
       ],
     },
     {
@@ -479,7 +480,7 @@ const D11_GRAMMAR: Lesson = {
       title: "Người Việt hay sai giới từ",
       items: [
         "~~effect to~~, ~~impact to~~ → effect **on**, impact **on**. Động từ **affect** thì **không** có giới từ: Phones **affect** sleep (~~affect to sleep~~).",
-        "~~solution for~~ → solution **to** (a solution **to** the problem). ~~reason of~~ → reason **for**.",
+        "~~reason of~~ → reason **for**. Với problem, nên viết a solution **to** the problem; a solution **for** the problem vẫn gặp, nhưng **to** chuẩn hơn.",
         "~~increase of prices~~ → an increase **in** prices. Nhưng **an increase of 10%** (of + con số).",
         "~~good in English~~ → good **at** English. ~~interested about~~ → interested **in**.",
       ],

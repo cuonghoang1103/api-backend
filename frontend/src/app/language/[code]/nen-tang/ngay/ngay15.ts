@@ -463,7 +463,7 @@ export const NGAY_15: Lesson[] = [
       {
         "t": "rule",
         "formula": "I / He / She / It + was (wasn't)   |   You / We / They + were (weren't)",
-        "vi": "==Quá khứ đơn== dùng cho việc đã xảy ra và kết thúc rồi (có dấu hiệu như **yesterday, last night, last week, last weekend, ... ago**). Hôm nay ta chỉ dùng **was / were** (quá khứ của **be**) đi với nơi chốn (**at home, in Hanoi**), tính từ (**tired, busy, great**), danh từ (**my birthday**) hoặc **born**. Nhớ kỹ: **was / were KHÔNG đi kèm động từ thường** (động từ thường ở quá khứ sẽ học ở Ngày 16)."
+        "vi": "==Quá khứ đơn== dùng cho việc đã xảy ra và kết thúc rồi (có dấu hiệu như **yesterday, last night, last week, last weekend, ... ago**). Hôm nay ta chỉ dùng **was / were** (quá khứ của **be**) đi với nơi chốn (**at home, in Hanoi**), tính từ (**tired, busy, great**), danh từ (**my birthday**) hoặc **born**. Nhớ kỹ: **không đặt was / were trước động từ thường dạng gốc**: ~~I was go~~ (động từ thường ở quá khứ sẽ học ở Ngày 16)."
       },
       {
         "t": "note",

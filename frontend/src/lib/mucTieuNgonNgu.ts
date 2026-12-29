@@ -13,7 +13,7 @@ import { BA_KHOA, type HangTienDo, type MaTieng } from './tienDoBaKhoa';
 type Hai = { vi: string; en: string };
 const h = (vi: string, en: string): Hai => ({ vi, en });
 
-export type MaKhoa = 'giao-tiep' | 'so-0' | 'ielts' | 'di-lam-it' | 'cau-nen' | 'ja-noi' | 'jp' | 'dekiru' | 'kana' | 'zh-noi' | 'ch' | 'viet-chu' | 'han-viet';
+export type MaKhoa = 'giao-tiep' | 'so-0' | 'ielts' | 'di-lam-it' | 'cau-nen' | 'bac-cau' | 'ja-noi' | 'jp' | 'dekiru' | 'kana' | 'zh-noi' | 'ch' | 'viet-chu' | 'han-viet';
 export type KhoaHoc = {
   ma: MaKhoa; tieng: MaTieng; href: string;
   /** Tên ngắn trên nút, biển. */
@@ -42,6 +42,8 @@ export const KHOA_HOC: readonly KhoaHoc[] = [
     ngan: h('Đi làm IT', 'IT work'), hoi: h('Đi làm IT', 'Work in IT'), mo: h('Đọc tài liệu, viết ticket, email, họp với khách nước ngoài', 'Read docs, write tickets and emails, join meetings') },
   { ma: 'cau-nen', tieng: 'en', href: '/language/en/cau-nen', hinh: 'cau', hoiDau: false, tap: [{ stage: 'caunen1' }],
     ngan: h('1000 câu nền', '1000 sentences'), hoi: h('Biết chút ít, chưa nói thành câu', 'I know a little but cannot make sentences'), mo: h('1000 câu nền trong 30 ngày, nghe rồi tự nói lại', '1000 core sentences in 30 days: listen, then say them yourself') },
+  { ma: 'bac-cau', tieng: 'en', href: '/language/en/bac-cau', hinh: 'sach', hoiDau: false, tap: [{ stage: 'baccau1', kho: 'en-bac-cau' }],
+    ngan: h('Bắc cầu nghe nói', 'A1 to A2 bridge'), hoi: h('Nói liền được một phút', 'Speak for a full minute'), mo: h('Nối từ số 0 sang giao tiếp, đã có 15 ngày đầu, phần sau đang soạn', 'From zero to conversation. The first 15 days are ready, more on the way') },
 
   { ma: 'ja-noi', tieng: 'ja', href: '/language/ja/conversation', hinh: 'coc', hoiDau: true, tap: [],
     ngan: h('Hội thoại', 'Dialogues'), hoi: h('Nói chuyện hằng ngày', 'Everyday conversation'), mo: h('Câu hỏi đáp mẫu, nghe giọng đọc rồi ghi âm so lại', 'Model questions and answers to hear, record and compare') },

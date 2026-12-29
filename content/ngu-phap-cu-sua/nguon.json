@@ -1,0 +1,2150 @@
+{
+ "T:zh005": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, chỉ thị từ",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/005.html",
+  "y": "这, 那 đứng một mình làm chủ ngữ; làm định ngữ hoặc tân ngữ thường là 这个, 那个"
+ },
+ "T:zh006": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, 的 sau danh từ",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/006.html",
+  "y": "的 nối quan hệ sở hữu; định ngữ chỉ thuộc tính, và người thân/nơi mình thuộc về thì thường bỏ 的; bỏ được danh từ sau 的"
+ },
+ "T:zh009": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, 怎么",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/009.html",
+  "y": "怎么 hỏi cách làm (việc chưa xảy ra) hoặc hỏi lý do (việc đã xảy ra, trạng thái, phủ định), giọng chất vấn hơn 为什么"
+ },
+ "T:zh010": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, câu hỏi lựa chọn",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/010.html",
+  "y": "A还是B hỏi chọn một, cuối câu không thêm 吗"
+ },
+ "T:zh014": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, 几 và 多少",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/014.html",
+  "y": "几 đoán số nhỏ và phải có lượng từ trước danh từ; 多少 không giới hạn, có hay không có lượng từ đều được"
+ },
+ "T:zh018": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, giá tiền",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/018.html",
+  "y": "đơn vị nói là 块, 毛; hỏi giá bằng 多少钱"
+ },
+ "T:zh021": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, 有 tồn tại",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/021.html",
+  "y": "nơi chốn + 有 + người/vật chưa xác định"
+ },
+ "T:zh030": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, 除了…以外",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/030.html",
+  "y": "hai nghĩa: loại trừ (vế sau 都) và thêm vào (vế sau 还)"
+ },
+ "T:zh034": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, 能, 可以, 会",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/034.html",
+  "y": "会 là kỹ năng học được; 能 là năng lực, điều kiện; 可以 là được phép; phủ định thường dùng 不能"
+ },
+ "T:zh039": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, 过 kinh nghiệm",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/039.html",
+  "y": "过 là trợ từ thể đặt sau động từ; phủ định 没(有)…过, chữ 有 bỏ được"
+ },
+ "T:zh041": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, 了 sau động từ",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/041.html",
+  "y": "了 nói việc thực hiện, không phải thì quá khứ (明天下了课，我去找你); tân ngữ trần thì câu chưa trọn"
+ },
+ "T:zh042": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, 了 cuối câu",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/042.html",
+  "y": "了 cuối câu báo tình hình mới"
+ },
+ "T:zh045": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, 在/正在…呢",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/045.html",
+  "y": "在, 正, 正在 đều chỉ việc đang diễn ra, cuối câu hay có 呢"
+ },
+ "T:zh046": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, 着",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/046.html",
+  "y": "着 là trợ từ thể, đi với động từ tĩnh để nói trạng thái kéo dài (门开着); việc đang làm thì dùng 在"
+ },
+ "T:zh049": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, 来/去 bổ ngữ hướng",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/049.html",
+  "y": "来 là về phía điểm mốc (người nói), 去 là rời xa"
+ },
+ "T:zh052": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, nghĩa mở rộng của bổ ngữ hướng",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/052.html",
+  "y": "下来 giữ lại; 出来 nhận ra; 起来 gom lại, bắt đầu rồi tiếp diễn, \"khi V thì thấy\""
+ },
+ "T:zh054": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, bổ ngữ khả năng",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/054.html",
+  "y": "V得/不 + bổ ngữ kết quả hoặc hướng: làm được / không làm được"
+ },
+ "T:zh056": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, bổ ngữ trạng thái",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/056.html",
+  "y": "phủ định và câu hỏi đặt ở bổ ngữ (唱得不太好); có tân ngữ thì lặp động từ hoặc đưa tân ngữ lên trước"
+ },
+ "T:zh057": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, bổ ngữ mức độ",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/057.html",
+  "y": "得很, 得要命, 得不得了, 极了, 死了 đều chỉ mức độ cao; 高兴极了 đúng"
+ },
+ "T:zh058": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, câu 比",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/058.html",
+  "y": "A比B + tính từ + mức chênh; 更 đứng trước tính từ"
+ },
+ "T:zh060": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, 跟…一样",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/060.html",
+  "y": "A跟B一样(+tính từ); phủ định là 不一样"
+ },
+ "T:zh062": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, câu tồn tại",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/062.html",
+  "y": "nơi chốn + V着 + người/vật"
+ },
+ "T:zh068": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, câu 把",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/068.html",
+  "y": "động từ sau 把 không đứng trần: cần bổ ngữ, tân ngữ, lặp động từ…"
+ },
+ "T:zh069": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, câu bị động",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/069.html",
+  "y": "A被(B)+động từ+thành phần khác; 被 hơi văn viết, khi nói hay dùng 叫, 让"
+ },
+ "T:zh070": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, 是…的",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/070.html",
+  "y": "việc đã xảy ra, nhấn thời gian, nơi chốn, cách thức"
+ },
+ "T:zh071": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, từ nối câu ghép",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/071.html",
+  "y": "只有…才 (điều kiện cần), 只要…就 (điều kiện đủ), 不管/无论 + từ hỏi + 都, 如果…就, 不但…而且, 虽然…但是"
+ },
+ "T:zh072": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, 越来越",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/072.html",
+  "y": "他越来越爱喝酒了: có 了 vẫn đúng"
+ },
+ "T:zh074": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo, 一…就",
+  "url": "https://www.coelang.tufs.ac.jp/mt/zh/gmod/contents/explanation/074.html",
+  "y": "一 + động từ, 就 nối việc xảy ra ngay sau"
+ },
+ "J:majiki": {
+  "hang": 1,
+  "ten": "大辞泉・日国, まじ / 有るまじき (Kotobank)",
+  "url": "https://kotobank.jp/word/%E3%81%BE%E3%81%98-136099",
+  "y": "まじ = không được, không nên; đi sau thể từ điển; ví dụ 警官としてあるまじき行為だ. Đại từ tuyền ghi: ngày nay nghĩa cấm chỉ còn dùng ở dạng あるまじき"
+ },
+ "J:majiki2": {
+  "hang": 1,
+  "ten": "プログレッシブ和英中辞典, あるまじき",
+  "url": "https://kotobank.jp/jeword/%E3%81%82%E3%82%8B%E3%81%BE%E3%81%98%E3%81%8D",
+  "y": "教師にあるまじき行い, 紳士にあるまじき行為: không xứng với tư cách"
+ },
+ "J:nodatta": {
+  "hang": 1,
+  "ten": "安田崇裕 (2014), ĐH Hokkaido, ノダ系の諸表現の包括的記述",
+  "url": "https://hdl.handle.net/2115/57694",
+  "y": "ノダッタ nói sực nhớ lại điều mình từng biết (昨日連絡しておいたんだった); trong truyện kể thì chỉ là のだ đặt theo giọng quá khứ (幸せに暮らしたのでした)"
+ },
+ "J:nodatta2": {
+  "hang": 1,
+  "ten": "マジョール ロドリゲス (2023), ĐH Osaka",
+  "url": "https://doi.org/10.18910/95376",
+  "y": "tổng hợp nghĩa のだった: giải thích việc quá khứ, nhớ lại, hối tiếc, và khép lại câu chuyện"
+ },
+ "J:kiwami": {
+  "hang": 1,
+  "ten": "大辞泉, 極み (Kotobank)",
+  "url": "https://kotobank.jp/word/%E6%A5%B5%E3%81%BF-480673",
+  "y": "cực hạn; ví dụ 無礼の極み, 贅の極み: danh từ + の極み, xấu tốt đều được"
+ },
+ "J:takiri": {
+  "hang": 1,
+  "ten": "大辞泉, きり / たきり…ない (Kotobank)",
+  "url": "https://kotobank.jp/word/%E3%81%9F%E3%81%8D%E3%82%8A%E2%80%A6%E3%81%AA%E3%81%84-556039",
+  "y": "việc đó là lần cuối, việc đáng chờ đợi sau đó không xảy ra: 家を出たきり帰ってこない"
+ },
+ "J:sumasu": {
+  "hang": 1,
+  "ten": "大辞泉, 済ます (Kotobank)",
+  "url": "https://kotobank.jp/word/%E6%B8%88%E3%81%BE%E3%81%99-543461",
+  "y": "ví dụ 立場上、知りませんでしたでは済まされない: không thể cho qua chỉ bằng..."
+ },
+ "J:sarukoto": {
+  "hang": 1,
+  "ten": "大辞泉, 然る事乍ら (Kotobank)",
+  "url": "https://kotobank.jp/word/%E7%84%B6%E3%82%8B%E4%BA%8B%E4%B9%8D%E3%82%89-3241606",
+  "y": "\"…thì dĩ nhiên rồi, nhưng không chỉ thế\": この映画はストーリーも然る事乍ら、音楽もすばらしい"
+ },
+ "J:ikan": {
+  "hang": 1,
+  "ten": "大辞泉, いかん / 次第 (Kotobank)",
+  "url": "https://kotobank.jp/word/%E3%81%84%E3%81%8B%E3%82%93-431084",
+  "y": "tuỳ tình hình của sự việc; ví dụ 事の成否は君の協力いかんによる; 次第 giải thích bằng いかんによる, tức hai từ cùng nghĩa"
+ },
+ "J:kaerimiru": {
+  "hang": 1,
+  "ten": "大辞泉, 顧みる (Kotobank)",
+  "url": "https://kotobank.jp/word/%E9%A1%A7%E3%81%BF%E3%82%8B-458989",
+  "y": "để tâm, bận tâm tới; ví dụ 妻子を顧みない. Dạng dùng thường gặp là 危険を顧みず"
+ },
+ "J:kuwaeru": {
+  "hang": 1,
+  "ten": "大辞泉, 加える (Kotobank)",
+  "url": "https://kotobank.jp/word/%E5%8A%A0%E3%81%88%E3%82%8B-487486",
+  "y": "thêm một thứ vào thứ đã có"
+ },
+ "J:kuwaeru2": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜に加えて",
+  "url": "https://nihongokyoshi-net.com/2019/06/15/jlptn2-grammar-nikuwaete/",
+  "y": "N2, danh từ + に加え(て): \"ngoài… còn…\", hay đi với も"
+ },
+ "J:beku": {
+  "hang": 1,
+  "ten": "日本国語大辞典, べし (Kotobank)",
+  "url": "https://kotobank.jp/word/%E3%81%B9%E3%81%97-624777",
+  "y": "べく nêu mục đích \"để…\" trong tiếng Nhật hiện đại"
+ },
+ "J:beku2": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜べく",
+  "url": "https://nihongokyoshi-net.com/2019/06/23/jlptn1-grammar-beku/",
+  "y": "thể từ điển + べく; する có cả dạng すべく; vế sau không phải câu nhờ, mệnh lệnh"
+ },
+ "J:yosoni": {
+  "hang": 1,
+  "ten": "大辞泉, 余所にする (Kotobank)",
+  "url": "https://kotobank.jp/word/%E4%BD%99%E6%89%80%E3%81%AB%E3%81%99%E3%82%8B-654426",
+  "y": "bỏ mặc, phớt lờ: 親の心配をよそに遊び歩く"
+ },
+ "J:ageku": {
+  "hang": 1,
+  "ten": "大辞泉, 挙句 (Kotobank)",
+  "url": "https://kotobank.jp/word/%E6%8C%99%E5%8F%A5-423712",
+  "y": "\"rốt cuộc thì\"; ví dụ さんざん迷ったあげく買ってしまった; định nghĩa không bắt buộc kết quả xấu"
+ },
+ "J:ageku2": {
+  "hang": 2,
+  "ten": "Bunpro / 毎日のんびり日本語教師, 〜あげく",
+  "url": "https://bunpro.jp/ja/grammar_points/%E3%81%82%E3%81%92%E3%81%8F",
+  "y": "thường kết quả không mong muốn; động từ thể た hoặc danh từ + の"
+ },
+ "J:hougaii": {
+  "hang": 1,
+  "ten": "Japan Foundation, 日本語教育通信「助言」",
+  "url": "https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201512.html",
+  "y": "so các cách khuyên たほうがいい, たらいい, ばいい, といい"
+ },
+ "J:nashini": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜なしに",
+  "url": "https://nihongokyoshi-net.com/2019/06/24/jlptn1-grammar-nashini/",
+  "y": "danh từ + なしに; động từ thể từ điển + ことなしに"
+ },
+ "J:kanou": {
+  "hang": 1,
+  "ten": "田村泰男, ĐH Hiroshima, tân ngữ của thể khả năng",
+  "url": "https://ir.lib.hiroshima-u.ac.jp/22967/files/19858",
+  "y": "động từ thể khả năng: tân ngữ thường を, cũng có thể đổi thành が, tức cả hai đều gặp"
+ },
+ "J:bakari": {
+  "hang": 1,
+  "ten": "大辞泉・日国, ばかり (Kotobank)",
+  "url": "https://kotobank.jp/word/%E3%81%B0%E3%81%8B%E3%82%8A-357062",
+  "y": "gốc phủ định + んばかり: sắp sửa đến nơi (泣き出さんばかりの顔)"
+ },
+ "J:zaru": {
+  "hang": 1,
+  "ten": "大辞泉, ざるを得ない (Kotobank)",
+  "url": "https://kotobank.jp/word/%E3%81%96%E3%82%8B%E3%82%92%E5%BE%97%E3%81%AA%E3%81%84-512588",
+  "y": "gốc phủ định + ざるを得ない, する thành せざる: đành phải (断念せざるを得ない); ざる là lời văn viết"
+ },
+ "J:chigainai": {
+  "hang": 1,
+  "ten": "大辞泉・日国, 違いない (Kotobank)",
+  "url": "https://kotobank.jp/word/%E9%81%95%E3%81%84%E3%81%AA%E3%81%84-3228309",
+  "y": "…にちがいない = chắc chắn là; đồng nghĩa に決まっている"
+ },
+ "J:suginai1": {
+  "hang": 1,
+  "ten": "日本国語大辞典, 過ない (Kotobank)",
+  "url": "https://kotobank.jp/word/%E9%81%8E%E3%81%AA%E3%81%84-2053093",
+  "y": "…にすぎない: không hơn thế, chỉ là…"
+ },
+ "J:kinjiru": {
+  "hang": 1,
+  "ten": "大辞泉, 禁ずる (Kotobank)",
+  "url": "https://kotobank.jp/word/%E7%A6%81%E3%81%9A%E3%82%8B-481336",
+  "y": "kìm một cảm xúc, thường ở dạng 禁じえない"
+ },
+ "E:than": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Comparison: clauses",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/comparison-clauses-bigger-than-we-had-imagined",
+  "y": "sau than thường là mệnh đề rút gọn, trật tự chủ ngữ + do/be/modal; trang này không nêu đảo ngữ"
+ },
+ "E:invlink": {
+  "hang": 1,
+  "ten": "Sailer (ĐH Göttingen), Inverse linking and telescoping",
+  "url": "https://www.uni-goettingen.de/de/document/download/cc65f4b59319837e1eb7925ac9c74e6d.pdf/sailer_sub19.pdf",
+  "y": "inverse linking là chuyện phạm vi của lượng từ: lượng từ nằm trong cụm lại có phạm vi rộng hơn cụm chứa nó (someone from every city)"
+ },
+ "E:invlink2": {
+  "hang": 1,
+  "ten": "Zimmermann, ĐH Potsdam",
+  "url": "https://www.ling.uni-potsdam.de/~zimmermann/papers/MZ2001-WECOL-inverselinking.pdf",
+  "y": "hiện tượng do May (1977) nêu đầu tiên; ví dụ one apple in every basket"
+ },
+ "E:rcattach": {
+  "hang": 1,
+  "ten": "Grillo và cộng sự (2015), UCL",
+  "url": "https://discovery.ucl.ac.uk/id/eprint/1475681/",
+  "y": "mệnh đề quan hệ sau N1 of N2 có thể gắn N1 hoặc N2; tiếng Anh nghiêng về danh từ gần hơn"
+ },
+ "E:rcattach2": {
+  "hang": 1,
+  "ten": "Gibson và cộng sự (1996), Cognition",
+  "url": "https://www.reed.edu/psychology/scalp/assets/journal-articles/Gibson_etal1996_Cog.pdf",
+  "y": "bàn về ưu tiên gắn gần (recency) và gắn gần vị ngữ"
+ },
+ "E:havegot": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Have got and have",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/have-got-and-have",
+  "y": "have got và have cùng nghĩa: sở hữu, quan hệ, đặc điểm, bệnh; have got thân mật hơn, chỉ ở hiện tại"
+ },
+ "E:reported": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Reported speech: indirect speech",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/reported-speech-indirect-speech",
+  "y": "không cần lùi thì khi điều được nói vẫn còn đúng hoặc còn liên quan"
+ },
+ "E:whether": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, If or whether?",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/if-or-whether",
+  "y": "trước to-infinitive và sau giới từ dùng whether; whether or not đi liền được, với if thì or not chỉ đứng cuối"
+ },
+ "E:perfect": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Present perfect simple",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/present-perfect-simple-i-have-worked",
+  "y": "kinh nghiệm dùng Have you ever…?; tiếng Anh Mỹ hay dùng quá khứ đơn với already, yet. Không nói thẳng về Did you ever…?"
+ },
+ "E:hatelike": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Hate, like, love and prefer; Verb patterns",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/verb-patterns-verb-infinitive-or-verb-ing",
+  "y": "hate, like, love, prefer đi với cả -ing và to; can't stand nằm trong nhóm chỉ đi với -ing"
+ },
+ "E:possess": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Possession",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/possession-john-s-car-a-friend-of-mine",
+  "y": "thường tránh 's với đồ vật (the door handle, the name of the ship)"
+ },
+ "E:sothat": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, So that or in order that?",
+  "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/so-that-or-in-order-that",
+  "y": "ví dụ I'll go by car so that I can take more luggage: hai vế cùng chủ ngữ vẫn dùng so that"
+ },
+ "E:neednt": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Need; Must",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/need",
+  "y": "needn't và don't need to/don't have to đều là không bắt buộc; needn't have + V3 là đã làm mà không cần"
+ },
+ "Z:chadian": {
+  "hang": 1,
+  "ten": "Tổng hợp nghiên cứu, Viện Nhân văn ĐH Bắc Kinh",
+  "url": "https://fh.pku.edu.cn/docs/2019-04/20190410152605368447.pdf",
+  "y": "quy tắc của Chu Đức Hi: việc mong muốn thì khẳng định = không được, phủ định = được; việc không mong muốn thì hai dạng đều là không xảy ra. Có nghiên cứu chỉ ra ngoại lệ"
+ },
+ "Z:jianzhi": {
+  "hang": 1,
+  "ten": "ĐH Bách khoa Hồng Kông, luận văn về 简直",
+  "url": "https://theses.lib.polyu.edu.hk/bitstream/200/7712/1/b27626830.pdf",
+  "y": "简直 nói quá, đẩy tới mức cực độ; phân biệt với 几乎, 实在"
+ },
+ "Z:wei": {
+  "hang": 1,
+  "ten": "Nhân dân nhật báo (bản hải ngoại), hộp thư ngữ văn 杜永道 24/07/2024",
+  "url": "https://paper.people.com.cn/hwbwap/html/2024-07/24/content_26070751.htm",
+  "y": "为 đọc wéi khi nghĩa là \"bị\", thường ở mẫu 为…所…, sắc thái văn viết"
+ },
+ "Z:ba2": {
+  "hang": 2,
+  "ten": "Laoshi.io, 巴不得 và 恨不得",
+  "url": "https://laoshi.io/grammar/en/418/",
+  "y": "cùng nghĩa mong muốn mạnh; 巴不得 nói việc có thể thực hiện"
+ },
+ "Z:kanlai2": {
+  "hang": 2,
+  "ten": "Laoshi.io, 看来, 看起来, 看上去",
+  "url": "https://laoshi.io/grammar/en/168/",
+  "y": "看起来 gắn với vẻ ngoài nhìn thấy; 看来 rút ra kết luận hoặc nêu ý kiến. Trang nói hai từ gần nghĩa"
+ },
+ "Z:yushi2": {
+  "hang": 2,
+  "ten": "CChatty, 于是",
+  "url": "https://www.cchatty.com/what-is-w-110313",
+  "y": "于是 nối việc xảy ra tiếp theo; 所以 thường thay được, chiều ngược lại thì không"
+ },
+ "Z:ningke2": {
+  "hang": 2,
+  "ten": "Laoshi.io và Mandarin Temple, 宁可/宁愿",
+  "url": "https://laoshi.io/grammar/en/513",
+  "y": "hai từ phần lớn thay nhau; các nguồn trái nhau về từ nào trang trọng hơn"
+ },
+ "Z:bujin2": {
+  "hang": 2,
+  "ten": "CChatty, 不但, 不仅, 不只",
+  "url": "https://www.cchatty.com/what-is-the-difference-of-%E4%B8%8D%E4%BD%86-%E4%B8%8D%E4%BB%85-and-%E4%B8%8D%E5%8F%AA-w-109236",
+  "y": "thay nhau được, 不仅 trang trọng hơn một chút"
+ },
+ "E:relpro": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Relative pronouns",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/relative-pronouns",
+  "y": "giới từ đứng ngay trước đại từ quan hệ là trang trọng, để cuối mệnh đề là thân mật; where, when, why thay cho at which, on which, for which; the reason why…"
+ },
+ "E:whom": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Who, whom",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/who-whom",
+  "y": "whom chủ yếu ở văn viết trang trọng, hay đi sau giới từ"
+ },
+ "E:cleft": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Cleft sentences",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/cleft-sentences-it-was-in-june-we-got-married",
+  "y": "câu tách với it nhấn phần sau It is/was; câu với what: phần trong mệnh đề what là điều đã biết, phần sau be là điều mới được nhấn"
+ },
+ "E:doso": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Do",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/do",
+  "y": "do so trang trọng hơn do it, do that; \"phần lớn\" dùng khi chủ ngữ và động từ giống câu trước (không nói đổi chủ ngữ là sai); do it hay dùng khi đổi chủ ngữ; ba cụm nhiều khi thay nhau được"
+ },
+ "E:unless": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Conditionals: other expressions",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/conditionals-other-expressions-unless-should-as-long-as",
+  "y": "không dùng unless cho điều kiện không thể xảy ra (we hadn't seen you, không phải unless we'd seen you); providing (that) và provided (that) đều đúng; if + were to cho khả năng thấp; đảo ngữ với should, were, had"
+ },
+ "E:dueto": {
+  "hang": 1,
+  "ten": "Cambridge Dictionary, owing to / due to (mục owe)",
+  "url": "https://dictionary.cambridge.org/dictionary/english/owing-to",
+  "y": "ghi chú cách dùng: due to nghĩa là \"caused by\" (The accident was believed to be due to…); câu \"closed owing to (not due to)…\" theo lối chặt chẽ"
+ },
+ "E:freq": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Adverbs and adverb phrases: position",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/adverbs-and-adverb-phrases-position",
+  "y": "trạng từ tần suất thường đứng giữa; sometimes, usually, often đứng đầu câu được; always, never thường không đứng đầu"
+ },
+ "E:can": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Can; Could",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/can",
+  "y": "could để xin phép, lịch sự hơn can; không dùng could để cho hoặc từ chối phép"
+ },
+ "E:must": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Must",
+  "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/must",
+  "y": "must nêu suy luận (This must be your sister), phủ định là can't; quá khứ là must have, can't have. Trang không nói riêng về động từ trạng thái"
+ },
+ "E:compadj": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Comparison: adjectives",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/comparison-adjectives-bigger-biggest-more-interesting",
+  "y": "tính từ hai âm tiết: đuôi -y đổi -ier; clever, narrow, quiet thêm -er được; từ dài hơn hai âm tiết dùng more"
+ },
+ "E:getpass": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Get passive",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/get-passive",
+  "y": "get + V3 dùng nhiều trong khẩu ngữ, hay cho việc không mong muốn"
+ },
+ "E:havedone": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Have something done; Get",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/have-something-done",
+  "y": "have/get + tân ngữ + V3: nhờ người khác làm; get thân mật hơn"
+ },
+ "E:rather": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Would rather, would sooner",
+  "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/would-rather-would-sooner",
+  "y": "cùng chủ ngữ dùng nguyên mẫu; khác chủ ngữ dùng quá khứ đơn (hiện tại, tương lai) hoặc quá khứ hoàn thành"
+ },
+ "E:wish": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Wish; If only",
+  "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/wish",
+  "y": "ước về hiện tại dùng quá khứ đơn, về quá khứ dùng quá khứ hoàn thành"
+ },
+ "E:mostof": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Most, the most, mostly; All or every?",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/most-the-most-mostly",
+  "y": "most + danh từ nói chung; most of the + danh từ nói một nhóm xác định; every không đi với danh từ không đếm được"
+ },
+ "E:usedto": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Would; Used to",
+  "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/used-to",
+  "y": "used to cho thói quen và trạng thái đã qua; would cho thói quen, không dùng cho trạng thái"
+ },
+ "E:then": {
+  "hang": 1,
+  "ten": "Cambridge Dictionary, then",
+  "url": "https://dictionary.cambridge.org/us/dictionary/english/then",
+  "y": "then là trạng từ \"sau đó\" (Let me finish this job, then we'll go). Câu ví dụ nối hai vế chỉ bằng dấu phẩy, tức lời khuyên \"phải viết and then\" là lối viết chặt, không phải lỗi tuyệt đối"
+ },
+ "E:already": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Already, still or yet?",
+  "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/already-still-or-yet",
+  "y": "yet thường sau động từ chính; still thường ngay sau chủ ngữ; already giữa have/be và động từ chính"
+ },
+ "E:repq": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Reported speech: indirect speech (questions, commands)",
+  "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/reported-speech-indirect-speech",
+  "y": "câu hỏi gián tiếp theo trật tự câu kể, dùng if/whether cho câu hỏi có không; mệnh lệnh gián tiếp dùng to-infinitive"
+ },
+ "E:dates": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Dates; At, on and in (time)",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/dates",
+  "y": "văn viết hay bỏ the và of (3rd January); on dùng với ngày và ngày tháng"
+ },
+ "E:twoobj": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Verb patterns: with and without objects",
+  "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/verb-patterns-with-and-without-objects",
+  "y": "tân ngữ gián tiếp đứng trước tân ngữ trực tiếp; hoặc trực tiếp + to/for + người nhận"
+ },
+ "E:nonfin": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Clauses: finite and non-finite",
+  "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/clauses-finite-and-non-finite",
+  "y": "mệnh đề quan hệ rút gọn (the man sitting on the sofa); mệnh đề không chia với to, -ing, -ed"
+ },
+ "E:tags": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Do (question tags)",
+  "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/do",
+  "y": "vế chính không có trợ động từ thì câu hỏi đuôi dùng do (You work with Peter, don't you?)"
+ },
+ "E:invers": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Negative adverbs; Not only",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/negative-adverbs-hardly-seldom-etc",
+  "y": "trạng từ phủ định đứng đầu câu thì đảo chủ ngữ với trợ động từ; không có trợ động từ thì thêm do, does, did"
+ },
+ "E:dummy": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Dummy subjects; It",
+  "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/dummy-subjects",
+  "y": "it và there là chủ ngữ giả; it hay đứng trước to-infinitive và that-clause (It's important to wear a helmet)"
+ },
+ "E:timecl": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Conjunctions: time",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/conjunctions-time",
+  "y": "không dùng will sau when, before, as soon as, until khi nói tương lai"
+ },
+ "E:mandative": {
+  "hang": 1,
+  "ten": "One Language, Two Grammars? (NXB ĐH Cambridge), chương The mandative subjunctive",
+  "url": "https://www.cambridge.org/core/books/one-language-two-grammars/mandative-subjunctive/39A859FDAD907967392482CDBF53EB6A",
+  "y": "tiếng Anh Mỹ nghiêng về thức giả định (demand that he be), tiếng Anh Anh hay dùng should"
+ },
+ "E:raising": {
+  "hang": 1,
+  "ten": "Gawron, ĐH San Diego State, Control and raising",
+  "url": "https://gawron.sdsu.edu/syntax/lectures/control_raising.pdf",
+  "y": "expect là nâng chủ ngữ lên tân ngữ, persuade là điều khiển tân ngữ; try là điều khiển chủ ngữ, seem là nâng chủ ngữ"
+ },
+ "E:raising2": {
+  "hang": 1,
+  "ten": "ĐH Kansas, The Science of Syntax, Raising versus control",
+  "url": "https://opentext.ku.edu/syntax/chapter/raising-versus-control",
+  "y": "động từ nâng nhận chủ ngữ giả it/there, động từ điều khiển thì không"
+ },
+ "E:didever": {
+  "hang": 1,
+  "ten": "British Council LearnEnglish, Present perfect",
+  "url": "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/present-perfect",
+  "y": "Have you ever…? là dạng nêu trong bài; chú thích rằng ở tiếng Anh Mỹ quá khứ đơn (Did you…) là bình thường trong ngữ cảnh này"
+ },
+ "E:stand": {
+  "hang": 1,
+  "ten": "Merriam-Webster, stand",
+  "url": "https://www.merriam-webster.com/dictionary/stand",
+  "y": "ghi hai câu cùng nghĩa: She can't stand cooking = She can't stand to cook"
+ },
+ "E:stand2": {
+  "hang": 1,
+  "ten": "Oxford Learner's Dictionaries, stand",
+  "url": "https://www.oxfordlearnersdictionaries.com/definition/english/stand_1",
+  "y": "có mẫu stand to do something: She couldn't stand to be kept waiting"
+ },
+ "E:compinv": {
+  "hang": 1,
+  "ten": "Gergel, ĐH Saarland, Comparative Inversion: A Diachronic Study",
+  "url": "https://www.uni-saarland.de/fileadmin/upload/lehrstuhl/gergel/publications_gergel/Gergel_-_Comparative_Inversion_A_Diachronic_Study.pdf",
+  "y": "đảo ngữ sau than trong tiếng Anh ngày nay là tuỳ chọn và tuỳ văn phong"
+ },
+ "E:compinv2": {
+  "hang": 1,
+  "ten": "VOA Learning English, Improve Your Writing with Inversion, Part 2",
+  "url": "https://learningenglish.voanews.com/a/improve-your-writing-with-inversion-part-2/4509288.html",
+  "y": "mẫu … than does/did + chủ ngữ rất trang trọng, chủ yếu ở văn viết"
+ },
+ "E:gapping": {
+  "hang": 2,
+  "ten": "Wikipedia, Gapping",
+  "url": "https://en.wikipedia.org/wiki/Gapping",
+  "y": "vế sau bỏ ít nhất động từ chia thì, giữ các thành phần đối ứng"
+ },
+ "E:pseudogap": {
+  "hang": 2,
+  "ten": "Wikipedia, Pseudogapping",
+  "url": "https://en.wikipedia.org/wiki/Pseudogapping",
+  "y": "bỏ phần lớn cụm động từ không chia, giữ một phần còn lại; trợ động từ vẫn còn"
+ },
+ "E:sluicing": {
+  "hang": 2,
+  "ten": "Wikipedia, Sluicing",
+  "url": "https://en.wikipedia.org/wiki/Sluicing",
+  "y": "chỉ còn từ hỏi, phần sau bị lược"
+ },
+ "E:ecm": {
+  "hang": 2,
+  "ten": "Wikipedia, Exceptional case-marking",
+  "url": "https://en.wikipedia.org/wiki/Exceptional_case-marking",
+  "y": "chủ ngữ của to-infinitive mang hình thức tân ngữ (him, not he)"
+ },
+ "E:resump": {
+  "hang": 2,
+  "ten": "Wikipedia, Resumptive pronoun",
+  "url": "https://en.wikipedia.org/wiki/Resumptive_pronoun",
+  "y": "đại từ trong mệnh đề quan hệ nhắc lại danh từ đứng trước; trong tiếng Anh thường là cách chữa câu khi nói"
+ },
+ "E:heavynp": {
+  "hang": 2,
+  "ten": "Wikipedia, Heavy NP shift",
+  "url": "https://en.wikipedia.org/wiki/Heavy_NP_shift",
+  "y": "đưa cụm danh từ dài sang phải vị trí thường của nó"
+ },
+ "E:npi": {
+  "hang": 2,
+  "ten": "Wikipedia, Polarity item",
+  "url": "https://en.wikipedia.org/wiki/Polarity_item",
+  "y": "từ kén phủ định cần ngữ cảnh cho phép: phủ định, câu hỏi, điều kiện"
+ },
+ "Z:buguan": {
+  "hang": 1,
+  "ten": "ĐH Aichi, bài về câu 不管 (tiếng Nhật)",
+  "url": "https://aichiu.repo.nii.ac.jp/record/6318/files/5_07_%E9%A1%A7%E4%BB%A4%E5%84%80.pdf",
+  "y": "sau 不管 là câu có từ hỏi, dạng V不V, lựa chọn hoặc liệt kê, đi kèm 都 hoặc 也"
+ },
+ "Z:yaobushi": {
+  "hang": 1,
+  "ten": "ĐH Trung Sơn, Studies in Logic (2023), câu điều kiện 要不是",
+  "url": "https://studiesinlogic.sysu.edu.cn/sites/default/files/2023-09/1674%C2%AD3202%282023%29%C2%AD04%C2%AD0055%C2%AD20.pdf",
+  "y": "vế 要不是 là việc có thật, vế sau là việc đã không xảy ra"
+ },
+ "Z:yaobushi2": {
+  "hang": 2,
+  "ten": "Laoshi.io, 要不是",
+  "url": "https://laoshi.io/grammar/en/450/",
+  "y": "nêu việc đã có thật và kết quả nếu không có việc đó"
+ },
+ "Z:feibuke": {
+  "hang": 2,
+  "ten": "Laoshi.io và Mandarin Temple, 非…不可",
+  "url": "https://laoshi.io/grammar/en/379/",
+  "y": "nhất định phải; mạnh hơn 必须; cũng dùng để đoán chắc (非下雨不可). Dùng được trong khẩu ngữ"
+ },
+ "Z:zaibuguo": {
+  "hang": 1,
+  "ten": "Trương Kim Khuyên (2019), tóm tắt",
+  "url": "https://zndxsk.csu.edu.cn/info/1215/4680.htm",
+  "y": "再A不过 nói mức độ cao nhất"
+ },
+ "Z:caijiu": {
+  "hang": 1,
+  "ten": "ĐH Oxford, Trung tâm dạy tiếng Trung, 就 và 才",
+  "url": "https://www.ctcfl.ox.ac.uk/materials_mcd_htweek2_grammar-week2/",
+  "y": "就 là sớm hoặc nhanh hơn dự kiến, 才 là muộn hoặc chậm hơn"
+ },
+ "Z:lianger": {
+  "hang": 2,
+  "ten": "Go East Mandarin; ECNS, 二 và 两",
+  "url": "https://goeastmandarin.com/the-differences-between-二-and-两-in-chinese-and-how-to-use-them/",
+  "y": "trước lượng từ dùng 两, số thứ tự dùng 二"
+ },
+ "Z:dehua2": {
+  "hang": 2,
+  "ten": "Elon.io, …的话",
+  "url": "https://elon.io/grammar/chinese-mandarin/conjunctions/dehua-if",
+  "y": "…的话 thiên về khẩu ngữ, 如果 trung tính. Ninchanese lại nói 如果…的话 trang trọng hơn một chút: hai nguồn khác nhau"
+ },
+ "Z:nape2": {
+  "hang": 2,
+  "ten": "Diễn đàn italki, 哪怕 và 即使",
+  "url": "https://www.italki.com/en/post/question-407042",
+  "y": "người bản ngữ trả lời: 即使 nói được cả việc đã xảy ra, 哪怕 chỉ là giả định. Không phải từ điển"
+ },
+ "E:rnr": {
+  "hang": 1,
+  "ten": "Kluck và de Vries, ĐH Groningen, Right node raising và extraposition",
+  "url": "https://www.let.rug.nl/dvries/pdf/2010-rnr-extraposition-RMOV-Volume-webversie.pdf",
+  "y": "thành phần dùng chung chỉ nói một lần ở mép phải; heavy NP shift đưa cụm danh từ sang phải"
+ },
+ "E:extrap": {
+  "hang": 1,
+  "ten": "Chesi, ĐH Siena, extraposition",
+  "url": "https://www.ciscl.unisi.it/doc/doc_pub/chesi2009-extraposition-proceedings.pdf",
+  "y": "phần bổ nghĩa (cụm giới từ, mệnh đề quan hệ) tách khỏi danh từ và đứng cuối câu"
+ },
+ "E:dblpass": {
+  "hang": 2,
+  "ten": "Wikipedia, English passive voice (double passive)",
+  "url": "https://en.wikipedia.org/wiki/English_passive_voice",
+  "y": "có loại chấp nhận được và loại bị sách cẩm nang chê là vụng; phần thứ hai là to be + V3"
+ },
+ "E:fused": {
+  "hang": 1,
+  "ten": "Language Log, ĐH Pennsylvania, dẫn Cambridge Grammar of the English Language",
+  "url": "https://languagelog.ldc.upenn.edu/nll/?p=4665",
+  "y": "whoever, whatever dùng tự do trong fused relative; who trần thì không chuẩn"
+ },
+ "E:fused2": {
+  "hang": 2,
+  "ten": "Wikipedia, English relative words",
+  "url": "https://en.wikipedia.org/wiki/English_relative_words",
+  "y": "fused relative còn gọi là free relative hay nominal relative clause: cùng một thứ"
+ },
+ "E:island": {
+  "hang": 1,
+  "ten": "John Lawler, ĐH Michigan, Ross constraints",
+  "url": "https://websites.umich.edu/~jlawler/aue/ross.html",
+  "y": "không rút được thành phần ra khỏi cụm danh từ phức (the claim that…) và mệnh đề trạng ngữ"
+ },
+ "E:implic": {
+  "hang": 1,
+  "ten": "Stanford Encyclopedia of Philosophy, Implicature",
+  "url": "https://plato.stanford.edu/entries/implicature/",
+  "y": "some gợi ý \"không phải tất cả\" nhưng không nằm trong nghĩa câu, huỷ được (some, and possibly all)"
+ },
+ "E:caten": {
+  "hang": 1,
+  "ten": "Merriam-Webster, catenative verb; Wikipedia, Catenative verb",
+  "url": "https://www.merriam-webster.com/dictionary/catenative%20verbs",
+  "y": "động từ đi thẳng với một động từ khác ở dạng to-infinitive hoặc V-ing"
+ },
+ "E:splice": {
+  "hang": 1,
+  "ten": "Trung tâm viết, Hamilton College, Comma splice",
+  "url": "https://www.hamilton.edu/academics/centers/writing/style/essentials/comma-splice",
+  "y": "nối hai mệnh đề độc lập chỉ bằng dấu phẩy là lỗi trong văn viết; phải có and, but, for, nor, or, so, yet. Trang không nêu riêng then"
+ },
+ "E:absol": {
+  "hang": 2,
+  "ten": "Wikipedia, Nominative absolute",
+  "url": "https://en.wikipedia.org/wiki/Nominative_absolute",
+  "y": "cụm có danh từ làm chủ ngữ riêng đi với phân từ, như weather permitting"
+ },
+ "E:given": {
+  "hang": 1,
+  "ten": "Oxford Learner's Dictionaries, given that",
+  "url": "https://www.oxfordlearnersdictionaries.com/definition/english/given-that",
+  "y": "nghĩa là \"khi xét tới việc…\", nêu một sự thật đã có"
+ },
+ "E:echo": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Questions: echo and checking questions",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/questions-echo-and-checking-questions",
+  "y": "câu hỏi lặp thường giữ trật tự câu kể, từ hỏi ở cuối (His name is what?)"
+ },
+ "E:emphdo": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Do (emphatic)",
+  "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/do",
+  "y": "do nhấn mạnh trong câu khẳng định: I do like your new jacket"
+ },
+ "J:soudesu": {
+  "hang": 1,
+  "ten": "Japan Foundation Urawa, そうです (伝聞/様態)",
+  "url": "https://www.jpf.go.jp/j/urawa/j_rsorcs/textbook/setsumei_pdf/setsumei19_4.pdf",
+  "y": "伝聞 ghép sau thể thường (降るそうです), 様態 ghép gốc ます (降りそうです)"
+ },
+ "J:kanou2": {
+  "hang": 1,
+  "ten": "市川保子, ĐH Tsukuba, が và を với thể khả năng",
+  "url": "https://tsukuba.repo.nii.ac.jp/record/4607/files/2.pdf",
+  "y": "sách cho người học hay dùng が, thực tế cả が và を đều dùng, tuỳ ngữ cảnh"
+ },
+ "E:time": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Time; Cambridge Dictionary, half past",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/time",
+  "y": "9.30 đọc là half past nine hoặc nine thirty; half past là đúng 30 phút sau giờ đó"
+ },
+ "E:passforms": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Passive: forms",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/passive-forms",
+  "y": "am/is/are being + V3 là bị động của hiện tại tiếp diễn; have/has been + V3 là của hiện tại hoàn thành"
+ },
+ "E:ppc": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, Present perfect continuous",
+  "url": "https://dictionary.cambridge.org/grammar/british-grammar/present-perfect-continuous-i-have-been-working",
+  "y": "dùng cả cho việc vừa xong mà kết quả còn thấy được, lẫn việc còn tiếp diễn"
+ },
+ "E:subjmood": {
+  "hang": 1,
+  "ten": "Merriam-Webster, What is the subjunctive mood?",
+  "url": "https://www.merriam-webster.com/grammar/getting-in-the-subjunctive-mood",
+  "y": "subjunctive là một thức (mood) nói điều mong muốn, đề nghị, tưởng tượng; I wish it were Friday"
+ },
+ "E:noevery": {
+  "hang": 1,
+  "ten": "Cambridge Grammar, No, none and none of; Quantifiers",
+  "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/no-none-and-none-of",
+  "y": "no là từ hạn định, dạng đại từ là none; some, any vừa là từ hạn định vừa là đại từ"
+ },
+ "E:tough": {
+  "hang": 1,
+  "ten": "Gluckman (2021), Journal of Linguistics, NXB ĐH Cambridge",
+  "url": "https://www.cambridge.org/core/journals/journal-of-linguistics/article/taking-time-with-the-toughconstruction/0D29B606E7A7C779016F2FF7AFF5EE39",
+  "y": "tân ngữ của động từ nguyên mẫu bị bỏ trống và hiểu là chủ ngữ của câu chính (Chris is easy to please)"
+ },
+ "E:article0": {
+  "hang": 1,
+  "ten": "British Council LearnEnglish, Articles",
+  "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/articles-a-an-the",
+  "y": "nói chung chung thì danh từ số nhiều và không đếm được không có mạo từ"
+ },
+ "J:nani2": {
+  "hang": 2,
+  "ten": "Tofugu, Question Words",
+  "url": "https://www.tofugu.com/japanese-grammar/question-words/",
+  "y": "何 thường đọc なん trước âm hàng な, だ, た (như です) và trước trợ số từ"
+ },
+ "J:suru": {
+  "hang": 1,
+  "ten": "Imai Shinobu (2024), 日本語・日本文化 số 51, ĐH Osaka",
+  "url": "https://ir.library.osaka-u.ac.jp/repo/ouka/all/95212/JLC_51_017.pdf",
+  "y": "する ghép với danh từ chỉ động tác, tác dụng; nhiều từ một hình vị (合わせする, 売する) không ghép được"
+ },
+ "J:ukemi": {
+  "hang": 1,
+  "ten": "Japan Foundation Urawa, thể bị động",
+  "url": "https://www.jpf.go.jp/j/urawa/j_rsorcs/textbook/setsumei_pdf/setsumei19_5.pdf",
+  "y": "nhóm 1 đổi đuôi u thành a + れる, nhóm 2 bỏ る + られる, する thành される, 来る thành 来(こ)られる"
+ },
+ "J:nakutemoii": {
+  "hang": 1,
+  "ten": "Japan Foundation Urawa, なくてもいい",
+  "url": "https://www.jpf.go.jp/j/urawa/j_rsorcs/textbook/setsumei_pdf/setsumei14_3.pdf",
+  "y": "Vなくてもいい: nói người nghe không cần làm việc đó"
+ },
+ "J:naidemoii2": {
+  "hang": 2,
+  "ten": "Bunpro, diễn đàn mục なくてもいい",
+  "url": "https://community.bunpro.jp/t/grammar-discussion/10077",
+  "y": "ない＋でもいい cũng có trong một số từ điển và tác phẩm nhưng hiếm; người bản ngữ có thể cho là sai. Có người lại nói hay dùng khi trò chuyện"
+ },
+ "J:ngay2": {
+  "hang": 2,
+  "ten": "Tofugu, Counter 日",
+  "url": "https://www.tofugu.com/japanese/japanese-counter-ka-nichi/",
+  "y": "17日 đọc じゅうしちにち hoặc じゅうななにち, cả hai đều gặp; 19日 đọc じゅうくにち"
+ },
+ "M:很": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 很",
+  "url": "https://www.moedict.tw/%E5%BE%88",
+  "y": "phó từ, mức độ cao; ví dụ 他很喜歡看書"
+ },
+ "M:都": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 都",
+  "url": "https://www.moedict.tw/%E9%83%BD",
+  "y": "phó từ: \"tất cả\" (皆) hoặc \"đã… rồi\", \"đến… còn\""
+ },
+ "M:沒": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 沒",
+  "url": "https://www.moedict.tw/%E6%B2%92",
+  "y": "phó từ \"chưa\": 沒來"
+ },
+ "M:只": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 只",
+  "url": "https://www.moedict.tw/%E5%8F%AA",
+  "y": "phó từ \"chỉ\": 只此一家"
+ },
+ "M:姓": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 姓",
+  "url": "https://www.moedict.tw/%E5%A7%93",
+  "y": "họ của gia đình"
+ },
+ "M:什麼": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 什麼",
+  "url": "https://www.moedict.tw/%E4%BB%80%E9%BA%BC",
+  "y": "đi thẳng trước danh từ: 你住在什麼地方"
+ },
+ "M:或者": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 或者",
+  "url": "https://www.moedict.tw/%E6%88%96%E8%80%85",
+  "y": "liên từ \"hoặc\""
+ },
+ "M:以前": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 以前",
+  "url": "https://www.moedict.tw/%E4%BB%A5%E5%89%8D",
+  "y": "\"trước khi\": 你來以前，他就走了; hoặc \"trước kia\""
+ },
+ "M:能": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 能",
+  "url": "https://www.moedict.tw/%E8%83%BD",
+  "y": "có thể, làm được"
+ },
+ "M:會": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 會",
+  "url": "https://www.moedict.tw/%E6%9C%83",
+  "y": "biết làm; cũng nói điều có thể xảy ra"
+ },
+ "M:再": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 再",
+  "url": "https://www.moedict.tw/%E5%86%8D",
+  "y": "lần nữa; hoặc việc làm tiếp sau khi việc kia xong (吃完飯再走)"
+ },
+ "M:還": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 還",
+  "url": "https://www.moedict.tw/%E9%82%84",
+  "y": "vẫn, còn; cũng là \"còn hơn\""
+ },
+ "M:更": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 更",
+  "url": "https://www.moedict.tw/%E6%9B%B4",
+  "y": "mức cao hơn: 更好"
+ },
+ "M:簡直": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 簡直",
+  "url": "https://www.moedict.tw/%E7%B0%A1%E7%9B%B4",
+  "y": "\"gần như, thật là\", hay dùng để nói quá"
+ },
+ "M:何況": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 何況",
+  "url": "https://www.moedict.tw/%E4%BD%95%E6%B3%81",
+  "y": "suy ra thêm một bậc"
+ },
+ "M:說不定": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 說不定",
+  "url": "https://www.moedict.tw/%E8%AA%AA%E4%B8%8D%E5%AE%9A",
+  "y": "có lẽ, chưa chắc: 說不定他不來了"
+ },
+ "M:千萬": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 千萬",
+  "url": "https://www.moedict.tw/%E5%8D%83%E8%90%AC",
+  "y": "dặn đi dặn lại, nhất định"
+ },
+ "M:怪不得": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 怪不得",
+  "url": "https://www.moedict.tw/%E6%80%AA%E4%B8%8D%E5%BE%97",
+  "y": "như 難怪: hiểu ra lý do nên không lấy làm lạ"
+ },
+ "M:難怪": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 難怪",
+  "url": "https://www.moedict.tw/%E9%9B%A3%E6%80%AA",
+  "y": "như 怪不得: hiểu ra nên không thấy lạ"
+ },
+ "M:倒是": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 倒是",
+  "url": "https://www.moedict.tw/%E5%80%92%E6%98%AF",
+  "y": "\"lại thì, ngược lại thì\": 他說的話或許不好聽，倒是很有道理"
+ },
+ "M:好不容易": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 好不容易",
+  "url": "https://www.moedict.tw/%E5%A5%BD%E4%B8%8D%E5%AE%B9%E6%98%93",
+  "y": "rất không dễ; ví dụ dùng 好不容易才…"
+ },
+ "M:正": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 正",
+  "url": "https://www.moedict.tw/%E6%AD%A3",
+  "y": "phó từ, việc đang diễn ra: 外面正下著傾盆大雨"
+ },
+ "M:突然": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 突然",
+  "url": "https://www.moedict.tw/%E7%AA%81%E7%84%B6",
+  "y": "bỗng nhiên, gấp và bất ngờ"
+ },
+ "M:當然": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 當然",
+  "url": "https://www.moedict.tw/%E7%95%B6%E7%84%B6",
+  "y": "lẽ ra phải thế"
+ },
+ "M:不然": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 不然",
+  "url": "https://www.moedict.tw/%E4%B8%8D%E7%84%B6",
+  "y": "không như thế"
+ },
+ "M:甚至": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 甚至",
+  "url": "https://www.moedict.tw/%E7%94%9A%E8%87%B3",
+  "y": "liên từ, tiến thêm một bậc"
+ },
+ "M:無論": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 無論",
+  "url": "https://www.moedict.tw/%E7%84%A1%E8%AB%96",
+  "y": "bất kể, như 不論, 不管"
+ },
+ "M:順便": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 順便",
+  "url": "https://www.moedict.tw/%E9%A0%86%E4%BE%BF",
+  "y": "nhân tiện làm luôn việc khác"
+ },
+ "M:了": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 了",
+  "url": "https://www.moedict.tw/%E4%BA%86",
+  "y": "trợ từ sau động từ (đã xong) hoặc cuối câu"
+ },
+ "M:所謂": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 所謂",
+  "url": "https://www.moedict.tw/%E6%89%80%E8%AC%82",
+  "y": "\"cái gọi là\""
+ },
+ "M:直到": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 直到",
+  "url": "https://www.moedict.tw/%E7%9B%B4%E5%88%B0",
+  "y": "kéo dài tới một thời điểm"
+ },
+ "M:所": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 所",
+  "url": "https://www.moedict.tw/%E6%89%80",
+  "y": "trợ từ đặt trước động từ, chỉ thứ mà hành động nhắm tới; đi với 為 tạo bị động (為…所喜愛)"
+ },
+ "M:聽說": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 聽說",
+  "url": "https://www.moedict.tw/%E8%81%BD%E8%AA%AA",
+  "y": "nghe người khác nói"
+ },
+ "M:不由得": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 不由得",
+  "url": "https://www.moedict.tw/%E4%B8%8D%E7%94%B1%E5%BE%97",
+  "y": "không nhịn được"
+ },
+ "M:大不了": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 大不了",
+  "url": "https://www.moedict.tw/%E5%A4%A7%E4%B8%8D%E4%BA%86",
+  "y": "\"cùng lắm, tối đa\": 大不了被罵一頓; hoặc \"ghê gớm\""
+ },
+ "M:自從": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 自從",
+  "url": "https://www.moedict.tw/%E8%87%AA%E5%BE%9E",
+  "y": "kể từ khi, mốc bắt đầu"
+ },
+ "M:除非": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 除非",
+  "url": "https://www.moedict.tw/%E9%99%A4%E9%9D%9E",
+  "y": "nêu điều kiện duy nhất, như 只有"
+ },
+ "M:充其量": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 充其量",
+  "url": "https://www.moedict.tw/%E5%85%85%E5%85%B6%E9%87%8F",
+  "y": "nhiều nhất thì"
+ },
+ "M:一舉": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 一舉",
+  "url": "https://www.moedict.tw/%E4%B8%80%E8%88%89",
+  "y": "một lần hành động"
+ },
+ "M:乃至": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 乃至",
+  "url": "https://www.moedict.tw/%E4%B9%83%E8%87%B3",
+  "y": "thậm chí: 全場乃至整個新聞界"
+ },
+ "M:不乏": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 不乏",
+  "url": "https://www.moedict.tw/%E4%B8%8D%E4%B9%8F",
+  "y": "không thiếu"
+ },
+ "M:哪怕": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 哪怕",
+  "url": "https://www.moedict.tw/%E5%93%AA%E6%80%95",
+  "y": "dẫu cho: 哪怕他有通天的本領，也…"
+ },
+ "M:恨不得": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 恨不得",
+  "url": "https://www.moedict.tw/%E6%81%A8%E4%B8%8D%E5%BE%97",
+  "y": "như 巴不得; tiếc là chưa làm được ngay"
+ },
+ "M:巴不得": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 巴不得",
+  "url": "https://www.moedict.tw/%E5%B7%B4%E4%B8%8D%E5%BE%97",
+  "y": "mong mỏi cấp thiết"
+ },
+ "M:看來": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 看來",
+  "url": "https://www.moedict.tw/%E7%9C%8B%E4%BE%86",
+  "y": "suy ra từ tình hình"
+ },
+ "M:看起來": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 看起來",
+  "url": "https://www.moedict.tw/%E7%9C%8B%E8%B5%B7%E4%BE%86",
+  "y": "nhìn vẻ ngoài"
+ },
+ "M:幾乎": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 幾乎",
+  "url": "https://www.moedict.tw/%E5%B9%BE%E4%B9%8E",
+  "y": "gần như, suýt nữa"
+ },
+ "M:差點兒": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 差點兒",
+  "url": "https://www.moedict.tw/%E5%B7%AE%E9%BB%9E%E5%85%92",
+  "y": "suýt nữa"
+ },
+ "M:儘管": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 儘管",
+  "url": "https://www.moedict.tw/%E5%84%98%E7%AE%A1",
+  "y": "\"cho dù, mặc dù\"; hoặc \"cứ việc\""
+ },
+ "M:再說": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 再說",
+  "url": "https://www.moedict.tw/%E5%86%8D%E8%AA%AA",
+  "y": "\"để sau hãy bàn\" hoặc nối thêm một ý"
+ },
+ "M:未嘗": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 未嘗",
+  "url": "https://www.moedict.tw/%E6%9C%AA%E5%98%97",
+  "y": "\"chưa chắc\"; đi với từ phủ định thành phủ định kép, giọng nhẹ"
+ },
+ "M:寧可": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 寧可",
+  "url": "https://www.moedict.tw/%E5%AF%A7%E5%8F%AF",
+  "y": "thà"
+ },
+ "M:難道": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 難道",
+  "url": "https://www.moedict.tw/%E9%9B%A3%E9%81%93",
+  "y": "từ hỏi ngược, \"lẽ nào\""
+ },
+ "M:早晚": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 早晚",
+  "url": "https://www.moedict.tw/%E6%97%A9%E6%99%9A",
+  "y": "sớm muộn gì"
+ },
+ "M:遲早": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 遲早",
+  "url": "https://www.moedict.tw/%E9%81%B2%E6%97%A9",
+  "y": "sớm muộn gì, nhất định xảy ra"
+ },
+ "M:不得了": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 不得了",
+  "url": "https://www.moedict.tw/%E4%B8%8D%E5%BE%97%E4%BA%86",
+  "y": "\"nghiêm trọng\" hoặc mức độ rất cao: 高興得不得了"
+ },
+ "M:既然": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 既然",
+  "url": "https://www.moedict.tw/%E6%97%A2%E7%84%B6",
+  "y": "đã thế thì; vế trước nêu tiền đề"
+ },
+ "M:與其": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 與其",
+  "url": "https://www.moedict.tw/%E8%88%87%E5%85%B6",
+  "y": "so sánh để chọn, vế sau 不如, 寧可"
+ },
+ "M:於是": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 於是",
+  "url": "https://www.moedict.tw/%E6%96%BC%E6%98%AF",
+  "y": "liên từ nối tiếp việc trước với việc sau"
+ },
+ "M:壓根兒": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 壓根兒",
+  "url": "https://www.moedict.tw/%E5%A3%93%E6%A0%B9%E5%85%92",
+  "y": "\"từ đầu tới cuối, từ trước tới nay\"; không ghi thẳng nghĩa \"hoàn toàn\""
+ },
+ "M:不僅": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 不僅",
+  "url": "https://www.moedict.tw/%E4%B8%8D%E5%83%85",
+  "y": "không chỉ"
+ },
+ "M:偏偏": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 偏偏",
+  "url": "https://www.moedict.tw/%E5%81%8F%E5%81%8F",
+  "y": "trái với mong muốn hoặc thực tế"
+ },
+ "M:差不多": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 差不多",
+  "url": "https://www.moedict.tw/%E5%B7%AE%E4%B8%8D%E5%A4%9A",
+  "y": "gần như; hoặc sắp xong"
+ },
+ "M:原來": {
+  "hang": 1,
+  "ten": "Từ điển Bộ Giáo dục Đài Loan (qua moedict), 原來",
+  "url": "https://www.moedict.tw/%E5%8E%9F%E4%BE%86",
+  "y": "hoá ra; vốn là"
+ },
+ "N:n1-ikan": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜いかんだ / 〜いかんでは / 〜いかんによっては",
+  "url": "https://nihongokyoshi-net.com/2019/07/03/jlptn1-grammar-ikan/",
+  "y": "cùng nghĩa với 次第で, chỉ trang trọng hơn; danh từ(の) + いかんで(は)"
+ },
+ "N:n1-katawara": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜かたわら",
+  "url": "https://nihongokyoshi-net.com/2019/02/15/jlptn1-grammar-katawara/",
+  "y": "vừa làm việc chính vừa làm việc khác trong thời gian dài"
+ },
+ "N:n1-katoomoikiya": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜かと思いきや",
+  "url": "https://nihongokyoshi-net.com/2019/07/16/jlptn1-grammar-katoomoikiya/",
+  "y": "tưởng là… nhưng thực tế khác"
+ },
+ "N:n1-kiraigaaru": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜きらいがある",
+  "url": "https://nihongokyoshi-net.com/2019/02/19/jlptn1-grammar-kiraigaaru/",
+  "y": "có khuynh hướng không tốt; không dùng cho hiện tượng tự nhiên; văn viết"
+ },
+ "N:n1-gotoki": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ごとき / ごとく / ごとし",
+  "url": "https://nihongokyoshi-net.com/2019/06/19/jlptn1-grammar-gotoki/",
+  "y": "\"như\"; đi với danh từ chỉ người thì có ý coi nhẹ"
+ },
+ "N:n1-kototote": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜こととて",
+  "url": "https://nihongokyoshi-net.com/2019/09/12/jlptn1-grammar-kototote/",
+  "y": "lý do khi xin lỗi; danh từ + の + こととて"
+ },
+ "N:n1-sura": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜すら",
+  "url": "https://nihongokyoshi-net.com/2019/06/11/jlptn1-grammar-sura/",
+  "y": "như さえ nhưng văn viết hơn; danh từ + すら"
+ },
+ "N:n1-sobakara": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜そばから",
+  "url": "https://nihongokyoshi-net.com/2019/07/09/jlptn1-grammar-sobakara/",
+  "y": "vừa làm xong đã…; thể từ điển hoặc thể た + そばから"
+ },
+ "N:n1-amatte": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜と相まって",
+  "url": "https://nihongokyoshi-net.com/2019/06/26/jlptn1-grammar-amatte/",
+  "y": "cộng thêm nhau nên hiệu quả tăng; danh từ + と相まって"
+ },
+ "N:n1-toareba": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜とあれば",
+  "url": "https://nihongokyoshi-net.com/2019/07/16/jlptn1-grammar-toareba/",
+  "y": "\"nếu là vì…\"; thể thường hoặc danh từ + とあれば"
+ },
+ "N:n1-tokitara": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ときたら",
+  "url": "https://nihongokyoshi-net.com/2019/07/04/jlptn1-grammar-tokitara/",
+  "y": "nói về… với ý bất mãn hoặc chê; danh từ + ときたら"
+ },
+ "N:n1-tomonaku": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ともなく/〜ともなしに",
+  "url": "https://nihongokyoshi-net.com/2020/06/11/jlptn1-grammar-tomonaku/",
+  "y": "không chủ ý; thể từ điển của 見る, 聞く… + ともなく; hoặc từ hỏi + ともなく"
+ },
+ "N:n1-nashini": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜なしに /  〜なしで",
+  "url": "https://nihongokyoshi-net.com/2019/06/24/jlptn1-grammar-nashini/",
+  "y": "danh từ + なしに; động từ + ことなしに"
+ },
+ "N:n1-nakushitewa": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜なくしては",
+  "url": "https://nihongokyoshi-net.com/2019/07/18/jlptn1-grammar-nakushitewa/",
+  "y": "không có… thì không…; danh từ + なくしては"
+ },
+ "N:n1-niatte": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜にあって",
+  "url": "https://nihongokyoshi-net.com/2019/07/08/jlptn1-grammar-niatte/",
+  "y": "trong hoàn cảnh đặc biệt; danh từ + にあって"
+ },
+ "N:n1-nikatakunai": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜にかたくない",
+  "url": "https://nihongokyoshi-net.com/2019/07/12/jlptn1-grammar-nikatakunai/",
+  "y": "dễ dàng hiểu, hình dung; thể từ điển hoặc danh từ"
+ },
+ "N:n1-nishite": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜にして",
+  "url": "https://nihongokyoshi-net.com/2019/07/21/jlptn1-grammar-nishite/",
+  "y": "danh từ + にして, nhấn mức độ"
+ },
+ "N:n1-nitodomarazu": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜にとどまらず",
+  "url": "https://nihongokyoshi-net.com/2019/06/27/jlptn1-grammar-nitodomarazu/",
+  "y": "không chỉ dừng ở…"
+ },
+ "N:n1-niwaataranai": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜にはあたらない",
+  "url": "https://nihongokyoshi-net.com/2019/07/05/jlptn1-grammar-niwaataranai/",
+  "y": "không đáng, không cần; thể từ điển hoặc danh từ + にはあたらない"
+ },
+ "N:n1-nimohodogaaru": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜にもほどがある",
+  "url": "https://nihongokyoshi-net.com/2019/11/21/jlptn1-grammar-nimohodogaaru/",
+  "y": "quá mức, có ý trách; danh từ, tính từ, động từ + にもほどがある"
+ },
+ "N:n1-nokiwami": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜の極み",
+  "url": "https://nihongokyoshi-net.com/2019/07/05/jlptn1-grammar-nokiwami/",
+  "y": "mức cao nhất; danh từ + の極み"
+ },
+ "N:n1-beku": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜べく",
+  "url": "https://nihongokyoshi-net.com/2019/06/23/jlptn1-grammar-beku/",
+  "y": "mục đích; thể từ điển + べく, する có cả すべく"
+ },
+ "N:n1-majiki": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜まじき",
+  "url": "https://nihongokyoshi-net.com/2019/06/16/jlptn1-grammar-majiki/",
+  "y": "chê việc không được phép làm khi xét nghề nghiệp, địa vị; thể từ điển + まじき"
+ },
+ "N:n1-mamire": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜まみれ",
+  "url": "https://nihongokyoshi-net.com/2019/07/23/jlptn1-grammar-mamire/",
+  "y": "bề mặt dính đầy thứ bẩn; danh từ + まみれ"
+ },
+ "N:n1-mosarukotonagara": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜もさることながら",
+  "url": "https://nihongokyoshi-net.com/2019/06/28/jlptn1-grammar-mosarukotonagara/",
+  "y": "A thì đương nhiên rồi, ngoài ra còn B"
+ },
+ "N:lptn1-you": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜よう / 〜ようによっては",
+  "url": "https://nihongokyoshi-net.com/2019/07/10/lptn1-grammar-you/",
+  "y": "gốc ます + よう: cách làm, dáng vẻ"
+ },
+ "N:n1-youga": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ようが / 〜ようと",
+  "url": "https://nihongokyoshi-net.com/2019/06/13/jlptn1-grammar-youga/",
+  "y": "dù… cũng không liên quan; thể ý chí + が"
+ },
+ "N:n1-younimo-nai": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ようにも〜ない",
+  "url": "https://nihongokyoshi-net.com/2019/05/13/jlptn1-grammar-younimo-nai/",
+  "y": "muốn làm mà không làm được; thể ý chí + にも + thể khả năng phủ định"
+ },
+ "N:n1-kaerimizu": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜を顧みず / 〜も顧みず",
+  "url": "https://nihongokyoshi-net.com/2019/09/16/jlptn1-grammar-kaerimizu/",
+  "y": "không bận tâm tới; danh từ + を顧みず"
+ },
+ "N:n1-wokawakirini": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜を皮切りに / 〜を皮切りとして",
+  "url": "https://nihongokyoshi-net.com/2019/07/26/jlptn1-grammar-wokawakirini/",
+  "y": "bắt đầu từ… rồi lần lượt tiếp tục"
+ },
+ "N:n1-wokinjienai": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜を禁じ得ない",
+  "url": "https://nihongokyoshi-net.com/2019/06/15/jlptn1-grammar-wokinjienai/",
+  "y": "không kìm được cảm xúc; danh từ + を禁じ得ない"
+ },
+ "N:n1-womotte": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜をもって（期限・手段・基準）",
+  "url": "https://nihongokyoshi-net.com/2019/06/18/jlptn1-grammar-womotte/",
+  "y": "bằng, vào lúc, lấy làm mốc; danh từ + をもって"
+ },
+ "N:n1-woyoginakusareru": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜を余儀なくされる",
+  "url": "https://nihongokyoshi-net.com/2019/06/15/jlptn1-grammar-woyoginakusareru/",
+  "y": "đành phải vì hoàn cảnh; danh từ + を余儀なくされる"
+ },
+ "N:n1-woyosoni": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜をよそに",
+  "url": "https://nihongokyoshi-net.com/2019/06/28/jlptn1-grammar-woyosoni/",
+  "y": "không để ý, mặc kệ; danh từ + をよそに"
+ },
+ "N:n1-ngatameni": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜んがために",
+  "url": "https://nihongokyoshi-net.com/2019/08/02/jlptn1-grammar-ngatameni/",
+  "y": "gốc ない + んがために, する thành せんがために"
+ },
+ "N:n1-nbakarini": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜んばかりに",
+  "url": "https://nihongokyoshi-net.com/2019/07/26/jlptn1-grammar-nbakarini/",
+  "y": "gần như sắp; gốc ない + んばかりに, する thành せんばかりに"
+ },
+ "N:n2-ageku": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜あげく",
+  "url": "https://nihongokyoshi-net.com/2019/04/19/jlptn2-grammar-ageku/",
+  "y": "cố gắng nhiều mà rốt cuộc hỏng, có ý tiếc; thể た hoặc danh từ + の"
+ },
+ "N:n2-uru": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜得る / 〜得ない",
+  "url": "https://nihongokyoshi-net.com/2019/05/23/jlptn2-grammar-uru/",
+  "y": "làm được / không làm được; gốc ます + 得る"
+ },
+ "N:n2-kiri": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜きり",
+  "url": "https://nihongokyoshi-net.com/2019/03/20/jlptn2-grammar-kiri/",
+  "y": "thể た + きり: từ đó về sau không lặp lại"
+ },
+ "N:n2-kotonaku": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ことなく",
+  "url": "https://nihongokyoshi-net.com/2019/02/14/jlptn2-grammar-kotonaku/",
+  "y": "\"không… mà\"; văn trang trọng, dùng cho việc hằng ngày thì gượng"
+ },
+ "N:n2-zaruoenai": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ざるを得ない",
+  "url": "https://nihongokyoshi-net.com/2019/02/21/jlptn2-grammar-zaruoenai/",
+  "y": "đành phải; gốc ない + ざるを得ない, せざるを得ない, 来ざるを得ない"
+ },
+ "N:n2-shidai": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜次第",
+  "url": "https://nihongokyoshi-net.com/2018/07/08/jlptn2-grammar-shidai/",
+  "y": "gốc ます + 次第: ngay khi"
+ },
+ "N:n2-shidaida": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜次第だ / 〜次第で",
+  "url": "https://nihongokyoshi-net.com/2019/05/16/jlptn2-grammar-shidaida/",
+  "y": "danh từ + 次第だ/で: tuỳ vào"
+ },
+ "N:n2-sueni": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜末に / 〜末の",
+  "url": "https://nihongokyoshi-net.com/2019/05/08/jlptn2-grammar-sueni/",
+  "y": "sau nhiều việc, cuối cùng; thể た hoặc danh từ + の + 末に"
+ },
+ "N:n2-zuniwa-irarenai": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ずにはいられない/〜ないではいられない",
+  "url": "https://nihongokyoshi-net.com/2018/04/01/jlptn2-grammar-zuniwa-irarenai/",
+  "y": "không thể không, tự nhiên cứ làm"
+ },
+ "N:n2-tamonodewanai": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜たものではない",
+  "url": "https://nihongokyoshi-net.com/2019/07/24/jlptn2-grammar-tamonodewanai/",
+  "y": "\"hoàn toàn không thể\"; ghi thể た + ものではない (ví dụ dùng thể khả năng)"
+ },
+ "N:n2-tsutsu": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜つつ",
+  "url": "https://nihongokyoshi-net.com/2019/04/23/jlptn2-grammar-tsutsu/",
+  "y": "gốc ます + つつ: tuy… mà"
+ },
+ "N:n2-tsutsuaru": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜つつある",
+  "url": "https://nihongokyoshi-net.com/2018/03/28/jlptn2-grammar-tsutsuaru/",
+  "y": "đang dần dần; văn viết"
+ },
+ "N:n2-dokoroka": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜どころか",
+  "url": "https://nihongokyoshi-net.com/2019/05/28/jlptn2-grammar-dokoroka/",
+  "y": "hai nghĩa: trái ngược hẳn; không chỉ… mà còn"
+ },
+ "N:n2-nagara": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ながら（逆説）",
+  "url": "https://nihongokyoshi-net.com/2018/11/19/jlptn2-grammar-nagara/",
+  "y": "tuy… mà; gốc ます, tính từ い, な, danh từ + ながら"
+ },
+ "N:n2-oujite": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜に応じて",
+  "url": "https://nihongokyoshi-net.com/2019/04/29/jlptn2-grammar-oujite/",
+  "y": "thay đổi theo; danh từ + に応じて"
+ },
+ "N:n2-nisuginai": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜にすぎない",
+  "url": "https://nihongokyoshi-net.com/2018/04/12/jlptn2-grammar-nisuginai/",
+  "y": "chẳng qua chỉ là; nhấn mức thấp"
+ },
+ "N:n2-nimokakawarazu": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜にも関わらず",
+  "url": "https://nihongokyoshi-net.com/2019/05/17/jlptn2-grammar-nimokakawarazu/",
+  "y": "mặc dù; thể thường"
+ },
+ "N:n2-nukinishite": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ぬきにして / 〜ぬきで",
+  "url": "https://nihongokyoshi-net.com/2019/06/01/jlptn2-grammar-nukinishite/",
+  "y": "bỏ qua, không tính; danh từ + (は)抜きにして"
+ },
+ "N:n2-grammarasateoki": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜はさておき",
+  "url": "https://nihongokyoshi-net.com/2019/04/29/jlptn2-grammarasateoki/",
+  "y": "tạm gác lại; danh từ + はさておき"
+ },
+ "N:n2-hanmen": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜反面",
+  "url": "https://nihongokyoshi-net.com/2019/05/21/jlptn2-grammar-hanmen/",
+  "y": "một mặt… mặt khác; thể thường + 反面"
+ },
+ "N:n2-mai": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜まい",
+  "url": "https://nihongokyoshi-net.com/2019/02/21/jlptn2-grammar-mai/",
+  "y": "ý chí phủ định \"không định\""
+ },
+ "N:n2-monoda": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ものだ（当然 / 忠告・義務）",
+  "url": "https://nihongokyoshi-net.com/2018/09/11/jlptn2-grammar-monoda/",
+  "y": "lẽ thường, bản chất; thể từ điển, thể ない, tính từ + ものだ"
+ },
+ "N:n2-mononara": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ものなら",
+  "url": "https://nihongokyoshi-net.com/2019/10/13/jlptn2-grammar-mononara/",
+  "y": "thể khả năng + ものなら: mong việc khó thành"
+ },
+ "N:n2-youmononara": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ようものなら",
+  "url": "https://nihongokyoshi-net.com/2019/07/25/jlptn2-grammar-youmononara/",
+  "y": "thể ý chí + ものなら: nếu lỡ… thì gay"
+ },
+ "N:n3-osoregaaru": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜おそれがある",
+  "url": "https://nihongokyoshi-net.com/2018/08/30/jlptn3-grammar-osoregaaru/",
+  "y": "có nguy cơ; thể thường hoặc danh từ + の + おそれがある"
+ },
+ "N:n3-saichuuni": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜最中に",
+  "url": "https://nihongokyoshi-net.com/2018/07/24/jlptn3-grammar-saichuuni/",
+  "y": "đang lúc; ている hoặc danh từ + の + 最中に"
+ },
+ "N:n3-darake": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜だらけ",
+  "url": "https://nihongokyoshi-net.com/2018/04/03/jlptn3-grammar-darake/",
+  "y": "đầy, có ý xấu; danh từ + だらけ"
+ },
+ "N:n3-toorini": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜とおりに",
+  "url": "https://nihongokyoshi-net.com/2019/01/15/jlptn3-grammar-toorini/",
+  "y": "đúng như; thể từ điển, thể た, danh từ"
+ },
+ "N:n3-totan": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜とたん",
+  "url": "https://nihongokyoshi-net.com/2018/03/28/jlptn3-grammar-totan/",
+  "y": "vừa… thì bất ngờ; thể た + とたん"
+ },
+ "N:n3-nikimatteiru": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜に決まっている",
+  "url": "https://nihongokyoshi-net.com/2019/01/15/jlptn3-grammar-nikimatteiru/",
+  "y": "chắc chắn; thể thường, danh từ + に決まっている"
+ },
+ "N:n3-nikanshite": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜に関して",
+  "url": "https://nihongokyoshi-net.com/2019/05/20/jlptn3-grammar-nikanshite/",
+  "y": "về; danh từ + に関して"
+ },
+ "N:n3-niyotte-2": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜によって（対応）",
+  "url": "https://nihongokyoshi-net.com/2019/04/12/jlptn3-grammar-niyotte-2/",
+  "y": "\"tuỳ theo\": vế trước đổi thì vế sau đổi"
+ },
+ "N:n3-bekida": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜べきだ / 〜べきではない",
+  "url": "https://nihongokyoshi-net.com/2019/05/14/jlptn3-grammar-bekida/",
+  "y": "nên, theo lẽ thường; thể từ điển + べきだ, するべきだ/すべきだ"
+ },
+ "N:n3-hodo": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ほど（相関関係）",
+  "url": "https://nihongokyoshi-net.com/2018/06/07/jlptn3-grammar-hodo/",
+  "y": "thể ば + thể từ điển + ほど: càng… càng"
+ },
+ "N:n3-mukeni": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜向けに",
+  "url": "https://nihongokyoshi-net.com/2018/11/21/jlptn3-grammar-mukeni/",
+  "y": "dành cho; danh từ + 向けに"
+ },
+ "N:n3-youtosuru": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ようとする",
+  "url": "https://nihongokyoshi-net.com/2019/01/16/jlptn3-grammar-youtosuru/",
+  "y": "thể ý chí + とする: sắp làm hoặc cố làm"
+ },
+ "N:n3-wakeniwaikanai": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜わけにはいかない",
+  "url": "https://nihongokyoshi-net.com/2019/05/21/jlptn3-grammar-wakeniwaikanai/",
+  "y": "thể từ điển: không thể làm; thể ない: phải làm"
+ },
+ "N:n3-wokomete": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜を込めて",
+  "url": "https://nihongokyoshi-net.com/2019/06/03/jlptn3-grammar-wokomete/",
+  "y": "gửi vào tình cảm, sức lực; danh từ + を込めて"
+ },
+ "N:n3-tooshite": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜を通して / 〜を通じて（期間）",
+  "url": "https://nihongokyoshi-net.com/2019/01/17/jlptn3-grammar-tooshite/",
+  "y": "suốt thời gian; danh từ chỉ thời gian + を通じて"
+ },
+ "N:n4-shika": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜しか〜ない",
+  "url": "https://nihongokyoshi-net.com/2019/08/15/jlptn4-grammar-shika/",
+  "y": "danh từ, số lượng + しか…ない"
+ },
+ "N:n4-soudesu": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜そうです（伝聞",
+  "url": "https://nihongokyoshi-net.com/2019/02/24/jlptn4-grammar-soudesu/",
+  "y": "kể lại điều nghe, đọc được; thể thường + そうです"
+ },
+ "N:n4-soudesu-2": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜そうです（様態）",
+  "url": "https://nihongokyoshi-net.com/2019/08/08/jlptn4-grammar-soudesu-2/",
+  "y": "trông có vẻ; tính từ bỏ い/な + そうです"
+ },
+ "N:n4-tabakari": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜たばかり",
+  "url": "https://nihongokyoshi-net.com/2018/04/12/jlptn4-grammar-tabakari/",
+  "y": "thể た + ばかり: vừa mới"
+ },
+ "N:n4-tameni": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ために",
+  "url": "https://nihongokyoshi-net.com/2019/03/05/jlptn4-grammar-tameni/",
+  "y": "thể từ điển hoặc danh từ + の + ために: mục đích"
+ },
+ "N:n4-taradoodesuka": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜たらどうですか",
+  "url": "https://nihongokyoshi-net.com/2018/06/24/jlptn4-grammar-taradoodesuka/",
+  "y": "gợi ý, thể た + らどうですか; trực tiếp hơn たほうがいい"
+ },
+ "N:n4-teiku": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ていく",
+  "url": "https://nihongokyoshi-net.com/2020/01/06/jlptn4-grammar-teiku/",
+  "y": "biến đổi từ nay về sau; hướng ra xa người nói"
+ },
+ "N:n4-teshimau": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜てしまう",
+  "url": "https://nihongokyoshi-net.com/2020/01/02/jlptn4-grammar-teshimau/",
+  "y": "làm xong hẳn; hoặc lỡ làm, tiếc"
+ },
+ "N:n4-deshou": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜でしょう",
+  "url": "https://nihongokyoshi-net.com/2020/01/30/jlptn4-grammar-deshou/",
+  "y": "phỏng đoán khá chắc; thể thường + でしょう"
+ },
+ "N:n4-temiru": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜てみる",
+  "url": "https://nihongokyoshi-net.com/2019/03/22/jlptn4-grammar-temiru/",
+  "y": "làm thử để xem"
+ },
+ "N:n4-nikui": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜にくい",
+  "url": "https://nihongokyoshi-net.com/2019/05/01/jlptn4-grammar-nikui/",
+  "y": "khó làm; gốc ます + にくい"
+ },
+ "N:n4-hougaii": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ほうがいい",
+  "url": "https://nihongokyoshi-net.com/2018/04/19/jlptn4-grammar-hougaii/",
+  "y": "khuyên, có ý \"không làm thì không hay\"; thể た hoặc ない"
+ },
+ "N:n4-hodo-nai": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ほど〜ない（比較）",
+  "url": "https://nihongokyoshi-net.com/2019/04/18/jlptn4-grammar-hodo-nai/",
+  "y": "không bằng; danh từ + ほど…ない"
+ },
+ "N:n4-mama": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜まま",
+  "url": "https://nihongokyoshi-net.com/2019/05/24/jlptn4-grammar-mama/",
+  "y": "giữ nguyên trạng thái; thể た, thể ない, danh từ + の + まま"
+ },
+ "N:n4-yasui": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜やすい",
+  "url": "https://nihongokyoshi-net.com/2019/05/02/jlptn4-grammar-yasui/",
+  "y": "dễ làm; gốc ます + やすい"
+ },
+ "N:n5-tekara": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜てから",
+  "url": "https://nihongokyoshi-net.com/2020/08/16/jlptn5-grammar-tekara/",
+  "y": "làm X trước, xong mới làm Y; ví dụ có cả việc chưa làm"
+ },
+ "N:n5-temoiidesuka": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜てもいいですか",
+  "url": "https://nihongokyoshi-net.com/2019/02/23/jlptn5-grammar-temoiidesuka/",
+  "y": "xin phép; thể て + もいいですか"
+ },
+ "N:n5-tai": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜たい",
+  "url": "https://nihongokyoshi-net.com/2020/02/12/jlptn5-grammar-tai/",
+  "y": "gốc ます + たい"
+ },
+ "N:n5-toki": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜とき",
+  "url": "https://nihongokyoshi-net.com/2018/06/09/jlptn5-grammar-toki/",
+  "y": "thể thường, い, な, の + とき"
+ },
+ "N:n5-nakutemoii": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜なくてもいい",
+  "url": "https://nihongokyoshi-net.com/2019/09/04/jlptn5-grammar-nakutemoii/",
+  "y": "không cần; gốc ない + くてもいい"
+ },
+ "N:n5-nakerebanaranai": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜なければならない",
+  "url": "https://nihongokyoshi-net.com/2020/02/06/jlptn5-grammar-nakerebanaranai/",
+  "y": "phải; gốc ない + ければならない"
+ },
+ "N:n5-yori": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜は〜より",
+  "url": "https://nihongokyoshi-net.com/2019/08/14/jlptn5-grammar-yori/",
+  "y": "A は B より + tính từ"
+ },
+ "N:n5-masho": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ましょう",
+  "url": "https://nihongokyoshi-net.com/2017/12/05/jlptn5-grammar-masho/",
+  "y": "rủ cùng làm, hoặc nhận lời rủ"
+ },
+ "N:n5-mashouka": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ましょうか",
+  "url": "https://nihongokyoshi-net.com/2019/08/07/jlptn5-grammar-mashouka/",
+  "y": "ngỏ ý giúp: ましょうか"
+ },
+ "N:n1-ikannikakawarazu": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜いかんに関わらず / 〜いかんによらず / 〜いかんを問",
+  "url": "https://nihongokyoshi-net.com/2019/07/03/jlptn1-grammar-ikannikakawarazu/",
+  "y": "bất kể thế nào; danh từ(の) + いかんにかかわらず"
+ },
+ "N:n2-towazu": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜を問わず",
+  "url": "https://nihongokyoshi-net.com/2019/02/14/jlptn2-grammar-towazu/",
+  "y": "bất kể; danh từ + を問わず"
+ },
+ "N:n3-sae": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜さえ",
+  "url": "https://nihongokyoshi-net.com/2019/01/17/jlptn3-grammar-sae/",
+  "y": "\"cả… cũng\"; danh từ + さえ"
+ },
+ "N:n3-tatokoro-2": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜たところ",
+  "url": "https://nihongokyoshi-net.com/2019/01/23/jlptn3-grammar-tatokoro-2/",
+  "y": "làm rồi mới có kết quả hoặc mới biết; thể た + ところ"
+ },
+ "N:n4-kadouka": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜かどうか",
+  "url": "https://nihongokyoshi-net.com/2020/01/28/jlptn4-grammar-kadouka/",
+  "y": "câu hỏi nằm trong câu; thể thường + かどうか"
+ },
+ "N:n5-masenka": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜ませんか",
+  "url": "https://nihongokyoshi-net.com/2019/12/14/jlptn5-grammar-masenka/",
+  "y": "mời người khác"
+ },
+ "N:n3-bekidatta": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜べきだった / 〜べきではなかった",
+  "url": "https://nihongokyoshi-net.com/2019/10/18/jlptn3-grammar-bekidatta/",
+  "y": "đáng lẽ nên; phủ định là べきではなかった"
+ },
+ "N:n2-nikuwaete": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜に加えて",
+  "url": "https://nihongokyoshi-net.com/2019/06/15/jlptn2-grammar-nikuwaete/",
+  "y": "không chỉ… mà còn thêm; danh từ + に加えて"
+ },
+ "N:n4-tekuru-change": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜てくる（変化・移動）",
+  "url": "https://nihongokyoshi-net.com/2018/09/26/jlptn4-grammar-tekuru-change/",
+  "y": "biến đổi từ trước tới nay; hướng về phía người nói; thể て + くる"
+ },
+ "N:n3-shikanai-hokanai": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜しかない / 〜ほかない",
+  "url": "https://nihongokyoshi-net.com/2018/07/04/jlptn3-grammar-shikanai-hokanai/",
+  "y": "thể từ điển + しかない: không còn cách nào khác"
+ },
+ "N:n4-soudesu-3": {
+  "hang": 2,
+  "ten": "日本語教師のN1et, 〜そうです（直前）",
+  "url": "https://nihongokyoshi-net.com/2019/08/13/jlptn4-grammar-soudesu-3/",
+  "y": "sắp xảy ra; động từ gốc ます + そうです"
+ },
+ "T:ja005": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 005",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/005.html",
+  "y": "あります cho vật, います cho người và động vật"
+ },
+ "T:ja018": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 018",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/018.html",
+  "y": "cách đọc giờ, có 4時, 7時, 9時 đặc biệt"
+ },
+ "T:ja029": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 029",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/029.html",
+  "y": "に đánh dấu thời điểm: giờ, thứ, ngày"
+ },
+ "T:ja030": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 030",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/030.html",
+  "y": "tính từ い phủ định くありません / くないです"
+ },
+ "T:ja036": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 036",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/036.html",
+  "y": "tính từ な phủ định ではありません"
+ },
+ "T:ja044": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 044",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/044.html",
+  "y": "ています việc đang diễn ra"
+ },
+ "T:ja045": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 045",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/045.html",
+  "y": "ています còn chỉ trạng thái còn lại sau thay đổi"
+ },
+ "T:ja053": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 053",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html",
+  "y": "các trợ từ cách; を còn dùng cho nơi đi qua và nơi rời khỏi"
+ },
+ "T:ja056": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 056",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/056.html",
+  "y": "てください yêu cầu lịch sự"
+ },
+ "T:ja058": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 058",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/058.html",
+  "y": "てもいいです cho phép"
+ },
+ "T:ja060": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 060",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/060.html",
+  "y": "ないでください yêu cầu đừng làm"
+ },
+ "T:ja063": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 063",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/063.html",
+  "y": "ましょう rủ, nhận lời rủ, nêu ý định của người nói"
+ },
+ "T:ja067": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 067",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/067.html",
+  "y": "gốc ます + たいです; phủ định たくありません, たくないです"
+ },
+ "T:ja072": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 072",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/072.html",
+  "y": "thể từ điển + ことができます"
+ },
+ "T:ja074": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 074",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/074.html",
+  "y": "cách chia thể khả năng"
+ },
+ "T:ja075": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 075",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/075.html",
+  "y": "でしょう phỏng đoán; thể thường (kể cả phủ định) + でしょう"
+ },
+ "T:ja076": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 076",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/076.html",
+  "y": "かもしれません, thể thường かもしれない; khả năng thấp hơn でしょう; にちがいありません"
+ },
+ "T:ja080": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 080",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/080.html",
+  "y": "biến động từ thành danh từ bằng こと, の"
+ },
+ "T:ja070": {
+  "hang": 1,
+  "ten": "ĐH Ngoại ngữ Tokyo (TUFS), ngữ pháp Nhật, bài 070",
+  "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/070.html",
+  "y": "すきです, きらいです: thứ thích đi với が"
+ },
+ "D:怪不得": {
+  "hang": 2,
+  "ten": "CC-CEDICT, 怪不得",
+  "url": "https://www.mdbg.net/chinese/dictionary?wdqb=%E6%80%AA%E4%B8%8D%E5%BE%97",
+  "y": "thảo nào, không lạ gì"
+ },
+ "D:难怪": {
+  "hang": 2,
+  "ten": "CC-CEDICT, 难怪",
+  "url": "https://www.mdbg.net/chinese/dictionary?wdqb=%E9%9A%BE%E6%80%AA",
+  "y": "không lạ gì (rằng…)"
+ },
+ "D:要不是": {
+  "hang": 2,
+  "ten": "CC-CEDICT, 要不是",
+  "url": "https://www.mdbg.net/chinese/dictionary?wdqb=%E8%A6%81%E4%B8%8D%E6%98%AF",
+  "y": "nếu không phải vì"
+ },
+ "D:根本": {
+  "hang": 2,
+  "ten": "CC-CEDICT, 根本",
+  "url": "https://www.mdbg.net/chinese/dictionary?wdqb=%E6%A0%B9%E6%9C%AC",
+  "y": "phó từ: hoàn toàn (không)"
+ },
+ "D:于是": {
+  "hang": 2,
+  "ten": "CC-CEDICT, 于是",
+  "url": "https://www.mdbg.net/chinese/dictionary?wdqb=%E4%BA%8E%E6%98%AF",
+  "y": "thế là, do đó, vì vậy"
+ },
+ "D:眼看": {
+  "hang": 2,
+  "ten": "CC-CEDICT, 眼看",
+  "url": "https://www.mdbg.net/chinese/dictionary?wdqb=%E7%9C%BC%E7%9C%8B",
+  "y": "sắp, chẳng mấy chốc"
+ },
+ "D:再说": {
+  "hang": 2,
+  "ten": "CC-CEDICT, 再说",
+  "url": "https://www.mdbg.net/chinese/dictionary?wdqb=%E5%86%8D%E8%AF%B4",
+  "y": "nói lại; để sau hãy bàn; hơn nữa"
+ },
+ "D:所谓": {
+  "hang": 2,
+  "ten": "CC-CEDICT, 所谓",
+  "url": "https://www.mdbg.net/chinese/dictionary?wdqb=%E6%89%80%E8%B0%93",
+  "y": "cái gọi là"
+ },
+ "D:简直": {
+  "hang": 2,
+  "ten": "CC-CEDICT, 简直",
+  "url": "https://www.mdbg.net/chinese/dictionary?wdqb=%E7%AE%80%E7%9B%B4",
+  "y": "đơn giản là, thật sự là"
+ },
+ "D:随着": {
+  "hang": 2,
+  "ten": "CC-CEDICT, 随着",
+  "url": "https://www.mdbg.net/chinese/dictionary?wdqb=%E9%9A%8F%E7%9D%80",
+  "y": "cùng với, theo đà"
+ },
+ "D:哪怕": {
+  "hang": 2,
+  "ten": "CC-CEDICT, 哪怕",
+  "url": "https://www.mdbg.net/chinese/dictionary?wdqb=%E5%93%AA%E6%80%95",
+  "y": "dù cho, dẫu"
+ },
+ "D:大不了": {
+  "hang": 2,
+  "ten": "CC-CEDICT, 大不了",
+  "url": "https://www.mdbg.net/chinese/dictionary?wdqb=%E5%A4%A7%E4%B8%8D%E4%BA%86",
+  "y": "tệ nhất thì; (dạng phủ định) nghiêm trọng"
+ },
+ "D:压根儿": {
+  "hang": 2,
+  "ten": "CC-CEDICT, 压根儿",
+  "url": "https://www.mdbg.net/chinese/dictionary?wdqb=%E5%8E%8B%E6%A0%B9%E5%84%BF",
+  "y": "(压根) chủ yếu dùng với phủ định: ngay từ đầu; hoàn toàn"
+ }
+}

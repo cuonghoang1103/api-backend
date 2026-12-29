@@ -256,7 +256,7 @@ export const NGAY_11: Lesson[] = [
         t: "note",
         title: "⚠️ Lỗi hay sai với bội số",
         items: [
-          "~~twice higher than~~ / ~~twice more than~~ → **twice as high as**, **twice as many as**. **twice** chỉ đi với as…as hoặc với danh từ (twice the number). Từ three times trở lên mới dùng được cả hai (three times higher than / three times as high as).",
+          "~~twice higher than~~ / ~~twice more than~~ → **twice as high as**, **twice as many as**. Khi so gấp đôi, **twice** đi với as…as hoặc với the + danh từ (twice the number). Từ three times trở lên mới dùng được cả hai (three times higher than / three times as high as).",
           "**two times as high as** không sai ngữ pháp, nhưng người bản ngữ gần như luôn viết **twice** — dùng twice cho tự nhiên.",
           "~~increased four times~~ dễ bị hiểu là “tăng bốn lần khác nhau”. Viết **quadrupled**, **rose fourfold** hoặc **was four times as high as**.",
           "~~as twice many as~~ → **twice as many as**. Bội số đứng **trước** chữ as đầu tiên.",
@@ -265,7 +265,7 @@ export const NGAY_11: Lesson[] = [
           "**double** đứng ngay trước the (giống half, twice): **double the figure** (không ~~the double figure~~, không ~~double of the figure~~).",
         ],
       },
-      { t: "rule", formula: "twice / three times + as + adj / many / much (N) + as · N + doubled / tripled · a fourfold increase in + N", vi: "Số sau ÷ số trước = bội số. twice chỉ đi với as…as; không viết twice higher than." },
+      { t: "rule", formula: "twice / three times + as + adj / many / much (N) + as · N + doubled / tripled · a fourfold increase in + N", vi: "Số sau ÷ số trước = bội số. twice đi với as…as hoặc the + danh từ (twice the number); không viết twice higher than." },
       {
         t: "quiz",
         id: "t3d11-boi-so-dich",

@@ -14,7 +14,7 @@ export type NnPodcast = (typeof NN_PODCAST)[number];
 
 /** Cấp theo thứ tự dễ → khó của từng ngôn ngữ. */
 export const CAP_PODCAST: Record<NnPodcast, readonly string[]> = {
-  en: ['A1', 'A2', 'B1', 'B2', 'C1'],
+  en: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
   ja: ['N5', 'N4', 'N3', 'N2', 'N1'],
   zh: ['HSK1', 'HSK2', 'HSK3', 'HSK4', 'HSK5', 'HSK6'],
 };

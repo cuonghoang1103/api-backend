@@ -425,7 +425,7 @@ export const NGAY_21: Lesson[] = [
           },
           {
             formula: 'S + said (that) + … / S + told + O + (that) + …',
-            vi: 'Kể lại lời của một người cụ thể. said không có tân ngữ; told phải có người nghe (told me, told us).',
+            vi: 'Kể lại lời của một người cụ thể. told đi thẳng với người nghe (told me, told us); said thì không (~~said me~~).',
             examples: [
               { en: 'The website said the room was quiet.', vi: 'Trang web nói phòng này yên tĩnh.' },
               { en: 'Anjali told me she would send an email.', vi: 'Anjali bảo tôi là chị ấy sẽ gửi email.' },

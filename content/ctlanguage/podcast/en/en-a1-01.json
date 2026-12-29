@@ -44,9 +44,9 @@
       "np": [
         {
           "mau": "Is this + N + adj?",
-          "giai": "Câu hỏi với \"be\": đưa is/are lên trước chủ ngữ. Trả lời ngắn: \"Yes, it is / No, it isn't\".",
-          "vd": "Is this bag yours?",
-          "vdV": "Cái túi này của bạn à?"
+          "giai": "Câu hỏi với \"be\": đưa is/are lên trước chủ ngữ, cuối câu là tính từ. Trả lời ngắn: \"Yes, it is / No, it isn't\". Muốn hỏi \"của ai\" thì là mẫu khác: thay tính từ bằng yours, his, hers — \"Is this bag yours?\" (Cái túi này của bạn à?).",
+          "vd": "Is this chair free?",
+          "vdV": "Ghế này còn trống không?"
         }
       ]
     },
@@ -177,7 +177,7 @@
       "np": [
         {
           "mau": "a / an + nghề nghiệp",
-          "giai": "Tiếng Anh bắt buộc có a/an trước nghề: I'm a cook, She's an engineer (an trước nguyên âm).",
+          "giai": "Nói một người làm nghề gì thì cần a/an trước tên nghề: I'm a cook, She's an engineer (an trước ÂM nguyên âm). Nói nhiều người thì bỏ a/an và thêm -s: They are cooks. Có my, her… rồi cũng thôi a/an: She's my teacher.",
           "vd": "My mother is a nurse.",
           "vdV": "Mẹ tôi là y tá."
         }

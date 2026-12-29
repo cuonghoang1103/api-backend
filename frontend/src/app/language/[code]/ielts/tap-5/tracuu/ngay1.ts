@@ -24,7 +24,7 @@ export const TRA_1: Block[] = [
     { formula: 'By the time + S + V2, S + had + V3', vi: 'Việc xong trước một mốc quá khứ.', examples: [{ en: 'By the time help arrived, the fire had destroyed the roof.', vi: 'Lúc cứu hộ tới, lửa đã thiêu rụi mái nhà.' }] },
     { formula: 'S + believe / know / own / consist of / contain / depend on (không V-ing)', vi: 'Động từ trạng thái không dùng tiếp diễn.', examples: [{ en: 'The board consists of twelve members.', vi: 'Hội đồng gồm mười hai thành viên.' }] },
   ] },
-  { t: 'rule', formula: 'when / once / until + S + V(s/es)  ·  By + mốc tương lai → will have + V3  ·  By the time + V2 → had + V3', vi: 'Sau từ nối thời gian không có will; By luôn đi với thì hoàn thành. This is the first time + hiện tại hoàn thành.' },
+  { t: 'rule', formula: 'when / once / until + S + V(s/es)  ·  By + mốc tương lai → will have + V3  ·  By the time + V2 → had + V3', vi: 'Sau từ nối thời gian không có will. By + mốc, nói việc đã xong → thì hoàn thành; nói trạng thái lúc đó → thì đơn (By 2010, most homes had internet access). This is the first time + hiện tại hoàn thành.' },
 
   { t: 'h', text: '(Ngày 1 · mục 5) Hedging band 8 — đúng liều' },
   { t: 'patterns', rows: [

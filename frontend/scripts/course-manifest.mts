@@ -299,6 +299,24 @@ const SPECS: Spec[] = [
       return out;
     },
   },
+  // Bắc cầu nghe–nói A1 → A2 (20 ngày, đang soạn, 29/12/2026): bac-cau/ngay/ngayN.ts export NGAY_N; mọi id phải `bcdN-…`.
+  {
+    name: 'Tiếng Anh Bắc cầu nghe–nói',
+    dir: join(LANG, 'bac-cau/ngay'),
+    loader: 'index.ts',
+    prefix: 'ngay',
+    idPrefix: (n) => `bcd${n}-`,
+    written: async () => {
+      const dir = join(LANG, 'bac-cau/ngay');
+      const out: Record<number, Lesson[]> = {};
+      for (const n of numbered(dir, 'ngay')) {
+        const ls: Lesson[] = (await load(join(dir, `ngay${n}.ts`)))[`NGAY_${n}`];
+        if (!Array.isArray(ls)) throw new Error(`bac-cau/ngay${n}.ts không export NGAY_${n}`);
+        out[n] = ls;
+      }
+      return out;
+    },
+  },
   // Khoá JP (tiếng Nhật 0→N1) và CH (tiếng Trung 0→HSK 6), 05/10/2026: baiN.ts export BAI_N.
   ...(['jp', 'ch'] as const).map((k): Spec => ({
     name: k.toUpperCase(),

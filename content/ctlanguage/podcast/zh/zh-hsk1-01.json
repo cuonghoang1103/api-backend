@@ -106,7 +106,7 @@
       "np": [
         {
           "mau": "số + 个 + (danh từ)",
-          "giai": "Giữa số và danh từ luôn có lượng từ; 个 là lượng từ đa năng. Khi danh từ đã rõ có thể bỏ: 一个(苹果)三块.",
+          "giai": "Giữa số và danh từ thường cần lượng từ; 个 là lượng từ đa năng. Vài chữ như 天, 年 thì không cần: 三天 (ba ngày), 两年 (hai năm). Khi danh từ đã rõ có thể bỏ: 一个(苹果)三块.",
           "vd": "我要两个包子。",
           "vdDoc": "Wǒ yào liǎng ge bāozi.",
           "vdV": "Tôi lấy hai cái bánh bao."
@@ -151,7 +151,7 @@
       "np": [
         {
           "mau": "几 + lượng từ",
-          "giai": "几 hỏi số lượng nhỏ (thường dưới 10), luôn đi kèm lượng từ: 几个, 几块, 几位.",
+          "giai": "几 hỏi số lượng nhỏ (thường dưới 10), thường đi kèm lượng từ: 几个, 几块, 几位. Hỏi ngày, giờ thì nói thẳng: 几天 (mấy ngày), 几点 (mấy giờ).",
           "vd": "你要几个？",
           "vdDoc": "Nǐ yào jǐ ge?",
           "vdV": "Bạn lấy mấy cái?"
@@ -345,7 +345,7 @@
   "yNghia": "Mai chỉ được bớt năm tệ, nhưng thứ cô nhận về lớn hơn nhiều: một nụ cười và lời mời \"mai lại đến\". Khi bạn cố nói tiếng của người ta, dù mới vài câu, người nghe cảm nhận được sự tôn trọng — và cánh cửa tự mở ra.",
   "meo": [
     "太 + tính từ + 了 = \"… quá\": 太贵了 (đắt quá), 太好了 (tuyệt quá). Đừng quên chữ 了 ở cuối.",
-    "Đếm đồ vật cần lượng từ: số + 个 + danh từ (一个苹果, 十个苹果). Hỏi số lượng nhỏ dùng 几: 你买几个？",
+    "Đếm đồ vật thì cần lượng từ: số + 个 + danh từ (一个苹果, 十个苹果). Hỏi số lượng nhỏ dùng 几: 你买几个？",
     "Thêm 吗 vào cuối câu kể để thành câu hỏi có/không: 你是学生 → 你是学生吗？",
     "一 đọc thanh 2 (yí) trước thanh 4: 一个 yí ge; 不 cũng vậy: 不客气 bú kèqi. Trong tập này pinyin ghi theo cách đọc thực tế."
   ],

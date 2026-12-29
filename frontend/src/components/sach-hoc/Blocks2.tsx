@@ -13,6 +13,7 @@ import ChatMarkdown from '@/components/chat/ChatMarkdown';
 import type { Block, Role, Voice } from './types';
 import { play, stopAudio, skipClip, AI_TIMEOUT, ngonNguKhoa, type Clip } from './audio';
 import { dungLoiDan } from './nghe';
+import { ghepDoc } from './ghepDoc';
 import { DemDocCau } from './DemDocCau';
 import dynamic from 'next/dynamic';
 import { ChuBoSung, Inline, Kj } from './Blocks';
@@ -560,7 +561,7 @@ function BuildItem({ it, n, cu, onDoi, onDone }: { it: Extract<Block, { t: 'buil
     const ok = [it.answer, ...(it.alt ?? [])].some((a) => joined(a) === joined(text));
     dat(picked, ok);
     onDone(ok);
-    if (ok) play({ text: it.answer.join('') });
+    if (ok) play({ text: ghepDoc(it.answer) });
   };
   return (
     <div className={s.qItem}>

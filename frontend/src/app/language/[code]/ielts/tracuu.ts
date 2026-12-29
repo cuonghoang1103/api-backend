@@ -51,7 +51,7 @@ export const TRA_CONG_THUC: Lesson = {
         'Thiếu chủ ngữ: ~~Is hot today.~~ → **It is hot today.**',
       ],
     },
-    { t: 'rule', formula: 'S + V (+ O / C / A)', vi: 'Câu tiếng Anh **luôn có chủ ngữ và động từ**; phần sau tuỳ động từ cần gì.' },
+    { t: 'rule', formula: 'S + V (+ O / C / A)', vi: 'Câu kể cần đủ **chủ ngữ và động từ** (câu ra lệnh thì ẩn "you": Sit down!); phần sau tuỳ động từ cần gì.' },
 
     { t: 'h', text: '2. Động từ "to be" ở hiện tại: am / is / are (Ngày 1)' },
     {
@@ -139,7 +139,7 @@ export const TRA_CONG_THUC: Lesson = {
       t: 'note',
       title: 'Người Việt hay nhầm (Ngày 1)',
       items: [
-        'Dùng hiện tại đơn cho việc **đang** làm: ~~Look! It rains.~~ → **Look! It is raining.** (việc đang diễn ra lúc nói là thì **hiện tại tiếp diễn**, học ở Ngày 9).',
+        'Dùng hiện tại đơn cho **hành động đang** diễn ra: ~~Look! It rains.~~ → **Look! It is raining.** (việc đang diễn ra lúc nói là thì **hiện tại tiếp diễn**, học ở Ngày 9). Trạng thái thì vẫn hiện tại đơn: **I know. · I want some water.**',
         '~~My mother work in a hospital.~~ → **My mother works in a hospital.** Hãy tập thói quen **nhìn chủ ngữ trước rồi mới viết động từ**.',
         "~~He doesn't likes coffee.~~ → **He doesn't like coffee.** · ~~Does she works here?~~ → **Does she work here?**",
       ],
@@ -218,7 +218,7 @@ export const TRA_CONG_THUC: Lesson = {
       head: ['', 'Đếm được số ít', 'Đếm được số nhiều', 'Không đếm được'],
       rows: [
         ['Ví dụ', 'a job, an idea', 'jobs, ideas', 'work, information, advice, money'],
-        ['Mạo từ', '**a / an / the** (bắt buộc có một từ đứng trước)', 'không mạo từ / **the / some**', 'không mạo từ / **the / some**, KHÔNG a/an'],
+        ['Mạo từ', '**a / an / the / my…** (cần một từ đứng trước, trừ cụm cố định: go to school, by bus)', 'không mạo từ / **the / some**', 'không mạo từ / **the / some**, KHÔNG a/an'],
         ['Động từ đi sau', 'số ít: The job **is**…', 'số nhiều: Jobs **are**…', 'số ít: Information **is**…'],
         ['"nhiều"', '—', '**many** / a lot of', '**much** / a lot of'],
         ['"ít"', '—', '**few** (ít, gần như không) · **a few** (một vài)', '**little** (ít, gần như không) · **a little** (một chút)'],
@@ -413,7 +413,7 @@ export const TRA_CONG_THUC: Lesson = {
         '~~I am boring.~~ (ý: tôi thấy chán) → I am **bored**. — người cảm thấy → -ed',
       ],
     },
-    { t: 'rule', formula: 'a / the + adj + N · S + be / look / feel / seem / sound + adj', vi: 'Tính từ đứng trước danh từ hoặc sau be / động từ nối; không thêm -s.' },
+    { t: 'rule', formula: 'a / the + adj + N · S + be / look / feel / seem / sound + adj', vi: 'Tính từ đứng trước danh từ hoặc sau be / động từ nối; không thêm -s. Riêng something / anything + adj: something new.' },
     { t: 'rule', formula: 'opinion + size + age + shape + colour + origin + material + purpose + N', vi: 'Ý kiến đứng đầu, mục đích sát danh từ nhất; thường chỉ dùng 2–3 tính từ.' },
     { t: 'rule', formula: 'người + be / feel + V-ed (cảm thấy) · vật / việc / người gây ra + be + V-ing', vi: 'I am bored (tôi thấy chán) ↔ The lesson is boring (bài học gây chán).' },
 
@@ -438,8 +438,8 @@ export const TRA_CONG_THUC: Lesson = {
       caption: 'Loại trạng từ và vị trí quen thuộc',
       head: ['Loại', 'Từ hay gặp', 'Vị trí', 'Ví dụ'],
       rows: [
-        ['**Cách thức** (như thế nào?)', 'quickly, carefully, clearly, well, badly', 'Sau động từ, hoặc **sau tân ngữ** — không chen giữa động từ và tân ngữ', 'She checked the report **carefully**. (~~checked carefully the report~~)'],
-        ['**Tần suất** (bao lâu một lần?)', 'always, usually, often, sometimes, rarely, never', '**Trước động từ thường**, **sau be**, sau trợ động từ', 'I **usually** work from home. · He **is always** online. · I **don\'t often** go out.'],
+        ['**Cách thức** (như thế nào?)', 'quickly, carefully, clearly, well, badly', 'Sau động từ, hoặc **sau tân ngữ** — không chen giữa động từ và tân ngữ. Từ đuôi -ly còn đứng được **trước động từ**', 'She checked the report **carefully**. = She **carefully** checked the report. (~~checked carefully the report~~)'],
+        ['**Tần suất** (bao lâu một lần?)', 'always, usually, often, sometimes, rarely, never', '**Trước động từ thường**, **sau be**, sau trợ động từ. Riêng usually, often, sometimes đứng **đầu câu** cũng được', 'I **usually** work from home. · He **is always** online. · I **don\'t often** go out. · **Sometimes** I work late.'],
         ['**Mức độ** (đến mức nào?)', 'very, really, quite, extremely, fairly, too, so', '**Trước tính từ / trạng từ** mà nó bổ nghĩa', '**extremely** busy · **quite** slowly · **too** expensive'],
         ['**enough** (đủ)', 'enough', '**Sau** tính từ / trạng từ, nhưng **trước** danh từ', 'old **enough** · fast **enough** · **enough** time / **enough** chairs'],
         ['**Thời gian, nơi chốn**', 'yesterday, today, soon, here, there, at home', 'Thường ở **cuối câu**; thứ tự: **nơi chốn → thời gian**', 'I worked **at home yesterday**. (~~yesterday at home~~ nghe kém tự nhiên)'],
@@ -456,11 +456,11 @@ export const TRA_CONG_THUC: Lesson = {
       caption: 'Cách tạo dạng so sánh',
       head: ['Loại tính từ', 'So sánh hơn', 'So sánh nhất', 'Ví dụ'],
       rows: [
-        ['1 âm tiết', '+ **-er** (+ than)', 'the + **-est**', 'cheap → **cheaper** → **the cheapest**'],
-        ['1 âm tiết: 1 nguyên âm + 1 phụ âm cuối', 'gấp đôi phụ âm + -er', 'the + gấp đôi + -est', 'big → **bigger** → **the biggest** · hot → **hotter**'],
+        ['1 âm tiết', '+ **-er** (+ than)', 'the + **-est**', 'cheap → **cheaper** → **the cheapest** (ngoại lệ: fun → **more fun**)'],
+        ['1 âm tiết: 1 nguyên âm + 1 phụ âm cuối', 'gấp đôi phụ âm + -er', 'the + gấp đôi + -est', 'big → **bigger** → **the biggest** · hot → **hotter** (tận cùng -w thì không gấp đôi: slow → **slower**)'],
         ['tận cùng **-e**', '+ **-r**', 'the + **-st**', 'large → **larger** → **the largest**'],
         ['2 âm tiết tận cùng **-y**', 'y → **i** + er', 'the + **iest**', 'busy → **busier** → **the busiest** · easy → **easier**'],
-        ['2 âm tiết trở lên (còn lại)', '**more** + adj', '**the most** + adj', 'useful → **more useful** → **the most useful** · expensive → **more expensive**'],
+        ['2 âm tiết trở lên (còn lại)', '**more** + adj', '**the most** + adj', 'useful → **more useful** → **the most useful** · expensive → **more expensive** (vài từ 2 âm tiết hay thêm -er: quiet → **quieter**, simple → **simpler**)'],
         ['**Bất quy tắc**', 'good → **better** · bad → **worse** · far → **further / farther** · many / much → **more** · little → **less**', 'the **best** · the **worst** · the **furthest** · the **most** · the **least**', 'This is **the best** laptop I have ever used.'],
         ['**Trạng từ -ly**', '**more** + adv', '**the most** + adv', 'She works **more efficiently** at home. (fast → faster, hard → harder)'],
       ],
@@ -474,7 +474,7 @@ export const TRA_CONG_THUC: Lesson = {
         { formula: 'much / far / a lot / slightly + adj-er / more + adj', vi: 'Nhấn mạnh mức chênh lệch (hơn nhiều / hơn một chút) — rất hay dùng trong Task 1', examples: [{ en: 'Rent in the city centre is much higher than in the suburbs.', vi: 'Tiền thuê nhà ở trung tâm cao hơn nhiều so với ở ngoại ô.' }, { en: 'The second laptop is slightly more expensive.', vi: 'Chiếc laptop thứ hai đắt hơn một chút.' }] },
       ],
     },
-    { t: 'rule', formula: 'adj-er / more + adj + than · the + adj-est / the most + adj · (not) as + adj + as · much / far + so sánh hơn', vi: '1 âm tiết → -er/-est; 2 âm tiết trở lên → more/most (trừ -y → -ier/-iest); good → better → best.' },
+    { t: 'rule', formula: 'adj-er / more + adj + than · the + adj-est / the most + adj · (not) as + adj + as · much / far + so sánh hơn', vi: '1 âm tiết → -er/-est; 2 âm tiết trở lên → thường là more/most (trừ -y → -ier/-iest); good → better → best.' },
     { t: 'rule', formula: 'absolutely / really + adj mạnh (exhausted, amazing, terrible) · Adv bình luận, + S + V · a + adj + N ↔ V + adv', vi: 'Tính từ mạnh thay cho "very + adj"; trạng từ đầu câu thể hiện thái độ; Task 1 xen kẽ "a sharp rise" và "rose sharply".' },
 
     /* ── Ngày 8 ── */
@@ -567,7 +567,7 @@ export const TRA_CONG_THUC: Lesson = {
         ['① Đang xảy ra **ngay lúc nói**', 'Việc bắt đầu trước lúc nói một chút và chưa xong.', '**Listen!** Someone **is knocking** at the door. — Nghe kìa! Có người đang gõ cửa.'],
         ['② **Tạm thời**, quanh giai đoạn hiện nay', 'Không nhất thiết đang làm đúng giây này, nhưng đang diễn ra **trong tuần này / tháng này / dạo này**, và sẽ kết thúc.', 'I **am staying** with my aunt **this month** because my flat is being repaired. — Tháng này tôi ở nhờ nhà dì.'],
         ['③ **Xu hướng đang thay đổi**', 'Một quá trình **đang tăng / giảm / thay đổi** trong xã hội. Hay đi với **more and more, increasingly, these days, nowadays**.', '**More and more** young people **are volunteering** in their free time. — Ngày càng nhiều bạn trẻ làm tình nguyện lúc rảnh.'],
-        ['④ **Kế hoạch đã sắp xếp** cho tương lai gần (nâng cao)', 'Đã hẹn, đã đặt, đã sắp xếp xong. Luôn có **thời gian tương lai** trong câu.', 'I **am meeting** the volunteer coordinator **tomorrow morning**. — Sáng mai tôi gặp người điều phối tình nguyện viên (đã hẹn).'],
+        ['④ **Kế hoạch đã sắp xếp** cho tương lai gần (nâng cao)', 'Đã hẹn, đã đặt, đã sắp xếp xong. Trong câu thường có **thời gian tương lai**, hoặc người nghe tự hiểu: **Are you coming** to the party?', 'I **am meeting** the volunteer coordinator **tomorrow morning**. — Sáng mai tôi gặp người điều phối tình nguyện viên (đã hẹn).'],
       ],
     },
     {
@@ -582,8 +582,8 @@ export const TRA_CONG_THUC: Lesson = {
         ['Khác', 'cost, weigh, contain, depend, matter, consist of', 'The ticket **costs** ten dollars. · It **depends** on the weather.'],
       ],
     },
-    { t: 'rule', formula: 'S + am / is / are (+ not) + V-ing · Am / Is / Are + S + V-ing?', vi: 'Đang xảy ra lúc nói · tạm thời quanh hiện tại · xu hướng đang thay đổi · kế hoạch đã hẹn (có mốc tương lai).' },
-    { t: 'rule', formula: 'know / like / want / need / believe / understand / belong / seem + V(s/es) — không bao giờ + -ing', vi: 'Động từ chỉ trạng thái (nghĩ, thích, có, giác quan) dùng hiện tại đơn kể cả khi nói "bây giờ". think / have / see có thêm nghĩa hành động thì mới được -ing.' },
+    { t: 'rule', formula: 'S + am / is / are (+ not) + V-ing · Am / Is / Are + S + V-ing?', vi: 'Đang xảy ra lúc nói · tạm thời quanh hiện tại · xu hướng đang thay đổi · kế hoạch đã hẹn (thường có mốc tương lai).' },
+    { t: 'rule', formula: 'know / like / want / need / believe / understand / belong / seem + V(s/es) — không dùng am / is / are + V-ing', vi: 'Động từ chỉ trạng thái (nghĩ, thích, có, giác quan) dùng hiện tại đơn kể cả khi nói "bây giờ". think / have / see có thêm nghĩa hành động thì mới được -ing.' },
     { t: 'rule', formula: 'Thói quen / sự thật: S + V(s/es) · Bây giờ / tạm thời / xu hướng: S + am / is / are + V-ing', vi: 'What do you do? = làm nghề gì · What are you doing? = đang làm gì.' },
 
     { t: 'h', text: '18. Quá khứ đơn: was / were · V-ed / V2 · did (Ngày 9)' },
@@ -641,7 +641,7 @@ export const TRA_CONG_THUC: Lesson = {
     },
     { t: 'rule', formula: 'I / he / she / it + was · you / we / they + were · Was / Were + S …?', vi: 'was / were + danh từ, tính từ, nơi chốn — không đi với động từ nguyên mẫu (~~was go~~).' },
     { t: 'rule', formula: 'S + V-ed / V2 · S + didn\'t + V · Did + S + V? · Wh- + did + S + V?', vi: 'Có did thì động từ chính về nguyên mẫu (didn\'t go, Did you see…?).' },
-    { t: 'rule', formula: 'go → went · have → had · do → did · make → made · see → saw · take → took · buy → bought · rise → rose · fall → fell', vi: 'Động từ bất quy tắc chỉ đổi dạng ở câu KHẲNG ĐỊNH; câu phủ định / câu hỏi vẫn did + V nguyên mẫu.' },
+    { t: 'rule', formula: 'go → went · have → had · do → did · make → made · see → saw · take → took · buy → bought · rise → rose · fall → fell', vi: 'Dùng V2 ở câu KHẲNG ĐỊNH và câu hỏi có Who / What làm chủ ngữ (Who **took** my pen?); câu phủ định / câu hỏi còn lại là did + V nguyên mẫu.' },
     { t: 'rule', formula: 'S + V2 + mốc quá khứ (yesterday / last… / … ago / in 2019 / when I was…)', vi: 'Việc đã xong ở thời điểm xác định · chuỗi hành động · việc kéo dài đã chấm dứt · thói quen ngày xưa (= used to + V).' },
 
     { t: 'h', text: '19. Tương lai nhập môn: will và be going to (Ngày 9 · mục 10)' },
@@ -686,7 +686,7 @@ export const TRA_CONG_THUC: Lesson = {
         '**Thiếu be** trong going to: ~~I going to buy a laptop.~~ → I **am going to** buy a laptop.',
         '**Phủ định bằng don\'t**: ~~I don\'t will go.~~ → I **won\'t go** / I **will not go**. ~~I don\'t going to tell her.~~ → **I\'m not going to** tell her.',
         '**Dịch mọi chữ "sẽ" thành will**: "Cuối tuần này tôi sẽ về quê" (đã định sẵn) → **I\'m going to visit my hometown this weekend** mới tự nhiên.',
-        '**Sau when / if khi nói về tương lai, dùng hiện tại đơn**: ~~When I will finish university, I will…~~ → **When I finish** university, **I\'m going to** look for a job.',
+        '**Sau when / if khi nói về tương lai, dùng hiện tại đơn**: ~~When I will finish university, I will…~~ → **When I finish** university, **I\'m going to** look for a job. (when = **lúc nào** thì khác: I don\'t know **when he will come**.)',
         'Mẹo nhớ: **going to** = đã có "kế hoạch" hoặc "bằng chứng" từ TRƯỚC. **will** = nghĩ ra NGAY, hoặc chỉ là ý kiến của mình. Nói nhanh, going to nghe như "**gonna**" /ˈɡɒnə/ — **không viết "gonna"** trong bài Writing.',
       ],
     },
@@ -843,11 +843,11 @@ export const TRA_CONG_THUC: Lesson = {
         ['I', 'review', 'my notes', 'carefully', 'at the library', 'every evening.'],
         ['She', 'speaks', 'English', 'very well', '—', '—'],
         ['We', 'met', 'our tutor', '—', 'in her office', 'yesterday.'],
-        ['My father', 'goes', '—', 'by motorbike', 'to work', 'every day.'],
+        ['He', 'does', 'his homework', 'quietly', 'in his room', 'after dinner.'],
       ],
     },
     { t: 'rule', formula: 'Học từ theo CỤM: động từ + danh từ · tính từ + danh từ · trạng từ + tính từ / động từ · từ + giới từ', vi: 'Đừng dịch từng chữ từ tiếng Việt: “mưa to” = heavy rain, “làm lỗi” = make a mistake.' },
-    { t: 'rule', formula: 'S + V + O + cách thức + nơi chốn + thời gian  ·  (Thời gian), S + V + O…', vi: 'Không bao giờ chen trạng từ giữa động từ và tân ngữ.' },
+    { t: 'rule', formula: 'S + V + O + cách thức + nơi chốn + thời gian  ·  (Thời gian), S + V + O…', vi: 'Không chen trạng từ vào giữa động từ và tân ngữ. Động từ đi lại thì nơi đến đứng ngay sau: goes **to work** by motorbike.' },
     { t: 'rule', formula: 'make + decision / mistake / effort / progress / money · do + homework / research / exercise / damage · take + a break / part in / action · have + an impact on · pay + attention to', vi: 'Học động từ CÙNG danh từ của nó — đây là nhóm collocation dùng nhiều nhất trong Task 2.' },
     { t: 'rule', formula: 'heavy + rain / traffic · strong + wind / coffee · high / low + price / level / rate · a large number of + N (đếm được) · a large amount of + N (không đếm được)', vi: 'Giá, mức, tỉ lệ → high / low; số lượng → large / small number / amount (không dùng ~~big amount of people~~).' },
     { t: 'rule', formula: 'highly + effective / likely · fully + aware · widely + used · strongly + agree / believe · V + sharply / heavily', vi: 'Trạng từ “nhấn mạnh” cũng có bạn đồng hành riêng — very không thay được tất cả.' },
@@ -882,7 +882,7 @@ export const TRA_CONG_THUC: Lesson = {
       t: 'patterns',
       rows: [
         { formula: 'There is + a / an + N số ít (+ nơi chốn)', vi: 'Một vật / một nơi. Viết tắt khi nói: **There\'s**.', examples: [{ en: 'There is a small park near my house.', vi: 'Gần nhà tôi có một công viên nhỏ.' }, { en: "There's a café opposite the station.", vi: 'Đối diện nhà ga có một quán cà phê.' }] },
-        { formula: 'There is + N không đếm được (some / a lot of / much)', vi: 'Danh từ không đếm được (traffic, water, noise, information — Ngày 5) luôn đi với **is**.', examples: [{ en: 'There is a lot of traffic in the city centre at 6 p.m.', vi: 'Lúc 6 giờ chiều trung tâm thành phố rất đông xe.' }] },
+        { formula: 'There is + N không đếm được (some / a lot of / much)', vi: 'Danh từ không đếm được (traffic, water, noise, information — Ngày 5) đi với động từ số ít: **is** (quá khứ: **was**).', examples: [{ en: 'There is a lot of traffic in the city centre at 6 p.m.', vi: 'Lúc 6 giờ chiều trung tâm thành phố rất đông xe.' }] },
         { formula: 'There are + N số nhiều (two / some / many / a lot of)', vi: 'Từ hai vật trở lên.', examples: [{ en: 'There are two supermarkets in my neighbourhood.', vi: 'Khu tôi ở có hai siêu thị.' }, { en: 'There are many trees along the river.', vi: 'Dọc bờ sông có nhiều cây.' }] },
         { formula: "There isn't / aren't + any + N · Is / Are there + N? — Yes, there is / are. · No, there isn't / aren't.", vi: 'Phủ định thêm **not**; câu hỏi đưa **is / are** lên trước **there**.', examples: [{ en: "There aren't any cinemas in my village.", vi: 'Làng tôi không có rạp chiếu phim nào.' }, { en: 'Is there a bank near here? — Yes, there is.', vi: 'Gần đây có ngân hàng không? — Có.' }] },
         { formula: 'There was / were (quá khứ) · There will be (tương lai)', vi: 'Đổi thì bằng cách đổi **be**. Bản đồ “trước – sau” và biểu đồ năm đã qua dùng was / were; dự báo dùng will be (Ngày 9, mục 10).', examples: [{ en: 'In 2000, there were only three hotels in the town.', vi: 'Năm 2000, thị trấn chỉ có ba khách sạn.' }, { en: 'There will be a new hospital in the north of the town.', vi: 'Phía bắc thị trấn sẽ có một bệnh viện mới.' }] },
@@ -1271,7 +1271,7 @@ export const TRA_CONG_THUC: Lesson = {
         ['Chỉ thời lượng / điều kiện', 'for + khoảng thời gian · at + nhiệt độ · until + …', 'left to wither **for** 12 to 16 hours · **at** about 90°C'],
       ],
     },
-    { t: 'rule', formula: 'Từ nối (First / Next / After that / Once… / Finally) + S + is / are (+ then) + V3 (+ by machine / for + thời gian / at + nhiệt độ)', vi: 'Khung câu mô tả quy trình — hiện tại đơn bị động, mỗi bước một từ nối.' },
+    { t: 'rule', formula: 'Từ nối (First / Next / After that / Once… / Finally) + S + is / are (+ then) + V3 (+ by machine / for + thời gian / at + nhiệt độ)', vi: 'Khung câu mô tả quy trình — phần lớn là hiện tại đơn bị động, mỗi bước một từ nối. Thứ gì tự thay đổi thì chủ động: Water evaporates.' },
     { t: 'rule', formula: 'In [năm cũ], the [vị trí] was + N, but this has since been replaced by / converted into + N. · N + has / have been + V3 (+ to make way for + N). · N + has / have remained unchanged.', vi: 'Khung câu bản đồ “trước – sau”: vị trí + thì đúng + động từ biến đổi ở bị động.' },
     { t: 'rule', formula: 'The diagram illustrates how + N + is / are + V3. + The process consists of [số] stages, from [bước đầu] to [bước cuối]. + First / Next / After that / Finally + S + is / are + V3.', vi: 'Khung bài quy trình: mở bài (paraphrase đề) + tổng quan (số bước, đầu, cuối) + từng bước bị động có từ nối.' },
 

@@ -1,0 +1,2468 @@
+[
+ {
+  "nn": "en",
+  "level": "A1",
+  "title": "Question Words: Who, What, Where, When, Why, How",
+  "truong": "commonMistakes",
+  "cu": "Đặt từ để hỏi sai vị trí hoặc quên dùng trợ động từ khi hỏi với đại từ số ít (he/she/it).",
+  "moi": "Đặt từ để hỏi sai vị trí hoặc quên trợ động từ do/does: 'Where she lives?' (sai) → 'Where does she live?' (đúng).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lỗi quên trợ động từ xảy ra với mọi ngôi, không riêng he/she/it",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "A1",
+  "title": "Imperative Mood — Câu mệnh lệnh",
+  "truong": "commonMistakes",
+  "cu": "Thêm chủ ngữ vào câu mệnh lệnh (You sit down - sai). Câu mệnh lệnh không có chủ ngữ. Để lịch sự hơn, thêm please.",
+  "moi": "Thêm chủ ngữ vào câu mệnh lệnh (You sit down - sai). Câu mệnh lệnh thường không có chủ ngữ. Để lịch sự hơn, thêm please.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "vẫn có You khi nhấn mạnh",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "A1",
+  "title": "Basic Conjunctions — Liên từ cơ bản",
+  "truong": "commonMistakes",
+  "cu": "Because đứng đầu câu ghép (Because I was tired, I slept - đúng), nhưng sau because không đặt dấu phẩy trước vì nó thuộc mệnh đề chỉ nguyên nhân.",
+  "moi": "Khi mệnh đề because đứng đầu thì đặt dấu phẩy giữa hai mệnh đề: Because I was tired, I slept early. Khi because đứng giữa câu thì thường không cần dấu phẩy: I slept early because I was tired. Không dùng because và so trong cùng một câu: Because I was tired, so I slept (sai).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ rối và nói sai về dấu phẩy",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "A1",
+  "title": "How to Ask Yes/No Questions — Cách đặt câu hỏi Yes/No",
+  "truong": "commonMistakes",
+  "cu": "Thêm trợ động từ trong câu hỏi với động từ thường (Do you are happy? - sai). Phải dùng Do/Does rồi động từ nguyên mẫu: Are you happy? / Do you like...?.",
+  "moi": "Dùng do/does cùng với to be: Do you are happy? (sai) → Are you happy? (đúng). Chỉ câu có động từ thường mới dùng Do/Does + động từ nguyên mẫu: Do you like music?",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ nói lẫn động từ thường với to be",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "A1",
+  "title": "Subject Pronouns — Đại từ chủ ngữ",
+  "truong": "explanation",
+  "cu": "Đại từ chủ ngữ thay thế cho danh từ đứng ở vị trí chủ ngữ trong câu. I luôn viết hoa. We và they dùng cho nhiều hơn một người, còn he/she/it cho một người hoặc vật cụ thể.",
+  "moi": "Đại từ chủ ngữ thay thế cho danh từ đứng ở vị trí chủ ngữ trong câu. I luôn viết hoa. We dùng cho nhiều người trong đó có người nói, they dùng cho nhiều người hoặc nhiều vật; he/she dùng cho một người, it dùng cho một vật.",
+  "loai": "giai-thich",
+  "lyDo": "they dùng cả cho vật, it không dùng cho người",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "A1",
+  "title": "Time Expressions — Các trạng từ chỉ thời gian thông dụng",
+  "truong": "commonMistakes",
+  "cu": "Dùng yesterday với thì quá khứ: I went (không dùng will go). Dùng tomorrow với thì tương lai: I will go (không dùng went). Now đi với thì hiện tại tiếp diễn hoặc thì hiện tại đơn diễn tả thói quen.",
+  "moi": "Dùng yesterday với thì quá khứ: I went (không dùng will go). Dùng tomorrow với thì tương lai: I will go (không dùng went). Now đi với thì hiện tại tiếp diễn (I am working now), hoặc hiện tại đơn của to be và động từ chỉ trạng thái (I am busy now).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "now không đi với hiện tại đơn chỉ thói quen",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "A1",
+  "title": "Adverbs of Frequency — Trạng từ chỉ tần suất",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường đặt trạng từ tần suất sai vị trí, ví dụ đặt ở đầu hoặc cuối câu với động từ thường. Sai: 'I drink always coffee.' Đúng: 'I always drink coffee.' Với động từ to be, trạng từ đứng sau: 'She is always happy.'",
+  "moi": "Học sinh thường đặt trạng từ tần suất sai vị trí, ví dụ đặt sau động từ thường (riêng sometimes, usually, often có thể đứng đầu hoặc cuối câu). Sai: 'I drink always coffee.' Đúng: 'I always drink coffee.' Với động từ to be, trạng từ đứng sau: 'She is always happy.'",
+  "loai": "loi-thuong-gap",
+  "lyDo": "sometimes, usually đứng đầu câu là đúng",
+  "muc": "C",
+  "nguon": [
+   "E:freq"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "A2",
+  "title": "At the Restaurant — Tại nhà hàng",
+  "truong": "explanation",
+  "cu": "Khi đi nhà hàng, bạn có thể dùng 'Can I have...' hoặc 'I would like...' để gọi món. 'The bill, please' dùng để yêu cầu tính tiền. Luôn dùng 'some' cho món ăn không đếm được khi muốn nói 'một số' (some soup, some bread).",
+  "moi": "Khi đi nhà hàng, bạn có thể dùng 'Can I have...' hoặc 'I would like...' để gọi món. 'The bill, please' dùng để yêu cầu tính tiền. Dùng 'some' trước món không đếm được khi muốn nói 'một ít' (some soup, some bread).",
+  "loai": "giai-thich",
+  "lyDo": "nghĩa với danh từ không đếm được là một ít",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "A2",
+  "title": "At the Restaurant — Tại nhà hàng",
+  "truong": "commonMistakes",
+  "cu": "Học sinh hay quên 'some' trước danh từ không đếm được, ví dụ nói 'I want water' thay vì 'I would like some water' khi gọi món ở nhà hàng.",
+  "moi": "Câu 'I want water' không sai ngữ pháp nhưng nghe cộc lốc. Khi gọi món nên nói 'I would like some water, please' hoặc 'Can I have some water, please?'.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ coi thiếu some là lỗi, vấn đề thật là mức lịch sự",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "A2",
+  "title": "Asking Prices — Hỏi giá cả",
+  "truong": "explanation",
+  "cu": "Để hỏi giá một món hàng, dùng 'How much is it?' (một món) hoặc 'How much are they?' (nhiều món). 'Cost' dùng khi hỏi giá mà không cần chủ ngữ cụ thể. Luôn dùng 'How much' (không dùng 'How many') vì giá cả là danh từ không đếm được.",
+  "moi": "Để hỏi giá một món hàng, dùng 'How much is it?' (một món) hoặc 'How much are they?' (nhiều món). Với động từ 'cost', dùng trợ động từ do/does: How much does it cost? Dùng 'How much' (không dùng 'How many') vì câu hỏi về số tiền, mà money không đếm được.",
+  "loai": "giai-thich",
+  "lyDo": "cost vẫn cần chủ ngữ; price là danh từ đếm được",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "A2",
+  "title": "Asking Prices — Hỏi giá cả",
+  "truong": "comparedWith",
+  "cu": "'How much does it cost?' hỏi giá chung, còn 'How much is it?' hỏi giá của một vật cụ thể đang chỉ vào.",
+  "moi": "'How much is it?' và 'How much does it cost?' gần như cùng nghĩa và đều dùng được cho một món cụ thể. Khi hỏi chi phí làm một việc thì dùng 'How much does it cost to...?'.",
+  "loai": "so-sanh",
+  "lyDo": "hai câu không khác nhau như bài cũ nói",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "A2",
+  "title": "Clothing Vocabulary — Từ vựng về quần áo",
+  "truong": "comparedWith",
+  "cu": "'Put on' có nghĩa là hành động mặc vào tại thời điểm đó (put on your coat - hãy mặc áo khoác vào), còn 'wear' diễn tả thói quen mặc.",
+  "moi": "'Put on' có nghĩa là hành động mặc vào tại thời điểm đó (put on your coat - hãy mặc áo khoác vào), còn 'wear' chỉ trạng thái đang mặc trên người hoặc thói quen mặc.",
+  "loai": "so-sanh",
+  "lyDo": "wear không chỉ là thói quen",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "A2",
+  "title": "Possessive Pronouns — Đại từ sở hữu",
+  "truong": "commonMistakes",
+  "cu": "Nhầm lẫn giữa tính từ sở hữu (my, your) và đại từ sở hữu (mine, yours). Ví dụ: Sai 'This is my book' (nếu muốn thay thế danh từ), đúng 'This book is mine'.",
+  "moi": "Nhầm lẫn giữa tính từ sở hữu (my, your) và đại từ sở hữu (mine, yours). Ví dụ: 'This book is my.' (sai) → 'This book is mine.' (đúng); 'This is mine book.' (sai) → 'This is my book.' (đúng).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "This is my book là câu đúng, bài cũ ghi sai",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "A2",
+  "title": "Must and Might: Possibility — Chắc chắn và Có thể",
+  "truong": "commonMistakes",
+  "cu": "Nhầm lẫn 'must' với nghĩa bắt buộc trong khi ngữ cảnh là về sự suy luận. 'He must go' có thể hiểu là bắt buộc hoặc chắc chắn, cần xem ngữ cảnh.",
+  "moi": "Nhầm lẫn 'must' với nghĩa bắt buộc trong khi ngữ cảnh là về sự suy luận. 'He must go' thường chỉ hiểu là bắt buộc; nghĩa suy luận hay gặp với be, have và động từ trạng thái: 'He must be tired', 'She must know him'.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "must đi với động từ hành động không mang nghĩa suy luận",
+  "muc": "C",
+  "nguon": [
+   "E:must"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "A2",
+  "title": "Should: Advice — Nên nên / Khuyên bảo",
+  "truong": "title",
+  "cu": "Should: Advice — Nên nên / Khuyên bảo",
+  "moi": "Should: Advice — Nên / Khuyên bảo",
+  "loai": "dien-dat",
+  "lyDo": "gõ thừa chữ",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "A2",
+  "title": "Want / Need / Would like — Muốn / Cần / Thích",
+  "truong": "title",
+  "cu": "Want / Need / Would like — Muốn / Cần / Thích",
+  "moi": "Want / Need / Would like — Muốn / Cần / Muốn (lịch sự)",
+  "loai": "nghia",
+  "lyDo": "would like nghĩa là muốn, không phải thích",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "A2",
+  "title": "Have Got / Has Got: Sở hữu và đặc điểm tạm thời",
+  "truong": "title",
+  "cu": "Have Got / Has Got: Sở hữu và đặc điểm tạm thời",
+  "moi": "Have Got / Has Got: Sở hữu và đặc điểm",
+  "loai": "giai-thich",
+  "lyDo": "have got không chỉ đặc điểm tạm thời",
+  "muc": "C",
+  "nguon": [
+   "E:havegot"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "A2",
+  "title": "Have Got / Has Got: Sở hữu và đặc điểm tạm thời",
+  "truong": "structure",
+  "cu": "S + have got / has got + N (for possession)\nS + have got / has got + adj (for descriptions)",
+  "moi": "S + have got / has got + N (for possession)\nS + have got / has got + (a/an) + adj + N (for descriptions: She has got long hair.)",
+  "loai": "cau-truc",
+  "lyDo": "have got không đứng trực tiếp trước tính từ",
+  "muc": "C",
+  "nguon": [
+   "E:havegot"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "A2",
+  "title": "Have Got / Has Got: Sở hữu và đặc điểm tạm thời",
+  "truong": "explanation",
+  "cu": "Have got và has got dùng để diễn tả sự sở hữu hoặc đặc điểm tạm thời, có nghĩa tương đương với have/has. Have got dùng với I/you/we/they, còn has got dùng với he/she/it. Trong câu phủ định, ta thêm not sau have/has, trong câu hỏi thì đảo have/has lên đầu.",
+  "moi": "Have got và has got dùng để diễn tả sự sở hữu, đặc điểm ngoại hình, quan hệ gia đình hoặc bệnh, có nghĩa tương đương với have/has. Have got dùng với I/you/we/they, còn has got dùng với he/she/it. Trong câu phủ định, ta thêm not sau have/has, trong câu hỏi thì đảo have/has lên đầu.",
+  "loai": "giai-thich",
+  "lyDo": "have got không chỉ đặc điểm tạm thời",
+  "muc": "C",
+  "nguon": [
+   "E:havegot"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "A2",
+  "title": "Have Got / Has Got: Sở hữu và đặc điểm tạm thời",
+  "truong": "comparedWith",
+  "cu": "Trong tiếng Anh Mỹ, người ta thường dùng have/has trực tiếp thay vì have got/has got. Cấu trúc have got phổ biến hơn trong tiếng Anh Anh, đặc biệt khi nói về đặc điểm tạm thời hoặc quan hệ gia đình.",
+  "moi": "Trong tiếng Anh Mỹ, người ta thường dùng have/has trực tiếp thay vì have got/has got. Cấu trúc have got phổ biến hơn trong tiếng Anh Anh, đặc biệt khi nói về đồ sở hữu, ngoại hình hoặc quan hệ gia đình.",
+  "loai": "so-sanh",
+  "lyDo": "have got không chỉ đặc điểm tạm thời",
+  "muc": "C",
+  "nguon": [
+   "E:havegot"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "B2",
+  "title": "Past Perfect",
+  "truong": "commonMistakes",
+  "cu": "Nhiều người quên dùng Past Perfect khi cần diễn đạt thứ tự thời gian. Chỉ dùng Past Simple cho cả hai hành động nếu trình tự đã rõ ràng qua các từ như before, after, when.",
+  "moi": "Nhiều người quên dùng Past Perfect khi cần diễn đạt thứ tự thời gian. Có thể chỉ dùng Past Simple cho cả hai hành động nếu trình tự đã rõ ràng qua các từ như before, after, when.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "đây là lựa chọn, không phải bắt buộc",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "B2",
+  "title": "Modal Verbs for Past Deduction",
+  "truong": "commonMistakes",
+  "cu": "Dùng 'mustn't have' thay vì 'can't have' cho suy luận phủ định. 'Mustn't have' không tồn tại trong tiếng Anh chuẩn.",
+  "moi": "Dùng 'mustn't have' thay vì 'can't have' cho suy luận phủ định. 'Mustn't have' hầu như không dùng để suy luận trong tiếng Anh chuẩn.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "dạng này vẫn gặp ở một số vùng",
+  "muc": "C",
+  "nguon": [
+   "E:must"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "B2",
+  "title": "Relative Clauses with Relative Adverbs — Mệnh đề quan hệ với trạng từ quan hệ",
+  "truong": "structure",
+  "cu": "which/where/when/why + clause",
+  "moi": "N (nơi chốn) + where + clause / N (thời gian) + when + clause / the reason + why + clause",
+  "loai": "cau-truc",
+  "lyDo": "which là đại từ quan hệ, không phải trạng từ quan hệ",
+  "muc": "C",
+  "nguon": [
+   "E:relpro"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "B2",
+  "title": "Relative Clauses with Relative Adverbs — Mệnh đề quan hệ với trạng từ quan hệ",
+  "truong": "commonMistakes",
+  "cu": "Dùng 'that' thay cho where/when/why: 'the place that we live' có thể dùng nhưng 'the place where we live' chính xác và tự nhiên hơn. Hay quên đặt giới từ trước relative adverb khi cần thiết.",
+  "moi": "Dùng 'that' thay cho where/when/why: 'the place that we live' có thể dùng nhưng 'the place where we live' chính xác và tự nhiên hơn. Không dùng thêm giới từ với trạng từ quan hệ: 'the city where we live in' (sai) → 'the city where we live' hoặc 'the city which we live in' (đúng).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời khuyên cũ sai: where đã gồm nghĩa giới từ",
+  "muc": "C",
+  "nguon": [
+   "E:relpro"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "B2",
+  "title": "Past Perfect Continuous — Quá khứ hoàn thành tiếp diễn",
+  "truong": "explanation",
+  "cu": "Past Perfect Continuous diễn tả hành động đã đang xảy ra và tiếp tục cho đến một thời điểm trong quá khứ. Nó cho thấy hành động kéo dài bao lâu trước khi một hành động khác xảy ra. Thường dùng trong câu phức với Past Simple để chỉ hành động ngắn hơn xảy ra sau.",
+  "moi": "Past Perfect Continuous diễn tả hành động đã diễn ra liên tục cho đến một thời điểm trong quá khứ. Nó cho thấy hành động kéo dài bao lâu trước khi một hành động khác xảy ra. Thường dùng trong câu phức với Past Simple để chỉ hành động ngắn hơn xảy ra sau.",
+  "loai": "giai-thich",
+  "lyDo": "đã đang không phải tiếng Việt tự nhiên",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "B2",
+  "title": "Ought to, Dare, Need — Động từ khiếm khuyết khác",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường không biết dare và need có thể dùng như động từ khiếm khuyết (không chia, không dùng to) trong câu phủ định/nghi vấn. Ví dụ: You needn't worry (không cần lo) khác với You don't need to worry.",
+  "moi": "Học sinh thường không biết dare và need có thể dùng như động từ khiếm khuyết (không chia, không dùng to) trong câu phủ định/nghi vấn. Ví dụ: You needn't worry (khiếm khuyết, không có to) và You don't need to worry (động từ thường, có to) cùng nghĩa là không cần lo; đừng trộn thành You needn't to worry (sai).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "hai câu cùng nghĩa, bài cũ nói là khác nhau",
+  "muc": "C",
+  "nguon": [
+   "E:neednt"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "B2",
+  "title": "Complex Prepositions — Giới từ phức",
+  "truong": "commonMistakes",
+  "cu": "Nhầm lẫn due to và because of. Due to đứng sau to be (The delay was due to the storm), còn because of đứng đầu câu hoặc trước danh từ (Because of the storm, we were delayed).",
+  "moi": "Sau các cụm này là danh từ hoặc V-ing, không phải mệnh đề: 'because of it rained' (sai) → 'because of the rain' (đúng). Theo quy tắc truyền thống, due to đứng sau to be (The delay was due to the storm), nhưng ngày nay nó cũng được dùng như because of.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ quá tuyệt đối về vị trí của due to",
+  "muc": "C",
+  "nguon": [
+   "E:dueto"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Subjunctive Mood — Thì Giả Định",
+  "truong": "title",
+  "cu": "Subjunctive Mood — Thì Giả Định",
+  "moi": "Subjunctive Mood — Thức giả định",
+  "loai": "giai-thich",
+  "lyDo": "subjunctive là thức (mood), không phải thì",
+  "muc": "C",
+  "nguon": [
+   "E:subjmood"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Participial Absolute Clauses — Mệnh đề chia ngôi tuyệt đối",
+  "truong": "title",
+  "cu": "Participial Absolute Clauses — Mệnh đề chia ngôi tuyệt đối",
+  "moi": "Participial Absolute Clauses — Cụm phân từ tuyệt đối",
+  "loai": "giai-thich",
+  "lyDo": "phân từ không chia ngôi",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "B1",
+  "title": "Verb + Gerund or Infinitive — Động từ followed by V-ing hoặc to-V",
+  "truong": "title",
+  "cu": "Verb + Gerund or Infinitive — Động từ followed by V-ing hoặc to-V",
+  "moi": "Verb + Gerund or Infinitive — Động từ theo sau bởi V-ing hoặc to-V",
+  "loai": "lan-tieng",
+  "lyDo": "lẫn tiếng Anh trong tên tiếng Việt",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "B1",
+  "title": "Adverbial Clauses of Time — Mệnh đề trạng ngữ chỉ thời gian",
+  "truong": "explanation",
+  "cu": "Mệnh đề trạng ngữ chỉ thời gian cho biết khi nào hành động ở mệnh đề chính xảy ra. Các liên từ phổ biến gồm: when, while, before, after, as soon as, until, by the time. Trật tự thì ở mệnh đề chỉ thời gian thường lùi lại một bậc khi dùng past tense.",
+  "moi": "Mệnh đề trạng ngữ chỉ thời gian cho biết khi nào hành động ở mệnh đề chính xảy ra. Các liên từ phổ biến gồm: when, while, before, after, as soon as, until, by the time. Khi nói về tương lai, mệnh đề chỉ thời gian dùng hiện tại đơn, không dùng will.",
+  "loai": "giai-thich",
+  "lyDo": "quy tắc cũ không có thật",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "B1",
+  "title": "Adverbial Clauses of Reason & Result — Mệnh đề trạng ngữ chỉ nguyên nhân & kết quả",
+  "truong": "structure",
+  "cu": "Because / Since / As + clause | So / Therefore + clause | Such/So + adjective + that + clause",
+  "moi": "Because / Since / As + clause | So / Therefore + clause | So + adj/adv + that + clause | Such + (a/an) + adj + noun + that + clause",
+  "loai": "cau-truc",
+  "lyDo": "such phải đi với danh từ",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Hypothetical Were — Cấu trúc giả định với Were đứng đầu",
+  "truong": "explanation",
+  "cu": "Cấu trúc Were đứng đầu câu thay thế cho If + would trong câu điều kiện loại 2, tạo hiệu ứng trang trọng và văn vẻ hơn. Cấu trúc này diễn tả tình huống không có thật hoặc ít khả năng xảy ra ở hiện tại/tương lai. Lưu ý: bỏ If hoàn toàn khi dùng Were đứng đầu.",
+  "moi": "Cấu trúc Were đứng đầu câu thay thế cho If + S + were trong câu điều kiện loại 2, tạo hiệu ứng trang trọng và văn vẻ hơn. Cấu trúc này diễn tả tình huống không có thật hoặc ít khả năng xảy ra ở hiện tại/tương lai. Lưu ý: bỏ If hoàn toàn khi dùng Were đứng đầu.",
+  "loai": "giai-thich",
+  "lyDo": "vế if không có would",
+  "muc": "C",
+  "nguon": [
+   "E:unless"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Hypothetical Were — Cấu trúc giả định với Were đứng đầu",
+  "truong": "commonMistakes",
+  "cu": "Quên bỏ 'if' khi dùng Were đứng đầu (sai: Were if I to...); nhầm lẫn với câu điều kiện loại 2 thông thường.",
+  "moi": "Quên bỏ 'if' khi dùng Were đứng đầu (sai: If were I to accept... → đúng: Were I to accept...); nhầm lẫn với câu điều kiện loại 2 thông thường.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "ví dụ sai cũ không phải lỗi thực tế",
+  "muc": "C",
+  "nguon": [
+   "E:unless"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Comparative Clauses with Repeated Nouns — Mệnh đề so sánh bậc nhất lặp lại danh từ",
+  "truong": "title",
+  "cu": "Comparative Clauses with Repeated Nouns — Mệnh đề so sánh bậc nhất lặp lại danh từ",
+  "moi": "Inversion in Comparative Clauses — Đảo ngữ sau than trong mệnh đề so sánh hơn",
+  "loai": "giai-thich",
+  "lyDo": "tên cũ sai: đây là so sánh hơn có đảo ngữ, không phải so sánh nhất và không lặp danh từ",
+  "muc": "C",
+  "nguon": [
+   "E:than",
+   "E:compinv",
+   "E:compinv2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Comparative Clauses with Repeated Nouns — Mệnh đề so sánh bậc nhất lặp lại danh từ",
+  "truong": "structure",
+  "cu": "...more/less/fewer + Noun + than + Auxiliary + Subject + Verb...",
+  "moi": "S + V + comparative (more/less/fewer + N, adj-er, adv-er) + than + auxiliary (do/does/did/be/have) + subject",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ còn thừa Verb sau chủ ngữ",
+  "muc": "C",
+  "nguon": [
+   "E:than",
+   "E:compinv",
+   "E:compinv2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Comparative Clauses with Repeated Nouns — Mệnh đề so sánh bậc nhất lặp lại danh từ",
+  "truong": "explanation",
+  "cu": "Trong mệnh đề so sánh bậc nhất, danh từ được lặp lại sau 'than' kèm trợ động từ thay vì dùng đại từ. Cấu trúc này nhấn mạnh sự so sánh giữa hai đối tượng cụ thể, tạo hiệu ứng văn chương và trang trọng. Đặc biệt phổ biến trong văn viết formal.",
+  "moi": "Trong văn viết trang trọng, sau than có thể đảo trợ động từ lên trước chủ ngữ: than did his brother = than his brother did. Trợ động từ thay cho cụm động từ đã nêu nên không lặp lại động từ chính. Cách này hay gặp khi chủ ngữ sau than dài; không đảo khi chủ ngữ là đại từ nhân xưng (than he did, không nói than did he).",
+  "loai": "giai-thich",
+  "lyDo": "giải thích cũ nói về so sánh bậc nhất và lặp danh từ, không đúng với ví dụ",
+  "muc": "C",
+  "nguon": [
+   "E:than",
+   "E:compinv",
+   "E:compinv2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Comparative Clauses with Repeated Nouns — Mệnh đề so sánh bậc nhất lặp lại danh từ",
+  "truong": "commonMistakes",
+  "cu": "Dùng bậc so sánh hơn thay vì bậc nhất khi so sánh; quên 'did/does' khi lặp lại danh từ; nhầm với comparative clause thông thường.",
+  "moi": "Lặp lại động từ chính sau chủ ngữ: 'than did his brother spend' (sai) → 'than did his brother' (đúng). Chọn sai trợ động từ: câu ở quá khứ đơn dùng did, hiện tại đơn dùng do/does.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "nội dung cũ nhầm so sánh hơn với so sánh nhất",
+  "muc": "C",
+  "nguon": [
+   "E:than",
+   "E:compinv",
+   "E:compinv2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Comparative Clauses with Repeated Nouns — Mệnh đề so sánh bậc nhất lặp lại danh từ",
+  "truong": "comparedWith",
+  "cu": "Khác với comparative clause thông thường: She works harder than anyone else (dùng đại từ). Với repeated noun: She works harder than does anyone else (lặp lại danh từ + trợ động từ), nhấn mạnh hơn.",
+  "moi": "Cách nói thường ngày: She works harder than anyone else (does). Cách đảo: She works harder than does anyone else. Hai câu cùng nghĩa, câu đảo trang trọng hơn.",
+  "loai": "so-sanh",
+  "lyDo": "anyone else không phải là lặp danh từ",
+  "muc": "C",
+  "nguon": [
+   "E:than",
+   "E:compinv",
+   "E:compinv2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Comparative Clauses with Repeated Nouns — Mệnh đề so sánh bậc nhất lặp lại danh từ",
+  "truong": "examples[0].pronunciation",
+  "cu": "Hi spent m3: 'm3ni Dæn dId hIz 'br3D@r, hu wAz @'lredi In sIg'nIfIk@nt dEt",
+  "moi": "hiː spent mɔː ˈmʌni ðæn dɪd hɪz ˈbrʌðə, huː wəz ɔːlˈredi ɪn sɪɡˈnɪfɪkənt det.",
+  "loai": "phien-am",
+  "lyDo": "phiên âm cũ không phải IPA, đọc theo sẽ sai; viết lại bằng IPA",
+  "muc": "C",
+  "nguon": [
+   "E:than",
+   "E:compinv",
+   "E:compinv2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Comparative Clauses with Repeated Nouns — Mệnh đề so sánh bậc nhất lặp lại danh từ",
+  "truong": "examples[1].pronunciation",
+  "cu": "Shi w3:ks 'ha:rd@ Dæn dAz 'enIw3n Els In D@ In'taI@ dI'pa:rtm@nt",
+  "moi": "ʃiː wɜːks ˈhɑːdə ðæn dʌz ˈeniwʌn els ɪn ði ɪnˈtaɪə dɪˈpɑːtmənt.",
+  "loai": "phien-am",
+  "lyDo": "phiên âm cũ không phải IPA, đọc theo sẽ sai; viết lại bằng IPA",
+  "muc": "C",
+  "nguon": [
+   "E:than",
+   "E:compinv",
+   "E:compinv2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Advanced Deduction: Must have, Can't have, Should have for Past Events",
+  "truong": "comparedWith",
+  "cu": "Đây là phần mở rộng của 'May, Might, Could for Possibility' ở mức B2. Ở C1, người học phân biệt được mức độ chắc chắn: must have (chắc chắn 90-100%) > should have (khoảng 70-80%) > may/might have (dưới 50%).",
+  "moi": "Đây là phần mở rộng của 'May, Might, Could for Possibility'. Mức chắc chắn giảm dần: must have / can't have (gần như chắc chắn), should have (dự đoán hợp lý), may/might/could have (chỉ là có thể).",
+  "loai": "so-sanh",
+  "lyDo": "tỉ lệ phần trăm cũ không có căn cứ và ghi sai cấp của mục được nhắc",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Get-Passive and Stative Passive Constructions",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường dùng get-passive với mọi động từ, nhưng get không dùng được với một số động từ như 'know', 'believe', 'feel' (trạng thái nhận thức). Ngoài ra, get-passive không dùng trong văn phong trang trọng.",
+  "moi": "Học sinh thường dùng get-passive với mọi động từ, nhưng get không dùng được với một số động từ như 'know', 'believe', 'feel' (trạng thái nhận thức). Ngoài ra, get-passive ít dùng trong văn phong trang trọng.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "nói quá tuyệt đối",
+  "muc": "C",
+  "nguon": [
+   "E:getpass"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Advanced Articles: Abstract Nouns, Proper Nouns, and Geographical Terms",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường nhầm lẫn giữa các quốc gia cần 'the' (the Netherlands, the Philippines, the United Kingdom) và không cần (Japan, France, Vietnam). Với danh từ trừu tượng, hay quên dùng 'the' khi định nghĩa hoặc chỉ một khía cạnh cụ thể.",
+  "moi": "Học sinh thường nhầm lẫn giữa các quốc gia cần 'the' (the Netherlands, the Philippines, the United Kingdom) và không cần (Japan, France, Vietnam). Với danh từ trừu tượng, hay quên dùng 'the' khi danh từ được xác định bởi phần bổ nghĩa đi sau.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "khi định nghĩa chung thì không dùng the",
+  "muc": "C",
+  "nguon": [
+   "E:article0"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Advanced Conditionals: As Long As, Provided That, Supposing, Given That",
+  "truong": "explanation",
+  "cu": "Ngoài 'if', tiếng Anh còn có nhiều liên từ chỉ điều kiện khác mang sắc thái khác nhau. 'As long as' và 'provided that' nhấn mạnh điều kiện cần thiết. 'Supposing' dùng cho giả thuyết. 'Given that' đưa ra điều kiện đã được xác nhận. Các liên từ này tạo sự đa dạng trong văn viết trang trọng.",
+  "moi": "Ngoài 'if', tiếng Anh còn có nhiều liên từ chỉ điều kiện khác mang sắc thái khác nhau. 'As long as' và 'provided that' nhấn mạnh điều kiện cần thiết. 'Supposing' dùng cho giả thuyết. 'Given that' nêu một sự thật đã biết làm căn cứ (gần nghĩa với vì, xét rằng). Các liên từ này tạo sự đa dạng trong văn viết trang trọng.",
+  "loai": "giai-thich",
+  "lyDo": "given that chỉ căn cứ có thật, không phải điều kiện",
+  "muc": "C",
+  "nguon": [
+   "E:given"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "B1",
+  "title": "Unless — Nếu không, Trừ khi",
+  "truong": "commonMistakes",
+  "cu": "Tránh dùng 'will' trong mệnh đề với unless vì đã có ý nghĩa tương lai. Không nên nói 'unless I will come' mà phải nói 'unless I come'. Cũng không dùng unless trong quá khứ (dùng 'if... hadn't...' thay thế).",
+  "moi": "Không dùng 'will' trong mệnh đề unless khi nói về điều kiện tương lai. Không nên nói 'unless I will come' mà phải nói 'unless I come'. Cũng không dùng unless cho giả định trái thực tế (loại 3): dùng 'if... hadn't...'.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ nêu lý do không đúng; unless vẫn dùng được với thói quen trong quá khứ",
+  "muc": "C",
+  "nguon": [
+   "E:unless"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "B1",
+  "title": "Sequencing Words — Từ nối chỉ trình tự thời gian",
+  "truong": "explanation",
+  "cu": "Từ nối trình tự giúp sắp xếp các sự kiện theo thứ tự thời gian, rất cần thiết khi kể chuyện hoặc diễn tả quy trình. Chúng thường đứng đầu câu và theo sau là dấu phẩy. Có thể kết hợp với past simple để tạo thành câu chuyện mạch lạc.",
+  "moi": "Từ nối trình tự giúp sắp xếp các sự kiện theo thứ tự thời gian, rất cần thiết khi kể chuyện hoặc diễn tả quy trình. Chúng thường đứng đầu câu, sau đó thường có dấu phẩy (then thì hay bỏ dấu phẩy). Có thể kết hợp với past simple để tạo thành câu chuyện mạch lạc.",
+  "loai": "giai-thich",
+  "lyDo": "then thường không cần dấu phẩy",
+  "muc": "C",
+  "nguon": [
+   "E:then",
+   "E:splice"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "B1",
+  "title": "Sequencing Words — Từ nối chỉ trình tự thời gian",
+  "truong": "commonMistakes",
+  "cu": "Dùng 'then' như một liên từ kết nối hai mệnh đề mà không dùng dấu phẩy hoặc dùng 'firstly' kèm 'secondly' rồi lại dùng 'then'. Nên giữ sự nhất quán khi chọn một hệ thống từ nối.",
+  "moi": "Dùng 'then' một mình để nối hai câu: trong văn viết chặt nên viết 'and then' hoặc tách thành hai câu, còn khi nói thì 'Finish this, then we'll go' vẫn gặp. Hoặc dùng 'firstly' kèm 'secondly' rồi lại dùng 'then'. Nên giữ sự nhất quán khi chọn một hệ thống từ nối.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "then là trạng từ; thiếu and là lỗi trong văn viết chặt, không phải lỗi thiếu dấu phẩy",
+  "muc": "C",
+  "nguon": [
+   "E:then",
+   "E:splice"
+  ],
+  "doiChieu": "trai",
+  "ghiChu": "Từ điển Cambridge có ví dụ nối hai vế bằng \", then\". Trang Hamilton coi việc nối hai mệnh đề chỉ bằng dấu phẩy là lỗi văn viết."
+ },
+ {
+  "nn": "en",
+  "level": "B1",
+  "title": "Intensifiers: Very, Really, Extremely, Absolutely — Trạng từ chỉ mức độ",
+  "truong": "commonMistakes",
+  "cu": "Dùng 'very' với so sánh hơn (rất sai: 'very better') hoặc dùng 'very' với trạng từ thay vì tính từ. Cũng hay nhầm 'real' (tính từ) thành 'really' khi muốn nhấn mạnh.",
+  "moi": "Dùng 'very' với so sánh hơn: 'very better' (sai) → 'much better' (đúng). Dùng 'very' với tính từ đã mang nghĩa cực độ: 'very perfect' → 'absolutely perfect'. Dùng tính từ 'real' thay cho trạng từ 'really': 'real good' chỉ gặp trong khẩu ngữ Mỹ.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "bài cũ nói không được dùng very với trạng từ, trong khi very quickly là đúng",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "B1",
+  "title": "Present Perfect với For và Since",
+  "truong": "comparedWith",
+  "cu": "Điều kiện hỗn hợp (Mixed Conditionals) dùng Present Perfect trong mệnh đề if để diễn tả điều kiện không có thật trong hiện tại dựa trên quá khứ.",
+  "moi": "Khác với Past Simple: 'I lived here for five years' (nay không còn sống ở đây), còn 'I have lived here for five years' (nay vẫn sống ở đây). Since chỉ mốc thời gian thường đi với thì hoàn thành ở mệnh đề chính.",
+  "loai": "so-sanh",
+  "lyDo": "câu cũ sai: câu điều kiện hỗn hợp không dùng present perfect ở mệnh đề if",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "B1",
+  "title": "Preferences: Prefer, Would Rather, Like... Better",
+  "truong": "comparedWith",
+  "cu": "Trình độ cao hơn có 'would rather + Past Simple' để diễn tả tình huống giả định (I would rather you came tomorrow) và 'prefer + to have + V3' cho điều ước trong quá khứ.",
+  "moi": "Trình độ cao hơn có 'would rather + Past Simple' để diễn tả tình huống giả định (I would rather you came tomorrow) và 'would rather have + V3' để tiếc về việc đã qua (I would rather have stayed home).",
+  "loai": "so-sanh",
+  "lyDo": "prefer to have + V3 không phải cấu trúc ước quá khứ",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Existential There-constructions with Passive",
+  "truong": "structure",
+  "cu": "There + appear/seem/believe/expect + (to be) + noun (+ past participle phrase)",
+  "moi": "There + appears/seems + to be / to have been + noun | There + is/are + expected/believed/said + to be + noun",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ gộp sai: believe, expect phải ở dạng bị động",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Existential There-constructions with Passive",
+  "truong": "explanation",
+  "cu": "Cấu trúc tồn tại với 'there' kết hợp với động từ nguyên mẫu đứng trước 'be' tạo thành dạng bị động, thường dùng trong văn phong học thuật và báo cáo thông tin không chắc chắn.",
+  "moi": "Cấu trúc 'there' kết hợp với appear/seem hoặc với dạng bị động của expect, believe, say, theo sau là to be. Thường dùng trong văn phong học thuật và báo cáo thông tin không chắc chắn.",
+  "loai": "giai-thich",
+  "lyDo": "câu cũ mô tả sai cấu trúc",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Existential There-constructions with Passive",
+  "truong": "commonMistakes",
+  "cu": "Thiếu 'to be' sau động từ nguyên mẫu, ví dụ nói 'There appears a problem' thay vì 'There appears to be a problem'.",
+  "moi": "Thiếu 'to be' sau appear, seem, expected, ví dụ nói 'There appears a problem' thay vì 'There appears to be a problem'.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "appears, expected không phải nguyên mẫu",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Advanced Conjunctions: Purpose, Result, Concession",
+  "truong": "examples[1].sentence",
+  "cu": "With the result that, many species face extinction.",
+  "moi": "Their habitats have been destroyed, with the result that many species face extinction.",
+  "loai": "vi-du",
+  "lyDo": "with the result that phải nối với mệnh đề đứng trước, không đứng đầu câu kèm dấu phẩy",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Advanced Conjunctions: Purpose, Result, Concession",
+  "truong": "examples[1].pronunciation",
+  "cu": "Widh thiy rezult thæt, meniy spiysiyz feys ik stink shan.",
+  "moi": "ðeə ˈhæbɪtæts hæv biːn dɪˈstrɔɪd, wɪð ðə rɪˈzʌlt ðæt ˈmeni ˈspiːʃiːz feɪs ɪkˈstɪŋkʃn.",
+  "loai": "phien-am",
+  "lyDo": "with the result that phải nối với mệnh đề đứng trước, không đứng đầu câu kèm dấu phẩy; phiên âm cũ không phải IPA, đọc theo sẽ sai; viết lại bằng IPA",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Advanced Conjunctions: Purpose, Result, Concession",
+  "truong": "examples[1].meaningVi",
+  "cu": "Kết quả là, nhiều loài đang đối mặt với nguy cơ tuyệt chủng.",
+  "moi": "Môi trường sống của chúng đã bị phá hủy, kết quả là nhiều loài đang đối mặt với nguy cơ tuyệt chủng.",
+  "loai": "nghia",
+  "lyDo": "with the result that phải nối với mệnh đề đứng trước, không đứng đầu câu kèm dấu phẩy",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Adverb Position Variations",
+  "truong": "examples[0].sentence",
+  "cu": "Probably she has already completed the research.",
+  "moi": "Perhaps she has already completed the research.",
+  "loai": "vi-du",
+  "lyDo": "probably thường đứng giữa câu; perhaps mới tự nhiên ở đầu câu",
+  "muc": "C",
+  "nguon": [
+   "E:freq"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Adverb Position Variations",
+  "truong": "examples[0].pronunciation",
+  "cu": "Probabli shiy hæz ol rediy kam pliytidh thi ri surch.",
+  "moi": "pəˈhæps ʃiː hæz ɔːlˈredi kəmˈpliːtɪd ðə rɪˈsɜːtʃ.",
+  "loai": "phien-am",
+  "lyDo": "probably thường đứng giữa câu; perhaps mới tự nhiên ở đầu câu; phiên âm cũ không phải IPA, đọc theo sẽ sai; viết lại bằng IPA",
+  "muc": "C",
+  "nguon": [
+   "E:freq"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Anticipatory It-Expletive Constructions — Cấu trúc đảo It trước",
+  "truong": "title",
+  "cu": "Anticipatory It-Expletive Constructions — Cấu trúc đảo It trước",
+  "moi": "Anticipatory It-Expletive Constructions — Cấu trúc It làm chủ ngữ giả",
+  "loai": "giai-thich",
+  "lyDo": "đây không phải đảo ngữ",
+  "muc": "C",
+  "nguon": [
+   "E:dummy"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Anticipatory It-Expletive Constructions — Cấu trúc đảo It trước",
+  "truong": "explanation",
+  "cu": "Cấu trúc anticipatory it (đảo ngữ với it) đặt it làm chủ ngữ giả ở đầu câu, đẩy mệnh đề thực sự xuống sau. Cấu trúc này tạo sự nhấn mạnh và tính trang trọng, thường dùng trong văn viết học thuật. Đây là cách di chuyển một mệnh đề dài ra khỏi vị trí chủ ngữ để câu không bị nặng đầu.",
+  "moi": "Cấu trúc anticipatory it đặt it làm chủ ngữ giả ở đầu câu, đẩy mệnh đề thực sự xuống sau. Cấu trúc này tạo sự nhấn mạnh và tính trang trọng, thường dùng trong văn viết học thuật. Đây là cách di chuyển một mệnh đề dài ra khỏi vị trí chủ ngữ để câu không bị nặng đầu.",
+  "loai": "giai-thich",
+  "lyDo": "đây không phải đảo ngữ",
+  "muc": "C",
+  "nguon": [
+   "E:dummy"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Anticipatory It-Expletive Constructions — Cấu trúc đảo It trước",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường quên rằng mệnh đề sau that thường dùng thì hiện tại đơn (thay vì should) trong tiếng Anh hiện đại, hoặc nhầm lẫn giữa It is important (chủ quan) và It is important for you (khách quan).",
+  "moi": "Sau It is essential/important that, tiếng Anh trang trọng dùng động từ nguyên mẫu (that he submit) hoặc should + V (that he should submit). Khi dùng to-infinitive thì cần for: It is important for you to read this (không nói It is important you to read).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "bài cũ nói dùng hiện tại đơn và phân biệt chủ quan, khách quan sai",
+  "muc": "C",
+  "nguon": [
+   "E:dummy"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Anticipatory It-Expletive Constructions — Cấu trúc đảo It trước",
+  "truong": "examples[2].sentence",
+  "cu": "It appears to have been a misunderstanding rather than a deliberate act.",
+  "moi": "It appears that there has been a misunderstanding.",
+  "loai": "vi-du",
+  "lyDo": "it trong câu cũ là đại từ thật, không phải chủ ngữ giả",
+  "muc": "C",
+  "nguon": [
+   "E:dummy"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Anticipatory It-Expletive Constructions — Cấu trúc đảo It trước",
+  "truong": "examples[2].pronunciation",
+  "cu": "Ít apíaz tu hav bin ə mísındərständiŋ ráthər than ə dílibrət akt.",
+  "moi": "ɪt əˈpɪəz ðæt ðeə hæz biːn ə ˌmɪsʌndəˈstændɪŋ.",
+  "loai": "phien-am",
+  "lyDo": "it trong câu cũ là đại từ thật, không phải chủ ngữ giả; phiên âm cũ không phải IPA, đọc theo sẽ sai; viết lại bằng IPA",
+  "muc": "C",
+  "nguon": [
+   "E:dummy"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Anticipatory It-Expletive Constructions — Cấu trúc đảo It trước",
+  "truong": "examples[2].meaningVi",
+  "cu": "Có vẻ đó là một hiểu lầm hơn là một hành động cố ý.",
+  "moi": "Có vẻ như đã có sự hiểu lầm.",
+  "loai": "nghia",
+  "lyDo": "it trong câu cũ là đại từ thật, không phải chủ ngữ giả",
+  "muc": "C",
+  "nguon": [
+   "E:dummy"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Cleft Sentences with What/Whoever/Whichever — Câu nhấn mạnh với what/whoever/whichever",
+  "truong": "explanation",
+  "cu": "Cleft sentences dùng what, whoever, whichever để nhấn mạnh một phần tử cụ thể trong câu bằng cách chia tách nó thành hai mệnh đề. Cấu trúc này tạo hiệu ứng nhấn mạnh mạnh hơn cleft thông thường với it, đặc biệt hiệu quả trong các cuộc thảo luận và tranh luận.",
+  "moi": "Câu tách với what đặt phần đã biết vào mệnh đề what... rồi nhấn vào phần đứng sau be: What matters most is how you say it. Whoever (bất cứ ai) và whichever (bất cứ cái nào) mở đầu mệnh đề danh từ hoặc mệnh đề nhượng bộ; chúng không phải câu tách nhưng cũng đưa phần quan trọng lên đầu câu.",
+  "loai": "giai-thich",
+  "lyDo": "chỉ câu với what mới là cleft sentence",
+  "muc": "C",
+  "nguon": [
+   "E:cleft",
+   "E:fused"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Cleft Sentences with What/Whoever/Whichever — Câu nhấn mạnh với what/whoever/whichever",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường nhầm lẫn what với that trong mệnh đề nhấn mạnh. Remember: what = 'điều mà' (bao gồm cả giới từ), còn it...that chỉ thay thế một danh từ cụ thể đã biết.",
+  "moi": "Học sinh thường nhầm lẫn what với that trong mệnh đề nhấn mạnh. Nhớ: what = 'điều mà', đã gồm sẵn danh từ nên không đứng sau danh từ khác: 'the thing what I need' (sai) → 'the thing that I need' hoặc 'what I need' (đúng).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "what không bao gồm giới từ",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Subjunctive after Wishes and Imaginary Situations — Giả định thiên vị sau Wish",
+  "truong": "title",
+  "cu": "Subjunctive after Wishes and Imaginary Situations — Giả định thiên vị sau Wish",
+  "moi": "Subjunctive after Wishes and Imaginary Situations — Thức giả định sau wish",
+  "loai": "giai-thich",
+  "lyDo": "thiên vị không phải thuật ngữ ngữ pháp",
+  "muc": "C",
+  "nguon": [
+   "E:wish",
+   "E:subjmood"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Advanced Passive Structures — Cấu trúc bị động nâng cao",
+  "truong": "commonMistakes",
+  "cu": "Get-passive không dùng trong văn phong trang trọng, chỉ dùng trong giao tiếp hàng ngày. Không dùng 'get' với các động từ tĩnh tại như 'know, believe, understand'.",
+  "moi": "Get-passive chủ yếu dùng trong giao tiếp hàng ngày, ít gặp trong văn phong trang trọng. Không dùng 'get' với các động từ tĩnh tại như 'know, believe, understand'.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "nói quá tuyệt đối",
+  "muc": "C",
+  "nguon": [
+   "E:getpass"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Cleft Sentences with If-Clause — Câu nhấn mạnh với mệnh đề điều kiện",
+  "truong": "commonMistakes",
+  "cu": "Quên đảo trật tự từ trong câu điều kiện khi đưa vào cleft sentence. Cấu trúc phức tạp này đòi hỏi phải giữ nguyên nghĩa gốc.",
+  "moi": "Đảo trật tự từ sau that: 'It is perseverance that does matter' chỉ dùng khi nhấn mạnh thêm. Sau that/who dùng trật tự câu trần thuật bình thường, và không dùng will trong mệnh đề if.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu tách không cần đảo trật tự từ",
+  "muc": "C",
+  "nguon": [
+   "E:cleft"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Phenomenon Reporting Structures — Cấu trúc báo cáo sự kiện với It",
+  "truong": "explanation",
+  "cu": "Cấu trúc này dùng để báo cáo các hiện tượng, tin tức hoặc sự kiện một cách trang trọng, thường gặp trong văn phong học thuật và báo chí. Các tính từ và động từ quá khứ phổ biến bao gồm said, believed, reported, thought, considered, known, expected.",
+  "moi": "Cấu trúc này dùng để báo cáo các hiện tượng, tin tức hoặc sự kiện một cách trang trọng, thường gặp trong văn phong học thuật và báo chí. Các quá khứ phân từ phổ biến bao gồm said, believed, reported, thought, considered, known, expected.",
+  "loai": "giai-thich",
+  "lyDo": "said, believed là quá khứ phân từ",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Phenomenon Reporting Structures — Cấu trúc báo cáo sự kiện với It",
+  "truong": "commonMistakes",
+  "cu": "Dùng sai thì trong that-clause. Thì của mệnh đề phụ phải phù hợp với trạng từ chỉ thời gian (reported/thought thường dùng quá khứ đơn, nhưng không nhất thiết phải lùi thì nếu sự việc vẫn đúng hiện tại). Quên dấu phẩy sau Adj trong một số trường hợp.",
+  "moi": "Dùng sai thì trong that-clause. Thì của mệnh đề phụ phải phù hợp với trạng từ chỉ thời gian (reported/thought thường dùng quá khứ đơn, nhưng không nhất thiết phải lùi thì nếu sự việc vẫn đúng hiện tại). Không đặt dấu phẩy trước that: 'It is believed, that...' (sai).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời khuyên cũ sai, mẫu này không có dấu phẩy",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Left-Dislocation and Right-Dislocation — Cấu trúc tách từ vị trí đầu/cuối",
+  "truong": "structure",
+  "cu": "Left-dislocation: Noun Phrase + auxiliary/pro-verb + clause / Right-dislocation: clause + (and) + Noun Phrase",
+  "moi": "Left-dislocation: Noun Phrase, + clause có đại từ nhắc lại / Right-dislocation: clause có đại từ, + Noun Phrase",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ sai, thiếu đại từ nhắc lại",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Catena Constructions — Cấu trúc chuỗi động từ liên tiếp",
+  "truong": "explanation",
+  "cu": "Catena là chuỗi các thành phần ngữ pháp có thể di chuyển cùng nhau như một đơn vị. Ở C1, người học cần nắm vững các cấu trúc catena phức tạp với nhiều tầng động từ (verb + verb) như would like to seem to have been waiting. Cấu trúc này đòi hỏi sự phân biệt chính xác giữa to-infinitive và V-ing.",
+  "moi": "Động từ chuỗi (catenative verb) là động từ có thể nối tiếp ngay bằng một động từ khác, tạo thành chuỗi. Ở C1, người học cần nắm vững các cấu trúc catena phức tạp với nhiều tầng động từ (verb + verb) như would like to seem to have been waiting. Cấu trúc này đòi hỏi sự phân biệt chính xác giữa to-infinitive và V-ing.",
+  "loai": "giai-thich",
+  "lyDo": "định nghĩa cũ là của khái niệm khác, không khớp ví dụ",
+  "muc": "C",
+  "nguon": [
+   "E:caten"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Pro-Forms in Discourse: do so / do it / do that — Thay thế trong diễn ngôn",
+  "truong": "explanation",
+  "cu": "Ở C1, người học cần phân biệt rõ các hình thức thay thế khác nhau. do so thay thế cả hành động lẫn chủ ngữ tương tự; do it thay thế hành động cụ thể đã nhắc đến; do that thay thế hành động ở xa hơn hoặc được chỉ định rõ. Việc chọn đúng pro-form ảnh hưởng đến tính mạch lạc của văn bản.",
+  "moi": "Ở C1, người học cần phân biệt rõ các hình thức thay thế khác nhau. do so trang trọng, thay cho cả cụm động từ chỉ hành động vừa nêu; do it dùng khi nói về đúng một việc cụ thể đã nhắc đến; do that nhấn vào hành động đó, hay gặp trong văn nói. Việc chọn đúng pro-form ảnh hưởng đến tính mạch lạc của văn bản.",
+  "loai": "giai-thich",
+  "lyDo": "do so không thay thế chủ ngữ",
+  "muc": "C",
+  "nguon": [
+   "E:doso"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Pro-Forms in Discourse: do so / do it / do that — Thay thế trong diễn ngôn",
+  "truong": "examples[0].sentence",
+  "cu": "The government announced new policies, and many citizens hope they will do so soon.",
+  "moi": "The government promised to cut taxes, but it has yet to do so.",
+  "loai": "vi-du",
+  "lyDo": "câu cũ do so không có hành động phù hợp để thay thế",
+  "muc": "C",
+  "nguon": [
+   "E:doso"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Pro-Forms in Discourse: do so / do it / do that — Thay thế trong diễn ngôn",
+  "truong": "examples[0].pronunciation",
+  "cu": "ðə ˈɡʌvənmənt əˈnaʊnst njuː ˈpɒləsiːz, ænd ˈmɛni ˈsɪtɪzənz hoʊp ðeɪ wɪl duː soʊ suːn",
+  "moi": "ðə ˈɡʌvənmənt ˈprɒmɪst tə kʌt ˈtæksɪz, bʌt ɪt hæz jet tə duː səʊ.",
+  "loai": "phien-am",
+  "lyDo": "câu cũ do so không có hành động phù hợp để thay thế; phiên âm cũ không phải IPA, đọc theo sẽ sai; viết lại bằng IPA",
+  "muc": "C",
+  "nguon": [
+   "E:doso"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Pro-Forms in Discourse: do so / do it / do that — Thay thế trong diễn ngôn",
+  "truong": "examples[0].meaningVi",
+  "cu": "Chính phủ công bố chính sách mới, và nhiều công dân hy vọng họ sẽ làm như vậy sớm thôi.",
+  "moi": "Chính phủ hứa giảm thuế nhưng đến nay vẫn chưa làm.",
+  "loai": "nghia",
+  "lyDo": "câu cũ do so không có hành động phù hợp để thay thế",
+  "muc": "C",
+  "nguon": [
+   "E:doso"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Pro-Forms in Discourse: do so / do it / do that — Thay thế trong diễn ngôn",
+  "truong": "commonMistakes",
+  "cu": "Dùng do so khi chủ ngữ thay đổi (sai ngữ pháp). Không phân biệt được khi nào dùng it và that, dẫn đến sử dụng máy móc. Quên rằng do so không thể thay thế cho trạng thái, chỉ hành động có thể quan sát được.",
+  "moi": "Dùng do so cho động từ chỉ trạng thái: 'I like tea and she does so too' (sai) → 'I like tea and she does too' (đúng). Lẫn it và that: do it nói tiếp về cùng một việc, do that chỉ vào việc vừa nêu. Chủ ngữ của do so có thể khác chủ ngữ câu trước.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "bài cũ nói đổi chủ ngữ là sai ngữ pháp, điều đó không đúng",
+  "muc": "C",
+  "nguon": [
+   "E:doso"
+  ],
+  "doiChieu": "trai",
+  "ghiChu": "Cambridge nói do so phần lớn dùng khi chủ ngữ giống câu trước, không nói đổi chủ ngữ là sai."
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Post-Modification of Relative Clauses — Bổ ngữ sau mệnh đề quan hệ",
+  "truong": "title",
+  "cu": "Post-Modification of Relative Clauses — Bổ ngữ sau mệnh đề quan hệ",
+  "moi": "Post-Modification with Relative Clauses — Bổ nghĩa sau danh từ bằng mệnh đề quan hệ",
+  "loai": "giai-thich",
+  "lyDo": "mệnh đề quan hệ bổ nghĩa cho danh từ, không phải bổ ngữ đứng sau mệnh đề quan hệ",
+  "muc": "C",
+  "nguon": [
+   "E:relpro",
+   "E:whom"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Post-Modification of Relative Clauses — Bổ ngữ sau mệnh đề quan hệ",
+  "truong": "structure",
+  "cu": "[Noun Phrase] + [Preposition + Wh-word / Where / When / Why] + Relative Clause",
+  "moi": "Noun + preposition + which/whom + clause | Noun, + many/some/most of + which/whom + clause",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ không khớp ví dụ",
+  "muc": "C",
+  "nguon": [
+   "E:relpro",
+   "E:whom"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Post-Modification of Relative Clauses — Bổ ngữ sau mệnh đề quan hệ",
+  "truong": "explanation",
+  "cu": "Trong tiếng Anh trang trọng và học thuật, giới từ thường được đặt sau mệnh đề quan hệ thay vì trước đại từ quan hệ. Cách diễn đạt này tạo ra văn phong trang nhã hơn nhưng đòi hỏi người đọc phải xác định đúng vai trò ngữ pháp của giới từ trong mối quan hệ với danh từ đứng trước. Một số giới từ phức cũng thường xuất hiện trong cấu trúc bổ ngữ này.",
+  "moi": "Trong tiếng Anh trang trọng và học thuật, giới từ thường được đặt ngay trước đại từ quan hệ (the house in which she grew up) thay vì để cuối mệnh đề (the house which she grew up in). Sau giới từ chỉ dùng which cho vật và whom cho người, không dùng that hay who. Mẫu many of which, some of whom dùng để nói về một phần của nhóm vừa nêu.",
+  "loai": "giai-thich",
+  "lyDo": "bài cũ nói ngược: bảo giới từ đặt sau mệnh đề mới là trang trọng",
+  "muc": "C",
+  "nguon": [
+   "E:relpro",
+   "E:whom"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Post-Modification of Relative Clauses — Bổ ngữ sau mệnh đề quan hệ",
+  "truong": "commonMistakes",
+  "cu": "Sai lầm phổ biến là đặt giới từ trước đại từ quan hệ trong văn viết trang trọng, hoặc không nhận ra giới từ thuộc về danh từ đứng trước chứ không phải động từ trong mệnh đề quan hệ. Ví dụ sai: 'The person with who I spoke' thay vì 'The person with whom I spoke' hoặc 'The person who I spoke with'.",
+  "moi": "Sai lầm phổ biến là dùng who hoặc that sau giới từ, hoặc lặp giới từ hai lần: 'the house in which she grew up in' (sai). Ví dụ sai: 'The person with who I spoke' thay vì 'The person with whom I spoke' hoặc 'The person who I spoke with'.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "bài cũ coi cách viết đúng là lỗi",
+  "muc": "C",
+  "nguon": [
+   "E:relpro",
+   "E:whom"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Post-Modification of Relative Clauses — Bổ ngữ sau mệnh đề quan hệ",
+  "truong": "comparedWith",
+  "cu": "So với mệnh đề quan hệ có giới từ đứng trước (Prepositional Relative Clauses), cách này linh hoạt hơn khi cần giữ nguyên cấu trúc câu nhưng vẫn đảm bảo tính trang trọng của văn bản học thuật.",
+  "moi": "Mục này mở rộng Prepositional Relative Clauses: thêm giới từ theo danh từ (the reason for which) và mẫu chỉ một phần (many of which). Trong giao tiếp hàng ngày, đặt giới từ ở cuối vẫn đúng và tự nhiên hơn.",
+  "loai": "so-sanh",
+  "lyDo": "so sánh cũ dựa trên giải thích bị ngược",
+  "muc": "C",
+  "nguon": [
+   "E:relpro",
+   "E:whom"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Promotion and Demotion: Shifting Syntactic Roles in Passive Constructions",
+  "truong": "explanation",
+  "cu": "Ở cấp độ C1, người học cần hiểu rằng trong câu bị động, các vị trí ngữ pháp có thể được thăng hạng (promotion) hoặc giáng cấp (demotion). Vị trí chủ ngữ trong câu chủ động có thể trở thành tân ngữ hoặc bị giáng xuống thành cụm từ bổ ngữ (agent) bắt đầu bằng 'by'. Nhiều động từ cho phép thăng hạng cả hai tân ngữ (trực tiếp và gián tiếp) lên vị trí chủ ngữ, mang lại sự linh hoạt trong việc lựa chọn thông tin nào cần nhấn mạnh.",
+  "moi": "Ở cấp độ C1, người học cần hiểu rằng trong câu bị động, các vị trí ngữ pháp có thể được thăng hạng (promotion) hoặc giáng cấp (demotion). Tân ngữ của câu chủ động được đưa lên làm chủ ngữ; chủ ngữ của câu chủ động bị giáng xuống thành cụm chỉ tác nhân bắt đầu bằng 'by', hoặc bị lược bỏ. Nhiều động từ cho phép thăng hạng cả hai tân ngữ (trực tiếp và gián tiếp) lên vị trí chủ ngữ, mang lại sự linh hoạt trong việc lựa chọn thông tin nào cần nhấn mạnh.",
+  "loai": "giai-thich",
+  "lyDo": "trong bị động, chủ ngữ cũ không trở thành tân ngữ",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Gapping — Lược bỏ động từ trong mệnh đề phối hợp",
+  "truong": "structure",
+  "cu": "[Subject + auxiliary] + [object/complement], + [conjunction] + [subject] + [object/complement]",
+  "moi": "S1 + V + object 1, + and/but + S2 + object 2 (V ở vế sau bị lược)",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ thiếu động từ ở vế đầu",
+  "muc": "C",
+  "nguon": [
+   "E:gapping"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Gapping — Lược bỏ động từ trong mệnh đề phối hợp",
+  "truong": "comparedWith",
+  "cu": "Khác với VP Ellipsis (chỉ lược bỏ toàn bộ cụm động từ), Gapping giữ lại một phần động từ nhưng lược bỏ động từ chính, tạo cấu trúc song song giữa hai mệnh đề.",
+  "moi": "Khác với VP Ellipsis (giữ lại trợ động từ: He does too), Gapping bỏ cả động từ lẫn trợ động từ ở vế sau, chỉ giữ chủ ngữ và một thành phần đối ứng.",
+  "loai": "so-sanh",
+  "lyDo": "gapping không giữ lại phần nào của động từ",
+  "muc": "C",
+  "nguon": [
+   "E:gapping"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Gapping — Lược bỏ động từ trong mệnh đề phối hợp",
+  "truong": "commonMistakes",
+  "cu": "Gapping yêu cầu chủ ngữ ở hai mệnh đề phải khác nhau và động từ phải giống hệt. Người học thường nhầm lẫn với Ellipsis đơn giản và dùng khi động từ không hoàn toàn trùng khớp về nghĩa.",
+  "moi": "Gapping yêu cầu chủ ngữ ở hai mệnh đề phải khác nhau và động từ bị lược phải là cùng một động từ (dạng chia có thể khác). Người học thường nhầm lẫn với Ellipsis đơn giản và dùng khi động từ không hoàn toàn trùng khớp về nghĩa.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "He likes tea, and they coffee vẫn dùng được",
+  "muc": "C",
+  "nguon": [
+   "E:gapping"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Psych-Verb Constructions — Động từ tâm lý và cấu trúc ảnh hưởng cảm xúc",
+  "truong": "explanation",
+  "cu": "Psych-verbs (động từ tâm lý) diễn tả trạng thái cảm xúc và có cấu trúc ngữ pháp đặc biệt: Experiencer (người trải nghiệm) đóng vai trò tân ngữ, không phải chủ ngữ như thông thường. Đây là đặc điểm của tiếng Anh mà người Việt thường bị ảnh hưởng bởi cấu trúc chủ ngữ-tân ngữ thông thường.",
+  "moi": "Psych-verbs (động từ tâm lý) diễn tả trạng thái cảm xúc và có cấu trúc ngữ pháp đặc biệt: với nhóm frighten, surprise, relieve, Experiencer (người trải nghiệm) đóng vai trò tân ngữ. Nhóm like, fear, enjoy thì ngược lại, người trải nghiệm làm chủ ngữ. Đây là đặc điểm của tiếng Anh mà người Việt thường bị ảnh hưởng bởi cấu trúc chủ ngữ-tân ngữ thông thường.",
+  "loai": "giai-thich",
+  "lyDo": "không phải mọi động từ tâm lý đều có người trải nghiệm làm tân ngữ",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Nominal Relative Clauses — Mệnh đề quan hệ danh ngôn",
+  "truong": "structure",
+  "cu": "Whatever + noun + subject + verb... | Whoever + noun + subject + verb... | Whichever + noun + subject + verb...",
+  "moi": "Whoever + V... | Whatever/Whichever (+ noun) + V... | What/Whatever/Whoever + S + V...",
+  "loai": "cau-truc",
+  "lyDo": "whoever không đi với danh từ theo sau",
+  "muc": "C",
+  "nguon": [
+   "E:fused"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Nominal Relative Clauses — Mệnh đề quan hệ danh ngôn",
+  "truong": "title",
+  "cu": "Nominal Relative Clauses — Mệnh đề quan hệ danh ngôn",
+  "moi": "Nominal Relative Clauses — Mệnh đề quan hệ danh ngữ",
+  "loai": "giai-thich",
+  "lyDo": "danh ngôn là câu nói hay; tên đúng là mệnh đề quan hệ danh ngữ (mệnh đề đóng vai trò danh từ)",
+  "muc": "C",
+  "nguon": [
+   "E:fused2"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Nominal Relative Clauses — Mệnh đề quan hệ danh ngôn",
+  "truong": "explanation",
+  "cu": "Mệnh đề quan hệ danh ngôn (nominal relative clauses) là loại mệnh đề quan hệ đặc biệt không cần antecedent rõ ràng, vì chính 'whatever', 'whoever', 'whichever' đã mang ý nghĩa của cả danh từ và vế quan hệ. Chúng hoạt động như noun clauses hoàn chỉnh, có thể làm chủ ngữ, tân ngữ hoặc bổ ngữ.",
+  "moi": "Mệnh đề quan hệ danh từ (nominal relative clauses) là loại mệnh đề quan hệ đặc biệt không cần antecedent rõ ràng, vì chính 'whatever', 'whoever', 'whichever' đã mang ý nghĩa của cả danh từ và vế quan hệ. Chúng hoạt động như noun clauses hoàn chỉnh, có thể làm chủ ngữ, tân ngữ hoặc bổ ngữ.",
+  "loai": "giai-thich",
+  "lyDo": "danh ngôn là câu nói hay; thuật ngữ đúng là danh từ",
+  "muc": "C",
+  "nguon": [
+   "E:fused2"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Catenative Verb Constructions — Chuỗi động từ liên tiếp (cấu trúc động từ xích)",
+  "truong": "explanation",
+  "cu": "Trong cấu trúc catenative, một loạt động từ được nối tiếp nhau, mỗi động từ phụ thuộc vào thành phần phía sau nó. Động từ đầu tiên chi phối động từ tiếp theo thông qua V-ing, to-infinitive, hoặc bare infinitive. Một số chuỗi có thể dài và phức tạp.",
+  "moi": "Trong cấu trúc catenative, một loạt động từ được nối tiếp nhau, động từ đứng trước quyết định dạng của động từ đứng ngay sau. Động từ đầu tiên chi phối động từ tiếp theo thông qua V-ing, to-infinitive, hoặc bare infinitive. Một số chuỗi có thể dài và phức tạp.",
+  "loai": "giai-thich",
+  "lyDo": "quan hệ phụ thuộc bị nói ngược",
+  "muc": "C",
+  "nguon": [
+   "E:caten"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Pseudogapping — Lược bỏ thành phần trung gian trong cấu trúc song song",
+  "truong": "structure",
+  "cu": "Subject + Verb + Object + and/or + Verb + (Object)",
+  "moi": "S1 + V + O1 + than/and/but + S2 + auxiliary (do/does/did/will/has) + O2",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ không thể hiện phần bị lược",
+  "muc": "C",
+  "nguon": [
+   "E:pseudogap"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Pseudogapping — Lược bỏ thành phần trung gian trong cấu trúc song song",
+  "truong": "explanation",
+  "cu": "Pseudogapping là dạng lược bỏ tương tự gapping nhưng xuất hiện trong mối quan hệ không bình đẳng (không cần liên từ phối hợp). Thành phần bị lược bỏ thường là tân ngữ hoặc trạng từ, trong khi thành phần chính được giữ lại. Đây là hiện tượng cú pháp phức tạp ở C2.",
+  "moi": "Pseudogapping là dạng lược bỏ tương tự gapping nhưng xuất hiện trong mối quan hệ không bình đẳng (không cần liên từ phối hợp). Phần bị lược là động từ chính, còn trợ động từ và tân ngữ mới được giữ lại. Đây là hiện tượng cú pháp phức tạp ở C2.",
+  "loai": "giai-thich",
+  "lyDo": "bài cũ nói ngược phần bị lược",
+  "muc": "C",
+  "nguon": [
+   "E:pseudogap"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Pseudogapping — Lược bỏ thành phần trung gian trong cấu trúc song song",
+  "truong": "examples[0].sentence",
+  "cu": "I'll read the longer report and she'll read the shorter.",
+  "moi": "The news surprised me more than it did my parents.",
+  "loai": "vi-du",
+  "lyDo": "câu cũ vẫn giữ động từ read nên không phải pseudogapping",
+  "muc": "C",
+  "nguon": [
+   "E:pseudogap"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Pseudogapping — Lược bỏ thành phần trung gian trong cấu trúc song song",
+  "truong": "examples[0].pronunciation",
+  "cu": "/aɪl riːd ðə ˈlɒŋɡər rɪˈpɔːrt ænd ʃiːl riːd ðə ˈʃɔːrtər/",
+  "moi": "ðə njuːz səˈpraɪzd miː mɔː ðæn ɪt dɪd maɪ ˈpeərənts.",
+  "loai": "phien-am",
+  "lyDo": "câu cũ vẫn giữ động từ read nên không phải pseudogapping; phiên âm cũ không phải IPA, đọc theo sẽ sai; viết lại bằng IPA",
+  "muc": "C",
+  "nguon": [
+   "E:pseudogap"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Pseudogapping — Lược bỏ thành phần trung gian trong cấu trúc song song",
+  "truong": "examples[0].meaningVi",
+  "cu": "Tôi sẽ đọc báo cáo dài hơn và cô ấy sẽ đọc báo cáo ngắn hơn.",
+  "moi": "Tin này làm tôi ngạc nhiên hơn là làm bố mẹ tôi.",
+  "loai": "nghia",
+  "lyDo": "câu cũ vẫn giữ động từ read nên không phải pseudogapping",
+  "muc": "C",
+  "nguon": [
+   "E:pseudogap"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Bare Conditional Clauses — Mệnh đề điều kiện không có liên từ",
+  "truong": "commonMistakes",
+  "cu": "Sử dụng were to thay vì if trong văn nói thông thường, gây ra ấn tượng quá trang trọng. Quên dấu phẩy sau mệnh đề điều kiện khi đảo ngữ.",
+  "moi": "Dùng 'Were he to...' thay cho 'If he...' trong văn nói thông thường, gây ra ấn tượng quá trang trọng. Quên dấu phẩy sau mệnh đề điều kiện khi đảo ngữ.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "were to và if không thay thế nhau",
+  "muc": "C",
+  "nguon": [
+   "E:unless"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Modal Adjacency and Neg-Raising — Vị trí liền kề của trợ động từ và hiện tượng đưa phủ định lên cao",
+  "truong": "structure",
+  "cu": "Modal verb + not + infinitive (negation placement)",
+  "moi": "S + don't/doesn't + think/believe + (that) + clause / S + don't/doesn't + seem/appear + to V",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ về modal không khớp ví dụ",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Modal Adjacency and Neg-Raising — Vị trí liền kề của trợ động từ và hiện tượng đưa phủ định lên cao",
+  "truong": "explanation",
+  "cu": "Neg-raising là hiện tượng khi phủ định trong câu dường như được đặt ở mức cao hơn (ở modal) thay vì ở vị trí thông thường (ở động từ chính). Điều này xảy ra với các động từ như think, believe, seem, appear khi đứng trước not tạo ra hai nghĩa khác nhau.",
+  "moi": "Neg-raising là hiện tượng từ phủ định đứng ở mệnh đề chính nhưng nghĩa lại phủ định mệnh đề phụ. Nó xảy ra với think, believe, suppose, seem, appear: 'I don't think she is coming' được hiểu là 'I think she is not coming'.",
+  "loai": "giai-thich",
+  "lyDo": "giải thích cũ nói phủ định đặt ở modal, không đúng với ví dụ",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Complex Transitive Constructions with Resultative Object — Cấu trúc ngoại động từ phức với tân ngữ chỉ kết quả",
+  "truong": "explanation",
+  "cu": "Trong cấu trúc này, tân ngữ (Object) được theo sau bởi một bổ ngữ bổ sung (Object Complement) mô tả trạng thái mới của tân ngữ sau hành động. Động từ thường dùng gồm make, find, consider, believe, leave, paint, keep. Tân ngữ và bổ ngữ phải có mối quan hệ chặt chẽ.",
+  "moi": "Trong cấu trúc này, tân ngữ (Object) được theo sau bởi một bổ ngữ bổ sung (Object Complement) mô tả trạng thái của tân ngữ sau hành động (make, leave, paint) hoặc nhận định về tân ngữ (consider, find, believe). Động từ thường dùng gồm make, find, consider, believe, leave, paint, keep. Tân ngữ và bổ ngữ phải có mối quan hệ chặt chẽ.",
+  "loai": "giai-thich",
+  "lyDo": "consider, believe không tạo ra trạng thái mới",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Non-Finite Clauses as Nominal Complements — Mệnh đề không chia từ làm bổ ngữ danh ngôn",
+  "truong": "title",
+  "cu": "Non-Finite Clauses as Nominal Complements — Mệnh đề không chia từ làm bổ ngữ danh ngôn",
+  "moi": "Non-Finite Clauses as Nominal Complements — Mệnh đề không chia động từ làm thành phần danh từ",
+  "loai": "giai-thich",
+  "lyDo": "danh ngôn là câu nói hay, không phải thuật ngữ ngữ pháp",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Non-Finite Clauses as Nominal Complements — Mệnh đề không chia từ làm bổ ngữ danh ngôn",
+  "truong": "explanation",
+  "cu": "Một số động từ theo sau bởi V-ing hoặc to-infinitive đóng vai trò như bổ ngữ danh ngôn, nghĩa là chúng thay thế cho danh từ trong vai trò chủ ngữ, tân ngữ hoặc bổ ngữ. Sự lựa chọn giữa V-ing và to-infinitive phụ thuộc vào động từ đứng trước và ý nghĩa mong muốn.",
+  "moi": "Một số động từ theo sau bởi V-ing hoặc to-infinitive đóng vai trò như bổ ngữ danh từ, nghĩa là chúng thay thế cho danh từ trong vai trò chủ ngữ, tân ngữ hoặc bổ ngữ. Sự lựa chọn giữa V-ing và to-infinitive phụ thuộc vào động từ đứng trước và ý nghĩa mong muốn.",
+  "loai": "giai-thich",
+  "lyDo": "danh ngôn là câu nói hay; thuật ngữ đúng là danh từ",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Non-Finite Clauses as Nominal Complements — Mệnh đề không chia từ làm bổ ngữ danh ngôn",
+  "truong": "comparedWith",
+  "cu": "Finite clause làm bổ ngữ danh ngôn: She said that she would come (mệnh đề có chủ ngữ và động từ chia). Non-finite clause không chia động từ nên cấu trúc gọn hơn nhưng biểu đạt cùng chức năng.",
+  "moi": "Finite clause làm bổ ngữ danh từ: She said that she would come (mệnh đề có chủ ngữ và động từ chia). Non-finite clause không chia động từ nên cấu trúc gọn hơn nhưng biểu đạt cùng chức năng.",
+  "loai": "giai-thich",
+  "lyDo": "danh ngôn là câu nói hay; thuật ngữ đúng là danh từ",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Existential Import in Definite Descriptions — Ý nghĩa tồn tại trong mô tả xác định",
+  "truong": "comparedWith",
+  "cu": "Indefinite descriptions (a/an + noun) mặc nhiên hàm ý sự tồn tại của đối tượng. Definite descriptions với 'the' có thể hoặc không hàm ý tồn tại tùy thuộc vào ngữ cảnh ngữ nghĩa.",
+  "moi": "A/an + noun giới thiệu một đối tượng mới, chưa xác định (có thể chưa chắc tồn tại: I'm looking for a cheap flat). The + noun ngầm cho rằng đối tượng tồn tại và người nghe xác định được.",
+  "loai": "so-sanh",
+  "lyDo": "bài cũ nói ngược: chính the mới ngầm giả định sự tồn tại",
+  "muc": "C",
+  "nguon": [
+   "E:implic"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Mandative Subjunctive after Demands, Suggestions, and Recommendations — Giả định thị hành sau động từ chỉ yêu cầu, đề nghị",
+  "truong": "title",
+  "cu": "Mandative Subjunctive after Demands, Suggestions, and Recommendations — Giả định thị hành sau động từ chỉ yêu cầu, đề nghị",
+  "moi": "Mandative Subjunctive after Demands, Suggestions, and Recommendations — Thức giả định sau động từ chỉ yêu cầu, đề nghị",
+  "loai": "giai-thich",
+  "lyDo": "thị hành không phải thuật ngữ tiếng Việt",
+  "muc": "C",
+  "nguon": [
+   "E:mandative",
+   "E:subjmood"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Mandative Subjunctive after Demands, Suggestions, and Recommendations — Giả định thị hành sau động từ chỉ yêu cầu, đề nghị",
+  "truong": "explanation",
+  "cu": "Ở mức C2, giả định thị hành (mandative subjunctive) được dùng trong mệnh đề sau các động từ chỉ yêu cầu, đề nghị, kiến nghị, hoặc quyết định. Ở Anh Anh, 'should' thường được thêm vào; ở Anh Mỹ và văn phong trang trọng, người ta dùng trực tiếp nguyên mẫu không 'to'. Đây là hiện tượng cú pháp phổ biến trong văn bản học thuật và ngoại giao.",
+  "moi": "Ở mức C2, thức giả định (mandative subjunctive) được dùng trong mệnh đề sau các động từ chỉ yêu cầu, đề nghị, kiến nghị, hoặc quyết định. Trong tiếng Anh Anh, 'should' thường được thêm vào; trong tiếng Anh Mỹ và văn phong trang trọng, người ta dùng trực tiếp nguyên mẫu không 'to'. Đây là hiện tượng cú pháp phổ biến trong văn bản học thuật và ngoại giao.",
+  "loai": "giai-thich",
+  "lyDo": "thị hành không phải thuật ngữ tiếng Việt; thiếu chữ tiếng",
+  "muc": "C",
+  "nguon": [
+   "E:mandative",
+   "E:subjmood"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Mandative Subjunctive after Demands, Suggestions, and Recommendations — Giả định thị hành sau động từ chỉ yêu cầu, đề nghị",
+  "truong": "commonMistakes",
+  "cu": "Học viên thường nhầm lẫn với giả định thiên vị (subjunctive were) dùng cho tình huống giả định; lỗi phổ biến là thêm 'to' trước động từ hoặc chia sai động từ theo ngôi thứ ba số ít.",
+  "moi": "Học viên thường nhầm lẫn với were giả định (subjunctive were) dùng cho tình huống giả định; lỗi phổ biến là thêm 'to' trước động từ hoặc chia sai động từ theo ngôi thứ ba số ít.",
+  "loai": "giai-thich",
+  "lyDo": "thiên vị không phải thuật ngữ ngữ pháp",
+  "muc": "C",
+  "nguon": [
+   "E:mandative",
+   "E:subjmood"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Mandative Subjunctive after Demands, Suggestions, and Recommendations — Giả định thị hành sau động từ chỉ yêu cầu, đề nghị",
+  "truong": "comparedWith",
+  "cu": "Khác với giả định thiên vị (If I were...), mandative subjunctive xuất hiện trong mệnh đề danh ngôn theo sau động từ chỉ ý chí và luôn dùng nguyên mẫu không 'to'.",
+  "moi": "Khác với were giả định (If I were...), mandative subjunctive xuất hiện trong mệnh đề danh từ theo sau động từ chỉ ý chí và luôn dùng nguyên mẫu không 'to'.",
+  "loai": "giai-thich",
+  "lyDo": "thiên vị không phải thuật ngữ ngữ pháp; danh ngôn là câu nói hay; thuật ngữ đúng là danh từ",
+  "muc": "C",
+  "nguon": [
+   "E:mandative",
+   "E:subjmood"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Future-in-the-Past: would + infinitive, was/were going to — Tương lai trong quá khứ",
+  "truong": "commonMistakes",
+  "cu": "Học viên hay quên đổi 'was/were' theo chủ ngữ (sai: 'She was going to...') hoặc dùng nhầm với 'would have + past participle' — thì này diễn tả điều không xảy ra trong quá khứ, khác với tương lai trong quá khứ.",
+  "moi": "Học viên hay quên đổi 'was/were' theo chủ ngữ (sai: 'They was going to...') hoặc dùng nhầm với 'would have + past participle' — thì này diễn tả điều không xảy ra trong quá khứ, khác với tương lai trong quá khứ.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu ghi là sai thực ra là câu đúng",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Double Passive Constructions — Cấu trúc bị động kép",
+  "truong": "explanation",
+  "cu": "Cấu trúc bị động kép gồm hai mức bị động lồng nhau, trong đó động từ chính và động từ trợ giúp đều ở thể bị động. Cấu trúc này thường xuất hiện với các động từ như 'say', 'believe', 'consider', 'know', 'expect', 'report'. Thường gặp trong văn bản báo chí và học thuật.",
+  "moi": "Cấu trúc bị động kép gồm hai mức bị động lồng nhau, trong đó cả động từ tường thuật lẫn động từ nguyên mẫu theo sau đều ở thể bị động. Cấu trúc này thường xuất hiện với các động từ như 'say', 'believe', 'consider', 'know', 'expect', 'report'. Thường gặp trong văn bản báo chí và học thuật.",
+  "loai": "giai-thich",
+  "lyDo": "phần bị động thứ hai là động từ nguyên mẫu, không phải trợ động từ",
+  "muc": "C",
+  "nguon": [
+   "E:dblpass"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Double Passive Constructions — Cấu trúc bị động kép",
+  "truong": "examples[2].sentence",
+  "cu": "The theory is known to be fundamentally flawed.",
+  "moi": "The theory is known to have been challenged many times.",
+  "loai": "vi-du",
+  "lyDo": "flawed là tính từ nên câu cũ chỉ có một lớp bị động",
+  "muc": "C",
+  "nguon": [
+   "E:dblpass"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Double Passive Constructions — Cấu trúc bị động kép",
+  "truong": "examples[2].pronunciation",
+  "cu": "/ðə ˈθɪəri ɪz nəʊn tuː bi ˌfʌndəˈmentəli flɔːd/",
+  "moi": "ðə ˈθɪəri ɪz nəʊn tə hæv biːn ˈtʃælɪndʒd ˈmeni taɪmz.",
+  "loai": "phien-am",
+  "lyDo": "flawed là tính từ nên câu cũ chỉ có một lớp bị động; phiên âm cũ không phải IPA, đọc theo sẽ sai; viết lại bằng IPA",
+  "muc": "C",
+  "nguon": [
+   "E:dblpass"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Double Passive Constructions — Cấu trúc bị động kép",
+  "truong": "examples[2].meaningVi",
+  "cu": "Lý thuyết này được biết là có những khiếm khuyết căn bản.",
+  "moi": "Ai cũng biết lý thuyết này đã nhiều lần bị phản bác.",
+  "loai": "nghia",
+  "lyDo": "flawed là tính từ nên câu cũ chỉ có một lớp bị động",
+  "muc": "C",
+  "nguon": [
+   "E:dblpass"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Asyndetic Coordination without Conjunctions — Liên kết không liên từ",
+  "truong": "commonMistakes",
+  "cu": "Học viên thường lạm dụng kỹ thuật này dẫn đến câu dài khó đọc hoặc không rõ mối quan hệ logic giữa các thành phần; cần cân bằng giữa liên kết bất liên từ và liên kết liên từ rõ ràng.",
+  "moi": "Học viên thường lạm dụng kỹ thuật này dẫn đến câu dài khó đọc hoặc không rõ mối quan hệ logic giữa các thành phần; cần cân bằng giữa liên kết bất liên từ và liên kết liên từ rõ ràng. Trong bài viết thường, nối hai câu độc lập chỉ bằng dấu phẩy bị coi là lỗi (comma splice); hãy dùng dấu chấm phẩy.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "công thức cho phép dấu phẩy mà không cảnh báo",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Resumptive Pronouns in Relative Clauses",
+  "truong": "structure",
+  "cu": "[Antecedent] + who/which/that + [restricter clause] + resumptive pronoun + rest of sentence",
+  "moi": "[Antecedent] + who/which/that + [clause có chứa đại từ nhắc lại: her, him, it, his...]",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ đặt đại từ sau mệnh đề quan hệ",
+  "muc": "C",
+  "nguon": [
+   "E:resump"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Resumptive Pronouns in Relative Clauses",
+  "truong": "explanation",
+  "cu": "Đại từ phục hồi (resumptive pronoun) đứng lại sau mệnh đề quan hệ để thay thế danh từ đã được nhắc lại, thường dùng trong ngôn ngữ đàm thoại hoặc khi cấu trúc bình thường quá phức tạp để đặt giới từ đúng vị trí.",
+  "moi": "Đại từ phục hồi (resumptive pronoun) đứng ngay trong mệnh đề quan hệ, ở chỗ đáng lẽ bỏ trống, để nhắc lại danh từ đứng trước. Trong tiếng Anh chuẩn đây là lỗi; nó chỉ gặp trong ngôn ngữ đàm thoại hoặc khi cấu trúc bình thường quá phức tạp để đặt giới từ đúng vị trí.",
+  "loai": "giai-thich",
+  "lyDo": "vị trí mô tả sai và chưa nói rõ đây là dạng không chuẩn",
+  "muc": "C",
+  "nguon": [
+   "E:resump"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Resumptive Pronouns in Relative Clauses",
+  "truong": "commonMistakes",
+  "cu": "Sử dụng resumptive pronoun trong văn viết trang trọng vì nó thường bị coi là không chuẩn mực; trong tiếng Anh chuẩn, nên đặt giới từ ngay trước đại từ quan hệ.",
+  "moi": "Sử dụng resumptive pronoun trong văn viết trang trọng vì nó thường bị coi là không chuẩn mực; trong tiếng Anh chuẩn phải bỏ đại từ nhắc lại: 'The woman (who) I gave the book to' hoặc 'The woman to whom I gave the book'.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "cách sửa là bỏ đại từ, không phải chuyển giới từ",
+  "muc": "C",
+  "nguon": [
+   "E:resump"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Resumptive Pronouns in Relative Clauses",
+  "truong": "examples[0].meaningVi",
+  "cu": "Người phụ nữ mà tôi đã đưa cuốn sách cho bà ấy cuối cùng đã gọi lại cho tôi.",
+  "moi": "Người phụ nữ mà tôi đưa cuốn sách cuối cùng đã gọi lại cho tôi. (câu khẩu ngữ, không chuẩn; câu chuẩn bỏ her)",
+  "loai": "nghia",
+  "lyDo": "cần báo rõ câu mẫu là dạng không chuẩn",
+  "muc": "C",
+  "nguon": [
+   "E:resump"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Resumptive Pronouns in Relative Clauses",
+  "truong": "examples[1].sentence",
+  "cu": "That's the only candidate whom we think has any chance of winning it.",
+  "moi": "That's the man who I can never remember what his name is.",
+  "loai": "vi-du",
+  "lyDo": "câu cũ dùng sai whom và không có đại từ nhắc lại",
+  "muc": "C",
+  "nguon": [
+   "E:resump"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Resumptive Pronouns in Relative Clauses",
+  "truong": "examples[1].pronunciation",
+  "cu": "ðæts ði ˈoʊnli ˈkændɪdeɪt huːm wiː θɪŋk hæz ˈeni tʃæns əv ˈwɪnɪŋ ɪt.",
+  "moi": "ðæts ðə mæn huː aɪ kæn ˈnevə rɪˈmembə wɒt hɪz neɪm ɪz.",
+  "loai": "phien-am",
+  "lyDo": "câu cũ dùng sai whom và không có đại từ nhắc lại; phiên âm cũ không phải IPA, đọc theo sẽ sai; viết lại bằng IPA",
+  "muc": "C",
+  "nguon": [
+   "E:resump"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Resumptive Pronouns in Relative Clauses",
+  "truong": "examples[1].meaningVi",
+  "cu": "Đó là ứng viên duy nhất mà chúng tôi nghĩ có cơ hội chiến thắng.",
+  "moi": "Đó là người mà tôi chẳng bao giờ nhớ nổi tên. (câu khẩu ngữ, không chuẩn)",
+  "loai": "nghia",
+  "lyDo": "câu cũ dùng sai whom và không có đại từ nhắc lại",
+  "muc": "C",
+  "nguon": [
+   "E:resump"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Sluicing — Ellipsis in Wh-Questions",
+  "truong": "commonMistakes",
+  "cu": "Dùng sluicing khi ngữ cảnh chưa đủ rõ ràng khiến người nghe không hiểu phần bị lược; không áp dụng trong văn bản viết chính thức vì yêu cầu sự hiện diện đầy đủ của thông tin.",
+  "moi": "Dùng sluicing khi ngữ cảnh chưa đủ rõ ràng khiến người nghe không hiểu phần bị lược; giữ thừa trợ động từ sau từ hỏi: 'I don't know who did' là dạng lược khác, không phải sluicing.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "sluicing vẫn dùng được trong văn viết",
+  "muc": "C",
+  "nguon": [
+   "E:sluicing"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Heavy NP Shift",
+  "truong": "structure",
+  "cu": "Verb + object (short) + adverbial/preposition + object (heavy)",
+  "moi": "Verb + adverbial/prepositional phrase + object (heavy NP)",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ thừa một tân ngữ ngắn",
+  "muc": "C",
+  "nguon": [
+   "E:heavynp",
+   "E:rnr"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Negative Polarity Items in Embedded Contexts",
+  "truong": "structure",
+  "cu": "NPI (any, ever, at all) + when/if/unless/before/after + affirmative clause vs. NPI + negative trigger in matrix clause",
+  "moi": "Từ/ngữ cảnh cho phép (not, rarely, hardly, few, if, whether, before, câu hỏi) + ... + NPI (any, ever, at all)",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ khó hiểu và nói NPI đi với mệnh đề khẳng định",
+  "muc": "C",
+  "nguon": [
+   "E:npi"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Negative Polarity Items in Embedded Contexts",
+  "truong": "explanation",
+  "cu": "Các mục phủ định phụ thuộc ngữ cảnh (NPIs) như any, ever, at all thường chỉ xuất hiện trong môi trường phủ định hoặc trong các mệnh đề phụ phụ thuộc vào động từ phủ định ở mệnh đề chính, biểu thị phạm vi phủ định mở rộng.",
+  "moi": "Các mục phủ định phụ thuộc ngữ cảnh (NPIs) như any, ever, at all thường chỉ xuất hiện trong môi trường phủ định, trong câu hỏi, sau if, whether, before, hoặc trong mệnh đề phụ khi mệnh đề chính mang nghĩa phủ định.",
+  "loai": "giai-thich",
+  "lyDo": "any, ever còn dùng trong câu hỏi và sau if",
+  "muc": "C",
+  "nguon": [
+   "E:npi"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Negative Polarity Items in Embedded Contexts",
+  "truong": "commonMistakes",
+  "cu": "Đặt NPI trong mệnh đề chính khẳng định mà không có trigger phủ định, gây ra câu không chuẩn ngữ pháp; không nhận ra các trigger phủ định ngầm như rare, few, hardly.",
+  "moi": "Đặt NPI trong mệnh đề chính khẳng định mà không có trigger phủ định, gây ra câu không chuẩn ngữ pháp; không nhận ra các trigger phủ định ngầm như rarely, few, hardly.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "rare là tính từ, từ cần dùng là rarely",
+  "muc": "C",
+  "nguon": [
+   "E:npi"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Truth-Conditional Pragmatics and Scalar Implicature",
+  "truong": "commonMistakes",
+  "cu": "Cho rằng some luôn có nghĩa 'không phải tất cả' (mặc dù về mặt logic, some có thể bao gồm all); nhầm lẫn giữa nghĩa ngầm (không thể phủ định) và nghĩa ngầm có thể bị hủy bỏ.",
+  "moi": "Cho rằng some luôn có nghĩa 'không phải tất cả' (mặc dù về mặt logic, some có thể bao gồm all); nhầm lẫn giữa hệ quả logic (entailment, không hủy được) và nghĩa ngầm (implicature, có thể hủy: in fact, all of them did).",
+  "loai": "giai-thich",
+  "lyDo": "hai vế cũ cùng gọi là nghĩa ngầm nên không phân biệt được",
+  "muc": "C",
+  "nguon": [
+   "E:implic"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Truth-Conditional Pragmatics and Scalar Implicature",
+  "truong": "comparedWith",
+  "cu": "Khác với câu chứa all, some tạo ra implicature không phải all vì người nói đã chọn từ yếu hơn trên thang đo khi all cũng đúng, ngụ ý rằng người nói không muốn khẳng định tất cả.",
+  "moi": "Khác với câu chứa all, some tạo ra implicature không phải all vì người nghe suy ra: nếu all đúng thì người nói đã dùng all; việc chọn từ yếu hơn ngụ ý rằng không phải tất cả.",
+  "loai": "so-sanh",
+  "lyDo": "câu cũ khó hiểu",
+  "muc": "C",
+  "nguon": [
+   "E:implic"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Whether versus If Distinction — Phân biệt whether và if trong mệnh đề",
+  "truong": "explanation",
+  "cu": "Trong nhiều ngữ cảnh, whether và if có thể hoán đổi, nhưng có những trường hợp bắt buộc phải dùng whether: khi đứng đầu mệnh đề, khi đi với or not, hoặc khi làm chủ ngữ của câu. If không thể đứng đầu câu hoặc làm chủ ngữ.",
+  "moi": "Trong nhiều ngữ cảnh, whether và if có thể hoán đổi, nhưng có những trường hợp phải dùng whether: khi mệnh đề làm chủ ngữ, khi đứng sau giới từ, trước to + V, và khi or not đứng liền sau (whether or not). If mang nghĩa 'liệu' không mở đầu mệnh đề làm chủ ngữ; if điều kiện thì vẫn đứng đầu câu được.",
+  "loai": "giai-thich",
+  "lyDo": "if điều kiện vẫn đứng đầu câu; or not ở cuối câu vẫn đi được với if",
+  "muc": "C",
+  "nguon": [
+   "E:whether"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Advanced Would Expressions — Các cách dùng nâng cao của would",
+  "truong": "explanation",
+  "cu": "Ngoài điều kiện, would còn được dùng trong nhiều cấu trúc khác: diễn tả thói quen trong quá khứ (would love/would hate), yêu cầu lịch sự (would you mind), và các biểu thức cố định mang nghĩa ước muốn, sự sẵn lòng hoặc sự kiên quyết.",
+  "moi": "Ngoài điều kiện, would còn được dùng trong nhiều cấu trúc khác: diễn tả thói quen trong quá khứ (he would always insist), mong muốn (would love to), yêu cầu lịch sự (would you mind), và các biểu thức cố định mang nghĩa ước muốn, sự sẵn lòng hoặc sự kiên quyết.",
+  "loai": "giai-thich",
+  "lyDo": "would love, would hate không phải thói quen quá khứ",
+  "muc": "C",
+  "nguon": [
+   "E:rather",
+   "E:usedto"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Advanced Would Expressions — Các cách dùng nâng cao của would",
+  "truong": "comparedWith",
+  "cu": "Khác với 'used to' chỉ thói quen đã dứt, 'would' diễn tả thói quen có tính chất tâm lý hoặc sự kiên quyết, thường đi với các động từ như 'insist', 'love', 'hate', 'refuse'.",
+  "moi": "Khác với 'used to' dùng được cho cả thói quen lẫn trạng thái đã qua, 'would' chỉ dùng cho hành động lặp lại: I used to have a dog (không nói I would have a dog). Với always, would còn hàm ý khó chịu hoặc cố chấp.",
+  "loai": "so-sanh",
+  "lyDo": "bài cũ nói would diễn tả thói quen tâm lý, đi với love, hate là sai",
+  "muc": "C",
+  "nguon": [
+   "E:rather",
+   "E:usedto"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Raising to Object (ECM) — Cấu trúc nâng chủ ngữ lên tân ngữ với động từ khiếm khuyết",
+  "truong": "title",
+  "cu": "Raising to Object (ECM) — Cấu trúc nâng chủ ngữ lên tân ngữ với động từ khiếm khuyết",
+  "moi": "Raising to Object (ECM) — Cấu trúc nâng chủ ngữ lên tân ngữ với động từ chỉ nhận định",
+  "loai": "giai-thich",
+  "lyDo": "believe, consider không phải động từ khiếm khuyết",
+  "muc": "C",
+  "nguon": [
+   "E:ecm",
+   "E:raising"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Raising to Object (ECM) — Cấu trúc nâng chủ ngữ lên tân ngữ với động từ khiếm khuyết",
+  "truong": "structure",
+  "cu": "Subject + Verb + Object + (to-) infinitive",
+  "moi": "Subject + Verb + Object + to-infinitive",
+  "loai": "cau-truc",
+  "lyDo": "nhóm động từ này không đi với nguyên mẫu không to",
+  "muc": "C",
+  "nguon": [
+   "E:ecm",
+   "E:raising"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Raising to Object (ECM) — Cấu trúc nâng chủ ngữ lên tân ngữ với động từ khiếm khuyết",
+  "truong": "examples[1].sentence",
+  "cu": "The police found the suspect hiding in the abandoned warehouse.",
+  "moi": "The jury found the witness to be unreliable.",
+  "loai": "vi-du",
+  "lyDo": "câu cũ dùng V-ing, không phải to-infinitive",
+  "muc": "C",
+  "nguon": [
+   "E:ecm",
+   "E:raising"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Raising to Object (ECM) — Cấu trúc nâng chủ ngữ lên tân ngữ với động từ khiếm khuyết",
+  "truong": "examples[1].pronunciation",
+  "cu": "ðə pəˈliːs faʊnd ðə səsˈpekt ˈhaɪdɪŋ ɪn ði əˈbændənd ˈweəhaʊs",
+  "moi": "ðə ˈdʒʊəri faʊnd ðə ˈwɪtnəs tə bi ˌʌnrɪˈlaɪəbl.",
+  "loai": "phien-am",
+  "lyDo": "câu cũ dùng V-ing, không phải to-infinitive; phiên âm cũ không phải IPA, đọc theo sẽ sai; viết lại bằng IPA",
+  "muc": "C",
+  "nguon": [
+   "E:ecm",
+   "E:raising"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Raising to Object (ECM) — Cấu trúc nâng chủ ngữ lên tân ngữ với động từ khiếm khuyết",
+  "truong": "examples[1].meaningVi",
+  "cu": "Cảnh sát phát hiện nghi phạm đang trốn trong kho hàng bỏ hoang.",
+  "moi": "Bồi thẩm đoàn cho rằng nhân chứng không đáng tin.",
+  "loai": "nghia",
+  "lyDo": "câu cũ dùng V-ing, không phải to-infinitive",
+  "muc": "C",
+  "nguon": [
+   "E:ecm",
+   "E:raising"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Inverse Linking — Liên kết ngược trong mệnh đề quan hệ",
+  "truong": "title",
+  "cu": "Inverse Linking — Liên kết ngược trong mệnh đề quan hệ",
+  "moi": "Relative Clause Attachment — Mệnh đề quan hệ sau cụm N1 of N2",
+  "loai": "giai-thich",
+  "lyDo": "inverse linking là khái niệm khác (về lượng từ), không khớp nội dung và ví dụ",
+  "muc": "C",
+  "nguon": [
+   "E:invlink",
+   "E:invlink2",
+   "E:rcattach",
+   "E:rcattach2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Inverse Linking — Liên kết ngược trong mệnh đề quan hệ",
+  "truong": "structure",
+  "cu": "N1 of N2 (who/which...) trong đó mệnh đề quan hệ thuộc về N1 nhưng đứng sau N2",
+  "moi": "N1 of N2 + who/which/that + clause (mệnh đề có thể bổ nghĩa cho N1 hoặc N2, thường là N2)",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ ngược với hai ví dụ",
+  "muc": "C",
+  "nguon": [
+   "E:invlink",
+   "E:invlink2",
+   "E:rcattach",
+   "E:rcattach2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Inverse Linking — Liên kết ngược trong mệnh đề quan hệ",
+  "truong": "explanation",
+  "cu": "Inverse linking là hiện tượng khi mệnh đề quan hệ thuộc về danh từ gần nhất (N1) nhưng lại được chèn vào giữa N1 và N2, tạo cấu trúc phủ định. Đây là cấu trúc phổ biến trong văn phong học thuật và báo chí chính luận, đòi hỏi người đọc phải xác định đúng từ mà mệnh đề quan hệ bổ nghĩa.",
+  "moi": "Khi mệnh đề quan hệ đứng sau cụm N1 of N2, nó có thể bổ nghĩa cho N2 (danh từ liền trước) hoặc cho cả cụm N1. Cách hiểu mặc định thường là danh từ liền trước; động từ số ít hay số nhiều, who hay which và nghĩa của câu giúp xác định. Khi dễ hiểu nhầm, nên viết lại câu.",
+  "loai": "giai-thich",
+  "lyDo": "giải thích cũ tự mâu thuẫn và nói sai là tạo cấu trúc phủ định",
+  "muc": "C",
+  "nguon": [
+   "E:invlink",
+   "E:invlink2",
+   "E:rcattach",
+   "E:rcattach2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Inverse Linking — Liên kết ngược trong mệnh đề quan hệ",
+  "truong": "commonMistakes",
+  "cu": "Học viên thường nhầm lẫn và cho rằng mệnh đề quan hệ bổ nghĩa cho danh từ liền trước nó, dẫn đến hiểu sai nghĩa câu.",
+  "moi": "Viết câu mà mệnh đề quan hệ có thể hiểu theo hai cách: 'the assistant of the director who resigned' (ai từ chức?). Nên viết rõ: 'the director's assistant, who resigned' hoặc 'the assistant of the director, and it was the director who resigned'.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "bài cũ coi cách hiểu mặc định là lỗi",
+  "muc": "C",
+  "nguon": [
+   "E:invlink",
+   "E:invlink2",
+   "E:rcattach",
+   "E:rcattach2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Inverse Linking — Liên kết ngược trong mệnh đề quan hệ",
+  "truong": "comparedWith",
+  "cu": "So với relative clause thông thường, inverse linking có cấu trúc phức tạp hơn do mệnh đề quan hệ thuộc về danh từ ở xa hơn trong cụm danh từ.",
+  "moi": "Với mệnh đề quan hệ thông thường chỉ có một danh từ đứng trước nên không có hai cách hiểu; với N1 of N2 người đọc phải chọn danh từ được bổ nghĩa.",
+  "loai": "so-sanh",
+  "lyDo": "so sánh cũ dựa trên định nghĩa sai",
+  "muc": "C",
+  "nguon": [
+   "E:invlink",
+   "E:invlink2",
+   "E:rcattach",
+   "E:rcattach2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Inverse Linking — Liên kết ngược trong mệnh đề quan hệ",
+  "truong": "examples[0].pronunciation",
+  "cu": "ðə dɪˈstrʌkʃən əv ðə ˈsɪti ðət wi lʌvd həz hɔːnt ʌs fə ˈdecədz",
+  "moi": "ðə dɪˈstrʌkʃən əv ðə ˈsɪti ðət wi lʌvd həz ˈhɔːntɪd ʌs fə ˈdekeɪdz",
+  "loai": "phien-am",
+  "lyDo": "phiên âm thiếu -ed và sai từ decades",
+  "muc": "C",
+  "nguon": [
+   "E:invlink",
+   "E:invlink2",
+   "E:rcattach",
+   "E:rcattach2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Subject-to-Object Raising — Nâng chủ ngữ thành tân ngữ trong câu chủ động",
+  "truong": "explanation",
+  "cu": "Trong một số động từ nhất định, chủ ngữ của mệnh đề infinitive có thể được nâng lên thành tân ngữ trực tiếp của động từ chính, đồng thời động từ infinitive trở thành bare infinitive. Cấu trúc này mang tính hình thức cao và thường gặp trong ngôn ngữ pháp lý, báo chí, và văn bản học thuật.",
+  "moi": "Trong một số động từ nhất định, chủ ngữ của mệnh đề infinitive có thể được nâng lên thành tân ngữ trực tiếp của động từ chính; động từ theo sau vẫn giữ to (to be, to have + V3). Cấu trúc này mang tính hình thức cao và thường gặp trong ngôn ngữ pháp lý, báo chí, và văn bản học thuật.",
+  "loai": "giai-thich",
+  "lyDo": "ví dụ đều có to, không phải bare infinitive",
+  "muc": "C",
+  "nguon": [
+   "E:ecm",
+   "E:raising"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Subject-to-Object Raising — Nâng chủ ngữ thành tân ngữ trong câu chủ động",
+  "truong": "commonMistakes",
+  "cu": "Học viên hay dùng nhầm sang cấu trúc với that-clause hoặc không chú ý đến sự khác biệt về nghĩa giữa 'believe someone to be' và 'believe that someone is'.",
+  "moi": "Học viên hay dùng nhầm sang cấu trúc với that-clause hoặc bỏ to: 'They believe him be guilty' (sai) → 'They believe him to be guilty' (đúng). 'Believe someone to be' gần cùng nghĩa với 'believe that someone is' nhưng trang trọng hơn.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "hai cách nói gần như cùng nghĩa",
+  "muc": "C",
+  "nguon": [
+   "E:ecm",
+   "E:raising"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Subject-to-Object Raising — Nâng chủ ngữ thành tân ngữ trong câu chủ động",
+  "truong": "comparedWith",
+  "cu": "Khác với ECM (Raising to Object) chỉ dùng trong động từ khiếm khuyết, subject-to-object raising áp dụng cho cả động từ thường và cho phép nhiều biến thể thì hơn.",
+  "moi": "Subject-to-object raising và ECM là hai tên gọi của cùng một hiện tượng trong các lý thuyết cú pháp khác nhau. Khác với object control (persuade him to go), ở đây him không phải tân ngữ về nghĩa của believe.",
+  "loai": "so-sanh",
+  "lyDo": "bài cũ bịa ra sự khác nhau giữa hai tên gọi",
+  "muc": "C",
+  "nguon": [
+   "E:ecm",
+   "E:raising"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Raising and Control Constructions — Cấu trúc nâng và cấu trúc điều khiển",
+  "truong": "structure",
+  "cu": "Subject Raising: seem/appear/prove + to-infinitive / that-clause | Object Control: persuade/expect/want + object + to-infinitive",
+  "moi": "Subject Raising: seem/appear/prove + to-infinitive | Subject Control: try/hope/decide + to-infinitive | Object Control: persuade/ask/force + object + to-infinitive",
+  "loai": "cau-truc",
+  "lyDo": "expect, want không thuộc nhóm object control điển hình; ví dụ try là subject control; that-clause chỉ đi với chủ ngữ giả it",
+  "muc": "C",
+  "nguon": [
+   "E:raising",
+   "E:raising2"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Raising and Control Constructions — Cấu trúc nâng và cấu trúc điều khiển",
+  "truong": "examples[1].sentence",
+  "cu": "The manager expected him to submit the report by Friday.",
+  "moi": "The manager persuaded him to submit the report early.",
+  "loai": "vi-du",
+  "lyDo": "expect không phải động từ điều khiển tân ngữ điển hình",
+  "muc": "C",
+  "nguon": [
+   "E:raising",
+   "E:raising2"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Raising and Control Constructions — Cấu trúc nâng và cấu trúc điều khiển",
+  "truong": "examples[1].pronunciation",
+  "cu": "ðə ˈmænɪdʒər ɪkˈspektɪd hɪm tuː səbˈmɪt ðə rɪˈpɔːt baɪ ˈfraɪdeɪ",
+  "moi": "ðə ˈmænɪdʒə pəˈsweɪdɪd hɪm tə səbˈmɪt ðə rɪˈpɔːt ˈɜːli.",
+  "loai": "phien-am",
+  "lyDo": "expect không phải động từ điều khiển tân ngữ điển hình; phiên âm cũ không phải IPA, đọc theo sẽ sai; viết lại bằng IPA",
+  "muc": "C",
+  "nguon": [
+   "E:raising",
+   "E:raising2"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Raising and Control Constructions — Cấu trúc nâng và cấu trúc điều khiển",
+  "truong": "examples[1].meaningVi",
+  "cu": "Quản lý kỳ vọng anh ấy nộp báo cáo trước thứ Sáu.",
+  "moi": "Quản lý đã thuyết phục anh ấy nộp báo cáo sớm.",
+  "loai": "nghia",
+  "lyDo": "expect không phải động từ điều khiển tân ngữ điển hình",
+  "muc": "C",
+  "nguon": [
+   "E:raising",
+   "E:raising2"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Raising and Control Constructions — Cấu trúc nâng và cấu trúc điều khiển",
+  "truong": "examples[2].sentence",
+  "cu": "John tried PRO to leave early, but failed.",
+  "moi": "John tried to leave early, but failed.",
+  "loai": "vi-du",
+  "lyDo": "PRO là ký hiệu phân tích, không phải từ trong câu",
+  "muc": "C",
+  "nguon": [
+   "E:raising",
+   "E:raising2"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Raising and Control Constructions — Cấu trúc nâng và cấu trúc điều khiển",
+  "truong": "comparedWith",
+  "cu": "Cấu trúc nâng khác với cấu trúc điều khiển ở chỗ: động từ nâng như seem, appear, prove không chọn đối tượng điều khiển mà chỉ phản ánh vị trí cú pháp; trong khi động từ điều khiển như persuade, expect, want xác định rõ ai thực hiện hành động trong mệnh đề bất toàn.",
+  "moi": "Cấu trúc nâng khác với cấu trúc điều khiển ở chỗ: động từ nâng như seem, appear, prove không chọn đối tượng điều khiển mà chỉ phản ánh vị trí cú pháp; trong khi động từ điều khiển như persuade, ask, try xác định rõ ai thực hiện hành động trong mệnh đề bất toàn.",
+  "loai": "so-sanh",
+  "lyDo": "expect, want không thuộc nhóm điều khiển điển hình",
+  "muc": "C",
+  "nguon": [
+   "E:raising",
+   "E:raising2"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Raising and Control Constructions — Cấu trúc nâng và cấu trúc điều khiển",
+  "truong": "examples[0].pronunciation",
+  "cu": "shiː siːmz tuː hæv ˌʌndəˈstʊd ðə ɪmplɪˈkeɪʃənz ˈpɜːfɪktli",
+  "moi": "ʃiː siːmz tuː hæv ˌʌndəˈstʊd ðə ɪmplɪˈkeɪʃənz ˈpɜːfɪktli",
+  "loai": "phien-am",
+  "lyDo": "ký hiệu gõ nhầm, không phải IPA",
+  "muc": "C",
+  "nguon": [
+   "E:raising",
+   "E:raising2"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Syntactic Islands and Wh-Extraction Constraints — Ràng buộc đảo cú pháp và sự trích xuất wh-",
+  "truong": "explanation",
+  "cu": "Các đảo cú pháp là những cấu trúc mà từ bên trong chúng, thành phần wh- không thể di chuyển ra ngoài. Complex NP Island bao gồm danh từ có mệnh đề quan hệ giới hạn; Subject Island ngăn cấu phần trong chủ ngữ bị trích xuất; Adjunct Island chặn trích xuất từ mệnh đề trạng ngữ bổ ngữ; Wh-Island không cho phép trích xuất từ câu hỏi wh- nhúng.",
+  "moi": "Các đảo cú pháp là những cấu trúc mà từ bên trong chúng, thành phần wh- không thể di chuyển ra ngoài. Complex NP Island là cụm danh từ có chứa mệnh đề (mệnh đề quan hệ hoặc the claim that...); Subject Island ngăn cấu phần trong chủ ngữ bị trích xuất; Adjunct Island chặn trích xuất từ mệnh đề trạng ngữ; Wh-Island không cho phép trích xuất từ câu hỏi wh- nhúng.",
+  "loai": "giai-thich",
+  "lyDo": "ví dụ một là the claim that, không phải mệnh đề quan hệ; adjunct là trạng ngữ, không phải bổ ngữ",
+  "muc": "C",
+  "nguon": [
+   "E:island"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Syntactic Islands and Wh-Extraction Constraints — Ràng buộc đảo cú pháp và sự trích xuất wh-",
+  "truong": "examples[0].meaningVi",
+  "cu": "(Câu này không hợp lệ) Ai John tin rằng Mary thích?",
+  "moi": "(Câu sai ngữ pháp: không rút who ra khỏi cụm the claim that... được)",
+  "loai": "nghia",
+  "lyDo": "câu dịch cũ làm người học tưởng câu có nghĩa bình thường",
+  "muc": "C",
+  "nguon": [
+   "E:island"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Syntactic Islands and Wh-Extraction Constraints — Ràng buộc đảo cú pháp và sự trích xuất wh-",
+  "truong": "examples[1].meaningVi",
+  "cu": "(Câu này không hợp lệ) Mary đã để lại cái gì trước khi John mua?",
+  "moi": "(Câu sai ngữ pháp: không rút what ra khỏi mệnh đề before... được)",
+  "loai": "nghia",
+  "lyDo": "câu dịch cũ hiểu sai leave thành để lại",
+  "muc": "C",
+  "nguon": [
+   "E:island"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Syntactic Islands and Wh-Extraction Constraints — Ràng buộc đảo cú pháp và sự trích xuất wh-",
+  "truong": "examples[2].sentence",
+  "cu": "The professor who discussed which theory impressed everyone.",
+  "moi": "What did John believe that Mary liked?",
+  "loai": "vi-du",
+  "lyDo": "câu cũ không phải câu tiếng Anh tự nhiên và không minh họa quy tắc",
+  "muc": "C",
+  "nguon": [
+   "E:island"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Syntactic Islands and Wh-Extraction Constraints — Ràng buộc đảo cú pháp và sự trích xuất wh-",
+  "truong": "examples[2].pronunciation",
+  "cu": "ðə prəˈfesə huː dɪsˈkʌst wɪtʃ ˈθɪəri ɪmˈprest ˈevrɪwʌn",
+  "moi": "wɒt dɪd dʒɒn bɪˈliːv ðæt ˈmeəri laɪkt?",
+  "loai": "phien-am",
+  "lyDo": "câu cũ không phải câu tiếng Anh tự nhiên và không minh họa quy tắc; phiên âm cũ không phải IPA, đọc theo sẽ sai; viết lại bằng IPA",
+  "muc": "C",
+  "nguon": [
+   "E:island"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Syntactic Islands and Wh-Extraction Constraints — Ràng buộc đảo cú pháp và sự trích xuất wh-",
+  "truong": "examples[2].meaningVi",
+  "cu": "Giáo sư người đã thảo luận lý thuyết nào đã gây ấn tượng với mọi người.",
+  "moi": "John tin là Mary thích cái gì? (Câu đúng: mệnh đề that thường không phải là đảo)",
+  "loai": "nghia",
+  "lyDo": "câu cũ không phải câu tiếng Anh tự nhiên và không minh họa quy tắc",
+  "muc": "C",
+  "nguon": [
+   "E:island"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "C2",
+  "title": "Syntactic Islands and Wh-Extraction Constraints — Ràng buộc đảo cú pháp và sự trích xuất wh-",
+  "truong": "comparedWith",
+  "cu": "Ràng buộc đảo khác với các quy tắc ngữ pháp thông thường ở chỗ chúng thuộc về lý thuyết cú pháp sinh khả nghĩa (Generative Grammar) và phản ánh các giới hạn cấu trúc phổ quát của ngôn ngữ. So với Subject-Verb Inversion hay Topicalization chỉ liên quan đến di chuyển trong phạm vi một câu đơn, Island Constraints kiểm soát khả năng di chuyển xuyên ranh giới mệnh đề.",
+  "moi": "Ràng buộc đảo khác với các quy tắc ngữ pháp thông thường ở chỗ chúng thuộc về lý thuyết ngữ pháp tạo sinh (Generative Grammar) và phản ánh các giới hạn cấu trúc phổ quát của ngôn ngữ. So với Subject-Verb Inversion hay Topicalization chỉ liên quan đến di chuyển trong phạm vi một câu đơn, Island Constraints kiểm soát khả năng di chuyển xuyên ranh giới mệnh đề.",
+  "loai": "giai-thich",
+  "lyDo": "sai thuật ngữ",
+  "muc": "C",
+  "nguon": [
+   "E:island"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "B1",
+  "title": "Reported Speech",
+  "truong": "explanation",
+  "cu": "<p><strong>Reported Speech</strong> — thuật lại lời của người khác. Khi động từ tường thuật ở quá khứ thì phải lùi thì.</p>",
+  "moi": "<p><strong>Reported Speech</strong> — thuật lại lời của người khác. Khi động từ tường thuật ở quá khứ thì thường lùi thì (có thể giữ nguyên nếu điều đó vẫn còn đúng).</p>",
+  "loai": "giai-thich",
+  "lyDo": "lùi thì không phải lúc nào cũng bắt buộc",
+  "muc": "C",
+  "nguon": [
+   "E:reported"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "A1",
+  "title": "Like / Love / Hate + V-ing — Diễn tả sở thích",
+  "truong": "explanation",
+  "cu": "<p>Nói về <strong>sở thích và điều không thích</strong>, sau like, love, enjoy, hate, don't mind, can't stand ta dùng <strong>V-ing</strong> hoặc danh từ: I like read<strong>ing</strong>. She hates wait<strong>ing</strong>.</p><p>Thang mức độ tiện dùng: love ❤️ &gt; really like &gt; like &gt; don't mind (không phiền) &gt; don't like &gt; hate &gt; can't stand (không chịu nổi).</p><p>Lưu ý: like + to V cũng đúng (nhất là Anh-Mỹ) nhưng ở trình độ này cứ quen dùng V-ing cho an toàn; riêng <strong>enjoy</strong> và <strong>can't stand</strong> thì BẮT BUỘC V-ing.</p>",
+  "moi": "<p>Nói về <strong>sở thích và điều không thích</strong>, sau like, love, enjoy, hate, don't mind, can't stand ta dùng <strong>V-ing</strong> hoặc danh từ: I like read<strong>ing</strong>. She hates wait<strong>ing</strong>.</p><p>Thang mức độ tiện dùng: love ❤️ &gt; really like &gt; like &gt; don't mind (không phiền) &gt; don't like &gt; hate &gt; can't stand (không chịu nổi).</p><p>Lưu ý: like + to V cũng đúng (nhất là Anh-Mỹ) nhưng ở trình độ này cứ quen dùng V-ing cho an toàn; riêng <strong>enjoy</strong> và <strong>don't mind</strong> thì BẮT BUỘC V-ing (can't stand cũng thường đi với V-ing).</p>",
+  "loai": "giai-thich",
+  "lyDo": "can't stand + to V vẫn đúng",
+  "muc": "C",
+  "nguon": [
+   "E:stand",
+   "E:stand2",
+   "E:hatelike"
+  ],
+  "doiChieu": "trai",
+  "ghiChu": "Trang Cambridge về hate, like xếp can't stand vào nhóm chỉ đi với -ing; Merriam-Webster và Oxford có cả can't stand to."
+ },
+ {
+  "nn": "en",
+  "level": "A2",
+  "title": "Present Perfect — Thì hiện tại hoàn thành (cơ bản)",
+  "truong": "commonMistakes",
+  "cu": "❌ I have seen him yesterday. ✅ I saw him yesterday. | ❌ Did you ever eat sushi? (nghĩa trải nghiệm) ✅ Have you ever eaten sushi? | ❌ She has went. ✅ She has gone.",
+  "moi": "❌ I have seen him yesterday. ✅ I saw him yesterday. | Mức độ dùng: hỏi trải nghiệm thì Have you ever eaten sushi? là dạng chuẩn trong sách và bài thi; Did you ever eat sushi? vẫn hay nghe trong văn nói Anh-Mỹ | ❌ She has went. ✅ She has gone.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "Did you ever…? được dùng thật trong tiếng Anh Mỹ, không nên gạch là sai",
+  "muc": "C",
+  "nguon": [
+   "E:didever",
+   "E:perfect"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "A2",
+  "title": "Infinitive of Purpose — 'to V' chỉ mục đích",
+  "truong": "comparedWith",
+  "cu": "so that + mệnh đề đầy đủ cũng chỉ mục đích: I spoke slowly so that everyone could understand (dùng khi hai chủ ngữ khác nhau).",
+  "moi": "so that + mệnh đề đầy đủ cũng chỉ mục đích: I spoke slowly so that everyone could understand (cần dùng khi hai chủ ngữ khác nhau, cũng dùng được khi cùng chủ ngữ).",
+  "loai": "so-sanh",
+  "lyDo": "so that không chỉ dùng khi hai chủ ngữ khác nhau",
+  "muc": "C",
+  "nguon": [
+   "E:sothat"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "A2",
+  "title": "Possessive 's & of — Sở hữu cách",
+  "truong": "commonMistakes",
+  "cu": "❌ the car of Nam ✅ Nam's car | ❌ my parent's house (nếu là của cả bố mẹ) ✅ my parents' house | ❌ the table's leg ✅ the leg of the table",
+  "moi": "❌ the car of Nam ✅ Nam's car | ❌ my parent's house (nếu là của cả bố mẹ) ✅ my parents' house | Mức độ dùng: với đồ vật, the leg of the table hoặc the table leg thường gặp hơn; the table's leg vẫn đúng nhưng ít dùng",
+  "loai": "loi-thuong-gap",
+  "lyDo": "the table's leg đúng ngữ pháp, chỉ ít gặp hơn",
+  "muc": "C",
+  "nguon": [
+   "E:possess"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "en",
+  "level": "B1",
+  "title": "Past Perfect — Thì quá khứ hoàn thành",
+  "truong": "explanation",
+  "cu": "<p><strong>Quá khứ hoàn thành</strong> = 'quá khứ của quá khứ': diễn tả hành động xảy ra <strong>TRƯỚC</strong> một hành động/mốc thời gian khác trong quá khứ. <em>When I arrived, the meeting <strong>had</strong> already <strong>started</strong></em> — cuộc họp bắt đầu trước khi tôi đến.</p><p>Từ nối thường gặp: after, before, by the time, when, already, just, never...until. Chỉ dùng khi cần làm rõ thứ tự — nếu kể chuyện theo trình tự tự nhiên (first... then...) thì chuỗi quá khứ đơn là đủ.</p><p>Cũng bắt buộc trong câu tường thuật (said that... had done) và câu điều kiện loại 3 (If I had known...).</p>",
+  "moi": "<p><strong>Quá khứ hoàn thành</strong> = 'quá khứ của quá khứ': diễn tả hành động xảy ra <strong>TRƯỚC</strong> một hành động/mốc thời gian khác trong quá khứ. <em>When I arrived, the meeting <strong>had</strong> already <strong>started</strong></em> — cuộc họp bắt đầu trước khi tôi đến.</p><p>Từ nối thường gặp: after, before, by the time, when, already, just, never...until. Chỉ dùng khi cần làm rõ thứ tự — nếu kể chuyện theo trình tự tự nhiên (first... then...) thì chuỗi quá khứ đơn là đủ.</p><p>Cũng thường gặp trong câu tường thuật (said that... had done) và câu điều kiện loại 3 (If I had known...).</p>",
+  "loai": "giai-thich",
+  "lyDo": "câu tường thuật không phải lúc nào cũng cần quá khứ hoàn thành",
+  "muc": "C",
+  "nguon": [
+   "E:reported"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "en",
+  "level": "B2",
+  "title": "Verb + Object + Infinitive: want/make/let sb do — Cấu trúc sai khiến & mong muốn",
+  "truong": "explanation",
+  "cu": "<p>Ba mẫu cần tách bạch:</p><ul><li><strong>V + sb + TO V</strong>: want, would like, ask, tell, expect, allow, encourage, remind, advise: <em>I want you <strong>to review</strong> this. She told me <strong>to wait</strong>.</em></li><li><strong>V + sb + V nguyên mẫu KHÔNG to</strong>: chỉ với <strong>make</strong> (bắt buộc) và <strong>let</strong> (cho phép): <em>My boss made me <strong>redo</strong> it. Let me <strong>help</strong> you.</em></li><li><strong>help + sb + (to) V</strong>: cả hai đều đúng: Help me (to) carry this.</li></ul><p>Lỗi nặng nhất của người Việt: dịch 'muốn ai làm gì' thành want + that-clause. Tiếng Anh KHÔNG nói 'I want that you go' — phải là <em>I want you to go</em>. Lưu ý bị động của make lại CÓ to: I was made <strong>to</strong> wait.</p>",
+  "moi": "<p>Ba mẫu cần tách bạch:</p><ul><li><strong>V + sb + TO V</strong>: want, would like, ask, tell, expect, allow, encourage, remind, advise: <em>I want you <strong>to review</strong> this. She told me <strong>to wait</strong>.</em></li><li><strong>V + sb + V nguyên mẫu KHÔNG to</strong>: với <strong>make</strong> (bắt buộc), <strong>let</strong> (cho phép) và have (nhờ, bố trí): <em>My boss made me <strong>redo</strong> it. Let me <strong>help</strong> you.</em></li><li><strong>help + sb + (to) V</strong>: cả hai đều đúng: Help me (to) carry this.</li></ul><p>Lỗi nặng nhất của người Việt: dịch 'muốn ai làm gì' thành want + that-clause. Tiếng Anh KHÔNG nói 'I want that you go' — phải là <em>I want you to go</em>. Lưu ý bị động của make lại CÓ to: I was made <strong>to</strong> wait.</p>",
+  "loai": "giai-thich",
+  "lyDo": "have sb do something cũng dùng nguyên mẫu không to, như phần so sánh của chính mục này",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "en",
+  "level": "C1",
+  "title": "Concessive Clauses: Adj + as/though + S + V — Nhượng bộ đảo bậc cao",
+  "truong": "structure",
+  "cu": "Adj/Adv + as/though + S + V, ... | much as + S + V | whatever/however + adj + S + V",
+  "moi": "Adj/Adv + as/though + S + V, ... | much as + S + V | however + adj/adv + S + V | whatever (+ N) + S + V",
+  "loai": "cau-truc",
+  "lyDo": "whatever không đứng trước tính từ",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ }
+]

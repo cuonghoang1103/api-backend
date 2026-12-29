@@ -440,7 +440,7 @@ export const NGAY_16: Lesson[] = [
       {
         t: 'rule',
         formula: "because + S + V · because of + N · Since / As + S + V, … · won't be able to + V",
-        vi: 'Lý do mới thì because (đứng sau); lý do đã rõ thì since / as (đứng đầu). Sau because of chỉ là danh từ. "Sẽ không thể" là won\'t be able to, không phải "won\'t can".',
+        vi: 'Lý do mới thì because (đứng sau); lý do đã rõ thì since / as (đứng đầu). Sau because of là danh từ (because of the rain), không phải cả câu. "Sẽ không thể" là won\'t be able to, không phải "won\'t can".',
       },
       {
         t: 'note',

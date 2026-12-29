@@ -19,7 +19,7 @@
   ],
   [
    {"t": "{今日|きょう}、{店|みせ}から{電話|でんわ}があって、{採用|さいよう}されました。", "v": "Hôm nay quán gọi điện, tôi đã được nhận."},
-   {"t": "{来週|らいしゅう}から{週|しゅう}に{3日|みっか}{働|はたら}きます。", "v": "Từ tuần sau tôi làm mỗi tuần ba ngày."}
+   {"t": "{来週|らいしゅう}から{週3日|しゅうみっか}{働|はたら}きます。", "v": "Từ tuần sau tôi làm mỗi tuần ba ngày."}
   ]
  ],
  "tuVung": [
@@ -38,6 +38,6 @@
   {"id": "q2", "kind": "mc", "prompt": "Lý do nào người viết nêu ra khi được hỏi vì sao muốn làm ở đây?", "options": ["Muốn dùng tiếng Nhật trong công việc", "Quán gần nhà", "Lương cao", "Có bạn làm ở đó"], "correctIndex": 0, "explanation": "日本語を使う仕事がしたいからです, thêm lý do nữa là quan tâm tới nấu ăn (それに、料理にも興味があります)."},
   {"id": "q3", "kind": "mc", "prompt": "Trong bài, 聞かれました nghĩa là gì?", "options": ["Đã nghe nhạc", "Đã hỏi người khác", "Được (bị) hỏi", "Muốn hỏi"], "correctIndex": 2, "explanation": "聞かれる là thể bị động của 聞く (hỏi). Người hỏi là quản lý, người viết là người được hỏi."},
   {"id": "q4", "kind": "mc", "prompt": "Người viết biết kết quả bằng cách nào?", "options": ["Nhận thư", "Quán gọi điện", "Tới quán hỏi", "Đọc email"], "correctIndex": 1, "explanation": "店から電話があって、採用されました: 採用 là tuyển dụng."},
-  {"id": "q5", "kind": "mc", "prompt": "Người viết sẽ làm bao nhiêu?", "options": ["Mỗi tháng ba ngày", "Tới ngày mồng ba", "Ba tuần", "Mỗi tuần ba ngày"], "correctIndex": 3, "explanation": "週に3日働きます: 週に là mỗi tuần, 3日 (みっか) ở đây là ba ngày."}
+  {"id": "q5", "kind": "mc", "prompt": "Người viết sẽ làm bao nhiêu?", "options": ["Mỗi tháng ba ngày", "Tới ngày mồng ba", "Ba tuần", "Mỗi tuần ba ngày"], "correctIndex": 3, "explanation": "週3日働きます: 週3日 (しゅうみっか) là mỗi tuần ba ngày."}
  ]
 }

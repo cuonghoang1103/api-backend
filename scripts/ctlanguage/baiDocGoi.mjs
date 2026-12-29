@@ -20,15 +20,16 @@ const thoat = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g
 
 /** Postgres jsonb đảo thứ tự khoá, nên xếp khoá trước khi băm. */
 const chuan = (x) => (Array.isArray(x) ? x.map(chuan) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, chuan(x[k])])) : x ?? null);
-const bam = (x) => createHash('sha256').update(JSON.stringify(chuan(x))).digest('hex').slice(0, 16);
+export const bam = (x) => createHash('sha256').update(JSON.stringify(chuan(x))).digest('hex').slice(0, 16);
 const boDau = (html) => (typeof html === 'string' ? html.replace(/ data-dau="[^"]*"/, '') : html);
 /** [băm bài, băm câu hỏi] của một dòng, bỏ qua chính dấu đã đóng. */
 export const bamDong = (d) => [bam([d.level ?? null, boDau(d.content ?? null), d.translation ?? null]), bam(d.questions ?? null)];
 export const dauCua = (html) => /<div data-bai-doc="[^"]*" data-dau="([0-9a-f]+)\.([0-9a-f]+)">/.exec(typeof html === 'string' ? html : '')?.slice(1, 3) ?? null;
 
+export const theoCap = (a, b) => THU_TU_CAP.indexOf(a.cap) - THU_TU_CAP.indexOf(b.cap) || (a.id < b.id ? -1 : 1);
 export function docKho(nn, goc = THU_MUC) {
   return readdirSync(path.join(goc, nn)).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(path.join(goc, nn, f), 'utf8')))
-    .sort((a, b) => THU_TU_CAP.indexOf(a.cap) - THU_TU_CAP.indexOf(b.cap) || (a.id < b.id ? -1 : 1));
+    .sort(theoCap);
 }
 export const docBanGoc = (goc = THU_MUC) => JSON.parse(readFileSync(path.join(goc, '_goc.json'), 'utf8'));
 

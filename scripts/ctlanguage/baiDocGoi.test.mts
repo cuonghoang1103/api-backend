@@ -4,13 +4,16 @@ import path from 'node:path';
 import test from 'node:test';
 import { boDoc as boDocTrang, htmlThanhDoan, moBai, tachDoc, type NnDoc } from '../../frontend/src/lib/baiDoc';
 // @ts-expect-error tệp .mjs thuần, không có khai báo kiểu
-import { CAC_TIENG, THU_MUC, bamDong, dauCua, docBanGoc, docKho, goiBai, quyetDinh, seedDuocGhi } from './baiDocGoi.mjs';
+import { CAC_TIENG, THU_MUC, bam, bamDong, dauCua, docBanGoc, docKho, goiBai, quyetDinh, seedDuocGhi } from './baiDocGoi.mjs';
 
 interface Hoi { id: string; kind: 'mc' | 'open'; prompt: string; options?: string[]; correctIndex?: number; sampleAnswer?: string; explanation: string }
-interface Bai { id: string; nn: NnDoc; cap: string; tua: string; tuaViet: string; gioiThieu: string; cu?: true; doan: { t: string; v: string }[][]; tuVung: { chu: string; doc?: string; nghia: string }[]; cauHoi: Hoi[] }
+interface Bai { id: string; nn: NnDoc; cap: string; tua: string; tuaViet: string; gioiThieu: string; cu?: true; sua?: string; doan: { t: string; v: string }[][]; tuVung: { chu: string; doc?: string; nghia: string }[]; cauHoi: Hoi[] }
 const KHO = Object.fromEntries(CAC_TIENG.map((nn: NnDoc) => [nn, docKho(nn)])) as Record<NnDoc, Bai[]>;
 const TAT_CA = Object.values(KHO).flat();
 const goc = docBanGoc() as Record<NnDoc, Record<string, [string, string]>>;
+/** Băm chữ trơn (bỏ khoảng trắng, nháy) của bài cũ lúc chụp, để biết bài nào đã đổi chữ. */
+const chuGoc = JSON.parse(readFileSync(path.join(THU_MUC, '_goc-chu.json'), 'utf8')) as Record<NnDoc, Record<string, string>>;
+const bamChu = (b: Bai) => bam(b.doan.flat().map((c) => boDocTrang(c.t)).join('').replace(/[\s"“”]/g, ''));
 const HAN = /[㐀-鿿々]/;
 const VIET = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
 
@@ -82,6 +85,13 @@ test('Trung: mọi chữ có pinyin, số âm tiết khớp số chữ', () => {
   const dem = (s: string, n: number): boolean => (n === 0 ? s === '' : [1, 2, 3, 4, 5, 6].some((k) => k <= s.length && am.has(s.slice(0, k)) && dem(s.slice(k), n - 1)));
   for (const b of KHO.zh) for (const s of [...b.doan.flat().map((c) => c.t), ...b.cauHoi.filter((q) => q.prompt.includes('|')).flatMap((q) => [q.prompt, ...(q.options ?? [])])]) for (const m of tachDoc(s)) {
     if (m.doc) assert.ok(dem(thuong(m.doc).replace(/['’\s]/g, ''), [...m.chu].length), `${b.id}: ${m.chu} ${m.doc}`); else assert.ok(!HAN.test(m.chu), `${b.id}: "${m.chu}" thiếu pinyin`);
+  }
+});
+
+test('bài cũ nào đổi chữ gốc cũng phải ghi lý do ở `sua`; không còn dấu ngoặc của bản nháp', () => {
+  for (const b of TAT_CA) {
+    for (const s of [...b.doan.flat().flatMap((c) => [c.t, c.v]), ...b.cauHoi.flatMap((q) => [q.prompt, q.explanation, ...(q.options ?? [])]), ...b.tuVung.map((t) => t.nghia)]) assert.doesNotMatch(s, /[[\]]|\|\||[a-z]\d_/, `${b.id}: ${s}`);
+    if (b.cu && !b.sua) assert.equal(bamChu(b), chuGoc[b.nn][b.tua], `${b.id}: chữ khác bản đang chạy mà không ghi lý do`);
   }
 });
 

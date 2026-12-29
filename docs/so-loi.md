@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web — bản mới đã chạy thật nhưng mã không lên được GitHub (KIEMTHU2912)
+- **Triệu chứng:** đưa bản e65c493c3 lên xong, bước kiểm cuối báo hỏng `frontend tsc` và `npm test`, nên không đẩy lên nhánh chính. Web vẫn chạy bình thường.
+- **Nguyên nhân:** `phanUng.test.ts` của giao diện import tĩnh `userPreferences.service` của máy chủ, tệp đó kéo theo Prisma, zod, express. Máy có sẵn node_modules thì không thấy lỗi, cây sạch thì đỏ.
+- **Cách sửa (commit cùng mục này):** tệp kiểm thử đọc chữ trong tệp máy chủ để so hằng số, không import nữa.
+- **Ảnh hưởng:** không ảnh hưởng người dùng, chỉ tệp kiểm thử. GitHub chậm hơn web hơn một giờ.
+- **Bài học:** lần thứ ba dính lỗi này. Trước khi đưa lên phải chạy `khongKeoMaMayChu.test.ts`, kể cả khi chỉ sửa tệp kiểm thử.
+
 ### 29/12/2026 — Toàn web — CuongMini lẫn hai ba giọng, chữ trên đầu chạy theo giao diện (CMGIONG2912)
 - **Triệu chứng:** cùng một buổi học, CuongMini kêu bằng giọng Nhật rồi nói câu tiếng Việt hoặc tiếng Anh; vào khoá tiếng Anh, tiếng Trung lại đổi sang giọng khác. Ai để giao diện tiếng Anh thì chữ trên đầu nó cũng thành tiếng Anh.
 - **Nguyên nhân:** tiếng cảm thán theo giọng trong Cài đặt nhưng lại đổi theo đường dẫn từng khoá, còn câu nói theo ngôn ngữ giao diện. Ba nguồn, không nguồn nào là chính.

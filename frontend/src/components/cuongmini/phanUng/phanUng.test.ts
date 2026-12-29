@@ -9,7 +9,6 @@ import { duocDien, imLang, khoCua, lonDuoc, TINH_HUONG, type MaTinhHuong, type T
 import { chonTro, coTiengRanh, KHO_EM, KHO_VUI, nghiTro, NHO_TRO, phanUngBam, type TroRanh } from '../ranh';
 import { KICH_BAN } from '../dang';
 import { CAC_MUC, docMucVui } from '../gan/mucVui';
-import { MUC_CUONGMINI } from '../../../../../src/services/userPreferences.service';
 import { BANG, CHOC_HOP, dongCua, duongCau, SO_CAU, type Chuyen } from './bang';
 import { CAC_GIONG } from '../tieng/boTieng';
 import { chonCho, coLon } from './cho';
@@ -17,6 +16,8 @@ import LOI from './loi.json';
 import type { DongTac } from '../dien/kieu';
 
 const doc = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8');
+/** Đọc chữ, không import: tệp máy chủ kéo Prisma theo, tsc của giao diện sẽ đỏ (xem khongKeoMaMayChu.test.ts). */
+const MUC_CUONGMINI = JSON.parse((/MUC_CUONGMINI = (\[[^\]]+\]) as const/.exec(doc('../../../../../src/services/userPreferences.service.ts'))?.[1] ?? '[]').replaceAll("'", '"')) as string[];
 const chay = (ds: Array<['dung' | 'sai', string?]>, tu: SoHoc = SO_DAU) => { let so = tu; const ra: string[] = []; ds.forEach(([k, cau], i) => { const r = ghiKetQua(so, k, 1000 * i, cau); so = r.so; ra.push(r.ma); }); return { so, ra }; };
 
 describe('chuỗi đúng, sai', () => {

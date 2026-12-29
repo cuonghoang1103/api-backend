@@ -11,6 +11,7 @@ import { fetchAllPages, languageApi } from '@/lib/language-api';
 import { apiPodcast, nnTuCode, type TomTatTapPodcast } from '@/lib/ctlanguage/api';
 import { khoPodcast } from '@/lib/ctlanguage/khoTrinhDuyet';
 import { cacCap, gomCap, locCap, thuocCap, type NnDoc } from '@/lib/baiDoc';
+import { moBaiNghe } from '@/lib/baiNghe';
 import type { ListeningItem } from '@/types/language';
 import { CardsSkeleton, EmptyState, SectionShell } from '@/components/language/primitives';
 import { capCss, css as c, moTaCap } from '@/components/language/ctl/chung';
@@ -110,11 +111,13 @@ export default function ListeningPage() {
     );
   }
   function theRieng(x: ListeningItem) {
+    const { tuaViet } = moBaiNghe(x);
     return (
       <button type="button" className={d.the} onClick={() => vao(x.id)}>
         <span style={{ flex: 'none', marginTop: 2, color: 'var(--lh-accent)' }}><PlayCircle size={24} aria-hidden /></span>
         <span className={c.minh}>
           <span className={d.theTua} style={{ display: 'block' }}>{x.title}</span>
+          {tuaViet && nt === 'vi' ? <span className={d.theViet} style={{ display: 'block' }}>{tuaViet}</span> : null}
           <span className={d.theMeta}>
             <span>{[x.level, x.sourceType === 'YOUTUBE' ? 'YouTube' : tx.baiNgheNgan].filter(Boolean).join(' · ')}</span>
             {x.transcript ? <span>{tx.coLoi}</span> : null}

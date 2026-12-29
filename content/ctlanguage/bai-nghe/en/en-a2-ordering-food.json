@@ -1,0 +1,16 @@
+{
+ "id": "en-a2-ordering-food",
+ "nn": "en",
+ "cap": "A2",
+ "tua": "Ordering Food at a Restaurant",
+ "tuaViet": "Gọi món ở nhà hàng",
+ "audio": "https://media.cuongthai.com/audio/my-language/en/en-a2-ordering-food.mp3",
+ "transcript": "Yesterday evening, I went to a small restaurant with my sister. A waiter gave us the menu, and we looked at it for a few minutes. I was very hungry, so I ordered fried chicken with rice and a glass of orange juice. My sister chose a bowl of noodle soup. The food came quickly, and it was delicious. The chicken was hot and crispy. After we finished, I asked the waiter for the bill. It was two hundred thousand dong for both of us. We paid, said thank you, and went home happy.",
+ "translation": "Tối hôm qua, tôi đi một nhà hàng nhỏ cùng em gái. Một người phục vụ đưa chúng tôi thực đơn, và chúng tôi xem trong vài phút. Tôi rất đói, nên gọi gà rán với cơm và một ly nước cam. Em gái tôi chọn một tô phở. Đồ ăn ra nhanh, và rất ngon. Gà nóng và giòn. Sau khi ăn xong, tôi xin người phục vụ tính tiền. Hết hai trăm nghìn đồng cho cả hai. Chúng tôi trả tiền, cảm ơn, và về nhà vui vẻ.",
+ "cauHoi": [
+  {"question":"Who did the speaker go with?","answer":"Their sister. (Với em gái.)","options":["Their mother","Their sister","A friend from work","Nobody"],"correctIndex":1,"explanation":"\"I went to a small restaurant with my sister\": đi cùng em gái."},
+  {"question":"What did the speaker order?","answer":"Fried chicken with rice and a glass of orange juice.","options":["Noodle soup","A pizza and a glass of milk","Fried chicken with rice","Fish with rice and some orange juice"],"correctIndex":2,"explanation":"\"I ordered fried chicken with rice and a glass of orange juice\". Món mì nước là của em gái."},
+  {"question":"How was the food?","answer":"Delicious — the chicken was hot and crispy.","options":["Cold but cheap","A little too salty for them","Slow to arrive","Delicious"],"correctIndex":3,"explanation":"\"The food came quickly, and it was delicious\": món ra nhanh và ngon, nên \"slow to arrive\" sai."},
+  {"question":"How much was the bill?","answer":"Two hundred thousand dong. (200,000 đồng.)","options":["200,000 dong","100,000 dong","120,000 dong","2,000,000 dong"],"correctIndex":0,"explanation":"\"two hundred thousand dong for both of us\": hai trăm nghìn cho cả hai người."}
+ ]
+}

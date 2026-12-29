@@ -137,6 +137,8 @@ export interface ListeningQuestion {
   options?: string[];
   correctIndex?: number;
   explanation?: string;
+  /** Phần soạn thêm của cả bài, chỉ ở câu đầu; mở bằng `moBaiNghe` (lib/baiNghe.ts). */
+  soan?: unknown;
 }
 export interface ListeningItem {
   level?: string | null;

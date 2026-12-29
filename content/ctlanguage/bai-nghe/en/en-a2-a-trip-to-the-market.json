@@ -1,0 +1,16 @@
+{
+ "id": "en-a2-a-trip-to-the-market",
+ "nn": "en",
+ "cap": "A2",
+ "tua": "A Trip to the Market",
+ "tuaViet": "Một buổi đi chợ",
+ "audio": "https://media.cuongthai.com/audio/my-language/en/en-a2-a-trip-to-the-market.mp3",
+ "transcript": "Every Sunday morning, I go to the local market with my mother. The market is always busy and full of colors. We buy fresh vegetables, fruit, and fish. My mother likes to talk to the sellers and ask about the prices. Sometimes she asks for a lower price, and the seller agrees with a smile. I usually carry the heavy bags. My favorite part is buying fruit, because we can taste it first. After shopping, we stop at a small shop and eat a bowl of noodles. I really enjoy these Sunday mornings with my mother.",
+ "translation": "Mỗi sáng Chủ nhật, tôi đi chợ gần nhà cùng mẹ. Chợ lúc nào cũng đông và đầy màu sắc. Chúng tôi mua rau tươi, trái cây và cá. Mẹ tôi thích trò chuyện với người bán và hỏi giá. Thỉnh thoảng mẹ trả giá thấp hơn, và người bán vui vẻ đồng ý. Tôi thường là người xách mấy túi nặng. Phần tôi thích nhất là mua trái cây, vì được nếm thử trước. Sau khi mua sắm, chúng tôi ghé một quán nhỏ ăn một tô mì. Tôi thật sự thích những sáng Chủ nhật như thế bên mẹ.",
+ "cauHoi": [
+  {"question":"When does the speaker go to the market?","answer":"Every Sunday morning. (Mỗi sáng Chủ nhật.)","options":["Every Saturday evening","Every Sunday morning","Every day after school","On the first Sunday of each month"],"correctIndex":1,"explanation":"Câu đầu tiên: \"Every Sunday morning, I go to the local market\"."},
+  {"question":"Who does the speaker go with?","answer":"Their mother. (Với mẹ.)","options":["A friend","A seller they know","Their mother","Their sister"],"correctIndex":2,"explanation":"\"with my mother\". Người bán hàng là người mẹ trò chuyện cùng, không phải người đi cùng."},
+  {"question":"What is the speaker’s favorite part?","answer":"Buying fruit, because they can taste it first.","options":["Talking to the sellers","Carrying the heavy bags for their mother","Asking for a lower price","Buying fruit"],"correctIndex":3,"explanation":"\"My favorite part is buying fruit, because we can taste it first\". Nói chuyện và trả giá là việc của mẹ."},
+  {"question":"What do they do after shopping?","answer":"They eat a bowl of noodles at a small shop.","options":["They eat noodles at a small shop","They go straight home to cook lunch","They visit a friend","They buy more fish"],"correctIndex":0,"explanation":"\"After shopping, we stop at a small shop and eat a bowl of noodles\": mua xong thì ghé quán nhỏ ăn mì."}
+ ]
+}

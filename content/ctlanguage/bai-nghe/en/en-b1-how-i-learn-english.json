@@ -1,0 +1,16 @@
+{
+ "id": "en-b1-how-i-learn-english",
+ "nn": "en",
+ "cap": "B1",
+ "tua": "How I Learn English",
+ "tuaViet": "Tôi học tiếng Anh thế nào",
+ "audio": "https://media.cuongthai.com/audio/my-language/en/en-b1-how-i-learn-english.mp3",
+ "transcript": "People often ask me how I learn English, so let me share a few things that work for me. First, I listen every day, even for just ten minutes. I listen to podcasts and songs, and I try to repeat what I hear out loud. Second, I don't try to be perfect. I make many mistakes, but mistakes help me learn faster. Third, I learn new words in real sentences, not alone, because it is easier to remember them that way. Finally, I use English in my daily life. I changed my phone to English, I write short notes, and sometimes I talk to myself in the mirror. Learning a language takes time, but if you practice a little every day, you will improve. So be patient, and don't give up.",
+ "translation": "Mọi người hay hỏi tôi học tiếng Anh thế nào, nên tôi xin chia sẻ vài điều hiệu quả với tôi. Thứ nhất, tôi nghe mỗi ngày, dù chỉ mười phút. Tôi nghe podcast và bài hát, rồi cố nói to lặp lại những gì nghe được. Thứ hai, tôi không cố hoàn hảo. Tôi mắc nhiều lỗi, nhưng lỗi giúp tôi học nhanh hơn. Thứ ba, tôi học từ mới trong câu thật, không học từ lẻ, vì như vậy dễ nhớ hơn. Cuối cùng, tôi dùng tiếng Anh trong đời sống hằng ngày. Tôi đổi điện thoại sang tiếng Anh, viết những ghi chú ngắn, và thỉnh thoảng tự nói chuyện trước gương. Học một ngôn ngữ cần thời gian, nhưng nếu bạn luyện một chút mỗi ngày, bạn sẽ tiến bộ. Vậy nên hãy kiên nhẫn, và đừng bỏ cuộc.",
+ "cauHoi": [
+  {"question":"How much does the speaker listen each day?","answer":"At least ten minutes every day. (Ít nhất mười phút mỗi ngày.)","options":["One hour","Only at weekends","At least ten minutes","Exactly thirty minutes before going to bed"],"correctIndex":2,"explanation":"\"I listen every day, even for just ten minutes\": có hôm chỉ mười phút, nhưng ngày nào cũng nghe."},
+  {"question":"Why does the speaker not try to be perfect?","answer":"Because mistakes help them learn faster.","options":["Mistakes help them learn faster","Nobody ever notices their mistakes","They have no time to study properly every day","Perfect English is not useful"],"correctIndex":0,"explanation":"\"I make many mistakes, but mistakes help me learn faster\": người nói xem lỗi là cách để tiến bộ."},
+  {"question":"How does the speaker learn new words?","answer":"In real sentences, not alone.","options":["From long word lists","By translating each word twice","With a teacher","In real sentences"],"correctIndex":3,"explanation":"\"I learn new words in real sentences, not alone\": học trong câu thật, không học từ lẻ."},
+  {"question":"Name one way the speaker uses English daily.","answer":"Changing the phone to English / writing short notes / talking to themselves in the mirror.","options":["Teaching English to a younger brother","Using a phone set to English","Writing long emails to friends in other countries","Reading a newspaper"],"correctIndex":1,"explanation":"\"I changed my phone to English\". Hai cách khác trong bài: viết ghi chú ngắn, tự nói trước gương."}
+ ]
+}

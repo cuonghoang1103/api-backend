@@ -1,0 +1,16 @@
+{
+ "id": "en-b1-a-day-as-a-developer",
+ "nn": "en",
+ "cap": "B1",
+ "tua": "A Day as a Developer",
+ "tuaViet": "Một ngày của lập trình viên",
+ "audio": "https://media.cuongthai.com/audio/my-language/en/en-b1-a-day-as-a-developer.mp3",
+ "transcript": "People often ask me what a software developer does all day, so let me describe a typical day. I usually start work at nine in the morning. First, my team has a short meeting where everyone says what they did yesterday and what they will do today. After the meeting, I check my messages and plan my tasks. Most of my day is spent writing and testing code. When I find a bug, I have to read the error carefully and think about why it happens. Sometimes I get stuck for hours, but solving a hard problem feels great. In the afternoon, I often review my teammates' code and help the junior members. Before I finish, I write a short note about what I will do tomorrow. It is not always easy, but I really enjoy my job.",
+ "translation": "Mọi người hay hỏi tôi một lập trình viên làm gì cả ngày, nên để tôi mô tả một ngày điển hình. Tôi thường bắt đầu làm việc lúc chín giờ sáng. Đầu tiên, nhóm tôi họp ngắn, mỗi người nói hôm qua đã làm gì và hôm nay sẽ làm gì. Sau buổi họp, tôi kiểm tra tin nhắn và lên kế hoạch công việc. Phần lớn thời gian trong ngày tôi viết và kiểm thử mã. Khi gặp lỗi, tôi phải đọc kỹ thông báo lỗi và nghĩ xem vì sao nó xảy ra. Đôi khi tôi bí hàng giờ, nhưng giải được một vấn đề khó thì cảm giác tuyệt lắm. Buổi chiều, tôi hay xem lại mã của đồng đội và giúp các bạn mới. Trước khi xong, tôi viết một ghi chú ngắn về việc sẽ làm ngày mai. Không phải lúc nào cũng dễ, nhưng tôi thật sự thích công việc của mình.",
+ "cauHoi": [
+  {"question":"What time does the speaker start work?","answer":"At nine in the morning. (Chín giờ sáng.)","options":["At eight","At nine","At ten","At half past nine"],"correctIndex":1,"explanation":"\"I usually start work at nine in the morning\": thường bắt đầu lúc chín giờ sáng."},
+  {"question":"What happens in the morning meeting?","answer":"Everyone says what they did yesterday and will do today.","options":["The team fixes bugs together","A manager gives each person a new task","Everyone shares yesterday’s work and today’s plan","They eat breakfast"],"correctIndex":2,"explanation":"\"everyone says what they did yesterday and what they will do today\": ai cũng kể việc hôm qua và việc hôm nay."},
+  {"question":"What does the speaker do when they find a bug?","answer":"Read the error carefully and think about why it happens.","options":["Reads the error carefully","Asks a junior member to fix it for them","Starts the program again","Goes home"],"correctIndex":0,"explanation":"\"I have to read the error carefully and think about why it happens\": đọc kỹ lỗi rồi nghĩ xem vì sao."},
+  {"question":"What does the speaker do in the afternoon?","answer":"Review teammates’ code and help the junior members.","options":["Writes code alone until the evening","Has a second team meeting","Plans the next day’s tasks","Reviews teammates’ code"],"correctIndex":3,"explanation":"\"In the afternoon, I often review my teammates’ code and help the junior members\". Ghi chú cho ngày mai được viết trước khi nghỉ."}
+ ]
+}

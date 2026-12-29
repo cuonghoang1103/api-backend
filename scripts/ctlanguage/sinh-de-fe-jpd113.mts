@@ -66,24 +66,28 @@ const GIO_SAI: Record<number, string> = { 4: 'よんじ', 7: 'ななじ', 9: '�
 
 // ─── 3. Trợ từ (câu soạn tay, mỗi câu 1 trợ từ đúng; `ngoai` = trợ từ cũng-đúng phải loại khỏi nhiễu) ─────
 const TRO_TU = ['は', 'の', 'も', 'か', 'を', 'へ', 'に', 'で', 'と', 'から', 'まで', 'が'];
-const CAU_TRO: Array<{ de: string; dung: string; ngoai?: string[]; vi: string; ly: string }> = [
-  { de: 'わたし（　）ベトナムじんです。', dung: 'は', ngoai: ['も'], vi: 'Tôi là người Việt Nam.', ly: 'は đánh dấu chủ đề câu (đọc "wa"). も (cũng) cũng thành câu đúng nên không đưa vào lựa chọn.' },
+// `boSauXao` = trợ từ cũng-đúng bỏ SAU khi xáo: không đổi số lần gọi RNG nên các câu khác của đề giữ nguyên.
+const CAU_TRO: Array<{ de: string; dung: string; ngoai?: string[]; boSauXao?: string[]; vi: string; ly: string }> = [
+  { de: 'わたし（　）ベトナムじんです。', dung: 'は', ngoai: ['も'], boSauXao: ['が'], vi: 'Tôi là người Việt Nam.', ly: 'は đánh dấu chủ đề câu (đọc "wa"). も (cũng) cũng thành câu đúng nên không đưa vào lựa chọn.' },
   { de: 'これは わたし（　）ほんです。', dung: 'の', vi: 'Đây là sách của tôi.', ly: 'の nối hai danh từ = "của": わたしの ほん.' },
   { de: 'リンさんは がくせいです。マイさん（　）がくせいです。', dung: 'も', ngoai: ['は'], vi: 'Linh là sinh viên. Mai cũng là sinh viên.', ly: 'Câu trước đã nói Linh là sinh viên ⇒ "cũng" = も.' },
   { de: 'あなたは がくせいです（　）。', dung: 'か', vi: 'Bạn là sinh viên phải không?', ly: 'か cuối câu biến câu khẳng định thành câu hỏi.' },
-  { de: 'まいあさ パン（　）たべます。', dung: 'を', vi: 'Mỗi sáng tôi ăn bánh mì.', ly: 'を đánh dấu tân ngữ của động từ (たべます, のみます, みます…).' },
-  { de: 'バス（　）がっこうへ いきます。', dung: 'で', vi: 'Tôi đi đến trường bằng xe buýt.', ly: 'で = phương tiện (バスで, でんしゃで). Đi bộ thì あるいて, không có で.' },
-  { de: 'ともだち（　）こうえんへ いきます。', dung: 'と', vi: 'Tôi đi công viên với bạn.', ly: 'と = cùng với (ai).' },
+  { de: 'まいあさ パン（　）たべます。', dung: 'を', boSauXao: ['も', 'は'], vi: 'Mỗi sáng tôi ăn bánh mì.', ly: 'を đánh dấu tân ngữ của động từ (たべます, のみます, みます…).' },
+  { de: 'バス（　）がっこうへ いきます。', dung: 'で', boSauXao: ['が', 'は', 'も', 'から'], vi: 'Tôi đi đến trường bằng xe buýt.', ly: 'で = phương tiện (バスで, でんしゃで). Đi bộ thì あるいて, không có で.' },
+  { de: 'ともだち（　）こうえんへ いきます。', dung: 'と', boSauXao: ['は', 'が', 'も', 'から'], vi: 'Tôi đi công viên với bạn.', ly: 'と = cùng với (ai).' },
   { de: 'ぎんこうは ９じ（　）３じまでです。', dung: 'から', vi: 'Ngân hàng mở từ 9 giờ đến 3 giờ.', ly: 'から ~ まで = từ ~ đến (giờ, ngày, nơi).' },
   { de: 'ひるやすみは １２じから １じ（　）です。', dung: 'まで', vi: 'Nghỉ trưa từ 12 giờ đến 1 giờ.', ly: 'Có から ở trước ⇒ cuối khoảng là まで.' },
   { de: 'としょかん（　）べんきょうします。', dung: 'で', vi: 'Tôi học ở thư viện.', ly: 'で = nơi diễn ra hành động (học, ăn, làm việc ở đâu).' },
   { de: 'まいにち ６じ（　）おきます。', dung: 'に', vi: 'Hằng ngày tôi dậy lúc 6 giờ.', ly: 'に đứng sau giờ cụ thể (６じに). Từ không có số như まいにち, あした thì KHÔNG dùng に.' },
   { de: '「ぶたにく」は えいご（　）「pork」です。', dung: 'で', vi: '"Thịt lợn" tiếng Anh là "pork".', ly: 'Mẫu 「〜」は 〜ご で 「〜」です — で = bằng (ngôn ngữ).' },
   { de: 'この かばんは だれ（　）ですか。', dung: 'の', vi: 'Cái túi này là của ai?', ly: 'だれの = của ai. Danh từ sau の đã rõ (かばん) nên được lược.' },
-  { de: 'あした とうきょう（　）いきます。', dung: 'へ', ngoai: ['に'], vi: 'Ngày mai tôi đi Tokyo.', ly: 'へ (đọc "e") = hướng đi đến. に cũng dùng được nên không đưa vào lựa chọn.' },
+  { de: 'あした とうきょう（　）いきます。', dung: 'へ', ngoai: ['に'], boSauXao: ['から', 'まで', 'も', 'は'], vi: 'Ngày mai tôi đi Tokyo.', ly: 'へ (đọc "e") = hướng đi đến. に cũng dùng được nên không đưa vào lựa chọn.' },
   { de: 'コーヒー（　）ジュースを のみます。', dung: 'と', vi: 'Tôi uống cà phê và nước ép.', ly: 'と nối hai danh từ = "và" (liệt kê đầy đủ).' },
-  { de: 'つくえの うえに ほん（　）あります。', dung: 'が', vi: 'Trên bàn có quyển sách.', ly: '〜に 〜が あります: vật tồn tại đánh dấu bằng が.' },
+  { de: 'つくえの うえに ほん（　）あります。', dung: 'が', boSauXao: ['は', 'も'], vi: 'Trên bàn có quyển sách.', ly: '〜に 〜が あります: vật tồn tại đánh dấu bằng が.' },
 ];
+
+const nhieuTro = (q: (typeof CAU_TRO)[number], r: () => number) =>
+  xao(TRO_TU.filter((x) => x !== q.dung && !(q.ngoai ?? []).includes(x)), r).filter((x) => !(q.boSauXao ?? []).includes(x));
 
 // ─── 4. Từ để hỏi ───────────────────────────────────────────────
 const HOI = ['なん', 'だれ', 'どこ', 'いつ', 'いくら', 'なんじ', 'なんさい', 'どちら'];
@@ -105,7 +109,7 @@ const SAP: Array<{ manh: string[]; dung: string[]; vi: string }> = [
   { manh: ['ぎんこうは', '９じから', '３じまで', 'です'], dung: ['ぎんこうは９じから３じまでです'], vi: 'Ngân hàng mở từ 9 giờ đến 3 giờ.' },
   { manh: ['バスで', 'がっこうへ', 'いきます', 'わたしは'], dung: ['わたしはバスでがっこうへいきます', 'わたしはがっこうへバスでいきます'], vi: 'Tôi đi đến trường bằng xe buýt.' },
   { manh: ['この', 'かばんは', 'いくら', 'ですか'], dung: ['このかばんはいくらですか'], vi: 'Cái túi này bao nhiêu tiền?' },
-  { manh: ['まいあさ', 'パンを', 'たべます', 'わたしは'], dung: ['わたしはまいあさパンをたべます', 'まいあさわたしはパンをたべます'], vi: 'Mỗi sáng tôi ăn bánh mì.' },
+  { manh: ['まいあさ', 'パンを', 'たべます', 'わたしは'], dung: ['わたしはまいあさパンをたべます', 'まいあさわたしはパンをたべます', 'わたしはパンをまいあさたべます'], vi: 'Mỗi sáng tôi ăn bánh mì.' },
 ];
 
 function sinhDe(so: number): DeThi {
@@ -141,7 +145,7 @@ function sinhDe(so: number): DeThi {
     giaiThich: `Ngày ${d} đọc ${NGAY[d]}. Ngày 1–10, 14, 20, 24 đọc bất quy tắc — phải thuộc lòng.`, tu: ['日'] }));
 
   const troTu = xao(CAU_TRO, r).slice(0, 8).map((q) => c({
-    kieu: 'chon', de: q.de, ...chon(q.dung, xao(TRO_TU.filter((x) => x !== q.dung && !(q.ngoai ?? []).includes(x)), r), r),
+    kieu: 'chon', de: q.de, ...chon(q.dung, nhieuTro(q, r), r),
     giaiThich: `${q.vi} — ${q.ly}`, tu: [q.dung] }));
   const tuHoi = xao(CAU_HOI, r).slice(0, 2).map((q) => c({
     kieu: 'chon', de: q.de, ...chon(q.dung, xao(HOI.filter((x) => x !== q.dung && !(q.ngoai ?? []).includes(x)), r), r),
@@ -203,7 +207,7 @@ function sinhST(so: 1 | 2): DeThi {
   if (so === 1) {
     tuVung = [...romaji(HIRA, 10, 'Hiragana'), ...romaji(KATA, 10, 'Katakana')];
     const bai1 = CAU_TRO.filter((q) => ['は', 'の', 'も', 'か'].includes(q.dung)).map((q) => c({
-      kieu: 'chon', de: q.de, ...chon(q.dung, xao(TRO_TU.filter((x) => x !== q.dung && !(q.ngoai ?? []).includes(x)), r), r), giaiThich: `${q.vi} — ${q.ly}`, tu: [q.dung] }));
+      kieu: 'chon', de: q.de, ...chon(q.dung, nhieuTro(q, r), r), giaiThich: `${q.vi} — ${q.ly}`, tu: [q.dung] }));
     const quoc = xao(QUOC, r).slice(0, 4).flatMap(([q, vi], i) => {
       const nguoi = i % 2 === 0;
       return [c({ kieu: 'chon', de: nguoi ? `${q}の ひとは ${q}（　）です。` : `${q}の ことばは ${q}（　）です。`,

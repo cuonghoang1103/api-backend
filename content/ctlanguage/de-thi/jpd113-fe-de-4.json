@@ -352,10 +352,10 @@
               "kieu": "chon",
               "de": "あした とうきょう（　）いきます。",
               "luaChon": [
-                "を",
-                "も",
+                "と",
+                "で",
                 "へ",
-                "から"
+                "を"
               ],
               "dapAn": 2,
               "giaiThich": "Ngày mai tôi đi Tokyo. — へ (đọc \"e\") = hướng đi đến. に cũng dùng được nên không đưa vào lựa chọn.",
@@ -386,7 +386,7 @@
               "luaChon": [
                 "か",
                 "が",
-                "は",
+                "と",
                 "に"
               ],
               "dapAn": 1,
@@ -449,9 +449,9 @@
               "de": "ともだち（　）こうえんへ いきます。",
               "luaChon": [
                 "と",
-                "が",
+                "か",
                 "の",
-                "は"
+                "で"
               ],
               "dapAn": 0,
               "giaiThich": "Tôi đi công viên với bạn. — と = cùng với (ai).",

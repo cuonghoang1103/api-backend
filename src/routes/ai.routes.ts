@@ -267,7 +267,7 @@ router.post('/stt', optionalAuth, voiceUpload.single('audio'), async (req: any, 
     return;
   }
   try {
-    const [{ transcribeWithGroq }, { checkHeardSpeech }] = await Promise.all([
+    const [{ transcribeWithGroq }, { checkHeardSpeech, minCharsTheoTieng }] = await Promise.all([
       import('../services/interview/voice/stt.js'),
       import('../services/makerlab/hallucination.js'),
     ]);
@@ -280,7 +280,7 @@ router.post('/stt', optionalAuth, voiceUpload.single('audio'), async (req: any, 
     });
     // ~16 kB/s cho webm/opus một kênh — đủ chính xác để bắt "đọc 30 chữ trong 1 giây".
     const audioSec = file.buffer.length / 16_000;
-    const check = checkHeardSpeech(r.text, { noSpeechProb: r.noSpeechProb, avgLogprob: r.avgLogprob, audioSec });
+    const check = checkHeardSpeech(r.text, { noSpeechProb: r.noSpeechProb, avgLogprob: r.avgLogprob, audioSec, minChars: minCharsTheoTieng(language, r.text) });
     if (!check.ok) {
       res.json({ success: true, message: 'no-speech', data: { text: '', heard: false, reason: check.reason } });
       return;

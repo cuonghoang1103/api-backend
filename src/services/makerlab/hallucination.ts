@@ -131,6 +131,14 @@ const BOILERPLATE = [
 /** Câu quá ngắn thì không đủ chất liệu để tin. */
 const MIN_CHARS = 3;
 
+/**
+ * Tiếng Trung, tiếng Nhật: một chữ đã là một câu trả lời ("去", "はい"), nên có chữ Hán hoặc Kana là đủ. Chỉ có dấu câu, chữ
+ * Latin hay tiếng khác thì vẫn theo sàn chung.
+ */
+export function minCharsTheoTieng(language: string | undefined, text: string): number {
+  return /^(zh|ja)$/i.test(language ?? '') && /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text) ? 1 : MIN_CHARS;
+}
+
 export interface SpeechCheck {
   ok: boolean;
   /** Vì sao bỏ — ghi vào log để còn chỉnh ngưỡng bằng số liệu thật. */

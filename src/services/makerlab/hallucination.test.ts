@@ -10,7 +10,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkHeardSpeech } from './hallucination.js';
+import { checkHeardSpeech, minCharsTheoTieng } from './hallucination.js';
 
 /** Byte PCM 16 kHz/16 bit → giây. Đúng công thức voiceLoop đang dùng. */
 const sec = (bytes: number) => bytes / 2 / 16_000;
@@ -88,4 +88,14 @@ test('không có audioSec thì vẫn chạy, chỉ là yếu hơn', () => {
   // tiếng — không được vì thế mà ném lỗi.
   assert.equal(checkHeardSpeech('bật nhạc đi', {}).ok, true);
   assert.equal(checkHeardSpeech('Cảm ơn.', {}).ok, false);
+});
+
+test('tiếng Trung, tiếng Nhật: câu trả lời 1 đến 2 chữ vẫn được nhận; tiếng ồn, dấu câu và tiếng khác thì không', () => {
+  const nghe = (language: string, text: string) => checkHeardSpeech(text, { audioSec: 2, minChars: minCharsTheoTieng(language, text) }).ok;
+  for (const t of ['去', '去。', '会', '不去', '六点']) assert.equal(nghe('zh', t), true, t);
+  for (const t of ['え', 'はい', 'ネコ', '水']) assert.equal(nghe('ja', t), true, t);
+  for (const t of ['', '。', '…', '？！', 'ok', 'uh']) for (const l of ['zh', 'ja']) assert.equal(nghe(l, t), false, `${l} "${t}"`);
+  for (const l of ['vi', 'en']) for (const t of ['去', 'ờ', 'ok']) assert.equal(nghe(l, t), false, `${l} ${t}`);
+  // Sàn độ dài đoạn tiếng vẫn giữ nguyên: một tiếng động ngắn không thành câu trả lời.
+  assert.equal(checkHeardSpeech('去', { audioSec: 0.3, minChars: 1 }).ok, false);
 });

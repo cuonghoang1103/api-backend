@@ -399,7 +399,7 @@ const NGU_PHAP: Lesson = {
       items: [
         'Thứ tự nói **phải** là thứ tự xảy ra. ごはんを{食|た}べて、{手|て}をあらいます = ăn xong mới rửa tay.',
         'Nên dừng ở **hai tới ba** việc. Nhiều hơn thì ngắt câu, mở câu sau bằng **それから**.',
-        'Hai việc phải **cùng một người làm** (hoặc cùng nhóm người). Hai người khác nhau thì tách câu: ランさんは りょうりをします。わたしは そうじをします。',
+        'Ở mức này, hai việc nối bằng て là do **cùng một người làm** (hoặc cùng nhóm người). Hai người khác nhau thì tách câu: ランさんは りょうりをします。わたしは そうじをします。',
       ],
     },
     { t: 'rule', formula: 'V1 て、V2 (て、V3)', vi: 'Thứ tự nói = thứ tự xảy ra.' },
@@ -502,7 +502,7 @@ const NGU_PHAP: Lesson = {
       title: 'Lỗi hay sai',
       items: [
         '~~{食|た}べましたから、でかけます~~ khi muốn nói "ăn xong rồi đi" → **{食|た}べてから、でかけます**. Câu trên nghĩa là "**vì** đã ăn nên đi".',
-        'Dùng てから hai lần trong một câu: ~~おきてから、{食|た}べてから、{行|い}きます~~ → おきて、{食|た}べて**から**、{行|い}きます.',
+        'Dùng てから hai lần trong một câu (ở mức này nên tránh): ~~おきてから、{食|た}べてから、{行|い}きます~~ → おきて、{食|た}べて**から**、{行|い}きます.',
         '"Trước khi V" chưa học: để **Bài 18** (～まえに).',
       ],
     },
@@ -557,7 +557,7 @@ const NGU_PHAP: Lesson = {
       t: 'note',
       title: 'Để ý',
       items: [
-        'Chỉ nối hai tính từ **cùng chiều** (cùng khen, cùng chê). Trái chiều thì dùng **が** (Bài 8): {安|やす}いです**が**、まずいです (rẻ nhưng dở).',
+        'Ở mức này, chỉ nối hai tính từ **cùng chiều** (cùng khen, cùng chê). Trái chiều thì dùng **が** (Bài 8): {安|やす}いです**が**、まずいです (rẻ nhưng dở).',
         'そして cũng đúng nhưng là hai câu: {安|やす}いです。そして、おいしいです.',
       ],
     },

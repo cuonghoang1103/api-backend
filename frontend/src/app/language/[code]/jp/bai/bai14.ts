@@ -667,7 +667,7 @@ const NGU_PHAP: Lesson = {
       title: 'Trong lời nói',
       items: [
         'Người Nhật nói nhanh thường nuốt chữ い: **してます**, **まってます**. Nghe hiểu là được; viết và thi thì giữ đủ **しています**.',
-        'Động từ **di chuyển** {行|い}きます, {来|き}ます, かえります **không** dùng ています để nói "đang trên đường". {日本|にほん}へ{来|き}**ています** nghĩa là "đã đến và đang ở Nhật". "Tôi đang tới" hãy nói **{今|いま}、{行|い}きます**.',
+        'Động từ **di chuyển** {行|い}きます, {来|き}ます, かえります ở mức này coi như **không** dùng ています để nói "đang trên đường". {日本|にほん}へ{来|き}**ています** nghĩa là "đã đến và đang ở Nhật". "Tôi đang tới" hãy nói **{今|いま}、{行|い}きます**.',
       ],
     },
     { t: 'rule', formula: 'V て います = đang V', vi: 'Phủ định ていません · quá khứ ていました.' },
@@ -740,7 +740,7 @@ const NGU_PHAP: Lesson = {
       items: [
         'Biết → **しっています**. Không biết → **しりません**, không phải ~~しっていません~~. Đây là cặp lệch duy nhất, thuộc luôn.',
         '**しっています** (biết một thông tin, một người) khác **{分|わ}かります** (hiểu). Không hiểu bài: {分|わ}かりません. Không biết số điện thoại: しりません.',
-        'Trả lời thầy cô hay khách bằng しりません nghe hơi cộc. Nói **すみません、{分|わ}かりません** thì mềm hơn.',
+        'Trả lời thầy cô hay khách bằng しりません dễ nghe thành cộc. Nói **すみません、{分|わ}かりません** thì mềm hơn.',
       ],
     },
     {

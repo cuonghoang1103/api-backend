@@ -403,7 +403,7 @@ const NGU_PHAP: Lesson = {
       t: 'note',
       title: 'Để ý',
       items: [
-        'Câu cho phép là lời của **người có quyền**: chủ nhà, thầy cô, quản lý, chủ món đồ. Bạn không phải chủ thì đừng tự nói つかってもいいですよ.',
+        'Ở mức này hãy nhớ: câu cho phép là lời của **người có quyền**: chủ nhà, thầy cô, quản lý, chủ món đồ. Bạn không phải chủ thì đừng tự nói つかってもいいですよ.',
         'Người Nhật cho phép bằng **どうぞ** nhiều hơn là nhắc lại cả câu てもいいです.',
       ],
     },
@@ -635,7 +635,7 @@ const NGU_PHAP: Lesson = {
       title: 'Lỗi hay sai',
       items: [
         '~~カードもいいですか~~ → **カードでもいいですか** (trả bằng thẻ cũng được chứ).',
-        'Người ta hỏi コーヒー**が**いいですか、おちゃ**が**いいですか (bạn muốn cái nào), đáp コーヒー**で**いいです nghe như "thôi cà phê cũng được". Muốn thật lòng thì nói コーヒー**が**いいです.',
+        'Người ta hỏi コーヒー**が**いいですか、おちゃ**が**いいですか (bạn muốn cái nào), đáp コーヒー**で**いいです dễ nghe thành "thôi cà phê cũng được". Muốn thật lòng thì nói コーヒー**が**いいです.',
       ],
     },
 

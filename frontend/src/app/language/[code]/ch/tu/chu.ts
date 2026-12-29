@@ -10,12 +10,14 @@ const KHOI_EN: Record<string, string> = {
   宀: 'roof', 生: 'birth', 讠: 'speech', 囗: 'enclosure', 玉: 'jade', 那: 'that', 尼: 'sound ní', 艹: 'grass', 央: 'centre', 氵: 'water', 去: 'go', 我: 'I, me',
   父: 'father', 巴: 'sound bā', 可: 'can', 且: 'sound qiě', 未: 'not yet', 山: 'mountain', 乍: 'sound zhà', 其: 'sound qí', 八: 'eight', 刀: 'knife', 广: 'shelter', 占: 'occupy',
   灬: 'fire', 走: 'walk', 己: 'self', 目: 'eye', 尔: 'sound ěr', 乞: 'beg',
+  土: 'earth', 夬: 'sound guài', 钅: 'metal', 戋: 'sound jiān', 文: 'writing', 辶: 'road',
 };
 /** Nghĩa của chữ ghép được bằng hai khối, cùng bộ khoá với GHEP. */
 const NGHIA_EN: Record<string, string> = {
   好: 'good', 明: 'bright', 休: 'rest', 林: 'woods', 吗: 'question word', 妈: 'mum', 你: 'you', 他: 'he', 她: 'she', 们: 'plural ending', 什: 'what (in 什么)', 名: 'name', 字: 'character', 姓: 'surname', 朋: 'friend (in 朋友)',
   国: 'country', 哪: 'which', 呢: 'follow-up question word', 英: 'England (in 英国)', 法: 'France (in 法国)', 俄: 'Russia (in 俄国)', 爸: 'dad', 哥: 'older brother', 姐: 'older sister', 妹: 'younger sister',
   岁: 'years old', 多: 'many', 昨: 'yesterday (in 昨天)', 星: 'star', 期: 'period', 回: 'return', 分: 'minute', 早: 'early', 床: 'bed', 点: 'o’clock', 起: 'get up', 吃: 'eat',
+  块: 'yuan (spoken)', 钱: 'money', 这: 'this',
 };
 const THANH_EN = ['High and level.', 'Rises from the middle.', 'Dips low, then lifts.', 'Falls straight from the top.'];
 const LUOT_EN: Record<string, string> = { 妈: 'mum', 茶: 'tea', 马: 'horse', 是: 'to be', 书: 'book' };

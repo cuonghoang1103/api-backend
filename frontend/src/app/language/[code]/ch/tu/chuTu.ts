@@ -45,6 +45,7 @@ export const KHOI: Record<string, string> = {
   宀: 'mái nhà', 生: 'sinh', 讠: 'lời nói', 囗: 'vây quanh', 玉: 'ngọc', 那: 'kia', 尼: 'âm ní', 艹: 'cỏ', 央: 'ở giữa', 氵: 'nước', 去: 'đi', 我: 'tôi',
   父: 'cha', 巴: 'âm bā', 可: 'có thể', 且: 'âm qiě', 未: 'chưa', 山: 'núi', 乍: 'âm zhà', 其: 'âm qí', 八: 'tám', 刀: 'dao', 广: 'mái hiên', 占: 'chiếm',
   灬: 'lửa', 走: 'đi, chạy', 己: 'bản thân', 目: 'mắt', 尔: 'âm ěr', 乞: 'xin',
+  土: 'đất', 夬: 'âm guài', 钅: 'kim loại', 戋: 'âm jiān', 文: 'chữ viết', 辶: 'đường đi',
 };
 /**
  * Chữ ghép đúng từ hai bộ phận viết rời, theo thứ tự viết. Chỉ gồm chữ đã dạy trong khoá; chữ không tách gọn thành hai khối
@@ -59,6 +60,7 @@ export const GHEP: Record<string, readonly [string, string]> = {
   岁: ['山', '夕'], 多: ['夕', '夕'],
   昨: ['日', '乍'], 星: ['日', '生'], 期: ['其', '月'], 回: ['囗', '口'],
   分: ['八', '刀'], 早: ['日', '十'], 床: ['广', '木'], 点: ['占', '灬'], 起: ['走', '己'], 吃: ['口', '乞'],
+  块: ['土', '夬'], 钱: ['钅', '戋'], 这: ['文', '辶'],
 };
 /** Bài 0 chưa có bảng 12 chữ: sáu chữ mở đầu, dùng các bộ thủ vừa học. */
 const BAI_0: readonly [chu: string, pin: string, nghia: string][] = [

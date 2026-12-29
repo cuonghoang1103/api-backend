@@ -311,7 +311,7 @@ const TU_VUNG: Lesson = {
       items: [
         { w: '～{時間|じかん}', pos: 'đơn vị', ipa: '-jikan', vi: '… tiếng', ex: 'きのう{七時間|しちじかん}ねました。', exRo: 'Kinō shichijikan nemashita.', exVi: 'Hôm qua tôi ngủ bảy tiếng.', more: '⚠️ 4 tiếng = **よ**じかん, 9 tiếng = **く**じかん. Khác {4時|よじ} (4 giờ).' },
         { w: '～日', pos: 'đơn vị', ipa: '-nichi / -ka', vi: '… ngày', ex: '{三日|みっか}{休|やす}みました。', exRo: 'Mikka yasumimashita.', exVi: 'Tôi đã nghỉ ba ngày.', more: 'Đọc như ngày trong tháng, trừ **{一日|いちにち} = いちにち** (một ngày).' },
-        { w: '～{週間|しゅうかん}', pos: 'đơn vị', ipa: '-shūkan', vi: '… tuần', ex: '{二週間|にしゅうかん}{国|くに}へかえりました。', exRo: 'Nishūkan kuni e kaerimashita.', exVi: 'Tôi đã về nước hai tuần.', more: '{一週間|いっしゅうかん} đọc い**っ**しゅうかん.' },
+        { w: '～{週間|しゅうかん}', pos: 'đơn vị', ipa: '-shūkan', vi: '… tuần', ex: '{二週間|にしゅうかん}{国|くに}にいました。', exRo: 'Nishūkan kuni ni imashita.', exVi: 'Tôi đã ở quê nhà hai tuần.', more: '{一週間|いっしゅうかん} đọc い**っ**しゅうかん.' },
         { w: '～か{月|げつ}', pos: 'đơn vị', ipa: '-kagetsu', vi: '… tháng', ex: '{日本|にほん}に{三か月|さんかげつ}います。', exRo: 'Nihon ni sankagetsu imasu.', exVi: 'Tôi ở Nhật ba tháng.', more: '⚠️ {一か月|いっかげつ} (một tháng) ≠ {1月|いちがつ} (tháng Một).' },
         { w: '～{年|ねん}', pos: 'đơn vị', ipa: '-nen', vi: '… năm', ex: '{大学|だいがく}は{四年|よねん}です。', exRo: 'Daigaku wa yonen desu.', exVi: 'Đại học là bốn năm.', more: '4 năm = **よ**ねん.' },
         { w: 'どのくらい', pos: 'từ để hỏi', ipa: 'dono kurai', vi: 'bao lâu, chừng nào', ex: 'うちから{学校|がっこう}までどのくらいですか。', exRo: 'Uchi kara gakkō made dono kurai desu ka.', exVi: 'Từ nhà đến trường mất bao lâu?', more: 'Cũng nói どの**ぐ**らい. Hỏi được cả thời gian, khoảng cách, tiền.' },
@@ -1322,7 +1322,7 @@ const BAI_TAP: Lesson = {
         { q: 'いぬが一 ___ います。', options: ['ひき', 'びき', 'ぴき', 'つ'], correct: 2, why: '1 + ひき biến âm thành いっぴき. びき chỉ đi với 3 và {何|なん}.' },
         { q: '"Sáu cái ô" đọc là: かさが ___ あります。', options: ['ろくほん', 'ろっぽん', 'ろくぼん', 'むっつほん'], correct: 1, why: '6 + {本|ほん} → ろっぽん. Biến âm ở 1, 3, 6, 8, 10.' },
         { q: 'Câu nào **đúng thứ tự**?', options: ['{二|に}さつをノート{買|か}いました。', 'ノート{二|に}さつが{買|か}いました。', 'ノートを{二|に}さつ{買|か}いました。', '{買|か}いましたノートを{二|に}さつ。'], correct: 2, why: 'Danh từ + を + số + động từ. Động từ luôn ở cuối.' },
-        { q: 'なつやすみに{二週間|にしゅうかん} ___ {国|くに}へかえりました。', options: ['không thêm gì', 'thêm に', 'thêm で', 'thêm を'], correct: 0, why: 'Khoảng thời gian đứng thẳng, không có trợ từ.' },
+        { q: 'なつやすみに{二週間|にしゅうかん} ___ {国|くに}にいました。', options: ['không thêm gì', 'thêm に', 'thêm で', 'thêm を'], correct: 0, why: 'Khoảng thời gian đứng thẳng, không có trợ từ.' },
         { q: '{一年|いちねん} ___ {一|いっ}かい{外国|がいこく}へ{行|い}きます。', options: ['で', 'に', 'から', 'を'], correct: 1, why: '"Mỗi năm một lần" → {一年|いちねん}に{一|いっ}かい.' },
         { q: '{9時|くじ} ___ うちへかえりました。', options: ['か月', 'を', 'も', 'ごろ'], correct: 3, why: '"Khoảng 9 giờ" là **mốc** → ごろ. か月 là đơn vị tháng; を, も không mang nghĩa "khoảng".' },
         { q: '「りんごはありますか。」「{二|ふた}つ ___ あります。」（chỉ）', options: ['だけ', 'もう', 'ぜんぶで', 'ごろ'], correct: 0, why: 'Chỉ có hai → {二|ふた}つだけあります.' },

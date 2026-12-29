@@ -12,7 +12,7 @@ const TEN = [
   'Getting around, 去, 坐, 怎么', 'Study and work, 在 + place + verb', 'Hobbies and abilities, 喜欢, 会, 能', 'The weather, 太…了, 很', 'What you did, 了, 没', 'What you are doing, 在…呢', 'Phone calls and meeting up, 吧, 一起',
   'Health, 怎么样, 有点儿', 'Describing your day', 'Review and mock test',
 ];
-const KHUON: Record<string, string> = { 'hoi-thoai': 'Dialogue', 'tu-vung': 'Vocabulary', 'ngu-phap': 'Grammar', 'han-tu': 'Characters', nghe: 'Listening', noi: 'Speaking', 'bai-tap': 'Exercises', 'kiem-tra': 'Checkpoint test' };
+const KHUON: Record<string, string> = { 'hoi-thoai': 'Dialogue', 'tu-vung': 'Vocabulary', 'ngu-phap': 'Grammar', 'han-tu': 'Characters', nghe: 'Listening', noi: 'Speaking', 'bai-tap': 'Exercises', 'kiem-tra': 'Checkpoint test', 'thi-thu': 'Mock HSK 1 test' };
 const RIENG: Record<string, { title: string; goal?: string }> = {
   'bat-dau': { title: 'Start here: what to study, in what order', goal: 'See what the course teaches, how the HSK path works, and where Vietnamese speakers have an edge or slip up.' },
   'b0-thanh-mau': { title: 'Initials (声母): the 21 opening consonants' }, 'b0-van-mau': { title: 'Finals (韵母): 36 simple, compound and nasal finals' }, 'b0-thanh-dieu': { title: 'The four tones and the neutral tone (声调)' },

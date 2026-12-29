@@ -21,6 +21,8 @@ const KHOI_EN: Record<string, string> = {
   扌: 'hand', 丁: 'nail', 乃: 'sound nǎi', 田: 'field', 亥: 'sound hài', 立: 'stand', 竹: 'bamboo', 夭: 'lean',
   厶: 'private', 彳: 'left step', 亍: 'right step', 工: 'sound gōng', 纟: 'silk', 合: 'join', 邦: 'sound bāng', 巾: 'cloth', 艮: 'sound gèn',
   本: 'root', 约: 'sound yuē', 疒: 'illness', 冬: 'winter', 丙: 'sound bǐng', 却: 'sound què', 青: 'sound qīng',
+  羊: 'sound yáng', 台: 'sound tái', 娄: 'sound lóu', 争: 'sound zhēng', 奂: 'sound huàn', 佥: 'sound qiān', 京: 'capital city', 尤: 'sound yóu',
+  化: 'sound huà', 矢: 'arrow', 式: 'sound shì', 首: 'head', 亲: 'kin', 昔: 'sound xī',
 };
 /** Nghĩa của chữ ghép được bằng hai khối, cùng bộ khoá với GHEP. */
 const NGHIA_EN: Record<string, string> = {
@@ -38,6 +40,8 @@ const NGHIA_EN: Record<string, string> = {
   打: 'hit; play (ball)', 奶: 'milk; grandma (in 奶奶)', 男: 'male', 孩: 'child', 站: 'stand; station', 笑: 'laugh, smile',
   公: 'public', 问: 'ask', 行: 'OK; go', 吧: 'suggestion particle', 园: 'garden', 空: 'free, empty', 给: 'for, give', 帮: 'help', 跟: 'with',
   体: 'body', 该: 'should (in 应该)', 药: 'medicine', 疼: 'ache', 病: 'illness', 眼: 'eye', 脚: 'foot', 睛: 'eyeball (in 眼睛)',
+  样: 'look, kind', 始: 'begin (in 开始)', 楼: 'building, floor', 净: 'clean (in 干净)', 换: 'change', 脸: 'face', 就: 'then, already', 答: 'answer',
+  地: 'ground, place', 快: 'fast', 花: 'flower; spend', 知: 'know (in 知道)', 试: 'try', 道: 'way (in 知道)', 新: 'new', 错: 'wrong',
 };
 const THANH_EN = ['High and level.', 'Rises from the middle.', 'Dips low, then lifts.', 'Falls straight from the top.'];
 const LUOT_EN: Record<string, string> = { 妈: 'mum', 茶: 'tea', 马: 'horse', 是: 'to be', 书: 'book' };

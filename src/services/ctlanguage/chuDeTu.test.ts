@@ -118,11 +118,13 @@ test('NỘI DUNG: danh mục hợp lệ, mỗi ngôn ngữ ≥ 40 chủ đề h�
   assert.notEqual(hienThi(lh, 'ja').ten, hienThi(lh, 'zh').ten);
 });
 
-test('NỘI DUNG: ảnh trong tệp đều có trong danh mục Fluent', () => {
+test('NỘI DUNG: ảnh trong tệp đều có trong danh mục Fluent hoặc danh sách ảnh đã vẽ (ai-tu-*)', () => {
   const cat = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'scripts', 'hinh', 'fluent-catalog.json'), 'utf8')).hinh as Record<string, string>;
   const k = napChuDeTu(THU_MUC_CDT);
-  const ten = new Set(Object.keys(cat));
-  assert.deepEqual(kiemDanhMuc(k.danhMuc, ten), []);
+  assert.deepEqual(kiemDanhMuc(k.danhMuc, new Set(Object.keys(cat))), []);
+  // Ảnh vẽ riêng cho từ vựng: `tu-vung-ai.mts --gan` chỉ gắn tên đã có thật trên R2, danh sách tên ở `ai/tu-vung.json`.
+  const veRieng = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'scripts', 'hinh', 'ai', 'tu-vung.json'), 'utf8')) as Record<string, string>;
+  const ten = new Set([...Object.keys(cat), ...Object.keys(veRieng)]);
   for (const nn of NN_CDT) for (const t of k.tep[nn].values() as Iterable<TepChuDe>) for (const x of t.tu) if (x.anh) assert.ok(ten.has(x.anh), `${nn}/${t.ma}: ${x.anh}`);
 });
 

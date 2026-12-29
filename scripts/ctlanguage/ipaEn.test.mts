@@ -38,8 +38,8 @@ test('tệp bổ sung: đúng định dạng, mỗi từ nhiều âm tiết đú
   for (const x of bs.muc) {
     assert.deepEqual(kiemIpa(x.doc), [], x.chu);
     assert.ok(x.nguon.length && x.nguon.every((n: string) => ['vang', 'bac', 'duoi', 'chu-cai', 'kho'].includes(n)), x.chu);
-    // Một từ viết liền hoặc có gạch nối mà nhiều âm tiết thì cả mục có đúng một trọng âm chính.
-    if (!/\s/.test(x.chu) && !/[/]/.test(x.chu) && soAmTiet(x.doc.slice(1, -1).replaceAll(' ', '')) > 1) assert.equal((x.doc.match(/ˈ/g) ?? []).length, 1, `${x.chu} ${x.doc}`);
+    // Một từ viết liền hoặc có gạch nối mà nhiều âm tiết thì cả mục có đúng một trọng âm chính ("5S", "CI/CD" đọc thành nhiều từ).
+    if (/^[A-Za-z'-]+$/.test(x.chu) && soAmTiet(x.doc.slice(1, -1).replaceAll(' ', '')) > 1) assert.equal((x.doc.match(/ˈ/g) ?? []).length, 1, `${x.chu} ${x.doc}`);
   }
 });
 

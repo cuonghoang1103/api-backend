@@ -58,6 +58,8 @@ const TEN: Record<string, string> = {
   'b21-nghe': 'Listening: who thinks what, what was the message, what will the weather be?', 'b21-noi': 'Speaking: give an opinion, pass on a message, guess the weather', 'b21-bai-tap': 'Lesson 21 exercises — translation, reporting speech, sentence building, reading',
   'b22-hoi-thoai': 'Dialogue: わたしが すんで いる まち・あの めがねを かけて いる 人・きのう 買った かさ', 'b22-tu-vung': 'Vocabulary: where you live, clothes and spotting people, objects and memories, time and plans, describing verbs', 'b22-ngu-phap': 'Grammar: noun-modifying clauses — plain-form V + N, 〜が〜N, 〜て いる N, 〜の, V る 時間・やくそく', 'b22-kanji': 'Kanji compounds: 店長・校長・社長・駅前・山道・水道・国道・生年月日',
   'b22-nghe': 'Listening: which person, which one, which town?', 'b22-noi': 'Speaking: describe where you live, a person, an object', 'b22-bai-tap': 'Lesson 22 exercises — translation, joining sentences, sentence building, reading',
+  'b23-hoi-thoai': 'Dialogue: この ボタンを おすと・ひまな とき、何を しますか・おんがくを 聞きながら はしります', 'b23-tu-vung': 'Vocabulary: machines and buttons, getting around, chores and mornings, health and feelings, points in time', 'b23-ngu-phap': 'Grammar: 〜とき (の・な・い・る・た・ない), 〜と (whenever … then …), 〜と 〜く なります, 〜ながら', 'b23-kanji': 'Kanji compounds: 左右・東西・南北・上下・出入口・右手・左手・前後',
+  'b23-nghe': 'Listening: directions, how to use a machine, when does it happen?', 'b23-noi': 'Speaking: give directions, explain how to use something, talk about "when…"', 'b23-bai-tap': 'Lesson 23 exercises — translation, る とき or た とき, directions, reading',
 };
 
 export const JP_EN: KhoaEn = {

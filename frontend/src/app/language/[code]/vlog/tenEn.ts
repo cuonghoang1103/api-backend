@@ -31,5 +31,6 @@ export const VLOG_EN: KhoaEn = {
   chuoi: {
     'Học trước: Bắc cầu nghe nói A1 → A2': 'Before this: Listening and speaking bridge, A1 → A2',
     'Học song song: Tiếng Anh giao tiếp 30 ngày (A2 → B2)': 'Alongside: Everyday English, 30 days (A2 → B2)',
+    'Học song song: Ra lệnh cho trợ lý và họp bằng tiếng Anh (8 ngày)': 'Alongside: Voice commands and meetings in English (8 days)',
   },
 };

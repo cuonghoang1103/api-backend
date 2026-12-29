@@ -158,6 +158,7 @@ export const BAC_CAU = defineCourse({
     { href: '/language/en/nen-tang', label: 'Học trước: Tiếng Anh từ số 0' },
     { href: '/language/en/giao-tiep', label: 'Học tiếp: Tiếng Anh giao tiếp 30 ngày (A2 → B2)' },
     { href: '/language/en/vlog', label: 'Học tiếp: Quay vlog và dạy khoá bằng tiếng Anh (12 ngày)' },
+    { href: '/language/en/lenh-hop', label: 'Học tiếp: Ra lệnh cho trợ lý và họp bằng tiếng Anh (8 ngày)' },
     { href: '/language/en/cau-nen', label: '1000 câu nền: luyện dịch hai chiều' },
   ],
   videos: VIDEO_BAI_BC,

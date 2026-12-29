@@ -17,6 +17,7 @@ const RIENG: Record<string, string> = {
   '/language/app': 'CT Language app: Japanese, Chinese and English with AI', '/language/app/tinh-nang': 'Features · CT Language app', '/language/app/huong-dan': 'Guide · CT Language app', '/language/app/pro': 'CT Language Pro',
   '/language/app/cong-dong': 'Community · CT Language app', '/language/app/cap-nhat': 'What’s new · CT Language app', '/language/app/tro-giup': 'Help · CT Language app', '/language/app/gioi-thieu': 'About · CT Language app',
   '/language/en/bac-cau': 'Listening and speaking bridge: A1 to A2', '/language/en/vlog': 'Vlogging and teaching in English: A2 to B1',
+  '/language/en/lenh-hop': 'Voice commands and meetings in English: A2 to B1',
   '/language/en/cau-nen': '1,000 core English sentences in 30 days', '/language/en/giao-tiep': 'Everyday English: A2 to B2 in 30 days', '/language/en/nen-tang': 'English from zero (A0, 28 days)',
   '/language/en/ielts': 'IELTS Book 1 (0 → 4.0)', '/language/en/ielts/tap-2': 'IELTS Book 2 (4.0 → 5.0)', '/language/en/ielts/tap-3': 'IELTS Book 3 (5.0 → 6.0)', '/language/en/ielts/tap-4': 'IELTS Book 4 (6.0 → 7.0)', '/language/en/ielts/tap-5': 'IELTS Book 5 (7.0 → 8.0)',
   '/language/en/ielts/kho-de': 'IELTS Speaking and Writing question bank', '/language/en/ielts/thi-may': 'IELTS online test', '/language/en/ielts/tai-lieu-rieng': 'Private IELTS materials', '/language/en/ielts/the-tu': 'IELTS flashcards', '/language/en/ielts/so-loi': 'IELTS mistake log',

@@ -43,7 +43,7 @@ const KHOA: [tep: string, en: KhoaEn, muc: Muc, soNgay: number, soBai: number][]
   ['giao-tiep/data.ts', GIAO_TIEP_EN, GT, 30, 125], ['nen-tang/data.ts', NEN_TANG_EN, A0, 28, 112],
   ['bac-cau/data.ts', BAC_CAU_EN, BC, 20, 80],
   // Đang soạn: số ngày và số bài là phần đã có.
-  ['vlog/data.ts', VLOG_EN, VL, 4, 16],
+  ['vlog/data.ts', VLOG_EN, VL, 8, 32],
 ];
 const bai = (id: string, kind: Lesson['kind'], title: string) => ({ id, kind, title, goal: '', minutes: 1 }) as Lesson;
 

@@ -3,6 +3,7 @@
 /**
  * CT Language trên web — phần lưu TRÊN TRÌNH DUYỆT (localStorage), như app lưu trên máy (24/11/2026):
  *   · `ctl:htv:v1`      — trạng thái Học từ vựng (đã học / đã biết / khó, mục tiêu hôm nay, bài gần nhất, cài đặt)
+ *   · `ctl:bai-doc:v1`  — điểm tốt nhất của bài đọc ĐÃ NỘP (khoá "<tiếng>:<id>"); mở xem không ghi gì
  *   · `ctl:podcast:v1`  — tập podcast đã nghe xong + điểm câu hỏi tốt nhất (app: `TienDoPodcast`, UserDefaults)
  * Phần đi theo TÀI KHOẢN (dùng chung với điện thoại) nằm ở `dongBo.ts` (sổ "Học từ vựng" + ôn lặp + chuỗi ngày).
  */
@@ -46,4 +47,20 @@ export function ghiXongPodcast(id: string, diem: number) {
     xong: cu.xong.includes(id) ? cu.xong : [...cu.xong, id],
     diem: { ...cu.diem, [id]: Math.max(cu.diem[id] ?? 0, diem) },
   }));
+}
+
+export type DiemBaiDoc = Record<string, number>;
+const RONG_BD: DiemBaiDoc = {};
+export const khoBaiDoc = taoKho<DiemBaiDoc>('ctl:bai-doc:v1', (raw) => {
+  try {
+    const v = JSON.parse(raw ?? '') as unknown;
+    return v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).filter(([, d]) => typeof d === 'number')) as DiemBaiDoc : RONG_BD;
+  } catch { return RONG_BD; }
+}, RONG_BD);
+export const khoaBaiDoc = (code: string, id: number) => `${code}:${id}`;
+/** Chỉ gọi khi người học bấm Nộp bài. Trả về điểm tốt nhất sau lượt này. */
+export function ghiDiemBaiDoc(khoa: string, diem: number): number {
+  const tot = Math.max(khoBaiDoc.lay()[khoa] ?? 0, diem);
+  khoBaiDoc.dat((cu) => ({ ...cu, [khoa]: tot }));
+  return tot;
 }

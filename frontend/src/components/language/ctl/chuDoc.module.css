@@ -1,0 +1,9 @@
+/* Chữ chạm được và cách đọc trên đầu chữ. Cỡ theo em để nút cỡ chữ của trang áp cho cả ba: chữ, cách đọc, lời dịch. */
+.cau { overflow-wrap: anywhere; }
+.cau[data-doc] { line-height: 2.15; }
+.cau rt { font-size: max(0.52em, 11px); font-weight: 500; line-height: 1.15; color: var(--lh-ink-2); letter-spacing: 0; user-select: none; }
+.cau:lang(zh-CN) ruby { margin: 0 0.07em; }
+.tu { border-radius: 4px; cursor: pointer; transition: background 0.12s ease; }
+.tu[data-nhan] { text-decoration: underline dotted color-mix(in srgb, var(--lh-accent) 75%, transparent); text-underline-offset: 0.28em; text-decoration-thickness: 2px; }
+.tu:hover { background: color-mix(in srgb, var(--lh-accent) 17%, transparent); }
+.tu:focus-visible { outline: 2px solid var(--lh-accent); outline-offset: 1px; }

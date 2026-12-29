@@ -455,9 +455,11 @@ export async function recordProgress(
 
   // Plain status toggle (no SRS rating)
   if (body.quality === undefined || body.quality === null) {
-    const status = String(body.status ?? 'LEARNING').toUpperCase() as LangLearnStatus;
+    let status = String(body.status ?? 'LEARNING').toUpperCase() as LangLearnStatus;
     const allowed: LangLearnStatus[] = ['NEW', 'LEARNING', 'REVIEWING', 'MASTERED'];
     if (!allowed.includes(status)) throw new BadRequestError('status không hợp lệ');
+    // Bài đọc đã đạt mà nộp lại kém hơn (máy khác không biết điểm cũ) thì vẫn giữ là đã đạt.
+    if (itemType === 'READING' && existing?.status === 'MASTERED') status = 'MASTERED';
     return prisma.langUserProgress.upsert({
       where: { userId_itemType_itemId: { userId, itemType, itemId } },
       create: { userId, itemType, itemId, status, lastReviewedAt: new Date() },

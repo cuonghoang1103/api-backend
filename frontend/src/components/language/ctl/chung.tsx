@@ -121,7 +121,7 @@ export function NutNghe({ chu, nn, giong, cham, mau, nhan }: { chu: string; nn: 
 // ─── Chữ bấm được (chạm từ ⇒ tra) ─────────────────────────────────────────────────────────────────────────────────
 
 type Manh = { chu: string; laTu: boolean };
-function tach(chu: string, nn: NnCTL): Manh[] {
+export function tach(chu: string, nn: NnCTL): Manh[] {
   const Seg = (Intl as unknown as { Segmenter?: new (l: string, o: { granularity: 'word' }) => { segment: (s: string) => Iterable<{ segment: string; isWordLike?: boolean }> } }).Segmenter;
   if (Seg) {
     try {

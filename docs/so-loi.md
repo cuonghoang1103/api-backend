@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web khu ngoại ngữ — Mục Nghe Nhật, Trung ghi "Sắp có" dù kho Podcast đầy bài (DOCNGHE2912)
+- Triệu chứng: mở Nghe tiếng Nhật hoặc Trung thấy trang trống; Nghe tiếng Anh có 11 bài nhưng không thấy cấp, không lọc được.
+- Nguyên nhân: trang chỉ đọc bảng bài nghe riêng, bảng này không có bài Nhật và Trung. 78 tập podcast của hai tiếng nằm ở trang khác. Sảnh đếm bảng riêng ra 0 nên ghi "Sắp có".
+- Cách sửa (commit cùng mục này): trang Nghe gom bài riêng và mọi tập podcast theo cấp dễ tới khó, chỉ dẫn liên kết, không chép dữ liệu. Máy chủ nhận thêm `danhMuc=tat-ca`. 28 câu hỏi của 7 bài nghe Anh có lựa chọn và lời giải. Có kiểm thử.
+- Ảnh hưởng: mục Nghe ba tiếng, hai trang sảnh. Không đổi tiến độ.
+- Bài học: đếm một bảng ra 0 chỉ nói bảng đó trống, chưa nói tính năng chưa có nội dung.
+
+### 29/12/2026 — Web khu ngoại ngữ — Mục Đọc: cỡ chữ không ăn vào bản dịch, dịch nằm tận cuối bài (DOCNGHE2912)
+- Triệu chứng: bấm to chữ thì chỉ phần gốc to lên, bản dịch vẫn nhỏ và nhạt; muốn đối chiếu phải cuộn qua cả bài. Bài Nhật, Trung không có cách đọc, nút nghe, tra từ.
+- Nguyên nhân: cỡ chữ gắn riêng vào khối bài; bản dịch là một khối HTML khác dùng cỡ và màu chữ phụ.
+- Cách sửa (commit cùng mục này): bài tách thành đoạn và câu, lời dịch đứng ngay dưới câu hoặc đoạn và tính cỡ theo cùng một mốc. Thêm nghe từng câu, cả bài, furigana hoặc pinyin, tra từ, lọc cấp. Bài cũ chưa soạn thêm vẫn hiện bình thường.
+- Ảnh hưởng: mục Đọc ba tiếng. Mở xem không ghi gì, chỉ nút Nộp bài mới lưu điểm.
+- Bài học: cỡ chữ đặt một chỗ ở khung ngoài, mọi phần con tính theo `em`.
+
 ### 29/12/2026 — Web khu ngoại ngữ — Ô tìm Sổ chuyên ngành báo không có, dù từ nằm trong bộ (TIMSCN2912)
 - Triệu chứng: gõ バグ báo không có bộ nào khớp; gõ 詳細設計 ra bộ nhưng mở ở đầu trang, không tới từ.
 - Nguyên nhân: trang chỉ soi tên bộ, mô tả và vài từ mẫu gửi kèm danh sách, không có toàn bộ từ.

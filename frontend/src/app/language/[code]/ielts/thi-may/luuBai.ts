@@ -32,7 +32,17 @@ const TIEN_TO = 'ielts-thi-may:lam:';
 const HAN_MS = 7 * 24 * 3600_000;
 const khoa = (deId: string) => `${TIEN_TO}${deId}`;
 
+/** Bài trống: chưa điền, chưa đánh dấu, chưa viết chữ nào, và không nằm giữa một bộ đề. Mở ra xem rồi thoát thì không để lại bản nháp (NHAPTRONG2912). */
+export function baiTrong(b: Pick<BaiDangLam, 'bo' | 'lam' | 'viet'>): boolean {
+  if (b.bo) return false;
+  const coDap = Object.values(b.lam?.ans ?? {}).some((x) => String(x ?? '').trim());
+  const coToSang = Object.values(b.lam?.hl ?? {}).some((x) => x.length > 0);
+  const coBai = Object.values(b.viet?.bai ?? {}).some((x) => String(x ?? '').trim());
+  return !coDap && !coToSang && !coBai && !(b.lam?.co ?? []).length && !b.lam?.daNghe;
+}
+
 export function ghiBai(b: BaiDangLam): void {
+  if (baiTrong(b)) { xoaBai(b.deId); return; }
   try { localStorage.setItem(khoa(b.deId), JSON.stringify({ ...b, luc: Date.now() })); } catch { /* đầy / chế độ riêng tư */ }
 }
 
@@ -58,7 +68,7 @@ export function dsBaiDangLam(): BaiDangLam[] {
       const k = localStorage.key(i);
       if (!k?.startsWith(TIEN_TO)) continue;
       const b = docBai(k.slice(TIEN_TO.length));
-      if (b) ra.push(b);
+      if (b && !baiTrong(b)) ra.push(b);
     }
   } catch { /* bỏ qua */ }
   return ra.sort((a, b) => b.luc - a.luc);

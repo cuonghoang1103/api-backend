@@ -5,6 +5,34 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web khu ngoại ngữ — Điểm và lỗi của câu cũ đứng dưới câu mới (KETQUACU2912)
+- **Triệu chứng:** Kiểm tra ngữ pháp xong, dán câu khác vào thì 55 điểm và các lỗi của câu cũ vẫn nằm ngay dưới, kể cả lúc đang kiểm tra lại. Chấm bài viết và Dịch văn bản cũng vậy.
+- **Nguyên nhân:** Trang giữ `result` mà không nhớ nó nói về văn bản nào, và chỉ thay khi có kết quả mới.
+- **Cách sửa (commit cùng mục này):** Nhớ văn bản đã gửi (`daXet`). Bấm chạy lại thì xoá kết quả và báo đang kiểm tra; sửa chữ thì kết quả cũ mờ đi kèm một dòng nói rõ là của bản trước (`KetQuaCu.tsx`). Lưu sổ tay lấy đúng văn bản đã chấm.
+- **Ảnh hưởng:** Ba trang grammar-check, writing, translate của mọi thứ tiếng.
+- **Bài học:** Kết quả hiện cạnh ô nhập phải nhớ nó thuộc về đầu vào nào.
+
+### 29/12/2026 — Web khu ngoại ngữ — Câu đúng vẫn bị gạch đỏ dưới mục "Lỗi & gợi ý" (LOIVAGOIY2912)
+- **Triệu chứng:** Bài viết tiếng Trung đúng, AI chỉ gợi ý cách nói khác, nhưng câu gốc hiện chữ gạch đỏ như lỗi.
+- **Nguyên nhân:** Máy chủ trả một danh sách chung, không phân biệt sai với chưa hay; giao diện gạch hết.
+- **Cách sửa (commit cùng mục này):** Mỗi mục có `kind`: `error` hoặc `style`; AI không ghi rõ thì tính là gợi ý. Trang tách "Lỗi cần sửa" và "Gợi ý cho hay hơn (câu của bạn vẫn đúng)", gợi ý không gạch. Kiểm tra ngữ pháp cũng chỉ gạch lỗi thật. Sửa kèm lời dặn AI dịch: bản chính phải là cách tự nhiên nhất trong tình huống, không để bản gượng lên trước.
+- **Ảnh hưởng:** Chấm bài viết, kiểm tra ngữ pháp, dịch văn bản. Kết quả đã lưu trong sổ tay giữ nguyên.
+- **Bài học:** Gạch đỏ chỉ dành cho thứ chắc chắn sai.
+
+### 29/12/2026 — Web IELTS — Mở phòng thi rồi thoát cũng để lại bản nháp (NHAPTRONG2912)
+- **Triệu chứng:** Vào Practice Listening, chưa điền gì, bấm Thoát thì lần sau web hỏi "Tiếp tục bài đang làm?" và đề ghi "Đang dở".
+- **Nguyên nhân:** Hiệu ứng tự lưu ghi ngay khi vào phòng, trước cả câu trả lời đầu tiên.
+- **Cách sửa (commit cùng mục này):** `baiTrong()` trong `luuBai.ts`: chưa điền, chưa đánh dấu, chưa viết thì không ghi, và nháp trống có sẵn không được liệt kê. Hộp thoát có thêm "Thoát, bỏ bài này".
+- **Ảnh hưởng:** Phòng thi IELTS Listening, Reading, Writing. Bài thi đủ bốn kỹ năng và bài đã làm dở giữ như cũ.
+- **Bài học:** Tự lưu phải chờ có thứ đáng lưu.
+
+### 29/12/2026 — Web khu ngoại ngữ — Đóng vai với AI: ô trả lời nằm dưới mép màn hình (KHUNGCHAT2912)
+- **Triệu chứng:** Cửa sổ 1024×660, một tin nhắn nằm trên cùng, giữa là khoảng trống lớn, ô gõ phải cuộn mới thấy.
+- **Nguyên nhân:** Khung đặt cứng cao bằng màn hình trừ 220px, trong khi phần đầu trang cao hơn thế.
+- **Cách sửa (commit cùng mục này):** Khung cao theo số tin, tối đa vừa một màn; có tin mới thì tự cuộn để tin và ô trả lời cùng hiện.
+- **Ảnh hưởng:** Trang roleplay ba tiếng, máy tính và điện thoại.
+- **Bài học:** Đừng trừ một số cố định cho phần đầu trang; để nội dung quyết định chiều cao.
+
 ### 29/12/2026 — Web khu ngoại ngữ — Đọc hết bài thì số đã học có thể vượt tổng ở sảnh (DOCNGHE2912)
 - Triệu chứng: ở sảnh, bài đọc đã nộp làm tăng số đã học nhưng tổng không gồm bài đọc.
 - Nguyên nhân: tử số đếm 7 loại mục, mẫu số chỉ cộng 6 loại, có chú thích "giữ công thức cũ".

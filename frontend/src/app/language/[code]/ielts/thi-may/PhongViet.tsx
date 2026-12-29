@@ -21,11 +21,11 @@ import { nhanDe } from './nhanDe';
 export type TrangThaiViet = { bai: Record<number, string>; batDau: number; hetLuc: number | null };
 export const demTuViet = (t: string) => (t.trim() ? t.trim().split(/\s+/).length : 0);
 
-export function PhongViet({ de, cheDo, taskChon, tt, setTt, buocBo, onNop, onThoat }: {
+export function PhongViet({ de, cheDo, taskChon, tt, setTt, buocBo, onNop, onThoat, onBoNhap }: {
   de: DeViet; cheDo: 'practice' | 'full'; taskChon: number[];
   tt: TrangThaiViet; setTt: (f: (cu: TrangThaiViet) => TrangThaiViet) => void;
   buocBo?: string;
-  onNop: () => void; onThoat: () => void;
+  onNop: () => void; onThoat: () => void; onBoNhap?: () => void;
 }) {
   const lg = useTranslation().locale, tx = CHU[lg];
   const { tc, doi, thuocTinh } = useHienThi();
@@ -96,7 +96,7 @@ export function PhongViet({ de, cheDo, taskChon, tt, setTt, buocBo, onNop, onTho
   return (
     <div className={`${s.goc} ${s.thi}`} {...thuocTinh}>
       <ThanhThi tenBai={nhanDe(lg, de.ten)} kyNang="Writing" cheDo={`${cheDo === 'full' ? 'Full test' : 'Practice'}${buocBo ? ` · ${buocBo}` : ''}`} con={con} daQua={daQua}
-        tc={tc} doi={doi} onThoat={onThoat} onNop={() => setHoi(true)} phu={goiYGio} help={<HelpNoiDung kyNang="viet" />} />
+        tc={tc} doi={doi} onThoat={onThoat} onBoNhap={onBoNhap} onNop={() => setHoi(true)} phu={goiYGio} help={<HelpNoiDung kyNang="viet" />} />
       {canh && <div className={s.canhBao} role="alert">⏰ {canh}</div>}
       {hoi && (
         <HopThoai tieuDe={tx.hoiNopViet} dong={() => setHoi(false)}>

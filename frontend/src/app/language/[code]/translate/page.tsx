@@ -11,6 +11,7 @@ import { Languages, Sparkles, Loader2, AlertTriangle, BookmarkPlus, Check, Arrow
 import { toast } from 'sonner';
 import { languageApi, notebookApi, type TranslateResult } from '@/lib/language-api';
 import { SectionShell, SpeakerButton } from '@/components/language/primitives';
+import { KetQuaCu } from '@/components/language/KetQuaCu';
 import { usePro } from '@/hooks/usePro';
 import { useSpeech } from '@/hooks/useSpeech';
 import type { VocabLang } from '@/lib/notesTts';
@@ -93,15 +94,22 @@ export default function TranslatePage() {
     autoStop.current = setTimeout(() => stopRecording(), 15_000);
   };
 
+  /** Nội dung và chiều dịch mà `result` nói tới (KETQUACU2912). */
+  const [daXet, setDaXet] = useState('');
+  const khoaXet = `${direction}|${tone}|${text.trim()}`;
+
   const run = async () => {
     if (!isPro) { router.push('/pro'); return; }
     if (!text.trim()) return;
     setLoading(true);
     setError(null);
     setSaved(false);
+    setResult(null);
+    const xet = khoaXet;
     try {
       const r = await languageApi.translate({ languageCode: code, text, direction, tone: tone || undefined });
       setResult(r.data.data ?? null);
+      setDaXet(xet);
     } catch (e: unknown) {
       setError(loiMayChu(e, nt, tx.loiDich));
     } finally {
@@ -222,7 +230,7 @@ export default function TranslatePage() {
         )}
 
         {result && (
-          <div className="space-y-4">
+          <KetQuaCu cu={khoaXet !== daXet} chu={tx.ketQuaCu}><div className="space-y-4">
             <div className="rounded-2xl bg-[var(--bg-surface)] p-4 ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
               <div className="mb-2 flex items-center gap-2">
                 <span className="text-xs font-semibold uppercase tracking-wide text-ao-phu">{dstLabel}</span>
@@ -275,12 +283,12 @@ export default function TranslatePage() {
             <button
               type="button"
               onClick={saveToNotebook}
-              disabled={saved}
+              disabled={saved || khoaXet !== daXet}
               className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium ring-1 transition disabled:opacity-70 ${saved ? 'bg-ao-dung/15 text-ao-dung ring-ao-dung/30' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-ao-phu hover:ring-ao-phu/40'}`}
             >
               {saved ? <Check size={15} /> : <BookmarkPlus size={15} />} {saved ? tx.daLuuSoTay : tx.luuSoTay}
             </button>
-          </div>
+          </div></KetQuaCu>
         )}
       </div>
     </SectionShell>

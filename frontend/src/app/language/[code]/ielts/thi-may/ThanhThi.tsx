@@ -50,6 +50,8 @@ type Props = {
   tc: TuyChon;
   doi: (p: Partial<TuyChon>) => void;
   onThoat: () => void;
+  /** Thoát và xoá bản nháp; không có thì hộp thoát chỉ còn một nút. */
+  onBoNhap?: () => void;
   onNop?: () => void;
   /** Nút thêm (📝 ghi chú, 🔊 âm lượng…). */
   them?: ReactNode;
@@ -58,7 +60,7 @@ type Props = {
   help: ReactNode;
 };
 
-export function ThanhThi({ tenBai, kyNang, cheDo, con, daQua, xem, tc, doi, onThoat, onNop, them, phu, help }: Props) {
+export function ThanhThi({ tenBai, kyNang, cheDo, con, daQua, xem, tc, doi, onThoat, onBoNhap, onNop, them, phu, help }: Props) {
   const tx = CHU[useTranslation().locale];
   const ten = useTenThiSinh();
   const [anGio, setAnGio] = useState(false);
@@ -106,7 +108,8 @@ export function ThanhThi({ tenBai, kyNang, cheDo, con, daQua, xem, tc, doi, onTh
           <p className={s.mo} style={{ margin: '0 0 12px' }}>{tx.dangLam}{' '}<b>{tx.tuLuu}</b>{tx.moLai}</p>
           <div className={s.hangNut}>
             <button type="button" className={s.nutPhu} onClick={() => setHop(null)}>{tx.lamTiep}</button>
-            <button type="button" className={s.nop} onClick={() => { setHop(null); onThoat(); }}>{tx.thoat}</button>
+            {onBoNhap && <button type="button" className={s.nutPhu} onClick={() => { setHop(null); onBoNhap(); }}>{tx.thoatBoNhap}</button>}
+            <button type="button" className={s.nop} onClick={() => { setHop(null); onThoat(); }}>{onBoNhap ? tx.thoatGiuNhap : tx.thoat}</button>
           </div>
         </HopThoai>
       )}

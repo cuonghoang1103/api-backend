@@ -544,6 +544,8 @@ export interface WritingCorrection {
   original: string;
   suggestion: string;
   note: string;
+  /** 'error' = sai thật · 'style' = câu đã đúng, chỉ là cách nói khác (LOIVAGOIY2912). */
+  kind: 'error' | 'style';
 }
 export interface WritingFeedback {
   score: number; // 0–100
@@ -579,10 +581,12 @@ export async function gradeWriting(
   const system =
     `You are a supportive writing teacher for a Vietnamese speaker learning ${langName}. ${focus} ` +
     `Grade the composition fairly and ALWAYS write feedback/notes in Vietnamese (tiếng Việt); the ${langName} text (corrected + suggestions) stays in ${langName}. ` +
-    'Return ONLY a minified JSON object: {"score": number (0-100), "level": string, "verdict": "good"|"ok"|"poor", "feedback": string, "corrected": string, "corrections": [{"original": string, "suggestion": string, "note": string}]}. ' +
+    'Return ONLY a minified JSON object: {"score": number (0-100), "level": string, "verdict": "good"|"ok"|"poor", "feedback": string, "corrected": string, "corrections": [{"original": string, "suggestion": string, "kind": "error"|"style", "note": string}]}. ' +
     'Escape any double-quote inside a string as \\". No text outside the JSON. ' +
     `"level" is a short proficiency estimate (e.g. "B1", "N4") or "" if unsure. "corrected" is the full improved version in ${langName}. ` +
-    '"corrections" lists up to 8 specific fixes (original phrase → suggestion + a short VI note). score ≥85 → "good", 60–84 → "ok", <60 → "poor".';
+    '"corrections" lists up to 8 specific items (original phrase → suggestion + a short VI note), errors first. ' +
+    '"kind": "error" ONLY when the original breaks a grammar, spelling or word-choice rule or would be misunderstood; "style" when the original is already correct and the suggestion is just another or smoother way to say it. ' +
+    'For "style", the note must say that the original is correct. Never invent errors; if there are none, say so in "feedback". score ≥85 → "good", 60–84 → "ok", <60 → "poor".';
   const user = `${prompt ? `ĐỀ BÀI: ${prompt}\n\n` : ''}BÀI VIẾT:\n${text}`;
 
   let raw = '';
@@ -615,8 +619,8 @@ export async function gradeWriting(
       const original = str(co.original);
       const suggestion = str(co.suggestion);
       const note = str(co.note);
-      if (!original && !suggestion) return null;
-      return { original, suggestion, note };
+      if ((!original && !suggestion) || original === suggestion) return null;
+      return { original, suggestion, note, kind: co.kind === 'error' ? 'error' : 'style' };
     })
     .filter((c): c is WritingCorrection => c != null)
     .slice(0, 8);
@@ -759,6 +763,8 @@ export async function translateText(
   const system =
     `You are a professional translator working between Vietnamese and ${langName}, serving a Vietnamese speaker who is LEARNING ${langName}. ` +
     `Translate from ${src} into ${dst}. Produce a translation a native speaker would actually write — accurate, grammatical and natural, never word-for-word. ${register} ` +
+    'First work out the real situation (phoning a restaurant, writing to a boss, chatting with a friend…) and use the set phrases native speakers use there, even if the word order or wording differs from the source. ' +
+    '"translation" MUST be the most natural and accurate option for that situation: if one of your alternatives sounds more natural than it, swap them before answering. Never put a stilted version first and correct it in the notes. ' +
     (tone ? `Desired tone/register: ${tone}. ` : '') +
     'ALWAYS write "literal" and "notes" in Vietnamese (tiếng Việt). ' +
     'Return ONLY a minified JSON object: {"translation": string, "reading": string, "literal": string, "notes": string, "alternatives": [{"text": string, "note": string}]}. ' +

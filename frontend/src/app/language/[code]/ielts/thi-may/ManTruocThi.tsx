@@ -5,7 +5,7 @@
  * (EN + giải thích VI gọn) → Listening có KIỂM TAI NGHE (phát câu mẫu + thanh âm lượng) → Start.
  * Toàn màn hình (cùng lớp `.thi` với phòng làm bài) — không còn menu web.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { TEN_KY_NANG } from './de/index';
 import { useTenThiSinh } from './ThanhThi';
 import { play, stopAudio, getVolume, setVolume } from '@/components/sach-hoc/audio';
@@ -37,7 +37,8 @@ export function ManTruocThi({ de, cheDo, phanChon, phut, buocBo, onBatDau, onHuy
   const [daThu, setDaThu] = useState(false);
   const [dangPhat, setDangPhat] = useState(false);
   const [vol, setVol] = useState(1);
-  useEffect(() => { setVol(getVolume()); return () => stopAudio(); }, []);
+  const henMo = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => { setVol(getVolume()); return () => { if (henMo.current) clearTimeout(henMo.current); stopAudio(); }; }, []);
   const hd = huongDanThi({ de, cheDo, phanChon, phut });
   const kyNangEn = nhanDe(lg, TEN_KY_NANG[de.kyNang]);
   const soPhan = phanChon.length;
@@ -45,7 +46,8 @@ export function ManTruocThi({ de, cheDo, phanChon, phut, buocBo, onBatDau, onHuy
   const thuTai = () => {
     setDangPhat(true);
     // Máy chủ giọng chậm/hỏng thì vẫn cho Start sau 6 s — người học tự nghe được hay không là đủ để quyết định.
-    setTimeout(() => { setDaThu(true); setDangPhat(false); }, 6000);
+    if (henMo.current) clearTimeout(henMo.current);
+    henMo.current = setTimeout(() => setDaThu(true), 6000);
     play([
       { text: 'This is the IELTS Listening test. If you can hear this clearly, your headphones are working. Adjust the volume now.', voice: 'uk-nu' },
       { text: 'Part one. You will hear a conversation. First you have some time to look at the questions.', voice: 'uk-nam' },

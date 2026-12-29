@@ -6,6 +6,7 @@
  * romaji, clicking anywhere plays clear/slow TTS via the shared SpeakerButton.
  * Theme-aware (CSS vars, never `dark:`); mobile-first, 5 cols hold at 375px.
  */
+import { TEN_CHU_EN, tuMau } from './chuTiengAnh';
 import { noiCong } from '@/components/language/ao/noiCong';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -99,7 +100,7 @@ function speakableOf(item: AlphabetItem, code?: string): { text: string; lang?: 
     if (example) return { text: example[1], lang: 'en-US' };
     // A–Z table: character is "A a" / "B b" / "Z z" → speak the letter name.
     const letter = char.match(/[A-Za-z]/);
-    if (letter) return { text: letter[0], lang: 'en-US' };
+    if (letter) return { text: TEN_CHU_EN[letter[0].toUpperCase()] ?? letter[0], lang: 'en-US' };
     return null;
   }
   if (code === 'ja') return char ? { text: char, lang: 'ja-JP' } : null;
@@ -198,6 +199,15 @@ function KanaCell({
         {coMeo && (
           <span className="max-w-full break-words text-left text-[14px] leading-relaxed text-text-secondary">
             {nd(item.note ?? '')}
+          </span>
+        )}
+        {coMeo && code === 'en' && tuMau(item.note ?? '').length > 0 && (
+          <span className="mt-1 flex flex-wrap gap-1.5" onClick={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+            {tuMau(item.note ?? '').map((w) => (
+              <span key={w} className="inline-flex items-center gap-0.5 rounded-full bg-[var(--bg-surface)] py-0.5 pl-2.5 pr-0.5 text-[13px] text-text-primary ring-1 ring-[var(--border-color)]">
+                {w}<SpeakerButton text={w} forceLang="en-US" size={13} className="h-7 w-7" />
+              </span>
+            ))}
           </span>
         )}
         {speakable && (

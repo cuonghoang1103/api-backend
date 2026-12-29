@@ -11,6 +11,7 @@ import { SpellCheck, Sparkles, Loader2, AlertTriangle, BookmarkPlus, Check, Copy
 import { toast } from 'sonner';
 import { languageApi, notebookApi, type GrammarCheckResult, type GrammarIssue } from '@/lib/language-api';
 import { SectionShell, ProgressRing, SpeakerButton } from '@/components/language/primitives';
+import { KetQuaCu } from '@/components/language/KetQuaCu';
 import { usePro } from '@/hooks/usePro';
 import type { VocabLang } from '@/lib/notesTts';
 import { loiMayChu, useChu, useTieng } from '@/app/language/chu/chung';
@@ -50,6 +51,9 @@ export default function GrammarCheckPage() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<GrammarCheckResult | null>(null);
   const [saved, setSaved] = useState(false);
+  /** Văn bản mà `result` nói tới. Khác ô nhập ⇒ kết quả đã cũ (KETQUACU2912). */
+  const [daXet, setDaXet] = useState('');
+  const cu = text.trim() !== daXet;
 
   const forceLang = speakLang(code);
   const v = result ? VERDICT(tx)[result.verdict] : null;
@@ -61,9 +65,12 @@ export default function GrammarCheckPage() {
     setLoading(true);
     setError(null);
     setSaved(false);
+    setResult(null);
+    const xet = text.trim();
     try {
       const r = await languageApi.grammarCheck({ languageCode: code, text });
       setResult(r.data.data ?? null);
+      setDaXet(xet);
     } catch (e: unknown) {
       setError(loiMayChu(e, nt, tx.loiKiemTra));
     } finally {
@@ -83,7 +90,7 @@ export default function GrammarCheckPage() {
   const saveToNotebook = async () => {
     if (!result || saved) return;
     const body = [
-      tx.mdVanBanGoc(text.trim()),
+      tx.mdVanBanGoc(daXet),
       tx.mdDanhGia(result.score, VERDICT(tx)[result.verdict].label),
       result.summary ? `\n${result.summary}` : '',
       result.issues.length
@@ -92,7 +99,7 @@ export default function GrammarCheckPage() {
       result.corrected ? tx.mdDaSua(result.corrected) : '',
     ].filter(Boolean).join('\n\n');
     try {
-      await notebookApi.save({ code, title: text.trim().slice(0, 60) || tx.kiemTraNp, kind: 'grammar-check', body });
+      await notebookApi.save({ code, title: daXet.slice(0, 60) || tx.kiemTraNp, kind: 'grammar-check', body });
       setSaved(true);
       toast.success(tx.daLuuSoTay);
     } catch (e: unknown) {
@@ -134,8 +141,10 @@ export default function GrammarCheckPage() {
           </div>
         )}
 
+        {loading && <p role="status" className="rounded-xl bg-[var(--bg-surface)] p-3 text-sm text-text-secondary ring-1 ring-[var(--border-color)]">{tx.dangKiemTra}</p>}
+
         {result && v && (
-          <div className="space-y-4">
+          <KetQuaCu cu={cu} chu={tx.ketQuaCu}><div className="space-y-4">
             <div className="flex items-center gap-3 rounded-2xl bg-[var(--bg-surface)] p-4 ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
               <div className={v.cls}>
                 <ProgressRing value={result.score} size={64} label={`${result.score}`} />
@@ -165,7 +174,7 @@ export default function GrammarCheckPage() {
                           {it.type && <span className="text-[11px] font-medium text-text-muted">{it.type}</span>}
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
-                          {it.original && <span className="rounded bg-ao-nhan/10 px-1.5 py-0.5 text-ao-nhan line-through">{it.original}</span>}
+                          {it.original && <span className={it.severity === 'error' ? 'rounded bg-ao-nhan/10 px-1.5 py-0.5 text-ao-nhan line-through' : 'rounded bg-[var(--bg-primary)] px-1.5 py-0.5 text-text-secondary ring-1 ring-[var(--border-color)]'}>{it.original}</span>}
                           {it.original && it.suggestion && <span className="text-text-muted">→</span>}
                           {it.suggestion && <span className="rounded bg-ao-dung/10 px-1.5 py-0.5 text-ao-dung">{it.suggestion}</span>}
                         </div>
@@ -203,7 +212,7 @@ export default function GrammarCheckPage() {
             >
               {saved ? <Check size={15} /> : <BookmarkPlus size={15} />} {saved ? tx.daLuuSoTay : tx.luuSoTay}
             </button>
-          </div>
+          </div></KetQuaCu>
         )}
       </div>
     </SectionShell>

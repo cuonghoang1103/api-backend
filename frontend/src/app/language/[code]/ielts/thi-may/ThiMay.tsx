@@ -32,7 +32,8 @@ import { docTruyVan, ghiTruyVan } from '@/components/sach-hoc/moiTruong';
 import { useLangUser } from '@/components/language/primitives';
 import { taiPhongNoi, taiXepLop, type KetQuaNoi, type PhongNoiProps } from './hopDong';
 import { xepLopLuu } from './noiApi';
-import { ghiBai, xoaBai, dsBaiDangLam, donKhoaCu, type BaiDangLam, type TienTrinhBoLuu } from './luuBai';
+import { ghiBai, xoaBai, docBai, dsBaiDangLam, donKhoaCu, type BaiDangLam, type TienTrinhBoLuu } from './luuBai';
+import { stopAudio } from '@/components/sach-hoc/audio';
 import s from '../chung/cdt.module.css';
 import { useTranslation } from '@/context/LocaleContext';
 import { CHU, type Lg } from './chu';
@@ -250,9 +251,18 @@ export default function ThiMay() {
     await tiepBo(tt);
   };
 
+  /** Thoát và bỏ hẳn bản nháp (NHAPTRONG2912). Bộ đề đủ 4 kỹ năng thì không có lựa chọn này. */
+  const boNhap = () => {
+    if (dang.o !== 'lam') return;
+    const id = dang.de.id;
+    stopAudio();
+    xoaBai(id);
+    setDangDo((d) => d.filter((x) => x !== id));
+    setDang({ o: 'de', id, tab: dang.cheDo === 'practice' ? 'practice' : 'full' });
+  };
   const thoatLam = () => {
     // Thoát giữa chừng: bài vẫn trong localStorage; trung tâm hỏi tiếp tục.
-    if (dang.o === 'lam') { setDangDo((d) => (d.includes(dang.de.id) ? d : [...d, dang.de.id])); setDang(dang.bo ? { o: 'ds' } : { o: 'de', id: dang.de.id, tab: dang.cheDo }); }
+    if (dang.o === 'lam') { const coNhap = !!docBai(dang.de.id); setDangDo((d) => (coNhap ? (d.includes(dang.de.id) ? d : [...d, dang.de.id]) : d.filter((x) => x !== dang.de.id))); setDang(dang.bo ? { o: 'ds' } : { o: 'de', id: dang.de.id, tab: dang.cheDo }); }
   };
 
   const tiepTucBai = async (b: BaiDangLam) => {
@@ -299,10 +309,10 @@ export default function ThiMay() {
   if (dang.o === 'lam') {
     const buocBo = dang.bo ? tenBuoc(lg, dang.bo) : undefined;
     if (dang.de.kyNang === 'viet') {
-      return viet && <PhongViet de={dang.de} cheDo={dang.cheDo} taskChon={dang.phanChon} tt={viet} setTt={(f) => setViet((c) => (c ? f(c) : c))} buocBo={buocBo} onNop={nop} onThoat={thoatLam} />;
+      return viet && <PhongViet de={dang.de} cheDo={dang.cheDo} taskChon={dang.phanChon} tt={viet} setTt={(f) => setViet((c) => (c ? f(c) : c))} buocBo={buocBo} onNop={nop} onThoat={thoatLam} onBoNhap={dang.bo ? undefined : boNhap} />;
     }
     if (dang.de.kyNang === 'doc' || dang.de.kyNang === 'nghe' || dang.de.kyNang === 'sangloc') {
-      return lam && <PhongLam de={dang.de as DeDoc} cheDo={dang.cheDo} phanChon={dang.phanChon} tt={lam} setTt={(f) => setLam((c) => (c ? f(c) : c))} buocBo={buocBo} onNop={nop} onThoat={thoatLam} />;
+      return lam && <PhongLam de={dang.de as DeDoc} cheDo={dang.cheDo} phanChon={dang.phanChon} tt={lam} setTt={(f) => setLam((c) => (c ? f(c) : c))} buocBo={buocBo} onNop={nop} onThoat={thoatLam} onBoNhap={dang.bo ? undefined : boNhap} />;
     }
     return null;
   }

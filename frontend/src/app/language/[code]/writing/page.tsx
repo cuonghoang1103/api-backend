@@ -11,6 +11,7 @@ import { PenLine, Sparkles, Loader2, AlertTriangle, BookmarkPlus, Check, BookOpe
 import { toast } from 'sonner';
 import { languageApi, notebookApi, type WritingFeedback } from '@/lib/language-api';
 import { SectionShell, ProgressRing, SpeakerButton } from '@/components/language/primitives';
+import { KetQuaCu } from '@/components/language/KetQuaCu';
 import { usePro } from '@/hooks/usePro';
 import type { VocabLang } from '@/lib/notesTts';
 import { EN_WRITING_LESSONS, type WritingLesson } from '@/data/enWritingPrompts';
@@ -162,6 +163,8 @@ export default function WritingPage() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<WritingFeedback | null>(null);
   const [saved, setSaved] = useState(false);
+  /** Bài viết mà `result` nói tới (KETQUACU2912). */
+  const [daXet, setDaXet] = useState('');
   const textRef = useRef<HTMLTextAreaElement | null>(null);
 
   const forceLang = speakLang(code);
@@ -178,15 +181,19 @@ export default function WritingPage() {
     }, 60);
   };
   const v = result ? VERDICT(tx)[result.verdict] : null;
+  const loiThat = result?.corrections.filter((c) => c.kind === 'error') ?? [];
+  const goiY = result?.corrections.filter((c) => c.kind !== 'error') ?? [];
+  const dongMd = (ds: typeof goiY) => ds.map((c) => `- ${c.original ? `${c.kind === 'error' ? `~~${c.original}~~` : c.original} → ` : ''}${c.suggestion}${c.note ? ` (${c.note})` : ''}`).join('\n');
 
   const saveToNotebook = async () => {
     if (!result || saved) return;
     const body = [
       prompt.trim() ? tx.mdDeBai(prompt.trim()) : '',
-      tx.mdBaiViet(text.trim()),
+      tx.mdBaiViet(daXet),
       tx.mdDiem(result.score, result.level ? ` · ${result.level}` : '', result.verdict),
       result.feedback ? `\n${result.feedback}` : '',
-      result.corrections.length ? tx.mdLoi(result.corrections.map((c) => `- ${c.original ? `~~${c.original}~~ → ` : ''}${c.suggestion}${c.note ? ` (${c.note})` : ''}`).join('\n')) : '',
+      loiThat.length ? tx.mdLoi(dongMd(loiThat)) : '',
+      goiY.length ? tx.mdGoiY(dongMd(goiY)) : '',
       result.corrected ? tx.mdVietLai(result.corrected) : '',
     ].filter(Boolean).join('\n\n');
     try {
@@ -204,9 +211,11 @@ export default function WritingPage() {
     setLoading(true);
     setError(null);
     setSaved(false);
+    setResult(null);
+    const xet = text.trim();
     try {
       const r = await languageApi.gradeWriting({ languageCode: code, text, prompt: prompt.trim() || undefined });
-      setResult(r.data.data ?? null); if (r.data.data) baoHoc('xong', { diem: r.data.data.score / 100 });
+      setResult(r.data.data ?? null); setDaXet(xet); if (r.data.data) baoHoc('xong', { diem: r.data.data.score / 100 });
     } catch (e: unknown) {
       const msg = loiMayChu(e, nt, tx.loiCham);
       setError(msg);
@@ -259,7 +268,7 @@ export default function WritingPage() {
         )}
 
         {result && v && (
-          <div className="space-y-4">
+          <KetQuaCu cu={text.trim() !== daXet} chu={tx.ketQuaCu}><div className="space-y-4">
             <div className="flex items-center gap-3 rounded-2xl bg-[var(--bg-surface)] p-4 ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
               <div className={v.cls}>
                 <ProgressRing value={result.score} size={64} label={`${result.score}`} />
@@ -275,16 +284,19 @@ export default function WritingPage() {
               </div>
             </div>
 
-            {result.corrections.length > 0 && (
-              <div className="space-y-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.loiGoiY}</h3>
-                <GhiChuTiengViet chu={result.corrections.map((c) => c.note ?? '').join(' ')} className="text-xs text-text-muted" />
+            <GhiChuTiengViet chu={result.corrections.map((c) => c.note ?? '').join(' ')} className="text-xs text-text-muted" />
+            {loiThat.length === 0 && goiY.length > 0 && (
+              <p className="flex items-center gap-2 rounded-xl bg-ao-dung/10 p-3 text-sm text-ao-dung ring-1 ring-ao-dung/30"><Check size={18} className="shrink-0" aria-hidden /> {tx.khongLoiViet}</p>
+            )}
+            {([[tx.loiCanSua, loiThat, true], [tx.cachNoiKhac, goiY, false]] as const).map(([ten, ds, laLoi]) => ds.length > 0 && (
+              <div key={ten} className="space-y-2">
+                <h3 className="text-sm font-semibold text-text-secondary">{ten}</h3>
                 <ul className="space-y-2">
-                  {result.corrections.map((c, i) => (
+                  {ds.map((c, i) => (
                     <li key={i} className="rounded-xl bg-[var(--bg-surface)] p-3 text-sm ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
                       <div className="flex flex-wrap items-center gap-2">
-                        {c.original && <span className="rounded bg-ao-nhan/10 px-1.5 py-0.5 text-ao-nhan line-through">{c.original}</span>}
-                        {c.suggestion && <span className="text-text-muted">→</span>}
+                        {c.original && <span className={laLoi ? 'rounded bg-ao-nhan/10 px-1.5 py-0.5 text-ao-nhan line-through' : 'rounded bg-[var(--bg-primary)] px-1.5 py-0.5 text-text-secondary ring-1 ring-[var(--border-color)]'}>{c.original}</span>}
+                        {c.original && c.suggestion && <span className="text-text-muted">→</span>}
                         {c.suggestion && <span className="rounded bg-ao-dung/10 px-1.5 py-0.5 text-ao-dung">{c.suggestion}</span>}
                       </div>
                       {c.note && <p className="mt-1 text-text-secondary">{c.note}</p>}
@@ -292,7 +304,7 @@ export default function WritingPage() {
                   ))}
                 </ul>
               </div>
-            )}
+            ))}
 
             {result.corrected && (
               <div className="rounded-xl bg-ao-dung/10 p-3 ring-1 ring-ao-dung/30">
@@ -312,7 +324,7 @@ export default function WritingPage() {
             >
               {saved ? <Check size={15} /> : <BookmarkPlus size={15} />} {saved ? tx.daLuuSoTay : tx.luuSoTay}
             </button>
-          </div>
+          </div></KetQuaCu>
         )}
       </div>
     </SectionShell>

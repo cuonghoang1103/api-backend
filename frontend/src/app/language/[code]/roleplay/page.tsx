@@ -57,11 +57,14 @@ export default function RolePlayPage() {
   const [showTrans, setShowTrans] = useState<Record<number, boolean>>({});
   const autoStop = useRef<ReturnType<typeof setTimeout> | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const hopRef = useRef<HTMLDivElement | null>(null);
 
   const forceLang = speakLang(code);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
+    // Tin mới và ô trả lời luôn cùng trong tầm mắt (KHUNGCHAT2912).
+    if (turns.length || sending) hopRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [turns, sending]);
 
   useEffect(() => () => { if (autoStop.current) clearTimeout(autoStop.current); }, []);
@@ -185,7 +188,8 @@ export default function RolePlayPage() {
             </button>
           </div>
         ) : (
-          <div className="flex h-[calc(100dvh-220px)] min-h-[420px] flex-col">
+          /* Cao theo số tin, tối đa vừa một màn: ít tin thì ô trả lời nằm ngay dưới, không có vùng trống. */
+          <div ref={hopRef} className="flex max-h-[calc(100dvh-170px)] scroll-mb-24 flex-col sm:scroll-mb-4">
             {/* Scenario bar */}
             <div className="mb-2 flex items-center gap-2 rounded-xl bg-[var(--bg-surface)] px-3 py-2 ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
               <CuongMiniRobot size={30} mood={sending ? 'nghi' : 'thuong'} choi={false} className="shrink-0" />
@@ -195,7 +199,7 @@ export default function RolePlayPage() {
             </div>
 
             {/* Messages */}
-            <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-0.5 py-2">
+            <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-0.5 py-2">
               {turns.map((t, i) => (
                 <div key={i} className={`flex flex-col ${t.role === 'user' ? 'items-end' : 'items-start'}`}>
                   <div className={`max-w-[85%] rounded-2xl px-3.5 py-2 ring-1 ${

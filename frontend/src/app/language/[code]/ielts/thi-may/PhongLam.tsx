@@ -51,12 +51,13 @@ type Props = {
   buocBo?: string;
   onNop?: () => void;
   onThoat: () => void;
+  onBoNhap?: () => void;
 };
 
 const KHOA_CHIA = 'ielts-cdt:chia';
 const KIEM_TRA_GIAY = 120;
 
-export function PhongLam({ de, cheDo, phanChon, tt, setTt, kq, cauMo, buocBo, onNop, onThoat }: Props) {
+export function PhongLam({ de, cheDo, phanChon, tt, setTt, kq, cauMo, buocBo, onNop, onThoat, onBoNhap }: Props) {
   const lg = useTranslation().locale, tx = CHU[lg];
   const xem = !!kq;
   const { tc, doi, thuocTinh } = useHienThi();
@@ -280,7 +281,7 @@ export function PhongLam({ de, cheDo, phanChon, tt, setTt, kq, cauMo, buocBo, on
     <div className={`${s.goc} ${s.thi}`} {...thuocTinh}>
       <ThanhThi
         tenBai={nhanDe(lg, de.ten)} kyNang={laNghe ? 'Listening' : laSangLoc ? 'Screening' : 'Reading'} cheDo={cheDoChu} con={con} daQua={daQua} xem={xem}
-        tc={tc} doi={doi} onThoat={() => { stopAudio(); onThoat(); }} onNop={xem ? undefined : () => setHoiNop(true)}
+        tc={tc} doi={doi} onThoat={() => { stopAudio(); onThoat(); }} onBoNhap={onBoNhap} onNop={xem ? undefined : () => setHoiNop(true)}
         phu={phuDongHo} help={<HelpNoiDung kyNang={laNghe ? 'nghe' : 'doc'} />}
         them={(
           <>

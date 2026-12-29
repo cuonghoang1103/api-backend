@@ -291,6 +291,8 @@ export interface WritingCorrection {
   original: string;
   suggestion: string;
   note: string;
+  /** 'error' = sai thật; 'style' = câu đã đúng, chỉ là cách nói khác. Máy chủ bản cũ không gửi. */
+  kind?: 'error' | 'style';
 }
 export interface WritingFeedback {
   score: number; // 0–100

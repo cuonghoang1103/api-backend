@@ -348,10 +348,9 @@ export const NGAY_12: Lesson[] = [
       },
       {
         t: 'note',
-        title: 'Hết phần đã có',
+        title: 'Mai học gì',
         items: [
-          'Bạn vừa đi hết 12 ngày đã soạn. **Ngày 13 trở đi đang soạn.**',
-          'Trong lúc chờ: mỗi ngày nói một đoạn 45 giây so hai món đồ bất kỳ. Muốn nghe câu dài hơn thì thử **Giao tiếp Ngày 1**; thấy quá sức thì quay lại bài nói của Ngày 10.',
+          'Ngày 13: **sức khoẻ thường ngày**. Nói mình bị gì, từ lúc nào, và xin nghỉ cho gọn. Tối nay nhớ lại lần gần nhất bạn bị ốm: đau ở đâu, việc gì phải dời.',
         ],
       },
     ],

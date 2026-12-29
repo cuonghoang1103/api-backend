@@ -43,7 +43,7 @@ export const NEN_TANG_EN: KhoaEn = {
     return t ? { title: t } : undefined;
   },
   chuoi: {
-    '🌉 Học tiếp: Bắc cầu nghe nói A1 → A2 (đang có Ngày 1–12, soạn tiếp) →': '🌉 Next: Listening and speaking bridge, A1 → A2 (Days 1–12 ready, more on the way) →',
+    '🌉 Học tiếp: Bắc cầu nghe nói A1 → A2 (đang có Ngày 1–15, soạn tiếp) →': '🌉 Next: Listening and speaking bridge, A1 → A2 (Days 1–15 ready, more on the way) →',
     '📘 Học xong: IELTS Tập 1 (mất gốc → band 4.0) →': '📘 Next: IELTS Book 1 (beginner → band 4.0) →', '💬 Học xong: Tiếng Anh giao tiếp 30 ngày (A2 → B2) →': '💬 Next: Everyday English, 30 days (A2 → B2) →',
     '🔁 1000 câu nền — dịch 2 chiều, ôn lặp': '🔁 1,000 core sentences: translate both ways, spaced review', '📊 Nhận xét tuần của CuongMini': '📊 Weekly review by CuongMini',
     '💼 Technical English at Work — tiếng Anh khi đi làm IT': '💼 Technical English at Work',

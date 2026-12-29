@@ -7,7 +7,7 @@
  * Khuôn ngày: **listening** (nghe 0,75× rồi 1×, chép) · **conversation** (cụm câu, phát âm, thay từ) · **speaking** (câu hỏi bất ngờ,
  * tự nói, câu dùng ngay cho video và lệnh máy) · **homework**. Ngày 5 / 10 / 15 / 20: bài 4 là **review** thay homework.
  *
- * ĐANG SOẠN: mới có Ngày 1–12. Ngày chưa có tệp hiện khung "sắp có" theo `MUC_LUC`. Thêm ngày: tạo ngay/ngayN.ts, thêm `case` ở
+ * ĐANG SOẠN: mới có Ngày 1–15. Ngày chưa có tệp hiện khung "sắp có" theo `MUC_LUC`. Thêm ngày: tạo ngay/ngayN.ts, thêm `case` ở
  * ngay/index.ts, thêm tên ở tenEn.ts, chạy `npm run course:manifest`, rồi sửa câu "đang soạn" ở INTRO và ở lib/mucTieuNgonNgu.ts.
  *
  * TÁCH khỏi các khoá khác (cùng bộ khung `components/sach-hoc`):
@@ -39,7 +39,7 @@ const INTRO: Lesson = {
       items: [
         'Bạn **nói được câu đơn** về mình, nhưng gặp câu hỏi bất ngờ thì khựng lại, và nghe người ta nói thường thì hụt nhiều từ.',
         'Vừa xong **Tiếng Anh từ số 0** là vào được. Học xong khoá này thì sang **Tiếng Anh giao tiếp** Ngày 1.',
-        'Lộ trình **20 ngày**, mỗi ngày **45–60 phút**. Hiện đã có **Ngày 1–12**. Ngày 13–20 **đang soạn**, trong mục lục ghi "sắp có".',
+        'Lộ trình **20 ngày**, mỗi ngày **45–60 phút**. Hiện đã có **Ngày 1–15**. Ngày 16–20 **đang soạn**, trong mục lục ghi "sắp có".',
         'Mỗi ngày có vài câu dùng được ngay để **mở đầu video** hoặc **ra lệnh ngắn cho máy** bằng tiếng Anh.',
       ],
     },
@@ -171,5 +171,5 @@ export const BAC_CAU = defineCourse({
   kindHue: {},
   voice: 'us-nu',
   tutor: { name: 'Gia sư tiếng Anh', mon: 'ielts' },
-  planContext: 'Trang kế hoạch khoá Bắc cầu nghe–nói A1 → A2: dự kiến 20 ngày, 45–60 phút/ngày, hiện mới soạn Ngày 1–12. Mỗi ngày: nghe chậm rồi nghe thường, nói theo cụm và thay từ, trả lời câu hỏi bất ngờ, tự nói 30–60 giây, kiểm nhanh. Kiểm tra chặng ở Ngày 5.',
+  planContext: 'Trang kế hoạch khoá Bắc cầu nghe–nói A1 → A2: dự kiến 20 ngày, 45–60 phút/ngày, hiện mới soạn Ngày 1–15. Mỗi ngày: nghe chậm rồi nghe thường, nói theo cụm và thay từ, trả lời câu hỏi bất ngờ, tự nói 30–60 giây, kiểm nhanh. Kiểm tra chặng ở Ngày 5.',
 });

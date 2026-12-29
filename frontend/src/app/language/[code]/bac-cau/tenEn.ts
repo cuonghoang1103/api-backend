@@ -15,10 +15,12 @@ const TEN: Record<string, string> = {
   '10-nghe': 'Listen: four friends, one morning', '10-noi-theo': 'Review and connect: a plan people can follow', '10-tu-noi': 'Longer talk: plan a day out', '10-kiem-tra': 'Checkpoint test 2 (Days 6–9)',
   '11-nghe': 'Listen: headphones for the flight', '11-noi-theo': 'Repeat and swap: this one, that one, another one', '11-tu-noi': 'Surprise questions and something you bought',
   '12-nghe': 'Listen: two microphones', '12-noi-theo': 'Repeat and swap: better, best, not as good', '12-tu-noi': 'Surprise questions and choosing one of two',
+  '13-nghe': 'Listen: no voice on filming day', '13-noi-theo': 'Repeat and swap: what is wrong, what you need', '13-tu-noi': 'Surprise questions and asking for a day off',
+  '14-nghe': 'Listen: a day at the repair shop', '14-noi-theo': 'Repeat and swap: what you look after, what you have to do', '14-tu-noi': 'Surprise questions and your job in one minute',
+  '15-nghe': 'Listen: Vy speaks to twelve people', '15-noi-theo': 'Review and connect: a talk people believe', '15-tu-noi': '75-second talk: something you use or your job', '15-kiem-tra': 'Checkpoint test 3 (Days 11–14)',
 };
 /** Ngày chưa soạn: [chủ đề, bài tự nói], cùng thứ tự với MUC_LUC ở data.ts. */
 const SAP_CO: Record<number, [string, string]> = {
-  13: ['health', 'say what is wrong and ask to go home'], 14: ['work', 'describe your job in one minute'], 15: ['review of Days 11–14', 'present a product or a job'],
   16: ['explaining a step on screen', 'guide someone through four steps'], 17: ['short stories', 'a one-minute story'], 18: ['simple opinions', 'opinion, reason, example'],
   19: ['making a short video', 'record 60 seconds and recover from mistakes'], 20: ['full review', 'a two-minute talk'],
 };

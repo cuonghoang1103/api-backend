@@ -16,6 +16,11 @@ const KHOI_EN: Record<string, string> = {
   人: 'person', 几: 'sound jī', 元: 'sound yuán', 斤: 'sound jīn', 至: 'reach', 刂: 'knife', 足: 'foot', 各: 'each',
   忄: 'heart', 亡: 'sound wáng', 主: 'sound zhǔ', 交: 'sound jiāo', 果: 'sound guǒ', 又: 'again', 隹: 'bird', 孝: 'filial duty', 攵: 'hand with a stick', 故: 'sound gù',
   云: 'cloud', 欠: 'open mouth', 舌: 'tongue', 兑: 'sound duì', 吾: 'sound wú', 卖: 'sell',
+  冫: 'ice', 令: 'sound lìng', 禾: 'grain', 火: 'fire', 执: 'hold', 穴: 'cave', 牙: 'tooth', 雨: 'rain', 彐: 'hand',
+  寸: 'inch', 王: 'jade', 先: 'sound xiān', 关: 'close', 井: 'well',
+  扌: 'hand', 丁: 'nail', 乃: 'sound nǎi', 田: 'field', 亥: 'sound hài', 立: 'stand', 竹: 'bamboo', 夭: 'lean',
+  厶: 'private', 彳: 'left step', 亍: 'right step', 工: 'sound gōng', 纟: 'silk', 合: 'join', 邦: 'sound bāng', 巾: 'cloth', 艮: 'sound gèn',
+  本: 'root', 约: 'sound yuē', 疒: 'illness', 冬: 'winter', 丙: 'sound bǐng', 却: 'sound què', 青: 'sound qīng',
 };
 /** Nghĩa của chữ ghép được bằng hai khối, cùng bộ khoá với GHEP. */
 const NGHIA_EN: Record<string, string> = {
@@ -28,6 +33,11 @@ const NGHIA_EN: Record<string, string> = {
   从: 'from', 机: 'machine', 远: 'far', 近: 'near', 到: 'arrive, to', 怎: 'how (in 怎么)', 路: 'road',
   忙: 'busy', 作: 'work (in 工作)', 住: 'live, stay', 校: 'school', 课: 'lesson', 难: 'difficult', 教: 'teach', 做: 'do',
   汉: 'Chinese (Han)', 会: 'can, know how to', 欢: 'joyful (in 喜欢)', 听: 'listen', 话: 'words', 说: 'speak', 语: 'language', 读: 'read',
+  冷: 'cold', 秋: 'autumn', 热: 'hot', 穿: 'wear', 雪: 'snow',
+  次: 'time (occurrence)', 时: 'time, hour', 间: 'between; room', 玩: 'play', 洗: 'wash', 送: 'give; see off', 进: 'enter',
+  打: 'hit; play (ball)', 奶: 'milk; grandma (in 奶奶)', 男: 'male', 孩: 'child', 站: 'stand; station', 笑: 'laugh, smile',
+  公: 'public', 问: 'ask', 行: 'OK; go', 吧: 'suggestion particle', 园: 'garden', 空: 'free, empty', 给: 'for, give', 帮: 'help', 跟: 'with',
+  体: 'body', 该: 'should (in 应该)', 药: 'medicine', 疼: 'ache', 病: 'illness', 眼: 'eye', 脚: 'foot', 睛: 'eyeball (in 眼睛)',
 };
 const THANH_EN = ['High and level.', 'Rises from the middle.', 'Dips low, then lifts.', 'Falls straight from the top.'];
 const LUOT_EN: Record<string, string> = { 妈: 'mum', 茶: 'tea', 马: 'horse', 是: 'to be', 书: 'book' };

@@ -102,3 +102,5 @@ Thêm `case N` vào `bai/index.ts` cho mỗi bài mới.
 | 0–5 | đợt 1 (05/10/2026) |
 | 6–8 | đợt 2 (29/12/2026) |
 | 9–11 | đợt 3 (29/12/2026), Bài 10 có Kiểm tra chặng 2 |
+| 12–14 | đợt 4 (29/12/2026) |
+| 15–17 | đợt 5 (29/12/2026), Bài 15 có Kiểm tra chặng 3; từ đây ôn chữ N5 cũ trong từ ghép, chữ N4 chỉ nhận mặt |

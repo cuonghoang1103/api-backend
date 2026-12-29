@@ -584,7 +584,7 @@ const NGU_PHAP: Lesson = {
     { t: 'h', text: '④ が hay を? — Và khi nào không nên hỏi 〜たいですか' },
     {
       t: 'p',
-      text: 'Với động từ có tân ngữ, trước たい dùng **が** hay **を** đều đúng. **が** nhấn vào **món** ("chính là thứ này tôi muốn"), nghe tự nhiên khi nói đồ ăn uống. **を** nhấn vào **cả hành động**, hay dùng khi câu dài hoặc việc cần nhiều bước.',
+      text: 'Với động từ có tân ngữ, trước たい dùng **が** hay **を** đều đúng. Cách phân biệt dưới đây là quy tắc gọn, đủ dùng ở mức này: **が** nhấn vào **món** ("chính là thứ này tôi muốn"), nghe tự nhiên khi nói đồ ăn uống. **を** nhấn vào **cả hành động**, hay dùng khi câu dài hoặc việc cần nhiều bước.',
     },
     {
       t: 'table',
@@ -623,7 +623,7 @@ const NGU_PHAP: Lesson = {
       title: 'Phép lịch sự — phần người Việt hay vấp',
       items: [
         '**たい** và **ほしい** nói về ý muốn của **chính mình**, hoặc hỏi **bạn bè**.',
-        'Không hỏi thầy cô, khách, cấp trên ~~{先生|せんせい}、コーヒーが{飲|の}みたいですか~~. Nghe như đang tra hỏi. Hãy nói **コーヒーはいかがですか**.',
+        'Ở mức này, cứ tránh hỏi thầy cô, khách, cấp trên ~~{先生|せんせい}、コーヒーが{飲|の}みたいですか~~. Nghe như đang tra hỏi. Hãy nói **コーヒーはいかがですか**.',
         'Rủ rê thì dùng **～ませんか** (Bài 6), không dùng たいですか: ~~いっしょに{行|い}きたいですか~~ → **いっしょに{行|い}きませんか**.',
         'Ý muốn của **người thứ ba** (Lan muốn mua xe) tiếng Nhật có cách nói riêng, học ở cấp sau. Đừng nói ~~ランさんは{車|くるま}がほしいです~~ như một sự thật mình biết chắc.',
       ],

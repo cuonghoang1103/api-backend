@@ -762,7 +762,7 @@ const NGU_PHAP: Lesson = {
       t: 'note',
       title: 'で hay の{中|なか}で?',
       items: [
-        'Nơi chốn, tổ chức thì chỉ cần **で**: {日本|にほん}で, クラスで, かぞくで.',
+        'Quy tắc gọn, đủ dùng ở mức này: nơi chốn, tổ chức thì chỉ cần **で**: {日本|にほん}で, クラスで, かぞくで.',
         'Một **loại** đồ vật thì thêm **の{中|なか}**: くだもの**の{中|なか}で**, スポーツ**の{中|なか}で**. Bỏ の{中|なか} vẫn nghe thấy trong lời nói.',
         'いちばん không dùng cho hai thứ. Hai thứ thì **どちら／のほうが**.',
         'Hai anh em, người lớn hơn: chỉ có hai người nên あに**のほうが**, không いちばん.',
@@ -839,7 +839,7 @@ const NGU_PHAP: Lesson = {
         '**ずっと** còn nghĩa "suốt": ずっとべんきょうしました (học suốt). Đứng trước **động từ** thì là nghĩa này.',
       ],
     },
-    { t: 'rule', formula: 'ずっと ／ {少|すこ}し ／ もっと + tính từ', vi: 'Trong câu có より thì không dùng とても.' },
+    { t: 'rule', formula: 'ずっと ／ {少|すこ}し ／ もっと + tính từ', vi: 'Ở mức này: trong câu có より thì dùng ずっと, không dùng とても.' },
     {
       t: 'note',
       title: 'Lỗi hay sai',

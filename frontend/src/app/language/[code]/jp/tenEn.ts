@@ -56,6 +56,8 @@ const TEN: Record<string, string> = {
   'b20-nghe': 'Listening: friends talking — going or not, who is talking to whom?', 'b20-noi': 'Speaking: talk to a friend, then say it again politely', 'b20-bai-tap': 'Lesson 20 exercises — translation, switching styles, sentence building, reading', 'b20-kiem-tra': 'Checkpoint test 4 (Lessons 16–20) — JLPT N5 style',
   'b21-hoi-thoai': 'Dialogue: どう おもいますか・今日は 来ないと 言って いました・あした、雨が ふると おもいますか', 'b21-tu-vung': 'Vocabulary: opinions, passing on messages, news and weather, technology and daily life, how certain you are', 'b21-ngu-phap': 'Grammar: 〜と おもいます, 〜ないと おもいます, たぶん・きっと, 「〜」と 言いました, 〜と 言って いました, 〜でしょう', 'b21-kanji': 'Kanji compounds: 本人・本名・本気・本日・一言・新人・大会・国外',
   'b21-nghe': 'Listening: who thinks what, what was the message, what will the weather be?', 'b21-noi': 'Speaking: give an opinion, pass on a message, guess the weather', 'b21-bai-tap': 'Lesson 21 exercises — translation, reporting speech, sentence building, reading',
+  'b22-hoi-thoai': 'Dialogue: わたしが すんで いる まち・あの めがねを かけて いる 人・きのう 買った かさ', 'b22-tu-vung': 'Vocabulary: where you live, clothes and spotting people, objects and memories, time and plans, describing verbs', 'b22-ngu-phap': 'Grammar: noun-modifying clauses — plain-form V + N, 〜が〜N, 〜て いる N, 〜の, V る 時間・やくそく', 'b22-kanji': 'Kanji compounds: 店長・校長・社長・駅前・山道・水道・国道・生年月日',
+  'b22-nghe': 'Listening: which person, which one, which town?', 'b22-noi': 'Speaking: describe where you live, a person, an object', 'b22-bai-tap': 'Lesson 22 exercises — translation, joining sentences, sentence building, reading',
 };
 
 export const JP_EN: KhoaEn = {

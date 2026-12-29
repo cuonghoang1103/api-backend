@@ -328,7 +328,7 @@ export const NGAY_15: Lesson[] = [
         title: 'Xong chặng 3',
         items: [
           'Bạn đã mua được đồ, so được hai thứ, xin nghỉ được một buổi và kể được việc mình làm. Đủ để nói một video nhận xét đồ hoặc mở đầu một buổi dạy.',
-          'Bạn vừa đi hết 15 ngày đã soạn. **Ngày 16 trở đi đang soạn.** Trong lúc chờ: mỗi ngày nói lại bài 75 giây một lần, đổi món đồ khác. Muốn nghe câu dài hơn thì thử **Giao tiếp Ngày 1**.',
+          '**Ngày 16** sang chặng 4: **giải thích một bước trên màn hình**. Tối nay chọn một việc bốn bước bạn hay làm trên máy, ví dụ đổi tên một tệp hay chia sẻ một thư mục.',
         ],
       },
     ],

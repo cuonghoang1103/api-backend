@@ -161,7 +161,7 @@ export const NEN_TANG = defineCourse({
   intro: INTRO,
   extras: [TRA_TU_VUNG_A0],
   links: [
-    { href: '/language/en/bac-cau', label: '🌉 Học tiếp: Bắc cầu nghe nói A1 → A2 (đang có Ngày 1–15, soạn tiếp) →' },
+    { href: '/language/en/bac-cau', label: '🌉 Học tiếp: Bắc cầu nghe nói A1 → A2 (20 ngày) →' },
     { href: '/language/en/ielts', label: '📘 Học xong: IELTS Tập 1 (mất gốc → band 4.0) →' },
     { href: '/language/en/giao-tiep', label: '💬 Học xong: Tiếng Anh giao tiếp 30 ngày (A2 → B2) →' },
     { href: '/language/en/cau-nen', label: '🔁 1000 câu nền — dịch 2 chiều, ôn lặp' },

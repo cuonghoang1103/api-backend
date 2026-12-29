@@ -7,8 +7,8 @@
  * Khuôn ngày: **listening** (nghe 0,75× rồi 1×, chép) · **conversation** (cụm câu, phát âm, thay từ) · **speaking** (câu hỏi bất ngờ,
  * tự nói, câu dùng ngay cho video và lệnh máy) · **homework**. Ngày 5 / 10 / 15 / 20: bài 4 là **review** thay homework.
  *
- * ĐANG SOẠN: mới có Ngày 1–15. Ngày chưa có tệp hiện khung "sắp có" theo `MUC_LUC`. Thêm ngày: tạo ngay/ngayN.ts, thêm `case` ở
- * ngay/index.ts, thêm tên ở tenEn.ts, chạy `npm run course:manifest`, rồi sửa câu "đang soạn" ở INTRO và ở lib/mucTieuNgonNgu.ts.
+ * Đã có đủ Ngày 1–20. Ngày nào mất tệp thì hiện khung "sắp có" theo `MUC_LUC`. Thêm ngày: tạo ngay/ngayN.ts, thêm `case` ở
+ * ngay/index.ts, thêm tên ở tenEn.ts, chạy `npm run course:manifest`, rồi sửa số ngày ở INTRO và ở lib/mucTieuNgonNgu.ts.
  *
  * TÁCH khỏi các khoá khác (cùng bộ khung `components/sach-hoc`):
  *   - `stage: 'baccau1'`, `storageKey: 'en-bac-cau'`. Đổi là MẤT tiến độ người học. Máy chủ chỉ nhận stage có trong `CAC_SACH`.
@@ -30,7 +30,7 @@ const INTRO: Lesson = {
   id: 'bc-bat-dau',
   kind: 'intro',
   title: 'Bắt đầu: từ câu đơn tới nói liền một phút',
-  goal: 'Biết khoá này dành cho ai, phần nào đã có, mỗi ngày học gì và chỉnh tốc độ nghe ở đâu.',
+  goal: 'Biết khoá này dành cho ai, lộ trình ra sao, mỗi ngày học gì và chỉnh tốc độ nghe ở đâu.',
   minutes: 5,
   blocks: [
     {
@@ -39,7 +39,7 @@ const INTRO: Lesson = {
       items: [
         'Bạn **nói được câu đơn** về mình, nhưng gặp câu hỏi bất ngờ thì khựng lại, và nghe người ta nói thường thì hụt nhiều từ.',
         'Vừa xong **Tiếng Anh từ số 0** là vào được. Học xong khoá này thì sang **Tiếng Anh giao tiếp** Ngày 1.',
-        'Lộ trình **20 ngày**, mỗi ngày **45–60 phút**. Hiện đã có **Ngày 1–15**. Ngày 16–20 **đang soạn**, trong mục lục ghi "sắp có".',
+        'Lộ trình **20 ngày**, mỗi ngày **45–60 phút**. Chia bốn chặng, hết mỗi chặng có một ngày ôn. Ngày cuối bạn nói liền **hai phút**.',
         'Mỗi ngày có vài câu dùng được ngay để **mở đầu video** hoặc **ra lệnh ngắn cho máy** bằng tiếng Anh.',
       ],
     },
@@ -171,5 +171,5 @@ export const BAC_CAU = defineCourse({
   kindHue: {},
   voice: 'us-nu',
   tutor: { name: 'Gia sư tiếng Anh', mon: 'ielts' },
-  planContext: 'Trang kế hoạch khoá Bắc cầu nghe–nói A1 → A2: dự kiến 20 ngày, 45–60 phút/ngày, hiện mới soạn Ngày 1–15. Mỗi ngày: nghe chậm rồi nghe thường, nói theo cụm và thay từ, trả lời câu hỏi bất ngờ, tự nói 30–60 giây, kiểm nhanh. Kiểm tra chặng ở Ngày 5.',
+  planContext: 'Trang kế hoạch khoá Bắc cầu nghe–nói A1 → A2: đủ 20 ngày, 45–60 phút/ngày, bốn chặng. Mỗi ngày: nghe chậm rồi nghe thường, nói theo cụm và thay từ, trả lời câu hỏi bất ngờ, tự nói 30–60 giây, kiểm nhanh. Kiểm tra chặng ở Ngày 5, 10, 15; kiểm tra cuối khoá và bài nói 2 phút ở Ngày 20.',
 });

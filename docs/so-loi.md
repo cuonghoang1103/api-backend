@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web cả trang — mùa đông: cuộn rớt vài khung dù không việc nào chạy lâu (TUYETKHUNG2912)
+- **Triệu chứng:** đo trên web thật bằng `scripts/do-muot.mjs`, máy thường: trang chủ 1,2 tới 2,0% khung dài hơn 25 ms, /language 1,2 tới 2,7%; tắt hiệu ứng thì còn 0,2%. Việc dài nhất ở luồng chính chỉ 4,6 ms.
+- **Nguyên nhân:** `chuDeMua/v2/tuyetRoi.ts` giao hẳn canvas của trang cho luồng phụ (`transferControlToOffscreen`). Chỉ cần có một canvas như vậy là trang rớt khung lúc cuộn, kể cả khi luồng phụ đang nghỉ và canvas đang giấu.
+- **Cách sửa (commit cùng mục này):** luồng phụ vẽ vào canvas riêng rồi gửi từng tấm ảnh về, trang treo lên bằng `bitmaprenderer`; còn hai tấm chưa treo thì nghỉ một nhịp. Hình tuyết giữ nguyên.
+- **Ảnh hưởng:** mọi trang có tuyết. Thử cách mới ngay trên trang thật: / còn 0,1%, /language 0,2%; CPU chậm 4 lần từ 1,3% còn 0,1%; điện thoại giả lập từ 0,4% còn 0%.
+- **Bài học:** giấu bằng CSS không đỡ thì đừng kết luận "không phải tuyết" hay đổ cho máy bận; phải thử bỏ hẳn từng phần mã. Và kiểm lại điều kiện thử: chọn "Mặc định" vẫn có tuyết khi quản trị bật chủ đề chung.
+
 ### 29/12/2026 — Web — bản mới đã chạy thật nhưng mã không lên được GitHub (KIEMTHU2912)
 - **Triệu chứng:** đưa bản e65c493c3 lên xong, bước kiểm cuối báo hỏng `frontend tsc` và `npm test`, nên không đẩy lên nhánh chính. Web vẫn chạy bình thường.
 - **Nguyên nhân:** `phanUng.test.ts` của giao diện import tĩnh `userPreferences.service` của máy chủ, tệp đó kéo theo Prisma, zod, express. Máy có sẵn node_modules thì không thấy lỗi, cây sạch thì đỏ.

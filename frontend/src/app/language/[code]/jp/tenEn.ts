@@ -36,6 +36,8 @@ const TEN: Record<string, string> = {
   'b10-nghe': 'Listening: where is it, what is there, who is there?', 'b10-noi': 'Speaking: your room and your neighbourhood', 'b10-bai-tap': 'Lesson 10 exercises — translation, choosing the verb and particle, sentence building, reading', 'b10-kiem-tra': 'Checkpoint test 2 (Lessons 6–10) — JLPT N5 style',
   'b11-hoi-thoai': 'Dialogue: きってを 五まい ください・ごかぞくは 何人ですか', 'b11-tu-vung': 'Vocabulary: counters, food and things to count, lengths of time', 'b11-ngu-phap': 'Grammar: 〜つ, 〜人, 〜まい・〜だい・〜本, N を [number] V, lengths of time, 一日に 〜かい, 〜だけ', 'b11-kanji': 'Kanji: 一・二・三・四・五・六・七・八・九・十',
   'b11-nghe': 'Listening: how many, how many people, how long?', 'b11-noi': 'Speaking: shopping by quantity, your family and your time', 'b11-bai-tap': 'Lesson 11 exercises — translation, choosing the counter, sentence building, reading',
+  'b12-hoi-thoai': 'Dialogue: りょこうは どうでしたか・どちらが はやいですか・いつが いちばん すきですか', 'b12-tu-vung': 'Vocabulary: seasons and weather, new adjectives, trips, food, comparing words', 'b12-ngu-phap': 'Grammar: 〜でした, 〜かったです, どうでしたか, A は B より, どちらが, 〜のほうが, いちばん', 'b12-kanji': 'Kanji: 空・白・気・元・天・雨・週',
+  'b12-nghe': 'Listening: how was it, which one, which is the best?', 'b12-noi': 'Speaking: a past trip, comparing two places, your favourites', 'b12-bai-tap': 'Lesson 12 exercises — translation, past forms, comparing, reading',
 };
 
 export const JP_EN: KhoaEn = {

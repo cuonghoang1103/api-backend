@@ -3,7 +3,7 @@
  *
  * Phạm vi: từ Bài 1–13 + 天气, 怎么样, 雨, 下雨, 风, 高, 白天, 穿, 出去, 多 (trước động từ), 别, 真的.
  * Từ ngoài HSK 1 ghi "(từ mở rộng)": 雪, 下雪, 刮风, 晴天, 阴天, 太阳, 度, 零下, 低, 暖和, 凉快, 春天, 夏天, 秋天, 冬天, 大衣, 雨伞, 带.
- * 怎么样 chỉ dùng để hỏi tình trạng (天气怎么样); các cách dùng khác học ở Bài 18. 少 shǎo (ít, hiếm khi) có chú trong câu.
+ * 怎么样 chỉ dùng để hỏi tình trạng (天气怎么样); các cách dùng khác học ở Bài 17 và 18. 少 shǎo (ít, hiếm khi) có chú trong câu.
  * Chưa dùng 比 (so sánh), 了 việc đã xong (Bài 15), 在…呢 (Bài 16), 一起/吧 (Bài 17), 有点儿 (Bài 18).
  *
  * Quy ước pinyin như Bài 0–13. 下雨 xià yǔ, 下雪 xià xuě, 刮风 guā fēng viết rời; 暖和 nuǎnhuo, 凉快 liángkuai nhẹ thanh cuối.
@@ -85,7 +85,7 @@ const HOI_THOAI: Lesson = {
       title: 'Để ý trong tình huống 1',
       items: [
         '**今天很冷 jīntiān hěn lěng**: tính từ làm vị ngữ, phía trước có **很**, không có 是. Chữ 很 ở đây gần như chỉ để câu nghe tròn, không hẳn là "rất".',
-        '**天气怎么样？ Tiānqì zěnmeyàng?** 怎么样 = thế nào, ra sao. Bài này học trong câu hỏi thời tiết, các cách dùng khác học ở Bài 18.',
+        '**天气怎么样？ Tiānqì zěnmeyàng?** 怎么样 = thế nào, ra sao. Bài này học trong câu hỏi thời tiết, các cách dùng khác học ở Bài 17 và 18.',
         '**两度 liǎng dù**: hai độ dùng **两**. Số lớn hơn đọc như thường: 十二度, 二十二度.',
         '**太冷了！ Tài lěng le!** 太 … 了 ôm lấy tính từ. **不太冷 bú tài lěng** thì bỏ 了.',
         '**零下二十度 língxià èrshí dù** = âm hai mươi độ (dưới số không).',

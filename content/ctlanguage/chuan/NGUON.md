@@ -40,6 +40,8 @@ Mã băm (sha256, 16 ký tự đầu) ghi cạnh từng tệp gốc để kiểm
 - Chỉ lấy trường `jlpt_new`. Cấp này lấy từ danh sách của Jonathan Waller (tanos.co.uk, **CC BY**, ghi công như trên).
   **Không** lấy trường KANJIDIC (CC BY-SA 4.0) hay WaniKani (`wk_*`, nội dung độc quyền).
 - N5 79 · N4 166 · N3 367 · N2 367 · N1 1.232 (tổng 2.211).
+- Danh sách này sót chữ 分 (có trong mọi giáo trình sơ cấp). Trang `/language/ja/hanzi` giữ 分 ở N5; tệp ở đây để nguyên như nguồn.
+  Cấp sai trong CSDL sửa bằng `scripts/sua-cap-chu-han.mjs` (29/12/2026).
 
 ## en/ngsl.json — New General Service List 1.2
 

@@ -1,0 +1,381 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-1-3-cay-thu-muc",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-1-3-cay-thu-muc"
+  },
+  "exercises": [
+    {
+      "title": "1.3-1 The port after a restart",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 3,
+      "points": 10,
+      "concepts": [
+        "/etc",
+        "/var/log",
+        "/home"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "linux",
+        "bash",
+        "shell"
+      ],
+      "problemHtml": "<p>Atlas listens on the wrong port after a restart. The administrator set the port in a text file for the whole Linux machine. From the root of the practice tree you find three files with the same name. You need the setting itself.</p><pre>$ ls etc/atlas\nport.txt</pre><pre>$ ls var/log/atlas\nport.txt</pre><pre>$ ls home/an/atlas\nport.txt</pre><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Atlas nghe sai cổng sau khi khởi động lại. Quản trị viên đặt cổng trong file văn bản dùng chung cho cả máy Linux. Từ gốc cây mẫu bạn tìm thấy ba file cùng tên. Bạn cần tìm chính thiết lập đó.</p><pre>$ ls etc/atlas\nport.txt</pre><pre>$ ls var/log/atlas\nport.txt</pre><pre>$ ls home/an/atlas\nport.txt</pre><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": "Atlas listens on the wrong port after a restart. The administrator set the port in a text file for the whole Linux machine. From the root of the practice tree you find three files with the same name. You need the setting itself.|||Atlas nghe sai cổng sau khi khởi động lại. Quản trị viên đặt cổng trong file văn bản dùng chung cho cả máy Linux. Từ gốc cây mẫu bạn tìm thấy ba file cùng tên. Bạn cần tìm chính thiết lập đó.",
+      "outputSpec": "One choice that fits the situation.|||Một phương án phù hợp với tình huống.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Who chose the port?|||Ai chọn số cổng?",
+        "Separate the setting from the events the service records.|||Phân biệt thiết lập với các sự kiện dịch vụ ghi lại.",
+        "Look for the branch for machine-wide configuration.|||Tìm nhánh chứa cấu hình chung cho cả máy."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.3-1 The port after a restart\n\nAnswer in the answer panel (no code needed).\n\n1. Where would you look first for the setting?Bạn sẽ tìm thiết lập đó ở đâu trước?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.3-1 The port after a restart — answer key\n\n1. Where would you look first for the setting?Bạn sẽ tìm thiết lập đó ở đâu trước?\n   Answer: a) /etc/atlas/port.txt\n   /etc/atlas/port.txt fits a setting an administrator maintains for the whole machine. The value can be there before the service handles any requests. /var/log/atlas is a good place to check what happened at startup. A log can report the port without being the source of the setting. /home/an/atlas belongs to An’s personal tree. The request concerns the whole machine.VI: /etc/atlas/port.txt phù hợp với thiết lập do quản trị viên quản lý cho cả máy. Giá trị có thể đã ở đó từ trước khi dịch vụ nhận yêu cầu đầu tiên. /var/log/atlas giúp kiểm tra chuyện gì xảy ra khi khởi động. Log có thể ghi số cổng đã dùng nhưng không phải nơi đặt cấu hình. /home/an/atlas thuộc cây thư mục riêng của An. Yêu cầu ở đây áp dụng cho cả máy.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>a)</b> <code>/etc/atlas/port.txt</code></p><p>/etc/atlas/port.txt fits a setting an administrator maintains for the whole machine. The value can be there before the service handles any requests. /var/log/atlas is a good place to check what happened at startup. A log can report the port without being the source of the setting. /home/an/atlas belongs to An’s personal tree. The request concerns the whole machine.</p><p><i>VI: /etc/atlas/port.txt phù hợp với thiết lập do quản trị viên quản lý cho cả máy. Giá trị có thể đã ở đó từ trước khi dịch vụ nhận yêu cầu đầu tiên. /var/log/atlas giúp kiểm tra chuyện gì xảy ra khi khởi động. Log có thể ghi số cổng đã dùng nhưng không phải nơi đặt cấu hình. /home/an/atlas thuộc cây thư mục riêng của An. Yêu cầu ở đây áp dụng cho cả máy.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Where would you look first for the setting?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bạn sẽ tìm thiết lập đó ở đâu trước?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>/etc/atlas/port.txt</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>/var/log/atlas/port.txt</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>/home/an/atlas/port.txt</code>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>/etc/atlas/port.txt fits a setting an administrator maintains for the whole machine. The value can be there before the service handles any requests. /var/log/atlas is a good place to check what happened at startup. A log can report the port without being the source of the setting. /home/an/atlas belongs to An’s personal tree. The request concerns the whole machine.</p><p><i>VI: /etc/atlas/port.txt phù hợp với thiết lập do quản trị viên quản lý cho cả máy. Giá trị có thể đã ở đó từ trước khi dịch vụ nhận yêu cầu đầu tiên. /var/log/atlas giúp kiểm tra chuyện gì xảy ra khi khởi động. Log có thể ghi số cổng đã dùng nhưng không phải nơi đặt cấu hình. /home/an/atlas thuộc cây thư mục riêng của An. Yêu cầu ở đây áp dụng cho cả máy.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "/var/log/atlas is a good place to check what happened at startup. A log can report the port without being the source of the setting.|||/var/log/atlas giúp kiểm tra chuyện gì xảy ra khi khởi động. Log có thể ghi số cổng đã dùng nhưng không phải nơi đặt cấu hình."
+        },
+        {
+          "loi": "/home/an/atlas belongs to An’s personal tree. The request concerns the whole machine.|||/home/an/atlas thuộc cây thư mục riêng của An. Yêu cầu ở đây áp dụng cho cả máy."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "1.3-2 A log and a database",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "/var",
+        "logs",
+        "persistent data"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "linux",
+        "bash",
+        "shell"
+      ],
+      "problemHtml": "<p>A library service keeps a record of failed checkouts and a database of current loans. Both grow during the day. You are at the top of a practice copy of the Linux tree. Each of the two folders below contains a directory called books.</p><pre>$ ls var/log\nbooks</pre><pre>$ ls var/lib\nbooks</pre><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dịch vụ thư viện ghi lại các lần mượn thất bại và giữ cơ sở dữ liệu những lượt mượn đang mở. Cả hai đều lớn dần trong ngày. Bạn đứng ở gốc cây Linux mẫu. Mỗi thư mục dưới đây đều có một thư mục books.</p><pre>$ ls var/log\nbooks</pre><pre>$ ls var/lib\nbooks</pre><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": "A library service keeps a record of failed checkouts and a database of current loans. Both grow during the day. You are at the top of a practice copy of the Linux tree. Each of the two folders below contains a directory called books.|||Dịch vụ thư viện ghi lại các lần mượn thất bại và giữ cơ sở dữ liệu những lượt mượn đang mở. Cả hai đều lớn dần trong ngày. Bạn đứng ở gốc cây Linux mẫu. Mỗi thư mục dưới đây đều có một thư mục books.",
+      "outputSpec": "One choice that fits the situation.|||Một phương án phù hợp với tình huống.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Both names end in books. Compare the middle components.|||Cả hai tên đều kết thúc bằng books. So thành phần ở giữa.",
+        "The service updates its loan records whenever a book goes out or comes back.|||Dịch vụ cập nhật dữ liệu mỗi lần có người mượn hoặc trả sách.",
+        "Look for the branch that holds application data under /var.|||Tìm nhánh chứa dữ liệu ứng dụng bên dưới /var."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.3-2 A log and a database\n\nAnswer in the answer panel (no code needed).\n\n1. Which path would you check for the loan database?Bạn sẽ kiểm tra đường dẫn nào để tìm cơ sở dữ liệu lượt mượn?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.3-2 A log and a database — answer key\n\n1. Which path would you check for the loan database?Bạn sẽ kiểm tra đường dẫn nào để tìm cơ sở dữ liệu lượt mượn?\n   Answer: b) /var/lib/books\n   /var/lib/books is the usual location for the service’s changing data. A loan stays in the database until the service updates it. /var/log/books holds the history of events such as failed checkouts. Those entries serve a different purpose from the current loan records. /etc/books would hold configuration such as the loan period. The list of current borrowers changes during normal use.VI: /var/lib/books là nơi thường đặt dữ liệu thay đổi của dịch vụ. Một lượt mượn nằm trong cơ sở dữ liệu cho tới khi dịch vụ cập nhật nó. /var/log/books giữ lịch sử sự kiện như các lần mượn thất bại. Các dòng log này có mục đích khác với dữ liệu lượt mượn đang mở. /etc/books có thể chứa cấu hình như thời hạn mượn. Danh sách người đang mượn thay đổi khi dịch vụ hoạt động.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>b)</b> <code>/var/lib/books</code></p><p>/var/lib/books is the usual location for the service’s changing data. A loan stays in the database until the service updates it. /var/log/books holds the history of events such as failed checkouts. Those entries serve a different purpose from the current loan records. /etc/books would hold configuration such as the loan period. The list of current borrowers changes during normal use.</p><p><i>VI: /var/lib/books là nơi thường đặt dữ liệu thay đổi của dịch vụ. Một lượt mượn nằm trong cơ sở dữ liệu cho tới khi dịch vụ cập nhật nó. /var/log/books giữ lịch sử sự kiện như các lần mượn thất bại. Các dòng log này có mục đích khác với dữ liệu lượt mượn đang mở. /etc/books có thể chứa cấu hình như thời hạn mượn. Danh sách người đang mượn thay đổi khi dịch vụ hoạt động.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Which path would you check for the loan database?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bạn sẽ kiểm tra đường dẫn nào để tìm cơ sở dữ liệu lượt mượn?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>/var/log/books</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>/var/lib/books</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>/etc/books</code>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>/var/lib/books is the usual location for the service’s changing data. A loan stays in the database until the service updates it. /var/log/books holds the history of events such as failed checkouts. Those entries serve a different purpose from the current loan records. /etc/books would hold configuration such as the loan period. The list of current borrowers changes during normal use.</p><p><i>VI: /var/lib/books là nơi thường đặt dữ liệu thay đổi của dịch vụ. Một lượt mượn nằm trong cơ sở dữ liệu cho tới khi dịch vụ cập nhật nó. /var/log/books giữ lịch sử sự kiện như các lần mượn thất bại. Các dòng log này có mục đích khác với dữ liệu lượt mượn đang mở. /etc/books có thể chứa cấu hình như thời hạn mượn. Danh sách người đang mượn thay đổi khi dịch vụ hoạt động.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "/var/log/books holds the history of events such as failed checkouts. Those entries serve a different purpose from the current loan records.|||/var/log/books giữ lịch sử sự kiện như các lần mượn thất bại. Các dòng log này có mục đích khác với dữ liệu lượt mượn đang mở."
+        },
+        {
+          "loi": "/etc/books would hold configuration such as the loan period. The list of current borrowers changes during normal use.|||/etc/books có thể chứa cấu hình như thời hạn mượn. Danh sách người đang mượn thay đổi khi dịch vụ hoạt động."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "1.3-3 The next boot",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 6,
+      "points": 20,
+      "concepts": [
+        "/run",
+        "/tmp",
+        "/var/tmp"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "linux",
+        "bash",
+        "shell"
+      ],
+      "problemHtml": "<p>A conversion job leaves an unfinished result on a Linux lab machine. You can recreate it later, but you want to resume after tomorrow’s reboot. Choose a temporary location intended to survive a reboot.</p><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một công việc chuyển đổi dữ liệu để lại kết quả dở dang trên máy Linux thực hành. Bạn có thể làm lại sau này nhưng muốn tiếp tục sau lần khởi động lại ngày mai. Hãy chọn nơi lưu tạm được thiết kế để dùng qua lần khởi động lại.</p><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": "A conversion job leaves an unfinished result on a Linux lab machine. You can recreate it later, but you want to resume after tomorrow’s reboot. Choose a temporary location intended to survive a reboot.|||Một công việc chuyển đổi dữ liệu để lại kết quả dở dang trên máy Linux thực hành. Bạn có thể làm lại sau này nhưng muốn tiếp tục sau lần khởi động lại ngày mai. Hãy chọn nơi lưu tạm được thiết kế để dùng qua lần khởi động lại.",
+      "outputSpec": "One choice that fits the situation.|||Một phương án phù hợp với tình huống.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "The result is temporary, but you need it across two boots.|||Kết quả chỉ dùng tạm nhưng bạn cần nó qua hai lần khởi động máy.",
+        "Rule out the directory for state since the current boot.|||Loại thư mục dành cho trạng thái từ lần khởi động hiện tại.",
+        "Compare the two paths that end in tmp.|||So hai đường dẫn kết thúc bằng tmp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.3-3 The next boot\n\nAnswer in the answer panel (no code needed).\n\n1. Where would you save the unfinished result?Bạn sẽ lưu kết quả dở dang ở đâu?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.3-3 The next boot — answer key\n\n1. Where would you save the unfinished result?Bạn sẽ lưu kết quả dở dang ở đâu?\n   Answer: b) /var/tmp\n   /var/tmp is intended for temporary files that need to survive a reboot. It can still be cleaned up later. /tmp can be cleared during a reboot, so you could lose the unfinished result. /run holds state for the current boot, such as process IDs. A new boot starts that state afresh.VI: /var/tmp dành cho file tạm cần tồn tại qua lần khởi động lại. Hệ thống vẫn có thể dọn file này về sau. /tmp có thể bị dọn khi khởi động lại, khiến bạn mất kết quả đang làm dở. /run giữ trạng thái của lần khởi động hiện tại, chẳng hạn mã tiến trình. Lần khởi động mới tạo lại trạng thái đó từ đầu.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>b)</b> <code>/var/tmp</code></p><p>/var/tmp is intended for temporary files that need to survive a reboot. It can still be cleaned up later. /tmp can be cleared during a reboot, so you could lose the unfinished result. /run holds state for the current boot, such as process IDs. A new boot starts that state afresh.</p><p><i>VI: /var/tmp dành cho file tạm cần tồn tại qua lần khởi động lại. Hệ thống vẫn có thể dọn file này về sau. /tmp có thể bị dọn khi khởi động lại, khiến bạn mất kết quả đang làm dở. /run giữ trạng thái của lần khởi động hiện tại, chẳng hạn mã tiến trình. Lần khởi động mới tạo lại trạng thái đó từ đầu.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Where would you save the unfinished result?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bạn sẽ lưu kết quả dở dang ở đâu?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>/run</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>/var/tmp</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>/tmp</code>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>/var/tmp is intended for temporary files that need to survive a reboot. It can still be cleaned up later. /tmp can be cleared during a reboot, so you could lose the unfinished result. /run holds state for the current boot, such as process IDs. A new boot starts that state afresh.</p><p><i>VI: /var/tmp dành cho file tạm cần tồn tại qua lần khởi động lại. Hệ thống vẫn có thể dọn file này về sau. /tmp có thể bị dọn khi khởi động lại, khiến bạn mất kết quả đang làm dở. /run giữ trạng thái của lần khởi động hiện tại, chẳng hạn mã tiến trình. Lần khởi động mới tạo lại trạng thái đó từ đầu.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "/tmp can be cleared during a reboot, so you could lose the unfinished result.|||/tmp có thể bị dọn khi khởi động lại, khiến bạn mất kết quả đang làm dở."
+        },
+        {
+          "loi": "/run holds state for the current boot, such as process IDs. A new boot starts that state afresh.|||/run giữ trạng thái của lần khởi động hiện tại, chẳng hạn mã tiến trình. Lần khởi động mới tạo lại trạng thái đó từ đầu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "1.3-4 Two copies of a command",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 8,
+      "points": 30,
+      "concepts": [
+        "/usr/local/bin",
+        "/usr/bin",
+        "relative paths"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "linux",
+        "bash",
+        "shell"
+      ],
+      "problemHtml": "<p>A package provides check in /usr/bin. Your team installed its own script of the same name in /usr/local/bin. In the practice tree, bin at the root links to usr/bin. You are standing in usr/bin. List the team script by its relative path without changing directories.</p><pre>$ ls\ncheck</pre><pre>$ ls ../local/bin\ncheck</pre><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một gói phần mềm cung cấp check trong /usr/bin. Nhóm bạn tự cài script cùng tên vào /usr/local/bin. Trong cây mẫu, bin ở gốc là liên kết tới usr/bin. Bạn đang đứng ở usr/bin. Hãy liệt kê script của nhóm bằng đường dẫn tương đối mà vẫn đứng nguyên chỗ.</p><pre>$ ls\ncheck</pre><pre>$ ls ../local/bin\ncheck</pre><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": "A package provides check in /usr/bin. Your team installed its own script of the same name in /usr/local/bin. In the practice tree, bin at the root links to usr/bin. You are standing in usr/bin. List the team script by its relative path without changing directories.|||Một gói phần mềm cung cấp check trong /usr/bin. Nhóm bạn tự cài script cùng tên vào /usr/local/bin. Trong cây mẫu, bin ở gốc là liên kết tới usr/bin. Bạn đang đứng ở usr/bin. Hãy liệt kê script của nhóm bằng đường dẫn tương đối mà vẫn đứng nguyên chỗ.",
+      "outputSpec": "One choice that fits the situation.|||Một phương án phù hợp với tình huống.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Find the common parent of usr/bin and usr/local/bin.|||Tìm thư mục cha chung của usr/bin và usr/local/bin.",
+        "One .. takes you from usr/bin to usr.|||Một .. đưa bạn từ usr/bin lên usr.",
+        "From usr, follow local, then bin, then check.|||Từ usr, đi qua local, rồi bin, rồi đến check."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.3-4 Two copies of a command\n\nAnswer in the answer panel (no code needed).\n\n1. Which path reaches the script in usr/local/bin?Đường dẫn nào tới script trong usr/local/bin?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.3-4 Two copies of a command — answer key\n\n1. Which path reaches the script in usr/local/bin?Đường dẫn nào tới script trong usr/local/bin?\n   Answer: d) ls ../local/bin/check\n   ls ../local/bin/check goes up to usr and then down into local/bin. That is the branch for the team’s manually installed script. ls ./check names the packaged copy in the current usr/bin directory. ls ../../bin/check goes up to the root of the tree. Here bin is a link to usr/bin, so this reaches the packaged copy again. ls ./local/bin/check looks for local inside usr/bin. The local directory is beside bin under usr.VI: ls ../local/bin/check lên usr rồi đi xuống local/bin. Đây là nhánh chứa script nhóm tự cài. ls ./check chỉ bản do gói phần mềm cung cấp trong usr/bin hiện tại. ls ../../bin/check lên gốc cây. Ở đây bin là liên kết tới usr/bin, nên bạn lại gặp bản do gói phần mềm cung cấp. ls ./local/bin/check tìm local bên trong usr/bin. Thư mục local nằm cạnh bin dưới usr.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>d)</b> <code>ls ../local/bin/check</code></p><p>ls ../local/bin/check goes up to usr and then down into local/bin. That is the branch for the team’s manually installed script. ls ./check names the packaged copy in the current usr/bin directory. ls ../../bin/check goes up to the root of the tree. Here bin is a link to usr/bin, so this reaches the packaged copy again. ls ./local/bin/check looks for local inside usr/bin. The local directory is beside bin under usr.</p><p><i>VI: ls ../local/bin/check lên usr rồi đi xuống local/bin. Đây là nhánh chứa script nhóm tự cài. ls ./check chỉ bản do gói phần mềm cung cấp trong usr/bin hiện tại. ls ../../bin/check lên gốc cây. Ở đây bin là liên kết tới usr/bin, nên bạn lại gặp bản do gói phần mềm cung cấp. ls ./local/bin/check tìm local bên trong usr/bin. Thư mục local nằm cạnh bin dưới usr.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Which path reaches the script in usr/local/bin?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đường dẫn nào tới script trong usr/local/bin?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>ls ./local/bin/check</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>ls ./check</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>ls ../../bin/check</code>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<code>ls ../local/bin/check</code>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>ls ../local/bin/check goes up to usr and then down into local/bin. That is the branch for the team’s manually installed script. ls ./check names the packaged copy in the current usr/bin directory. ls ../../bin/check goes up to the root of the tree. Here bin is a link to usr/bin, so this reaches the packaged copy again. ls ./local/bin/check looks for local inside usr/bin. The local directory is beside bin under usr.</p><p><i>VI: ls ../local/bin/check lên usr rồi đi xuống local/bin. Đây là nhánh chứa script nhóm tự cài. ls ./check chỉ bản do gói phần mềm cung cấp trong usr/bin hiện tại. ls ../../bin/check lên gốc cây. Ở đây bin là liên kết tới usr/bin, nên bạn lại gặp bản do gói phần mềm cung cấp. ls ./local/bin/check tìm local bên trong usr/bin. Thư mục local nằm cạnh bin dưới usr.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "ls ./check names the packaged copy in the current usr/bin directory.|||ls ./check chỉ bản do gói phần mềm cung cấp trong usr/bin hiện tại."
+        },
+        {
+          "loi": "ls ../../bin/check goes up to the root of the tree. Here bin is a link to usr/bin, so this reaches the packaged copy again.|||ls ../../bin/check lên gốc cây. Ở đây bin là liên kết tới usr/bin, nên bạn lại gặp bản do gói phần mềm cung cấp."
+        },
+        {
+          "loi": "ls ./local/bin/check looks for local inside usr/bin. The local directory is beside bin under usr.|||ls ./local/bin/check tìm local bên trong usr/bin. Thư mục local nằm cạnh bin dưới usr."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

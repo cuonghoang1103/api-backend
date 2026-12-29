@@ -1,0 +1,138 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Bật bit dính cho thư mục ảnh tạm",
+   "TEN_EN": "Enable the sticky bit on a shared temporary image folder",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Thư mục `anh-tam` hiện có quyền `777` (`drwxrwxrwx`) để mọi người cùng tải ảnh nháp lên, nhưng ai cũng có thể xoá ảnh của người khác.\n\nHãy dùng **một lệnh `chmod`** để bật bit dính (sticky bit) cho thư mục `anh-tam`, sao cho ai cũng vẫn tạo được tệp bên trong nhưng chỉ xoá được tệp của chính mình (`drwxrwxrwt`). Không xoá các tệp ảnh đang có trong `anh-tam`.",
+   "DE_EN": "The `anh-tam` directory currently has `777` (`drwxrwxrwx`) permissions so everyone can upload draft images, which also lets anyone delete other people's files.\n\nUse **one `chmod` command** to enable the sticky bit on `anh-tam` so everyone can still create files inside while only deleting their own (`drwxrwxrwt`). Do not remove the existing image files inside `anh-tam`.",
+   "GOI_Y1": "Chữ số thứ tư cho bit dính (sticky bit) là `1`, hoặc dùng dạng ký hiệu `+t`.",
+   "GOI_Y2": "Kiểm tra lại bằng `ls -ld anh-tam`: 10 ký tự đầu cần là `drwxrwxrwt` (chữ `t` thường ở cuối).",
+   "CHUAN_BI": "mkdir -p anh-tam\ntouch anh-tam/banner.jpg anh-tam/avatar.png\nchmod 644 anh-tam/banner.jpg anh-tam/avatar.png\nchmod 777 anh-tam",
+   "KIEM": "loi=0\nif [ ! -d anh-tam ]; then\n  echo \"Không tìm thấy thư mục anh-tam.\"\n  exit 1\nfi\nquyen=$(ls -ld anh-tam | awk '{print substr($1, 1, 10)}')\nif [ \"$quyen\" != \"drwxrwxrwt\" ]; then\n  echo \"Quyền của anh-tam chưa đúng yêu cầu (hiện tại: $quyen).\"\n  loi=1\nfi\nif [ ! -f anh-tam/banner.jpg ] || [ ! -f anh-tam/avatar.png ]; then\n  echo \"Các tệp ảnh gốc trong anh-tam không được bị xoá.\"\n  loi=1\nfi\nexit $loi",
+   "LOI_GIAI": "# Bật bit dính (1) cùng quyền 777 để giữ quyền ghi cho mọi người nhưng chặn xoá tệp của người khác\nchmod 1777 anh-tam",
+   "SAI": "# Nhầm chữ số 2 (setgid) thay vì 1 (sticky)\nchmod 2777 anh-tam",
+   "GIAI_THICH": "Chữ số thứ tư `1` đặt bit dính (sticky bit) lên thư mục, hiển thị bằng chữ `t` ở cuối chuỗi quyền (`drwxrwxrwt`). Có thể viết `chmod 1777 anh-tam` hoặc `chmod +t anh-tam` (vì thư mục đã có sẵn quyền `777`). Lỗi hay gặp là nhầm số `2` (setgid) với `1` (sticky), hoặc để thiếu quyền `x` cho `other` khiến chữ `t` biến thành `T` hoa."
+  },
+  {
+   "TEN_VI": "Bật setgid cho thư mục dùng chung của nhóm LabFlow",
+   "TEN_EN": "Enable setgid on the shared LabFlow team directory",
+   "KHO": "EASY",
+   "MAC": "khong",
+   "DE_VI": "Nhóm đồ án LabFlow đang dùng chung thư mục `labflow-chung` (hiện có quyền `755`). Bạn cần bật quyền ghi cho nhóm và bật bit `setgid` để tệp mới tạo bên trong thừa kế đúng nhóm của thư mục.\n\nHãy dùng **một lệnh `chmod`** để đổi quyền `labflow-chung` thành `drwxrwsr-x`. Không xoá tệp `labflow-chung/README.md`.",
+   "DE_EN": "The LabFlow project team shares the `labflow-chung` directory (currently `755`). You need to grant group write permission and enable the `setgid` bit so new files inherit the directory's group.\n\nUse **one `chmod` command** to set `labflow-chung` to `drwxrwsr-x`. Do not delete `labflow-chung/README.md`.",
+   "GOI_Y1": "Chữ số thứ tư cho `setgid` là `2`; quyền đọc, ghi, vào thư mục cho chủ và nhóm, còn người khác chỉ đọc và vào là `775`.",
+   "GOI_Y2": "Gõ `chmod 2775 labflow-chung` (hoặc `chmod g+ws labflow-chung`) rồi kiểm tra lại với `ls -ld labflow-chung`.",
+   "CHUAN_BI": "mkdir -p labflow-chung\ntouch labflow-chung/README.md\nchmod 644 labflow-chung/README.md\nchmod 755 labflow-chung",
+   "KIEM": "loi=0\nif [ ! -d labflow-chung ]; then\n  echo \"Không tìm thấy thư mục labflow-chung.\"\n  exit 1\nfi\nquyen=$(ls -ld labflow-chung | awk '{print substr($1, 1, 10)}')\nif [ \"$quyen\" != \"drwxrwsr-x\" ]; then\n  echo \"Quyền của labflow-chung chưa đúng yêu cầu (hiện tại: $quyen).\"\n  loi=1\nfi\nif [ ! -f labflow-chung/README.md ]; then\n  echo \"Tệp labflow-chung/README.md không được bị xoá.\"\n  loi=1\nfi\nexit $loi",
+   "LOI_GIAI": "# Bật bit setgid (2) cùng quyền 775 cho thư mục dùng chung\nchmod 2775 labflow-chung",
+   "SAI": "# Chỉ cấp quyền ghi cho nhóm mà quên chữ số thứ tư (setgid)\nchmod 775 labflow-chung",
+   "GIAI_THICH": "Chữ số `2` ở đầu trong `chmod 2775` bật bit `setgid` lên thư mục, hiện chữ `s` ở vị trí quyền thực thi của nhóm (`drwxrwsr-x`). Lỗi phổ biến là chỉ gõ `chmod 775`: nhóm ghi được nhưng tệp mới tạo ra không thừa kế nhóm của thư mục trên Linux."
+  },
+  {
+   "TEN_VI": "Rà soát tệp setuid trong cây thư mục máy chủ web",
+   "TEN_EN": "Audit setuid files in a web server directory tree",
+   "KHO": "MEDIUM",
+   "MAC": "khong",
+   "DE_VI": "Bạn vừa tiếp quản bản sao thư mục `may-chu` của một máy chủ web và cần rà soát mọi **tệp thường** đang bật bit `setuid` (kể cả tệp bật `setuid` nhưng thiếu quyền `x`, hiển thị chữ `S` hoa).\n\nHãy dùng `find` kết hợp `sort` để ghi danh sách đường dẫn các tệp đó vào `ket-qua.txt`, mỗi dòng một đường dẫn bắt đầu bằng `may-chu/...` và sắp xếp tăng dần theo thứ tự từ điển.\n\nVí dụ định dạng `ket-qua.txt`:\n\n```\nmay-chu/thu-muc/tep-a\nmay-chu/thu-muc/tep-b\n```",
+   "DE_EN": "You just inherited a copy of a web server's `may-chu` directory and need to audit every **regular file** that has the `setuid` bit set (including files that have `setuid` without execute permission, shown as uppercase `S`).\n\nUse `find` and `sort` to write the matching file paths to `ket-qua.txt`, one path per line starting with `may-chu/...`, sorted in ascending alphabetical order.\n\nExample format for `ket-qua.txt`:\n\n```\nmay-chu/thu-muc/tep-a\nmay-chu/thu-muc/tep-b\n```",
+   "GOI_Y1": "Dùng `-perm -4000` (có dấu `-` phía trước `4000`) để tìm mọi tệp có bật bit `setuid`, bất kể các bit `rwx` khác là gì.",
+   "GOI_Y2": "Kết hợp thêm `-type f` để loại bỏ thư mục, rồi nối ống dẫn sang `sort` và chuyển hướng vào `ket-qua.txt`.",
+   "CHUAN_BI": "mkdir -p may-chu/app may-chu/bin may-chu/tmp may-chu/cache may-chu/upload\ntouch may-chu/bin/doi-mat-khau may-chu/bin/gui-thu may-chu/tmp/shell-la may-chu/app/luu-log may-chu/app/chay.sh\nchmod 4755 may-chu/bin/doi-mat-khau\nchmod 2755 may-chu/bin/gui-thu\nchmod 4755 may-chu/tmp/shell-la\nchmod 4644 may-chu/app/luu-log\nchmod 755 may-chu/app/chay.sh\nchmod 4755 may-chu/cache\nchmod 1777 may-chu/upload",
+   "KIEM": "if [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nmong_doi=$(printf '%s\\n' \\\n  \"may-chu/app/luu-log\" \\\n  \"may-chu/bin/doi-mat-khau\" \\\n  \"may-chu/tmp/shell-la\")\nthuc_te=$(cat ket-qua.txt)\nif [ \"$thuc_te\" != \"$mong_doi\" ]; then\n  so_dong=$(wc -l < ket-qua.txt | tr -d ' ')\n  if [ \"$so_dong\" -lt 3 ]; then\n    echo \"Danh sách trong ket-qua.txt bị thiếu tệp có bit setuid (hãy kiểm tra lại điều kiện -perm).\"\n  elif [ \"$so_dong\" -gt 3 ]; then\n    echo \"Danh sách trong ket-qua.txt có mục không phải tệp thường mang bit setuid.\"\n  else\n    echo \"Nội dung hoặc thứ tự sắp xếp trong ket-qua.txt chưa đúng.\"\n  fi\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Dùng -perm -4000 để bắt mọi tệp thường có bật bit setuid (cả 4755 lẫn 4644), lọc riêng tệp và sắp xếp\nfind may-chu -perm -4000 -type f | sort > ket-qua.txt",
+   "SAI": "# Tìm khớp chính xác 4755 nên bỏ sót tệp may-chu/app/luu-log (quyền 4644, chữ S hoa)\nfind may-chu -perm 4755 -type f | sort > ket-qua.txt",
+   "GIAI_THICH": "Dấu `-` trong `-perm -4000` nghĩa là \"ít nhất bit `4000` (setuid) được bật\", nhờ đó bắt được cả tệp `4755` lẫn tệp `4644` (hiển thị `-rwSr--r--`). Tùy chọn `-type f` bỏ qua thư mục `may-chu/cache` dù nó cũng có bit `4000`, và `2755`/`1777` bị loại vì không có bit `4000`. Lỗi hay gặp là gõ `-perm 4755` (bỏ sót các mức quyền khác có setuid) hoặc quên `-type f`."
+  },
+  {
+   "TEN_VI": "Dùng setgid kết hợp umask 002 cho thư mục LabFlow",
+   "TEN_EN": "Combine setgid and umask 002 for a LabFlow shared directory",
+   "KHO": "MEDIUM",
+   "MAC": "khong",
+   "DE_VI": "Thư mục `nhom-labflow` hiện có quyền `755` và bên trong đã có tệp `nhom-labflow/cu.md` (quyền `-rw-r--r--`, tạo ra khi `umask` là `022` nên đồng đội cùng nhóm không sửa được).\n\nHãy hoàn thành cấu hình dùng chung bằng chuỗi lệnh sau:\n1. Đổi quyền `nhom-labflow` thành `2775` (`drwxrwsr-x`).\n2. Đặt `umask 002` rồi tạo hai tệp rỗng mới là `nhom-labflow/moi.md` và `nhom-labflow/bao-cao.md` để chúng tự động có quyền cho nhóm ghi (`-rw-rw-r--`).\n3. Giữ nguyên tệp `nhom-labflow/cu.md` và quyền hiện tại của nó.",
+   "DE_EN": "The `nhom-labflow` directory currently has `755` permissions and contains `nhom-labflow/cu.md` (`-rw-r--r--`, created under `umask 022` so teammates in the same group cannot edit it).\n\nComplete the shared directory setup:\n1. Change `nhom-labflow` to `2775` (`drwxrwsr-x`).\n2. Set `umask 002` and create two new empty files `nhom-labflow/moi.md` and `nhom-labflow/bao-cao.md` so they are automatically group-writable (`-rw-rw-r--`).\n3. Keep `nhom-labflow/cu.md` and its existing permissions untouched.",
+   "GOI_Y1": "Đặt `chmod 2775 nhom-labflow` chỉ quyết định nhóm của tệp mới, không tự cấp quyền ghi cho nhóm nếu `umask` đang là `022`.",
+   "GOI_Y2": "Chạy `umask 002` trước khi chạy `touch nhom-labflow/moi.md nhom-labflow/bao-cao.md`, rồi kiểm tra lại bằng `ls -la nhom-labflow`.",
+   "CHUAN_BI": "mkdir -p nhom-labflow\ntouch nhom-labflow/cu.md\nchmod 644 nhom-labflow/cu.md\nchmod 755 nhom-labflow",
+   "KIEM": "loi=0\nif [ ! -d nhom-labflow ]; then\n  echo \"Không tìm thấy thư mục nhom-labflow.\"\n  exit 1\nfi\nquyen_dir=$(ls -ld nhom-labflow | awk '{print substr($1, 1, 10)}')\nif [ \"$quyen_dir\" != \"drwxrwsr-x\" ]; then\n  echo \"Quyền thư mục nhom-labflow chưa đúng (hiện tại: $quyen_dir).\"\n  loi=1\nfi\nfor f in nhom-labflow/moi.md nhom-labflow/bao-cao.md; do\n  if [ ! -f \"$f\" ]; then\n    echo \"Chưa tạo tệp $f.\"\n    loi=1\n  else\n    q=$(ls -ld \"$f\" | awk '{print substr($1, 1, 10)}')\n    if [ \"$q\" != \"-rw-rw-r--\" ]; then\n      echo \"Tệp $f chưa có quyền cho nhóm ghi đúng chuẩn (hiện tại: $q).\"\n      loi=1\n    fi\n  fi\ndone\nif [ ! -f nhom-labflow/cu.md ]; then\n  echo \"Không được xoá tệp nhom-labflow/cu.md.\"\n  loi=1\nelse\n  q_cu=$(ls -ld nhom-labflow/cu.md | awk '{print substr($1, 1, 10)}')\n  if [ \"$q_cu\" != \"-rw-r--r--\" ]; then\n    echo \"Không được sửa quyền của tệp nhom-labflow/cu.md.\"\n    loi=1\n  fi\nfi\nexit $loi",
+   "LOI_GIAI": "# Bật setgid trên thư mục, đổi umask sang 002 rồi mới tạo tệp để nhóm ghi được\nchmod 2775 nhom-labflow\numask 002\ntouch nhom-labflow/moi.md nhom-labflow/bao-cao.md",
+   "SAI": "# Quên đổi umask (vẫn để 022) nên tệp tạo mới trong thư mục 2775 vẫn là -rw-r--r--\numask 022\nchmod 2775 nhom-labflow\ntouch nhom-labflow/moi.md nhom-labflow/bao-cao.md",
+   "GIAI_THICH": "Bit `setgid` (`2775`) chỉ khiến tệp mới nhận nhóm của thư mục; còn việc nhóm có được quyền ghi (`w`) hay không do `umask` quyết định. Với `umask 022`, quyền ghi của nhóm bị che đi nên tệp mới ra `-rw-r--r--`; đổi sang `umask 002` giúp `touch` tạo tệp `-rw-rw-r--` để đồng đội cùng nhóm chỉnh sửa được."
+  },
+  {
+   "TEN_VI": "Phát hiện thư mục dính bẫy trần mask trong báo cáo ACL",
+   "TEN_EN": "Detect directories hit by the ACL mask trap from a getfacl report",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Trên hệ thống xử lý đơn hàng, một đồng nghiệp chạy `chmod` lên vài thư mục có gắn POSIX ACL (đánh dấu `+` trong `ls-output.txt`), vô tình hạ trần `mask` khiến một số dịch vụ bị cắt bớt quyền hiệu lực (xuất hiện chú thích `#effective:` trong `getfacl-output.txt`).\n\nHãy lọc tệp `getfacl-output.txt` để tìm **đường dẫn các thư mục** (phần sau `# file:`) đang có ít nhất một dòng bị giới hạn quyền bởi `mask` (chứa `#effective:`). Ghi kết quả vào `ket-qua.txt`, mỗi dòng một đường dẫn, **không trùng lặp** và sắp xếp tăng dần.\n\nVí dụ định dạng `ket-qua.txt`:\n\n```\nsrv/don-hang/thu-muc-1\nsrv/don-hang/thu-muc-2\n```",
+   "DE_EN": "On the order-processing server, a teammate ran `chmod` on several directories with POSIX ACLs (marked with `+` in `ls-output.txt`), unintentionally lowering the ACL `mask` so some services had their effective permissions capped (shown as `#effective:` in `getfacl-output.txt`).\n\nFilter `getfacl-output.txt` to find the **directory paths** (the value after `# file:`) that have at least one line restricted by the `mask` (containing `#effective:`). Write the result to `ket-qua.txt`, one path per line, **deduplicated** and sorted in ascending order.\n\nExample format for `ket-qua.txt`:\n\n```\nsrv/don-hang/thu-muc-1\nsrv/don-hang/thu-muc-2\n```",
+   "GOI_Y1": "Mỗi khối trong `getfacl-output.txt` bắt đầu bằng dòng `# file: <duong-dan>`. Một thư mục có thể có nhiều dòng chứa `#effective:`.",
+   "GOI_Y2": "Dùng `awk` lưu cột thứ 3 mỗi khi gặp `/^# file: /`, và in nó ra mỗi khi gặp `/#effective:/`, sau đó nối qua `sort -u > ket-qua.txt`.",
+   "CHUAN_BI": "cat <<'EOF' > ls-output.txt\ndrwxr-x---  2 an backend 4096 Sep 28 09:30 srv/don-hang/luu-tru\ndrwxrwx---+ 2 an backend 4096 Sep 28 09:32 srv/don-hang/hoa-don\ndrwxr-x---+ 2 an backend 4096 Sep 28 09:33 srv/don-hang/tam-ung\ndrwxr-x---+ 2 an backend 4096 Sep 28 09:34 srv/don-hang/anh-san-pham\ndrwxr-x---+ 2 an backend 4096 Sep 28 09:35 srv/don-hang/xuat-kho\ndrwxr-----+ 2 an backend 4096 Sep 28 09:36 srv/don-hang/upload\nEOF\n\ncat <<'EOF' > getfacl-output.txt\n# file: srv/don-hang/hoa-don\n# owner: an\n# group: backend\nuser::rwx\nuser:www-data:rwx\ngroup::r-x\nmask::rwx\nother::---\n\n# file: srv/don-hang/tam-ung\n# owner: an\n# group: backend\nuser::rwx\nuser:www-data:rwx\t#effective:r-x\ngroup::r-x\nmask::r-x\nother::---\n\n# file: srv/don-hang/anh-san-pham\n# owner: an\n# group: backend\nuser::rwx\nuser:nginx:rwx\t#effective:r-x\ngroup::r-x\nmask::r-x\nother::---\n\n# file: srv/don-hang/xuat-kho\n# owner: an\n# group: backend\nuser::rwx\nuser:worker:r-x\ngroup::r-x\nmask::r-x\nother::---\n\n# file: srv/don-hang/upload\n# owner: an\n# group: backend\nuser::rwx\nuser:worker:rw-\t#effective:r--\ngroup::r-x\t#effective:r--\nmask::r--\nother::---\nEOF",
+   "KIEM": "if [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nmong_doi=$(printf '%s\\n' \\\n  \"srv/don-hang/anh-san-pham\" \\\n  \"srv/don-hang/tam-ung\" \\\n  \"srv/don-hang/upload\")\nthuc_te=$(cat ket-qua.txt)\nif [ \"$thuc_te\" != \"$mong_doi\" ]; then\n  so_dong=$(wc -l < ket-qua.txt | tr -d ' ')\n  so_duy_nhat=$(sort -u ket-qua.txt | wc -l | tr -d ' ')\n  if [ \"$so_dong\" -ne \"$so_duy_nhat\" ]; then\n    echo \"Tệp ket-qua.txt có đường dẫn bị lặp lại.\"\n  else\n    echo \"Danh sách thư mục bị giới hạn bởi ACL mask trong ket-qua.txt chưa đúng hoặc chưa sắp xếp tăng dần.\"\n  fi\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Nhớ tên thư mục ở dòng \"# file:\" và in ra khi gặp dòng có \"#effective:\", rồi lọc trùng và sắp xếp\nawk '/^# file: /{f=$3} /#effective:/{print f}' getfacl-output.txt | sort -u > ket-qua.txt",
+   "SAI": "# Nhầm rằng mọi thư mục có mask::r-x đều bị chặn quyền: bắt nhầm xuat-kho và bỏ sót upload\nawk '/^# file: /{f=$3} /^mask::r-x/{print f}' getfacl-output.txt | sort -u > ket-qua.txt",
+   "GIAI_THICH": "Trong ACL, `mask` chỉ là trần tối đa: thư mục `srv/don-hang/xuat-kho` có `mask::r-x` nhưng `worker` cũng chỉ cần `r-x` nên không bị cắt quyền. Ngược lại, `tam-ung`, `anh-san-pham` và `upload` đều có dòng kèm `#effective:` do `mask` thấp hơn quyền được cấp. Dùng `sort -u` giúp loại bỏ dòng lặp vì `upload` có tới hai mục bị `mask::r--` cắt quyền."
+  },
+  {
+   "TEN_VI": "Kiểm toán và vá lỗi bit đặc biệt khi tiếp quản máy chủ web",
+   "TEN_EN": "Audit and remediate special permission bits on an inherited web server",
+   "KHO": "HARD",
+   "MAC": "khong",
+   "DE_VI": "Bạn vừa tiếp quản thư mục ứng dụng `srv-web` trên máy chủ web. Trước khi mở dịch vụ, hãy làm trọn quy trình kiểm toán (audit) và sửa quyền theo đúng thứ tự:\n\n1. **Lưu bằng chứng trước khi sửa**: tìm mọi tệp thường có bit `setuid` trong `srv-web` và ghi danh sách (đã sắp xếp tăng dần, dạng `srv-web/...`) vào `truoc-khi-sua.txt`.\n2. **Gỡ bit `setuid` khỏi các tệp không hợp lệ**:\n   - `srv-web/scripts/deploy.sh` (script shell gắn setuid vô ích) về `-rwxr-xr-x` (`0755`).\n   - `srv-web/tmp/helper` (tệp lạ trong thư mục tạm) về `-rwxr-xr-x` (`0755`).\n   - `srv-web/bin/su-check` (đang bị chữ `S` hoa) về `-rw-r--r--` (`0644`).\n   - Giữ nguyên `srv-web/bin/worker`.\n3. **Sửa bit đặc biệt trên các thư mục**:\n   - `srv-web/tmp` (đang `777` thiếu bit dính) và `srv-web/uploads` (đang bị chữ `T` hoa) đều sửa thành `drwxrwxrwt` (`1777`).\n   - `srv-web/shared` (thư mục dùng chung của nhóm) sửa thành `drwxrwsr-x` (`2775`).\n   - `srv-web/archive` (kho lưu trữ cũ, không còn dùng chung) gỡ sạch bit `setgid` về `drwxr-xr-x` (chú ý dùng cách gỡ hoạt động trên cả Linux lẫn macOS).",
+   "DE_EN": "You just inherited the `srv-web` application directory on a web server. Before going live, complete the full audit and remediation workflow in order:\n\n1. **Capture audit evidence before fixing**: find every regular file with the `setuid` bit under `srv-web` and write the sorted paths (starting with `srv-web/...`) to `truoc-khi-sua.txt`.\n2. **Strip `setuid` from invalid files**:\n   - `srv-web/scripts/deploy.sh` (shell script with an inert setuid bit) to `-rwxr-xr-x` (`0755`).\n   - `srv-web/tmp/helper` (unexpected setuid file in temp dir) to `-rwxr-xr-x` (`0755`).\n   - `srv-web/bin/su-check` (currently showing uppercase `S`) to `-rw-r--r--` (`0644`).\n   - Leave `srv-web/bin/worker` untouched.\n3. **Fix special bits on directories**:\n   - Set both `srv-web/tmp` (currently `777` without sticky bit) and `srv-web/uploads` (currently showing uppercase `T`) to `drwxrwxrwt` (`1777`).\n   - Set `srv-web/shared` (team shared folder) to `drwxrwsr-x` (`2775`).\n   - Remove the `setgid` bit from `srv-web/archive` (no longer shared) so it becomes `drwxr-xr-x` (make sure your command clears `setgid` on both Linux and macOS).",
+   "GOI_Y1": "Làm bước `find srv-web -perm -4000 -type f | sort > truoc-khi-sua.txt` TRƯỚC KHI chạy `chmod` sửa các tệp, nếu không tệp báo cáo sẽ bị rỗng.",
+   "GOI_Y2": "Trên Linux, `chmod 755` và `chmod 0755` không gỡ `setgid` khỏi thư mục; hãy dùng `chmod g-s srv-web/archive` (hoặc `chmod 00755 srv-web/archive`) để gỡ chắc chắn trên cả Linux lẫn macOS.",
+   "CHUAN_BI": "mkdir -p srv-web/bin srv-web/scripts srv-web/tmp srv-web/uploads srv-web/shared srv-web/archive\nprintf '#!/bin/sh\\necho deploy\\n' > srv-web/scripts/deploy.sh\nprintf 'binary-placeholder\\n' > srv-web/tmp/helper\nprintf 'check-placeholder\\n' > srv-web/bin/su-check\nprintf 'worker-placeholder\\n' > srv-web/bin/worker\nprintf 'old-log\\n' > srv-web/archive/2025.log\n\nchmod 4755 srv-web/scripts/deploy.sh\nchmod 4755 srv-web/tmp/helper\nchmod 4644 srv-web/bin/su-check\nchmod 755 srv-web/bin/worker\nchmod 644 srv-web/archive/2025.log\n\nchmod 777 srv-web/tmp\nchmod 1776 srv-web/uploads\nchmod 755 srv-web/shared\nchmod 2755 srv-web/archive",
+   "KIEM": "loi=0\nif [ ! -f truoc-khi-sua.txt ]; then\n  echo \"Chưa tạo tệp kiểm toán truoc-khi-sua.txt.\"\n  loi=1\nelse\n  mong_doi=$(printf '%s\\n' \\\n    \"srv-web/bin/su-check\" \\\n    \"srv-web/scripts/deploy.sh\" \\\n    \"srv-web/tmp/helper\")\n  thuc_te=$(cat truoc-khi-sua.txt)\n  if [ \"$thuc_te\" != \"$mong_doi\" ]; then\n    echo \"Danh sách tệp setuid trong truoc-khi-sua.txt chưa đầy đủ hoặc chưa sắp xếp đúng.\"\n    loi=1\n  fi\nfi\n\ncon_setuid=$(find srv-web -perm -4000 -type f)\nif [ -n \"$con_setuid\" ]; then\n  echo \"Vẫn còn tệp thường mang bit setuid trong srv-web.\"\n  loi=1\nfi\n\nq_dep=$(ls -ld srv-web/scripts/deploy.sh 2>/dev/null | awk '{print substr($1, 1, 10)}')\nif [ \"$q_dep\" != \"-rwxr-xr-x\" ]; then\n  echo \"Quyền của srv-web/scripts/deploy.sh chưa đúng (hiện tại: $q_dep).\"\n  loi=1\nfi\n\nq_hlp=$(ls -ld srv-web/tmp/helper 2>/dev/null | awk '{print substr($1, 1, 10)}')\nif [ \"$q_hlp\" != \"-rwxr-xr-x\" ]; then\n  echo \"Quyền của srv-web/tmp/helper chưa đúng (hiện tại: $q_hlp).\"\n  loi=1\nfi\n\nq_chk=$(ls -ld srv-web/bin/su-check 2>/dev/null | awk '{print substr($1, 1, 10)}')\nif [ \"$q_chk\" != \"-rw-r--r--\" ]; then\n  echo \"Quyền của srv-web/bin/su-check chưa đúng (hiện tại: $q_chk).\"\n  loi=1\nfi\n\nq_wrk=$(ls -ld srv-web/bin/worker 2>/dev/null | awk '{print substr($1, 1, 10)}')\nif [ \"$q_wrk\" != \"-rwxr-xr-x\" ]; then\n  echo \"Không được làm hỏng quyền hoặc xoá srv-web/bin/worker.\"\n  loi=1\nfi\n\nq_tmp=$(ls -ld srv-web/tmp 2>/dev/null | awk '{print substr($1, 1, 10)}')\nif [ \"$q_tmp\" != \"drwxrwxrwt\" ]; then\n  echo \"Thư mục srv-web/tmp chưa đúng quyền bảo vệ (hiện tại: $q_tmp).\"\n  loi=1\nfi\n\nq_upl=$(ls -ld srv-web/uploads 2>/dev/null | awk '{print substr($1, 1, 10)}')\nif [ \"$q_upl\" != \"drwxrwxrwt\" ]; then\n  echo \"Thư mục srv-web/uploads chưa sửa xong lỗi quyền (hiện tại: $q_upl).\"\n  loi=1\nfi\n\nq_shr=$(ls -ld srv-web/shared 2>/dev/null | awk '{print substr($1, 1, 10)}')\nif [ \"$q_shr\" != \"drwxrwsr-x\" ]; then\n  echo \"Thư mục dùng chung srv-web/shared chưa đúng quyền (hiện tại: $q_shr).\"\n  loi=1\nfi\n\nq_arc=$(ls -ld srv-web/archive 2>/dev/null | awk '{print substr($1, 1, 10)}')\nif [ \"$q_arc\" != \"drwxr-xr-x\" ]; then\n  echo \"Thư mục srv-web/archive chưa được gỡ sạch bit đặc biệt (hiện tại: $q_arc).\"\n  loi=1\nfi\n\nexit $loi",
+   "LOI_GIAI": "# 1. Ghi lại danh sách tệp setuid trước khi can thiệp\nfind srv-web -perm -4000 -type f | sort > truoc-khi-sua.txt\n\n# 2. Gỡ bit setuid khỏi script, tệp lạ trong tmp và tệp bị S hoa\nchmod 0755 srv-web/scripts/deploy.sh srv-web/tmp/helper\nchmod 0644 srv-web/bin/su-check\n\n# 3. Chuẩn hoá quyền các thư mục; dùng g-s để gỡ setgid an toàn trên cả Linux và macOS\nchmod 1777 srv-web/tmp srv-web/uploads\nchmod 2775 srv-web/shared\nchmod g-s srv-web/archive",
+   "SAI": "# Dùng -perm 4755 nên sót su-check (4644), quên bit dính trên tmp, và dùng chmod 755 trên thư mục archive\nfind srv-web -perm 4755 -type f | sort > truoc-khi-sua.txt\nchmod 0755 srv-web/scripts/deploy.sh srv-web/tmp/helper\nchmod 777 srv-web/tmp\nchmod 1777 srv-web/uploads\nchmod 2775 srv-web/shared\nchmod 755 srv-web/archive",
+   "GIAI_THICH": "Quy trình chuẩn khi tiếp quản máy chủ là chụp lại danh sách kiểm toán (`find ... -perm -4000`) trước khi sửa. Trên tệp thường, `chmod 0755` và `chmod 0644` gỡ `setuid` ngay lập tức; còn trên thư mục có `setgid` như `srv-web/archive`, GNU `chmod` trên Linux giữ lại `setgid` ngay cả khi gõ `chmod 755` hay `chmod 0755`, nên `chmod g-s` là cách rõ ràng và chạy giống nhau trên cả Linux lẫn macOS."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra hai chuỗi quyền nào?",
+   "HOI_EN": "What two permission strings does the following snippet print?",
+   "LENH": "mkdir cong-khai rieng-tu\nchmod 1777 cong-khai\nchmod 1770 rieng-tu\nls -ld cong-khai | awk '{print substr($1, 1, 10)}'\nls -ld rieng-tu | awk '{print substr($1, 1, 10)}'",
+   "SAI1": "drwxrwxrwt\ndrwxrwx--t",
+   "SAI2": "drwxrwxrwT\ndrwxrwx--t",
+   "SAI3": "drwxrwxrwx\ndrwxrwx---",
+   "GIAI_THICH": "Chữ số `1` ở đầu đặt bit dính (sticky bit) lên cả hai thư mục. Ở `cong-khai` (`1777`), nhóm `other` có đủ quyền `x` nên bit dính hiện chữ `t` thường (`drwxrwxrwt`). Ở `rieng-tu` (`1770`), nhóm `other` không có quyền `x` (`0`) nên bit dính hiện chữ `T` hoa (`drwxrwx--T`) như lời cảnh báo.",
+   "DUNG": "drwxrwxrwt\ndrwxrwx--T"
+  },
+  {
+   "HOI_VI": "Lệnh `find` cuối cùng in ra những dòng nào?",
+   "HOI_EN": "Which lines does the final `find` command print?",
+   "LENH": "mkdir -p kho/a kho/b kho/c\nchmod 755 kho && chmod 1777 kho/a && chmod 777 kho/b && chmod 1770 kho/c\nfind kho -perm -1000 -type d | sort",
+   "SAI1": "kho/a",
+   "SAI2": "kho/a\nkho/b\nkho/c",
+   "SAI3": "kho/b",
+   "GIAI_THICH": "Dấu `-` trong `-perm -1000` kiểm tra xem bit `1000` (sticky bit) có được bật hay không, bất kể các bit `rwx` khác là gì. Vì vậy cả `kho/a` (`1777`, hiện `t`) lẫn `kho/c` (`1770`, hiện `T`) đều khớp, còn `kho/b` (`777`) không có bit dính nên bị loại.",
+   "DUNG": "kho/a\nkho/c"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh đọc báo cáo `getfacl` sau in ra gì?",
+   "HOI_EN": "What does the following snippet reading a `getfacl` report print?",
+   "LENH": "printf '%s\\n' \\\n  'user:www-data:rwx #effective:r-x' \\\n  'user:backup:r-x' \\\n  'mask::r-x' | grep '#effective:' | cut -d: -f2,4",
+   "SAI1": "www-data:rwx",
+   "SAI2": "www-data:r-x\nbackup:r-x",
+   "SAI3": "www-data:rwx #effective",
+   "GIAI_THICH": "Trần `mask::r-x` chỉ cắt quyền của `www-data` (từ `rwx` xuống `#effective:r-x`), còn `backup` chỉ có `r-x` nên không có chú thích `#effective:`. `grep '#effective:'` giữ lại đúng dòng đầu, và `cut -d: -f2,4` lấy cột tên người dùng (`www-data`) cùng cột quyền hiệu lực sau dấu hai chấm cuối (`r-x`).",
+   "DUNG": "www-data:r-x"
+  },
+  {
+   "HOI_VI": "Sau khi chạy hai lệnh `chmod` 3 chữ số ở dòng 3, đoạn lệnh in ra gì?",
+   "HOI_EN": "After running the two 3-digit `chmod` commands on line 3, what does this snippet print?",
+   "LENH": "touch tool && mkdir scratch\nchmod 4755 tool && chmod 1777 scratch\nchmod 755 tool && chmod 777 scratch\nls -ld tool | awk '{print substr($1, 1, 10)}'\nls -ld scratch | awk '{print substr($1, 1, 10)}'",
+   "SAI1": "-rwsr-xr-x\ndrwxrwxrwt",
+   "SAI2": "-rwxr-xr-x\ndrwxrwxrwt",
+   "SAI3": "-rwsr-xr-x\ndrwxrwxrwx",
+   "GIAI_THICH": "Dùng `chmod` 3 chữ số trên **tệp thường** (`chmod 755 tool`) sẽ gỡ ngay bit `setuid`, đưa `tool` về `-rwxr-xr-x`. Trên thư mục có **bit dính**, cả Linux lẫn macOS đều không giữ lại bit dính khi chạy `chmod 777 scratch`, nên chữ `t` bị xoá mất và thư mục trở thành `drwxrwxrwx`.",
+   "DUNG": "-rwxr-xr-x\ndrwxrwxrwx"
+  }
+ ],
+ "slug": "lnx-4-3-bit-dac-biet",
+ "loi": []
+}

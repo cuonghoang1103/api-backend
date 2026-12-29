@@ -1,0 +1,73 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Máy tắt đột ngột mấy lần, vào lúc nào?",
+   "TEN_EN": "When did the computer die without warning?",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Laptop của An hay tắt phụt khi đang làm bài. Cửa hàng hỏi: \"Tắt đột ngột mấy lần, lúc nào?\" An xuất nhật ký Windows ra `su-kien.csv`, các cột cách nhau bằng dấu phẩy: thời gian, mã sự kiện, nguồn, nội dung.\n\nDấu hiệu máy **mất điện hoặc treo cứng** là mã `41` từ nguồn `Kernel-Power`. Coi chừng: số `41` cũng được chương trình khác dùng cho việc khác hẳn. Mã `1074` là có người bấm tắt máy, bình thường.\n\nGhi vào `tat-dot-ngot.txt` thời gian của từng lần tắt đột ngột, mỗi dòng một lần, đúng thứ tự trong tệp:\n```text\n2026-12-01 08:00:00\n```",
+   "DE_EN": "An's laptop dies in the middle of homework. The shop asks: \"How many sudden shutdowns, and when?\" An exported the Windows log to `su-kien.csv`, with comma-separated columns: time, event id, source, text.\n\nThe sign of a machine **losing power or freezing hard** is id `41` from the source `Kernel-Power`. Careful: other programs also use the number `41` for something unrelated. Id `1074` means someone pressed shut down, which is normal.\n\nWrite the time of each sudden shutdown to `tat-dot-ngot.txt`, one per line, in file order:\n```text\n2026-12-01 08:00:00\n```",
+   "GOI_Y1": "Lọc theo hai cột cùng lúc: cột 2 bằng `41` và cột 3 bằng `Kernel-Power`.",
+   "GOI_Y2": "`awk -F, '$2 == 41 && $3 == \"Kernel-Power\" {print $1}' su-kien.csv`. Cờ `-F,` bảo awk tách cột theo dấu phẩy.",
+   "CHUAN_BI": "cat > su-kien.csv <<'EOF'\nthoi_gian,ma,nguon,noi_dung\n2026-12-18 09:12:40,6005,EventLog,dich vu nhat ky bat dau\n2026-12-18 14:41:07,41,Kernel-Power,may khoi dong lai ma khong tat dung cach\n2026-12-19 08:00:12,41,May-In,da nap 41 trang giay\n2026-12-19 22:30:01,1074,User32,nguoi dung chon tat may\n2026-12-20 10:05:33,7001,Service,ma loi con 41\n2026-12-21 19:20:55,41,Kernel-Power,may khoi dong lai ma khong tat dung cach\n2026-12-21 19:58:02,109,Kernel-Power,chuyen sang nguon pin\n2026-12-22 07:41:41,6005,EventLog,dich vu nhat ky bat dau\n2026-12-23 16:02:19,41,Kernel-Power,may khoi dong lai ma khong tat dung cach\nEOF",
+   "KIEM": "if [ ! -s tat-dot-ngot.txt ]; then echo \"Chưa có tệp tat-dot-ngot.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < tat-dot-ngot.txt | sed 's/[[:space:]]*$//')\nif printf '%s\\n' \"$co\" | grep -q ','; then echo \"Chỉ ghi thời gian, bỏ các cột phía sau.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q '2026-12-19 08:00'; then echo \"Có một sự kiện mã 41 của nguồn khác lọt vào. Xem kỹ cột nguồn.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q '2026-12-22\\|2026-12-20\\|19:58\\|22:30'; then echo \"Có sự kiện không phải tắt đột ngột lọt vào. Chỉ xét đúng cột mã.\"; exit 1; fi\nif [ \"$co\" != '2026-12-18 14:41:07\n2026-12-21 19:20:55\n2026-12-23 16:02:19' ]; then echo \"Chưa đủ các lần tắt đột ngột, hoặc thứ tự khác trong tệp.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# Mã sự kiện chỉ có nghĩa khi đi cùng nguồn\nawk -F, '$2 == 41 && $3 == \"Kernel-Power\" {print $1}' su-kien.csv > tat-dot-ngot.txt",
+   "SAI": "# Tìm chữ 41 ở bất cứ đâu, nên dính cả máy in lẫn giây thứ 41\ngrep 41 su-kien.csv | cut -d, -f1 > tat-dot-ngot.txt",
+   "GIAI_THICH": "Cùng con số nhưng khác nguồn thì là hai chuyện khác nhau. Ba lần tắt đều có mã 41 và không có `1074` đi trước, tức là không ai bấm tắt. Mã 41 chỉ nói \"máy đã tắt không đúng cách\", chưa nói vì sao: nóng quá, pin lỏng hay treo đều ra mã này. Cửa hàng cần thêm việc An đang làm lúc đó."
+  },
+  {
+   "TEN_VI": "Ngày hỏng có gì mà ngày tốt không có?",
+   "TEN_EN": "What does the bad day have that the good day lacks?",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Hôm qua máy chủ của câu lạc bộ chạy tốt, hôm nay chậm. Nhật ký mỗi ngày hơn trăm dòng, đọc bằng mắt thì mỏi. May gợi ý: \"Lấy ngày hỏng trừ ngày tốt đi.\"\n\nHai tệp `ngay-tot.log` và `ngay-hong.log` có dòng dạng:\n```text\n08:15:02 may-chu quet-tep[4312]: bat dau quet\n```\nGiờ và số trong ngoặc vuông (PID) ngày nào cũng khác, nên phải bỏ chúng đi mới so được.\n\nGhi vào `la.txt` những dòng **chỉ có ở ngày hỏng**, đã bỏ giờ, bỏ tên máy `may-chu` và bỏ `[số]`, mỗi loại một lần, xếp theo thứ tự chữ (`sort`). Dòng trên khi gọn lại thành:\n```text\nquet-tep: bat dau quet\n```",
+   "DE_EN": "The club's server ran fine yesterday and is slow today. Each daily log has more than a hundred lines, too many to read by eye. May suggests: \"Take the bad day and subtract the good one.\"\n\nThe files `ngay-tot.log` and `ngay-hong.log` contain lines like:\n```text\n08:15:02 may-chu quet-tep[4312]: bat dau quet\n```\nThe time and the number in square brackets (the PID) differ every day, so strip them before comparing.\n\nWrite to `la.txt` the lines found **only on the bad day**, without the time, the machine name `may-chu`, and `[number]`, each kind once, sorted (`sort`). The line above becomes:\n```text\nquet-tep: bat dau quet\n```",
+   "GOI_Y1": "Dọn cả hai tệp theo cùng một cách trước: bỏ hai cột đầu, rồi thay `[số]` bằng rỗng. Sau đó `sort -u` từng tệp.",
+   "GOI_Y2": "`sed -e 's/^[^ ]* may-chu //' -e 's/\\[[0-9]*\\]//'` lo phần dọn. `comm -13 tot.txt hong.txt` in những dòng chỉ có ở tệp thứ hai, và cần cả hai tệp đã xếp sẵn.",
+   "CHUAN_BI": "awk 'BEGIN {\n  split(\"quet-tep: bat dau quet|quet-tep: quet xong|web: tra loi 200|web: mo ket noi|sao-luu: chep xong|dong-ho: chinh gio xong\", v, \"|\")\n  for (n = 1; n <= 2; n++) {\n    f = n == 1 ? \"ngay-tot.log\" : \"ngay-hong.log\"\n    for (i = 0; i < 120; i++) {\n      d = v[1 + (i * 5 + n) % 6]; p = index(d, \":\")\n      if (n == 2 && i % 40 == 20) d = \"web: hang doi day, cho 1200 ms\"\n      if (n == 2 && i == 33) d = \"o-dia: doc cham o sdb\"\n      if (n == 2 && i > 33 && i % 30 == 7) d = \"o-dia: thu doc lai o sdb\"\n      if (n == 1 && i == 50) d = \"cap-nhat: khong co ban moi\"\n      p = index(d, \":\")\n      printf \"%02d:%02d:%02d may-chu %s[%d]%s\\n\", 8 + int(i / 20), (i * 3) % 60, (i * 7 + n) % 60, substr(d, 1, p - 1), 1000 * n + i * 13, substr(d, p) > f\n    }\n  }\n}'",
+   "KIEM": "if [ ! -s la.txt ]; then echo \"Chưa có tệp la.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < la.txt | sed 's/[[:space:]]*$//')\nif printf '%s\\n' \"$co\" | grep -qE '\\[[0-9]+\\]|^[0-9][0-9]:|may-chu'; then echo \"Các dòng còn dính giờ, tên máy hoặc số PID, nên phép so chưa đúng.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q 'cap-nhat'; then echo \"Có dòng chỉ xuất hiện ở ngày tốt. Bạn đang trừ ngược chiều.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q 'quet-tep\\|sao-luu\\|dong-ho\\|tra loi 200'; then echo \"Có dòng ngày nào cũng có. Chỉ giữ dòng riêng của ngày hỏng.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$co\" | sort | uniq -d | head -1)\" != \"\" ]; then echo \"Mỗi loại dòng chỉ ghi một lần.\"; exit 1; fi\nif [ \"$co\" != 'o-dia: doc cham o sdb\no-dia: thu doc lai o sdb\nweb: hang doi day, cho 1200 ms' ]; then echo \"Chưa đủ các dòng riêng của ngày hỏng, nội dung bị cắt, hoặc chưa xếp theo thứ tự chữ.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# Dọn hai tệp theo cùng một cách, rồi mới trừ\ndon() { sed -e 's/^[^ ]* may-chu //' -e 's/\\[[0-9]*\\]//' \"$1\" | LC_ALL=C sort -u; }\ndon ngay-tot.log > tot.txt\ndon ngay-hong.log > hong.txt\nLC_ALL=C comm -13 tot.txt hong.txt > la.txt",
+   "SAI": "# So thẳng: giờ và PID khác nhau nên dòng nào cũng thành \"lạ\"\nsort ngay-tot.log > tot.txt; sort ngay-hong.log > hong.txt\ncomm -13 tot.txt hong.txt > la.txt",
+   "GIAI_THICH": "Từ 120 dòng còn 3, và chúng kể một câu chuyện: ổ `sdb` đọc chậm, nên hàng đợi của trang web đầy lên. Cách này không cần bạn hiểu mọi dòng nhật ký, chỉ cần có một ngày tốt để so. Vì vậy hãy lưu lại nhật ký vào lúc máy còn khoẻ."
+  },
+  {
+   "TEN_VI": "Ghép ba nhật ký lệch múi giờ thành một dòng thời gian",
+   "TEN_EN": "Merge three logs from different time zones into one timeline",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Đêm qua đơn hàng bị mất, và cuộc họp tìm nguyên nhân bắt đầu sau một giờ nữa. Có ba nhật ký, mỗi cái ghi giờ một kiểu:\n- `may.log`: giờ Việt Nam, `2026-12-20 23:58:10 noi dung`.\n- `ung-dung.log`: giờ quốc tế UTC, có chữ `Z` ở cuối, `2026-12-20T16:58:12Z noi dung`. Giờ Việt Nam = UTC **cộng 7 giờ**.\n- `csdl.log`: cũng UTC, nhưng không ghi rõ, `20/12/2026 16:58:11 noi dung`.\n\nTạo `dong-thoi-gian.txt` gồm mọi dòng của cả ba, đổi hết về **giờ Việt Nam**, xếp từ sớm tới muộn, dạng:\n```text\n2026-12-20 23:58:10 [may] noi dung\n2026-12-20 23:58:11 [csdl] noi dung\n2026-12-20 23:58:12 [ung-dung] noi dung\n```\nCộng 7 giờ có thể **sang ngày hôm sau**. Mọi việc xảy ra trong hai ngày 20 và 21 tháng 12, nên không phải lo sang tháng.",
+   "DE_EN": "Orders went missing last night, and the meeting to find out why starts in an hour. There are three logs, each writing time its own way:\n- `may.log`: Vietnam time, `2026-12-20 23:58:10 text`.\n- `ung-dung.log`: UTC, marked by the final `Z`, `2026-12-20T16:58:12Z text`. Vietnam time = UTC **plus 7 hours**.\n- `csdl.log`: also UTC, but it does not say so, `20/12/2026 16:58:11 text`.\n\nCreate `dong-thoi-gian.txt` with every line of all three, converted to **Vietnam time**, earliest first, as:\n```text\n2026-12-20 23:58:10 [may] text\n2026-12-20 23:58:11 [csdl] text\n2026-12-20 23:58:12 [ung-dung] text\n```\nAdding 7 hours may land on **the next day**. Everything happened on 20 and 21 December, so you need not worry about month ends.",
+   "GOI_Y1": "Đưa từng tệp về cùng một dạng trước, rồi `sort` cả ba. Dạng `năm-tháng-ngày giờ:phút:giây` xếp theo chữ cũng là xếp theo thời gian.",
+   "GOI_Y2": "Trong awk: `split` tách ngày và giờ, `h += 7; if (h >= 24) { h -= 24; ngay++ }`, rồi in bằng `printf \"%s-%s-%02d %02d:%s:%s\"`. Dùng `%02d` để giờ `7` thành `07`, nếu không `sort` sẽ sai.",
+   "CHUAN_BI": "cat > may.log <<'EOF'\n2026-12-20 23:58:10 o dia con trong 0 MB\n2026-12-21 00:03:30 don tep tam, o dia con trong 900 MB\n2026-12-21 07:30:00 may khoi dong lai\nEOF\ncat > ung-dung.log <<'EOF'\n2026-12-20T16:57:40Z nhan don DH-77\n2026-12-20T16:58:12Z luu don DH-77 that bai\n2026-12-20T17:00:05Z bao khach: thanh cong\n2026-12-21T00:31:20Z san sang\nEOF\ncat > csdl.log <<'EOF'\n20/12/2026 16:58:11 khong ghi duoc: het cho\n20/12/2026 17:03:31 ghi lai binh thuong\nEOF",
+   "KIEM": "if [ ! -s dong-thoi-gian.txt ]; then echo \"Chưa có tệp dong-thoi-gian.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < dong-thoi-gian.txt | sed 's/[[:space:]]*$//')\nn=$(printf '%s\\n' \"$co\" | wc -l | tr -d ' ')\nif [ \"$n\" != 9 ]; then echo \"Ba nhật ký có tất cả 9 dòng, dòng thời gian đang có $n.\"; exit 1; fi\nsai=$(printf '%s\\n' \"$co\" | grep -vE '^2026-12-[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9] \\[(may|ung-dung|csdl)\\] ' | head -1)\nif [ -n \"$sai\" ]; then echo \"Có dòng chưa đúng dạng: $sai\"; exit 1; fi\ndong() { printf '%s\\n' \"$co\" | grep -qxF \"$1\"; }\nif ! dong '2026-12-20 23:58:10 [may] o dia con trong 0 MB'; then echo \"may.log đã là giờ Việt Nam, đừng cộng thêm giờ cho nó.\"; exit 1; fi\nif ! dong '2026-12-20 23:58:11 [csdl] khong ghi duoc: het cho'; then echo \"Dòng của csdl.log chưa đổi đúng. Nó cũng là UTC, dù không ghi rõ.\"; exit 1; fi\nif ! dong '2026-12-21 00:00:05 [ung-dung] bao khach: thanh cong'; then echo \"Có dòng cộng 7 giờ xong phải sang ngày hôm sau mà ngày hoặc giờ chưa đúng.\"; exit 1; fi\nif ! dong '2026-12-21 07:31:20 [ung-dung] san sang'; then echo \"Dòng lúc 00:31:20Z chưa đổi đúng sang giờ Việt Nam.\"; exit 1; fi\nif [ \"$co\" != '2026-12-20 23:57:40 [ung-dung] nhan don DH-77\n2026-12-20 23:58:10 [may] o dia con trong 0 MB\n2026-12-20 23:58:11 [csdl] khong ghi duoc: het cho\n2026-12-20 23:58:12 [ung-dung] luu don DH-77 that bai\n2026-12-21 00:00:05 [ung-dung] bao khach: thanh cong\n2026-12-21 00:03:30 [may] don tep tam, o dia con trong 900 MB\n2026-12-21 00:03:31 [csdl] ghi lai binh thuong\n2026-12-21 07:30:00 [may] may khoi dong lai\n2026-12-21 07:31:20 [ung-dung] san sang' ]; then echo \"Các dòng đã đổi giờ đúng gần hết, nhưng thứ tự hoặc nội dung vẫn còn chỗ lệch.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# Đưa cả ba về cùng dạng ngày giờ rồi mới xếp\ndoi='function vn(nam, thang, ngay, gio) {\n  split(gio, t, \":\"); h = t[1] + 7\n  if (h >= 24) { h -= 24; ngay++ }\n  return sprintf(\"%s-%s-%02d %02d:%s:%s\", nam, thang, ngay, h, t[2], t[3])\n}'\n{\n  sed 's/^\\([^ ]* [^ ]*\\) /\\1 [may] /' may.log\n  awk \"$doi\"' { split($1, a, /[-TZ]/); g = vn(a[1], a[2], a[3], a[4]); sub(/^[^ ]+ /, \"\"); print g, \"[ung-dung]\", $0 }' ung-dung.log\n  awk \"$doi\"' { split($1, a, \"/\"); g = vn(a[3], a[2], a[1], $2); sub(/^[^ ]+ [^ ]+ /, \"\"); print g, \"[csdl]\", $0 }' csdl.log\n} | LC_ALL=C sort > dong-thoi-gian.txt",
+   "SAI": "# Ghép thẳng mà không đổi giờ, nên \"báo thành công\" lại đứng trước \"hết chỗ\"\n{ sed 's/^\\([^ ]* [^ ]*\\) /\\1 [may] /' may.log\n  sed -e 's/T/ /' -e 's/Z / [ung-dung] /' ung-dung.log\n  sed 's|^\\(..\\)/\\(..\\)/\\(....\\) \\([^ ]*\\) |\\3-\\2-\\1 \\4 [csdl] |' csdl.log; } | sort > dong-thoi-gian.txt",
+   "GIAI_THICH": "Đọc từ trên xuống giờ thấy rõ: ổ đầy, cơ sở dữ liệu không ghi được, lưu đơn thất bại, rồi ứng dụng vẫn báo khách \"thành công\". Đó mới là lỗi nặng nhất. Nếu không đổi múi giờ, thứ tự đảo lộn và bạn sẽ kết luận ngược. Khi tự viết nhật ký, hãy ghi rõ múi giờ, chẳng hạn chữ `Z` ở cuối."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "18 giờ UTC là mấy giờ ở Việt Nam? Phép tính này in ra gì?",
+   "HOI_EN": "What time is 18:00 UTC in Vietnam? What does this print?",
+   "LENH": "awk 'BEGIN { h = 18 + 7; if (h >= 24) { h -= 24; them = 1 } printf \"%02d:00, them %d ngay\\n\", h, them }'",
+   "SAI1": "25:00, them 0 ngay",
+   "SAI2": "1:00, them 1 ngay",
+   "SAI3": "11:00, them 0 ngay",
+   "GIAI_THICH": "18 cộng 7 là 25, tức 1 giờ sáng hôm sau. `%02d` in đủ hai chữ số nên ra `01`. Khi nhật ký lệch đúng 7 giờ so với đồng hồ, gần như chắc chắn nó đang ghi theo UTC.",
+   "DUNG": "01:00, them 1 ngay"
+  },
+  {
+   "HOI_VI": "`comm -13` giữ lại phần nào của hai tệp?",
+   "HOI_EN": "Which part of the two files does `comm -13` keep?",
+   "LENH": "printf 'an\\nbep\\nmay\\n' > tot.txt\nprintf 'an\\nlua\\nmay\\n' > hong.txt\ncomm -13 tot.txt hong.txt",
+   "SAI1": "bep",
+   "SAI2": "an\nmay",
+   "SAI3": "bep\nlua",
+   "GIAI_THICH": "`comm` có ba cột: chỉ ở tệp một, chỉ ở tệp hai, và có ở cả hai. `-13` giấu cột 1 và cột 3, còn lại cột 2: những dòng chỉ có ở tệp thứ hai. Hai tệp phải được xếp sẵn.",
+   "DUNG": "lua"
+  }
+ ],
+ "slug": "lnx-21-6-doc-log-ba-he",
+ "loi": []
+}

@@ -1,0 +1,138 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Xem 4 mục đầu tiên trong thư mục cấu hình",
+   "TEN_EN": "List the first 4 entries in the configuration directory",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Bạn vừa đăng nhập vào một máy chủ web mô phỏng. Thư mục `may-chu/etc` chứa nhiều tệp cấu hình dịch vụ, nhưng bạn chỉ muốn xem lướt **4 mục đầu tiên** theo thứ tự mặc định của `ls`.\n\nHãy liệt kê 4 mục đầu tiên trong `may-chu/etc` và lưu kết quả vào tệp `ket-qua.txt`.\n\n> Nhắc lệnh: thêm `> ket-qua.txt` vào cuối lệnh để ghi kết quả vào tệp thay vì in ra màn hình.\n\nVí dụ định dạng `ket-qua.txt` (mỗi mục một dòng, đúng 4 dòng):\n\n```text\nten-muc-1\nten-muc-2\nten-muc-3\nten-muc-4\n```",
+   "DE_EN": "You just logged in to a simulated web server. The `may-chu/etc` directory holds several service configuration files, and you only want a quick peek at the **first 4 entries** in default `ls` order.\n\nList the first 4 entries inside `may-chu/etc` and save the output to `ket-qua.txt`.\n\n> Tip: append `> ket-qua.txt` to the end of your command to write its output into a file instead of printing it to the screen.\n\nExpected format of `ket-qua.txt` (one entry per line, 4 lines total):\n\n```text\nentry-1\nentry-2\nentry-3\nentry-4\n```",
+   "GOI_Y1": "Dùng lệnh `ls` kết hợp dấu ống (pipe) `|` sang lệnh `head` để cắt lấy 4 dòng đầu.",
+   "GOI_Y2": "Gõ `ls may-chu/etc | head -n 4` rồi thêm `> ket-qua.txt` ở cuối để lưu vào tệp.",
+   "CHUAN_BI": "mkdir -p may-chu/etc\ntouch may-chu/etc/apt may-chu/etc/cron may-chu/etc/fstab may-chu/etc/hosts may-chu/etc/nginx may-chu/etc/ssh may-chu/etc/sysctl",
+   "KIEM": "if [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -eq 0 ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif [ \"$so_dong\" -ne 4 ]; then\n  echo \"Tệp ket-qua.txt phải có đúng 4 dòng, hiện có $so_dong dòng.\"\n  exit 1\nfi\n\nchuan=$(printf 'apt\\ncron\\nfstab\\nhosts\\n')\nthuc_te=$(cat ket-qua.txt)\nif [ \"$thuc_te\" != \"$chuan\" ]; then\n  echo \"Nội dung 4 dòng trong ket-qua.txt chưa khớp 4 mục đầu tiên của may-chu/etc.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Liệt kê may-chu/etc rồi lấy 4 dòng đầu bằng head và ghi vào ket-qua.txt\nls may-chu/etc | head -n 4 > ket-qua.txt",
+   "SAI": "# Quên cắt 4 dòng đầu bằng head nên ghi toàn bộ 7 mục vào ket-qua.txt\nls may-chu/etc > ket-qua.txt",
+   "GIAI_THICH": "Khi đưa kết quả của `ls` qua dấu ống `|`, `ls` tự động in mỗi tên một dòng theo thứ tự bảng chữ cái; `head -n 4` giữ lại 4 dòng đầu tiên và `> ket-qua.txt` lưu kết quả vào tệp. Lỗi hay gặp là quên `head` nên lưu cả thư mục, hoặc dùng thêm `-l` làm thay đổi định dạng thành nhiều cột."
+  },
+  {
+   "TEN_VI": "Lọc dòng cấu hình thật từ tệp dọn thư mục tạm",
+   "TEN_EN": "Filter active rules from a temp-directory cleanup config",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Nhóm đồ án **LabFlow** có tệp cấu hình `labflow-tmp.conf` mô phỏng quy tắc dọn `/tmp` và `/var/tmp` trên máy chủ. Tệp này chứa xen kẽ nhiều dòng chú thích bắt đầu bằng dấu `#`.\n\nHãy lọc ra **chỉ những dòng cấu hình thật** (bỏ mọi dòng bắt đầu bằng `#`) từ `labflow-tmp.conf` và lưu vào tệp `ket-qua.txt`.\n\n> Nhắc lệnh: thêm `> ket-qua.txt` vào cuối lệnh để ghi kết quả vào tệp.\n\nVí dụ định dạng `ket-qua.txt` (không còn dòng `#`):\n\n```text\nD /tmp ...\nq /var/tmp ...\n```",
+   "DE_EN": "The **LabFlow** project team has a config file `labflow-tmp.conf` modeling cleanup rules for `/tmp` and `/var/tmp`. It mixes active rules with comment lines starting with `#`.\n\nFilter out all comment lines starting with `#` from `labflow-tmp.conf` and save **only the active configuration lines** to `ket-qua.txt`.\n\n> Tip: append `> ket-qua.txt` to the end of your command to save the output to a file.\n\nExpected format of `ket-qua.txt` (no `#` lines):\n\n```text\nD /tmp ...\nq /var/tmp ...\n```",
+   "GOI_Y1": "Trong `grep`, cờ `-v` dùng để đảo ngược kết quả (giữ lại các dòng KHÔNG khớp mẫu).",
+   "GOI_Y2": "Mẫu `'^#'` khớp với dấu `#` ở đầu dòng; kết hợp với `-v` và ghi ra `ket-qua.txt`.",
+   "CHUAN_BI": "cat << 'EOF' > labflow-tmp.conf\n# Cau hinh don thu muc tam cho may chu LabFlow\n# D = lam rong khi khoi dong, q = don file cu theo tuoi\nD /tmp 1777 root root 30d\n# Giu /var/tmp qua lan khoi dong lai\nq /var/tmp 1777 root root 60d\nEOF",
+   "KIEM": "if [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\nif grep -q '^#' ket-qua.txt; then\n  echo \"Tệp ket-qua.txt vẫn còn dòng chú thích bắt đầu bằng dấu #.\"\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 2 ]; then\n  echo \"Tệp ket-qua.txt phải có đúng 2 dòng cấu hình, hiện có $so_dong dòng.\"\n  exit 1\nfi\n\nchuan=$(printf 'D /tmp 1777 root root 30d\\nq /var/tmp 1777 root root 60d\\n')\nthuc_te=$(cat ket-qua.txt)\nif [ \"$thuc_te\" != \"$chuan\" ]; then\n  echo \"Nội dung trong ket-qua.txt chưa khớp các dòng cấu hình thật của labflow-tmp.conf.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Dùng grep -v '^#' để bỏ qua các dòng chú thích bắt đầu bằng #\ngrep -v '^#' labflow-tmp.conf > ket-qua.txt",
+   "SAI": "# Quên cờ -v nên lọc nhầm ra toàn bộ dòng chú thích\ngrep '^#' labflow-tmp.conf > ket-qua.txt",
+   "GIAI_THICH": "Lệnh `grep -v '^#'` là thao tác cực kỳ quen thuộc khi đọc tệp cấu hình trong `/etc` hay `/usr/lib/tmpfiles.d/`: ký hiệu `^#` khớp dấu `#` ở ngay đầu dòng, còn cờ `-v` đảo ngược để loại bỏ chúng. Lỗi phổ biến nhất là quên `-v` khiến lệnh in đúng những dòng chú thích cần bỏ."
+  },
+  {
+   "TEN_VI": "Liệt kê các liên kết tượng trưng ở thư mục gốc mô phỏng",
+   "TEN_EN": "List symbolic links in a simulated root directory",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Trên các bản Linux đời mới, `/bin`, `/sbin` và `/lib` chỉ còn là **liên kết tượng trưng (symlink)** trỏ vào trong `/usr`. Thư mục `goc-linux` mô phỏng lại cấu trúc thư mục gốc đó.\n\nHãy liệt kê dạng danh sách dài (`ls -l`) của `goc-linux`, lọc ra **chỉ những dòng là symlink** (có dấu mũi tên `->`), và lưu vào tệp `ket-qua.txt`.\n\n> Nhắc lệnh: thêm `> ket-qua.txt` vào cuối lệnh để lưu kết quả vào tệp.\n\nVí dụ định dạng mỗi dòng trong `ket-qua.txt`:\n\n```text\nlrwxr-xr-x ... bin -> usr/bin\n```",
+   "DE_EN": "On modern Linux distributions, `/bin`, `/sbin`, and `/lib` are **symbolic links (symlinks)** pointing into `/usr`. The `goc-linux` folder simulates that root layout.\n\nRun a long listing (`ls -l`) of `goc-linux`, filter for **only the symlink lines** (those containing `->`), and save the result to `ket-qua.txt`.\n\n> Tip: append `> ket-qua.txt` to the end of your command to save the output to a file.\n\nExample line format in `ket-qua.txt`:\n\n```text\nlrwxr-xr-x ... bin -> usr/bin\n```",
+   "GOI_Y1": "Liệt kê `goc-linux` bằng `ls -l` rồi đưa qua `|` sang `grep` để tìm chuỗi `\"->\"`.",
+   "GOI_Y2": "Chuỗi `\"->\"` bắt đầu bằng dấu `-`, nên cần đặt `--` trước nó (`grep -- \"->\"`) để `grep` không hiểu nhầm là tùy chọn.",
+   "CHUAN_BI": "mkdir -p goc-linux/etc goc-linux/home goc-linux/proc goc-linux/tmp goc-linux/usr/bin goc-linux/usr/lib goc-linux/usr/sbin goc-linux/var\nln -s usr/bin goc-linux/bin\nln -s usr/lib goc-linux/lib\nln -s usr/sbin goc-linux/sbin",
+   "KIEM": "if [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -eq 0 ]; then\n  echo \"Tệp ket-qua.txt đang rỗng (kiểm tra xem grep có cần dấu -- trước chuỗi tìm kiếm không).\"\n  exit 1\nfi\n\nif grep -qv '^l' ket-qua.txt; then\n  echo \"Tệp ket-qua.txt đang chứa mục không phải symlink (dòng symlink ở dạng dài bắt đầu bằng chữ l).\"\n  exit 1\nfi\n\nif grep -qv -- '->' ket-qua.txt; then\n  echo \"Có dòng trong ket-qua.txt không hiện mũi tên chỉ đích của symlink.\"\n  exit 1\nfi\n\nif [ \"$so_dong\" -ne 3 ]; then\n  echo \"Tệp ket-qua.txt phải có đúng 3 dòng symlink, hiện có $so_dong dòng.\"\n  exit 1\nfi\n\nfor cap in \"bin -> usr/bin\" \"lib -> usr/lib\" \"sbin -> usr/sbin\"; do\n  if ! grep -Eq \"(^|[[:space:]]|/)($cap)\\$\" ket-qua.txt; then\n    echo \"Thiếu hoặc sai một liên kết tượng trưng trong ket-qua.txt.\"\n    exit 1\n  fi\ndone\nexit 0",
+   "LOI_GIAI": "# Dùng ls -l để hiện mũi tên -> của symlink, và grep -- \"->\" để tìm chuỗi bắt đầu bằng dấu -\nls -l goc-linux | grep -- \"->\" > ket-qua.txt",
+   "SAI": "# Tìm theo chữ usr thay vì mũi tên -> nên dính nhầm cả thư mục thật usr\nls -l goc-linux | grep usr > ket-qua.txt",
+   "GIAI_THICH": "`ls -l` hiện rõ loại mục ở ký tự đầu (`l` là symlink, `d` là thư mục thật) cùng đích trỏ tới sau `->`. Cần viết `grep -- \"->\"` vì chuỗi tìm kiếm bắt đầu bằng dấu `-`; nếu thiếu `--`, `grep` sẽ tưởng `->` là cờ không hợp lệ. Lỗi thường gặp khác là lọc theo chữ `usr` làm dính cả thư mục thật `usr`."
+  },
+  {
+   "TEN_VI": "Tìm 3 thư mục tốn đĩa nhất trong var của hệ thống đơn hàng",
+   "TEN_EN": "Find the top 3 largest directories under var in the orders service",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Máy chủ xử lý đơn hàng vừa báo cảnh báo sắp đầy đĩa. Như thường lệ, thủ phạm nằm trong thư mục `var` (mô phỏng tại `don-hang/var/`).\n\nTừ thư mục hiện tại, hãy đo tổng dung lượng từng mục con ngay trong `don-hang/var/*` ở **dạng dễ đọc cho người** (K, M, G), sắp xếp **giảm dần theo đúng đơn vị dung lượng**, lấy **3 mục lớn nhất** và ghi vào tệp `ket-qua.txt`.\n\n> Nhắc lệnh: thêm `> ket-qua.txt` vào cuối chuỗi lệnh để ghi kết quả vào tệp.\n\nVí dụ định dạng `ket-qua.txt` (3 dòng, lớn nhất ở trên cùng):\n\n```text\n2.0M\tdon-hang/var/thu-muc-1\n700K\tdon-hang/var/thu-muc-2\n256K\tdon-hang/var/thu-muc-3\n```",
+   "DE_EN": "The orders server just raised a low-disk warning. As usual, the culprit is under `var` (simulated at `don-hang/var/`).\n\nFrom the current directory, measure the total disk usage of each entry directly under `don-hang/var/*` in **human-readable format** (K, M, G), sort them **largest first by human-readable size**, keep the **top 3**, and save the result to `ket-qua.txt`.\n\n> Tip: append `> ket-qua.txt` to the end of your pipeline to save the output to a file.\n\nExample format of `ket-qua.txt` (3 lines, largest at the top):\n\n```text\n2.0M\tdon-hang/var/folder-1\n700K\tdon-hang/var/folder-2\n256K\tdon-hang/var/folder-3\n```",
+   "GOI_Y1": "Dùng `du -sh don-hang/var/*` để tính tổng dung lượng từng thư mục con ở dạng dễ đọc (K, M, G).",
+   "GOI_Y2": "Nối sang `sort -rh` (giảm dần theo đơn vị K/M/G, KHÔNG phải `-rn`), rồi `head -n 3`, cuối cùng `> ket-qua.txt`.",
+   "CHUAN_BI": "mkdir -p don-hang/var/lib don-hang/var/log don-hang/var/cache don-hang/var/backups don-hang/var/spool don-hang/var/tmp\npython3 -c '\nfiles = {\n    \"don-hang/var/lib/orders.db\": 2097152,\n    \"don-hang/var/log/orders.log\": 716800,\n    \"don-hang/var/cache/invoices.cache\": 262144,\n    \"don-hang/var/backups/daily.bak\": 65536,\n    \"don-hang/var/spool/mail.queue\": 16384,\n    \"don-hang/var/tmp/upload.part\": 8192,\n}\nfor path, size in files.items():\n    with open(path, \"wb\") as f:\n        f.write(b\"x\" * size)\n'",
+   "KIEM": "if [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 3 ]; then\n  echo \"Tệp ket-qua.txt phải có đúng 3 dòng, hiện có $so_dong dòng.\"\n  exit 1\nfi\n\nif ! awk '{ if ($1 !~ /^[0-9]+([.,][0-9]+)?[KMGTB]$/) exit 1 }' ket-qua.txt; then\n  echo \"Cột dung lượng chưa ở dạng dễ đọc cho người (như K, M, G — kiểm tra cờ -h của du).\"\n  exit 1\nfi\n\nthu_tu=$(awk '{ p=$2; sub(/^\\.\\//, \"\", p); sub(/\\/$/, \"\", p); print p }' ket-qua.txt)\nchuan=$(printf 'don-hang/var/lib\\ndon-hang/var/log\\ndon-hang/var/cache\\n')\nif [ \"$thu_tu\" != \"$chuan\" ]; then\n  echo \"Thứ tự 3 thư mục tốn dung lượng nhất chưa đúng (nhớ sắp xếp giảm dần theo đơn vị K/M/G).\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Tính tổng dung lượng dạng dễ đọc (-sh), sắp xếp giảm dần theo đơn vị (-rh), lấy 3 dòng đầu\ndu -sh don-hang/var/* 2>/dev/null | sort -rh | head -n 3 > ket-qua.txt",
+   "SAI": "# Dùng sort -rn thay vì sort -rh nên 700K bị xếp lớn hơn 2.0M\ndu -sh don-hang/var/* 2>/dev/null | sort -rn | head -n 3 > ket-qua.txt",
+   "GIAI_THICH": "`du -sh` tóm gọn tổng dung lượng (`-s`) kèm đơn vị K/M/G (`-h`). Phải dùng `sort -rh` để `sort` hiểu `2.0M` lớn hơn `700K`; nếu dùng nhầm `sort -rn`, máy chỉ so con số `700` với `2.0` nên thư mục `var/lib` nặng nhất lại tụt xuống cuối danh sách."
+  },
+  {
+   "TEN_VI": "Chứng minh hai đường dẫn là cùng một chương trình bằng số inode",
+   "TEN_EN": "Prove two paths refer to the same program using inode numbers",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Trong thư mục công cụ xử lý ảnh `anh-studio/`, bạn thấy chương trình `nen-anh` xuất hiện ở cả hai đường dẫn: `anh-studio/bin/nen-anh` và `anh-studio/usr/bin/nen-anh`.\n\nHãy liệt kê **dạng danh sách dài kèm số inode** (cờ `-li` của `ls`) cho cả hai đường dẫn trên để chứng minh chúng thực chất là cùng một tệp trên đĩa (trùng số inode ở cột đầu tiên), rồi ghi kết quả vào `ket-qua.txt`.\n\n> Nhắc lệnh: thêm `> ket-qua.txt` vào cuối lệnh để ghi kết quả vào tệp.\n\nVí dụ định dạng `ket-qua.txt` (2 dòng có cùng số inode ở cột đầu):\n\n```text\n1234567 -rwxr-xr-x ... anh-studio/bin/nen-anh\n1234567 -rwxr-xr-x ... anh-studio/usr/bin/nen-anh\n```",
+   "DE_EN": "Inside the photo-processing folder `anh-studio/`, the program `nen-anh` appears at two paths: `anh-studio/bin/nen-anh` and `anh-studio/usr/bin/nen-anh`.\n\nList both paths in **long format with inode numbers** (`ls -li`) to prove they are actually the exact same file on disk (same inode number in the first column), and save the output to `ket-qua.txt`.\n\n> Tip: append `> ket-qua.txt` to the end of your command to save the output to a file.\n\nExample format of `ket-qua.txt` (2 lines sharing the same inode number in column 1):\n\n```text\n1234567 -rwxr-xr-x ... anh-studio/bin/nen-anh\n1234567 -rwxr-xr-x ... anh-studio/usr/bin/nen-anh\n```",
+   "GOI_Y1": "Lệnh `ls` nhận nhiều đường dẫn cùng lúc; cờ `-i` in thêm số inode ở cột đầu tiên.",
+   "GOI_Y2": "Chạy `ls -li anh-studio/bin/nen-anh anh-studio/usr/bin/nen-anh` và thêm `> ket-qua.txt`.",
+   "CHUAN_BI": "mkdir -p anh-studio/usr/bin anh-studio/usr/local/bin\nprintf '#!/bin/sh\\necho \"dang nen anh\"\\n' > anh-studio/usr/bin/nen-anh\nchmod +x anh-studio/usr/bin/nen-anh\nln -s usr/bin anh-studio/bin",
+   "KIEM": "if [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 2 ]; then\n  echo \"Tệp ket-qua.txt phải có đúng 2 dòng ứng với 2 đường dẫn, hiện có $so_dong dòng.\"\n  exit 1\nfi\n\ninode_that=$(ls -i anh-studio/usr/bin/nen-anh | awk '{print $1}')\nif ! awk -v target=\"$inode_that\" '{ if ($1 != target) exit 1 }' ket-qua.txt; then\n  echo \"Cột đầu tiên của hai dòng chưa phải là số inode trùng khớp của chương trình nen-anh.\"\n  exit 1\nfi\n\nif ! awk '{ if ($2 !~ /^-/) exit 1 }' ket-qua.txt; then\n  echo \"Chưa dùng dạng danh sách dài (-l) kèm số inode.\"\n  exit 1\nfi\n\nduong_dan=$(awk '{ p=$NF; sub(/^\\.\\//, \"\", p); print p }' ket-qua.txt | sort)\nchuan=$(printf 'anh-studio/bin/nen-anh\\nanh-studio/usr/bin/nen-anh\\n')\nif [ \"$duong_dan\" != \"$chuan\" ]; then\n  echo \"Cần liệt kê đủ cả hai đường dẫn tới nen-anh (qua bin và qua usr/bin).\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Dùng ls -li để hiện số inode ở cột đầu và thông tin tệp cho cả hai đường dẫn\nls -li anh-studio/bin/nen-anh anh-studio/usr/bin/nen-anh > ket-qua.txt",
+   "SAI": "# Quên cờ -i nên không có số inode ở cột đầu để chứng minh hai đường dẫn là cùng một tệp\nls -l anh-studio/bin/nen-anh anh-studio/usr/bin/nen-anh > ket-qua.txt",
+   "GIAI_THICH": "Vì `anh-studio/bin` là symlink trỏ sang `usr/bin`, hai đường dẫn `anh-studio/bin/nen-anh` và `anh-studio/usr/bin/nen-anh` đi tới cùng một tệp vật lý nên `ls -li` hiển thị cùng một số inode ở cột đầu. Lỗi hay gặp là quên cờ `-i` (chỉ gõ `ls -l`), hoặc chỉ gõ tới tên thư mục `anh-studio/bin` thay vì tới tận tệp `nen-anh`."
+  },
+  {
+   "TEN_VI": "Sắp xếp 6 tệp của dự án LabFlow vào đúng vị trí chuẩn FHS",
+   "TEN_EN": "Place 6 LabFlow server files into their proper FHS directories",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Bạn vừa nhận bàn giao máy chủ cho đồ án nhóm **LabFlow** (mô phỏng trong thư mục `vps-labflow/`). Người phụ trách cũ chưa quen chuẩn **FHS (Filesystem Hierarchy Standard)** nên đã gom tạm 6 tệp mới vào `vps-labflow/nhap/`.\n\nHãy dùng `ls` khám phá các thư mục con có sẵn bên trong `vps-labflow/`, rồi di chuyển từng tệp từ `vps-labflow/nhap/` vào đúng vị trí theo 5 câu hỏi FHS đã học (giữ nguyên tên tệp):\n\n- `backup-db`: script sao lưu cơ sở dữ liệu do nhóm tự viết (cài ngoài trình quản lý gói).\n- `nginx.conf`: tệp cấu hình máy chủ web Nginx do quản trị viên chỉnh sửa.\n- `app.log`: tệp nhật ký (log) của ứng dụng `labflow`, phình to dần khi chạy.\n- `users.db`: tệp cơ sở dữ liệu của ứng dụng `labflow`, phình to dần khi chạy.\n- `ghi-chu-an.txt`: tệp ghi chú cá nhân của thành viên `an`.\n- `viec-do.tmp`: tệp tạm cho tác vụ đang làm dở, **cần sống sót qua một lần khởi động lại máy**.\n\n> Nhắc lệnh: dùng `mv <tệp-nguồn> <thư-mục-đích>/` để di chuyển tệp (ví dụ: `mv vps-labflow/nhap/ten-tep vps-labflow/thu-muc-dich/`). Sau khi hoàn tất, thư mục `vps-labflow/nhap/` phải trống.",
+   "DE_EN": "You just inherited the server for the **LabFlow** group project (simulated inside `vps-labflow/`). The previous maintainer was unsure about the **FHS (Filesystem Hierarchy Standard)** and dropped 6 new files into `vps-labflow/nhap/`.\n\nUse `ls` to inspect the existing subdirectories under `vps-labflow/`, then move each file from `vps-labflow/nhap/` into its proper FHS location (keep the original filenames):\n\n- `backup-db`: a backup script written by your team (installed outside the package manager).\n- `nginx.conf`: Nginx web server configuration edited by administrators.\n- `app.log`: log file for the `labflow` service, growing while the service runs.\n- `users.db`: database file for the `labflow` service, growing while the service runs.\n- `ghi-chu-an.txt`: personal notes belonging to user `an`.\n- `viec-do.tmp`: temporary work-in-progress file that **must survive a reboot**.\n\n> Tip: use `mv <source-file> <target-dir>/` to move each file (for example: `mv vps-labflow/nhap/file vps-labflow/target-dir/`). When finished, `vps-labflow/nhap/` must be empty.",
+   "GOI_Y1": "Áp dụng luật 5 câu hỏi: cấu hình vào `etc`, log vào `var/log`, dữ liệu dịch vụ vào `var/lib`, đồ cá nhân vào `home/<tên>`.",
+   "GOI_Y2": "Tránh 2 cái bẫy trong bài: script tự viết đặt vào `usr/local/bin` (không đặt vào `usr/bin`), và tệp tạm cần sống sót qua khởi động lại đặt vào `var/tmp` (không đặt vào `tmp`).",
+   "CHUAN_BI": "mkdir -p vps-labflow/nhap \\\n  vps-labflow/etc/nginx \\\n  vps-labflow/usr/bin \\\n  vps-labflow/usr/local/bin \\\n  vps-labflow/var/log/labflow \\\n  vps-labflow/var/lib/labflow \\\n  vps-labflow/var/tmp \\\n  vps-labflow/tmp \\\n  vps-labflow/home/an \\\n  vps-labflow/root \\\n  vps-labflow/opt\n\nprintf '#!/bin/sh\\necho \"backup db\"\\n' > vps-labflow/nhap/backup-db\nprintf 'server { listen 80; }\\n' > vps-labflow/nhap/nginx.conf\nprintf '2026-09-28 INFO LabFlow started\\n' > vps-labflow/nhap/app.log\nprintf 'SQLITE_HEADER_LABFLOW_USERS\\n' > vps-labflow/nhap/users.db\nprintf 'Ghi chu ca nhan cua An\\n' > vps-labflow/nhap/ghi-chu-an.txt\nprintf 'PENDING_BATCH_JOB_42\\n' > vps-labflow/nhap/viec-do.tmp",
+   "KIEM": "loi=0\n\nif [ -f vps-labflow/usr/bin/backup-db ]; then\n  echo \"Tệp backup-db đang nằm trong usr/bin — nơi trình quản lý gói quản lý và có thể ghi đè khi nâng cấp.\"\n  loi=1\nelif [ ! -f vps-labflow/usr/local/bin/backup-db ]; then\n  echo \"Chưa đặt tệp backup-db vào đúng thư mục dành cho chương trình tự cài.\"\n  loi=1\nelif ! grep -q 'backup db' vps-labflow/usr/local/bin/backup-db; then\n  echo \"Nội dung tệp backup-db đã bị thay đổi.\"\n  loi=1\nfi\n\nif [ ! -f vps-labflow/etc/nginx/nginx.conf ]; then\n  echo \"Chưa đặt tệp nginx.conf vào đúng thư mục cấu hình dịch vụ.\"\n  loi=1\nelif ! grep -q 'listen 80' vps-labflow/etc/nginx/nginx.conf; then\n  echo \"Nội dung tệp nginx.conf đã bị thay đổi.\"\n  loi=1\nfi\n\nif [ ! -f vps-labflow/var/log/labflow/app.log ]; then\n  echo \"Chưa đặt tệp app.log vào đúng thư mục nhật ký của ứng dụng.\"\n  loi=1\nelif ! grep -q 'LabFlow started' vps-labflow/var/log/labflow/app.log; then\n  echo \"Nội dung tệp app.log đã bị thay đổi.\"\n  loi=1\nfi\n\nif [ ! -f vps-labflow/var/lib/labflow/users.db ]; then\n  echo \"Chưa đặt tệp users.db vào đúng thư mục dữ liệu ứng dụng.\"\n  loi=1\nelif ! grep -q 'SQLITE_HEADER_LABFLOW_USERS' vps-labflow/var/lib/labflow/users.db; then\n  echo \"Nội dung tệp users.db đã bị thay đổi.\"\n  loi=1\nfi\n\nif [ ! -f vps-labflow/home/an/ghi-chu-an.txt ]; then\n  echo \"Chưa đặt tệp ghi-chu-an.txt vào đúng thư mục cá nhân của người dùng.\"\n  loi=1\nelif ! grep -q 'Ghi chu ca nhan' vps-labflow/home/an/ghi-chu-an.txt; then\n  echo \"Nội dung tệp ghi-chu-an.txt đã bị thay đổi.\"\n  loi=1\nfi\n\nif [ -f vps-labflow/tmp/viec-do.tmp ]; then\n  echo \"Tệp viec-do.tmp đang nằm trong tmp — thư mục này sẽ bị xoá khi khởi động lại.\"\n  loi=1\nelif [ ! -f vps-labflow/var/tmp/viec-do.tmp ]; then\n  echo \"Chưa đặt tệp viec-do.tmp vào đúng thư mục tạm sống sót qua khởi động lại.\"\n  loi=1\nelif ! grep -q 'PENDING_BATCH_JOB_42' vps-labflow/var/tmp/viec-do.tmp; then\n  echo \"Nội dung tệp viec-do.tmp đã bị thay đổi.\"\n  loi=1\nfi\n\ncon_lai=$(ls -A vps-labflow/nhap | wc -l | tr -d ' ')\nif [ \"$con_lai\" -ne 0 ]; then\n  echo \"Thư mục vps-labflow/nhap vẫn còn tệp chưa được di chuyển hết.\"\n  loi=1\nfi\n\nexit \"$loi\"",
+   "LOI_GIAI": "# Script tự viết vào usr/local/bin để trình quản lý gói không ghi đè\nmv vps-labflow/nhap/backup-db vps-labflow/usr/local/bin/\n# Cấu hình dịch vụ vào etc/nginx\nmv vps-labflow/nhap/nginx.conf vps-labflow/etc/nginx/\n# Log phình dần vào var/log/labflow\nmv vps-labflow/nhap/app.log vps-labflow/var/log/labflow/\n# Cơ sở dữ liệu ứng dụng vào var/lib/labflow\nmv vps-labflow/nhap/users.db vps-labflow/var/lib/labflow/\n# Tệp cá nhân của an vào home/an\nmv vps-labflow/nhap/ghi-chu-an.txt vps-labflow/home/an/\n# Tệp tạm cần sống sót qua khởi động lại vào var/tmp\nmv vps-labflow/nhap/viec-do.tmp vps-labflow/var/tmp/",
+   "SAI": "# Dính 2 bẫy phổ biến: thả script tự viết vào usr/bin và thả tệp tạm sống qua reboot vào tmp\nmv vps-labflow/nhap/backup-db vps-labflow/usr/bin/\nmv vps-labflow/nhap/nginx.conf vps-labflow/etc/nginx/\nmv vps-labflow/nhap/app.log vps-labflow/var/log/labflow/\nmv vps-labflow/nhap/users.db vps-labflow/var/lib/labflow/\nmv vps-labflow/nhap/ghi-chu-an.txt vps-labflow/home/an/\nmv vps-labflow/nhap/viec-do.tmp vps-labflow/tmp/",
+   "GIAI_THICH": "Mỗi thư mục trong FHS trả lời hai câu hỏi: ai ghi vào đây và nó có sống sót qua lần nâng cấp/khởi động lại không. Hai lỗi đi làm hay gặp nhất là thả script tự viết vào `/usr/bin` (sẽ bị trình quản lý gói đụng tới, phải đặt vào `/usr/local/bin`) và để tệp tạm cần qua lần khởi động lại vào `/tmp` (bị dọn khi reboot, phải đặt vào `/var/tmp`)."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Đoạn lệnh sau tạo một symlink `bin -> usr/bin` rồi chạy `ls bin` và `ls -d bin`. Màn hình sẽ in ra gì?",
+   "HOI_EN": "The commands below create a symlink `bin -> usr/bin` and run `ls bin` followed by `ls -d bin`. What will be printed?",
+   "LENH": "mkdir -p usr/bin\ntouch usr/bin/chay\nln -s usr/bin bin\nls bin\nls -d bin",
+   "SAI1": "bin\nbin",
+   "SAI2": "chay\nchay",
+   "SAI3": "usr/bin\nbin",
+   "GIAI_THICH": "Khi không có cờ `-d` hay `-l`, `ls bin` tự động đi theo symlink `bin` vào thư mục đích `usr/bin` và liệt kê nội dung bên trong là `chay`. Ngược lại, cờ `-d` bảo `ls` chỉ hiển thị chính bản thân mục `bin` chứ không mở bên trong nó.",
+   "DUNG": "chay\nbin"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau lọc tệp cấu hình `tmp.conf` bằng `grep -v '^#'`. Kết quả in ra là gì?",
+   "HOI_EN": "The commands below filter `tmp.conf` with `grep -v '^#'`. What is the output?",
+   "LENH": "printf '# cau hinh tmp\\nD /tmp 1777 root root 30d\\nq /var/tmp 1777 root root 10d # giu qua reboot\\n' > tmp.conf\ngrep -v '^#' tmp.conf",
+   "SAI1": "D /tmp 1777 root root 30d",
+   "SAI2": "# cau hinh tmp",
+   "SAI3": "D /tmp 1777 root root 30d\nq /var/tmp 1777 root root 10d",
+   "GIAI_THICH": "Mẫu `'^#'` chỉ khớp những dòng có dấu `#` nằm ngay đầu dòng, nên dòng đầu bị loại bỏ. Dòng thứ ba có `#` nằm ở giữa chứ không ở đầu dòng, và `grep` chỉ lọc nguyên dòng (không cắt bớt cuối dòng), nên cả dòng thứ ba vẫn được giữ nguyên.",
+   "DUNG": "D /tmp 1777 root root 30d\nq /var/tmp 1777 root root 10d # giu qua reboot"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau dùng `sort -rn` (nhầm với `sort -rh`) trên danh sách dung lượng thư mục `var`. Hai dòng in ra là gì?",
+   "HOI_EN": "The commands below run `sort -rn` (instead of `sort -rh`) on a list of `var` directory sizes. What two lines are printed?",
+   "LENH": "printf '2.1G /var/lib\\n890M /var/log\\n412M /var/cache\\n18M /var/backups\\n' > dung-luong.txt\nsort -rn dung-luong.txt | head -n 2",
+   "SAI1": "2.1G /var/lib\n890M /var/log",
+   "SAI2": "2.1G /var/lib\n18M /var/backups",
+   "SAI3": "18M /var/backups\n2.1G /var/lib",
+   "GIAI_THICH": "Cờ `-n` chỉ so sánh phần số ở đầu dòng (`890`, `412`, `18`, `2.1`) và bỏ qua đơn vị `M`/`G`. Khi đảo ngược giảm dần với `-r`, `890` và `412` đứng đầu còn `2.1G` bị đẩy xuống cuối. Muốn xếp đúng theo đơn vị K/M/G phải dùng `sort -rh`.",
+   "DUNG": "890M /var/log\n412M /var/cache"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau tạo symlink `bin -> usr/bin`, ghi đè tệp qua đường `bin/cong-cu`, rồi đọc lại bằng `cat usr/bin/cong-cu`. Màn hình sẽ in ra gì?",
+   "HOI_EN": "The commands below create a symlink `bin -> usr/bin`, write to `bin/cong-cu`, and then read `usr/bin/cong-cu`. What will be printed?",
+   "LENH": "mkdir -p usr/bin\necho \"ban-1\" > usr/bin/cong-cu\nln -s usr/bin bin\necho \"ban-2\" > bin/cong-cu\ncat usr/bin/cong-cu",
+   "SAI1": "ban-1",
+   "SAI2": "ban-1\nban-2",
+   "SAI3": "usr/bin",
+   "GIAI_THICH": "`bin` chỉ là symlink trỏ sang `usr/bin` — hai con đường dẫn tới đúng một tệp duy nhất, không phải bản sao. Khi ghi bằng `>` vào `bin/cong-cu`, nội dung `ban-1` bị ghi đè thành `ban-2` ngay trên `usr/bin/cong-cu`.",
+   "DUNG": "ban-2"
+  }
+ ],
+ "slug": "lnx-1-3-cay-thu-muc",
+ "loi": []
+}

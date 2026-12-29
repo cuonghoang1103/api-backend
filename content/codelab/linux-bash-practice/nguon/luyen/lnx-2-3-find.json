@@ -1,0 +1,138 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Tìm tệp JSON theo độ sâu với find",
+   "TEN_EN": "Find JSON files with maxdepth",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Thư mục `labflow/` của đồ án nhóm LabFlow chứa nhiều tệp cấu hình ở các tầng thư mục khác nhau, kèm một tệp `sample.json` nằm ngay ở thư mục hiện tại.\n\nHãy dùng một lệnh `find` bắt đầu từ thư mục `labflow` để tìm tất cả **tệp thường** (regular file) có đuôi `.json` ở độ sâu tối đa **2 cấp** bên dưới `labflow`, rồi ghi kết quả vào tệp `ket-qua.txt`.\n\nNhắc: thêm `> ket-qua.txt` vào cuối lệnh để ghi kết quả vào tệp. Mỗi dòng trong `ket-qua.txt` là một đường dẫn bắt đầu bằng `labflow/`, ví dụ:\n\n    labflow/package.json",
+   "DE_EN": "The `labflow/` directory for the LabFlow team project contains configuration files at several depths, alongside a `sample.json` file in the current directory.\n\nRun a single `find` command starting from `labflow` to find all **regular files** ending in `.json` up to a maximum depth of **2 levels** under `labflow`, and save the output to `ket-qua.txt`.\n\nTip: append `> ket-qua.txt` to the end of your command to write the output to the file. Each line in `ket-qua.txt` should be a path starting with `labflow/`, for example:\n\n    labflow/package.json",
+   "GOI_Y1": "Đặt tuỳ chọn vị trí `-maxdepth 2` trước các phép thử `-type f` và `-name`.",
+   "GOI_Y2": "Luôn đặt mẫu `\"*.json\"` trong dấu nháy để shell không khai triển sẵn thành `sample.json`.",
+   "CHUAN_BI": "mkdir -p labflow/src/api labflow/config/fake.json\nprintf '{\"name\":\"root\"}\\n' > sample.json\nprintf '{\"name\":\"labflow\"}\\n' > labflow/package.json\nprintf '{\"routes\":[]}\\n' > labflow/src/routes.json\nprintf '{\"host\":\"localhost\"}\\n' > labflow/config/db.json\nprintf '{\"v\":1}\\n' > labflow/src/api/schema.json\nprintf 'export const ok = true;\\n' > labflow/src/app.ts",
+   "KIEM": "if [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\ngot=$(sed 's|^\\./||' ket-qua.txt | sed '/^$/d' | LC_ALL=C sort)\nwant=$(printf 'labflow/config/db.json\\nlabflow/package.json\\nlabflow/src/routes.json')\n\nif [ -z \"$got\" ]; then\n  echo \"Tệp ket-qua.txt đang rỗng — kiểm tra xem đã đặt mẫu tên trong dấu nháy chưa.\"\n  exit 1\nfi\n\nif echo \"$got\" | grep -qx 'labflow/config/fake.json'; then\n  echo \"Kết quả có chứa thư mục fake.json — chỉ được lấy tệp thường.\"\n  exit 1\nfi\n\nif echo \"$got\" | grep -qx 'labflow/src/api/schema.json'; then\n  echo \"Kết quả có chứa tệp ở độ sâu 3 — cần giới hạn độ sâu tối đa 2 cấp.\"\n  exit 1\nfi\n\nif [ \"$got\" != \"$want\" ]; then\n  echo \"Danh sách trong ket-qua.txt chưa khớp đúng các tệp .json hợp lệ.\"\n  exit 1\nfi",
+   "LOI_GIAI": "# Đặt -maxdepth 2 trước các phép thử, lọc tệp thường bằng -type f, đặt \"*.json\" trong nháy tránh shell khai triển\nfind labflow -maxdepth 2 -type f -name \"*.json\" > ket-qua.txt",
+   "SAI": "# Quên dấu nháy quanh *.json khiến shell khai triển thành sample.json ngay tại thư mục hiện tại\nfind labflow -maxdepth 2 -type f -name *.json > ket-qua.txt",
+   "GIAI_THICH": "`find` yêu cầu đường dẫn bắt đầu đứng đầu tiên (`labflow`), tiếp đến là tuỳ chọn vị trí (`-maxdepth 2`), rồi mới tới các phép thử (`-type f`, `-name \"*.json\"`). Nếu quên dấu nháy quanh `*.json`, shell tự khai triển glob thành `sample.json` trước khi gọi `find`, nên không khớp tệp nào trong `labflow/`. Dùng `-type f` giúp loại bỏ thư mục giả tên `fake.json`."
+  },
+  {
+   "TEN_VI": "Tìm ảnh không phân biệt hoa thường với -o",
+   "TEN_EN": "Case-insensitive image search with -o",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Thư mục `anh/` lưu ảnh từ nhiều thiết bị nên phần mở rộng viết lẫn cả chữ thường và chữ in hoa (`.jpg`, `.JPG`, `.png`, `.PNG`), ngoài ra còn có cả một thư mục tên `thu-muc.png`.\n\nHãy dùng một lệnh `find` bắt đầu từ `anh` để tìm tất cả **tệp thường** có đuôi `.jpg` hoặc `.png` (không phân biệt chữ hoa chữ thường), rồi ghi danh sách vào tệp `ket-qua.txt`.\n\nNhắc: thêm `> ket-qua.txt` vào cuối lệnh để ghi kết quả vào tệp. Mỗi dòng có dạng `anh/...`, ví dụ:\n\n    anh/bien.jpg\n    anh/nui/binh-minh.JPG",
+   "DE_EN": "The `anh/` directory holds photos from several devices with mixed-case extensions (`.jpg`, `.JPG`, `.png`, `.PNG`), plus a directory named `thu-muc.png`.\n\nRun a single `find` command starting from `anh` to find all **regular files** ending in `.jpg` or `.png` (case-insensitive), and save the result to `ket-qua.txt`.\n\nTip: append `> ket-qua.txt` to the end of your command to write the output to the file. Each line should look like `anh/...`, for example:\n\n    anh/bien.jpg\n    anh/nui/binh-minh.JPG",
+   "GOI_Y1": "Dùng `-iname` thay cho `-name` để tìm không phân biệt chữ hoa chữ thường.",
+   "GOI_Y2": "Khi nối hai điều kiện bằng `-o` (HOẶC), hãy bọc chúng trong cặp ngoặc thoát `\\( ... \\)` để `-type f` áp dụng cho cả hai nhánh.",
+   "CHUAN_BI": "mkdir -p anh/nui anh/banner anh/thu-muc.png\nprintf 'img\\n' > anh/bien.jpg\nprintf 'img\\n' > anh/nui/binh-minh.JPG\nprintf 'img\\n' > anh/logo.png\nprintf 'img\\n' > anh/banner/HEADER.PNG\nprintf 'note\\n' > anh/ghi-chu.txt\nprintf 'vector\\n' > anh/icon.svg",
+   "KIEM": "if [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\ngot=$(sed 's|^\\./||' ket-qua.txt | sed '/^$/d' | LC_ALL=C sort)\nwant=$(printf 'anh/banner/HEADER.PNG\\nanh/bien.jpg\\nanh/logo.png\\nanh/nui/binh-minh.JPG')\n\nif echo \"$got\" | grep -qx 'anh/thu-muc.png'; then\n  echo \"Kết quả có chứa thư mục thu-muc.png — kiểm tra lại cặp ngoặc khi kết hợp -type f với -o.\"\n  exit 1\nfi\n\nif ! echo \"$got\" | grep -qx 'anh/nui/binh-minh.JPG' || ! echo \"$got\" | grep -qx 'anh/banner/HEADER.PNG'; then\n  echo \"Thiếu các tệp ảnh có đuôi viết hoa (.JPG hoặc .PNG).\"\n  exit 1\nfi\n\nif [ \"$got\" != \"$want\" ]; then\n  echo \"Danh sách trong ket-qua.txt chưa đúng các tệp ảnh cần tìm.\"\n  exit 1\nfi",
+   "LOI_GIAI": "# Bọc hai điều kiện -iname bằng \\( ... \\) để -type f áp dụng cho cả .jpg lẫn .png\nfind anh -type f \\( -iname \"*.jpg\" -o -iname \"*.png\" \\) > ket-qua.txt",
+   "SAI": "# Thiếu ngoặc quanh -o nên -type f chỉ đi kèm nhánh *.jpg, làm lọt thư mục anh/thu-muc.png\nfind anh -type f -iname \"*.jpg\" -o -iname \"*.png\" > ket-qua.txt",
+   "GIAI_THICH": "Trong `find`, phép VÀ ngầm định có độ ưu tiên cao hơn `-o` (HOẶC). Nếu thiếu ngoặc `\\( ... \\)`, biểu thức được hiểu là `(-type f VÀ -iname \"*.jpg\") HOẶC (-iname \"*.png\")`, nên thư mục `anh/thu-muc.png` vẫn khớp nhánh sau. Cần thêm dấu gạch chéo ngược `\\` trước ngoặc để shell không diễn giải ngoặc trước `find`."
+  },
+  {
+   "TEN_VI": "Bỏ qua node_modules và .git với -prune",
+   "TEN_EN": "Skip node_modules and .git with -prune",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Trong thư mục `du-an/` của nhóm LabFlow có mã nguồn TypeScript, tệp mốc `du-an/moc-deploy.txt`, cùng hai thư mục nặng `node_modules` và `.git`.\n\nHãy dùng một lệnh `find` bắt đầu từ `du-an` để tìm tất cả **tệp thường** thoả đồng thời các điều kiện sau:\n- Không đi vào thư mục `node_modules` và `.git` (nên dùng `-prune`).\n- Có đuôi `.ts`, nhưng **loại trừ** các tệp kiểm thử có đuôi `.test.ts`.\n- Được chỉnh sửa **mới hơn** tệp `du-an/moc-deploy.txt`.\n\nGhi danh sách tìm được vào `ket-qua.txt` (thêm `> ket-qua.txt` vào cuối lệnh). Mỗi dòng có dạng `du-an/...`, ví dụ:\n\n    du-an/src/index.ts",
+   "DE_EN": "The LabFlow `du-an/` directory contains TypeScript source files, a marker file `du-an/moc-deploy.txt`, and two large folders `node_modules` and `.git`.\n\nRun a single `find` command starting from `du-an` to find all **regular files** matching all of the following conditions:\n- Do not descend into `node_modules` or `.git` (use `-prune`).\n- End with `.ts`, while **excluding** test files ending in `.test.ts`.\n- Modified **more recently** than `du-an/moc-deploy.txt`.\n\nWrite the matching paths to `ket-qua.txt` (append `> ket-qua.txt` to the command). Each line should start with `du-an/`, for example:\n\n    du-an/src/index.ts",
+   "GOI_Y1": "Mẫu chuẩn cho `-prune` là: `find du-an \\( -name node_modules -o -name .git \\) -prune -o ... -print`. Đừng quên `-print` ở cuối.",
+   "GOI_Y2": "Dùng `\\! -name \"*.test.ts\"` để phủ định tên tệp kiểm thử và `-newer du-an/moc-deploy.txt` để so thời gian sửa đổi.",
+   "CHUAN_BI": "mkdir -p du-an/src/api du-an/node_modules/pkg du-an/.git/hooks\nprintf 'old\\n' > du-an/src/cu.ts\ntouch -t 202401100900 du-an/src/cu.ts\nprintf 'deploy\\n' > du-an/moc-deploy.txt\ntouch -t 202406011200 du-an/moc-deploy.txt\nprintf 'new\\n' > du-an/src/index.ts\nprintf 'new\\n' > du-an/src/api/auth.ts\nprintf 'test\\n' > du-an/src/api/auth.test.ts\nprintf 'dep\\n' > du-an/node_modules/pkg/lib.ts\nprintf 'hook\\n' > du-an/.git/hooks/check.ts\nprintf 'doc\\n' > du-an/README.md\ntouch -t 202406020800 du-an/src/index.ts du-an/src/api/auth.ts du-an/src/api/auth.test.ts du-an/node_modules/pkg/lib.ts du-an/.git/hooks/check.ts du-an/README.md",
+   "KIEM": "if [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\ngot=$(sed 's|^\\./||' ket-qua.txt | sed '/^$/d' | LC_ALL=C sort)\nwant=$(printf 'du-an/src/api/auth.ts\\ndu-an/src/index.ts')\n\nif echo \"$got\" | grep -Eq 'node_modules|\\.git'; then\n  echo \"Kết quả vẫn chứa đường dẫn thuộc node_modules hoặc .git (nhớ đặt -print ở cuối khi dùng -prune).\"\n  exit 1\nfi\n\nif echo \"$got\" | grep -qx 'du-an/src/api/auth.test.ts'; then\n  echo \"Kết quả vẫn chứa tệp kiểm thử *.test.ts cần loại trừ.\"\n  exit 1\nfi\n\nif echo \"$got\" | grep -qx 'du-an/src/cu.ts'; then\n  echo \"Kết quả vẫn chứa tệp cũ hơn du-an/moc-deploy.txt.\"\n  exit 1\nfi\n\nif [ \"$got\" != \"$want\" ]; then\n  echo \"Danh sách trong ket-qua.txt chưa đúng các tệp .ts mới thay đổi.\"\n  exit 1\nfi",
+   "LOI_GIAI": "# Dùng -prune cắt nhánh node_modules và .git, thêm -print ở nhánh sau để không in chính hai thư mục bị cắt\nfind du-an \\( -name node_modules -o -name .git \\) -prune -o -type f -name \"*.ts\" \\! -name \"*.test.ts\" -newer du-an/moc-deploy.txt -print > ket-qua.txt",
+   "SAI": "# Quên -print ở cuối khiến find tự bọc toàn bộ biểu thức với -print và in luôn cả du-an/node_modules lẫn du-an/.git\nfind du-an \\( -name node_modules -o -name .git \\) -prune -o -type f -name \"*.ts\" \\! -name \"*.test.ts\" -newer du-an/moc-deploy.txt > ket-qua.txt",
+   "GIAI_THICH": "Khi gặp `node_modules` hoặc `.git`, `-prune` chặn `find` đi sâu vào trong và trả về đúng (true). Nếu bạn quên đặt `-print` ở cuối nhánh `-o`, `find` tự gắn `-print` cho toàn bộ biểu thức nên in luôn cả tên hai thư mục vừa bị cắt nhánh. Phép phủ định `\\!` cần dấu `\\` để tránh history expansion trong bash tương tác."
+  },
+  {
+   "TEN_VI": "Sao lưu tệp đơn hàng có dấu cách trong tên",
+   "TEN_EN": "Back up order files containing spaces",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Thư mục `don-hang/` lưu các tệp xuất đơn hàng `.csv` theo tháng. Nhiều tên thư mục và tên tệp có **dấu cách** (ví dụ `don-hang/thang 05/don hang vip.csv`), đồng thời có cả tệp ghi chú `.txt` và một thư mục tên `don-hang/nhap.csv`.\n\nHãy dùng một lệnh `find` để **đổi tên** tất cả **tệp thường** `.csv` trong `don-hang/` bằng cách thêm đuôi `.bak` vào cuối tên tệp (ví dụ `don-hang/thang 05/don hang vip.csv` đổi thành `don-hang/thang 05/don hang vip.csv.bak`). Không đụng vào tệp `.txt` và không đổi tên thư mục `don-hang/nhap.csv`.",
+   "DE_EN": "The `don-hang/` directory stores monthly `.csv` order exports. Several directory and file names contain **spaces** (for example `don-hang/thang 05/don hang vip.csv`), and there is also a `.txt` note file and a directory named `don-hang/nhap.csv`.\n\nRun a single `find` command to **rename** every **regular** `.csv` file under `don-hang/` by appending `.bak` to its name (for example `don-hang/thang 05/don hang vip.csv` becomes `don-hang/thang 05/don hang vip.csv.bak`). Leave `.txt` files and the `don-hang/nhap.csv` directory untouched.",
+   "GOI_Y1": "Với `-exec mv {} {}.bak \\;`, vì `{}` xuất hiện hai lần nên phải kết thúc bằng `\\;`, không dùng được `+`.",
+   "GOI_Y2": "Bạn cũng có thể ghép `-print0 | xargs -0 -I{} mv {} {}.bak` để truyền an toàn các đường dẫn chứa dấu cách bằng byte NUL.",
+   "CHUAN_BI": "mkdir -p \"don-hang/thang 05\" \"don-hang/thang 06\" \"don-hang/nhap.csv\"\nprintf 'id,tong\\n1,500\\n' > \"don-hang/thang 05/don hang vip.csv\"\nprintf 'id,tong\\n2,300\\n' > \"don-hang/thang 05/ban le.csv\"\nprintf 'id,tong\\n3,900\\n' > \"don-hang/thang 06/tong-hop.csv\"\nprintf 'ghi chu\\n' > \"don-hang/thang 05/ghi chu.txt\"",
+   "KIEM": "if [ ! -f \"don-hang/thang 05/don hang vip.csv.bak\" ] || [ ! -f \"don-hang/thang 05/ban le.csv.bak\" ] || [ ! -f \"don-hang/thang 06/tong-hop.csv.bak\" ]; then\n  echo \"Chưa đủ các tệp .csv.bak sau khi đổi tên (kiểm tra cách xử lý dấu cách và dấu kết thúc -exec).\"\n  exit 1\nfi\n\nif [ -e \"don-hang/thang 05/don hang vip.csv\" ] || [ -e \"don-hang/thang 05/ban le.csv\" ] || [ -e \"don-hang/thang 06/tong-hop.csv\" ]; then\n  echo \"Vẫn còn tệp .csv gốc chưa được đổi tên (cần dùng mv chứ không phải cp).\"\n  exit 1\nfi\n\nif [ ! -f \"don-hang/thang 05/ghi chu.txt\" ]; then\n  echo \"Tệp .txt không liên quan đã bị đổi tên hoặc xoá nhầm.\"\n  exit 1\nfi\n\nif [ ! -d \"don-hang/nhap.csv\" ] || [ -e \"don-hang/nhap.csv.bak\" ]; then\n  echo \"Thư mục có đuôi .csv đã bị đổi tên nhầm — cần lọc chỉ lấy tệp thường.\"\n  exit 1\nfi",
+   "LOI_GIAI": "# Dùng \\; vì {} xuất hiện hai lần; -exec truyền nguyên đường dẫn có dấu cách mà không cắt từ\nfind don-hang -type f -name \"*.csv\" -exec mv {} {}.bak \\;",
+   "SAI": "# Dùng + khi {} không đứng một mình ở cuối nên find báo lỗi cú pháp và không đổi tên tệp nào\nfind don-hang -type f -name \"*.csv\" -exec mv {} {}.bak + 2>/dev/null || true",
+   "GIAI_THICH": "Hành động `-exec ... +` chỉ hợp lệ khi `{}` đứng một mình ở vị trí cuối cùng trước `+`. Khi lệnh cần `{}` hai lần (như `mv {} {}.bak`), bạn phải kết thúc bằng `\\;`, hoặc dùng `find don-hang -type f -name \"*.csv\" -print0 | xargs -0 -I{} mv {} {}.bak`. Cả hai cách đều giữ nguyên tên tệp có dấu cách mà không bị tách từ."
+  },
+  {
+   "TEN_VI": "Xoá tệp đệm cũ an toàn với -delete",
+   "TEN_EN": "Safely delete old cache files with -delete",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Thư mục `web-cache/` của máy chủ web chứa các tệp tạm (`.tmp`), tệp sao lưu cũ (`.bak`), tệp cấu hình `nginx.conf` và một thư mục rỗng tên `archive.bak`.\n\nHãy dùng `find` để **xoá** tất cả **tệp thường** trong `web-cache/` thoả đồng thời:\n- Cũ hơn **30 ngày** (`-mtime +30`).\n- Có đuôi `.tmp` **hoặc** `.bak`.\n\nGiữ lại mọi tệp mới tạo, tệp `nginx.conf`, và thư mục `archive.bak`. Trước khi chạy với `-delete`, bạn nên chạy thử cùng lệnh đó với `-print` để kiểm tra danh sách sẽ bị xoá.",
+   "DE_EN": "The web server's `web-cache/` directory holds temporary files (`.tmp`), old backups (`.bak`), a `nginx.conf` config file, and an empty directory named `archive.bak`.\n\nUse `find` to **delete** all **regular files** under `web-cache/` that match both conditions:\n- Older than **30 days** (`-mtime +30`).\n- Ending in `.tmp` **or** `.bak`.\n\nKeep all recently created files, `nginx.conf`, and the `archive.bak` directory. Run the same command with `-print` first to verify the list before replacing it with `-delete`.",
+   "GOI_Y1": "Đặt `-delete` ở **cuối cùng**, sau tất cả các phép thử `-type f`, `-mtime +30` và cặp điều kiện tên.",
+   "GOI_Y2": "Nhớ bọc `-name \"*.tmp\" -o -name \"*.bak\"` trong cặp ngoặc `\\( ... \\)`, nếu không `-delete` sẽ chỉ gắn với nhánh `.bak` và xoá cả tệp `.bak` mới.",
+   "CHUAN_BI": "mkdir -p web-cache/sub web-cache/archive.bak\nprintf 'old tmp\\n' > web-cache/session-old.tmp\nprintf 'old bak\\n' > web-cache/sub/render-old.bak\nprintf 'conf\\n' > web-cache/nginx.conf\ntouch -t 202001010000 web-cache/session-old.tmp web-cache/sub/render-old.bak web-cache/nginx.conf web-cache/archive.bak\nprintf 'new tmp\\n' > web-cache/session-new.tmp\nprintf 'new bak\\n' > web-cache/sub/render-new.bak",
+   "KIEM": "if [ -e web-cache/session-old.tmp ] || [ -e web-cache/sub/render-old.bak ]; then\n  echo \"Vẫn còn tệp .tmp hoặc .bak cũ hơn 30 ngày chưa bị xoá.\"\n  exit 1\nfi\n\nif [ ! -f web-cache/session-new.tmp ] || [ ! -f web-cache/sub/render-new.bak ]; then\n  echo \"Tệp .tmp hoặc .bak mới tạo đã bị xoá nhầm — kiểm tra lại dấu ngoặc quanh -o và -mtime +30.\"\n  exit 1\nfi\n\nif [ ! -f web-cache/nginx.conf ]; then\n  echo \"Tệp cấu hình nginx.conf đã bị xoá nhầm — kiểm tra vị trí của -delete.\"\n  exit 1\nfi\n\nif [ ! -d web-cache/archive.bak ]; then\n  echo \"Thư mục archive.bak đã bị xoá nhầm — chỉ được xoá tệp thường.\"\n  exit 1\nfi",
+   "LOI_GIAI": "# Luôn nhóm -o bằng ngoặc và đặt -delete sau cùng sau khi đã thử bằng -print\nfind web-cache -type f -mtime +30 \\( -name \"*.tmp\" -o -name \"*.bak\" \\) -delete",
+   "SAI": "# Quên ngoặc quanh -o khiến nhánh .tmp cũ không bị xoá còn nhánh .bak mới lại bị xoá nhầm\nfind web-cache -type f -mtime +30 -name \"*.tmp\" -o -name \"*.bak\" -delete >/dev/null",
+   "GIAI_THICH": "Do `find` đánh giá từ trái sang phải và ưu tiên VÀ trước HOẶC, câu lệnh thiếu ngoặc sẽ hiểu là `(-type f -mtime +30 -name \"*.tmp\") HOẶC (-name \"*.bak\" -delete)`. Kết quả là tệp `.tmp` cũ không hề bị xoá, trong khi tệp `.bak` mới và cả thư mục rỗng `archive.bak` lại bị xoá sạch. Đặt `-delete` cuối cùng và thử `-print` trước luôn giúp tránh tai nạn."
+  },
+  {
+   "TEN_VI": "Dọn log, nén tệp lớn và kiểm tra quyền trên máy chủ",
+   "TEN_EN": "Compress large logs, clean old files, and audit permissions",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Sáng sau đợt chạy kiểm thử tải của hệ thống LabFlow, thư mục `may-chu/` đang đầy log và còn sót nhiều thư mục rỗng cũng như tệp phân quyền lỏng. Hãy gõ lần lượt các lệnh trên terminal để hoàn thành 4 việc sau:\n\n1. **Nén log lớn còn mới:** Trong `may-chu/logs`, nén bằng `gzip` tất cả tệp thường `.log` có kích thước **lớn hơn 100 KiB** (`-size +100k`) và được sửa trong vòng **24 giờ qua** (`-mmin -1440`). Lưu ý có tệp tên chứa dấu cách và có tệp đúng 100 KiB (không lớn hơn 100 KiB).\n2. **Xoá log cũ:** Trong `may-chu/logs`, xoá tất cả tệp thường `.log` cũ hơn **2 ngày** (`-mtime +2`).\n3. **Dọn thư mục rỗng:** Trong `may-chu/empty-jobs`, xoá toàn bộ các thư mục con rỗng (kể cả thư mục rỗng lồng nhau), giữ nguyên thư mục nào vẫn còn tệp bên trong.\n4. **Kiểm tra bảo mật:** Trong `may-chu/uploads`, tìm tất cả **tệp thường** có quyền ghi cho mọi người (world-writable, `-perm -0002`) và ghi danh sách vào tệp `bao-mat.txt` (thêm `> bao-mat.txt` vào cuối lệnh; mỗi dòng có dạng `may-chu/uploads/...`).",
+   "DE_EN": "The morning after a LabFlow load test, `may-chu/` is full of large logs, leftover empty job folders, and overly permissive uploads. Run a sequence of commands in the terminal to complete these 4 tasks:\n\n1. **Compress big recent logs:** Under `may-chu/logs`, compress with `gzip` all regular `.log` files **larger than 100 KiB** (`-size +100k`) modified within the **last 24 hours** (`-mmin -1440`). Watch out for spaces in filenames and a file that is exactly 100 KiB (not larger than 100 KiB).\n2. **Delete old logs:** Under `may-chu/logs`, delete all regular `.log` files older than **2 days** (`-mtime +2`).\n3. **Remove empty directories:** Under `may-chu/empty-jobs`, delete all empty subdirectories (including nested empty ones), keeping any directory that still contains files.\n4. **Security audit:** Under `may-chu/uploads`, find all **regular files** that are world-writable (`-perm -0002`) and write the list to `bao-mat.txt` (append `> bao-mat.txt`; each line should start with `may-chu/uploads/...`).",
+   "GOI_Y1": "Ở bước 1, dùng `-exec gzip {} +` (hoặc `-print0 | xargs -0 gzip`) để nén nhiều tệp cùng lúc và không bị vỡ với tên có dấu cách.",
+   "GOI_Y2": "Ở bước 3, dùng `-depth -type d -empty -delete` để xoá từ thư mục con sâu nhất lên trên; ở bước 4, đừng quên `-type f` trước `-perm -0002` để tránh liệt kê thư mục.",
+   "CHUAN_BI": "mkdir -p may-chu/logs may-chu/uploads/sub may-chu/uploads/thu-muc-mo\nmkdir -p may-chu/empty-jobs/job-01/sub-a may-chu/empty-jobs/job-02 may-chu/empty-jobs/job-03\n\ndd if=/dev/zero of=may-chu/logs/api.log bs=1024 count=150 2>/dev/null\ndd if=/dev/zero of=\"may-chu/logs/bao cao tai.log\" bs=1024 count=200 2>/dev/null\ndd if=/dev/zero of=may-chu/logs/vua-du.log bs=1024 count=100 2>/dev/null\ndd if=/dev/zero of=may-chu/logs/nho.log bs=1024 count=10 2>/dev/null\ndd if=/dev/zero of=may-chu/logs/cu-1.log bs=1024 count=150 2>/dev/null\ndd if=/dev/zero of=may-chu/logs/cu-2.log bs=1024 count=20 2>/dev/null\ntouch -t 202001010000 may-chu/logs/cu-1.log may-chu/logs/cu-2.log\n\nprintf 'ok\\n' > may-chu/empty-jobs/job-03/ket-qua.txt\n\nprintf 'public\\n' > may-chu/uploads/public.txt\nprintf 'data\\n' > \"may-chu/uploads/sub/mo rong.txt\"\nprintf 'safe\\n' > may-chu/uploads/an-toan.txt\nchmod 666 may-chu/uploads/public.txt \"may-chu/uploads/sub/mo rong.txt\"\nchmod 644 may-chu/uploads/an-toan.txt\nchmod 777 may-chu/uploads/thu-muc-mo",
+   "KIEM": "if [ ! -f may-chu/logs/api.log.gz ] || [ -e may-chu/logs/api.log ]; then\n  echo \"Tệp api.log (lớn hơn 100 KiB và mới) chưa được nén bằng gzip.\"\n  exit 1\nfi\n\nif [ ! -f \"may-chu/logs/bao cao tai.log.gz\" ] || [ -e \"may-chu/logs/bao cao tai.log\" ]; then\n  echo \"Tệp log có dấu cách trong tên chưa được nén (dùng -exec ... {} + hoặc -print0 | xargs -0).\"\n  exit 1\nfi\n\nif [ ! -f may-chu/logs/vua-du.log ] || [ -e may-chu/logs/vua-du.log.gz ]; then\n  echo \"Tệp đúng 100 KiB (vua-du.log) không lớn hơn 100 KiB nên phải giữ nguyên.\"\n  exit 1\nfi\n\nif [ ! -f may-chu/logs/nho.log ] || [ -e may-chu/logs/nho.log.gz ]; then\n  echo \"Tệp nhỏ (nho.log) bị nén hoặc xoá nhầm.\"\n  exit 1\nfi\n\nif [ -e may-chu/logs/cu-1.log ] || [ -e may-chu/logs/cu-1.log.gz ] || [ -e may-chu/logs/cu-2.log ]; then\n  echo \"Các tệp log cũ hơn 2 ngày phải bị xoá, không giữ lại hay nén.\"\n  exit 1\nfi\n\nif [ -e may-chu/empty-jobs/job-01 ] || [ -e may-chu/empty-jobs/job-02 ]; then\n  echo \"Vẫn còn thư mục con rỗng trong may-chu/empty-jobs chưa được xoá.\"\n  exit 1\nfi\n\nif [ ! -f may-chu/empty-jobs/job-03/ket-qua.txt ]; then\n  echo \"Thư mục job-03 chứa dữ liệu đã bị xoá nhầm.\"\n  exit 1\nfi\n\nif [ ! -f bao-mat.txt ]; then\n  echo \"Chưa có tệp bao-mat.txt ghi danh sách tệp có quyền ghi công khai.\"\n  exit 1\nfi\n\ngot=$(sed 's|^\\./||' bao-mat.txt | sed '/^$/d' | LC_ALL=C sort)\nwant=$(printf 'may-chu/uploads/public.txt\\nmay-chu/uploads/sub/mo rong.txt')\n\nif echo \"$got\" | grep -qx 'may-chu/uploads/thu-muc-mo'; then\n  echo \"bao-mat.txt chứa cả thư mục thu-muc-mo — chỉ liệt kê tệp thường.\"\n  exit 1\nfi\n\nif [ \"$got\" != \"$want\" ]; then\n  echo \"Nội dung bao-mat.txt chưa khớp đúng các tệp thường có quyền ghi công khai.\"\n  exit 1\nfi",
+   "LOI_GIAI": "# 1. Nén tệp .log lớn hơn 100 KiB trong 24 giờ qua bằng một lần gọi gzip, an toàn với dấu cách\nfind may-chu/logs -type f -name \"*.log\" -size +100k -mmin -1440 -exec gzip {} +\n\n# 2. Xoá các tệp .log cũ hơn 2 ngày\nfind may-chu/logs -type f -name \"*.log\" -mtime +2 -delete\n\n# 3. Xoá thư mục rỗng từ sâu lên nông\nfind may-chu/empty-jobs -depth -type d -empty -delete\n\n# 4. Liệt kê các tệp thường có quyền ghi cho mọi người\nfind may-chu/uploads -type f -perm -0002 > bao-mat.txt",
+   "SAI": "# Dùng | xargs gzip không có -print0/-0 nên lỗi với tên có dấu cách; quên -type f khi kiểm tra quyền\nfind may-chu/logs -type f -name \"*.log\" -size +100k -mmin -1440 | xargs gzip 2>/dev/null || true\nfind may-chu/logs -type f -name \"*.log\" -mtime +2 -delete\nfind may-chu/empty-jobs -depth -type d -empty -delete\nfind may-chu/uploads -perm -0002 > bao-mat.txt",
+   "GIAI_THICH": "Ở bước 1, `-size +100k` chỉ lấy tệp lớn hơn hẳn 100 KiB nên bỏ qua tệp đúng 100 KiB (`vua-du.log`), còn `-exec gzip {} +` gộp đường dẫn vào một lần chạy và không bao giờ cắt tên có dấu cách (ngược với `| xargs gzip` không có `-print0/-0`). Bước 3 dùng `-depth` giúp xoá `sub-a` trước rồi `job-01` trở thành rỗng và bị xoá tiếp. Bước 4 cần `-type f` để tránh đưa thư mục `thu-muc-mo` (quyền 777) vào báo cáo bảo mật."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Đoạn lệnh dùng `-prune` sau đây sẽ in ra gì?",
+   "HOI_EN": "What will this `-prune` command print?",
+   "LENH": "mkdir -p app/node_modules app/src\ntouch app/node_modules/a.ts app/src/b.ts\nfind app -name node_modules -prune -o -type f -name \"*.ts\" | sort",
+   "SAI1": "app/src/b.ts",
+   "SAI2": "app/node_modules/a.ts\napp/src/b.ts",
+   "SAI3": "app\napp/node_modules\napp/src\napp/src/b.ts",
+   "GIAI_THICH": "Vì thiếu `-print` ở cuối biểu thức nên `find` tự gắn `-print` bao ngoài toàn bộ biểu thức. Khi gặp `app/node_modules`, phép `-prune` chặn không đi vào trong (nên `a.ts` không xuất hiện) nhưng chính `-prune` trả về đúng (true), làm `app/node_modules` cũng bị in ra cùng với `app/src/b.ts`. Muốn chỉ in tệp `.ts`, phải thêm `-print` ở cuối.",
+   "DUNG": "app/node_modules\napp/src/b.ts"
+  },
+  {
+   "HOI_VI": "Sau khi chạy đoạn lệnh sau, lệnh `ls d | sort` sẽ in ra những tệp nào còn lại?",
+   "HOI_EN": "After running the following commands, which remaining files will `ls d | sort` print?",
+   "LENH": "mkdir -p d\ntouch d/a.log d/b.tmp d/c.txt\nfind d -name \"*.log\" -o -name \"*.tmp\" -delete >/dev/null\nls d | sort",
+   "SAI1": "c.txt",
+   "SAI2": "b.tmp\nc.txt",
+   "SAI3": "a.log\nb.tmp\nc.txt",
+   "GIAI_THICH": "Không có ngoặc `\\( ... \\)`, phép VÀ ngầm định ưu tiên hơn `-o`, nên `find` đọc biểu thức thành `(-name \"*.log\") HOẶC (-name \"*.tmp\" VÀ -delete)`. Vì vậy chỉ có `b.tmp` bị xoá, còn `a.log` và `c.txt` vẫn còn nguyên trong thư mục `d`.",
+   "DUNG": "a.log\nc.txt"
+  },
+  {
+   "HOI_VI": "Lệnh `find` với `-size +1k` bên dưới sẽ in ra tệp nào?",
+   "HOI_EN": "Which file(s) will the `find` command with `-size +1k` print?",
+   "LENH": "mkdir -p s\ndd if=/dev/zero of=s/f1.dat bs=1024 count=1 2>/dev/null\ndd if=/dev/zero of=s/f2.dat bs=1025 count=1 2>/dev/null\ndd if=/dev/zero of=s/f3.dat bs=512 count=1 2>/dev/null\nfind s -type f -size +1k | sort",
+   "SAI1": "s/f1.dat\ns/f2.dat",
+   "SAI2": "s/f1.dat\ns/f2.dat\ns/f3.dat",
+   "SAI3": "s/f1.dat",
+   "GIAI_THICH": "`-size +1k` nghĩa là lớn hơn hẳn 1 KiB (tức nhiều hơn 1024 byte). Tệp `s/f1.dat` có kích thước đúng 1024 byte (1 KiB) nên không thoả điều kiện lớn hơn 1 KiB, `s/f3.dat` nhỏ hơn 1 KiB, chỉ duy nhất `s/f2.dat` (1025 byte) khớp.",
+   "DUNG": "s/f2.dat"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh dùng `-exec ... {} +` sau sẽ in ra gì? (`$#` là số tham số truyền vào sau `_`)",
+   "HOI_EN": "What will this `-exec ... {} +` command print? (`$#` is the number of arguments passed after `_`)",
+   "LENH": "mkdir -p p\ntouch \"p/bao cao.txt\" p/a.txt p/b.txt\nfind p -type f -name \"*.txt\" -exec sh -c 'echo $#' _ {} +",
+   "SAI1": "4",
+   "SAI2": "1\n1\n1",
+   "SAI3": "2\n1\n1",
+   "GIAI_THICH": "Kết thúc bằng `+` khiến `find` gom tất cả 3 đường dẫn vào một lần chạy duy nhất của `sh`, thay vì chạy 3 lần như `\\;`. Ngoài ra, `-exec` truyền từng tên tệp nguyên vẹn làm một tham số nên `\"p/bao cao.txt\"` không bị tách theo dấu cách, tổng số tham số `$#` đúng bằng `3`.",
+   "DUNG": "3"
+  }
+ ],
+ "slug": "lnx-2-3-find",
+ "loi": []
+}

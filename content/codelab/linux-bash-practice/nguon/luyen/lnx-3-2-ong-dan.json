@@ -1,0 +1,138 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Lọc 3 dòng lỗi đầu tiên qua ống dẫn",
+   "TEN_EN": "Filter the first 3 error lines through a pipe",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Tệp `don-hang.log` ghi nhật ký xử lý đơn hàng gồm nhiều mức `INFO`, `WARN`, `ERROR`.\n\nDùng **một chuỗi ống** (`pipe`) nối `grep` với `head` để lấy đúng **3 dòng đầu tiên** có chứa `ERROR` trong `don-hang.log`, rồi ghi kết quả vào tệp `loi-dau.txt` (không tạo tệp trung gian).\n\nĐịnh dạng `loi-dau.txt`: giữ nguyên từng dòng gốc từ `don-hang.log`, đúng 3 dòng.",
+   "DE_EN": "The file `don-hang.log` records order processing logs with `INFO`, `WARN`, and `ERROR` entries.\n\nUse **one pipeline** connecting `grep` and `head` to extract the **first 3 lines** containing `ERROR` from `don-hang.log`, and write the result to `loi-dau.txt` (no intermediate files).\n\nFormat of `loi-dau.txt`: exact original lines from `don-hang.log`, 3 lines total.",
+   "GOI_Y1": "Lọc các dòng có `ERROR` trước bằng `grep`, rồi mới chuyển đầu ra qua `|` sang `head -n 3`.",
+   "GOI_Y2": "Cấu trúc lệnh có dạng `grep ... | head -n 3 > loi-dau.txt`.",
+   "CHUAN_BI": "cat <<'EOF' > don-hang.log\n2026-03-01 08:00:01 INFO order=1001 status=created\n2026-03-01 08:00:04 WARN order=1002 retry=1\n2026-03-01 08:00:07 ERROR order=1003 reason=timeout\n2026-03-01 08:00:10 INFO order=1004 status=paid\n2026-03-01 08:00:15 ERROR order=1005 reason=card_declined\n2026-03-01 08:00:18 INFO order=1006 status=shipped\n2026-03-01 08:00:24 ERROR order=1007 reason=out_of_stock\n2026-03-01 08:00:29 ERROR order=1008 reason=timeout\n2026-03-01 08:00:33 INFO order=1009 status=paid\n2026-03-01 08:00:36 ERROR order=1010 reason=gateway_502\nEOF",
+   "KIEM": "loi=0\nif [ ! -f don-hang.log ]; then\n  echo \"Không thấy tệp dữ liệu don-hang.log.\"\n  exit 1\nfi\nif [ ! -f loi-dau.txt ]; then\n  echo \"Chưa thấy tệp loi-dau.txt.\"\n  exit 1\nfi\nso_dong=$(wc -l < loi-dau.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 3 ]; then\n  echo \"Tệp loi-dau.txt cần có đúng 3 dòng, hiện có $so_dong dòng.\"\n  loi=1\nfi\nmong_doi=$(grep ERROR don-hang.log | head -n 3)\nthuc_te=$(cat loi-dau.txt)\nif [ \"$thuc_te\" != \"$mong_doi\" ]; then\n  echo \"Nội dung loi-dau.txt chưa khớp với 3 dòng lỗi đầu tiên trong don-hang.log.\"\n  loi=1\nfi\nexit \"$loi\"",
+   "LOI_GIAI": "# Loc cac dong ERROR roi cat dung 3 dong dau qua ong dan (head dung som se ngat grep bang SIGPIPE)\ngrep ERROR don-hang.log | head -n 3 > loi-dau.txt",
+   "SAI": "# Dao sai thu tu: cat 3 dong dau truoc roi moi loc ERROR nen bi thieu dong\nhead -n 3 don-hang.log | grep ERROR > loi-dau.txt",
+   "GIAI_THICH": "`grep` và `head` chạy cùng lúc qua bộ đệm ống dẫn của nhân hệ điều hành. Khi `head -n 3` đọc đủ 3 dòng `ERROR` và thoát, `grep` nhận tín hiệu `SIGPIPE` và dừng ngay mà không phải đọc hết cả tệp log lớn. Lỗi hay gặp là đặt `head -n 3` trước `grep`: lệnh chỉ xem 3 dòng đầu của tệp nên bỏ sót các dòng `ERROR` nằm phía sau."
+  },
+  {
+   "TEN_VI": "Gộp stderr vào ống dẫn để lọc cảnh báo",
+   "TEN_EN": "Merge stderr into a pipe to filter warnings",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Trong đồ án nhóm **LabFlow**, kịch bản `./build-check.sh` in tiến độ `INFO:` ra `stdout` (fd 1) và in cảnh báo `WARN:` ra `stderr` (fd 2).\n\nHãy chạy `./build-check.sh`, gộp `stderr` vào `stdout` rồi dẫn qua `grep` để lọc các dòng chứa `WARN`, ghi kết quả vào tệp `canh-bao.txt`.\n\nLưu ý: dùng cú pháp chạy được trên cả macOS (`bash 3.2`) và Linux (không dùng `|&`).\n\nĐịnh dạng `canh-bao.txt`: giữ nguyên các dòng `WARN:` từ `./build-check.sh`, mỗi cảnh báo một dòng.",
+   "DE_EN": "In the **LabFlow** group project, `./build-check.sh` prints `INFO:` progress lines to `stdout` (fd 1) and `WARN:` warnings to `stderr` (fd 2).\n\nRun `./build-check.sh`, merge `stderr` into `stdout` before piping to `grep` to keep lines containing `WARN`, and write the output to `canh-bao.txt`.\n\nNote: use syntax that works on both macOS (`bash 3.2`) and Linux (do not use `|&`).\n\nFormat of `canh-bao.txt`: original `WARN:` lines from `./build-check.sh`, one per line.",
+   "GOI_Y1": "Ống dẫn `|` mặc định chỉ nối `stdout` (fd 1) sang lệnh sau; `stderr` (fd 2) vẫn đi thẳng ra màn hình.",
+   "GOI_Y2": "Đặt `2>&1` ngay trước dấu `|` để gộp `stderr` vào luồng đi qua ống dẫn.",
+   "CHUAN_BI": "cat <<'EOF' > build-check.sh\n#!/usr/bin/env bash\necho \"INFO: kiem tra thu vien LabFlow\"\necho \"WARN: module auth dung ham cu\" >&2\necho \"INFO: bien dich giao dien\"\necho \"WARN: thieu bien moi truong API_URL\" >&2\necho \"INFO: kiem tra kieu du lieu\"\necho \"WARN: anh nen vuot qua 2MB\" >&2\necho \"INFO: hoan tat kiem tra\"\nEOF\nchmod +x build-check.sh",
+   "KIEM": "loi=0\nif [ ! -x build-check.sh ]; then\n  echo \"Không thấy tệp thực thi build-check.sh.\"\n  exit 1\nfi\nif [ ! -f canh-bao.txt ]; then\n  echo \"Chưa thấy tệp canh-bao.txt.\"\n  exit 1\nfi\nso_dong=$(wc -l < canh-bao.txt | tr -d ' ')\nif [ \"$so_dong\" -eq 0 ]; then\n  echo \"Tệp canh-bao.txt đang rỗng; có thể stderr chưa được gộp vào ống dẫn.\"\n  exit 1\nfi\nif grep -q 'INFO:' canh-bao.txt; then\n  echo \"Tệp canh-bao.txt vẫn còn dòng INFO, cần lọc chỉ giữ dòng cảnh báo.\"\n  loi=1\nfi\nmong_doi=$(./build-check.sh 2>&1 | grep WARN)\nthuc_te=$(cat canh-bao.txt)\nif [ \"$so_dong\" -ne 3 ] || [ \"$thuc_te\" != \"$mong_doi\" ]; then\n  echo \"Nội dung canh-bao.txt chưa khớp đủ các dòng WARN từ build-check.sh.\"\n  loi=1\nfi\nexit \"$loi\"",
+   "LOI_GIAI": "# Gop stderr (fd 2) vao stdout (fd 1) TRUOC ong dan de grep doc duoc cac dong WARN\n./build-check.sh 2>&1 | grep WARN > canh-bao.txt",
+   "SAI": "# Quen 2>&1 nen cac dong WARN di ra man hinh, grep khong thay gi va canh-bao.txt bi rong\n./build-check.sh | grep WARN > canh-bao.txt",
+   "GIAI_THICH": "Dấu `|` chỉ nối fd 1 của lệnh trái với fd 0 của lệnh phải. Thêm `2>&1` trước `|` khiến `stderr` trỏ vào cùng đầu ghi của ống dẫn nên `grep WARN` lọc được đủ 3 dòng cảnh báo. Cú pháp `2>&1 |` chạy được trên cả `bash 3.2` (macOS) lẫn `bash 5` (Linux), trong khi `|&` chỉ có từ bash 4 trở lên. (Khi theo dõi log trực tiếp bằng `tail -f ... | grep`, nhớ thêm `--line-buffered` để `grep` xả từng dòng thay vì gom theo khối 4 KB.)"
+  },
+  {
+   "TEN_VI": "Bắt lỗi ẩn trong chuỗi ống bằng PIPESTATUS và pipefail",
+   "TEN_EN": "Catch hidden pipeline failures with PIPESTATUS and pipefail",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Trên máy chủ web, lệnh `./tai-api.sh` mô phỏng `curl -sf` gặp lỗi HTTP 404 (in thông báo lỗi ra `stderr`, không in gì ra `stdout`, thoát với mã lỗi khác 0). Chuỗi ống dưới đây đang che giấu lỗi đó:\n\n```bash\n./tai-api.sh | jq '.' | cat > /dev/null\n```\n\nHãy kiểm tra mã thoát thật của chuỗi ống trên và ghi vào tệp `ket-qua.txt` gồm đúng **2 dòng**:\n1. **Dòng 1**: chạy chuỗi ống trên rồi ghi ngay toàn bộ mảng `${PIPESTATUS[@]}` (3 số cách nhau bởi một dấu cách) vào `ket-qua.txt`.\n2. **Dòng 2**: bật `set -o pipefail`, chạy lại đúng chuỗi ống trên, rồi ghi tiếp mã thoát `$?` vào dòng 2 của `ket-qua.txt`. Sau đó nhớ tắt lại bằng `set +o pipefail`.\n\nVí dụ định dạng `ket-qua.txt`:\n```text\n<mã1> <mã2> <mã3>\n<mã_pipefail>\n```",
+   "DE_EN": "On a web server, `./tai-api.sh` simulates `curl -sf` hitting an HTTP 404 (prints an error to `stderr`, prints nothing to `stdout`, and exits non-zero). The pipeline below silently hides that failure:\n\n```bash\n./tai-api.sh | jq '.' | cat > /dev/null\n```\n\nInspect the real exit status of this pipeline and write exactly **2 lines** to `ket-qua.txt`:\n1. **Line 1**: run the pipeline above and immediately write `${PIPESTATUS[@]}` (3 numbers separated by single spaces) to `ket-qua.txt`.\n2. **Line 2**: enable `set -o pipefail`, run the exact same pipeline again, and append `$?` as line 2 of `ket-qua.txt`. Then turn it off again with `set +o pipefail`.\n\nExample format of `ket-qua.txt`:\n```text\n<code1> <code2> <code3>\n<pipefail_code>\n```",
+   "GOI_Y1": "`${PIPESTATUS[@]}` bị ghi đè ngay ở lệnh kế tiếp, nên hãy chạy `echo \"${PIPESTATUS[@]}\" > ket-qua.txt` ngay sau chuỗi ống.",
+   "GOI_Y2": "Sau khi chạy `set -o pipefail`, chạy lại chuỗi ống rồi ghi tiếp bằng `echo \"$?\" >> ket-qua.txt`, cuối cùng chạy `set +o pipefail`.",
+   "CHUAN_BI": "cat <<'EOF' > tai-api.sh\n#!/usr/bin/env bash\necho \"curl: (22) The requested URL returned error: 404\" >&2\nexit 22\nEOF\nchmod +x tai-api.sh",
+   "KIEM": "loi=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 2 ]; then\n  echo \"Tệp ket-qua.txt cần có đúng 2 dòng, hiện có $so_dong dòng.\"\n  loi=1\nfi\ndong1=$(sed -n '1p' ket-qua.txt | awk '{$1=$1; print}')\ndong2=$(sed -n '2p' ket-qua.txt | tr -d ' \\t\\r')\nif [ \"$dong1\" != \"22 0 0\" ]; then\n  echo \"Dòng 1 chưa đúng mảng mã thoát PIPESTATUS của 3 khâu trong chuỗi ống.\"\n  loi=1\nfi\nif [ \"$dong2\" != \"22\" ]; then\n  echo \"Dòng 2 chưa đúng mã thoát của chuỗi ống khi đã bật pipefail.\"\n  loi=1\nfi\nexit \"$loi\"",
+   "LOI_GIAI": "# Chay chuoi ong va ghi ngay mang ma thoat tung khau (22 0 0)\n./tai-api.sh 2>/dev/null | jq '.' | cat > /dev/null\necho \"${PIPESTATUS[@]}\" > ket-qua.txt\n\n# Bat pipefail de chuoi ong tra ve ma loi cua khau hong (22) thay vi 0\nset -o pipefail\n./tai-api.sh 2>/dev/null | jq '.' | cat > /dev/null\necho \"$?\" >> ket-qua.txt\nset +o pipefail",
+   "SAI": "# Quen bat set -o pipefail o lan chay thu hai nen $? van bang 0 (ma cua cat)\n./tai-api.sh 2>/dev/null | jq '.' | cat > /dev/null\necho \"${PIPESTATUS[@]}\" > ket-qua.txt\n./tai-api.sh 2>/dev/null | jq '.' | cat > /dev/null\necho \"$?\" >> ket-qua.txt",
+   "GIAI_THICH": "Mặc định bash chỉ trả về mã thoát của lệnh cuối cùng trong chuỗi ống (`cat` thoát `0`), nên lỗi `22` của `./tai-api.sh` bị nuốt mất. `${PIPESTATUS[@]}` giữ mã thoát của từng khâu theo thứ tự trái sang phải (`22 0 0`), còn `set -o pipefail` buộc cả chuỗi ống trả về mã thoát khác `0` ngoài cùng bên phải (`22`). Lỗi hay gặp là quên bật `pipefail` hoặc chạy một lệnh khác trước khi đọc `${PIPESTATUS[@]}`."
+  },
+  {
+   "TEN_VI": "Tìm gói còn thiếu bằng thay thế tiến trình",
+   "TEN_EN": "Find missing packages with process substitution",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Trong đồ án **LabFlow**, bạn có hai tệp danh sách gói phần mềm (đều **chưa sắp xếp**):\n- `da-cai.txt`: các gói đã cài sẵn trên máy.\n- `can-cai.txt`: các gói dự án cần có.\n\nHãy dùng `comm -13` kết hợp **thay thế tiến trình** (`process substitution`, `<(...)`) và `sort` để tìm những gói có trong `can-cai.txt` nhưng chưa có trong `da-cai.txt`, rồi ghi kết quả vào `con-thieu.txt`.\n\nYêu cầu:\n- Không tạo tệp tạm nào trong thư mục (chỉ được có `da-cai.txt`, `can-cai.txt` và `con-thieu.txt`).\n- Không sửa hai tệp dữ liệu gốc.\n- Định dạng `con-thieu.txt`: mỗi tên gói một dòng, đã sắp xếp theo thứ tự chữ cái.",
+   "DE_EN": "In the **LabFlow** project, you have two **unsorted** package lists:\n- `da-cai.txt`: packages currently installed on the machine.\n- `can-cai.txt`: packages required by the project.\n\nUse `comm -13` with **process substitution** (`<(...)`) and `sort` to find packages present in `can-cai.txt` but missing from `da-cai.txt`, and write the result to `con-thieu.txt`.\n\nRequirements:\n- Do not leave any temporary files in the directory (only `da-cai.txt`, `can-cai.txt`, and `con-thieu.txt`).\n- Do not modify the two original files.\n- Format of `con-thieu.txt`: one package name per line, sorted alphabetically.",
+   "GOI_Y1": "`comm` đòi cả hai đầu vào phải được sắp xếp trước; nếu đưa trực tiếp tệp chưa `sort`, kết quả sẽ sai.",
+   "GOI_Y2": "Dùng `<(sort da-cai.txt)` và `<(sort can-cai.txt)` làm hai đối số tệp cho `comm -13`.",
+   "CHUAN_BI": "printf '%s\\n' git curl jq nginx tmux > da-cai.txt\nprintf '%s\\n' redis git nginx postgres jq sqlite > can-cai.txt",
+   "KIEM": "loi=0\nif [ ! -f da-cai.txt ] || [ ! -f can-cai.txt ]; then\n  echo \"Không thấy tệp gốc da-cai.txt hoặc can-cai.txt.\"\n  exit 1\nfi\nif [ ! -f con-thieu.txt ]; then\n  echo \"Chưa thấy tệp con-thieu.txt.\"\n  exit 1\nfi\nextra=0\nfor f in *; do\n  case \"$f\" in\n    da-cai.txt|can-cai.txt|con-thieu.txt) ;;\n    *) extra=1 ;;\n  esac\ndone\nif [ \"$extra\" -ne 0 ]; then\n  echo \"Không được để lại tệp tạm trong thư mục; hãy dùng thay thế tiến trình.\"\n  loi=1\nfi\nso_dong=$(wc -l < con-thieu.txt | tr -d ' ')\nmong_doi=$(printf '%s\\n' postgres redis sqlite)\nthuc_te=$(cat con-thieu.txt)\nif [ \"$so_dong\" -ne 3 ] || [ \"$thuc_te\" != \"$mong_doi\" ]; then\n  echo \"Nội dung con-thieu.txt chưa đúng danh sách gói còn thiếu đã sắp xếp.\"\n  loi=1\nfi\nexit \"$loi\"",
+   "LOI_GIAI": "# Dung thay the tien trinh <(sort ...) de comm nhan hai luong da sap xep ma khong tao tep tam\ncomm -13 <(sort da-cai.txt) <(sort can-cai.txt) > con-thieu.txt",
+   "SAI": "# Dua truc tiep hai tep chua sap xep vao comm -13 nen so sanh sai\ncomm -13 da-cai.txt can-cai.txt > con-thieu.txt 2>/dev/null",
+   "GIAI_THICH": "`comm -13` ẩn cột 1 (chỉ có ở tệp 1) và cột 3 (chung cả hai), chỉ giữ cột 2 (chỉ có ở tệp 2), nhưng đòi cả hai tệp đầu vào phải đã sắp xếp. Cú pháp `<(sort ...)` trình đầu ra của lệnh `sort` như một đường dẫn tệp (`/dev/fd/...`), giúp chạy gọn trong một dòng mà không tạo tệp tạm trên đĩa."
+  },
+  {
+   "TEN_VI": "Dọn tệp tạm có dấu cách bằng find và xargs -0",
+   "TEN_EN": "Clean up temp files with spaces using find and xargs -0",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Thư mục `anh/` chứa các ảnh `.jpg` cần giữ lại và nhiều tệp rác `.tmp` nằm rải rác cả trong thư mục con. Nhiều tệp có **dấu cách** trong tên (ví dụ `anh/nhap 01.tmp`, `anh/da lat 01.jpg`).\n\nHãy dùng `find` với `-print0` nối qua ống dẫn sang `xargs -0` để xoá **tất cả** tệp `.tmp` trong `anh/` (kể cả thư mục con), đồng thời giữ nguyên mọi tệp `.jpg`.",
+   "DE_EN": "The `anh/` directory contains `.jpg` photos to keep and `.tmp` junk files scattered across subdirectories. Several filenames contain **spaces** (for example `anh/nhap 01.tmp`, `anh/da lat 01.jpg`).\n\nUse `find` with `-print0` piped to `xargs -0` to delete **all** `.tmp` files inside `anh/` (including subdirectories), while keeping every `.jpg` file intact.",
+   "GOI_Y1": "Mặc định `xargs` tách đối số theo cả dấu cách lẫn xuống dòng, nên tên tệp có dấu cách sẽ bị bẻ thành hai đối số sai.",
+   "GOI_Y2": "Ghép `-print0` ở phía `find` với `-0` ở phía `xargs` để ngăn cách tên tệp bằng byte NUL (`\\0`).",
+   "CHUAN_BI": "mkdir -p anh/2026\nprintf 'jpg1\\n' > 'anh/da lat 01.jpg'\nprintf 'jpg2\\n' > 'anh/bien he.jpg'\nprintf 'jpg3\\n' > 'anh/2026/ho guom.jpg'\nprintf 'tmp1\\n' > 'anh/nhap 01.tmp'\nprintf 'tmp2\\n' > 'anh/2026/ban nhap.tmp'\nprintf 'tmp3\\n' > 'anh/rac.tmp'",
+   "KIEM": "loi=0\nif [ ! -d anh ]; then\n  echo \"Không thấy thư mục anh.\"\n  exit 1\nfi\ncon_tmp=$(find anh -type f -name '*.tmp' | wc -l | tr -d ' ')\nif [ \"$con_tmp\" -ne 0 ]; then\n  echo \"Vẫn còn tệp .tmp chưa bị xoá trong thư mục anh (kiểm tra tên tệp có dấu cách).\"\n  loi=1\nfi\nfor f in 'anh/da lat 01.jpg' 'anh/bien he.jpg' 'anh/2026/ho guom.jpg'; do\n  if [ ! -f \"$f\" ]; then\n    echo \"Đã xoá nhầm tệp ảnh cần giữ lại trong thư mục anh.\"\n    loi=1\n    break\n  fi\ndone\nexit \"$loi\"",
+   "LOI_GIAI": "# Dung -print0 va xargs -0 de tach ten tep bang byte NUL, an toan voi dau cach trong ten tep\nfind anh -type f -name '*.tmp' -print0 | xargs -0 rm -f",
+   "SAI": "# Quen -print0 va -0 nen xargs tach 'anh/nhap 01.tmp' thanh hai doi so va khong xoa duoc\nfind anh -type f -name '*.tmp' | xargs rm -f",
+   "GIAI_THICH": "`rm` nhận tên tệp qua đối số dòng lệnh chứ không đọc `stdin`, nên `xargs` làm cầu nối chuyển luồng đầu vào thành đối số. Khi không có `-0`, `xargs` tách theo dấu cách nên `anh/nhap 01.tmp` bị xé thành `anh/nhap` và `01.tmp`, khiến tệp thật không bị xoá. Cặp `-print0 | xargs -0` chạy đồng nhất trên cả macOS lẫn Linux (trên Linux có thể thêm `-r` để không chạy lệnh khi đầu vào rỗng, còn `xargs` trên macOS mặc định đã bỏ qua đầu vào rỗng)."
+  },
+  {
+   "TEN_VI": "Truy tìm top 3 IP gây lỗi 500 và lọc IP chưa chặn",
+   "TEN_EN": "Find top 3 IPs causing 500 errors and list unblocked ones",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Máy chủ web đang bắn nhiều lỗi HTTP `500`. Thư mục hiện tại có hai tệp:\n- `access.log`: mỗi dòng có dạng `<IP> <METHOD> <PATH> <STATUS>` (chưa sắp xếp, có đủ các mã `200`, `404`, `500`).\n- `da-chan.txt`: danh sách các IP đã đưa vào tường lửa (chưa sắp xếp, mỗi IP một dòng).\n\nGõ lệnh trực tiếp để thực hiện hai bước sau bằng chuỗi ống:\n1. Từ `access.log`, lọc riêng các dòng có mã lỗi `500`, lấy cột 1 (địa chỉ IP bằng `awk '{print $1}'`), đếm số lần xuất hiện của từng IP, sắp xếp giảm dần theo số lần và lấy **top 3 IP** nhiều lỗi nhất, ghi vào tệp `top-500.txt`.\n   - Định dạng mỗi dòng của `top-500.txt`: `<số_lần> <IP>` (giữ nguyên khoảng trắng đầu dòng do `uniq -c` sinh ra đều được chấp nhận).\n2. Lấy riêng cột IP (cột 2 bằng `awk '{print $2}'`) từ `top-500.txt`, đối chiếu với `da-chan.txt` để tìm những IP nằm trong top 3 nhưng **chưa có** trong `da-chan.txt`, ghi kết quả vào `can-chan.txt` (mỗi IP một dòng, sắp xếp theo thứ tự chữ cái).",
+   "DE_EN": "The web server is returning HTTP `500` errors. The current directory has two files:\n- `access.log`: each line has the format `<IP> <METHOD> <PATH> <STATUS>` (unsorted, containing `200`, `404`, and `500` responses).\n- `da-chan.txt`: IPs already blocked in the firewall (unsorted, one IP per line).\n\nRun commands directly to complete these two steps using pipelines:\n1. From `access.log`, keep only lines with status `500`, extract column 1 (the IP address via `awk '{print $1}'`), count occurrences per IP, sort numerically descending, and write the **top 3 IPs** to `top-500.txt`.\n   - Format of each line in `top-500.txt`: `<count> <IP>` (leading spaces produced by `uniq -c` are accepted).\n2. Extract only the IP column (column 2 via `awk '{print $2}'`) from `top-500.txt`, compare it against `da-chan.txt` to find top-3 IPs **not yet** in `da-chan.txt`, and write them to `can-chan.txt` (one IP per line, sorted alphabetically).",
+   "GOI_Y1": "Bước 1 dùng chuỗi ống kinh điển: `grep ' 500' access.log | awk '{print $1}' | sort | uniq -c | sort -rn | head -n 3 > top-500.txt`. Nhớ phải có `sort` ngay trước `uniq -c`!",
+   "GOI_Y2": "Bước 2 dùng `comm -13` với thay thế tiến trình: `comm -13 <(sort da-chan.txt) <(awk '{print $2}' top-500.txt | sort) > can-chan.txt`.",
+   "CHUAN_BI": "cat <<'EOF' > access.log\n203.0.113.45 GET /api/orders 500\n172.16.2.4 GET /health 200\n198.51.100.7 POST /api/pay 500\n10.0.1.12 GET /api/items 200\n203.0.113.45 POST /api/pay 500\n172.16.2.4 GET /health 200\n192.0.2.19 GET /api/orders 500\n172.16.2.4 GET /api/orders 500\n203.0.113.45 GET /api/orders 500\n10.0.1.12 GET /api/items 200\n198.51.100.7 GET /api/orders 500\n172.16.2.4 GET /health 200\n203.0.113.45 POST /api/pay 500\n192.0.2.19 POST /api/pay 500\n10.0.1.12 POST /api/pay 500\n172.16.2.4 GET /health 200\n203.0.113.45 GET /api/orders 500\n198.51.100.7 GET /api/orders 500\n172.16.2.4 GET /health 200\n10.0.1.12 GET /api/items 200\n203.0.113.45 GET /api/orders 500\n192.0.2.19 GET /api/orders 500\n172.16.2.4 GET /health 200\n198.51.100.7 POST /api/pay 500\n203.0.113.45 POST /api/pay 500\n172.16.2.4 GET /api/orders 500\n10.0.1.12 GET /api/items 200\n192.0.2.19 POST /api/pay 500\n172.16.2.4 GET /health 200\n203.0.113.45 GET /api/orders 500\n198.51.100.7 GET /api/orders 500\n10.0.1.12 GET /api/items 200\n172.16.2.4 GET /health 200\n203.0.113.45 POST /api/pay 500\n192.0.2.19 GET /api/orders 500\n172.16.2.4 GET /health 200\n198.51.100.7 POST /api/pay 500\n10.0.1.12 GET /api/orders 500\n203.0.113.45 GET /api/orders 500\n172.16.2.4 GET /health 200\n10.0.1.12 GET /api/items 200\n198.51.100.7 GET /api/orders 500\n172.16.2.4 POST /api/pay 500\n203.0.113.45 POST /api/pay 500\n172.16.2.4 GET /health 200\n10.0.1.12 GET /api/items 200\n203.0.113.45 GET /api/orders 500\n172.16.2.4 GET /health 200\n203.0.113.45 GET /health 200\n198.51.100.7 GET /missing 404\n192.0.2.19 GET /health 200\n172.16.2.4 GET /health 200\n172.16.2.4 GET /health 200\n10.0.1.12 GET /api/items 200\n10.0.1.12 GET /api/items 200\n203.0.113.45 GET /health 200\nEOF\nprintf '%s\\n' 203.0.113.45 10.0.1.12 > da-chan.txt",
+   "KIEM": "loi=0\nif [ ! -f access.log ] || [ ! -f da-chan.txt ]; then\n  echo \"Thiếu tệp dữ liệu ban đầu access.log hoặc da-chan.txt.\"\n  exit 1\nfi\nif [ ! -f top-500.txt ]; then\n  echo \"Chưa thấy tệp top-500.txt.\"\n  loi=1\nelse\n  so_dong_top=$(wc -l < top-500.txt | tr -d ' ')\n  chuan_top=$(awk '{$1=$1; print}' top-500.txt)\n  mong_doi_top=$(printf '%s\\n' '12 203.0.113.45' '7 198.51.100.7' '5 192.0.2.19')\n  if [ \"$so_dong_top\" -ne 3 ] || [ \"$chuan_top\" != \"$mong_doi_top\" ]; then\n    echo \"Tệp top-500.txt chưa đúng 3 IP gây nhiều lỗi 500 nhất theo thứ tự giảm dần.\"\n    loi=1\n  fi\nfi\nif [ ! -f can-chan.txt ]; then\n  echo \"Chưa thấy tệp can-chan.txt.\"\n  loi=1\nelse\n  so_dong_chan=$(wc -l < can-chan.txt | tr -d ' ')\n  chuan_chan=$(awk '{$1=$1; print}' can-chan.txt)\n  mong_doi_chan=$(printf '%s\\n' '192.0.2.19' '198.51.100.7')\n  if [ \"$so_dong_chan\" -ne 2 ] || [ \"$chuan_chan\" != \"$mong_doi_chan\" ]; then\n    echo \"Tệp can-chan.txt chưa đúng danh sách IP trong top 3 chưa có ở da-chan.txt.\"\n    loi=1\n  fi\nfi\nexit \"$loi\"",
+   "LOI_GIAI": "# Buoc 1: loc loi 500, lay IP, sap xep truoc khi dem, xep giam dan theo so, lay top 3\ngrep ' 500' access.log | awk '{print $1}' | sort | uniq -c | sort -rn | head -n 3 > top-500.txt\n\n# Buoc 2: doi chieu cot IP cua top-500.txt voi da-chan.txt de tim IP chua chan\ncomm -13 <(sort da-chan.txt) <(awk '{print $2}' top-500.txt | sort) > can-chan.txt",
+   "SAI": "# Quen sort truoc uniq -c nen cac IP xen ke khong duoc gom lai va so dem sai han\ngrep ' 500' access.log | awk '{print $1}' | uniq -c | sort -rn | head -n 3 > top-500.txt\ncomm -13 <(sort da-chan.txt) <(awk '{print $2}' top-500.txt | sort) > can-chan.txt",
+   "GIAI_THICH": "`uniq -c` chỉ gộp các dòng giống nhau đứng **liền kề**, nên bắt buộc phải `sort` trước khi đưa vào `uniq -c`; nếu bỏ qua `sort`, kết quả vẫn ra số đếm trông có vẻ hợp lý nhưng sai hoàn toàn. Cờ `-n` trong `sort -rn` đảm bảo sắp xếp theo giá trị số (`12` lớn hơn `7`), tránh xếp theo từ điển. Cuối cùng, `comm -13` kết hợp `<(...)` lọc ra ngay những IP mới cần chặn mà không phải tạo tệp tạm."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following snippet print?",
+   "LENH": "yes | head -n 2\necho \"${PIPESTATUS[@]}\"",
+   "SAI1": "y\ny\n0 0",
+   "SAI2": "y\ny\n1 0",
+   "SAI3": "y\ny\n0 141",
+   "GIAI_THICH": "`yes` và `head -n 2` chạy song song. Sau khi `head -n 2` đọc đủ 2 dòng `y` và thoát, ống dẫn không còn đầu đọc nữa; lần ghi tiếp theo của `yes` nhận tín hiệu `SIGPIPE` (số 13) nên thoát với mã `128 + 13 = 141`, còn `head` thoát `0`. Vì thế `${PIPESTATUS[@]}` in `141 0`.",
+   "DUNG": "y\ny\n141 0"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following snippet print?",
+   "LENH": "false | true\necho $?\nset -o pipefail\nfalse | true\necho $?",
+   "SAI1": "1\n1",
+   "SAI2": "0\n0",
+   "SAI3": "1\n0",
+   "GIAI_THICH": "Mặc định, chuỗi ống chỉ báo mã thoát của lệnh cuối cùng (`true` trả `0`), nên lỗi của `false` bị bỏ qua. Sau khi bật `set -o pipefail`, chuỗi ống trả về mã thoát khác `0` của khâu thất bại (`false` trả `1`).",
+   "DUNG": "0\n1"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau chạy trong bash sẽ in ra gì?",
+   "HOI_EN": "What does the following snippet print in bash?",
+   "LENH": "c=0\nprintf 'a\\nb\\nc\\n' | while read -r l; do c=$((c + 1)); done\necho \"$c\"\nwhile read -r l; do c=$((c + 1)); done < <(printf 'a\\nb\\nc\\n')\necho \"$c\"",
+   "SAI1": "3\n6",
+   "SAI2": "3\n3",
+   "SAI3": "0\n0",
+   "GIAI_THICH": "Ở dòng thứ hai, vòng `while` nằm sau dấu `|` nên chạy trong một `subshell` (tiến trình con); biến `c` tăng lên 3 bên trong rồi mất sạch khi tiến trình con thoát, nên `echo \"$c\"` vẫn in `0`. Ở dòng thứ tư, vòng `while` chạy ngay trong shell hiện tại và đọc từ `<(...)`, nên `c` giữ được giá trị `3`.",
+   "DUNG": "0\n3"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following snippet print?",
+   "LENH": "printf 'a.txt\\nb c.txt\\n' | xargs -n1 echo \"file:\"",
+   "SAI1": "file: a.txt\nfile: b c.txt",
+   "SAI2": "file: a.txt b c.txt",
+   "SAI3": "file: a.txt\nfile: b c.txt\nfile:",
+   "GIAI_THICH": "Khi không có `-0`, `xargs` tách đầu vào theo **cả dấu cách lẫn xuống dòng**, nên `b c.txt` bị cắt thành hai từ riêng `b` và `c.txt`. Cờ `-n1` gọi `echo \"file:\"` với mỗi lần đúng 1 đối số, tạo ra 3 dòng `file: a.txt`, `file: b` và `file: c.txt`.",
+   "DUNG": "file: a.txt\nfile: b\nfile: c.txt"
+  }
+ ],
+ "slug": "lnx-3-2-ong-dan",
+ "loi": []
+}

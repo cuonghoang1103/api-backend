@@ -1,0 +1,138 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Khoá chặt tệp bí mật bằng quyền hệ tám",
+   "TEN_EN": "Lock down a secret file with octal permissions",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Trong thư mục đồ án nhóm **LabFlow** có tệp `.env` chứa mật khẩu cơ sở dữ liệu và tệp `README.md`. Hiện cả hai đang mở quyền đọc cho mọi người (`644`).\n\nDùng **một lệnh** để đổi quyền của `.env` sang chế độ riêng tư: chỉ chủ sở hữu (owner) được đọc và ghi (`600`), khoá toàn bộ quyền của nhóm (group) và người khác (other).\n\n- Giữ nguyên nội dung của `.env`.\n- Không thay đổi quyền của `README.md`.",
+   "DE_EN": "In your **LabFlow** group project folder, `.env` stores the database password alongside `README.md`. Both are currently readable by everyone (`644`).\n\nUse **one command** to change `.env` to private mode: read and write for the owner only (`600`), with no access for group or other.\n\n- Keep the contents of `.env` unchanged.\n- Do not change the permissions of `README.md`.",
+   "GOI_Y1": "Quy đổi hệ tám (octal): `r=4`, `w=2`, `x=1`. Vậy chỉ đọc và ghi cho chủ sở hữu, không cấp gì cho nhóm và người khác là `600`.",
+   "GOI_Y2": "Dùng lệnh `chmod` kèm ba chữ số hệ tám và tên tệp `.env`, rồi kiểm tra lại bằng `ls -l .env`.",
+   "CHUAN_BI": "printf 'DB_HOST=localhost\\nDB_PASS=labflow_s3cr3t\\n' > .env\necho 'LabFlow project guide' > README.md\nchmod 644 .env README.md",
+   "KIEM": "loi=0\nif [ ! -f .env ]; then\n  echo \"Không tìm thấy tệp .env.\"\n  exit 1\nfi\nmode_env=$(ls -ld .env | awk '{print substr($1,1,10)}')\nif [ \"$mode_env\" != \"-rw-------\" ]; then\n  echo \"Quyền của .env chưa đúng chế độ chỉ chủ sở hữu được đọc và ghi (600).\"\n  loi=1\nfi\nif [ -r .env ]; then\n  got=$(cat .env 2>/dev/null; printf x)\n  exp=$(printf 'DB_HOST=localhost\\nDB_PASS=labflow_s3cr3t\\nx')\n  if [ \"x$got\" != \"x$exp\" ]; then\n    echo \"Nội dung tệp .env đã bị thay đổi.\"\n    loi=1\n  fi\nfi\nif [ ! -f README.md ]; then\n  echo \"Tệp README.md đã bị xoá.\"\n  loi=1\nelse\n  mode_readme=$(ls -ld README.md | awk '{print substr($1,1,10)}')\n  if [ \"$mode_readme\" != \"-rw-r--r--\" ]; then\n    echo \"Không được thay đổi quyền của tệp README.md.\"\n    loi=1\n  fi\nfi\nexit $loi",
+   "LOI_GIAI": "# 600 = rw-------: chủ sở hữu đọc và ghi, nhóm và người khác không có quyền gì\nchmod 600 .env",
+   "SAI": "# Lỗi hay gặp: cấp thêm bit chạy (x) không cần thiết cho tệp cấu hình\nchmod 700 .env",
+   "GIAI_THICH": "Tệp chứa bí mật như `.env` hay khoá riêng chỉ nên đặt `600` (`-rw-------`): chủ sở hữu có `r+w` (`4+2=6`), nhóm và người khác là `0`. Lỗi hay gặp là đặt `700` (cấp thừa bit `x` cho tệp văn bản) hoặc quên đổi nên mọi người trên máy vẫn đọc được mật khẩu."
+  },
+  {
+   "TEN_VI": "Cấp quyền chạy chuẩn cho script triển khai",
+   "TEN_EN": "Make a deploy script executable safely",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Trên **máy chủ web**, tệp `deploy.sh` mới được tải về nên chỉ có quyền `644` (`-rw-r--r--`). Khi chạy `./deploy.sh`, hệ thống báo `Permission denied` vì thiếu bit chạy (`x`).\n\nDùng **một lệnh** để đặt quyền chuẩn cho script (`755`): chủ sở hữu có đủ đọc, ghi, chạy (`rwx`); nhóm và người khác chỉ đọc và chạy (`r-x`).\n\n- Không dùng `777`.\n- Giữ nguyên nội dung của `deploy.sh`.",
+   "DE_EN": "On the **web server**, the newly fetched `deploy.sh` has mode `644` (`-rw-r--r--`). Running `./deploy.sh` fails with `Permission denied` because it lacks the execute (`x`) bit.\n\nUse **one command** to set standard script permissions (`755`): read, write, and execute (`rwx`) for the owner; read and execute (`r-x`) for group and other.\n\n- Do not use `777`.\n- Keep the contents of `deploy.sh` unchanged.",
+   "GOI_Y1": "Mỗi lớp ba bit: `rwx` = `4+2+1 = 7`, `r-x` = `4+0+1 = 5`.",
+   "GOI_Y2": "Dùng `chmod 755 deploy.sh`, sau đó kiểm tra lại bằng `ls -l deploy.sh` và chạy thử `./deploy.sh`.",
+   "CHUAN_BI": "cat <<'EOF' > deploy.sh\n#!/bin/sh\necho \"deploy-web-ok\"\nEOF\nchmod 644 deploy.sh",
+   "KIEM": "loi=0\nif [ ! -f deploy.sh ]; then\n  echo \"Không tìm thấy tệp deploy.sh.\"\n  exit 1\nfi\nmode=$(ls -ld deploy.sh | awk '{print substr($1,1,10)}')\nif [ \"$mode\" = \"-rwxrwxrwx\" ]; then\n  echo \"Không được đặt quyền 777 vì mở quyền ghi cho mọi người dùng.\"\n  loi=1\nelif [ \"$mode\" != \"-rwxr-xr-x\" ]; then\n  echo \"Quyền của deploy.sh chưa đúng chuẩn chủ đủ rwx, nhóm và người khác chỉ đọc và chạy.\"\n  loi=1\nfi\nif [ -x deploy.sh ]; then\n  out=$(./deploy.sh 2>/dev/null)\n  if [ \"$out\" != \"deploy-web-ok\" ]; then\n    echo \"Nội dung hoặc kết quả chạy của deploy.sh đã bị thay đổi.\"\n    loi=1\n  fi\nfi\nexit $loi",
+   "LOI_GIAI": "# 755 = rwxr-xr-x: chủ đọc/ghi/chạy, nhóm và người khác chỉ đọc và chạy\nchmod 755 deploy.sh",
+   "SAI": "# Lỗi hay gặp: thấy báo Permission denied liền chạy chmod 777\nchmod 777 deploy.sh",
+   "GIAI_THICH": "Một script shell cần cả `r` (để trình thông dịch đọc nội dung) và `x` (để hệ điều hành cho chạy). Chuẩn an toàn cho script dùng chung là `755` (`-rwxr-xr-x`). Đặt `777` mở quyền ghi cho mọi tài khoản trên máy và không bao giờ là cách sửa lỗi quyền."
+  },
+  {
+   "TEN_VI": "Đọc tệp trong thư mục chỉ cho đi xuyên qua",
+   "TEN_EN": "Read a file inside a traverse-only directory",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "**Thư mục ảnh** `uploads/` được cấu hình quyền `100` (`d--x------`), giống kiểu thư mục tải lên của máy chủ web: bạn không thể liệt kê tên tệp bằng `ls uploads`, nhưng vẫn đi xuyên qua (traverse) để mở tệp nếu biết chính xác tên.\n\nỞ thư mục hiện tại có tệp `muc-luc.txt` ghi tên các tệp mô tả ảnh nằm trong `uploads/`. Hãy:\n\n1. Xem `muc-luc.txt` để tìm tên tệp của ảnh có nhãn `chinh`.\n2. **Không thay đổi quyền của thư mục `uploads/`** (giữ nguyên `100`).\n3. Đọc toàn bộ nội dung tệp ảnh chính đó từ bên trong `uploads/` và ghi vào tệp `ket-qua.txt` ở thư mục hiện tại.\n\nĐịnh dạng `ket-qua.txt` phải khớp nguyên vẹn nội dung của tệp ảnh chính (3 dòng `ten:`, `rong:`, `cao:`).",
+   "DE_EN": "The **image folder** `uploads/` has mode `100` (`d--x------`), just like a web server upload directory: you cannot list its contents with `ls uploads`, but you can traverse it to open a file if you already know its exact name.\n\nIn the current directory, `muc-luc.txt` lists the image metadata filenames stored inside `uploads/`. Do the following:\n\n1. Inspect `muc-luc.txt` to find the filename labeled `chinh`.\n2. **Do not change the permissions of `uploads/`** (keep it at `100`).\n3. Read the entire contents of that main image file inside `uploads/` and write it to `ket-qua.txt` in the current directory.\n\nThe contents of `ket-qua.txt` must match the target file verbatim (3 lines: `ten:`, `rong:`, `cao:`).",
+   "GOI_Y1": "Đọc `muc-luc.txt` bằng `cat` hoặc `grep` để lấy tên tệp đứng sau `chinh:`.",
+   "GOI_Y2": "Khi đã biết tên tệp, dùng `cat uploads/<ten-tep> > ket-qua.txt` — vì `uploads/` có bit `x`, lệnh vẫn đọc được dù `ls uploads` bị từ chối.",
+   "CHUAN_BI": "mkdir -p uploads\ncat <<'EOF' > uploads/anh-01.txt\nten: nhap-banner\nrong: 1200\ncao: 630\nEOF\ncat <<'EOF' > uploads/anh-02.txt\nten: bia-trang-chu\nrong: 1920\ncao: 1080\nEOF\ncat <<'EOF' > uploads/anh-03.txt\nten: luu-tru-cu\nrong: 800\ncao: 600\nEOF\ncat <<'EOF' > muc-luc.txt\nnhap: anh-01.txt\nchinh: anh-02.txt\nluu-tru: anh-03.txt\nEOF\nchmod 644 uploads/anh-01.txt uploads/anh-02.txt uploads/anh-03.txt muc-luc.txt\nchmod 100 uploads",
+   "KIEM": "loi=0\nif [ ! -d uploads ]; then\n  echo \"Không tìm thấy thư mục uploads.\"\n  exit 1\nfi\nmode=$(ls -ld uploads | awk '{print substr($1,1,10)}')\nif [ \"$mode\" != \"d--x------\" ]; then\n  echo \"Không được thay đổi quyền của thư mục uploads; phải giữ nguyên chế độ chỉ đi xuyên qua (100).\"\n  loi=1\nfi\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  loi=1\nelse\n  got=$(cat ket-qua.txt 2>/dev/null; printf x)\n  exp=$(printf 'ten: bia-trang-chu\\nrong: 1920\\ncao: 1080\\nx')\n  if [ \"x$got\" != \"x$exp\" ]; then\n    echo \"Nội dung ket-qua.txt chưa khớp với tệp ảnh chính trong uploads.\"\n    loi=1\n  fi\nfi\nexit $loi",
+   "LOI_GIAI": "# Tìm tên tệp ảnh chính trong muc-luc.txt (anh-02.txt)\ngrep '^chinh:' muc-luc.txt\n# Nhờ bit x trên thư mục uploads (100), có thể đi thẳng tới tệp đã biết tên mà không cần quyền r để ls\ncat uploads/anh-02.txt > ket-qua.txt",
+   "SAI": "# Lỗi hay gặp: tưởng không ls được thì cũng không đọc được tệp nên vội đổi quyền thư mục uploads\nchmod 755 uploads\ncat uploads/anh-02.txt > ket-qua.txt",
+   "GIAI_THICH": "Trên thư mục, `r` là quyền liệt kê danh sách tên (`ls`), còn `x` là quyền đi xuyên qua để truy cập mục bên trong. Thư mục `100` (`d--x------`) chặn `ls` nhưng vẫn cho phép đọc tệp nếu biết đúng đường dẫn. Lỗi hay gặp là mở quyền thư mục lên `755` một cách không cần thiết."
+  },
+  {
+   "TEN_VI": "Gỡ bẫy quyền không cộng dồn trên log đơn hàng",
+   "TEN_EN": "Fix non-cumulative owner bits on an order log",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Tệp **log đơn hàng** `don-hang.log` bị một thao tác cũ đặt nhầm thành quyền `477` (`-r--rwxrwx`). Dù nhóm và người khác có đủ `rwx`, bạn là chủ sở hữu nên nhân (kernel) chỉ xét bộ ba đầu (`r--`) và chặn mọi lệnh ghi thêm.\n\nHãy:\n\n1. Đổi quyền `don-hang.log` về chuẩn tệp thường an toàn (`644`: chủ sở hữu đọc và ghi, nhóm và người khác chỉ đọc).\n2. Ghi nối thêm đúng một dòng sau vào cuối `don-hang.log`, giữ nguyên toàn bộ các dòng cũ:\n\n```\nDH-1004,thanh-cong,450000\n```",
+   "DE_EN": "The **order log** `don-hang.log` was mistakenly set to mode `477` (`-r--rwxrwx`). Even though group and other have `rwx`, you are the owner, so the kernel checks only the first triplet (`r--`) and blocks any write.\n\nDo the following:\n\n1. Change `don-hang.log` to standard regular-file permissions (`644`: read/write for owner, read-only for group and other).\n2. Append this exact line to the end of `don-hang.log`, preserving all existing lines:\n\n```\nDH-1004,thanh-cong,450000\n```",
+   "GOI_Y1": "Quyền không cộng dồn: bạn phải đổi hẳn về `644` bằng `chmod` chứ không chỉ dựa vào quyền của nhóm hay người khác.",
+   "GOI_Y2": "Sau khi `chmod 644 don-hang.log`, dùng `echo '...' >> don-hang.log` (hai dấu `>>` để nối cuối, tránh dùng `>` làm mất dòng cũ).",
+   "CHUAN_BI": "cat <<'EOF' > don-hang.log\nDH-1001,thanh-cong,120000\nDH-1002,huy,85000\nDH-1003,thanh-cong,310000\nEOF\nchmod 477 don-hang.log",
+   "KIEM": "loi=0\nif [ ! -f don-hang.log ]; then\n  echo \"Không tìm thấy tệp don-hang.log.\"\n  exit 1\nfi\nmode=$(ls -ld don-hang.log | awk '{print substr($1,1,10)}')\nif [ \"$mode\" != \"-rw-r--r--\" ]; then\n  echo \"Quyền của don-hang.log chưa đúng chuẩn 644 (chủ đọc và ghi, nhóm và người khác chỉ đọc).\"\n  loi=1\nfi\ngot=$(cat don-hang.log 2>/dev/null; printf x)\nexp=$(printf 'DH-1001,thanh-cong,120000\\nDH-1002,huy,85000\\nDH-1003,thanh-cong,310000\\nDH-1004,thanh-cong,450000\\nx')\nif [ \"x$got\" != \"x$exp\" ]; then\n  echo \"Nội dung don-hang.log chưa đúng: cần giữ đủ 3 dòng cũ và nối đúng dòng mới ở cuối.\"\n  loi=1\nfi\nexit $loi",
+   "LOI_GIAI": "# Đổi từ 477 về 644 để chủ sở hữu có quyền ghi và thu hồi quyền ghi/chạy thừa của nhóm và người khác\nchmod 644 don-hang.log\n# Nối dòng đơn hàng mới vào cuối tệp bằng >>\necho 'DH-1004,thanh-cong,450000' >> don-hang.log",
+   "SAI": "# Lỗi hay gặp: chỉ mở thêm bit w cho chủ (677) mà giữ nguyên quyền ghi/chạy nguy hiểm của nhóm và người khác\nchmod 677 don-hang.log\necho 'DH-1004,thanh-cong,450000' >> don-hang.log",
+   "GIAI_THICH": "Nhân Linux chỉ chọn đúng một lớp đầu tiên khớp với bạn: chủ sở hữu → nhóm → người khác. Vì bạn là chủ tệp `477`, chỉ bộ `r--` được áp dụng nên lệnh `>>` bị từ chối. Đổi về `644` vừa cấp quyền ghi cho chủ vừa khoá quyền ghi thừa của nhóm và người khác."
+  },
+  {
+   "TEN_VI": "Rà soát tệp thường mở quyền ghi công khai từ bản chụp ls -l",
+   "TEN_EN": "Audit world-writable regular files from an ls -l snapshot",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Từ một **máy chủ web**, đội vận hành gửi về tệp `audit-ls.txt` chứa kết quả chụp `ls -l` của thư mục ứng dụng. Bạn cần rà soát các tệp bị mở quyền ghi công khai.\n\nHãy lọc từ `audit-ls.txt` tên của tất cả **tệp thường** (regular file — ký tự đầu tiên là `-`, không lấy thư mục `d` hay liên kết tượng trưng `l`) đang cấp **quyền ghi cho người khác** (other — ký tự thứ 9 là `w`).\n\n- Sắp xếp danh sách tên tệp theo thứ tự bảng chữ cái tăng dần (A → Z).\n- Ghi kết quả vào `ket-qua.txt`, mỗi tên một dòng.\n\nVí dụ định dạng `ket-qua.txt`:\n\n```\nfile-a.log\nfile-b.tmp\n```",
+   "DE_EN": "From a **web server**, operations sent `audit-ls.txt`, a captured `ls -l` listing of the app directory. You need to audit files left world-writable.\n\nFilter `audit-ls.txt` for the names of all **regular files** (first character is `-`, excluding directories `d` and symlinks `l`) that grant **write permission to other** (9th character is `w`).\n\n- Sort the filenames alphabetically (A → Z).\n- Save the result to `ket-qua.txt`, one filename per line.\n\nExample format for `ket-qua.txt`:\n\n```\nfile-a.log\nfile-b.tmp\n```",
+   "GOI_Y1": "Trong 10 ký tự quyền ở cột 1: ký tự 1 là loại tệp (`-`, `d`, `l`), ký tự 2–4 là chủ (user), 5–7 là nhóm (group), 8–10 là người khác (other) — nên bit ghi của `other` nằm ở vị trí thứ 9.",
+   "GOI_Y2": "Có thể dùng `awk` kiểm tra `substr($1,1,1) == \"-\"` và `substr($1,9,1) == \"w\"` rồi in `$9`, hoặc dùng `grep '^-.......w'` rồi lấy cột 9, sau đó dẫn qua `| sort > ket-qua.txt`.",
+   "CHUAN_BI": "cat <<'EOF' > audit-ls.txt\n-rw-r--r-- 1 www-data www-data 1024 Sep 28 09:00 app.conf\ndrwxrwxrwx 2 www-data www-data 4096 Sep 28 09:01 public_dir\n-r--r--rw- 1 www-data www-data  256 Sep 28 09:02 upload.csv\nlrwxrwxrwx 1 www-data www-data   12 Sep 28 09:03 current\n-rwxrwxrwx 1 www-data www-data 2048 Sep 28 09:04 error.log\n-rw-rw-r-- 1 www-data www-data  800 Sep 28 09:05 team.log\n-rw-rw-rw- 1 www-data www-data  512 Sep 28 09:06 cache.tmp\n-rw------- 1 www-data www-data  128 Sep 28 09:07 secret.env\nEOF\nchmod 644 audit-ls.txt",
+   "KIEM": "loi=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\ngot=$(cat ket-qua.txt 2>/dev/null; printf x)\nexp=$(printf 'cache.tmp\\nerror.log\\nupload.csv\\nx')\nif [ \"x$got\" != \"x$exp\" ]; then\n  if grep -Eq '^(public_dir|current)$' ket-qua.txt; then\n    echo \"Kết quả bị lẫn thư mục hoặc liên kết tượng trưng; chỉ lấy tệp thường (ký tự đầu là -).\"\n  elif grep -q '^team\\.log$' ket-qua.txt; then\n    echo \"Kết quả bị lẫn tệp chỉ có quyền ghi cho nhóm, chưa phải quyền ghi cho người khác (other).\"\n  else\n    echo \"Danh sách trong ket-qua.txt chưa đúng hoặc chưa sắp xếp theo bảng chữ cái.\"\n  fi\n  loi=1\nfi\nexit $loi",
+   "LOI_GIAI": "# Ký tự 1 là '-' (tệp thường) và ký tự 9 là 'w' (other có quyền ghi); lấy cột 9 là tên tệp rồi sắp xếp\nawk 'substr($1,1,1) == \"-\" && substr($1,9,1) == \"w\" {print $9}' audit-ls.txt | sort > ket-qua.txt",
+   "SAI": "# Lỗi hay gặp: chỉ kiểm tra ký tự thứ 9 là 'w' mà quên kiểm tra ký tự đầu là '-', nên lẫn cả thư mục và symlink\ngrep '^........w' audit-ls.txt | awk '{print $9}' | sort > ket-qua.txt",
+   "GIAI_THICH": "Cột đầu tiên của `ls -l` có 10 ký tự: 1 ký tự loại tệp và 3 bộ ba `rwx`. Vị trí thứ 9 là quyền ghi của lớp `other`. Nếu chỉ lọc theo vị trí thứ 9 mà bỏ qua ký tự đầu `-`, kết quả sẽ bị lẫn cả `public_dir` (`d`) và `current` (`l`)."
+  },
+  {
+   "TEN_VI": "Điều tra lỗi Permission denied trên đường dẫn sâu và siết quyền triển khai",
+   "TEN_EN": "Diagnose path-traversal Permission denied and harden a deploy tree",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Sau khi nhóm **LabFlow** bung bản phát hành mới vào cây thư mục `srv/labflow/`, ứng dụng báo `Permission denied` khi cố đọc `srv/labflow/config/db.yml` dù tệp cấu hình này vẫn đang có quyền `644`. Ngoài ra, kiểm tra bảo mật ghi nhận còn tệp sao lưu thừa và thư mục khoá bị mở quá rộng.\n\nHãy tự kiểm tra từng thành phần của đường dẫn bằng `ls -ld` rồi xử lý trọn vẹn 4 việc sau (không dùng `777`):\n\n1. Tìm thư mục trên đường dẫn đang thiếu bit đi xuyên qua (`x`) làm chặn truy cập vào `srv/labflow/config/db.yml`, sửa quyền thư mục đó về `755` và giữ nguyên quyền `644` của `db.yml` (cũng như `755` của `srv` và `srv/labflow/config`).\n2. Xoá tệp sao lưu chỉ-đọc `srv/labflow/config/old-db.yml.bak` (nhớ rằng quyền xoá phụ thuộc vào thư mục cha).\n3. Siết quyền thư mục khoá riêng `srv/labflow/ssh` về `700` và tệp khoá `srv/labflow/ssh/deploy_key` về `600`.\n4. Đọc tệp `srv/labflow/config/db.yml` và ghi nguyên văn nội dung của nó vào `ket-qua.txt` ở thư mục hiện tại để xác nhận đường dẫn đã thông.",
+   "DE_EN": "After the **LabFlow** team unpacked a new release into `srv/labflow/`, the app reports `Permission denied` when reading `srv/labflow/config/db.yml` even though the config file itself is `644`. A security check also flagged a leftover backup file and overly open key permissions.\n\nInspect each path component with `ls -ld` and complete all 4 tasks (do not use `777`):\n\n1. Find the directory along the path missing the traverse (`x`) bit that blocks access to `srv/labflow/config/db.yml`, fix it to `755`, and keep `db.yml` at `644` (as well as `srv` and `srv/labflow/config` at `755`).\n2. Delete the read-only backup file `srv/labflow/config/old-db.yml.bak` (remember that deleting depends on the parent directory).\n3. Restrict the private key directory `srv/labflow/ssh` to `700` and `srv/labflow/ssh/deploy_key` to `600`.\n4. Read `srv/labflow/config/db.yml` and write its exact contents to `ket-qua.txt` in the current directory to verify access works.",
+   "GOI_Y1": "Chạy `ls -ld srv srv/labflow` để xem thư mục nào thiếu bit `x`. Sau khi sửa thư mục đó về `755`, bạn sẽ truy cập được toàn bộ các mục bên trong `srv/labflow/`.",
+   "GOI_Y2": "Xoá tệp chỉ-đọc không cần `chmod` nó — dùng `rm -f srv/labflow/config/old-db.yml.bak`. Sau đó đặt `chmod 700 srv/labflow/ssh`, `chmod 600 srv/labflow/ssh/deploy_key`, rồi `cat srv/labflow/config/db.yml > ket-qua.txt`.",
+   "CHUAN_BI": "mkdir -p srv/labflow/config srv/labflow/ssh\ncat <<'EOF' > srv/labflow/config/db.yml\nhost: db.labflow.internal\nport: 5432\nname: labflow_prod\nEOF\necho \"old-db-backup\" > srv/labflow/config/old-db.yml.bak\necho \"LABFLOW-PRIVATE-KEY\" > srv/labflow/ssh/deploy_key\nchmod 644 srv/labflow/config/db.yml\nchmod 444 srv/labflow/config/old-db.yml.bak\nchmod 644 srv/labflow/ssh/deploy_key\nchmod 755 srv srv/labflow/config srv/labflow/ssh\nchmod 600 srv/labflow",
+   "KIEM": "loi=0\nmode_srv=$(ls -ld srv 2>/dev/null | awk '{print substr($1,1,10)}')\nmode_lf=$(ls -ld srv/labflow 2>/dev/null | awk '{print substr($1,1,10)}')\nif [ \"$mode_srv\" != \"drwxr-xr-x\" ]; then\n  echo \"Thư mục srv phải giữ nguyên quyền 755.\"\n  loi=1\nfi\nif [ \"$mode_lf\" != \"drwxr-xr-x\" ]; then\n  echo \"Thư mục srv/labflow chưa được sửa về quyền 755.\"\n  loi=1\nfi\nif [ -x srv/labflow ]; then\n  mode_cfg=$(ls -ld srv/labflow/config 2>/dev/null | awk '{print substr($1,1,10)}')\n  if [ \"$mode_cfg\" != \"drwxr-xr-x\" ]; then\n    echo \"Thư mục srv/labflow/config phải giữ quyền 755.\"\n    loi=1\n  fi\n  if [ ! -f srv/labflow/config/db.yml ]; then\n    echo \"Thiếu tệp srv/labflow/config/db.yml.\"\n    loi=1\n  else\n    mode_db=$(ls -ld srv/labflow/config/db.yml | awk '{print substr($1,1,10)}')\n    if [ \"$mode_db\" != \"-rw-r--r--\" ]; then\n      echo \"Tệp srv/labflow/config/db.yml phải giữ nguyên quyền 644.\"\n      loi=1\n    fi\n  fi\n  if [ -e srv/labflow/config/old-db.yml.bak ]; then\n    echo \"Vẫn còn tệp sao lưu chỉ-đọc srv/labflow/config/old-db.yml.bak chưa được xoá.\"\n    loi=1\n  fi\n  mode_ssh=$(ls -ld srv/labflow/ssh 2>/dev/null | awk '{print substr($1,1,10)}')\n  if [ \"$mode_ssh\" != \"drwx------\" ]; then\n    echo \"Thư mục riêng tư srv/labflow/ssh chưa đúng quyền 700.\"\n    loi=1\n  fi\n  if [ ! -f srv/labflow/ssh/deploy_key ]; then\n    echo \"Thiếu tệp srv/labflow/ssh/deploy_key.\"\n    loi=1\n  else\n    mode_key=$(ls -ld srv/labflow/ssh/deploy_key | awk '{print substr($1,1,10)}')\n    if [ \"$mode_key\" != \"-rw-------\" ]; then\n      echo \"Tệp khoá srv/labflow/ssh/deploy_key chưa đúng quyền 600.\"\n      loi=1\n    fi\n  fi\nelse\n  echo \"Vẫn chưa đi xuyên qua được thư mục srv/labflow để truy cập các tệp bên trong.\"\n  loi=1\nfi\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  loi=1\nelse\n  got=$(cat ket-qua.txt 2>/dev/null; printf x)\n  exp=$(printf 'host: db.labflow.internal\\nport: 5432\\nname: labflow_prod\\nx')\n  if [ \"x$got\" != \"x$exp\" ]; then\n    echo \"Nội dung ket-qua.txt chưa khớp với srv/labflow/config/db.yml.\"\n    loi=1\n  fi\nfi\nexit $loi",
+   "LOI_GIAI": "# Kiểm tra từng thư mục trên đường dẫn để phát hiện srv/labflow đang là 600 (thiếu bit x)\nls -ld srv srv/labflow\n# Khôi phục bit x cho srv/labflow về 755 để đi xuyên qua được\nchmod 755 srv/labflow\n# Xoá tệp chỉ-đọc: thao tác unlink cần bit w của thư mục cha config/, không cần w của tệp\nrm -f srv/labflow/config/old-db.yml.bak\n# Siết quyền thư mục khoá riêng về 700 và tệp khoá về 600\nchmod 700 srv/labflow/ssh\nchmod 600 srv/labflow/ssh/deploy_key\n# Đọc tệp cấu hình và ghi kết quả để xác nhận đường dẫn đã thông\ncat srv/labflow/config/db.yml > ket-qua.txt",
+   "SAI": "# Lỗi hay gặp: dùng chmod -R 777 cho nhanh, làm hỏng toàn bộ quyền an toàn và quên xoá tệp sao lưu\nchmod -R 777 srv\ncat srv/labflow/config/db.yml > ket-qua.txt",
+   "GIAI_THICH": "Mọi thư mục nằm trên đường dẫn đều cần bit `x` để đi xuyên qua; chỉ cần `srv/labflow` thiếu `x` (`600`) là toàn bộ tệp phía dưới đều báo `Permission denied` dù chính `db.yml` là `644`. Khi đã mở lại `srv/labflow` về `755`, ta xoá được `old-db.yml.bak` (`444`) vì `config/` có quyền ghi (`w`), rồi khoá chặt `ssh/` (`700`) và `deploy_key` (`600`). Dùng `chmod -R 777` là lỗi nghiêm trọng vì phá vỡ toàn bộ mô hình phân quyền."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Khi chạy bằng người dùng thường (chủ sở hữu của `note.txt`), đoạn lệnh sau in ra gì?",
+   "HOI_EN": "When run as an ordinary user (the owner of `note.txt`), what does this snippet print?",
+   "LENH": "echo hi > note.txt && chmod 477 note.txt\n(echo more >> note.txt) 2>/dev/null && echo OK || echo CHAN\ncat note.txt",
+   "SAI1": "OK\nhi\nmore",
+   "SAI2": "OK\nmore",
+   "SAI3": "CHAN\nhi\nmore",
+   "GIAI_THICH": "Quyền không cộng dồn: vì bạn là chủ sở hữu của `note.txt`, nhân chỉ kiểm tra bộ ba đầu tiên (`4` = `r--`) rồi dừng lại, bỏ qua hoàn toàn quyền `rwx` của nhóm và người khác. Lệnh ghi nối bị từ chối nên in `CHAN`, và nội dung tệp vẫn chỉ còn `hi`.",
+   "DUNG": "CHAN\nhi"
+  },
+  {
+   "HOI_VI": "Khi chạy bằng người dùng thường, đoạn lệnh sau với thư mục `kho` mang quyền `100` in ra gì?",
+   "HOI_EN": "When run as an ordinary user, what does this snippet with mode `100` on directory `kho` print?",
+   "LENH": "mkdir kho && echo bi-mat > kho/ma.txt\nchmod 100 kho\nls kho >/dev/null 2>&1 && echo LS-OK || echo LS-CHAN\ncat kho/ma.txt\nchmod 755 kho",
+   "SAI1": "LS-CHAN",
+   "SAI2": "LS-OK\nbi-mat",
+   "SAI3": "LS-OK",
+   "GIAI_THICH": "Trên thư mục, `100` (`d--x------`) chỉ cấp bit `x` (đi xuyên qua) chứ không cấp bit `r` (liệt kê tên). Do đó `ls kho` thất bại và in `LS-CHAN`, nhưng `cat kho/ma.txt` vẫn mở được tệp vì ta đã biết sẵn tên chính xác và đi xuyên qua được `kho`.",
+   "DUNG": "LS-CHAN\nbi-mat"
+  },
+  {
+   "HOI_VI": "Khi chạy bằng người dùng thường, kết quả của việc xoá một tệp chỉ-đọc (`444`) nằm trong thư mục bình thường là gì?",
+   "HOI_EN": "When run as an ordinary user, what is the output of deleting a read-only (`444`) file inside a normal directory?",
+   "LENH": "mkdir hop && echo du-lieu > hop/khoa.txt\nchmod 444 hop/khoa.txt\nrm -f hop/khoa.txt 2>/dev/null && echo XOA-OK || echo XOA-CHAN\nls -A hop | wc -l | tr -d ' '",
+   "SAI1": "XOA-CHAN\n1",
+   "SAI2": "XOA-OK\n1",
+   "SAI3": "XOA-CHAN\n0",
+   "GIAI_THICH": "Xoá tệp (`unlink`) là thao tác sửa danh sách tên của thư mục cha, không phải sửa nội dung tệp. Vì thư mục `hop` do bạn tạo vẫn có quyền ghi (`w`), `rm -f` xoá thành công tệp `444`, in `XOA-OK` và thư mục `hop` còn `0` mục.",
+   "DUNG": "XOA-OK\n0"
+  },
+  {
+   "HOI_VI": "Khi chạy bằng người dùng thường, đoạn lệnh đặt quyền `100` cho một script shell rồi chạy nó sẽ in ra gì?",
+   "HOI_EN": "When run as an ordinary user, what does setting mode `100` on a shell script and running it print?",
+   "LENH": "printf '#!/bin/sh\\necho CHAY\\n' > app.sh\nchmod 100 app.sh\nls -ld app.sh | awk '{print substr($1,1,10)}'\n(./app.sh) 2>/dev/null && echo OK || echo LOI",
+   "SAI1": "---x------\nCHAY\nOK",
+   "SAI2": "--x-------\nLOI",
+   "SAI3": "-r--------\nLOI",
+   "GIAI_THICH": "Chữ số `1` trong hệ tám là bit `x` (`r=4, w=2, x=1`), cộng thêm ký tự loại tệp thường `-` ở đầu nên chuỗi 10 ký tự là `---x------`. Khác với chương trình biên dịch chỉ cần `x`, một script shell cần cả `r` và `x` để trình thông dịch `/bin/sh` đọc được nội dung bên trong; thiếu `r` nên lệnh chạy thất bại và in `LOI`.",
+   "DUNG": "---x------\nLOI"
+  }
+ ],
+ "slug": "lnx-4-1-mo-hinh-quyen",
+ "loi": []
+}

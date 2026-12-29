@@ -535,6 +535,8 @@ export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tra
   useLopHtml('vo-noi', coHaiVo);
   /* Cột hỏi đáp đang mở: robot nổi đứng cao hơn ô gõ và nút gửi (luật ở ui-v2.css). */
   useLopHtml('co-cot-gia-su', !dungVoBai && !anGiaSu && !tranMan);
+  /* Ngăn kéo hỏi đáp (dưới 1280px, hoặc bài tràn màn): trong đó đã có CuongMini, con ở góc nhường nút gửi. */
+  useLopHtml('co-ngan-gia-su', sheetOpen && !tranMan); useLopHtml('co-ngan-mo', sheetOpen && tranMan);
   const moc = useMemo(() => (coHaiVo && full?.blocks ? mocTrang(chiaTrang(full.blocks)) : []), [coHaiVo, full]);
   const mocKhoi = useMemo(() => { const h = new Set((full?.blocks ?? []).flatMap((b, i) => (b.t === 'h' ? [`vt-${i}`] : []))); return new Set(moc.filter((m): m is string => !!m && !h.has(m))); }, [moc, full]);
   const voTruoc = useRef(dungVoBai);

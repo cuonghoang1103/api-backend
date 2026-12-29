@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Web khoá ngoại ngữ — Ngăn kéo hỏi đáp dưới 1280px vẫn bị CuongMini che nút gửi (NGANGIASU3012)
+- **Triệu chứng:** laptop nhỏ, iPad, điện thoại: mở ngăn kéo CuongMini, robot ở góc nằm trên nút gửi, bấm gửi thành bấm robot.
+- **Nguyên nhân:** lần sửa CMDAN3012 chỉ xét cột hỏi đáp của màn rộng, bỏ sót ngăn kéo của màn hẹp.
+- **Cách sửa:** (commit cùng mục này) ngăn kéo mở thì gắn lớp `co-ngan-gia-su`, `ui-v2.css` ẩn robot ở góc; bài tràn màn dùng lại `co-ngan-mo`.
+- **Ảnh hưởng:** mọi khoá ngoại ngữ ở màn dưới 1280px.
+- **Bài học:** khung có hai dáng (cột và ngăn kéo) thì đo nút gửi ở cả hai, bằng tài khoản đã đăng nhập.
+
 ### 30/12/2026 — Web khoá ngoại ngữ — CuongMini đứng đè lên nút gửi của khung hỏi đáp (CMDAN3012)
 - **Triệu chứng:** màn từ 1280px, cột hỏi đáp mở bên phải thì robot nổi nằm đúng trên nút gửi.
 - **Nguyên nhân:** cột hỏi đáp cao tới sát đáy màn, ô gõ nằm ngay góc phải dưới, cùng chỗ với robot; trang này chưa báo cho robot biết.

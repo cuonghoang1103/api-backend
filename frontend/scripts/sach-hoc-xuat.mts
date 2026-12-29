@@ -107,6 +107,8 @@ const SPECS: Spec[] = [
   { khoa: 'en-bac-cau', data: join(LANG, 'bac-cau/data.ts'), ten: 'BAC_CAU' },
   // Quay vlog và dạy khoá bằng tiếng Anh (29/12/2026, stage `vlog1`, id `vldN-…`).
   { khoa: 'en-vlog', data: join(LANG, 'vlog/data.ts'), ten: 'VLOG' },
+  // Ra lệnh cho trợ lý và họp bằng tiếng Anh (29/12/2026, stage `lenhhop1`, id `lhdN-…`).
+  { khoa: 'en-lenh-hop', data: join(LANG, 'lenh-hop/data.ts'), ten: 'LENH_HOP' },
   { khoa: 'jp', data: join(LANG, 'jp/data.ts'), ten: 'JP' },
   { khoa: 'ch', data: join(LANG, 'ch/data.ts'), ten: 'CH' },
 ];

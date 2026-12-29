@@ -24,7 +24,10 @@ test('trang học nào trong [code] cũng có lối vào, không trang nào bị
   // Khoá chính vào bằng cửa tiệm.
   for (const k of ['ielts', 'dekiru', 'ch']) coLoi.add(k);
   const trang = readdirSync(`${GOC}/[code]`, { withFileTypes: true }).filter((e) => e.isDirectory() && existsSync(`${GOC}/[code]/${e.name}/page.tsx`)).map((e) => e.name);
-  assert.deepEqual(trang.filter((t) => !coLoi.has(t)), []);
+  // Khoá đang soạn dở, cố ý chưa mở lối vào (29/12/2026). Mở lối rồi thì phải bỏ khỏi danh sách này.
+  const chuaMo = ['lenh-hop'];
+  for (const t of chuaMo) assert.ok(trang.includes(t) && !coLoi.has(t), `${t}: đã có lối vào hoặc không còn trang, bỏ khỏi chuaMo`);
+  assert.deepEqual(trang.filter((t) => !coLoi.has(t) && !chuaMo.includes(t)), []);
 });
 
 test('quầy của mỗi tiếng đủ đồ dùng nhiều nhất, không hai món cùng hình', () => {

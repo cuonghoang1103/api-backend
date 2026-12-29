@@ -27,6 +27,8 @@ import { IELTS_T5_EN } from '../../../app/language/[code]/ielts/ten-en/tap5';
 import { GIAO_TIEP_EN } from '../../../app/language/[code]/giao-tiep/tenEn';
 import { MANIFEST as BC } from '../../../app/language/[code]/bac-cau/ngay/manifest';
 import { BAC_CAU_EN } from '../../../app/language/[code]/bac-cau/tenEn';
+import { MANIFEST as LH } from '../../../app/language/[code]/lenh-hop/ngay/manifest';
+import { LENH_HOP_EN } from '../../../app/language/[code]/lenh-hop/tenEn';
 import { MANIFEST as VL } from '../../../app/language/[code]/vlog/ngay/manifest';
 import { VLOG_EN } from '../../../app/language/[code]/vlog/tenEn';
 import { NEN_TANG_EN } from '../../../app/language/[code]/nen-tang/tenEn';
@@ -43,6 +45,8 @@ const KHOA: [tep: string, en: KhoaEn, muc: Muc, soNgay: number, soBai: number][]
   ['giao-tiep/data.ts', GIAO_TIEP_EN, GT, 30, 125], ['nen-tang/data.ts', NEN_TANG_EN, A0, 28, 112],
   ['bac-cau/data.ts', BAC_CAU_EN, BC, 20, 80],
   ['vlog/data.ts', VLOG_EN, VL, 12, 48],
+  // Đang soạn: số ngày và số bài là phần đã có.
+  ['lenh-hop/data.ts', LENH_HOP_EN, LH, 4, 16],
 ];
 const bai = (id: string, kind: Lesson['kind'], title: string) => ({ id, kind, title, goal: '', minutes: 1 }) as Lesson;
 

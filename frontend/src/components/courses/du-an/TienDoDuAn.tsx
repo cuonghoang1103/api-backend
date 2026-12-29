@@ -58,7 +58,7 @@ export default function TienDoDuAn({
       {!data.daDangNhap ? (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--k-accent-line)] bg-[var(--k-accent-soft)] p-4">
           <p className="min-w-0 text-sm text-[var(--k-ink-2)]">{t.moiDangNhap}</p>
-          <Link href={`/login?callbackUrl=${encodeURIComponent(`/courses/${courseSlug}`)}`}
+          <Link href={`/login?callbackUrl=${encodeURIComponent(`/courses/${courseSlug}`)}`} prefetch={false}
             className="inline-flex min-h-[40px] items-center rounded-xl px-4 text-sm font-semibold text-white" style={{ background: 'var(--k-grad)' }}>
             {t.dangNhap}
           </Link>

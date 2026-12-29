@@ -251,7 +251,7 @@ export default function GopYNhanhBai({
             })}
             {!daDangNhap && (
               <Link
-                href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`}
+                href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`} prefetch={false}
                 className="rounded-full bg-neon-violet/20 px-3 py-1.5 text-xs font-semibold text-tone-violet hover:bg-neon-violet/30"
               >
                 {t.canDangNhap}

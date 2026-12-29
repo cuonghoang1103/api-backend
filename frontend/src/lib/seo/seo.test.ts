@@ -1,16 +1,32 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { ROBOTS_DISALLOW, robotsRules } from './robotsRules';
+import { ROBOT_BI_CHAN, ROBOTS_DISALLOW, robotsRules } from './robotsRules';
 import { khoaCongKhai, layMoiTrang, ngayThat } from './sitemapData';
 
 test('robots: mọi nhóm user-agent cấm ĐÚNG cùng một danh sách', () => {
   for (const shop of [true, false]) {
     const rules = robotsRules(shop);
     assert.ok(Array.isArray(rules));
-    assert.deepEqual(rules.map((r) => r.userAgent), ['*', 'Googlebot']);
-    for (const r of rules) assert.deepEqual(r.disallow, ROBOTS_DISALLOW);
+    assert.deepEqual(rules.map((r) => r.userAgent), ['*', ROBOT_BI_CHAN, 'Googlebot']);
+    for (const r of rules) assert.deepEqual(r.disallow, r.userAgent === ROBOT_BI_CHAN ? '/' : ROBOTS_DISALLOW);
   }
   for (const d of ['/admin/', '/api/', '/messages', '/wallet', '/llm-key', '/checkout']) assert.ok(ROBOTS_DISALLOW.includes(d), d);
+});
+
+test('robots: danh sách chặn ở robots.txt và ở nginx là MỘT, và không dính người đọc thật', () => {
+  const conf = readFileSync(new URL('../../../../nginx/nginx.conf', import.meta.url), 'utf8');
+  const khoi = conf.match(/map \$http_user_agent \$robot_bi_chan \{[^}]*"~\*\(([^)]+)\)" 1;/);
+  assert.ok(khoi, 'nginx.conf thiếu map $robot_bi_chan');
+  assert.deepEqual(khoi[1].split('|'), ROBOT_BI_CHAN);
+  const re = new RegExp(khoi[1], 'i');
+  for (const ua of [
+    'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)', 'Mozilla/5.0 (compatible; bingbot/2.0)',
+    'Mozilla/5.0 (Macintosh) Applebot/0.1', 'facebookexternalhit/1.1', 'Twitterbot/1.0', 'ChatGPT-User/1.0', 'OAI-SearchBot/1.0', 'PerplexityBot/1.0',
+    'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36',
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Zalo',
+  ]) assert.ok(!re.test(ua), ua);
+  assert.ok(re.test('Mozilla/5.0 (compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)'));
 });
 
 test('robots: /shop/ chỉ được mời khi cửa hàng bật', () => {

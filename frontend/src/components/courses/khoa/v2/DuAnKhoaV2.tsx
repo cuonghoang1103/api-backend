@@ -55,6 +55,7 @@ export function DuAnKhoaV2({
             variant="secondary"
             size="sm"
             href={`/login?callbackUrl=${encodeURIComponent(`/courses/${courseSlug}`)}`}
+            prefetch={false}
           >
             {t.dangNhap}
           </Button>

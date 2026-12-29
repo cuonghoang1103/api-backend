@@ -25,6 +25,15 @@ export const ROBOTS_DISALLOW = [
 ]
 
 /**
+ * Robot gom dữ liệu bị từ chối cả trang web (29/12/2026). Lời nhờ nằm ở đây, hàng rào thật nằm ở `map $robot_bi_chan`
+ * trong nginx/nginx.conf; hai danh sách phải giống nhau. Không thêm máy tìm kiếm hay khung xem trước link vào đây.
+ */
+export const ROBOT_BI_CHAN = [
+  'Amazonbot', 'meta-externalagent', 'Bytespider', 'GPTBot', 'ClaudeBot', 'CCBot',
+  'AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'DataForSeoBot', 'PetalBot',
+]
+
+/**
  * Googlebot chỉ nghe nhóm RIÊNG của nó và bỏ qua hẳn nhóm `*` — nên danh sách cấm phải có mặt đủ ở cả hai. Trước
  * 22/12/2026 nhóm Googlebot chỉ cấm /admin/ + /api/, tức mọi trang riêng tư còn lại đều mở với Google.
  *
@@ -33,6 +42,7 @@ export const ROBOTS_DISALLOW = [
 export function robotsRules(shopEnabled: boolean): NonNullable<MetadataRoute.Robots['rules']> {
   return [
     { userAgent: '*', allow: '/', disallow: ROBOTS_DISALLOW },
+    { userAgent: ROBOT_BI_CHAN, disallow: '/' },
     { userAgent: 'Googlebot', allow: shopEnabled ? ['/', '/shop/'] : ['/'], disallow: ROBOTS_DISALLOW },
   ]
 }

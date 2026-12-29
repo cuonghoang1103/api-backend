@@ -55,6 +55,7 @@ export default function TongQuan({
         </div>
         <Link
           href={`/login?callbackUrl=${callback}`}
+          prefetch={false}
           className="justify-self-start md:justify-self-end inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-neon-gradient shadow-[0_8px_20px_-8px_rgba(139,92,246,0.8)] hover:brightness-110"
         >
           <LogIn className="w-4 h-4" /> Đăng nhập để theo dõi tiến độ

@@ -520,8 +520,8 @@ export default function SiteNav() {
 
             {!isAuthenticated && mounted && (
               <>
-                <Link href="/login" className={`${s.loginLink} ${s.hideBelowLg}`}>{t.login}</Link>
-                <Link href="/register" className={`${s.signupLink} ${s.signupTop} ${s.hideBelowSm}`}>{t.signup}</Link>
+                <Link href="/login" prefetch={false} className={`${s.loginLink} ${s.hideBelowLg}`}>{t.login}</Link>
+                <Link href="/register" prefetch={false} className={`${s.signupLink} ${s.signupTop} ${s.hideBelowSm}`}>{t.signup}</Link>
               </>
             )}
 
@@ -621,7 +621,7 @@ function BottomTab({ href, icon: Icon, label, pathname, badge }: {
 }) {
   const active = href === '/' ? pathname === '/' : pathname === href || (pathname?.startsWith(`${href}/`) ?? false);
   return (
-    <Link href={href} className={s.tab} aria-current={active ? 'page' : undefined}>
+    <Link href={href} prefetch={href === '/login' ? false : undefined} className={s.tab} aria-current={active ? 'page' : undefined}>
       <Icon weight={active ? 'fill' : 'regular'} aria-hidden />
       <span>{label}</span>
       {!!badge && badge > 0 && <span className={s.badge}>{badge > 99 ? '99+' : badge}</span>}

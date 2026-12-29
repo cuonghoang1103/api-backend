@@ -182,8 +182,8 @@ export default function MobileSheet(props: MobileSheetProps) {
                 <motion.div className={s.sheetAccount} style={{ display: 'block' }} {...rise(1)}>
                   <div className={s.userMail} style={{ fontSize: '0.875rem' }}>{t.signedOutHint}</div>
                   <div className={s.sheetAccountActions}>
-                    <Link href="/login" className={s.chipBtn} onClick={onClose}>{t.login}</Link>
-                    <Link href="/register" className={s.signupLink} onClick={onClose}>{t.signup}</Link>
+                    <Link href="/login" prefetch={false} className={s.chipBtn} onClick={onClose}>{t.login}</Link>
+                    <Link href="/register" prefetch={false} className={s.signupLink} onClick={onClose}>{t.signup}</Link>
                   </div>
                 </motion.div>
               )}

@@ -84,8 +84,8 @@ function NutMoi({ nho = false, ...p }: Props & { nho?: boolean }) {
   const ve = `/courses/${p.slug}/learn?lessonId=${p.lessonId}`;
   return (
     <>
-      <Button variant={nho ? 'secondary' : 'primary'} size={co} href={kemQuayVe('/register', ve)}>{c.dangKy}</Button>
-      <Button variant={nho ? 'ghost' : 'secondary'} size={co} href={kemQuayVe('/login', ve)}>{c.dangNhap}</Button>
+      <Button variant={nho ? 'secondary' : 'primary'} size={co} href={kemQuayVe('/register', ve)} prefetch={false}>{c.dangKy}</Button>
+      <Button variant={nho ? 'ghost' : 'secondary'} size={co} href={kemQuayVe('/login', ve)} prefetch={false}>{c.dangNhap}</Button>
     </>
   );
 }

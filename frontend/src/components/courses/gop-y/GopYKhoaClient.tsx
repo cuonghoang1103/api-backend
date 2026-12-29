@@ -257,7 +257,7 @@ export default function GopYKhoaClient() {
               <div className="rounded-2xl border border-[var(--k-border)] bg-[var(--k-card-2)] p-4 text-sm text-[var(--k-ink-2)]">
                 <p>{t.canDangNhap}</p>
                 <Link
-                  href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`}
+                  href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`} prefetch={false}
                   className="mt-3 inline-flex min-h-[40px] items-center rounded-xl px-4 text-sm font-semibold text-white"
                   style={{ background: 'var(--k-grad)' }}
                 >

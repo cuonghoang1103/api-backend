@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web — robot gom dữ liệu chiếm gần một phần ba băng thông, trang nào cũng tải sẵn trang đăng nhập (ROBOT2912)
+- **Triệu chứng:** đo 6 giờ sáng 29/12: 130.400 lượt gọi, 2.267 MB; một robot tự khai tên lấy 679 MB. Hơn 17.000 lượt vào `/login` và `/register` nhưng không có lượt đăng nhập nào.
+- **Nguyên nhân:** `robots.txt` cho mọi robot vào, nginx không có hàng rào theo loại robot. Nút Đăng nhập, Đăng ký ở thanh đầu và trong khoá dùng `Link` mặc định nên mở trang nào cũng tải sẵn hai trang đó.
+- **Cách sửa (commit cùng mục này):** 12 robot gom chữ hoặc bán số liệu SEO bị từ chối ở `robots.txt` và nhận 403 ở nginx; các liên kết đăng nhập, đăng ký hiện trên trang học đặt `prefetch={false}`. Có kiểm thử so hai danh sách và bảo đảm không dính máy tìm kiếm, khung xem trước link, trình duyệt thật.
+- **Ảnh hưởng:** người học không thấy gì khác; bấm Đăng nhập lần đầu có thể chậm hơn một chút. Nhóm giả làm Chrome thì chưa chặn vì trông giống người dùng Linux thật.
+- **Bài học:** `robots.txt` chỉ là lời nhờ, muốn chặn thật phải chặn ở máy chủ. Trước khi chặn phải đo ai là ai, và viết kiểm thử cho nhóm không được chặn.
+
 ### 29/12/2026 — Web (khoá Linux & Bash) — Bốn chỗ viết sai cho Windows ở Chương 21, 22 và tệp tra lệnh không có đường tải (LNXWIN2912)
 - **Triệu chứng:** bài 21.9 nói Git Bash chạy được `khammay`, thật ra nó báo chưa hỗ trợ; `tra '[ĐỔI]'` in gần cả bảng; bài 22.9 kể tệp đang mở không xoá được nhưng làm theo thì mất tệp; nút More details chỉ có ở Windows 10; bài 21.12 bảo lưu `tra.tsv` mà không có chỗ tải.
 - **Nguyên nhân:** các đoạn Windows được viết khi chưa có máy Windows để chạy thử; `-like` coi `[...]` là ký tự đại diện; tệp bảng nằm ở thư mục soạn, chưa đưa vào `public`.

@@ -412,6 +412,7 @@ export function MucLucV2({
               variant="link"
               size="sm"
               href={`/login?callbackUrl=${encodeURIComponent(`/courses/${course.slug}`)}`}
+              prefetch={false}
               className="max-lg:min-h-10"
             >
               {t.dangNhap}

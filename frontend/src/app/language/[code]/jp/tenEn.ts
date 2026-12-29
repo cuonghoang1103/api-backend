@@ -42,6 +42,8 @@ const TEN: Record<string, string> = {
   'b13-nghe': 'Listening: what do they want, and what are they going there to do?', 'b13-noi': 'Speaking: your wishes, holiday plans and dreams', 'b13-bai-tap': 'Lesson 13 exercises — translation, ほしい or たい, sentence building, reading',
   'b14-hoi-thoai': 'Dialogue: 右へ まがって ください・今 何を して いますか・どこに すんで いますか', 'b14-tu-vung': 'Vocabulary: asking for help, on and off, open and close, states, directions, classroom and phone', 'b14-ngu-phap': 'Grammar: verb groups, て form, 〜てください, 〜てくださいませんか, 〜ています, まだ〜ていません', 'b14-kanji': 'Kanji: 言・話・立・駅・道・電',
   'b14-nghe': 'Listening: what to do, what they are doing, is it done yet?', 'b14-noi': 'Speaking: asking for help, giving directions, where you live and work', 'b14-bai-tap': 'Lesson 14 exercises — translation, て form, sentence building, reading',
+  'b15-hoi-thoai': 'Dialogue: つかっても いいですか・しゃしんを とっては いけません・今から テストです', 'b15-tu-vung': 'Vocabulary: things you ask permission for, in a dormitory, signs in public places, tests, allowed or not', 'b15-ngu-phap': 'Grammar: 〜てもいいです, 〜てもいいですか, 〜てはいけません, だめです, N でもいいです, 〜く・〜に + verb', 'b15-kanji': 'Kanji compounds: 飲食・外出・休日・入学・書店・大人',
+  'b15-nghe': 'Listening: is it allowed, where, and until when?', 'b15-noi': 'Speaking: asking permission, saying no politely, house rules', 'b15-bai-tap': 'Lesson 15 exercises — translation, allowed or forbidden, sentence building, reading', 'b15-kiem-tra': 'Checkpoint test 3 (Lessons 11–15) — JLPT N5 style',
 };
 
 export const JP_EN: KhoaEn = {

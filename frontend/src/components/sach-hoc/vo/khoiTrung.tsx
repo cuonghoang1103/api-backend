@@ -8,6 +8,7 @@ import { useContext, type ReactNode } from 'react';
 import { play } from '../audio';
 import { Inline, Kj } from '../Blocks';
 import { useCourse, VoMoiCtx } from '../tutorContext';
+import { coDauSoan } from '../dauSoan';
 import { docDuoc, tachCongThuc } from './chuTrung';
 import s from './khoiTrung.module.css';
 import { useChu } from '../chu/useChu';
@@ -19,8 +20,12 @@ export function useTrungMoi(): boolean {
 
 /** Tiêu đề, tên người, đáp án viết thẳng thành chuỗi: bọc từng chữ Hán để vỏ mới phóng đủ cỡ. */
 export function ChuHan({ text }: { text: string }) {
-  return useTrungMoi() ? <Kj text={text} /> : <>{text}</>;
+  const moi = useTrungMoi();
+  if (coDauSoan(text)) return <Inline text={text} />;
+  return moi ? <Kj text={text} /> : <>{text}</>;
 }
+/** Như ChuHan nhưng chuỗi thường in y nguyên, không đổi cỡ chữ Hán. */
+export const ChuTho = ({ text }: { text: string }) => (coDauSoan(text) ? <Inline text={text} /> : <>{text}</>);
 
 /** Chỗ được xuống dòng, đứng TRƯỚC mỗi từ có pinyin: từ không bị chẻ đôi (pinyin ở dòng trên, chữ ở dòng dưới), dấu câu không rơi xuống đầu dòng. */
 export function NgatDong() { return useTrungMoi() ? <wbr /> : null; }

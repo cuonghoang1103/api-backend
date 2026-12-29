@@ -26,6 +26,7 @@ import s from './course.module.css';
 import { AI_TIMEOUT, play } from './audio';
 import { useNgonNgu } from './chu/nen';
 import { useChu } from './chu/useChu';
+import { ChuTho } from './vo/khoiTrung';
 
 /* ── Dữ liệu thứ tự nét (tải một lần cho cả trang) ─────────────────────── */
 
@@ -438,7 +439,7 @@ export default function WriteBlock({ b }: { b: Extract<Block, { t: 'write' }> })
 
   return (
     <div className={s.wBox}>
-      <div className={s.quizTitle}>✍️ {b.title}</div>
+      <div className={s.quizTitle}>✍️ <ChuTho text={b.title} /></div>
       <div className={s.quizSub}>
         {b.note ?? (coTu
           ? cx.vietTuMo

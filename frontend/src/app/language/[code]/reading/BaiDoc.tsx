@@ -6,6 +6,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { AArrowDown, AArrowUp, Eye, EyeOff, Languages, Pause, Play, SkipBack, SkipForward, Square, Volume2 } from 'lucide-react';
+import { BaoThanhNghe } from '@/components/language/ctl/BaoThanhNghe';
 import { getRate, onRate, setRate, stopAudio, type Clip } from '@/components/sach-hoc/audio';
 import { GIONG_MAC_DINH, NutLuu, NutNghe, TraNhanh, css as c, idMucSan, phat } from '@/components/language/ctl/chung';
 import { ChuDoc } from '@/components/language/ctl/ChuDoc';
@@ -138,7 +139,7 @@ export function BaiDoc({ bai, nn, cap }: { bai: BaiMo; nn: NnDoc; cap?: string |
       {dich && bai.dichRoi ? <section className={s.roi}><h2 className={c.h3} style={{ marginBottom: 8 }}>{tx.banDich}</h2>{bai.dichRoi.map((d, i) => <p key={i}>{d}</p>)}</section> : null}
 
       {ds.length > 0 && (
-        <div className={c.playBar}>
+        <div className={c.playBar}><BaoThanhNghe />
           <button type="button" className={c.playSide} onClick={() => ngheCa(cho - 1)} disabled={cho <= 0} aria-label={tx.cauTruoc}><SkipBack size={20} /></button>
           <button type="button" className={c.playMain} onClick={() => (dang ? stopAudio() : ngheCa(cho))} aria-label={dang ? tx.dung : tx.ngheCaBai}>
             {dang ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" />}</button>

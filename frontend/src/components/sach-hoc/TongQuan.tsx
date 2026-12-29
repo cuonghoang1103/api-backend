@@ -8,7 +8,7 @@ import { Inline } from './Blocks';
 import {schedule, todayIso, type Plan } from './useTienDo';
 import { play } from './audio';
 import { NhomHocList } from './NhomHocList';
-import { mucHocTiep, xepNhomHoc } from './nhomHoc';
+import { khongLapNhan, mucHocTiep, xepNhomHoc } from './nhomHoc';
 import s from './course.module.css';
 import { useChu } from './chu/useChu';
 
@@ -71,7 +71,7 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
             <div className={s.nextBox}>
               <div className="min-w-0">
                 <div className={s.nextLabel}>{cx.hocTiep}{tiep ? <> · <span className={s.emo} aria-hidden>{tiep.nhom.bieuTuong} </span>{tiep.nhom.ten}</> : null}</div>
-                <div className={s.nextTitle}>{course.label(firstTodo.kind)}: <Inline text={firstTodo.title} /></div>
+                <div className={s.nextTitle}>{khongLapNhan(course.label(firstTodo.kind), firstTodo.title)}<Inline text={firstTodo.title} /></div>
               </div>
               <button type="button" className={s.btn} onClick={() => onOpen(firstTodo)}>
                 <PlayCircle size={16} /> {cx.vaoHoc}
@@ -185,7 +185,7 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
                   return (
                     <button key={q.id} type="button" className={s.checkRow} onClick={() => l && onOpen(l)}>
                       <span className="min-w-0 flex-1 text-left">
-                        {q.title}
+                        <Inline text={q.title} />
                         <span className={s.tocKind}>{cx.soCau(q.count)}</span>
                       </span>
                       <span className={sc == null ? s.muted : sc >= 80 ? s.good : s.bad} style={{ fontWeight: 600, fontSize: 14 }}>

@@ -69,3 +69,7 @@ export function mucHocTiep(nhom: NhomDaXep[], done: readonly string[], isReady: 
 /** Nhóm "hiện tại" = nhóm chứa mục Học tiếp (mở sẵn); xong hết ⇒ null. */
 export const nhomHienTai = (nhom: NhomDaXep[], done: readonly string[], isReady: (l: Lesson) => boolean) =>
   mucHocTiep(nhom, done, isReady)?.nhom.id ?? null;
+
+/** Chữ đứng trước tên mục ở ô "Học tiếp". Tên mục đã mở đầu bằng chính nhãn đó ("Bắt đầu: từ câu đơn…") thì không ghi lần hai. */
+export const khongLapNhan = (nhan: string, ten: string) =>
+  (ten.trim().toLowerCase().startsWith(nhan.trim().toLowerCase()) ? '' : `${nhan}: `);

@@ -326,7 +326,7 @@ html.nen-tran .app-main { padding-bottom: 0 !important; } /* lớp do components
    Trước 24/12/2026 các luật này nằm trong CSS module, viết `body:has(.thanhDuoi) .ai-robot-fab`. `:has()` ở html hoặc body làm
    trình duyệt tính lại kiểu của CẢ trang (2.500 phần tử ở trang chủ) mỗi lần có nút nào thêm bớt, và CSS đó nạp ở mọi trang.
    Nay thành phần nào có thanh đáy thì tự gắn lớp lên <html> bằng hooks/useLopHtml.ts:
-   co-thanh-bai (ThanhDuoiHocV2) · co-ngan-mo (TrangHocV2) · co-thanh-cta (ThanhCtaMobileV2) · co-vo-bai (VoBaiHoc). */
+   co-thanh-bai (ThanhDuoiHocV2) · co-ngan-mo (TrangHocV2) · co-thanh-cta (ThanhCtaMobileV2) · co-thanh-nghe (BaoThanhNghe) · co-vo-bai (VoBaiHoc). */
 @media (max-width: 1023.98px) {
   html.ui-v2.co-thanh-bai body .ai-robot-fab {
     bottom: calc(
@@ -373,6 +373,20 @@ html.nen-tran .app-main { padding-bottom: 0 !important; } /* lớp do components
   html.ui-v2.chrome-hidden.co-thanh-cta body .ai-robot-fab {
     bottom: calc(
       env(safe-area-inset-bottom, 0px) + var(--music-offset, 0px) + 84px
+    ) !important;
+  }
+
+  /* Bài đọc, bài nghe, podcast: thanh "Nghe cả bài" dính đáy, cao 76px và cách đáy 12px (ctl.module.css .playBar). */
+  html.ui-v2.co-thanh-nghe body .ai-robot-fab {
+    bottom: calc(
+      env(safe-area-inset-bottom, 0px) + var(--app-bottom-nav-h, 0px) +
+        var(--music-offset, 0px) + 100px
+    ) !important;
+  }
+
+  html.ui-v2.chrome-hidden.co-thanh-nghe body .ai-robot-fab {
+    bottom: calc(
+      env(safe-area-inset-bottom, 0px) + var(--music-offset, 0px) + 100px
     ) !important;
   }
 }

@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web — bài học ngoại ngữ hiện nguyên ký hiệu `**…**` và `{漢字|かな}` ở tiêu đề, gợi ý, công thức (DAUSOAN2912)
+- **Triệu chứng:** khoảng một phần tư số bài Anh và Nhật có tiêu đề đoạn, dòng gợi ý phát âm hoặc công thức in cả dấu sao và ngoặc nhọn. Khung tóm tắt có hai biểu tượng 🎯.
+- **Nguyên nhân:** các ô này in thẳng chuỗi, không qua `Inline`. Người soạn vẫn dùng ký hiệu ở đó vì các ô khác hiểu được.
+- **Cách sửa (commit cùng mục này):** `ChuHan`, `ChuTho` hỏi `coDauSoan` (dauSoan.ts), có ký hiệu thì đưa qua `Inline`, chuỗi thường giữ y nguyên. Tiêu đề đã có 🎯 thì khung không thêm nữa.
+- **Ảnh hưởng:** mọi khoá dùng khung `sach-hoc`, kể cả bài Nhật đã lên web từ trước.
+- **Bài học:** mở máy từng bài rồi tìm ký hiệu thô trong chữ hiện ra. Soát dữ liệu hoặc mở vài trang mẫu không thấy lỗi này.
+
+### 29/12/2026 — Web — điện thoại: CuongMini che nút tốc độ ở bài đọc, bài nghe, podcast; ô Học tiếp ghi "Bắt đầu: Bắt đầu:" (THANHNGHE2912)
+- **Triệu chứng:** ở màn hẹp, robot nổi nằm đúng trên nút chọn tốc độ của thanh "Nghe cả bài". Khoá tiếng Anh mới hiện "Bắt đầu: Bắt đầu: từ câu đơn…".
+- **Nguyên nhân:** thanh nghe dính đáy nhưng không báo cho robot như thanh đáy của trang học. Tên mục đã mở đầu bằng chính nhãn của nó.
+- **Cách sửa (commit cùng mục này):** thanh nghe gắn lớp `co-thanh-nghe`, robot đứng cao hơn thanh 12px. Nhãn chỉ ghi khi tên mục chưa có.
+- **Ảnh hưởng:** ba loại trang nói trên ở màn dưới 1024px.
+- **Bài học:** thêm một thanh dính đáy thì phải khai với nút nổi. Xem ảnh cỡ điện thoại của trang thật mới thấy lỗi kiểu này.
+
 ### 29/12/2026 — Máy chủ — Đóng trang ngay sau khi hỏi thì chỗ giữ hạn mức nằm lại 15 giây (GIUCHO2912)
 - **Triệu chứng:** `courseTutor.cong.test.ts`, ca "đóng trang khi còn xếp hàng", thỉnh thoảng đỏ khi máy bận: `dangGiu(1)` là 4000 thay vì 0. Chạy riêng thì đạt.
 - **Nguyên nhân:** lỗi thật trong mã, test chỉ lộ nó khi máy chậm. `checkTokenQuota` đặt chỗ tạm 4.000 token, rồi `batDauLuot` nhận chỗ đó. Người hỏi đóng trang giữa hai bước thì `batDauLuot` ném lỗi ngay dòng đầu, trước khi nhận chỗ, nên không ai trả; chỗ tự hết hạn sau 15 giây. Tái hiện được mọi lần khi cho bước tra người dùng chậm 5 ms.

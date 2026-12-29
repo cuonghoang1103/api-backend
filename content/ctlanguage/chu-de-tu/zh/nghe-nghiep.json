@@ -75,8 +75,8 @@
     {"chu":"法官","doc":"fǎguān","nghia":"thẩm phán","loai":"n","cap":"HSK4","nhom":"Công vụ & an ninh","viDu":"法官宣布了判决。","viDuNghia":"Thẩm phán đã tuyên án.","anh":"judge"},
     {"chu":"检察官","doc":"jiǎncháguān","nghia":"kiểm sát viên","loai":"n","cap":"HSK6","capUoc":true,"nhom":"Công vụ & an ninh"},
     {"chu":"军人","doc":"jūnrén","nghia":"quân nhân","loai":"n","cap":"HSK5","nhom":"Công vụ & an ninh","viDu":"他是一名军人。","viDuNghia":"Anh ấy là quân nhân.","anh":"military-helmet"},
-    {"chu":"士兵","doc":"shìbīng","nghia":"binh sĩ","loai":"n","cap":"HSK4","nhom":"Công vụ & an ninh","anh":"military-helmet"},
+    {"chu":"士兵","doc":"shìbīng","nghia":"binh sĩ","loai":"n","cap":"HSK4","nhom":"Công vụ & an ninh","viDu":"他以前是一名士兵。","viDuNghia":"Trước đây anh ấy là một người lính.","anh":"military-helmet"},
     {"chu":"社工","doc":"shègōng","nghia":"nhân viên công tác xã hội","loai":"n","cap":"HSK6","capUoc":true,"nhom":"Công vụ & an ninh","anh":"ai-tu-nhan-vien-cong-tac-xa-hoi-cbb9"},
     {"chu":"市长","doc":"shìzhǎng","nghia":"thị trưởng","loai":"n","cap":"HSK2","nhom":"Công vụ & an ninh","viDu":"市长负责管理一个城市。","viDuNghia":"Thị trưởng chịu trách nhiệm quản lý một thành phố.","anh":"ai-tu-thi-truong-b067"},
-    {"chu":"外交官","doc":"wàijiāoguān","nghia":"nhà ngoại giao","loai":"n","cap":"HSK4","nhom":"Công vụ & an ninh"}
+    {"chu":"外交官","doc":"wàijiāoguān","nghia":"nhà ngoại giao","loai":"n","cap":"HSK4","nhom":"Công vụ & an ninh","viDu":"她的理想是当外交官。","viDuNghia":"Ước mơ của cô ấy là trở thành nhà ngoại giao."}
   ]}

@@ -6,7 +6,7 @@
     {"chu":"何時","doc":"なんじ","nghia":"mấy giờ","loai":"phr","cap":"N5","capUoc":true,"nhom":"Giờ giấc","viDu":"今、何時ですか。","viDuDoc":"いま、なんじですか。","viDuNghia":"Bây giờ là mấy giờ?","anh":"ai-tu-may-gio-5b44"},
     {"chu":"時計","doc":"とけい","nghia":"đồng hồ","loai":"n","cap":"N5","nhom":"Giờ giấc","viDu":"時計を見ます。","viDuDoc":"とけいをみます。","viDuNghia":"Tôi xem đồng hồ.","anh":"watch"},
     {"chu":"一時","doc":"いちじ","nghia":"một giờ","loai":"n","cap":"N3","nhom":"Giờ giấc","viDu":"一時に会いましょう。","viDuDoc":"いちじにあいましょう。","viDuNghia":"Một giờ gặp nhau nhé.","anh":"one-oclock"},
-    {"chu":"二時","doc":"にじ","nghia":"hai giờ","loai":"n","cap":"N5","capUoc":true,"nhom":"Giờ giấc","anh":"two-oclock"},
+    {"chu":"二時","doc":"にじ","nghia":"hai giờ","loai":"n","cap":"N5","capUoc":true,"nhom":"Giờ giấc","viDu":"二時に駅で会いましょう。","viDuDoc":"にじにえきであいましょう。","viDuNghia":"Hai giờ gặp nhau ở ga nhé.","anh":"two-oclock"},
     {"chu":"何分","doc":"なんぷん","nghia":"mấy phút","loai":"phr","cap":"N5","capUoc":true,"nhom":"Giờ giấc","viDu":"あと何分ですか。","viDuDoc":"あとなんぷんですか。","viDuNghia":"Còn mấy phút nữa?"},
     {"chu":"秒","doc":"びょう","nghia":"giây","loai":"mw","cap":"N3","nhom":"Giờ giấc","viDu":"十秒待ってください。","viDuDoc":"じゅうびょうまってください。","viDuNghia":"Xin hãy đợi 10 giây.","anh":"ai-tu-giay-1415"},
     {"chu":"十五分","doc":"じゅうごふん","nghia":"mười lăm phút","loai":"n","cap":"N5","capUoc":true,"nhom":"Giờ giấc","viDu":"学校まで十五分かかります。","viDuDoc":"がっこうまでじゅうごふんかかります。","viDuNghia":"Mất mười lăm phút đến trường."},
@@ -88,7 +88,7 @@
     {"chu":"先に","doc":"さきに","nghia":"trước, trước đó","loai":"adv","cap":"N3","capUoc":true,"nhom":"Khoảng & trình tự thời gian","viDu":"先に帰ります。","viDuDoc":"さきにかえります。","viDuNghia":"Tôi về trước."},
     {"chu":"次に","doc":"つぎに","nghia":"tiếp theo","loai":"adv","cap":"N5","capUoc":true,"nhom":"Khoảng & trình tự thời gian","viDu":"次に名前を書いてください。","viDuDoc":"つぎになまえをかいてください。","viDuNghia":"Tiếp theo, hãy viết tên.","anh":"ai-tu-tiep-theo-b302"},
     {"chu":"途中","doc":"とちゅう","nghia":"giữa chừng","loai":"n","cap":"N5","nhom":"Khoảng & trình tự thời gian","viDu":"会議の途中で電話がありました。","viDuDoc":"かいぎのとちゅうででんわがありました。","viDuNghia":"Giữa cuộc họp có điện thoại gọi đến."},
-    {"chu":"その後","doc":"そのあと","nghia":"sau đó","loai":"adv","cap":"N4","capUoc":true,"nhom":"Khoảng & trình tự thời gian","anh":"ai-tu-sau-do-bb1f"},
+    {"chu":"その後","doc":"そのあと","nghia":"sau đó","loai":"adv","cap":"N4","capUoc":true,"nhom":"Khoảng & trình tự thời gian","viDu":"食事をして、その後映画を見ました。","viDuDoc":"しょくじをして、そのあとえいがをみました。","viDuNghia":"Tôi ăn cơm, sau đó xem phim.","anh":"ai-tu-sau-do-bb1f"},
     {"chu":"始まる","doc":"はじまる","nghia":"bắt đầu","loai":"v","cap":"N5","nhom":"Khoảng & trình tự thời gian","viDu":"学校は四月八日に始まります。","viDuDoc":"がっこうはしがつようかにはじまります。","viDuNghia":"Trường học bắt đầu vào ngày 8 tháng 4.","anh":"ai-tu-bat-dau-f2ef"},
     {"chu":"終わる","doc":"おわる","nghia":"kết thúc","loai":"v","cap":"N5","capUoc":true,"nhom":"Khoảng & trình tự thời gian","viDu":"試験は三時に終わります。","viDuDoc":"しけんはさんじにおわります。","viDuNghia":"Kỳ thi kết thúc lúc 3 giờ."},
     {"chu":"翌日","doc":"よくじつ","nghia":"ngày hôm sau","loai":"n","cap":"N2","capUoc":true,"nhom":"Khoảng & trình tự thời gian","viDu":"会議の翌日にレポートを書きました。","viDuDoc":"かいぎのよくじつにレポートをかきました。","viDuNghia":"Tôi đã viết báo cáo vào ngày hôm sau cuộc họp."}

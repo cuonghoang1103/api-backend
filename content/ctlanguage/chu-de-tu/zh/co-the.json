@@ -47,7 +47,7 @@
     {"chu":"拇指","doc":"mǔzhǐ","nghia":"ngón cái","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Tay chân","viDu":"他竖起了拇指。","viDuNghia":"Anh ấy giơ ngón cái lên.","anh":"thumbs-up"},
     {"chu":"指尖","doc":"zhǐjiān","nghia":"đầu ngón tay","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Tay chân","anh":"ai-tu-dau-ngon-tay-9de4"},
     {"chu":"大腿","doc":"dàtuǐ","nghia":"đùi","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Tay chân","viDu":"跑步后大腿有点酸。","viDuNghia":"Chạy xong, đùi hơi mỏi.","anh":"ai-tu-dui-c842"},
-    {"chu":"小腿","doc":"xiǎotuǐ","nghia":"bắp chân","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Tay chân","anh":"ai-tu-bap-chan-46a2"},
+    {"chu":"小腿","doc":"xiǎotuǐ","nghia":"bắp chân","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Tay chân","viDu":"跑步以后，我的小腿很疼。","viDuNghia":"Sau khi chạy bộ, bắp chân tôi rất đau.","anh":"ai-tu-bap-chan-46a2"},
     {"chu":"膝盖","doc":"xī gài","nghia":"đầu gối","loai":"n","cap":"HSK6","nhom":"Tay chân","viDu":"他跑步的时候不小心摔倒了，膝盖受伤了。","viDuNghia":"Khi chạy bộ anh ấy vô tình bị ngã, đầu gối bị thương.","anh":"ai-tu-dau-goi-c66c"},
     {"chu":"脚踝","doc":"jiǎohuái","nghia":"mắt cá chân","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Tay chân","viDu":"她的脚踝扭伤了。","viDuNghia":"Cô ấy bị trẹo mắt cá chân.","anh":"ai-tu-mat-ca-chan-f603"},
     {"chu":"脚趾","doc":"jiǎozhǐ","nghia":"ngón chân","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Tay chân","viDu":"我的脚趾碰到了桌子。","viDuNghia":"Ngón chân tôi va vào bàn.","anh":"ai-tu-ngon-chan-852a"},

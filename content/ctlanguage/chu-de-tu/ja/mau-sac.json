@@ -24,7 +24,7 @@
     {"chu":"紺","doc":"こん","nghia":"màu xanh đậm","loai":"n","cap":"N2","nhom":"Màu khác & sắc độ","viDu":"紺のスーツを着る。","viDuDoc":"こんのスーツをきる。","viDuNghia":"Mặc bộ vest xanh đậm."},
     {"chu":"黄緑","doc":"きみどり","nghia":"màu xanh nõn chuối","loai":"n","cap":"N2","capUoc":true,"nhom":"Màu khác & sắc độ","viDu":"春の若葉は黄緑色をしている。","viDuDoc":"はるのわかばはきみどりいろをしている。","viDuNghia":"Lá non mùa xuân có màu xanh non.","anh":"ai-tu-mau-xanh-non-chuoi-1d7e"},
     {"chu":"桃色","doc":"ももいろ","nghia":"màu hồng đào","loai":"n","cap":"N1","capUoc":true,"nhom":"Màu khác & sắc độ","viDu":"彼女は桃色のブラウスを着ています。","viDuDoc":"かのじょはももいろのブラウスをきています。","viDuNghia":"Cô ấy đang mặc chiếc áo màu đào.","anh":"ai-tu-mau-hong-dao-d7d5"},
-    {"chu":"クリーム色","doc":"クリームいろ","nghia":"màu kem","loai":"n","cap":"N3","capUoc":true,"nhom":"Màu khác & sắc độ","anh":"ai-tu-mau-kem-00c8"},
+    {"chu":"クリーム色","doc":"クリームいろ","nghia":"màu kem","loai":"n","cap":"N3","capUoc":true,"nhom":"Màu khác & sắc độ","viDu":"壁をクリーム色に塗りました。","viDuDoc":"かべをクリームいろにぬりました。","viDuNghia":"Tôi đã sơn tường màu kem.","anh":"ai-tu-mau-kem-00c8"},
     {"chu":"うすい","doc":"うすい","nghia":"nhạt; mỏng","loai":"adj","cap":"N5","capUoc":true,"nhom":"Màu khác & sắc độ","viDu":"このかべはうすい。","viDuDoc":"このかべはうすい。","viDuNghia":"Bức tường này mỏng.","anh":"ai-tu-nhat-28db"},
     {"chu":"濃い","doc":"こい","nghia":"đậm","loai":"adj","cap":"N2","nhom":"Màu khác & sắc độ","viDu":"彼は濃い茶色の髪を持っている。","viDuDoc":"かれはこいちゃいろのかみをもっている。","viDuNghia":"Anh ấy có mái tóc màu nâu đậm."},
     {"chu":"淡い","doc":"あわい","nghia":"nhẹ, nhạt màu","loai":"adj","cap":"N2","capUoc":true,"nhom":"Màu khác & sắc độ","viDu":"この壁は淡い青に塗られている。","viDuDoc":"このかべはあわいあおにぬられている。","viDuNghia":"Bức tường này được sơn màu xanh nhạt."},

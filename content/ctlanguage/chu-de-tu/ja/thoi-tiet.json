@@ -73,7 +73,7 @@
     {"chu":"気圧","doc":"きあつ","nghia":"áp suất khí quyển","loai":"n","cap":"N3","nhom":"Dự báo thời tiết","viDu":"低気圧の影響で、午後から雨が降るでしょう。","viDuDoc":"ていきあつのえいきょうで、ごごからあめがふるでしょう。","viDuNghia":"Do ảnh hưởng của vùng áp thấp, có lẽ từ chiều sẽ mưa."},
     {"chu":"低気圧","doc":"ていきあつ","nghia":"vùng áp thấp","loai":"n","cap":"N2","capUoc":true,"nhom":"Dự báo thời tiết","viDu":"低気圧が近づくと、天気が崩れやすい。","viDuDoc":"ていきあつがちかづくと、てんきがくずれやすい。","viDuNghia":"Khi vùng áp thấp đến gần, thời tiết dễ trở nên xấu."},
     {"chu":"紫外線","doc":"しがいせん","nghia":"tia cực tím","loai":"n","cap":"N2","capUoc":true,"nhom":"Dự báo thời tiết","viDu":"夏は紫外線が強いので、日焼け止めを使っている。","viDuDoc":"なつはしがいせんがつよいので、ひやけどめをつかっている。","viDuNghia":"Vào mùa hè tia cực tím mạnh nên tôi dùng kem chống nắng."},
-    {"chu":"予想","doc":"よそう","nghia":"dự đoán","loai":"n","cap":"N3","nhom":"Dự báo thời tiết"},
+    {"chu":"予想","doc":"よそう","nghia":"dự đoán","loai":"n","cap":"N3","nhom":"Dự báo thời tiết","viDu":"明日は雨になるという予想です。","viDuDoc":"あしたはあめになるというよそうです。","viDuNghia":"Người ta dự đoán ngày mai trời sẽ mưa."},
     {"chu":"雪","doc":"ゆき","nghia":"tuyết","loai":"n","cap":"N5","nhom":"Hiện tượng đặc biệt","viDu":"北海道は雪がたくさん降ります。","viDuDoc":"ほっかいどうはゆきがたくさんふります。","viDuNghia":"Ở Hokkaido tuyết rơi rất nhiều.","anh":"snowflake"},
     {"chu":"台風","doc":"たいふう","nghia":"bão","loai":"n","cap":"N5","nhom":"Hiện tượng đặc biệt","viDu":"台風が近づいているので、早く帰りましょう。","viDuDoc":"たいふうがちかづいているので、はやくかえりましょう。","viDuNghia":"Bão đang đến gần nên mình về sớm thôi.","anh":"cyclone"},
     {"chu":"霧","doc":"きり","nghia":"sương mù","loai":"n","cap":"N3","nhom":"Hiện tượng đặc biệt","viDu":"朝、窓の外に霧が出ていた。","viDuDoc":"あさ、まどのそとにきりがでていた。","viDuNghia":"Buổi sáng, ngoài cửa sổ có sương mù.","anh":"fog"},

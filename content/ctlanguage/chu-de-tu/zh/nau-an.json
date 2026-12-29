@@ -68,7 +68,7 @@
     {"chu":"淡","doc":"dàn","nghia":"nhạt","loai":"adj","cap":"HSK4","nhom":"Mùi vị & độ chín","viDu":"这碗汤太淡了。","viDuNghia":"Bát canh này nhạt quá.","anh":"ai-tu-nhat-28db"},
     {"chu":"清淡","doc":"qīngdàn","nghia":"thanh đạm","loai":"adj","cap":"HSK6","nhom":"Mùi vị & độ chín","viDu":"我喜欢吃清淡的菜。","viDuNghia":"Tôi thích ăn món thanh đạm."},
     {"chu":"油腻","doc":"yóunì","nghia":"nhiều dầu mỡ; ngấy","loai":"adj","cap":"HSK6","capUoc":true,"nhom":"Mùi vị & độ chín","viDu":"这道菜有点油腻。","viDuNghia":"Món này hơi nhiều dầu mỡ."},
-    {"chu":"生","doc":"shēng","nghia":"sống; chưa chín","loai":"adj","cap":"HSK2","nhom":"Mùi vị & độ chín"},
+    {"chu":"生","doc":"shēng","nghia":"sống; chưa chín","loai":"adj","cap":"HSK2","nhom":"Mùi vị & độ chín","viDu":"这块肉还是生的，不能吃。","viDuNghia":"Miếng thịt này còn sống, không ăn được."},
     {"chu":"熟透","doc":"shútòu","nghia":"chín kỹ","loai":"adj","cap":"HSK6","capUoc":true,"nhom":"Mùi vị & độ chín"},
     {"chu":"焦","doc":"jiāo","nghia":"cháy xém","loai":"adj","cap":"HSK6","nhom":"Mùi vị & độ chín"},
     {"chu":"脆","doc":"cuì","nghia":"giòn","loai":"adj","cap":"HSK5","nhom":"Mùi vị & độ chín"},

@@ -13,7 +13,7 @@
     {"chu":"整","doc":"zhěng","nghia":"tròn (giờ)","loai":"adj","cap":"HSK3","nhom":"Giờ giấc","viDu":"现在是八点整。","viDuNghia":"Bây giờ đúng 8 giờ.","anh":"ai-tu-tron-641a"},
     {"chu":"整点","doc":"zhěngdiǎn","nghia":"giờ tròn","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Giờ giấc","viDu":"电视台整点播新闻。","viDuNghia":"Đài truyền hình phát tin tức vào giờ tròn."},
     {"chu":"刻","doc":"kè","nghia":"khắc (15 phút)","loai":"mw","cap":"HSK2","nhom":"Giờ giấc","viDu":"三点一刻。","viDuNghia":"Ba giờ mười lăm phút."},
-    {"chu":"一刻钟","doc":"yīkèzhōng","nghia":"15 phút","loai":"n","cap":"HSK1","capUoc":true,"nhom":"Giờ giấc","anh":"ai-tu-15-phut-6664"},
+    {"chu":"一刻钟","doc":"yīkèzhōng","nghia":"15 phút","loai":"n","cap":"HSK1","capUoc":true,"nhom":"Giờ giấc","viDu":"请等我一刻钟。","viDuNghia":"Hãy đợi tôi 15 phút.","anh":"ai-tu-15-phut-6664"},
     {"chu":"准时","doc":"zhǔnshí","nghia":"đúng giờ","loai":"adv","cap":"HSK4","nhom":"Giờ giấc","viDu":"明天请准时到公司。","viDuNghia":"Ngày mai hãy đến công ty đúng giờ.","anh":"ai-tu-dung-gio-66c7"},
     {"chu":"闹钟","doc":"nàozhōng","nghia":"đồng hồ báo thức","loai":"n","cap":"HSK4","nhom":"Giờ giấc","viDu":"闹钟响了。","viDuNghia":"Đồng hồ báo thức reo rồi.","anh":"alarm-clock"},
     {"chu":"钟","doc":"zhōng","nghia":"đồng hồ","loai":"n","cap":"HSK3","nhom":"Giờ giấc","viDu":"墙上的钟慢了。","viDuNghia":"Đồng hồ trên tường chạy chậm rồi.","anh":"mantelpiece-clock"},
@@ -95,5 +95,5 @@
     {"chu":"期间","doc":"qījiān","nghia":"trong khoảng thời gian","loai":"n","cap":"HSK4","nhom":"Khoảng & trình tự thời gian","viDu":"学习期间，他每天都很努力。","viDuNghia":"Trong thời gian học tập, anh ấy mỗi ngày đều rất nỗ lực."},
     {"chu":"之间","doc":"zhījiān","nghia":"ở giữa; trong khoảng","loai":"n","cap":"HSK4","nhom":"Khoảng & trình tự thời gian","viDu":"三点到四点之间有空。","viDuNghia":"Từ ba giờ đến bốn giờ tôi rảnh.","anh":"ai-tu-o-giua-9bdc"},
     {"chu":"开始","doc":"kāishǐ","nghia":"bắt đầu","loai":"v","cap":"HSK3","nhom":"Khoảng & trình tự thời gian","viDu":"电影下午三点开始。","viDuNghia":"Bộ phim bắt đầu lúc ba giờ chiều.","anh":"ai-tu-bat-dau-f2ef"},
-    {"chu":"结束","doc":"jiéshù","nghia":"kết thúc","loai":"v","cap":"HSK3","nhom":"Khoảng & trình tự thời gian"}
+    {"chu":"结束","doc":"jiéshù","nghia":"kết thúc","loai":"v","cap":"HSK3","nhom":"Khoảng & trình tự thời gian","viDu":"会议五点结束。","viDuNghia":"Cuộc họp kết thúc lúc 5 giờ."}
   ]}

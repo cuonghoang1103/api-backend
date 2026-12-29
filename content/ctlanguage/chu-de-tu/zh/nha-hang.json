@@ -7,7 +7,7 @@
     {"chu":"预订","doc":"yùdìng","nghia":"đặt trước","loai":"v","cap":"HSK4","nhom":"Vào quán & đặt bàn","viDu":"您有预订吗？","viDuNghia":"Anh/chị có đặt trước không ạ?","anh":"ai-tu-dat-truoc-e65b"},
     {"chu":"订座","doc":"dìngzuò","nghia":"đặt bàn","loai":"v","cap":"HSK3","capUoc":true,"nhom":"Vào quán & đặt bàn","viDu":"周末要提前订座。","viDuNghia":"Cuối tuần phải đặt bàn trước."},
     {"chu":"预约","doc":"yùyuē","nghia":"đặt chỗ trước","loai":"v","cap":"HSK6","nhom":"Vào quán & đặt bàn","viDu":"我预约了六点的位子。","viDuNghia":"Tôi đã đặt bàn lúc sáu giờ."},
-    {"chu":"空位","doc":"kōngwèi","nghia":"chỗ trống","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Vào quán & đặt bàn"},
+    {"chu":"空位","doc":"kòngwèi","nghia":"chỗ trống","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Vào quán & đặt bàn","viDu":"请问，还有空位吗？","viDuNghia":"Xin hỏi, còn chỗ trống không?"},
     {"chu":"靠窗","doc":"kào chuāng","nghia":"gần cửa sổ","loai":"phr","cap":"HSK4","capUoc":true,"nhom":"Vào quán & đặt bàn","viDu":"我想坐靠窗的位置。","viDuNghia":"Tôi muốn ngồi chỗ gần cửa sổ."},
     {"chu":"排队","doc":"pái duì","nghia":"xếp hàng","loai":"v","cap":"HSK2","nhom":"Vào quán & đặt bàn","viDu":"这里要排队吗？","viDuNghia":"Ở đây có phải xếp hàng không?","anh":"ai-tu-xep-hang-2623"},
     {"chu":"等位","doc":"děng wèi","nghia":"chờ bàn","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Vào quán & đặt bàn","viDu":"现在需要等位。","viDuNghia":"Bây giờ phải chờ bàn."},

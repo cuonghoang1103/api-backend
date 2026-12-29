@@ -36,7 +36,7 @@
     {"chu":"案件","doc":"ànjiàn","nghia":"vụ án","loai":"n","cap":"HSK6","nhom":"Tội phạm","viDu":"警方正在调查这起案件。","viDuNghia":"Cảnh sát đang điều tra vụ án này.","anh":"ai-tu-vu-an-e998"},
     {"chu":"违法","doc":"wéifǎ","nghia":"vi phạm pháp luật","loai":"v","cap":"HSK5","nhom":"Tội phạm","viDu":"违法的人会受到惩罚。","viDuNghia":"Người vi phạm pháp luật sẽ bị trừng phạt."},
     {"chu":"违规","doc":"wéiguī","nghia":"vi phạm quy định","loai":"v","cap":"HSK5","nhom":"Tội phạm","viDu":"这样停车是违规的。","viDuNghia":"Đỗ xe như vậy là vi phạm quy định."},
-    {"chu":"伤害","doc":"shānghài","nghia":"gây thương tích","loai":"v","cap":"HSK4","nhom":"Tội phạm"},
+    {"chu":"伤害","doc":"shānghài","nghia":"gây thương tích","loai":"v","cap":"HSK4","nhom":"Tội phạm","viDu":"故意伤害别人是违法的。","viDuNghia":"Cố ý gây thương tích cho người khác là phạm pháp."},
     {"chu":"威胁","doc":"wēixié","nghia":"đe dọa","loai":"v","cap":"HSK6","nhom":"Tội phạm","viDu":"这场火灾对周围的居民构成了威胁。","viDuNghia":"Trận hỏa hoạn này đe dọa cư dân xung quanh."},
     {"chu":"酒驾","doc":"jiǔjià","nghia":"lái xe sau khi uống rượu","loai":"v","cap":"HSK6","capUoc":true,"nhom":"Tội phạm","viDu":"酒驾是违法的。","viDuNghia":"Lái xe sau khi uống rượu là phạm pháp."},
     {"chu":"贪污","doc":"tānwū","nghia":"tham ô","loai":"v","cap":"HSK6","nhom":"Tội phạm","viDu":"那名官员因贪污被判处十年监禁。","viDuNghia":"Viên quan đó vì tham ô mà bị tuyên phạt mười năm tù."},

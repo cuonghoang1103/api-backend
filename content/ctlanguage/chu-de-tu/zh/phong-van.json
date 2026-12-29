@@ -12,7 +12,7 @@
     {"chu":"兼职","doc":"jiānzhí","nghia":"bán thời gian","loai":"adj","cap":"HSK6","nhom":"Tìm việc","viDu":"我周末在一家咖啡店兼职。","viDuNghia":"Cuối tuần tôi làm thêm tại một quán cà phê."},
     {"chu":"工作地点","doc":"gōngzuò dìdiǎn","nghia":"địa điểm làm việc","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Tìm việc","viDu":"新公司的工作地点在市中心。","viDuNghia":"Địa điểm làm việc của công ty mới ở trung tâm thành phố."},
     {"chu":"招聘广告","doc":"zhāopìn guǎnggào","nghia":"tin tuyển dụng","loai":"n","cap":"HSK6","capUoc":true,"nhom":"Tìm việc","viDu":"我在网上看到你们的招聘广告，所以来应聘。","viDuNghia":"Tôi xem thấy quảng cáo tuyển dụng của các bạn trên mạng nên đến ứng tuyển.","anh":"ai-tu-tin-tuyen-dung-ecc4"},
-    {"chu":"招人","doc":"zhāo rén","nghia":"tuyển người","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Tìm việc","anh":"ai-tu-tuyen-nguoi-4e2c"},
+    {"chu":"招人","doc":"zhāo rén","nghia":"tuyển người","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Tìm việc","viDu":"那家公司正在招人。","viDuNghia":"Công ty đó đang tuyển người.","anh":"ai-tu-tuyen-nguoi-4e2c"},
     {"chu":"招聘会","doc":"zhāo pìn huì","nghia":"hội chợ việc làm","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Tìm việc","viDu":"明天的招聘会在会展中心举行。","viDuNghia":"Hội chợ tuyển dụng ngày mai được tổ chức tại trung tâm hội chợ.","anh":"ai-tu-hoi-cho-viec-lam-8fe1"},
     {"chu":"行业","doc":"hángyè","nghia":"ngành nghề","loai":"n","cap":"HSK4","nhom":"Tìm việc","viDu":"IT行业近几年发展得很快，吸引了很多年轻人。","viDuNghia":"Ngành IT những năm gần đây phát triển rất nhanh, thu hút nhiều người trẻ."},
     {"chu":"跳槽","doc":"tiàocáo","nghia":"nhảy việc","loai":"v","cap":"HSK6","nhom":"Tìm việc","viDu":"我朋友去年跳槽到了一家外企。","viDuNghia":"Bạn tôi năm ngoái đã chuyển sang một công ty nước ngoài làm việc."},

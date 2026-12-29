@@ -8,7 +8,7 @@
     {"chu":"电话","doc":"diànhuà","nghia":"điện thoại","loai":"n","cap":"HSK1","nhom":"Văn phòng","viDu":"办公室的电话响了。","viDuNghia":"Điện thoại văn phòng reo rồi.","anh":"telephone"},
     {"chu":"打印机","doc":"dǎyìnjī","nghia":"máy in","loai":"n","cap":"HSK6","nhom":"Văn phòng","viDu":"打印机没纸了。","viDuNghia":"Máy in hết giấy rồi.","anh":"printer"},
     {"chu":"文件","doc":"wénjiàn","nghia":"tài liệu; tệp","loai":"n","cap":"HSK3","nhom":"Văn phòng","viDu":"这份文件需要经理签字。","viDuNghia":"Văn bản này cần trưởng phòng ký.","anh":"page-facing-up"},
-    {"chu":"文件夹","doc":"wénjiànjiā","nghia":"bìa đựng tài liệu","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Văn phòng","anh":"file-folder"},
+    {"chu":"文件夹","doc":"wénjiànjiā","nghia":"bìa đựng tài liệu","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Văn phòng","viDu":"请把这些材料放进文件夹里。","viDuNghia":"Hãy cho những tài liệu này vào bìa đựng.","anh":"file-folder"},
     {"chu":"邮件","doc":"yóujiàn","nghia":"email; thư","loai":"n","cap":"HSK3","nhom":"Văn phòng","viDu":"我已经给你发邮件了。","viDuNghia":"Tôi đã gửi email cho bạn rồi.","anh":"e-mail"},
     {"chu":"附件","doc":"fùjiàn","nghia":"tệp đính kèm","loai":"n","cap":"HSK5","nhom":"Văn phòng","viDu":"附件里是报价单。","viDuNghia":"Trong tệp đính kèm là bảng báo giá.","anh":"paperclip"},
     {"chu":"名片","doc":"míngpiàn","nghia":"danh thiếp","loai":"n","cap":"HSK4","nhom":"Văn phòng","viDu":"这是我的名片。","viDuNghia":"Đây là danh thiếp của tôi."},

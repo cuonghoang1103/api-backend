@@ -89,7 +89,7 @@
     {"chu":"深蹲","doc":"shēndūn","nghia":"động tác squat","loai":"n","cap":"HSK6","capUoc":true,"nhom":"Tập luyện & thể hình","viDu":"今天我们练深蹲。","viDuNghia":"Hôm nay chúng ta tập squat."},
     {"chu":"跑步机","doc":"pǎobùjī","nghia":"máy chạy bộ","loai":"n","cap":"HSK6","capUoc":true,"nhom":"Tập luyện & thể hình","viDu":"她正在跑步机上跑步。","viDuNghia":"Cô ấy đang chạy trên máy chạy bộ."},
     {"chu":"肌肉","doc":"jīròu","nghia":"cơ bắp","loai":"n","cap":"HSK5","nhom":"Tập luyện & thể hình","viDu":"运动后肌肉有点酸。","viDuNghia":"Sau khi tập, cơ bắp hơi mỏi.","anh":"flexed-biceps"},
-    {"chu":"力量","doc":"lìliang","nghia":"sức mạnh","loai":"n","cap":"HSK3","nhom":"Tập luyện & thể hình","anh":"flexed-biceps"},
+    {"chu":"力量","doc":"lìliang","nghia":"sức mạnh","loai":"n","cap":"HSK3","nhom":"Tập luyện & thể hình","viDu":"这个运动可以练腿部力量。","viDuNghia":"Bài tập này có thể rèn sức mạnh của chân.","anh":"flexed-biceps"},
     {"chu":"体力","doc":"tǐlì","nghia":"thể lực","loai":"n","cap":"HSK5","nhom":"Tập luyện & thể hình","anh":"ai-tu-the-luc-f8f6"},
     {"chu":"减脂","doc":"jiǎnzhī","nghia":"giảm mỡ","loai":"v","cap":"HSK6","capUoc":true,"nhom":"Tập luyện & thể hình"},
     {"chu":"休息","doc":"xiūxi","nghia":"nghỉ ngơi","loai":"v","cap":"HSK1","nhom":"Tập luyện & thể hình","viDu":"练完以后休息一下。","viDuNghia":"Tập xong thì nghỉ một lát.","anh":"person-in-bed"},

@@ -64,7 +64,7 @@
     {"chu":"金額","doc":"きんがく","nghia":"số tiền","loai":"n","cap":"N4","nhom":"Tiền & tỉ giá","viDu":"振り込む金額は正しいですか。","viDuDoc":"ふりこむきんがくはただしいですか。","viDuNghia":"Số tiền chuyển khoản có đúng không?","anh":"ai-tu-so-tien-bd56"},
     {"chu":"通貨","doc":"つうか","nghia":"đơn vị tiền tệ","loai":"n","cap":"N3","nhom":"Tiền & tỉ giá","viDu":"日本 の 通貨 は 円 です。","viDuDoc":"にほん の つうか は えん です。","viDuNghia":"Tiền tệ của Nhật Bản là yên."},
     {"chu":"ドル","doc":"ドル","nghia":"đô la","loai":"n","cap":"N4","capUoc":true,"nhom":"Tiền & tỉ giá","viDu":"ドルを円に替えます。","viDuDoc":"ドルをえんにかえます。","viDuNghia":"Tôi đổi đô la sang yên.","anh":"dollar-banknote"},
-    {"chu":"ユーロ","doc":"ユーロ","nghia":"đồng euro","loai":"n","cap":"N3","capUoc":true,"nhom":"Tiền & tỉ giá","anh":"euro-banknote"},
+    {"chu":"ユーロ","doc":"ユーロ","nghia":"đồng euro","loai":"n","cap":"N3","capUoc":true,"nhom":"Tiền & tỉ giá","viDu":"円をユーロに替えたいです。","viDuDoc":"えんをユーロにかえたいです。","viDuNghia":"Tôi muốn đổi yên sang euro.","anh":"euro-banknote"},
     {"chu":"外貨","doc":"がいか","nghia":"ngoại tệ","loai":"n","cap":"N1","nhom":"Tiền & tỉ giá","viDu":"外貨は両替所で換金できます。","viDuDoc":"がいかはりょうがえじょでかんきんできます。","viDuNghia":"Ngoại tệ có thể đổi tại quầy đổi tiền.","anh":"ai-tu-ngoai-te-12c3"},
     {"chu":"両替","doc":"りょうがえ","nghia":"đổi tiền","loai":"n","cap":"N3","nhom":"Tiền & tỉ giá","viDu":"銀行で両替しました。","viDuDoc":"ぎんこうでりょうがえしました。","viDuNghia":"Tôi đã đổi tiền ở ngân hàng.","anh":"currency-exchange"},
     {"chu":"両替する","doc":"りょうがえする","nghia":"đổi tiền","loai":"v","cap":"N5","capUoc":true,"nhom":"Tiền & tỉ giá","viDu":"銀行で両替しました。","viDuDoc":"ぎんこうでりょうがえしました。","viDuNghia":"Tôi đã đổi tiền ở ngân hàng.","anh":"currency-exchange"},

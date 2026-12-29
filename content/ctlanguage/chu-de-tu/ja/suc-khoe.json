@@ -46,7 +46,7 @@
     {"chu":"受付","doc":"うけつけ","nghia":"quầy tiếp tân","loai":"n","cap":"N5","nhom":"Ở bệnh viện","viDu":"まず受付に行ってください。","viDuDoc":"まずうけつけにいってください。","viDuNghia":"Trước tiên, hãy đến quầy tiếp tân.","anh":"ai-tu-quay-tiep-tan-6426"},
     {"chu":"予約","doc":"よやく","nghia":"lịch hẹn","loai":"n","cap":"N5","nhom":"Ở bệnh viện","viDu":"明日の予約があります。","viDuDoc":"あしたのよやくがあります。","viDuNghia":"Tôi có lịch hẹn ngày mai."},
     {"chu":"診察","doc":"しんさつ","nghia":"khám bệnh","loai":"n","cap":"N3","nhom":"Ở bệnh viện","viDu":"午後に医師の診察があります。","viDuDoc":"ごごにいしのしんさつがあります。","viDuNghia":"Buổi chiều có bác sĩ khám.","anh":"stethoscope"},
-    {"chu":"診察室","doc":"しんさつしつ","nghia":"phòng khám bệnh","loai":"n","cap":"N3","capUoc":true,"nhom":"Ở bệnh viện"},
+    {"chu":"診察室","doc":"しんさつしつ","nghia":"phòng khám bệnh","loai":"n","cap":"N3","capUoc":true,"nhom":"Ở bệnh viện","viDu":"名前を呼ばれたら、診察室に入ってください。","viDuDoc":"なまえをよばれたら、しんさつしつにはいってください。","viDuNghia":"Khi được gọi tên, mời vào phòng khám."},
     {"chu":"検査","doc":"けんさ","nghia":"xét nghiệm","loai":"n","cap":"N3","nhom":"Ở bệnh viện","viDu":"今日は体の検査を受けます。","viDuDoc":"きょうはからだのけんさをうけます。","viDuNghia":"Hôm nay tôi đi kiểm tra sức khỏe.","anh":"ai-tu-xet-nghiem-eb85"},
     {"chu":"体温計","doc":"たいおんけい","nghia":"nhiệt kế","loai":"n","cap":"N5","capUoc":true,"nhom":"Ở bệnh viện","viDu":"熱があるかどうか、体温計で測ってください。","viDuDoc":"ねつがあるかどうか、たいおんけいではかってください。","viDuNghia":"Hãy dùng nhiệt kế đo xem có sốt không nhé.","anh":"thermometer"},
     {"chu":"体温","doc":"たいおん","nghia":"thân nhiệt","loai":"n","cap":"N3","nhom":"Ở bệnh viện","viDu":"体温は三十七度二分です。","viDuDoc":"たいおんはさんじゅうななどにぶです。","viDuNghia":"Thân nhiệt là 37,2 độ.","anh":"thermometer"},

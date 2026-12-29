@@ -63,7 +63,7 @@
     {"chu":"纸币","doc":"zhǐbì","nghia":"tiền giấy","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Tiền & tỉ giá","viDu":"这张纸币是一百元。","viDuNghia":"Tờ tiền giấy này là một trăm tệ.","anh":"ai-tu-tien-giay-6737"},
     {"chu":"美元","doc":"měi yuán","nghia":"đô la Mỹ","loai":"n","cap":"HSK3","nhom":"Tiền & tỉ giá","viDu":"这台电脑要八百美元。","viDuNghia":"Chiếc máy tính này giá 800 đô la Mỹ.","anh":"dollar-banknote"},
     {"chu":"欧元","doc":"ōuyuán","nghia":"đồng euro","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Tiền & tỉ giá","viDu":"我需要换一些欧元。","viDuNghia":"Tôi cần đổi một ít euro.","anh":"euro-banknote"},
-    {"chu":"日元","doc":"rìyuán","nghia":"đồng yên Nhật","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Tiền & tỉ giá"},
+    {"chu":"日元","doc":"rìyuán","nghia":"đồng yên Nhật","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Tiền & tỉ giá","viDu":"我想换五万日元。","viDuNghia":"Tôi muốn đổi 50.000 yên."},
     {"chu":"港币","doc":"gǎngbì","nghia":"đô la Hồng Kông","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Tiền & tỉ giá"},
     {"chu":"货币","doc":"huò bì","nghia":"tiền tệ","loai":"n","cap":"HSK6","nhom":"Tiền & tỉ giá","viDu":"人民币是中国的货币。","viDuNghia":"Nhân dân tệ là tiền tệ của Trung Quốc.","anh":"ai-tu-tien-te-2aec"},
     {"chu":"换钱","doc":"huàn qián","nghia":"đổi tiền","loai":"v","cap":"HSK2","capUoc":true,"nhom":"Tiền & tỉ giá","viDu":"我想换一点儿人民币。","viDuNghia":"Tôi muốn đổi một ít nhân dân tệ.","anh":"currency-exchange"},

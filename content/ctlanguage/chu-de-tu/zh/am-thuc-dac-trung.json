@@ -53,7 +53,7 @@
     {"chu":"葡萄酒","doc":"pútaojiǔ","nghia":"rượu vang","loai":"n","cap":"HSK5","nhom":"Đồ uống đặc trưng","viDu":"这家饭店有红葡萄酒和白葡萄酒。","viDuNghia":"Nhà hàng này có rượu vang đỏ và rượu vang trắng.","anh":"wine-glass"},
     {"chu":"奶茶","doc":"nǎichá","nghia":"trà sữa","loai":"n","cap":"HSK3","nhom":"Đồ uống đặc trưng","viDu":"这杯奶茶少糖。","viDuNghia":"Cốc trà sữa này ít đường.","anh":"cup-with-straw"},
     {"chu":"绿茶","doc":"lǜchá","nghia":"trà xanh","loai":"n","cap":"HSK3","nhom":"Đồ uống đặc trưng","viDu":"我喝绿茶。","viDuNghia":"Tôi uống trà xanh.","anh":"teacup-without-handle"},
-    {"chu":"红茶","doc":"hóngchá","nghia":"hồng trà","loai":"n","cap":"HSK3","nhom":"Đồ uống đặc trưng","anh":"teacup-without-handle"},
+    {"chu":"红茶","doc":"hóngchá","nghia":"hồng trà","loai":"n","cap":"HSK3","nhom":"Đồ uống đặc trưng","viDu":"这种红茶很有名。","viDuNghia":"Loại hồng trà này rất nổi tiếng.","anh":"teacup-without-handle"},
     {"chu":"乌龙茶","doc":"wūlóngchá","nghia":"trà ô long","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Đồ uống đặc trưng","viDu":"乌龙茶很香。","viDuNghia":"Trà ô long rất thơm.","anh":"teacup-without-handle"},
     {"chu":"普洱茶","doc":"pǔ'ěrchá","nghia":"trà phổ nhĩ","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Đồ uống đặc trưng","anh":"teacup-without-handle"},
     {"chu":"茉莉花茶","doc":"mòlihuāchá","nghia":"trà hoa nhài","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Đồ uống đặc trưng","viDu":"茉莉花茶闻着很香。","viDuNghia":"Trà hoa nhài ngửi rất thơm.","anh":"teacup-without-handle"},

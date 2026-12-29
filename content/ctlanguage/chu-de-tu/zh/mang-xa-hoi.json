@@ -3,7 +3,7 @@
     {"chu":"发帖","doc":"fātiě","nghia":"đăng bài","loai":"v","cap":"HSK5","capUoc":true,"nhom":"Đăng bài & tương tác","viDu":"我今天发了一个帖子。","viDuNghia":"Hôm nay tôi đăng một bài.","anh":"ai-tu-dang-bai-ac6f"},
     {"chu":"动态","doc":"dòngtài","nghia":"bài cập nhật","loai":"n","cap":"HSK5","nhom":"Đăng bài & tương tác","viDu":"她发了新动态。","viDuNghia":"Cô ấy đăng bài cập nhật mới."},
     {"chu":"照片","doc":"zhàopiàn","nghia":"ảnh chụp","loai":"n","cap":"HSK2","nhom":"Đăng bài & tương tác","viDu":"我想发这张照片。","viDuNghia":"Tôi muốn đăng bức ảnh này.","anh":"camera-with-flash"},
-    {"chu":"图片","doc":"túpiàn","nghia":"hình ảnh","loai":"n","cap":"HSK2","nhom":"Đăng bài & tương tác","anh":"framed-picture"},
+    {"chu":"图片","doc":"túpiàn","nghia":"hình ảnh","loai":"n","cap":"HSK2","nhom":"Đăng bài & tương tác","viDu":"这张图片很好看。","viDuNghia":"Bức hình này rất đẹp.","anh":"framed-picture"},
     {"chu":"上传","doc":"shàng chuán","nghia":"tải lên","loai":"v","cap":"HSK3","capUoc":true,"nhom":"Đăng bài & tương tác","viDu":"我把照片上传到网上了。","viDuNghia":"Tôi đã tải ảnh lên mạng rồi.","anh":"up-arrow"},
     {"chu":"发布","doc":"fābù","nghia":"đăng, công bố","loai":"v","cap":"HSK5","nhom":"Đăng bài & tương tác","viDu":"政府今天发布了新的政策。","viDuNghia":"Chính phủ hôm nay công bố chính sách mới."},
     {"chu":"编辑","doc":"biānjí","nghia":"chỉnh sửa","loai":"v","cap":"HSK5","nhom":"Đăng bài & tương tác","viDu":"发帖前再编辑一下。","viDuNghia":"Chỉnh sửa lại trước khi đăng bài."},

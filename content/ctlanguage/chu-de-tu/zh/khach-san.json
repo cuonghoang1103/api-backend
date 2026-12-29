@@ -76,7 +76,7 @@
     {"chu":"健身房","doc":"jiànshēnfáng","nghia":"phòng tập thể dục","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Dịch vụ","viDu":"我每天早上都去健身房锻炼。","viDuNghia":"Tôi mỗi sáng đều đến phòng tập gym để luyện tập.","anh":"flexed-biceps"},
     {"chu":"游泳池","doc":"yóuyǒngchí","nghia":"bể bơi","loai":"n","cap":"HSK5","nhom":"Dịch vụ","viDu":"游泳池几点关门？","viDuNghia":"Bể bơi mấy giờ đóng cửa?","anh":"person-swimming"},
     {"chu":"送餐","doc":"sòngcān","nghia":"giao đồ ăn tận phòng","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Dịch vụ","viDu":"你们可以送餐到房间吗？","viDuNghia":"Khách sạn có giao đồ ăn tận phòng không?"},
-    {"chu":"洗衣","doc":"xǐyī","nghia":"giặt quần áo","loai":"v","cap":"HSK3","capUoc":true,"nhom":"Dịch vụ"},
+    {"chu":"洗衣","doc":"xǐyī","nghia":"giặt quần áo","loai":"v","cap":"HSK3","capUoc":true,"nhom":"Dịch vụ","viDu":"酒店可以洗衣吗？","viDuNghia":"Khách sạn có giặt quần áo không?"},
     {"chu":"叫车","doc":"jiào chē","nghia":"gọi xe","loai":"v","cap":"HSK3","capUoc":true,"nhom":"Dịch vụ","viDu":"可以帮我叫车吗？","viDuNghia":"Có thể gọi xe giúp tôi không?","anh":"taxi"},
     {"chu":"寄存","doc":"jìcún","nghia":"gửi đồ","loai":"v","cap":"HSK5","capUoc":true,"nhom":"Dịch vụ","viDu":"我可以在这里寄存行李吗？","viDuNghia":"Tôi có thể gửi hành lý ở đây không?"},
     {"chu":"礼宾部","doc":"lǐbīnbù","nghia":"quầy hỗ trợ khách (concierge)","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Dịch vụ","viDu":"可以请礼宾部帮您订票。","viDuNghia":"Có thể nhờ quầy hỗ trợ khách đặt vé giúp."},

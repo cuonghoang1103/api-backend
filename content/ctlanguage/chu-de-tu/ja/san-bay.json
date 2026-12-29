@@ -70,7 +70,7 @@
     {"chu":"遅延","doc":"ちえん","nghia":"chuyến bay bị trễ","loai":"n","cap":"N2","capUoc":true,"nhom":"Sự cố chuyến bay","viDu":"機材到着遅れのため、出発が遅延しております。","viDuDoc":"きざいとうちゃくおくれのため、しゅっぱつがちえんしております。","viDuNghia":"Do máy bay đến muộn, chuyến bay khởi hành trễ."},
     {"chu":"遅れる","doc":"おくれる","nghia":"bị trễ","loai":"v","cap":"N5","nhom":"Sự cố chuyến bay","viDu":"電車に遅れました。","viDuDoc":"でんしゃにおくれました。","viDuNghia":"Tôi bị trễ tàu.","anh":"ai-tu-bi-tre-e933"},
     {"chu":"出発時刻","doc":"しゅっぱつじこく","nghia":"giờ khởi hành","loai":"n","cap":"N3","capUoc":true,"nhom":"Sự cố chuyến bay","viDu":"出発時刻が変わりました。","viDuDoc":"しゅっぱつじこくがかわりました。","viDuNghia":"Giờ khởi hành đã thay đổi.","anh":"airplane-departure"},
-    {"chu":"到着予定時刻","doc":"とうちゃくよていじこく","nghia":"giờ dự kiến đến nơi","loai":"n","cap":"N3","capUoc":true,"nhom":"Sự cố chuyến bay"},
+    {"chu":"到着予定時刻","doc":"とうちゃくよていじこく","nghia":"giờ dự kiến đến nơi","loai":"n","cap":"N3","capUoc":true,"nhom":"Sự cố chuyến bay","viDu":"到着予定時刻は午後三時です。","viDuDoc":"とうちゃくよていじこくはごごさんじです。","viDuNghia":"Giờ dự kiến đến nơi là 3 giờ chiều."},
     {"chu":"変更","doc":"へんこう","nghia":"sự thay đổi","loai":"n","cap":"N4","nhom":"Sự cố chuyến bay","viDu":"搭乗口が変更になりました。","viDuDoc":"とうじょうぐちがへんこうになりました。","viDuNghia":"Cửa lên máy bay đã thay đổi."},
     {"chu":"最終案内","doc":"さいしゅうあんない","nghia":"thông báo lên máy bay lần cuối","loai":"n","nhom":"Sự cố chuyến bay","viDu":"ハノイ行き八百五十便の最終案内をいたします。","viDuDoc":"ハノイいきはっぴゃくごじゅうびんのさいしゅうあんないをいたします。","viDuNghia":"Thông báo lần cuối chuyến 850 đi Hà Nội."},
     {"chu":"欠航","doc":"けっこう","nghia":"chuyến bay bị hủy","loai":"n","nhom":"Sự cố chuyến bay","viDu":"台風のため、今日の便は全便欠航です。","viDuDoc":"たいふうのため、きょうのびんはぜんびんけっこうです。","viDuNghia":"Do bão, toàn bộ chuyến bay hôm nay bị huỷ."},

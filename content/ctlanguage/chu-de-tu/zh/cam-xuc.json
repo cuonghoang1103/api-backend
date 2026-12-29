@@ -31,7 +31,7 @@
     {"chu":"焦虑","doc":"jiāolǜ","nghia":"lo âu","loai":"adj","cap":"HSK6","nhom":"Buồn & lo lắng","viDu":"最近工作太多，我有些焦虑。","viDuNghia":"Dạo này nhiều việc quá, tôi hơi lo âu.","anh":"anxious-face-with-sweat"},
     {"chu":"紧张","doc":"jǐnzhāng","nghia":"căng thẳng, hồi hộp","loai":"adj","cap":"HSK3","nhom":"Buồn & lo lắng","viDu":"第一次上台，我很紧张。","viDuNghia":"Lần đầu lên sân khấu, tôi rất hồi hộp.","anh":"grimacing-face"},
     {"chu":"烦恼","doc":"fánnǎo","nghia":"phiền lòng","loai":"adj","cap":"HSK6","nhom":"Buồn & lo lắng","viDu":"这件事让我很烦恼。","viDuNghia":"Chuyện này khiến tôi rất phiền lòng.","anh":"confused-face"},
-    {"chu":"不安","doc":"bù'ān","nghia":"bất an","loai":"adj","cap":"HSK3","nhom":"Buồn & lo lắng","anh":"anxious-face-with-sweat"},
+    {"chu":"不安","doc":"bù'ān","nghia":"bất an","loai":"adj","cap":"HSK3","nhom":"Buồn & lo lắng","viDu":"他一直没回来，我心里很不安。","viDuNghia":"Anh ấy mãi chưa về, lòng tôi rất bất an.","anh":"anxious-face-with-sweat"},
     {"chu":"生气","doc":"shēngqì","nghia":"tức giận","loai":"v","cap":"HSK1","nhom":"Tức giận & khó chịu","viDu":"你为什么生气？","viDuNghia":"Sao bạn lại tức giận?","anh":"angry-face"},
     {"chu":"愤怒","doc":"fènnù","nghia":"phẫn nộ","loai":"adj","cap":"HSK6","nhom":"Tức giận & khó chịu","viDu":"听到这件事，他非常愤怒。","viDuNghia":"Nghe chuyện này, anh ấy vô cùng phẫn nộ.","anh":"face-with-steam-from-nose"},
     {"chu":"发火","doc":"fāhuǒ","nghia":"nổi nóng","loai":"v","cap":"HSK6","nhom":"Tức giận & khó chịu","viDu":"别发火，我们慢慢说。","viDuNghia":"Đừng nổi nóng, ta từ từ nói chuyện.","anh":"anger-symbol"},

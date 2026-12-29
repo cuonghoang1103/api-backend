@@ -80,6 +80,7 @@ describe('bảng phản ứng và câu nói', () => {
 describe('chỗ đứng của con lớn', () => {
   const man = { w: 1440, h: 900 }; const nut = { x: 1343, y: 803, w: 66, h: 65 };
   it('cỡ: máy tính 150 tới 200, điện thoại 110 tới 130', () => { for (const w of [820, 1024, 1440, 1920]) assert.ok(coLon(w) >= 150 && coLon(w) <= 200, `${w}`); for (const w of [320, 390, 430]) assert.ok(coLon(w) >= 110 && coLon(w) <= 130, `${w}`); });
+  it('có lời dẫn thì bong bóng luôn hiện, kể cả khi quanh đó kín nút; lúc ấy nút tắt tiếng không chặn bấm', () => { const m = doc('./PhanUngLon.tsx'); assert.match(m, /datBong\(them\.keo && phuDe !== 'tat' \? \{ khongNut: true/); assert.match(m, /\(!chat \|\| keo\) &&/); });
   it('góc trống thì đứng ngay góc, trọn trong màn; vướng nút thì nhỏ lại hoặc dịch lên; kín cả thì thôi, không bao giờ đè lên nút', () => {
     const a = chonCho(nut, man, () => false)!; assert.ok(a.x + a.co <= man.w && a.y + a.co <= man.h && a.x + a.co > nut.x + nut.w - 12); assert.ok(a.co >= 150);
     const cam = { x: 1100, y: 780, w: 170, h: 60 }; const de = (r: { x: number; y: number; w: number; h: number }) => r.x < cam.x + cam.w && r.x + r.w > cam.x && r.y < cam.y + cam.h && r.y + r.h > cam.y; const b = chonCho(nut, man, de)!; assert.ok(b && !de({ x: b.x, y: b.y, w: b.co, h: b.co }));

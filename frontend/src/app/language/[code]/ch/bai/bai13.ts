@@ -314,6 +314,7 @@ const TU_VUNG: Lesson = {
         '**爱好 àihào ≠ 好 hǎo**: chữ 好 đổi thanh khi nghĩa là "ham thích".',
         '**音乐 yīnyuè ≠ 快乐 kuàilè**: cùng chữ 乐, hai cách đọc.',
         '**玩儿 ≠ 打球**: chơi bóng dùng 打, chơi đùa và đi chơi dùng 玩儿.',
+        '**Lượng từ của bài hát và phim**: ở mức này dùng 个 là được (两个歌 liǎng ge gē, 这个电影 zhè ge diànyǐng). Sau này bạn sẽ gặp lượng từ riêng: **首** shǒu cho bài hát, **部** bù cho phim.',
       ],
     },
     {

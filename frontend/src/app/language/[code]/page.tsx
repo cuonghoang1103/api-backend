@@ -34,6 +34,7 @@ import {
   Podcast,
   Briefcase,
   Gamepad2,
+  ClipboardCheck,
 } from 'lucide-react';
 import { languageApi } from '@/lib/language-api';
 import type { LanguageOverview } from '@/types/language';
@@ -45,6 +46,7 @@ import { AoTieng } from '@/components/language/ao/AoTieng';
 import s from './hub.module.css';
 import { maVung, tenTieng, useChu, useTieng } from '@/app/language/chu/chung';
 import { CHU_LOP } from '@/app/language/chu/lop';
+import { moiDoNghe } from '@/app/language/doNghe';
 
 type Tx = (typeof CHU_LOP)['vi'];
 
@@ -223,6 +225,8 @@ function LanguageHub() {
       .catch(() => {});
   }, [code, isAuthenticated]);
 
+  /** Thi thử (Nhật, Trung) hoặc bài xếp lớp (Anh): tên và mô tả dùng chung với quầy ở /language. */
+  const thiThu = CTL_CODES.has(code) ? moiDoNghe(code as MaTieng).find((d) => d.href === `/language/${code}/de-thi`) : undefined;
   const m = useMotion();
   const counts = useMemo(
     () => {
@@ -335,6 +339,7 @@ function LanguageHub() {
               title={tx.luyenTap}
               desc={tx.luyenTapMo}
             />
+            {thiThu && <StartCard href={thiThu.href} icon={<ClipboardCheck size={22} strokeWidth={1.75} />} title={thiThu.ten[nt]} desc={thiThu.mo[nt]} />}
             {/* IELTS sống ở đây, không ở /tech-trends nữa: một chỗ học tiếng Anh. */}
             {/* Khoá theo giáo trình của trường: Dekiru Nihongo (JPD113/JPD123). */}
             {/* 05/10/2026: khoá JP tự học 0 → N1 và CH 0 → HSK 6 (cùng khung với IELTS). */}

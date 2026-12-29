@@ -40,7 +40,7 @@ it('luật hiện: rảnh tay 25 giây, cách 4 phút, sáu lần mỗi phiên, 
   const hoc = '/courses/linux-bash/learn'; assert.equal(v({ duong: hoc, tuCuon: 60_000, yen: 60_000 }), 'dangDoc'); assert.equal(v({ duong: hoc, tuCuon: 121_000, yen: 121_000 }), null);
 });
 it('không bao giờ hiện khi đang thi, gọi, phỏng vấn, xem video, chơi, trả tiền; trước khi vào thi thì được', () => {
-  for (const d of ['/exam/phong/12', '/exam/mo-phong/5', '/exam/attempt/9', '/exam/1577', '/interview', '/interview/3', '/voice', '/phong-video/a', '/games/doi-khang', '/checkout', '/language', '/language/ja/roleplay', '/language/en/conversation', '/login', '/admin/x']) assert.ok(trangCam(d), d);
+  for (const d of ['/exam/phong/12', '/exam/mo-phong/5', '/exam/attempt/9', '/exam/1577', '/interview', '/interview/3', '/voice', '/phong-video/a', '/games/doi-khang', '/checkout', '/language', '/language/ja/roleplay', '/language/ja/de-thi/jlpt-n5-de-1', '/language/en/conversation', '/login', '/admin/x']) assert.ok(trangCam(d), d);
   for (const d of ['/', '/exam', '/exam/FER202', '/courses', '/code-lab', '/music', '/games', '/language/ja', '/ct-work', '/voice-mini', '/settings/appearance']) assert.ok(!trangCam(d), d);
 });
 

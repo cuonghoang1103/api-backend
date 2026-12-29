@@ -29,6 +29,7 @@ const NGANH = (c: MaTieng): DoNghe => ({ href: `/language/${c}/so-chuyen-nganh`,
 const RIENG: Record<MaTieng, DoNghe[]> = {
   en: [
     { href: '/language/en/ielts/thi-may', hinh: 'thi', ten: h('Thi thử', 'Mock tests'), mo: h('Đề IELTS trên máy, có tính giờ', 'IELTS on computer, timed') },
+    { href: '/language/en/de-thi', hinh: 'sach', ten: h('Bài xếp lớp', 'Placement test'), mo: h('Xem mình đang ở mức A1 đến B2', 'Find your level, A1 to B2') },
     { href: '/language/en/nen-tang', hinh: 'abc', ten: h('Bắt đầu từ số 0', 'Start from zero'), mo: h('28 ngày cho người chưa biết gì', '28 days for complete beginners') },
     { href: '/language/en/cau-nen', hinh: 'cau', ten: h('1000 câu nền', '1000 core sentences'), mo: h('30 ngày, dịch hai chiều', '30 days, both directions') },
     { href: '/language/en/giao-tiep', hinh: 'coc', ten: h('Giao tiếp', 'Conversation'), mo: h('30 ngày hội thoại đời thường', '30 days of everyday talk') },
@@ -36,12 +37,14 @@ const RIENG: Record<MaTieng, DoNghe[]> = {
     NGANH('en'),
   ],
   ja: [
+    { href: '/language/ja/de-thi', hinh: 'thi', ten: h('Thi thử', 'Mock tests'), mo: h('Đề JLPT N5 đến N3, bài xếp lớp', 'JLPT N5 to N3, placement test') },
     { href: '/language/ja/alphabet', hinh: 'abc', dem: 'alphabet', ten: h('Bảng chữ cái', 'Kana'), mo: h('Hiragana, katakana', 'Hiragana and katakana') },
     { href: '/language/ja/hanzi', hinh: 'but', ten: h('Viết chữ Hán', 'Write kanji'), mo: h('Nét mẫu, tô theo, tự viết', 'See, trace, then write') },
     { href: '/language/ja/jp', hinh: 'sach', ten: h('Khoá JLPT tự học', 'JLPT self-study'), mo: h('Từ con số 0, cấp N5', 'From zero, N5') },
     NGANH('ja'),
   ],
   zh: [
+    { href: '/language/zh/de-thi', hinh: 'thi', ten: h('Thi thử', 'Mock tests'), mo: h('Đề HSK 1 đến 5, HSKK, bài xếp lớp', 'HSK 1 to 5, HSKK, placement test') },
     { href: '/language/zh/viet-chu', hinh: 'but', ten: h('Viết chữ', 'Write characters'), mo: h('Từng nét, đủ HSK 1 đến 9', 'Stroke by stroke, HSK 1 to 9') },
     { href: '/language/zh/han-viet', hinh: 'sach', ten: h('Cầu Hán Việt', 'Sino-Vietnamese'), mo: h('Đoán nghĩa từ âm Hán Việt', 'Guess meaning from Vietnamese') },
     { href: '/language/zh/alphabet', hinh: 'abc', dem: 'alphabet', ten: h('Pinyin', 'Pinyin'), mo: h('Âm và thanh điệu', 'Sounds and tones') },

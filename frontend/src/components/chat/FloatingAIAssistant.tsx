@@ -42,7 +42,7 @@ const CHU_FAB = {
 };
 
 /** Trang mà trên màn cảm ứng robot sẽ che ô nhập, trình soạn, bàn chơi hoặc nút chính ở đáy. */
-const DT_CHE = /^\/(?:messages|voice|voice-mini|interview|vo|xuong-remix|music|checkout|cart|cv|simulation|(?:maker|net|cpu|os|dev)-lab)(?:\/|$)|^\/games\/.|^\/code-lab\/[^/]+\/[^/]+|\/(?:tro-choi|viet-chu)(?:\/|$)|^\/exam\/(?:phong|mo-phong|attempt)\//;
+const DT_CHE = /^\/(?:messages|voice|voice-mini|interview|vo|xuong-remix|music|checkout|cart|cv|simulation|(?:maker|net|cpu|os|dev)-lab)(?:\/|$)|^\/games\/.|^\/code-lab\/[^/]+\/[^/]+|\/(?:tro-choi|viet-chu|de-thi)(?:\/|$)|^\/exam\/(?:phong|mo-phong|attempt)\//;
 export default function FloatingAIAssistant() {
  // /creator is a full-screen workspace with its own topbar
  // and editor chrome. The floating AI bubble would cover

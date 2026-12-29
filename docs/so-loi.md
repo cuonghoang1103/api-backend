@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web khu ngoại ngữ — Câu hỏi nghe N3, HSK4 mang ngoặc cách đọc vào cột app in nguyên chữ (DOCNGHE2912)
+- Triệu chứng: nếu nạp, app iOS sẽ in ra {漢字|かんじ} ở câu hỏi và đáp án. Bắt được khi tập trên bản sao, chưa lên máy thật.
+- Nguyên nhân: `goiNghe` chép thẳng câu hỏi của tệp soạn vào `question`, `answer`, `options`; chỉ trang web mới hiểu ngoặc.
+- Cách sửa (commit cùng mục này): các trường cũ là chữ trơn, bản có cách đọc nằm ở khoá `doc` của từng câu, web lấy qua `cauCoCachDoc`. Cột `content` của bài đọc viết dấu | bằng thực thể trong thuộc tính.
+- Ảnh hưởng: 16 câu hỏi nghe. Bài đọc app vốn hiện đúng vì gỡ cả thẻ, có kiểm thử chép lại cách app đổi HTML.
+- Bài học: trường mà app đang phát hành đọc thì chỉ chứa chữ trơn; phần soạn thêm phải nằm ở khoá mới.
+
 ### 29/12/2026 — Web — nhật ký báo "phụ đề chỉ khớp 13%", còn sửa phụ đề thì 1.873 bài không nhận (PHUDEMA2912)
 - **Triệu chứng:** đợt nào đưa web lên cũng hiện "CHỈ KHỚP 13%, nghi chạy nhầm database". Phụ đề trên web vẫn đủ 2.147 bài nên ai cũng quen bỏ qua.
 - **Nguyên nhân:** script nạp chỉ tìm mã YouTube ở `lessons.video_url`. Bài có video lồng tiếng thì ô đó là .mp4, YouTube đã chuyển sang `lesson_details.video_url_yt`. Tỉ lệ lại lấy số dòng của ba tệp chồng nhau làm mẫu số.

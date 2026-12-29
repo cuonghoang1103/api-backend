@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { clipLoi, moBaiNghe } from '../../frontend/src/lib/baiNghe';
+import { cauCoCachDoc, clipLoi, moBaiNghe } from '../../frontend/src/lib/baiNghe';
 import { boDoc } from '../../frontend/src/lib/baiDoc';
 // @ts-expect-error tệp .mjs thuần, không có khai báo kiểu
 import { THU_MUC_NGHE, bamNghe, dauNghe, docBanGocNghe, docKhoNghe, goiNghe, quyetDinhNghe } from './baiNgheGoi.mjs';
@@ -65,6 +65,29 @@ test('hội thoại Trung, Nhật: hai bài mỗi cấp, đúng giọng của ti
     }
     assert.ok(!goiNghe(b).transcript.includes('|') && !goiNghe(b).questions.some((q: Hoi) => q.answer.includes('|')), b.id);
   }
+});
+
+/** App iOS đang phát hành in nguyên chữ `question`, `answer`, `transcript`, `translation` (NgheView.swift), không hiểu ngoặc cách đọc. */
+test('cột lưu trong CSDL là chữ trơn, trang web vẫn có cách đọc ở câu hỏi', () => {
+  let coDoc = 0;
+  for (const b of Object.values(KHO).flat()) {
+    const d = goiNghe(b);
+    for (const s of [d.title, d.transcript, d.translation]) assert.doesNotMatch(s, /[{}|]/, b.id);
+    d.questions.forEach((q: Hoi, i: number) => {
+      const g = b.cauHoi[i]!;
+      for (const s of [q.question, q.answer, q.explanation, ...q.options]) assert.doesNotMatch(s, /[{}|]/, `${b.id} câu ${i + 1}: ${s}`);
+      assert.deepEqual([q.question, q.options, q.correctIndex], [boDoc(g.question), g.options.map(boDoc), g.correctIndex], b.id);
+      // Bài Anh cũ: `answer` là câu trả lời gốc kèm dịch. Hội thoại: chính là lựa chọn đúng.
+      assert.equal(q.answer, b.dong ? q.options[q.correctIndex] : g.answer, b.id);
+      assert.deepEqual(cauCoCachDoc(q), { question: g.question, options: g.options }, `${b.id} câu ${i + 1}`);
+      if (g.question.includes('|')) coDoc++;
+    });
+  }
+  assert.equal(coDoc, 16, 'HSK4 và N3, mỗi cấp 2 bài, mỗi bài 4 câu');
+  // Người quản trị sửa chữ của câu hỏi: dùng chữ mới, không hiện bản cách đọc cũ; phần không sửa vẫn có cách đọc.
+  const b = KHO.ja.find((x) => x.cap === 'N3')!, q = goiNghe(b).questions[0];
+  assert.deepEqual(cauCoCachDoc({ ...q, question: '新しい' }), { question: '新しい', options: b.cauHoi[0]!.options });
+  assert.deepEqual(cauCoCachDoc({ question: 'Q', answer: 'A' }), { question: 'Q', options: undefined });
 });
 
 test('đóng gói rồi trang mở ra đúng như bản soạn', () => {

@@ -95,6 +95,18 @@ test('bài cũ nào đổi chữ gốc cũng phải ghi lý do ở `sua`; không
   }
 });
 
+/** Chép cách app iOS đổi HTML ra chữ (Shared/NgonNgu/ChuHTML.swift: `doan` + `goThe`), phần dùng tới ở bài đọc. */
+const appHien = (html: string) => html.split('</p>').map((k) => k.replaceAll('<p>', '').trim()).filter(Boolean).map((k) => k.replace(/<[^>]+>/g, '')
+  .replaceAll('&nbsp;', ' ').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&'));
+test('app chỉ in content và translation: hai cột không có ngoặc cách đọc, app hiện đúng chữ trơn', () => {
+  for (const b of TAT_CA) {
+    const d = goiBai(b), noi = b.nn === 'en' ? ' ' : '';
+    for (const s of [d.title, d.content, d.translation]) assert.doesNotMatch(s, /\{[^|{}]+\|[^|{}]+\}/, b.id);
+    assert.deepEqual(appHien(d.content), b.doan.map((x) => x.map((c) => boDocTrang(c.t)).join(noi)), b.id);
+    assert.deepEqual(appHien(d.translation), b.doan.map((x) => x.map((c) => c.v).join(' ')), b.id);
+  }
+});
+
 test('đóng gói rồi trang mở ra đúng như bản soạn', () => {
   for (const b of TAT_CA) {
     const d = goiBai(b);

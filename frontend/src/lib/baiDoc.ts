@@ -70,8 +70,8 @@ export function gopTu(goc: string, tach: (chu: string) => { chu: string; laTu: b
 /** Tiếng Trung soạn sẵn từng từ trong ngoặc: dùng đúng chỗ cắt đó, khỏi để trình duyệt đoán. */
 export const tuSoanSan = (goc: string) => tachDoc(goc).flatMap((m) => (m.doc ? [{ chu: m.chu, laTu: true, manh: [m] }] : [{ chu: m.chu, laTu: false, manh: [m] }]));
 
-const THUC: Record<string, string> = { '&nbsp;': ' ', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&#34;': '"', '&apos;': "'", '&amp;': '&' };
-export const goThucThe = (s: string): string => s.replace(/&(?:nbsp|lt|gt|quot|#39|#34|apos|amp);/g, (m) => THUC[m]!);
+const THUC: Record<string, string> = { '&nbsp;': ' ', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&#34;': '"', '&#124;': '|', '&apos;': "'", '&amp;': '&' };
+export const goThucThe = (s: string): string => s.replace(/&(?:nbsp|lt|gt|quot|#39|#34|#124|apos|amp);/g, (m) => THUC[m]!);
 /** HTML của trình soạn thảo ⇒ các đoạn chữ trơn. */
 export function htmlThanhDoan(html: string): string[] {
   return goThucThe(html.replace(/<\s*br\s*\/?\s*>/gi, '\n').replace(/<\/\s*(p|div|h[1-6]|li|tr|blockquote)\s*>/gi, '\n').replace(/<[^>]*>/g, ''))

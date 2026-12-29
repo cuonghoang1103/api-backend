@@ -98,7 +98,7 @@ const D1_GRAMMAR: Lesson = {
     {
       t: 'recap',
       items: [
-        '**Câu đơn** = một chủ ngữ (S) + một động từ (V), nói trọn một ý. Có **4 mẫu gốc**: S + V · S + V + O · S + V + C · S + V + A.',
+        '**Câu đơn** = một phần chủ ngữ (S) + một phần động từ (V), nói trọn một ý. Có **4 mẫu gốc**: S + V · S + V + O · S + V + C · S + V + A.',
         '**Hiện tại đơn** dùng cho ==thói quen, sự thật, lịch trình, ý kiến== — xem trục thời gian ở mục 2.',
         'Chủ ngữ **he / she / it** (hoặc danh từ số ít): động từ thêm **-s/-es**, phủ định & câu hỏi dùng **does / doesn\'t**.',
         'Sau **do / does / don\'t / doesn\'t**: động từ ==luôn về nguyên mẫu==. ~~She doesn\'t likes~~ → She doesn\'t like.',
@@ -108,7 +108,7 @@ const D1_GRAMMAR: Lesson = {
     { t: 'h', text: '1. Câu đơn là gì?' },
     {
       t: 'p',
-      text: '**Câu đơn** (simple sentence) là câu chỉ có **một mệnh đề**: một chủ ngữ đi với một động từ chính, và câu nói trọn một ý. Mọi câu dài trong bài thi đều ghép từ những câu đơn như thế này, nên đây là viên gạch đầu tiên.',
+      text: '**Câu đơn** (simple sentence) là câu chỉ có **một mệnh đề**: một phần chủ ngữ (S) đi với một phần động từ (V), và câu nói trọn một ý. Đây là viên gạch đầu tiên: viết đúng câu đơn rồi mới nối thành câu dài. Có 4 mẫu gốc:',
     },
     {
       t: 'patterns',
@@ -149,10 +149,20 @@ const D1_GRAMMAR: Lesson = {
     },
     {
       t: 'note',
+      title: 'Câu đơn không có nghĩa là câu ngắn',
+      items: [
+        'Phần chủ ngữ hay phần động từ có thể gồm **hai từ nối bằng and** mà vẫn là câu đơn: **Tom and Mary sing and dance.** — Tom và Mary hát và nhảy. (Vẫn chỉ một cặp: Tom and Mary + sing and dance.)',
+        'Câu đơn có thể **dài ra nhờ thêm cụm từ**: **My sister studies law at a big university in Hanoi.** — Chị tôi học luật ở một trường đại học lớn ở Hà Nội.',
+        'Câu dài kiểu khác thì có **từ hai mệnh đề trở lên**: **It was raining, so I stayed home.** — Trời mưa nên tôi ở nhà. Hoặc: **I stayed home because it was raining.** — Tôi ở nhà vì trời mưa. Riêng vế **because it was raining** không đứng một mình thành câu được.',
+      ],
+    },
+    {
+      t: 'note',
       title: 'Người Việt hay sai',
       items: [
         'Quên động từ khi có tính từ: ~~She very busy.~~ → **She is very busy.** Tiếng Việt nói "cô ấy rất bận" không cần "là", tiếng Anh thì bắt buộc có động từ.',
-        'Quên chủ ngữ: ~~Is raining.~~ → **It is raining.** Câu tiếng Anh luôn cần chủ ngữ, kể cả khi chỉ là "it".',
+        'Quên chủ ngữ: ~~Is raining.~~ → **It is raining.** Câu kể và câu hỏi tiếng Anh cần chủ ngữ, kể cả khi chỉ là "it".',
+        'Có hai lúc hay gặp là không thấy chủ ngữ. **Câu ra lệnh, nhờ vả** (hiểu ngầm là "you"): **Sit down, please.** — Mời bạn ngồi. Và câu **nói tắt** khi trò chuyện: **Sounds good!** — Nghe hay đấy! Viết luận thì đừng nói tắt.',
         'Nhét "là" vào trước động từ thường: ~~I am like music.~~ → **I like music.** Đã có động từ (like, work, go…) thì **không thêm am/is/are**.',
       ],
     },
@@ -175,7 +185,7 @@ const D1_GRAMMAR: Lesson = {
         ['you / we / they · danh từ số nhiều', 'We **are** ready. (we\'re)', 'We **are not** ready. (aren\'t)', '**Are** you ready?'],
       ],
     },
-    { t: 'rule', formula: 'S + V (+ O / C / A)', vi: 'Câu nào cũng phải có **chủ ngữ + động từ**. Sau tính từ/danh từ mà chưa có động từ → thêm **am / is / are**.' },
+    { t: 'rule', formula: 'S + V (+ O / C / A)', vi: 'Câu kể cần đủ **chủ ngữ + động từ** (câu ra lệnh thì ẩn chủ ngữ "you"). Có tính từ / danh từ mà câu chưa có động từ → thêm **am / is / are**.' },
     {
       t: 'quiz',
       id: 'd1-cau-don-dich',
@@ -194,13 +204,13 @@ const D1_GRAMMAR: Lesson = {
     { t: 'h', text: '2. Thì hiện tại đơn — khi nào dùng & 3 dạng câu' },
     {
       t: 'p',
-      text: '**Thì hiện tại đơn** (present simple) **không** dùng cho việc đang xảy ra đúng lúc nói. Nó dùng cho những điều **lặp lại** hoặc **luôn đúng** — vì thế trên trục thời gian nó trải dài qua cả quá khứ, bây giờ và tương lai. Sách chỉ liệt kê tên 4 cách dùng; ở đây giảng kỹ từng cách kèm ví dụ.',
+      text: '**Thì hiện tại đơn** (present simple) chủ yếu dùng cho những điều **lặp lại** hoặc **đúng nói chung** — vì thế trên trục thời gian nó trải dài qua cả quá khứ, bây giờ và tương lai. Còn một **hành động đang diễn ra** đúng lúc nói thì thường dùng thì khác: I **am cooking** now. (Tôi đang nấu ăn.) Sách chỉ liệt kê tên 4 cách dùng; ở đây giảng kỹ từng cách kèm ví dụ.',
     },
     {
       t: 'sodo',
       kind: 'timeline',
       title: 'Hiện tại đơn nằm ở đâu trên trục thời gian?',
-      caption: '①②③ phủ lên **cả** quá khứ lẫn tương lai — điều đó đúng "nói chung", không riêng lúc này. ④ là một điểm ở tương lai nhưng **đã cố định trên lịch** (giờ tàu, giờ học), nên vẫn dùng hiện tại đơn.',
+      caption: '①② phủ lên **cả** quá khứ lẫn tương lai — điều đó đúng "nói chung", không riêng lúc này. ③ là trạng thái **đang có**, gồm cả ngay lúc nói. ④ là một điểm ở tương lai nhưng **đã cố định trên lịch** (giờ tàu, giờ học), nên vẫn dùng hiện tại đơn.',
       marks: [
         { from: -9, to: 9, kieu: 'lap', label: '① **Thói quen** — I **check** Facebook every morning.', mau: 1 },
         { from: -10, to: 10, kieu: 'doan', label: '② **Sự thật** — Water **boils** at 100°C.', mau: 2 },
@@ -223,8 +233,17 @@ const D1_GRAMMAR: Lesson = {
       t: 'note',
       title: 'Người Việt hay nhầm cách dùng',
       items: [
-        'Dùng hiện tại đơn cho việc **đang** làm: ~~Look! It rains.~~ → **Look! It is raining.** (việc đang diễn ra lúc nói là thì **hiện tại tiếp diễn**, học ở Ngày 9).',
+        'Dùng hiện tại đơn cho **hành động đang** diễn ra: ~~Look! It rains.~~ → **Look! It is raining.** (việc đang diễn ra lúc nói là thì **hiện tại tiếp diễn**, học ở Ngày 9).',
         'Tiếng Việt không chia động từ nên hay để động từ "trơn" cho mọi chủ ngữ: ~~My mother work in a hospital.~~ → **My mother works in a hospital.** Hãy tập thói quen **nhìn chủ ngữ trước rồi mới viết động từ**.',
+      ],
+    },
+    {
+      t: 'note',
+      title: 'Khi nào hiện tại đơn nói về NGAY LÚC NÀY?',
+      items: [
+        '**Trạng thái**, không phải hành động: **I know the answer.** — Tôi biết câu trả lời. · **I want some water.** — Tôi muốn chút nước. · **She is tired now.** — Bây giờ cô ấy mệt.',
+        '**Nói ra là đã làm luôn**: hứa, đồng ý, xin lỗi, cảm ơn… **I promise I will call you.** — Tôi hứa sẽ gọi cho bạn.',
+        '**Bình luận trận đấu trực tiếp** (chỉ cần nghe hiểu): **Nam passes to Minh, and Minh scores!** — Nam chuyền cho Minh và Minh ghi bàn!',
       ],
     },
     {
@@ -277,6 +296,7 @@ const D1_GRAMMAR: Lesson = {
       items: [
         "Sau **does / doesn't** thì động từ **quay về nguyên mẫu**: ~~He doesn't likes coffee.~~ → **He doesn't like coffee.** ~~Does she works here?~~ → **Does she work here?**",
         '**Động từ chỉ trạng thái** (know, believe, like, love, hate, want, need, understand, own) gần như luôn ở thì đơn, không thêm -ing: ~~I am knowing the answer.~~ → **I know the answer.**',
+        'Hỏi **ai / cái gì làm chủ ngữ** thì không thêm do / does: **Who teaches you?** — Ai dạy bạn? Khác với **Who do you teach?** — Bạn dạy ai?',
       ],
     },
     {
@@ -349,6 +369,18 @@ const D1_GRAMMAR: Lesson = {
         { q: 'Don\'t tell me. I ___ the answer.', options: ['know', 'am knowing', 'knows'], correct: 0, why: '**know** là động từ chỉ trạng thái → dùng thì đơn, không thêm -ing. Chủ ngữ **I** → nguyên mẫu, không -s.' },
         { q: 'The last bus ___ at 11 p.m. tonight.', options: ['leave', 'is leave', 'leaves'], correct: 2, why: 'Giờ xe chạy là **lịch trình cố định** → hiện tại đơn, dù nói về tối nay. **The last bus** = it → **leaves**. "is leave" sai vì không ghép be với động từ nguyên mẫu.' },
         { q: '— Does Minh play games? — Yes, he ___ .', options: ['plays', 'does', 'is'], correct: 1, why: 'Trả lời ngắn lặp lại **trợ động từ** của câu hỏi: Does…? → Yes, he **does**. / No, he **doesn\'t**.' },
+      ],
+    },
+    {
+      t: 'mcq',
+      id: 'd1-ngoai-le',
+      title: 'Luyện chỗ dễ nhầm — câu đơn dài, câu ra lệnh, trạng thái (5 câu)',
+      items: [
+        { q: 'Câu nào là **câu đơn** (chỉ một mệnh đề)?', options: ['Tom and Mary sing and dance.', 'Mary sings and Tom dances.', 'Mary sings when Tom dances.'], correct: 0, why: 'Tom and Mary là **một** phần chủ ngữ, sing and dance là **một** phần động từ → một mệnh đề. Hai câu kia đều có hai cặp: Mary sings + Tom dances.' },
+        { q: '___ the door, please. (nhờ người trước mặt)', options: ['Closes', 'Close', 'You closes'], correct: 1, why: 'Câu nhờ vả bắt đầu bằng **động từ nguyên mẫu**, chủ ngữ "you" được hiểu ngầm: **Close** the door, please.' },
+        { q: 'I ___ a break now.', options: ['am needing', 'needs', 'need'], correct: 2, why: '**need** là trạng thái → hiện tại đơn, dù có **now**. Chủ ngữ I → need, không -s.' },
+        { q: 'Shh! The baby ___ .', options: ['is sleeping', 'sleeps', 'sleep'], correct: 0, why: '**Shh!** cho biết em bé đang ngủ ngay lúc này. sleep là hành động đang diễn ra → **is sleeping**. (The baby sleeps = em bé ngủ, nói chung.)' },
+        { q: 'I ___ I will be on time.', options: ['am promise', 'promise', 'promises'], correct: 1, why: 'Lời hứa: nói ra là đã hứa → hiện tại đơn **I promise**. "am promise" ghép be với động từ thường nên sai.' },
       ],
     },
 

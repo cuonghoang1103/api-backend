@@ -80,7 +80,7 @@ const D15_GRAMMAR: Lesson = {
       title: "Ghi nhớ",
       items: [
         "Chỉ động từ **có tân ngữ** (transitive — ngoại động từ) mới đổi được sang bị động: grow **rice**, build **a bridge**, steal **a bike**.",
-        "Bị động KHÔNG phải là “trình độ cao hơn” chủ động. Dùng đúng chỗ thì hay; dùng tràn lan thì câu nặng nề. Writing Task 1 **quy trình** và **bản đồ** là nơi bị động **bắt buộc** gần như mọi câu.",
+        "Bị động KHÔNG phải là “trình độ cao hơn” chủ động. Dùng đúng chỗ thì hay; dùng tràn lan thì câu nặng nề. Writing Task 1 **quy trình** và **bản đồ** là nơi dùng bị động ở **phần lớn** câu; thứ gì tự thay đổi thì vẫn dùng chủ động: Water **evaporates**. (Nước bay hơi.)",
       ],
     },
 
@@ -416,7 +416,7 @@ const D15_GRAMMAR: Lesson = {
     { t: "h", text: "4e. Hiện tại hoàn thành bị động: has / have been + V3 (phần thêm)" },
     {
       t: "p",
-      text: "Thì hiện tại hoàn thành bạn sẽ học kỹ ở Tập 2, nhưng **dạng bị động** của nó xuất hiện **trong mọi bài mô tả hai bản đồ** (quá khứ → hiện tại): việc thay đổi đã xảy ra ở một lúc nào đó và **kết quả còn đến bây giờ**. Học trước một khung là đủ dùng: **has / have been + V3**.",
+      text: "Thì hiện tại hoàn thành bạn sẽ học kỹ ở Tập 2, nhưng **dạng bị động** của nó **rất hay gặp khi tả hai bản đồ** mà bản đồ sau là **hiện nay** (quá khứ → hiện tại): việc thay đổi đã xảy ra ở một lúc nào đó và **kết quả còn đến bây giờ**. Học trước một khung là đủ dùng: **has / have been + V3**. Nếu cả hai bản đồ đều là năm đã qua (1990 và 2010) thì dùng **was / were + V3**: The farm **was replaced** by a car park. (Nông trại được thay bằng một bãi đỗ xe.)",
     },
     {
       t: "patterns",
@@ -497,7 +497,7 @@ const D15_GRAMMAR: Lesson = {
     { t: "h", text: "7. Bị động trong mô tả quy trình (Writing Task 1 — Process)" },
     {
       t: "p",
-      text: "Một dạng đề Task 1 là **process diagram** (sơ đồ quy trình): hình cho các bước làm ra một sản phẩm, rồi bạn mô tả lại trong **ít nhất 150 từ**. Vì trọng tâm là **sản phẩm** chứ không phải người làm, gần như **mọi câu đều là bị động ở hiện tại đơn**. Hình dưới đây là một quy trình tự đặt để luyện.",
+      text: "Một dạng đề Task 1 là **process diagram** (sơ đồ quy trình): hình cho các bước làm ra một sản phẩm, rồi bạn mô tả lại trong **ít nhất 150 từ**. Vì trọng tâm là **sản phẩm** chứ không phải người làm, **phần lớn câu là bị động ở hiện tại đơn**. (Quy trình **tự nhiên**, như vòng tuần hoàn của nước, thì có nhiều câu chủ động hơn.) Hình dưới đây là một quy trình tự đặt để luyện.",
     },
     {
       t: "figure",
@@ -594,6 +594,7 @@ const D15_GRAMMAR: Lesson = {
         "**increase, decrease, change, open, close** vừa là nội động từ vừa là ngoại động từ: Prices **increased** (tự tăng) / Prices **were increased** by the company (công ty tăng giá).",
         "**rise** (tự tăng — không bị động) ≠ **raise** (nâng lên — có bị động): Taxes **rose**. / Taxes **were raised** by the government.",
         "**be born** thì ngược lại: **luôn** dùng dạng bị động: I **was born** in 2004.",
+        "Vài động từ **có tân ngữ** mà vẫn không đổi sang bị động: **have** (= có), **cost** (có giá), **fit** (vừa), **lack** (thiếu). ~~Two cars are had by him.~~ → **He has two cars.** — Anh ấy có hai chiếc ô tô.",
       ],
     },
 
@@ -610,7 +611,7 @@ const D15_GRAMMAR: Lesson = {
         ["~~A new road is building now.~~", "A new road **is being built** now.", "Đang được làm → **being + V3**."],
         ["~~The meeting was taken place online.~~", "The meeting **took place** online.", "take place không có bị động."],
         ["~~I was born on 2004.~~", "I was born **in** 2004.", "Năm dùng **in**; ngày dùng on (on 30 May 2004)."],
-        ["~~The tea is packed by workers.~~", "The tea **is packed**.", "Bỏ by + người làm hiển nhiên."],
+        ["The tea is packed by workers. (thừa)", "The tea **is packed**.", "Không sai ngữ pháp, nhưng người làm quá hiển nhiên thì bỏ by… cho gọn."],
       ],
     },
     {
@@ -646,6 +647,17 @@ const D15_GRAMMAR: Lesson = {
         { q: "Task 1: “The old factory ___ into a museum.” (bản đồ: trước là nhà máy, nay là bảo tàng)", options: ["has converted", "has been converted", "converted"], correct: 1, why: "Nhà máy **được** chuyển đổi, kết quả còn đến nay → **has been converted**." },
         { q: "Câu nào KHÔNG nên giữ “by…”?", options: ["The song was written by a 12-year-old girl.", "The thief was arrested by the police.", "The leaves are rolled by machine."], correct: 1, why: "**by the police** là hiển nhiên (ai khác bắt trộm?) → bỏ. by a 12-year-old girl là thông tin bất ngờ; by machine là phương tiện trong quy trình." },
         { q: "The number of visitors ___ sharply in 2020.", options: ["was fallen", "was fell", "fell"], correct: 2, why: "**fall** là nội động từ → không có bị động: **fell**." },
+      ],
+    },
+    {
+      t: "mcq",
+      id: "d15-ngoai-le",
+      title: "Luyện chỗ dễ nhầm — chủ động hay bị động? (4 câu)",
+      items: [
+        { q: "In the first stage, water ___ from the sea. (nước tự bay hơi)", options: ["is evaporate", "evaporates", "evaporating"], correct: 1, why: "Nước **tự** bay hơi, không ai làm → **chủ động**: evaporates. Quy trình tự nhiên hay dùng chủ động." },
+        { q: "After that, the bottles ___ into small pieces by a machine.", options: ["are cut", "cut", "are cutting"], correct: 0, why: "Chai lọ **được** máy cắt → bị động: **are cut**. V3 của cut vẫn là cut." },
+        { q: "This laptop ___ 900 dollars.", options: ["is cost", "is costed", "costs"], correct: 2, why: "**cost** (có giá) không dùng ở bị động: This laptop **costs**…" },
+        { q: "Between 1990 and 2010, the old factory ___ by a shopping centre.", options: ["has been replaced", "was replaced", "replaced"], correct: 1, why: "Cả hai năm đều **đã qua** → quá khứ đơn bị động: **was replaced**. has been replaced dùng khi so với **hiện nay**; replaced thiếu be." },
       ],
     },
   ],
@@ -775,7 +787,7 @@ const D15_VOCAB: Lesson = {
     { t: "h", text: "4. Động từ biến đổi — mô tả bản đồ “trước – sau” (16 từ)" },
     {
       t: "p",
-      text: "Bản đồ Task 1 hay cho **cùng một nơi ở hai năm** (2005 và nay, 1990 và 2020…). Bạn mô tả **cái gì đã thay đổi** — gần như luôn bằng **câu bị động**: cái được xây, cái bị phá, cái được chuyển thành cái khác. Ví dụ dưới đây dùng **has been + V3** (thay đổi tới nay) hoặc **was + V3** (năm cũ).",
+      text: "Bản đồ Task 1 hay cho **cùng một nơi ở hai năm** (2005 và nay, 1990 và 2020…). Bạn mô tả **cái gì đã thay đổi** — phần lớn bằng **câu bị động**: cái được xây, cái bị phá, cái được chuyển thành cái khác. Ví dụ dưới đây dùng **has been + V3** (thay đổi tới nay) hoặc **was + V3** (năm cũ).",
     },
     {
       t: "vocab",

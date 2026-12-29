@@ -125,7 +125,7 @@ const D9_GRAMMAR: Lesson = {
         ['① Đang xảy ra **ngay lúc nói**', 'Việc bắt đầu trước lúc nói một chút và chưa xong.', '**Listen!** Someone **is knocking** at the door. — Nghe kìa! Có người đang gõ cửa.'],
         ['② **Tạm thời**, quanh giai đoạn hiện nay', 'Không nhất thiết đang làm đúng giây này, nhưng đang diễn ra **trong tuần này / tháng này / dạo này**, và sẽ kết thúc.', 'I **am staying** with my aunt **this month** because my flat is being repaired. — Tháng này tôi ở nhờ nhà dì.'],
         ['③ **Xu hướng đang thay đổi**', 'Một quá trình **đang tăng / giảm / thay đổi** trong xã hội. Hay đi với **more and more, increasingly, these days, nowadays**.', '**More and more** young people **are volunteering** in their free time. — Ngày càng nhiều bạn trẻ làm tình nguyện lúc rảnh.'],
-        ['④ **Kế hoạch đã sắp xếp** cho tương lai gần (nâng cao)', 'Đã hẹn, đã đặt, đã sắp xếp xong. Luôn có **thời gian tương lai** trong câu.', 'I **am meeting** the volunteer coordinator **tomorrow morning**. — Sáng mai tôi gặp người điều phối tình nguyện viên (đã hẹn).'],
+        ['④ **Kế hoạch đã sắp xếp** cho tương lai gần (nâng cao)', 'Đã hẹn, đã đặt, đã sắp xếp xong. Trong câu thường có **thời gian tương lai**, hoặc người nghe tự hiểu: **Are you coming** to the party? (Bạn có đến bữa tiệc không?)', 'I **am meeting** the volunteer coordinator **tomorrow morning**. — Sáng mai tôi gặp người điều phối tình nguyện viên (đã hẹn).'],
       ],
     },
     {
@@ -185,7 +185,7 @@ const D9_GRAMMAR: Lesson = {
     { t: 'h', text: '3. Động từ trạng thái — không chia tiếp diễn' },
     {
       t: 'p',
-      text: '**Động từ trạng thái** (stative verbs) nói về **suy nghĩ, cảm xúc, sở hữu, giác quan** — những thứ "là như vậy" chứ không phải một **hành động** đang diễn ra. Chúng **không** dùng ở dạng -ing, kể cả khi trong câu có "now" hay "at the moment". Tiếng Việt nói "tôi **đang** cần tiền" rất tự nhiên, nhưng tiếng Anh là ~~I am needing money~~ → **I need money (now)**.',
+      text: '**Động từ trạng thái** (stative verbs) nói về **suy nghĩ, cảm xúc, sở hữu, giác quan** — những thứ "là như vậy" chứ không phải một **hành động** đang diễn ra. Chúng thường **không chia tiếp diễn** (am / is / are + V-ing), kể cả khi trong câu có "now" hay "at the moment". Tiếng Việt nói "tôi **đang** cần tiền" rất tự nhiên, nhưng tiếng Anh là ~~I am needing money~~ → **I need money (now)**.',
     },
     {
       t: 'table',
@@ -218,12 +218,13 @@ const D9_GRAMMAR: Lesson = {
         '~~I am knowing the answer.~~ → **I know** the answer. · ~~I am liking this job.~~ → **I like** this job.',
         '**"I\'m loving it"** là câu quảng cáo, cố ý phá luật cho gây chú ý — đừng dùng trong bài thi.',
         '**I am thinking…** chỉ đúng khi nghĩa là **đang cân nhắc**: I\'m thinking **of / about** taking a gap year. Nêu quan điểm thì luôn là **I think (that)…**.',
-        'Mẹo kiểm tra: thử thêm "đang **làm**" vào câu tiếng Việt. "Đang biết", "đang cần", "đang thích" nghe gượng → động từ trạng thái → không -ing.',
+        'Mẹo kiểm tra: tự hỏi "đây có phải một **việc đang làm** không?". Nấu cơm, viết thư: đúng → chia tiếp diễn được. Biết, cần, thích: không phải việc làm → hiện tại đơn. Đừng dựa vào chữ "đang" của tiếng Việt.',
+        'Riêng **feel** nói về sức khoẻ, tâm trạng thì dùng cách nào cũng được: **I feel tired.** = **I\'m feeling tired.** — Tôi thấy mệt.',
       ],
     },
     {
       t: 'rule',
-      formula: 'know / like / want / need / believe / understand / belong / seem + V(s/es) — không bao giờ + -ing',
+      formula: 'know / like / want / need / believe / understand / belong / seem + V(s/es) — không dùng am / is / are + V-ing',
       vi: 'Động từ chỉ trạng thái (nghĩ, thích, có, giác quan) dùng hiện tại đơn kể cả khi nói "bây giờ". think / have / see có thêm nghĩa hành động thì mới được -ing.',
     },
     {
@@ -576,7 +577,7 @@ const D9_GRAMMAR: Lesson = {
         'Mỗi ngày học **một nhóm**, đọc to cả cặp (go – went) chứ không đọc từng từ rời. Sau một tuần, luyện ngược: nhìn V2 nói ra V1.',
         'Ghi **câu của chính bạn** cho 10 động từ hay dùng nhất khi kể chuyện: went, had, did, made, saw, took, met, felt, got, gave.',
         '**rise → rose** và **fall → fell** là hai động từ bất quy tắc **quan trọng nhất cho Writing Task 1** (biểu đồ năm đã qua). ~~rised~~, ~~falled~~ là lỗi rất hay gặp.',
-        'Câu phủ định và câu hỏi **không cần** nhớ V2: I didn\'t **go** · Did you **buy**…? — chỉ câu khẳng định mới dùng V2.',
+        'Câu phủ định và câu hỏi **không cần** nhớ V2: I didn\'t **go** · Did you **buy**…? V2 dùng ở câu khẳng định, và ở câu hỏi có **Who / What làm chủ ngữ**: Who **took** my pen? — Ai lấy bút của tôi?',
         'Bảng đầy đủ V1 – V2 – V3 (V3 dùng cho thì hoàn thành và câu bị động) sẽ học ở các ngày sau; hôm nay chỉ cần **V2**.',
       ],
     },
@@ -824,7 +825,7 @@ const D9_GRAMMAR: Lesson = {
         '**Thiếu be** trong going to: ~~I going to buy a laptop.~~ → I **am going to** buy a laptop. Giống hiện tại tiếp diễn ở mục 1: thiếu am / is / are là sai.',
         '**Phủ định bằng don\'t**: ~~I don\'t will go.~~ → I **won\'t go** / I **will not go**. ~~I don\'t going to tell her.~~ → **I\'m not going to** tell her.',
         '**Dịch mọi chữ "sẽ" thành will**: "Cuối tuần này tôi sẽ về quê" (đã định sẵn) → **I\'m going to visit my hometown this weekend** mới tự nhiên. Nói "I will visit…" nghe như bạn **vừa mới nghĩ ra**.',
-        '**Sau when / if khi nói về tương lai, dùng hiện tại đơn**: ~~When I will finish university, I will…~~ → **When I finish** university, **I\'m going to** look for a job.',
+        '**Sau when / if khi nói về tương lai, dùng hiện tại đơn**: ~~When I will finish university, I will…~~ → **When I finish** university, **I\'m going to** look for a job. (Khác với when = **lúc nào** đứng sau know, ask, tell…: I don\'t know **when he will come**. — Tôi không biết lúc nào anh ấy đến.)',
         '"I think I won\'t…" không sai nhưng ít tự nhiên. Người bản xứ hay nói **I don\'t think I\'ll…**: I don\'t think I\'ll live abroad.',
       ],
     },
@@ -942,7 +943,7 @@ const D9_GRAMMAR: Lesson = {
     },
     {
       t: 'p',
-      text: '**c) Writing Task 1 — biểu đồ các năm đã qua.** Khi trục thời gian là các năm **đã qua** (2010, 2015, 2020), cả bài viết ở **quá khứ đơn**: The number of volunteers **rose** from 2,000 in 2010 to 5,000 in 2020. Donations **fell** slightly in 2015. Biểu đồ **không có mốc thời gian** thì dùng hiện tại đơn; các năm **tương lai** (dự báo) dùng **will** (mục 10): The number of volunteers **will reach** 8,000 in 2030.',
+      text: '**c) Writing Task 1 — biểu đồ các năm đã qua.** Khi trục thời gian là các năm **đã qua** (2010, 2015, 2020), phần tả số liệu viết ở **quá khứ đơn** (riêng câu mở bài nói về chính biểu đồ thì vẫn là hiện tại đơn: The chart **shows**…): The number of volunteers **rose** from 2,000 in 2010 to 5,000 in 2020. Donations **fell** slightly in 2015. Biểu đồ **không có mốc thời gian** thì dùng hiện tại đơn; các năm **tương lai** (dự báo) dùng **will** (mục 10): The number of volunteers **will reach** 8,000 in 2030.',
     },
     {
       t: 'p',
@@ -1040,6 +1041,17 @@ const D9_GRAMMAR: Lesson = {
         { q: 'These days, more people ___ electric motorbikes.', options: ['are buying', 'bought', 'buys'], correct: 0, why: '**These days** + xu hướng đang thay đổi → **are buying**. "buys" sai cả thì lẫn sự hoà hợp (more people là số nhiều).' },
         { q: 'The number of visitors ___ sharply in 2020.', options: ['falled', 'is falling', 'fell'], correct: 2, why: 'Năm đã qua (2020) → quá khứ đơn. **fall → fell** (bất quy tắc); ~~falled~~ không tồn tại.' },
         { q: 'When I was a child, I ___ afraid of dogs.', options: ['was', 'am', 'were'], correct: 0, why: '**When I was a child** → quá khứ; chủ ngữ **I** → **was**. "were" chỉ đi với you / we / they.' },
+      ],
+    },
+    {
+      t: 'mcq',
+      id: 'd9-ngoai-le',
+      title: 'Luyện chỗ dễ nhầm — who, when, chuyện đã hẹn (4 câu)',
+      items: [
+        { q: 'Who ___ my umbrella yesterday?', options: ['did take', 'took', 'take'], correct: 1, why: '**Who** là chủ ngữ (hỏi "ai đã lấy") → không thêm did, dùng luôn V2: **took**.' },
+        { q: 'I don\'t know when the shop ___ again. (không biết lúc nào mở lại)', options: ['will open', 'did open', 'opening'], correct: 0, why: 'when ở đây nghĩa là **lúc nào**, đứng sau "I don\'t know", nên dùng **will** được. Khác với "When the shop opens, I will go" (= khi cửa hàng mở).' },
+        { q: '— ___ to the party tonight? — Yes, see you there!', options: ['Do you come', 'Did you come', 'Are you coming'], correct: 2, why: 'Kế hoạch đã sắp xếp cho tối nay → hiện tại tiếp diễn: **Are you coming**…?' },
+        { q: 'Câu mở bài Task 1 nào đúng? (biểu đồ về năm 2015)', options: ['The chart is showing how many people volunteer in 2015.', 'The chart shows how many people volunteered in 2015.', 'The chart show how many people volunteered in 2015.'], correct: 1, why: 'Nói về chính biểu đồ → hiện tại đơn, The chart = it → **shows**. Số liệu của năm 2015 đã qua → **volunteered**.' },
       ],
     },
     {

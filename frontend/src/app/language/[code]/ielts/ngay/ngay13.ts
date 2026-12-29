@@ -35,7 +35,7 @@ const D13_GRAMMAR: Lesson = {
     { t: "h", text: "1. Modal verb là gì? Bốn luật vàng" },
     {
       t: "p",
-      text: "**Modal verb** (động từ khuyết thiếu, còn gọi là động từ tình thái) là một nhóm động từ **đặc biệt**: chúng **không tự đứng một mình** làm động từ chính, mà đứng **trước một động từ khác** để cho biết thái độ của người nói. So sánh: **I swim.** (Tôi bơi — chỉ nói sự việc) → **I can swim.** (Tôi **biết** bơi — khả năng) → **I must swim today.** (Hôm nay tôi **phải** bơi — bắt buộc) → **I might swim later.** (Lát nữa tôi **có thể** đi bơi — chưa chắc).",
+      text: "**Modal verb** (động từ khuyết thiếu, còn gọi là động từ tình thái) là một nhóm động từ **đặc biệt**: chúng **không tự đứng một mình** làm động từ chính, mà đứng **trước một động từ khác** để cho biết thái độ của người nói (trừ khi trả lời ngắn: **Yes, I can.**). So sánh: **I swim.** (Tôi bơi — chỉ nói sự việc) → **I can swim.** (Tôi **biết** bơi — khả năng) → **I must swim today.** (Hôm nay tôi **phải** bơi — bắt buộc) → **I might swim later.** (Lát nữa tôi **có thể** đi bơi — chưa chắc).",
     },
     {
       t: "sodo",
@@ -332,7 +332,7 @@ const D13_GRAMMAR: Lesson = {
       title: "Cẩn thận: must hay have to?",
       items: [
         "**must** = chính **người nói** thấy cần (I **must** study harder — tôi tự thấy phải cố hơn) hoặc **nội quy viết trang trọng** (All visitors **must** sign in).",
-        "**have to** = **bên ngoài** bắt buộc: luật, lịch trình, công việc (I **have to** start work at 7 — công ty quy định). Trong **nói hằng ngày**, have to phổ biến hơn must.",
+        "**have to** = **bên ngoài** bắt buộc: luật, lịch trình, công việc (I **have to** start work at 7 — công ty quy định). Trong **nói hằng ngày**, have to phổ biến hơn must. Ở câu khẳng định, hai từ này nhiều khi thay nhau được: I **must** go now. = I **have to** go now. — Tôi phải đi bây giờ.",
         "**must không có quá khứ**: ~~I musted~~ → **I had to** go to hospital last week.",
         "**have to chia theo chủ ngữ**: He **has to** · **Does** he **have to**…? · He **doesn't have to**… (~~He doesn't has to~~, ~~He haves to~~).",
         "Câu hỏi: **Do I have to**…? tự nhiên hơn ~~Must I…?~~ (nghe cổ và trang trọng).",
@@ -456,7 +456,7 @@ const D13_GRAMMAR: Lesson = {
       t: "sodo",
       kind: "flow",
       title: "Thang độ chắc chắn (từ thấp lên cao)",
-      caption: "Phỏng đoán ở hiện tại: modal + V (be). Trái nghĩa của must (chắc chắn đúng) là can't (chắc chắn sai) — KHÔNG phải mustn't.",
+      caption: "Phỏng đoán ở hiện tại: modal + V (be). Trái nghĩa của must (chắc chắn đúng) là can't (chắc chắn sai) — KHÔNG phải mustn't. Các số % chỉ để dễ hình dung: nhiều người dùng may và might như nhau.",
       steps: [
         { label: "**can't** + V", sub: "≈ 0% — chắc chắn KHÔNG: He can't be at home; his car isn't here." },
         { label: "**might / could** + V", sub: "≈ 30–40% — có thể, chưa chắc: She might be in the library." },

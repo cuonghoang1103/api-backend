@@ -1319,7 +1319,7 @@ const D10_SPEAKING: Lesson = {
       rows: [
         ["**Fluency & Coherence** (trôi chảy, mạch lạc)", "Đi đúng thứ tự 4 dòng của thẻ; có câu mở và câu kết; từ nối thời gian First · Then · After that · In the afternoon · in the evening.", "Câu ngắn, từ nối đơn giản; mỗi ý chưa được mở rộng (vì sao, so với trước kia)."],
         ["**Lexical Resource** (từ vựng)", "Cụm thói quen đúng collocation: set two alarms · have a quick shower · get dressed · take the bus · go jogging · go to bed.", "Toàn từ phổ thông; thêm tend to, I'm in the habit of (mục 4) hay một chi tiết riêng là lên điểm."],
-        ["**Grammatical Range & Accuracy** (ngữ pháp)", "Hiện tại đơn đúng suốt bài; trạng từ tần suất đúng chỗ (usually get up · often study · I'm always busy); cụm tần suất cuối câu hoặc đầu câu (three times a week); at + giờ.", "Phần lớn là câu đơn nối bằng and / because / so; chưa có câu phức kiểu When I get home, I… hay used to (mục 3)."],
+        ["**Grammatical Range & Accuracy** (ngữ pháp)", "Hiện tại đơn đúng suốt bài; trạng từ tần suất đúng chỗ (usually get up · often study · I'm always busy); cụm tần suất cuối câu hoặc đầu câu (three times a week); at + giờ.", "Phần lớn là câu ngắn nối bằng and / because / so; chưa có câu phức kiểu When I get home, I… hay used to (mục 3)."],
         ["**Pronunciation** (phát âm)", "Nhiều chỗ để luyện: usually /ˈjuːʒuəli/ (mục 7) · đuôi -es của classes /ˈklɑːsɪz/ · nối âm get_up, have_a.", "Điểm phát âm là của **bạn** khi đọc lại: giữ âm cuối, -s, /ʒ/."],
         ["**Trả lời đủ thẻ đề**", "① 6.30 ✓ · ② shower, breakfast, bus ✓ · ③ library, jogging, dinner ✓ · ④ evening + lý do ✓", "Mỗi dòng mới 1–3 câu: đủ 1 phút, chưa đủ 2 phút (việc của Ngày 14)."],
       ],

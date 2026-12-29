@@ -63,7 +63,7 @@ test('Ngày 1: đúng các trang như bản thiết kế', () => {
   assert.deepEqual(ngay1.map((l) => ten(l).length), [9, 7, 5, 4]);
   assert.deepEqual(ten(ngay1[0]).slice(0, 3), ['Mở đầu', 'Câu đơn là gì?', 'Luyện: viết câu đơn (5 câu)']);
   assert.equal(kieu(ngay1[2])[4], 'p canh sodo listen quiz note');
-  assert.equal(trangCuaKhoi(chiaTrang(ngay1[0].blocks!), 9), 3, 'mục 2 mở ở trang 4');
+  assert.equal(trangCuaKhoi(chiaTrang(ngay1[0].blocks!), 10), 3, 'mục 2 mở ở trang 4');
   const bt = ngay1[3].blocks!.find((b) => b.t === 'mcq') as { id: string };
   assert.equal(trangCuaBaiTap(chiaTrang(ngay1[3].blocks!), bt.id), 2);
   assert.match(demBenTrong(ngay1[1].blocks!, 2), /^2 video, 38 từ, 1 bảng, 2 bài luyện$/);

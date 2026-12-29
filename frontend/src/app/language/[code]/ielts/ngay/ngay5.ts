@@ -71,7 +71,7 @@ const D5_GRAMMAR: Lesson = {
       t: 'note',
       title: 'Ghi nhớ',
       items: [
-        'Một danh từ đếm được **số ít** không bao giờ đứng trơ trọi: phải có **a / an / the / my / this / one…** phía trước. ~~I have laptop.~~ → **I have a laptop.**',
+        'Một danh từ đếm được **số ít** không đứng trơ trọi: phải có **a / an / the / my / this / one…** phía trước. ~~I have laptop.~~ → **I have a laptop.** Ngoại lệ là vài cụm cố định: go to **school** (đi học), by **bus** (bằng xe buýt) — xem mục 7.',
         'Danh từ không đếm được **không đi với a/an** và **không thêm -s**: ~~an information~~, ~~informations~~ → **information**, **some information**.',
         '**some, a lot of, lots of, the, no, any** dùng được cho **cả hai** loại: **some emails / some money**.',
       ],
@@ -104,7 +104,7 @@ const D5_GRAMMAR: Lesson = {
       t: 'table',
       head: ['Câu hỏi', 'Nếu "có"', 'Ví dụ'],
       rows: [
-        ['1. Có đếm "một, hai, ba" **thẳng** được không, không cần "cái / chai / mẩu"?', '→ đếm được', 'one meeting, two meetings ✅ · ~~two rices~~ ❌ (phải nói two bowls of rice)'],
+        ['1. Có đếm "một, hai, ba" **thẳng** được không, không cần thêm "chai / bát / mẩu"?', '→ đếm được', 'one meeting, two meetings ✅ · ~~two rices~~ ❌ (phải nói two bowls of rice)'],
         ['2. Nó là **chất / khối** (nước, gạo, cát, không khí) hay **ý niệm trừu tượng** (lời khuyên, kiến thức, hạnh phúc)?', '→ thường không đếm được', 'water, air, knowledge, happiness, freedom'],
         ['3. Nó là **tên gọi chung** cho cả một nhóm đồ vật khác nhau?', '→ thường không đếm được', '**furniture** (gồm bàn, ghế, tủ…), **equipment** (máy tính, máy in…), **luggage** (vali, túi…)'],
       ],
@@ -143,7 +143,7 @@ const D5_GRAMMAR: Lesson = {
       title: 'Mẹo nhớ: thử "một, hai, ba"',
       items: [
         'Đặt **two** trước từ đó. Nghe hợp lý (**two meetings, two ideas**) → đếm được. Phải chen thêm "cốc / mẩu / lời" (*two ~~waters~~ → two **glasses of** water*) → không đếm được.',
-        'Tiếng Việt cũng phải thêm từ đơn vị trước chính những danh từ đó: "hai **lời** khuyên", "một **mẩu** tin", "ba **món** đồ đạc" → gần như chắc chắn là **không đếm được** trong tiếng Anh.',
+        'Đừng đoán theo tiếng Việt, vì tiếng Việt thêm từ đơn vị cho cả hai loại: "hai **cái** bàn" → **two tables** (đếm được), nhưng "hai **lời** khuyên" → **two pieces of advice** (không đếm được). Vài từ cần thuộc lòng: advice, news, information, furniture, equipment.',
       ],
     },
     {
@@ -618,7 +618,7 @@ const D5_GRAMMAR: Lesson = {
       t: 'table',
       head: ['Sai', 'Đúng', 'Vì sao'],
       rows: [
-        ['~~Technologies has changed how we work.~~', '**Technology has** changed how we work.', '"technology" (công nghệ nói chung) không đếm được → không -s, động từ số ít.'],
+        ['~~Technologies has changed how we work.~~', '**Technology has** changed how we work.', '"technology" (công nghệ nói chung) không đếm được → không -s, động từ số ít. (Nói về vài công nghệ cụ thể thì có -s: **new technologies** — những công nghệ mới.)'],
         ['~~Remote work causes much problems.~~', 'Remote work causes **many problems**.', '"problems" đếm được, số nhiều → many.'],
         ['~~Employees need more trainings.~~', 'Employees need more **training**.', '"training" không đếm được.'],
       ],

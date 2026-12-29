@@ -51,7 +51,7 @@ export const TRA_25: Block[] = [
     t: "patterns",
     rows: [
       { formula: "S + is / are + V3", vi: "Mỗi bước một mệnh đề đủ — không chép cụm danh từ của sơ đồ.", examples: [{ en: "The bottles are then washed in hot water.", vi: "Chai sau đó được rửa bằng nước nóng." }] },
-      { formula: "After / Before / Once + being + V3, S + is / are + V3", vi: "Rút gọn bị động — tránh chủ ngữ treo.", examples: [{ en: "After being stretched, the threads are cut into short fibres.", vi: "Sau khi được kéo giãn, sợi được cắt thành xơ ngắn." }] },
+      { formula: "After / Before + being + V3 · Once + V3, S + is / are + V3", vi: "Rút gọn bị động — nói rõ vật bị tác động.", examples: [{ en: "After being stretched, the threads are cut into short fibres.", vi: "Sau khi được kéo giãn, sợi được cắt thành xơ ngắn." }] },
       { formula: "Having been + V3, S + V", vi: "Phân từ hoàn thành bị động.", examples: [{ en: "Having been collected from bins, the bottles arrive in bales.", vi: "Sau khi được thu gom, chai đến nhà máy theo kiện." }] },
     ],
   },

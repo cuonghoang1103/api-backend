@@ -916,7 +916,7 @@ const T3D6_NOI: Lesson = {
       title: "Người Việt hay sai khi nói nguyên nhân",
       items: [
         "**because of + mệnh đề**: ~~because of they are busy~~ → **because** they are busy / **because of** their busy lives.",
-        "**The reason is because…**: thừa. → **The reason is that**…",
+        "**The reason is because…**: văn nói vẫn hay gặp. Bài viết trang trọng nên dùng **The reason is that**… (Many people drive. The reason **is that** buses are slow. — Nhiều người lái xe. Lý do là xe buýt chậm.)",
         "**due to + mệnh đề**: ~~due to the price is high~~ → **due to** the high price.",
         "Mở đầu mọi câu trả lời bằng **Because…**: nghe cụt. Mở bằng **I think it's mainly because…** hoặc khung báo trước.",
         "Lặp **because** 4–5 lần trong một câu trả lời — giám khảo nghe là lỗi LR. Luân phiên ít nhất **ba** cụm khác nhau.",
@@ -1134,7 +1134,7 @@ const T3D6_NOI: Lesson = {
       title: "Chọn câu trả lời / cách nói đúng (6 câu)",
       items: [
         { q: "1. Giám khảo: “Why do you think people move to big cities?” — Câu mở nào hợp band 6 nhất?", options: ["A Because I like big cities.", "B Yes, I think so.", "C I think there are a couple of reasons. The main one is probably work.", "D Big cities are very big."], correct: 2, why: "C báo trước + nêu lý do chung về **people**. A nói về **I**; B trả lời sai loại câu hỏi." },
-        { q: "2. Câu nào ĐÚNG ngữ pháp?", options: ["A People don't vote because of they are busy.", "B People don't vote because of a lack of trust.", "C The reason is because they are busy.", "D Due to they are busy, people don't vote."], correct: 1, why: "because of + **danh từ**. A, D: because of / due to + mệnh đề là sai; C thừa because (→ The reason is **that**)." },
+        { q: "2. Câu nào ĐÚNG ngữ pháp?", options: ["A People don't vote because of they are busy.", "B People don't vote because of a lack of trust.", "C The reason is because of they are busy.", "D Due to they are busy, people don't vote."], correct: 1, why: "because of + **danh từ**. A, C, D: because of / due to + mệnh đề là sai (→ The reason is **that** they are busy)." },
         { q: "3. Hỏi: “Why do some people prefer private schools?” — Trục chia nhóm nào hợp nhất?", options: ["A Thu nhập: better-off families ↔ families on low incomes", "B Thời tiết: mùa hè ↔ mùa đông", "C Màu sắc yêu thích", "D Giới tính của giáo viên"], correct: 0, why: "Trường tư gắn với **khả năng chi trả** → trục thu nhập." },
         { q: "4. Sau khi nêu lý do 1, câu nào là VÍ DỤ tốt?", options: ["A And that's it.", "B I don't know more.", "C It is very important.", "D In my city, for instance, a metro ticket now costs twice as much as five years ago."], correct: 3, why: "Ví dụ = tình huống **cụ thể** (nơi chốn, con số, thời gian)." },
         { q: "5. Góc nhìn nào đang được dùng: “People tend to feel that one vote won't change anything.”", options: ["A Kinh tế", "B Tâm lý", "C Công nghệ", "D Thực tế – tiện lợi"], correct: 1, why: "“feel that…” — cảm nhận, niềm tin → góc **tâm lý**." },

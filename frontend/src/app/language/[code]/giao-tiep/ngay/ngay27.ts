@@ -491,7 +491,7 @@ export const NGAY_27: Lesson[] = [
         title: 'Người Việt hay nói sai — 9 lỗi thật khi kể chuyện và đùa',
         items: [
           '~~I had gone to Hà Giang last year.~~ → **I went to Hà Giang last year.** Quá khứ hoàn thành chỉ dùng khi có **mốc quá khứ thứ hai**. Dùng had ở mọi câu nghe như đang làm bài tập ngữ pháp.',
-          '~~When I came out, the bus already left.~~ → **…the bus had already left.** Có "already" ở quá khứ, tới trước một mốc, thì cần had.',
+          '~~When I came out, the bus already left.~~ → **…the bus had already left.** Việc xong trước một mốc quá khứ thì dùng had cho chắc. Người Mỹ nói nhanh đôi khi vẫn bỏ had (the bus already left).',
           '~~I lost my phone, but I found it. So, last October…~~ → mở bằng câu móc: **You will not believe what happened on my trip.** Kể kết thúc trước là giết câu chuyện.',
           '~~I very laughed.~~ → **I couldn\'t stop laughing.** / **I was in stitches.** "very" không đi trước động từ.',
           '~~You are joking me?~~ → **Are you kidding me?** / **You\'re joking!** "joke" không có tân ngữ chỉ người kiểu này.',

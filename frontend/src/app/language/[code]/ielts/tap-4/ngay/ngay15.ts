@@ -201,7 +201,7 @@ export const NGAY_15: Lesson[] = [
         items: [
           "~~Stress results from poor health.~~ khi muốn nói “căng thẳng dẫn đến sức khoẻ kém” → Stress **results in** poor health. (**in** = ra kết quả; **from** = từ nguyên nhân)",
           "~~lead to increase~~ / ~~contribute to reduce~~ → sau **to** ở đây là giới từ: lead **to an increase** / contribute **to reducing**.",
-          "~~The reason is because…~~ / ~~The reason of…~~ → **The reason for** N **is that** S + V.",
+          "~~The reason of…~~ → **The reason for** N **is that** S + V. (“The reason is because…” hợp văn nói, bài viết nên dùng **that**.)",
           "~~be attributed by~~ → be attributed **to**. ~~cause to~~ N → **cause** N (không giới từ); **cause** sb **to** V.",
           "**affect** (động từ) ≠ **effect** (danh từ): have an **effect on** N. ~~It effects on children.~~",
         ],
@@ -605,7 +605,7 @@ export const NGAY_15: Lesson[] = [
         t: "note",
         title: "⚠️ Lỗi hay gặp khi nói nhân quả",
         items: [
-          "~~The reason is because of…~~ → **The reason is that…** / **It's because…**",
+          "“The reason is because of…” nghe vòng, dù khi nói vẫn có người dùng → gọn hơn: **The reason is that…** / **It's because…**",
           "~~It makes people to move.~~ → It **makes** people **move**. · It **causes / leads** people **to move**.",
           "~~It effects to young people.~~ → It **affects** young people. / It **has an effect on** young people.",
           "Lạm dụng **because… because… because…** trong một hơi. Đổi: because → so → which means → that's why.",
@@ -713,7 +713,7 @@ export const NGAY_15: Lesson[] = [
       {
         t: "mcq", id: "t4d15-noi-chon", title: "Chọn câu nói tự nhiên và đúng nhất (4 câu)",
         items: [
-          { q: "Mở câu trả lời cho “Why do people eat out more nowadays?”", options: ["Hence the phenomenon is attributable to convenience.", "There are many reasons. First, …; second, …; third, …", "I'd say it largely comes down to convenience.", "The reason is because of convenient."], correct: 2, why: "C: cụm văn nói, chọn một nguyên nhân để phát triển. A là văn viết; B báo trước một danh sách; D sai ngữ pháp." },
+          { q: "Mở câu trả lời cho “Why do people eat out more nowadays?”", options: ["Hence the phenomenon is attributable to convenience.", "There are many reasons. First, …; second, …; third, …", "I'd say it largely comes down to convenience.", "The reason is because of convenient."], correct: 2, why: "C: cụm văn nói, chọn một nguyên nhân để phát triển. A là văn viết; B báo trước một danh sách; D sai vì sau because of phải là danh từ (convenience), không phải tính từ." },
           { q: "Câu nào nối mắt xích thứ hai đúng?", options: ["…, which in turn makes it harder for small shops to survive.", "…, thereby it makes harder for small shops.", "…, in turn which makes small shops harder survive.", "…, that in turn make small shops to survive harder."], correct: 0, why: "**, which in turn + V(s)**. B: thereby + V-ing và là văn viết; C, D sai trật tự / sai dạng động từ." },
           { q: "Chỗ ngắt nào đúng?", options: ["The main | reason I think is | cost.", "The main reason, | I think, | is cost.", "The | main reason I | think is cost.", "The main reason I think | is | cost."], correct: 1, why: "Cụm chêm **I think** có ngắt hai bên; không ngắt giữa cụm danh từ the main reason." },
           { q: "Câu nào xếp hạng hai nguyên nhân tốt nhất?", options: ["It is because of money and also because of fashion and also friends.", "Money. Fashion. Friends.", "Firstly money, secondly fashion.", "Partly it's fashion, but more than anything it's the price."], correct: 3, why: "**Partly it's…, but more than anything it's…** cho biết cái nào nặng hơn, ý chính rơi vào cuối câu." },

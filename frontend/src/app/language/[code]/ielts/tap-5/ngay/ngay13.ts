@@ -37,7 +37,7 @@ export const NGAY_13: Lesson[] = [
           "Mỗi cấu trúc có MỘT việc: **câu chẻ** sửa một cách nhìn sai · **đảo ngữ** đẩy luận điểm mạnh nhất · **nhượng bộ** thừa nhận rồi vượt qua · **this + danh từ tóm tắt** nối câu thay từ nối.",
           "Liều cho một bài 280–300 từ: ==1 câu chẻ · 0–1 đảo ngữ · 2 nhượng bộ · 5–8 mối liên kết ngầm · không quá 4 từ nối lộ==.",
           "Giám khảo đọc thấy ba đảo ngữ trong một bài là biết bạn học thuộc mẫu. Một đảo ngữ đúng chỗ đáng giá hơn ba cái rải đều.",
-          "Sáu lỗi hình thức cần triệt: quên đảo sau Only when… · đảo cả khi Only bổ nghĩa chủ ngữ · the reason is because · Although… but · albeit + mệnh đề · this không có danh từ.",
+          "Sáu lỗi hình thức cần triệt: quên đảo sau Only when… · đảo cả khi Only bổ nghĩa chủ ngữ · viết “the reason is because” (chỉ hợp văn nói) · Although… but · albeit + mệnh đề · this không có danh từ.",
         ],
       },
 
@@ -117,7 +117,7 @@ export const NGAY_13: Lesson[] = [
         t: "note",
         title: "⚠️ Cẩn thận — bốn lỗi câu chẻ còn sót ở band 7",
         items: [
-          "~~The reason is because they lack funding.~~ → The reason is **that** they lack funding.",
+          "The reason is because they lack funding (nghe được khi nói) → bài viết trang trọng: The reason is **that** they lack funding.",
           "~~What the country needs are more nurses.~~ Văn viết cẩn thận: What… **is** more nurses (mệnh đề What là chủ ngữ số ít). Dùng are sẽ không bị coi là lỗi nặng, nhưng is luôn an toàn.",
           "~~It is undeniable that technology is important.~~ Đây không phải câu chẻ mà là câu rỗng: không nhấn gì, không đối chiếu gì. Bỏ.",
           "~~It is the government who should to act.~~ → It is the government **that / who should act**. Sau that là mệnh đề bình thường, động từ chia theo phần được nhấn: It is the **parents** who **are** responsible.",
@@ -339,7 +339,7 @@ export const NGAY_13: Lesson[] = [
         rows: [
           ["Quên đảo sau Only + mệnh đề", "~~Only if fares fall people will leave their cars.~~", "Only if fares fall **will people** leave their cars.", "tìm Only đầu câu → nhìn mệnh đề chính"],
           ["Đảo khi Only bổ nghĩa chủ ngữ", "~~Only can the state afford this.~~", "Only **the state can** afford this.", "sau Only là danh từ chủ ngữ → không đảo"],
-          ["the reason… is because", "~~The reason is because costs rose.~~", "The reason is **that** costs rose.", "tìm reason → nhìn chữ sau is"],
+          ["the reason… is because (kém trang trọng)", "The reason is because costs rose. (văn nói)", "The reason is **that** costs rose.", "tìm reason → nhìn chữ sau is"],
           ["Although… but", "~~Although it helps, but it is costly.~~", "Although it helps, it is costly.", "tìm although → xoá but"],
           ["albeit / despite + mệnh đề", "~~albeit it was late~~ · ~~despite it was late~~", "albeit **late** · despite **being** late", "sau albeit / despite không có S + V"],
           ["this trần / former–latter xa", "~~This shows…~~ (ba ý phía trước)", "**This pattern** shows…", "mỗi this đầu câu phải có danh từ"],

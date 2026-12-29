@@ -66,7 +66,7 @@
     },
     {
       "ai": "T",
-      "t": "I honestly didn't notice you were in shot. It's a clip about the lighthouse.",
+      "t": "I honestly didn't notice you were in the shot. It's a clip about the lighthouse.",
       "v": "Thật lòng là tớ không để ý cậu lọt vào khung hình. Đoạn đó quay về ngọn hải đăng mà."
     },
     {
@@ -184,7 +184,7 @@
     },
     {
       "ai": "T",
-      "t": "Your mum loved that one. She shared it with half of Perth.",
+      "t": "Your mom loved that one. She shared it with half of Perth.",
       "v": "Mẹ cậu thích video đó lắm mà. Bác ấy chia sẻ cho nửa thành phố Perth luôn."
     },
     {
@@ -382,10 +382,10 @@
       "vd": "She gets a migraine when she's tired."
     },
     {
-      "chu": "in shot",
-      "doc": "/ɪn ʃɒt/",
+      "chu": "in the shot",
+      "doc": "/ɪn ðə ʃɒt/",
       "nghia": "lọt vào khung hình",
-      "vd": "Is my hand in shot?"
+      "vd": "Is my hand in the shot?"
     },
     {
       "chu": "lighthouse",

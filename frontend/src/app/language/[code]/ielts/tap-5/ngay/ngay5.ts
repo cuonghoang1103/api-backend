@@ -286,7 +286,7 @@ export const NGAY_5: Lesson[] = [
         t: "note",
         title: "⚠️ Bốn lỗi danh ngữ của người Việt",
         items: [
-          "~~The reason is because wages are low.~~ → The reason is **that** wages are low.",
+          "The reason is because wages are low (chỉ hợp văn nói) → bài viết: The reason is **that** wages are low.",
           "~~Nobody knows why did the project fail.~~ → Nobody knows why the project **failed**. (trật tự câu kể)",
           "~~Despite that funding has doubled…~~ → **Despite the fact that** funding has doubled… / **Although** funding has doubled…",
           "~~What the residents want are more buses.~~ → What the residents want **is** more buses. (What-clause làm chủ ngữ → số ít là chuẩn an toàn; “are” trước bổ ngữ số nhiều có gặp trong văn nói, nhưng trong bài thi dùng **is**)",

@@ -247,7 +247,7 @@
       "ai": "S",
       "t": "「料理の準備があるから、木曜までに人数を教えてくれると助かる」って言えばいいんじゃない？そうすれば、相手も断りやすいでしょう。",
       "doc": "「りょうりのじゅんびがあるから、もくようまでににんずうをおしえてくれるとたすかる」っていえばいいんじゃない？そうすれば、あいてもことわりやすいでしょう。",
-      "v": "Em cứ nói \"tớ còn phải chuẩn bị đồ ăn, báo tớ số người trước thứ Năm thì tốt quá\". Vậy thì người ta cũng dễ từ chối."
+      "v": "Em cứ nói \"tớ còn phải chuẩn bị đồ ăn, báo tớ số người chậm nhất là thứ Năm thì tốt quá\". Vậy thì người ta cũng dễ từ chối."
     },
     {
       "ai": "M",
@@ -340,7 +340,7 @@
       "ai": "M",
       "t": "では、来月もう一回やりますから、木曜日までに返事をください。",
       "doc": "では、らいげつもういっかいやりますから、もくようびまでにへんじをください。",
-      "v": "Vậy tháng sau em làm lại một lần nữa, chị trả lời em trước thứ Năm nhé."
+      "v": "Vậy tháng sau em làm lại một lần nữa, chậm nhất là thứ Năm chị trả lời em nhé."
     },
     {
       "ai": "S",

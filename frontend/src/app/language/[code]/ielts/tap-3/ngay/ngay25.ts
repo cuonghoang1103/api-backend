@@ -408,7 +408,7 @@ export const NGAY_25: Lesson[] = [
         title: "⚠️ Hay nhầm: in hay of sau từ chỉ tăng – giảm",
         items: [
           "**in** + thứ thay đổi: an increase **in** prices. · **of** + con số thay đổi: an increase **of** 20%. Ghép cả hai: an increase **of** 20% **in** prices.",
-          "~~the reason of~~ → the reason **for** · ~~a solution for~~ (hay gặp nhưng kém chuẩn) → a solution **to** · ~~the effect to~~ → the effect **on** · ~~demand of~~ → demand **for**.",
+          "~~the reason of~~ → the reason **for** · a solution for a problem (hay gặp nhưng kém chuẩn) → a solution **to** a problem · ~~the effect to~~ → the effect **on** · ~~demand of~~ → demand **for**.",
           "Động từ KHÔNG giới từ, danh từ CÓ: discuss a problem → a discussion **about / of** a problem · lack money → a lack **of** money · influence children → an influence **on** children.",
         ],
       },

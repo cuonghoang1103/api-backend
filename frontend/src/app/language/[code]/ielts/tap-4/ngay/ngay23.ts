@@ -69,7 +69,7 @@ export const NGAY_23: Lesson[] = [
         t: "note",
         title: "⚠️ Sáu lỗi người Việt hay sai khi nói câu phức",
         items: [
-          "~~The reason is because…~~ → **The reason is that…** (hoặc chỉ nói: It's because…). reason + because là thừa.",
+          "“The reason is because…” → nên viết **The reason is that…** (hoặc chỉ nói: It's because…). Khi nói thì cách đầu vẫn hay gặp; trong bài viết, reason + because bị coi là thừa.",
           "~~…, which it means…~~ / ~~…, that means…~~ (nối bằng dấu phẩy) → **…, which means…** — which đã là chủ ngữ, không thêm it.",
           "~~What I like is cook.~~ → What I like **is cooking** / What I'd like **is to cook** more often. Sau is cần danh từ, V-ing, to V hoặc mệnh đề.",
           "~~What worries me are that…~~ → What… **is** that… — mệnh đề What tính là số ít.",

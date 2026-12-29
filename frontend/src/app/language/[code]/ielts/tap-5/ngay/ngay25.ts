@@ -233,7 +233,7 @@ export const NGAY_25: Lesson[] = [
         rows: [
           ["① Câu không có động từ (chép nguyên chữ của sơ đồ)", "~~Then washing in hot water.~~", "The bottles are then washed in hot water.", "mỗi bước một mệnh đề đủ S + be + V3"],
           ["② Bị động thiếu be / sai V3", "~~The bottles washed.~~ · ~~The fibres are spinned.~~", "The bottles are washed. · The fibres are **spun**.", "thuộc V3 bất quy tắc của quy trình (bảng dưới)"],
-          ["③ Chủ ngữ treo khi rút gọn", "~~After stretching, the threads are cut.~~ (sợi tự kéo?)", "**After being stretched**, the threads are cut.", "rút gọn bị động: after / before / once + being V3"],
+          ["③ Rút gọn chưa rõ ai làm", "~~After stretched, the threads are cut.~~ (thiếu being) · After stretching, the threads are cut. (văn kỹ thuật vẫn gặp, nhưng đọc dễ thành sợi tự kéo)", "**After being stretched**, the threads are cut.", "bài thi nên viết rõ bị động: after / before + being V3 · once + V3"],
           ["④ Phân từ hoàn thành sai thể", "~~Having collected from bins, the bottles arrive in bales.~~", "**Having been collected** from bins, the bottles arrive in bales.", "vật chịu tác động ⇒ having been V3"],
           ["⑤ Thì lẫn lộn", "~~The flakes were dried and melted.~~", "The flakes **are** dried and melted.", "quy trình lặp lại ⇒ hiện tại đơn từ đầu đến cuối"],
           ["⑥ Chuỗi then… then… after that…", "~~Then… Then… After that… Then…~~", "before being shredded · once dried · which are then spun · In the final step of this stage", "mỗi bài tối đa 2 lần then; còn lại để CẤU TRÚC dẫn trình tự"],
@@ -251,12 +251,12 @@ export const NGAY_25: Lesson[] = [
           ["dry", "**dried** (chính tả: dried, drying)", "cut / put / spread", "**cut / put / spread** (không đổi)"],
         ],
       },
-      { t: "rule", formula: "mỗi bước: S + is / are + V3   ·   after / before / once + being + V3   ·   having been + V3   ·   …, which are then + V3", vi: "Vật liệu không tự làm gì cả — mọi động từ rút gọn trong process phải ở dạng bị động." },
+      { t: "rule", formula: "mỗi bước: S + is / are + V3   ·   after / before + being + V3 · once + V3   ·   having been + V3   ·   …, which are then + V3", vi: "Vật liệu bị người ta tác động ⇒ động từ rút gọn nên ở dạng bị động. Vật tự khô, tự nguội thì chủ động vẫn đúng: After cooling, the bricks are stacked. (Sau khi nguội, gạch được xếp lại.)" },
       {
         t: "mcq", id: "t5d25-process", title: "Process — chọn câu đúng (6 câu)",
         items: [
           { q: "1. Câu nào đúng?", options: ["Then sorting by colour.", "The bottles are then sorted by colour.", "The bottles then sorted by colour."], correct: 1, why: "Cần S + be + V3 đủ. Phương án 1 thiếu động từ chia; phương án 3 thiếu be (đọc thành “chai tự phân loại”)." },
-          { q: "2. ___, the threads are cut into short fibres.", options: ["After stretching", "After being stretched", "After stretched"], correct: 1, why: "Sợi bị kéo ⇒ after being V3. After stretching = sợi tự kéo (chủ ngữ treo)." },
+          { q: "2. ___, the threads are cut into short fibres.", options: ["After stretch", "After being stretched", "After stretched"], correct: 1, why: "Sợi bị kéo ⇒ after being V3. Sau after không đặt V nguyên mẫu hay V3 trần. (Văn kỹ thuật có viết After stretching, nhưng being stretched rõ hơn.)" },
           { q: "3. The yarn is ___ into fabric.", options: ["knitted", "knit up", "knitting"], correct: 0, why: "Bị động: is knitted." },
           { q: "4. ___ from recycling bins, the bottles arrive at the plant in bales.", options: ["Having collected", "Having been collected", "Being collecting"], correct: 1, why: "Phân từ hoàn thành bị động: having been V3." },
           { q: "5. The fibres are ___ into yarn.", options: ["spinned", "spun", "spin"], correct: 1, why: "spin – spun – spun." },
@@ -315,7 +315,7 @@ export const NGAY_25: Lesson[] = [
       {
         t: "note", title: "Đoạn A — used cooking oil into biodiesel (process, 6 lỗi)",
         items: [
-          "Used cooking oil is first collected from restaurants and deliver to a processing plant in sealed drums. Then filtering to remove food particles. After filtering, the oil is heated to 60°C so that any water evaporates, and it is then mixed by methanol and a catalyst in a large reactor. Having left to settle for eight hours, the mixture separates into two layers, with biodiesel on top and glycerine at the bottom. The glycerine are drained off and sold, while the biodiesel is washed, dried and stored in tanks.",
+          "Used cooking oil is first collected from restaurants and deliver to a processing plant in sealed drums. Then filtering to remove food particles. After filtered, the oil is heated to 60°C so that any water evaporates, and it is then mixed by methanol and a catalyst in a large reactor. Having left to settle for eight hours, the mixture separates into two layers, with biodiesel on top and glycerine at the bottom. The glycerine are drained off and sold, while the biodiesel is washed, dried and stored in tanks.",
         ],
       },
       {
@@ -330,7 +330,7 @@ export const NGAY_25: Lesson[] = [
         items: [
           { q: "A1. …collected from restaurants and [deliver] to a processing plant", answers: ["delivered"], hint: "bị động song song với is collected: (is) delivered." },
           { q: "A2. [Then filtering] to remove food particles.", answers: ["It is then filtered", "The oil is then filtered", "Then it is filtered", "Then the oil is filtered"], hint: "Câu cần S + be + V3 — lỗi ① mục 5." },
-          { q: "A3. [After filtering], the oil is heated to 60°C", answers: ["After being filtered", "Once filtered", "After it has been filtered", "Once it has been filtered"], hint: "Dầu bị lọc ⇒ after being V3 — lỗi ③ mục 5." },
+          { q: "A3. [After filtered], the oil is heated to 60°C", answers: ["After being filtered", "Once filtered", "After it has been filtered", "Once it has been filtered", "After it is filtered", "Once it is filtered", "After filtering"], hint: "Dầu bị lọc ⇒ after being V3 — lỗi ③ mục 5. (After filtering được chấp nhận, nhưng kém rõ.)" },
           { q: "A4. it is then mixed [by] methanol and a catalyst", answers: ["with"], hint: "mixed WITH." },
           { q: "A5. [Having left] to settle for eight hours, the mixture separates", answers: ["Having been left"], hint: "Hỗn hợp bị để yên ⇒ having been V3 — lỗi ④." },
           { q: "A6. The glycerine [are] drained off and sold", answers: ["is"], hint: "glycerine không đếm được ⇒ is." },
@@ -361,7 +361,7 @@ export const NGAY_25: Lesson[] = [
           { q: "2.", options: ["About £400 were spent on the machine.", "About £400 was spent on the machine.", "About £400 have been spent on the machine."], correct: 1, why: "Một số tiền = một lượng ⇒ was." },
           { q: "3.", options: ["Whether such objects belong to a nation are disputed.", "Whether such objects belong to a nation is disputed.", "Whether such objects belong to a nation, are disputed."], correct: 1, why: "Mệnh đề Whether làm chủ ngữ ⇒ is; không có phẩy giữa chủ ngữ và động từ." },
           { q: "4.", options: ["Although the plan is costly, but it is fair.", "Although the plan is costly, it is fair.", "The plan is costly, although but it is fair."], correct: 1, why: "Một liên từ cho một cặp mệnh đề." },
-          { q: "5.", options: ["After being dried, the flakes are melted.", "After drying, the flakes are melted.", "After dried, the flakes are melted."], correct: 0, why: "Vật chịu tác động ⇒ after being V3. After drying ở đây là chủ ngữ treo (mảnh nhựa tự sấy)." },
+          { q: "5.", options: ["After being dried, the flakes are melted.", "After dry, the flakes are melted.", "After dried, the flakes are melted."], correct: 0, why: "Vật chịu tác động ⇒ after being V3. Sau after không đặt dry hay dried trần. (After drying cũng dùng được: mảnh nhựa có thể tự khô.)" },
           { q: "6.", options: ["Museums are responsible of their collections.", "Museums are responsible for their collections.", "Museums are responsible about their collections."], correct: 1, why: "responsible FOR — lỗi cố ý thứ tư của Đề 11." },
         ],
       },
@@ -1120,7 +1120,7 @@ export const NGAY_25: Lesson[] = [
         items: [
           { q: "1. The beans [roasted] at 220°C for twelve minutes.", answers: ["are roasted"], hint: "Bị động hiện tại đơn: are + V3." },
           { q: "2. The coffee is then [grinded] into a fine powder.", answers: ["ground"], hint: "grind – ground – ground." },
-          { q: "3. [After cooling], the bricks are stacked on pallets.", answers: ["After being cooled", "Once cooled", "After they have been cooled", "Once they have been cooled"], hint: "Gạch bị làm nguội ⇒ after being V3 (tránh chủ ngữ treo)." },
+          { q: "3. [After cooled], the bricks are stacked on pallets.", answers: ["After being cooled", "Once cooled", "After they have been cooled", "Once they have been cooled", "After cooling", "After they have cooled", "Once they have cooled"], hint: "Gạch được làm nguội ⇒ after being cooled; gạch tự nguội ⇒ after cooling. After + V3 trần là sai." },
           { q: "4. [Having weighed], the parcels are loaded onto lorries.", answers: ["Having been weighed"], hint: "Bưu kiện bị cân ⇒ having been V3." },
           { q: "5. The wool is washed and dried before it [spun] into yarn.", answers: ["is spun"], hint: "Mệnh đề bị động sau before: it is spun." },
         ],

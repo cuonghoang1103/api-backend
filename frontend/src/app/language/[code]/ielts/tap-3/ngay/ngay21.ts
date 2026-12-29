@@ -486,7 +486,7 @@ export const NGAY_21: Lesson[] = [
           "~~Pollution causes to many diseases.~~ ⇒ cause + tân ngữ trực tiếp, KHÔNG có to: Pollution **causes** many diseases. (cause + O + **to V**: The delay caused us **to miss** the train.)",
           "~~The accident was resulted from…~~ / ~~is led to~~ ⇒ result from / in và lead to KHÔNG có bị động kiểu này. The accident **resulted from** careless driving.",
           "~~affect on~~ ⇒ động từ **affect** + O (không giới từ); danh từ **effect / impact on**. It **affects** wildlife = It has an **effect on** wildlife.",
-          "~~The reason is because…~~ / ~~The reason of~~ ⇒ The reason **for** this **is that**…",
+          "~~The reason of~~ ⇒ The reason **for** this **is that**… (“The reason is because…” hợp văn nói; bài viết nên dùng **that**.)",
           "**contribute to** = góp phần (một trong nhiều nguyên nhân) — an toàn hơn cause khi bạn không chắc đó là nguyên nhân duy nhất. Dùng nó là có “mức độ”, đúng tinh thần band 6.",
         ],
       },

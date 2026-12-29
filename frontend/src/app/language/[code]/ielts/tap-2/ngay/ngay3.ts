@@ -259,7 +259,7 @@ const T2D3_GRAMMAR: Lesson = {
         '~~depend in~~ / ~~depend of~~ → **depend on** ("phụ thuộc **vào**" — dịch "vào" thành in là sai).',
         '~~discuss about~~ → **discuss** sth (không giới từ). Nhưng **a discussion about** sth (danh từ có about).',
         '~~married with~~ → **married to** sb. ~~different with~~ → **different from**.',
-        '~~the impact to~~ → **the impact on**. ~~the reason of~~ → **the reason for**. ~~the solution for~~ → **the solution to**.',
+        '~~the impact to~~ → **the impact on**. ~~the reason of~~ → **the reason for**. Nên viết **the solution to** the problem; the solution for the problem cũng gặp, nhưng ít trang trọng hơn. Trước **người** thì dùng for: a solution **for** small farmers (giải pháp cho nông dân nhỏ).',
         'Sau giới từ dùng V-ing: ~~interested in learn~~ → interested in **learning**.',
       ],
     },

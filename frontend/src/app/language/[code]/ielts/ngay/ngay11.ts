@@ -480,7 +480,7 @@ const D11_GRAMMAR: Lesson = {
       title: "Người Việt hay sai giới từ",
       items: [
         "~~effect to~~, ~~impact to~~ → effect **on**, impact **on**. Động từ **affect** thì **không** có giới từ: Phones **affect** sleep (~~affect to sleep~~).",
-        "~~solution for~~ → solution **to** (a solution **to** the problem). ~~reason of~~ → reason **for**.",
+        "~~reason of~~ → reason **for**. Với problem, nên viết a solution **to** the problem; a solution **for** the problem vẫn gặp, nhưng **to** chuẩn hơn.",
         "~~increase of prices~~ → an increase **in** prices. Nhưng **an increase of 10%** (of + con số).",
         "~~good in English~~ → good **at** English. ~~interested about~~ → interested **in**.",
       ],

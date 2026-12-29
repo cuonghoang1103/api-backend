@@ -1,0 +1,342 @@
+/**
+ * Bắc cầu nghe–nói A1 → A2 — NGÀY 20: ôn cả khoá, sáu câu bất ngờ và bài nói 2 phút. Dẫn sang Giao tiếp Ngày 1 (gặp đồng nghiệp ngày đầu đi làm).
+ * Khuôn ngày ôn: listening · conversation · speaking · review. Mọi id bắt đầu `bcd20-`. IPA giọng Mỹ, cùng cách ghi với khoá Giao tiếp.
+ */
+import type { Lesson } from '../data';
+
+export const NGAY_20: Lesson[] = [
+  /* ═══════════ BÀI 1 — NGHE ═══════════ */
+  {
+    id: 'bcd20-nghe',
+    kind: 'listening',
+    title: 'Nghe: tối trước ngày đi làm mới',
+    goal: 'Nghe một cuộc trò chuyện ở tốc độ thường, trong đó các mẫu câu của cả khoá được dùng lẫn lộn.',
+    minutes: 12,
+    blocks: [
+      {
+        t: 'recap',
+        title: 'Hôm nay bạn nói được gì',
+        items: [
+          'Hôm nay **không có ngữ pháp mới**. Bạn trả lời **sáu câu bất ngờ** và nói liền **hai phút**.',
+          'Khởi động 1 phút: mở đầu video của Ngày 19 → một ý → câu kết. Vấp thì "Let me say that again."',
+          'Hai phút nghe dài, nhưng chỉ là bốn đoạn 30 giây bạn đã từng nói: **mình là ai, một chuyện, một ý kiến, việc sắp tới**.',
+        ],
+      },
+      { t: 'h', text: '1. Nghe ở tốc độ thường trước' },
+      {
+        t: 'canh',
+        anh: ['hot-beverage', 'laptop', 'handshake', 'speech-balloon'],
+        caption: 'Tối Chủ Nhật, ba người ngồi ở quán cà phê ven sông. Sáng mai **Vy** bắt đầu một công việc mới: làm video cho một công ty nhỏ. **Nora** và **Quân** giúp cô tập trước.',
+      },
+      { t: 'p', text: 'Nghe **1×** trước, ghi lại hai câu hỏi mà bạn bè **đóng vai** để thử Vy. Bí thì mới xuống **0.75×**. Mở lời thoại sau cùng.' },
+      {
+        t: 'listen',
+        id: 'bcd20-nghe-canh',
+        title: 'The night before the first day',
+        note: 'Vy có nghỉ hẳn ở hiệu sách không?',
+        lines: [
+          { who: 'Nora', voice: 'uk-nu', text: 'So, tomorrow is your first day! How do you feel?', vi: 'Vậy là mai bạn đi làm ngày đầu! Bạn thấy thế nào?' },
+          { who: 'Vy', voice: 'us-nu', text: "A bit nervous. I'm going to make videos for a small company, and everyone there speaks English.", vi: 'Hơi hồi hộp. Mình sẽ làm video cho một công ty nhỏ, mà ở đó ai cũng nói tiếng Anh.' },
+          { who: 'Quân', voice: 'us-nam', text: 'What about the bookshop?', vi: 'Thế còn hiệu sách?' },
+          { who: 'Vy', voice: 'us-nu', text: "I talked to Mr. Binh. I'm still going to help him on Sundays.", vi: 'Mình nói chuyện với anh Bình rồi. Chủ Nhật mình vẫn tới phụ anh ấy.' },
+          { who: 'Nora', voice: 'uk-nu', text: "Let's practice. I'm your new coworker. Hi! Are you new here?", vi: 'Tập thử nhé. Mình là đồng nghiệp mới của bạn. Chào bạn! Bạn mới vào à?' },
+          { who: 'Vy', voice: 'us-nu', text: "Yes, I am. I'm Vy. I'm from Ca Mau, but I live in Can Tho now. I make short videos.", vi: 'Vâng, mình mới vào. Mình là Vy. Mình quê Cà Mau, nhưng giờ sống ở Cần Thơ. Mình làm video ngắn.' },
+          { who: 'Quân', voice: 'us-nam', text: 'Good. Now a hard one. Your computer stops working. What do you say?', vi: 'Tốt. Giờ một câu khó. Máy tính của bạn ngừng chạy. Bạn nói gì?' },
+          { who: 'Vy', voice: 'us-nu', text: "Can you give me a hand? I was saving a file when the screen went black.", vi: 'Bạn giúp mình một tay được không? Mình đang lưu tệp thì màn hình tối đen.' },
+          { who: 'Quân', voice: 'us-nam', text: 'Perfect! And I hope you saved it in two places.', vi: 'Hoàn hảo! Và mong là bạn lưu ở hai nơi.' },
+          { who: 'Nora', voice: 'uk-nu', text: "You're ready, Vy. Last month, you couldn't talk for one minute. Now we can't stop you!", vi: 'Bạn sẵn sàng rồi, Vy. Tháng trước bạn chưa nói nổi một phút. Giờ thì bọn mình không cản nổi bạn!' },
+          { who: 'Vy', voice: 'us-nu', text: "Thank you, both of you. But if I don't get some sleep, I might miss my first day!", vi: 'Cảm ơn hai bạn. Nhưng nếu mình không đi ngủ thì có khi lỡ luôn ngày đầu!' },
+        ],
+      },
+      {
+        t: 'mcq',
+        id: 'bcd20-nghe-hieu',
+        title: 'Bạn nghe được gì? (5 câu)',
+        items: [
+          { q: 'Công việc mới của Vy là gì?', options: ['Bán sách trên mạng', 'Dạy tiếng Anh', 'Làm video cho công ty', 'Sửa máy tính'], correct: 2, why: '"I\'m going to **make videos** for a small company."' },
+          { q: 'Còn hiệu sách thì sao?', options: ['Vy phụ vào Chủ Nhật', 'Vy nghỉ hẳn', 'Hiệu sách đóng cửa', 'Quân làm thay Vy'], correct: 0, why: '"I\'m **still** going to help him on Sundays."' },
+          { q: 'Nora đóng vai ai?', options: ['Sếp của Vy', 'Khách hàng', 'Người xem video', 'Đồng nghiệp mới'], correct: 3, why: '"I\'m your new **coworker**."' },
+          { q: 'Trong tình huống của Quân, Vy đang làm gì thì máy hỏng?', options: ['Đang quay video', 'Đang lưu tệp', 'Đang gọi điện', 'Đang gửi thư'], correct: 1, why: '"I **was saving** a file **when** the screen went black."' },
+          { q: 'Vì sao Vy muốn về?', options: ['Cô cần ngủ sớm', 'Quán đóng cửa', 'Trời sắp mưa', 'Cô phải quay video'], correct: 0, why: '"If I don\'t **get some sleep**, I might miss my first day!"' },
+        ],
+      },
+      {
+        t: 'dictation',
+        id: 'bcd20-nghe-chep',
+        title: 'Nghe và gõ lại 4 câu',
+        items: [
+          { label: 'Cảm giác', spell: 'How do you feel?', answer: 'How do you feel?' },
+          { label: 'Quê và nơi ở', spell: "I'm from Ca Mau, but I live in Can Tho now.", answer: "I'm from Ca Mau, but I live in Can Tho now.", alt: ['I am from Ca Mau, but I live in Can Tho now.'] },
+          { label: 'Máy hỏng', spell: 'I was saving a file when the screen went black.', answer: 'I was saving a file when the screen went black.' },
+          { label: 'Vẫn', spell: "I'm still going to help him on Sundays.", answer: "I'm still going to help him on Sundays.", alt: ['I am still going to help him on Sundays.'] },
+        ],
+      },
+    ],
+  },
+
+  /* ═══════════ BÀI 2 — ÔN & GHÉP ═══════════ */
+  {
+    id: 'bcd20-noi-theo',
+    kind: 'conversation',
+    title: 'Ôn & ghép: mười hai câu của cả khoá',
+    goal: 'Nhìn tình huống nói ngay được câu, rồi thêm sáu cụm để nối bốn đoạn thành bài nói 2 phút.',
+    minutes: 14,
+    blocks: [
+      { t: 'recap', items: ['Che cột tiếng Anh, nhìn tình huống và nói. Câu nào phải nghĩ quá ba giây thì đánh dấu lại.', 'Sáu cụm mới giúp bạn **chuyển đoạn** và nói về **trước đây, bây giờ, sắp tới**.'] },
+      { t: 'h', text: '1. Mười hai tình huống' },
+      {
+        t: 'table',
+        head: ['Bạn muốn', 'Câu nói', 'Ngày'],
+        rows: [
+          ['Nói quê và nơi ở', "I'm from …, but I live in … now.", '1'],
+          ['Nói mất bao lâu', 'It takes me about …', '2'],
+          ['Hỏi lại đúng chỗ bị mất', "Sorry, we're meeting where?", '3'],
+          ['Hỏi chuyện đã qua', 'How did it go?', '4'],
+          ['Nói dự định chưa chắc', 'I might …', '6'],
+          ['Chốt giờ', "Let's say six thirty.", '7'],
+          ['Nhờ giúp', 'Can you give me a hand?', '8'],
+          ['Hỏi đường', 'Is there a … near here?', '9'],
+          ['So sánh', "It's … than …", '12'],
+          ['Khuyên', 'You should …', '13'],
+          ['Báo kết quả một bước', "You'll see …", '16'],
+          ['Kể chuyện', 'I was … when …', '17'],
+        ],
+      },
+      { t: 'h', text: '2. Sáu cụm cho bài hai phút' },
+      {
+        t: 'vocab',
+        items: [
+          { w: 'Let me give you an example.', pos: 'câu', ipa: '/ˌlet mi ˌɡɪv ju ən ɪɡˈzæmpl/', vi: 'Để mình cho một ví dụ.', ex: "It's easy to forget. Let me give you an example.", exVi: 'Rất dễ quên. Để mình cho một ví dụ.' },
+          { w: "Before, I couldn't …", pos: 'mẫu', ipa: '/bɪˈfɔːr aɪ ˈkʊdnt/', vi: 'Trước đây mình không… được.', ex: "Before, I couldn't talk to customers in English.", exVi: 'Trước đây mình không nói chuyện với khách bằng tiếng Anh được.', more: 'couldn\'t = can\'t ở quá khứ. Sau nó là nguyên mẫu.' },
+          { w: 'Now I can …', pos: 'mẫu', ipa: '/ˌnaʊ aɪ kən/', vi: 'Giờ thì mình… được.', ex: 'Now I can talk for two minutes.', exVi: 'Giờ thì mình nói được hai phút.', more: 'can đọc nhẹ /kən/, nhấn vào động từ phía sau.' },
+          { w: 'One thing I learned is …', pos: 'mẫu', ipa: '/ˌwʌn θɪŋ aɪ ˈlɝːnd ɪz/', vi: 'Một điều mình học được là…', ex: 'One thing I learned is to speak every day.', exVi: 'Một điều mình học được là phải nói mỗi ngày.' },
+          { w: 'My next goal is …', pos: 'mẫu', ipa: '/maɪ ˌnekst ˈɡoʊl ɪz/', vi: 'Mục tiêu tiếp theo của mình là…', ex: 'My next goal is to make one video every week.', exVi: 'Mục tiêu tiếp theo của mình là mỗi tuần làm một video.', more: 'is **to** + động từ.' },
+          { w: 'Thank you for listening.', pos: 'câu', ipa: '/ˈθæŋk ju fər ˌlɪsnɪŋ/', vi: 'Cảm ơn đã lắng nghe.', ex: "That's all from me. Thank you for listening.", exVi: 'Mình xin hết. Cảm ơn đã lắng nghe.', more: 'Người xem video thì **for watching**. Chữ t trong listening câm.' },
+        ],
+      },
+      {
+        t: 'phatam',
+        id: 'bcd20-phat-am',
+        title: 'Đọc 6 câu cho máy chấm',
+        note: 'Ôn các trọng tâm cả khoá: phụ âm cuối, đuôi -ed, âm /θ/, chữ nhẹ.',
+        items: [
+          { text: 'I work at a bookshop.', ipa: 'aɪ wɝːk ət ə bʊkʃɑːp', vi: 'work‿at‿a nối liền' },
+          { text: 'I missed the last bus.', ipa: 'aɪ mɪst ðə læst bʌs', vi: 'missed đọc /mɪst/, một âm tiết' },
+          { text: 'We might stay home.', ipa: 'wi maɪt steɪ hoʊm', vi: 'might có /t/ cuối, home có /m/ cuối' },
+          { text: 'I think both are fine.', ipa: 'aɪ θɪŋk boʊθ ər faɪn', vi: 'hai âm /θ/: think, both' },
+          { text: "Before, I couldn't do it.", ipa: 'bɪfɔːr aɪ kʊdnt du ɪt', vi: "couldn't: chữ l câm" },
+          { text: 'Now I can talk about it.', ipa: 'naʊ aɪ kən tɔːk əbaʊt ɪt', vi: 'can nhẹ, sức vào talk' },
+        ],
+      },
+      { t: 'h', text: '3. Ghép cho liền' },
+      {
+        t: 'build',
+        id: 'bcd20-xep-cau',
+        title: 'Xếp câu rồi nói to (4 câu)',
+        items: [
+          { vi: 'Trước đây mình không nói được một phút, nhưng giờ mình nói được hai phút.', chips: ['Before,', "I couldn't", 'talk for one minute,', 'but now', 'I can', 'talk for two.', "I can't to"], answer: ['Before,', "I couldn't", 'talk for one minute,', 'but now', 'I can', 'talk for two.'] },
+          { vi: 'Mình đang quay thì điện thoại hết pin.', chips: ['I was', 'filming', 'when', 'my phone', 'died.', 'film'], answer: ['I was', 'filming', 'when', 'my phone', 'died.'] },
+          { vi: 'Với mình, video ngắn tốt hơn vì mình không có nhiều thời gian.', chips: ['For me,', 'short videos', 'are better', 'because', "I don't have", 'much time.', 'because of'], answer: ['For me,', 'short videos', 'are better', 'because', "I don't have", 'much time.'] },
+          { vi: 'Mục tiêu tiếp theo của mình là nói chuyện với một người mới mỗi tuần.', chips: ['My next goal', 'is to', 'talk to', 'one new person', 'every week.', 'talking'], answer: ['My next goal', 'is to', 'talk to', 'one new person', 'every week.'] },
+        ],
+      },
+      {
+        t: 'quiz',
+        id: 'bcd20-noi-cau',
+        title: 'Nói rồi gõ (5 câu)',
+        kind: 'translate',
+        items: [
+          { q: 'Để mình cho một ví dụ.', hint: 'let me', answers: ['Let me give you an example.', 'Let me give an example.', "I'll give you an example.", 'Let me give you one example.', "Let me show you an example."] },
+          { q: 'Trước đây mình không hiểu được các video tiếng Anh.', hint: "couldn't", answers: ["Before, I couldn't understand English videos.", "I couldn't understand English videos before.", "Before, I couldn't understand videos in English.", "I couldn't understand videos in English before.", "Before, I could not understand the English videos."] },
+          { q: 'Giờ thì mình nói được hai phút.', hint: 'talk', answers: ['Now I can talk for two minutes.', 'Now I can speak for two minutes.', 'I can talk for two minutes now.', 'I can speak for two minutes now.', 'Now I can talk for 2 minutes.', 'Now I can speak for 2 minutes.', 'I can now talk for two minutes.', 'I can now speak for two minutes.'] },
+          { q: 'Mục tiêu tiếp theo của mình là quay một video mỗi tuần.', hint: 'goal, make', answers: ['My next goal is to make one video every week.', 'My next goal is to make a video every week.', 'My next goal is to make one video a week.', 'My next goal is to film one video every week.', 'My next goal is to film a video every week.', 'My next goal is making one video every week.', 'My next goal is making a video every week.', 'My next goal is to record a video every week.', 'My next goal is to make a video each week.'] },
+          { q: 'Cảm ơn đã lắng nghe. Có ai hỏi gì không?', hint: 'thank you, question', answers: ['Thank you for listening. Any questions?', 'Thanks for listening. Any questions?', 'Thank you for listening, any questions?', 'Thanks for listening, any questions?', 'Thank you for listening. Do you have any questions?', 'Thanks for listening. Do you have any questions?', 'Thank you for listening. Does anyone have any questions?', 'Thanks for listening. Does anyone have any questions?', 'Thank you for listening. Are there any questions?', 'Thanks for listening. Are there any questions?'] },
+        ],
+      },
+    ],
+  },
+
+  /* ═══════════ BÀI 3 — BÀI NÓI ═══════════ */
+  {
+    id: 'bcd20-tu-noi',
+    kind: 'speaking',
+    title: 'Bài nói 2 phút: mình, một chuyện, một ý, việc sắp tới',
+    goal: 'Đáp 6 câu bất ngờ lẫn lộn cả khoá, rồi nói 2 phút, chỉ nhìn từ khoá.',
+    minutes: 14,
+    blocks: [
+      { t: 'recap', items: ['Đừng học thuộc bài nói. Bạn đã nói từng đoạn rồi, hôm nay chỉ **nối lại**.', 'Hết ý giữa chừng thì dùng: **"Let me give you an example."** Ví dụ thật luôn cho bạn thêm 15 giây.'] },
+      { t: 'h', text: '1. Sáu câu hỏi bất ngờ' },
+      { t: 'p', text: 'Đừng mở lời thoại. Nghe một câu, dừng, đáp **ít nhất hai ý** trong vòng ba giây.' },
+      {
+        t: 'listen',
+        id: 'bcd20-hoi-bat-ngo',
+        title: 'Six quick questions',
+        note: 'Có câu hỏi quá khứ, có câu hỏi tương lai, có câu nhờ giúp. Nghe động từ trước.',
+        lines: [
+          { who: '1', voice: 'uk-nu', text: 'What do you do on a normal day?', vi: 'Một ngày bình thường bạn làm gì?' },
+          { who: '2', voice: 'us-nam', text: 'What did you do last weekend?', vi: 'Cuối tuần rồi bạn làm gì?' },
+          { who: '3', voice: 'uk-nam', text: 'Are you doing anything tomorrow evening?', vi: 'Tối mai bạn có bận gì không?' },
+          { who: '4', voice: 'us-nu', text: "I can't open this file. Can you help?", vi: 'Mình không mở được tệp này. Bạn giúp được không?' },
+          { who: '5', voice: 'us-nam', text: 'Is it better to live in a city or in a small town?', vi: 'Sống ở thành phố hay thị trấn nhỏ thì tốt hơn?' },
+          { who: '6', voice: 'uk-nu', text: 'What was the hardest part of learning English?', vi: 'Phần khó nhất khi học tiếng Anh là gì?' },
+        ],
+      },
+      {
+        t: 'mcq',
+        id: 'bcd20-dap-nao',
+        title: 'Lời đáp nào hợp với câu vừa nghe? (6 câu)',
+        items: [
+          { q: 'Câu hỏi số 1', options: ["I'm getting up at six now.", 'I start work at eight, and I study after dinner.', 'I got up early and went to the market.'], correct: 1, why: 'Hỏi thói quen: hiện tại đơn.' },
+          { q: 'Câu hỏi số 2', options: ["I'm going to visit my aunt.", 'I visit my aunt every week.', 'I visited my aunt. It was fun.'], correct: 2, why: '"What **did** you do…?" đáp ở quá khứ, thêm một cảm nhận.' },
+          { q: 'Câu hỏi số 3', options: ["I'm not sure yet. I might work late.", 'I worked late, and it was hard.', 'Yes, tomorrow is a good evening.'], correct: 0, why: 'Hỏi dự định: **I might…** khi chưa chắc.' },
+          { q: 'Câu hỏi số 4', options: ['Yes, I opened the window.', 'Sure. What do you see now?', 'No, the file is not me.'], correct: 1, why: 'Nhận lời rồi hỏi họ **đang thấy gì**.' },
+          { q: 'Câu hỏi số 5', options: ['Yes, it is better.', 'I live near the post office.', 'For me, a small town. It is quieter.'], correct: 2, why: 'Hỏi "A or B": chọn một và nói lý do.' },
+          { q: 'Câu hỏi số 6', options: ['Listening. People speak so fast!', 'I studied in the evening.', 'English is spoken everywhere.'], correct: 0, why: 'Hỏi **phần khó nhất**: gọi tên nó, thêm một lý do.' },
+        ],
+      },
+      { t: 'h', text: '2. Bài nói 2 phút' },
+      {
+        t: 'sodo',
+        kind: 'flow',
+        title: 'Bảy từ khoá',
+        steps: [
+          { label: 'Mình', sub: "I'm from …, but I live in … now." },
+          { label: 'Một ngày', sub: 'On a normal day, I …' },
+          { label: 'Một chuyện', sub: 'I was … when …' },
+          { label: 'Trước và nay', sub: "Before, I couldn't … Now I can …" },
+          { label: 'Một ý', sub: 'For me, … because …' },
+          { label: 'Sắp tới', sub: 'My next goal is …' },
+          { label: 'Kết', sub: 'Thank you for listening.' },
+        ],
+      },
+      {
+        t: 'dialogue',
+        title: 'Bài của Vy (khoảng 2 phút khi nói chậm)',
+        lines: [
+          { who: 'Vy', role: 'a', text: "Hi everyone, I'm Vy. I'm from Ca Mau, but I live in Can Tho now. I work at a bookshop, and I make short videos about food.", vi: 'Chào mọi người, mình là Vy. Mình quê Cà Mau, nhưng giờ sống ở Cần Thơ. Mình làm ở hiệu sách, và làm video ngắn về đồ ăn.' },
+          { who: 'Vy', role: 'a', text: 'On a normal day, I get up around six and go to work by motorbike. It takes me about fifteen minutes, or a bit longer when it rains. After work, I try to film for half an hour.', vi: 'Một ngày bình thường, mình dậy khoảng sáu giờ rồi đi làm bằng xe máy. Mất khoảng mười lăm phút, trời mưa thì lâu hơn chút. Sau giờ làm, mình cố quay nửa tiếng.' },
+          { who: 'Vy', role: 'a', text: 'Let me tell you a short story. Last month, I was filming outside when it started to rain. I thought it was just a little rain, so I kept going. The next day, I lost my voice!', vi: 'Để mình kể một chuyện ngắn. Tháng trước, mình đang quay ngoài trời thì mưa. Mình tưởng chỉ mưa chút thôi nên cứ quay tiếp. Hôm sau, mình mất tiếng luôn!' },
+          { who: 'Vy', role: 'a', text: "Before, I couldn't talk in English for one minute. I was too worried about mistakes. Now I can talk for two minutes. I still make mistakes, but people understand me.", vi: 'Trước đây, mình không nói tiếng Anh nổi một phút. Mình sợ sai quá. Giờ thì mình nói được hai phút. Mình vẫn sai, nhưng người ta hiểu mình.' },
+          { who: 'Vy', role: 'a', text: 'For me, speaking every day is better than studying for three hours on Sunday, because your mouth needs practice, too. For example, I talk to my phone when I cook. My sister thinks it\'s funny.', vi: 'Với mình, nói mỗi ngày tốt hơn học ba tiếng vào Chủ Nhật, vì cái miệng cũng cần tập. Ví dụ, mình nói chuyện với điện thoại lúc nấu ăn. Em gái mình thấy buồn cười lắm.' },
+          { who: 'Vy', role: 'a', text: "Tomorrow, I start a new job. I'm a bit nervous, but I can't wait. My next goal is to talk to one new person every day.", vi: 'Ngày mai mình bắt đầu một công việc mới. Mình hơi hồi hộp, nhưng háo hức lắm. Mục tiêu tiếp theo của mình là mỗi ngày nói chuyện với một người mới.' },
+          { who: 'Vy', role: 'a', text: "That's about it. Thank you for listening. Any questions?", vi: 'Đại khái là vậy. Cảm ơn mọi người đã lắng nghe. Có ai hỏi gì không?' },
+        ],
+      },
+      {
+        t: 'note',
+        title: 'Ba lượt nói',
+        items: [
+          '**Lượt 1**: nhìn bảy từ khoá, nói thử, không ghi âm. Được một phút cũng tốt.',
+          '**Lượt 2**: ghi âm. Nghe lại và xem đoạn nào ngắn nhất, thêm **một ví dụ** vào đúng đoạn đó.',
+          '**Lượt 3**: ghi âm lần nữa. Đạt khi bạn nói được **từ 90 giây trở lên** và không dừng quá năm giây ở chỗ nào.',
+          'Còn giữ bản ghi âm Ngày 1 hay Ngày 5 thì nghe hai bản cạnh nhau. Bạn sẽ thấy chỗ mình khác đi.',
+        ],
+      },
+      {
+        t: 'speak',
+        id: 'bcd20-noi',
+        part: '2',
+        muc: 'a0',
+        questions: ['Tell us about yourself for two minutes. Say who you are and describe a normal day. Tell one short story about something that happened to you. Say what was hard before and what you can do now. Give one opinion with a reason. Then tell us about your next goal and finish your talk.'],
+      },
+      { t: 'h', text: '3. Dùng ngay: ngày đầu ở chỗ mới' },
+      { t: 'p', text: 'Khoá **Giao tiếp** mở đầu bằng đúng cảnh này: gặp đồng nghiệp ngày đầu đi làm. Bạn đã có sẵn mấy câu để vào.' },
+      {
+        t: 'examples',
+        items: [
+          { en: "Hi, I'm new here. Today is my first day.", vi: 'Chào bạn, mình mới vào. Hôm nay là ngày đầu của mình.' },
+          { en: 'Sorry, your name is what, again?', vi: 'Xin lỗi, tên bạn là gì ấy nhỉ?' },
+          { en: 'Can you show me how to use this?', vi: 'Bạn chỉ mình cách dùng cái này được không?' },
+        ],
+      },
+      { t: 'p', text: 'Từ mai, mỗi ngày nói với trợ lý AI năm phút: **"Ask me five simple questions about my day. Wait for my answer each time."** Bạn vừa được hỏi bất ngờ, vừa được nói.' },
+    ],
+  },
+
+  /* ═══════════ BÀI 4 — KIỂM TRA CUỐI KHOÁ ═══════════ */
+  {
+    id: 'bcd20-kiem-tra',
+    kind: 'review',
+    title: 'Kiểm tra cuối khoá (Ngày 1–19)',
+    goal: 'Làm 30 câu trong khoảng 15 phút. Đúng từ 21 câu trở lên thì sang khoá Giao tiếp.',
+    minutes: 15,
+    blocks: [
+      {
+        t: 'recap',
+        items: [
+          'Làm một mạch, không tra bài. Dưới 21 câu thì học lại đúng ngày bạn sai: mỗi câu đều ghi số ngày.',
+          'Phần nói không có điểm ở đây. Bạn tự kiểm bằng bài nói 2 phút ở Bài 3.',
+        ],
+      },
+      {
+        t: 'mcq',
+        id: 'bcd20-kt-chon',
+        title: 'Phần 1. Chọn câu hợp nhất (9 câu)',
+        items: [
+          { q: '(Ngày 1) Nói bạn chuyển tới đây hai năm trước:', options: ['I move here two years ago.', 'I moved here before two years.', 'I moved here two years ago.'], correct: 2, why: 'Việc đã qua: **moved** … two years **ago**.' },
+          { q: '(Ngày 3) Bạn nghe hụt đúng chỗ địa điểm:', options: ["Sorry, we're meeting where?", 'Sorry, what is meeting?', 'Sorry, when are we meeting?'], correct: 0, why: 'Nhắc lại phần đã nghe rồi đặt **where** vào chỗ bị mất.' },
+          { q: '(Ngày 4) Hỏi bạn mình tới đó bằng gì:', options: ['How did you got there?', 'How did you get there?', 'How you got there?'], correct: 1, why: 'did + nguyên mẫu: **get**.' },
+          { q: '(Ngày 6) Hẹn đã chốt với Nora lúc mười giờ:', options: ["I'm meeting Nora at ten.", 'I might meet Nora at ten.', 'I meeting Nora at ten.'], correct: 0, why: 'Hẹn đã chốt: **I\'m meeting**. might là chưa chắc.' },
+          { q: '(Ngày 8) Nhờ bật loa to hơn:', options: ['Can you turn on it loud?', 'Can you up it, please?', 'Can you turn it up, please?'], correct: 2, why: 'turn **it** up: it nằm giữa.' },
+          { q: '(Ngày 9) Hỏi gần đây có hiệu thuốc không:', options: ['Is there a pharmacy near here?', 'Is it a pharmacy near here?', 'Does a pharmacy near here?'], correct: 0, why: '**Is there** a …?' },
+          { q: '(Ngày 12) "This one isn\'t as heavy as that one." Cái nào nặng hơn?', options: ['Cái này', 'Cái kia', 'Nặng như nhau'], correct: 1, why: 'Cái này **không nặng bằng** cái kia.' },
+          { q: '(Ngày 17) Bạn đang ngồi trên xe buýt thì gặp bạn cũ:', options: ['I sat on the bus when I was seeing an old friend.', 'I was sit on the bus when I saw an old friend.', 'I was sitting on the bus when I saw an old friend.'], correct: 2, why: 'Cảnh nền **was sitting**, chuyện xảy ra **saw**.' },
+          { q: '(Ngày 18) Nói lý do ngắn gọn:', options: ["I like it because it's quiet.", "I like it because of it's quiet.", "Because it's quiet, so I like it."], correct: 0, why: 'because + câu, và không thêm so.' },
+        ],
+      },
+      {
+        t: 'quiz',
+        id: 'bcd20-kt-dien',
+        title: 'Phần 2. Điền một từ hoặc một cụm (9 câu)',
+        kind: 'fill',
+        items: [
+          { q: '(Ngày 2) It ___ me about twenty minutes to get to work.', hint: 'mất', answers: ['takes', 'took'], why: 'It **takes** me… Kể một lần đã qua thì took.' },
+          { q: '(Ngày 4) I ___ to turn on the mic, so there was no sound.', hint: 'forget, quá khứ', answers: ['forgot'], why: 'forget → **forgot**' },
+          { q: "(Ngày 6) We'll go to the river if it ___ rain.", hint: 'không', answers: ["doesn't", 'does not'], why: "if it **doesn't** rain, không dùng won't ở vế if này." },
+          { q: '(Ngày 7) What time ___ for you?', hint: 'hợp', answers: ['works', 'is good', 'is best', 'is better', 'is OK', 'is okay'], why: 'What time **works** for you?' },
+          { q: "(Ngày 11) These shoes are ___ expensive for me.", hint: 'quá', answers: ['too', 'a bit too', 'way too', 'a little too', 'much too'], why: '**too** expensive = đắt quá, không mua được' },
+          { q: "(Ngày 13) You look tired. You ___ get some rest.", hint: 'nên', answers: ['should', 'need to', 'must', 'have to', 'really should'], why: '**should** là lời khuyên nhẹ. must, have to nghe mạnh hơn.' },
+          { q: "(Ngày 14) It's Sunday. I don't ___ to get up early.", hint: 'không cần', answers: ['have', 'need'], why: "don't **have** to" },
+          { q: '(Ngày 16) Click here, and ___ see a new page.', hint: 'bạn sẽ', answers: ["you'll", 'you will', 'you can', 'you should'], why: "and **you'll** see" },
+          { q: '(Ngày 19) Sorry, ___ me say that again.', hint: 'để', answers: ['let'], why: '**let** me say' },
+        ],
+      },
+      {
+        t: 'quiz',
+        id: 'bcd20-kt-dich',
+        title: 'Phần 3. Nói rồi gõ bằng tiếng Anh (7 câu)',
+        kind: 'translate',
+        items: [
+          { q: '(Ngày 1) Đây là lần đầu bạn tới đây à?', hint: 'first time', answers: ['Is this your first time here?', 'Is it your first time here?', 'Is this the first time you come here?', "Is this the first time you've been here?", "Is this the first time you've come here?"] },
+          { q: '(Ngày 6) Mình có thể sẽ ở nhà.', hint: 'might', answers: ['I might stay home.', 'I might stay at home.', 'I may stay home.', 'I may stay at home.', 'I might be at home.', 'I might be home.', 'Maybe I will stay home.', 'Maybe I will stay at home.', "Maybe I'm going to stay home."] },
+          { q: '(Ngày 7) Mình sẽ tới đó trong mười phút nữa.', hint: 'be there', answers: ["I'll be there in ten minutes.", "I'll be there in 10 minutes.", "I'll get there in ten minutes.", "I'll get there in 10 minutes.", "I'm going to be there in ten minutes.", "I'll be there in about ten minutes."] },
+          { q: '(Ngày 8) Bạn giúp mình một tay được không?', hint: 'hand', answers: ['Can you give me a hand?', 'Could you give me a hand?', 'Can you give me a hand, please?', 'Could you give me a hand, please?', 'Can you help me?', 'Could you help me?', 'Can you lend me a hand?', 'Could you lend me a hand?', 'Will you give me a hand?'] },
+          { q: '(Ngày 12) Cái này rẻ hơn cái cũ của mình.', hint: 'cheap, old one', answers: ['This one is cheaper than my old one.', "This one's cheaper than my old one.", 'This is cheaper than my old one.', 'It is cheaper than my old one.', 'This one is cheaper than the old one.', 'This is cheaper than the old one.'] },
+          { q: '(Ngày 17) Mình không biết làm gì.', hint: 'what, quá khứ', answers: ["I didn't know what to do.", 'I had no idea what to do.'] },
+          { q: '(Ngày 18) Mình nghĩ bạn không cần điện thoại mới.', hint: "don't think", answers: ["I don't think you need a new phone.", "I think you don't need a new phone.", "I don't think that you need a new phone."] },
+        ],
+      },
+      {
+        t: 'dictation',
+        id: 'bcd20-kt-chep',
+        title: 'Phần 4. Nghe và gõ lại (5 câu)',
+        items: [
+          { label: 'Ngày 2', spell: 'It takes a bit longer when it rains.', answer: 'It takes a bit longer when it rains.' },
+          { label: 'Ngày 9', spell: 'Go along this street until you see the bridge.', answer: 'Go along this street until you see the bridge.' },
+          { label: 'Ngày 13', spell: "I don't feel great, so I'm going home early.", answer: "I don't feel great, so I'm going home early.", alt: ['I do not feel great, so I am going home early.', "I don't feel great, so I am going home early.", "I do not feel great, so I'm going home early."] },
+          { label: 'Ngày 16', spell: "It's in the bottom right corner of the screen.", answer: "It's in the bottom right corner of the screen.", alt: ['It is in the bottom right corner of the screen.'] },
+          { label: 'Ngày 20', spell: 'My next goal is to make one video every week.', answer: 'My next goal is to make one video every week.' },
+        ],
+      },
+      {
+        t: 'note',
+        title: 'Xong cả khoá',
+        items: [
+          'Hai mươi ngày trước, một câu hỏi bất ngờ làm bạn khựng lại. Giờ bạn có sẵn câu để hỏi lại, kể một chuyện, nêu một ý và quay một video một phút.',
+          'Tiếp theo: **Tiếng Anh giao tiếp Ngày 1**. Bạn theo một người trong ngày đầu thực tập, gặp bốn đồng nghiệp nước ngoài. Bài nghe ở đó dài hơn, nên cứ nghe hai lượt như bạn đã quen.',
+          'Giữ một thói quen nhỏ: mỗi tuần **một video 60 giây**, một ý, quay tối đa ba lần.',
+        ],
+      },
+    ],
+  },
+];

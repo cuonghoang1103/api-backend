@@ -165,7 +165,7 @@ export const GIAO_TIEP = defineCourse({
   extras: [TRA_TU_VUNG_GT],
   links: [
     { href: '/language/en/nen-tang', label: '🌱 Chưa đọc được câu đơn giản? Học Tiếng Anh từ số 0 (Nền tảng A0) trước' },
-    { href: '/language/en/bac-cau', label: '🌉 Nghe nói còn chậm? Học Bắc cầu nghe nói A1 → A2 trước (đang có Ngày 1–15)' },
+    { href: '/language/en/bac-cau', label: '🌉 Nghe nói còn chậm? Học Bắc cầu nghe nói A1 → A2 trước (20 ngày)' },
     { href: '/language/en/roleplay', label: '🎭 Nhập vai với AI — luyện cảnh vừa học' },
     { href: '/language/en/conversation', label: '💬 Trò chuyện tự do với AI' },
     { href: '/language/en/nhan-xet-tuan', label: '📊 Nhận xét tuần của CuongMini — số liệu, điểm yếu, kế hoạch tuần sau' },

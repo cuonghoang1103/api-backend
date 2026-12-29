@@ -18,24 +18,23 @@ const TEN: Record<string, string> = {
   '13-nghe': 'Listen: no voice on filming day', '13-noi-theo': 'Repeat and swap: what is wrong, what you need', '13-tu-noi': 'Surprise questions and asking for a day off',
   '14-nghe': 'Listen: a day at the repair shop', '14-noi-theo': 'Repeat and swap: what you look after, what you have to do', '14-tu-noi': 'Surprise questions and your job in one minute',
   '15-nghe': 'Listen: Vy speaks to twelve people', '15-noi-theo': 'Review and connect: a talk people believe', '15-tu-noi': '75-second talk: something you use or your job', '15-kiem-tra': 'Checkpoint test 3 (Days 11–14)',
-};
-/** Ngày chưa soạn: [chủ đề, bài tự nói], cùng thứ tự với MUC_LUC ở data.ts. */
-const SAP_CO: Record<number, [string, string]> = {
-  16: ['explaining a step on screen', 'guide someone through four steps'], 17: ['short stories', 'a one-minute story'], 18: ['simple opinions', 'opinion, reason, example'],
-  19: ['making a short video', 'record 60 seconds and recover from mistakes'], 20: ['full review', 'a two-minute talk'],
+  '16-nghe': 'Listen: where is the blue button?', '16-noi-theo': 'Repeat and swap: where to look, what to do, what you see', '16-tu-noi': 'Help someone who is stuck and guide four steps',
+  '17-nghe': 'Listen: a funny story on the train', '17-noi-theo': 'Repeat and swap: I was doing this when that happened', '17-tu-noi': 'Surprise questions and your story in one minute',
+  '18-nghe': 'Listen: learning with videos or books?', '18-noi-theo': 'Repeat and swap: opinion, reason, example', '18-tu-noi': 'Surprise questions and one opinion in 45 seconds',
+  '19-nghe': 'Listen: a first video at the repair shop', '19-noi-theo': 'Repeat and swap: open, slip, keep going, close', '19-tu-noi': 'Answer while the camera is on and record 60 seconds',
+  '20-nghe': 'Listen: the night before a new job', '20-noi-theo': 'Review and connect: twelve situations from the course', '20-tu-noi': 'Two-minute talk: me, a story, an opinion, what is next', '20-kiem-tra': 'Final test (Days 1–19)',
 };
 
 export const BAC_CAU_EN: KhoaEn = {
   title: 'Listening and speaking bridge · A1 to A2',
   giaSu: 'English tutor',
   bai: (l) => {
-    if (l.id === 'bc-bat-dau') return { title: 'Start here: from single sentences to a one-minute talk', goal: 'See who the course is for, which days are ready, what each day covers and how to change the audio speed.' };
+    if (l.id === 'bc-bat-dau') return { title: 'Start here: from single sentences to a one-minute talk', goal: 'See who the course is for, how the 20 days fit together, what each day covers and how to change the audio speed.' };
     if (l.id === 'bc-tra-cum-cau') return { title: 'Reference: phrases in this course', goal: 'Find any phrase you have learned, filter by day, hide the meanings to test yourself and play the audio.' };
     const m = /^bcd(\d+)-(.+)$/.exec(l.id);
     if (!m) return undefined;
-    const n = Number(m[1]), sap = SAP_CO[n];
-    const t = TEN[`${n}-${m[2]}`] ?? (m[2] === 'kiem-nhanh' ? `Day ${n} quick check` : undefined)
-      ?? (sap && ({ 1: `Listen: ${sap[0]}`, 2: `Repeat and swap: ${sap[0]}`, 3: `Speak up: ${sap[1]}`, 4: n % 5 ? `Day ${n} quick check` : `Checkpoint test ${n / 5}` } as Record<string, string>)[m[2]]);
+    const n = Number(m[1]);
+    const t = TEN[`${n}-${m[2]}`] ?? (m[2] === 'kiem-nhanh' ? `Day ${n} quick check` : undefined);
     return t ? { title: t } : undefined;
   },
   chuoi: {

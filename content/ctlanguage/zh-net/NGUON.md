@@ -11,7 +11,7 @@ Cấp 1–4 dựng ngày **29/11/2026**; cấp 5, 6 và nhóm 7–9 dựng ngày
 | `hsk-5.json`, `hsk-6.json` | cấp 5 và 6, mỗi tệp 300 chữ, cùng khuôn |
 | `hsk-7-9-1.json` … `hsk-7-9-4.json` | nhóm 7–9: 1.200 chữ, cắt đều 4 **phần** 300 chữ theo thứ tự pinyin của danh sách. Chuẩn gộp chung cấp 7–9, nên phần 1–4 KHÔNG phải cấp 7, 8, 9 |
 | `muc-luc.json` | sinh cùng lúc: chữ + số nét + chữ thiếu nét của từng tệp (không có nét). Máy chủ trả danh sách từ đây, chỉ mở tệp nét khi cần |
-| `am-doc.json` | **soạn tay** 29/12/2026: âm đọc cho 299 chữ nhiều âm hoặc gộp nhiều chữ phồn thể, kèm âm Hán Việt và nghĩa khi Cầu Hán Việt chọn nhầm nhóm (xem dưới) |
+| `am-doc.json` | **soạn tay** 29/12/2026: âm đọc cho 319 chữ nhiều âm hoặc gộp nhiều chữ phồn thể, kèm âm Hán Việt và nghĩa khi Cầu Hán Việt chọn nhầm nhóm (xem dưới) |
 | `ARPHICPL.TXT` | **nguyên văn** giấy phép Arphic Public License — KHÔNG được sửa (APL mục 1) |
 
 Dựng lại: `node scripts/zh-net-tach.mjs` · kiểm khớp nguồn + giấy phép: `node scripts/zh-net-tach.mjs --kiem`.
@@ -51,7 +51,12 @@ Pinyin, âm Hán Việt và nghĩa lấy từ Cầu Hán Việt. Bên đó mỗi
 gộp nhiều chữ phồn (钟 = 鐘 + 鍾, 药 = 藥 + 葯) có lúc rơi vào nhóm hiếm: 当 hiện nghĩa "tiếng chuông", 脏 hiện "nội tạng" zàng,
 茄 ghi jiā, 佛 ghi fú, 卷 và 税 không có pinyin. Bảng này ghi lại âm thường dùng (âm hay gặp nhất đứng đầu) và thắng Cầu Hán Việt.
 Cách soát: gom mọi âm của từng chữ trong 11.092 từ HSK 3.0 theo CC-CEDICT, soạn tay những chữ lệch, rồi kiểm lại rằng mọi âm
-trong bảng đều có thật trong CC-CEDICT. Chữ khẩu ngữ chưa chắc âm Hán Việt (掰, 揍, 耍… 57 chữ nhóm 7–9 và 傻) để trống, không đoán.
+trong bảng đều có thật trong CC-CEDICT. Chữ khẩu ngữ chưa chắc âm Hán Việt (掰, 揍, 耍… 71 chữ nhóm 7–9 và 傻) để trống, không đoán.
+
+Trường `kVietnamese` của Unihan trộn âm Nôm với âm Hán Việt (扒 "bắt", 垮 "khoai", 磋 "gây, tha, xay, xây, xoay"). Ngày 29/12/2026
+đã soát mọi chữ trong bộ 3.000 còn lấy âm từ nguồn đó: 9 chữ có sẵn âm Hán Việt trong danh sách thì giữ đúng âm đó (磋 tha, 棍 côn,
+烛 chúc…), 13 chữ chỉ có âm Nôm hoặc âm của nghĩa khác (搓 "sai") thì để trống. 缴 cũng để trống: Unihan ghi hai phiên thiết 古了 (jiǎo,
+nộp) và 之若 (zhuó), "chước" là âm của phiên thiết sau, còn âm Hán Việt cho nghĩa "nộp" thì nguồn trong máy không ghi.
 
 ## Định dạng nét (giống hệt hanzi-writer `CharacterJson`)
 

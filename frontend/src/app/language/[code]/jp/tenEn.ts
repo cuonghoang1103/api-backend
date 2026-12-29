@@ -40,6 +40,8 @@ const TEN: Record<string, string> = {
   'b12-nghe': 'Listening: how was it, which one, which is the best?', 'b12-noi': 'Speaking: a past trip, comparing two places, your favourites', 'b12-bai-tap': 'Lesson 12 exercises — translation, past forms, comparing, reading',
   'b13-hoi-thoai': 'Dialogue: 何が ほしいですか・何か 飲みたいです・ゆきを 見に 行きます', 'b13-tu-vung': 'Vocabulary: things you want, things you want to do, going to do something, ordering, 何か・どこか', 'b13-ngu-phap': 'Grammar: 〜がほしい, 〜たい, 〜たくない, 〜に行きます (going to do something), 何か・どこか', 'b13-kanji': 'Kanji: 校・名・店・入・出・後・物',
   'b13-nghe': 'Listening: what do they want, and what are they going there to do?', 'b13-noi': 'Speaking: your wishes, holiday plans and dreams', 'b13-bai-tap': 'Lesson 13 exercises — translation, ほしい or たい, sentence building, reading',
+  'b14-hoi-thoai': 'Dialogue: 右へ まがって ください・今 何を して いますか・どこに すんで いますか', 'b14-tu-vung': 'Vocabulary: asking for help, on and off, open and close, states, directions, classroom and phone', 'b14-ngu-phap': 'Grammar: verb groups, て form, 〜てください, 〜てくださいませんか, 〜ています, まだ〜ていません', 'b14-kanji': 'Kanji: 言・話・立・駅・道・電',
+  'b14-nghe': 'Listening: what to do, what they are doing, is it done yet?', 'b14-noi': 'Speaking: asking for help, giving directions, where you live and work', 'b14-bai-tap': 'Lesson 14 exercises — translation, て form, sentence building, reading',
 };
 
 export const JP_EN: KhoaEn = {

@@ -217,9 +217,9 @@
         },
         {
           "mau": "Are there any + N nhiều?",
-          "giai": "Hỏi có hay không (số nhiều). Số ít/không đếm được: \"Is there any…?\".",
-          "vd": "Is there any sugar in this?",
-          "vdV": "Trong cái này có đường không?"
+          "giai": "Hỏi có hay không (số nhiều). Danh từ không đếm được thì dùng \"Is there any…?\": Is there any sugar in this? (Trong này có đường không?).",
+          "vd": "Are there any nuts in this cake?",
+          "vdV": "Trong bánh này có loại hạt nào không?"
         }
       ]
     },

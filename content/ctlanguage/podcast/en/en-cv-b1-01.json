@@ -37,7 +37,7 @@
       ] },
     { "ai": "H", "t": "And then the request?", "v": "Rồi tới lời nhờ ạ?" },
     { "ai": "L", "t": "Yes, but as a question: \"Could you please send it to me by Friday?\" A clear deadline, but polite.", "v": "Đúng, nhưng dưới dạng câu hỏi: \"Chị có thể gửi nó cho tôi trước thứ Sáu được không?\" Hạn chót rõ ràng, mà vẫn lịch sự.",
-      "np": [{ "mau": "Could you please + V…?", "giai": "Lời nhờ lịch sự chuẩn trong công việc. \"by Friday\" = muộn nhất là thứ Sáu (khác \"until Friday\" = cho tới thứ Sáu).", "vd": "Could you please reply by Monday?", "vdV": "Anh vui lòng trả lời trước thứ Hai được không?" }],
+      "np": [{ "mau": "Could you please + V…?", "giai": "Lời nhờ lịch sự chuẩn trong công việc. \"by Friday\" = muộn nhất là thứ Sáu (khác \"until Friday\" = cho tới thứ Sáu).", "vd": "Could you please reply by Monday?", "vdV": "Anh vui lòng trả lời chậm nhất là thứ Hai được không?" }],
       "khac": [
         { "kieu": "lịch sự", "t": "I'd be grateful if you could send it by Friday.", "v": "Tôi rất cảm kích nếu chị có thể gửi trước thứ Sáu." },
         { "kieu": "thân mật", "t": "Can you send it over by Friday?", "v": "Gửi giúp mình trước thứ Sáu nhé?" }

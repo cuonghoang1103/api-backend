@@ -49,7 +49,7 @@
       ] },
     { "ai": "G", "t": "I'll start. Eight percent doesn't sound like much, but across a year that's a lot of money. Are you sure the repeat orders are because of delivery, and not the summer sale?", "v": "Tôi hỏi trước. Tám phần trăm nghe không nhiều, nhưng cả năm thì là một khoản lớn. Cô có chắc lượng đơn đặt lại là nhờ giao hàng, chứ không phải nhờ đợt giảm giá mùa hè?" },
     { "ai": "A", "t": "That's a fair challenge. If I understand correctly, you're asking whether the improvement could be seasonal.", "v": "Đó là một chất vấn chính đáng. Nếu tôi hiểu đúng, anh đang hỏi liệu sự cải thiện có thể chỉ là do mùa vụ không.",
-      "np": [{ "mau": "If I understand correctly, you're asking whether…", "giai": "Nhắc lại câu hỏi bằng lời của mình: vừa xác nhận đã hiểu đúng, vừa có thêm vài giây suy nghĩ trước khi trả lời câu khó.", "vd": "If I understand correctly, you're asking how long the migration will take.", "vdV": "Nếu tôi hiểu đúng, anh đang hỏi việc chuyển đổi sẽ mất bao lâu." }],
+      "np": [{ "mau": "If I understand correctly, you're asking whether…", "giai": "Nhắc lại câu hỏi bằng lời của mình: vừa xác nhận đã hiểu đúng, vừa có thêm vài giây suy nghĩ trước khi trả lời câu khó.", "vd": "If I understand correctly, you're asking whether the price includes tax.", "vdV": "Nếu tôi hiểu đúng, anh đang hỏi giá đã gồm thuế hay chưa." }],
       "khac": [
         { "kieu": "mềm mỏng", "t": "That's a really good point, and I've wondered the same thing.", "v": "Đó là một ý rất đáng chú ý, và chính tôi cũng từng băn khoăn như vậy." }
       ] },

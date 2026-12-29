@@ -33,7 +33,7 @@
       ] },
     { "ai": "K", "t": "Ah. Five thousand queries. That would be painfully slow.", "v": "À. Năm nghìn truy vấn. Thế thì chậm khủng khiếp." },
     { "ai": "R", "t": "Exactly. I'd suggest loading all the orders in one query and grouping them in memory. But I'm open to other ideas.", "v": "Đúng vậy. Chị gợi ý tải tất cả đơn hàng trong một truy vấn rồi nhóm chúng trong bộ nhớ. Nhưng chị sẵn sàng nghe ý khác.",
-      "np": [{ "mau": "suggest + V-ing (không phải suggest to V)", "giai": "Lỗi rất hay gặp: \"I suggest to load…\" là SAI. Đúng: suggest + V-ing, hoặc suggest (that) + S + V nguyên mẫu.", "vd": "I suggest (that) we test it on a real phone.", "vdV": "Mình đề nghị chúng ta test trên điện thoại thật." }] },
+      "np": [{ "mau": "suggest + V-ing (không phải suggest to V)", "giai": "Lỗi rất hay gặp: \"I suggest to load…\" là SAI. Đúng: suggest + V-ing, hoặc suggest (that) + S + V nguyên mẫu.", "vd": "I suggest testing it on a real phone.", "vdV": "Mình đề nghị test trên điện thoại thật." }] },
     { "ai": "K", "t": "No, that makes sense. I'll change it this afternoon.", "v": "Không, vậy là hợp lý. Chiều nay em sửa." },
     { "ai": "R", "t": "The second point is more of a question. Why did you write your own date formatting function instead of using the library we already have?", "v": "Điểm thứ hai giống một câu hỏi hơn. Sao em lại tự viết hàm định dạng ngày thay vì dùng thư viện mình đang có?",
       "np": [{ "mau": "instead of + V-ing", "giai": "\"thay vì làm gì\" — sau giới từ of luôn là V-ing hoặc danh từ.", "vd": "Write a test instead of fixing it by hand every time.", "vdV": "Viết một test thay vì lần nào cũng sửa tay." }] },

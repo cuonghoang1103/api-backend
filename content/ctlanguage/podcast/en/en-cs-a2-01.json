@@ -39,7 +39,7 @@
       "np": [{ "mau": "teach + người + điều gì (quá khứ: taught)", "giai": "Teach có hai tân ngữ: teach me a dish. Quá khứ bất quy tắc: teach → taught.", "vd": "My grandfather taught me chess.", "vdV": "Ông mình dạy mình chơi cờ vua." }] },
     { "ai": "M", "t": "The first dish was fried eggs with tomatoes. It was terrible, but I ate all of it.", "v": "Món đầu tiên là trứng chiên cà chua. Nó dở tệ, nhưng mình vẫn ăn hết." },
     { "ai": "M", "t": "By the end of the year, I could cook ten dishes. My roommates loved our Sunday dinners.", "v": "Đến cuối năm, mình nấu được mười món. Hai bạn cùng phòng rất thích những bữa tối Chủ nhật của bọn mình.",
-      "np": [{ "mau": "could + V (khả năng trong quá khứ)", "giai": "\"could\" = quá khứ của can, nói về việc đã làm được trong quá khứ. \"By the end of…\" = tính đến cuối…", "vd": "By the age of six, I could read.", "vdV": "Đến sáu tuổi thì mình đọc được rồi." }] },
+      "np": [{ "mau": "could + V (khả năng trong quá khứ)", "giai": "\"could\" = quá khứ của can, nói về khả năng chung hồi đó: biết làm, làm được. Làm được MỘT lần cụ thể thì dùng was able to: I was able to finish on time yesterday. \"By the end of…\" = tính đến cuối…", "vd": "By the age of six, I could read.", "vdV": "Đến sáu tuổi thì mình đọc được rồi." }] },
     { "ai": "J", "t": "So your roommates became your friends?", "v": "Vậy là các bạn cùng phòng thành bạn của bạn à?",
       "khac": [
         { "kieu": "thân mật", "t": "So you all became friends in the end?", "v": "Vậy rốt cuộc mấy bạn thành bạn bè luôn hả?" }

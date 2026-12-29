@@ -69,8 +69,8 @@
         {
           "mau": "How long have you had + N?",
           "giai": "Hiện tại hoàn thành: hỏi việc bắt đầu trong quá khứ và vẫn còn tới bây giờ.",
-          "vd": "How long have you lived here?",
-          "vdV": "Bạn sống ở đây bao lâu rồi?"
+          "vd": "How long have you had this cough?",
+          "vdV": "Bạn bị ho thế này bao lâu rồi?"
         }
       ]
     },
@@ -153,8 +153,8 @@
         {
           "mau": "every + số + hours",
           "giai": "Tần suất: every six hours (cứ sáu tiếng một lần), every day, every morning.",
-          "vd": "The bus comes every ten minutes.",
-          "vdV": "Cứ mười phút có một chuyến xe buýt."
+          "vd": "Take one tablet every eight hours.",
+          "vdV": "Cứ tám tiếng uống một viên."
         }
       ]
     },

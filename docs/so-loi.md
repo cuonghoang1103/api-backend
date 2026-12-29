@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web khu ngoại ngữ — Seed tiếng Anh lúc deploy ghi đè bài đọc đã soạn lại (DOCNGHE2912)
+- Triệu chứng: thấy trước khi xảy ra. Nạp bản bài đọc Anh mới xong thì lượt deploy kế tiếp sẽ trả 7 bài về bản cũ, mất nhãn, bảng từ và lời giải.
+- Nguyên nhân: `deploy.sh` chạy `my-language-en-seed.mjs --apply` mỗi lần, script này ghi đè theo tựa, không xem bài đã có bản mới hơn chưa.
+- Cách sửa (commit cùng mục này): bài đã có trong CSDL và đã soạn lại ở `content/ctlanguage/bai-doc/en` thì seed bỏ qua. Script nạp mới so băm của bản gốc và bản từng ghi, bài có người sửa tay thì không đè. Có kiểm thử.
+- Ảnh hưởng: 7 bài đọc Anh cũ. Bài nghe Anh vẫn nạp qua seed như trước.
+- Bài học: thêm nguồn dữ liệu thứ hai cho cùng một bảng thì phải tìm mọi script đang ghi bảng đó, nhất là script chạy lúc deploy.
+
+### 29/12/2026 — Web khu ngoại ngữ — Bài đọc Nhật, Trung cũ có câu sai hoặc nói quá (DOCNGHE2912)
+- Triệu chứng: bài 私の一日 tắm hai lần trong ngày; bài chợ dịch 斤 không rõ là nửa ký; vài bài viết "luôn", "phải" cho việc có ngoại lệ (cửa hàng mở 24 giờ, tắt điện thoại trên tàu, đốt pháo dịp Tết).
+- Nguyên nhân: bài sinh nhanh, chưa có người soát nghĩa và ngoại lệ, cũng không có danh sách chuẩn để đo cấp.
+- Cách sửa (commit cùng mục này): sửa câu, ghi rõ từng chỗ ở trường `sua` của tệp bài. Đo cấp bằng danh sách HSK, JLPT, NGSL. Furigana đối chiếu với JMdict và bộ tách từ của máy, pinyin đối chiếu với CEDICT.
+- Ảnh hưởng: 10 bài cũ, có hiệu lực sau khi chạy `scripts/ctlanguage/nap-bai-doc.mjs --ghi`. Giữ nguyên id và thứ tự bài.
+- Bài học: câu về phong tục, dịch vụ nên viết "nhiều nơi", "thường" khi có ngoại lệ.
+
 ### 29/12/2026 — Web khu ngoại ngữ — Mục Nghe Nhật, Trung ghi "Sắp có" dù kho Podcast đầy bài (DOCNGHE2912)
 - Triệu chứng: mở Nghe tiếng Nhật hoặc Trung thấy trang trống; Nghe tiếng Anh có 11 bài nhưng không thấy cấp, không lọc được.
 - Nguyên nhân: trang chỉ đọc bảng bài nghe riêng, bảng này không có bài Nhật và Trung. 78 tập podcast của hai tiếng nằm ở trang khác. Sảnh đếm bảng riêng ra 0 nên ghi "Sắp có".

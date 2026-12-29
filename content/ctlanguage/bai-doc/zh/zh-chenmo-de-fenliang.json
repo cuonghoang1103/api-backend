@@ -1,0 +1,68 @@
+{
+ "id": "zh-chenmo-de-fenliang",
+ "nn": "zh",
+ "cap": "HSK6",
+ "tua": "沉默的分量",
+ "tuaViet": "Sức nặng của im lặng",
+ "gioiThieu": "Im lặng là đồng ý, là phản đối, hay là đang nghĩ? Bài nghị luận ngắn về những khoảng lặng trong cuộc họp và trong nhà.",
+ "chuDe": "Giao tiếp",
+ "doan": [
+  [
+   {"t": "{不少|bùshǎo}{人|rén}{害怕|hàipà}{谈话|tánhuà}{中|zhōng}{的|de}{停顿|tíngdùn}。", "v": "Không ít người sợ những khoảng dừng trong cuộc nói chuyện."},
+   {"t": "{两|liǎng}{个|gè}{人|rén}{面对面|miànduìmiàn}{坐着|zuòzhe}，{只要|zhǐyào}{几|jǐ}{秒钟|miǎozhōng}{没有|méiyǒu}{声音|shēngyīn}，{就|jiù}{有人|yǒurén}{急着|jízhe}{找|zhǎo}{话题|huàtí}，{仿佛|fǎngfú}{沉默|chénmò}{是|shì}{一个|yíge}{必须|bìxū}{马上|mǎshàng}{堵|dǔ}{上|shàng}{的|de}{漏洞|lòudòng}。", "v": "Hai người ngồi đối diện nhau, chỉ cần vài giây không có tiếng nói là đã có người vội tìm chuyện, như thể im lặng là một lỗ hổng phải bịt ngay."},
+   {"t": "{可是|kěshì}，{沉默|chénmò}{果真|guǒzhēn}{什么|shénme}{都|dōu}{没有|méiyǒu}{说|shuō}{吗|ma}？", "v": "Nhưng im lặng có thật là không nói gì không?"}
+  ],
+  [
+   {"t": "{先|xiān}{看|kàn}{会议室|huìyìshì}。", "v": "Hãy nhìn vào phòng họp trước."},
+   {"t": "{负责人|fùzérén}{介绍|jièshào}{完|wán}{方案|fāng'àn}，{问|wèn}：“{大家|dàjiā}{有|yǒu}{意见|yìjiàn}{吗|ma}？”", "v": "Người phụ trách trình bày xong phương án, hỏi: \"Mọi người có ý kiến gì không?\""},
+   {"t": "{没有|méiyǒu}{人|rén}{开口|kāikǒu}，{于是|yúshì}{方案|fāng'àn}“{一致|yízhì}{通过|tōngguò}”。", "v": "Không ai lên tiếng, thế là phương án được \"nhất trí thông qua\"."},
+   {"t": "{两|liǎng}{周|zhōu}{后|hòu}{项目|xiàngmù}{出|chū}{了|le}{问题|wèntí}，{才|cái}{有人|yǒurén}{小声|xiǎoshēng}{承认|chéngrèn}：“{其实|qíshí}{我|wǒ}{当时|dāngshí}{就|jiù}{觉得|juéde}{不|bù}{妥|tuǒ}。”", "v": "Hai tuần sau dự án có trục trặc, mới có người nói nhỏ thừa nhận: \"Thật ra lúc đó tôi đã thấy không ổn.\""},
+   {"t": "{这里|zhèlǐ}{的|de}{沉默|chénmò}{并非|bìngfēi}{赞成|zànchéng}，{而是|érshì}{一|yì}{种|zhǒng}{计算|jìsuàn}：{说|shuō}{出来|chūlai}{的|de}{代价|dàijià}{由|yóu}{自己|zìjǐ}{承担|chéngdān}，{不|bù}{说|shuō}{的|de}{代价|dàijià}{则|zé}{由|yóu}{大家|dàjiā}{分摊|fēntān}。", "v": "Im lặng ở đây không phải tán thành mà là một phép tính: nói ra thì cái giá mình tự gánh, không nói thì cái giá mọi người chia nhau."},
+   {"t": "{把|bǎ}{这样|zhèyàng}{的|de}{安静|ānjìng}{当作|dàngzuò}{共识|gòngshí}，{与其|yǔqí}{说|shuō}{是|shì}{误会|wùhuì}，{不如|bùrú}{说|shuō}{是|shì}{图|tú}{省事|shěngshì}。", "v": "Coi sự yên lặng như thế là đồng thuận, nói là hiểu lầm thì chẳng bằng nói là muốn đỡ việc."}
+  ],
+  [
+   {"t": "{然而|rán'ér}，{换|huàn}{一个|yíge}{场合|chǎnghé}，{沉默|chénmò}{又|yòu}{可能|kěnéng}{是|shì}{最|zuì}{体贴|tǐtiē}{的|de}{回答|huídá}。", "v": "Thế nhưng đổi sang một hoàn cảnh khác, im lặng lại có thể là câu trả lời ân cần nhất."},
+   {"t": "{一位|yíwèi}{朋友|péngyou}{失去|shīqù}{亲人|qīnrén}{后|hòu}{告诉|gàosu}{我|wǒ}，{那|nà}{段|duàn}{日子|rìzi}{里|lǐ}，{安慰|ānwèi}{的|de}{话|huà}{她|tā}{一|yí}{句|jù}{也|yě}{不|bú}{记得|jìde}，{只|zhǐ}{记得|jìde}{有|yǒu}{个|gè}{同学|tóngxué}{每天|měitiān}{傍晚|bàngwǎn}{来|lái}，{坐|zuò}{一会儿|yíhuìr}，{削|xiāo}{个|gè}{苹果|píngguǒ}，{然后|ránhòu}{离开|líkāi}。", "v": "Một người bạn sau khi mất người thân kể với tôi rằng, trong quãng ngày ấy, lời an ủi thì cô không nhớ câu nào, chỉ nhớ có một người bạn học chiều nào cũng tới, ngồi một lát, gọt quả táo rồi về."},
+   {"t": "“{她|tā}{没有|méiyǒu}{劝|quàn}{我|wǒ}{坚强|jiānqiáng}，”{朋友|péngyou}{说|shuō}，“{所以|suǒyǐ}{在|zài}{她|tā}{面前|miànqián}，{我|wǒ}{不用|búyòng}{假装|jiǎzhuāng}{坚强|jiānqiáng}。”", "v": "\"Bạn ấy không khuyên mình phải mạnh mẽ,\" cô nói, \"nên trước mặt bạn ấy, mình không phải giả vờ mạnh mẽ.\""}
+  ],
+  [
+   {"t": "{同样|tóngyàng}{是|shì}{不|bù}{说话|shuōhuà}，{前者|qiánzhě}{是|shì}{回避|huíbì}，{后者|hòuzhě}{是|shì}{陪伴|péibàn}，{差别|chābié}{不|bú}{在|zài}{声音|shēngyīn}，{而|ér}{在|zài}{说话|shuōhuà}{人|rén}{有没有|yǒuméiyǒu}{把|bǎ}{自己|zìjǐ}{从|cóng}{对方|duìfāng}{身边|shēnbiān}{撤走|chèzǒu}。", "v": "Cùng là không nói, người trước là né tránh, người sau là ở bên; khác biệt không nằm ở âm thanh mà ở chỗ người ta có rút mình khỏi bên cạnh đối phương hay không."},
+   {"t": "{会议|huìyì}{上|shàng}{的|de}{人|rén}{人|rén}{在|zài}{心|xīn}{不|bú}{在|zài}；{那|nà}{位|wèi}{同学|tóngxué}{一|yì}{言|yán}{不|bù}{发|fā}，{却|què}{始终|shǐzhōng}{在场|zàichǎng}。", "v": "Người trong cuộc họp thì thân ở đó mà lòng không ở đó; còn người bạn học kia không nói một lời, nhưng luôn có mặt."}
+  ],
+  [
+   {"t": "{因此|yīncǐ}，{学会|xuéhuì}{倾听|qīngtīng}，{或许|huòxǔ}{要|yào}{从|cóng}{学会|xuéhuì}{分辨|fēnbiàn}{沉默|chénmò}{开始|kāishǐ}。", "v": "Vì vậy, học cách lắng nghe có lẽ phải bắt đầu từ học cách phân biệt im lặng."},
+   {"t": "{负责人|fùzérén}{不妨|bùfáng}{把|bǎ}“{有没有|yǒuméiyǒu}{意见|yìjiàn}”{改成|gǎichéng}“{你|nǐ}{最|zuì}{担心|dānxīn}{的|de}{是|shì}{哪|nǎ}{一点|yìdiǎn}”，{给|gěi}{犹豫|yóuyù}{的|de}{人|rén}{一个|yíge}{开口|kāikǒu}{的|de}{台阶|táijiē}；", "v": "Người phụ trách không ngại đổi \"có ý kiến gì không\" thành \"anh chị lo nhất điểm nào\", cho người còn do dự một bậc thềm để lên tiếng;"},
+   {"t": "{而|ér}{面对|miànduì}{悲伤|bēishāng}{的|de}{人|rén}，{我们|wǒmen}{也|yě}{不必|búbì}{急于|jíyú}{填满|tiánmǎn}{每|měi}{一|yí}{段|duàn}{空白|kòngbái}。", "v": "còn trước người đang đau buồn, ta cũng không cần vội lấp đầy mọi khoảng trống."},
+   {"t": "{话|huà}{说|shuō}{得|de}{多|duō}，{未必|wèibì}{走|zǒu}{得|de}{近|jìn}；{有|yǒu}{分量|fènliàng}{的|de}，{往往|wǎngwǎng}{是|shì}{那个|nàge}{愿意|yuànyì}{留|liú}{下来|xiàlai}{的|de}{人|rén}。", "v": "Nói nhiều chưa chắc đã gần nhau; cái có sức nặng thường là người chịu ở lại."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "沉默", "doc": "chénmò", "nghia": "im lặng"},
+  {"chu": "停顿", "doc": "tíngdùn", "nghia": "ngắt, dừng"},
+  {"chu": "仿佛", "doc": "fǎngfú", "nghia": "như thể"},
+  {"chu": "漏洞", "doc": "lòudòng", "nghia": "lỗ hổng"},
+  {"chu": "一致", "doc": "yízhì", "nghia": "nhất trí"},
+  {"chu": "不妥", "doc": "bùtuǒ", "nghia": "không ổn"},
+  {"chu": "并非", "doc": "bìngfēi", "nghia": "hoàn toàn không phải"},
+  {"chu": "代价", "doc": "dàijià", "nghia": "cái giá phải trả"},
+  {"chu": "承担", "doc": "chéngdān", "nghia": "gánh chịu"},
+  {"chu": "分摊", "doc": "fēntān", "nghia": "chia nhau gánh"},
+  {"chu": "共识", "doc": "gòngshí", "nghia": "đồng thuận"},
+  {"chu": "与其……不如……", "doc": "yǔqíbùrú", "nghia": "thà nói… còn hơn…, chẳng bằng"},
+  {"chu": "体贴", "doc": "tǐtiē", "nghia": "ân cần, chu đáo"},
+  {"chu": "坚强", "doc": "jiānqiáng", "nghia": "mạnh mẽ, kiên cường"},
+  {"chu": "回避", "doc": "huíbì", "nghia": "né tránh"},
+  {"chu": "陪伴", "doc": "péibàn", "nghia": "ở bên, bầu bạn"},
+  {"chu": "倾听", "doc": "qīngtīng", "nghia": "lắng nghe"},
+  {"chu": "不妨", "doc": "bùfáng", "nghia": "không ngại gì, cứ thử"},
+  {"chu": "犹豫", "doc": "yóuyù", "nghia": "do dự"},
+  {"chu": "未必", "doc": "wèibì", "nghia": "chưa chắc"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "{会议|huìyì}{上|shàng}{没有|méiyǒu}{人|rén}{开口|kāikǒu}，{作者|zuòzhě}{认为|rènwéi}{主要|zhǔyào}{原因|yuányīn}{是|shì}{什么|shénme}？", "options": ["{大家|dàjiā}{都|dōu}{赞成|zànchéng}{这个|zhège}{方案|fāng'àn}", "{大家|dàjiā}{不|bù}{想|xiǎng}{独自|dúzì}{承担|chéngdān}{说|shuō}{出来|chūlai}{的|de}{后果|hòuguǒ}", "{大家|dàjiā}{没|méi}{听|tīng}{懂|dǒng}{方案|fāng'àn}", "{负责人|fùzérén}{没有|méiyǒu}{给|gěi}{大家|dàjiā}{留|liú}{出|chū}{提问|tíwèn}{的|de}{机会|jīhuì}"], "correctIndex": 1, "explanation": "说出来的代价由自己承担，不说的代价则由大家分摊: im lặng là một phép tính lợi hại. Người phụ trách có hỏi, nên đáp án cuối sai."},
+  {"id": "q2", "kind": "mc", "prompt": "“{与其|yǔqí}{说|shuō}{是|shì}{误会|wùhuì}，{不如|bùrú}{说|shuō}{是|shì}{图|tú}{省事|shěngshì}”{批评|pīpíng}{的|de}{是|shì}{谁|shéi}？", "options": ["{会后|huìhòu}{小声|xiǎoshēng}{说话|shuōhuà}{的|de}{员工|yuángōng}", "{失去|shīqù}{亲人|qīnrén}{的|de}{朋友|péngyou}", "{所有|suǒyǒu}{害怕|hàipà}{停顿|tíngdùn}{的|de}{人|rén}", "{把|bǎ}{安静|ānjìng}{当作|dàngzuò}{同意|tóngyì}{的|de}{人|rén}"], "correctIndex": 3, "explanation": "Chủ ngữ của câu là 把这样的安静当作共识: người coi im lặng là đồng thuận vì muốn đỡ việc (图省事), tức người điều hành cuộc họp."},
+  {"id": "q3", "kind": "mc", "prompt": "{削|xiāo}{苹果|píngguǒ}{的|de}{同学|tóngxué}{为什么|wèishénme}{让|ràng}{朋友|péngyou}{印象|yìnxiàng}{最|zuì}{深|shēn}？", "options": ["{她|tā}{说|shuō}{的|de}{话|huà}{最|zuì}{有|yǒu}{道理|dàoli}", "{她|tā}{带|dài}{来|lái}{了|le}{很多|hěnduō}{朋友|péngyou}{喜欢|xǐhuan}{的|de}{礼物|lǐwù}", "{她|tā}{的|de}{陪伴|péibàn}{不|bù}{要求|yāoqiú}{朋友|péngyou}{假装|jiǎzhuāng}{坚强|jiānqiáng}", "{她|tā}{帮|bāng}{朋友|péngyou}{解决|jiějué}{了|le}{实际|shíjì}{困难|kùnnan}"], "correctIndex": 2, "explanation": "她没有劝我坚强，所以在她面前，我不用假装坚强: bạn ấy ở bên mà không đòi hỏi gì. Bài nhấn mạnh việc có mặt, không phải lời nói hay quà."},
+  {"id": "q4", "kind": "mc", "prompt": "{作者|zuòzhě}{用|yòng}{什么|shénme}{标准|biāozhǔn}{区分|qūfēn}{两|liǎng}{种|zhǒng}{沉默|chénmò}？", "options": ["{人|rén}{是否|shìfǒu}{真正|zhēnzhèng}{留|liú}{在|zài}{对方|duìfāng}{身边|shēnbiān}", "{沉默|chénmò}{的|de}{时间|shíjiān}{长短|chángduǎn}", "{场合|chǎnghé}{是否|shìfǒu}{正式|zhèngshì}", "{说话|shuōhuà}{人|rén}{和|hé}{听话|tīnghuà}{人|rén}{是不是|shìbushì}{很|hěn}{熟|shú}"], "correctIndex": 0, "explanation": "差别不在声音，而在说话人有没有把自己从对方身边撤走: tiêu chuẩn là còn ở bên hay đã rút lui."},
+  {"id": "q5", "kind": "mc", "prompt": "{作者|zuòzhě}{建议|jiànyì}{把|bǎ}“{有没有|yǒuméiyǒu}{意见|yìjiàn}”{改成|gǎichéng}“{你|nǐ}{最|zuì}{担心|dānxīn}{的|de}{是|shì}{哪|nǎ}{一点|yìdiǎn}”，{理由|lǐyóu}{最|zuì}{可能|kěnéng}{是|shì}{什么|shénme}？", "options": ["{后|hòu}{一|yì}{种|zhǒng}{问法|wènfǎ}{更|gèng}{客气|kèqi}", "{后|hòu}{一|yì}{种|zhǒng}{问法|wènfǎ}{默认|mòrèn}{有|yǒu}{担心|dānxīn}，{让|ràng}{人|rén}{更|gèng}{容易|róngyì}{开口|kāikǒu}", "{后|hòu}{一|yì}{种|zhǒng}{问法|wènfǎ}{可以|kěyǐ}{节省|jiéshěng}{时间|shíjiān}", "{后|hòu}{一|yì}{种|zhǒng}{问法|wènfǎ}{能|néng}{让|ràng}{大家|dàjiā}{都|dōu}{同意|tóngyì}"], "correctIndex": 1, "explanation": "Câu hỏi mới coi việc có điều lo là bình thường (默认 là mặc định), nên người do dự có 台阶, một cớ dễ dàng để lên tiếng. Lý do này phải suy ra, bài chỉ nói tới \"bậc thềm\"."}
+ ]
+}

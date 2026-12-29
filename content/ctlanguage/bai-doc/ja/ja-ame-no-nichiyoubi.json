@@ -1,0 +1,46 @@
+{
+ "id": "ja-ame-no-nichiyoubi",
+ "nn": "ja",
+ "cap": "N5",
+ "tua": "雨の日曜日",
+ "tuaViet": "Chủ nhật trời mưa",
+ "gioiThieu": "Định ra công viên thì trời mưa. Hai anh em làm gì ở nhà?",
+ "chuDe": "Gia đình",
+ "doan": [
+  [
+   {"t": "{今日|きょう}は{日曜日|にちようび}です。", "v": "Hôm nay là Chủ nhật."},
+   {"t": "{朝|あさ}から{雨|あめ}が{降|ふ}っています。", "v": "Trời mưa từ sáng."},
+   {"t": "{弟|おとうと}は「{公園|こうえん}へ{行|い}きたい」と{言|い}いました。", "v": "Em trai nói: \"Em muốn ra công viên.\""},
+   {"t": "でも、{外|そと}はとても{寒|さむ}いです。", "v": "Nhưng bên ngoài lạnh lắm."}
+  ],
+  [
+   {"t": "{私|わたし}は「うちでケーキを{作|つく}りましょう」と{言|い}いました。", "v": "Tôi nói: \"Mình làm bánh ở nhà đi.\""},
+   {"t": "うちに{卵|たまご}と{牛乳|ぎゅうにゅう}がありました。", "v": "Nhà có trứng và sữa."},
+   {"t": "でも、{砂糖|さとう}がありませんでした。", "v": "Nhưng không có đường."},
+   {"t": "{私|わたし}は{傘|かさ}を{持|も}って、{近|ちか}くの{店|みせ}へ{行|い}きました。", "v": "Tôi cầm ô, đi tới cửa hàng gần nhà."}
+  ],
+  [
+   {"t": "{午後|ごご}、{二人|ふたり}でケーキを{作|つく}りました。", "v": "Buổi chiều, hai anh em cùng làm bánh."},
+   {"t": "ケーキは{少|すこ}し{小|ちい}さかったですが、とてもおいしかったです。", "v": "Bánh hơi nhỏ, nhưng rất ngon."},
+   {"t": "{弟|おとうと}は「{来週|らいしゅう}も{雨|あめ}がいいです」と{言|い}いました。", "v": "Em trai nói: \"Tuần sau cũng mưa thì thích.\""}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "降る", "doc": "ふる", "nghia": "rơi (mưa, tuyết)"},
+  {"chu": "外", "doc": "そと", "nghia": "bên ngoài"},
+  {"chu": "作る", "doc": "つくる", "nghia": "làm, nấu"},
+  {"chu": "牛乳", "doc": "ぎゅうにゅう", "nghia": "sữa bò"},
+  {"chu": "砂糖", "doc": "さとう", "nghia": "đường (ăn)"},
+  {"chu": "傘", "doc": "かさ", "nghia": "ô, dù"},
+  {"chu": "近く", "doc": "ちかく", "nghia": "gần đây"},
+  {"chu": "二人で", "doc": "ふたりで", "nghia": "hai người cùng nhau"},
+  {"chu": "来週", "doc": "らいしゅう", "nghia": "tuần sau"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Vì sao hai anh em không ra công viên?", "options": ["Công viên đóng cửa", "Em trai mệt", "Trời mưa và lạnh", "Họ phải học bài"], "correctIndex": 2, "explanation": "朝から雨が降っています và 外はとても寒いです."},
+  {"id": "q2", "kind": "mc", "prompt": "Trong nhà thiếu thứ gì để làm bánh?", "options": ["Trứng", "Đường", "Sữa", "Bánh mì"], "correctIndex": 1, "explanation": "砂糖がありませんでした: 砂糖 là đường. Trứng và sữa thì đã có."},
+  {"id": "q3", "kind": "mc", "prompt": "Người viết ra cửa hàng bằng cách nào?", "options": ["Đi, có mang ô", "Đi xe buýt", "Đi cùng em trai bằng xe đạp", "Không ra cửa hàng"], "correctIndex": 0, "explanation": "傘を持って、近くの店へ行きました: 持って là mang theo. Cửa hàng ở gần nhà."},
+  {"id": "q4", "kind": "mc", "prompt": "Chiếc bánh thế nào?", "options": ["To và ngọt", "Nhỏ và không ngon", "To nhưng không ngon", "Hơi nhỏ nhưng rất ngon"], "correctIndex": 3, "explanation": "少し小さかったですが、とてもおいしかった: が nối hai ý trái nhau."},
+  {"id": "q5", "kind": "mc", "prompt": "Vì sao em trai nói 来週も雨がいいです?", "options": ["Em muốn ngủ cả ngày", "Em không thích công viên nữa", "Em thấy ở nhà làm bánh rất vui", "Em muốn mua ô mới"], "correctIndex": 2, "explanation": "Bài không nói thẳng. Sau buổi làm bánh, em lại mong tuần sau mưa tiếp, nên có thể đoán em rất vui."}
+ ]
+}

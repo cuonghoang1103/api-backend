@@ -1,0 +1,65 @@
+{
+ "id": "en-the-job-interview",
+ "nn": "en",
+ "cap": "B1",
+ "tua": "The Job Interview",
+ "tuaViet": "Buổi phỏng vấn xin việc",
+ "gioiThieu": "Cường đi phỏng vấn: những câu hỏi quen thuộc, một đoạn mã có lỗi và điều người phỏng vấn thật sự để ý.",
+ "chuDe": "Công việc",
+ "cu": true,
+ "doan": [
+  [
+   {"t": "The morning of the interview, Cường woke up before his alarm.", "v": "Sáng ngày phỏng vấn, Cường thức dậy trước cả chuông báo."},
+   {"t": "He had prepared for days, but he still felt butterflies in his stomach.", "v": "Anh đã chuẩn bị nhiều ngày, nhưng vẫn thấy hồi hộp."},
+   {"t": "He put on his best shirt, ate a light breakfast, and left home early to avoid the traffic.", "v": "Anh mặc chiếc áo đẹp nhất, ăn sáng nhẹ, và rời nhà sớm để tránh kẹt xe."}
+  ],
+  [
+   {"t": "He arrived at the company fifteen minutes before the interview.", "v": "Anh đến công ty trước giờ phỏng vấn mười lăm phút."},
+   {"t": "A receptionist offered him a glass of water and asked him to wait.", "v": "Một lễ tân mời anh cốc nước và bảo anh chờ."},
+   {"t": "While he waited, Cường took a deep breath and reminded himself of his practice.", "v": "Trong lúc chờ, Cường hít một hơi thật sâu và tự nhắc mình về những gì đã luyện tập."},
+   {"t": "\"Just be honest and stay calm,\" he thought.", "v": "\"Cứ trung thực và bình tĩnh,\" anh nghĩ."}
+  ],
+  [
+   {"t": "Soon, a woman came to greet him.", "v": "Chẳng mấy chốc, một người phụ nữ ra chào anh."},
+   {"t": "\"Hi, Cường.", "v": "\"Chào Cường."},
+   {"t": "I'm Mai, the team leader.", "v": "Mình là Mai, trưởng nhóm."},
+   {"t": "Thanks for coming.\"", "v": "Cảm ơn bạn đã đến.\""},
+   {"t": "They shook hands and walked into a bright meeting room.", "v": "Họ bắt tay và bước vào một phòng họp sáng sủa."},
+   {"t": "The interview began with easy questions: \"Tell me about yourself,\" and \"Why do you want to work here?\"", "v": "Buổi phỏng vấn bắt đầu bằng những câu dễ: \"Hãy giới thiệu về bản thân,\" và \"Vì sao bạn muốn làm ở đây?\""},
+   {"t": "Cường had practiced these, so he answered clearly and gave real examples from his past projects.", "v": "Cường đã luyện những câu này nên trả lời rõ ràng và đưa ví dụ thật từ các dự án đã làm."}
+  ],
+  [
+   {"t": "Then came a harder part.", "v": "Rồi đến phần khó hơn."},
+   {"t": "Mai showed him a piece of code with a bug and asked him to find the problem.", "v": "Mai đưa anh một đoạn mã có lỗi và nhờ anh tìm vấn đề."},
+   {"t": "Cường read it carefully, thought out loud, and explained his idea step by step.", "v": "Cường đọc kỹ, nghĩ thành tiếng, và giải thích ý tưởng từng bước."},
+   {"t": "He did not find the answer immediately, but Mai seemed happy with how he thought about the problem.", "v": "Anh không tìm ra ngay, nhưng Mai có vẻ hài lòng với cách anh suy nghĩ về vấn đề."}
+  ],
+  [
+   {"t": "At the end, Mai asked, \"Do you have any questions for us?\"", "v": "Cuối buổi, Mai hỏi: \"Bạn có câu hỏi nào cho chúng tôi không?\""},
+   {"t": "Cường asked about the team and a normal working day.", "v": "Cường hỏi về nhóm và một ngày làm việc bình thường."},
+   {"t": "\"Great questions,\" she said with a smile.", "v": "\"Câu hỏi hay đấy,\" cô mỉm cười."},
+   {"t": "\"We'll contact you next week.\"", "v": "\"Tuần sau chúng tôi sẽ liên hệ bạn.\""},
+   {"t": "Cường left the office tired but proud.", "v": "Cường rời văn phòng, mệt nhưng tự hào."},
+   {"t": "Whatever the result, he knew he had done his best.", "v": "Dù kết quả thế nào, anh biết mình đã cố hết sức."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "butterflies in one's stomach", "nghia": "cảm giác hồi hộp, bồn chồn"},
+  {"chu": "receptionist", "nghia": "lễ tân"},
+  {"chu": "take a deep breath", "nghia": "hít một hơi thật sâu"},
+  {"chu": "remind", "nghia": "nhắc nhở"},
+  {"chu": "greet", "nghia": "chào đón"},
+  {"chu": "shake hands", "nghia": "bắt tay"},
+  {"chu": "team leader", "nghia": "trưởng nhóm"},
+  {"chu": "think out loud", "nghia": "nói ra điều mình đang nghĩ"},
+  {"chu": "immediately", "nghia": "ngay lập tức"},
+  {"chu": "proud", "nghia": "tự hào"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Why did Cường leave home early?", "options": ["To eat breakfast", "To avoid the traffic", "To meet a friend", "To buy a shirt"], "correctIndex": 1, "explanation": "\"left home early to avoid the traffic\": to + động từ nêu mục đích."},
+  {"id": "q2", "kind": "mc", "prompt": "What did Mai ask him to do in the harder part?", "options": ["Write an essay about his past projects", "Draw a picture of the system", "Find a bug in some code", "Make a phone call"], "correctIndex": 2, "explanation": "Phần khó bắt đầu ở \"Then came a harder part\": \"Mai showed him a piece of code with a bug and asked him to find the problem\"."},
+  {"id": "q3", "kind": "mc", "prompt": "What seemed to please Mai?", "options": ["How he thought about the problem", "His clothes", "His fast answer", "The school he went to"], "correctIndex": 0, "explanation": "\"Mai seemed happy with how he thought about the problem\". Anh không tìm ra đáp án ngay, nên không phải vì trả lời nhanh."},
+  {"id": "q4", "kind": "open", "prompt": "What did Cường do while he waited for the interview?", "sampleAnswer": "He took a deep breath and reminded himself of his practice.", "explanation": "Ở đoạn 2, câu có \"While he waited\"."},
+  {"id": "q5", "kind": "open", "prompt": "What questions would YOU ask at the end of an interview? (Bạn sẽ hỏi gì ở cuối buổi phỏng vấn?)", "sampleAnswer": "I would ask about the team, the daily tasks, and the chance to learn new skills.", "explanation": "Dùng: I would ask about … / What is … like?"}
+ ]
+}

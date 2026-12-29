@@ -1,0 +1,67 @@
+{
+ "id": "zh-xiu-san-shifu",
+ "nn": "zh",
+ "cap": "HSK5",
+ "tua": "修伞的老周",
+ "tuaViet": "Ông Chu sửa ô",
+ "gioiThieu": "Sửa một chiếc ô tốn gần bằng mua ô mới. Vậy vì sao vẫn có người mang tới sửa?",
+ "chuDe": "Nghề cũ",
+ "doan": [
+  [
+   {"t": "{我们|wǒmen}{小区|xiǎoqū}{门口|ménkǒu}{有|yǒu}{一个|yíge}{很|hěn}{小|xiǎo}{的|de}{修理|xiūlǐ}{摊|tān}，{摊主|tānzhǔ}{姓|xìng}{周|Zhōu}，{大家|dàjiā}{都|dōu}{叫|jiào}{他|tā}{老周|Lǎozhōu}。", "v": "Trước cổng khu nhà tôi có một quầy sửa chữa rất nhỏ, chủ quầy họ Chu, ai cũng gọi là ông Chu."},
+   {"t": "{他|tā}{修|xiū}{拉链|lāliàn}、{配|pèi}{钥匙|yàoshi}，{但|dàn}{最|zuì}{拿手|náshǒu}{的|de}{是|shì}{修|xiū}{伞|sǎn}。", "v": "Ông sửa khoá kéo, đánh chìa khoá, nhưng giỏi nhất là sửa ô."}
+  ],
+  [
+   {"t": "{上|shàng}{周|zhōu}{刮|guā}{大风|dàfēng}，{我|wǒ}{的|de}{伞|sǎn}{断|duàn}{了|le}{一|yì}{根|gēn}{骨架|gǔjià}，{本来|běnlái}{打算|dǎsuàn}{直接|zhíjiē}{扔掉|rēngdiào}。", "v": "Tuần trước gió to, chiếc ô của tôi gãy một nan, vốn định vứt luôn."},
+   {"t": "{毕竟|bìjìng}{网上|wǎngshàng}{一|yì}{把|bǎ}{新|xīn}{伞|sǎn}{不过|búguò}{二三十|èrsānshí}{块|kuài}，{修|xiū}{一次|yícì}{却|què}{要|yào}{十五|shíwǔ}{块|kuài}，{怎么|zěnme}{算|suàn}{都|dōu}{不|bù}{划算|huásuàn}。", "v": "Suy cho cùng, một chiếc ô mới trên mạng chỉ hai ba chục tệ, sửa một lần lại mất mười lăm tệ, tính kiểu gì cũng không đáng."},
+   {"t": "{可是|kěshì}{那|nà}{天|tiān}{我|wǒ}{恰好|qiàhǎo}{路过|lùguò}{他|tā}{的|de}{摊子|tānzi}，{就|jiù}{顺便|shùnbiàn}{问|wèn}{了|le}{一|yí}{句|jù}。", "v": "Nhưng hôm đó tôi tình cờ đi ngang quầy của ông, tiện thể hỏi một câu."}
+  ],
+  [
+   {"t": "{老周|Lǎozhōu}{接过|jiēguò}{伞|sǎn}，{没有|méiyǒu}{马上|mǎshàng}{动手|dòngshǒu}，{而是|érshì}{把|bǎ}{伞|sǎn}{撑|chēng}{开|kāi}，{对着|duìzhe}{光|guāng}{看|kàn}{了|le}{半天|bàntiān}。", "v": "Ông Chu đón lấy chiếc ô, không bắt tay vào làm ngay mà giương ô ra, soi lên ánh sáng nhìn hồi lâu."},
+   {"t": "“{伞|sǎn}{面|miàn}{是|shì}{好|hǎo}{的|de}，{布|bù}{也|yě}{结实|jiēshi}，”{他|tā}{说|shuō}，“{坏|huài}{的|de}{只是|zhǐshì}{这|zhè}{一|yì}{小|xiǎo}{段|duàn}。", "v": "\"Mặt ô còn tốt, vải cũng chắc,\" ông nói, \"hỏng chỉ có một đoạn nhỏ này."},
+   {"t": "{你|nǐ}{要是|yàoshi}{嫌|xián}{贵|guì}，{我|wǒ}{教|jiāo}{你|nǐ}{自己|zìjǐ}{修|xiū}。”", "v": "Nếu cậu chê đắt thì tôi dạy cậu tự sửa.\""}
+  ],
+  [
+   {"t": "{我|wǒ}{有点儿|yǒudiǎnr}{不好意思|bùhǎoyìsi}，{就|jiù}{蹲|dūn}{在|zài}{旁边|pángbiān}{看|kàn}{他|tā}{干活儿|gànhuór}。", "v": "Tôi hơi ngượng, bèn ngồi xổm bên cạnh xem ông làm."},
+   {"t": "{他|tā}{从|cóng}{一个|yíge}{铁盒|tiěhé}{里|lǐ}{挑|tiāo}{出|chū}{一|yì}{根|gēn}{旧|jiù}{骨架|gǔjià}，{比|bǐ}{了|le}{比|bǐ}{长短|chángduǎn}，{剪断|jiǎnduàn}，{再|zài}{用|yòng}{细|xì}{铁丝|tiěsī}{固定|gùdìng}{好|hǎo}。", "v": "Ông chọn trong hộp sắt ra một nan ô cũ, ướm dài ngắn, cắt bớt, rồi dùng sợi thép nhỏ cố định lại."},
+   {"t": "{那|nà}{盒|hé}{骨架|gǔjià}{都|dōu}{是|shì}{从|cóng}{别人|biéren}{扔掉|rēngdiào}{的|de}{伞|sǎn}{上|shàng}{拆|chāi}{下来|xiàlai}{的|de}。", "v": "Cả hộp nan ấy đều tháo ra từ những chiếc ô người khác vứt đi."},
+   {"t": "{我|wǒ}{问|wèn}{他|tā}{现在|xiànzài}{还|hái}{有|yǒu}{多少|duōshao}{人|rén}{来|lái}{修|xiū}{伞|sǎn}，{他|tā}{笑|xiào}{着|zhe}{说|shuō}：“{下雨|xiàyǔ}{天|tiān}{多|duō}{一点儿|yìdiǎnr}，{不过|búguò}{来|lái}{的|de}{人|rén}{往往|wǎngwǎng}{不是|búshì}{为了|wèile}{省钱|shěngqián}。”", "v": "Tôi hỏi bây giờ còn bao nhiêu người tới sửa ô, ông cười nói: \"Ngày mưa thì nhiều hơn chút, nhưng người ta tới thường không phải để tiết kiệm tiền.\""}
+  ],
+  [
+   {"t": "{我|wǒ}{后来|hòulái}{才|cái}{明白|míngbai}{这|zhè}{句|jù}{话|huà}。", "v": "Mãi sau tôi mới hiểu câu ấy."},
+   {"t": "{排|pái}{在|zài}{我|wǒ}{后面|hòumian}{的|de}{阿姨|āyí}{拿|ná}{着|zhe}{一|yì}{把|bǎ}{褪色|tuìsè}{的|de}{花|huā}{伞|sǎn}，{说|shuō}{是|shì}{女儿|nǚ'ér}{上|shàng}{大学|dàxué}{时|shí}{买|mǎi}{给|gěi}{她|tā}{的|de}。", "v": "Bác đứng sau tôi cầm một chiếc ô hoa đã phai màu, nói là con gái mua cho hồi học đại học."},
+   {"t": "{新|xīn}{伞|sǎn}{当然|dāngrán}{更|gèng}{漂亮|piàoliang}，{但|dàn}{不是|búshì}{那|nà}{一|yì}{把|bǎ}。", "v": "Ô mới dĩ nhiên đẹp hơn, nhưng không phải chiếc ô ấy."}
+  ],
+  [
+   {"t": "{我|wǒ}{付|fù}{了|le}{十五|shíwǔ}{块|kuài}{钱|qián}，{撑|chēng}{着|zhe}{修|xiū}{好|hǎo}{的|de}{伞|sǎn}{回家|huíjiā}。", "v": "Tôi trả mười lăm tệ, che chiếc ô đã sửa về nhà."},
+   {"t": "{从|cóng}{价格|jiàgé}{上|shàng}{看|kàn}，{我|wǒ}{大概|dàgài}{还是|háishi}{亏|kuī}{了|le}；{可是|kěshì}{从|cóng}{那|nà}{以后|yǐhòu}，{每次|měicì}{想|xiǎng}{扔|rēng}{东西|dōngxi}{之前|zhīqián}，{我|wǒ}{都|dōu}{会|huì}{先|xiān}{看看|kànkan}{到底|dàodǐ}{坏|huài}{在|zài}{哪儿|nǎr}。", "v": "Xét về giá thì có lẽ tôi vẫn thiệt; nhưng từ đó, mỗi lần định vứt món gì, tôi đều nhìn xem rốt cuộc nó hỏng ở đâu trước đã."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "修理", "doc": "xiūlǐ", "nghia": "sửa chữa"},
+  {"chu": "摊", "doc": "tān", "nghia": "quầy, sạp nhỏ"},
+  {"chu": "拿手", "doc": "náshǒu", "nghia": "sở trường, giỏi nhất"},
+  {"chu": "骨架", "doc": "gǔjià", "nghia": "khung, nan (ô)"},
+  {"chu": "毕竟", "doc": "bìjìng", "nghia": "suy cho cùng, dù sao"},
+  {"chu": "划算", "doc": "huásuàn", "nghia": "đáng tiền, có lợi"},
+  {"chu": "恰好", "doc": "qiàhǎo", "nghia": "vừa khéo, đúng lúc"},
+  {"chu": "顺便", "doc": "shùnbiàn", "nghia": "tiện thể"},
+  {"chu": "撑", "doc": "chēng", "nghia": "giương (ô), chống"},
+  {"chu": "结实", "doc": "jiēshi", "nghia": "chắc chắn, bền"},
+  {"chu": "嫌", "doc": "xián", "nghia": "chê"},
+  {"chu": "蹲", "doc": "dūn", "nghia": "ngồi xổm"},
+  {"chu": "固定", "doc": "gùdìng", "nghia": "cố định"},
+  {"chu": "拆", "doc": "chāi", "nghia": "tháo ra"},
+  {"chu": "往往", "doc": "wǎngwǎng", "nghia": "thường thường"},
+  {"chu": "褪色", "doc": "tuìsè", "nghia": "phai màu"},
+  {"chu": "亏", "doc": "kuī", "nghia": "lỗ, thiệt"},
+  {"chu": "到底", "doc": "dàodǐ", "nghia": "rốt cuộc"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "“{我|wǒ}”{原来|yuánlái}{为什么|wèishénme}{想|xiǎng}{把|bǎ}{伞|sǎn}{扔掉|rēngdiào}？", "options": ["{伞|sǎn}{面|miàn}{已经|yǐjīng}{褪色|tuìsè}{了|le}", "{觉得|juéde}{修|xiū}{伞|sǎn}{不|bù}{划算|huásuàn}", "{找|zhǎo}{不|bú}{到|dào}{修|xiū}{伞|sǎn}{的|de}{人|rén}", "{朋友|péngyou}{要|yào}{送|sòng}“{我|wǒ}”{新|xīn}{伞|sǎn}"], "correctIndex": 1, "explanation": "一把新伞不过二三十块，修一次却要十五块，怎么算都不划算: tính ra sửa không đáng tiền. Chiếc ô phai màu là của người khác."},
+  {"id": "q2", "kind": "mc", "prompt": "{老周|Lǎozhōu}{说|shuō}“{我|wǒ}{教|jiāo}{你|nǐ}{自己|zìjǐ}{修|xiū}”，{可以|kěyǐ}{看出|kànchū}{他|tā}{是|shì}{什么|shénme}{样|yàng}{的|de}{人|rén}？", "options": ["{很|hěn}{想|xiǎng}{早点儿|zǎodiǎnr}{下班|xiàbān}", "{不|bú}{愿意|yuànyì}{给|gěi}{年轻人|niánqīngrén}{修|xiū}{伞|sǎn}", "{担心|dānxīn}“{我|wǒ}”{修|xiū}{完|wán}{伞|sǎn}{不|bú}{付钱|fùqián}{就|jiù}{走|zǒu}{了|le}", "{比起|bǐqǐ}{赚钱|zhuànqián}，{更|gèng}{在乎|zàihu}{东西|dōngxi}{能|néng}{不|bù}{能|néng}{接着|jiēzhe}{用|yòng}"], "correctIndex": 3, "explanation": "Khách chê đắt mà ông sẵn sàng dạy cách tự sửa, tức là chịu mất tiền công. Ông còn giữ lại nan ô cũ để dùng lại."},
+  {"id": "q3", "kind": "mc", "prompt": "{铁盒|tiěhé}{里|lǐ}{的|de}{旧|jiù}{骨架|gǔjià}{是|shì}{从|cóng}{哪儿|nǎr}{来|lái}{的|de}？", "options": ["{从|cóng}{别人|biéren}{扔掉|rēngdiào}{的|de}{伞|sǎn}{上|shàng}{拆|chāi}{下来|xiàlai}{的|de}", "{老周|Lǎozhōu}{在|zài}{网上|wǎngshàng}{便宜|piányi}{买|mǎi}{的|de}", "{排队|páiduì}{的|de}{阿姨|āyí}{送|sòng}{给|gěi}{他|tā}{的|de}", "{从|cóng}“{我|wǒ}”{那|nà}{把|bǎ}{坏|huài}{伞|sǎn}{上|shàng}{剪|jiǎn}{下来|xiàlai}{的|de}"], "correctIndex": 0, "explanation": "那盒骨架都是从别人扔掉的伞上拆下来的: 拆 là tháo ra."},
+  {"id": "q4", "kind": "mc", "prompt": "“{新|xīn}{伞|sǎn}{当然|dāngrán}{更|gèng}{漂亮|piàoliang}，{但|dàn}{不是|búshì}{那|nà}{一|yì}{把|bǎ}”{是|shì}{什么|shénme}{意思|yìsi}？", "options": ["{新|xīn}{伞|sǎn}{的|de}{质量|zhìliàng}{都|dōu}{不|bù}{好|hǎo}", "{阿姨|āyí}{买|mǎi}{错|cuò}{了|le}{伞|sǎn}", "{有些|yǒuxiē}{东西|dōngxi}{的|de}{价值|jiàzhí}{在于|zàiyú}{它|tā}{带来|dàilái}{的|de}{回忆|huíyì}", "{旧|jiù}{伞|sǎn}{比|bǐ}{新|xīn}{伞|sǎn}{更|gèng}{贵|guì}"], "correctIndex": 2, "explanation": "Chiếc ô là quà của con gái. Ô mới đẹp hơn nhưng không thay được kỷ niệm. 回忆 là ký ức."},
+  {"id": "q5", "kind": "mc", "prompt": "{作者|zuòzhě}{最后|zuìhòu}{的|de}{态度|tàidu}{是|shì}{什么|shénme}？", "options": ["{以后|yǐhòu}{什么|shénme}{东西|dōngxi}{都|dōu}{不|bù}{扔|rēng}", "{扔|rēng}{东西|dōngxi}{以前|yǐqián}{先|xiān}{看看|kànkan}{能|néng}{不|bù}{能|néng}{修|xiū}", "{后悔|hòuhuǐ}{花|huā}{了|le}{十五|shíwǔ}{块|kuài}{钱|qián}", "{觉得|juéde}{每个|měige}{人|rén}{都|dōu}{应该|yīnggāi}{学会|xuéhuì}{自己|zìjǐ}{修|xiū}{伞|sǎn}"], "correctIndex": 1, "explanation": "Tác giả vẫn nhận là 大概还是亏了 (có lẽ vẫn thiệt về tiền), nhưng đổi thói quen: xem hỏng ở đâu rồi mới quyết. Bài không nói sẽ không bao giờ vứt đồ."}
+ ]
+}

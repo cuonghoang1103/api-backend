@@ -1,0 +1,66 @@
+{
+ "id": "en-saying-no-at-work",
+ "nn": "en",
+ "cap": "B2",
+ "tua": "The Colleague Who Always Said Yes",
+ "tuaViet": "Người đồng nghiệp lúc nào cũng gật đầu",
+ "gioiThieu": "Việc gì cũng nhận giúp khiến ai cũng quý Tuấn, cho tới tuần anh trễ hẹn ba việc cùng lúc.",
+ "chuDe": "Công việc",
+ "doan": [
+  [
+   {"t": "For his first two years at the company, Tuấn was the most popular person in the office.", "v": "Hai năm đầu ở công ty, Tuấn là người được quý nhất văn phòng."},
+   {"t": "If a presentation needed checking or a printer needed coaxing back to life, someone would call his name, and he would come.", "v": "Có bài thuyết trình cần xem lại hay cái máy in cần dỗ cho chạy, ai đó sẽ gọi tên anh, và anh tới."},
+   {"t": "He never complained, and he never seemed to be in a hurry.", "v": "Anh không bao giờ than phiền, cũng chẳng bao giờ có vẻ vội."}
+  ],
+  [
+   {"t": "What nobody noticed was that he did his own work after everyone had gone home.", "v": "Điều không ai để ý là anh làm việc của mình sau khi mọi người đã về hết."},
+   {"t": "He told himself that this was temporary, that being helpful was an investment, and that people would remember it.", "v": "Anh tự nhủ rằng chuyện này chỉ tạm thời, rằng giúp người là một khoản đầu tư, và mọi người sẽ nhớ."},
+   {"t": "Then, one week in March, three deadlines fell on the same Friday, and he missed all of them.", "v": "Rồi một tuần tháng Ba, ba hạn chót rơi vào cùng một ngày thứ Sáu, và anh trễ cả ba."}
+  ],
+  [
+   {"t": "His manager, Ms. Hạnh, did not shout.", "v": "Quản lý của anh, chị Hạnh, không quát mắng."},
+   {"t": "She asked him to write down everything he had done that week, including the favours.", "v": "Chị bảo anh viết ra mọi việc đã làm trong tuần, kể cả những việc giúp người khác."},
+   {"t": "The list filled two pages.", "v": "Danh sách dài hai trang."},
+   {"t": "\"I would have moved one of those deadlines if I had known,\" she said.", "v": "\"Nếu biết trước, chị đã dời một trong mấy hạn đó,\" chị nói."},
+   {"t": "\"When you say yes to everyone, the only person you're saying no to is the one who is relying on you without realising it.\"", "v": "\"Khi em gật đầu với tất cả mọi người, người duy nhất em từ chối lại là người đang trông cậy vào em mà không hay biết.\""}
+  ],
+  [
+   {"t": "Tuấn's first attempts at refusing were clumsy.", "v": "Những lần từ chối đầu tiên của Tuấn rất vụng."},
+   {"t": "He apologised so much that people ended up comforting him.", "v": "Anh xin lỗi nhiều tới mức người ta quay ra an ủi anh."},
+   {"t": "Gradually, however, he found a sentence that worked: \"I can do it on Thursday, or I can show you how to do it now.\"", "v": "Nhưng dần dần, anh tìm ra một câu dùng được: \"Thứ Năm mình làm được, hoặc giờ mình chỉ bạn cách làm.\""},
+   {"t": "To his surprise, most people chose to learn.", "v": "Điều khiến anh ngạc nhiên là phần lớn chọn học."}
+  ],
+  [
+   {"t": "Not every conversation went smoothly.", "v": "Không phải cuộc nói chuyện nào cũng suôn sẻ."},
+   {"t": "One colleague, who was used to leaving work on his desk at five o'clock, told him that he had become selfish.", "v": "Một đồng nghiệp quen để việc lên bàn anh lúc năm giờ chiều bảo rằng anh đã trở nên ích kỷ."},
+   {"t": "Tuấn went home upset, and he nearly gave in the next morning.", "v": "Tuấn buồn bực ra về, và sáng hôm sau suýt nữa thì chịu thua."},
+   {"t": "Then he looked at the two-page list again, and he noticed that he could not remember a single favour going in the other direction.", "v": "Rồi anh xem lại danh sách hai trang ấy, và nhận ra mình không nhớ nổi lần nào người kia giúp ngược lại."}
+  ],
+  [
+   {"t": "He is still helpful, and he is, by his own account, slightly less popular.", "v": "Anh vẫn hay giúp người, và theo lời anh thì bớt được quý một chút."},
+   {"t": "A few colleagues who used to stop by his desk no longer do.", "v": "Vài đồng nghiệp trước hay ghé bàn anh thì nay không ghé nữa."},
+   {"t": "\"That was useful information, too,\" he says.", "v": "\"Đó cũng là một thông tin có ích,\" anh nói."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "coax", "nghia": "dỗ, nhẹ nhàng làm cho"},
+  {"chu": "be in a hurry", "nghia": "vội"},
+  {"chu": "temporary", "nghia": "tạm thời"},
+  {"chu": "investment", "nghia": "khoản đầu tư"},
+  {"chu": "deadline", "nghia": "hạn chót"},
+  {"chu": "favour", "nghia": "việc giúp đỡ"},
+  {"chu": "rely on", "nghia": "trông cậy vào"},
+  {"chu": "attempt", "nghia": "sự cố gắng, lần thử"},
+  {"chu": "clumsy", "nghia": "vụng về"},
+  {"chu": "end up doing", "nghia": "rốt cuộc lại làm"},
+  {"chu": "gradually", "nghia": "dần dần"},
+  {"chu": "by his own account", "nghia": "theo lời chính anh ấy kể"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "What was the hidden cost of Tuấn's helpfulness?", "options": ["His colleagues secretly disliked him", "He had to do his own work late in the evening", "He lost part of his salary", "He had to repair the office equipment at home"], "correctIndex": 1, "explanation": "\"he did his own work after everyone had gone home\": cái giá là làm việc riêng ngoài giờ mà không ai biết."},
+  {"id": "q2", "kind": "mc", "prompt": "Why did Ms. Hạnh ask him to make a list?", "options": ["To decide which colleague should be punished", "To check whether he was telling the truth", "To give his favours to someone else", "To see where his time had really gone"], "correctIndex": 3, "explanation": "Danh sách gồm cả \"the favours\" và dài hai trang; nhờ đó thấy lý do trễ hạn. Câu sau của chị cho thấy chị chỉ tiếc là không được biết sớm."},
+  {"id": "q3", "kind": "mc", "prompt": "Who is \"the one who is relying on you without realising it\"?", "options": ["The manager, who did not know about his problem", "The customer who sent the three deadlines", "The colleague whose printer was broken", "Tuấn himself"], "correctIndex": 0, "explanation": "Chị Hạnh trông vào việc của anh đúng hạn mà không hề biết nó đang gặp nguy: \"I would have moved one of those deadlines if I had known\"."},
+  {"id": "q4", "kind": "mc", "prompt": "What made his new sentence effective?", "options": ["It made people feel guilty about asking", "It showed that he was busier than others", "It offered real choices instead of a plain refusal", "It let him avoid helping anybody"], "correctIndex": 2, "explanation": "\"I can do it on Thursday, or I can show you how to do it now\": người nghe vẫn có đường giải quyết, nên không thấy bị gạt đi."},
+  {"id": "q5", "kind": "mc", "prompt": "What does Tuấn mean by \"useful information\" at the end?", "options": ["He now knows how to manage his deadlines better", "He has learned which people valued only his help", "He has found out who breaks the printer", "He knows that being popular is important at work"], "correctIndex": 1, "explanation": "Những người thôi ghé bàn khi anh bớt giúp cho thấy họ tới vì được giúp chứ không vì thân. Ý này ngầm, bài không nói thẳng."}
+ ]
+}

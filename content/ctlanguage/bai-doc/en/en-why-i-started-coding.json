@@ -1,0 +1,64 @@
+{
+ "id": "en-why-i-started-coding",
+ "nn": "en",
+ "cap": "B1",
+ "tua": "Why I Started Coding",
+ "tuaViet": "Vì sao tôi bắt đầu học lập trình",
+ "gioiThieu": "Từ một câu nói của bạn tới một nghề: những ngày đầu bực bội và niềm vui mỗi lần sửa được lỗi.",
+ "chuDe": "Học tập",
+ "cu": true,
+ "doan": [
+  [
+   {"t": "I still remember the first time I wrote a computer program.", "v": "Tôi vẫn nhớ lần đầu tiên viết một chương trình máy tính."},
+   {"t": "I was nineteen, and I had no idea what I was doing.", "v": "Khi đó tôi mười chín tuổi và chẳng biết mình đang làm gì."},
+   {"t": "A friend showed me a simple website he had built, and I was amazed.", "v": "Một người bạn cho tôi xem một trang web đơn giản cậu ấy tự làm, và tôi kinh ngạc."},
+   {"t": "\"You made this?\" I asked.", "v": "\"Cậu làm ra cái này á?\" tôi hỏi."},
+   {"t": "\"Anyone can learn,\" he replied.", "v": "\"Ai học cũng được mà,\" cậu ấy đáp."},
+   {"t": "That sentence changed my life.", "v": "Câu nói đó đã thay đổi cuộc đời tôi."}
+  ],
+  [
+   {"t": "At first, coding was frustrating.", "v": "Lúc đầu, lập trình rất bực bội."},
+   {"t": "My programs did not work, and the error messages made no sense to me.", "v": "Chương trình của tôi không chạy, còn các thông báo lỗi thì vô nghĩa với tôi."},
+   {"t": "I spent hours looking for a missing comma.", "v": "Tôi mất hàng giờ chỉ để tìm một dấu phẩy bị thiếu."},
+   {"t": "Many times, I wanted to give up.", "v": "Nhiều lần tôi muốn bỏ cuộc."},
+   {"t": "But every time I finally fixed a bug, I felt a small victory.", "v": "Nhưng mỗi lần cuối cùng sửa được lỗi, tôi lại thấy như một chiến thắng nhỏ."},
+   {"t": "That feeling kept me going.", "v": "Cảm giác đó giữ tôi tiếp tục."}
+  ],
+  [
+   {"t": "Slowly, things began to make sense.", "v": "Dần dần, mọi thứ bắt đầu sáng tỏ."},
+   {"t": "I learned that programming is not about memorizing everything.", "v": "Tôi nhận ra lập trình không phải là học thuộc mọi thứ."},
+   {"t": "It is about solving problems step by step, and about being patient with yourself.", "v": "Nó là giải quyết vấn đề từng bước một, và là kiên nhẫn với chính mình."},
+   {"t": "The internet became my classroom: free tutorials, forums, and the code of other developers taught me more than any textbook.", "v": "Internet trở thành lớp học của tôi: các bài hướng dẫn miễn phí, diễn đàn, và mã của những lập trình viên khác dạy tôi nhiều hơn bất kỳ cuốn sách nào."}
+  ],
+  [
+   {"t": "Today, I work as a software developer, and I still learn something new almost every day.", "v": "Hôm nay, tôi làm lập trình viên phần mềm, và gần như ngày nào tôi cũng học được điều mới."},
+   {"t": "Technology changes fast, so I can never stop studying.", "v": "Công nghệ thay đổi nhanh, nên tôi không bao giờ ngừng học."},
+   {"t": "But I don't mind.", "v": "Nhưng tôi không ngại."},
+   {"t": "For me, coding is like a puzzle that never ends — and I love solving puzzles.", "v": "Với tôi, lập trình như một câu đố không có hồi kết — và tôi yêu việc giải đố."}
+  ],
+  [
+   {"t": "If you are thinking about learning to code, my advice is simple: start small, be patient, and don't be afraid of mistakes.", "v": "Nếu bạn đang nghĩ đến việc học lập trình, lời khuyên của tôi rất đơn giản: bắt đầu từ nhỏ, kiên nhẫn, và đừng sợ sai."},
+   {"t": "Every expert was once a beginner who refused to quit.", "v": "Mọi chuyên gia đều từng là người mới không chịu bỏ cuộc."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "amazed", "nghia": "kinh ngạc"},
+  {"chu": "frustrating", "nghia": "gây bực bội, nản"},
+  {"chu": "make no sense", "nghia": "vô nghĩa, không hiểu nổi"},
+  {"chu": "comma", "nghia": "dấu phẩy"},
+  {"chu": "give up", "nghia": "bỏ cuộc"},
+  {"chu": "victory", "nghia": "chiến thắng"},
+  {"chu": "memorize", "nghia": "học thuộc lòng"},
+  {"chu": "patient", "nghia": "kiên nhẫn"},
+  {"chu": "textbook", "nghia": "sách giáo khoa"},
+  {"chu": "puzzle", "nghia": "câu đố"},
+  {"chu": "refuse", "nghia": "từ chối, nhất định không"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "How old was the writer when they first wrote a program?", "options": ["Sixteen", "Nineteen", "Twenty-one", "Twenty-five"], "correctIndex": 1, "explanation": "\"I was nineteen, and I had no idea what I was doing.\" Nineteen là 19; đừng nhầm với ninety (90)."},
+  {"id": "q2", "kind": "mc", "prompt": "According to the writer, programming is mainly about…", "options": ["Memorizing everything", "Working alone for long hours without help", "Reading textbooks", "Solving problems step by step"], "correctIndex": 3, "explanation": "Bài phủ định trước (\"not about memorizing everything\") rồi mới nêu ý chính: \"It is about solving problems step by step\"."},
+  {"id": "q3", "kind": "mc", "prompt": "What is the writer’s advice for beginners?", "options": ["Start small and don’t fear mistakes", "Learn everything first, then begin", "Avoid free lessons on the internet", "Never ask other people for help"], "correctIndex": 0, "explanation": "Lời khuyên nằm ở đoạn cuối: \"start small, be patient, and don't be afraid of mistakes\"."},
+  {"id": "q4", "kind": "open", "prompt": "Why did the writer keep going even when coding was frustrating?", "sampleAnswer": "Because every time they fixed a bug, they felt a small victory, and that feeling kept them going.", "explanation": "Ở đoạn 2. Keep going là tiếp tục, không dừng lại."},
+  {"id": "q5", "kind": "open", "prompt": "What skill do you want to learn, and why? (Viết 3–4 câu về một kỹ năng bạn muốn học và lý do.)", "sampleAnswer": "I want to learn English well because I need it for my job. It will help me read documents and talk to people from other countries.", "explanation": "Dùng: I want to learn … because … / It will help me …"}
+ ]
+}

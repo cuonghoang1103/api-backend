@@ -1,0 +1,65 @@
+{
+ "id": "en-the-boat-in-the-museum",
+ "nn": "en",
+ "cap": "C1",
+ "tua": "The Boat in the Museum",
+ "tuaViet": "Con thuyền trong bảo tàng",
+ "gioiThieu": "Bảo tàng muốn phục chế con thuyền cũ cho đẹp như mới. Con trai người đánh cá không đồng ý.",
+ "chuDe": "Văn hoá",
+ "doan": [
+  [
+   {"t": "The boat arrived at the museum on the back of a lorry, smelling of tar and forty years of fish.", "v": "Con thuyền tới bảo tàng trên thùng một chiếc xe tải, nồng mùi hắc ín và mùi cá của bốn mươi năm."},
+   {"t": "It had belonged to a man called Bảy Lợi, who had worked the estuary until his knees gave out, and it was, by common consent, the last of its kind in the province.", "v": "Nó từng là của một người tên Bảy Lợi, người bám nghề ở cửa sông tới khi đầu gối không còn chịu nổi, và ai cũng đồng tình rằng đó là chiếc cuối cùng thuộc kiểu ấy trong tỉnh."},
+   {"t": "The director was delighted.", "v": "Giám đốc bảo tàng rất mừng."},
+   {"t": "The conservator, a meticulous woman named Diệp, was already making a list.", "v": "Người phụ trách phục chế, một phụ nữ tỉ mỉ tên Diệp, đã bắt đầu lập danh sách."}
+  ],
+  [
+   {"t": "Her plan was conventional enough: strip the later repairs, replace the rotten planks with matching timber, and return the hull to the state in which it had left the boatyard.", "v": "Kế hoạch của cô khá đúng bài bản: gỡ bỏ các chỗ sửa về sau, thay những tấm ván mục bằng gỗ cùng loại, đưa thân thuyền về trạng thái lúc rời xưởng đóng."},
+   {"t": "Visitors, after all, deserved to see how such boats were truly made.", "v": "Suy cho cùng, khách tham quan xứng đáng được thấy loại thuyền ấy thật sự được đóng ra sao."},
+   {"t": "It had not occurred to anyone that the fisherman's son might object.", "v": "Không ai nghĩ rằng con trai người đánh cá lại có thể phản đối."}
+  ],
+  [
+   {"t": "\"That patch,\" he said, laying his hand on a square of flattened cooking-oil tin nailed below the waterline, \"is the year my sister was born.\"", "v": "\"Miếng vá này,\" anh nói, đặt tay lên một mảnh thùng dầu ăn đập phẳng đóng đinh dưới mớn nước, \"là năm em gái tôi ra đời.\""},
+   {"t": "There had been no money for timber.", "v": "Năm ấy không có tiền mua gỗ."},
+   {"t": "The blue paint near the stern was left over from a neighbour's shop front; the notch in the rail was where his father had tied the same rope, in the same place, ten thousand times.", "v": "Vệt sơn xanh gần đuôi thuyền là sơn thừa từ mặt tiền cửa hàng của hàng xóm; vết khuyết trên mạn thuyền là chỗ cha anh buộc cùng một sợi dây, ở cùng một chỗ, cả vạn lần."},
+   {"t": "\"Take those off and you'll have a very good boat,\" he told them.", "v": "\"Gỡ mấy thứ đó đi thì các vị sẽ có một con thuyền rất tốt,\" anh nói."},
+   {"t": "\"It just won't be ours.\"", "v": "\"Chỉ là nó không còn là thuyền của nhà tôi.\""}
+  ],
+  [
+   {"t": "Diệp did not concede at once, and her reasons were not trivial.", "v": "Diệp không nhượng bộ ngay, và lý do của cô không phải chuyện vặt."},
+   {"t": "The tin was rusting into the wood; to preserve it was, quite literally, to preserve the damage.", "v": "Miếng tôn đang gỉ ăn vào gỗ; giữ nó lại, theo đúng nghĩa đen, là giữ lại sự hư hại."},
+   {"t": "Nor was she persuaded that a family's memories should decide what the public was allowed to learn.", "v": "Cô cũng không cho rằng ký ức của một gia đình nên quyết định công chúng được biết điều gì."},
+   {"t": "If every scar was sacred, she argued, a museum was merely a shed with better lighting.", "v": "Cô lập luận rằng nếu vết sẹo nào cũng thiêng liêng thì bảo tàng chẳng qua là cái kho có đèn đẹp hơn."}
+  ],
+  [
+   {"t": "In the end they reached an arrangement that satisfied no one completely, which may be why it has lasted.", "v": "Rốt cuộc họ đi tới một cách sắp xếp không làm ai hoàn toàn vừa lòng, có lẽ vì thế mà nó bền."},
+   {"t": "One side of the hull was restored; the other was cleaned, stabilised, and otherwise left alone.", "v": "Một bên thân thuyền được phục chế; bên kia được làm sạch, gia cố, còn lại để nguyên."},
+   {"t": "Visitors walk around it, and most of them, the attendants report, spend longer on the damaged side.", "v": "Khách đi vòng quanh nó, và theo lời nhân viên trông phòng, phần lớn dừng lâu hơn ở bên hư hại."},
+   {"t": "Whether they are learning about boats there or about something else is a question the label wisely leaves open.", "v": "Ở đó họ đang tìm hiểu về thuyền hay về một điều gì khác, tấm biển chú thích đã khôn ngoan để ngỏ."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "tar", "nghia": "hắc ín"},
+  {"chu": "estuary", "nghia": "cửa sông"},
+  {"chu": "give out", "nghia": "hỏng, không còn hoạt động nổi"},
+  {"chu": "by common consent", "nghia": "theo sự đồng tình chung"},
+  {"chu": "conservator", "nghia": "người bảo quản, phục chế hiện vật"},
+  {"chu": "meticulous", "nghia": "tỉ mỉ"},
+  {"chu": "conventional", "nghia": "theo thông lệ"},
+  {"chu": "strip", "nghia": "gỡ bỏ, tước đi"},
+  {"chu": "hull", "nghia": "thân thuyền"},
+  {"chu": "it had not occurred to anyone", "nghia": "không ai nghĩ tới"},
+  {"chu": "notch", "nghia": "vết khuyết, khấc"},
+  {"chu": "concede", "nghia": "nhượng bộ, thừa nhận"},
+  {"chu": "trivial", "nghia": "vặt vãnh"},
+  {"chu": "sacred", "nghia": "thiêng liêng"},
+  {"chu": "stabilise", "nghia": "gia cố, giữ cho không hỏng thêm"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "What was the original aim of the restoration plan?", "options": ["To show the boat as it was when it was first built", "To record every repair made by the family", "To make the boat safe to use on the river again", "To reduce the cost of keeping such a large object in the museum"], "correctIndex": 0, "explanation": "\"return the hull to the state in which it had left the boatyard\": đưa về lúc mới đóng, nên phải gỡ các chỗ vá về sau."},
+  {"id": "q2", "kind": "mc", "prompt": "What does the son mean by \"It just won't be ours\"?", "options": ["The museum has not yet paid the family for the boat", "His family wants to take the boat back home", "Without the repairs, the boat would lose his family's story", "The new timber would have to be bought from another province"], "correctIndex": 2, "explanation": "Mỗi chỗ vá gắn với một chuyện: năm em gái ra đời, sơn thừa của hàng xóm, chỗ cha buộc dây. Bỏ đi thì thuyền tốt nhưng không còn là đời của gia đình."},
+  {"id": "q3", "kind": "mc", "prompt": "Which of these is one of Diệp's arguments?", "options": ["The family had no right to visit the workshop", "The tin patch was not nearly as old as the fisherman's son claimed", "Visitors would not notice the difference", "Keeping the patch meant keeping something that harmed the wood"], "correctIndex": 3, "explanation": "\"The tin was rusting into the wood; to preserve it was, quite literally, to preserve the damage\". Miếng tôn đang làm hỏng gỗ, nên giữ nó là giữ luôn chỗ hỏng."},
+  {"id": "q4", "kind": "mc", "prompt": "What is the point of the phrase \"a shed with better lighting\"?", "options": ["The museum building needs to be repaired", "A museum must select and interpret, not simply keep everything", "Old boats look better in natural light", "The family's shed was a better place for the boat"], "correctIndex": 1, "explanation": "Lập luận kiểu giả định: nếu giữ mọi vết sẹo thì bảo tàng không khác gì cái kho. Ý cô là bảo tàng phải chọn lọc và giải thích."},
+  {"id": "q5", "kind": "mc", "prompt": "What does the writer suggest by saying the label \"wisely leaves open\" the question?", "options": ["The museum staff forgot to finish the label", "Visitors should be told that the damaged side is more accurate", "The visitors' interest may be human as much as historical", "The debate between Diệp and the son was a waste of time"], "correctIndex": 2, "explanation": "Khách đứng lâu ở bên hư hại, \"learning about boats there or about something else\": điều khác ấy có lẽ là cuộc đời con người. Tác giả tán thành (wisely) việc không trả lời thay khách."}
+ ]
+}

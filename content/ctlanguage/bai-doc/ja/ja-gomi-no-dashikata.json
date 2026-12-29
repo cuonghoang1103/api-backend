@@ -1,0 +1,43 @@
+{
+ "id": "ja-gomi-no-dashikata",
+ "nn": "ja",
+ "cap": "N3",
+ "tua": "ゴミの出し方",
+ "tuaViet": "Cách đổ rác ở Nhật",
+ "gioiThieu": "Rác nào bỏ ngày nào, để ở đâu, và vì sao phải xem bảng của khu mình ở.",
+ "chuDe": "Đời sống ở Nhật",
+ "cu": true,
+ "doan": [
+  [
+   {"t": "{日本|にほん}では、ゴミの{分別|ぶんべつ}がとても{大切|たいせつ}です。", "v": "Ở Nhật, phân loại rác rất quan trọng."},
+   {"t": "{分|わ}け{方|かた}は{町|まち}によって{違|ちが}いますが、「{燃|も}えるゴミ」「{燃|も}えないゴミ」「{資源|しげん}ゴミ」に{分|わ}けるところが{多|おお}いです。", "v": "Cách chia mỗi nơi một khác, nhưng nhiều nơi chia thành \"rác cháy được\", \"rác không cháy được\" và \"rác tái chế\"."}
+  ],
+  [
+   {"t": "{燃|も}えるゴミは{生|なま}ゴミや{紙|かみ}などです。", "v": "Rác cháy được là rác bếp, giấy vụn…"},
+   {"t": "ペットボトルや{缶|かん}やびんは、{資源|しげん}ゴミになることが{多|おお}いです。", "v": "Chai nhựa, lon, chai thuỷ tinh thường là rác tái chế."},
+   {"t": "ゴミを{出|だ}す{日|ひ}も{地域|ちいき}によって{違|ちが}います。", "v": "Ngày đổ rác cũng khác nhau tuỳ khu vực."},
+   {"t": "{例|たと}えば、{月曜日|げつようび}と{木曜日|もくようび}は{燃|も}えるゴミ、{水曜日|すいようび}は{資源|しげん}ゴミという{感|かん}じです。", "v": "Chẳng hạn thứ Hai và thứ Năm là rác cháy được, thứ Tư là rác tái chế."},
+   {"t": "{決|き}められた{日|ひ}の{朝|あさ}、{決|き}められた{場所|ばしょ}に{出|だ}さなければなりません。", "v": "Phải mang ra đúng nơi quy định, vào buổi sáng của ngày quy định."},
+   {"t": "{最初|さいしょ}は{難|むずか}しいですが、{慣|な}れれば{大丈夫|だいじょうぶ}です。", "v": "Lúc đầu thấy khó, nhưng quen rồi thì ổn."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "分別", "doc": "ぶんべつ", "nghia": "phân loại (rác)"},
+  {"chu": "燃える", "doc": "もえる", "nghia": "cháy"},
+  {"chu": "資源ゴミ", "doc": "しげんゴミ", "nghia": "rác tái chế"},
+  {"chu": "分ける", "doc": "わける", "nghia": "chia ra"},
+  {"chu": "生ゴミ", "doc": "なまゴミ", "nghia": "rác bếp, rác thực phẩm"},
+  {"chu": "缶", "doc": "かん", "nghia": "lon"},
+  {"chu": "地域", "doc": "ちいき", "nghia": "khu vực"},
+  {"chu": "〜によって違う", "doc": "〜によってちがう", "nghia": "khác nhau tuỳ theo…"},
+  {"chu": "決められた", "doc": "きめられた", "nghia": "đã được quy định"},
+  {"chu": "慣れる", "doc": "なれる", "nghia": "quen"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Chai nhựa, lon thường thuộc loại rác nào?", "options": ["Rác cháy được", "Rác bếp", "Rác tái chế", "Rác không cháy được"], "correctIndex": 2, "explanation": "ペットボトルや缶やびんは、資源ゴミになることが多い: thường là vậy, vì mỗi nơi có thể khác."},
+  {"id": "q2", "kind": "mc", "prompt": "地域によって違います nghĩa là gì?", "options": ["Khác nhau tuỳ khu vực", "Khu vực nào cũng giống nhau", "Vì khu vực này sai", "Khu vực đã thay đổi"], "correctIndex": 0, "explanation": "〜によって違う: khác nhau tuỳ theo điều đứng trước."},
+  {"id": "q3", "kind": "mc", "prompt": "Trong ví dụ của bài, thứ Năm đổ rác gì?", "options": ["Rác tái chế", "Rác cháy được", "Rác không cháy được", "Không đổ rác"], "correctIndex": 1, "explanation": "月曜日と木曜日は燃えるゴミ: 木曜日 là thứ Năm. Thứ Tư (水曜日) mới là rác tái chế."},
+  {"id": "q4", "kind": "mc", "prompt": "Phải mang rác ra lúc nào?", "options": ["Tối hôm trước", "Lúc nào cũng được", "Chiều Chủ nhật", "Sáng của ngày quy định"], "correctIndex": 3, "explanation": "決められた日の朝: 決められた là thể bị động, \"đã được quy định\"."},
+  {"id": "q5", "kind": "mc", "prompt": "Người mới chuyển tới một khu khác nên làm gì trước tiên?", "options": ["Làm y như chỗ ở cũ", "Gom rác tới cuối tháng", "Xem quy định của khu mới", "Đổ mọi thứ chung một túi"], "correctIndex": 2, "explanation": "Bài không nói thẳng, nhưng cách chia và ngày đổ đều 地域によって違います, nên phải xem quy định nơi mình ở."}
+ ]
+}

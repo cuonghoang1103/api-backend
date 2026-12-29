@@ -1,0 +1,46 @@
+{
+ "id": "ja-nihon-no-shiki",
+ "nn": "ja",
+ "cap": "N4",
+ "tua": "日本の四季",
+ "tuaViet": "Bốn mùa ở Nhật Bản",
+ "gioiThieu": "Hoa anh đào, pháo hoa, lá đỏ, tuyết: mỗi mùa ở Nhật có gì.",
+ "chuDe": "Thiên nhiên",
+ "cu": true,
+ "doan": [
+  [
+   {"t": "{日本|にほん}には{四|よっ}つの{季節|きせつ}があります。", "v": "Nhật Bản có bốn mùa."},
+   {"t": "{春|はる}は{3月|さんがつ}から{5月|ごがつ}までです。", "v": "Mùa xuân từ tháng ba tới tháng năm."},
+   {"t": "{桜|さくら}が{咲|さ}いて、とてもきれいです。", "v": "Hoa anh đào nở, rất đẹp."},
+   {"t": "{公園|こうえん}でお{花見|はなみ}をする{人|ひと}がたくさんいます。", "v": "Có rất nhiều người đi ngắm hoa ở công viên."}
+  ],
+  [
+   {"t": "{夏|なつ}は{暑|あつ}くて、{湿度|しつど}が{高|たか}いです。", "v": "Mùa hè nóng và độ ẩm cao."},
+   {"t": "{7月|しちがつ}と{8月|はちがつ}には{花火大会|はなびたいかい}やお{祭|まつ}りがたくさんあります。", "v": "Tháng bảy và tháng tám có nhiều hội pháo hoa và lễ hội."},
+   {"t": "{秋|あき}は{涼|すず}しくて、{紅葉|こうよう}がきれいな{季節|きせつ}です。", "v": "Mùa thu mát mẻ, là mùa lá đỏ đẹp."},
+   {"t": "{食|た}べ{物|もの}もおいしいです。", "v": "Đồ ăn cũng ngon."},
+   {"t": "{冬|ふゆ}は{寒|さむ}いです。", "v": "Mùa đông lạnh."},
+   {"t": "{北|きた}の{地方|ちほう}では{雪|ゆき}がたくさん{降|ふ}ります。", "v": "Ở vùng phía bắc tuyết rơi nhiều."},
+   {"t": "スキーや{温泉|おんせん}が{人気|にんき}です。", "v": "Trượt tuyết và suối nước nóng rất được ưa chuộng."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "季節", "doc": "きせつ", "nghia": "mùa"},
+  {"chu": "咲く", "doc": "さく", "nghia": "nở (hoa)"},
+  {"chu": "お花見", "doc": "おはなみ", "nghia": "ngắm hoa anh đào"},
+  {"chu": "湿度", "doc": "しつど", "nghia": "độ ẩm"},
+  {"chu": "花火大会", "doc": "はなびたいかい", "nghia": "hội bắn pháo hoa"},
+  {"chu": "お祭り", "doc": "おまつり", "nghia": "lễ hội"},
+  {"chu": "涼しい", "doc": "すずしい", "nghia": "mát mẻ"},
+  {"chu": "紅葉", "doc": "こうよう", "nghia": "lá đổi màu mùa thu"},
+  {"chu": "地方", "doc": "ちほう", "nghia": "vùng, địa phương"},
+  {"chu": "人気", "doc": "にんき", "nghia": "được ưa chuộng"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Mùa xuân ở Nhật theo bài kéo dài từ tháng nào tới tháng nào?", "options": ["Tháng 3 tới tháng 5", "Tháng 1 tới tháng 3", "Tháng 7 tới tháng 8", "Tháng 9 tới tháng 11"], "correctIndex": 0, "explanation": "春は3月から5月まで: から……まで là từ… tới…. Tháng 7 và 8 là lúc có hội pháo hoa."},
+  {"id": "q2", "kind": "mc", "prompt": "Mùa hè ở Nhật thế nào?", "options": ["Nóng và khô", "Mát mẻ", "Nóng ban ngày, có tuyết ban đêm", "Nóng và ẩm"], "correctIndex": 3, "explanation": "暑くて、湿度が高い: tính từ đuôi い đổi thành くて để nối. 湿度が高い là độ ẩm cao."},
+  {"id": "q3", "kind": "mc", "prompt": "Mùa nào hay đi ngắm lá đỏ?", "options": ["Mùa xuân", "Mùa hè", "Mùa thu", "Mùa đông"], "correctIndex": 2, "explanation": "秋は……紅葉がきれいな季節です: 紅葉 là lá đổi màu."},
+  {"id": "q4", "kind": "mc", "prompt": "Ở đâu tuyết rơi nhiều?", "options": ["Khắp nước Nhật", "Vùng phía bắc", "Vùng phía nam", "Chỉ trên núi Phú Sĩ"], "correctIndex": 1, "explanation": "北の地方では雪がたくさん降ります: 北 là phía bắc."},
+  {"id": "q5", "kind": "mc", "prompt": "花火大会やお祭り: trợ từ や cho biết điều gì?", "options": ["Chỉ có đúng hai thứ này", "Phải chọn một trong hai", "Hai thứ trái ngược nhau", "Đây là vài ví dụ, còn có thứ khác"], "correctIndex": 3, "explanation": "や kể vài ví dụ tiêu biểu, ngầm hiểu còn nữa. と thì liệt kê đủ."}
+ ]
+}

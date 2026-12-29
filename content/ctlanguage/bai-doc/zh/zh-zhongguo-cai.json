@@ -1,0 +1,41 @@
+{
+ "id": "zh-zhongguo-cai",
+ "nn": "zh",
+ "cap": "HSK4",
+ "tua": "我喜欢的中国菜",
+ "tuaViet": "Món Trung Quốc tôi thích",
+ "gioiThieu": "Mỗi vùng một vị, và vì sao người viết lần nào cũng gọi nồi lẩu hai ngăn.",
+ "chuDe": "Ẩm thực",
+ "cu": true,
+ "doan": [
+  [
+   {"t": "{中国菜|Zhōngguócài}{很|hěn}{有名|yǒumíng}，{每个|měige}{地方|dìfang}{的|de}{菜|cài}{都|dōu}{不|bù}{一样|yíyàng}。", "v": "Món ăn Trung Quốc rất nổi tiếng, mỗi nơi một khác."},
+   {"t": "{四川|Sìchuān}{菜|cài}{很|hěn}{辣|là}，{广东|Guǎngdōng}{菜|cài}{比较|bǐjiào}{清淡|qīngdàn}，{北京|Běijīng}{的|de}{烤鸭|kǎoyā}{非常|fēicháng}{有名|yǒumíng}。", "v": "Món Tứ Xuyên rất cay, món Quảng Đông khá thanh đạm, vịt quay Bắc Kinh thì rất nổi tiếng."}
+  ],
+  [
+   {"t": "{我|wǒ}{最|zuì}{喜欢|xǐhuan}{吃|chī}{火锅|huǒguō}。", "v": "Tôi thích ăn lẩu nhất."},
+   {"t": "{天气|tiānqì}{冷|lěng}{的|de}{时候|shíhou}，{和|hé}{朋友|péngyou}{一起|yìqǐ}{吃|chī}{火锅|huǒguō}，{太|tài}{舒服|shūfu}{了|le}！", "v": "Trời lạnh mà ăn lẩu cùng bạn bè thì thích vô cùng!"},
+   {"t": "{你|nǐ}{可以|kěyǐ}{把|bǎ}{肉|ròu}、{蔬菜|shūcài}、{豆腐|dòufu}{放进|fàngjìn}{锅|guō}{里|lǐ}，{想|xiǎng}{吃|chī}{什么|shénme}{就|jiù}{放|fàng}{什么|shénme}。", "v": "Bạn có thể cho thịt, rau, đậu phụ vào nồi, muốn ăn gì thì cho nấy."},
+   {"t": "{我|wǒ}{不|bú}{太|tài}{能|néng}{吃|chī}{辣|là}，{所以|suǒyǐ}{每次|měicì}{都|dōu}{点|diǎn}{鸳鸯锅|yuānyangguō}，{一半|yíbàn}{辣|là}，{一半|yíbàn}{不|bú}{辣|là}。", "v": "Tôi không ăn được cay lắm, nên lần nào cũng gọi nồi uyên ương, một nửa cay, một nửa không cay."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "有名", "doc": "yǒumíng", "nghia": "nổi tiếng"},
+  {"chu": "辣", "doc": "là", "nghia": "cay"},
+  {"chu": "清淡", "doc": "qīngdàn", "nghia": "thanh đạm, nhạt vừa"},
+  {"chu": "烤鸭", "doc": "kǎoyā", "nghia": "vịt quay"},
+  {"chu": "火锅", "doc": "huǒguō", "nghia": "lẩu"},
+  {"chu": "豆腐", "doc": "dòufu", "nghia": "đậu phụ"},
+  {"chu": "锅", "doc": "guō", "nghia": "nồi, chảo"},
+  {"chu": "点", "doc": "diǎn", "nghia": "gọi (món)"},
+  {"chu": "鸳鸯锅", "doc": "yuānyangguō", "nghia": "nồi lẩu hai ngăn (nồi uyên ương)"},
+  {"chu": "一半", "doc": "yíbàn", "nghia": "một nửa"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Theo bài, món Quảng Đông thế nào so với món Tứ Xuyên?", "options": ["Cay hơn", "Thanh đạm hơn", "Nổi tiếng hơn", "Đắt hơn nhiều"], "correctIndex": 1, "explanation": "四川菜很辣，广东菜比较清淡: 比较清淡 là khá thanh đạm, trái với 很辣."},
+  {"id": "q2", "kind": "mc", "prompt": "Người viết thích ăn lẩu nhất khi nào?", "options": ["Khi ở nhà một mình", "Khi trời nóng", "Khi đi công tác ở Tứ Xuyên", "Khi trời lạnh, có bạn bè"], "correctIndex": 3, "explanation": "天气冷的时候，和朋友一起吃火锅: hai điều kiện là trời lạnh và ăn cùng bạn."},
+  {"id": "q3", "kind": "mc", "prompt": "想吃什么就放什么 nghĩa là gì?", "options": ["Muốn ăn gì thì cho nấy vào nồi", "Muốn ăn gì cũng phải hỏi trước", "Cho vào nồi mọi thứ có trên bàn", "Không biết nên ăn gì"], "correctIndex": 0, "explanation": "Mẫu 想 + động từ + 什么 + 就 + 什么: hai chữ 什么 chỉ cùng một thứ, \"muốn gì thì làm nấy\"."},
+  {"id": "q4", "kind": "mc", "prompt": "Vì sao người viết gọi 鸳鸯锅?", "options": ["Nồi này rẻ nhất", "Bạn bè không ăn thịt", "Không ăn được cay lắm", "Muốn thử món mới mỗi lần"], "correctIndex": 2, "explanation": "我不太能吃辣，所以每次都点鸳鸯锅: 所以 (cho nên) nối nguyên nhân với kết quả."},
+  {"id": "q5", "kind": "mc", "prompt": "Chữ 点 trong 每次都点鸳鸯锅 có nghĩa nào?", "options": ["giờ", "gọi món", "một chút", "dấu chấm"], "correctIndex": 1, "explanation": "点 có nhiều nghĩa. Đứng trước tên món ăn thì nghĩa là gọi món (点菜)."}
+ ]
+}

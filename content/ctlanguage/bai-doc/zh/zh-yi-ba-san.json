@@ -1,0 +1,49 @@
+{
+ "id": "zh-yi-ba-san",
+ "nn": "zh",
+ "cap": "HSK2",
+ "tua": "一把伞",
+ "tuaViet": "Một chiếc ô",
+ "gioiThieu": "Trời mưa to lúc tan làm, một người lạ rủ Tiểu Lâm đi chung ô.",
+ "chuDe": "Lòng tốt",
+ "doan": [
+  [
+   {"t": "{下班|xiàbān}{的|de}{时候|shíhou}，{外边|wàibian}{下|xià}{大雨|dàyǔ}{了|le}。", "v": "Lúc tan làm, bên ngoài đổ mưa to."},
+   {"t": "{小林|Xiǎolín}{没|méi}{带|dài}{伞|sǎn}，{站|zhàn}{在|zài}{公司|gōngsī}{门口|ménkǒu}{等|děng}。", "v": "Tiểu Lâm không mang ô, đứng đợi ở cửa công ty."},
+   {"t": "{他|tā}{等|děng}{了|le}{二十|èrshí}{分钟|fēnzhōng}，{雨|yǔ}{还是|háishi}{很|hěn}{大|dà}。", "v": "Anh đợi hai mươi phút, mưa vẫn to."}
+  ],
+  [
+   {"t": "{这|zhè}{时候|shíhou}，{一个|yíge}{不|bú}{认识|rènshi}{的|de}{女孩儿|nǚháir}{走|zǒu}{过来|guòlai}{问|wèn}：“{你|nǐ}{去|qù}{地铁站|dìtiězhàn}{吗|ma}？", "v": "Lúc ấy, một cô gái lạ bước tới hỏi: \"Anh ra ga tàu điện ngầm à?"},
+   {"t": "{我们|wǒmen}{可以|kěyǐ}{一起|yìqǐ}{走|zǒu}。”", "v": "Mình đi chung được đấy.\""},
+   {"t": "{小林|Xiǎolín}{高兴|gāoxìng}{地|de}{说|shuō}：“{太|tài}{谢谢|xièxie}{你|nǐ}{了|le}！”", "v": "Tiểu Lâm vui vẻ nói: \"Cảm ơn cô nhiều lắm!\""}
+  ],
+  [
+   {"t": "{路上|lùshang}，{他们|tāmen}{说|shuō}{了|le}{很|hěn}{多|duō}{话|huà}。", "v": "Trên đường, họ nói với nhau rất nhiều chuyện."},
+   {"t": "{女孩儿|nǚháir}{也|yě}{在|zài}{这个|zhège}{楼|lóu}{里|lǐ}{工作|gōngzuò}，{她|tā}{在|zài}{八|bā}{楼|lóu}，{小林|Xiǎolín}{在|zài}{五|wǔ}{楼|lóu}。", "v": "Cô gái cũng làm việc trong toà nhà này, cô ở tầng tám, Tiểu Lâm ở tầng năm."},
+   {"t": "{到|dào}{了|le}{地铁站|dìtiězhàn}，{小林|Xiǎolín}{看见|kànjiàn}{女孩儿|nǚháir}{左边|zuǒbian}{的|de}{衣服|yīfu}{都|dōu}{湿|shī}{了|le}，{他|tā}{的|de}{衣服|yīfu}{没有|méiyǒu}{湿|shī}。", "v": "Tới ga, Tiểu Lâm thấy áo bên trái của cô gái ướt hết, còn áo anh thì không ướt."}
+  ],
+  [
+   {"t": "{第二|dì'èr}{天|tiān}{早上|zǎoshang}，{雨|yǔ}{停|tíng}{了|le}。", "v": "Sáng hôm sau, mưa đã tạnh."},
+   {"t": "{小林|Xiǎolín}{买|mǎi}{了|le}{两|liǎng}{杯|bēi}{热|rè}{咖啡|kāfēi}，{上|shàng}{了|le}{八|bā}{楼|lóu}。", "v": "Tiểu Lâm mua hai cốc cà phê nóng, lên tầng tám."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "伞", "doc": "sǎn", "nghia": "cái ô, cái dù"},
+  {"chu": "门口", "doc": "ménkǒu", "nghia": "cửa ra vào"},
+  {"chu": "等", "doc": "děng", "nghia": "đợi"},
+  {"chu": "还是", "doc": "háishi", "nghia": "vẫn, vẫn còn"},
+  {"chu": "认识", "doc": "rènshi", "nghia": "quen biết"},
+  {"chu": "地铁站", "doc": "dìtiězhàn", "nghia": "ga tàu điện ngầm"},
+  {"chu": "路上", "doc": "lùshang", "nghia": "trên đường"},
+  {"chu": "楼", "doc": "lóu", "nghia": "toà nhà; tầng"},
+  {"chu": "湿", "doc": "shī", "nghia": "ướt"},
+  {"chu": "停", "doc": "tíng", "nghia": "dừng, tạnh"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Vì sao Tiểu Lâm đứng đợi ở cửa công ty?", "options": ["Anh đợi đồng nghiệp", "Anh đợi xe taxi", "Anh không có ô", "Anh đợi cô gái tầng tám"], "correctIndex": 2, "explanation": "小林没带伞，站在公司门口等: 没带 là không mang theo. Lúc đó anh chưa quen cô gái."},
+  {"id": "q2", "kind": "mc", "prompt": "Hai người đi chung tới đâu?", "options": ["Ga tàu điện ngầm", "Quán cà phê", "Nhà của Tiểu Lâm", "Trạm xe buýt"], "correctIndex": 0, "explanation": "你去地铁站吗: 地铁站 là ga tàu điện ngầm."},
+  {"id": "q3", "kind": "mc", "prompt": "Vì sao áo của cô gái ướt mà áo Tiểu Lâm khô?", "options": ["Cô gái đi nhanh hơn", "Tiểu Lâm mặc áo mưa", "Cô gái quên mở ô", "Cô nghiêng ô về phía anh"], "correctIndex": 3, "explanation": "Bài không nói thẳng. Hai người chung một ô, chỉ một bên áo cô ướt còn anh thì khô, nên có thể đoán cô che cho anh nhiều hơn."},
+  {"id": "q4", "kind": "mc", "prompt": "Câu nào đúng về nơi làm việc của hai người?", "options": ["Cùng tầng, cùng công ty", "Cùng toà nhà, khác tầng", "Hai toà nhà cạnh nhau", "Cô gái làm ở ga tàu"], "correctIndex": 1, "explanation": "她在八楼，小林在五楼: 楼 vừa là toà nhà vừa là tầng."},
+  {"id": "q5", "kind": "mc", "prompt": "Sáng hôm sau Tiểu Lâm lên tầng tám có lẽ để làm gì?", "options": ["Trả lại chiếc ô", "Họp với khách hàng", "Cảm ơn cô gái", "Bán cà phê cho cô gái"], "correctIndex": 2, "explanation": "Anh mua 两杯热咖啡 (hai cốc) rồi lên đúng tầng cô làm việc. Ô là của cô gái, cô vẫn giữ."}
+ ]
+}

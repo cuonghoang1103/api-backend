@@ -1,0 +1,62 @@
+{
+ "id": "en-first-day-at-work",
+ "nn": "en",
+ "cap": "A2",
+ "tua": "My First Day at Work",
+ "tuaViet": "Ngày đầu tiên đi làm",
+ "gioiThieu": "Nam rất hồi hộp, nhưng ngày đầu ở chỗ làm mới không đáng sợ như anh nghĩ.",
+ "chuDe": "Công việc",
+ "cu": true,
+ "doan": [
+  [
+   {"t": "Nam was very nervous on his first day at work.", "v": "Nam rất hồi hộp trong ngày đầu đi làm."},
+   {"t": "He woke up early, put on a clean shirt, and left home before seven o'clock.", "v": "Anh dậy sớm, mặc một chiếc áo sạch sẽ, và rời nhà trước bảy giờ."},
+   {"t": "He did not want to be late.", "v": "Anh không muốn bị trễ."}
+  ],
+  [
+   {"t": "When he arrived at the office, a woman named Hoa welcomed him at the door.", "v": "Khi đến văn phòng, một người phụ nữ tên Hoa đón anh ở cửa."},
+   {"t": "\"Good morning!", "v": "\"Chào buổi sáng!"},
+   {"t": "You must be Nam,\" she said with a smile.", "v": "Chắc bạn là Nam,\" cô nói và mỉm cười."},
+   {"t": "She showed him his desk and gave him a new laptop.", "v": "Cô chỉ cho anh chỗ ngồi và đưa anh một chiếc laptop mới."},
+   {"t": "Then she introduced him to the team.", "v": "Rồi cô giới thiệu anh với cả nhóm."},
+   {"t": "Everyone was friendly.", "v": "Mọi người đều thân thiện."}
+  ],
+  [
+   {"t": "In the morning, Nam read some documents about the company.", "v": "Buổi sáng, Nam đọc một số tài liệu về công ty."},
+   {"t": "He also set up his email and learned how to use the team's chat app.", "v": "Anh cũng cài đặt email và học cách dùng ứng dụng chat của nhóm."},
+   {"t": "At noon, his teammates invited him to lunch.", "v": "Buổi trưa, đồng nghiệp rủ anh đi ăn."},
+   {"t": "They ate rice and talked about their work and hobbies.", "v": "Họ ăn cơm và trò chuyện về công việc và sở thích."},
+   {"t": "Nam felt more relaxed.", "v": "Nam thấy thoải mái hơn."}
+  ],
+  [
+   {"t": "In the afternoon, his manager gave him a small task.", "v": "Buổi chiều, quản lý giao cho anh một việc nhỏ."},
+   {"t": "It was not difficult, but Nam checked it carefully three times.", "v": "Việc không khó, nhưng Nam kiểm tra kỹ ba lần."},
+   {"t": "He wanted to do a good job.", "v": "Anh muốn làm tốt."},
+   {"t": "When he finished, his manager said, \"Well done!\"", "v": "Khi xong, quản lý nói: \"Làm tốt lắm!\""}
+  ],
+  [
+   {"t": "Nam went home tired but happy.", "v": "Nam về nhà mệt nhưng vui."},
+   {"t": "His first day was not scary at all.", "v": "Ngày đầu tiên chẳng đáng sợ chút nào."},
+   {"t": "In fact, he was excited to come back tomorrow.", "v": "Thật ra, anh còn háo hức muốn quay lại vào ngày mai."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "nervous", "nghia": "hồi hộp"},
+  {"chu": "put on", "nghia": "mặc vào"},
+  {"chu": "welcome", "nghia": "chào đón"},
+  {"chu": "introduce", "nghia": "giới thiệu"},
+  {"chu": "document", "nghia": "tài liệu"},
+  {"chu": "set up", "nghia": "cài đặt, thiết lập"},
+  {"chu": "invite", "nghia": "mời, rủ"},
+  {"chu": "relaxed", "nghia": "thoải mái"},
+  {"chu": "manager", "nghia": "quản lý"},
+  {"chu": "carefully", "nghia": "cẩn thận"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Why did Nam leave home before seven o’clock?", "options": ["He wanted breakfast", "He wanted to have breakfast with friends", "He did not want to be late", "He liked the morning"], "correctIndex": 2, "explanation": "Câu ngay sau đó: \"He did not want to be late.\""},
+  {"id": "q2", "kind": "mc", "prompt": "Who welcomed Nam at the office?", "options": ["A woman named Hoa", "The manager of the company", "His teacher", "Nobody"], "correctIndex": 0, "explanation": "\"a woman named Hoa welcomed him at the door\". Quản lý tới buổi chiều mới xuất hiện, để giao việc."},
+  {"id": "q3", "kind": "mc", "prompt": "How did Nam feel at the end of the day?", "options": ["Scared", "Angry", "Bored", "Tired but happy"], "correctIndex": 3, "explanation": "Câu gần cuối: \"Nam went home tired but happy.\" But nối hai cảm giác trái nhau."},
+  {"id": "q4", "kind": "open", "prompt": "What did Nam do in the morning at work?", "sampleAnswer": "He read documents about the company and set up his email and the chat app.", "explanation": "Tìm ở đoạn 3, câu có \"In the morning\". Read ở đây là quá khứ, đọc /red/."},
+  {"id": "q5", "kind": "open", "prompt": "Describe how you feel (or felt) on a first day, at a job or school. (Viết 2–3 câu về cảm giác ngày đầu tiên của bạn.)", "sampleAnswer": "On my first day at university, I felt nervous and shy. But my classmates were friendly, so I soon felt better.", "explanation": "Dùng: I felt … / Everyone was … / I soon felt better."}
+ ]
+}

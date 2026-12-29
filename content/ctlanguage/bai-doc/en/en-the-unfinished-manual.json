@@ -1,0 +1,65 @@
+{
+ "id": "en-the-unfinished-manual",
+ "nn": "en",
+ "cap": "C1",
+ "tua": "Nobody Reads the Manual",
+ "tuaViet": "Chẳng ai đọc sách hướng dẫn",
+ "gioiThieu": "Người viết tài liệu kỹ thuật kể về nghề làm ra thứ chỉ được nhớ tới khi có chuyện hỏng.",
+ "chuDe": "Nghề nghiệp",
+ "doan": [
+  [
+   {"t": "I write instructions for a living, which means that my readers come to me in one of two moods: impatient or desperate.", "v": "Tôi kiếm sống bằng nghề viết hướng dẫn, nghĩa là độc giả tìm tới tôi trong một trong hai tâm trạng: sốt ruột hoặc tuyệt vọng."},
+   {"t": "Nobody curls up with a manual on a rainy afternoon.", "v": "Chẳng ai cuộn mình đọc sách hướng dẫn vào một chiều mưa."},
+   {"t": "They arrive because something is blinking that should not be blinking, and they would like it to stop.", "v": "Họ tới vì có thứ gì đó đang nhấp nháy mà đáng lẽ không được nhấp nháy, và họ muốn nó thôi đi."}
+  ],
+  [
+   {"t": "When I started, I took this personally.", "v": "Hồi mới vào nghề, tôi thấy bị xúc phạm."},
+   {"t": "I produced documents of great completeness, in which every feature was described in the order in which the engineers had built it.", "v": "Tôi làm ra những tài liệu hết sức đầy đủ, trong đó mọi tính năng được mô tả theo đúng thứ tự các kỹ sư đã làm ra nó."},
+   {"t": "They were accurate, and they were useless.", "v": "Chúng chính xác, và chúng vô dụng."},
+   {"t": "A woman who managed a small clinic once rang to ask how to print a list of the day's patients.", "v": "Có lần, một phụ nữ quản lý phòng khám nhỏ gọi tới hỏi cách in danh sách bệnh nhân trong ngày."},
+   {"t": "The answer was on page 212, under a heading that only its author could have found meaningful.", "v": "Câu trả lời nằm ở trang 212, dưới một đề mục mà chỉ người viết ra nó mới thấy có nghĩa."},
+   {"t": "The author, I am sorry to say, was me.", "v": "Người viết ấy, xin thú thật, là tôi."}
+  ],
+  [
+   {"t": "That phone call taught me that a manual is not a description of a machine but one half of a conversation, and that I had been talking over the other person.", "v": "Cuộc gọi ấy dạy tôi rằng sách hướng dẫn không phải là bản mô tả cái máy mà là một nửa cuộc trò chuyện, và tôi đã nói át lời người kia."},
+   {"t": "Since then I have begun every project not with the product but with a list of sentences starting \"Help, I…\".", "v": "Từ đó, dự án nào tôi cũng bắt đầu không phải từ sản phẩm mà từ một danh sách câu mở đầu bằng \"Cứu với, tôi…\"."},
+   {"t": "It is a humbling exercise.", "v": "Đó là một bài tập khiến người ta khiêm tốn hẳn."},
+   {"t": "Features the company is proudest of seldom appear; the button that people cannot find appears constantly.", "v": "Những tính năng công ty tự hào nhất hiếm khi xuất hiện; còn cái nút người ta tìm không ra thì xuất hiện liên tục."}
+  ],
+  [
+   {"t": "There is a temptation, at this point, to conclude that a perfect product would need no manual at all.", "v": "Tới đây, người ta dễ muốn kết luận rằng một sản phẩm hoàn hảo sẽ chẳng cần sách hướng dẫn."},
+   {"t": "Designers are fond of saying so, and up to a point I agree; I have more than once written three paragraphs to excuse a badly placed switch.", "v": "Giới thiết kế thích nói thế, và ở một mức độ nào đó tôi đồng ý; đã hơn một lần tôi viết ba đoạn văn để bào chữa cho một công tắc đặt sai chỗ."},
+   {"t": "Yet some things are difficult because the world is difficult.", "v": "Thế nhưng có những thứ khó vì chính thế giới này khó."},
+   {"t": "No amount of elegance will make a dialysis schedule or a tax return self-explanatory, and pretending otherwise merely moves the blame onto the person who fails to understand.", "v": "Có tinh gọn tới đâu cũng không làm lịch chạy thận hay tờ khai thuế tự nó dễ hiểu được, và giả vờ ngược lại chỉ là đẩy lỗi sang người không hiểu."}
+  ],
+  [
+   {"t": "I no longer mind being invisible.", "v": "Giờ tôi không còn phiền vì mình vô hình."},
+   {"t": "If I have done my work well, the reader finds the line she needs, the blinking stops, and she closes the page without wondering who wrote it.", "v": "Nếu tôi làm tốt, người đọc tìm được dòng mình cần, thứ kia thôi nhấp nháy, và cô đóng trang lại mà chẳng băn khoăn ai đã viết."},
+   {"t": "It is, I have come to think, a peculiar form of courtesy: to have been in the room before someone, and to have left the light on.", "v": "Tôi dần nghĩ, đó là một dạng lịch thiệp khác thường: tới căn phòng trước ai đó, và để đèn sáng lại cho họ."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "for a living", "nghia": "để kiếm sống, làm nghề"},
+  {"chu": "desperate", "nghia": "tuyệt vọng, cùng đường"},
+  {"chu": "curl up with", "nghia": "cuộn mình thoải mái (đọc sách)"},
+  {"chu": "take something personally", "nghia": "tự ái, cho là nhắm vào mình"},
+  {"chu": "completeness", "nghia": "sự đầy đủ"},
+  {"chu": "heading", "nghia": "đề mục"},
+  {"chu": "talk over", "nghia": "nói át lời"},
+  {"chu": "humbling", "nghia": "khiến người ta khiêm tốn lại"},
+  {"chu": "seldom", "nghia": "hiếm khi"},
+  {"chu": "be fond of", "nghia": "thích, ưa"},
+  {"chu": "self-explanatory", "nghia": "tự nó đã rõ, khỏi giải thích"},
+  {"chu": "dialysis", "nghia": "chạy thận nhân tạo"},
+  {"chu": "tax return", "nghia": "tờ khai thuế"},
+  {"chu": "peculiar", "nghia": "khác thường, riêng biệt"},
+  {"chu": "courtesy", "nghia": "sự lịch thiệp"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "What was wrong with the writer's early manuals?", "options": ["They contained many technical errors that nobody had corrected", "They were too short to be helpful", "They followed the engineers' logic, not the readers' needs", "They were written in an informal style"], "correctIndex": 2, "explanation": "\"They were accurate, and they were useless\": đúng nhưng xếp \"in the order in which the engineers had built it\", nên người cần thì không tìm ra."},
+  {"id": "q2", "kind": "mc", "prompt": "What does \"I had been talking over the other person\" mean here?", "options": ["The writer had ignored what readers wanted to ask", "The writer had interrupted the woman on the phone", "The writer had used too many spoken expressions", "The writer had explained things to the wrong company"], "correctIndex": 0, "explanation": "Đây là ẩn dụ: sách hướng dẫn là một nửa cuộc trò chuyện, nói át tức là không nghe câu hỏi của người đọc."},
+  {"id": "q3", "kind": "mc", "prompt": "What do the \"Help, I…\" sentences usually reveal?", "options": ["That customers want more features", "That people rarely need any help", "That the company has every right to be proud of its design", "That companies and users care about different things"], "correctIndex": 3, "explanation": "\"Features the company is proudest of seldom appear; the button that people cannot find appears constantly\". Công ty để ý tính năng mình tự hào, người dùng để ý chỗ họ bị vướng."},
+  {"id": "q4", "kind": "mc", "prompt": "How does the writer respond to the idea that a perfect product needs no manual?", "options": ["Rejects it as completely false", "Accepts it partly, but argues that some tasks are complex by nature", "Agrees with it completely and hopes to move to a different profession", "Says that only designers can judge it"], "correctIndex": 1, "explanation": "\"up to a point I agree\" rồi Yet: \"some things are difficult because the world is difficult\", ví dụ lịch chạy thận, tờ khai thuế."},
+  {"id": "q5", "kind": "mc", "prompt": "What does the closing image of leaving the light on express?", "options": ["Regret that nobody knows the writer's name", "A wish to return to the same work again", "Quiet satisfaction in helping people who will never notice", "Concern about the cost of technical writing"], "correctIndex": 2, "explanation": "Tác giả đã nói \"I no longer mind being invisible\". Để đèn sáng cho người tới sau là giúp mà không cần được biết tới."}
+ ]
+}

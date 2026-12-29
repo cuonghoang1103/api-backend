@@ -1,0 +1,42 @@
+{
+ "id": "zh-qu-shichang",
+ "nn": "zh",
+ "cap": "HSK3",
+ "tua": "去市场买菜",
+ "tuaViet": "Đi chợ mua thức ăn",
+ "gioiThieu": "Sáng thứ Bảy ở chợ: mua gì, bao nhiêu, và món quà nhỏ của cô bán hoa quả.",
+ "chuDe": "Mua sắm",
+ "cu": true,
+ "sua": "Dịch lại 斤: một 斤 là nửa ký, bản dịch cũ ghi \"cân\" dễ hiểu nhầm là một ký.",
+ "doan": [
+  [
+   {"t": "{星期六|xīngqīliù}{早上|zǎoshang}，{我|wǒ}{和|hé}{妈妈|māma}{去|qù}{市场|shìchǎng}{买菜|mǎicài}。", "v": "Sáng thứ Bảy, tôi và mẹ đi chợ mua thức ăn."},
+   {"t": "{市场|shìchǎng}{里|lǐ}{人|rén}{很|hěn}{多|duō}，{东西|dōngxi}{也|yě}{很|hěn}{多|duō}：{有|yǒu}{蔬菜|shūcài}、{水果|shuǐguǒ}、{肉|ròu}、{鱼|yú}，{什么|shénme}{都|dōu}{有|yǒu}。", "v": "Trong chợ rất đông người, hàng cũng nhiều: rau, hoa quả, thịt, cá, thứ gì cũng có."}
+  ],
+  [
+   {"t": "{妈妈|māma}{买|mǎi}{了|le}{两|liǎng}{斤|jīn}{西红柿|xīhóngshì}、{一|yì}{斤|jīn}{鸡蛋|jīdàn}{和|hé}{一|yì}{条|tiáo}{鱼|yú}。", "v": "Mẹ mua một ký cà chua, nửa ký trứng gà và một con cá."},
+   {"t": "{我|wǒ}{想|xiǎng}{吃|chī}{苹果|píngguǒ}，{妈妈|māma}{就|jiù}{给|gěi}{我|wǒ}{买|mǎi}{了|le}{三个|sāngè}{大|dà}{苹果|píngguǒ}，{一共|yígòng}{十五|shíwǔ}{块|kuài}{钱|qián}。", "v": "Tôi muốn ăn táo, mẹ bèn mua cho tôi ba quả táo to, hết mười lăm tệ."},
+   {"t": "{卖|mài}{水果|shuǐguǒ}{的|de}{阿姨|āyí}{很|hěn}{热情|rèqíng}，{还|hái}{送|sòng}{了|le}{我们|wǒmen}{两个|liǎnggè}{橘子|júzi}。", "v": "Cô bán hoa quả rất niềm nở, còn tặng chúng tôi hai quả quýt."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "市场", "doc": "shìchǎng", "nghia": "chợ"},
+  {"chu": "蔬菜", "doc": "shūcài", "nghia": "rau"},
+  {"chu": "斤", "doc": "jīn", "nghia": "cân Trung Quốc, bằng nửa ký (500 gam)"},
+  {"chu": "西红柿", "doc": "xīhóngshì", "nghia": "cà chua"},
+  {"chu": "鸡蛋", "doc": "jīdàn", "nghia": "trứng gà"},
+  {"chu": "条", "doc": "tiáo", "nghia": "(lượng từ) con, sợi: dùng cho vật dài như cá, đường, quần"},
+  {"chu": "一共", "doc": "yígòng", "nghia": "tổng cộng"},
+  {"chu": "阿姨", "doc": "āyí", "nghia": "cô, dì (gọi người phụ nữ lớn tuổi hơn)"},
+  {"chu": "热情", "doc": "rèqíng", "nghia": "nhiệt tình, niềm nở"},
+  {"chu": "送", "doc": "sòng", "nghia": "tặng; tiễn"},
+  {"chu": "橘子", "doc": "júzi", "nghia": "quả quýt"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Mẹ mua bao nhiêu cà chua?", "options": ["Hai ký", "Một ký", "Nửa ký", "Ba quả"], "correctIndex": 1, "explanation": "两斤西红柿: một 斤 bằng 500 gam, vậy hai 斤 là một ký. Chỗ này rất dễ nhầm thành hai ký."},
+  {"id": "q2", "kind": "mc", "prompt": "Vì sao mẹ mua táo?", "options": ["Táo đang giảm giá", "Mẹ thích ăn táo", "Cô bán hàng mời mua", "Người viết muốn ăn"], "correctIndex": 3, "explanation": "我想吃苹果，妈妈就给我买了: chữ 就 cho thấy vì con muốn ăn nên mẹ mua luôn."},
+  {"id": "q3", "kind": "mc", "prompt": "Mười lăm tệ là tiền của món nào?", "options": ["Ba quả táo", "Tất cả những thứ mua ở chợ hôm đó", "Con cá", "Hai quả quýt"], "correctIndex": 0, "explanation": "三个大苹果，一共十五块钱: 一共 ở đây cộng tiền ba quả táo."},
+  {"id": "q4", "kind": "mc", "prompt": "Hai quả quýt ở đâu ra?", "options": ["Mẹ mua thêm", "Người viết mang từ nhà", "Cô bán hoa quả tặng", "Đổi bằng một quả táo"], "correctIndex": 2, "explanation": "还送了我们两个橘子: 送 ở đây là tặng, không phải trả tiền."},
+  {"id": "q5", "kind": "mc", "prompt": "什么都有 trong bài nghĩa là gì?", "options": ["Có cái gì không?", "Thứ gì cũng có", "Không có gì cả", "Muốn mua cái gì?"], "correctIndex": 1, "explanation": "什么 + 都 nghĩa là \"cái gì cũng\". Đây không phải câu hỏi."}
+ ]
+}

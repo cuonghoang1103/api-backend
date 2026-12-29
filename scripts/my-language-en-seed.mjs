@@ -15,6 +15,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PrismaClient } from '@prisma/client';
 import 'dotenv/config';
+import { docKho, seedDuocGhi } from './ctlanguage/baiDocGoi.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -51,11 +52,16 @@ async function nextOrder(model) {
   return (agg._max.order ?? -1) + 1;
 }
 
+const soanLai = new Set(docKho('en').map((b) => b.tua)); // bản mới hơn, do scripts/ctlanguage/nap-bai-doc.mjs nạp
 let ord = await nextOrder('langReadingArticle');
 for (const r of readings) {
   const existing = languageId > 0
     ? await prisma.langReadingArticle.findFirst({ where: { languageId, title: r.title }, select: { id: true, order: true } })
     : null;
+  if (!seedDuocGhi(r.title, !!existing, soanLai)) {
+    console.log(`   đọc "${r.title}": GIỮ #${existing.id} (đã soạn lại ở content/ctlanguage/bai-doc)`);
+    continue;
+  }
   const data = {
     languageId,
     level: r.level ?? null,

@@ -1,0 +1,46 @@
+{
+ "id": "ja-tanjoubi-no-hana",
+ "nn": "ja",
+ "cap": "N5",
+ "tua": "先生の誕生日",
+ "tuaViet": "Sinh nhật cô giáo",
+ "gioiThieu": "Cả lớp muốn tặng cô một món quà. Mua gì bây giờ?",
+ "chuDe": "Trường lớp",
+ "doan": [
+  [
+   {"t": "{明日|あした}は{田中先生|たなかせんせい}の{誕生日|たんじょうび}です。", "v": "Ngày mai là sinh nhật cô Tanaka."},
+   {"t": "{先生|せんせい}は{日本語|にほんご}の{先生|せんせい}です。", "v": "Cô là giáo viên tiếng Nhật."},
+   {"t": "いつもやさしくて、{授業|じゅぎょう}はとても{楽|たの}しいです。", "v": "Cô lúc nào cũng hiền, giờ học rất vui."}
+  ],
+  [
+   {"t": "{昨日|きのう}、クラスの{友達|ともだち}と{花屋|はなや}へ{行|い}きました。", "v": "Hôm qua, tôi cùng bạn trong lớp tới cửa hàng hoa."},
+   {"t": "{赤|あか}い{花|はな}は{一本|いっぽん}{500円|ごひゃくえん}でした。", "v": "Hoa đỏ một bông 500 yên."},
+   {"t": "{白|しろ}い{花|はな}は{一本|いっぽん}{200円|にひゃくえん}でした。", "v": "Hoa trắng một bông 200 yên."},
+   {"t": "{私|わたし}たちは{1000円|せんえん}だけ{持|も}っていました。", "v": "Chúng tôi chỉ mang theo 1000 yên."},
+   {"t": "それで、{白|しろ}い{花|はな}を{五本|ごほん}{買|か}いました。", "v": "Vì vậy, chúng tôi mua năm bông hoa trắng."}
+  ],
+  [
+   {"t": "それから、カードに{名前|なまえ}を{書|か}きました。", "v": "Sau đó, chúng tôi viết tên vào thiệp."},
+   {"t": "みんなの{名前|なまえ}を{日本語|にほんご}で{書|か}きました。", "v": "Chúng tôi viết tên của tất cả mọi người bằng tiếng Nhật."},
+   {"t": "{先生|せんせい}、{明日|あした}は{早|はや}く{来|き}てくださいね。", "v": "Cô ơi, mai cô tới sớm nhé!"}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "誕生日", "doc": "たんじょうび", "nghia": "sinh nhật"},
+  {"chu": "授業", "doc": "じゅぎょう", "nghia": "giờ học"},
+  {"chu": "楽しい", "doc": "たのしい", "nghia": "vui"},
+  {"chu": "花屋", "doc": "はなや", "nghia": "cửa hàng hoa"},
+  {"chu": "一本", "doc": "いっぽん", "nghia": "một bông, một cây (đếm vật dài)"},
+  {"chu": "円", "doc": "えん", "nghia": "yên Nhật"},
+  {"chu": "だけ", "nghia": "chỉ"},
+  {"chu": "それで", "nghia": "vì vậy"},
+  {"chu": "名前", "doc": "なまえ", "nghia": "tên"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Cô Tanaka dạy môn gì?", "options": ["Tiếng Nhật", "Tiếng Anh", "Âm nhạc", "Toán"], "correctIndex": 0, "explanation": "日本語の先生です: の nối hai danh từ, \"giáo viên môn tiếng Nhật\"."},
+  {"id": "q2", "kind": "mc", "prompt": "Họ mua hoa gì, mấy bông?", "options": ["Hai bông đỏ", "Năm bông đỏ", "Năm bông trắng", "Mười bông trắng"], "correctIndex": 2, "explanation": "白い花を五本買いました: 白い là trắng, 五本 là năm bông."},
+  {"id": "q3", "kind": "mc", "prompt": "Vì sao họ không mua năm bông hoa đỏ?", "options": ["Cửa hàng hết hoa đỏ", "Cô không thích màu đỏ", "Hoa đỏ không đẹp", "Không đủ tiền"], "correctIndex": 3, "explanation": "Năm bông đỏ là 500 × 5 = 2500 yên, mà họ chỉ có 1000 yên (1000円だけ). Năm bông trắng thì vừa đúng 1000 yên."},
+  {"id": "q4", "kind": "mc", "prompt": "Trên thiệp họ viết gì?", "options": ["Địa chỉ của trường", "Tên của cả lớp", "Tên cửa hàng hoa", "Một bài hát"], "correctIndex": 1, "explanation": "みんなの名前を日本語で書きました: みんな là mọi người. で chỉ phương tiện, \"bằng tiếng Nhật\"."},
+  {"id": "q5", "kind": "mc", "prompt": "Khi viết bài này, món quà đã tới tay cô chưa?", "options": ["Chưa, ngày mai mới là sinh nhật", "Rồi, tặng từ hôm qua", "Rồi, tặng sáng nay", "Chưa, vì chưa mua được gì"], "correctIndex": 0, "explanation": "明日は田中先生の誕生日です và câu cuối 明日は早く来てくださいね. Hôm qua mới là ngày đi mua hoa."}
+ ]
+}

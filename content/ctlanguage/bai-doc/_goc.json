@@ -1,0 +1,34 @@
+{
+ "en": {
+  "A Day Before the Interview": ["db45a42dceb43bfd","74234e98afe7498f"],
+  "My Family": ["918c7f999ed344b7","1751a6b8c0a9847e"],
+  "A Busy Monday": ["e5bfb8f5e14fa1ce","aff64103d87c8943"],
+  "My First Day at Work": ["d768c19f869248e0","95d2c3effaebee33"],
+  "Why I Started Coding": ["10a0628c8f47f04a","a3dd89b4eced8d6f"],
+  "My Weekend": ["c499e99d42ed8601","ce794c1ed3944a9f"],
+  "Asking for Directions": ["4a5f1bf05886faf2","15d8566b0be35084"],
+  "The Job Interview": ["07f0f1d007007fb0","af4f3fa7d607e322"]
+ },
+ "ja": {
+  "私の一日": ["2ccb412b016962c9","74234e98afe7498f"],
+  "日本の四季": ["135d12babf0e2220","74234e98afe7498f"],
+  "コンビニは便利です": ["d570a10b2b6dc3de","74234e98afe7498f"],
+  "電車のマナー": ["0287b2efd3e84653","74234e98afe7498f"],
+  "富士山に登りました": ["e08417ec4c91fbbc","74234e98afe7498f"],
+  "日本の食事のマナー": ["d44176449fb73316","74234e98afe7498f"],
+  "アルバイトの面接": ["d01fd7eaa402e81b","74234e98afe7498f"],
+  "温泉の入り方": ["f298ab57c00ec787","74234e98afe7498f"],
+  "ゴミの出し方": ["ae03fe88af89a216","74234e98afe7498f"],
+  "日本の年末年始": ["d8392711c0391326","74234e98afe7498f"]
+ },
+ "zh": {
+  "我的一天": ["ef2ba32404ac1b1e","74234e98afe7498f"],
+  "我的家": ["7930a1e2cc3fc2cf","74234e98afe7498f"],
+  "去市场买菜": ["04fb32dabcc36c5d","74234e98afe7498f"],
+  "坐高铁去上海": ["57cc17e0ec8971db","74234e98afe7498f"],
+  "中国的春节": ["7c26bafeedc2e5df","74234e98afe7498f"],
+  "我喜欢的中国菜": ["e97b8d5023b01e65","74234e98afe7498f"],
+  "手机支付": ["fbafa85268c07ea5","74234e98afe7498f"],
+  "学汉语的方法": ["13d63bbaa984eaff","74234e98afe7498f"]
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "zh-gaotie-shanghai",
+ "nn": "zh",
+ "cap": "HSK3",
+ "tua": "坐高铁去上海",
+ "tuaViet": "Đi tàu cao tốc tới Thượng Hải",
+ "gioiThieu": "Chuyến du lịch từ Bắc Kinh xuống Thượng Hải bằng tàu cao tốc.",
+ "chuDe": "Du lịch",
+ "cu": true,
+ "doan": [
+  [
+   {"t": "{上|shàng}{个|gè}{月|yuè}{我|wǒ}{去|qù}{中国|Zhōngguó}{旅游|lǚyóu}。", "v": "Tháng trước tôi đi du lịch Trung Quốc."},
+   {"t": "{我|wǒ}{先|xiān}{到|dào}{北京|Běijīng}，{在|zài}{北京|Běijīng}{玩|wán}{了|le}{三|sān}{天|tiān}，{然后|ránhòu}{坐|zuò}{高铁|gāotiě}{去|qù}{上海|Shànghǎi}。", "v": "Tôi tới Bắc Kinh trước, chơi ở đó ba ngày, rồi đi tàu cao tốc tới Thượng Hải."}
+  ],
+  [
+   {"t": "{中国|Zhōngguó}{的|de}{高铁|gāotiě}{又|yòu}{快|kuài}{又|yòu}{方便|fāngbiàn}，{从|cóng}{北京|Běijīng}{到|dào}{上海|Shànghǎi}{一千|yìqiān}{多|duō}{公里|gōnglǐ}，{只|zhǐ}{要|yào}{四|sì}{个|gè}{多|duō}{小时|xiǎoshí}。", "v": "Tàu cao tốc Trung Quốc vừa nhanh vừa tiện, từ Bắc Kinh tới Thượng Hải hơn một nghìn cây số mà chỉ mất hơn bốn tiếng."},
+   {"t": "{车|chē}{上|shàng}{很|hěn}{干净|gānjìng}，{也|yě}{很|hěn}{安静|ānjìng}。", "v": "Trên tàu rất sạch và cũng rất yên tĩnh."},
+   {"t": "{我|wǒ}{一边|yìbiān}{看|kàn}{窗外|chuāngwài}{的|de}{风景|fēngjǐng}，{一边|yìbiān}{听|tīng}{音乐|yīnyuè}，{很|hěn}{快|kuài}{就|jiù}{到|dào}{上海|Shànghǎi}{了|le}。", "v": "Tôi vừa ngắm cảnh ngoài cửa sổ vừa nghe nhạc, thoáng cái đã tới Thượng Hải."},
+   {"t": "{上海|Shànghǎi}{是|shì}{一个|yíge}{很|hěn}{现代|xiàndài}{的|de}{城市|chéngshì}，{晚上|wǎnshang}{的|de}{外滩|Wàitān}{特别|tèbié}{漂亮|piàoliang}。", "v": "Thượng Hải là một thành phố rất hiện đại, Bến Thượng Hải buổi tối đặc biệt đẹp."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "旅游", "doc": "lǚyóu", "nghia": "du lịch"},
+  {"chu": "高铁", "doc": "gāotiě", "nghia": "tàu cao tốc"},
+  {"chu": "又……又……", "doc": "yòuyòu", "nghia": "vừa… vừa… (hai tính chất)"},
+  {"chu": "公里", "doc": "gōnglǐ", "nghia": "ki-lô-mét"},
+  {"chu": "干净", "doc": "gānjìng", "nghia": "sạch sẽ"},
+  {"chu": "安静", "doc": "ānjìng", "nghia": "yên tĩnh"},
+  {"chu": "一边……一边……", "doc": "yìbiānyìbiān", "nghia": "vừa… vừa… (hai việc cùng lúc)"},
+  {"chu": "风景", "doc": "fēngjǐng", "nghia": "phong cảnh"},
+  {"chu": "现代", "doc": "xiàndài", "nghia": "hiện đại"},
+  {"chu": "外滩", "doc": "Wàitān", "nghia": "Bến Thượng Hải, khu bờ sông nổi tiếng"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Người viết ở Bắc Kinh bao lâu?", "options": ["Một ngày", "Bốn tiếng", "Ba ngày", "Một tháng"], "correctIndex": 2, "explanation": "在北京玩了三天: chơi ở Bắc Kinh ba ngày rồi mới đi tiếp."},
+  {"id": "q2", "kind": "mc", "prompt": "Từ Bắc Kinh tới Thượng Hải bằng tàu cao tốc mất bao lâu?", "options": ["Gần bốn tiếng", "Đúng bốn tiếng", "Hơn mười tiếng", "Hơn bốn tiếng"], "correctIndex": 3, "explanation": "四个多小时: 多 đứng sau lượng từ nghĩa là hơn một chút, tức hơn bốn tiếng."},
+  {"id": "q3", "kind": "mc", "prompt": "Trên tàu, người viết làm gì?", "options": ["Ngắm cảnh và nghe nhạc", "Ngủ một giấc dài", "Nói chuyện với người ngồi cạnh", "Đọc sách du lịch về Thượng Hải"], "correctIndex": 0, "explanation": "一边看窗外的风景，一边听音乐: 一边……一边…… chỉ hai việc làm cùng lúc."},
+  {"id": "q4", "kind": "mc", "prompt": "很快就到上海了 cho thấy điều gì?", "options": ["Tàu tới trễ", "Người viết thấy thời gian trôi nhanh", "Người viết xuống nhầm ga", "Tàu dừng nhiều lần dọc đường"], "correctIndex": 1, "explanation": "很快就……了 nói việc xảy ra nhanh hơn mình tưởng."},
+  {"id": "q5", "kind": "mc", "prompt": "Người viết thấy Thượng Hải đẹp nhất ở đâu, lúc nào?", "options": ["Ga tàu, buổi sáng", "Công viên, cuối tuần", "Bến Thượng Hải, buổi tối", "Phố mua sắm, buổi chiều"], "correctIndex": 2, "explanation": "晚上的外滩特别漂亮: 特别 là đặc biệt."}
+ ]
+}

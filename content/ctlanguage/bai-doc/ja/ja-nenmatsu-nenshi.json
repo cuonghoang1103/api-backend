@@ -1,0 +1,44 @@
+{
+ "id": "ja-nenmatsu-nenshi",
+ "nn": "ja",
+ "cap": "N4",
+ "tua": "日本の年末年始",
+ "tuaViet": "Cuối năm và đầu năm ở Nhật",
+ "gioiThieu": "Mì soba đêm giao thừa, đi lễ đầu năm, tiền mừng tuổi: người Nhật đón năm mới ra sao.",
+ "chuDe": "Văn hoá",
+ "cu": true,
+ "sua": "Ý nghĩa của mì soba thêm \"người ta nói rằng\", vì có nhiều cách giải thích.",
+ "doan": [
+  [
+   {"t": "{日本|にほん}の{年末年始|ねんまつねんし}には、{特別|とくべつ}な{習慣|しゅうかん}がたくさんあります。", "v": "Dịp cuối năm và đầu năm ở Nhật có nhiều phong tục đặc biệt."},
+   {"t": "{12月31日|じゅうにがつさんじゅういちにち}は{大晦日|おおみそか}です。", "v": "Ngày 31 tháng 12 là ngày cuối cùng của năm."},
+   {"t": "{大晦日|おおみそか}の{夜|よる}、{多|おお}くの{人|ひと}は「{年越|としこ}しそば」を{食|た}べます。", "v": "Đêm ấy, nhiều người ăn \"mì soba tiễn năm cũ\"."},
+   {"t": "{長|なが}いそばのように、{長|なが}く{生|い}きられるようにという{意味|いみ}だと{言|い}われています。", "v": "Người ta nói món này mang ý nghĩa mong sống lâu như sợi mì dài."}
+  ],
+  [
+   {"t": "{1月1日|いちがつついたち}はお{正月|しょうがつ}です。", "v": "Ngày 1 tháng 1 là Tết."},
+   {"t": "{家族|かぞく}でおせち{料理|りょうり}を{食|た}べたり、{神社|じんじゃ}やお{寺|てら}へ{初詣|はつもうで}に{行|い}ったりします。", "v": "Cả nhà cùng ăn món Tết osechi, đi lễ đầu năm ở đền, chùa."},
+   {"t": "{子供|こども}たちはお{年玉|としだま}をもらえるので、お{正月|しょうがつ}を{楽|たの}しみにしています。", "v": "Trẻ con được tiền mừng tuổi nên rất mong tới Tết."},
+   {"t": "「あけましておめでとうございます」は{新年|しんねん}のあいさつです。", "v": "\"Akemashite omedetou gozaimasu\" là câu chúc năm mới."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "年末年始", "doc": "ねんまつねんし", "nghia": "cuối năm và đầu năm"},
+  {"chu": "習慣", "doc": "しゅうかん", "nghia": "phong tục; thói quen"},
+  {"chu": "大晦日", "doc": "おおみそか", "nghia": "ngày 31 tháng 12"},
+  {"chu": "年越しそば", "doc": "としこしそば", "nghia": "mì soba ăn đêm cuối năm"},
+  {"chu": "お正月", "doc": "おしょうがつ", "nghia": "Tết, dịp đầu năm"},
+  {"chu": "おせち料理", "doc": "おせちりょうり", "nghia": "món ăn ngày Tết"},
+  {"chu": "神社", "doc": "じんじゃ", "nghia": "đền Thần đạo"},
+  {"chu": "初詣", "doc": "はつもうで", "nghia": "đi lễ đầu năm"},
+  {"chu": "お年玉", "doc": "おとしだま", "nghia": "tiền mừng tuổi"},
+  {"chu": "あいさつ", "nghia": "lời chào, lời chúc"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Mì soba tiễn năm cũ thường ăn khi nào?", "options": ["Đêm 31 tháng 12", "Sáng 1 tháng 1", "Trưa 31 tháng 12", "Cả tuần đầu năm"], "correctIndex": 0, "explanation": "大晦日の夜: 大晦日 là ngày cuối cùng của năm, 夜 là đêm."},
+  {"id": "q2", "kind": "mc", "prompt": "Theo bài, sợi mì dài gợi ý nghĩa gì?", "options": ["Giàu có", "Học giỏi", "Gia đình đông con", "Sống lâu"], "correctIndex": 3, "explanation": "長く生きられるように: 〜ように ở đây là lời mong ước. と言われています cho biết đó là điều người ta vẫn nói."},
+  {"id": "q3", "kind": "mc", "prompt": "Việc nào thường làm vào Tết theo bài?", "options": ["Đi bơi", "Tặng hoa cho giáo viên", "Đi lễ ở đền, chùa", "Ngắm hoa anh đào"], "correctIndex": 2, "explanation": "神社やお寺へ初詣に行ったりします: 〜たり〜たりする kể vài việc làm ví dụ."},
+  {"id": "q4", "kind": "mc", "prompt": "Vì sao trẻ con mong tới Tết?", "options": ["Được nghỉ học một tháng", "Được tiền mừng tuổi", "Được ăn mì soba", "Được thức khuya"], "correctIndex": 1, "explanation": "お年玉をもらえるので: ので nêu lý do, お年玉 là tiền mừng tuổi."},
+  {"id": "q5", "kind": "mc", "prompt": "1月1日 trong bài đọc thế nào?", "options": ["いちがつついたち", "いちがついちにち", "ひとつきいちにち", "いちげつついたち"], "correctIndex": 0, "explanation": "Ngày mồng một đọc đặc biệt là ついたち. いちにち là \"một ngày\". Tháng đọc là がつ."}
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "zh-nainai-dianhua",
+ "nn": "zh",
+ "cap": "HSK1",
+ "tua": "奶奶的电话",
+ "tuaViet": "Cuộc gọi của bà",
+ "gioiThieu": "Sáng Chủ nhật bà gọi điện. Tiểu Vũ nói đang học bài, nhưng có thật thế không?",
+ "chuDe": "Gia đình",
+ "doan": [
+  [
+   {"t": "{星期天|xīngqītiān}{上午|shàngwǔ}，{奶奶|nǎinai}{给|gěi}{小雨|Xiǎoyǔ}{打电话|dǎdiànhuà}。", "v": "Sáng Chủ nhật, bà gọi điện cho Tiểu Vũ."},
+   {"t": "{奶奶|nǎinai}{问|wèn}：“{今天|jīntiān}{很|hěn}{冷|lěng}，{你|nǐ}{吃饭|chīfàn}{了|le}{吗|ma}？”", "v": "Bà hỏi: \"Hôm nay lạnh lắm, cháu ăn cơm chưa?\""},
+   {"t": "{小雨|Xiǎoyǔ}{说|shuō}：“{吃|chī}{了|le}，{我|wǒ}{吃|chī}{了|le}{两个|liǎnggè}{包子|bāozi}。”", "v": "Tiểu Vũ nói: \"Cháu ăn rồi, cháu ăn hai cái bánh bao.\""}
+  ],
+  [
+   {"t": "“{你|nǐ}{在|zài}{做|zuò}{什么|shénme}{呢|ne}？”{奶奶|nǎinai}{又|yòu}{问|wèn}。", "v": "\"Cháu đang làm gì đấy?\" bà lại hỏi."},
+   {"t": "“{我|wǒ}{在|zài}{学习|xuéxí}。”{小雨|Xiǎoyǔ}{说|shuō}。", "v": "\"Cháu đang học bài ạ,\" Tiểu Vũ nói."},
+   {"t": "{奶奶|nǎinai}{笑|xiào}{了|le}：“{我|wǒ}{听见|tīngjiàn}{电视|diànshì}{了|le}。”", "v": "Bà cười: \"Bà nghe thấy tiếng tivi rồi nhé.\""}
+  ],
+  [
+   {"t": "{小雨|Xiǎoyǔ}{说|shuō}：“{奶奶|nǎinai}，{对不起|duìbuqǐ}。", "v": "Tiểu Vũ nói: \"Bà ơi, cháu xin lỗi."},
+   {"t": "{我|wǒ}{看|kàn}{十|shí}{分钟|fēnzhōng}{电视|diànshì}，{就|jiù}{去|qù}{学习|xuéxí}。”", "v": "Cháu xem tivi mười phút rồi đi học bài ngay.\""},
+   {"t": "{奶奶|nǎinai}{说|shuō}：“{没关系|méiguānxi}。", "v": "Bà nói: \"Không sao."},
+   {"t": "{下|xià}{个|gè}{星期天|xīngqītiān}{来|lái}{我|wǒ}{家|jiā}{吧|ba}，{我们|wǒmen}{一起|yìqǐ}{看|kàn}{电视|diànshì}！”", "v": "Chủ nhật tuần sau tới nhà bà nhé, bà cháu mình cùng xem tivi!\""}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "奶奶", "doc": "nǎinai", "nghia": "bà nội"},
+  {"chu": "打电话", "doc": "dǎdiànhuà", "nghia": "gọi điện thoại"},
+  {"chu": "包子", "doc": "bāozi", "nghia": "bánh bao có nhân"},
+  {"chu": "又", "doc": "yòu", "nghia": "lại (việc đã lặp lại)"},
+  {"chu": "听见", "doc": "tīngjiàn", "nghia": "nghe thấy"},
+  {"chu": "电视", "doc": "diànshì", "nghia": "tivi"},
+  {"chu": "分钟", "doc": "fēnzhōng", "nghia": "phút (khoảng thời gian)"},
+  {"chu": "没关系", "doc": "méiguānxi", "nghia": "không sao, không có gì"},
+  {"chu": "一起", "doc": "yìqǐ", "nghia": "cùng nhau"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Bà gọi điện lúc nào?", "options": ["Sáng Chủ nhật", "Tối Chủ nhật", "Tối thứ Bảy", "Trưa thứ Hai tuần này"], "correctIndex": 0, "explanation": "星期天上午: 星期天 là Chủ nhật, 上午 là buổi sáng."},
+  {"id": "q2", "kind": "mc", "prompt": "Tiểu Vũ đã ăn gì?", "options": ["Một bát mì", "Hai quả trứng gà luộc", "Chưa ăn gì", "Hai cái bánh bao"], "correctIndex": 3, "explanation": "我吃了两个包子: 了 sau động từ cho biết việc đã xong. Đếm \"hai cái\" dùng 两个, không dùng 二个."},
+  {"id": "q3", "kind": "mc", "prompt": "Vì sao bà biết Tiểu Vũ chưa học bài?", "options": ["Mẹ nói cho bà biết", "Bà nghe thấy tiếng tivi", "Tiểu Vũ tự nói với bà trước", "Bà đang ở cùng nhà"], "correctIndex": 1, "explanation": "我听见电视了: 听见 là nghe thấy. Tiểu Vũ nói đang học, nhưng bà nghe thấy tiếng tivi."},
+  {"id": "q4", "kind": "mc", "prompt": "Tiểu Vũ hứa điều gì?", "options": ["Tắt tivi ngay", "Không xem tivi nữa", "Xem mười phút rồi học bài", "Học mười phút rồi xem tivi"], "correctIndex": 2, "explanation": "我看十分钟电视，就去学习: 就 nối hai việc, xong việc trước là làm việc sau."},
+  {"id": "q5", "kind": "mc", "prompt": "Bà có giận không? Vì sao biết?", "options": ["Không, bà còn rủ cháu tới xem tivi cùng", "Có, bà không cho cháu tới nhà", "Có, bà tắt máy", "Không, vì bà không biết chuyện"], "correctIndex": 0, "explanation": "Bà cười, nói 没关系 rồi rủ 我们一起看电视."}
+ ]
+}

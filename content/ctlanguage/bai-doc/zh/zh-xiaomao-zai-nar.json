@@ -1,0 +1,45 @@
+{
+ "id": "zh-xiaomao-zai-nar",
+ "nn": "zh",
+ "cap": "HSK1",
+ "tua": "小猫在哪儿？",
+ "tuaViet": "Mèo con ở đâu?",
+ "gioiThieu": "Tan học về nhà, Tiểu Nguyệt không thấy mèo con đâu cả.",
+ "chuDe": "Vật nuôi",
+ "doan": [
+  [
+   {"t": "{小月|Xiǎoyuè}{家|jiā}{有|yǒu}{一只|yìzhī}{小猫|xiǎomāo}，{叫|jiào}{米米|Mǐmǐ}。", "v": "Nhà Tiểu Nguyệt có một chú mèo con, tên là Mễ Mễ."},
+   {"t": "{今天|jīntiān}{下午|xiàwǔ}，{小月|Xiǎoyuè}{回到|huídào}{家|jiā}，{没|méi}{看见|kànjiàn}{米米|Mǐmǐ}。", "v": "Chiều nay, Tiểu Nguyệt về tới nhà, không thấy Mễ Mễ đâu."},
+   {"t": "{米米|Mǐmǐ}{在|zài}{哪儿|nǎr}？", "v": "Mễ Mễ ở đâu nhỉ?"}
+  ],
+  [
+   {"t": "{她|tā}{看|kàn}{床|chuáng}{上|shàng}，{没有|méiyǒu}。", "v": "Bạn ấy nhìn trên giường, không có."},
+   {"t": "{她|tā}{看|kàn}{桌子|zhuōzi}{下边|xiàbian}，{也|yě}{没有|méiyǒu}。", "v": "Bạn ấy nhìn dưới bàn, cũng không có."},
+   {"t": "{妈妈|māma}{说|shuō}：“{你|nǐ}{看看|kànkan}{你|nǐ}{的|de}{书包|shūbāo}。”", "v": "Mẹ nói: \"Con xem thử cặp sách của con đi.\""}
+  ],
+  [
+   {"t": "{书包|shūbāo}{在|zài}{门|mén}{后边|hòubian}。", "v": "Cặp sách ở sau cửa."},
+   {"t": "{小月|Xiǎoyuè}{打开|dǎkāi}{书包|shūbāo}，{米米|Mǐmǐ}{在|zài}{里边|lǐbian}{睡觉|shuìjiào}{呢|ne}！", "v": "Tiểu Nguyệt mở cặp ra, Mễ Mễ đang ngủ ở trong!"},
+   {"t": "{小月|Xiǎoyuè}{笑|xiào}{了|le}：“{米米|Mǐmǐ}，{你|nǐ}{也|yě}{想|xiǎng}{去|qù}{学校|xuéxiào}{吗|ma}？”", "v": "Tiểu Nguyệt cười: \"Mễ Mễ, em cũng muốn đi học à?\""}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "小猫", "doc": "xiǎomāo", "nghia": "mèo con"},
+  {"chu": "回到", "doc": "huídào", "nghia": "về tới"},
+  {"chu": "看见", "doc": "kànjiàn", "nghia": "nhìn thấy"},
+  {"chu": "桌子", "doc": "zhuōzi", "nghia": "cái bàn"},
+  {"chu": "下边", "doc": "xiàbian", "nghia": "bên dưới"},
+  {"chu": "书包", "doc": "shūbāo", "nghia": "cặp sách"},
+  {"chu": "后边", "doc": "hòubian", "nghia": "phía sau"},
+  {"chu": "打开", "doc": "dǎkāi", "nghia": "mở ra"},
+  {"chu": "里边", "doc": "lǐbian", "nghia": "bên trong"},
+  {"chu": "笑", "doc": "xiào", "nghia": "cười"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Mễ Mễ là ai?", "options": ["Em gái của Tiểu Nguyệt", "Bạn cùng lớp", "Con mèo của Tiểu Nguyệt", "Cô giáo"], "correctIndex": 2, "explanation": "小月家有一只小猫，叫米米: mèo con tên là Mễ Mễ. 只 (zhī) là lượng từ dùng cho nhiều con vật."},
+  {"id": "q2", "kind": "mc", "prompt": "Tiểu Nguyệt KHÔNG tìm ở chỗ nào?", "options": ["Trên giường", "Trong bếp", "Dưới bàn", "Trong cặp sách"], "correctIndex": 1, "explanation": "Bài có 床上 (trên giường), 桌子下边 (dưới bàn) và 书包 (cặp sách), không nhắc nhà bếp."},
+  {"id": "q3", "kind": "mc", "prompt": "Ai gợi ý xem trong cặp sách?", "options": ["Mẹ", "Bố", "Bạn cùng lớp", "Tiểu Nguyệt tự nghĩ ra"], "correctIndex": 0, "explanation": "妈妈说：“你看看你的书包”: 看看 là xem thử."},
+  {"id": "q4", "kind": "mc", "prompt": "Cặp sách để ở đâu?", "options": ["Trên bàn", "Dưới giường", "Ở trường", "Sau cửa"], "correctIndex": 3, "explanation": "书包在门后边: 门 là cửa, 后边 là phía sau. Từ chỉ vị trí đứng sau đồ vật."},
+  {"id": "q5", "kind": "mc", "prompt": "在里边睡觉呢 nghĩa là gì?", "options": ["Muốn ngủ ở trong", "Đã ngủ dậy", "Đang ngủ ở trong", "Không ngủ ở trong"], "correctIndex": 2, "explanation": "在……呢 chỉ việc đang diễn ra lúc nói."}
+ ]
+}

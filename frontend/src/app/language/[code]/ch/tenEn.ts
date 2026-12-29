@@ -14,7 +14,7 @@ const TEN = [
 ];
 const KHUON: Record<string, string> = { 'hoi-thoai': 'Dialogue', 'tu-vung': 'Vocabulary', 'ngu-phap': 'Grammar', 'han-tu': 'Characters', nghe: 'Listening', noi: 'Speaking', 'bai-tap': 'Exercises', 'kiem-tra': 'Checkpoint test' };
 const RIENG: Record<string, { title: string; goal?: string }> = {
-  'bat-dau': { title: 'Start here: the path from zero to HSK 6', goal: 'See what the course teaches, how the HSK path works, and where Vietnamese speakers have an edge or slip up.' },
+  'bat-dau': { title: 'Start here: what to study, in what order', goal: 'See what the course teaches, how the HSK path works, and where Vietnamese speakers have an edge or slip up.' },
   'b0-thanh-mau': { title: 'Initials (声母): the 21 opening consonants' }, 'b0-van-mau': { title: 'Finals (韵母): 36 simple, compound and nasal finals' }, 'b0-thanh-dieu': { title: 'The four tones and the neutral tone (声调)' },
   'b0-bien-dieu': { title: 'Tone changes: 3rd + 3rd, the half third, 不 and 一' }, 'b0-quy-tac': { title: 'Spelling rules: y/w, ü, iu/ui/un, spacing' }, 'b0-net-chu': { title: 'Basic strokes, stroke order and 10 common radicals' },
   'b0-chao-hoi': { title: 'First greetings: 你好, 谢谢, 对不起, 再见' }, 'b0-bai-tap': { title: 'Lesson 0 exercises: pinyin, tones, tone changes' },
@@ -27,7 +27,7 @@ function bai(l: Lesson): { title?: string; goal?: string } | undefined {
 }
 
 export const CH_EN: KhoaEn = {
-  title: 'Chinese from zero to HSK 6',
+  title: 'Chinese from zero, HSK 1',
   giaSu: 'Chinese tutor',
   loai: { kana: 'Pinyin', kanji: 'Characters' },
   ngay: (d) => {

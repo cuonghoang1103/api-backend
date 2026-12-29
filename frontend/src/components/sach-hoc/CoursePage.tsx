@@ -931,9 +931,16 @@ export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tra
                     </button>
                   ) : <span />}
                   <div className="flex flex-wrap gap-2">
-                    <button type="button" className={s.btnGhost} onClick={markDone}>
-                      <Check size={15} /> {tien.done.includes(lesson.id) ? cx.daHocXong : cx.danhDau}
-                    </button>
+                    {/* Nút nào đánh dấu đã học thì nói rõ trên nút; sang phần khác không tự tính là học xong (NEXTXONG2912). */}
+                    {tien.done.includes(lesson.id) || !(next || day) ? (
+                      <button type="button" className={s.btnGhost} onClick={markDone}>
+                        <Check size={15} /> {tien.done.includes(lesson.id) ? cx.daHocXong : cx.danhDau}
+                      </button>
+                    ) : (
+                      <button type="button" className={s.btnGhost} onClick={() => { if (next) open(next); else if (day) go({ t: 'day', n: day.n }); }}>
+                        {cx.sangChuaXong}
+                      </button>
+                    )}
                     {daLam.length > 0 && (
                       <button type="button" className={s.btnGhost} onClick={xoaDiem}>
                         <RotateCcw size={15} /> {cx.xoaDiem}
@@ -948,7 +955,7 @@ export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tra
                           open(next);
                         }}
                       >
-                        {cx.baiTiepNhan} {next.title} <ArrowRight size={15} />
+                        {tien.done.includes(lesson.id) ? cx.baiTiepNhan : cx.xongRoiSang} {next.title} <ArrowRight size={15} />
                       </button>
                     ) : day ? (
                       <button
@@ -959,7 +966,7 @@ export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tra
                           go({ t: 'day', n: day.n });
                         }}
                       >
-                        {cx.xemTongKet(day.n, course.dayName(day.n))} <ArrowRight size={15} />
+                        {tien.done.includes(lesson.id) ? '' : `${cx.xongRoiSang} `}{cx.xemTongKet(day.n, course.dayName(day.n))} <ArrowRight size={15} />
                       </button>
                     ) : null}
                   </div>

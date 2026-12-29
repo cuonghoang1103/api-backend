@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { languageApi, type HanziChar } from '@/lib/language-api';
+import { xepCap } from '@/lib/xepCap';
 import { SectionShell, EmptyState, SpeakerButton, useLangUser } from '@/components/language/primitives';
 import { HanziWriterBox, type HanziWriterHandle } from '@/components/language/hanzi/HanziWriterBox';
 import { Mascot, playMascotSound, praisePhrase, comfortPhrase } from '@/components/language/mascot/mascot';
@@ -56,7 +57,7 @@ export default function HanziPage() {
       const d = r.data.data;
       setChars(d?.chars ?? []);
       // Levels come from the unfiltered set, so filtering never empties the bar.
-      if (!level) setLevels(d?.levels ?? []);
+      if (!level) setLevels(xepCap(d?.levels ?? []));
     } catch {
       setChars([]);
     } finally {

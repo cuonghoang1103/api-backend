@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 import api from '@/lib/api';
 import { languageApi } from '@/lib/language-api';
+import { hoiLai } from '@/lib/hoiLai';
 import { useAuthStore } from '@/store/authStore';
 import type { LanguageCard } from '@/types/language';
 import { hoatDong, tongBai, type HoatDong } from './mucTieuNgonNgu';
@@ -29,8 +30,8 @@ function lay(nguoi: string, coTk: boolean): Dem {
   if (dem && dem.nguoi === nguoi && Date.now() - dem.luc < GIU_MS) return dem;
   dem = {
     luc: Date.now(), nguoi,
-    hang: coTk ? api.get('/ielts/tien-do').then((r) => (r.data?.data?.items ?? []) as HangTienDo[]) : Promise.resolve([]),
-    tieng: languageApi.list().then((r) => r.data.data ?? []),
+    hang: coTk ? hoiLai(() => api.get('/ielts/tien-do')).then((r) => (r.data?.data?.items ?? []) as HangTienDo[]) : Promise.resolve([]),
+    tieng: hoiLai(() => languageApi.list()).then((r) => r.data.data ?? []),
   };
   const cua = dem;
   const bo = () => { if (dem === cua) dem = null; }; // hỏng thì lần sau hỏi lại

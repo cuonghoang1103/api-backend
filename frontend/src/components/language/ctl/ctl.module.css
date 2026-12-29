@@ -150,6 +150,7 @@
 .vocabRow + .vocabRow { border-top: 1px solid var(--lh-line); }
 .vocabChu { font-size: 18px; font-weight: 750; }
 .vocabDoc { font-size: 13px; color: var(--lh-ink-3); margin-left: 6px; }
+.theDoc .vocabDoc { font-size: 15px; white-space: nowrap; }
 .vocabNghia { font-size: 15.5px; color: var(--lh-ink-2); margin-top: 2px; }
 .vocabVd { font-size: 13px; color: var(--lh-ink-3); font-style: italic; margin-top: 3px; }
 

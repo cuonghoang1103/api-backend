@@ -5,6 +5,41 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web — Khu ngoại ngữ: bấm Next là bài tự tính học xong (NEXTXONG2912)
+- **Triệu chứng:** Mở một bài rồi bấm “Next” để xem phần sau, số tiến độ nhảy từ 0/112 lên 1/112 dù không bấm “Mark as done”. Nút Next trên thanh công cụ làm vậy ngay từ trang đầu của bài.
+- **Nguyên nhân:** Nút “Phần tiếp” gọi chung hàm vừa đánh dấu xong vừa sang bài. Chữ trên nút không nói điều đó.
+- **Cách sửa (commit cùng mục này):** Sang phần khác không đánh dấu gì. Cuối bài có hai nút nói rõ: “Học xong rồi, sang…” và “Chưa xong, sang phần sau”. Sửa ở cả vỏ mới (`VoBaiHoc.tsx`) và khung cũ (`CoursePage.tsx`).
+- **Ảnh hưởng:** Mọi khoá dùng khung sách học. Tiến độ đã lưu giữ nguyên; người học bỏ dấu bằng nút “Đã học xong”.
+- **Bài học:** Hành động ghi dữ liệu phải có tên trên nút. Nút điều hướng không được ghi hộ.
+
+### 29/12/2026 — Web — Khu ngoại ngữ: mở khoá ra xem thử làm đổi khoá đang học (XEMTHU2912)
+- **Triệu chứng:** Đang học IELTS, chỉ mở “1000 câu nền” xem qua, về sảnh thì mục tiêu tiếng Anh đã thành 1000 câu nền.
+- **Nguyên nhân:** Nút “Đổi khoá” có mặt ở mọi trang và ghi “vừa mở khoá này” khi trang hiện ra; sảnh lấy mốc mới nhất làm khoá đang học.
+- **Cách sửa (commit cùng mục này):** Chỉ ghi mốc khi học thật (làm bài, đánh dấu xong, lật thẻ) qua `ghiHoc`, hoặc khi người học tự chọn. Mốc “mo” cũ trên máy bị bỏ qua. Có kiểm thử.
+- **Ảnh hưởng:** Nút “Học tiếp” ở sảnh cho cả ba tiếng. Không mất tiến độ.
+- **Bài học:** Xem và học là hai việc. Đừng suy ý định từ một lần mở trang.
+
+### 29/12/2026 — Web — Nền tối: chữ nhạt trên giấy sáng, ô đang chọn mất chữ khi rê chuột (SLIDENHAT2912)
+- **Triệu chứng:** Romaji trên slide là xanh rất nhạt trên nền trắng, cỡ nhỏ. Trong bảng Khung cảnh, rê chuột vào ô đang chọn thì nền thành nâu xám, chữ vẫn đen.
+- **Nguyên nhân:** Luật `html.theme-dark .x` có độ ưu tiên cao hơn luật của tờ giấy luôn sáng, và cao hơn luật của ô đang chọn.
+- **Cách sửa (commit cùng mục này):** Màu romaji đi qua biến `--mau-ro`; tờ slide tự khai bộ màu sáng, chữ romaji tối thiểu 13 px. Luật rê chuột chừa ô đang chọn, kể cả hộp mục tiêu. Slide nhiều chữ cao thêm thay vì bị cắt.
+- **Ảnh hưởng:** Slide Dekiru và JP, bảng Khung cảnh, hộp “Bạn muốn học gì?”.
+- **Bài học:** Mặt nào không đổi theo nền tối thì phải tự khai đủ màu. Kiểm rê chuột trên ô ĐANG chọn, không chỉ ô thường.
+
+### 29/12/2026 — Web — Thẻ từ tiếng Trung in âm Hán Việt như pinyin; bảng phiên âm cắt mẹo đọc (HANVIET2912)
+- **Triệu chứng:** Thẻ 乖 hiện “guāi, quai”, người mới tưởng “quai” cũng là pinyin. Bảng thanh mẫu, thanh điệu cắt mẹo đọc thành “…”, chỉ bấm đúp mới xem đủ.
+- **Nguyên nhân:** Âm Hán Việt ghép sau dấu phẩy, không có tên. Ô bảng chữ cái cắt mẹo còn một dòng 9 px.
+- **Cách sửa (commit cùng mục này):** In “Hán Việt: quai” ở mọi thẻ. Nhóm có mẹo đọc dùng thẻ rộng, hiện trọn chữ 14 px; ô nhỏ có nút mở thẻ lớn thay cho bấm đúp.
+- **Ảnh hưởng:** Học từ vựng, ôn thẻ, tra từ, sổ chuyên ngành, bảng chữ cái ba tiếng. Dữ liệu pinyin không sai: đối chiếu 3.533 mục với danh sách HSK, các lệch đã xem là chữ nhiều cách đọc.
+- **Bài học:** Hai loại phiên âm đứng cạnh nhau thì loại nào cũng phải có tên. Thứ giấu sau bấm đúp coi như không có.
+
+### 29/12/2026 — Web — Sảnh ngoại ngữ báo “Chưa tải được tiến độ” lúc thay bản web (TIENDO5022912)
+- **Triệu chứng:** Sảnh hiện “Chưa tải được tiến độ” một lần rồi thôi, dù thẻ vẫn ghi số bài đã học.
+- **Nguyên nhân:** Trùng lúc web đổi sang bản mới: nhật ký có hai lượt trả 502 trong hai giây. Trang chỉ hỏi một lần rồi báo lỗi.
+- **Cách sửa (commit cùng mục này):** `hoiLai` hỏi lại sau 1,5 rồi 4 rồi 9 giây khi máy chủ trả 5xx hoặc mất mạng; lỗi 4xx thì thôi ngay. Có kiểm thử.
+- **Ảnh hưởng:** Sảnh ngoại ngữ và bảng đổi ngôn ngữ.
+- **Bài học:** Mỗi lần thay bản đều có vài giây trống. Trang nên tự thử lại trước khi báo người dùng.
+
 ### 29/12/2026 — Web khoá học — thẻ bước dính chữ, cột cuối bảng lệnh quá hẹp (THEBUOC2912)
 - **Triệu chứng:** bài 21.1, 21.12 khoá Linux: trong thẻ `lz-step` số, tiêu đề, chú thích dính liền nhau; bảng bốn cột ép cột Linux còn 93 điểm, lệnh xuống nhiều dòng.
 - **Nguyên nhân:** CSS viết cho `<div>`, còn hầu hết bài dùng `<span>` cho `lz-k`, `lz-t`, `lz-d`, mà `<span>` thì nằm chung một dòng nên `margin-top` cũng không có tác dụng. Bảng không có bề rộng tối thiểu cho cột lệnh.

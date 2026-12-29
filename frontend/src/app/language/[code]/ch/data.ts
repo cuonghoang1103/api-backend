@@ -15,7 +15,7 @@ import { MANIFEST } from './bai/manifest';
 const INTRO: Lesson = {
   id: 'bat-dau',
   kind: 'intro',
-  title: 'Bắt đầu tại đây — lộ trình từ 0 đến HSK 6',
+  title: 'Bắt đầu tại đây — học gì, theo thứ tự nào',
   goal: 'Biết khoá CH dạy gì, đi theo lộ trình HSK nào, và vì sao người Việt học tiếng Trung có lợi thế lớn (âm Hán Việt) nhưng cũng hay vấp ở thanh điệu.',
   minutes: 8,
   blocks: [
@@ -23,7 +23,8 @@ const INTRO: Lesson = {
       t: 'recap',
       items: [
         'Khoá dạy **tiếng Trung phổ thông** (普通话, Pǔtōnghuà) với **chữ giản thể** — loại chữ dùng ở Trung Quốc đại lục và trong kỳ thi HSK.',
-        'Đi từ **con số 0** (chưa biết pinyin) lên dần theo cấp **HSK 1 → HSK 6**, mỗi cấp chia thành bài nhỏ ~60–90 phút.',
+        `**Đang có:** Bài 0 (pinyin, thanh điệu, nét chữ) và Bài 1 tới Bài ${Math.max(...Object.keys(MANIFEST).map(Number))} của HSK 1. Các bài sau của HSK 1 đang soạn, ghi "sắp có" trong mục lục.`,
+        'Đích lâu dài là HSK 6, nhưng HSK 2 trở lên **chưa có bài** trong khoá này. Bảng dưới đây để bạn biết đường dài gồm những gì.',
         'Mỗi bài: **hội thoại → từ vựng → ngữ pháp → chữ Hán (xem nét, tập viết) → nghe → nói → bài tập**.',
         'Mọi câu tiếng Trung có 🔊 giọng Bắc Kinh chuẩn, pinyin có dấu thanh (bật/tắt được) và nghĩa tiếng Việt.',
         '📞 **Luyện nói với CuongMini**: đọc theo câu mẫu, máy chấm phát âm từng chữ và nhắc thanh điệu bằng tiếng Việt.',
@@ -107,7 +108,7 @@ export const DAYS: Day[] = OUTLINE.map(({ n, title }) => ({
 export const CH = defineCourse({
   stage: 'ch1',
   storageKey: 'ch-v1',
-  title: 'CH · Tiếng Trung từ 0 đến HSK 6',
+  title: 'CH · Tiếng Trung từ con số 0, HSK 1',
   backHref: '/language',
   unit: 'Bài',
   shownNum: (n) => n - 1,

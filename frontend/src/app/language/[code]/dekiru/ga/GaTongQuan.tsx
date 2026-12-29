@@ -365,7 +365,7 @@ function VeThang({ course, done, ga, chuaQua, plan, savePlan, homNay, sanSang, l
   const duocLuu = ve.days.length > 0 && !!ve.start && !!ve.time;
 
   // Vé tới ga N2 = hết các chặng chính; hai ga kho từ bổ sung (`buoiPhu`) không tính vào. Cách tính dùng chung với phong cách Cổ điển.
-  const { conLai, gioMoiBai } = khoiLuong(course, done);
+  const { conLai, gioMoiBai, gioChinh } = khoiLuong(course, done);
   const uoc = homNay && sanSang ? tinhVe(ve.days, ve.start, homNay, conLai) : null;
   const [nam, thang] = uoc ? uoc.den.split('-').map(Number) : [0, 0];
 
@@ -408,7 +408,7 @@ function VeThang({ course, done, ga, chuaQua, plan, savePlan, homNay, sanSang, l
         {homNay && sanSang && (conLai === 0 ? <p>{c.daHetN2}</p> : !ve.days.length ? <p>{c.chonNgay}</p> : !uoc ? <p>{c.chonBatDau}</p> : (
           <>
             <p>{c.duKien(uoc.moiTuan, uoc.tuan, c.thang(thang, nam))}</p>
-            <small>{c.uocTinh(conLai, gioMoiBai, gioMoiBai * uoc.moiTuan)}</small>
+            <small>{c.uocTinh(conLai, gioMoiBai, gioChinh, Math.ceil(gioChinh * uoc.moiTuan * 60 / 45))}</small>
           </>
         ))}
       </div>

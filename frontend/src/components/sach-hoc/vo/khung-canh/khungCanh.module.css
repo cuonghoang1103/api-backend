@@ -67,7 +67,8 @@
 .am label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .am input { flex: 1; accent-color: #1c1310; }
 :global(html.theme-dark) .bang { background: #281a13; color: #f6ebe0; box-shadow: 0 0 0 1px rgba(246, 235, 224, 0.28), 0 18px 44px rgba(0, 0, 0, 0.6); }
-:global(html.theme-dark) .bang :is(.luoi button, .am button):hover { background-color: rgba(246, 235, 224, 0.1); }
+/* Ô đang chọn giữ nguyên nền và chữ khi rê chuột: luật này từng đè nền vàng mà để lại chữ đen (HOVERCHON2912). */
+:global(html.theme-dark) .bang :is(.luoi button, .am button):not([aria-checked='true'], [aria-pressed='true']):hover { background-color: rgba(246, 235, 224, 0.1); }
 :global(html.theme-dark) .luoi button[aria-checked='true'] { background: #ffd83a; color: #1c1310; }
 :global(html.theme-dark) .am button[aria-pressed='true'] { background: #f6ebe0; color: #1c1310; }
 :global(html.theme-dark) .am input, :global(html.theme-dark) .cong input { accent-color: #ffd83a; }

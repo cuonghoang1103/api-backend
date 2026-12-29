@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { BA_KHOA, type MaTieng } from './tienDoBaKhoa';
 import { KHOA_CHINH } from './khoaChinh';
-import { bienCua, docNho, dongBoQua, duongVao, ghiChon, ghiMo, hoiCua, hoatDong, KHOA_HOC, khoaCua, khoaTheo, khoaTiep, KHO_NHO, mocCuaTieng, tenDoiKhoa, tongBai, type NhoKhoa } from './mucTieuNgonNgu';
+import { bienCua, docNho, dongBoQua, duongVao, ghiChon, ghiHoc, hoiCua, hoatDong, KHOA_HOC, khoaCua, khoaTheo, khoaTiep, KHO_NHO, mocCuaTieng, tenDoiKhoa, tongBai, type NhoKhoa } from './mucTieuNgonNgu';
 
 const doc = (f: string) => readFileSync(`frontend/src/${f}`, 'utf8');
 const TIENG: MaTieng[] = ['en', 'ja', 'zh'];
@@ -39,7 +39,7 @@ test('biển tiệm tiếng Anh nói cả giao tiếp, không chỉ IELTS', () =
 
 test('người mới: chưa học gì, chưa chọn gì thì được hỏi; chỉ ghé xem một khoá cũng vẫn hỏi', () => {
   const td = hoatDong(khongMay, []);
-  assert.equal(khoaTiep('en', {}, td), null); assert.equal(khoaTiep('en', { en: { mo: { ielts: 5 } } }, td), null);
+  assert.equal(khoaTiep('en', {}, td), null); assert.equal(khoaTiep('en', { en: { hoc: { ielts: 5 } } }, td), null);
   assert.equal(duongVao('en', {}, td, false), '/language/en');
 });
 
@@ -52,7 +52,7 @@ test('chọn xong thì nhớ, lần sau vào thẳng khoá đó', () => {
 
 test('người cũ đang học IELTS: vào thẳng IELTS, không bị hỏi, kể cả khi chưa đăng nhập hay chỉ ghé xem khoá khác', () => {
   const may = hoatDong((k) => (k === 'ielts-t3:state' ? '{"done":["a"],"scores":{},"plan":null}' : null), []);
-  assert.equal(khoaTiep('en', {}, may)?.ma, 'ielts'); assert.equal(khoaTiep('en', { en: { mo: { 'giao-tiep': 9e12 } } }, may)?.ma, 'ielts');
+  assert.equal(khoaTiep('en', {}, may)?.ma, 'ielts'); assert.equal(khoaTiep('en', { en: { hoc: { 'giao-tiep': 9e12 } } }, may)?.ma, 'ielts');
   const chu = hoatDong(khongMay, [hang('sach1', '2026-12-01T00:00:00Z')]); assert.equal(khoaTiep('en', {}, chu)?.ma, 'ielts');
   // Không có bài khoá nào nhưng đã học từ, có thẻ đến hạn: vẫn vào khoá chính như trước.
   assert.equal(duongVao('en', {}, hoatDong(khongMay, []), true), KHOA_CHINH.en.href);
@@ -61,7 +61,7 @@ test('người cũ đang học IELTS: vào thẳng IELTS, không bị hỏi, k�
 test('học tiếp = khoá học gần nhất, gộp bản trên máy và máy chủ', () => {
   const td = hoatDong((k) => (k === 'en-giao-tiep:state' ? '{"done":["n1"]}' : null), [hang('sach2', '2026-12-10T00:00:00Z')]);
   assert.equal(khoaTiep('en', {}, td)?.ma, 'ielts');
-  assert.equal(khoaTiep('en', { en: { mo: { 'giao-tiep': Date.parse('2026-12-11T00:00:00Z') } } }, td)?.ma, 'giao-tiep');
+  assert.equal(khoaTiep('en', { en: { hoc: { 'giao-tiep': Date.parse('2026-12-11T00:00:00Z') } } }, td)?.ma, 'giao-tiep');
   // Chọn Giao tiếp ở máy này, sau đó học IELTS ở máy khác.
   const chon: NhoKhoa = { en: { chon: { ma: 'giao-tiep', luc: Date.parse('2026-12-01T00:00:00Z') } } }; assert.equal(khoaTiep('en', chon, td)?.ma, 'ielts');
   assert.ok(mocCuaTieng('en', chon, td) > mocCuaTieng('ja', chon, td));
@@ -79,9 +79,9 @@ test('số bài của một tiếng tính mọi khoá', () => {
 
 test('bản nhớ hỏng hoặc trình duyệt chặn: coi như chưa nhớ, không ném lỗi, không đụng khoá lưu cũ', () => {
   const m = khoGia(); m.set('ielts-v2:state', '{"done":["a"]}'); m.set(KHO_NHO, '{hỏng'); assert.deepEqual(docNho(), {});
-  m.set(KHO_NHO, '{"en":{"chon":{"ma":"khoa-ma","luc":1},"mo":{"ielts":"x"}},"fr":{}}'); assert.equal(khoaTiep('en', docNho(), hoatDong(khongMay, [])), null);
-  ghiMo('ielts', 5); ghiMo('ielts', 9); dongBoQua('en', 7); assert.deepEqual(docNho().en, { mo: { ielts: 9 }, boQua: 7 });
-  ghiChon('ielts', 10); assert.equal(docNho().en?.mo?.ielts, 9); assert.equal(m.get('ielts-v2:state'), '{"done":["a"]}'); assert.equal(m.size, 2);
+  m.set(KHO_NHO, '{"en":{"chon":{"ma":"khoa-ma","luc":1},"hoc":{"ielts":"x"}},"fr":{}}'); assert.equal(khoaTiep('en', docNho(), hoatDong(khongMay, [])), null);
+  ghiHoc('sach1', 5); ghiHoc('sach1', 9); dongBoQua('en', 7); assert.deepEqual(docNho().en, { hoc: { ielts: 9 }, boQua: 7 });
+  ghiChon('ielts', 10); assert.equal(docNho().en?.hoc?.ielts, 9); assert.equal(m.get('ielts-v2:state'), '{"done":["a"]}'); assert.equal(m.size, 2);
   (globalThis as { localStorage?: unknown }).localStorage = { getItem: () => { throw new Error('chặn'); }, setItem: () => { throw new Error('chặn'); } };
   assert.deepEqual(docNho(), {}); assert.doesNotThrow(() => ghiChon('ielts', 1));
 });
@@ -113,3 +113,13 @@ test('sảnh: hộp mở từ "Đổi mục tiêu" chọn được thứ tiếng
 });
 
 test('dữ liệu ba khoá chính không đổi', () => { for (const k of BA_KHOA) for (const t of k.tap) assert.ok(KHOA_HOC.some((x) => x.href === k.href && x.tap.some((y) => y.stage === t.stage && y.kho === t.kho)), t.stage); });
+
+test('mở khoá khác ra xem thử không đổi khoá đang học; học thật trong khoá đó mới đổi (XEMTHU2912)', () => {
+  const td = hoatDong(khongMay, [hang('sach1', '2026-12-20T00:00:00Z'), hang('caunen1', '2026-12-10T00:00:00Z')]);
+  // Bản cũ ghi "mo" mỗi lần mở trang; máy người dùng còn giữ số đó, nay phải bị bỏ qua.
+  const m = khoGia(); m.set(KHO_NHO, JSON.stringify({ en: { mo: { 'cau-nen': Date.parse('2026-12-29T00:00:00Z') } } }));
+  assert.equal(khoaTiep('en', docNho(), td)?.ma, 'ielts');
+  ghiHoc('caunen1', Date.parse('2026-12-29T00:00:00Z'));
+  assert.equal(khoaTiep('en', docNho(), td)?.ma, 'cau-nen');
+  assert.doesNotMatch(doc('components/language/loi-ra/NutDoiKhoa.tsx'), /useEffect|ghiHoc/, 'nút đổi khoá có ở mọi trang: nó không được tự ghi');
+});

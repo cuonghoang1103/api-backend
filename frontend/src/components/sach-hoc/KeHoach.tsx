@@ -52,7 +52,7 @@ export default function KeHoach({ course, done, scores, plan, onOpen, onOpenDay,
   const late = due ? due < today : false;
 
   /** Cùng cách tính với phong cách kia (lichHoc.ts). */
-  const { conLai, gioMoiBai } = khoiLuong(course, done);
+  const { conLai, gioMoiBai, gioChinh } = khoiLuong(course, done);
   const uoc = tinhVe(draft.days, draft.start, today, conLai);
   const [nam, thang] = uoc ? uoc.den.split('-').map(Number) : [0, 0];
   const dv = course.unit.toLowerCase();
@@ -156,7 +156,7 @@ export default function KeHoach({ course, done, scores, plan, onOpen, onOpenDay,
               {plan && <button type="button" className={s.btnGhost} onClick={() => setEditing(false)}>{cx.huy}</button>}
             </div>
             <p className={s.quizSub}>
-              {uoc ? cx.uocTinh(conLai, dv, readyDays.length < DAYS.length, uoc.moiTuan, uoc.tuan, thang, nam, gioMoiBai) : cx.chonMotNgay} {cx.hocDeu}
+              {uoc ? cx.uocTinh(conLai, dv, readyDays.length < DAYS.length, uoc.moiTuan, uoc.tuan, thang, nam, gioMoiBai, gioChinh) : cx.chonMotNgay} {cx.hocDeu}
             </p>
           </div>
         ) : plan ? (

@@ -20,7 +20,7 @@ export const BA_KHOA: readonly KhoaCuaTieng[] = [
   { code: 'en', khoa: 'anh', href: '/language/en/ielts', ten: { vi: 'Tiếng Anh', en: 'English' }, toi: 'IELTS 0 → 8.0', tap: [
     { stage: 'sach1', kho: 'ielts-v2' }, { stage: 'sach2', kho: 'ielts-t2' }, { stage: 'sach3', kho: 'ielts-t3' }, { stage: 'sach4', kho: 'ielts-t4' }, { stage: 'sach5', kho: 'ielts-t5' }] },
   { code: 'ja', khoa: 'nhat', href: '/language/ja/dekiru', ten: { vi: 'Tiếng Nhật', en: 'Japanese' }, toi: 'JLPT N5 → N2', tap: [{ stage: 'dekiru1', kho: 'dekiru-v1' }] },
-  { code: 'zh', khoa: 'trung', href: '/language/zh/ch', ten: { vi: 'Tiếng Trung', en: 'Chinese' }, toi: 'HSK 1 → 6', tap: [{ stage: 'ch1', kho: 'ch-v1' }] },
+  { code: 'zh', khoa: 'trung', href: '/language/zh/ch', ten: { vi: 'Tiếng Trung', en: 'Chinese' }, toi: 'HSK 1', tap: [{ stage: 'ch1', kho: 'ch-v1' }] },
 ];
 
 /** Một hàng của /ielts/tien-do. Đếm bài, đoán khoá đang học: mucTieuNgonNgu.ts. */

@@ -11,6 +11,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { GraduationCap, ChevronDown, AlertTriangle, GitCompare, Check } from 'lucide-react';
 import { toast } from 'sonner';
 import { fetchAllPages, languageApi } from '@/lib/language-api';
+import { xepCap } from '@/lib/xepCap';
 import type { GrammarPoint } from '@/types/language';
 import { usePro } from '@/hooks/usePro';
 import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
@@ -78,7 +79,7 @@ function GrammarInner() {
       });
       // Only replace the level set from the unfiltered ("Tất cả") view so
       // filtering never shrinks the available chips.
-      if (alive && page === 1 && level === ALL) setLevels(res.data.data?.levels ?? []);
+      if (alive && page === 1 && level === ALL) setLevels(xepCap(res.data.data?.levels ?? []));
       return res.data.data?.items ?? [];
     })
       .then((all) => {

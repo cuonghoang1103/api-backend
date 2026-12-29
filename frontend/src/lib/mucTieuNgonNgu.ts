@@ -125,8 +125,8 @@ export const KHO_NHO = 'ngonngu:khoa:v1';
 export type NhoTieng = {
   /** Khoá người học tự chọn (câu hỏi, nút đổi khoá). */
   chon?: { ma: MaKhoa; luc: number };
-  /** Lần mở gần nhất của từng khoá. Chỉ có giá trị khi khoá đó đã có tiến độ: ghé xem không phải là đang học. */
-  mo?: Partial<Record<MaKhoa, number>>;
+  /** Lần HỌC gần nhất của từng khoá trên máy này: làm bài, đánh dấu xong, lật thẻ. Mở ra xem thử thì không ghi (XEMTHU2912). */
+  hoc?: Partial<Record<MaKhoa, number>>;
   /** Người cũ đã bỏ qua dải câu hỏi. */
   boQua?: number;
 };
@@ -140,8 +140,8 @@ export function docNho(tho?: string | null): NhoKhoa {
     const ra: NhoKhoa = {};
     for (const t of ['en', 'ja', 'zh'] as const) {
       const x = v?.[t]; if (!x || typeof x !== 'object') continue;
-      const mo = Object.fromEntries(Object.entries(x.mo ?? {}).filter(([m, l]) => laMa(m, t) && laSo(l))) as NhoTieng['mo'];
-      ra[t] = { ...(laMa(x.chon?.ma, t) && laSo(x.chon.luc) ? { chon: { ma: x.chon.ma, luc: x.chon.luc } } : null), ...(Object.keys(mo!).length ? { mo } : null), ...(laSo(x.boQua) ? { boQua: x.boQua } : null) };
+      const hoc = Object.fromEntries(Object.entries(x.hoc ?? {}).filter(([m, l]) => laMa(m, t) && laSo(l))) as NhoTieng['hoc'];
+      ra[t] = { ...(laMa(x.chon?.ma, t) && laSo(x.chon.luc) ? { chon: { ma: x.chon.ma, luc: x.chon.luc } } : null), ...(Object.keys(hoc!).length ? { hoc } : null), ...(laSo(x.boQua) ? { boQua: x.boQua } : null) };
     }
     return ra;
   } catch { return {}; }
@@ -152,14 +152,18 @@ function ghi(t: MaTieng, sua: (x: NhoTieng) => NhoTieng) {
   try { const v = docNho(); localStorage.setItem(KHO_NHO, JSON.stringify({ ...v, [t]: sua(v[t] ?? {}) })); if (typeof window !== 'undefined') window.dispatchEvent(new Event(SU_KIEN_NHO)); } catch { /* chế độ riêng tư, hết chỗ */ }
 }
 export const ghiChon = (ma: MaKhoa, luc = Date.now()) => ghi(khoaTheo(ma).tieng, (x) => ({ ...x, chon: { ma, luc } }));
-export const ghiMo = (ma: MaKhoa, luc = Date.now()) => ghi(khoaTheo(ma).tieng, (x) => ({ ...x, mo: { ...x.mo, [ma]: luc } }));
+/** Gọi khi người học thật sự học trong khoá có tập `stage`. Trang chỉ mở ra thì KHÔNG gọi. */
+export function ghiHoc(stage: string, luc = Date.now()) {
+  const k = KHOA_HOC.find((x) => x.tap.some((t) => t.stage === stage));
+  if (k) ghi(k.tieng, (x) => ({ ...x, hoc: { ...x.hoc, [k.ma]: luc } }));
+}
 export const dongBoQua = (t: MaTieng, luc = Date.now()) => ghi(t, (x) => ({ ...x, boQua: luc }));
 
 /* ── học tiếp ── */
 function gan(t: MaTieng, nho: NhoKhoa, td: HoatDong): { khoa: KhoaHoc; luc: number } | null {
   const x = nho[t], ds = cacKhoa(t).flatMap((k) => {
     const d = td[k.ma], chon = x?.chon?.ma === k.ma ? x.chon.luc : 0;
-    return d || chon ? [{ khoa: k, luc: Math.max(chon, d?.luc ?? 0, d ? x?.mo?.[k.ma] ?? 0 : 0), bai: d?.bai ?? 0 }] : [];
+    return d || chon ? [{ khoa: k, luc: Math.max(chon, d?.luc ?? 0, d ? x?.hoc?.[k.ma] ?? 0 : 0), bai: d?.bai ?? 0 }] : [];
   });
   return ds.sort((a, b) => b.luc - a.luc || b.bai - a.bai)[0] ?? null;
 }

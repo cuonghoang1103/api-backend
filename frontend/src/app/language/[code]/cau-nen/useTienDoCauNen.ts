@@ -16,6 +16,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import api from '@/lib/api';
 import { ghiLuot, gopThe, homNay, moThe, nenThe, daThuoc, denHan, type The } from './onLap';
+import { ghiHoc } from '@/lib/mucTieuNgonNgu';
 
 export const STAGE = 'caunen1';
 const KEY = 'en-cau-nen:v1';
@@ -124,6 +125,7 @@ export function useTienDoCauNen(loggedIn: boolean) {
 
   const ghiHomNay = useCallback((s: State): State => {
     const hom = homNay();
+    queueMicrotask(() => ghiHoc(STAGE)); // đang ở giữa một lượt setState: báo sau, kẻo trang khác vẽ lại lúc này
     if (s.ngayHoc.includes(hom)) return s;
     if (loggedIn && daGhiNgay.current !== hom) {
       daGhiNgay.current = hom;

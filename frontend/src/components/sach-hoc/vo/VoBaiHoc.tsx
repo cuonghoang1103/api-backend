@@ -118,18 +118,19 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
   const moLuyen = (ma: string) => { stopAudio(); setLuyen(ma); setMenu(false); lenDau(); };
   const veBai = useCallback(() => { stopAudio(); setLuyen(null); lenDau(); }, [lenDau]);
   const danhDau = (id: string, xong: boolean) => { if (xong && ao.tiengXong) keu(ao.tiengXong); if (xong) baoHoc('xong', { im: !!ao.tiengXong }); p.onDanhDau(id, xong); };
-  const xongVaSang = () => {
-    if (lesson && !daHoc(lesson)) danhDau(lesson.id, true);
-    if (baiSau) p.onMoBai(baiSau); else p.onMoNgay();
-  };
+  /** Chỉ sang phần khác, KHÔNG đánh dấu đã học: lướt qua chưa phải là học xong (NEXTXONG2912). */
+  const sang = () => { if (baiSau) p.onMoBai(baiSau); else p.onMoNgay(); };
+  const xongVaSang = () => { if (lesson && !daHoc(lesson)) danhDau(lesson.id, true); sang(); };
   /** Nhóm bài đứng ngoài các buổi (mở đầu, tra cứu): không có tab đầu, tab mang tên bài. */
   const ngoai = day.n === 0;
   const tenBuoi = ngoai ? cx.phanMoDau : cx.tenBuoiThuong(course.dayName(day.n));
   const nhan = (l: Lesson) => (ngoai ? l.title : ao.tenPhan?.(course, l) ?? course.label(l.kind));
   const chuaHoc = cacBai.find((l) => !daHoc(l)) ?? null;
   const tiep = lesson
-    ? { ten: baiSau ? `${cx.phanTiep} ${nhan(baiSau)}` : ngoai ? ao.nhanVe : cx.xemTongKetBuoi(tenBuoi), mo: () => { setLuyen(null); xongVaSang(); } }
+    ? { ten: baiSau ? `${cx.phanTiep} ${nhan(baiSau)}` : ngoai ? ao.nhanVe : cx.xemTongKetBuoi(tenBuoi), mo: () => { setLuyen(null); sang(); } }
     : chuaHoc ? { ten: `${cx.hocTiep}: ${nhan(chuaHoc)}`, mo: () => { setLuyen(null); p.onMoBai(chuaHoc); } } : null;
+  /** Nút chính cuối bài: chưa đánh dấu thì nói rõ là bấm vào sẽ tính học xong. */
+  const nhanXong = lesson && !daHoc(lesson) ? `${cx.xongRoiSang} ${baiSau ? nhan(baiSau) : tiep?.ten}` : tiep?.ten ?? '';
   const kc = useKhungCanh();
   useLopHtml('co-vo-bai');
   const TrangTri = ao.TrangTri;
@@ -232,7 +233,7 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
                           <h3>{cx.hetPhan}</h3>
                           <p><b>1.</b> {cx.buoc1}</p>
                           {theLuyen}
-                          <p><b>2.</b> {cx.buoc2(tiep.ten)}</p>
+                          <p><b>2.</b> {cx.buoc2(nhanXong)}</p>
                         </section>
                       )}
                       <div className={s.latTrang}>
@@ -242,9 +243,11 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
                         {!cuoi && <button type="button" className={`${s.nhan} ${s.do} ${s.toNut}`} onClick={() => lat(mo + 1)}><span>{cx.latSang} <Inline text={trang[mo + 1].ten} /></span></button>}
                         {cuoi && (
                           <>
-                            <button type="button" className={s.nut} aria-pressed={daHoc(lesson)} onClick={() => danhDau(lesson.id, !daHoc(lesson))}>{daHoc(lesson) ? cx.daHocXong : cx.danhDau}</button>
+                            {daHoc(lesson)
+                              ? <button type="button" className={s.nut} aria-pressed onClick={() => danhDau(lesson.id, false)}>{cx.daHocXong}</button>
+                              : <button type="button" className={s.nut} onClick={sang}>{cx.sangChuaXong}</button>}
                             {p.onXoaDiem && <button type="button" className={s.nut} onClick={p.onXoaDiem}>{cx.xoaDiem}</button>}
-                            <button type="button" className={`${s.nhan} ${s.do} ${s.toNut}`} onClick={xongVaSang}>{tiep?.ten}</button>
+                            <button type="button" className={`${s.nhan} ${s.do} ${s.toNut}`} onClick={xongVaSang}>{nhanXong}</button>
                           </>
                         )}
                       </div>

@@ -34,7 +34,10 @@
 .manChieu { width: 100%; }
 .slide {
   --sl-nen: #fffdf6; --sl-chu: #1d2230; --sl-vang: #ffe45c; --sl-do: #c8102e; --sl-vien: #e9e3cf;
-  position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden;
+  /* Tờ slide luôn là giấy sáng, kể cả khi web để nền tối: chữ bên trong dùng bộ màu sáng (SLIDENHAT2912). */
+  --lh-ink: #1d2230; --lh-ink-2: #3a4152; --lh-ink-3: #545b6b; --lh-surface: #ffffff; --lh-line: #e9e3cf; color-scheme: light;
+  /* `clip` thay `hidden`: slide nhiều chữ thì cao thêm một chút chứ không bị cắt mất dòng cuối. */
+  position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; overflow: clip;
   display: flex; flex-direction: column; padding: 3.2% 4% 2.4% 5.2%;
   background: var(--sl-nen); color: var(--sl-chu); border: 1px solid var(--sl-vien); border-radius: 12px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, .08); container-type: inline-size;
@@ -62,7 +65,7 @@
 }
 .slideChu { display: flex; flex-direction: column; gap: 1.2cqi; font-size: clamp(13px, 2.5cqi, 28px); line-height: 1.55; }
 .slideDong b { color: var(--sl-do); }
-.slideRo { font-size: .62em; color: #5b6170; }
+.slide.slide .slideRo.slideRo { font-size: max(13px, .72em); color: #3f4757; }
 .slideBang { border-collapse: collapse; font-size: .85em; background: #fff; }
 .slideBang th, .slideBang td { border: 1px solid var(--sl-vien); padding: .3em .6em; text-align: left; }
 .slideBang th { background: #fbf6df; }
@@ -74,7 +77,7 @@
 .hoiChu { font-weight: 600; }
 .nutDap { border: 1px solid #9cc79c; background: #fff; border-radius: 999px; padding: .1em .8em; cursor: pointer; font-size: .85em; color: #1f5f2f; }
 .dap { color: #1f6b35; font-weight: 600; }
-.slideChan { display: flex; justify-content: space-between; margin-top: 1cqi; font-size: clamp(9px, 1.4cqi, 15px); color: #8a8f99; }
+.slideChan { display: flex; justify-content: space-between; margin-top: 1cqi; font-size: clamp(11px, 1.4cqi, 15px); color: #5d6472; }
 .ghiGiang { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--lh-warn-soft); font-size: 14px; line-height: 1.6; color: var(--lh-ink); }
 .dieuKhien { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
 .cham { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; flex: 1; }

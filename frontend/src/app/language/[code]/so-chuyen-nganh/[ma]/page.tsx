@@ -10,7 +10,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { BookmarkPlus, Check, GraduationCap, ListChecks, Play } from 'lucide-react';
-import { KhungCTL, NutLuu, NutNghe, css as s, useBao } from '@/components/language/ctl/chung';
+import { HanViet, KhungCTL, NutLuu, NutNghe, css as s, useBao } from '@/components/language/ctl/chung';
 import { PhienHoc } from '@/components/language/ctl/PhienHoc';
 import { apiSoChuyenNganh, laBoDeThi, loiMang, nnTuCode, type ChiTietBoChuyenNganh } from '@/lib/ctlanguage/api';
 import { luuTu, useSoTu } from '@/lib/ctlanguage/dongBo';
@@ -101,7 +101,7 @@ export default function BoChuyenNganhPage() {
                 {ds.map((t) => (
                   <div key={`${t.id}-${t.chu}`} className={s.vocabRow}>
                     <div className={s.minh}>
-                      <div><span className={s.vocabChu}>{t.chu}</span>{t.doc ? <span className={s.vocabDoc}>{t.doc.replace(/[『』]/g, '')}</span> : null}{t.hanViet ? <span className={s.vocabDoc}>· {t.hanViet}</span> : null}</div>
+                      <div><span className={s.vocabChu}>{t.chu}</span>{t.doc ? <span className={s.vocabDoc}>{t.doc.replace(/[『』]/g, '')}</span> : null}<HanViet am={t.hanViet} /></div>
                       {t.nghiaVi ? <div className={s.vocabNghia}>{t.nghiaVi}</div> : null}
                       {t.viDu ? (
                         <div style={{ display: 'flex', gap: 6, alignItems: 'flex-start', marginTop: 6 }}>

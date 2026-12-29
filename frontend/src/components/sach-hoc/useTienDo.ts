@@ -12,6 +12,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import api from '@/lib/api';
 import type { Plan } from './lichHoc';
+import { ghiHoc } from '@/lib/mucTieuNgonNgu';
 
 export * from './lichHoc';
 
@@ -97,7 +98,7 @@ export function useTienDo(loggedIn: boolean, STAGE: string, storageKey: string) 
       writeLocal(KEY, next);
       return next;
     });
-    if (on) push([{ kind: 'bai', muc: id, xong: true }]);
+    if (on) { ghiHoc(STAGE); push([{ kind: 'bai', muc: id, xong: true }]); }
     else if (loggedIn) api.delete(`/ielts/tien-do/${STAGE}/bai/${encodeURIComponent(id)}`).catch(() => {});
   }, [push, loggedIn, STAGE, KEY]);
 
@@ -107,8 +108,9 @@ export function useTienDo(loggedIn: boolean, STAGE: string, storageKey: string) 
       writeLocal(KEY, next);
       return next;
     });
+    ghiHoc(STAGE);
     push([{ kind: 'baitap', muc: quizId, diem: pct }]);
-  }, [push, KEY]);
+  }, [push, STAGE, KEY]);
 
   /** Xoá điểm của các bài tập này, cả trên máy lẫn máy chủ (WEB-51: bỏ dấu "Đã học xong" không xoá điểm). */
   const clearScores = useCallback((ids: string[]) => {

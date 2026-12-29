@@ -54,6 +54,8 @@ const TEN: Record<string, string> = {
   'b19-nghe': 'Listening: have you ever, what do you do on days off, what should you do?', 'b19-noi': 'Speaking: experiences, days off, giving advice', 'b19-bai-tap': 'Lesson 19 exercises — translation, た form, sentence building, reading',
   'b20-hoi-thoai': 'Dialogue: もう 食べた？・えいが、見に 行かない？・先生には「です・ます」で', 'b20-tu-vung': 'Vocabulary: casual ways to address people, quick replies, making plans, feelings and winning or losing, linking words', 'b20-ngu-phap': 'Grammar: plain form of verbs, adjectives and nouns; casual questions, 〜て・〜ない？, 〜から・〜けど, which style to use', 'b20-kanji': 'Kanji compounds: 長男・長女・男女・人間・半分・今後・外車・水中',
   'b20-nghe': 'Listening: friends talking — going or not, who is talking to whom?', 'b20-noi': 'Speaking: talk to a friend, then say it again politely', 'b20-bai-tap': 'Lesson 20 exercises — translation, switching styles, sentence building, reading', 'b20-kiem-tra': 'Checkpoint test 4 (Lessons 16–20) — JLPT N5 style',
+  'b21-hoi-thoai': 'Dialogue: どう おもいますか・今日は 来ないと 言って いました・あした、雨が ふると おもいますか', 'b21-tu-vung': 'Vocabulary: opinions, passing on messages, news and weather, technology and daily life, how certain you are', 'b21-ngu-phap': 'Grammar: 〜と おもいます, 〜ないと おもいます, たぶん・きっと, 「〜」と 言いました, 〜と 言って いました, 〜でしょう', 'b21-kanji': 'Kanji compounds: 本人・本名・本気・本日・一言・新人・大会・国外',
+  'b21-nghe': 'Listening: who thinks what, what was the message, what will the weather be?', 'b21-noi': 'Speaking: give an opinion, pass on a message, guess the weather', 'b21-bai-tap': 'Lesson 21 exercises — translation, reporting speech, sentence building, reading',
 };
 
 export const JP_EN: KhoaEn = {

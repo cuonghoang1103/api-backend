@@ -588,11 +588,11 @@
                 "安装的位置不够平稳"
               ],
               "dapAn": 2,
-              "giaiThich": "Lời nghe then chốt: 哪儿用换零件啊，师傅拆开一看，全是灰尘堵住了过滤网，清洗干净后立刻就安静了 — \"Đâu có cần thay linh kiện, thợ tháo ra xem toàn là bụi bám kín lưới lọc, rửa sạch xong êm ngay.\" 拆 (chāi) = tháo ra, 灰尘 (huīchén) = bụi bẩn, 故障 (gùzhàng) = sự cố/hỏng hóc. Hỏng linh kiện chỉ là anh tưởng nhầm ban đầu.",
+              "giaiThich": "Lời nghe then chốt: 我本来以为零件坏了，差点儿买新的，结果师傅拆开一看，全是灰尘堵住了过滤网，清洗完立刻就安静了 — \"Tôi cứ tưởng hỏng linh kiện, suýt mua cái mới, ai ngờ thợ tháo ra xem thì toàn bụi bít kín lưới lọc, rửa xong là êm ngay.\" 拆 (chāi) = tháo ra, 灰尘 (huīchén) = bụi bẩn, 零件 (língjiàn) = linh kiện. Hỏng linh kiện chỉ là anh tưởng nhầm ban đầu.",
               "tu": [
                 "拆",
                 "灰尘",
-                "故障"
+                "零件"
               ]
             },
             {
@@ -2495,9 +2495,10 @@
                 "有着"
               ],
               "dapAn": [
-                "良好的睡眠习惯对青少年的成长有着深远的影响。"
+                "良好的睡眠习惯对青少年的成长有着深远的影响。",
+                "对青少年的成长良好的睡眠习惯有着深远的影响。"
               ],
-              "giaiThich": "Mẫu câu A + 对 + B + 有着 + định ngữ + 影响 (A có ảnh hưởng sâu rộng tới B): 良好的睡眠习惯对青少年的成长有着深远的影响 (Thói quen ngủ tốt có ảnh hưởng sâu rộng đến sự trưởng thành của thanh thiếu niên). 良好 (liánghǎo) = tốt đẹp, 成长 (chéngzhǎng) = trưởng thành, 深远 (shēnyuǎn) = sâu rộng.",
+              "giaiThich": "Mẫu câu A + 对 + B + 有着 + định ngữ + 影响 (A có ảnh hưởng sâu rộng tới B): 良好的睡眠习惯对青少年的成长有着深远的影响 (Thói quen ngủ tốt có ảnh hưởng sâu rộng đến sự trưởng thành của thanh thiếu niên). Đưa cụm 对青少年的成长 lên đầu câu cũng đúng. 良好 (liánghǎo) = tốt đẹp, 成长 (chéngzhǎng) = trưởng thành, 深远 (shēnyuǎn) = sâu rộng.",
               "tu": [
                 "良好",
                 "成长",
@@ -2518,7 +2519,7 @@
               "dapAn": [
                 "与其抱怨环境不好不如主动寻找解决办法。"
               ],
-              "giaiThich": "Mẫu lựa chọn 与其…不如… (thà… chi bằng…): đứng sau 与其 là cách nên bỏ (抱怨环境不好), đứng sau 不如 là cách nên chọn (主动寻找解决办法) ⇒ 与其抱怨环境不好，不如主动寻找解决办法 (Thay vì than phiền môi trường không tốt, chi bằng chủ động tìm cách giải quyết). 与其 (yǔqí) = thà rằng/thay vì, 抱怨 (bàoyuàn) = phàn nàn, 主动 (zhǔdòng) = chủ động.",
+              "giaiThich": "Mẫu lựa chọn 与其…不如… (thay vì… chi bằng…): đứng sau 与其 là cách nên bỏ (抱怨环境不好), đứng sau 不如 là cách nên chọn (主动寻找解决办法) ⇒ 与其抱怨环境不好，不如主动寻找解决办法 (Thay vì than phiền môi trường không tốt, chi bằng chủ động tìm cách giải quyết). 与其 (yǔqí) = thay vì, 抱怨 (bàoyuàn) = phàn nàn, 主动 (zhǔdòng) = chủ động.",
               "tu": [
                 "与其",
                 "不如",

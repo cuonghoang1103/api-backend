@@ -688,7 +688,7 @@
         },
         {
          "g": "zh-nam",
-         "t": "别担心，我上个星期就写完了，今天只是再检查了一遍。"
+         "t": "别担心，我上个星期就写完了，今天只是又检查了一遍。"
         },
         {
          "g": "zh-nu",
@@ -703,7 +703,7 @@
         "作业已经写完了"
        ],
        "dapAn": 3,
-       "giaiThich": "Lời nghe: 明天就要交作业了，你怎么还在玩儿游戏？ / 别担心，我上个星期就写完了，今天只是再检查了一遍。 — \"Mai phải nộp bài rồi, sao anh còn ngồi chơi game?\" – \"Đừng lo, anh viết xong từ tuần trước rồi, hôm nay chỉ kiểm tra lại một lượt.\" 上个星期就写完了: 就 nhấn mạnh việc xong SỚM. 检查 (jiǎnchá) = kiểm tra; 遍 (biàn) = lượt.",
+       "giaiThich": "Lời nghe: 明天就要交作业了，你怎么还在玩儿游戏？ / 别担心，我上个星期就写完了，今天只是又检查了一遍。 — \"Mai phải nộp bài rồi, sao anh còn ngồi chơi game?\" – \"Đừng lo, anh viết xong từ tuần trước rồi, hôm nay chỉ kiểm tra lại một lượt.\" 上个星期就写完了: 就 nhấn mạnh việc xong SỚM. 检查 (jiǎnchá) = kiểm tra; 遍 (biàn) = lượt.",
        "tu": [
         "检查",
         "遍"
@@ -1764,7 +1764,7 @@
       {
        "id": "64",
        "kieu": "chon",
-       "de": "A　这个习惯我已经坚持了十年\nB　然后把一天里发生的事情写下来\nC　每天睡觉前我都会先安静地坐一会儿",
+       "de": "A　写完了才睡，这个习惯我已经坚持了十年\nB　然后把一天里发生的事情写下来\nC　每天睡觉前我都会先安静地坐一会儿",
        "luaChon": [
         "A B C",
         "A C B",
@@ -1774,7 +1774,7 @@
         "C B A"
        ],
        "dapAn": 5,
-       "giaiThich": "Thứ tự C → B → A: 先… 然后… (trước… rồi…) buộc C trước B; 这个习惯 trong A chỉ lại cả hai việc nên đứng cuối. \"Mỗi tối trước khi ngủ tôi đều ngồi yên một lát, rồi viết lại những việc xảy ra trong ngày; thói quen này tôi đã giữ mười năm.\" 坚持 (jiānchí) = kiên trì; 发生 (fāshēng) = xảy ra.",
+       "giaiThich": "Thứ tự C → B → A: 先… 然后… (trước… rồi…) buộc C trước B; 写完了才睡 trong A nối tiếp việc viết ở B, 这个习惯 chỉ lại cả hai việc, nên A đứng cuối. \"Mỗi tối trước khi ngủ tôi đều ngồi yên một lát, rồi viết lại những việc xảy ra trong ngày, viết xong mới ngủ; thói quen này tôi đã giữ mười năm.\" 坚持 (jiānchí) = kiên trì; 发生 (fāshēng) = xảy ra.",
        "tu": [
         "然后",
         "坚持",

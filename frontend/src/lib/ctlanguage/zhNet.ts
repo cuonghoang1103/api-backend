@@ -5,9 +5,7 @@
  */
 import type { CharacterJson } from 'hanzi-writer';
 import api from '@/lib/api';
-
-export const CAP_ZH_NET = ['1', '2', '3', '4'] as const;
-export type CapZhNet = (typeof CAP_ZH_NET)[number];
+import type { CapZhNet } from './capZhNet';
 
 /** Một chữ trong lưới: số nét + pinyin + âm Hán Việt + nghĩa (ghép từ Cầu Hán Việt ở server). */
 export interface MucChuZh { c: string; soNet: number; py: string[]; hv: string[]; nghia: string | null; en: string | null }
@@ -31,7 +29,7 @@ export const apiZhNet = {
     let p = NET.get(c);
     if (!p) {
       const k = encodeURIComponent(c);
-      // Ngoài HSK 1–4 (mở bằng ?c=) ⇒ lùi về kho đầy đủ 9.500 chữ của /my-language (cùng dữ liệu hanzi-writer-data).
+      // Ngoài 3.000 chữ HSK (mở bằng ?c=) ⇒ lùi về kho đầy đủ 9.500 chữ của /my-language (cùng dữ liệu hanzi-writer-data).
       p = api.get(`/ctlanguage/zh-net/chu/${k}`).then((r) => r.data as CharacterJson)
         .catch((e) => {
           if ((e as { response?: { status?: number } })?.response?.status !== 404) throw e;
@@ -44,4 +42,5 @@ export const apiZhNet = {
   },
 };
 
+export { CAP_ZH_NET, laNhomCao, SO_CHU_ZH_NET, tenCapZh, type CapZhNet } from './capZhNet';
 export { docTienDo, ghiLanViet, luuTienDo, type TienDoChu } from './zhNetTienDo';

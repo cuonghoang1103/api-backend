@@ -57,7 +57,7 @@ export const KHOA_HOC: readonly KhoaHoc[] = [
   { ma: 'ch', tieng: 'zh', href: '/language/zh/ch', hinh: 'thi', hoiDau: true, tap: tapChinh('zh'),
     ngan: h('Khoá HSK', 'HSK course'), hoi: h('Học từ số 0, thi HSK', 'Start from zero, take the HSK'), mo: h('Pinyin, thanh điệu, hội thoại, chữ Hán, theo cấp HSK', 'Pinyin, tones, dialogues and characters, by HSK level') },
   { ma: 'viet-chu', tieng: 'zh', href: '/language/zh/viet-chu', hinh: 'but', hoiDau: true, tap: [],
-    ngan: h('Viết chữ', 'Writing'), hoi: h('Viết chữ Hán', 'Write characters'), mo: h('Từng nét một, 1200 chữ HSK 1 đến 4', 'Stroke by stroke, 1200 characters, HSK 1 to 4') },
+    ngan: h('Viết chữ', 'Writing'), hoi: h('Viết chữ Hán', 'Write characters'), mo: h('Từng nét một, 3000 chữ HSK 1 đến 9', 'Stroke by stroke, 3000 characters, HSK 1 to 9') },
   { ma: 'han-viet', tieng: 'zh', href: '/language/zh/han-viet', hinh: 'sach', hoiDau: true, tap: [],
     ngan: h('Hán Việt', 'Sino-Vietnamese'), hoi: h('Đoán nghĩa nhờ từ Hán Việt', 'Guess words from Vietnamese'), mo: h('Dùng vốn tiếng Việt sẵn có để hiểu chữ mới', 'Use the Vietnamese you know to read new words') },
 ];

@@ -341,7 +341,7 @@ const T2D1_GRAMMAR: Lesson = {
     {
       t: 'rule',
       formula: 'Task 2: Ø + N chung (Students, Technology) · Task 1: the + number / proportion of · the highest · in the 1990s',
-      vi: 'Soát cuối bài: danh từ đếm được số ít đứng trần = lỗi; chữ the trong câu nói chung = thừa.',
+      vi: 'Soát cuối bài: danh từ đếm được số ít đứng trần = gần như chắc chắn là lỗi (trừ by bus, go to school); chữ the trong câu nói chung = thừa.',
     },
     {
       t: 'quiz',

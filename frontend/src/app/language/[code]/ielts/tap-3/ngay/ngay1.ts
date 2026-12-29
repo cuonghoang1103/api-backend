@@ -430,7 +430,7 @@ const T3D1_GRAMMAR: Lesson = {
       t: "note",
       title: "Cẩn thận — had V3 KHÔNG phải “quá khứ xa”",
       items: [
-        "Sai phổ biến nhất ở band 5–6: nghĩ had + V3 = chuyện đã lâu. ~~I had graduated in 2015.~~ (chỉ có một việc) → I **graduated** in 2015. Phải có **hai việc quá khứ** để so trước – sau.",
+        "Sai phổ biến nhất ở band 5–6: nghĩ had + V3 = chuyện đã lâu. ~~I had graduated in 2015.~~ (chỉ có một việc) → I **graduated** in 2015. Phải có **hai việc quá khứ**, hoặc **một việc và một mốc quá khứ** (**By 2010**, the figure **had risen**), để so trước – sau.",
         "Kể các việc **theo đúng thứ tự** thì chỉ cần quá khứ đơn: I got up, **had** breakfast and **left** the house. (không cần had had)",
         "Có **before / after** đã rõ thứ tự thì quá khứ đơn cũng được: After she **finished** (hoặc had finished) her degree, she moved abroad. Trong bài thi, **had + V3** ở đây vẫn đúng và cho thấy bạn kiểm soát được thứ tự sự việc — nhưng đừng thêm nó khi chỉ có một việc.",
         "Sau **had** là **V3**, không phải V2: ~~had went~~ → had **gone**; ~~had saw~~ → had **seen**; ~~had rose~~ → had **risen**.",
@@ -443,7 +443,7 @@ const T3D1_GRAMMAR: Lesson = {
     {
       t: "rule",
       formula: "Việc trước: S + had + V3 → Việc sau (mốc): S + V-ed",
-      vi: "Chỉ dùng khi có hai việc trong quá khứ và cần nói rõ việc nào xong trước. Tín hiệu: by the time · by + năm · before · already · never … before · because.",
+      vi: "Dùng khi cần nói rõ việc nào xong trước một việc khác, hoặc xong trước một mốc, trong quá khứ. Tín hiệu: by the time · by + năm · before · already · never … before · because.",
     },
     {
       t: "quiz",

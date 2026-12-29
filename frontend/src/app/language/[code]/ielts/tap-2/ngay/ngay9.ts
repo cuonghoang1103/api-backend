@@ -82,7 +82,7 @@ const T2D9_NGU_PHAP: Lesson = {
         "~~the most biggest~~ → **the biggest**.",
         "~~badder~~, ~~gooder~~ → **worse**, **better**.",
         "~~expensiver~~, ~~moderner~~ → **more expensive**, **more modern**.",
-        "Chính tả: ~~biger~~ → **bigger** · ~~busyer~~ → **busier** · ~~larger~~ đúng, ~~largeer~~ sai.",
+        "Chính tả: ~~biger~~ → **bigger** · ~~busyer~~ → **busier** · ~~largeer~~ → **larger**.",
         "Ngoại lệ 1 âm tiết: tính từ đuôi **-ed** và **fun** dùng **more**: ~~tireder~~ → **more tired** · **more bored** · ~~funner~~ → **more fun**.",
       ],
     },

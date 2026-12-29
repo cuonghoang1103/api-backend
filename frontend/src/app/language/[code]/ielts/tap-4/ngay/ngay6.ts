@@ -244,7 +244,7 @@ export const NGAY_6: Lesson[] = [
           ["Few people **paid** attention to the warning.", "Little attention **was paid** to the warning.", "the attention **paid** to the warning"],
           ["The state **allocates** resources unevenly.", "Resources **are allocated** unevenly.", "**the allocation of** resources"],
         ],
-        caption: "Nhớ: have an impact, undergo a transformation, play a role, run the risk — KHÔNG có bị động.",
+        caption: "Nhớ: have an impact, undergo a transformation, run the risk — hầu như KHÔNG dùng bị động. play a role thì có gặp: A key role is played by parents.",
       },
 
       /* ── 9 ── */

@@ -421,7 +421,7 @@ export const NGAY_15: Lesson[] = [
         t: "note",
         title: "💡 Mẹo tự soát 30 giây cho câu có if",
         items: [
-          "Khoanh mọi chữ **if** trong bài. Mệnh đề ngay sau if có **will / would** không? Có ⇒ gần như chắc chắn sai, bỏ đi.",
+          "Khoanh mọi chữ **if** trong bài. Mệnh đề ngay sau if có **will / would** không? Có ⇒ gần như chắc chắn sai, bỏ đi. (Trừ khi if nghĩa là “liệu … không”: I wonder if it **will** work.)",
           "Hai vế có **cùng một loại** không? would + V đi với V-ed; would have V3 đi với had V3; will đi với hiện tại đơn.",
           "Mệnh đề if đứng trước ⇒ có **dấu phẩy**; đứng sau ⇒ không.",
           "Mỗi bài Task 2 chỉ cần **1–2 câu giả định** đặt đúng chỗ (phát triển ý, phản đề). Câu nào cũng if thì bài thành máy móc — tiêu chí CC bị trừ.",

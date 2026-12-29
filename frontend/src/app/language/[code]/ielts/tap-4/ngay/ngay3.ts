@@ -338,6 +338,7 @@ export const NGAY_3: Lesson[] = [
         title: "⚠️ Người Việt hay sai với By + quá khứ",
         items: [
           "~~By 2010, the figure doubled.~~ — sau **By + mốc quá khứ** cần **had doubled**. (In 2010, the figure doubled ✓ — in thì quá khứ đơn.)",
+          "Nói **mức đang đứng** tại mốc đó (be, stand at) thì dùng quá khứ đơn: By 2010, the figure **stood at** 20 million. (Tính tới năm 2010, con số ở mức 20 triệu.)",
           "~~By 2010, the figure has doubled.~~ — mốc đã ở quá khứ thì không dùng has. Lỗi này rất hay gặp khi biểu đồ kết thúc ở năm đã qua.",
           "~~had rose / had fell / had grew~~ ✗ → had **risen** / had **fallen** / had **grown** (sau had là V3, không phải V2).",
           "Đừng rải had khắp bài. Một bài Task 1 mô tả quá khứ: **quá khứ đơn là thì chính**, had V3 chỉ xuất hiện ở 1–2 câu có **By / before / which had**.",

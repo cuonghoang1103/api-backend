@@ -268,7 +268,7 @@ export const NGAY_1: Lesson[] = [
           ["**One of the** + N số nhiều", "số ÍT", "One of the causes **is** poor diet."],
           ["**The majority of / Most of the** + N số nhiều", "số NHIỀU", "The majority of residents **support** the plan."],
           ["**The proportion / percentage / level / amount of** + N", "số ÍT", "The proportion of women in parliament **remains** low."],
-          ["**A range / variety / series of** + N số nhiều", "thường số ÍT trong văn viết", "A range of measures **has** been proposed. (have cũng gặp)"],
+          ["**A range / variety / series of** + N số nhiều", "số ÍT hoặc số NHIỀU đều gặp; riêng series thường số ít", "A range of measures **has / have** been proposed. · A series of tests **was** carried out."],
           ["N không đếm được + bổ nghĩa số nhiều", "số ÍT", "Research into sleep disorders **shows** that…"],
           ["**Each / Every** + N số ít · **Each of the** + N số nhiều", "số ÍT", "Each of these factors **plays** a part."],
         ],

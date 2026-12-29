@@ -80,7 +80,7 @@ export const NGAY_29: Lesson[] = [
           "Danh từ đếm được số ít **không đứng trần** (trừ cụm cố định như by car, at university): ~~It has positive effect on society~~ → It has **a** positive effect on society.",
           "Chủ ngữ dài ⇒ tìm **danh từ chính** rồi mới chia: The number of students who take gap years **is** rising (không ~~are~~).",
           "Cụm thời gian **mở** (since 2010, over the past decade, so far) ⇒ HTHT. Cụm **đóng** (in 2010, between 2000 and 2010, last year) ⇒ quá khứ đơn.",
-          "had + V3 chỉ để **lùi một bậc** trước một mốc đã ở quá khứ. Câu chỉ có một mốc ⇒ quá khứ đơn.",
+          "had + V3 chỉ để **lùi một bậc** trước một mốc đã ở quá khứ. Câu chỉ có một mốc (in 2010) ⇒ quá khứ đơn, trừ khung **By + mốc quá khứ** ⇒ had + V3.",
         ],
       },
       { t: "rule", formula: "the + N + of + cái cụ thể + V theo N chính · since / over the past… ⇒ have V3 · By + mốc quá khứ ⇒ had V3", vi: "Soát nhóm A theo thứ tự: danh từ chính → mạo từ → đếm được hay không → cụm thời gian mở hay đóng." },

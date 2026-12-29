@@ -249,12 +249,13 @@ const T2D13_GRAMMAR: Lesson = {
         "**Đặt will ở cả hai vế** hoặc **bỏ will ở cả hai**: ~~If you will study hard, you pass.~~ → **If you study hard, you will pass.**",
         "**Quên -s** ở vế if vì nghĩ “đây là tương lai”: ~~If he come late~~ → **If he comes late**, we'll start without him.",
         "Sách ngữ pháp nâng cao có trường hợp hiếm “If you **will** wait here, …” (will = sẵn lòng, rất lịch sự). Band 5 không cần dùng — cứ nhớ chắc: **không will sau if**.",
+        "Riêng **if** nghĩa là “**liệu … không**” thì vẫn có will: I don't know **if** it **will** rain. (Tôi không biết trời có mưa không.)",
       ],
     },
     {
       t: "rule",
       formula: "If + S + V(s/es), S + will / won't + V",
-      vi: "Loại 1: việc có thể xảy ra ở tương lai — vế if hiện tại đơn, vế kết quả will + V. Không bao giờ will sau if.",
+      vi: "Loại 1: việc có thể xảy ra ở tương lai — vế if hiện tại đơn, vế kết quả will + V. If nghĩa là “nếu” thì không dùng will ngay sau nó.",
     },
     {
       t: "quiz",

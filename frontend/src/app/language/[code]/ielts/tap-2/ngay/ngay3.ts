@@ -76,7 +76,7 @@ const T2D3_GRAMMAR: Lesson = {
       t: 'note',
       title: 'Người Việt hay nhầm',
       items: [
-        '**by** ≠ **until**: "Nộp bài **trước thứ Sáu**" → hand it in **by** Friday (một hành động, hạn chót). "Ở đây **đến thứ Sáu**" → stay here **until** Friday (kéo dài).',
+        '**by** ≠ **until**: "Nộp bài **chậm nhất là thứ Sáu**" → hand it in **by** Friday (một hành động, hạn chót; nộp đúng thứ Sáu vẫn kịp). "Ở đây **đến thứ Sáu**" → stay here **until** Friday (kéo dài).',
         '**for** ≠ **during**: **for** trả lời "bao lâu?" (for two hours); **during** trả lời "khi nào?" (during the meeting). ~~during two hours~~ là sai.',
         '**in ten minutes** = **mười phút nữa** (không phải "trong vòng mười phút" — đó là **within** ten minutes).',
         'Ngày tháng: **on** 21 March (Anh: on the twenty-first of March) — ~~in 21 March~~.',

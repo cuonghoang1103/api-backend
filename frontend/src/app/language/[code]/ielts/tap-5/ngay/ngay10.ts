@@ -627,7 +627,7 @@ export const NGAY_10: Lesson[] = [
         items: [
           { q: "The cost of repairs in older buildings (be) ___ rising faster than wages.", answers: ["is"], hint: "Danh từ chính: The cost (số ít)." },
           { q: "The number of apprentices who complete their training (have) ___ fallen since 2015.", answers: ["has"], hint: "The number of… + động từ số ít. (A number of… + số nhiều.)" },
-          { q: "A range of measures (be) ___ needed to reverse the trend.", answers: ["is", "are"], hint: "A range of + N số nhiều: cả is (theo range) và are (theo nghĩa) đều được chấp nhận; trong văn viết trang trọng, is an toàn hơn." },
+          { q: "A range of measures (be) ___ needed to reverse the trend.", answers: ["is", "are"], hint: "A range of + N số nhiều: cả is (theo range) và are (theo nghĩa) đều được chấp nhận; chọn một cách và giữ suốt bài." },
           { q: "The lack of qualified electricians in rural areas (mean) ___ that simple jobs take weeks.", answers: ["means"], hint: "Danh từ chính: The lack." },
           { q: "Low pay discourages graduates (enter) ___ the profession.", answers: ["from entering"], hint: "discourage sb from + V-ing." },
           { q: "A tax break would encourage small firms (take) ___ on trainees.", answers: ["to take"], hint: "encourage sb to + V." },

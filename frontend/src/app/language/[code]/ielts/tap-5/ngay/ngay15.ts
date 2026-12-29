@@ -158,7 +158,7 @@ export const NGAY_15: Lesson[] = [
         title: "⚠️ Cẩn thận — đừng bật quá tay",
         items: [
           "Bước 4 là đích. Bước 5 kiểu ~~The reluctance of numerous enterprises with regard to the authorisation of remote working is attributable to apprehension concerning productivity diminution~~ là ==trang trọng giả==: đúng ngữ pháp, nhưng người đọc phải dịch ngược mới hiểu.",
-          "Người Việt hay nhầm “không viết tắt” với “không dùng I”. Trong Task 2, **I believe / In my view** ở mở bài và kết bài là bắt buộc để có lập trường rõ (Task Response).",
+          "Người Việt hay nhầm “không viết tắt” với “không dùng I”. Trong Task 2, **I believe / In my view** ở mở bài và kết bài là hoàn toàn được. Điều bắt buộc là **lập trường rõ** (Task Response), còn chữ I thì không: This essay argues that… cũng nêu được lập trường.",
           "Trong Speaking, đừng tách **it is · do not · I would** — nói tách là dấu hiệu đang đọc thuộc. Chỉ tách khi ==nhấn mạnh==: I do NOT think that's fair.",
         ],
       },

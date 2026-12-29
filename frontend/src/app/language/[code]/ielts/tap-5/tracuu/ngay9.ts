@@ -38,7 +38,7 @@ export const TRA_9: Block[] = [
       ['~~The population of Japan is older than Vietnam.~~', 'The population of Japan is older than that of Vietnam.'],
       ['~~Salaries in banking are higher than teaching.~~', 'Salaries in banking are higher than those in teaching.'],
       ['~~Studying in a group is more effective than to study alone.~~', 'Studying in a group is more effective than studying alone.'],
-      ['~~Compared with 2010, sales were 20% higher.~~', 'Compared with the 2010 figure, sales were 20% higher. / Sales were 20% higher than in 2010.'],
+      ['~~Comparing with 2010, sales were 20% higher.~~', 'Compared with 2010, sales were 20% higher. / Sales were 20% higher than in 2010.'],
       ['~~Unlike France, the birth rate in Italy fell.~~', 'Unlike that of France, the birth rate in Italy fell. / Unlike France, Italy saw its birth rate fall.'],
     ],
   },

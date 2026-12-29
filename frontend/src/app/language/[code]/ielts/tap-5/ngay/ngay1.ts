@@ -171,7 +171,7 @@ export const NGAY_1: Lesson[] = [
           "~~Online shopping has started in the 1990s.~~ → **started**. Có mốc đã qua (in the 1990s) thì không dùng hiện tại hoàn thành.",
           "~~A 2019 survey finds that…~~ khi kể một khảo sát cụ thể có năm → **found**. (Hiện tại “finds / shows” chỉ dùng khi nhắc tới nghiên cứu như một nguồn chung: Research shows that…)",
           "~~If the government bans cars, people will angry.~~ — lỗi này hiếm ở band 7, nhưng ~~people would be angry~~ lẫn với ~~will be~~ trong cùng một đoạn thì còn nhiều: đã chọn giả định (would) thì giữ **would** tới hết ý.",
-          "Task 1 không có năm → hiện tại đơn suốt bài. Có năm quá khứ → quá khứ đơn suốt bài. Đừng trộn.",
+          "Task 1 không có năm → tả số liệu bằng hiện tại đơn. Có năm quá khứ → tả bằng quá khứ đơn. Chỉ đổi thì khi mốc đổi: câu giới thiệu hình (The chart **shows**…) vẫn hiện tại, năm dự báo thì **is projected to**.",
         ],
       },
       { t: "rule", formula: "sự thật = V(s/es)  ·  xu hướng tới nay = have/has + V3  ·  ví dụ có mốc = V2  ·  trước mốc đó = had + V3  ·  giả định = would + V", vi: "Trước khi viết mỗi câu, hỏi: câu này thuộc loại nào trong bản đồ?" },

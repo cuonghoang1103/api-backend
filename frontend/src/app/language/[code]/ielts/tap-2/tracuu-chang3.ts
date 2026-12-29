@@ -130,7 +130,7 @@ export const TRA_CONG_THUC_CHANG3: Block[] = [
 {
   "t": "rule",
   "formula": "If + S + V(s/es), S + will / won't + V",
-  "vi": "Loại 1: việc có thể xảy ra ở tương lai — vế if hiện tại đơn, vế kết quả will + V. Không bao giờ will sau if."
+  "vi": "Loại 1: việc có thể xảy ra ở tương lai — vế if hiện tại đơn, vế kết quả will + V. If nghĩa là “nếu” thì không dùng will ngay sau nó."
 },
 {
   "t": "h",

@@ -57,6 +57,7 @@ export const KHOI: Record<string, string> = {
   厶: 'riêng', 彳: 'bước trái', 亍: 'bước phải', 工: 'âm gōng', 纟: 'sợi tơ', 合: 'hợp', 邦: 'âm bāng', 巾: 'khăn', 艮: 'âm gèn',
   本: 'gốc', 约: 'âm yuē', 疒: 'bệnh', 冬: 'mùa đông', 丙: 'âm bǐng', 却: 'âm què', 青: 'âm qīng',
   羊: 'âm yáng', 台: 'âm tái', 娄: 'âm lóu', 争: 'âm zhēng', 奂: 'âm huàn', 佥: 'âm qiān', 京: 'kinh đô', 尤: 'âm yóu',
+  化: 'âm huà', 矢: 'mũi tên', 式: 'âm shì', 首: 'đầu', 亲: 'thân', 昔: 'âm xī',
 };
 /**
  * Chữ ghép đúng từ hai bộ phận viết rời, theo thứ tự viết. Chỉ gồm chữ đã dạy trong khoá; chữ không tách gọn thành hai khối
@@ -83,6 +84,7 @@ export const GHEP: Record<string, readonly [string, string]> = {
   公: ['八', '厶'], 问: ['门', '口'], 行: ['彳', '亍'], 吧: ['口', '巴'], 园: ['囗', '元'], 空: ['穴', '工'], 给: ['纟', '合'], 帮: ['邦', '巾'], 跟: ['足', '艮'],
   体: ['亻', '本'], 该: ['讠', '亥'], 药: ['艹', '约'], 疼: ['疒', '冬'], 病: ['疒', '丙'], 眼: ['目', '艮'], 脚: ['月', '却'], 睛: ['目', '青'],
   样: ['木', '羊'], 始: ['女', '台'], 楼: ['木', '娄'], 净: ['冫', '争'], 换: ['扌', '奂'], 脸: ['月', '佥'], 就: ['京', '尤'], 答: ['竹', '合'],
+  地: ['土', '也'], 快: ['忄', '夬'], 花: ['艹', '化'], 知: ['矢', '口'], 试: ['讠', '式'], 道: ['首', '辶'], 新: ['亲', '斤'], 错: ['钅', '昔'],
 };
 /** Bài 0 chưa có bảng 12 chữ: sáu chữ mở đầu, dùng các bộ thủ vừa học. */
 const BAI_0: readonly [chu: string, pin: string, nghia: string][] = [

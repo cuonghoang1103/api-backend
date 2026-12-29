@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Web khu ngoại ngữ — Ba mẹo đọc sai trong Bảng chữ cái tiếng Anh (BANGCHUEN3012)
+- **Triệu chứng:** /ʃ/ ghi giống "s" giọng Bắc; "economy" viết hoa thành ECOnomy dù ghi nhấn âm 2; "application" lẫn một bản sai chính tả "apliCAtion".
+- **Nguyên nhân:** nội dung soạn trong `prisma/seed.en-extra.ts` chưa ai đọc soát; seed bỏ qua dòng đã có nên sửa nguồn cũng không đổi được bản đang chạy.
+- **Cách sửa:** (commit cùng mục này) sửa nguồn, thêm `scripts/ctlanguage/sua-bang-chu-en.mjs` (xem thử, sao lưu, hoàn tác) để sửa đúng ba dòng đang chạy; từ điển EN nhận thêm ba câu mới.
+- **Ảnh hưởng:** /language/en/alphabet. Tới lần đưa web kế tiếp, giao diện tiếng Anh hiện ba mẹo này bằng tiếng Việt.
+- **Bài học:** bản EN tra theo nguyên văn câu tiếng Việt, nên sửa một câu trong CSDL phải thêm khoá mới vào từ điển.
+
 ### 30/12/2026 — Web khoá ngoại ngữ — Ngăn kéo hỏi đáp dưới 1280px vẫn bị CuongMini che nút gửi (NGANGIASU3012)
 - **Triệu chứng:** laptop nhỏ, iPad, điện thoại: mở ngăn kéo CuongMini, robot ở góc nằm trên nút gửi, bấm gửi thành bấm robot.
 - **Nguyên nhân:** lần sửa CMDAN3012 chỉ xét cột hỏi đáp của màn rộng, bỏ sót ngăn kéo của màn hẹp.

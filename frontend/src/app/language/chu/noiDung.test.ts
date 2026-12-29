@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { chuVietLot, coDauViet } from '../../../../../scripts/chu-viet-khong-dau.mjs';
+import { SUA, ghiChuMoi } from '../../../../../scripts/ctlanguage/sua-bang-chu-en.mjs';
 import { BANG as CHU_CAI } from './noiDung/chuCai';
 import { BANG as CHUYEN_NGANH } from './noiDung/chuyenNganh';
 import { BANG as HOI_THOAI } from './noiDung/hoiThoai';
@@ -25,13 +26,25 @@ const CHI_VIET = /[ăâđêôơưạảãậấầẩẫặắằẳẵẹẻẽ
 const viet = (goc: string, coPinyin = false) => { const s = goc.replace(/Tết|Hoàng Nghĩa Cường/g, ' '); return (coPinyin ? CHI_VIET.test(s) : coDauViet(s)) || (chuVietLot(s) as string[]).length > 0; };
 
 test('bảng nội dung: câu gốc là tiếng Việt, bản EN sạch chữ Việt', () => {
-  for (const [ten, b, soMuc, coAm] of [['chuCai', CHU_CAI, 267, true], ['chuyenNganh', CHUYEN_NGANH, 292, true], ['hoiThoai', HOI_THOAI, 157, true], ['nguPhap', NGU_PHAP, 1166, true], ['nhomNghe', NHOM_NGHE, 720, false], ['podcast', PODCAST, 238, true]] as const) {
+  for (const [ten, b, soMuc, coAm] of [['chuCai', CHU_CAI, 270, true], ['chuyenNganh', CHUYEN_NGANH, 292, true], ['hoiThoai', HOI_THOAI, 157, true], ['nguPhap', NGU_PHAP, 1166, true], ['nhomNghe', NHOM_NGHE, 720, false], ['podcast', PODCAST, 238, true]] as const) {
     assert.equal(Object.keys(b).length, soMuc, ten);
     for (const [v, e] of Object.entries(b)) {
       assert.ok(e.trim() && !viet(e, coAm), `${ten}: ${e}`);
       assert.doesNotMatch(e, /\uFFFD|undefined| {2,}|\{\w+\}/, e);
       assert.equal(v, v.normalize('NFC')); assert.equal(e, e.normalize('NFC'));
     }
+  }
+});
+
+test('ba mẹo đọc vừa sửa: nguồn seed đã đúng, câu mới có bản tiếng Anh giống câu cũ (BANGCHUEN3012)', () => {
+  const seed = readFileSync('prisma/seed.en-extra.ts', 'utf8');
+  for (const s of SUA) {
+    const cu = Object.keys(CHU_CAI).filter((k) => k.includes(s.tu));
+    assert.equal(cu.length, 1, s.character);
+    const moi = ghiChuMoi(cu[0], s) as string | null;
+    assert.ok(moi && seed.includes(moi) && !seed.includes(s.tu), s.character);
+    assert.equal(CHU_CAI[moi], CHU_CAI[cu[0]!]);
+    assert.equal(ghiChuMoi(moi, s), null);
   }
 });
 

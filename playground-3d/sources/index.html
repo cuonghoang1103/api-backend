@@ -262,6 +262,10 @@
             .fptu-gate-semesters{ grid-template-columns:repeat(2,1fr); }
             .fptu-gate-title{ font-size:1.25rem; }
         }
+
+        /* Dùng bảng menu bằng bàn phím: mục đang ẩn không nhận phím Tab, chỗ đang chọn có viền thấy rõ. */
+        .menu .contents .content:not(.is-visible){ visibility:hidden; }
+        .menu button:focus-visible, .menu a:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
     </style>
 </head>
 <body>
@@ -497,6 +501,20 @@
                 </div>
             </div>
         </div>
+
+        <!-- Bàn phím: menu đang mở mà con trỏ còn ở ngoài thì phím Tab đưa vào mục đang xem. Trước đây Tab kẹt ở nút mở menu. -->
+        <script>
+            document.addEventListener('keydown', function (e) {
+                if (e.key !== 'Tab') return
+                var m = document.querySelector('.js-menu')
+                if (!m || !m.classList.contains('is-displayed') || m.contains(document.activeElement)) return
+                var o = m.querySelector('.js-navigation-item.is-active') || m.querySelector('.js-close')
+                if (!o) return
+                e.preventDefault()
+                e.stopPropagation()
+                o.focus()
+            }, true)
+        </script>
 
         <!-- Menu -->
         <div class="js-menu menu">

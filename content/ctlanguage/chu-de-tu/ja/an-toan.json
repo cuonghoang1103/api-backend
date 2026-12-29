@@ -43,7 +43,7 @@
     {"chu":"救助","doc":"きゅうじょ","nghia":"cứu hộ","loai":"n","cap":"N4","nhom":"Cấp cứu","viDu":"川に落ちた人を救助しました。","viDuDoc":"かわにおちたひとをきゅうじょしました。","viDuNghia":"Họ đã cứu người bị rơi xuống sông."},
     {"chu":"応急処置","doc":"おうきゅうしょち","nghia":"sơ cứu","loai":"n","cap":"N1","capUoc":true,"nhom":"Cấp cứu","viDu":"応急処置を しました。","viDuDoc":"おうきゅうしょちを しました。","viDuNghia":"Tôi đã sơ cứu.","anh":"adhesive-bandage"},
     {"chu":"止血","doc":"しけつ","nghia":"cầm máu","loai":"n","cap":"N2","capUoc":true,"nhom":"Cấp cứu","viDu":"傷口を押えて止血してください。","viDuDoc":"きずぐちをおさえてしけつしてください。","viDuNghia":"Hãy ấn vào vết thương để cầm máu."},
-    {"chu":"意識","doc":"いしき","nghia":"ý thức","loai":"n","cap":"N4","nhom":"Cấp cứu","viDu":"事故の後、意識がありませんでした。","viDuDoc":"じこのあと、いしきがありませんでした。","viDuNghia":"Sau tai nạn, cô ấy đã mất ý thức."},
+    {"chu":"意識","doc":"いしき","nghia":"ý thức","loai":"n","cap":"N4","nhom":"Cấp cứu","viDu":"事故の後、意識がありませんでした。","viDuDoc":"じこのあと、いしきがありませんでした。","viDuNghia":"Sau tai nạn, người đó đã bất tỉnh."},
     {"chu":"窒息","doc":"ちっそく","nghia":"ngạt thở","loai":"n","cap":"N1","nhom":"Cấp cứu","viDu":"食べ物が喉に詰まって窒息しました。","viDuDoc":"たべものがのどにつまってちっそくしました。","viDuNghia":"Tôi bị nghẹn thở vì thức ăn bị mắc kẹt ở cổ họng."},
     {"chu":"気分が悪い","doc":"きぶんがわるい","nghia":"cảm thấy khó chịu","loai":"phr","cap":"N4","capUoc":true,"nhom":"Cấp cứu","viDu":"車に乗ると気分が悪い。","viDuDoc":"くるまにのるときぶんがわるい。","viDuNghia":"Ngồi xe tôi cảm thấy buồn nôn."},
     {"chu":"車椅子","doc":"くるまいす","nghia":"xe lăn","loai":"n","cap":"N4","capUoc":true,"nhom":"Cấp cứu","viDu":"お爺さんは車椅子に座っています。","viDuDoc":"おじいさんはくるまいすにすわっています。","viDuNghia":"Ông ngồi trên xe lăn.","anh":"wheelchair-symbol"},

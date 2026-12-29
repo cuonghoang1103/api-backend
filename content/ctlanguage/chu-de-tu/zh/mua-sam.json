@@ -17,7 +17,7 @@
     {"chu":"塑料袋","doc":"sùliàodài","nghia":"túi ni lông","loai":"n","cap":"HSK4","nhom":"Cửa hàng & chợ","viDu":"买东西的时候，店员问我需不需要塑料袋。","viDuNghia":"Khi mua đồ, nhân viên hỏi tôi có cần túi nilon không."},
     {"chu":"试穿","doc":"shìchuān","nghia":"mặc thử","loai":"v","cap":"HSK3","capUoc":true,"nhom":"Cửa hàng & chợ","viDu":"这件衬衫可以试穿吗？","viDuNghia":"Tôi có thể mặc thử chiếc áo sơ mi này không?","anh":"ai-tu-mac-thu-ba89"},
     {"chu":"颜色","doc":"yánsè","nghia":"màu sắc","loai":"n","cap":"HSK2","nhom":"Cửa hàng & chợ","viDu":"你喜欢什么颜色？","viDuNghia":"Bạn thích màu gì?","anh":"artist-palette"},
-    {"chu":"合适","doc":"héshì","nghia":"vừa, phù hợp","loai":"adj","cap":"HSK2","nhom":"Cửa hàng & chợ","viDu":"这件衣服的颜色很合适你。","viDuNghia":"Màu của bộ quần áo này rất hợp với bạn."},
+    {"chu":"合适","doc":"héshì","nghia":"vừa, phù hợp","loai":"adj","cap":"HSK2","nhom":"Cửa hàng & chợ","viDu":"这件衣服的大小很合适。","viDuNghia":"Cỡ của chiếc áo này rất vừa."},
     {"chu":"多少钱","doc":"duōshao qián","nghia":"bao nhiêu tiền?","loai":"phr","cap":"HSK1","capUoc":true,"nhom":"Giá cả & mặc cả","viDu":"这个多少钱？","viDuNghia":"Cái này bao nhiêu tiền?","anh":"ai-tu-bao-nhieu-tien-cf31"},
     {"chu":"价格","doc":"jià gé","nghia":"giá cả","loai":"n","cap":"HSK3","nhom":"Giá cả & mặc cả","viDu":"这件衣服的价格有点儿贵。","viDuNghia":"Giá của chiếc áo này hơi đắt.","anh":"label"},
     {"chu":"便宜","doc":"piányi","nghia":"rẻ","loai":"adj","cap":"HSK2","nhom":"Giá cả & mặc cả","viDu":"这里的东西又好又便宜。","viDuNghia":"Đồ ở đây vừa tốt vừa rẻ.","anh":"ai-tu-re-c943"},

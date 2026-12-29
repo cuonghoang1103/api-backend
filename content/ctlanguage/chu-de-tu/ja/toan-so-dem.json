@@ -18,7 +18,7 @@
     {"chu":"千","doc":"せん","nghia":"một nghìn","loai":"num","cap":"N5","nhom":"Số đếm","viDu":"このかばんは千円です。","viDuDoc":"このかばんはせんえんです。","viDuNghia":"Cái túi này giá một nghìn yên.","anh":"ai-tu-mot-nghin-6a8c"},
     {"chu":"万","doc":"まん","nghia":"mười nghìn","loai":"num","cap":"N5","nhom":"Số đếm","viDu":"この靴は一万円です。","viDuDoc":"このくつはいちまんえんです。","viDuNghia":"Đôi giày này giá mười nghìn yên."},
     {"chu":"おく","doc":"おく","nghia":"một trăm triệu","loai":"num","cap":"N5","capUoc":true,"nhom":"Số đếm","viDu":"この会社の売上は一おく円です。","viDuDoc":"このかいしゃのうりあげはいちおくえんです。","viDuNghia":"Doanh thu của công ty này là một trăm triệu yên."},
-    {"chu":"一番目","doc":"いちばんめ","nghia":"thứ nhất","loai":"n","cap":"N2","capUoc":true,"nhom":"Số đếm","viDu":"私が一番目に着きました。","viDuDoc":"わたしがいちばんめにつきました。","viDuNghia":"Tôi đến đầu tiên","anh":"1st-place-medal"},
+    {"chu":"一番目","doc":"いちばんめ","nghia":"thứ nhất","loai":"n","cap":"N2","capUoc":true,"nhom":"Số đếm","viDu":"私が一番目に着きました。","viDuDoc":"わたしがいちばんめにつきました。","viDuNghia":"Tôi đến đầu tiên.","anh":"1st-place-medal"},
     {"chu":"足し算","doc":"たしざん","nghia":"phép cộng","loai":"n","cap":"N1","nhom":"Phép tính","viDu":"足し算をします。","viDuDoc":"たしざんをします。","viDuNghia":"Làm phép cộng."},
     {"chu":"引き算","doc":"ひきざん","nghia":"phép trừ","loai":"n","cap":"N2","capUoc":true,"nhom":"Phép tính","viDu":"引き算は苦手です。","viDuDoc":"ひきざんはにがてです。","viDuNghia":"Tôi không giỏi phép trừ."},
     {"chu":"掛け算","doc":"かけざん","nghia":"phép nhân","loai":"n","cap":"N2","nhom":"Phép tính","viDu":"掛け算を習いました。","viDuDoc":"かけざんをならいました。","viDuNghia":"Tôi đã học phép nhân."},

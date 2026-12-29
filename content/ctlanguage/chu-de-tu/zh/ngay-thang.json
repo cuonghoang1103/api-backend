@@ -24,7 +24,7 @@
     {"chu":"号","doc":"hào","nghia":"ngày (trong tháng)","loai":"mw","cap":"HSK1","nhom":"Ngày, tháng & năm","viDu":"今天是五月三号。","viDuNghia":"Hôm nay là ngày 3 tháng 5.","anh":"calendar"},
     {"chu":"日","doc":"rì","nghia":"ngày (trong văn viết)","loai":"n","cap":"HSK1","nhom":"Ngày, tháng & năm","viDu":"今天是五月三日。","viDuNghia":"Hôm nay là ngày 3 tháng 5.","anh":"calendar"},
     {"chu":"月","doc":"yuè","nghia":"tháng","loai":"n","cap":"HSK1","nhom":"Ngày, tháng & năm","viDu":"我八月去中国。","viDuNghia":"Tôi đi Trung Quốc vào tháng Tám.","anh":"ai-tu-thang-4a0c"},
-    {"chu":"年","doc":"nián","nghia":"năm","loai":"n","cap":"HSK1","nhom":"Ngày, tháng & năm","viDu":"今年是二零二四年。","viDuNghia":"Năm nay là năm 2024.","anh":"ai-tu-nam-9f6b"},
+    {"chu":"年","doc":"nián","nghia":"năm","loai":"n","cap":"HSK1","nhom":"Ngày, tháng & năm","viDu":"我是二零零五年出生的。","viDuNghia":"Tôi sinh năm 2005.","anh":"ai-tu-nam-9f6b"},
     {"chu":"几号","doc":"jǐhào","nghia":"ngày mấy","loai":"phr","cap":"HSK1","capUoc":true,"nhom":"Ngày, tháng & năm","viDu":"你的生日是几月几号？","viDuNghia":"Sinh nhật của bạn là tháng mấy ngày mấy?"},
     {"chu":"日期","doc":"rì qī","nghia":"ngày tháng","loai":"n","cap":"HSK1","nhom":"Ngày, tháng & năm","viDu":"请写日期。","viDuNghia":"Hãy viết ngày tháng.","anh":"ai-tu-ngay-thang-070f"},
     {"chu":"日历","doc":"rì lì","nghia":"lịch","loai":"n","cap":"HSK4","nhom":"Ngày, tháng & năm","viDu":"日历在桌子上。","viDuNghia":"Cuốn lịch ở trên bàn.","anh":"calendar"},

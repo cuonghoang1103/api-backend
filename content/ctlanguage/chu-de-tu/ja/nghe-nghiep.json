@@ -27,7 +27,7 @@
     {"chu":"理学療法士","doc":"りがくりょうほうし","nghia":"chuyên viên vật lý trị liệu","loai":"n","cap":"N1","capUoc":true,"nhom":"Y tế & giáo dục","anh":"ai-tu-chuyen-vien-vat-ly-tri-lieu-22e1"},
     {"chu":"助産師","doc":"じょさんし","nghia":"hộ sinh","loai":"n","cap":"N1","capUoc":true,"nhom":"Y tế & giáo dục","viDu":"助産師が赤ちゃんを抱きます。","viDuDoc":"じょさんしがあかちゃんをだきます。","viDuNghia":"Hộ sinh bế em bé."},
     {"chu":"栄養士","doc":"えいようし","nghia":"chuyên viên dinh dưỡng","loai":"n","cap":"N2","capUoc":true,"nhom":"Y tế & giáo dục"},
-    {"chu":"店員","doc":"てんいん","nghia":"nhân viên cửa hàng","loai":"n","cap":"N5","nhom":"Dịch vụ","viDu":"店員にサイズを聞きました。","viDuDoc":"てんいんにサイズをききました。","viDuNghia":"Tôi đã hỏi nhân viên cửa hàng về cỡ áo."},
+    {"chu":"店員","doc":"てんいん","nghia":"nhân viên cửa hàng","loai":"n","cap":"N5","nhom":"Dịch vụ","viDu":"店員にサイズを聞きました。","viDuDoc":"てんいんにサイズをききました。","viDuNghia":"Tôi đã hỏi nhân viên cửa hàng về cỡ."},
     {"chu":"料理人","doc":"りょうりにん","nghia":"đầu bếp","loai":"n","cap":"N5","capUoc":true,"nhom":"Dịch vụ","viDu":"祖父は料理人です。昨日おいしいラーメンを作りました。","viDuDoc":"そふはりょうりにんです。きのうおいしいラーメンをつくりました。","viDuNghia":"Ông tôi là đầu bếp. Hôm qua ông đã nấu mì ramen ngon.","anh":"cook"},
     {"chu":"運転手","doc":"うんてんしゅ","nghia":"tài xế","loai":"n","cap":"N5","nhom":"Dịch vụ","viDu":"タクシーの運転手に道を説明しました。","viDuDoc":"タクシーのうんてんしゅにみちをせつめいしました。","viDuNghia":"Tôi đã chỉ đường cho tài xế taxi."},
     {"chu":"配達員","doc":"はいたついん","nghia":"nhân viên giao hàng","loai":"n","cap":"N5","capUoc":true,"nhom":"Dịch vụ","viDu":"毎日、配達員が新聞を届けます。","viDuDoc":"まいにち、はいたついんがしんぶんをとどけます。","viDuNghia":"Mỗi ngày, nhân viên phát thư đều đưa báo.","anh":"delivery-truck"},

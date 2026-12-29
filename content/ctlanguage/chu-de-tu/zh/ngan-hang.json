@@ -48,7 +48,7 @@
     {"chu":"信用","doc":"xìn yòng","nghia":"uy tín tín dụng","loai":"n","cap":"HSK6","nhom":"Vay & tiết kiệm","viDu":"这个人的信用记录很好。","viDuNghia":"Lịch sử tín dụng của người này rất tốt."},
     {"chu":"本金","doc":"běnjīn","nghia":"tiền gốc","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Vay & tiết kiệm","viDu":"贷款的本金加上利息一起还。","viDuNghia":"Tiền gốc của khoản vay được trả cùng với tiền lãi."},
     {"chu":"欠","doc":"qiàn","nghia":"nợ tiền","loai":"v","cap":"HSK5","nhom":"Vay & tiết kiệm","viDu":"我欠他一百块钱。","viDuNghia":"Tôi nợ anh ấy một trăm đồng."},
-    {"chu":"债务","doc":"zhài wù","nghia":"khoản nợ","loai":"n","cap":"HSK6","nhom":"Vay & tiết kiệm","viDu":"他正在努力偿还所有债务","viDuNghia":"Anh ấy đang nỗ lực trả hết tất cả các khoản nợ"},
+    {"chu":"债务","doc":"zhài wù","nghia":"khoản nợ","loai":"n","cap":"HSK6","nhom":"Vay & tiết kiệm","viDu":"他正在努力偿还所有债务。","viDuNghia":"Anh ấy đang nỗ lực trả hết tất cả các khoản nợ."},
     {"chu":"还钱","doc":"huán qián","nghia":"trả nợ","loai":"v","cap":"HSK2","capUoc":true,"nhom":"Vay & tiết kiệm","viDu":"他明天还钱给我。","viDuNghia":"Ngày mai anh ấy sẽ trả tiền cho tôi.","anh":"ai-tu-tra-no-1f83"},
     {"chu":"还款","doc":"huánkuǎn","nghia":"trả khoản vay","loai":"v","cap":"HSK6","nhom":"Vay & tiết kiệm","viDu":"我每月按时还款。","viDuNghia":"Tôi trả khoản vay đúng hạn mỗi tháng."},
     {"chu":"钱","doc":"qián","nghia":"tiền","loai":"n","cap":"HSK1","nhom":"Tiền & tỉ giá","viDu":"这个多少钱？","viDuNghia":"Cái này bao nhiêu tiền?","anh":"money-bag"},

@@ -73,7 +73,7 @@
     {"chu":"消息","doc":"xiāoxi","nghia":"tin nhắn","loai":"n","cap":"HSK3","nhom":"Ứng dụng & thao tác","viDu":"你听到这个消息了吗？","viDuNghia":"Bạn đã nghe tin này chưa?","anh":"ai-tu-tin-nhan-c4e1"},
     {"chu":"视频","doc":"shìpín","nghia":"video","loai":"n","cap":"HSK5","nhom":"Ứng dụng & thao tác","viDu":"我看了你的视频。","viDuNghia":"Tôi đã xem video của bạn.","anh":"video-camera"},
     {"chu":"充电","doc":"chōngdiàn","nghia":"sạc pin","loai":"v","cap":"HSK4","nhom":"Lỗi & sửa máy","viDu":"我的手机正在充电。","viDuNghia":"Điện thoại của tôi đang sạc.","anh":"battery"},
-    {"chu":"开机","doc":"kāijī","nghia":"bật máy","loai":"v","cap":"HSK2","nhom":"Lỗi & sửa máy","viDu":"请先开机，再打开电脑。","viDuNghia":"Hãy bật máy trước, rồi mở máy tính."},
+    {"chu":"开机","doc":"kāijī","nghia":"bật máy","loai":"v","cap":"HSK2","nhom":"Lỗi & sửa máy","viDu":"我的手机不能开机了。","viDuNghia":"Điện thoại của tôi không bật lên được nữa."},
     {"chu":"关机","doc":"guānjī","nghia":"tắt máy","loai":"v","cap":"HSK2","nhom":"Lỗi & sửa máy","viDu":"上飞机以前请关机。","viDuNghia":"Trước khi lên máy bay, xin hãy tắt máy.","anh":"mobile-phone-off"},
     {"chu":"重启","doc":"chóngqǐ","nghia":"khởi động lại","loai":"v","cap":"HSK5","capUoc":true,"nhom":"Lỗi & sửa máy","viDu":"你先重启手机试试。","viDuNghia":"Bạn thử khởi động lại điện thoại.","anh":"ai-tu-khoi-dong-lai-a631"},
     {"chu":"坏了","doc":"huài le","nghia":"bị hỏng","loai":"phr","cap":"HSK2","capUoc":true,"nhom":"Lỗi & sửa máy","viDu":"我的手机坏了。","viDuNghia":"Điện thoại của tôi bị hỏng."},

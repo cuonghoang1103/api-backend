@@ -20,7 +20,7 @@
     {"chu":"音楽","doc":"おんがく","nghia":"âm nhạc","loai":"n","cap":"N5","nhom":"Âm nhạc & ca hát","viDu":"電車の中で音楽を聞きます。","viDuDoc":"でんしゃのなかでおんがくをききます。","viDuNghia":"Tôi nghe nhạc trên tàu điện.","anh":"musical-notes"},
     {"chu":"歌","doc":"うた","nghia":"bài hát","loai":"n","cap":"N5","nhom":"Âm nhạc & ca hát","viDu":"この歌が大好きです。","viDuDoc":"このうたがだいすきです。","viDuNghia":"Tôi rất thích bài hát này.","anh":"musical-note"},
     {"chu":"曲","doc":"きょく","nghia":"bản nhạc","loai":"n","cap":"N4","capUoc":true,"nhom":"Âm nhạc & ca hát","viDu":"この曲はとても懐かしいです。","viDuDoc":"このきょくはとてもなつかしいです。","viDuNghia":"Bài hát này rất hoài cổ.","anh":"musical-note"},
-    {"chu":"歌う","doc":"うたう","nghia":"hát","loai":"v","cap":"N4","nhom":"Âm nhạc & ca hát","viDu":"KTVで友達と歌いました。","viDuDoc":"KTVでともだちとうたいました。","viDuNghia":"Tôi đã hát cùng bạn ở karaoke.","anh":"microphone"},
+    {"chu":"歌う","doc":"うたう","nghia":"hát","loai":"v","cap":"N4","nhom":"Âm nhạc & ca hát","viDu":"カラオケで友達と歌いました。","viDuDoc":"カラオケでともだちとうたいました。","viDuNghia":"Tôi đã hát karaoke cùng bạn.","anh":"microphone"},
     {"chu":"聴く","doc":"きく","nghia":"nghe chăm chú","loai":"v","cap":"N1","capUoc":true,"nhom":"Âm nhạc & ca hát","viDu":"ゆっくり音楽を聴きましょう。","viDuDoc":"ゆっくりおんがくをききましょう。","viDuNghia":"Hãy thong thả nghe nhạc nhé.","anh":"headphone"},
     {"chu":"弾く","doc":"ひく","nghia":"chơi đàn","loai":"v","cap":"N4","nhom":"Âm nhạc & ca hát","viDu":"彼はピアノを弾いています。","viDuDoc":"かれはピアノをひいています。","viDuNghia":"Anh ấy đang đánh piano."},
     {"chu":"カラオケ","doc":"カラオケ","nghia":"karaoke","loai":"n","cap":"N5","capUoc":true,"nhom":"Âm nhạc & ca hát","viDu":"会社の人とカラオケに行きました。","viDuDoc":"かいしゃのひととカラオケにいきました。","viDuNghia":"Tôi đã đi hát karaoke với đồng nghiệp.","anh":"microphone"},

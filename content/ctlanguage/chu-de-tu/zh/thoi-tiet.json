@@ -41,7 +41,7 @@
     {"chu":"度","doc":"dù","nghia":"độ","loai":"mw","cap":"HSK2","nhom":"Nhiệt độ & cảm giác","viDu":"今天三十八度，太热了。","viDuNghia":"Hôm nay 38 độ, nóng quá.","anh":"ai-tu-do-5bca"},
     {"chu":"暖和","doc":"nuǎnhuo","nghia":"ấm áp","loai":"adj","cap":"HSK3","nhom":"Nhiệt độ & cảm giác","viDu":"春天天气很暖和。","viDuNghia":"Mùa xuân thời tiết rất ấm áp.","anh":"ai-tu-am-ap-5be5"},
     {"chu":"凉快","doc":"liángkuai","nghia":"mát mẻ","loai":"adj","cap":"HSK2","nhom":"Nhiệt độ & cảm giác","viDu":"秋天很凉快，很舒服。","viDuNghia":"Mùa thu mát mẻ, rất dễ chịu."},
-    {"chu":"闷","doc":"mèn","nghia":"oi bức","loai":"adj","cap":"HSK6","nhom":"Nhiệt độ & cảm giác","viDu":"今天天气很闷","viDuNghia":"Hôm nay thời tiết oi bức"},
+    {"chu":"闷","doc":"mèn","nghia":"oi bức","loai":"adj","cap":"HSK6","nhom":"Nhiệt độ & cảm giác","viDu":"今天天气很闷。","viDuNghia":"Hôm nay thời tiết oi bức."},
     {"chu":"气温","doc":"qì wēn","nghia":"nhiệt độ không khí","loai":"n","cap":"HSK2","nhom":"Nhiệt độ & cảm giác","viDu":"今天的气温比昨天低很多。","viDuNghia":"Nhiệt độ hôm nay thấp hơn hôm qua rất nhiều.","anh":"thermometer"},
     {"chu":"寒冷","doc":"hánlěng","nghia":"lạnh giá","loai":"adj","cap":"HSK4","nhom":"Nhiệt độ & cảm giác","viDu":"今年冬天特别寒冷。","viDuNghia":"Mùa đông năm nay đặc biệt lạnh giá.","anh":"cold-face"},
     {"chu":"炎热","doc":"yánrè","nghia":"nóng bức","loai":"adj","cap":"HSK6","nhom":"Nhiệt độ & cảm giác","viDu":"夏天这里非常炎热，最高气温常常超过三十度。","viDuNghia":"Mùa hè ở đây rất nóng bức, nhiệt độ cao nhất thường vượt quá 30 độ.","anh":"hot-face"},

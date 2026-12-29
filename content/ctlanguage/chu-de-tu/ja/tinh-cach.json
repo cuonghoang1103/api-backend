@@ -1,5 +1,5 @@
 {"ma":"tinh-cach","nn":"ja","tu":[
-    {"chu":"優しい","doc":"やさしい","nghia":"dịu dàng, tốt bụng","loai":"adj","cap":"N5","nhom":"Tính tốt","viDu":"祖母は優しい。いつも甘い物をくれた。","viDuDoc":"そぼはやさしい。いつもあまいものをくれた。","viDuNghia":"Bà ngoại tôi hiền lành. Bà luôn cho tôi đồ ngọt."},
+    {"chu":"優しい","doc":"やさしい","nghia":"dịu dàng, tốt bụng","loai":"adj","cap":"N5","nhom":"Tính tốt","viDu":"祖母は優しい。いつも甘い物をくれた。","viDuDoc":"そぼはやさしい。いつもあまいものをくれた。","viDuNghia":"Bà tôi hiền lành. Bà luôn cho tôi đồ ngọt."},
     {"chu":"親切","doc":"しんせつ","nghia":"tốt bụng, hay giúp đỡ","loai":"adj","cap":"N5","nhom":"Tính tốt","viDu":"山下さんは親切な人です。","viDuDoc":"やましたさんはしんせつなひとです。","viDuNghia":"Chị Yamashita là người tốt bụng."},
     {"chu":"真面目","doc":"まじめ","nghia":"nghiêm túc, chăm chỉ","loai":"adj","cap":"N5","nhom":"Tính tốt","viDu":"彼は真面目に勉強しています。","viDuDoc":"かれはまじめにべんきょうしています。","viDuNghia":"Anh ấy đang học nghiêm túc."},
     {"chu":"明るい","doc":"あかるい","nghia":"vui vẻ, cởi mở","loai":"adj","cap":"N5","nhom":"Tính tốt","viDu":"田中さんは明るい性格です。","viDuDoc":"たなかさんはあかるいせいかくです。","viDuNghia":"Anh Tanaka có tính cách vui vẻ.","anh":"grinning-face-with-smiling-eyes"},
@@ -47,7 +47,7 @@
     {"chu":"自己中心的","doc":"じこちゅうしんてき","nghia":"chỉ nghĩ đến bản thân","loai":"adj","cap":"N2","capUoc":true,"nhom":"Tính chưa tốt","viDu":"彼は少し自己中心的です。","viDuDoc":"かれはすこしじこちゅうしんてきです。","viDuNghia":"Anh ấy hơi chỉ biết nghĩ cho mình."},
     {"chu":"無責任","doc":"むせきにん","nghia":"vô trách nhiệm","loai":"adj","cap":"N2","capUoc":true,"nhom":"Tính chưa tốt","viDu":"無責任なことを言わないで。","viDuDoc":"むせきにんなことをいわないで。","viDuNghia":"Đừng nói những lời vô trách nhiệm."},
     {"chu":"態度","doc":"たいど","nghia":"thái độ","loai":"n","cap":"N3","nhom":"Thái độ & cách cư xử","viDu":"彼は態度が悪い。","viDuDoc":"かれはたいどがわるい。","viDuNghia":"Anh ấy có thái độ không tốt."},
-    {"chu":"笑う","doc":"わらう","nghia":"cười","loai":"v","cap":"N5","nhom":"Thái độ & cách cư xử","viDu":"友達はよく笑う。皆は楽しい。","viDuDoc":"ともだちはよくわらう。みんなはたのしい。","viDuNghia":"Bạn tôi hay cười. Mọi người đều vui.","anh":"ai-tu-cuoi-f7e6"},
+    {"chu":"笑う","doc":"わらう","nghia":"cười","loai":"v","cap":"N5","nhom":"Thái độ & cách cư xử","viDu":"彼女はよく笑います。","viDuDoc":"かのじょはよくわらいます。","viDuNghia":"Cô ấy hay cười.","anh":"ai-tu-cuoi-f7e6"},
     {"chu":"怒る","doc":"おこる","nghia":"nổi giận","loai":"v","cap":"N5","nhom":"Thái độ & cách cư xử","viDu":"先生が怒ると、学生は怖い。","viDuDoc":"せんせいがおこると、がくせいはこわい。","viDuNghia":"Khi thầy giáo nổi giận, học sinh sợ."},
     {"chu":"謝る","doc":"あやまる","nghia":"xin lỗi","loai":"v","cap":"N4","nhom":"Thái độ & cách cư xử","viDu":"友達に謝った。","viDuDoc":"ともだちにあやまった。","viDuNghia":"Tôi đã xin lỗi bạn.","anh":"ai-tu-xin-loi-329a"},
     {"chu":"助ける","doc":"たすける","nghia":"giúp đỡ","loai":"v","cap":"N4","nhom":"Thái độ & cách cư xử","viDu":"困っている人を助ける。","viDuDoc":"こまっているひとをたすける。","viDuNghia":"Giúp người đang gặp khó khăn.","anh":"ai-tu-giup-do-b0ca"},

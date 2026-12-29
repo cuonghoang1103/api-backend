@@ -30,7 +30,7 @@
     {"chu":"変数","doc":"へんすう","nghia":"biến","loai":"n","cap":"N2","capUoc":true,"nhom":"Lập trình","viDu":"変数名はキャメルケースで書いてください。","viDuDoc":"へんすうめいはキャメルケースでかいてください。","viDuNghia":"Tên biến hãy viết kiểu camelCase.","anh":"ai-tu-bien-d5a4"},
     {"chu":"関数","doc":"かんすう","nghia":"hàm","loai":"n","cap":"N2","capUoc":true,"nhom":"Lập trình","anh":"ai-tu-ham-176d"},
     {"chu":"ループ","doc":"ループ","nghia":"vòng lặp","loai":"n","cap":"N2","capUoc":true,"nhom":"Lập trình","viDu":"この処理をループにします。","viDuDoc":"このしょりをループにします。","viDuNghia":"Tôi cho thao tác này lặp lại.","anh":"ai-tu-vong-lap-542b"},
-    {"chu":"クラス","doc":"クラス","nghia":"lớp trong lập trình","loai":"n","cap":"N5","nhom":"Lập trình","viDu":"私のクラスには二十人の生徒がいます。","viDuDoc":"わたしのクラスにはにじゅうにんのせいとがいます。","viDuNghia":"Lớp của tôi có hai mươi học sinh."},
+    {"chu":"クラス","doc":"クラス","nghia":"lớp trong lập trình","loai":"n","cap":"N5","nhom":"Lập trình","viDu":"このクラスにはメソッドが二つあります。","viDuDoc":"このクラスにはメソッドがふたつあります。","viDuNghia":"Lớp này có hai phương thức."},
     {"chu":"オブジェクト","doc":"オブジェクト","nghia":"đối tượng trong lập trình","loai":"n","cap":"N2","capUoc":true,"nhom":"Lập trình"},
     {"chu":"アルゴリズム","doc":"アルゴリズム","nghia":"thuật toán","loai":"n","cap":"N3","capUoc":true,"nhom":"Lập trình","viDu":"このアルゴリズムは問題を解決するために使われます。","viDuDoc":"このアルゴリズムはもんだいをかいけつするためにつかわれます。","viDuNghia":"Thuật toán này được sử dụng để giải quyết vấn đề.","anh":"ai-tu-thuat-toan-e27b"},
     {"chu":"ブランチ","doc":"ブランチ","nghia":"nhánh mã","loai":"n","cap":"N2","capUoc":true,"nhom":"Lập trình"},

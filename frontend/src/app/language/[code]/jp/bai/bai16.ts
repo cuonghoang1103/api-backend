@@ -472,7 +472,7 @@ const NGU_PHAP: Lesson = {
           vi: 'Từ khi V tới giờ đã …',
           examples: [
             { en: '{日本|にほん}へ{来|き}てから、{三か月|さんかげつ}です。', ro: 'Nihon e kite kara, sankagetsu desu.', vi: 'Từ khi sang Nhật tới giờ đã ba tháng.' },
-            { en: 'けっこんしてから、{五年|ごねん}です。', ro: 'Kekkonshite kara, gonen desu.', vi: 'Từ khi cưới tới giờ đã năm năm.' },
+            { en: 'けっこんしてから、{五年|ごねん}です。', ro: 'Kekkon shite kara, gonen desu.', vi: 'Từ khi cưới tới giờ đã năm năm.' },
           ],
         },
       ],

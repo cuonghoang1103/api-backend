@@ -1,0 +1,673 @@
+{
+ "cap": "B1",
+ "moTa": "Kể một chuyện trọn vẹn, báo việc cho quản lý, giảng lại cho người học, nêu ý kiến có lý do.",
+ "cau": [
+  {
+   "id": "b1-kd1",
+   "phan": "khoiDong",
+   "giayChuanBi": 0,
+   "giayNoi": 30,
+   "hoi": "Tell me a little about your job or your studies.",
+   "nghia": "Bạn kể một chút về công việc hoặc việc học của bạn.",
+   "y": [
+    "Nói vai trò hiện tại",
+    "Nói đã làm bao lâu",
+    "Nêu một việc cụ thể đang làm"
+   ],
+   "mau": [
+    {
+     "en": "I'm a web developer at a company that makes software for schools.",
+     "vi": "Mình là lập trình viên web ở một công ty làm phần mềm cho trường học."
+    },
+    {
+     "en": "I've been there for about two years.",
+     "vi": "Mình làm ở đó khoảng hai năm rồi."
+    },
+    {
+     "en": "At the moment, I'm working on a page where teachers can mark homework.",
+     "vi": "Hiện mình đang làm một trang để giáo viên chấm bài tập về nhà."
+    },
+    {
+     "en": "I enjoy it because I can see people actually using what I build.",
+     "vi": "Mình thích vì được thấy người ta thật sự dùng thứ mình làm."
+    }
+   ],
+   "cum": [
+    {
+     "en": "I've been there for...",
+     "vi": "mình làm ở đó được..."
+    },
+    {
+     "en": "At the moment, I'm working on...",
+     "vi": "hiện tại mình đang làm..."
+    },
+    {
+     "en": "what I build",
+     "vi": "thứ mình làm ra"
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "I am there since two years.",
+     "nen": "I've been there for two years.",
+     "vi": "Khoảng thời gian dùng \"for\", mốc bắt đầu dùng \"since\". Việc còn tiếp diễn thì dùng \"have been\"."
+    },
+    {
+     "tranh": "I enjoy to work here.",
+     "nen": "I enjoy working here.",
+     "vi": "Sau \"enjoy\" là động từ thêm -ing."
+    }
+   ]
+  },
+  {
+   "id": "b1-kd2",
+   "phan": "khoiDong",
+   "giayChuanBi": 0,
+   "giayNoi": 30,
+   "hoi": "How do you usually learn something new?",
+   "nghia": "Bạn thường học một thứ mới bằng cách nào?",
+   "y": [
+    "Nêu cách học chính",
+    "Cho ví dụ gần đây",
+    "Nói vì sao cách đó hợp"
+   ],
+   "mau": [
+    {
+     "en": "I usually start with a short video, just to get the main idea.",
+     "vi": "Mình thường bắt đầu bằng một video ngắn, chỉ để nắm ý chính."
+    },
+    {
+     "en": "Then I try it myself, even if I don't understand everything.",
+     "vi": "Rồi mình tự làm thử, kể cả khi chưa hiểu hết."
+    },
+    {
+     "en": "Last month, I learned how to edit sound that way.",
+     "vi": "Tháng trước mình học dựng âm thanh theo cách đó."
+    },
+    {
+     "en": "I made a lot of mistakes, but I remember things better when I use my hands.",
+     "vi": "Mình sai rất nhiều, nhưng tự tay làm thì mình nhớ lâu hơn."
+    }
+   ],
+   "cum": [
+    {
+     "en": "just to get the main idea",
+     "vi": "chỉ để nắm ý chính"
+    },
+    {
+     "en": "even if I don't...",
+     "vi": "kể cả khi mình không..."
+    },
+    {
+     "en": "I remember things better when...",
+     "vi": "mình nhớ lâu hơn khi..."
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "I learned how edit sound.",
+     "nen": "I learned how to edit sound.",
+     "vi": "Sau \"how\" cần \"to\" trước động từ."
+    },
+    {
+     "tranh": "I make many mistakes last month.",
+     "nen": "I made a lot of mistakes last month.",
+     "vi": "Có mốc quá khứ thì đổi \"make\" thành \"made\"."
+    }
+   ]
+  },
+  {
+   "id": "b1-kd3",
+   "phan": "khoiDong",
+   "giayChuanBi": 0,
+   "giayNoi": 30,
+   "hoi": "What app or tool do you use most, and what do you use it for?",
+   "nghia": "Ứng dụng hay công cụ nào bạn dùng nhiều nhất, và dùng để làm gì?",
+   "y": [
+    "Nói tên hoặc loại công cụ",
+    "Nói dùng để làm gì",
+    "Nêu một điều chưa hài lòng"
+   ],
+   "mau": [
+    {
+     "en": "Probably my notes app.",
+     "vi": "Chắc là ứng dụng ghi chú."
+    },
+    {
+     "en": "I use it for everything: shopping lists, meeting notes, and ideas for videos.",
+     "vi": "Mình dùng nó cho mọi thứ: danh sách đi chợ, ghi chép họp, ý tưởng làm video."
+    },
+    {
+     "en": "What I like is that it opens fast, so I can write before I forget.",
+     "vi": "Điều mình thích là nó mở nhanh, nên mình ghi kịp trước khi quên."
+    },
+    {
+     "en": "The only problem is that searching for old notes is slow.",
+     "vi": "Chỉ có điều tìm ghi chú cũ thì chậm."
+    }
+   ],
+   "cum": [
+    {
+     "en": "I use it for...",
+     "vi": "mình dùng nó để..."
+    },
+    {
+     "en": "What I like is that...",
+     "vi": "điều mình thích là..."
+    },
+    {
+     "en": "The only problem is that...",
+     "vi": "chỉ có điều..."
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "I use it for write notes.",
+     "nen": "I use it for writing notes.",
+     "vi": "Sau \"for\" động từ thêm -ing. Cũng có thể nói \"I use it to write notes\"."
+    },
+    {
+     "tranh": "I very like it.",
+     "nen": "I really like it.",
+     "vi": "\"Very\" không đứng trước động từ. Dùng \"really like\" hoặc \"like it very much\"."
+    }
+   ]
+  },
+  {
+   "id": "b1-kd4",
+   "phan": "khoiDong",
+   "giayChuanBi": 0,
+   "giayNoi": 30,
+   "hoi": "Have you ever recorded a video of yourself? How did it go?",
+   "nghia": "Bạn đã bao giờ tự quay video mình chưa? Kết quả thế nào?",
+   "y": [
+    "Trả lời có hay chưa",
+    "Kể lần đó ra sao",
+    "Nói lần sau sẽ làm khác gì"
+   ],
+   "mau": [
+    {
+     "en": "Yes, I have. I recorded a two-minute lesson for my coworkers last summer.",
+     "vi": "Rồi. Mùa hè năm ngoái mình quay một bài hướng dẫn hai phút cho đồng nghiệp."
+    },
+    {
+     "en": "I had to do it about ten times because I kept forgetting my words.",
+     "vi": "Mình phải quay khoảng mười lần vì cứ quên lời."
+    },
+    {
+     "en": "In the end, it wasn't perfect, but people said it was clear.",
+     "vi": "Cuối cùng nó không hoàn hảo, nhưng mọi người bảo dễ hiểu."
+    },
+    {
+     "en": "Next time, I'll use three short notes instead of a full script.",
+     "vi": "Lần sau mình sẽ dùng ba ghi chú ngắn thay vì viết cả kịch bản."
+    }
+   ],
+   "cum": [
+    {
+     "en": "I kept forgetting...",
+     "vi": "mình cứ quên... mãi"
+    },
+    {
+     "en": "In the end, it wasn't perfect, but...",
+     "vi": "cuối cùng không hoàn hảo, nhưng..."
+    },
+    {
+     "en": "Next time, I'll...",
+     "vi": "lần sau mình sẽ..."
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "I have recorded a video last summer.",
+     "nen": "I recorded a video last summer.",
+     "vi": "Có mốc rõ như \"last summer\" thì dùng quá khứ đơn, không dùng \"have recorded\"."
+    },
+    {
+     "tranh": "I kept to forget my words.",
+     "nen": "I kept forgetting my words.",
+     "vi": "\"Keep\" + động từ thêm -ing là cứ làm hoài."
+    }
+   ]
+  },
+  {
+   "id": "b1-tk",
+   "phan": "taKe",
+   "giayChuanBi": 60,
+   "giayNoi": 90,
+   "hoi": "Tell me about a time when things didn't go as planned.",
+   "nghia": "Kể về một lần mọi chuyện không theo kế hoạch.",
+   "y": [
+    "Dựng bối cảnh: khi nào, ở đâu, định làm gì",
+    "Kể trục trặc và cách xử lý theo thứ tự",
+    "Kết bằng điều rút ra"
+   ],
+   "mau": [
+    {
+     "en": "I'd like to talk about the first time I gave a demo to a customer.",
+     "vi": "Mình muốn kể về lần đầu mình trình bày bản dùng thử cho khách hàng."
+    },
+    {
+     "en": "It was last October, and I had prepared for three days.",
+     "vi": "Đó là tháng Mười năm ngoái, và mình đã chuẩn bị ba ngày."
+    },
+    {
+     "en": "I had slides, notes, and even a joke for the beginning.",
+     "vi": "Mình có trang chiếu, ghi chú, và cả một câu đùa để mở đầu."
+    },
+    {
+     "en": "Five minutes before the meeting, the internet in our office went down.",
+     "vi": "Năm phút trước giờ họp, mạng ở văn phòng bị mất."
+    },
+    {
+     "en": "My demo needed the internet, so I couldn't show anything.",
+     "vi": "Bản dùng thử của mình cần mạng, nên mình chẳng cho xem được gì."
+    },
+    {
+     "en": "At first, I panicked. Then I remembered that I had some screenshots on my laptop.",
+     "vi": "Lúc đầu mình hoảng. Rồi mình nhớ ra trong máy có vài ảnh chụp màn hình."
+    },
+    {
+     "en": "I shared my phone's connection, sent the pictures to the customer, and explained each one over the phone.",
+     "vi": "Mình phát mạng từ điện thoại, gửi ảnh cho khách, rồi giải thích từng ảnh qua điện thoại."
+    },
+    {
+     "en": "It took longer than I expected, but the customer asked a lot of questions.",
+     "vi": "Mất nhiều thời gian hơn mình nghĩ, nhưng khách hỏi rất nhiều."
+    },
+    {
+     "en": "Later, she told me she liked it because she could look at the pictures again after the call.",
+     "vi": "Sau đó chị ấy bảo thích cách này vì gọi xong vẫn xem lại ảnh được."
+    },
+    {
+     "en": "What I learned is simple: always have a second plan that works without the internet.",
+     "vi": "Điều mình rút ra rất đơn giản: luôn có phương án hai chạy được khi không có mạng."
+    },
+    {
+     "en": "Now I save a short video of every demo, just in case.",
+     "vi": "Giờ mình lưu một video ngắn cho mỗi buổi trình bày, phòng khi cần."
+    }
+   ],
+   "cum": [
+    {
+     "en": "I'd like to talk about...",
+     "vi": "mình muốn kể về..."
+    },
+    {
+     "en": "At first, I panicked. Then...",
+     "vi": "lúc đầu mình hoảng. Rồi..."
+    },
+    {
+     "en": "It took longer than I expected.",
+     "vi": "mất nhiều thời gian hơn mình nghĩ"
+    },
+    {
+     "en": "just in case",
+     "vi": "phòng khi cần"
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "Suddenly the internet is down.",
+     "nen": "Suddenly, the internet went down.",
+     "vi": "Đang kể chuyện quá khứ thì giữ quá khứ tới hết, đừng nhảy sang hiện tại ở giữa."
+    },
+    {
+     "tranh": "I prepared since three days.",
+     "nen": "I had prepared for three days.",
+     "vi": "Ba ngày là khoảng thời gian nên dùng \"for\". Việc xảy ra trước cả buổi họp nên dùng \"had prepared\"."
+    }
+   ],
+   "goiY": [
+    {
+     "en": "What were you trying to do?",
+     "vi": "Bạn định làm gì?"
+    },
+    {
+     "en": "What went wrong?",
+     "vi": "Chuyện gì đã trục trặc?"
+    },
+    {
+     "en": "What did you do about it?",
+     "vi": "Bạn xử lý ra sao?"
+    },
+    {
+     "en": "What did you learn?",
+     "vi": "Bạn rút ra điều gì?"
+    }
+   ]
+  },
+  {
+   "id": "b1-th1",
+   "phan": "tinhHuong",
+   "giayChuanBi": 15,
+   "giayNoi": 45,
+   "hoi": "Hi. Is the report page going to be ready on Friday?",
+   "nghia": "Chào bạn. Trang báo cáo thứ Sáu có xong không?",
+   "y": [
+    "Nói thẳng là sẽ trễ",
+    "Lý do ngắn, không đổ lỗi",
+    "Hạn mới và một cách bù"
+   ],
+   "mau": [
+    {
+     "en": "To be honest, no. I'm going to need until Tuesday.",
+     "vi": "Nói thật là không ạ. Em cần tới thứ Ba."
+    },
+    {
+     "en": "The old data was messier than I thought, and I had to clean it first.",
+     "vi": "Dữ liệu cũ lộn xộn hơn em nghĩ, và em phải dọn trước."
+    },
+    {
+     "en": "I should have told you earlier, and I'm sorry about that.",
+     "vi": "Đáng lẽ em phải báo anh sớm hơn, em xin lỗi về chuyện đó."
+    },
+    {
+     "en": "What I can do is give you the main chart by Friday, so you have something for your meeting.",
+     "vi": "Việc em làm được là đưa anh biểu đồ chính trước thứ Sáu, để anh có cái dùng trong buổi họp."
+    },
+    {
+     "en": "I'll send you an update on Monday morning, too.",
+     "vi": "Sáng thứ Hai em cũng sẽ báo tình hình."
+    }
+   ],
+   "cum": [
+    {
+     "en": "To be honest, ...",
+     "vi": "nói thật là..."
+    },
+    {
+     "en": "I should have told you earlier.",
+     "vi": "đáng lẽ mình phải báo sớm hơn"
+    },
+    {
+     "en": "What I can do is...",
+     "vi": "việc mình làm được là..."
+    },
+    {
+     "en": "I'm going to need until...",
+     "vi": "mình sẽ cần tới..."
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "I will finish until Tuesday.",
+     "nen": "I'll finish by Tuesday.",
+     "vi": "Hạn chót dùng \"by\". \"Until\" đi với việc kéo dài: \"I need until Tuesday\", \"I'll work until six\"."
+    },
+    {
+     "tranh": "I should told you earlier.",
+     "nen": "I should have told you earlier.",
+     "vi": "Tiếc chuyện đã qua: should have + động từ dạng ba."
+    }
+   ],
+   "boiCanh": "Bạn hứa xong việc hôm thứ Sáu nhưng sẽ trễ. Quản lý hỏi. Hãy nói thật, nêu lý do ngắn, đưa hạn mới và một cách giảm thiệt hại."
+  },
+  {
+   "id": "b1-th2",
+   "phan": "tinhHuong",
+   "giayChuanBi": 15,
+   "giayNoi": 45,
+   "hoi": "Sorry, I'm completely lost. What's a variable again?",
+   "nghia": "Xin lỗi, em không theo kịp nữa. Biến là gì ấy nhỉ?",
+   "y": [
+    "Trấn an",
+    "Giảng lại bằng ví dụ quen thuộc",
+    "Hỏi lại để chắc họ đã hiểu"
+   ],
+   "mau": [
+    {
+     "en": "No problem at all. A lot of people get stuck here.",
+     "vi": "Không sao cả. Rất nhiều người bị kẹt ở chỗ này."
+    },
+    {
+     "en": "Think of a variable as a box with a name on it.",
+     "vi": "Cứ coi biến là một cái hộp có ghi tên."
+    },
+    {
+     "en": "If the box is called \"age\", you can put the number twenty in it, and change it next year.",
+     "vi": "Nếu cái hộp tên là \"age\", bạn bỏ số hai mươi vào, sang năm thì đổi."
+    },
+    {
+     "en": "The name stays the same, but what's inside can change.",
+     "vi": "Tên giữ nguyên, còn thứ bên trong thì đổi được."
+    },
+    {
+     "en": "Does that make sense so far? Where did you start to feel lost?",
+     "vi": "Tới đây bạn hiểu chưa? Bạn bắt đầu rối từ chỗ nào?"
+    }
+   ],
+   "cum": [
+    {
+     "en": "No problem at all.",
+     "vi": "không sao cả"
+    },
+    {
+     "en": "Think of... as...",
+     "vi": "cứ coi... như..."
+    },
+    {
+     "en": "Does that make sense so far?",
+     "vi": "tới đây bạn hiểu chưa?"
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "Do you understand?",
+     "nen": "Does that make sense so far?",
+     "vi": "Câu đầu đúng, nhưng nhiều người sẽ gật cho qua. Câu sau nhẹ hơn, và nên hỏi thêm \"Where did you start to feel lost?\"."
+    },
+    {
+     "tranh": "I explain you again.",
+     "nen": "Let me explain it to you again.",
+     "vi": "\"Explain\" đi với \"to\": explain something to someone."
+    }
+   ],
+   "boiCanh": "Bạn đang dạy một lớp nhỏ trên mạng. Một học viên bị lạc. Hãy trấn an, hỏi họ lạc ở đâu và giảng lại bằng một ví dụ đơn giản."
+  },
+  {
+   "id": "b1-yk1",
+   "phan": "yKien",
+   "giayChuanBi": 15,
+   "giayNoi": 45,
+   "hoi": "Is it better to work from home or in an office? Give your opinion.",
+   "nghia": "Làm ở nhà hay lên văn phòng thì tốt hơn? Nêu ý kiến của bạn.",
+   "y": [
+    "Nêu quan điểm rõ",
+    "Hai lý do hoặc một lý do kèm ví dụ",
+    "Nhắc tới phía ngược lại"
+   ],
+   "mau": [
+    {
+     "en": "For me, a mix of the two works best.",
+     "vi": "Với mình, kết hợp cả hai là hợp nhất."
+    },
+    {
+     "en": "When I need to focus, home is better because nobody comes to my desk.",
+     "vi": "Khi cần tập trung, ở nhà tốt hơn vì không ai ghé bàn mình."
+    },
+    {
+     "en": "On the other hand, when I'm new to something, I learn much faster in the office.",
+     "vi": "Mặt khác, khi mới làm quen việc gì, mình học nhanh hơn nhiều ở văn phòng."
+    },
+    {
+     "en": "I can just turn around and ask a question.",
+     "vi": "Mình chỉ cần quay sang hỏi."
+    },
+    {
+     "en": "So if I had to choose, I'd say three days at home and two in the office.",
+     "vi": "Nên nếu phải chọn, mình chọn ba ngày ở nhà và hai ngày ở văn phòng."
+    },
+    {
+     "en": "It depends on the person, though.",
+     "vi": "Có điều còn tuỳ người."
+    }
+   ],
+   "cum": [
+    {
+     "en": "For me, ... works best.",
+     "vi": "với mình thì... là hợp nhất"
+    },
+    {
+     "en": "On the other hand, ...",
+     "vi": "mặt khác..."
+    },
+    {
+     "en": "If I had to choose, I'd say...",
+     "vi": "nếu phải chọn, mình chọn..."
+    },
+    {
+     "en": "It depends on...",
+     "vi": "còn tuỳ..."
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "It depends the person.",
+     "nen": "It depends on the person.",
+     "vi": "\"Depend\" cần \"on\" khi có danh từ theo sau."
+    },
+    {
+     "tranh": "Work at home is more better.",
+     "nen": "Working from home is better.",
+     "vi": "Động từ làm chủ ngữ thì thêm -ing. \"Better\" đã là so sánh hơn, không thêm \"more\"."
+    }
+   ]
+  },
+  {
+   "id": "b1-yk2",
+   "phan": "yKien",
+   "giayChuanBi": 15,
+   "giayNoi": 45,
+   "hoi": "Some people learn from videos, and others prefer books. Which is better for beginners?",
+   "nghia": "Có người học qua video, có người thích sách hơn. Cái nào tốt hơn cho người mới?",
+   "y": [
+    "Chọn và nói vì sao",
+    "Nêu một điểm yếu của lựa chọn đó",
+    "Đưa ra lời khuyên"
+   ],
+   "mau": [
+    {
+     "en": "I think videos are better at the very beginning.",
+     "vi": "Mình nghĩ lúc mới bắt đầu thì video tốt hơn."
+    },
+    {
+     "en": "You can see where to click, and it feels like someone is sitting next to you.",
+     "vi": "Bạn thấy được phải bấm vào đâu, và có cảm giác như có người ngồi cạnh."
+    },
+    {
+     "en": "The problem is that it's easy to watch for an hour and do nothing.",
+     "vi": "Vấn đề là rất dễ xem cả tiếng mà chẳng làm gì."
+    },
+    {
+     "en": "That's why I'd tell a beginner to stop the video every few minutes and try it.",
+     "vi": "Vì vậy mình sẽ khuyên người mới cứ vài phút lại dừng video rồi làm thử."
+    },
+    {
+     "en": "Once they know the basics, a good book is faster because they can jump to the part they need.",
+     "vi": "Khi đã nắm phần cơ bản, một cuốn sách tốt sẽ nhanh hơn vì họ lật thẳng tới phần cần."
+    }
+   ],
+   "cum": [
+    {
+     "en": "at the very beginning",
+     "vi": "ngay lúc mới bắt đầu"
+    },
+    {
+     "en": "The problem is that...",
+     "vi": "vấn đề là..."
+    },
+    {
+     "en": "That's why I'd tell... to...",
+     "vi": "vì vậy mình sẽ khuyên... nên..."
+    },
+    {
+     "en": "Once they know the basics, ...",
+     "vi": "khi họ đã nắm phần cơ bản..."
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "I will advise them stop the video.",
+     "nen": "I'd tell them to stop the video.",
+     "vi": "\"Tell someone to do something\" cần \"to\". \"Advise\" cũng vậy: \"advise them to stop\"."
+    },
+    {
+     "tranh": "Video is more easy than book.",
+     "nen": "Videos are easier than books.",
+     "vi": "Nói chung thì dùng số nhiều. Tính từ ngắn như \"easy\" thì thành \"easier\"."
+    }
+   ]
+  }
+ ],
+ "tuCham": [
+  {
+   "ma": "y",
+   "ten": "Trả lời đúng câu hỏi",
+   "muc": [
+    "Nhiều câu chỉ một ý hoặc lạc đề.",
+    "Đủ ý chính, thường thiếu ví dụ hoặc lý do.",
+    "Phần lớn câu đủ ba ý, có ví dụ của chính mình."
+   ],
+   "luyen": "Sau mỗi ý, tự hỏi \"ví dụ là gì?\" và nói thêm một câu."
+  },
+  {
+   "ma": "lien",
+   "ten": "Nói liền mạch",
+   "muc": [
+    "Dừng lâu nhiều lần, câu hay bỏ dở.",
+    "Có dừng để tìm từ, nhưng câu sau nối được câu trước.",
+    "Nói gần kín thời gian, chỗ dừng ngắn và ít khi làm đứt ý."
+   ],
+   "luyen": "Kể lại cùng một chuyện ba lần, lần sau rút ngắn hơn lần trước mười lăm giây."
+  },
+  {
+   "ma": "cau",
+   "ten": "Câu đúng",
+   "muc": [
+    "Sai thì và cấu trúc tới mức khó theo dõi câu chuyện.",
+    "Câu đơn phần lớn đúng, câu ghép còn hay sai.",
+    "Dùng được câu ghép, và giữ đúng thì khi kể chuyện."
+   ],
+   "luyen": "Kể một chuyện hôm qua. Nghe lại và chỉ soi động từ: đã ở quá khứ hết chưa?"
+  },
+  {
+   "ma": "tu",
+   "ten": "Đủ từ để nói",
+   "muc": [
+    "Thiếu từ cho chuyện công việc, học hành.",
+    "Đủ từ, nhưng dựa nhiều vào good, bad, very, thing.",
+    "Dùng được cụm trọn vẹn thay vì ghép từng từ."
+   ],
+   "luyen": "Nghe lại bài, thay ba chỗ \"very good\" hoặc \"thing\" bằng từ cụ thể hơn."
+  },
+  {
+   "ma": "am",
+   "ten": "Nghe ra được",
+   "muc": [
+    "Nhiều từ phải đoán theo ngữ cảnh.",
+    "Nghe ra, còn sai trọng âm ở từ dài và mất một số âm cuối.",
+    "Nghe rõ, nhấn đúng phần lớn từ dài và nhấn vào từ quan trọng trong câu."
+   ],
+   "luyen": "Chọn năm từ dài bạn vừa nói, tra trọng âm rồi nói lại trong câu."
+  },
+  {
+   "ma": "bi",
+   "ten": "Giữ cuộc nói chuyện",
+   "muc": [
+    "Tình huống ở phần 3: không biết đáp thế nào.",
+    "Đáp được ý chính, nhưng cụt hoặc hơi gắt.",
+    "Đáp có mở lời, có giải pháp, giọng phù hợp."
+   ],
+   "luyen": "Làm lại phần 3 với một người bạn, đổi lý do và giải pháp mỗi lần."
+  }
+ ],
+ "chuaDat": {
+  "href": "/language/en/giao-tiep",
+  "ten": "Tiếng Anh giao tiếp A2 lên B2"
+ },
+ "dat": {
+  "href": "/language/en/vlog",
+  "ten": "Quay vlog và dạy khoá bằng tiếng Anh"
+ }
+}

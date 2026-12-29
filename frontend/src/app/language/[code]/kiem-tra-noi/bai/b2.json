@@ -1,0 +1,725 @@
+{
+ "cap": "B2",
+ "moTa": "Lập luận có xét ý ngược lại, từ chối khéo, nhận lỗi trước người xem, kể một lần đổi ý.",
+ "cau": [
+  {
+   "id": "b2-kd1",
+   "phan": "khoiDong",
+   "giayChuanBi": 0,
+   "giayNoi": 40,
+   "hoi": "What does your work involve, and which part of it do people usually misunderstand?",
+   "nghia": "Công việc của bạn gồm những gì, và người ta hay hiểu sai phần nào?",
+   "y": [
+    "Tóm tắt công việc trong một hai câu",
+    "Nêu đúng điều hay bị hiểu sai",
+    "Giải thích thực tế ra sao"
+   ],
+   "mau": [
+    {
+     "en": "I look after the systems that keep an online bookstore running.",
+     "vi": "Mình lo các hệ thống giúp một nhà sách trực tuyến vận hành."
+    },
+    {
+     "en": "Most of the time, that means preventing problems rather than solving them.",
+     "vi": "Phần lớn thời gian là ngăn sự cố hơn là xử lý sự cố."
+    },
+    {
+     "en": "What people get wrong is that they think I sit there typing all day.",
+     "vi": "Điều người ta hiểu sai là họ nghĩ mình ngồi gõ máy suốt ngày."
+    },
+    {
+     "en": "In reality, about half of my job is asking questions: who needs this, what happens if it fails, and who gets the call at three in the morning.",
+     "vi": "Thực ra khoảng nửa công việc của mình là đặt câu hỏi: ai cần cái này, nó hỏng thì sao, và ba giờ sáng thì ai bị gọi dậy."
+    },
+    {
+     "en": "When I do it well, nobody notices.",
+     "vi": "Khi mình làm tốt thì chẳng ai để ý."
+    }
+   ],
+   "cum": [
+    {
+     "en": "look after...",
+     "vi": "trông nom, phụ trách..."
+    },
+    {
+     "en": "What people get wrong is that...",
+     "vi": "điều người ta hiểu sai là..."
+    },
+    {
+     "en": "In reality, ...",
+     "vi": "thực ra..."
+    },
+    {
+     "en": "rather than",
+     "vi": "hơn là, thay vì"
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "My work involves to fix servers.",
+     "nen": "My work involves fixing servers.",
+     "vi": "Sau \"involve\" là danh từ hoặc động từ thêm -ing."
+    },
+    {
+     "tranh": "People usually misunderstand that I type all day.",
+     "nen": "People often think I type all day.",
+     "vi": "\"Misunderstand\" đi với điều bị hiểu sai (\"misunderstand my job\"), không đi với nội dung suy nghĩ sai."
+    }
+   ]
+  },
+  {
+   "id": "b2-kd2",
+   "phan": "khoiDong",
+   "giayChuanBi": 0,
+   "giayNoi": 40,
+   "hoi": "How has the way you work changed over the past few years?",
+   "nghia": "Mấy năm qua cách làm việc của bạn đã thay đổi thế nào?",
+   "y": [
+    "So trước đây với bây giờ",
+    "Nêu nguyên nhân",
+    "Đánh giá thay đổi đó"
+   ],
+   "mau": [
+    {
+     "en": "I used to do everything myself, partly because I was proud and partly because I didn't trust anyone else's work.",
+     "vi": "Trước đây mình tự làm hết, phần vì tự ái, phần vì không tin người khác làm."
+    },
+    {
+     "en": "That worked until our team doubled in size and I became the bottleneck.",
+     "vi": "Cách đó ổn cho tới khi nhóm đông gấp đôi và mình thành nút thắt."
+    },
+    {
+     "en": "Since then, I've gotten into the habit of writing things down and handing them over early, even when they're half finished.",
+     "vi": "Từ đó mình tập thói quen viết ra và bàn giao sớm, kể cả khi mới xong một nửa."
+    },
+    {
+     "en": "It felt uncomfortable at first, but I sleep a lot better now.",
+     "vi": "Ban đầu thấy khó chịu, nhưng giờ mình ngủ ngon hơn nhiều."
+    }
+   ],
+   "cum": [
+    {
+     "en": "I used to...",
+     "vi": "trước đây mình hay..."
+    },
+    {
+     "en": "partly because..., and partly because...",
+     "vi": "phần vì..., phần vì..."
+    },
+    {
+     "en": "get into the habit of + V-ing",
+     "vi": "tập được thói quen..."
+    },
+    {
+     "en": "hand something over",
+     "vi": "bàn giao"
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "I am used to do everything myself.",
+     "nen": "I used to do everything myself.",
+     "vi": "\"Used to do\" là trước đây hay làm. \"Be used to doing\" là đã quen với việc làm."
+    },
+    {
+     "tranh": "Since then, I started to write things down.",
+     "nen": "Since then, I've started writing things down.",
+     "vi": "\"Since then\" kéo tới hiện tại nên đi với have + dạng ba."
+    }
+   ]
+  },
+  {
+   "id": "b2-kd3",
+   "phan": "khoiDong",
+   "giayChuanBi": 0,
+   "giayNoi": 40,
+   "hoi": "What's the best way to learn a difficult skill?",
+   "nghia": "Cách tốt nhất để học một kỹ năng khó là gì?",
+   "y": [
+    "Nêu một cách rõ ràng",
+    "Lập luận hoặc ví dụ của chính mình",
+    "Thừa nhận giới hạn của cách đó"
+   ],
+   "mau": [
+    {
+     "en": "I'd say the best way is to make it small enough to fail at every day.",
+     "vi": "Mình cho rằng cách tốt nhất là chia nhỏ tới mức ngày nào cũng có thể làm hỏng."
+    },
+    {
+     "en": "When I was learning to speak in public, a full talk was terrifying, so I recorded one minute on my phone each evening.",
+     "vi": "Hồi tập nói trước đám đông, nghĩ tới cả bài nói là sợ, nên mỗi tối mình quay một phút bằng điện thoại."
+    },
+    {
+     "en": "Most of those clips were awful, but after a month I'd made thirty mistakes that no longer scared me.",
+     "vi": "Phần lớn dở tệ, nhưng sau một tháng mình đã mắc ba mươi lỗi không còn làm mình sợ nữa."
+    },
+    {
+     "en": "That said, it only works if someone gives you honest feedback now and then.",
+     "vi": "Dù vậy, cách này chỉ hiệu quả nếu thỉnh thoảng có người góp ý thật lòng."
+    }
+   ],
+   "cum": [
+    {
+     "en": "I'd say the best way is to...",
+     "vi": "mình cho rằng cách tốt nhất là..."
+    },
+    {
+     "en": "small enough to...",
+     "vi": "đủ nhỏ để..."
+    },
+    {
+     "en": "That said, ...",
+     "vi": "dù vậy, nói thế chứ..."
+    },
+    {
+     "en": "now and then",
+     "vi": "thỉnh thoảng"
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "The best way is practice everyday.",
+     "nen": "The best way is to practice every day.",
+     "vi": "\"Every day\" viết rời là mỗi ngày. \"Everyday\" viết liền là tính từ: thường ngày."
+    },
+    {
+     "tranh": "It was terrified.",
+     "nen": "It was terrifying.",
+     "vi": "Điều gây sợ dùng \"-ing\", người thấy sợ dùng \"-ed\": \"I was terrified\"."
+    }
+   ]
+  },
+  {
+   "id": "b2-kd4",
+   "phan": "khoiDong",
+   "giayChuanBi": 0,
+   "giayNoi": 40,
+   "hoi": "Tell me about someone you work or study with well. What makes it work?",
+   "nghia": "Kể về một người bạn làm hoặc học chung rất hợp. Vì sao lại hợp?",
+   "y": [
+    "Giới thiệu người đó ngắn gọn",
+    "Nêu điều khiến hai người hợp nhau",
+    "Cho một ví dụ"
+   ],
+   "mau": [
+    {
+     "en": "There's a designer on my team, Hanh, and on paper we should drive each other crazy.",
+     "vi": "Nhóm mình có một bạn thiết kế tên Hạnh, và về lý thuyết thì hai đứa phải phát điên vì nhau."
+    },
+    {
+     "en": "I like to decide quickly, and she wants to look at every option.",
+     "vi": "Mình thích quyết nhanh, còn bạn ấy muốn xem hết mọi phương án."
+    },
+    {
+     "en": "What makes it work is that we disagree early.",
+     "vi": "Hợp được là vì bọn mình bất đồng từ sớm."
+    },
+    {
+     "en": "She'll send me a rough sketch and ask me to break it, and I'll do the same with my plans.",
+     "vi": "Bạn ấy gửi mình bản phác thô rồi nhờ mình bắt lỗi, và mình cũng làm vậy với kế hoạch của mình."
+    },
+    {
+     "en": "By the time anyone else sees it, we've already had the argument.",
+     "vi": "Tới lúc người khác nhìn thấy thì bọn mình đã cãi xong rồi."
+    }
+   ],
+   "cum": [
+    {
+     "en": "on paper",
+     "vi": "về lý thuyết, nhìn trên giấy tờ"
+    },
+    {
+     "en": "drive someone crazy",
+     "vi": "làm ai phát điên"
+    },
+    {
+     "en": "What makes it work is that...",
+     "vi": "hợp được là vì..."
+    },
+    {
+     "en": "By the time..., we've already...",
+     "vi": "tới lúc... thì bọn mình đã..."
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "She and me work good together.",
+     "nen": "She and I work well together.",
+     "vi": "\"Work\" là động từ nên cần trạng từ \"well\". Khi nói thân mật, \"me and her\" có gặp, nhưng trong bài kiểm tra nên dùng \"She and I\"."
+    },
+    {
+     "tranh": "We are very suitable.",
+     "nen": "We work well together.",
+     "vi": "\"Suitable\" là phù hợp với một mục đích, ít dùng cho hai người hợp nhau."
+    }
+   ]
+  },
+  {
+   "id": "b2-tk",
+   "phan": "taKe",
+   "giayChuanBi": 60,
+   "giayNoi": 120,
+   "hoi": "Tell me about something you used to believe but have changed your mind about.",
+   "nghia": "Kể về một điều bạn từng tin nhưng nay đã đổi ý.",
+   "y": [
+    "Nêu niềm tin cũ và vì sao từng tin",
+    "Kể sự việc làm mình đổi ý",
+    "Nói giờ mình nghĩ và làm khác thế nào"
+   ],
+   "mau": [
+    {
+     "en": "For years, I believed that you shouldn't publish anything until it was finished.",
+     "vi": "Suốt nhiều năm, mình tin rằng chưa xong thì đừng đăng."
+    },
+    {
+     "en": "I think it came from school, where you got one chance and one grade.",
+     "vi": "Chắc là từ hồi đi học, nơi bạn có một cơ hội và một con điểm."
+    },
+    {
+     "en": "So when I started teaching coding online, I spent four months on my first course.",
+     "vi": "Nên khi bắt đầu dạy lập trình trên mạng, mình mất bốn tháng cho khoá đầu tiên."
+    },
+    {
+     "en": "I rewrote every lesson, I redid the sound twice, and I didn't show it to a single person.",
+     "vi": "Mình viết lại từng bài, làm lại âm thanh hai lần, và không cho một ai xem."
+    },
+    {
+     "en": "When I finally put it online, almost everyone stopped at lesson three.",
+     "vi": "Đến lúc đăng lên, gần như ai cũng dừng ở bài ba."
+    },
+    {
+     "en": "I was crushed, and to be honest, my first reaction was to blame the students.",
+     "vi": "Mình suy sụp, và nói thật thì phản ứng đầu tiên là trách học viên."
+    },
+    {
+     "en": "Then one of them wrote to me and said, very politely, that lesson three used a word I had never explained.",
+     "vi": "Rồi một bạn viết cho mình, rất lịch sự, rằng bài ba dùng một từ mình chưa từng giải thích."
+    },
+    {
+     "en": "One word. A single beginner would have spotted it in five minutes.",
+     "vi": "Một từ thôi. Chỉ cần một người mới xem là năm phút đã thấy."
+    },
+    {
+     "en": "That's when I started to see it differently.",
+     "vi": "Từ lúc đó mình nhìn khác đi."
+    },
+    {
+     "en": "Showing unfinished work isn't careless, as long as you're clear about what it is.",
+     "vi": "Cho xem thứ chưa xong không phải là cẩu thả, miễn là bạn nói rõ nó là gì."
+    },
+    {
+     "en": "What's careless is guessing for four months when you could simply ask.",
+     "vi": "Cẩu thả là đoán mò bốn tháng trong khi chỉ cần hỏi."
+    },
+    {
+     "en": "These days, I share a rough version within a week, usually with three people who don't know the topic.",
+     "vi": "Giờ trong vòng một tuần là mình đưa bản thô cho xem, thường là ba người không biết chủ đề đó."
+    },
+    {
+     "en": "It still makes me nervous, and some of the feedback stings.",
+     "vi": "Mình vẫn hồi hộp, và có góp ý nghe nhói lòng."
+    },
+    {
+     "en": "But my courses are shorter, people get to the end, and I've stopped treating \"finished\" as something I can judge on my own.",
+     "vi": "Nhưng khoá của mình ngắn hơn, người học đi được tới cuối, và mình thôi coi \"đã xong\" là điều một mình mình phán được."
+    }
+   ],
+   "cum": [
+    {
+     "en": "For years, I believed that...",
+     "vi": "suốt nhiều năm, mình tin rằng..."
+    },
+    {
+     "en": "to be honest, my first reaction was to...",
+     "vi": "nói thật, phản ứng đầu tiên của mình là..."
+    },
+    {
+     "en": "That's when I started to see it differently.",
+     "vi": "từ lúc đó mình nhìn khác đi"
+    },
+    {
+     "en": "as long as...",
+     "vi": "miễn là..."
+    },
+    {
+     "en": "These days, I...",
+     "vi": "dạo này, giờ thì mình..."
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "I changed my mind about that I must finish first.",
+     "nen": "I no longer believe I have to finish first.",
+     "vi": "\"Change my mind about\" đi với danh từ. Có cả câu theo sau thì dùng \"I no longer believe (that)...\"."
+    },
+    {
+     "tranh": "A beginner would spot it in five minutes if I asked.",
+     "nen": "A beginner would have spotted it if I had asked.",
+     "vi": "Giả định trái với chuyện đã qua: would have + dạng ba, và had + dạng ba ở vế \"if\"."
+    }
+   ],
+   "goiY": [
+    {
+     "en": "What did you use to believe, and why?",
+     "vi": "Trước đây bạn tin điều gì, vì sao?"
+    },
+    {
+     "en": "What made you question it?",
+     "vi": "Điều gì khiến bạn nghi ngờ?"
+    },
+    {
+     "en": "What do you think now?",
+     "vi": "Giờ bạn nghĩ thế nào?"
+    },
+    {
+     "en": "How has it affected what you do?",
+     "vi": "Nó thay đổi việc bạn làm ra sao?"
+    }
+   ]
+  },
+  {
+   "id": "b2-th1",
+   "phan": "tinhHuong",
+   "giayChuanBi": 20,
+   "giayNoi": 60,
+   "hoi": "It's just a small change. Could your team squeeze it in this week?",
+   "nghia": "Chỉ là thay đổi nhỏ thôi. Nhóm bạn chen vào tuần này được không?",
+   "y": [
+    "Ghi nhận nhu cầu của họ",
+    "Từ chối rõ, nêu cái giá cụ thể",
+    "Đưa phương án khác và bước tiếp theo"
+   ],
+   "mau": [
+    {
+     "en": "I can see why you need it, and I don't want to just say no and leave you with nothing.",
+     "vi": "Mình hiểu vì sao bạn cần, và mình không muốn từ chối rồi để bạn tay trắng."
+    },
+    {
+     "en": "The trouble is that we're releasing on Thursday, and anything we add now means retesting the whole payment flow.",
+     "vi": "Khổ nỗi thứ Năm bọn mình phát hành, và thêm gì lúc này là phải kiểm thử lại toàn bộ phần thanh toán."
+    },
+    {
+     "en": "So we can't do it this week, not safely.",
+     "vi": "Nên tuần này bọn mình không làm được, ít nhất là không an toàn."
+    },
+    {
+     "en": "What we could do is export the list for you by hand tomorrow, which would take me twenty minutes, and build it properly next week.",
+     "vi": "Việc làm được là mai bọn mình xuất danh sách cho bạn bằng tay, mất chừng hai mươi phút, rồi tuần sau làm đàng hoàng."
+    },
+    {
+     "en": "If that works for you, could you send me the exact columns you need by the end of today?",
+     "vi": "Nếu bạn thấy ổn, bạn gửi mình đúng những cột cần có trước cuối ngày hôm nay nhé?"
+    }
+   ],
+   "cum": [
+    {
+     "en": "I can see why you need it.",
+     "vi": "mình hiểu vì sao bạn cần"
+    },
+    {
+     "en": "The trouble is that...",
+     "vi": "khổ nỗi..."
+    },
+    {
+     "en": "What we could do is...",
+     "vi": "việc bọn mình có thể làm là..."
+    },
+    {
+     "en": "squeeze something in",
+     "vi": "chen thêm vào lịch"
+    },
+    {
+     "en": "If that works for you, ...",
+     "vi": "nếu bạn thấy ổn thì..."
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "No, we are busy.",
+     "nen": "We can't do it this week because we're releasing on Thursday.",
+     "vi": "Không sai ngữ pháp, nhưng chỉ nói \"busy\" dễ nghe như viện cớ. Nêu cái giá cụ thể thì người nghe dễ chấp nhận hơn."
+    },
+    {
+     "tranh": "I suggest you to wait.",
+     "nen": "I'd suggest waiting until next week.",
+     "vi": "\"Suggest\" không đi với \"someone to do\". Dùng \"suggest doing\" hoặc \"suggest that you wait\"."
+    }
+   ],
+   "boiCanh": "Nhóm bạn đã kín việc. Đồng nghiệp ở bộ phận khác nhờ thêm một tính năng trong tuần này. Hãy từ chối phần không làm được, đưa phương án khác, giữ quan hệ tốt."
+  },
+  {
+   "id": "b2-th2",
+   "phan": "tinhHuong",
+   "giayChuanBi": 20,
+   "giayNoi": 60,
+   "hoi": "You said deleting the file is enough. That's wrong, and people could lose their work.",
+   "nghia": "Bạn bảo xoá tệp là đủ. Sai rồi, và người ta có thể mất hết bài.",
+   "y": [
+    "Nhận phần sai, không vòng vo",
+    "Nói lại cho đúng, phân biệt phần nào vẫn đúng",
+    "Nói đã sửa gì và cảm ơn"
+   ],
+   "mau": [
+    {
+     "en": "You're right about the most important part, so let me fix it right away.",
+     "vi": "Bạn đúng ở phần quan trọng nhất, nên mình sửa ngay đây."
+    },
+    {
+     "en": "I said you could just delete the file, and I should have told you to make a copy first.",
+     "vi": "Mình nói cứ xoá tệp là được, đáng lẽ phải dặn mọi người chép ra một bản trước."
+    },
+    {
+     "en": "If you skip that and you've made changes, they're gone.",
+     "vi": "Bỏ qua bước đó mà bạn đã sửa gì thì mất luôn."
+    },
+    {
+     "en": "The rest of the steps still work, as long as you have that copy.",
+     "vi": "Các bước còn lại vẫn đúng, miễn là bạn có bản chép đó."
+    },
+    {
+     "en": "I've pinned a correction at the top of the comments and added a warning to the description.",
+     "vi": "Mình đã ghim phần đính chính lên đầu bình luận và thêm cảnh báo vào phần mô tả."
+    },
+    {
+     "en": "Thank you for speaking up. I'd much rather be corrected than have someone lose a week of work because of me.",
+     "vi": "Cảm ơn bạn đã lên tiếng. Mình thà bị sửa còn hơn để ai đó mất cả tuần làm việc vì mình."
+    }
+   ],
+   "cum": [
+    {
+     "en": "You're right about...",
+     "vi": "bạn đúng ở chỗ..."
+    },
+    {
+     "en": "I should have told you to...",
+     "vi": "đáng lẽ mình phải dặn bạn..."
+    },
+    {
+     "en": "I'd much rather... than...",
+     "vi": "mình thà... còn hơn..."
+    },
+    {
+     "en": "speak up",
+     "vi": "lên tiếng"
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "Sorry if you misunderstood me.",
+     "nen": "I'm sorry. I got that wrong.",
+     "vi": "Câu đầu đẩy lỗi sang người nghe. Đã sai thì nhận thẳng, câu ngắn lại đáng tin hơn."
+    },
+    {
+     "tranh": "I must told you to make a copy.",
+     "nen": "I should have told you to make a copy.",
+     "vi": "Điều đáng lẽ phải làm trong quá khứ: should have + dạng ba."
+    }
+   ],
+   "boiCanh": "Bạn vừa đăng một video hướng dẫn. Một người xem bình luận rằng bạn giải thích sai, và họ đúng một phần. Hãy trả lời bằng lời trong video tiếp theo."
+  },
+  {
+   "id": "b2-yk1",
+   "phan": "yKien",
+   "giayChuanBi": 20,
+   "giayNoi": 60,
+   "hoi": "Should beginners be allowed to use AI to write code? Explain your view.",
+   "nghia": "Có nên cho người mới học dùng AI để viết mã không? Giải thích quan điểm của bạn.",
+   "y": [
+    "Nêu quan điểm có điều kiện rõ ràng",
+    "Lập luận kèm ví dụ",
+    "Xét ý kiến ngược lại rồi đáp"
+   ],
+   "mau": [
+    {
+     "en": "Yes, but not in the way most of them use it.",
+     "vi": "Có, nhưng không phải theo cách đa số đang dùng."
+    },
+    {
+     "en": "If you ask it for the answer before you've tried, you get working code and learn very little.",
+     "vi": "Nếu bạn xin đáp án khi chưa thử, bạn có mã chạy được mà học được rất ít."
+    },
+    {
+     "en": "But if you write your own version first and then ask what's wrong with it, it can be like having a patient teacher at midnight.",
+     "vi": "Nhưng nếu bạn tự viết trước rồi hỏi nó sai ở đâu, thì nó giống như có một người thầy kiên nhẫn lúc nửa đêm."
+    },
+    {
+     "en": "Some people argue that beginners should struggle without it, and I agree that struggling matters.",
+     "vi": "Có người cho rằng người mới nên tự vật lộn, và mình đồng ý là vật lộn có giá trị."
+    },
+    {
+     "en": "I just don't think being stuck for three days on a missing bracket teaches anybody much.",
+     "vi": "Chỉ là mình không nghĩ kẹt ba ngày vì thiếu một dấu ngoặc thì dạy được ai bao nhiêu."
+    },
+    {
+     "en": "The rule I'd give a class is simple: don't hand in anything you can't explain line by line.",
+     "vi": "Quy tắc mình sẽ đưa cho lớp rất đơn giản: đừng nộp thứ gì bạn không giải thích được từng dòng."
+    }
+   ],
+   "cum": [
+    {
+     "en": "Yes, but not in the way...",
+     "vi": "có, nhưng không phải theo cách..."
+    },
+    {
+     "en": "Some people argue that..., and I agree that...",
+     "vi": "có người cho rằng..., và mình đồng ý là..."
+    },
+    {
+     "en": "I just don't think...",
+     "vi": "chỉ là mình không nghĩ..."
+    },
+    {
+     "en": "line by line",
+     "vi": "từng dòng một"
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "Beginners should be allowed use AI.",
+     "nen": "Beginners should be allowed to use AI.",
+     "vi": "\"Be allowed to\" giữ \"to\". So với \"let\": \"let beginners use AI\" thì không có \"to\"."
+    },
+    {
+     "tranh": "It helps to improve my knowledge about code.",
+     "nen": "It helps me understand code better.",
+     "vi": "Câu đầu dịch sát chữ nên nghe nặng. \"Understand better\" gọn và tự nhiên hơn."
+    }
+   ]
+  },
+  {
+   "id": "b2-yk2",
+   "phan": "yKien",
+   "giayChuanBi": 20,
+   "giayNoi": 60,
+   "hoi": "How much of their private life should people share in vlogs?",
+   "nghia": "Người làm vlog nên chia sẻ đời riêng tới mức nào?",
+   "y": [
+    "Nêu ranh giới của mình",
+    "Lý do, có nghĩ tới người khác trong hình",
+    "Thừa nhận chỗ khó phân định"
+   ],
+   "mau": [
+    {
+     "en": "I'd draw the line at anything that belongs to someone else.",
+     "vi": "Ranh giới của mình là những gì thuộc về người khác."
+    },
+    {
+     "en": "If I want to talk about my own bad week, that's my choice, and it might even help somebody.",
+     "vi": "Nếu mình muốn kể về một tuần tồi tệ của mình thì đó là lựa chọn của mình, có khi còn giúp được ai đó."
+    },
+    {
+     "en": "But my friends didn't agree to be part of the story, and children can't really agree at all.",
+     "vi": "Nhưng bạn bè mình đâu đồng ý làm nhân vật, còn trẻ con thì gần như không thể tự đồng ý."
+    },
+    {
+     "en": "The difficult part is that private moments are exactly what gets the most views, so there's always a temptation to share a little more.",
+     "vi": "Cái khó là khoảnh khắc riêng tư lại chính là thứ nhiều người xem nhất, nên lúc nào cũng có cám dỗ kể thêm một chút."
+    },
+    {
+     "en": "What helps me is waiting a few days: if I'd still be comfortable with a stranger bringing it up, I post it.",
+     "vi": "Cách giúp mình là đợi vài ngày: nếu một người lạ nhắc tới mà mình vẫn thấy thoải mái, thì mình đăng."
+    }
+   ],
+   "cum": [
+    {
+     "en": "I'd draw the line at...",
+     "vi": "ranh giới của mình là..."
+    },
+    {
+     "en": "The difficult part is that...",
+     "vi": "cái khó là..."
+    },
+    {
+     "en": "There's always a temptation to...",
+     "vi": "lúc nào cũng có cám dỗ..."
+    },
+    {
+     "en": "bring something up",
+     "vi": "nhắc tới, nêu ra"
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "People should not share too much privacy.",
+     "nen": "People shouldn't share too much of their private life.",
+     "vi": "\"Privacy\" là quyền riêng tư, không phải thứ đem chia sẻ. Cái chia sẻ là \"private life\", \"personal details\"."
+    },
+    {
+     "tranh": "I am agree with this.",
+     "nen": "I agree with this.",
+     "vi": "\"Agree\" là động từ, không cần \"am\"."
+    }
+   ]
+  }
+ ],
+ "tuCham": [
+  {
+   "ma": "y",
+   "ten": "Trả lời đúng câu hỏi",
+   "muc": [
+    "Nói quanh đề, người nghe không rõ quan điểm.",
+    "Quan điểm rõ, nhưng lập luận chưa có ví dụ hoặc chưa xét phía ngược lại.",
+    "Quan điểm rõ, có ví dụ, có đáp lại ý kiến ngược."
+   ],
+   "luyen": "Với mỗi ý kiến, tập nói \"Some people argue that..., but...\" rồi mới kết luận."
+  },
+  {
+   "ma": "lien",
+   "ten": "Nói liền mạch",
+   "muc": [
+    "Hay mất mạch, phải bắt đầu lại.",
+    "Nói dài được, đôi chỗ dừng tìm cấu trúc.",
+    "Nói dài mà vẫn mạch lạc, có câu dẫn sang ý mới."
+   ],
+   "luyen": "Nói hai phút về một chủ đề với đúng ba mốc: trước đây, sự việc, bây giờ."
+  },
+  {
+   "ma": "cau",
+   "ten": "Câu đúng và đa dạng",
+   "muc": [
+    "Chủ yếu câu đơn, câu phức sai làm lệch nghĩa.",
+    "Có câu phức, lỗi còn lặp lại nhưng vẫn hiểu.",
+    "Dùng câu phức thoải mái, lỗi ít và tự sửa được."
+   ],
+   "luyen": "Lấy ba câu đơn trong bài, nối lại bằng although, which, hoặc so that."
+  },
+  {
+   "ma": "tu",
+   "ten": "Từ chính xác",
+   "muc": [
+    "Dùng từ chung chung, người nghe khó hình dung.",
+    "Đủ chính xác, đôi chỗ dịch sát từ tiếng Việt.",
+    "Từ chính xác, cụm tự nhiên, đổi được cách nói khi cần."
+   ],
+   "luyen": "Tìm hai câu bạn dịch thẳng từ tiếng Việt, so với bài mẫu rồi nói lại."
+  },
+  {
+   "ma": "am",
+   "ten": "Nghe dễ chịu",
+   "muc": [
+    "Người nghe phải cố gắng trong nhiều đoạn.",
+    "Nghe rõ, nhưng giọng đều, khó biết ý nào quan trọng.",
+    "Nghe rõ, biết nhấn và ngừng ở chỗ có ý."
+   ],
+   "luyen": "Đánh dấu một từ quan trọng trong mỗi câu mẫu, đọc lại và chỉ nhấn từ đó."
+  },
+  {
+   "ma": "bi",
+   "ten": "Ứng xử trong tình huống",
+   "muc": [
+    "Từ chối hay xin lỗi mà làm người nghe khó chịu.",
+    "Giữ được phép lịch sự, nhưng giải pháp còn chung chung.",
+    "Thẳng mà lịch sự, đưa giải pháp cụ thể và bước tiếp theo."
+   ],
+   "luyen": "Làm lại phần 3, bắt buộc có một con số hoặc một mốc giờ trong giải pháp."
+  }
+ ],
+ "chuaDat": {
+  "href": "/language/en/vlog",
+  "ten": "Quay vlog và dạy khoá bằng tiếng Anh"
+ },
+ "dat": {
+  "href": "/language/en/ielts",
+  "ten": "Khoá IELTS"
+ }
+}

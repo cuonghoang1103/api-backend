@@ -1,0 +1,601 @@
+{
+ "cap": "A2",
+ "moTa": "Nói chuyện hằng ngày bằng câu ngắn: giới thiệu, kể việc đã làm, gọi món, báo tới muộn.",
+ "cau": [
+  {
+   "id": "a2-kd1",
+   "phan": "khoiDong",
+   "giayChuanBi": 0,
+   "giayNoi": 20,
+   "hoi": "Hello. Please tell me your name and where you live.",
+   "nghia": "Xin chào. Bạn cho biết tên và nơi bạn sống nhé.",
+   "y": [
+    "Nói tên",
+    "Nói nơi đang sống",
+    "Thêm một điều về nơi đó"
+   ],
+   "mau": [
+    {
+     "en": "Hi. My name is Linh, and I live in Can Tho.",
+     "vi": "Chào bạn. Mình tên là Linh, mình sống ở Cần Thơ."
+    },
+    {
+     "en": "I live in a small apartment with my sister.",
+     "vi": "Mình ở một căn hộ nhỏ cùng chị gái."
+    },
+    {
+     "en": "I like it because it's quiet, and there's a market near us.",
+     "vi": "Mình thích chỗ này vì yên tĩnh, và gần nhà có chợ."
+    }
+   ],
+   "cum": [
+    {
+     "en": "I live in... with...",
+     "vi": "mình sống ở..., cùng với..."
+    },
+    {
+     "en": "I like it because...",
+     "vi": "mình thích vì..."
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "I live at Can Tho.",
+     "nen": "I live in Can Tho.",
+     "vi": "Thành phố, tỉnh, đất nước đi với \"in\". \"At\" dùng cho địa chỉ cụ thể có số nhà."
+    },
+    {
+     "tranh": "It very quiet.",
+     "nen": "It's very quiet.",
+     "vi": "Tiếng Việt nói \"nó rất yên tĩnh\" không cần \"là\", nhưng tiếng Anh cần \"is\" trước tính từ."
+    }
+   ]
+  },
+  {
+   "id": "a2-kd2",
+   "phan": "khoiDong",
+   "giayChuanBi": 0,
+   "giayNoi": 20,
+   "hoi": "What do you do every morning?",
+   "nghia": "Mỗi sáng bạn làm gì?",
+   "y": [
+    "Nói ít nhất ba việc",
+    "Có giờ giấc",
+    "Dùng từ nối: first, then, after that"
+   ],
+   "mau": [
+    {
+     "en": "I usually get up at six thirty.",
+     "vi": "Mình thường dậy lúc sáu rưỡi."
+    },
+    {
+     "en": "First, I drink some water, and then I make breakfast.",
+     "vi": "Đầu tiên mình uống nước, rồi làm bữa sáng."
+    },
+    {
+     "en": "After that, I check my messages and go to work at eight.",
+     "vi": "Sau đó mình xem tin nhắn và đi làm lúc tám giờ."
+    }
+   ],
+   "cum": [
+    {
+     "en": "First..., then...",
+     "vi": "đầu tiên..., rồi..."
+    },
+    {
+     "en": "After that, I...",
+     "vi": "sau đó, mình..."
+    },
+    {
+     "en": "get up at...",
+     "vi": "dậy lúc..."
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "I am get up at six.",
+     "nen": "I get up at six.",
+     "vi": "Thói quen dùng động từ thường, không thêm \"am\" phía trước."
+    },
+    {
+     "tranh": "After that I go to work at 8 hours.",
+     "nen": "After that, I go to work at eight.",
+     "vi": "Giờ trong ngày nói \"at eight\" hoặc \"at eight o'clock\". \"Eight hours\" là khoảng thời gian tám tiếng."
+    }
+   ]
+  },
+  {
+   "id": "a2-kd3",
+   "phan": "khoiDong",
+   "giayChuanBi": 0,
+   "giayNoi": 20,
+   "hoi": "What do you do at work or at school?",
+   "nghia": "Ở chỗ làm hoặc ở trường bạn làm gì?",
+   "y": [
+    "Nói nghề hoặc ngành học",
+    "Nói một việc cụ thể hay làm",
+    "Nói mình thấy việc đó thế nào"
+   ],
+   "mau": [
+    {
+     "en": "I work in a computer shop.",
+     "vi": "Mình làm ở một cửa hàng máy tính."
+    },
+    {
+     "en": "I fix laptops and answer questions from customers.",
+     "vi": "Mình sửa máy tính xách tay và trả lời câu hỏi của khách."
+    },
+    {
+     "en": "It's busy in the afternoon, but I like my job because I learn something new every week.",
+     "vi": "Buổi chiều khá bận, nhưng mình thích việc này vì tuần nào cũng học được điều mới."
+    }
+   ],
+   "cum": [
+    {
+     "en": "I work in a... shop",
+     "vi": "mình làm ở một cửa hàng..."
+    },
+    {
+     "en": "I like my job because...",
+     "vi": "mình thích việc của mình vì..."
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "I am work in a shop.",
+     "nen": "I work in a shop.",
+     "vi": "\"Work\" đã là động từ chính, không cần \"am\"."
+    },
+    {
+     "tranh": "I answer question of customer.",
+     "nen": "I answer questions from customers.",
+     "vi": "Nhiều câu hỏi, nhiều khách thì thêm -s; câu hỏi do khách đưa ra thì dùng \"from\"."
+    }
+   ]
+  },
+  {
+   "id": "a2-kd4",
+   "phan": "khoiDong",
+   "giayChuanBi": 0,
+   "giayNoi": 20,
+   "hoi": "What did you do last weekend?",
+   "nghia": "Cuối tuần trước bạn đã làm gì?",
+   "y": [
+    "Nói ít nhất hai việc",
+    "Động từ ở quá khứ",
+    "Nói cảm giác hoặc kết quả"
+   ],
+   "mau": [
+    {
+     "en": "Last weekend, I went to the river with two friends.",
+     "vi": "Cuối tuần trước, mình ra bờ sông với hai người bạn."
+    },
+    {
+     "en": "We took a lot of photos and ate grilled corn.",
+     "vi": "Bọn mình chụp rất nhiều ảnh và ăn bắp nướng."
+    },
+    {
+     "en": "I was tired on Sunday night, but it was fun.",
+     "vi": "Tối Chủ nhật mình mệt, nhưng vui."
+    }
+   ],
+   "cum": [
+    {
+     "en": "Last weekend, I went to...",
+     "vi": "cuối tuần trước, mình đi..."
+    },
+    {
+     "en": "It was fun.",
+     "vi": "vui lắm"
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "Last weekend, I go to the river.",
+     "nen": "Last weekend, I went to the river.",
+     "vi": "Chuyện đã xong thì đổi động từ: go thành went, eat thành ate, take thành took."
+    },
+    {
+     "tranh": "It was funny.",
+     "nen": "It was fun.",
+     "vi": "\"Fun\" là vui, \"funny\" là buồn cười. Đi chơi vui thì nói \"fun\"."
+    }
+   ]
+  },
+  {
+   "id": "a2-tk",
+   "phan": "taKe",
+   "giayChuanBi": 45,
+   "giayNoi": 60,
+   "hoi": "Tell me about a friend who often helps you.",
+   "nghia": "Kể về một người bạn hay giúp bạn.",
+   "y": [
+    "Nói người đó là ai, quen nhau thế nào",
+    "Kể một lần cụ thể bạn ấy giúp mình",
+    "Nói vì sao quan trọng"
+   ],
+   "mau": [
+    {
+     "en": "I want to tell you about my friend Tuan.",
+     "vi": "Mình muốn kể về bạn mình, Tuấn."
+    },
+    {
+     "en": "We met at college three years ago, in a computer class.",
+     "vi": "Bọn mình quen nhau ba năm trước ở đại học, trong một lớp tin học."
+    },
+    {
+     "en": "He sat next to me, and he always had snacks in his bag.",
+     "vi": "Bạn ấy ngồi cạnh mình, và trong cặp lúc nào cũng có đồ ăn vặt."
+    },
+    {
+     "en": "Tuan is good at fixing things.",
+     "vi": "Tuấn giỏi sửa đồ."
+    },
+    {
+     "en": "Last month, my laptop didn't start, and I had a test the next day.",
+     "vi": "Tháng trước, máy tính của mình không lên, mà hôm sau mình có bài kiểm tra."
+    },
+    {
+     "en": "I called him at nine at night, and he came to my house.",
+     "vi": "Mình gọi cho bạn ấy lúc chín giờ tối, và bạn ấy tới nhà mình."
+    },
+    {
+     "en": "He fixed it in one hour, and then we ate noodles.",
+     "vi": "Bạn ấy sửa xong trong một tiếng, rồi hai đứa ăn mì."
+    },
+    {
+     "en": "He is important to me because he listens and he never says, \"That's easy.\"",
+     "vi": "Bạn ấy quan trọng với mình vì biết lắng nghe và không bao giờ nói \"Dễ mà\"."
+    },
+    {
+     "en": "I help him with English, so I think we're a good team.",
+     "vi": "Mình giúp lại bạn ấy tiếng Anh, nên mình thấy hai đứa hợp nhau."
+    }
+   ],
+   "cum": [
+    {
+     "en": "I want to tell you about...",
+     "vi": "mình muốn kể về..."
+    },
+    {
+     "en": "We met... years ago.",
+     "vi": "bọn mình quen nhau... năm trước"
+    },
+    {
+     "en": "He is good at + V-ing",
+     "vi": "bạn ấy giỏi việc gì"
+    },
+    {
+     "en": "He is important to me because...",
+     "vi": "bạn ấy quan trọng với mình vì..."
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "He is good at fix things.",
+     "nen": "He is good at fixing things.",
+     "vi": "Sau \"good at\" là danh từ hoặc động từ thêm -ing."
+    },
+    {
+     "tranh": "She he is my friend.",
+     "nen": "He is my friend.",
+     "vi": "Người Việt hay lẫn \"he\" và \"she\" khi nói nhanh. Chọn sẵn từ đúng trước khi bắt đầu, rồi giữ tới hết."
+    }
+   ],
+   "goiY": [
+    {
+     "en": "Who is this friend?",
+     "vi": "Người đó là ai?"
+    },
+    {
+     "en": "How did you meet?",
+     "vi": "Hai bạn quen nhau thế nào?"
+    },
+    {
+     "en": "How does this friend help you?",
+     "vi": "Bạn ấy giúp bạn những gì?"
+    },
+    {
+     "en": "Why is this friend important to you?",
+     "vi": "Vì sao bạn ấy quan trọng với bạn?"
+    }
+   ]
+  },
+  {
+   "id": "a2-th1",
+   "phan": "tinhHuong",
+   "giayChuanBi": 15,
+   "giayNoi": 30,
+   "hoi": "Here you are. Fish with rice.",
+   "nghia": "Của bạn đây. Cơm cá.",
+   "y": [
+    "Mở lời lịch sự",
+    "Nói rõ mình đã gọi gì",
+    "Nhờ đổi và cảm ơn"
+   ],
+   "mau": [
+    {
+     "en": "Excuse me. I'm sorry, but I ordered chicken rice, not fish.",
+     "vi": "Xin lỗi ạ. Mình gọi cơm gà, không phải cơm cá."
+    },
+    {
+     "en": "Could you change it, please?",
+     "vi": "Bạn đổi giúp mình được không?"
+    },
+    {
+     "en": "I'm not in a hurry, so it's okay. Thank you.",
+     "vi": "Mình không vội, nên không sao. Cảm ơn bạn."
+    }
+   ],
+   "cum": [
+    {
+     "en": "I'm sorry, but I ordered...",
+     "vi": "xin lỗi, nhưng mình gọi..."
+    },
+    {
+     "en": "Could you change it, please?",
+     "vi": "bạn đổi giúp mình được không?"
+    },
+    {
+     "en": "I'm not in a hurry.",
+     "vi": "mình không vội"
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "You are wrong.",
+     "nen": "I'm sorry, but I ordered chicken rice.",
+     "vi": "Nói điều mình đã gọi thì nhẹ nhàng hơn chỉ lỗi của người ta."
+    },
+    {
+     "tranh": "I order chicken rice before.",
+     "nen": "I ordered chicken rice.",
+     "vi": "Việc gọi món đã xong nên dùng \"ordered\"; đọc rõ âm /d/ ở cuối."
+    }
+   ],
+   "boiCanh": "Bạn ở quán ăn. Bạn gọi cơm gà nhưng người phục vụ mang ra cơm cá. Hãy nói lịch sự và nhờ đổi."
+  },
+  {
+   "id": "a2-th2",
+   "phan": "tinhHuong",
+   "giayChuanBi": 15,
+   "giayNoi": 30,
+   "hoi": "Hi, we're all here. Where are you?",
+   "nghia": "Chào bạn, cả nhóm tới đủ rồi. Bạn đang ở đâu?",
+   "y": [
+    "Xin lỗi",
+    "Nói lý do ngắn",
+    "Nói giờ tới hoặc nhờ nhóm bắt đầu trước"
+   ],
+   "mau": [
+    {
+     "en": "Hi. I'm really sorry, but I'm going to be late.",
+     "vi": "Chào bạn. Mình thật sự xin lỗi, mình sẽ tới muộn."
+    },
+    {
+     "en": "My motorbike stopped working, so I'm taking a bus.",
+     "vi": "Xe máy của mình bị hỏng nên mình đang đi xe buýt."
+    },
+    {
+     "en": "I'll be there at nine thirty.",
+     "vi": "Chín rưỡi mình tới."
+    },
+    {
+     "en": "Please start without me. I can do the last part.",
+     "vi": "Mọi người cứ bắt đầu trước nhé. Mình làm phần cuối cho."
+    }
+   ],
+   "cum": [
+    {
+     "en": "I'm going to be late.",
+     "vi": "mình sẽ tới muộn"
+    },
+    {
+     "en": "I'll be there at...",
+     "vi": "mình sẽ tới lúc..."
+    },
+    {
+     "en": "Please start without me.",
+     "vi": "cứ bắt đầu trước, đừng đợi mình"
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "I will come late because of my motorbike broken.",
+     "nen": "I'll be late because my motorbike broke down.",
+     "vi": "Sau \"because\" là một câu có chủ ngữ và động từ. \"Because of\" đi với danh từ: \"because of the traffic\"."
+    },
+    {
+     "tranh": "I am coming 9:30.",
+     "nen": "I'll be there at nine thirty.",
+     "vi": "Có giờ cụ thể thì cần \"at\"."
+    }
+   ],
+   "boiCanh": "Bạn có hẹn làm bài nhóm lúc chín giờ nhưng xe hỏng. Bạn cùng nhóm gọi điện. Hãy xin lỗi, nói lý do và nói mấy giờ mình tới."
+  },
+  {
+   "id": "a2-yk1",
+   "phan": "yKien",
+   "giayChuanBi": 10,
+   "giayNoi": 30,
+   "hoi": "Do you like studying at home or in a classroom? Why?",
+   "nghia": "Bạn thích học ở nhà hay ở lớp? Vì sao?",
+   "y": [
+    "Chọn một bên",
+    "Nêu một lý do",
+    "Thêm ví dụ hoặc một điểm chưa hay"
+   ],
+   "mau": [
+    {
+     "en": "I like studying in a classroom.",
+     "vi": "Mình thích học ở lớp."
+    },
+    {
+     "en": "I can ask the teacher, and I can practice with my friends.",
+     "vi": "Mình hỏi được thầy cô, và luyện tập được với bạn bè."
+    },
+    {
+     "en": "At home, I often look at my phone.",
+     "vi": "Ở nhà, mình hay ngó điện thoại."
+    },
+    {
+     "en": "But studying at home is cheaper, so I do it on weekends.",
+     "vi": "Nhưng học ở nhà rẻ hơn, nên cuối tuần mình học ở nhà."
+    }
+   ],
+   "cum": [
+    {
+     "en": "I like... better.",
+     "vi": "mình thích... hơn"
+    },
+    {
+     "en": "I can... at home.",
+     "vi": "ở nhà mình có thể..."
+    },
+    {
+     "en": "But... is cheaper.",
+     "vi": "nhưng... rẻ hơn"
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "I like study in classroom.",
+     "nen": "I like studying in a classroom.",
+     "vi": "Sau \"like\" thêm -ing (hoặc \"to study\"), và \"classroom\" cần \"a\"."
+    },
+    {
+     "tranh": "Because I can ask the teacher.",
+     "nen": "I like it because I can ask the teacher.",
+     "vi": "Khi nói thì đáp cụt \"Because...\" vẫn hiểu được, nhưng bài kiểm tra nên nói đủ câu."
+    }
+   ]
+  },
+  {
+   "id": "a2-yk2",
+   "phan": "yKien",
+   "giayChuanBi": 10,
+   "giayNoi": 30,
+   "hoi": "Is it okay to use a phone during dinner? What do you think?",
+   "nghia": "Dùng điện thoại trong bữa tối có được không? Bạn nghĩ sao?",
+   "y": [
+    "Nói rõ có hay không",
+    "Nêu lý do",
+    "Nói nhà mình làm thế nào"
+   ],
+   "mau": [
+    {
+     "en": "I don't think it's okay.",
+     "vi": "Mình nghĩ là không nên."
+    },
+    {
+     "en": "Dinner is a good time to talk with my family.",
+     "vi": "Bữa tối là lúc tốt để nói chuyện với gia đình."
+    },
+    {
+     "en": "At my house, we put our phones on a small table.",
+     "vi": "Ở nhà mình, cả nhà để điện thoại lên một cái bàn nhỏ."
+    },
+    {
+     "en": "If someone calls about work, that's different, but we try to keep it short.",
+     "vi": "Nếu có người gọi vì công việc thì khác, nhưng cũng cố nói ngắn thôi."
+    }
+   ],
+   "cum": [
+    {
+     "en": "I don't think it's okay.",
+     "vi": "mình nghĩ là không nên"
+    },
+    {
+     "en": "It's a good time to...",
+     "vi": "đó là lúc tốt để..."
+    },
+    {
+     "en": "At my house, we...",
+     "vi": "ở nhà mình thì..."
+    }
+   ],
+   "loi": [
+    {
+     "tranh": "I think it's not okay use phone.",
+     "nen": "I don't think it's okay to use a phone.",
+     "vi": "Người bản ngữ hay đặt phủ định ở \"think\": \"I don't think...\". Sau \"okay\" cần \"to\" trước động từ."
+    },
+    {
+     "tranh": "In my opinion, I think...",
+     "nen": "I think...",
+     "vi": "Chọn một trong hai. Nói cả hai là lặp ý."
+    }
+   ]
+  }
+ ],
+ "tuCham": [
+  {
+   "ma": "y",
+   "ten": "Trả lời đúng câu hỏi",
+   "muc": [
+    "Nhiều câu bỏ trống hoặc trả lời sang chuyện khác.",
+    "Có trả lời, nhưng hay thiếu một, hai ý cần có.",
+    "Phần lớn câu đủ ba ý cần có."
+   ],
+   "luyen": "Mỗi câu hỏi, viết ba từ khoá trước rồi mới nói. Xong ý nào gạch từ đó."
+  },
+  {
+   "ma": "lien",
+   "ten": "Nói liền mạch",
+   "muc": [
+    "Dừng sau gần như từng từ.",
+    "Hay dừng giữa câu, nhưng vẫn nói hết câu.",
+    "Phần lớn chỗ dừng nằm ở cuối câu."
+   ],
+   "luyen": "Đọc to bài mẫu ba lần, rồi che đi và nói lại theo ý mình."
+  },
+  {
+   "ma": "cau",
+   "ten": "Câu đúng",
+   "muc": [
+    "Nhiều câu thiếu động từ, người nghe phải đoán.",
+    "Câu ngắn phần lớn đúng, còn hay quên is, are hoặc quên đổi thì khi kể chuyện cũ.",
+    "Câu ngắn phần lớn đúng, kể chuyện cũ có đổi động từ."
+   ],
+   "luyen": "Chép lại năm câu bạn nói sai trong bài này, sửa rồi nói lại mỗi câu ba lần."
+  },
+  {
+   "ma": "tu",
+   "ten": "Đủ từ để nói",
+   "muc": [
+    "Phải chen tiếng Việt nhiều lần.",
+    "Đủ từ cho ý chính, nhưng lặp lại một vài từ suốt bài.",
+    "Đủ từ, có nối câu bằng because, but, then."
+   ],
+   "luyen": "Chọn mỗi câu hai cụm ở phần \"Cụm nên dùng\", đặt câu về chính mình."
+  },
+  {
+   "ma": "am",
+   "ten": "Nghe ra được",
+   "muc": [
+    "Nghe lại, chính bạn cũng khó nhận ra nhiều từ.",
+    "Nghe ra, nhưng hay mất âm cuối như -s, -t, -d.",
+    "Nghe rõ, giữ được âm cuối ở phần lớn từ."
+   ],
+   "luyen": "Ghi âm lại một câu mẫu, đọc chậm và bấm rõ âm cuối của từng từ."
+  },
+  {
+   "ma": "bi",
+   "ten": "Khi bí từ",
+   "muc": [
+    "Im lặng hoặc bỏ câu.",
+    "Dừng lâu rồi nói lại từ đầu.",
+    "Nói vòng bằng từ dễ hơn và đi tiếp."
+   ],
+   "luyen": "Tập câu cứu nguy: \"I don't know the word, but it's a thing for...\" rồi tả bằng từ bạn có."
+  }
+ ],
+ "chuaDat": {
+  "href": "/language/en/bac-cau",
+  "ten": "Bắc cầu nghe nói A1 lên A2"
+ },
+ "dat": {
+  "href": "/language/en/giao-tiep",
+  "ten": "Tiếng Anh giao tiếp A2 lên B2"
+ }
+}

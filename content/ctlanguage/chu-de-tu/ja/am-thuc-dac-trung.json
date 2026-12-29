@@ -5,7 +5,7 @@
     {"chu":"天ぷら","doc":"てんぷら","nghia":"tempura; hải sản, rau củ chiên","loai":"n","cap":"N5","capUoc":true,"nhom":"Món chính","viDu":"居酒屋で天ぷらを食べました。","viDuDoc":"いざかやでてんぷらをたべました。","viDuNghia":"Tôi đã ăn tempura ở quán rượu.","anh":"fried-shrimp"},
     {"chu":"刺身","doc":"さしみ","nghia":"sashimi; hải sản sống thái lát","loai":"n","cap":"N2","nhom":"Món chính","viDu":"新鮮な刺身は高級です。","viDuDoc":"しんせんなさしみはこうきゅうです。","viDuNghia":"Sashimi tươi rất cao cấp.","anh":"ai-tu-sashimi-0298"},
     {"chu":"うどん","doc":"うどん","nghia":"mì udon","loai":"n","cap":"N2","nhom":"Món chính","viDu":"温かいうどんが好きです。","viDuDoc":"あたたかいうどんがすきです。","viDuNghia":"Tôi thích mì udon nóng.","anh":"steaming-bowl"},
-    {"chu":"蕎麦","doc":"そば","nghia":"mì soba","loai":"n","cap":"N3","nhom":"Món chính","viDu":"夕方、蕎麦を食べます。","viDuDoc":"ゆうがた、そばをたべます。","viDuNghia":"Buổi chiều, tôi ăn mì soba.","anh":"steaming-bowl"},
+    {"chu":"蕎麦","doc":"そば","nghia":"mì soba","loai":"n","cap":"N3","nhom":"Món chính","viDu":"夕方、蕎麦を食べます。","viDuDoc":"ゆうがた、そばをたべます。","viDuNghia":"Chiều tối tôi ăn mì soba.","anh":"steaming-bowl"},
     {"chu":"カレーライス","doc":"カレーライス","nghia":"cơm cà ri Nhật","loai":"n","cap":"N5","capUoc":true,"nhom":"Món chính","viDu":"金曜日にカレーライスを食べます。","viDuDoc":"きんようびにカレーライスをたべます。","viDuNghia":"Thứ sáu tôi sẽ ăn cơm curry.","anh":"curry-rice"},
     {"chu":"味噌汁","doc":"みそしる","nghia":"canh miso","loai":"n","cap":"N1","capUoc":true,"nhom":"Món chính","viDu":"毎朝、味噌汁を飲みます。","viDuDoc":"まいあさ、みそしるをのみます。","viDuNghia":"Mỗi sáng tôi uống canh miso.","anh":"bowl-with-spoon"},
     {"chu":"ご飯","doc":"ごはん","nghia":"cơm","loai":"n","cap":"N4","capUoc":true,"nhom":"Món chính","viDu":"毎日ご飯を食べます。","viDuDoc":"まいにちごはんをたべます。","viDuNghia":"Tôi ăn cơm mỗi ngày.","anh":"cooked-rice"},

@@ -50,7 +50,7 @@
     {"chu":"网速","doc":"wǎngsù","nghia":"tốc độ mạng","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Mạng & kết nối","viDu":"今天网速很慢。","viDuNghia":"Hôm nay mạng rất chậm."},
     {"chu":"浏览器","doc":"liú lǎn qì","nghia":"trình duyệt","loai":"n","cap":"HSK6","nhom":"Mạng & kết nối","viDu":"我用这个浏览器上网。","viDuNghia":"Tôi dùng trình duyệt này để lên mạng.","anh":"ai-tu-trinh-duyet-3373"},
     {"chu":"网页","doc":"wǎngyè","nghia":"trang web","loai":"n","cap":"HSK6","nhom":"Mạng & kết nối","viDu":"请打开这个网页看看。","viDuNghia":"Hãy mở trang web này xem thử.","anh":"globe-with-meridians"},
-    {"chu":"网址","doc":"wǎngzhǐ","nghia":"địa chỉ trang web","loai":"n","cap":"HSK4","nhom":"Mạng & kết nối","viDu":"请把网站的网址发给我。","viDuNghia":"Hãy gửi cho tôi địa chỉ của trang web."},
+    {"chu":"网址","doc":"wǎngzhǐ","nghia":"địa chỉ trang web","loai":"n","cap":"HSK4","nhom":"Mạng & kết nối","viDu":"请把网站的网址发给我。","viDuNghia":"Hãy gửi cho tôi địa chỉ của trang web đó."},
     {"chu":"漫游","doc":"mànyóu","nghia":"chuyển vùng mạng","loai":"v","cap":"HSK6","nhom":"Mạng & kết nối","viDu":"在国外漫游要花钱。","viDuNghia":"Chuyển vùng ở nước ngoài phải tốn tiền."},
     {"chu":"应用","doc":"yìng yòng","nghia":"ứng dụng","loai":"n","cap":"HSK3","nhom":"Ứng dụng & thao tác","viDu":"这个应用很好用。","viDuNghia":"Ứng dụng này dùng rất tốt.","anh":"ai-tu-ung-dung-7ced"},
     {"chu":"微信","doc":"wēi xìn","nghia":"WeChat","loai":"name","cap":"HSK4","nhom":"Ứng dụng & thao tác","viDu":"你用微信吗？","viDuNghia":"Bạn dùng WeChat không?"},
@@ -70,7 +70,7 @@
     {"chu":"截图","doc":"jiétú","nghia":"chụp màn hình","loai":"v","cap":"HSK6","capUoc":true,"nhom":"Ứng dụng & thao tác","viDu":"请把这个页面截图发给我。","viDuNghia":"Hãy chụp ảnh màn hình trang này gửi cho tôi."},
     {"chu":"更新","doc":"gēngxīn","nghia":"cập nhật","loai":"v","cap":"HSK5","nhom":"Ứng dụng & thao tác","viDu":"请把应用更新到最新版本。","viDuNghia":"Hãy cập nhật ứng dụng lên phiên bản mới nhất."},
     {"chu":"退出","doc":"tuìchū","nghia":"thoát","loai":"v","cap":"HSK3","nhom":"Ứng dụng & thao tác","viDu":"用完电脑后要记得退出账号。","viDuNghia":"Sau khi dùng xong máy tính cần nhớ đăng xuất tài khoản."},
-    {"chu":"消息","doc":"xiāoxi","nghia":"tin nhắn","loai":"n","cap":"HSK3","nhom":"Ứng dụng & thao tác","viDu":"你听到这个消息了吗？","viDuNghia":"Bạn đã nghe tin này chưa?","anh":"ai-tu-tin-nhan-c4e1"},
+    {"chu":"消息","doc":"xiāoxi","nghia":"tin nhắn","loai":"n","cap":"HSK3","nhom":"Ứng dụng & thao tác","viDu":"我给你发了一条消息。","viDuNghia":"Tôi đã gửi cho bạn một tin nhắn.","anh":"ai-tu-tin-nhan-c4e1"},
     {"chu":"视频","doc":"shìpín","nghia":"video","loai":"n","cap":"HSK5","nhom":"Ứng dụng & thao tác","viDu":"我看了你的视频。","viDuNghia":"Tôi đã xem video của bạn.","anh":"video-camera"},
     {"chu":"充电","doc":"chōngdiàn","nghia":"sạc pin","loai":"v","cap":"HSK4","nhom":"Lỗi & sửa máy","viDu":"我的手机正在充电。","viDuNghia":"Điện thoại của tôi đang sạc.","anh":"battery"},
     {"chu":"开机","doc":"kāijī","nghia":"bật máy","loai":"v","cap":"HSK2","nhom":"Lỗi & sửa máy","viDu":"我的手机不能开机了。","viDuNghia":"Điện thoại của tôi không bật lên được nữa."},
@@ -83,7 +83,7 @@
     {"chu":"没电","doc":"méi diàn","nghia":"hết pin","loai":"phr","cap":"HSK3","capUoc":true,"nhom":"Lỗi & sửa máy","viDu":"手机快没电了。","viDuNghia":"Điện thoại sắp hết pin."},
     {"chu":"欠费","doc":"qiànfèi","nghia":"nợ cước","loai":"v","cap":"HSK5","capUoc":true,"nhom":"Lỗi & sửa máy","viDu":"我的手机欠费了。","viDuNghia":"Điện thoại tôi hết tiền rồi."},
     {"chu":"修","doc":"xiū","nghia":"sửa","loai":"v","cap":"HSK3","nhom":"Lỗi & sửa máy","viDu":"这台电脑能修吗？","viDuNghia":"Máy tính này sửa được không?","anh":"hammer-and-wrench"},
-    {"chu":"维修","doc":"wéixiū","nghia":"sửa chữa","loai":"v","cap":"HSK4","nhom":"Lỗi & sửa máy","viDu":"这个机器需要定期维修。","viDuNghia":"Cái máy này cần được bảo trì định kỳ.","anh":"hammer-and-wrench"},
+    {"chu":"维修","doc":"wéixiū","nghia":"sửa chữa","loai":"v","cap":"HSK4","nhom":"Lỗi & sửa máy","viDu":"这台电脑需要维修。","viDuNghia":"Máy tính này cần sửa chữa.","anh":"hammer-and-wrench"},
     {"chu":"故障","doc":"gùzhàng","nghia":"lỗi; sự cố","loai":"n","cap":"HSK6","nhom":"Lỗi & sửa máy","viDu":"电梯出现故障了，不能用。","viDuNghia":"Thang máy bị trục trặc rồi, không thể dùng được.","anh":"cross-mark"},
     {"chu":"备份","doc":"bèifèn","nghia":"sao lưu","loai":"v","cap":"HSK5","capUoc":true,"nhom":"Lỗi & sửa máy","viDu":"先备份重要文件。","viDuNghia":"Hãy sao lưu các tệp quan trọng trước.","anh":"ai-tu-sao-luu-8e41"}
   ]}

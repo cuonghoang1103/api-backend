@@ -24,7 +24,7 @@
     {"chu":"背","doc":"bèi","nghia":"lưng","loai":"n","cap":"HSK2","nhom":"Thân mình","viDu":"我坐了一天，背有点儿酸。","viDuNghia":"Tôi ngồi cả ngày nên lưng hơi mỏi.","anh":"ai-tu-lung-21d0"},
     {"chu":"胸","doc":"xiōng","nghia":"ngực","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Thân mình","viDu":"他胸口不舒服，最好马上去检查。","viDuNghia":"Anh ấy cảm thấy khó chịu ở ngực, tốt nhất nên đi kiểm tra ngay.","anh":"ai-tu-nguc-cd47"},
     {"chu":"肩膀","doc":"jiān bǎng","nghia":"vai","loai":"n","cap":"HSK6","nhom":"Thân mình","viDu":"我的肩膀有点儿酸，可能是坐太久了。","viDuNghia":"Vai tôi hơi mỏi, có lẽ là do ngồi quá lâu.","anh":"ai-tu-vai-1200"},
-    {"chu":"腰","doc":"yāo","nghia":"eo, thắt lưng","loai":"n","cap":"HSK4","nhom":"Thân mình","viDu":"我坐得太久了，腰有点儿疼。","viDuNghia":"Tôi ngồi quá lâu nên eo hơi đau."},
+    {"chu":"腰","doc":"yāo","nghia":"eo, thắt lưng","loai":"n","cap":"HSK4","nhom":"Thân mình","viDu":"我坐得太久了，腰有点儿疼。","viDuNghia":"Tôi ngồi lâu quá nên hơi đau lưng."},
     {"chu":"皮肤","doc":"pífū","nghia":"da","loai":"n","cap":"HSK5","nhom":"Thân mình","viDu":"冬天很干燥，要注意保护皮肤。","viDuNghia":"Mùa đông rất khô, cần chú ý bảo vệ làn da.","anh":"ai-tu-da-cdd4"},
     {"chu":"嗓子","doc":"sǎng zi","nghia":"cổ họng","loai":"n","cap":"HSK6","nhom":"Thân mình","viDu":"我嗓子不舒服，今天不想说太多话。","viDuNghia":"Cổ họng tôi không khỏe, hôm nay không muốn nói quá nhiều.","anh":"ai-tu-co-hong-64f4"},
     {"chu":"胸口","doc":"xiōngkǒu","nghia":"vùng ngực","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Thân mình","viDu":"他胸口有点疼。","viDuNghia":"Anh ấy hơi đau vùng ngực."},

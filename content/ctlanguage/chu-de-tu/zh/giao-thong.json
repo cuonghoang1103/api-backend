@@ -87,7 +87,7 @@
     {"chu":"刹车","doc":"shāchē","nghia":"phanh xe","loai":"v","cap":"HSK6","nhom":"Lái xe & luật giao thông","viDu":"前面有人，快刹车！","viDuNghia":"Có người phía trước, phanh ngay!","anh":"ai-tu-phanh-xe-e3ff"},
     {"chu":"驾驶","doc":"jià shǐ","nghia":"điều khiển phương tiện","loai":"v","cap":"HSK5","nhom":"Lái xe & luật giao thông","viDu":"他已经学会驾驶汽车了。","viDuNghia":"Anh ấy đã học được cách lái ô tô rồi."},
     {"chu":"行驶","doc":"xíngshǐ","nghia":"chạy, lưu thông","loai":"v","cap":"HSK5","nhom":"Lái xe & luật giao thông","viDu":"这条路上晚上不允许大卡车行驶。","viDuNghia":"Trên con đường này không cho phép xe tải lớn lưu thông vào buổi tối."},
-    {"chu":"倒车","doc":"dǎochē","nghia":"lùi xe","loai":"v","cap":"HSK4","nhom":"Lái xe & luật giao thông","viDu":"倒车的时候要小心后面。","viDuNghia":"Khi lùi xe cần cẩn thận phía sau.","anh":"ai-tu-lui-xe-fef9"},
+    {"chu":"倒车","doc":"dàochē","nghia":"lùi xe","loai":"v","cap":"HSK4","nhom":"Lái xe & luật giao thông","viDu":"倒车的时候要小心后面。","viDuNghia":"Khi lùi xe cần cẩn thận phía sau.","anh":"ai-tu-lui-xe-fef9"},
     {"chu":"掉头","doc":"diào tóu","nghia":"quay đầu xe","loai":"v","cap":"HSK6","nhom":"Lái xe & luật giao thông","viDu":"前面不能左转，只能在前面掉头。","viDuNghia":"Ở phía trước không thể rẽ trái, chỉ có thể quay đầu ở phía trước."},
     {"chu":"变道","doc":"biàn dào","nghia":"chuyển làn","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Lái xe & luật giao thông","viDu":"请提前变道，否则会错过出口。","viDuNghia":"Xin hãy chuyển làn sớm, nếu không sẽ lỡ lối ra."},
     {"chu":"超车","doc":"chāochē","nghia":"vượt xe","loai":"v","cap":"HSK6","nhom":"Lái xe & luật giao thông","viDu":"请不要在隧道里超车，很危险。","viDuNghia":"Xin đừng vượt xe trong đường hầm, rất nguy hiểm.","anh":"ai-tu-vuot-xe-21cc"},

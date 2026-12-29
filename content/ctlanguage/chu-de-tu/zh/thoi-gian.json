@@ -84,7 +84,7 @@
     {"chu":"先","doc":"xiān","nghia":"trước tiên","loai":"adv","cap":"HSK1","nhom":"Khoảng & trình tự thời gian","viDu":"你先走，我马上来。","viDuNghia":"Cậu đi trước đi, tôi sẽ đến ngay."},
     {"chu":"然后","doc":"ránhòu","nghia":"sau đó","loai":"conj","cap":"HSK2","nhom":"Khoảng & trình tự thời gian","viDu":"我先洗手，然后吃饭。","viDuNghia":"Tôi rửa tay trước, sau đó ăn cơm.","anh":"ai-tu-sau-do-bb1f"},
     {"chu":"马上","doc":"mǎshàng","nghia":"ngay; sắp","loai":"adv","cap":"HSK1","nhom":"Khoảng & trình tự thời gian","viDu":"我马上就来。","viDuNghia":"Tôi đến ngay đây."},
-    {"chu":"立刻","doc":"lìkè","nghia":"ngay lập tức","loai":"adv","cap":"HSK3","nhom":"Khoảng & trình tự thời gian","viDu":"你立刻来这里。","viDuNghia":"Bạn lập tức đến đây đi."},
+    {"chu":"立刻","doc":"lìkè","nghia":"ngay lập tức","loai":"adv","cap":"HSK3","nhom":"Khoảng & trình tự thời gian","viDu":"你立刻来这里。","viDuNghia":"Bạn đến đây ngay đi."},
     {"chu":"已经","doc":"yǐjīng","nghia":"đã","loai":"adv","cap":"HSK2","nhom":"Khoảng & trình tự thời gian","viDu":"现在已经八点了。","viDuNghia":"Bây giờ đã tám giờ rồi."},
     {"chu":"首先","doc":"shǒuxiān","nghia":"trước hết","loai":"adv","cap":"HSK3","nhom":"Khoảng & trình tự thời gian","viDu":"首先，请大家介绍一下自己。","viDuNghia":"Trước hết, mời mọi người tự giới thiệu một chút."},
     {"chu":"接着","doc":"jiēzhe","nghia":"tiếp theo","loai":"adv","cap":"HSK2","nhom":"Khoảng & trình tự thời gian","viDu":"吃完饭，接着去散步。","viDuNghia":"Ăn xong rồi đi dạo tiếp.","anh":"ai-tu-tiep-theo-b302"},
@@ -93,7 +93,7 @@
     {"chu":"之后","doc":"zhīhòu","nghia":"sau đó","loai":"n","cap":"HSK4","nhom":"Khoảng & trình tự thời gian","viDu":"下课之后给我打电话。","viDuNghia":"Sau giờ học gọi điện cho tôi.","anh":"ai-tu-sau-do-bb1f"},
     {"chu":"同时","doc":"tóngshí","nghia":"cùng lúc","loai":"adv","cap":"HSK2","nhom":"Khoảng & trình tự thời gian","viDu":"我们同时到了学校。","viDuNghia":"Chúng tôi đến trường cùng lúc."},
     {"chu":"期间","doc":"qījiān","nghia":"trong khoảng thời gian","loai":"n","cap":"HSK4","nhom":"Khoảng & trình tự thời gian","viDu":"学习期间，他每天都很努力。","viDuNghia":"Trong thời gian học tập, anh ấy mỗi ngày đều rất nỗ lực."},
-    {"chu":"之间","doc":"zhījiān","nghia":"ở giữa; trong khoảng","loai":"n","cap":"HSK4","nhom":"Khoảng & trình tự thời gian","viDu":"三点到四点之间有空。","viDuNghia":"Từ ba đến bốn giờ tôi rảnh.","anh":"ai-tu-o-giua-9bdc"},
+    {"chu":"之间","doc":"zhījiān","nghia":"ở giữa; trong khoảng","loai":"n","cap":"HSK4","nhom":"Khoảng & trình tự thời gian","viDu":"三点到四点之间有空。","viDuNghia":"Từ ba giờ đến bốn giờ tôi rảnh.","anh":"ai-tu-o-giua-9bdc"},
     {"chu":"开始","doc":"kāishǐ","nghia":"bắt đầu","loai":"v","cap":"HSK3","nhom":"Khoảng & trình tự thời gian","viDu":"电影下午三点开始。","viDuNghia":"Bộ phim bắt đầu lúc ba giờ chiều.","anh":"ai-tu-bat-dau-f2ef"},
     {"chu":"结束","doc":"jiéshù","nghia":"kết thúc","loai":"v","cap":"HSK3","nhom":"Khoảng & trình tự thời gian"}
   ]}

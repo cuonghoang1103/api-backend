@@ -39,7 +39,7 @@
     {"chu":"身内","doc":"みうち","nghia":"người thân","loai":"n","cap":"N1","capUoc":true,"nhom":"Ông bà & họ hàng","viDu":"身内に不幸がありました。","viDuDoc":"みうちにふこうがありました。","viDuNghia":"Trong gia đình có chuyện không may.","anh":"ai-tu-nguoi-than-f372"},
     {"chu":"夫","doc":"おっと","nghia":"chồng mình","loai":"n","cap":"N5","nhom":"Vợ chồng & con cái","viDu":"夫は今出張中です。","viDuDoc":"おっとはいましゅっちょうちゅうです。","viDuNghia":"Chồng tôi hiện đang đi công tác.","anh":"ai-tu-chong-minh-ec31"},
     {"chu":"妻","doc":"つま","nghia":"vợ mình","loai":"n","cap":"N4","nhom":"Vợ chồng & con cái","viDu":"妻は料理が上手です。","viDuDoc":"つまはりょうりがじょうずです。","viDuNghia":"Vợ tôi nấu ăn ngon lắm.","anh":"ai-tu-vo-minh-f877"},
-    {"chu":"夫婦","doc":"ふうふ","nghia":"vợ chồng","loai":"n","cap":"N3","nhom":"Vợ chồng & con cái","viDu":"夫婦で旅行に行きました。","viDuDoc":"ふうふでりょこうにいきました。","viDuNghia":"Tôi đã đi du lịch cùng vợ/chồng.","anh":"ai-tu-vo-chong-c5ec"},
+    {"chu":"夫婦","doc":"ふうふ","nghia":"vợ chồng","loai":"n","cap":"N3","nhom":"Vợ chồng & con cái","viDu":"夫婦で旅行に行きました。","viDuDoc":"ふうふでりょこうにいきました。","viDuNghia":"Hai vợ chồng tôi đã đi du lịch.","anh":"ai-tu-vo-chong-c5ec"},
     {"chu":"奥さん","doc":"おくさん","nghia":"vợ của người khác","loai":"n","cap":"N5","nhom":"Vợ chồng & con cái","viDu":"彼の奥さんは日本人ですか。","viDuDoc":"かれのおくさんはにほんじんですか。","viDuNghia":"Vợ của anh ấy có phải là người Nhật không?","anh":"ai-tu-vo-cua-nguoi-khac-3b24"},
     {"chu":"ご主人","doc":"ごしゅじん","nghia":"chồng của người khác","loai":"n","cap":"N5","nhom":"Vợ chồng & con cái","viDu":"ご主人はどちらにお勤めですか。","viDuDoc":"ごしゅじんはどちらにおつとめですか。","viDuNghia":"Chồng chị làm việc ở đâu ạ?","anh":"ai-tu-chong-cua-nguoi-khac-432a"},
     {"chu":"子ども","doc":"こども","nghia":"con cái","loai":"n","cap":"N4","capUoc":true,"nhom":"Vợ chồng & con cái","viDu":"子どもは公園で遊んでいます。","viDuDoc":"こどもはこうえんであそんでいます。","viDuNghia":"Trẻ em đang chơi ở công viên.","anh":"child"},
@@ -89,5 +89,5 @@
     {"chu":"喧嘩する","doc":"けんかする","nghia":"cãi nhau","loai":"v","cap":"N3","capUoc":true,"nhom":"Sinh hoạt gia đình","viDu":"友達と喧嘩して、もう口をきいていない。","viDuDoc":"ともだちとけんかして、もうくちをきいていない。","viDuNghia":"Tôi cãi nhau với bạn và giờ không nói chuyện với nhau nữa.","anh":"ai-tu-cai-nhau-07e7"},
     {"chu":"相談","doc":"そうだん","nghia":"việc bàn bạc, xin ý kiến","loai":"n","cap":"N5","nhom":"Sinh hoạt gia đình","viDu":"友達にそうだんした。","viDuDoc":"ともだちにそうだんした。","viDuNghia":"Tôi đã hỏi ý kiến bạn.","anh":"ai-tu-viec-ban-bac-xin-y-kien-17c1"},
     {"chu":"連絡","doc":"れんらく","nghia":"việc liên lạc","loai":"n","cap":"N5","nhom":"Sinh hoạt gia đình","viDu":"ともだちに 電話を かけて 連絡します。","viDuDoc":"ともだちに でんわを かけて れんらくします。","viDuNghia":"Tôi gọi điện cho bạn để liên lạc.","anh":"ai-tu-viec-lien-lac-4a00"},
-    {"chu":"思い出","doc":"おもいで","nghia":"kỷ niệm","loai":"n","cap":"N3","nhom":"Sinh hoạt gia đình","viDu":"家族との思い出が一番大切です。","viDuDoc":"かぞくとのおもいでがいちばんたいせつです。","viDuNghia":"Những kỷ niệm cùng gia đình là quan trọng nhất."}
+    {"chu":"思い出","doc":"おもいで","nghia":"kỷ niệm","loai":"n","cap":"N3","nhom":"Sinh hoạt gia đình","viDu":"家族との思い出が一番大切です。","viDuDoc":"かぞくとのおもいでがいちばんたいせつです。","viDuNghia":"Kỷ niệm với gia đình là điều quý giá nhất."}
   ]}

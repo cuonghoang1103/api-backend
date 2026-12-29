@@ -67,7 +67,7 @@
     {"chu":"雪","doc":"xuě","nghia":"tuyết","loai":"n","cap":"HSK2","nhom":"Bầu trời","viDu":"孩子们在雪里玩儿。","viDuNghia":"Bọn trẻ chơi trong tuyết.","anh":"snowflake"},
     {"chu":"晴天","doc":"qíng tiān","nghia":"trời nắng","loai":"n","cap":"HSK2","nhom":"Bầu trời","viDu":"明天是晴天，我们去公园吧。","viDuNghia":"Ngày mai trời nắng, chúng ta đi công viên nhé.","anh":"sun"},
     {"chu":"阴天","doc":"yīn tiān","nghia":"trời âm u","loai":"n","cap":"HSK2","nhom":"Bầu trời","viDu":"今天是阴天，可能会下雨。","viDuNghia":"Hôm nay trời âm u, có thể sẽ mưa.","anh":"cloud"},
-    {"chu":"阳光","doc":"yáng guāng","nghia":"ánh nắng","loai":"n","cap":"HSK3","nhom":"Bầu trời","viDu":"今天阳光很好。","viDuNghia":"Ánh nắng hôm nay rất tốt.","anh":"sun"},
+    {"chu":"阳光","doc":"yáng guāng","nghia":"ánh nắng","loai":"n","cap":"HSK3","nhom":"Bầu trời","viDu":"今天阳光很好。","viDuNghia":"Hôm nay nắng đẹp.","anh":"sun"},
     {"chu":"雾","doc":"wù","nghia":"sương mù","loai":"n","cap":"HSK6","nhom":"Bầu trời","viDu":"今天早上雾很大，看不清远处的路。","viDuNghia":"Sáng nay sương mù rất dày, không nhìn rõ con đường ở xa.","anh":"fog"},
     {"chu":"彩虹","doc":"cǎi hóng","nghia":"cầu vồng","loai":"n","cap":"HSK6","nhom":"Bầu trời","viDu":"雨停以后，天空中出现了一道彩虹。","viDuNghia":"Sau khi mưa tạnh, một chiếc cầu vồng xuất hiện trên bầu trời.","anh":"rainbow"},
     {"chu":"闪电","doc":"shǎndiàn","nghia":"tia chớp","loai":"n","cap":"HSK4","nhom":"Bầu trời","viDu":"刚才天空中出现了一道闪电。","viDuNghia":"Vừa rồi trên bầu trời xuất hiện một tia chớp.","anh":"cloud-with-lightning"},

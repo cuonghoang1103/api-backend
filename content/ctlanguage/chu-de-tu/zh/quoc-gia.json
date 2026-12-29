@@ -44,7 +44,7 @@
     {"chu":"法国人","doc":"Fǎguó rén","nghia":"người Pháp","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Quốc tịch & ngôn ngữ"},
     {"chu":"国籍","doc":"guójí","nghia":"quốc tịch","loai":"n","cap":"HSK5","nhom":"Quốc tịch & ngôn ngữ","viDu":"请填写你的国籍。","viDuNghia":"Vui lòng điền quốc tịch của bạn.","anh":"ai-tu-quoc-tich-5ed0"},
     {"chu":"母语","doc":"mǔyǔ","nghia":"tiếng mẹ đẻ","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Quốc tịch & ngôn ngữ","viDu":"越南语是我的母语。","viDuNghia":"Tiếng Việt là tiếng mẹ đẻ của tôi."},
-    {"chu":"城市","doc":"chéngshì","nghia":"thành phố","loai":"n","cap":"HSK3","nhom":"Thành phố","viDu":"河内是越南的首都城市。","viDuNghia":"Hà Nội là thành phố thủ đô của Việt Nam.","anh":"cityscape"},
+    {"chu":"城市","doc":"chéngshì","nghia":"thành phố","loai":"n","cap":"HSK3","nhom":"Thành phố","viDu":"河内是一个很大的城市。","viDuNghia":"Hà Nội là một thành phố rất lớn.","anh":"cityscape"},
     {"chu":"北京","doc":"Běijīng","nghia":"Bắc Kinh","loai":"name","cap":"HSK1","nhom":"Thành phố","viDu":"北京是中国的首都。","viDuNghia":"Bắc Kinh là thủ đô của Trung Quốc.","anh":"ai-tu-bac-kinh-e390"},
     {"chu":"上海","doc":"Shànghǎi","nghia":"Thượng Hải","loai":"name","cap":"HSK1","capUoc":true,"nhom":"Thành phố","viDu":"上海是一个很大的城市。","viDuNghia":"Thượng Hải là một thành phố rất lớn."},
     {"chu":"广州","doc":"Guǎngzhōu","nghia":"Quảng Châu","loai":"name","cap":"HSK3","capUoc":true,"nhom":"Thành phố","viDu":"她在广州工作。","viDuNghia":"Cô ấy làm việc ở Quảng Châu."},

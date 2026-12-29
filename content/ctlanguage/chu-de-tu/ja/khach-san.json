@@ -59,7 +59,7 @@
     {"chu":"夕食","doc":"ゆうしょく","nghia":"bữa tối","loai":"n","cap":"N3","capUoc":true,"nhom":"Dịch vụ","viDu":"今夜、夕食を一緒にいかがですか。","viDuDoc":"こんや、ゆうしょくをいっしょにいかがですか。","viDuNghia":"Tối nay, bạn có muốn ăn tối cùng nhau không?","anh":"ai-tu-bua-toi-b757"},
     {"chu":"レストラン","doc":"レストラン","nghia":"nhà hàng","loai":"n","cap":"N5","nhom":"Dịch vụ","viDu":"レストランで ばんごはんを たべます。","viDuDoc":"レストランで ばんごはんを たべます。","viDuNghia":"Tôi ăn tối ở nhà hàng.","anh":"fork-and-knife-with-plate"},
     {"chu":"ルームサービス","doc":"ルームサービス","nghia":"dịch vụ phòng","loai":"n","cap":"N3","capUoc":true,"nhom":"Dịch vụ","viDu":"ルームサービスを頼めますか。","viDuDoc":"ルームサービスをたのめますか。","viDuNghia":"Tôi gọi dịch vụ phòng được không?","anh":"bellhop-bell"},
-    {"chu":"無料","doc":"むりょう","nghia":"miễn phí","loai":"n","cap":"N3","nhom":"Dịch vụ","viDu":"Wi-Fiは無料です。","viDuDoc":"Wi-Fiはむりょうです。","viDuNghia":"Mạng không dây miễn phí.","anh":"ai-tu-mien-phi-ce7d"},
+    {"chu":"無料","doc":"むりょう","nghia":"miễn phí","loai":"n","cap":"N3","nhom":"Dịch vụ","viDu":"Wi-Fiは無料です。","viDuDoc":"Wi-Fiはむりょうです。","viDuNghia":"Wi-Fi miễn phí.","anh":"ai-tu-mien-phi-ce7d"},
     {"chu":"有料","doc":"ゆうりょう","nghia":"có tính phí","loai":"n","cap":"N2","nhom":"Dịch vụ","viDu":"この袋は有料です。","viDuDoc":"このふくろはゆうりょうです。","viDuNghia":"Cái túi này là có phí."},
     {"chu":"ロビー","doc":"ロビー","nghia":"sảnh khách sạn","loai":"n","cap":"N3","nhom":"Dịch vụ","anh":"ai-tu-sanh-khach-san-6405"},
     {"chu":"ランドリー","doc":"ランドリー","nghia":"dịch vụ giặt đồ","loai":"n","cap":"N3","capUoc":true,"nhom":"Dịch vụ"},

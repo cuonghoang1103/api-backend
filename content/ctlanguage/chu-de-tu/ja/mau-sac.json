@@ -40,7 +40,7 @@
     {"chu":"形","doc":"かたち","nghia":"hình dạng","loai":"n","cap":"N5","nhom":"Hình dạng","viDu":"この形は丸いです。","viDuDoc":"このかたちはまるいです。","viDuNghia":"Hình dạng này tròn.","anh":"ai-tu-hinh-dang-d8b8"},
     {"chu":"丸","doc":"まる","nghia":"hình tròn","loai":"n","cap":"N3","nhom":"Hình dạng","viDu":"この形は丸です。","viDuDoc":"このかたちはまるです。","viDuNghia":"Hình dạng này là hình tròn.","anh":"black-circle"},
     {"chu":"三角","doc":"さんかく","nghia":"hình tam giác","loai":"n","cap":"N2","nhom":"Hình dạng","viDu":"三角の絵を描きました。","viDuDoc":"さんかくのえをかきました。","viDuNghia":"Tôi đã vẽ hình tam giác.","anh":"red-triangle"},
-    {"chu":"四角","doc":"しかく","nghia":"hình vuông; hình tứ giác","loai":"n","cap":"N3","nhom":"Hình dạng","viDu":"四角いテーブルが欲しい。","viDuDoc":"しかくいテーブルがほしい。","viDuNghia":"Tôi muốn có cái bàn hình vuông.","anh":"black-large-square"},
+    {"chu":"四角","doc":"しかく","nghia":"hình vuông; hình tứ giác","loai":"n","cap":"N3","nhom":"Hình dạng","viDu":"紙を四角に切ってください。","viDuDoc":"かみをしかくにきってください。","viDuNghia":"Hãy cắt giấy thành hình vuông.","anh":"black-large-square"},
     {"chu":"丸い","doc":"まるい","nghia":"tròn","loai":"adj","cap":"N4","nhom":"Hình dạng","viDu":"このテーブルは丸いです。","viDuDoc":"このテーブルはまるいです。","viDuNghia":"Cái bàn này tròn.","anh":"black-circle"},
     {"chu":"四角い","doc":"しかくい","nghia":"vuông; có bốn góc","loai":"adj","cap":"N2","nhom":"Hình dạng","viDu":"四角い箱を使ってください。","viDuDoc":"しかくいはこをつかってください。","viDuNghia":"Hãy dùng cái hộp vuông.","anh":"black-large-square"},
     {"chu":"ハート","doc":"ハート","nghia":"hình trái tim","loai":"n","cap":"N5","capUoc":true,"nhom":"Hình dạng","viDu":"彼女はハート型の切手を集めている。","viDuDoc":"かのじょはハートがたのきってをあつめている。","viDuNghia":"Cô ấy đang sưu tập tem hình trái tim.","anh":"red-heart"},

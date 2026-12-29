@@ -53,7 +53,7 @@
     {"chu":"入口","doc":"いりぐち","nghia":"lối vào","loai":"n","cap":"N5","nhom":"Chỉ đường","viDu":"入口はどこですか。","viDuDoc":"いりぐちはどこですか。","viDuNghia":"Cửa vào ở đâu vậy?","anh":"ai-tu-loi-vao-704f"},
     {"chu":"次","doc":"つぎ","nghia":"tiếp theo","loai":"n","cap":"N5","nhom":"Chỉ đường","viDu":"次の角を左に曲がってください。","viDuDoc":"つぎのかどをひだりにまがってください。","viDuNghia":"Xin hãy rẽ trái ở góc tiếp theo.","anh":"ai-tu-tiep-theo-b302"},
     {"chu":"先","doc":"さき","nghia":"phía trước","loai":"n","cap":"N5","nhom":"Chỉ đường","viDu":"コンビニはこの先にあります。","viDuDoc":"コンビニはこのさきにあります。","viDuNghia":"Cửa hàng tiện lợi ở phía trước chỗ này."},
-    {"chu":"ずっと","doc":"ずっと","nghia":"cứ, liên tục","loai":"adv","cap":"N3","nhom":"Chỉ đường","viDu":"駅はもっとずっと先です。","viDuDoc":"えきはもっとずっとさきです。","viDuNghia":"Nhà ga ở xa hơn nhiều phía trước."},
+    {"chu":"ずっと","doc":"ずっと","nghia":"cứ, liên tục","loai":"adv","cap":"N3","nhom":"Chỉ đường","viDu":"この道をずっとまっすぐ行ってください。","viDuDoc":"このみちをずっとまっすぐいってください。","viDuNghia":"Cứ đi thẳng mãi theo con đường này."},
     {"chu":"メートル","doc":"メートル","nghia":"mét","loai":"mw","cap":"N5","nhom":"Chỉ đường","viDu":"ここから交差点まで百メートルです。","viDuDoc":"ここからこうさてんまでひゃくメートルです。","viDuNghia":"Từ đây đến ngã tư là 100 mét.","anh":"ai-tu-met-efa1"},
     {"chu":"地図","doc":"ちず","nghia":"bản đồ","loai":"n","cap":"N5","nhom":"Chỉ đường","viDu":"地図を見ながら歩きました。","viDuDoc":"ちずをみながらあるきました。","viDuNghia":"Tôi vừa xem bản đồ vừa đi bộ.","anh":"world-map"},
     {"chu":"横断歩道","doc":"おうだんほどう","nghia":"vạch qua đường","loai":"n","cap":"N3","capUoc":true,"nhom":"Chỉ đường","viDu":"横断歩道を渡りましょう。","viDuDoc":"おうだんほどうをわたりましょう。","viDuNghia":"Hãy băng qua đường ở vạch dành cho người đi bộ.","anh":"ai-tu-vach-qua-duong-7b86"},

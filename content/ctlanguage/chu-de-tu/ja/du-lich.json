@@ -65,7 +65,7 @@
     {"chu":"文化","doc":"ぶんか","nghia":"văn hóa","loai":"n","cap":"N3","nhom":"Trải nghiệm","anh":"ai-tu-van-hoa-6881"},
     {"chu":"両替","doc":"りょうがえ","nghia":"việc đổi tiền","loai":"n","cap":"N3","nhom":"Trải nghiệm","viDu":"両替所は到着ロビーにあります。","viDuDoc":"りょうがえじょはとうちゃくロビーにあります。","viDuNghia":"Quầy đổi tiền ở sảnh đến.","anh":"currency-exchange"},
     {"chu":"自由行動","doc":"じゆうこうどう","nghia":"thời gian tự do","loai":"n","nhom":"Trải nghiệm","viDu":"午後は自由行動です。五時にホテルに戻ってください。","viDuDoc":"ごごはじゆうこうどうです。ごじにホテルにもどってください。","viDuNghia":"Buổi chiều tự do. 5 giờ quay về khách sạn."},
-    {"chu":"ハイキング","doc":"ハイキング","nghia":"đi bộ đường dài","loai":"n","cap":"N3","nhom":"Trải nghiệm","viDu":"あの高原でハイキングをします。","viDuDoc":"あのこうげんでハイキングをします。","viDuNghia":"Tôi đi dạo ở cao nguyên kia.","anh":"hiking-boot"},
+    {"chu":"ハイキング","doc":"ハイキング","nghia":"đi bộ đường dài","loai":"n","cap":"N3","nhom":"Trải nghiệm","viDu":"あの高原でハイキングをします。","viDuDoc":"あのこうげんでハイキングをします。","viDuNghia":"Tôi đi bộ đường dài ở cao nguyên kia.","anh":"hiking-boot"},
     {"chu":"泊まる","doc":"とまる","nghia":"nghỉ lại qua đêm","loai":"v","cap":"N5","nhom":"Trải nghiệm","viDu":"友達の家に一晩泊まりました。","viDuDoc":"ともだちのいえにひとばんとまりました。","viDuNghia":"Tôi đã ngủ lại nhà bạn một đêm."},
     {"chu":"一泊","doc":"いっぱく","nghia":"một đêm lưu trú","loai":"n","cap":"N2","capUoc":true,"nhom":"Trải nghiệm","viDu":"京都で一泊しました。","viDuDoc":"きょうとでいっぱくしました。","viDuNghia":"Tôi đã ở lại ở Kyoto một đêm."},
     {"chu":"チェックイン","doc":"チェックイン","nghia":"việc nhận phòng","loai":"n","cap":"N4","capUoc":true,"nhom":"Trải nghiệm","viDu":"午後三時にチェックインします。","viDuDoc":"ごごさんじにチェックインします。","viDuNghia":"Tôi sẽ nhận phòng lúc 3 giờ chiều."},

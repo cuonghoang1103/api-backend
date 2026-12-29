@@ -69,7 +69,7 @@
     {"chu":"换钱","doc":"huàn qián","nghia":"đổi tiền","loai":"v","cap":"HSK2","capUoc":true,"nhom":"Tiền & tỉ giá","viDu":"我想换一点儿人民币。","viDuNghia":"Tôi muốn đổi một ít nhân dân tệ.","anh":"currency-exchange"},
     {"chu":"兑换","doc":"duì huàn","nghia":"đổi ngoại tệ","loai":"v","cap":"HSK6","nhom":"Tiền & tỉ giá","viDu":"我想兑换一些人民币。","viDuNghia":"Tôi muốn đổi một ít nhân dân tệ.","anh":"currency-exchange"},
     {"chu":"汇率","doc":"huì lǜ","nghia":"tỉ giá hối đoái","loai":"n","cap":"HSK4","nhom":"Tiền & tỉ giá","viDu":"今天人民币对美元的汇率是多少？","viDuNghia":"Hôm nay tỷ giá giữa nhân dân tệ và đô la Mỹ là bao nhiêu?"},
-    {"chu":"外汇","doc":"wàihuì","nghia":"ngoại tệ","loai":"n","cap":"HSK4","nhom":"Tiền & tỉ giá","viDu":"银行的外汇储备最近增加了。","viDuNghia":"Dự trữ ngoại hối của ngân hàng gần đây tăng lên.","anh":"ai-tu-ngoai-te-12c3"},
+    {"chu":"外汇","doc":"wàihuì","nghia":"ngoại tệ","loai":"n","cap":"HSK4","nhom":"Tiền & tỉ giá","viDu":"去银行可以换外汇。","viDuNghia":"Đến ngân hàng có thể đổi ngoại tệ.","anh":"ai-tu-ngoai-te-12c3"},
     {"chu":"买","doc":"mǎi","nghia":"mua","loai":"v","cap":"HSK1","nhom":"Chi tiêu cá nhân","viDu":"我想买一件衣服。","viDuNghia":"Tôi muốn mua một chiếc áo.","anh":"ai-tu-mua-c29d"},
     {"chu":"付钱","doc":"fù qián","nghia":"trả tiền","loai":"v","cap":"HSK2","capUoc":true,"nhom":"Chi tiêu cá nhân","viDu":"我用手机付钱。","viDuNghia":"Tôi dùng điện thoại trả tiền.","anh":"ai-tu-tra-tien-3193"},
     {"chu":"花钱","doc":"huā qián","nghia":"tiêu tiền","loai":"v","cap":"HSK3","capUoc":true,"nhom":"Chi tiêu cá nhân","viDu":"买东西的时候不要花太多钱。","viDuNghia":"Khi mua đồ đừng tiêu quá nhiều tiền.","anh":"ai-tu-tieu-tien-8e2e"},

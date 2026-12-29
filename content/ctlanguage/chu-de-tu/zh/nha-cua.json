@@ -87,5 +87,5 @@
     {"chu":"搬出去","doc":"bānchūqù","nghia":"dọn ra ngoài","loai":"v","cap":"HSK3","capUoc":true,"nhom":"Thuê nhà & chuyển nhà","viDu":"我们下个月搬出去。","viDuNghia":"Tháng sau chúng tôi dọn ra."},
     {"chu":"退租","doc":"tuìzū","nghia":"trả nhà thuê","loai":"v","cap":"HSK5","capUoc":true,"nhom":"Thuê nhà & chuyển nhà"},
     {"chu":"钥匙","doc":"yàoshi","nghia":"chìa khóa","loai":"n","cap":"HSK6","nhom":"Thuê nhà & chuyển nhà","viDu":"这是我的钥匙。","viDuNghia":"Đây là chìa khóa của tôi.","anh":"key"},
-    {"chu":"箱子","doc":"xiāngzi","nghia":"thùng đồ","loai":"n","cap":"HSK4","nhom":"Thuê nhà & chuyển nhà","viDu":"这个箱子太重了。","viDuNghia":"Cái vali này nặng quá.","anh":"package"}
+    {"chu":"箱子","doc":"xiāngzi","nghia":"thùng đồ","loai":"n","cap":"HSK4","nhom":"Thuê nhà & chuyển nhà","viDu":"这个箱子太重了。","viDuNghia":"Cái thùng này nặng quá.","anh":"package"}
   ]}

@@ -24,7 +24,7 @@
     {"chu":"云","doc":"yún","nghia":"mây","loai":"n","cap":"HSK2","nhom":"Nắng, mưa & gió","viDu":"天上有很多白云。","viDuNghia":"Trên trời có nhiều mây trắng.","anh":"cloud"},
     {"chu":"多云","doc":"duō yún","nghia":"trời nhiều mây","loai":"adj","cap":"HSK2","nhom":"Nắng, mưa & gió","viDu":"今天天气多云。","viDuNghia":"Hôm nay trời nhiều mây.","anh":"sun-behind-cloud"},
     {"chu":"阴天","doc":"yīn tiān","nghia":"trời âm u","loai":"n","cap":"HSK2","nhom":"Nắng, mưa & gió","viDu":"今天是阴天，可能会下雨。","viDuNghia":"Hôm nay trời âm u, có thể sẽ mưa.","anh":"cloud"},
-    {"chu":"阳光","doc":"yáng guāng","nghia":"ánh nắng","loai":"n","cap":"HSK3","nhom":"Nắng, mưa & gió","viDu":"今天阳光很好。","viDuNghia":"Ánh nắng hôm nay rất tốt.","anh":"sun"},
+    {"chu":"阳光","doc":"yáng guāng","nghia":"ánh nắng","loai":"n","cap":"HSK3","nhom":"Nắng, mưa & gió","viDu":"今天阳光很好。","viDuNghia":"Hôm nay nắng đẹp.","anh":"sun"},
     {"chu":"雨伞","doc":"yǔsǎn","nghia":"ô, dù","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Nắng, mưa & gió","viDu":"出门别忘了带雨伞。","viDuNghia":"Ra ngoài đừng quên mang ô.","anh":"umbrella"},
     {"chu":"雨天","doc":"yǔtiān","nghia":"ngày mưa","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Nắng, mưa & gió","viDu":"雨天开车要小心。","viDuNghia":"Ngày mưa lái xe phải cẩn thận.","anh":"umbrella-with-rain-drops"},
     {"chu":"雪天","doc":"xuětiān","nghia":"ngày có tuyết","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Nắng, mưa & gió","viDu":"北方冬天经常出现雪天。","viDuNghia":"Miền Bắc vào mùa đông thường xuất hiện những ngày tuyết.","anh":"cloud-with-snow"},

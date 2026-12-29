@@ -15,9 +15,9 @@ export const GIONG_MAC_DINH: GiongRobot = 'nana';
 export const docGiong = (x: unknown): GiongRobot => ((CAC_GIONG as readonly unknown[]).includes(x) ? (x as GiongRobot) : GIONG_MAC_DINH);
 export const AM_MAC_DINH = 0.7;
 
-/** Giọng này có thu câu nói bằng tiếng gì; null là chưa thu, chỉ kêu cảm thán, không mượn giọng khác nói hộ. Lời tiếng Trung đang chờ thu: scripts/giong-cuongmini/song-zh.json. */
-export type TiengCau = 'ja' | 'vi' | 'en';
-export const TIENG_CAU: Record<GiongRobot, TiengCau | null> = { nana: 'ja', viet: 'vi', mochi: 'en', trung: null, 'trung-robot': null };
+/** Giọng này có thu câu nói bằng tiếng gì; null là chưa thu, chỉ kêu cảm thán, không mượn giọng khác nói hộ. Lời tiếng Trung: scripts/giong-cuongmini/song-zh.json; bản chất robot chỉ có tiếng cảm thán. */
+export type TiengCau = 'ja' | 'vi' | 'en' | 'zh';
+export const TIENG_CAU: Record<GiongRobot, TiengCau | null> = { nana: 'ja', viet: 'vi', mochi: 'en', trung: 'zh', 'trung-robot': null };
 /** Giọng gốc của CuongMini ở mỗi thứ tiếng: câu ở sảnh ngoại ngữ, và mọi lời nó nói trong trang học của tiếng ấy. */
 export const GIONG_SANH = { en: 'mochi', ja: 'nana', zh: 'trung' } as const satisfies Record<string, GiongRobot>;
 /**

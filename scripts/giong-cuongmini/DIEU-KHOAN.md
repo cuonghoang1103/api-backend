@@ -32,5 +32,6 @@ Làm từ giọng của chính chủ web, đọc bằng F5-TTS. Không nhân b�
 Cách tạo: `cam-than-viet.py` thu câu ngắn trong câu dài rồi cắt, `cam-than-viet-chat.py` kiểu a.
 
 ## Bảng chào mỗi ngày của khoá ngoại ngữ (29/12/2026)
-69 câu mỗi tiếng (tiếng Nhật đã có, tiếng Anh và Trung đang thu: `DA_THU` ở `chaoCau.ts`), ở `frontend/public/sounds/cuongmini/chao-khoa/<ja|en|zh>/`: Nana, Mochi, zf_038. Chữ ở `sach-hoc/chaoCau.ts`; `npx tsx scripts/giong-cuongmini/chao-khoa.ts <thư mục>` xuất danh sách cho xưởng giọng (`./noi <tiếng> <tệp> --tung-cau`), cách đọc tiếng Nhật ở `chao-khoa-kana.ts`. Thu xong thì chạy lại với `--ghi` để cập nhật `chao-khoa.json`. Nén -17 LUFS, một kênh 32 kHz, 40 kbps.
-Dòng ghi nguồn có ngay trên bảng (Nhật, Trung). 86 câu phản ứng tiếng Trung chờ thu, sẽ ở `song/zh/`: lời ở `song-zh.json`, đánh số trùng `phanUng/loi.json`.
+69 câu mỗi tiếng (đủ ba tiếng, bật ở `DA_THU` trong `chaoCau.ts`), ở `frontend/public/sounds/cuongmini/chao-khoa/<ja|en|zh>/`: Nana, Mochi, zf_038. Chữ ở `sach-hoc/chaoCau.ts`; `npx tsx scripts/giong-cuongmini/chao-khoa.ts <thư mục>` xuất danh sách cho xưởng giọng (`./noi <tiếng> <tệp> --tung-cau`), cách đọc tiếng Nhật ở `chao-khoa-kana.ts`. Thu xong thì chạy lại với `--ghi` để cập nhật `chao-khoa.json`. Nén -17 LUFS, một kênh 32 kHz, 40 kbps.
+Dòng ghi nguồn có ngay trên bảng (Nhật, Trung). 86 câu phản ứng tiếng Trung ở `song/zh/`: lời ở `song-zh.json`, đánh số trùng `phanUng/loi.json`.
+Câu Trung nào máy đo thanh điệu không qua sau ba vòng thì đổi lời: tránh 今天再…, câu kết bằng 真棒, hai thanh 3 liền nhau, 啦 và 哦 ở cuối.

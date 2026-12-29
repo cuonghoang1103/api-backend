@@ -36,7 +36,7 @@ export default function CaiDatTieng({ dau, giua, cuoi }: { /** hàng đầu tiê
           </div>); })}
         <div className="cm-giong-dong" data-chon={!bat || undefined}><label><input type="radio" name="cm-giong" checked={!bat} onChange={() => chon(null)} data-im /><span className="cm-giong-dau" aria-hidden>{!bat && <Check size={14} />}</span><span><b>{tr('Không tiếng', 'No sound')}</b><small>{tr('Chỉ diễn, không kêu', 'Moves only, no sound')}</small></span></label><VolumeX size={16} aria-hidden className="cm-giong-im" /></div>
       </fieldset>
-      <p className="cm-nguon">{tr('Giọng bạn chọn dùng ở mọi trang. Riêng trong khoá ngoại ngữ, CuongMini nói đúng thứ tiếng bạn đang học. Giọng tiếng Trung chưa thu câu dài nên chỉ kêu cảm thán.', 'The voice you pick is used on every page. Inside a language course, CuongMini speaks the language you are learning. The Chinese voices only do short exclamations for now.')}</p>
+      <p className="cm-nguon">{tr('Giọng bạn chọn dùng ở mọi trang. Riêng trong khoá ngoại ngữ, CuongMini nói đúng thứ tiếng bạn đang học. Giọng tiếng Trung chất robot chỉ kêu cảm thán, chưa nói cả câu.', 'The voice you pick is used on every page. Inside a language course, CuongMini speaks the language you are learning. The robotic Chinese voice only does short exclamations for now.')}</p>
       <p className="cm-nguon">{tr('Giọng Nhật', 'Japanese voice')}: <span lang="ja">{NGUON_NANA}</span>. {tr('Giọng Trung', 'Chinese voice')}: {NGUON_TRUNG}. {tr('Giọng Anh', 'English voice')}: {NGUON_MOCHI}. {tr('Giọng Việt', 'Vietnamese voice')}: {NGUON_VIET}.</p>
     </SettingsCard>
     </div>

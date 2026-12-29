@@ -70,10 +70,10 @@ describe('bảng phản ứng và câu nói', () => {
     let truoc = ''; const dem = new Map<string, Set<string>>(); const ten = Object.keys(KHO_DIEN) as Array<keyof typeof KHO_DIEN>; for (let i = 0; i < 600; i += 1) { const c = ten[(i * i + (i >> 3)) % ten.length]; const d = chonDong(c, KHO_DIEN[c], (i * 0.37) % 1); assert.notEqual(d, truoc, `${i} ${c}`); truoc = d; dem.set(c, (dem.get(c) ?? new Set()).add(d)); } for (const [c, x] of dem) assert.equal(x.size, KHO_DIEN[c as keyof typeof KHO_DIEN].length, c);
   });
   it('độ dài khai trong kho khớp với tệp động tác', () => { for (const t of new Set([...Object.values(KHO_DIEN).flat(), ...KHI_TRO])) { const d = JSON.parse(doc(`../dien/dongTac/${t}.json`)) as DongTac; const ms = DAI_DONG[t]; assert.ok(ms, t); assert.ok(Math.abs(ms! - (d.lap ? d.lap[1] : d.dai) * 1000) < 60, `${t} ${ms}`); if (!d.lap) assert.equal(TU_HET[t], ms, t); } });
-  it('một giọng: câu nói đúng tiếng của giọng đang chọn, giọng chưa thu câu thì không mượn', () => { assert.deepEqual(CAC_GIONG.map((g) => duongCau(g, ['dung', 0])?.split('/')[4] ?? null), ['ja', 'vi', 'en', null, null]); const p = doc('../tieng/phatTieng.ts'); assert.doesNotMatch(p, /'(?:nana|mochi|viet|trung)'/); });
-  it('mỗi câu có tệp tiếng Nhật, Việt, Anh, nhỏ và không rỗng', () => {
+  it('một giọng: câu nói đúng tiếng của giọng đang chọn, giọng chưa thu câu thì không mượn', () => { assert.deepEqual(CAC_GIONG.map((g) => duongCau(g, ['dung', 0])?.split('/')[4] ?? null), ['ja', 'vi', 'en', 'zh', null]); const p = doc('../tieng/phatTieng.ts'); assert.doesNotMatch(p, /'(?:nana|mochi|viet|trung)'/); });
+  it('mỗi câu có tệp tiếng Nhật, Việt, Anh, Trung, nhỏ và không rỗng', () => {
     const C = new URL('../../../../public/sounds/cuongmini/song/', import.meta.url); if (!existsSync(C)) return; let tong = 0;
-    for (const c of CAC) LOI[c].forEach((_, i) => { for (const nn of ['ja', 'vi', 'en']) { const n = statSync(new URL(`${nn}/${c}-${i + 1}.mp3`, C)).size; assert.ok(n > 3000 && n < 24_000, `${nn}/${c}-${i + 1} ${n}`); tong += n; } }); assert.ok(tong < 3_400_000, `${tong}`);
+    for (const c of CAC) LOI[c].forEach((_, i) => { for (const nn of ['ja', 'vi', 'en', 'zh']) { const n = statSync(new URL(`${nn}/${c}-${i + 1}.mp3`, C)).size; assert.ok(n > 3000 && n < 24_000, `${nn}/${c}-${i + 1} ${n}`); tong += n; } }); assert.ok(tong < 4_500_000, `${tong}`);
   });
 });
 

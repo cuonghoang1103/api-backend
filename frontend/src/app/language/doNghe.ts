@@ -32,6 +32,7 @@ const RIENG: Record<MaTieng, DoNghe[]> = {
     { href: '/language/en/de-thi', hinh: 'sach', ten: h('Bài xếp lớp', 'Placement test'), mo: h('Xem mình đang ở mức A1 đến B2', 'Find your level, A1 to B2') },
     { href: '/language/en/nen-tang', hinh: 'abc', ten: h('Bắt đầu từ số 0', 'Start from zero'), mo: h('28 ngày cho người chưa biết gì', '28 days for complete beginners') },
     { href: '/language/en/bac-cau', ten: h('Bắc cầu nghe nói', 'A1 to A2 bridge'), mo: h('20 ngày, từ câu đơn tới bài nói 2 phút', '20 days, from single sentences to a two-minute talk') },
+    { href: '/language/en/vlog', ten: h('Quay vlog, dạy khoá', 'Vlog and teach'), mo: h('12 ngày, từ lời mở video tới bài dạy 3 phút', '12 days, from a video opening to a three-minute lesson') },
     { href: '/language/en/cau-nen', hinh: 'cau', ten: h('1000 câu nền', '1000 core sentences'), mo: h('30 ngày, dịch hai chiều', '30 days, both directions') },
     { href: '/language/en/giao-tiep', hinh: 'coc', ten: h('Giao tiếp', 'Conversation'), mo: h('30 ngày hội thoại đời thường', '30 days of everyday talk') },
     { href: '/language/en/nhan-xet-tuan', hinh: 'thu', ten: h('Nhận xét tuần', 'Weekly review'), mo: h('Điểm yếu và kế hoạch tuần sau', 'Weak spots and a plan') },

@@ -40,6 +40,7 @@ export const BAC_CAU_EN: KhoaEn = {
   chuoi: {
     'Học trước: Tiếng Anh từ số 0': 'Before this: English from zero',
     'Học tiếp: Tiếng Anh giao tiếp 30 ngày (A2 → B2)': 'Next: Everyday English, 30 days (A2 → B2)',
+    'Học tiếp: Quay vlog và dạy khoá bằng tiếng Anh (12 ngày)': 'Next: Vlogging and teaching in English (12 days)',
     '1000 câu nền: luyện dịch hai chiều': '1,000 core sentences: translate both ways',
   },
 };

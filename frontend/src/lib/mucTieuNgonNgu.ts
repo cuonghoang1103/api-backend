@@ -13,7 +13,7 @@ import { BA_KHOA, type HangTienDo, type MaTieng } from './tienDoBaKhoa';
 type Hai = { vi: string; en: string };
 const h = (vi: string, en: string): Hai => ({ vi, en });
 
-export type MaKhoa = 'giao-tiep' | 'so-0' | 'ielts' | 'di-lam-it' | 'cau-nen' | 'bac-cau' | 'ja-noi' | 'jp' | 'dekiru' | 'kana' | 'zh-noi' | 'ch' | 'viet-chu' | 'han-viet';
+export type MaKhoa = 'giao-tiep' | 'so-0' | 'ielts' | 'di-lam-it' | 'cau-nen' | 'bac-cau' | 'vlog' | 'ja-noi' | 'jp' | 'dekiru' | 'kana' | 'zh-noi' | 'ch' | 'viet-chu' | 'han-viet';
 export type KhoaHoc = {
   ma: MaKhoa; tieng: MaTieng; href: string;
   /** Tên ngắn trên nút, biển. */
@@ -44,6 +44,8 @@ export const KHOA_HOC: readonly KhoaHoc[] = [
     ngan: h('1000 câu nền', '1000 sentences'), hoi: h('Biết chút ít, chưa nói thành câu', 'I know a little but cannot make sentences'), mo: h('1000 câu nền trong 30 ngày, nghe rồi tự nói lại', '1000 core sentences in 30 days: listen, then say them yourself') },
   { ma: 'bac-cau', tieng: 'en', href: '/language/en/bac-cau', hinh: 'sach', hoiDau: false, tap: [{ stage: 'baccau1', kho: 'en-bac-cau' }],
     ngan: h('Bắc cầu nghe nói', 'A1 to A2 bridge'), hoi: h('Nói liền được một phút', 'Speak for a full minute'), mo: h('Nối từ số 0 sang giao tiếp, 20 ngày, mỗi ngày một bài tự nói', 'From zero to conversation in 20 days, with a short talk every day') },
+  { ma: 'vlog', tieng: 'en', href: '/language/en/vlog', hinh: 'dien', hoiDau: false, tap: [{ stage: 'vlog1', kho: 'en-vlog' }],
+    ngan: h('Quay vlog, dạy khoá', 'Vlog and teach'), hoi: h('Quay video, dạy bằng tiếng Anh', 'Make videos and teach in English'), mo: h('12 ngày cho người đã nói được một phút, ngày nào cũng quay một đoạn', '12 days for people who can already speak for a minute, one recording a day') },
 
   { ma: 'ja-noi', tieng: 'ja', href: '/language/ja/conversation', hinh: 'coc', hoiDau: true, tap: [],
     ngan: h('Hội thoại', 'Dialogues'), hoi: h('Nói chuyện hằng ngày', 'Everyday conversation'), mo: h('Câu hỏi đáp mẫu, nghe giọng đọc rồi ghi âm so lại', 'Model questions and answers to hear, record and compare') },

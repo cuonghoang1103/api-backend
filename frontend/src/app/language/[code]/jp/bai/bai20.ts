@@ -129,7 +129,7 @@ const HOI_THOAI: Lesson = {
       title: 'Qua điện thoại',
       lines: [
         { who: 'キム', role: 'c', text: 'もしもし、ラン？{今|いま}、ひま？', ro: 'Moshimoshi, Ran? Ima, hima?', vi: 'A lô, Lan à? Giờ rảnh không?' },
-        { who: 'ラン', role: 'a', text: 'うん、ひまだよ。どうしたの？', ro: 'Un, hima dayo. Dōshita no?', vi: 'Ừ, rảnh. Sao thế?' },
+        { who: 'ラン', role: 'a', text: 'うん、ひまだよ。どうしたの？', ro: 'Un, hima da yo. Dōshita no?', vi: 'Ừ, rảnh. Sao thế?' },
         { who: 'キム', role: 'c', text: 'あした、えいが、{見|み}に{行|い}かない？', ro: 'Ashita, eiga, mi ni ikanai?', vi: 'Mai đi xem phim không?' },
         { who: 'ラン', role: 'a', text: 'ごめん、あしたはアルバイトがある。', ro: 'Gomen, ashita wa arubaito ga aru.', vi: 'Xin lỗi, mai tớ đi làm thêm.' },
         { who: 'キム', role: 'c', text: 'そっか。じゃあ、にちようびは？', ro: 'Sokka. Jā, nichiyōbi wa?', vi: 'Vậy à. Thế Chủ nhật?' },
@@ -155,7 +155,7 @@ const HOI_THOAI: Lesson = {
         { en: 'あした、えいが、{見|み}に{行|い}かない？', ro: 'Ashita, eiga, mi ni ikanai?', vi: 'Mai đi xem phim không?' },
         { en: 'ごめん、あしたはアルバイトがある。', ro: 'Gomen, ashita wa arubaito ga aru.', vi: 'Xin lỗi, mai tớ đi làm thêm.' },
         { en: '{今|いま}、ひま？', ro: 'Ima, hima?', vi: 'Giờ rảnh không?' },
-        { en: 'うん、ひまだよ。', ro: 'Un, hima dayo.', vi: 'Ừ, rảnh.' },
+        { en: 'うん、ひまだよ。', ro: 'Un, hima da yo.', vi: 'Ừ, rảnh.' },
       ],
     },
 
@@ -265,7 +265,7 @@ const TU_VUNG: Lesson = {
     {
       t: 'vocab',
       items: [
-        { w: 'やくそくします', pos: 'động từ nhóm III', ipa: 'yakusokushimasu', vi: 'hứa, hẹn', ex: '{友|とも}だちとやくそくした。', exRo: 'Tomodachi to yakusokushita.', exVi: 'Tôi đã hẹn với bạn.', more: 'Có hẹn rồi: やくそくがある.' },
+        { w: 'やくそくします', pos: 'động từ nhóm III', ipa: 'yakusoku shimasu', vi: 'hứa, hẹn', ex: '{友|とも}だちとやくそくした。', exRo: 'Tomodachi to yakusoku shita.', exVi: 'Tôi đã hẹn với bạn.', more: 'Có hẹn rồi: やくそくがある.' },
         { w: 'さそいます', pos: 'động từ nhóm I', ipa: 'sasoimasu', vi: 'rủ', ex: 'キムをえいがにさそった。', exRo: 'Kimu o eiga ni sasotta.', exVi: 'Tôi rủ Kim đi xem phim.', more: 'Thể từ điển: **さそう**.' },
         { w: 'おなかがすきます', pos: 'cụm từ', ipa: 'onaka ga sukimasu', vi: 'đói', ex: 'おなかがすいた。', exRo: 'Onaka ga suita.', exVi: 'Đói rồi.', more: 'Nói ngay lúc đói: thể た. Lịch sự: すきました.' },
         { w: 'のどがかわきます', pos: 'cụm từ', ipa: 'nodo ga kawakimasu', vi: 'khát', ex: 'のどがかわいた。{水|みず}ある？', exRo: 'Nodo ga kawaita. Mizu aru?', exVi: 'Khát quá. Có nước không?', more: 'Cùng kiểu với おなかがすいた.' },
@@ -1019,7 +1019,7 @@ const NGHE: Lesson = {
         { who: 'ラン', voice: 'ja-nu', text: 'もしもし、キム？あした、{買|か}いもの、{行|い}かない？', ro: 'Moshimoshi, Kimu? Ashita, kaimono, ikanai?', vi: 'A lô, Kim à? Mai đi mua sắm không?' },
         { who: 'キム', voice: 'ja-nu', text: 'あした？ごめん、せんぱいとやくそくがある。', ro: 'Ashita? Gomen, senpai to yakusoku ga aru.', vi: 'Mai á? Xin lỗi, tớ có hẹn với đàn chị rồi.' },
         { who: 'ラン', voice: 'ja-nu', text: 'そっか。どようびは？', ro: 'Sokka. Doyōbi wa?', vi: 'Vậy à. Thứ Bảy thì sao?' },
-        { who: 'キム', voice: 'ja-nu', text: 'どようびは{一日中|いちにちじゅう}アルバイト。あ、にちようびはひまだよ。', ro: 'Doyōbi wa ichinichijū arubaito. A, nichiyōbi wa hima dayo.', vi: 'Thứ Bảy làm thêm cả ngày. À, Chủ nhật tớ rảnh.' },
+        { who: 'キム', voice: 'ja-nu', text: 'どようびは{一日中|いちにちじゅう}アルバイト。あ、にちようびはひまだよ。', ro: 'Doyōbi wa ichinichijū arubaito. A, nichiyōbi wa hima da yo.', vi: 'Thứ Bảy làm thêm cả ngày. À, Chủ nhật tớ rảnh.' },
         { who: 'ラン', voice: 'ja-nu', text: 'じゃ、にちようびの{11時|じゅういちじ}に{駅|えき}で。', ro: 'Ja, nichiyōbi no jūichiji ni eki de.', vi: 'Vậy 11 giờ Chủ nhật ở ga nhé.' },
         { who: 'キム', voice: 'ja-nu', text: 'うん。ひるごはんもいっしょに{食|た}べない？', ro: 'Un. Hirugohan mo isshoni tabenai?', vi: 'Ừ. Ăn trưa cùng luôn không?' },
         { who: 'ラン', voice: 'ja-nu', text: 'いいよ。じゃ、またね。', ro: 'Ii yo. Ja, mata ne.', vi: 'Được. Gặp sau nhé.' },
@@ -1538,7 +1538,7 @@ const KIEM_TRA: Lesson = {
         { who: 'キム', voice: 'ja-nu', text: '{二|に}かいあるよ。きれいで、おもしろかった。', ro: 'Nikai aru yo. Kirei de, omoshirokatta.', vi: 'Tớ xem hai lần rồi. Đẹp mà hay.' },
         { who: 'たなか', voice: 'ja-nam', text: 'いいな。ぼくも{見|み}たい。', ro: 'Ii na. Boku mo mitai.', vi: 'Thích nhỉ. Tớ cũng muốn xem.' },
         { who: 'キム', voice: 'ja-nu', text: 'じゃ、{来週|らいしゅう}のどようび、いっしょに{行|い}かない？', ro: 'Ja, raishū no doyōbi, isshoni ikanai?', vi: 'Vậy thứ Bảy tuần sau đi cùng không?' },
-        { who: 'たなか', voice: 'ja-nam', text: 'どようびはアルバイトがあるけど、にちようびはひまだよ。', ro: 'Doyōbi wa arubaito ga aru kedo, nichiyōbi wa hima dayo.', vi: 'Thứ Bảy tớ làm thêm, nhưng Chủ nhật thì rảnh.' },
+        { who: 'たなか', voice: 'ja-nam', text: 'どようびはアルバイトがあるけど、にちようびはひまだよ。', ro: 'Doyōbi wa arubaito ga aru kedo, nichiyōbi wa hima da yo.', vi: 'Thứ Bảy tớ làm thêm, nhưng Chủ nhật thì rảnh.' },
         { who: 'キム', voice: 'ja-nu', text: 'じゃ、にちようびにしよう。', ro: 'Ja, nichiyōbi ni shiyō.', vi: 'Vậy chốt Chủ nhật.' },
       ],
     },

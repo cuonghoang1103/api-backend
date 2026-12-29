@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web khu ngoại ngữ — Ô tìm Sổ chuyên ngành báo không có, dù từ nằm trong bộ (TIMSCN2912)
+- Triệu chứng: gõ バグ báo không có bộ nào khớp; gõ 詳細設計 ra bộ nhưng mở ở đầu trang, không tới từ.
+- Nguyên nhân: trang chỉ soi tên bộ, mô tả và vài từ mẫu gửi kèm danh sách, không có toàn bộ từ.
+- Cách sửa (commit cùng mục này): máy chủ thêm tuyến tìm trên mọi từ theo chữ, cách đọc, Hán Việt, nghĩa (không dấu cũng ra); kết quả mở đúng từ và tô sáng. Test thử từng từ của cả ba tiếng.
+- Ảnh hưởng: sổ chuyên ngành Anh, Nhật, Trung.
+- Bài học: ô tìm chạy trên dữ liệu tóm tắt thì phải nói rõ phạm vi, hoặc tìm ở nơi có đủ dữ liệu.
+
+### 29/12/2026 — Web khu ngoại ngữ — Khoảng trống lớn giữa giải thích và ví dụ ngữ pháp (CHOTRONG2912)
+- Triệu chứng: mở một điểm ngữ pháp ngắn, phần ví dụ nằm cách xa cả màn hình.
+- Nguyên nhân: đoạn giải thích dùng chung lớp `note-prose` của trang ghi chú, lớp này đặt chiều cao tối thiểu 60vh để có chỗ gõ.
+- Cách sửa (commit cùng mục này): `.note-prose.lang-prose` bỏ chiều cao tối thiểu.
+- Ảnh hưởng: trang ngữ pháp, sổ tay ngoại ngữ, ô giải thích AI.
+- Bài học: lớp dùng cho vùng soạn thảo không nên dùng thẳng cho chữ chỉ đọc.
+
 ### 29/12/2026 — Web — Khu ngoại ngữ: bấm Next là bài tự tính học xong (NEXTXONG2912)
 - **Triệu chứng:** Mở một bài rồi bấm “Next” để xem phần sau, số tiến độ nhảy từ 0/112 lên 1/112 dù không bấm “Mark as done”. Nút Next trên thanh công cụ làm vậy ngay từ trang đầu của bài.
 - **Nguyên nhân:** Nút “Phần tiếp” gọi chung hàm vừa đánh dấu xong vừa sang bài. Chữ trên nút không nói điều đó.

@@ -30,6 +30,10 @@ test('khách: danh sách + lọc nn + chi tiết; lỗi đúng mã; đồng bộ
     assert.equal(ja.than.data.bo[0].ma, 'cntt');
     assert.equal((await lay('/cn?nn=vi')).ma, 400);
     assert.equal((await lay('/cn/ja/khong-co')).ma, 404);
+    const t = await lay(`/cn/tim?nn=ja&q=${encodeURIComponent('バグ')}`);
+    assert.equal(t.ma, 200); assert.equal(t.than.data.bo[0].ma, 'cntt'); assert.equal(t.than.data.bo[0].tu[0].chu, 'バグ');
+    assert.equal((await lay('/cn/tim?nn=vi&q=a')).ma, 400);
+    assert.deepEqual((await lay('/cn/tim?nn=ja')).than.data.bo, []);
     const ct = await lay('/cn/ja/y-te-dieu-duong');
     if (ct.ma === 200) assert.ok(ct.than.data.tu.length >= 60 && ct.than.data.tu.every((t: { id: number; chu: string }) => Number.isInteger(t.id) && t.chu));
     for (const [p, init] of [['/st/trang-thai'], ['/st?tu=0'], ['/st', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"muc":[]}' }]] as const) {

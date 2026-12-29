@@ -4,6 +4,7 @@
  *
  * Nội dung tĩnh trong repo, MỌI tuyến công khai (khách xem được), không ghi gì:
  *   GET /            — mọi bộ (tóm tắt) của cả ba ngôn ngữ (không tham số — smoke-test deploy gọi); `?nn=ja` lọc
+ *   GET /tim?nn=&q=  — tìm trong MỌI từ (chữ, cách đọc, Hán Việt, nghĩa) của một ngôn ngữ
  *   GET /:nn/:ma     — chi tiết bộ: từ + cách đọc + nghĩa Việt + câu ví dụ, mỗi từ gắn id mục từ điển (hoặc id âm)
  * Thêm vào sổ / ôn: app làm trên máy (`KhoSoTu`) rồi đồng bộ qua `/ctlanguage/so-tu`.
  * Dịch vụ: `services/ctlanguage/soChuyenNganh.ts` · luật: `soChuyenNganhThuan.ts` · nội dung:
@@ -12,7 +13,7 @@
 import { Router, type Request, type Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import type { ApiResponse } from '../types/index.js';
-import { chiTietBo, danhSach } from '../services/ctlanguage/soChuyenNganh.js';
+import { chiTietBo, danhSach, tim } from '../services/ctlanguage/soChuyenNganh.js';
 
 const router = Router();
 
@@ -21,6 +22,10 @@ router.use(rateLimit({ windowMs: 60_000, max: 120, standardHeaders: true, legacy
 
 router.get('/', (req: Request, res: Response<ApiResponse>, next) => {
   try { res.set('Cache-Control', 'public, max-age=300').json({ success: true, data: danhSach(req.query.nn) }); } catch (e) { next(e); }
+});
+
+router.get('/tim', (req: Request, res: Response<ApiResponse>, next) => {
+  try { res.set('Cache-Control', 'public, max-age=300').json({ success: true, data: tim(req.query.nn, req.query.q) }); } catch (e) { next(e); }
 });
 
 router.get('/:nn/:ma', async (req: Request, res: Response<ApiResponse>, next) => {

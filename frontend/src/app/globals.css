@@ -2864,6 +2864,8 @@ html.theme-dark .projects-ambient .ambient-aurora { opacity: 1; }
   color: rgb(55, 53, 47);
   min-height: 60vh;
 }
+/* `lang-prose` = đoạn giải thích ngắn trong khu ngoại ngữ: không cần chỗ trống để gõ như trang ghi chú (CHOTRONG2912). */
+.note-prose.lang-prose { min-height: 0; }
 /* Mặc định chặt; từng loại khối tự nới ở dưới. */
 .note-prose > * + * { margin-top: 2px; }
 .note-prose > p + p { margin-top: 1px; }

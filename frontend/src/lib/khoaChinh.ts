@@ -36,5 +36,5 @@ export const tenKhoaChinh = (code: string, nn: 'vi' | 'en'): { ten: string; capD
 
 /** Khoá phụ cùng ngôn ngữ — hiện trong 🧰 Công cụ của khoá chính. */
 export const KHOA_PHU: Record<string, { href: string; ten: string }[]> = {
-  ja: [{ href: '/language/ja/jp', ten: 'JP · Từ 0 đến N1 (khoá JLPT tự học)' }],
+  ja: [{ href: '/language/ja/jp', ten: 'JP · Từ con số 0, N5 (khoá JLPT tự học)' }],
 };

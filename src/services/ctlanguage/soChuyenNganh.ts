@@ -11,7 +11,7 @@ import { prisma } from '../../config/database.js';
 import { NotFoundError } from '../../middleware/errorHandler.js';
 import { logger } from '../../utils/logger.js';
 import { idAm } from './chuDeTu.js';
-import { NN_SCN, kiemBo, tomTatBo, type BoChuyenNganh, type NnScn } from './soChuyenNganhThuan.js';
+import { NN_SCN, kiemBo, timTrongBo, tomTatBo, type BoChuyenNganh, type NnScn } from './soChuyenNganhThuan.js';
 import { kiemNn } from './tuDien.js';
 
 export const THU_MUC_SCN = path.join(process.cwd(), 'content', 'ctlanguage', 'so-chuyen-nganh');
@@ -51,6 +51,12 @@ export function danhSach(nnV?: unknown) {
     soTu: ds.reduce((s, b) => s + b.tu.length, 0),
     bo: ds.map(tomTatBo),
   };
+}
+
+/** Tìm trong mọi từ của một ngôn ngữ. Từ khoá dài quá 60 chữ thì cắt. */
+export function tim(nnV: unknown, q: unknown) {
+  const nn = kiemNn(String(nnV ?? '')) as NnScn;
+  return { bo: timTrongBo(kho().filter((b) => b.nn === nn), String(q ?? '').slice(0, 60)) };
 }
 
 const DEM = new Map<string, { luc: number; v: unknown }>();

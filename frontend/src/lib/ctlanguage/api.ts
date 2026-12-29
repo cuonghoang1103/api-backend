@@ -72,6 +72,7 @@ export interface TuChuyenNganh {
   id: number; coTrongTuDien?: boolean; chu: string; doc?: string | null; hanViet?: string | null; nghiaVi?: string | null; nhom?: string | null;
   viDu?: string | null; viDuDoc?: string | null; viDuNghia?: string | null;
 }
+export interface KetQuaTimScn { ma: string; ten: string; soKhop: number; tu: { chu: string; doc: string | null; hanViet: string | null; nghiaVi: string }[] }
 export interface ChiTietBoChuyenNganh { ma: string; ten: string; moTa?: string; bieuTuong?: string; tu: TuChuyenNganh[] }
 
 /** Bộ "từ theo đề thi" (theo môn) — cùng luật máy chủ `soChuyenNganhThuan.laBoDeThi`; các bộ này cũng là nhóm `cn-<mã>` của
@@ -80,6 +81,8 @@ export const laBoDeThi = (ma: string) => /^doc-de-thi(?:-\d+)?$/.test(ma) || /^[
 
 export const apiSoChuyenNganh = {
   danhSach: (nn: NnCTL) => lay<{ tong: number; soTu: number; bo: BoChuyenNganh[] }>('/ctlanguage/so-chuyen-nganh', { nn }),
+  /** Tìm trong mọi từ của ngôn ngữ (chữ, cách đọc, Hán Việt, nghĩa). */
+  tim: (nn: NnCTL, q: string) => lay<{ bo: KetQuaTimScn[] }>('/ctlanguage/so-chuyen-nganh/tim', { nn, q }),
   chiTiet: (nn: NnCTL, ma: string) => lay<ChiTietBoChuyenNganh>(`/ctlanguage/so-chuyen-nganh/${nn}/${encodeURIComponent(ma)}`),
 };
 

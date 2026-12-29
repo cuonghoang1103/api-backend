@@ -38,7 +38,7 @@ const RIENG: Record<MaTieng, DoNghe[]> = {
   ja: [
     { href: '/language/ja/alphabet', hinh: 'abc', dem: 'alphabet', ten: h('Bảng chữ cái', 'Kana'), mo: h('Hiragana, katakana', 'Hiragana and katakana') },
     { href: '/language/ja/hanzi', hinh: 'but', ten: h('Viết chữ Hán', 'Write kanji'), mo: h('Nét mẫu, tô theo, tự viết', 'See, trace, then write') },
-    { href: '/language/ja/jp', hinh: 'sach', ten: h('Khoá JLPT tự học', 'JLPT self-study'), mo: h('Từ số 0 đến N1', 'From zero to N1') },
+    { href: '/language/ja/jp', hinh: 'sach', ten: h('Khoá JLPT tự học', 'JLPT self-study'), mo: h('Từ con số 0, cấp N5', 'From zero, N5') },
     NGANH('ja'),
   ],
   zh: [

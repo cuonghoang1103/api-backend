@@ -11,6 +11,7 @@ import { useParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { HelpCircle, ChevronDown, Shuffle } from 'lucide-react';
 import { fetchAllPages, languageApi } from '@/lib/language-api';
+import { moHoiDap, type HoiDapMo } from '@/lib/hoiDap';
 import type { QnaItem } from '@/types/language';
 import { Chip,
   SectionShell,
@@ -151,8 +152,34 @@ function Accordion({ items, reduced }: { items: QnaItem[]; reduced: boolean }) {
   );
 }
 
+/** Câu soạn hai mức: câu ngắn để đáp ngay, câu đầy đủ để nói thêm, mỗi câu một nút loa. */
+function HaiMuc({ item, mo }: { item: QnaItem; mo: HoiDapMo }) {
+  const tx = useChu(CHU_NGHE_DOC);
+  return (
+    <div className="flex flex-col gap-4 text-left">
+      <div className="flex items-start gap-2">
+        <p className="min-w-0 flex-1 break-words text-text-secondary">{mo.nghiaHoi}</p>
+        <SpeakerButton text={item.question} rate={0.85} label={tx.ngheCauHoi} />
+      </div>
+      {([[tx.cauNgan, mo.ngan, mo.nghiaNgan, 'text-lg font-semibold text-ao-nhan'], [tx.cauDayDu, mo.day, mo.nghiaDay, 'font-medium text-text-primary']] as const).map(([nhan, cau, nghia, kieu]) => (
+        <div key={nhan}>
+          <p className="text-sm text-text-muted">{nhan}</p>
+          <div className="flex items-start gap-2">
+            <p className={`min-w-0 flex-1 break-words ${kieu}`}>{cau}</p>
+            <SpeakerButton text={cau} rate={0.85} />
+          </div>
+          <p className="mt-1 break-words text-text-secondary">{nghia}</p>
+        </div>
+      ))}
+      <p className="break-words text-sm text-text-secondary"><span className="font-semibold text-text-primary">{tx.meo}</span> {mo.meo}</p>
+    </div>
+  );
+}
+
 function AnswerBody({ item }: { item: QnaItem }) {
   const nd = useNoiDung('hoiThoai');
+  const mo = moHoiDap(item);
+  if (mo) return <div className="border-t border-[var(--border-color)] px-4 pb-4 pt-3"><HaiMuc item={item} mo={mo} /></div>;
   return (
     <div className="border-t border-[var(--border-color)] px-4 pb-4 pt-3">
       <div className="flex items-start gap-2">
@@ -189,6 +216,7 @@ function RandomMode({ items, reduced }: { items: QnaItem[]; reduced: boolean }) 
   const [revealed, setRevealed] = useState(false);
 
   const current = items[index];
+  const mo = moHoiDap(current);
   const dur = reduced ? 0 : 0.24;
 
   const next = useCallback(() => {
@@ -214,7 +242,8 @@ function RandomMode({ items, reduced }: { items: QnaItem[]; reduced: boolean }) 
             <span className="text-xs font-semibold uppercase tracking-wide text-ao-cam">{tx.cauHoi}</span>
             <p className="max-w-full break-words text-xl font-bold text-text-primary sm:text-2xl">{nd(current.question)}</p>
 
-            {answered && (
+            {answered && mo && <div className="mt-2 w-full border-t border-[var(--border-color)] pt-4"><HaiMuc item={current} mo={mo} /></div>}
+            {answered && !mo && (
               <div className="mt-2 w-full border-t border-[var(--border-color)] pt-4">
                 <div className="flex items-center justify-center gap-2">
                   <p className="max-w-full break-words text-lg font-semibold text-ao-nhan sm:text-xl">{nd(current.answer)}</p>

@@ -46,3 +46,12 @@ export const banTieng = (): boolean => phaTieng() !== 'im';
 export function khiBanTieng(f: () => void, them: () => boolean = () => false): () => void {
   let h: ReturnType<typeof setInterval> | undefined = setInterval(() => { if (banTieng() || them()) { thoi(); f(); } }, 80); const thoi = () => { clearInterval(h); h = undefined; }; return thoi;
 }
+
+/* ── Chiều ngược lại: tiếng động và tiếng nền của khoá nhỏ xuống lúc CuongMini nói (29/12/2026) ── */
+const robot = new Set<() => boolean>(); let noiCuoi = -Infinity;
+/** CuongMini có hai máy phát (phatTieng.ts, tiengCuongMini.ts): mỗi máy tự trả lời "ngay lúc này loa có đang ra lời của nó không", đọc từ máy phát thật. */
+export function themTiengRobot(f: () => boolean): () => void { robot.add(f); return () => { robot.delete(f); }; }
+/** Dứt lời chừng này rồi mới thôi nhường, để tiếng nền không vọt lên giữa hai câu của bảng chào (cách nhau chừng 0,45 giây). */
+export const GIU_NHO = 600;
+/** Máy phát tiếng động hỏi theo nhịp trong lúc đang kêu. Không có cờ để quên gỡ: câu bị ngắt hay chuyển trang thì tự hết hạn. */
+export function robotVuaNoi(nay = Date.now()): boolean { for (const f of robot) if (f()) { noiCuoi = nay; break; } return nay - noiCuoi < GIU_NHO; }

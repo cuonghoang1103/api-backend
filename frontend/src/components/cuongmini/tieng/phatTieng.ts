@@ -4,7 +4,7 @@
  * Dùng Web Audio chứ không dùng thẻ audio: trên iPhone nó theo nút gạt im lặng và không ngắt nhạc của app khác. Mở trang không tạo gì, không tải gì:
  * tệp chỉ tải lúc cần kêu lần đầu, sau đó giữ trong trang.
  */
-import { banTieng, khiBanTieng } from '@/lib/banTieng';
+import { banTieng, khiBanTieng, themTiengRobot } from '@/lib/banTieng';
 import { useMusicStore } from '@/store/musicStore';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { dangXem } from '../loiNhan/timCho';
@@ -30,6 +30,8 @@ export function ganTieng(): void {
 /** Mở máy âm thanh lần đầu chặn luồng chính vài trăm ms trên máy bàn (đo 372 ms), rơi đúng lúc con lớn đang nhảy ra thì khựng. Chỗ học hâm sẵn một lần khi tay vừa rảnh sau cú chạm đầu, rồi cho ngủ lại. Đang im vì bất cứ luật nào thì không mở. */
 export function hamTieng(): void { if (ctx || typeof window === 'undefined') return; window.setTimeout(() => { const chay = () => { if (ctx || usePreferencesStore.getState().tiengRobot === false || imVi('dung', { ...canhTieng(boNgon(window.location.pathname), null, null), tuChat: null })) return; if (moAm()) hoanNgu(); }; if (window.requestIdleCallback) window.requestIdleCallback(chay, { timeout: 2_000 }); else chay(); }, 700); }
 export const dangThuAm = () => { for (const x of micro) if (x.readyState !== 'live') micro.delete(x); return micro.size > 0; };
+/** Tiếng động của khoá nhỏ xuống trong lúc này. Xét cả giờ hết câu: máy âm thanh bị cho ngủ giữa câu thì `onended` không tới. */
+let hetLuc = 0; themTiengRobot(() => !!dang && ctx?.state === 'running' && ctx.currentTime < hetLuc && usePreferencesStore.getState().tiengRobot !== false);
 const hoanNgu = () => { window.clearTimeout(nguDi); nguDi = window.setTimeout(() => { if (!dang) void ctx?.suspend(); }, 4000); };
 const coTiengKhac = () => useNutNoiStore.getState().manDay > 0 || banTieng() || tiengSanh();
 /** Đang nói mà bài học bật tiếng (hay bấm loa rồi đang chờ tiếng): nhỏ dần trong một nhịp rồi thôi, không nói bù. */
@@ -42,7 +44,7 @@ export const datTiengSanh = (f: () => boolean) => { tiengSanh = f; };
 const layTep = (url: string, c: AudioContext) => { let p = nho.get(url); if (!p) { p = fetch(url).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); }).then((b) => c.decodeAudioData(b)); p.catch(() => nho.delete(url)); nho.set(url, p); } return p; };
 async function keu(g: GiongRobot, t: TenTieng, to: number): Promise<boolean> {
   const c = moAm(); if (!c || to <= 0) return false; const k = `${g}/${t}`; const n: 1 | 2 = cach.get(k) === 1 ? 2 : 1; cach.set(k, n); lan += 1; const toi = lan; window.clearTimeout(nguDi); const thuc = c.resume();
-  try { const b = await layTep(duongTieng(g, t, n), c); await thuc; if (toi !== lan || document.hidden || banTieng()) { hoanNgu(); return false; } dungTieng(false); const s = c.createBufferSource(); const v = c.createGain(); loa = v; v.gain.value = to; s.buffer = b; s.connect(v).connect(c.destination); s.onended = () => { if (dang === s) { dang = null; thoiCanh(); hoanNgu(); } }; dang = s; canhBaiHoc(); const tre = treCua(t); s.start(c.currentTime + tre); baoTieng({ ten: t, giong: g, cach: n, tre, mau: () => ({ data: b.getChannelData(0), nhip: b.sampleRate }) }); return true; } catch { hoanNgu(); return false; }
+  try { const b = await layTep(duongTieng(g, t, n), c); await thuc; if (toi !== lan || document.hidden || banTieng()) { hoanNgu(); return false; } dungTieng(false); const s = c.createBufferSource(); const v = c.createGain(); loa = v; v.gain.value = to; s.buffer = b; s.connect(v).connect(c.destination); s.onended = () => { if (dang === s) { dang = null; thoiCanh(); hoanNgu(); } }; dang = s; canhBaiHoc(); const tre = treCua(t); s.start(c.currentTime + tre); hetLuc = c.currentTime + tre + b.duration; baoTieng({ ten: t, giong: g, cach: n, tre, mau: () => ({ data: b.getChannelData(0), nhip: b.sampleRate }) }); return true; } catch { hoanNgu(); return false; }
 }
 /** Dừng tiếng đang kêu và bỏ tiếng đang tải. */
 export function dungTieng(boTai = true): void { if (boTai) lan += 1; thoiCanh(); const ds = [phu, dang]; phu = dang = null; ds.forEach((s) => { try { s?.stop(); } catch { /* đã dừng */ } }); }
@@ -51,7 +53,7 @@ export function dungTieng(boTai = true): void { if (boTai) lan += 1; thoiCanh();
 async function keuChuoi(ds: Array<{ url: string; ten: TenTieng; g: GiongRobot; cach: 1 | 2; cau?: CauNoi }>, to: number, tre: number): Promise<void> {
   const c = moAm(); if (!c || to <= 0 || !ds.length) return; lan += 1; const toi = lan; window.clearTimeout(nguDi); const thuc = c.resume(); const hen = c.currentTime + tre;
   try { const bs = await Promise.all(ds.map((x) => layTep(x.url, c).catch(() => null))); await thuc; if (toi !== lan || document.hidden || banTieng() || !bs.some(Boolean)) { hoanNgu(); return; } dungTieng(false); const v = c.createGain(); loa = v; canhBaiHoc(); v.gain.value = to; v.connect(c.destination); let luc = Math.max(c.currentTime + 0.02, hen); let truocDo: AudioBufferSourceNode | null = null;
-    bs.forEach((b, i) => { if (!b) return; const s = c.createBufferSource(); s.buffer = b; s.connect(v); s.start(luc); const nghi = luc - c.currentTime; window.setTimeout(() => { if (dang === s || phu === s) baoTieng({ ten: ds[i].ten, cau: ds[i].cau, giong: ds[i].g, cach: ds[i].cach, tre: 0, mau: () => ({ data: b.getChannelData(0), nhip: b.sampleRate }) }); }, nghi * 1000); luc += b.duration + 0.05; phu = truocDo; dang = truocDo = s; s.onended = () => { if (dang === s) { dang = null; thoiCanh(); hoanNgu(); } }; }); } catch { hoanNgu(); }
+    bs.forEach((b, i) => { if (!b) return; const s = c.createBufferSource(); s.buffer = b; s.connect(v); s.start(luc); const nghi = luc - c.currentTime; window.setTimeout(() => { if (dang === s || phu === s) baoTieng({ ten: ds[i].ten, cau: ds[i].cau, giong: ds[i].g, cach: ds[i].cach, tre: 0, mau: () => ({ data: b.getChannelData(0), nhip: b.sampleRate }) }); }, nghi * 1000); hetLuc = luc + b.duration; luc += b.duration + 0.05; phu = truocDo; dang = truocDo = s; s.onended = () => { if (dang === s) { dang = null; thoiCanh(); hoanNgu(); } }; }); } catch { hoanNgu(); }
 }
 const canhTieng = (duong: string, tuTruoc: number | null, tuCung: number | null) => ({ bat: true, duong, daCham: daCham || !!navigator.userActivation?.hasBeenActive, an: document.hidden, video: dangXem(), nhac: useMusicStore.getState().isPlaying, ghiAm: dangThuAm(), dangNoi: coTiengKhac(), tuTruoc, tuCung });
 /** Giọng của trang này: giọng đang chọn, hay giọng gốc của thứ tiếng đang học. null: thứ tiếng chưa có giọng, im. */

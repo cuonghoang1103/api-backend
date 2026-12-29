@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web — Tiếng tàu vào ga đè lên lời chào của CuongMini (TIENGDONGNHUONG2912)
+- **Triệu chứng:** Mở khoá Nhật, tiếng tàu dài 2,7 giây kêu cùng 2,6 giây đầu của lời chào.
+- **Nguyên nhân:** Máy phát tiếng động chỉ nhường giọng đọc của bài và video. CuongMini nói bằng máy phát riêng, không ai báo.
+- **Cách sửa (commit cùng mục này):** Hai máy phát của CuongMini tự trả lời "loa có đang ra lời không" (`robotVuaNoi` ở `lib/banTieng.ts`), đọc từ máy phát thật chứ không giữ cờ. Tiếng động, tiếng nền, mưa gió nhỏ xuống trong lúc đó, dứt lời 0,6 giây mới từ từ trở lại đúng mức đã chọn. Tắt CuongMini hay tắt Tiếng động thì giữ nguyên. Loa bài học không đổi.
+- **Ảnh hưởng:** Khoá Anh, Nhật, Trung. Nói bị ngắt, chuyển trang hay máy âm thanh ngủ giữa câu thì tiếng động vẫn trở lại (có test).
+- **Bài học:** Hai bộ phát tiếng phải hỏi nhau theo cả hai chiều. Test tự gọi `node --test` phải xoá hẳn biến `NODE_TEST_CONTEXT`: để rỗng thì node bỏ qua test con mà vẫn báo đạt.
+
 ### 29/12/2026 — Web — CuongMini nói tiếng Nhật đè lên câu tiếng Trung đang học (CMBANTIENG2912)
 - **Triệu chứng:** Bấm loa ở bài giao tiếp tiếng Trung, trong lúc chờ tiếng thì CuongMini cất một câu tiếng Nhật chồng lên. Khoá tiếng Anh, học xong một bài cũng nghe câu tiếng Nhật.
 - **Nguyên nhân:** Hai chuyện. (1) CuongMini chỉ dò thẻ audio nằm trong trang, còn bộ đọc của khoá học tạo thẻ bằng `new Audio()` nên nó không thấy; quãng chờ máy chủ trả tệp thì không ai báo gì. (2) Nó dùng giọng chọn ở Cài đặt (mặc định tiếng Nhật) ở mọi trang.

@@ -7,7 +7,7 @@
  *   keu('tauVao', { daChay: () => giây })      hoạt ảnh đã chạy trước, tiếng nhảy tới đúng chỗ
  *   nen('buiDia') / nen(null)                  tiếng nền chạy vòng
  *
- * Tự lo: bật tắt và độ to (nút loa, mục Âm thanh trong Công cụ), nhỏ lại khi có giọng đọc hay video, im khi thu âm, làm bài có giờ hoặc ẩn tab, bấm dồn dập.
+ * Tự lo: bật tắt và độ to (nút loa, mục Âm thanh trong Công cụ), nhỏ lại khi có giọng đọc, video hay CuongMini nói, im khi thu âm, làm bài có giờ hoặc ẩn tab, bấm dồn dập.
  */
 import { useEffect, useSyncExternalStore } from 'react';
 import { docCaiDat as docAmThanhWeb } from '@/lib/amThanhUi';

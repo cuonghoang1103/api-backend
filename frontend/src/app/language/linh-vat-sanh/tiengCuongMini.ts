@@ -5,7 +5,7 @@
  * audio thì không, nên ở đây dùng thẻ audio. Trình duyệt chặn phát khi chưa ai chạm vào trang: lần chạm hoặc gõ phím đầu tiên mở khoá, trước đó chỉ hiện chữ.
  * Tệp hỏng hay mất mạng thì im lặng bỏ qua, chữ vẫn hiện.
  */
-import { banTieng, khiBanTieng } from '@/lib/banTieng';
+import { banTieng, khiBanTieng, phaThe, themTiengRobot } from '@/lib/banTieng';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { GIONG_SANH, heSoDem } from '@/components/cuongmini/tieng/boTieng';
 import { dangThuAm, datTiengSanh, dungTieng, giongNay, keuSanh } from '@/components/cuongmini/tieng/phatTieng';
@@ -33,6 +33,8 @@ export const daChamTrang = () => daCham;
 /** Thẻ này đang nói: con lớn ở màn chào nhép miệng theo. */
 export const dangNoiThanhCau = (): boolean => !!the && !the.paused && !the.ended;
 datTiengSanh(dangNoiThanhCau);
+/** Tiếng động của khoá nhỏ xuống khi câu thật sự ra loa: còn đang tải, hay chỉ là tệp im lặng để mở khoá, thì chưa. */
+themTiengRobot(() => !!the && phaThe(the) === 'phat' && !the.src.endsWith(IM_LANG) && !dangTat());
 let thoiCanh = () => {}; let haDan = 0; const thoiHa = () => { window.clearInterval(haDan); haDan = 0; };
 export function dung() { thoiHa(); thoiCanh(); lan += 1; if (the && !the.paused) the.pause(); }
 /** Dừng êm câu đang nói: nhỏ dần trong 120 ms rồi thôi, không cụp ngang. iPhone không cho trang chỉnh âm lượng thẻ audio, ở đó thì chỉ dừng. */

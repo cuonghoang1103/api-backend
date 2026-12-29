@@ -1,4 +1,5 @@
-/** Âm nền tự tổng hợp bằng WebAudio (tiếng ồn lọc qua vài bộ lọc) — không tải tệp nào. Tự nhỏ khi có giọng đọc, tắt hẳn khi đang ghi âm hoặc rời thẻ. */
+/** Âm nền tự tổng hợp bằng WebAudio (tiếng ồn lọc qua vài bộ lọc) — không tải tệp nào. Tự nhỏ khi có giọng đọc hoặc CuongMini nói, tắt hẳn khi đang ghi âm hoặc rời thẻ. */
+import { robotVuaNoi } from '@/lib/banTieng';
 import { dangCoLuotPhat } from '../../audio';
 import { dangGhiAm } from '../../useMicro';
 import type { AmNen } from './khungCanh';
@@ -31,7 +32,7 @@ function lop(a: AudioContext, dich: AudioNode, b: AudioBuffer, o: { kieu: Biquad
     l.start(); nguon.push(l);
   }
 }
-const muc = () => (typeof document !== 'undefined' && document.hidden) || dangGhiAm() ? 0 : dangCoLuotPhat() ? to * 0.12 : to;
+const muc = () => (typeof document !== 'undefined' && document.hidden) || dangGhiAm() ? 0 : dangCoLuotPhat() || robotVuaNoi() ? to * 0.12 : to;
 
 export function tatAmNen(): void {
   clearInterval(nhip); nhip = undefined;

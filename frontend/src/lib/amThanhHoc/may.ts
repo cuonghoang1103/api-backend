@@ -3,6 +3,7 @@
  * nên lúc bấm chỉ còn `start()`. Đường ra: từng tiếng → tổng (to nhỏ theo tình huống) → chặn đỉnh −3 dBFS → loa.
  */
 import { dangCoLuotPhat, dangPhatTieng } from '@/components/sach-hoc/audio';
+import { robotVuaNoi } from '@/lib/banTieng';
 import { dangGhiAm, ngheGhiAm } from '@/components/sach-hoc/useMicro';
 import { doanPhat, duocKeu, heSo } from './quyTac';
 import { tepTinh } from '@/components/sach-hoc/moiTruong';
@@ -62,7 +63,7 @@ const mucLuc = (giong: boolean, to = layCaiDat().to) => heSo({ bat: layCaiDat().
 const dich = [-1, -1];
 function chinh(gap = false) {
   if (!ac || !tong || !tongNen) return;
-  const v = coVideo(), t = ac.currentTime;
+  const v = robotVuaNoi() || coVideo(), t = ac.currentTime; // CuongMini nói thì cũng nhường như nhường giọng đọc
   // Đặt kim, bụi đĩa: chỉ nhường lúc giọng đang cất lên. Còn lại nhường suốt lượt đọc, kể cả quãng nghỉ của bài nghe.
   const mot = mucLuc(v || (dang.some((d) => d.mo) ? dangPhatTieng() : dangCoLuotPhat()));
   const nenTo = nen?.ten === 'buiDia' ? mucLuc(v || dangPhatTieng()) : mucLuc(v || dangCoLuotPhat(), (nen && layCaiDat().nen[nen.ten]) ?? 0);

@@ -24,7 +24,7 @@ export function docCaiDat(kho: Kho, webTat = false): CaiDat {
 /** Đọc mức cho người nghe trình đọc màn hình: "60 phần trăm, vừa". */
 export const tenMuc = (v: number) => (v === 0 ? 'im' : v < 40 ? 'nho' : v <= 75 ? 'vua' : 'to');
 
-export type TinhHuong = { bat: boolean; to: number; /** Tab đang ẩn. */ an?: boolean; /** Micro đang mở. */ ghiAm?: boolean; /** Giọng đọc, bài nghe hoặc video đang chạy. */ giong?: boolean; /** Bài có giờ, người học chưa tự bật. */ im?: boolean };
+export type TinhHuong = { bat: boolean; to: number; /** Tab đang ẩn. */ an?: boolean; /** Micro đang mở. */ ghiAm?: boolean; /** Giọng đọc, bài nghe, video hoặc lời CuongMini đang chạy. */ giong?: boolean; /** Bài có giờ, người học chưa tự bật. */ im?: boolean };
 /** Hệ số to nhỏ lúc này: im hẳn khi tắt, ẩn tab, thu âm, làm bài có giờ; còn 1/5 khi có giọng. */
 export const heSo = (t: TinhHuong) => (!t.bat || t.an || t.ghiAm || t.im ? 0 : (t.to / VUA) * (t.giong ? 0.2 : 1));
 

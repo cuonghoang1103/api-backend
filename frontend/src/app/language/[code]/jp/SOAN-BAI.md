@@ -104,3 +104,4 @@ Thêm `case N` vào `bai/index.ts` cho mỗi bài mới.
 | 9–11 | đợt 3 (29/12/2026), Bài 10 có Kiểm tra chặng 2 |
 | 12–14 | đợt 4 (29/12/2026) |
 | 15–17 | đợt 5 (29/12/2026), Bài 15 có Kiểm tra chặng 3; từ đây ôn chữ N5 cũ trong từ ghép, chữ N4 chỉ nhận mặt |
+| 18–24 | đợt 6 (29/12/2026), Bài 20 có Kiểm tra chặng 4, Bài 24 ôn cả cấp và có đề thi thử N5 65 câu (90′) |

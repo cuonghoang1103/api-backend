@@ -52,6 +52,8 @@ const TEN: Record<string, string> = {
   'b18-nghe': 'Listening: what can you do, what is your hobby, what comes first?', 'b18-noi': 'Speaking: hobbies, what you can do, what you do before bed', 'b18-bai-tap': 'Lesson 18 exercises — translation, dictionary form, sentence building, reading',
   'b19-hoi-thoai': 'Dialogue: ふじ山に のぼった ことが ありますか・えいがを 見たり、本を 読んだり します・はやく ねた ほうが いいです', 'b19-tu-vung': 'Vocabulary: experiences in Japan, days off, health and advice, change, how often and when', 'b19-ngu-phap': 'Grammar: た form, 〜た ことが あります, 〜たり 〜たり します, 〜た あとで, 〜た ほうが いい, 〜く・に なります', 'b19-kanji': 'Kanji compounds: 見学・新年・火山・金魚・古本・先日・半年・気分',
   'b19-nghe': 'Listening: have you ever, what do you do on days off, what should you do?', 'b19-noi': 'Speaking: experiences, days off, giving advice', 'b19-bai-tap': 'Lesson 19 exercises — translation, た form, sentence building, reading',
+  'b20-hoi-thoai': 'Dialogue: もう 食べた？・えいが、見に 行かない？・先生には「です・ます」で', 'b20-tu-vung': 'Vocabulary: casual ways to address people, quick replies, making plans, feelings and winning or losing, linking words', 'b20-ngu-phap': 'Grammar: plain form of verbs, adjectives and nouns; casual questions, 〜て・〜ない？, 〜から・〜けど, which style to use', 'b20-kanji': 'Kanji compounds: 長男・長女・男女・人間・半分・今後・外車・水中',
+  'b20-nghe': 'Listening: friends talking — going or not, who is talking to whom?', 'b20-noi': 'Speaking: talk to a friend, then say it again politely', 'b20-bai-tap': 'Lesson 20 exercises — translation, switching styles, sentence building, reading', 'b20-kiem-tra': 'Checkpoint test 4 (Lessons 16–20) — JLPT N5 style',
 };
 
 export const JP_EN: KhoaEn = {

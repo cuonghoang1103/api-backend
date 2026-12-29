@@ -26,6 +26,7 @@ export const SACH: Record<string, { ten: string; trang: string; theoBai?: boolea
   'en-nen-tang': { ten: 'Tiếng Anh từ số 0 · Nền tảng A0 (28 ngày)', trang: '/language/en/nen-tang' },
   'en-bac-cau': { ten: 'Bắc cầu nghe–nói tiếng Anh A1 → A2 (20 ngày)', trang: '/language/en/bac-cau' },
   'en-vlog': { ten: 'Quay vlog và dạy khoá bằng tiếng Anh A2 → B1 (12 ngày)', trang: '/language/en/vlog' },
+  'en-lenh-hop': { ten: 'Ra lệnh cho trợ lý và họp bằng tiếng Anh A2 → B1 (8 ngày)', trang: '/language/en/lenh-hop' },
 };
 
 // ── Nhóm mục lục Dekiru — CHÉP từ frontend/src/app/language/[code]/dekiru/nhom.ts (đổi ở đó thì đổi ở đây). ──

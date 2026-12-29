@@ -13,7 +13,7 @@ import { BA_KHOA, type HangTienDo, type MaTieng } from './tienDoBaKhoa';
 type Hai = { vi: string; en: string };
 const h = (vi: string, en: string): Hai => ({ vi, en });
 
-export type MaKhoa = 'giao-tiep' | 'so-0' | 'ielts' | 'di-lam-it' | 'cau-nen' | 'bac-cau' | 'vlog' | 'ja-noi' | 'jp' | 'dekiru' | 'kana' | 'zh-noi' | 'ch' | 'viet-chu' | 'han-viet';
+export type MaKhoa = 'giao-tiep' | 'so-0' | 'ielts' | 'di-lam-it' | 'cau-nen' | 'bac-cau' | 'vlog' | 'lenh-hop' | 'ja-noi' | 'jp' | 'dekiru' | 'kana' | 'zh-noi' | 'ch' | 'viet-chu' | 'han-viet';
 export type KhoaHoc = {
   ma: MaKhoa; tieng: MaTieng; href: string;
   /** Tên ngắn trên nút, biển. */
@@ -46,6 +46,8 @@ export const KHOA_HOC: readonly KhoaHoc[] = [
     ngan: h('Bắc cầu nghe nói', 'A1 to A2 bridge'), hoi: h('Nói liền được một phút', 'Speak for a full minute'), mo: h('Nối từ số 0 sang giao tiếp, 20 ngày, mỗi ngày một bài tự nói', 'From zero to conversation in 20 days, with a short talk every day') },
   { ma: 'vlog', tieng: 'en', href: '/language/en/vlog', hinh: 'dien', hoiDau: false, tap: [{ stage: 'vlog1', kho: 'en-vlog' }],
     ngan: h('Quay vlog, dạy khoá', 'Vlog and teach'), hoi: h('Quay video, dạy bằng tiếng Anh', 'Make videos and teach in English'), mo: h('12 ngày cho người đã nói được một phút, ngày nào cũng quay một đoạn', '12 days for people who can already speak for a minute, one recording a day') },
+  { ma: 'lenh-hop', tieng: 'en', href: '/language/en/lenh-hop', hinh: 'cap', hoiDau: false, tap: [{ stage: 'lenhhop1', kho: 'en-lenh-hop' }],
+    ngan: h('Ra lệnh và họp', 'Commands and meetings'), hoi: h('Ra lệnh cho trợ lý, họp bằng tiếng Anh', 'Talk to your assistant and join meetings'), mo: h('8 ngày: bốn ngày ra lệnh bằng giọng nói, bốn ngày họp ngắn', '8 days: four on voice commands, four on short meetings') },
 
   { ma: 'ja-noi', tieng: 'ja', href: '/language/ja/conversation', hinh: 'coc', hoiDau: true, tap: [],
     ngan: h('Hội thoại', 'Dialogues'), hoi: h('Nói chuyện hằng ngày', 'Everyday conversation'), mo: h('Câu hỏi đáp mẫu, nghe giọng đọc rồi ghi âm so lại', 'Model questions and answers to hear, record and compare') },

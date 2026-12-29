@@ -128,6 +128,7 @@ export const VLOG = defineCourse({
   links: [
     { href: '/language/en/bac-cau', label: 'Học trước: Bắc cầu nghe nói A1 → A2' },
     { href: '/language/en/giao-tiep', label: 'Học song song: Tiếng Anh giao tiếp 30 ngày (A2 → B2)' },
+    { href: '/language/en/lenh-hop', label: 'Học song song: Ra lệnh cho trợ lý và họp bằng tiếng Anh (8 ngày)' },
   ],
   videos: VIDEO_BAI_VL,
   days: DAYS,

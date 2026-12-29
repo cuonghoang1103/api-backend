@@ -15,6 +15,7 @@ import { createReadStream, existsSync } from 'node:fs';
 import { createGunzip } from 'node:zlib';
 import { createInterface } from 'node:readline';
 import { PrismaClient } from '@prisma/client';
+import { canhBao, gopKho, maCuaBai, xetBai } from './phu-de-seed.lib.mjs';
 
 const prisma = new PrismaClient();
 const TEP = 'content/phu-de/phu-de-bai-giang.jsonl.gz';
@@ -44,120 +45,56 @@ const TEP_DICH = 'content/phu-de/dich-vi.jsonl.gz';
 const TEP_BO_SUNG = 'content/phu-de/phu-de-bo-sung.jsonl.gz';
 const apDung = process.argv.includes('--apply');
 
-/** Lấy mã video từ mọi dạng link YouTube đang có trong `lessons.video_url`. */
-function maVideo(url) {
-  if (!url) return null;
-  const m =
-    url.match(/[?&]v=([\w-]{6,})/) ||
-    url.match(/youtu\.be\/([\w-]{6,})/) ||
-    url.match(/\/embed\/([\w-]{6,})/) ||
-    url.match(/\/shorts\/([\w-]{6,})/);
-  return m ? m[1] : null;
+async function docTep(tep) {
+  const ra = [];
+  let hong = 0;
+  if (!existsSync(tep)) return { ra, hong };
+  const rl = createInterface({ input: createReadStream(tep).pipe(createGunzip()), crlfDelay: Infinity });
+  for await (const dong of rl) {
+    if (!dong.trim()) continue;
+    try { ra.push(JSON.parse(dong)); } catch { hong++; }
+  }
+  return { ra, hong };
 }
 
 async function main() {
-  // Đọc trước bản đồ lesson → videoUrl. Một lời gọi thay vì 1.030 lời gọi:
-  // seed chạy trong container trên VPS, mỗi vòng round-trip đều tính tiền
-  // bằng thời gian deploy.
-  const bai = await prisma.lesson.findMany({
-    where: { videoUrl: { not: null } },
-    select: { id: true, videoUrl: true },
-  });
-  const banDo = new Map(bai.map((b) => [b.id, maVideo(b.videoUrl)]));
+  const dich = new Map((await docTep(TEP_DICH)).ra.filter((d) => d.lessonId && Array.isArray(d.vi)).map((d) => [d.lessonId, d.vi]));
+  const lop = [], tepLop = [TEP, TEP_BO_SUNG, TEP_V2].filter((t) => existsSync(t));
+  let hong = 0;
+  for (const t of tepLop) {
+    const { ra, hong: h } = await docTep(t);
+    const dung = ra.filter((d) => d.lessonId && Array.isArray(d.cues) && d.cues.length);
+    hong += h + ra.length - dung.length;
+    lop.push(dung);
+  }
+  const kho = [...gopKho(lop, dich).values()];
 
-  // Nạp trước bản dịch (nếu có) vào bộ nhớ: 1.030 mảng chuỗi, vài chục MB —
-  // rẻ hơn hẳn việc mở lại tệp nén cho từng bài.
-  const dich = new Map();
-  if (existsSync(TEP_DICH)) {
-    const rlD = createInterface({
-      input: createReadStream(TEP_DICH).pipe(createGunzip()), crlfDelay: Infinity });
-    for await (const d of rlD) {
-      if (!d.trim()) continue;
-      try {
-        const o = JSON.parse(d);
-        if (o.lessonId && Array.isArray(o.vi)) dich.set(o.lessonId, o.vi);
-      } catch { /* dòng hỏng thì bỏ, không dừng cả seed */ }
+  const dem = { them: 0, sua: 0, giong: 0, khongCoBai: 0, khongCoMa: 0, lechVideo: 0 };
+  const lech = [];
+  // Đọc từng lô 100 bài: phụ đề nặng cỡ trăm MB, nạp cả bảng một lần thì tốn bộ nhớ của container.
+  for (let i = 0; i < kho.length; i += 100) {
+    const lo = kho.slice(i, i + 100), ids = lo.map((d) => d.lessonId);
+    const [bai, cu] = await Promise.all([
+      prisma.lesson.findMany({ where: { id: { in: ids } }, select: { id: true, videoUrl: true, details: { select: { videoUrlYt: true } } } }),
+      prisma.lessonTranscript.findMany({ where: { lessonId: { in: ids } }, select: { lessonId: true, videoId: true, cues: true, soCau: true, soTu: true, dichVi: true } }),
+    ]);
+    const theoBai = new Map(bai.map((b) => [b.id, b])), theoCu = new Map(cu.map((c) => [c.lessonId, c]));
+    for (const d of lo) {
+      const b = theoBai.get(d.lessonId), viec = xetBai(d, b, theoCu.get(d.lessonId));
+      dem[viec]++;
+      if (viec === 'lechVideo') lech.push(d.lessonId);
+      if (!apDung || (viec !== 'them' && viec !== 'sua')) continue;
+      // Không ghi đè bản dịch bằng `null` khi kho chưa có: bản dịch tới dần theo đợt.
+      const data = { videoId: maCuaBai(b), cues: d.cues, soCau: d.soCau, soTu: d.soTu, ...(d.dichVi ? { dichVi: d.dichVi } : {}) };
+      await prisma.lessonTranscript.upsert({ where: { lessonId: d.lessonId }, create: { lessonId: d.lessonId, lang: 'en', ...data }, update: data });
     }
   }
 
-  let doc = 0, ghi = 0, boQua = 0, khongCoBai = 0, khongCoMa = 0, coDich = 0;
-
-  // ⚠️ `dungDich` chỉ BẬT ở lượt cuối. Bản dịch được sinh ra theo CÂU MỚI
-  // (đã chấm dấu, cắt lại), nên gán nó vào câu CŨ là sai — kể cả khi số
-  // dòng tình cờ bằng nhau. Đo 20/09/2026: 3 bài rơi đúng vào trường hợp
-  // "tình cờ bằng nhau" đó; lần này lượt sau ghi đè nên không hỏng, nhưng
-  // để nguyên thì một ngày nào đó nó sẽ hỏng im lặng.
-  async function nap(tep, dungDich) {
-   if (!existsSync(tep)) return 0;
-   let n = 0;
-   const rl = createInterface({
-    input: createReadStream(tep).pipe(createGunzip()),
-    crlfDelay: Infinity,
-   });
-
-   for await (const dong of rl) {
-    if (!dong.trim()) continue;
-    doc++;
-    let d;
-    try { d = JSON.parse(dong); } catch { boQua++; continue; }
-    if (!d.lessonId || !Array.isArray(d.cues) || d.cues.length === 0) { boQua++; continue; }
-
-    if (!banDo.has(d.lessonId)) { khongCoBai++; continue; }
-    const ma = banDo.get(d.lessonId);
-    if (!ma) { khongCoMa++; continue; }
-
-    // ⚠️ CHỈ nhận bản dịch khi SỐ DÒNG khớp số câu. Lệch một dòng là mọi
-    // câu sau đó mang nghĩa của câu khác — tệ hơn hẳn không có bản dịch,
-    // vì người học không có cách nào biết là nó lệch.
-    const vi = dungDich ? dich.get(d.lessonId) : undefined;
-    const dichVi = Array.isArray(vi) && vi.length === d.cues.length ? vi : undefined;
-    if (dichVi) coDich++;
-
-    if (apDung) {
-      await prisma.lessonTranscript.upsert({
-        where: { lessonId: d.lessonId },
-        create: {
-          lessonId: d.lessonId, videoId: ma, lang: 'en',
-          cues: d.cues, soCau: d.soCau, soTu: d.soTu,
-          ...(dichVi ? { dichVi } : {}),
-        },
-        update: {
-          videoId: ma, cues: d.cues, soCau: d.soCau, soTu: d.soTu,
-          // Không ghi đè bản dịch bằng `null` khi lượt này chưa có: bản dịch
-          // tới dần theo từng đợt, và xoá cái đã có là mất công dịch.
-          ...(dichVi ? { dichVi } : {}),
-        },
-      });
-    }
-    ghi++; n++;
-   }
-   return n;
-  }
-
-  // Bản dịch chỉ gán ở lượt CÓ CÂU MỚI. Khi nào `TEP_V2` phủ đủ 963 bài thì
-  // thay hẳn `TEP` bằng nó và đổi cờ này về lượt duy nhất còn lại.
-  const coV2 = existsSync(TEP_V2);
-  const nBase = await nap(TEP, !coV2);
-  const nBoSung = await nap(TEP_BO_SUNG, !coV2);
-  const nV2 = await nap(TEP_V2, true);
-
-  console.log(` phụ đề: đọc ${doc} · ${apDung ? 'ghi' : 'sẽ ghi'} ${ghi}` +
-    ` · bổ sung ${nBoSung}` +
-    ` · bản chấm câu mới ${nV2}/${nBase + nBoSung + nV2}` +
-    ` · bài không còn ${khongCoBai} · không rút được mã video ${khongCoMa} · hỏng ${boQua}` +
-    ` · kèm bản dịch ${coDich}`);
-
-  // ⚠️ CHỐT: khớp dưới 60% nghĩa là đang chạy nhầm database, hoặc id bài đã
-  // đổi sau một lần re-seed. Không có dòng này thì seed vẫn "Done." và
-  // deploy vẫn xanh trong khi kho phụ đề gần như rỗng — im lặng và sai.
-  //
-  // Đo thật 19/09/2026: chạy nhầm vào DB dev cục bộ cho ra 121/1030 (12%),
-  // đúng loại số mà nếu không cảnh báo thì tôi đã tưởng là bình thường.
-  const tiLe = doc > 0 ? (ghi / doc) * 100 : 0;
-  if (tiLe < 60) {
-    console.log(` ⚠️  CHỈ KHỚP ${tiLe.toFixed(0)}% — nghi chạy nhầm database` +
-      ` hoặc id bài đã đổi. Kho phụ đề có ${doc} bài, DB chỉ nhận ${ghi}.`);
-  }
+  console.log(` phụ đề: ${kho.length} bài trong kho · ${apDung ? 'thêm' : 'sẽ thêm'} ${dem.them} · ${apDung ? 'sửa' : 'sẽ sửa'} ${dem.sua} · không đổi ${dem.giong}` +
+    ` · bài không còn ${dem.khongCoBai} · không có link YouTube ${dem.khongCoMa} · đã đổi video ${dem.lechVideo} · dòng hỏng ${hong}`);
+  if (lech.length) console.log(`   đã đổi video, giữ nguyên phụ đề cũ: bài ${lech.slice(0, 20).join(', ')}`);
+  // Không có dòng này thì chạy nhầm database vẫn "Done." và kho phụ đề gần như rỗng, im lặng và sai.
+  for (const c of canhBao(dem)) console.log(` ⚠️  ${c}`);
   if (!apDung) console.log(' (chạy thử — thêm --apply để ghi thật)');
   console.log(' Done.');
 }

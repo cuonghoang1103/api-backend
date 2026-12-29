@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web — nhật ký báo "phụ đề chỉ khớp 13%", còn sửa phụ đề thì 1.873 bài không nhận (PHUDEMA2912)
+- **Triệu chứng:** đợt nào đưa web lên cũng hiện "CHỈ KHỚP 13%, nghi chạy nhầm database". Phụ đề trên web vẫn đủ 2.147 bài nên ai cũng quen bỏ qua.
+- **Nguyên nhân:** script nạp chỉ tìm mã YouTube ở `lessons.video_url`. Bài có video lồng tiếng thì ô đó là .mp4, YouTube đã chuyển sang `lesson_details.video_url_yt`. Tỉ lệ lại lấy số dòng của ba tệp chồng nhau làm mẫu số.
+- **Cách sửa (commit cùng mục này):** lấy mã theo đúng thứ tự của phòng học video, gộp ba tệp thành một bản mỗi bài, chỉ ghi khi khác, bài đổi video thì không gán phụ đề của video cũ. Cảnh báo đếm theo bài.
+- **Ảnh hưởng:** chưa ai mất phụ đề; chỉ là mọi bản sửa phụ đề sau này sẽ không tới 1.873 bài.
+- **Bài học:** cảnh báo kêu mãi mà không ai sửa thì coi như không có cảnh báo. Chuyển một cột đi nơi khác phải tìm hết những script còn đọc cột cũ.
+
 ### 29/12/2026 — Web — vài tệp kiểm có tên trong npm test mà chưa từng chạy (KIEMBOSOT2912)
 - **Triệu chứng:** `npm test` xanh, nhưng ba tệp kiểm của bài đọc, xếp câu và ngữ pháp không hề chạy; tệp thứ tư `ba.test.ts` có tên trong danh sách mà không có thật.
 - **Nguyên nhân:** danh sách gõ tay. Ba tệp bị nối vào sau `npm run nav:test`, thành tham số của lệnh khác; còn tên không có thật thì bộ chạy bỏ qua, không báo.

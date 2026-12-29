@@ -107,5 +107,5 @@ Thêm `case N` vào `bai/index.ts` cho mỗi bài mới.
 | Bài | Trạng thái |
 |---|---|
 | 0–5 | đợt 1 (05/10/2026) |
-| 8–16 | đã soạn (29/12/2026); Bài 10 có Kiểm tra chặng 2 (Bài 6–10). Bài kế tiếp: 17 |
+| 8–17 | đã soạn (29/12/2026); Bài 10 có Kiểm tra chặng 2 (Bài 6–10). Bài kế tiếp: 18 |
 | 6–40 | làn Gemini (29/11/2026): soạn ⇒ máy kiểm ⇒ Sonnet soát ⇒ sửa; HSK 2 = Bài 21–40 (OUTLINE thêm khi ghép) |

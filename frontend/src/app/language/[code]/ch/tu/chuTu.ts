@@ -54,6 +54,7 @@ export const KHOI: Record<string, string> = {
   冫: 'băng', 令: 'âm lìng', 禾: 'cây lúa', 火: 'lửa', 执: 'cầm giữ', 穴: 'hang', 牙: 'răng', 雨: 'mưa', 彐: 'bàn tay',
   寸: 'tấc', 王: 'ngọc', 先: 'âm xiān', 关: 'đóng', 井: 'giếng',
   扌: 'tay', 丁: 'cái đinh', 乃: 'âm nǎi', 田: 'ruộng', 亥: 'âm hài', 立: 'đứng', 竹: 'tre', 夭: 'nghiêng',
+  厶: 'riêng', 彳: 'bước trái', 亍: 'bước phải', 工: 'âm gōng', 纟: 'sợi tơ', 合: 'hợp', 邦: 'âm bāng', 巾: 'khăn', 艮: 'âm gèn',
 };
 /**
  * Chữ ghép đúng từ hai bộ phận viết rời, theo thứ tự viết. Chỉ gồm chữ đã dạy trong khoá; chữ không tách gọn thành hai khối
@@ -77,6 +78,7 @@ export const GHEP: Record<string, readonly [string, string]> = {
   冷: ['冫', '令'], 秋: ['禾', '火'], 热: ['执', '灬'], 穿: ['穴', '牙'], 雪: ['雨', '彐'],
   次: ['冫', '欠'], 时: ['日', '寸'], 间: ['门', '日'], 玩: ['王', '元'], 洗: ['氵', '先'], 送: ['关', '辶'], 进: ['井', '辶'],
   打: ['扌', '丁'], 奶: ['女', '乃'], 男: ['田', '力'], 孩: ['子', '亥'], 站: ['立', '占'], 笑: ['竹', '夭'],
+  公: ['八', '厶'], 问: ['门', '口'], 行: ['彳', '亍'], 吧: ['口', '巴'], 园: ['囗', '元'], 空: ['穴', '工'], 给: ['纟', '合'], 帮: ['邦', '巾'], 跟: ['足', '艮'],
 };
 /** Bài 0 chưa có bảng 12 chữ: sáu chữ mở đầu, dùng các bộ thủ vừa học. */
 const BAI_0: readonly [chu: string, pin: string, nghia: string][] = [

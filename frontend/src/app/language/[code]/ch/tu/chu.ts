@@ -19,6 +19,7 @@ const KHOI_EN: Record<string, string> = {
   冫: 'ice', 令: 'sound lìng', 禾: 'grain', 火: 'fire', 执: 'hold', 穴: 'cave', 牙: 'tooth', 雨: 'rain', 彐: 'hand',
   寸: 'inch', 王: 'jade', 先: 'sound xiān', 关: 'close', 井: 'well',
   扌: 'hand', 丁: 'nail', 乃: 'sound nǎi', 田: 'field', 亥: 'sound hài', 立: 'stand', 竹: 'bamboo', 夭: 'lean',
+  厶: 'private', 彳: 'left step', 亍: 'right step', 工: 'sound gōng', 纟: 'silk', 合: 'join', 邦: 'sound bāng', 巾: 'cloth', 艮: 'sound gèn',
 };
 /** Nghĩa của chữ ghép được bằng hai khối, cùng bộ khoá với GHEP. */
 const NGHIA_EN: Record<string, string> = {
@@ -34,6 +35,7 @@ const NGHIA_EN: Record<string, string> = {
   冷: 'cold', 秋: 'autumn', 热: 'hot', 穿: 'wear', 雪: 'snow',
   次: 'time (occurrence)', 时: 'time, hour', 间: 'between; room', 玩: 'play', 洗: 'wash', 送: 'give; see off', 进: 'enter',
   打: 'hit; play (ball)', 奶: 'milk; grandma (in 奶奶)', 男: 'male', 孩: 'child', 站: 'stand; station', 笑: 'laugh, smile',
+  公: 'public', 问: 'ask', 行: 'OK; go', 吧: 'suggestion particle', 园: 'garden', 空: 'free, empty', 给: 'for, give', 帮: 'help', 跟: 'with',
 };
 const THANH_EN = ['High and level.', 'Rises from the middle.', 'Dips low, then lifts.', 'Falls straight from the top.'];
 const LUOT_EN: Record<string, string> = { 妈: 'mum', 茶: 'tea', 马: 'horse', 是: 'to be', 书: 'book' };

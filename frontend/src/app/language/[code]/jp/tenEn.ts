@@ -26,6 +26,8 @@ const TEN: Record<string, string> = {
   'b5-nghe': 'Listening: where, how, who with, when?', 'b5-noi': 'Speaking: talk about a trip — where, how, who with, when', 'b5-bai-tap': 'Lesson 5 exercises — translation, particles, sentence building, reading', 'b5-kiem-tra': 'Checkpoint test 1 (Lessons 0–5) — JLPT N5 style',
   'b6-hoi-thoai': 'Dialogue: いっしょに 食べませんか・しゅうまつに 何を しましたか', 'b6-tu-vung': 'Vocabulary: eating and drinking, studying, daily routine, invitations', 'b6-ngu-phap': 'Grammar: N を V ます, 何を・何も, N で (place), いつも・よく・ときどき, 〜ませんか, 〜ましょう', 'b6-kanji': 'Kanji: 食・飲・見・聞・読・書・買・魚',
   'b6-nghe': 'Listening: what, where, and will you come along?', 'b6-noi': 'Speaking: your daily routine and inviting a friend', 'b6-bai-tap': 'Lesson 6 exercises — translation, particles, sentence building, reading',
+  'b7-hoi-thoai': 'Dialogue: だれに もらいましたか・もう 出しましたか', 'b7-tu-vung': 'Vocabulary: giving and receiving, family, gifts, もう・まだ', 'b7-ngu-phap': 'Grammar: あげます, もらいます, くれます, 人に V ます, もう 〜ました, まだです', 'b7-kanji': 'Kanji: 父・母・子・男・女・会・社・花',
+  'b7-nghe': 'Listening: who gave what to whom, and is it done yet?', 'b7-noi': 'Speaking: talk about presents and what you have already done', 'b7-bai-tap': 'Lesson 7 exercises — translation, choosing the right verb, sentence building, reading',
 };
 
 export const JP_EN: KhoaEn = {

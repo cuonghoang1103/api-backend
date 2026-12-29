@@ -1,0 +1,247 @@
+{
+ "ma": "06-quay-vlog",
+ "nn": "en",
+ "ten": "Quay vlog",
+ "cau": [
+  {
+   "cap": "A2",
+   "hoi": "What is your channel about?",
+   "nghiaHoi": "Kênh của bạn nói về gì?",
+   "ngan": "It's about daily life and coding.",
+   "nghiaNgan": "Về đời sống hằng ngày và lập trình.",
+   "day": "It's about daily life and coding. I show how I work, what I eat, and the mistakes I make.",
+   "nghiaDay": "Về đời sống hằng ngày và lập trình. Mình quay cách mình làm việc, món mình ăn và cả những lỗi mình mắc.",
+   "meo": "\"It's about\" + chủ đề là câu trả lời gọn nhất. Đừng nói \"My channel talks about me is a coder\": một câu chỉ cần một động từ chính."
+  },
+  {
+   "cap": "A2",
+   "hoi": "How often do you post?",
+   "nghiaHoi": "Bao lâu bạn đăng một lần?",
+   "ngan": "I post once a week.",
+   "nghiaNgan": "Mỗi tuần mình đăng một lần.",
+   "day": "I post once a week, on Sunday evening. When I'm very busy, I make a short video instead.",
+   "nghiaDay": "Mỗi tuần mình đăng một lần, vào tối Chủ nhật. Tuần nào bận quá thì mình làm một video ngắn thay vào đó.",
+   "meo": "\"Once a week\", \"twice a week\", \"three times a week\". Đăng video dùng \"post\" hay \"upload\" đều được."
+  },
+  {
+   "cap": "A2",
+   "hoi": "What are we doing today?",
+   "nghiaHoi": "Hôm nay mình làm gì nhỉ?",
+   "ngan": "Today we're visiting a night market.",
+   "nghiaNgan": "Hôm nay mình đi chợ đêm.",
+   "day": "Today we're visiting a night market. I'm very hungry, so first we're going to find some noodles.",
+   "nghiaDay": "Hôm nay mình đi chợ đêm. Mình đói lắm rồi, nên trước hết tìm một tô mì đã.",
+   "meo": "Tự hỏi rồi tự đáp là cách mở vlog rất dễ dùng. Nói với người xem bằng \"we\" nghe như rủ họ đi cùng."
+  },
+  {
+   "cap": "A2",
+   "hoi": "What do you use to film?",
+   "nghiaHoi": "Bạn quay bằng gì?",
+   "ngan": "Just my phone and a small microphone.",
+   "nghiaNgan": "Chỉ điện thoại và một cái micro nhỏ.",
+   "day": "Just my phone and a small microphone. The microphone was cheap, but it made my videos much better.",
+   "nghiaDay": "Chỉ điện thoại và một cái micro nhỏ. Cái micro rẻ thôi, nhưng nhờ nó mà video của mình khá hơn nhiều.",
+   "meo": "\"Film\" ở đây là động từ: quay. \"Made my videos much better\" là make + vật + tính từ, không cần \"become\"."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Is it okay if I film here?",
+   "nghiaHoi": "Mình quay ở đây được không ạ?",
+   "ngan": "Sure, but please don't film the customers.",
+   "nghiaNgan": "Được, nhưng đừng quay khách nhé.",
+   "day": "Sure, but please don't film the customers. You can film the kitchen if you ask the cook first.",
+   "nghiaDay": "Được, nhưng đừng quay khách nhé. Bạn quay khu bếp cũng được, nếu hỏi đầu bếp trước.",
+   "meo": "Hỏi xin phép bằng câu này lịch sự hơn \"Can I film?\". Nếu được đồng ý, cảm ơn và nói bạn sẽ quay trong bao lâu."
+  },
+  {
+   "cap": "A2",
+   "hoi": "What did you think of the food?",
+   "nghiaHoi": "Bạn thấy món ăn thế nào?",
+   "ngan": "It was great. The soup was my favorite.",
+   "nghiaNgan": "Ngon lắm. Mình thích nhất món canh.",
+   "day": "It was great. The soup was my favorite because it was hot and a little sour. I want to come back.",
+   "nghiaDay": "Ngon lắm. Mình thích nhất món canh vì nó nóng và hơi chua. Mình muốn quay lại.",
+   "meo": "\"Delicious\" đúng nhưng dễ bị lặp. Nói một chi tiết như \"hot\", \"sour\", \"crispy\" thì người xem hình dung được hơn."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Do you get nervous on camera?",
+   "nghiaHoi": "Lên hình bạn có hồi hộp không?",
+   "ngan": "Yes, but it's getting easier.",
+   "nghiaNgan": "Có, nhưng càng ngày càng dễ hơn.",
+   "day": "Yes, but it's getting easier. I talk to the camera like I'm talking to one friend.",
+   "nghiaDay": "Có, nhưng càng ngày càng dễ hơn. Mình nói với máy quay như đang nói với một người bạn.",
+   "meo": "\"Nervous\" là hồi hộp, lo; \"boring\" và \"bored\" thì khác hẳn. \"It's getting easier\" là get + so sánh hơn, tả sự thay đổi dần."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Where can people find you?",
+   "nghiaHoi": "Mọi người tìm bạn ở đâu?",
+   "ngan": "The link is in the description.",
+   "nghiaNgan": "Đường dẫn ở phần mô tả.",
+   "day": "The link is in the description. If you have a question, write a comment, and I'll try to answer it.",
+   "nghiaDay": "Đường dẫn ở phần mô tả. Bạn có câu hỏi thì để lại bình luận, mình sẽ cố trả lời.",
+   "meo": "Nói \"in the description\", \"in the comments\". \"Leave a comment\" cũng rất phổ biến, nghĩa như \"write a comment\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Why did you start making videos?",
+   "nghiaHoi": "Vì sao bạn bắt đầu làm video?",
+   "ngan": "I wanted to practice speaking, and nobody was around to talk to.",
+   "nghiaNgan": "Mình muốn luyện nói mà chẳng có ai để nói chuyện.",
+   "day": "I wanted to practice speaking, and nobody was around to talk to. So I talked to my phone. After a while, people started leaving comments, and I realized I wasn't the only one learning.",
+   "nghiaDay": "Mình muốn luyện nói mà chẳng có ai để nói chuyện. Thế là mình nói với điện thoại. Được một thời gian, mọi người bắt đầu để lại bình luận, và mình nhận ra không chỉ có mình đang học.",
+   "meo": "\"Talk to\" cần giữ giới từ kể cả ở cuối câu: \"nobody to talk to\". \"Start\" theo sau bằng \"leaving\" hay \"to leave\" đều đúng."
+  },
+  {
+   "cap": "B1",
+   "hoi": "How long does it take you to make one video?",
+   "nghiaHoi": "Làm một video bạn mất bao lâu?",
+   "ngan": "About a day of filming and two evenings of editing.",
+   "nghiaNgan": "Khoảng một ngày quay và hai buổi tối dựng.",
+   "day": "About a day of filming and two evenings of editing. It used to take me a whole week, but now I plan the shots first, so I film a lot less than I used to.",
+   "nghiaDay": "Khoảng một ngày quay và hai buổi tối dựng. Trước đây mình mất cả tuần, nhưng giờ mình lên danh sách cảnh trước nên quay ít hơn hẳn.",
+   "meo": "\"It takes me two hours to edit\" là khuôn chuẩn: it takes + người + thời gian + to. \"Shot\" là một cảnh quay, không phải cái bắn."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What do you do when you forget your words?",
+   "nghiaHoi": "Đang quay mà quên lời thì bạn làm gì?",
+   "ngan": "I stop, take a breath, and say the sentence again.",
+   "nghiaNgan": "Mình dừng lại, hít một hơi rồi nói lại câu đó.",
+   "day": "I stop, take a breath, and say the whole sentence again. It's easy to cut later. Sometimes I leave the mistake in, because people seem to like it when I laugh at myself.",
+   "nghiaDay": "Mình dừng lại, hít một hơi rồi nói lại cả câu. Sau này cắt rất dễ. Đôi khi mình để nguyên lỗi, vì hình như mọi người thích lúc mình tự cười mình.",
+   "meo": "Nói lại CẢ câu thì lúc dựng mới dễ cắt. \"Breath\" /breθ/ là danh từ, \"breathe\" /briːð/ là động từ."
+  },
+  {
+   "cap": "B1",
+   "hoi": "How do you deal with mean comments?",
+   "nghiaHoi": "Gặp bình luận ác ý thì bạn xử lý thế nào?",
+   "ngan": "If there's nothing useful in it, I delete it and move on.",
+   "nghiaNgan": "Không có gì hữu ích thì mình xoá rồi thôi.",
+   "day": "I ask myself if there's anything useful in it. If someone says the sound is bad, that's helpful, even if it's rude. If they're just being mean, I delete it and move on.",
+   "nghiaDay": "Mình tự hỏi trong đó có gì hữu ích không. Ai đó bảo âm thanh dở thì đó là góp ý có ích, dù nói hơi thô. Còn nếu họ chỉ ác ý thì mình xoá rồi thôi.",
+   "meo": "\"Mean\" ở đây là tính từ: ác ý. \"They're being mean\" tả hành vi lúc đó, còn \"They're mean\" là nhận xét về con người."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What's the best part of living here?",
+   "nghiaHoi": "Sống ở đây thích nhất điều gì?",
+   "ngan": "You're never far from the sea.",
+   "nghiaNgan": "Lúc nào cũng gần biển.",
+   "day": "You're never far from the sea. After work, I can be on the beach in ten minutes. The bad part is that everything gets crowded in summer, so I go early in the morning.",
+   "nghiaDay": "Lúc nào cũng gần biển. Tan làm, mười phút sau mình đã ở bãi biển. Dở ở chỗ mùa hè đâu cũng đông, nên mình đi từ sáng sớm.",
+   "meo": "\"You\" ở đây là nói chung mọi người, không phải riêng người đối diện. Khen kèm một điểm chưa hay thì nghe thật hơn. \"Beach\" có âm /iː/ dài, đọc cho rõ."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Can you show us how you make it?",
+   "nghiaHoi": "Bạn chỉ mọi người cách làm món này được không?",
+   "ngan": "Sure. First, you wash the rice, and then you let it sit.",
+   "nghiaNgan": "Được chứ. Đầu tiên vo gạo, rồi để yên một lúc.",
+   "day": "Sure. First, you wash the rice until the water is almost clear. Then you let it sit for twenty minutes. Don't skip that part, or it'll come out dry.",
+   "nghiaDay": "Được chứ. Đầu tiên vo gạo tới khi nước gần trong. Rồi để yên hai mươi phút. Đừng bỏ bước này, không thì cơm sẽ bị khô.",
+   "meo": "Chỉ cách làm thì dùng \"you\" + hiện tại đơn hoặc ra lệnh nhẹ. \"Come out\" ở đây là thành phẩm ra sao: \"It came out great\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What surprised you most on this trip?",
+   "nghiaHoi": "Chuyến này điều gì làm bạn bất ngờ nhất?",
+   "ngan": "How quiet the city was at night.",
+   "nghiaNgan": "Thành phố về đêm yên tĩnh đến thế.",
+   "day": "How quiet the city was at night. I expected music everywhere, but by ten o'clock, the streets were almost empty. I ended up having the best noodles of the trip at a place with no name.",
+   "nghiaDay": "Thành phố về đêm yên tĩnh đến thế. Mình cứ nghĩ đâu cũng có nhạc, vậy mà mười giờ đường đã gần như vắng tanh. Cuối cùng mình ăn được tô mì ngon nhất chuyến đi ở một quán không tên.",
+   "meo": "\"How quiet the city was\" giữ trật tự câu kể, không đảo \"was\". \"End up\" + -ing là rốt cuộc lại làm gì, thường ngoài dự tính."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Would you like to say something to the camera?",
+   "nghiaHoi": "Bạn có muốn nói gì với máy quay không?",
+   "ngan": "Hi, everyone! Come and visit us.",
+   "nghiaNgan": "Chào mọi người! Ghé chơi với quán nhé.",
+   "day": "Hi, everyone! I've been selling coffee here for eleven years. If you're ever in the area, come and say hello, and the first cup is on me.",
+   "nghiaDay": "Chào mọi người! Mình bán cà phê ở đây mười một năm rồi. Có dịp qua khu này thì ghé chào một tiếng, ly đầu mình mời.",
+   "meo": "Hỏi khách mời bằng \"Would you like to...?\" để họ dễ từ chối nếu ngại. \"It's on me\" là để mình trả, mình mời."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Any tips for someone starting out?",
+   "nghiaHoi": "Có lời khuyên nào cho người mới bắt đầu không?",
+   "ngan": "Make ten bad videos as fast as you can.",
+   "nghiaNgan": "Làm mười video dở càng nhanh càng tốt.",
+   "day": "Make ten bad videos as fast as you can. You'll learn more from those than from any course. And fix the sound before you buy a better camera, because people stop watching when they can't hear you.",
+   "nghiaDay": "Làm mười video dở càng nhanh càng tốt. Bạn sẽ học được nhiều hơn từ chúng so với bất kỳ khoá học nào. Và lo phần âm thanh trước khi mua máy quay xịn, vì không nghe rõ là người ta bỏ xem.",
+   "meo": "\"Any tips...?\" là dạng rút gọn thân mật của \"Do you have any tips...?\". \"Tip\" đếm được, còn \"advice\" thì không: \"some advice\", không có \"advices\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What's coming up next on your channel?",
+   "nghiaHoi": "Sắp tới kênh của bạn có gì?",
+   "ngan": "I'm spending a week with no English subtitles.",
+   "nghiaNgan": "Mình sẽ thử một tuần không bật phụ đề tiếng Anh.",
+   "day": "Next week, I'm trying something new: seven days of watching everything with no subtitles. I'll film a short update every night, even if it goes badly. If you want to join me, tell me what you're watching.",
+   "nghiaDay": "Tuần tới mình thử một thứ mới: bảy ngày xem gì cũng không bật phụ đề. Tối nào mình cũng quay một đoạn cập nhật ngắn, kể cả khi không suôn sẻ. Bạn muốn làm cùng thì kể mình nghe bạn đang xem gì nhé.",
+   "meo": "Kế hoạch đã sắp xếp thì dùng hiện tại tiếp diễn: \"Next week, I'm trying...\". \"Coming up\" là sắp tới, sắp lên sóng."
+  },
+  {
+   "cap": "B2",
+   "hoi": "How do you make an ordinary day interesting to watch?",
+   "nghiaHoi": "Làm sao để một ngày bình thường vẫn đáng xem?",
+   "ngan": "I start with a small problem and don't solve it until the end.",
+   "nghiaNgan": "Mình mở đầu bằng một rắc rối nhỏ và để tới cuối mới giải quyết.",
+   "day": "I look for one small problem in the day, show it in the first ten seconds, and don't solve it until the end. It can be as silly as a broken umbrella. Viewers will forgive an ordinary day, but not one where nothing is at stake.",
+   "nghiaDay": "Mình tìm một rắc rối nhỏ trong ngày, cho hiện ngay mười giây đầu, và để tới cuối mới giải quyết. Có khi chỉ là chuyện vớ vẩn như cái ô hỏng. Người xem bỏ qua cho một ngày bình thường, nhưng không bỏ qua cho một ngày chẳng có gì để hồi hộp.",
+   "meo": "\"At stake\" là có thứ để được hoặc mất. \"As silly as\" + danh từ dùng để nói \"chỉ là chuyện vớ vẩn như...\"."
+  },
+  {
+   "cap": "B2",
+   "hoi": "How much of your real life do you show?",
+   "nghiaHoi": "Bạn cho người xem thấy bao nhiêu phần đời thật?",
+   "ngan": "My work and my mistakes, but not my family.",
+   "nghiaNgan": "Công việc và những lần mình sai, nhưng không có gia đình.",
+   "day": "My work, my mistakes, and my messy desk, but not my family, because they never signed up for this. If I'm not sure about a clip, I leave it for a week. If I still hesitate after that, it doesn't go in.",
+   "nghiaDay": "Công việc, những lần mình sai và cái bàn bừa bộn, nhưng không có gia đình, vì họ có đăng ký chuyện này đâu. Đoạn nào chưa chắc, mình để đó một tuần. Sau đó vẫn còn lưỡng lự thì mình không đưa vào.",
+   "meo": "\"Sign up for\" nghĩa đen là đăng ký, nghĩa bóng là chấp nhận từ đầu. Người khác có trong hình thì hỏi họ trước, nhất là khi quay trẻ em."
+  },
+  {
+   "cap": "B2",
+   "hoi": "Would you take money to promote something you don't use?",
+   "nghiaHoi": "Bạn có nhận tiền quảng cáo thứ mình không dùng không?",
+   "ngan": "No. It's not worth losing people's trust over.",
+   "nghiaNgan": "Không. Mất lòng tin của mọi người vì nó thì không đáng.",
+   "day": "No. It takes years to earn people's trust and one bad ad to lose it. I do take sponsors, but I use the product for a month first, and I always say at the start of the video that I'm being paid.",
+   "nghiaDay": "Không. Mất nhiều năm mới có được lòng tin, mà một quảng cáo dở là mất. Mình có nhận tài trợ, nhưng dùng sản phẩm một tháng trước đã, và luôn nói ngay đầu video là mình được trả tiền.",
+   "meo": "\"I do take sponsors\" thêm \"do\" để nhấn: có chứ không phải không. Nhiều nơi có quy định phải nói rõ khi video được tài trợ, nên kiểm tra luật ở chỗ bạn."
+  },
+  {
+   "cap": "B2",
+   "hoi": "What did you cut from this video, and why?",
+   "nghiaHoi": "Bạn đã cắt gì khỏi video này, vì sao?",
+   "ngan": "My favorite shot, because it slowed everything down.",
+   "nghiaNgan": "Cảnh mình thích nhất, vì nó làm cả video chậm lại.",
+   "day": "I cut my favorite shot, a long one of the sunrise. It was beautiful, but it slowed everything down, and it was really there for me rather than for the viewer. That's usually the test: who is this shot for?",
+   "nghiaDay": "Mình cắt cảnh mình thích nhất, một cảnh dài quay mặt trời mọc. Đẹp thật, nhưng nó làm cả video chậm lại, và nó nằm đó vì mình chứ không vì người xem. Mình hay thử bằng câu này: cảnh này dành cho ai?",
+   "meo": "\"Cut something from\" là cắt bỏ khỏi. \"Slow something down\" tách được: \"slow it down\", không nói \"slow down it\"."
+  },
+  {
+   "cap": "B2",
+   "hoi": "How has filming changed the way you travel?",
+   "nghiaHoi": "Quay phim đã thay đổi cách bạn đi chơi thế nào?",
+   "ngan": "I notice more, but I have to remind myself to put the camera down.",
+   "nghiaNgan": "Mình để ý nhiều hơn, nhưng phải tự nhắc đặt máy xuống.",
+   "day": "I notice more: signs, sounds, the way people carry things. But there's a cost. I once realized I'd filmed an entire festival and couldn't remember any of it, so now I put the camera away for the last hour.",
+   "nghiaDay": "Mình để ý nhiều hơn: biển hiệu, âm thanh, cách người ta mang đồ. Nhưng cũng có cái giá. Có lần mình nhận ra đã quay cả một lễ hội mà chẳng nhớ gì, nên giờ mình cất máy vào giờ cuối.",
+   "meo": "\"The way people carry things\" nghĩa là \"cách mà\", không cần thêm \"how\" sau \"the way\". \"I realized I'd filmed\" là nhận ra điều đã xảy ra trước đó."
+  },
+  {
+   "cap": "B2",
+   "hoi": "Do you worry about running out of ideas?",
+   "nghiaHoi": "Bạn có lo cạn ý tưởng không?",
+   "ngan": "Not really. I worry more about running out of energy.",
+   "nghiaNgan": "Không hẳn. Mình lo cạn sức hơn.",
+   "day": "Not really. I keep a list on my phone, and most of it comes from questions people ask me. What I worry about is running out of energy, so I take one week off every two months, whether I feel tired or not.",
+   "nghiaDay": "Không hẳn. Mình giữ một danh sách trong điện thoại, phần lớn từ câu hỏi mọi người gửi. Cái mình lo là cạn sức, nên cứ hai tháng mình nghỉ một tuần, dù có thấy mệt hay không.",
+   "meo": "\"What I worry about is...\" đưa ý chính ra cuối câu để nhấn. \"Whether... or not\" là \"dù có... hay không\"."
+  }
+ ]
+}

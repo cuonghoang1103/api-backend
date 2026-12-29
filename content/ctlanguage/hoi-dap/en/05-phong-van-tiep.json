@@ -1,0 +1,87 @@
+{
+ "ma": "05-phong-van-tiep",
+ "nn": "en",
+ "ten": "Phỏng vấn, phần tiếp",
+ "cau": [
+  {
+   "cap": "A2",
+   "hoi": "Can you hear me okay?",
+   "nghiaHoi": "Bạn nghe tôi rõ không?",
+   "ngan": "Yes, I can hear you fine.",
+   "nghiaNgan": "Dạ em nghe rõ ạ.",
+   "day": "Yes, I can hear you fine, but I can't see you yet. Is your camera on?",
+   "nghiaDay": "Dạ em nghe rõ, nhưng chưa thấy hình. Camera của anh đã bật chưa ạ?",
+   "meo": "Mở đầu phỏng vấn trực tuyến gần như lúc nào cũng có câu này. \"Hear\" là nghe thấy, \"listen\" là chủ động lắng nghe, nên không nói \"Can you listen me?\"."
+  },
+  {
+   "cap": "A2",
+   "hoi": "How do you get to work now?",
+   "nghiaHoi": "Hiện giờ bạn đi làm bằng gì?",
+   "ngan": "I ride my motorbike.",
+   "nghiaNgan": "Em đi xe máy.",
+   "day": "I ride my motorbike. It takes about twenty minutes, but it's a little longer when it rains.",
+   "nghiaDay": "Em đi xe máy. Mất khoảng hai mươi phút, trời mưa thì lâu hơn một chút.",
+   "meo": "\"Get to work\" ở đây là đi tới chỗ làm. \"Go to work\" không có \"the\". Đi xe máy, xe đạp dùng \"ride\"; ô tô dùng \"drive\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Have you ever worked with a difficult customer?",
+   "nghiaHoi": "Bạn từng làm việc với khách hàng khó tính chưa?",
+   "ngan": "Yes. I let him finish before I said anything.",
+   "nghiaNgan": "Có ạ. Em để anh ấy nói hết rồi mới lên tiếng.",
+   "day": "Yes. One customer called three times in one morning because he couldn't log in. I let him finish, told him what I was checking, and called him back when it was fixed. He was much calmer after that.",
+   "nghiaDay": "Có ạ. Có một khách gọi ba lần trong một buổi sáng vì không đăng nhập được. Em để anh ấy nói hết, báo em đang kiểm tra gì, rồi gọi lại khi đã sửa xong. Sau đó anh ấy dịu hơn hẳn.",
+   "meo": "\"Have you ever...?\" hỏi trải nghiệm; khi kể câu chuyện cụ thể thì chuyển sang quá khứ đơn: \"One customer called\". Tránh chê khách hàng cũ trong lúc phỏng vấn."
+  },
+  {
+   "cap": "B1",
+   "hoi": "How do you plan your day?",
+   "nghiaHoi": "Bạn sắp xếp một ngày làm việc thế nào?",
+   "ngan": "I do the hardest thing before lunch.",
+   "nghiaNgan": "Em làm việc khó nhất trước giờ trưa.",
+   "day": "I pick three things in the morning and do the hardest one before lunch. I answer messages in the afternoon, when it's harder for me to focus anyway.",
+   "nghiaDay": "Buổi sáng em chọn ba việc và làm việc khó nhất trước giờ trưa. Buổi chiều em trả lời tin nhắn, vì lúc đó đằng nào em cũng khó tập trung.",
+   "meo": "\"Anyway\" cuối câu nghĩa là \"đằng nào cũng\". \"Focus\" đi với \"on\": \"focus on one task\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What did you like about your last job?",
+   "nghiaHoi": "Bạn thích điều gì ở công việc trước?",
+   "ngan": "My manager explained why, not just what.",
+   "nghiaNgan": "Quản lý của em giải thích cả lý do, không chỉ giao việc.",
+   "day": "I liked that my manager explained why we were doing something, not just what to do. It made it easier to solve problems on my own. I'd love to find that again.",
+   "nghiaDay": "Em thích ở chỗ quản lý giải thích vì sao phải làm, không chỉ bảo làm gì. Nhờ vậy em tự giải quyết vấn đề dễ hơn. Em rất mong gặp lại điều đó.",
+   "meo": "Kể điều tốt ở chỗ cũ cũng là cách nói bạn cần gì ở chỗ mới. \"On my own\" là tự mình, bằng \"by myself\"."
+  },
+  {
+   "cap": "B2",
+   "hoi": "How do you react when someone criticizes your work?",
+   "nghiaHoi": "Khi có người chê việc mình làm, bạn phản ứng thế nào?",
+   "ngan": "I ask for an example, and I wait a day if it stings.",
+   "nghiaNgan": "Em xin một ví dụ, và nếu thấy chạnh lòng thì đợi một ngày.",
+   "day": "My first reaction is to defend myself, so I've learned to ask for an example instead. If it stings, I wait a day before I answer. More often than not, there's something in it I can use, even if I don't agree with all of it.",
+   "nghiaDay": "Phản ứng đầu tiên của em là tự bào chữa, nên em tập hỏi xin một ví dụ thay vào đó. Nếu thấy chạnh lòng, em đợi một ngày rồi mới trả lời. Phần lớn các lần đều có điều em dùng được, dù em không đồng ý hết.",
+   "meo": "\"It stings\" là nghe thấy nhói, chạnh lòng. \"More often than not\" là \"phần lớn các lần\", mềm hơn \"always\"."
+  },
+  {
+   "cap": "B2",
+   "hoi": "You've changed jobs twice in three years. Why?",
+   "nghiaHoi": "Bạn đổi việc hai lần trong ba năm. Vì sao vậy?",
+   "ngan": "The first company closed, and the second job wasn't what I'd been promised.",
+   "nghiaNgan": "Công ty đầu đóng cửa, còn việc thứ hai không giống những gì đã hứa với em.",
+   "day": "The first company closed, so that one wasn't really my choice. The second job turned out to be mostly data entry, not what I'd been promised. That's why I'm asking a lot of questions today: I'd like to stay somewhere for a while.",
+   "nghiaDay": "Công ty đầu đóng cửa nên lần đó không hẳn do em chọn. Việc thứ hai hoá ra chủ yếu là nhập dữ liệu, không giống những gì đã hứa. Vì vậy hôm nay em hỏi nhiều: em muốn gắn bó lâu một chút.",
+   "meo": "Nói sự việc, không trách ai. \"What I'd been promised\" là thể bị động ở quá khứ hoàn thành: người ta hứa trước, bạn vào làm sau."
+  },
+  {
+   "cap": "B2",
+   "hoi": "How do you get people to agree when you're not the boss?",
+   "nghiaHoi": "Không phải sếp thì bạn làm sao để mọi người đồng thuận?",
+   "ngan": "I show them something small that already works.",
+   "nghiaNgan": "Em cho họ xem một bản nhỏ đã chạy được.",
+   "day": "I show them something small that already works, because it's hard to argue about an idea nobody can see. I also talk to the most doubtful person first, on their own. They usually spot a real problem, and fixing it wins over everyone else.",
+   "nghiaDay": "Em cho họ xem một bản nhỏ đã chạy được, vì khó mà tranh luận về một ý tưởng chẳng ai nhìn thấy. Em cũng nói chuyện riêng trước với người nghi ngại nhất. Họ thường chỉ ra một vấn đề có thật, và sửa được nó là thuyết phục được những người còn lại.",
+   "meo": "\"Win somebody over\" là thuyết phục được ai đó đứng về phía mình. \"Get people to agree\" có \"to\", khác \"make people agree\" không có \"to\"."
+  }
+ ]
+}

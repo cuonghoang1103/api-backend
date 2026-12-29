@@ -1,0 +1,87 @@
+{
+ "ma": "07-day-hoc",
+ "nn": "en",
+ "ten": "Dạy học",
+ "cau": [
+  {
+   "cap": "A2",
+   "hoi": "Can everyone see my screen?",
+   "nghiaHoi": "Mọi người thấy màn hình của mình chưa?",
+   "ngan": "Yes, we can see it.",
+   "nghiaNgan": "Dạ thấy rồi ạ.",
+   "day": "Yes, we can see it, but the text is very small. Can you make it bigger?",
+   "nghiaDay": "Dạ thấy rồi, nhưng chữ nhỏ quá. Thầy phóng to lên được không ạ?",
+   "meo": "\"Everyone\" đi với động từ số ít: \"Everyone is here\", dù nghĩa là nhiều người. \"Make it bigger\" là phóng to, câu rất hay dùng khi dạy trực tuyến."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Do you have any questions so far?",
+   "nghiaHoi": "Tới đây có ai hỏi gì không?",
+   "ngan": "Yes. What does this word mean?",
+   "nghiaNgan": "Có ạ. Từ này nghĩa là gì ạ?",
+   "day": "Yes. What does this word mean? I understand the example, but I don't understand the word.",
+   "nghiaDay": "Có ạ. Từ này nghĩa là gì ạ? Em hiểu ví dụ, nhưng không hiểu từ đó.",
+   "meo": "Hỏi nghĩa: \"What does it mean?\", không phải \"What does it means?\" hay \"What is it mean?\". Sau \"does\" động từ giữ nguyên mẫu."
+  },
+  {
+   "cap": "A2",
+   "hoi": "What are we going to learn today?",
+   "nghiaHoi": "Hôm nay mình học gì?",
+   "ngan": "We're going to make a simple web page.",
+   "nghiaNgan": "Hôm nay mình làm một trang web đơn giản.",
+   "day": "We're going to make a simple web page. At the end of the class, you'll have a page with your name and a picture.",
+   "nghiaDay": "Hôm nay mình làm một trang web đơn giản. Cuối buổi, mỗi bạn sẽ có một trang có tên và một tấm ảnh.",
+   "meo": "Nói ngay cuối buổi học viên LÀM được gì thì dễ hiểu hơn đọc tên chương. \"At the end of\" là vào lúc cuối, \"in the end\" là rốt cuộc."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Could you explain that one more time?",
+   "nghiaHoi": "Thầy giải thích lại lần nữa được không ạ?",
+   "ngan": "Of course. Let me try a different example.",
+   "nghiaNgan": "Được chứ. Để mình thử ví dụ khác.",
+   "day": "Of course. Let me try a different example. Think of a variable as a box with a label on it. You can change what's inside, but the label stays the same.",
+   "nghiaDay": "Được chứ. Để mình thử ví dụ khác. Cứ coi biến như một cái hộp có dán nhãn. Bạn đổi được thứ bên trong, nhưng cái nhãn vẫn vậy.",
+   "meo": "Giảng lại thì đổi ví dụ, đừng chỉ nói chậm hơn. \"Think of A as B\" là coi A như B, một khuôn rất tiện để giải thích."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Who wants to go first?",
+   "nghiaHoi": "Ai muốn làm trước nào?",
+   "ngan": "I'll go first, but I might need some help.",
+   "nghiaNgan": "Em làm trước, nhưng chắc cần giúp một chút.",
+   "day": "I'll go first, but I might need some help with the last part. I got the first two answers, and then I wasn't sure what the third question was asking.",
+   "nghiaDay": "Em làm trước, nhưng phần cuối chắc cần giúp một chút. Hai câu đầu em làm được, còn câu ba em chưa rõ đề hỏi gì.",
+   "meo": "\"Go first\" là làm trước, nói trước. Không ai xung phong thì hỏi nhẹ hơn: \"Would anyone like to try?\" rồi đợi vài giây."
+  },
+  {
+   "cap": "B1",
+   "hoi": "How do I get better at this?",
+   "nghiaHoi": "Làm sao để em khá lên?",
+   "ngan": "Do a little every day, and check your work out loud.",
+   "nghiaNgan": "Mỗi ngày làm một ít, rồi kiểm bài thành tiếng.",
+   "day": "Do a little every day instead of a lot on Sunday. When you finish, explain your answer out loud, as if you were teaching a friend. If you get stuck in the explanation, that's the part to study.",
+   "nghiaDay": "Mỗi ngày làm một ít, thay vì dồn hết vào Chủ nhật. Làm xong thì giải thích đáp án thành tiếng, như đang dạy một người bạn. Bị ấp úng ở đâu thì đó là phần cần học.",
+   "meo": "\"Get better at\" + danh từ hoặc -ing: \"get better at speaking\". \"As if you were teaching\" tả chuyện tưởng tượng."
+  },
+  {
+   "cap": "B2",
+   "hoi": "How do you teach a class with very different levels?",
+   "nghiaHoi": "Lớp có trình độ quá chênh lệch thì dạy thế nào?",
+   "ngan": "Everyone gets the same task, but not the same amount of help.",
+   "nghiaNgan": "Ai cũng làm cùng một bài, nhưng mức hỗ trợ khác nhau.",
+   "day": "I give everyone the same task, but not the same amount of help. Beginners get a half-finished example, and stronger students get a harder question at the end. That way, nobody feels singled out, and we can still talk about the answers together.",
+   "nghiaDay": "Mình giao cả lớp cùng một bài, nhưng mức hỗ trợ khác nhau. Người mới có một ví dụ làm sẵn một nửa, bạn khá hơn có thêm câu khó ở cuối. Như vậy không ai thấy mình bị tách riêng, và cả lớp vẫn chữa bài chung được.",
+   "meo": "\"Single somebody out\" là tách riêng một người ra để chú ý, khen hay chê đều được, và thường làm họ ngại. \"Half-finished\" có gạch nối khi đứng trước danh từ."
+  },
+  {
+   "cap": "B2",
+   "hoi": "What do you do when nobody answers your question?",
+   "nghiaHoi": "Đặt câu hỏi mà cả lớp im lặng thì bạn làm gì?",
+   "ngan": "I wait longer than feels comfortable.",
+   "nghiaNgan": "Mình đợi lâu hơn mức mình thấy thoải mái.",
+   "day": "I wait longer than feels comfortable, at least ten seconds. If it's still quiet, I assume the question was the problem and break it into something smaller, or I have them talk in pairs first. People will share an answer once a partner has nodded at it.",
+   "nghiaDay": "Mình đợi lâu hơn mức mình thấy thoải mái, ít nhất mười giây. Nếu vẫn im, mình coi như câu hỏi có vấn đề và chia nó nhỏ ra, hoặc cho các bạn trao đổi theo cặp trước. Có bạn cùng cặp gật đầu rồi thì người ta mới dám nói.",
+   "meo": "\"Have somebody do something\" là cho hoặc nhờ ai làm gì, động từ không có \"to\": \"have them talk\". Đợi im lặng khó hơn mình tưởng, tập đếm thầm tới mười."
+  }
+ ]
+}

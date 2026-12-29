@@ -299,7 +299,7 @@ const SPECS: Spec[] = [
       return out;
     },
   },
-  // Bắc cầu nghe–nói A1 → A2 (20 ngày, đang soạn, 29/12/2026): bac-cau/ngay/ngayN.ts export NGAY_N; mọi id phải `bcdN-…`.
+  // Bắc cầu nghe–nói A1 → A2 (20 ngày, 29/12/2026): bac-cau/ngay/ngayN.ts export NGAY_N; mọi id phải `bcdN-…`.
   {
     name: 'Tiếng Anh Bắc cầu nghe–nói',
     dir: join(LANG, 'bac-cau/ngay'),

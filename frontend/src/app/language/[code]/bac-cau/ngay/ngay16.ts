@@ -256,9 +256,9 @@ export const NGAY_16: Lesson[] = [
         title: 'Quân dạy cách đổi tên một tệp',
         lines: [
           { who: 'Quân', role: 'b', text: "Hi everyone. Today, I'm going to show you how to rename a file. It takes ten seconds.", vi: 'Chào mọi người. Hôm nay mình sẽ chỉ cách đổi tên một tệp. Chỉ mất mười giây.' },
-          { who: 'Quân', role: 'b', text: "First, find your file. Click on it once. Just once! You'll see a blue line around it.", vi: 'Đầu tiên, tìm tệp của bạn. Bấm vào nó một lần. Một lần thôi! Bạn sẽ thấy viền xanh quanh nó.' },
-          { who: 'Quân', role: 'b', text: 'Next, press Return on a Mac, or F2 on Windows. Now you can change the name.', vi: 'Tiếp theo, nhấn Return trên máy Mac, hoặc F2 trên Windows. Giờ bạn đổi tên được rồi.' },
-          { who: 'Quân', role: 'b', text: 'Then, type the new name. Make sure it\'s short and clear.', vi: 'Sau đó, gõ tên mới. Nhớ đặt cho ngắn và rõ.' },
+          { who: 'Quân', role: 'b', text: "First, find your file. Click on it once. Just once! Don't open it.", vi: 'Đầu tiên, tìm tệp của bạn. Bấm vào nó một lần. Một lần thôi! Đừng mở nó ra.' },
+          { who: 'Quân', role: 'b', text: 'Next, press Return on a Mac, or F2 on Windows. You can type the new name now.', vi: 'Tiếp theo, nhấn Return trên máy Mac, hoặc F2 trên Windows. Giờ bạn gõ được tên mới rồi.' },
+          { who: 'Quân', role: 'b', text: "Then, choose a good name. Make sure it's short and clear.", vi: 'Sau đó, chọn một cái tên hay. Nhớ đặt cho ngắn và rõ.' },
           { who: 'Quân', role: 'b', text: "Last, press Enter. That's all. You're done!", vi: 'Cuối cùng, nhấn Enter (trên máy Mac là phím Return). Xong rồi. Thế là được!' },
         ],
       },

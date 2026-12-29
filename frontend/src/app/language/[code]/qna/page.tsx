@@ -89,7 +89,7 @@ export default function QnaPage() {
       {coChuDe.length > 1 && (
         <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label={tx.chuDe}>
           <Chip active={chuDe == null} onClick={() => setChuDe(null)}>{tx.moiChuDe}</Chip>
-          {coChuDe.map((k) => <Chip key={k} active={chuDe === k} onClick={() => setChuDe(k)}>{tx.tenChuDeHoiDap[k]}</Chip>)}
+          {coChuDe.map((k) => <Chip key={k} active={chuDe === k} onClick={() => setChuDe(k)}>{tx[`cd_${k}`]}</Chip>)}
         </div>
       )}
       {(() => {

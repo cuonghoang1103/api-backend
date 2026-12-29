@@ -7,6 +7,10 @@ const TEN: Record<string, string> = {
   '2-nghe': 'Listen: do not send it yet', '2-noi-theo': 'Repeat and swap: change, add, take out, leave alone', '2-tu-noi': 'Stop it in time and edit an email by voice',
   '3-nghe': 'Listen: wrong folder!', '3-noi-theo': 'Repeat and swap: stop, undo, carry on', '3-tu-noi': 'React to updates and hand over a long job',
   '4-nghe': 'Listen: fifteen, not fifty', '4-noi-theo': 'Repeat and swap: this one, not that one', '4-tu-noi': 'Catch the mistake and hand over a whole job by voice', '4-kiem-tra': 'Checkpoint test 1 (Days 1–4)',
+  '5-nghe': 'Listen: a five-minute stand-up', '5-noi-theo': 'Repeat and swap: done, doing, stuck, need', '5-tu-noi': 'Answer the team lead and give a 45-second update',
+  '6-nghe': 'Listen: what is a soft launch?', '6-noi-theo': 'Repeat and swap: ask about the part you missed', '6-tu-noi': 'Five vague requests and asking until it is clear',
+  '7-nghe': 'Listen: one more job before Monday?', '7-noi-theo': 'Repeat and swap: suggest, raise a concern, say no', '7-tu-noi': 'Five hard requests and a no with another option',
+  '8-nghe': 'Listen: who does it, and by when?', '8-noi-theo': 'Repeat and swap: what, who, when', '8-tu-noi': 'The last two minutes and a 60-second wrap-up', '8-kiem-tra': 'Checkpoint test 2 (Days 5–8)',
 };
 
 export const LENH_HOP_EN: KhoaEn = {

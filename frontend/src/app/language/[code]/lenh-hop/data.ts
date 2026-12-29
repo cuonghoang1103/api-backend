@@ -7,8 +7,8 @@
  *
  * Khuôn ngày: **listening** · **conversation** · **speaking** · **homework**; Ngày 4 / 8: bài 4 là **review** (kiểm tra chặng).
  *
- * CHƯA MỞ LỐI VÀO: chưa có link ở trang chính, doNghe.ts hay lib/mucTieuNgonNgu.ts cho tới khi đủ 8 ngày. Thêm ngày: tạo ngay/ngayN.ts,
- * thêm `case` ở ngay/index.ts, thêm tên ở tenEn.ts, chạy `npm run course:manifest -- --chi=lenh-hop`.
+ * CHƯA MỞ LỐI VÀO: chưa có link ở trang chính, doNghe.ts hay lib/mucTieuNgonNgu.ts (đủ 8 ngày, mở ở commit riêng).
+ * Sửa bài xong thì chạy `npm run course:manifest -- --chi=lenh-hop`.
  *
  * TÁCH khỏi các khoá khác (cùng bộ khung `components/sach-hoc`):
  *   - `stage: 'lenhhop1'`, `storageKey: 'en-lenh-hop'`. Đổi là MẤT tiến độ người học. Máy chủ chỉ nhận stage có trong `CAC_SACH`.

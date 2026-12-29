@@ -73,7 +73,7 @@
     {"chu":"导演","doc":"dǎoyǎn","nghia":"đạo diễn","loai":"n","cap":"HSK3","nhom":"Phim & truyền hình","viDu":"这部电影的导演是谁？","viDuNghia":"đạo diễn phim này là ai?","anh":"movie-camera"},
     {"chu":"拍摄","doc":"pāishè","nghia":"quay phim","loai":"v","cap":"HSK5","nhom":"Phim & truyền hình","viDu":"这部电影在外景地拍摄了三个月。","viDuNghia":"Bộ phim này được quay ở địa điểm ngoại cảnh trong ba tháng.","anh":"movie-camera"},
     {"chu":"预告片","doc":"yùgàopiàn","nghia":"trailer phim","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Phim & truyền hình","viDu":"我看了新电影的预告片。","viDuNghia":"Tôi đã xem trailer của bộ phim mới."},
-    {"chu":"配乐","doc":"pèiyuè","nghia":"nhạc phim","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Phim & truyền hình","viDu":"这部电影的原声音乐很动听。","viDuNghia":"Nhạc phim gốc của bộ phim này rất hay.","anh":"ai-tu-nhac-phim-ac54"},
+    {"chu":"配乐","doc":"pèiyuè","nghia":"nhạc phim","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Phim & truyền hình","viDu":"这部电影的配乐很动听。","viDuNghia":"Nhạc phim của bộ phim này rất hay.","anh":"ai-tu-nhac-phim-ac54"},
     {"chu":"配音","doc":"pèiyīn","nghia":"lồng tiếng","loai":"v","cap":"HSK6","nhom":"Phim & truyền hình","viDu":"这部动画片有中文配音。","viDuNghia":"phim hoạt hình này có lồng tiếng Trung."},
     {"chu":"电影院","doc":"diànyǐngyuàn","nghia":"rạp chiếu phim","loai":"n","cap":"HSK1","nhom":"Đi xem rạp","viDu":"这家电影院很大。","viDuNghia":"Rạp chiếu phim này rất lớn.","anh":"cinema"},
     {"chu":"电影票","doc":"diànyǐngpiào","nghia":"vé xem phim","loai":"n","cap":"HSK2","capUoc":true,"nhom":"Đi xem rạp","viDu":"我买了两张电影票。","viDuNghia":"Tôi đã mua hai vé xem phim.","anh":"admission-tickets"},

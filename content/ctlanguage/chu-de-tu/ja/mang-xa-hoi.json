@@ -45,7 +45,7 @@
     {"chu":"アイコン","doc":"アイコン","nghia":"ảnh đại diện","loai":"n","cap":"N3","capUoc":true,"nhom":"Tài khoản & quyền riêng tư","viDu":"アイコンを変えた。","viDuDoc":"アイコンをかえた。","viDuNghia":"đã đổi ảnh đại diện"},
     {"chu":"設定","doc":"せってい","nghia":"cài đặt","loai":"n","cap":"N1","nhom":"Tài khoản & quyền riêng tư","viDu":"設定を開く。","viDuDoc":"せっていをひらく。","viDuNghia":"mở phần cài đặt","anh":"gear"},
     {"chu":"プライバシー","doc":"プライバシー","nghia":"quyền riêng tư","loai":"n","cap":"N3","capUoc":true,"nhom":"Tài khoản & quyền riêng tư","anh":"locked"},
-    {"chu":"公開","doc":"こうかい","nghia":"chế độ công khai","loai":"n","cap":"N4","capUoc":true,"nhom":"Tài khoản & quyền riêng tư","viDu":"新しい映画が来週公開されます。","viDuDoc":"あたらしいえいががらいしゅうこうかいされます。","viDuNghia":"Bộ phim mới sẽ được công chiếu vào tuần sau."},
+    {"chu":"公開","doc":"こうかい","nghia":"chế độ công khai","loai":"n","cap":"N4","capUoc":true,"nhom":"Tài khoản & quyền riêng tư","viDu":"アカウントを公開にする。","viDuDoc":"アカウントをこうかいにする。","viDuNghia":"đặt tài khoản ở chế độ công khai"},
     {"chu":"非公開","doc":"ひこうかい","nghia":"chế độ riêng tư","loai":"n","cap":"N3","capUoc":true,"nhom":"Tài khoản & quyền riêng tư","viDu":"アカウントを非公開にする。","viDuDoc":"アカウントをひこうかいにする。","viDuNghia":"đặt tài khoản ở chế độ riêng tư"},
     {"chu":"鍵アカウント","doc":"かぎアカウント","nghia":"tài khoản riêng tư","loai":"n","cap":"N3","capUoc":true,"nhom":"Tài khoản & quyền riêng tư"},
     {"chu":"ブロックする","doc":"ブロックする","nghia":"chặn tài khoản","loai":"v","cap":"N3","capUoc":true,"nhom":"Tài khoản & quyền riêng tư","viDu":"知らない人をブロックする。","viDuDoc":"しらないひとをブロックする。","viDuNghia":"chặn người lạ"},

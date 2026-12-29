@@ -32,7 +32,7 @@
     {"chu":"乗り換え","doc":"のりかえ","nghia":"việc đổi tàu xe","loai":"n","nhom":"Đi tàu xe & mua vé"},
     {"chu":"乗り換える","doc":"のりかえる","nghia":"đổi tàu xe","loai":"v","cap":"N5","nhom":"Đi tàu xe & mua vé","viDu":"新宿駅で山手線に乗り換えてください。","viDuDoc":"しんじゅくえきでやまのてせんにのりかえてください。","viDuNghia":"Hãy đổi sang tuyến Yamanote ở ga Shinjuku."},
     {"chu":"出発する","doc":"しゅっぱつする","nghia":"khởi hành","loai":"v","cap":"N5","capUoc":true,"nhom":"Đi tàu xe & mua vé","viDu":"朝8時に出発します。","viDuDoc":"あさはちじにしゅっぱつします。","viDuNghia":"Tôi sẽ khởi hành lúc 8 giờ sáng.","anh":"ai-tu-khoi-hanh-aeea"},
-    {"chu":"到着する","doc":"とうちゃくする","nghia":"đến nơi","loai":"v","cap":"N5","capUoc":true,"nhom":"Đi tàu xe & mua vé","viDu":"東京に下午3時に到着します。","viDuDoc":"とうきょうにかごさんじにとうちゃくします。","viDuNghia":"Tôi sẽ đến Tokyo lúc 3 giờ chiều.","anh":"ai-tu-den-noi-8f38"},
+    {"chu":"到着する","doc":"とうちゃくする","nghia":"đến nơi","loai":"v","cap":"N5","capUoc":true,"nhom":"Đi tàu xe & mua vé","viDu":"東京に午後三時に到着します。","viDuDoc":"とうきょうにごごさんじにとうちゃくします。","viDuNghia":"Tôi sẽ đến Tokyo lúc 3 giờ chiều.","anh":"ai-tu-den-noi-8f38"},
     {"chu":"券売機","doc":"けんばいき","nghia":"máy bán vé tự động","loai":"n","cap":"N2","capUoc":true,"nhom":"Đi tàu xe & mua vé","viDu":"券売機で切符を買います。","viDuDoc":"けんばいきできっぷをかいます。","viDuNghia":"Tôi mua vé ở máy bán vé tự động."},
     {"chu":"時刻表","doc":"じこくひょう","nghia":"bảng giờ tàu xe","loai":"n","cap":"N1","nhom":"Đi tàu xe & mua vé","viDu":"時刻表で電車の時間を確認しました。","viDuDoc":"じこくひょうででんしゃのじかんをかくにんしました。","viDuNghia":"Tôi đã kiểm tra giờ tàu trên bảng giờ."},
     {"chu":"改札口","doc":"かいさつぐち","nghia":"cổng soát vé","loai":"n","cap":"N3","capUoc":true,"nhom":"Đi tàu xe & mua vé","viDu":"改札口で切符を見せてください。","viDuDoc":"かいさつぐちできっぷをみせてください。","viDuNghia":"Hãy cho xem vé ở cổng soát vé."},

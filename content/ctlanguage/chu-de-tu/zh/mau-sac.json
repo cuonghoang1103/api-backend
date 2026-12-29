@@ -34,7 +34,7 @@
     {"chu":"三角形","doc":"sān jiǎo xíng","nghia":"hình tam giác","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Hình dạng","viDu":"这块蛋糕是三角形的。","viDuNghia":"Miếng bánh này có hình tam giác.","anh":"red-triangle"},
     {"chu":"长方形","doc":"cháng fāng xíng","nghia":"hình chữ nhật","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Hình dạng","viDu":"桌子是长方形的。","viDuNghia":"Cái bàn có hình chữ nhật.","anh":"ai-tu-hinh-chu-nhat-58d2"},
     {"chu":"正方形","doc":"zhèng fāng xíng","nghia":"hình vuông","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Hình dạng","viDu":"这张纸是正方形的。","viDuNghia":"Tờ giấy này có hình vuông.","anh":"black-large-square"},
-    {"chu":"方形","doc":"fāng xíng","nghia":"hình tứ giác","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Hình dạng","viDu":"这个盒子是方形的。","viDuNghia":"Cái hộp này có hình vuông."},
+    {"chu":"方形","doc":"fāng xíng","nghia":"hình vuông vức, có bốn góc vuông","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Hình dạng","viDu":"这个盒子是方形的。","viDuNghia":"Cái hộp này có hình vuông."},
     {"chu":"椭圆形","doc":"tuǒ yuán xíng","nghia":"hình bầu dục","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Hình dạng","viDu":"她的脸是椭圆形的。","viDuNghia":"Khuôn mặt của cô ấy có hình bầu dục.","anh":"ai-tu-hinh-bau-duc-37f7"},
     {"chu":"球形","doc":"qiúxíng","nghia":"hình cầu","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Hình dạng","anh":"ai-tu-hinh-cau-edba"},
     {"chu":"菱形","doc":"líng xíng","nghia":"hình thoi","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Hình dạng","viDu":"这个标志是一个蓝色的菱形。","viDuNghia":"Biểu tượng này là một hình thoi màu xanh dương.","anh":"large-blue-diamond"},
@@ -67,5 +67,5 @@
     {"chu":"尖","doc":"jiān","nghia":"nhọn","loai":"adj","cap":"HSK6","nhom":"Kích thước & đường nét","viDu":"这支铅笔的笔尖很尖。","viDuNghia":"Đầu bút chì này rất nhọn."},
     {"chu":"平","doc":"píng","nghia":"phẳng","loai":"adj","cap":"HSK2","nhom":"Kích thước & đường nét","viDu":"这张纸放在平的桌面上。","viDuNghia":"Tờ giấy này được đặt trên mặt bàn phẳng.","anh":"ai-tu-phang-133f"},
     {"chu":"光滑","doc":"guāng huá","nghia":"nhẵn, trơn láng","loai":"adj","cap":"HSK6","nhom":"Kích thước & đường nét","viDu":"这块石头的表面很光滑。","viDuNghia":"Bề mặt của hòn đá này rất nhẵn."},
-    {"chu":"透明","doc":"tòu míng","nghia":"trong suốt","loai":"adj","cap":"HSK4","nhom":"Kích thước & đường nét","viDu":"Cái chai này trong suốt。瓶子是透明的。","viDuNghia":"Cái chai này trong suốt."}
+    {"chu":"透明","doc":"tòu míng","nghia":"trong suốt","loai":"adj","cap":"HSK4","nhom":"Kích thước & đường nét","viDu":"这个瓶子是透明的。","viDuNghia":"Cái chai này trong suốt."}
   ]}

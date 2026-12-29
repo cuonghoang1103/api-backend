@@ -2,7 +2,7 @@
     {"chu":"郵便局","doc":"ゆうびんきょく","nghia":"bưu điện","loai":"n","cap":"N5","nhom":"Gửi thư & bưu phẩm","viDu":"郵便局で切手を買います。","viDuDoc":"ゆうびんきょくできってをかいます。","viDuNghia":"Tôi mua tem ở bưu điện.","anh":"japanese-post-office"},
     {"chu":"郵便","doc":"ゆうびん","nghia":"thư tín","loai":"n","cap":"N3","nhom":"Gửi thư & bưu phẩm","viDu":"この手紙を郵便で送りたいです。","viDuDoc":"このてがみをゆうびんでおくりたいです。","viDuNghia":"Tôi muốn gửi lá thư này qua đường bưu điện.","anh":"incoming-envelope"},
     {"chu":"手紙","doc":"てがみ","nghia":"lá thư","loai":"n","cap":"N5","nhom":"Gửi thư & bưu phẩm","viDu":"友達に手紙を書きます。","viDuDoc":"ともだちにてがみをかきます。","viDuNghia":"Tôi viết thư cho bạn.","anh":"envelope"},
-    {"chu":"はがき","doc":"はがき","nghia":"bưu thiếp","loai":"n","cap":"N5","capUoc":true,"nhom":"Gửi thư & bưu phẩm","viDu":"おみやげのはがきを書きます。","viDuDoc":"おみやげのはがきをかきます。","viDuNghia":"Tôi viết bưu thiếp mua quà về.","anh":"ai-tu-buu-thiep-51e0"},
+    {"chu":"はがき","doc":"はがき","nghia":"bưu thiếp","loai":"n","cap":"N5","capUoc":true,"nhom":"Gửi thư & bưu phẩm","viDu":"旅行先からはがきを送ります。","viDuDoc":"りょこうさきからはがきをおくります。","viDuNghia":"Tôi gửi bưu thiếp từ nơi du lịch.","anh":"ai-tu-buu-thiep-51e0"},
     {"chu":"封筒","doc":"ふうとう","nghia":"phong bì","loai":"n","cap":"N5","nhom":"Gửi thư & bưu phẩm","viDu":"手紙を封筒に入れます。","viDuDoc":"てがみをふうとうにいれます。","viDuNghia":"Tôi cho thư vào phong bì.","anh":"envelope"},
     {"chu":"切手","doc":"きって","nghia":"tem thư","loai":"n","cap":"N5","nhom":"Gửi thư & bưu phẩm","viDu":"切手を貼ってください。","viDuDoc":"きってをはってください。","viDuNghia":"Hãy dán tem.","anh":"ai-tu-tem-thu-bd92"},
     {"chu":"ポスト","doc":"ポスト","nghia":"thùng thư","loai":"n","cap":"N4","nhom":"Gửi thư & bưu phẩm","viDu":"あのポストに手紙を入れます。","viDuDoc":"あのポストにてがみをいれます。","viDuNghia":"Bỏ thư vào hòm thư kia.","anh":"postbox"},

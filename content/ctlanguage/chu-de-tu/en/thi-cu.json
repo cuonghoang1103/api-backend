@@ -40,7 +40,7 @@
     {"chu":"study","doc":"/ˈstʌdi/","nghia":"học bài","loai":"v","cap":"A1","nhom":"Ôn tập","viDu":"I study every morning.","viDuNghia":"Tôi học mỗi buổi sáng.","anh":"ai-tu-hoc-bai-381b"},
     {"chu":"practice","doc":"/ˈpræktɪs/","nghia":"luyện tập","loai":"v","cap":"A1","nhom":"Ôn tập","viDu":"I practice English every morning.","viDuNghia":"Tôi luyện tập tiếng Anh mỗi buổi sáng.","anh":"ai-tu-luyen-tap-5123"},
     {"chu":"understand","doc":"/ˌʌndərˈstænd/","nghia":"hiểu bài","loai":"v","cap":"A1","nhom":"Ôn tập","viDu":"I do not understand this word.","viDuNghia":"Tôi không hiểu từ này."},
-    {"chu":"textbook","doc":"/ˈtɛk.stʊk/","nghia":"sách giáo khoa","loai":"n","cap":"A1","nhom":"Ôn tập","viDu":"Open your textbook to page 20.","viDuNghia":"Mở sách giáo khoa ra trang 20.","anh":"books"},
+    {"chu":"textbook","doc":"/ˈtekst.bʊk/","nghia":"sách giáo khoa","loai":"n","cap":"A1","nhom":"Ôn tập","viDu":"Open your textbook to page 20.","viDuNghia":"Mở sách giáo khoa ra trang 20.","anh":"books"},
     {"chu":"assignment","doc":"/əˈsaɪnmənt/","nghia":"bài tập được giao","loai":"n","cap":"A2","nhom":"Ôn tập","viDu":"The teacher gave us an assignment to write an essay.","viDuNghia":"Giáo viên giao cho chúng tôi một bài tập viết bài luận.","anh":"ai-tu-bai-tap-duoc-giao-79ad"},
     {"chu":"notes","nghia":"ghi chép bài học","loai":"n","cap":"A2","capUoc":true,"nhom":"Ôn tập","viDu":"Can I borrow your notes?","viDuNghia":"Tôi mượn ghi chép của bạn được không?","anh":"memo"},
     {"chu":"review","doc":"/rɪˈvjuː/","nghia":"xem lại bài","loai":"v","cap":"A2","nhom":"Ôn tập","viDu":"Review your notes before the test.","viDuNghia":"Hãy xem lại ghi chép trước bài kiểm tra."},

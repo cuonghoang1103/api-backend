@@ -7,7 +7,7 @@
     {"chu":"国際線","doc":"こくさいせん","nghia":"chuyến bay quốc tế","loai":"n","nhom":"Làm thủ tục","viDu":"国際線は第三ターミナルです。","viDuDoc":"こくさいせんはだいさんターミナルです。","viDuNghia":"Bay quốc tế ở nhà ga số 3."},
     {"chu":"国内線","doc":"こくないせん","nghia":"chuyến bay nội địa","loai":"n","nhom":"Làm thủ tục","viDu":"札幌へは国内線に乗り換えます。","viDuDoc":"さっぽろへはこくないせんにのりかえます。","viDuNghia":"Đi Sapporo thì đổi sang chuyến nội địa."},
     {"chu":"ターミナル","doc":"ターミナル","nghia":"nhà ga sân bay","loai":"n","nhom":"Làm thủ tục","anh":"ai-tu-nha-ga-san-bay-8c01"},
-    {"chu":"搭乗手続き","doc":"とうじょうてつづき","nghia":"thủ tục làm vé máy bay","loai":"n","nhom":"Làm thủ tục","viDu":"搭乗手続きは出発の一時間前に締め切ります。","viDuDoc":"とうじょうてつづきはしゅっぱつのいちじかんまえにしめきります。","viDuNghia":"Thủ tục lên máy bay đóng một tiếng trước giờ bay."},
+    {"chu":"搭乗手続き","doc":"とうじょうてつづき","nghia":"thủ tục lên máy bay","loai":"n","nhom":"Làm thủ tục","viDu":"搭乗手続きは出発の一時間前に締め切ります。","viDuDoc":"とうじょうてつづきはしゅっぱつのいちじかんまえにしめきります。","viDuNghia":"Thủ tục lên máy bay đóng một tiếng trước giờ bay."},
     {"chu":"チェックインカウンター","doc":"チェックインカウンター","nghia":"quầy làm thủ tục","loai":"n","nhom":"Làm thủ tục","viDu":"ベトナム航空のチェックインカウンターはどこですか。","viDuDoc":"ベトナムこうくうのチェックインカウンターはどこですか。","viDuNghia":"Quầy làm thủ tục của Vietnam Airlines ở đâu ạ?","anh":"ai-tu-quay-lam-thu-tuc-8bcb"},
     {"chu":"パスポート","doc":"パスポート","nghia":"hộ chiếu","loai":"n","cap":"N3","nhom":"Làm thủ tục","viDu":"パスポートを見せてください。","viDuDoc":"パスポートをみせてください。","viDuNghia":"Vui lòng cho xem hộ chiếu.","anh":"ai-tu-ho-chieu-cfc3"},
     {"chu":"搭乗券","doc":"とうじょうけん","nghia":"thẻ lên máy bay","loai":"n","cap":"N1","capUoc":true,"nhom":"Làm thủ tục","viDu":"パスポートと搭乗券をお見せください。","viDuDoc":"パスポートととうじょうけんをおみせください。","viDuNghia":"Xin cho xem hộ chiếu và thẻ lên máy bay.","anh":"ticket"},

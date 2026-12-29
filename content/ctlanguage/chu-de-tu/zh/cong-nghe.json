@@ -64,7 +64,7 @@
     {"chu":"下载","doc":"xiàzǎi","nghia":"tải xuống","loai":"v","cap":"HSK4","nhom":"Ứng dụng & thao tác","viDu":"请把这个软件下载安装到电脑上。","viDuNghia":"Hãy tải và cài đặt phần mềm này vào máy tính.","anh":"down-arrow"},
     {"chu":"上传","doc":"shàng chuán","nghia":"tải lên","loai":"v","cap":"HSK3","capUoc":true,"nhom":"Ứng dụng & thao tác","viDu":"我把照片上传到网上了。","viDuNghia":"Tôi đã tải ảnh lên mạng rồi.","anh":"up-arrow"},
     {"chu":"安装","doc":"ānzhuāng","nghia":"cài đặt","loai":"v","cap":"HSK3","nhom":"Ứng dụng & thao tác","viDu":"我安装了这个应用。","viDuNghia":"Tôi đã cài ứng dụng này.","anh":"gear"},
-    {"chu":"删除","doc":"shānchú","nghia":"xóa","loai":"v","cap":"HSK6","nhom":"Ứng dụng & thao tác","viDu":"删掉没用的照片。","viDuNghia":"Xóa những ảnh không cần dùng.","anh":"wastebasket"},
+    {"chu":"删除","doc":"shānchú","nghia":"xóa","loai":"v","cap":"HSK6","nhom":"Ứng dụng & thao tác","viDu":"请删除没用的照片。","viDuNghia":"Hãy xóa những ảnh không dùng đến.","anh":"wastebasket"},
     {"chu":"保存","doc":"bǎocún","nghia":"lưu","loai":"v","cap":"HSK3","nhom":"Ứng dụng & thao tác","viDu":"别忘了保存文件。","viDuNghia":"Đừng quên lưu tệp.","anh":"floppy-disk"},
     {"chu":"分享","doc":"fēnxiǎng","nghia":"chia sẻ","loai":"v","cap":"HSK5","nhom":"Ứng dụng & thao tác","viDu":"我把照片分享给朋友了。","viDuNghia":"Tôi đã chia sẻ ảnh cho bạn bè rồi.","anh":"ai-tu-chia-se-27fb"},
     {"chu":"截图","doc":"jiétú","nghia":"chụp màn hình","loai":"v","cap":"HSK6","capUoc":true,"nhom":"Ứng dụng & thao tác","viDu":"请把这个页面截图发给我。","viDuNghia":"Hãy chụp ảnh màn hình trang này gửi cho tôi."},

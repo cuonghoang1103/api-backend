@@ -17,7 +17,7 @@
     {"chu":"千","doc":"qiān","nghia":"nghìn","loai":"num","cap":"HSK2","nhom":"Số đếm","viDu":"学校有一千个学生。","viDuNghia":"Trường có một nghìn học sinh."},
     {"chu":"万","doc":"wàn","nghia":"mười nghìn","loai":"num","cap":"HSK2","nhom":"Số đếm","viDu":"这个城市有一万多人。","viDuNghia":"Thành phố này có hơn mười nghìn người."},
     {"chu":"亿","doc":"yì","nghia":"trăm triệu","loai":"num","cap":"HSK2","nhom":"Số đếm","viDu":"这个国家的人口超过一亿。","viDuNghia":"Dân số của đất nước này vượt quá một trăm triệu người."},
-    {"chu":"第一","doc":"dì yī","nghia":"thứ nhất","loai":"num","cap":"HSK3","capUoc":true,"nhom":"Số đếm","viDu":"他是我们班学习最好的学生。","viDuNghia":"Anh ấy là học sinh học giỏi nhất trong lớp chúng tôi.","anh":"1st-place-medal"},
+    {"chu":"第一","doc":"dì yī","nghia":"thứ nhất","loai":"num","cap":"HSK3","capUoc":true,"nhom":"Số đếm","viDu":"他考了全班第一。","viDuNghia":"Anh ấy thi được hạng nhất lớp.","anh":"1st-place-medal"},
     {"chu":"第","doc":"dì","nghia":"thứ; đứng trước số thứ tự","loai":"part","cap":"HSK1","nhom":"Số đếm","viDu":"他是第一名。","viDuNghia":"Anh ấy là người thứ nhất."},
     {"chu":"计算","doc":"jìsuàn","nghia":"tính toán","loai":"v","cap":"HSK3","nhom":"Phép tính","viDu":"请帮我计算一下参加活动的人数。","viDuNghia":"Hãy giúp tôi tính số người tham gia hoạt động.","anh":"abacus"},
     {"chu":"加","doc":"jiā","nghia":"cộng","loai":"v","cap":"HSK2","nhom":"Phép tính","viDu":"三加二等于五。","viDuNghia":"ba cộng hai bằng năm","anh":"plus"},

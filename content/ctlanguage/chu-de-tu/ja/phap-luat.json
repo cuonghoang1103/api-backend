@@ -42,7 +42,7 @@
     {"chu":"証拠","doc":"しょうこ","nghia":"bằng chứng","loai":"n","cap":"N1","nhom":"Tội phạm","viDu":"犯人の証拠が見つかった。","viDuDoc":"はんにんのしょうこがみつかった。","viDuNghia":"Bằng chứng của thủ phạm đã được tìm thấy.","anh":"ai-tu-bang-chung-32cb"},
     {"chu":"逃げる","doc":"にげる","nghia":"chạy trốn","loai":"v","cap":"N4","nhom":"Tội phạm","viDu":"地震のとき、慌てないで出口に逃げてください。","viDuDoc":"じしんのとき、あわてないででぐちににげてください。","viDuNghia":"Khi động đất, đừng hoảng hốt, hãy chạy ra lối thoát hiểm."},
     {"chu":"逃亡","doc":"とうぼう","nghia":"việc bỏ trốn","loai":"n","cap":"N1","nhom":"Tội phạm","viDu":"犯人は警察に逃亡しました。","viDuDoc":"はんにんはけいさつにとうぼうしました。","viDuNghia":"Thủ phạm đã bỏ trốn khỏi cảnh sát."},
-    {"chu":"汚職","doc":"おしょく","nghia":"tham nhũng","loai":"n","cap":"N2","capUoc":true,"nhom":"Tội phạm","viDu":"政治家が悪職が見つかった。","viDuDoc":"せいじかがおしょくがみつかった。","viDuNghia":"Một chính trị gia bị phát hiện tham nhũng."},
+    {"chu":"汚職","doc":"おしょく","nghia":"tham nhũng","loai":"n","cap":"N2","capUoc":true,"nhom":"Tội phạm","viDu":"政治家の汚職が見つかった。","viDuDoc":"せいじかのおしょくがみつかった。","viDuNghia":"Vụ tham nhũng của một chính trị gia bị phát hiện."},
     {"chu":"法律","doc":"ほうりつ","nghia":"pháp luật","loai":"n","cap":"N3","nhom":"Toà án & luật","viDu":"日本の法律は複雑で、変更も多い。","viDuDoc":"にほんのほうりつはふくざつで、へんこうもおおい。","viDuNghia":"Luật pháp của Nhật Bản phức tạp và thay đổi nhiều.","anh":"balance-scale"},
     {"chu":"裁判所","doc":"さいばんしょ","nghia":"tòa án","loai":"n","cap":"N3","capUoc":true,"nhom":"Toà án & luật","viDu":"明日、裁判所に行きます。","viDuDoc":"あした、さいばんしょにいきます。","viDuNghia":"Ngày mai tôi đến tòa án."},
     {"chu":"裁判","doc":"さいばん","nghia":"phiên tòa, việc xét xử","loai":"n","cap":"N4","nhom":"Toà án & luật","viDu":"その事件は裁判で終わりました。","viDuDoc":"そのじけんはさいばんでおわりました。","viDuNghia":"Vụ việc đó đã kết thúc bằng phiên tòa xét xử."},

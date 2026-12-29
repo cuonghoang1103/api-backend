@@ -136,3 +136,52 @@ test('tuDeChoi: từ cho trò chơi chỉ tới cấp trung cao, không có từ
     for (const t of cao.slice(0, 50)) assert.ok(!ds.has(nn === 'en' ? t.chu.toLowerCase() : t.chu), `${nn}: ${t.chu} (${t.cap})`);
   }
 });
+
+// ─── Chặn tái phát lỗi dữ liệu đã sửa 29/12/2026 ─────────────────────────────────────────────────────────────────
+/** Bỏ dấu cách, dấu chấm giữa; katakana → hiragana. */
+const gonKana = (s: string) => s.replace(/[\s・]/g, '').replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+
+test('NỘI DUNG ja: chữ có mặt trong câu ví dụ thì cách đọc của nó phải có mặt trong cách đọc câu (bắt 五月 = さつき)', () => {
+  const lech: string[] = [];
+  let so = 0;
+  // Lượng từ biến âm theo số đứng trước (三本 さんぼん, 三階 さんがい, 一杯 いっぱい) là đúng.
+  const BIEN_AM = new Set(['本', '階', '杯']);
+  for (const t of napChuDeTu(THU_MUC_CDT).tep.ja.values() as Iterable<TepChuDe>) {
+    for (const x of t.tu) {
+      if (!x.viDu || !x.viDuDoc || !x.doc || BIEN_AM.has(x.chu)) continue;
+      if (/[A-Za-z]/.test(x.chu)) continue; // Tシャツ, Uターン: câu đọc giữ chữ La-tinh
+      if (!gonKana(x.viDu).includes(gonKana(x.chu))) continue;
+      so++;
+      if (!gonKana(x.viDuDoc).includes(gonKana(x.doc)) && !(x.chu === '餃子' && /ぎょうざ/.test(x.viDuDoc))) lech.push(`${t.ma}: ${x.chu} = ${x.doc}, câu đọc ${x.viDuDoc}`);
+    }
+  }
+  assert.ok(so > 3500, `chỉ so được ${so} mục`);
+  assert.deepEqual(lech, []);
+});
+
+test('NỘI DUNG: câu ví dụ không lẫn rác (chữ Trung trong câu Nhật, chữ La-tinh, dấu câu sai bộ chữ)', () => {
+  const loi: string[] = [];
+  const kho = napChuDeTu(THU_MUC_CDT).tep;
+  for (const t of kho.ja.values() as Iterable<TepChuDe>) for (const x of t.tu) {
+    for (const v of [x.viDu ?? '', x.viDuDoc ?? '']) {
+      if (/[，|→]|[,.]$|^[、。]/.test(v)) loi.push(`ja/${t.ma} ${x.chu}: dấu câu "${v}"`);
+      if (/[a-z]{2,}/.test(v)) loi.push(`ja/${t.ma} ${x.chu}: chữ La-tinh "${v}"`);
+      if (/美国|下午|周末|周日|足球|暑期|保護手|[是们这吗呢]/.test(v)) loi.push(`ja/${t.ma} ${x.chu}: chữ Trung "${v}"`);
+    }
+  }
+  for (const t of kho.zh.values() as Iterable<TepChuDe>) for (const x of t.tu) {
+    if (/[\u4e00-\u9fff],|[À-ỹ]/.test(x.viDu ?? '')) loi.push(`zh/${t.ma} ${x.chu}: "${x.viDu}"`);
+  }
+  for (const nn of ['ja', 'zh'] as const) for (const t of kho[nn].values() as Iterable<TepChuDe>) for (const x of t.tu) {
+    if (/[。，、]/.test(x.viDuNghia ?? '')) loi.push(`${nn}/${t.ma} ${x.chu}: nghĩa ví dụ lẫn dấu câu Nhật/Trung "${x.viDuNghia}"`);
+  }
+  assert.deepEqual(loi, []);
+});
+
+test('NỘI DUNG en: IPA chỉ gồm ký hiệu phiên âm (không 『』, không gạch nối, g đúng mã ɡ)', () => {
+  const loi: string[] = [];
+  for (const t of napChuDeTu(THU_MUC_CDT).tep.en.values() as Iterable<TepChuDe>) for (const x of t.tu) {
+    if (x.doc && !/^\/[a-fh-zæðŋɑɒɔəɚɛɜɡɪʃʊʌʒθː̬ˈˌ.,() ]+\/$/.test(x.doc)) loi.push(`${t.ma}: ${x.chu} ${x.doc}`);
+  }
+  assert.deepEqual(loi, []);
+});

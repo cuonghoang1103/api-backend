@@ -11,7 +11,7 @@
     {"chu":"什么时候","doc":"shénme shíhou","nghia":"khi nào","loai":"pron","cap":"HSK1","capUoc":true,"nhom":"Giờ giấc","viDu":"你什么时候回家？","viDuNghia":"Bạn khi nào về nhà?"},
     {"chu":"多久","doc":"duō jiǔ","nghia":"bao lâu","loai":"pron","cap":"HSK2","nhom":"Giờ giấc","viDu":"你要在这里待多久？","viDuNghia":"Bạn sẽ ở đây bao lâu?","anh":"ai-tu-bao-lau-e86a"},
     {"chu":"整","doc":"zhěng","nghia":"tròn (giờ)","loai":"adj","cap":"HSK3","nhom":"Giờ giấc","viDu":"现在是八点整。","viDuNghia":"Bây giờ đúng 8 giờ.","anh":"ai-tu-tron-641a"},
-    {"chu":"整点","doc":"zhěngdiǎn","nghia":"giờ tròn","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Giờ giấc","viDu":"现在八点整。","viDuNghia":"Bây giờ là đúng tám giờ."},
+    {"chu":"整点","doc":"zhěngdiǎn","nghia":"giờ tròn","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Giờ giấc","viDu":"电视台整点播新闻。","viDuNghia":"Đài truyền hình phát tin tức vào giờ tròn."},
     {"chu":"刻","doc":"kè","nghia":"khắc (15 phút)","loai":"mw","cap":"HSK2","nhom":"Giờ giấc","viDu":"三点一刻。","viDuNghia":"Ba giờ mười lăm phút."},
     {"chu":"一刻钟","doc":"yīkèzhōng","nghia":"15 phút","loai":"n","cap":"HSK1","capUoc":true,"nhom":"Giờ giấc","anh":"ai-tu-15-phut-6664"},
     {"chu":"准时","doc":"zhǔnshí","nghia":"đúng giờ","loai":"adv","cap":"HSK4","nhom":"Giờ giấc","viDu":"明天请准时到公司。","viDuNghia":"Ngày mai hãy đến công ty đúng giờ.","anh":"ai-tu-dung-gio-66c7"},

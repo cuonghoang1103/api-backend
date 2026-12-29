@@ -62,7 +62,7 @@
     {"chu":"きれい","doc":"きれい","nghia":"xinh đẹp","loai":"adj","cap":"N5","capUoc":true,"nhom":"Nhận xét vẻ ngoài","viDu":"今日、とてもきれいだね。","viDuDoc":"きょう、とてもきれいだね。","viDuNghia":"Hôm nay bạn xinh quá.","anh":"ai-tu-xinh-dep-561e"},
     {"chu":"素敵","doc":"すてき","nghia":"đẹp, cuốn hút","loai":"adj","cap":"N1","capUoc":true,"nhom":"Nhận xét vẻ ngoài","viDu":"その服、素敵ですね。","viDuDoc":"そのふく、すてきですね。","viDuNghia":"Bộ đồ đó đẹp quá."},
     {"chu":"似合う","doc":"にあう","nghia":"hợp, hợp với","loai":"v","cap":"N4","nhom":"Nhận xét vẻ ngoài","viDu":"その色が似合う。","viDuDoc":"そのいろがにあう。","viDuNghia":"Màu đó hợp với bạn."},
-    {"chu":"美しい","doc":"うつくしい","nghia":"xinh đẹp","loai":"adj","cap":"N3","nhom":"Nhận xét vẻ ngoài","viDu":"富士山は美しい.","viDuDoc":"ふじさんはうつくしい.","viDuNghia":"Núi Phú Sĩ rất đẹp.","anh":"ai-tu-xinh-dep-561e"},
+    {"chu":"美しい","doc":"うつくしい","nghia":"xinh đẹp","loai":"adj","cap":"N3","nhom":"Nhận xét vẻ ngoài","viDu":"富士山は美しい。","viDuDoc":"ふじさんはうつくしい。","viDuNghia":"Núi Phú Sĩ rất đẹp.","anh":"ai-tu-xinh-dep-561e"},
     {"chu":"若く見える","doc":"わかくみえる","nghia":"trông trẻ","loai":"phr","cap":"N4","capUoc":true,"nhom":"Nhận xét vẻ ngoài","viDu":"母は若く見える。","viDuDoc":"はははわかくみえる。","viDuNghia":"Mẹ tôi trông trẻ."},
     {"chu":"大人っぽい","doc":"おとなっぽい","nghia":"trông chững chạc","loai":"adj","cap":"N3","capUoc":true,"nhom":"Nhận xét vẻ ngoài","viDu":"その服、大人っぽいね。","viDuDoc":"そのふく、おとなっぽいね。","viDuNghia":"Bộ đồ đó trông chững chạc đấy."},
     {"chu":"派手","doc":"はで","nghia":"sặc sỡ, nổi bật","loai":"adj","cap":"N3","nhom":"Nhận xét vẻ ngoài","viDu":"今日は服が派手だね。","viDuDoc":"きょうはふくがはでだね。","viDuNghia":"Hôm nay bạn mặc đồ nổi bật nhỉ."},

@@ -66,7 +66,7 @@
     {"chu":"星座","doc":"xīngzuò","nghia":"chòm sao","loai":"n","cap":"HSK6","nhom":"Vũ trụ","viDu":"我认识十二个星座。","viDuNghia":"Tôi biết mười hai chòm sao."},
     {"chu":"轨道","doc":"guǐdào","nghia":"quỹ đạo","loai":"n","cap":"HSK6","nhom":"Vũ trụ","viDu":"人造卫星沿着地球轨道运行。","viDuNghia":"Vệ tinh nhân tạo di chuyển dọc theo quỹ đạo Trái Đất.","anh":"ai-tu-quy-dao-0af4"},
     {"chu":"发射","doc":"fāshè","nghia":"phóng (tên lửa, vệ tinh)","loai":"v","cap":"HSK5","nhom":"Vũ trụ","viDu":"中国成功发射了新的卫星。","viDuNghia":"Trung Quốc đã phóng thành công vệ tinh mới."},
-    {"chu":"星系","doc":"xīngxì","nghia":"thiên hà","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Vũ trụ","viDu":"太阳系只是宇宙中一个很小的星系。","viDuNghia":"Hệ Mặt Trời chỉ là một thiên hà rất nhỏ trong vũ trụ.","anh":"milky-way"},
+    {"chu":"星系","doc":"xīngxì","nghia":"thiên hà","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Vũ trụ","viDu":"银河系是一个很大的星系。","viDuNghia":"Dải Ngân Hà là một thiên hà rất lớn.","anh":"milky-way"},
     {"chu":"陨石","doc":"yǔnshí","nghia":"thiên thạch","loai":"n","cap":"HSK6","nhom":"Vũ trụ","viDu":"科学家在沙漠里发现了一块古老的陨石。","viDuNghia":"Các nhà khoa học đã phát hiện một khối thiên thạch cổ đại trong sa mạc."},
     {"chu":"黑洞","doc":"hēidòng","nghia":"hố đen","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Vũ trụ","viDu":"黑洞是一种引力很强的天体。","viDuNghia":"Hố đen là một loại thiên thể có lực hấp dẫn rất mạnh.","anh":"ai-tu-ho-den-f367"},
     {"chu":"光年","doc":"guāngnián","nghia":"năm ánh sáng","loai":"n","cap":"HSK3","capUoc":true,"nhom":"Vũ trụ","viDu":"离我们最近的星系有几万光年远。","viDuNghia":"Thiên hà gần chúng ta nhất cách hàng chục nghìn năm ánh sáng."},

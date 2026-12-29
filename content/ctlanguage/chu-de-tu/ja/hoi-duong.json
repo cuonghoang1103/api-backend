@@ -14,7 +14,7 @@
     {"chu":"どちら","doc":"どちら","nghia":"phía nào","loai":"pron","cap":"N5","nhom":"Phương hướng","viDu":"駅はどちらですか。","viDuDoc":"えきはどちらですか。","viDuNghia":"Nhà ga ở phía nào?"},
     {"chu":"向こう","doc":"むこう","nghia":"phía bên kia","loai":"n","cap":"N5","nhom":"Phương hướng","viDu":"川の向こうに店があります。","viDuDoc":"かわのむこうにみせがあります。","viDuNghia":"Có cửa hàng ở phía bên kia sông."},
     {"chu":"左側","doc":"ひだりがわ","nghia":"phía bên trái","loai":"n","cap":"N3","capUoc":true,"nhom":"Phương hướng","viDu":"エスカレーターでは左側に立ってください。","viDuDoc":"エスカレーターではひだりがわにたってください。","viDuNghia":"Hãy đứng bên trái khi đi thang cuốn.","anh":"left-arrow"},
-    {"chu":"右側","doc":"みぎがわ","nghia":"phía bên phải","loai":"n","cap":"N3","capUoc":true,"nhom":"Phương hướng","viDu":"日本では、車は右側を通ります。","viDuDoc":"にほんでは、くるまはみぎがわをとおります。","viDuNghia":"Ở Nhật Bản, xe chạy bên phải đường.","anh":"right-arrow"},
+    {"chu":"右側","doc":"みぎがわ","nghia":"phía bên phải","loai":"n","cap":"N3","capUoc":true,"nhom":"Phương hướng","viDu":"ベトナムでは、車は右側を通ります。","viDuDoc":"ベトナムでは、くるまはみぎがわをとおります。","viDuNghia":"Ở Việt Nam, xe chạy bên phải đường.","anh":"right-arrow"},
     {"chu":"反対","doc":"はんたい","nghia":"phía ngược lại","loai":"n","cap":"N5","nhom":"Phương hướng","viDu":"銀行は駅の反対です。","viDuDoc":"ぎんこうはえきのはんたいです。","viDuNghia":"Ngân hàng ở phía đối diện ga."},
     {"chu":"逆方向","doc":"ぎゃくほうこう","nghia":"hướng ngược lại","loai":"n","cap":"N3","capUoc":true,"nhom":"Phương hướng","viDu":"道を間違えて、逆方向に行ってしまいました。","viDuDoc":"みちをまちがえて、ぎゃくほうこうにいってしまいました。","viDuNghia":"Tôi đi nhầm đường, đã đi ngược hướng rồi."},
     {"chu":"ここ","doc":"ここ","nghia":"ở đây","loai":"pron","cap":"N5","nhom":"Vị trí","viDu":"ここはどこですか。","viDuDoc":"ここはどこですか。","viDuNghia":"Nơi này là ở đâu?","anh":"ai-tu-o-day-ea03"},

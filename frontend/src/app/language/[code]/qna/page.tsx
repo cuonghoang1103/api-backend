@@ -11,7 +11,7 @@ import { useParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { HelpCircle, ChevronDown, Shuffle } from 'lucide-react';
 import { fetchAllPages, languageApi } from '@/lib/language-api';
-import { moHoiDap, type HoiDapMo } from '@/lib/hoiDap';
+import { CAC_CHU_DE_HOI_DAP, chuDeHoiDap, moHoiDap, type ChuDeHoiDap, type HoiDapMo } from '@/lib/hoiDap';
 import type { QnaItem } from '@/types/language';
 import { Chip,
   SectionShell,
@@ -40,6 +40,15 @@ export default function QnaPage() {
       if (lv) setLevelFilter(lv);
     } catch { /* ignore */ }
   }, []);
+
+  // Chủ đề (phỏng vấn, quay vlog…): chỉ có ở bộ câu soạn hai mức; ?chu-de= mở thẳng một chủ đề.
+  const [chuDe, setChuDe] = useState<ChuDeHoiDap | null>(null);
+  useEffect(() => {
+    const cd = new URLSearchParams(window.location.search).get('chu-de');
+    if (cd && (CAC_CHU_DE_HOI_DAP as string[]).includes(cd)) setChuDe(cd as ChuDeHoiDap);
+  }, []);
+  const coChuDe = useMemo(() => CAC_CHU_DE_HOI_DAP.filter((k) => (items ?? []).some((x) => chuDeHoiDap(x.question) === k)), [items]);
+  const loc = useMemo(() => (items ?? []).filter((x) => (!levelFilter || x.level === levelFilter) && (!chuDe || !coChuDe.length || chuDeHoiDap(x.question) === chuDe)), [items, levelFilter, chuDe, coChuDe]);
 
   const [randomMode, setRandomMode] = useState(false);
 
@@ -77,6 +86,12 @@ export default function QnaPage() {
 
   return (
     <SectionShell code={code} title="Q&A" icon={<HelpCircle />} right={toggle}>
+      {coChuDe.length > 1 && (
+        <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label={tx.chuDe}>
+          <Chip active={chuDe == null} onClick={() => setChuDe(null)}>{tx.moiChuDe}</Chip>
+          {coChuDe.map((k) => <Chip key={k} active={chuDe === k} onClick={() => setChuDe(k)}>{tx.tenChuDeHoiDap[k]}</Chip>)}
+        </div>
+      )}
       {(() => {
         const lvls = [...new Set((items ?? []).map((x) => x.level).filter(Boolean))] as string[];
         if (lvls.length < 2) return null;
@@ -97,10 +112,12 @@ export default function QnaPage() {
           title={tx.chuaCoCauHoi}
           hint={tx.chuaCoCauHoiMo}
         />
+      ) : loc.length === 0 ? (
+        <EmptyState emoji="🔎" title={tx.khongCoCauLoc} hint={tx.khongCoCauLocMo} />
       ) : randomMode ? (
-        <RandomMode items={levelFilter ? items.filter((x) => x.level === levelFilter) : items} reduced={reduced} />
+        <RandomMode key={`${chuDe}-${levelFilter}`} items={loc} reduced={reduced} />
       ) : (
-        <Accordion items={levelFilter ? items.filter((x) => x.level === levelFilter) : items} reduced={reduced} />
+        <Accordion items={loc} reduced={reduced} />
       )}
     </SectionShell>
   );

@@ -5,6 +5,7 @@
  * phần nghĩa. Tệp thuần, có test ở scripts/ctlanguage/hoiDapGoi.test.mts.
  */
 import type { QnaItem } from '@/types/language';
+import { HOI_DAP_CHU_DE } from './hoiDapChuDe.gen';
 
 export interface HoiDapMo { nghiaHoi: string; ngan: string; nghiaNgan: string; day: string; nghiaDay: string; meo: string }
 
@@ -16,3 +17,9 @@ export function moHoiDap(item: Pick<QnaItem, 'answer' | 'meaningVi'>): HoiDapMo 
   if (dap.length !== 2 || nghia.length !== 4 || [...dap, ...nghia].some((x) => !x) || !nghia[3]!.startsWith(DAU_MEO)) return null;
   return { nghiaHoi: nghia[0]!, ngan: dap[0]!, nghiaNgan: nghia[1]!, day: dap[1]!, nghiaDay: nghia[2]!, meo: nghia[3]!.slice(DAU_MEO.length) };
 }
+
+export type ChuDeHoiDap = keyof typeof HOI_DAP_CHU_DE;
+export const CAC_CHU_DE_HOI_DAP = Object.keys(HOI_DAP_CHU_DE) as ChuDeHoiDap[];
+const THUOC = new Map<string, ChuDeHoiDap>(CAC_CHU_DE_HOI_DAP.flatMap((k) => HOI_DAP_CHU_DE[k].map((q): [string, ChuDeHoiDap] => [q, k])));
+/** Chủ đề của một câu hỏi; câu cũ hoặc câu tiếng khác ⇒ null. */
+export const chuDeHoiDap = (question: string): ChuDeHoiDap | null => THUOC.get(question) ?? null;

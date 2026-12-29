@@ -41,6 +41,8 @@ export const BAC_CAU_EN: KhoaEn = {
     'Học trước: Tiếng Anh từ số 0': 'Before this: English from zero',
     'Học tiếp: Tiếng Anh giao tiếp 30 ngày (A2 → B2)': 'Next: Everyday English, 30 days (A2 → B2)',
     'Học tiếp: Quay vlog và dạy khoá bằng tiếng Anh (12 ngày)': 'Next: Vlogging and teaching in English (12 days)',
+    'Kiểm tra nói A2, B1, B2 (tự thu âm, tự chấm)': 'Speaking check A2, B1, B2 (record and score yourself)',
+    'Hỏi đáp: 160 câu trả lời ngắn và đầy đủ': 'Q&A: 160 questions with short and full answers',
     'Học tiếp: Ra lệnh cho trợ lý và họp bằng tiếng Anh (8 ngày)': 'Next: Voice commands and meetings in English (8 days)',
     '1000 câu nền: luyện dịch hai chiều': '1,000 core sentences: translate both ways',
   },

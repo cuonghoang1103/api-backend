@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { moHoiDap } from '../../frontend/src/lib/hoiDap';
+import { CAC_CHU_DE_HOI_DAP, chuDeHoiDap, moHoiDap } from '../../frontend/src/lib/hoiDap';
+// @ts-expect-error tệp .mjs thuần, không có khai báo kiểu
+import { sinhChuDe } from './sinh-chu-de-hoi-dap.mjs';
 // @ts-expect-error tệp .mjs thuần, không có khai báo kiểu
 import { THU_MUC_HOI_DAP, bamHoiDap, docBanGocHoiDap, docKhoHoiDap, goiHoiDap, quyetDinhHoiDap } from './hoiDapGoi.mjs';
 
@@ -64,4 +66,11 @@ test('nạp lại không ghi gì; bản cũ do script ghi thì cập nhật; câ
   const tay = { id: 1, level: null, answer: 'x', meaningVi: null };
   assert.deepEqual([quyetDinhHoiDap(tay, moi, bamCu).viec, quyetDinhHoiDap(tay, moi, undefined, true).viec], ['boQua', 'sua']);
   assert.deepEqual(docKhoHoiDap('xx'), []);
+});
+
+test('hỏi đáp: câu nào cũng thuộc một chủ đề để lọc, tệp sinh khớp với tệp soạn', () => {
+  assert.equal(readFileSync(path.join(THU_MUC_HOI_DAP, '../../../frontend/src/lib/hoiDapChuDe.gen.ts'), 'utf8'), sinhChuDe());
+  assert.deepEqual(CAC_CHU_DE_HOI_DAP, ['gioi-thieu', 'cong-viec-it', 'phong-van', 'quay-vlog', 'day-hoc', 'doi-song']);
+  for (const c of KHO) assert.ok(chuDeHoiDap(c.hoi), c.hoi);
+  assert.equal(chuDeHoiDap('How old are you?'), null);
 });

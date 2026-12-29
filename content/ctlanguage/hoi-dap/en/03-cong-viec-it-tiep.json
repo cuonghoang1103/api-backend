@@ -1,0 +1,187 @@
+{
+ "ma": "03-cong-viec-it-tiep",
+ "nn": "en",
+ "ten": "Công việc IT, phần tiếp",
+ "cau": [
+  {
+   "cap": "A2",
+   "hoi": "Who should I ask about this?",
+   "nghiaHoi": "Việc này mình nên hỏi ai?",
+   "ngan": "Ask Trang. She knows the system well.",
+   "nghiaNgan": "Hỏi chị Trang nhé. Chị ấy nắm rõ hệ thống.",
+   "day": "Ask Trang. She knows the system well, and she's usually online in the morning. You can send her a message.",
+   "nghiaDay": "Hỏi chị Trang nhé. Chị ấy nắm rõ hệ thống và thường trực tuyến buổi sáng. Bạn nhắn cho chị ấy là được.",
+   "meo": "\"Ask Trang\", không có \"to\" sau \"ask\". Hỏi về chuyện gì thì thêm \"about\": \"ask Trang about the server\"."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Do you work from home?",
+   "nghiaHoi": "Bạn có làm việc ở nhà không?",
+   "ngan": "Yes, two days a week.",
+   "nghiaNgan": "Có, mỗi tuần hai ngày.",
+   "day": "Yes, two days a week. I work at the office on Mondays because we have a team meeting.",
+   "nghiaDay": "Có, mỗi tuần hai ngày. Thứ Hai mình lên văn phòng vì cả nhóm họp.",
+   "meo": "Nói \"work from home\", không có \"my\" và không có \"at\". \"Two days a week\" là mỗi tuần hai ngày, không cần \"in\"."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Is the internet working for you?",
+   "nghiaHoi": "Mạng bên bạn có chạy không?",
+   "ngan": "No, it's very slow today.",
+   "nghiaNgan": "Không ổn, hôm nay chậm lắm.",
+   "day": "No, it's very slow today. I turned the router off and on again, but it didn't help. I'll use my phone for now.",
+   "nghiaDay": "Không ổn, hôm nay chậm lắm. Mình đã tắt bật lại bộ phát nhưng không ăn thua. Tạm thời mình dùng mạng điện thoại.",
+   "meo": "Máy móc hoạt động thì dùng \"work\": \"The internet isn't working\". \"The internet is die\" sai cả từ loại lẫn cách nói."
+  },
+  {
+   "cap": "A2",
+   "hoi": "When did you start working here?",
+   "nghiaHoi": "Bạn vào làm ở đây từ khi nào?",
+   "ngan": "I started in March.",
+   "nghiaNgan": "Mình bắt đầu từ tháng Ba.",
+   "day": "I started in March. Everyone was very kind to me, so I learned a lot in the first month.",
+   "nghiaDay": "Mình bắt đầu từ tháng Ba. Ai cũng tốt với mình nên tháng đầu mình học được rất nhiều.",
+   "meo": "\"In\" cho tháng và năm, \"on\" cho ngày cụ thể: \"in March\", \"on March 3rd\". Hỏi \"When did you start\" thì đáp bằng quá khứ đơn."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What do you mean by \"it doesn't work\"?",
+   "nghiaHoi": "Bạn nói \"không chạy\" là sao?",
+   "ngan": "I click Save, and nothing happens.",
+   "nghiaNgan": "Mình bấm Lưu mà chẳng có gì xảy ra.",
+   "day": "I click Save, and nothing happens. There's no error message. It works on my laptop, but not on the office computers.",
+   "nghiaDay": "Mình bấm Lưu mà chẳng có gì xảy ra. Không có thông báo lỗi. Trên máy của mình thì chạy, còn máy ở văn phòng thì không.",
+   "meo": "Báo lỗi nên đủ ba ý: mình làm gì, chuyện gì xảy ra, ở đâu thì bị. \"What do you mean by...?\" là hỏi cho rõ, giọng nhẹ thì không hề gắt."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Can I merge this now?",
+   "nghiaHoi": "Mình gộp mã này được chưa?",
+   "ngan": "Not yet. One test is still failing.",
+   "nghiaNgan": "Chưa. Còn một bài kiểm thử bị lỗi.",
+   "day": "Not yet. One test is still failing, and I think it's related to your change. Fix that first, then go ahead and merge it.",
+   "nghiaDay": "Chưa. Còn một bài kiểm thử bị lỗi, và mình nghĩ nó liên quan đến phần bạn sửa. Sửa cái đó trước rồi gộp nhé.",
+   "meo": "\"Go ahead\" là cứ làm đi, một cách cho phép rất hay gặp. \"Related to\" đi với \"to\", không phải \"related with\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Which task should I start with?",
+   "nghiaHoi": "Mình nên bắt đầu từ việc nào?",
+   "ngan": "Start with the payment bug. It affects real users.",
+   "nghiaNgan": "Bắt đầu từ lỗi thanh toán. Nó ảnh hưởng người dùng thật.",
+   "day": "Start with the payment bug because it affects real users. The new icons can wait until next week. If you get stuck, let me know before lunch.",
+   "nghiaDay": "Bắt đầu từ lỗi thanh toán vì nó ảnh hưởng người dùng thật. Mấy biểu tượng mới để tuần sau cũng được. Nếu bị kẹt thì báo mình trước giờ trưa.",
+   "meo": "\"Affect\" là động từ (ảnh hưởng), \"effect\" thường là danh từ (tác động). \"It can wait\" là việc chưa gấp, một cách nói rất tiện."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Do you use AI tools at work?",
+   "nghiaHoi": "Bạn có dùng công cụ AI khi làm việc không?",
+   "ngan": "Yes, mostly for first drafts and simple tests.",
+   "nghiaNgan": "Có, chủ yếu để viết nháp và làm các bài kiểm thử đơn giản.",
+   "day": "Yes, mostly for first drafts and simple tests. I read every line before I use it, because it sometimes sounds right and is still wrong.",
+   "nghiaDay": "Có, chủ yếu để viết nháp và làm các bài kiểm thử đơn giản. Mình đọc từng dòng trước khi dùng, vì đôi khi nghe thì đúng mà vẫn sai.",
+   "meo": "Câu này giờ hay gặp cả khi phỏng vấn. Nói rõ dùng vào việc gì và kiểm lại ra sao thì thuyết phục hơn chỉ nói \"Yes, every day\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Can we move this meeting to tomorrow?",
+   "nghiaHoi": "Mình dời cuộc họp này sang mai được không?",
+   "ngan": "Sure. Does two o'clock work for you?",
+   "nghiaNgan": "Được chứ. Hai giờ bạn tiện không?",
+   "day": "Sure, tomorrow is fine. Does two o'clock work for you? I'll update the invite and let the others know.",
+   "nghiaDay": "Được chứ, mai cũng ổn. Hai giờ bạn tiện không? Mình sẽ sửa lại lời mời và báo mọi người.",
+   "meo": "\"Does two o'clock work for you?\" là hỏi giờ đó có tiện không. Dời lịch dùng \"move the meeting to\", nghe tự nhiên hơn \"change the meeting to\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "How do I explain this to someone who isn't technical?",
+   "nghiaHoi": "Mình giải thích điều này cho người không rành kỹ thuật thế nào?",
+   "ngan": "Compare it to something they already know.",
+   "nghiaNgan": "So sánh với thứ họ đã biết.",
+   "day": "Compare it to something they already know. For example, I tell people that a cache is like keeping snacks on your desk, so you don't have to walk to the kitchen every time.",
+   "nghiaDay": "So sánh với thứ họ đã biết. Ví dụ, mình bảo bộ nhớ đệm giống như để sẵn đồ ăn vặt trên bàn, khỏi phải chạy vào bếp mỗi lần.",
+   "meo": "\"Explain something TO someone\": nói \"explain it to me\", không nói \"explain me it\". \"Cache\" đọc là /kæʃ/, y như \"cash\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What do you do when you get stuck?",
+   "nghiaHoi": "Khi bị kẹt bạn làm gì?",
+   "ngan": "I try for thirty minutes, then I ask someone.",
+   "nghiaNgan": "Mình tự thử ba mươi phút rồi hỏi người khác.",
+   "day": "I try to solve it on my own for about thirty minutes. If I'm still stuck, I write down what I've tried and ask someone. Half the time, I find the answer while I'm writing.",
+   "nghiaDay": "Mình tự thử khoảng ba mươi phút. Vẫn kẹt thì mình ghi lại những gì đã thử rồi hỏi người khác. Cứ hai lần thì một lần, đang viết là mình tìm ra luôn.",
+   "meo": "\"Get stuck\" là bị kẹt, \"be stuck\" là đang kẹt. Hỏi kèm \"Here's what I've tried\" thì người giúp khỏi đề nghị lại điều bạn đã làm."
+  },
+  {
+   "cap": "B2",
+   "hoi": "How do you decide what to automate?",
+   "nghiaHoi": "Bạn quyết định tự động hoá việc gì bằng cách nào?",
+   "ngan": "If I've done it by hand three times, I start thinking about it.",
+   "nghiaNgan": "Làm tay tới lần thứ ba là mình bắt đầu nghĩ đến chuyện đó.",
+   "day": "If I've done something by hand three times, I start thinking about it. Then I ask how often it happens and how bad a mistake would be. A dull task that runs once a year usually isn't worth it.",
+   "nghiaDay": "Làm tay tới lần thứ ba là mình bắt đầu nghĩ đến chuyện đó. Rồi mình tự hỏi việc đó lặp lại bao lâu một lần và làm sai thì tệ đến đâu. Việc chán mà mỗi năm chỉ có một lần thì thường không đáng.",
+   "meo": "\"Worth it\" là đáng công. Có động từ theo sau thì dùng -ing: \"It isn't worth automating\". \"By hand\" là làm tay, trái với để máy tự chạy."
+  },
+  {
+   "cap": "B2",
+   "hoi": "What would you do differently if you started this project again?",
+   "nghiaHoi": "Nếu làm lại dự án này, bạn sẽ làm khác điều gì?",
+   "ngan": "I'd talk to real users in the first week.",
+   "nghiaNgan": "Mình sẽ nói chuyện với người dùng thật ngay tuần đầu.",
+   "day": "I'd talk to real users in the first week instead of the third month. We built a reporting page that we were sure people wanted, and it turned out they just needed a download button.",
+   "nghiaDay": "Mình sẽ nói chuyện với người dùng thật ngay tuần đầu chứ không đợi tới tháng thứ ba. Bọn mình làm một trang báo cáo mà ai cũng tin là người dùng cần, hoá ra họ chỉ cần một nút tải về.",
+   "meo": "\"It turned out (that)...\" là \"hoá ra\", rất hay dùng khi kể kết quả bất ngờ. Đừng dịch từng chữ thành \"it became that\"."
+  },
+  {
+   "cap": "B2",
+   "hoi": "How do you handle a request that keeps changing?",
+   "nghiaHoi": "Bạn xử lý thế nào khi yêu cầu cứ thay đổi?",
+   "ngan": "I write down what we agreed on and what each change will cost.",
+   "nghiaNgan": "Mình ghi lại điều đã thống nhất và cái giá của mỗi thay đổi.",
+   "day": "I write down what we agreed on and send it to everyone the same day. When something changes, I don't argue. I just say what it'll cost in time and what will have to wait. People tend to be much more careful after that.",
+   "nghiaDay": "Mình ghi lại điều đã thống nhất và gửi cho mọi người ngay trong ngày. Khi có thay đổi, mình không cãi. Mình chỉ nói nó tốn thêm bao nhiêu thời gian và việc nào phải lùi lại. Sau đó mọi người thường cẩn thận hơn hẳn.",
+   "meo": "\"Agree ON something\" là thống nhất về việc gì, \"agree WITH someone\" là đồng ý với ai. \"Tend to\" giúp tránh nói quá chắc."
+  },
+  {
+   "cap": "B2",
+   "hoi": "Why not just rewrite the whole thing?",
+   "nghiaHoi": "Sao không viết lại từ đầu luôn?",
+   "ngan": "Because the old code handles cases nobody remembers.",
+   "nghiaNgan": "Vì mã cũ đang lo những trường hợp chẳng ai còn nhớ.",
+   "day": "It's tempting, but the old code handles dozens of odd cases that nobody remembers. I'd rather replace one piece at a time, so there's always something that works and we can stop whenever we need to.",
+   "nghiaDay": "Nghe hấp dẫn đấy, nhưng mã cũ đang lo hàng chục trường hợp lạ chẳng ai còn nhớ. Mình muốn thay từng phần một hơn, để lúc nào cũng có bản chạy được và cần dừng là dừng được.",
+   "meo": "\"I'd rather\" là \"I would rather\", theo sau là động từ nguyên mẫu không \"to\": \"I'd rather replace\". \"Why not just...?\" là câu gợi ý, không phải trách."
+  },
+  {
+   "cap": "B2",
+   "hoi": "How do you make sure nothing gets lost when you hand over your work?",
+   "nghiaHoi": "Khi bàn giao, làm sao để không sót việc gì?",
+   "ngan": "I write it down, then watch the other person do it once.",
+   "nghiaNgan": "Mình viết ra, rồi nhìn người nhận tự làm một lần.",
+   "day": "I write a short page with the links, the known problems, and who to call. Then I ask the other person to do the job once while I just watch. The gaps show up right away, usually in the parts I thought were obvious.",
+   "nghiaDay": "Mình viết một trang ngắn gồm các đường dẫn, những lỗi đã biết và cần thì gọi ai. Rồi mình nhờ người nhận tự làm một lần, còn mình chỉ nhìn. Chỗ thiếu lộ ra ngay, thường ở đúng những phần mình tưởng là hiển nhiên.",
+   "meo": "Động từ là \"hand over\", danh từ là \"handover\" viết liền. \"Show up\" ở đây là lộ ra, nói về người thì là có mặt."
+  },
+  {
+   "cap": "B2",
+   "hoi": "Is it safe to put customer data into that tool?",
+   "nghiaHoi": "Đưa dữ liệu khách hàng vào công cụ đó có an toàn không?",
+   "ngan": "Not until we know where the data is stored.",
+   "nghiaNgan": "Chưa an toàn, chừng nào mình chưa biết dữ liệu được lưu ở đâu.",
+   "day": "Not until we know where the data is stored and who can read it. For now, let's use made-up names and numbers. If it turns out to be useful, I'll ask our security team to look at it properly.",
+   "nghiaDay": "Chưa an toàn, chừng nào mình chưa biết dữ liệu lưu ở đâu và ai đọc được. Tạm thời mình dùng tên và số bịa thôi. Nếu thấy hữu ích, mình sẽ nhờ bên bảo mật xem kỹ.",
+   "meo": "Câu hỏi nằm trong câu khác thì theo trật tự câu kể: \"where the data is stored\", không phải \"where is the data stored\". \"Made-up\" là bịa ra để dùng."
+  },
+  {
+   "cap": "B2",
+   "hoi": "How do you keep a remote team connected?",
+   "nghiaHoi": "Làm sao giữ một nhóm làm từ xa gắn kết?",
+   "ngan": "We write things down, and we meet for reasons other than work.",
+   "nghiaNgan": "Bọn mình viết mọi thứ ra, và gặp nhau cả ngoài chuyện công việc.",
+   "day": "We write decisions down where everyone can find them, so nobody has to be awake at the right time to know what's going on. We also have one call a week with no agenda at all. When we dropped it for a month, we saved two hours and lost a lot more than that.",
+   "nghiaDay": "Bọn mình ghi các quyết định ở nơi ai cũng tìm được, để không ai phải thức đúng giờ mới biết chuyện. Mỗi tuần bọn mình còn có một cuộc gọi không có chương trình gì. Có tháng bọn mình bỏ nó, đỡ được hai tiếng nhưng mất còn nhiều hơn.",
+   "meo": "\"What's going on\" là chuyện gì đang diễn ra. \"Agenda\" là danh sách việc cần bàn trong buổi họp, không phải quyển sổ lịch."
+  }
+ ]
+}

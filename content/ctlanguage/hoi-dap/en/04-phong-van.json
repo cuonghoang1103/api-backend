@@ -1,0 +1,227 @@
+{
+ "ma": "04-phong-van",
+ "nn": "en",
+ "ten": "Phỏng vấn",
+ "cau": [
+  {
+   "cap": "A2",
+   "hoi": "Did you find the office okay?",
+   "nghiaHoi": "Bạn tìm văn phòng có dễ không?",
+   "ngan": "Yes, it was easy. Thank you.",
+   "nghiaNgan": "Dạ dễ ạ. Cảm ơn anh.",
+   "day": "Yes, it was easy, thank you. I came by bus, and the stop is right in front of the building.",
+   "nghiaDay": "Dạ dễ ạ, cảm ơn anh. Em đi xe buýt, và trạm dừng ngay trước toà nhà.",
+   "meo": "Đây là câu xã giao để bạn bớt căng, một hai câu vui vẻ là đủ. Nói \"by bus\" không có mạo từ, nhưng \"on the bus\" thì có."
+  },
+  {
+   "cap": "A2",
+   "hoi": "What did you study?",
+   "nghiaHoi": "Bạn học ngành gì?",
+   "ngan": "I studied information technology.",
+   "nghiaNgan": "Em học công nghệ thông tin.",
+   "day": "I studied information technology. My favorite class was databases, because we worked on a real project for a small shop.",
+   "nghiaDay": "Em học công nghệ thông tin. Môn em thích nhất là cơ sở dữ liệu, vì cả lớp được làm dự án thật cho một cửa hàng nhỏ.",
+   "meo": "Tên ngành không cần \"the\" và không cần \"major\" sau động từ: \"I studied IT\". Đã học xong thì dùng \"studied\", còn đang học thì \"I'm studying\"."
+  },
+  {
+   "cap": "A2",
+   "hoi": "When can you start?",
+   "nghiaHoi": "Khi nào bạn bắt đầu làm được?",
+   "ngan": "I can start next month.",
+   "nghiaNgan": "Tháng sau em bắt đầu được.",
+   "day": "I can start next month. I need to tell my manager first and finish my work there.",
+   "nghiaDay": "Tháng sau em bắt đầu được. Em cần báo quản lý trước và làm xong việc ở đó đã.",
+   "meo": "\"Next month\" không có \"in\" hay \"on\" phía trước. Đang có việc làm thì đừng hứa ngay ngày mai: báo trước cho nơi cũ là điều nơi mới cũng coi trọng."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Do you like working in a team?",
+   "nghiaHoi": "Bạn có thích làm việc nhóm không?",
+   "ngan": "Yes. I learn faster with other people.",
+   "nghiaNgan": "Có ạ. Làm cùng người khác em học nhanh hơn.",
+   "day": "Yes, I do. I learn faster with other people. In my last project, there were four of us, and we helped each other every day.",
+   "nghiaDay": "Có ạ. Làm cùng người khác em học nhanh hơn. Dự án gần nhất bọn em có bốn người và ngày nào cũng giúp nhau.",
+   "meo": "\"There were four of us\" là \"bọn em có bốn người\", tự nhiên hơn \"We had four people\". Đừng dừng ở \"Yes, I do\": thêm một ví dụ thật."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Can you tell me a little about yourself?",
+   "nghiaHoi": "Bạn giới thiệu một chút về mình nhé?",
+   "ngan": "I'm a web developer with two years of experience, mostly on online stores.",
+   "nghiaNgan": "Em là lập trình viên web, có hai năm kinh nghiệm, chủ yếu làm cửa hàng trực tuyến.",
+   "day": "I'm a web developer with two years of experience, mostly on online stores. At my last job, I rebuilt the checkout page. Now I'm looking for a team where I can work on bigger systems.",
+   "nghiaDay": "Em là lập trình viên web, có hai năm kinh nghiệm, chủ yếu làm cửa hàng trực tuyến. Ở chỗ làm trước, em làm lại trang thanh toán. Giờ em muốn tìm một nhóm để làm với hệ thống lớn hơn.",
+   "meo": "Đi theo ba bước: hiện tại, một việc đã làm, điều muốn tìm. Tuổi, quê quán và chuyện gia đình không cần có trong câu này."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Why do you want this job?",
+   "nghiaHoi": "Vì sao bạn muốn công việc này?",
+   "ngan": "I use your app, and I'd love to help improve it.",
+   "nghiaNgan": "Em đang dùng ứng dụng của công ty và rất muốn góp phần làm nó tốt hơn.",
+   "day": "I use your app to pay for the bus every day, and I'd love to help improve it. I also saw that your team shares what it learns, and that matters to me.",
+   "nghiaDay": "Ngày nào em cũng dùng ứng dụng của công ty để trả tiền xe buýt, và em rất muốn góp phần làm nó tốt hơn. Em cũng thấy nhóm mình hay chia sẻ những gì học được, và điều đó quan trọng với em.",
+   "meo": "Nêu một chi tiết chỉ đúng với công ty đó. \"Because it's a big company\" thì nơi nào cũng nói được, nên người hỏi ít nhớ."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What's your biggest strength?",
+   "nghiaHoi": "Điểm mạnh nhất của bạn là gì?",
+   "ngan": "I finish things, even the boring parts.",
+   "nghiaNgan": "Em làm việc tới nơi tới chốn, kể cả phần chán.",
+   "day": "I finish things, even the boring parts. When our last project was almost done, I stayed to write the guide for new users, and the support team told me it cut their questions in half.",
+   "nghiaDay": "Em làm việc tới nơi tới chốn, kể cả phần chán. Khi dự án trước gần xong, em ở lại viết hướng dẫn cho người dùng mới, và bên hỗ trợ bảo số câu hỏi giảm một nửa.",
+   "meo": "Một điểm mạnh kèm một ví dụ hơn năm tính từ. \"Cut something in half\" là giảm còn một nửa."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What's something you're still working on?",
+   "nghiaHoi": "Có điểm nào bạn còn đang cải thiện?",
+   "ngan": "Speaking up in meetings.",
+   "nghiaNgan": "Phát biểu trong cuộc họp ạ.",
+   "day": "Speaking up in meetings. I used to wait until the end and then send a message instead. Now I write down one point before each meeting and try to say it early.",
+   "nghiaDay": "Phát biểu trong cuộc họp ạ. Trước đây em hay đợi hết họp rồi mới nhắn tin. Giờ em viết sẵn một ý trước mỗi buổi và cố nói sớm.",
+   "meo": "Đây là cách hỏi điểm yếu. Chọn một điểm có thật rồi nói mình đang làm gì với nó. \"I work too hard\" là câu nghe quá quen nên khó thuyết phục."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Can you describe a bug that was hard to find?",
+   "nghiaHoi": "Bạn kể về một lỗi khó tìm được không?",
+   "ngan": "One only happened at midnight, because of a time zone mistake.",
+   "nghiaNgan": "Có lỗi chỉ xảy ra lúc nửa đêm, do nhầm múi giờ.",
+   "day": "One bug only happened around midnight, so nobody saw it during the day. I added more logs and waited. It was a time zone mistake: the server was seven hours behind us.",
+   "nghiaDay": "Có một lỗi chỉ xảy ra quanh nửa đêm, nên ban ngày chẳng ai thấy. Em ghi thêm nhật ký rồi chờ. Hoá ra là nhầm múi giờ: máy chủ chậm hơn chỗ em bảy tiếng.",
+   "meo": "Kể theo thứ tự: hiện tượng, mình làm gì, nguyên nhân. \"Behind\" là chậm hơn về giờ, \"ahead of\" là nhanh hơn."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What do you know about our company?",
+   "nghiaHoi": "Bạn biết gì về công ty chúng tôi?",
+   "ngan": "You make booking software for small hotels.",
+   "nghiaNgan": "Công ty làm phần mềm đặt phòng cho khách sạn nhỏ.",
+   "day": "You make booking software for small hotels, and you opened an office here last year. I tried the demo on your website, and I liked how few steps it takes to book a room.",
+   "nghiaDay": "Công ty làm phần mềm đặt phòng cho khách sạn nhỏ, và năm ngoái đã mở văn phòng ở đây. Em có dùng bản thử trên trang web, và thích ở chỗ đặt phòng chỉ mất rất ít bước.",
+   "meo": "Chuẩn bị hai điều có thật trước khi đi, rồi thêm một nhận xét của riêng bạn. Nói với người đại diện công ty thì gọi công ty là \"you\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "How do you learn a new tool?",
+   "nghiaHoi": "Bạn học một công cụ mới thế nào?",
+   "ngan": "I build something small with it on the first day.",
+   "nghiaNgan": "Em làm một thứ nhỏ với nó ngay ngày đầu.",
+   "day": "I build something small with it on the first day, like a to-do list. Once I know what confuses me, I read the documentation, and it makes much more sense.",
+   "nghiaDay": "Em làm một thứ nhỏ với nó ngay ngày đầu, ví dụ danh sách việc cần làm. Khi biết mình vướng chỗ nào rồi mới đọc tài liệu, lúc đó dễ hiểu hơn nhiều.",
+   "meo": "\"Make sense\" là hợp lý, dễ hiểu. Nói về chính mình thì \"It makes sense to me\", không nói \"I make sense\" với nghĩa \"em hiểu\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What salary are you looking for?",
+   "nghiaHoi": "Bạn mong mức lương bao nhiêu?",
+   "ngan": "I'd like to hear the range for this role first.",
+   "nghiaNgan": "Em muốn nghe khung lương của vị trí này trước ạ.",
+   "day": "Could you share the range for this role first? I've looked at similar jobs here, so I have a number in mind, but I'd like to understand the whole package.",
+   "nghiaDay": "Anh cho em biết khung lương của vị trí này trước được không? Em đã xem các công việc tương tự ở đây nên có con số trong đầu, nhưng em muốn hiểu trọn gói quyền lợi.",
+   "meo": "Hỏi lại khung lương là chuyện bình thường ở nhiều nơi, miễn giọng nhẹ nhàng. Vẫn nên chuẩn bị sẵn con số, vì có người sẽ hỏi tới cùng. \"Package\" gồm lương và các quyền lợi khác."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Do you have any questions for me?",
+   "nghiaHoi": "Bạn có câu hỏi nào cho tôi không?",
+   "ngan": "Yes. What does a normal week look like on this team?",
+   "nghiaNgan": "Có ạ. Một tuần bình thường của nhóm mình thế nào ạ?",
+   "day": "Yes, two, if that's okay. What does a normal week look like on this team? And what would you want the new person to finish in the first three months?",
+   "nghiaDay": "Dạ có hai câu, nếu được ạ. Một tuần bình thường của nhóm mình thế nào ạ? Và trong ba tháng đầu, anh mong người mới làm xong việc gì?",
+   "meo": "Chuẩn bị hai, ba câu vì gần như buổi nào cũng được hỏi. \"No, I'm fine\" dễ bị hiểu là bạn không quan tâm lắm."
+  },
+  {
+   "cap": "B2",
+   "hoi": "Why should we hire you?",
+   "nghiaHoi": "Vì sao chúng tôi nên chọn bạn?",
+   "ngan": "Because your main problem right now is one I've already solved once.",
+   "nghiaNgan": "Vì vấn đề chính của công ty lúc này là việc em đã từng giải quyết.",
+   "day": "From what you've described, your biggest problem is slow releases. I've been through that: at my last company, we went from one release a month to one a day. I'd still need to learn your product, but I wouldn't be starting from zero.",
+   "nghiaDay": "Theo những gì anh kể, vấn đề lớn nhất là phát hành chậm. Em đã trải qua chuyện đó: ở công ty trước, bọn em đi từ mỗi tháng một bản lên mỗi ngày một bản. Em vẫn phải tìm hiểu sản phẩm, nhưng không bắt đầu từ con số không.",
+   "meo": "Nối thẳng việc bạn từng làm với điều họ đang cần. \"I'm the best candidate\" khó tin, vì bạn chưa gặp các ứng viên khác."
+  },
+  {
+   "cap": "B2",
+   "hoi": "Tell me about a decision you made without enough information.",
+   "nghiaHoi": "Kể về một quyết định bạn phải đưa ra khi chưa đủ thông tin.",
+   "ngan": "I picked the option we could undo.",
+   "nghiaNgan": "Em chọn phương án có thể quay lại được.",
+   "day": "We had to choose a payment provider in two days, and we couldn't test both. I picked the one with the shorter contract, because if I was wrong, we could leave. It turned out fine, but the way out is what made me comfortable.",
+   "nghiaDay": "Bọn em phải chọn bên cung cấp thanh toán trong hai ngày mà không thử được cả hai. Em chọn bên có hợp đồng ngắn hơn, vì nếu sai thì còn rút được. Kết quả ổn, nhưng chính đường rút đó làm em yên tâm.",
+   "meo": "Người hỏi muốn nghe cách bạn cân nhắc, không chỉ kết quả. \"Turn out\" + tính từ là \"hoá ra, kết cục là\": \"It turned out fine\"."
+  },
+  {
+   "cap": "B2",
+   "hoi": "How would your last manager describe you?",
+   "nghiaHoi": "Quản lý trước của bạn sẽ nhận xét gì về bạn?",
+   "ngan": "Calm under pressure, and sometimes too slow to ask for help.",
+   "nghiaNgan": "Bình tĩnh khi áp lực, và đôi lúc nhờ giúp hơi chậm.",
+   "day": "She'd say I stay calm when things go wrong, and that I'm sometimes too slow to ask for help. She brought that up in my first review, and by the second one she said she'd noticed a real difference.",
+   "nghiaDay": "Chị ấy sẽ nói em giữ được bình tĩnh khi có chuyện, và đôi lúc nhờ giúp hơi chậm. Chị nêu điều đó ở kỳ đánh giá đầu, và tới kỳ thứ hai chị bảo thấy khác hẳn.",
+   "meo": "Nói cả điểm chưa tốt thì câu trả lời đáng tin hơn, nhất là khi kèm việc đã cải thiện. \"Bring something up\" là nêu ra để bàn. \"Review\" ở đây là kỳ đánh giá nhân viên."
+  },
+  {
+   "cap": "B2",
+   "hoi": "What would you do in your first month here?",
+   "nghiaHoi": "Tháng đầu ở đây bạn sẽ làm gì?",
+   "ngan": "Listen first, then fix one small thing that annoys everyone.",
+   "nghiaNgan": "Lắng nghe trước, rồi sửa một chuyện nhỏ mà ai cũng thấy phiền.",
+   "day": "I'd spend the first two weeks listening and reading old decisions, so I don't suggest things you've already tried. After that, I'd like to fix one small thing that annoys everyone. It's a good way to learn how work actually gets done here.",
+   "nghiaDay": "Hai tuần đầu em sẽ lắng nghe và đọc lại các quyết định cũ, để khỏi đề xuất những thứ mọi người đã thử. Sau đó em muốn sửa một chuyện nhỏ mà ai cũng thấy phiền. Đó là cách tốt để biết công việc ở đây thật ra chạy thế nào.",
+   "meo": "Chuyện giả định thì dùng \"would\": \"I'd spend\". Nói \"I will change everything\" lúc chưa vào làm dễ gây cảm giác nóng vội."
+  },
+  {
+   "cap": "B2",
+   "hoi": "Why is there a gap in your resume?",
+   "nghiaHoi": "Sao trong hồ sơ của bạn có một khoảng trống?",
+   "ngan": "I took six months off to look after a family member.",
+   "nghiaNgan": "Em nghỉ sáu tháng để chăm người nhà.",
+   "day": "I took six months off to look after a family member who was ill. It's settled now, and I kept my skills fresh by doing small freelance jobs toward the end. I'm ready to come back full-time.",
+   "nghiaDay": "Em nghỉ sáu tháng để chăm người nhà bị ốm. Giờ chuyện đã ổn, và giai đoạn cuối em có nhận vài việc tự do nhỏ để không quên nghề. Em sẵn sàng đi làm lại toàn thời gian.",
+   "meo": "Nói ngắn, thật, rồi chuyển sang hiện tại; không cần kể chi tiết riêng tư. \"Take time off\" là nghỉ một thời gian. Người Mỹ viết \"resume\", người Anh thường nói \"CV\"."
+  },
+  {
+   "cap": "B2",
+   "hoi": "What do you do when you think a rule makes no sense?",
+   "nghiaHoi": "Bạn làm gì khi thấy một quy định vô lý?",
+   "ngan": "I ask why it exists before I argue against it.",
+   "nghiaNgan": "Em hỏi vì sao có nó trước khi phản đối.",
+   "day": "I ask why it exists first, because there's often an old accident behind it. If nobody knows, I suggest trying without it for two weeks. Meanwhile, I keep following it. Quietly ignoring a rule just creates a second problem.",
+   "nghiaDay": "Em hỏi vì sao có nó trước, vì đằng sau thường là một sự cố cũ. Nếu chẳng ai biết, em đề xuất thử bỏ nó hai tuần. Trong lúc đó em vẫn làm theo. Lặng lẽ phớt lờ quy định chỉ tạo thêm vấn đề thứ hai.",
+   "meo": "\"Suggest\" + động từ -ing: \"I suggest trying\", không phải \"I suggest to try\". \"Make no sense\" mạnh hơn \"doesn't make much sense\"."
+  },
+  {
+   "cap": "B2",
+   "hoi": "Can you explain your last project to someone outside tech?",
+   "nghiaHoi": "Bạn giải thích dự án gần nhất cho người ngoài ngành được không?",
+   "ngan": "It tells bakeries how much bread to bake tomorrow.",
+   "nghiaNgan": "Nó cho các tiệm bánh biết ngày mai nên nướng bao nhiêu bánh.",
+   "day": "It tells small bakeries how much bread to bake tomorrow. They used to guess, and they'd throw away whatever was left. Now they get a number every evening, based on the weather, the day of the week, and past sales.",
+   "nghiaDay": "Nó cho các tiệm bánh nhỏ biết ngày mai nên nướng bao nhiêu bánh. Trước đây họ đoán, còn thừa thì bỏ đi. Giờ mỗi tối họ nhận được một con số, dựa trên thời tiết, thứ trong tuần và lượng bán trước đó.",
+   "meo": "Bắt đầu bằng thứ người nghe hình dung được, đừng bắt đầu bằng tên công nghệ. \"They'd throw away\" ở đây là thói quen trong quá khứ: \"would\" = \"used to\"."
+  },
+  {
+   "cap": "B2",
+   "hoi": "What would make you turn down this offer?",
+   "nghiaHoi": "Điều gì có thể khiến bạn từ chối lời mời làm việc này?",
+   "ngan": "Finding out that nobody has time to teach or be taught.",
+   "nghiaNgan": "Khi biết ở đây chẳng ai có thời gian chỉ dạy hay học hỏi.",
+   "day": "Honestly, finding out that nobody has time to teach or be taught. I don't mind hard work or a messy codebase. But if people are too busy to answer questions, I know I'd stop growing within a year.",
+   "nghiaDay": "Nói thật là khi biết ở đây chẳng ai có thời gian chỉ dạy hay học hỏi. Em không ngại việc nặng hay mã lộn xộn. Nhưng nếu mọi người bận tới mức không trả lời được câu hỏi, em biết trong vòng một năm mình sẽ thôi tiến bộ.",
+   "meo": "Nêu một điều thật sự quan trọng với bạn, kèm lý do; đừng kể một loạt điều kiện. \"I don't mind\" + danh từ hoặc động từ -ing là \"không ngại\"."
+  },
+  {
+   "cap": "B2",
+   "hoi": "Is there anything we haven't asked that you'd like us to know?",
+   "nghiaHoi": "Có điều gì chúng tôi chưa hỏi mà bạn muốn nói không?",
+   "ngan": "Yes. The work I'm proudest of isn't on my resume.",
+   "nghiaNgan": "Dạ có. Việc em tự hào nhất lại không có trong hồ sơ.",
+   "day": "Yes, one thing. The work I'm proudest of isn't on my resume, because it doesn't look like much. I wrote a two-page guide for new hires, and three years later the team is still using it and keeping it up to date.",
+   "nghiaDay": "Dạ có một điều. Việc em tự hào nhất không có trong hồ sơ, vì nhìn qua thì chẳng có gì to tát. Em viết một hướng dẫn hai trang cho người mới, và ba năm sau nhóm vẫn dùng và vẫn cập nhật nó.",
+   "meo": "Câu này hay đến ở cuối buổi, nên chuẩn bị sẵn một chuyện ngắn chưa kể. \"It doesn't look like much\" là nhìn qua thì không có gì đáng kể. \"New hire\" là nhân viên mới."
+  }
+ ]
+}

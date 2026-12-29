@@ -119,6 +119,126 @@
   ],
   "What did you learn from the last outage?": [
    "cd45f482792bd946"
+  ],
+  "Who should I ask about this?": [
+   "5e833bb3222d0f3c"
+  ],
+  "Do you work from home?": [
+   "d754d31ad33859fb"
+  ],
+  "Is the internet working for you?": [
+   "b6cddd66cf850120"
+  ],
+  "When did you start working here?": [
+   "7f1b56c3fdc085a9"
+  ],
+  "What do you mean by \"it doesn't work\"?": [
+   "5a30dc7bf3422e1b"
+  ],
+  "Can I merge this now?": [
+   "36198a330e3a262f"
+  ],
+  "Which task should I start with?": [
+   "d33112d93386d293"
+  ],
+  "Do you use AI tools at work?": [
+   "4b870e92482d3f33"
+  ],
+  "Can we move this meeting to tomorrow?": [
+   "eca4cb3a864f8fa8"
+  ],
+  "How do I explain this to someone who isn't technical?": [
+   "c6e9b1bd22c8da99"
+  ],
+  "What do you do when you get stuck?": [
+   "a13ddf97b54a0dd3"
+  ],
+  "How do you decide what to automate?": [
+   "e5a281bb788d5c0e"
+  ],
+  "What would you do differently if you started this project again?": [
+   "e176c6697c3f94dd"
+  ],
+  "How do you handle a request that keeps changing?": [
+   "4d607ee692b811f0"
+  ],
+  "Why not just rewrite the whole thing?": [
+   "4d0c2b05770808ed"
+  ],
+  "How do you make sure nothing gets lost when you hand over your work?": [
+   "f58454d14d6b8938"
+  ],
+  "Is it safe to put customer data into that tool?": [
+   "5eff68de5caabbe7"
+  ],
+  "How do you keep a remote team connected?": [
+   "008f3008b7c6b2f3"
+  ],
+  "Did you find the office okay?": [
+   "bc0c73b2be8387c9"
+  ],
+  "What did you study?": [
+   "fb243327866d2c92"
+  ],
+  "When can you start?": [
+   "3b2b9c2abb03a72c"
+  ],
+  "Do you like working in a team?": [
+   "0bc82da5370e46d5"
+  ],
+  "Can you tell me a little about yourself?": [
+   "dfe1c782d57eb023"
+  ],
+  "Why do you want this job?": [
+   "3765d818150697f8"
+  ],
+  "What's your biggest strength?": [
+   "683f7326e4951665"
+  ],
+  "What's something you're still working on?": [
+   "390be5239c5ac650"
+  ],
+  "Can you describe a bug that was hard to find?": [
+   "be1e9940b18a495e"
+  ],
+  "What do you know about our company?": [
+   "3786c96adde12411"
+  ],
+  "How do you learn a new tool?": [
+   "c2c9b7fe76f69cc7"
+  ],
+  "What salary are you looking for?": [
+   "0eb2eae91c72b3d9"
+  ],
+  "Do you have any questions for me?": [
+   "b3f0395919123361"
+  ],
+  "Why should we hire you?": [
+   "66ddcb93dbb027ee"
+  ],
+  "Tell me about a decision you made without enough information.": [
+   "90207a594d236e97"
+  ],
+  "How would your last manager describe you?": [
+   "841f0068852325c7"
+  ],
+  "What would you do in your first month here?": [
+   "6b037e63282fdadb"
+  ],
+  "Why is there a gap in your resume?": [
+   "5e78f94e7a85c25e"
+  ],
+  "What do you do when you think a rule makes no sense?": [
+   "1d85a6e537203999"
+  ],
+  "Can you explain your last project to someone outside tech?": [
+   "99a1a31cfd556082"
+  ],
+  "What would make you turn down this offer?": [
+   "a6d2e2f9d89efb64"
+  ],
+  "Is there anything we haven't asked that you'd like us to know?": [
+   "e20924fd67bfca3f"
   ]
  }
 }

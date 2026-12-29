@@ -7,7 +7,7 @@
   "docsUrl": "https://man7.org/linux/man-pages/man1/bash.1.html",
   "status": "PUBLISHED",
   "level": "BEGINNER",
-  "description": "Bộ luyện đi kèm khoá Linux & Bash. Viết những hàm nhỏ đọc một dòng lệnh giống như shell: cắt thành từng lệnh, thành từng từ, tìm file sẽ bị ghi, xếp mức nguy hiểm và soi thay đổi không ai gọi.",
+  "description": "Luyện theo từng bài của khoá Linux & Bash. Đoán kết quả lệnh qua câu hỏi trắc nghiệm, tự làm trong terminal thật và chạy lệnh kiểm tra ngay trên máy. Ở Chương 18, bạn còn viết hàm để đọc lệnh và nhận diện thao tác nguy hiểm.",
   "modules": [
     {
       "slug": "lnx-18-3-mo-mot-lenh-dai",

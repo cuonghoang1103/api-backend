@@ -46,6 +46,8 @@ const TEN: Record<string, string> = {
   'b15-nghe': 'Listening: is it allowed, where, and until when?', 'b15-noi': 'Speaking: asking permission, saying no politely, house rules', 'b15-bai-tap': 'Lesson 15 exercises — translation, allowed or forbidden, sentence building, reading', 'b15-kiem-tra': 'Checkpoint test 3 (Lessons 11–15) — JLPT N5 style',
   'b16-hoi-thoai': 'Dialogue: どうやって 行きますか・カードを 入れて ください・せが 高くて、かみが 長いです', 'b16-tu-vung': 'Vocabulary: daily actions, trains and changing lines, describing people, qualities, step by step', 'b16-ngu-phap': 'Grammar: V て, V て, V てから, A くて, A(な) or N で, V て (how), どうやって, まず・つぎに・さいごに', 'b16-kanji': 'Kanji compounds: 食後・午前中・一日中・小学生・中学生・高校生・人気・花火',
   'b16-nghe': 'Listening: what comes first, how to get there, who is in the photo?', 'b16-noi': 'Speaking: your day, giving directions, describing a person', 'b16-bai-tap': 'Lesson 16 exercises — translation, joining sentences, sentence building, reading',
+  'b17-hoi-thoai': 'Dialogue: むりを しないで ください・くつを ぬがなければ なりません・来なくても いいです', 'b17-tu-vung': 'Vocabulary: at the clinic, documents and duties, things not to do, in a Japanese house, deadlines', 'b17-ngu-phap': 'Grammar: ない form, 〜ないでください, 〜なければなりません, 〜なくてもいいです, 〜までに, moving the object with は', 'b17-kanji': 'Kanji compounds: 食前・手足・空気・水分・前日・年上・年下・入国',
+  'b17-nghe': 'Listening: what you must do, must not do, or need not do', 'b17-noi': 'Speaking: symptoms, advice, what you have to do this week', 'b17-bai-tap': 'Lesson 17 exercises — translation, ない form, sentence building, reading',
 };
 
 export const JP_EN: KhoaEn = {

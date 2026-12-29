@@ -83,7 +83,7 @@ const HOI_THOAI: Lesson = {
       t: 'note',
       title: 'Để ý trong tình huống 1',
       items: [
-        '**喂 wéi** khi nghe máy thường đọc **wéi** (lên giọng). Từ điển ghi thanh 4 **wèi**, dùng khi gọi với ai đó: "này!".',
+        '**喂 wéi** trong bài ghi **wéi** (lên giọng). Từ điển ghi **wèi**; khi gọi điện thường đọc **wéi**. Đọc wèi khi gọi với ai đó: "này!".',
         '**我是兰兰 wǒ shì Lánlan** = mình là Lan. Gọi điện thì tự xưng tên bằng 我是….',
         '**一起去公园吧 yìqǐ qù gōngyuán ba**: 一起 đứng trước động từ, 吧 ở cuối câu làm lời rủ nhẹ nhàng.',
         '**怎么样？ Zěnmeyàng?** = thấy sao? Dùng sau một đề nghị.',
@@ -243,7 +243,7 @@ const TU_VUNG: Lesson = {
       t: 'vocab',
       items: [
         { w: '{打电话|dǎ diànhuà}', pos: 'động từ', ipa: 'dǎ diànhuà', vi: 'gọi điện thoại', ex: '{我|wǒ}{给|gěi}{妈妈|māma}{打电话|dǎ diànhuà}。', exRo: 'Wǒ gěi māma dǎ diànhuà.', exVi: 'Tôi gọi điện cho mẹ.', more: '打 (đánh, bấm) + 电话. Người nhận đứng sau 给.' },
-        { w: '{喂|wéi}', pos: 'thán từ', ipa: 'wéi', vi: 'a lô (từ mở rộng)', ex: '{喂|wéi}，{你好|nǐ hǎo}！', exRo: 'Wéi, nǐ hǎo!', exVi: 'A lô, xin chào!', more: 'Nghe điện thoại thường đọc **wéi**; từ điển ghi **wèi**.' },
+        { w: '{喂|wéi}', pos: 'thán từ', ipa: 'wéi', vi: 'a lô (từ mở rộng)', ex: '{喂|wéi}，{你好|nǐ hǎo}！', exRo: 'Wéi, nǐ hǎo!', exVi: 'A lô, xin chào!', more: 'Từ điển ghi **wèi**, khi gọi điện thường đọc **wéi**.' },
         { w: '{接|jiē}', pos: 'động từ', ipa: 'jiē', vi: 'nhận (điện thoại); đón (từ mở rộng)', ex: '{他|tā}{没|méi}{接|jiē}{电话|diànhuà}。', exRo: 'Tā méi jiē diànhuà.', exVi: 'Anh ấy không nghe máy.', more: 'Hán Việt: TIẾP. 接电话 nghe máy, 接人 đón người.' },
         { w: '{位|wèi}', pos: 'lượng từ', ipa: 'wèi', vi: 'vị (lịch sự, dùng cho người) (từ mở rộng)', ex: '{您|nín}{是|shì}{哪|nǎ}{位|wèi}？', exRo: 'Nín shì nǎ wèi?', exVi: 'Ai đấy ạ?', more: 'Hán Việt: VỊ. Trang trọng hơn 个.' },
         { w: '{告诉|gàosu}', pos: 'động từ', ipa: 'gàosu', vi: 'nói cho biết, báo', ex: '{请|qǐng}{告诉|gàosu}{我|wǒ}{时间|shíjiān}。', exRo: 'Qǐng gàosu wǒ shíjiān.', exVi: 'Xin cho tôi biết giờ.', more: 'Hán Việt: CÁO TỐ. 告诉 + người + điều gì, không thêm 给.' },
@@ -1163,7 +1163,7 @@ const NOI: Lesson = {
       title: '12 câu then chốt — ngắn đến dài',
       note: 'Pinyin ghi theo từ điển; 不 và 一 ghi theo cách đọc trong câu; 喂 ghi wéi như khi nghe điện thoại. Đọc mỗi câu 3 lần: chậm → tự nhiên → che pinyin.',
       items: [
-        { text: '{喂|wéi}，{你好|nǐ hǎo}！', ipa: 'Wéi, nǐ hǎo!', vi: 'A lô, xin chào! — wéi lên giọng' },
+        { text: '{喂|wéi}，{你好|nǐ hǎo}！', ipa: 'Wéi, nǐ hǎo!', vi: 'A lô, xin chào! — wéi lên giọng (từ điển ghi wèi)' },
         { text: '{我们|wǒmen}{走|zǒu}{吧|ba}！', ipa: 'Wǒmen zǒu ba!', vi: 'Chúng ta đi thôi! — ba nhẹ' },
         { text: '{没问题|méi wèntí}！', ipa: 'Méi wèntí!', vi: 'Không vấn đề! — méi wèntí 2–4–2' },
         { text: '{您|nín}{是|shì}{哪|nǎ}{位|wèi}？', ipa: 'Nín shì nǎ wèi?', vi: 'Ai đấy ạ? — nǎ wèi 3–4' },

@@ -608,7 +608,7 @@ const NGU_PHAP: Lesson = {
       title: 'Người Việt hay sai',
       items: [
         'Dịch cả chữ "trời": ~~天气下雨。~~ → **今天下雨。** Thời tiết không "mưa", chỉ có nơi hoặc lúc mưa.',
-        'Dùng 有 theo "có mưa": ~~明天有下雨。~~ → **明天下雨。** (有雨 với danh từ 雨 thì đúng, hay gặp trong bản tin.)',
+        '"Có mưa" theo tiếng phổ thông chuẩn là **下雨** (đang mưa, sẽ mưa) hoặc **下雨了** (mưa rồi): **明天下雨。** Vùng phía Nam Trung Quốc và Đài Loan có người nói 有下雨; bạn nghe thì hiểu, còn khi nói và đi thi hãy theo cách chuẩn. 有雨 (với danh từ 雨) hay gặp trong bản tin.',
         'Đảo cụm: ~~的时候下雨~~, ~~时候下雨~~ → **下雨的时候**.',
         'Gió dùng 下: ~~下风~~ → **刮风**.',
       ],
@@ -832,7 +832,7 @@ const NGU_PHAP: Lesson = {
       items: [
         m('"Hôm nay lạnh." Câu nào đúng?', ['今天是冷。', '今天有冷。', '今天很冷。', '冷是今天。'], 2, 'Tính từ làm vị ngữ, trước nó là 很, không có 是.'),
         m('"Nóng quá!" Câu nào đúng?', ['太热了！', '热太了！', '太很热了！', '很太热！'], 0, '太 + tính từ + 了. Không chồng thêm 很.'),
-        m('"Ngoài trời mưa." Câu nào đúng?', ['天气下雨外边。', '外边有下雨天。', '外边刮雨。', '外边下雨。'], 3, 'Nơi chốn + 下雨. 刮 chỉ dùng cho gió.'),
+        m('"Ngoài trời mưa." Câu nào đúng?', ['天气下雨外边。', '外边雨下天。', '外边刮雨。', '外边下雨。'], 3, 'Nơi chốn + 下雨. 刮 chỉ dùng cho gió.'),
         m('"Hôm nay âm mười độ." Câu nào đúng?', ['今天十度零下。', '今天零下十度。', '今天下零十度。', '今天十零下度。'], 1, '零下 đứng trước con số.'),
         m('Muốn hỏi nhiệt độ, câu nào đúng?', ['今天几点度？', '今天多少度？', '今天多大度？', '今天怎么度？'], 1, '多少 + 度. 几点 hỏi giờ, 多大 hỏi tuổi.'),
         m('"Lúc có tuyết, chúng tôi chơi bên ngoài." Câu nào đúng?', ['的时候下雪，我们在外边玩儿。', '我们在外边玩儿的下雪时候。', '时候下雪，我们玩儿在外边。', '下雪的时候，我们在外边玩儿。'], 3, '下雪 + 的时候, rồi tới việc chính; nơi chốn đứng trước 玩儿.'),

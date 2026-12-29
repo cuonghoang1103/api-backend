@@ -6,8 +6,7 @@
  *
  * Khuôn ngày: **listening** · **conversation** · **speaking** · **homework**; Ngày 4 / 8 / 12: bài 4 là **review** (kiểm tra chặng).
  *
- * CHƯA MỞ LỐI VÀO: chưa có link ở trang chính, doNghe.ts hay lib/mucTieuNgonNgu.ts cho tới khi đủ 12 ngày. Thêm ngày: tạo ngay/ngayN.ts,
- * thêm `case` ở ngay/index.ts, thêm tên ở tenEn.ts, chạy `npm run course:manifest -- --chi=vlog`.
+ * Đủ 12 ngày. Sửa bài xong thì chạy `npm run course:manifest -- --chi=vlog`.
  *
  * TÁCH khỏi các khoá khác (cùng bộ khung `components/sach-hoc`):
  *   - `stage: 'vlog1'`, `storageKey: 'en-vlog'`. Đổi là MẤT tiến độ người học. Máy chủ chỉ nhận stage có trong `CAC_SACH`.

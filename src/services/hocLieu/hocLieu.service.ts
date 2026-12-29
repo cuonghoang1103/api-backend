@@ -86,7 +86,7 @@ export async function timKiem(userId: number, q: string, gioiHan = 25) {
   ]);
   // Khoá sách: tìm trong mục lục (đã đệm) — tên buổi và tên từng mục.
   const sach: Array<{ khoa: string; bai: number | undefined; muc: string; ten: string; link: string }> = [];
-  for (const k of ['dekiru', 'jp', 'ielts', 'en-giao-tiep', 'en-nen-tang', 'en-bac-cau']) {
+  for (const k of ['dekiru', 'jp', 'ielts', 'en-giao-tiep', 'en-nen-tang', 'en-bac-cau', 'en-vlog']) {
     try {
       const ml = await mucLuc(k);
       for (const b of ml.buoi) for (const m of b.bai ?? []) {

@@ -8,6 +8,7 @@
 import CuongMiniRobot, { type CamXucCuongMini } from '@/components/cuongmini/CuongMiniRobot';
 import type { ViecRobot } from '@/components/cuongmini/dang';
 import { datTiengTat, tiengDangTat } from '@/components/cuongmini/tieng/useTiengRobot';
+import { banTieng } from '@/lib/banTieng';
 import type { Emotion } from '@/lib/mascotData';
 
 export type { Emotion };
@@ -47,7 +48,7 @@ function note(ac: AudioContext, freq: number, at: number, dur: number, type: Osc
 /** Sounds only ever play right after a user gesture, which is also what iOS
  *  requires before it lets a page make noise. */
 export function playMascotSound(kind: 'praise' | 'cheer' | 'sad' | 'wow' | 'hello'): void {
-  if (mascotMuted()) return;
+  if (mascotMuted() || banTieng()) return; // bài học đang phát hay đang tải tiếng thì thôi
   const ac = audio();
   if (!ac) return;
   // Pitch contour carries the emotion the way it does in Animal Crossing babble.

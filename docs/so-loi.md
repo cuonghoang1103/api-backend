@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web — CuongMini nói tiếng Nhật đè lên câu tiếng Trung đang học (CMBANTIENG2912)
+- **Triệu chứng:** Bấm loa ở bài giao tiếp tiếng Trung, trong lúc chờ tiếng thì CuongMini cất một câu tiếng Nhật chồng lên. Khoá tiếng Anh, học xong một bài cũng nghe câu tiếng Nhật.
+- **Nguyên nhân:** Hai chuyện. (1) CuongMini chỉ dò thẻ audio nằm trong trang, còn bộ đọc của khoá học tạo thẻ bằng `new Audio()` nên nó không thấy; quãng chờ máy chủ trả tệp thì không ai báo gì. (2) Nó dùng giọng chọn ở Cài đặt (mặc định tiếng Nhật) ở mọi trang.
+- **Cách sửa (commit cùng mục này):** `lib/banTieng.ts`: một chỗ hỏi "bài học đang phát, đang chờ hay im", đọc từ máy phát thật chứ không giữ cờ, lúc chờ có hạn 20 giây. CuongMini hỏi trước khi nói, và đang nói mà bài học lên tiếng thì nhỏ dần rồi thôi, không nói bù. Trong trang học một thứ tiếng, nó nói đúng tiếng ấy bằng giọng gốc (Anh Mochi, Nhật Nana, Trung zf_038; tiếng Trung chưa thu câu dài nên mới chỉ kêu cảm thán). Test quét mã: tệp nào trong khu ngoại ngữ phát tiếng mà không báo là đỏ.
+- **Ảnh hưởng:** Mọi trang dưới /language/en, ja, zh. Trang khác vẫn giọng Nhật và phụ đề Việt như cũ.
+- **Bài học:** Thẻ `new Audio()` không nằm trong trang nên `querySelectorAll('audio')` không bao giờ thấy. Trạng thái "đang chờ" cũng là đang bận.
+
+### 29/12/2026 — Web — Bảng chào mỗi ngày của khoá ngoại ngữ nói bằng giọng giáo trình (CMCHAOKHOA2912)
+- **Triệu chứng:** Vào khoá Nhật, bảng chào có CuongMini đứng giữa nhưng lời nói là giọng đọc bài.
+- **Nguyên nhân:** Bảng gọi bộ đọc của khoá học với giọng của khoá.
+- **Cách sửa (commit cùng mục này):** Thu sẵn 69 câu tiếng Nhật bằng giọng gốc của CuongMini, phát qua thẻ audio chung của nó. Tiếng Anh và Trung đang thu; chưa có thì bảng chỉ hiện chữ (`DA_THU`), không mượn giọng khác. Tiếng hỏng, bị chặn hay tắt thì chữ vẫn chạy và bảng vẫn tự đóng (`chaoNoi.ts`). Tiếng Nhật ghi tay cách đọc số ngày và trọng âm vì máy cắt đôi 十一日.
+- **Ảnh hưởng:** Bảng chào ở khoá Anh, Nhật, Trung. Câu tiến độ thôi đọc số bài, số vẫn hiện ở thanh tiến độ.
+- **Bài học:** Chữ trên bảng và lời nói phải ghép từ cùng một danh sách câu, có test đối chiếu; đổi chữ là phải thu lại.
+
 ### 29/12/2026 — Playground 3D — bấm Play rồi đứng hơn một phút mới lái được (SANCHOI2912)
 - **Triệu chứng:** máy chưa có đệm shader thì 76,5 giây sau khi bấm Play xe mới chạy (3 lượt đo đều vậy), có đệm vẫn 2,6 tới 3,2 giây. JS rảnh, không có tác vụ dài, chỉ thấy màn hình đứng. Kèm hai lỗi nhỏ: hồi sinh rồi mà hộp câu hỏi còn treo, và Circuit báo "Server currently offline".
 - **Nguyên nhân:** `PreRenderer` dựng sẵn shader bằng cube camera 32px, nhưng khung thật dùng định dạng màu và số mẫu khử răng cưa khác, nên khoảng 480 pipeline dựng sẵn không dùng lại được cái nào. Khung thật lại dựng đồng bộ, tiến trình GPU của trình duyệt đứng 53 giây liền. Máy chủ điểm thì chưa từng có.

@@ -23,6 +23,7 @@ import { useMicro } from '@/components/sach-hoc/useMicro';
 import { blobToWav16k } from '@/components/sach-hoc/wav';
 import { play, stopAudio } from '@/components/sach-hoc/audio';
 import { NutHienThi, useHienThi } from '../chung/MenuTren';
+import { theoDoiThe } from '@/lib/banTieng';
 import s from '../chung/cdt.module.css';
 import n from './noi.module.css';
 import { useTranslation } from '@/context/LocaleContext';
@@ -197,7 +198,7 @@ export default function PhongNoi({ de, cheDo, onXong }: PhongNoiProps) {
     if (manRef.current === 'kiem') {
       const url = URL.createObjectURL(blob);
       setKiem((k) => ({ url, max: Math.max(k.max, mucMax.current), dang: false }));
-      const a = new Audio(url);
+      const a = theoDoiThe(new Audio(url));
       void a.play().catch(() => undefined);
       return;
     }

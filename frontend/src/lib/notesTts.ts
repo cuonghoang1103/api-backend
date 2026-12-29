@@ -14,6 +14,7 @@
 // My Language module (via SpeakerButton in components/language/primitives).
 // It does not touch any global/shared behaviour.
 
+import { baoCho } from './banTieng';
 export type VocabLang = 'ja-JP' | 'zh-CN' | 'en-US' | 'ru-RU' | 'th-TH';
 
 const KANA = /[぀-ヿ]/; // hiragana + katakana
@@ -194,7 +195,7 @@ export async function speakVocabEntry(
     return { ok: false, lang, missingVoice: false };
   }
   const synth = window.speechSynthesis;
-  const voices = await loadVoices();
+  const voices = await baoCho(loadVoices());
   const voice = pickVoice(voices, lang);
   // Diagnostic: which installed voice won (visible in DevTools console with
   // "Verbose" level). Helps debug per-device voice availability.
@@ -218,7 +219,7 @@ export async function speakVocabEntry(
   // WebKit's cancel() is asynchronous: speak() in the same tick races it and
   // loses the opening syllables, or the whole utterance. Yield a frame so the
   // queue is genuinely empty before speaking — this is the mobile clipping.
-  window.setTimeout(() => synth.speak(u), 60);
+  void baoCho(new Promise<void>((xong) => { window.setTimeout(() => { synth.speak(u); xong(); }, 60); }));
   return { ok: true, lang, missingVoice: false };
 }
 

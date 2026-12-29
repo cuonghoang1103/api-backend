@@ -9,6 +9,7 @@
  * giọng chồng lên nhau là thứ người học ghét nhất.
  */
 import api from '@/lib/api';
+import { phaThe, themNguonTieng, type TrangThaiTieng } from '@/lib/banTieng';
 import { tepTinh } from './moiTruong';
 
 import type { Voice } from './types';
@@ -206,10 +207,25 @@ export function skipClip() {
 
 /** Lượt phát đang chạy (kể cả khoảng lặng giữa hai câu, giờ đọc câu hỏi của bài nghe). 0 = không có. */
 let luotMo = 0;
+/** Đoạn thứ mấy từ lúc mở trang, và đang ở khoảng lặng cố ý (nghỉ giữa hai câu, giờ đọc câu hỏi). */
+let doan = 0;
+let dangNghi = false;
+/**
+ * Bộ đọc này đang phát, đang chờ tệp hay im. Thẻ audio của nó tạo bằng `new Audio()` nên không ai
+ * dò thấy trong trang; CuongMini từng cất tiếng đè lên câu tiếng Trung đang tải vì vậy (29/12/2026).
+ */
+export function trangThaiDoc(): TrangThaiTieng {
+  if (dangTamDung) return { pha: 'im' };
+  const p = audio ? phaThe(audio) : 'im';
+  if (p === 'phat' || (luotMo !== 0 && dangNghi)) return { pha: 'phat' };
+  return { pha: luotMo !== 0 || p === 'cho' ? 'cho' : 'im', luot: doan };
+}
+if (typeof window !== 'undefined') themNguonTieng(trangThaiDoc);
 export const dangCoLuotPhat = () => luotMo !== 0 || dangPhatTieng();
 
 export function stopAudio() {
   dangTamDung = false;
+  dangNghi = false;
   luotMo = 0;
   run += 1;
   audio?.pause();
@@ -289,13 +305,18 @@ export async function play(clips: Clip | Clip[], onEnd?: () => void, opt?: { onC
     for (const [i, c] of list.entries()) {
       if (my !== run) return;
       if (i > 0 && opt?.gapMs) {
+        dangNghi = true;
         await new Promise((r) => setTimeout(r, opt.gapMs));
         if (my !== run) return;
+        dangNghi = false;
       }
+      doan += 1;
       taiTruoc(list[i + 2]);
       if (c.pauseMs) {
         opt?.onClip?.(i);
+        dangNghi = true;
         await new Promise<void>((resolve) => { const t = setTimeout(resolve, c.pauseMs); cancelCur = () => { clearTimeout(t); resolve(); }; });
+        if (my === run) dangNghi = false;
         continue;
       }
       const { url, don } = c.sfx ? { url: c.sfx, don: false } : laViet(c) ? { url: null, don: false } : await urlFor(c);

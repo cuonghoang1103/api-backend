@@ -383,8 +383,8 @@ const vi = {
   trangCu: 'Mở trang kỹ năng kiểu cũ →',
 
   // ChaoBuoiSang.tsx
-  chuoiPhu: (nn: 'en' | 'ja' | 'zh', n: number, daHoc: boolean, kyLuc: boolean) => (n === 0 ? (nn === 'zh' ? 'Hôm nay bắt đầu chuỗi ngày học mới nhé!' : 'Hôm nay mình bắt đầu một chuỗi mới nhé!') : `Bạn đã học ${n} ngày liên tiếp!${daHoc ? '' : ` Học thêm một bài hôm nay là thành ${n + 1} ngày.`}${kyLuc ? ' Kỷ lục mới!' : ''}`),
-  tienDoPhu: (nn: 'en' | 'ja' | 'zh', x: number, t: number) => `Bạn đã học xong ${x}/${t} bài (${t ? Math.round((x / t) * 100) : 0}%).`,
+  chuoiPhu: (nn: 'en' | 'ja' | 'zh', n: number, daHoc: boolean, kyLuc: boolean) => (n === 0 ? (nn === 'zh' ? 'Hôm nay bắt đầu chuỗi ngày học mới nhé!' : 'Hôm nay mình bắt đầu một chuỗi mới nhé!') : n > 30 ? `Bạn đã học hơn 30 ngày liên tiếp rồi!${nn === 'ja' ? ' Giỏi quá!' : ''}${daHoc ? '' : nn === 'en' ? ' Học một bài hôm nay để giữ chuỗi nhé!' : ' Hôm nay mình học tiếp nhé!'}${kyLuc ? ' Kỷ lục mới!' : ''}` : `${n === 1 ? 'Đây là ngày đầu tiên của chuỗi!' : `Bạn đã học ${n} ngày liên tiếp!`}${daHoc ? '' : ` Học thêm một bài hôm nay là thành ${n + 1} ngày.`}${kyLuc ? ' Kỷ lục mới!' : ''}`),
+  tienDoPhu: (nn: 'en' | 'ja' | 'zh', x: number): string => (x <= 0 ? 'Mình bắt đầu từ bài đầu tiên nhé!' : nn === 'zh' ? 'Đây là tiến độ học của bạn lúc này, cứ giữ vững nhé!' : 'Đây là tiến độ của bạn lúc này. Cứ đà này nhé!'),
   chaoLai: 'Chào mừng quay lại',
   chuoiNho: (_nn: 'en' | 'ja' | 'zh', k: number) => `ngày liên tiếp${k > 1 ? ` · kỷ lục ${k}` : ''}`,
   kyLuc: 'Kỷ lục',
@@ -998,8 +998,8 @@ const en: typeof vi = {
   congCuAi: 'AI tools',
   khoaKhac: 'Other courses in this language',
   trangCu: 'Open the old skills page →',
-  chuoiPhu: (nn, n, daHoc, kyLuc) => (nn === 'en' ? '' : n === 0 ? 'Let’s start a new streak today!' : `You’re on a ${n}-day streak!${daHoc ? '' : ` One more section today makes it ${n + 1}.`}${kyLuc ? ' A new record!' : ''}`),
-  tienDoPhu: (nn, x, t) => (nn === 'en' ? '' : `You have finished ${x} of ${t} sections (${t ? Math.round((x / t) * 100) : 0}%).`),
+  chuoiPhu: (nn, n, daHoc, kyLuc) => (nn === 'en' ? '' : n === 0 ? 'Let’s start a new streak today!' : n > 30 ? `You have kept this up for over 30 days!${daHoc ? '' : ' Let’s keep going today!'}${kyLuc ? ' A new record!' : ''}` : `${n === 1 ? 'Day one of your streak!' : `You’re on a ${n}-day streak!`}${daHoc ? '' : ` One more section today makes it ${n + 1}.`}${kyLuc ? ' A new record!' : ''}`),
+  tienDoPhu: (nn, x) => (nn === 'en' ? '' : x <= 0 ? 'Let’s begin with your first lesson!' : 'This is your progress so far. Keep it up!'),
   chaoLai: 'Welcome back',
   /** Khoá tiếng Anh đã có chữ "-day streak" ngay trên nên dòng nhỏ chỉ ghi kỷ lục. */
   chuoiNho: (nn, k) => [nn === 'en' ? '' : 'day streak', k > 1 ? `best ${k}` : ''].filter(Boolean).join(' · '),

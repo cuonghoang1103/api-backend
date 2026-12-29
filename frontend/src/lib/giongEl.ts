@@ -5,6 +5,7 @@
  * giọng trình duyệt như cũ. Một <audio src="/api/v1/giong/doc?…"> mỗi mẩu ≤ 350 ký tự: trình duyệt PHÁT NGAY khi
  * byte đầu về (không chờ tải xong), mẩu kế được tải trước trong lúc mẩu này đang phát.
  */
+import { baoCho, theoDoiThe } from './banTieng';
 export type ViecGiong = 'phong_van' | 'gia_su' | 'ai_chat' | 'ngoai_ngu' | 'khac';
 
 /** Đoán việc theo trang đang mở — chỉ để thống kê + công tắc ở admin. THUẦN. */
@@ -84,7 +85,7 @@ export async function phatEl(
   const viec = o.viec ?? viecTheoDuongDan(window.location.pathname);
   dungEl();
   const toi = luot;
-  if (!(await duocDung(viec)) || toi !== luot) return false;
+  if (!(await baoCho(duocDung(viec))) || toi !== luot) return false;
   const mau = chiaMau(text);
   if (!mau.length) return false;
   const src = (s: string) =>
@@ -105,7 +106,7 @@ export async function phatEl(
         quenQuyen();
         if (!batDau) { dangPhat = null; resolve(false); } else xong();
       };
-      a.play().then(() => { if (!batDau) { batDau = true; resolve(true); } }).catch(() => {
+      theoDoiThe(a).play().then(() => { if (!batDau) { batDau = true; resolve(true); } }).catch(() => {
         if (!batDau) { dangPhat = null; resolve(false); } else xong();
       });
     };

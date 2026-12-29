@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Volume2, Loader2, ArrowLeft } from 'lucide-react';
+import { theoDoiThe } from '@/lib/banTieng';
 import { speakVocabEntry, detectVocabLang, type VocabLang } from '@/lib/notesTts';
 import { AoTieng } from './ao/AoTieng';
 import { useAuthStore } from '@/store/authStore';
@@ -70,7 +71,7 @@ export function SpeakerButton({
       e?.preventDefault();
       if (audioUrl) {
         try {
-          if (!audioRef.current) audioRef.current = new Audio();
+          if (!audioRef.current) audioRef.current = theoDoiThe(new Audio());
           audioRef.current.src = audioUrl.startsWith('http') || audioUrl.startsWith('blob:') ? audioUrl : audioUrl;
           await audioRef.current.play();
           return;

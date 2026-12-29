@@ -990,7 +990,6 @@ export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tra
           <ChaoBuoiSang
             stage={course.stage}
             nn={course.lang}
-            voice={course.voice}
             tenKhoa={course.title}
             xong={baiXong}
             tong={baiCo.length}

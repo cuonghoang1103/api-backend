@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { it } from 'node:test';
 
 import { KICH_BAN } from '../dang';
-import { AM_MAC_DINH, CAC_GIONG, CAC_TIENG, GIAN_CACH, GIAN_CHAT, LAP_LAI, NGUON_NANA, TEN_GIONG, TIENG_KHI_CHOC, CAC_PHU_DE, docGiong, docPhuDe, doTo, heSoDem, imVi, type CanhTieng } from './boTieng';
+import { AM_MAC_DINH, CAC_GIONG, CAC_TIENG, GIONG_SANH, giongO, TIENG_CAU, GIAN_CACH, GIAN_CHAT, LAP_LAI, NGUON_NANA, TEN_GIONG, TIENG_KHI_CHOC, CAC_PHU_DE, docGiong, docPhuDe, doTo, heSoDem, imVi, type CanhTieng } from './boTieng';
 
 const C = 'frontend/public/sounds/cuongmini/cam-than/'; const doc = (f: string) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 it('mỗi giọng đủ 14 tiếng, hai cách đọc, một giọng không quá 155 KB', () => { assert.equal(CAC_TIENG.length, 14); for (const g of CAC_GIONG) { let t = 0; for (const x of CAC_TIENG) for (const c of [1, 2]) { const n = fs.statSync(`${C}${g}/${x}-${c}.mp3`).size; assert.ok(n > 900 && n < 12_000, `${g}/${x}-${c} ${n}`); t += n; } assert.ok(t < 155_000, `${g} ${t}`); assert.equal(fs.readdirSync(C + g).length, 28); } });
@@ -13,8 +13,13 @@ it('mặc định bật, giọng Nhật; dữ liệu lạ về mặc định; m�
   assert.deepEqual([docGiong(undefined), docGiong('x'), docGiong('mochi')], ['nana', 'nana', 'mochi']); assert.deepEqual([...GIONG_ROBOT], [...CAC_GIONG]); assert.deepEqual([...PHU_DE], [...CAC_PHU_DE]); assert.deepEqual([docPhuDe(undefined), docPhuDe('fr'), docPhuDe('tat')], ['vi', 'vi', 'tat']); const d = defaultPreferences(); assert.deepEqual([d.ui.tiengRobot, d.ui.giongRobot, d.ui.amRobot], [true, 'nana', AM_MAC_DINH]);
   const s = sanitize({ ui: { tiengRobot: false, giongRobot: 'trung-robot', amRobot: 3 } }, d); assert.deepEqual([s.ui.tiengRobot, s.ui.giongRobot, s.ui.amRobot], [false, 'trung-robot', 1]); const x = sanitize({ ui: { giongRobot: '../x', amRobot: 'a', tiengRobot: 'no' } }, s); assert.deepEqual([x.ui.tiengRobot, x.ui.giongRobot, x.ui.amRobot], [false, 'trung-robot', 1]); assert.equal(sanitize({ ui: { reduceMotion: true } }, s).ui.giongRobot, 'trung-robot'); assert.equal(d.ui.phuDe, 'vi'); assert.equal(sanitize({ ui: { phuDe: 'en' } }, d).ui.phuDe, 'en'); assert.equal(sanitize({ ui: { phuDe: '<b>' } }, d).ui.phuDe, 'vi');
 });
-it('một giọng ở mọi trang: không nơi nào đổi giọng theo đường dẫn; phụ đề theo Cài đặt chứ không theo ngôn ngữ giao diện; ba chỗ tắt đều có', () => {
-  for (const f of ['./boTieng.ts', './phatTieng.ts', '../../../app/language/linh-vat-sanh/tiengCuongMini.ts']) assert.doesNotMatch(doc(f), /giongCho|\/language\/(?:en|ja|zh)/, f); assert.match(doc('../../../app/language/linh-vat-sanh/useCuongMiniSanh.ts'), /CO_TIENG\[c\.tieng\] && noiDuoc\(c\.tieng\)/); assert.match(doc('../../../app/language/pho/ConPho.tsx'), /noiDuoc\(t\.code\)\) CAU_NOI/);
+it('trang học tiếng nào nói tiếng ấy bằng giọng gốc; nơi khác dùng giọng đang chọn; thứ tiếng chưa có giọng thì im', () => {
+  assert.deepEqual(GIONG_SANH, { en: 'mochi', ja: 'nana', zh: 'trung' }); assert.deepEqual([TIENG_CAU.mochi, TIENG_CAU.nana, TIENG_CAU.trung], ['en', 'ja', null]);
+  for (const g of CAC_GIONG) { assert.deepEqual(['/language/en/nen-tang', '/language/ja/dekiru', '/language/zh/giao-tiep', '/language/zh/hoc-tu-vung', '/language/zh'].map((d) => giongO(d, g)), ['mochi', 'nana', 'trung', 'trung', 'trung']); assert.equal(giongO('/language/ru/vocab', g), null); for (const d of ['/', '/courses', '/courses/tieng-anh', '/language', '/language/app', '/language/pho', '/language/muc-tieu', '/languages/zh', '/settings/appearance']) assert.equal(giongO(d, g), g, d); }
+  const p = doc('./phatTieng.ts'); assert.match(p, /export const giongNay = [^\n]*giongO\(boNgon\(window\.location\.pathname\)/); assert.match(doc('../../../app/language/linh-vat-sanh/tiengCuongMini.ts'), /GIONG_SANH\[tieng\] === giongNay\(\)/); assert.match(doc('../../../app/language/linh-vat-sanh/LoiCuongMini.tsx'), /giongO\(boNgon\(usePathname\(\)/);
+});
+it('phụ đề theo Cài đặt chứ không theo ngôn ngữ giao diện; ba chỗ tắt đều có', () => {
+  assert.match(doc('../../../app/language/linh-vat-sanh/useCuongMiniSanh.ts'), /CO_TIENG\[c\.tieng\] && noiDuoc\(c\.tieng\)/); assert.match(doc('../../../app/language/pho/ConPho.tsx'), /noiDuoc\(t\.code\)\) CAU_NOI/);
   for (const f of ['../loiNhan/CanhLoiNhan.tsx', '../phanUng/PhanUngLon.tsx', '../phanUng/SanPhanUng.tsx', '../ChoTrangChu.tsx', '../../../app/language/linh-vat-sanh/LoiCuongMini.tsx']) assert.match(doc(f), /usePhuDe\(\)/, f);
   assert.match(doc('./CaiDatTieng.tsx'), /id="cuongmini"/); assert.match(doc('./CaiDatTieng.tsx'), /CAC_PHU_DE\.map/); assert.match(doc('../MenuKhung.tsx'), /\/settings\/appearance#cuongmini/);
 });

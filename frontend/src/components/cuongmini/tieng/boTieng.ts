@@ -15,11 +15,16 @@ export const GIONG_MAC_DINH: GiongRobot = 'nana';
 export const docGiong = (x: unknown): GiongRobot => ((CAC_GIONG as readonly unknown[]).includes(x) ? (x as GiongRobot) : GIONG_MAC_DINH);
 export const AM_MAC_DINH = 0.7;
 
-/** MỘT GIỌNG ở mọi trang (29/12/2026): không trang nào tự đổi. Giọng này có thu câu nói bằng tiếng gì; null là chưa thu, chỉ kêu cảm thán, không mượn giọng khác nói hộ. */
+/** Giọng này có thu câu nói bằng tiếng gì; null là chưa thu, chỉ kêu cảm thán, không mượn giọng khác nói hộ. Lời tiếng Trung đang chờ thu: scripts/giong-cuongmini/song-zh.json. */
 export type TiengCau = 'ja' | 'vi' | 'en';
 export const TIENG_CAU: Record<GiongRobot, TiengCau | null> = { nana: 'ja', viet: 'vi', mochi: 'en', trung: null, 'trung-robot': null };
-/** Câu thu riêng ở sảnh ngoại ngữ: tiếng nào do giọng nào đọc. Người dùng chọn giọng khác thì câu đó chỉ hiện chữ. */
+/** Giọng gốc của CuongMini ở mỗi thứ tiếng: câu ở sảnh ngoại ngữ, và mọi lời nó nói trong trang học của tiếng ấy. */
 export const GIONG_SANH = { en: 'mochi', ja: 'nana', zh: 'trung' } as const satisfies Record<string, GiongRobot>;
+/**
+ * MỘT GIỌNG (29/12/2026): ngoài khu ngoại ngữ, mọi trang dùng giọng chọn ở Cài đặt (mặc định tiếng Nhật). Trong trang học của một thứ tiếng thì nó nói đúng tiếng ấy bằng
+ * giọng gốc của nó, vì người đang nghe tiếng Trung mà tai lọt tiếng Nhật là rối. Thứ tiếng chưa có giọng (null) thì nó im, chỉ hiện chữ. `duong` đã bỏ tiền tố ngôn ngữ giao diện.
+ */
+export function giongO(duong: string, chon: GiongRobot): GiongRobot | null { const m = /^\/language\/([a-z]{2})(?:\/|$)/.exec(duong); return m ? ((GIONG_SANH as Record<string, GiongRobot>)[m[1]] ?? null) : chon; }
 /** Chữ trên đầu CuongMini. Không theo ngôn ngữ của giao diện: có người để web tiếng Anh mà muốn đọc lời nó bằng tiếng Việt. */
 export const CAC_PHU_DE = ['vi', 'en', 'tat'] as const; export type PhuDe = (typeof CAC_PHU_DE)[number];
 export const docPhuDe = (x: unknown): PhuDe => ((CAC_PHU_DE as readonly unknown[]).includes(x) ? (x as PhuDe) : 'vi');

@@ -17,6 +17,7 @@ import { useMicro } from '@/components/sach-hoc/useMicro';
 import { blobToWav16k } from '@/components/sach-hoc/wav';
 import { stopAudio } from '@/components/sach-hoc/audio';
 import { useAuthStore } from '@/store/authStore';
+import { theoDoiThe } from '@/lib/banTieng';
 import { apiPhatAm, type ChamPhatAm, type KetQuaPhatAm, type LuotPhatAm } from '@/lib/ctlanguage/api';
 import type { NnCTL } from '@/lib/ctlanguage/soTu';
 import { GIONG_MAC_DINH, css as s, phat } from './chung';
@@ -141,7 +142,7 @@ export function LuyenPhatAm({ cau, doc, nghia, nn, dong }: { cau: string; doc?: 
     if (!ban) return;
     if (ngheBan) { amRef.current?.pause(); setNgheBan(false); return; }
     stopAudio();
-    const a = amRef.current ?? new Audio();
+    const a = amRef.current ?? theoDoiThe(new Audio());
     amRef.current = a;
     a.src = ban.url;
     a.onended = () => setNgheBan(false);

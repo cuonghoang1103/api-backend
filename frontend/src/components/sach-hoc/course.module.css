@@ -1914,6 +1914,7 @@
 .chaoNut { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
 .chaoNut small { opacity: 0.75; font-weight: 500; }
 .chaoTat { margin-left: auto; font-size: 12px; color: #a5b4fc; text-decoration: underline; text-underline-offset: 3px; background: none; }
+.chaoNguon { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: #a5b4fc; }
 @media (max-width: 720px) { .chao { padding: 12px; align-items: center; overflow-y: auto; } .chaoKhoi { grid-template-columns: minmax(0, 1fr); padding: 14px 18px 18px; } .chaoNhanVat { height: 176px; } .chaoCau { font-size: 23px; } .chaoNut .btn { flex: 1 1 100%; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .chaoKhoi, .chao { animation: none; } .chaoChuoi[data-chay] svg { animation: none; } }
 /* Hai chế độ của cuộc gọi CuongMini: luyện phát âm · trò chuyện (05/10/2026). */
@@ -2469,5 +2470,6 @@
 .root[data-khung] .chaoVach { background: var(--lh-surface-2); }
 .root[data-khung] .chaoVach i { background: var(--lh-accent); }
 .root[data-khung] .chaoTat { min-height: 44px; font-size: 14px; color: var(--lh-ink-2); }
+.root[data-khung] .chaoNguon { font-size: 13px; color: var(--lh-ink-2); }
 /* biểu tượng đứng trước một nhãn: phong cách Cổ điển ẩn đi */
 .emo { font-weight: 400; }

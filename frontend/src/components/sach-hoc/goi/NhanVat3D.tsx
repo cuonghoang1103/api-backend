@@ -6,7 +6,7 @@
  * Trước đây là con robot trắng dựng bằng three.js (`sanKhau3D.ts`, tải thêm khoảng 600 KB, chiếm một ngữ cảnh WebGL). Chủ web muốn mỗi chỗ đều là CuongMini,
  * nên ruột thay bằng CuongMiniRobot; tên tệp và tham số giữ nguyên để nơi gọi không phải sửa.
  *
- * Miệng nhép ĐÚNG lúc có tiếng phát (`dangPhatTieng`), im thì khép. Nghe thì nghiêng đầu, tiếng người học rõ lên là gật và phồng nhẹ theo mức micro.
+ * Miệng nhép ĐÚNG lúc có tiếng phát (bài học, hoặc chính CuongMini), im thì khép. Nghe thì nghiêng đầu, tiếng người học rõ lên là gật và phồng nhẹ theo mức micro.
  * Mức micro đọc qua ref, ghi thẳng vào style: không vẽ lại React theo âm lượng.
  */
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject } from 'react';
@@ -14,6 +14,7 @@ import CuongMiniRobot, { type CamXucCuongMini } from '@/components/cuongmini/Cuo
 import type { KieuMat, KieuMieng, ViecRobot } from '@/components/cuongmini/dang';
 import { layGiam } from '@/components/cuongmini/kichBan';
 import { docMuc } from '@/components/cuongmini/mucMay';
+import { dangNoiThanhCau } from '@/app/language/linh-vat-sanh/tiengCuongMini';
 import { dangPhatTieng } from '../audio';
 import s from './nhanVat.module.css';
 
@@ -35,7 +36,7 @@ function useMieng(can: boolean): { noi: boolean; mieng: KieuMieng | null } {
   useEffect(() => {
     if (!can) { dat((x) => (x.noi ? { noi: false, mieng: null } : x)); return undefined; }
     let h = 0; let i = 0;
-    const lap = () => { const noi = dangPhatTieng() && !document.hidden; if (noi) { i += 1; dat({ noi: true, mieng: NHEP[i % NHEP.length] }); } else dat((x) => (x.noi ? { noi: false, mieng: null } : x)); h = window.setTimeout(lap, noi ? 95 + Math.random() * 75 : 120); };
+    const lap = () => { const noi = (dangPhatTieng() || dangNoiThanhCau()) && !document.hidden; if (noi) { i += 1; dat({ noi: true, mieng: NHEP[i % NHEP.length] }); } else dat((x) => (x.noi ? { noi: false, mieng: null } : x)); h = window.setTimeout(lap, noi ? 95 + Math.random() * 75 : 120); };
     lap(); return () => window.clearTimeout(h);
   }, [can]);
   return tt;

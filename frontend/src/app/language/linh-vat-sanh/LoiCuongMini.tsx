@@ -4,16 +4,18 @@
  * Lời CuongMini: câu đang nói là chính. Tiếng Nhật có furigana trên đầu chữ và romaji, tiếng Trung có pinyin; dưới cùng là nghĩa theo phụ đề
  * chọn ở Cài đặt → CuongMini (mặc định tiếng Việt). Kèm nút loa và nút mở khung hỏi.
  */
+import { usePathname } from 'next/navigation';
 import { MessageCircle, Volume2, VolumeX } from 'lucide-react';
 import { usePhuDe } from '@/components/cuongmini/phanUng/usePhuDe';
-import { docGiong, GIONG_SANH } from '@/components/cuongmini/tieng/boTieng';
+import { boNgon } from '@/components/cuongmini/loiNhan/trangCam';
+import { docGiong, GIONG_SANH, giongO } from '@/components/cuongmini/tieng/boTieng';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { tachDoc, type CauNoi } from './cauNoi';
 import s from './linhVatSanh.module.css';
 
 /** Chữ trong bong bóng: câu nó thật sự đọc thành tiếng, kèm nghĩa theo phụ đề trong Cài đặt. Câu mà giọng đang chọn không đọc được thì chỉ hiện nghĩa. */
 export function ChuCau({ cau }: { cau: CauNoi }) {
-  const phuDe = usePhuDe(); const giong = docGiong(usePreferencesStore((x) => x.giongRobot)); const doc = GIONG_SANH[cau.tieng] === giong || phuDe === 'tat' || (phuDe === 'en' && cau.tieng === 'en'); const nghia = phuDe === 'tat' || (doc && phuDe === 'en' && cau.tieng === 'en') ? null : phuDe === 'en' ? cau.en : cau.vi;
+  const phuDe = usePhuDe(); const giong = giongO(boNgon(usePathname() ?? ''), docGiong(usePreferencesStore((x) => x.giongRobot))); const doc = GIONG_SANH[cau.tieng] === giong || phuDe === 'tat' || (phuDe === 'en' && cau.tieng === 'en'); const nghia = phuDe === 'tat' || (doc && phuDe === 'en' && cau.tieng === 'en') ? null : phuDe === 'en' ? cau.en : cau.vi;
   return <>{doc && <span key={cau.id} className={s.cau} lang={cau.tieng === 'zh' ? 'zh-CN' : cau.tieng}>{tachDoc(cau.chu).map(([x, d], i) => (d ? <ruby key={i}>{x}<rt>{d}</rt></ruby> : x))}</span>}{doc && cau.latin && <span className={s.latin} lang={cau.tieng === 'ja' ? 'ja-Latn' : 'zh-Latn'}>{cau.latin}</span>}{nghia && <span key={`n-${cau.id}`} className={doc ? s.nghia : s.cau} lang={phuDe}>{nghia}</span>}</>;
 }
 

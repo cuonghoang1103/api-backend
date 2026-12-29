@@ -17,6 +17,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mic, Square, Loader2, X, RotateCcw, AlertTriangle, Lightbulb, Play, BookmarkPlus, Check } from 'lucide-react';
 import { toast } from 'sonner';
+import { theoDoiThe } from '@/lib/banTieng';
 import { languageApi, notebookApi, type PronunciationResult } from '@/lib/language-api';
 import { SpeakerButton, ProgressRing } from '@/components/language/primitives';
 import { useSpeech } from '@/hooks/useSpeech';
@@ -129,7 +130,7 @@ export function PronunciationTrainer({
 
   const replay = useCallback(() => {
     if (!recordedUrl) return;
-    const a = new Audio(recordedUrl);
+    const a = theoDoiThe(new Audio(recordedUrl));
     a.play().catch(() => {});
   }, [recordedUrl]);
 

@@ -9,7 +9,7 @@
  *
  * - "Ngày" bắt đầu lúc 5:00 sáng giờ máy (học tới 1 giờ sáng vẫn tính hôm trước).
  * - Mỗi khoá chào riêng (IELTS, JP, CH mỗi khoá một lần/ngày) — nhớ ở localStorage.
- * - Lời chính bằng NGÔN NGỮ ĐANG HỌC (giọng của khoá), phụ đề tiếng Việt nhỏ bên dưới.
+ * - Lời chính bằng NGÔN NGỮ ĐANG HỌC, do CHÍNH CUONGMINI nói bằng giọng gốc của nó ở tiếng ấy (tệp thu sẵn, 29/12/2026; trước đó là giọng đọc giáo trình). Phụ đề nhỏ bên dưới.
  * - Chuỗi ngày học lấy từ máy chủ (`GET /ielts/chuoi`), pháo hoa vẽ canvas 2D nhẹ.
  * - Chữ Nhật, Trung chỉ xuống dòng ở ranh giới cụm: câu ghi sẵn dấu `|` giữa các cụm (今日も không bị tách thành 今日 và も). Lời đọc thì bỏ dấu này.
  * - Trong lúc màn chào mở: lớp mùa, cảnh lễ và CuongMini ở góc đều nhường (useManDay).
@@ -20,9 +20,11 @@ import { Flame, Play, X, Trophy } from 'lucide-react';
 import api from '@/lib/api';
 import { useManDay } from '@/components/cuongmini/nutNoiStore';
 import NhanVat3D, { type CamXuc } from './goi/NhanVat3D';
-import { play, stopAudio, type Clip } from './audio';
-import type { Voice } from './types';
-import { boHinh, buoiChao, choDoc, loiChao, loiChuoi, loiTienDo, type Chuoi, type NgonNgu } from './chaoCau';
+import { dangTat, dung as dungNoi, phat } from '@/app/language/linh-vat-sanh/tiengCuongMini';
+import { NguonGiong } from '@/app/language/linh-vat-sanh/NguonGiong';
+import { stopAudio } from './audio';
+import { noiChao } from './chaoNoi';
+import { boHinh, buoiChao, DA_THU, laKyLuc, loiChao, loiChuoi, loiTienDo, type Chuoi, type NgonNgu } from './chaoCau';
 import { ghiDaChao, tatChao } from './chaoNgay';
 import s from './course.module.css';
 import { useChu } from './chu/useChu';
@@ -78,8 +80,8 @@ function PhaoHoa({ ban }: { ban: number }) {
   return <canvas ref={ref} className={s.chaoPhao} aria-hidden />;
 }
 
-export default function ChaoBuoiSang({ stage, nn, voice, tenKhoa, xong, tong, baiTiep, daHoc, onDong, onMoBai }: {
-  stage: string; nn: NgonNgu; voice: Voice; tenKhoa: string;
+export default function ChaoBuoiSang({ stage, nn, tenKhoa, xong, tong, baiTiep, daHoc, onDong, onMoBai }: {
+  stage: string; nn: NgonNgu; tenKhoa: string;
   xong: number; tong: number;
   baiTiep: { id: string; title: string; ngay: string } | null;
   /** Vài bài học gần đây (tên) — tóm gọn "đã học". */
@@ -95,11 +97,12 @@ export default function ChaoBuoiSang({ stage, nn, voice, tenKhoa, xong, tong, ba
   const [demSo, setDemSo] = useState(0);
   const mucRef = useRef(0);
   const xongRef = useRef(false);
+  const noiRef = useRef<ReturnType<typeof noiChao> | null>(null);
   const gio = useMemo(() => new Date().getHours(), []);
 
   useEffect(() => { void api.get('/ielts/chuoi', { params: { stage } }).then((r) => setChuoi(r.data?.data ?? null)).catch(() => setChuoi({ chuoi: 0, kyLuc: 0, tongNgay: 0, daHocHomNay: false, ngay: [] })); }, [stage]);
 
-  const cau = useMemo(() => (chuoi ? [loiChao(nn, gio), loiChuoi(nn, chuoi), loiTienDo(nn, xong, tong)] : []), [chuoi, nn, gio, xong, tong]);
+  const cau = useMemo(() => (chuoi ? [loiChao(nn, gio), loiChuoi(nn, chuoi), loiTienDo(nn, xong)] : []), [chuoi, nn, gio, xong]);
 
   // Đếm số chuỗi chạy lên.
   useEffect(() => {
@@ -112,25 +115,26 @@ export default function ChaoBuoiSang({ stage, nn, voice, tenKhoa, xong, tong, ba
   const dong = (moBai?: string) => {
     if (xongRef.current) return;
     xongRef.current = true;
-    stopAudio();
+    noiRef.current?.thoi();
     ghiDaChao(stage);
     setCamXuc('tamBiet');
     setThuNho(true);
     window.setTimeout(() => { onDong(); if (moBai) onMoBai(moBai); }, 720);
   };
 
-  // Đọc từng câu bằng giọng của khoá, chuyển bước theo câu; xong thì chờ 5 giây rồi tự thu nhỏ.
+  // CuongMini nói từng câu, chuyển bước theo câu; xong thì chờ 5 giây rồi tự thu nhỏ. Tiếng hỏng hay bị chặn thì chữ vẫn chạy (chaoNoi.ts).
   useEffect(() => {
-    if (!cau.length) return;
-    const clips: Clip[] = cau.flatMap((c, i) => [...(i ? [{ text: '', pauseMs: 450 }] : []), { text: choDoc(c.noi), voice, toc: 0.92 }]);
-    let i = 0;
-    play(clips, () => { if (!xongRef.current) window.setTimeout(() => dong(), 5000); }, {
-      onClip: (k) => {
-        const thu = clips.slice(0, k + 1).filter((c) => c.text).length - 1;
-        if (thu !== i && thu >= 0) { i = thu; setBuoc(thu); setCamXuc(thu === 1 ? (chuoi && chuoi.chuoi > 0 ? 'tim' : 'vui') : thu === 2 ? 'noi' : 'chao'); }
-      },
+    if (!cau.length) return undefined;
+    stopAudio(); let henDong = 0;
+    const may = noiChao(cau, nn, { phat: (id, noi) => DA_THU[nn] && phat(id, noi, undefined, true), dung: dungNoi, hen: (f, ms) => window.setTimeout(f, ms), huy: (h) => window.clearTimeout(h as number), nay: () => Date.now() }, {
+      buoc: (i) => { window.clearTimeout(henDong); setBuoc(i); setCamXuc(i === 1 ? (chuoi && chuoi.chuoi > 0 ? 'tim' : 'vui') : i === 2 ? 'noi' : 'chao'); },
+      xong: () => { henDong = window.setTimeout(() => dong(), 5000); },
     });
-    return () => stopAudio();
+    noiRef.current = may;
+    // Chưa chạm trang thì trình duyệt chặn tiếng: cú chạm đầu tiên (không phải bấm nút) nói câu đang hiện.
+    const cham = (e: Event) => { if (e.target instanceof Element && e.target.closest('button, a')) return; window.removeEventListener('pointerup', cham); window.setTimeout(() => { if (!xongRef.current && !dangTat() && DA_THU[nn]) may.cham(); }, 60); };
+    window.addEventListener('pointerup', cham);
+    return () => { window.removeEventListener('pointerup', cham); window.clearTimeout(henDong); may.thoi(); noiRef.current = null; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cau]);
 
@@ -154,7 +158,7 @@ export default function ChaoBuoiSang({ stage, nn, voice, tenKhoa, xong, tong, ba
           {cau.length === 0 ? <p className={s.chaoCau}>…</p> : (
             <>
               <p className={s.chaoCau} lang={nn}><TheoCum x={cau[Math.min(buoc, cau.length - 1)]!.noi} /></p>
-              <p className={s.chaoVi}>{buoc < 1 ? cx.chaoPhu[nn][buoiChao(gio)] : buoc < 2 ? cx.chuoiPhu(nn, chuoi?.chuoi ?? 0, !!chuoi?.daHocHomNay, (chuoi?.chuoi ?? 0) > 1 && chuoi!.chuoi >= chuoi!.kyLuc) : cx.tienDoPhu(nn, xong, tong)}</p>
+              <p className={s.chaoVi}>{buoc < 1 ? cx.chaoPhu[nn][buoiChao(gio)] : buoc < 2 ? cx.chuoiPhu(nn, chuoi?.chuoi ?? 0, !!chuoi?.daHocHomNay, !!chuoi && laKyLuc(chuoi)) : cx.tienDoPhu(nn, xong)}</p>
             </>
           )}
           {chuoi && (
@@ -163,7 +167,7 @@ export default function ChaoBuoiSang({ stage, nn, voice, tenKhoa, xong, tong, ba
                 <Flame size={30} />
                 <b>{buoc >= 1 ? demSo : 0}</b>
                 <span>{nn === 'ja' ? '日連続' : nn === 'zh' ? '天连续' : '-day streak'}<small>{cx.chuoiNho(nn, chuoi.kyLuc)}</small></span>
-                {chuoi.chuoi > 1 && chuoi.chuoi >= chuoi.kyLuc && <i className={s.chaoKyLuc}><Trophy size={12} /> {cx.kyLuc}</i>}
+                {laKyLuc(chuoi) && <i className={s.chaoKyLuc}><Trophy size={12} /> {cx.kyLuc}</i>}
               </div>
               <div className={s.chaoTuan} aria-label={cx.tuan14}>
                 {chuoi.ngay.map((d, k) => <span key={d.day} data-co={d.viec > 0 || undefined} data-nay={k === chuoi.ngay.length - 1 || undefined} title={d.day} />)}
@@ -181,6 +185,7 @@ export default function ChaoBuoiSang({ stage, nn, voice, tenKhoa, xong, tong, ba
             <button type="button" className={s.btnGhost} onClick={() => dong()}>{cx.deSau}</button>
             <button type="button" className={s.chaoTat} onClick={tatHan}>{cx.tatChao}</button>
           </div>
+          {nn !== 'en' && DA_THU[nn] && <NguonGiong chi={nn} lop={s.chaoNguon} />}
         </div>
       </div>
     </div>

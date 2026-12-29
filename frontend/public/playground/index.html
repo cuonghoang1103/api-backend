@@ -75,7 +75,6 @@
     -->
     <link rel="preload" href="./respawns/respawnsReferences.glb?cb=1" as="fetch" crossorigin>
     <link rel="preload" href="./behindTheScene/stars.png?cb=1" as="image" crossorigin>
-    <link rel="preload" href="./intro/sound.png?cb=1" as="image" crossorigin>
     <link rel="preload" href="./palette.png?cb=1" as="image" crossorigin>
     
     <!--
@@ -170,6 +169,26 @@
             width:0; height:0; border-style:solid;
             border-width:.45rem 0 .45rem .72rem; border-color:transparent transparent transparent #22112b;
         }
+
+        /* Thanh tiến độ: số thật do game báo về, xem `Game/Loading.js`. */
+        .welcome-progress{
+            width:min(46vw,13rem); height:4px; margin:.8rem auto 0; border-radius:999px;
+            background:rgba(239,232,245,.16); overflow:hidden;
+        }
+        .welcome-progress-bar{
+            width:100%; height:100%; border-radius:inherit; background:#d66fff;
+            transform:scaleX(0); transform-origin:0 50%; transition:transform .25s ease-out;
+        }
+        .welcome.is-ready .welcome-progress{ visibility:hidden; }
+
+        .welcome-sound{
+            padding:.5rem 1.1rem; border:1px solid rgba(239,232,245,.25); border-radius:999px;
+            background:transparent; color:inherit; font:inherit; font-size:.9rem; cursor:pointer;
+        }
+        .welcome-sound:hover{ border-color:#d66fff; }
+        .welcome-sound:focus-visible{ outline:3px solid #fff; outline-offset:3px; }
+        .welcome-sound .is-off, .is-audio-muted .welcome-sound .is-on{ display:none; }
+        .is-audio-muted .welcome-sound .is-off{ display:inline; }
 
         .welcome-hint{ margin:0; font-size:.9rem; opacity:.42; text-align:center; }
 
@@ -266,8 +285,8 @@
         .menu .contents .content:not(.is-visible){ visibility:hidden; }
         .menu button:focus-visible, .menu a:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
     </style>
-  <script type="module" crossorigin src="./assets/index-D5Lf5YOu.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dv2h4aYh.css">
+  <script type="module" crossorigin src="./assets/index-CoqHpMbc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C_UE9Py4.css">
 </head>
 <body>
 
@@ -288,13 +307,17 @@
                 <div class="welcome-ring-text">
                     <p class="welcome-hello">Welcome to</p>
                     <h1 class="welcome-brand">CuongThai</h1>
-                    <p class="js-welcome-status welcome-status">Loading the world…</p>
+                    <p class="js-welcome-status welcome-status" role="status">Loading the world…</p>
                     <button class="js-welcome-play welcome-play" type="button" hidden>
                         <span class="welcome-play-icon" aria-hidden="true"></span>
-                        <span>Play</span>
+                        <span class="js-welcome-play-label">Play</span>
                     </button>
+                    <div class="welcome-progress" aria-hidden="true"><div class="js-welcome-bar welcome-progress-bar"></div></div>
                 </div>
             </div>
+            <button class="js-welcome-sound welcome-sound" type="button">
+                <span class="is-on">Sound: on</span><span class="is-off">Sound: off</span>
+            </button>
             <p class="welcome-hint">Drive into a gate to open that part of the site</p>
         </div>
     </div>
@@ -1172,9 +1195,13 @@
                                     <img src="ui/warning.svg" loading="lazy" alt="" class="icon"> Server currently offline. Scores can't be saved.
                                 </p>
 
+                                <p class="local-element text text-faded">
+                                    Best times are kept on this device only.
+                                </p>
+
                                 <div class="js-leaderboard-container leaderboard-container has-no-score">
-                                    <div class="no-score">No score yet today</div>
-                                    <table class="js-leaderboard leaderboard online-element">
+                                    <div class="no-score">No score yet<span class="shared-element"> today</span></div>
+                                    <table class="js-leaderboard leaderboard score-element">
                                         <tbody>
                                         </tbody>
                                     
@@ -1229,7 +1256,10 @@
                                 <p class="offline-element text text-danger">
                                     <img src="ui/warning.svg" loading="lazy" alt="" class="icon"> Server currently offline
                                 </p>
-                                <form class="js-input-group input-group is-message" action="#">
+                                <p class="local-element text">
+                                    This site has no shared server yet, so whispers can't be sent.
+                                </p>
+                                <form class="js-input-group input-group is-message shared-element" action="#">
                                     <div class="js-input-flag input-flag">
                                         <div class="js-flag-button flag-button">
                                             <img class="js-flag flag" src="ui/flags/fr.webp" loading="lazy">
@@ -1358,13 +1388,17 @@
                             <img src="ui/warning.svg" loading="lazy" alt="" class="icon"> Server currently offline. Scores can't be saved.
                         </p>
 
+                        <p class="local-element text text-faded">
+                            Best times are kept on this device only.
+                        </p>
+
                         <p class="not-top-10 text">
                             Sorry, you didn't make it to the top 10.
                         </p>
 
                         <div class="horizontal-group">
                         
-                            <form class="js-input-group input-group is-name-tag online-element" action="#">
+                            <form class="js-input-group input-group is-name-tag score-element" action="#">
                                 <div class="js-input-flag input-flag">
                                     <div class="js-flag-button flag-button">
                                         <img class="js-flag flag" src="ui/flags/fr.webp" loading="lazy">
@@ -1458,10 +1492,10 @@
 
     <!--
         ─── Màn chào CuongThai: hành vi ───
-        Cố ý KHÔNG đụng vào nội bộ game. Cách nhận biết "đã tải xong" là đếm số
-        tài nguyên trình duyệt đã tải: khi con số ngừng tăng trong một khoảng thì
-        coi như xong. Làm vậy để không phụ thuộc biến nội bộ nào của game — game
-        đổi phiên bản thì chỗ này vẫn chạy.
+        KHÔNG đụng vào nội bộ game, chỉ nghe sự kiện `playground:loading` do
+        `Game/Loading.js` bắn ra (29/12/2026). Bản cũ đoán "đã tải xong" bằng cách
+        đếm số tệp trình duyệt đã tải: nút Play hiện ra lúc thế giới còn chưa dựng,
+        bấm vào chỉ thấy một vòng sáng trên nền lưới mà không ai nói phải chờ gì.
     -->
     <script>
         (function () {
@@ -1469,40 +1503,72 @@
             if (!root) return
 
             var playBtn = root.querySelector('.js-welcome-play')
+            var playLabel = root.querySelector('.js-welcome-play-label')
             var status = root.querySelector('.js-welcome-status')
-            var revealed = false
+            var bar = root.querySelector('.js-welcome-bar')
+            var soundBtn = root.querySelector('.js-welcome-sound')
+            var progress = 0
+            var playable = false
+            var ready = false
+            var entering = false
+            var failed = false
 
-            function reveal() {
-                if (revealed) return
-                revealed = true
-                if (status) status.hidden = true
-                if (playBtn) {
+            function render() {
+                bar.style.transform = 'scaleX(' + progress + ')'
+                root.classList.toggle('is-ready', ready || failed)
+
+                if (failed) {
+                    status.hidden = false
+                    status.textContent = 'The world could not load. Check your connection.'
+                    playLabel.textContent = 'Try again'
+                    playBtn.hidden = false
+                    return
+                }
+
+                var percent = Math.floor(progress * 100) + '%'
+                status.hidden = ready
+                status.textContent = entering
+                    ? 'Opening as soon as it is ready… ' + percent
+                    : (playable ? 'Almost ready… ' : 'Loading the world… ') + percent
+
+                if (playable && playBtn.hidden) {
                     playBtn.hidden = false
                     playBtn.focus({ preventScroll: true })
                 }
             }
 
-            // Đợi số tài nguyên đứng yên 1,2 giây liên tiếp thì coi là tải xong.
-            // Có chốt chặn 25 giây: dù đếm có trục trặc thì nút Play vẫn phải
-            // hiện ra, tuyệt đối không để người chơi kẹt ở màn chào.
-            var lastCount = -1
-            var stableSince = 0
-            var startedAt = Date.now()
+            window.addEventListener('playground:loading', function (event) {
+                var detail = event.detail
+                progress = detail.progress
+                playable = detail.playable
+                ready = detail.ready
+                if (detail.failed) failed = true
+                if (detail.open) return dismiss()
+                render()
+            })
 
-            var poll = setInterval(function () {
-                var count = performance.getEntriesByType('resource').length
-                var now = Date.now()
-
-                if (count !== lastCount) {
-                    lastCount = count
-                    stableSince = now
+            // Game không chạy được luôn (tệp JS hỏng, trình duyệt quá cũ): không
+            // bao giờ có sự kiện nào về, đừng để người chơi ngồi nhìn vòng quay.
+            window.addEventListener('error', function (event) {
+                var target = event.target
+                if (target && target.tagName === 'SCRIPT') {
+                    failed = true
+                    render()
                 }
+            }, true)
 
-                if ((stableSince && now - stableSince > 1200) || now - startedAt > 25000) {
-                    clearInterval(poll)
-                    reveal()
-                }
-            }, 300)
+            function play() {
+                if (failed) return window.location.reload()
+                if (entering) return
+                entering = true
+                // Bấm sớm vẫn được ghi nhận; game tự mở khi sẵn sàng
+                window.dispatchEvent(new CustomEvent('playground:enter'))
+                if (!ready) render()
+            }
+
+            soundBtn.addEventListener('click', function () {
+                window.dispatchEvent(new CustomEvent('playground:sound'))
+            })
 
             // ─── Chặn phím lọt xuống game khi màn chào còn hiện ───
             // Game nghe `keydown` trên `window` ở PHA NỔI và không lọc gì
@@ -1534,10 +1600,11 @@
 
                 event.stopImmediatePropagation()
 
-                if (event.type === 'keydown' && isConfirm && playBtn && !playBtn.hidden) {
-                    event.preventDefault()
-                    dismiss()
-                }
+                if (event.type !== 'keydown' || !isConfirm) return
+                event.preventDefault()
+
+                if (document.activeElement === soundBtn) soundBtn.click()
+                else if (!playBtn.hidden) play()
             }
             window.addEventListener('keydown', swallowKeys, true)
             window.addEventListener('keyup', swallowKeys, true)
@@ -1551,9 +1618,8 @@
                 setTimeout(function () { root.remove() }, 900)
             }
 
-            if (playBtn) {
-                playBtn.addEventListener('click', dismiss)
-            }
+            playBtn.addEventListener('click', play)
+            render()
         })()
     </script>
 

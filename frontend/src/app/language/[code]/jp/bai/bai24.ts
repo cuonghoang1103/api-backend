@@ -119,9 +119,9 @@ const HOI_THOAI: Lesson = {
       lines: [
         { who: 'たなか', role: 'b', text: 'おつかれさま。しけん、どうだった？', ro: 'Otsukaresama. Shiken, dō datta?', vi: 'Vất vả rồi. Thi thế nào?' },
         { who: 'マイク', role: 'b', text: '{読|よ}むもんだいはかんたんだったけど、{聞|き}くもんだいはむずかしかった。', ro: 'Yomu mondai wa kantan datta kedo, kiku mondai wa muzukashikatta.', vi: 'Phần đọc dễ nhưng phần nghe khó.' },
-        { who: 'ラン', role: 'a', text: 'わたしは{聞|き}くもんだいのほうがかんたんだったとおもう。', ro: 'Watashi wa kiku mondai no hō ga kantan datta to omō.', vi: 'Tớ thì thấy phần nghe dễ hơn.' },
+        { who: 'ラン', role: 'a', text: 'わたしは{聞|き}くもんだいのほうがかんたんだったとおもう。', ro: 'Watashi wa kiku mondai no hō ga kantan datta to omou.', vi: 'Tớ thì thấy phần nghe dễ hơn.' },
         { who: 'たなか', role: 'b', text: 'へえ。{毎日|まいにち}ドラマを{見|み}たり、アニメを{見|み}たりしたからだね。', ro: 'Hē. Mainichi dorama o mitari, anime o mitari shita kara da ne.', vi: 'Ồ. Chắc vì ngày nào cậu cũng xem phim, xem hoạt hình đấy.' },
-        { who: 'マイク', role: 'b', text: 'かんじが{一|ひと}つ{分|わ}からなかった。「{左|ひだり}」だったとおもうけど、「{右|みぎ}」だったかな。', ro: 'Kanji ga hitotsu wakaranakatta. "Hidari" datta to omō kedo, "migi" datta ka na.', vi: 'Có một chữ Hán tớ không biết. Tớ nghĩ là "trái", hay là "phải" nhỉ.' },
+        { who: 'マイク', role: 'b', text: 'かんじが{一|ひと}つ{分|わ}からなかった。「{左|ひだり}」だったとおもうけど、「{右|みぎ}」だったかな。', ro: 'Kanji ga hitotsu wakaranakatta. "Hidari" datta to omou kedo, "migi" datta ka na.', vi: 'Có một chữ Hán tớ không biết. Tớ nghĩ là "trái", hay là "phải" nhỉ.' },
         { who: 'ラン', role: 'a', text: 'もうおわったから、しんぱいしなくてもいいよ。', ro: 'Mō owatta kara, shinpai shinakute mo ii yo.', vi: 'Thi xong rồi, không cần lo nữa đâu.' },
         { who: 'たなか', role: 'b', text: 'そうだね。じゃ、いっしょにケーキを{食|た}べない？', ro: 'Sō da ne. Ja, isshoni kēki o tabenai?', vi: 'Đúng đấy. Vậy cùng ăn bánh không?' },
       ],

@@ -99,17 +99,30 @@ export class MonsterIsland
 
         /** Gom ma trận cho `buildInstances()` — xem chú thích ở đầu file. */
         this.instanceBatches = new Map()
+    }
 
+    /** Phần dựng nặng, chia lát — `World.build()` chạy. */
+    * build()
+    {
         this.setIsland()
+        yield
         this.setBridge()
+        yield
         this.setRoads()
+        yield
         this.setHive()
+        yield
         this.setRuins()
+        yield
         this.setCraterField()
+        yield
         this.setScrapyard()
+        yield
         this.setScenery()
+        yield
 
         this.buildInstances()
+        yield
     }
 
     getMaterial(hex)

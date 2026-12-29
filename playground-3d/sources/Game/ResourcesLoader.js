@@ -52,73 +52,80 @@ export class ResourcesLoader
         return loader
     }
 
-    load(_files, _progressCallback = null)
+    /**
+     * Tải một nhóm tệp, trả về `{ tên: tài nguyên }`.
+     *
+     * MỘT TỆP HỎNG KHÔNG ĐƯỢC GIAM NGƯỜI CHƠI Ở MÀN HÌNH TẢI (29/12/2026). Bản cũ
+     * gặp lỗi đầu tiên là `reject` cả nhóm, không thử lại — mạng chập một nhịp là
+     * vòng tròn đứng mãi. Nay mỗi tệp được thử lại vài lần; vẫn hỏng thì:
+     *  · tệp nằm trong `required` ⇒ ném lỗi (không có xe, không có mặt đất thì chịu);
+     *  · ảnh ⇒ thay bằng một điểm ảnh trắng;
+     *  · model ⇒ bỏ trống, `World` bỏ qua riêng khu cần nó.
+     */
+    async load(_files, _progressCallback = null, { required = null } = {})
     {
-        return new Promise((resolve, reject) =>
+        let toLoad = _files.length
+        const loadedResources = {}
+
+        await Promise.all(_files.map(async (_file) =>
         {
-            let toLoad = _files.length
-            const loadedResources = {}
+            const [ name, path, type, modifier ] = _file
+            let resource = this.cache.get(path)
 
-            // Progress
-            const progress = () =>
+            if(!resource)
             {
-                toLoad--
-
-                if(typeof _progressCallback === 'function')
-                    _progressCallback(toLoad, _files.length)
-                
-                if(toLoad === 0)
-                    resolve(loadedResources)
-            }
-
-            // Save
-            const save = (_file, _resource) =>
-            {
-                // Apply modifier
-                if(typeof _file[3] !== 'undefined')
-                    _file[3](_resource)
-                    
-                // Save in resources object
-                loadedResources[_file[0]] = _resource
-
-                // Save in cache
-                this.cache.set(_file[1], _resource)
-            }
-
-            // Error
-            const error = (_file) =>
-            {
-                console.log(`Resources > Couldn't load file ${_file[1]}`)
-                reject(_file[1])
-            }
-
-            // Each file
-            for(const _file of _files)
-            {
-                // In cache
-                if(this.cache.has(_file[1]))
+                try
                 {
-                    // Save cached file directly in resources object
-                    loadedResources[_file[0]] = this.cache.get(_file[1])
-
-                    progress()
+                    resource = await this.loadWithRetry(path, type)
+                    modifier?.(resource)
+                    this.cache.set(path, resource)
                 }
-
-                // Not in cache
-                else
+                catch(error)
                 {
-                    const loader = this.getLoader(_file[2])
-                    loader.load(
-                        _file[1],
-                        resource => {
-                            save(_file, resource)
-                            progress()
-                        },
-                        undefined,
-                        error
-                    )
+                    console.warn(`Resources > Couldn't load file ${path}`)
+
+                    if(required === null || required.includes(name))
+                        throw new Error(`Couldn't load ${path}`)
+
+                    if(type !== 'gltf')
+                    {
+                        resource = new THREE.DataTexture(new Uint8Array([ 255, 255, 255, 255 ]), 1, 1)
+                        modifier?.(resource)
+                        resource.needsUpdate = true
+                    }
                 }
             }
-        })
+
+            loadedResources[name] = resource
+
+            toLoad--
+            _progressCallback?.(toLoad, _files.length)
+        }))
+
+        return loadedResources
+    }
+
+    async loadWithRetry(path, type, delays = [ 500, 1500, 3500 ])
+    {
+        for(let attempt = 0; ; attempt++)
+        {
+            try
+            {
+                // Lần thử lại đổi địa chỉ để không ăn phải bản lỗi còn trong bộ đệm
+                const url = attempt === 0 ? path : `${path}${path.includes('?') ? '&' : '?'}retry=${attempt}`
+
+                return await new Promise((resolve, reject) =>
+                {
+                    this.getLoader(type).load(url, resolve, undefined, reject)
+                })
+            }
+            catch(error)
+            {
+                if(attempt >= delays.length)
+                    throw error
+
+                await new Promise((resolve) => setTimeout(resolve, delays[attempt]))
+            }
+        }
     }
 }

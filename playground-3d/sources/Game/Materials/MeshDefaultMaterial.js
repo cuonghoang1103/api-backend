@@ -1,9 +1,21 @@
 import * as THREE from 'three/webgpu'
 import { Game } from '../Game.js'
-import { Fn, color, float, frontFacing, If, max, mix, normalWorld, positionWorld, vec2, vec3, vec4 } from 'three/tsl'
+import { Fn, color, float, frontFacing, If, materialReference, max, mix, normalWorld, positionWorld, vec2, vec3, vec4 } from 'three/tsl'
 
 export class MeshDefaultMaterial extends THREE.MeshLambertNodeMaterial
 {
+    /**
+     * ĐỒ THỊ SHADER DÙNG CHUNG cho mọi vật liệu MỘT MÀU PHẲNG.
+     *
+     * Các đảo dựng bằng mã có mỗi mã màu một vật liệu. Trước đây `color(hex)` là
+     * HẰNG SỐ nên bị in thẳng vào WGSL ⇒ mỗi màu ra một chương trình shader khác
+     * nhau, một pipeline khác nhau, dù phần còn lại giống hệt. Nay màu là uniform
+     * đọc từ chính vật liệu (`flatColor`) và cả đồ thị nút được dùng chung ⇒ hàng
+     * trăm màu chỉ tốn một lần dựng và một pipeline.
+     */
+    static flatGraphs = new Map()
+    static flatColorNode = null
+
     static revealDiscardNodeBuilder = (game, outputColor) =>
     {
         return Fn(([ outputColor ]) =>
@@ -42,14 +54,39 @@ export class MeshDefaultMaterial extends THREE.MeshLambertNodeMaterial
         this.hasWater = parameters.hasWater ?? true
         this.hasReveal = parameters.hasReveal ?? true
 
-        this._colorNode = parameters.colorNode ?? color(0xffffff)
+        // Chỉ khi màu là hằng số được khai rõ và không có nút tuỳ biến nào khác
+        const isFlat = parameters.colorNode?.isConstNode === true
+            && parameters.colorNode.value?.isColor === true
+            && !parameters.normalNode && !parameters.alphaNode && !parameters.shadowNode
+
+        if(isFlat)
+        {
+            MeshDefaultMaterial.flatColorNode ??= materialReference('flatColor', 'color')
+            this.flatColor = parameters.colorNode.value
+        }
+
+        this._colorNode = isFlat ? MeshDefaultMaterial.flatColorNode : (parameters.colorNode ?? color(0xffffff))
         this._normalNode = parameters.normalNode ?? normalWorld
         this._alphaNode = parameters.alphaNode ?? float(1)
         this._shadowNode = parameters.shadowNode ?? float(0)
         this.alphaTest = parameters.alphaTest ?? 0.1
 
         this.normalNode = this._normalNode // Get rid of warning
-        
+
+        const flatKey = isFlat ? [
+            this.side, this.alphaTest, this.hasCoreShadows, this.hasDropShadows, this.hasLightBounce,
+            this.hasFog, this.hasHeadlights, this.hasWater, this.hasReveal
+        ].join() : null
+        const flatGraph = MeshDefaultMaterial.flatGraphs.get(flatKey)
+
+        if(flatGraph)
+        {
+            if(this.hasDropShadows)
+                this.receivedShadowNode = flatGraph.receivedShadowNode
+            this.outputNode = flatGraph.outputNode
+            return
+        }
+
         /**
          * Shadow catcher
          * Catch shadow as a float and remove it from initial pipeline
@@ -70,8 +107,10 @@ export class MeshDefaultMaterial extends THREE.MeshLambertNodeMaterial
          */
         this.outputNode = Fn(() =>
         {
-            const baseColor = this._colorNode.toVar()
-            const outputColor = this._colorNode.toVar()
+            // `.rgb`: nút `texture()` trả về vec4, ghép thêm alpha ở cuối là thành
+            // năm thành phần — three in lỗi "Length of parameters exceeds…" mỗi lần dựng
+            const baseColor = this._colorNode.rgb.toVar()
+            const outputColor = this._colorNode.rgb.toVar()
             // outputColor.assign(vec3(0))
             // outputColor.assign(vec3(0.8))
 
@@ -151,5 +190,8 @@ export class MeshDefaultMaterial extends THREE.MeshLambertNodeMaterial
             // Output
             return vec4(outputColor, this._alphaNode)
         })()
+
+        if(isFlat)
+            MeshDefaultMaterial.flatGraphs.set(flatKey, { receivedShadowNode: this.receivedShadowNode, outputNode: this.outputNode })
     }
 }

@@ -19,7 +19,11 @@ export class Areas
     constructor()
     {
         this.game = Game.getInstance()
+    }
 
+    /** Chia lát theo từng khu; khu nào hỏng thì chỉ khu đó vắng. */
+    * build()
+    {
         const list = [
             [ 'achievements', AchievementsArea ],
             [ 'altar', AltarArea ],
@@ -36,14 +40,25 @@ export class Areas
             [ 'timeMachine', TimeMachineArea ],
         ]
 
-        const model = [...this.game.resources.areasModel.scene.children]
+        const model = [...(this.game.resources.areasModel?.scene.children ?? [])]
         
         for(const child of model)
         {
             for(const [ name, AreaClass ] of list)
             {
-                if(child.name.startsWith(name))
+                if(!child.name.startsWith(name))
+                    continue
+
+                try
+                {
                     this[name] = new AreaClass(child)
+                }
+                catch(error)
+                {
+                    console.warn(`Areas > "${name}" không dựng được, bỏ qua:`, error)
+                }
+
+                yield
             }
         }
 

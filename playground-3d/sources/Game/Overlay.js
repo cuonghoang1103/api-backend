@@ -113,6 +113,7 @@ export class Overlay
 
     show(callback)
     {
+        this.moveOnTop()
         this.inverted.value = 0
         this.mesh.visible = true
         this.sounds.show.play()
@@ -125,6 +126,7 @@ export class Overlay
 
     hide(callback)
     {
+        this.moveOnTop()
         this.inverted.value = 1
         this.sounds.hide.play()
         gsap.to(this.progress, { value: 0, ease: 'power1.inOut', overwrite: true, duration: 4, onComplete: () =>
@@ -136,6 +138,11 @@ export class Overlay
         } })
     }
 
+    /**
+     * `sortObjects` đang tắt nên thứ tự vẽ là thứ tự nằm trong cảnh, `renderOrder`
+     * không có tác dụng. Đảo xa thêm vào cảnh trong lúc đang chơi: không đưa màn
+     * che xuống cuối lần nữa thì mảnh trong suốt của đảo vẽ đè lên nó.
+     */
     moveOnTop()
     {
         this.game.scene.add(this.mesh)

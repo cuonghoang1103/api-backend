@@ -20,7 +20,11 @@ export class Server
         this.connected = false
         this.initData = null
         this.events = new Events()
-        document.documentElement.classList.add('is-server-offline')
+
+        // Không khai máy chủ thì không phải "đang hỏng": giao diện nói khác hẳn,
+        // xem `.local-element` trong `style/general.styl`
+        this.available = !!import.meta.env.VITE_SERVER_URL
+        document.documentElement.classList.add(this.available ? 'is-server-offline' : 'is-server-absent')
     }
 
     start()

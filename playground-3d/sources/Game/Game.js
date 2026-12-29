@@ -44,7 +44,9 @@ import { Notifications } from './Notifications.js'
 import { Quality } from './Quality.js'
 import { Menu } from './Menu.js'
 import { Title } from './Title.js'
-import { PreRenderer } from './PreRenderer.js'
+import { ShaderStream } from './ShaderStream.js'
+import { Loading } from './Loading.js'
+import { nextTask, runSlices } from './utilities/slices.js'
 import { Options } from './Options.js'
 import gsap from 'gsap'
 import { Map } from './Map.js'
@@ -64,11 +66,16 @@ export class Game
 
         Game.instance = this
 
-        this.init()
+        this.loading = new Loading()
+        this.init().catch((error) => this.loading.fail(error))
     }
 
     async init()
     {
+        // Không cần gì của game nên tải song song ngay từ đầu
+        const rapierPromise = import('@dimforge/rapier3d')
+        rapierPromise.catch(() => {}) // lỗi được bắt ở `Promise.all` bên dưới
+
         // Setup
         this.domElement = document.querySelector('.game')
         this.canvasElement = this.domElement.querySelector('.js-canvas')
@@ -93,6 +100,7 @@ export class Game
         this.menu = new Menu()
         this.rendering = new Rendering()
         await this.rendering.setRenderer()
+        this.shaderStream = new ShaderStream()
 
         const compressed = !!import.meta.env.VITE_COMPRESSED
         const compressedModelSuffix = compressed ? '-compressed' : ''
@@ -100,104 +108,26 @@ export class Game
         const compressedTextureExtension = compressed ? 'ktx' : 'png'
 
         const cb = '?cb=1'
-        this.resources = await this.resourcesLoader.load([
+        const firstPromise = this.resourcesLoader.load([
             [ 'respawnsReferencesModel',    `respawns/respawnsReferences${compressedModelSuffix}.glb${cb}`, 'gltf' ],
             [ 'behindTheSceneStarsTexture', `behindTheScene/stars.${compressedTextureExtension}${cb}`,      compressedTextureFormat, (resource) => { resource.colorSpace = THREE.SRGBColorSpace; resource.minFilter = THREE.NearestFilter; resource.magFilter = THREE.NearestFilter; resource.generateMipmaps = false; resource.wrapS = THREE.RepeatWrapping; resource.wrapT = THREE.RepeatWrapping; } ],
-            [ 'soundTexture',               `intro/sound.${compressedTextureExtension}${cb}`,               compressedTextureFormat, (resource) => { resource.minFilter = THREE.LinearFilter; resource.magFilter = THREE.LinearFilter; resource.generateMipmaps = false; resource.repeat.x = 0.5; } ],
             [ 'paletteTexture',             `palette.${compressedTextureExtension}${cb}`,                   compressedTextureFormat, (resource) => { resource.minFilter = THREE.NearestFilter; resource.magFilter = THREE.NearestFilter; resource.generateMipmaps = false; resource.colorSpace = THREE.SRGBColorSpace; } ],
+        ], null, { required: [ 'respawnsReferencesModel' ] })
 
-        ])
-        this.options = new Options()
-        this.respawns = new Respawns(import.meta.env.VITE_PLAYER_SPAWN || 'landing')
-        this.view = new View()
-        this.rendering.setPostprocessing()
-        this.rendering.start()
-        this.reveal = new Reveal()
-        this.noises = new Noises()
-        this.weather = new Weather()
-        this.wind = new Wind()
-        this.tracks = new Tracks()
-        this.lighting = new Lighting()
-        this.fog = new Fog()
-        this.water = new Water()
-        this.materials = new Materials()
-        this.objects = new Objects()
-        this.explosions = new Explosions()
-        this.world = new World()
-
-        // Load and init RAPIER
-        const rapierPromise = import('@dimforge/rapier3d')
-
-        // Load rest of resources
+        // Phần còn lại tải SONG SONG với nhóm đầu — trước đây phải chờ nhóm đầu xong
         const resourcesPromise = this.resourcesLoader.load(
             [
                 [ 'foliageTexture',                        `foliage/foliageSDF.${compressedTextureExtension}${cb}`,                              compressedTextureFormat, (resource) => { resource.minFilter = THREE.NearestFilter; resource.magFilter = THREE.NearestFilter; resource.generateMipmaps = false; } ],
                 [ 'bushesReferences',                      `bushes/bushesReferences${compressedModelSuffix}.glb${cb}`,                           'gltf' ],
                 [ 'vehicle',                               `vehicle/default${compressedModelSuffix}.glb${cb}`,                                   'gltf' ],
-                [ 'playgroundVisual',                      `playground/playgroundVisual${compressedModelSuffix}.glb${cb}`,                       'gltf' ],
-                [ 'playgroundPhysical',                    `playground/playgroundPhysical${compressedModelSuffix}.glb${cb}`,                     'gltf' ],
                 [ 'flowersReferencesModel',                `flowers/flowersReferences${compressedModelSuffix}.glb${cb}`,                         'gltf' ],
                 [ 'bricksModel',                           `bricks/bricks${compressedModelSuffix}.glb${cb}`,                                     'gltf' ],
-                /**
-                 * Downtown City MegaKit (Quaternius, CC0) — 153 mảnh ghép cho
-                 * đảo thành phố. Xem `static/ATTRIBUTION.txt`.
-                 *
-                 * ⚠️ KHÔNG có `${compressedModelSuffix}`: file này đến từ nguồn
-                 * ngoài và ĐÃ tối ưu sẵn (Draco + WebP 1024, 91,7 MB → 2,4 MB),
-                 * nên chỉ có MỘT bản dùng cho cả dev lẫn production. three.js
-                 * đọc được WebP trong glTF qua `EXT_texture_webp`.
-                 */
-                [ 'cityModel',                             `city/city.glb${cb}`,                                                                 'gltf' ],
-                /**
-                 * TÀU SÂN BAY — model gốc user tải về nặng 2.126.216 đỉnh (gấp
-                 * 2,6 lần cả thế giới). Đây là bản ĐÃ LỌC: giữ 59 mảnh nhẹ nhất
-                 * (≤ 3.000 đỉnh mỗi mảnh), bỏ 74 mảnh nặng — còn **43.288 đỉnh**
-                 * và 1,0 MB, mà vẫn trải khắp con tàu nên vẫn ra dáng.
-                 */
-                [ 'carrierModel',                          `carrier/carrier.glb${cb}`,                                                           'gltf' ],
-                /**
-                 * QUÁI TRÙM của chế độ Sinh tồn — model có xương (78 khớp) và
-                 * một clip hoạt ảnh. Xem `static/ATTRIBUTION.txt`.
-                 *
-                 * ⚠️ Cũng KHÔNG có `${compressedModelSuffix}` như `cityModel`:
-                 * đã nén sẵn một bản dùng cho cả dev lẫn production
-                 * (18,7 MB → 2,6 MB — texture WebP 1024 + Draco).
-                 *
-                 * ⚠️ **KHÔNG `--simplify`**: model có skinning, giản lược lưới
-                 * là phá trọng số xương và con quái méo mó khi cử động. 28.550
-                 * đỉnh cho MỘT con trùm là chấp nhận được (cả thế giới 804k).
-                 */
-                [ 'bossModel',                             `monsters/boss.glb${cb}`,                                                             'gltf' ],
-                /**
-                 * ⛔ BA MODEL QUÁI KHÁC ĐÃ GỠ KHỎI ĐÂY. Cả ba đều có **TƯ THẾ
-                 * BIND VỠ** — hộp bao hình học nói một đằng, lưới mà GPU vẽ ra
-                 * nằm một nẻo, và con quái phình lên che kín màn hình:
-                 *
-                 *   soldier.glb   (alien_soldier_wip)  khai 1,99 · thật 283→427
-                 *   skeleton.glb  (free_skeleton_man_axe)          thật 186
-                 *   bigboss.glb   (creature_monster…)  khai 67,2 · thật 1,79
-                 *
-                 * `soldier` là con đã che màn hình người chơi suốt ba phiên. Nay
-                 * cả bốn loại quái dùng chung `bossModel` (khác cỡ, khác nhịp
-                 * cử động, khác sắc thân) trừ "kẻ rình" dựng bằng mã.
-                 *
-                 * Model mới phải qua `tools/screen-monster-models.mjs` TRƯỚC KHI
-                 * nén và ghi công — bộ đó đo bằng `applyBoneTransform()`, thứ
-                 * duy nhất nói được lưới bọc xương thật sự nằm ở đâu.
-                 */
-                /**
-                 * ⚠️ `monsters/bigboss.glb` (103.412 đỉnh, 2,7 MB) CỐ Ý KHÔNG
-                 * KHAI Ở ĐÂY. File vẫn nằm trong `static/` nhưng không nạp, nên
-                 * không tốn một byte nào của người chơi. Con trùm dùng
-                 * `bossModel` — thứ đã được chụp ảnh và xác nhận đẹp. Muốn thử
-                 * lại model to thì thêm một dòng ở đây và đổi `model` của
-                 * `boss` trong `data/survival.js`.
-                 */
                 [ 'fencesModel',                           `fences/fences${compressedModelSuffix}.glb${cb}`,                                     'gltf' ],
                 [ 'benchesModel',                          `benches/benches${compressedModelSuffix}.glb${cb}`,                                   'gltf' ],
                 [ 'explosiveCratesModel',                  `explosiveCrates/explosiveCrates${compressedModelSuffix}.glb${cb}`,                   'gltf' ],
                 [ 'lanternsModel',                         `lanterns/lanterns${compressedModelSuffix}.glb${cb}`,                                 'gltf' ],
                 [ 'terrainTexture',                        `terrain/terrain.${compressedTextureExtension}${cb}`,                                 compressedTextureFormat, (resource) => { resource.flipY = false; } ],
+                [ 'titleLettersModel',                     `title/letters.glb`,                                                                  'gltf' ],
                 [ 'terrainModel',                          `terrain/terrain${compressedModelSuffix}.glb${cb}`,                                   'gltf' ],
                 [ 'floorSlabsTexture',                     `floor/slabs.${compressedTextureExtension}`,                                     compressedTextureFormat, (resource) => { resource.wrapS = THREE.RepeatWrapping; resource.wrapT = THREE.RepeatWrapping; resource.minFilter = THREE.LinearFilter; resource.magFilter = THREE.LinearFilter; resource.generateMipmaps = false } ],
                 [ 'birchTreesVisualModel',                 `birchTrees/birchTreesVisual${compressedModelSuffix}.glb${cb}`,                       'gltf' ],
@@ -229,9 +159,30 @@ export class Game
             ],
             (toLoad, total) =>
             {
-                this.world.intro.updateProgress(1 - toLoad / total)
-            }
+                this.loading.update((1 - toLoad / total) * 0.8)
+            },
+            { required: [ 'vehicle', 'terrainTexture', 'terrainModel', 'tornadoPathReferencesModel' ] }
         )
+        resourcesPromise.catch(() => {}) // lỗi được bắt ở `Promise.all` bên dưới
+
+        this.resources = await firstPromise
+        this.options = new Options()
+        this.respawns = new Respawns(import.meta.env.VITE_PLAYER_SPAWN || 'landing')
+        this.view = new View()
+        this.rendering.setPostprocessing()
+        this.rendering.start()
+        this.reveal = new Reveal()
+        this.noises = new Noises()
+        this.weather = new Weather()
+        this.wind = new Wind()
+        this.tracks = new Tracks()
+        this.lighting = new Lighting()
+        this.fog = new Fog()
+        this.water = new Water()
+        this.materials = new Materials()
+        this.objects = new Objects()
+        this.explosions = new Explosions()
+        this.world = new World()
 
         const [ newResources, RAPIER ] = await Promise.all([ resourcesPromise, rapierPromise ])
         this.RAPIER = RAPIER
@@ -251,30 +202,130 @@ export class Game
         this.map = new Map()
         this.title = new Title()
         // this.monitoring = new Monitoring()
-        this.world.step(1)
-        this.overlay = new Overlay()
 
         /**
-         * Dựng sẵn shader cho cả thế giới (chia lô, không đơ trình duyệt — xem
-         * `PreRenderer`). Trước đây chỉ chạy ở chất lượng cao, nên máy di động
-         * (chất lượng thấp) dựng shader NGAY GIỮA LÚC CHƠI, mỗi lần một khu
-         * mới lọt vào khung hình là một cú giật.
+         * Dựng đảo chính, chia lát. Vòng render TẠM DỪNG: mỗi hàm cập nhật đều
+         * giả định thế giới đã đủ, chạy giữa chừng là đọc phải thứ chưa có.
          */
-        if(this.rendering.renderer.backend.isWebGPUBackend)
-            await PreRenderer.render()
+        this.rendering.pauseLoop()
 
-        this.quality.startAuto()
+        let built = 0
+        await runSlices(
+            this.world.build(World.CORE, () => this.loading.update(0.8 + 0.12 * ++built / World.CORE.length)),
+            () => 30,
+            nextTask
+        )
 
-        this.ticker.wait(3, () =>
+        if(!this.world.visualVehicle || !this.world.floor)
+            throw new Error('The main island could not be built')
+
+        this.overlay = new Overlay()
+        this.rendering.resumeLoop()
+
+        /**
+         * Màn chào vẫn che kín cảnh. Đặt sẵn máy quay đúng chỗ sẽ lái rồi dựng shader
+         * của khung hình đó, phần quanh xe trước. Đủ phần quanh xe là cho vào: vòng
+         * sáng mở màn chỉ lộ vài mét quanh xe trong hai giây đầu, phần xa dựng nốt
+         * trong lúc ấy. Quá giờ thì vẫn mở. Các đảo xa dựng tiếp sau đó.
+         */
+        this.reveal.prepare()
+        this.loading.setPlayable()
+        this.shaderStream.setFocus(this.reveal.position, 9)
+        await this.shaderStream.whenSettled(8000, { nearOnly: true })
+
+        this.shaderStream.queueScene()
+        this.world.buildLater(this.loadHeavyModels())
+        this.loading.setReady()
+
+        await this.loading.entered
+
+        // Từ đây người chơi đang lái: mọi việc nền chỉ được ăn vài ms mỗi khung
+        this.shaderStream.setMode('reveal')
+        gsap.delayedCall(2, () =>
         {
-            this.reveal.updateStep(0)
+            this.shaderStream.setFocus()
+            this.shaderStream.setMode('play')
         })
+        this.world.laterHurry = false
+        this.loading.open()
+        this.reveal.start()
+
+        // Vài giây đầu còn đang dựng nền, đo lúc đó dễ hạ chất lượng oan
+        gsap.delayedCall(12, () => this.quality.startAuto())
 
         // Debug achievement
         if(this.debug.active)
         {
             this.achievements.setProgress('debug', 1)
         }
+    }
+
+    /**
+     * BA MODEL NẶNG (6,6 MB) chỉ dùng ở đảo xa và chế độ Sinh tồn — tải SAU khi
+     * đảo chính đã chơi được. Hỏng tệp nào thì khu đó có đường lui riêng.
+     */
+    async loadHeavyModels()
+    {
+        const cb = '?cb=1'
+        const heavy = await this.resourcesLoader.load([
+            /**
+             * Downtown City MegaKit (Quaternius, CC0) — 153 mảnh ghép cho
+             * đảo thành phố. Xem `static/ATTRIBUTION.txt`.
+             *
+             * ⚠️ KHÔNG có `${compressedModelSuffix}`: file này đến từ nguồn
+             * ngoài và ĐÃ tối ưu sẵn (Draco + WebP 1024, 91,7 MB → 2,4 MB),
+             * nên chỉ có MỘT bản dùng cho cả dev lẫn production. three.js
+             * đọc được WebP trong glTF qua `EXT_texture_webp`.
+             */
+            [ 'cityModel',                             `city/city.glb${cb}`,                                                                 'gltf' ],
+            /**
+             * TÀU SÂN BAY — model gốc user tải về nặng 2.126.216 đỉnh (gấp
+             * 2,6 lần cả thế giới). Đây là bản ĐÃ LỌC: giữ 59 mảnh nhẹ nhất
+             * (≤ 3.000 đỉnh mỗi mảnh), bỏ 74 mảnh nặng — còn **43.288 đỉnh**
+             * và 1,0 MB, mà vẫn trải khắp con tàu nên vẫn ra dáng.
+             */
+            [ 'carrierModel',                          `carrier/carrier.glb${cb}`,                                                           'gltf' ],
+            /**
+             * QUÁI TRÙM của chế độ Sinh tồn — model có xương (78 khớp) và
+             * một clip hoạt ảnh. Xem `static/ATTRIBUTION.txt`.
+             *
+             * ⚠️ Cũng KHÔNG có `${compressedModelSuffix}` như `cityModel`:
+             * đã nén sẵn một bản dùng cho cả dev lẫn production
+             * (18,7 MB → 2,6 MB — texture WebP 1024 + Draco).
+             *
+             * ⚠️ **KHÔNG `--simplify`**: model có skinning, giản lược lưới
+             * là phá trọng số xương và con quái méo mó khi cử động. 28.550
+             * đỉnh cho MỘT con trùm là chấp nhận được (cả thế giới 804k).
+             */
+            [ 'bossModel',                             `monsters/boss.glb${cb}`,                                                             'gltf' ],
+            /**
+             * ⛔ BA MODEL QUÁI KHÁC ĐÃ GỠ KHỎI ĐÂY. Cả ba đều có **TƯ THẾ
+             * BIND VỠ** — hộp bao hình học nói một đằng, lưới mà GPU vẽ ra
+             * nằm một nẻo, và con quái phình lên che kín màn hình:
+             *
+             *   soldier.glb   (alien_soldier_wip)  khai 1,99 · thật 283→427
+             *   skeleton.glb  (free_skeleton_man_axe)          thật 186
+             *   bigboss.glb   (creature_monster…)  khai 67,2 · thật 1,79
+             *
+             * `soldier` là con đã che màn hình người chơi suốt ba phiên. Nay
+             * cả bốn loại quái dùng chung `bossModel` (khác cỡ, khác nhịp
+             * cử động, khác sắc thân) trừ "kẻ rình" dựng bằng mã.
+             *
+             * Model mới phải qua `tools/screen-monster-models.mjs` TRƯỚC KHI
+             * nén và ghi công — bộ đó đo bằng `applyBoneTransform()`, thứ
+             * duy nhất nói được lưới bọc xương thật sự nằm ở đâu.
+             */
+            /**
+             * ⚠️ `monsters/bigboss.glb` (103.412 đỉnh, 2,7 MB) CỐ Ý KHÔNG
+             * KHAI Ở ĐÂY. File vẫn nằm trong `static/` nhưng không nạp, nên
+             * không tốn một byte nào của người chơi. Con trùm dùng
+             * `bossModel` — thứ đã được chụp ảnh và xác nhận đẹp. Muốn thử
+             * lại model to thì thêm một dòng ở đây và đổi `model` của
+             * `boss` trong `data/survival.js`.
+             */
+        ], null, { required: [] })
+
+        Object.assign(this.resources, heavy)
     }
 
     reset()

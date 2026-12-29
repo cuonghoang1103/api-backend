@@ -250,6 +250,8 @@ export class FptuQuiz
         if(!entry)
             return false
 
+        // Hẹn giờ đóng của câu TRƯỚC mà còn chạy thì sẽ đóng nhầm câu này
+        clearTimeout(this.closeTimeout)
         this.asking = true
         this.current = entry
 
@@ -311,6 +313,7 @@ export class FptuQuiz
 
     close()
     {
+        clearTimeout(this.closeTimeout)
         this.panel?.classList.remove('is-open')
         this.asking = false
     }
@@ -319,7 +322,8 @@ export class FptuQuiz
     {
         window.addEventListener('keydown', (event) =>
         {
-            if(!this.asking)
+            // Đang gõ trong menu/hộp thoại thì phím số không phải câu trả lời
+            if(!this.asking || document.documentElement.matches('.input-filter-menu, .input-filter-modal'))
                 return
 
             const index = [ 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6' ].indexOf(event.code)

@@ -42,7 +42,8 @@ page.on('pageerror', (error) => console.log('  [lỗi trang]', error.message))
 
 await page.goto(`${BASE}/#skip`, { waitUntil: 'load' })
 await page.waitForFunction(() => window.game?.world?.survival, null, { timeout: 60000 })
-await page.waitForSelector('.js-welcome-play', { timeout: 60000 })
+// `#skip` tự mở màn chào: bản mới gỡ hẳn nút, không có thì đi tiếp
+await page.waitForSelector('.js-welcome-play', { state: 'attached', timeout: 5000 }).catch(() => {})
 await page.evaluate(() => document.querySelector('.js-welcome-play')?.click())
 await page.waitForFunction(() => (window.game?.reveal?.distance?.value ?? 0) > 1000, null, { timeout: 60000 })
 await page.waitForTimeout(1500)
@@ -173,7 +174,7 @@ const run = async (seconds, timeoutMs = null) =>
         {
             try
             {
-                const response = await fetch(`/sounds/survival/${name}.mp3`, { method: 'HEAD' })
+                const response = await fetch(`sounds/survival/${name}.mp3`, { method: 'HEAD' })
                 if(!response.ok) missing.push(`${name} (${response.status})`)
             }
             catch(error) { missing.push(`${name} (không tải được)`) }
@@ -182,7 +183,7 @@ const run = async (seconds, timeoutMs = null) =>
         // Nhạc nền riêng của chế độ
         try
         {
-            const r = await fetch('/sounds/musics/survival-theme.mp3', { method: 'HEAD' })
+            const r = await fetch('sounds/musics/survival-theme.mp3', { method: 'HEAD' })
             if(!r.ok) missing.push(`survival-theme (${r.status})`)
         }
         catch(error) { missing.push('survival-theme (không tải được)') }

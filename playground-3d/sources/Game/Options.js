@@ -307,6 +307,13 @@ export class Options
         const text = element.querySelector('span')
         const tooltip = element.querySelector('.js-tooltip')
         
+        if(!this.game.server.available)
+        {
+            text.textContent = 'None'
+            tooltip.innerHTML = /* html */`This site has no shared server. Your scores stay on <strong>this device</strong>`
+            return
+        }
+
         const update = (connected) =>
         {
             if(connected)

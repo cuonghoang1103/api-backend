@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { remapClamp, smallestAngle } from './utilities/maths.js'
 import * as THREE from 'three/webgpu'
 import { Inputs } from './Inputs/Inputs.js'
+import { Events } from './Events.js'
 import { clamp } from 'three/src/math/MathUtils.js'
 import { BRIDGE as FPTU_BRIDGE, ISLAND as FPTU_ISLAND } from '../data/fptu.js'
 
@@ -15,6 +16,9 @@ export class Player
     {
         this.game = Game.getInstance()
         
+        this.events = new Events()
+        this.hasDriven = false
+        this.spawnTime = Infinity // `Reveal` và `respawn()` đặt; Infinity = chưa vào chơi
         this.state = Player.STATE_DEFAULT
         this.accelerating = 0
         this.steering = 0
@@ -467,15 +471,32 @@ export class Player
         }, 1000)
     }
 
+    /**
+     * Vừa xuất hiện (vào chơi hoặc hồi sinh) chưa được `seconds` giây, HOẶC từ đó
+     * tới giờ chưa đạp ga lần nào. Các trò hỏi đáp dùng để khỏi bật câu hỏi khi
+     * người chơi chưa kịp định thần: điểm hồi sinh nằm sát tường gạch, gạch lăn vào
+     * xe đang đứng yên cũng tính là một cú va.
+     */
+    hasJustSpawned(seconds = 6)
+    {
+        return !this.hasDriven || !(this.game.ticker.elapsed - this.spawnTime > seconds)
+    }
+
     respawn(respawnName = null, callback = null)
     {
-        this.game.overlay.show(() =>
-        {
-            if(typeof callback === 'function')
-                callback()
+        this.spawnTime = Infinity
+        this.events.trigger('respawn')
 
+        this.game.overlay.show(async () =>
+        {
             // Find respawn
             let respawn = respawnName ? this.game.respawns.getByName(respawnName) : this.game.respawns.getClosest(this.position)
+
+            // Đảo xa được dựng sau khi đã vào chơi: chưa có đất thì chưa thả xe
+            await this.game.world.whenBuilt(respawn.name)
+
+            if(typeof callback === 'function')
+                callback()
 
             // Update physical vehicle
             this.game.physicalVehicle.moveTo(
@@ -484,6 +505,23 @@ export class Player
             )
             
             this.state = Player.STATE_DEFAULT
+            this.spawnTime = this.game.ticker.elapsed
+            this.hasDriven = false
+
+            // Màn che còn phủ kín: dựng shader quanh chỗ mới rồi hãy mở ra. Phần xa
+            // dựng nốt trong lúc màn che tan dần.
+            const { shaderStream } = this.game
+            this.streamCall?.kill()
+            shaderStream.setMode('boot')
+            shaderStream.setFocus(respawn.position, 14)
+            await shaderStream.whenSettled(1500, { nearOnly: true })
+            shaderStream.setMode('reveal')
+            this.streamCall = gsap.delayedCall(2, () =>
+            {
+                shaderStream.setFocus()
+                shaderStream.setMode('play')
+            })
+
             this.game.overlay.hide()
         })
     }
@@ -609,6 +647,9 @@ export class Player
         this.game.view.focusPoint.trackedPosition.copy(this.position)
 
         // View > Speed lines
+        if(this.accelerating && this.spawnTime !== Infinity)
+            this.hasDriven = true
+
         if(this.boosting && this.accelerating && this.game.physicalVehicle.speed > 15)
             this.game.view.speedLines.strength = 1
         else

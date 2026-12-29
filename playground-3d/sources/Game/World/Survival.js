@@ -77,17 +77,30 @@ export class Survival
         this.loot = []
         this.lootMaterials = new Map()
         this.lootGeometry = new THREE.BoxGeometry(1, 1, 1)
+    }
 
+    /** Phần dựng nặng, chia lát — `World.build()` chạy. */
+    * build()
+    {
         this.monsters = new SurvivalMonsters(this)
+        yield
         this.gun = new SurvivalGun(this)
+        yield
         this.walker = new SurvivalWalker(this)
+        yield
         this.heli = new SurvivalHeli(this)
+        yield
 
         this.setPreference()
+        yield
         this.setSounds()
+        yield
         this.setHud()
+        yield
         this.setShop()
+        yield
         this.setSettingsButtons()
+        yield
 
         /**
          * Nhịp 12 — SAU pháo tên lửa (11) nên đòn nổ của khung này đã kịp trừ

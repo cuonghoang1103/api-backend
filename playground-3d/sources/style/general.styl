@@ -408,6 +408,17 @@ html:not(.is-server-offline) .offline-element
 html:not(.is-server-online) .online-element
     display none !important
 
+// Mở menu hay hộp thoại thì hộp câu hỏi tránh đi, đóng menu lại hiện
+html.input-filter-menu .vocab
+html.input-filter-modal .vocab
+    visibility hidden
+
+// Trang không có máy chủ chung: chữ trung thực thay cho báo "offline"
+html:not(.is-server-absent) .local-element
+html.is-server-absent .shared-element
+html.is-server-offline .score-element
+    display none !important
+
 
 // Ô "đừng hỏi lại nữa" dưới hộp thoại cổng trường. Chỉ có tác dụng trong PHIÊN
 // chơi hiện tại — tải lại trang là hỏi lại, đúng như user chốt.

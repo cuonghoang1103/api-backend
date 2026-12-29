@@ -1,0 +1,138 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Kiểm tra đang đứng ở đâu với pwd",
+   "TEN_EN": "Check where you are with pwd",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Bạn vừa mở terminal trong thư mục đồ án nhóm **LabFlow**. Trước khi chạy bất kỳ lệnh sửa hay xoá nào, hãy tập thói quen kiểm tra thư mục làm việc hiện tại (working directory).\n\n**Yêu cầu:** Chạy một lệnh in ra đường dẫn đầy đủ của thư mục hiện tại và lưu kết quả vào tệp `vi-tri.txt`.\n\n> Mẹo: thêm `> vi-tri.txt` vào cuối lệnh để ghi kết quả vào tệp.",
+   "DE_EN": "You just opened a terminal inside the **LabFlow** group project folder. Before editing or deleting anything, build the habit of checking your current working directory.\n\n**Task:** Run a single command that prints the full path of your current directory and save its output to `vi-tri.txt`.\n\n> Tip: append `> vi-tri.txt` to the end of your command to write its output to the file.",
+   "GOI_Y1": "Lệnh in thư mục làm việc hiện tại viết tắt của \"print working directory\" và chỉ gồm 3 chữ cái.",
+   "GOI_Y2": "Gõ `pwd > vi-tri.txt` để in đường dẫn hiện tại và chuyển hướng kết quả vào tệp `vi-tri.txt`.",
+   "CHUAN_BI": "mkdir -p src logs\ntouch README.md src/app.js logs/dev.log",
+   "KIEM": "loi=0\nif [ ! -f vi-tri.txt ]; then\n  echo \"Chưa có tệp vi-tri.txt.\"\n  exit 1\nfi\nso_dong=$(wc -l < vi-tri.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 1 ]; then\n  echo \"Tệp vi-tri.txt phải có đúng 1 dòng chứa đường dẫn thư mục hiện tại.\"\n  loi=1\nfi\nnoi_dung=$(cat vi-tri.txt)\nhien_tai=$(pwd)\nhien_tai_p=$(pwd -P)\nif [ \"$noi_dung\" != \"$hien_tai\" ] && [ \"$noi_dung\" != \"$hien_tai_p\" ]; then\n  echo \"Nội dung trong vi-tri.txt chưa khớp với đường dẫn đầy đủ của thư mục làm việc hiện tại.\"\n  loi=1\nfi\nexit \"$loi\"",
+   "LOI_GIAI": "# In đường dẫn thư mục làm việc hiện tại và ghi vào vi-tri.txt\npwd > vi-tri.txt",
+   "SAI": "# Lỗi hay gặp: nhầm giữa \"tôi đang ở đâu\" (pwd) và \"ở đây có gì\" (ls)\nls > vi-tri.txt",
+   "GIAI_THICH": "`pwd` (print working directory) in ra đường dẫn đầy đủ của thư mục hiện tại, còn `> vi-tri.txt` ghi kết quả đó vào tệp. Lỗi hay gặp ở người mới là nhầm `pwd` với `ls` (liệt kê nội dung thư mục) hoặc quên thêm `> vi-tri.txt`."
+  },
+  {
+   "TEN_VI": "Soi tệp cấu hình ẩn (dotfile) bằng ls -A",
+   "TEN_EN": "Reveal hidden dotfiles with ls -A",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Đồng đội vừa bàn giao mã nguồn máy chủ web trong thư mục `api` và bảo tệp cấu hình nằm ngay trong đó, nhưng gõ `ls api` lại không thấy.\n\n**Yêu cầu:** Chạy một lệnh liệt kê **tất cả** các mục nằm trực tiếp trong thư mục `api`, bao gồm cả tệp ẩn (dotfile) bắt đầu bằng dấu `.`, nhưng **không** bao gồm hai mục `.` và `..`. Lưu kết quả vào tệp `danh-sach.txt` ở thư mục hiện tại, mỗi dòng một tên (không dùng cờ `-l`).\n\n> Mẹo: thêm `> danh-sach.txt` vào cuối lệnh để ghi kết quả vào tệp.",
+   "DE_EN": "Your teammate handed over the web server code in the `api` folder and said the config files are right inside, yet plain `ls api` does not show them.\n\n**Task:** Run a single command to list **all** entries directly inside `api`, including hidden dotfiles starting with `.`, but **excluding** `.` and `..`. Save the output to `danh-sach.txt` in the current directory, one name per line (do not use `-l`).\n\n> Tip: append `> danh-sach.txt` to the end of your command to write its output to the file.",
+   "GOI_Y1": "Lệnh `ls` mặc định bỏ qua tên bắt đầu bằng dấu `.`. Hãy tìm cờ hiện tệp ẩn nhưng không in `.` và `..`.",
+   "GOI_Y2": "Cờ `-a` in cả `.` và `..`, còn cờ `-A` (chữ hoa) chỉ in các tệp ẩn thật sự. Chạy `ls -A api > danh-sach.txt`.",
+   "CHUAN_BI": "mkdir -p api/routes\ntouch api/.env api/.gitignore api/README.md api/server.js api/routes/health.js",
+   "KIEM": "loi=0\nif [ ! -f danh-sach.txt ]; then\n  echo \"Chưa có tệp danh-sach.txt.\"\n  exit 1\nfi\nif [ ! -s danh-sach.txt ]; then\n  echo \"Tệp danh-sach.txt đang rỗng.\"\n  exit 1\nfi\nif grep -qxF '.' danh-sach.txt || grep -qxF '..' danh-sach.txt; then\n  echo \"Danh sách vẫn còn chứa mục . hoặc .. nên chưa đúng yêu cầu.\"\n  loi=1\nfi\nif grep -qE '^[d-][rwx-]{9}' danh-sach.txt; then\n  echo \"Chỉ cần ghi tên từng mục, không dùng dạng chi tiết (-l).\"\n  loi=1\nfi\nif ! grep -qxF '.env' danh-sach.txt || ! grep -qxF '.gitignore' danh-sach.txt; then\n  echo \"Danh sách đang thiếu các tệp ẩn (dotfile) trong thư mục api.\"\n  loi=1\nfi\nif ! grep -qxF 'README.md' danh-sach.txt || ! grep -qxF 'server.js' danh-sach.txt || ! grep -qxF 'routes' danh-sach.txt; then\n  echo \"Danh sách thiếu các mục thường nằm trong thư mục api.\"\n  loi=1\nfi\nso_dong=$(wc -l < danh-sach.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 5 ]; then\n  echo \"Số dòng trong danh-sach.txt chưa khớp với số mục nằm trực tiếp trong api.\"\n  loi=1\nfi\nexit \"$loi\"",
+   "LOI_GIAI": "# Dùng -A để hiện mọi mục gồm cả tệp ẩn (.env, .gitignore) nhưng bỏ qua . và ..\nls -A api > danh-sach.txt",
+   "SAI": "# Lỗi hay gặp: dùng ls thường nên bỏ sót toàn bộ tệp ẩn bắt đầu bằng dấu chấm\nls api > danh-sach.txt",
+   "GIAI_THICH": "`ls` bỏ qua mọi tên bắt đầu bằng `.` theo quy ước. Dùng `ls -A` giúp thấy đủ tệp cấu hình như `.env` và `.gitignore` mà không bị rối bởi `.` và `..` như `ls -a`. Khi chuyển hướng bằng `>`, `ls` tự in mỗi tên trên một dòng."
+  },
+  {
+   "TEN_VI": "Xử lý tên thư mục có dấu cách và xếp tệp mới nhất trước",
+   "TEN_EN": "Handle spaces in folder names and sort newest first",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Thư mục ảnh sự kiện có tên chứa dấu cách: `Anh Su Kien`. Bạn cần tìm xem tấm ảnh nào vừa được cập nhật gần đây nhất.\n\n**Yêu cầu:** Liệt kê tên các tệp bên trong thư mục `Anh Su Kien` theo thứ tự **thời gian sửa mới nhất đứng đầu**, mỗi dòng một tên (không dùng `-l`), và lưu vào tệp `anh-moi-nhat.txt` ở thư mục hiện tại.\n\nVí dụ định dạng kết quả:\n```text\nanh-moi-nhat.jpg\nanh-cu-hon.jpg\n```\n\n> Mẹo: thêm `> anh-moi-nhat.txt` vào cuối lệnh để ghi kết quả vào tệp. Nhớ bọc tên có dấu cách trong dấu ngoặc kép `\"...\"`.",
+   "DE_EN": "An event photo folder has spaces in its name: `Anh Su Kien`. You need to see which photo was modified most recently.\n\n**Task:** List the filenames inside `Anh Su Kien` sorted by **modification time, newest first**, one name per line (do not use `-l`), and save the output to `anh-moi-nhat.txt` in the current directory.\n\nExample format:\n```text\nnewest-photo.jpg\nolder-photo.jpg\n```\n\n> Tip: append `> anh-moi-nhat.txt` to write the output to the file, and wrap names containing spaces in double quotes `\"...\"`.",
+   "GOI_Y1": "Shell tách các đối số (arguments) bằng dấu cách, nên tên thư mục `Anh Su Kien` phải đặt trong `\"...\"`. Cờ sắp theo thời gian sửa của `ls` là `-t`.",
+   "GOI_Y2": "Chạy `ls -t \"Anh Su Kien\" > anh-moi-nhat.txt`.",
+   "CHUAN_BI": "mkdir -p \"Anh Su Kien\"\ntouch -t 202503100800 \"Anh Su Kien/khai-mac.jpg\"\ntouch -t 202503101030 \"Anh Su Kien/tra-chieu.jpg\"\ntouch -t 202503101415 \"Anh Su Kien/be-mac.jpg\"\ntouch -t 202503101145 \"Anh Su Kien/nhom-labflow.jpg\"",
+   "KIEM": "loi=0\nif [ ! -f anh-moi-nhat.txt ]; then\n  echo \"Chưa có tệp anh-moi-nhat.txt.\"\n  exit 1\nfi\nif [ ! -s anh-moi-nhat.txt ]; then\n  echo \"Tệp anh-moi-nhat.txt đang rỗng (kiểm tra xem đã bọc ngoặc kép tên thư mục có dấu cách chưa).\"\n  exit 1\nfi\nif grep -qE '^[d-][rwx-]{9}' anh-moi-nhat.txt; then\n  echo \"Chỉ cần ghi tên từng tệp, không dùng dạng dài (-l).\"\n  loi=1\nfi\nso_dong=$(wc -l < anh-moi-nhat.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 4 ]; then\n  echo \"Số dòng trong anh-moi-nhat.txt chưa khớp với số tệp trong thư mục ảnh.\"\n  loi=1\nfi\ndung=$(printf 'be-mac.jpg\\nnhom-labflow.jpg\\ntra-chieu.jpg\\nkhai-mac.jpg\\n')\nhien_tai=$(cat anh-moi-nhat.txt)\nif [ \"$hien_tai\" != \"$dung\" ]; then\n  echo \"Thứ tự hoặc tên tệp trong anh-moi-nhat.txt chưa đúng theo thời gian sửa mới nhất trước.\"\n  loi=1\nfi\nexit \"$loi\"",
+   "LOI_GIAI": "# Bọc tên thư mục có dấu cách trong ngoặc kép và dùng -t để xếp mới sửa nhất lên đầu\nls -t \"Anh Su Kien\" > anh-moi-nhat.txt",
+   "SAI": "# Lỗi hay gặp: quên cờ -t nên danh sách bị xếp theo bảng chữ cái thay vì thời gian sửa\nls \"Anh Su Kien\" > anh-moi-nhat.txt",
+   "GIAI_THICH": "Dấu cách ngăn cách các đối số trước khi chương trình nhận được chúng, nên `\"Anh Su Kien\"` cần đặt trong ngoặc kép để shell hiểu là một đối số duy nhất. Cờ `-t` của `ls` sắp xếp theo thời gian sửa đổi, mới nhất đứng đầu."
+  },
+  {
+   "TEN_VI": "Nhảy qua lại giữa mã nguồn và log bằng cd, cd .. và cd -",
+   "TEN_EN": "Bounce between source and logs with cd, cd .., and cd -",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Dự án xử lý đơn hàng có hai thư mục anh em: `src` (mã nguồn) và `logs` (log đơn hàng). Hãy luyện thao tác di chuyển và nhảy ngược bằng `cd -` (như Alt-Tab).\n\n**Yêu cầu:** Thực hiện lần lượt từ thư mục gốc hiện tại:\n1. Đi vào thư mục `src`, ghi đường dẫn đầy đủ hiện tại vào tệp `../hanh-trinh.txt` (dùng `>` để tạo tệp mới).\n2. Di chuyển sang thư mục anh em `../logs`, nối thêm đường dẫn hiện tại vào cuối `../hanh-trinh.txt` (dùng `>>` để nối thêm, không ghi đè).\n3. Quay về thư mục ngay trước đó bằng `cd -`, và nối thêm đường dẫn vừa quay về vào cuối `../hanh-trinh.txt` (bản thân `cd -` tự in ra đường dẫn nó quay về, hoặc bạn có thể chạy `pwd >> ../hanh-trinh.txt` ngay sau đó).\n\nKết quả: tệp `hanh-trinh.txt` ở thư mục gốc có đúng **3 dòng** (dòng 1 là `.../src`, dòng 2 là `.../logs`, dòng 3 là `.../src`).",
+   "DE_EN": "The order-processing project has two sibling folders: `src` (source code) and `logs` (order logs). Practice moving around and bouncing back with `cd -` (like Alt-Tab).\n\n**Task:** Starting from the current root directory, perform these steps in order:\n1. Move into `src` and write your current full path to `../hanh-trinh.txt` (use `>` to create a new file).\n2. Move to the sibling folder `../logs` and append your current full path to `../hanh-trinh.txt` (use `>>` to append without overwriting).\n3. Jump back to the previous directory with `cd -` and append the directory you returned to at the end of `../hanh-trinh.txt` (`cd -` prints the directory itself, or you can run `pwd >> ../hanh-trinh.txt` right after).\n\nResult: `hanh-trinh.txt` in the root directory must have exactly **3 lines** (`.../src`, `.../logs`, and `.../src`).",
+   "GOI_Y1": "Đứng trong `src` hay `logs`, tệp ở thư mục gốc đều viết là `../hanh-trinh.txt`. Nhớ dùng `>` cho dòng đầu tiên và `>>` cho hai dòng sau để không ghi đè.",
+   "GOI_Y2": "Chạy lần lượt: `cd src`, `pwd > ../hanh-trinh.txt`, `cd ../logs`, `pwd >> ../hanh-trinh.txt`, `cd - >> ../hanh-trinh.txt`.",
+   "CHUAN_BI": "mkdir -p src logs\ntouch src/orders.py logs/orders.log",
+   "KIEM": "loi=0\nif [ ! -f hanh-trinh.txt ]; then\n  echo \"Chưa có tệp hanh-trinh.txt ở thư mục gốc.\"\n  exit 1\nfi\nso_dong=$(wc -l < hanh-trinh.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 3 ]; then\n  echo \"Tệp hanh-trinh.txt phải có đúng 3 dòng (kiểm tra xem bạn có lỡ dùng > ghi đè thay vì >> không).\"\n  exit 1\nfi\ngoc=$(pwd)\ngoc_p=$(pwd -P)\nd1=$(sed -n '1p' hanh-trinh.txt)\nd2=$(sed -n '2p' hanh-trinh.txt)\nd3=$(sed -n '3p' hanh-trinh.txt)\nif [ \"$d1\" != \"$goc/src\" ] && [ \"$d1\" != \"$goc_p/src\" ]; then\n  echo \"Dòng 1 của hanh-trinh.txt chưa phải đường dẫn đầy đủ của thư mục src.\"\n  loi=1\nfi\nif [ \"$d2\" != \"$goc/logs\" ] && [ \"$d2\" != \"$goc_p/logs\" ]; then\n  echo \"Dòng 2 của hanh-trinh.txt chưa phải đường dẫn đầy đủ của thư mục logs.\"\n  loi=1\nfi\nif [ \"$d3\" != \"$goc/src\" ] && [ \"$d3\" != \"$goc_p/src\" ]; then\n  echo \"Dòng 3 của hanh-trinh.txt chưa phải đường dẫn thư mục trước đó khi dùng cd -.\"\n  loi=1\nfi\nexit \"$loi\"",
+   "LOI_GIAI": "# Vào src và tạo tệp hanh-trinh.txt ở thư mục gốc bằng >\ncd src\npwd > ../hanh-trinh.txt\n# Sang thư mục anh em logs và nối thêm dòng 2 bằng >>\ncd ../logs\npwd >> ../hanh-trinh.txt\n# Nhảy ngược về thư mục trước đó (src); cd - tự in đường dẫn nó quay về\ncd - >> ../hanh-trinh.txt\ncd ..",
+   "SAI": "# Lỗi hay gặp: nhầm cd - (quay về thư mục trước đó) với cd .. (lên một cấp)\ncd src\npwd > ../hanh-trinh.txt\ncd ../logs\npwd >> ../hanh-trinh.txt\ncd ..\npwd >> hanh-trinh.txt",
+   "GIAI_THICH": "`cd ..` đưa bạn lên thư mục cha, còn `cd -` đưa bạn quay lại đúng thư mục trước đó (dù nó nằm ở nhánh khác) và in ra đường dẫn vừa quay về. Dùng `>>` thay vì `>` cho các dòng sau để giữ nguyên những dòng đã ghi trước đó."
+  },
+  {
+   "TEN_VI": "Hỏi type trước khi tra tài liệu lệnh",
+   "TEN_EN": "Ask type first before looking up command docs",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Khi làm việc trên máy chủ web, trước khi mở `man` hay `help` để tra một lệnh, bạn nên hỏi `type` để biết lệnh đó là lệnh nội trú của shell (shell builtin) hay chương trình ngoài (program).\n\n**Yêu cầu:** Dùng lệnh `type` để kiểm tra loại của bốn lệnh `cd`, `pwd`, `history`, và `ls`, lưu toàn bộ kết quả vào tệp `loai-lenh.txt`.\n\n> Mẹo: bạn có thể truyền cả bốn tên cho một lệnh `type` rồi thêm `> loai-lenh.txt`, hoặc chạy từng lệnh `type` với `>` ở lệnh đầu và `>>` ở các lệnh sau.",
+   "DE_EN": "Before opening `man` or `help` on a server, ask `type` whether a command is a shell builtin or an external program.\n\n**Task:** Use `type` to inspect the four commands `cd`, `pwd`, `history`, and `ls`, and save all output to `loai-lenh.txt`.\n\n> Tip: you can pass all four names to one `type` command with `> loai-lenh.txt`, or run separate `type` commands using `>` for the first and `>>` for the rest.",
+   "GOI_Y1": "Lệnh `type` nhận một hoặc nhiều tên lệnh làm đối số, ví dụ `type cd pwd`.",
+   "GOI_Y2": "Chạy `type cd pwd history ls > loai-lenh.txt`. Nếu chạy riêng từng dòng, nhớ dùng `>>` từ dòng thứ hai trở đi.",
+   "CHUAN_BI": "mkdir -p docs\ntouch docs/ghi-chu.txt",
+   "KIEM": "loi=0\nif [ ! -f loai-lenh.txt ]; then\n  echo \"Chưa có tệp loai-lenh.txt.\"\n  exit 1\nfi\nif [ ! -s loai-lenh.txt ]; then\n  echo \"Tệp loai-lenh.txt đang rỗng.\"\n  exit 1\nfi\nfor lenh in cd pwd history; do\n  if ! grep -qE \"^${lenh} is a shell builtin$\" loai-lenh.txt; then\n    echo \"Thiếu kết quả kiểm tra bằng type cho một lệnh nội trú (shell builtin).\"\n    loi=1\n    break\n  fi\ndone\nif ! grep -qE '^ls is (aliased|hashed|/)' loai-lenh.txt; then\n  echo \"Thiếu kết quả kiểm tra bằng type cho chương trình ngoài được yêu cầu.\"\n  loi=1\nfi\nexit \"$loi\"",
+   "LOI_GIAI": "# Dùng type kiểm tra cả 4 lệnh trong một lần và ghi ra loai-lenh.txt\ntype cd pwd history ls > loai-lenh.txt",
+   "SAI": "# Lỗi hay gặp: dùng > lặp lại khiến lệnh sau ghi đè mất kết quả của các lệnh trước\ntype cd > loai-lenh.txt\ntype pwd > loai-lenh.txt\ntype history > loai-lenh.txt\ntype ls > loai-lenh.txt",
+   "GIAI_THICH": "`type` cho biết ngay `cd`, `pwd`, `history` là lệnh nội trú (shell builtin — tra bằng `help`), còn `ls` là chương trình trên đĩa hoặc bí danh (tra bằng `man ls`). Khi ghi nhiều lần vào cùng một tệp, dùng `>` lặp lại sẽ xoá sạch nội dung cũ; cần gộp thành một lệnh hoặc dùng `>>`."
+  },
+  {
+   "TEN_VI": "Khám nhanh thư mục triển khai LabFlow khi máy chủ lỗi",
+   "TEN_EN": "Quick triage of a LabFlow deployment directory",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "API của dự án **LabFlow** vừa gặp lỗi sau đợt cập nhật. Bạn đang đứng trong thư mục triển khai có hai thư mục con là `Cau Hinh` (có dấu cách trong tên) và `logs`. Hãy dùng một chuỗi lệnh terminal để lập 3 tệp kiểm tra nhanh ở thư mục gốc:\n\n1. Đi vào thư mục `Cau Hinh`. Liệt kê **tất cả** các mục trong đó (gồm cả tệp ẩn bắt đầu bằng `.`, nhưng **không** gồm `.` và `..`), sắp theo **thời gian sửa mới nhất đứng đầu**, mỗi dòng một tên (không dùng `-l`), lưu vào `../cau-hinh.txt`.\n2. Nhảy sang thư mục `../logs`. Liệt kê các tệp trong `logs` ở **dạng dài (`-l`)**, kích thước **dễ đọc (`-h`)**, sắp theo **kích thước giảm dần (`-S`)** để tìm tệp log phình to nhất, lưu vào `../log-lon-nhat.txt`.\n3. Quay ngay về thư mục trước đó bằng `cd -` và lưu đường dẫn thư mục vừa quay về vào `../vi-tri-cuoi.txt`.\n\n> Mẹo: bạn có thể gộp nhiều cờ ngắn của `ls` lại với nhau (ví dụ `-At`, `-lSh`), và thêm `> ten-tep.txt` vào cuối mỗi lệnh để ghi kết quả.",
+   "DE_EN": "The **LabFlow** API started failing after a recent deploy. You are inside the deployment folder containing `Cau Hinh` (note the space) and `logs`. Run a sequence of terminal commands to produce 3 quick triage files in the root directory:\n\n1. Move into `Cau Hinh`. List **all** entries inside it (including hidden dotfiles starting with `.`, but **excluding** `.` and `..`), sorted by **modification time, newest first**, one name per line (no `-l`), and save to `../cau-hinh.txt`.\n2. Move to `../logs`. List the files in **long format (`-l`)**, with **human-readable sizes (`-h`)**, sorted by **size largest first (`-S`)**, and save to `../log-lon-nhat.txt`.\n3. Bounce back to the previous directory using `cd -` and save the path it returns to into `../vi-tri-cuoi.txt`.\n\n> Tip: short flags of `ls` can be combined (e.g. `-At`, `-lSh`), and append `> filename.txt` to save each command's output.",
+   "GOI_Y1": "Trong `Cau Hinh`, kết hợp `-A` và `-t` thành `ls -At`. Trong `logs`, kết hợp `-l`, `-S`, `-h` thành `ls -lSh` (không dùng `--sort=size` vì không chạy trên macOS).",
+   "GOI_Y2": "Chuỗi lệnh gồm: `cd \"Cau Hinh\"`, `ls -At > ../cau-hinh.txt`, `cd ../logs`, `ls -lSh > ../log-lon-nhat.txt`, và `cd - > ../vi-tri-cuoi.txt`.",
+   "CHUAN_BI": "mkdir -p \"Cau Hinh\" logs\ntouch -t 202509100800 \"Cau Hinh/ports.txt\"\ntouch -t 202509140900 \"Cau Hinh/.secrets\"\ntouch -t 202509151410 \"Cau Hinh/nginx.conf\"\ntouch -t 202509151830 \"Cau Hinh/.env.prod\"\nprintf '%4096s' '' > logs/error.log\nprintf '%2048s' '' > logs/access.log\nprintf '%300s' '' > logs/worker.log\nprintf '%40s' '' > logs/health.log",
+   "KIEM": "loi=0\nif [ ! -f cau-hinh.txt ]; then\n  echo \"Chưa có tệp cau-hinh.txt ở thư mục gốc.\"\n  loi=1\nelse\n  if grep -qxF '.' cau-hinh.txt || grep -qxF '..' cau-hinh.txt; then\n    echo \"Tệp cau-hinh.txt không được chứa mục . hoặc ..\"\n    loi=1\n  fi\n  if grep -qE '^[d-][rwx-]{9}' cau-hinh.txt; then\n    echo \"Tệp cau-hinh.txt chỉ ghi tên mục, không dùng dạng dài (-l).\"\n    loi=1\n  fi\n  dung_ch=$(printf '.env.prod\\nnginx.conf\\n.secrets\\nports.txt\\n')\n  if [ \"$(cat cau-hinh.txt)\" != \"$dung_ch\" ]; then\n    echo \"Nội dung hoặc thứ tự trong cau-hinh.txt chưa đúng (kiểm tra đủ tệp ẩn và xếp mới nhất trước).\"\n    loi=1\n  fi\nfi\n\nif [ ! -f log-lon-nhat.txt ]; then\n  echo \"Chưa có tệp log-lon-nhat.txt ở thư mục gốc.\"\n  loi=1\nelse\n  if ! grep -qE '^-[rwx-]{9}' log-lon-nhat.txt; then\n    echo \"Tệp log-lon-nhat.txt chưa dùng định dạng dài (-l).\"\n    loi=1\n  fi\n  if ! grep -qE '[[:space:]][0-9]+([.,][0-9]+)?K[[:space:]]' log-lon-nhat.txt; then\n    echo \"Tệp log-lon-nhat.txt chưa hiển thị kích thước dạng dễ đọc (-h).\"\n    loi=1\n  fi\n  n_err=$(grep -nE '[[:space:]]error\\.log$' log-lon-nhat.txt | head -n 1 | cut -d: -f1)\n  n_acc=$(grep -nE '[[:space:]]access\\.log$' log-lon-nhat.txt | head -n 1 | cut -d: -f1)\n  n_wrk=$(grep -nE '[[:space:]]worker\\.log$' log-lon-nhat.txt | head -n 1 | cut -d: -f1)\n  n_hlt=$(grep -nE '[[:space:]]health\\.log$' log-lon-nhat.txt | head -n 1 | cut -d: -f1)\n  if [ -z \"$n_err\" ] || [ -z \"$n_acc\" ] || [ -z \"$n_wrk\" ] || [ -z \"$n_hlt\" ]; then\n    echo \"Tệp log-lon-nhat.txt đang thiếu một số tệp trong thư mục logs.\"\n    loi=1\n  elif [ \"$n_err\" -ge \"$n_acc\" ] || [ \"$n_acc\" -ge \"$n_wrk\" ] || [ \"$n_wrk\" -ge \"$n_hlt\" ]; then\n    echo \"Các tệp trong log-lon-nhat.txt chưa được sắp xếp theo kích thước từ lớn đến nhỏ.\"\n    loi=1\n  fi\nfi\n\nif [ ! -f vi-tri-cuoi.txt ]; then\n  echo \"Chưa có tệp vi-tri-cuoi.txt ở thư mục gốc.\"\n  loi=1\nelse\n  so_dong_vt=$(wc -l < vi-tri-cuoi.txt | tr -d ' ')\n  goc=$(pwd)\n  goc_p=$(pwd -P)\n  vt=$(cat vi-tri-cuoi.txt)\n  if [ \"$so_dong_vt\" -ne 1 ] || { [ \"$vt\" != \"$goc/Cau Hinh\" ] && [ \"$vt\" != \"$goc_p/Cau Hinh\" ]; }; then\n    echo \"Tệp vi-tri-cuoi.txt chưa ghi đúng đường dẫn thư mục trước đó khi dùng cd -.\"\n    loi=1\n  fi\nfi\n\nexit \"$loi\"",
+   "LOI_GIAI": "# Bước 1: vào thư mục có dấu cách, liệt kê đủ tệp ẩn (-A) xếp mới sửa nhất trước (-t)\ncd \"Cau Hinh\"\nls -At > ../cau-hinh.txt\n# Bước 2: nhảy sang logs, liệt kê dạng dài (-l), kích thước dễ đọc (-h), lớn nhất trước (-S)\ncd ../logs\nls -lSh > ../log-lon-nhat.txt\n# Bước 3: quay về thư mục trước đó (Cau Hinh) và ghi đường dẫn vào vi-tri-cuoi.txt\ncd - > ../vi-tri-cuoi.txt\ncd ..",
+   "SAI": "# Lỗi hay gặp: quên -A nên bỏ sót tệp ẩn .env.prod, và quên -S/-h khi xem log\ncd \"Cau Hinh\"\nls -t > ../cau-hinh.txt\ncd ../logs\nls -l > ../log-lon-nhat.txt\ncd - > ../vi-tri-cuoi.txt\ncd ..",
+   "GIAI_THICH": "Kết hợp các cờ ngắn (`-At` và `-lSh`) giúp tìm nhanh tệp cấu hình ẩn vừa sửa gần nhất (`.env.prod`) và tệp log phình to bất thường (`error.log`) trên cả Linux lẫn macOS (vì `-S` chuẩn BSD/GNU còn `--sort=size` chỉ có trên GNU). Sau đó `cd -` đưa bạn quay lại đúng thư mục cấu hình chỉ bằng một lệnh."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Đoạn lệnh dưới đây in ra gì? (Biết `wc -l | tr -d ' '` chỉ đếm số dòng kết quả của `ls`.)",
+   "HOI_EN": "What does the following snippet print? (`wc -l | tr -d ' '` simply counts the output lines of `ls`.)",
+   "LENH": "mkdir -p du-an\ntouch du-an/.env du-an/app.js\nls du-an | wc -l | tr -d ' '\nls -A du-an | wc -l | tr -d ' '\nls -a du-an | wc -l | tr -d ' '",
+   "SAI1": "2\n2\n4",
+   "SAI2": "1\n4\n4",
+   "SAI3": "1\n2\n2",
+   "GIAI_THICH": "`ls` mặc định ẩn tệp dấu chấm `.env` nên chỉ ra 1 mục (`app.js`). `ls -A` hiện thêm `.env` nhưng bỏ qua `.` và `..` nên ra 2 mục. `ls -a` hiện đủ cả `.`, `..`, `.env`, `app.js` nên ra 4 mục.",
+   "DUNG": "1\n2\n4"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh dưới đây in ra gì? (`> /dev/null` chỉ dùng để ẩn đường dẫn dài do `cd -` in ra.)",
+   "HOI_EN": "What does the following snippet print? (`> /dev/null` simply hides the full path printed by `cd -`.)",
+   "LENH": "mkdir -p api/src api/logs && touch api/src/app.ts api/logs/error.log\ncd api/src\ncd ../logs\ncd - > /dev/null\nls",
+   "SAI1": "error.log",
+   "SAI2": "logs\nsrc",
+   "SAI3": "api",
+   "GIAI_THICH": "Sau khi đi vào `api/src` rồi nhảy sang `../logs`, lệnh `cd -` đưa bạn quay về đúng thư mục ngay trước đó là `api/src` (không phải lên thư mục cha `api` như `cd ..`). Vì vậy `ls` liệt kê nội dung trong `api/src` là `app.ts`.",
+   "DUNG": "app.ts"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh dưới đây in ra con số nào?",
+   "HOI_EN": "What number does the following snippet print?",
+   "LENH": "mkdir -p thu-muc && cd thu-muc\nmkdir \"Bao Cao\"\nmkdir Don Hang\nls | wc -l | tr -d ' '",
+   "SAI1": "2",
+   "SAI2": "4",
+   "SAI3": "1",
+   "GIAI_THICH": "Shell tách đối số theo dấu cách trước khi gọi lệnh. `\"Bao Cao\"` nằm trong ngoặc kép nên tạo ra 1 thư mục duy nhất; còn `Don Hang` không có ngoặc kép bị tách thành 2 đối số nên tạo ra 2 thư mục riêng (`Don` và `Hang`). Tổng cộng có 3 thư mục.",
+   "DUNG": "3"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh dưới đây in ra gì trong bash?",
+   "HOI_EN": "What does the following snippet print in bash?",
+   "LENH": "type cd\ntype pwd",
+   "SAI1": "cd is a shell builtin\npwd is /bin/pwd",
+   "SAI2": "cd is /usr/bin/cd\npwd is /usr/bin/pwd",
+   "SAI3": "cd is aliased to `cd'\npwd is a shell builtin",
+   "GIAI_THICH": "Cả `cd` lẫn `pwd` đều là lệnh nội trú của shell (shell builtin) nên `type` báo `is a shell builtin` cho cả hai, và tài liệu của chúng nằm ở `help cd` và `help pwd` thay vì chỉ phụ thuộc vào chương trình ngoài.",
+   "DUNG": "cd is a shell builtin\npwd is a shell builtin"
+  }
+ ],
+ "slug": "lnx-1-1-dau-nhac-ba-lenh",
+ "loi": []
+}

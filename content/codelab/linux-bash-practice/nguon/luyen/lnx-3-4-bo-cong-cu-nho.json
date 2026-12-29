@@ -1,0 +1,138 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Xoá ký tự xuống dòng kiểu Windows bằng tr",
+   "TEN_EN": "Strip Windows carriage returns with tr",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Một thành viên trong đồ án nhóm **LabFlow** vừa chỉnh sửa tệp `deploy.sh` trên máy Windows rồi gửi lên. Tệp hiện có ký tự xuống dòng kiểu Windows (`\\r\\n`, tức CRLF) nên khi chạy trên máy chủ Linux sẽ báo lỗi `required file not found` hoặc `bad interpreter`.\n\nHãy dùng **một lệnh `tr`** để xoá toàn bộ ký tự `\\r` (carriage return) trong `deploy.sh` và ghi kết quả sạch vào tệp mới tên là `deploy-unix.sh`. Giữ nguyên tệp `deploy.sh` gốc.\n\nLưu ý: `tr` chỉ đọc từ đầu vào chuẩn (stdin), không nhận tên tệp trực tiếp làm đối số.",
+   "DE_EN": "A teammate on the **LabFlow** project edited `deploy.sh` on Windows and sent it over. The file now has Windows line endings (`\\r\\n`, CRLF), which causes `required file not found` or `bad interpreter` errors on Linux.\n\nUse **one `tr` command** to delete all `\\r` (carriage return) characters from `deploy.sh` and write the clean result to a new file named `deploy-unix.sh`. Keep the original `deploy.sh` untouched.\n\nNote: `tr` only reads from standard input (stdin) and does not take a filename directly as an argument.",
+   "GOI_Y1": "Dùng cờ `-d` của `tr` để xoá ký tự, và dùng `<` để đưa nội dung tệp `deploy.sh` vào đầu vào chuẩn (stdin).",
+   "GOI_Y2": "Cấu trúc lệnh có dạng `tr -d '\\r' < tệp-vào > tệp-ra`. Nhớ bọc `'\\r'` trong dấu nháy đơn để shell không nuốt dấu gạch chéo ngược.",
+   "CHUAN_BI": "printf '#!/bin/bash\\r\\necho \"Deploying LabFlow...\"\\r\\nmkdir -p build\\r\\necho \"Done\"\\r\\n' > deploy.sh",
+   "KIEM": "if [ ! -f deploy-unix.sh ]; then\n  echo \"Chưa tìm thấy tệp deploy-unix.sh.\"\n  exit 1\nfi\nif [ ! -s deploy-unix.sh ]; then\n  echo \"Tệp deploy-unix.sh đang rỗng (nhớ dùng < để đưa tệp vào stdin của tr).\"\n  exit 1\nfi\ncr_count=$(LC_ALL=C tr -cd '\\r' < deploy-unix.sh | wc -c | tr -d ' ')\nif [ \"$cr_count\" -ne 0 ]; then\n  echo \"Tệp deploy-unix.sh vẫn còn ký tự \\\\r (carriage return).\"\n  exit 1\nfi\nlines=$(wc -l < deploy-unix.sh | tr -d ' ')\nif [ \"$lines\" -ne 4 ]; then\n  echo \"Số dòng trong deploy-unix.sh không khớp tệp gốc (có thể bạn đã đổi \\\\r thành \\\\n thay vì xoá).\"\n  exit 1\nfi\nif ! printf '#!/bin/bash\\necho \"Deploying LabFlow...\"\\nmkdir -p build\\necho \"Done\"\\n' | cmp -s - deploy-unix.sh; then\n  echo \"Nội dung deploy-unix.sh bị thay đổi ngoài ký tự \\\\r (kiểm tra lại dấu gạch chéo ngược trong '\\\\r').\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# tr chỉ đọc từ stdin nên dùng < deploy.sh; -d '\\r' xoá đúng ký tự CR và ghi ra deploy-unix.sh\ntr -d '\\r' < deploy.sh > deploy-unix.sh",
+   "SAI": "# Quên dấu gạch chéo ngược: tr -d 'r' xoá nhầm chữ cái r thường và vẫn giữ nguyên ký tự CR\ntr -d 'r' < deploy.sh > deploy-unix.sh",
+   "GIAI_THICH": "`tr` luôn đọc từ đầu vào chuẩn (stdin), nên ta chuyển hướng tệp vào bằng `< deploy.sh` và ghi ra bằng `> deploy-unix.sh`. Cờ `-d '\\r'` xoá đúng ký tự carriage return (`\\r`) mà không đụng tới nội dung khác. Hai lỗi hay gặp là truyền tên tệp trực tiếp cho `tr` (lệnh báo lỗi) hoặc quên dấu `\\` khiến chữ cái `r` trong mã lệnh bị xoá mất."
+  },
+  {
+   "TEN_VI": "Sắp xếp dung lượng thư mục ảnh bằng sort -h",
+   "TEN_EN": "Sort photo folder sizes with sort -h",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Trong thư mục hiện tại có tệp `dung-luong.txt` ghi lại dung lượng các thư mục con trong kho ảnh (mỗi dòng gồm dung lượng có đơn vị `K`, `M`, `G`, theo sau là dấu tab và tên thư mục).\n\nHãy dùng **một lệnh `sort`** để sắp xếp `dung-luong.txt` theo dung lượng **từ lớn đến nhỏ** (hiểu đúng đơn vị `K < M < G`) và ghi kết quả vào `ket-qua.txt`.\n\nVí dụ dòng đầu tiên của `ket-qua.txt` phải là thư mục nặng nhất (đơn vị `G`).",
+   "DE_EN": "The current directory contains `dung-luong.txt`, which lists sizes of subfolders in a photo archive (each line has a size with `K`, `M`, or `G` suffix, followed by a tab and the folder name).\n\nUse **one `sort` command** to sort `dung-luong.txt` from **largest to smallest** (understanding human-readable units `K < M < G`) and write the result to `ket-qua.txt`.\n\nFor example, the first line of `ket-qua.txt` must be the largest folder (in `G`).",
+   "GOI_Y1": "Mặc định `sort` so sánh theo chữ cái, còn `-n` chỉ so sánh phần số mà không hiểu đơn vị `K`, `M`, `G`. Hãy dùng cờ dành cho kích thước dễ đọc (human-readable).",
+   "GOI_Y2": "Kết hợp cờ `-h` (human-numeric) với cờ `-r` (đảo ngược để lớn nhất lên đầu), rồi chuyển hướng ra `ket-qua.txt` bằng `>`.",
+   "CHUAN_BI": "printf '12M\\tanh-da-lat\\n512K\\tanh-the\\n2G\\tanh-ky-yeu\\n80K\\ticon\\n450M\\tanh-phu-quoc\\n' > dung-luong.txt",
+   "KIEM": "if [ ! -s ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt hoặc tệp đang rỗng.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 5 ]; then\n  echo \"Số dòng trong ket-qua.txt không khớp với dung-luong.txt.\"\n  exit 1\nfi\nif printf '80K\\ticon\\n512K\\tanh-the\\n12M\\tanh-da-lat\\n450M\\tanh-phu-quoc\\n2G\\tanh-ky-yeu\\n' | cmp -s - ket-qua.txt; then\n  echo \"Thứ tự trong ket-qua.txt đang tăng dần thay vì từ lớn đến nhỏ.\"\n  exit 1\nfi\nif ! printf '2G\\tanh-ky-yeu\\n450M\\tanh-phu-quoc\\n12M\\tanh-da-lat\\n512K\\tanh-the\\n80K\\ticon\\n' | cmp -s - ket-qua.txt; then\n  echo \"Thứ tự trong ket-qua.txt chưa đúng theo dung lượng thực tế (K < M < G).\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# -h so sánh đúng đơn vị K/M/G, -r đảo ngược để dung lượng lớn nhất lên đầu\nsort -hr dung-luong.txt > ket-qua.txt",
+   "SAI": "# Dùng -nr chỉ nhìn con số (512 > 450 > 80 > 12 > 2), xếp 512K lên trước 2G\nsort -nr dung-luong.txt > ket-qua.txt",
+   "GIAI_THICH": "`sort -n` chỉ đọc phần số ở đầu dòng nên coi `512K` lớn hơn `2G`. Cờ `-h` (human-numeric) hiểu hậu tố `K`, `M`, `G`, và cờ `-r` đảo thứ tự từ lớn đến nhỏ. Kết hợp `sort -hr` cho đúng thứ tự dung lượng thực tế trên cả macOS và Linux."
+  },
+  {
+   "TEN_VI": "Tìm mã đơn hàng bị trùng lặp bằng cut, sort và uniq",
+   "TEN_EN": "Find duplicate order IDs with cut, sort, and uniq",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Tệp `don-hang.csv` là bản xuất log đơn hàng trong ngày, gồm 4 cột phân cách bằng dấu phẩy: `ma_don,khach_hang,so_tien,trang_thai`. Hệ thống nghi ngờ có một số đơn bị ghi nhận trùng mã.\n\nHãy kết hợp ống dẫn (pipeline) để tìm các **mã đơn hàng (cột 1)** xuất hiện **nhiều hơn một lần**, sắp xếp tăng dần, mỗi mã một dòng và ghi vào `trung-lap.txt`.\n\nYêu cầu định dạng `trung-lap.txt`:\n- Chỉ chứa mã đơn hàng (không kèm các cột khác, không kèm số lần xuất hiện, không có dòng tiêu đề).\n- Ví dụ:\n```\nORD-901\nORD-905\n```",
+   "DE_EN": "`don-hang.csv` is an exported daily order log with 4 comma-separated columns: `ma_don,khach_hang,so_tien,trang_thai`. Some order IDs may have been recorded more than once.\n\nBuild a pipeline to find all **order IDs (column 1)** that appear **more than once**, sorted in ascending order, one ID per line, and save the result to `trung-lap.txt`.\n\nFormat requirements for `trung-lap.txt`:\n- Order IDs only (no other columns, no counts, no header line).\n- Example:\n```\nORD-901\nORD-905\n```",
+   "GOI_Y1": "Dùng `tail -n +2` để bỏ dòng tiêu đề và `cut -d, -f1` để tách riêng cột mã đơn hàng.",
+   "GOI_Y2": "`uniq -d` chỉ thấy các dòng trùng đứng liền kề nhau, nên bạn bắt buộc phải đưa qua `sort` trước khi đưa vào `uniq -d`.",
+   "CHUAN_BI": "cat <<'EOF' > don-hang.csv\nma_don,khach_hang,so_tien,trang_thai\nORD-101,an,250000,paid\nORD-102,binh,120000,paid\nORD-103,chi,480000,pending\nORD-101,an,250000,paid\nORD-104,dung,95000,paid\nORD-105,ha,310000,cancelled\nORD-103,chi,480000,paid\nORD-106,khoa,180000,paid\nORD-101,an,250000,paid\nEOF",
+   "KIEM": "if [ ! -f trung-lap.txt ]; then\n  echo \"Chưa tìm thấy tệp trung-lap.txt.\"\n  exit 1\nfi\nif [ ! -s trung-lap.txt ]; then\n  echo \"Tệp trung-lap.txt đang rỗng (hãy nhớ sắp xếp bằng sort trước khi lọc bằng uniq).\"\n  exit 1\nfi\nif grep -q ',' trung-lap.txt; then\n  echo \"Tệp trung-lap.txt chỉ nên chứa cột mã đơn hàng, không giữ lại các cột khác.\"\n  exit 1\nfi\nif grep -q 'ma_don' trung-lap.txt; then\n  echo \"Không đưa dòng tiêu đề vào tệp trung-lap.txt.\"\n  exit 1\nfi\nif ! printf 'ORD-101\\nORD-103\\n' | cmp -s - trung-lap.txt; then\n  echo \"Danh sách mã đơn hàng trùng lặp trong trung-lap.txt chưa chính xác.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Bỏ tiêu đề, rút cột 1 theo dấu phẩy, sắp xếp gom các mã giống nhau đứng cạnh nhau rồi lọc trùng bằng uniq -d\ntail -n +2 don-hang.csv | cut -d, -f1 | sort | uniq -d > trung-lap.txt",
+   "SAI": "# Quên sort trước uniq -d: các dòng trùng không đứng cạnh nhau nên uniq -d không tìm thấy gì\ntail -n +2 don-hang.csv | cut -d, -f1 | uniq -d > trung-lap.txt",
+   "GIAI_THICH": "`tail -n +2` bỏ dòng tiêu đề CSV, `cut -d, -f1` tách cột 1 vì tệp phân cách bằng một ký tự đơn (`,`). `uniq -d` chỉ in ra những dòng xuất hiện từ 2 lần trở lên khi chúng đứng sát nhau, nên thiếu `sort` phía trước sẽ cho kết quả rỗng."
+  },
+  {
+   "TEN_VI": "Thống kê Top 3 đường dẫn gọi nhiều nhất trên máy chủ web",
+   "TEN_EN": "Find the top 3 most requested URLs on a web server",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Tệp `yeu-cau.log` ghi lại các lượt truy cập gần đây vào máy chủ web, gồm 4 cột căn thẳng hàng bằng **nhiều dấu cách**: IP, phương thức HTTP, đường dẫn (URL) và mã trạng thái.\n\nHãy viết một chuỗi ống dẫn (pipeline) để tìm **3 đường dẫn (cột 3)** được gọi nhiều nhất cùng số lượt gọi, sắp xếp từ nhiều nhất đến ít nhất, và ghi vào `top3.txt`.\n\nYêu cầu định dạng `top3.txt`:\n- Gồm đúng 3 dòng, theo định dạng đầu ra chuẩn của `uniq -c` (`<số lượt> <đường dẫn>`, khoảng trắng ở đầu dòng có thể khác nhau giữa macOS và Linux đều được chấp nhận).\n- Ví dụ định dạng:\n```\n      9 /api/v1/items\n      4 /api/v1/login\n      2 /api/v1/users\n```",
+   "DE_EN": "`yeu-cau.log` records recent web server requests in 4 columns aligned with **multiple spaces**: IP, HTTP method, URL path, and status code.\n\nWrite a pipeline to find the **top 3 most requested URLs (column 3)** with their request counts, sorted from highest to lowest, and save the result to `top3.txt`.\n\nFormat requirements for `top3.txt`:\n- Exactly 3 lines, in the standard `uniq -c` output format (`<count> <url>`, leading spaces may vary between macOS and Linux and are accepted).\n- Format example:\n```\n      9 /api/v1/items\n      4 /api/v1/login\n      2 /api/v1/users\n```",
+   "GOI_Y1": "Vì các cột cách nhau bằng nhiều dấu cách không đều, `cut -d' ' -f3` sẽ trả về chuỗi rỗng. Hãy dùng `awk '{print $3}'` (hoặc nén khoảng trắng bằng `tr -s ' '` trước khi `cut`).",
+   "GOI_Y2": "Áp dụng mẫu đếm theo nhóm 5 bước: lấy cột 3 | `sort` | `uniq -c` | `sort -rn` | `head -3`.",
+   "CHUAN_BI": "cat <<'EOF' > yeu-cau.log\n203.0.113.45   GET   /api/v1/posts    200\n10.0.0.5       GET   /api/v1/auth     401\n198.51.100.7   POST  /api/v1/orders   201\n203.0.113.45   GET   /api/v1/posts    200\n10.0.0.5       GET   /api/v1/posts    200\n198.51.100.7   GET   /api/v1/auth     200\n203.0.113.45   POST  /api/v1/orders   201\n10.0.0.5       GET   /api/v1/posts    200\n192.0.2.19     GET   /api/v1/health   200\n203.0.113.45   GET   /api/v1/posts    200\n198.51.100.7   GET   /api/v1/auth     200\n10.0.0.5       GET   /api/v1/posts    200\n203.0.113.45   GET   /api/v1/posts    200\n198.51.100.7   GET   /api/v1/posts    200\n10.0.0.5       GET   /api/v1/posts    200\n203.0.113.45   GET   /api/v1/posts    200\n198.51.100.7   GET   /api/v1/auth     401\n10.0.0.5       GET   /api/v1/orders   201\n192.0.2.19     GET   /api/v1/posts    200\n203.0.113.45   GET   /api/v1/auth     200\nEOF",
+   "KIEM": "if [ ! -s top3.txt ]; then\n  echo \"Chưa có tệp top3.txt hoặc tệp đang rỗng.\"\n  exit 1\nfi\nlines=$(wc -l < top3.txt | tr -d ' ')\nif [ \"$lines\" -ne 3 ]; then\n  echo \"Tệp top3.txt phải chứa đúng 3 dòng tương ứng với 3 đường dẫn đứng đầu.\"\n  exit 1\nfi\ngot=$(awk '{$1=$1; print}' top3.txt)\nexpected=$(printf '11 /api/v1/posts\\n5 /api/v1/auth\\n3 /api/v1/orders')\nif [ \"$got\" != \"$expected\" ]; then\n  echo \"Nội dung hoặc thứ tự trong top3.txt chưa đúng (kiểm tra lại cách tách cột 3 có nhiều dấu cách và sắp xếp giảm dần theo số).\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# awk mặc định gộp nhiều dấu cách liên tiếp; sau đó đếm nhóm theo chuỗi 5 bước chuẩn\nawk '{print $3}' yeu-cau.log | sort | uniq -c | sort -rn | head -3 > top3.txt",
+   "SAI": "# cut -d' ' coi mỗi dấu cách là một ngăn nên lấy phải chuỗi rỗng ở cột 3\ncut -d' ' -f3 yeu-cau.log | sort | uniq -c | sort -rn | head -3 > top3.txt",
+   "GIAI_THICH": "Với dữ liệu căn lề bằng nhiều khoảng trắng, `cut -d' '` tách từng dấu cách một nên trả về trường rỗng. `awk '{print $3}'` (hoặc `tr -s ' ' | cut -d' ' -f3`) gộp khoảng trắng trước khi rút cột 3. Tiếp theo `sort | uniq -c | sort -rn | head -3` là mẫu 5 bước để đếm tần suất và lấy top 3 theo số giảm dần."
+  },
+  {
+   "TEN_VI": "Ghép danh sách thành viên và nhiệm vụ bằng join",
+   "TEN_EN": "Join team members and tasks with join",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Trong đồ án nhóm **LabFlow**, bạn có hai tệp CSV (đều có dòng tiêu đề và **chưa sắp xếp**):\n- `thanh-vien.csv`: cột `id,ten,vai_tro`\n- `nhiem-vu.csv`: cột `id,ma_task`\n\nHãy dùng `join` (kết hợp bỏ tiêu đề và sắp xếp trước) để ghép thông tin mỗi thành viên với mã nhiệm vụ theo cột `id`, **giữ lại cả thành viên chưa được giao nhiệm vụ** (kiểu LEFT JOIN), ghi kết quả vào `phan-cong.csv`.\n\nYêu cầu định dạng `phan-cong.csv`:\n- Không có dòng tiêu đề, phân cách bằng dấu phẩy `,`, sắp xếp theo `id` tăng dần.\n- Thành viên chưa có nhiệm vụ vẫn xuất hiện với 3 cột từ `thanh-vien.csv`. Ví dụ:\n```\nu1,an,backend,LF-07\nu2,binh,devops\n```",
+   "DE_EN": "In the **LabFlow** group project, you have two CSV files (both have a header line and are **unsorted**):\n- `thanh-vien.csv`: columns `id,ten,vai_tro`\n- `nhiem-vu.csv`: columns `id,ma_task`\n\nUse `join` (along with skipping headers and sorting first) to match each member with their task ID by the `id` column, **keeping members who have no assigned task yet** (LEFT JOIN), and write the result to `phan-cong.csv`.\n\nFormat requirements for `phan-cong.csv`:\n- No header line, comma-separated, sorted ascending by `id`.\n- Members without a task still appear with their 3 columns from `thanh-vien.csv`. Example:\n```\nu1,an,backend,LF-07\nu2,binh,devops\n```",
+   "GOI_Y1": "`join` đòi hỏi cả hai đầu vào đã sắp xếp theo khoá ghép. Bạn có thể bỏ tiêu đề và sắp xếp tại chỗ bằng phép thay thế tiến trình (process substitution): `<(tail -n +2 tệp | sort)`.",
+   "GOI_Y2": "Dùng `-t,` để chỉ định dấu phân cách là dấu phẩy và `-a1` để giữ lại các dòng của tệp thứ nhất không có cặp ghép ở tệp thứ hai.",
+   "CHUAN_BI": "cat <<'EOF' > thanh-vien.csv\nid,ten,vai_tro\nu3,chi,frontend\nu1,an,backend\nu2,binh,devops\nu4,dung,qa\nEOF\ncat <<'EOF' > nhiem-vu.csv\nid,ma_task\nu3,LF-12\nu1,LF-07\nu3,LF-15\nu4,LF-09\nEOF",
+   "KIEM": "if [ ! -s phan-cong.csv ]; then\n  echo \"Chưa có tệp phan-cong.csv hoặc tệp đang rỗng.\"\n  exit 1\nfi\nif grep -q '^id,' phan-cong.csv; then\n  echo \"Cần bỏ dòng tiêu đề của hai tệp CSV trước khi ghép.\"\n  exit 1\nfi\nif ! grep -q '^u2,' phan-cong.csv; then\n  echo \"Thiếu thành viên chưa có nhiệm vụ (cần giữ lại dòng không có cặp ở tệp thứ nhất).\"\n  exit 1\nfi\nif ! printf 'u1,an,backend,LF-07\\nu2,binh,devops\\nu3,chi,frontend,LF-12\\nu3,chi,frontend,LF-15\\nu4,dung,qa,LF-09\\n' | cmp -s - phan-cong.csv; then\n  echo \"Nội dung hoặc thứ tự trong phan-cong.csv chưa khớp kết quả ghép theo cột id.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Bỏ tiêu đề, sắp xếp cả hai luồng theo khoá rồi ghép bằng join -t, -a1 (LEFT JOIN)\njoin -t, -a1 <(tail -n +2 thanh-vien.csv | LC_ALL=C sort) <(tail -n +2 nhiem-vu.csv | LC_ALL=C sort) > phan-cong.csv",
+   "SAI": "# Quên cờ -a1 nên thành viên chưa được giao nhiệm vụ bị loại bỏ khỏi bảng kết quả\njoin -t, <(tail -n +2 thanh-vien.csv | LC_ALL=C sort) <(tail -n +2 nhiem-vu.csv | LC_ALL=C sort) > phan-cong.csv",
+   "GIAI_THICH": "`join` ghép hai tệp theo cột khoá (mặc định là cột 1) giống phép JOIN trong SQL, với điều kiện cả hai tệp đều đã sắp xếp cùng thứ tự. `tail -n +2` loại dòng tiêu đề để tránh ghép nhầm hai dòng `id,...`, `-t,` đặt dấu phân cách là dấu phẩy, và `-a1` giữ nguyên các dòng ở tệp 1 không tìm thấy cặp ở tệp 2 (LEFT JOIN)."
+  },
+  {
+   "TEN_VI": "Kiểm tra máy chủ web trước giờ mở demo",
+   "TEN_EN": "Pre-demo web server audit",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Trước buổi demo trên máy chủ web, bạn đã thu sẵn các tệp kiểm tra vào thư mục hiện tại:\n- `can-cai.txt`: danh sách gói phần mềm ứng dụng cần (chưa sắp xếp).\n- `da-cai.txt`: danh sách gói hiện đang cài trên máy chủ (chưa sắp xếp).\n- `sshd.cu` và `sshd.moi`: hai bản cấu hình SSH trước và sau khi siết bảo mật.\n\nHãy chạy chuỗi lệnh để tạo ra **4 tệp báo cáo** sau:\n1. `thieu.txt`: các gói có trong `can-cai.txt` nhưng **chưa có** trong `da-cai.txt`, sắp xếp theo bảng chữ cái và gộp hết vào **một dòng duy nhất**, cách nhau bởi dấu phẩy (ví dụ: `a,b`).\n2. `du.txt`: các gói có trong `da-cai.txt` nhưng **không có** trong `can-cai.txt`, mỗi gói một dòng, đã sắp xếp.\n3. `thay-doi.diff`: bản so sánh dạng hợp nhất (unified diff) từ `sshd.cu` sang `sshd.moi` bằng `diff -u`.\n4. `so-dong-them.txt`: chứa đúng **một con số** là số dòng được thêm mới trong `thay-doi.diff` (không tính dòng tiêu đề `+++`).",
+   "DE_EN": "Before a web server demo, you have collected audit files in the current directory:\n- `can-cai.txt`: packages the application needs (unsorted).\n- `da-cai.txt`: packages currently installed on the server (unsorted).\n- `sshd.cu` and `sshd.moi`: SSH config before and after hardening.\n\nRun a sequence of commands to produce these **4 report files**:\n1. `thieu.txt`: packages in `can-cai.txt` that are **missing** from `da-cai.txt`, sorted alphabetically and joined onto **a single line** separated by commas (e.g. `a,b`).\n2. `du.txt`: packages in `da-cai.txt` that are **not** in `can-cai.txt`, one per line, sorted.\n3. `thay-doi.diff`: unified diff from `sshd.cu` to `sshd.moi` using `diff -u`.\n4. `so-dong-them.txt`: a single number showing how many lines were **added** in `thay-doi.diff` (excluding the `+++` header line).",
+   "GOI_Y1": "Luôn sắp xếp hai tệp trước khi đưa vào `comm` bằng `<(sort ...)`: `comm -23` giữ cột 1 (còn thiếu), `comm -13` giữ cột 2 (cài thừa). Để nối nhiều dòng thành một dòng ngăn bằng dấu phẩy, dùng `paste -sd, -` (nhớ dấu `-` cuối để chạy được trên cả macOS).",
+   "GOI_Y2": "Tạo diff bằng `diff -u sshd.cu sshd.moi > thay-doi.diff` (mã thoát `1` là bình thường khi hai tệp khác nhau). Để đếm dòng thêm mới mà không đếm nhầm `+++`, lọc bằng mẫu `^+[^+]` với `grep -c`.",
+   "CHUAN_BI": "printf 'nginx\\ncurl\\njq\\ngit\\npostgresql\\n' > can-cai.txt\nprintf 'git\\nnginx\\ncurl\\nhtop\\n' > da-cai.txt\ncat <<'EOF' > sshd.cu\nPort 22\nPermitRootLogin yes\nPasswordAuthentication yes\nX11Forwarding yes\nUsePAM yes\nEOF\ncat <<'EOF' > sshd.moi\nPort 22\nPermitRootLogin no\nPasswordAuthentication no\nX11Forwarding yes\nUsePAM yes\nMaxAuthTries 3\nEOF",
+   "KIEM": "loi=0\n\nif [ ! -s thieu.txt ]; then\n  echo \"Chưa có tệp thieu.txt hoặc tệp đang rỗng.\"\n  loi=1\nelse\n  thieu_got=$(cat thieu.txt)\n  thieu_lines=$(wc -l < thieu.txt | tr -d ' ')\n  if [ \"$thieu_lines\" -gt 1 ] || [ \"$thieu_got\" != \"jq,postgresql\" ]; then\n    echo \"Tệp thieu.txt chưa đúng (kiểm tra lại việc sắp xếp trước comm và nối thành một dòng cách nhau bằng dấu phẩy).\"\n    loi=1\n  fi\nfi\n\nif [ ! -s du.txt ]; then\n  echo \"Chưa có tệp du.txt hoặc tệp đang rỗng.\"\n  loi=1\nelse\n  if ! printf 'htop\\n' | cmp -s - du.txt; then\n    echo \"Tệp du.txt chưa đúng danh sách gói thừa (nhớ sắp xếp cả hai tệp trước khi dùng comm).\"\n    loi=1\n  fi\nfi\n\nif [ ! -s thay-doi.diff ]; then\n  echo \"Chưa có tệp thay-doi.diff hoặc tệp đang rỗng.\"\n  loi=1\nelse\n  if ! grep -q '^--- ' thay-doi.diff || ! grep -q '^+++ ' thay-doi.diff || ! grep -q '^@@ ' thay-doi.diff; then\n    echo \"Tệp thay-doi.diff chưa đúng định dạng unified diff (diff -u).\"\n    loi=1\n  elif ! grep -q '^-PermitRootLogin yes$' thay-doi.diff || ! grep -q '^+PermitRootLogin no$' thay-doi.diff || ! grep -q '^+MaxAuthTries 3$' thay-doi.diff; then\n    echo \"Tệp thay-doi.diff chưa khớp chiều so sánh từ sshd.cu sang sshd.moi.\"\n    loi=1\n  fi\nfi\n\nif [ ! -s so-dong-them.txt ]; then\n  echo \"Chưa có tệp so-dong-them.txt hoặc tệp đang rỗng.\"\n  loi=1\nelse\n  them_val=$(tr -d ' \\t' < so-dong-them.txt)\n  if [ \"$them_val\" != \"3\" ]; then\n    echo \"Số trong so-dong-them.txt chưa đúng số dòng được thêm mới (nhớ loại trừ dòng tiêu đề +++).\"\n    loi=1\n  fi\nfi\n\nexit \"$loi\"",
+   "LOI_GIAI": "# Lọc gói còn thiếu (cột 1 của comm) trên hai danh sách đã sắp xếp rồi gộp thành một dòng\ncomm -23 <(LC_ALL=C sort can-cai.txt) <(LC_ALL=C sort da-cai.txt) | paste -sd, - > thieu.txt\n\n# Lọc gói cài thừa (cột 2 của comm)\ncomm -13 <(LC_ALL=C sort can-cai.txt) <(LC_ALL=C sort da-cai.txt) > du.txt\n\n# Xuất unified diff; || true tránh dừng script vì diff trả về 1 khi hai tệp khác nhau\ndiff -u sshd.cu sshd.moi > thay-doi.diff || true\n\n# Đếm dòng thêm mới bắt đầu bằng +, bỏ qua dòng tiêu đề +++\ngrep -c '^+[^+]' thay-doi.diff > so-dong-them.txt",
+   "SAI": "# Quên sort trước comm (gây sai kết quả) và đếm nhầm cả dòng tiêu đề +++ của diff\ncomm -23 can-cai.txt da-cai.txt 2>/dev/null | paste -sd, - > thieu.txt\ncomm -13 can-cai.txt da-cai.txt 2>/dev/null > du.txt\ndiff -u sshd.cu sshd.moi > thay-doi.diff || true\ngrep -c '^+' thay-doi.diff > so-dong-them.txt",
+   "GIAI_THICH": "`comm` chỉ so sánh đúng khi cả hai đầu vào đã được sắp xếp theo cùng locale; nếu quên `sort`, GNU `comm` báo lỗi còn macOS `comm` im lặng in kết quả sai (báo thiếu cả `git`). `paste -sd, -` gộp các dòng từ stdin thành một dòng ngăn bằng dấu phẩy và chạy được trên cả macOS lẫn Linux nhờ dấu `-`. Với `diff -u`, dòng tiêu đề tệp mới bắt đầu bằng `+++`, nên dùng mẫu `^+[^+]` để chỉ đếm đúng các dòng nội dung được thêm mới."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following command print?",
+   "LENH": "printf 'binh,12\\nan,25\\nchi,100\\n' | sort -t, -k2,2",
+   "SAI1": "binh,12\nan,25\nchi,100",
+   "SAI2": "an,25\nbinh,12\nchi,100",
+   "SAI3": "chi,100\nan,25\nbinh,12",
+   "GIAI_THICH": "`-t, -k2,2` bảo `sort` so sánh riêng cột 2, nhưng thiếu cờ `n` nên `sort` vẫn so sánh theo CHỮ (từ điển): `\"100\"` đứng trước `\"12\"` (vì `'0' < '2'`), và cả hai đứng trước `\"25\"` (vì `'1' < '2'`). Muốn xếp tăng dần theo giá trị số phải viết `-k2,2n`.",
+   "DUNG": "chi,100\nbinh,12\nan,25"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following command print?",
+   "LENH": "printf 'a\\nb\\na\\na\\nb\\n' | uniq",
+   "SAI1": "a\nb",
+   "SAI2": "b\nb",
+   "SAI3": "a",
+   "GIAI_THICH": "`uniq` chỉ gộp các dòng giống nhau đứng LIỀN KỀ nhau. Hai dòng `a` đứng cạnh nhau ở giữa được gộp thành một dòng `a`, nhưng `a` và `b` ở cách xa nhau không bị gộp vì chưa chạy `sort` trước `uniq`.",
+   "DUNG": "a\nb\na\nb"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì? (Chú ý dòng thứ hai có HAI dấu cách giữa `b` và `2`.)",
+   "HOI_EN": "What does the following command print? (Notice the second line has TWO spaces between `b` and `2`.)",
+   "LENH": "printf 'a 1\\nb  2\\nc 3\\n' | cut -d' ' -f2 | paste -sd, -",
+   "SAI1": "1,2,3",
+   "SAI2": "1,3",
+   "SAI3": "1, 2,3",
+   "GIAI_THICH": "`cut -d' '` coi MỖI dấu cách là một dấu phân cách riêng. Ở dòng `b  2`, giữa hai dấu cách liên tiếp là một trường rỗng nên cột 2 là chuỗi rỗng (còn `2` bị đẩy sang cột 3). Khi `paste -sd, -` nối ba dòng `1`, dòng rỗng và `3` lại bằng dấu phẩy, kết quả là `1,,3`.",
+   "DUNG": "1,,3"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following command print?",
+   "LENH": "printf 'curl\\ngit\\njq\\n' > a.txt\nprintf 'curl\\nhtop\\njq\\n' > b.txt\ncomm -13 a.txt b.txt",
+   "SAI1": "curl\ngit\njq",
+   "SAI2": "git",
+   "SAI3": "curl\njq",
+   "GIAI_THICH": "`comm` chia kết quả thành 3 cột: cột 1 chỉ có ở tệp đầu (`git`), cột 2 chỉ có ở tệp sau (`htop`), cột 3 có ở cả hai (`curl`, `jq`). Các chữ số đi sau dấu `-` là các cột bị ẨN đi: `-13` ẩn cột 1 và cột 3, nên chỉ còn lại cột 2 là `htop`.",
+   "DUNG": "htop"
+  }
+ ],
+ "slug": "lnx-3-4-bo-cong-cu-nho",
+ "loi": []
+}

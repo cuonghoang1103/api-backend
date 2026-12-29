@@ -1,0 +1,73 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Từ câu lỗi trên màn hình về đúng dòng mã",
+   "TEN_EN": "From an on-screen error back to the source line",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "May đang thử trang giỏ hàng và gửi bạn ảnh chụp, trên đó có câu: **Giỏ hàng vượt quá 20 sản phẩm**. May đợi bạn chỉ ra câu đó nằm ở đâu trong mã.\n\nThư mục này là một kho Git nhỏ. Câu lỗi có cả trong `dist/` (tệp máy tự tạo ra, sửa vào đó sẽ mất), nên hãy tìm **tệp nguồn trong `src/`**.\n\nGhi vào `cho-loi.txt` đúng 1 dòng theo dạng `đường-dẫn:số-dòng`, ví dụ:\n```text\nsrc/cart.js:12\n```",
+   "DE_EN": "May is testing the cart page and sends you a screenshot with the message **Giỏ hàng vượt quá 20 sản phẩm**. She is waiting for you to say where that text lives in the code.\n\nThis folder is a small Git repo. The message also appears in `dist/` (generated files, edits there get lost), so find the **source file under `src/`**.\n\nWrite exactly 1 line to `cho-loi.txt` as `path:line-number`, for example:\n```text\nsrc/cart.js:12\n```",
+   "GOI_Y1": "`git grep` chỉ tìm trong các tệp Git đang theo dõi nên tự bỏ qua `dist/`. Cờ `-n` in số dòng, cờ `-F` tìm nguyên văn.",
+   "GOI_Y2": "`git grep -n -F \"Giỏ hàng vượt quá\" -- src` in ra `tệp:dòng:nội dung`. Giữ hai phần đầu bằng `cut -d: -f1,2`.",
+   "CHUAN_BI": "mkdir -p src dist docs\nprintf 'dist/\\n' > .gitignore\ncat > src/messages.js <<'EOF'\nexport const MESSAGES = {\n  INVALID_QTY: 'Số lượng phải là số nguyên dương',\n  PROMO_INVALID: 'Mã giảm giá không hợp lệ',\n  MAX_ITEMS: 'Giỏ hàng vượt quá 20 sản phẩm',\n  NOT_FOUND: 'Không tìm thấy sản phẩm trong giỏ',\n};\nEOF\ncat > src/cart.js <<'EOF'\nimport { MESSAGES } from './messages.js';\nexport function addItem(cart, qty) {\n  if (cart.count + qty > 20) throw new Error(MESSAGES.MAX_ITEMS);\n  cart.count += qty;\n}\nEOF\ncat > dist/bundle.js <<'EOF'\nvar M={MAX_ITEMS:'Giỏ hàng vượt quá 20 sản phẩm'};\nEOF\nprintf 'Ghi chú: giỏ hàng có giới hạn số lượng.\\n' > docs/ghi-chu.txt\ngit init -q -b main .\ngit config user.name \"An\"\ngit config user.email \"an@vi-du.example\"\ngit config commit.gpgsign false\ngit add . && git commit -q -m \"khoi tao gio hang\"",
+   "KIEM": "if [ ! -s cho-loi.txt ]; then echo \"Chưa có tệp cho-loi.txt, hoặc tệp đang trống.\"; exit 1; fi\ntra=$(tr -d '\\r' < cho-loi.txt | sed 's/[[:space:]]*$//' | grep -v '^$')\nif [ \"$(printf '%s\\n' \"$tra\" | wc -l | tr -d ' ')\" != 1 ]; then echo \"cho-loi.txt cần đúng 1 dòng. Bạn đang ghi nhiều hơn một chỗ.\"; exit 1; fi\ntra=${tra#./}\ncase $tra in\n  dist/*) echo \"Bạn đang chỉ vào dist/, nơi chứa tệp máy tự tạo. Hãy tìm tệp nguồn trong src/.\"; exit 1 ;;\n  src/messages.js:4) exit 0 ;;\n  src/messages.js:4:*) echo \"Đúng chỗ rồi. Chỉ giữ lại đường dẫn và số dòng, bỏ phần nội dung phía sau.\"; exit 1 ;;\n  src/messages.js*) echo \"Đúng tệp rồi, nhưng số dòng chưa đúng hoặc còn thiếu.\"; exit 1 ;;\n  src/cart.js*) echo \"Tệp này dùng câu lỗi, nhưng câu chữ được viết ở một tệp khác.\"; exit 1 ;;\n  *) echo \"Chưa đúng dạng đường-dẫn:số-dòng, hoặc chưa đúng tệp chứa câu lỗi.\"; exit 1 ;;\nesac",
+   "LOI_GIAI": "# git grep bỏ qua dist/ vì thư mục đó nằm trong .gitignore\ngit grep -n -F \"Giỏ hàng vượt quá 20 sản phẩm\" -- src | cut -d: -f1,2 > cho-loi.txt",
+   "SAI": "# Tìm trong mọi tệp rồi lấy kết quả đầu tiên, nên vớ phải bản build\ngrep -n \"Giỏ hàng vượt quá\" dist/bundle.js src/messages.js | head -1 | cut -d: -f1,2 > cho-loi.txt",
+   "GIAI_THICH": "Câu chữ người dùng nhìn thấy là đầu mối tốt nhất khi vào một dự án lạ: tìm nguyên văn nó là tới đúng chỗ viết ra nó. `git grep` chỉ đọc các tệp Git theo dõi nên không lạc vào `dist/` hay `node_modules/`. Bước tiếp theo trong việc thật là tìm tên `MAX_ITEMS` để biết đoạn mã nào đã gọi câu này."
+  },
+  {
+   "TEN_VI": "Commit nào đã gỡ mã giảm giá",
+   "TEN_EN": "Which commit removed the promo code",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Bạn trực hỗ trợ nhắn: \"Khách nói mã `TET2026` hôm trước còn dùng được, hôm nay báo sai. Mình trả lời khách thế nào?\"\n\nTrong mã hiện tại không còn chữ `TET2026` nào. Hãy hỏi lịch sử Git xem **commit nào đã gỡ mã này khỏi tệp `src/ma-giam-gia.txt`**.\n\nGhi vào `tra-loi.txt` đúng 1 dòng: mã commit rồi tới lời nhắn của commit, như `git log --oneline` in ra. Ví dụ:\n```text\na1b2c3d them trang thanh toan\n```\nCoi chừng: có một commit khác nhắc tới `TET2026` trong lời nhắn mà không hề đụng vào mã giảm giá.",
+   "DE_EN": "Support writes: \"A customer says the code `TET2026` worked the other day and is rejected today. What do I tell them?\"\n\nThe current code no longer contains `TET2026`. Ask the Git history **which commit removed it from `src/ma-giam-gia.txt`**.\n\nWrite exactly 1 line to `tra-loi.txt`: the commit id followed by its message, as printed by `git log --oneline`. Example:\n```text\na1b2c3d them trang thanh toan\n```\nCareful: another commit mentions `TET2026` in its message without touching the promo code itself.",
+   "GOI_Y1": "`git log -S \"chữ cần tìm\"` chỉ liệt kê những commit làm chữ đó xuất hiện thêm hoặc mất đi. Nó đọc nội dung tệp, không đọc lời nhắn.",
+   "GOI_Y2": "Commit mới nhất nằm trên cùng: `git log -S \"TET2026\" --oneline -1`. Muốn chắc, xem thêm bằng `git show <mã commit>`.",
+   "CHUAN_BI": "mkdir -p src docs\ngit init -q -b main .\ngit config user.name \"An\"\ngit config user.email \"an@vi-du.example\"\ngit config commit.gpgsign false\nn=1\nluu() { export GIT_AUTHOR_DATE=\"2026-11-0$n 09:00:00 +0700\" GIT_COMMITTER_DATE=\"2026-11-0$n 09:00:00 +0700\"; git add -A; git commit -q -m \"$1\"; n=$((n + 1)); }\nprintf 'FREESHIP10 10\\nTET2026 15\\n' > src/ma-giam-gia.txt\nluu \"khoi tao danh sach ma\"\nprintf 'phi ship 30000\\n' > src/phi-ship.txt\nluu \"them phi ship\"\nprintf 'FREESHIP10 10\\n' > src/ma-giam-gia.txt\nluu \"don dep danh sach ma het han\"\nprintf 'phi ship 25000\\n' > src/phi-ship.txt\nluu \"giam phi ship dip TET2026\"\nprintf 'huong dan van hanh\\n' > docs/van-hanh.txt\nluu \"them huong dan van hanh\"",
+   "KIEM": "if [ ! -s tra-loi.txt ]; then echo \"Chưa có tệp tra-loi.txt, hoặc tệp đang trống.\"; exit 1; fi\ntra=$(tr -d '\\r' < tra-loi.txt | grep -v '^[[:space:]]*$')\nif [ \"$(printf '%s\\n' \"$tra\" | wc -l | tr -d ' ')\" != 1 ]; then echo \"tra-loi.txt cần đúng 1 dòng, là commit đã gỡ mã.\"; exit 1; fi\nma=$(printf '%s\\n' \"$tra\" | awk '{print $1}')\nday=$(git rev-parse --verify -q \"$ma^{commit}\" 2>/dev/null)\nif [ -z \"$day\" ]; then echo \"Chữ đầu tiên trong tra-loi.txt không phải mã của một commit trong kho này.\"; exit 1; fi\nloi=$(git log -1 --format=%s \"$day\")\ncase $loi in\n  \"don dep danh sach ma het han\") ;;\n  \"giam phi ship dip TET2026\") echo \"Commit này chỉ nhắc tới TET2026 trong lời nhắn. Nó không gỡ mã nào.\"; exit 1 ;;\n  \"khoi tao danh sach ma\") echo \"Đây là commit đã thêm mã. Bạn cần commit làm mã biến mất.\"; exit 1 ;;\n  *) echo \"Commit này không đụng tới mã TET2026.\"; exit 1 ;;\nesac\ncase $tra in *\"$loi\"*) exit 0 ;; *) echo \"Đúng commit rồi, nhưng thiếu lời nhắn của commit ở phía sau.\"; exit 1 ;; esac",
+   "LOI_GIAI": "# -S đếm số lần chữ xuất hiện trong tệp, commit nào làm số đó đổi thì hiện ra\ngit log -S \"TET2026\" --oneline -1 > tra-loi.txt",
+   "SAI": "# --grep tìm trong lời nhắn commit, không tìm trong nội dung tệp\ngit log --grep \"TET2026\" --oneline -1 > tra-loi.txt",
+   "GIAI_THICH": "`git log -S` tìm theo **nội dung** bị thêm hay bớt, còn `git log --grep` tìm theo **lời nhắn**. Lời nhắn do người viết nên có thể nói một đằng, làm một nẻo. Giờ bạn trả lời khách được: mã hết hạn nên đã được gỡ có chủ ý, không phải lỗi. Cũng vì lịch sử nhớ mọi thứ như vậy, một mật khẩu lỡ commit rồi xoá đi vẫn còn nằm trong kho."
+  },
+  {
+   "TEN_VI": "Tìm biến môi trường mà tệp mẫu quên ghi",
+   "TEN_EN": "Find environment variables missing from the sample file",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Hôm nay An vào nhóm. An chép `.env.example` thành `.env`, chạy dự án và nó chết vì thiếu biến. Trưởng nhóm nhờ bạn sửa tệp mẫu để người sau không vấp nữa.\n\nMã nguồn trong `src/` đọc biến môi trường bằng cách viết `process.env.TEN_BIEN`. Hãy tìm **mọi biến mà `src/` có dùng nhưng `.env.example` chưa có**, rồi thêm mỗi biến một dòng vào cuối `.env.example`, để trống giá trị:\n```text\nTEN_BIEN=\n```\nYêu cầu:\n- Giữ nguyên các dòng cũ, mỗi tên biến chỉ xuất hiện một lần.\n- Không thêm biến của thư viện trong `node_modules/`, vì đó không phải mã của nhóm.",
+   "DE_EN": "An joins the team today. An copies `.env.example` to `.env`, starts the project, and it dies because variables are missing. The team lead asks you to fix the sample file for the next person.\n\nCode under `src/` reads environment variables as `process.env.NAME`. Find **every variable used in `src/` that `.env.example` does not list**, and append one line per variable with an empty value:\n```text\nNAME=\n```\nRequirements:\n- Keep the existing lines, and list each name only once.\n- Do not add variables used by libraries in `node_modules/`; that is not the team's code.",
+   "GOI_Y1": "Lấy danh sách tên biến trước: `git grep -ohE 'process\\.env\\.[A-Z_]+' -- src | sort -u`. Cờ `-o` chỉ in phần khớp, cờ `-h` bỏ tên tệp.",
+   "GOI_Y2": "Cắt lấy tên bằng `cut -d. -f3`, rồi bỏ những tên đã có trong mẫu. `cut -d= -f1 .env.example > da-co.txt` cho danh sách đã có, và `grep -vxFf da-co.txt` giữ lại những dòng chưa có.",
+   "CHUAN_BI": "mkdir -p src node_modules/ghi-log\nprintf 'node_modules/\\n.env\\n' > .gitignore\nprintf 'PORT=21510\\nTIEN_TE=VND\\n' > .env.example\ncat > src/server.js <<'EOF'\nconst cong = Number(process.env.PORT || 21510);\nconst khoa = process.env.KHOA_DON_HANG;\nif (!khoa) throw new Error('Thieu KHOA_DON_HANG');\nconsole.log('dang nghe o cong', cong);\nEOF\ncat > src/gia.js <<'EOF'\nconst tien = process.env.TIEN_TE || 'VND';\nconst ship = Number(process.env.PHI_SHIP || 30000);\nexport const nhan = () => tien + ' ' + ship + ' ' + (process.env.KHOA_DON_HANG ? 'co khoa' : '');\nEOF\nprintf 'module.exports = process.env.MUC_GHI_LOG;\\n' > node_modules/ghi-log/index.js\ngit init -q -b main .\ngit config user.name \"An\"\ngit config user.email \"an@vi-du.example\"\ngit config commit.gpgsign false\ngit add . && git commit -q -m \"khoi tao\"",
+   "KIEM": "f=.env.example\nif [ ! -s $f ]; then echo \"Không thấy tệp .env.example, hoặc tệp đang trống.\"; exit 1; fi\nsach=$(tr -d '\\r' < $f)\nco() { printf '%s\\n' \"$sach\" | grep -c \"^$1=\"; }\nif ! printf '%s\\n' \"$sach\" | grep -qx 'PORT=21510' || ! printf '%s\\n' \"$sach\" | grep -qx 'TIEN_TE=VND'; then echo \"Hai dòng cũ của .env.example phải còn nguyên.\"; exit 1; fi\nif [ \"$(co MUC_GHI_LOG)\" != 0 ]; then echo \"Trong mẫu có một biến của thư viện node_modules. Chỉ lấy biến mà src/ dùng.\"; exit 1; fi\nthieu=0\nfor b in KHOA_DON_HANG PHI_SHIP; do [ \"$(co $b)\" = 0 ] && thieu=$((thieu + 1)); done\nif [ $thieu -gt 0 ]; then echo \"Còn $thieu biến mà src/ dùng nhưng .env.example chưa có.\"; exit 1; fi\nlap=$(printf '%s\\n' \"$sach\" | grep '=' | cut -d= -f1 | sort | uniq -d | head -1)\nif [ -n \"$lap\" ]; then echo \"Biến $lap bị ghi nhiều lần trong .env.example.\"; exit 1; fi\nla=$(printf '%s\\n' \"$sach\" | grep -v '^[[:space:]]*#' | grep -v '^[[:space:]]*$' | grep -vE '^[A-Z_]+=' | head -1)\nif [ -n \"$la\" ]; then echo \"Có dòng không đúng dạng TEN_BIEN= : $la\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$sach\" | grep -cE '^[A-Z_]+=')\" != 4 ]; then echo \"Số biến trong .env.example chưa khớp với những gì src/ dùng.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# Danh sách biến đang dùng, trừ đi danh sách đã có, phần còn lại thêm vào cuối\ncut -d= -f1 .env.example > da-co.txt\ngit grep -ohE 'process\\.env\\.[A-Z_]+' -- src | cut -d. -f3 | sort -u | grep -vxFf da-co.txt | sed 's/$/=/' >> .env.example\nrm da-co.txt",
+   "SAI": "# Tìm cả node_modules và quên bỏ những biến đã có sẵn\ngrep -rohE 'process\\.env\\.[A-Z_]+' . | cut -d. -f3 | sort -u | sed 's/$/=/' >> .env.example",
+   "GIAI_THICH": "Đây là phép trừ hai danh sách: \"đang dùng\" trừ \"đã ghi\". `grep -vxFf` làm việc đó: `-f` đọc danh sách từ tệp, `-F` coi là chữ thường, `-x` khớp trọn dòng, `-v` giữ phần không khớp. Tệp mẫu để trống giá trị vì khoá thật không bao giờ được nằm trong Git."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Thư mục `dist/` nằm trong `.gitignore`. Lệnh cuối in ra gì?",
+   "HOI_EN": "`dist/` is listed in `.gitignore`. What does the last command print?",
+   "LENH": "git init -q kho && cd kho\nmkdir src dist && echo 'dist/' > .gitignore\necho 'applyPromo' > src/a.js; echo 'applyPromo' > dist/b.js\ngit add .\ngit grep -l applyPromo",
+   "SAI1": "dist/b.js\nsrc/a.js",
+   "SAI2": "dist/b.js",
+   "SAI3": "src/a.js:1:applyPromo",
+   "GIAI_THICH": "`git grep` chỉ tìm trong tệp Git đang theo dõi, nên `dist/b.js` không bao giờ hiện ra. Cờ `-l` chỉ in tên tệp, không in nội dung dòng.",
+   "DUNG": "src/a.js"
+  },
+  {
+   "HOI_VI": "Để ý dấu câu đứng sau số dòng. Lệnh này in ra gì?",
+   "HOI_EN": "Watch the punctuation after the line number. What does this print?",
+   "LENH": "printf 'mot\\nhai\\nba\\n' | grep -n -A1 'hai'",
+   "SAI1": "2:hai\n3:ba",
+   "SAI2": "2:hai",
+   "SAI3": "1-mot\n2:hai",
+   "GIAI_THICH": "Cờ `-A1` in thêm 1 dòng **sau** dòng khớp. Dòng khớp thật có dấu hai chấm, dòng đi kèm có dấu gạch ngang. Nhờ vậy bạn không nhầm đâu là dòng mình tìm.",
+   "DUNG": "2:hai\n3-ba"
+  }
+ ],
+ "slug": "lnx-19-1-du-an-la",
+ "loi": []
+}

@@ -1,0 +1,138 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Kiểm tra nhân hệ điều hành của máy",
+   "TEN_EN": "Check the machine's operating system kernel",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Nhóm đồ án **LabFlow** đang phân loại xem từng thành viên dùng máy có nhân (kernel) Linux hay Darwin (macOS) để tránh khác biệt khi chạy lệnh.\n\nHãy chạy **một lệnh** để lấy tên nhân, số phiên bản và kiến trúc phần cứng của máy hiện tại, rồi lưu kết quả vào tệp `thong-tin-nhan.txt`.\n\nLưu ý: thêm `> thong-tin-nhan.txt` vào cuối lệnh để ghi kết quả vào tệp.\n\nVí dụ nội dung `thong-tin-nhan.txt` trên một máy Linux:\n\n    Linux 6.8.0-generic x86_64",
+   "DE_EN": "Your **LabFlow** project team is checking whether each member is running a Linux or Darwin (macOS) kernel to avoid command differences.\n\nRun **one command** to get the kernel name, release version, and hardware architecture of your current machine, and save the output to `thong-tin-nhan.txt`.\n\nNote: append `> thong-tin-nhan.txt` to the end of the command to write its output to the file.\n\nExample contents of `thong-tin-nhan.txt` on a Linux machine:\n\n    Linux 6.8.0-generic x86_64",
+   "GOI_Y1": "Lệnh hỏi thông tin nhân hệ điều hành trong bài học là `uname`, kết hợp ba cờ `-s`, `-r`, `-m`.",
+   "GOI_Y2": "Gõ `uname -srm > thong-tin-nhan.txt` rồi xem lại bằng `cat thong-tin-nhan.txt`.",
+   "CHUAN_BI": ":",
+   "KIEM": "err=0\nif [ ! -f \"thong-tin-nhan.txt\" ]; then\n  echo \"Chưa tìm thấy tệp thong-tin-nhan.txt.\"\n  exit 1\nfi\nif [ ! -s \"thong-tin-nhan.txt\" ]; then\n  echo \"Tệp thong-tin-nhan.txt đang bị rỗng.\"\n  exit 1\nfi\nso_dong=$(wc -l < \"thong-tin-nhan.txt\" | tr -d ' ')\nif [ \"$so_dong\" -ne 1 ]; then\n  echo \"Tệp thong-tin-nhan.txt cần có đúng 1 dòng.\"\n  err=1\nfi\nnoi_dung=$(head -n 1 \"thong-tin-nhan.txt\" | tr -d '\\r')\nmong_doi=$(uname -srm)\nif [ \"$noi_dung\" != \"$mong_doi\" ]; then\n  if [ \"$noi_dung\" = \"$(uname -r)\" ] || [ \"$noi_dung\" = \"$(uname -s)\" ]; then\n    echo \"Nội dung còn thiếu phần tên nhân, phiên bản hoặc kiến trúc máy.\"\n  else\n    echo \"Nội dung trong thong-tin-nhan.txt chưa khớp thông tin nhân của máy hiện tại.\"\n  fi\n  err=1\nfi\nexit \"$err\"",
+   "LOI_GIAI": "# Lấy tên nhân (-s), phiên bản (-r), kiến trúc (-m) và ghi kết quả vào tệp\nuname -srm > thong-tin-nhan.txt",
+   "SAI": "# Chỉ dùng -r nên thiếu tên nhân và kiến trúc máy\nuname -r > thong-tin-nhan.txt",
+   "GIAI_THICH": "`uname` hỏi trực tiếp lớp nhân (kernel) của hệ điều hành; gộp ba cờ `-srm` trả về đủ tên nhân, số phiên bản và kiến trúc CPU, còn `>` chuyển kết quả từ màn hình vào tệp `thong-tin-nhan.txt`. Lỗi hay gặp là chỉ chạy `uname -r` (chỉ có số phiên bản) hoặc quên `>` nên không tạo ra tệp."
+  },
+  {
+   "TEN_VI": "Dựng nhánh thư mục ảnh sự kiện",
+   "TEN_EN": "Create a nested event photo directory tree",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Bạn chuẩn bị gom ảnh cho một thư mục ảnh của câu lạc bộ theo cấu trúc lồng nhau: bên trong `thu-muc-anh` có `su-kien`, và bên trong `su-kien` có `2026`.\n\nHãy dùng **một lệnh** để tạo toàn bộ nhánh thư mục `thu-muc-anh/su-kien/2026` trong thư mục làm việc hiện tại.",
+   "DE_EN": "You are preparing a photo archive with a nested folder structure: `su-kien` inside `thu-muc-anh`, and `2026` inside `su-kien`.\n\nUse **one command** to create the entire directory path `thu-muc-anh/su-kien/2026` inside the current working directory.",
+   "GOI_Y1": "Lệnh tạo thư mục là `mkdir`; khi các thư mục cha chưa tồn tại, bạn cần thêm một cờ để tự tạo luôn các lớp cha.",
+   "GOI_Y2": "Dùng cờ `-p` cùng đường dẫn nối bằng dấu `/`: `mkdir -p thu-muc-anh/su-kien/2026`.",
+   "CHUAN_BI": ":",
+   "KIEM": "err=0\nif [ ! -d \"thu-muc-anh\" ]; then\n  echo \"Chưa có thư mục thu-muc-anh.\"\n  err=1\nfi\nif [ ! -d \"thu-muc-anh/su-kien\" ]; then\n  echo \"Chưa có thư mục con su-kien bên trong thu-muc-anh.\"\n  err=1\nfi\nif [ ! -d \"thu-muc-anh/su-kien/2026\" ]; then\n  echo \"Chưa có thư mục con 2026 bên trong thu-muc-anh/su-kien.\"\n  err=1\nfi\nif [ -d \"su-kien\" ] || [ -d \"2026\" ]; then\n  echo \"Có thư mục su-kien hoặc 2026 nằm rời ở ngoài thay vì lồng bên trong.\"\n  err=1\nfi\nexit \"$err\"",
+   "LOI_GIAI": "# Cờ -p tự tạo các thư mục cha còn thiếu trong cùng một lệnh\nmkdir -p thu-muc-anh/su-kien/2026",
+   "SAI": "# Dùng dấu cách thay vì dấu / nên tạo 3 thư mục rời ngang hàng nhau\nmkdir thu-muc-anh su-kien 2026",
+   "GIAI_THICH": "`mkdir -p` cho phép tạo cả một nhánh thư mục lồng nhau dù các thư mục cha chưa có sẵn, và cũng không báo lỗi nếu thư mục đã tồn tại. Người mới hay quên cờ `-p` (khiến lệnh báo lỗi không tìm thấy thư mục cha) hoặc gõ dấu cách thay cho dấu `/` làm tạo ra nhiều thư mục rời."
+  },
+  {
+   "TEN_VI": "Tạo hồ sơ môi trường máy thành viên LabFlow",
+   "TEN_EN": "Create a LabFlow member environment profile",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Nhóm **LabFlow** cần mỗi thành viên nộp một tệp hồ sơ máy nhỏ tên `ho-so-may.txt` để biết ai đang dùng hệ điều hành và shell (trình thông dịch lệnh) nào.\n\nHãy tạo tệp `ho-so-may.txt` gồm đúng **3 dòng** theo đúng định dạng sau:\n\n    User: <tên người dùng lấy từ whoami>\n    Kernel: <tên nhân hệ điều hành lấy từ uname -s>\n    Shell: <tên shell rút gọn lấy từ basename \"$SHELL\">\n\nLưu ý: dùng `printf` kèm `> ho-so-may.txt` ở cuối để ghi kết quả vào tệp, sau đó có thể kiểm tra lại bằng `cat ho-so-may.txt`.\n\nVí dụ nội dung đúng trên một máy Ubuntu:\n\n    User: an\n    Kernel: Linux\n    Shell: bash",
+   "DE_EN": "The **LabFlow** team asks every member to create a small profile file named `ho-so-may.txt` showing who is using which operating system and shell.\n\nCreate `ho-so-may.txt` containing exactly **3 lines** in this exact format:\n\n    User: <current username from whoami>\n    Kernel: <kernel name from uname -s>\n    Shell: <short shell name from basename \"$SHELL\">\n\nNote: use `printf` with `> ho-so-may.txt` at the end to write the output to the file, then check it with `cat ho-so-may.txt`.\n\nExample valid output on an Ubuntu machine:\n\n    User: an\n    Kernel: Linux\n    Shell: bash",
+   "GOI_Y1": "Trong `printf`, dùng `%s` làm chỗ trống cho từng giá trị và `\\n` để xuống dòng, rồi đặt các lệnh `$(...)` làm tham số phía sau.",
+   "GOI_Y2": "Gọi `printf \"User: %s\\nKernel: %s\\nShell: %s\\n\" \"$(whoami)\" \"$(uname -s)\" \"$(basename \"$SHELL\")\" > ho-so-may.txt`.",
+   "CHUAN_BI": ":",
+   "KIEM": "err=0\nif [ ! -f \"ho-so-may.txt\" ]; then\n  echo \"Chưa tìm thấy tệp ho-so-may.txt.\"\n  exit 1\nfi\nso_dong=$(wc -l < \"ho-so-may.txt\" | tr -d ' ')\nif [ \"$so_dong\" -ne 3 ]; then\n  echo \"Tệp ho-so-may.txt cần có đúng 3 dòng.\"\n  err=1\nfi\nd1=$(sed -n '1p' \"ho-so-may.txt\" | tr -d '\\r')\nd2=$(sed -n '2p' \"ho-so-may.txt\" | tr -d '\\r')\nd3=$(sed -n '3p' \"ho-so-may.txt\" | tr -d '\\r')\nexp1=\"User: $(whoami)\"\nexp2=\"Kernel: $(uname -s)\"\nexp_shell=$(basename \"$SHELL\")\nexp3=\"Shell: $exp_shell\"\nif [ \"$d1\" != \"$exp1\" ]; then\n  echo \"Dòng 1 chưa đúng định dạng 'User: <tên người dùng>'.\"\n  err=1\nfi\nif [ \"$d2\" != \"$exp2\" ]; then\n  echo \"Dòng 2 chưa đúng định dạng 'Kernel: <tên nhân>'.\"\n  err=1\nfi\nif [ \"$d3\" != \"$exp3\" ]; then\n  case \"$d3\" in\n    \"Shell: \"/*)\n      echo \"Dòng 3 đang chứa cả đường dẫn shell thay vì chỉ tên shell ngắn gọn.\"\n      ;;\n    *)\n      echo \"Dòng 3 chưa đúng định dạng 'Shell: <tên shell>'.\"\n      ;;\n  esac\n  err=1\nfi\nexit \"$err\"",
+   "LOI_GIAI": "# Dùng printf kết hợp thay thế lệnh $() để điền thông tin thật của máy\nprintf \"User: %s\\nKernel: %s\\nShell: %s\\n\" \"$(whoami)\" \"$(uname -s)\" \"$(basename \"$SHELL\")\" > ho-so-may.txt",
+   "SAI": "# Ghi trực tiếp $SHELL mà quên rút gọn đường dẫn bằng basename\nprintf \"User: %s\\nKernel: %s\\nShell: %s\\n\" \"$(whoami)\" \"$(uname -s)\" \"$SHELL\" > ho-so-may.txt",
+   "GIAI_THICH": "`$(...)` chạy lệnh bên trong trước rồi thế kết quả vào vị trí `%s` của `printf`. `basename \"$SHELL\"` cắt bỏ phần thư mục như `/bin/` để chỉ giữ tên shell (`bash` hoặc `zsh`). Lỗi hay gặp là in nguyên `$SHELL` (ra cả đường dẫn) hoặc quên `\\n` ở cuối dòng thứ ba."
+  },
+  {
+   "TEN_VI": "Thống kê trạng thái đơn hàng bằng ống dẫn",
+   "TEN_EN": "Count order statuses with a pipeline",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Hệ thống bán hàng vừa xuất tệp `trang-thai-don.txt`, mỗi dòng ghi trạng thái của một đơn hàng trong ca trực.\n\nHãy áp dụng triết lý Unix — nối các chương trình nhỏ bằng ống dẫn (pipe) `|` — để đếm số lần xuất hiện của từng trạng thái trong `trang-thai-don.txt`, sắp xếp **giảm dần** theo số lượng, rồi ghi kết quả vào tệp `thong-ke-don.txt` (thêm `> thong-ke-don.txt` vào cuối chuỗi lệnh).\n\nĐịnh dạng mỗi dòng của `thong-ke-don.txt` là đầu ra tự nhiên của `uniq -c` (số lượng rồi tới tên trạng thái), ví dụ:\n\n      5 paid\n      3 pending",
+   "DE_EN": "The ordering system exported `trang-thai-don.txt`, with one order status per line for the current shift.\n\nApply the Unix philosophy — connect small programs with pipes `|` — to count how many times each status appears in `trang-thai-don.txt`, sort the counts in **descending** order, and write the result to `thong-ke-don.txt` (append `> thong-ke-don.txt` at the end of the pipeline).\n\nEach line in `thong-ke-don.txt` uses the standard `uniq -c` output format (count followed by status name), for example:\n\n      5 paid\n      3 pending",
+   "GOI_Y1": "`uniq -c` chỉ gộp các dòng giống nhau khi chúng đứng kề nhau, vì vậy cần chạy `sort` trước khi đưa vào `uniq -c`.",
+   "GOI_Y2": "Nối ba lệnh theo đúng thứ tự: `sort trang-thai-don.txt | uniq -c | sort -rn > thong-ke-don.txt`.",
+   "CHUAN_BI": "printf \"paid\\nfailed\\npaid\\npending\\npaid\\nrefunded\\npending\\nfailed\\npaid\\npending\\npaid\\n\" > trang-thai-don.txt",
+   "KIEM": "err=0\nif [ ! -f \"thong-ke-don.txt\" ]; then\n  echo \"Chưa tìm thấy tệp thong-ke-don.txt.\"\n  exit 1\nfi\nif [ ! -s \"thong-ke-don.txt\" ]; then\n  echo \"Tệp thong-ke-don.txt đang bị rỗng.\"\n  exit 1\nfi\nso_dong=$(wc -l < \"thong-ke-don.txt\" | tr -d ' ')\nif [ \"$so_dong\" -ne 4 ]; then\n  echo \"Kết quả cần có đúng 4 dòng ứng với 4 trạng thái; có vẻ các dòng trùng chưa được gom kề nhau trước khi đếm.\"\n  err=1\nfi\nchuan=$(tr -d '\\r' < \"thong-ke-don.txt\" | awk '{$1=$1; print}')\nmong_doi=$(printf \"5 paid\\n3 pending\\n2 failed\\n1 refunded\")\nif [ \"$chuan\" != \"$mong_doi\" ]; then\n  sap_lai=$(printf \"%s\\n\" \"$chuan\" | sort)\n  mong_doi_sap=$(printf \"%s\\n\" \"$mong_doi\" | sort)\n  if [ \"$so_dong\" -eq 4 ] && [ \"$sap_lai\" = \"$mong_doi_sap\" ]; then\n    echo \"Số lượng từng trạng thái đã đúng nhưng chưa sắp xếp giảm dần theo số lần xuất hiện.\"\n  elif [ \"$so_dong\" -eq 4 ]; then\n    echo \"Nội dung hoặc số đếm trong thong-ke-don.txt chưa đúng.\"\n  fi\n  err=1\nfi\nexit \"$err\"",
+   "LOI_GIAI": "# Sắp xếp để gom dòng giống nhau kề nhau, đếm tần suất rồi xếp giảm dần theo số\nsort trang-thai-don.txt | uniq -c | sort -rn > thong-ke-don.txt",
+   "SAI": "# Bỏ qua bước sort đầu nên các dòng giống nhau đứng rải rác không được gộp\nuniq -c trang-thai-don.txt | sort -rn > thong-ke-don.txt",
+   "GIAI_THICH": "`sort` đưa các dòng giống nhau về cạnh nhau để `uniq -c` đếm chính xác; sau đó `sort -rn` sắp xếp lại theo giá trị số (`-n`) theo chiều giảm dần (`-r`). Hai lỗi hay gặp nhất là quên `sort` trước `uniq -c` hoặc quên bước `sort -rn` ở cuối."
+  },
+  {
+   "TEN_VI": "Tìm dịch vụ lỗi nhiều nhất qua hai ca trực máy chủ web",
+   "TEN_EN": "Find the top erroring web server service across two shifts",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Máy chủ web vừa có hai tệp ghi tên các dịch vụ báo lỗi ở hai ca trực: `loi-sang.txt` và `loi-chieu.txt` (mỗi dòng là tên một dịch vụ).\n\nHãy gộp nội dung cả hai tệp, đếm tổng số lần báo lỗi của từng dịch vụ, rồi chỉ giữ lại **đúng 1 dòng** đứng đầu (dịch vụ lỗi nhiều nhất) và ghi vào tệp `top-loi.txt`.\n\nGợi ý cú pháp: lệnh `cat loi-sang.txt loi-chieu.txt` sẽ in nối tiếp nội dung cả hai tệp để bạn nối tiếp sang ống dẫn `|`, và thêm `> top-loi.txt` ở cuối để lưu kết quả.\n\nVí dụ định dạng 1 dòng trong `top-loi.txt`:\n\n      5 redis",
+   "DE_EN": "Your web server recorded failing service names across two shifts in `loi-sang.txt` and `loi-chieu.txt` (one service name per line).\n\nCombine both files, count the total number of errors for each service, and keep **only the top 1 line** (the service with the most errors) in `top-loi.txt`.\n\nSyntax note: `cat loi-sang.txt loi-chieu.txt` prints both files one after another so you can pipe `|` the stream onward, and append `> top-loi.txt` at the end to save the output.\n\nExample 1-line format in `top-loi.txt`:\n\n      5 redis",
+   "GOI_Y1": "Sau khi gộp hai tệp bằng `cat`, dùng lại chuỗi `sort | uniq -c | sort -rn` rồi cắt lấy dòng đầu tiên bằng `head -1`.",
+   "GOI_Y2": "Chuỗi lệnh đầy đủ: `cat loi-sang.txt loi-chieu.txt | sort | uniq -c | sort -rn | head -1 > top-loi.txt`.",
+   "CHUAN_BI": "printf \"postgres\\nredis\\napi\\nnginx\\nredis\\nnginx\\n\" > loi-sang.txt\nprintf \"nginx\\nredis\\npostgres\\nredis\\nnginx\\nredis\\n\" > loi-chieu.txt",
+   "KIEM": "err=0\nif [ ! -f \"top-loi.txt\" ]; then\n  echo \"Chưa tìm thấy tệp top-loi.txt.\"\n  exit 1\nfi\nif [ ! -s \"top-loi.txt\" ]; then\n  echo \"Tệp top-loi.txt đang bị rỗng.\"\n  exit 1\nfi\nso_dong=$(wc -l < \"top-loi.txt\" | tr -d ' ')\nif [ \"$so_dong\" -ne 1 ]; then\n  echo \"Tệp top-loi.txt chỉ được chứa đúng 1 dòng là dịch vụ lỗi nhiều nhất.\"\n  err=1\nfi\ndong1=$(head -n 1 \"top-loi.txt\" | tr -d '\\r' | awk '{$1=$1; print}')\nif [ \"$dong1\" != \"5 redis\" ]; then\n  case \"$dong1\" in\n    *\"redis\")\n      echo \"Tên dịch vụ đúng nhưng số lần xuất hiện chưa phải tổng của cả hai ca.\"\n      ;;\n    \"1 api\")\n      echo \"Dòng đầu đang theo thứ tự bảng chữ cái chứ chưa sắp xếp giảm dần theo số lần lỗi.\"\n      ;;\n    *)\n      echo \"Nội dung trong top-loi.txt chưa đúng dịch vụ lỗi nhiều nhất kèm tổng số lần.\"\n      ;;\n  esac\n  err=1\nfi\nexit \"$err\"",
+   "LOI_GIAI": "# Nối hai tệp log, đếm tổng tần suất giảm dần rồi giữ đúng dòng đầu bằng head -1\ncat loi-sang.txt loi-chieu.txt | sort | uniq -c | sort -rn | head -1 > top-loi.txt",
+   "SAI": "# Quên sort -rn nên head -1 lấy dòng đứng đầu theo bảng chữ cái thay vì nhiều lỗi nhất\ncat loi-sang.txt loi-chieu.txt | sort | uniq -c | head -1 > top-loi.txt",
+   "GIAI_THICH": "`cat` đọc nối tiếp nhiều tệp thành một luồng văn bản duy nhất; `sort | uniq -c | sort -rn` gom và xếp các dịch vụ theo tổng số lỗi giảm dần, còn `head -1` lấy đúng dòng đứng đầu. Lỗi hay gặp là quên `sort -rn` (khiến `head -1` lấy mục đầu bảng chữ cái) hoặc chỉ thống kê một trong hai tệp."
+  },
+  {
+   "TEN_VI": "Lập bộ hồ sơ bàn giao ca đêm cho máy chủ LabFlow",
+   "TEN_EN": "Prepare the LabFlow night-shift handover folder",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Trước buổi demo đồ án **LabFlow**, bạn trực máy chủ web ca đêm và cần tạo nhanh bộ báo cáo bàn giao gọn gàng trong thư mục `bao-cao/ca-dem`. Trong thư mục hiện tại đã có sẵn tệp `nhat-ky-truy-cap.txt` (mỗi dòng là tên một dịch vụ được gọi).\n\nHãy thực hiện chuỗi lệnh để hoàn thành đủ 3 đầu việc sau:\n\n1. Tạo nhánh thư mục `bao-cao/ca-dem`.\n2. Đếm tần suất từng dịch vụ trong `nhat-ky-truy-cap.txt`, sắp xếp **giảm dần** theo số lần gọi, lưu bảng đầy đủ vào `bao-cao/ca-dem/tan-suat.txt` và lưu riêng **dòng đầu tiên** (dịch vụ được gọi nhiều nhất) vào `bao-cao/ca-dem/nhieu-nhat.txt`.\n3. Bước vào thư mục `bao-cao/ca-dem` (bằng `cd`) và tạo tệp `moi-truong.txt` bên trong đó gồm đúng **4 dòng** theo mẫu:\n\n    Thu muc: <đường dẫn tuyệt đối của bao-cao/ca-dem lấy từ pwd>\n    Nguoi dung: <tên người dùng lấy từ whoami>\n    Nhan: <tên nhân hệ điều hành lấy từ uname -s>\n    Shell: <đường dẫn shell mặc định lấy từ biến $SHELL, ví dụ /bin/bash hoặc /bin/zsh>\n\nLưu ý: dùng `>` ở cuối lệnh để ghi kết quả vào từng tệp.",
+   "DE_EN": "Before the **LabFlow** project demo, you are on the web server night shift and need to assemble a clean handover report inside `bao-cao/ca-dem`. The current directory already contains `nhat-ky-truy-cap.txt` (one called service name per line).\n\nRun a sequence of commands to complete these 3 deliverables:\n\n1. Create the nested directory `bao-cao/ca-dem`.\n2. Count how often each service appears in `nhat-ky-truy-cap.txt`, sorted in **descending** order of count; save the full table to `bao-cao/ca-dem/tan-suat.txt` and save **only the first line** (most-called service) to `bao-cao/ca-dem/nhieu-nhat.txt`.\n3. Step into `bao-cao/ca-dem` (using `cd`) and create `moi-truong.txt` inside it with exactly **4 lines** in this format:\n\n    Thu muc: <absolute path of bao-cao/ca-dem from pwd>\n    Nguoi dung: <current username from whoami>\n    Nhan: <kernel name from uname -s>\n    Shell: <default shell path from $SHELL, e.g. /bin/bash or /bin/zsh>\n\nNote: use `>` at the end of each command to write output to the target file.",
+   "GOI_Y1": "Nên xử lý `nhat-ky-truy-cap.txt` (đang nằm ở thư mục gốc) trước khi chạy `cd bao-cao/ca-dem`, rồi sau khi `cd` xong mới dùng `pwd` để ghi `moi-truong.txt`.",
+   "GOI_Y2": "Sau `mkdir -p bao-cao/ca-dem`, chạy ống dẫn `sort ... | uniq -c | sort -rn > bao-cao/ca-dem/tan-suat.txt` và `head -1 bao-cao/ca-dem/tan-suat.txt > bao-cao/ca-dem/nhieu-nhat.txt`, cuối cùng `cd bao-cao/ca-dem && printf \"Thu muc: %s\\nNguoi dung: %s\\nNhan: %s\\nShell: %s\\n\" \"$(pwd)\" \"$(whoami)\" \"$(uname -s)\" \"$SHELL\" > moi-truong.txt`.",
+   "CHUAN_BI": "printf \"upload\\nsearch\\nupload\\nbilling\\nsearch\\nupload\\nauth\\nupload\\nsearch\\nbilling\\nupload\\nsearch\\nupload\\n\" > nhat-ky-truy-cap.txt",
+   "KIEM": "err=0\nif [ ! -d \"bao-cao/ca-dem\" ]; then\n  echo \"Chưa có thư mục bao-cao/ca-dem.\"\n  exit 1\nfi\n\nif [ ! -f \"bao-cao/ca-dem/tan-suat.txt\" ]; then\n  echo \"Chưa có tệp bao-cao/ca-dem/tan-suat.txt.\"\n  err=1\nelse\n  ts_chuan=$(tr -d '\\r' < \"bao-cao/ca-dem/tan-suat.txt\" | awk '{$1=$1; print}')\n  ts_mong=$(printf \"6 upload\\n4 search\\n2 billing\\n1 auth\")\n  if [ \"$ts_chuan\" != \"$ts_mong\" ]; then\n    echo \"Tệp bao-cao/ca-dem/tan-suat.txt chưa đúng số đếm hoặc chưa xếp giảm dần theo số lần gọi.\"\n    err=1\n  fi\nfi\n\nif [ ! -f \"bao-cao/ca-dem/nhieu-nhat.txt\" ]; then\n  echo \"Chưa có tệp bao-cao/ca-dem/nhieu-nhat.txt.\"\n  err=1\nelse\n  nn_dong=$(wc -l < \"bao-cao/ca-dem/nhieu-nhat.txt\" | tr -d ' ')\n  nn_chuan=$(head -n 1 \"bao-cao/ca-dem/nhieu-nhat.txt\" | tr -d '\\r' | awk '{$1=$1; print}')\n  if [ \"$nn_dong\" -ne 1 ] || [ \"$nn_chuan\" != \"6 upload\" ]; then\n    echo \"Tệp bao-cao/ca-dem/nhieu-nhat.txt cần chứa đúng 1 dòng là dịch vụ gọi nhiều nhất kèm số lần.\"\n    err=1\n  fi\nfi\n\nif [ ! -f \"bao-cao/ca-dem/moi-truong.txt\" ]; then\n  echo \"Chưa có tệp bao-cao/ca-dem/moi-truong.txt.\"\n  err=1\nelse\n  mt_dong=$(wc -l < \"bao-cao/ca-dem/moi-truong.txt\" | tr -d ' ')\n  if [ \"$mt_dong\" -ne 4 ]; then\n    echo \"Tệp bao-cao/ca-dem/moi-truong.txt cần có đúng 4 dòng.\"\n    err=1\n  fi\n  d1=$(sed -n '1p' \"bao-cao/ca-dem/moi-truong.txt\" | tr -d '\\r')\n  d2=$(sed -n '2p' \"bao-cao/ca-dem/moi-truong.txt\" | tr -d '\\r')\n  d3=$(sed -n '3p' \"bao-cao/ca-dem/moi-truong.txt\" | tr -d '\\r')\n  d4=$(sed -n '4p' \"bao-cao/ca-dem/moi-truong.txt\" | tr -d '\\r')\n  dir_l=$(cd \"bao-cao/ca-dem\" && pwd)\n  dir_p=$(cd \"bao-cao/ca-dem\" && pwd -P)\n  if [ \"$d1\" != \"Thu muc: $dir_l\" ] && [ \"$d1\" != \"Thu muc: $dir_p\" ]; then\n    echo \"Dòng 1 của moi-truong.txt chưa đúng đường dẫn tuyệt đối của thư mục bao-cao/ca-dem.\"\n    err=1\n  fi\n  if [ \"$d2\" != \"Nguoi dung: $(whoami)\" ]; then\n    echo \"Dòng 2 của moi-truong.txt chưa khớp tên người dùng hiện tại.\"\n    err=1\n  fi\n  if [ \"$d3\" != \"Nhan: $(uname -s)\" ]; then\n    echo \"Dòng 3 của moi-truong.txt chưa khớp tên nhân hệ điều hành.\"\n    err=1\n  fi\n  if [ \"$d4\" != \"Shell: $SHELL\" ]; then\n    if [ \"$d4\" = \"Shell: $(basename \"$SHELL\")\" ]; then\n      echo \"Dòng 4 của moi-truong.txt đang ghi tên shell rút gọn thay vì đầy đủ đường dẫn từ biến SHELL.\"\n    else\n      echo \"Dòng 4 của moi-truong.txt chưa khớp đường dẫn shell từ biến SHELL.\"\n    fi\n    err=1\n  fi\nfi\n\nexit \"$err\"",
+   "LOI_GIAI": "# Tạo nhánh thư mục báo cáo trước\nmkdir -p bao-cao/ca-dem\n# Thống kê tần suất từ tệp log ở thư mục gốc rồi tách dòng đầu\nsort nhat-ky-truy-cap.txt | uniq -c | sort -rn > bao-cao/ca-dem/tan-suat.txt\nhead -1 bao-cao/ca-dem/tan-suat.txt > bao-cao/ca-dem/nhieu-nhat.txt\n# Bước vào thư mục báo cáo để pwd trả về đúng đường dẫn bao-cao/ca-dem\ncd bao-cao/ca-dem && printf \"Thu muc: %s\\nNguoi dung: %s\\nNhan: %s\\nShell: %s\\n\" \"$(pwd)\" \"$(whoami)\" \"$(uname -s)\" \"$SHELL\" > moi-truong.txt",
+   "SAI": "# Quên sort -rn nên cả tan-suat.txt lẫn nhieu-nhat.txt bị xếp theo bảng chữ cái\nmkdir -p bao-cao/ca-dem\nsort nhat-ky-truy-cap.txt | uniq -c > bao-cao/ca-dem/tan-suat.txt\nhead -1 bao-cao/ca-dem/tan-suat.txt > bao-cao/ca-dem/nhieu-nhat.txt\ncd bao-cao/ca-dem && printf \"Thu muc: %s\\nNguoi dung: %s\\nNhan: %s\\nShell: %s\\n\" \"$(pwd)\" \"$(whoami)\" \"$(uname -s)\" \"$SHELL\" > moi-truong.txt",
+   "GIAI_THICH": "Chuỗi lệnh tận dụng việc đang đứng ở thư mục gốc để đọc `nhat-ky-truy-cap.txt` và ghi thẳng kết quả vào `bao-cao/ca-dem/`, sau đó mới `cd bao-cao/ca-dem` để `pwd` in đúng đường dẫn của thư mục báo cáo. Biến `$SHELL` (tương ứng lệnh `echo $SHELL`) giữ đường dẫn đầy đủ tới shell mặc định của tài khoản, khác với `basename \"$SHELL\"` chỉ lấy phần tên ngắn. Lỗi hay gặp là quên `sort -rn` làm sai thứ tự hoặc ghi `pwd` trước khi `cd` nên thiếu phần `/bao-cao/ca-dem`."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following command print?",
+   "LENH": "printf \"linux\\nbash\\nlinux\\nbash\\n\" | uniq",
+   "SAI1": "linux\nbash",
+   "SAI2": "bash\nlinux",
+   "SAI3": "2 linux\n2 bash",
+   "GIAI_THICH": "`uniq` chỉ gộp những dòng giống nhau khi chúng đứng **liền kề nhau**. Vì dữ liệu chưa đi qua `sort`, các dòng `linux` và `bash` nằm xen kẽ nên không có cặp kề nhau nào trùng, cả 4 dòng đều được giữ nguyên.",
+   "DUNG": "linux\nbash\nlinux\nbash"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following command print?",
+   "LENH": "printf \"linux\\n\" > he.txt\nprintf \"bash\\n\" > he.txt\ncat he.txt",
+   "SAI1": "linux\nbash",
+   "SAI2": "linux",
+   "SAI3": "linuxbash",
+   "GIAI_THICH": "Dấu `>` chuyển hướng đầu ra theo kiểu **ghi đè** toàn bộ tệp cũ. Lệnh thứ hai xóa nội dung `linux` trước đó trong `he.txt` và thay bằng `bash`, nên `cat he.txt` chỉ in ra `bash`.",
+   "DUNG": "bash"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following command print?",
+   "LENH": "printf \"9 bash\\n12 linux\\n2 zsh\\n\" | sort -rn | head -1",
+   "SAI1": "9 bash",
+   "SAI2": "2 zsh",
+   "SAI3": "12 linux\n9 bash\n2 zsh",
+   "GIAI_THICH": "Cờ `-n` bảo `sort` so sánh theo **giá trị số** (`12 > 9 > 2`, khác với so sánh chữ cái khiến `9` đứng sau `12`), còn `-r` đảo ngược sang chiều giảm dần. Sau đó `head -1` chỉ giữ lại đúng dòng đầu tiên là `12 linux`.",
+   "DUNG": "12 linux"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following command print?",
+   "LENH": "printf \"May: %s | Shell: %s\\n\" \"ubuntu\" \"$(basename /usr/bin/zsh)\"",
+   "SAI1": "May: ubuntu | Shell: /usr/bin/zsh",
+   "SAI2": "May: ubuntu | Shell: /usr/bin",
+   "SAI3": "May: ubuntu | Shell: $(basename /usr/bin/zsh)",
+   "GIAI_THICH": "Bên trong dấu ngoặc kép `\"...\"`, cú pháp `$(...)` vẫn được shell thực thi trước. Lệnh `basename /usr/bin/zsh` lấy phần tên ở cuối đường dẫn là `zsh`, rồi `printf` điền lần lượt `ubuntu` và `zsh` vào hai vị trí `%s`.",
+   "DUNG": "May: ubuntu | Shell: zsh"
+  }
+ ],
+ "slug": "lnx-0-5-bat-dau-tai-day",
+ "loi": []
+}

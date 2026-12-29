@@ -1,0 +1,138 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Chọn đúng ảnh đánh số một chữ số bằng glob",
+   "TEN_EN": "Select single-digit numbered photos with a glob",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Trong thư mục ảnh sự kiện hiện có sẵn các tệp `anh1.jpg`, `anh2.jpg`, `anh9.jpg`, `anh10.jpg`, `anhA.jpg`, `anhB.jpg`, `anh.jpg`, `banner.png` và một thư mục đích là `chon/`.\n\nHãy dùng **một lệnh `mv`** kết hợp ký tự đại diện (glob) để chuyển đúng ba ảnh đánh số một chữ số (`anh1.jpg`, `anh2.jpg`, `anh9.jpg`) vào `chon/`. Giữ nguyên các tệp còn lại ở thư mục hiện tại.\n\nMẹo an toàn: thử chạy `echo` với mẫu của bạn trước để xem shell khai triển ra đúng 3 tệp chưa rồi mới chạy `mv`.",
+   "DE_EN": "The event photos directory already contains `anh1.jpg`, `anh2.jpg`, `anh9.jpg`, `anh10.jpg`, `anhA.jpg`, `anhB.jpg`, `anh.jpg`, `banner.png`, and a destination directory `chon/`.\n\nUse **one `mv` command** with a glob pattern to move only the three single-digit numbered photos (`anh1.jpg`, `anh2.jpg`, `anh9.jpg`) into `chon/`. Leave all other files in the current directory.\n\nSafety tip: preview your pattern with `echo` first to verify that the shell expands it to the exact three files before running `mv`.",
+   "GOI_Y1": "Ký tự `?` khớp bất kỳ một ký tự nào (kể cả chữ cái `A`, `B`). Để chỉ khớp đúng một chữ số, hãy dùng dấu ngoặc vuông với khoảng ký tự hoặc lớp POSIX.",
+   "GOI_Y2": "Thử `echo anh[0-9].jpg` (hoặc `echo anh[[:digit:]].jpg`) để kiểm tra trước, rồi thay `echo` bằng `mv ... chon/`.",
+   "CHUAN_BI": "mkdir chon\ntouch anh1.jpg anh2.jpg anh9.jpg anh10.jpg anhA.jpg anhB.jpg anh.jpg banner.png",
+   "KIEM": "loi=0\nfor f in anh1.jpg anh2.jpg anh9.jpg; do\n  if [ ! -f \"chon/$f\" ]; then\n    echo \"Thiếu tệp $f trong thư mục chon/.\"\n    loi=1\n  fi\n  if [ -e \"$f\" ]; then\n    echo \"Tệp $f vẫn còn ở thư mục hiện tại thay vì được chuyển đi.\"\n    loi=1\n  fi\ndone\nfor f in anh10.jpg anhA.jpg anhB.jpg anh.jpg banner.png; do\n  if [ ! -f \"$f\" ]; then\n    echo \"Tệp $f cần giữ nguyên ở thư mục hiện tại nhưng đã bị chuyển hoặc xoá.\"\n    loi=1\n  fi\n  if [ -e \"chon/$f\" ]; then\n    echo \"Tệp $f không phải ảnh đánh số một chữ số nhưng lại nằm trong chon/.\"\n    loi=1\n  fi\ndone\ndem=$(ls -A chon 2>/dev/null | wc -l | tr -d ' ')\nif [ \"$dem\" != \"3\" ]; then\n  echo \"Thư mục chon/ phải chứa đúng 3 tệp, hiện có $dem tệp.\"\n  loi=1\nfi\nexit $loi",
+   "LOI_GIAI": "# [0-9] chỉ khớp đúng một chữ số, bỏ qua chữ cái (anhA, anhB) và hai chữ số (anh10)\nmv anh[0-9].jpg chon/",
+   "SAI": "# Lỗi hay gặp: dùng ? tưởng chỉ khớp chữ số, nhưng ? khớp cả anhA.jpg và anhB.jpg\nmv anh?.jpg chon/",
+   "GIAI_THICH": "`[0-9]` (hoặc lớp POSIX `[[:digit:]]`) khớp đúng **một chữ số**, nên `anh[0-9].jpg` chỉ mở rộng thành `anh1.jpg anh2.jpg anh9.jpg`. Lỗi phổ biến là dùng `?` (khớp luôn `anhA.jpg`, `anhB.jpg`) hoặc `*` (khớp cả `anh.jpg` và `anh10.jpg`). Chạy thử bằng `echo` trước giúp thấy ngay sai sót trước khi `mv` chạm vào tệp."
+  },
+  {
+   "TEN_VI": "Tạo cây thư mục dự án LabFlow bằng ngoặc nhọn",
+   "TEN_EN": "Create the LabFlow directory tree with brace expansion",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Bạn cần khởi tạo khung thư mục cho đồ án nhóm **LabFlow** gồm hai dịch vụ `api` và `web`, mỗi dịch vụ đều có ba thư mục con `src`, `docs`, `tests`.\n\nDùng **một lệnh `mkdir -p`** kết hợp khai triển ngoặc nhọn (brace expansion) để tạo đủ 6 đường dẫn sau trong thư mục hiện tại:\n\n- `labflow/api/src`\n- `labflow/api/docs`\n- `labflow/api/tests`\n- `labflow/web/src`\n- `labflow/web/docs`\n- `labflow/web/tests`\n\nKhông tạo thêm thư mục thừa hoặc thư mục có ký tự `{` `}` trong tên.",
+   "DE_EN": "You need to scaffold the directory layout for the **LabFlow** group project with two services (`api` and `web`), each containing three subdirectories (`src`, `docs`, `tests`).\n\nUse **one `mkdir -p` command** with brace expansion to create all 6 paths inside the current directory:\n\n- `labflow/api/src`\n- `labflow/api/docs`\n- `labflow/api/tests`\n- `labflow/web/src`\n- `labflow/web/docs`\n- `labflow/web/tests`\n\nDo not create extra directories or directories containing literal `{` or `}` characters.",
+   "GOI_Y1": "Ngoặc nhọn `{a,b}` sinh ra chuỗi văn bản ngay cả khi thư mục chưa tồn tại trên đĩa, và bạn có thể ghép hai cặp ngoặc nhọn trong cùng một đường dẫn.",
+   "GOI_Y2": "Không đặt đường dẫn chứa `{...}` trong dấu nháy; thử xem trước bằng `echo labflow/{api,web}/{src,docs,tests}` trước khi chạy `mkdir -p`.",
+   "CHUAN_BI": ":",
+   "KIEM": "loi=0\nfor d in labflow/api/src labflow/api/docs labflow/api/tests labflow/web/src labflow/web/docs labflow/web/tests; do\n  if [ ! -d \"$d\" ]; then\n    echo \"Thiếu thư mục $d.\"\n    loi=1\n  fi\ndone\nif [ -d \"labflow\" ]; then\n  thua=$(find labflow -name '*{*' -o -name '*}*' | wc -l | tr -d ' ')\n  if [ \"$thua\" != \"0\" ]; then\n    echo \"Có thư mục chứa ký tự ngoặc nhọn nguyên văn do shell chưa khai triển.\"\n    loi=1\n  fi\n  tong=$(find labflow -mindepth 1 -type d | wc -l | tr -d ' ')\n  if [ \"$tong\" != \"8\" ]; then\n    echo \"Cây thư mục labflow/ phải có đúng 8 thư mục con (2 dịch vụ và 6 thư mục con), hiện có $tong.\"\n    loi=1\n  fi\nfi\nexit $loi",
+   "LOI_GIAI": "# Ngoặc nhọn sinh cả 6 tổ hợp đường dẫn trước khi mkdir -p chạy\nmkdir -p labflow/{api,web}/{src,docs,tests}",
+   "SAI": "# Lỗi hay gặp: bọc ngoặc nhọn trong dấu nháy kép làm tắt khai triển\nmkdir -p \"labflow/{api,web}/{src,docs,tests}\"",
+   "GIAI_THICH": "Khai triển ngoặc nhọn (brace expansion) chỉ tạo văn bản chứ không đọc đĩa, nên nó là công cụ phù hợp để **tạo** nhiều thư mục hoặc tệp mới. Nếu bọc `{...}` trong dấu nháy kép hoặc nháy đơn, shell sẽ không khai triển mà tạo thư mục có tên chứa đúng dấu `{` và `}`."
+  },
+  {
+   "TEN_VI": "Sao lưu tệp ẩn máy chủ web an toàn",
+   "TEN_EN": "Back up web server dotfiles safely",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Thư mục cấu hình máy chủ web hiện có các tệp ẩn `.env`, `.htaccess`, `.nginx-cache`, các tệp thường `index.html`, `style.css`, `README.md`, và một thư mục trống `sao-luu/`.\n\nHãy làm hai việc sau:\n\n1. Chép **chỉ các tệp ẩn** (tên bắt đầu bằng dấu `.`) vào thư mục `sao-luu/`, giữ nguyên tệp gốc ở thư mục hiện tại, không chép tệp thường và không đụng tới `.` hay `..`.\n2. Ghi danh sách tên các tệp hiện có trong `sao-luu/` vào `ket-qua.txt`, mỗi tên tệp một dòng (không gồm `.` và `..`).\n\nNhắc lại: thêm `> ket-qua.txt` vào cuối lệnh để ghi kết quả vào tệp (ví dụ `ls -A sao-luu > ket-qua.txt`).\n\nVí dụ định dạng của `ket-qua.txt`:\n\n```\n.env\n.htaccess\n.nginx-cache\n```",
+   "DE_EN": "The web server configuration directory contains dotfiles `.env`, `.htaccess`, `.nginx-cache`, regular files `index.html`, `style.css`, `README.md`, and an empty directory `sao-luu/`.\n\nComplete two steps:\n\n1. Copy **only the dotfiles** (names starting with `.`) into `sao-luu/`, keeping the original files in the current directory, without copying regular files and without touching `.` or `..`.\n2. Write the list of filenames now inside `sao-luu/` to `ket-qua.txt`, one filename per line (excluding `.` and `..`).\n\nReminder: append `> ket-qua.txt` to the end of your command to save its output to the file (for example, `ls -A sao-luu > ket-qua.txt`).\n\nExpected format of `ket-qua.txt`:\n\n```\n.env\n.htaccess\n.nginx-cache\n```",
+   "GOI_Y1": "Glob `*` mặc định bỏ qua tệp ẩn (dotfile). Còn `.*` trên bash cũ (như bash 3.2 trên Mac) lại khớp cả `.` và `..`.",
+   "GOI_Y2": "Dùng mẫu phủ định ký tự thứ hai `.[!.]*` để khớp mọi tệp ẩn an toàn trên cả Mac lẫn Linux, rồi dùng `ls -A sao-luu > ket-qua.txt`.",
+   "CHUAN_BI": "mkdir sao-luu\nprintf 'PORT=8080\\n' > .env\nprintf 'Options -Indexes\\n' > .htaccess\nprintf 'cache=on\\n' > .nginx-cache\nprintf '<h1>Home</h1>\\n' > index.html\nprintf 'body {}\\n' > style.css\nprintf '# Web\\n' > README.md",
+   "KIEM": "loi=0\nfor f in .env .htaccess .nginx-cache; do\n  if [ ! -f \"sao-luu/$f\" ]; then\n    echo \"Thiếu tệp ẩn $f trong thư mục sao-luu/.\"\n    loi=1\n  fi\n  if [ ! -f \"$f\" ]; then\n    echo \"Tệp gốc $f bị mất; cần chép chứ không di chuyển.\"\n    loi=1\n  fi\ndone\nfor f in index.html style.css README.md; do\n  if [ -e \"sao-luu/$f\" ]; then\n    echo \"Tệp thường $f không được phép có trong sao-luu/.\"\n    loi=1\n  fi\ndone\ndem=$(ls -A sao-luu 2>/dev/null | wc -l | tr -d ' ')\nif [ \"$dem\" != \"3\" ]; then\n  echo \"Thư mục sao-luu/ phải có đúng 3 tệp ẩn, hiện có $dem mục.\"\n  loi=1\nfi\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  loi=1\nelse\n  dong=$(wc -l < ket-qua.txt | tr -d ' ')\n  if [ \"$dong\" != \"3\" ]; then\n    echo \"Tệp ket-qua.txt phải có đúng 3 dòng, hiện có $dong dòng.\"\n    loi=1\n  fi\n  for f in .env .htaccess .nginx-cache; do\n    if ! grep -Fx -- \"$f\" ket-qua.txt >/dev/null 2>&1; then\n      echo \"Tệp ket-qua.txt thiếu dòng $f.\"\n      loi=1\n    fi\n  done\nfi\nexit $loi",
+   "LOI_GIAI": "# .[!.]* khớp các tệp bắt đầu bằng dấu chấm và tránh . cùng .. trên mọi phiên bản bash\ncp .[!.]* sao-luu/\n# ls -A liệt kê cả tệp ẩn nhưng bỏ qua . và ..\nls -A sao-luu > ket-qua.txt",
+   "SAI": "# Lỗi hay gặp: dùng *.* tưởng khớp mọi tệp, nhưng dấu chấm đầu bị glob bỏ qua nên chỉ chép nhầm tệp thường\ncp *.* sao-luu/\nls -A sao-luu > ket-qua.txt",
+   "GIAI_THICH": "Dấu chấm đứng đầu tên tệp phải được khớp tường minh, nên `*` và `*.*` đều bỏ qua tệp ẩn. Dùng `.[!.]*` bảo đảm khớp các tệp ẩn thực sự mà không dính `.` và `..` ngay cả trên bash 3.2 (macOS). Lệnh `ls -A` liệt kê đầy đủ tệp ẩn mà không kèm `.` và `..`, nên phù hợp để ghi danh sách vào `ket-qua.txt`."
+  },
+  {
+   "TEN_VI": "Dọn thư mục log đơn hàng bằng `extglob`",
+   "TEN_EN": "Clean order logs with `extglob`",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Thư mục xử lý log đơn hàng hiện có các tệp: `don-01.log`, `don-02.log`, `don-03.tmp`, `tam-1.bak`, `tam-2.bak`, `bao-cao.csv`, `tom-tat.md`, và tệp ẩn `.env`.\n\nHãy bật `extglob` (`shopt -s extglob`), rồi dùng mẫu phủ định `!(...)` với `rm` để xoá toàn bộ các tệp thường **ngoại trừ** tệp `.csv` và `.md`. Tệp ẩn `.env` phải còn nguyên.\n\nLưu ý: bật `shopt -s extglob` ở một dòng riêng trước khi chạy lệnh có `!(...)`, và nên kiểm tra trước bằng `echo`.",
+   "DE_EN": "The order-log directory currently contains `don-01.log`, `don-02.log`, `don-03.tmp`, `tam-1.bak`, `tam-2.bak`, `bao-cao.csv`, `tom-tat.md`, and the dotfile `.env`.\n\nEnable `extglob` (`shopt -s extglob`), then use a negated pattern `!(...)` with `rm` to delete all regular files **except** `.csv` and `.md` files. Keep the dotfile `.env` intact.\n\nNote: run `shopt -s extglob` on an earlier line before using `!(...)`, and preview with `echo` before running `rm`.",
+   "GOI_Y1": "Trong `extglob`, các lựa chọn bên trong `!(...)` được ngăn cách bằng dấu `|`.",
+   "GOI_Y2": "Chạy `shopt -s extglob` ở dòng đầu, rồi dòng tiếp theo kiểm tra bằng `echo !(*.csv|*.md)` trước khi đổi `echo` thành `rm`.",
+   "CHUAN_BI": "touch don-01.log don-02.log don-03.tmp tam-1.bak tam-2.bak bao-cao.csv tom-tat.md .env",
+   "KIEM": "loi=0\nfor f in bao-cao.csv tom-tat.md .env; do\n  if [ ! -f \"$f\" ]; then\n    echo \"Tệp $f cần giữ lại nhưng đã bị xoá.\"\n    loi=1\n  fi\ndone\nfor f in don-01.log don-02.log don-03.tmp tam-1.bak tam-2.bak; do\n  if [ -e \"$f\" ]; then\n    echo \"Tệp rác $f vẫn chưa được xoá.\"\n    loi=1\n  fi\ndone\nexit $loi",
+   "LOI_GIAI": "# Bật extglob ở một dòng riêng để bash hiểu cú pháp !(...) ở dòng kế tiếp\nshopt -s extglob\n# Xoá mọi tệp thường trừ .csv và .md; .env tự động được giữ lại vì dotglob đang tắt\nrm !(*.csv|*.md)",
+   "SAI": "# Lỗi hay gặp: quên ghép thêm *.md vào danh sách loại trừ nên xoá mất tom-tat.md\nshopt -s extglob\nrm !(*.csv)",
+   "GIAI_THICH": "`shopt -s extglob` phải chạy trên dòng trước vì bash phân tích cú pháp cả dòng trước khi thực thi. Mẫu `!(*.csv|*.md)` khớp mọi tệp thường không kết thúc bằng `.csv` hoặc `.md`, đồng thời vẫn bỏ qua tệp ẩn `.env` chừng nào `dotglob` chưa bật. Lỗi hay gặp là viết chung `shopt -s extglob; rm !(...)` trên cùng một dòng (gây lỗi cú pháp) hoặc quên một đuôi tệp trong dấu ngoặc."
+  },
+  {
+   "TEN_VI": "Liệt kê tệp `.ts` nhiều tầng trong LabFlow bằng `globstar`",
+   "TEN_EN": "List nested `.ts` files in LabFlow with `globstar`",
+   "KHO": "MEDIUM",
+   "MAC": "khong",
+   "DE_VI": "Mã nguồn dự án **LabFlow** có các tệp nằm rải ở nhiều tầng thư mục: `src/index.ts`, `src/api/user.ts`, `src/api/v2/admin.ts`, `src/lib/db.ts`, `src/lib/README.md`, và `docs/mau.ts`.\n\nHãy bật tuỳ chọn `globstar` (`shopt -s globstar`), rồi ghi danh sách đường dẫn tương đối của **tất cả tệp `.ts` nằm bên trong `src/`** (ở mọi độ sâu) vào tệp `ket-qua.txt`, mỗi đường dẫn một dòng. Không tính `docs/mau.ts` và không tính `src/lib/README.md`.\n\nNhắc lại: thêm `> ket-qua.txt` vào cuối lệnh để ghi kết quả vào tệp (ví dụ `ls src/**/*.ts > ket-qua.txt`).\n\nVí dụ định dạng của `ket-qua.txt`:\n\n```\nsrc/api/user.ts\nsrc/api/v2/admin.ts\nsrc/index.ts\nsrc/lib/db.ts\n```",
+   "DE_EN": "The **LabFlow** source tree contains files across multiple directory levels: `src/index.ts`, `src/api/user.ts`, `src/api/v2/admin.ts`, `src/lib/db.ts`, `src/lib/README.md`, and `docs/mau.ts`.\n\nEnable the `globstar` option (`shopt -s globstar`), then write the relative paths of **all `.ts` files under `src/`** (at any depth) to `ket-qua.txt`, one path per line. Exclude `docs/mau.ts` and `src/lib/README.md`.\n\nReminder: append `> ket-qua.txt` to the end of your command to save its output to the file (for example, `ls src/**/*.ts > ket-qua.txt`).\n\nExpected format of `ket-qua.txt`:\n\n```\nsrc/api/user.ts\nsrc/api/v2/admin.ts\nsrc/index.ts\nsrc/lib/db.ts\n```",
+   "GOI_Y1": "Khi chưa bật `globstar`, dấu `**` âm thầm hoạt động giống hệt một dấu `*` nên chỉ khớp đúng một tầng thư mục con.",
+   "GOI_Y2": "Chạy `shopt -s globstar` trước, sau đó dùng `ls src/**/*.ts > ket-qua.txt` (dùng `ls` thay vì `echo` để mỗi đường dẫn nằm trên một dòng riêng).",
+   "CHUAN_BI": "mkdir -p src/api/v2 src/lib docs\ntouch src/index.ts src/api/user.ts src/api/v2/admin.ts src/lib/db.ts src/lib/README.md docs/mau.ts",
+   "KIEM": "loi=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\ndong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$dong\" != \"4\" ]; then\n  echo \"Tệp ket-qua.txt phải có đúng 4 dòng, hiện có $dong dòng.\"\n  loi=1\nfi\nfor f in src/index.ts src/api/user.ts src/api/v2/admin.ts src/lib/db.ts; do\n  if ! grep -Fx -- \"$f\" ket-qua.txt >/dev/null 2>&1; then\n    echo \"Thiếu đường dẫn $f trong ket-qua.txt.\"\n    loi=1\n  fi\ndone\nif grep -Fx -- \"docs/mau.ts\" ket-qua.txt >/dev/null 2>&1; then\n  echo \"Không được đưa docs/mau.ts vào ket-qua.txt.\"\n  loi=1\nfi\nif grep -Fx -- \"src/lib/README.md\" ket-qua.txt >/dev/null 2>&1; then\n  echo \"Không được đưa src/lib/README.md vào ket-qua.txt.\"\n  loi=1\nfi\nexit $loi",
+   "LOI_GIAI": "# Bật globstar để ** khớp 0 hoặc nhiều tầng thư mục con (có từ bash 4.0)\nshopt -s globstar\n# Khi chuyển hướng ra tệp, ls in mỗi đường dẫn khớp trên một dòng\nls src/**/*.ts > ket-qua.txt",
+   "SAI": "# Lỗi hay gặp: quên bật shopt -s globstar nên ** chỉ khớp đúng một tầng (bỏ sót src/index.ts và src/api/v2/admin.ts)\nls src/**/*.ts > ket-qua.txt",
+   "GIAI_THICH": "Trong bash 4+ (Linux), `globstar` mặc định đang tắt. Khi quên `shopt -s globstar`, `src/**/*.ts` không báo lỗi mà lặng lẽ chỉ khớp `src/api/user.ts` và `src/lib/db.ts`, bỏ sót cả tệp ngay trong `src/` lẫn tệp ở tầng sâu `src/api/v2/`. Lưu ý bash 3.2 mặc định trên macOS không có `globstar`."
+  },
+  {
+   "TEN_VI": "Xử lý sự cố dọn log đơn hàng trên máy chủ",
+   "TEN_EN": "Handle an order-log cleanup incident on the server",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Máy chủ web xử lý đơn hàng vừa xoay vòng log trong thư mục hiện tại và để lại một số tệp lỗi:\n\n- 120 tệp log: `order-1.log` đến `order-120.log`.\n- Hai tệp tạm lỗi: `-bad.tmp` (tên bắt đầu bằng dấu gạch ngang `-`) và `nhap tam.tmp` (tên có dấu cách).\n- Hai tệp quan trọng phải giữ nguyên: `.env` và `README.md`.\n\nHãy chạy chuỗi lệnh phù hợp (nên thử với `echo` trước các lệnh di chuyển/xoá) để hoàn thành đủ các yêu cầu sau:\n\n1. Tạo thư mục `luu-tru/cu`.\n2. Chuyển đúng 99 tệp log cũ từ `order-1.log` đến `order-99.log` (1 chữ số và 2 chữ số) vào `luu-tru/cu/`. Giữ lại `order-100.log` đến `order-120.log` ở thư mục hiện tại.\n3. Xoá sạch toàn bộ các tệp `.tmp` (`-bad.tmp` và `nhap tam.tmp`) một cách an toàn.\n4. Giữ nguyên `.env` và `README.md` ở thư mục hiện tại.",
+   "DE_EN": "The order-processing web server just rotated logs in the current directory and left behind a couple of problematic temp files:\n\n- 120 log files: `order-1.log` through `order-120.log`.\n- Two stray temp files: `-bad.tmp` (starts with a leading dash `-`) and `nhap tam.tmp` (contains a space).\n- Two important files that must stay untouched: `.env` and `README.md`.\n\nRun a sequence of commands (previewing with `echo` before moving or deleting) to meet every requirement:\n\n1. Create the directory `luu-tru/cu`.\n2. Move only the 99 older logs from `order-1.log` through `order-99.log` (1-digit and 2-digit numbers) into `luu-tru/cu/`. Keep `order-100.log` through `order-120.log` in the current directory.\n3. Safely delete all `.tmp` files (`-bad.tmp` and `nhap tam.tmp`).\n4. Leave `.env` and `README.md` untouched in the current directory.",
+   "GOI_Y1": "Đừng dùng `order-[0-9]*.log` vì dấu `*` sẽ gom luôn các số 3 chữ số (100–120). Hãy tách riêng mẫu cho 1 chữ số và 2 chữ số.",
+   "GOI_Y2": "Với tệp bắt đầu bằng dấu `-`, dùng tiền tố `./` (`rm ./*.tmp`) hoặc dấu kết thúc tuỳ chọn `--` (`rm -- *.tmp`) để `rm` không hiểu nhầm `-bad.tmp` là cờ tuỳ chọn.",
+   "CHUAN_BI": "touch order-{1..120}.log\ntouch ./-bad.tmp\ntouch \"nhap tam.tmp\"\nprintf 'DB_HOST=localhost\\n' > .env\nprintf '# Order Service\\n' > README.md",
+   "KIEM": "loi=0\nif [ ! -d luu-tru/cu ]; then\n  echo \"Chưa tạo thư mục luu-tru/cu.\"\n  loi=1\nfi\nthieu_cu=0\nfor i in {1..99}; do\n  if [ ! -f \"luu-tru/cu/order-$i.log\" ]; then\n    thieu_cu=1\n  fi\ndone\nif [ \"$thieu_cu\" = \"1\" ]; then\n  echo \"Thư mục luu-tru/cu/ chưa có đủ các tệp từ order-1.log đến order-99.log.\"\n  loi=1\nfi\ncon_cu=0\nfor i in {1..99}; do\n  if [ -e \"order-$i.log\" ]; then\n    con_cu=1\n  fi\ndone\nif [ \"$con_cu\" = \"1\" ]; then\n  echo \"Một số tệp log cũ (order-1.log đến order-99.log) vẫn còn ở thư mục hiện tại.\"\n  loi=1\nfi\nsai_cu=0\nfor i in {100..120}; do\n  if [ -e \"luu-tru/cu/order-$i.log\" ]; then\n    sai_cu=1\n  fi\ndone\nif [ \"$sai_cu\" = \"1\" ]; then\n  echo \"Thư mục luu-tru/cu/ chứa nhầm tệp log từ 100 trở đi.\"\n  loi=1\nfi\nthieu_moi=0\nfor i in {100..120}; do\n  if [ ! -f \"order-$i.log\" ]; then\n    thieu_moi=1\n  fi\ndone\nif [ \"$thieu_moi\" = \"1\" ]; then\n  echo \"Thư mục hiện tại thiếu tệp log mới (order-100.log đến order-120.log).\"\n  loi=1\nfi\nif [ -e ./-bad.tmp ] || [ -e \"nhap tam.tmp\" ]; then\n  echo \"Vẫn còn tệp tạm .tmp chưa được xoá sạch.\"\n  loi=1\nfi\nfor f in .env README.md; do\n  if [ ! -f \"$f\" ]; then\n    echo \"Tệp quan trọng $f đã bị di chuyển hoặc xoá mất.\"\n    loi=1\n  fi\ndone\ndem_cu=$(ls -A luu-tru/cu 2>/dev/null | wc -l | tr -d ' ')\nif [ -d luu-tru/cu ] && [ \"$dem_cu\" != \"99\" ]; then\n  echo \"Thư mục luu-tru/cu/ phải có đúng 99 tệp, hiện có $dem_cu tệp.\"\n  loi=1\nfi\nexit $loi",
+   "LOI_GIAI": "# Tạo cây thư mục đích\nmkdir -p luu-tru/cu\n# Khớp đúng log 1 chữ số và 2 chữ số (1-99), giữ lại 100-120\nmv order-[0-9].log order-[0-9][0-9].log luu-tru/cu/\n# Tiền tố ./ chặn việc -bad.tmp bị đọc thành cờ của rm; glob giữ nguyên tên có dấu cách\nrm ./*.tmp",
+   "SAI": "mkdir -p luu-tru/cu\n# Lỗi hay gặp: [0-9]* khớp cả số 3 chữ số nên chuyển luôn order-100.log đến order-120.log\nmv order-[0-9]*.log luu-tru/cu/\nrm ./*.tmp",
+   "GIAI_THICH": "Dùng hai mẫu `order-[0-9].log` và `order-[0-9][0-9].log` chọn chính xác các số từ 1 đến 99 mà không chạm 100–120 (trong khi `order-[0-9]*.log` sẽ gom sạch cả 120 tệp). Với tệp bắt đầu bằng `-`, chạy `rm *.tmp` sẽ làm `rm` nhận `-bad.tmp` như một tuỳ chọn và báo lỗi; thêm tiền tố `./` (`rm ./*.tmp`) hoặc `--` (`rm -- *.tmp`) giải quyết triệt để và đồng thời xử lý an toàn tên có dấu cách `nhap tam.tmp`."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Đoạn lệnh sau (chạy trong thư mục trống) sẽ in ra gì?",
+   "HOI_EN": "What will the following commands print when run in an empty directory?",
+   "LENH": "touch log2.txt log10.txt logA.txt\necho log*.txt\necho log?.txt\necho log[0-9].txt",
+   "SAI1": "log2.txt log10.txt logA.txt\nlog2.txt logA.txt\nlog2.txt",
+   "SAI2": "log10.txt log2.txt logA.txt\nlog2.txt\nlog2.txt log10.txt",
+   "SAI3": "log10.txt log2.txt logA.txt\nlog10.txt log2.txt logA.txt\nlog2.txt",
+   "GIAI_THICH": "Shell sắp xếp kết quả glob theo thứ tự từ điển (lexicographic), không phải giá trị số, nên `log10.txt` đứng trước `log2.txt` (ký tự `1` đứng trước `2`). Ở dòng thứ hai, `?` khớp đúng một ký tự bất kỳ nên chọn `log2.txt` và `logA.txt` (bỏ `log10.txt` vì có hai ký tự `10`). Ở dòng thứ ba, `[0-9]` chỉ khớp đúng một chữ số nên chỉ còn `log2.txt`.",
+   "DUNG": "log10.txt log2.txt logA.txt\nlog2.txt logA.txt\nlog2.txt"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau chạy trong một thư mục hoàn toàn trống bằng bash sẽ in ra gì?",
+   "HOI_EN": "What will the following commands print when run in a completely empty directory in bash?",
+   "LENH": "echo {a,b}.txt\necho *.txt\nshopt -s nullglob\necho \"sau:\" *.txt",
+   "SAI1": "{a,b}.txt\n*.txt\nsau:",
+   "SAI2": "a.txt b.txt\n\nsau:",
+   "SAI3": "a.txt b.txt\na.txt b.txt\nsau: a.txt b.txt",
+   "GIAI_THICH": "Ngoặc nhọn `{a,b}.txt` là phép sinh chuỗi thuần tuý, không đọc đĩa và cũng không tạo tệp, nên dòng đầu in `a.txt b.txt`. Dòng thứ hai dùng glob `*.txt` trong thư mục trống: mặc định trong bash, glob không khớp gì sẽ được giữ nguyên văn thành `*.txt`. Sau khi bật `shopt -s nullglob`, `*.txt` không khớp gì sẽ biến mất hẳn (0 tham số), nên dòng cuối chỉ in `sau:`.",
+   "DUNG": "a.txt b.txt\n*.txt\nsau:"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau (chạy trong thư mục trống) sẽ in ra gì?",
+   "HOI_EN": "What will the following commands print when run in an empty directory?",
+   "LENH": "touch .env ghi.log web.log\necho *\necho \"*.log\"\nshopt -s dotglob\necho *",
+   "SAI1": "ghi.log web.log\nghi.log web.log\n.env ghi.log web.log",
+   "SAI2": ".env ghi.log web.log\n*.log\n.env ghi.log web.log",
+   "SAI3": "ghi.log web.log\n*.log\n. .. .env ghi.log web.log",
+   "GIAI_THICH": "Mặc định `*` bỏ qua tệp ẩn `.env`, nên dòng đầu chỉ in `ghi.log web.log`. Ở dòng thứ hai, dấu nháy kép ngăn shell khai triển glob (khác với biến), nên `echo` nhận nguyên chuỗi `*.log`. Sau khi bật `shopt -s dotglob`, `*` bao gồm thêm tệp ẩn `.env` nhưng không bao giờ gồm `.` và `..`, nên dòng cuối in `.env ghi.log web.log`.",
+   "DUNG": "ghi.log web.log\n*.log\n.env ghi.log web.log"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau (chạy trong thư mục trống) so sánh glob và regex sẽ in ra gì?",
+   "HOI_EN": "What will the following commands (comparing a glob and a regex) print in an empty directory?",
+   "LENH": "touch app.log catalog.txt\necho *.log\nls | grep '.log'",
+   "SAI1": "app.log\napp.log",
+   "SAI2": "app.log catalog.txt\napp.log\ncatalog.txt",
+   "SAI3": "app.log",
+   "GIAI_THICH": "Trong glob `*.log`, dấu `.` là dấu chấm thật và mẫu tự động neo cả tên tệp, nên `echo *.log` chỉ khớp `app.log`. Ngược lại, `grep '.log'` dùng biểu thức chính quy (regex): dấu `.` có nghĩa là một ký tự bất kỳ và không tự neo đầu/cuối, nên `.log` khớp cả `.log` trong `app.log` lẫn `alog` bên trong `catalog.txt`.",
+   "DUNG": "app.log\napp.log\ncatalog.txt"
+  }
+ ],
+ "slug": "lnx-2-2-glob-ky-tu-dai-dien",
+ "loi": []
+}

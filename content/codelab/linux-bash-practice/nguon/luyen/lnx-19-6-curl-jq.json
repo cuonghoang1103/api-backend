@@ -1,0 +1,73 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Lọc đơn chờ giao từ một cục JSON dài",
+   "TEN_EN": "Pick pending deliveries out of a JSON blob",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Anh giao hàng đang đứng ở cửa, hỏi hôm nay lấy những đơn nào. An đã gọi API và lưu câu trả lời vào `don-hang.json`, nhưng nó là một dòng dài không ai đọc nổi.\n\nGhi vào `can-giao.txt` mã (`ma`) của những đơn có `trang_thai` là `cho_giao`, mỗi dòng một mã, **không có dấu ngoặc kép**, giữ đúng thứ tự trong tệp:\n```text\nDH-0001\nDH-0002\n```",
+   "DE_EN": "The courier is at the door asking which orders to take today. An called the API and saved the answer to `don-hang.json`, but it is one long unreadable line.\n\nWrite to `can-giao.txt` the id (`ma`) of every order whose `trang_thai` is `cho_giao`, one per line, **without quotes**, in the same order as the file:\n```text\nDH-0001\nDH-0002\n```",
+   "GOI_Y1": "Nhìn hình dạng dữ liệu trước bằng `jq . don-hang.json | head -20`. Danh sách đơn nằm trong mục `don`.",
+   "GOI_Y2": "`.don[]` lấy từng đơn, `select(.trang_thai == \"cho_giao\")` giữ đơn khớp, `.ma` lấy mã. Cờ `-r` bỏ dấu ngoặc kép.",
+   "CHUAN_BI": "printf '%s' '{\"trang\":1,\"don\":[{\"ma\":\"DH-1041\",\"khach\":\"may\",\"trang_thai\":\"cho_giao\",\"tong\":180000},{\"ma\":\"DH-1042\",\"khach\":\"an\",\"trang_thai\":\"da_huy\",\"tong\":90000,\"ghi_chu\":\"khach doi y, truoc do la cho_giao\"},{\"ma\":\"DH-1043\",\"khach\":\"quan nho\",\"trang_thai\":\"da_giao\",\"tong\":250000},{\"ma\":\"DH-1039\",\"khach\":\"bep nha may\",\"trang_thai\":\"cho_giao\",\"tong\":75000},{\"ma\":\"DH-1044\",\"khach\":\"an\",\"trang_thai\":\"cho_giao_lai\",\"tong\":120000},{\"ma\":\"DH-1045\",\"khach\":\"tiem hoa\",\"trang_thai\":\"cho_giao\",\"tong\":310000}]}' > don-hang.json",
+   "KIEM": "if [ ! -s can-giao.txt ]; then echo \"Chưa có tệp can-giao.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < can-giao.txt)\nif printf '%s\\n' \"$co\" | grep -q '\"'; then echo \"Mã còn dính dấu ngoặc kép. jq có một cờ để in chữ trần.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q 'DH-1042'; then echo \"Có đơn đã huỷ lọt vào. Chữ cho_giao trong ghi chú không phải là trạng thái.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q 'DH-1044'; then echo \"Có đơn cho_giao_lai lọt vào. Trạng thái phải bằng đúng cho_giao.\"; exit 1; fi\nfor m in DH-1041 DH-1039 DH-1045; do if ! printf '%s\\n' \"$co\" | grep -qx \"$m\"; then echo \"Còn thiếu ít nhất một đơn đang chờ giao, hoặc dòng có thêm chữ khác ngoài mã.\"; exit 1; fi; done\nif [ \"$(printf '%s\\n' \"$co\" | wc -l | tr -d ' ')\" != 3 ]; then echo \"can-giao.txt có dòng thừa. Chỉ giữ đơn có trạng thái cho_giao.\"; exit 1; fi\nif [ \"$co\" != 'DH-1041\nDH-1039\nDH-1045' ]; then echo \"Đủ đơn rồi, nhưng thứ tự khác với trong tệp.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# select so đúng một mục nên không nhầm với chữ trong ghi chú\njq -r '.don[] | select(.trang_thai == \"cho_giao\") | .ma' don-hang.json > can-giao.txt",
+   "SAI": "# Tách dòng rồi grep chữ, nên vớ cả ghi chú và cho_giao_lai\ntr '{' '\\n' < don-hang.json | grep cho_giao | sed 's/\"ma\":\"\\([^\"]*\\)\".*/\\1/' > can-giao.txt",
+   "GIAI_THICH": "`grep` chỉ thấy chữ, còn `jq` hiểu chữ đó nằm ở mục nào. Vì vậy đơn đã huỷ có ghi chú \"cho_giao\" không lọt vào danh sách. Khi làm việc thật, bạn nối thẳng: `curl -s <địa chỉ> | jq -r '...'`."
+  },
+  {
+   "TEN_VI": "Tạo JSON từ tên quán có dấu ngoặc kép",
+   "TEN_EN": "Build JSON from a shop name that contains quotes",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Khách tên `Quán \"Ba Cô\"` đặt hàng thì API báo lỗi 400. An xem lại thì thấy `tao-don.sh` ghép chuỗi bằng tay, nên dấu ngoặc kép trong tên làm JSON vỡ. Khách vẫn đang chờ đặt.\n\nViết lại `tao-don.sh`. Script nhận hai thứ: tên khách và số lượng, rồi in ra JSON:\n```bash\nbash tao-don.sh 'Quán \"Ba Cô\"' 3\n```\nJSON phải có đúng hai mục: `khach` là **chữ**, `so_luong` là **số**. Tên có thể chứa dấu ngoặc kép, dấu cách, dấu `\\` hay ký hiệu `$`, và phải được giữ nguyên.\n\nNếu số lượng không phải số nguyên dương, script không in JSON nào ra, báo lỗi ra stderr và thoát với mã `2`.",
+   "DE_EN": "A customer called `Quán \"Ba Cô\"` orders and the API answers 400. An finds that `tao-don.sh` glues the text together by hand, so the quotes in the name break the JSON. The customer is still waiting.\n\nRewrite `tao-don.sh`. It takes a customer name and a quantity, then prints JSON:\n```bash\nbash tao-don.sh 'Quán \"Ba Cô\"' 3\n```\nThe JSON has exactly two fields: `khach` is **text**, `so_luong` is a **number**. Names may contain quotes, spaces, `\\` or `$`, and must be kept as they are.\n\nIf the quantity is not a positive whole number, the script prints no JSON, writes an error to stderr, and exits with code `2`.",
+   "GOI_Y1": "Để `jq` tự lo dấu ngoặc: `jq -n --arg ten \"giá trị\" '{khach: $ten}'`. Cờ `-n` nghĩa là không đọc đầu vào.",
+   "GOI_Y2": "`--arg` luôn tạo ra chữ, `--argjson` giữ kiểu số. Kiểm số lượng trước bằng `case \"$2\" in ''|*[!0-9]*|0*) ... exit 2 ;; esac`.",
+   "CHUAN_BI": "cat > tao-don.sh <<'EOF'\n#!/usr/bin/env bash\n# dung: bash tao-don.sh <ten khach> <so luong>\necho \"{\\\"khach\\\": \\\"$1\\\", \\\"so_luong\\\": \\\"$2\\\"}\"\nEOF",
+   "KIEM": "if [ ! -s tao-don.sh ]; then echo \"Không thấy tao-don.sh, hoặc tệp đang trống.\"; exit 1; fi\nthu() {\n  ra=$(bash tao-don.sh \"$1\" \"$2\" 2>/dev/null); ma=$?\n  if [ $ma != 0 ]; then echo \"Với tên [$1] và số lượng $2, script thoát mã $ma thay vì 0.\"; exit 1; fi\n  if ! printf '%s' \"$ra\" | jq -e . > /dev/null 2>&1; then echo \"Với tên [$1], script in ra thứ không phải JSON đúng cú pháp.\"; exit 1; fi\n  if [ \"$(printf '%s' \"$ra\" | jq -r '.khach')\" != \"$1\" ]; then echo \"Tên [$1] không còn nguyên vẹn trong mục khach.\"; exit 1; fi\n  if [ \"$(printf '%s' \"$ra\" | jq -r '.so_luong | type')\" != number ]; then echo \"so_luong phải là số, không phải chữ nằm trong ngoặc kép.\"; exit 1; fi\n  if [ \"$(printf '%s' \"$ra\" | jq -r '.so_luong')\" != \"$2\" ]; then echo \"so_luong không khớp với số đã đưa vào.\"; exit 1; fi\n  if [ \"$(printf '%s' \"$ra\" | jq -c 'keys')\" != '[\"khach\",\"so_luong\"]' ]; then echo \"JSON cần đúng hai mục khach và so_luong.\"; exit 1; fi\n}\nthu 'Tiem hoa' 2\nthu 'Quán \"Ba Cô\"' 3\nthu 'Bep $HOA \\ngon' 12\nfor sai in 0 -1 hai 2.5 ''; do\n  ra=$(bash tao-don.sh 'Tiem hoa' \"$sai\" 2>/dev/null); ma=$?\n  if [ $ma != 2 ]; then echo \"Số lượng [$sai] không hợp lệ, script cần thoát mã 2 nhưng lại thoát mã $ma.\"; exit 1; fi\n  if [ -n \"$ra\" ]; then echo \"Số lượng [$sai] không hợp lệ mà script vẫn in ra stdout. Câu báo lỗi cần đi ra stderr.\"; exit 1; fi\ndone\nexit 0",
+   "LOI_GIAI": "# --arg để jq tự đặt dấu \\ trước ngoặc kép, --argjson giữ kiểu số\ncat > tao-don.sh <<'EOF'\n#!/usr/bin/env bash\n# dung: bash tao-don.sh <ten khach> <so luong>\ncase \"${2:-}\" in\n  ''|*[!0-9]*|0*) echo \"So luong phai la so nguyen duong\" >&2; exit 2 ;;\nesac\njq -n --arg khach \"$1\" --argjson sl \"$2\" '{khach: $khach, so_luong: $sl}'\nEOF",
+   "SAI": "# Có dùng jq nhưng dùng --arg cho cả số, nên so_luong thành chữ\ncat > tao-don.sh <<'EOF'\n#!/usr/bin/env bash\ncase \"${2:-}\" in ''|*[!0-9]*|0*) echo \"So luong sai\" >&2; exit 2 ;; esac\njq -n --arg khach \"$1\" --arg sl \"$2\" '{khach: $khach, so_luong: $sl}'\nEOF",
+   "GIAI_THICH": "Ghép JSON bằng tay chạy ngon cho tới ngày gặp cái tên có dấu ngoặc kép. `jq -n --arg` nhận giá trị nguyên vẹn rồi tự thêm dấu `\\` ở chỗ cần. Khi gửi đi, bạn nối luôn: `bash tao-don.sh ... | curl --json @- <địa chỉ>`."
+  },
+  {
+   "TEN_VI": "Một thư mục câu trả lời, câu nào là lỗi?",
+   "TEN_EN": "A folder of replies: which ones failed?",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Đêm qua một đoạn mã gọi API nhiều lần bằng `curl -s -w '\\n%{http_code}\\n'` và lưu mỗi câu trả lời vào một tệp trong `tra-loi/`. Trong mỗi tệp, **dòng cuối là mã HTTP**, phần phía trên là nội dung. Sáng nay May cần bảng lỗi để họp lúc 9 giờ.\n\nViết `bai.sh` nhận một thư mục, in ra mỗi câu trả lời lỗi (mã từ `400` trở lên) một dòng, sắp theo tên tệp, ba cột cách nhau bằng dấu `|`:\n```text\n04-don.txt|404|Khong tim thay don\n```\n- Cột 3 là mục `loi` trong JSON. Nếu nội dung không phải JSON, hoặc không có mục `loi`, ghi `khong ro`.\n- Câu trả lời dưới `400` thì bỏ qua, dù trong nội dung có chữ `loi`.\n- Có ít nhất một lỗi: thoát mã `1`. Không có lỗi nào: không in gì, thoát mã `0`.\n\nMáy chấm chạy `bash bai.sh tra-loi` và thử thêm một thư mục khác.",
+   "DE_EN": "Last night a script called an API many times with `curl -s -w '\\n%{http_code}\\n'` and saved each reply as a file in `tra-loi/`. In every file the **last line is the HTTP code**, and everything above it is the body. May needs the error table for a 9 o'clock meeting.\n\nWrite `bai.sh` that takes a folder and prints one line per failed reply (code `400` or higher), sorted by file name, with three columns separated by `|`:\n```text\n04-don.txt|404|Khong tim thay don\n```\n- Column 3 is the `loi` field of the JSON. If the body is not JSON, or has no `loi` field, write `khong ro`.\n- Skip replies below `400`, even if the body contains the word `loi`.\n- At least one failure: exit with code `1`. No failures: print nothing and exit with `0`.\n\nThe checker runs `bash bai.sh tra-loi` and also tries another folder.",
+   "GOI_Y1": "Mã HTTP là `tail -n 1 \"$f\"`. Phần nội dung là mọi dòng trừ dòng cuối: `sed '$d' \"$f\"`, chạy được trên cả Mac lẫn Linux.",
+   "GOI_Y2": "`jq -r '.loi // empty' 2>/dev/null` in mục `loi`, và không in gì khi thiếu. Nếu biến nhận được rỗng thì thay bằng `khong ro`: `${chu:-khong ro}`. Với JSON là danh sách, `.loi` sẽ báo lỗi, và `2>/dev/null` che câu đó đi.",
+   "CHUAN_BI": "mkdir -p tra-loi\nprintf '{\"don\":[{\"ma\":\"DH-1\"}]}\\n200\\n' > tra-loi/01-danh-sach.txt\nprintf '{\"ket_qua\":\"xong\",\"loi\":null}\\n201\\n' > tra-loi/02-tao-don.txt\nprintf '{\\n  \"loi\": \"So luong phai lon hon 0\",\\n  \"ma\": \"SO_LUONG\"\\n}\\n400\\n' > tra-loi/03-tao-don.txt\nprintf '{\"loi\":\"Khong tim thay don\"}\\n404\\n' > tra-loi/04-don.txt\nprintf '<html><body><h1>502 Bad Gateway</h1></body></html>\\n502\\n' > tra-loi/05-bao-cao.txt\nprintf '{\"loi\":\"canh bao: hang sap het\"}\\n200\\n' > tra-loi/06-kho.txt\nprintf '\\n500\\n' > tra-loi/07-thanh-toan.txt",
+   "KIEM": "if [ ! -s bai.sh ]; then echo \"Chưa có tệp bai.sh, hoặc tệp đang trống.\"; exit 1; fi\nso() { # $1 thu muc, $2 mong, $3 ma mong, $4 ten bo thu\n  ra=$(bash bai.sh \"$1\" 2>/dev/null); ma=$?\n  if [ \"$ra\" != \"$2\" ]; then\n    echo \"$4: kết quả chưa đúng. Dòng lệch đầu tiên của bạn:\"\n    n=1; while [ $n -le 9 ]; do a=$(printf '%s\\n' \"$ra\" | sed -n \"${n}p\"); b=$(printf '%s\\n' \"$2\" | sed -n \"${n}p\"); if [ \"$a\" != \"$b\" ]; then echo \"  dòng $n: [${a:-không có gì}]\"; break; fi; n=$((n + 1)); done\n    exit 1\n  fi\n  if [ \"$ma\" != \"$3\" ]; then echo \"$4: chữ in ra đúng rồi, nhưng mã thoát là $ma, cần $3.\"; exit 1; fi\n}\nso tra-loi '03-tao-don.txt|400|So luong phai lon hon 0\n04-don.txt|404|Khong tim thay don\n05-bao-cao.txt|502|khong ro\n07-thanh-toan.txt|500|khong ro' 1 \"Thư mục tra-loi\"\ntrap 'rm -f \".kiem tam/a b.txt\" \".kiem tam/c d.txt\" \".kiem tam/b.txt\"; rmdir \".kiem tam\" 2>/dev/null' EXIT\nmkdir -p \".kiem tam\" || exit 1\nprintf '{\"ok\":true}\\n204\\n' > \".kiem tam/a b.txt\"\nso \".kiem tam\" \"\" 0 \"Thư mục khác, không có lỗi nào\"\nprintf '[1,2]\\n503\\n' > \".kiem tam/c d.txt\"\nprintf '{\"loi\":\"Het han | dang nhap lai\"}\\n401\\n' > \".kiem tam/b.txt\"\nso \".kiem tam\" 'b.txt|401|Het han | dang nhap lai\nc d.txt|503|khong ro' 1 \"Thư mục khác, tên có dấu cách\"\nexit 0",
+   "LOI_GIAI": "# Tách mã ở dòng cuối khỏi nội dung, rồi mới hỏi jq\ncat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nco_loi=0\nfor f in \"$1\"/*.txt; do\n  [ -f \"$f\" ] || continue\n  ma=$(tail -n 1 \"$f\")\n  if [ \"$ma\" -lt 400 ]; then continue; fi\n  chu=$(sed '$d' \"$f\" | jq -r '.loi // empty' 2>/dev/null)\n  echo \"$(basename \"$f\")|$ma|${chu:-khong ro}\"\n  co_loi=1\ndone\nexit $co_loi\nEOF",
+   "SAI": "# Coi có mục loi là lỗi, bỏ qua mã HTTP\ncat > bai.sh <<'EOF'\nfor f in \"$1\"/*.txt; do\n  chu=$(sed '$d' \"$f\" | jq -r '.loi // empty' 2>/dev/null)\n  if [ -n \"$chu\" ]; then echo \"$(basename \"$f\")|$(tail -n 1 \"$f\")|$chu\"; fi\ndone\nEOF",
+   "GIAI_THICH": "Mã HTTP mới là câu trả lời \"được hay không\", nội dung chỉ giải thích thêm. Khi lỗi `502`, câu trả lời thường là một trang HTML do máy đứng giữa viết ra, nên đưa thẳng vào `jq` sẽ vỡ. Chuẩn bị sẵn chữ `khong ro` thì bảng báo cáo vẫn đủ dòng, và May biết còn chỗ nào phải xem tay."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Hai lệnh này khác nhau đúng một chữ. Chúng in ra gì?",
+   "HOI_EN": "These two commands differ by one letter. What do they print?",
+   "LENH": "echo '{\"ten\":\"An\"}' > a.json\njq .ten a.json\njq -r .ten a.json",
+   "SAI1": "An\n\"An\"",
+   "SAI2": "An\nAn",
+   "SAI3": "\"An\"\n\"An\"",
+   "GIAI_THICH": "`jq` in ra JSON, nên chữ vẫn có dấu ngoặc kép. Cờ `-r` in chữ trần, hợp để cất vào biến hay ghi ra tệp cho lệnh khác đọc.",
+   "DUNG": "\"An\"\nAn"
+  },
+  {
+   "HOI_VI": "Mục `tuoi` không có trong JSON. Lệnh này in ra gì?",
+   "HOI_EN": "The field `tuoi` is missing from the JSON. What does this print?",
+   "LENH": "echo '{\"ten\":\"An\"}' | jq -r '.tuoi'\necho '{\"ten\":\"An\"}' | jq -r '.tuoi // \"chua co\"'",
+   "SAI1": "chua co\nchua co",
+   "SAI2": "null\nnull",
+   "SAI3": "loi\nchua co",
+   "GIAI_THICH": "Hỏi một mục không tồn tại, `jq` trả lời `null` chứ không báo lỗi. Toán tử `//` cho bạn giá trị dự phòng khi gặp `null` hoặc `false`. Vì vậy đừng thấy chữ `null` mà tưởng đó là dữ liệu.",
+   "DUNG": "null\nchua co"
+  }
+ ],
+ "slug": "lnx-19-6-curl-jq",
+ "loi": []
+}

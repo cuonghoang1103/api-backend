@@ -1,0 +1,138 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Đổi tên miền ảnh bằng sed",
+   "TEN_EN": "Rewrite asset URLs with sed",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Máy chủ web vừa chuyển ảnh tĩnh sang tên miền mới. Trong thư mục hiện tại có sẵn tệp `urls.conf`, trong đó một số dòng chứa hai đường dẫn cũ trên cùng một dòng.\n\nHãy dùng `sed` đổi **tất cả** `http://old.lab.vn/static` thành `https://cdn.lab.vn/assets` và ghi kết quả ra tệp mới `urls-moi.conf` (không sửa tệp gốc `urls.conf`).\n\nVí dụ dòng đầu tiên trong `urls-moi.conf`:\n\n```text\nlogo https://cdn.lab.vn/assets/logo.png\n```",
+   "DE_EN": "The web server moved its static images to a new domain. The current directory contains `urls.conf`, where some lines have two old URLs on the same line.\n\nUse `sed` to replace **every** `http://old.lab.vn/static` with `https://cdn.lab.vn/assets` and write the result to a new file `urls-moi.conf` (leave `urls.conf` unchanged).\n\nExample first line of `urls-moi.conf`:\n\n```text\nlogo https://cdn.lab.vn/assets/logo.png\n```",
+   "GOI_Y1": "Khi chuỗi có chứa dấu gạch chéo `/`, hãy đổi dấu phân cách (delimiter) của lệnh `s` sang `|` hoặc `#` cho dễ đọc và tránh lỗi.",
+   "GOI_Y2": "Mặc định `sed` chỉ thay lần khớp đầu tiên trên mỗi dòng. Thêm cờ `g` ở cuối lệnh thay thế và dùng `> urls-moi.conf` để ghi kết quả ra tệp.",
+   "CHUAN_BI": "cat > urls.conf <<'EOF'\nlogo http://old.lab.vn/static/logo.png\nbanner http://old.lab.vn/static/hero.jpg http://old.lab.vn/static/hero-2x.jpg\nicon http://old.lab.vn/static/fav.ico\ngallery http://old.lab.vn/static/a.png http://old.lab.vn/static/b.png\nEOF",
+   "KIEM": "if [ ! -f urls-moi.conf ]; then\n  echo \"Chưa thấy tệp urls-moi.conf.\"\n  exit 1\nfi\nif ! diff - urls.conf >/dev/null 2>&1 <<'EOF'\nlogo http://old.lab.vn/static/logo.png\nbanner http://old.lab.vn/static/hero.jpg http://old.lab.vn/static/hero-2x.jpg\nicon http://old.lab.vn/static/fav.ico\ngallery http://old.lab.vn/static/a.png http://old.lab.vn/static/b.png\nEOF\nthen\n  echo \"Tệp gốc urls.conf đã bị sửa; hãy giữ nguyên tệp gốc.\"\n  exit 1\nfi\nif grep -q 'http://old.lab.vn/static' urls-moi.conf; then\n  echo \"Trong urls-moi.conf vẫn còn đường dẫn cũ chưa thay hết (kiểm tra cờ thay toàn dòng).\"\n  exit 1\nfi\nif ! diff - urls-moi.conf >/dev/null 2>&1 <<'EOF'\nlogo https://cdn.lab.vn/assets/logo.png\nbanner https://cdn.lab.vn/assets/hero.jpg https://cdn.lab.vn/assets/hero-2x.jpg\nicon https://cdn.lab.vn/assets/fav.ico\ngallery https://cdn.lab.vn/assets/a.png https://cdn.lab.vn/assets/b.png\nEOF\nthen\n  echo \"Nội dung urls-moi.conf chưa khớp định dạng yêu cầu.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Dùng | làm dấu phân cách để khỏi thoát /, kèm cờ g để thay mọi lần khớp trên mỗi dòng\nsed 's|http://old.lab.vn/static|https://cdn.lab.vn/assets|g' urls.conf > urls-moi.conf",
+   "SAI": "# Quên cờ g nên chỉ thay được URL đầu tiên trên mỗi dòng\nsed 's|http://old.lab.vn/static|https://cdn.lab.vn/assets|' urls.conf > urls-moi.conf",
+   "GIAI_THICH": "Ký tự đứng ngay sau `s` là dấu phân cách (delimiter), nên dùng `|` giúp viết URL chứa `/` rõ ràng hơn nhiều so với phải thoát `\\/`. Cờ `g` bắt buộc phải có để thay mọi lần khớp trên cùng một dòng; nếu thiếu `g`, đường dẫn thứ hai trên dòng `banner` và `gallery` sẽ giữ nguyên giá trị cũ."
+  },
+  {
+   "TEN_VI": "Dọn dòng chú thích và dòng trống",
+   "TEN_EN": "Strip comments and blank lines",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Trong đồ án nhóm LabFlow, tệp `app.conf` có lẫn nhiều dòng chú thích `#` (gồm cả những dòng có khoảng trắng thụt đầu dòng trước `#`) và nhiều dòng trống (gồm cả dòng chỉ chứa dấu cách).\n\nHãy dùng `sed` xoá hết các dòng chú thích và dòng trống đó, chỉ giữ lại những dòng cấu hình thực sự đang có hiệu lực và ghi vào tệp `active.conf` (không sửa `app.conf`).\n\nVí dụ 2 dòng đầu trong `active.conf`:\n\n```text\nAPP_ENV=production\nAPP_PORT=8080\n```",
+   "DE_EN": "In the LabFlow group project, `app.conf` mixes configuration settings with `#` comments (including indented ones) and blank lines (including whitespace-only lines).\n\nUse `sed` to remove all comment lines and blank lines, keeping only the active settings in `active.conf` (leave `app.conf` unchanged).\n\nExample first 2 lines of `active.conf`:\n\n```text\nAPP_ENV=production\nAPP_PORT=8080\n```",
+   "GOI_Y1": "Lệnh `d` của `sed` dùng để xoá dòng khớp địa chỉ (address). Bạn có thể ghép hai lệnh trong cùng một chuỗi cách nhau bằng dấu `;`.",
+   "GOI_Y2": "Để chạy giống nhau trên cả Mac và Linux, dùng `[[:space:]]*` thay cho `\\s*` khi khớp khoảng trắng đầu dòng hoặc dòng chỉ chứa khoảng trắng.",
+   "CHUAN_BI": "printf '%s\\n' \\\n  '# Cau hinh LabFlow' \\\n  '' \\\n  'APP_ENV=production' \\\n  '  # Cong mac dinh cua API' \\\n  'APP_PORT=8080' \\\n  '   ' \\\n  'LOG_LEVEL=info' \\\n  '    # Thu muc luu tru' \\\n  'DATA_DIR=/var/lib/labflow' \\\n  '' > app.conf",
+   "KIEM": "if [ ! -f active.conf ]; then\n  echo \"Chưa thấy tệp active.conf.\"\n  exit 1\nfi\nif [ \"$(wc -l < app.conf | tr -d ' ')\" != \"10\" ] || ! grep -q '^# Cau hinh LabFlow$' app.conf; then\n  echo \"Tệp gốc app.conf đã bị sửa; hãy giữ nguyên tệp gốc.\"\n  exit 1\nfi\nif grep -q '#' active.conf; then\n  echo \"Trong active.conf vẫn còn dòng chú thích (chú ý các dòng có khoảng trắng trước dấu #).\"\n  exit 1\nfi\nif grep -q '^[[:space:]]*$' active.conf; then\n  echo \"Trong active.conf vẫn còn dòng trống hoặc dòng chỉ chứa khoảng trắng.\"\n  exit 1\nfi\nif ! diff - active.conf >/dev/null 2>&1 <<'EOF'\nAPP_ENV=production\nAPP_PORT=8080\nLOG_LEVEL=info\nDATA_DIR=/var/lib/labflow\nEOF\nthen\n  echo \"Nội dung active.conf chưa khớp các dòng cấu hình có hiệu lực.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Xoá dòng chú thích (kể cả thụt đầu dòng) và dòng trống bằng lớp POSIX [[:space:]]\nsed '/^[[:space:]]*#/d; /^[[:space:]]*$/d' app.conf > active.conf",
+   "SAI": "# Chỉ khớp ^# và ^$, bỏ sót dòng chú thích thụt đầu dòng và dòng chỉ chứa dấu cách\nsed '/^#/d; /^$/d' app.conf > active.conf",
+   "GIAI_THICH": "Hai địa chỉ `/^[[:space:]]*#/` và `/^[[:space:]]*$/` kết hợp lệnh `d` loại bỏ sạch cả chú thích thụt đầu dòng lẫn dòng chỉ có dấu cách. Dùng lớp ký tự POSIX `[[:space:]]` thay vì `\\s` giúp lệnh chạy giống hệt nhau trên cả BSD `sed` (macOS) và GNU `sed` (Linux)."
+  },
+  {
+   "TEN_VI": "Rút đoạn log theo dòng và đổi định dạng ngày",
+   "TEN_EN": "Extract a line range and reformat dates",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Tệp log đơn hàng `orders.log` có 15 dòng, mỗi dòng bắt đầu bằng ngày theo dạng `YYYY-MM-DD`.\n\nHãy chỉ rút **từ dòng 6 đến dòng 11** của `orders.log` (6 dòng), đồng thời đổi ngày đầu dòng sang dạng `DD/MM/YYYY`, rồi ghi kết quả vào `ket-qua.txt` (không sửa `orders.log`).\n\nVí dụ dòng đầu tiên trong `ket-qua.txt`:\n\n```text\n06/08/2026 ORD-1006 paid 420000\n```",
+   "DE_EN": "The order log `orders.log` has 15 lines, each starting with a date in `YYYY-MM-DD` format.\n\nExtract only **lines 6 through 11** of `orders.log` (6 lines), reformat the leading date to `DD/MM/YYYY`, and write the result to `ket-qua.txt` (leave `orders.log` unchanged).\n\nExample first line of `ket-qua.txt`:\n\n```text\n06/08/2026 ORD-1006 paid 420000\n```",
+   "GOI_Y1": "Dùng `-n` kết hợp địa chỉ khoảng dòng `6,11p` (và thêm `;11q` để dừng đọc sớm) để lấy đúng 6 dòng cần thiết.",
+   "GOI_Y2": "Dùng `sed -E` với 3 nhóm bắt giữ (capture group) `([0-9]{4})-([0-9]{2})-([0-9]{2})` rồi sắp xếp lại thành `\\3/\\2/\\1` (nhớ dùng `|` làm dấu phân cách cho gọn).",
+   "CHUAN_BI": "cat > orders.log <<'EOF'\n2026-08-01 ORD-1001 paid 120000\n2026-08-02 ORD-1002 paid 250000\n2026-08-03 ORD-1003 cancel 90000\n2026-08-04 ORD-1004 paid 310000\n2026-08-05 ORD-1005 paid 175000\n2026-08-06 ORD-1006 paid 420000\n2026-08-07 ORD-1007 refund 80000\n2026-08-08 ORD-1008 paid 510000\n2026-08-09 ORD-1009 paid 230000\n2026-08-10 ORD-1010 cancel 150000\n2026-08-11 ORD-1011 paid 640000\n2026-08-12 ORD-1012 paid 190000\n2026-08-13 ORD-1013 paid 280000\n2026-08-14 ORD-1014 paid 330000\n2026-08-15 ORD-1015 refund 95000\nEOF",
+   "KIEM": "if [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ \"$(wc -l < orders.log | tr -d ' ')\" != \"15\" ] || ! grep -q '^2026-08-06 ORD-1006' orders.log; then\n  echo \"Tệp gốc orders.log đã bị sửa; hãy giữ nguyên tệp gốc.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" != \"6\" ]; then\n  echo \"ket-qua.txt phải có đúng 6 dòng (từ dòng 6 đến dòng 11), hiện có $lines dòng.\"\n  exit 1\nfi\nif grep -qE '^[0-9]{4}-[0-9]{2}-[0-9]{2}' ket-qua.txt; then\n  echo \"Ngày trong ket-qua.txt vẫn còn ở định dạng YYYY-MM-DD.\"\n  exit 1\nfi\nif ! diff - ket-qua.txt >/dev/null 2>&1 <<'EOF'\n06/08/2026 ORD-1006 paid 420000\n07/08/2026 ORD-1007 refund 80000\n08/08/2026 ORD-1008 paid 510000\n09/08/2026 ORD-1009 paid 230000\n10/08/2026 ORD-1010 cancel 150000\n11/08/2026 ORD-1011 paid 640000\nEOF\nthen\n  echo \"Nội dung ket-qua.txt chưa khớp khoảng dòng hoặc thứ tự ngày/tháng/năm.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Rút dòng 6 đến 11 và dừng đọc ngay bằng q, sau đó đổi định dạng ngày bằng nhóm bắt giữ\nsed -n '6,11p;11q' orders.log | sed -E 's|^([0-9]{4})-([0-9]{2})-([0-9]{2})|\\3/\\2/\\1|' > ket-qua.txt",
+   "SAI": "# Quên -n nên sed vẫn in toàn bộ tệp gốc và in lặp lại các dòng 6 đến 11\nsed -E '6,11s|^([0-9]{4})-([0-9]{2})-([0-9]{2})|\\3/\\2/\\1|p' orders.log > ket-qua.txt",
+   "GIAI_THICH": "Mặc định `sed` tự in mọi dòng sau khi xử lý, nên dùng `p` mà quên `-n` sẽ in cả tệp lẫn nhân đôi các dòng khớp. Cờ `-E` bật biểu thức chính quy mở rộng (ERE) để viết `(...)` và `{4}` mà không cần dấu `\\`, còn `;11q` giúp `sed` dừng đọc ngay sau dòng 11 thay vì đọc tiếp tới cuối tệp."
+  },
+  {
+   "TEN_VI": "Sửa có chọn lọc theo khối và tránh dòng chú thích",
+   "TEN_EN": "Edit inside a section and skip comments",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Trong đồ án nhóm LabFlow, tệp `services.ini` cấu hình ba dịch vụ `[auth]`, `[database]` và `[cache]`. Trước khi triển khai, bạn cần tạo bản cấu hình production `services-prod.ini` từ `services.ini` (giữ nguyên tệp gốc) với hai yêu cầu:\n\n1. **Chỉ bên trong mục `[database]`** (giữa `[database]` và `[cache]`), đổi dòng cấu hình `timeout = 10` thành `timeout = 30`. Không đụng `timeout = 10` ở `[auth]`, `[cache]` và không sửa dòng chú thích `# timeout = 10`.\n2. Trên toàn bộ tệp, chỉ ở những dòng **không** bắt đầu bằng `#`, đổi `debug = true` thành `debug = false`.",
+   "DE_EN": "In the LabFlow project, `services.ini` configures three sections: `[auth]`, `[database]`, and `[cache]`. Create `services-prod.ini` from `services.ini` (leave the original file unchanged) with two rules:\n\n1. **Only inside `[database]`** (between `[database]` and `[cache]`), change the active `timeout = 10` line to `timeout = 30`. Do not modify `timeout = 10` in `[auth]` or `[cache]`, and do not touch the commented `# timeout = 10` line.\n2. Across the whole file, only on lines **not** starting with `#`, change `debug = true` to `debug = false`.",
+   "GOI_Y1": "Dùng địa chỉ khoảng giữa hai dấu mốc `/^\\[database\\]/,/^\\[cache\\]/` để giới hạn lệnh thay `timeout`, và neo đầu dòng `^timeout = 10$` để bỏ qua dòng `# timeout = 10`.",
+   "GOI_Y2": "Dùng địa chỉ đảo (inverted address) `/^#/!` trước lệnh `s/debug = true/debug = false/` để chỉ tác động lên các dòng không phải chú thích.",
+   "CHUAN_BI": "cat > services.ini <<'EOF'\n[auth]\nhost = 10.0.0.1\ntimeout = 10\n# debug = true\ndebug = true\n\n[database]\nhost = 10.0.0.2\n# timeout = 10\ntimeout = 10\ndebug = true\n\n[cache]\nhost = 10.0.0.3\ntimeout = 10\n# debug = true\ndebug = true\nEOF",
+   "KIEM": "if [ ! -f services-prod.ini ]; then\n  echo \"Chưa thấy tệp services-prod.ini.\"\n  exit 1\nfi\nif ! diff - services.ini >/dev/null 2>&1 <<'EOF'\n[auth]\nhost = 10.0.0.1\ntimeout = 10\n# debug = true\ndebug = true\n\n[database]\nhost = 10.0.0.2\n# timeout = 10\ntimeout = 10\ndebug = true\n\n[cache]\nhost = 10.0.0.3\ntimeout = 10\n# debug = true\ndebug = true\nEOF\nthen\n  echo \"Tệp gốc services.ini đã bị sửa; hãy giữ nguyên tệp gốc.\"\n  exit 1\nfi\nif grep -q '^# .*timeout = 30' services-prod.ini || grep -q '^# .*debug = false' services-prod.ini; then\n  echo \"Có dòng chú thích bắt đầu bằng # đã bị sửa nhầm trong services-prod.ini.\"\n  exit 1\nfi\nif ! diff - services-prod.ini >/dev/null 2>&1 <<'EOF'\n[auth]\nhost = 10.0.0.1\ntimeout = 10\n# debug = true\ndebug = false\n\n[database]\nhost = 10.0.0.2\n# timeout = 10\ntimeout = 30\ndebug = false\n\n[cache]\nhost = 10.0.0.3\ntimeout = 10\n# debug = true\ndebug = false\nEOF\nthen\n  echo \"Nội dung services-prod.ini chưa đúng phạm vi sửa (kiểm tra mục [database] và các dòng debug).\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Giới hạn sửa timeout trong khoảng [database]..[cache] (neo ^ để tránh dòng #), rồi dùng ! để bỏ qua dòng # khi tắt debug\nsed '/^\\[database\\]/,/^\\[cache\\]/s/^timeout = 10$/timeout = 30/' services.ini \\\n  | sed '/^#/!s/debug = true/debug = false/' > services-prod.ini",
+   "SAI": "# Quên giới hạn địa chỉ nên sửa nhầm timeout ở mọi mục và sửa luôn cả các dòng chú thích #\nsed 's/timeout = 10/timeout = 30/; s/debug = true/debug = false/' services.ini > services-prod.ini",
+   "GIAI_THICH": "Địa chỉ khoảng `/^\\[database\\]/,/^\\[cache\\]/` giới hạn lệnh `s` chỉ chạy trong mục `[database]` (cần thoát `\\[` và `\\]` vì ngoặc vuông có nghĩa đặc biệt trong regex). Địa chỉ đảo `/^#/!` áp dụng lệnh lên mọi dòng không bắt đầu bằng `#`, tránh đụng vào các dòng chú thích."
+  },
+  {
+   "TEN_VI": "Dùng & và thoát \\& trong phần thay thế",
+   "TEN_EN": "Reuse matches with & and escape literal \\&",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Thư mục ảnh có tệp danh sách `links.txt`, mỗi dòng gồm mã ảnh và đường dẫn tải ảnh gốc (`size=raw`).\n\nHãy dùng `sed` tạo tệp `links-moi.txt` (không sửa `links.txt`) với hai biến đổi trên từng dòng:\n\n1. Bọc mã ảnh ở đầu dòng (dạng `img_101`) vào cặp ngoặc vuông thành `[img_101]`.\n2. Đổi `size=raw` thành `size=thumb&fmt=webp`.\n\nVí dụ dòng đầu tiên trong `links-moi.txt`:\n\n```text\n[img_101] /photos/2026/01.jpg?size=thumb&fmt=webp\n```",
+   "DE_EN": "The image directory has a list file `links.txt`, where each line contains an image ID and a raw download URL (`size=raw`).\n\nUse `sed` to create `links-moi.txt` (leave `links.txt` unchanged) with two changes on every line:\n\n1. Wrap the leading image ID (such as `img_101`) in square brackets like `[img_101]`.\n2. Replace `size=raw` with `size=thumb&fmt=webp`.\n\nExample first line of `links-moi.txt`:\n\n```text\n[img_101] /photos/2026/01.jpg?size=thumb&fmt=webp\n```",
+   "GOI_Y1": "Trong phần thay thế của `sed`, ký tự `&` đại diện cho toàn bộ đoạn vừa khớp, nên bạn có thể viết `[&]` để bọc mã ảnh mà không cần nhóm bắt giữ.",
+   "GOI_Y2": "Cũng vì `&` mang nghĩa đặc biệt, muốn chèn dấu `&` nguyên văn vào chuỗi truy vấn URL thì phải thoát thành `\\&`.",
+   "CHUAN_BI": "cat > links.txt <<'EOF'\nimg_101 /photos/2026/01.jpg?size=raw\nimg_205 /photos/2026/02.jpg?size=raw\nimg_318 /photos/2026/03.jpg?size=raw\nimg_409 /photos/2026/04.jpg?size=raw\nimg_512 /photos/2026/05.jpg?size=raw\nEOF",
+   "KIEM": "if [ ! -f links-moi.txt ]; then\n  echo \"Chưa thấy tệp links-moi.txt.\"\n  exit 1\nfi\nif ! diff - links.txt >/dev/null 2>&1 <<'EOF'\nimg_101 /photos/2026/01.jpg?size=raw\nimg_205 /photos/2026/02.jpg?size=raw\nimg_318 /photos/2026/03.jpg?size=raw\nimg_409 /photos/2026/04.jpg?size=raw\nimg_512 /photos/2026/05.jpg?size=raw\nEOF\nthen\n  echo \"Tệp gốc links.txt đã bị sửa; hãy giữ nguyên tệp gốc.\"\n  exit 1\nfi\nif grep -q 'size=raw' links-moi.txt; then\n  echo \"Trong links-moi.txt vẫn còn xuất hiện size=raw (hãy kiểm tra cách thoát ký tự & trong phần thay thế).\"\n  exit 1\nfi\nif ! diff - links-moi.txt >/dev/null 2>&1 <<'EOF'\n[img_101] /photos/2026/01.jpg?size=thumb&fmt=webp\n[img_205] /photos/2026/02.jpg?size=thumb&fmt=webp\n[img_318] /photos/2026/03.jpg?size=thumb&fmt=webp\n[img_409] /photos/2026/04.jpg?size=thumb&fmt=webp\n[img_512] /photos/2026/05.jpg?size=thumb&fmt=webp\nEOF\nthen\n  echo \"Nội dung links-moi.txt chưa đúng định dạng yêu cầu.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Dùng & để bọc mã đầu dòng vào [...], và thoát \\& để chèn dấu & nguyên văn vào URL\nsed -E 's/^img_[0-9]+/[&]/; s/size=raw/size=thumb\\&fmt=webp/' links.txt > links-moi.txt",
+   "SAI": "# Quên thoát \\& nên sed âm thầm chèn lại chuỗi \"size=raw\" vào giữa phần thay thế\nsed -E 's/^img_[0-9]+/[&]/; s/size=raw/size=thumb&fmt=webp/' links.txt > links-moi.txt",
+   "GIAI_THICH": "Trong phần thay thế, `&` được thay bằng toàn bộ đoạn văn bản vừa khớp — rất tiện cho `[&]`, nhưng sẽ trở thành lỗi kín khi chuỗi mới có chứa dấu `&` nguyên văn (như query string URL). Quên thoát `\\&` làm `size=raw` biến thành `size=thumbsize=rawfmt=webp` mà `sed` không hề báo lỗi."
+  },
+  {
+   "TEN_VI": "Diễn tập siết cấu hình SSH an toàn",
+   "TEN_EN": "Rehearse safe SSH config hardening",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Trước khi siết bảo mật SSH trên máy chủ web của nhóm LabFlow, bạn cần diễn tập trên bản sao `sshd.conf` trong thư mục hiện tại theo đúng quy trình 3 bước:\n\n1. **Chạy thử (dry run)**: dùng `sed -n` kết hợp cờ `p` trên `sshd.conf` gốc để in ra **chỉ những dòng sẽ đổi** khi chuyển `PermitRootLogin yes` và `PasswordAuthentication yes` sang `no` (không đụng dòng chú thích `#`, không đổi `X11Forwarding` hay `UsePAM`). Lưu kết quả chạy thử vào `dry-run.txt` (đúng 2 dòng).\n2. **Sao lưu và cập nhật `sshd.conf`**:\n   - Giữ nguyên bản gốc ban đầu trong `sshd.conf.bak`.\n   - Cập nhật `sshd.conf`: đổi `PermitRootLogin yes` thành `PermitRootLogin no`, đổi `PasswordAuthentication yes` thành `PasswordAuthentication no` (giữ nguyên `#PasswordAuthentication no`), và chèn thêm dòng `MaxAuthTries 3` ngay sau dòng `Port 22`.\n3. **Lọc cấu hình có hiệu lực**: từ `sshd.conf` sau khi sửa, bỏ mọi dòng chú thích (`#`) và dòng trống, lưu kết quả vào `effective.conf` (gồm 6 dòng).\n\nVí dụ nội dung `dry-run.txt`:\n\n```text\nPermitRootLogin no\nPasswordAuthentication no\n```",
+   "DE_EN": "Before hardening SSH on the LabFlow web server, rehearse the change on a local copy `sshd.conf` in three steps:\n\n1. **Dry run**: use `sed -n` with the `p` flag on the original `sshd.conf` to print **only the lines that would change** when switching `PermitRootLogin yes` and `PasswordAuthentication yes` to `no` (do not touch `#` comments, `X11Forwarding`, or `UsePAM`). Save that output to `dry-run.txt` (2 lines).\n2. **Back up and update `sshd.conf`**:\n   - Keep the untouched original content in `sshd.conf.bak`.\n   - Update `sshd.conf`: change `PermitRootLogin yes` to `PermitRootLogin no`, change `PasswordAuthentication yes` to `PasswordAuthentication no` (leaving `#PasswordAuthentication no` intact), and append `MaxAuthTries 3` right after `Port 22`.\n3. **Export active config**: strip all `#` comment lines and blank lines from the updated `sshd.conf` and save the result to `effective.conf` (6 lines).\n\nExample `dry-run.txt`:\n\n```text\nPermitRootLogin no\nPasswordAuthentication no\n```",
+   "GOI_Y1": "Ở bước 1, dùng `sed -n -E 's/^(PermitRootLogin|PasswordAuthentication) yes$/\\1 no/p' sshd.conf > dry-run.txt` để neo đầu dòng `^`, tránh khớp dòng chú thích `#`.",
+   "GOI_Y2": "Ở bước 2, nhớ sao lưu `sshd.conf.bak` trước khi sửa; lệnh chèn sau dòng khớp `a\\` chạy được trên cả Mac và Linux khi bạn xuống dòng thật ngay sau dấu `\\`.",
+   "CHUAN_BI": "cat > sshd.conf <<'EOF'\n# Cau hinh SSH may chu LabFlow\nPort 22\n\n# Tat dang nhap root khi len production\nPermitRootLogin yes\n#PasswordAuthentication no\nPasswordAuthentication yes\nX11Forwarding yes\nUsePAM yes\nEOF",
+   "KIEM": "for f in dry-run.txt sshd.conf.bak sshd.conf effective.conf; do\n  if [ ! -f \"$f\" ]; then\n    echo \"Chưa thấy tệp $f.\"\n    exit 1\n  fi\ndone\nif ! diff - dry-run.txt >/dev/null 2>&1 <<'EOF'\nPermitRootLogin no\nPasswordAuthentication no\nEOF\nthen\n  echo \"Tệp dry-run.txt phải chứa đúng 2 dòng thay đổi của PermitRootLogin và PasswordAuthentication.\"\n  exit 1\nfi\nif ! diff - sshd.conf.bak >/dev/null 2>&1 <<'EOF'\n# Cau hinh SSH may chu LabFlow\nPort 22\n\n# Tat dang nhap root khi len production\nPermitRootLogin yes\n#PasswordAuthentication no\nPasswordAuthentication yes\nX11Forwarding yes\nUsePAM yes\nEOF\nthen\n  echo \"Tệp sao lưu sshd.conf.bak không khớp bản gốc ban đầu của sshd.conf.\"\n  exit 1\nfi\nif ! grep -q '^MaxAuthTries 3$' sshd.conf; then\n  echo \"Trong sshd.conf chưa có dòng MaxAuthTries 3.\"\n  exit 1\nfi\nif ! diff - sshd.conf >/dev/null 2>&1 <<'EOF'\n# Cau hinh SSH may chu LabFlow\nPort 22\nMaxAuthTries 3\n\n# Tat dang nhap root khi len production\nPermitRootLogin no\n#PasswordAuthentication no\nPasswordAuthentication no\nX11Forwarding yes\nUsePAM yes\nEOF\nthen\n  echo \"Nội dung sshd.conf sau khi sửa chưa khớp yêu cầu (kiểm tra vị trí MaxAuthTries 3 và các dòng không được sửa).\"\n  exit 1\nfi\nif ! diff - effective.conf >/dev/null 2>&1 <<'EOF'\nPort 22\nMaxAuthTries 3\nPermitRootLogin no\nPasswordAuthentication no\nX11Forwarding yes\nUsePAM yes\nEOF\nthen\n  echo \"Tệp effective.conf chưa khớp 6 dòng cấu hình đang có hiệu lực.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Bước 1: Chạy thử (dry run), chỉ in ra 2 dòng sẽ thay đổi\nsed -n -E 's/^(PermitRootLogin|PasswordAuthentication) yes$/\\1 no/p' sshd.conf > dry-run.txt\n\n# Bước 2: Lưu bản gốc rồi cập nhật qua tệp tạm + mv để chạy giống nhau trên Mac và Linux\ncp sshd.conf sshd.conf.bak\nsed -E -e 's/^(PermitRootLogin|PasswordAuthentication) yes$/\\1 no/' -e '/^Port 22$/a\\\nMaxAuthTries 3' sshd.conf > sshd.conf.tmp && mv sshd.conf.tmp sshd.conf\n\n# Bước 3: Lọc bỏ chú thích và dòng trống để xuất cấu hình đang có hiệu lực\nsed '/^[[:space:]]*#/d; /^[[:space:]]*$/d' sshd.conf > effective.conf",
+   "SAI": "# Thay mọi chữ yes mà không giới hạn khoá và quên chèn MaxAuthTries 3\nsed -n 's/yes/no/p' sshd.conf > dry-run.txt\ncp sshd.conf sshd.conf.bak\nsed 's/yes/no/' sshd.conf > sshd.conf.tmp && mv sshd.conf.tmp sshd.conf\nsed '/^[[:space:]]*#/d; /^[[:space:]]*$/d' sshd.conf > effective.conf",
+   "GIAI_THICH": "Chạy thử với `sed -n '...p'` giúp phát hiện ngay nếu mẫu quá rộng (như `s/yes/no/` làm hỏng cả `X11Forwarding` và `UsePAM`). Neo `^` đảm bảo dòng chú thích `#PasswordAuthentication` không bị đụng tới, còn sao lưu trước khi sửa và xuống dòng thật sau `a\\` giúp quy trình vừa an toàn vừa chạy giống hệt nhau trên cả macOS và Linux."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Hai lệnh `sed` dưới đây in ra gì?",
+   "HOI_EN": "What do these two `sed` commands print?",
+   "LENH": "printf 'go go go\\n' | sed 's/go/run/'\nprintf 'go go go\\n' | sed 's/go/run/2'",
+   "SAI1": "run run run\nrun run go",
+   "SAI2": "run go go\ngo run run",
+   "SAI3": "run go go\ngo go go",
+   "GIAI_THICH": "Không có cờ `g`, lệnh `s/go/run/` chỉ thay lần khớp đầu tiên trên mỗi dòng (`run go go`). Cờ số `2` ở cuối `s/go/run/2` chỉ thay duy nhất lần khớp thứ 2 trên mỗi dòng (`go run go`), chứ không phải thay 2 lần hay thay ở dòng 2.",
+   "DUNG": "run go go\ngo run go"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does this command print?",
+   "LENH": "printf 'a\\nb\\nc\\n' | sed '2p'",
+   "SAI1": "b",
+   "SAI2": "a\nb",
+   "SAI3": "b\nb",
+   "GIAI_THICH": "Mặc định `sed` luôn tự in từng dòng ra đầu ra chuẩn. Khi gọi `2p` mà không có cờ `-n`, dòng 2 được lệnh `p` in một lần rồi lại được `sed` tự in thêm lần nữa, nên kết quả là `a`, `b`, `b`, `c`. Muốn chỉ in dòng 2 phải viết `sed -n '2p'`.",
+   "DUNG": "a\nb\nb\nc"
+  },
+  {
+   "HOI_VI": "Hai lệnh sau in ra gì? Chú ý ký tự `&` trong phần thay thế.",
+   "HOI_EN": "What do these two commands print? Watch the `&` in the replacement.",
+   "LENH": "printf 'id=42\\n' | sed 's/42/99&0/'\nprintf 'id=42\\n' | sed 's/42/99\\&0/'",
+   "SAI1": "id=99&0\nid=99420",
+   "SAI2": "id=99&0\nid=99\\&0",
+   "SAI3": "id=99id=420\nid=99&0",
+   "GIAI_THICH": "Trong phần thay thế của `sed`, `&` đại diện cho đúng đoạn văn bản vừa khớp (`42`, chứ không phải cả dòng `id=42`), nên `99&0` trở thành `99420`. Khi thoát bằng `\\&`, `sed` chèn ký tự `&` nguyên văn thành `99&0`.",
+   "DUNG": "id=99420\nid=99&0"
+  },
+  {
+   "HOI_VI": "Hai lệnh sau khác nhau mỗi cờ `-E`. Chúng in ra gì?",
+   "HOI_EN": "The two commands differ only by `-E`. What do they print?",
+   "LENH": "printf 'aaab\\n' | sed 's/a+/X/'\nprintf 'aaab\\n' | sed -E 's/a+/X/'",
+   "SAI1": "Xb\nXb",
+   "SAI2": "Xaab\nXb",
+   "SAI3": "aaab\nXXXb",
+   "GIAI_THICH": "Khi không có `-E`, `sed` dùng BRE nên dấu `+` chỉ là ký tự `+` bình thường; chuỗi `aaab` không chứa `a+` nên giữ nguyên `aaab`. Khi có `-E` (ERE), `a+` khớp một hoặc nhiều chữ `a` liên tiếp (`aaa`) và thay cả cụm bằng một chữ `X`, cho ra `Xb`.",
+   "DUNG": "aaab\nXb"
+  }
+ ],
+ "slug": "lnx-3-5-sed",
+ "loi": []
+}

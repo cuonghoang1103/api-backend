@@ -1,0 +1,73 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Tìm lỗi đầu tiên trong nhật ký dài",
+   "TEN_EN": "Find the first error in a long log",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Bản dựng tối qua hỏng, để lại `build.log` dài hơn 500 dòng. An kéo xuống cuối, thấy cả chục dòng `ERROR` và không biết bắt đầu từ đâu. Lỗi sau thường chỉ là hậu quả của **lỗi đầu tiên**.\n\nHãy cắt cho An một đoạn vừa đủ đọc: ghi vào `trich.txt` đúng **5 dòng liền nhau** của `build.log`, gồm 2 dòng trước lỗi đầu tiên, chính dòng đó, và 2 dòng sau.\n\nCoi chừng: dòng `0 error(s) so far` là tin vui, không phải lỗi. Dòng lỗi thật bắt đầu bằng chữ `ERROR`.",
+   "DE_EN": "Last night's build failed and left `build.log`, more than 500 lines long. An scrolls to the bottom, sees a dozen `ERROR` lines, and has no idea where to start. Later errors are usually just fallout from the **first one**.\n\nCut a readable piece for An: write exactly **5 consecutive lines** of `build.log` to `trich.txt`: the 2 lines before the first error, that line itself, and the 2 lines after.\n\nCareful: `0 error(s) so far` is good news, not an error. Real error lines start with the word `ERROR`.",
+   "GOI_Y1": "`grep -n -m1 '^ERROR' build.log` in dòng khớp đầu tiên kèm số dòng rồi dừng. Dấu `^` nghĩa là \"ở đầu dòng\".",
+   "GOI_Y2": "`grep -m1 -B2 -A2` đủ dùng, nhưng cách chắc ăn hơn là `sed -n 'a,bp' build.log`, với a là số dòng trừ 2, b là số dòng cộng 2.",
+   "CHUAN_BI": "awk 'BEGIN {\n  for (i = 1; i <= 540; i++) {\n    if (i == 120) print \"check: 0 error(s) so far\"\n    else if (i == 311) print \"step 311: doc tep cau hinh\"\n    else if (i == 312) print \"step 312: tim goi \\\"tinh-tien\\\"\"\n    else if (i == 313) print \"ERROR khong tim thay goi \\\"tinh-tien\\\" (cau-hinh/goi.txt dong 8)\"\n    else if (i == 314) print \"step 314: bo qua goi thieu\"\n    else if (i == 315) print \"step 315: dich tiep phan con lai\"\n    else if (i > 480 && i % 5 == 0) print \"ERROR khong dich duoc trang-\" i \".js\"\n    else print \"step \" i \": ok\"\n  }\n}' > build.log",
+   "KIEM": "if [ ! -s trich.txt ]; then echo \"Chưa có tệp trich.txt, hoặc tệp đang trống.\"; exit 1; fi\nn=$(wc -l < trich.txt | tr -d ' ')\nmong=$(sed -n '311,315p' build.log)\nco=$(tr -d '\\r' < trich.txt)\nif [ \"$co\" = \"$mong\" ]; then exit 0; fi\ncase $co in *'0 error(s)'*) echo \"Bạn đang lấy dòng báo 0 lỗi. Dòng lỗi thật bắt đầu bằng chữ ERROR.\"; exit 1 ;; esac\nif ! printf '%s\\n' \"$co\" | grep -q 'tinh-tien\" (cau-hinh'; then echo \"Trong trich.txt chưa có dòng ERROR đầu tiên của build.log.\"; exit 1; fi\nif [ \"$n\" != 5 ]; then echo \"trich.txt cần đúng 5 dòng, hiện có $n.\"; exit 1; fi\necho \"Có dòng lỗi rồi, nhưng các dòng quanh nó chưa đúng: cần 2 dòng trước và 2 dòng sau, chép nguyên văn.\"; exit 1",
+   "LOI_GIAI": "# Lấy số dòng của lỗi đầu tiên rồi cắt quanh nó\nn=$(grep -n -m1 '^ERROR' build.log | cut -d: -f1)\nsed -n \"$((n - 2)),$((n + 2))p\" build.log > trich.txt",
+   "SAI": "# Nhìn từ cuối lên nên bắt nhầm một lỗi hậu quả\ngrep -B2 -A2 '^ERROR' build.log | tail -5 > trich.txt",
+   "GIAI_THICH": "Mười hai dòng `ERROR` phía dưới đều do một gói bị thiếu ở dòng 313. Chữa dòng đó là các dòng kia tự hết. Vì vậy khi gặp nhật ký dài, hãy đi tìm lỗi **đầu tiên** và đọc vài dòng quanh nó, đừng đọc từ dưới lên."
+  },
+  {
+   "TEN_VI": "Test đỏ mà máy lại báo xanh",
+   "TEN_EN": "Red tests, green report",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Sáng nay nhóm phát hiện ba ngày liền test hỏng mà không ai hay. Lý do nằm ở `kiem-tra.sh`: nó chạy `bash thu.sh | tee ket-qua.log` để vừa xem vừa lưu, và lúc nào cũng thoát mã `0`.\n\n**Mã thoát** là con số lệnh trả về khi xong: `0` là ổn, số khác là có chuyện. Máy tự động chỉ nhìn con số này.\n\nSửa `kiem-tra.sh` sao cho:\n- Vẫn in kết quả ra màn hình **và** lưu vào `ket-qua.log`, gồm cả dòng báo lỗi (stderr).\n- Thoát với **đúng mã** mà `thu.sh` trả về.\n\nKhông sửa `thu.sh`.",
+   "DE_EN": "This morning the team found out tests had been failing for three days without anyone noticing. The cause is `kiem-tra.sh`: it runs `bash thu.sh | tee ket-qua.log` to show and save at once, and it always exits with `0`.\n\nThe **exit code** is the number a command returns when it finishes: `0` is fine, anything else is trouble. Automation only looks at that number.\n\nFix `kiem-tra.sh` so that:\n- It still prints the result on screen **and** saves it to `ket-qua.log`, error lines (stderr) included.\n- It exits with the **exact code** `thu.sh` returned.\n\nDo not edit `thu.sh`.",
+   "GOI_Y1": "Trong một ống dẫn, mã thoát là của lệnh **cuối cùng**, ở đây là `tee`, và `tee` luôn thành công.",
+   "GOI_Y2": "Thêm `set -o pipefail` ở đầu, hoặc lấy mã của lệnh đầu bằng `${PIPESTATUS[0]}` ngay sau ống dẫn. Gom cả stderr bằng `2>&1` đặt trước dấu `|`.",
+   "CHUAN_BI": "cat > thu.sh <<'EOF'\n#!/usr/bin/env bash\necho \"xanh  dang nhap\"\necho \"xanh  gio hang\"\necho \"DO    thanh toan: mong 180000, thuc te 199990\" >&2\nexit 3\nEOF\ncat > kiem-tra.sh <<'EOF'\n#!/usr/bin/env bash\nbash thu.sh | tee ket-qua.log\necho \"Da luu vao ket-qua.log\"\nEOF",
+   "KIEM": "if [ ! -s kiem-tra.sh ]; then echo \"Không thấy kiem-tra.sh, hoặc tệp đang trống.\"; exit 1; fi\nif ! grep -q 'thuc te 199990\" >&2' thu.sh || ! grep -q '^exit 3' thu.sh; then echo \"thu.sh phải giữ nguyên.\"; exit 1; fi\nmkdir -p .kiem-tam && cp kiem-tra.sh .kiem-tam/ && cd .kiem-tam || exit 1\ntrap 'cd .. && rm -f .kiem-tam/kiem-tra.sh .kiem-tam/thu.sh .kiem-tam/ket-qua.log .kiem-tam/man-hinh; rmdir .kiem-tam 2>/dev/null' EXIT\nfor ma in 3 0 1; do\n  printf 'echo \"dong thuong %s\"\\necho \"dong loi %s\" >&2\\nexit %s\\n' $ma $ma $ma > thu.sh\n  rm -f ket-qua.log; bash kiem-tra.sh > man-hinh 2>&1; ra=$?\n  if [ \"$ra\" != \"$ma\" ]; then echo \"Khi thu.sh thoát mã $ma, kiem-tra.sh lại thoát mã $ra.\"; exit 1; fi\n  if ! grep -q \"dong thuong $ma\" ket-qua.log 2>/dev/null; then echo \"Kết quả chưa được lưu vào ket-qua.log.\"; exit 1; fi\n  if ! grep -q \"dong loi $ma\" ket-qua.log; then echo \"Dòng báo lỗi (stderr) chưa được lưu vào ket-qua.log.\"; exit 1; fi\n  if ! grep -q \"dong thuong $ma\" man-hinh || ! grep -q \"dong loi $ma\" man-hinh; then echo \"Kết quả vẫn phải hiện đủ ra màn hình.\"; exit 1; fi\ndone\nexit 0",
+   "LOI_GIAI": "# PIPESTATUS[0] là mã của lệnh đầu ống dẫn; phải cất ngay vì lệnh kế tiếp sẽ đè mất\ncat > kiem-tra.sh <<'EOF'\n#!/usr/bin/env bash\nbash thu.sh 2>&1 | tee ket-qua.log\nma=${PIPESTATUS[0]}\necho \"Da luu vao ket-qua.log\"\nexit \"$ma\"\nEOF",
+   "SAI": "# Có pipefail, nhưng lệnh echo cuối cùng lại thành công nên mã thoát vẫn là 0\ncat > kiem-tra.sh <<'EOF'\n#!/usr/bin/env bash\nset -o pipefail\nbash thu.sh 2>&1 | tee ket-qua.log\necho \"Da luu vao ket-qua.log\"\nEOF",
+   "GIAI_THICH": "Có hai cái bẫy chồng lên nhau. Ống dẫn trả về mã của `tee`, và sau đó câu `echo` lại đè thêm một mã `0` nữa. Muốn giữ được mã thật thì cất nó vào biến ngay sau ống dẫn, rồi `exit \"$ma\"` ở cuối. Bản dựng xanh giả nguy hiểm hơn bản dựng đỏ, vì không ai đi tìm lỗi."
+  },
+  {
+   "TEN_VI": "Dọn nhật ký trước khi gửi ra ngoài",
+   "TEN_EN": "Clean a log before sending it outside",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Bên cung cấp cổng thanh toán đang chờ nhật ký để tìm lỗi giúp nhóm bạn. Nhưng `may-chu.log` còn mật khẩu, khoá truy cập, và đầy ký tự tô màu làm chữ rối tung.\n\nTừ `may-chu.log`, tạo `gui-di.log` sao cho:\n- **Mất hết mã màu** (các đoạn kiểu `ESC[31m`, trong tệp ESC là một ký tự ẩn).\n- Giá trị sau `password=` và sau `Bearer ` được thay bằng `[REDACTED]`, nghĩa là \"đã che\". Giá trị kết thúc ở dấu cách hoặc cuối dòng.\n- Mọi thứ khác giữ nguyên từng chữ, đủ số dòng, đúng thứ tự.\n\nVí dụ `user=an password=abc123 ok` thành `user=an password=[REDACTED] ok`. Không sửa `may-chu.log`.",
+   "DE_EN": "The payment provider is waiting for a log to help your team find a bug. But `may-chu.log` still holds passwords, access tokens, and color codes that make it unreadable.\n\nFrom `may-chu.log`, create `gui-di.log` so that:\n- **All color codes are gone** (pieces like `ESC[31m`, where ESC is one hidden character in the file).\n- The values after `password=` and after `Bearer ` are replaced with `[REDACTED]`. A value ends at a space or at the end of the line.\n- Everything else stays word for word: same number of lines, same order.\n\nFor example `user=an password=abc123 ok` becomes `user=an password=[REDACTED] ok`. Do not change `may-chu.log`.",
+   "GOI_Y1": "Xem ký tự ẩn bằng `cat -v may-chu.log`: ESC hiện thành `^[`. Trong bash, `$'\\033'` tạo ra đúng ký tự ESC đó.",
+   "GOI_Y2": "Ba phép thay nối nhau trong một lệnh `sed`: `-e \"s/${ESC}\\[[0-9;]*m//g\"`, rồi `-e 's/password=[^ ]*/password=[REDACTED]/g'`, và một phép tương tự cho `Bearer `. Bỏ mã màu trước, vì có mật khẩu bị mã màu chen ngang.",
+   "CHUAN_BI": "E=$(printf '\\033')\ncat > may-chu.log <<EOF\n09:00:01 ${E}[32mINFO${E}[0m may chu mo cua\n09:00:07 ${E}[32mINFO${E}[0m dang nhap user=an password=lua-xanh-88 ok\n09:00:09 ${E}[1;33mWARN${E}[0m mat khau yeu, nen doi password som\n09:01:15 ${E}[32mINFO${E}[0m goi cong thanh toan Authorization: Bearer tk_9f3ab27c rid=c1a3\n09:01:16 ${E}[31mERROR${E}[0m cong thanh toan tra 502 rid=c1a3\n09:02:40 ${E}[32mINFO${E}[0m dang nhap user=may password=${E}[31mbien${E}[0m-dem-7\n09:03:02 ${E}[32mINFO${E}[0m thu lai password=a1 roi password=b2 deu sai\nEOF\ncp may-chu.log .goc",
+   "KIEM": "if ! cmp -s may-chu.log .goc; then echo \"may-chu.log đã bị đổi. Hãy ghi kết quả sang gui-di.log. Gõ luyen lam-lai để lấy lại bản gốc.\"; exit 1; fi\nif [ ! -s gui-di.log ]; then echo \"Chưa có tệp gui-di.log, hoặc tệp đang trống.\"; exit 1; fi\nE=$(printf '\\033')\nif grep -qE 'lua-xanh|bien|dem-7|=a1|=b2' gui-di.log; then echo \"Vẫn còn lộ một mật khẩu, hoặc một phần của nó. Xem kỹ từng dòng có password=.\"; exit 1; fi\nif grep -q 'tk_9f3ab27c' gui-di.log; then echo \"Khoá truy cập sau chữ Bearer vẫn còn.\"; exit 1; fi\nif grep -q \"$E\" gui-di.log; then echo \"Vẫn còn ký tự màu. Xem bằng cat -v gui-di.log.\"; exit 1; fi\nif grep -qE '\\[(0|3[0-9]|1;33)m' gui-di.log; then echo \"Mới bỏ ký tự ESC, phần đuôi kiểu [31m vẫn còn.\"; exit 1; fi\nif [ \"$(wc -l < gui-di.log | tr -d ' ')\" != 7 ]; then echo \"gui-di.log phải còn đủ 7 dòng. Che giá trị chứ đừng bỏ cả dòng.\"; exit 1; fi\nmong='09:00:01 INFO may chu mo cua\n09:00:07 INFO dang nhap user=an password=[REDACTED] ok\n09:00:09 WARN mat khau yeu, nen doi password som\n09:01:15 INFO goi cong thanh toan Authorization: Bearer [REDACTED] rid=c1a3\n09:01:16 ERROR cong thanh toan tra 502 rid=c1a3\n09:02:40 INFO dang nhap user=may password=[REDACTED]\n09:03:02 INFO thu lai password=[REDACTED] roi password=[REDACTED] deu sai'\nif [ \"$(cat gui-di.log)\" != \"$mong\" ]; then\n  n=1; while [ $n -le 7 ]; do if [ \"$(sed -n \"${n}p\" gui-di.log)\" != \"$(printf '%s\\n' \"$mong\" | sed -n \"${n}p\")\" ]; then echo \"Dòng $n chưa đúng, có chữ bị che thừa hoặc chưa đúng dạng [REDACTED]: $(sed -n \"${n}p\" gui-di.log)\"; exit 1; fi; n=$((n + 1)); done\nfi\nexit 0",
+   "LOI_GIAI": "# Bỏ mã màu trước, nếu không mã màu nằm giữa mật khẩu sẽ làm phép che bị cắt ngang\nESC=$(printf '\\033')\nsed -e \"s/${ESC}\\[[0-9;]*m//g\" \\\n    -e 's/password=[^ ]*/password=[REDACTED]/g' \\\n    -e 's/Bearer [^ ]*/Bearer [REDACTED]/g' may-chu.log > gui-di.log",
+   "SAI": "# Thiếu chữ g ở cuối nên mỗi dòng chỉ che được một mật khẩu\nESC=$(printf '\\033')\nsed -e \"s/${ESC}\\[[0-9;]*m//g\" -e 's/password=[^ ]*/password=[REDACTED]/' -e 's/Bearer [^ ]*/Bearer [REDACTED]/' may-chu.log > gui-di.log",
+   "GIAI_THICH": "Thứ tự rất quan trọng: bỏ màu trước, che sau. Dòng cuối có hai mật khẩu nên phải có chữ `g`, nếu không cái thứ hai vẫn lộ. Hãy tự đọc lại tệp trước khi bấm gửi, vì lệnh chỉ che những dạng bạn đã nghĩ tới. Khoá nào từng lộ ra ngoài thì phải đổi, che lại về sau không cứu được."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Ống dẫn trả về mã của ai? Đoạn này in ra gì?",
+   "HOI_EN": "Whose exit code does a pipeline return? What does this print?",
+   "LENH": "bash -c 'exit 3' | cat\necho \"$?\"\nset -o pipefail\nbash -c 'exit 3' | cat\necho \"$?\"",
+   "SAI1": "3\n3",
+   "SAI2": "0\n0",
+   "SAI3": "3\n0",
+   "GIAI_THICH": "Bình thường mã thoát là của lệnh cuối, ở đây `cat` thành công nên là `0`. Khi bật `pipefail`, chỉ cần một lệnh trong ống hỏng là cả ống báo hỏng, nên lần hai ra `3`.",
+   "DUNG": "0\n3"
+  },
+  {
+   "HOI_VI": "Cờ `-m1` đi cùng `-c` thì đếm được mấy?",
+   "HOI_EN": "With `-m1` and `-c` together, what count do you get?",
+   "LENH": "printf 'ERROR a\\nok\\nERROR b\\nERROR c\\n' > x.log\ngrep -c ERROR x.log\ngrep -m1 ERROR x.log | wc -l | tr -d ' '",
+   "SAI1": "3\n3",
+   "SAI2": "1\n1",
+   "SAI3": "4\n1",
+   "GIAI_THICH": "`grep -c` đếm mọi dòng khớp, được 3. Cờ `-m1` dừng ngay sau dòng khớp đầu tiên, nên chỉ còn 1 dòng. Với nhật ký dài, `-m1` vừa nhanh vừa chỉ thẳng vào lỗi đầu tiên.",
+   "DUNG": "3\n1"
+  }
+ ],
+ "slug": "lnx-19-5-ket-qua-dai",
+ "loi": []
+}

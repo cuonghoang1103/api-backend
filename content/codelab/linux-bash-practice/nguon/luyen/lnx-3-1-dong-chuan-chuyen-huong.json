@@ -1,0 +1,138 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Tách ảnh hợp lệ và lỗi quét ra hai tệp",
+   "TEN_EN": "Separate valid photos and scan errors into two files",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Trong thư mục hiện tại có sẵn công cụ `./quet-anh.sh` để kiểm tra thư mục ảnh. Khi chạy, lệnh in đường dẫn ảnh hợp lệ ra đầu ra chuẩn (`stdout`, fd 1) và in dòng báo lỗi ảnh hỏng ra đầu ra lỗi (`stderr`, fd 2).\n\nHãy chạy `./quet-anh.sh` trong **một lệnh** để:\n- Ghi danh sách ảnh hợp lệ vào tệp `hop-le.txt`.\n- Ghi riêng các dòng lỗi vào tệp `loi-anh.txt`.\n\nĐịnh dạng mong muốn:\n- `hop-le.txt` chỉ có 3 dòng đường dẫn ảnh hợp lệ.\n- `loi-anh.txt` chỉ có 2 dòng bắt đầu bằng `LOI:`.",
+   "DE_EN": "The current directory contains a tool `./quet-anh.sh` that scans a photo folder. When run, it prints valid photo paths to standard output (`stdout`, fd 1) and broken-photo warnings to standard error (`stderr`, fd 2).\n\nRun `./quet-anh.sh` in **one command** to:\n- Write the valid photo list to `hop-le.txt`.\n- Write the error lines separately to `loi-anh.txt`.\n\nExpected result:\n- `hop-le.txt` contains only the 3 valid photo lines.\n- `loi-anh.txt` contains only the 2 lines starting with `LOI:`.",
+   "GOI_Y1": "Dùng `>` để chuyển hướng đầu ra chuẩn (`stdout`, fd 1) và `2>` để chuyển hướng đầu ra lỗi (`stderr`, fd 2).",
+   "GOI_Y2": "Bạn có thể đặt cả hai chuyển hướng trên cùng một dòng lệnh: `./quet-anh.sh > ... 2> ...`.",
+   "CHUAN_BI": "mkdir -p anh\ncat <<'EOF' > quet-anh.sh\n#!/usr/bin/env bash\necho \"anh/hoang-hon.jpg\"\necho \"LOI: anh/hong-01.jpg bi cat giua chung\" >&2\necho \"anh/bien-sang.jpg\"\necho \"anh/chup-nhom.jpg\"\necho \"LOI: anh/hong-02.jpg sai dinh dang\" >&2\nEOF\nchmod +x quet-anh.sh",
+   "KIEM": "loi=0\nif [ ! -f hop-le.txt ]; then\n  echo \"Chưa thấy tệp hop-le.txt.\"\n  loi=1\nfi\nif [ ! -f loi-anh.txt ]; then\n  echo \"Chưa thấy tệp loi-anh.txt.\"\n  loi=1\nfi\nif [ \"$loi\" -ne 0 ]; then\n  exit 1\nfi\n\nmong_hop_le=$(printf 'anh/hoang-hon.jpg\\nanh/bien-sang.jpg\\nanh/chup-nhom.jpg')\nthuc_hop_le=$(cat hop-le.txt)\nso_dong_hl=$(wc -l < hop-le.txt | tr -d ' ')\nif [ \"$thuc_hop_le\" != \"$mong_hop_le\" ] || [ \"$so_dong_hl\" != \"3\" ]; then\n  echo \"Nội dung hop-le.txt chưa đúng: phải chứa đúng 3 dòng ảnh hợp lệ và không lẫn lỗi.\"\n  loi=1\nfi\n\nmong_loi=$(printf 'LOI: anh/hong-01.jpg bi cat giua chung\\nLOI: anh/hong-02.jpg sai dinh dang')\nthuc_loi=$(cat loi-anh.txt)\nso_dong_loi=$(wc -l < loi-anh.txt | tr -d ' ')\nif [ \"$thuc_loi\" != \"$mong_loi\" ] || [ \"$so_dong_loi\" != \"2\" ]; then\n  echo \"Nội dung loi-anh.txt chưa đúng: phải chứa đúng 2 dòng lỗi từ stderr.\"\n  loi=1\nfi\n\nexit \"$loi\"",
+   "LOI_GIAI": "# Chuyển hướng stdout (fd 1) vào hop-le.txt và stderr (fd 2) vào loi-anh.txt\n./quet-anh.sh > hop-le.txt 2> loi-anh.txt",
+   "SAI": "# Lỗi hay gặp: gom cả hai dòng vào chung một tệp, quên tách stderr ra loi-anh.txt\n./quet-anh.sh > hop-le.txt 2>&1",
+   "GIAI_THICH": "Mỗi tiến trình có sẵn `fd 1` (`stdout`) và `fd 2` (`stderr`) tách biệt nhau. Ký hiệu `>` (viết gọn của `1>`) chỉ chuyển hướng `stdout`, còn `2>` chuyển hướng riêng `stderr`. Lỗi hay gặp là chỉ dùng `>` (khiến lỗi vẫn trôi ra màn hình) hoặc gom chung bằng `2>&1` làm trộn lẫn lỗi vào danh sách ảnh sạch."
+  },
+  {
+   "TEN_VI": "Đếm số đơn hàng chỉ lấy con số bằng chuyển hướng stdin",
+   "TEN_EN": "Count orders outputting only the number via stdin redirection",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Tệp `don-hang.log` lưu danh sách các đơn hàng, mỗi đơn một dòng. Nếu bạn gõ `wc -l don-hang.log`, lệnh sẽ in kèm tên tệp phía sau con số, gây vướng khi cần lấy riêng giá trị số.\n\nHãy dùng chuyển hướng đầu vào (`<`) để đưa `don-hang.log` vào `stdin` (fd 0) của lệnh `wc -l`, rồi ghi kết quả vào tệp `so-don.txt` bằng `>`.\n\nĐịnh dạng mong muốn của `so-don.txt`:\n- Đúng 1 dòng chỉ chứa con số số lượng đơn hàng, không có tên tệp `don-hang.log` (khoảng trắng đầu dòng do `wc` trên macOS thêm vào đều hợp lệ).\n- Không sửa hoặc xoá tệp `don-hang.log`.",
+   "DE_EN": "The file `don-hang.log` stores a list of orders, one per line. Passing the filename directly (`wc -l don-hang.log`) makes `wc` print the filename after the number, which is inconvenient when you only want the count.\n\nUse input redirection (`<`) to feed `don-hang.log` into `wc -l`'s `stdin` (fd 0), and write the result to `so-don.txt` with `>`.\n\nExpected format of `so-don.txt`:\n- Exactly 1 line containing only the number of orders, without `don-hang.log` (leading spaces produced by `wc` on macOS are accepted).\n- Do not modify or delete `don-hang.log`.",
+   "GOI_Y1": "Khi `wc -l` đọc từ `stdin` thay vì nhận tên tệp làm tham số, nó không biết tên tệp nên chỉ in con số.",
+   "GOI_Y2": "Kết hợp cả `<` (đầu vào) và `>` (đầu ra) trong một lệnh `wc -l`.",
+   "CHUAN_BI": "cat <<'EOF' > don-hang.log\n2026-03-01 DH101 DA_GIAO 250000\n2026-03-01 DH102 CHO_XU_LY 120000\n2026-03-01 DH103 DA_GIAO 540000\n2026-03-02 DH104 HUY 90000\n2026-03-02 DH105 DA_GIAO 310000\n2026-03-02 DH106 DA_GIAO 180000\n2026-03-02 DH107 CHO_XU_LY 430000\nEOF",
+   "KIEM": "loi=0\nif [ ! -f don-hang.log ] || [ \"$(wc -l < don-hang.log | tr -d ' ')\" != \"7\" ]; then\n  echo \"Tệp don-hang.log gốc đã bị thay đổi hoặc bị xoá.\"\n  loi=1\nfi\nif [ ! -f so-don.txt ]; then\n  echo \"Chưa thấy tệp so-don.txt.\"\n  exit 1\nfi\nso_dong=$(wc -l < so-don.txt | tr -d ' ')\nif [ \"$so_dong\" != \"1\" ]; then\n  echo \"Tệp so-don.txt phải có đúng 1 dòng.\"\n  loi=1\nfi\nif grep -q \"don-hang\" so-don.txt; then\n  echo \"Tệp so-don.txt vẫn còn kèm tên tệp; hãy đưa tệp vào stdin thay vì truyền làm tham số.\"\n  loi=1\nelse\n  gia_tri=$(tr -d '[:space:]' < so-don.txt)\n  if [ \"$gia_tri\" != \"7\" ]; then\n    echo \"Con số trong so-don.txt chưa đúng với số dòng của don-hang.log.\"\n    loi=1\n  fi\nfi\nexit \"$loi\"",
+   "LOI_GIAI": "# Đưa don-hang.log vào stdin bằng < để wc -l chỉ in số dòng, rồi ghi ra so-don.txt\nwc -l < don-hang.log > so-don.txt",
+   "SAI": "# Lỗi hay gặp: truyền don-hang.log làm tham số nên so-don.txt bị dính cả tên tệp\nwc -l don-hang.log > so-don.txt",
+   "GIAI_THICH": "Toán tử `<` nối tệp vào `fd 0` (`stdin`). Chương trình `wc -l` chỉ đọc dữ liệu từ `stdin` và không hề biết tên tệp nguồn, nên chỉ in ra con số. Lỗi hay gặp là truyền tên tệp như tham số bình thường khiến kết quả có dạng `7 don-hang.log`."
+  },
+  {
+   "TEN_VI": "Sắp xếp danh sách thành viên tại chỗ mà không làm mất dữ liệu",
+   "TEN_EN": "Sort a team list in place without losing its contents",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Nhóm đồ án **LabFlow** có tệp `thanh-vien.txt` chứa tên 6 thành viên chưa được sắp xếp. Hãy sắp xếp các dòng trong `thanh-vien.txt` theo thứ tự bảng chữ cái (A–Z) và lưu kết quả ngược lại vào **chính tệp `thanh-vien.txt`**.\n\nYêu cầu:\n- `thanh-vien.txt` sau khi chạy chứa đủ 6 tên đã sắp xếp tăng dần.\n- Nếu bạn dùng tệp tạm ở bước trung gian, hãy đổi tên hoặc dọn sạch để trong thư mục chỉ còn đúng tệp `thanh-vien.txt`.",
+   "DE_EN": "The **LabFlow** project team has a file `thanh-vien.txt` containing 6 unsorted member names. Sort the lines in `thanh-vien.txt` alphabetically (A–Z) and save the result back into **`thanh-vien.txt` itself**.\n\nRequirements:\n- After finishing, `thanh-vien.txt` must contain all 6 names in ascending alphabetical order.\n- If you use an intermediate temporary file, move or clean it up so only `thanh-vien.txt` remains in the directory.",
+   "GOI_Y1": "Đừng viết `sort thanh-vien.txt > thanh-vien.txt`: shell sẽ cắt trắng tệp về 0 byte trước khi `sort` kịp đọc.",
+   "GOI_Y2": "Bạn có thể ghi ra một tệp tạm rồi dùng `mv` thay thế tệp cũ, hoặc dùng cờ `-o` của lệnh `sort`.",
+   "CHUAN_BI": "cat <<'EOF' > thanh-vien.txt\nminh\nan\ntrang\ndung\nbinh\nhoa\nEOF",
+   "KIEM": "loi=0\nif [ ! -f thanh-vien.txt ]; then\n  echo \"Không tìm thấy tệp thanh-vien.txt.\"\n  exit 1\nfi\nso_dong=$(wc -l < thanh-vien.txt | tr -d ' ')\nif [ \"$so_dong\" = \"0\" ]; then\n  echo \"Tệp thanh-vien.txt đang bị rỗng — có thể bạn đã chuyển hướng > trực tiếp vào chính tệp đang đọc.\"\n  exit 1\nfi\nmong=$(printf 'an\\nbinh\\ndung\\nhoa\\nminh\\ntrang')\nthuc=$(cat thanh-vien.txt)\nif [ \"$thuc\" != \"$mong\" ] || [ \"$so_dong\" != \"6\" ]; then\n  echo \"Nội dung thanh-vien.txt chưa đúng thứ tự A-Z hoặc bị thiếu/thừa dòng.\"\n  loi=1\nfi\nso_tep=$(ls | wc -l | tr -d ' ')\nif [ \"$so_tep\" != \"1\" ]; then\n  echo \"Trong thư mục vẫn còn sót tệp khác; hãy dọn sạch để chỉ còn thanh-vien.txt.\"\n  loi=1\nfi\nexit \"$loi\"",
+   "LOI_GIAI": "# Dùng cờ -o của sort để đọc xong toàn bộ rồi mới ghi an toàn vào chính thanh-vien.txt\nsort -o thanh-vien.txt thanh-vien.txt",
+   "SAI": "# Lỗi kinh điển: shell cắt trắng thanh-vien.txt về 0 byte trước khi sort bắt đầu đọc\nsort thanh-vien.txt > thanh-vien.txt",
+   "GIAI_THICH": "Shell luôn thực hiện mọi chuyển hướng trước khi khởi chạy lệnh. Vì vậy `sort thanh-vien.txt > thanh-vien.txt` làm rỗng tệp ngay lập tức trước khi `sort` đọc được dòng nào. Hai cách đúng là dùng `sort -o thanh-vien.txt thanh-vien.txt` hoặc ghi ra tệp tạm rồi `mv`: `sort thanh-vien.txt > tam.txt && mv tam.txt thanh-vien.txt`."
+  },
+  {
+   "TEN_VI": "Nối thêm cả stdout và stderr của build CI vào cùng tệp log",
+   "TEN_EN": "Append both stdout and stderr from a CI build into one log file",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Hệ thống CI của nhóm **LabFlow** đã có sẵn tệp nhật ký `build.log` lưu kết quả của lần build trước (1 dòng). Trong thư mục cũng có sẵn lệnh `./build-labflow.sh` mô phỏng lần build thứ hai: nó in tiến trình ra `stdout` và in một dòng cảnh báo `WARNING` ra `stderr`.\n\nHãy chạy `./build-labflow.sh` trong **một lệnh** sao cho:\n- **Giữ nguyên** dòng log cũ ở đầu tệp `build.log` (nối thêm vào cuối, không ghi đè).\n- Ghi được **cả `stdout` lẫn `stderr`** vào `build.log` để không bị mất dòng `WARNING`.\n- Dùng cú pháp chạy được trên cả macOS (`bash 3.2`) và Linux (`bash 5`).\n\nKết quả mong muốn: `build.log` có đúng 4 dòng (1 dòng cũ + 3 dòng mới gồm cả `WARNING`).",
+   "DE_EN": "The **LabFlow** CI setup already has a log file `build.log` containing the previous build entry (1 line). The directory also contains `./build-labflow.sh` simulating the second build: it prints progress to `stdout` and a `WARNING` line to `stderr`.\n\nRun `./build-labflow.sh` in **one command** so that:\n- The existing line at the top of `build.log` is **preserved** (append, do not truncate).\n- **Both `stdout` and `stderr`** are captured in `build.log` so the `WARNING` line is not lost.\n- Use syntax portable across both macOS (`bash 3.2`) and Linux (`bash 5`).\n\nExpected result: `build.log` has exactly 4 lines (1 old line + 3 new lines including `WARNING`).",
+   "GOI_Y1": "Dùng `>>` để nối thêm vào cuối tệp thay vì `>` (cắt trắng tệp cũ).",
+   "GOI_Y2": "Thứ tự của `2>&1` rất quan trọng: phải chĩa `fd 1` vào `build.log` trước, rồi mới đặt `2>&1` ở sau cùng.",
+   "CHUAN_BI": "cat <<'EOF' > build.log\n[2026-03-01] lan-1: build thanh cong\nEOF\ncat <<'EOF' > build-labflow.sh\n#!/usr/bin/env bash\necho \"[2026-03-02] lan-2: bat dau bien dich\"\necho \"WARNING: bien 'tam' khong duoc su dung o auth.js:14\" >&2\necho \"[2026-03-02] lan-2: hoan tat build\"\nEOF\nchmod +x build-labflow.sh",
+   "KIEM": "loi=0\nif [ ! -f build.log ]; then\n  echo \"Không tìm thấy tệp build.log.\"\n  exit 1\nfi\ndong_dau=$(head -n 1 build.log)\nif [ \"$dong_dau\" != \"[2026-03-01] lan-1: build thanh cong\" ]; then\n  echo \"Dòng log cũ ở đầu build.log đã bị mất; hãy nối thêm thay vì ghi đè.\"\n  loi=1\nfi\nif ! grep -q \"bat dau bien dich\" build.log || ! grep -q \"hoan tat build\" build.log; then\n  echo \"Tệp build.log đang thiếu các dòng stdout của ./build-labflow.sh.\"\n  loi=1\nfi\nif ! grep -q \"WARNING: bien 'tam' khong duoc su dung o auth.js:14\" build.log; then\n  echo \"Tệp build.log bị thiếu dòng WARNING từ stderr; hãy kiểm tra lại thứ tự 2>&1.\"\n  loi=1\nfi\nso_dong=$(wc -l < build.log | tr -d ' ')\nif [ \"$loi\" -eq 0 ] && [ \"$so_dong\" != \"4\" ]; then\n  echo \"Tệp build.log phải có đúng 4 dòng (1 dòng cũ và 3 dòng từ lần build mới).\"\n  loi=1\nfi\nexit \"$loi\"",
+   "LOI_GIAI": "# Nối thêm stdout vào build.log bằng >>, rồi đặt 2>&1 sau cùng để fd 2 trỏ chung vào build.log\n./build-labflow.sh >> build.log 2>&1",
+   "SAI": "# Lỗi thứ tự: 2>&1 chạy trước khi fd 1 đổi sang build.log nên stderr vẫn trỏ ra màn hình\n./build-labflow.sh 2>&1 >> build.log",
+   "GIAI_THICH": "Shell xử lý chuyển hướng từ trái sang phải. Với `>> build.log 2>&1`, trước tiên `fd 1` nối vào `build.log`, sau đó `2>&1` sao chép đích hiện tại của `fd 1` sang `fd 2`, nên cả hai dòng đều vào `build.log`. Nếu viết ngược `2>&1 >> build.log`, `fd 2` bị ghim vào terminal trước rồi `fd 1` mới chuyển sang tệp, khiến cảnh báo `WARNING` lọt mất. Cú pháp `>> build.log 2>&1` cũng chạy được trên `bash 3.2` của macOS (nơi `&>>` bị báo lỗi cú pháp)."
+  },
+  {
+   "TEN_VI": "Tạo tệp cấu hình proxy giữ nguyên biến `$` bằng heredoc",
+   "TEN_EN": "Create a proxy config preserving `$` variables with a heredoc",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Khi cấu hình máy chủ web (reverse proxy), tệp cấu hình thường có sẵn các biến bắt đầu bằng `$` như `$host`, `$remote_addr`, `$request_uri`. Nếu tạo tệp bằng heredoc không có dấu nháy (`<<EOF`), shell sẽ tự động mở rộng các biến đó thành chuỗi rỗng làm hỏng tệp cấu hình.\n\nHãy dùng `cat` kết hợp heredoc có dấu nháy (`<<'EOF'`) để tạo tệp `conf/proxy.conf` chứa **chính xác 4 dòng** sau (giữ nguyên từng ký tự `$` và dấu `;`):\n\n```text\nserver_name labflow.local;\nproxy_set_header Host $host;\nproxy_set_header X-Real-IP $remote_addr;\nproxy_set_header X-Original-URI $request_uri;\n```",
+   "DE_EN": "When configuring a web server (reverse proxy), config files often contain variables starting with `$` such as `$host`, `$remote_addr`, and `$request_uri`. If you write the file with an unquoted heredoc (`<<EOF`), the shell expands those variables to empty strings and breaks the config.\n\nUse `cat` with a quoted heredoc (`<<'EOF'`) to create `conf/proxy.conf` containing **exactly these 4 lines** (preserving every `$` and `;`):\n\n```text\nserver_name labflow.local;\nproxy_set_header Host $host;\nproxy_set_header X-Real-IP $remote_addr;\nproxy_set_header X-Original-URI $request_uri;\n```",
+   "GOI_Y1": "Đặt dấu kết thúc heredoc trong nháy đơn (`<<'EOF'`) để tắt hoàn toàn việc mở rộng biến của shell.",
+   "GOI_Y2": "Bắt đầu bằng `cat <<'EOF' > conf/proxy.conf`, gõ 4 dòng nội dung, rồi kết thúc bằng một dòng chỉ chứa `EOF`.",
+   "CHUAN_BI": "mkdir -p conf",
+   "KIEM": "if [ ! -f conf/proxy.conf ]; then\n  echo \"Chưa thấy tệp conf/proxy.conf.\"\n  exit 1\nfi\nif ! grep -Fq '$host' conf/proxy.conf || ! grep -Fq '$remote_addr' conf/proxy.conf || ! grep -Fq '$request_uri' conf/proxy.conf; then\n  echo \"Các biến có dấu \\$ trong conf/proxy.conf bị thiếu hoặc đã bị shell mở rộng; hãy bọc dấu kết thúc heredoc trong dấu nháy.\"\n  exit 1\nfi\nmong=$(printf '%s\\n%s\\n%s\\n%s' \\\n  'server_name labflow.local;' \\\n  'proxy_set_header Host $host;' \\\n  'proxy_set_header X-Real-IP $remote_addr;' \\\n  'proxy_set_header X-Original-URI $request_uri;')\nthuc=$(cat conf/proxy.conf)\nso_dong=$(wc -l < conf/proxy.conf | tr -d ' ')\nif [ \"$thuc\" != \"$mong\" ] || [ \"$so_dong\" != \"4\" ]; then\n  echo \"Nội dung conf/proxy.conf chưa khớp chính xác 4 dòng yêu cầu.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Dùng <<'EOF' (có nháy đơn) để shell truyền nguyên văn các biến $host, $remote_addr, $request_uri\ncat <<'EOF' > conf/proxy.conf\nserver_name labflow.local;\nproxy_set_header Host $host;\nproxy_set_header X-Real-IP $remote_addr;\nproxy_set_header X-Original-URI $request_uri;\nEOF",
+   "SAI": "# Lỗi hay gặp: dùng <<EOF không có nháy khiến shell thay $host, $remote_addr, $request_uri thành rỗng\ncat <<EOF > conf/proxy.conf\nserver_name labflow.local;\nproxy_set_header Host $host;\nproxy_set_header X-Real-IP $remote_addr;\nproxy_set_header X-Original-URI $request_uri;\nEOF",
+   "GIAI_THICH": "Với heredoc không có dấu nháy (`<<EOF`), shell coi nội dung bên trong như một mẫu và tự động mở rộng mọi biến `$...` trước khi đưa vào `stdin` của `cat`. Khi bọc dấu kết thúc bằng nháy đơn (`<<'EOF'`), toàn bộ văn bản được truyền nguyên vẹn từng byte — đây là quy tắc bắt buộc khi tạo tệp cấu hình hoặc script có chứa dấu `$`."
+  },
+  {
+   "TEN_VI": "Trực sự cố máy chủ web: lưu log bằng `tee`, lọc lỗi khẩn và tắt nhiễu stdout",
+   "TEN_EN": "Web server incident triage: log with `tee`, filter critical errors, and silence stdout noise",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Máy chủ web của dự án **LabFlow** vừa gặp sự cố sau khi cập nhật. Trong thư mục hiện tại có sẵn:\n- `su-co.log`: nhật ký đợt kiểm tra trước gồm 2 dòng (**không được xoá mất**).\n- `./kiem-tra-web.sh`: kiểm tra các API, in các dòng `OK` ra `stdout` và in các dòng `WARN`, `ERROR` ra `stderr`.\n- `./kiem-tra-cau-hinh.sh`: kiểm tra tệp cấu hình, in nhiều dòng `DEBUG` ra `stdout` và chỉ in các dòng `CONFIG_ERR` ra `stderr`.\n\nHãy thực hiện quy trình xử lý sự cố gồm hai bước:\n1. Chạy `./kiem-tra-web.sh`, gom **cả `stdout` và `stderr`** đưa qua ống dẫn (`|`) vào `tee -a su-co.log` để vừa **nối thêm** đủ 5 dòng kết quả vào `su-co.log`, vừa lọc tiếp các dòng chứa `ERROR` (dùng `grep ERROR`) lưu vào tệp `loi-khan.txt`.\n2. Chạy `./kiem-tra-cau-hinh.sh`, vứt toàn bộ dòng `DEBUG` ở `stdout` vào `/dev/null` và chỉ lưu riêng phần `stderr` vào tệp `loi-cau-hinh.txt`.\n\nKết quả cần đạt:\n- `su-co.log` có đúng 7 dòng (2 dòng cũ ở đầu + 5 dòng mới từ `./kiem-tra-web.sh`).\n- `loi-khan.txt` có đúng 2 dòng chứa `ERROR`.\n- `loi-cau-hinh.txt` có đúng 2 dòng chứa `CONFIG_ERR` và không có dòng `DEBUG`.",
+   "DE_EN": "The **LabFlow** web server ran into an incident after a deployment. The current directory contains:\n- `su-co.log`: a previous check log with 2 lines (**must be preserved**).\n- `./kiem-tra-web.sh`: checks API endpoints, printing `OK` lines to `stdout` and `WARN`/`ERROR` lines to `stderr`.\n- `./kiem-tra-cau-hinh.sh`: validates config files, printing noisy `DEBUG` lines to `stdout` and only `CONFIG_ERR` lines to `stderr`.\n\nCarry out this two-step incident triage:\n1. Run `./kiem-tra-web.sh`, combine **both `stdout` and `stderr`** into a pipe (`|`) to `tee -a su-co.log` so all 5 lines are **appended** to `su-co.log`, and simultaneously filter lines containing `ERROR` (with `grep ERROR`) into `loi-khan.txt`.\n2. Run `./kiem-tra-cau-hinh.sh`, discard all `stdout` (`DEBUG`) lines to `/dev/null`, and save only `stderr` to `loi-cau-hinh.txt`.\n\nExpected results:\n- `su-co.log` has exactly 7 lines (2 old lines at the top + 5 new lines from `./kiem-tra-web.sh`).\n- `loi-khan.txt` has exactly the 2 `ERROR` lines.\n- `loi-cau-hinh.txt` has exactly the 2 `CONFIG_ERR` lines and no `DEBUG` lines.",
+   "GOI_Y1": "Ống dẫn `|` chỉ chuyển `stdout`. Để đưa cả `stderr` qua ống dẫn trên cả macOS lẫn Linux, đặt `2>&1` ngay trước `|`.",
+   "GOI_Y2": "Dùng `tee -a su-co.log` để nối thêm mà không xoá log cũ; ở bước 2, kết hợp `> /dev/null` với `2> loi-cau-hinh.txt`.",
+   "CHUAN_BI": "cat <<'EOF' > su-co.log\n[08:00] bat dau dot kiem tra truoc\n[08:01] trang thai: on dinh\nEOF\ncat <<'EOF' > kiem-tra-web.sh\n#!/usr/bin/env bash\necho \"[09:00] OK /api/health 200\"\necho \"[09:00] WARN /api/cache phan hoi cham 850ms\" >&2\necho \"[09:00] OK /api/users 200\"\necho \"[09:00] ERROR /api/orders 500 mat ket noi db\" >&2\necho \"[09:00] ERROR /api/pay 502 timeout cong thanh toan\" >&2\nEOF\ncat <<'EOF' > kiem-tra-cau-hinh.sh\n#!/usr/bin/env bash\necho \"DEBUG: doc /etc/app/main.conf\"\necho \"DEBUG: nap 42 tham so mac dinh\"\necho \"CONFIG_ERR: thieu bien DB_POOL_MAX\" >&2\necho \"DEBUG: kiem tra ssl hoan tat\"\necho \"CONFIG_ERR: cong 8080 bi khai bao lap\" >&2\nEOF\nchmod +x kiem-tra-web.sh kiem-tra-cau-hinh.sh",
+   "KIEM": "loi=0\nif [ ! -f su-co.log ]; then\n  echo \"Không tìm thấy tệp su-co.log.\"\n  loi=1\nelse\n  dong_cu=$(head -n 2 su-co.log)\n  mong_cu=$(printf '[08:00] bat dau dot kiem tra truoc\\n[08:01] trang thai: on dinh')\n  if [ \"$dong_cu\" != \"$mong_cu\" ]; then\n    echo \"Hai dòng lịch sử cũ trong su-co.log đã bị mất; nhớ dùng chế độ nối thêm cho tee.\"\n    loi=1\n  elif ! grep -q \"ERROR /api/orders\" su-co.log || ! grep -q \"WARN /api/cache\" su-co.log; then\n    echo \"Tệp su-co.log bị thiếu các dòng stderr; cần gom cả stderr vào ống dẫn trước tee.\"\n    loi=1\n  elif [ \"$(wc -l < su-co.log | tr -d ' ')\" != \"7\" ]; then\n    echo \"Tệp su-co.log phải có đúng 7 dòng (2 dòng cũ và 5 dòng mới).\"\n    loi=1\n  fi\nfi\n\nif [ ! -f loi-khan.txt ]; then\n  echo \"Chưa thấy tệp loi-khan.txt.\"\n  loi=1\nelse\n  mong_khan=$(printf '[09:00] ERROR /api/orders 500 mat ket noi db\\n[09:00] ERROR /api/pay 502 timeout cong thanh toan')\n  thuc_khan=$(cat loi-khan.txt)\n  if [ \"$thuc_khan\" != \"$mong_khan\" ] || [ \"$(wc -l < loi-khan.txt | tr -d ' ')\" != \"2\" ]; then\n    echo \"Tệp loi-khan.txt chưa chứa đúng 2 dòng ERROR từ ./kiem-tra-web.sh.\"\n    loi=1\n  fi\nfi\n\nif [ ! -f loi-cau-hinh.txt ]; then\n  echo \"Chưa thấy tệp loi-cau-hinh.txt.\"\n  loi=1\nelse\n  mong_ch=$(printf 'CONFIG_ERR: thieu bien DB_POOL_MAX\\nCONFIG_ERR: cong 8080 bi khai bao lap')\n  thuc_ch=$(cat loi-cau-hinh.txt)\n  if grep -q \"DEBUG:\" loi-cau-hinh.txt; then\n    echo \"Tệp loi-cau-hinh.txt vẫn chứa dòng DEBUG từ stdout; hãy bỏ stdout vào /dev/null và chỉ lưu stderr.\"\n    loi=1\n  elif [ \"$thuc_ch\" != \"$mong_ch\" ] || [ \"$(wc -l < loi-cau-hinh.txt | tr -d ' ')\" != \"2\" ]; then\n    echo \"Tệp loi-cau-hinh.txt chưa chứa đúng 2 dòng lỗi cấu hình từ stderr.\"\n    loi=1\n  fi\nfi\n\nexit \"$loi\"",
+   "LOI_GIAI": "# Bước 1: đưa cả stderr vào ống dẫn bằng 2>&1 |, nối thêm vào su-co.log bằng tee -a, rồi lọc ERROR\n./kiem-tra-web.sh 2>&1 | tee -a su-co.log | grep ERROR > loi-khan.txt\n\n# Bước 2: bỏ toàn bộ stdout vào /dev/null, chỉ giữ stderr trong loi-cau-hinh.txt\n./kiem-tra-cau-hinh.sh > /dev/null 2> loi-cau-hinh.txt",
+   "SAI": "# Lỗi hay gặp: quên 2>&1 trước | và quên -a ở tee; ở bước 2 lại đảo nhầm stdout và stderr\n./kiem-tra-web.sh | tee su-co.log | grep ERROR > loi-khan.txt\n./kiem-tra-cau-hinh.sh > loi-cau-hinh.txt 2> /dev/null",
+   "GIAI_THICH": "Ở bước 1, `2>&1 |` chuyển cả `stdout` lẫn `stderr` vào ống dẫn (chạy ổn định trên cả `bash 3.2` của macOS lẫn `bash 5` của Linux, thay cho `|&`). Sau đó `tee -a su-co.log` vừa nối thêm bản ghi đầy đủ vào `su-co.log` mà không xoá log cũ, vừa đẩy tiếp dữ liệu sang `grep ERROR` để trích ra `loi-khan.txt`. Ở bước 2, `> /dev/null` bỏ phần `DEBUG` ở `stdout` còn `2> loi-cau-hinh.txt` giữ lại đúng phần lỗi ở `stderr`."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra màn hình những dòng nào?",
+   "HOI_EN": "What lines does the following snippet print to the screen?",
+   "LENH": "(echo \"ok\"; echo \"loi\" >&2) 2>&1 > out.txt | cat\necho \"---\"\ncat out.txt",
+   "SAI1": "---\nok\nloi",
+   "SAI2": "ok\n---\nloi",
+   "SAI3": "ok\nloi\n---",
+   "GIAI_THICH": "Ống dẫn `|` nối `fd 1` vào `cat` trước tiên. Tiếp theo shell xử lý từ trái sang phải: `2>&1` cho `fd 2` trỏ vào chỗ `fd 1` đang trỏ (là ống dẫn sang `cat`), rồi `> out.txt` mới đổi `fd 1` sang tệp `out.txt`. Kết quả là dòng `loi` (`fd 2`) đi qua `cat` in ra trước dấu `---`, còn `out.txt` chỉ chứa `ok` (`fd 1`).",
+   "DUNG": "loi\n---\nok"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra kết quả gì?",
+   "HOI_EN": "What does the following snippet output?",
+   "LENH": "TEN=LabFlow\ncat <<'EOF'\n$TEN\nEOF\ngrep -c LabFlow <<< \"$TEN\"",
+   "SAI1": "LabFlow\n1",
+   "SAI2": "$TEN\n0",
+   "SAI3": "LabFlow\n0",
+   "GIAI_THICH": "Heredoc có dấu nháy (`<<'EOF'`) giữ nguyên văn không mở rộng biến, nên `cat` in đúng chuỗi `$TEN`. Ngược lại, here-string `<<< \"$TEN\"` dùng nháy kép nên mở rộng biến thành `LabFlow` rồi đưa vào `stdin` của `grep -c LabFlow`, khớp 1 dòng và in ra `1`.",
+   "DUNG": "$TEN\n1"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau (khi bật `noclobber`) in ra những dòng nào?",
+   "HOI_EN": "What does the following snippet (with `noclobber` enabled) print?",
+   "LENH": "echo \"cu\" > a.txt\nset -o noclobber\n(echo \"bi-chan\" > a.txt) 2>/dev/null; cat a.txt\necho \"ghi-de\" >| a.txt\ncat a.txt",
+   "SAI1": "bi-chan\nghi-de",
+   "SAI2": "cu\ncu",
+   "SAI3": "cu\ncu\nghi-de",
+   "GIAI_THICH": "Khi bật `set -o noclobber`, toán tử `>` bị cấm ghi đè tệp `a.txt` đã tồn tại, nên lần `cat a.txt` đầu tiên vẫn in ra `cu`. Toán tử `>|` ép ghi đè bất chấp `noclobber`, thay nội dung tệp thành `ghi-de`, nên lần `cat a.txt` thứ hai in ra `ghi-de`.",
+   "DUNG": "cu\nghi-de"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh dùng bộ mô tả tệp phụ (`fd 3`) sau in ra những dòng nào và theo thứ tự nào?",
+   "HOI_EN": "What lines, and in what order, does the following snippet using an extra file descriptor (`fd 3`) print?",
+   "LENH": "exec 3> nhat-ky.txt\necho \"ghi-log\" >&3\necho \"ra-man-hinh\"\nexec 3>&-\ncat nhat-ky.txt",
+   "SAI1": "ghi-log\nra-man-hinh",
+   "SAI2": "ghi-log\nra-man-hinh\nghi-log",
+   "SAI3": "ra-man-hinh",
+   "GIAI_THICH": "`exec 3> nhat-ky.txt` mở bộ mô tả tệp số 3 trỏ vào `nhat-ky.txt`. Lệnh `echo \"ghi-log\" >&3` ghi vào tệp đó chứ không in ra màn hình, nên `ra-man-hinh` xuất hiện trước. Lệnh `exec 3>&-` chỉ đóng `fd 3` (không xoá tệp), sau đó `cat nhat-ky.txt` mới in ra `ghi-log`.",
+   "DUNG": "ra-man-hinh\nghi-log"
+  }
+ ],
+ "slug": "lnx-3-1-dong-chuan-chuyen-huong",
+ "loi": []
+}

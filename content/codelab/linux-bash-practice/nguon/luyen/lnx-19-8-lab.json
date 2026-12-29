@@ -1,0 +1,73 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Đưa tệp .env ra khỏi Git mà vẫn giữ trên máy",
+   "TEN_EN": "Take .env out of Git but keep it on disk",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "An sắp mở dự án bán hàng cho cả nhóm xem. May nhìn qua danh sách tệp và giật mình: `.env`, nơi chứa khoá bí mật, đang được Git theo dõi. An chờ bạn xử lý rồi mới dám chia sẻ.\n\nHãy làm cho:\n- Git **không còn theo dõi** `.env`, và phần đó đã nằm trong **một commit mới**.\n- `.env` **vẫn còn nguyên** trên máy, vì dự án cần nó để chạy.\n- Từ nay `git add .` không gom lại `.env` nữa, nhờ một dòng trong `.gitignore`.\n- `.env.example` (tệp mẫu, không có khoá thật) vẫn được theo dõi như cũ.",
+   "DE_EN": "An is about to share the shop project with the team. May glances at the file list and gasps: `.env`, which holds a secret key, is tracked by Git. An is waiting for you before sharing anything.\n\nMake it so that:\n- Git **no longer tracks** `.env`, and that change is in **a new commit**.\n- `.env` is **still intact** on disk, because the project needs it to run.\n- From now on `git add .` does not pick `.env` up again, thanks to a line in `.gitignore`.\n- `.env.example` (the sample, no real key) is still tracked as before.",
+   "GOI_Y1": "Thêm dòng vào `.gitignore` là chưa đủ: tệp đã được theo dõi thì Git vẫn theo dõi tiếp. Cần một lệnh để Git \"quên\" nó.",
+   "GOI_Y2": "`git rm --cached .env` bỏ tệp khỏi Git nhưng giữ trên đĩa. Thiếu `--cached` là tệp trên đĩa cũng mất. Sau đó `git add .gitignore` rồi commit.",
+   "CHUAN_BI": "printf 'CONG=21510\\nKHOA_DON_HANG=khoa-tap-luyen-khong-that\\n' > .env\nprintf 'CONG=21510\\nKHOA_DON_HANG=\\n' > .env.example\nprintf 'node_modules/\\n' > .gitignore\nprintf 'echo \"cua hang mo cua\"\\n' > chay.sh\ngit init -q -b main .\ngit config user.name \"An\"\ngit config user.email \"an@vi-du.example\"\ngit config commit.gpgsign false\ngit add . && git commit -q -m \"khoi tao\"",
+   "KIEM": "if [ ! -f .env ] || ! grep -qx 'KHOA_DON_HANG=khoa-tap-luyen-khong-that' .env; then echo \"Tệp .env trên máy đã mất hoặc bị đổi, dự án sẽ không chạy được. Gõ luyen lam-lai để thử lại.\"; exit 1; fi\nif git ls-files --error-unmatch .env > /dev/null 2>&1; then echo \"Git vẫn đang theo dõi .env.\"; exit 1; fi\nif git cat-file -e HEAD:.env 2>/dev/null; then echo \"Bạn đã bỏ .env khỏi vùng chuẩn bị, nhưng chưa commit.\"; exit 1; fi\nif ! git check-ignore -q .env; then echo \".env chưa bị bỏ qua: lần tới git add . sẽ gom nó lại.\"; exit 1; fi\nif ! git cat-file -e HEAD:.env.example 2>/dev/null || git check-ignore -q .env.example; then echo \".env.example phải vẫn được Git theo dõi, và không bị .gitignore bỏ qua.\"; exit 1; fi\nif ! git diff --quiet HEAD -- .gitignore; then echo \"Phần sửa .gitignore chưa được commit.\"; exit 1; fi\nif ! grep -qx 'node_modules/' .gitignore; then echo \"Dòng node_modules/ cũ trong .gitignore đã mất.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# --cached chỉ bỏ khỏi Git, tệp trên đĩa còn nguyên\necho '.env' >> .gitignore\ngit rm -q --cached .env\ngit add .gitignore\ngit commit -q -m \"ngung theo doi .env\"",
+   "SAI": "# Chỉ thêm .gitignore: tệp đã được theo dõi thì Git vẫn theo dõi tiếp\necho '.env' >> .gitignore\ngit add .gitignore\ngit commit -q -m \"bo qua .env\"",
+   "GIAI_THICH": "`.gitignore` chỉ có tác dụng với tệp Git **chưa** theo dõi, nên phải thêm bước `git rm --cached`. Còn một việc nữa ngoài đời: các commit cũ vẫn giữ nội dung `.env`. Nếu kho đã từng được đẩy lên mạng thì phải **đổi khoá mới**, xoá tệp không làm khoá cũ an toàn trở lại."
+  },
+  {
+   "TEN_VI": "Đọc báo cáo chấm và sửa phần nhận đơn",
+   "TEN_EN": "Read the test report and fix order intake",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Trang đặt hàng của quán gọi `nhan-don.sh` mỗi khi có khách. Trang nói đơn nào cũng \"thành công\", kể cả đơn có số lượng 0, nên bếp đang rối. May gửi bạn báo cáo chấm trong `bao-cao.txt`.\n\n`nhan-don.sh` nhận hai thứ, tên món và số lượng, rồi in 1 dòng gồm **mã trạng thái** và lời nhắn. Quy ước của nhóm:\n- Đơn hợp lệ: `201 da tao don: <tên món> x<số lượng>`\n- Thiếu tên món: `400 thieu ten mon`\n- Số lượng không phải số nguyên từ 1 tới 20: `400 so luong phai tu 1 toi 20`\n\nNếu sai cả hai thì báo thiếu tên món trước. Script luôn thoát mã `0`, vì trang chỉ đọc dòng chữ. Hãy sửa `nhan-don.sh` cho đúng quy ước.",
+   "DE_EN": "The shop's order page calls `nhan-don.sh` for every customer. It says every order \"succeeded\", even with quantity 0, and the kitchen is in chaos. May sends you the test report in `bao-cao.txt`.\n\n`nhan-don.sh` takes two things, a dish name and a quantity, and prints 1 line with a **status code** and a message. The team's convention:\n- Valid order: `201 da tao don: <dish> x<quantity>`\n- Missing dish name: `400 thieu ten mon`\n- Quantity is not a whole number from 1 to 20: `400 so luong phai tu 1 toi 20`\n\nIf both are wrong, report the missing name first. The script always exits with `0`, because the page only reads the text. Fix `nhan-don.sh` to follow the convention.",
+   "GOI_Y1": "Đọc `bao-cao.txt`: mỗi dòng `DO` cho biết đã gọi gì, mong gì và thực tế ra gì. Gọi lại đúng lệnh đó để tự thấy.",
+   "GOI_Y2": "Kiểm bằng `case`: `case \"$so\" in ''|*[!0-9]*) ... ;; esac` bắt mọi thứ không phải chữ số. Sau đó mới so lớn nhỏ bằng `[ \"$so\" -lt 1 ] || [ \"$so\" -gt 20 ]`.",
+   "CHUAN_BI": "cat > nhan-don.sh <<'EOF'\n#!/usr/bin/env bash\n# dung: bash nhan-don.sh <ten mon> <so luong>\nmon=$1\nso=$2\nif [ \"$so\" -gt 20 ]; then\n  echo \"200 so luong qua lon\"\nelse\n  echo \"200 da tao don: $mon x$so\"\nfi\nEOF\ncat > bao-cao.txt <<'EOF'\nDO  nhan-don.sh \"Banh mi\" 2     mong: 201 da tao don: Banh mi x2          thuc te: 200 da tao don: Banh mi x2\nDO  nhan-don.sh \"\" 2            mong: 400 thieu ten mon                   thuc te: 200 da tao don:  x2\nDO  nhan-don.sh \"Banh mi\" 0     mong: 400 so luong phai tu 1 toi 20       thuc te: 200 da tao don: Banh mi x0\nDO  nhan-don.sh \"Banh mi\" hai   mong: 400 so luong phai tu 1 toi 20       thuc te: 200 da tao don: Banh mi xhai\n0 xanh, 4 do\nEOF",
+   "KIEM": "if [ ! -s nhan-don.sh ]; then echo \"Không thấy nhan-don.sh, hoặc tệp đang trống.\"; exit 1; fi\nthu() {\n  ra=$(bash nhan-don.sh \"$2\" \"$3\" 2>&1); ma=$?\n  if [ \"$ra\" != \"$1\" ]; then echo \"Gọi nhan-don.sh \\\"$2\\\" \\\"$3\\\" thì script in ra: ${ra:-không có gì}. Chưa đúng quy ước.\"; exit 1; fi\n  if [ $ma != 0 ]; then echo \"Gọi nhan-don.sh \\\"$2\\\" \\\"$3\\\" thì script thoát mã $ma, trong khi đề cần mã 0.\"; exit 1; fi\n}\ns=\"400 so luong phai tu 1 toi 20\"\nthu \"201 da tao don: Banh mi x2\" \"Banh mi\" 2\nthu \"201 da tao don: Pho * dac biet x20\" \"Pho * dac biet\" 20\nthu \"201 da tao don: Che x1\" \"Che\" 1\nthu \"400 thieu ten mon\" \"\" 2\nthu \"400 thieu ten mon\" \"\" 0\nthu \"$s\" \"Che\" 0\nthu \"$s\" \"Che\" 21\nthu \"$s\" \"Che\" -3\nthu \"$s\" \"Che\" hai\nthu \"$s\" \"Che\" 1.5\nthu \"$s\" \"Che\" \"\"\nexit 0",
+   "LOI_GIAI": "# Kiểm lần lượt: tên món, có phải số không, rồi mới so lớn nhỏ\ncat > nhan-don.sh <<'EOF'\n#!/usr/bin/env bash\n# dung: bash nhan-don.sh <ten mon> <so luong>\nmon=${1:-}\nso=${2:-}\nloi=\"400 so luong phai tu 1 toi 20\"\nif [ -z \"$mon\" ]; then echo \"400 thieu ten mon\"; exit 0; fi\ncase \"$so\" in ''|*[!0-9]*) echo \"$loi\"; exit 0 ;; esac\nif [ \"$so\" -lt 1 ] || [ \"$so\" -gt 20 ]; then echo \"$loi\"; exit 0; fi\necho \"201 da tao don: $mon x$so\"\nEOF",
+   "SAI": "# Chỉ chữa đúng bốn dòng trong báo cáo, quên giới hạn trên và số âm\ncat > nhan-don.sh <<'EOF'\nif [ -z \"$1\" ]; then echo \"400 thieu ten mon\"\nelif [ \"$2\" = 0 ] || [ \"$2\" = hai ]; then echo \"400 so luong phai tu 1 toi 20\"\nelse echo \"201 da tao don: $1 x$2\"; fi\nEOF",
+   "GIAI_THICH": "Bản cũ hỏng ở hai chỗ: mã `200` cho mọi trường hợp, và phép so `-gt` gặp chữ `hai` thì chỉ kêu lỗi rồi rơi xuống nhánh \"đã tạo\". Báo cáo chấm chỉ nêu vài ví dụ, còn **quy ước** mới là thứ phải đúng. Hãy chữa theo quy ước, rồi thử thêm những giá trị ở hai mép như 1, 20, 0 và 21."
+  },
+  {
+   "TEN_VI": "Lab tổng hợp: ba lỗi, ba commit",
+   "TEN_EN": "Final lab: three bugs, three commits",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Chiều nay cả nhóm trình bày cửa hàng, mà `bash cham.sh` còn đỏ. An đi vắng, để lại kho Git này cho bạn. Mã có **ba lỗi ở ba tệp** trong `src/`:\n- `src/gia.sh` tính tiền sau giảm giá.\n- `src/cong.sh` chọn cổng để chạy.\n- `src/don.sh` tạo đơn, dạng JSON.\n\nĐọc báo cáo, sửa cho mọi dòng xanh, và chốt **mỗi lỗi một commit**, mỗi commit chỉ đụng một tệp trong `src/`. Nhờ vậy nếu một chỗ sửa gây chuyện, nhóm lùi đúng chỗ đó.\n\nKhông sửa `cham.sh`. Máy chấm còn thử thêm số khác, nên đừng viết chết kết quả.",
+   "DE_EN": "The team demos the shop this afternoon and `bash cham.sh` is still red. An is away and left you this Git repo. The code has **three bugs in three files** under `src/`:\n- `src/gia.sh` computes the price after a discount.\n- `src/cong.sh` picks the port to run on.\n- `src/don.sh` creates an order as JSON.\n\nRead the report, make every line green, and make **one commit per bug**, each touching a single file in `src/`. If one fix causes trouble, the team can then revert just that one.\n\nDo not edit `cham.sh`. The checker tries other numbers too, so do not hard-code results.",
+   "GOI_Y1": "Sửa từng tệp một, theo vòng: `bash cham.sh`, đọc một dòng `DO`, sửa, chạy lại, `git diff`, `git commit`. Đừng sửa cả ba rồi mới commit.",
+   "GOI_Y2": "`gia.sh`: giảm giá thì phải lấy `100 - phan_tram`. `cong.sh`: `${CONG:-21510}` nghĩa là \"dùng CONG nếu có, không thì 21510\". `don.sh`: số trong JSON không nằm trong ngoặc kép, nên dùng `--argjson` cho nó.",
+   "CHUAN_BI": "mkdir src\ncat > src/gia.sh <<'EOF'\n#!/usr/bin/env bash\n# dung: bash src/gia.sh <tien> <phan tram giam>\necho $(($1 * (100 + $2) / 100))\nEOF\ncat > src/cong.sh <<'EOF'\n#!/usr/bin/env bash\n# In ra cong se chay. Muon doi thi dat bien CONG.\nCONG=21510\necho \"$CONG\"\nEOF\ncat > src/don.sh <<'EOF'\n#!/usr/bin/env bash\n# dung: bash src/don.sh <ten mon> <so luong>\njq -n -c --arg mon \"$1\" --arg so \"$2\" '{mon: $mon, so_luong: $so}'\nEOF\ncat > cham.sh <<'EOF'\n#!/usr/bin/env bash\ndo=0\nthu() { if [ \"$2\" = \"$3\" ]; then echo \"xanh  $1\"; else echo \"DO    $1: mong [$2], thuc te [$3]\"; do=$((do + 1)); fi; }\nthu \"giam 10 phan tram cua 200000\" 180000 \"$(bash src/gia.sh 200000 10)\"\nthu \"khong giam\" 50000 \"$(bash src/gia.sh 50000 0)\"\nthu \"cong mac dinh\" 21510 \"$(env -u CONG bash src/cong.sh)\"\nthu \"doi cong bang bien CONG\" 4000 \"$(CONG=4000 bash src/cong.sh)\"\nthu \"don la JSON, so luong la so\" '{\"mon\":\"Banh mi\",\"so_luong\":2}' \"$(bash src/don.sh 'Banh mi' 2)\"\necho \"con $do dong do\"\n[ \"$do\" = 0 ]\nEOF\ngit init -q -b main .\ngit config user.name \"An\"\ngit config user.email \"an@vi-du.example\"\ngit config commit.gpgsign false\ngit add . && git commit -q -m \"ban cua An\"",
+   "KIEM": "goc=$(git rev-list --max-parents=0 HEAD)\nif ! git diff --quiet \"$goc\" -- cham.sh; then echo \"cham.sh đã bị sửa. Hãy sửa mã trong src/.\"; exit 1; fi\nif ! bash cham.sh > /dev/null 2>&1; then echo \"bash cham.sh vẫn còn dòng DO.\"; exit 1; fi\nif [ \"$(bash src/gia.sh 80000 25)\" != 60000 ] || [ \"$(bash src/gia.sh 80000 100)\" != 0 ]; then echo \"src/gia.sh đúng với cham.sh nhưng sai với số khác.\"; exit 1; fi\nif [ \"$(CONG=5005 bash src/cong.sh)\" != 5005 ]; then echo \"src/cong.sh chưa nhận mọi giá trị của biến CONG.\"; exit 1; fi\nif [ \"$(bash src/don.sh 'Tra \"da\"' 7 | jq -r '.mon, (.so_luong + 1)' 2>/dev/null)\" != 'Tra \"da\"\n8' ]; then echo \"src/don.sh sai khi tên món có dấu ngoặc kép.\"; exit 1; fi\nif ! git diff --quiet HEAD -- src; then echo \"Còn phần sửa trong src/ chưa commit.\"; exit 1; fi\nfor f in src/gia.sh src/cong.sh src/don.sh; do\n  rieng=0\n  for c in $(git rev-list \"$goc\"..HEAD); do\n    if [ \"$(git diff-tree --no-commit-id --name-only -r \"$c\")\" = \"$f\" ]; then rieng=1; fi\n  done\n  if [ $rieng = 0 ]; then echo \"Chưa có commit nào chỉ chứa phần sửa của $f. Mỗi lỗi cần một commit riêng.\"; exit 1; fi\ndone\nfor c in $(git rev-list \"$goc\"..HEAD); do\n  if [ \"$(git diff-tree --no-commit-id --name-only -r \"$c\" | grep -c '^src/')\" -gt 1 ]; then echo \"Có một commit sửa nhiều tệp trong src/ cùng lúc.\"; exit 1; fi\ndone\nexit 0",
+   "LOI_GIAI": "# Mỗi lỗi: sửa, rồi commit đúng một tệp\nsed 's/100 + /100 - /' src/gia.sh > tam && mv tam src/gia.sh\ngit commit -q -m \"gia: giam gia phai tru di\" src/gia.sh\nsed 's/^CONG=21510$/CONG=${CONG:-21510}/' src/cong.sh > tam && mv tam src/cong.sh\ngit commit -q -m \"cong: nhan bien CONG tu ben ngoai\" src/cong.sh\nsed 's/--arg so/--argjson so/' src/don.sh > tam && mv tam src/don.sh\ngit commit -q -m \"don: so luong la so trong JSON\" src/don.sh\nbash cham.sh",
+   "SAI": "# Sửa đúng cả ba nhưng gom vào một commit, sau này không lùi riêng được\nsed 's/100 + /100 - /' src/gia.sh > tam && mv tam src/gia.sh\nsed 's/^CONG=21510$/CONG=${CONG:-21510}/' src/cong.sh > tam && mv tam src/cong.sh\nsed 's/--arg so/--argjson so/' src/don.sh > tam && mv tam src/don.sh\ngit commit -q -am \"sua het loi\"",
+   "GIAI_THICH": "Đây là cả vòng làm việc thu nhỏ: báo cáo đỏ, tìm đúng tệp, sửa một chỗ, chạy lại, chốt một commit. Chia nhỏ như vậy thì `git revert` lùi được đúng một chỗ sửa mà không kéo theo hai chỗ kia. Lỗi thứ ba hay gặp ngoài đời: nhìn bằng mắt thấy số 2, nhưng máy phân biệt `2` với `\"2\"`."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Khi biến không có, biến có nhưng rỗng, và biến có giá trị: ba dòng này in ra gì?",
+   "HOI_EN": "Variable unset, empty, then set: what do these three lines print?",
+   "LENH": "unset CONG; echo \"${CONG:-21510}\"\nCONG=; echo \"${CONG:-21510}\"\nCONG=4000; echo \"${CONG:-21510}\"",
+   "SAI1": "21510\n\n4000",
+   "SAI2": "21510\n21510\n21510",
+   "SAI3": "4000\n4000\n4000",
+   "GIAI_THICH": "`${CONG:-21510}` dùng giá trị dự phòng cả khi biến chưa có lẫn khi biến rỗng. Có giá trị thật thì giá trị đó thắng. Phần dự phòng chỉ dùng tại chỗ, không gán vào biến.",
+   "DUNG": "21510\n21510\n4000"
+  },
+  {
+   "HOI_VI": "Bash chia số nguyên. Hai cách viết này ra cùng một số không?",
+   "HOI_EN": "Bash divides whole numbers. Do these two give the same result?",
+   "LENH": "echo $((150 * 90 / 100))\necho $((90 / 100 * 150))",
+   "SAI1": "135\n135",
+   "SAI2": "0\n135",
+   "SAI3": "135\n150",
+   "GIAI_THICH": "Bash bỏ hết phần lẻ sau mỗi phép chia. `90 / 100` ra `0`, nhân tiếp vẫn là `0`. Vì vậy khi tính phần trăm hãy nhân trước, chia sau.",
+   "DUNG": "135\n0"
+  }
+ ],
+ "slug": "lnx-19-8-lab",
+ "loi": []
+}

@@ -1,0 +1,40 @@
+{
+ "id": "zh-n1-kan-dianying",
+ "nn": "zh",
+ "cap": "HSK1",
+ "tua": "明天看电影",
+ "tuaViet": "Mai đi xem phim",
+ "gioiThieu": "Lý Nguyệt rủ Vương Minh đi xem phim. Hai bạn hẹn lúc mấy giờ, ở đâu?",
+ "nguoi": [
+  {"ma": "A", "ten": "{李月|Lǐ Yuè}", "giong": "zh-nu"},
+  {"ma": "B", "ten": "{王明|Wáng Míng}", "giong": "zh-nam"}
+ ],
+ "dong": [
+  {"ai": "A", "t": "{王明|Wáng Míng}，{明天|míngtiān}{你|nǐ}{有|yǒu}{时间|shíjiān}{吗|ma}？", "v": "Vương Minh, mai cậu có thời gian không?"},
+  {"ai": "B", "t": "{明天|míngtiān}{上午|shàngwǔ}{我|wǒ}{有|yǒu}{课|kè}，{下午|xiàwǔ}{没有|méiyǒu}{课|kè}。", "v": "Sáng mai tớ có tiết, chiều thì không."},
+  {"ai": "A", "t": "{下午|xiàwǔ}{我们|wǒmen}{去|qù}{看|kàn}{电影|diànyǐng}，{好|hǎo}{吗|ma}？", "v": "Chiều mình đi xem phim nhé?"},
+  {"ai": "B", "t": "{好|hǎo}{啊|a}！{几|jǐ}{点|diǎn}{的|de}{电影|diànyǐng}？", "v": "Được đấy! Phim mấy giờ?"},
+  {"ai": "A", "t": "{三|sān}{点|diǎn}{的|de}。", "v": "Ba giờ."},
+  {"ai": "B", "t": "{电影院|diànyǐngyuàn}{在|zài}{哪儿|nǎr}？", "v": "Rạp ở đâu?"},
+  {"ai": "A", "t": "{在|zài}{学校|xuéxiào}{后边|hòubian}，{很|hěn}{近|jìn}。", "v": "Ở phía sau trường, gần lắm."},
+  {"ai": "B", "t": "{那|nà}{我们|wǒmen}{两|liǎng}{点|diǎn}{半|bàn}{在|zài}{学校|xuéxiào}{见|jiàn}{吧|ba}。", "v": "Vậy hai rưỡi mình gặp nhau ở trường nhé."},
+  {"ai": "A", "t": "{好|hǎo}！{看|kàn}{电影|diànyǐng}{以前|yǐqián}，{我|wǒ}{请|qǐng}{你|nǐ}{喝|hē}{茶|chá}。", "v": "Được! Trước khi xem phim, tớ mời cậu uống trà."},
+  {"ai": "B", "t": "{谢谢|xièxie}！{明天|míngtiān}{见|jiàn}！", "v": "Cảm ơn cậu! Mai gặp nhé!"}
+ ],
+ "tuVung": [
+  {"chu": "时间", "doc": "shíjiān", "nghia": "thời gian"},
+  {"chu": "上午", "doc": "shàngwǔ", "nghia": "buổi sáng"},
+  {"chu": "下午", "doc": "xiàwǔ", "nghia": "buổi chiều"},
+  {"chu": "电影", "doc": "diànyǐng", "nghia": "phim"},
+  {"chu": "电影院", "doc": "diànyǐngyuàn", "nghia": "rạp chiếu phim"},
+  {"chu": "后边", "doc": "hòubian", "nghia": "phía sau"},
+  {"chu": "半", "doc": "bàn", "nghia": "nửa, rưỡi"},
+  {"chu": "请", "doc": "qǐng", "nghia": "mời"}
+ ],
+ "cauHoi": [
+  {"question": "Sáng mai Vương Minh bận gì?", "options": ["Đi làm thêm", "Có tiết học", "Đi khám bệnh", "Đi uống trà"], "answer": "Có tiết học", "correctIndex": 1, "explanation": "明天上午我有课: 有课 là có tiết học."},
+  {"question": "Phim bắt đầu lúc mấy giờ?", "options": ["3 giờ", "3 giờ 30", "2 giờ", "2 giờ 30"], "answer": "3 giờ", "correctIndex": 0, "explanation": "三点的 trả lời cho 几点的电影. Hai rưỡi là giờ hẹn gặp, không phải giờ chiếu."},
+  {"question": "Rạp chiếu phim ở đâu?", "options": ["Phía sau trường", "Bên trong trường", "Cạnh nhà Lý Nguyệt", "Phía trước trường"], "answer": "Phía sau trường", "correctIndex": 0, "explanation": "在学校后边，很近: 后边 là phía sau."},
+  {"question": "Trước khi xem phim, hai bạn định làm gì?", "options": ["Đi mua sách", "Đi ăn cơm", "Về nhà Vương Minh", "Đi uống trà"], "answer": "Đi uống trà", "correctIndex": 3, "explanation": "看电影以前，我请你喝茶: ……以前 là trước khi làm việc gì đó."}
+ ]
+}

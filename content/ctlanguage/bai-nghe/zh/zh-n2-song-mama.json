@@ -1,0 +1,43 @@
+{
+ "id": "zh-n2-song-mama",
+ "nn": "zh",
+ "cap": "HSK2",
+ "tua": "送妈妈什么？",
+ "tuaViet": "Tặng mẹ gì đây?",
+ "gioiThieu": "Sắp tới sinh nhật mẹ. Hai anh em bàn xem nên tặng gì.",
+ "nguoi": [
+  {"ma": "A", "ten": "{小雪|Xiǎoxuě}", "giong": "zh-nu"},
+  {"ma": "B", "ten": "{哥哥|gēge}", "giong": "zh-nam"}
+ ],
+ "dong": [
+  {"ai": "A", "t": "{哥哥|gēge}，{下|xià}{个|gè}{星期二|xīngqī'èr}{是|shì}{妈妈|māma}{的|de}{生日|shēngrì}，{我们|wǒmen}{送|sòng}{什么|shénme}？", "v": "Anh ơi, thứ Ba tuần sau là sinh nhật mẹ, mình tặng gì?"},
+  {"ai": "B", "t": "{送|sòng}{一|yí}{件|jiàn}{红色|hóngsè}{的|de}{衣服|yīfu}，{怎么样|zěnmeyàng}？", "v": "Tặng một cái áo đỏ, được không?"},
+  {"ai": "A", "t": "{去年|qùnián}{我们|wǒmen}{已经|yǐjīng}{送|sòng}{过|guo}{衣服|yīfu}{了|le}。", "v": "Năm ngoái mình tặng áo rồi mà."},
+  {"ai": "B", "t": "{那|nà}{买|mǎi}{一|yí}{个|gè}{新|xīn}{手机|shǒujī}{吧|ba}。", "v": "Vậy mua điện thoại mới đi."},
+  {"ai": "A", "t": "{手机|shǒujī}{太|tài}{贵|guì}{了|le}，{我们|wǒmen}{没有|méiyǒu}{那么|nàme}{多|duō}{钱|qián}。", "v": "Điện thoại đắt lắm, mình không có nhiều tiền thế."},
+  {"ai": "B", "t": "{妈妈|māma}{每天|měitiān}{晚上|wǎnshang}{都|dōu}{看|kàn}{书|shū}，{她|tā}{说|shuō}{房间|fángjiān}{里|lǐ}{不|bú}{太|tài}{亮|liàng}。", "v": "Tối nào mẹ cũng đọc sách, mẹ bảo trong phòng không đủ sáng."},
+  {"ai": "A", "t": "{对|duì}{啊|a}！{我们|wǒmen}{可以|kěyǐ}{送|sòng}{她|tā}{一|yí}{个|gè}{台灯|táidēng}。", "v": "Đúng rồi! Mình có thể tặng mẹ một cái đèn bàn."},
+  {"ai": "B", "t": "{这个|zhège}{好|hǎo}，{也|yě}{不|bú}{贵|guì}。{明天|míngtiān}{去|qù}{买|mǎi}{吗|ma}？", "v": "Hay đấy, cũng không đắt. Mai đi mua à?"},
+  {"ai": "A", "t": "{明天|míngtiān}{我|wǒ}{有|yǒu}{考试|kǎoshì}，{后天|hòutiān}{吧|ba}。", "v": "Mai em có bài kiểm tra, ngày kia đi."},
+  {"ai": "B", "t": "{好|hǎo}，{后天|hòutiān}{下午|xiàwǔ}{四|sì}{点|diǎn}，{我|wǒ}{去|qù}{学校|xuéxiào}{找|zhǎo}{你|nǐ}。", "v": "Được, bốn giờ chiều ngày kia anh tới trường tìm em."},
+  {"ai": "A", "t": "{哥哥|gēge}，{别|bié}{告诉|gàosu}{妈妈|māma}！", "v": "Anh ơi, đừng nói với mẹ nhé!"}
+ ],
+ "tuVung": [
+  {"chu": "送", "doc": "sòng", "nghia": "tặng"},
+  {"chu": "生日", "doc": "shēngrì", "nghia": "sinh nhật"},
+  {"chu": "件", "doc": "jiàn", "nghia": "cái (lượng từ cho quần áo)"},
+  {"chu": "去年", "doc": "qùnián", "nghia": "năm ngoái"},
+  {"chu": "已经", "doc": "yǐjīng", "nghia": "đã"},
+  {"chu": "贵", "doc": "guì", "nghia": "đắt"},
+  {"chu": "亮", "doc": "liàng", "nghia": "sáng"},
+  {"chu": "台灯", "doc": "táidēng", "nghia": "đèn bàn"},
+  {"chu": "后天", "doc": "hòutiān", "nghia": "ngày kia"},
+  {"chu": "告诉", "doc": "gàosu", "nghia": "nói cho biết"}
+ ],
+ "cauHoi": [
+  {"question": "Vì sao hai anh em không tặng quần áo?", "options": ["Mẹ không thích màu đỏ", "Không biết mẹ mặc cỡ nào", "Quần áo quá đắt", "Năm ngoái đã tặng rồi"], "answer": "Năm ngoái đã tặng rồi", "correctIndex": 3, "explanation": "去年我们已经送过衣服了: đã tặng rồi. Chê đắt là chê điện thoại."},
+  {"question": "Cuối cùng hai anh em chọn món quà nào?", "options": ["Sách", "Đèn bàn", "Áo đỏ", "Điện thoại"], "answer": "Đèn bàn", "correctIndex": 1, "explanation": "我们可以送她一个台灯, và người anh đồng ý: 这个好."},
+  {"question": "Vì sao món quà ấy hợp với mẹ?", "options": ["Mẹ vừa chuyển phòng", "Mẹ hay đi làm về muộn vào buổi tối", "Đèn cũ của mẹ bị vỡ", "Mẹ hay đọc sách buổi tối"], "answer": "Mẹ hay đọc sách buổi tối", "correctIndex": 3, "explanation": "妈妈每天晚上都看书，她说房间里不太亮: tối nào mẹ cũng đọc sách mà phòng không đủ sáng."},
+  {"question": "Khi nào hai anh em đi mua?", "options": ["Thứ Ba tuần sau", "Ngày kia", "Tối nay", "Ngày mai"], "answer": "Ngày kia", "correctIndex": 1, "explanation": "明天我有考试，后天吧: mai bận thi nên đổi sang 后天. Thứ Ba là sinh nhật mẹ."}
+ ]
+}

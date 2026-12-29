@@ -1,0 +1,40 @@
+{
+ "id": "zh-n1-shei-de-shu",
+ "nn": "zh",
+ "cap": "HSK1",
+ "tua": "这是谁的书？",
+ "tuaViet": "Đây là sách của ai?",
+ "gioiThieu": "Cô giáo nhặt được một quyển sách không ghi tên. Tiểu Minh giúp cô tìm ra chủ.",
+ "nguoi": [
+  {"ma": "A", "ten": "{老师|lǎoshī}", "giong": "zh-nu"},
+  {"ma": "B", "ten": "{小明|Xiǎomíng}", "giong": "zh-nam"}
+ ],
+ "dong": [
+  {"ai": "A", "t": "{小明|Xiǎomíng}，{这|zhè}{是|shì}{你|nǐ}{的|de}{书|shū}{吗|ma}？", "v": "Tiểu Minh, đây là sách của em à?"},
+  {"ai": "B", "t": "{不|bú}{是|shì}，{老师|lǎoshī}。{我|wǒ}{的|de}{书|shū}{在|zài}{这儿|zhèr}。", "v": "Dạ không ạ. Sách của em ở đây."},
+  {"ai": "A", "t": "{那|nà}{这|zhè}{本|běn}{书|shū}{是|shì}{谁|shéi}{的|de}？", "v": "Vậy quyển này là của ai?"},
+  {"ai": "B", "t": "{书|shū}{上|shàng}{有|yǒu}{名字|míngzi}{吗|ma}？", "v": "Trên sách có tên không ạ?"},
+  {"ai": "A", "t": "{没有|méiyǒu}{名字|míngzi}，{里边|lǐbian}{有|yǒu}{一|yì}{张|zhāng}{车票|chēpiào}。", "v": "Không có tên, bên trong có một tấm vé xe."},
+  {"ai": "B", "t": "{是|shì}{去|qù}{哪儿|nǎr}{的|de}{车票|chēpiào}？", "v": "Vé đi đâu ạ?"},
+  {"ai": "A", "t": "{去|qù}{北京|Běijīng}{的|de}，{今天|jīntiān}{下午|xiàwǔ}{四|sì}{点|diǎn}。", "v": "Đi Bắc Kinh, bốn giờ chiều nay."},
+  {"ai": "B", "t": "{小红|Xiǎohóng}{今天|jīntiān}{回|huí}{北京|Běijīng}！{这|zhè}{是|shì}{她|tā}{的|de}{书|shū}。", "v": "Hôm nay Tiểu Hồng về Bắc Kinh! Đây là sách của bạn ấy."},
+  {"ai": "A", "t": "{她|tā}{现在|xiànzài}{在|zài}{哪儿|nǎr}？", "v": "Giờ bạn ấy ở đâu?"},
+  {"ai": "B", "t": "{她|tā}{在|zài}{饭店|fàndiàn}{吃饭|chīfàn}{呢|ne}。{我|wǒ}{去|qù}{找|zhǎo}{她|tā}！", "v": "Bạn ấy đang ăn cơm ở quán. Em đi tìm bạn ấy ạ!"}
+ ],
+ "tuVung": [
+  {"chu": "谁", "doc": "shéi", "nghia": "ai"},
+  {"chu": "本", "doc": "běn", "nghia": "quyển (lượng từ cho sách)"},
+  {"chu": "名字", "doc": "míngzi", "nghia": "tên"},
+  {"chu": "里边", "doc": "lǐbian", "nghia": "bên trong"},
+  {"chu": "张", "doc": "zhāng", "nghia": "tấm, tờ (lượng từ)"},
+  {"chu": "车票", "doc": "chēpiào", "nghia": "vé xe, vé tàu"},
+  {"chu": "饭店", "doc": "fàndiàn", "nghia": "quán ăn"},
+  {"chu": "找", "doc": "zhǎo", "nghia": "tìm"}
+ ],
+ "cauHoi": [
+  {"question": "Trong quyển sách có gì?", "options": ["Một mẩu giấy ghi tên", "Một tờ tiền", "Một tấm vé xe", "Một tấm ảnh"], "answer": "Một tấm vé xe", "correctIndex": 2, "explanation": "里边有一张车票: 车票 là vé xe. Cô giáo nói sách không có tên."},
+  {"question": "Vì sao Tiểu Minh biết chủ quyển sách là ai?", "options": ["Vì cô giáo nhớ quyển sách ấy", "Vì hôm nay Tiểu Hồng về Bắc Kinh", "Vì trên bìa sách có tên của Tiểu Hồng", "Vì Tiểu Hồng gọi điện hỏi"], "answer": "Vì hôm nay Tiểu Hồng về Bắc Kinh", "correctIndex": 1, "explanation": "Vé đi 北京 chiều nay, mà 小红今天回北京, nên bạn ấy đoán ra."},
+  {"question": "Xe chạy lúc nào?", "options": ["4 giờ sáng mai", "4 giờ chiều mai", "4 giờ chiều nay", "10 giờ sáng nay"], "answer": "4 giờ chiều nay", "correctIndex": 2, "explanation": "今天下午四点: hôm nay, buổi chiều, bốn giờ."},
+  {"question": "Lúc này Tiểu Hồng đang làm gì?", "options": ["Đang học bài", "Đang ngồi trên xe", "Đang mua vé", "Đang ăn cơm"], "answer": "Đang ăn cơm", "correctIndex": 3, "explanation": "她在饭店吃饭呢: 在……呢 chỉ việc đang diễn ra."}
+ ]
+}

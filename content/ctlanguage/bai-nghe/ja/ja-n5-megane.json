@@ -1,0 +1,42 @@
+{
+ "id": "ja-n5-megane",
+ "nn": "ja",
+ "cap": "N5",
+ "tua": "めがねはどこですか",
+ "tuaViet": "Kính ở đâu nhỉ?",
+ "gioiThieu": "Anh Tanaka tìm kính khắp nơi. Chị Yamada giúp anh, và kính ở một chỗ không ngờ.",
+ "nguoi": [
+  {"ma": "A", "ten": "{田中|たなか}", "giong": "ja-nam"},
+  {"ma": "B", "ten": "{山田|やまだ}", "giong": "ja-nu"}
+ ],
+ "dong": [
+  {"ai": "A", "t": "{山田|やまだ}さん、わたしのめがねを{見|み}ましたか。", "v": "Chị Yamada, chị có thấy kính của tôi không?"},
+  {"ai": "B", "t": "いいえ。{机|つくえ}の{上|うえ}にありませんか。", "v": "Không. Trên bàn không có à?"},
+  {"ai": "A", "t": "ありません。かばんの{中|なか}にもありません。", "v": "Không có. Trong cặp cũng không."},
+  {"ai": "B", "t": "{昼|ひる}ごはんはどこで{食|た}べましたか。", "v": "Bữa trưa anh ăn ở đâu?"},
+  {"ai": "A", "t": "{会社|かいしゃ}の{前|まえ}の{店|みせ}で、カレーを{食|た}べました。", "v": "Tôi ăn cà ri ở quán trước công ty."},
+  {"ai": "B", "t": "じゃあ、その{店|みせ}に{電話|でんわ}をしましょう。", "v": "Vậy mình gọi điện tới quán đó đi."},
+  {"ai": "A", "t": "はい。{電話番号|でんわばんごう}は……あれ、{字|じ}が{小|ちい}さいですね。", "v": "Vâng. Số điện thoại là… ủa, chữ nhỏ quá."},
+  {"ai": "B", "t": "{田中|たなか}さん、ちょっと{待|ま}ってください。", "v": "Anh Tanaka, chờ một chút."},
+  {"ai": "A", "t": "はい、{何|なん}ですか。", "v": "Vâng, gì thế?"},
+  {"ai": "B", "t": "めがねは、{田中|たなか}さんの{頭|あたま}の{上|うえ}にありますよ。", "v": "Kính ở trên đầu anh kìa."},
+  {"ai": "A", "t": "えっ。あ、{本当|ほんとう}ですね。ありがとうございます。", "v": "Hả. A, đúng thật. Cảm ơn chị."}
+ ],
+ "tuVung": [
+  {"chu": "めがね", "nghia": "kính mắt"},
+  {"chu": "机", "doc": "つくえ", "nghia": "cái bàn"},
+  {"chu": "中", "doc": "なか", "nghia": "bên trong"},
+  {"chu": "昼ごはん", "doc": "ひるごはん", "nghia": "bữa trưa"},
+  {"chu": "会社", "doc": "かいしゃ", "nghia": "công ty"},
+  {"chu": "店", "doc": "みせ", "nghia": "quán, cửa hàng"},
+  {"chu": "電話番号", "doc": "でんわばんごう", "nghia": "số điện thoại"},
+  {"chu": "字", "doc": "じ", "nghia": "chữ"},
+  {"chu": "頭", "doc": "あたま", "nghia": "đầu"}
+ ],
+ "cauHoi": [
+  {"question": "Anh Tanaka nói những chỗ nào không có kính?", "options": ["Trong nhà vệ sinh và ở quán", "Trong tủ và trên bàn", "Trên ghế và trong cặp", "Trên bàn và trong cặp"], "answer": "Trên bàn và trong cặp", "correctIndex": 3, "explanation": "Chị Yamada hỏi 机の上 (trên bàn), anh đáp ありません, rồi thêm かばんの中 (trong cặp) cũng không có."},
+  {"question": "Trưa nay anh Tanaka ăn gì?", "options": ["Bánh mì", "Cà ri", "Mì ramen", "Cơm hộp"], "answer": "Cà ri", "correctIndex": 1, "explanation": "カレーを食べました: ăn cà ri, ở quán trước công ty."},
+  {"question": "Chị Yamada đề nghị làm gì?", "options": ["Đi mua kính mới", "Hỏi mọi người trong công ty", "Gọi điện tới quán ăn", "Quay lại quán ăn tìm"], "answer": "Gọi điện tới quán ăn", "correctIndex": 2, "explanation": "その店に電話をしましょう: 〜ましょう là cùng làm nhé."},
+  {"question": "Kính ở đâu?", "options": ["Trong túi chị Yamada", "Trên đầu anh Tanaka", "Dưới ghế ở quán ăn", "Trên bàn chị Yamada"], "answer": "Trên đầu anh Tanaka", "correctIndex": 1, "explanation": "田中さんの頭の上にありますよ: 頭 là đầu."}
+ ]
+}

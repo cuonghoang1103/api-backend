@@ -15,7 +15,7 @@ const vi = {
   bSauA: 'B phải sau A',
   dsBaiNghe: 'Danh sách bài nghe',
   chuaCoAm: 'Bài nghe này chưa có nguồn âm thanh.',
-  hienTranscript: 'Hiện transcript',
+  hienTranscript: 'Hiện lời gốc',
   hienBanDich: 'Hiện bản dịch',
   cauHoi: 'Câu hỏi',
   loiTaiDs: 'Không tải được danh sách bài nghe',

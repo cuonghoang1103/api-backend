@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { moBaiNghe } from '../../frontend/src/lib/baiNghe';
+import { clipLoi, moBaiNghe } from '../../frontend/src/lib/baiNghe';
 import { boDoc } from '../../frontend/src/lib/baiDoc';
 // @ts-expect-error tệp .mjs thuần, không có khai báo kiểu
 import { THU_MUC_NGHE, bamNghe, dauNghe, docBanGocNghe, docKhoNghe, goiNghe, quyetDinhNghe } from './baiNgheGoi.mjs';
@@ -11,7 +11,7 @@ import { khacNhau } from './napChung.mjs';
 
 type Nn = 'en' | 'ja' | 'zh';
 interface Hoi { question: string; answer: string; options: string[]; correctIndex: number; explanation: string }
-interface Bai { id: string; nn: Nn; cap: string; tua: string; tuaViet: string; audio?: string; transcript?: string; translation?: string; cauHoi: Hoi[]; dong?: { ai: string; t: string; v: string }[] }
+interface Bai { nguoi?: { ma: string; ten: string; giong: string }[]; gioiThieu?: string; tuVung?: { chu: string; doc?: string; nghia: string }[]; id: string; nn: Nn; cap: string; tua: string; tuaViet: string; audio?: string; transcript?: string; translation?: string; cauHoi: Hoi[]; dong?: { ai: string; t: string; v: string }[] }
 const TIENG: Nn[] = ['en', 'zh', 'ja'];
 const KHO = Object.fromEntries(TIENG.map((nn) => [nn, docKhoNghe(nn)])) as Record<Nn, Bai[]>;
 const VIET = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
@@ -39,6 +39,31 @@ test('bài nghe: đủ phần, câu hỏi một đáp án, lời giải tiếng 
     if (!tong) continue;
     assert.ok(Math.max(...cho) - Math.min(...cho) <= 3, `${nn}: vị trí đáp án lệch ${cho}`);
     assert.ok(lo <= tong * 0.35, `${nn}: đáp án đúng dài nhất ${lo}/${tong}`);
+  }
+});
+
+test('hội thoại Trung, Nhật: hai bài mỗi cấp, đúng giọng của tiếng đó, đủ dịch và cách đọc', () => {
+  const dem = (nn: Nn) => KHO[nn].reduce<Record<string, number>>((o, b) => ({ ...o, [b.cap]: (o[b.cap] ?? 0) + 1 }), {});
+  assert.deepEqual(dem('zh'), { HSK1: 2, HSK2: 2, HSK3: 2, HSK4: 2 });
+  assert.deepEqual(dem('ja'), { N5: 2, N4: 2, N3: 2 });
+  for (const b of [...KHO.zh, ...KHO.ja]) {
+    assert.equal(b.nguoi!.length, 2, b.id);
+    assert.equal(new Set(b.nguoi!.map((n) => n.giong)).size, 2, `${b.id}: hai người phải khác giọng`);
+    assert.ok(b.gioiThieu && b.tuVung!.length >= 8, b.id);
+    for (const n of b.nguoi!) { assert.ok(n.giong.startsWith(b.nn), b.id); assert.ok(b.dong!.some((x) => x.ai === n.ma), b.id); }
+    const mo = moBaiNghe(goiNghe(b));
+    for (const x of b.dong!) {
+      assert.match(x.v, VIET, `${b.id}: ${x.t}`);
+      const clip = clipLoi(mo.hoiThoai!, x, b.nn);
+      assert.equal(clip.voice, b.nguoi!.find((n) => n.ma === x.ai)!.giong);
+      assert.ok(clip.text.length < 200, `${b.id}: câu quá dài để đọc`);
+    }
+    const chu = [...b.nguoi!.map((n) => n.ten), ...b.dong!.map((x) => x.t), ...b.cauHoi.filter((q) => !VIET.test(q.question)).flatMap((q) => [q.question, ...q.options])];
+    for (const s of chu) {
+      assert.doesNotMatch(s.replace(/\{[^|{}]+\|[^|{}]+\}/g, ''), /[\p{Script=Han}[\]|{}]/u, `${b.id}: chữ thiếu cách đọc: ${s}`);
+      for (const m of s.matchAll(/\{([^|{}]+)\|([^|{}]+)\}/g)) assert.match(m[2]!, b.nn === 'ja' ? /^[ぁ-んー]+$/ : /^[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü' ]+$/i, `${b.id}: ${m[0]}`);
+    }
+    assert.ok(!goiNghe(b).transcript.includes('|') && !goiNghe(b).questions.some((q: Hoi) => q.answer.includes('|')), b.id);
   }
 });
 

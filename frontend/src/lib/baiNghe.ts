@@ -2,7 +2,7 @@
  * Bài nghe riêng của mục Nghe (bảng lang_listening_items). Phần soạn thêm (tựa Việt, người nói, từng lời có cách đọc, bảng từ) nằm ở
  * `questions[0].soan`, do scripts/ctlanguage/baiNgheGoi.mjs đóng gói. Bài cũ không có thì trang hiện như trước. Tệp thuần, có test.
  */
-import { boDoc, type TuDoc } from './baiDoc';
+import { boDoc, type NnDoc, type TuDoc } from './baiDoc';
 import type { ListeningItem } from '@/types/language';
 
 export interface NguoiNoi { ma: string; ten: string; giong: string }
@@ -14,6 +14,9 @@ const chuoi = (x: unknown): x is string => typeof x === 'string' && x.trim() !==
 const bo = (s: string) => s.replace(/\s+/g, '');
 /** Lời trơn của một hội thoại, đúng dạng script nạp ghi vào `transcript`. */
 export const loiTron = (h: HoiThoai): string => h.dong.map((x) => `${boDoc(h.nguoi.find((n) => n.ma === x.ai)?.ten ?? x.ai)}：${boDoc(x.t)}`).join('\n');
+
+/** Một lời để đưa cho bộ phát. Tiếng Nhật giữ ngoặc furigana: bộ phát tự bỏ, riêng cụm có chữ số thì đọc theo kana cho đúng. */
+export const clipLoi = (h: HoiThoai, x: LoiNoi, nn: NnDoc): { text: string; voice: string } => ({ text: nn === 'ja' ? x.t : boDoc(x.t), voice: h.nguoi.find((n) => n.ma === x.ai)!.giong });
 
 export function moBaiNghe(bai: Pick<ListeningItem, 'transcript' | 'questions'>): BaiNgheMo {
   const s = (Array.isArray(bai.questions) ? bai.questions[0]?.soan : undefined) as (Partial<HoiThoai> & { v?: number; tuaViet?: string; gioiThieu?: string; tuVung?: TuDoc[] }) | undefined;

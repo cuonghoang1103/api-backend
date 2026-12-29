@@ -1,0 +1,48 @@
+{
+ "id": "zh-n4-mianshi",
+ "nn": "zh",
+ "cap": "HSK4",
+ "tua": "换个时间面试",
+ "tuaViet": "Xin đổi lịch phỏng vấn",
+ "gioiThieu": "Triệu Cường gọi cho công ty để xin dời buổi phỏng vấn. Công ty cũng có một thay đổi cần báo.",
+ "nguoi": [
+  {"ma": "A", "ten": "{李|Lǐ}{女士|nǚshì}", "giong": "zh-nu"},
+  {"ma": "B", "ten": "{赵强|Zhào Qiáng}", "giong": "zh-nam"}
+ ],
+ "dong": [
+  {"ai": "A", "t": "{您好|nínhǎo}，{这里|zhèlǐ}{是|shì}{新月|Xīnyuè}{公司|gōngsī}。{请问|qǐngwèn}{您|nín}{找|zhǎo}{谁|shéi}？", "v": "Xin chào, đây là công ty Tân Nguyệt. Xin hỏi anh cần gặp ai?"},
+  {"ai": "B", "t": "{您好|nínhǎo}，{我|wǒ}{叫|jiào}{赵强|Zhào Qiáng}，{原来|yuánlái}{约|yuē}{好|hǎo}{明天|míngtiān}{上午|shàngwǔ}{十|shí}{点|diǎn}{去|qù}{面试|miànshì}。", "v": "Chào chị, tôi là Triệu Cường, vốn đã hẹn mười giờ sáng mai tới phỏng vấn."},
+  {"ai": "A", "t": "{请|qǐng}{稍|shāo}{等|děng}，{我|wǒ}{看|kàn}{一下|yíxià}。{对|duì}，{您|nín}{应聘|yìngpìn}{的|de}{是|shì}{销售|xiāoshòu}{经理|jīnglǐ}。", "v": "Anh chờ chút, để tôi xem. Đúng rồi, anh ứng tuyển vị trí trưởng phòng kinh doanh."},
+  {"ai": "B", "t": "{实在|shízài}{抱歉|bàoqiàn}，{我|wǒ}{父亲|fùqīn}{今天|jīntiān}{早上|zǎoshang}{突然|tūrán}{住院|zhùyuàn}{了|le}，{明天|míngtiān}{恐怕|kǒngpà}{去|qù}{不|bù}{了|liǎo}。", "v": "Tôi thật sự xin lỗi, sáng nay bố tôi đột ngột nhập viện, mai e là không tới được."},
+  {"ai": "A", "t": "{您|nín}{别|bié}{着急|zháojí}，{先|xiān}{照顾|zhàogu}{好|hǎo}{家人|jiārén}。{您|nín}{想|xiǎng}{改|gǎi}{到|dào}{哪|nǎ}{天|tiān}？", "v": "Anh đừng sốt ruột, cứ lo cho người nhà trước đã. Anh muốn đổi sang hôm nào?"},
+  {"ai": "B", "t": "{如果|rúguǒ}{方便|fāngbiàn}{的|de}{话|huà}，{下|xià}{星期三|xīngqīsān}{或者|huòzhě}{星期四|xīngqīsì}{都|dōu}{可以|kěyǐ}。", "v": "Nếu tiện thì thứ Tư hoặc thứ Năm tuần sau đều được ạ."},
+  {"ai": "A", "t": "{星期三|xīngqīsān}{我们|wǒmen}{经理|jīnglǐ}{出差|chūchāi}，{那|nà}{就|jiù}{星期四|xīngqīsì}{下午|xiàwǔ}{两|liǎng}{点|diǎn}{吧|ba}。", "v": "Thứ Tư quản lý bên tôi đi công tác, vậy hai giờ chiều thứ Năm nhé."},
+  {"ai": "B", "t": "{没|méi}{问题|wèntí}，{非常|fēicháng}{感谢|gǎnxiè}。{我|wǒ}{需要|xūyào}{带|dài}{什么|shénme}{材料|cáiliào}{吗|ma}？", "v": "Được ạ, cảm ơn chị nhiều. Tôi cần mang giấy tờ gì không?"},
+  {"ai": "A", "t": "{简历|jiǎnlì}{我们|wǒmen}{已经|yǐjīng}{收到|shōudào}{了|le}，{您|nín}{带|dài}{上|shàng}{毕业证|bìyèzhèng}{的|de}{复印件|fùyìnjiàn}{就|jiù}{行|xíng}。", "v": "Hồ sơ của anh chúng tôi nhận rồi, anh chỉ cần mang bản sao bằng tốt nghiệp."},
+  {"ai": "B", "t": "{好|hǎo}{的|de}，{我|wǒ}{记|jì}{下来|xiàlai}{了|le}。", "v": "Vâng, tôi ghi lại rồi."},
+  {"ai": "A", "t": "{另外|lìngwài}，{我们|wǒmen}{公司|gōngsī}{上|shàng}{个|gè}{星期|xīngqī}{刚|gāng}{搬|bān}{了|le}{办公室|bàngōngshì}，{新|xīn}{地址|dìzhǐ}{我|wǒ}{一会儿|yíhuìr}{发|fā}{给|gěi}{您|nín}。", "v": "Ngoài ra, tuần trước công ty vừa chuyển văn phòng, lát nữa tôi gửi địa chỉ mới cho anh."},
+  {"ai": "B", "t": "{幸亏|xìngkuī}{您|nín}{告诉|gàosu}{我|wǒ}，{要不然|yàobùrán}{我|wǒ}{就|jiù}{走|zǒu}{错|cuò}{地方|dìfang}{了|le}。", "v": "May mà chị báo, không thì tôi tới nhầm chỗ mất."},
+  {"ai": "A", "t": "{不|bú}{客气|kèqi}，{祝|zhù}{您|nín}{父亲|fùqīn}{早日|zǎorì}{恢复|huīfù}{健康|jiànkāng}。", "v": "Không có gì, chúc bác sớm bình phục."}
+ ],
+ "tuVung": [
+  {"chu": "面试", "doc": "miànshì", "nghia": "phỏng vấn"},
+  {"chu": "应聘", "doc": "yìngpìn", "nghia": "ứng tuyển"},
+  {"chu": "销售", "doc": "xiāoshòu", "nghia": "bán hàng, kinh doanh"},
+  {"chu": "实在", "doc": "shízài", "nghia": "thật sự"},
+  {"chu": "抱歉", "doc": "bàoqiàn", "nghia": "xin lỗi, lấy làm tiếc"},
+  {"chu": "住院", "doc": "zhùyuàn", "nghia": "nhập viện"},
+  {"chu": "恐怕", "doc": "kǒngpà", "nghia": "e rằng"},
+  {"chu": "出差", "doc": "chūchāi", "nghia": "đi công tác"},
+  {"chu": "材料", "doc": "cáiliào", "nghia": "tài liệu, giấy tờ"},
+  {"chu": "简历", "doc": "jiǎnlì", "nghia": "sơ yếu lý lịch"},
+  {"chu": "复印件", "doc": "fùyìnjiàn", "nghia": "bản sao"},
+  {"chu": "幸亏", "doc": "xìngkuī", "nghia": "may mà"},
+  {"chu": "恢复", "doc": "huīfù", "nghia": "hồi phục"}
+ ],
+ "cauHoi": [
+  {"question": "{赵强|Zhào Qiáng}{为什么|wèishénme}{打|dǎ}{电话|diànhuà}？", "options": ["{想|xiǎng}{问|wèn}{公司|gōngsī}{的|de}{新|xīn}{地址|dìzhǐ}", "{想|xiǎng}{换|huàn}{个|gè}{时间|shíjiān}{面试|miànshì}", "{想|xiǎng}{请|qǐng}{经理|jīnglǐ}{去|qù}{医院|yīyuàn}", "{想|xiǎng}{换|huàn}{一|yí}{个|gè}{职业|zhíyè}"], "answer": "想换个时间面试", "correctIndex": 1, "explanation": "Anh ấy nói 明天恐怕去不了 rồi hai bên bàn ngày khác, nên mục đích là đổi giờ phỏng vấn. Địa chỉ mới là do công ty chủ động báo."},
+  {"question": "{面试|miànshì}{改|gǎi}{到|dào}{什么|shénme}{时候|shíhou}{了|le}？", "options": ["{明天|míngtiān}{上午|shàngwǔ}{十|shí}{点|diǎn}", "{下|xià}{星期四|xīngqīsì}{下午|xiàwǔ}", "{下|xià}{星期三|xīngqīsān}{下午|xiàwǔ}", "{下|xià}{星期四|xīngqīsì}{上午|shàngwǔ}"], "answer": "下星期四下午", "correctIndex": 1, "explanation": "星期三我们经理出差，那就星期四下午两点吧: thứ Tư quản lý đi công tác nên chọn chiều thứ Năm."},
+  {"question": "{赵强|Zhào Qiáng}{需要|xūyào}{带|dài}{什么|shénme}？", "options": ["{父亲|fùqīn}{的|de}{住院|zhùyuàn}{材料|cáiliào}", "{自己|zìjǐ}{的|de}{照片|zhàopiàn}", "{毕业证|bìyèzhèng}{的|de}{复印件|fùyìnjiàn}", "{一|yí}{份|fèn}{新|xīn}{写|xiě}{的|de}{简历|jiǎnlì}"], "answer": "毕业证的复印件", "correctIndex": 2, "explanation": "简历我们已经收到了, chỉ cần 毕业证的复印件 (bản sao bằng tốt nghiệp)."},
+  {"question": "{关于|guānyú}{这|zhè}{家|jiā}{公司|gōngsī}，{哪|nǎ}{个|gè}{是|shì}{对|duì}{的|de}？", "options": ["{不|bù}{想|xiǎng}{见|jiàn}{赵强|Zhào Qiáng}{了|le}", "{下|xià}{星期|xīngqī}{要|yào}{搬家|bānjiā}", "{经理|jīnglǐ}{正在|zhèngzài}{住院|zhùyuàn}", "{刚|gāng}{换|huàn}{了|le}{办公室|bàngōngshì}"], "answer": "刚换了办公室", "correctIndex": 3, "explanation": "上个星期刚搬了办公室: đã chuyển từ tuần trước, không phải tuần sau mới chuyển."}
+ ]
+}

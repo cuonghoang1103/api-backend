@@ -1,0 +1,44 @@
+{
+ "id": "zh-n3-yaoshi",
+ "nn": "zh",
+ "cap": "HSK3",
+ "tua": "忘带钥匙",
+ "tuaViet": "Quên mang chìa khoá",
+ "gioiThieu": "Tiểu Lâm quên chìa khoá, ngồi trước cửa nhà. Chú hàng xóm đi ngang qua.",
+ "nguoi": [
+  {"ma": "A", "ten": "{小林|Xiǎolín}", "giong": "zh-nu"},
+  {"ma": "B", "ten": "{王|Wáng}{叔叔|shūshu}", "giong": "zh-nam"}
+ ],
+ "dong": [
+  {"ai": "B", "t": "{小林|Xiǎolín}，{你|nǐ}{怎么|zěnme}{坐|zuò}{在|zài}{门口|ménkǒu}？", "v": "Tiểu Lâm, sao cháu lại ngồi ở cửa?"},
+  {"ai": "A", "t": "{王|Wáng}{叔叔|shūshu}，{我|wǒ}{早上|zǎoshang}{出门|chūmén}{的|de}{时候|shíhou}{忘|wàng}{了|le}{带|dài}{钥匙|yàoshi}。", "v": "Chú Vương ạ, sáng ra khỏi nhà cháu quên mang chìa khoá."},
+  {"ai": "B", "t": "{你|nǐ}{爸爸|bàba}{妈妈|māma}{呢|ne}？", "v": "Thế bố mẹ cháu đâu?"},
+  {"ai": "A", "t": "{他们|tāmen}{去|qù}{奶奶|nǎinai}{家|jiā}{了|le}，{晚上|wǎnshang}{九|jiǔ}{点|diǎn}{才|cái}{回来|huílai}。", "v": "Bố mẹ cháu sang nhà bà, chín giờ tối mới về ạ."},
+  {"ai": "B", "t": "{现在|xiànzài}{刚|gāng}{六|liù}{点|diǎn}，{外面|wàimiàn}{这么|zhème}{冷|lěng}，{先|xiān}{来|lái}{我|wǒ}{家|jiā}{坐|zuò}{一会儿|yíhuìr}{吧|ba}。", "v": "Giờ mới sáu giờ, ngoài này lạnh thế, sang nhà chú ngồi một lát đi."},
+  {"ai": "A", "t": "{会|huì}{不|bú}{会|huì}{太|tài}{麻烦|máfan}{您|nín}{了|le}？", "v": "Thế có phiền chú quá không ạ?"},
+  {"ai": "B", "t": "{不|bù}{麻烦|máfan}，{阿姨|āyí}{正在|zhèngzài}{做|zuò}{饭|fàn}，{你|nǐ}{跟|gēn}{我们|wǒmen}{一起|yìqǐ}{吃|chī}。", "v": "Phiền gì đâu, cô đang nấu cơm, cháu ăn cùng cả nhà."},
+  {"ai": "A", "t": "{谢谢|xièxie}{叔叔|shūshu}！{我|wǒ}{能|néng}{用|yòng}{一下|yíxià}{您|nín}{的|de}{手机|shǒujī}{吗|ma}？{我|wǒ}{的|de}{没|méi}{电|diàn}{了|le}。", "v": "Cháu cảm ơn chú! Cháu dùng nhờ điện thoại của chú được không ạ? Máy cháu hết pin rồi."},
+  {"ai": "B", "t": "{当然|dāngrán}{可以|kěyǐ}。{给|gěi}{爸爸|bàba}{妈妈|māma}{打|dǎ}{个|gè}{电话|diànhuà}，{别|bié}{让|ràng}{他们|tāmen}{担心|dānxīn}。", "v": "Tất nhiên là được. Gọi cho bố mẹ đi, đừng để bố mẹ lo."},
+  {"ai": "A", "t": "{好|hǎo}{的|de}。{其实|qíshí}，{上|shàng}{个|gè}{月|yuè}{我|wǒ}{也|yě}{忘|wàng}{过|guo}{一|yí}{次|cì}。", "v": "Vâng ạ. Thật ra tháng trước cháu cũng quên một lần rồi."},
+  {"ai": "B", "t": "{那|nà}{你|nǐ}{可以|kěyǐ}{在|zài}{我|wǒ}{家|jiā}{放|fàng}{一|yì}{把|bǎ}{钥匙|yàoshi}，{下|xià}{次|cì}{就|jiù}{不|bú}{用|yòng}{等|děng}{了|le}。", "v": "Vậy cháu có thể để một chiếc chìa ở nhà chú, lần sau khỏi phải chờ."},
+  {"ai": "A", "t": "{这个|zhège}{办法|bànfǎ}{真|zhēn}{好|hǎo}！{我|wǒ}{回去|huíqu}{跟|gēn}{爸爸|bàba}{妈妈|māma}{说|shuō}{一下|yíxià}。", "v": "Cách này hay quá! Để cháu về nói với bố mẹ."}
+ ],
+ "tuVung": [
+  {"chu": "门口", "doc": "ménkǒu", "nghia": "cửa ra vào"},
+  {"chu": "出门", "doc": "chūmén", "nghia": "ra khỏi nhà"},
+  {"chu": "带", "doc": "dài", "nghia": "mang theo"},
+  {"chu": "钥匙", "doc": "yàoshi", "nghia": "chìa khoá"},
+  {"chu": "才", "doc": "cái", "nghia": "mới (muộn hơn mong đợi)"},
+  {"chu": "麻烦", "doc": "máfan", "nghia": "làm phiền"},
+  {"chu": "担心", "doc": "dānxīn", "nghia": "lo lắng"},
+  {"chu": "其实", "doc": "qíshí", "nghia": "thật ra"},
+  {"chu": "把", "doc": "bǎ", "nghia": "chiếc (lượng từ cho đồ có tay cầm, chìa khoá)"},
+  {"chu": "办法", "doc": "bànfǎ", "nghia": "cách"}
+ ],
+ "cauHoi": [
+  {"question": "Vì sao Tiểu Lâm ngồi trước cửa?", "options": ["Bạn ấy đang chờ bạn học tới chơi", "Bạn ấy không có chìa khoá", "Bạn ấy muốn hóng mát", "Bạn ấy bị bố mẹ phạt"], "answer": "Bạn ấy không có chìa khoá", "correctIndex": 1, "explanation": "忘了带钥匙: quên mang chìa khoá, mà bố mẹ thì chưa về."},
+  {"question": "Mấy giờ bố mẹ bạn ấy về?", "options": ["6 giờ tối", "8 giờ tối", "9 giờ tối", "Sáng hôm sau"], "answer": "9 giờ tối", "correctIndex": 2, "explanation": "晚上九点才回来: 才 cho thấy như vậy là muộn. Sáu giờ là lúc hai người nói chuyện."},
+  {"question": "Vì sao bạn ấy mượn điện thoại?", "options": ["Bạn ấy không có điện thoại", "Điện thoại của bạn ấy bị hỏng", "Bạn ấy để quên điện thoại trong nhà", "Điện thoại của bạn ấy hết pin"], "answer": "Điện thoại của bạn ấy hết pin", "correctIndex": 3, "explanation": "我的没电了: 没电 là hết pin."},
+  {"question": "Chú Vương gợi ý cách gì cho lần sau?", "options": ["Gửi một chiếc chìa ở nhà chú", "Gọi điện cho chú trước", "Sang nhà bà ngồi chờ", "Giấu một chiếc chìa dưới tấm thảm"], "answer": "Gửi một chiếc chìa ở nhà chú", "correctIndex": 0, "explanation": "你可以在我家放一把钥匙，下次就不用等了: để một chiếc chìa ở nhà chú thì lần sau khỏi phải chờ."}
+ ]
+}

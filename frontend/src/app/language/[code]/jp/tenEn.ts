@@ -32,6 +32,8 @@ const TEN: Record<string, string> = {
   'b8-nghe': 'Listening: what is it like?', 'b8-noi': 'Speaking: describe your home town, your room and your friends', 'b8-bai-tap': 'Lesson 8 exercises — translation, adjective forms, sentence building, reading',
   'b9-hoi-thoai': 'Dialogue: どんな スポーツが すきですか・どうしてですか', 'b9-tu-vung': 'Vocabulary: likes and dislikes, hobbies, language study, the body, reasons', 'b9-ngu-phap': 'Grammar: N が すき・きらい・上手・下手, 分かります, どんな N が, N1 は N2 が, 〜から, どうして', 'b9-kanji': 'Kanji: 上・下・手・目・耳・足・多・少・雨・分',
   'b9-nghe': 'Listening: what do they like, what are they good at, and why?', 'b9-noi': 'Speaking: your hobbies and your reasons', 'b9-bai-tap': 'Lesson 9 exercises — translation, choosing the particle, sentence building, reading',
+  'b10-hoi-thoai': 'Dialogue: どこに ありますか・時間が ありますか', 'b10-tu-vung': 'Vocabulary: there is and there are, positions, furniture, around the station', 'b10-ngu-phap': 'Grammar: [place] に N が あります・います, N は [place] に, の 上・下・中・となり, 何も・だれも, や, に and で', 'b10-kanji': 'Kanji: 中・外・右・左・後・間・東・西・南・北',
+  'b10-nghe': 'Listening: where is it, what is there, who is there?', 'b10-noi': 'Speaking: your room and your neighbourhood', 'b10-bai-tap': 'Lesson 10 exercises — translation, choosing the verb and particle, sentence building, reading', 'b10-kiem-tra': 'Checkpoint test 2 (Lessons 6–10) — JLPT N5 style',
 };
 
 export const JP_EN: KhoaEn = {

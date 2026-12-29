@@ -92,6 +92,9 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   { mau: '/language/:code/han-viet', nap: () => import('@/app/language/[code]/han-viet/page') },
   // ✍️ Luyện viết chữ Hán tiếng Trung theo nét (29/11/2026) — HSK 1–4, `?cap=&c=` qua kho truy vấn của shim.
   { mau: '/language/:code/viet-chu', nap: () => import('@/app/language/[code]/viet-chu/page') },
+  // Thi thử JLPT · HSK · HSKK và bài xếp lớp (29/12/2026): danh sách, rồi từng đề (`jlpt-n5-de-1`, `xep-lop-en`…).
+  { mau: '/language/:code/de-thi', nap: () => import('@/app/language/[code]/de-thi/page') },
+  { mau: '/language/:code/de-thi/:id', nap: () => import('@/app/language/[code]/de-thi/[id]/page') },
   // Trò chơi học ngoại ngữ (29/11/2026, nguyên mẫu): Gấu Câu Chữ · Gấu Tai Thính.
   { mau: '/language/:code/tro-choi', nap: () => import('@/app/language/[code]/tro-choi/page') },
   { mau: '/language/:code/tro-choi/cau-chu', nap: () => import('@/app/language/[code]/tro-choi/cau-chu/page') },

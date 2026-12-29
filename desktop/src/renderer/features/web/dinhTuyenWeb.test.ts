@@ -259,6 +259,11 @@ describe('khopTuyenWeb', () => {
     expect(noi?.tuyen.mau).toBe('/language/:code/ielts/thi-may/noi');
     expect(noi?.thamSo).toEqual({ code: 'en' });
     expect(khopTuyenWeb('/ielts/thi-may/noi')?.thamSo).toEqual({ code: 'en' });
+    // Thi thử: mã đề đi vào tham số `id`, danh sách không bị đọc thành một đề.
+    expect(khopTuyenWeb('/language/ja/de-thi')?.tuyen.mau).toBe('/language/:code/de-thi');
+    const de = khopTuyenWeb('/language/zh/de-thi/hsk1-de-1');
+    expect(de?.tuyen.mau).toBe('/language/:code/de-thi/:id');
+    expect(de?.thamSo).toEqual({ code: 'zh', id: 'hsk1-de-1' });
   });
 
   it('CT Work: mọi page.tsx dưới frontend/src/app/work đều có tuyến, và ngược lại', () => {
@@ -369,7 +374,8 @@ describe('khopTuyenWeb', () => {
     // 23/12/2026: +1 🧰 Bộ công cụ (/bo-cong-cu).
     // 23/12/2026: +2 Phòng thi gộp (/exam/phong/:attemptId, /exam/:ma).
     // 23/12/2026: +1 phòng lab lập trình (/dev-lab).
-    expect(thay.size).toBe(261);
+    // 29/12/2026: +2 Thi thử (/language/:code/de-thi, /language/:code/de-thi/:id).
+    expect(thay.size).toBe(263);
   });
 });
 

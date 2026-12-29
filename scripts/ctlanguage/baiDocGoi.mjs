@@ -37,10 +37,12 @@ export const docBanGoc = (goc = THU_MUC) => JSON.parse(readFileSync(path.join(go
 export function goiBai(b) {
   const noi = b.nn === 'en' ? ' ' : '';
   const goi = { v: 1, tuaViet: b.tuaViet, gioiThieu: b.gioiThieu, doan: b.doan, tuVung: b.tuVung };
+  // Dấu | viết bằng thực thể: cột `content` không chứa chuỗi ngoặc cách đọc nào, kể cả trong thuộc tính. `moBai` tự gỡ.
+  const thuocTinh = thoat(JSON.stringify(goi)).replaceAll('|', '&#124;');
   const than = b.doan.map((d) => `<p>${thoat(d.map((c) => boDoc(c.t)).join(noi))}</p>`).join('');
   const dong = {
     level: b.cap, title: b.tua, type: 'TEXT',
-    content: `<div data-bai-doc="${thoat(JSON.stringify(goi))}"></div>${than}`,
+    content: `<div data-bai-doc="${thuocTinh}"></div>${than}`,
     translation: b.doan.map((d) => `<p>${thoat(d.map((c) => c.v).join(' '))}</p>`).join(''),
     questions: b.cauHoi,
   };

@@ -5,7 +5,7 @@ import { ArrowLeft, CheckCircle2, Eye, EyeOff, Languages, XCircle } from 'lucide
 import { capCss, css as c, idMucSan, moTaCap, NutLuu, NutNghe, TraNhanh } from '@/components/language/ctl/chung';
 import { ChuDoc } from '@/components/language/ctl/ChuDoc';
 import { tachCau, type NnDoc } from '@/lib/baiDoc';
-import { moBaiNghe } from '@/lib/baiNghe';
+import { cauCoCachDoc, moBaiNghe } from '@/lib/baiNghe';
 import { getMediaUrl } from '@/lib/utils';
 import { getYouTubeId } from '@/lib/videoEmbed';
 import type { ListeningItem, ListeningQuestion } from '@/types/language';
@@ -101,16 +101,17 @@ const Chu = ({ goc, nn }: { goc: string; nn: NnDoc }) => (goc.includes('|') ? <C
 
 function CauNghe({ q, so, nn }: { q: ListeningQuestion; so: number; nn: NnDoc }) {
   const tx = useChu(CHU_NGHE_DOC);
+  const hien = useMemo(() => cauCoCachDoc(q), [q]);
   const [chon, setChon] = useState<number | null>(null);
   const [mo, setMo] = useState(false);
   const chonDuoc = !!q.options && q.options.length > 1 && q.correctIndex != null && !!q.options[q.correctIndex];
   const dung = chon === q.correctIndex;
   return (
     <div className={d.hoi}>
-      <div className={d.hoiChu}>{so}. <Chu goc={q.question} nn={nn} /></div>
+      <div className={d.hoiChu}>{so}. <Chu goc={hien.question} nn={nn} /></div>
       {chonDuoc ? (
         <div className={d.pas}>
-          {q.options!.map((o, j) => {
+          {hien.options!.map((o, j) => {
             const kq = chon == null ? undefined : j === q.correctIndex ? 'dung' : chon === j ? 'sai' : undefined;
             return (
               <button key={j} type="button" className={d.pa} data-kq={kq} disabled={chon != null} onClick={() => setChon(j)}>

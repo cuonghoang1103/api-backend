@@ -3,7 +3,7 @@
  * `questions[0].soan`, do scripts/ctlanguage/baiNgheGoi.mjs đóng gói. Bài cũ không có thì trang hiện như trước. Tệp thuần, có test.
  */
 import { boDoc, type NnDoc, type TuDoc } from './baiDoc';
-import type { ListeningItem } from '@/types/language';
+import type { ListeningItem, ListeningQuestion } from '@/types/language';
 
 export interface NguoiNoi { ma: string; ten: string; giong: string }
 export interface LoiNoi { ai: string; /** có ngoặc cách đọc */ t: string; v: string }
@@ -17,6 +17,12 @@ export const loiTron = (h: HoiThoai): string => h.dong.map((x) => `${boDoc(h.ngu
 
 /** Một lời để đưa cho bộ phát. Tiếng Nhật giữ ngoặc furigana: bộ phát tự bỏ, riêng cụm có chữ số thì đọc theo kana cho đúng. */
 export const clipLoi = (h: HoiThoai, x: LoiNoi, nn: NnDoc): { text: string; voice: string } => ({ text: nn === 'ja' ? x.t : boDoc(x.t), voice: h.nguoi.find((n) => n.ma === x.ai)!.giong });
+
+/** Câu hỏi để hiện: ưu tiên bản có cách đọc, trừ chỗ chữ trơn đã bị sửa ở trang quản trị. Thứ tự lựa chọn giữ nguyên, chấm theo `correctIndex`. */
+export function cauCoCachDoc(q: ListeningQuestion): { question: string; options?: string[] } {
+  const lay = (tron: string, doc: string | undefined) => (chuoi(doc) && boDoc(doc) === tron ? doc : tron);
+  return { question: lay(q.question, q.doc?.question), options: q.options?.map((o, i) => lay(o, q.doc?.options?.[i])) };
+}
 
 export function moBaiNghe(bai: Pick<ListeningItem, 'transcript' | 'questions'>): BaiNgheMo {
   const s = (Array.isArray(bai.questions) ? bai.questions[0]?.soan : undefined) as (Partial<HoiThoai> & { v?: number; tuaViet?: string; gioiThieu?: string; tuVung?: TuDoc[] }) | undefined;

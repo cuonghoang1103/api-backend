@@ -137,6 +137,8 @@ export interface ListeningQuestion {
   options?: string[];
   correctIndex?: number;
   explanation?: string;
+  /** Chính câu hỏi và lựa chọn này, có ngoặc cách đọc; lấy qua `cauCoCachDoc` (lib/baiNghe.ts). Các trường trên luôn là chữ trơn vì app in nguyên chữ. */
+  doc?: { question?: string; options?: string[] };
   /** Phần soạn thêm của cả bài, chỉ ở câu đầu; mở bằng `moBaiNghe` (lib/baiNghe.ts). */
   soan?: unknown;
 }

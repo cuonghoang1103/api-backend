@@ -44,9 +44,9 @@ export const CHANG_THEO_MA: Record<string, ChangDef[]> = {
   ],
   zh: [
     { key: 'pinyin', ten: 'Pinyin & thanh điệu', mota: 'Bài 0 — phát âm, 4 thanh, nét chữ cơ bản', mau: '#f97316', tu: 0, den: 0 },
-    { key: 'hsk1', ten: 'HSK 1', mota: 'Bài 1–20 — 150 từ, 20 chủ đề giao tiếp, thi thử HSK 1', mau: '#ef4444', tu: 1, den: 20, thiThu: [20] },
-    { key: 'hsk2', ten: 'HSK 2', mota: 'Bài 21–40', mau: '#3b82f6', tu: 21, den: 40, thiThu: [40] },
-    { key: 'hsk3', ten: 'HSK 3+', mota: 'Bài 41 trở đi', mau: '#8b5cf6', tu: 41, den: Infinity },
+    { key: 'hsk1', ten: 'HSK 1', mota: 'Bài 1–20: 500 từ theo chuẩn HSK 3.0. Bài sau đang soạn', mau: '#ef4444', tu: 1, den: 20, thiThu: [20] },
+    { key: 'hsk2', ten: 'HSK 2', mota: 'Bài 21–40, chưa có bài', mau: '#3b82f6', tu: 21, den: 40, thiThu: [40] },
+    { key: 'hsk3', ten: 'HSK 3+', mota: 'Bài 41 trở đi, chưa có bài', mau: '#8b5cf6', tu: 41, den: Infinity },
   ],
   en: [
     { key: 'nen', ten: 'Nền tảng', mota: 'Ngày 1–5 — ngữ pháp lõi, từ vựng theo chủ đề, nghe Part 1–2', mau: '#22c55e', tu: 1, den: 5 },

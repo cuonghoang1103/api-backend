@@ -33,7 +33,7 @@ const tapChinh = (t: MaTieng) => BA_KHOA.find((k) => k.code === t)!.tap;
 
 export const KHOA_HOC: readonly KhoaHoc[] = [
   { ma: 'giao-tiep', tieng: 'en', href: '/language/en/giao-tiep', hinh: 'coc', hoiDau: true, tap: [{ stage: 'giaotiep1', kho: 'en-giao-tiep' }],
-    ngan: h('Giao tiếp', 'Conversation'), hoi: h('Nói chuyện hằng ngày', 'Everyday conversation'), mo: h('30 ngày nghe và nói: chào hỏi, gọi điện, đi lại, kể chuyện', '30 days of listening and speaking: greetings, calls, travel, stories') },
+    ngan: h('Giao tiếp', 'Conversation'), hoi: h('Nói chuyện hằng ngày', 'Everyday conversation'), mo: h('Cho người đã biết cơ bản (A2). 30 ngày nghe và nói: gọi điện, đi lại, kể chuyện', 'For learners who know the basics (A2). 30 days of listening and speaking: calls, travel, stories') },
   { ma: 'so-0', tieng: 'en', href: '/language/en/nen-tang', hinh: 'abc', hoiDau: true, tap: [{ stage: 'nentang1', kho: 'en-nen-tang' }],
     ngan: h('Từ số 0', 'From zero'), hoi: h('Mình chưa biết gì', 'I am a complete beginner'), mo: h('28 ngày, bắt đầu từ bảng chữ cái và câu ngắn', '28 days, starting with the alphabet and short sentences') },
   { ma: 'ielts', tieng: 'en', href: '/language/en/ielts', hinh: 'thi', hoiDau: true, tap: tapChinh('en'),
@@ -41,7 +41,7 @@ export const KHOA_HOC: readonly KhoaHoc[] = [
   { ma: 'di-lam-it', tieng: 'en', href: '/courses/tieng-anh-ky-thuat-di-lam', hinh: 'cap', hoiDau: true, tap: [],
     ngan: h('Đi làm IT', 'IT work'), hoi: h('Đi làm IT', 'Work in IT'), mo: h('Đọc tài liệu, viết ticket, email, họp với khách nước ngoài', 'Read docs, write tickets and emails, join meetings') },
   { ma: 'cau-nen', tieng: 'en', href: '/language/en/cau-nen', hinh: 'cau', hoiDau: false, tap: [{ stage: 'caunen1' }],
-    ngan: h('1000 câu nền', '1000 sentences'), hoi: h('Thuộc 1000 câu nền', 'Learn 1000 core sentences'), mo: h('30 ngày dịch câu hai chiều cho bật ra lời', '30 days of two-way translation you can speak with') },
+    ngan: h('1000 câu nền', '1000 sentences'), hoi: h('Biết chút ít, chưa nói thành câu', 'I know a little but cannot make sentences'), mo: h('1000 câu nền trong 30 ngày, nghe rồi tự nói lại', '1000 core sentences in 30 days: listen, then say them yourself') },
 
   { ma: 'ja-noi', tieng: 'ja', href: '/language/ja/conversation', hinh: 'coc', hoiDau: true, tap: [],
     ngan: h('Hội thoại', 'Dialogues'), hoi: h('Nói chuyện hằng ngày', 'Everyday conversation'), mo: h('Câu hỏi đáp mẫu, nghe giọng đọc rồi ghi âm so lại', 'Model questions and answers to hear, record and compare') },

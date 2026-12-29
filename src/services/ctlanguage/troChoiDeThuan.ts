@@ -99,34 +99,42 @@ export interface TuBoAnh { k: string; chu: string; doc: string | null; nghia: st
 
 /** Số từ chọn-ảnh tối thiểu để một bộ được bật trò chọn ảnh (4 ô ảnh khác nhau + đủ đề cho một ván). */
 export const BO_ANH_TOI_THIEU = 8;
+/** `khongAnh` chỉ mở thêm bộ hoàn toàn không ảnh khi tổng số bộ còn vừa một màn chọn (tiếng Anh có 237 bộ: quá nhiều và tệp nặng gấp ba). */
+export const TRAN_BO_KHONG_ANH = 100;
 
 /**
  * Gom từ CÓ ẢNH hiện được của các nhóm nguồn ⇒ danh sách bộ + từ (một từ một mục, nhớ mọi bộ chứa nó). Bộ có < 4 từ hiện
  * được ảnh thì bỏ; `soChonAnh` = số từ hợp trò chọn ảnh (UI chỉ bật Tai Thính khi ≥ BO_ANH_TOI_THIEU).
+ * `khongAnh` (TROKHONGANH2912): nhận thêm từ không có ảnh hiện được, `anh` = '' — Gấu Câu Chữ chơi bằng nghĩa và tiếng nên không cần ảnh.
+ * Bỏ trống ⇒ y như cũ (app đang dùng).
  */
-export function gomBoAnh(nn: string, nguon: readonly NhomNguonChoi[], b: BoLocAnh) {
+export function gomBoAnh(nn: string, nguon: readonly NhomNguonChoi[], b: BoLocAnh, khongAnh = false) {
   const theoK = new Map<string, TuBoAnh>();
   const bo: { ma: string; ten: string; moTa: string; anh: string | null; soTu: number; soChonAnh: number }[] = [];
   for (const g of nguon) {
     const kTrong = new Set<string>();
-    let soChon = 0;
     for (const t of g.tu) {
       const nghia = gonNghia(t.nghia ?? '');
-      if (!t.anh || !nghia || !t.chu?.trim()) continue;
+      if (!nghia || !t.chu?.trim()) continue;
       const hop = hopTroAnh(b, nn, { chu: t.chu, anh: t.anh, loai: t.loai });
-      if (!hop.hienAnh) continue;
+      if (!hop.hienAnh && !khongAnh) continue;
+      const anh = hop.hienAnh ? t.anh! : '';
       const k = khoaTuTroChoi(nn, t.chu);
       if (kTrong.has(k)) continue;
       kTrong.add(k);
       let m = theoK.get(k);
       if (!m) {
-        m = { k, chu: t.chu.trim(), doc: t.doc?.trim() || null, nghia, anh: t.anh, cap: t.cap ?? null, loai: t.loai ?? null, chonAnh: hop.chonAnh, bo: [] };
+        m = { k, chu: t.chu.trim(), doc: t.doc?.trim() || null, nghia, anh, cap: t.cap ?? null, loai: t.loai ?? null, chonAnh: hop.chonAnh, bo: [] };
         theoK.set(k, m);
-      }
+      } else if (!m.anh && anh) { m.anh = anh; m.chonAnh = hop.chonAnh; } // bộ trước thiếu ảnh, bộ này có
       m.bo.push(g.ma);
-      if (m.chonAnh) soChon++;
     }
-    if (kTrong.size >= 4) bo.push({ ma: g.ma, ten: g.ten, moTa: g.moTa ?? '', anh: g.anh ?? null, soTu: kTrong.size, soChonAnh: soChon });
+    if (kTrong.size >= 4) bo.push({ ma: g.ma, ten: g.ten, moTa: g.moTa ?? '', anh: g.anh ?? null, soTu: kTrong.size, soChonAnh: 0 });
+  }
+  for (const x of bo) for (const m of theoK.values()) if (m.chonAnh && m.bo.includes(x.ma)) x.soChonAnh++;
+  if (khongAnh && bo.length > TRAN_BO_KHONG_ANH) {
+    const cu = new Set(gomBoAnh(nn, nguon, b).bo.map((x) => x.ma));
+    bo.splice(0, bo.length, ...bo.filter((x) => cu.has(x.ma)));
   }
   const conBo = new Set(bo.map((x) => x.ma));
   const tu = [...theoK.values()].map((m) => ({ ...m, bo: m.bo.filter((x) => conBo.has(x)) })).filter((m) => m.bo.length);

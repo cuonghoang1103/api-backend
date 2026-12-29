@@ -45,14 +45,14 @@ function docNn(v: unknown): NnGame {
 
 const DEM = new Map<string, unknown>();
 
-export function boAnh(nnV: unknown) {
+export function boAnh(nnV: unknown, khongAnh = false) {
   const nn = docNn(nnV);
-  const k = `bo-anh:${nn}`;
+  const k = `bo-anh:${nn}:${khongAnh ? 'them' : ''}`;
   const co = DEM.get(k);
   if (co) return co as ReturnType<typeof gomBoAnh> & { phienBan: string };
   const { d, b } = nap();
   const nguon = nguonCua(nn).map((g) => ({ ma: g.ma, ten: g.ten, moTa: g.moTa, anh: g.anh, tu: g.tu }));
-  const kq = { ...gomBoAnh(nn, nguon, b), phienBan: d.phienBan };
+  const kq = { ...gomBoAnh(nn, nguon, b, khongAnh), phienBan: d.phienBan };
   DEM.set(k, kq);
   return kq;
 }

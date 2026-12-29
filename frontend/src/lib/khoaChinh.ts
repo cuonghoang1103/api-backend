@@ -16,21 +16,21 @@ export const KHOA_CHINH: Record<string, KhoaChinh> = {
     href: '/language/en/ielts',
     ten: 'IELTS nền tảng',
     mota: 'Lộ trình theo ngày từ số 0: ngữ pháp, từ vựng, nghe, đọc, viết, nói — có gia sư AI giảng từng trang.',
-    capDo: 'Từ số 0 → IELTS 5.0+',
+    capDo: 'Từ số 0 → IELTS 8.0',
   },
   zh: {
     href: '/language/zh/ch',
     ten: 'CH · Tiếng Trung',
-    mota: 'Pinyin, thanh điệu, hội thoại, chữ Hán (xem nét, tập viết), nghe, nói — theo cấp HSK.',
-    capDo: 'Từ số 0 → HSK 6',
+    mota: 'Pinyin, thanh điệu, hội thoại, chữ Hán (xem nét, tập viết), nghe, nói. Đang soạn tiếp HSK 1.',
+    capDo: 'Từ số 0, đang ở HSK 1',
   },
 };
 
 /** Tên và cấp độ khoá chính bằng tiếng Anh. */
 const TEN_EN: Record<string, { ten: string; capDo: string }> = {
   ja: { ten: 'できる日本語 → N2', capDo: 'From zero → JLPT N2' },
-  en: { ten: 'IELTS Foundation', capDo: 'From zero → IELTS 5.0+' },
-  zh: { ten: 'CH · Chinese', capDo: 'From zero → HSK 6' },
+  en: { ten: 'IELTS Foundation', capDo: 'From zero → IELTS 8.0' },
+  zh: { ten: 'CH · Chinese', capDo: 'From zero, HSK 1 in progress' },
 };
 export const tenKhoaChinh = (code: string, nn: 'vi' | 'en'): { ten: string; capDo: string } => (nn === 'en' && TEN_EN[code]) || KHOA_CHINH[code];
 

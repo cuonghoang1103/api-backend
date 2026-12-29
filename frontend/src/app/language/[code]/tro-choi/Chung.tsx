@@ -159,10 +159,19 @@ export function SanhVan({ game, nn, bo, muc, loi, canh, phien, onBatDau }: {
   const so = useMemo(() => (san ? docSoNho(nn) : {}), [san, nn, phien]);
   const cachHien = game.cachHien(nn);
   const daLoc = useMemo(() => game.locDe(muc ?? [], nn, lc), [muc, nn, lc, game]);
+  // Xếp theo bộ một lượt: lọc lại cả kho cho từng bộ thì vài nghìn từ × gần trăm bộ, mỗi lần bấm đều khựng.
+  const mucTheoBo = useMemo(() => {
+    const m = new Map<string, MucCoKhoa[]>();
+    for (const x of daLoc) for (const b of x.bo) { const d = m.get(b); if (d) d.push(x); else m.set(b, [x]); }
+    return m;
+  }, [daLoc]);
   const theoBo = useMemo(() => (bo ?? []).map((b) => {
-    const tu = daLoc.filter((m) => m.bo.includes(b.ma));
-    return { ...b, so: tu.length, ...demSoNho(tu, so) };
-  }), [bo, daLoc, so]);
+    const tu = mucTheoBo.get(b.ma) ?? [];
+    // Kiểu đề đang chọn không đủ câu cho bộ này ⇒ tìm kiểu khác đủ (TROKHONGANH2912): bộ chỉ có câu ngữ pháp vẫn chơi được.
+    const khac = tu.length >= 4 || game.loaiDe !== 'cau' ? undefined : cachHien.filter((c) => c.ma !== lc.cachHien)
+      .map((c) => ({ ...c, so: game.locDe((muc ?? []).filter((m) => m.bo.includes(b.ma)), nn, { ...lc, cachHien: c.ma }).length })).find((c) => c.so >= game.soTuToiThieu);
+    return { ...b, so: tu.length, khac, ...demSoNho(tu, so) };
+  }), [bo, mucTheoBo, so, muc, nn, lc.cachHien, game]); // eslint-disable-line react-hooks/exhaustive-deps -- cachHien sinh từ game + nn
   const coBo = new Set(theoBo.filter((b) => b.so >= 4).map((b) => b.ma));
   const boChon = lc.bo.filter((x) => coBo.has(x));
   const deVan = useMemo(() => daLoc.filter((m) => m.bo.some((b) => boChon.includes(b))), [daLoc, boChon.join(',')]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -206,10 +215,10 @@ export function SanhVan({ game, nn, bo, muc, loi, canh, phien, onBatDau }: {
                   const pt = b.so ? Math.round((b.thuoc / b.so) * 100) : 0;
                   const it = b.so < 4;
                   return (
-                    <button key={b.ma} type="button" onClick={() => batBo(b.ma)} disabled={it} title={it ? tx.chuaDuTu(game.donVi) : undefined}
+                    <button key={b.ma} type="button" onClick={() => (b.khac ? sua({ cachHien: b.khac.ma, bo: [...boChon, b.ma] }) : batBo(b.ma))} disabled={it && !b.khac} title={it && !b.khac ? tx.chuaDuTu(game.donVi) : undefined}
                       className={`${s.chipBai} ${bat ? s.chipBat : ''}`} aria-pressed={bat}>
-                      <span className={s.chipVong} style={{ ['--pt' as string]: `${pt}%` }}><b>{n === 'dekiru' ? b.ma.slice(2) : b.so}</b></span>
-                      <span className={s.chipChu}>{tenBo(lg, b)}<small>{it ? tx.chuaDuAnh : `${b.so} ${game.donVi}${b.toiHan ? tx.canOn(b.toiHan) : ''}`}</small></span>
+                      <span className={s.chipVong} style={{ ['--pt' as string]: `${pt}%` }}><b>{n === 'dekiru' ? b.ma.slice(2) : b.khac?.so ?? b.so}</b></span>
+                      <span className={s.chipChu}>{tenBo(lg, b)}<small>{b.khac ? tx.coOKieu(b.khac.so, b.khac.ten) : it ? tx.chuaDuAnh : `${b.so} ${game.donVi}${b.toiHan ? tx.canOn(b.toiHan) : ''}`}</small></span>
                     </button>
                   );
                 })}

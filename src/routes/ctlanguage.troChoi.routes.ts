@@ -7,7 +7,8 @@
  *   GET  /:game/xep-hang?nn=&cheDo=&ky=tuan|moi      — top 50 (điểm cao nhất mỗi người) + hạng của tôi
  *   GET  /thach-dau/:ma                              — bộ đề + seed + bảng điểm của thách đấu
  *   GET  /loai-anh                                   — danh sách ảnh/từ KHÔNG dùng cho trò chọn ảnh (soát tay, 29/11/2026)
- *   GET  /bo-anh/:nn                                 — từ CÓ ẢNH (đã lọc) theo bộ chủ đề / bộ bổ sung — đề Câu Chữ · Tai Thính
+ *   GET  /bo-anh/:nn                                 — từ CÓ ẢNH (đã lọc) theo bộ chủ đề / bộ bổ sung — đề Câu Chữ · Tai Thính;
+ *                                                      `?khongAnh=1` kèm cả từ không có ảnh (`anh` = '', `chonAnh` = false)
  *   GET  /doi-dap/:nn?cap=A1,A2                      — câu trắc nghiệm ngữ pháp đã soạn — đề Gấu Đối Đáp
  * Cần đăng nhập:
  *   POST /diem          — {game, cheDo, nn, diem, dung, sai, chang, thoiGianMs, maVan, maThachDau?, khung?}
@@ -83,7 +84,7 @@ router.get('/loai-anh', gioiHanDoc, (_req: Request, res: Response<ApiResponse>) 
 router.get('/bo-anh/:nn', gioiHanDoc, (req: Request, res: Response<ApiResponse>, next) => {
   try {
     res.setHeader('Cache-Control', 'public, max-age=3600');
-    res.json({ success: true, data: boAnh(req.params.nn) });
+    res.json({ success: true, data: boAnh(req.params.nn, req.query.khongAnh === '1') });
   } catch (e) { next(e); }
 });
 

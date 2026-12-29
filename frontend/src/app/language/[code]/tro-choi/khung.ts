@@ -140,7 +140,7 @@ function tuMayChu(nn: NnGame, t: TuBoAnh, i: number): MucTroChoi {
   const jp = nn !== 'en' && doc && coKanji(t.chu) ? `{${t.chu}|${doc}}` : t.chu;
   return {
     id: 100_000 + i, k: t.k, bo: t.bo, chu: t.chu, jp, doc, ro: nn === 'ja' ? '' : doc, nghia: t.nghia, anh: t.anh,
-    loai: t.loai ?? '', hienAnh: true, chonAnh: t.chonAnh,
+    loai: t.loai ?? '', hienAnh: !!t.anh, chonAnh: t.chonAnh,
   };
 }
 
@@ -154,7 +154,7 @@ export function taiKhoTu(nn: NnGame): Promise<KhoTu> {
   const p = (async (): Promise<KhoTu> => {
     const [loc, mc, dk] = await Promise.all([
       taiLoaiAnh(),
-      api.get(`/ctlanguage/tro-choi/bo-anh/${nn}`).then((r) => r.data?.data as BoAnhMayChu).catch(() => null),
+      api.get(`/ctlanguage/tro-choi/bo-anh/${nn}`, { params: { khongAnh: 1 } }).then((r) => r.data?.data as BoAnhMayChu).catch(() => null),
       nn === 'ja' ? import('./du-lieu/dekiru-b1-10.json').then((m) => ((m.default ?? m) as { tu: TuDekiru[] }).tu) : Promise.resolve([] as TuDekiru[]),
     ]);
     const bo: BoDe[] = [];
@@ -524,8 +524,8 @@ export const boFuri = (s: string) => s.replace(/\{([^|}]+)\|([^}]+)\}/g, '$1');
 export function chonMoi(dich: MucTroChoi, kho: MucTroChoi[], n: number, r: SinhSo, canAnh = false): MucTroChoi[] {
   const ra: MucTroChoi[] = [];
   const nghia = (m: MucTroChoi) => m.nghia.toLowerCase();
-  const trung = (m: MucTroChoi) => (canAnh && !m.chonAnh) || m.chu === dich.chu || nghia(m) === nghia(dich) || m.anh === dich.anh || (!!m.doc && m.doc === dich.doc)
-    || ra.some((x) => x.chu === m.chu || nghia(x) === nghia(m) || x.anh === m.anh);
+  const trung = (m: MucTroChoi) => (canAnh && !m.chonAnh) || m.chu === dich.chu || nghia(m) === nghia(dich) || (!!m.anh && m.anh === dich.anh) || (!!m.doc && m.doc === dich.doc)
+    || ra.some((x) => x.chu === m.chu || nghia(x) === nghia(m) || (!!m.anh && x.anh === m.anh));
   const cungBo = r.xao(kho.filter((m) => m.bo.some((b) => dich.bo.includes(b))));
   const khac = r.xao(kho.filter((m) => !m.bo.some((b) => dich.bo.includes(b))));
   for (const m of cungBo.concat(khac)) { if (ra.length >= n) break; if (!trung(m)) ra.push(m); }

@@ -29,7 +29,7 @@ export type { Ex, Block, Voice, Role, Kind, Lesson, Day } from '@/components/sac
 const INTRO: Lesson = {
   id: 'gt-bat-dau',
   kind: 'intro',
-  title: 'Bắt đầu: nói được tiếng Anh trong 30 ngày',
+  title: 'Bắt đầu: 30 ngày luyện giao tiếp, từ mức A2',
   goal: 'Biết khoá này dạy gì, khác IELTS ở đâu, mỗi ngày học thế nào và cuối khoá làm được gì.',
   minutes: 6,
   blocks: [

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web khu ngoại ngữ — Bộ từ, bộ câu báo "chưa đủ ảnh/câu" dù nội dung có sẵn (TROKHONGANH2912)
+- **Triệu chứng:** Gấu Câu Chữ: bộ "Bù N4" chỉ 3–4 từ. Gấu Đối Đáp: Dekiru Bài 1, Bài 3 và thư viện N5–N1 bị khoá.
+- **Nguyên nhân:** Máy chủ chỉ trả từ có ảnh, trong khi Câu Chữ chơi bằng nghĩa và tiếng. Đối Đáp mặc định ở kiểu "hỏi–đáp", bộ chỉ có câu ngữ pháp thì đếm ra 0. Hàm chọn mồi còn coi hai từ cùng không ảnh là trùng nhau.
+- **Cách sửa (commit cùng mục này):** `bo-anh/:nn?khongAnh=1` trả kèm từ không ảnh (app không gửi tham số nên không đổi), tối đa 100 bộ một tiếng. Bộ thiếu câu ở kiểu đang chọn nhưng đủ ở kiểu khác thì bấm được và tự chuyển kiểu, có ghi rõ. Xếp từ theo bộ một lượt thay cho lọc cả kho mỗi bộ.
+- **Ảnh hưởng:** Sảnh ba trò ở ba tiếng. Gấu Tai Thính vẫn chỉ dùng từ có ảnh.
+- **Bài học:** Điều kiện của trò này đừng áp cho trò khác.
+
 ### 29/12/2026 — Web khu ngoại ngữ — Điểm và lỗi của câu cũ đứng dưới câu mới (KETQUACU2912)
 - **Triệu chứng:** Kiểm tra ngữ pháp xong, dán câu khác vào thì 55 điểm và các lỗi của câu cũ vẫn nằm ngay dưới, kể cả lúc đang kiểm tra lại. Chấm bài viết và Dịch văn bản cũng vậy.
 - **Nguyên nhân:** Trang giữ `result` mà không nhớ nó nói về văn bản nào, và chỉ thay khi có kết quả mới.

@@ -58,6 +58,32 @@ test('gomBoAnh: một từ một mục (nhớ mọi bộ), bỏ ảnh bị loạ
   assert.equal(gonNghia('a'.repeat(30) + ', ' + 'b'.repeat(20)), 'a'.repeat(30));
 });
 
+test('gomBoAnh khongAnh: nhận từ không ảnh, giữ chọn-ảnh như cũ, lấy ảnh từ bộ sau khi bộ trước thiếu (TROKHONGANH2912)', () => {
+  const nguon = [
+    { ma: 'a', ten: 'A', tu: [{ chu: 'often', nghia: 'thường' }, { chu: 'never', nghia: 'không bao giờ' }, { chu: 'bad', nghia: 'xấu', anh: 'ai-co-chu' }, { chu: 'cat', nghia: 'mèo' }] },
+    { ma: 'b', ten: 'B', tu: [{ chu: 'cat', nghia: 'mèo', anh: 'cat' }, { chu: 'dog', nghia: 'chó', anh: 'dog' }, { chu: 'owl', nghia: 'cú', anh: 'owl' }, { chu: 'fox', nghia: 'cáo', anh: 'fox' }] },
+  ];
+  const cu = gomBoAnh('en', nguon, dungBoLoc(mau));
+  assert.deepEqual(cu.bo.map((x) => [x.ma, x.soTu]), [['b', 4]]);
+  const r = gomBoAnh('en', nguon, dungBoLoc(mau), true);
+  assert.deepEqual(r.bo.map((x) => [x.ma, x.soTu, x.soChonAnh]), [['a', 4, 1], ['b', 4, 4]]);
+  assert.equal(r.tu.find((t) => t.chu === 'cat')!.anh, 'cat');
+  const xau = r.tu.find((t) => t.chu === 'bad')!;
+  assert.deepEqual([xau.anh, xau.chonAnh], ['', false]);
+});
+
+test('boAnh khongAnh trên nội dung thật: không mất bộ hay từ nào so với bản có ảnh', () => {
+  for (const nn of ['ja', 'zh', 'en']) {
+    const cu = boAnh(nn), moi = boAnh(nn, true);
+    const kMoi = new Set(moi.tu.map((t) => t.k));
+    assert.ok(cu.tu.every((t) => kMoi.has(t.k)), nn);
+    assert.ok(cu.bo.every((b) => (moi.bo.find((x) => x.ma === b.ma)?.soTu ?? 0) >= b.soTu), nn);
+    assert.ok(moi.tu.filter((t) => t.chonAnh).length >= cu.tu.filter((t) => t.chonAnh).length, nn);
+    assert.ok(moi.bo.length <= 100, `${nn}: ${moi.bo.length} bộ là quá nhiều cho một màn chọn`);
+    assert.equal(moi.bo.filter((x) => x.soTu < 8).length, 0, `${nn}: còn bộ chưa đủ 8 từ`);
+  }
+});
+
 test('boAnh trên nội dung thật: en + zh đủ bộ chơi được chọn ảnh; không từ nào mang ảnh bị loại', () => {
   const bi = new Set(loaiAnh().anh.map((a) => a.anh));
   for (const nn of ['en', 'zh', 'ja'] as const) {

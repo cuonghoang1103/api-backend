@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web — vài tệp kiểm có tên trong npm test mà chưa từng chạy (KIEMBOSOT2912)
+- **Triệu chứng:** `npm test` xanh, nhưng ba tệp kiểm của bài đọc, xếp câu và ngữ pháp không hề chạy; tệp thứ tư `ba.test.ts` có tên trong danh sách mà không có thật.
+- **Nguyên nhân:** danh sách gõ tay. Ba tệp bị nối vào sau `npm run nav:test`, thành tham số của lệnh khác; còn tên không có thật thì bộ chạy bỏ qua, không báo.
+- **Cách sửa (commit cùng mục này):** đưa ba tệp về đúng đoạn, bỏ tên thừa, thêm chín tệp kiểm chưa có tên, và thêm `scripts/danhSachKiem.test.mjs` canh cả ba kiểu bỏ sót.
+- **Ảnh hưởng:** chưa có lỗi nào lọt ra web vì chuyện này; chạy bù thì tất cả đều đạt. Ba tệp nối nhầm chỉ có ở nhánh chưa đưa lên.
+- **Bài học:** kiểm xanh chỉ có nghĩa khi biết nó đã chạy những tệp nào.
+
 ### 29/12/2026 — Ngoại ngữ — bài xếp câu tiếng Anh đọc mẫu dính liền các từ (GHEPDOC2912)
 - **Triệu chứng:** xếp đúng câu tiếng Anh, máy đọc mẫu nhận một chuỗi không có dấu cách, ví dụ "Didyousayfiveornine?". Thấy khi đọc mã, chưa nghe lại bằng tai.
 - **Nguyên nhân:** `BuildItem` trong `sach-hoc/Blocks2.tsx` ghép mảnh bằng `join('')`. Khối này viết cho tiếng Nhật và tiếng Trung, sau dùng lại cho tiếng Anh mà chỗ đọc không đổi theo.

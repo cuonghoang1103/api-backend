@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web — kiểm trước khi đẩy mã đỏ một lần rồi xanh, do test tự canh giờ (TROGIANG2912)
+- **Triệu chứng:** sau khi bản 30f0a65be đã chạy thật, `npm test` hỏng ở ca "phòng thi: cổng đầu im lặng quá hạn…"; chạy riêng lại 20 lần, cả lúc máy rất nặng, đều đạt.
+- **Nguyên nhân:** ca này ngủ 20 ms rồi xoá bộ đếm lần ngắt, trong khi hạn bỏ cuộc là 60 ms. Tiến trình khựng tới khoảng 54 ms là xoá nhầm chính ba lần ngắt đang chờ đếm. Kéo dài quãng ngủ thì hỏng 15/15 lần; lúc hỏng thật vì sao khựng thì chưa biết.
+- **Cách sửa (commit cùng mục này):** mỗi lượt gọi mang số của ca kiểm, lần ngắt đến muộn của ca trước không được đếm; cổng giả tự im ba lượt đầu, không phải đổi kiểu giữa chừng. Thêm hạn 15 giây để hỏng thì báo tên, không treo.
+- **Ảnh hưởng:** không ảnh hưởng người dùng, chỉ tệp kiểm thử. Khựng 80 ms: bản cũ hỏng 3/3, bản mới đạt 3/3; bỏ lệnh ngắt trong mã thật thì ca này vẫn đỏ.
+- **Bài học:** đừng xoá bộ đếm dùng chung theo giờ; gắn sự kiện với đúng ca kiểm. Chạy lại thấy xanh chưa phải là hết lỗi.
+
 ### 29/12/2026 — Playground 3D — bấm Play rồi đứng hơn một phút mới lái được (SANCHOI2912)
 - **Triệu chứng:** máy chưa có đệm shader thì 76,5 giây sau khi bấm Play xe mới chạy (3 lượt đo đều vậy), có đệm vẫn 2,6 tới 3,2 giây. JS rảnh, không có tác vụ dài, chỉ thấy màn hình đứng. Kèm hai lỗi nhỏ: hồi sinh rồi mà hộp câu hỏi còn treo, và Circuit báo "Server currently offline".
 - **Nguyên nhân:** `PreRenderer` dựng sẵn shader bằng cube camera 32px, nhưng khung thật dùng định dạng màu và số mẫu khử răng cưa khác, nên khoảng 480 pipeline dựng sẵn không dùng lại được cái nào. Khung thật lại dựng đồng bộ, tiến trình GPU của trình duyệt đứng 53 giây liền. Máy chủ điểm thì chưa từng có.

@@ -27,3 +27,20 @@ test('đếm số câu đang làm dở của từng loại bài (WEB-57: "Đang 
   assert.deepEqual(['dien', 'chon', 'xep', 'khong'].map((id) => demDaLam('k', id, de)), [2, 1, 2, 0]);
   assert.equal(demDaLam('k', 'dien', [1, 2]), 0, 'đề đã đổi');
 });
+
+test('sửa lời giải, gợi ý, thêm đáp án chấp nhận ⇒ giữ bài làm dở; đổi câu hỏi hay phương án ⇒ bỏ', () => {
+  const kho = new Map<string, string>();
+  (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => kho.get(k) ?? null, setItem: (k: string, v: string) => { kho.set(k, v); }, removeItem: (k: string) => { kho.delete(k); } };
+  const de = [{ q: 'a', options: ['x', 'y'], correct: 0, why: 'cũ' }];
+  const v = { pick: { 0: 1 } };
+  ghiBaiLam('k', 'b', dauDe(de), v);
+  assert.deepEqual(docBaiLam('k', 'b', dauDe([{ ...de[0], why: 'mới', hint: 'gợi ý' }])), v);
+  assert.equal(docBaiLam('k', 'b', dauDe([{ ...de[0], options: ['x', 'z'] }])), null);
+  // Bản nhớ ghi bằng mã cũ chỉ có nửa đầu của dấu.
+  ghiBaiLam('k', 'b', dauDe(de).split('.')[0], v);
+  assert.deepEqual(docBaiLam('k', 'b', dauDe(de)), v);
+  assert.equal(docBaiLam('k', 'b', dauDe([{ ...de[0], why: 'mới' }])), null);
+  // Đề đã sửa mà vẫn hợp: khai dấu cũ theo id.
+  ghiBaiLam('k', 't5d3-mao-tu-chon', '12dwrnq', v);
+  assert.deepEqual(docBaiLam('k', 't5d3-mao-tu-chon', dauDe(de)), v);
+});

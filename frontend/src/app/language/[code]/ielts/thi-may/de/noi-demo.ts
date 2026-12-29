@@ -74,7 +74,7 @@ export const NOI_DEMO: DeNoi = {
         'Cấu trúc 4 phần đúng thẻ đề: ai → biết thế nào → đã làm gì → vì sao ngưỡng mộ.',
         'LR: "stand out", "genuinely", "changed the direction of my life", "dealt with" — idiom dùng khéo.',
         'GRA: câu phức nhiều tầng ("If…, he would…", "which he ran…") không lỗi; quá khứ kể chuyện nhất quán.',
-        'FC: ~160 từ cho 1′40″ — nói đủ 2 phút ở tốc độ tự nhiên, không cần nhắc.',
+        'FC: ~150 từ, khoảng 1 phút ở tốc độ tự nhiên — vừa đủ mức tối thiểu; muốn nói gần 2 phút, thêm một kỷ niệm cụ thể với thầy.',
       ],
     },
     {

@@ -95,7 +95,7 @@ export const NOI_00: DeNoi = {
         '**FC**: cấu trúc trả lời Part 3 chuẩn — nêu lập trường có mức độ ("on the whole I\'m a bit sceptical") → giải thích cơ chế → nhượng bộ ("Having said that, there are exceptions") → ví dụ → chốt lại có điều kiện. Không ngắt dài, không lặp từ.',
         '**LR**: ngôn ngữ trừu tượng đúng chỗ: "the finished product", "the result rather than the process", "setbacks", "genuinely", "sceptical"; từ nối lập luận tự nhiên ("Having said that", "for instance", "So I\'d say"). Band 8 sẽ có một cụm sắc hơn ("a curated version of their lives").',
         '**GRA**: nhiều cấu trúc phức linh hoạt — mệnh đề quan hệ ("the failures… that came before it"), "end up + V-ing", nhấn mạnh với "only ever", "not… but…" ở câu cuối; modal có sắc thái ("can inspire", "I\'d say"). Không lỗi.',
-        '**P**: nhấn từ tương phản "FINISHED product", "reSULT rather than the PROcess", "EFfort and not just the sucCESS"; ngữ điệu xuống ở "sceptical" để tỏ thái độ; "sceptical" đọc /ˈskeptɪkl/ (không đọc /s/ ở "sc-").',
+        '**P**: nhấn từ tương phản "FINISHED product", "reSULT rather than the PROcess", "EFfort and not just the sucCESS"; ngữ điệu xuống ở "sceptical" để tỏ thái độ; "sceptical" đọc /ˈskeptɪkl/ ("sc-" đọc /sk/, không đọc /s/ như trong "scene").',
       ],
     },
     {

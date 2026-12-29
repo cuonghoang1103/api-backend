@@ -769,7 +769,7 @@ const NGU_PHAP: Lesson = {
       items: [
         'Để nơi chốn ở cuối câu: ~~我学习在图书馆。~~ → **我在图书馆学习。**',
         'Quên 在: ~~我图书馆学习。~~ → **我在图书馆学习。**',
-        'Phủ định sai chỗ: ~~我在学校不吃饭。~~ → **我不在学校吃饭。** ("không ăn ở trường" nghĩa là ăn ở chỗ khác).',
+        'Đặt 不 sai chỗ: muốn nói "tôi không ăn **ở trường**" (ăn ở chỗ khác) thì 不 đứng trước 在: 我不在学校吃饭。 Wǒ bú zài xuéxiào chīfàn. Còn 我在学校不吃饭 vẫn là câu đúng, nhưng mang nghĩa khác: "lúc ở trường thì tôi không ăn".',
         'Đặt nơi chốn trước thời gian: ~~我在学校中午吃饭。~~ → **我中午在学校吃饭。**',
       ],
     },

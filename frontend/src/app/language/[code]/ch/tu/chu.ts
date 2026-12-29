@@ -18,6 +18,7 @@ const KHOI_EN: Record<string, string> = {
   云: 'cloud', 欠: 'open mouth', 舌: 'tongue', 兑: 'sound duì', 吾: 'sound wú', 卖: 'sell',
   冫: 'ice', 令: 'sound lìng', 禾: 'grain', 火: 'fire', 执: 'hold', 穴: 'cave', 牙: 'tooth', 雨: 'rain', 彐: 'hand',
   寸: 'inch', 王: 'jade', 先: 'sound xiān', 关: 'close', 井: 'well',
+  扌: 'hand', 丁: 'nail', 乃: 'sound nǎi', 田: 'field', 亥: 'sound hài', 立: 'stand', 竹: 'bamboo', 夭: 'lean',
 };
 /** Nghĩa của chữ ghép được bằng hai khối, cùng bộ khoá với GHEP. */
 const NGHIA_EN: Record<string, string> = {
@@ -32,6 +33,7 @@ const NGHIA_EN: Record<string, string> = {
   汉: 'Chinese (Han)', 会: 'can, know how to', 欢: 'joyful (in 喜欢)', 听: 'listen', 话: 'words', 说: 'speak', 语: 'language', 读: 'read',
   冷: 'cold', 秋: 'autumn', 热: 'hot', 穿: 'wear', 雪: 'snow',
   次: 'time (occurrence)', 时: 'time, hour', 间: 'between; room', 玩: 'play', 洗: 'wash', 送: 'give; see off', 进: 'enter',
+  打: 'hit; play (ball)', 奶: 'milk; grandma (in 奶奶)', 男: 'male', 孩: 'child', 站: 'stand; station', 笑: 'laugh, smile',
 };
 const THANH_EN = ['High and level.', 'Rises from the middle.', 'Dips low, then lifts.', 'Falls straight from the top.'];
 const LUOT_EN: Record<string, string> = { 妈: 'mum', 茶: 'tea', 马: 'horse', 是: 'to be', 书: 'book' };

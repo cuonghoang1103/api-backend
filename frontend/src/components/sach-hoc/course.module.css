@@ -120,11 +120,13 @@
   .toc {
     display: block;
     position: sticky;
-    top: calc(var(--app-nav-h) + 72px);
-    max-height: calc(100vh - var(--app-nav-h) - 96px);
+    /* Chừa 12px phía trên cho tuyết của thẻ đầu, kẻo khung cuộn cắt cụt. */
+    top: calc(var(--app-nav-h) + 60px);
+    max-height: calc(100vh - var(--app-nav-h) - 84px);
+    margin-top: -12px;
     overflow-y: auto;
     align-self: start;
-    padding-right: 4px;
+    padding: 12px 4px 0 0;
   }
 }
 .tocOpen {

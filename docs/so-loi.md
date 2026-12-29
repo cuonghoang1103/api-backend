@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Web khoá học, khu ngoại ngữ — Tuyết đè lên chữ, lướt cột bài học thì tuyết đứng yên (TUYETCUON3012)
+- **Triệu chứng:** lướt cột bài bên trái, thẻ trôi đi còn tuyết ở lại, phủ lên tên bài; tuyết còn nằm ngay trên chữ "Lịch học của bạn".
+- **Nguyên nhân:** cột bài vừa ghim vừa tự cuộn trên cùng một phần tử, hàm `thuoc` thấy "ghim" là trả về ngay nên không biết nó cuộn. Khung có tiêu đề gắn trên viền, hoặc nền trùng màu trang, vẫn bị tính là chỗ đọng.
+- **Cách sửa:** (commit cùng mục này) đống tuyết gắn hẳn vào khung cuộn hoặc khung ghim gần nhất, trình duyệt tự kéo cả hai; bỏ chỗ có chữ sát mép và khung không nhìn thấy. Luật nằm ở `v2/choBam.ts`, có test.
+- **Ảnh hưởng:** mọi trang có cột tự cuộn, nặng nhất ở các khoá ngoại ngữ trên máy tính.
+- **Bài học:** đồ trang trí bám theo phần tử thì phải nằm cùng lớp cuộn với nó, và phải đo lúc đang cuộn, không chỉ lúc đứng yên.
+
 ### 29/12/2026 — Web — bài học ngoại ngữ hiện nguyên ký hiệu `**…**` và `{漢字|かな}` ở tiêu đề, gợi ý, công thức (DAUSOAN2912)
 - **Triệu chứng:** khoảng một phần tư số bài Anh và Nhật có tiêu đề đoạn, dòng gợi ý phát âm hoặc công thức in cả dấu sao và ngoặc nhọn. Khung tóm tắt có hai biểu tượng 🎯.
 - **Nguyên nhân:** các ô này in thẳng chuỗi, không qua `Inline`. Người soạn vẫn dùng ký hiệu ở đó vì các ô khác hiểu được.

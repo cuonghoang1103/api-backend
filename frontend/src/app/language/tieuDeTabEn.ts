@@ -8,6 +8,7 @@ const TIENG: Record<string, string> = { en: 'English', ja: 'Japanese', zh: 'Chin
 const MUC: Record<string, string> = {
   alphabet: 'Alphabet and sounds', conversation: 'Conversation', grammar: 'Grammar', 'grammar-check': 'Grammar check', 'han-viet': 'Sino-Vietnamese bridge', hanzi: 'Characters', 'hoc-tu-vung': 'Learn words', listening: 'Listening',
   'nhan-xet-tuan': 'Weekly review', podcast: 'Podcasts', practice: 'Practice', qna: 'Q&A', reading: 'Reading', roadmap: 'Roadmap', roleplay: 'Role play', 'so-chuyen-nganh': 'Work vocabulary', stats: 'Statistics', translate: 'Translate',
+  'de-thi': 'Mock tests',
   'tro-choi': 'Word games', 'viet-chu': 'Handwriting', vocab: 'Vocabulary', writing: 'Writing',
 };
 /** Khoá học và trang riêng: tên đầy đủ, so theo địa chỉ dài nhất. */

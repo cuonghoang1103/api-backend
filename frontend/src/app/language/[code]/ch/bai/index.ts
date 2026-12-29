@@ -19,6 +19,7 @@ export function loadBai(n: number): Promise<Lesson[]> | null {
     case 9: return import('./bai9').then((m) => m.BAI_9);
     case 10: return import('./bai10').then((m) => m.BAI_10);
     case 11: return import('./bai11').then((m) => m.BAI_11);
+    case 12: return import('./bai12').then((m) => m.BAI_12);
     default: return null;
   }
 }

@@ -1,9 +1,9 @@
 // Chạy riêng: npx tsx --test scripts/ngu-phap-cu-sua.test.mts (không cần cơ sở dữ liệu)
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { BANG } from '../frontend/src/app/language/chu/noiDung/nguPhap.js';
-import { apDung, docTep, docTruong, lapKeHoach, soatTep, TIENG, type BanGhi, type KetQua, type Kho, type MucSua } from './ngu-phap-cu-sua.mjs';
+import { apDung, banNguonJpd113, docTep, docTruong, lapKeHoach, soatTep, TEP_JPD113, TIENG, type BanGhi, type KetQua, type Kho, type MucSua } from './ngu-phap-cu-sua.mjs';
 
 const ban = (o: Partial<BanGhi> = {}): BanGhi => ({
   id: 7, level: 'HSK1', title: 'A cũ', structure: 'S cũ', explanation: '<p>X</p>', commonMistakes: null, comparedWith: 'C',
@@ -98,9 +98,9 @@ function khoGia(theoTieng: Record<string, BanGhi[]>) {
 }
 const im = () => {};
 
-for (const nn of TIENG) test(`tệp ${nn}.json: ghi, ghi lại, hoàn tác, hoàn tác lại trên kho giả`, async () => {
-  const bo = docTep(nn); assert.ok(bo, `thiếu ${nn}.json`);
-  assert.deepEqual(soatTep(bo, nn), []);
+for (const ten of [...TIENG, TEP_JPD113]) test(`tệp ${ten}.json: ghi, ghi lại, hoàn tác, hoàn tác lại trên kho giả`, async () => {
+  const nn = ten.slice(0, 2); const bo = docTep(ten); assert.ok(bo, `thiếu ${ten}.json`);
+  assert.deepEqual(soatTep(bo, nn, ten === TEP_JPD113), []);
   const ds = dungTuTep(bo); const ke = ban({ id: 9001, title: 'mục không liên quan' });
   const kq = lapKeHoach(ds, bo);
   assert.deepEqual([kq.lech, kq.khongThay, kq.trung], [[], [], []]);
@@ -131,17 +131,21 @@ test('có người sửa xen giữa thì ném lỗi và giao dịch trả lại 
   assert.equal(lan, 2); assert.deepEqual(k.noiDung(), goc);
 });
 
-test('nguồn JPD113 khớp bản sửa, vì mỗi lần deploy đều nạp lại từ nguồn đó', async (t) => {
-  const f = new URL('../content/grammar/jpd113-grammar.mjs', import.meta.url);
-  if (!existsSync(f)) return t.skip('cây làm việc không có content/grammar');
-  const { GRAMMAR } = (await import(f.href)) as { GRAMMAR: BanGhi[] };
-  const bo = docTep('ja')!.filter((s) => s.level === 'JPD113'); assert.ok(bo.length);
-  for (const s of bo) { const g = GRAMMAR.find((x) => x.title === s.title); assert.ok(g, s.title); assert.equal(docTruong(g, s.truong), s.moi, `${s.title} | ${s.truong}`); }
+test('JPD113 nằm ở tệp riêng: lẫn vào bộ mặc định, hay mục khác lẫn vào bộ JPD113, đều bị chặn', () => {
+  assert.equal(soatTep(docTep(TEP_JPD113)!, 'ja').length, docTep(TEP_JPD113)!.length);
+  assert.equal(soatTep([sua('structure', 'a', 'b')], 'zh', true).length, 1);
+});
+
+test('nguồn JPD113 hoặc nguyên bản cũ, hoặc đã áp đủ bản vá; không được nửa nọ nửa kia', async (t) => {
+  const ban = await banNguonJpd113(docTep(TEP_JPD113)!);
+  if (ban === null) return t.skip('cây làm việc không có content/grammar');
+  if (ban === 'cũ') return t.skip('chưa áp bản vá nguồn JPD113, chờ duyệt');
+  assert.equal(ban, 'mới');
 });
 
 test('tên và công thức mới đều có bản tiếng Anh cho giao diện EN', () => {
   const khoa = JSON.parse(readFileSync(new URL('../content/ngu-phap-cu-sua/khoa-giao-dien-en.json', import.meta.url), 'utf8')) as { cu: string; moi: string }[];
   for (const k of khoa) assert.ok(BANG[k.moi], k.moi);
   const viet = /[ăâđêôơưạảãậấầẩẫặắằẳẵẹẻẽệếềểễịỉĩọỏõộốồổỗợớờởỡụủũựứừửữỵỷỹỳ]/i;
-  for (const nn of TIENG) for (const s of docTep(nn)!) if ((s.truong === 'title' || s.truong === 'structure') && viet.test(s.moi!)) assert.ok(BANG[s.moi!], `${nn}: ${s.moi}`);
+  for (const nn of [...TIENG, TEP_JPD113]) for (const s of docTep(nn)!) if ((s.truong === 'title' || s.truong === 'structure') && viet.test(s.moi!)) assert.ok(BANG[s.moi!], `${nn}: ${s.moi}`);
 });

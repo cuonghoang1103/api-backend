@@ -664,6 +664,7 @@
   },
   {
    "chu": "We are solving the problem of",
+   "doc": "/wiː ɑːr ˈsɑːlvɪŋ ðə ˈprɑːbləm əv/",
    "nghia": "Chúng em đang giải quyết vấn đề …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "We are solving the problem of expensive textbooks for students.",
@@ -671,6 +672,7 @@
   },
   {
    "chu": "Our target customers are",
+   "doc": "/ˈaʊər ˈtɑːrɡɪt ˈkʌstəmərz ɑːr/",
    "nghia": "Khách hàng mục tiêu của chúng em là …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "Our target customers are first-year students who live far from home.",
@@ -678,6 +680,7 @@
   },
   {
    "chu": "We surveyed 120 students and found that",
+   "doc": "/wiː sərˈveɪd wʌn ˈhʌndrəd ˈtwenti ˈstuːdnts ənd faʊnd ðæt/",
    "nghia": "Chúng em đã khảo sát 120 sinh viên và thấy rằng …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "We surveyed 120 students and found that 68% buy used books.",
@@ -685,6 +688,7 @@
   },
   {
    "chu": "Unlike our competitors",
+   "doc": "/ˌʌnˈlaɪk ˈaʊər kəmˈpetɪtərz/",
    "nghia": "Khác với đối thủ …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "Unlike our competitors, we check the quality of every book.",
@@ -692,6 +696,7 @@
   },
   {
    "chu": "Our solution is",
+   "doc": "/ˈaʊər səˈluːʃn ɪz/",
    "nghia": "Giải pháp của chúng em là …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "Our solution is a campus marketplace with same-day delivery.",
@@ -699,6 +704,7 @@
   },
   {
    "chu": "We make money by",
+   "doc": "/wiː meɪk ˈmʌni baɪ/",
    "nghia": "Chúng em kiếm tiền bằng cách …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "We make money by taking a small fee from each order.",
@@ -706,6 +712,7 @@
   },
   {
    "chu": "Our team has",
+   "doc": "/ˈaʊər tiːm hæz/",
    "nghia": "Đội của chúng em có …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "Our team has a developer, a designer and two business students.",
@@ -713,6 +720,7 @@
   },
   {
    "chu": "What we learned from customers is",
+   "doc": "/wʌt wiː lɜːrnd frəm ˈkʌstəmərz ɪz/",
    "nghia": "Điều chúng em học được từ khách hàng là …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "What we learned from customers is that price matters less than speed.",
@@ -720,6 +728,7 @@
   },
   {
    "chu": "Our next step is",
+   "doc": "/ˈaʊər nekst step ɪz/",
    "nghia": "Bước tiếp theo của chúng em là …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "Our next step is to test the MVP with 30 real users.",
@@ -727,6 +736,7 @@
   },
   {
    "chu": "We would love your advice on",
+   "doc": "/wiː wʊd lʌv jʊr ədˈvaɪs ɔːn/",
    "nghia": "Chúng em rất mong được góp ý về …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "We would love your advice on how to price the service.",

@@ -1,7 +1,7 @@
 # Phiên âm tiếng Anh bổ sung: nguồn, giấy phép, cách làm
 
 `en-bo-sung.json` chứa IPA cho các mục còn thiếu `doc` ở `chu-de-tu/en` và `so-chuyen-nganh/en`, dựng ngày 29/12/2026 bằng `scripts/ctlanguage/sinh-ipa-en.mjs`.
-Tệp này chưa hiện cho người học; `scripts/ctlanguage/nap-ipa-en.mjs --ghi` mới điền nó vào kho từ.
+Đã điền vào kho từ ngày 29/12/2026 bằng `scripts/ctlanguage/nap-ipa-en.mjs --ghi` (1.436 mục trống, 19 mục thêm dấu trọng âm, giọng Mỹ). 31 mục ở `canXem` vẫn để trống. Muốn biết `doc` nào trong kho lấy từ misaki thì đối chiếu với `muc` của tệp này.
 
 ## Nguồn
 

@@ -71,6 +71,7 @@
   },
   {
    "chu": "network address translation",
+   "doc": "/ˈnetwɜːrk əˈdres trænzˈleɪʃn/",
    "nghia": "NAT – đổi địa chỉ riêng trong mạng nội bộ thành địa chỉ công cộng khi ra Internet",
    "nhom": "Địa chỉ IP",
    "viDu": "What information is used as the entry of the lookup table in a Network Address Translation box?",
@@ -102,6 +103,7 @@
   },
   {
    "chu": "maximum transmission unit",
+   "doc": "/ˈmæksɪməm trænzˈmɪʃn ˈjuːnɪt/",
    "nghia": "MTU – kích thước gói lớn nhất một đường truyền chở được",
    "nhom": "Địa chỉ IP",
    "viDu": "A router receives a 1500-byte IPv4 packet with the Don't Fragment bit clear. The next link has an MTU of 1400. What happens?",
@@ -109,6 +111,7 @@
   },
   {
    "chu": "time to live",
+   "doc": "/taɪm tə lɪv/",
    "nghia": "TTL – trường trong phần đầu IP, giảm 1 qua mỗi router; về 0 thì gói bị huỷ để không lặp mãi",
    "nhom": "Địa chỉ IP",
    "viDu": "The time-to-live (TTL) field in the datagram is included to insure that datagrams _____",
@@ -116,6 +119,7 @@
   },
   {
    "chu": "Internet Control Message Protocol",
+   "doc": "/ˈɪntərnet kənˈtroʊl ˈmesɪdʒ ˈproʊtəkɔːl/",
    "nghia": "ICMP – giao thức báo lỗi và chẩn đoán của IP (ping, traceroute dùng nó)",
    "nhom": "Địa chỉ IP",
    "viDu": "Ping uses the Internet Control Message Protocol (ICMP) to test whether a host is reachable.",
@@ -123,6 +127,7 @@
   },
   {
    "chu": "Address Resolution Protocol",
+   "doc": "/əˈdres ˌrezəˈluːʃn ˈproʊtəkɔːl/",
    "nghia": "ARP – tìm địa chỉ MAC ứng với một địa chỉ IP trong cùng mạng LAN",
    "nhom": "Địa chỉ IP",
    "viDu": "ARP finds the MAC address that belongs to a given IP address on the same LAN.",
@@ -210,6 +215,7 @@
   },
   {
    "chu": "Routing Information Protocol",
+   "doc": "/ˈraʊtɪŋ ˌɪnfərˈmeɪʃn ˈproʊtəkɔːl/",
    "nghia": "RIP – giao thức định tuyến vector khoảng cách, đo đường bằng số chặng",
    "nhom": "Định tuyến",
    "viDu": "In RIP operation, which of the following statement is correct?",
@@ -217,6 +223,7 @@
   },
   {
    "chu": "Open Shortest Path First",
+   "doc": "/ˈoʊpən ˈʃɔːrtɪst pæθ fɜːrst/",
    "nghia": "OSPF – giao thức định tuyến trạng thái liên kết, dùng thuật toán Dijkstra",
    "nhom": "Định tuyến",
    "viDu": "In Open Shortest Path First (OSPF), which of the following statements are correct?",
@@ -376,6 +383,7 @@
   },
   {
    "chu": "Transmission Control Protocol",
+   "doc": "/trænzˈmɪʃn kənˈtroʊl ˈproʊtəkɔːl/",
    "nghia": "giao thức TCP – tầng giao vận, hướng kết nối, bắt tay 3 bước, bảo đảm dữ liệu đến đủ, đúng thứ tự",
    "nhom": "TCP & UDP",
    "viDu": "At the transport layer, TCP groups a number of bytes together into a packet called a Segment.",
@@ -406,6 +414,7 @@
   },
   {
    "chu": "Stream Control Transmission Protocol",
+   "doc": "/striːm kənˈtroʊl trænzˈmɪʃn ˈproʊtəkɔːl/",
    "nghia": "giao thức SCTP – tầng giao vận, hướng kết nối và tin cậy như TCP nhưng truyền theo thông điệp, hỗ trợ nhiều luồng (multi-stream)",
    "nhom": "TCP & UDP",
    "viDu": "Which one of the following is a transport layer protocol? → Stream Control Transmission Protocol",
@@ -485,6 +494,7 @@
   },
   {
    "chu": "quality of service",
+   "doc": "/ˈkwɑːləti əv ˈsɜːrvɪs/",
    "nghia": "chất lượng dịch vụ (QoS) – mức bảo đảm về độ trễ, băng thông, tỉ lệ mất gói cho một luồng",
    "nhom": "Quản lý lưu lượng & QoS",
    "viDu": "Voice calls need better quality of service than email.",
@@ -564,6 +574,7 @@
   },
   {
    "chu": "random early detection",
+   "doc": "/ˈrændəm ˈɜːrli dɪˈtekʃn/",
    "nghia": "phát hiện sớm ngẫu nhiên (RED) – router chủ động rớt gói ngẫu nhiên khi hàng đợi bắt đầu dài, để báo nguồn giảm tốc",
    "nhom": "Quản lý lưu lượng & QoS",
    "viDu": "In buffer management, which of the following statement is correct for Random Early Detection (RED) technique",
@@ -595,6 +606,7 @@
   },
   {
    "chu": "voice over IP",
+   "doc": "/vɔɪs ˈoʊvər ˌaɪ ˈpiː/",
    "nghia": "thoại qua IP (VoIP) – gọi điện bằng cách truyền tiếng nói qua mạng IP",
    "nhom": "Quản lý lưu lượng & QoS",
    "viDu": "Which transport layer protocol would be used for VoIP applications?",

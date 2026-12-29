@@ -8,6 +8,7 @@
  "tu": [
   {
    "chu": "domain of a function",
+   "doc": "/doʊˈmeɪn əv ə ˈfʌŋkʃn/",
    "nghia": "tập xác định (các giá trị x mà hàm số có nghĩa); find the domain = tìm tập xác định",
    "nhom": "Hàm số và đồ thị",
    "viDu": "State the domain of the derivative of the function f(x) = ln (x²).",
@@ -15,6 +16,7 @@
   },
   {
    "chu": "range of a function",
+   "doc": "/reɪndʒ əv ə ˈfʌŋkʃn/",
    "nghia": "tập giá trị, miền giá trị (các giá trị y mà hàm số nhận được)",
    "nhom": "Hàm số và đồ thị",
    "viDu": "Find the range of the function f(x) = sin (x²+3).",
@@ -374,6 +376,7 @@
   },
   {
    "chu": "rate of change",
+   "doc": "/reɪt əv tʃeɪndʒ/",
    "nghia": "tốc độ biến thiên (đạo hàm chính là tốc độ biến thiên tức thời)",
    "nhom": "Đạo hàm",
    "viDu": "Find the instantaneous rate of change of the temperature (in °C/h) at midnight.",
@@ -469,6 +472,7 @@
   },
   {
    "chu": "mean value theorem",
+   "doc": "/miːn ˈvæljuː ˈθiːərəm/",
    "nghia": "định lý giá trị trung bình (Lagrange): tồn tại c để f'(c) = (f(b) - f(a))/(b - a)",
    "nhom": "Đạo hàm",
    "viDu": "The function f(x)=x² satisfies the hypotheses of the Mean Value Theorem on [1,3]. Find the number c that the theorem guarantees.",
@@ -476,6 +480,7 @@
   },
   {
    "chu": "at what rate",
+   "doc": "/ət wʌt reɪt/",
    "nghia": "với tốc độ bao nhiêu (câu hỏi bài toán tốc độ liên quan - related rates)",
    "nhom": "Đạo hàm",
    "viDu": "The area of a square is decreasing at a rate of 30 cm²/s. At what rate (in cm/s) is the side of the square changing when the area of the square is 625 cm²?",

@@ -8,6 +8,7 @@
  "tu": [
   {
    "chu": "Structured Query Language",
+   "doc": "/ˈstrʌktʃərd ˈkwɪri ˈlæŋɡwɪdʒ/",
    "nghia": "ngôn ngữ truy vấn có cấu trúc (SQL): ngôn ngữ chuẩn để định nghĩa, truy vấn và cập nhật CSDL quan hệ",
    "nhom": "Ngôn ngữ SQL",
    "viDu": "SQL stands for Structured Query Language.",
@@ -15,6 +16,7 @@
   },
   {
    "chu": "Data Definition Language",
+   "doc": "/ˈdeɪtə ˌdefɪˈnɪʃn ˈlæŋɡwɪdʒ/",
    "nghia": "ngôn ngữ định nghĩa dữ liệu (DDL): các lệnh tạo / sửa / xoá cấu trúc như CREATE, ALTER, DROP",
    "nhom": "Ngôn ngữ SQL",
    "viDu": "Which of the following statement removes dbsale and dbsupplier database by using data definition language (DDL)?",
@@ -22,6 +24,7 @@
   },
   {
    "chu": "Data Manipulation Language",
+   "doc": "/ˈdeɪtə məˌnɪpjuˈleɪʃn ˈlæŋɡwɪdʒ/",
    "nghia": "ngôn ngữ thao tác dữ liệu (DML): các lệnh SELECT, INSERT, UPDATE, DELETE",
    "nhom": "Ngôn ngữ SQL",
    "viDu": "Which one of the following is NOT a DML command?",
@@ -29,6 +32,7 @@
   },
   {
    "chu": "Data Control Language",
+   "doc": "/ˈdeɪtə kənˈtroʊl ˈlæŋɡwɪdʒ/",
    "nghia": "ngôn ngữ điều khiển dữ liệu (DCL): các lệnh cấp và thu quyền GRANT, REVOKE",
    "nhom": "Ngôn ngữ SQL",
    "viDu": "GRANT and REVOKE belong to the Data Control Language.",
@@ -36,6 +40,7 @@
   },
   {
    "chu": "Transaction Control Language",
+   "doc": "/trænˈzækʃn kənˈtroʊl ˈlæŋɡwɪdʒ/",
    "nghia": "ngôn ngữ điều khiển giao tác (TCL): COMMIT, ROLLBACK, SAVEPOINT",
    "nhom": "Ngôn ngữ SQL",
    "viDu": "COMMIT and ROLLBACK belong to the Transaction Control Language.",
@@ -139,6 +144,7 @@
   },
   {
    "chu": "NOT NULL constraint",
+   "doc": "/nɑːt nʌl kənˈstreɪnt/",
    "nghia": "ràng buộc NOT NULL: cột bắt buộc phải có giá trị",
    "nhom": "Định nghĩa bảng",
    "viDu": "A NOT NULL constraint means the column must always have a value.",
@@ -210,6 +216,7 @@
   },
   {
    "chu": "GROUP BY clause",
+   "doc": "/ɡruːp baɪ klɔːz/",
    "nghia": "mệnh đề GROUP BY: gom các dòng cùng giá trị thành nhóm để tính hàm gộp",
    "nhom": "Truy vấn",
    "viDu": "What does the following SQL statement do: SELECT Customer, COUNT(Order) FROM Sales GROUP BY Customer HAVING COUNT(Order) > 5",
@@ -225,6 +232,7 @@
   },
   {
    "chu": "ORDER BY clause",
+   "doc": "/ˈɔːrdər baɪ klɔːz/",
    "nghia": "mệnh đề ORDER BY: sắp xếp kết quả, mặc định tăng dần (ASC), DESC là giảm dần",
    "nhom": "Truy vấn",
    "viDu": "The ORDER BY clause can only be used in SELECT queries.",
@@ -304,6 +312,7 @@
   },
   {
    "chu": "left outer join",
+   "doc": "/left ˈaʊtər dʒɔɪn/",
    "nghia": "kết ngoài trái: giữ mọi dòng bảng TRÁI, dòng không khớp điền NULL ở cột bảng phải",
    "nhom": "Truy vấn",
    "viDu": "A left outer join keeps all rows of the left table.",
@@ -311,6 +320,7 @@
   },
   {
    "chu": "right outer join",
+   "doc": "/raɪt ˈaʊtər dʒɔɪn/",
    "nghia": "kết ngoài phải: giữ mọi dòng bảng PHẢI, dòng không khớp điền NULL ở cột bảng trái",
    "nhom": "Truy vấn",
    "viDu": "Compute R right outer join S, where the condition is R.B = S.B. Which tuples of R do not appear in the result?",
@@ -318,6 +328,7 @@
   },
   {
    "chu": "full outer join",
+   "doc": "/fʊl ˈaʊtər dʒɔɪn/",
    "nghia": "kết ngoài đầy đủ: giữ mọi dòng của cả hai bảng, chỗ không khớp điền NULL",
    "nhom": "Truy vấn",
    "viDu": "Compute the full outer join of R and S, where the condition is R.B = S.B.",
@@ -621,6 +632,7 @@
   },
   {
    "chu": "INSTEAD OF trigger",
+   "doc": "/ɪnˈsted əv ˈtrɪɡər/",
    "nghia": "trigger chạy THAY CHO lệnh gốc: lệnh INSERT / UPDATE / DELETE ban đầu không được thực hiện",
    "nhom": "Lập trình T-SQL",
    "viDu": "An INSTEAD OF trigger runs in place of the original statement.",

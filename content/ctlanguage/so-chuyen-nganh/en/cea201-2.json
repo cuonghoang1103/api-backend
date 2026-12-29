@@ -56,6 +56,7 @@
   },
   {
    "chu": "unit of transfer",
+   "doc": "/ˈjuːnɪt əv ˈtrænsfɜːr/",
    "nghia": "đơn vị truyền – số bit đọc ra/ghi vào bộ nhớ trong một lần",
    "nhom": "Đặc tính bộ nhớ",
    "viDu": "For internal memory, the unit of transfer is equal to the number of electrical lines into and out of the memory module.",
@@ -255,6 +256,7 @@
   },
   {
    "chu": "least recently used",
+   "doc": "/liːst ˈriːsəntli juːzd/",
    "nghia": "LRU – thay khối lâu nhất chưa được dùng tới",
    "nhom": "Cache",
    "viDu": "What is the purpose of the least recently used (LRU) algorithm in cache memory?",
@@ -278,6 +280,7 @@
   },
   {
    "chu": "locality of reference",
+   "doc": "/loʊˈkæləti əv ˈrefrəns/",
    "nghia": "tính cục bộ của tham chiếu – chương trình hay dùng lại các ô nhớ gần nhau; lý do cache hiệu quả",
    "nhom": "Cache",
    "viDu": "A loop repeatedly reads and updates the same counter variable. Which principle of locality does this behaviour illustrate?",
@@ -293,6 +296,7 @@
   },
   {
    "chu": "level 1 cache",
+   "doc": "/ˈlevl wʌn kæʃ/",
    "nghia": "cache cấp 1 (L1) – nằm trong chip bộ xử lý, nhỏ nhất và nhanh nhất; sau đó tới L2, L3 lớn và chậm dần",
    "nhom": "Cache",
    "viDu": "What is the cache memory level that is integrated into the processor chip and has the lowest latency?",
@@ -308,6 +312,7 @@
   },
   {
    "chu": "average access time",
+   "doc": "/ˈævərɪdʒ ˈækses taɪm/",
    "nghia": "thời gian truy cập trung bình – với tỉ lệ trúng H: T = H × T1 + (1 − H) × (T1 + T2)",
    "nhom": "Cache",
    "viDu": "A cache has an access time of 2 ns, main memory 40 ns, and the hit ratio is 95%. What is the average access time?",
@@ -315,6 +320,7 @@
   },
   {
    "chu": "random access memory",
+   "doc": "/ˈrændəm ˈækses ˈmeməri/",
    "nghia": "bộ nhớ truy cập ngẫu nhiên (RAM) – đọc ghi được, mất dữ liệu khi tắt điện",
    "nhom": "Bộ nhớ bán dẫn",
    "viDu": "What is the difference between random access memory (RAM) and read-only memory (ROM)?",
@@ -346,6 +352,7 @@
   },
   {
    "chu": "erasable programmable ROM",
+   "doc": "/ɪˈreɪsəbl proʊˈɡræməbl rɑːm/",
    "nghia": "EPROM – ROM xoá được (bằng tia cực tím) rồi nạp lại",
    "nhom": "Bộ nhớ bán dẫn",
    "viDu": "An EPROM has 20 address lines and 8 data lines. What is the maximum memory capacity of this chip?",
@@ -353,6 +360,7 @@
   },
   {
    "chu": "electrically erasable programmable ROM",
+   "doc": "/ɪˈlektrəkli ɪˈreɪsəbl proʊˈɡræməbl rɑːm/",
    "nghia": "EEPROM – ROM xoá và ghi lại bằng điện, sửa được từng byte",
    "nhom": "Bộ nhớ bán dẫn",
    "viDu": "An electrically erasable programmable ROM (EEPROM) can be rewritten without removing the chip.",
@@ -496,6 +504,7 @@
   },
   {
    "chu": "constant angular velocity",
+   "doc": "/ˈkɑːnstənt ˈæŋɡjulər vəˈlɑːsəti/",
    "nghia": "vận tốc góc không đổi (CAV) – đĩa quay đều; rãnh ngoài chứa bằng rãnh trong nên phí chỗ",
    "nhom": "Đĩa từ & SSD",
    "viDu": "Scanning information at the same rate by rotating the disk at a fixed speed is known as the constant angular velocity.",
@@ -503,6 +512,7 @@
   },
   {
    "chu": "constant linear velocity",
+   "doc": "/ˈkɑːnstənt ˈlɪniər vəˈlɑːsəti/",
    "nghia": "vận tốc dài không đổi (CLV) – tốc độ quay thay đổi theo rãnh; dùng ở đĩa quang CD",
    "nhom": "Đĩa từ & SSD",
    "viDu": "Constant linear velocity (CLV) is when the disk rotates more slowly for accesses near the outer edge than for the center.",
@@ -510,6 +520,7 @@
   },
   {
    "chu": "solid state drive",
+   "doc": "/ˈsɑːlɪd steɪt draɪv/",
    "nghia": "ổ thể rắn (SSD) – lưu bằng flash NAND, không có bộ phận chuyển động, nhanh hơn HDD",
    "nhom": "Đĩa từ & SSD",
    "viDu": "In terms of performance, what is the main advantage of a solid state drive over a magnetic disk?",
@@ -525,6 +536,7 @@
   },
   {
    "chu": "redundant array of independent disks",
+   "doc": "/rɪˈdʌndənt əˈreɪ əv ˌɪndəˈpendənt dɪsks/",
    "nghia": "RAID – ghép nhiều đĩa thành một để tăng tốc độ và/hoặc độ an toàn dữ liệu",
    "nhom": "RAID",
    "viDu": "Which RAID level keeps an exact duplicate of the data on a second set of disks and uses no parity at all?",
@@ -572,6 +584,7 @@
   },
   {
    "chu": "direct memory access",
+   "doc": "/dəˈrekt ˈmeməri ˈækses/",
    "nghia": "truy cập bộ nhớ trực tiếp (DMA) – mô-đun riêng chuyển dữ liệu thẳng giữa thiết bị và bộ nhớ, không qua CPU",
    "nhom": "Vào/ra (I/O)",
    "viDu": "What is the purpose of direct memory access (DMA)?",

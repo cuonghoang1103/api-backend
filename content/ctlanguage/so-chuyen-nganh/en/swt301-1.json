@@ -376,6 +376,7 @@
   },
   {
    "chu": "test closure activities",
+   "doc": "/test ˈkloʊʒər ækˈtɪvətiz/",
    "nghia": "các hoạt động đóng kiểm thử — gom testware, bàn giao, lưu trữ, rút kinh nghiệm khi kết thúc",
    "nhom": "Quy trình kiểm thử",
    "viDu": "In a software project, what is the purpose of test closure activities?",
@@ -487,6 +488,7 @@
   },
   {
    "chu": "test case specification",
+   "doc": "/test keɪs ˌspesɪfɪˈkeɪʃn/",
    "nghia": "đặc tả test case — tài liệu (IEEE 829) ghi từng test case: dữ liệu vào, điều kiện chạy, kết quả mong đợi",
    "nhom": "Thành phần của test",
    "viDu": "The test case specification describes the inputs, execution conditions and expected results of each test case.",
@@ -510,6 +512,7 @@
   },
   {
    "chu": "test case design",
+   "doc": "/test keɪs dɪˈzaɪn/",
    "nghia": "thiết kế test case: dùng kỹ thuật (phân vùng tương đương, giá trị biên, bảng quyết định…) để tạo ra các test case",
    "nhom": "Thành phần của test",
    "viDu": "Why is equivalence partitioning particularly effective in test case design?",
@@ -541,6 +544,7 @@
   },
   {
    "chu": "software development life cycle",
+   "doc": "/ˈsɔːftwer dɪˈveləpmənt laɪf ˈsaɪkl/",
    "nghia": "vòng đời phát triển phần mềm (SDLC) — các giai đoạn từ yêu cầu, thiết kế, lập trình, kiểm thử tới bảo trì",
    "nhom": "Vòng đời phát triển",
    "viDu": "Testing activities should start as early as possible in the software development life cycle.",
@@ -748,6 +752,7 @@
   },
   {
    "chu": "user acceptance testing",
+   "doc": "/ˈjuːzər əkˈseptəns ˈtestɪŋ/",
    "nghia": "kiểm thử chấp nhận người dùng (UAT) — người dùng nghiệp vụ tự kiểm hệ thống có dùng được cho công việc thật không",
    "nhom": "Mức kiểm thử",
    "viDu": "Which of the following is NOT a characteristic of User Acceptance Testing?",

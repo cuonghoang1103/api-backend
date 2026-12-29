@@ -40,6 +40,7 @@
   },
   {
    "chu": "Generic Framing Procedure",
+   "doc": "/dʒəˈnerɪk ˈfreɪmɪŋ prəˈsiːdʒər/",
    "nghia": "GFP – cách đóng khung dùng trường độ dài và mã kiểm lỗi phần đầu (HEC) để tự phân định khung",
    "nhom": "Đóng khung & PPP",
    "viDu": "In Generic Framing Procedure (GFP), which of the following sentences are correct?",
@@ -47,6 +48,7 @@
   },
   {
    "chu": "High-level Data Link Control",
+   "doc": "/ˈhaɪlevl ˈdeɪtə lɪŋk kənˈtroʊl/",
    "nghia": "HDLC – giao thức tầng liên kết hướng bit, dùng cờ 01111110 và nhồi bit",
    "nhom": "Đóng khung & PPP",
    "viDu": "Which of following statements identifies the similarity between HDLC (data link control) and Ethernet (medium access control)",
@@ -62,6 +64,7 @@
   },
   {
    "chu": "Link Control Protocol",
+   "doc": "/lɪŋk kənˈtroʊl ˈproʊtəkɔːl/",
    "nghia": "LCP – phần của PPP lo thiết lập, cấu hình, kiểm tra và đóng đường liên kết",
    "nhom": "Đóng khung & PPP",
    "viDu": "The Link Control Protocol (LCP) sets up, tests and closes a PPP link.",
@@ -69,6 +72,7 @@
   },
   {
    "chu": "Challenge-Handshake Authentication Protocol",
+   "doc": "/ˈtʃæləndʒ ˈhændʃeɪk ɔːˌθentɪˈkeɪʃn ˈproʊtəkɔːl/",
    "nghia": "CHAP – xác thực trong PPP: bên xác thực gửi thách đố, bên kia trả lời bằng giá trị băm với khoá bí mật",
    "nhom": "Đóng khung & PPP",
    "viDu": "In PPP authentication, which of the following is true for Challenge-Handshake Authentication Protocol (CHAP)?",
@@ -132,6 +136,7 @@
   },
   {
    "chu": "payload length indicator",
+   "doc": "/ˈpeɪloʊd leŋθ ˈɪndəkeɪtər/",
    "nghia": "trường chỉ độ dài phần tải – GFP dùng nó để biết khung dài bao nhiêu thay vì nhồi byte",
    "nhom": "Đóng khung & PPP",
    "viDu": "GFP uses an explicit payload length indicator in its frame header.",
@@ -187,6 +192,7 @@
   },
   {
    "chu": "cyclic redundancy check",
+   "doc": "/ˈsaɪklɪk rɪˈdʌndənsi tʃek/",
    "nghia": "kiểm tra dư vòng (CRC) – chia dãy bit cho đa thức sinh, gửi kèm phần dư để phát hiện lỗi",
    "nhom": "Phát hiện lỗi",
    "viDu": "Internet protocols use check bits to detect errors, instead of using CRC polynomial. The primary reason is ____.",
@@ -210,6 +216,7 @@
   },
   {
    "chu": "megabits per second",
+   "doc": "/ˈmeɡəbɪts pər ˈsekənd/",
    "nghia": "Mbps – đơn vị tốc độ truyền: triệu bit mỗi giây (chú ý: bit, không phải byte)",
    "nhom": "Phát hiện lỗi",
    "viDu": "A 300 MB file (1 MB = 10^6 bytes) takes exactly one minute to copy across a link rated at 100 Mbps. What was the average throughput?",
@@ -233,6 +240,7 @@
   },
   {
    "chu": "automatic repeat request",
+   "doc": "/ˌɔːtəˈmætɪk rɪˈpiːt rɪˈkwest/",
    "nghia": "yêu cầu lặp lại tự động (ARQ) – bên nhận báo nhận, khung lỗi/mất thì bên gửi truyền lại",
    "nhom": "ARQ & cửa sổ trượt",
    "viDu": "In peer-to-peer protocols, the purpose of Automatic Repeat Request is ____.",
@@ -256,6 +264,7 @@
   },
   {
    "chu": "Selective Repeat ARQ",
+   "doc": "/sɪˈlektɪv rɪˈpiːt ˌeɪ ɑːr ˈkjuː/",
    "nghia": "ARQ lặp có chọn lọc – chỉ truyền lại đúng khung bị lỗi; bên nhận giữ các khung đến sai thứ tự",
    "nhom": "ARQ & cửa sổ trượt",
    "viDu": "Given 3 bits for sequence numbers in Selective Repeat ARQ. If the sender already set the sliding window size to be 4, what is the maximum sliding window size at the receiver?",
@@ -391,6 +400,7 @@
   },
   {
    "chu": "medium access control",
+   "doc": "/ˈmiːdiəm ˈækses kənˈtroʊl/",
    "nghia": "điều khiển truy cập môi trường truyền (MAC) – quy định máy nào được phát lên đường truyền dùng chung",
    "nhom": "Truy cập đường truyền",
    "viDu": "Polling is a scheduling approach for dynamic medium access control. Which of following statements is correct?",
@@ -422,6 +432,7 @@
   },
   {
    "chu": "carrier sense multiple access",
+   "doc": "/ˈkæriər sens ˈmʌltɪpl ˈækses/",
    "nghia": "đa truy cập cảm nhận sóng mang (CSMA) – nghe đường truyền trước, rảnh mới phát",
    "nhom": "Truy cập đường truyền",
    "viDu": "With CSMA, a station listens to the channel before it transmits.",

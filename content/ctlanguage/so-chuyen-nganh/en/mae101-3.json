@@ -56,6 +56,7 @@
   },
   {
    "chu": "integration by parts",
+   "doc": "/ˌɪntɪˈɡreɪʃn baɪ pɑːrts/",
    "nghia": "tích phân từng phần: ∫u dv = uv - ∫v du",
    "nhom": "Tích phân",
    "viDu": "Use integration by parts to evaluate ∫ x·e^x dx.",
@@ -103,6 +104,7 @@
   },
   {
    "chu": "area under the graph",
+   "doc": "/ˈeriə ˈʌndər ðə ɡræf/",
    "nghia": "diện tích dưới đồ thị (phần nằm giữa đồ thị và trục hoành)",
    "nhom": "Tích phân",
    "viDu": "Approximate the area under the graph of f(x)=0.015x³+4 over the interval [-6,0] using 3 subintervals and left endpoints.",
@@ -206,6 +208,7 @@
   },
   {
    "chu": "table of values",
+   "doc": "/ˈteɪbl əv ˈvæljuːz/",
    "nghia": "bảng giá trị (đề cho f(x) tại vài điểm thay cho công thức)",
    "nhom": "Tính gần đúng tích phân",
    "viDu": "A table of values for f,g,f',g' is given: x f(x) g(x) f'(x) g'(x) 0 1 1 2 -2 1 0 2 3 -1 2 4 -1 5 6 Find h'(1) if h(x)=g(f(x)).",
@@ -365,6 +368,7 @@
   },
   {
    "chu": "line of intersection",
+   "doc": "/laɪn əv ˌɪntərˈsekʃn/",
    "nghia": "giao tuyến (của hai mặt phẳng); point of intersection = giao điểm",
    "nhom": "Hình học trong đề",
    "viDu": "Find an equation describing the plane passing through (6,0,2) and perpendicular to the line of intersection of the planes x+y-2z=4 and 3x-2y+z=1.",

@@ -16,6 +16,7 @@
   },
   {
    "chu": "Java Virtual Machine",
+   "doc": "/ˈdʒɑːvə ˈvɜːrtʃuəl məˈʃiːn/",
    "nghia": "máy ảo Java (JVM) – chạy bytecode, nhờ đó một chương trình Java chạy được trên nhiều hệ điều hành",
    "nhom": "Java & máy ảo",
    "viDu": "What is the primary function of the JVM (Java Virtual Machine)?",
@@ -23,6 +24,7 @@
   },
   {
    "chu": "Java Development Kit",
+   "doc": "/ˈdʒɑːvə dɪˈveləpmənt kɪt/",
    "nghia": "bộ phát triển Java (JDK) – gồm trình biên dịch javac và công cụ để viết chương trình",
    "nhom": "Java & máy ảo",
    "viDu": "What is the role of the Java Development Kit (JDK) in Java programming? (Choose multiple correct answers)",
@@ -30,6 +32,7 @@
   },
   {
    "chu": "Java Runtime Environment",
+   "doc": "/ˈdʒɑːvə ˈrʌntaɪm ɪnˈvaɪrənmənt/",
    "nghia": "môi trường chạy Java (JRE) – gồm JVM và thư viện, chỉ đủ để CHẠY chương trình",
    "nhom": "Java & máy ảo",
    "viDu": "To run a compiled Java program, a computer only needs the Java Runtime Environment.",
@@ -725,6 +728,7 @@
   },
   {
    "chu": "enhanced for loop",
+   "doc": "/ɪnˈhænst fɔːr luːp/",
    "nghia": "vòng lặp for cải tiến (for-each) – for (Type x : collection) duyệt lần lượt từng phần tử mảng/collection, không cần chỉ số",
    "nhom": "Kiểu dữ liệu & từ khoá",
    "viDu": "The enhanced for loop for (int x : arr) visits every element of the array without using an index.",

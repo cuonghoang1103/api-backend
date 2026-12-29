@@ -128,6 +128,7 @@
   },
   {
    "chu": "voice of the customer",
+   "doc": "/vɔɪs əv ðə ˈkʌstəmər/",
    "nghia": "tiếng nói của khách hàng: ý kiến, nhu cầu do chính khách hàng, người dùng nêu ra",
    "nhom": "Khơi gợi yêu cầu",
    "viDu": "How can a business analyst effectively translate the voice of the customer into specific model components? Select two.",
@@ -215,6 +216,7 @@
   },
   {
    "chu": "system interface analysis",
+   "doc": "/ˈsɪstəm ˈɪntərfeɪs əˈnæləsɪs/",
    "nghia": "phân tích giao diện hệ thống: xem hệ thống kết nối, trao đổi dữ liệu với các hệ thống khác thế nào để tìm yêu cầu",
    "nhom": "Kỹ thuật khơi gợi",
    "viDu": "System interface analysis is the least helpful elicitation technique when the project is new application development.",
@@ -222,6 +224,7 @@
   },
   {
    "chu": "user interface analysis",
+   "doc": "/ˈjuːzər ˈɪntərfeɪs əˈnæləsɪs/",
    "nghia": "phân tích giao diện người dùng: nghiên cứu màn hình của hệ thống sẵn có để tìm yêu cầu người dùng và chức năng",
    "nhom": "Kỹ thuật khơi gợi",
    "viDu": "User Interface Analysis does NOT include",
@@ -245,6 +248,7 @@
   },
   {
    "chu": "straw man model",
+   "doc": "/strɔː mæn ˈmɑːdl/",
    "nghia": "mô hình nháp (\"người rơm\"): bản phác sơ bộ BA chuẩn bị trước để mọi người phê bình, sửa dần",
    "nhom": "Kỹ thuật khơi gợi",
    "viDu": "When does the BA prepare questions and straw man models in a requirements elicitation session?",
@@ -556,6 +560,7 @@
   },
   {
    "chu": "look and feel",
+   "doc": "/lʊk ənd fiːl/",
    "nghia": "diện mạo và cảm giác sử dụng của giao diện (màu sắc, bố cục, hình ảnh, nút điều khiển)",
    "nhom": "Nguyên mẫu",
    "viDu": "Which prototype demonstrates the functional options, the look and feel of the user interface (colors, layout, graphics, controls), and the navigation structure?",

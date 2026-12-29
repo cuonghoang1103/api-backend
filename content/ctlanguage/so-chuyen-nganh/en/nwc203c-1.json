@@ -16,6 +16,7 @@
   },
   {
    "chu": "local area network",
+   "doc": "/ˈloʊkl ˈeriə ˈnetwɜːrk/",
    "nghia": "mạng cục bộ (LAN) – mạng trong phạm vi nhỏ: phòng, toà nhà, trường học",
    "nhom": "Loại mạng & thiết bị",
    "viDu": "A local area network covers a small area such as a room, a building or a campus.",
@@ -23,6 +24,7 @@
   },
   {
    "chu": "wide area network",
+   "doc": "/waɪd ˈeriə ˈnetwɜːrk/",
    "nghia": "mạng diện rộng (WAN) – nối các nơi cách xa nhau, thường thuê đường truyền của nhà mạng",
    "nhom": "Loại mạng & thiết bị",
    "viDu": "Which of these is a Layer 2 protocol often used on WAN serial links?",
@@ -30,6 +32,7 @@
   },
   {
    "chu": "metropolitan area network",
+   "doc": "/ˌmetrəˈpɑːlətn ˈeriə ˈnetwɜːrk/",
    "nghia": "mạng đô thị (MAN) – mạng phủ một thành phố",
    "nhom": "Loại mạng & thiết bị",
    "viDu": "_____ refers to a family of IEEE standards dealing with local area network and metropolitan area network.",
@@ -37,6 +40,7 @@
   },
   {
    "chu": "storage area network",
+   "doc": "/ˈstɔːrɪdʒ ˈeriə ˈnetwɜːrk/",
    "nghia": "mạng lưu trữ (SAN) – mạng riêng nối máy chủ với các thiết bị lưu trữ",
    "nhom": "Loại mạng & thiết bị",
    "viDu": "A storage area network connects servers to shared storage devices.",
@@ -44,6 +48,7 @@
   },
   {
    "chu": "Internet service provider",
+   "doc": "/ˈɪntərnet ˈsɜːrvɪs prəˈvaɪdər/",
    "nghia": "nhà cung cấp dịch vụ Internet (ISP)",
    "nhom": "Loại mạng & thiết bị",
    "viDu": "What is ISP the abbreviation for?",
@@ -179,6 +184,7 @@
   },
   {
    "chu": "network interface card",
+   "doc": "/ˈnetwɜːrk ˈɪntərfeɪs kɑːrd/",
    "nghia": "card mạng (NIC) – phần cứng nối máy tính vào mạng, mang địa chỉ MAC",
    "nhom": "Loại mạng & thiết bị",
    "viDu": "What is the full form of NIC?",
@@ -226,6 +232,7 @@
   },
   {
    "chu": "Open Systems Interconnection",
+   "doc": "/ˈoʊpən ˈsɪstəmz ˌɪntərkəˈnekʃn/",
    "nghia": "mô hình OSI – mô hình tham chiếu 7 tầng của ISO",
    "nhom": "Mô hình phân lớp",
    "viDu": "Which OSI layer is responsible for providing end-to-end communication with reliable service?",
@@ -273,6 +280,7 @@
   },
   {
    "chu": "data link layer",
+   "doc": "/ˈdeɪtə lɪŋk ˈleɪər/",
    "nghia": "tầng liên kết dữ liệu – truyền khung giữa hai nút kề nhau, phát hiện lỗi, điều khiển truy cập đường truyền",
    "nhom": "Mô hình phân lớp",
    "viDu": "As a frame climbs the stack at the receiver, what does the data link layer do before passing data upward?",
@@ -296,6 +304,7 @@
   },
   {
    "chu": "protocol data unit",
+   "doc": "/ˈproʊtəkɔːl ˈdeɪtə ˈjuːnɪt/",
    "nghia": "đơn vị dữ liệu giao thức (PDU) – khối dữ liệu trao đổi ở một tầng (segment, packet, frame)",
    "nhom": "Mô hình phân lớp",
    "viDu": "At which OSI layer is the protocol data unit called a frame?",
@@ -351,6 +360,7 @@
   },
   {
    "chu": "TCP/IP model",
+   "doc": "/ˌtiː siː ˈpiː ˌaɪ ˈpiː ˈmɑːdl/",
    "nghia": "mô hình TCP/IP – mô hình phân tầng của Internet: ứng dụng, giao vận, mạng (Internet), truy cập mạng",
    "nhom": "Mô hình phân lớp",
    "viDu": "Which of the following is true about the ways in which the OSI reference model and TCP/IP reference model differ?",
@@ -366,6 +376,7 @@
   },
   {
    "chu": "Domain Name System",
+   "doc": "/doʊˈmeɪn neɪm ˈsɪstəm/",
    "nghia": "DNS – hệ thống đổi tên miền (www.example.com) thành địa chỉ IP",
    "nhom": "Tầng ứng dụng",
    "viDu": "The DNS protocol runs over _____ and uses port _____.",
@@ -373,6 +384,7 @@
   },
   {
    "chu": "File Transfer Protocol",
+   "doc": "/faɪl ˈtrænsfɜːr ˈproʊtəkɔːl/",
    "nghia": "FTP – giao thức truyền tệp, dùng một kết nối điều khiển và một kết nối dữ liệu",
    "nhom": "Tầng ứng dụng",
    "viDu": "What happens if part of an FTP message is not delivered to the destination?",
@@ -380,6 +392,7 @@
   },
   {
    "chu": "Simple Mail Transfer Protocol",
+   "doc": "/ˈsɪmpl meɪl ˈtrænsfɜːr ˈproʊtəkɔːl/",
    "nghia": "SMTP – giao thức gửi thư điện tử giữa các máy chủ thư",
    "nhom": "Tầng ứng dụng",
    "viDu": "SMTP, FTP and DNS are applications of the ______ layer.",
@@ -387,6 +400,7 @@
   },
   {
    "chu": "Post Office Protocol",
+   "doc": "/poʊst ˈɔːfəs ˈproʊtəkɔːl/",
    "nghia": "POP3 – giao thức tải thư từ máy chủ về máy người dùng",
    "nhom": "Tầng ứng dụng",
    "viDu": "The Post Office Protocol (POP3) downloads mail from the server to the client.",
@@ -394,6 +408,7 @@
   },
   {
    "chu": "Internet Message Access Protocol",
+   "doc": "/ˈɪntərnet ˈmesɪdʒ ˈækses ˈproʊtəkɔːl/",
    "nghia": "IMAP – giao thức đọc thư ngay trên máy chủ, đồng bộ thư mục giữa nhiều thiết bị",
    "nhom": "Tầng ứng dụng",
    "viDu": "Which is a feature of IMAP?",
@@ -401,6 +416,7 @@
   },
   {
    "chu": "Dynamic Host Configuration Protocol",
+   "doc": "/daɪˈnæmɪk hoʊst kənˌfɪɡjəˈreɪʃn ˈproʊtəkɔːl/",
    "nghia": "DHCP – tự động cấp địa chỉ IP và cấu hình mạng cho máy",
    "nhom": "Tầng ứng dụng",
    "viDu": "A new laptop joins the network and needs an address from DHCP. What is the correct order of messages?",
@@ -576,6 +592,7 @@
   },
   {
    "chu": "frequency-division multiplexing",
+   "doc": "/ˈfriːkwənsi dɪˈvɪʒn ˈmʌltipleksɪŋ/",
    "nghia": "ghép kênh theo tần số (FDM) – mỗi kênh dùng một dải tần riêng; truyền được tín hiệu tương tự",
    "nhom": "Chuyển mạch & độ trễ",
    "viDu": "Which multiplexing technique can transmit analog signals?",
@@ -583,6 +600,7 @@
   },
   {
    "chu": "time-division multiplexing",
+   "doc": "/taɪm dɪˈvɪʒn ˈmʌltipleksɪŋ/",
    "nghia": "ghép kênh theo thời gian (TDM) – các kênh thay phiên dùng cả đường truyền theo từng khe thời gian",
    "nhom": "Chuyển mạch & độ trễ",
    "viDu": "In time-division multiplexing, each channel gets the whole link for a short time slot in turn.",

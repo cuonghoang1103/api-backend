@@ -64,6 +64,7 @@
   },
   {
    "chu": "static code review",
+   "doc": "/ˈstætɪk koʊd rɪˈvjuː/",
    "nghia": "rà soát mã tĩnh — đọc code để tìm lỗi mà không chạy; đề PE thường yêu cầu tìm lỗi trong một đoạn Java",
    "nhom": "Tĩnh & động",
    "viDu": "static code review - identify at least 6 issues (bad practice, compile errors, logic bugs).",
@@ -255,6 +256,7 @@
   },
   {
    "chu": "issue communication and analysis",
+   "doc": "/ˈɪʃuː kəˌmjuːnɪˈkeɪʃn ənd əˈnæləsɪs/",
    "nghia": "trao đổi và phân tích vấn đề — bước họp bàn các lỗi đã tìm được (giáo trình mới)",
    "nhom": "Các bước review",
    "viDu": "In issue communication and analysis, the reviewers discuss the anomalies they found.",
@@ -262,6 +264,7 @@
   },
   {
    "chu": "fixing and reporting",
+   "doc": "/ˈfɪksɪŋ ənd rɪˈpɔːrtɪŋ/",
    "nghia": "sửa và báo cáo — bước cuối của review: tác giả sửa lỗi, cập nhật trạng thái, báo cáo",
    "nhom": "Các bước review",
    "viDu": "In the fixing and reporting step, the author fixes the defects and updates their status.",

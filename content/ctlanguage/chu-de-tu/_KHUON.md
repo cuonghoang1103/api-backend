@@ -22,7 +22,7 @@ Luật kiểm: `src/services/ctlanguage/chuDeTuThuan.ts` · nạp: `chuDeTu.ts` 
 ```
 
 - 60–150 từ/chủ đề, không trùng chữ (katakana = hiragana), ≥ 30% có `viDu` + `viDuNghia`.
-- `doc`: ja toàn kana (từ toàn kana ⇒ chính nó) · zh pinyin CÓ DẤU THANH (ü, không "v") · en IPA `/…/` hoặc bỏ.
+- `doc`: ja toàn kana (từ toàn kana ⇒ chính nó) · zh pinyin CÓ DẤU THANH (ü, không "v") · en IPA `/…/` hoặc bỏ. Một phần IPA dựng từ misaki (Apache-2.0), ghi công ở `../phien-am/NGUON.md`.
 - `nghia`: Việt, ≤ 80 ký tự, không lẫn chữ Hán/kana. `loai`: n v adj adv phr num mw pron intj conj prep part name.
 - `cap`: zh HSK1–HSK6 · ja N5–N1 · en A1–C2. `capUoc: true` = ước lượng (không có trong bộ từ theo cấp của CuongThai, hoặc bị
   nâng lên vì chứa chữ Hán cấp cao hơn — sàn cấp theo `data/hanzi-levels.json.gz`).

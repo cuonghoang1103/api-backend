@@ -360,6 +360,7 @@
   },
   {
    "chu": "state machine diagram",
+   "doc": "/steɪt məˈʃiːn ˈdaɪəɡræm/",
    "nghia": "sơ đồ máy trạng thái (UML): tên UML của sơ đồ chuyển trạng thái",
    "nhom": "Sơ đồ & mô hình",
    "viDu": "Draw a state machine diagram for the Order object: New, Paid, Shipped, Cancelled.",
@@ -431,6 +432,7 @@
   },
   {
    "chu": "software requirements specification",
+   "doc": "/ˈsɔːftwer rɪˈkwaɪərmənts ˌspesɪfɪˈkeɪʃn/",
    "nghia": "bản đặc tả yêu cầu phần mềm (SRS): tài liệu ghi đầy đủ yêu cầu chức năng và phi chức năng của sản phẩm",
    "nhom": "Đặc tả & SRS",
    "viDu": "The software requirements specification is the most appropriate document to store a product's functional and non-functional requirements.",
@@ -446,6 +448,7 @@
   },
   {
    "chu": "to be determined",
+   "doc": "/tə biː dɪˈtɜːrmənd/",
    "nghia": "sẽ xác định sau (TBD): ghi chú đánh dấu chỗ còn thiếu thông tin trong SRS",
    "nhom": "Đặc tả & SRS",
    "viDu": "When to use notation TBD (to be determined) in software requirements specification?",
@@ -501,6 +504,7 @@
   },
   {
    "chu": "level of detail",
+   "doc": "/ˈlevl əv dɪˈteɪl/",
    "nghia": "mức độ chi tiết (của yêu cầu, tài liệu)",
    "nhom": "Đặc tả & SRS",
    "viDu": "When specifying the level of detail in software requirements, which of the following practices should be considered? Select two.",
@@ -572,6 +576,7 @@
   },
   {
    "chu": "external quality attribute",
+   "doc": "/ɪkˈstɜːrnl ˈkwɑːləti ˈætrɪbjuːt/",
    "nghia": "thuộc tính chất lượng ngoài: thấy được khi phần mềm đang chạy, người dùng cảm nhận được (dễ dùng, sẵn sàng, hiệu năng…)",
    "nhom": "Thuộc tính chất lượng",
    "viDu": "Which of the following is an example of an external quality attribute?",
@@ -579,6 +584,7 @@
   },
   {
    "chu": "internal quality attribute",
+   "doc": "/ɪnˈtɜːrnəl ˈkwɑːləti ˈætrɪbjuːt/",
    "nghia": "thuộc tính chất lượng trong: không thấy khi chạy, quan trọng với lập trình viên và người bảo trì (dễ sửa, dễ chuyển nền tảng…)",
    "nhom": "Thuộc tính chất lượng",
    "viDu": "Portability is an internal quality attribute which could be described:",
@@ -658,6 +664,7 @@
   },
   {
    "chu": "Specific, Measurable, Attainable, Relevant, Time-sensitive",
+   "doc": "/spəˈsɪfɪk ˈmeʒərəbl əˈteɪnəbl ˈreləvənt taɪm ˈsensətɪv/",
    "nghia": "SMART: yêu cầu chất lượng viết tốt phải cụ thể, đo được, đạt được, phù hợp, có thời hạn (PMG201c đọc: Achievable, Time-bound)",
    "nhom": "Thuộc tính chất lượng",
    "viDu": "When specifying well-structured quality requirements, what does the \"SMART\" mnemonic stand for?",

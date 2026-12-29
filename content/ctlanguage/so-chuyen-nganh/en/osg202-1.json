@@ -112,6 +112,7 @@
   },
   {
    "chu": "virtual machine monitor",
+   "doc": "/ˈvɜːrtʃuəl məˈʃiːn ˈmɑːnɪtər/",
    "nghia": "trình giám sát máy ảo (VMM, hypervisor) – lớp phần mềm tạo và quản lý các máy ảo",
    "nhom": "Tổng quan & cấu trúc",
    "viDu": "A VMM (Virtual Machine Monitor) creates the illusion of multiple (virtual) machines on the same physical hardware. What is VMM also known as?",
@@ -167,6 +168,7 @@
   },
   {
    "chu": "basic input output system",
+   "doc": "/ˈbeɪsɪk ˈɪnpʊt ˈaʊtpʊt ˈsɪstəm/",
    "nghia": "BIOS – chương trình trong ROM chạy đầu tiên khi bật máy, kiểm tra phần cứng và nạp HĐH",
    "nhom": "Tổng quan & cấu trúc",
    "viDu": "When the computer is switched on, the BIOS runs first and then loads the operating system.",
@@ -222,6 +224,7 @@
   },
   {
    "chu": "type 1 hypervisor",
+   "doc": "/taɪp wʌn ˈhaɪpərvaɪzər/",
    "nghia": "hypervisor loại 1 – chạy thẳng trên phần cứng (bare metal) như một HĐH, quản lý các máy ảo; hiệu năng cao",
    "nhom": "Tổng quan & cấu trúc",
    "viDu": "Differentiate between Type 1 and Type 2 hypervisors in terms of their implementation and performance.",
@@ -229,6 +232,7 @@
   },
   {
    "chu": "type 2 hypervisor",
+   "doc": "/taɪp tuː ˈhaɪpərvaɪzər/",
    "nghia": "hypervisor loại 2 – chạy như một chương trình trên HĐH chủ (host OS), vd VirtualBox, VMware Workstation",
    "nhom": "Tổng quan & cấu trúc",
    "viDu": "Regarding the hypervisor, the operating system running on the hardware is called the host operating system. Which type is it?",
@@ -244,6 +248,7 @@
   },
   {
    "chu": "hard real-time system",
+   "doc": "/hɑːrd ˈriːəl taɪm ˈsɪstəm/",
    "nghia": "hệ thống thời gian thực cứng – bảo đảm tuyệt đối hành động xong trước hạn; trễ dù một lần cũng coi là hỏng (túi khí, máy trợ tim)",
    "nhom": "Tổng quan & cấu trúc",
    "viDu": "A system with absolute guarantees that a certain action will occur by a certain time is called a hard real-time system.",
@@ -251,6 +256,7 @@
   },
   {
    "chu": "soft real-time system",
+   "doc": "/sɔːft ˈriːəl taɪm ˈsɪstəm/",
    "nghia": "hệ thống thời gian thực mềm – thỉnh thoảng trễ hạn vẫn chấp nhận được, chỉ giảm chất lượng (phát video, ATM); trái với hard real-time",
    "nhom": "Tổng quan & cấu trúc",
    "viDu": "The ATM belongs to soft real-time systems.",
@@ -306,6 +312,7 @@
   },
   {
    "chu": "process control block",
+   "doc": "/ˈprɑːses kənˈtroʊl blɑːk/",
    "nghia": "khối điều khiển tiến trình (PCB) – mục lưu trạng thái, PC, thanh ghi, tệp đang mở của một tiến trình",
    "nhom": "Tiến trình & luồng",
    "viDu": "The Process Control Block (PCB) does NOT store which of the following?",
@@ -481,6 +488,7 @@
   },
   {
    "chu": "shortest job first",
+   "doc": "/ˈʃɔːrtɪst dʒɑːb fɜːrst/",
    "nghia": "việc ngắn nhất chạy trước (SJF) – cho thời gian quay vòng trung bình nhỏ nhất",
    "nhom": "Lập lịch CPU",
    "viDu": "Which of the following is correct about Shortest Job First scheduling algorithm?",
@@ -488,6 +496,7 @@
   },
   {
    "chu": "shortest remaining time next",
+   "doc": "/ˈʃɔːrtɪst rɪˈmeɪnɪŋ taɪm nekst/",
    "nghia": "thời gian còn lại ngắn nhất chạy trước – bản có trưng dụng của SJF",
    "nhom": "Lập lịch CPU",
    "viDu": "A preemptive version of shortest job first (SJF) is shortest remaining time next.",
@@ -703,6 +712,7 @@
   },
   {
    "chu": "dining philosophers problem",
+   "doc": "/ˈdaɪnɪŋ fəˈlɑːsəfərz ˈprɑːbləm/",
    "nghia": "bài toán triết gia ăn tối – mô hình các tiến trình tranh nhau một số tài nguyên giới hạn",
    "nhom": "Đồng bộ tiến trình",
    "viDu": "In the Dining Philosophers problem, what do the philosophers represent?",
@@ -710,6 +720,7 @@
   },
   {
    "chu": "readers and writers problem",
+   "doc": "/ˈriːdərz ənd ˈraɪtərz ˈprɑːbləm/",
    "nghia": "bài toán người đọc – người ghi: mô hình truy cập cơ sở dữ liệu, nhiều người đọc cùng lúc nhưng chỉ một người ghi",
    "nhom": "Đồng bộ tiến trình",
    "viDu": "In the Classical IPC Problems, specifically the Readers-Writers problem, what condition may lead to writer starvation?",
@@ -733,6 +744,7 @@
   },
   {
    "chu": "test and set lock",
+   "doc": "/test ənd set lɑːk/",
    "nghia": "lệnh TSL – đọc và đặt khoá trong một thao tác nguyên tử, dùng để cài loại trừ lẫn nhau",
    "nhom": "Đồng bộ tiến trình",
    "viDu": "The TSL (test and set lock) instruction reads the lock and sets it in one atomic step.",
@@ -748,6 +760,7 @@
   },
   {
    "chu": "sleep and wakeup",
+   "doc": "/sliːp ənd ˈweɪkʌp/",
    "nghia": "ngủ và đánh thức – tiến trình không vào được miền găng thì ngủ, thay vì chờ bận",
    "nhom": "Đồng bộ tiến trình",
    "viDu": "Sleep and wakeup avoid busy waiting: a blocked process sleeps until another wakes it.",

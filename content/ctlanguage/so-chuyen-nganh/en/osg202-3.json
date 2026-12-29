@@ -48,6 +48,7 @@
   },
   {
    "chu": "absolute path name",
+   "doc": "/ˈæbsəluːt pæθ neɪm/",
    "nghia": "đường dẫn tuyệt đối – tính từ thư mục gốc, vd /usr/ast/mailbox",
    "nhom": "Tệp & thư mục",
    "viDu": "What is an absolute path in operating systems?",
@@ -55,6 +56,7 @@
   },
   {
    "chu": "relative path name",
+   "doc": "/ˈrelətɪv pæθ neɪm/",
    "nghia": "đường dẫn tương đối – tính từ thư mục làm việc hiện hành",
    "nhom": "Tệp & thư mục",
    "viDu": "How does a relative path differ from an absolute path?",
@@ -94,6 +96,7 @@
   },
   {
    "chu": "character special file",
+   "doc": "/ˈkærəktər ˈspeʃl faɪl/",
    "nghia": "tệp đặc biệt kiểu ký tự – đại diện cho thiết bị vào/ra theo dòng ký tự (bàn phím, máy in)",
    "nhom": "Tệp & thư mục",
    "viDu": "A keyboard is represented by a character special file.",
@@ -101,6 +104,7 @@
   },
   {
    "chu": "block special file",
+   "doc": "/blɑːk ˈspeʃl faɪl/",
    "nghia": "tệp đặc biệt kiểu khối – đại diện cho thiết bị khối như ổ đĩa",
    "nhom": "Tệp & thư mục",
    "viDu": "In UNIX, which type of file is used to model disks? — Block special files.",
@@ -204,6 +208,7 @@
   },
   {
    "chu": "file allocation table",
+   "doc": "/faɪl ˌæləˈkeɪʃn ˈteɪbl/",
    "nghia": "bảng cấp phát tệp (FAT) – bảng trong bộ nhớ ghi khối kế tiếp của mỗi tệp",
    "nhom": "Cài đặt hệ thống tệp",
    "viDu": "In Windows 95, which is the maximum partition size, if the FAT type is FAT-16 and the block size is 4 KB?",
@@ -243,6 +248,7 @@
   },
   {
    "chu": "master boot record",
+   "doc": "/ˈmæstər buːt ˈrekərd/",
    "nghia": "bản ghi khởi động chính (MBR) – sector 0 của đĩa, chứa mã khởi động và bảng phân vùng",
    "nhom": "Cài đặt hệ thống tệp",
    "viDu": "Which is the maximum number of partitions that a disk using Master Boot Record to boot the computer is divided up?",
@@ -290,6 +296,7 @@
   },
   {
    "chu": "journaling file system",
+   "doc": "/ˈdʒɜːrnlɪŋ faɪl ˈsɪstəm/",
    "nghia": "hệ thống tệp ghi nhật ký – ghi trước việc sắp làm vào nhật ký để phục hồi sau sự cố",
    "nhom": "Cài đặt hệ thống tệp",
    "viDu": "A journaling file system can recover quickly after a crash.",
@@ -297,6 +304,7 @@
   },
   {
    "chu": "log-structured file system",
+   "doc": "/lɔːɡ ˈstrʌktʃərd faɪl ˈsɪstəm/",
    "nghia": "hệ thống tệp cấu trúc nhật ký – coi cả đĩa như một nhật ký, mọi lần ghi đều nối vào cuối",
    "nhom": "Cài đặt hệ thống tệp",
    "viDu": "Analyze the significance of log-structured file systems in enhancing file-system performance, discussing their mechanisms and impact on write operations and disk usage.",
@@ -384,6 +392,7 @@
   },
   {
    "chu": "New Technology File System",
+   "doc": "/nuː tekˈnɑːlədʒi faɪl ˈsɪstəm/",
    "nghia": "NTFS – hệ thống tệp chính của Windows: hỗ trợ tệp lớn, phân quyền, ghi nhật ký",
    "nhom": "Cài đặt hệ thống tệp",
    "viDu": "NTFS replaced FAT-32 as the main file system of Windows.",
@@ -503,6 +512,7 @@
   },
   {
    "chu": "graphical user interface",
+   "doc": "/ˈɡræfɪkl ˈjuːzər ˈɪntərfeɪs/",
    "nghia": "giao diện đồ hoạ (GUI) – làm việc bằng cửa sổ, biểu tượng, menu và con trỏ chuột",
    "nhom": "Phần mềm vào/ra",
    "viDu": "A graphical user interface lets users work with windows, icons, menus and a mouse pointer.",
@@ -518,6 +528,7 @@
   },
   {
    "chu": "disk arm scheduling",
+   "doc": "/dɪsk ɑːrm ˈskedʒuːlɪŋ/",
    "nghia": "lập lịch tay đọc đĩa – sắp thứ tự phục vụ các yêu cầu đọc/ghi để tay đọc di chuyển ít nhất",
    "nhom": "Đĩa & đồng hồ",
    "viDu": "In disk scheduling, which algorithm is considered the fairest but may lead to high seek times?",
@@ -525,6 +536,7 @@
   },
   {
    "chu": "shortest seek first",
+   "doc": "/ˈʃɔːrtɪst siːk fɜːrst/",
    "nghia": "tìm ngắn nhất trước (SSF/SSTF) – phục vụ yêu cầu gần vị trí đầu đọc nhất",
    "nhom": "Đĩa & đồng hồ",
    "viDu": "Shortest seek first always serves the request closest to the current head position.",

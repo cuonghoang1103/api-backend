@@ -680,6 +680,7 @@
   },
   {
    "chu": "Good afternoon, members of the committee",
+   "doc": "/ɡʊd ˌæftərˈnuːn ˈmembərz əv ðə kəˈmɪti/",
    "nghia": "Kính chào các thầy cô trong hội đồng",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "Good afternoon, members of the committee. We are Group 5.",
@@ -687,6 +688,7 @@
   },
   {
    "chu": "Our capstone project is called",
+   "doc": "/ˈaʊər ˈkæpstoʊn ˈprɑːdʒekt ɪz kɔːld/",
    "nghia": "Đồ án của chúng em có tên là …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "Our capstone project is called DentaCare, a clinic management system.",
@@ -694,6 +696,7 @@
   },
   {
    "chu": "The problem we address is",
+   "doc": "/ðə ˈprɑːbləm wiː əˈdres ɪz/",
    "nghia": "Vấn đề chúng em giải quyết là …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "The problem we address is long waiting times at small clinics.",
@@ -701,6 +704,7 @@
   },
   {
    "chu": "We chose this technology because",
+   "doc": "/wiː tʃoʊz ðɪs tekˈnɑːlədʒi bɪˈkʌz/",
    "nghia": "Chúng em chọn công nghệ này vì …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "We chose this technology because it supports real-time updates.",
@@ -708,6 +712,7 @@
   },
   {
    "chu": "Our system consists of",
+   "doc": "/ˈaʊər ˈsɪstəm kənˈsɪsts əv/",
    "nghia": "Hệ thống của chúng em gồm …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "Our system consists of a web portal, a mobile app and an API server.",
@@ -715,6 +720,7 @@
   },
   {
    "chu": "My main responsibility was",
+   "doc": "/maɪ meɪn rɪˌspɑːnsəˈbɪləti wʌz/",
    "nghia": "Phần việc chính của em là …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "My main responsibility was the booking module and its test cases.",
@@ -722,6 +728,7 @@
   },
   {
    "chu": "We tested the system with",
+   "doc": "/wiː ˈtestɪd ðə ˈsɪstəm wɪð/",
    "nghia": "Chúng em đã kiểm thử hệ thống với …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "We tested the system with 180 test cases and real clinic data.",
@@ -729,6 +736,7 @@
   },
   {
    "chu": "One limitation of our system is",
+   "doc": "/wʌn ˌlɪmɪˈteɪʃn əv ˈaʊər ˈsɪstəm ɪz/",
    "nghia": "Một hạn chế của hệ thống là …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "One limitation of our system is that it does not support offline mode.",
@@ -736,6 +744,7 @@
   },
   {
    "chu": "In the future, we plan to",
+   "doc": "/ɪn ðə ˈfjuːtʃər wiː plæn tuː/",
    "nghia": "Trong tương lai, chúng em dự định …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "In the future, we plan to integrate online payment.",
@@ -743,6 +752,7 @@
   },
   {
    "chu": "Let me answer with a quick demo",
+   "doc": "/let miː ˈænsər wɪð ə kwɪk ˈdemoʊ/",
    "nghia": "Em xin trả lời bằng một demo nhanh",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "Let me answer with a quick demo of the cancel flow.",
@@ -750,6 +760,7 @@
   },
   {
    "chu": "If I understand correctly, you are asking about",
+   "doc": "/ɪf aɪ ˌʌndərˈstænd kəˈrektli juː ɑːr ˈæskɪŋ əˈbaʊt/",
    "nghia": "Nếu em hiểu đúng thì thầy/cô đang hỏi về …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "If I understand correctly, you are asking about how we handle double booking.",
@@ -757,6 +768,7 @@
   },
   {
    "chu": "We sincerely thank our supervisor",
+   "doc": "/wiː sɪnˈsɪrli θæŋk ˈaʊər ˈsuːpərvaɪzər/",
    "nghia": "Chúng em chân thành cảm ơn giảng viên hướng dẫn",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "We sincerely thank our supervisor for guiding us this semester.",

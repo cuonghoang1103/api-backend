@@ -40,6 +40,7 @@
   },
   {
    "chu": "abstract data type",
+   "doc": "/ˈæbstrækt ˈdeɪtə taɪp/",
    "nghia": "kiểu dữ liệu trừu tượng (ADT): dữ liệu + các thao tác, giấu cách cài đặt",
    "nhom": "Cấu trúc dữ liệu",
    "viDu": "What does an abstract data type specify? → The data and the operations, but not how they are implemented",
@@ -47,6 +48,7 @@
   },
   {
    "chu": "last in, first out",
+   "doc": "/læst ɪn fɜːrst aʊt/",
    "nghia": "vào sau ra trước (LIFO): nguyên tắc của ngăn xếp",
    "nhom": "Cấu trúc dữ liệu",
    "viDu": "What characteristic makes a stack a \"Last In, First Out (LIFO)\" data structure?",
@@ -270,6 +272,7 @@
   },
   {
    "chu": "denial of service",
+   "doc": "/dɪˈnaɪəl əv ˈsɜːrvɪs/",
    "nghia": "tấn công từ chối dịch vụ (DoS): làm hệ thống chậm hoặc ngừng phục vụ – đe doạ tính sẵn sàng",
    "nhom": "Tấn công & phòng vệ",
    "viDu": "The attack that reduces the capability of a computer is called a denial of service attack.",
@@ -581,6 +584,7 @@
   },
   {
    "chu": "black hat hacker",
+   "doc": "/blæk hæt ˈhækər/",
    "nghia": "hacker mũ đen: kẻ xâm nhập hệ thống với mục đích xấu (trục lợi, phá hoại, danh tiếng)",
    "nhom": "Tấn công & phòng vệ",
    "viDu": "Black hat hackers are the \"bad guys\" who break into computer networks for money or reputation.",
@@ -588,6 +592,7 @@
   },
   {
    "chu": "white hat hacker",
+   "doc": "/waɪt hæt ˈhækər/",
    "nghia": "hacker mũ trắng (hacker đạo đức): được phép thử xâm nhập để tìm và vá lỗ hổng",
    "nhom": "Tấn công & phòng vệ",
    "viDu": "A white hat hacker is hired by a company to find security holes before attackers do.",
@@ -595,6 +600,7 @@
   },
   {
    "chu": "grey hat hacker",
+   "doc": "/ɡreɪ hæt ˈhækər/",
    "nghia": "hacker mũ xám: xâm nhập khi chưa được phép nhưng không nhằm phá hoại, thường báo lỗ hổng cho chủ hệ thống",
    "nhom": "Tấn công & phòng vệ",
    "viDu": "A grey hat hacker breaks into a system without permission but then reports the weakness to its owner.",
@@ -602,6 +608,7 @@
   },
   {
    "chu": "red hat hacker",
+   "doc": "/red hæt ˈhækər/",
    "nghia": "hacker mũ đỏ: truy lùng và chống trả hacker mũ đen, thường bằng cách tấn công lại hệ thống của chúng",
    "nhom": "Tấn công & phòng vệ",
    "viDu": "Red hat hackers track down black hat hackers and work to stop their activities.",

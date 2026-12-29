@@ -56,6 +56,7 @@
   },
   {
    "chu": "web application archive",
+   "doc": "/web ˌæpləˈkeɪʃn ˈɑːrkaɪv/",
    "nghia": "tệp WAR: gói nén toàn bộ ứng dụng web Java để triển khai",
    "nhom": "Ứng dụng web và triển khai",
    "viDu": "A web application archive (WAR file) packages servlets, JSP pages and web.xml for deployment.",
@@ -351,6 +352,7 @@
   },
   {
    "chu": "hidden form field",
+   "doc": "/ˈhɪdn fɔːrm fiːld/",
    "nghia": "trường ẩn trong form: ô input kiểu hidden mang dữ liệu qua lại mà người dùng không thấy",
    "nhom": "Session và cookie",
    "viDu": "A hidden form field can carry the session ID between requests.",
@@ -462,6 +464,7 @@
   },
   {
    "chu": "JSP Standard Tag Library",
+   "doc": "/ˌdʒeɪ es ˈpiː ˈstændərd tæɡ ˈlaɪbreri/",
    "nghia": "thư viện thẻ chuẩn JSTL: các thẻ c:if, c:forEach, c:set, fmt:formatDate… thay cho scriptlet",
    "nhom": "JSP, EL và JSTL",
    "viDu": "Which JSTL core tag is used to conditionally render content based on a boolean expression?",
@@ -493,6 +496,7 @@
   },
   {
    "chu": "tag library descriptor",
+   "doc": "/tæɡ ˈlaɪbreri dɪˈskrɪptər/",
    "nghia": "tệp mô tả thư viện thẻ (TLD): tệp XML khai tên thẻ, thuộc tính và lớp xử lý",
    "nhom": "JSP, EL và JSTL",
    "viDu": "What is the purpose of the Tag Description in the TLD file in Java Servlet?",
@@ -564,6 +568,7 @@
   },
   {
    "chu": "separation of concerns",
+   "doc": "/ˌsepəˈreɪʃn əv kənˈsɜːrnz/",
    "nghia": "tách biệt mối quan tâm: mỗi phần chỉ lo một việc (lợi ích chính của MVC)",
    "nhom": "Filter, listener và MVC",
    "viDu": "MVC promotes separation of concerns between data, view and control logic.",
@@ -603,6 +608,7 @@
   },
   {
    "chu": "Java Database Connectivity",
+   "doc": "/ˈdʒɑːvə ˈdeɪtəbeɪs ˌkɑːnekˈtɪvəti/",
    "nghia": "JDBC: thư viện chuẩn để chương trình Java kết nối và truy vấn CSDL",
    "nhom": "JDBC và dữ liệu",
    "viDu": "Which type of JDBC driver provides the highest level of performance and is platform-independent?",
@@ -650,6 +656,7 @@
   },
   {
    "chu": "Data Access Object",
+   "doc": "/ˈdeɪtə ˈækses ˈɑːbdʒekt/",
    "nghia": "đối tượng truy cập dữ liệu (DAO): lớp gom mã truy vấn CSDL của một bảng / thực thể · (Android Room) interface @Dao chứa các phương thức truy vấn",
    "nhom": "JDBC và dữ liệu",
    "viDu": "The servlet calls a Data Access Object to read the products from the database.",
@@ -657,6 +664,7 @@
   },
   {
    "chu": "Data Transfer Object",
+   "doc": "/ˈdeɪtə ˈtrænsfɜːr ˈɑːbdʒekt/",
    "nghia": "đối tượng chuyển dữ liệu (DTO): lớp chỉ chứa dữ liệu để chuyển giữa các tầng",
    "nhom": "JDBC và dữ liệu",
    "viDu": "A Data Transfer Object carries data between the DAO and the JSP page.",

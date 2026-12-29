@@ -8,6 +8,7 @@
  "tu": [
   {
    "chu": "Which of the following",
+   "doc": "/wɪtʃ əv ðə ˈfɑːloʊɪŋ/",
    "nghia": "cái nào / điều nào sau đây — mẫu mở đầu phổ biến nhất. Đọc tiếp phần SAU cụm này (is true, is NOT, best describes) mới biết đề hỏi gì.",
    "nhom": "Mẫu câu hỏi",
    "viDu": "Which of the following is a benefit of performing reviews in the software development process?",
@@ -15,6 +16,7 @@
   },
   {
    "chu": "Which of the following statements",
+   "doc": "/wɪtʃ əv ðə ˈfɑːloʊɪŋ ˈsteɪtmənts/",
    "nghia": "phát biểu nào sau đây — mỗi phương án là một câu khẳng định; xét đúng/sai từng câu rồi mới chọn.",
    "nhom": "Mẫu câu hỏi",
    "viDu": "Which of the following statements about the low-level stream and the high-level stream is true?",
@@ -30,6 +32,7 @@
   },
   {
    "chu": "Which one of the following",
+   "doc": "/wɪtʃ wʌn əv ðə ˈfɑːloʊɪŋ/",
    "nghia": "cái nào (chỉ MỘT) trong các cái sau — chỉ chọn một đáp án.",
    "nhom": "Mẫu câu hỏi",
    "viDu": "Which one of the following does describe how to get data from another activity through intent?",
@@ -37,6 +40,7 @@
   },
   {
    "chu": "What is the purpose of",
+   "doc": "/wʌt ɪz ðə ˈpɜːrpəs əv/",
    "nghia": "mục đích của ... là gì — hỏi \"dùng để làm gì\", không hỏi định nghĩa hay cách hoạt động.",
    "nhom": "Mẫu câu hỏi",
    "viDu": "What is the purpose of change management in terms of creating an ethical organizational culture?",
@@ -52,6 +56,7 @@
   },
   {
    "chu": "is used to",
+   "doc": "/ɪz juːzd tuː/",
    "nghia": "được dùng để — hỏi công dụng. Đừng nhầm với \"used to + V\" (đã từng).",
    "nhom": "Mẫu câu hỏi",
    "viDu": "Which of the following is used to pass a function from a parent component to a child component?",
@@ -99,6 +104,7 @@
   },
   {
    "chu": "is known as",
+   "doc": "/ɪz noʊn æz/",
    "nghia": "được gọi là — đề mô tả một khái niệm rồi hỏi TÊN của nó.",
    "nhom": "Mẫu câu hỏi",
    "viDu": "When data are moved over longer distances, to or from a remote device, the process is known as ______.",
@@ -122,6 +128,7 @@
   },
   {
    "chu": "an example of",
+   "doc": "/ən ɪɡˈzæmpl əv/",
    "nghia": "một ví dụ của — đề đưa trường hợp cụ thể, hỏi nó thuộc loại / khái niệm nào.",
    "nhom": "Mẫu câu hỏi",
    "viDu": "Which of the following is an example of NoSQL database systems, which are not based on the relational model?",
@@ -145,6 +152,7 @@
   },
   {
    "chu": "What is the output",
+   "doc": "/wʌt ɪz ði ˈaʊtpʊt/",
    "nghia": "kết quả in ra là gì — phải chạy tay đoạn code; để ý lỗi biên dịch / ngoại lệ cũng có thể là đáp án.",
    "nhom": "Mẫu câu hỏi",
    "viDu": "What is the output of the following Node.js code? Assume 'config.json' does NOT exist.",
@@ -152,6 +160,7 @@
   },
   {
    "chu": "What will be",
+   "doc": "/wʌt wɪl biː/",
    "nghia": "... sẽ là gì — hỏi kết quả sau khi thực hiện (giá trị, output, trạng thái).",
    "nhom": "Mẫu câu hỏi",
    "viDu": "What will be the output of the following program?",
@@ -159,6 +168,7 @@
   },
   {
    "chu": "What is the result of",
+   "doc": "/wʌt ɪz ðə rɪˈzʌlt əv/",
    "nghia": "kết quả của ... là gì — tính / chạy tay rồi so với phương án.",
    "nhom": "Mẫu câu hỏi",
    "viDu": "A host's last octet is 90 and the mask's last octet is 224. What is the result of a bitwise AND on those two octets?",
@@ -166,6 +176,7 @@
   },
   {
    "chu": "What is the value of",
+   "doc": "/wʌt ɪz ðə ˈvæljuː əv/",
    "nghia": "giá trị của ... là bao nhiêu — đáp án là một giá trị cụ thể sau khi tính.",
    "nhom": "Mẫu câu hỏi",
    "viDu": "What is the value of the query: SELECT 1 + NULL + 2 when evaluated on Microsoft SQL Server?",
@@ -181,6 +192,7 @@
   },
   {
    "chu": "is responsible for",
+   "doc": "/ɪz rɪˈspɑːnsəbl fɔːr/",
    "nghia": "chịu trách nhiệm về, đảm nhận việc — hỏi AI / thành phần NÀO làm việc đó.",
    "nhom": "Mẫu câu hỏi",
    "viDu": "The ______ in the TCP/IP protocol suite is responsible for the host-to-host delivery of messages.",
@@ -196,6 +208,7 @@
   },
   {
    "chu": "Which type of",
+   "doc": "/wɪtʃ taɪp əv/",
    "nghia": "loại ... nào — đáp án là TÊN một loại / kiểu (type of test, type of memory).",
    "nhom": "Mẫu câu hỏi",
    "viDu": "Which type of prototype is specifically used to demonstrate the feasibility of the requirements?",
@@ -211,6 +224,7 @@
   },
   {
    "chu": "in the context of",
+   "doc": "/ɪn ðə ˈkɑːntekst əv/",
    "nghia": "trong ngữ cảnh / phạm vi của — giới hạn lĩnh vực; nghĩa của thuật ngữ phải hiểu theo lĩnh vực đó.",
    "nhom": "Mẫu câu hỏi",
    "viDu": "Which of the following constitute internal stakeholders in the context of a code of ethics?",
@@ -218,6 +232,7 @@
   },
   {
    "chu": "What is meant by",
+   "doc": "/wʌt ɪz ment baɪ/",
    "nghia": "... có nghĩa là gì — hỏi định nghĩa của thuật ngữ.",
    "nhom": "Mẫu câu hỏi",
    "viDu": "Which of the following correctly describe what is meant by an intent being a \"passive\" data structure?",
@@ -633,6 +648,7 @@
   },
   {
    "chu": "more than one",
+   "doc": "/mɔːr ðən wʌn/",
    "nghia": "nhiều hơn một — từ 2 trở lên.",
    "nhom": "Mức độ & so sánh",
    "viDu": "In ____ more than one program is in memory at the same time and they are executed concurrently, CPU switching rapidly between the programs.",
@@ -640,6 +656,7 @@
   },
   {
    "chu": "one or more",
+   "doc": "/wʌn ɔːr mɔːr/",
    "nghia": "một hoặc nhiều — từ 1 trở lên (khác more than one).",
    "nhom": "Mức độ & so sánh",
    "viDu": "A formal assessment of a work product conducted by one or more qualified independent reviewers to detect defects.",
@@ -703,6 +720,7 @@
   },
   {
    "chu": "All of the above",
+   "doc": "/ɔːl əv ði əˈbʌv/",
    "nghia": "tất cả các ý trên — chỉ chọn khi MỌI phương án phía trên đều đúng; một ý sai là loại.",
    "nhom": "Tổ hợp đáp án & thứ tự",
    "viDu": "Choose \"All of the above\" only if every option above it is correct.",
@@ -710,6 +728,7 @@
   },
   {
    "chu": "None of the above",
+   "doc": "/nʌn əv ði əˈbʌv/",
    "nghia": "không ý nào ở trên — chọn khi mọi phương án trên đều sai.",
    "nhom": "Tổ hợp đáp án & thứ tự",
    "viDu": "If every option above is wrong, the answer is \"None of the above\".",
@@ -717,6 +736,7 @@
   },
   {
    "chu": "None of the others",
+   "doc": "/nʌn əv ði ˈʌðərz/",
    "nghia": "không phương án nào khác đúng — cách FPT hay viết thay \"None of the above\"; thử hết các ý còn lại trước khi chọn.",
    "nhom": "Tổ hợp đáp án & thứ tự",
    "viDu": "Which of the following algorithm cannot be designed without recursion? - None of the others",
@@ -724,6 +744,7 @@
   },
   {
    "chu": "All of the others",
+   "doc": "/ɔːl əv ði ˈʌðərz/",
    "nghia": "tất cả các phương án còn lại — bằng \"All of the above\"; chọn khi các ý khác đều đúng.",
    "nhom": "Tổ hợp đáp án & thứ tự",
    "viDu": "In FPT exams, \"All of the others\" means every other option is correct.",
@@ -731,6 +752,7 @@
   },
   {
    "chu": "None of the mentioned",
+   "doc": "/nʌn əv ðə ˈmenʃnd/",
    "nghia": "không cái nào đã nêu — như None of the above.",
    "nhom": "Tổ hợp đáp án & thứ tự",
    "viDu": "Choose \"None of the mentioned\" only if no option listed is correct.",
@@ -770,6 +792,7 @@
   },
   {
    "chu": "in that order",
+   "doc": "/ɪn ðæt ˈɔːrdər/",
    "nghia": "theo đúng thứ tự đó — thứ tự liệt kê có ý nghĩa, không được đảo.",
    "nhom": "Tổ hợp đáp án & thứ tự",
    "viDu": "How many comparisons are needed in order to locate/insert the word \"SHARK\" in the binary search tree built from inserting the list {SHE, SELLS, SEA, SHELLS, BY, THE, SEASHORE} (in that order)?",
@@ -785,6 +808,7 @@
   },
   {
    "chu": "in ascending order",
+   "doc": "/ɪn əˈsendɪŋ ˈɔːrdər/",
    "nghia": "theo thứ tự tăng dần (nhỏ đến lớn) — trái nghĩa: in descending order (giảm dần).",
    "nhom": "Tổ hợp đáp án & thứ tự",
    "viDu": "An ________ of a binary search tree (BST) creates a list that is sorted in ascending order.",
@@ -800,6 +824,7 @@
   },
   {
    "chu": "True or False",
+   "doc": "/truː ɔːr fɔːls/",
    "nghia": "Đúng hay Sai — đề đưa một phát biểu; chỉ cần một chi tiết sai là chọn False.",
    "nhom": "Tổ hợp đáp án & thứ tự",
    "viDu": "The following statement is true or false? \"Project scope is more dynamic than product vision\".",

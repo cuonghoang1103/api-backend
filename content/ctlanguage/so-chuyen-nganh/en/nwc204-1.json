@@ -16,6 +16,7 @@
   },
   {
    "chu": "usable host address",
+   "doc": "/ˈjuːzəbl hoʊst əˈdres/",
    "nghia": "địa chỉ máy dùng được – địa chỉ gán được cho thiết bị, tức trừ địa chỉ mạng và địa chỉ quảng bá (2^n − 2)",
    "nhom": "Địa chỉ & chia mạng con",
    "viDu": "You borrow 6 bits from the host part of a /16 network. How many subnets do you get, and how many usable hosts in each?",
@@ -165,6 +166,7 @@
   },
   {
    "chu": "MAC address table",
+   "doc": "/mæk əˈdres ˈteɪbl/",
    "nghia": "bảng địa chỉ MAC – switch ghi địa chỉ MAC nào nằm ở cổng nào để chuyển khung cho đúng",
    "nhom": "Switch & ARP",
    "viDu": "How does a switch fill its MAC address table?",
@@ -220,6 +222,7 @@
   },
   {
    "chu": "frame check sequence",
+   "doc": "/freɪm tʃek ˈsiːkwəns/",
    "nghia": "dãy kiểm tra khung (FCS) – mã CRC ở phần đuôi khung Ethernet để phát hiện lỗi",
    "nhom": "Switch & ARP",
    "viDu": "Which switching method reads the whole frame and checks its FCS before forwarding?",
@@ -227,6 +230,7 @@
   },
   {
    "chu": "organizationally unique identifier",
+   "doc": "/ˌɔːrɡənəˈzeɪʃənəli juˈniːk aɪˈdentɪfaɪər/",
    "nghia": "OUI – ba byte đầu của địa chỉ MAC, cho biết hãng sản xuất",
    "nhom": "Switch & ARP",
    "viDu": "What do the first three bytes of a MAC address identify?",
@@ -250,6 +254,7 @@
   },
   {
    "chu": "unshielded twisted pair",
+   "doc": "/ˌʌnˈʃiːldɪd ˈtwɪstɪd per/",
    "nghia": "cáp xoắn đôi không bọc chống nhiễu (UTP) – loại cáp mạng LAN thông dụng, dài tối đa 100 m",
    "nhom": "Cáp & kết nối",
    "viDu": "Why are the wires inside UTP cable twisted into pairs?",
@@ -329,6 +334,7 @@
   },
   {
    "chu": "digital subscriber line",
+   "doc": "/ˈdɪdʒɪtl səbˈskraɪbər laɪn/",
    "nghia": "DSL – Internet băng rộng chạy trên chính đôi dây đồng của điện thoại bàn",
    "nhom": "Cáp & kết nối",
    "viDu": "An apartment receives always-on broadband over the same copper pair as its landline telephone. Which access technology is this?",
@@ -376,6 +382,7 @@
   },
   {
    "chu": "virtual terminal line",
+   "doc": "/ˈvɜːrtʃuəl ˈtɜːrmɪnl laɪn/",
    "nghia": "đường VTY – \"cổng ảo\" nhận kết nối quản trị từ xa qua Telnet/SSH",
    "nhom": "Cấu hình Cisco",
    "viDu": "An engineer wants the VTY lines of a switch to accept SSH and refuse Telnet. Which line configuration command does this?",
@@ -399,6 +406,7 @@
   },
   {
    "chu": "interface configuration mode",
+   "doc": "/ˈɪntərfeɪs kənˌfɪɡjəˈreɪʃn moʊd/",
    "nghia": "chế độ cấu hình giao diện – dấu nhắc (config-if)#, nơi đặt địa chỉ IP, bật/tắt một cổng",
    "nhom": "Cấu hình Cisco",
    "viDu": "You see the prompt below on a Cisco switch. Which mode are you in? Sw-Lab1(config-if)#",
@@ -406,6 +414,7 @@
   },
   {
    "chu": "switch virtual interface",
+   "doc": "/swɪtʃ ˈvɜːrtʃuəl ˈɪntərfeɪs/",
    "nghia": "giao diện ảo của switch (SVI) – giao diện VLAN mang địa chỉ IP để quản trị switch từ xa",
    "nhom": "Cấu hình Cisco",
    "viDu": "Layer 2 switch Sw-A must be reachable over SSH from an admin PC in a different IP subnet. Which two settings are required on Sw-A?",
@@ -445,6 +454,7 @@
   },
   {
    "chu": "Internetwork Operating System",
+   "doc": "/ˈɪntərnetwɜːrk ˈɑːpəreɪtɪŋ ˈsɪstəm/",
    "nghia": "IOS – hệ điều hành chạy trên router và switch Cisco, cấu hình qua giao diện dòng lệnh",
    "nhom": "Cấu hình Cisco",
    "viDu": "Which name is a valid Cisco IOS hostname under the usual naming rules?",
@@ -508,6 +518,7 @@
   },
   {
    "chu": "Server Message Block",
+   "doc": "/ˈsɜːrvər ˈmesɪdʒ blɑːk/",
    "nghia": "SMB – giao thức chia sẻ tệp và máy in của Windows trong mạng LAN",
    "nhom": "Kiểm tra & dịch vụ",
    "viDu": "Which protocol do Windows computers normally use to share files and printers on a LAN?",
@@ -571,6 +582,7 @@
   },
   {
    "chu": "Bring Your Own Device",
+   "doc": "/brɪŋ jʊr oʊn dɪˈvaɪs/",
    "nghia": "BYOD – xu hướng cho người dùng mang thiết bị cá nhân vào dùng mạng của tổ chức",
    "nhom": "Bảo mật cơ bản",
    "viDu": "A school lets students join the campus Wi-Fi with their own phones and laptops for class work. Which trend describes this?",

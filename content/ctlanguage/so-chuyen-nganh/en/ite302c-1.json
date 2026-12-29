@@ -584,6 +584,7 @@
   },
   {
    "chu": "closed source software",
+   "doc": "/kloʊzd sɔːrs ˈsɔːftwer/",
    "nghia": "phần mềm nguồn đóng: không công khai mã nguồn",
    "nhom": "Minh bạch & giải thích được",
    "viDu": "Which of the following is a transparency risk of closed source software?",
@@ -599,6 +600,7 @@
   },
   {
    "chu": "personally identifiable information",
+   "doc": "/ˈpɜːrsənəli aɪˌdentəˈfaɪəbl ˌɪnfərˈmeɪʃn/",
    "nghia": "thông tin định danh cá nhân (PII): tên, số CCCD, địa chỉ… dùng để nhận ra một người",
    "nhom": "Quyền riêng tư",
    "viDu": "Which of the following, by itself, qualifies as personally identifiable information (PII)?",
@@ -654,6 +656,7 @@
   },
   {
    "chu": "General Data Protection Regulation",
+   "doc": "/ˈdʒenərəl ˈdeɪtə prəˈtekʃn ˌreɡjuˈleɪʃn/",
    "nghia": "Quy định chung về bảo vệ dữ liệu của EU (GDPR)",
    "nhom": "Quyền riêng tư",
    "viDu": "The General Data Protection Regulation (GDPR) is the EU law that protects the personal data of people in the EU.",
@@ -661,6 +664,7 @@
   },
   {
    "chu": "radioactive data tracing",
+   "doc": "/ˌreɪdioʊˈæktɪv ˈdeɪtə ˈtreɪsɪŋ/",
    "nghia": "đánh dấu dữ liệu phóng xạ: cài dấu ẩn vào dữ liệu để biết nó có bị đem huấn luyện mô hình hay không",
    "nhom": "Quyền riêng tư",
    "viDu": "What is the primary advantage of radioactive data tracing over past techniques that modify input in order to determine whether or not that input was used in training?",
@@ -684,6 +688,7 @@
   },
   {
    "chu": "business impact assessment",
+   "doc": "/ˈbɪznəs ˈɪmpækt əˈsesmənt/",
    "nghia": "đánh giá tác động kinh doanh (BIA): xem một sự cố ảnh hưởng tới hoạt động của tổ chức thế nào",
    "nhom": "Rủi ro & khủng hoảng",
    "viDu": "Which of the following describes the purpose of a business impact assessment (BIA)?",
@@ -699,6 +704,7 @@
   },
   {
    "chu": "what-if scenario planning",
+   "doc": "/wʌt ɪf səˈnerioʊ ˈplænɪŋ/",
    "nghia": "lập kế hoạch theo kịch bản giả định: đặt câu hỏi nếu… thì sao để chuẩn bị trước cho khủng hoảng",
    "nhom": "Rủi ro & khủng hoảng",
    "viDu": "What is the purpose of what-if scenario planning sessions?",
@@ -722,6 +728,7 @@
   },
   {
    "chu": "erosion of rights",
+   "doc": "/ɪˈroʊʒn əv raɪts/",
    "nghia": "sự xói mòn quyền: quyền của con người bị mất dần đi",
    "nhom": "Rủi ro & khủng hoảng",
    "viDu": "Failing to communicate ethical risks can lead to an erosion of rights.",
@@ -801,6 +808,7 @@
   },
   {
    "chu": "code of ethics",
+   "doc": "/koʊd əv ˈeθɪks/",
    "nghia": "bộ quy tắc đạo đức: văn bản nêu chuẩn mực ứng xử của một nghề hay tổ chức",
    "nhom": "Quản trị & văn hoá",
    "viDu": "Which of the following constitute internal stakeholders in the context of a code of ethics?",
@@ -872,6 +880,7 @@
   },
   {
    "chu": "open door policy",
+   "doc": "/ˈoʊpən dɔːr ˈpɑːləsi/",
    "nghia": "chính sách mở cửa: nhân viên được tự do gặp cấp trên để nêu ý kiến, lo ngại",
    "nhom": "Quản trị & văn hoá",
    "viDu": "Is an open door policy equivalent to ensuring employee voice?",

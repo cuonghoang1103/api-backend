@@ -96,6 +96,7 @@
   },
   {
    "chu": "complete binary tree",
+   "doc": "/kəmˈpliːt ˈbaɪnəri triː/",
    "nghia": "cây nhị phân hoàn chỉnh – mọi mức đều đầy, riêng mức cuối dồn hết về bên trái",
    "nhom": "Cây nhị phân & BST",
    "viDu": "With the root at height 1, the height of a complete binary tree with n nodes is log2(n+1), rounded up.",
@@ -159,6 +160,7 @@
   },
   {
    "chu": "deletion by copying",
+   "doc": "/dɪˈliːʃn baɪ ˈkɑːpiɪŋ/",
    "nghia": "xoá bằng sao chép – chép nút tiền nhiệm (lớn nhất cây con trái) đè lên nút cần xoá rồi xoá nút tiền nhiệm",
    "nhom": "Cây nhị phân & BST",
    "viDu": "What is the breadth-first traversal of a tree below after deleting the node 5 by copying?",
@@ -166,6 +168,7 @@
   },
   {
    "chu": "deletion by merging",
+   "doc": "/dɪˈliːʃn baɪ ˈmɜːrdʒɪŋ/",
    "nghia": "xoá bằng trộn – gắn cây con phải vào nút phải nhất của cây con trái rồi bỏ nút cần xoá",
    "nhom": "Cây nhị phân & BST",
    "viDu": "What is the breadth-first traversal of a tree below after deleting the node 5 by merging?",
@@ -173,6 +176,7 @@
   },
   {
    "chu": "key of the tree",
+   "doc": "/kiː əv ðə triː/",
    "nghia": "khoá của cây – thuộc tính dùng để so sánh, xếp chỗ các nút trong BST; không được trùng",
    "nhom": "Cây nhị phân & BST",
    "viDu": "The variable rate is the key of the tree, thus it must be unique.",
@@ -188,6 +192,7 @@
   },
   {
    "chu": "binary search tree",
+   "doc": "/ˈbaɪnəri sɜːrtʃ triː/",
    "nghia": "cây tìm kiếm nhị phân (BST) – mọi khoá ở cây con trái nhỏ hơn nút, cây con phải lớn hơn nút",
    "nhom": "Cây nhị phân & BST",
    "viDu": "In a binary search tree, all keys in the left subtree of a node are smaller than the key of that node.",
@@ -227,6 +232,7 @@
   },
   {
    "chu": "proper binary tree",
+   "doc": "/ˈprɑːpər ˈbaɪnəri triː/",
    "nghia": "cây nhị phân chuẩn (= full binary tree = 2-tree) – mọi nút có 0 hoặc 2 con; khác complete binary tree",
    "nhom": "Cây nhị phân & BST",
    "viDu": "In a proper binary tree, also called a full binary tree or a 2-tree, every node has either 0 or 2 children.",
@@ -426,6 +432,7 @@
   },
   {
    "chu": "division hash function",
+   "doc": "/dɪˈvɪʒn hæʃ ˈfʌŋkʃn/",
    "nghia": "hàm băm chia – lấy khoá chia cho kích thước bảng, số dư là vị trí: h(x) = x % M",
    "nhom": "Bảng băm",
    "viDu": "Given the division hash function h(x) = x % M, where M = 10, and collision resolution is linear probing.",
@@ -593,6 +600,7 @@
   },
   {
    "chu": "contents of the dictionary",
+   "doc": "/ˈkɑːntents əv ðə ˈdɪkʃəneri/",
    "nghia": "nội dung từ điển (của LZW) – bảng các chuỗi đã có mã ở thời điểm đó",
    "nhom": "Nén dữ liệu",
    "viDu": "Contents of the dictionary at the beginning of encoding are: (1) A (2) B (3) C (4) D.",

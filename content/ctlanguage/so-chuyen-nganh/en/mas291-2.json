@@ -232,6 +232,7 @@
   },
   {
    "chu": "sample standard deviation",
+   "doc": "/ˈsæmpl ˈstændərd ˌdiːviˈeɪʃn/",
    "nghia": "độ lệch chuẩn mẫu s (căn bậc hai của phương sai mẫu)",
    "nhom": "Số đặc trưng của dữ liệu",
    "viDu": "Compute the sample standard deviation of the heights (in inches) of three men with heights of 64.9, 65, 65.5",
@@ -431,6 +432,7 @@
   },
   {
    "chu": "margin of error",
+   "doc": "/ˈmɑːrdʒɪn əv ˈerər/",
    "nghia": "biên sai số, sai số tối đa của ước lượng (nửa độ rộng của khoảng tin cậy)",
    "nhom": "Ước lượng và khoảng tin cậy",
    "viDu": "How many individuals must he survey to develop a 95% confidence interval that has a 0.03 margin of error?",
@@ -438,6 +440,7 @@
   },
   {
    "chu": "degrees of freedom",
+   "doc": "/dɪˈɡriːz əv ˈfriːdəm/",
    "nghia": "bậc tự do (df; với kiểm định t một mẫu là n - 1)",
    "nhom": "Ước lượng và khoảng tin cậy",
    "viDu": "What is the value of the pooled-variance and how many degrees of freedom for the T test?",
@@ -453,6 +456,7 @@
   },
   {
    "chu": "how large a sample",
+   "doc": "/haʊ lɑːrdʒ ə ˈsæmpl/",
    "nghia": "cần cỡ mẫu lớn bao nhiêu (câu hỏi tìm n để sai số ước lượng không vượt quá mức cho trước)",
    "nhom": "Ước lượng và khoảng tin cậy",
    "viDu": "How large a sample is needed if we wish to be 96% confident that our sample mean will be within 10 hours of the true mean?",
@@ -508,6 +512,7 @@
   },
   {
    "chu": "population standard deviation",
+   "doc": "/ˌpɑːpjuˈleɪʃn ˈstændərd ˌdiːviˈeɪʃn/",
    "nghia": "độ lệch chuẩn tổng thể σ",
    "nhom": "Ước lượng và khoảng tin cậy",
    "viDu": "Suppose that the POPULATION standard deviation of Python and PowerShell grades are 7.4 and 5.6 respectively.",
@@ -579,6 +584,7 @@
   },
   {
    "chu": "diameter of a part",
+   "doc": "/daɪˈæmɪtər əv ə pɑːrt/",
    "nghia": "đường kính của chi tiết (đại lượng hay được đo trong bài toán sản xuất)",
    "nhom": "Đơn vị đo và từ trong bài toán",
    "viDu": "A random sample of 50 observations was made on the diameter of spot welds and the corresponding weld shear strength.",

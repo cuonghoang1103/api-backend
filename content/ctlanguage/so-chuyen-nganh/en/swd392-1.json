@@ -24,6 +24,7 @@
   },
   {
    "chu": "software life cycle",
+   "doc": "/ˈsɔːftwer laɪf ˈsaɪkl/",
    "nghia": "vòng đời phần mềm: cách tiếp cận theo giai đoạn để phát triển phần mềm",
    "nhom": "Quy trình & mô hình",
    "viDu": "In the context of software life cycle processes, what does \"maintenance\" typically involve?",
@@ -31,6 +32,7 @@
   },
   {
    "chu": "software development process",
+   "doc": "/ˈsɔːftwer dɪˈveləpmənt ˈprɑːses/",
    "nghia": "quy trình phát triển phần mềm: các bước có thứ tự để làm ra phần mềm",
    "nhom": "Quy trình & mô hình",
    "viDu": "What is the primary purpose of software modeling in the software development process?",
@@ -70,6 +72,7 @@
   },
   {
    "chu": "Unified Software Development Process",
+   "doc": "/ˈjuːnəfaɪd ˈsɔːftwer dɪˈveləpmənt ˈprɑːses/",
    "nghia": "Quy trình phát triển phần mềm hợp nhất (USDP/RUP): hướng use case, lặp và gia tăng",
    "nhom": "Quy trình & mô hình",
    "viDu": "How does COMET compare the life cycle with the Unified Software Development Process?",
@@ -77,6 +80,7 @@
   },
   {
    "chu": "collaborative object modeling and architectural design method",
+   "doc": "/kəˈlæbəreɪtɪv ˈɑːbdʒekt ˈmɑːdlɪŋ ənd ˌɑːrkəˈtektʃərəl dɪˈzaɪn ˈmeθəd/",
    "nghia": "phương pháp COMET: phương pháp phân tích – thiết kế hướng đối tượng dựa trên UML, dùng trong môn này",
    "nhom": "Quy trình & mô hình",
    "viDu": "In COMET-based system design, how is the quality attribute of testability primarily supported?",
@@ -140,6 +144,7 @@
   },
   {
    "chu": "Unified Modeling Language",
+   "doc": "/ˈjuːnəfaɪd ˈmɑːdlɪŋ ˈlæŋɡwɪdʒ/",
    "nghia": "Ngôn ngữ mô hình hoá thống nhất (UML): bộ ký hiệu chuẩn của OMG để vẽ sơ đồ phần mềm (use case, lớp, tuần tự, trạng thái…)",
    "nhom": "Quy trình & mô hình",
    "viDu": "What is the Unified Modeling Language?",
@@ -163,6 +168,7 @@
   },
   {
    "chu": "use case modeling",
+   "doc": "/juːs keɪs ˈmɑːdlɪŋ/",
    "nghia": "mô hình hoá use case: mô tả yêu cầu chức năng qua actor và các use case",
    "nhom": "Mô hình use case",
    "viDu": "What is the main purpose of using Use Case Modeling in system development?",
@@ -202,6 +208,7 @@
   },
   {
    "chu": "sequence of interactions",
+   "doc": "/ˈsiːkwəns əv ˌɪntərˈækʃnz/",
    "nghia": "chuỗi tương tác (giữa actor và hệ thống) – nội dung mà một use case mô tả",
    "nhom": "Mô hình use case",
    "viDu": "Which UML diagram is typically used to show the dynamic behavior of a system, including the sequence of interactions between objects or components?",
@@ -209,6 +216,7 @@
   },
   {
    "chu": "use case model",
+   "doc": "/juːs keɪs ˈmɑːdl/",
    "nghia": "mô hình use case: các actor, use case (sơ đồ + mô tả) thể hiện yêu cầu chức năng; hệ thống được xem như một hộp đen",
    "nhom": "Mô hình use case",
    "viDu": "In the use case model, the system is treated as a:",
@@ -216,6 +224,7 @@
   },
   {
    "chu": "use case package",
+   "doc": "/juːs keɪs ˈpækɪdʒ/",
    "nghia": "gói use case: gom các use case liên quan thành nhóm để quản lý hệ thống lớn",
    "nhom": "Mô hình use case",
    "viDu": "What is a use case package?",
@@ -271,6 +280,7 @@
   },
   {
    "chu": "system context diagram",
+   "doc": "/ˈsɪstəm ˈkɑːntekst ˈdaɪəɡræm/",
    "nghia": "sơ đồ ngữ cảnh hệ thống: vẽ biên giới giữa hệ thống và các lớp bên ngoài",
    "nhom": "Mô hình tĩnh",
    "viDu": "How would you determine a boundary class from the system context diagram?",
@@ -366,6 +376,7 @@
   },
   {
    "chu": "system context class diagram",
+   "doc": "/ˈsɪstəm ˈkɑːntekst klæs ˈdaɪəɡræm/",
    "nghia": "sơ đồ lớp ngữ cảnh hệ thống: hệ thống là một khối, xung quanh là các lớp bên ngoài (người dùng, thiết bị, hệ thống khác) giao tiếp với nó",
    "nhom": "Mô hình tĩnh",
    "viDu": "What does the system context class diagram define?",
@@ -405,6 +416,7 @@
   },
   {
    "chu": "state-dependent control object",
+   "doc": "/steɪt dɪˈpendənt kənˈtroʊl ˈɑːbdʒekt/",
    "nghia": "đối tượng điều khiển phụ thuộc trạng thái: hành vi do một máy trạng thái bên trong quyết định",
    "nhom": "Phân loại đối tượng",
    "viDu": "How would two state-dependent control objects communicate with each other?",
@@ -428,6 +440,7 @@
   },
   {
    "chu": "user interaction object",
+   "doc": "/ˈjuːzər ˌɪntərˈækʃn ˈɑːbdʒekt/",
    "nghia": "đối tượng tương tác người dùng: đối tượng biên giao tiếp với người dùng",
    "nhom": "Phân loại đối tượng",
    "viDu": "A user interaction object is a boundary object that interacts with a human user.",
@@ -443,6 +456,7 @@
   },
   {
    "chu": "device I/O boundary object",
+   "doc": "/dɪˈvaɪs ˌaɪ ˈoʊ ˈbaʊndri ˈɑːbdʒekt/",
    "nghia": "đối tượng biên vào/ra thiết bị: nhận và gửi dữ liệu với thiết bị phần cứng",
    "nhom": "Phân loại đối tượng",
    "viDu": "A device I/O boundary object receives input from a sensor.",
@@ -450,6 +464,7 @@
   },
   {
    "chu": "business logic object",
+   "doc": "/ˈbɪznəs ˈlɑːdʒɪk ˈɑːbdʒekt/",
    "nghia": "đối tượng logic nghiệp vụ: gói các luật nghiệp vụ để xử lý yêu cầu của client",
    "nhom": "Phân loại đối tượng",
    "viDu": "Which of the following is unlikely to be encapsulated in a business logic class?",
@@ -609,6 +624,7 @@
   },
   {
    "chu": "state transition table",
+   "doc": "/steɪt trænˈzɪʃn ˈteɪbl/",
    "nghia": "bảng chuyển trạng thái: bảng cho biết trạng thái kế tiếp và hành động ứng với mỗi cặp (trạng thái, sự kiện)",
    "nhom": "Máy trạng thái",
    "viDu": "What does a state machine class encapsulate? → A state transition table and the current state of the machine",
@@ -656,6 +672,7 @@
   },
   {
    "chu": "orthogonal state machine",
+   "doc": "/ɔːrˈθɑːɡənl steɪt məˈʃiːn/",
    "nghia": "máy trạng thái trực giao: nhiều vùng trạng thái chạy song song, độc lập nhau",
    "nhom": "Máy trạng thái",
    "viDu": "Orthogonal state machines show different aspects of the same object that run in parallel.",
@@ -663,6 +680,7 @@
   },
   {
    "chu": "internal state machine",
+   "doc": "/ɪnˈtɜːrnəl steɪt məˈʃiːn/",
    "nghia": "máy trạng thái bên trong (được che giấu trong đối tượng điều khiển phụ thuộc trạng thái)",
    "nhom": "Máy trạng thái",
    "viDu": "An input message to a state-dependent control object corresponds to: → An event on the internal state machine",

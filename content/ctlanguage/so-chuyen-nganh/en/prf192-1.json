@@ -136,6 +136,7 @@
   },
   {
    "chu": "integrated development environment",
+   "doc": "/ˈɪntəɡreɪtɪd dɪˈveləpmənt ɪnˈvaɪrənmənt/",
    "nghia": "môi trường phát triển tích hợp (IDE) – phần mềm gộp soạn mã, biên dịch, gỡ lỗi (Dev-C++, Code::Blocks)",
    "nhom": "Chương trình & biên dịch",
    "viDu": "An IDE lets you edit, compile and debug a program in one place.",
@@ -223,6 +224,7 @@
   },
   {
    "chu": "American Standard Code for Information Interchange",
+   "doc": "/əˈmerəkən ˈstændərd koʊd fər ˌɪnfərˈmeɪʃn ˈɪntərtʃeɪndʒ/",
    "nghia": "bảng mã ASCII – mỗi ký tự ứng với một số (A = 65, a = 97, 0 = 48)",
    "nhom": "Hệ đếm & bit",
    "viDu": "The ASCII code of the character 'A' is 65.",
@@ -358,6 +360,7 @@
   },
   {
    "chu": "simple data type",
+   "doc": "/ˈsɪmpl ˈdeɪtə taɪp/",
    "nghia": "kiểu dữ liệu đơn giản – kiểu cơ bản chứa một giá trị đơn (int, char, float, double)",
    "nhom": "Biến & kiểu dữ liệu",
    "viDu": "Choose the correct definition for \"Simple data types\" in C programming.",

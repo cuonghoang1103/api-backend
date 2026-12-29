@@ -112,6 +112,7 @@
   },
   {
    "chu": "earned value management",
+   "doc": "/ɜːrnd ˈvæljuː ˈmænɪdʒmənt/",
    "nghia": "quản lý giá trị thu được (EVM): kỹ thuật đo hiệu suất, gộp phạm vi, tiến độ và chi phí vào một phép so",
    "nhom": "Giá trị thu được (EVM)",
    "viDu": "Earned value management integrates scope, cost, and schedule measures to:",
@@ -143,6 +144,7 @@
   },
   {
    "chu": "budget at completion",
+   "doc": "/ˈbʌdʒɪt ət kəmˈpliːʃn/",
    "nghia": "ngân sách khi hoàn thành (BAC): tổng ngân sách kế hoạch của cả dự án",
    "nhom": "Giá trị thu được (EVM)",
    "viDu": "In Earned Value Management, which of the following formulas computes the Estimate At Completion (EAC)? (BAC: Budget At Completion)",
@@ -166,6 +168,7 @@
   },
   {
    "chu": "cost performance index",
+   "doc": "/kɔːst pərˈfɔːrməns ˈɪndeks/",
    "nghia": "chỉ số hiệu suất chi phí: CPI = EV / AC; nhỏ hơn 1 là vượt ngân sách",
    "nhom": "Giá trị thu được (EVM)",
    "viDu": "Your Cost Performance Index (CPI) is lesser than 1 means you are:",
@@ -173,6 +176,7 @@
   },
   {
    "chu": "schedule performance index",
+   "doc": "/ˈskedʒuːl pərˈfɔːrməns ˈɪndeks/",
    "nghia": "chỉ số hiệu suất tiến độ: SPI = EV / PV; nhỏ hơn 1 là chậm tiến độ",
    "nhom": "Giá trị thu được (EVM)",
    "viDu": "Your Schedule Performance Index (SPI) is greater than 1 means you are:",
@@ -180,6 +184,7 @@
   },
   {
    "chu": "estimate at completion",
+   "doc": "/ˈestəmət ət kəmˈpliːʃn/",
    "nghia": "ước tính tổng chi phí khi hoàn thành: EAC = BAC / CPI (nếu hiệu suất giữ như hiện tại)",
    "nhom": "Giá trị thu được (EVM)",
    "viDu": "If performance stays as it is, the estimate at completion is EAC = BAC / CPI.",
@@ -187,6 +192,7 @@
   },
   {
    "chu": "estimate to complete",
+   "doc": "/ˈestəmət tə kəmˈpliːt/",
    "nghia": "ước tính chi phí còn lại: ETC = EAC − AC",
    "nhom": "Giá trị thu được (EVM)",
    "viDu": "The estimate to complete is the expected cost of the remaining work: ETC = EAC - AC.",
@@ -194,6 +200,7 @@
   },
   {
    "chu": "ahead of schedule",
+   "doc": "/əˈhed əv ˈskedʒuːl/",
    "nghia": "vượt tiến độ: làm được nhiều hơn kế hoạch (SV dương, SPI lớn hơn 1)",
    "nhom": "Giá trị thu được (EVM)",
    "viDu": "An SPI greater than 1 means the project is ahead of schedule.",
@@ -233,6 +240,7 @@
   },
   {
    "chu": "status review meeting",
+   "doc": "/ˈsteɪtəs rɪˈvjuː ˈmiːtɪŋ/",
    "nghia": "họp rà soát tình trạng dự án",
    "nhom": "Giá trị thu được (EVM)",
    "viDu": "During status review meetings to evaluate project performance and progress, which tool or technique is NOT preferred to use?",
@@ -256,6 +264,7 @@
   },
   {
    "chu": "risk management plan",
+   "doc": "/rɪsk ˈmænɪdʒmənt plæn/",
    "nghia": "kế hoạch quản lý rủi ro: nói rủi ro sẽ được nhận diện, phân tích, ứng phó và theo dõi thế nào",
    "nhom": "Rủi ro",
    "viDu": "The Risk Management Plan is a subsidiary to the Project Management Plan document.",
@@ -279,6 +288,7 @@
   },
   {
    "chu": "risk breakdown structure",
+   "doc": "/rɪsk ˈbreɪkdaʊn ˈstrʌktʃər/",
    "nghia": "cấu trúc phân rã rủi ro (RBS): cây phân loại rủi ro theo nguồn gốc",
    "nhom": "Rủi ro",
    "viDu": "The risk breakdown structure groups risks by category, such as technical or external.",
@@ -286,6 +296,7 @@
   },
   {
    "chu": "probability and impact matrix",
+   "doc": "/ˌprɑːbəˈbɪləti ənd ˈɪmpækt ˈmeɪtrɪks/",
    "nghia": "ma trận xác suất – tác động: xếp hạng rủi ro theo khả năng xảy ra và mức ảnh hưởng",
    "nhom": "Rủi ro",
    "viDu": "Use a probability and impact matrix to rank the risks as high, medium or low.",
@@ -445,6 +456,7 @@
   },
   {
    "chu": "quality management plan",
+   "doc": "/ˈkwɑːləti ˈmænɪdʒmənt plæn/",
    "nghia": "kế hoạch quản lý chất lượng: nêu tiêu chuẩn chất lượng và cách đạt được",
    "nhom": "Chất lượng",
    "viDu": "The quality management plan describes the quality standards and how to meet them.",
@@ -468,6 +480,7 @@
   },
   {
    "chu": "prevention over inspection",
+   "doc": "/priˈvenʃn ˈoʊvər ɪnˈspekʃn/",
    "nghia": "phòng ngừa hơn kiểm tra: chất lượng phải được lập kế hoạch và xây vào, không phải soát ra sau",
    "nhom": "Chất lượng",
    "viDu": "Prevention over inspection: it costs less to prevent a defect than to find and fix it later.",
@@ -491,6 +504,7 @@
   },
   {
    "chu": "external failure cost",
+   "doc": "/ɪkˈstɜːrnl ˈfeɪljər kɔːst/",
    "nghia": "chi phí lỗi bên ngoài: tốn kém khi lỗi lọt tới tay khách hàng (bảo hành, sửa, mất uy tín)",
    "nhom": "Chất lượng",
    "viDu": "Fixing a bug that the customer found after release is an external failure cost.",
@@ -554,6 +568,7 @@
   },
   {
    "chu": "program evaluation and review technique",
+   "doc": "/ˈproʊɡræm ɪˌvæljuˈeɪʃn ənd rɪˈvjuː tekˈniːk/",
    "nghia": "kỹ thuật PERT: thời lượng kỳ vọng = (O + 4M + P) / 6",
    "nhom": "Ước lượng",
    "viDu": "Given 14.000 USD is the most likely estimated cost of the activity, 8.000 USD is the optimistic value and 26.000 USD is the pessimistic one. Use PERT analysis to calculate the expected cost.",

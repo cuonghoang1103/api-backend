@@ -8,6 +8,7 @@
  "tu": [
   {
    "chu": "Choose 1 answer",
+   "doc": "/tʃuːz wʌn ˈænsər/",
    "nghia": "chọn 1 đáp án — câu một đáp án đúng.",
    "nhom": "Từ chỉ dẫn của đề",
    "viDu": "(Choose 1 answer) Which of the following statements is NOT an advantage of the Object Pool pattern?",
@@ -15,6 +16,7 @@
   },
   {
    "chu": "Choose 2 answers",
+   "doc": "/tʃuːz tuː ˈænsərz/",
    "nghia": "chọn 2 đáp án — phải chọn ĐỦ hai đáp án đúng mới có điểm; chọn một là sai cả câu.",
    "nhom": "Từ chỉ dẫn của đề",
    "viDu": "How do you include Tailwind CSS in a project? (Choose 2 answers)",
@@ -22,6 +24,7 @@
   },
   {
    "chu": "Choose 3 answers",
+   "doc": "/tʃuːz θriː ˈænsərz/",
    "nghia": "chọn 3 đáp án — phải đủ cả ba; thiếu hoặc thừa đều không có điểm.",
    "nhom": "Từ chỉ dẫn của đề",
    "viDu": "How can you pass parameters to an event handler in React? (Choose 3 answers)",
@@ -37,6 +40,7 @@
   },
   {
    "chu": "Select all that apply",
+   "doc": "/sɪˈlekt ɔːl ðæt əˈplaɪ/",
    "nghia": "chọn tất cả ý đúng — số đáp án đúng KHÔNG cho trước; xét từng phương án như câu Đúng/Sai.",
    "nhom": "Từ chỉ dẫn của đề",
    "viDu": "How do you import and use a Button component from React-Bootstrap 5?(Select all that apply)",
@@ -44,6 +48,7 @@
   },
   {
    "chu": "Select the most suitable one",
+   "doc": "/sɪˈlekt ðə moʊst ˈsuːtəbl wʌn/",
    "nghia": "chọn phương án phù hợp nhất — một đáp án, nhưng các phương án khác có thể đúng một phần.",
    "nhom": "Từ chỉ dẫn của đề",
    "viDu": "Specify the correct statement about a binary search tree (select the most suitable one).",
@@ -51,6 +56,7 @@
   },
   {
    "chu": "Select the best answer",
+   "doc": "/sɪˈlekt ðə best ˈænsər/",
    "nghia": "chọn đáp án tốt nhất — đọc hết các phương án, chọn câu đúng và đầy đủ nhất.",
    "nhom": "Từ chỉ dẫn của đề",
    "viDu": "Specify the correct statement about open addressing method for handling collision (select the best answer).",
@@ -58,6 +64,7 @@
   },
   {
    "chu": "Fill in the blank",
+   "doc": "/fɪl ɪn ðə blæŋk/",
    "nghia": "điền vào chỗ trống — chọn từ / giá trị đặt vào chỗ gạch dưới để câu đúng.",
    "nhom": "Từ chỉ dẫn của đề",
    "viDu": "Fill in the blank: the activities \"Define vision and scope\" and \"Select product champions\" should be done in the _____ stage.",
@@ -257,6 +264,7 @@
   },
   {
    "chu": "in order to",
+   "doc": "/ɪn ˈɔːrdər tuː/",
    "nghia": "để (làm gì) — chỉ MỤC ĐÍCH của hành động.",
    "nhom": "Liên kết & điều kiện",
    "viDu": "In order to \"Define the problem\", which actions should we take?",
@@ -272,6 +280,7 @@
   },
   {
    "chu": "as long as",
+   "doc": "/əz lɔːŋ æz/",
    "nghia": "miễn là, chừng nào còn — điều kiện phải duy trì thì vế chính mới đúng.",
    "nhom": "Liên kết & điều kiện",
    "viDu": "A static RAM will hold its data as long as power is supplied to it.",
@@ -287,6 +296,7 @@
   },
   {
    "chu": "in terms of",
+   "doc": "/ɪn tɜːrmz əv/",
    "nghia": "xét về mặt — giới hạn tiêu chí so sánh: \"in terms of speed\" = chỉ xét tốc độ.",
    "nhom": "Liên kết & điều kiện",
    "viDu": "Which organizational resource is most commonly used in terms of fostering an ethical organizational culture?",
@@ -398,6 +408,7 @@
   },
   {
    "chu": "as well as",
+   "doc": "/əz wel æz/",
    "nghia": "cũng như, và cả — nối thêm một ý (gần bằng and).",
    "nhom": "Liên kết & điều kiện",
    "viDu": "The ability to query data, as well as insert, delete, and alter tuples, is offered by ________",
@@ -405,6 +416,7 @@
   },
   {
    "chu": "if and only if",
+   "doc": "/ɪf ənd ˈoʊnli ɪf/",
    "nghia": "khi và chỉ khi — điều kiện HAI CHIỀU (cần và đủ).",
    "nhom": "Liên kết & điều kiện",
    "viDu": "The operator __________ yields true if and only if both of its operands are true.",
@@ -412,6 +424,7 @@
   },
   {
    "chu": "with respect to",
+   "doc": "/wɪð rɪˈspekt tuː/",
    "nghia": "đối với, xét theo — chỉ đối tượng / tiêu chí đang xét.",
    "nhom": "Liên kết & điều kiện",
    "viDu": "Which of the following statements are correct with respect to the capabilities provided by Android's LocalBroadcastManager?",

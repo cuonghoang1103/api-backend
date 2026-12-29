@@ -32,7 +32,7 @@ Kiểm: `npx tsx scripts/ctlanguage-kiem-so-chuyen-nganh.mts [nn]`.
 
 Luật:
 - 60–150 từ/bộ, không trùng chữ trong bộ; ≥ 60% từ có `viDu` (câu NGẮN, đời thực trong nghề đó) + `viDuNghia`.
-- `doc`: ja = toàn kana (katakana giữ katakana) · zh = pinyin CÓ DẤU THANH (không số, ü không viết v) · en = IPA `/…/` hoặc bỏ.
+- `doc`: ja = toàn kana (katakana giữ katakana) · zh = pinyin CÓ DẤU THANH (không số, ü không viết v) · en = IPA `/…/` hoặc bỏ. Một phần IPA dựng từ misaki (Apache-2.0), ghi công ở `../phien-am/NGUON.md`.
 - `viDuDoc`: ja = toàn kana · zh = pinyin có dấu · en = bỏ.
 - `nghia`: tiếng Việt ngắn, đúng nghĩa trong NGHỀ đó. `hanViet` (ja/zh) tuỳ chọn, VIẾT HOA như từ điển.
 - `nhom`: mục nhỏ trong bộ (4–8 mục/bộ), app chia đoạn theo đây.

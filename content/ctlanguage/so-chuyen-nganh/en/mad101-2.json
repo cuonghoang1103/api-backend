@@ -136,6 +136,7 @@
   },
   {
    "chu": "number of comparisons",
+   "doc": "/ˈnʌmbər əv kəmˈpærɪsnz/",
    "nghia": "số phép so sánh (thước đo số bước của thuật toán tìm kiếm, sắp xếp)",
    "nhom": "Thuật toán và độ phức tạp",
    "viDu": "How many comparisons are needed to merge two ordered lists: [2,3,5,6] and [1,4] to an increasingly ordered list?",
@@ -303,6 +304,7 @@
   },
   {
    "chu": "greatest common divisor",
+   "doc": "/ˈɡreɪtɪst ˈkɑːmən dɪˈvaɪzər/",
    "nghia": "ước chung lớn nhất (gcd)",
    "nhom": "Số nguyên và phép chia",
    "viDu": "How many divisions are needed when using the Euclidean algorithm to find the greatest common divisor of 6468 and 3135?",
@@ -310,6 +312,7 @@
   },
   {
    "chu": "least common multiple",
+   "doc": "/liːst ˈkɑːmən ˈmʌltɪpl/",
    "nghia": "bội chung nhỏ nhất (lcm)",
    "nhom": "Số nguyên và phép chia",
    "viDu": "What is the least common multiple of 11·13³ ·17² and 2^7 ·5² ·9² ·11²?",
@@ -556,6 +559,7 @@
   },
   {
    "chu": "number of ways",
+   "doc": "/ˈnʌmbər əv weɪz/",
    "nghia": "số cách (how many ways = có bao nhiêu cách) — đáp số của bài toán đếm, hay lập hệ thức truy hồi",
    "nhom": "Bài toán đếm và tiền xu",
    "viDu": "The number of ways to spend n dollars on food there satisfies the recurrence relation fₙ=2fₙ₋₁+2fₙ₋₂+fₙ₋₃ (n≥3).",
@@ -651,6 +655,7 @@
   },
   {
    "chu": "base b expansion",
+   "doc": "/beɪs biː ɪkˈspænʃn/",
    "nghia": "khai triển cơ số b: viết n thành tổng các luỹ thừa của b (base 3 expansion = biểu diễn hệ tam phân, base 7 = hệ cơ số 7)",
    "nhom": "Số nguyên và phép chia",
    "viDu": "Find the base 3 expansion of (434)₅.",

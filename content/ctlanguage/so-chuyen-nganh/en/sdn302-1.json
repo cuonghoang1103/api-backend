@@ -80,6 +80,7 @@
   },
   {
    "chu": "Node Package Manager",
+   "doc": "/noʊd ˈpækɪdʒ ˈmænɪdʒər/",
    "nghia": "npm: trình quản lý gói của Node.js — npm init tạo package.json, npm install cài thư viện",
    "nhom": "Node.js",
    "viDu": "Which of the following statements about npm (Node Package Manager) are correct?",
@@ -215,6 +216,7 @@
   },
   {
    "chu": "Representational State Transfer",
+   "doc": "/ˌreprəˌzenˈteɪʃənəl steɪt ˈtrænsfɜːr/",
    "nghia": "REST: kiểu kiến trúc API dùng URL làm tài nguyên và phương thức HTTP làm hành động",
    "nhom": "REST API và mã trạng thái",
    "viDu": "Which HTTP status code should a RESTful API return when a requested resource cannot be found?",
@@ -270,6 +272,7 @@
   },
   {
    "chu": "Internal Server Error",
+   "doc": "/ɪnˈtɜːrnəl ˈsɜːrvər ˈerər/",
    "nghia": "mã 500: lỗi phía máy chủ",
    "nhom": "REST API và mã trạng thái",
    "viDu": "An unhandled exception results in a 500 Internal Server Error.",
@@ -285,6 +288,7 @@
   },
   {
    "chu": "consume an API",
+   "doc": "/kənˈsuːm ən ˌeɪ piː ˈaɪ/",
    "nghia": "gọi và dùng một API",
    "nhom": "REST API và mã trạng thái",
    "viDu": "The front-end application consumes the REST API of the server.",
@@ -420,6 +424,7 @@
   },
   {
    "chu": "Object Data Modeling",
+   "doc": "/ˈɑːbdʒekt ˈdeɪtə ˈmɑːdlɪŋ/",
    "nghia": "ODM: thư viện (Mongoose) ánh xạ đối tượng JavaScript với tài liệu MongoDB",
    "nhom": "Mongoose",
    "viDu": "What is a primary benefit of using Mongoose ODM over the native MongoDB Node.js driver for database operations?",
@@ -530,6 +535,7 @@
   },
   {
    "chu": "role-based access control",
+   "doc": "/roʊl beɪst ˈækses kənˈtroʊl/",
    "nghia": "phân quyền theo vai trò (RBAC): quyền phụ thuộc vai trò như admin, manager, user",
    "nhom": "Xác thực và phân quyền",
    "viDu": "What is the purpose of role-based authorization?",
@@ -537,6 +543,7 @@
   },
   {
    "chu": "Cross-Origin Resource Sharing",
+   "doc": "/krɔːs ˈɔːrɪdʒɪn ˈriːsɔːrs ˈʃerɪŋ/",
    "nghia": "CORS: cơ chế cho phép trang ở tên miền này gọi API ở tên miền khác",
    "nhom": "Xác thực và phân quyền",
    "viDu": "Which are not best practices in order to mitigate these risks when using Cross-origin resource sharing (CORS)?",
@@ -608,6 +615,7 @@
   },
   {
    "chu": "retrieve a list",
+   "doc": "/rɪˈtriːv ə lɪst/",
    "nghia": "lấy về một danh sách",
    "nhom": "Từ trong đề PE",
    "viDu": "Create an endpoint to retrieve a list of all products.",
@@ -727,6 +735,7 @@
   },
   {
    "chu": "Certificate Signing Request",
+   "doc": "/sərˈtɪfəkət ˈsaɪnɪŋ rɪˈkwest/",
    "nghia": "yêu cầu ký chứng chỉ (CSR): tệp gửi cho nhà cấp chứng chỉ để xin chứng chỉ SSL",
    "nhom": "Bổ sung từ đề FE",
    "viDu": "What is the purpose of the CSR (Certificate Signing Request) in the SSL certificate creation process?",

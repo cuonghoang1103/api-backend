@@ -176,6 +176,7 @@
   },
   {
    "chu": "test design specification",
+   "doc": "/test dɪˈzaɪn ˌspesɪfɪˈkeɪʃn/",
    "nghia": "đặc tả thiết kế test (IEEE 829): ghi các điều kiện test, cách tiếp cận và test case cho một tính năng",
    "nhom": "Kế hoạch & chiến lược",
    "viDu": "The test design specification lists the test conditions and the test cases for a feature.",
@@ -263,6 +264,7 @@
   },
   {
    "chu": "function point analysis",
+   "doc": "/ˈfʌŋkʃn pɔɪnt əˈnæləsɪs/",
    "nghia": "phân tích điểm chức năng (FPA) — cách đo kích thước phần mềm theo chức năng, dùng để ước lượng",
    "nhom": "Ước lượng, theo dõi, điều khiển",
    "viDu": "Function point analysis (FPA) is used to estimate the size of the software.",
@@ -270,6 +272,7 @@
   },
   {
    "chu": "test summary report",
+   "doc": "/test ˈsʌməri rɪˈpɔːrt/",
    "nghia": "báo cáo tổng kết kiểm thử — tóm tắt kết quả test và đánh giá so với exit criteria",
    "nhom": "Ước lượng, theo dõi, điều khiển",
    "viDu": "Write Test Summary Reports based on the information gathered during testing",
@@ -429,6 +432,7 @@
   },
   {
    "chu": "severity and priority",
+   "doc": "/sɪˈverəti ənd praɪˈɔːrəti/",
    "nghia": "mức nghiêm trọng và độ ưu tiên — severity: lỗi ảnh hưởng nặng tới hệ thống đến đâu; priority: cần sửa gấp đến đâu",
    "nhom": "Sự cố & báo cáo lỗi",
    "viDu": "Which of the following statements best describes the difference between severity and priority in software testing?",
@@ -556,6 +560,7 @@
   },
   {
    "chu": "computer-aided software testing",
+   "doc": "/kəmˈpjuːtər ˈeɪdɪd ˈsɔːftwer ˈtestɪŋ/",
    "nghia": "kiểm thử có máy tính hỗ trợ (CAST) — tên chung cho việc dùng công cụ trong kiểm thử",
    "nhom": "Loại công cụ kiểm thử",
    "viDu": "CAST stands for computer-aided software testing.",
@@ -563,6 +568,7 @@
   },
   {
    "chu": "test management tool",
+   "doc": "/test ˈmænɪdʒmənt tuːl/",
    "nghia": "công cụ quản lý kiểm thử — quản lý test case, lịch chạy, kết quả, truy vết tới yêu cầu và sự cố",
    "nhom": "Loại công cụ kiểm thử",
    "viDu": "What is NOT typically a feature of a test management tool?",
@@ -570,6 +576,7 @@
   },
   {
    "chu": "requirements management tool",
+   "doc": "/rɪˈkwaɪərmənts ˈmænɪdʒmənt tuːl/",
    "nghia": "công cụ quản lý yêu cầu — lưu yêu cầu, kiểm tính nhất quán, xếp ưu tiên, cho truy vết từ test tới yêu cầu",
    "nhom": "Loại công cụ kiểm thử",
    "viDu": "A requirements management tool stores requirement statements, checks them for consistency and allows them to be prioritized.",
@@ -577,6 +584,7 @@
   },
   {
    "chu": "configuration management tool",
+   "doc": "/kənˌfɪɡjəˈreɪʃn ˈmænɪdʒmənt tuːl/",
    "nghia": "công cụ quản lý cấu hình — lưu và quản lý phiên bản của code, testware",
    "nhom": "Loại công cụ kiểm thử",
    "viDu": "A configuration management tool keeps track of the versions of the testware.",
@@ -584,6 +592,7 @@
   },
   {
    "chu": "static analysis tool",
+   "doc": "/ˈstætɪk əˈnæləsɪs tuːl/",
    "nghia": "công cụ phân tích tĩnh — soi code không cần chạy; chủ yếu lập trình viên dùng",
    "nhom": "Loại công cụ kiểm thử",
    "viDu": "For which of the following would a static analysis tool be MOST useful?",
@@ -591,6 +600,7 @@
   },
   {
    "chu": "test execution tool",
+   "doc": "/test ˌeksɪˈkjuːʃn tuːl/",
    "nghia": "công cụ thực thi test — tự chạy test theo script rồi so kết quả; hay dùng cho test hồi quy",
    "nhom": "Loại công cụ kiểm thử",
    "viDu": "Which one of the following is MOST likely to be a benefit of test execution tools?",
@@ -620,6 +630,7 @@
   },
   {
    "chu": "dynamic analysis tool",
+   "doc": "/daɪˈnæmɪk əˈnæləsɪs tuːl/",
    "nghia": "công cụ phân tích động — theo dõi chương trình lúc chạy để tìm rò rỉ bộ nhớ, con trỏ chưa gán",
    "nhom": "Loại công cụ kiểm thử",
    "viDu": "Which of the following tools would you use for dynamic analysis? (Choose 2 correct answers)",
@@ -627,6 +638,7 @@
   },
   {
    "chu": "performance testing tool",
+   "doc": "/pərˈfɔːrməns ˈtestɪŋ tuːl/",
    "nghia": "công cụ kiểm thử hiệu năng — giả lập nhiều người dùng, sinh nhiều giao dịch, đo thời gian phản hồi",
    "nhom": "Loại công cụ kiểm thử",
    "viDu": "A performance testing tool simulates many users and measures response time.",
@@ -690,6 +702,7 @@
   },
   {
    "chu": "test data preparation tool",
+   "doc": "/test ˈdeɪtə ˌprepəˈreɪʃn tuːl/",
    "nghia": "công cụ chuẩn bị dữ liệu test — tạo, chọn lọc, che dữ liệu để dùng cho test",
    "nhom": "Loại công cụ kiểm thử",
    "viDu": "A test data preparation tool can create a large set of customer records for testing.",
@@ -697,6 +710,7 @@
   },
   {
    "chu": "unit test framework",
+   "doc": "/ˈjuːnɪt test ˈfreɪmwɜːrk/",
    "nghia": "khung kiểm thử đơn vị — thư viện để viết và chạy unit test (như JUnit); chủ yếu lập trình viên dùng",
    "nhom": "Loại công cụ kiểm thử",
    "viDu": "JUnit is a unit test framework for Java.",
@@ -712,6 +726,7 @@
   },
   {
    "chu": "incident management tool",
+   "doc": "/ˈɪnsɪdənt ˈmænɪdʒmənt tuːl/",
    "nghia": "công cụ quản lý sự cố / lỗi: ghi nhận, phân loại, gán người xử lý và theo dõi trạng thái cho tới khi đóng",
    "nhom": "Loại công cụ kiểm thử",
    "viDu": "An incident management tool records defects and tracks their status until they are closed.",
@@ -767,6 +782,7 @@
   },
   {
    "chu": "proof of concept",
+   "doc": "/pruːf əv ˈkɑːnsept/",
    "nghia": "thử nghiệm chứng minh tính khả thi — dùng thử để xem công cụ có chạy được trong môi trường của mình không",
    "nhom": "Đưa công cụ vào dùng",
    "viDu": "Before buying the tool, conduct a proof of concept in your own environment.",
@@ -822,6 +838,7 @@
   },
   {
    "chu": "end-user license agreement",
+   "doc": "/end ˈjuːzər ˈlaɪsəns əˈɡriːmənt/",
    "nghia": "thoả thuận cấp phép người dùng cuối (EULA) — điều khoản phải đồng ý khi dùng phần mềm",
    "nhom": "Đưa công cụ vào dùng",
    "viDu": "EULA stands for end-user license agreement.",
@@ -837,6 +854,7 @@
   },
   {
    "chu": "independent verification and validation",
+   "doc": "/ˌɪndəˈpendənt ˌverɪfɪˈkeɪʃn ənd ˌvælɪˈdeɪʃn/",
    "nghia": "xác minh và thẩm định độc lập (IV&V) — do một tổ chức bên ngoài nhóm phát triển thực hiện",
    "nhom": "Đưa công cụ vào dùng",
    "viDu": "Independent verification and validation (IV&V) is done by an organization outside the development team.",
@@ -884,6 +902,7 @@
   },
   {
    "chu": "statistical reliability model",
+   "doc": "/stəˈtɪstəkl rɪˌlaɪəˈbɪləti ˈmɑːdl/",
    "nghia": "mô hình độ tin cậy thống kê — dùng số liệu lỗi theo thời gian để dự đoán khi nào đủ tin cậy để phát hành",
    "nhom": "Đưa công cụ vào dùng",
    "viDu": "There are several risks of managing your project's schedule with a statistical reliability model. These include: (choose one answer)",
@@ -891,6 +910,7 @@
   },
   {
    "chu": "defect arrival rate",
+   "doc": "/ˈdiːfekt əˈraɪvl reɪt/",
    "nghia": "tốc độ phát hiện lỗi — số lỗi mới tìm ra theo thời gian (theo ngày, theo tuần)",
    "nhom": "Đưa công cụ vào dùng",
    "viDu": "A defect arrival rate curve:",

@@ -55,6 +55,7 @@
   },
   {
    "chu": "central processing unit",
+   "doc": "/ˈsentrəl ˈprɑːsesɪŋ ˈjuːnɪt/",
    "nghia": "bộ xử lý trung tâm (CPU) – điều khiển máy và thực hiện xử lý dữ liệu",
    "nhom": "Kiến trúc & tổ chức",
    "viDu": "What is the central processing unit (CPU) responsible for?",
@@ -142,6 +143,7 @@
   },
   {
    "chu": "Advanced RISC Machine",
+   "doc": "/ədˈvænst rɪsk məˈʃiːn/",
    "nghia": "ARM – họ kiến trúc RISC tiết kiệm điện, lệnh dài cố định; dùng trong điện thoại và thiết bị nhúng",
    "nhom": "Kiến trúc & tổ chức",
    "viDu": "What is the main difference between x86 and ARM instruction formats?",
@@ -221,6 +223,7 @@
   },
   {
    "chu": "Electronic Numerical Integrator and Computer",
+   "doc": "/ɪˌlekˈtrɑːnɪk nuˈmerəkl ˈɪntəɡreɪtər ənd kəmˈpjuːtər/",
    "nghia": "ENIAC – máy tính điện tử đa dụng đầu tiên (1946), dùng đèn điện tử chân không, thuộc thế hệ thứ nhất",
    "nhom": "Thế hệ & linh kiện",
    "viDu": "The ENIAC is an example of a __________ generation computer.",
@@ -340,6 +343,7 @@
   },
   {
    "chu": "cycles per instruction",
+   "doc": "/ˈsaɪklz pər ɪnˈstrʌkʃn/",
    "nghia": "CPI – số chu kỳ xung nhịp trung bình cần cho một lệnh; CPI càng nhỏ máy càng nhanh",
    "nhom": "Hiệu năng",
    "viDu": "A program contains 5 x 10^9 instructions and runs on a 2 GHz processor whose average CPI is 2.5. How long does the program take to execute?",
@@ -347,6 +351,7 @@
   },
   {
    "chu": "millions of instructions per second",
+   "doc": "/ˈmɪljənz əv ɪnˈstrʌkʃnz pər ˈsekənd/",
    "nghia": "MIPS – số triệu lệnh thực thi mỗi giây = tần số xung nhịp / (CPI × 10^6)",
    "nhom": "Hiệu năng",
    "viDu": "A benchmark program is run on a 40 MHz processor. What is its MIPS (Million Instructions per Second) rate?",
@@ -442,6 +447,7 @@
   },
   {
    "chu": "Peripheral Component Interconnect Express",
+   "doc": "/pəˈrɪfərəl kəmˈpoʊnənt ˌɪntərkəˈnekt ɪkˈspres/",
    "nghia": "PCIe – chuẩn kết nối nối tiếp điểm–điểm tốc độ cao, thay cho bus song song dùng chung",
    "nhom": "Bus & kết nối",
    "viDu": "Modern systems such as PCI Express replaced the wide shared parallel bus mainly because ____.",
@@ -488,6 +494,7 @@
   },
   {
    "chu": "memory address register",
+   "doc": "/ˈmeməri əˈdres ˈredʒɪstər/",
    "nghia": "thanh ghi địa chỉ bộ nhớ (MAR) – giữ địa chỉ ô nhớ sắp đọc/ghi",
    "nhom": "CPU & thanh ghi",
    "viDu": "What is the role of the Memory Address Register (MAR) in a computer system?",
@@ -495,6 +502,7 @@
   },
   {
    "chu": "memory buffer register",
+   "doc": "/ˈmeməri ˈbʌfər ˈredʒɪstər/",
    "nghia": "thanh ghi đệm bộ nhớ (MBR) – giữ dữ liệu sắp ghi vào hoặc vừa đọc ra từ bộ nhớ",
    "nhom": "CPU & thanh ghi",
    "viDu": "What is the function of the Memory Buffer Register (MBR)?",
@@ -510,6 +518,7 @@
   },
   {
    "chu": "program status word",
+   "doc": "/ˈproʊɡræm ˈsteɪtəs wɜːrd/",
    "nghia": "từ trạng thái chương trình (PSW) – thanh ghi chứa các cờ trạng thái và điều khiển",
    "nhom": "CPU & thanh ghi",
    "viDu": "What information does the program status word (PSW) contain?",
@@ -557,6 +566,7 @@
   },
   {
    "chu": "control and status register",
+   "doc": "/kənˈtroʊl ənd ˈsteɪtəs ˈredʒɪstər/",
    "nghia": "thanh ghi điều khiển và trạng thái – PC, IR, MAR, MBR, PSW…; điều khiển hoạt động CPU, phần lớn chỉ HĐH (chương trình đặc quyền) dùng",
    "nhom": "CPU & thanh ghi",
    "viDu": "Control and status registers are used by which entities to control the operation of the processor?",

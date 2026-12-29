@@ -88,6 +88,7 @@
   },
   {
    "chu": "multiple client/single service",
+   "doc": "/ˈmʌltɪpl ˈklaɪənt ˈsɪŋɡl ˈsɜːrvɪs/",
    "nghia": "mẫu nhiều client/một dịch vụ: nhiều client cùng gửi yêu cầu tới một dịch vụ",
    "nhom": "Kiến trúc phần mềm",
    "viDu": "The Multiple client/single service architectural pattern that:",
@@ -119,6 +120,7 @@
   },
   {
    "chu": "pipe and filter",
+   "doc": "/paɪp ənd ˈfɪltər/",
    "nghia": "kiến trúc ống và bộ lọc: dữ liệu chảy qua một chuỗi bước xử lý nối nhau",
    "nhom": "Kiến trúc phần mềm",
    "viDu": "Which of the following quality attributes can the pipe and filter architecture satisfy?",
@@ -230,6 +232,7 @@
   },
   {
    "chu": "4+1 view model",
+   "doc": "/fɔːr plʌs wʌn vjuː ˈmɑːdl/",
    "nghia": "mô hình 4+1 góc nhìn (Kruchten): logical, process, development, physical view + 1 là scenario (use case) nối cả bốn",
    "nhom": "Kiến trúc phần mềm",
    "viDu": "The \"+1\" in Kruchten's 4+1 View Model refers to a scenario. What is a scenario?",
@@ -237,6 +240,7 @@
   },
   {
    "chu": "component-based software architecture",
+   "doc": "/kəmˈpoʊnənt beɪst ˈsɔːftwer ˈɑːrkɪtektʃər/",
    "nghia": "kiến trúc phần mềm dựa trên thành phần: hệ thống ghép từ các thành phần có giao diện rõ ràng",
    "nhom": "Thành phần & giao diện",
    "viDu": "What is the key characteristic of a component in a component-based software architecture?",
@@ -300,6 +304,7 @@
   },
   {
    "chu": "application programming interface",
+   "doc": "/ˌæpləˈkeɪʃn ˈproʊɡræmɪŋ ˈɪntərfeɪs/",
    "nghia": "giao diện lập trình ứng dụng (API): tập thao tác mà phần mềm khác gọi được",
    "nhom": "Thành phần & giao diện",
    "viDu": "The client calls the server through a REST API.",
@@ -411,6 +416,7 @@
   },
   {
    "chu": "thread of control",
+   "doc": "/θred əv kənˈtroʊl/",
    "nghia": "luồng điều khiển: một dòng thực thi độc lập",
    "nhom": "Đồng thời & giao dịch",
    "viDu": "What is a characteristic of a sequential program? → It contains passive objects and supports a single thread of control",
@@ -474,6 +480,7 @@
   },
   {
    "chu": "event-driven input task",
+   "doc": "/ɪˈvent ˈdrɪvən ˈɪnpʊt tæsk/",
    "nghia": "tác vụ nhập theo sự kiện: nhận dữ liệu từ thiết bị bên ngoài mỗi khi thiết bị phát ngắt (interrupt)",
    "nhom": "Đồng thời & giao dịch",
    "viDu": "What is an event-driven input task?",
@@ -513,6 +520,7 @@
   },
   {
    "chu": "software product line",
+   "doc": "/ˈsɔːftwer ˈprɑːdʌkt laɪn/",
    "nghia": "dòng sản phẩm phần mềm (SPL): họ các hệ thống có chung phần lõi và khác nhau ở một số tính năng",
    "nhom": "SOA & dòng sản phẩm",
    "viDu": "The software process model for SPL engineering has two main processes, which are:",
@@ -584,6 +592,7 @@
   },
   {
    "chu": "database wrapper class",
+   "doc": "/ˈdeɪtəbeɪs ˈræpər klæs/",
    "nghia": "lớp bọc CSDL: giấu cách truy cập CSDL quan hệ sau một giao diện hướng đối tượng",
    "nhom": "Ánh xạ CSDL",
    "viDu": "What is a database wrapper class?",
@@ -647,6 +656,7 @@
   },
   {
    "chu": "Factory Method pattern",
+   "doc": "/ˈfæktəri ˈmeθəd ˈpætərn/",
    "nghia": "mẫu Factory Method: để lớp con quyết định tạo đối tượng thuộc lớp nào",
    "nhom": "Mẫu thiết kế GoF",
    "viDu": "The Factory Method pattern lets subclasses decide which class to instantiate.",
@@ -654,6 +664,7 @@
   },
   {
    "chu": "Abstract Factory pattern",
+   "doc": "/ˈæbstrækt ˈfæktəri ˈpætərn/",
    "nghia": "mẫu Abstract Factory: tạo cả họ đối tượng liên quan mà không nêu lớp cụ thể",
    "nhom": "Mẫu thiết kế GoF",
    "viDu": "The Abstract Factory pattern creates families of related objects.",

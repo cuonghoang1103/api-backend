@@ -720,6 +720,7 @@
   },
   {
    "chu": "Good morning, we are Team 3",
+   "doc": "/ɡʊd ˈmɔːrnɪŋ wiː ɑːr tiːm θriː/",
    "nghia": "Chào thầy/cô, chúng em là Nhóm 3 (câu mở đầu)",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "Good morning, we are Team 3, and our project is a room rental system.",
@@ -727,6 +728,7 @@
   },
   {
    "chu": "Let me walk you through",
+   "doc": "/let miː wɔːk juː θruː/",
    "nghia": "Để em dẫn thầy/cô đi qua (từng bước)",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "Let me walk you through the main flow of placing an order.",
@@ -734,6 +736,7 @@
   },
   {
    "chu": "As you can see on the screen",
+   "doc": "/əz juː kən siː ɔːn ðə skriːn/",
    "nghia": "Như thầy/cô thấy trên màn hình",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "As you can see on the screen, the order status changes to Paid.",
@@ -741,6 +744,7 @@
   },
   {
    "chu": "This feature was developed by",
+   "doc": "/ðɪs ˈfiːtʃər wʌz dɪˈveləpt baɪ/",
    "nghia": "Chức năng này do … làm",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "This feature was developed by Minh and tested by Lan.",
@@ -748,6 +752,7 @@
   },
   {
    "chu": "Now I will hand over to",
+   "doc": "/naʊ aɪ wɪl hænd ˈoʊvər tuː/",
    "nghia": "Bây giờ em xin chuyển lời cho …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "Now I will hand over to Huy, who will demo the admin page.",
@@ -755,6 +760,7 @@
   },
   {
    "chu": "We have not finished this part yet",
+   "doc": "/wiː hæv nɑːt ˈfɪnəʃt ðɪs pɑːrt jet/",
    "nghia": "Phần này nhóm chưa làm xong",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "We have not finished this part yet, but it is planned for the next sprint.",
@@ -762,6 +768,7 @@
   },
   {
    "chu": "Thank you for your feedback",
+   "doc": "/θæŋk juː fər jʊr ˈfiːdbæk/",
    "nghia": "Cảm ơn thầy/cô đã góp ý",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "Thank you for your feedback, we will update the ERD this week.",
@@ -769,6 +776,7 @@
   },
   {
    "chu": "Could you repeat the question, please",
+   "doc": "/kʊd juː rɪˈpiːt ðə ˈkwestʃn pliːz/",
    "nghia": "Thầy/cô có thể nhắc lại câu hỏi được không ạ",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "Sorry, could you repeat the question, please?",
@@ -776,6 +784,7 @@
   },
   {
    "chu": "That is a good point",
+   "doc": "/ðæt ɪz ə ɡʊd pɔɪnt/",
    "nghia": "Đó là một ý hay (đáp lại góp ý trước khi giải thích)",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "That is a good point, we did not consider that case.",
@@ -783,6 +792,7 @@
   },
   {
    "chu": "To answer your question",
+   "doc": "/tə ˈænsər jʊr ˈkwestʃn/",
    "nghia": "Để trả lời câu hỏi của thầy/cô",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "To answer your question, we store passwords as hashed values.",
@@ -790,6 +800,7 @@
   },
   {
    "chu": "That concludes our presentation",
+   "doc": "/ðæt kənˈkluːdz ˈaʊər ˌpriːzenˈteɪʃn/",
    "nghia": "Phần trình bày của nhóm đến đây là hết",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "That concludes our presentation, thank you for listening.",

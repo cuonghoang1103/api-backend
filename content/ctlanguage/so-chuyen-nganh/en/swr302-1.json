@@ -56,6 +56,7 @@
   },
   {
    "chu": "external interface requirement",
+   "doc": "/ɪkˈstɜːrnl ˈɪntərfeɪs rɪˈkwaɪərmənt/",
    "nghia": "yêu cầu giao diện ngoài: mô tả kết nối giữa phần mềm với người dùng, hệ thống khác hoặc thiết bị phần cứng",
    "nhom": "Loại yêu cầu",
    "viDu": "What are the external interface requirements?",
@@ -159,6 +160,7 @@
   },
   {
    "chu": "vision and scope document",
+   "doc": "/ˈvɪʒn ənd skoʊp ˈdɑːkjumənt/",
    "nghia": "tài liệu tầm nhìn và phạm vi: ghi yêu cầu nghiệp vụ, tầm nhìn sản phẩm và phạm vi dự án",
    "nhom": "Tầm nhìn & phạm vi",
    "viDu": "What is Vision and Scope Document derived from?",
@@ -278,6 +280,7 @@
   },
   {
    "chu": "system of interest",
+   "doc": "/ˈsɪstəm əv ˈɪntrəst/",
    "nghia": "hệ thống đang xét: hệ thống mà dự án đang xây dựng, phân biệt với các hệ thống xung quanh",
    "nhom": "Tầm nhìn & phạm vi",
    "viDu": "An ecosystem map shows all of the systems related to the system of interest that interact with one another and the nature of those interactions.",
@@ -405,6 +408,7 @@
   },
   {
    "chu": "favored user class",
+   "doc": "/ˈfeɪvərd ˈjuːzər klæs/",
    "nghia": "lớp người dùng được ưu tiên: lớp mà sự hài lòng của họ gắn chặt nhất với mục tiêu kinh doanh, được ưu tiên khi có xung đột",
    "nhom": "Vai trò & các bên",
    "viDu": "To resolve a requirement disagreement between user classes, the favored user class gets preference.",
@@ -492,6 +496,7 @@
   },
   {
    "chu": "bill of rights",
+   "doc": "/bɪl əv raɪts/",
    "nghia": "bản quyền lợi (Requirements Bill of Rights): danh sách quyền của khách hàng phần mềm khi làm việc về yêu cầu",
    "nhom": "Vai trò & các bên",
    "viDu": "The Requirements Bill of Rights for software customers includes all of the following, EXCEPT:",
@@ -499,6 +504,7 @@
   },
   {
    "chu": "bill of responsibilities",
+   "doc": "/bɪl əv rɪˌspɑːnsəˈbɪlətiz/",
    "nghia": "bản trách nhiệm (Requirements Bill of Responsibilities): danh sách trách nhiệm của khách hàng phần mềm về yêu cầu",
    "nhom": "Vai trò & các bên",
    "viDu": "The Requirements Bill of Responsibilities for software customers includes all of the following, EXCEPT:",
@@ -754,6 +760,7 @@
   },
   {
    "chu": "Chemical Tracking System",
+   "doc": "/ˈkeməkl ˈtrækɪŋ ˈsɪstəm/",
    "nghia": "Hệ thống theo dõi hoá chất (CTS): ví dụ xuyên suốt giáo trình Wiegers, đề thi hay lấy làm tình huống",
    "nhom": "Từ học thuật trong đề",
    "viDu": "Consider the use case diagram for the Chemical Tracking System. How does the \"extend\" relationship between \"Request a Chemical\" and \"Search Vendor Catalogs\" affect the system's functionality?",

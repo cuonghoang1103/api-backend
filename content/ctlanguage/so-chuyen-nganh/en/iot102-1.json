@@ -8,6 +8,7 @@
  "tu": [
   {
    "chu": "Internet of Things",
+   "doc": "/ˈɪntərnet əv θɪŋz/",
    "nghia": "Internet vạn vật (IoT) – mạng các đồ vật gắn cảm biến, phần mềm, tự kết nối và trao đổi dữ liệu qua Internet",
    "nhom": "Khái niệm & đặc điểm",
    "viDu": "What are the three dominant technological forces which are accelerating the Internet of Things?",
@@ -183,6 +184,7 @@
   },
   {
    "chu": "near field communication",
+   "doc": "/nɪr fiːld kəˌmjuːnɪˈkeɪʃn/",
    "nghia": "giao tiếp trường gần (NFC) – trao đổi dữ liệu khi hai thiết bị cách nhau vài centimet",
    "nhom": "Kết nối & giao thức",
    "viDu": "Near field communication (NFC) is used for contactless payment with a phone.",
@@ -190,6 +192,7 @@
   },
   {
    "chu": "radio frequency identification",
+   "doc": "/ˈreɪdioʊ ˈfriːkwənsi aɪˌdentɪfɪˈkeɪʃn/",
    "nghia": "nhận dạng qua sóng vô tuyến (RFID) – đọc thẻ gắn trên đồ vật từ xa không cần tiếp xúc",
    "nhom": "Kết nối & giao thức",
    "viDu": "In a typical three-layer IoT architecture, which layer includes sensors, actuators, and RFID tags?",
@@ -213,6 +216,7 @@
   },
   {
    "chu": "Message Queuing Telemetry Transport",
+   "doc": "/ˈmesɪdʒ ˈkjuːɪŋ təˈlemətri ˈtrænspɔːrt/",
    "nghia": "MQTT – giao thức nhắn tin nhẹ kiểu xuất bản/đăng ký, hợp với thiết bị yếu và mạng chập chờn",
    "nhom": "Kết nối & giao thức",
    "viDu": "What is MQTT primarily used for?",
@@ -220,6 +224,7 @@
   },
   {
    "chu": "Constrained Application Protocol",
+   "doc": "/kənˈstreɪnd ˌæpləˈkeɪʃn ˈproʊtəkɔːl/",
    "nghia": "CoAP – giao thức kiểu web gọn nhẹ chạy trên UDP cho thiết bị hạn chế tài nguyên",
    "nhom": "Kết nối & giao thức",
    "viDu": "The Constrained Application Protocol (CoAP) runs over UDP on small devices.",
@@ -283,6 +288,7 @@
   },
   {
    "chu": "wireless sensor network",
+   "doc": "/ˈwaɪərləs ˈsensər ˈnetwɜːrk/",
    "nghia": "mạng cảm biến không dây (WSN) – nhiều nút cảm biến nhỏ nối không dây, cùng thu thập và chuyển dữ liệu về",
    "nhom": "Kết nối & giao thức",
    "viDu": "A wireless sensor network consists of many small nodes that collect and forward data.",
@@ -298,6 +304,7 @@
   },
   {
    "chu": "low-power wide-area network",
+   "doc": "/loʊ ˈpaʊər waɪd ˈeriə ˈnetwɜːrk/",
    "nghia": "mạng diện rộng công suất thấp (LPWAN) – truyền rất xa, tốn rất ít điện, tốc độ thấp (LoRaWAN, Sigfox, NB-IoT)",
    "nhom": "Kết nối & giao thức",
    "viDu": "In the context of IoT and networking, what does the abbreviation LPWAN stand for?",
@@ -313,6 +320,7 @@
   },
   {
    "chu": "IPv6 over Low-Power Wireless Personal Area Networks",
+   "doc": "/ˌaɪ piː ˈviː sɪks ˈoʊvər loʊ ˈpaʊər ˈwaɪərləs ˈpɜːrsənəl ˈeriə ˈnetwɜːrks/",
    "nghia": "6LoWPAN – cho thiết bị IoT công suất thấp (IEEE 802.15.4) gửi gói IPv6 đã nén phần đầu",
    "nhom": "Kết nối & giao thức",
    "viDu": "6LoWPAN lets tiny low-power sensors send IPv6 packets.",

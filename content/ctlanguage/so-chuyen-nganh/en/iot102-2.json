@@ -168,6 +168,7 @@
   },
   {
    "chu": "pulse width modulation",
+   "doc": "/pʌls wɪdθ ˌmɑːdʒəˈleɪʃn/",
    "nghia": "điều chế độ rộng xung (PWM) – bật/tắt thật nhanh để giả lập mức điện áp trung gian; dùng chỉnh độ sáng LED, tốc độ động cơ",
    "nhom": "Chân & tín hiệu",
    "viDu": "Which of the following digital pins on Arduino Uno support PWM output by default?",
@@ -343,6 +344,7 @@
   },
   {
    "chu": "liquid crystal display",
+   "doc": "/ˈlɪkwəd ˈkrɪstl dɪˈspleɪ/",
    "nghia": "màn hình tinh thể lỏng (LCD)",
    "nhom": "Linh kiện điện tử",
    "viDu": "When using the LCD 1602 display with an Arduino, what is the purpose of wiring a 10k ohm potentiometer to the VO pin of the LCD?",
@@ -678,6 +680,7 @@
   },
   {
    "chu": "universal asynchronous receiver-transmitter",
+   "doc": "/ˌjuːnəˈvɜːrsl eɪˈsɪŋkrənəs rɪˈsiːvər trænzˈmɪtər/",
    "nghia": "UART – mạch truyền nối tiếp không đồng bộ qua hai chân TX (phát) và RX (thu)",
    "nhom": "Giao tiếp nối tiếp",
    "viDu": "Is it possible to have multiple software serial ports (UART) with speeds up to 115200 bps?",
@@ -693,6 +696,7 @@
   },
   {
    "chu": "Serial Peripheral Interface",
+   "doc": "/ˈsɪriəl pəˈrɪfərəl ˈɪntərfeɪs/",
    "nghia": "SPI – bus nối tiếp đồng bộ tốc độ cao, bốn dây (MOSI, MISO, SCK, SS)",
    "nhom": "Giao tiếp nối tiếp",
    "viDu": "SPI uses four lines: MOSI, MISO, SCK and SS.",

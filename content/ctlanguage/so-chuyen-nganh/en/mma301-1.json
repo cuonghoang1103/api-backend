@@ -472,6 +472,7 @@
   },
   {
    "chu": "display a list",
+   "doc": "/dɪˈspleɪ ə lɪst/",
    "nghia": "hiển thị một danh sách",
    "nhom": "Từ trong đề PE",
    "viDu": "You need to display a large list of items in your app while maintaining solid performance. Which components could you use to accomplish this?",

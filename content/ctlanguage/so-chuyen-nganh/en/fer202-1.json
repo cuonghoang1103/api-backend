@@ -280,6 +280,7 @@
   },
   {
    "chu": "lifting state up",
+   "doc": "/ˈlɪftɪŋ steɪt ʌp/",
    "nghia": "nâng state lên: chuyển state lên component cha chung để nhiều component con cùng dùng",
    "nhom": "State và hook",
    "viDu": "Lifting state up lets two child components share the same data.",
@@ -391,6 +392,7 @@
   },
   {
    "chu": "single source of truth",
+   "doc": "/ˈsɪŋɡl sɔːrs əv truːθ/",
    "nghia": "một nguồn sự thật duy nhất: mọi state nằm ở một chỗ (nguyên tắc của Redux)",
    "nhom": "Context và Redux",
    "viDu": "In Redux, the store is the single source of truth for the application state.",
@@ -398,6 +400,7 @@
   },
   {
    "chu": "unidirectional data flow",
+   "doc": "/ˌjuːnədəˈrekʃənəl ˈdeɪtə floʊ/",
    "nghia": "luồng dữ liệu một chiều: dữ liệu chỉ đi từ cha xuống con qua props",
    "nhom": "Context và Redux",
    "viDu": "Flux enforces unidirectional data flow, while MVC allows bidirectional data flow.",
@@ -533,6 +536,7 @@
   },
   {
    "chu": "JavaScript Object Notation",
+   "doc": "/ˈdʒɑːvəskrɪpt ˈɑːbdʒekt noʊˈteɪʃn/",
    "nghia": "JSON: định dạng văn bản để trao đổi dữ liệu, gồm các cặp khoá – giá trị",
    "nhom": "Gọi API và bất đồng bộ",
    "viDu": "After making a successful fetch request, how would you retrieve the JSON data from the response object?",
@@ -780,6 +784,7 @@
   },
   {
    "chu": "populate the form",
+   "doc": "/ˈpɑːpjuleɪt ðə fɔːrm/",
    "nghia": "đổ sẵn dữ liệu vào form (vd khi mở màn hình sửa)",
    "nhom": "Giao diện và từ trong đề PE",
    "viDu": "When the user clicks Edit, populate the form with the selected item.",
@@ -795,6 +800,7 @@
   },
   {
    "chu": "as shown in the figure",
+   "doc": "/əz ʃoʊn ɪn ðə ˈfɪɡjər/",
    "nghia": "như trong hình: đề PE yêu cầu làm giao diện giống hình minh hoạ",
    "nhom": "Giao diện và từ trong đề PE",
    "viDu": "Create the Home page as shown in the figure.",
@@ -857,6 +863,7 @@
   },
   {
    "chu": "static site generation",
+   "doc": "/ˈstætɪk saɪt ˌdʒenəˈreɪʃn/",
    "nghia": "sinh trang tĩnh (SSG): dựng sẵn HTML lúc build, phục vụ rất nhanh (Next.js)",
    "nhom": "Bổ sung",
    "viDu": "Next.js supports both server-side rendering and static site generation.",

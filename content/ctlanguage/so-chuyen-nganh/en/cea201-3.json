@@ -176,6 +176,7 @@
   },
   {
    "chu": "register indirect addressing",
+   "doc": "/ˈredʒɪstər ˌɪndəˈrekt əˈdresɪŋ/",
    "nghia": "định địa chỉ gián tiếp qua thanh ghi – thanh ghi chứa địa chỉ của toán hạng (EA = (R))",
    "nhom": "Định địa chỉ",
    "viDu": "The effective address of Register indirect addressing mode is ______.",
@@ -343,6 +344,7 @@
   },
   {
    "chu": "most significant bit",
+   "doc": "/moʊst sɪɡˈnɪfɪkənt bɪt/",
    "nghia": "bit có trọng số lớn nhất (MSB) – bit trái nhất",
    "nhom": "Số học máy tính",
    "viDu": "In sign-magnitude representation, the most significant bit is the sign bit.",
@@ -462,6 +464,7 @@
   },
   {
    "chu": "sum of products",
+   "doc": "/sʌm əv ˈprɑːdʌkts/",
    "nghia": "tổng các tích (SOP) – dạng biểu thức Boole: các tích AND được OR với nhau",
    "nhom": "Logic số",
    "viDu": "F = AB + A'C is written in sum of products form.",
@@ -637,6 +640,7 @@
   },
   {
    "chu": "reduced instruction set computer",
+   "doc": "/rɪˈduːst ɪnˈstrʌkʃn set kəmˈpjuːtər/",
    "nghia": "RISC – ít lệnh, lệnh đơn giản, dài cố định, chủ yếu thao tác trên thanh ghi",
    "nhom": "RISC & CISC",
    "viDu": "Which of the following describes a RISC (Reduced Instruction Set Computer) architecture?",
@@ -644,6 +648,7 @@
   },
   {
    "chu": "complex instruction set computer",
+   "doc": "/ˈkɑːmpleks ɪnˈstrʌkʃn set kəmˈpjuːtər/",
    "nghia": "CISC – nhiều lệnh phức tạp, độ dài lệnh thay đổi, nhiều kiểu định địa chỉ",
    "nhom": "RISC & CISC",
    "viDu": "Which statement is incorrect about RISC and CISC architecture?",
@@ -715,6 +720,7 @@
   },
   {
    "chu": "nonuniform memory access",
+   "doc": "/nɑːˈnjuːnəfɔːrm ˈmeməri ˈækses/",
    "nghia": "NUMA – thời gian truy cập bộ nhớ khác nhau tuỳ vùng nhớ nằm gần hay xa bộ xử lý",
    "nhom": "Đa xử lý & đa nhân",
    "viDu": "What is one advantage of Nonuniform Memory Access (NUMA) over Uniform Memory Access (UMA)?",
@@ -722,6 +728,7 @@
   },
   {
    "chu": "uniform memory access",
+   "doc": "/ˈjuːnɪfɔːrm ˈmeməri ˈækses/",
    "nghia": "UMA – mọi bộ xử lý truy cập mọi vùng nhớ với thời gian như nhau",
    "nhom": "Đa xử lý & đa nhân",
    "viDu": "In a UMA system, every processor takes the same time to access any memory location.",
@@ -729,6 +736,7 @@
   },
   {
    "chu": "single instruction multiple data",
+   "doc": "/ˈsɪŋɡl ɪnˈstrʌkʃn ˈmʌltɪpl ˈdeɪtə/",
    "nghia": "SIMD – một lệnh thực hiện đồng thời trên nhiều dữ liệu (xử lý vector)",
    "nhom": "Đa xử lý & đa nhân",
    "viDu": "A vector processor is an example of a single instruction multiple data (SIMD) machine.",
@@ -736,6 +744,7 @@
   },
   {
    "chu": "multiple instruction multiple data",
+   "doc": "/ˈmʌltɪpl ɪnˈstrʌkʃn ˈmʌltɪpl ˈdeɪtə/",
    "nghia": "MIMD – nhiều bộ xử lý chạy các lệnh khác nhau trên các dữ liệu khác nhau",
    "nhom": "Đa xử lý & đa nhân",
    "viDu": "SMPs and clusters belong to the multiple instruction multiple data (MIMD) category.",
@@ -822,6 +831,7 @@
   },
   {
    "chu": "application binary interface",
+   "doc": "/ˌæpləˈkeɪʃn ˈbaɪnəri ˈɪntərfeɪs/",
    "nghia": "ABI – quy ước ở mức mã máy giữa chương trình và hệ điều hành/phần cứng",
    "nhom": "Hỗ trợ hệ điều hành",
    "viDu": "The ABI defines the system call interface to the operating system and the hardware resources and services available in a system through the user instruction set architecture.",
@@ -829,6 +839,7 @@
   },
   {
    "chu": "instruction set architecture",
+   "doc": "/ɪnˈstrʌkʃn set ˈɑːrkɪtektʃər/",
    "nghia": "ISA – ranh giới phần cứng–phần mềm: tập lệnh máy mà phần mềm được dùng",
    "nhom": "Hỗ trợ hệ điều hành",
    "viDu": "What is a common advantage of a larger instruction set architecture (ISA)?",

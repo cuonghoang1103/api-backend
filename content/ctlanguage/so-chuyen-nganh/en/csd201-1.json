@@ -8,6 +8,7 @@
  "tu": [
   {
    "chu": "singly linked list",
+   "doc": "/ˈsɪŋɡli lɪŋkt lɪst/",
    "nghia": "danh sách liên kết đơn – mỗi nút chỉ giữ liên kết tới nút kế sau, chỉ đi được một chiều",
    "nhom": "Danh sách liên kết",
    "viDu": "Suppose we are considering a singly linked list and p is some node in the list which has a successor.",
@@ -15,6 +16,7 @@
   },
   {
    "chu": "doubly linked list",
+   "doc": "/ˈdʌbli lɪŋkt lɪst/",
    "nghia": "danh sách liên kết đôi – mỗi nút giữ liên kết tới cả nút trước lẫn nút sau",
    "nhom": "Danh sách liên kết",
    "viDu": "Select the most correct statement. The complexity of counting the number of items in a doubly linked list is",
@@ -22,6 +24,7 @@
   },
   {
    "chu": "circular linked list",
+   "doc": "/ˈsɜːrkjulər lɪŋkt lɪst/",
    "nghia": "danh sách liên kết vòng – nút cuối nối ngược về nút đầu",
    "nhom": "Danh sách liên kết",
    "viDu": "Specify the statement that is most correct about a circular linked list.",
@@ -117,6 +120,7 @@
   },
   {
    "chu": "linear data structure",
+   "doc": "/ˈlɪniər ˈdeɪtə ˈstrʌktʃər/",
    "nghia": "cấu trúc dữ liệu tuyến tính – các phần tử xếp thành một dãy (mảng, danh sách, ngăn xếp, hàng đợi)",
    "nhom": "Danh sách liên kết",
    "viDu": "Which of the following data structures is a linear data structure?",
@@ -132,6 +136,7 @@
   },
   {
    "chu": "add to the tail",
+   "doc": "/æd tə ðə teɪl/",
    "nghia": "thêm vào cuối danh sách (addLast); ngược lại là add to the head = thêm vào đầu",
    "nhom": "Danh sách liên kết",
    "viDu": "addLast(x): create a new node with value x and add it to the tail of the list.",
@@ -139,6 +144,7 @@
   },
   {
    "chu": "linked list of integers",
+   "doc": "/lɪŋkt lɪst əv ˈɪntɪdʒərz/",
    "nghia": "danh sách liên kết chứa các số nguyên",
    "nhom": "Danh sách liên kết",
    "viDu": "Suppose a singly linked list of integers is given below.",
@@ -146,6 +152,7 @@
   },
   {
    "chu": "node with value",
+   "doc": "/noʊd wɪð ˈvæljuː/",
    "nghia": "nút có giá trị (bằng một số nào đó)",
    "nhom": "Danh sách liên kết",
    "viDu": "What is the breadth first traversal of the tree after inserting a node with value 22?",
@@ -185,6 +192,7 @@
   },
   {
    "chu": "top of the stack",
+   "doc": "/tɑːp əv ðə stæk/",
    "nghia": "đỉnh ngăn xếp – nơi thêm vào (push) và lấy ra (pop)",
    "nhom": "Ngăn xếp & hàng đợi",
    "viDu": "The operation for removing and returning the top element of the stack is traditionally called:",
@@ -256,6 +264,7 @@
   },
   {
    "chu": "series of operations",
+   "doc": "/ˈsɪriz əv ˌɑːpəˈreɪʃnz/",
    "nghia": "dãy thao tác – chuỗi các lệnh push/pop, enqueue/dequeue làm lần lượt",
    "nhom": "Ngăn xếp & hàng đợi",
    "viDu": "When the series of stack operations below is performed on an empty stack, which data is read out by the last READ operation?",
@@ -407,6 +416,7 @@
   },
   {
    "chu": "time complexity of an operation",
+   "doc": "/taɪm kəmˈpleksəti əv ən ˌɑːpəˈreɪʃn/",
    "nghia": "độ phức tạp thời gian của một thao tác (chèn, xoá, tìm) – đề hay hỏi so sánh giữa mảng và danh sách liên kết",
    "nhom": "Đệ quy & độ phức tạp",
    "viDu": "With respect to complexity of each operation on array and singly linked list, which operation is regarded as the same?",
@@ -614,6 +624,7 @@
   },
   {
    "chu": "complete the body",
+   "doc": "/kəmˈpliːt ðə ˈbɑːdi/",
    "nghia": "viết nốt phần thân (của phương thức đề cho sẵn tên)",
    "nhom": "Đọc đề PE",
    "viDu": "Method to complete: the body of f3(), right after the given traversal call.",
@@ -621,6 +632,7 @@
   },
   {
    "chu": "written to the screen",
+   "doc": "/ˈrɪtn tə ðə skriːn/",
    "nghia": "được in ra màn hình",
    "nhom": "Đọc đề PE",
    "viDu": "What is written to the screen for the input \"Good**Mor*ni**ng*Sir\"?",

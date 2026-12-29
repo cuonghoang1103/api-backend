@@ -38,6 +38,7 @@
   },
   {
    "chu": "stored program concept",
+   "doc": "/stɔːrd ˈproʊɡræm ˈkɑːnsept/",
    "nghia": "khái niệm chương trình lưu trữ: chương trình cũng được cất trong bộ nhớ như dữ liệu",
    "nhom": "Mô hình máy tính",
    "viDu": "What does the stored-program concept say? → Programs and data are both kept in memory.",
@@ -77,6 +78,7 @@
   },
   {
    "chu": "positional number system",
+   "doc": "/pəˈzɪʃənəl ˈnʌmbər ˈsɪstəm/",
    "nghia": "hệ đếm theo vị trí: giá trị chữ số phụ thuộc vị trí của nó (nhị phân, bát phân, thập phân, thập lục phân)",
    "nhom": "Hệ đếm",
    "viDu": "In a positional number system with base b, we can always find the number of digits of an integer. So how many digits can we find in the decimal number 234 in decimal?",
@@ -395,6 +397,7 @@
   },
   {
    "chu": "Extended Binary Coded Decimal Interchange Code",
+   "doc": "/ɪkˈstendɪd ˈbaɪnəri ˈkoʊdɪd ˈdesɪml ˈɪntərtʃeɪndʒ koʊd/",
    "nghia": "EBCDIC: bảng mã ký tự 8 bit của IBM, dùng trên máy tính lớn (mainframe) — khác ASCII",
    "nhom": "Biểu diễn dữ liệu",
    "viDu": "Which type of computers use the 8-bit code called EBCDIC? → Mainframe computers",
@@ -466,6 +469,7 @@
   },
   {
    "chu": "programmable read-only memory",
+   "doc": "/proʊˈɡræməbl ˈriːdoʊnli ˈmeməri/",
    "nghia": "PROM: ROM cho người dùng ghi một lần bằng thiết bị riêng",
    "nhom": "Tổ chức máy tính",
    "viDu": "PROM can be programmed once by the user with a special device, but it cannot be erased.",
@@ -473,6 +477,7 @@
   },
   {
    "chu": "erasable programmable read-only memory",
+   "doc": "/ɪˈreɪsəbl proʊˈɡræməbl ˈriːdoʊnli ˈmeməri/",
    "nghia": "EPROM: ROM xoá được bằng tia cực tím rồi ghi lại",
    "nhom": "Tổ chức máy tính",
    "viDu": "EPROM can be programmed by the user, but can also be erased with a special device that applies ultraviolet light.",
@@ -568,6 +573,7 @@
   },
   {
    "chu": "electrically erasable programmable read-only memory",
+   "doc": "/ɪˈlektrəkli ɪˈreɪsəbl proʊˈɡræməbl ˈriːdoʊnli ˈmeməri/",
    "nghia": "EEPROM: ROM xoá được bằng xung điện, không cần tháo khỏi máy",
    "nhom": "Tổ chức máy tính",
    "viDu": "EEPROM can be programmed and erased using electronic impulses but can remain in a computer during erasure.",

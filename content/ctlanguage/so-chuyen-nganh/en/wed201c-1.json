@@ -8,6 +8,7 @@
  "tu": [
   {
    "chu": "World Wide Web Consortium",
+   "doc": "/wɜːrld waɪd web kənˈsɔːrtiəm/",
    "nghia": "Tổ chức W3C: nơi ban hành các chuẩn web như HTML, CSS",
    "nhom": "Web hoạt động thế nào",
    "viDu": "W3C stands for World Wide Web Consortium.",
@@ -15,6 +16,7 @@
   },
   {
    "chu": "Hypertext Markup Language",
+   "doc": "/ˈhaɪpərtekst ˈmɑːrkʌp ˈlæŋɡwɪdʒ/",
    "nghia": "ngôn ngữ đánh dấu siêu văn bản (HTML): dùng thẻ để mô tả cấu trúc, nội dung trang web",
    "nhom": "Web hoạt động thế nào",
    "viDu": "What does HTML stand for?",
@@ -22,6 +24,7 @@
   },
   {
    "chu": "Cascading Style Sheets",
+   "doc": "/kæˈskeɪdɪŋ staɪl ʃiːts/",
    "nghia": "bảng định kiểu xếp tầng (CSS): ngôn ngữ quy định màu, cỡ chữ, bố cục của trang",
    "nhom": "Web hoạt động thế nào",
    "viDu": "CSS stands for Cascading Style Sheets.",
@@ -29,6 +32,7 @@
   },
   {
    "chu": "Uniform Resource Locator",
+   "doc": "/ˈjuːnɪfɔːrm ˈriːsɔːrs ˈloʊkeɪtər/",
    "nghia": "địa chỉ định vị tài nguyên (URL): địa chỉ đầy đủ của một trang / tệp trên web",
    "nhom": "Web hoạt động thế nào",
    "viDu": "Which attribute specifies the URL where the form data will be submitted and processed?",
@@ -36,6 +40,7 @@
   },
   {
    "chu": "Hypertext Transfer Protocol",
+   "doc": "/ˈhaɪpərtekst ˈtrænsfɜːr ˈproʊtəkɔːl/",
    "nghia": "giao thức truyền siêu văn bản (HTTP): quy tắc trình duyệt và máy chủ web trao đổi với nhau",
    "nhom": "Web hoạt động thế nào",
    "viDu": "What does HTTP stand for?",
@@ -467,6 +472,7 @@
   },
   {
    "chu": "external style sheet",
+   "doc": "/ɪkˈstɜːrnl staɪl ʃiːt/",
    "nghia": "bảng định kiểu ngoài: tệp .css riêng, nối vào trang bằng thẻ link",
    "nhom": "Bộ chọn và quy tắc CSS",
    "viDu": "What is the correct HTML for referring to an external style sheet named ex_style.css ?",
@@ -474,6 +480,7 @@
   },
   {
    "chu": "internal style sheet",
+   "doc": "/ɪnˈtɜːrnəl staɪl ʃiːt/",
    "nghia": "bảng định kiểu trong: CSS viết trong thẻ style ở phần head của trang",
    "nhom": "Bộ chọn và quy tắc CSS",
    "viDu": "Which HTML tag is used to define an internal style sheet?",

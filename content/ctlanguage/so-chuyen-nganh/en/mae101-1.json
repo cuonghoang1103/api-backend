@@ -24,6 +24,7 @@
   },
   {
    "chu": "find all values of",
+   "doc": "/faɪnd ɔːl ˈvæljuːz əv/",
    "nghia": "tìm tất cả các giá trị của (tham số, ẩn) thoả điều kiện đề cho",
    "nhom": "Động từ lệnh trong đề",
    "viDu": "Find all values of m such that the following matrix is invertible A=[1 2 1; 2 3 m; 3 2 -1][1 1 1; 2 3 2; 5 7 5].",
@@ -103,6 +104,7 @@
   },
   {
    "chu": "neither ... nor",
+   "doc": "/ˈniːðər nɔːr/",
    "nghia": "không ... cũng không ... (cả hai đều sai/đều không)",
    "nhom": "Cụm từ nối trong đề",
    "viDu": "How many positive integers not exceeding 2016 are divisible by neither 7 nor 9?",
@@ -166,6 +168,7 @@
   },
   {
    "chu": "as small as possible",
+   "doc": "/əz smɔːl əz ˈpɑːsəbl/",
    "nghia": "nhỏ nhất có thể (as large as possible = lớn nhất có thể)",
    "nhom": "Cụm từ nối trong đề",
    "viDu": "Find a positive number such that the sum of the number and four times its reciprocal is as small as possible.",
@@ -213,6 +216,7 @@
   },
   {
    "chu": "by how much",
+   "doc": "/baɪ haʊ mʌtʃ/",
    "nghia": "(tăng, giảm, thay đổi) một lượng bao nhiêu",
    "nhom": "Cụm từ nối trong đề",
    "viDu": "A population of cattle is increasing at a rate of f'(t) = 100+20t in year t. By how much does the population increase between the 2nd and the 5th years?",
@@ -556,6 +560,7 @@
   },
   {
    "chu": "to the power of",
+   "doc": "/tə ðə ˈpaʊər əv/",
    "nghia": "mũ, luỹ thừa bậc (x^n = x to the power of n, hoặc x to the n)",
    "nhom": "Đọc ký hiệu bằng tiếng Anh",
    "viDu": "2^10 is read: two to the power of ten.",
@@ -587,6 +592,7 @@
   },
   {
    "chu": "less than or equal to",
+   "doc": "/les ðən ɔːr ˈiːkwəl tuː/",
    "nghia": "nhỏ hơn hoặc bằng (≤); less than = nhỏ hơn (<)",
    "nhom": "Đọc ký hiệu bằng tiếng Anh",
    "viDu": "x ≤ 3 is read: x is less than or equal to three.",
@@ -594,6 +600,7 @@
   },
   {
    "chu": "greater than or equal to",
+   "doc": "/ˈɡreɪtər ðən ɔːr ˈiːkwəl tuː/",
    "nghia": "lớn hơn hoặc bằng (≥); greater than = lớn hơn (>)",
    "nhom": "Đọc ký hiệu bằng tiếng Anh",
    "viDu": "x ≥ 0 is read: x is greater than or equal to zero.",
@@ -601,6 +608,7 @@
   },
   {
    "chu": "not equal to",
+   "doc": "/nɑːt ˈiːkwəl tuː/",
    "nghia": "khác, không bằng (≠)",
    "nhom": "Đọc ký hiệu bằng tiếng Anh",
    "viDu": "x ≠ 2 is read: x is not equal to two.",
@@ -608,6 +616,7 @@
   },
   {
    "chu": "f of x",
+   "doc": "/ef əv eks/",
    "nghia": "f của x, tức f(x) — giá trị của hàm f tại x",
    "nhom": "Đọc ký hiệu bằng tiếng Anh",
    "viDu": "f(x) = 2x is read: f of x equals two x.",

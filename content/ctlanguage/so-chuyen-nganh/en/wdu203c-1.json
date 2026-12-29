@@ -8,6 +8,7 @@
  "tu": [
   {
    "chu": "user experience design",
+   "doc": "/ˈjuːzər ɪkˈspɪriəns dɪˈzaɪn/",
    "nghia": "thiết kế trải nghiệm người dùng (UX design): thiết kế để sản phẩm hữu ích, dễ dùng và dễ chịu",
    "nhom": "Nghiên cứu người dùng",
    "viDu": "User experience design aims to make a product useful, usable and enjoyable.",
@@ -23,6 +24,7 @@
   },
   {
    "chu": "user needs assessment",
+   "doc": "/ˈjuːzər niːdz əˈsesmənt/",
    "nghia": "đánh giá nhu cầu người dùng: tìm hiểu người dùng là ai, đang làm việc gì, bằng cách nào và gặp khó ở đâu",
    "nhom": "Nghiên cứu người dùng",
    "viDu": "At what point in a product or service's life-cycle should one conduct a user needs assessment?",
@@ -342,6 +344,7 @@
   },
   {
    "chu": "social exchange theory",
+   "doc": "/ˈsoʊʃl ɪksˈtʃeɪndʒ ˈθɪri/",
    "nghia": "thuyết trao đổi xã hội: người ta tham gia khi tin rằng lợi ích lớn hơn chi phí; dựa trên lòng tin",
    "nhom": "Khảo sát",
    "viDu": "Which of the following is the MOST TRUE about social exchange theory?",
@@ -477,6 +480,7 @@
   },
   {
    "chu": "qualitative data analysis",
+   "doc": "/ˈkwɑːləteɪtɪv ˈdeɪtə əˈnæləsɪs/",
    "nghia": "phân tích dữ liệu định tính: gom nhóm ghi chép để tìm mẫu hình và ý nghĩa",
    "nhom": "Phân tích & lên ý tưởng",
    "viDu": "Which of the following are techniques that might be used in qualitative data analysis?",
@@ -564,6 +568,7 @@
   },
   {
    "chu": "customer journey map",
+   "doc": "/ˈkʌstəmər ˈdʒɜːrni mæp/",
    "nghia": "bản đồ hành trình khách hàng: vẽ các bước người dùng đi qua khi dùng dịch vụ, kèm cảm xúc và điểm khó ở từng bước",
    "nhom": "Phân tích & lên ý tưởng",
    "viDu": "Personas, scenarios and customer journey maps are deliverables typically used to tell user stories.",
@@ -659,6 +664,7 @@
   },
   {
    "chu": "remote moderated testing",
+   "doc": "/rɪˈmoʊt ˈmɑːdəreɪtɪd ˈtestɪŋ/",
    "nghia": "kiểm thử từ xa có người điều phối: người điều phối và người dùng gặp nhau qua mạng",
    "nhom": "Kiểm thử người dùng",
    "viDu": "What preparations should you make ahead of both remote moderated as well as unmoderated testing?",
@@ -778,6 +784,7 @@
   },
   {
    "chu": "System Usability Scale",
+   "doc": "/ˈsɪstəm ˌjuːzəˈbɪləti skeɪl/",
    "nghia": "thang SUS: bảng hỏi 10 câu, quy ra điểm 0–100, đo tính dễ dùng mà người dùng cảm nhận",
    "nhom": "Kiểm thử người dùng",
    "viDu": "What does the System Usability Scale measure?",
@@ -809,6 +816,7 @@
   },
   {
    "chu": "visibility of system status",
+   "doc": "/ˌvɪzəˈbɪləti əv ˈsɪstəm ˈsteɪtəs/",
    "nghia": "hiển thị trạng thái hệ thống: luôn cho người dùng biết chuyện gì đang xảy ra",
    "nhom": "Heuristic",
    "viDu": "A progress bar supports the heuristic of visibility of system status.",
@@ -816,6 +824,7 @@
   },
   {
    "chu": "user control and freedom",
+   "doc": "/ˈjuːzər kənˈtroʊl ənd ˈfriːdəm/",
    "nghia": "quyền kiểm soát và tự do của người dùng: có lối thoát, hoàn tác (undo) được",
    "nhom": "Heuristic",
    "viDu": "Finding 1: No option to delete or modify Time Sheet entries. What heuristic does this violate? → User control and freedom",
@@ -838,6 +847,7 @@
   },
   {
    "chu": "aesthetic and minimalist design",
+   "doc": "/esˈθetɪk ənd ˈmɪnɪməlɪst dɪˈzaɪn/",
    "nghia": "thiết kế đẹp và tối giản: không bày thông tin thừa",
    "nhom": "Heuristic",
    "viDu": "Aesthetic and minimalist design means the screen shows no irrelevant information.",
@@ -853,6 +863,7 @@
   },
   {
    "chu": "match between system and the real world",
+   "doc": "/mætʃ bɪˈtwiːn ˈsɪstəm ənd ðə ˈriːəl wɜːrld/",
    "nghia": "khớp giữa hệ thống và thế giới thực (heuristic 2): dùng từ ngữ, hình ảnh quen thuộc với người dùng, không dùng mã khó hiểu",
    "nhom": "Heuristic",
    "viDu": "Using obscure system codes or non-intuitive imagery violates the heuristic of match between system and the real world.",
@@ -860,6 +871,7 @@
   },
   {
    "chu": "consistency and standards",
+   "doc": "/kənˈsɪstənsi ənd ˈstændərdz/",
    "nghia": "nhất quán và tuân chuẩn (heuristic 4): cùng một thứ thì cùng tên, cùng cách thể hiện; theo quy ước quen thuộc của nền tảng",
    "nhom": "Heuristic",
    "viDu": "Using the same icon for the same action on every screen follows consistency and standards.",
@@ -867,6 +879,7 @@
   },
   {
    "chu": "flexibility and efficiency of use",
+   "doc": "/ˌfleksəˈbɪləti ənd ɪˈfɪʃnsi əv juːs/",
    "nghia": "linh hoạt và hiệu quả khi dùng (heuristic 7): có lối tắt cho người dùng thạo mà vẫn dễ với người mới",
    "nhom": "Heuristic",
    "viDu": "Keyboard shortcuts for expert users support flexibility and efficiency of use.",
@@ -874,6 +887,7 @@
   },
   {
    "chu": "help users recognize, diagnose, and recover from errors",
+   "doc": "/help ˈjuːzərz ˈrekəɡnaɪz ˌdaɪəɡˈnoʊs ənd rɪˈkʌvər frəm ˈerərz/",
    "nghia": "giúp người dùng nhận ra, hiểu và khắc phục lỗi (heuristic 9): thông báo lỗi bằng lời dễ hiểu, nói rõ vấn đề và cách sửa",
    "nhom": "Heuristic",
    "viDu": "A clear error message that explains how to fix the problem helps users recognize, diagnose, and recover from errors.",
@@ -881,6 +895,7 @@
   },
   {
    "chu": "help and documentation",
+   "doc": "/help ənd ˌdɑːkjumenˈteɪʃn/",
    "nghia": "trợ giúp và tài liệu (heuristic 10): có hướng dẫn dễ tìm, tập trung vào tác vụ, liệt kê các bước cụ thể",
    "nhom": "Heuristic",
    "viDu": "Nielsen provides several recommendations for help and documentation.",
@@ -888,6 +903,7 @@
   },
   {
    "chu": "gulf of execution",
+   "doc": "/ɡʌlf əv ˌeksɪˈkjuːʃn/",
    "nghia": "hố ngăn thực thi: khoảng cách giữa điều người dùng muốn làm và cách hệ thống cho phép làm",
    "nhom": "Tâm lý & mô hình",
    "viDu": "Gulf of execution refers to which of the following?",
@@ -895,6 +911,7 @@
   },
   {
    "chu": "gulf of evaluation",
+   "doc": "/ɡʌlf əv ɪˌvæljuˈeɪʃn/",
    "nghia": "hố ngăn đánh giá: khó hiểu hệ thống đang ở trạng thái nào, thao tác vừa rồi có kết quả gì",
    "nhom": "Tâm lý & mô hình",
    "viDu": "Gulf of evaluation refers to which of the following?",

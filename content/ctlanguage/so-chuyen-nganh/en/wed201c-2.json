@@ -40,6 +40,7 @@
   },
   {
    "chu": "call a function",
+   "doc": "/kɔːl ə ˈfʌŋkʃn/",
    "nghia": "gọi hàm: chạy hàm bằng cách viết tên hàm kèm cặp ngoặc đơn",
    "nhom": "JavaScript cơ bản",
    "viDu": "You can call a function without it being defined.",
@@ -143,6 +144,7 @@
   },
   {
    "chu": "Document Object Model",
+   "doc": "/ˈdɑːkjumənt ˈɑːbdʒekt ˈmɑːdl/",
    "nghia": "mô hình đối tượng tài liệu (DOM): trình duyệt biểu diễn trang HTML thành cây đối tượng để JavaScript đọc và sửa",
    "nhom": "DOM và sự kiện",
    "viDu": "JavaScript uses what kind of interface to access the DOM structure?",
@@ -294,6 +296,7 @@
   },
   {
    "chu": "responsive web design",
+   "doc": "/rɪˈspɑːnsɪv web dɪˈzaɪn/",
    "nghia": "thiết kế web đáp ứng: trang tự đổi bố cục cho vừa mọi cỡ màn hình (điện thoại, máy tính bảng, máy bàn)",
    "nhom": "Thiết kế đáp ứng",
    "viDu": "Which layout mode makes it easy to design a flexible responsive layout?",
@@ -581,6 +584,7 @@
   },
   {
    "chu": "search engine optimization",
+   "doc": "/sɜːrtʃ ˈendʒən ˌɑːptəməˈzeɪʃn/",
    "nghia": "tối ưu cho công cụ tìm kiếm (SEO): làm trang dễ được Google tìm và xếp hạng cao",
    "nhom": "Thiết bị và công cụ",
    "viDu": "Using the header and footer tags can improve the search engine optimization for your page.",
@@ -588,6 +592,7 @@
   },
   {
    "chu": "content delivery network",
+   "doc": "/ˈkɑːntent dɪˈlɪvəri ˈnetwɜːrk/",
    "nghia": "mạng phân phối nội dung (CDN): máy chủ đặt khắp nơi giúp tải tệp (vd Bootstrap) nhanh hơn",
    "nhom": "Thiết bị và công cụ",
    "viDu": "Which of the following is a benefit of using the Bootstrap CDN?",
@@ -643,6 +648,7 @@
   },
   {
    "chu": "side by side",
+   "doc": "/saɪd baɪ saɪd/",
    "nghia": "cạnh nhau (theo hàng ngang)",
    "nhom": "Thiết bị và công cụ",
    "viDu": "On wide screens the two columns are displayed side by side.",

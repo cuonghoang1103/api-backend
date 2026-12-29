@@ -223,6 +223,7 @@
   },
   {
    "chu": "universe of discourse",
+   "doc": "/ˈjuːnəvərs əv ˈdɪskɔːrs/",
    "nghia": "tập vũ trụ, miền xác định của biến trong vị từ (còn gọi domain)",
    "nhom": "Vị từ và lượng từ",
    "viDu": "Suppose the universe of discourse consists of all sets.",
@@ -262,6 +263,7 @@
   },
   {
    "chu": "draw a conclusion",
+   "doc": "/drɔː ə kənˈkluːʒn/",
    "nghia": "rút ra kết luận (which conclusion can be drawn = rút ra được kết luận nào)",
    "nhom": "Suy luận và chứng minh",
    "viDu": "Given the premises (1) If it is not raining then the soccer game will be held (2) If the soccer game is held then Nam will buy a ticket (3) Nam did not buy a ticket. Which conclusion can be drawn?",
@@ -269,6 +271,7 @@
   },
   {
    "chu": "rule of inference",
+   "doc": "/ruːl əv ˈɪnfərəns/",
    "nghia": "luật suy diễn (mẫu lập luận hợp lệ)",
    "nhom": "Suy luận và chứng minh",
    "viDu": "What rule of inference is used in this argument? \"David is an awesome friend. David is also a good teacher. Therefore, David is an awesome friend and a good teacher.\"",
@@ -364,6 +367,7 @@
   },
   {
    "chu": "cardinality of a set",
+   "doc": "/ˌkɑːrdɪˈnæləti əv ə set/",
    "nghia": "lực lượng của tập hợp, số phần tử của tập hợp, ký hiệu |A|",
    "nhom": "Tập hợp",
    "viDu": "Which set has the maximal cardinality? (a) P(P(P({a}))) (b) P({a}) ×P({b}) (c) P({a}×{b}) (d) {a, b, c} ×{a, b}",
@@ -387,6 +391,7 @@
   },
   {
    "chu": "union of sets",
+   "doc": "/ˈjuːniən əv sets/",
    "nghia": "hợp của các tập hợp (A ∪ B: phần tử thuộc A hoặc thuộc B)",
    "nhom": "Tập hợp",
    "viDu": "Let U={a,b,c,d,e,f,g,h,i,j}. Given the subsets A={a,c,d,e,i}, B={a,f,g,h,j}. The bit string representing the union of A and B is ___",

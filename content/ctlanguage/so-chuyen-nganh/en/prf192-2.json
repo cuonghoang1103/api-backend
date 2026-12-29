@@ -32,6 +32,7 @@
   },
   {
    "chu": "pass by value",
+   "doc": "/pæs baɪ ˈvæljuː/",
    "nghia": "truyền tham trị – hàm nhận BẢN SAO của đối số, sửa bản sao không ảnh hưởng biến gốc",
    "nhom": "Hàm",
    "viDu": "When an argument is passed by value, the function works on a copy, so the original variable does not change.",
@@ -39,6 +40,7 @@
   },
   {
    "chu": "pass by reference",
+   "doc": "/pæs baɪ ˈrefrəns/",
    "nghia": "truyền tham chiếu – hàm nhận địa chỉ của biến nên sửa được biến gốc",
    "nhom": "Hàm",
    "viDu": "To let a function change a variable of the caller, pass its address: this is pass by reference.",
@@ -302,6 +304,7 @@
   },
   {
    "chu": "dynamic memory allocation",
+   "doc": "/daɪˈnæmɪk ˈmeməri ˌæləˈkeɪʃn/",
    "nghia": "cấp phát bộ nhớ động – xin vùng nhớ lúc chương trình đang chạy (malloc, calloc, realloc)",
    "nhom": "Con trỏ & bộ nhớ động",
    "viDu": "What represents dynamic memory allocation in C? → malloc() and calloc()",
@@ -517,6 +520,7 @@
   },
   {
    "chu": "end of file",
+   "doc": "/end əv faɪl/",
    "nghia": "hết tệp (EOF) – dấu hiệu đã đọc tới cuối tệp",
    "nhom": "Tệp",
    "viDu": "What function in C is used to check if the end of a file has been reached?",

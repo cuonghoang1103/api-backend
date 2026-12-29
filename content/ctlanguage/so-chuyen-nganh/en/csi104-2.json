@@ -8,6 +8,7 @@
  "tu": [
   {
    "chu": "TCP/IP protocol suite",
+   "doc": "/ˌtiː siː ˈpiː ˌaɪ ˈpiː ˈproʊtəkɔːl swiːt/",
    "nghia": "bộ giao thức TCP/IP: 5 tầng (ứng dụng, giao vận, mạng, liên kết dữ liệu, vật lý) dùng trên Internet",
    "nhom": "Mạng & Internet",
    "viDu": "Which layer of the TCP/IP suite delivers data from one running program to another, using port numbers?",
@@ -39,6 +40,7 @@
   },
   {
    "chu": "World Wide Web",
+   "doc": "/wɜːrld waɪd web/",
    "nghia": "mạng toàn cầu (WWW): kho trang web liên kết nhau trên Internet",
    "nhom": "Mạng & Internet",
    "viDu": "HTTP is a protocol for accessing and transferring documents on the WWW.",
@@ -54,6 +56,7 @@
   },
   {
    "chu": "Internet Protocol version 4",
+   "doc": "/ˈɪntərnet ˈproʊtəkɔːl ˈvɜːrʒn fɔːr/",
    "nghia": "IPv4: giao thức Internet phiên bản 4; địa chỉ IPv4 dài 32 bit, viết dạng thập phân có chấm (vd 172.16.254.1)",
    "nhom": "Mạng & Internet",
    "viDu": "An IPv4 address is a 32-bit address that uniquely and universally defines the connection of a host or a router to the Internet.",
@@ -405,6 +408,7 @@
   },
   {
    "chu": "basis path testing",
+   "doc": "/ˈbeɪsɪs pæθ ˈtestɪŋ/",
    "nghia": "kiểm thử đường cơ sở: mọi câu lệnh được chạy ít nhất một lần",
    "nhom": "Kỹ nghệ phần mềm",
    "viDu": "Basis path testing is a method in which each statement in the software is executed at least once.",

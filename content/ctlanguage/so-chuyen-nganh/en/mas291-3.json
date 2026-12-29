@@ -80,6 +80,7 @@
   },
   {
    "chu": "reject the null hypothesis",
+   "doc": "/rɪˈdʒekt ðə nʌl haɪˈpɑːθəsɪs/",
    "nghia": "bác bỏ giả thuyết không H0",
    "nhom": "Giả thuyết và kiểm định",
    "viDu": "At a significance level of 0.05, can we reject the null hypothesis that the mean penguin weight does not differ from last year?",
@@ -119,6 +120,7 @@
   },
   {
    "chu": "power of a test",
+   "doc": "/ˈpaʊər əv ə test/",
    "nghia": "lực lượng của kiểm định, bằng 1 - β (xác suất bác bỏ đúng một H0 sai)",
    "nhom": "Giả thuyết và kiểm định",
    "viDu": "The researcher wants to ensure the test has a power of at least 0.80 (80%) with a significance level of α= 0.05.",
@@ -126,6 +128,7 @@
   },
   {
    "chu": "null and alternative hypotheses",
+   "doc": "/nʌl ənd ɔːlˈtɜːrnətɪv haɪˈpɑːθəsiːz/",
    "nghia": "cặp giả thuyết không H0 và đối thuyết H1 (state the null and alternative hypotheses = phát biểu H0 và H1)",
    "nhom": "Giả thuyết và kiểm định",
    "viDu": "State the null and alternative hypotheses and find the value of the test statistic z₀.",
@@ -285,6 +288,7 @@
   },
   {
    "chu": "difference in means",
+   "doc": "/ˈdɪfrəns ɪn miːnz/",
    "nghia": "hiệu hai trung bình (μ1 - μ2), đại lượng cần kiểm định khi so sánh hai tổng thể",
    "nhom": "Loại kiểm định",
    "viDu": "Construct a 95% two-sided confidence interval for the difference in mean fill volumes of two machines.",
@@ -292,6 +296,7 @@
   },
   {
    "chu": "simple linear regression",
+   "doc": "/ˈsɪmpl ˈlɪniər rɪˈɡreʃn/",
    "nghia": "hồi quy tuyến tính đơn: mô hình y = β0 + β1·x + ε với một biến giải thích",
    "nhom": "Hồi quy tuyến tính",
    "viDu": "In a simple linear regression model the slope coefficient measures ____________.",
@@ -427,6 +432,7 @@
   },
   {
    "chu": "sample correlation coefficient",
+   "doc": "/ˈsæmpl ˌkɔːrəˈleɪʃn ˌkoʊɪˈfɪʃnt/",
    "nghia": "hệ số tương quan mẫu r (tính từ dữ liệu mẫu)",
    "nhom": "Hồi quy tuyến tính",
    "viDu": "Calculate the sample correlation coefficient. x: 12, 6, 3 y: -1, 5, 2",
@@ -442,6 +448,7 @@
   },
   {
    "chu": "coefficient of determination",
+   "doc": "/ˌkoʊɪˈfɪʃnt əv dəˌtɜːrməˈneɪʃn/",
    "nghia": "hệ số xác định R² (tỉ lệ biến thiên của y được mô hình giải thích)",
    "nhom": "Hồi quy tuyến tính",
    "viDu": "In the Excel output, R Square is the coefficient of determination.",
@@ -465,6 +472,7 @@
   },
   {
    "chu": "analysis of variance",
+   "doc": "/əˈnæləsɪs əv ˈveriəns/",
    "nghia": "phân tích phương sai (ANOVA) — bảng tách tổng biến thiên thành phần hồi quy và phần dư",
    "nhom": "Đọc bảng kết quả ANOVA và Excel",
    "viDu": "In a one-way ANOVA, the null hypothesis is always ________.",
@@ -480,6 +488,7 @@
   },
   {
    "chu": "error sum of squares",
+   "doc": "/ˈerər sʌm əv skwerz/",
    "nghia": "tổng bình phương sai số SSE (phần biến thiên mà mô hình không giải thích được)",
    "nhom": "Đọc bảng kết quả ANOVA và Excel",
    "viDu": "The error sum of squares (SSE) of the above regression is:",
@@ -511,6 +520,7 @@
   },
   {
    "chu": "adjusted R square",
+   "doc": "/əˈdʒʌstɪd ɑːr skwer/",
    "nghia": "R bình phương hiệu chỉnh (R² đã điều chỉnh theo số biến và cỡ mẫu)",
    "nhom": "Đọc bảng kết quả ANOVA và Excel",
    "viDu": "Regression Statistics: Multiple R = 0.8857; R Square = 0.7845; Adjusted R Square = 0.7801; Standard Error = 1.3704; Observations = 51.",

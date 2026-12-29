@@ -48,6 +48,7 @@
   },
   {
    "chu": "lines of code",
+   "doc": "/laɪnz əv koʊd/",
    "nghia": "số dòng lệnh (LOC) – đơn vị tính khối lượng bài LAB211; đủ LOC mới qua môn",
    "nhom": "Cấu trúc đề PE & LAB211",
    "viDu": "Function 1: Load data from file - 50 LOC.",
@@ -199,6 +200,7 @@
   },
   {
    "chu": "date of birth",
+   "doc": "/deɪt əv bɜːrθ/",
    "nghia": "ngày sinh",
    "nhom": "Menu & nhập liệu",
    "viDu": "The program has to check valid data for: Date of Birth, Phone, Email, Year of Experience, Rank of Graduation.",
@@ -470,6 +472,7 @@
   },
   {
    "chu": "body mass index",
+   "doc": "/ˈbɑːdi mæs ˈɪndeks/",
    "nghia": "chỉ số khối cơ thể (BMI) – cân nặng (kg) chia cho bình phương chiều cao (m)",
    "nhom": "Tính toán & thuật toán",
    "viDu": "Option 2: BMI calculator. Require to input your weight and height.",

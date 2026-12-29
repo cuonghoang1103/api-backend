@@ -72,6 +72,7 @@
   },
   {
    "chu": "complete bipartite graph",
+   "doc": "/kəmˈpliːt baɪˈpɑːrtaɪt ɡræf/",
    "nghia": "đồ thị hai phía đầy đủ K_(m,n) (mỗi đỉnh nhóm này nối với mọi đỉnh nhóm kia)",
    "nhom": "Các loại đồ thị",
    "viDu": "Find all values of m and n such that the complete bipartite graph Kₘ,ₙ has Hamilton circuits.",
@@ -143,6 +144,7 @@
   },
   {
    "chu": "edge of a graph",
+   "doc": "/edʒ əv ə ɡræf/",
    "nghia": "cạnh của đồ thị (đoạn nối hai đỉnh)",
    "nhom": "Đỉnh, cạnh và bậc",
    "viDu": "How many edges must be removed from a connected graph with n vertices and m edges to produce a spanning tree?",
@@ -302,6 +304,7 @@
   },
   {
    "chu": "path in a graph",
+   "doc": "/pæθ ɪn ə ɡræf/",
    "nghia": "đường đi trong đồ thị (dãy cạnh nối tiếp từ đỉnh này đến đỉnh kia)",
    "nhom": "Đường đi và liên thông",
    "viDu": "Let u, v be two vertices of the graph K₂,₂, one on each side. How many paths of length 4 between u and v?",
@@ -421,6 +424,7 @@
   },
   {
    "chu": "root of a tree",
+   "doc": "/ruːt əv ə triː/",
    "nghia": "gốc của cây (đỉnh trên cùng, không có cha)",
    "nhom": "Cây",
    "viDu": "Given the tree: root a with children b,d,c; b's children e,h,g; e's children i,n,k; c's children f,l,m; d is a leaf.",
@@ -428,6 +432,7 @@
   },
   {
    "chu": "height of a tree",
+   "doc": "/haɪt əv ə triː/",
    "nghia": "chiều cao của cây (mức lớn nhất của các đỉnh, tức số cạnh trên đường dài nhất từ gốc xuống lá)",
    "nhom": "Cây",
    "viDu": "What is the height of the spanning tree obtained from Wₙ by depth-first search, starting at the central vertex of Wₙ?",
@@ -435,6 +440,7 @@
   },
   {
    "chu": "level of a vertex",
+   "doc": "/ˈlevl əv ə ˈvɜːrteks/",
    "nghia": "mức của đỉnh (số cạnh trên đường từ gốc đến đỉnh đó; gốc ở mức 0)",
    "nhom": "Cây",
    "viDu": "Let T be a full 3-ary tree such that every leaf is at level 4. How many vertices does T have?",
@@ -490,6 +496,7 @@
   },
   {
    "chu": "leaf of a tree",
+   "doc": "/liːf əv ə triː/",
    "nghia": "lá của cây (đỉnh không có con); số nhiều: leaves",
    "nhom": "Cây",
    "viDu": "For what values of m does there exist a full m-ary tree with 32 leaves and height 4?",
@@ -520,6 +527,7 @@
   },
   {
    "chu": "full binary tree",
+   "doc": "/fʊl ˈbaɪnəri triː/",
    "nghia": "cây nhị phân đầy đủ (mỗi đỉnh trong có đúng 2 con; binary tree = cây nhị phân, mỗi đỉnh có nhiều nhất 2 con)",
    "nhom": "Cây",
    "viDu": "What is the maximum height of a full binary tree with 101 vertices?",
@@ -535,6 +543,7 @@
   },
   {
    "chu": "ordered rooted tree",
+   "doc": "/ˈɔːrdərd ˈruːtɪd triː/",
    "nghia": "cây có gốc có thứ tự (các con của mỗi đỉnh được xếp thứ tự trái sang phải)",
    "nhom": "Cây",
    "viDu": "In an ordered rooted tree, the children of each vertex are ordered from left to right.",
@@ -654,6 +663,7 @@
   },
   {
    "chu": "minimum spanning tree",
+   "doc": "/ˈmɪnɪməm ˈspænɪŋ triː/",
    "nghia": "cây khung nhỏ nhất (spanning tree = cây khung: đồ thị con là cây và chứa mọi đỉnh; minimum = tổng trọng số nhỏ nhất)",
    "nhom": "Cây khung",
    "viDu": "Using Kruskal's algorithm to find a minimum spanning tree, what are the seventh and eighth edges (in correct order) added?",

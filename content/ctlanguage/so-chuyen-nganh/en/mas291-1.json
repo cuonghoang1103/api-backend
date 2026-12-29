@@ -152,6 +152,7 @@
   },
   {
    "chu": "heads and tails",
+   "doc": "/hedz ənd teɪlz/",
    "nghia": "mặt ngửa (heads, ký hiệu H) và mặt sấp (tails, ký hiệu T) của đồng xu — luôn dùng dạng số nhiều",
    "nhom": "Phép thử và biến cố",
    "viDu": "Flip a coin three times. Find the sample space of possible outcomes. (Below, H stands for Heads and T stands for Tails.)",
@@ -207,6 +208,7 @@
   },
   {
    "chu": "discrete random variable",
+   "doc": "/dɪˈskriːt ˈrændəm ˈveriəbl/",
    "nghia": "biến ngẫu nhiên rời rạc (nhận các giá trị đếm được: 0, 1, 2...)",
    "nhom": "Biến ngẫu nhiên",
    "viDu": "Which of the following is FALSE about the cumulative distribution function of a discrete random variable?",
@@ -214,6 +216,7 @@
   },
   {
    "chu": "continuous random variable",
+   "doc": "/kənˈtɪnjuəs ˈrændəm ˈveriəbl/",
    "nghia": "biến ngẫu nhiên liên tục (nhận mọi giá trị trong một khoảng)",
    "nhom": "Biến ngẫu nhiên",
    "viDu": "Suppose X is a uniform continuous random variable over the interval [40, 70]. Find the standard deviation of X.",
@@ -221,6 +224,7 @@
   },
   {
    "chu": "probability mass function",
+   "doc": "/ˌprɑːbəˈbɪləti mæs ˈfʌŋkʃn/",
    "nghia": "hàm khối xác suất, pmf: f(x) = P(X = x) của biến rời rạc",
    "nhom": "Biến ngẫu nhiên",
    "viDu": "Which of the following is FALSE about the probability mass function f(x) of a random variable X?",
@@ -228,6 +232,7 @@
   },
   {
    "chu": "probability density function",
+   "doc": "/ˌprɑːbəˈbɪləti ˈdensɪti ˈfʌŋkʃn/",
    "nghia": "hàm mật độ xác suất, pdf: f(x) của biến liên tục; xác suất bằng diện tích dưới đường cong",
    "nhom": "Biến ngẫu nhiên",
    "viDu": "Consider the function f(x) = 2x on the interval [0, b]. For what value of b is f(x) a probability density function?",
@@ -235,6 +240,7 @@
   },
   {
    "chu": "cumulative distribution function",
+   "doc": "/ˈkjuːmjulətɪv ˌdɪstrəˈbjuːʃn ˈfʌŋkʃn/",
    "nghia": "hàm phân phối tích luỹ, cdf: F(x) = P(X ≤ x)",
    "nhom": "Biến ngẫu nhiên",
    "viDu": "The discrete random variable X has the cumulative distribution function F(x) with x = 0, 1, 2, 3, 4. Find F(4).",
@@ -346,6 +352,7 @@
   },
   {
    "chu": "discrete uniform distribution",
+   "doc": "/dɪˈskriːt ˈjuːnɪfɔːrm ˌdɪstrəˈbjuːʃn/",
    "nghia": "phân phối đều rời rạc (trên các số nguyên từ a đến b)",
    "nhom": "Các phân phối xác suất",
    "viDu": "Suppose that a random variable X has the discrete uniform distribution on the integers 1,...,13. Find P(X≥6).",
@@ -433,6 +440,7 @@
   },
   {
    "chu": "central limit theorem",
+   "doc": "/ˈsentrəl ˈlɪmɪt ˈθiːərəm/",
    "nghia": "định lý giới hạn trung tâm: trung bình mẫu xấp xỉ chuẩn khi cỡ mẫu n lớn",
    "nhom": "Các phân phối xác suất",
    "viDu": "By the central limit theorem, the sample mean is approximately normal when n is large.",
@@ -456,6 +464,7 @@
   },
   {
    "chu": "no more than",
+   "doc": "/noʊ mɔːr ðən/",
    "nghia": "không quá, nhiều nhất (≤)",
    "nhom": "Cụm chỉ điều kiện xác suất",
    "viDu": "The mean water temperature downstream from a power plant cooling tower discharge pipe should be no more than 100 F.",
@@ -527,6 +536,7 @@
   },
   {
    "chu": "negative binomial distribution",
+   "doc": "/ˈneɡətɪv baɪˈnoʊmiəl ˌdɪstrəˈbjuːʃn/",
    "nghia": "phân phối nhị thức âm: số phép thử cần để đạt đủ r lần thành công (r = 1 thì là phân phối hình học)",
    "nhom": "Các phân phối xác suất",
    "viDu": "Let X be a discrete random variable having a negative binomial distribution with parameters p and r.",

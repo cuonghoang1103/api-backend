@@ -8,6 +8,7 @@
  "tu": [
   {
    "chu": "database management system",
+   "doc": "/ˈdeɪtəbeɪs ˈmænɪdʒmənt ˈsɪstəm/",
    "nghia": "hệ quản trị cơ sở dữ liệu (DBMS): phần mềm tạo, lưu và quản lý CSDL, vd SQL Server, MySQL",
    "nhom": "Khái niệm cơ sở",
    "viDu": "According to the technology deployed by the database management system, which of the following is correct?",
@@ -151,6 +152,7 @@
   },
   {
    "chu": "weak entity set",
+   "doc": "/wiːk ˈentəti set/",
    "nghia": "tập thực thể yếu: không tự có đủ khoá, phải mượn khoá của tập thực thể khác; vẽ khung đôi",
    "nhom": "Mô hình ER",
    "viDu": "How are weak entity sets represented in an Entity Relationship Diagram (ERD)?",
@@ -766,6 +768,7 @@
   },
   {
    "chu": "first normal form",
+   "doc": "/fɜːrst ˈnɔːrml fɔːrm/",
    "nghia": "dạng chuẩn 1 (1NF): mọi ô chứa giá trị nguyên tố, không có nhóm lặp",
    "nhom": "Chuẩn hoá",
    "viDu": "Which of the following is the main requirement of 1NF (First Normal Form)?",
@@ -773,6 +776,7 @@
   },
   {
    "chu": "second normal form",
+   "doc": "/ˈsekənd ˈnɔːrml fɔːrm/",
    "nghia": "dạng chuẩn 2 (2NF): đạt 1NF và không có phụ thuộc bộ phận vào khoá",
    "nhom": "Chuẩn hoá",
    "viDu": "A table is in 2NF if the table is in 1NF and what other condition is met?",
@@ -780,6 +784,7 @@
   },
   {
    "chu": "third normal form",
+   "doc": "/θɜːrd ˈnɔːrml fɔːrm/",
    "nghia": "dạng chuẩn 3 (3NF): đạt 2NF và không có thuộc tính không khoá phụ thuộc bắc cầu vào khoá",
    "nhom": "Chuẩn hoá",
    "viDu": "Given R as a relation, which of the following statements is correct about normalizing data in 3NF form:",

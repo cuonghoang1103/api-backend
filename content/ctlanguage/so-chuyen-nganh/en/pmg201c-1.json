@@ -72,6 +72,7 @@
   },
   {
    "chu": "monitoring and controlling",
+   "doc": "/ˈmɑːnɪtərɪŋ ənd kənˈtroʊlɪŋ/",
    "nghia": "giám sát và kiểm soát: theo dõi tiến triển, so với kế hoạch và điều chỉnh",
    "nhom": "Dự án & quy trình",
    "viDu": "Which process groups must be included in every project? → Initiating, planning, executing, monitoring and controlling, closing",
@@ -87,6 +88,7 @@
   },
   {
    "chu": "project life cycle",
+   "doc": "/ˈprɑːdʒekt laɪf ˈsaɪkl/",
    "nghia": "vòng đời dự án: chuỗi giai đoạn dự án đi qua từ lúc bắt đầu tới lúc kết thúc",
    "nhom": "Dự án & quy trình",
    "viDu": "The project life cycle is divided into phases, from initiation to closure.",
@@ -118,6 +120,7 @@
   },
   {
    "chu": "project management plan",
+   "doc": "/ˈprɑːdʒekt ˈmænɪdʒmənt plæn/",
    "nghia": "kế hoạch quản lý dự án: tài liệu tổng hợp nói dự án sẽ được thực thi, giám sát và đóng thế nào",
    "nhom": "Dự án & quy trình",
    "viDu": "Which of the following best describes a project management plan?",
@@ -173,6 +176,7 @@
   },
   {
    "chu": "Project Management Body of Knowledge",
+   "doc": "/ˈprɑːdʒekt ˈmænɪdʒmənt ˈbɑːdi əv ˈnɑːlədʒ/",
    "nghia": "Bộ kiến thức quản lý dự án (PMBOK® Guide) của PMI: 5 nhóm quy trình và 10 lĩnh vực kiến thức mà môn học theo",
    "nhom": "Dự án & quy trình",
    "viDu": "PMBOK stands for Project Management Body of Knowledge, which describes 10 knowledge areas.",
@@ -244,6 +248,7 @@
   },
   {
    "chu": "responsibility assignment matrix",
+   "doc": "/rɪˌspɑːnsəˈbɪləti əˈsaɪnmənt ˈmeɪtrɪks/",
    "nghia": "ma trận phân công trách nhiệm (RAM): bảng nối từng gói công việc với người thực hiện",
    "nhom": "Con người & tổ chức",
    "viDu": "Which one of below situations is not correct when discussing about Responsibility Assignment Matrix?",
@@ -483,6 +488,7 @@
   },
   {
    "chu": "work breakdown structure",
+   "doc": "/wɜːrk ˈbreɪkdaʊn ˈstrʌktʃər/",
    "nghia": "cấu trúc phân rã công việc (WBS): chia toàn bộ phạm vi thành các phần nhỏ dần theo cây",
    "nhom": "Phạm vi & WBS",
    "viDu": "The work breakdown structure can best be thought of as an effective aid for Team communications.",
@@ -602,6 +608,7 @@
   },
   {
    "chu": "critical path method",
+   "doc": "/ˈkrɪtɪkl pæθ ˈmeθəd/",
    "nghia": "phương pháp đường găng (CPM): tính ES, EF, LS, LF và độ thả nổi để tìm đường găng",
    "nhom": "Đường găng & tiến độ",
    "viDu": "The critical path method calculates ES, EF, LS, LF and float for every activity to find the critical path.",

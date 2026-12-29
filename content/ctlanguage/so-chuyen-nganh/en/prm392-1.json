@@ -200,6 +200,7 @@
   },
   {
    "chu": "saved instance state",
+   "doc": "/seɪvd ˈɪnstəns steɪt/",
    "nghia": "trạng thái đã lưu: Bundle giữ dữ liệu giao diện để khôi phục sau khi Activity bị tạo lại (onSaveInstanceState)",
    "nhom": "Vòng đời",
    "viDu": "When in the Activity lifecycle is onSaveInstanceState() called?",
@@ -391,6 +392,7 @@
   },
   {
    "chu": "Extensible Markup Language",
+   "doc": "/ɪkˈstensəbl ˈmɑːrkʌp ˈlæŋɡwɪdʒ/",
    "nghia": "XML: ngôn ngữ đánh dấu bằng thẻ tự đặt; Android dùng cho layout, manifest, strings; Java web dùng cho web.xml",
    "nhom": "Giao diện",
    "viDu": "The root element of AndroidManifest.xml is manifest.",
@@ -454,6 +456,7 @@
   },
   {
    "chu": "Room persistence library",
+   "doc": "/ruːm pərˈsɪstəns ˈlaɪbreri/",
    "nghia": "thư viện Room: lớp bọc trên SQLite, dùng chú giải @Entity, @Dao, @Database",
    "nhom": "Lưu trữ dữ liệu",
    "viDu": "Which annotation is used for a method in a DAO component to edit an object in a Room database?",
@@ -517,6 +520,7 @@
   },
   {
    "chu": "Application Not Responding",
+   "doc": "/ˌæpləˈkeɪʃn nɑːt rɪˈspɑːndɪŋ/",
    "nghia": "lỗi ANR: ứng dụng \"không phản hồi\" vì luồng chính bị chặn quá lâu",
    "nhom": "Quyền, luồng nền, thông báo",
    "viDu": "What is meant by ANR?",
@@ -556,6 +560,7 @@
   },
   {
    "chu": "Software Development Kit",
+   "doc": "/ˈsɔːftwer dɪˈveləpmənt kɪt/",
    "nghia": "bộ công cụ phát triển phần mềm (SDK): thư viện và công cụ để viết ứng dụng cho một nền tảng",
    "nhom": "Nền tảng và kiến trúc",
    "viDu": "What is the primary purpose of the Android Software Development Kit (SDK)?",
@@ -571,6 +576,7 @@
   },
   {
    "chu": "Android application package",
+   "doc": "/ˈændrɔɪd ˌæpləˈkeɪʃn ˈpækɪdʒ/",
    "nghia": "tệp APK: gói cài đặt của ứng dụng Android",
    "nhom": "Nền tảng và kiến trúc",
    "viDu": "An APK file contains the compiled code and resources of an Android app.",
@@ -650,6 +656,7 @@
   },
   {
    "chu": "Hardware Abstraction Layer",
+   "doc": "/ˈhɑːrdwer æbˈstrækʃn ˈleɪər/",
    "nghia": "tầng trừu tượng phần cứng (HAL): giao diện chuẩn để Android dùng máy ảnh, Bluetooth, cảm biến của từng hãng",
    "nhom": "Nền tảng và kiến trúc",
    "viDu": "Which of the following is a key role of the Hardware Abstraction Layer (HAL) in Android?",
@@ -697,6 +704,7 @@
   },
   {
    "chu": "status bar notification",
+   "doc": "/ˈsteɪtəs bɑːr ˌnoʊtɪfɪˈkeɪʃn/",
    "nghia": "thông báo trên thanh trạng thái: tin hiện ở đầu màn hình, bên ngoài giao diện ứng dụng",
    "nhom": "Bổ sung",
    "viDu": "Which of the following statement about function of class NotificationCompat.Builder is FALSE?",
@@ -752,6 +760,7 @@
   },
   {
    "chu": "image loading library",
+   "doc": "/ˈɪmɪdʒ ˈloʊdɪŋ ˈlaɪbreri/",
    "nghia": "thư viện tải ảnh (Glide, Picasso): tải, lưu đệm và hiển thị ảnh từ mạng",
    "nhom": "Bổ sung",
    "viDu": "Glide is an image loading library that downloads and caches images.",
@@ -791,6 +800,7 @@
   },
   {
    "chu": "register a receiver",
+   "doc": "/ˈredʒɪstər ə rɪˈsiːvər/",
    "nghia": "đăng ký bộ nhận: báo hệ thống rằng receiver muốn nghe loại broadcast nào (registerReceiver hoặc khai trong manifest)",
    "nhom": "Bổ sung",
    "viDu": "Which method would you use to send a broadcast to all registered receivers?",

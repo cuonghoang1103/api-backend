@@ -696,6 +696,7 @@
   },
   {
    "chu": "Our stack is MongoDB, Express, React and Node.js",
+   "doc": "/ˈaʊər stæk ɪz ˈmɑːŋɡoʊ ˌdiː ˈbiː ɪkˈspres riˈækt ənd noʊd ˌdʒeɪ ˈes/",
    "nghia": "Bộ công nghệ của nhóm là MongoDB, Express, React và Node.js",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "Our stack is MongoDB, Express, React and Node.js, and we deploy on Render.",
@@ -703,6 +704,7 @@
   },
   {
    "chu": "This endpoint returns",
+   "doc": "/ðɪs ˈendpɔɪnt rɪˈtɜːrnz/",
    "nghia": "API này trả về …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "This endpoint returns a list of products with pagination.",
@@ -710,6 +712,7 @@
   },
   {
    "chu": "Let me show you the API in Postman",
+   "doc": "/let miː ʃoʊ juː ði ˌeɪ piː ˈaɪ ɪn ˈpoʊstmən/",
    "nghia": "Để em cho thầy/cô xem API trong Postman",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "Let me show you the API in Postman before the user interface.",
@@ -717,6 +720,7 @@
   },
   {
    "chu": "When the user clicks Save, the front end calls",
+   "doc": "/wen ðə ˈjuːzər klɪks seɪv ðə frʌnt end kɔːlz/",
    "nghia": "Khi người dùng bấm Lưu, giao diện gọi …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "When the user clicks Save, the front end calls the update API.",
@@ -724,6 +728,7 @@
   },
   {
    "chu": "You can try it at this link",
+   "doc": "/juː kən traɪ ɪt ət ðɪs lɪŋk/",
    "nghia": "Thầy/cô có thể thử tại đường dẫn này",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "You can try it at this link with the demo account.",
@@ -731,6 +736,7 @@
   },
   {
    "chu": "This bug only happens when",
+   "doc": "/ðɪs bʌɡ ˈoʊnli ˈhæpənz wen/",
    "nghia": "Lỗi này chỉ xảy ra khi …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "This bug only happens when two users pay for the same item.",
@@ -738,6 +744,7 @@
   },
   {
    "chu": "We fixed it by",
+   "doc": "/wiː fɪkst ɪt baɪ/",
    "nghia": "Nhóm đã sửa bằng cách …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "We fixed it by checking the stock again before saving the order.",
@@ -745,6 +752,7 @@
   },
   {
    "chu": "Let me check the log",
+   "doc": "/let miː tʃek ðə lɔːɡ/",
    "nghia": "Để em xem nhật ký lỗi",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "Let me check the log to see why the request failed.",
@@ -752,6 +760,7 @@
   },
   {
    "chu": "In the next iteration, we plan to",
+   "doc": "/ɪn ðə nekst ˌɪtəˈreɪʃn wiː plæn tuː/",
    "nghia": "Ở vòng lặp tới, nhóm dự định …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "In the next iteration, we plan to add online payment.",
@@ -759,6 +768,7 @@
   },
   {
    "chu": "If we had more time, we would",
+   "doc": "/ɪf wiː hæd mɔːr taɪm wiː wʊd/",
    "nghia": "Nếu có thêm thời gian, nhóm sẽ …",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "If we had more time, we would add real-time notifications.",
@@ -766,6 +776,7 @@
   },
   {
    "chu": "Are there any questions",
+   "doc": "/ɑːr ðer ˈeni ˈkwestʃnz/",
    "nghia": "Thầy/cô có câu hỏi nào không ạ",
    "nhom": "Câu nói khi thuyết trình/review",
    "viDu": "That is all for our demo. Are there any questions?",

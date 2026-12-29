@@ -96,6 +96,7 @@
   },
   {
    "chu": "null pointer exception",
+   "doc": "/nʌl ˈpɔɪntər ɪkˈsepʃn/",
    "nghia": "ngoại lệ con trỏ null (NullPointerException) – gọi phương thức trên tham chiếu đang là null",
    "nhom": "Ngoại lệ",
    "viDu": "Calling a method on a null reference throws a NullPointerException.",
@@ -111,6 +112,7 @@
   },
   {
    "chu": "number format exception",
+   "doc": "/ˈnʌmbər ˈfɔːrmæt ɪkˈsepʃn/",
    "nghia": "ngoại lệ định dạng số (NumberFormatException) – đổi chuỗi không phải số sang số",
    "nhom": "Ngoại lệ",
    "viDu": "Use the try catch to catch NumberFormatException and NullPointerException.",
@@ -118,6 +120,7 @@
   },
   {
    "chu": "class cast exception",
+   "doc": "/klæs kæst ɪkˈsepʃn/",
    "nghia": "ngoại lệ ép kiểu (ClassCastException) – ép một đối tượng sang lớp mà nó không thuộc về",
    "nhom": "Ngoại lệ",
    "viDu": "Sorting would yield a ClassCastException as the classes are incompatible.",
@@ -125,6 +128,7 @@
   },
   {
    "chu": "file not found exception",
+   "doc": "/faɪl nɑːt faʊnd ɪkˈsepʃn/",
    "nghia": "ngoại lệ không tìm thấy tệp (FileNotFoundException) – mở tệp không tồn tại",
    "nhom": "Ngoại lệ",
    "viDu": "The code inside X may throw a FileNotFoundException or other exceptions descended from IOException.",
@@ -452,6 +456,7 @@
   },
   {
    "chu": "random access file",
+   "doc": "/ˈrændəm ˈækses faɪl/",
    "nghia": "tệp truy cập ngẫu nhiên – nhảy tới vị trí bất kỳ trong tệp để đọc/ghi (RandomAccessFile)",
    "nhom": "Tệp & luồng dữ liệu",
    "viDu": "A random access file lets the program jump to any position in the file to read or write.",

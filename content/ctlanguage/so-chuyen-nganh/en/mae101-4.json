@@ -8,6 +8,7 @@
  "tu": [
   {
    "chu": "system of linear equations",
+   "doc": "/ˈsɪstəm əv ˈlɪniər ɪˈkweɪʒnz/",
    "nghia": "hệ phương trình tuyến tính",
    "nhom": "Hệ phương trình tuyến tính",
    "viDu": "How many solutions would a HOMOGENEOUS system of linear equations of 4 equations and in 6 variables have?",
@@ -111,6 +112,7 @@
   },
   {
    "chu": "elementary row operation",
+   "doc": "/ˌelɪˈmentri roʊ ˌɑːpəˈreɪʃn/",
    "nghia": "phép biến đổi sơ cấp trên hàng (đổi chỗ hai hàng, nhân một hàng với số khác 0, cộng bội hàng này vào hàng khác)",
    "nhom": "Hệ phương trình tuyến tính",
    "viDu": "Use elementary row operations to carry the matrix to row-echelon form.",
@@ -150,6 +152,7 @@
   },
   {
    "chu": "row of a matrix",
+   "doc": "/roʊ əv ə ˈmeɪtrɪks/",
    "nghia": "hàng của ma trận (first row = hàng thứ nhất)",
    "nhom": "Ma trận và định thức",
    "viDu": "Find the third entry of the first row of the inverse of the matrix [1 0 3; 0 1 0; 0 0 1]",
@@ -157,6 +160,7 @@
   },
   {
    "chu": "column of a matrix",
+   "doc": "/ˈkɑːləm əv ə ˈmeɪtrɪks/",
    "nghia": "cột của ma trận (second column = cột thứ hai)",
    "nhom": "Ma trận và định thức",
    "viDu": "Find the dimension of the column space of [-1 7 0 3 1; 1 -1 0 -1 -1; 0 -3 0 -1 -1; 0 5 3 4 -3].",
@@ -308,6 +312,7 @@
   },
   {
    "chu": "projection on a line",
+   "doc": "/prəˈdʒekʃn ɔːn ə laɪn/",
    "nghia": "phép chiếu (vuông góc) lên một đường thẳng; projection of u on v = hình chiếu của u lên v",
    "nhom": "Vectơ và hình học không gian",
    "viDu": "Let T:R² →R² be projection on the line y=3x followed by projection on the line y=-x. Find the (2,1)-entry of the matrix of T.",
@@ -531,6 +536,7 @@
   },
   {
    "chu": "matrix of T",
+   "doc": "/ˈmeɪtrɪks əv tiː/",
    "nghia": "ma trận của phép biến đổi T (các cột là ảnh của các vectơ cơ sở chuẩn)",
    "nhom": "Phép biến đổi tuyến tính",
    "viDu": "Let T:R² →R² be the linear transformation such that T[1; 2]=[-1; 1], T[0; 3]=[-3; 3]. Find the matrix of T.",
@@ -554,6 +560,7 @@
   },
   {
    "chu": "through an angle",
+   "doc": "/θruː ən ˈæŋɡl/",
    "nghia": "(quay) một góc bằng ...",
    "nhom": "Phép biến đổi tuyến tính",
    "viDu": "Let T: R² →R² be the rotation through π followed by reflection in the X axis. Then T is:",

@@ -8,6 +8,7 @@
  "tu": [
   {
    "chu": "test design technique",
+   "doc": "/test dɪˈzaɪn tekˈniːk/",
    "nghia": "kỹ thuật thiết kế test — cách có hệ thống để rút ra test case: hộp đen, hộp trắng, dựa trên kinh nghiệm",
    "nhom": "Nhóm kỹ thuật",
    "viDu": "Purpose of test design technique is",
@@ -119,6 +120,7 @@
   },
   {
    "chu": "boundary value analysis",
+   "doc": "/ˈbaʊndri ˈvæljuː əˈnæləsɪs/",
    "nghia": "phân tích giá trị biên (BVA) — thử ngay tại mép mỗi phân vùng (min, max và giá trị sát bên) vì lỗi hay nằm ở biên",
    "nhom": "Phân vùng & giá trị biên",
    "viDu": "Boundary Value Analysis is an extension of which technique?",
@@ -198,6 +200,7 @@
   },
   {
    "chu": "decision table testing",
+   "doc": "/dɪˈsɪʒn ˈteɪbl ˈtestɪŋ/",
    "nghia": "kiểm thử bảng quyết định — thử các tổ hợp điều kiện đầu vào; mỗi cột (rule) trong bảng thành một test case",
    "nhom": "Bảng quyết định & trạng thái",
    "viDu": "Decision table testing is useful when the output depends on combinations of conditions.",
@@ -237,6 +240,7 @@
   },
   {
    "chu": "state transition testing",
+   "doc": "/steɪt trænˈzɪʃn ˈtestɪŋ/",
    "nghia": "kiểm thử chuyển trạng thái — thử hệ thống đổi từ trạng thái này sang trạng thái khác khi có sự kiện, cả chuyển hợp lệ lẫn không hợp lệ",
    "nhom": "Bảng quyết định & trạng thái",
    "viDu": "What is the key focus of state transition testing?",
@@ -244,6 +248,7 @@
   },
   {
    "chu": "state transition diagram",
+   "doc": "/steɪt trænˈzɪʃn ˈdaɪəɡræm/",
    "nghia": "sơ đồ chuyển trạng thái — hình vẽ các trạng thái và mũi tên chuyển giữa chúng",
    "nhom": "Bảng quyết định & trạng thái",
    "viDu": "Consider the following state transition diagram of a switch.",
@@ -443,6 +448,7 @@
   },
   {
    "chu": "linear code sequence and jump",
+   "doc": "/ˈlɪniər koʊd ˈsiːkwəns ənd dʒʌmp/",
    "nghia": "LCSAJ — một kiểu độ phủ hộp trắng: chuỗi câu lệnh chạy tuần tự rồi kết thúc bằng một bước nhảy",
    "nhom": "Hộp trắng & độ phủ",
    "viDu": "LCSAJ coverage is a white-box measure that is stronger than branch coverage.",
@@ -490,6 +496,7 @@
   },
   {
    "chu": "test case ID",
+   "doc": "/test keɪs ˌaɪ ˈdiː/",
    "nghia": "mã test case — số hiệu để phân biệt từng test case",
    "nhom": "Đề PE: viết test case",
    "viDu": "Test Case ID, Description, Initial State, Action Performed, Expected State.",

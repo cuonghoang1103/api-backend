@@ -32,6 +32,7 @@
   },
   {
    "chu": "hold and wait",
+   "doc": "/hoʊld ənd weɪt/",
    "nghia": "giữ và chờ – tiến trình đang giữ tài nguyên lại xin thêm tài nguyên khác; một trong bốn điều kiện deadlock",
    "nhom": "Deadlock",
    "viDu": "To ensure that the hold and wait condition never occurs in the system, it must be ensured that __________",
@@ -63,6 +64,7 @@
   },
   {
    "chu": "resource allocation graph",
+   "doc": "/ˈriːsɔːrs ˌæləˈkeɪʃn ɡræf/",
    "nghia": "đồ thị cấp phát tài nguyên – vẽ tiến trình, tài nguyên và các cung xin/giữ; có chu trình là có thể deadlock",
    "nhom": "Deadlock",
    "viDu": "The resource allocation graph does not apply to a resource allocation system ____________",
@@ -414,6 +416,7 @@
   },
   {
    "chu": "memory management unit",
+   "doc": "/ˈmeməri ˈmænɪdʒmənt ˈjuːnɪt/",
    "nghia": "khối quản lý bộ nhớ (MMU) – phần cứng đổi địa chỉ ảo sang địa chỉ vật lý",
    "nhom": "Phân trang & bộ nhớ ảo",
    "viDu": "What is the role of the Memory Management Unit (MMU) in a computer system?",
@@ -453,6 +456,7 @@
   },
   {
    "chu": "two-level page table",
+   "doc": "/tuː ˈlevl peɪdʒ ˈteɪbl/",
    "nghia": "bảng trang hai cấp – bảng cấp một trỏ tới các bảng cấp hai, đỡ phải giữ cả bảng lớn trong RAM",
    "nhom": "Phân trang & bộ nhớ ảo",
    "viDu": "A multilevel page table is preferred in comparison to a single level page table for translating virtual address to physical address because ____________",
@@ -460,6 +464,7 @@
   },
   {
    "chu": "inverted page table",
+   "doc": "/ɪnˈvɜːrtɪd peɪdʒ ˈteɪbl/",
    "nghia": "bảng trang đảo – mỗi khung trang vật lý một mục, thay vì mỗi trang ảo một mục",
    "nhom": "Phân trang & bộ nhớ ảo",
    "viDu": "Which of these statements about the Inverted Page Table are true?",
@@ -467,6 +472,7 @@
   },
   {
    "chu": "page table entry",
+   "doc": "/peɪdʒ ˈteɪbl ˈentri/",
    "nghia": "mục bảng trang – một dòng của bảng trang: số khung trang kèm các bit trạng thái",
    "nhom": "Phân trang & bộ nhớ ảo",
    "viDu": "Which of the following information bits in the page table entry is used to indicate the types of access that are permitted?",
@@ -514,6 +520,7 @@
   },
   {
    "chu": "top-level page table",
+   "doc": "/ˈtɑːplevl peɪdʒ ˈteɪbl/",
    "nghia": "bảng trang cấp cao nhất – bảng đầu tiên được tra trong bảng trang nhiều cấp",
    "nhom": "Phân trang & bộ nhớ ảo",
    "viDu": "The first 10 bits of the virtual address are used as an index into the top-level page table.",
@@ -569,6 +576,7 @@
   },
   {
    "chu": "page replacement algorithm",
+   "doc": "/peɪdʒ rɪˈpleɪsmənt ˈælɡərɪðəm/",
    "nghia": "thuật toán thay trang – chọn trang nào bị đẩy ra khi cần chỗ cho trang mới",
    "nhom": "Thay trang & phân đoạn",
    "viDu": "Where should be put the page replacement algorithm in Mach model of Page fault handling with external pager?",
@@ -576,6 +584,7 @@
   },
   {
    "chu": "optimal page replacement",
+   "doc": "/ˈɑːptɪməl peɪdʒ rɪˈpleɪsmənt/",
    "nghia": "thay trang tối ưu – bỏ trang sẽ lâu nhất mới dùng lại; không cài được, chỉ dùng để so sánh",
    "nhom": "Thay trang & phân đoạn",
    "viDu": "If optimal page replacement is used with four page frames, how many page faults will occur with the reference string 7, 0, 1, 2, 0, 3, 0 if the four frames are initially empty?",
@@ -583,6 +592,7 @@
   },
   {
    "chu": "not recently used",
+   "doc": "/nɑːt ˈriːsəntli juːzd/",
    "nghia": "NRU – bỏ ngẫu nhiên một trang thuộc lớp thấp nhất tính theo bit R và M",
    "nhom": "Thay trang & phân đoạn",
    "viDu": "The not recently used (NRU) algorithm removes a page from the lowest non-empty class.",
@@ -662,6 +672,7 @@
   },
   {
    "chu": "segmentation with paging",
+   "doc": "/ˌseɡmenˈteɪʃn wɪð ˈpeɪdʒɪŋ/",
    "nghia": "phân đoạn kết hợp phân trang – mỗi đoạn lại được chia thành các trang (MULTICS, Intel x86)",
    "nhom": "Thay trang & phân đoạn",
    "viDu": "What is segmentation with paging, and how does it enhance memory management?",

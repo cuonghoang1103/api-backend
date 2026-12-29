@@ -46,7 +46,7 @@ globalThis.fetch = ((u: string, o: RequestInit) => { if (!String(u).startsWith('
 const { prisma } = await import('../config/database.js'); await import('../config/env.js');
 for (const k of Object.keys(process.env)) if (/GWAI|AGENT_GATEWAY|GROQ|OPENROUTER|CUONGMINI|_KEY_GPT/.test(k)) delete process.env[k]; // .env thật không được lọt vào
 process.env.LLM_GATEWAY_API_KEY_GPT = 'sk-gia';
-const cache = new Map<string, string>(); let daDung = 0; let bai: any; let chiTiet: any; let phuDe: any; let nop: any;
+const cache = new Map<string, string>(); let daDung = 0; let chamNguoi = 0; let bai: any; let chiTiet: any; let phuDe: any; let nop: any;
 const khoaKho = (d: any) => JSON.stringify([d.lessonId, d.cacheKey, d.lang]);
 const gia: Record<string, unknown> = {
   lesson: { findUnique: async () => bai }, lessonDetail: { findUnique: async () => chiTiet }, lessonOwnTranscript: { findUnique: async () => phuDe }, lessonTranscript: { findUnique: async () => null },
@@ -57,7 +57,7 @@ const gia: Record<string, unknown> = {
   },
   interviewLLMCallLog: { aggregate: async () => ({ _sum: { inputTokens: daDung, outputTokens: 0, costUsd: 0 } }), create: async ({ data }: any) => { soGhi.push(data); daDung += (data.inputTokens ?? 0) + (data.outputTokens ?? 0); return {}; } },
   cvLLMCallLog: { aggregate: async () => ({ _sum: { costUsd: 0 } }) },
-  user: { findUnique: async ({ where }: any) => ({ id: where.id, isPro: true, proExpiresAt: null, roles: [] }) },
+  user: { findUnique: async ({ where }: any) => { if (chamNguoi) await new Promise((z) => setTimeout(z, chamNguoi)); return { id: where.id, isPro: true, proExpiresAt: null, roles: [] }; } },
 };
 for (const [k, v] of Object.entries(gia)) Object.defineProperty(prisma, k, { value: v, configurable: true });
 const S = await import('./courseTutor.service.js');
@@ -66,7 +66,7 @@ const { dangGiu } = await import('./llm/giuCho.js');
 
 const BAI = (content = '<p>Nội dung bài</p>', lessonType = 'DOCUMENT', details: unknown = null) =>
   ({ id: 7, title: 'Bài', content, lessonType, details, section: { title: 'C', course: { courseCode: 'SE1', title: 'K', slug: 'k', instructorId: 99 } } });
-beforeEach(() => { luot++; goi.length = 0; cache.clear(); daDung = 0; dinh = 0; ngat = 0; soGhi.length = 0; kieu = 'du'; bai = BAI(); chiTiet = {}; phuDe = null; nop = null; });
+beforeEach(() => { luot++; goi.length = 0; cache.clear(); daDung = 0; chamNguoi = 0; dinh = 0; ngat = 0; soGhi.length = 0; kieu = 'du'; bai = BAI(); chiTiet = {}; phuDe = null; nop = null; });
 after(() => { cong.closeAllConnections(); cong.close(); globalThis.fetch = thatFetch; });
 const hoi = (o: Record<string, unknown>) => S.streamCourseTutor(7, { userId: 1, question: 'câu gì đó', ...o }, () => {});
 const nghi = () => new Promise((z) => setTimeout(z, 15));
@@ -144,9 +144,15 @@ test('đóng trang giữa câu: ngắt cổng, trả làn cho câu sau ngay, v�
 
 test('đóng trang khi còn xếp hàng: rời hàng, không gọi cổng', async () => {
   kieu = 'treo'; const c = new AbortController(); const cu = [1, 2, 3].map((i) => hoi({ question: `câu ${i}`, signal: c.signal }));
-  await doi(() => goi.length === 3); const c4 = new AbortController(); const cho = hoi({ question: 'chờ', signal: c4.signal });
-  await nghi(); c4.abort(); await assert.rejects(cho, /Đã huỷ/); assert.equal(goi.length, 3);
+  await doi(() => goi.length === 3); const c4 = new AbortController(); let dangCho = false; const cho = hoi({ question: 'chờ', signal: c4.signal, onCho: (d: boolean) => { dangCho = d; } });
+  await doi(() => dangCho); c4.abort(); // đợi đúng lúc đã vào hàng, không canh giờ: máy bận thì 15 ms chưa kịp vào hàng (GIUCHO2912)
+  await assert.rejects(cho, /Đã huỷ/); assert.equal(goi.length, 3);
   c.abort(); await Promise.allSettled(cu); assert.equal(dangGiu(1), 0);
+});
+
+test('đóng trang trước khi tới bước xếp hàng (kho dữ liệu chậm): không bỏ lại chỗ giữ tạm', async () => {
+  chamNguoi = 20; const c = new AbortController(); const cho = hoi({ question: 'đóng ngay', signal: c.signal });
+  c.abort(); await assert.rejects(cho, /Đã huỷ/); assert.equal(goi.length, 0); assert.equal(dangGiu(1), 0);
 });
 
 test('phòng thi: cổng đầu im lặng quá hạn thì bị ngắt hẳn trước khi sang cổng khác, một câu không giữ hai làn', { timeout: 15_000 }, async () => {

@@ -71,3 +71,11 @@ test('đóng trang trong lúc hỏi quyền miễn xếp hàng thì dừng; báo
   await assert.rejects(batDauLuot(11, 1, { signal: c.signal, mien }), DaHuyLuot); assert.equal(dangGiu(11), CHAY_CUNG_LUC);
   const cho = batDauLuot(11, 1, { khiCho: () => { throw new Error('mất kết nối'); } }); await nghi(); chay.forEach((n) => n()); (await cho)(); assert.equal(dangGiu(11), 0);
 });
+
+test('đóng trang trước khi vào batDauLuot: trả đúng một chỗ tạm; nhóm chat không đặt chỗ tạm nên không đụng chỗ của lượt khác', async () => {
+  const c = new AbortController(); c.abort(); datCho(12); datCho(12);
+  await assert.rejects(batDauLuot(12, 1, { nhom: 'chat', signal: c.signal }), DaHuyLuot); assert.equal(dangGiu(12), 2 * TOKEN_TAM);
+  await assert.rejects(batDauLuot(12, 1, { signal: c.signal }), DaHuyLuot); assert.equal(dangGiu(12), TOKEN_TAM);
+  const nha = await batDauLuot(12, 700); await assert.rejects(batDauLuot(12, 1, { signal: c.signal }), DaHuyLuot); assert.equal(dangGiu(12), 700, 'không đụng lượt đang chạy'); nha();
+  datCho(12, Date.now(), 'cv'); await assert.rejects(batDauLuot(12, 1, { signal: c.signal }), DaHuyLuot); assert.equal(dangGiu(12, Date.now(), 'cv'), TOKEN_TAM, 'sổ CV riêng');
+});

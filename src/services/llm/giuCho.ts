@@ -61,9 +61,15 @@ export async function batDauLuot(
   userId: number, token: number,
   o: { nhom?: string; kho?: Kho; gioiHan?: boolean; choMs?: number; signal?: AbortSignal; mien?: () => Promise<boolean>; khiCho?: (dangCho: boolean) => void; luc?: () => number } = {},
 ): Promise<() => void> {
-  if (o.signal?.aborted) throw new DaHuyLuot('Đã huỷ');
   const gio = o.luc ?? Date.now; const luc = gio(); const kh = `${o.kho ?? ''}:${userId}`; const ds = choCua(kh, luc);
-  const c: Cho = [...ds].find((x) => !x.dangChay) ?? { token, hetHan: 0, dangChay: true };
+  const tam = [...ds].find((x) => !x.dangChay);
+  if (o.signal?.aborted) {
+    // Đóng trang giữa `checkTokenQuota` và đây: trả chỗ tạm lượt này đã đặt, không thì nó ăn hạn mức thêm 15 giây (GIUCHO2912).
+    // Nhóm riêng (chat) không đặt chỗ tạm, trả là lấy nhầm của lượt khác.
+    if (tam && !o.nhom) bo(kh, tam);
+    throw new DaHuyLuot('Đã huỷ');
+  }
+  const c: Cho = tam ?? { token, hetHan: 0, dangChay: true };
   Object.assign(c, { token, hetHan: luc + NHA_CHAY_MS, dangChay: true }); ds.add(c);
   const thoi = () => bo(kh, c);
   const tran = tranLan();

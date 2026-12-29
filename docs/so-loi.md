@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Máy chủ — Đóng trang ngay sau khi hỏi thì chỗ giữ hạn mức nằm lại 15 giây (GIUCHO2912)
+- **Triệu chứng:** `courseTutor.cong.test.ts`, ca "đóng trang khi còn xếp hàng", thỉnh thoảng đỏ khi máy bận: `dangGiu(1)` là 4000 thay vì 0. Chạy riêng thì đạt.
+- **Nguyên nhân:** lỗi thật trong mã, test chỉ lộ nó khi máy chậm. `checkTokenQuota` đặt chỗ tạm 4.000 token, rồi `batDauLuot` nhận chỗ đó. Người hỏi đóng trang giữa hai bước thì `batDauLuot` ném lỗi ngay dòng đầu, trước khi nhận chỗ, nên không ai trả; chỗ tự hết hạn sau 15 giây. Tái hiện được mọi lần khi cho bước tra người dùng chậm 5 ms.
+- **Cách sửa (commit cùng mục này):** `giuCho.ts › batDauLuot` trả một chỗ tạm trước khi báo đã huỷ. Nhóm `chat` không đặt chỗ tạm nên không trả, kẻo lấy nhầm của lượt khác. Test cũ đợi đúng lúc đã vào hàng thay vì canh 15 ms, thêm hai phép thử cho ca đóng trang sớm.
+- **Ảnh hưởng:** gia sư bài học và Phòng thi, tài khoản sát trần token ngày: hỏi rồi đóng vài lần liền có thể bị báo hết hạn mức sớm, tối đa 15 giây. Không mất tiền, không gọi thừa cổng.
+- **Bài học:** hàm nhận lại tài nguyên người khác đã đặt thì mọi lối ra, kể cả lối huỷ ở dòng đầu, đều phải trả. Test chập chờn thì làm chậm từng bước để xem trước, đừng vội coi là test sai.
+
 ### 29/12/2026 — Web — Bảng chào: nút đóng đè tên khoá, huy hiệu che chữ chuỗi ngày (BANGCHAODE2912)
 - **Triệu chứng:** Màn rộng 820, khoá Nhật: nút đóng nằm đè lên cuối tên khoá, rõ nhất khi giao diện tiếng Anh. Khoá IELTS giao diện tiếng Anh: huy hiệu "Record" che chữ "-day streak".
 - **Nguyên nhân:** Nút đóng và huy hiệu đặt tuyệt đối nên chữ không biết mà tránh. Bản tiếng Việt chữ dài ngắn khác nên ít lộ.

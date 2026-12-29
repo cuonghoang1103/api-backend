@@ -48,6 +48,8 @@ const TEN: Record<string, string> = {
   'b16-nghe': 'Listening: what comes first, how to get there, who is in the photo?', 'b16-noi': 'Speaking: your day, giving directions, describing a person', 'b16-bai-tap': 'Lesson 16 exercises — translation, joining sentences, sentence building, reading',
   'b17-hoi-thoai': 'Dialogue: むりを しないで ください・くつを ぬがなければ なりません・来なくても いいです', 'b17-tu-vung': 'Vocabulary: at the clinic, documents and duties, things not to do, in a Japanese house, deadlines', 'b17-ngu-phap': 'Grammar: ない form, 〜ないでください, 〜なければなりません, 〜なくてもいいです, 〜までに, moving the object with は', 'b17-kanji': 'Kanji compounds: 食前・手足・空気・水分・前日・年上・年下・入国',
   'b17-nghe': 'Listening: what you must do, must not do, or need not do', 'b17-noi': 'Speaking: symptoms, advice, what you have to do this week', 'b17-bai-tap': 'Lesson 17 exercises — translation, ない form, sentence building, reading',
+  'b18-hoi-thoai': 'Dialogue: しゅみは えを かく ことです・カードで はらう ことが できますか・ねる まえに', 'b18-tu-vung': 'Vocabulary: hobbies and skills, at a service desk, preparing and milestones, nature, degree words', 'b18-ngu-phap': 'Grammar: dictionary form, N が できます, 〜ことが できます, しゅみは 〜こと です, 〜まえに', 'b18-kanji': 'Kanji compounds: 読書・書道・花見・会話・名人・入会・来日・母国語',
+  'b18-nghe': 'Listening: what can you do, what is your hobby, what comes first?', 'b18-noi': 'Speaking: hobbies, what you can do, what you do before bed', 'b18-bai-tap': 'Lesson 18 exercises — translation, dictionary form, sentence building, reading',
 };
 
 export const JP_EN: KhoaEn = {

@@ -27,7 +27,7 @@ export const NOI_DE2: DeNoi = {
       ],
     },
     {
-      chuDe: 'Weather',
+      chuDe: 'The weather',
       cau: [
         'What is the weather usually like in your hometown?',
         'What kind of weather do you like best? Why?',

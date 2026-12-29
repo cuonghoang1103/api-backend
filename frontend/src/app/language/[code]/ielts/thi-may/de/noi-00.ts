@@ -24,7 +24,7 @@ export const NOI_00: DeNoi = {
       ],
     },
     {
-      chuDe: 'Hometown',
+      chuDe: 'Your hometown',
       cau: [
         'Where is your hometown, and what is it like?',
         'What do people in your hometown usually do at the weekend?',

@@ -40,6 +40,16 @@ test('IELTS: kịch bản đúng thứ tự Part 1 → thẻ đề (60 s chuẩn
   assert.equal(tomTatDeNoi(de).soCau, 7); // không tính câu hỏi tên, thẻ đề, lời kết
 });
 
+test('đề IELTS trong repo: giám khảo nói tên chủ đề Part 1 đủ từ hạn định ("your hometown", không phải "hometown")', () => {
+  const noi = napDeNoi();
+  const loi = (so: number) => noi.get(`ielts-noi-de-${so}`)!.buoc.filter((b) => b.phan === 'p1').map((b) => b.loi).join('\n');
+  assert.match(loi(1), /Let's talk about your daily routine\./);
+  assert.match(loi(1), /let's talk about your family\./);
+  assert.match(loi(2), /let's talk about the weather\./);
+  assert.match(loi(4), /let's talk about your hometown\./);
+  for (const [id, d] of noi) for (const b of d.buoc) assert.doesNotMatch(b.loi ?? '', /talk about (daily routine|family|weather|hometown)\./i, id);
+});
+
 test('kiemDeNoi bắt: bước lùi phần, thiếu lời kết, lời có thẻ, thẻ đề thiếu thời gian chuẩn bị', () => {
   const de = deNoiIelts(9, 'band 5', NGUON, 'noi-x');
   assert.ok(kiemDeNoi({ ...de, buoc: de.buoc.slice(0, -1) }).some((l) => l.includes('lời kết')));

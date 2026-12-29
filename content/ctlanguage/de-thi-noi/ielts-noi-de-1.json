@@ -40,7 +40,7 @@
   {
    "phan": "p1",
    "kieu": "hoi",
-   "loi": "Thank you. Now, in this first part, I'd like to ask you some questions about yourself. Let's talk about daily routine. What time do you usually get up in the morning?",
+   "loi": "Thank you. Now, in this first part, I'd like to ask you some questions about yourself. Let's talk about your daily routine. What time do you usually get up in the morning?",
    "hoi": "What time do you usually get up in the morning?",
    "giayNoi": 40
   },
@@ -61,7 +61,7 @@
   {
    "phan": "p1",
    "kieu": "hoi",
-   "loi": "Now let's talk about family. How many people are there in your family?",
+   "loi": "Now let's talk about your family. How many people are there in your family?",
    "hoi": "How many people are there in your family?",
    "giayNoi": 40
   },

@@ -18,7 +18,7 @@ export const NOI_DE1: DeNoi = {
   phut: 12,
   part1: [
     {
-      chuDe: 'Daily routine',
+      chuDe: 'Your daily routine',
       cau: [
         'What time do you usually get up in the morning?',
         'What do you usually do in the evening?',
@@ -26,7 +26,7 @@ export const NOI_DE1: DeNoi = {
       ],
     },
     {
-      chuDe: 'Family',
+      chuDe: 'Your family',
       cau: [
         'How many people are there in your family?',
         'Who are you closest to in your family? Why?',

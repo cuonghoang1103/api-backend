@@ -48,6 +48,7 @@ export const KHOI: Record<string, string> = {
   土: 'đất', 夬: 'âm guài', 钅: 'kim loại', 戋: 'âm jiān', 文: 'chữ viết', 辶: 'đường đi',
   不: 'không', 饣: 'đồ ăn', 反: 'âm fǎn', 采: 'âm cǎi', 曷: 'âm hé', 石: 'đá', 宛: 'âm wǎn', 相: 'âm xiāng', 心: 'tim',
   力: 'sức', 户: 'cánh cửa', 方: 'âm fāng', 卜: 'bói',
+  人: 'người', 几: 'âm jī', 元: 'âm yuán', 斤: 'âm jīn', 至: 'tới', 刂: 'dao', 足: 'chân', 各: 'mỗi',
 };
 /**
  * Chữ ghép đúng từ hai bộ phận viết rời, theo thứ tự viết. Chỉ gồm chữ đã dạy trong khoá; chữ không tách gọn thành hai khối
@@ -65,6 +66,7 @@ export const GHEP: Record<string, readonly [string, string]> = {
   块: ['土', '夬'], 钱: ['钅', '戋'], 这: ['文', '辶'],
   还: ['不', '辶'], 饭: ['饣', '反'], 杯: ['木', '不'], 菜: ['艹', '采'], 喝: ['口', '曷'], 碗: ['石', '宛'], 想: ['相', '心'],
   外: ['夕', '卜'], 边: ['力', '辶'], 店: ['广', '占'], 房: ['户', '方'],
+  从: ['人', '人'], 机: ['木', '几'], 远: ['元', '辶'], 近: ['斤', '辶'], 到: ['至', '刂'], 怎: ['乍', '心'], 路: ['足', '各'],
 };
 /** Bài 0 chưa có bảng 12 chữ: sáu chữ mở đầu, dùng các bộ thủ vừa học. */
 const BAI_0: readonly [chu: string, pin: string, nghia: string][] = [

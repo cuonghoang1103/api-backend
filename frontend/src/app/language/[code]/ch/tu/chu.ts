@@ -13,6 +13,7 @@ const KHOI_EN: Record<string, string> = {
   土: 'earth', 夬: 'sound guài', 钅: 'metal', 戋: 'sound jiān', 文: 'writing', 辶: 'road',
   不: 'not', 饣: 'food', 反: 'sound fǎn', 采: 'sound cǎi', 曷: 'sound hé', 石: 'stone', 宛: 'sound wǎn', 相: 'sound xiāng', 心: 'heart',
   力: 'strength', 户: 'door leaf', 方: 'sound fāng', 卜: 'divination',
+  人: 'person', 几: 'sound jī', 元: 'sound yuán', 斤: 'sound jīn', 至: 'reach', 刂: 'knife', 足: 'foot', 各: 'each',
 };
 /** Nghĩa của chữ ghép được bằng hai khối, cùng bộ khoá với GHEP. */
 const NGHIA_EN: Record<string, string> = {
@@ -22,6 +23,7 @@ const NGHIA_EN: Record<string, string> = {
   块: 'yuan (spoken)', 钱: 'money', 这: 'this',
   还: 'or (in 还是); also', 饭: 'meal, rice', 杯: 'cup', 菜: 'dish, vegetable', 喝: 'drink', 碗: 'bowl', 想: 'want to, miss',
   外: 'outside', 边: 'side', 店: 'shop', 房: 'house, room',
+  从: 'from', 机: 'machine', 远: 'far', 近: 'near', 到: 'arrive, to', 怎: 'how (in 怎么)', 路: 'road',
 };
 const THANH_EN = ['High and level.', 'Rises from the middle.', 'Dips low, then lifts.', 'Falls straight from the top.'];
 const LUOT_EN: Record<string, string> = { 妈: 'mum', 茶: 'tea', 马: 'horse', 是: 'to be', 书: 'book' };

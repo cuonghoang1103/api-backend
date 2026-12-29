@@ -30,6 +30,8 @@ const TEN: Record<string, string> = {
   'b7-nghe': 'Listening: who gave what to whom, and is it done yet?', 'b7-noi': 'Speaking: talk about presents and what you have already done', 'b7-bai-tap': 'Lesson 7 exercises — translation, choosing the right verb, sentence building, reading',
   'b8-hoi-thoai': 'Dialogue: 日本の せいかつは どうですか・どんな まちですか', 'b8-tu-vung': 'Vocabulary: い adjectives, な adjectives, scenery and degree words', 'b8-ngu-phap': 'Grammar: い and な adjectives, 〜くないです・〜じゃありません, before a noun, とても・あまり, どう・どんな, そして・〜が', 'b8-kanji': 'Kanji: 大・小・高・安・新・古・長・山・川・天',
   'b8-nghe': 'Listening: what is it like?', 'b8-noi': 'Speaking: describe your home town, your room and your friends', 'b8-bai-tap': 'Lesson 8 exercises — translation, adjective forms, sentence building, reading',
+  'b9-hoi-thoai': 'Dialogue: どんな スポーツが すきですか・どうしてですか', 'b9-tu-vung': 'Vocabulary: likes and dislikes, hobbies, language study, the body, reasons', 'b9-ngu-phap': 'Grammar: N が すき・きらい・上手・下手, 分かります, どんな N が, N1 は N2 が, 〜から, どうして', 'b9-kanji': 'Kanji: 上・下・手・目・耳・足・多・少・雨・分',
+  'b9-nghe': 'Listening: what do they like, what are they good at, and why?', 'b9-noi': 'Speaking: your hobbies and your reasons', 'b9-bai-tap': 'Lesson 9 exercises — translation, choosing the particle, sentence building, reading',
 };
 
 export const JP_EN: KhoaEn = {

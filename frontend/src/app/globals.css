@@ -1292,6 +1292,9 @@ html.light .rich-content :not(pre):not(pre *) > code { color: #3b3fa8; }
   word-break: normal;
   overflow-wrap: normal;
 }
+/* Bảng từ bốn cột có lệnh trong ô: lệnh chữ nhỏ hơn một chút và mỗi cột lệnh có bề rộng tối thiểu, để cột cuối không bị ép còn vài chữ. */
+.rich-content table:has(tr > :nth-child(4)) td:not(:first-child):has(> code) { min-width: 8rem; }
+.rich-content table:has(tr > :nth-child(4)) td code { font-size: 12px !important; }
 
 .rich-content pre {
   background: #0d1117; /* VSCode dark+ */
@@ -1694,6 +1697,8 @@ html.light .rich-content :not(pre):not(pre *) > code { color: #3b3fa8; }
   flex: 1; min-width: 150px; border: 1px solid var(--border-color); background: var(--bg-card);
   border-radius: 14px; padding: 12px 15px; position: relative;
 }
+/* Bài viết dùng <span> cho ba dòng này: không ép thành khối thì số, tiêu đề, chú thích dính liền một dòng (THEBUOC2912). */
+.rich-content .lz-flow .lz-step > :is(.lz-k, .lz-t, .lz-d) { display: block; }
 .rich-content .lz-flow .lz-step .lz-k {
   font-family: var(--font-jetbrains-mono), monospace; font-size: 0.64rem; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--lz-accent); font-weight: 700;

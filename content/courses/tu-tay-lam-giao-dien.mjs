@@ -17,7 +17,7 @@ export default {
     title: 'Handmade Interfaces|||Tự tay làm giao diện đẹp',
     level: 'BEGINNER',
     language: 'Vietnamese',
-    status: 'DRAFT',
+    status: 'PUBLISHED',
     isFeatured: false,
     syncOrder: true,
     thumbnailUrl: 'https://media.cuongthai.com/images/course-covers/v3-2612/tu-tay-lam-giao-dien.png',

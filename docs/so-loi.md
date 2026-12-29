@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web khoá học — thẻ bước dính chữ, cột cuối bảng lệnh quá hẹp (THEBUOC2912)
+- **Triệu chứng:** bài 21.1, 21.12 khoá Linux: trong thẻ `lz-step` số, tiêu đề, chú thích dính liền nhau; bảng bốn cột ép cột Linux còn 93 điểm, lệnh xuống nhiều dòng.
+- **Nguyên nhân:** CSS viết cho `<div>`, còn hầu hết bài dùng `<span>` cho `lz-k`, `lz-t`, `lz-d`, mà `<span>` thì nằm chung một dòng nên `margin-top` cũng không có tác dụng. Bảng không có bề rộng tối thiểu cho cột lệnh.
+- **Cách sửa (commit cùng mục này):** `globals.css` cho ba dòng trong thẻ thành khối; bảng từ bốn cột có lệnh thì mỗi cột lệnh rộng ít nhất 8rem, chữ lệnh 12px.
+- **Ảnh hưởng:** mọi bài có thẻ bước, hơn một nghìn tệp bài. Thử trên trang thật: cột Linux 93 lên 130 điểm, bảng vừa khung 720 điểm ở cả EN và VI; điện thoại vẫn cuộn ngang trong bảng.
+- **Bài học:** lớp CSS dùng cho nội dung soạn tay phải tự đặt `display`, đừng trông vào loại thẻ người soạn chọn.
+
 ### 29/12/2026 — Web cả trang — mùa đông: cuộn rớt vài khung dù không việc nào chạy lâu (TUYETKHUNG2912)
 - **Triệu chứng:** đo trên web thật bằng `scripts/do-muot.mjs`, máy thường: trang chủ 1,2 tới 2,0% khung dài hơn 25 ms, /language 1,2 tới 2,7%; tắt hiệu ứng thì còn 0,2%. Việc dài nhất ở luồng chính chỉ 4,6 ms.
 - **Nguyên nhân:** `chuDeMua/v2/tuyetRoi.ts` giao hẳn canvas của trang cho luồng phụ (`transferControlToOffscreen`). Chỉ cần có một canvas như vậy là trang rớt khung lúc cuộn, kể cả khi luồng phụ đang nghỉ và canvas đang giấu.

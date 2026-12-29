@@ -50,6 +50,8 @@ const TEN: Record<string, string> = {
   'b17-nghe': 'Listening: what you must do, must not do, or need not do', 'b17-noi': 'Speaking: symptoms, advice, what you have to do this week', 'b17-bai-tap': 'Lesson 17 exercises — translation, ない form, sentence building, reading',
   'b18-hoi-thoai': 'Dialogue: しゅみは えを かく ことです・カードで はらう ことが できますか・ねる まえに', 'b18-tu-vung': 'Vocabulary: hobbies and skills, at a service desk, preparing and milestones, nature, degree words', 'b18-ngu-phap': 'Grammar: dictionary form, N が できます, 〜ことが できます, しゅみは 〜こと です, 〜まえに', 'b18-kanji': 'Kanji compounds: 読書・書道・花見・会話・名人・入会・来日・母国語',
   'b18-nghe': 'Listening: what can you do, what is your hobby, what comes first?', 'b18-noi': 'Speaking: hobbies, what you can do, what you do before bed', 'b18-bai-tap': 'Lesson 18 exercises — translation, dictionary form, sentence building, reading',
+  'b19-hoi-thoai': 'Dialogue: ふじ山に のぼった ことが ありますか・えいがを 見たり、本を 読んだり します・はやく ねた ほうが いいです', 'b19-tu-vung': 'Vocabulary: experiences in Japan, days off, health and advice, change, how often and when', 'b19-ngu-phap': 'Grammar: た form, 〜た ことが あります, 〜たり 〜たり します, 〜た あとで, 〜た ほうが いい, 〜く・に なります', 'b19-kanji': 'Kanji compounds: 見学・新年・火山・金魚・古本・先日・半年・気分',
+  'b19-nghe': 'Listening: have you ever, what do you do on days off, what should you do?', 'b19-noi': 'Speaking: experiences, days off, giving advice', 'b19-bai-tap': 'Lesson 19 exercises — translation, た form, sentence building, reading',
 };
 
 export const JP_EN: KhoaEn = {

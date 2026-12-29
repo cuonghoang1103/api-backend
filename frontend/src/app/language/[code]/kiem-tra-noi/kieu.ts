@@ -24,7 +24,7 @@ export interface CauKiemTra {
   loi: { tranh: string; nen: string; vi: string }[];
 }
 export interface TieuChi { ma: string; ten: string; /** mô tả mức 0, 1, 2 */ muc: string[]; /** cách luyện khi điểm thấp */ luyen: string }
-export interface BaiKiemTra { cap: CapNoi; moTa: string; cau: CauKiemTra[]; tuCham: TieuChi[]; chuaDat: { href: string; ten: string }; dat: { href: string; ten: string } }
+export interface BaiKiemTra { cap: CapNoi; cau: CauKiemTra[]; tuCham: TieuChi[]; chuaDat: { href: string; ten: string }; dat: { href: string; ten: string } }
 
 export const DIEM_TOI_DA = 12;
 export type XepLoai = 'sang' | 'luyen' | 'quayLai';

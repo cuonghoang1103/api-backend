@@ -78,6 +78,7 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   // Quay vlog và dạy khoá bằng tiếng Anh (29/12/2026): khoá sach-hoc riêng (stage vlog1), 12 ngày.
   { mau: '/language/:code/vlog', nap: () => import('@/app/language/[code]/vlog/page') },
   // Ra lệnh cho trợ lý và họp bằng tiếng Anh (29/12/2026): khoá sach-hoc riêng (stage lenhhop1), 8 ngày.
+  { mau: '/language/:code/kiem-tra-noi', nap: () => import('@/app/language/[code]/kiem-tra-noi/page') },
   { mau: '/language/:code/lenh-hop', nap: () => import('@/app/language/[code]/lenh-hop/page') },
   // 1000 câu nền — dịch 2 chiều (28/11/2026): 30 ngày cho người mất gốc; ?ngay=N / ?on=1 / ?in=1 qua kho truy vấn của shim.
   { mau: '/language/:code/cau-nen', nap: () => import('@/app/language/[code]/cau-nen/page') },

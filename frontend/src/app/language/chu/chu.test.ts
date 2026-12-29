@@ -17,9 +17,10 @@ import { CHU_VIET } from './viet';
 import { CHU_CHU_CAI } from './chuCai';
 import { CHU_LUYEN } from './luyen';
 import { CHU_KHOA_PHU } from './khoaPhu';
+import { CHU_KIEM_TRA_NOI } from './kiemTraNoi';
 
 const viet = (s: string): boolean => coDauViet(s) || (chuVietLot(s) as string[]).length > 0;
-const BANG = { CHU_TU_VUNG, CHU_LOP, CHU_NGHE_DOC, CHU_VIET, CHU_CHU_CAI, CHU_LUYEN, CHU_KHOA_PHU };
+const BANG = { CHU_TU_VUNG, CHU_LOP, CHU_NGHE_DOC, CHU_VIET, CHU_CHU_CAI, CHU_LUYEN, CHU_KHOA_PHU, CHU_KIEM_TRA_NOI };
 /** Câu EN cố ý có chữ Việt: ví dụ gõ thử của Cầu Hán Việt. */
 const EN_CO_Y = new Set(['CHU_CHU_CAI.goiYTra']);
 

@@ -1,0 +1,1178 @@
+[
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "很/太 + tính từ + 了",
+  "moi": "很 + tính từ｜太 + tính từ + 了",
+  "enCu": "很/太 + adjective + 了",
+  "enMoi": "很 + adjective｜太 + adjective + 了"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "姓 + tên, 叫/是 + tên, 住在 + địa chỉ",
+  "moi": "姓 + họ, 叫 + tên (hoặc họ tên), 住在 + địa chỉ",
+  "enCu": "姓 + surname, 叫/是 + name, 住在 + address",
+  "enMoi": "姓 + surname, 叫 + name (or full name), 住在 + address"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "几 + lượng từ + danh từ？ / 几 + danh từ？",
+  "moi": "几 + lượng từ + danh từ？｜几月 / 几号 / 几点？",
+  "enCu": "几 + measure word + noun？ / 几 + noun？",
+  "enMoi": "几 + measure word + noun？｜几月 / 几号 / 几点？"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "从/在 + địa điểm + 来",
+  "moi": "从 + địa điểm + 来｜是从 + địa điểm + 来的",
+  "enCu": "从/在 + place + 来",
+  "enMoi": "从 + place + 来｜是从 + place + 来的"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "怎么 + động từ？ / 怎么 + tính từ？",
+  "moi": "怎么 + động từ？(hỏi cách làm)｜Chủ ngữ + 怎么样？(hỏi tình trạng, ý kiến)",
+  "enCu": "怎么 + verb？ / 怎么 + adjective？",
+  "enMoi": "怎么 + verb？ (how to do it)｜Subject + 怎么样？ (condition, opinion)"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "什么 + danh từ / 做什么事",
+  "moi": "什么 + danh từ？｜Động từ + 什么？",
+  "enCu": "什么 + noun / 做什么 + noun",
+  "enMoi": "什么 + noun？｜Verb + 什么？"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "以前/以后 + (的) + N / S + 以前/以后",
+  "moi": "以前/以后，+ câu｜Mốc thời gian/động từ + 以前/以后｜以前/以后 + 的 + danh từ",
+  "enCu": null,
+  "enMoi": "以前/以后，+ clause｜Point in time/verb + 以前/以后｜以前/以后 + 的 + noun"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "不 + động từ/tính từ (phủ định thói quen, ý chí, khả năng) / 没(有) + động từ (phủ định hành động đã xảy ra)",
+  "moi": "不 + động từ/tính từ (phủ định thói quen, ý chí, khả năng) / 没(有) + động từ (nói rằng hành động chưa hoặc không xảy ra)",
+  "enCu": "不 + verb/adjective (habit, will, ability) / 没(有) + verb (actions that didn't happen)",
+  "enMoi": "不 + verb/adjective (habit, will, ability) / 没(有) + verb (the action has not happened or did not happen)"
+ },
+ {
+  "nn": "zh",
+  "truong": "title",
+  "cu": "Câu hỏi yes-no với đảo ngữ A...吗？",
+  "moi": "Câu hỏi có/không với 吗 cuối câu",
+  "enCu": "Yes/no questions: …吗？",
+  "enMoi": "Yes/no questions with 吗 at the end"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "两 + lượng từ + danh từ (2 vật) / 二 + số cụ thể, số điện thoại, giá tiền",
+  "moi": "两 + lượng từ + danh từ｜二: đọc dãy số, số điện thoại, số thứ tự (第二), hàng đơn vị và hàng chục (十二, 二十)",
+  "enCu": "两 + measure word + noun (two things) / 二 in numbers, phone numbers and prices",
+  "enMoi": "两 + measure word + noun｜二: strings of digits, phone numbers, ordinals (第二), tens and units (十二, 二十)"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "哪儿 / 哪里 + động từ?",
+  "moi": "Động từ + 哪儿/哪里？｜在哪儿/哪里 + (động từ)？",
+  "enCu": "哪儿 / 哪里 + verb?",
+  "enMoi": "Verb + 哪儿/哪里？｜在哪儿/哪里 + (verb)？"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "觉得 + Câu mệnh lệnh / Tính từ",
+  "moi": "觉得 + câu / cụm tính từ",
+  "enCu": "觉得 + clause / adjective",
+  "enMoi": "觉得 + clause / adjective phrase"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "Mỗi ngày + Hành động",
+  "moi": "Chủ ngữ + 每天 + (都) + động từ",
+  "enCu": "每天 + action",
+  "enMoi": "Subject + 每天 + (都) + verb"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "Chủ ngữ + V + 得/不 + Động từ/khác",
+  "moi": "Chủ ngữ + V + 得/不 + bổ ngữ kết quả hoặc xu hướng (懂, 完, 到, 见, 出来...)",
+  "enCu": "Subject + V + 得/不 + complement",
+  "enMoi": "Subject + V + 得/不 + result or direction complement (懂, 完, 到, 见, 出来...)"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "Chủ ngữ + (Adv) + V/O + 了 (+ Đối tượng/Trạng từ)",
+  "moi": "Câu + 了 (了 đứng cuối câu)",
+  "enCu": "Subject + (adv) + V/O + 了 (+ object/adverb)",
+  "enMoi": "Sentence + 了 (了 at the end of the sentence)"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "这儿 / 那里 + (量词) + 名词",
+  "moi": "在 + 这儿 / 那儿 (+ động từ)｜这儿 / 那儿 + 有 / 是...",
+  "enCu": null,
+  "enMoi": "在 + 这儿 / 那儿 (+ verb)｜这儿 / 那儿 + 有 / 是..."
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "如果 + 从句 , (那么) + 主句",
+  "moi": "如果 + điều kiện，(chủ ngữ) + 就 + kết quả",
+  "enCu": null,
+  "enMoi": "如果 + condition，(subject) + 就 + result"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "只 + 动词/名词/形容词",
+  "moi": "只 + động từ｜只有 + danh từ/số lượng",
+  "enCu": null,
+  "enMoi": "只 + verb｜只有 + noun/quantity"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "当 + danh từ chỉ thời gian / sự kiện + 的时候 + mệnh đề chính",
+  "moi": "当 + câu (sự việc) + 的时候，+ mệnh đề chính",
+  "enCu": "当 + time or event + 的时候 + main clause",
+  "enMoi": "当 + clause (event) + 的时候，+ main clause"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "除了 + danh từ / động từ + 都 + vị ngữ",
+  "moi": "除了 + danh từ / động từ + (以外)，+ chủ ngữ + 都 + vị ngữ",
+  "enCu": "除了 + noun / verb + 都 + predicate",
+  "enMoi": "除了 + noun / verb + (以外)，+ subject + 都 + predicate"
+ },
+ {
+  "nn": "zh",
+  "truong": "title",
+  "cu": "怪不得 — đúng rồi, hóa ra",
+  "moi": "怪不得 — thảo nào, hèn chi, chẳng trách",
+  "enCu": "怪不得: no wonder",
+  "enMoi": "怪不得: no wonder"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "怪不得 + mệnh đề chỉ nguyên nhân / 怪不得…原来…",
+  "moi": "怪不得 + kết quả đã thấy，(原来) + nguyên nhân｜Nguyên nhân，怪不得 + kết quả",
+  "enCu": "怪不得 + clause / 怪不得…原来…",
+  "enMoi": "怪不得 + the result you see，(原来) + the reason｜Reason，怪不得 + result"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "再+Động từ / Động từ+再",
+  "moi": "再 + động từ (làm lại)｜Thời gian / việc phải xong trước + 再 + động từ (rồi hãy)",
+  "enCu": "再+verb / verb+再",
+  "enMoi": "再 + verb (do it again)｜Time / something to finish first + 再 + verb (only then)"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "还+Adj./Động từ / 还+Adj.+呢",
+  "moi": "还 + (在) + động từ｜还 + động từ/tính từ (thêm ý)｜还 + 可以 / 不错",
+  "enCu": "还+adj./verb / 还+adj.+呢",
+  "enMoi": "还 + (在) + verb｜还 + verb/adjective (in addition)｜还 + 可以 / 不错"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "如果 + mệnh đề điều kiện 的话, (thì) + mệnh đề kết quả",
+  "moi": "如果 + mệnh đề điều kiện 的话, (就) + mệnh đề kết quả",
+  "enCu": "如果 + condition + 的话, + result",
+  "enMoi": "如果 + condition + 的话, (就) + result"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "终于 + động từ/động từ hợp",
+  "moi": "Chủ ngữ + 终于 + động từ + (了)",
+  "enCu": "终于 + verb/verb phrase",
+  "enMoi": "Subject + 终于 + verb + (了)"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "原来 + mệnh đề\n原来 + là/có + danh từ",
+  "moi": "原来 + mệnh đề\n原来 + 是/有 + danh từ",
+  "enCu": "原来 + clause\n原来 + 是/有 + noun",
+  "enMoi": "原来 + clause\n原来 + 是/有 + noun"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "看起来.../ 看来...",
+  "moi": "看来 + câu (xem ra...)｜Chủ ngữ + 看起来 + tính từ (trông...)",
+  "enCu": null,
+  "enMoi": "看来 + clause (it seems that...)｜Subject + 看起来 + adjective (looks...)"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "不管 + Điều kiện, 都 + Kết quả",
+  "moi": "不管 + từ hỏi (谁, 什么, 多...) / dạng lựa chọn (A 还是 B, 去不去)，chủ ngữ + 都 + kết quả",
+  "enCu": "不管 + condition, 都 + result",
+  "enMoi": "不管 + question word (谁, 什么, 多...) / choice (A 还是 B, 去不去)，subject + 都 + result"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "为了 + Mục đích, 而 + Hành động",
+  "moi": "为了 / 为 + mục đích + 而 + động từ",
+  "enCu": "为了 + purpose, 而 + action",
+  "enMoi": "为了 / 为 + purpose + 而 + verb"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "随着 + Danh từ/Động từ, S + V",
+  "moi": "随着 + cụm danh từ (…的发展 / 变化 / 提高)，chủ ngữ + vị ngữ",
+  "enCu": "随着 + Noun/verb, S + V",
+  "enMoi": "随着 + noun phrase (…的发展 / 变化 / 提高)，subject + predicate"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "千万 + động từ/ câu cấm / câu cảnh cáo",
+  "moi": "千万 + 别 / 不要 + động từ｜千万 + 要 + động từ",
+  "enCu": "千万 + verb/ prohibition / warning",
+  "enMoi": "千万 + 别 / 不要 + verb｜千万 + 要 + verb"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "差点儿 + V/Adj",
+  "moi": "差点儿 + (没) + động từ",
+  "enCu": null,
+  "enMoi": "差点儿 + (没) + verb"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "根本 + không/没 + V/Adj",
+  "moi": "根本 + 不/没 + V/Adj",
+  "enCu": "根本 + 不/没 + V/Adj",
+  "enMoi": "根本 + 不/没 + V/Adj"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "除了...之外，+ Ngoài ra.../Còn...",
+  "moi": "除了 + A + 之外，(chủ ngữ) + 还/也 + B｜Câu 1，除此之外，还 + B",
+  "enCu": "除了...之外，+ besides that.../also...",
+  "enMoi": "除了 + A + 之外，(subject) + 还/也 + B｜Sentence 1，除此之外，还 + B"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "好不容易 + V + 才",
+  "moi": "好不容易 + (才) + V + kết quả",
+  "enCu": null,
+  "enMoi": "好不容易 + (才) + V + result"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "一 + Động từ / Số lượng + 就 + Kết quả",
+  "moi": "(Chủ ngữ) + 一 + động từ，(chủ ngữ) + 就 + Kết quả",
+  "enCu": "一 + Verb / amount + 就 + result",
+  "enMoi": "(Subject) + 一 + verb，(subject) + 就 + result"
+ },
+ {
+  "nn": "zh",
+  "truong": "title",
+  "cu": "难道 — Chẳng lẽ, Đâu nào",
+  "moi": "难道 — Chẳng lẽ, Lẽ nào",
+  "enCu": "难道: surely … not?",
+  "enMoi": "难道: surely … not?"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "突然 + Động từ / Đột nhiên + Tính từ",
+  "moi": "突然 + động từ (phó từ)｜很 / 太 + 突然 (tính từ)",
+  "enCu": "突然 + verb / 突然 + adjective",
+  "enMoi": "突然 + verb (adverb)｜很 / 太 + 突然 (adjective)"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "不然 + Hậu quả tiêu cực，就 + Điều xấu",
+  "moi": "Lời khuyên / tình huống，不然 + (chủ ngữ) + 就 + hậu quả",
+  "enCu": "不然 + bad consequence，就 + something bad",
+  "enMoi": "Advice / situation，不然 + (subject) + 就 + consequence"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "甚至 + động từ/giới từ/tính từ",
+  "moi": "甚至 + động từ / tính từ｜甚至 + danh từ + 都/也 + động từ",
+  "enCu": "甚至 + verb/preposition/adjective",
+  "enMoi": "甚至 + verb / adjective｜甚至 + noun + 都/也 + verb"
+ },
+ {
+  "nn": "zh",
+  "truong": "title",
+  "cu": "简直 — Đơn giản là, thậm chí là",
+  "moi": "简直 — Quả thực, Cứ như là",
+  "enCu": "简直: simply, practically",
+  "enMoi": "简直: practically, just like"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "何况 + câu đầy đủ",
+  "moi": "Câu 1，(更) + 何况 + danh từ / câu + (呢)？",
+  "enCu": "何况 + full sentence",
+  "enMoi": "Sentence 1，(更) + 何况 + noun / clause + (呢)？"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "无论/不论 + điều kiện + 都/也 + kết quả",
+  "moi": "无论/不论 + từ hỏi / dạng lựa chọn (…还是…)，chủ ngữ + 都/也 + kết quả",
+  "enCu": "无论/不论 + condition + 都/也 + result",
+  "enMoi": "无论/不论 + question word / choice (…还是…)，subject + 都/也 + result"
+ },
+ {
+  "nn": "zh",
+  "truong": "title",
+  "cu": "再说 — Huống chi, Thêm vào đó",
+  "moi": "再说 — Vả lại, Hơn nữa",
+  "enCu": "再说: besides",
+  "enMoi": "再说: besides, moreover"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "除了…以外，…",
+  "moi": "除了 + A + 以外，(chủ ngữ) + 还/也 + ... (ngoài A còn...)｜除了 + A + 以外，(chủ ngữ) + 都/没有 + ... (trừ A ra)",
+  "enCu": null,
+  "enMoi": "除了 + A + 以外，(subject) + 还/也 + ... (besides A, also...)｜除了 + A + 以外，(subject) + 都/没有 + ... (except A)"
+ },
+ {
+  "nn": "zh",
+  "truong": "title",
+  "cu": "与其...不如... — Thay vì...不如...",
+  "moi": "与其...不如... — Thay vì... chi bằng...",
+  "enCu": "与其…不如…: rather than … better to …",
+  "enMoi": "与其…不如…: rather than … better to …"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "S + 是 + [thời gian/cách thức/địa điểm] + 的",
+  "moi": "S + 是 + [thời gian/cách thức/địa điểm] + động từ + 的",
+  "enCu": "S + 是 + [time/manner/place] + 的",
+  "enMoi": "S + 是 + [time/manner/place] + verb + 的"
+ },
+ {
+  "nn": "zh",
+  "truong": "title",
+  "cu": "正反疑问句 (Câu hỏi đúng-sai)",
+  "moi": "正反疑问句 (Câu hỏi chính phản)",
+  "enCu": "正反疑问句 (A-not-A questions)",
+  "enMoi": "正反疑问句 (A-not-A questions)"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "V/Adj + 不 + V/Adj? (không + V/Adj sao?)",
+  "moi": "V/Adj + 不 + V/Adj？｜V + 没 + V？(việc đã xảy ra)",
+  "enCu": "V/Adj + 不 + V/Adj?",
+  "enMoi": "V/Adj + 不 + V/Adj？｜V + 没 + V？ (something that already happened)"
+ },
+ {
+  "nn": "zh",
+  "truong": "title",
+  "cu": "的 (字短语) — Cụm danh từ với 的",
+  "moi": "的字短语 — Cụm danh từ với 的",
+  "enCu": "的 (字短语): noun phrases with 的",
+  "enMoi": "的字短语: noun phrases with 的"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "在 + địa điểm + động từ / ở tại + địa điểm + động từ",
+  "moi": "Chủ ngữ + 在 + địa điểm + động từ",
+  "enCu": "在 + place + verb",
+  "enMoi": "Subject + 在 + place + verb"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "恨不得+动词+不可/要命",
+  "moi": "恨不得 + (马上 / 立刻) + động từ / cụm động từ",
+  "enCu": null,
+  "enMoi": "恨不得 + (马上 / 立刻) + verb / verb phrase"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "要不是+分句, 主句",
+  "moi": "要不是 + danh từ / câu (điều đã xảy ra)，(chủ ngữ) + (早)就 / 真... + kết quả đã không xảy ra",
+  "enCu": null,
+  "enMoi": "要不是 + noun / clause (something that did happen)，(subject) + (早)就 / 真... + result that did not happen"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "所谓+名词/代词, 就是...",
+  "moi": "所谓 + khái niệm，就是 + giải thích｜所谓的 + danh từ (ý mỉa, không công nhận)",
+  "enCu": null,
+  "enMoi": "所谓 + concept，就是 + explanation｜所谓的 + noun (ironic: so-called)"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "再+形容词+不过",
+  "moi": "再 + tính từ + 不过 + (了 / 的)",
+  "enCu": null,
+  "enMoi": "再 + adjective + 不过 + (了 / 的)"
+ },
+ {
+  "nn": "zh",
+  "truong": "title",
+  "cu": "V+着 — Trạng từ chỉ trạng thái đang tiến hành",
+  "moi": "V+着 — Trợ từ chỉ trạng thái kéo dài",
+  "enCu": "V+着: an ongoing state",
+  "enMoi": "V+着: particle for a continuing state"
+ },
+ {
+  "nn": "zh",
+  "truong": "title",
+  "cu": "V+过 — Trạng từ chỉ trạng thái đã trải qua",
+  "moi": "V+过 — Trợ từ chỉ kinh nghiệm đã trải qua",
+  "enCu": "V+过: past experience",
+  "enMoi": "V+过: particle for past experience"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "好像 + (S) + Adj/V/_clause",
+  "moi": "好像 + (S) + Adj / V / câu",
+  "enCu": null,
+  "enMoi": "好像 + (S) + Adj / V / clause"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "听说(+Câu)",
+  "moi": "(Chủ ngữ) + 听说 + câu",
+  "enCu": "听说(+Clause)",
+  "enMoi": "(Subject) + 听说 + clause"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "不管 + Điều kiện + 都/也 + Kết quả",
+  "moi": "不管 + từ hỏi / dạng lựa chọn (好不好, A 还是 B)，(chủ ngữ) + 都/也 + kết quả",
+  "enCu": "不管 + condition + 都/也 + result",
+  "enMoi": "不管 + question word / choice (好不好, A 还是 B)，(subject) + 都/也 + result"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "大不了 + (O)",
+  "moi": "大不了 + câu (cùng lắm thì...)｜没什么大不了的 (chẳng có gì ghê gớm)",
+  "enCu": null,
+  "enMoi": "大不了 + clause (at worst...)｜没什么大不了的 (it's no big deal)"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "好不容易 + V + (了)",
+  "moi": "好不容易 + (才) + V + kết quả",
+  "enCu": null,
+  "enMoi": "好不容易 + (才) + V + result"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "眼看 + (N) + V/Adj + 了",
+  "moi": "眼看 + (chủ ngữ) + (就要 / 快) + V/Adj + 了",
+  "enCu": null,
+  "enMoi": "眼看 + (subject) + (就要 / 快) + V/Adj + 了"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "要不然 + Câu mệnh lệnh/đề nghị",
+  "moi": "Câu 1，要不然 + hậu quả / đề nghị khác",
+  "enCu": "要不然 + command/suggestion",
+  "enMoi": "Sentence 1，要不然 + consequence / alternative suggestion"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "不得了 + 了 / 形容词 + 不得了",
+  "moi": "(真) 不得了 (了)｜Tính từ / động từ tâm lý + 得 + 不得了",
+  "enCu": null,
+  "enMoi": "(真) 不得了 (了)｜Adjective / verb of feeling + 得 + 不得了"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "自从 + Thời gian/Điểm bắt đầu + V/N",
+  "moi": "自从 + mốc thời gian / câu + (以后 / 以来)，+ câu chính",
+  "enCu": "自从 + time/starting point + V/N",
+  "enMoi": "自从 + point in time / clause + (以后 / 以来)，+ main clause"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "无论 + Điều kiện，都/也 + Kết quả",
+  "moi": "无论 + từ hỏi (谁, 什么, 多...) / dạng lựa chọn (好不好, A 还是 B)，(chủ ngữ) + 都/也 + kết quả",
+  "enCu": "无论 + condition，都/也 + result",
+  "enMoi": "无论 + question word (谁, 什么, 多...) / choice (好不好, A 还是 B)，(subject) + 都/也 + result"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "简直 + Động từ/Tính từ/整个句子",
+  "moi": "简直 + động từ / tính từ｜简直 + 像 / 是 + danh từ",
+  "enCu": "简直 + Verb/adjective/整个句子",
+  "enMoi": "简直 + verb / adjective｜简直 + 像 / 是 + noun"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "除非 + Điều kiện + 不/才 + Kết quả",
+  "moi": "除非 + điều kiện，(chủ ngữ) + 才 + kết quả｜除非 + điều kiện，(chủ ngữ) + 不 / 不会 + kết quả",
+  "enCu": "除非 + condition + 不/才 + result",
+  "enMoi": "除非 + condition，(subject) + 才 + result｜除非 + condition，(subject) + 不 / 不会 + result"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "哪怕 + S + 也/都 + V",
+  "moi": "哪怕 + giả định，S + 也/都 + V",
+  "enCu": null,
+  "enMoi": "哪怕 + hypothetical，S + 也/都 + V"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "宁可 + A/结果 + 也不 + B/行为",
+  "moi": "宁可 + phương án A，也不 + phương án B",
+  "enCu": null,
+  "enMoi": "宁可 + option A，也不 + option B"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "充其量 + S + V/A",
+  "moi": "充其量 + (也就是 / 只 / 不过) + mức tối đa",
+  "enCu": null,
+  "enMoi": "充其量 + (也就是 / 只 / 不过) + upper limit"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "权当 + N + là + N / 权当...了",
+  "moi": "权当 + (是) + danh từ / cụm động từ + (了)",
+  "enCu": "权当 + N + 是 + N / 权当...了",
+  "enMoi": "权当 + (是) + noun / verb phrase + (了)"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "不失为 + 一 + MĐ + 好 + N",
+  "moi": "不失为 + 一 + lượng từ + (định ngữ) + danh từ",
+  "enCu": "不失为 + 一 + measure word + 好 + N",
+  "enMoi": "不失为 + 一 + measure word + (modifier) + noun"
+ },
+ {
+  "nn": "zh",
+  "truong": "structure",
+  "cu": "不乏 + N / 不乏 + V + N",
+  "moi": "不乏 + danh từ (có thể kèm định ngữ)",
+  "enCu": null,
+  "enMoi": "不乏 + noun (may take a modifier)"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "動名詞＋んばかりに",
+  "moi": "動詞ない形（bỏ ない）＋んばかりに（する → せんばかりに）",
+  "enCu": null,
+  "enMoi": "動詞ない形 (without ない)＋んばかりに（する → せんばかりに）"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "動詞辞書形＋ようによっては",
+  "moi": "動詞ます形（bỏ ます）＋ようによっては",
+  "enCu": null,
+  "enMoi": "動詞ます形 (without ます)＋ようによっては"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "名詞／名詞＋すら／ですら",
+  "moi": "名詞（＋助詞）＋すら／名詞＋ですら（chủ ngữ）",
+  "enCu": null,
+  "enMoi": "名詞（＋助詞）＋すら／名詞＋ですら (subject)"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "名詞＋次第（で） / 動詞普通形＋次第（で）",
+  "moi": "名詞＋次第（で／では）: tùy vào｜動詞ます形（bỏ ます）＋次第: ngay sau khi",
+  "enCu": null,
+  "enMoi": "名詞＋次第（で／では）: depending on｜動詞ます形 (without ます)＋次第: as soon as"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "動詞のない形＋なければならない",
+  "moi": "動詞ない形（bỏ ない）＋なければならない（出さない → 出さなければならない）",
+  "enCu": null,
+  "enMoi": "動詞ない形 (without ない)＋なければならない（出さない → 出さなければならない）"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "動詞のない形＋なくてもいい",
+  "moi": "動詞ない形（bỏ ない）＋なくてもいい（来ない → 来なくてもいい）",
+  "enCu": null,
+  "enMoi": "動詞ない形 (without ない)＋なくてもいい（来ない → 来なくてもいい）"
+ },
+ {
+  "nn": "ja",
+  "truong": "title",
+  "cu": "〜ことができる（thể khả thể）",
+  "moi": "〜ことができる（có thể）",
+  "enCu": "〜ことができる: can do (potential)",
+  "enMoi": "〜ことができる: can, be able to"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "Động từ thể ます (bỏ ます) + られます（nhóm 1）/ れます（nhóm 2）",
+  "moi": "Nhóm 1: ない形 bỏ ない + れます (書か＋れます)／Nhóm 2: bỏ ます + られます (食べ＋られます)／する → されます, 来る → 来られます",
+  "enCu": "Verb (ます stem) + られます (group 1) / れます (group 2)",
+  "enMoi": "Group 1: ない form without ない + れます (書か＋れます)／Group 2: drop ます + られます (食べ＋られます)／する → されます, 来る → 来られます"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "Động từ thể た + らどうですか",
+  "moi": "Động từ thể た + ら + どうですか",
+  "enCu": "Verb (た form) + らどうですか",
+  "enMoi": "Verb (た form) + ら + どうですか"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "Danh từ + の + とおりに／Động từ thể từ điển + とおりに",
+  "moi": "Danh từ + の + とおりに (hoặc Danh từ + どおりに)／Động từ thể từ điển, thể た + とおりに",
+  "enCu": "Noun + の + とおりに／Verb (dictionary form) + とおりに",
+  "enMoi": "Noun + の + とおりに (or Noun + どおりに)／Verb (dictionary form, た form) + とおりに"
+ },
+ {
+  "nn": "ja",
+  "truong": "title",
+  "cu": "〜おそれはあります（có khả năng xấu xảy ra）",
+  "moi": "〜おそれがあります（có khả năng xấu xảy ra）",
+  "enCu": "〜おそれはあります: there is a risk that",
+  "enMoi": "〜おそれがあります: there is a risk that"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "Động từ thể từ điển + おそれはあります",
+  "moi": "Động từ thể từ điển + おそれがあります／Danh từ + の + おそれがあります",
+  "enCu": "Verb (dictionary form) + おそれはあります",
+  "enMoi": "Verb (dictionary form) + おそれがあります／Noun + の + おそれがあります"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "Danh từ／Động từ thể từ điển + しか + ない",
+  "moi": "Danh từ (+ trợ từ) / từ chỉ số lượng + しか + động từ thể phủ định",
+  "enCu": "Noun／Verb (dictionary form) + しか + ない",
+  "enMoi": "Noun (+ particle) / quantity + しか + negative verb"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "A は B ほど [tính từ/động từ] ない／ではなかった",
+  "moi": "A は B ほど + thể phủ định (高くない / 静かではない / 食べない)",
+  "enCu": "A は B ほど [adjective/verb] ない／ではなかった",
+  "enMoi": "A は B ほど + negative form (高くない / 静かではない / 食べない)"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "Động từ bất quy tắc（bỏ ます）＋ そうだ／Tính từ -i（bỏ いい → 良さ）＋ そうだ／Tính từ -na＋ そうだ",
+  "moi": "Động từ bỏ ます + そうだ (降りそうだ)／Tính từ い bỏ い + そうだ (忙しそうだ; いい → よさそうだ, ない → なさそうだ)／Tính từ な + そうだ (元気そうだ)",
+  "enCu": "Verb (ます stem) + そうだ／い adjective (drop い; いい → 良さ) + そうだ／な adjective + そうだ",
+  "enMoi": "Verb without ます + そうだ (降りそうだ)／い adjective without い + そうだ (忙しそうだ; いい → よさそうだ, ない → なさそうだ)／な adjective + そうだ (元気そうだ)"
+ },
+ {
+  "nn": "ja",
+  "truong": "title",
+  "cu": "〜たきり（〜ない）：Từ sau khi... thì không... bao giờ",
+  "moi": "〜たきり（〜ない）：Từ sau khi... thì không... nữa",
+  "enCu": "〜たきり（〜ない）: not once since",
+  "enMoi": "〜たきり（〜ない）: not once since"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "Động từ thể quá khứ ＋ きり（＋ động từ phủ định）",
+  "moi": "Động từ thể た + きり，+ câu phủ định / trạng thái kéo dài",
+  "enCu": "Verb (past form) + きり (+ negative verb)",
+  "enMoi": "Verb (た form) + きり，+ negative clause / continuing state"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "Động từ (ます形) + たい / たくない",
+  "moi": "Động từ (ます形 bỏ ます) + たい / たくない",
+  "enCu": "Verb (ます形) + たい / たくない",
+  "enMoi": "Verb (ます form without ます) + たい / たくない"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "Động từ (て形) + てください / ないでください",
+  "moi": "Động từ て形 + ください／Động từ ない形 + でください",
+  "enCu": "Verb (て形) + てください / ないでください",
+  "enMoi": "Verb て form + ください／Verb ない form + でください"
+ },
+ {
+  "nn": "ja",
+  "truong": "title",
+  "cu": "〜てもいい (Có thể ~ được không?)",
+  "moi": "〜てもいい (Được phép ~)",
+  "enCu": "〜てもいい: may I…?",
+  "enMoi": "〜てもいい: may, be allowed to"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "Động từ (て形) + もいいですか / てもいい / でもいいです",
+  "moi": "Động từ て形 + もいいです (cho phép)／Động từ て形 + もいいですか (xin phép)",
+  "enCu": "Verb (て形) + もいいですか / てもいい / でもいいです",
+  "enMoi": "Verb て form + もいいです (giving permission)／Verb て form + もいいですか (asking permission)"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "Động từ (て形) + しなければならない / ないと + câu kết luận",
+  "moi": "Động từ ない形 (bỏ ない) + なければならない／Động từ ない形 + と (+ いけない / kết quả xấu)",
+  "enCu": "Verb (て形) + しなければならない / ないと + result",
+  "enMoi": "Verb ない form (without ない) + なければならない／Verb ない form + と (+ いけない / bad result)"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "Noun/A-dialogue はさておき、B-dialogue",
+  "moi": "名詞＋はさておき、＋ việc chính",
+  "enCu": null,
+  "enMoi": "名詞＋はさておき、＋ main point"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "V-dictionary form (去る) ＋ んがため（に）",
+  "moi": "動詞ない形（bỏ ない）＋んがため（に）（する → せんがため）",
+  "enCu": null,
+  "enMoi": "動詞ない形 (without ない)＋んがため（に）（する → せんがため）"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "名詞・動詞・形容詞普通形＋にかかわらず",
+  "moi": "名詞／動詞辞書形＋ない形／あるなし＋にかかわらず: bất kể｜普通形＋にもかかわらず: mặc dù",
+  "enCu": null,
+  "enMoi": "名詞／動詞辞書形＋ない形／あるなし＋にかかわらず: regardless of｜普通形＋にもかかわらず: despite"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "動詞普通形＋ともなく／ともなしに",
+  "moi": "動詞辞書形（見る・聞く・言う...）＋ともなく／ともなしに｜từ hỏi＋（助詞）＋ともなく",
+  "enCu": null,
+  "enMoi": "動詞辞書形（見る・聞く・言う...）＋ともなく／ともなしに｜question word＋（助詞）＋ともなく"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "動ます形＋ながら（も）",
+  "moi": "動詞ます形（bỏ ます）＋ながら: vừa... vừa｜動詞ます形・い形容詞・な形容詞語幹・名詞＋ながら（も）: tuy... nhưng",
+  "enCu": null,
+  "enMoi": "動詞ます形 (without ます)＋ながら: while doing｜動詞ます形・い形容詞・な形容詞語幹・名詞＋ながら（も）: although"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "動ない形＋ざるを得ない",
+  "moi": "動詞ない形（bỏ ない）＋ざるを得ない（する → せざるを得ない）",
+  "enCu": null,
+  "enMoi": "動詞ない形 (without ない)＋ざるを得ない（する → せざるを得ない）"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "動詞のない形＋んばかり",
+  "moi": "動詞ない形（bỏ ない）＋んばかりだ／んばかりに（する → せんばかり）",
+  "enCu": null,
+  "enMoi": "動詞ない形 (without ない)＋んばかりだ／んばかりに（する → せんばかり）"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "名詞＋を禁じえない",
+  "moi": "cảm xúc (同情・怒り・驚き・涙)＋を禁じえない",
+  "enCu": null,
+  "enMoi": "feeling (同情・怒り・驚き・涙)＋を禁じえない"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "名詞＋ましきの",
+  "moi": "名詞（địa vị, nghề）＋にあるまじき＋名詞／動詞辞書形＋まじき＋名詞",
+  "enCu": null,
+  "enMoi": "名詞 (position, profession)＋にあるまじき＋名詞／動詞辞書形＋まじき＋名詞"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "Vようにも＋V可能形ない",
+  "moi": "V意向形（よう）＋にも＋cùng động từ, 可能形の否定",
+  "enCu": null,
+  "enMoi": "V意向形（よう）＋にも＋ the same verb, 可能形 in the negative"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "Vる＋わけにはいかない",
+  "moi": "V辞書形＋わけにはいかない: không thể làm｜Vない＋わけにはいかない: không thể không làm",
+  "enCu": null,
+  "enMoi": "V辞書形＋わけにはいかない: cannot do｜Vない＋わけにはいかない: cannot avoid doing"
+ },
+ {
+  "nn": "ja",
+  "truong": "structure",
+  "cu": "V nhóm 1: う→って, く→いて, ぐ→いで, す→して, む/ぶ/ぬ→んで ／ nhóm 2: る→て ／ 来る→きて, する→して",
+  "moi": "V nhóm 1: う/つ/る→って, く→いて, ぐ→いで, す→して, む/ぶ/ぬ→んで ／ nhóm 2: る→て ／ 来る→きて, する→して",
+  "enCu": "V group 1: う→って, く→いて, ぐ→いで, す→して, む/ぶ/ぬ→んで ／ group 2: る→て ／ 来る→きて, する→して",
+  "enMoi": "V group 1: う/つ/る→って, く→いて, ぐ→いで, す→して, む/ぶ/ぬ→んで ／ group 2: る→て ／ 来る→きて, する→して"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "Question word + auxiliary + subject + verb?",
+  "moi": "Question word + auxiliary + subject + verb? / Question word + am/is/are + subject? / Who, What (làm chủ ngữ) + verb?",
+  "enCu": null,
+  "enMoi": "Question word + auxiliary + subject + verb? / Question word + am/is/are + subject? / Who, What (as subject) + verb?"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "Ngắn hơn: adj + -er + than (ví dụ: taller than)\nDài hơn: more + adj + than (ví dụ: more beautiful than)\nNhất: the + adj + -est / the most + adj (ví dụ: the tallest, the most beautiful)",
+  "moi": "Tính từ ngắn: adj + -er + than (ví dụ: taller than)\nTính từ dài: more + adj + than (ví dụ: more beautiful than)\nNhất: the + adj + -est / the most + adj (ví dụ: the tallest, the most beautiful)",
+  "enCu": "Short: adj + -er + than (e.g. taller than)\nLong: more + adj + than (e.g. more beautiful than)\nSuperlative: the + adj + -est / the most + adj (e.g. the tallest, the most beautiful)",
+  "enMoi": "Short adjectives: adj + -er + than (e.g. taller than)\nLong adjectives: more + adj + than (e.g. more beautiful than)\nSuperlative: the + adj + -est / the most + adj (e.g. the tallest, the most beautiful)"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "S + V-ed / V-ed (phủ định: didn't + V)",
+  "moi": "S + V-ed (phủ định: S + didn't + V; câu hỏi: Did + S + V?)",
+  "enCu": "S + V-ed / V-ed (negative: didn't + V)",
+  "enMoi": "S + V-ed (negative: S + didn't + V; question: Did + S + V?)"
+ },
+ {
+  "nn": "en",
+  "truong": "title",
+  "cu": "Should: Advice — Nên nên / Khuyên bảo",
+  "moi": "Should: Advice — Nên / Khuyên bảo",
+  "enCu": "Should: Advice",
+  "enMoi": "Should: Advice"
+ },
+ {
+  "nn": "en",
+  "truong": "title",
+  "cu": "Want / Need / Would like — Muốn / Cần / Thích",
+  "moi": "Want / Need / Would like — Muốn / Cần / Muốn (lịch sự)",
+  "enCu": "Want / Need / Would like",
+  "enMoi": "Want / Need / Would like"
+ },
+ {
+  "nn": "en",
+  "truong": "title",
+  "cu": "Have Got / Has Got: Sở hữu và đặc điểm tạm thời",
+  "moi": "Have Got / Has Got: Sở hữu và đặc điểm",
+  "enCu": "Have Got / Has Got: possession and temporary states",
+  "enMoi": "Have Got / Has Got: possession and features"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "which/where/when/why + clause",
+  "moi": "N (nơi chốn) + where + clause / N (thời gian) + when + clause / the reason + why + clause",
+  "enCu": null,
+  "enMoi": "N (place) + where + clause / N (time) + when + clause / the reason + why + clause"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "Preposition + Noun + Preposition (in spite of, because of, instead of, due to, owing to)",
+  "moi": "Giới từ phức (in spite of, because of, instead of, due to, owing to) + Noun / V-ing",
+  "enCu": null,
+  "enMoi": "Complex preposition (in spite of, because of, instead of, due to, owing to) + Noun / V-ing"
+ },
+ {
+  "nn": "en",
+  "truong": "title",
+  "cu": "Subjunctive Mood — Thì Giả Định",
+  "moi": "Subjunctive Mood — Thức giả định",
+  "enCu": "Subjunctive Mood",
+  "enMoi": "Subjunctive Mood"
+ },
+ {
+  "nn": "en",
+  "truong": "title",
+  "cu": "Participial Absolute Clauses — Mệnh đề chia ngôi tuyệt đối",
+  "moi": "Participial Absolute Clauses — Cụm phân từ tuyệt đối",
+  "enCu": "Participial Absolute Clauses",
+  "enMoi": "Participial Absolute Clauses"
+ },
+ {
+  "nn": "en",
+  "truong": "title",
+  "cu": "Verb + Gerund or Infinitive — Động từ followed by V-ing hoặc to-V",
+  "moi": "Verb + Gerund or Infinitive — Động từ theo sau bởi V-ing hoặc to-V",
+  "enCu": "Verb + Gerund or Infinitive",
+  "enMoi": "Verb + Gerund or Infinitive"
+ },
+ {
+  "nn": "en",
+  "truong": "title",
+  "cu": "Comparative Clauses with Repeated Nouns — Mệnh đề so sánh bậc nhất lặp lại danh từ",
+  "moi": "Inversion in Comparative Clauses — Đảo ngữ sau than trong mệnh đề so sánh hơn",
+  "enCu": "Comparative Clauses with Repeated Nouns",
+  "enMoi": "Inversion in Comparative Clauses"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "Can/Could/May + verb nguyên mẫu không 'to'\nCan I...? / Could I...? / May I...? (xin phép)\nYou can/could/may... (cho phép)",
+  "moi": "Can/Could/May + verb nguyên mẫu không 'to'\nCan I...? / Could I...? / May I...? (xin phép)\nYou can/may... (cho phép; không dùng could để cho phép)",
+  "enCu": "Can/Could/May + base verb without 'to'\nCan I...? / Could I...? / May I...? (asking permission)\nYou can/could/may... (giving permission)",
+  "enMoi": "Can/Could/May + base verb without 'to'\nCan I...? / Could I...? / May I...? (asking permission)\nYou can/may... (giving permission; do not use could here)"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "Some/Any/No/Every + one/thing/where (+ body/thi nghia khác với one/thing)",
+  "moi": "Some/Any/No/Every + one/body/thing/where (no one viết rời)",
+  "enCu": "Some/Any/No/Every + one/thing/where (+ body, same meaning as one)",
+  "enMoi": "Some/Any/No/Every + one/body/thing/where (no one is two words)"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "Thường: adj + -er/-est / Nhiều hơn 3 âm tiết: more + adj / Bất quy tắc: good → better → best, bad → worse → worst, far → farther/further → farthest/furthest",
+  "moi": "Tính từ ngắn: adj + -er/-est / Từ ba âm tiết trở lên và phần lớn tính từ hai âm tiết: more/most + adj / Bất quy tắc: good → better → best, bad → worse → worst, far → farther/further → farthest/furthest",
+  "enCu": "Regular: adj + -er/-est / Long adjectives: more + adj / Irregular: good → better → best, bad → worse → worst, far → farther/further → farthest/furthest",
+  "enMoi": "Short adjectives: adj + -er/-est / Three or more syllables and most two-syllable adjectives: more/most + adj / Irregular: good → better → best, bad → worse → worst, far → farther/further → farthest/furthest"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "Intensifier + adjective/adjective (as adverb) / Intensifier + past participle",
+  "moi": "Intensifier + adjective / adverb / past participle dùng như tính từ",
+  "enCu": null,
+  "enMoi": "Intensifier + adjective / adverb / past participle used as an adjective"
+ },
+ {
+  "nn": "en",
+  "truong": "title",
+  "cu": "Anticipatory It-Expletive Constructions — Cấu trúc đảo It trước",
+  "moi": "Anticipatory It-Expletive Constructions — Cấu trúc It làm chủ ngữ giả",
+  "enCu": "Anticipatory It-Expletive Constructions",
+  "enMoi": "Anticipatory It-Expletive Constructions"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "What/Whoever/Whichever + be + ... + (that) ... / Verb...",
+  "moi": "What + clause + be + noun/clause (câu tách) | Whoever/Whichever (+ noun) + clause + verb...",
+  "enCu": null,
+  "enMoi": "What + clause + be + noun/clause (cleft) | Whoever/Whichever (+ noun) + clause + verb..."
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "Statement + question tag đảo ngược / Statement + right? / Statement + is that right?",
+  "moi": "Lặp lại câu trần thuật, thay phần chưa nghe rõ hoặc gây ngạc nhiên bằng từ để hỏi: S + V + what/where/who/when...? (lên giọng ở cuối)",
+  "enCu": "Statement + reversed question tag / Statement + right? / Statement + is that right?",
+  "enMoi": "Repeat the statement, replacing the unclear or surprising part with a question word: S + V + what/where/who/when...? (rising intonation)"
+ },
+ {
+  "nn": "en",
+  "truong": "title",
+  "cu": "Subjunctive after Wishes and Imaginary Situations — Giả định thiên vị sau Wish",
+  "moi": "Subjunctive after Wishes and Imaginary Situations — Thức giả định sau wish",
+  "enCu": "Subjunctive after Wishes and Imaginary Situations",
+  "enMoi": "Subjunctive after Wishes and Imaginary Situations"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "Left-dislocation: Noun Phrase + auxiliary/pro-verb + clause / Right-dislocation: clause + (and) + Noun Phrase",
+  "moi": "Left-dislocation: Noun Phrase, + clause có đại từ nhắc lại / Right-dislocation: clause có đại từ, + Noun Phrase",
+  "enCu": null,
+  "enMoi": "Left-dislocation: Noun Phrase, + clause with a pronoun that refers back / Right-dislocation: clause with a pronoun, + Noun Phrase"
+ },
+ {
+  "nn": "en",
+  "truong": "title",
+  "cu": "Post-Modification of Relative Clauses — Bổ ngữ sau mệnh đề quan hệ",
+  "moi": "Post-Modification with Relative Clauses — Bổ nghĩa sau danh từ bằng mệnh đề quan hệ",
+  "enCu": "Post-Modification of Relative Clauses",
+  "enMoi": "Post-Modification with Relative Clauses"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "Subject + seem/appear/prove/happen/turn out/come about + (to be) + adjective/noun/verb phrase\n\nhoặc\n\nSubject + seem/appear/prove/happen/turn out + that + clause",
+  "moi": "Subject + seem/appear/prove/happen/turn out + to be/to have V3/to V... | It + seems/appears/happens/turns out/emerges + that + clause",
+  "enCu": "Subject + seem/appear/prove/happen/turn out/come about + (to be) + adjective/noun/verb phrase\n\nor\n\nSubject + seem/appear/prove/happen/turn out + that + clause",
+  "enMoi": "Subject + seem/appear/prove/happen/turn out + to be/to have V3/to V... | It + seems/appears/happens/turns out/emerges + that + clause"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "[Focused element] + [auxiliary/subject/verb inversion] + [rest of sentence]",
+  "moi": "[Focused element], + S + V... (không đảo) | [Negative element] + auxiliary + S + V... (có đảo)",
+  "enCu": null,
+  "enMoi": "[Focused element], + S + V... (no inversion) | [Negative element] + auxiliary + S + V... (inversion)"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "[Subject + auxiliary] + [object/complement], + [conjunction] + [subject] + [object/complement]",
+  "moi": "S1 + V + object 1, + and/but + S2 + object 2 (V ở vế sau bị lược)",
+  "enCu": null,
+  "enMoi": "S1 + V + object 1, + and/but + S2 + object 2 (the second V is left out)"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "Not + [verb of belief/thought] + [that-clause] (thay vì: verb of belief + not + [that-clause])",
+  "moi": "S + don't/doesn't/didn't + think/believe/suppose/expect + (that) + clause",
+  "enCu": "Not + [verb of belief/thought] + [that-clause] (instead of: verb of belief + not + [that-clause])",
+  "enMoi": "S + don't/doesn't/didn't + think/believe/suppose/expect + (that) + clause"
+ },
+ {
+  "nn": "en",
+  "truong": "title",
+  "cu": "Nominal Relative Clauses — Mệnh đề quan hệ danh ngôn",
+  "moi": "Nominal Relative Clauses — Mệnh đề quan hệ danh ngữ",
+  "enCu": "Nominal Relative Clauses",
+  "enMoi": "Nominal Relative Clauses"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "It is + adjective/noun + that-clause / Noun-phrase + that-clause (extraposed)",
+  "moi": "Noun phrase + V + that-clause/relative clause (tách khỏi danh từ, đặt cuối câu) / It + V... + that-clause",
+  "enCu": null,
+  "enMoi": "Noun phrase + V + that-clause/relative clause (moved away from the noun to the end) / It + V... + that-clause"
+ },
+ {
+  "nn": "en",
+  "truong": "title",
+  "cu": "Non-Finite Clauses as Nominal Complements — Mệnh đề không chia từ làm bổ ngữ danh ngôn",
+  "moi": "Non-Finite Clauses as Nominal Complements — Mệnh đề không chia động từ làm thành phần danh từ",
+  "enCu": "Non-Finite Clauses as Nominal Complements",
+  "enMoi": "Non-Finite Clauses as Nominal Complements"
+ },
+ {
+  "nn": "en",
+  "truong": "title",
+  "cu": "Mandative Subjunctive after Demands, Suggestions, and Recommendations — Giả định thị hành sau động từ chỉ yêu cầu, đề nghị",
+  "moi": "Mandative Subjunctive after Demands, Suggestions, and Recommendations — Thức giả định sau động từ chỉ yêu cầu, đề nghị",
+  "enCu": "Mandative Subjunctive after Demands, Suggestions, and Recommendations",
+  "enMoi": "Mandative Subjunctive after Demands, Suggestions, and Recommendations"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "[Antecedent] + who/which/that + [restricter clause] + resumptive pronoun + rest of sentence",
+  "moi": "[Antecedent] + who/which/that + [clause có chứa đại từ nhắc lại: her, him, it, his...]",
+  "enCu": null,
+  "enMoi": "[Antecedent] + who/which/that + [clause with a pronoun that refers back: her, him, it, his...]"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "Wh-word + auxiliary/modal + (elliptical complement understood from context)",
+  "moi": "S + V..., but/and + S + (don't) know/remember + wh-word (phần còn lại bị lược)",
+  "enCu": null,
+  "enMoi": "S + V..., but/and + S + (don't) know/remember + wh-word (the rest is left out)"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "NPI (any, ever, at all) + when/if/unless/before/after + affirmative clause vs. NPI + negative trigger in matrix clause",
+  "moi": "Từ/ngữ cảnh cho phép (not, rarely, hardly, few, if, whether, before, câu hỏi) + ... + NPI (any, ever, at all)",
+  "enCu": null,
+  "enMoi": "Licensing word or context (not, rarely, hardly, few, if, whether, before, questions) + ... + NPI (any, ever, at all)"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "Would + have + past participle / Would + rather + have + past participle",
+  "moi": "S + would + V (thói quen cũ) / S + would rather + have + V3 (tiếc việc đã qua) / Would you mind + V-ing / if...?",
+  "enCu": null,
+  "enMoi": "S + would + V (past habit) / S + would rather + have + V3 (regret about the past) / Would you mind + V-ing / if...?"
+ },
+ {
+  "nn": "en",
+  "truong": "title",
+  "cu": "Raising to Object (ECM) — Cấu trúc nâng chủ ngữ lên tân ngữ với động từ khiếm khuyết",
+  "moi": "Raising to Object (ECM) — Cấu trúc nâng chủ ngữ lên tân ngữ với động từ chỉ nhận định",
+  "enCu": "Raising to Object (ECM)",
+  "enMoi": "Raising to Object (ECM)"
+ },
+ {
+  "nn": "en",
+  "truong": "title",
+  "cu": "Inverse Linking — Liên kết ngược trong mệnh đề quan hệ",
+  "moi": "Relative Clause Attachment — Mệnh đề quan hệ sau cụm N1 of N2",
+  "enCu": "Inverse Linking",
+  "enMoi": "Relative Clause Attachment"
+ },
+ {
+  "nn": "en",
+  "truong": "structure",
+  "cu": "N1 of N2 (who/which...) trong đó mệnh đề quan hệ thuộc về N1 nhưng đứng sau N2",
+  "moi": "N1 of N2 + who/which/that + clause (mệnh đề có thể bổ nghĩa cho N1 hoặc N2, thường là N2)",
+  "enCu": "N1 of N2 (who/which...), where the relative clause belongs to N1 but follows N2",
+  "enMoi": "N1 of N2 + who/which/that + clause (the clause can modify N1 or N2, usually N2)"
+ }
+]

@@ -34,6 +34,8 @@ const TEN: Record<string, string> = {
   'b9-nghe': 'Listening: what do they like, what are they good at, and why?', 'b9-noi': 'Speaking: your hobbies and your reasons', 'b9-bai-tap': 'Lesson 9 exercises — translation, choosing the particle, sentence building, reading',
   'b10-hoi-thoai': 'Dialogue: どこに ありますか・時間が ありますか', 'b10-tu-vung': 'Vocabulary: there is and there are, positions, furniture, around the station', 'b10-ngu-phap': 'Grammar: [place] に N が あります・います, N は [place] に, の 上・下・中・となり, 何も・だれも, や, に and で', 'b10-kanji': 'Kanji: 中・外・右・左・後・間・東・西・南・北',
   'b10-nghe': 'Listening: where is it, what is there, who is there?', 'b10-noi': 'Speaking: your room and your neighbourhood', 'b10-bai-tap': 'Lesson 10 exercises — translation, choosing the verb and particle, sentence building, reading', 'b10-kiem-tra': 'Checkpoint test 2 (Lessons 6–10) — JLPT N5 style',
+  'b11-hoi-thoai': 'Dialogue: きってを 五まい ください・ごかぞくは 何人ですか', 'b11-tu-vung': 'Vocabulary: counters, food and things to count, lengths of time', 'b11-ngu-phap': 'Grammar: 〜つ, 〜人, 〜まい・〜だい・〜本, N を [number] V, lengths of time, 一日に 〜かい, 〜だけ', 'b11-kanji': 'Kanji: 一・二・三・四・五・六・七・八・九・十',
+  'b11-nghe': 'Listening: how many, how many people, how long?', 'b11-noi': 'Speaking: shopping by quantity, your family and your time', 'b11-bai-tap': 'Lesson 11 exercises — translation, choosing the counter, sentence building, reading',
 };
 
 export const JP_EN: KhoaEn = {

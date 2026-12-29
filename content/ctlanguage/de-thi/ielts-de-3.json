@@ -210,7 +210,10 @@
        "kieu": "dien",
        "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nEvening courses — Photography — Cost per term: £___",
        "dapAn": [
-        "105"
+        "105",
+        "one hundred and five",
+        "one hundred five",
+        "a hundred and five"
        ],
        "giaiThich": "Carla đọc trên web là £95 — Tom: \"I'm afraid that's last year's price. This year it's £105.\" ⇒ 105. Bẫy giá cũ / giá mới; Carla nhắc lại \"£105\". (£110 là khoá tiếng Ý, £150 là khoá nấu ăn — đã in sẵn.)"
       },
@@ -795,7 +798,8 @@
        "kieu": "dien",
        "dapAn": [
         "25",
-        "twenty-five"
+        "twenty-five",
+        "twenty five"
        ],
        "de": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.\nThe tides — time between two high tides: about 12 hours and ___ minutes",
        "giaiThich": "\"The time between one high tide and the next is not exactly twelve hours. It is about twelve hours and twenty-five minutes.\" ⇒ 25. \"12 hours\" đã in sẵn; \"nearly an hour later each day\" là hệ quả, không phải đáp án."
@@ -1492,7 +1496,9 @@
        "id": "R7",
        "kieu": "dien",
        "dapAn": [
-        "25"
+        "25",
+        "twenty-five",
+        "twenty five"
        ],
        "de": "Complete the sentences below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.\nA single capsule can carry a maximum of ___ passengers.",
        "giaiThich": "\"Each capsule holds up to 25 people\" — \"a maximum of\" = \"up to\" ⇒ 25. Bẫy số: 32 là số khoang; 33 là số đánh cao nhất; 13 là số bị bỏ."

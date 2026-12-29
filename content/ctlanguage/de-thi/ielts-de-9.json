@@ -244,7 +244,8 @@
        "dapAn": [
         "21",
         "21st",
-        "twenty-first"
+        "twenty-first",
+        "twenty first"
        ],
        "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nBrightway Removals — Booking Form — Date of move: Saturday ___ March",
        "giaiThich": "Ngày đầu tiên: \"the fourteenth\" — \"completely full\"; Sophie đề nghị thứ Sáu 13 hoặc thứ Bảy 21; Declan bận thứ Sáu ⇒ \"it'll have to be the twenty-first\" ⇒ 21. Phiếu in \"Saturday ___ March\" — đối chiếu \"Saturday\": 13 là thứ Sáu nên chắc chắn sai."
@@ -262,7 +263,10 @@
        "id": "L6",
        "kieu": "dien",
        "dapAn": [
-        "735"
+        "735",
+        "seven hundred and thirty-five",
+        "seven hundred and thirty five",
+        "seven hundred thirty-five"
        ],
        "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nBrightway Removals — Booking Form — Total price (customer packing): £___",
        "giaiThich": "Ba con số: £690 (giá chuẩn) → £900 (thêm dịch vụ đóng gói — Declan từ chối: \"we'll pack ourselves\") → \"because it's a Saturday, there's a weekend charge of forty-five pounds on top, which brings you to £735\" ⇒ 735. Phiếu ghi \"customer packing\" nên loại 900; phải nghe tới phụ phí cuối tuần mới ra số đúng."
@@ -866,7 +870,7 @@
         "explain his own connection with the charity"
        ],
        "dapAn": 1,
-       "giaiThich": "Dr Okafor nói \"Two things, and they matter\": (E) Ben phải nêu rõ trong phần phương pháp việc anh từng làm tình nguyện ở đó hai năm (\"Examiners will want to see that you've thought about your own position\"); (B) \"the literature review is far too long… cut it by about a third\". Bị gạt: so sánh với tổ chức khác \"there isn't time\" (A), liên hệ thêm người cũ qua bản tin \"the ethics committee would stop you\" (C); phỏng vấn lại giám đốc không hề được đề nghị (D) ⇒ B, E (thứ tự nào cũng được)."
+       "giaiThich": "Dr Okafor nêu hai việc (\"Two things, and they matter\"). Câu này là (B): \"the literature review is far too long… I'd like you to cut it by about a third and keep only what you actually use later\" — \"shorten the review of previous research\" = cắt literature review. Bị gạt: so sánh với tổ chức khác \"there isn't time\" (A), liên hệ thêm người cũ qua bản tin \"the ethics committee would stop you\" (C); phỏng vấn lại giám đốc không hề được đề nghị (D) ⇒ B, E (thứ tự nào cũng được)."
       },
       {
        "id": "L26",
@@ -880,7 +884,7 @@
         "explain his own connection with the charity"
        ],
        "dapAn": 4,
-       "giaiThich": "Đáp án thứ hai của cặp 25–26: (B) \"I'd like you to cut it by about a third and keep only what you actually use later\" — \"shorten the review of previous research\" = cắt literature review. Ben tưởng nhắc trong lời cảm ơn là đủ — \"That's not enough. It belongs in the methods.\" ⇒ B, E."
+       "giaiThich": "Đáp án thứ hai của cặp 25–26: (E) Ben phải nêu rõ trong phần phương pháp việc anh từng làm tình nguyện ở đó hai năm (\"Examiners will want to see that you've thought about your own position\") = \"explain his own connection with the charity\". Ben tưởng nhắc trong lời cảm ơn là đủ — \"That's not enough. It belongs in the methods.\" ⇒ B, E."
       },
       {
        "id": "L27",

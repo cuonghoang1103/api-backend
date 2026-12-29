@@ -24,12 +24,24 @@ export function chuanHoa(s: string): string {
     .replace(/^[\s.,;:!?"'()]+|[\s.,;:!?"'()]+$/g, '');
 }
 
-/** Số "từ" theo cách đề thật đếm: tách theo khoảng trắng; từ nối gạch (well-known) là một từ; số là "số". */
-export function demTu(s: string): { tu: number; so: number } {
+const SO_CHU = /^(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(thir|four|fif|six|seven|eigh|nine)teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million)$/;
+const laSoChu = (x?: string) => !!x && x.replace(/,$/, '').split('-').every((p) => SO_CHU.test(p));
+
+/**
+ * Số "từ" theo cách đề thật đếm: tách theo khoảng trắng; từ nối gạch (well-known) là một từ; số là "số".
+ * Số viết bằng chữ ("one hundred and ninety-five", "six point four") cũng là MỘT số.
+ * `soBangChu = false`: đếm từng từ như thường, dùng cho đề không cho phép số ("ONE WORD ONLY").
+ */
+export function demTu(s: string, soBangChu = true): { tu: number; so: number } {
   const ds = chuanHoa(s).split(' ').filter(Boolean);
   let so = 0, tu = 0, truocLaSo = false;
-  for (const x of ds) {
-    const laSo = /^\d[\d.,:/%]*(st|nd|rd|th|am|pm|km|m|kg|cm)?$/.test(x);
+  for (const [i, x] of ds.entries()) {
+    const truoc = (ds[i - 1] ?? '').replace(/,$/, ''), sau = ds[i + 1];
+    // "and" chỉ nằm TRONG một số khi đứng sau hundred/thousand/million; "twenty and thirty" vẫn là hai số.
+    const noiSo = (x === 'and' && /^(hundred|thousand|million)$/.test(truoc) && laSoChu(sau))
+      || (x === 'point' && laSoChu(truoc) && laSoChu(sau))
+      || (x === 'a' && /^(hundred|thousand|million)$/.test(sau ?? ''));
+    const laSo = (soBangChu && (noiSo || laSoChu(x))) || /^\d[\d.,:/%]*(st|nd|rd|th|am|pm|km|m|kg|cm)?$/.test(x);
     // Các nhóm chữ số liền nhau ("07945 812 663") là MỘT số (số điện thoại, mã bưu chính).
     if (laSo) { if (!truocLaSo) so++; } else tu++;
     truocLaSo = laSo;
@@ -37,10 +49,14 @@ export function demTu(s: string): { tu: number; so: number } {
   return { tu, so };
 }
 
+/** Số điện thoại viết cách, chấm hay gạch nối giữa các nhóm đều là một: "0117.496.0213" = "0117 496 0213". */
+const chiSoDt = (s: string) => s.replace(/[\s.()-]/g, '');
+const laDienThoai = (s: string) => /^0\d{9,10}$/.test(chiSoDt(s));
+
 /** Câu trả lời có vượt giới hạn số từ không. */
 export function vuotGioiHan(traLoi: string, gh?: GioiHan): boolean {
   if (!gh || !traLoi.trim()) return false;
-  const { tu, so } = demTu(traLoi);
+  const { tu, so } = demTu(traLoi, !!(gh.so || gh.chiSo));
   if (gh.chiSo) return tu > 0 || so > 1;
   if (gh.so) return tu > gh.tu || so > 1;
   return tu + so > gh.tu;
@@ -50,7 +66,7 @@ export function dungCauGo(traLoi: string, da: DapAn, gh?: GioiHan): boolean {
   const t = chuanHoa(traLoi);
   if (!t) return false;
   if (vuotGioiHan(traLoi, gh)) return false;
-  return da.a.some((x) => chuanHoa(x) === t);
+  return da.a.some((x) => chuanHoa(x) === t || (laDienThoai(x) && laDienThoai(t) && chiSoDt(x) === chiSoDt(t)));
 }
 
 export function dungCauChon(traLoi: string, da: DapAn): boolean {

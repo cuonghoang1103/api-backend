@@ -76,6 +76,14 @@ test('đếm từ: gạch nối là 1 từ, các nhóm số liền nhau là 1 s�
   assert.deepEqual(demTu('07945 812 663'), { tu: 0, so: 1 });
   assert.deepEqual(demTu('the parent tree'), { tu: 3, so: 0 });
   assert.deepEqual(demTu('15 March'), { tu: 1, so: 1 });
+  assert.deepEqual(demTu('one hundred and ninety-five'), { tu: 0, so: 1 });
+  assert.deepEqual(demTu('a hundred and twenty-five'), { tu: 0, so: 1 });
+  assert.deepEqual(demTu('eight thousand, five hundred'), { tu: 0, so: 1 });
+  assert.deepEqual(demTu('ten days'), { tu: 1, so: 1 });
+  assert.deepEqual(demTu('salt and pepper'), { tu: 3, so: 0 });
+  assert.deepEqual(demTu('six point four'), { tu: 0, so: 1 });
+  assert.deepEqual(demTu('twenty and thirty'), { tu: 1, so: 2 }, 'hai số nối bằng "and" vẫn là hai số');
+  assert.deepEqual(demTu('one hundred and five', false), { tu: 4, so: 0 });
 });
 
 test('giới hạn số từ: ONE WORD ONLY / TWO WORDS / ONE WORD AND/OR A NUMBER', () => {
@@ -84,6 +92,17 @@ test('giới hạn số từ: ONE WORD ONLY / TWO WORDS / ONE WORD AND/OR A NUMB
   assert.equal(vuotGioiHan('arching prop roots', { tu: 2 }), true);
   assert.equal(vuotGioiHan('07945 812 663', { tu: 1, so: true }), false);
   assert.equal(vuotGioiHan('Harbour Road', { tu: 1, so: true }), true);
+  // Nới cho số viết bằng chữ KHÔNG được nới luôn giới hạn từ.
+  assert.equal(vuotGioiHan('one hundred and five', { tu: 1, so: true }), false);
+  assert.equal(vuotGioiHan('one hundred and five', { tu: 1 }), true, 'ONE WORD ONLY');
+  assert.equal(vuotGioiHan('ten', { tu: 1 }), false);
+  assert.equal(vuotGioiHan('ten days', { tu: 1 }), true, 'ONE WORD ONLY');
+  assert.equal(vuotGioiHan('ten days', { tu: 1, so: true }), false);
+  assert.equal(vuotGioiHan('ten working days', { tu: 1, so: true }), true);
+  assert.equal(vuotGioiHan('twenty and thirty', { tu: 1, so: true }), true, 'hai số');
+  assert.equal(vuotGioiHan('105 or 95', { tu: 2, so: true }), true, 'hai số');
+  assert.equal(vuotGioiHan('one hundred and five', { tu: 0, chiSo: true }), false);
+  assert.equal(vuotGioiHan('one hundred pounds', { tu: 0, chiSo: true }), true);
 });
 
 test('gõ chữ: đúng chính tả mới đúng; vượt số từ là sai dù chứa đáp án', () => {
@@ -94,6 +113,52 @@ test('gõ chữ: đúng chính tả mới đúng; vượt số từ là sai dù 
   assert.equal(dungCauGo('', da, { tu: 1 }), false);
 });
 
+test('ô số: gõ bằng chữ số hay bằng chữ đều đúng, số khác vẫn sai', () => {
+  const ca: [DeDoc | DeNghe, number, string, string][] = [
+    [NGHE_DE3, 1, 'one hundred and five', 'ninety-five'], [NGHE_DE11, 4, 'six point four', 'five point nine'],
+    [NGHE_DE4, 1, 'thirty-eight', 'thirty-two'], [NGHE_DE4, 4, 'sixty-two', 'seventy'],
+    [NGHE_DE5, 6, 'eight thousand five hundred', 'nine thousand'], [NGHE_DE5, 8, 'fourteen', 'nine'],
+    [NGHE_DE7, 3, 'one hundred and ninety-five', 'one hundred and eighty'], [NGHE_DE8, 6, 'seven hundred and thirty-five', 'nine hundred'],
+    [NGHE_DE9, 5, 'twenty-six', 'twenty-nine'], [NGHE_DE11, 9, 'a hundred and twenty-five', 'a hundred and forty'],
+    [DOC_DE3, 7, 'twenty-five', 'thirty-two'], [DOC_DE5, 24, 'two hundred', 'ten'], [DOC_DE10, 7, 'two thousand nine hundred', 'thirty-five'],
+    [DOC_DE12, 24, '10', '100'], [NGHE_DE12, 2, 'twenty-second', 'twenty-ninth'],
+    [NGHE_DE3, 33, 'twenty five', 'twenty'], [NGHE_DE5, 7, 'twenty ninth', 'twenty eighth'], [NGHE_DE8, 4, 'twenty first', 'first'],
+    [NGHE_DE10, 3, 'twenty ninth', 'ninth'], [NGHE_DE10, 5, 'seventy five', 'seventy'], [NGHE_DE10, 6, 'ninety six', 'sixty nine'], [NGHE_DE11, 10, 'seventy five', 'seventy'],
+    [NGHE_DE12, 7, 'one thousand four hundred and ninety-five', 'one thousand five hundred and eighty'], [NGHE_DE12, 8, 'two hundred and fifty', 'five hundred'],
+  ];
+  for (const [de, n, dung, sai] of ca) {
+    const g = nhomCuaDe(de).find((x) => x.tu <= n && n <= x.den)!;
+    for (const x of de.dapAn[n].a) assert.equal(dungCauGo(x, de.dapAn[n], g.gioiHan), true, `${de.id} câu ${n}: "${x}"`);
+    assert.equal(dungCauGo(dung, de.dapAn[n], g.gioiHan), true, `${de.id} câu ${n}: "${dung}"`);
+    assert.equal(dungCauGo(sai, de.dapAn[n], g.gioiHan), false, `${de.id} câu ${n}: "${sai}"`);
+  }
+});
+
+test('ô số, ca biên: cách viết được nhận và cách viết phải sai', () => {
+  const ca: [DeNghe, number, string[], string[]][] = [
+    // Số tiền (đề in sẵn "£"): có/không "and", viết hoa, thừa khoảng trắng, "a hundred" = "one hundred".
+    [NGHE_DE3, 1, ['105', '£105', ' 105 ', '105.', 'One Hundred And Five', 'one  hundred   and five', 'one hundred five', 'a hundred and five'],
+      ['95', '150', '10.5', '1,05', '105%', '105 euros', 'one hundred', 'hundred and five', 'one hundred and fifteen', 'about one hundred and five', '105 or 95']],
+    // Gạch nối và chính tả.
+    [NGHE_DE4, 1, ['38', 'thirty-eight', 'THIRTY-EIGHT', 'thirty eight'], ['83', 'thirty', 'thirtyeight', 'thirty-eigth']],
+    // Dấu phẩy hàng nghìn.
+    [NGHE_DE5, 6, ['8,500', '8500', '£8,500', 'eight thousand five hundred', 'Eight thousand, five hundred'], ['8.500', '85,00', '9,000', 'eight thousand five', 'eight hundred and fifty']],
+    // Số thập phân.
+    [NGHE_DE11, 4, ['6.4', 'six point four', 'Six Point Four'], ['64', '6,4', '5.9', 'six four', 'six point five', 'six point four metres long']],
+    // Số điện thoại: cách nhóm không quan trọng, sai hoặc thiếu chữ số là sai.
+    [NGHE_00, 2, ['0117 496 0213', '01174960213', '0117  496  0213', '0117.496.0213', '0117-496-0213'], ['0117.496.0231', '0117 496 0231', '0117 496', '0117 496 0213 0']],
+    // Năm.
+    [NGHE_DE3, 31, ['1687', ' 1687 '], ['1678', '1867', '1,687 years']],
+    // Thứ tự và ngày tháng.
+    [NGHE_DE5, 2, ['second', '2nd', 'Second'], ['2', 'two', '3rd', 'second floor flat']],
+    [NGHE_DE5, 7, ['29', '29th', 'twenty-ninth'], ['28th', '29nd', '29 July', 'ninth']],
+  ];
+  for (const [de, n, dung, sai] of ca) {
+    const g = nhomCuaDe(de).find((x) => x.tu <= n && n <= x.den)!;
+    for (const x of dung) assert.equal(dungCauGo(x, de.dapAn[n], g.gioiHan), true, `${de.id} câu ${n}: "${x}" phải đúng`);
+    for (const x of sai) assert.equal(dungCauGo(x, de.dapAn[n], g.gioiHan), false, `${de.id} câu ${n}: "${x}" phải sai`);
+  }
+});
 const nhomThu: Nhom[] = [
   { id: 'g1', tu: 1, den: 2, dang: 'note', huongDan: '', gioiHan: { tu: 1 }, dong: ['[[1]] [[2]]'] },
   { id: 'g2', tu: 3, den: 4, dang: 'tfng', huongDan: '', cau: [{ n: 3, s: '' }, { n: 4, s: '' }] },
@@ -588,7 +653,7 @@ test('Đề 10 (Tập 5 · Ngày 16): 9 dạng Reading có diagram/short/sentenc
   // Sơ đồ lòng Trái Đất: đủ 4 ô điền (7–10) trên hình; đáp án số "2,900" nhận cả "2900".
   const sd = nhomCuaDe(DOC_DE10).find((g) => g.dang === 'diagram')!;
   assert.deepEqual(sd.hinh!.ve.filter((v) => v.t === 'o').map((v) => (v as { n: number }).n).sort((a, b) => a - b), [7, 8, 9, 10]);
-  assert.deepEqual(DOC_DE10.dapAn[7].a, ['2,900', '2900']);
+  assert.deepEqual(DOC_DE10.dapAn[7].a.slice(0, 2), ['2,900', '2900']);
   // Listening: chọn TWO — hai đáp án khác nhau, cùng khai ở cả hai câu; matching 6 toà nhà / 8 quy định (2 nhiễu).
   const m2 = nhomCuaDe(NGHE_DE10).find((g) => g.dang === 'mcq2')!;
   for (const n of m2.nhieu!.ns) assert.deepEqual(NGHE_DE10.dapAn[n].a, ['A', 'D']);

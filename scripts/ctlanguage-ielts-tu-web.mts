@@ -176,7 +176,9 @@ function soLieu(t: Bat): string | undefined {
     if (f.steps?.length) dong.push(f.steps.map((s: Bat, i: number) => `${i + 1}. ${s.label}${s.note ? ` (${s.note})` : ''}`).join(' → '));
     return dong.join('\n');
   };
-  if (t.figure) return [mot(t.figure), t.figure2 ? mot(t.figure2) : ''].filter(Boolean).join('\n\n');
+  // Bản đồ không có chuỗi số: dùng phần mô tả hai bản đồ trong `moTaSo`.
+  const coBanDo = t.figure?.kind === 'map' || t.figure2?.kind === 'map';
+  if (t.figure && !coBanDo) return [mot(t.figure), t.figure2 ? mot(t.figure2) : ''].filter(Boolean).join('\n\n');
   if (t.bieuDo?.loai === 'cot') return [`${t.bieuDo.tieuDe} (${t.bieuDo.donVi})`, ...t.bieuDo.chuoi.map((s: Bat) => `${s.ten}: ${t.bieuDo.nhom.map((c: string, i: number) => `${c} — ${s.so[i]}`).join('; ')}`)].join('\n');
   if (t.bieuDo?.loai === 'bang') return [t.bieuDo.tieuDe, t.bieuDo.dau.join(' | '), ...t.bieuDo.hang.map((h: string[]) => h.join(' | '))].join('\n');
   return t.moTaSo ? String(t.moTaSo).split(/Main features?:/i)[0]!.trim() : undefined;
@@ -196,7 +198,7 @@ function deViet(so: number, muc: string, d: Bat): DeThi {
             id: String(t.so), kieu: 'viet', vietTask: t.so, vietToiThieu: t.minTu, diem: t.so,
             de: boDam(t.de), ...(hinh ? { moTaHinh: hinh } : {}),
             mau: boDam(t.mau.s),
-            giaiThich: `Gợi ý làm bài: ${(t.goiY as string[]).map(boDam).join(' · ')} — Bài mẫu ${t.mau.band}: ${(t.mau.phanTich as string[]).map(boDam).join(' ')}`.slice(0, 4000),
+            giaiThich: `Gợi ý làm bài: ${(t.goiY as string[]).map(boDam).join(' · ')} — Bài mẫu ${t.mau.band}: ${(t.mau.phanTich as string[]).map(boDam).join(' ')}`,
           } satisfies CauThi],
         } satisfies NhomCau;
       }),

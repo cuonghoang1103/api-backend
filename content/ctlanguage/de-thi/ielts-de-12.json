@@ -313,7 +313,11 @@
        "kieu": "dien",
        "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nAlternative sailings — Wednesday 10 June, 07.15 — Details: cabin passengers get free (8) … · extra to pay: £___ · long vehicles must check in (10) … minutes before departure",
        "dapAn": [
-        "125"
+        "125",
+        "one hundred and twenty-five",
+        "one hundred and twenty five",
+        "one hundred twenty-five",
+        "a hundred and twenty-five"
        ],
        "giaiThich": "Chuỗi số: 29 (thêm người) + 46 (xe dài) + 50 (cabin) — Aoife chưa đọc tổng thì đã cộng phí đổi vé 15 ⇒ \"a hundred and forty\"; rồi miễn phí đó: \"I'm not going to charge you the fee. So it's just the £125.\" ⇒ 125. Số 140 được nói HAI lần (Lachlan nhắc lại) trước khi bị rút — bẫy đậm nhất Part 1."
       },
@@ -323,7 +327,8 @@
        "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nAlternative sailings — Wednesday 10 June, 07.15 — Details: cabin passengers get free (8) … · extra to pay: £(9) … · long vehicles must check in ___ minutes before departure",
        "dapAn": [
         "75",
-        "seventy-five"
+        "seventy-five",
+        "seventy five"
        ],
        "giaiThich": "Ba mốc: 45 phút (\"It is for cars\"), một giờ (\"that was true up to last year\"), \"It's seventy-five minutes now\" ⇒ 75. Bảng ghi \"long vehicles\" — đối chiếu loại xe để loại 45. Kiểm bằng phép tính: tàu 7.15, có mặt 6.00 ⇒ 75 phút."
       }

@@ -22,7 +22,7 @@ import { usePhuDe } from './usePhuDe';
 import LOI from './loi.json';
 import css from './phanUng.module.css';
 
-/** câu vừa dùng của từng chuyện: đi hết lượt mới lặp */ const ganCau = new Map<Chuyen, number[]>(); /** nói dài mấy thì cũng về trong chừng này (ms) */ const TOI_DA = 6_400;
+/** câu vừa dùng của từng chuyện: đi hết lượt mới lặp */ const ganCau = new Map<Chuyen, number[]>(); /** nói dài mấy thì cũng về trong chừng này (ms) */ const TOI_DA = 6_400; /** có dòng chỉ dẫn thì đứng đủ lâu để đọc (ms) */ const DOC_KEO = 5_200;
 const CHAN = 'a, button, input, textarea, select, label, video, iframe, [contenteditable="true"], [role="button"], [role="option"], [role="radio"], [role="checkbox"], [role="tab"], [role="slider"], .monaco-editor, .cm-editor, [data-cm-tranh]'; const CUA_MINH = '.ai-robot-fab, .cm-cho-nut, [data-cm-lon]';
 const giao = (a: O, b: { left: number; top: number; right: number; bottom: number }) => a.x < b.right + 4 && a.x + a.w > b.left - 4 && a.y < b.bottom + 2 && a.y + a.h > b.top - 2;
 /** Thanh đáp án dài: khung có chạm vào chữ, dấu tích hay hình bên trong không. Phần trống bên phải thì đứng nhờ được, vì con lớn không nhận bấm. */
@@ -53,7 +53,7 @@ export default function PhanUngLon({ nhay, nn, xong }: { nhay: LanNhay; /** ti�
   /* câu nói là tiếng Nhật: phụ đề không còn chỗ đứng thì chỉ kêu cảm thán, đừng nói câu người ta không hiểu */ const duocNoi = useRef(false); duocNoi.current = phuDe === 'tat' || !!bong;
   /* con nhỏ nhường chỗ */ useEffect(() => { const f = document.querySelector('.ai-robot-fab'); f?.setAttribute('data-cm-nhuong', ''); return () => { f?.setAttribute('data-cm-nhuong', 've'); window.setTimeout(() => { if (f?.getAttribute('data-cm-nhuong') === 've') f.removeAttribute('data-cm-nhuong'); }, 80); }; }, []);
   /* Kêu: chỗ đã có tiếng riêng thì câu đúng sai thường im hẳn, mốc lớn nói sau khi tiếng kia xong. Đang nói dở thì đứng lại tới khi dứt câu. */
-  const dai = useRef(Math.max(1700, Math.min(b.dai, (DAI_DONG[vua.dong] ?? b.dai) - 250))); const henVe = useRef<(ms: number) => void>(() => undefined);
+  const dai = useRef(Math.max(1700, Math.min(b.dai, (DAI_DONG[vua.dong] ?? b.dai) - 250), them.keo && phuDe !== 'tat' ? DOC_KEO : 0)); const henVe = useRef<(ms: number) => void>(() => undefined);
   useEffect(() => { const h = them.im && (chuyen === 'dung' || chuyen === 'sai') ? 0 : window.setTimeout(() => keuKemCau(them.im ? null : b.tieng, duocNoi.current ? vua.cau : null, 0), them.im ? 950 : 120);
     const bo = ngheTieng((t) => { if (!t.cau) return; const m = t.mau(); const da = performance.now() - lucDau.current; const het = Math.min(TOI_DA, da + (t.tre + m.data.length / m.nhip) * 1000 + 450); if (het > dai.current) { dai.current = het; henVe.current(het - da); } });
     return () => { bo(); window.clearTimeout(h); }; }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -65,7 +65,7 @@ export default function PhanUngLon({ nhay, nn, xong }: { nhay: LanNhay; /** ti�
     const tx = Math.max(8, Math.min(W - 8, x + co) - w); /* đội mũ theo mùa thì chóp mũ cao hơn khung: đừng để bong bóng đè lên */ const ty = y - h - 6 - (coMu ? co * 0.15 : 0); const DAY = [{ x: tx, y: ty }, { x: tx, y: ty - 22 }]; const trai = { x: x - w - 6, y: y + co * 0.3 - h / 2 }; /* phải đứng nhờ lên một dòng đường dẫn thì chữ cho bấm xuyên qua, còn nút tắt tiếng thì không được chặn: ẩn nó */ const nut = oNut.current; const chanNut = (c: { x: number; y: number }, q: boolean) => q && !!nut && vuong({ x: c.x + nut.offsetLeft, y: c.y + nut.offsetTop, w: nut.offsetWidth, h: nut.offsetHeight }); const lenDau = (c: { x: number; y: number }, q: boolean) => datBong({ khongNut: chanNut(c, q), duoi: 'day', st: { left: c.x - x, top: c.y - y, ['--dx' as string]: `${Math.max(16, c.x + w - (x + co * 0.5) - 5)}px` } });
     for (const q of [false, true]) { const c = DAY.find((d) => !vuong({ ...d, w, h }, q, q)); if (c) { lenDau(c, q); return; } if (trai.x > 8 && !vuong({ ...trai, w, h }, q, q)) { datBong({ khongNut: chanNut(trai, q), duoi: 'phai', st: { left: trai.x - x, top: trai.y - y } }); return; } } datBong(null); }, [san, vuaTat, phuDe]); // eslint-disable-line react-hooks/exhaustive-deps
   const phao = (b.hat === 'phao' || b.hat === 'phaoLon') && !vua.nhe; const thua = [1, 0.8, 0.55, 0.35][docNac()]; const hat = useMemo(() => (phao ? [] : taoHat(vua.nhe && b.hat !== 'timNhe' ? 'sao' : b.hat === 'khoi' && vua.dong !== 'caCao' ? null : b.hat, nhay.lan * 37 + 11, thua)), [b.hat, nhay.lan, vua.nhe, phao, thua]);
-  const tatTieng = () => { datTiengTat(true); datVuaTat(true); const da = performance.now() - lucDau.current; dai.current = da + 3400; henVe.current(3400); }; const chuNoi = vuaTat ? (en ? 'Muted. Turn it back on in Settings, CuongMini.' : 'Mình im rồi. Bật lại ở Cài đặt, mục CuongMini.') : phuDe === 'tat' ? '' : LOI[chuyen][vua.i][en ? 1 : 0]; const coNut = coLoa && !vuaTat; const nhanNut = en ? 'Mute CuongMini' : 'Tắt tiếng CuongMini';
+  const tatTieng = () => { datTiengTat(true); datVuaTat(true); const da = performance.now() - lucDau.current; dai.current = da + 3400; henVe.current(3400); }; const chuNoi = vuaTat ? (en ? 'Muted. Turn it back on in Settings, CuongMini.' : 'Mình im rồi. Bật lại ở Cài đặt, mục CuongMini.') : phuDe === 'tat' ? '' : LOI[chuyen][vua.i][en ? 1 : 0]; /* phụ đề tắt là không hiện chữ nào, kể cả lời dẫn */ const keo = vuaTat || phuDe === 'tat' ? '' : them.keo?.[en ? 1 : 0] ?? ''; const coNut = coLoa && !vuaTat; const nhanNut = en ? 'Mute CuongMini' : 'Tắt tiếng CuongMini';
   if (!san) return null; const { cho, nut, chat } = san; const k = Math.max(cho.co, 84) / 100;
   return createPortal(
     <div className={css.lop} data-cm-lon data-chuyen={chuyen} data-thu={thu || undefined}>
@@ -76,7 +76,7 @@ export default function PhanUngLon({ nhay, nn, xong }: { nhay: LanNhay; /** ti�
         {hat.map((h, i) => <MotHat key={i} h={h} k={k} />)}
         {b.huy && !chat && <span className={css.huy} aria-hidden><svg viewBox="0 0 24 24"><path d={HINH.sao} fill="#ff9d1c" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" /></svg><b>{b.huy}</b></span>}
         {!chat && (chuNoi || coNut) && <div ref={oBong} className={css.bong} data-duoi={bong?.duoi ?? 'day'} data-tron={!chuNoi || undefined} style={{ maxWidth: Math.min(340, window.innerWidth - 24), ...(bong?.st ?? { visibility: 'hidden' }) }}>
-          {chuNoi && <span role={vuaTat ? 'status' : undefined} aria-hidden={vuaTat ? undefined : true}>{chuNoi}</span>}
+          {chuNoi && <span role={vuaTat ? 'status' : undefined} aria-hidden={vuaTat ? undefined : true}>{chuNoi}{keo && <em className={css.keo}>{keo}</em>}</span>}
           {coNut && <button ref={oNut} type="button" className={css.nutIm} data-im style={bong?.khongNut ? { visibility: 'hidden' } : undefined} onMouseDown={(e) => e.preventDefault()} onClick={tatTieng} aria-label={nhanNut} title={nhanNut}><Volume2 size={16} aria-hidden /></button>}
         </div>}
       </div>

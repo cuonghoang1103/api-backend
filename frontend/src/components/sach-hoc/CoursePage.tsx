@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
-import { baoHoc } from '../cuongmini/gan/baoHoc';
+import { baoHoc, nghiDuoc } from '../cuongmini/gan/baoHoc';
+import { loiMoKhoa, loiXongPhan } from '../cuongmini/loiNhan/loiDan';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Check, List, X, Clock, CalendarDays, BookOpen, Wrench, RotateCcw } from 'lucide-react';
@@ -428,8 +429,15 @@ export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tra
     const l = course.readyLessons.find((x) => x.kind !== 'intro' && !tien.done.includes(x.id));
     if (!l) return null;
     const d = course.dayOf(l.id);
-    return { id: l.id, title: l.title, ngay: d ? course.dayName(d.n) : '' };
+    return { id: l.id, title: l.title, minutes: l.minutes, ngay: d ? course.dayName(d.n) : '' };
   }, [course, tien.done]);
+  /* CuongMini chào lúc mở khoá và nhắc bài kế. Mỗi khoá một lần trong phiên; đợi màn chào buổi sáng đóng; mở thẳng vào một bài thì im, vì đang đọc rồi. */
+  const doiChao = chaoMo || (isAuthenticated && !tien.synced) || (view.t === 'lesson' && view.id !== INTRO.id);
+  useEffect(() => {
+    if (doiChao) return undefined; const k = `cm.moKhoa.${course.storageKey}`;
+    const h = window.setTimeout(() => { try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch { return; } baoHoc('mo', { keo: loiMoKhoa(baiTiep, baiTiep?.ngay ?? '') }); }, 2200);
+    return () => window.clearTimeout(h);
+  }, [doiChao, baiTiep, course.storageKey]);
   const danhSachGoi = useMemo(
     () => (full?.blocks ?? []).flatMap((b) => (b.t === 'phatam' ? b.items.map((x) => ({ text: x.text, ipa: x.ipa })) : [])),
     [full],
@@ -495,7 +503,13 @@ export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tra
     quenBaiLam(course.storageKey, baiTapIds);
     setLuotLam((n) => n + 1); // dựng lại các bài tập ở trạng thái trống
   };
-  const xongBai = () => { if (lesson && !tien.done.includes(lesson.id)) { tien.setDone(lesson.id, true); baoHoc('xong'); } };
+  /** Vừa xong một phần: khen, chỉ phần kế; nửa buổi thì rủ nghỉ; trọn buổi thì mừng to. */
+  const mungXong = (id: string, im = false) => {
+    const d = course.dayOf(id), sau = d ? DAYS.slice(DAYS.indexOf(d) + 1).find((x) => x.lessons.some(isReady)) : undefined;
+    const r = loiXongPhan({ cacPhan: d?.lessons.filter(isReady) ?? [], id, done: tien.done, buoi: d ? course.dayName(d.n) : '', buoiSau: sau ? course.dayName(sau.n) : null });
+    baoHoc(r.nghi && nghiDuoc() ? 'nghi' : r.viec, { im, keo: r.keo });
+  };
+  const xongBai = () => { if (lesson && !tien.done.includes(lesson.id)) { tien.setDone(lesson.id, true); mungXong(lesson.id); } };
   const markDone = () => { if (!lesson) return; if (tien.done.includes(lesson.id)) tien.setDone(lesson.id, false); else xongBai(); };
   // Video theo MỤC của bài đang mở (videoNeo) — hàm thuần, tính một lần mỗi lần vẽ.
   const neoBai = lesson ? chiaNeo(lesson.id, course.videoNeo?.[lesson.id], full?.blocks) : null;
@@ -519,6 +533,8 @@ export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tra
   /* Đổi phong cách giữa bài: giữ đúng phần đang học. `?trang=` là số trang của vỏ mới; ở Cổ điển (một trang dài) nó đi theo chỗ đang cuộn. */
   const coHaiVo = !!nutVo;
   useLopHtml('vo-noi', coHaiVo);
+  /* Cột hỏi đáp đang mở: robot nổi đứng cao hơn ô gõ và nút gửi (luật ở ui-v2.css). */
+  useLopHtml('co-cot-gia-su', !dungVoBai && !anGiaSu && !tranMan);
   const moc = useMemo(() => (coHaiVo && full?.blocks ? mocTrang(chiaTrang(full.blocks)) : []), [coHaiVo, full]);
   const mocKhoi = useMemo(() => { const h = new Set((full?.blocks ?? []).flatMap((b, i) => (b.t === 'h' ? [`vt-${i}`] : []))); return new Set(moc.filter((m): m is string => !!m && !h.has(m))); }, [moc, full]);
   const voTruoc = useRef(dungVoBai);
@@ -580,6 +596,7 @@ export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tra
               onVe={() => go({ t: 'plan' })}
               onSach={() => go({ t: 'sach', n: dayVo.n })}
               onDanhDau={tien.setDone}
+              onMungXong={mungXong}
               onXoaDiem={daLam.length > 0 ? xoaDiem : undefined}
               luotLam={luotLam}
               dauBai={dauBai}

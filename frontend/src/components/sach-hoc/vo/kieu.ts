@@ -62,6 +62,7 @@ export type VoBaiProps = {
   onSach: () => void;
   /** Đánh dấu / bỏ đánh dấu đã học. */
   onDanhDau: (id: string, xong: boolean) => void;
+  /** CuongMini khen, chỉ phần kế, rủ nghỉ (loiDan.ts); gọi TRƯỚC onDanhDau vì đếm theo sổ cũ */ onMungXong: (id: string, im: boolean) => void;
   /** Có bài đã chấm thì mới đưa. */
   onXoaDiem?: () => void;
   /** Đổi ⇒ dựng lại các bài tập ở trạng thái trống. */

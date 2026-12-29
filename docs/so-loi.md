@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Web khoá ngoại ngữ — CuongMini đứng đè lên nút gửi của khung hỏi đáp (CMDAN3012)
+- **Triệu chứng:** màn từ 1280px, cột hỏi đáp mở bên phải thì robot nổi nằm đúng trên nút gửi.
+- **Nguyên nhân:** cột hỏi đáp cao tới sát đáy màn, ô gõ nằm ngay góc phải dưới, cùng chỗ với robot; trang này chưa báo cho robot biết.
+- **Cách sửa:** (commit cùng mục này) trang gắn lớp `co-cot-gia-su` khi cột đang mở, `ui-v2.css` nâng robot lên trên ô gõ. Cùng lượt thêm lời dẫn của CuongMini lúc mở khoá, xong một phần và nửa buổi (`loiNhan/loiDan.ts`).
+- **Ảnh hưởng:** mọi khoá ngoại ngữ ở giao diện có cột hỏi đáp.
+- **Bài học:** thêm khung nào chạm góc phải dưới thì phải kiểm chỗ đứng của robot trong cùng lượt.
+
 ### 30/12/2026 — Web khoá học, khu ngoại ngữ — Tuyết đè lên chữ, lướt cột bài học thì tuyết đứng yên (TUYETCUON3012)
 - **Triệu chứng:** lướt cột bài bên trái, thẻ trôi đi còn tuyết ở lại, phủ lên tên bài; tuyết còn nằm ngay trên chữ "Lịch học của bạn".
 - **Nguyên nhân:** cột bài vừa ghim vừa tự cuộn trên cùng một phần tử, hàm `thuoc` thấy "ghim" là trả về ngay nên không biết nó cuộn. Khung có tiêu đề gắn trên viền, hoặc nền trùng màu trang, vẫn bị tính là chỗ đọng.

@@ -56,7 +56,7 @@ const laThi = (d: string): boolean => /^\/exam\/.+/.test(d) || /^\/language\/[^/
 export const imLang = (duong: string): boolean => laThi(duong) || laTien(duong);
 /** Mức người dùng chọn có cho nhảy ra to không. */
 export const lonDuoc = (ma: MaTinhHuong, muc: MucVui): boolean => { const t: TinhHuong = TINH_HUONG[ma]; return !!t.lon && (muc === 'vui' || (muc === 'vua' && !!t.moc)); };
-export interface ThemChuyen { /** đã nộp bài, đang xem kết quả: trang thi cũng được diễn */ sauNop?: boolean; /** chỗ này có tiếng đúng, sai riêng: không kêu chồng */ im?: boolean; /** điểm 0..1 của bài vừa xong, để chọn câu vừa sức */ diem?: number }
+export interface ThemChuyen { /** đã nộp bài, đang xem kết quả: trang thi cũng được diễn */ sauNop?: boolean; /** chỗ này có tiếng đúng, sai riêng: không kêu chồng */ im?: boolean; /** điểm 0..1 của bài vừa xong, để chọn câu vừa sức */ diem?: number; /** dòng chỉ dẫn dưới câu nói, [Việt, Anh]: học gì tiếp */ keo?: readonly [vi: string, en: string] }
 /** Đếm đúng, sai liền nhau trong Code Lab để chọn chuyện: ba bài đúng ngay lần đầu là "vào guồng", sai ba lần cùng một bài là "kể cho vịt nghe". */
 export function chuyenChamXong({ dat, tong, loi, saiLien }: { dat: number; tong: number; loi: boolean; /** kể cả lần này */ saiLien: number }): MaTinhHuong { if (tong > 0 && dat === tong) return 'codelab.xanh'; if (saiLien >= 3 && saiLien % 3 === 0) return 'codelab.keLoi'; return loi || dat === 0 ? 'codelab.loi' : 'codelab.do'; }
 

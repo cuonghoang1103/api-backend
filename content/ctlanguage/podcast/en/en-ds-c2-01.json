@@ -1,0 +1,505 @@
+{
+  "id": "en-ds-c2-01",
+  "nn": "en",
+  "danhMuc": "doi-song",
+  "cap": "C2",
+  "so": 1,
+  "tieuDe": "Eleven Readings and an Afternoon",
+  "tieuDeViet": "Đọc mười một lần, mất trọn một buổi chiều",
+  "moTa": "Imogen làm video nấu ăn, và có một người lạ tên Old Salt dưới video nào cũng để lại một câu chê lịch sự. Cô đã soạn sẵn lời đáp trả cay độc. Người bạn Fergus nghe cô đọc lại từng bình luận, rồi bỗng bảo cô đọc chậm lại một câu. Hội thoại C2: mỉa mai, nói giảm, và điều không ai nói thẳng ra.",
+  "chuDe": "Bình luận trên mạng & gia đình",
+  "bieuTuong": "bubble.left.and.bubble.right.fill",
+  "nguoi": [
+    {
+      "ma": "I",
+      "ten": "Imogen",
+      "giong": "uk-nu",
+      "vai": "người làm video nấu ăn"
+    },
+    {
+      "ma": "F",
+      "ten": "Fergus",
+      "giong": "uk-nam",
+      "vai": "bạn thân lâu năm"
+    }
+  ],
+  "loi": [
+    {
+      "ai": "F",
+      "t": "You've got the look of a woman who's been reading the comments again.",
+      "v": "Trông mặt cậu là biết lại vừa đọc bình luận."
+    },
+    {
+      "ai": "I",
+      "t": "I have not been reading the comments. I've been reading one comment. Eleven times.",
+      "v": "Tớ đâu có đọc bình luận. Tớ đọc một bình luận. Mười một lần."
+    },
+    {
+      "ai": "F",
+      "t": "Ah, well, that's altogether healthier. Go on, then. Let's have it.",
+      "v": "À, thế thì lành mạnh hơn hẳn. Nào, đọc đi. Cho tớ nghe với."
+    },
+    {
+      "ai": "I",
+      "t": "\"Competent enough, though one does wonder whether the presenter has ever actually met an onion.\"",
+      "v": "\"Cũng tạm gọi là biết việc, dù người xem không khỏi tự hỏi liệu cô dẫn chương trình đã từng gặp củ hành nào ngoài đời chưa.\"",
+      "np": [
+        {
+          "mau": "one + does + V",
+          "giai": "\"one\" chỉ người ta nói chung, kể cả người nói; thêm \"does\" để nhấn. Giọng kẻ cả, hơi cổ.",
+          "vd": "One does tire of these endless meetings.",
+          "vdV": "Người ta cũng phát mệt với những cuộc họp lê thê này chứ."
+        }
+      ]
+    },
+    {
+      "ai": "F",
+      "t": "That's… I'm sorry, that's rather good.",
+      "v": "Câu đó… tớ xin lỗi, nhưng câu đó viết hay đấy."
+    },
+    {
+      "ai": "I",
+      "t": "You're supposed to be on my side.",
+      "v": "Cậu phải đứng về phía tớ chứ."
+    },
+    {
+      "ai": "F",
+      "t": "I am on your side. I'm simply not prepared to pretend it isn't well turned. Who's it from?",
+      "v": "Tớ vẫn đứng về phía cậu. Chỉ là tớ không định giả vờ rằng câu ấy viết không khéo. Ai viết thế?",
+      "np": [
+        {
+          "mau": "not be prepared to + V",
+          "giai": "Không sẵn lòng, dứt khoát không chịu làm gì (không liên quan tới \"chuẩn bị\").",
+          "vd": "I'm not prepared to pay twice for the same mistake.",
+          "vdV": "Tôi không đời nào trả tiền hai lần cho cùng một lỗi."
+        }
+      ]
+    },
+    {
+      "ai": "I",
+      "t": "Somebody calling himself Old Salt. He's under every video. Never rude, mind you, never anything you could report. Just this steady drip of disappointment.",
+      "v": "Một người tự xưng là Old Salt. Video nào ông ta cũng có mặt. Không bao giờ thô lỗ nhé, không có gì để mà báo cáo. Chỉ là một dòng thất vọng nhỏ giọt, đều đều."
+    },
+    {
+      "ai": "F",
+      "t": "And you've replied, I take it.",
+      "v": "Và cậu đã trả lời rồi, tớ đoán thế."
+    },
+    {
+      "ai": "I",
+      "t": "I've drafted something. It's scathing. It took me the best part of an afternoon.",
+      "v": "Tớ soạn sẵn rồi. Cay độc lắm. Mất của tớ gần trọn buổi chiều.",
+      "np": [
+        {
+          "mau": "the best part of + khoảng thời gian/số lượng",
+          "giai": "Gần trọn, phần lớn (không phải \"phần hay nhất\").",
+          "vd": "We waited for the best part of an hour.",
+          "vdV": "Bọn tôi đợi gần trọn một tiếng."
+        }
+      ]
+    },
+    {
+      "ai": "F",
+      "t": "An afternoon you might otherwise have frittered away on, say, your job.",
+      "v": "Một buổi chiều mà lẽ ra cậu đã phí hoài vào, ví dụ như, công việc của cậu.",
+      "np": [
+        {
+          "mau": "might otherwise have + V3",
+          "giai": "Lẽ ra đã… nếu không có chuyện vừa kể: giả định quá khứ gói gọn trong chữ \"otherwise\".",
+          "vd": "The delay gave us time we might otherwise have wasted.",
+          "vdV": "Sự chậm trễ cho chúng tôi quãng thời gian lẽ ra đã bị lãng phí."
+        }
+      ]
+    },
+    {
+      "ai": "I",
+      "t": "Don't be arch, Fergus, it doesn't suit you. Do you want to hear it or not?",
+      "v": "Đừng có giở giọng bỡn cợt, Fergus, không hợp với cậu đâu. Cậu có muốn nghe không thì bảo?"
+    },
+    {
+      "ai": "F",
+      "t": "I want to hear it very much, and then I want you to delete it.",
+      "v": "Tớ rất muốn nghe, rồi sau đó tớ muốn cậu xoá nó đi."
+    },
+    {
+      "ai": "I",
+      "t": "Oh, here we go. \"Rise above it.\"",
+      "v": "Đấy, lại bắt đầu. \"Hãy đứng cao hơn chuyện đó.\""
+    },
+    {
+      "ai": "F",
+      "t": "I wouldn't dream of saying anything so dreary. I'm saying he's had eleven readings and an afternoon out of you for the price of one sentence. By any reckoning, he's winning.",
+      "v": "Tớ chẳng đời nào nói một câu chán ngắt như thế. Tớ chỉ nói là ông ta bỏ ra đúng một câu mà lấy được của cậu mười một lần đọc cộng một buổi chiều. Tính kiểu gì thì ông ta cũng đang thắng.",
+      "np": [
+        {
+          "mau": "wouldn't dream of + V-ing",
+          "giai": "Chẳng đời nào làm, không dám nghĩ tới: phủ nhận mạnh mà vẫn lịch sự.",
+          "vd": "I wouldn't dream of asking you to pay.",
+          "vdV": "Tôi đâu đời nào dám để bạn trả tiền."
+        }
+      ]
+    },
+    {
+      "ai": "I",
+      "t": "So I'm to let it stand? Let four thousand people think I can't chop an onion?",
+      "v": "Vậy tớ phải để yên thế à? Để bốn nghìn người nghĩ tớ không biết thái hành?",
+      "np": [
+        {
+          "mau": "be to + V",
+          "giai": "Phải, được cho là sẽ làm gì theo sắp đặt hay mệnh lệnh của người khác; ở câu hỏi thường tỏ ý bất bình.",
+          "vd": "Am I to understand that nobody called him?",
+          "vdV": "Tôi phải hiểu là chẳng ai gọi cho anh ấy sao?"
+        }
+      ]
+    },
+    {
+      "ai": "F",
+      "t": "Four thousand people watched you chop one. I dare say they've drawn their own conclusions.",
+      "v": "Bốn nghìn người đã nhìn cậu thái một củ. Tớ dám chắc họ đã tự rút ra kết luận rồi."
+    },
+    {
+      "ai": "I",
+      "t": "It isn't the onion, though. It's the tone. That air of having expected no better.",
+      "v": "Nhưng vấn đề đâu phải củ hành. Mà là cái giọng. Cái vẻ như thể ông ta vốn chẳng trông đợi gì hơn."
+    },
+    {
+      "ai": "F",
+      "t": "Now that's interesting. Expected of whom? He's never met you.",
+      "v": "Chỗ này hay đây. Trông đợi ở ai? Ông ta có gặp cậu bao giờ đâu."
+    },
+    {
+      "ai": "I",
+      "t": "That's just what it sounds like. As though I'd been given every advantage and had somehow contrived to squander it.",
+      "v": "Nghe nó đúng như thế đấy. Cứ như tớ được trao đủ mọi lợi thế mà không hiểu sao vẫn phung phí cho bằng hết."
+    },
+    {
+      "ai": "F",
+      "t": "You're getting an awful lot out of fifteen words about an onion.",
+      "v": "Từ mười lăm chữ về củ hành mà cậu đọc ra được nhiều thứ ghê."
+    },
+    {
+      "ai": "I",
+      "t": "Am I? Perhaps I am.",
+      "v": "Thế à? Có lẽ thế thật."
+    },
+    {
+      "ai": "F",
+      "t": "What else does he say? You mentioned every video.",
+      "v": "Ông ta còn viết gì nữa? Cậu bảo là video nào cũng có mà."
+    },
+    {
+      "ai": "I",
+      "t": "The bread one was, \"A brave attempt.\" The fish one was, \"Not how it was done in my day, but no doubt there are reasons.\" And at Christmas he just put, \"Your grandmother used lard.\"",
+      "v": "Video bánh mì thì: \"Một nỗ lực dũng cảm.\" Video cá thì: \"Thời tôi không làm thế, nhưng hẳn là có lý do.\" Còn dịp Giáng sinh ông ta chỉ viết: \"Bà cô dùng mỡ lợn.\""
+    },
+    {
+      "ai": "F",
+      "t": "Imogen.",
+      "v": "Imogen này."
+    },
+    {
+      "ai": "I",
+      "t": "What?",
+      "v": "Gì?"
+    },
+    {
+      "ai": "F",
+      "t": "Read me that last one again. Slowly.",
+      "v": "Đọc lại cho tớ câu cuối. Chậm thôi."
+    },
+    {
+      "ai": "I",
+      "t": "\"Your grandmother used…\" Oh. Oh, no.",
+      "v": "\"Bà cô dùng…\" Ôi. Ôi, không."
+    },
+    {
+      "ai": "F",
+      "t": "I may be wide of the mark, of course. I suppose any number of strangers might hold views on your grandmother's pastry.",
+      "v": "Dĩ nhiên có thể tớ đoán trật. Chắc cũng khối người lạ có ý kiến về món vỏ bánh của bà cậu.",
+      "khac": [
+        {
+          "kieu": "trang trọng",
+          "t": "I could, of course, be mistaken.",
+          "v": "Tất nhiên, có thể tôi nhầm."
+        },
+        {
+          "kieu": "thân mật",
+          "t": "I might be way off here.",
+          "v": "Có khi tớ đoán trật lất."
+        }
+      ]
+    },
+    {
+      "ai": "I",
+      "t": "He told me he didn't know how to work the internet. He rings me up to ask what the weather's doing.",
+      "v": "Bố bảo tớ là bố không biết dùng mạng. Bố còn gọi điện hỏi tớ thời tiết thế nào cơ mà."
+    },
+    {
+      "ai": "F",
+      "t": "When did you last ring him, as a matter of interest?",
+      "v": "Hỏi cho biết thôi, lần cuối cậu gọi cho bố là khi nào?"
+    },
+    {
+      "ai": "I",
+      "t": "That's a low blow.",
+      "v": "Đòn đó chơi xấu đấy."
+    },
+    {
+      "ai": "F",
+      "t": "It was meant as a question. I'm aware it landed as something else.",
+      "v": "Tớ chỉ định hỏi. Tớ biết là nó tới tai cậu thành thứ khác."
+    },
+    {
+      "ai": "I",
+      "t": "We had words in the summer. About my leaving the firm. He said he was sure I knew what I was doing, in the voice he uses for people who don't.",
+      "v": "Hồi hè hai bố con to tiếng. Chuyện tớ bỏ công ty. Bố bảo bố chắc là tớ biết mình đang làm gì, bằng cái giọng bố dành cho những người không biết.",
+      "np": [
+        {
+          "mau": "sở hữu cách + V-ing (my leaving)",
+          "giai": "Danh động từ có chủ ngữ riêng; dùng my/his/their trong văn phong trang trọng, chuẩn mực.",
+          "vd": "She was annoyed about my arriving late.",
+          "vdV": "Cô ấy bực chuyện tôi đến muộn."
+        }
+      ]
+    },
+    {
+      "ai": "F",
+      "t": "And ever since then he's watched every single thing you've made, the day it came out, and taken the trouble to write.",
+      "v": "Và từ dạo đó, cậu làm ra cái gì bác cũng xem, đúng ngày nó ra, rồi còn cất công ngồi viết.",
+      "np": [
+        {
+          "mau": "take the trouble to + V",
+          "giai": "Cất công, chịu khó làm gì dù không bắt buộc.",
+          "vd": "Thank you for taking the trouble to call.",
+          "vdV": "Cảm ơn bạn đã cất công gọi."
+        }
+      ]
+    },
+    {
+      "ai": "I",
+      "t": "To criticise.",
+      "v": "Viết để chê."
+    },
+    {
+      "ai": "F",
+      "t": "To criticise, granted. I'm not suggesting he's covered himself in glory. But people who've given up on you don't generally notice the lard.",
+      "v": "Để chê, cứ cho là vậy. Tớ không bảo bác hành xử vẻ vang gì. Nhưng người đã hết hy vọng vào cậu thì thường chẳng để ý tới chuyện mỡ lợn đâu.",
+      "khac": [
+        {
+          "kieu": "nhấn mạnh",
+          "t": "Say what you like about him, he has been paying attention.",
+          "v": "Muốn nói gì về bác thì nói, nhưng bác vẫn dõi theo cậu đấy."
+        }
+      ]
+    },
+    {
+      "ai": "I",
+      "t": "I can't decide whether that's the kindest thing you've ever said or the most irritating.",
+      "v": "Tớ không biết đây là câu tử tế nhất hay câu đáng ghét nhất cậu từng nói nữa."
+    },
+    {
+      "ai": "F",
+      "t": "I aim for both. So what's to become of the masterpiece?",
+      "v": "Tớ nhắm cả hai. Thế kiệt tác kia rồi sẽ ra sao?"
+    },
+    {
+      "ai": "I",
+      "t": "I'll delete it. No, I'll keep it. I'll show it to him when he's eighty.",
+      "v": "Tớ sẽ xoá. Không, tớ giữ lại. Bao giờ bố tám mươi tớ đưa cho bố xem."
+    },
+    {
+      "ai": "F",
+      "t": "And in the meantime?",
+      "v": "Còn trong lúc chờ đợi?"
+    },
+    {
+      "ai": "I",
+      "t": "In the meantime, I might do a pastry one. And I might say, in passing, that I've never quite got the hang of lard, and that if anybody out there happened to know how it was done properly…",
+      "v": "Trong lúc chờ, chắc tớ làm một video về vỏ bánh. Và chắc tớ sẽ nói bâng quơ rằng tớ chưa bao giờ dùng mỡ lợn cho ra hồn, và nếu ngoài kia có ai tình cờ biết cách làm đúng…",
+      "np": [
+        {
+          "mau": "happen to + V",
+          "giai": "Tình cờ, \"biết đâu lại…\": làm lời hỏi, lời nhờ nghe như không cố ý.",
+          "vd": "If you happen to see her, say hello for me.",
+          "vdV": "Nếu tình cờ gặp cô ấy thì cho tôi gửi lời chào."
+        }
+      ]
+    },
+    {
+      "ai": "F",
+      "t": "That's shameless.",
+      "v": "Trơ trẽn thật."
+    },
+    {
+      "ai": "I",
+      "t": "It's an olive branch. It just happens to be made of pork fat.",
+      "v": "Đó là cành ô liu làm hoà. Chỉ là tình cờ nó làm bằng mỡ lợn thôi."
+    },
+    {
+      "ai": "F",
+      "t": "He'll be insufferable, you do realise.",
+      "v": "Rồi bác sẽ đắc ý không chịu nổi cho mà xem, cậu biết chứ."
+    },
+    {
+      "ai": "I",
+      "t": "Oh, unbearable. I give it ten minutes.",
+      "v": "Ôi, không chịu nổi luôn. Tớ cá là chưa tới mười phút."
+    }
+  ],
+  "tuVung": [
+    {
+      "chu": "well turned",
+      "doc": "/ˌwel ˈtɜːnd/",
+      "nghia": "(câu chữ) viết khéo, gọt giũa",
+      "vd": "It was a well turned compliment."
+    },
+    {
+      "chu": "steady drip",
+      "doc": "/ˈstedi drɪp/",
+      "nghia": "dòng nhỏ giọt đều đều (nghĩa bóng)",
+      "vd": "A steady drip of criticism wears you down."
+    },
+    {
+      "chu": "scathing",
+      "doc": "/ˈskeɪðɪŋ/",
+      "nghia": "(lời phê) cay độc, gay gắt",
+      "vd": "The review was scathing."
+    },
+    {
+      "chu": "frittered away",
+      "doc": "/ˈfrɪtəd əˈweɪ/",
+      "nghia": "phí hoài từng chút (fritter away)",
+      "vd": "He frittered away his savings."
+    },
+    {
+      "chu": "arch",
+      "doc": "/ɑːtʃ/",
+      "nghia": "(giọng) bỡn cợt, ra vẻ bề trên",
+      "vd": "She gave me an arch smile."
+    },
+    {
+      "chu": "dreary",
+      "doc": "/ˈdrɪəri/",
+      "nghia": "tẻ nhạt, chán ngắt",
+      "vd": "It was a dreary Sunday."
+    },
+    {
+      "chu": "contrived to",
+      "doc": "/kənˈtraɪvd tə/",
+      "nghia": "xoay xở thế nào mà lại… (thường mỉa) (contrive to V)",
+      "vd": "He contrived to miss both trains."
+    },
+    {
+      "chu": "squander",
+      "doc": "/ˈskwɒndə/",
+      "nghia": "phung phí (cơ hội, tiền bạc)",
+      "vd": "Don't squander this chance."
+    },
+    {
+      "chu": "wide of the mark",
+      "doc": "/waɪd əv ðə mɑːk/",
+      "nghia": "đoán trật, sai xa",
+      "vd": "My guess was wide of the mark."
+    },
+    {
+      "chu": "low blow",
+      "doc": "/ləʊ bləʊ/",
+      "nghia": "đòn chơi xấu, lời nói đánh vào chỗ đau",
+      "vd": "Mentioning his divorce was a low blow."
+    },
+    {
+      "chu": "had words",
+      "doc": "/hæd wɜːdz/",
+      "nghia": "cãi nhau, to tiếng (have words)",
+      "vd": "They had words over the bill."
+    },
+    {
+      "chu": "covered himself in glory",
+      "doc": "/ˈkʌvəd hɪmˈself ɪn ˈɡlɔːri/",
+      "nghia": "hành xử vẻ vang; hay dùng phủ định để mỉa (cover oneself in glory)",
+      "vd": "The team hardly covered itself in glory."
+    },
+    {
+      "chu": "got the hang of",
+      "doc": "/ɡɒt ðə hæŋ əv/",
+      "nghia": "quen tay, làm được (get the hang of)",
+      "vd": "I never got the hang of chopsticks."
+    },
+    {
+      "chu": "olive branch",
+      "doc": "/ˈɒlɪv brɑːntʃ/",
+      "nghia": "\"cành ô liu\", cử chỉ làm hoà",
+      "vd": "He offered an olive branch after the argument."
+    },
+    {
+      "chu": "lard",
+      "doc": "/lɑːd/",
+      "nghia": "mỡ lợn (dùng làm bánh)",
+      "vd": "Some bakers still use lard in their pastry."
+    }
+  ],
+  "yNghia": "Câu chê dai dẳng nhất đôi khi đến từ người quan tâm mình nhất mà không biết nói ra sao. Trước khi gửi lời đáp trả, hãy đọc lại thật chậm: ai mới viết được câu này, và họ đang muốn nói gì? Không phải lời chê nào cũng đáng tha, nhưng có lời chê thật ra là một cuộc gọi chưa dám bấm số.",
+  "meo": [
+    "Người Anh khen chê bằng nói giảm: \"Competent enough\", \"A brave attempt\" đều là lời chê; \"That's rather good\" lại là lời khen thật.",
+    "\"I dare say\", \"I take it\", \"no doubt\", \"of course\" chêm giữa câu để tỏ ra ung dung, đôi khi để mỉa.",
+    "Cụm dễ hiểu lầm: \"the best part of an afternoon\" là gần trọn buổi chiều, không phải lúc hay nhất của buổi chiều.",
+    "Muốn hoá giải mà giữ thể diện cho cả hai, hãy nhờ người kia chỉ cách làm thay vì đòi họ xin lỗi."
+  ],
+  "cauHoi": [
+    {
+      "hoi": "Câu \"that's altogether healthier\" của Fergus thật ra có ý gì?",
+      "chon": [
+        "Khen cô đã biết chọn lọc điều nên đọc",
+        "Trêu rằng như thế còn tệ hơn",
+        "Khuyên cô nghỉ xem mạng vài ngày",
+        "Thật lòng nhẹ nhõm vì cô chỉ đọc một bình luận"
+      ],
+      "dung": 1,
+      "giai": "Mỉa nhẹ: đọc một bình luận mười một lần còn tệ hơn đọc hết các bình luận."
+    },
+    {
+      "hoi": "Lý do Fergus không muốn cô gửi lời đáp trả là gì?",
+      "chon": [
+        "Vì trả lời như thế vi phạm quy định của trang mạng và cô có thể bị khoá",
+        "Vì anh thấy lời chê đó hoàn toàn đúng",
+        "Vì đáp lại là trả thêm giá cho một câu chẳng đáng",
+        "Vì anh đã biết Old Salt là ai ngay từ đầu"
+      ],
+      "dung": 2,
+      "giai": "\"He's had eleven readings and an afternoon out of you for the price of one sentence.\""
+    },
+    {
+      "hoi": "Điều gì trong các bình luận làm lộ danh tính người viết?",
+      "chon": [
+        "Ông biết một chi tiết chỉ người nhà mới biết",
+        "Ông luôn viết vào đúng ngày video ra mắt",
+        "Ông dùng cách nói cổ như \"in my day\"",
+        "Tên Old Salt là biệt danh thời đi biển mà cả nhà vẫn gọi"
+      ],
+      "dung": 0,
+      "giai": "\"Your grandmother used lard\": người lạ không thể biết bà cô dùng mỡ lợn."
+    },
+    {
+      "hoi": "\"People who've given up on you don't generally notice the lard\" ngụ ý điều gì?",
+      "chon": [
+        "Bố cô nên thôi soi mói từng món cô nấu",
+        "Món bánh của cô thật sự hỏng vì thiếu mỡ lợn",
+        "Người đã bỏ cuộc thì chẳng nên bình luận nữa",
+        "Để ý kỹ đến thế nghĩa là ông vẫn quan tâm"
+      ],
+      "dung": 3,
+      "giai": "Ai hết quan tâm thì chẳng xem kỹ tới mức nhận ra chuyện mỡ lợn; để ý chi tiết là dấu hiệu còn quan tâm."
+    },
+    {
+      "hoi": "Vì sao Imogen định làm video nói rằng mình \"chưa dùng mỡ lợn cho ra hồn\"?",
+      "chon": [
+        "Để công khai chuyện hai bố con với người xem",
+        "Để chứng minh ông cũng không làm được",
+        "Để mở đường làm hoà mà ông không mất mặt",
+        "Để người xem khác vào tranh luận với ông thay cô"
+      ],
+      "dung": 2,
+      "giai": "\"It's an olive branch\": cô tạo cớ cho bố chỉ dạy, làm hoà mà không ai phải xin lỗi."
+    }
+  ]
+}

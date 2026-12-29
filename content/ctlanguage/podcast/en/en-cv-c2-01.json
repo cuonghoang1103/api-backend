@@ -1,0 +1,510 @@
+{
+  "id": "en-cv-c2-01",
+  "nn": "en",
+  "danhMuc": "cong-viec",
+  "cap": "C2",
+  "so": 1,
+  "tieuDe": "The Question You're Dreading",
+  "tieuDeViet": "Câu hỏi bạn sợ nhất",
+  "moTa": "Tối trước buổi xin tài trợ, Marisol tập trả lời với Desmond, người đóng vai hội đồng khó tính. Hai mươi hai trong sáu mươi học viên của cô đã bỏ học, và cô đang nói về họ như luật sư. Anh dồn từng câu cho tới khi cô thôi thủ thế. Cách trả lời câu hỏi hóc búa: nhận sự thật trước, tự chỉ ra lỗ hổng, rồi mới lập luận.",
+  "chuDe": "Trả lời câu hỏi khó",
+  "bieuTuong": "person.wave.2.fill",
+  "nguoi": [
+    {
+      "ma": "M",
+      "ten": "Marisol",
+      "giong": "us-nu",
+      "vai": "người lập lớp học cho công nhân ca đêm"
+    },
+    {
+      "ma": "D",
+      "ten": "Desmond",
+      "giong": "au-nam",
+      "vai": "bạn cũ, từng ngồi hội đồng xét tài trợ"
+    }
+  ],
+  "loi": [
+    {
+      "ai": "D",
+      "t": "All right, I'm the panel. I've had a bad lunch, I've read eleven of these today, and I've got yours open at page nine.",
+      "v": "Rồi, tôi là hội đồng đây. Tôi vừa ăn bữa trưa dở tệ, hôm nay đã đọc mười một bộ hồ sơ, và đang mở hồ sơ của cô ở trang chín."
+    },
+    {
+      "ai": "M",
+      "t": "Page nine? Nobody gets as far as page nine.",
+      "v": "Trang chín? Có ai đọc tới trang chín đâu."
+    },
+    {
+      "ai": "D",
+      "t": "I do. Page nine's where people bury things. \"Of sixty participants, twenty-two did not complete.\" Care to walk me through that?",
+      "v": "Tôi đọc. Trang chín là chỗ người ta giấu của. \"Trong sáu mươi người tham gia, hai mươi hai người không hoàn thành.\" Cô giải thích giúp tôi được không?",
+      "np": [
+        {
+          "mau": "(Would you) care to + V?",
+          "giai": "\"Phiền bạn… nhé?\": lời mời rất trang trọng, nhiều khi là lời thách. Văn nói lược \"Would you\".",
+          "vd": "Care to explain why the door was open?",
+          "vdV": "Phiền anh giải thích vì sao cửa lại mở?"
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "Yes, of course. So, while it's true that the completion rate was somewhat below our initial projections, it's important to note that…",
+      "v": "Vâng, tất nhiên. Dạ, tuy tỷ lệ hoàn thành quả có phần thấp hơn dự kiến ban đầu của chúng tôi, nhưng điều quan trọng cần lưu ý là…"
+    },
+    {
+      "ai": "D",
+      "t": "Stop. What did you feel just then?",
+      "v": "Dừng. Vừa rồi cô cảm thấy thế nào?"
+    },
+    {
+      "ai": "M",
+      "t": "Like I was being sued.",
+      "v": "Như đang bị kiện.",
+      "np": [
+        {
+          "mau": "was/were being + V3",
+          "giai": "Bị động tiếp diễn: đang bị, đang được làm gì vào lúc đó.",
+          "vd": "I felt as if I was being followed.",
+          "vdV": "Tôi thấy như mình đang bị bám theo."
+        }
+      ]
+    },
+    {
+      "ai": "D",
+      "t": "And you answered like somebody who was. \"Somewhat below our initial projections.\" You lost more than a third of them, Marisol.",
+      "v": "Và cô trả lời y như người đang bị kiện. \"Có phần thấp hơn dự kiến ban đầu.\" Cô mất hơn một phần ba số người đấy, Marisol."
+    },
+    {
+      "ai": "M",
+      "t": "I know how many I lost. I could tell you their names.",
+      "v": "Tôi biết tôi mất bao nhiêu người. Tôi đọc tên từng người cho anh cũng được."
+    },
+    {
+      "ai": "D",
+      "t": "Then why on earth isn't that in the answer?",
+      "v": "Thế sao điều đó không nằm trong câu trả lời?",
+      "np": [
+        {
+          "mau": "why on earth",
+          "giai": "\"Vì cái gì mà… chứ\": thêm \"on earth\" sau từ để hỏi để tỏ ý sửng sốt, bực mình.",
+          "vd": "Why on earth didn't you call me?",
+          "vdV": "Sao mà bạn lại không gọi cho tôi chứ?"
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "Because it isn't data. You said yourself they'd tear me apart if I got sentimental.",
+      "v": "Vì đó không phải số liệu. Chính anh bảo tôi mà uỷ mị là họ xé xác tôi ngay."
+    },
+    {
+      "ai": "D",
+      "t": "I said sentimental. Knowing your own people isn't sentimental. Reaching for a violin is. Go again.",
+      "v": "Tôi nói là uỷ mị. Biết rõ người của mình thì không phải uỷ mị. Lôi đàn vĩ cầm ra kéo mới là uỷ mị. Làm lại nào."
+    },
+    {
+      "ai": "M",
+      "t": "Okay. Twenty-two people left before the end. That's more than a third, and it's more than we'd planned for.",
+      "v": "Được. Hai mươi hai người bỏ giữa chừng. Đó là hơn một phần ba, và nhiều hơn mức chúng tôi dự tính."
+    },
+    {
+      "ai": "D",
+      "t": "Better. Now don't you dare say \"however\".",
+      "v": "Khá hơn rồi. Giờ thì cấm cô nói \"tuy nhiên\".",
+      "np": [
+        {
+          "mau": "don't you dare + V",
+          "giai": "\"Cấm có…\": lời cấm mạnh giữa người thân quen, thường nửa đùa.",
+          "vd": "Don't you dare open that box!",
+          "vdV": "Cấm cậu mở cái hộp đó!"
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "I wasn't going to. Fine, I was absolutely going to.",
+      "v": "Tôi có định nói đâu. Thôi được, tôi định nói thật."
+    },
+    {
+      "ai": "D",
+      "t": "Say what you did when you found out.",
+      "v": "Nói xem khi biết chuyện thì cô đã làm gì."
+    },
+    {
+      "ai": "M",
+      "t": "We called every one of them. Fourteen picked up. Eleven of the fourteen gave us the same reason, and it had nothing to do with the teaching. We'd scheduled classes for seven in the morning, straight after a night shift. We thought we were being considerate.",
+      "v": "Chúng tôi gọi cho từng người. Mười bốn người bắt máy. Mười một trong số đó nêu cùng một lý do, chẳng dính gì tới chuyện dạy. Chúng tôi xếp lớp lúc bảy giờ sáng, ngay sau ca đêm. Chúng tôi cứ tưởng thế là chu đáo.",
+      "np": [
+        {
+          "mau": "have nothing to do with + N",
+          "giai": "Không liên quan gì tới. Dạng khẳng định: have something to do with.",
+          "vd": "The delay had nothing to do with the weather.",
+          "vdV": "Sự chậm trễ chẳng liên quan gì tới thời tiết."
+        }
+      ]
+    },
+    {
+      "ai": "D",
+      "t": "And you weren't.",
+      "v": "Mà hoá ra không phải."
+    },
+    {
+      "ai": "M",
+      "t": "We were being convenient, for ourselves. Nobody who's been on their feet for ten hours wants to learn bookkeeping at breakfast.",
+      "v": "Chúng tôi chọn cái tiện, cho chính chúng tôi. Không ai đứng suốt mười tiếng mà lại muốn học kế toán vào giờ ăn sáng."
+    },
+    {
+      "ai": "D",
+      "t": "That's your answer. Right there. Do you hear how different it sounds when you're not defending it?",
+      "v": "Câu trả lời của cô đấy. Chính nó. Cô có thấy nghe khác hẳn khi cô không còn biện hộ không?"
+    },
+    {
+      "ai": "M",
+      "t": "It sounds like an admission of guilt.",
+      "v": "Nghe như nhận tội."
+    },
+    {
+      "ai": "D",
+      "t": "It sounds like somebody I'd trust with money. Anyone can hand me a number that went up. What I'm buying is how you behave when one goes down.",
+      "v": "Nghe như một người tôi dám giao tiền. Con số đi lên thì ai cũng đưa cho tôi được. Thứ tôi bỏ tiền ra mua là cách cô xử sự khi con số đi xuống.",
+      "khac": [
+        {
+          "kieu": "trang trọng",
+          "t": "We are less interested in uninterrupted success than in how you respond to setbacks.",
+          "v": "Chúng tôi quan tâm tới cách chị ứng phó với trở ngại hơn là một chuỗi thành công liền mạch."
+        }
+      ],
+      "np": [
+        {
+          "mau": "What + S + V + is… (câu chẻ)",
+          "giai": "Đưa trọng tâm ra cuối câu: \"Điều mà… chính là…\". Rất hợp khi thuyết trình.",
+          "vd": "What I need is a quiet room.",
+          "vdV": "Thứ tôi cần là một căn phòng yên tĩnh."
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "That's all very well when it's you. You've already made up your mind about me.",
+      "v": "Với anh thì nói vậy được. Anh có sẵn cảm tình với tôi rồi."
+    },
+    {
+      "ai": "D",
+      "t": "Have I? Fine. Let me come at you from the other side, then. You've moved the classes to the afternoon, and completion's up. How do you know it was the timing?",
+      "v": "Thế à? Được. Vậy tôi tấn công từ phía khác. Cô dời lớp sang buổi chiều, và tỷ lệ hoàn thành tăng. Sao cô biết đó là nhờ đổi giờ?"
+    },
+    {
+      "ai": "M",
+      "t": "Well, because we changed the timing, and it went up.",
+      "v": "Thì, vì chúng tôi đổi giờ, và nó tăng lên."
+    },
+    {
+      "ai": "D",
+      "t": "And the rooster crowed, and up came the sun.",
+      "v": "Và gà vừa gáy, mặt trời liền mọc.",
+      "np": [
+        {
+          "mau": "up/down/in + V + S (đảo ngữ)",
+          "giai": "Đưa trạng từ chỉ hướng lên đầu rồi đảo động từ, tạo nhịp kể chuyện.",
+          "vd": "Down came the rain.",
+          "vdV": "Mưa ào xuống."
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "Okay, okay. We also took on a second tutor that term. So strictly speaking, I can't rule that out.",
+      "v": "Rồi, rồi. Kỳ đó chúng tôi còn nhận thêm một người dạy nữa. Nên nói cho đúng thì tôi không loại trừ được khả năng đó."
+    },
+    {
+      "ai": "D",
+      "t": "Then say so, before I do. If you point out the hole in your own argument, it's candour. If I find it, it's a cover-up.",
+      "v": "Vậy thì nói ra, trước khi tôi nói. Cô tự chỉ ra lỗ hổng trong lập luận của mình thì đó là thẳng thắn. Để tôi tìm thấy thì đó là che giấu."
+    },
+    {
+      "ai": "M",
+      "t": "You make it sound so cynical.",
+      "v": "Anh nói nghe tính toán quá."
+    },
+    {
+      "ai": "D",
+      "t": "It's the opposite of cynical. I'm telling you the honest version also happens to be the one that works. How often does life hand you that?",
+      "v": "Ngược lại mới đúng. Tôi đang bảo cô rằng bản trung thực cũng tình cờ là bản hiệu quả. Đời mấy khi cho mình được cả hai?"
+    },
+    {
+      "ai": "M",
+      "t": "Not nearly often enough. All right: \"We believe it was the timing. We can't prove it, because we hired a second tutor the same term. If you fund us, here's how we'd find out.\"",
+      "v": "Hiếm lắm. Được rồi: \"Chúng tôi tin là nhờ đổi giờ. Chúng tôi chưa chứng minh được, vì cùng kỳ đó có thêm người dạy. Nếu quý vị tài trợ, đây là cách chúng tôi sẽ tìm ra.\"",
+      "np": [
+        {
+          "mau": "not nearly + adj/adv + enough",
+          "giai": "Còn lâu mới đủ…, chưa thấm vào đâu.",
+          "vd": "The soup is not nearly hot enough.",
+          "vdV": "Bát súp còn lâu mới đủ nóng."
+        }
+      ]
+    },
+    {
+      "ai": "D",
+      "t": "Oh, that's good. That last bit's very good. You've just made their money sound like curiosity instead of charity.",
+      "v": "Ồ, hay. Câu cuối rất hay. Cô vừa làm cho tiền của họ nghe như lòng ham hiểu biết chứ không phải của bố thí."
+    },
+    {
+      "ai": "M",
+      "t": "Did I? I was mostly trying to get to the end of the sentence.",
+      "v": "Thế à? Tôi chủ yếu chỉ cố nói cho hết câu thôi."
+    },
+    {
+      "ai": "D",
+      "t": "Write it down before you improve it. Now, last one. This is the one you're dreading.",
+      "v": "Ghi lại đi, trước khi cô sửa cho nó dở. Giờ câu cuối. Đây là câu cô sợ nhất."
+    },
+    {
+      "ai": "M",
+      "t": "Don't.",
+      "v": "Đừng."
+    },
+    {
+      "ai": "D",
+      "t": "\"This is clearly a labour of love. What happens to it when you burn out?\"",
+      "v": "\"Rõ ràng chị làm việc này vì tâm huyết. Khi chị kiệt sức thì nó sẽ ra sao?\""
+    },
+    {
+      "ai": "M",
+      "t": "That's not a fair question.",
+      "v": "Câu đó không công bằng."
+    },
+    {
+      "ai": "D",
+      "t": "No, it isn't. They'll ask it all the same, and with enormous sympathy.",
+      "v": "Không công bằng thật. Họ vẫn cứ hỏi thôi, mà còn hỏi với vẻ thông cảm vô bờ.",
+      "khac": [
+        {
+          "kieu": "văn nói",
+          "t": "Nope. But you can bet they'll ask it anyway.",
+          "v": "Không. Nhưng cứ tin là họ vẫn hỏi."
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "I suppose I'd say we're building a strong and resilient team.",
+      "v": "Chắc tôi sẽ nói là chúng tôi đang xây dựng một đội ngũ vững mạnh, kiên cường."
+    },
+    {
+      "ai": "D",
+      "t": "And I'd suppose you'd just answered a different question.",
+      "v": "Còn tôi thì sẽ cho là cô vừa trả lời một câu hỏi khác."
+    },
+    {
+      "ai": "M",
+      "t": "Fine. The truth is, eight months ago it would have fallen over. I was doing the accounts, the teaching and the cleaning. Then I was off sick for three weeks in March, and nothing stopped. The classes ran. I was almost offended.",
+      "v": "Thôi được. Sự thật là tám tháng trước thì nó sập thật. Tôi vừa làm sổ sách, vừa dạy, vừa lau dọn. Rồi tháng Ba tôi ốm ba tuần, mà chẳng có gì dừng lại. Lớp vẫn chạy. Tôi suýt thì tự ái."
+    },
+    {
+      "ai": "D",
+      "t": "Almost offended! Keep that. Keep it word for word.",
+      "v": "Suýt thì tự ái! Giữ câu đó. Giữ nguyên từng chữ."
+    },
+    {
+      "ai": "M",
+      "t": "You don't think it's flippant?",
+      "v": "Anh không thấy nó hơi cợt nhả à?"
+    },
+    {
+      "ai": "D",
+      "t": "I think it's the first thing you've said all evening that nobody else in that corridor could say.",
+      "v": "Tôi thấy đó là câu đầu tiên cả tối nay mà không ai khác ngồi ngoài hành lang đó nói được."
+    },
+    {
+      "ai": "M",
+      "t": "You know, I came here expecting you to give me better answers.",
+      "v": "Anh biết không, tôi tới đây cứ tưởng anh sẽ cho tôi những câu trả lời hay hơn."
+    },
+    {
+      "ai": "D",
+      "t": "You had better answers. You'd buried them on page nine.",
+      "v": "Cô có sẵn câu trả lời hay hơn rồi. Cô chôn chúng ở trang chín đấy thôi."
+    },
+    {
+      "ai": "M",
+      "t": "Same time tomorrow?",
+      "v": "Mai giờ này nữa nhé?"
+    },
+    {
+      "ai": "D",
+      "t": "God, no. Sleep. You're not defending a fortress, Marisol. You're telling them what you found out.",
+      "v": "Trời, không. Đi ngủ đi. Cô đâu có thủ thành, Marisol. Cô chỉ kể cho họ nghe điều mình đã tìm ra thôi.",
+      "khac": [
+        {
+          "kieu": "mềm mỏng",
+          "t": "Get some rest. All you have to do tomorrow is tell them what you learned.",
+          "v": "Nghỉ đi. Ngày mai cô chỉ cần kể cho họ điều cô học được."
+        }
+      ]
+    }
+  ],
+  "tuVung": [
+    {
+      "chu": "panel",
+      "doc": "/ˈpænl/",
+      "nghia": "hội đồng, ban xét duyệt",
+      "vd": "The panel asked three questions."
+    },
+    {
+      "chu": "walk me through",
+      "doc": "/wɔːk mi θruː/",
+      "nghia": "giải thích từng bước cho tôi",
+      "vd": "Could you walk me through the figures?"
+    },
+    {
+      "chu": "projections",
+      "doc": "/prəˈdʒekʃnz/",
+      "nghia": "dự báo, con số dự kiến",
+      "vd": "Sales fell below our projections."
+    },
+    {
+      "chu": "sentimental",
+      "doc": "/ˌsentɪˈmentl/",
+      "nghia": "uỷ mị, sướt mướt",
+      "vd": "He's not sentimental about old photos."
+    },
+    {
+      "chu": "considerate",
+      "doc": "/kənˈsɪdərət/",
+      "nghia": "chu đáo, biết nghĩ cho người khác",
+      "vd": "It was considerate of you to wait."
+    },
+    {
+      "chu": "bookkeeping",
+      "doc": "/ˈbʊkkiːpɪŋ/",
+      "nghia": "việc ghi sổ sách kế toán",
+      "vd": "She does the bookkeeping for a café."
+    },
+    {
+      "chu": "admission of guilt",
+      "doc": "/ədˈmɪʃn əv ɡɪlt/",
+      "nghia": "sự nhận tội",
+      "vd": "His silence was not an admission of guilt."
+    },
+    {
+      "chu": "rule that out",
+      "doc": "/ruːl ðæt aʊt/",
+      "nghia": "loại trừ khả năng đó (rule out)",
+      "vd": "It may rain; we can't rule that out."
+    },
+    {
+      "chu": "candour",
+      "doc": "/ˈkændə/",
+      "nghia": "sự thẳng thắn, thành thật",
+      "vd": "I appreciated her candour."
+    },
+    {
+      "chu": "cover-up",
+      "doc": "/ˈkʌvər ʌp/",
+      "nghia": "sự che giấu, bưng bít",
+      "vd": "The report was a cover-up."
+    },
+    {
+      "chu": "cynical",
+      "doc": "/ˈsɪnɪkl/",
+      "nghia": "hoài nghi, chỉ thấy tính toán vụ lợi",
+      "vd": "Don't be so cynical about people."
+    },
+    {
+      "chu": "labour of love",
+      "doc": "/ˈleɪbər əv lʌv/",
+      "nghia": "việc làm vì tâm huyết, không vì tiền",
+      "vd": "The garden was a labour of love."
+    },
+    {
+      "chu": "burn out",
+      "doc": "/bɜːn aʊt/",
+      "nghia": "kiệt sức vì làm việc",
+      "vd": "Teachers burn out when nobody helps them."
+    },
+    {
+      "chu": "resilient",
+      "doc": "/rɪˈzɪliənt/",
+      "nghia": "kiên cường, bật dậy được",
+      "vd": "Children are often remarkably resilient."
+    },
+    {
+      "chu": "flippant",
+      "doc": "/ˈflɪpənt/",
+      "nghia": "cợt nhả, thiếu nghiêm túc",
+      "vd": "It was a flippant answer to a serious question."
+    },
+    {
+      "chu": "fortress",
+      "doc": "/ˈfɔːtrəs/",
+      "nghia": "pháo đài",
+      "vd": "The old fortress overlooks the bay."
+    }
+  ],
+  "yNghia": "Câu hỏi khó không phải cuộc tấn công cần chống đỡ, mà là dịp cho người nghe thấy ta xử sự thế nào khi mọi chuyện không như ý. Nói sự thật trước, bằng câu ngắn. Tự chỉ ra chỗ mình chưa chắc. Rồi mới nói mình sẽ làm gì tiếp. Câu trả lời hay nhất thường nằm sẵn ở chỗ ta định giấu.",
+  "meo": [
+    "Khung trả lời câu hỏi hóc búa: con số thật → nguyên nhân mình tìm ra → điều mình đã đổi → chỗ còn chưa chắc.",
+    "Lời thủ thế nghe là biết: \"somewhat below our initial projections\", \"it's important to note that\", \"however\". Thay bằng câu ngắn có chủ ngữ \"we\".",
+    "\"And the rooster crowed, and up came the sun\" là cách đùa về lỗi lập luận: việc xảy ra trước chưa chắc là nguyên nhân.",
+    "Không trả lời được thì nói: \"We can't prove that yet. Here's how we'd find out.\""
+  ],
+  "cauHoi": [
+    {
+      "hoi": "Vì sao Desmond ngắt lời khi Marisol nói \"somewhat below our initial projections\"?",
+      "chon": [
+        "Vì cô đưa ra con số sai so với hồ sơ",
+        "Vì lối nói thủ thế ấy che đi sự thật",
+        "Vì câu đó quá dài so với thời gian cho phép",
+        "Vì anh muốn nghe kế hoạch năm sau trước"
+      ],
+      "dung": 1,
+      "giai": "\"You answered like somebody who was [being sued]\": giọng né tránh làm mất lòng tin."
+    },
+    {
+      "hoi": "\"Reaching for a violin is\" ám chỉ việc gì?",
+      "chon": [
+        "Đổi đề tài để khỏi phải trả lời câu hỏi khó",
+        "Kể tên từng học viên đã bỏ học",
+        "Cố tình khơi lòng thương hại",
+        "Trình bày nhiều số liệu tới mức người nghe rối"
+      ],
+      "dung": 2,
+      "giai": "Tiếng vĩ cầm là hình ảnh của nhạc sướt mướt: cố làm người nghe mủi lòng."
+    },
+    {
+      "hoi": "Câu về con gà trống và mặt trời nhằm phê bình điều gì?",
+      "chon": [
+        "Kết luận nhân quả chỉ vì hai việc đi liền nhau",
+        "Việc xếp lớp vào sáng sớm, khi học viên vừa tan ca và còn mệt",
+        "Thói quen nói vòng trước khi vào ý chính",
+        "Sự lạc quan quá mức về buổi xin tài trợ sáng mai"
+      ],
+      "dung": 0,
+      "giai": "Việc xảy ra trước không chứng minh là nguyên nhân; kỳ đó còn có thêm người dạy."
+    },
+    {
+      "hoi": "Theo Desmond, tự nói ra lỗ hổng trong lập luận của mình có tác dụng gì?",
+      "chon": [
+        "Khiến hội đồng ngại hỏi thêm vì thấy thương",
+        "Kéo dài thời gian để nghĩ câu trả lời khác",
+        "Giúp hạ mức kỳ vọng nên dễ được tài trợ hơn",
+        "Biến một điểm yếu thành bằng chứng đáng tin"
+      ],
+      "dung": 3,
+      "giai": "\"If you point out the hole…, it's candour. If I find it, it's a cover-up.\""
+    },
+    {
+      "hoi": "Vì sao anh bảo cô giữ nguyên câu \"I was almost offended\"?",
+      "chon": [
+        "Vì hài hước giúp cô tránh trả lời thẳng vào câu hỏi",
+        "Vì nó riêng của cô mà vẫn trả lời đúng câu hỏi",
+        "Vì nó cho thấy cô giận nhân viên của mình",
+        "Vì hội đồng thích người có cái tôi lớn"
+      ],
+      "dung": 1,
+      "giai": "\"Nobody else in that corridor could say\": câu thật, riêng, lại chứng minh chương trình chạy được khi vắng cô."
+    }
+  ]
+}

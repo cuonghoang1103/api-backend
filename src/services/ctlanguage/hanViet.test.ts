@@ -93,6 +93,10 @@ test('DỮ LIỆU THẬT: khuôn sạch, phủ đủ chữ thường gặp, mẫ
     ['働', 'động'], ['込', ''], ['水', 'thuỷ'], ['化', 'hoá'], ['期', 'kỳ'],
   ];
   for (const [c, a] of MAU_AM) assert.equal(am(c) ?? '', a, c);
+  // Unihan trộn âm Nôm: chữ chỉ có âm Unihan thì để trống, trừ hai âm đã soát là dùng được. Thêm chữ mới ⇒ soát rồi ghi sua-am.json.
+  assert.deepEqual(kho.chu.filter((n) => n.hvNguon === 'unihan' && n.hv.length).map((n) => `${n.k} ${n.hv.join('/')}`).sort(), ['姥 mụ', '惦 điếm'].sort());
+  const nhomCua = (c: string) => kho.chu.find((n) => n.k === c);
+  for (const [c, a] of [['磋', 'tha'], ['痕', 'ngân'], ['棍', 'côn'], ['垮', ''], ['扛', ''], ['繳', ''], ['枠', '']]) assert.equal(nhomCua(c!)?.hv.join('/'), a, c);
   const tu = (w: string) => cm.tu.find((x) => x.t.ja === w || x.t.zh === w)?.t;
   const MAU_TU: [string, string, string?][] = [
     ['経済', 'KINH TẾ', 'giong'], ['銀行', 'NGÂN HÀNG', 'giong'], ['音楽', 'ÂM NHẠC', 'giong'], ['勉強', 'MIỄN CƯỠNG', 'ban-gia'],

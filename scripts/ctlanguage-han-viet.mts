@@ -279,6 +279,7 @@ for (const n of nhom.values()) {
   const sua = hoRieng.map((c) => suaAm.chu[c]).find(Boolean);
   let hv: string[]; let hvNguon: NhomChu['hvNguon'];
   if (sua === '-') { hv = []; hvNguon = 'quoc-tu'; }
+  else if (sua === '?') { hv = []; hvNguon = 'unihan'; } // Unihan chỉ có âm Nôm (垮 "khoai") hoặc các nguồn không khớp ⇒ để trống
   else if (sua) { hv = tachAm(sua); hvNguon = 'sua'; }
   else if (dkAm) { hv = dkAm; hvNguon = 'dekiru'; }
   else if (quocTu) { hv = []; hvNguon = 'quoc-tu'; }

@@ -25,6 +25,8 @@ import { IELTS_T3_EN } from '../../../app/language/[code]/ielts/ten-en/tap3';
 import { IELTS_T4_EN } from '../../../app/language/[code]/ielts/ten-en/tap4';
 import { IELTS_T5_EN } from '../../../app/language/[code]/ielts/ten-en/tap5';
 import { GIAO_TIEP_EN } from '../../../app/language/[code]/giao-tiep/tenEn';
+import { MANIFEST as BC } from '../../../app/language/[code]/bac-cau/ngay/manifest';
+import { BAC_CAU_EN } from '../../../app/language/[code]/bac-cau/tenEn';
 import { NEN_TANG_EN } from '../../../app/language/[code]/nen-tang/tenEn';
 import { JP_EN } from '../../../app/language/[code]/jp/tenEn';
 import { DEKIRU_EN } from '../../../app/language/[code]/dekiru/tenEn';
@@ -37,6 +39,8 @@ type Muc = Record<number, { lessons: Lesson[] }>;
 const KHOA: [tep: string, en: KhoaEn, muc: Muc, soNgay: number, soBai: number][] = [
   ['ielts/data.ts', IELTS_T1_EN, T1, 15, 63], ['ielts/tap-2/data.ts', IELTS_T2_EN, T2, 24, 99], ['ielts/tap-3/data.ts', IELTS_T3_EN, T3, 30, 125], ['ielts/tap-4/data.ts', IELTS_T4_EN, T4, 30, 125], ['ielts/tap-5/data.ts', IELTS_T5_EN, T5, 30, 125],
   ['giao-tiep/data.ts', GIAO_TIEP_EN, GT, 30, 125], ['nen-tang/data.ts', NEN_TANG_EN, A0, 28, 112],
+  // Đang soạn: số ngày và số bài là phần ĐÃ CÓ.
+  ['bac-cau/data.ts', BAC_CAU_EN, BC, 5, 20],
 ];
 const bai = (id: string, kind: Lesson['kind'], title: string) => ({ id, kind, title, goal: '', minutes: 1 }) as Lesson;
 

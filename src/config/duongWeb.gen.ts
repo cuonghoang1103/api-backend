@@ -230,6 +230,7 @@ export const DUONG_DONG: readonly string[] = [
   "/language/[code]",
   "/language/[code]/alphabet",
   "/language/[code]/alphabet/practice",
+  "/language/[code]/bac-cau",
   "/language/[code]/cau-nen",
   "/language/[code]/ch",
   "/language/[code]/conversation",

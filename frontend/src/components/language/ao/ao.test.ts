@@ -39,7 +39,7 @@ test('tương phản ≥ 4,5:1 ở cả 12 bộ màu', () => {
 test('các trang luyện không còn màu tím, dải màu neon hay `dark:`', () => {
   const di = (d: string): string[] => readdirSync(`${GOC}/${d}`, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? di(`${d}/${e.name}`) : /\.(tsx|css)$/.test(e.name) ? [`${d}/${e.name}`] : []));
   // Khoá chính, màn chơi và linh vật có bộ màu riêng.
-  const tep = [...di('app/language'), ...di('components/language')].filter((f) => !/\/(ielts|dekiru|ch|app|linh-vat|cau-chu|doi-dap|tai-thinh|mascot|roadmap3d|jp|nen-tang|giao-tiep)\//.test(f));
+  const tep = [...di('app/language'), ...di('components/language')].filter((f) => !/\/(ielts|dekiru|ch|app|linh-vat|cau-chu|doi-dap|tai-thinh|mascot|roadmap3d|jp|nen-tang|bac-cau|giao-tiep)\//.test(f));
   assert.ok(tep.length > 50);
   const loi = tep.flatMap((f) => (/neon-|#8b5cf6|#6d28d9|#a78bfa|#d946ef|\bdark:/i.exec(doc(f).replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, '')) ?? []).map((m) => `${f}: ${m}`));
   assert.deepEqual(loi, []);

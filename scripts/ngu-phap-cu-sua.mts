@@ -84,6 +84,30 @@ export function docTep(nn: string, goc = path.resolve(path.dirname(fileURLToPath
   return existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as MucSua[]) : null;
 }
 
+type DongDb = BanGhi & { updatedAt: Date };
+/** Phần của Prisma mà bản này dùng, để ca kiểm thay bằng kho giả. */
+export type Kho = { langGrammarPoint: { findMany(a: { where: { language: { code: string } } }): Promise<DongDb[]>; updateMany(a: { where: { id: number; updatedAt: Date }; data: ThayDoi['data'] }): Promise<{ count: number }> } };
+
+/** Một lượt xem thử hoặc ghi, chạy bên trong giao dịch. Lỗi giữa chừng thì ném ra để giao dịch huỷ hết. */
+export async function apDung(tx: Kho, viec: { nn: string; sua: MucSua[] }[], chieu: Chieu, ghi: boolean, ghiNhan: (s: string) => void = console.log) {
+  for (const { nn, sua } of viec) {
+    const ds = await tx.langGrammarPoint.findMany({ where: { language: { code: nn } } });
+    const kq = lapKeHoach(ds, sua, chieu);
+    const n = kq.doi.reduce((t, d) => t + d.soTruong, 0);
+    ghiNhan(`\n${nn}: ${kq.doi.length} điểm, ${n} trường ${ghi ? 'được đổi' : 'sẽ đổi'}; ${kq.daXong} trường đã đúng sẵn; ${kq.lech.length} trường lệch, bỏ qua`);
+    if (!ghi) for (const d of kq.doi) ghiNhan(`  ~ ${d.title} (${d.soTruong})`);
+    for (const l of kq.lech) ghiNhan(`  ! lệch ${l.title} | ${l.truong} | đang có: ${JSON.stringify(l.dangCo)?.slice(0, 120)}`);
+    for (const t of kq.khongThay) ghiNhan(`  ! không thấy ${t}`);
+    for (const t of kq.trung) ghiNhan(`  ! nhiều bản ghi cùng tên, bỏ qua ${t}`);
+    if (!ghi) continue;
+    for (const d of kq.doi) {
+      // updatedAt làm khoá: có người vừa sửa thì huỷ cả lượt thay vì ghi đè.
+      const { count } = await tx.langGrammarPoint.updateMany({ where: { id: d.id, updatedAt: ds.find((b) => b.id === d.id)!.updatedAt }, data: d.data });
+      if (count !== 1) throw new Error(`${nn} | ${d.title}: bản ghi vừa bị sửa, huỷ cả lượt`);
+    }
+  }
+}
+
 async function chay(argv: string[]) {
   const la = argv.filter((a) => !/^--(ghi|hoan-tac|nn=(zh|ja|en))$/.test(a));
   if (la.length) throw new Error(`Tham số lạ: ${la.join(' ')}`);
@@ -100,24 +124,7 @@ async function chay(argv: string[]) {
   const { PrismaClient } = await import('@prisma/client');
   const prisma = new PrismaClient();
   try {
-    await prisma.$transaction(async (tx) => {
-      for (const { nn, sua } of viec) {
-        const ds = await tx.langGrammarPoint.findMany({ where: { language: { code: nn } } });
-        const kq = lapKeHoach(ds as BanGhi[], sua, chieu);
-        const n = kq.doi.reduce((t, d) => t + d.soTruong, 0);
-        console.log(`\n${nn}: ${kq.doi.length} điểm, ${n} trường ${ghi ? 'được đổi' : 'sẽ đổi'}; ${kq.daXong} trường đã đúng sẵn; ${kq.lech.length} trường lệch, bỏ qua`);
-        if (!ghi) for (const d of kq.doi) console.log(`  ~ ${d.title} (${d.soTruong})`);
-        for (const l of kq.lech) console.log(`  ! lệch ${l.title} | ${l.truong} | đang có: ${JSON.stringify(l.dangCo)?.slice(0, 120)}`);
-        for (const t of kq.khongThay) console.log(`  ! không thấy ${t}`);
-        for (const t of kq.trung) console.log(`  ! nhiều bản ghi cùng tên, bỏ qua ${t}`);
-        if (!ghi) continue;
-        for (const d of kq.doi) {
-          // updatedAt làm khoá: có người vừa sửa thì huỷ cả lượt thay vì ghi đè.
-          const { count } = await tx.langGrammarPoint.updateMany({ where: { id: d.id, updatedAt: ds.find((b) => b.id === d.id)!.updatedAt }, data: d.data as never });
-          if (count !== 1) throw new Error(`${nn} | ${d.title}: bản ghi vừa bị sửa, huỷ cả lượt`);
-        }
-      }
-    }, { timeout: 120_000, maxWait: 10_000 });
+    await prisma.$transaction((tx) => apDung(tx as unknown as Kho, viec, chieu, ghi), { timeout: 120_000, maxWait: 10_000 });
     console.log(ghi ? '\nĐã ghi xong.' : '\nChỉ xem thử, chưa ghi gì. Thêm --ghi để ghi.');
   } finally { await prisma.$disconnect(); }
 }

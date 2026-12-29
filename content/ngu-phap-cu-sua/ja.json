@@ -6092,6 +6092,16 @@
  {
   "nn": "ja",
   "level": "N5",
+  "title": "〜なくてもいいです — không cần làm...",
+  "truong": "commonMistakes",
+  "cu": "❌ 来ないでもいいです → ✅ 来なくてもいいです (ない → なくて)",
+  "moi": "❌ 来なくもいいです → ✅ 来なくてもいいです (đừng bỏ sót て) | Mức độ dùng: 来なくてもいいです là dạng chuẩn trong sách và bài thi; 来ないでもいいです vẫn nghe trong khẩu ngữ.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "来ないでもいい vẫn được dùng trong khẩu ngữ, không nên gạch là sai"
+ },
+ {
+  "nn": "ja",
+  "level": "N5",
   "title": "Thể た + 〜たことがあります — đã từng...",
   "truong": "examples[2].pronunciation",
   "cu": "にほんのどらまをみたことがありません。",
@@ -6248,6 +6258,16 @@
   "moi": "〜そうです (truyền văn) = \"nghe nói\", nguồn có thể là tin tức, người khác (〜によると); 〜と言っていました = truyền đạt lời của người cụ thể.",
   "loai": "so-sanh",
   "lyDo": "そうです thường nêu được nguồn, xem mục 〜そうです (2)"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "Thể khả năng 〜られる／〜える — có thể làm...",
+  "truong": "commonMistakes",
+  "cu": "❌ 日本語を話せます → ✅ 日本語が話せます (thể khả năng thường dùng が)",
+  "moi": "Mức độ dùng: 日本語が話せます là dạng chuẩn trong sách và bài thi; 日本語を話せます ngày nay cũng được nhiều người dùng, nhất là khi nói. Làm bài thi sơ cấp thì chọn が.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "を đi với thể khả năng ngày nay được chấp nhận, không nên gạch là sai"
  },
  {
   "nn": "ja",

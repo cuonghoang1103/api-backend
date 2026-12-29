@@ -26,7 +26,7 @@ export const GRAMMAR = [
       { sentence: 'わかりましたか。― はい、わかりました。', pronunciation: 'Wakarimashita ka. — Hai, wakarimashita.', meaningVi: 'Bạn hiểu chưa? — Vâng, em hiểu rồi.' },
       { sentence: 'しつもんが あります。', pronunciation: 'Shitsumon ga arimasu.', meaningVi: 'Em có một câu hỏi.' },
     ],
-    commonMistakes: 'Dùng こんにちは vào buổi sáng sớm (phải おはようございます tới ~10-11h). Đọc は trong こんにちは/こんばんは thành "ha" thay vì "wa" — は chỉ đọc "wa" khi làm trợ từ, còn trong these cụm chào cố định nó cũng theo quy ước đọc "wa" vì về mặt lịch sử đây từng là trợ từ chủ đề của một câu dài hơn.',
+    commonMistakes: 'Dùng こんにちは vào buổi sáng sớm (phải おはようございます tới ~10-11h). Đọc は trong こんにちは/こんばんは thành "ha" thay vì "wa" — は chỉ đọc "wa" khi làm trợ từ, còn trong các cụm chào cố định nó cũng theo quy ước đọc "wa" vì về mặt lịch sử đây từng là trợ từ chủ đề của một câu dài hơn.',
     comparedWith: 'こんにちは dùng ban ngày (~11h-18h) — mang tính trung lập, không phân biệt thân sơ. さようなら nghe khá trang trọng/dứt khoát; với bạn bè/đồng nghiệp người Nhật thường dùng じゃあね, またね thay vì さようなら trong ngữ cảnh thân mật (ngoài phạm vi JPD113 nhưng nên biết).',
   },
   {
@@ -35,7 +35,7 @@ export const GRAMMAR = [
     structure: '1 = いち … 10 = じゅう · 100 = ひゃく · 1.000 = せん · 10.000 = まん(万) · 100.000.000 = おく(億)',
     explanation: `<p>Số tiếng Nhật xây từ 1-10 rồi ghép lại đều đặn: 20 = に+じゅう (にじゅう), 34 = さんじゅう+よん (さんじゅうよん), 99 = きゅうじゅうきゅう. Điều khác biệt lớn nhất so với tiếng Việt/tiếng Anh là <strong>tiếng Nhật nhóm số theo mỗi 4 chữ số (万 = 10.000)</strong>, không phải mỗi 3 chữ số (nghìn) như hệ phương Tây.</p>
 <p>Vì vậy: 一万 (1万) = 10⁴ = 10.000, 一億 (1億) = 10⁸ = 100.000.000. Kết quả là <b>100万 = 1 triệu</b> (không phải "trăm nghìn"!) và <b>1億 = 100 triệu</b>. Đây là điều số 1 người học tiếng Việt phải "lập trình lại" trong đầu khi đọc số lớn tiếng Nhật.</p>
-<p><b>Mẹo đọc số lớn:</b> nhẩm đặt lại dấu phẩy mỗi 4 chữ số từ phải sang, thay vì mỗi 3 chữ số. Ví dụ 25.300 → tách thành 2 万 (25) + 5.300 → にまん ごせん さんびゃく.</p>`,
+<p><b>Mẹo đọc số lớn:</b> nhẩm đặt lại dấu phẩy mỗi 4 chữ số từ phải sang, thay vì mỗi 3 chữ số. Ví dụ 25.300 → tách thành 2万 (20.000) + 5.300 → にまん ごせん さんびゃく.</p>`,
     examples: [
       { sentence: '100万 = ひゃくまん', pronunciation: 'hyaku-man', meaningVi: '1.000.000 (một triệu = "trăm vạn")' },
       { sentence: '1億 = いちおく', pronunciation: 'ichi-oku', meaningVi: '100.000.000 (một trăm triệu)' },
@@ -114,7 +114,7 @@ export const GRAMMAR = [
     structure: '1日=ついたち…10日=とおか (10 từ cổ riêng); từ 11 trở đi + にち; ngoại lệ 14,20,24',
     explanation: `<p>Ngày 1-10 trong tháng KHÔNG dùng số đếm thông thường + にち, mà dùng 10 từ số thuần Nhật (kun) cổ, phải học thuộc nguyên khối:</p>
 <p>1日=<b>ついたち</b>、2日=<b>ふつか</b>、3日=<b>みっか</b>、4日=<b>よっか</b>、5日=<b>いつか</b>、6日=<b>むいか</b>、7日=<b>なのか</b>、8日=<b>ようか</b>、9日=<b>ここのか</b>、10日=<b>とおか</b>。</p>
-<p>Từ 11 trở đi phần lớn đều đặn: [số] + にち (11日=じゅういちにち). Ba ngoại lệ cần nhớ thêm: <b>14日=じゅうよっか</b>、<b>20日=はつか</b> (hoàn toàn khác quy tắc, giống 20歳=はたち)、<b>24日=にじゅうよっか</b>.</p>
+<p>Từ 11 trở đi phần lớn đều đặn: [số] + にち (11日=じゅういちにち). Số 7 và 9 đọc しち, く: 17日=じゅうしちにち, 19日=じゅうくにち. Ba ngoại lệ cần nhớ thêm: <b>14日=じゅうよっか</b>、<b>20日=はつか</b> (hoàn toàn khác quy tắc, giống 20歳=はたち)、<b>24日=にじゅうよっか</b>.</p>
 <p><span class="badge">Mẹo</span> Các từ ngày 1-10 vọng lại cách đếm vật thuần Nhật ひとつ・ふたつ・みっつ… (một cái, hai cái…) mà bạn sẽ gặp ở N5 — nếu quen ひとつふたつ trước, nhóm ngày tháng này dễ nhớ hơn hẳn.</p>`,
     examples: [
       { sentence: 'お誕生日は 8月4日です。', pronunciation: 'Otanjōbi wa hachigatsu yokka desu.', meaningVi: 'Sinh nhật (của bạn) là ngày 4 tháng 8.' },
@@ -128,7 +128,7 @@ export const GRAMMAR = [
     order: 7,
     title: '[C3] [số]時[分] & 何時ですか — giờ',
     structure: '[giờ]時[phút]分; Hỏi: 今 何時ですか。',
-    explanation: `<p>時 (じ, giờ) và 分 (ふん/ぷん, phút) ghép trực tiếp sau số. 時 đọc đều đặn (4時=よじ là ngoại lệ nhỏ, đọc よじ không phải よんじ), nhưng 分 đổi âm đầu tuỳ số đứng trước — ぷん sau các số 1,3,4,6,8,10 (いっぷん、さんぷん、よんぷん、ろっぷん、はっぷん、じゅっぷん) và ふん sau các số còn lại (にふん、ごふん、ななふん、きゅうふん).</p>
+    explanation: `<p>時 (じ, giờ) và 分 (ふん/ぷん, phút) ghép trực tiếp sau số. 時 đọc đều đặn trừ ba giờ: 4時=よじ (không phải よんじ), 7時=しちじ, 9時=くじ (không phải きゅうじ). Còn 分 đổi âm đầu tuỳ số đứng trước — ぷん sau các số 1,3,4,6,8,10 (いっぷん、さんぷん、よんぷん、ろっぷん、はっぷん、じゅっぷん) và ふん sau các số còn lại (にふん、ごふん、ななふん、きゅうふん).</p>
 <p>Câu hỏi giờ dùng <b>何時</b> đọc <b>なんじ</b> (theo đúng quy tắc 何 đọc なん trước trợ số từ).</p>`,
     examples: [
       { sentence: '今 何時ですか。― 3時です。', pronunciation: 'Ima nanji desu ka. — Sanji desu.', meaningVi: 'Bây giờ mấy giờ? — 3 giờ.' },
@@ -174,7 +174,7 @@ export const GRAMMAR = [
     title: '[C4] は — trợ từ chủ đề',
     structure: 'N + は + … (は viết vậy nhưng đọc "wa" khi làm trợ từ)',
     explanation: `<p>は đứng ngay sau một danh từ để đánh dấu <strong>chủ đề</strong> — cái mà cả câu đang nói tới. Trật tự câu tiếng Nhật là Chủ–Tân–Động (SOV), nên は xuất hiện gần đầu câu còn động từ/です nằm ở cuối.</p>
-<p>は là trợ từ duy nhất trong nhóm は/へ/を bị "đọc khác chữ": viết bằng hiragana は (bình thường đọc "ha") nhưng trong vai trò trợ từ chủ đề LUÔN đọc <b>"wa"</b>.</p>`,
+<p>は, へ, を là ba trợ từ "đọc khác chữ" (wa, e, o). Riêng は: viết bằng hiragana は (bình thường đọc "ha") nhưng trong vai trò trợ từ chủ đề LUÔN đọc <b>"wa"</b>.</p>`,
     examples: [
       { sentence: 'わたしは アンです。', pronunciation: 'Watashi wa An desu.', meaningVi: 'Tôi là An.' },
       { sentence: 'これは ほんです。', pronunciation: 'Kore wa hon desu.', meaningVi: 'Đây là quyển sách.' },
@@ -236,7 +236,7 @@ export const GRAMMAR = [
       { sentence: 'いいえ、がくせいじゃないです。せんせいです。', pronunciation: 'Iie, gakusei ja nai desu. Sensei desu.', meaningVi: 'Không, tôi không phải sinh viên. Tôi là giáo viên.' },
     ],
     commonMistakes: 'Đảo trật tự từ khi đặt câu hỏi theo thói quen tiếng Anh ("Are you...") — tiếng Nhật CHỈ cần thêm か vào cuối, giữ nguyên toàn bộ trật tự câu khẳng định.',
-    comparedWith: 'Trong đề trắc nghiệm: chỗ trống ngay trước ですか mà không có trợ từ nào khác gần đó thường được điền bằng chính か (để câu thành câu hỏi hợp ngữ pháp) hoặc bằng も (nếu câu lặp lại một sự việc đã nói về người khác) — luôn đọc câu TRƯỚC chỗ trống để tìm chủ đề trùng lặp, đó là manh mối quyết định giữa hai lựa chọn này.',
+    comparedWith: 'Trong đề trắc nghiệm: chỗ trống ở CUỐI câu, ngay sau です, thường là か (để câu thành câu hỏi). Chỗ trống ngay sau danh từ ở đầu câu thì chọn は, hoặc も nếu câu lặp lại điều đã nói về người khác — hãy đọc câu TRƯỚC để biết.',
   },
   {
     order: 15,
@@ -295,8 +295,8 @@ export const GRAMMAR = [
     examples: [
       { sentence: 'この ほんは わたしのです。', pronunciation: 'Kono hon wa watashi no desu.', meaningVi: 'Quyển sách này là của tôi. (この phải theo sau bởi ほん)' },
       { sentence: 'その ペンは アンさんのです。', pronunciation: 'Sono pen wa An-san no desu.', meaningVi: 'Cây bút đó là của An.' },
-      { sentence: '＿＿＿ かばんは わたしのです。→ この', pronunciation: '(danh từ trần かばん theo ngay sau)', meaningVi: 'Cái cặp này là của tôi. → đáp án: この' },
-      { sentence: '＿＿＿ は なんですか。→ これ', pronunciation: '(không có gì theo sau ngoài は)', meaningVi: 'Cái này là gì? → đáp án: これ' },
+      { sentence: '＿＿＿ かばんは わたしのです。→ この', pronunciation: 'Kono kaban wa watashi no desu.', meaningVi: 'Cái cặp này là của tôi. → đáp án: この' },
+      { sentence: '＿＿＿ は なんですか。→ これ', pronunciation: 'Kore wa nan desu ka.', meaningVi: 'Cái này là gì? → đáp án: これ' },
     ],
     commonMistakes: 'Dùng この/その/あの đứng MỘT MÌNH không kèm danh từ (このは... là SAI hoàn toàn). Ngược lại, thêm danh từ ngay sau これ/それ/あれ (これほん là SAI, phải là このほん).',
     comparedWith: 'So với これ/それ/あれ/どれ (mục trước): quy tắc kiểm tra là nhìn từ NGAY SAU chỗ trống — danh từ trần → この nhóm; không có gì/trợ từ/động từ → これ nhóm. Chỉ một phép kiểm tra này giải quyết phần lớn câu điền chỗ trống về chỉ định trong đề thi thật.',
@@ -319,10 +319,10 @@ export const GRAMMAR = [
     order: 20,
     title: '[C5] あります vs います — tồn tại vô tri / hữu sinh',
     structure: '[vật vô tri]が あります。 / [vật hữu sinh]が います。',
-    explanation: `<p>Cả hai đều dịch là "có/tồn tại", nhưng chọn động từ nào phụ thuộc <strong>HOÀN TOÀN vào việc chủ thể có SỐNG hay không</strong>, không phụ thuộc kích thước hay tính chất khác.</p>
+    explanation: `<p>Cả hai đều dịch là "có/tồn tại", nhưng chọn động từ nào phụ thuộc <strong>vào việc chủ thể có phải NGƯỜI hoặc ĐỘNG VẬT hay không</strong>, không phụ thuộc kích thước hay tính chất khác.</p>
 <ul>
 <li><b>あります</b> — dùng cho vật vô tri: sách, xe, tòa nhà, đồ vật bất kỳ. 本があります (có một quyển sách).</li>
-<li><b>います</b> — dùng cho vật hữu sinh: người, động vật. 猫がいます (có một con mèo).</li>
+<li><b>います</b> — dùng cho người, động vật. 猫がいます (có một con mèo).</li><li><b>Cây cối, hoa</b> tuy sống nhưng không tự di chuyển nên dùng あります: 木があります.</li>
 </ul>
 <p>Trợ từ が (chưa dạy sâu ở JPD113 nhưng xuất hiện cố định trong mẫu này) đánh dấu CHỦ THỂ đang tồn tại, khác は (chủ đề của câu nói chung).</p>`,
     examples: [
@@ -330,7 +330,7 @@ export const GRAMMAR = [
       { sentence: 'きょうしつに がくせいが います。', pronunciation: 'Kyōshitsu ni gakusei ga imasu.', meaningVi: 'Có sinh viên trong lớp học.' },
       { sentence: 'あそこに ねこが います。かばんは ここに あります。', pronunciation: 'Asoko ni neko ga imasu. Kaban wa koko ni arimasu.', meaningVi: 'Có con mèo ở đằng kia. Cặp ở đây.' },
     ],
-    commonMistakes: 'Chọn います/あります theo KÍCH THƯỚC (nghĩ vật to dùng います) thay vì theo tiêu chí SỐNG hay KHÔNG SỐNG — đây là lỗi tư duy phổ biến nhất. Ví dụ: xe hơi rất to nhưng vẫn dùng あります vì là vật vô tri.',
+    commonMistakes: 'Chọn います/あります theo KÍCH THƯỚC (nghĩ vật to dùng います) thay vì theo tiêu chí NGƯỜI, ĐỘNG VẬT (います) hay ĐỒ VẬT, CÂY CỐI (あります) — đây là lỗi tư duy phổ biến nhất. Ví dụ: xe hơi rất to nhưng vẫn dùng あります vì là vật vô tri.',
     comparedWith: '',
   },
   {
@@ -345,11 +345,11 @@ export const GRAMMAR = [
 <tr><td>いつ</td><td>một mốc thời gian: あした、8月4日です</td></tr>
 <tr><td>どちら</td><td>nơi/hướng, lịch sự: ベトナムです</td></tr>
 </tbody></table>
-<p><b>Quy tắc đọc 何:</b> đọc <b>なに</b> khi đứng một mình hoặc trước で/を/が (何ですか thực chất vẫn có ngoại lệ — xem dưới); đọc <b>なん</b> ngay trước です/だ hoặc trước trợ số từ/trợ từ bắt đầu bằng な・だ・と (何時なんじ、何人なんにん、何曜日なんようび、何ですかなんですか).</p>
+<p><b>Quy tắc đọc 何:</b> đọc <b>なに</b> khi đứng một mình hoặc trước が・を・も; đọc <b>なん</b> ngay trước です/だ, trước の・と và trước trợ số từ (何時なんじ、何人なんにん、何曜日なんようび、何ですかなんですか).</p>
 <p><b>Kỹ thuật làm bài:</b> khi câu điền chỗ trống cho sẵn CÂU TRẢ LỜI nhưng để trống từ hỏi, hãy đọc câu trả lời TRƯỚC — loại của nó (người/nơi/thời gian/vật) cho biết ngay từ hỏi nào phù hợp.</p>`,
     examples: [
-      { sentence: '＿＿＿ですか。― アンさんです。→ だれ', pronunciation: '(câu trả lời là tên người)', meaningVi: 'Ai vậy? — Là An.' },
-      { sentence: '＿＿＿ですか。― 火曜日です。→ 何曜日', pronunciation: '(câu trả lời là thứ trong tuần)', meaningVi: 'Thứ mấy? — Thứ Ba.' },
+      { sentence: '＿＿＿ですか。― アンさんです。→ だれ', pronunciation: 'Dare desu ka. — An-san desu.', meaningVi: 'Ai vậy? — Là An.' },
+      { sentence: '＿＿＿ですか。― 火曜日です。→ 何曜日', pronunciation: 'Nan-yōbi desu ka. — Kayōbi desu.', meaningVi: 'Thứ mấy? — Thứ Ba.' },
       { sentence: 'たんじょうびは いつですか。― 3月です。', pronunciation: 'Tanjōbi wa itsu desu ka. — Sangatsu desu.', meaningVi: 'Sinh nhật khi nào? — Tháng 3.' },
     ],
     commonMistakes: 'Đoán từ hỏi TRƯỚC khi đọc câu trả lời — luôn lãng phí thời gian và dễ sai. Đọc 何 nhầm giữa なに/なん trong các trợ số từ ghép sẵn (何時 phải なんじ, không phải なにじ).',
@@ -360,20 +360,20 @@ export const GRAMMAR = [
     title: '[C5] を — trợ từ tân ngữ (đối tượng)',
     structure: '[danh từ] + を + [động từ] (を đánh dấu vật bị hành động tác động, đọc "o")',
     explanation: `<p>を đánh dấu <strong>tân ngữ trực tiếp</strong> — vật bị hành động của động từ tác động lên. を viết bằng hiragana を nhưng đọc "o" (âm giống hệt お) — nó CHỈ tồn tại với vai trò trợ từ tân ngữ này, không bao giờ xuất hiện như một âm tiết bình thường trong từ.</p>
-<p>Nếu thấy を trong một câu, nó LUÔN đánh dấu tân ngữ ngay trước nó — dấu hiệu chắc chắn 100% để nhận diện.</p>`,
+<p>Ở trình độ này, thấy を thì danh từ ngay trước nó gần như luôn là tân ngữ. Sau này sẽ gặp thêm を chỉ nơi đi qua hoặc rời khỏi: こうえんを さんぽします, いえを でます.</p>`,
     examples: [
       { sentence: 'パンを たべます。', pronunciation: 'Pan o tabemasu.', meaningVi: 'Ăn bánh mì.' },
       { sentence: 'にほんごを べんきょうします。', pronunciation: 'Nihongo o benkyō shimasu.', meaningVi: 'Học tiếng Nhật.' },
       { sentence: 'ジュースを のみます。', pronunciation: 'Jūsu o nomimasu.', meaningVi: 'Uống nước ép.' },
     ],
     commonMistakes: 'Viết nhầm を thành お trong văn bản (dù đọc giống nhau, chữ viết PHẢI là を khi làm trợ từ). Dùng を cho điểm đến/thời gian thay vì đúng trợ từ へ/に (がっこうを いきます là SAI, phải がっこうへ いきます).',
-    comparedWith: 'So với に/で/へ (các mục kế tiếp): を luôn đánh dấu TÂN NGỮ (vật bị tác động trực tiếp bởi động từ như ăn/uống/đọc/mua/học), không bao giờ đánh dấu địa điểm hay thời gian.',
+    comparedWith: 'So với に/で/へ (các mục kế tiếp): を luôn đánh dấu TÂN NGỮ (vật bị tác động trực tiếp bởi động từ như ăn/uống/đọc/mua/học), không đánh dấu điểm đến hay thời gian.',
   },
   {
     order: 23,
     title: '[C5] に — trợ từ thời điểm / điểm đến',
     structure: '[giờ/mốc thời gian cụ thể] + に + [động từ] / [nơi đến] + に + いきます・きます',
-    explanation: `<p>に có hai vai trò chính ở trình độ này: (1) đánh dấu <strong>một mốc thời gian cụ thể</strong> (giờ đồng hồ, không dùng cho ngày/tháng chung chung như "hôm nay/ngày mai"), và (2) đánh dấu <strong>điểm đến</strong> cùng vai trò với へ khi đi cùng いきます/きます/かえります.</p>
+    explanation: `<p>に có hai vai trò chính ở trình độ này: (1) đánh dấu <strong>một mốc thời gian cụ thể</strong> (giờ, ngày, tháng, thứ: 7時に, 9月に, 月曜日に; không dùng với từ như きょう, あした, まいにち), và (2) đánh dấu <strong>điểm đến</strong> cùng vai trò với へ khi đi cùng いきます/きます/かえります.</p>
 <p><span class="badge">Lưu ý quan trọng</span> に và へ CÙNG đánh dấu được điểm đến (がっこうに行きます = がっこうへ行きます, có thể thay nhau), nhưng CHỈ に đánh dấu được giờ đồng hồ cụ thể (7時に) — へ KHÔNG BAO GIỜ làm việc này.</p>`,
     examples: [
       { sentence: '7時に おきます。', pronunciation: 'Shichiji ni okimasu.', meaningVi: 'Dậy lúc 7 giờ.' },
@@ -432,14 +432,14 @@ export const GRAMMAR = [
     title: '[C6] ません — phủ định động từ',
     structure: 'gốc động từ + ません (phủ định của ます)',
     explanation: `<p>ません là dạng phủ định của ます — thay đuôi ます bằng ません để nói "không làm gì đó". Đây là quy tắc đơn giản, đều đặn cho MỌI động từ ở thể ます, không có ngoại lệ.</p>
-<p><span class="badge">Đừng nhầm</span> ません (phủ định ĐỘNG TỪ) hoàn toàn khác ではありません/じゃないです (phủ định です, dùng cho danh từ/tính từ) — hai cặp khẳng định/phủ định này gắn vào hai LOẠI TỪ khác nhau, không thể hoán đổi.</p>`,
+<p><span class="badge">Đừng nhầm</span> ません (phủ định ĐỘNG TỪ) hoàn toàn khác ではありません/じゃないです (phủ định です, dùng cho danh từ và tính từ-な) — hai cặp khẳng định/phủ định này gắn vào hai LOẠI TỪ khác nhau, không thể hoán đổi.</p>`,
     examples: [
       { sentence: 'あさごはんを たべません。', pronunciation: 'Asagohan o tabemasen.', meaningVi: 'Không ăn bữa sáng.' },
       { sentence: 'にほんごを べんきょうしません。', pronunciation: 'Nihongo o benkyō shimasen.', meaningVi: 'Không học tiếng Nhật.' },
       { sentence: 'あした がっこうへ いきません。', pronunciation: 'Ashita gakkō e ikimasen.', meaningVi: 'Ngày mai không đi học.' },
     ],
     commonMistakes: 'Dùng じゃないです cho động từ (たべますじゃないです là SAI) — động từ chỉ phủ định bằng ません, không bao giờ dùng cấu trúc phủ định của です.',
-    comparedWith: 'So với ではありません/じゃないです (phủ định です đã học ở Chương 4): ません chỉ dùng cho ĐỘNG TỪ ở thể ます; ではありません/じゃないです chỉ dùng cho DANH TỪ/TÍNH TỪ ở thể です. Nhìn từ ngay trước để biết dùng cặp nào.',
+    comparedWith: 'So với ではありません/じゃないです (phủ định です đã học ở Chương 4): ません chỉ dùng cho ĐỘNG TỪ ở thể ます; ではありません/じゃないです chỉ dùng cho DANH TỪ/TÍNH TỪ-な ở thể です. Nhìn từ ngay trước để biết dùng cặp nào.',
   },
   {
     order: 28,
@@ -459,7 +459,7 @@ export const GRAMMAR = [
     title: '[C6] します／きます — động từ nhóm 3 bất quy tắc',
     structure: 'します(làm) / きます(đến) — bất quy tắc; [danh từ] + します = "làm [danh từ]"',
     explanation: `<p>します và きます là hai động từ <strong>bất quy tắc nhóm 3</strong> duy nhất trong tiếng Nhật (mọi động từ khác thuộc nhóm 1 hoặc nhóm 2 với quy tắc chia riêng, học ở N5). Ở A1.1 chỉ cần nhớ mặt chữ và cách dùng, chưa cần hiểu vì sao chúng "bất quy tắc".</p>
-<p>Vai trò quan trọng nhất của します ở trình độ này: ghép với BẤT KỲ danh từ nào để tạo động từ mới, theo công thức <b>[danh từ] + します = "làm [danh từ đó]"</b>. Đây là cách tiếng Nhật liên tục tạo động từ mới từ danh từ (đặc biệt là từ Hán-Nhật và từ mượn).</p>`,
+<p>Vai trò quan trọng nhất của します ở trình độ này: ghép với danh từ CHỈ HÀNH ĐỘNG (べんきょう, うんてん, かいもの...) để tạo động từ mới, theo công thức <b>[danh từ] + します = "làm [danh từ đó]"</b>. Đây là cách tiếng Nhật liên tục tạo động từ mới từ danh từ (đặc biệt là từ Hán-Nhật và từ mượn).</p>`,
     examples: [
       { sentence: 'べんきょうします。', pronunciation: 'Benkyō shimasu.', meaningVi: 'Học (nghĩa đen: làm việc-học).' },
       { sentence: 'うんてんします。', pronunciation: 'Unten shimasu.', meaningVi: 'Lái xe (làm việc-lái xe).' },
@@ -501,7 +501,7 @@ export const GRAMMAR = [
     examples: [
       { sentence: 'まいあさ 7時に おきます。がっこうへ いきます。', pronunciation: 'Maiasa shichiji ni okimasu. Gakkō e ikimasu.', meaningVi: 'Mỗi sáng tôi dậy lúc 7 giờ. Tôi đi đến trường.' },
       { sentence: 'としょかんで べんきょうします。ひるごはんを たべます。', pronunciation: 'Toshokan de benkyō shimasu. Hirugohan o tabemasu.', meaningVi: 'Tôi học ở thư viện. Tôi ăn trưa.' },
-      { sentence: 'がっこうを いきます。(SAI) → がっこうへ いきます。(ĐÚNG)', pronunciation: '', meaningVi: 'を không bao giờ đánh dấu điểm đến — bẫy gây nhiễu phổ biến nhất trong đề trắc nghiệm.' },
+      { sentence: 'がっこうを いきます。(SAI) → がっこうへ いきます。(ĐÚNG)', pronunciation: 'Gakkō e ikimasu.', meaningVi: 'を không bao giờ đánh dấu điểm đến — bẫy gây nhiễu phổ biến nhất trong đề trắc nghiệm.' },
     ],
     commonMistakes: 'Học động từ RIÊNG LẺ mà không học kèm trợ từ — đề thi luôn kiểm tra CẶP động từ+trợ từ, không phải nghĩa động từ đơn thuần. Nhầm trợ từ giữa các động từ có cùng "họ" (いきます/かえります dùng へ/に, nhưng はたらきます lại dùng で vì là nơi hành động chứ không phải điểm đến).',
     comparedWith: 'Xem lại các trợ từ を/に/で/へ ở Chương 5 (mục [C5]) trước khi học bảng này — bảng này chính là ứng dụng thực tế của bốn trợ từ đó vào 10 động từ hay gặp nhất đề thi.',

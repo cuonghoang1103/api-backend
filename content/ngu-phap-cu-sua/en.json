@@ -6992,12 +6992,32 @@
  {
   "nn": "en",
   "level": "A2",
+  "title": "Present Perfect — Thì hiện tại hoàn thành (cơ bản)",
+  "truong": "commonMistakes",
+  "cu": "❌ I have seen him yesterday. ✅ I saw him yesterday. | ❌ Did you ever eat sushi? (nghĩa trải nghiệm) ✅ Have you ever eaten sushi? | ❌ She has went. ✅ She has gone.",
+  "moi": "❌ I have seen him yesterday. ✅ I saw him yesterday. | Mức độ dùng: hỏi trải nghiệm thì Have you ever eaten sushi? là dạng chuẩn trong sách và bài thi; Did you ever eat sushi? vẫn hay nghe trong văn nói Anh-Mỹ | ❌ She has went. ✅ She has gone.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "Did you ever…? được dùng thật trong tiếng Anh Mỹ, không nên gạch là sai"
+ },
+ {
+  "nn": "en",
+  "level": "A2",
   "title": "Infinitive of Purpose — 'to V' chỉ mục đích",
   "truong": "comparedWith",
   "cu": "so that + mệnh đề đầy đủ cũng chỉ mục đích: I spoke slowly so that everyone could understand (dùng khi hai chủ ngữ khác nhau).",
   "moi": "so that + mệnh đề đầy đủ cũng chỉ mục đích: I spoke slowly so that everyone could understand (cần dùng khi hai chủ ngữ khác nhau, cũng dùng được khi cùng chủ ngữ).",
   "loai": "so-sanh",
   "lyDo": "so that không chỉ dùng khi hai chủ ngữ khác nhau"
+ },
+ {
+  "nn": "en",
+  "level": "A2",
+  "title": "Possessive 's & of — Sở hữu cách",
+  "truong": "commonMistakes",
+  "cu": "❌ the car of Nam ✅ Nam's car | ❌ my parent's house (nếu là của cả bố mẹ) ✅ my parents' house | ❌ the table's leg ✅ the leg of the table",
+  "moi": "❌ the car of Nam ✅ Nam's car | ❌ my parent's house (nếu là của cả bố mẹ) ✅ my parents' house | Mức độ dùng: với đồ vật, the leg of the table hoặc the table leg thường gặp hơn; the table's leg vẫn đúng nhưng ít dùng",
+  "loai": "loi-thuong-gap",
+  "lyDo": "the table's leg đúng ngữ pháp, chỉ ít gặp hơn"
  },
  {
   "nn": "en",

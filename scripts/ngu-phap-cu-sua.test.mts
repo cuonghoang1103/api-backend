@@ -1,7 +1,9 @@
 // Chạy riêng: npx tsx --test scripts/ngu-phap-cu-sua.test.mts (không cần cơ sở dữ liệu)
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { docTep, docTruong, lapKeHoach, soatTep, TIENG, type BanGhi, type KetQua, type MucSua } from './ngu-phap-cu-sua.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { BANG } from '../frontend/src/app/language/chu/noiDung/nguPhap.js';
+import { apDung, docTep, docTruong, lapKeHoach, soatTep, TIENG, type BanGhi, type KetQua, type Kho, type MucSua } from './ngu-phap-cu-sua.mjs';
 
 const ban = (o: Partial<BanGhi> = {}): BanGhi => ({
   id: 7, level: 'HSK1', title: 'A cũ', structure: 'S cũ', explanation: '<p>X</p>', commonMistakes: null, comparedWith: 'C',
@@ -66,19 +68,80 @@ test('soatTep bắt trường lạ, trùng, rỗng', () => {
   assert.equal(soatTep([sua('structure', 'a', 'b'), sua('structure', 'a', 'c')], 'zh').length, 1);
 });
 
-for (const nn of TIENG) test(`tệp ${nn}.json: hợp lệ, áp rồi hoàn tác về đúng như cũ`, (t) => {
-  const bo = docTep(nn); if (!bo) return t.skip('chưa có tệp');
-  assert.deepEqual(soatTep(bo, nn), []);
-  // Dựng bản ghi tối thiểu từ chính giá trị cũ.
+/** Bản ghi tối thiểu dựng từ chính giá trị cũ trong tệp sửa. */
+function dungTuTep(bo: MucSua[]): BanGhi[] {
   const nhom = new Map<string, BanGhi>();
   for (const s of bo) {
     const k = `${s.level}|${s.title}`; const b = nhom.get(k) ?? ban({ id: nhom.size + 1, level: s.level, title: s.title, examples: [{}, {}, {}, {}, {}, {}] }); nhom.set(k, b);
     const m = /^examples\[(\d)\]\.(\w+)$/.exec(s.truong);
     if (m) (b.examples as Record<string, unknown>[])[Number(m[1])][m[2]] = s.cu; else (b as Record<string, unknown>)[s.truong] = s.cu;
   }
-  const ds = [...nhom.values()]; const kq = lapKeHoach(ds, bo);
+  return [...nhom.values()];
+}
+
+/** Kho giả: trả bản sao như Prisma, đổi updatedAt mỗi lần ghi, giao dịch hỏng thì trả lại như trước. */
+function khoGia(theoTieng: Record<string, BanGhi[]>) {
+  let nhip = 0; let soGhi = 0;
+  let dong = Object.entries(theoTieng).flatMap(([nn, ds]) => ds.map((b) => ({ nn, ...structuredClone(b), updatedAt: new Date(0) })));
+  const tx: Kho = { langGrammarPoint: {
+    findMany: async ({ where }) => structuredClone(dong.filter((d) => d.nn === where.language.code)),
+    updateMany: async ({ where, data }) => {
+      const khop = dong.filter((d) => d.id === where.id && d.updatedAt.getTime() === where.updatedAt.getTime());
+      for (const d of khop) { Object.assign(d, structuredClone(data), { updatedAt: new Date(++nhip) }); soGhi++; }
+      return { count: khop.length };
+    },
+  } };
+  return {
+    tx, soGhi: () => soGhi, noiDung: () => dong.map(({ updatedAt: _, ...d }) => d),
+    giaoDich: async (viec: (t: Kho) => Promise<void>) => { const truoc = structuredClone(dong); try { await viec(tx); } catch (e) { dong = truoc; throw e; } },
+  };
+}
+const im = () => {};
+
+for (const nn of TIENG) test(`tệp ${nn}.json: ghi, ghi lại, hoàn tác, hoàn tác lại trên kho giả`, async () => {
+  const bo = docTep(nn); assert.ok(bo, `thiếu ${nn}.json`);
+  assert.deepEqual(soatTep(bo, nn), []);
+  const ds = dungTuTep(bo); const ke = ban({ id: 9001, title: 'mục không liên quan' });
+  const kq = lapKeHoach(ds, bo);
   assert.deepEqual([kq.lech, kq.khongThay, kq.trung], [[], [], []]);
   assert.equal(kq.doi.reduce((n, d) => n + d.soTruong, 0), bo.length);
-  const sau = ap(ds, kq); assert.equal(lapKeHoach(sau, bo).doi.length, 0);
-  assert.deepEqual(ap(sau, lapKeHoach(sau, bo, 'hoan-tac')), ds);
+  const k = khoGia({ [nn]: [...ds, ke], khac: [ban({ id: 9002 })] }); const goc = k.noiDung(); const viec = [{ nn, sua: bo }];
+
+  await apDung(k.tx, viec, 'sua', false, im);
+  assert.deepEqual([k.soGhi(), k.noiDung()], [0, goc], 'xem thử không được ghi');
+  await apDung(k.tx, viec, 'sua', true, im);
+  const moi = k.noiDung(); const n = k.soGhi();
+  assert.equal(n, ds.length);
+  for (const s of bo) assert.equal(docTruong(moi[ds.findIndex((b) => b.level === s.level && b.title === s.title)], s.truong), s.moi);
+  assert.deepEqual(moi.slice(ds.length), goc.slice(ds.length), 'mục khác và tiếng khác phải y nguyên');
+  await apDung(k.tx, viec, 'sua', true, im);
+  assert.deepEqual([k.soGhi(), k.noiDung()], [n, moi], 'ghi lần hai không đổi gì');
+  await apDung(k.tx, viec, 'hoan-tac', true, im);
+  assert.deepEqual([k.soGhi(), k.noiDung()], [2 * n, goc], 'hoàn tác phải về y như cũ');
+  await apDung(k.tx, viec, 'hoan-tac', true, im);
+  assert.deepEqual([k.soGhi(), k.noiDung()], [2 * n, goc], 'hoàn tác lần hai không đổi gì');
+});
+
+test('có người sửa xen giữa thì ném lỗi và giao dịch trả lại hết', async () => {
+  const k = khoGia({ zh: [ban(), ban({ id: 8, title: 'B' })] }); const goc = k.noiDung();
+  const goi = k.tx.langGrammarPoint.updateMany; let lan = 0;
+  k.tx.langGrammarPoint.updateMany = (a) => (++lan === 2 ? Promise.resolve({ count: 0 }) : goi(a));
+  const bo = [...BO, sua('structure', 'S cũ', 'S mới', { title: 'B' })];
+  await assert.rejects(k.giaoDich((t) => apDung(t, [{ nn: 'zh', sua: bo }], 'sua', true, im)), /vừa bị sửa/);
+  assert.equal(lan, 2); assert.deepEqual(k.noiDung(), goc);
+});
+
+test('nguồn JPD113 khớp bản sửa, vì mỗi lần deploy đều nạp lại từ nguồn đó', async (t) => {
+  const f = new URL('../content/grammar/jpd113-grammar.mjs', import.meta.url);
+  if (!existsSync(f)) return t.skip('cây làm việc không có content/grammar');
+  const { GRAMMAR } = (await import(f.href)) as { GRAMMAR: BanGhi[] };
+  const bo = docTep('ja')!.filter((s) => s.level === 'JPD113'); assert.ok(bo.length);
+  for (const s of bo) { const g = GRAMMAR.find((x) => x.title === s.title); assert.ok(g, s.title); assert.equal(docTruong(g, s.truong), s.moi, `${s.title} | ${s.truong}`); }
+});
+
+test('tên và công thức mới đều có bản tiếng Anh cho giao diện EN', () => {
+  const khoa = JSON.parse(readFileSync(new URL('../content/ngu-phap-cu-sua/khoa-giao-dien-en.json', import.meta.url), 'utf8')) as { cu: string; moi: string }[];
+  for (const k of khoa) assert.ok(BANG[k.moi], k.moi);
+  const viet = /[ăâđêôơưạảãậấầẩẫặắằẳẵẹẻẽệếềểễịỉĩọỏõộốồổỗợớờởỡụủũựứừửữỵỷỹỳ]/i;
+  for (const nn of TIENG) for (const s of docTep(nn)!) if ((s.truong === 'title' || s.truong === 'structure') && viet.test(s.moi!)) assert.ok(BANG[s.moi!], `${nn}: ${s.moi}`);
 });

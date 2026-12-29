@@ -11,6 +11,10 @@ const TEN: Record<string, string> = {
   '6-nghe': 'Listen: the first minute of lesson one', '6-noi-theo': 'Repeat and swap: what we cover, what you need, how we go', '6-tu-noi': 'Reassure your students and open a lesson in 60 seconds',
   '7-nghe': 'Listen: what is Git like?', '7-noi-theo': 'Repeat and swap: define it, compare it, say what it does', '7-tu-noi': 'Answer simple questions and explain one idea in 60 seconds',
   '8-nghe': 'Listen: typing and talking', '8-noi-theo': 'Repeat and swap: point to the place, point to the change', '8-tu-noi': 'Guide lost students and record a 90-second demo', '8-kiem-tra': 'Checkpoint test 2 (Days 5–8)',
+  '9-nghe': "Listen: don't be afraid of red text", '9-noi-theo': 'Repeat and swap: read it, guess, try, fix', '9-tu-noi': 'Help from a distance and fix one error in 90 seconds',
+  '10-nghe': 'Listen: the first live Q&A', '10-noi-theo': 'Repeat and swap: invite questions, check, promise an answer', '10-tu-noi': 'Six student questions and a 90-second Q&A video',
+  '11-nghe': 'Listen: homework and feedback', '11-noi-theo': 'Repeat and swap: give a task, praise, suggest', '11-tu-noi': 'Answer homework messages, then give a task and feedback',
+  '12-nghe': 'Listen: the last minute of a course', '12-noi-theo': 'Repeat and swap: recap, one idea, one action', '12-tu-noi': 'Questions after class and a 3-minute mini lesson', '12-kiem-tra': 'Final test (Days 9–12, with review of 1–8)',
 };
 
 export const VLOG_EN: KhoaEn = {

@@ -16,6 +16,10 @@ export function loadNgay(n: number): Promise<Lesson[]> | null {
     case 6: return import('./ngay6').then((m) => m.NGAY_6);
     case 7: return import('./ngay7').then((m) => m.NGAY_7);
     case 8: return import('./ngay8').then((m) => m.NGAY_8);
+    case 9: return import('./ngay9').then((m) => m.NGAY_9);
+    case 10: return import('./ngay10').then((m) => m.NGAY_10);
+    case 11: return import('./ngay11').then((m) => m.NGAY_11);
+    case 12: return import('./ngay12').then((m) => m.NGAY_12);
     default: return null;
   }
 }

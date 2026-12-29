@@ -131,6 +131,10 @@ export interface GrammarPoint {
 export interface ListeningQuestion {
   question: string;
   answer: string;
+  /** Có lựa chọn ⇒ bấm chọn rồi chấm; không có ⇒ chạm để hiện đáp án như cũ. */
+  options?: string[];
+  correctIndex?: number;
+  explanation?: string;
 }
 export interface ListeningItem {
   level?: string | null;

@@ -66,3 +66,14 @@ test('kiemTap: cách nói khác đúng khuôn', () => {
   assert.ok(kiemTap({ ...tot, loi: [sai, ...tot.loi.slice(1)] }).some((l) => l.includes('kieu lạ')));
   assert.ok(kiemTap({ ...tot, danhMuc: 'xyz' as never }).some((l) => l.includes('danhMuc lạ')));
 });
+
+test('danhMuc=tat-ca: đủ mọi tập, đủ mọi cấp của cả ba tiếng, cấp xếp dễ → khó (mục Nghe dùng)', async () => {
+  const { danhSachPodcast } = await import('./podcast.js');
+  for (const nn of NN_PODCAST) {
+    const d = danhSachPodcast(nn, 'tat-ca');
+    assert.equal(d.danhMucDangXem, 'tat-ca');
+    assert.equal(d.tong, napPodcast().filter((t) => t.nn === nn).length);
+    assert.equal(d.cap.reduce((s, g) => s + g.tap.length, 0), d.tong);
+    assert.deepEqual(d.cap.map((g) => g.cap), [...CAP_PODCAST[nn]]);
+  }
+});

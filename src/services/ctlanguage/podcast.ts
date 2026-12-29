@@ -41,13 +41,13 @@ export function _datKhoPodcast(k: TapPodcast[] | null) { khoTap = k; }
 /**
  * Danh sách tập (tóm tắt) gom theo cấp, trong MỘT danh mục (`danhMuc`, mặc định "doi-song") + bảng danh mục kèm số tập.
  * `nn` bỏ trống ⇒ cả ba ngôn ngữ (tuyến không tham số: smoke-test deploy gọi). App bản cũ (chưa biết danh mục) không
- * gửi `danhMuc` ⇒ nhận đúng "Đời sống" như trước.
+ * gửi `danhMuc` ⇒ nhận đúng "Đời sống" như trước. `danhMuc=tat-ca` ⇒ mọi danh mục (mục Nghe dẫn vào kho theo cấp, DOCNGHE2912).
  */
 export function danhSachPodcast(nnV?: unknown, danhMucV?: unknown) {
   const nn = nnV === undefined || nnV === '' ? null : (kiemNn(String(nnV)) as NnPodcast);
-  const dm = typeof danhMucV === 'string' && MA_DANH_MUC.includes(danhMucV) ? danhMucV : 'doi-song';
+  const dm = typeof danhMucV === 'string' && (danhMucV === 'tat-ca' || MA_DANH_MUC.includes(danhMucV)) ? danhMucV : 'doi-song';
   const theoNn = kho().filter((t) => !nn || t.nn === nn);
-  const ds = theoNn.filter((t) => danhMucCua(t) === dm);
+  const ds = dm === 'tat-ca' ? theoNn : theoNn.filter((t) => danhMucCua(t) === dm);
   const cap = (nn ? [nn] : [...NN_PODCAST]).flatMap((n) => CAP_PODCAST[n].map((c) => ({
     nn: n, cap: c, tap: ds.filter((t) => t.nn === n && t.cap === c).map(tomTatTap),
   }))).filter((g) => g.tap.length);

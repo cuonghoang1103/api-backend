@@ -225,7 +225,12 @@ function LanguageHub() {
 
   const m = useMotion();
   const counts = useMemo(
-    () => (lang?.counts ? { ...(lang.counts as Record<string, number>), ...(code === 'zh' ? ZH_ONLY : {}) } : undefined),
+    () => {
+      if (!lang?.counts) return undefined;
+      const { listening: _bo, ...con } = lang.counts as Record<string, number>;
+      // Bỏ số của mục Nghe: trang đó dẫn cả kho Podcast theo cấp, bảng riêng bằng 0 không có nghĩa là "Sắp có".
+      return { ...con, ...(code === 'zh' ? ZH_ONLY : {}) };
+    },
     [lang, code],
   );
 

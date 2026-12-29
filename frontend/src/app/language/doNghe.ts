@@ -55,9 +55,10 @@ const THEM = (c: MaTieng): DoNghe[] => [
   ...(c === 'zh' ? [{ href: '/language/zh/hanzi', ten: h('Viết chữ Hán theo bài', 'Hanzi by lesson'), mo: h('Nét mẫu, tô theo, tự viết', 'See, trace, then write') }] : []),
   { href: `/language/${c}/vocab`, dem: 'words', ten: h('Kho từ vựng', 'Word bank'), mo: h('Thẻ theo chủ đề, ôn thẻ đến hạn', 'Cards by topic, reviews') },
   { href: `/language/${c}/grammar`, dem: 'grammar', ten: h('Ngữ pháp', 'Grammar'), mo: h('Tra cấu trúc câu', 'Look up patterns') },
-  { href: `/language/${c}/listening`, dem: 'listening', ten: h('Nghe', 'Listening'), mo: h('Luyện nghe, nói đuổi', 'Listening and shadowing') },
+  // Không ghi số mục: trang này còn dẫn vào kho Podcast theo cấp, đếm bảng riêng ra 0 là báo nhầm "sắp có" cho Nhật và Trung.
+  { href: `/language/${c}/listening`, ten: h('Nghe', 'Listening'), mo: h('Theo cấp, có lời dịch và câu hỏi', 'By level, with scripts and questions') },
   { href: `/language/${c}/conversation`, dem: 'conversation', ten: h('Hội thoại', 'Dialogues'), mo: h('Mẫu câu hằng ngày', 'Everyday dialogues') },
-  { href: `/language/${c}/reading`, dem: 'reading', ten: h('Đọc', 'Reading'), mo: h('Bài đọc và báo', 'Texts and news') },
+  { href: `/language/${c}/reading`, dem: 'reading', ten: h('Đọc', 'Reading'), mo: h('Theo cấp, có dịch, nghe và câu hỏi', 'By level, with audio and questions') },
   { href: `/language/${c}/qna`, dem: 'qna', ten: h('Hỏi đáp', 'Q&A'), mo: h('Câu hỏi thường gặp', 'Common questions') },
   { href: `/language/${c}/writing`, pro: true, ten: h('Luyện viết', 'Writing'), mo: h('AI chữa bài và chấm điểm', 'AI marks your writing') },
   { href: `/language/${c}/translate`, pro: true, ten: h('Dịch văn bản', 'Translate'), mo: h('Hai chiều, có giải thích', 'Both ways, explained') },

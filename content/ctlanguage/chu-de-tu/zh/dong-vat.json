@@ -89,13 +89,13 @@
     {"chu":"苍蝇","doc":"cāng ying","nghia":"ruồi","loai":"n","cap":"HSK6","nhom":"Côn trùng & loài nhỏ","viDu":"这里有很多苍蝇。","viDuNghia":"Ở đây có rất nhiều ruồi.","anh":"fly"},
     {"chu":"蜘蛛","doc":"zhīzhū","nghia":"nhện","loai":"n","cap":"HSK2","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"蜘蛛在网上等苍蝇。","viDuNghia":"Con nhện đang đợi con ruồi trên mạng nhện.","anh":"spider"},
     {"chu":"蜗牛","doc":"wōniú","nghia":"ốc sên","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"下雨以后，花园里有很多蜗牛。","viDuNghia":"Sau khi mưa, trong vườn có rất nhiều ốc sên.","anh":"snail"},
-    {"chu":"蟑螂","doc":"zhāngláng","nghia":"gián","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"厨房里发现了蟑螂,必须赶紧消灭。","viDuNghia":"Phát hiện gián trong bếp, phải nhanh chóng tiêu diệt.","anh":"cockroach"},
+    {"chu":"蟑螂","doc":"zhāngláng","nghia":"gián","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"厨房里发现了蟑螂，必须赶紧消灭。","viDuNghia":"Phát hiện gián trong bếp, phải nhanh chóng tiêu diệt.","anh":"cockroach"},
     {"chu":"瓢虫","doc":"piáo chóng","nghia":"bọ rùa","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"叶子上有一只红色的瓢虫。","viDuNghia":"Trên lá cây có một con bọ rùa màu đỏ.","anh":"lady-beetle"},
     {"chu":"蜻蜓","doc":"qīng tíng","nghia":"chuồn chuồn","loai":"n","cap":"HSK1","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"蜻蜓会飞。","viDuNghia":"Chuồn chuồn biết bay.","anh":"ai-tu-chuon-chuon-80f9"},
     {"chu":"蝉","doc":"chán","nghia":"ve sầu","loai":"n","cap":"HSK2","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"夏天，蝉叫得很响。","viDuNghia":"Mùa hè, ve sầu kêu rất to.","anh":"ai-tu-ve-sau-c028"},
-    {"chu":"毛毛虫","doc":"máomaochóng","nghia":"sâu róm","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"毛毛虫会变成蝴蝶。","viDuNghia":"Sâu bông sẽ biến thành bướm.","anh":"bug"},
+    {"chu":"毛毛虫","doc":"máomaochóng","nghia":"sâu róm","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"毛毛虫会变成蝴蝶。","viDuNghia":"Sâu róm sẽ biến thành bướm.","anh":"bug"},
     {"chu":"蟋蟀","doc":"xīshuài","nghia":"dế","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"夏天的夜晚，蟋蟀的叫声很好听。","viDuNghia":"Những đêm mùa hè, tiếng kêu của con dế rất hay.","anh":"cricket"},
-    {"chu":"螳螂","doc":"tángláng","nghia":"bọ ngựa","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"螳螂捕蝉，黄雀在后。","viDuNghia":"Bọ ngựa bắt ve sầu, chim vàng anh ở sau (ám chỉ kẻ tham lam bất cẩn)."},
+    {"chu":"螳螂","doc":"tángláng","nghia":"bọ ngựa","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"螳螂捕蝉，黄雀在后。","viDuNghia":"Bọ ngựa bắt ve sầu, chim sẻ rình phía sau (chỉ thấy lợi trước mắt mà quên mối nguy sau lưng)."},
     {"chu":"甲虫","doc":"jiǎchóng","nghia":"bọ cánh cứng","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"他在地上发现了一只蓝色的甲虫。","viDuNghia":"Anh ấy phát hiện một con bọ cánh cứng màu xanh trên mặt đất.","anh":"beetle"},
     {"chu":"萤火虫","doc":"yínghuǒchóng","nghia":"đom đóm","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Côn trùng & loài nhỏ","viDu":"夏夜的草丛里可以看到萤火虫。","viDuNghia":"Vào những đêm hè, có thể nhìn thấy đom đóm trong bụi cỏ.","anh":"ai-tu-dom-dom-8d7b"}
   ]}

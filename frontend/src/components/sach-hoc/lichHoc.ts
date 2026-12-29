@@ -70,11 +70,14 @@ export function lichGoiY(k: KhoaLich, homNay: string | null): Plan {
   return { start: homNay ?? '', days: !homNay ? [] : gio >= GIO_BAI_DAI ? [tuIso(homNay).getDay()] : [1, 2, 3, 4, 5], time: '20:00' };
 }
 
-/** Còn mấy bài và một bài trung bình bao nhiêu giờ, cộng từ `minutes` trong mục lục khoá (buổi phụ không tính). */
-export function khoiLuong(k: KhoaLich, done: readonly string[]): { conLai: number; gioMoiBai: number } {
+/** Mục làm thêm: ôn lại, luyện thêm, đề, bản dạy lại theo buổi ở lớp. Không làm vẫn đi hết bài. */
+const laThem = (l: Day['lessons'][number]) => l.kind === 'homework' || l.kind === 'review' || /^(lt|slot|co\d)/.test(l.id);
+/** Còn mấy bài, một bài trung bình bao nhiêu giờ nếu làm hết mọi mục, và riêng phần chính bao nhiêu giờ; cộng từ `minutes` ước lượng trong mục lục khoá (buổi phụ không tính). */
+export function khoiLuong(k: KhoaLich, done: readonly string[]): { conLai: number; gioMoiBai: number; gioChinh: number } {
   const xong = new Set(done);
   const con = chinh(k).filter((d) => !d.lessons.filter(isReady).every((l) => xong.has(l.id)));
-  return { conLai: con.length, gioMoiBai: Math.max(0.5, tronGio(con.reduce((a, d) => a + phutCua(d), 0) / 60 / Math.max(1, con.length))) };
+  const tb = (loc: (l: Day['lessons'][number]) => boolean) => Math.max(0.5, tronGio(con.reduce((a, d) => a + d.lessons.filter((l) => isReady(l) && loc(l)).reduce((b, l) => b + (l.minutes || 0), 0), 0) / 60 / Math.max(1, con.length)));
+  return { conLai: con.length, gioMoiBai: tb(() => true), gioChinh: tb((l) => !laThem(l)) };
 }
 /** Dưới 5 giờ thì tới nửa giờ, từ 5 giờ thì tròn giờ. */
 const tronGio = (g: number) => (g < 5 ? Math.round(g * 2) / 2 : Math.round(g));

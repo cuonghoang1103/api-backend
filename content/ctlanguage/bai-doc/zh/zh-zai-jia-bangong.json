@@ -1,0 +1,61 @@
+{
+ "id": "zh-zai-jia-bangong",
+ "nn": "zh",
+ "cap": "HSK5",
+ "tua": "在家办公的得与失",
+ "tuaViet": "Được và mất khi làm việc ở nhà",
+ "gioiThieu": "Không phải ngồi xe hai tiếng mỗi ngày, nhưng ranh giới giữa làm và nghỉ cũng mờ đi.",
+ "chuDe": "Công việc",
+ "doan": [
+  [
+   {"t": "{两|liǎng}{年|nián}{前|qián}，{小赵|Xiǎozhào}{的|de}{公司|gōngsī}{开始|kāishǐ}{允许|yǔnxǔ}{员工|yuángōng}{每|měi}{周|zhōu}{有|yǒu}{三|sān}{天|tiān}{在|zài}{家|jiā}{办公|bàngōng}。", "v": "Hai năm trước, công ty của Tiểu Triệu bắt đầu cho nhân viên làm việc ở nhà ba ngày mỗi tuần."},
+   {"t": "{消息|xiāoxi}{一|yì}{公布|gōngbù}，{办公室|bàngōngshì}{里|lǐ}{几乎|jīhū}{人人|rénrén}{都|dōu}{在|zài}{庆祝|qìngzhù}。", "v": "Tin vừa công bố, trong văn phòng hầu như ai cũng ăn mừng."},
+   {"t": "{小赵|Xiǎozhào}{住|zhù}{得|de}{远|yuǎn}，{每天|měitiān}{上下班|shàngxiàbān}{要|yào}{花|huā}{两|liǎng}{个|gè}{多|duō}{小时|xiǎoshí}，{自然|zìrán}{是|shì}{最|zuì}{高兴|gāoxìng}{的|de}{一个|yíge}。", "v": "Tiểu Triệu ở xa, mỗi ngày đi làm rồi về mất hơn hai tiếng, dĩ nhiên là người vui nhất."}
+  ],
+  [
+   {"t": "{头|tóu}{几|jǐ}{个|gè}{月|yuè}，{一切|yíqiè}{都|dōu}{很|hěn}{理想|lǐxiǎng}。", "v": "Mấy tháng đầu, mọi thứ đều lý tưởng."},
+   {"t": "{他|tā}{早上|zǎoshang}{能|néng}{多|duō}{睡|shuì}{一会儿|yíhuìr}，{中午|zhōngwǔ}{可以|kěyǐ}{自己|zìjǐ}{做饭|zuòfàn}，{工作|gōngzuò}{效率|xiàolǜ}{似乎|sìhū}{也|yě}{提高|tígāo}{了|le}。", "v": "Sáng anh ngủ thêm được một lát, trưa tự nấu ăn, hiệu suất công việc dường như cũng tăng."},
+   {"t": "{没有|méiyǒu}{人|rén}{随时|suíshí}{走|zǒu}{过来|guòlai}{聊天|liáotiān}，{写|xiě}{报告|bàogào}{的|de}{时候|shíhou}{思路|sīlù}{很少|hěnshǎo}{被|bèi}{打断|dǎduàn}。", "v": "Không có ai tuỳ lúc ghé lại trò chuyện, lúc viết báo cáo mạch suy nghĩ ít khi bị cắt ngang."}
+  ],
+  [
+   {"t": "{然而|rán'ér}，{问题|wèntí}{也|yě}{在|zài}{不知不觉|bùzhībùjué}{中|zhōng}{出现|chūxiàn}{了|le}。", "v": "Thế nhưng vấn đề cũng xuất hiện lúc nào không hay."},
+   {"t": "{以前|yǐqián}{离开|líkāi}{办公室|bàngōngshì}，{一天|yìtiān}{的|de}{工作|gōngzuò}{就|jiù}{结束|jiéshù}{了|le}；{现在|xiànzài}{电脑|diànnǎo}{一直|yìzhí}{放|fàng}{在|zài}{饭桌|fànzhuō}{上|shàng}，{晚上|wǎnshang}{九|jiǔ}{点|diǎn}{收到|shōudào}{消息|xiāoxi}，{他|tā}{还是|háishi}{忍不住|rěnbuzhù}{要|yào}{回复|huífù}。", "v": "Trước đây rời văn phòng là xong một ngày làm việc; giờ máy tính lúc nào cũng để trên bàn ăn, chín giờ tối nhận tin nhắn, anh vẫn không nhịn được phải trả lời."},
+   {"t": "{更|gèng}{让|ràng}{他|tā}{意外|yìwài}{的|de}{是|shì}，{一个|yíge}{新|xīn}{来|lái}{的|de}{同事|tóngshì}{工作|gōngzuò}{了|le}{三|sān}{个|gè}{月|yuè}，{两|liǎng}{人|rén}{除了|chúle}{开会|kāihuì}，{竟然|jìngrán}{没有|méiyǒu}{单独|dāndú}{说|shuō}{过|guo}{一|yí}{句|jù}{话|huà}。", "v": "Điều khiến anh bất ngờ hơn là một đồng nghiệp mới đã làm ba tháng, mà ngoài lúc họp ra hai người chưa từng nói riêng với nhau câu nào."}
+  ],
+  [
+   {"t": "{有人|yǒurén}{认为|rènwéi}，{只要|zhǐyào}{任务|rènwu}{按时|ànshí}{完成|wánchéng}，{在|zài}{哪儿|nǎr}{工作|gōngzuò}{并|bìng}{不|bú}{重要|zhòngyào}。", "v": "Có người cho rằng miễn là việc xong đúng hạn, làm ở đâu không quan trọng."},
+   {"t": "{也|yě}{有人|yǒurén}{反对|fǎnduì}，{说|shuō}{许多|xǔduō}{好|hǎo}{主意|zhǔyi}{正|zhèng}{是|shì}{在|zài}{走廊|zǒuláng}{里|lǐ}{随便|suíbiàn}{聊|liáo}{出来|chūlai}{的|de}。", "v": "Cũng có người phản đối, nói rằng nhiều ý hay chính là nảy ra từ mấy câu chuyện phiếm ngoài hành lang."},
+   {"t": "{小赵|Xiǎozhào}{觉得|juéde}，{两|liǎng}{种|zhǒng}{说法|shuōfǎ}{都|dōu}{有|yǒu}{道理|dàoli}，{关键|guānjiàn}{要|yào}{看|kàn}{做|zuò}{的|de}{是|shì}{什么|shénme}{工作|gōngzuò}。", "v": "Tiểu Triệu thấy cả hai cách nói đều có lý, mấu chốt là xem việc đang làm là việc gì."},
+   {"t": "{需要|xūyào}{集中|jízhōng}{精力|jīnglì}{的|de}{事|shì}，{他|tā}{留|liú}{在|zài}{家|jiā}{里|lǐ}{做|zuò}；{需要|xūyào}{讨论|tǎolùn}{的|de}{事|shì}，{他|tā}{就|jiù}{安排|ānpái}{在|zài}{去|qù}{公司|gōngsī}{的|de}{日子|rìzi}。", "v": "Việc cần tập trung, anh để làm ở nhà; việc cần bàn bạc, anh xếp vào ngày tới công ty."}
+  ],
+  [
+   {"t": "{现在|xiànzài}，{他|tā}{每天|měitiān}{下班|xiàbān}{时|shí}{会|huì}{把|bǎ}{电脑|diànnǎo}{收|shōu}{进|jìn}{抽屉|chōuti}，{然后|ránhòu}{下楼|xiàlóu}{走|zǒu}{一|yì}{圈|quān}。", "v": "Bây giờ, mỗi ngày hết giờ làm, anh cất máy tính vào ngăn kéo rồi xuống lầu đi một vòng."},
+   {"t": "{他|tā}{开|kāi}{玩笑|wánxiào}{说|shuō}，{这|zhè}{十|shí}{分钟|fēnzhōng}{是|shì}{他|tā}{给|gěi}{自己|zìjǐ}{安排|ānpái}{的|de}“{下班|xiàbān}{路|lù}”。", "v": "Anh đùa rằng mười phút ấy là \"đường tan làm\" anh tự sắp cho mình."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "允许", "doc": "yǔnxǔ", "nghia": "cho phép"},
+  {"chu": "员工", "doc": "yuángōng", "nghia": "nhân viên"},
+  {"chu": "公布", "doc": "gōngbù", "nghia": "công bố"},
+  {"chu": "效率", "doc": "xiàolǜ", "nghia": "hiệu suất"},
+  {"chu": "似乎", "doc": "sìhū", "nghia": "dường như"},
+  {"chu": "随时", "doc": "suíshí", "nghia": "bất cứ lúc nào"},
+  {"chu": "思路", "doc": "sīlù", "nghia": "mạch suy nghĩ"},
+  {"chu": "打断", "doc": "dǎduàn", "nghia": "cắt ngang"},
+  {"chu": "不知不觉", "doc": "bùzhībùjué", "nghia": "lúc nào không hay"},
+  {"chu": "忍不住", "doc": "rěnbuzhù", "nghia": "không nhịn được"},
+  {"chu": "竟然", "doc": "jìngrán", "nghia": "vậy mà, không ngờ"},
+  {"chu": "单独", "doc": "dāndú", "nghia": "riêng, một mình"},
+  {"chu": "走廊", "doc": "zǒuláng", "nghia": "hành lang"},
+  {"chu": "关键", "doc": "guānjiàn", "nghia": "mấu chốt"},
+  {"chu": "集中精力", "doc": "jízhōngjīnglì", "nghia": "tập trung tinh thần"},
+  {"chu": "抽屉", "doc": "chōuti", "nghia": "ngăn kéo"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "{刚|gāng}{开始|kāishǐ}{在|zài}{家|jiā}{办公|bàngōng}{时|shí}，{小赵|Xiǎozhào}{觉得|juéde}{怎么样|zěnmeyàng}？", "options": ["{很|hěn}{孤单|gūdān}，{想|xiǎng}{回|huí}{公司|gōngsī}", "{工作|gōngzuò}{比|bǐ}{以前|yǐqián}{更|gèng}{多|duō}，{每天|měitiān}{都|dōu}{很|hěn}{累|lèi}", "{不容易|bùróngyì}{被|bèi}{打扰|dǎrǎo}，{做事|zuòshì}{更|gèng}{快|kuài}", "{常常|chángcháng}{忘记|wàngjì}{开会|kāihuì}"], "correctIndex": 2, "explanation": "工作效率似乎也提高了……思路很少被打断: ít bị cắt ngang nên làm nhanh hơn. 打扰 là quấy rầy."},
+  {"id": "q2", "kind": "mc", "prompt": "{第三|dìsān}{段|duàn}{说|shuō}“{电脑|diànnǎo}{一直|yìzhí}{放|fàng}{在|zài}{饭桌|fànzhuō}{上|shàng}”，{主要|zhǔyào}{想|xiǎng}{说明|shuōmíng}{什么|shénme}？", "options": ["{工作|gōngzuò}{和|hé}{休息|xiūxi}{的|de}{界限|jièxiàn}{变|biàn}{得|de}{模糊|móhu}{了|le}", "{小赵|Xiǎozhào}{家|jiā}{的|de}{房子|fángzi}{太|tài}{小|xiǎo}", "{小赵|Xiǎozhào}{喜欢|xǐhuan}{一边|yìbiān}{吃饭|chīfàn}{一边|yìbiān}{看|kàn}{电影|diànyǐng}", "{公司|gōngsī}{没有|méiyǒu}{给|gěi}{他|tā}{准备|zhǔnbèi}{桌子|zhuōzi}"], "correctIndex": 0, "explanation": "Ngay sau đó là chuyện chín giờ tối vẫn trả lời tin nhắn. Chi tiết bàn ăn cho thấy ranh giới (界限) giữa làm và nghỉ bị mờ (模糊)."},
+  {"id": "q3", "kind": "mc", "prompt": "{新|xīn}{来|lái}{的|de}{同事|tóngshì}{那个|nàge}{例子|lìzi}{说明|shuōmíng}{了|le}{什么|shénme}？", "options": ["{新|xīn}{同事|tóngshì}{不|bù}{喜欢|xǐhuan}{小赵|Xiǎozhào}", "{新|xīn}{同事|tóngshì}{工作|gōngzuò}{不|bù}{努力|nǔlì}", "{公司|gōngsī}{每|měi}{个|gè}{星期|xīngqī}{开会|kāihuì}{的|de}{次数|cìshù}{实在|shízài}{太|tài}{少|shǎo}", "{在|zài}{家|jiā}{办公|bàngōng}{会|huì}{减少|jiǎnshǎo}{同事|tóngshì}{之间|zhījiān}{的|de}{交流|jiāoliú}"], "correctIndex": 3, "explanation": "Ba tháng mà ngoài họp chưa nói riêng câu nào: ít gặp nhau thì ít giao tiếp. Bài không nói người mới lười hay ghét ai."},
+  {"id": "q4", "kind": "mc", "prompt": "{关于|guānyú}{在|zài}{哪儿|nǎr}{工作|gōngzuò}，{小赵|Xiǎozhào}{的|de}{看法|kànfǎ}{是|shì}{什么|shénme}？", "options": ["{在|zài}{家|jiā}{工作|gōngzuò}{总是|zǒngshì}{更|gèng}{好|hǎo}", "{要|yào}{根据|gēnjù}{工作|gōngzuò}{的|de}{内容|nèiróng}{来|lái}{决定|juédìng}", "{只要|zhǐyào}{能|néng}{按时|ànshí}{完成|wánchéng}{任务|rènwu}，{在|zài}{哪儿|nǎr}{都|dōu}{一样|yíyàng}", "{大家|dàjiā}{应该|yīnggāi}{每天|měitiān}{去|qù}{公司|gōngsī}"], "correctIndex": 1, "explanation": "关键要看做的是什么工作: việc cần tập trung thì ở nhà, việc cần bàn thì lên công ty. \"Miễn đúng hạn là được\" là ý của người khác."},
+  {"id": "q5", "kind": "mc", "prompt": "{小赵|Xiǎozhào}{为什么|wèishénme}{把|bǎ}{那|nà}{十|shí}{分钟|fēnzhōng}{叫做|jiàozuò}“{下班|xiàbān}{路|lù}”？", "options": ["{他|tā}{要|yào}{走|zǒu}{十|shí}{分钟|fēnzhōng}{去|qù}{车站|chēzhàn}", "{他|tā}{想|xiǎng}{念|niàn}{以前|yǐqián}{坐|zuò}{车|chē}{的|de}{日子|rìzi}", "{他|tā}{用|yòng}{散步|sànbù}{告诉|gàosu}{自己|zìjǐ}{工作|gōngzuò}{结束|jiéshù}{了|le}", "{他|tā}{要|yào}{下楼|xiàlóu}{去|qù}{买|mǎi}{晚饭|wǎnfàn}"], "correctIndex": 2, "explanation": "Làm ở nhà thì không còn quãng đường tan làm, nên anh tạo ra một \"đường về\" để đánh dấu việc đã xong. Câu trả lời phải suy từ việc cất máy rồi mới đi dạo."}
+ ]
+}

@@ -48,6 +48,8 @@ export interface LanguageOverview extends Language {
     conversation: number;
     reading: number;
     qna: number;
+    /** Số chữ Hán (ja, zh). Máy chủ bản cũ không trả trường này. */
+    hanzi?: number;
   };
 }
 
@@ -131,6 +133,12 @@ export interface GrammarPoint {
 export interface ListeningQuestion {
   question: string;
   answer: string;
+  /** Có lựa chọn ⇒ bấm chọn rồi chấm; không có ⇒ chạm để hiện đáp án như cũ. */
+  options?: string[];
+  correctIndex?: number;
+  explanation?: string;
+  /** Phần soạn thêm của cả bài, chỉ ở câu đầu; mở bằng `moBaiNghe` (lib/baiNghe.ts). */
+  soan?: unknown;
 }
 export interface ListeningItem {
   level?: string | null;

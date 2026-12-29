@@ -1,0 +1,47 @@
+{
+ "id": "ja-fujisan",
+ "nn": "ja",
+ "cap": "N4",
+ "tua": "富士山に登りました",
+ "tuaViet": "Tôi đã leo núi Phú Sĩ",
+ "gioiThieu": "Lên núi buổi trưa, ngủ một giấc ở nhà nghỉ trên núi, rồi đi tiếp trong đêm để kịp ngắm mặt trời mọc.",
+ "chuDe": "Du lịch",
+ "cu": true,
+ "sua": "Bản cũ leo suốt đêm từ 9 giờ tối không nghỉ. Nay đường lên núi có giờ đóng cổng, và leo một mạch trong đêm không an toàn, nên đổi thành lên buổi trưa, nghỉ ở nhà nghỉ trên núi.",
+ "doan": [
+  [
+   {"t": "{去年|きょねん}の{夏|なつ}、{友達|ともだち}と{富士山|ふじさん}に{登|のぼ}りました。", "v": "Mùa hè năm ngoái, tôi leo núi Phú Sĩ cùng bạn."},
+   {"t": "{富士山|ふじさん}は{日本|にほん}で{一番|いちばん}{高|たか}い{山|やま}で、{高|たか}さは3,776メートルです。", "v": "Phú Sĩ là ngọn núi cao nhất Nhật Bản, cao 3.776 mét."}
+  ],
+  [
+   {"t": "{昼|ひる}ごろ、{五合目|ごごうめ}から{登|のぼ}り{始|はじ}めました。", "v": "Khoảng trưa, chúng tôi bắt đầu leo từ trạm số năm."},
+   {"t": "{夕方|ゆうがた}、{山小屋|やまごや}に{着|つ}いて、{早|はや}くご{飯|はん}を{食|た}べて、{少|すこ}し{寝|ね}ました。", "v": "Chiều tối tới nhà nghỉ trên núi, chúng tôi ăn sớm rồi chợp mắt một chút."},
+   {"t": "{夜中|よなか}の{2時|にじ}に、また{歩|ある}き{始|はじ}めました。", "v": "Hai giờ đêm, chúng tôi lại đi tiếp."},
+   {"t": "{道|みち}は{暗|くら}くて、{寒|さむ}かったですが、{星|ほし}がとてもきれいでした。", "v": "Đường tối và lạnh, nhưng sao rất đẹp."}
+  ],
+  [
+   {"t": "{朝|あさ}{4時半|よじはん}ごろ、{頂上|ちょうじょう}に{着|つ}きました。", "v": "Khoảng bốn rưỡi sáng, chúng tôi lên tới đỉnh."},
+   {"t": "{頂上|ちょうじょう}から{見|み}た{日|ひ}の{出|で}は、{今|いま}まで{見|み}た{中|なか}で{一番|いちばん}{美|うつく}しい{景色|けしき}でした。", "v": "Mặt trời mọc nhìn từ đỉnh núi là cảnh đẹp nhất tôi từng thấy."},
+   {"t": "{疲|つか}れましたが、{本当|ほんとう}に{登|のぼ}ってよかったと{思|おも}います。", "v": "Mệt thật, nhưng tôi thấy đã leo là rất đáng."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "登る", "doc": "のぼる", "nghia": "leo, trèo"},
+  {"chu": "五合目", "doc": "ごごうめ", "nghia": "trạm số năm trên đường lên núi"},
+  {"chu": "山小屋", "doc": "やまごや", "nghia": "nhà nghỉ trên núi"},
+  {"chu": "着く", "doc": "つく", "nghia": "tới nơi"},
+  {"chu": "夜中", "doc": "よなか", "nghia": "nửa đêm, đêm khuya"},
+  {"chu": "暗い", "doc": "くらい", "nghia": "tối"},
+  {"chu": "頂上", "doc": "ちょうじょう", "nghia": "đỉnh núi"},
+  {"chu": "日の出", "doc": "ひので", "nghia": "mặt trời mọc"},
+  {"chu": "景色", "doc": "けしき", "nghia": "phong cảnh"},
+  {"chu": "疲れる", "doc": "つかれる", "nghia": "mệt"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Họ bắt đầu leo lúc nào?", "options": ["Sáng sớm", "Khoảng trưa", "Lúc 9 giờ tối", "2 giờ đêm"], "correctIndex": 1, "explanation": "昼ごろ、五合目から登り始めました. 2 giờ đêm là lúc đi tiếp sau khi nghỉ (また歩き始めました)."},
+  {"id": "q2", "kind": "mc", "prompt": "Họ làm gì ở nhà nghỉ trên núi?", "options": ["Ngắm mặt trời mọc", "Chụp ảnh sao suốt cả đêm", "Ăn sớm rồi ngủ một chút", "Mua đồ lưu niệm"], "correctIndex": 2, "explanation": "早くご飯を食べて、少し寝ました: thể て nối các việc theo thứ tự."},
+  {"id": "q3", "kind": "mc", "prompt": "Đường đi lúc đêm thế nào?", "options": ["Tối và lạnh", "Sáng nhờ có đèn", "Ấm và khô", "Có tuyết dày"], "correctIndex": 0, "explanation": "暗くて、寒かったですが: tối và lạnh, nhưng (が) sao đẹp."},
+  {"id": "q4", "kind": "mc", "prompt": "Người viết thấy cảnh nào đẹp nhất?", "options": ["Sao trên trời", "Núi nhìn từ xa", "Đường lên núi buổi trưa", "Mặt trời mọc nhìn từ đỉnh"], "correctIndex": 3, "explanation": "頂上から見た日の出は……一番美しい景色でした: 日の出 là mặt trời mọc."},
+  {"id": "q5", "kind": "mc", "prompt": "登ってよかったと思います cho biết điều gì?", "options": ["Người viết không muốn leo", "Người viết mừng vì đã leo", "Người viết sẽ leo lại tuần sau", "Người viết khuyên bạn đừng leo"], "correctIndex": 1, "explanation": "〜てよかった là \"may mà đã làm, mừng vì đã làm\"."}
+ ]
+}

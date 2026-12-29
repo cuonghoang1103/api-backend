@@ -112,11 +112,14 @@ test('lịch gợi ý và khối lượng: một cách tính cho mọi phong cá
   const mot = (n: number, phut: number, title = 'x') => ({ n, title, lessons: [{ id: `b${n}`, kind: 'vocab', title: '', goal: '', minutes: phut, ready: true }] }) as never;
   const dai = { days: [mot(1, 1140), mot(2, 1140), mot(3, 60, '語彙 kho')], buoiPhu: (d: { title?: string }) => (d.title ?? '').startsWith('語彙') };
   assert.deepEqual(lichGoiY(dai, '2026-12-22'), { start: '2026-12-22', days: [2], time: '20:00' });
-  assert.deepEqual(khoiLuong(dai, []), { conLai: 2, gioMoiBai: 19 });
-  assert.deepEqual(khoiLuong(dai, ['b1']), { conLai: 1, gioMoiBai: 19 });
+  assert.deepEqual(khoiLuong(dai, []), { conLai: 2, gioMoiBai: 19, gioChinh: 19 });
+  assert.deepEqual(khoiLuong(dai, ['b1']), { conLai: 1, gioMoiBai: 19, gioChinh: 19 });
   const ngan = { days: [mot(1, 255), mot(2, 255)] };
   assert.deepEqual(lichGoiY(ngan, '2026-12-22').days, [1, 2, 3, 4, 5]);
   assert.equal(khoiLuong(ngan, []).gioMoiBai, 4.5);
+  const l = (id: string, kind: string, minutes: number) => ({ id, kind, title: '', goal: '', minutes, ready: true });
+  const du = { days: [{ n: 1, title: 'x', lessons: [l('b1-tu', 'vocab', 240), l('b1-on', 'review', 60), l('lt-b1', 'homework', 60), l('slot-1', 'kana', 60)] }] as never };
+  assert.deepEqual(khoiLuong(du, []), { conLai: 1, gioMoiBai: 7, gioChinh: 4 }, 'ôn tập, luyện thêm và bản theo buổi ở lớp không tính vào phần chính');
   assert.deepEqual(lichGoiY(dai, null).days, [], 'máy chủ chưa biết hôm nay ⇒ không đoán');
   // Hai phong cách không được tự tính riêng, không ghi cứng số tuần hay số phút.
   for (const f of ['components/sach-hoc/KeHoach.tsx', 'app/language/[code]/dekiru/ga/GaTongQuan.tsx']) {

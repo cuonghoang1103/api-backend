@@ -9,8 +9,8 @@ import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { Briefcase, Check, ChevronRight, GraduationCap, Search } from 'lucide-react';
-import { KhungCTL, css as s } from '@/components/language/ctl/chung';
-import { apiSoChuyenNganh, laBoDeThi, loiMang, nnTuCode, type BoChuyenNganh } from '@/lib/ctlanguage/api';
+import { HanViet, KhungCTL, css as s } from '@/components/language/ctl/chung';
+import { apiSoChuyenNganh, laBoDeThi, loiMang, nnTuCode, type BoChuyenNganh, type KetQuaTimScn } from '@/lib/ctlanguage/api';
 import { useSoTu } from '@/lib/ctlanguage/dongBo';
 import { nguonSoCn, soTheoNguon, theTrongSo } from '@/lib/ctlanguage/soTu';
 import { tenTieng, useChu, useTieng } from '@/app/language/chu/chung';
@@ -39,6 +39,16 @@ export default function SoChuyenNganhPage() {
   }, [nn]);
 
   const q = tim.trim().toLowerCase();
+  /** Từ khớp, máy chủ tìm trên toàn bộ từ (TIMSCN2912). `q` đi kèm để không hiện kết quả của lần gõ trước. */
+  const [khop, setKhop] = useState<{ q: string; bo: KetQuaTimScn[] } | null>(null);
+  useEffect(() => {
+    if (!nn || !q) { setKhop(null); return; }
+    let song = true;
+    const h = setTimeout(() => apiSoChuyenNganh.tim(nn, q).then((d) => song && setKhop({ q, bo: d.bo })).catch(() => song && setKhop({ q, bo: [] })), 250);
+    return () => { song = false; clearTimeout(h); };
+  }, [nn, q]);
+  const tuKhop = khop?.q === q ? khop.bo : [];
+  const dangTim = !!q && khop?.q !== q;
   const loc = useMemo(() => (bo ?? []).filter((b) => !q || b.ten.toLowerCase().includes(q) || (b.moTa ?? '').toLowerCase().includes(q) || nd(b.ten).toLowerCase().includes(q) || (b.mau ?? []).some((m) => m.toLowerCase().includes(q))), [bo, q, nd]);
   const deThi = loc.filter((b) => laBoDeThi(b.ma));
   const nghe = loc.filter((b) => !laBoDeThi(b.ma));
@@ -86,6 +96,29 @@ export default function SoChuyenNganhPage() {
       {loi ? <div className={s.loi} style={{ marginTop: 20 }}>{loi}</div> : null}
       {!bo && !loi ? <div className={s.trong}>{tx.dangTaiBo}</div> : null}
 
+      {tuKhop.length ? (
+        <section className={s.section}>
+          <div className={s.sectionHead}><h2 className={s.h2}>{tx.tuKhop}</h2><span className={s.note}>{tx.soTuKhop(tuKhop.reduce((a, b) => a + b.soKhop, 0))}</span></div>
+          {tuKhop.map((b) => (
+            <div key={b.ma} style={{ marginTop: 14 }}>
+              <div className={s.h3} style={{ marginBottom: 8 }}>{nd(b.ten)}</div>
+              <div className={s.card} style={{ padding: '4px 16px' }}>
+                {b.tu.map((t) => (
+                  <Link key={t.chu} href={`/language/${code}/so-chuyen-nganh/${b.ma}?tu=${encodeURIComponent(t.chu)}`} className={s.vocabRow}>
+                    <span className={s.minh}>
+                      <span style={{ display: 'block' }}><span className={s.vocabChu}>{t.chu}</span>{t.doc ? <span className={s.vocabDoc}>{t.doc}</span> : null}<HanViet am={t.hanViet} /></span>
+                      <span className={s.vocabNghia} style={{ display: 'block' }}>{t.nghiaVi}</span>
+                    </span>
+                    <ChevronRight size={16} style={{ color: 'var(--lh-ink-3)', flex: 'none', alignSelf: 'center' }} />
+                  </Link>
+                ))}
+                {b.soKhop > b.tu.length ? <div className={s.note} style={{ padding: '8px 0' }}>{tx.conTuKhop(b.soKhop - b.tu.length)}</div> : null}
+              </div>
+            </div>
+          ))}
+        </section>
+      ) : null}
+
       {theoMon.length ? (
         <section className={s.section}>
           <div className={s.sectionHead}>
@@ -107,7 +140,7 @@ export default function SoChuyenNganhPage() {
           <div className={s.grid}>{nghe.map(the)}</div>
         </section>
       ) : null}
-      {bo && !loc.length ? <div className={s.trong}>{tx.khongBoKhop(tim)}</div> : null}
+      {bo && !loc.length && !tuKhop.length && !dangTim ? <div className={s.trong}>{tx.khongBoKhop(tim)}</div> : null}
     </KhungCTL>
   );
 }

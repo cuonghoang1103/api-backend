@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import { KHOA_CHINH } from '@/lib/khoaChinh';
 import { VaoTieng } from '@/app/language/muc-tieu/VaoTieng';
 import type { MaTieng } from '@/lib/tienDoBaKhoa';
+import { SO_CHU_ZH_NET } from '@/lib/ctlanguage/capZhNet';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
@@ -57,10 +58,12 @@ type Tx = (typeof CHU_LOP)['vi'];
  * The old `n: 1..12` is gone. It was the tile's own position rendered into its
  * corner: a number that answered a question nobody asked.
  */
-const kyNang = (tx: Tx) => [
+const kyNang = (tx: Tx, code: string) => [
   { key: 'alphabet', label: tx.bangChuCai, desc: tx.bangChuCaiMo, icon: Type },
-  { key: 'hanzi', label: tx.vietHanJa, desc: tx.vietHanJaMo, icon: PenTool },
-  // ✍️ 29/11/2026 — chỉ tiếng Trung: 1.200 chữ HSK 1–4 theo nét (dữ liệu tĩnh, khách luyện được).
+  // Tiếng Trung có HAI trang chữ Hán: `hanzi` (kho trong CSDL: nghĩa, từ ghép, ôn chữ hay sai, lưu tài khoản) và
+  // `viet-chu` (danh sách chuẩn HSK, chấm nét, khách luyện được) ⇒ tên phải nói rõ khác nhau ở đâu.
+  { key: 'hanzi', label: code === 'zh' ? tx.vietHanZh : tx.vietHanJa, desc: code === 'zh' ? tx.vietHanZhMo : tx.vietHanJaMo, icon: PenTool },
+  // ✍️ 29/11/2026 — chỉ tiếng Trung: đủ 3.000 chữ HSK 1–9 theo nét (dữ liệu tĩnh, khách luyện được).
   { key: 'viet-chu', label: tx.vietHsk, desc: tx.vietHskMo, icon: PenTool },
   { key: 'vocab', label: tx.tuVung, desc: tx.tuVungMo, icon: BookOpen },
   { key: 'grammar', label: tx.nguPhap, desc: tx.nguPhapMo, icon: GraduationCap },
@@ -79,7 +82,7 @@ const kyNang = (tx: Tx) => [
 const CJK_ONLY = new Set(['hanzi']);
 const CJK_CODES = new Set(['ja', 'zh']);
 /** Mục chỉ tiếng Trung + số mục cố định (không nằm trong `counts` của CSDL — tránh hiện "Sắp có"). */
-const ZH_ONLY: Record<string, number> = { 'viet-chu': 1200 };
+const ZH_ONLY: Record<string, number> = { 'viet-chu': SO_CHU_ZH_NET };
 
 const AI_SECTIONS = new Set(['writing', 'roleplay', 'translate', 'grammar-check']);
 
@@ -136,10 +139,12 @@ function SkillSection({ title, note, items, code, counts, loading, m, isAi }: {
       <div className={s.list}>
         {items.map((sec) => {
           const Icon = sec.icon;
-          const count = counts?.[sec.key] ?? 0;
+          const count = counts?.[sec.key];
           // Kỹ năng chưa có nội dung: vẫn bấm vào được (trang con tự giải thích),
           // nhưng mờ đi và ghi "Sắp có" thay cho "0 mục" — một hàng "0 mục" trông
           // như trang hỏng, còn "Sắp có" nói đúng sự thật.
+          // Máy chủ KHÔNG gửi số của mục (chữ Hán) thì để trống, đừng đoán là chưa có: trang kanji 2.212 chữ từng bị
+          // ghi "Sắp có" vì chỗ này coi thiếu số là 0.
           const trong = !isAi && !loading && count === 0;
           return (
             <Link
@@ -158,7 +163,7 @@ function SkillSection({ title, note, items, code, counts, loading, m, isAi }: {
               {isAi ? (
                 <span className={s.proTag}>PRO</span>
               ) : (
-                <span className={s.rowMeta}>{loading ? '…' : trong ? tx.sapCo : tx.soMuc(count.toLocaleString(maVung(nt)))}</span>
+                <span className={s.rowMeta}>{loading ? '…' : trong ? tx.sapCo : count === undefined ? null : tx.soMuc(count.toLocaleString(maVung(nt)))}</span>
               )}
               <ChevronRight size={16} className={s.chev} />
             </Link>
@@ -220,14 +225,19 @@ function LanguageHub() {
 
   const m = useMotion();
   const counts = useMemo(
-    () => (lang?.counts ? { ...(lang.counts as Record<string, number>), ...(code === 'zh' ? ZH_ONLY : {}) } : undefined),
+    () => {
+      if (!lang?.counts) return undefined;
+      const { listening: _bo, ...con } = lang.counts as Record<string, number>;
+      // Bỏ số của mục Nghe: trang đó dẫn cả kho Podcast theo cấp, bảng riêng bằng 0 không có nghĩa là "Sắp có".
+      return { ...con, ...(code === 'zh' ? ZH_ONLY : {}) };
+    },
     [lang, code],
   );
 
   // Hanzi only exists in Japanese and Chinese — showing the tile on English
   // would promise a page with nothing in it.
   const visible = useMemo(
-    () => kyNang(tx).filter((sec) => (!CJK_ONLY.has(sec.key) || CJK_CODES.has(code)) && (!(sec.key in ZH_ONLY) || code === 'zh')),
+    () => kyNang(tx, code).filter((sec) => (!CJK_ONLY.has(sec.key) || CJK_CODES.has(code)) && (!(sec.key in ZH_ONLY) || code === 'zh')),
     [code, tx],
   );
   const learnSections = useMemo(() => visible.filter((sec) => !AI_SECTIONS.has(sec.key)), [visible]);

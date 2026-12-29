@@ -38,11 +38,11 @@ const RIENG: Record<MaTieng, DoNghe[]> = {
   ja: [
     { href: '/language/ja/alphabet', hinh: 'abc', dem: 'alphabet', ten: h('Bảng chữ cái', 'Kana'), mo: h('Hiragana, katakana', 'Hiragana and katakana') },
     { href: '/language/ja/hanzi', hinh: 'but', ten: h('Viết chữ Hán', 'Write kanji'), mo: h('Nét mẫu, tô theo, tự viết', 'See, trace, then write') },
-    { href: '/language/ja/jp', hinh: 'sach', ten: h('Khoá JLPT tự học', 'JLPT self-study'), mo: h('Từ số 0 đến N1', 'From zero to N1') },
+    { href: '/language/ja/jp', hinh: 'sach', ten: h('Khoá JLPT tự học', 'JLPT self-study'), mo: h('Từ con số 0, cấp N5', 'From zero, N5') },
     NGANH('ja'),
   ],
   zh: [
-    { href: '/language/zh/viet-chu', hinh: 'but', ten: h('Viết chữ', 'Write characters'), mo: h('Từng nét, HSK 1 đến 4', 'Stroke by stroke, HSK 1 to 4') },
+    { href: '/language/zh/viet-chu', hinh: 'but', ten: h('Viết chữ', 'Write characters'), mo: h('Từng nét, đủ HSK 1 đến 9', 'Stroke by stroke, HSK 1 to 9') },
     { href: '/language/zh/han-viet', hinh: 'sach', ten: h('Cầu Hán Việt', 'Sino-Vietnamese'), mo: h('Đoán nghĩa từ âm Hán Việt', 'Guess meaning from Vietnamese') },
     { href: '/language/zh/alphabet', hinh: 'abc', dem: 'alphabet', ten: h('Pinyin', 'Pinyin'), mo: h('Âm và thanh điệu', 'Sounds and tones') },
     NGANH('zh'),
@@ -55,9 +55,10 @@ const THEM = (c: MaTieng): DoNghe[] => [
   ...(c === 'zh' ? [{ href: '/language/zh/hanzi', ten: h('Viết chữ Hán theo bài', 'Hanzi by lesson'), mo: h('Nét mẫu, tô theo, tự viết', 'See, trace, then write') }] : []),
   { href: `/language/${c}/vocab`, dem: 'words', ten: h('Kho từ vựng', 'Word bank'), mo: h('Thẻ theo chủ đề, ôn thẻ đến hạn', 'Cards by topic, reviews') },
   { href: `/language/${c}/grammar`, dem: 'grammar', ten: h('Ngữ pháp', 'Grammar'), mo: h('Tra cấu trúc câu', 'Look up patterns') },
-  { href: `/language/${c}/listening`, dem: 'listening', ten: h('Nghe', 'Listening'), mo: h('Luyện nghe, nói đuổi', 'Listening and shadowing') },
+  // Không ghi số mục: trang này còn dẫn vào kho Podcast theo cấp, đếm bảng riêng ra 0 là báo nhầm "sắp có" cho Nhật và Trung.
+  { href: `/language/${c}/listening`, ten: h('Nghe', 'Listening'), mo: h('Theo cấp, có lời dịch và câu hỏi', 'By level, with scripts and questions') },
   { href: `/language/${c}/conversation`, dem: 'conversation', ten: h('Hội thoại', 'Dialogues'), mo: h('Mẫu câu hằng ngày', 'Everyday dialogues') },
-  { href: `/language/${c}/reading`, dem: 'reading', ten: h('Đọc', 'Reading'), mo: h('Bài đọc và báo', 'Texts and news') },
+  { href: `/language/${c}/reading`, dem: 'reading', ten: h('Đọc', 'Reading'), mo: h('Theo cấp, có dịch, nghe và câu hỏi', 'By level, with audio and questions') },
   { href: `/language/${c}/qna`, dem: 'qna', ten: h('Hỏi đáp', 'Q&A'), mo: h('Câu hỏi thường gặp', 'Common questions') },
   { href: `/language/${c}/writing`, pro: true, ten: h('Luyện viết', 'Writing'), mo: h('AI chữa bài và chấm điểm', 'AI marks your writing') },
   { href: `/language/${c}/translate`, pro: true, ten: h('Dịch văn bản', 'Translate'), mo: h('Hai chiều, có giải thích', 'Both ways, explained') },

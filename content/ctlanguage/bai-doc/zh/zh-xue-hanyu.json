@@ -1,0 +1,44 @@
+{
+ "id": "zh-xue-hanyu",
+ "nn": "zh",
+ "cap": "HSK3",
+ "tua": "学汉语的方法",
+ "tuaViet": "Cách tôi học tiếng Trung",
+ "gioiThieu": "Mỗi ngày một ít: học từ, xem phim rồi nói theo, trò chuyện với bạn bè.",
+ "chuDe": "Học tập",
+ "cu": true,
+ "sua": "\"Chắc chắn sẽ tiến bộ\" đổi thành \"rồi sẽ dần tiến bộ\", tránh hứa chắc.",
+ "doan": [
+  [
+   {"t": "{很|hěn}{多|duō}{人|rén}{问|wèn}{我|wǒ}：“{汉语|Hànyǔ}{这么|zhème}{难|nán}，{你|nǐ}{是|shì}{怎么|zěnme}{学|xué}{的|de}？”", "v": "Nhiều người hỏi tôi: \"Tiếng Trung khó thế, bạn học kiểu gì?\""},
+   {"t": "{我|wǒ}{的|de}{方法|fāngfǎ}{很|hěn}{简单|jiǎndān}：{每天|měitiān}{学|xué}{一点儿|yìdiǎnr}，{坚持|jiānchí}{很|hěn}{重要|zhòngyào}。", "v": "Cách của tôi rất đơn giản: mỗi ngày học một ít, kiên trì mới quan trọng."}
+  ],
+  [
+   {"t": "{我|wǒ}{每天|měitiān}{早上|zǎoshang}{背|bèi}{十|shí}{个|gè}{生词|shēngcí}，{晚上|wǎnshang}{看|kàn}{半个|bànge}{小时|xiǎoshí}{中国|Zhōngguó}{电视剧|diànshìjù}。", "v": "Mỗi sáng tôi học thuộc mười từ mới, tối xem nửa tiếng phim truyền hình Trung Quốc."},
+   {"t": "{看|kàn}{电视剧|diànshìjù}{的|de}{时候|shíhou}，{我|wǒ}{一边|yìbiān}{看|kàn}{一边|yìbiān}{跟着|gēnzhe}{说|shuō}。", "v": "Khi xem phim, tôi vừa xem vừa nói theo."},
+   {"t": "{周末|zhōumò}{我|wǒ}{和|hé}{中国|Zhōngguó}{朋友|péngyou}{聊天|liáotiān}，{说|shuō}{错|cuò}{了|le}{也|yě}{没关系|méiguānxi}，{他们|tāmen}{会|huì}{帮|bāng}{我|wǒ}{改|gǎi}。", "v": "Cuối tuần tôi trò chuyện với bạn người Trung Quốc, nói sai cũng không sao, họ sẽ sửa giúp tôi."},
+   {"t": "{我|wǒ}{还|hái}{喜欢|xǐhuan}{听|tīng}{中文|Zhōngwén}{歌|gē}，{唱歌|chànggē}{的|de}{时候|shíhou}{可以|kěyǐ}{练习|liànxí}{发音|fāyīn}。", "v": "Tôi còn thích nghe nhạc tiếng Trung, lúc hát có thể luyện phát âm."},
+   {"t": "{学|xué}{外语|wàiyǔ}{没有|méiyǒu}{捷径|jiéjìng}，{但是|dànshì}{每天|měitiān}{坚持|jiānchí}，{就|jiù}{会|huì}{慢慢|mànmàn}{进步|jìnbù}。", "v": "Học ngoại ngữ không có đường tắt, nhưng ngày nào cũng đều đặn thì rồi sẽ dần tiến bộ."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "方法", "doc": "fāngfǎ", "nghia": "phương pháp, cách làm"},
+  {"chu": "简单", "doc": "jiǎndān", "nghia": "đơn giản"},
+  {"chu": "坚持", "doc": "jiānchí", "nghia": "kiên trì, giữ đều"},
+  {"chu": "背", "doc": "bèi", "nghia": "học thuộc (đọc bēi thì nghĩa là đeo, cõng)"},
+  {"chu": "生词", "doc": "shēngcí", "nghia": "từ mới"},
+  {"chu": "电视剧", "doc": "diànshìjù", "nghia": "phim truyền hình"},
+  {"chu": "跟着", "doc": "gēnzhe", "nghia": "theo, đi theo"},
+  {"chu": "改", "doc": "gǎi", "nghia": "sửa"},
+  {"chu": "发音", "doc": "fāyīn", "nghia": "phát âm"},
+  {"chu": "捷径", "doc": "jiéjìng", "nghia": "đường tắt"},
+  {"chu": "进步", "doc": "jìnbù", "nghia": "tiến bộ"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Theo người viết, điều gì quan trọng nhất khi học?", "options": ["Học thật nhiều trong một ngày", "Đều đặn mỗi ngày", "Có giáo viên giỏi", "Sang Trung Quốc sống"], "correctIndex": 1, "explanation": "每天学一点儿，坚持很重要: học ít nhưng ngày nào cũng học."},
+  {"id": "q2", "kind": "mc", "prompt": "Khi xem phim, người viết làm gì?", "options": ["Ghi lại mọi từ mới", "Đọc phụ đề tiếng Việt", "Vừa xem vừa ăn tối", "Nói theo nhân vật"], "correctIndex": 3, "explanation": "一边看一边跟着说: 跟着说 là nói theo, bắt chước lời trong phim."},
+  {"id": "q3", "kind": "mc", "prompt": "Vì sao người viết không ngại nói sai với bạn?", "options": ["Bạn bè sẽ sửa giúp", "Bạn bè không nghe ra lỗi", "Người viết ít khi nói sai", "Họ nói chuyện bằng tiếng Anh"], "correctIndex": 0, "explanation": "说错了也没关系，他们会帮我改: 改 là sửa."},
+  {"id": "q4", "kind": "mc", "prompt": "没有捷径 trong bài gần nghĩa nhất với câu nào?", "options": ["Không có trường học", "Không cần học", "Không có cách nào xong ngay", "Không có đường về nhà"], "correctIndex": 2, "explanation": "捷径 là đường tắt. Học ngoại ngữ không có đường tắt tức là phải học dần."},
+  {"id": "q5", "kind": "mc", "prompt": "Buổi sáng người viết làm gì?", "options": ["Hát tiếng Trung", "Học mười từ mới", "Trò chuyện với bạn", "Xem phim nửa tiếng"], "correctIndex": 1, "explanation": "每天早上背十个生词. Xem phim là việc buổi tối, trò chuyện là việc cuối tuần."}
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "zh-chunjie",
+ "nn": "zh",
+ "cap": "HSK4",
+ "tua": "中国的春节",
+ "tuaViet": "Tết ở Trung Quốc",
+ "gioiThieu": "Người Trung Quốc chuẩn bị và đón Tết ra sao: câu đối, bữa cơm giao thừa, sủi cảo, lì xì.",
+ "chuDe": "Văn hoá",
+ "cu": true,
+ "sua": "Bỏ chữ \"Tết\" viết lẫn trong câu tiếng Trung; \"món quan trọng nhất\" thành \"một trong những món quan trọng nhất\"; đốt pháo chỉ \"một số nơi\" vì nhiều thành phố cấm; nói rõ 压岁钱 là tiền trong bao lì xì.",
+ "doan": [
+  [
+   {"t": "{春节|Chūnjié}{是|shì}{中国|Zhōngguó}{最|zuì}{重要|zhòngyào}{的|de}{节日|jiérì}，{就|jiù}{像|xiàng}{越南|Yuènán}{的|de}{春节|Chūnjié}{一样|yíyàng}。", "v": "Tết là ngày lễ quan trọng nhất của Trung Quốc, cũng giống Tết ở Việt Nam."},
+   {"t": "{春节|Chūnjié}{以前|yǐqián}，{人们|rénmen}{打扫|dǎsǎo}{房子|fángzi}，{买|mǎi}{年货|niánhuò}，{贴|tiē}{春联|chūnlián}。", "v": "Trước Tết, mọi người dọn nhà, mua đồ Tết, dán câu đối."}
+  ],
+  [
+   {"t": "{除夕|Chúxī}{晚上|wǎnshang}，{全家|quánjiā}{人|rén}{一起|yìqǐ}{吃|chī}{年夜饭|niányèfàn}，{看|kàn}{春节|Chūnjié}{晚会|wǎnhuì}。", "v": "Tối giao thừa, cả nhà cùng ăn bữa cơm tất niên, xem chương trình văn nghệ mừng xuân."},
+   {"t": "{饺子|jiǎozi}{是|shì}{北方|běifāng}{人|rén}{年夜饭|niányèfàn}{上|shàng}{最|zuì}{重要|zhòngyào}{的|de}{食物|shíwù}{之一|zhīyī}。", "v": "Sủi cảo là một trong những món quan trọng nhất trên mâm cơm tất niên của người miền Bắc."},
+   {"t": "{十二|shí'èr}{点|diǎn}{的|de}{时候|shíhou}，{有些|yǒuxiē}{地方|dìfang}{放|fàng}{鞭炮|biānpào}{和|hé}{烟花|yānhuā}。", "v": "Lúc mười hai giờ, một số nơi đốt pháo và bắn pháo hoa."},
+   {"t": "{春节|Chūnjié}{的|de}{时候|shíhou}，{大人|dàren}{给|gěi}{孩子|háizi}{红包|hóngbāo}，{红包|hóngbāo}{里|lǐ}{的|de}{钱|qián}{叫|jiào}“{压岁钱|yāsuìqián}”。", "v": "Dịp Tết, người lớn cho trẻ con bao lì xì, tiền trong bao gọi là \"tiền mừng tuổi\"."},
+   {"t": "{人们|rénmen}{见面|jiànmiàn}{时|shí}{说|shuō}“{新年|xīnnián}{快乐|kuàilè}”、“{恭喜|gōngxǐ}{发财|fācái}”。", "v": "Gặp nhau, mọi người chúc \"năm mới vui vẻ\", \"cung hỷ phát tài\"."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "节日", "doc": "jiérì", "nghia": "ngày lễ, ngày hội"},
+  {"chu": "打扫", "doc": "dǎsǎo", "nghia": "quét dọn"},
+  {"chu": "年货", "doc": "niánhuò", "nghia": "đồ sắm Tết"},
+  {"chu": "贴", "doc": "tiē", "nghia": "dán"},
+  {"chu": "春联", "doc": "chūnlián", "nghia": "câu đối Tết"},
+  {"chu": "除夕", "doc": "Chúxī", "nghia": "đêm giao thừa"},
+  {"chu": "年夜饭", "doc": "niányèfàn", "nghia": "bữa cơm tất niên"},
+  {"chu": "饺子", "doc": "jiǎozi", "nghia": "sủi cảo"},
+  {"chu": "之一", "doc": "zhīyī", "nghia": "một trong những"},
+  {"chu": "鞭炮", "doc": "biānpào", "nghia": "pháo (dây pháo)"},
+  {"chu": "红包", "doc": "hóngbāo", "nghia": "bao lì xì"},
+  {"chu": "压岁钱", "doc": "yāsuìqián", "nghia": "tiền mừng tuổi"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Việc nào làm TRƯỚC Tết?", "options": ["Phát lì xì", "Xem chương trình văn nghệ mừng xuân cùng cả nhà", "Dán câu đối", "Chúc nhau năm mới vui vẻ"], "correctIndex": 2, "explanation": "春节以前，人们打扫房子，买年货，贴春联: 以前 là trước khi. 贴春联 là dán câu đối."},
+  {"id": "q2", "kind": "mc", "prompt": "Bài nói gì về sủi cảo?", "options": ["Là một trong những món quan trọng trong bữa tất niên của người miền Bắc", "Là món cả nước đều phải ăn", "Chỉ trẻ con mới ăn vào đêm giao thừa", "Là món người miền Nam làm để bán dịp Tết cho khách"], "correctIndex": 0, "explanation": "北方人……最重要的食物之一: 北方人 là người miền Bắc, 之一 là một trong số đó, không phải duy nhất."},
+  {"id": "q3", "kind": "mc", "prompt": "压岁钱 là gì?", "options": ["Tiền mua đồ Tết", "Tiền trả cho người dọn nhà", "Tiền mua pháo", "Tiền lì xì cho trẻ con"], "correctIndex": 3, "explanation": "大人给孩子红包，红包里的钱叫\"压岁钱\": tiền trong bao người lớn cho trẻ con."},
+  {"id": "q4", "kind": "mc", "prompt": "Câu 有些地方放鞭炮和烟花 cho biết điều gì?", "options": ["Mọi nơi đều đốt pháo", "Có nơi đốt, có nơi không", "Không nơi nào còn đốt pháo", "Đốt pháo vào buổi sáng"], "correctIndex": 1, "explanation": "有些地方 là \"một số nơi\", vậy không phải nơi nào cũng đốt."},
+  {"id": "q5", "kind": "mc", "prompt": "Câu nào là lời chúc khi gặp nhau dịp Tết?", "options": ["{买|mǎi}{年货|niánhuò}", "{吃|chī}{年夜饭|niányèfàn}", "{恭喜|gōngxǐ}{发财|fācái}", "{春节|Chūnjié}{晚会|wǎnhuì}"], "correctIndex": 2, "explanation": "恭喜发财 là chúc phát tài. 买年货 là mua đồ Tết, 吃年夜饭 là ăn cơm tất niên, 春节晚会 là chương trình văn nghệ."}
+ ]
+}

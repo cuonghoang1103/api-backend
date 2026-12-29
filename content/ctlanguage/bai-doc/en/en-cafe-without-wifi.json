@@ -1,0 +1,62 @@
+{
+ "id": "en-cafe-without-wifi",
+ "nn": "en",
+ "cap": "B2",
+ "tua": "The Café Without Wi-Fi",
+ "tuaViet": "Quán cà phê không có Wi-Fi",
+ "gioiThieu": "Một chủ quán tắt Wi-Fi. Khách bỏ đi, rồi một kiểu khách khác tới. Đó có phải là thắng lợi không?",
+ "chuDe": "Kinh doanh nhỏ",
+ "doan": [
+  [
+   {"t": "When Minh Anh took over her aunt's café, the first thing she did was pull the plug on the Wi-Fi.", "v": "Khi Minh Anh tiếp quản quán cà phê của dì, việc đầu tiên cô làm là rút phích cắm Wi-Fi."},
+   {"t": "Her regulars were furious.", "v": "Khách quen của cô nổi giận."},
+   {"t": "Students who had treated the place as a free office packed up their laptops, and within a month half the tables stood empty.", "v": "Sinh viên vốn coi quán như văn phòng miễn phí gấp máy tính ra về, và trong vòng một tháng, nửa số bàn bỏ trống."}
+  ],
+  [
+   {"t": "\"I hadn't thought it through,\" she admits.", "v": "\"Tôi đã không nghĩ cho kỹ,\" cô thừa nhận."},
+   {"t": "\"I was simply tired of serving one iced tea to someone who stayed for six hours.\"", "v": "\"Tôi chỉ chán cảnh phục vụ một ly trà đá cho người ngồi lại sáu tiếng.\""},
+   {"t": "Her aunt, who still did the accounts, suggested a compromise: turn the connection back on, but only in the mornings.", "v": "Dì cô, người vẫn giữ sổ sách, gợi ý một cách dung hoà: bật mạng lại, nhưng chỉ buổi sáng."},
+   {"t": "Minh Anh refused.", "v": "Minh Anh không chịu."},
+   {"t": "Instead, she put a shelf of board games by the window and a handwritten sign on the door: \"No password. Try asking the person next to you.\"", "v": "Thay vào đó, cô đặt một kệ trò chơi trên bàn cạnh cửa sổ và treo tấm biển viết tay ở cửa: \"Không có mật khẩu. Thử hỏi người bên cạnh bạn xem.\""}
+  ],
+  [
+   {"t": "The change was slow, and it did not go entirely the way she had planned.", "v": "Thay đổi diễn ra chậm, và không hẳn theo cách cô đã tính."},
+   {"t": "The board games attracted families, who were noisy, rather than the quiet readers she had imagined.", "v": "Trò chơi thu hút các gia đình, vốn ồn ào, chứ không phải những người đọc sách yên lặng mà cô hình dung."},
+   {"t": "People stayed for shorter visits, but they ordered more, and they came back with friends.", "v": "Khách ngồi ngắn hơn, nhưng gọi nhiều món hơn, và quay lại cùng bạn bè."},
+   {"t": "By the end of the year, the café was earning slightly more than it had before.", "v": "Tới cuối năm, quán kiếm được nhỉnh hơn trước một chút."}
+  ],
+  [
+   {"t": "Not everyone was convinced.", "v": "Không phải ai cũng bị thuyết phục."},
+   {"t": "One evening a man in a suit asked to see the manager, learned that he was already talking to her, and explained, kindly but at length, that she was throwing money away.", "v": "Một buổi tối, một người đàn ông mặc com lê xin gặp quản lý, được biết mình đang nói chuyện với chính cô, rồi giải thích, tử tế nhưng dài dòng, rằng cô đang ném tiền qua cửa sổ."},
+   {"t": "Minh Anh thanked him and offered him a game of chess.", "v": "Minh Anh cảm ơn rồi mời ông chơi một ván cờ."},
+   {"t": "He lost twice, and he now comes in every Thursday, still without admitting that he has changed his mind.", "v": "Ông thua hai ván, và giờ thứ Năm nào cũng tới, dù vẫn chưa chịu nhận là mình đã đổi ý."}
+  ],
+  [
+   {"t": "It would be tempting to turn this into a lesson about the evils of technology, but Minh Anh is careful not to.", "v": "Thật dễ biến câu chuyện này thành bài học về mặt xấu của công nghệ, nhưng Minh Anh cẩn thận tránh điều đó."},
+   {"t": "She knows that some of the students she drove away had nowhere else quiet to work.", "v": "Cô biết trong số sinh viên mình đuổi đi, có người chẳng còn chỗ nào yên tĩnh để làm việc."},
+   {"t": "One of them wrote to tell her so, politely, and the letter is still pinned up behind the counter.", "v": "Một bạn đã viết thư nói với cô điều đó, rất lịch sự, và lá thư đến giờ vẫn ghim sau quầy."},
+   {"t": "\"I don't regret the decision,\" she says, \"but I keep the letter there because every choice about a space is also a choice about who it isn't for.\"", "v": "\"Tôi không hối hận về quyết định đó,\" cô nói, \"nhưng tôi giữ lá thư ở đấy, vì mỗi lựa chọn về một không gian cũng là lựa chọn xem nó không dành cho ai.\""}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "take over", "nghia": "tiếp quản"},
+  {"chu": "pull the plug on", "nghia": "rút phích cắm; chấm dứt"},
+  {"chu": "regular", "nghia": "khách quen"},
+  {"chu": "furious", "nghia": "giận dữ"},
+  {"chu": "think something through", "nghia": "suy nghĩ kỹ, cân nhắc mọi mặt"},
+  {"chu": "do the accounts", "nghia": "làm sổ sách"},
+  {"chu": "compromise", "nghia": "sự dung hoà, nhượng bộ"},
+  {"chu": "rather than", "nghia": "hơn là, chứ không phải"},
+  {"chu": "tempting", "nghia": "hấp dẫn, dễ khiến người ta muốn làm"},
+  {"chu": "drive away", "nghia": "xua đi, làm bỏ đi"},
+  {"chu": "pin up", "nghia": "ghim lên"},
+  {"chu": "regret", "nghia": "hối tiếc"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Why did Minh Anh turn off the Wi-Fi?", "options": ["She could no longer afford the internet bill", "Her aunt, who kept the accounts, had told her that it cost too much", "She was annoyed by customers who stayed long and spent little", "She wanted to attract families with children"], "correctIndex": 2, "explanation": "\"tired of serving one iced tea to someone who stayed for six hours\". Các gia đình tới sau, và cô không tính trước điều đó."},
+  {"id": "q2", "kind": "mc", "prompt": "What does \"a compromise\" refer to in the second paragraph?", "options": ["Offering Wi-Fi for part of the day", "Charging customers for the password", "Letting students use the café in the evenings", "Closing the café in the mornings"], "correctIndex": 0, "explanation": "Dấu hai chấm dẫn vào nội dung dung hoà: \"turn the connection back on, but only in the mornings\"."},
+  {"id": "q3", "kind": "mc", "prompt": "How did the results differ from what she expected?", "options": ["The café earned less than before", "Nobody used the board games", "Customers stayed much longer than before but ordered fewer drinks", "The new customers were louder than she had imagined"], "correctIndex": 3, "explanation": "\"attracted families, who were noisy, rather than the quiet readers she had imagined\". Doanh thu nhỉnh hơn, khách ngồi ngắn hơn nhưng gọi nhiều hơn."},
+  {"id": "q4", "kind": "mc", "prompt": "Why does she keep the student's letter behind the counter?", "options": ["To prove to her aunt that she was right", "To remind herself that her decision had a cost for some people", "To be able to find the student one day and apologise to him in person", "To warn other customers about the rules"], "correctIndex": 1, "explanation": "Cô không hối hận, nhưng \"every choice about a space is also a choice about who it isn't for\": lá thư nhắc cô rằng có người chịu thiệt."},
+  {"id": "q5", "kind": "mc", "prompt": "Which statement best describes the writer's attitude to the story?", "options": ["It proves that technology harms human relationships", "It shows that young people are selfish customers", "It is a success with a side that should not be ignored", "It is a warning against changing a family business"], "correctIndex": 2, "explanation": "Bài báo tránh rút ra \"a lesson about the evils of technology\" và kết bằng tiếng nói của người bị đẩy đi, nên thái độ là công nhận kết quả nhưng nhìn cả mặt trái."}
+ ]
+}

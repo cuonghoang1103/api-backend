@@ -1,0 +1,41 @@
+{
+ "id": "ja-n5-doubutsuen",
+ "nn": "ja",
+ "cap": "N5",
+ "tua": "動物園へ行きませんか",
+ "tuaViet": "Đi sở thú không?",
+ "gioiThieu": "Linh rủ anh Satō đi sở thú cuối tuần. Hai người chọn ngày, giờ và chia nhau mang đồ.",
+ "nguoi": [
+  {"ma": "A", "ten": "リン", "giong": "ja2-nu"},
+  {"ma": "B", "ten": "{佐藤|さとう}", "giong": "ja-nam"}
+ ],
+ "dong": [
+  {"ai": "A", "t": "{佐藤|さとう}さん、{土曜日|どようび}は{暇|ひま}ですか。", "v": "Anh Satō, thứ Bảy anh rảnh không?"},
+  {"ai": "B", "t": "{土曜日|どようび}は{仕事|しごと}があります。{日曜日|にちようび}は{休|やす}みです。", "v": "Thứ Bảy tôi có việc. Chủ nhật thì nghỉ."},
+  {"ai": "A", "t": "じゃあ、{日曜日|にちようび}に{動物園|どうぶつえん}へ{行|い}きませんか。", "v": "Vậy Chủ nhật mình đi sở thú không?"},
+  {"ai": "B", "t": "いいですね。リンさんは{何|なに}が{見|み}たいですか。", "v": "Hay đấy. Linh muốn xem con gì?"},
+  {"ai": "A", "t": "ペンギンが{見|み}たいです。{午後|ごご}{1時|いちじ}に{駅|えき}で{会|あ}いませんか。", "v": "Em muốn xem chim cánh cụt. Một giờ chiều gặp ở ga được không?"},
+  {"ai": "B", "t": "すみません、{2時|にじ}でもいいですか。{1時|いちじ}まで{掃除|そうじ}と{洗濯|せんたく}をします。", "v": "Xin lỗi, hai giờ có được không? Tôi dọn nhà và giặt đồ tới một giờ."},
+  {"ai": "A", "t": "はい、{大丈夫|だいじょうぶ}です。わたしはお{菓子|かし}を{持|も}っていきます。", "v": "Vâng, được ạ. Em sẽ mang bánh kẹo."},
+  {"ai": "B", "t": "じゃあ、わたしは{飲|の}み{物|もの}を{買|か}います。お{茶|ちゃ}がいいですか。", "v": "Vậy tôi mua đồ uống. Trà nhé?"},
+  {"ai": "A", "t": "はい、お{茶|ちゃ}をお{願|ねが}いします。", "v": "Vâng, cho em trà."},
+  {"ai": "B", "t": "わかりました。じゃあ、{日曜日|にちようび}に。", "v": "Được rồi. Vậy hẹn Chủ nhật."}
+ ],
+ "tuVung": [
+  {"chu": "土曜日", "doc": "どようび", "nghia": "thứ Bảy"},
+  {"chu": "暇", "doc": "ひま", "nghia": "rảnh"},
+  {"chu": "休み", "doc": "やすみ", "nghia": "ngày nghỉ"},
+  {"chu": "動物園", "doc": "どうぶつえん", "nghia": "sở thú"},
+  {"chu": "会う", "doc": "あう", "nghia": "gặp"},
+  {"chu": "掃除", "doc": "そうじ", "nghia": "dọn dẹp"},
+  {"chu": "洗濯", "doc": "せんたく", "nghia": "giặt giũ"},
+  {"chu": "お菓子", "doc": "おかし", "nghia": "bánh kẹo"},
+  {"chu": "飲み物", "doc": "のみもの", "nghia": "đồ uống"}
+ ],
+ "cauHoi": [
+  {"question": "Hai người đi sở thú hôm nào?", "options": ["Thứ Bảy", "Thứ Sáu", "Thứ Hai", "Chủ nhật"], "answer": "Chủ nhật", "correctIndex": 3, "explanation": "土曜日は仕事があります nên hai người chọn 日曜日."},
+  {"question": "Mấy giờ hai người gặp nhau?", "options": ["2 giờ chiều", "1 giờ chiều", "2 giờ rưỡi chiều", "1 giờ rưỡi chiều"], "answer": "2 giờ chiều", "correctIndex": 0, "explanation": "Linh đề nghị 1時, anh Satō xin đổi 2時でもいいですか và Linh đồng ý."},
+  {"question": "Trước giờ hẹn, anh Satō làm gì?", "options": ["Dọn nhà và giặt đồ", "Đi mua bánh kẹo và trà", "Ngủ tới trưa", "Tới công ty làm việc"], "answer": "Dọn nhà và giặt đồ", "correctIndex": 0, "explanation": "1時まで掃除と洗濯をします: 掃除 là dọn dẹp, 洗濯 là giặt giũ."},
+  {"question": "Linh sẽ mang gì?", "options": ["Trà", "Máy ảnh", "Bánh kẹo", "Cơm hộp"], "answer": "Bánh kẹo", "correctIndex": 2, "explanation": "わたしはお菓子を持っていきます. Trà là phần anh Satō mua."}
+ ]
+}

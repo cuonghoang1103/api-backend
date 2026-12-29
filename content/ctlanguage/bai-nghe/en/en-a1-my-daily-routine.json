@@ -1,0 +1,16 @@
+{
+ "id": "en-a1-my-daily-routine",
+ "nn": "en",
+ "cap": "A1",
+ "tua": "My Daily Routine",
+ "tuaViet": "Một ngày của tôi",
+ "audio": "https://media.cuongthai.com/audio/my-language/en/en-a1-my-daily-routine.mp3",
+ "transcript": "I get up at six o’clock every morning. First, I brush my teeth and wash my face. Then I have breakfast with my family. I usually eat bread and drink milk. I go to school at seven o’clock. I study many subjects, like math, English, and science. After school, I do my homework and help my mother. In the evening, I watch TV or read a book. I go to bed at ten o’clock. I sleep well every night.",
+ "translation": "Tôi thức dậy lúc sáu giờ mỗi sáng. Đầu tiên, tôi đánh răng và rửa mặt. Sau đó, tôi ăn sáng cùng gia đình. Tôi thường ăn bánh mì và uống sữa. Tôi đi học lúc bảy giờ. Tôi học nhiều môn, như toán, tiếng Anh và khoa học. Sau giờ học, tôi làm bài tập và giúp mẹ. Buổi tối, tôi xem tivi hoặc đọc sách. Tôi đi ngủ lúc mười giờ. Đêm nào tôi cũng ngủ ngon.",
+ "cauHoi": [
+  {"question":"What time does the speaker get up?","answer":"At six o’clock. (Lúc sáu giờ.)","options":["At five o’clock","At seven o’clock","At six o’clock","At ten o’clock"],"correctIndex":2,"explanation":"\"I get up at six o’clock\". Bảy giờ là giờ đi học, mười giờ là giờ đi ngủ."},
+  {"question":"What does the speaker eat for breakfast?","answer":"Bread, and drinks milk. (Bánh mì và sữa.)","options":["Rice and eggs","Bread","Noodles and tea","Fruit only"],"correctIndex":1,"explanation":"\"I usually eat bread and drink milk\": ăn bánh mì, uống sữa."},
+  {"question":"What does the speaker do after school?","answer":"Homework, and helps their mother.","options":["Homework, then helps their mother","Goes to the park with friends","Watches TV before doing any homework","Sleeps"],"correctIndex":0,"explanation":"\"After school, I do my homework and help my mother\". Xem tivi là việc của buổi tối."},
+  {"question":"What time does the speaker go to bed?","answer":"At ten o’clock. (Lúc mười giờ.)","options":["At nine o’clock","At half past nine","At eleven o’clock","At ten o’clock"],"correctIndex":3,"explanation":"\"I go to bed at ten o’clock\" ở gần cuối bài."}
+ ]
+}

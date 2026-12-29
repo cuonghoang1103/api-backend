@@ -1,0 +1,16 @@
+{
+ "id": "en-a1-my-best-friend",
+ "nn": "en",
+ "cap": "A1",
+ "tua": "My Best Friend",
+ "tuaViet": "Bạn thân của tôi",
+ "audio": "https://media.cuongthai.com/audio/my-language/en/en-a1-my-best-friend.mp3",
+ "transcript": "I want to tell you about my best friend. His name is Long. We have been friends since we were children. Long is tall and funny. He always makes me laugh. He likes playing games and eating pizza, just like me. We go to school together every day. When I have a problem, Long always helps me. He is kind and honest. I am very lucky to have a friend like him. A good friend is a real treasure.",
+ "translation": "Tôi muốn kể cho bạn về người bạn thân nhất của tôi. Tên cậu ấy là Long. Chúng tôi làm bạn từ khi còn nhỏ. Long cao và vui tính. Cậu ấy luôn làm tôi cười. Cậu ấy thích chơi game và ăn pizza, giống hệt tôi. Ngày nào chúng tôi cũng đi học cùng nhau. Khi tôi gặp chuyện, Long luôn giúp tôi. Cậu ấy tốt bụng và trung thực. Tôi rất may mắn khi có một người bạn như vậy. Một người bạn tốt là một kho báu thật sự.",
+ "cauHoi": [
+  {"question":"What is the name of the speaker’s best friend?","answer":"Long.","options":["Nam","Lan","Long","Linh"],"correctIndex":2,"explanation":"\"His name is Long\". Nghe thêm \"his\" để biết đó là bạn nam."},
+  {"question":"How long have they been friends?","answer":"Since they were children. (Từ khi còn nhỏ.)","options":["Since last year","Since they were children","For two years","Since they started high school together"],"correctIndex":1,"explanation":"\"We have been friends since we were children\": since đi với mốc thời gian bắt đầu."},
+  {"question":"What do they both like?","answer":"Playing games and eating pizza.","options":["Playing games and eating pizza","Playing football and swimming","Watching films together at the weekend","Reading books"],"correctIndex":0,"explanation":"\"He likes playing games and eating pizza, just like me\": just like me nghĩa là giống hệt tôi."},
+  {"question":"Why does the speaker feel lucky?","answer":"Because Long is kind, honest, and always helps.","options":["Long lives next door","Long is good at every subject at school","Long buys the pizza","Long is kind, honest and helpful"],"correctIndex":3,"explanation":"Người nói kể Long luôn giúp mình, tốt bụng và trung thực, rồi mới nói \"I am very lucky\". Bài không nhắc nhà gần hay học giỏi."}
+ ]
+}

@@ -166,3 +166,27 @@ export function tomTatBo(b: BoChuyenNganh) {
     mau: b.tu.slice(0, 4).map((t) => t.chu),
   };
 }
+
+/* ── tìm trong mọi từ (29/12/2026, TIMSCN2912): trước đây trang chỉ soi tên bộ và vài từ mẫu ── */
+const boDau = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').normalize('NFC');
+export interface KetQuaTim { ma: string; ten: string; soKhop: number; tu: { chu: string; doc: string | null; hanViet: string | null; nghiaVi: string }[] }
+
+/**
+ * Từ khớp `q` theo chữ, cách đọc, âm Hán Việt, nghĩa Việt. Gõ không dấu cũng ra ("loi phan mem", "cesuo"); gõ CÓ dấu thì phải đúng dấu.
+ * Trong một bộ: trùng cả từ, rồi bắt đầu bằng, rồi có chứa. Mỗi bộ trả tối đa `toiDa` từ, `soKhop` là số thật.
+ */
+export function timTrongBo(ds: readonly BoChuyenNganh[], qGoc: string, toiDa = 6): KetQuaTim[] {
+  const q = khoaTrung(qGoc);
+  if (!q) return [];
+  const coDau = boDau(q) !== q;
+  const chuan = (x?: string) => { const k = khoaTrung(x ?? ''); return coDau ? k : boDau(k); };
+  const hop = (x?: string) => { const k = chuan(x); const i = k.indexOf(q); return i < 0 ? 9 : k === q ? 0 : i === 0 ? 1 : 2; };
+  // Pinyin thường viết liền hoặc rời: so thêm bản bỏ khoảng trắng.
+  const lien = q.replace(/[\s']/g, '');
+  const hopDoc = (x?: string) => Math.min(hop(x), lien && chuan(x).replace(/[\s'’]/g, '').includes(lien) ? 2 : 9);
+  return ds.map((b) => {
+    const khop = b.tu.map((t, i) => ({ t, i, h: Math.min(hop(t.chu), hopDoc(t.doc), hop(t.hanViet), hop(t.nghia) + 1) })).filter((x) => x.h < 9)
+      .sort((a, c) => a.h - c.h || a.i - c.i);
+    return { ma: b.ma, ten: b.ten, soKhop: khop.length, h: khop[0]?.h ?? 9, tu: khop.slice(0, toiDa).map(({ t }) => ({ chu: t.chu, doc: t.doc || null, hanViet: t.hanViet ?? null, nghiaVi: t.nghia })) };
+  }).filter((x) => x.soKhop).sort((a, b) => a.h - b.h || b.soKhop - a.soKhop).map(({ h: _h, ...x }) => x);
+}

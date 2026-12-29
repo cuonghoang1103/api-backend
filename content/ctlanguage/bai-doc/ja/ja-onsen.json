@@ -1,0 +1,45 @@
+{
+ "id": "ja-onsen",
+ "nn": "ja",
+ "cap": "N3",
+ "tua": "温泉の入り方",
+ "tuaViet": "Cách tắm suối nước nóng",
+ "gioiThieu": "Rửa người trước, khăn để đâu, có hình xăm thì sao: những điều cần biết trước khi vào.",
+ "chuDe": "Văn hoá",
+ "cu": true,
+ "sua": "Câu kết \"giữ đúng quy tắc thì sẽ là trải nghiệm tuyệt nhất\" đổi thành lời chúc nhẹ hơn; bỏ một dấu phẩy ngắt sai chỗ ở câu về hình xăm.",
+ "doan": [
+  [
+   {"t": "{温泉|おんせん}は{日本|にほん}の{文化|ぶんか}の{一|ひと}つです。", "v": "Suối nước nóng là một nét văn hoá của Nhật."},
+   {"t": "でも、{入|はい}り{方|かた}にルールがありますから、{気|き}をつけてください。", "v": "Nhưng cách tắm có quy tắc, bạn hãy để ý nhé."}
+  ],
+  [
+   {"t": "まず、お{風呂|ふろ}に{入|はい}る{前|まえ}に、{体|からだ}を{洗|あら}います。", "v": "Trước hết, rửa người sạch rồi mới xuống bồn."},
+   {"t": "タオルをお{湯|ゆ}の{中|なか}に{入|い}れてはいけません。", "v": "Không được cho khăn vào nước."},
+   {"t": "{頭|あたま}にのせるか、そばに{置|お}きます。", "v": "Khăn thì đội lên đầu hoặc để bên cạnh."},
+   {"t": "{泳|およ}いではいけません。", "v": "Không được bơi."},
+   {"t": "{写真|しゃしん}を{撮|と}ることも{禁止|きんし}です。", "v": "Chụp ảnh cũng bị cấm."},
+   {"t": "タトゥーがある{人|ひと}は{入|はい}れない{温泉|おんせん}もありますから、{先|さき}に{確認|かくにん}したほうがいいです。", "v": "Có nơi không nhận người có hình xăm, nên hỏi trước thì hơn."},
+   {"t": "ルールを{守|まも}って、ゆっくり{温泉|おんせん}を{楽|たの}しんでください。", "v": "Hãy giữ quy tắc và thong thả tận hưởng nhé."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "温泉", "doc": "おんせん", "nghia": "suối nước nóng"},
+  {"chu": "文化", "doc": "ぶんか", "nghia": "văn hoá"},
+  {"chu": "入り方", "doc": "はいりかた", "nghia": "cách vào, cách tắm"},
+  {"chu": "体", "doc": "からだ", "nghia": "cơ thể"},
+  {"chu": "お湯", "doc": "おゆ", "nghia": "nước nóng"},
+  {"chu": "のせる", "nghia": "đặt lên trên"},
+  {"chu": "置く", "doc": "おく", "nghia": "đặt, để"},
+  {"chu": "泳ぐ", "doc": "およぐ", "nghia": "bơi"},
+  {"chu": "禁止", "doc": "きんし", "nghia": "cấm"},
+  {"chu": "確認する", "doc": "かくにんする", "nghia": "xác nhận, kiểm tra lại"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Trước khi xuống bồn phải làm gì?", "options": ["Uống nước", "Rửa người", "Chụp ảnh", "Ngâm khăn"], "correctIndex": 1, "explanation": "お風呂に入る前に、体を洗います: 〜前に là trước khi làm gì."},
+  {"id": "q2", "kind": "mc", "prompt": "Khăn có thể để ở đâu?", "options": ["Trong nước", "Trên vai người bên cạnh", "Trên đầu", "Dưới đáy bồn"], "correctIndex": 2, "explanation": "頭にのせるか、そばに置きます: か là \"hoặc\", hai chỗ được phép là trên đầu và bên cạnh."},
+  {"id": "q3", "kind": "mc", "prompt": "Người có hình xăm nên làm gì?", "options": ["Hỏi trước xem nơi đó có nhận không", "Không bao giờ đi suối nước nóng", "Che bằng khăn rồi xuống bồn", "Đi vào buổi tối"], "correctIndex": 0, "explanation": "入れない温泉もあります: có nơi không nhận, không phải nơi nào cũng vậy, nên 先に確認したほうがいい."},
+  {"id": "q4", "kind": "mc", "prompt": "Việc nào KHÔNG bị cấm trong bài?", "options": ["Bơi", "Chụp ảnh", "Cho khăn vào nước", "Để khăn bên cạnh"], "correctIndex": 3, "explanation": "そばに置きます là cách làm đúng. Ba việc còn lại đi với いけません hoặc 禁止."},
+  {"id": "q5", "kind": "mc", "prompt": "入り方 được tạo từ 入る như thế nào, nghĩa là gì?", "options": ["Người vào", "Cách vào", "Giờ vào", "Muốn vào"], "correctIndex": 1, "explanation": "Bỏ ます của 入ります rồi thêm 方 (かた): cách làm việc đó. Tương tự 使い方 là cách dùng."}
+ ]
+}

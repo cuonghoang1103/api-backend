@@ -1,0 +1,64 @@
+{
+ "id": "en-day-before-interview",
+ "nn": "en",
+ "cap": "B1",
+ "tua": "A Day Before the Interview",
+ "tuaViet": "Một ngày trước buổi phỏng vấn",
+ "gioiThieu": "Tối trước hôm phỏng vấn, một lập trình viên trẻ chuẩn bị những gì?",
+ "chuDe": "Công việc",
+ "cu": true,
+ "doan": [
+  [
+   {"t": "Cường is a junior software developer who lives in a small apartment in the city.", "v": "Cường là một lập trình viên mới vào nghề, sống trong một căn hộ nhỏ ở thành phố."},
+   {"t": "Tomorrow is an important day for him, because he has a job interview at a technology company.", "v": "Ngày mai là một ngày quan trọng với anh, vì anh có một buổi phỏng vấn xin việc tại một công ty công nghệ."},
+   {"t": "Tonight, he wants to prepare well, so he sits down at his desk and opens his laptop.", "v": "Tối nay, anh muốn chuẩn bị thật kỹ, nên anh ngồi xuống bàn và mở laptop lên."}
+  ],
+  [
+   {"t": "First, he reviews the basics of programming.", "v": "Đầu tiên, anh ôn lại những kiến thức cơ bản về lập trình."},
+   {"t": "He reads about variables, loops, and functions.", "v": "Anh đọc về biến, vòng lặp và hàm."},
+   {"t": "He also practices writing simple code in JavaScript.", "v": "Anh cũng luyện viết những đoạn code đơn giản bằng JavaScript."},
+   {"t": "When his program does not work, he reads the error message carefully, fixes the bug, and runs the code again.", "v": "Khi chương trình không chạy, anh đọc kỹ thông báo lỗi, sửa lỗi rồi chạy lại."},
+   {"t": "\"Debugging is part of the job,\" he says to himself with a smile.", "v": "\"Gỡ lỗi là một phần của công việc mà,\" anh tự nhủ và mỉm cười."}
+  ],
+  [
+   {"t": "After two hours of study, Cường takes a short break.", "v": "Sau hai giờ học, Cường nghỉ một chút."},
+   {"t": "He makes a cup of tea and looks out of the window.", "v": "Anh pha một tách trà và nhìn ra ngoài cửa sổ."},
+   {"t": "The street is quiet and the sky is dark.", "v": "Con phố yên tĩnh và bầu trời đã tối."},
+   {"t": "He feels a little nervous, but he also feels excited.", "v": "Anh hơi hồi hộp, nhưng cũng thấy háo hức."},
+   {"t": "This is the job he has wanted for a long time.", "v": "Đây là công việc mà anh đã mong muốn từ lâu."}
+  ],
+  [
+   {"t": "Next, he prepares for the common interview questions.", "v": "Tiếp theo, anh chuẩn bị cho những câu hỏi phỏng vấn thường gặp."},
+   {"t": "He practices talking about his past projects and his favorite programming languages.", "v": "Anh luyện nói về các dự án đã làm và những ngôn ngữ lập trình yêu thích."},
+   {"t": "He also writes down a few questions to ask the interviewer, such as \"What does a normal day look like on your team?\"", "v": "Anh cũng ghi ra vài câu hỏi để hỏi người phỏng vấn, chẳng hạn như \"Một ngày làm việc bình thường của nhóm anh/chị diễn ra như thế nào?\""},
+   {"t": "A good candidate, he knows, is curious and honest.", "v": "Anh biết rằng một ứng viên tốt là người tò mò và trung thực."}
+  ],
+  [
+   {"t": "Before he goes to bed, Cường chooses his clothes for the morning and sets two alarms.", "v": "Trước khi đi ngủ, Cường chọn sẵn quần áo cho buổi sáng và đặt hai chuông báo thức."},
+   {"t": "He wants to arrive early and calm.", "v": "Anh muốn đến sớm và giữ tâm trạng bình tĩnh."},
+   {"t": "He turns off his computer, brushes his teeth, and lies down.", "v": "Anh tắt máy tính, đánh răng và nằm xuống."},
+   {"t": "As he closes his eyes, he imagines the interview going well.", "v": "Khi nhắm mắt lại, anh tưởng tượng buổi phỏng vấn diễn ra suôn sẻ."},
+   {"t": "\"I am ready,\" he thinks.", "v": "\"Mình sẵn sàng rồi,\" anh nghĩ."},
+   {"t": "\"Tomorrow, I will do my best.\"", "v": "\"Ngày mai, mình sẽ cố gắng hết sức.\""}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "junior", "nghia": "(chức vụ) mới vào nghề, bậc thấp"},
+  {"chu": "job interview", "nghia": "buổi phỏng vấn xin việc"},
+  {"chu": "review", "nghia": "ôn lại, xem lại"},
+  {"chu": "loop", "nghia": "vòng lặp"},
+  {"chu": "error message", "nghia": "thông báo lỗi"},
+  {"chu": "debugging", "nghia": "việc tìm và sửa lỗi chương trình"},
+  {"chu": "nervous", "nghia": "hồi hộp, lo lắng"},
+  {"chu": "candidate", "nghia": "ứng viên"},
+  {"chu": "curious", "nghia": "tò mò, ham tìm hiểu"},
+  {"chu": "set an alarm", "nghia": "đặt báo thức"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "What does Cường do first to prepare?", "options": ["He chooses his clothes for the morning", "He writes questions for the interviewer", "He reviews the basics of programming", "He calls the company to check the time"], "correctIndex": 2, "explanation": "Đoạn 2 mở đầu bằng First: \"he reviews the basics of programming\". Chọn quần áo là việc cuối cùng, trước khi đi ngủ."},
+  {"id": "q2", "kind": "mc", "prompt": "What does he do when his program does not work?", "options": ["He reads the error message and fixes the bug", "He asks a friend for help", "He stops and goes to bed", "He starts a new program in another language"], "correctIndex": 0, "explanation": "Ba bước theo thứ tự: \"he reads the error message carefully, fixes the bug, and runs the code again\". Bài không nhắc tới việc hỏi bạn hay bỏ dở."},
+  {"id": "q3", "kind": "mc", "prompt": "How does Cường feel during his break?", "options": ["Only tired", "Angry with himself for not studying enough", "Bored", "A little nervous but excited"], "correctIndex": 3, "explanation": "\"He feels a little nervous, but he also feels excited\": hai cảm xúc cùng lúc, nối bằng but… also."},
+  {"id": "q4", "kind": "mc", "prompt": "Why does he write down questions for the interviewer?", "options": ["Because the company asked every candidate to do so", "Because he believes a good candidate is curious", "Because he often forgets things", "Because he wants a shorter interview"], "correctIndex": 1, "explanation": "\"A good candidate, he knows, is curious and honest\": hỏi lại cho thấy mình ham tìm hiểu. Bài không nói công ty yêu cầu."},
+  {"id": "q5", "kind": "mc", "prompt": "Why does he probably set two alarms?", "options": ["He needs to study again at midnight", "One of his clocks is broken", "He does not want to risk being late", "He has two interviews"], "correctIndex": 2, "explanation": "Suy từ câu sau: \"He wants to arrive early and calm\". Hai chuông để chắc chắn không ngủ quên."}
+ ]
+}

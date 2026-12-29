@@ -1,0 +1,51 @@
+{
+ "id": "zh-qi-zixingche",
+ "nn": "zh",
+ "cap": "HSK2",
+ "tua": "妹妹学骑车",
+ "tuaViet": "Em gái tập đi xe đạp",
+ "gioiThieu": "Hai anh em ở công viên, một chiếc xe đạp mới và một bàn tay lặng lẽ buông ra.",
+ "chuDe": "Gia đình",
+ "doan": [
+  [
+   {"t": "{上|shàng}{个|gè}{星期|xīngqī}，{爸爸|bàba}{送给|sònggěi}{妹妹|mèimei}{一|yí}{辆|liàng}{自行车|zìxíngchē}。", "v": "Tuần trước, bố tặng em gái một chiếc xe đạp."},
+   {"t": "{妹妹|mèimei}{非常|fēicháng}{高兴|gāoxìng}，{可是|kěshì}{她|tā}{不会|búhuì}{骑|qí}。", "v": "Em vui lắm, nhưng em chưa biết đi."},
+   {"t": "{星期六|xīngqīliù}{早上|zǎoshang}，{我|wǒ}{带|dài}{她|tā}{去|qù}{公园|gōngyuán}{练习|liànxí}。", "v": "Sáng thứ Bảy, tôi đưa em ra công viên tập."}
+  ],
+  [
+   {"t": "{开始|kāishǐ}{的|de}{时候|shíhou}，{我|wǒ}{在|zài}{后面|hòumian}{帮|bāng}{她|tā}，{她|tā}{骑|qí}{得|de}{很|hěn}{慢|màn}。", "v": "Lúc đầu, tôi giữ xe ở phía sau, em đi rất chậm."},
+   {"t": "{她|tā}{一直|yìzhí}{问|wèn}：“{哥哥|gēge}，{你|nǐ}{还|hái}{在|zài}{吗|ma}？”", "v": "Em hỏi mãi: \"Anh ơi, anh còn ở đó không?\""},
+   {"t": "{我|wǒ}{说|shuō}：“{在|zài}，{别|bié}{怕|pà}，{往|wǎng}{前|qián}{看|kàn}！”", "v": "Tôi nói: \"Còn, đừng sợ, nhìn về phía trước!\""}
+  ],
+  [
+   {"t": "{妹妹|mèimei}{倒|dǎo}{了|le}{两|liǎng}{次|cì}，{手|shǒu}{也|yě}{疼|téng}{了|le}。", "v": "Em ngã hai lần, tay cũng đau."},
+   {"t": "{我|wǒ}{问|wèn}{她|tā}：“{要不要|yàobuyào}{休息|xiūxi}{一会儿|yíhuìr}？”", "v": "Tôi hỏi: \"Có muốn nghỉ một lát không?\""},
+   {"t": "{她|tā}{说|shuō}：“{不要|búyào}，{再|zài}{来|lái}{一次|yícì}！”", "v": "Em nói: \"Không, làm lại lần nữa!\""}
+  ],
+  [
+   {"t": "{第三|dìsān}{次|cì}，{我|wǒ}{慢慢|mànmàn}{放|fàng}{开|kāi}{了|le}{手|shǒu}，{没有|méiyǒu}{告诉|gàosu}{她|tā}。", "v": "Lần thứ ba, tôi từ từ buông tay ra mà không nói cho em biết."},
+   {"t": "{她|tā}{骑|qí}{了|le}{很|hěn}{远|yuǎn}，{才|cái}{知道|zhīdào}{我|wǒ}{不|bú}{在|zài}{后面|hòumian}。", "v": "Em đi được một quãng xa mới biết tôi không ở phía sau."},
+   {"t": "“{哥哥|gēge}，{我|wǒ}{会|huì}{骑|qí}{了|le}！”{她|tā}{大声|dàshēng}{说|shuō}。", "v": "\"Anh ơi, em biết đi rồi!\" em reo to."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "辆", "doc": "liàng", "nghia": "(lượng từ) chiếc, dùng cho xe"},
+  {"chu": "自行车", "doc": "zìxíngchē", "nghia": "xe đạp"},
+  {"chu": "骑", "doc": "qí", "nghia": "cưỡi, đi (xe đạp, xe máy, ngựa)"},
+  {"chu": "练习", "doc": "liànxí", "nghia": "luyện tập"},
+  {"chu": "一直", "doc": "yìzhí", "nghia": "suốt, liên tục"},
+  {"chu": "往", "doc": "wǎng", "nghia": "về phía"},
+  {"chu": "倒", "doc": "dǎo", "nghia": "ngã, đổ"},
+  {"chu": "疼", "doc": "téng", "nghia": "đau"},
+  {"chu": "告诉", "doc": "gàosu", "nghia": "nói cho biết"},
+  {"chu": "才", "doc": "cái", "nghia": "mới (muộn hơn mong đợi)"},
+  {"chu": "大声", "doc": "dàshēng", "nghia": "to tiếng"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Chiếc xe đạp ở đâu ra?", "options": ["Người viết mua cho em", "Bố tặng", "Mượn của bạn", "Thuê ở công viên"], "correctIndex": 1, "explanation": "爸爸送给妹妹一辆自行车: 送给 + người + vật là tặng ai cái gì."},
+  {"id": "q2", "kind": "mc", "prompt": "Vì sao em gái cứ hỏi 你还在吗?", "options": ["Em muốn về nhà", "Em không thấy bố", "Em muốn anh đi nhanh hơn", "Em sợ anh buông tay"], "correctIndex": 3, "explanation": "Anh đáp 别怕 (đừng sợ), nên biết em lo không còn ai giữ xe phía sau."},
+  {"id": "q3", "kind": "mc", "prompt": "Sau khi ngã hai lần, em gái muốn gì?", "options": ["Tập tiếp", "Nghỉ một lát", "Về nhà", "Đổi xe khác"], "correctIndex": 0, "explanation": "不要，再来一次: 再来一次 là làm lại lần nữa."},
+  {"id": "q4", "kind": "mc", "prompt": "Lần thứ ba, người anh làm gì?", "options": ["Chạy lên phía trước", "Đẩy xe thật mạnh", "Buông tay mà không nói", "Ngồi nghỉ"], "correctIndex": 2, "explanation": "我慢慢放开了手，没有告诉她: 放开 là buông ra, 没有告诉 là không cho biết."},
+  {"id": "q5", "kind": "mc", "prompt": "骑了很远，才知道 cho thấy điều gì?", "options": ["Em biết ngay từ đầu", "Đi xa rồi em mới nhận ra", "Em không đi xa được", "Em biết trước cả anh"], "correctIndex": 1, "explanation": "才 cho thấy việc xảy ra muộn hơn ta tưởng: đi xa rồi em mới biết."}
+ ]
+}

@@ -2,14 +2,14 @@
 
 Dữ liệu tĩnh cho tính năng "một chữ, ba ngôn ngữ" (web `/language/[code]/han-viet`, API `/api/v1/ctlanguage/han-viet`).
 Dựng bằng `npx tsx scripts/ctlanguage-han-viet.mts --unihan <thư mục Unihan đã giải nén>`, kiểm bằng `--kiem`.
-Dựng ngày **29/11/2026**. Không bảng CSDL nào.
+Dựng ngày **29/11/2026**, dựng lại **29/12/2026** (bỏ âm Nôm lẫn). Không bảng CSDL nào.
 
 | Tệp | Loại | Nội dung |
 |---|---|---|
 | `chu.json` | sinh | 3.479 nhóm chữ (dạng Nhật + giản thể + phồn thể, âm HV, On/Kun, pinyin, cấp JLPT/HSK) |
 | `tu-ghep.json` | sinh | 2.178 từ ghép chung Nhật ↔ Trung, âm HV cả từ, nghĩa từng bên nếu kho có |
 | `bao-cao.json` | sinh | độ phủ âm HV theo cấp + danh sách chữ còn cần soát |
-| `sua-am.json` | **soạn tay** | âm HV cho 2.193 chữ (thắng mọi nguồn khác) + âm cả từ khi luật chọn âm sai |
+| `sua-am.json` | **soạn tay** | âm HV cho 2.209 chữ (thắng mọi nguồn khác) + âm cả từ khi luật chọn âm sai |
 | `ban-gia.json` | **soạn tay** | 84 cặp từ (41 bạn giả · 23 khác một phần · 20 đã soát giống) + 7 chữ đơn dễ nhầm |
 
 ## 1. Unicode Unihan 18.0.0 — Unicode License v3
@@ -24,7 +24,13 @@ Dựng ngày **29/11/2026**. Không bảng CSDL nào.
 - ⚠️ `kVietnamese` **trộn âm Nôm với âm Hán Việt** (強 "càng", 校 "chò giâu hiệu", 吶 "nói", 燕 "én") và thiếu âm của
   nhiều chữ hay gặp (做, 很, 她, 们…). Vì vậy Unihan chỉ là nguồn **cuối cùng**: âm sắp theo tương ứng thanh điệu
   Phổ thông ↔ Hán Việt (`tuDienChuan.sapHanViet`), và nhóm nào chỉ có âm Unihan mang cờ `canSoat` (giao diện ghi
-  "Âm theo Unihan — chưa soát tay"). Hiện còn 89 nhóm chỉ có âm Unihan (78 mang cờ `canSoat`, 73 là HSK 7–9 — chủ yếu chữ khẩu ngữ/động tác tay như 掰 揍 蹭, chưa chắc âm nên để nguyên).
+  "Âm theo Unihan — chưa soát tay"). Hiện còn 79 nhóm không có âm
+  soạn tay, đều mang cờ `canSoat`; 77 nhóm để trống âm (chủ yếu chữ khẩu ngữ/động tác tay như 掰 揍 蹭), hai nhóm giữ âm Unihan đã soát là
+  dùng được (姥 mụ, 惦 điếm).
+- **29/12/2026 — bỏ âm Nôm lẫn vào ô Hán Việt:** 11 chữ giữ đúng một âm Hán Việt vốn có trong nguồn (磋 tha, 瓷 từ, 炖 đôn, 棍 côn, 痕 ngân,
+  澆 kiêu, 瀾 lan, 屍 thi, 燭 chúc, 樸 phác, 禦 ngự); 14 chữ ghi `?` trong `sua-am.json` = để trống vì nguồn chỉ có âm Nôm hoặc
+  các nguồn không khớp (搓 扒 扳 攙 哆 杠 扛 垮 潦 咧 捅 嶄 拽 繳); 枠 là 国字 nên bỏ âm "khung" (đó là nghĩa). Trang luyện viết
+  (`../zh-net/am-doc.json`) theo cùng quy tắc.
 
 ## 2. Âm Hán Việt SOẠN TAY — `sua-am.json` (Claude Opus soạn + soát, 29/11/2026)
 
@@ -33,6 +39,7 @@ Dựng ngày **29/11/2026**. Không bảng CSDL nào.
   chép nguyên một từ điển có bản quyền nào.
 - Chữ chưa chắc âm thì **để trống, không đoán** (`CHU_CHUA_RO` trong script: 亘 偲 傻 冴 槙).
 - 9 chữ Nhật tự tạo (国字: 込 凪 匁 塀 峠 枠 柾 笹 麿) ghi `-`, nghĩa là không có âm Hán Việt gốc.
+- `?` nghĩa là cố ý để trống âm, xem mục 1.
 
 ## 3. Thẻ chữ Hán khoá できる日本語 (repo, soạn tay — CHỈ ĐỌC)
 

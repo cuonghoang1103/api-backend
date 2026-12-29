@@ -10,7 +10,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { BookmarkPlus, Check, GraduationCap, ListChecks, Play } from 'lucide-react';
-import { KhungCTL, NutLuu, NutNghe, css as s, useBao } from '@/components/language/ctl/chung';
+import { HanViet, KhungCTL, NutLuu, NutNghe, css as s, useBao } from '@/components/language/ctl/chung';
 import { PhienHoc } from '@/components/language/ctl/PhienHoc';
 import { apiSoChuyenNganh, laBoDeThi, loiMang, nnTuCode, type ChiTietBoChuyenNganh } from '@/lib/ctlanguage/api';
 import { luuTu, useSoTu } from '@/lib/ctlanguage/dongBo';
@@ -46,6 +46,17 @@ export default function BoChuyenNganhPage() {
     apiSoChuyenNganh.chiTiet(nn, ma).then((d) => song && setBo(d)).catch((e) => song && setLoi(e));
     return () => { song = false; };
   }, [nn, ma]);
+
+  /** Tới từ kết quả tìm (`?tu=バグ`): cuộn tới đúng từ và tô sáng. */
+  const [tuMo, setTuMo] = useState<string | null>(null);
+  useEffect(() => {
+    if (!bo) return;
+    const tu = new URLSearchParams(window.location.search).get('tu');
+    if (!tu || !bo.tu.some((t) => t.chu === tu)) return;
+    setTuMo(tu);
+    const h = requestAnimationFrame(() => document.querySelector('[data-tu-mo]')?.scrollIntoView({ block: 'center' }));
+    return () => cancelAnimationFrame(h);
+  }, [bo]);
 
   const nhom = useMemo(() => {
     const m = new Map<string, NonNullable<ChiTietBoChuyenNganh['tu']>>();
@@ -99,9 +110,9 @@ export default function BoChuyenNganhPage() {
               <div className={s.sectionHead}><h2 className={s.h3}>{nhomEn(ten)} · {ds.length}</h2></div>
               <div className={`${s.card}`} style={{ padding: '4px 16px' }}>
                 {ds.map((t) => (
-                  <div key={`${t.id}-${t.chu}`} className={s.vocabRow}>
+                  <div key={`${t.id}-${t.chu}`} className={s.vocabRow} data-tu-mo={t.chu === tuMo ? '' : undefined}>
                     <div className={s.minh}>
-                      <div><span className={s.vocabChu}>{t.chu}</span>{t.doc ? <span className={s.vocabDoc}>{t.doc.replace(/[『』]/g, '')}</span> : null}{t.hanViet ? <span className={s.vocabDoc}>· {t.hanViet}</span> : null}</div>
+                      <div><span className={s.vocabChu}>{t.chu}</span>{t.doc ? <span className={s.vocabDoc}>{t.doc.replace(/[『』]/g, '')}</span> : null}<HanViet am={t.hanViet} /></div>
                       {t.nghiaVi ? <div className={s.vocabNghia}>{t.nghiaVi}</div> : null}
                       {t.viDu ? (
                         <div style={{ display: 'flex', gap: 6, alignItems: 'flex-start', marginTop: 6 }}>

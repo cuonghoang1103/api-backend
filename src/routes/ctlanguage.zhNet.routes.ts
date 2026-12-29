@@ -3,9 +3,9 @@
  * (index.ts gắn TRƯỚC `/api/v1/ctlanguage` — router kia `router.use(authenticate)` + `/:nn` sẽ nuốt đường này).
  *
  * Dữ liệu tĩnh trong repo, MỌI tuyến công khai (khách luyện được), không ghi gì, có cache:
- *   GET /              — các cấp HSK 1–4 + số chữ + hệ toạ độ + ghi công (smoke-test deploy gọi)
+ *   GET /              — các cấp HSK 1–6 và bốn phần của nhóm 7–9 (`7-9-1` … `7-9-4`) + số chữ + hệ toạ độ + ghi công (smoke-test deploy gọi)
  *   GET /cap/:cap      — danh sách chữ của cấp: { c, soNet, py[], hv[], nghia, en }
- *   GET /cap/:cap/net  — nguyên gói nét của cấp (≈ 0,6–0,8 MB, nén gzip ≈ ¼) cho app tải một lần, luyện ngoại tuyến
+ *   GET /cap/:cap/net  — nguyên gói nét của cấp (0,6–0,9 MB, nén gzip 260–370 KB) cho app tải một lần, luyện ngoại tuyến
  *   GET /chu/:chu      — nét MỘT chữ, đúng `CharacterJson` của hanzi-writer (+ `cap`) — trả THẲNG, không bọc success/data
  * Hợp đồng iOS: docs/ctl-parity.md › "Luyện viết chữ Hán tiếng Trung". Dịch vụ: `services/ctlanguage/zhNet.ts`.
  */

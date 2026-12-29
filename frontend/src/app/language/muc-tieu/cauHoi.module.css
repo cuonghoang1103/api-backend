@@ -31,7 +31,7 @@
 :global(html.theme-dark) .chonTieng { background: #14110e; }
 :global(html.theme-dark) .chonTieng button { --mau: #93bdf5; color: #d3c9ba; border-left-color: #3b342c; }
 :global(html.theme-dark) .chonTieng button[data-tieng='ja'] { --mau: #7fd0a6; } :global(html.theme-dark) .chonTieng button[data-tieng='zh'] { --mau: #f5a092; }
-:global(html.theme-dark) .chonTieng button:hover { background: #1b1713; }
+:global(html.theme-dark) .chonTieng button:not([aria-pressed='true']):hover { background: #1b1713; }
 :global(html.theme-dark) .chonTieng button[aria-pressed='true'] { background: #211d19; color: var(--mau); }
 .dong { justify-self: center; min-height: 48px; margin-top: 8px; padding: 0 22px; border-radius: 4px; color: #51443a; font-size: 17px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
 :global(html.theme-dark) .dong { color: #d3c9ba; }

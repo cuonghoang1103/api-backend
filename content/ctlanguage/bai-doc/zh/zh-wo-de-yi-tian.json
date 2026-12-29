@@ -1,0 +1,42 @@
+{
+ "id": "zh-wo-de-yi-tian",
+ "nn": "zh",
+ "cap": "HSK2",
+ "tua": "我的一天",
+ "tuaViet": "Một ngày của tôi",
+ "gioiThieu": "Một người đi làm kể lại ngày thường của mình, từ lúc thức dậy tới khi đi ngủ.",
+ "chuDe": "Đời thường",
+ "cu": true,
+ "doan": [
+  [
+   {"t": "{我|wǒ}{每天|měitiān}{早上|zǎoshang}{六|liù}{点|diǎn}{半|bàn}{起床|qǐchuáng}。", "v": "Mỗi sáng tôi dậy lúc sáu rưỡi."},
+   {"t": "{起床|qǐchuáng}{以后|yǐhòu}，{我|wǒ}{先|xiān}{洗脸|xǐliǎn}{刷牙|shuāyá}，{然后|ránhòu}{吃|chī}{早饭|zǎofàn}。", "v": "Dậy rồi, tôi rửa mặt đánh răng trước, sau đó ăn sáng."},
+   {"t": "{我|wǒ}{常常|chángcháng}{喝|hē}{一|yì}{杯|bēi}{咖啡|kāfēi}，{吃|chī}{一个|yíge}{面包|miànbāo}。", "v": "Tôi thường uống một cốc cà phê, ăn một cái bánh mì."},
+   {"t": "{七|qī}{点|diǎn}{半|bàn}{我|wǒ}{坐|zuò}{地铁|dìtiě}{去|qù}{公司|gōngsī}{上班|shàngbān}。", "v": "Bảy rưỡi tôi đi tàu điện ngầm tới công ty làm việc."}
+  ],
+  [
+   {"t": "{我们|wǒmen}{公司|gōngsī}{九|jiǔ}{点|diǎn}{上班|shàngbān}，{下午|xiàwǔ}{六|liù}{点|diǎn}{下班|xiàbān}。", "v": "Công ty tôi chín giờ vào làm, sáu giờ chiều tan làm."},
+   {"t": "{中午|zhōngwǔ}{我|wǒ}{和|hé}{同事|tóngshì}{一起|yìqǐ}{在|zài}{公司|gōngsī}{附近|fùjìn}{吃|chī}{午饭|wǔfàn}。", "v": "Buổi trưa tôi ăn trưa cùng đồng nghiệp ở gần công ty."},
+   {"t": "{晚上|wǎnshang}{回家|huíjiā}{以后|yǐhòu}，{我|wǒ}{先|xiān}{做|zuò}{晚饭|wǎnfàn}，{吃|chī}{完|wán}{饭|fàn}{学习|xuéxí}{一个|yíge}{小时|xiǎoshí}{汉语|Hànyǔ}，{十一|shíyī}{点|diǎn}{左右|zuǒyòu}{睡觉|shuìjiào}。", "v": "Tối về nhà, tôi nấu bữa tối trước, ăn xong học tiếng Trung một tiếng, khoảng mười một giờ đi ngủ."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "起床", "doc": "qǐchuáng", "nghia": "thức dậy, ra khỏi giường"},
+  {"chu": "以后", "doc": "yǐhòu", "nghia": "sau khi, sau này"},
+  {"chu": "先", "doc": "xiān", "nghia": "trước, trước hết"},
+  {"chu": "然后", "doc": "ránhòu", "nghia": "sau đó"},
+  {"chu": "地铁", "doc": "dìtiě", "nghia": "tàu điện ngầm"},
+  {"chu": "上班", "doc": "shàngbān", "nghia": "vào làm, đi làm"},
+  {"chu": "下班", "doc": "xiàbān", "nghia": "tan làm"},
+  {"chu": "同事", "doc": "tóngshì", "nghia": "đồng nghiệp"},
+  {"chu": "附近", "doc": "fùjìn", "nghia": "gần đây, khu lân cận"},
+  {"chu": "左右", "doc": "zuǒyòu", "nghia": "khoảng chừng (đứng sau con số)"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Sau khi thức dậy, người viết làm việc gì trước tiên?", "options": ["Pha cà phê rồi uống ở nhà", "Rửa mặt, đánh răng", "Ăn sáng", "Đi tàu điện ngầm"], "correctIndex": 1, "explanation": "先……然后…… là \"trước… rồi sau đó…\". Câu trong bài: 我先洗脸刷牙，然后吃早饭, nên rửa mặt đánh răng là việc trước tiên."},
+  {"id": "q2", "kind": "mc", "prompt": "Người viết đi làm bằng gì?", "options": ["Xe buýt", "Xe đạp", "Đi bộ cùng đồng nghiệp", "Tàu điện ngầm"], "correctIndex": 3, "explanation": "坐地铁去公司: 坐 (ngồi) đứng trước phương tiện có chỗ ngồi, 地铁 là tàu điện ngầm."},
+  {"id": "q3", "kind": "mc", "prompt": "Từ lúc vào làm tới lúc tan làm là bao lâu?", "options": ["Chín tiếng", "Tám tiếng", "Sáu tiếng", "Mười một tiếng rưỡi"], "correctIndex": 0, "explanation": "九点上班，下午六点下班: từ 9 giờ sáng tới 6 giờ chiều là chín tiếng, tính cả giờ nghỉ trưa."},
+  {"id": "q4", "kind": "mc", "prompt": "Buổi trưa người viết ăn ở đâu?", "options": ["Ở nhà", "Trong công ty, một mình", "Gần công ty", "Ở ga tàu điện"], "correctIndex": 2, "explanation": "在公司附近: 附近 nghĩa là khu lân cận, tức gần công ty chứ không phải trong công ty."},
+  {"id": "q5", "kind": "mc", "prompt": "Buổi tối, việc nào làm sau khi ăn xong?", "options": ["Nấu bữa tối cho ngày mai", "Gọi điện cho bạn", "Xem phim một tiếng", "Học tiếng Trung"], "correctIndex": 3, "explanation": "吃完饭学习一个小时汉语: 吃完饭 là ăn xong, rồi mới học tiếng Trung một tiếng."}
+ ]
+}

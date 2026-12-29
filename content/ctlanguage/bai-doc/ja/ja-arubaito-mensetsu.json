@@ -1,0 +1,43 @@
+{
+ "id": "ja-arubaito-mensetsu",
+ "nn": "ja",
+ "cap": "N4",
+ "tua": "アルバイトの面接",
+ "tuaViet": "Phỏng vấn xin làm thêm",
+ "gioiThieu": "Buổi phỏng vấn ở một nhà hàng: người quản lý hỏi gì, người viết trả lời ra sao.",
+ "chuDe": "Công việc",
+ "cu": true,
+ "doan": [
+  [
+   {"t": "{昨日|きのう}、レストランのアルバイトの{面接|めんせつ}に{行|い}きました。", "v": "Hôm qua tôi đi phỏng vấn làm thêm ở một nhà hàng."},
+   {"t": "{少|すこ}し{緊張|きんちょう}しましたが、{店長|てんちょう}はやさしい{人|ひと}でした。", "v": "Tôi hơi hồi hộp, nhưng quản lý là người hiền."}
+  ],
+  [
+   {"t": "「どうしてこの{店|みせ}で{働|はたら}きたいんですか」と{聞|き}かれました。", "v": "Tôi được hỏi: \"Vì sao bạn muốn làm ở quán này?\""},
+   {"t": "{私|わたし}は「{日本語|にほんご}を{使|つか}う{仕事|しごと}がしたいからです。それに、{料理|りょうり}にも{興味|きょうみ}があります」と{答|こた}えました。", "v": "Tôi trả lời: \"Vì tôi muốn làm việc có dùng tiếng Nhật. Hơn nữa tôi cũng quan tâm tới nấu ăn.\""},
+   {"t": "「いつから{働|はたら}けますか」と{聞|き}かれたので、「{来週|らいしゅう}から{大丈夫|だいじょうぶ}です」と{言|い}いました。", "v": "Được hỏi \"Từ bao giờ bạn đi làm được?\", tôi nói: \"Từ tuần sau là được ạ.\""}
+  ],
+  [
+   {"t": "{今日|きょう}、{店|みせ}から{電話|でんわ}があって、{採用|さいよう}されました。", "v": "Hôm nay quán gọi điện, tôi đã được nhận."},
+   {"t": "{来週|らいしゅう}から{週3日|しゅうみっか}{働|はたら}きます。", "v": "Từ tuần sau tôi làm mỗi tuần ba ngày."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "面接", "doc": "めんせつ", "nghia": "phỏng vấn"},
+  {"chu": "緊張する", "doc": "きんちょうする", "nghia": "hồi hộp, căng thẳng"},
+  {"chu": "店長", "doc": "てんちょう", "nghia": "quản lý cửa hàng"},
+  {"chu": "働く", "doc": "はたらく", "nghia": "làm việc"},
+  {"chu": "それに", "nghia": "hơn nữa"},
+  {"chu": "興味がある", "doc": "きょうみがある", "nghia": "quan tâm, có hứng thú"},
+  {"chu": "答える", "doc": "こたえる", "nghia": "trả lời"},
+  {"chu": "来週", "doc": "らいしゅう", "nghia": "tuần sau"},
+  {"chu": "採用される", "doc": "さいようされる", "nghia": "được nhận vào làm"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Quản lý nhà hàng là người thế nào?", "options": ["Nghiêm khắc", "Ít nói", "Trẻ tuổi", "Hiền"], "correctIndex": 3, "explanation": "店長はやさしい人でした: やさしい nói về người là hiền, tốt bụng."},
+  {"id": "q2", "kind": "mc", "prompt": "Lý do nào người viết nêu ra khi được hỏi vì sao muốn làm ở đây?", "options": ["Muốn dùng tiếng Nhật trong công việc", "Quán gần nhà", "Lương cao", "Có bạn làm ở đó"], "correctIndex": 0, "explanation": "日本語を使う仕事がしたいからです, thêm lý do nữa là quan tâm tới nấu ăn (それに、料理にも興味があります)."},
+  {"id": "q3", "kind": "mc", "prompt": "Trong bài, 聞かれました nghĩa là gì?", "options": ["Đã nghe nhạc", "Đã hỏi người khác", "Được (bị) hỏi", "Muốn hỏi"], "correctIndex": 2, "explanation": "聞かれる là thể bị động của 聞く (hỏi). Người hỏi là quản lý, người viết là người được hỏi."},
+  {"id": "q4", "kind": "mc", "prompt": "Người viết biết kết quả bằng cách nào?", "options": ["Nhận thư", "Quán gọi điện", "Tới quán hỏi", "Đọc email"], "correctIndex": 1, "explanation": "店から電話があって、採用されました: 採用 là tuyển dụng."},
+  {"id": "q5", "kind": "mc", "prompt": "Người viết sẽ làm bao nhiêu?", "options": ["Mỗi tháng ba ngày", "Tới ngày mồng ba", "Ba tuần", "Mỗi tuần ba ngày"], "correctIndex": 3, "explanation": "週3日働きます: 週3日 (しゅうみっか) là mỗi tuần ba ngày."}
+ ]
+}

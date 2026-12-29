@@ -1,0 +1,43 @@
+{
+ "id": "ja-n4-jitensha",
+ "nn": "ja",
+ "cap": "N4",
+ "tua": "自転車を貸して",
+ "tuaViet": "Cho mình mượn xe đạp",
+ "gioiThieu": "Mai mượn xe đạp của Kenta để tới toà thị chính. Kenta dặn vài điều.",
+ "nguoi": [
+  {"ma": "A", "ten": "マイ", "giong": "ja-nu"},
+  {"ma": "B", "ten": "{健太|けんた}", "giong": "ja-nam"}
+ ],
+ "dong": [
+  {"ai": "A", "t": "{健太|けんた}くん、{今日|きょう}の{午後|ごご}、{自転車|じてんしゃ}を{貸|か}してもらえない？", "v": "Kenta ơi, chiều nay cho tớ mượn xe đạp được không?"},
+  {"ai": "B", "t": "いいよ。どこへ{行|い}くの？", "v": "Được chứ. Cậu đi đâu?"},
+  {"ai": "A", "t": "{市役所|しやくしょ}。バスで{行|い}こうと{思|おも}ったけど、{1時間|いちじかん}に{1本|いっぽん}しかないんだ。", "v": "Toà thị chính. Tớ định đi xe buýt, nhưng một tiếng chỉ có một chuyến."},
+  {"ai": "B", "t": "なるほど。ブレーキの{音|おと}がちょっとうるさいけど、ちゃんと{止|と}まるから{心配|しんぱい}しないで。", "v": "Ra vậy. Phanh kêu hơi to, nhưng vẫn dừng được đàng hoàng, đừng lo."},
+  {"ai": "A", "t": "わかった。ゆっくり{走|はし}るね。", "v": "Tớ biết rồi. Tớ sẽ đi chậm."},
+  {"ai": "B", "t": "それから、{市役所|しやくしょ}の{入|い}り{口|ぐち}の{前|まえ}にはとめないほうがいいよ。{裏|うら}に{自転車|じてんしゃ}を{置|お}くところがあるから。", "v": "Với cả, đừng để xe trước cửa toà thị chính. Phía sau có chỗ để xe đạp."},
+  {"ai": "A", "t": "{裏|うら}だね。{何時|なんじ}までに{返|かえ}せばいい？", "v": "Phía sau nhé. Mấy giờ tớ phải trả?"},
+  {"ai": "B", "t": "{6時|ろくじ}からアルバイトだから、{5時半|ごじはん}までに{返|かえ}してくれる？", "v": "Sáu giờ tớ đi làm thêm, cậu trả trước năm rưỡi được không?"},
+  {"ai": "A", "t": "うん。{3時|さんじ}には{終|お}わると{思|おも}う。", "v": "Ừ. Tớ nghĩ ba giờ là xong."},
+  {"ai": "B", "t": "はい、これが{鍵|かぎ}。なくさないでね。", "v": "Đây, chìa khoá. Đừng làm mất nhé."},
+  {"ai": "A", "t": "ありがとう。{帰|かえ}りにパンを{買|か}ってくるね。", "v": "Cảm ơn cậu. Trên đường về tớ mua bánh mì cho."},
+  {"ai": "B", "t": "じゃあ、メロンパンをお{願|ねが}い。", "v": "Vậy cho tớ bánh dưa lưới nhé."}
+ ],
+ "tuVung": [
+  {"chu": "貸す", "doc": "かす", "nghia": "cho mượn"},
+  {"chu": "市役所", "doc": "しやくしょ", "nghia": "toà thị chính"},
+  {"chu": "うるさい", "nghia": "ồn, kêu to"},
+  {"chu": "止まる", "doc": "とまる", "nghia": "dừng lại"},
+  {"chu": "裏", "doc": "うら", "nghia": "phía sau"},
+  {"chu": "返す", "doc": "かえす", "nghia": "trả lại"},
+  {"chu": "鍵", "doc": "かぎ", "nghia": "chìa khoá"},
+  {"chu": "なくす", "nghia": "làm mất"},
+  {"chu": "帰り", "doc": "かえり", "nghia": "lúc về"}
+ ],
+ "cauHoi": [
+  {"question": "Vì sao Mai không đi xe buýt?", "options": ["Vé xe buýt quá đắt", "Xe buýt chạy quá thưa", "Hôm nay xe buýt nghỉ", "Bến xe buýt ở quá xa"], "answer": "Xe buýt chạy quá thưa", "correctIndex": 1, "explanation": "1時間に1本しかない: một tiếng chỉ có một chuyến. しか đi với phủ định nghĩa là \"chỉ\"."},
+  {"question": "Chiếc xe đạp có vấn đề gì?", "options": ["Phanh kêu to", "Đèn không sáng", "Lốp bị xịt", "Phanh không ăn"], "answer": "Phanh kêu to", "correctIndex": 0, "explanation": "ブレーキの音がちょっとうるさいけど、ちゃんと止まる: kêu to nhưng vẫn dừng được."},
+  {"question": "Nên để xe ở đâu?", "options": ["Trước cửa toà thị chính", "Ở bến xe buýt", "Bên trong toà thị chính", "Phía sau toà thị chính"], "answer": "Phía sau toà thị chính", "correctIndex": 3, "explanation": "入り口の前にはとめないほうがいい, còn 裏に自転車を置くところがある (phía sau có chỗ để xe)."},
+  {"question": "Kenta muốn Mai trả xe muộn nhất lúc mấy giờ?", "options": ["3 giờ", "5 giờ rưỡi", "6 giờ", "6 giờ rưỡi"], "answer": "5 giờ rưỡi", "correctIndex": 1, "explanation": "5時半までに: までに là hạn chót. Sáu giờ là lúc Kenta đi làm, ba giờ là lúc Mai dự tính xong việc."}
+ ]
+}

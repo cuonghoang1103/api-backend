@@ -10,7 +10,7 @@
     {"chu":"出纳","doc":"chūnà","nghia":"nhân viên thủ quỹ","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Văn phòng & kinh doanh","viDu":"出纳正在核对账目。","viDuNghia":"Thủ quỹ đang đối chiếu sổ sách."},
     {"chu":"采购员","doc":"cǎigòuyuán","nghia":"nhân viên thu mua","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Văn phòng & kinh doanh","viDu":"采购员去联系供应商。","viDuNghia":"Nhân viên thu mua đi liên hệ nhà cung cấp."},
     {"chu":"企业家","doc":"qǐyèjiā","nghia":"doanh nhân","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Văn phòng & kinh doanh","viDu":"他想成为企业家。","viDuNghia":"Anh ấy muốn trở thành doanh nhân."},
-    {"chu":"老师","doc":"lǎoshī","nghia":"giáo viên","loai":"n","cap":"HSK1","nhom":"Y tế & giáo dục","viDu":"李老师教中文。","viDuNghia":"Thầy Lịch dạy tiếng Trung.","anh":"teacher"},
+    {"chu":"老师","doc":"lǎoshī","nghia":"giáo viên","loai":"n","cap":"HSK1","nhom":"Y tế & giáo dục","viDu":"李老师教中文。","viDuNghia":"Thầy Lý dạy tiếng Trung.","anh":"teacher"},
     {"chu":"医生","doc":"yīshēng","nghia":"bác sĩ","loai":"n","cap":"HSK1","nhom":"Y tế & giáo dục","viDu":"医生说我要多休息。","viDuNghia":"Bác sĩ nói tôi cần nghỉ ngơi nhiều hơn.","anh":"health-worker"},
     {"chu":"护士","doc":"hùshi","nghia":"điều dưỡng","loai":"n","cap":"HSK4","nhom":"Y tế & giáo dục","viDu":"她是护士。","viDuNghia":"Cô ấy là y tá.","anh":"health-worker"},
     {"chu":"牙医","doc":"yáyī","nghia":"nha sĩ","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Y tế & giáo dục","viDu":"我明天去看牙医。","viDuNghia":"Ngày mai tôi đi khám nha sĩ.","anh":"tooth"},
@@ -75,8 +75,8 @@
     {"chu":"法官","doc":"fǎguān","nghia":"thẩm phán","loai":"n","cap":"HSK4","nhom":"Công vụ & an ninh","viDu":"法官宣布了判决。","viDuNghia":"Thẩm phán đã tuyên án.","anh":"judge"},
     {"chu":"检察官","doc":"jiǎncháguān","nghia":"kiểm sát viên","loai":"n","cap":"HSK6","capUoc":true,"nhom":"Công vụ & an ninh"},
     {"chu":"军人","doc":"jūnrén","nghia":"quân nhân","loai":"n","cap":"HSK5","nhom":"Công vụ & an ninh","viDu":"他是一名军人。","viDuNghia":"Anh ấy là quân nhân.","anh":"military-helmet"},
-    {"chu":"士兵","doc":"shìbīng","nghia":"binh sĩ","loai":"n","cap":"HSK4","nhom":"Công vụ & an ninh","anh":"military-helmet"},
+    {"chu":"士兵","doc":"shìbīng","nghia":"binh sĩ","loai":"n","cap":"HSK4","nhom":"Công vụ & an ninh","viDu":"他以前是一名士兵。","viDuNghia":"Trước đây anh ấy là một người lính.","anh":"military-helmet"},
     {"chu":"社工","doc":"shègōng","nghia":"nhân viên công tác xã hội","loai":"n","cap":"HSK6","capUoc":true,"nhom":"Công vụ & an ninh","anh":"ai-tu-nhan-vien-cong-tac-xa-hoi-cbb9"},
     {"chu":"市长","doc":"shìzhǎng","nghia":"thị trưởng","loai":"n","cap":"HSK2","nhom":"Công vụ & an ninh","viDu":"市长负责管理一个城市。","viDuNghia":"Thị trưởng chịu trách nhiệm quản lý một thành phố.","anh":"ai-tu-thi-truong-b067"},
-    {"chu":"外交官","doc":"wàijiāoguān","nghia":"nhà ngoại giao","loai":"n","cap":"HSK4","nhom":"Công vụ & an ninh"}
+    {"chu":"外交官","doc":"wàijiāoguān","nghia":"nhà ngoại giao","loai":"n","cap":"HSK4","nhom":"Công vụ & an ninh","viDu":"她的理想是当外交官。","viDuNghia":"Ước mơ của cô ấy là trở thành nhà ngoại giao."}
   ]}

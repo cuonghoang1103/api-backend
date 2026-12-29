@@ -109,6 +109,12 @@ const N5: K[] = [
   { c: '白', s: 5, on: 'ハク', kun: 'しろ(い)', m: 'Trắng', rad: '白', mn: 'Tia nắng (丿) chiếu lên mặt trời (日) — chói trắng.', ex: [{ word: '白い', reading: 'しろい', meaningVi: 'trắng' }, { word: '白', reading: 'しろ', meaningVi: 'màu trắng' }] },
 ];
 
+// Chữ hay gặp sớm nên soạn chung ở đây, nhưng danh sách trong repo (`content/ctlanguage/chuan/ja/jlpt-kanji.json`) xếp cấp khác.
+// CSDL đã chạy bản cũ: sửa bằng `scripts/sua-cap-chu-han.mjs`.
+const CAP_KHAC: Record<string, string> = {
+  田: 'N4', 花: 'N4', 魚: 'N4', 飲: 'N4', 口: 'N4', 目: 'N4', 手: 'N4', 足: 'N4', 安: 'N4', 新: 'N4', 耳: 'N3',
+};
+
 async function main() {
   const lang = await prisma.language.findUnique({ where: { code: 'ja' }, select: { id: true } });
   if (!lang) { console.log('[hanzi:ja] chưa có ngôn ngữ ja — bỏ qua'); return; }
@@ -137,7 +143,7 @@ async function main() {
       data: {
         languageId: lang.id,
         char: k.c,
-        level: 'N5',
+        level: CAP_KHAC[k.c] ?? 'N5',
         strokeCount: k.s,
         onyomi: k.on || null,
         kunyomi: k.kun || null,

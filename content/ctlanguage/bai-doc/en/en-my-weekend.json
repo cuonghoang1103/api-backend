@@ -1,0 +1,51 @@
+{
+ "id": "en-my-weekend",
+ "nn": "en",
+ "cap": "A1",
+ "tua": "My Weekend",
+ "tuaViet": "Cuối tuần của tôi",
+ "gioiThieu": "Ngủ dậy muộn, gặp bạn bè, nấu ăn cho gia đình: hai ngày nghỉ của một người đi làm.",
+ "chuDe": "Đời thường",
+ "cu": true,
+ "doan": [
+  [
+   {"t": "I love weekends.", "v": "Tôi thích cuối tuần."},
+   {"t": "From Monday to Friday, I am very busy with work, but on Saturday and Sunday, I can relax and do the things I enjoy.", "v": "Từ thứ Hai đến thứ Sáu, tôi rất bận với công việc, nhưng vào thứ Bảy và Chủ nhật, tôi có thể thư giãn và làm những điều mình thích."}
+  ],
+  [
+   {"t": "On Saturday morning, I sleep late.", "v": "Sáng thứ Bảy, tôi ngủ nướng."},
+   {"t": "I usually get up at nine o'clock.", "v": "Tôi thường dậy lúc chín giờ."},
+   {"t": "Then I make a big breakfast with eggs and bread.", "v": "Rồi tôi làm một bữa sáng thịnh soạn với trứng và bánh mì."},
+   {"t": "After breakfast, I clean my room and wash my clothes.", "v": "Sau bữa sáng, tôi dọn phòng và giặt quần áo."}
+  ],
+  [
+   {"t": "In the afternoon, I often meet my friends.", "v": "Buổi chiều, tôi hay gặp bạn bè."},
+   {"t": "We drink coffee and talk, or we play football in the park.", "v": "Chúng tôi uống cà phê và trò chuyện, hoặc chơi bóng đá trong công viên."},
+   {"t": "Sometimes we go to the cinema and watch a new movie.", "v": "Thỉnh thoảng chúng tôi đi xem một bộ phim mới."}
+  ],
+  [
+   {"t": "On Sunday, I like to stay at home.", "v": "Chủ nhật, tôi thích ở nhà."},
+   {"t": "I read books, listen to music, and cook lunch for my family.", "v": "Tôi đọc sách, nghe nhạc, và nấu bữa trưa cho gia đình."},
+   {"t": "In the evening, I prepare my bag for Monday and go to bed early.", "v": "Buổi tối, tôi chuẩn bị cặp cho thứ Hai và đi ngủ sớm."},
+   {"t": "Weekends are short, but they make me happy.", "v": "Cuối tuần thì ngắn, nhưng chúng khiến tôi hạnh phúc."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "relax", "nghia": "thư giãn"},
+  {"chu": "enjoy", "nghia": "thích, tận hưởng"},
+  {"chu": "sleep late", "nghia": "ngủ dậy muộn"},
+  {"chu": "usually", "nghia": "thường thường"},
+  {"chu": "breakfast", "nghia": "bữa sáng"},
+  {"chu": "wash", "nghia": "giặt, rửa"},
+  {"chu": "often", "nghia": "hay, thường"},
+  {"chu": "cinema", "nghia": "rạp chiếu phim"},
+  {"chu": "prepare", "nghia": "chuẩn bị"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "What time does the writer get up on Saturday?", "options": ["Seven o’clock", "Eight o’clock", "Ten o’clock", "Nine o’clock"], "correctIndex": 3, "explanation": "\"I usually get up at nine o'clock.\" Usually là thường thường."},
+  {"id": "q2", "kind": "mc", "prompt": "What does the writer do with friends?", "options": ["Study English", "Drink coffee and play football", "Go to work", "Clean the house"], "correctIndex": 1, "explanation": "\"We drink coffee and talk, or we play football in the park\". Dọn phòng là việc làm một mình buổi sáng."},
+  {"id": "q3", "kind": "mc", "prompt": "What does the writer do on Sunday evening?", "options": ["Meets friends", "Goes to the cinema", "Prepares for Monday", "Plays football in the park"], "correctIndex": 2, "explanation": "\"In the evening, I prepare my bag for Monday and go to bed early.\" Đoạn này nói về Chủ nhật; gặp bạn và đá bóng là việc của thứ Bảy."},
+  {"id": "q4", "kind": "open", "prompt": "What does the writer eat for breakfast on Saturday?", "sampleAnswer": "Eggs and bread.", "explanation": "Tìm trong đoạn nói về thứ Bảy: \"a big breakfast with eggs and bread\"."},
+  {"id": "q5", "kind": "open", "prompt": "What do you usually do on your weekend? (Viết 2–3 câu về cuối tuần của bạn.)", "sampleAnswer": "On weekends, I sleep late and meet my friends. On Sunday, I stay home and rest.", "explanation": "Dùng hiện tại đơn: I sleep… I meet… I stay…"}
+ ]
+}

@@ -9,6 +9,7 @@
 import { noiCong } from '@/components/language/ao/noiCong';
 import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { createPortal } from 'react-dom';
@@ -18,6 +19,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { languageApi, type HanziChar } from '@/lib/language-api';
+import { xepCap } from '@/lib/xepCap';
 import { SectionShell, EmptyState, SpeakerButton, useLangUser } from '@/components/language/primitives';
 import { HanziWriterBox, type HanziWriterHandle } from '@/components/language/hanzi/HanziWriterBox';
 import { Mascot, playMascotSound, praisePhrase, comfortPhrase } from '@/components/language/mascot/mascot';
@@ -56,7 +58,7 @@ export default function HanziPage() {
       const d = r.data.data;
       setChars(d?.chars ?? []);
       // Levels come from the unfiltered set, so filtering never empties the bar.
-      if (!level) setLevels(d?.levels ?? []);
+      if (!level) setLevels(xepCap(d?.levels ?? []));
     } catch {
       setChars([]);
     } finally {
@@ -91,7 +93,7 @@ export default function HanziPage() {
   return (
     <SectionShell
       code={code}
-      title={tx.luyenVietHan}
+      title={code === 'zh' ? tx.hanziTrung : tx.luyenVietHan}
       icon={<PenTool className="text-ao-cam" />}
       right={
         chars.length > 0 ? (
@@ -100,7 +102,10 @@ export default function HanziPage() {
         ) : undefined
       }
     >
-      <p className="mb-3 text-sm text-text-muted">{tx.vietHanMo}</p>
+      <p className="mb-3 text-sm text-text-muted">
+        {tx.vietHanMo}
+        {code === 'zh' && <>{' '}<Link href="/language/zh/viet-chu" className="font-semibold text-ao-nhan underline">{tx.sangVietChu}</Link></>}
+      </p>
 
       {isAuthenticated && dueCount > 0 && (
         <button
@@ -134,6 +139,8 @@ export default function HanziPage() {
           ))}
         </div>
       )}
+
+      {code === 'ja' && levels.length > 1 && <p className="-mt-2 mb-4 text-xs text-text-muted">{tx.capJlptMo}</p>}
 
       {review && (
         <div className="mb-3 flex items-center gap-2 rounded-2xl bg-ao-nhan/10 p-3 ring-1 ring-ao-nhan/30">

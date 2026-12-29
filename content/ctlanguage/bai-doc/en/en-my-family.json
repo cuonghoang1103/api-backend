@@ -1,0 +1,63 @@
+{
+ "id": "en-my-family",
+ "nn": "en",
+ "cap": "A1",
+ "tua": "My Family",
+ "tuaViet": "Gia đình tôi",
+ "gioiThieu": "Mai, mười hai tuổi, giới thiệu bố mẹ, em trai và chú chó nhỏ.",
+ "chuDe": "Gia đình",
+ "cu": true,
+ "doan": [
+  [
+   {"t": "Hello!", "v": "Xin chào!"},
+   {"t": "My name is Mai.", "v": "Tên tôi là Mai."},
+   {"t": "I am twelve years old.", "v": "Tôi mười hai tuổi."},
+   {"t": "I live in Hanoi with my family.", "v": "Tôi sống ở Hà Nội cùng gia đình."},
+   {"t": "My family is not big.", "v": "Gia đình tôi không lớn."},
+   {"t": "There are four people in my family: my father, my mother, my brother, and me.", "v": "Nhà tôi có bốn người: bố, mẹ, em trai và tôi."}
+  ],
+  [
+   {"t": "My father is a teacher.", "v": "Bố tôi là giáo viên."},
+   {"t": "He is tall and kind.", "v": "Bố cao và tốt bụng."},
+   {"t": "He likes to read books and drink coffee.", "v": "Bố thích đọc sách và uống cà phê."},
+   {"t": "My mother is a nurse.", "v": "Mẹ tôi là y tá."},
+   {"t": "She works at a hospital.", "v": "Mẹ làm việc ở bệnh viện."},
+   {"t": "She is very busy, but she always smiles.", "v": "Mẹ rất bận, nhưng lúc nào cũng mỉm cười."},
+   {"t": "She cooks great food.", "v": "Mẹ nấu ăn rất ngon."}
+  ],
+  [
+   {"t": "My brother is nine years old.", "v": "Em trai tôi chín tuổi."},
+   {"t": "His name is Nam.", "v": "Tên nó là Nam."},
+   {"t": "He is short and funny.", "v": "Nó thấp và vui tính."},
+   {"t": "He loves football and video games.", "v": "Nó mê bóng đá và trò chơi điện tử."},
+   {"t": "We often play together after school.", "v": "Chúng tôi hay chơi cùng nhau sau giờ học."},
+   {"t": "Sometimes we argue, but we love each other.", "v": "Thỉnh thoảng cãi nhau, nhưng chúng tôi rất thương nhau."}
+  ],
+  [
+   {"t": "We also have a small dog.", "v": "Nhà tôi còn nuôi một chú chó nhỏ."},
+   {"t": "Her name is Lucky.", "v": "Tên nó là Lucky."},
+   {"t": "She is white and very friendly.", "v": "Nó màu trắng và rất thân thiện."},
+   {"t": "Every evening, my family eats dinner together.", "v": "Mỗi tối, cả nhà tôi ăn cơm cùng nhau."},
+   {"t": "This is my favorite time of the day.", "v": "Đây là khoảng thời gian tôi thích nhất trong ngày."},
+   {"t": "I love my family very much.", "v": "Tôi rất yêu gia đình mình."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "nurse", "nghia": "y tá"},
+  {"chu": "hospital", "nghia": "bệnh viện"},
+  {"chu": "busy", "nghia": "bận"},
+  {"chu": "smile", "nghia": "mỉm cười"},
+  {"chu": "funny", "nghia": "vui tính"},
+  {"chu": "argue", "nghia": "cãi nhau"},
+  {"chu": "friendly", "nghia": "thân thiện"},
+  {"chu": "evening", "nghia": "buổi tối"},
+  {"chu": "favorite", "nghia": "yêu thích nhất"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "How many people are there in Mai’s family?", "options": ["Three", "Four", "Five", "Six"], "correctIndex": 1, "explanation": "\"There are four people in my family\": bố, mẹ, em trai và Mai. Chú chó không tính vào đây."},
+  {"id": "q2", "kind": "mc", "prompt": "What is Mai’s mother’s job?", "options": ["A teacher", "A doctor", "A nurse", "A cook"], "correctIndex": 2, "explanation": "\"My mother is a nurse. She works at a hospital.\" Bố mới là giáo viên. Bà nấu ăn ngon nhưng không phải nghề."},
+  {"id": "q3", "kind": "mc", "prompt": "What is the name of the dog?", "options": ["Lucky", "Nam", "Mai", "Hanoi"], "correctIndex": 0, "explanation": "\"Her name is Lucky. She is white and very friendly.\" Her ở đây chỉ chú chó. Nam là tên em trai."},
+  {"id": "q4", "kind": "open", "prompt": "What does Mai’s family do every evening?", "sampleAnswer": "They eat dinner together.", "explanation": "Tìm câu có \"Every evening\". Trả lời bắt đầu bằng They vì nói về cả nhà."},
+  {"id": "q5", "kind": "open", "prompt": "Now write 2–3 sentences about YOUR family. (Viết 2–3 câu về gia đình bạn.)", "sampleAnswer": "There are five people in my family: my parents, my two sisters, and me. My father is an engineer. I love my family.", "explanation": "Dùng mẫu: There are … people in my family. My … is a/an …"}
+ ]
+}

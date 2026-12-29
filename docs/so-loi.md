@@ -5,6 +5,97 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web khu ngoại ngữ — Đọc hết bài thì số đã học có thể vượt tổng ở sảnh (DOCNGHE2912)
+- Triệu chứng: ở sảnh, bài đọc đã nộp làm tăng số đã học nhưng tổng không gồm bài đọc.
+- Nguyên nhân: tử số đếm 7 loại mục, mẫu số chỉ cộng 6 loại, có chú thích "giữ công thức cũ".
+- Cách sửa (commit cùng mục này): `tongMucTienDo` cộng đủ 7 loại. Kiểm thử lấy danh sách loại mục từ chính câu đếm số đã học rồi so.
+- Ảnh hưởng: con số tổng ở sảnh tăng đúng bằng số bài đọc. Không đổi tiến độ đã lưu.
+- Bài học: tử số và mẫu số phải lấy từ cùng một danh sách loại mục.
+
+### 29/12/2026 — Web khu ngoại ngữ — Seed tiếng Anh lúc deploy ghi đè bài đọc đã soạn lại (DOCNGHE2912)
+- Triệu chứng: thấy trước khi xảy ra. Nạp bản bài đọc Anh mới xong thì lượt deploy kế tiếp sẽ trả 7 bài về bản cũ, mất nhãn, bảng từ và lời giải.
+- Nguyên nhân: `deploy.sh` chạy `my-language-en-seed.mjs --apply` mỗi lần, script này ghi đè theo tựa, không xem bài đã có bản mới hơn chưa.
+- Cách sửa (commit cùng mục này): bài đã có trong CSDL và đã soạn lại ở `content/ctlanguage/bai-doc/en` hoặc `bai-nghe/en` thì seed bỏ qua, nên một lượt deploy không tự đổi bài nào. Script nạp mới so băm của bản gốc và bản từng ghi, bài có người sửa tay thì không đè. Có kiểm thử.
+- Ảnh hưởng: 7 bài đọc và 7 bài nghe Anh cũ. Muốn đổi thì chạy `nap-bai-doc.mjs`, `nap-bai-nghe.mjs` (xem thử, sao lưu, hoàn tác).
+- Bài học: thêm nguồn dữ liệu thứ hai cho cùng một bảng thì phải tìm mọi script đang ghi bảng đó, nhất là script chạy lúc deploy.
+
+### 29/12/2026 — Web khu ngoại ngữ — Bài đọc Nhật, Trung cũ có câu sai hoặc nói quá (DOCNGHE2912)
+- Triệu chứng: bài 私の一日 tắm hai lần trong ngày; bài chợ dịch 斤 không rõ là nửa ký; vài bài viết "luôn", "phải" cho việc có ngoại lệ (cửa hàng mở 24 giờ, tắt điện thoại trên tàu, đốt pháo dịp Tết).
+- Nguyên nhân: bài sinh nhanh, chưa có người soát nghĩa và ngoại lệ, cũng không có danh sách chuẩn để đo cấp.
+- Cách sửa (commit cùng mục này): sửa câu, ghi rõ từng chỗ ở trường `sua` của tệp bài. Đo cấp bằng danh sách HSK, JLPT, NGSL. Furigana đối chiếu với JMdict và bộ tách từ của máy, pinyin đối chiếu với CEDICT.
+- Ảnh hưởng: 13 bài cũ, có hiệu lực sau khi chạy `scripts/ctlanguage/nap-bai-doc.mjs --ghi`. Giữ nguyên id và thứ tự bài.
+- Bài học: câu về phong tục, dịch vụ nên viết "nhiều nơi", "thường" khi có ngoại lệ.
+
+### 29/12/2026 — Web khu ngoại ngữ — Mục Nghe Nhật, Trung ghi "Sắp có" dù kho Podcast đầy bài (DOCNGHE2912)
+- Triệu chứng: mở Nghe tiếng Nhật hoặc Trung thấy trang trống; Nghe tiếng Anh có 11 bài nhưng không thấy cấp, không lọc được.
+- Nguyên nhân: trang chỉ đọc bảng bài nghe riêng, bảng này không có bài Nhật và Trung. 78 tập podcast của hai tiếng nằm ở trang khác. Sảnh đếm bảng riêng ra 0 nên ghi "Sắp có".
+- Cách sửa (commit cùng mục này): trang Nghe gom bài riêng và mọi tập podcast theo cấp dễ tới khó, chỉ dẫn liên kết, không chép dữ liệu. Máy chủ nhận thêm `danhMuc=tat-ca`. 28 câu hỏi của 7 bài nghe Anh có lựa chọn và lời giải. Có kiểm thử.
+- Ảnh hưởng: mục Nghe ba tiếng, hai trang sảnh. Không đổi tiến độ.
+- Bài học: đếm một bảng ra 0 chỉ nói bảng đó trống, chưa nói tính năng chưa có nội dung.
+
+### 29/12/2026 — Web khu ngoại ngữ — Mục Đọc: cỡ chữ không ăn vào bản dịch, dịch nằm tận cuối bài (DOCNGHE2912)
+- Triệu chứng: bấm to chữ thì chỉ phần gốc to lên, bản dịch vẫn nhỏ và nhạt; muốn đối chiếu phải cuộn qua cả bài. Bài Nhật, Trung không có cách đọc, nút nghe, tra từ.
+- Nguyên nhân: cỡ chữ gắn riêng vào khối bài; bản dịch là một khối HTML khác dùng cỡ và màu chữ phụ.
+- Cách sửa (commit cùng mục này): bài tách thành đoạn và câu, lời dịch đứng ngay dưới câu hoặc đoạn và tính cỡ theo cùng một mốc. Thêm nghe từng câu, cả bài, furigana hoặc pinyin, tra từ, lọc cấp. Bài cũ chưa soạn thêm vẫn hiện bình thường.
+- Ảnh hưởng: mục Đọc ba tiếng. Mở xem không ghi gì, chỉ nút Nộp bài mới lưu điểm.
+- Bài học: cỡ chữ đặt một chỗ ở khung ngoài, mọi phần con tính theo `em`.
+
+### 29/12/2026 — Web khu ngoại ngữ — Ô tìm Sổ chuyên ngành báo không có, dù từ nằm trong bộ (TIMSCN2912)
+- Triệu chứng: gõ バグ báo không có bộ nào khớp; gõ 詳細設計 ra bộ nhưng mở ở đầu trang, không tới từ.
+- Nguyên nhân: trang chỉ soi tên bộ, mô tả và vài từ mẫu gửi kèm danh sách, không có toàn bộ từ.
+- Cách sửa (commit cùng mục này): máy chủ thêm tuyến tìm trên mọi từ theo chữ, cách đọc, Hán Việt, nghĩa (không dấu cũng ra); kết quả mở đúng từ và tô sáng. Test thử từng từ của cả ba tiếng.
+- Ảnh hưởng: sổ chuyên ngành Anh, Nhật, Trung.
+- Bài học: ô tìm chạy trên dữ liệu tóm tắt thì phải nói rõ phạm vi, hoặc tìm ở nơi có đủ dữ liệu.
+
+### 29/12/2026 — Web khu ngoại ngữ — Khoảng trống lớn giữa giải thích và ví dụ ngữ pháp (CHOTRONG2912)
+- Triệu chứng: mở một điểm ngữ pháp ngắn, phần ví dụ nằm cách xa cả màn hình.
+- Nguyên nhân: đoạn giải thích dùng chung lớp `note-prose` của trang ghi chú, lớp này đặt chiều cao tối thiểu 60vh để có chỗ gõ.
+- Cách sửa (commit cùng mục này): `.note-prose.lang-prose` bỏ chiều cao tối thiểu.
+- Ảnh hưởng: trang ngữ pháp, sổ tay ngoại ngữ, ô giải thích AI.
+- Bài học: lớp dùng cho vùng soạn thảo không nên dùng thẳng cho chữ chỉ đọc.
+
+### 29/12/2026 — Web — Khu ngoại ngữ: bấm Next là bài tự tính học xong (NEXTXONG2912)
+- **Triệu chứng:** Mở một bài rồi bấm “Next” để xem phần sau, số tiến độ nhảy từ 0/112 lên 1/112 dù không bấm “Mark as done”. Nút Next trên thanh công cụ làm vậy ngay từ trang đầu của bài.
+- **Nguyên nhân:** Nút “Phần tiếp” gọi chung hàm vừa đánh dấu xong vừa sang bài. Chữ trên nút không nói điều đó.
+- **Cách sửa (commit cùng mục này):** Sang phần khác không đánh dấu gì. Cuối bài có hai nút nói rõ: “Học xong rồi, sang…” và “Chưa xong, sang phần sau”. Sửa ở cả vỏ mới (`VoBaiHoc.tsx`) và khung cũ (`CoursePage.tsx`).
+- **Ảnh hưởng:** Mọi khoá dùng khung sách học. Tiến độ đã lưu giữ nguyên; người học bỏ dấu bằng nút “Đã học xong”.
+- **Bài học:** Hành động ghi dữ liệu phải có tên trên nút. Nút điều hướng không được ghi hộ.
+
+### 29/12/2026 — Web — Khu ngoại ngữ: mở khoá ra xem thử làm đổi khoá đang học (XEMTHU2912)
+- **Triệu chứng:** Đang học IELTS, chỉ mở “1000 câu nền” xem qua, về sảnh thì mục tiêu tiếng Anh đã thành 1000 câu nền.
+- **Nguyên nhân:** Nút “Đổi khoá” có mặt ở mọi trang và ghi “vừa mở khoá này” khi trang hiện ra; sảnh lấy mốc mới nhất làm khoá đang học.
+- **Cách sửa (commit cùng mục này):** Chỉ ghi mốc khi học thật (làm bài, đánh dấu xong, lật thẻ) qua `ghiHoc`, hoặc khi người học tự chọn. Mốc “mo” cũ trên máy bị bỏ qua. Có kiểm thử.
+- **Ảnh hưởng:** Nút “Học tiếp” ở sảnh cho cả ba tiếng. Không mất tiến độ.
+- **Bài học:** Xem và học là hai việc. Đừng suy ý định từ một lần mở trang.
+
+### 29/12/2026 — Web — Nền tối: chữ nhạt trên giấy sáng, ô đang chọn mất chữ khi rê chuột (SLIDENHAT2912)
+- **Triệu chứng:** Romaji trên slide là xanh rất nhạt trên nền trắng, cỡ nhỏ. Trong bảng Khung cảnh, rê chuột vào ô đang chọn thì nền thành nâu xám, chữ vẫn đen.
+- **Nguyên nhân:** Luật `html.theme-dark .x` có độ ưu tiên cao hơn luật của tờ giấy luôn sáng, và cao hơn luật của ô đang chọn.
+- **Cách sửa (commit cùng mục này):** Màu romaji đi qua biến `--mau-ro`; tờ slide tự khai bộ màu sáng, chữ romaji tối thiểu 13 px. Luật rê chuột chừa ô đang chọn, kể cả hộp mục tiêu. Slide nhiều chữ cao thêm thay vì bị cắt.
+- **Ảnh hưởng:** Slide Dekiru và JP, bảng Khung cảnh, hộp “Bạn muốn học gì?”.
+- **Bài học:** Mặt nào không đổi theo nền tối thì phải tự khai đủ màu. Kiểm rê chuột trên ô ĐANG chọn, không chỉ ô thường.
+
+### 29/12/2026 — Web — Thẻ từ tiếng Trung in âm Hán Việt như pinyin; bảng phiên âm cắt mẹo đọc (HANVIET2912)
+- **Triệu chứng:** Thẻ 乖 hiện “guāi, quai”, người mới tưởng “quai” cũng là pinyin. Bảng thanh mẫu, thanh điệu cắt mẹo đọc thành “…”, chỉ bấm đúp mới xem đủ.
+- **Nguyên nhân:** Âm Hán Việt ghép sau dấu phẩy, không có tên. Ô bảng chữ cái cắt mẹo còn một dòng 9 px.
+- **Cách sửa (commit cùng mục này):** In “Hán Việt: quai” ở mọi thẻ. Nhóm có mẹo đọc dùng thẻ rộng, hiện trọn chữ 14 px; ô nhỏ có nút mở thẻ lớn thay cho bấm đúp.
+- **Ảnh hưởng:** Học từ vựng, ôn thẻ, tra từ, sổ chuyên ngành, bảng chữ cái ba tiếng. Dữ liệu pinyin không sai: đối chiếu 3.533 mục với danh sách HSK, các lệch đã xem là chữ nhiều cách đọc.
+- **Bài học:** Hai loại phiên âm đứng cạnh nhau thì loại nào cũng phải có tên. Thứ giấu sau bấm đúp coi như không có.
+
+### 29/12/2026 — Web — Sảnh ngoại ngữ báo “Chưa tải được tiến độ” lúc thay bản web (TIENDO5022912)
+- **Triệu chứng:** Sảnh hiện “Chưa tải được tiến độ” một lần rồi thôi, dù thẻ vẫn ghi số bài đã học.
+- **Nguyên nhân:** Trùng lúc web đổi sang bản mới: nhật ký có hai lượt trả 502 trong hai giây. Trang chỉ hỏi một lần rồi báo lỗi.
+- **Cách sửa (commit cùng mục này):** `hoiLai` hỏi lại sau 1,5 rồi 4 rồi 9 giây khi máy chủ trả 5xx hoặc mất mạng; lỗi 4xx thì thôi ngay. Có kiểm thử.
+- **Ảnh hưởng:** Sảnh ngoại ngữ và bảng đổi ngôn ngữ.
+- **Bài học:** Mỗi lần thay bản đều có vài giây trống. Trang nên tự thử lại trước khi báo người dùng.
+
+### 29/12/2026 — Web khoá học — thẻ bước dính chữ, cột cuối bảng lệnh quá hẹp (THEBUOC2912)
+- **Triệu chứng:** bài 21.1, 21.12 khoá Linux: trong thẻ `lz-step` số, tiêu đề, chú thích dính liền nhau; bảng bốn cột ép cột Linux còn 93 điểm, lệnh xuống nhiều dòng.
+- **Nguyên nhân:** CSS viết cho `<div>`, còn hầu hết bài dùng `<span>` cho `lz-k`, `lz-t`, `lz-d`, mà `<span>` thì nằm chung một dòng nên `margin-top` cũng không có tác dụng. Bảng không có bề rộng tối thiểu cho cột lệnh.
+- **Cách sửa (commit cùng mục này):** `globals.css` cho ba dòng trong thẻ thành khối; bảng từ bốn cột có lệnh thì mỗi cột lệnh rộng ít nhất 8rem, chữ lệnh 12px.
+- **Ảnh hưởng:** mọi bài có thẻ bước, hơn một nghìn tệp bài. Thử trên trang thật: cột Linux 93 lên 130 điểm, bảng vừa khung 720 điểm ở cả EN và VI; điện thoại vẫn cuộn ngang trong bảng.
+- **Bài học:** lớp CSS dùng cho nội dung soạn tay phải tự đặt `display`, đừng trông vào loại thẻ người soạn chọn.
+
 ### 29/12/2026 — Web — kiểm trước khi đẩy mã đỏ một lần rồi xanh, do test tự canh giờ (TROGIANG2912)
 - **Triệu chứng:** sau khi bản 30f0a65be đã chạy thật, `npm test` hỏng ở ca "phòng thi: cổng đầu im lặng quá hạn…"; chạy riêng lại 20 lần, cả lúc máy rất nặng, đều đạt.
 - **Nguyên nhân:** ca này ngủ 20 ms rồi xoá bộ đếm lần ngắt, trong khi hạn bỏ cuộc là 60 ms. Tiến trình khựng tới khoảng 54 ms là xoá nhầm chính ba lần ngắt đang chờ đếm. Kéo dài quãng ngủ thì hỏng 15/15 lần; lúc hỏng thật vì sao khựng thì chưa biết.

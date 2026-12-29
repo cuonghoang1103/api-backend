@@ -1,0 +1,16 @@
+{
+ "id": "en-a1-introducing-myself",
+ "nn": "en",
+ "cap": "A1",
+ "tua": "Introducing Myself",
+ "tuaViet": "Tự giới thiệu",
+ "audio": "https://media.cuongthai.com/audio/my-language/en/en-a1-introducing-myself.mp3",
+ "transcript": "Hi! My name is Mai. I am from Vietnam. I live in Hanoi. I am a student. I am twelve years old. I have one younger brother. His name is Nam. I like reading books and playing badminton. My favorite subject is English. On weekends, I help my mother and play with my dog. Nice to meet you!",
+ "translation": "Chào! Tên tôi là Mai. Tôi đến từ Việt Nam. Tôi sống ở Hà Nội. Tôi là học sinh. Tôi mười hai tuổi. Tôi có một em trai. Tên nó là Nam. Tôi thích đọc sách và chơi cầu lông. Môn học tôi thích nhất là tiếng Anh. Vào cuối tuần, tôi giúp mẹ và chơi với chú chó của mình. Rất vui được gặp bạn!",
+ "cauHoi": [
+  {"question":"Where is Mai from?","answer":"She is from Vietnam. (Cô ấy đến từ Việt Nam.)","options":["Laos","Vietnam","Thailand","China"],"correctIndex":1,"explanation":"Mai nói \"I am from Vietnam\". Hà Nội là nơi bạn ấy đang sống."},
+  {"question":"How old is Mai?","answer":"She is twelve years old. (Cô ấy mười hai tuổi.)","options":["Ten","Eleven","Twelve","Twenty"],"correctIndex":2,"explanation":"Nghe câu \"I am twelve years old\". Twelve là 12, twenty là 20, hai từ này dễ lẫn khi nghe."},
+  {"question":"What does Mai like doing?","answer":"She likes reading books and playing badminton.","options":["Reading books and playing badminton","Watching TV and cooking","Playing football with her brother and her friends","Drawing animals"],"correctIndex":0,"explanation":"Mai nói \"I like reading books and playing badminton\". Em trai Nam có được nhắc tới, nhưng không có chuyện đá bóng."},
+  {"question":"What is Mai’s favorite subject?","answer":"English. (Tiếng Anh.)","options":["Math","Science","History","English"],"correctIndex":3,"explanation":"\"My favorite subject is English\": favorite subject là môn học thích nhất."}
+ ]
+}

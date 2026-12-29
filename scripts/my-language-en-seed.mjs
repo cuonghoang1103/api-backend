@@ -15,6 +15,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PrismaClient } from '@prisma/client';
 import 'dotenv/config';
+import { docKho, seedDuocGhi } from './ctlanguage/baiDocGoi.mjs';
+import { docKhoNghe } from './ctlanguage/baiNgheGoi.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -51,11 +53,16 @@ async function nextOrder(model) {
   return (agg._max.order ?? -1) + 1;
 }
 
+const soanLai = new Set(docKho('en').map((b) => b.tua)); // bản mới hơn, do scripts/ctlanguage/nap-bai-doc.mjs nạp
 let ord = await nextOrder('langReadingArticle');
 for (const r of readings) {
   const existing = languageId > 0
     ? await prisma.langReadingArticle.findFirst({ where: { languageId, title: r.title }, select: { id: true, order: true } })
     : null;
+  if (!seedDuocGhi(r.title, !!existing, soanLai)) {
+    console.log(`   đọc "${r.title}": GIỮ #${existing.id} (đã soạn lại ở content/ctlanguage/bai-doc)`);
+    continue;
+  }
   const data = {
     languageId,
     level: r.level ?? null,
@@ -74,8 +81,14 @@ for (const r of readings) {
 }
 
 /* ── 3. Bài nghe (audio đã upload ở PHA 1) ────────────────────────────────── */
+const ngheSoanLai = new Set(docKhoNghe('en').map((b) => b.tua)); // bản mới hơn, do scripts/ctlanguage/nap-bai-nghe.mjs nạp
 ord = await nextOrder('langListeningItem');
 for (const it of listenings) {
+  const daCo = languageId > 0 ? await prisma.langListeningItem.findFirst({ where: { languageId, title: it.title }, select: { id: true } }) : null;
+  if (!seedDuocGhi(it.title, !!daCo, ngheSoanLai)) {
+    console.log(`   nghe "${it.title}": GIỮ #${daCo.id} (đã soạn lại ở content/ctlanguage/bai-nghe)`);
+    continue;
+  }
   const isYoutube = !!it.youtubeUrl;
   let data;
 
@@ -123,12 +136,9 @@ for (const it of listenings) {
     };
   }
 
-  const existing = languageId > 0
-    ? await prisma.langListeningItem.findFirst({ where: { languageId, title: it.title }, select: { id: true } })
-    : null;
-  console.log(`   nghe "${it.title}" [${it.level}] (${isYoutube ? 'YOUTUBE' : 'audio ' + (SKIP_AUDIO_CHECK ? '(bỏ kiểm)' : 'OK')}): ${existing ? `CẬP NHẬT #${existing.id}` : 'TẠO MỚI'}`);
+  console.log(`   nghe "${it.title}" [${it.level}] (${isYoutube ? 'YOUTUBE' : 'audio ' + (SKIP_AUDIO_CHECK ? '(bỏ kiểm)' : 'OK')}): ${daCo ? `CẬP NHẬT #${daCo.id}` : 'TẠO MỚI'}`);
   if (APPLY && languageId > 0) {
-    if (existing) await prisma.langListeningItem.update({ where: { id: existing.id }, data });
+    if (daCo) await prisma.langListeningItem.update({ where: { id: daCo.id }, data });
     else await prisma.langListeningItem.create({ data: { ...data, order: ord++ } });
   }
 }

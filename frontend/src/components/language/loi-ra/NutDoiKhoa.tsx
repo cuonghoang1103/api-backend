@@ -3,13 +3,12 @@
 /**
  * Đổi khoá trong cùng một thứ tiếng (29/12/2026): nút có chữ, đứng ngay sau "Ngôn ngữ khác" ở mọi khung của khoá. Trước đây
  * khoá Giao tiếp, Từ số 0, 1000 câu nền chỉ có trong danh sách đồ nghề, người vào IELTS không thấy còn khoá khác.
- * Có mặt ở mọi khoá nên cũng là chỗ ghi "vừa mở khoá này" để nút "Học tiếp" về đúng khoá.
+ * Mở khoá ra xem không đổi khoá đang học (XEMTHU2912): chỉ bấm chọn ở đây, hoặc học thật trong khoá, mới đổi.
  */
-import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { useTranslation } from '@/context/LocaleContext';
-import { cacKhoa, ghiChon, ghiMo, khoaCua, tenDoiKhoa } from '@/lib/mucTieuNgonNgu';
+import { cacKhoa, ghiChon, khoaCua, tenDoiKhoa } from '@/lib/mucTieuNgonNgu';
 import { tiengCua, type MaTieng } from '@/lib/tienDoBaKhoa';
 import { useBangNoi } from './useBangNoi';
 import s from './loiRa.module.css';
@@ -25,7 +24,6 @@ export function NutDoiKhoa({ lop, tieng, gon }: { /** Lớp nút của khung đa
   const { duong, cho, dangMo, nut, bang, bam, dong, an } = useBangNoi(360);
   const t = tieng ?? tiengCua(duong);
   const dang = khoaCua(duong)?.ma ?? null;
-  useEffect(() => { if (dang) ghiMo(dang); }, [dang]);
   if (!t) return null;
   const chu = `${c.nut}: ${tenDoiKhoa(t, dang, nn)}`;
   return (

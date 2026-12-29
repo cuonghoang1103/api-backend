@@ -19,7 +19,7 @@ const RIENG: Record<string, string> = {
   '/language/en/ielts': 'IELTS Book 1 (0 → 4.0)', '/language/en/ielts/tap-2': 'IELTS Book 2 (4.0 → 5.0)', '/language/en/ielts/tap-3': 'IELTS Book 3 (5.0 → 6.0)', '/language/en/ielts/tap-4': 'IELTS Book 4 (6.0 → 7.0)', '/language/en/ielts/tap-5': 'IELTS Book 5 (7.0 → 8.0)',
   '/language/en/ielts/kho-de': 'IELTS Speaking and Writing question bank', '/language/en/ielts/thi-may': 'IELTS online test', '/language/en/ielts/tai-lieu-rieng': 'Private IELTS materials', '/language/en/ielts/the-tu': 'IELTS flashcards', '/language/en/ielts/so-loi': 'IELTS mistake log',
   '/language/en/ielts/phong-thi': 'IELTS mock exam room', '/language/en/ielts/luyen-them': 'Extra IELTS practice by stage',
-  '/language/ja/dekiru': 'Japanese できる日本語, Lessons 0–15', '/language/ja/dekiru/sach-goc': 'できる日本語 textbook', '/language/ja/jp': 'Japanese from zero to N1', '/language/zh/ch': 'Chinese from zero to HSK 6',
+  '/language/ja/dekiru': 'Japanese できる日本語, Lessons 0–15', '/language/ja/dekiru/sach-goc': 'できる日本語 textbook', '/language/ja/jp': 'Japanese from zero, N5', '/language/zh/ch': 'Chinese from zero to HSK 6',
 };
 
 export function tieuDeTabEn(duongDan: string): string | undefined {

@@ -1,0 +1,40 @@
+{
+ "id": "zh-shouji-zhifu",
+ "nn": "zh",
+ "cap": "HSK3",
+ "tua": "手机支付",
+ "tuaViet": "Trả tiền bằng điện thoại",
+ "gioiThieu": "Quét một cái là xong: thói quen trả tiền ở Trung Quốc và cảm nhận của người nước ngoài.",
+ "chuDe": "Công nghệ",
+ "cu": true,
+ "sua": "\"Hầu như không ai mang tiền mặt\" đổi thành \"nhiều người ra ngoài không mang tiền mặt\"; \"ai cũng nói\" đổi thành \"có người nói\", vì câu cũ khẳng định quá mức.",
+ "doan": [
+  [
+   {"t": "{在|zài}{中国|Zhōngguó}，{很|hěn}{多|duō}{人|rén}{出门|chūmén}{不|bú}{带|dài}{现金|xiànjīn}，{买|mǎi}{东西|dōngxi}{的|de}{时候|shíhou}{用|yòng}{手机|shǒujī}{支付|zhīfù}。", "v": "Ở Trung Quốc, nhiều người ra ngoài không mang tiền mặt, khi mua đồ thì trả bằng điện thoại."},
+   {"t": "{买|mǎi}{东西|dōngxi}、{坐|zuò}{车|chē}、{吃饭|chīfàn}，{一般|yìbān}{都|dōu}{可以|kěyǐ}{用|yòng}{微信|Wēixìn}{或者|huòzhě}{支付宝|Zhīfùbǎo}。", "v": "Mua sắm, đi xe, ăn uống, thường đều dùng được WeChat hoặc Alipay."}
+  ],
+  [
+   {"t": "{手机|shǒujī}{支付|zhīfù}{很|hěn}{方便|fāngbiàn}：{你|nǐ}{只要|zhǐyào}{扫|sǎo}{一下|yíxià}{二维码|èrwéimǎ}，{几|jǐ}{秒钟|miǎozhōng}{就|jiù}{付|fù}{好|hǎo}{钱|qián}{了|le}。", "v": "Trả bằng điện thoại rất tiện: bạn chỉ cần quét mã QR, vài giây là trả xong tiền."},
+   {"t": "{连|lián}{市场|shìchǎng}{里|lǐ}{卖|mài}{菜|cài}{的|de}{阿姨|āyí}{也|yě}{用|yòng}{二维码|èrwéimǎ}{收|shōu}{钱|qián}。", "v": "Ngay cả cô bán rau ngoài chợ cũng nhận tiền bằng mã QR."},
+   {"t": "{很|hěn}{多|duō}{外国|wàiguó}{人|rén}{刚|gāng}{到|dào}{中国|Zhōngguó}{的|de}{时候|shíhou}{不|bù}{习惯|xíguàn}，{但是|dànshì}{用|yòng}{过|guo}{以后|yǐhòu}，{有|yǒu}{人|rén}{说|shuō}：“{太|tài}{方便|fāngbiàn}{了|le}，{我|wǒ}{再|zài}{也|yě}{不|bù}{想|xiǎng}{用|yòng}{现金|xiànjīn}{了|le}！”", "v": "Nhiều người nước ngoài mới tới Trung Quốc thì chưa quen, nhưng dùng rồi, có người nói: \"Tiện quá, tôi không muốn dùng tiền mặt nữa!\""}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "现金", "doc": "xiànjīn", "nghia": "tiền mặt"},
+  {"chu": "支付", "doc": "zhīfù", "nghia": "thanh toán"},
+  {"chu": "微信", "doc": "Wēixìn", "nghia": "WeChat (ứng dụng nhắn tin, thanh toán)"},
+  {"chu": "支付宝", "doc": "Zhīfùbǎo", "nghia": "Alipay (ứng dụng thanh toán)"},
+  {"chu": "扫", "doc": "sǎo", "nghia": "quét"},
+  {"chu": "二维码", "doc": "èrwéimǎ", "nghia": "mã QR"},
+  {"chu": "付钱", "doc": "fùqián", "nghia": "trả tiền"},
+  {"chu": "连……也……", "doc": "liányě", "nghia": "ngay cả… cũng…"},
+  {"chu": "习惯", "doc": "xíguàn", "nghia": "quen; thói quen"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Trả tiền bằng điện thoại thì phải làm gì?", "options": ["Gọi điện cho ngân hàng", "Đổi tiền mặt trước", "Quét mã QR", "Đưa thẻ cho người bán"], "correctIndex": 2, "explanation": "你只要扫一下二维码: 扫 là quét, 二维码 là mã QR."},
+  {"id": "q2", "kind": "mc", "prompt": "Vì sao bài nhắc tới cô bán rau ngoài chợ?", "options": ["Để cho thấy cách trả này phổ biến tới cả nơi nhỏ", "Để nói rau ở chợ rất rẻ", "Để nói cô ấy không biết dùng điện thoại", "Để khuyên người đọc đi chợ nhiều hơn mỗi tuần"], "correctIndex": 0, "explanation": "连……也…… (ngay cả… cũng…) đưa ra một ví dụ ít ai ngờ, để nhấn rằng việc đó rất phổ biến."},
+  {"id": "q3", "kind": "mc", "prompt": "几秒钟就付好钱了: chữ 就 ở đây nhấn điều gì?", "options": ["Trả tiền rất khó", "Trả tiền muộn", "Trả thiếu tiền", "Trả tiền rất nhanh"], "correctIndex": 3, "explanation": "Thời gian ngắn + 就 cho thấy việc xong nhanh, sớm."},
+  {"id": "q4", "kind": "mc", "prompt": "Ban đầu nhiều người nước ngoài cảm thấy thế nào?", "options": ["Rất thích ngay", "Chưa quen", "Sợ mất điện thoại", "Thấy quá đắt"], "correctIndex": 1, "explanation": "刚到中国的时候不习惯: 刚 là vừa mới, 不习惯 là chưa quen."},
+  {"id": "q5", "kind": "mc", "prompt": "Theo bài, câu nào đúng?", "options": ["Mọi người Trung Quốc đều không dùng tiền mặt", "Đi xe thì phải trả bằng tiền mặt", "Nhiều người ra ngoài không mang tiền mặt", "Người nước ngoài không được dùng WeChat"], "correctIndex": 2, "explanation": "很多人 là nhiều người, không phải tất cả. Đây là chỗ câu \"mọi người đều\" sai."}
+ ]
+}

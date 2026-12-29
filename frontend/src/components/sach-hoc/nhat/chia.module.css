@@ -77,7 +77,8 @@
 .resRow { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 6px 14px; border-top: 1px solid var(--lh-line); }
 .resLbl { font-size: 13px; font-weight: 600; color: var(--lh-ink-2); }
 .resForm { font-size: 18px; line-height: 1.8; min-width: 0; }
-.resRo { font-family: var(--font-jetbrains-mono), ui-monospace, monospace; font-size: 12px; color: #0d9488; }
+.resRo { font-family: var(--font-jetbrains-mono), ui-monospace, monospace; font-size: 13px; color: var(--mau-ro, #0b655d); }
+:global(html.theme-dark) .resRo { color: var(--mau-ro, #5eead4); }
 .resUse { font-size: 12px; color: var(--lh-ink-3); }
 .speak { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--lh-line); background: var(--lh-surface); color: var(--lh-ink-2); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .speak:hover { color: var(--lh-accent); border-color: var(--lh-accent); }

@@ -1,0 +1,46 @@
+{
+ "id": "zh-n4-yang-gou",
+ "nn": "zh",
+ "cap": "HSK4",
+ "tua": "要不要养狗？",
+ "tuaViet": "Có nên nuôi chó không?",
+ "gioiThieu": "Con gái rất muốn nuôi chó. Hai vợ chồng nghĩ ra một cách để thử con.",
+ "nguoi": [
+  {"ma": "A", "ten": "{林静|Lín Jìng}", "giong": "zh-nu"},
+  {"ma": "B", "ten": "{陈浩|Chén Hào}", "giong": "zh-nam"}
+ ],
+ "dong": [
+  {"ai": "A", "t": "{陈浩|Chén Hào}，{我|wǒ}{同事|tóngshì}{家|jiā}{有|yǒu}{四|sì}{只|zhī}{小狗|xiǎogǒu}，{问|wèn}{我们|wǒmen}{想|xiǎng}{不|bù}{想|xiǎng}{养|yǎng}{一|yì}{只|zhī}。", "v": "Trần Hạo, nhà đồng nghiệp em có bốn con cún, hỏi mình có muốn nuôi một con không."},
+  {"ai": "B", "t": "{小狗|xiǎogǒu}{是|shì}{很|hěn}{可爱|kě'ài}，{可是|kěshì}{养|yǎng}{狗|gǒu}{不|bú}{是|shì}{一|yí}{件|jiàn}{简单|jiǎndān}{的|de}{事|shì}。", "v": "Cún thì dễ thương thật, nhưng nuôi chó đâu phải chuyện đơn giản."},
+  {"ai": "A", "t": "{我|wǒ}{知道|zhīdào}。{不过|búguò}{女儿|nǚ'ér}{一直|yìzhí}{想|xiǎng}{要|yào}{一|yì}{只|zhī}，{而且|érqiě}{这样|zhèyàng}{能|néng}{让|ràng}{她|tā}{学会|xuéhuì}{负责任|fùzérèn}。", "v": "Em biết. Nhưng con gái mình vẫn luôn muốn có một con, mà như thế cũng giúp con học cách có trách nhiệm."},
+  {"ai": "B", "t": "{她|tā}{连|lián}{自己|zìjǐ}{的|de}{房间|fángjiān}{都|dōu}{懒得|lǎnde}{收拾|shōushi}，{最后|zuìhòu}{照顾|zhàogu}{狗|gǒu}{的|de}{肯定|kěndìng}{是|shì}{我们|wǒmen}。", "v": "Phòng của mình nó còn lười dọn, cuối cùng người chăm chó thế nào cũng là vợ chồng mình."},
+  {"ai": "A", "t": "{你|nǐ}{说|shuō}{得|de}{有|yǒu}{道理|dàoli}。{那|nà}{我们|wǒmen}{直接|zhíjiē}{拒绝|jùjué}{她|tā}{吗|ma}？", "v": "Anh nói có lý. Vậy mình từ chối con luôn à?"},
+  {"ai": "B", "t": "{不|bú}{用|yòng}{拒绝|jùjué}，{先|xiān}{让|ràng}{她|tā}{试|shì}{一|yí}{个|gè}{月|yuè}。", "v": "Không cần từ chối, cứ cho con thử một tháng đã."},
+  {"ai": "A", "t": "{狗|gǒu}{还|hái}{没|méi}{来|lái}，{怎么|zěnme}{试|shì}？", "v": "Chó còn chưa về thì thử kiểu gì?"},
+  {"ai": "B", "t": "{从|cóng}{明天|míngtiān}{开始|kāishǐ}，{她|tā}{每天|měitiān}{早上|zǎoshang}{六|liù}{点|diǎn}{半|bàn}{起床|qǐchuáng}，{下|xià}{楼|lóu}{走|zǒu}{二十|èrshí}{分钟|fēnzhōng}，{就|jiù}{像|xiàng}{真的|zhēnde}{带|dài}{狗|gǒu}{散步|sànbù}{一样|yíyàng}。", "v": "Từ mai, sáng nào con cũng dậy lúc sáu rưỡi, xuống nhà đi bộ hai mươi phút, y như đang dắt chó đi dạo thật."},
+  {"ai": "A", "t": "{这个|zhège}{主意|zhǔyi}{真|zhēn}{有意思|yǒuyìsi}！{如果|rúguǒ}{她|tā}{能|néng}{坚持|jiānchí}{下来|xiàlai}{呢|ne}？", "v": "Ý này hay thật! Nếu con kiên trì được thì sao?"},
+  {"ai": "B", "t": "{那|nà}{就|jiù}{说明|shuōmíng}{她|tā}{真的|zhēnde}{准备|zhǔnbèi}{好|hǎo}{了|le}，{我|wǒ}{亲自|qīnzì}{去|qù}{接|jiē}{小狗|xiǎogǒu}。", "v": "Thì chứng tỏ con sẵn sàng thật rồi, đích thân anh đi đón cún."},
+  {"ai": "A", "t": "{要是|yàoshi}{坚持|jiānchí}{不|bú}{下来|xiàlai}{呢|ne}？", "v": "Còn nếu không kiên trì được?"},
+  {"ai": "B", "t": "{那|nà}{她|tā}{也|yě}{会|huì}{明白|míngbai}，{喜欢|xǐhuan}{和|hé}{照顾|zhàogu}{是|shì}{两|liǎng}{回|huí}{事|shì}。", "v": "Thì con cũng sẽ hiểu, thích và chăm sóc là hai chuyện khác nhau."},
+  {"ai": "A", "t": "{好|hǎo}，{我|wǒ}{明天|míngtiān}{先|xiān}{问问|wènwen}{同事|tóngshì}，{小狗|xiǎogǒu}{能|néng}{不|bù}{能|néng}{等|děng}{一|yí}{个|gè}{月|yuè}。", "v": "Được, mai em hỏi đồng nghiệp trước xem cún có chờ được một tháng không."}
+ ],
+ "tuVung": [
+  {"chu": "养", "doc": "yǎng", "nghia": "nuôi"},
+  {"chu": "可爱", "doc": "kě'ài", "nghia": "đáng yêu"},
+  {"chu": "负责任", "doc": "fùzérèn", "nghia": "có trách nhiệm"},
+  {"chu": "懒得", "doc": "lǎnde", "nghia": "lười, ngại làm"},
+  {"chu": "收拾", "doc": "shōushi", "nghia": "dọn dẹp"},
+  {"chu": "道理", "doc": "dàoli", "nghia": "lý lẽ"},
+  {"chu": "拒绝", "doc": "jùjué", "nghia": "từ chối"},
+  {"chu": "散步", "doc": "sànbù", "nghia": "đi dạo"},
+  {"chu": "主意", "doc": "zhǔyi", "nghia": "ý tưởng"},
+  {"chu": "坚持", "doc": "jiānchí", "nghia": "kiên trì"},
+  {"chu": "亲自", "doc": "qīnzì", "nghia": "đích thân"}
+ ],
+ "cauHoi": [
+  {"question": "{女儿|nǚ'ér}{平时|píngshí}{怎么样|zěnmeyàng}？", "options": ["{不|bú}{爱|ài}{收拾|shōushi}{房间|fángjiān}", "{喜欢|xǐhuan}{和|hé}{狗|gǒu}{散步|sànbù}", "{常常|chángcháng}{帮|bāng}{父母|fùmǔ}{做|zuò}{饭|fàn}", "{每天|měitiān}{很|hěn}{早|zǎo}{就|jiù}{起床|qǐchuáng}"], "answer": "不爱收拾房间", "correctIndex": 0, "explanation": "她连自己的房间都懒得收拾: 连……都 nhấn mạnh tới việc nhỏ nhất cũng không làm."},
+  {"question": "{陈浩|Chén Hào}{让|ràng}{女儿|nǚ'ér}{先|xiān}{做|zuò}{什么|shénme}？", "options": ["{每天|měitiān}{早起|zǎoqǐ}{去|qù}{楼下|lóuxià}{走路|zǒulù}", "{每天|měitiān}{收拾|shōushi}{自己|zìjǐ}{的|de}{房间|fángjiān}", "{给|gěi}{小狗|xiǎogǒu}{准备|zhǔnbèi}{住|zhù}{的|de}{地方|dìfang}", "{去|qù}{同事|tóngshì}{家|jiā}{照顾|zhàogu}{小狗|xiǎogǒu}"], "answer": "每天早起去楼下走路", "correctIndex": 0, "explanation": "每天早上六点半起床，下楼走二十分钟: tập như đang dắt chó đi dạo."},
+  {"question": "{陈浩|Chén Hào}{为什么|wèishénme}{这样|zhèyàng}{做|zuò}？", "options": ["{想|xiǎng}{让|ràng}{女儿|nǚ'ér}{的|de}{身体|shēntǐ}{变|biàn}{得|de}{更|gèng}{健康|jiànkāng}", "{想|xiǎng}{自己|zìjǐ}{多|duō}{睡|shuì}{一会儿|yíhuìr}", "{想|xiǎng}{让|ràng}{女儿|nǚ'ér}{忘|wàng}{了|le}{这|zhè}{件|jiàn}{事|shì}", "{想|xiǎng}{看看|kànkan}{女儿|nǚ'ér}{能|néng}{不|bù}{能|néng}{坚持|jiānchí}"], "answer": "想看看女儿能不能坚持", "correctIndex": 3, "explanation": "Anh ấy nói kiên trì được thì 说明她真的准备好了 (chứng tỏ con đã sẵn sàng)."},
+  {"question": "{林静|Lín Jìng}{明天|míngtiān}{要|yào}{做|zuò}{什么|shénme}？", "options": ["{去|qù}{同事|tóngshì}{家|jiā}{接|jiē}{小狗|xiǎogǒu}", "{带|dài}{女儿|nǚ'ér}{去|qù}{看|kàn}{小狗|xiǎogǒu}", "{问|wèn}{同事|tóngshì}{能|néng}{不|bù}{能|néng}{等|děng}{一|yí}{个|gè}{月|yuè}", "{告诉|gàosu}{同事|tóngshì}{他们|tāmen}{不|bù}{想|xiǎng}{养|yǎng}{狗|gǒu}{了|le}"], "answer": "问同事能不能等一个月", "correctIndex": 2, "explanation": "我明天先问问同事，小狗能不能等一个月: hỏi đồng nghiệp trước xem cún có chờ được một tháng không."}
+ ]
+}

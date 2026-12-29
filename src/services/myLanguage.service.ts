@@ -170,6 +170,10 @@ async function tienDoTheoTieng(userId: number) {
   return new Map(rows.map((r) => [r.languageId, r]));
 }
 
+/** Mẫu số của "đã học" ở sảnh: đủ đúng những loại mục mà `tienDoTheoTieng` đếm, kể cả bài đọc, nếu không người đọc hết bài sẽ vượt tổng. */
+export const tongMucTienDo = (c: Record<'words' | 'grammar' | 'alphabet' | 'listening' | 'conversation' | 'reading' | 'qna', number>): number =>
+  c.words + c.grammar + c.alphabet + c.listening + c.conversation + c.reading + c.qna;
+
 /** Landing: active languages with content counts + (optional) per-user progress summary. */
 export async function getLanguages(userId?: number) {
   // GLOBAL content counts are cached (120s) — same for everyone. Falls
@@ -185,8 +189,7 @@ export async function getLanguages(userId?: number) {
 
   return globalLangs.map((lang) => {
     const c = lang.counts;
-    // `total` intentionally excludes `reading` (preserves original formula).
-    const total = c.words + c.grammar + c.alphabet + c.listening + c.conversation + c.qna;
+    const total = tongMucTienDo(c);
     const { learned, mastered, due } = theoTieng.get(lang.id) ?? { learned: 0, mastered: 0, due: 0 };
     return { ...lang, progress: { learned, mastered, due, total } };
   });
@@ -195,7 +198,7 @@ export async function getLanguages(userId?: number) {
 /** One language with per-section counts. */
 export async function getLanguageOverview(code: string) {
   const lang = await getLanguageOrThrow(code);
-  const [alphabet, vocab, grammar, listening, conversation, reading, qna] = await Promise.all([
+  const [alphabet, vocab, grammar, listening, conversation, reading, qna, hanzi] = await Promise.all([
     prisma.langAlphabetItem.count({ where: { group: { languageId: lang.id } } }),
     prisma.langVocabWord.count({ where: { category: { languageId: lang.id } } }),
     prisma.langGrammarPoint.count({ where: { languageId: lang.id } }),
@@ -203,8 +206,9 @@ export async function getLanguageOverview(code: string) {
     prisma.langConversationItem.count({ where: { languageId: lang.id } }),
     prisma.langReadingArticle.count({ where: { languageId: lang.id } }),
     prisma.langQnaItem.count({ where: { languageId: lang.id } }),
+    prisma.langHanziChar.count({ where: { languageId: lang.id } }),
   ]);
-  return { ...lang, counts: { alphabet, vocab, grammar, listening, conversation, reading, qna } };
+  return { ...lang, counts: { alphabet, vocab, grammar, listening, conversation, reading, qna, hanzi } };
 }
 
 export async function getAlphabet(code: string) {
@@ -455,9 +459,11 @@ export async function recordProgress(
 
   // Plain status toggle (no SRS rating)
   if (body.quality === undefined || body.quality === null) {
-    const status = String(body.status ?? 'LEARNING').toUpperCase() as LangLearnStatus;
+    let status = String(body.status ?? 'LEARNING').toUpperCase() as LangLearnStatus;
     const allowed: LangLearnStatus[] = ['NEW', 'LEARNING', 'REVIEWING', 'MASTERED'];
     if (!allowed.includes(status)) throw new BadRequestError('status không hợp lệ');
+    // Bài đọc đã đạt mà nộp lại kém hơn (máy khác không biết điểm cũ) thì vẫn giữ là đã đạt.
+    if (itemType === 'READING' && existing?.status === 'MASTERED') status = 'MASTERED';
     return prisma.langUserProgress.upsert({
       where: { userId_itemType_itemId: { userId, itemType, itemId } },
       create: { userId, itemType, itemId, status, lastReviewedAt: new Date() },

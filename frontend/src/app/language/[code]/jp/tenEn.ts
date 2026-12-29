@@ -27,11 +27,11 @@ const TEN: Record<string, string> = {
 };
 
 export const JP_EN: KhoaEn = {
-  title: 'JP · Japanese from zero to N1',
+  title: 'JP · Japanese from zero, N5',
   giaSu: 'Japanese tutor',
   ngay: (d) => BAI[d.n - 1],
   bai: (l) => {
-    if (l.id === 'bat-dau') return { title: 'Start here: the path from zero to N1', goal: 'See what the course teaches, the path from N5 to N1, and how to study each day so you can speak, not only read.' };
+    if (l.id === 'bat-dau') return { title: 'Start here: what to study, in what order', goal: 'See what the course teaches, the path from N5 to N1, and how to study each day so you can speak, not only read.' };
     // Bài chưa soạn mang tên của cả buổi.
     const t = TEN[l.id] ?? BAI[Number(/^b(\d+)-1$/.exec(l.id)?.[1] ?? -1)];
     return t ? { title: t } : undefined;

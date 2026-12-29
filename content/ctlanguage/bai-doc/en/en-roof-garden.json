@@ -1,0 +1,66 @@
+{
+ "id": "en-roof-garden",
+ "nn": "en",
+ "cap": "B2",
+ "tua": "The Garden on the Roof",
+ "tuaViet": "Khu vườn trên sân thượng",
+ "gioiThieu": "Cư dân một chung cư cùng trồng rau trên mái. Rau lớn, tranh cãi cũng lớn theo.",
+ "chuDe": "Cộng đồng",
+ "doan": [
+  [
+   {"t": "The roof of our building used to be a place for broken chairs and water tanks.", "v": "Sân thượng toà nhà tôi từng là chỗ để ghế gãy và bồn nước."},
+   {"t": "Then Mrs. Sáu from the fourth floor carried up a dozen foam boxes, filled them with soil, and planted herbs.", "v": "Rồi bà Sáu ở tầng bốn khuân lên một tá thùng xốp, đổ đất vào và trồng rau thơm."},
+   {"t": "By spring, eleven families had joined her, and people who had shared a lift for years finally learned each other's names.", "v": "Tới mùa xuân, mười một gia đình đã tham gia, và những người đi chung thang máy bao năm rốt cuộc mới biết tên nhau."}
+  ],
+  [
+   {"t": "It was never a farm, and nobody pretended that it was.", "v": "Nó chưa bao giờ là một nông trại, và cũng chẳng ai làm như thể nó là vậy."},
+   {"t": "A week of careful watering might produce a single bowl of salad.", "v": "Cả tuần tưới tắm cẩn thận có khi chỉ được một bát rau trộn."},
+   {"t": "But people began to stay up there after work, comparing notes on snails, and an old man who had hardly spoken since his wife's death turned out to know everything about chillies.", "v": "Nhưng mọi người bắt đầu nán lại trên đó sau giờ làm, trao đổi kinh nghiệm trị ốc sên, và một ông cụ gần như không nói năng gì từ ngày vợ mất hoá ra biết đủ mọi điều về ớt."}
+  ],
+  [
+   {"t": "The trouble began with the tomatoes.", "v": "Rắc rối bắt đầu từ mấy quả cà chua."},
+   {"t": "Somebody was picking them before they were ripe, and nobody would admit to it.", "v": "Có ai đó hái khi chúng chưa chín, và không ai chịu nhận."},
+   {"t": "A camera was suggested, then a lock, then a list of rules so long that it needed its own noticeboard.", "v": "Người ta đề nghị lắp camera, rồi khoá cửa, rồi một bản nội quy dài tới mức cần riêng một bảng thông báo."},
+   {"t": "For a few weeks the garden produced more arguments than vegetables.", "v": "Suốt mấy tuần, khu vườn cho ra nhiều cãi vã hơn rau."}
+  ],
+  [
+   {"t": "At the next meeting, a boy of about nine put up his hand and said that he was the thief.", "v": "Ở buổi họp tiếp theo, một cậu bé chừng chín tuổi giơ tay nói mình là thủ phạm."},
+   {"t": "He had been feeding the green tomatoes to his rabbit, which, he explained, was on a diet.", "v": "Cậu đã lấy cà chua xanh cho thỏ ăn, vì theo lời cậu, chú thỏ đang ăn kiêng."},
+   {"t": "There was a silence, and then the whole room burst out laughing, including the man who had wanted the camera.", "v": "Cả phòng im lặng, rồi phá lên cười, kể cả người đàn ông từng đòi lắp camera."}
+  ],
+  [
+   {"t": "Nobody ever voted on the long list of rules.", "v": "Bản nội quy dài ấy không bao giờ được đem ra biểu quyết."},
+   {"t": "Instead, Mrs. Sáu painted one box bright red and announced that anyone could take whatever grew in it, no questions asked.", "v": "Thay vào đó, bà Sáu sơn một thùng màu đỏ tươi và tuyên bố ai cũng được lấy thứ mọc trong đó, không ai hỏi gì."},
+   {"t": "The other boxes have hardly been touched since.", "v": "Từ đó, những thùng khác hầu như không bị ai đụng tới."}
+  ],
+  [
+   {"t": "I have thought about that red box a good deal.", "v": "Tôi nghĩ nhiều về cái thùng đỏ ấy."},
+   {"t": "We had assumed that the problem was dishonesty, so every solution we came up with was a kind of fence.", "v": "Chúng tôi cứ cho rằng vấn đề là sự gian dối, nên giải pháp nào nghĩ ra cũng là một kiểu hàng rào."},
+   {"t": "She assumed that people sometimes want a tomato and are too embarrassed to ask.", "v": "Còn bà cho rằng đôi khi người ta muốn một quả cà chua mà ngại không dám xin."},
+   {"t": "I can't prove that she was right, and one good summer is not much evidence.", "v": "Tôi không chứng minh được là bà đúng, và một mùa hè suôn sẻ thì chưa đủ làm bằng chứng."},
+   {"t": "Still, I know which building I would rather live in.", "v": "Dù vậy, tôi biết mình muốn sống trong toà nhà nào hơn."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "foam box", "nghia": "thùng xốp"},
+  {"chu": "herb", "nghia": "rau thơm"},
+  {"chu": "ripe", "nghia": "chín"},
+  {"chu": "admit to", "nghia": "thừa nhận"},
+  {"chu": "noticeboard", "nghia": "bảng thông báo"},
+  {"chu": "burst out laughing", "nghia": "phá lên cười"},
+  {"chu": "vote on", "nghia": "biểu quyết về"},
+  {"chu": "hardly", "nghia": "hầu như không"},
+  {"chu": "a good deal", "nghia": "rất nhiều"},
+  {"chu": "assume", "nghia": "cho là, mặc định rằng"},
+  {"chu": "come up with", "nghia": "nghĩ ra"},
+  {"chu": "fence", "nghia": "hàng rào"},
+  {"chu": "evidence", "nghia": "bằng chứng"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "What was one early effect of the garden?", "options": ["Neighbours got to know each other", "The building became more expensive", "The lift was used less often", "Families stopped buying food at the market"], "correctIndex": 0, "explanation": "\"people who had shared a lift for years finally learned each other's names\". Finally cho thấy trước đó họ chỉ đi chung thang máy chứ không quen nhau."},
+  {"id": "q2", "kind": "mc", "prompt": "What does \"the garden produced more arguments than vegetables\" suggest?", "options": ["The vegetables died because of bad weather", "The families measured and wrote down everything they grew", "The dispute had become bigger than the gardening itself", "The rules helped people to work together"], "correctIndex": 2, "explanation": "Câu nói hóm hỉnh: người ta dành sức cãi nhau nhiều hơn trồng rau. Rau không hề được nói là bị chết."},
+  {"id": "q3", "kind": "mc", "prompt": "Why did the atmosphere at the meeting change?", "options": ["The man who wanted the camera got up and left the room", "The boy promised never to do it again", "Mrs. Sáu showed everyone the red box", "The real cause turned out to be innocent and funny"], "correctIndex": 3, "explanation": "Cậu bé lấy cà chua xanh cho chú thỏ \"on a diet\". Mọi người nghĩ tới kẻ trộm, hoá ra chuyện trẻ con, nên cả phòng cười."},
+  {"id": "q4", "kind": "mc", "prompt": "How did Mrs. Sáu's solution differ from the others?", "options": ["It was more expensive to set up", "It gave people permission instead of trying to stop them", "It depended on a camera and a lock", "It was discussed and then agreed by a vote of all the families"], "correctIndex": 1, "explanation": "Các giải pháp kia là \"a kind of fence\", tức ngăn lại. Thùng đỏ thì cho phép lấy, \"no questions asked\"."},
+  {"id": "q5", "kind": "mc", "prompt": "How certain is the writer that Mrs. Sáu was right?", "options": ["Completely certain, because the boxes were never touched", "Not at all; the writer thinks she was lucky", "Not fully certain, but the writer prefers her way of seeing people", "The writer refuses to give any opinion"], "correctIndex": 2, "explanation": "\"I can't prove that she was right… Still, I know which building I would rather live in\": thừa nhận thiếu bằng chứng, nhưng vẫn nghiêng về cách nhìn của bà."}
+ ]
+}

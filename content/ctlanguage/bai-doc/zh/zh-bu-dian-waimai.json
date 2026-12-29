@@ -1,0 +1,55 @@
+{
+ "id": "zh-bu-dian-waimai",
+ "nn": "zh",
+ "cap": "HSK4",
+ "tua": "不点外卖的一个月",
+ "tuaViet": "Một tháng không gọi đồ ăn",
+ "gioiThieu": "Tiết kiệm được tiền, nhưng có phải cái gì cũng tốt hơn? Một thử nghiệm nhỏ của người mới đi làm.",
+ "chuDe": "Lối sống",
+ "doan": [
+  [
+   {"t": "{上|shàng}{个|gè}{月|yuè}，{我|wǒ}{给|gěi}{自己|zìjǐ}{定|dìng}{了|le}{一个|yíge}{计划|jìhuà}：{一个|yíge}{月|yuè}{不|bù}{点|diǎn}{外卖|wàimài}。", "v": "Tháng trước, tôi đặt cho mình một kế hoạch: một tháng không gọi đồ ăn về."},
+   {"t": "{原因|yuányīn}{很|hěn}{简单|jiǎndān}，{我|wǒ}{发现|fāxiàn}{自己|zìjǐ}{每个|měige}{月|yuè}{花|huā}{在|zài}{外卖|wàimài}{上|shàng}{的|de}{钱|qián}，{差不多|chàbuduō}{是|shì}{房租|fángzū}{的|de}{一半|yíbàn}。", "v": "Lý do rất đơn giản, tôi phát hiện tiền gọi đồ ăn mỗi tháng gần bằng nửa tiền thuê nhà."}
+  ],
+  [
+   {"t": "{第一|dìyī}{个|gè}{星期|xīngqī}{最|zuì}{难|nán}。", "v": "Tuần đầu tiên khó nhất."},
+   {"t": "{下班|xiàbān}{回到|huídào}{家|jiā}{已经|yǐjīng}{七|qī}{点|diǎn}{半|bàn}{了|le}，{还要|háiyào}{买菜|mǎicài}、{洗菜|xǐcài}、{做饭|zuòfàn}，{吃完|chīwán}{都|dōu}{快|kuài}{九|jiǔ}{点|diǎn}{了|le}。", "v": "Tan làm về tới nhà đã bảy rưỡi, còn phải đi chợ, rửa rau, nấu nướng, ăn xong cũng gần chín giờ."},
+   {"t": "{有|yǒu}{一|yì}{天|tiān}{我|wǒ}{太|tài}{累|lèi}{了|le}，{只|zhǐ}{吃|chī}{了|le}{一|yì}{包|bāo}{饼干|bǐnggān}。", "v": "Có hôm mệt quá, tôi chỉ ăn một gói bánh quy."},
+   {"t": "{后来|hòulái}{我|wǒ}{改变|gǎibiàn}{了|le}{方法|fāngfǎ}：{星期天|xīngqītiān}{把|bǎ}{几|jǐ}{天|tiān}{的|de}{菜|cài}{都|dōu}{准备|zhǔnbèi}{好|hǎo}，{平时|píngshí}{十五|shíwǔ}{分钟|fēnzhōng}{就|jiù}{能|néng}{做|zuò}{好|hǎo}{一|yí}{顿|dùn}{饭|fàn}。", "v": "Về sau tôi đổi cách: Chủ nhật chuẩn bị sẵn thức ăn cho mấy ngày, ngày thường mười lăm phút là nấu xong một bữa."}
+  ],
+  [
+   {"t": "{一个|yíge}{月|yuè}{以后|yǐhòu}，{我|wǒ}{算|suàn}{了|le}{一下|yíxià}，{省|shěng}{了|le}{一千|yìqiān}{多|duō}{块|kuài}{钱|qián}，{厨房|chúfáng}{里|lǐ}{的|de}{塑料|sùliào}{盒子|hézi}{也|yě}{少|shǎo}{了|le}{很|hěn}{多|duō}。", "v": "Sau một tháng, tôi tính lại, tiết kiệm được hơn một nghìn tệ, hộp nhựa trong bếp cũng ít đi nhiều."},
+   {"t": "{不过|búguò}，{我|wǒ}{也|yě}{发现|fāxiàn}{了|le}{一些|yìxiē}{以前|yǐqián}{没|méi}{想到|xiǎngdào}{的|de}{问题|wèntí}。", "v": "Tuy vậy, tôi cũng nhận ra vài vấn đề trước đây chưa nghĩ tới."},
+   {"t": "{比如|bǐrú}，{我|wǒ}{星期天|xīngqītiān}{几乎|jīhū}{没有|méiyǒu}{时间|shíjiān}{见|jiàn}{朋友|péngyou}；{菜|cài}{买|mǎi}{多|duō}{了|le}，{有时候|yǒushíhou}{还|hái}{会|huì}{坏|huài}。", "v": "Chẳng hạn, Chủ nhật tôi hầu như không còn thời gian gặp bạn; mua nhiều thức ăn quá, đôi khi còn bị hỏng."}
+  ],
+  [
+   {"t": "{所以|suǒyǐ}{这个|zhège}{月|yuè}{我|wǒ}{没有|méiyǒu}{继续|jìxù}“{完全|wánquán}{不|bù}{点|diǎn}”，{而是|érshì}{一个|yíge}{星期|xīngqī}{点|diǎn}{一次|yícì}。", "v": "Vì thế tháng này tôi không tiếp tục \"tuyệt đối không gọi\" nữa, mà một tuần gọi một lần."},
+   {"t": "{朋友|péngyou}{笑|xiào}{我|wǒ}：“{你|nǐ}{这|zhè}{不是|búshì}{放弃|fàngqì}{了|le}{吗|ma}？”", "v": "Bạn tôi cười: \"Thế chẳng phải cậu bỏ cuộc rồi à?\""},
+   {"t": "{我|wǒ}{不|bú}{这么|zhème}{看|kàn}。", "v": "Tôi không nghĩ vậy."},
+   {"t": "{那|nà}{一个|yíge}{月|yuè}{让|ràng}{我|wǒ}{知道|zhīdào}{了|le}，{什么|shénme}{时候|shíhou}{是|shì}{真的|zhēnde}{需要|xūyào}{外卖|wàimài}，{什么|shénme}{时候|shíhou}{只是|zhǐshì}{懒|lǎn}。", "v": "Một tháng đó cho tôi biết lúc nào mình thật sự cần gọi đồ ăn, lúc nào chỉ là lười."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "外卖", "doc": "wàimài", "nghia": "đồ ăn gọi về"},
+  {"chu": "计划", "doc": "jìhuà", "nghia": "kế hoạch"},
+  {"chu": "原因", "doc": "yuányīn", "nghia": "nguyên nhân"},
+  {"chu": "房租", "doc": "fángzū", "nghia": "tiền thuê nhà"},
+  {"chu": "改变", "doc": "gǎibiàn", "nghia": "thay đổi"},
+  {"chu": "顿", "doc": "dùn", "nghia": "(lượng từ) bữa"},
+  {"chu": "算", "doc": "suàn", "nghia": "tính toán"},
+  {"chu": "省", "doc": "shěng", "nghia": "tiết kiệm"},
+  {"chu": "塑料", "doc": "sùliào", "nghia": "nhựa"},
+  {"chu": "坏", "doc": "huài", "nghia": "hỏng"},
+  {"chu": "继续", "doc": "jìxù", "nghia": "tiếp tục"},
+  {"chu": "而是", "doc": "érshì", "nghia": "mà là (不是……而是……)"},
+  {"chu": "放弃", "doc": "fàngqì", "nghia": "từ bỏ"},
+  {"chu": "懒", "doc": "lǎn", "nghia": "lười"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "“{我|wǒ}”{为什么|wèishénme}{要|yào}{做|zuò}{这个|zhège}{计划|jìhuà}？", "options": ["{医生|yīshēng}{让|ràng}“{我|wǒ}”{少|shǎo}{吃|chī}{外卖|wàimài}", "{想|xiǎng}{跟|gēn}{朋友|péngyou}{学|xué}{做饭|zuòfàn}", "{家|jiā}{附近|fùjìn}{没有|méiyǒu}{饭馆|fànguǎn}", "{外卖|wàimài}{花|huā}{的|de}{钱|qián}{太|tài}{多|duō}"], "correctIndex": 3, "explanation": "花在外卖上的钱，差不多是房租的一半: tiền đồ ăn gần bằng nửa tiền nhà."},
+  {"id": "q2", "kind": "mc", "prompt": "{后来|hòulái}“{我|wǒ}”{用|yòng}{什么|shénme}{方法|fāngfǎ}{解决|jiějué}{了|le}{时间|shíjiān}{的|de}{问题|wèntí}？", "options": ["{每天|měitiān}{早|zǎo}{一点儿|yìdiǎnr}{下班|xiàbān}", "{星期天|xīngqītiān}{把|bǎ}{菜|cài}{提前|tíqián}{准备|zhǔnbèi}{好|hǎo}", "{只|zhǐ}{吃|chī}{饼干|bǐnggān}", "{请|qǐng}{朋友|péngyou}{晚上|wǎnshang}{过来|guòlai}{帮忙|bāngmáng}{做饭|zuòfàn}"], "correctIndex": 1, "explanation": "星期天把几天的菜都准备好: chuẩn bị sẵn nên ngày thường nấu nhanh. 提前 là làm trước."},
+  {"id": "q3", "kind": "mc", "prompt": "{下面|xiàmiàn}{哪|nǎ}{一个|yíge}{是|shì}“{我|wǒ}”{没|méi}{想到|xiǎngdào}{的|de}{问题|wèntí}？", "options": ["{见|jiàn}{朋友|péngyou}{的|de}{时间|shíjiān}{少|shǎo}{了|le}", "{房租|fángzū}{变|biàn}{贵|guì}{了|le}", "{塑料|sùliào}{盒子|hézi}{多|duō}{了|le}", "{平时|píngshí}{做|zuò}{一|yí}{顿|dùn}{饭|fàn}{要|yào}{很|hěn}{久|jiǔ}"], "correctIndex": 0, "explanation": "我星期天几乎没有时间见朋友. Hộp nhựa thì ít đi, còn ngày thường chỉ mười lăm phút là xong."},
+  {"id": "q4", "kind": "mc", "prompt": "{朋友|péngyou}{为什么|wèishénme}{说|shuō}“{你|nǐ}{这|zhè}{不是|búshì}{放弃|fàngqì}{了|le}{吗|ma}”？", "options": ["{因为|yīnwèi}“{我|wǒ}”{决定|juédìng}{以后|yǐhòu}{不|bú}{去|qù}{上班|shàngbān}{了|le}", "{因为|yīnwèi}“{我|wǒ}”{把|bǎ}{菜|cài}{都|dōu}{扔|rēng}{了|le}", "{因为|yīnwèi}“{我|wǒ}”{又|yòu}{开始|kāishǐ}{点|diǎn}{外卖|wàimài}{了|le}", "{因为|yīnwèi}“{我|wǒ}”{不|bù}{想|xiǎng}{见|jiàn}{他|tā}"], "correctIndex": 2, "explanation": "Tháng này người viết gọi lại mỗi tuần một lần. 不是……吗 là câu hỏi ngược, ý là \"đúng là bỏ cuộc rồi còn gì\"."},
+  {"id": "q5", "kind": "mc", "prompt": "{对|duì}“{我|wǒ}”{来说|láishuō}，{这|zhè}{一个|yíge}{月|yuè}{最|zuì}{大|dà}{的|de}{收获|shōuhuò}{是|shì}{什么|shénme}？", "options": ["{学会|xuéhuì}{了|le}{做|zuò}{很|hěn}{多|duō}{菜|cài}", "{以后|yǐhòu}{再|zài}{也|yě}{不|bù}{点|diǎn}{外卖|wàimài}", "{证明|zhèngmíng}{外卖|wàimài}{对|duì}{身体|shēntǐ}{不|bù}{好|hǎo}", "{更|gèng}{清楚|qīngchu}{自己|zìjǐ}{什么|shénme}{时候|shíhou}{真的|zhēnde}{需要|xūyào}{外卖|wàimài}"], "correctIndex": 3, "explanation": "Câu cuối nêu ý chính: phân biệt lúc cần với lúc lười. Bài không nói gọi đồ ăn là xấu, cũng không hứa bỏ hẳn."}
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "id": "en-the-translators-silence",
+ "nn": "en",
+ "cap": "C2",
+ "tua": "What the Interpreter Left Out",
+ "tuaViet": "Điều người phiên dịch bỏ lại",
+ "gioiThieu": "Trong một cuộc đàm phán, người phiên dịch cố ý không dịch một câu. Đó là phản bội hay là trung thành?",
+ "chuDe": "Ngôn ngữ",
+ "doan": [
+  [
+   {"t": "There is a story my old teacher used to tell, always with the names removed, about a negotiation that nearly collapsed over a proverb.", "v": "Có một câu chuyện thầy cũ của tôi hay kể, lần nào cũng giấu tên người, về một cuộc đàm phán suýt đổ vỡ vì một câu tục ngữ."},
+   {"t": "The visiting chairman, irritated by a third day of delay, remarked that where he came from one did not buy a buffalo by admiring its shadow.", "v": "Vị chủ tịch bên khách, bực vì đã sang ngày trì hoãn thứ ba, nhận xét rằng ở quê ông người ta không mua trâu bằng cách ngắm cái bóng của nó."},
+   {"t": "My teacher, then a young interpreter, weighed the sentence, looked at the faces across the table, and said: \"The chairman suggests that we break for tea.\"", "v": "Thầy tôi, khi ấy là một phiên dịch trẻ, cân nhắc câu nói, nhìn những gương mặt bên kia bàn, rồi nói: \"Ngài chủ tịch đề nghị chúng ta nghỉ uống trà.\""}
+  ],
+  [
+   {"t": "Everyone who hears this laughs, and then, if they are honest, grows uneasy.", "v": "Ai nghe chuyện này cũng cười, rồi, nếu thành thật, thấy gờn gợn."},
+   {"t": "For the laughter takes it as given that he was right, and his being right depends wholly on our knowing how things turned out.", "v": "Bởi tiếng cười ấy mặc nhiên coi thầy đã đúng, mà cái đúng ấy hoàn toàn dựa vào việc ta biết mọi chuyện về sau ra sao."},
+   {"t": "The tea was drunk, tempers cooled, the contract was signed.", "v": "Trà đã uống, cơn nóng đã nguội, hợp đồng đã ký."},
+   {"t": "Had it been otherwise, we should be telling the same anecdote as a cautionary tale about a clerk who mistook himself for a statesman.", "v": "Giá mà khác đi, ta hẳn sẽ kể chính giai thoại ấy như một lời răn về một anh thư ký tưởng mình là chính khách."}
+  ],
+  [
+   {"t": "The profession has a ready answer to such cases, and the answer is no.", "v": "Giới phiên dịch có sẵn câu trả lời cho những trường hợp như thế, và câu trả lời là không."},
+   {"t": "An interpreter renders; he does not referee.", "v": "Phiên dịch thì chuyển lời, không làm trọng tài."},
+   {"t": "The rule is less pedantic than it sounds, since the party who is kept in ignorance has been wronged even when he has been spared.", "v": "Quy tắc ấy bớt câu nệ hơn người ta tưởng, vì bên bị giữ trong sự không biết vẫn là bên bị xử tệ, ngay cả khi đã được tránh cho một cú đau."},
+   {"t": "The men across the table believed that they were dealing with a patient guest.", "v": "Những người bên kia bàn tin rằng họ đang làm việc với một vị khách kiên nhẫn."},
+   {"t": "They made their concessions to a person who did not exist.", "v": "Họ đã nhượng bộ cho một con người không hề tồn tại."}
+  ],
+  [
+   {"t": "And yet the rule, too, conceals something.", "v": "Vậy nhưng, chính quy tắc ấy cũng che giấu một điều."},
+   {"t": "It imagines that beneath the words lies a meaning which can be lifted out intact and set down on the other side, like a parcel.", "v": "Nó hình dung dưới lớp chữ có một ý nghĩa có thể nhấc ra nguyên vẹn rồi đặt sang phía bên kia, như một gói hàng."},
+   {"t": "But what, exactly, had the chairman said?", "v": "Nhưng rốt cuộc vị chủ tịch đã nói gì?"},
+   {"t": "In his own village the proverb was a grumble, almost affectionate, the sort of thing one says to a brother-in-law.", "v": "Ở làng ông, câu tục ngữ ấy là một lời càu nhàu, gần như thân mật, kiểu người ta nói với anh rể."},
+   {"t": "Rendered faithfully, word for word, it would have landed as contempt.", "v": "Dịch trung thành từng chữ, nó sẽ rơi xuống thành sự khinh miệt."},
+   {"t": "To be exact about the buffalo was to be false about the man.", "v": "Chính xác về con trâu thì lại sai về con người."}
+  ],
+  [
+   {"t": "I do not offer this as an acquittal.", "v": "Tôi không đưa điều này ra như một lời tha bổng."},
+   {"t": "There was a third course open to him, dull and difficult, which was to translate the proverb and then to say what it was worth where it came from.", "v": "Thầy còn một lối thứ ba, tẻ nhạt và khó khăn, là dịch câu tục ngữ rồi nói rõ ở nơi nó sinh ra, nó nặng nhẹ chừng nào."},
+   {"t": "That he did not take it he put down, in later years, to vanity: the tea was so much more elegant.", "v": "Việc đã không chọn lối ấy, về sau thầy quy cho tính hiếu danh: chén trà thanh nhã hơn nhiều."},
+   {"t": "He would pause at this point, and we, his students, would wait for the moral.", "v": "Tới đây thầy thường ngừng lại, còn đám học trò chúng tôi thì đợi bài học."},
+   {"t": "It was years before I noticed that he never supplied one, and that the omission was, in all likelihood, deliberate.", "v": "Nhiều năm sau tôi mới để ý rằng thầy chưa từng đưa ra bài học nào, và sự bỏ sót ấy, rất có thể, là cố ý."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "collapse", "nghia": "sụp đổ, đổ vỡ"},
+  {"chu": "irritated", "nghia": "bực bội"},
+  {"chu": "weigh", "nghia": "cân nhắc"},
+  {"chu": "take it as given", "nghia": "mặc nhiên coi là đúng"},
+  {"chu": "anecdote", "nghia": "giai thoại"},
+  {"chu": "cautionary tale", "nghia": "câu chuyện răn dạy"},
+  {"chu": "render", "nghia": "chuyển dịch, thể hiện"},
+  {"chu": "referee", "nghia": "làm trọng tài"},
+  {"chu": "pedantic", "nghia": "câu nệ, nguyên tắc cứng nhắc"},
+  {"chu": "concession", "nghia": "sự nhượng bộ"},
+  {"chu": "intact", "nghia": "nguyên vẹn"},
+  {"chu": "grumble", "nghia": "lời càu nhàu"},
+  {"chu": "contempt", "nghia": "sự khinh miệt"},
+  {"chu": "acquittal", "nghia": "sự tha bổng"},
+  {"chu": "put down to", "nghia": "quy cho, cho là do"},
+  {"chu": "in all likelihood", "nghia": "rất có thể"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Why, according to the writer, do honest listeners grow \"uneasy\"?", "options": ["They suspect that the story never happened", "They see that they approve of the act only because it ended well", "They feel sorry for the chairman, who was insulted", "They realise that they would not have understood the proverb either"], "correctIndex": 1, "explanation": "\"his being right depends wholly on our knowing how things turned out\": nếu hợp đồng đổ vỡ thì cùng việc ấy thành lời răn. Sự đồng tình dựa vào kết quả, không vào bản thân hành động."},
+  {"id": "q2", "kind": "mc", "prompt": "In what sense had the men across the table \"been wronged\"?", "options": ["They were charged more than the goods were worth", "They were mocked in a language they did not know", "They were forced to accept a break that they neither wanted nor needed", "They made decisions based on a false picture of their guest"], "correctIndex": 3, "explanation": "\"They made their concessions to a person who did not exist\": họ nhượng bộ vì tin khách kiên nhẫn, điều do người phiên dịch dựng nên."},
+  {"id": "q3", "kind": "mc", "prompt": "What does the image of the \"parcel\" criticise?", "options": ["The belief that meaning can be moved between languages unchanged", "The habit of translating proverbs too slowly", "The practice of sending written contracts by post", "The idea that interpreters should be paid according to the number of words"], "correctIndex": 0, "explanation": "Quy tắc tưởng rằng ý nghĩa có thể \"be lifted out intact and set down on the other side\". Ví dụ con trâu cho thấy cùng chữ ấy sang chỗ khác thì đổi sức nặng."},
+  {"id": "q4", "kind": "mc", "prompt": "\"To be exact about the buffalo was to be false about the man.\" Which paraphrase is closest?", "options": ["The chairman knew very little about farming", "A literal version would have been grammatically wrong", "A word-for-word version would have misrepresented his attitude", "The interpreter had confused this proverb with another one he knew better"], "correctIndex": 2, "explanation": "Dịch đúng từng chữ thì nghe như khinh miệt, trong khi người nói chỉ càu nhàu gần như thân mật. Đúng chữ mà sai người."},
+  {"id": "q5", "kind": "mc", "prompt": "What does the ending suggest about the teacher's silence?", "options": ["He had forgotten how the story was supposed to end", "By leaving the moral out, he made his students judge for themselves", "He was ashamed to admit that he had been dismissed", "He believed that his students had already understood"], "correctIndex": 1, "explanation": "\"the omission was, in all likelihood, deliberate\": thầy lại \"bỏ sót\" một lần nữa, nhưng lần này để ngỏ cho người nghe tự phán xét. Chi tiết này soi lại chính tựa bài."}
+ ]
+}

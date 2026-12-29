@@ -1,0 +1,65 @@
+{
+ "id": "en-in-defence-of-boredom",
+ "nn": "en",
+ "cap": "C1",
+ "tua": "In Defence of Boredom",
+ "tuaViet": "Bênh vực sự buồn chán",
+ "gioiThieu": "Ta lấp mọi phút trống bằng màn hình. Khi sự buồn chán biến mất, ta mất theo điều gì?",
+ "chuDe": "Suy ngẫm",
+ "doan": [
+  [
+   {"t": "Last month my train stopped between two stations for fifty minutes, and my phone, with a sense of timing I can only describe as theatrical, died in the first five.", "v": "Tháng trước, chuyến tàu của tôi dừng giữa hai ga suốt năm mươi phút, còn điện thoại của tôi, với khả năng chọn thời điểm mà tôi chỉ có thể gọi là đầy kịch tính, tắt ngóm ngay trong năm phút đầu."},
+   {"t": "What followed was not the peaceful reflection that magazine articles promise.", "v": "Điều diễn ra sau đó không phải là sự chiêm nghiệm bình yên mà các bài tạp chí hứa hẹn."},
+   {"t": "It was closer to an itch.", "v": "Nó giống một cơn ngứa hơn."},
+   {"t": "I read the safety notice, then read it again in the second language, and eventually found myself counting the rivets on the door.", "v": "Tôi đọc bảng hướng dẫn an toàn, rồi đọc lại bằng thứ tiếng thứ hai, và cuối cùng thấy mình đang đếm đinh tán trên cánh cửa."}
+  ],
+  [
+   {"t": "I mention this because boredom has lately acquired a flattering reputation.", "v": "Tôi kể chuyện này vì dạo gần đây sự buồn chán bỗng được tiếng thơm."},
+   {"t": "We are told that it is the soil from which creativity grows, and that children deprived of it will be the poorer for it.", "v": "Người ta bảo nó là mảnh đất nuôi sáng tạo, và trẻ em không được biết tới nó sẽ thiệt thòi."},
+   {"t": "There may well be something in this, but the argument usually smuggles in a condition: boredom is acceptable provided it turns out to be productive.", "v": "Rất có thể điều đó có phần đúng, nhưng lập luận ấy thường lén kèm một điều kiện: buồn chán thì được thôi, miễn là rốt cuộc nó sinh lợi."},
+   {"t": "We have not so much rescued idleness as put it to work.", "v": "Ta đâu có cứu sự nhàn rỗi, ta chỉ bắt nó đi làm."}
+  ],
+  [
+   {"t": "The more interesting defence, it seems to me, is a humbler one.", "v": "Theo tôi, lời bênh vực thú vị hơn lại khiêm nhường hơn."},
+   {"t": "Boredom is information.", "v": "Buồn chán là một thông tin."},
+   {"t": "It tells us that what is in front of us has ceased to matter, or that we have stopped looking at it properly, and it leaves us to work out which.", "v": "Nó báo rằng thứ trước mặt không còn quan trọng nữa, hoặc rằng ta đã thôi nhìn nó cho đàng hoàng, và để ta tự tìm xem là điều nào."},
+   {"t": "A person who reaches for a screen at the first twinge never receives the message.", "v": "Ai vừa nhói lên một chút đã với lấy màn hình thì không bao giờ nhận được tin nhắn ấy."},
+   {"t": "He may spend years in a job, or a friendship, whose emptiness he has carefully arranged not to notice.", "v": "Người đó có thể ở nhiều năm trong một công việc, hay một tình bạn, mà sự trống rỗng của nó đã được chính mình khéo thu xếp để khỏi nhận ra."}
+  ],
+  [
+   {"t": "It would be dishonest, however, to praise boredom without asking who can afford it.", "v": "Tuy nhiên, sẽ là thiếu trung thực nếu ca ngợi sự buồn chán mà không hỏi ai có đủ điều kiện để buồn chán."},
+   {"t": "There is a world of difference between an idle afternoon one has chosen and the enforced emptiness of a waiting room, a night shift, or a life with too few prospects.", "v": "Có một trời một vực giữa một buổi chiều nhàn rỗi do mình chọn với sự trống trải bị áp đặt của phòng chờ, của ca đêm, hay của một cuộc đời quá ít triển vọng."},
+   {"t": "Those who recommend boredom most warmly tend to be those who can end it whenever they please.", "v": "Những người nhiệt tình khuyên ta buồn chán nhất thường là những người muốn dứt nó lúc nào cũng được."}
+  ],
+  [
+   {"t": "As for my fifty minutes on the train, I would love to report that they changed me.", "v": "Còn về năm mươi phút trên tàu của tôi, tôi rất muốn báo rằng chúng đã thay đổi tôi."},
+   {"t": "They did not.", "v": "Không hề."},
+   {"t": "But somewhere around the fortieth rivet I realised that I had been dreading the meeting I was travelling to, and had been dreading it for weeks.", "v": "Nhưng đâu đó quanh chiếc đinh tán thứ bốn mươi, tôi nhận ra mình đang sợ buổi họp sắp tới, và đã sợ nó nhiều tuần rồi."},
+   {"t": "My phone, had it survived, would have kept that from me.", "v": "Chiếc điện thoại, giá mà nó còn sống, hẳn đã giấu tôi điều ấy."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "theatrical", "nghia": "kịch tính, như trên sân khấu"},
+  {"chu": "reflection", "nghia": "sự suy ngẫm"},
+  {"chu": "rivet", "nghia": "đinh tán"},
+  {"chu": "flattering", "nghia": "tâng bốc, làm đẹp mặt"},
+  {"chu": "deprive of", "nghia": "tước đi, làm cho thiếu"},
+  {"chu": "smuggle in", "nghia": "lén đưa vào"},
+  {"chu": "provided (that)", "nghia": "miễn là"},
+  {"chu": "idleness", "nghia": "sự nhàn rỗi"},
+  {"chu": "humble", "nghia": "khiêm nhường"},
+  {"chu": "cease to", "nghia": "thôi, ngừng"},
+  {"chu": "twinge", "nghia": "cơn nhói nhẹ"},
+  {"chu": "afford", "nghia": "có đủ điều kiện để"},
+  {"chu": "enforced", "nghia": "bị ép, bị áp đặt"},
+  {"chu": "prospects", "nghia": "triển vọng"},
+  {"chu": "dread", "nghia": "sợ, ngại khi nghĩ tới"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Why does the writer describe the wait on the train in the first paragraph?", "options": ["To complain about the poor quality of the railway", "To contrast real boredom with the romantic image of it", "To show that reading public notices can become a useful habit", "To prove that boredom leads to creative ideas"], "correctIndex": 1, "explanation": "\"not the peaceful reflection that magazine articles promise… closer to an itch\": trải nghiệm thật khó chịu, trái với hình ảnh đẹp trên tạp chí."},
+  {"id": "q2", "kind": "mc", "prompt": "What does the writer mean by \"We have not so much rescued idleness as put it to work\"?", "options": ["People today have less free time than before", "Idle people should be encouraged to find jobs", "Being truly creative requires a great deal of hard and lonely work", "We value idleness only because we expect it to be useful"], "correctIndex": 3, "explanation": "Câu trước nêu điều kiện bị lén đưa vào: \"acceptable provided it turns out to be productive\". Not so much A as B nghĩa là \"không hẳn A mà là B\"."},
+  {"id": "q3", "kind": "mc", "prompt": "In what sense is boredom \"information\"?", "options": ["It signals that something needs our attention or has lost its value", "It gives us time to read about the world", "It tells other people that we are unhappy", "It measures how much of our working day we have wasted on useless things"], "correctIndex": 0, "explanation": "Hai khả năng được nêu: \"It tells us that what is in front of us has ceased to matter, or that we have stopped looking at it properly\". Cease to là thôi, không còn nữa."},
+  {"id": "q4", "kind": "mc", "prompt": "What is the function of the fourth paragraph?", "options": ["To repeat the main argument with stronger examples", "To describe the writer's own working conditions", "To limit the argument by considering people who cannot choose boredom", "To criticise people who work at night"], "correctIndex": 2, "explanation": "However mở ra phần giới hạn lập luận: \"without asking who can afford it\", rồi phân biệt nhàn rỗi tự chọn với trống trải bị áp đặt."},
+  {"id": "q5", "kind": "mc", "prompt": "What does the final paragraph imply about the phone?", "options": ["It should have been charged before the journey", "It usually distracts the writer from uncomfortable feelings", "It would have made the meeting easier to prepare for", "It is the main reason why the writer has come to dislike meetings"], "correctIndex": 1, "explanation": "\"My phone, had it survived, would have kept that from me\" = nếu máy còn pin thì tôi đã không nhận ra mình sợ buổi họp. Đây là đảo ngữ thay cho \"if it had survived\"."}
+ ]
+}

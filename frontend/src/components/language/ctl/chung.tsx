@@ -18,6 +18,12 @@ import s from './ctl.module.css';
 import { type Tieng, useChu, useTieng } from '@/app/language/chu/chung';
 import { CHU_LUYEN } from '@/app/language/chu/luyen';
 
+/** Âm Hán Việt luôn kèm tên. Trước đây chỉ in "guāi, quai" cạnh pinyin, người mới tưởng "quai" cũng là pinyin (HANVIET2912). */
+export function HanViet({ am }: { am?: string | null }) {
+  const vi = useTieng() === 'vi';
+  return am ? <span className={s.vocabDoc}>{vi ? 'Hán Việt' : 'Sino-Vietnamese'}: {am}</span> : null;
+}
+
 export { s as css };
 
 export const GIONG_MAC_DINH: Record<NnCTL, Voice> = { en: 'us-nu', ja: 'ja-nu', zh: 'zh-nu' };
@@ -115,7 +121,7 @@ export function NutNghe({ chu, nn, giong, cham, mau, nhan }: { chu: string; nn: 
 // ─── Chữ bấm được (chạm từ ⇒ tra) ─────────────────────────────────────────────────────────────────────────────────
 
 type Manh = { chu: string; laTu: boolean };
-function tach(chu: string, nn: NnCTL): Manh[] {
+export function tach(chu: string, nn: NnCTL): Manh[] {
   const Seg = (Intl as unknown as { Segmenter?: new (l: string, o: { granularity: 'word' }) => { segment: (s: string) => Iterable<{ segment: string; isWordLike?: boolean }> } }).Segmenter;
   if (Seg) {
     try {
@@ -228,7 +234,7 @@ export function TraNhanh({ chu, nn, san, dong, ngoaiTru }: {
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' }}>
                   <b style={{ fontSize: 17 }}>{m.chu}</b>
                   {m.doc ? <span className={s.vocabDoc}>{m.doc.replace(/[『』]/g, '')}</span> : null}
-                  {m.hanViet ? <span className={s.vocabDoc}>· {m.hanViet}</span> : null}
+                  <HanViet am={m.hanViet} />
                 </div>
                 <div className={s.vocabNghia}>{m.nghiaVi || m.nghiaEn || '—'}</div>
                 <NutLuu nn={nn} muc={m} />

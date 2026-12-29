@@ -67,7 +67,7 @@ const HIRAGANA: Lesson = {
     },
     {
       t: 'p',
-      text: 'Tin vui: **chữ Hán nào cũng viết lại được bằng hiragana**. Chữ hiragana nhỏ in phía trên chữ Hán gọi là **furigana** (ふりがな) — trang này có nút bật/tắt furigana. Nghĩa là: thuộc hiragana xong, bạn **đọc được mọi câu** trong khoá, kể cả câu có chữ Hán chưa học. Còn **romaji** (chữ Latin như "watashi") chỉ là cái nạng tạm thời để bạn biết cách đọc; người Nhật không viết romaji trong đời sống.',
+      text: 'Tin vui: **chữ Hán nào cũng viết lại được bằng hiragana**. Chữ hiragana nhỏ in phía trên chữ Hán gọi là **furigana** (ふりがな) — trang này có nút bật/tắt furigana. Nghĩa là: thuộc hiragana xong, bạn **đọc thành tiếng** được cả chữ Hán chưa học, miễn là có furigana ở trên; katakana thì học riêng. Đọc được thành tiếng chưa phải là hiểu nghĩa, nghĩa học dần qua từ vựng và ngữ pháp. Còn **romaji** (chữ Latin như "watashi") chỉ là cái nạng tạm thời để bạn biết cách đọc; người Nhật không viết romaji trong đời sống.',
     },
     { t: 'h', text: '2. Năm nguyên âm — gốc của cả bảng chữ' },
     {

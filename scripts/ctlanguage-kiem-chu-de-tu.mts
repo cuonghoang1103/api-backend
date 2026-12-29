@@ -1,6 +1,6 @@
 /**
  * Kiểm TỪ VỰNG THEO CHỦ ĐỀ CT Language (`content/ctlanguage/chu-de-tu/`): danh mục (14 mã cũ còn, ảnh có trong danh mục
- * Fluent), từng tệp (khuôn từ, 60–150 từ, không trùng, ≥ 30% có ví dụ, mục con thuộc chủ đề), thống kê ví dụ / ảnh / cấp
+ * Fluent), từng tệp (ảnh của từ thuộc Fluent hoặc bộ vẽ riêng `scripts/hinh/ai/tu-vung.json`, khuôn từ, 60–150 từ, không trùng, ≥ 30% có ví dụ, mục con thuộc chủ đề), thống kê ví dụ / ảnh / cấp
  * (cấp ước lượng đếm riêng), từ trùng giữa các chủ đề. Có CSDL ⇒ báo thêm % từ khớp mục `ctl_tu` và (ja/zh) số từ có
  * cách đọc KHÁC mọi cách đọc của từ điển.
  *
@@ -17,10 +17,13 @@ const doiSo = process.argv.slice(2);
 const chiNn = doiSo.filter((x) => (NN_CDT as readonly string[]).includes(x));
 const khongDb = doiSo.includes('--khong-db');
 const inMau = doiSo.includes('--mau');
-const anhCo = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(process.cwd(), 'scripts', 'hinh', 'fluent-catalog.json'), 'utf8')).hinh));
+const tenAnh = (tep: string, chon: (d: any) => object = (d) => d) => Object.keys(chon(JSON.parse(fs.readFileSync(path.join(process.cwd(), 'scripts', 'hinh', tep), 'utf8'))));
+const anhFluent = new Set(tenAnh('fluent-catalog.json', (d) => d.hinh));
+/** Ảnh vẽ riêng cho từ vựng (ai-tu-*): `tu-vung-ai.mts --gan` chỉ gắn tên đã có thật trên R2. */
+const anhCo = new Set([...anhFluent, ...tenAnh(path.join('ai', 'tu-vung.json'))]);
 let hong = 0;
 const dm = JSON.parse(fs.readFileSync(path.join(goc, '_chu-de.json'), 'utf8')) as DanhMucChuDe;
-const loiDm = kiemDanhMuc(dm, anhCo);
+const loiDm = kiemDanhMuc(dm, anhFluent);
 if (loiDm.length) { hong++; console.error('✗ _chu-de.json:'); for (const l of loiDm) console.error(`    ${l}`); }
 console.log(`Danh mục: ${dm.nhomLon.length} nhóm lớn · ${dm.chuDe.length} chủ đề`);
 

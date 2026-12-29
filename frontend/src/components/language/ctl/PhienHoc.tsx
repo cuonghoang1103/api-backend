@@ -20,7 +20,7 @@ import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
 import { useBaoKhi } from '@/components/cuongmini/gan/useBaoKhi';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { BookOpenCheck, Check, Flame, Heart, Volume2, X } from 'lucide-react';
-import { GIONG_MAC_DINH, NutNghe, css as s, phat } from './chung';
+import { GIONG_MAC_DINH, HanViet, NutNghe, css as s, phat } from './chung';
 import { NutPhatAm } from './LuyenPhatAm';
 import { usePro } from '@/hooks/usePro';
 import { apiNguPhap, type NguPhapGoiY } from '@/lib/ctlanguage/api';
@@ -449,7 +449,7 @@ function TheHoc({ w, nn }: { w: TuHoc & { nhanLoai?: string | null; cumTu?: stri
         <div className={s.minh}>
           <div className={s.dangLabel}>{tx.tuMoi}</div>
           <div className={s.theChu} lang={nn}>{w.chu}</div>
-          {d || w.hanViet ? <div className={s.theDoc}>{d}{w.hanViet ? `, ${w.hanViet}` : ''}</div> : null}
+          {d || w.hanViet ? <div className={s.theDoc}>{d}<HanViet am={w.hanViet} /></div> : null}
           <div className={s.theNghia}>{w.nghia}</div>
           <div className={s.nutNghe}>
             <NutNghe chu={w.chu} nn={nn} />

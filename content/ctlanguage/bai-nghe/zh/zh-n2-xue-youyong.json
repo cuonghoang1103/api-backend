@@ -1,0 +1,43 @@
+{
+ "id": "zh-n2-xue-youyong",
+ "nn": "zh",
+ "cap": "HSK2",
+ "tua": "我想学游泳",
+ "tuaViet": "Mình muốn học bơi",
+ "gioiThieu": "Trương Lệ muốn học bơi nhưng sợ nước, lại bận sáng thứ Bảy. David có cách.",
+ "nguoi": [
+  {"ma": "A", "ten": "{张丽|Zhāng Lì}", "giong": "zh-nu"},
+  {"ma": "B", "ten": "{大卫|Dàwèi}", "giong": "zh-nam"}
+ ],
+ "dong": [
+  {"ai": "A", "t": "{大卫|Dàwèi}，{你|nǐ}{去|qù}{哪儿|nǎr}{了|le}？", "v": "David, cậu vừa đi đâu về đấy?"},
+  {"ai": "B", "t": "{我|wǒ}{去|qù}{游泳|yóuyǒng}{了|le}。{我|wǒ}{每|měi}{个|gè}{星期|xīngqī}{游|yóu}{三|sān}{次|cì}。", "v": "Tớ đi bơi. Tuần nào tớ cũng bơi ba lần."},
+  {"ai": "A", "t": "{真|zhēn}{好|hǎo}！{我|wǒ}{也|yě}{想|xiǎng}{学|xué}，{可是|kěshì}{我|wǒ}{怕|pà}{水|shuǐ}。", "v": "Thích thế! Tớ cũng muốn học, nhưng tớ sợ nước."},
+  {"ai": "B", "t": "{没关系|méiguānxi}，{开始|kāishǐ}{的|de}{时候|shíhou}{我|wǒ}{也|yě}{怕|pà}。", "v": "Không sao, lúc đầu tớ cũng sợ."},
+  {"ai": "A", "t": "{你|nǐ}{是|shì}{跟|gēn}{谁|shéi}{学|xué}{的|de}？", "v": "Cậu học ai vậy?"},
+  {"ai": "B", "t": "{跟|gēn}{我|wǒ}{哥哥|gēge}{学|xué}{的|de}。{他|tā}{教|jiāo}{得|de}{很|hěn}{慢|màn}，{也|yě}{很|hěn}{清楚|qīngchu}。", "v": "Học anh trai tớ. Anh ấy dạy chậm và rất dễ hiểu."},
+  {"ai": "A", "t": "{他|tā}{现在|xiànzài}{还|hái}{教|jiāo}{别人|biéren}{吗|ma}？", "v": "Giờ anh ấy còn dạy người khác không?"},
+  {"ai": "B", "t": "{教|jiāo}，{每|měi}{个|gè}{星期六|xīngqīliù}{上午|shàngwǔ}{都|dōu}{教|jiāo}。", "v": "Có, sáng thứ Bảy nào cũng dạy."},
+  {"ai": "A", "t": "{星期六|xīngqīliù}{上午|shàngwǔ}{我|wǒ}{要|yào}{上班|shàngbān}，{怎么|zěnme}{办|bàn}{呢|ne}？", "v": "Sáng thứ Bảy tớ phải đi làm, làm sao bây giờ?"},
+  {"ai": "B", "t": "{那|nà}{我|wǒ}{教|jiāo}{你|nǐ}{吧|ba}！{星期天|xīngqītiān}{上午|shàngwǔ}{怎么样|zěnmeyàng}？", "v": "Vậy để tớ dạy cậu! Sáng Chủ nhật được không?"},
+  {"ai": "A", "t": "{太|tài}{好|hǎo}{了|le}！{游泳|yóuyǒng}{以前|yǐqián}{能|néng}{吃|chī}{早饭|zǎofàn}{吗|ma}？", "v": "Tuyệt quá! Trước khi bơi có được ăn sáng không?"},
+  {"ai": "B", "t": "{可以|kěyǐ}，{但是|dànshì}{别|bié}{吃|chī}{太|tài}{多|duō}。", "v": "Được, nhưng đừng ăn nhiều quá."}
+ ],
+ "tuVung": [
+  {"chu": "游泳", "doc": "yóuyǒng", "nghia": "bơi"},
+  {"chu": "次", "doc": "cì", "nghia": "lần"},
+  {"chu": "怕", "doc": "pà", "nghia": "sợ"},
+  {"chu": "开始", "doc": "kāishǐ", "nghia": "lúc đầu, bắt đầu"},
+  {"chu": "跟", "doc": "gēn", "nghia": "cùng, theo"},
+  {"chu": "教", "doc": "jiāo", "nghia": "dạy"},
+  {"chu": "清楚", "doc": "qīngchu", "nghia": "rõ ràng"},
+  {"chu": "别人", "doc": "biéren", "nghia": "người khác"},
+  {"chu": "上班", "doc": "shàngbān", "nghia": "đi làm"}
+ ],
+ "cauHoi": [
+  {"question": "David bơi mấy lần một tuần?", "options": ["Ba lần", "Ngày nào cũng bơi", "Hai lần", "Một lần"], "answer": "Ba lần", "correctIndex": 0, "explanation": "我每个星期游三次: 三次 là ba lần."},
+  {"question": "Ai đã dạy David bơi?", "options": ["Anh trai cậu ấy", "Trương Lệ", "Một thầy giáo ở trường", "Cậu ấy tự học"], "answer": "Anh trai cậu ấy", "correctIndex": 0, "explanation": "跟我哥哥学的: 跟……学 là học từ ai đó."},
+  {"question": "Vì sao Trương Lệ không học được sáng thứ Bảy?", "options": ["Hôm đó David bận", "Hôm đó bể bơi đóng cửa", "Cô ấy phải đi làm", "Cô ấy phải đi học"], "answer": "Cô ấy phải đi làm", "correctIndex": 2, "explanation": "星期六上午我要上班: 上班 là đi làm."},
+  {"question": "David dặn điều gì trước khi bơi?", "options": ["Phải tới sớm", "Không được ăn sáng", "Đừng ăn quá nhiều", "Phải uống nhiều nước"], "answer": "Đừng ăn quá nhiều", "correctIndex": 2, "explanation": "可以，但是别吃太多: được ăn, chỉ là 别 (đừng) ăn nhiều quá."}
+ ]
+}

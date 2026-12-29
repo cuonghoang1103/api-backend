@@ -35,7 +35,7 @@ const HIRAGANA: Lesson = {
     { t: 'h', text: '1. Tiếng Nhật dùng BA bộ chữ cùng lúc' },
     {
       t: 'p',
-      text: 'Một câu tiếng Nhật bình thường trộn cả ba bộ chữ: **hiragana** (ひらがな — chữ mềm, dùng cho từ thuần Nhật, trợ từ, đuôi động từ), **katakana** (カタカナ — chữ cứng, nét thẳng, dùng cho từ mượn nước ngoài và tên người nước ngoài) và **kanji** ({漢字|かんじ} — chữ Hán, mỗi chữ mang một nghĩa). Hiragana và katakana là chữ **ghi âm**: mỗi chữ là một âm, đọc đúng như viết, giống chữ quốc ngữ của ta. Học xong hiragana là bạn đã đọc được mọi câu trong sách, vì chữ Hán nào cũng có thể viết lại bằng hiragana (chính là furigana nhỏ phía trên).',
+      text: 'Một câu tiếng Nhật bình thường trộn cả ba bộ chữ: **hiragana** (ひらがな — chữ mềm, dùng cho từ thuần Nhật, trợ từ, đuôi động từ), **katakana** (カタカナ — chữ cứng, nét thẳng, dùng cho từ mượn nước ngoài và tên người nước ngoài) và **kanji** ({漢字|かんじ} — chữ Hán, mỗi chữ mang một nghĩa). Hiragana và katakana là chữ **ghi âm**: mỗi chữ là một âm, đọc đúng như viết, giống chữ quốc ngữ của ta. Học xong hiragana là bạn **đọc thành tiếng** được phần hiragana, và cả chữ Hán nào có furigana (chữ hiragana nhỏ ghi cách đọc ở phía trên). Còn katakana phải học riêng. Đọc được thành tiếng **chưa phải là hiểu nghĩa**: nghĩa thì bạn học dần qua từ vựng và ngữ pháp ở các bài sau.',
     },
     {
       t: 'table',

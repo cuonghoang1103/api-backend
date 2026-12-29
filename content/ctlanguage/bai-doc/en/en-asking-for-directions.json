@@ -1,0 +1,60 @@
+{
+ "id": "en-asking-for-directions",
+ "nn": "en",
+ "cap": "A2",
+ "tua": "Asking for Directions",
+ "tuaViet": "Hỏi đường",
+ "gioiThieu": "Huy xuống xe buýt ở một khu lạ và phải hỏi đường tới quán cà phê.",
+ "chuDe": "Đi lại",
+ "cu": true,
+ "doan": [
+  [
+   {"t": "Last Saturday, Huy visited a new part of the city to meet an old friend.", "v": "Thứ Bảy tuần trước, Huy đến một khu mới trong thành phố để gặp một người bạn cũ."},
+   {"t": "He got off the bus, but he did not know the way to the coffee shop.", "v": "Anh xuống xe buýt nhưng không biết đường tới quán cà phê."},
+   {"t": "He felt a little lost, so he decided to ask for help.", "v": "Anh thấy hơi lạc, nên quyết định hỏi đường."}
+  ],
+  [
+   {"t": "He saw a friendly woman near a bookstore.", "v": "Anh thấy một người phụ nữ thân thiện gần một hiệu sách."},
+   {"t": "\"Excuse me,\" he said politely.", "v": "\"Xin lỗi,\" anh nói lịch sự."},
+   {"t": "\"How can I get to Sunrise Coffee?\"", "v": "\"Làm sao để tới quán Sunrise Coffee ạ?\""},
+   {"t": "The woman smiled and pointed down the street.", "v": "Người phụ nữ mỉm cười và chỉ tay xuống cuối phố."},
+   {"t": "\"Go straight for about two hundred meters,\" she said.", "v": "\"Đi thẳng khoảng hai trăm mét,\" cô nói."},
+   {"t": "\"Then turn left at the traffic lights.", "v": "\"Rồi rẽ trái ở đèn giao thông."},
+   {"t": "The coffee shop is on your right, next to a bank.\"", "v": "Quán cà phê nằm bên phải, cạnh một ngân hàng.\""}
+  ],
+  [
+   {"t": "\"Is it far?\"", "v": "\"Có xa không ạ?\""},
+   {"t": "Huy asked.", "v": "Huy hỏi."},
+   {"t": "\"No, it's only a five-minute walk,\" she answered.", "v": "\"Không, chỉ đi bộ năm phút thôi,\" cô đáp."},
+   {"t": "Huy thanked her and started walking.", "v": "Huy cảm ơn cô và bắt đầu đi."},
+   {"t": "He went straight, turned left at the lights, and soon he saw the bank.", "v": "Anh đi thẳng, rẽ trái ở đèn, và chẳng mấy chốc thấy ngân hàng."},
+   {"t": "Right next to it was Sunrise Coffee, just like the woman said.", "v": "Ngay bên cạnh là Sunrise Coffee, đúng như cô nói."}
+  ],
+  [
+   {"t": "His friend was already there, waiting with two cups of coffee.", "v": "Bạn anh đã ở đó, đợi sẵn với hai cốc cà phê."},
+   {"t": "\"You found it!\" she laughed.", "v": "\"Cậu tìm ra rồi!\" cô cười."},
+   {"t": "\"Yes,\" Huy said.", "v": "\"Ừ,\" Huy nói."},
+   {"t": "\"A kind stranger helped me.", "v": "\"Một người lạ tốt bụng đã giúp mình."},
+   {"t": "Asking for directions is not scary at all.\"", "v": "Hỏi đường chẳng có gì đáng sợ cả.\""}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "get off", "nghia": "xuống (xe buýt, tàu)"},
+  {"chu": "lost", "nghia": "lạc đường"},
+  {"chu": "politely", "nghia": "một cách lịch sự"},
+  {"chu": "point", "nghia": "chỉ tay"},
+  {"chu": "go straight", "nghia": "đi thẳng"},
+  {"chu": "turn left", "nghia": "rẽ trái"},
+  {"chu": "traffic lights", "nghia": "đèn giao thông"},
+  {"chu": "next to", "nghia": "ngay cạnh"},
+  {"chu": "stranger", "nghia": "người lạ"},
+  {"chu": "directions", "nghia": "lời chỉ đường"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Why did Huy ask for help?", "options": ["He was hungry", "He lost his phone", "He missed the bus", "He did not know the way"], "correctIndex": 3, "explanation": "\"he did not know the way to the coffee shop\". Know the way to… là biết đường tới đâu."},
+  {"id": "q2", "kind": "mc", "prompt": "Where should he turn left?", "options": ["At the traffic lights", "At the bank", "At the bookstore", "At the bus stop"], "correctIndex": 0, "explanation": "\"turn left at the traffic lights\". Ngân hàng nằm cạnh quán, còn hiệu sách là chỗ anh gặp người phụ nữ."},
+  {"id": "q3", "kind": "mc", "prompt": "The coffee shop is next to a…", "options": ["school", "park", "bank", "hospital"], "correctIndex": 2, "explanation": "Người phụ nữ chỉ: \"on your right, next to a bank\". Next to là ngay bên cạnh."},
+  {"id": "q4", "kind": "open", "prompt": "What polite phrase did Huy use to start his question?", "sampleAnswer": "\"Excuse me.\"", "explanation": "Dùng \"Excuse me\" để bắt chuyện với người lạ. \"Sorry\" dùng khi xin lỗi vì làm sai."},
+  {"id": "q5", "kind": "open", "prompt": "Give directions from your home to the nearest shop. (Chỉ đường từ nhà bạn tới cửa hàng gần nhất.)", "sampleAnswer": "Go straight for one hundred meters, then turn right. The shop is on your left.", "explanation": "Dùng: Go straight… / turn left/right… / It is on your left/right."}
+ ]
+}

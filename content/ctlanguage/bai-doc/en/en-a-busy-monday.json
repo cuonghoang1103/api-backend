@@ -1,0 +1,61 @@
+{
+ "id": "en-a-busy-monday",
+ "nn": "en",
+ "cap": "A2",
+ "tua": "A Busy Monday",
+ "tuaViet": "Một thứ Hai bận rộn",
+ "gioiThieu": "Một ngày của Linh: kẹt xe, một lỗi ở trang thanh toán, và lời khen cuối buổi.",
+ "chuDe": "Công việc",
+ "cu": true,
+ "doan": [
+  [
+   {"t": "Monday is always a busy day for Linh.", "v": "Thứ Hai luôn là một ngày bận rộn với Linh."},
+   {"t": "She works as a junior developer at a small software company in Da Nang.", "v": "Cô làm lập trình viên mới vào nghề tại một công ty phần mềm nhỏ ở Đà Nẵng."},
+   {"t": "Her alarm rings at six o’clock, but she usually snoozes it once before she gets up.", "v": "Chuông báo thức reo lúc sáu giờ, nhưng cô thường tắt tạm một lần rồi mới chịu dậy."}
+  ],
+  [
+   {"t": "After a quick shower, she makes a cup of coffee and checks her email.", "v": "Sau khi tắm nhanh, cô pha một tách cà phê và kiểm tra email."},
+   {"t": "This morning, she had three new messages from her team.", "v": "Sáng nay cô có ba tin nhắn mới từ nhóm."},
+   {"t": "One of them was about a bug on the payment page.", "v": "Một tin nói về một lỗi ở trang thanh toán."},
+   {"t": "“I will fix it today,” she thought.", "v": "“Hôm nay mình sẽ sửa nó,” cô nghĩ."}
+  ],
+  [
+   {"t": "Linh left home at seven thirty and rode her motorbike to the office.", "v": "Linh rời nhà lúc bảy giờ rưỡi và chạy xe máy tới văn phòng."},
+   {"t": "The traffic was heavy, so the trip took almost forty minutes.", "v": "Đường đông nên đi mất gần bốn mươi phút."},
+   {"t": "When she arrived, her teammates were already there.", "v": "Khi cô đến nơi, đồng nghiệp đã có mặt."},
+   {"t": "They had a short meeting to plan the day.", "v": "Cả nhóm họp nhanh để lên kế hoạch cho ngày làm việc."}
+  ],
+  [
+   {"t": "In the afternoon, Linh finally found the bug.", "v": "Buổi chiều, Linh cuối cùng cũng tìm ra lỗi."},
+   {"t": "A small mistake in the code made the whole page crash.", "v": "Một sai sót nhỏ trong mã khiến cả trang bị sập."},
+   {"t": "She fixed it, tested it twice, and asked a colleague to review her work.", "v": "Cô sửa nó, kiểm tra lại hai lần, rồi nhờ một đồng nghiệp xem lại."},
+   {"t": "“Nice job,” he said.", "v": "“Làm tốt lắm,” anh ấy nói."},
+   {"t": "Linh felt tired but happy.", "v": "Linh thấy mệt nhưng vui."}
+  ],
+  [
+   {"t": "She got home at six in the evening.", "v": "Cô về đến nhà lúc sáu giờ tối."},
+   {"t": "She cooked dinner, called her parents, and watched one episode of her favorite show.", "v": "Cô nấu bữa tối, gọi điện cho bố mẹ, và xem một tập phim yêu thích."},
+   {"t": "Before bed, she wrote a short plan for Tuesday.", "v": "Trước khi ngủ, cô viết một kế hoạch ngắn cho thứ Ba."},
+   {"t": "It was a long day, but a good one.", "v": "Một ngày dài, nhưng là một ngày tốt lành."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "developer", "nghia": "lập trình viên"},
+  {"chu": "snooze", "nghia": "tắt tạm chuông rồi ngủ tiếp vài phút"},
+  {"chu": "payment page", "nghia": "trang thanh toán"},
+  {"chu": "heavy traffic", "nghia": "đường đông xe"},
+  {"chu": "teammate", "nghia": "người cùng nhóm"},
+  {"chu": "mistake", "nghia": "lỗi, sai sót"},
+  {"chu": "crash", "nghia": "(chương trình) sập, ngừng chạy"},
+  {"chu": "fix", "nghia": "sửa"},
+  {"chu": "review", "nghia": "xem lại, kiểm tra"},
+  {"chu": "colleague", "nghia": "đồng nghiệp"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "What is Linh’s job?", "options": ["A teacher", "A junior developer", "A nurse", "A student"], "correctIndex": 1, "explanation": "Đoạn đầu nói thẳng: \"She works as a junior developer at a small software company\". Junior developer là lập trình viên mới vào nghề."},
+  {"id": "q2", "kind": "mc", "prompt": "How did Linh go to the office?", "options": ["By bus", "By car", "On foot", "By motorbike"], "correctIndex": 3, "explanation": "\"rode her motorbike to the office\": rode là quá khứ của ride."},
+  {"id": "q3", "kind": "mc", "prompt": "What problem did Linh fix?", "options": ["A bug on the payment page", "A broken motorbike", "A wrong email address", "A meeting that started late"], "correctIndex": 0, "explanation": "Tin nhắn buổi sáng nói về \"a bug on the payment page\", tới chiều cô tìm ra và sửa."},
+  {"id": "q4", "kind": "open", "prompt": "Why did the trip take almost forty minutes?", "sampleAnswer": "Because the traffic was heavy.", "explanation": "Trả lời câu hỏi Why bằng Because + mệnh đề. Trong bài: \"The traffic was heavy, so…\"."},
+  {"id": "q5", "kind": "open", "prompt": "Write about your last busy day. What did you do? (Viết về một ngày bận của bạn: bạn đã làm gì?)", "sampleAnswer": "Last Friday was very busy. I woke up early, went to work, and finished a big report. In the evening, I met my friends.", "explanation": "Dùng thì quá khứ: woke, went, finished, met…"}
+ ]
+}

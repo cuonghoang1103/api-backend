@@ -1,0 +1,66 @@
+{
+ "id": "zh-zhaopian-yu-jiyi",
+ "nn": "zh",
+ "cap": "HSK6",
+ "tua": "照片与记忆",
+ "tuaViet": "Ảnh chụp và ký ức",
+ "gioiThieu": "Chụp càng nhiều có nhớ càng nhiều? Một chuyến về quê khiến người viết nghĩ lại.",
+ "chuDe": "Suy ngẫm",
+ "doan": [
+  [
+   {"t": "{去年|qùnián}{秋天|qiūtiān}，{我|wǒ}{陪|péi}{父亲|fùqīn}{回|huí}{了|le}{一趟|yítàng}{老家|lǎojiā}。", "v": "Mùa thu năm ngoái, tôi đi cùng bố về quê một chuyến."},
+   {"t": "{三|sān}{天|tiān}{里|lǐ}，{我|wǒ}{拍|pāi}{了|le}{四百|sìbǎi}{多|duō}{张|zhāng}{照片|zhàopiàn}：{老屋|lǎowū}{的|de}{木门|mùmén}、{院子|yuànzi}{里|lǐ}{的|de}{枣树|zǎoshù}、{奶奶|nǎinai}{包|bāo}{饺子|jiǎozi}{时|shí}{沾|zhān}{满|mǎn}{面粉|miànfěn}{的|de}{手|shǒu}。", "v": "Trong ba ngày, tôi chụp hơn bốn trăm tấm ảnh: cánh cửa gỗ của căn nhà cũ, cây táo tàu trong sân, đôi tay dính đầy bột của bà khi gói sủi cảo."},
+   {"t": "{父亲|fùqīn}{一|yì}{张|zhāng}{也|yě}{没|méi}{拍|pāi}。", "v": "Bố thì không chụp tấm nào."}
+  ],
+  [
+   {"t": "{回到|huídào}{城里|chénglǐ}{以后|yǐhòu}，{朋友|péngyou}{问|wèn}{起|qǐ}{这|zhè}{次|cì}{旅行|lǚxíng}，{我|wǒ}{习惯性|xíguànxìng}{地|de}{掏|tāo}{出|chū}{手机|shǒujī}，{一|yì}{张|zhāng}{一|yì}{张|zhāng}{地|de}{翻|fān}{给|gěi}{他|tā}{看|kàn}。", "v": "Về thành phố, bạn bè hỏi chuyến đi, tôi theo thói quen rút điện thoại ra, lật từng tấm cho anh ấy xem."},
+   {"t": "{翻|fān}{到|dào}{那|nà}{棵|kē}{枣树|zǎoshù}{时|shí}，{他|tā}{随口|suíkǒu}{问|wèn}{道|dào}：“{枣|zǎo}{甜|tián}{吗|ma}？”", "v": "Lật tới cây táo, anh ấy buột miệng hỏi: \"Táo có ngọt không?\""},
+   {"t": "{我|wǒ}{愣|lèng}{住|zhù}{了|le}。", "v": "Tôi sững lại."},
+   {"t": "{我|wǒ}{记得|jìde}{自己|zìjǐ}{换|huàn}{了|le}{好几|hǎojǐ}{个|gè}{角度|jiǎodù}，{等|děng}{过|guo}{一片|yípiàn}{云|yún}{飘|piāo}{走|zǒu}，{却|què}{怎么|zěnme}{也|yě}{想|xiǎng}{不|bù}{起|qǐ}{枣子|zǎozi}{的|de}{味道|wèidao}，{甚至|shènzhì}{不|bú}{确定|quèdìng}{自己|zìjǐ}{有没有|yǒuméiyǒu}{尝|cháng}{过|guo}。", "v": "Tôi nhớ mình đã đổi mấy góc máy, đã đợi một đám mây trôi qua, vậy mà không sao nhớ ra vị của quả táo, thậm chí không chắc mình có nếm hay chưa."}
+  ],
+  [
+   {"t": "{我|wǒ}{把|bǎ}{这|zhè}{件|jiàn}{事|shì}{讲|jiǎng}{给|gěi}{父亲|fùqīn}{听|tīng}，{他|tā}{笑|xiào}{了|le}{笑|xiào}，{说|shuō}：“{不太|bútài}{甜|tián}，{今年|jīnnián}{雨水|yǔshuǐ}{多|duō}。", "v": "Tôi kể chuyện này cho bố nghe, bố cười, nói: \"Không ngọt lắm, năm nay nhiều mưa."},
+   {"t": "{你|nǐ}{奶奶|nǎinai}{还|hái}{抱怨|bàoyuàn}{说|shuō}，{树|shù}{老|lǎo}{了|le}，{跟|gēn}{她|tā}{一样|yíyàng}，{结|jiē}{不|bú}{动|dòng}{果子|guǒzi}{了|le}。”", "v": "Bà con còn than cây già rồi, y như bà, không ra quả nổi nữa.\""},
+   {"t": "{这|zhè}{句|jù}{话|huà}{我|wǒ}{当时|dāngshí}{分明|fēnmíng}{在场|zàichǎng}，{却|què}{毫无|háowú}{印象|yìnxiàng}。", "v": "Lúc ấy rõ ràng tôi có mặt, vậy mà hoàn toàn không có ấn tượng gì về câu nói này."},
+   {"t": "{也许|yěxǔ}{那|nà}{一刻|yíkè}，{我|wǒ}{正|zhèng}{低|dī}{着|zhe}{头|tóu}{挑|tiāo}{照片|zhàopiàn}。", "v": "Có lẽ đúng lúc đó tôi đang cúi đầu chọn ảnh."}
+  ],
+  [
+   {"t": "{当然|dāngrán}，{把|bǎ}{责任|zérèn}{全|quán}{推|tuī}{给|gěi}{镜头|jìngtóu}{并|bìng}{不|bù}{公平|gōngpíng}。", "v": "Dĩ nhiên, đổ hết trách nhiệm cho ống kính thì không công bằng."},
+   {"t": "{没有|méiyǒu}{那些|nàxiē}{照片|zhàopiàn}，{我|wǒ}{恐怕|kǒngpà}{连|lián}{木门|mùmén}{上|shàng}{的|de}{裂缝|lièfèng}{都|dōu}{不会|búhuì}{注意|zhùyì}{到|dào}；{很多|hěnduō}{年|nián}{以后|yǐhòu}，{它们|tāmen}{或许|huòxǔ}{还|hái}{会|huì}{成为|chéngwéi}{我|wǒ}{唯一|wéiyī}{的|de}{凭据|píngjù}。", "v": "Không có những tấm ảnh ấy, e là ngay cả vết nứt trên cánh cửa gỗ tôi cũng chẳng để ý; nhiều năm sau, có khi chúng còn là chứng cứ duy nhất của tôi."},
+   {"t": "{问题|wèntí}{不|bú}{在于|zàiyú}{拍|pāi}{还是|háishi}{不|bù}{拍|pāi}，{而|ér}{在于|zàiyú}{我们|wǒmen}{是否|shìfǒu}{以为|yǐwéi}，{按|àn}{下|xià}{快门|kuàimén}{就|jiù}{等于|děngyú}{经历|jīnglì}{过|guo}{了|le}。", "v": "Vấn đề không ở chỗ chụp hay không chụp, mà ở chỗ ta có tưởng rằng bấm máy tức là đã trải qua rồi hay không."},
+   {"t": "{相机|xiàngjī}{替|tì}{我|wǒ}{看|kàn}{了|le}，{我|wǒ}{便|biàn}{放心|fàngxīn}{地|de}{不|bú}{再|zài}{看|kàn}。", "v": "Máy ảnh nhìn thay tôi, thế là tôi yên tâm không nhìn nữa."}
+  ],
+  [
+   {"t": "{今年|jīnnián}{春节|Chūnjié}，{我们|wǒmen}{又|yòu}{回|huí}{了|le}{老家|lǎojiā}。", "v": "Tết năm nay, chúng tôi lại về quê."},
+   {"t": "{枣树|zǎoshù}{光秃秃|guāngtūtū}{的|de}，{没|méi}{什么|shénme}{可|kě}{拍|pāi}。", "v": "Cây táo trụi lá, chẳng có gì để chụp."},
+   {"t": "{我|wǒ}{搬|bān}{了|le}{把|bǎ}{椅子|yǐzi}{坐|zuò}{在|zài}{树下|shùxià}，{听|tīng}{奶奶|nǎinai}{从|cóng}{树|shù}{讲|jiǎng}{到|dào}{爷爷|yéye}，{从|cóng}{爷爷|yéye}{讲|jiǎng}{到|dào}{那|nà}{年|nián}{的|de}{大|dà}{雪|xuě}。", "v": "Tôi kê ghế ngồi dưới gốc cây, nghe bà kể từ cái cây sang chuyện ông nội, từ ông nội sang trận tuyết lớn năm nào."},
+   {"t": "{临|lín}{走|zǒu}{时|shí}，{我|wǒ}{才|cái}{想|xiǎng}{起来|qǐlai}{拍|pāi}{了|le}{一|yì}{张|zhāng}：{奶奶|nǎinai}{站|zhàn}{在|zài}{门口|ménkǒu}，{有点儿|yǒudiǎnr}{模糊|móhu}。", "v": "Lúc sắp đi tôi mới nhớ ra chụp một tấm: bà đứng ở cửa, hơi nhoè."},
+   {"t": "{朋友|péngyou}{说|shuō}{这|zhè}{张|zhāng}{没|méi}{拍|pāi}{好|hǎo}，{我|wǒ}{却|què}{舍不得|shěbude}{删|shān}。", "v": "Bạn tôi nói tấm này chụp hỏng, nhưng tôi không nỡ xoá."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "一趟", "doc": "yítàng", "nghia": "một chuyến"},
+  {"chu": "枣树", "doc": "zǎoshù", "nghia": "cây táo tàu"},
+  {"chu": "沾满", "doc": "zhānmǎn", "nghia": "dính đầy"},
+  {"chu": "掏", "doc": "tāo", "nghia": "rút, móc ra"},
+  {"chu": "随口", "doc": "suíkǒu", "nghia": "buột miệng"},
+  {"chu": "愣住", "doc": "lèngzhù", "nghia": "sững người"},
+  {"chu": "角度", "doc": "jiǎodù", "nghia": "góc độ, góc máy"},
+  {"chu": "抱怨", "doc": "bàoyuàn", "nghia": "than phiền"},
+  {"chu": "分明", "doc": "fēnmíng", "nghia": "rõ ràng"},
+  {"chu": "毫无印象", "doc": "háowúyìnxiàng", "nghia": "không có chút ấn tượng nào"},
+  {"chu": "裂缝", "doc": "lièfèng", "nghia": "vết nứt"},
+  {"chu": "凭据", "doc": "píngjù", "nghia": "bằng chứng, căn cứ"},
+  {"chu": "在于", "doc": "zàiyú", "nghia": "nằm ở chỗ"},
+  {"chu": "快门", "doc": "kuàimén", "nghia": "nút bấm máy ảnh"},
+  {"chu": "光秃秃", "doc": "guāngtūtū", "nghia": "trơ trụi"},
+  {"chu": "舍不得", "doc": "shěbude", "nghia": "không nỡ"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "{朋友|péngyou}{问|wèn}“{枣|zǎo}{甜|tián}{吗|ma}”，{作者|zuòzhě}{为什么|wèishénme}{愣|lèng}{住|zhù}{了|le}？", "options": ["{朋友|péngyou}{的|de}{问题|wèntí}{太|tài}{没|méi}{礼貌|lǐmào}", "{照片|zhàopiàn}{里|lǐ}{看|kàn}{不|bù}{清楚|qīngchu}{枣树|zǎoshù}", "{他|tā}{只|zhǐ}{记得|jìde}{怎么|zěnme}{拍|pāi}，{不|bú}{记得|jìde}{枣|zǎo}{的|de}{味道|wèidao}", "{他|tā}{不|bù}{想|xiǎng}{告诉|gàosu}{朋友|péngyou}{那|nà}{棵|kē}{树|shù}{上|shàng}{的|de}{枣|zǎo}{很|hěn}{酸|suān}"], "correctIndex": 2, "explanation": "换了好几个角度……却怎么也想不起枣子的味道: tác giả nhớ cách chụp nhưng không nhớ chính trải nghiệm."},
+  {"id": "q2", "kind": "mc", "prompt": "{文章|wénzhāng}{开头|kāitóu}{写|xiě}“{父亲|fùqīn}{一|yì}{张|zhāng}{也|yě}{没|méi}{拍|pāi}”，{这|zhè}{句|jù}{话|huà}{在|zài}{文|wén}{中|zhōng}{起|qǐ}{什么|shénme}{作用|zuòyòng}？", "options": ["{为|wèi}{后面|hòumian}{父亲|fùqīn}{记得|jìde}{细节|xìjié}{做|zuò}{对比|duìbǐ}", "{说明|shuōmíng}{父亲|fùqīn}{不会|búhuì}{用|yòng}{手机|shǒujī}", "{表示|biǎoshì}{父亲|fùqīn}{不|bù}{喜欢|xǐhuan}{老家|lǎojiā}", "{批评|pīpíng}{父亲|fùqīn}{对|duì}{家里|jiālǐ}{的|de}{事|shì}{不|bú}{够|gòu}{关心|guānxīn}"], "correctIndex": 0, "explanation": "Về sau chính bố, người không chụp tấm nào, lại nhớ táo ngọt nhạt ra sao và bà nói gì. Câu mở đầu chuẩn bị cho sự đối lập (对比) đó."},
+  {"id": "q3", "kind": "mc", "prompt": "{第四|dìsì}{段|duàn}“{把|bǎ}{责任|zérèn}{全|quán}{推|tuī}{给|gěi}{镜头|jìngtóu}{并|bìng}{不|bù}{公平|gōngpíng}”{说明|shuōmíng}{作者|zuòzhě}{怎么|zěnme}{看|kàn}{拍照|pāizhào}？", "options": ["{拍照|pāizhào}{完全|wánquán}{没有|méiyǒu}{意义|yìyì}", "{拍照|pāizhào}{比|bǐ}{记忆|jìyì}{更|gèng}{可靠|kěkào}", "{应该|yīnggāi}{由|yóu}{专业|zhuānyè}{的|de}{人|rén}{来|lái}{拍|pāi}，{自己|zìjǐ}{少|shǎo}{拍|pāi}", "{照片|zhàopiàn}{有|yǒu}{用|yòng}，{但|dàn}{不|bù}{能|néng}{代替|dàitì}{亲身|qīnshēn}{感受|gǎnshòu}"], "correctIndex": 3, "explanation": "Đoạn này nhận công của ảnh (nhờ ảnh mới để ý vết nứt, sau này là chứng cứ), rồi mới nêu vấn đề: tưởng bấm máy là đã trải qua. 代替 là thay thế."},
+  {"id": "q4", "kind": "mc", "prompt": "“{相机|xiàngjī}{替|tì}{我|wǒ}{看|kàn}{了|le}，{我|wǒ}{便|biàn}{放心|fàngxīn}{地|de}{不|bú}{再|zài}{看|kàn}”{这|zhè}{句|jù}{话|huà}{带有|dàiyǒu}{什么|shénme}{语气|yǔqì}？", "options": ["{骄傲|jiāo'ào}", "{自嘲|zìcháo}", "{愤怒|fènnù}", "{羡慕|xiànmù}"], "correctIndex": 1, "explanation": "Nói \"yên tâm không nhìn nữa\" là tự giễu mình (自嘲): tác giả thấy điều đó đáng cười chứ không tự hào."},
+  {"id": "q5", "kind": "mc", "prompt": "{作者|zuòzhě}{为什么|wèishénme}{舍不得|shěbude}{删|shān}{那|nà}{张|zhāng}{模糊|móhu}{的|de}{照片|zhàopiàn}？", "options": ["{那|nà}{是|shì}{他|tā}{拍|pāi}{得|de}{最|zuì}{好|hǎo}{的|de}{一|yì}{张|zhāng}", "{那|nà}{是|shì}{奶奶|nǎinai}{要求|yāoqiú}{他|tā}{留|liú}{下|xià}{的|de}", "{它|tā}{连|lián}{着|zhe}{一|yí}{段|duàn}{他|tā}{真正|zhēnzhèng}{用心|yòngxīn}{过|guo}{的|de}{时光|shíguāng}", "{他|tā}{手机|shǒujī}{里|lǐ}{没有|méiyǒu}{别的|biéde}{照片|zhàopiàn}{了|le}"], "correctIndex": 2, "explanation": "Lần này tác giả ngồi nghe bà kể trước, lúc đi mới chụp. Ảnh xấu về kỹ thuật nhưng gắn với một buổi thật sự có mặt. Bài không nói thẳng, phải suy từ hai chuyến đi đối lập nhau."}
+ ]
+}

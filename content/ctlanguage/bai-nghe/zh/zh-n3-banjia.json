@@ -1,0 +1,45 @@
+{
+ "id": "zh-n3-banjia",
+ "nn": "zh",
+ "cap": "HSK3",
+ "tua": "帮我搬家",
+ "tuaViet": "Giúp mình chuyển nhà",
+ "gioiThieu": "Lưu Dương nhờ bạn giúp chuyển nhà, nhưng thời tiết cuối tuần không thuận.",
+ "nguoi": [
+  {"ma": "A", "ten": "{刘洋|Liú Yáng}", "giong": "zh-nam"},
+  {"ma": "B", "ten": "{周婷|Zhōu Tíng}", "giong": "zh-nu"}
+ ],
+ "dong": [
+  {"ai": "A", "t": "{周婷|Zhōu Tíng}，{这个|zhège}{星期六|xīngqīliù}{你|nǐ}{忙|máng}{吗|ma}？", "v": "Chu Đình, thứ Bảy này cậu có bận không?"},
+  {"ai": "B", "t": "{不|bú}{太|tài}{忙|máng}，{怎么|zěnme}{了|le}？", "v": "Không bận lắm, sao thế?"},
+  {"ai": "A", "t": "{我|wǒ}{要|yào}{搬家|bānjiā}，{东西|dōngxi}{比较|bǐjiào}{多|duō}，{想|xiǎng}{请|qǐng}{你|nǐ}{帮忙|bāngmáng}。", "v": "Tớ sắp chuyển nhà, đồ hơi nhiều, muốn nhờ cậu giúp."},
+  {"ai": "B", "t": "{没|méi}{问题|wèntí}。{你|nǐ}{现在|xiànzài}{的|de}{房子|fángzi}{不|bú}{是|shì}{挺|tǐng}{好|hǎo}{的|de}{吗|ma}？", "v": "Không vấn đề gì. Nhà cậu đang ở tốt mà?"},
+  {"ai": "A", "t": "{房子|fángzi}{是|shì}{不错|búcuò}，{但是|dànshì}{每天|měitiān}{坐|zuò}{地铁|dìtiě}{上班|shàngbān}{要|yào}{一|yí}{个|gè}{半|bàn}{小时|xiǎoshí}，{太|tài}{累|lèi}{了|le}。", "v": "Nhà thì ổn, nhưng ngày nào đi tàu điện ngầm đi làm cũng mất tiếng rưỡi, mệt quá."},
+  {"ai": "B", "t": "{新|xīn}{房子|fángzi}{离|lí}{公司|gōngsī}{近|jìn}{吗|ma}？", "v": "Nhà mới gần công ty không?"},
+  {"ai": "A", "t": "{走路|zǒulù}{十|shí}{分钟|fēnzhōng}{就|jiù}{到|dào}。{不过|búguò}，{比|bǐ}{现在|xiànzài}{的|de}{小|xiǎo}{一点儿|yìdiǎnr}。", "v": "Đi bộ mười phút là tới. Có điều nhỏ hơn chỗ hiện tại một chút."},
+  {"ai": "B", "t": "{住|zhù}{得|de}{近|jìn}{更|gèng}{重要|zhòngyào}。{对|duì}{了|le}，{我|wǒ}{听说|tīngshuō}{星期六|xīngqīliù}{要|yào}{下|xià}{大雨|dàyǔ}。", "v": "Ở gần quan trọng hơn. À, tớ nghe nói thứ Bảy mưa to đấy."},
+  {"ai": "A", "t": "{真的|zhēnde}{吗|ma}？{我|wǒ}{的|de}{书|shū}{和|hé}{电脑|diànnǎo}{都|dōu}{怕|pà}{水|shuǐ}。", "v": "Thật à? Sách với máy tính của tớ đều sợ nước."},
+  {"ai": "B", "t": "{那|nà}{就|jiù}{星期天|xīngqītiān}{搬|bān}{吧|ba}，{星期天|xīngqītiān}{是|shì}{晴天|qíngtiān}，{我|wǒ}{也|yě}{有|yǒu}{时间|shíjiān}。", "v": "Vậy chuyển Chủ nhật đi, Chủ nhật trời nắng, tớ cũng rảnh."},
+  {"ai": "A", "t": "{太|tài}{好|hǎo}{了|le}，{我|wǒ}{马上|mǎshàng}{给|gěi}{搬家|bānjiā}{公司|gōngsī}{打|dǎ}{电话|diànhuà}。", "v": "Tốt quá, tớ gọi ngay cho công ty chuyển nhà."},
+  {"ai": "B", "t": "{还有|háiyǒu}，{别|bié}{把|bǎ}{书|shū}{都|dōu}{放|fàng}{在|zài}{一|yí}{个|gè}{箱子|xiāngzi}{里|lǐ}，{太|tài}{重|zhòng}{了|le}{搬|bān}{不|bú}{动|dòng}。", "v": "Còn nữa, đừng bỏ hết sách vào một thùng, nặng quá không bê nổi đâu."},
+  {"ai": "A", "t": "{知道|zhīdào}{了|le}。{搬|bān}{完|wán}{以后|yǐhòu}，{我|wǒ}{请|qǐng}{你|nǐ}{吃|chī}{火锅|huǒguō}！", "v": "Tớ biết rồi. Chuyển xong tớ mời cậu ăn lẩu!"}
+ ],
+ "tuVung": [
+  {"chu": "搬家", "doc": "bānjiā", "nghia": "chuyển nhà"},
+  {"chu": "帮忙", "doc": "bāngmáng", "nghia": "giúp đỡ"},
+  {"chu": "地铁", "doc": "dìtiě", "nghia": "tàu điện ngầm"},
+  {"chu": "离", "doc": "lí", "nghia": "cách (khoảng cách)"},
+  {"chu": "不过", "doc": "búguò", "nghia": "có điều, nhưng"},
+  {"chu": "晴天", "doc": "qíngtiān", "nghia": "ngày nắng"},
+  {"chu": "马上", "doc": "mǎshàng", "nghia": "ngay lập tức"},
+  {"chu": "箱子", "doc": "xiāngzi", "nghia": "thùng, va li"},
+  {"chu": "重", "doc": "zhòng", "nghia": "nặng"},
+  {"chu": "搬不动", "doc": "bānbúdòng", "nghia": "bê không nổi"}
+ ],
+ "cauHoi": [
+  {"question": "Vì sao Lưu Dương muốn chuyển nhà?", "options": ["Tiền thuê nhà tăng", "Nhà cũ bị dột", "Nhà đang ở quá nhỏ", "Đi làm quá xa"], "answer": "Đi làm quá xa", "correctIndex": 3, "explanation": "每天坐地铁上班要一个半小时，太累了. Nhà cũ thì anh ấy khen 不错."},
+  {"question": "So với nhà cũ, nhà mới thế nào?", "options": ["Gần công ty hơn nhưng nhỏ hơn", "Đẹp hơn nhưng xa ga tàu", "Nhỏ hơn và xa công ty hơn", "Gần công ty hơn và rộng hơn nhiều"], "answer": "Gần công ty hơn nhưng nhỏ hơn", "correctIndex": 0, "explanation": "走路十分钟就到 (gần) và 比现在的小一点儿 (nhỏ hơn một chút)."},
+  {"question": "Vì sao hai người đổi sang Chủ nhật?", "options": ["Công ty chuyển nhà kín lịch", "Thứ Bảy Chu Đình phải đi làm", "Thứ Bảy có mưa to", "Thứ Bảy Lưu Dương phải trả máy tính"], "answer": "Thứ Bảy có mưa to", "correctIndex": 2, "explanation": "我听说星期六要下大雨. Sách và máy tính 都怕水 (đều sợ nước)."},
+  {"question": "Chu Đình khuyên gì về sách?", "options": ["Bọc kín để tránh mưa", "Chia ra nhiều thùng", "Bán bớt sách cũ", "Mang sách đi trước"], "answer": "Chia ra nhiều thùng", "correctIndex": 1, "explanation": "别把书都放在一个箱子里，太重了搬不动: dồn hết vào một thùng thì nặng, bê không nổi."}
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "ja-n4-wasuremono",
+ "nn": "ja",
+ "cap": "N4",
+ "tua": "電車にかばんを忘れました",
+ "tuaViet": "Để quên túi trên tàu",
+ "gioiThieu": "Một hành khách báo với nhân viên nhà ga rằng mình để quên túi trên tàu.",
+ "nguoi": [
+  {"ma": "A", "ten": "お{客|きゃく}さん", "giong": "ja2-nu"},
+  {"ma": "B", "ten": "{駅員|えきいん}", "giong": "ja-nam"}
+ ],
+ "dong": [
+  {"ai": "A", "t": "すみません。{電車|でんしゃ}にかばんを{忘|わす}れてしまいました。", "v": "Xin lỗi. Tôi lỡ để quên túi trên tàu mất rồi."},
+  {"ai": "B", "t": "{何時|なんじ}ごろの{電車|でんしゃ}ですか。", "v": "Chuyến khoảng mấy giờ ạ?"},
+  {"ai": "A", "t": "{8時|はちじ}ごろの{電車|でんしゃ}で、この{駅|えき}で{降|お}りました。", "v": "Chuyến khoảng tám giờ, tôi xuống ở ga này."},
+  {"ai": "B", "t": "どんなかばんですか。", "v": "Túi trông thế nào ạ?"},
+  {"ai": "A", "t": "{小|ちい}さくて{黒|くろ}いかばんです。{赤|あか}いリボンが{付|つ}いています。", "v": "Túi nhỏ màu đen, có gắn nơ đỏ."},
+  {"ai": "B", "t": "{中|なか}には{何|なに}が{入|はい}っていますか。", "v": "Bên trong có gì ạ?"},
+  {"ai": "A", "t": "{本|ほん}とお{弁当|べんとう}です。{財布|さいふ}は{手|て}に{持|も}っていました。", "v": "Sách và cơm hộp. Ví thì tôi cầm ở tay."},
+  {"ai": "B", "t": "{少々|しょうしょう}お{待|ま}ちください。……{終点|しゅうてん}の{駅|えき}に、{同|おな}じようなかばんが{届|とど}いているそうです。", "v": "Xin chờ một chút… Nghe nói ở ga cuối có người đem tới một chiếc túi giống vậy."},
+  {"ai": "A", "t": "よかった。{今|いま}から{取|と}りに{行|い}ってもいいですか。", "v": "May quá. Giờ tôi tới lấy được không?"},
+  {"ai": "B", "t": "はい。{名前|なまえ}がわかるカードなどを{見|み}せてください。", "v": "Được ạ. Khi tới, xin cho xem thẻ hay giấy tờ có ghi tên."},
+  {"ai": "A", "t": "わかりました。お{弁当|べんとう}は、もう{食|た}べられないかもしれませんね。", "v": "Tôi hiểu rồi. Cơm hộp chắc không ăn được nữa nhỉ."},
+  {"ai": "B", "t": "{今日|きょう}は{暑|あつ}いですから、{食|た}べないほうがいいと{思|おも}います。", "v": "Hôm nay nóng, tôi nghĩ không nên ăn đâu ạ."}
+ ],
+ "tuVung": [
+  {"chu": "忘れる", "doc": "わすれる", "nghia": "quên, để quên"},
+  {"chu": "降りる", "doc": "おりる", "nghia": "xuống (xe, tàu)"},
+  {"chu": "付く", "doc": "つく", "nghia": "gắn, đính vào"},
+  {"chu": "財布", "doc": "さいふ", "nghia": "ví"},
+  {"chu": "終点", "doc": "しゅうてん", "nghia": "ga cuối, bến cuối"},
+  {"chu": "届く", "doc": "とどく", "nghia": "được chuyển tới"},
+  {"chu": "取る", "doc": "とる", "nghia": "lấy"},
+  {"chu": "見せる", "doc": "みせる", "nghia": "cho xem"}
+ ],
+ "cauHoi": [
+  {"question": "Chiếc túi trông thế nào?", "options": ["Nhỏ, màu đen, có nơ đỏ", "Nhỏ, màu đỏ, có nơ đen", "To, màu đen, có nơ đỏ", "Nhỏ, màu đen, không có nơ"], "answer": "Nhỏ, màu đen, có nơ đỏ", "correctIndex": 0, "explanation": "小さくて黒いかばん (nhỏ, đen) và 赤いリボンが付いています (có gắn nơ đỏ)."},
+  {"question": "Hành khách vẫn cầm thứ gì ở tay?", "options": ["Sách", "Vé tàu", "Ví", "Cơm hộp"], "answer": "Ví", "correctIndex": 2, "explanation": "財布は手に持っていました: 財布 là ví. Sách và cơm hộp thì nằm trong túi."},
+  {"question": "Chiếc túi giống vậy đang ở đâu?", "options": ["Ở đồn cảnh sát", "Vẫn ở trên tàu", "Ở ga này", "Ở ga cuối"], "answer": "Ở ga cuối", "correctIndex": 3, "explanation": "終点の駅に……届いているそうです: そう ở đây là nghe nói lại."},
+  {"question": "Vì sao nhân viên khuyên không ăn cơm hộp?", "options": ["Vì không được ăn trong ga", "Vì cơm hộp là của người khác", "Vì hôm nay trời nóng", "Vì cơm hộp bị đổ"], "answer": "Vì hôm nay trời nóng", "correctIndex": 2, "explanation": "今日は暑いですから、食べないほうがいい: 〜ないほうがいい là không nên."}
+ ]
+}

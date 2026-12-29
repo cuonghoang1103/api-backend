@@ -14,14 +14,15 @@ import { MANIFEST } from './bai/manifest';
 const INTRO: Lesson = {
   id: 'bat-dau',
   kind: 'intro',
-  title: 'Bắt đầu tại đây — lộ trình từ 0 đến N1',
-  goal: 'Biết khoá JP dạy gì, đi theo lộ trình nào từ N5 tới N1, và học mỗi ngày ra sao để nói được chứ không chỉ đọc được.',
+  title: 'Bắt đầu tại đây — học gì, theo thứ tự nào',
+  goal: 'Biết khoá JP dạy gì, đường từ N5 tới N1 gồm những chặng nào, và học mỗi ngày ra sao để nói được chứ không chỉ đọc được.',
   minutes: 8,
   blocks: [
     {
       t: 'recap',
       items: [
-        'Khoá đi từ **con số 0** (chưa biết chữ nào) tới **N1** — cấp cao nhất của kỳ thi năng lực tiếng Nhật JLPT.',
+        `**Đang có:** Bài 0 (bảng chữ) và Bài 1 tới Bài ${Math.max(...Object.keys(MANIFEST).map(Number))} của N5. Các bài N5 sau đó đang soạn, ghi "sắp có" trong mục lục.`,
+        'Đích lâu dài là **N1**, cấp cao nhất của kỳ thi JLPT, nhưng N4 trở lên **chưa có bài** trong khoá này. Muốn học tiếp ngay, hãy sang khoá Dekiru ở mục **Bài giảng trên lớp**.',
         'Mỗi cấp chia thành bài nhỏ ~60–90 phút: **hội thoại → từ vựng → ngữ pháp → chữ Hán → nghe → nói → bài tập**.',
         'Mọi câu tiếng Nhật đều có 🔊 giọng Nhật chuẩn, furigana (bật/tắt được) và romaji.',
         '📞 **Luyện nói với CuongMini**: gọi gia sư robot, đọc theo câu mẫu, máy chấm phát âm từng chữ và sửa bằng tiếng Việt.',
@@ -111,7 +112,7 @@ export const DAYS: Day[] = OUTLINE.map(({ n, title }) => ({
 export const JP = defineCourse({
   stage: 'jp1',
   storageKey: 'jp-v1',
-  title: 'JP · Tiếng Nhật từ 0 đến N1',
+  title: 'JP · Tiếng Nhật từ con số 0, N5',
   backHref: '/language',
   unit: 'Bài',
   shownNum: (n) => n - 1,

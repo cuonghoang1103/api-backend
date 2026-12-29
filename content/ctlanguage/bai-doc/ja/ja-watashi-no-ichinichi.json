@@ -1,0 +1,45 @@
+{
+ "id": "ja-watashi-no-ichinichi",
+ "nn": "ja",
+ "cap": "N5",
+ "tua": "私の一日",
+ "tuaViet": "Một ngày của tôi",
+ "gioiThieu": "Một nhân viên công ty kể lại ngày thường của mình, từ sáu giờ sáng tới mười một giờ đêm.",
+ "chuDe": "Đời thường",
+ "cu": true,
+ "sua": "Bản cũ kể tắm hai lần trong ngày; buổi tối đổi thành ngâm bồn (お風呂) cho tự nhiên.",
+ "doan": [
+  [
+   {"t": "{私|わたし}は{毎朝|まいあさ}{6時|ろくじ}に{起|お}きます。", "v": "Mỗi sáng tôi dậy lúc sáu giờ."},
+   {"t": "{起|お}きてから、{顔|かお}を{洗|あら}って、{朝|あさ}ご{飯|はん}を{食|た}べます。", "v": "Dậy rồi, tôi rửa mặt và ăn sáng."},
+   {"t": "{朝|あさ}ご{飯|はん}はいつもパンと{卵|たまご}とコーヒーです。", "v": "Bữa sáng lúc nào cũng là bánh mì, trứng và cà phê."},
+   {"t": "{7時半|しちじはん}に{家|いえ}を{出|で}て、{電車|でんしゃ}で{会社|かいしゃ}へ{行|い}きます。", "v": "Bảy rưỡi tôi ra khỏi nhà, đi tàu điện tới công ty."},
+   {"t": "{会社|かいしゃ}は{9時|くじ}から{5時|ごじ}までです。", "v": "Công ty làm từ chín giờ tới năm giờ."}
+  ],
+  [
+   {"t": "{仕事|しごと}が{終|お}わってから、ときどきスーパーで{買|か}い{物|もの}をします。", "v": "Xong việc, thỉnh thoảng tôi mua đồ ở siêu thị."},
+   {"t": "うちへ{帰|かえ}って、{晩|ばん}ご{飯|はん}を{作|つく}ります。", "v": "Về nhà, tôi nấu bữa tối."},
+   {"t": "{晩|ばん}ご{飯|はん}の{後|あと}で、{日本語|にほんご}を{1時間|いちじかん}{勉強|べんきょう}します。", "v": "Sau bữa tối, tôi học tiếng Nhật một tiếng."},
+   {"t": "それから、お{風呂|ふろ}に{入|はい}って、{11時|じゅういちじ}ごろ{寝|ね}ます。", "v": "Sau đó tôi tắm bồn rồi đi ngủ khoảng mười một giờ."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "毎朝", "doc": "まいあさ", "nghia": "mỗi sáng"},
+  {"chu": "起きる", "doc": "おきる", "nghia": "thức dậy"},
+  {"chu": "洗う", "doc": "あらう", "nghia": "rửa, giặt"},
+  {"chu": "卵", "doc": "たまご", "nghia": "trứng"},
+  {"chu": "出る", "doc": "でる", "nghia": "ra khỏi"},
+  {"chu": "会社", "doc": "かいしゃ", "nghia": "công ty"},
+  {"chu": "終わる", "doc": "おわる", "nghia": "kết thúc, xong"},
+  {"chu": "買い物", "doc": "かいもの", "nghia": "việc mua sắm"},
+  {"chu": "お風呂に入る", "doc": "おふろにはいる", "nghia": "tắm bồn"},
+  {"chu": "ごろ", "nghia": "khoảng (đứng sau giờ giấc)"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Người viết ra khỏi nhà lúc mấy giờ?", "options": ["6 giờ", "7 giờ 30", "9 giờ", "5 giờ chiều"], "correctIndex": 1, "explanation": "7時半に家を出て: 半 là rưỡi. 6時 là giờ dậy, 9時 là giờ vào làm."},
+  {"id": "q2", "kind": "mc", "prompt": "Bữa sáng của người viết thường có gì?", "options": ["Cơm và cá", "Bánh mì và sữa", "Chỉ uống cà phê", "Bánh mì, trứng và cà phê"], "correctIndex": 3, "explanation": "パンと卵とコーヒー: と nối các danh từ, nghĩa là \"và\"."},
+  {"id": "q3", "kind": "mc", "prompt": "Người viết đi mua đồ ở siêu thị bao lâu một lần?", "options": ["Thỉnh thoảng", "Ngày nào cũng đi", "Mỗi tuần đúng một lần", "Không bao giờ đi"], "correctIndex": 0, "explanation": "ときどきスーパーで買い物をします: ときどき là thỉnh thoảng."},
+  {"id": "q4", "kind": "mc", "prompt": "Việc nào làm ngay sau bữa tối?", "options": ["Tắm bồn", "Nấu ăn", "Học tiếng Nhật", "Đi siêu thị"], "correctIndex": 2, "explanation": "晩ご飯の後で、日本語を勉強します. Tắm là việc sau đó nữa, có それから dẫn vào."},
+  {"id": "q5", "kind": "mc", "prompt": "起きてから、顔を洗って trong bài nghĩa là gì?", "options": ["Rửa mặt rồi mới dậy", "Dậy rồi thì rửa mặt", "Vừa dậy vừa nghe nhạc", "Dậy vì phải rửa mặt"], "correctIndex": 1, "explanation": "Động từ thể て + から nghĩa là \"sau khi làm việc đó\". Việc đứng trước xảy ra trước."}
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "zh-jiu-shu-zhitiao",
+ "nn": "zh",
+ "cap": "HSK4",
+ "tua": "旧书里的纸条",
+ "tuaViet": "Mảnh giấy trong cuốn sách cũ",
+ "gioiThieu": "Mượn một cuốn sách cũ ở thư viện, người viết tìm thấy lời nhắn của một người không quen.",
+ "chuDe": "Đời thường",
+ "doan": [
+  [
+   {"t": "{去年|qùnián}{冬天|dōngtiān}，{我|wǒ}{在|zài}{学校|xuéxiào}{图书馆|túshūguǎn}{借|jiè}{了|le}{一|yì}{本|běn}{旧|jiù}{小说|xiǎoshuō}。", "v": "Mùa đông năm ngoái, tôi mượn một cuốn tiểu thuyết cũ ở thư viện trường."},
+   {"t": "{读|dú}{到|dào}{一半|yíbàn}{的|de}{时候|shíhou}，{书|shū}{里|lǐ}{掉|diào}{出|chū}{一|yì}{张|zhāng}{小|xiǎo}{纸条|zhǐtiáo}，{上面|shàngmiàn}{写|xiě}{着|zhe}：“{如果|rúguǒ}{你|nǐ}{也|yě}{觉得|juéde}{这|zhè}{一|yí}{页|yè}{很|hěn}{难过|nánguò}，{就|jiù}{去|qù}{外面|wàimiàn}{走走|zǒuzǒu}{吧|ba}。”", "v": "Đọc được một nửa thì từ trong sách rơi ra một mảnh giấy nhỏ, trên đó viết: \"Nếu bạn cũng thấy trang này buồn quá thì ra ngoài đi dạo một chút nhé.\""}
+  ],
+  [
+   {"t": "{我|wǒ}{不|bù}{知道|zhīdào}{这|zhè}{是|shì}{谁|shéi}{写|xiě}{的|de}，{也|yě}{不|bù}{知道|zhīdào}{是|shì}{什么|shénme}{时候|shíhou}{写|xiě}{的|de}。", "v": "Tôi không biết ai viết, cũng không biết viết từ bao giờ."},
+   {"t": "{那|nà}{段|duàn}{时间|shíjiān}{我|wǒ}{刚|gāng}{换|huàn}{了|le}{专业|zhuānyè}，{压力|yālì}{很|hěn}{大|dà}，{每天|měitiān}{除了|chúle}{上课|shàngkè}{就是|jiùshì}{躲|duǒ}{在|zài}{房间|fángjiān}{里|lǐ}。", "v": "Hồi đó tôi vừa đổi ngành học, áp lực rất lớn, mỗi ngày ngoài lên lớp ra chỉ trốn trong phòng."},
+   {"t": "{可是|kěshì}{看完|kànwán}{那|nà}{张|zhāng}{纸条|zhǐtiáo}，{我|wǒ}{真的|zhēnde}{穿|chuān}{上|shàng}{大衣|dàyī}，{出去|chūqù}{走|zǒu}{了|le}{半个|bànge}{小时|xiǎoshí}。", "v": "Vậy mà đọc xong mảnh giấy đó, tôi mặc áo khoác vào thật, ra ngoài đi bộ nửa tiếng."},
+   {"t": "{外面|wàimiàn}{的|de}{空气|kōngqì}{很|hěn}{冷|lěng}，{我|wǒ}{的|de}{心情|xīnqíng}{却|què}{慢慢|mànmàn}{好|hǎo}{了|le}{起来|qǐlai}。", "v": "Không khí bên ngoài rất lạnh, thế mà lòng tôi lại dần nhẹ đi."}
+  ],
+  [
+   {"t": "{还|huán}{书|shū}{以前|yǐqián}，{我|wǒ}{把|bǎ}{那|nà}{张|zhāng}{纸条|zhǐtiáo}{放|fàng}{回|huí}{原来|yuánlái}{的|de}{地方|dìfang}，{又|yòu}{在|zài}{后面|hòumian}{加|jiā}{了|le}{一|yí}{句|jù}：“{我|wǒ}{去|qù}{走|zǒu}{了|le}，{谢谢|xièxie}{你|nǐ}。”", "v": "Trước khi trả sách, tôi đặt mảnh giấy lại chỗ cũ, rồi viết thêm một câu ở mặt sau: \"Tôi đã đi dạo rồi, cảm ơn bạn.\""},
+   {"t": "{今年|jīnnián}{春天|chūntiān}，{我|wǒ}{忽然|hūrán}{想|xiǎng}{起|qǐ}{这|zhè}{件|jiàn}{事|shì}，{又|yòu}{去|qù}{找|zhǎo}{那|nà}{本|běn}{书|shū}。", "v": "Mùa xuân năm nay, tôi chợt nhớ chuyện này, lại đi tìm cuốn sách ấy."},
+   {"t": "{纸条|zhǐtiáo}{还|hái}{在|zài}，{不过|búguò}{上面|shàngmiàn}{已经|yǐjīng}{有|yǒu}{五|wǔ}{个|gè}{人|rén}{的|de}{字|zì}{了|le}。", "v": "Mảnh giấy vẫn còn, nhưng trên đó đã có nét chữ của năm người."},
+   {"t": "{最后|zuìhòu}{一|yí}{个|gè}{人|rén}{写|xiě}{的|de}{是|shì}：“{今天|jīntiān}{下雨|xiàyǔ}，{我|wǒ}{明天|míngtiān}{再|zài}{去|qù}。”", "v": "Người cuối cùng viết: \"Hôm nay trời mưa, mai tôi đi.\""}
+  ],
+  [
+   {"t": "{我|wǒ}{站|zhàn}{在|zài}{书架|shūjià}{旁边|pángbiān}{笑|xiào}{了|le}{很|hěn}{久|jiǔ}。", "v": "Tôi đứng cạnh kệ sách cười mãi."},
+   {"t": "{我们|wǒmen}{五|wǔ}{个|gè}{人|rén}{从来|cónglái}{没|méi}{见|jiàn}{过|guo}{面|miàn}，{却|què}{好像|hǎoxiàng}{一起|yìqǐ}{散|sàn}{了|le}{一次|yícì}{步|bù}。", "v": "Năm người chúng tôi chưa từng gặp nhau, mà như thể đã cùng đi dạo một lần."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "借", "doc": "jiè", "nghia": "mượn; cho mượn"},
+  {"chu": "掉", "doc": "diào", "nghia": "rơi"},
+  {"chu": "纸条", "doc": "zhǐtiáo", "nghia": "mảnh giấy nhỏ"},
+  {"chu": "页", "doc": "yè", "nghia": "trang (sách)"},
+  {"chu": "难过", "doc": "nánguò", "nghia": "buồn"},
+  {"chu": "专业", "doc": "zhuānyè", "nghia": "chuyên ngành"},
+  {"chu": "压力", "doc": "yālì", "nghia": "áp lực"},
+  {"chu": "躲", "doc": "duǒ", "nghia": "trốn, tránh"},
+  {"chu": "心情", "doc": "xīnqíng", "nghia": "tâm trạng"},
+  {"chu": "却", "doc": "què", "nghia": "lại, thế mà"},
+  {"chu": "还", "doc": "huán", "nghia": "trả lại (đọc hái thì là \"còn, vẫn\")"},
+  {"chu": "原来", "doc": "yuánlái", "nghia": "vốn, ban đầu"},
+  {"chu": "忽然", "doc": "hūrán", "nghia": "bỗng nhiên"},
+  {"chu": "从来", "doc": "cónglái", "nghia": "trước nay (thường đi với 没, 不)"},
+  {"chu": "散步", "doc": "sànbù", "nghia": "đi dạo"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "{纸条|zhǐtiáo}{是|shì}{从|cóng}{哪儿|nǎr}{来|lái}{的|de}？", "options": ["{老师|lǎoshī}{给|gěi}“{我|wǒ}”{的|de}", "{夹|jiā}{在|zài}{旧|jiù}{小说|xiǎoshuō}{里|lǐ}{的|de}", "{朋友|péngyou}{寄|jì}{来|lái}{的|de}", "“{我|wǒ}”{在|zài}{路上|lùshang}{捡|jiǎn}{到|dào}{的|de}"], "correctIndex": 1, "explanation": "书里掉出一张小纸条: mảnh giấy rơi ra từ trong cuốn tiểu thuyết cũ. 夹 là kẹp."},
+  {"id": "q2", "kind": "mc", "prompt": "“{我|wǒ}”{那|nà}{段|duàn}{时间|shíjiān}{为什么|wèishénme}{压力|yālì}{很|hěn}{大|dà}？", "options": ["{刚|gāng}{换|huàn}{了|le}{专业|zhuānyè}", "{找|zhǎo}{不|bú}{到|dào}{工作|gōngzuò}", "{身体|shēntǐ}{不|bù}{好|hǎo}", "{小说|xiǎoshuō}{没|méi}{读|dú}{完|wán}"], "correctIndex": 0, "explanation": "我刚换了专业，压力很大: vừa đổi ngành nên áp lực lớn."},
+  {"id": "q3", "kind": "mc", "prompt": "“{我|wǒ}”{看完|kànwán}{纸条|zhǐtiáo}{以后|yǐhòu}{做|zuò}{了|le}{什么|shénme}？", "options": ["{马上|mǎshàng}{把|bǎ}{书|shū}{还|huán}{了|le}", "{打电话|dǎdiànhuà}{给|gěi}{朋友|péngyou}", "{继续|jìxù}{躲|duǒ}{在|zài}{房间|fángjiān}{里|lǐ}{看|kàn}{小说|xiǎoshuō}", "{出去|chūqù}{走|zǒu}{了|le}{半个|bànge}{小时|xiǎoshí}"], "correctIndex": 3, "explanation": "我真的穿上大衣，出去走了半个小时: 真的 cho thấy tác giả làm đúng theo lời nhắn. Trả sách là chuyện sau đó."},
+  {"id": "q4", "kind": "mc", "prompt": "{最后|zuìhòu}{一|yí}{个|gè}{人|rén}{写|xiě}“{我|wǒ}{明天|míngtiān}{再|zài}{去|qù}”，{是|shì}{要|yào}{去|qù}{做|zuò}{什么|shénme}？", "options": ["{去|qù}{图书馆|túshūguǎn}{还|huán}{书|shū}", "{去|qù}{买|mǎi}{伞|sǎn}", "{去|qù}{外面|wàimiàn}{走走|zǒuzǒu}", "{去|qù}{见|jiàn}{前面|qiánmiàn}{几|jǐ}{个|gè}{人|rén}"], "correctIndex": 2, "explanation": "Người này trả lời lời nhắn đầu tiên 就去外面走走吧. Trời mưa nên hẹn mai mới đi dạo."},
+  {"id": "q5", "kind": "mc", "prompt": "“{好像|hǎoxiàng}{一起|yìqǐ}{散|sàn}{了|le}{一次|yícì}{步|bù}”{说明|shuōmíng}“{我|wǒ}”{有|yǒu}{什么|shénme}{感觉|gǎnjué}？", "options": ["{后悔|hòuhuǐ}{没有|méiyǒu}{早点|zǎodiǎn}{认识|rènshi}{他们|tāmen}", "{觉得|juéde}{和|hé}{陌生人|mòshēngrén}{有|yǒu}{了|le}{联系|liánxì}", "{觉得|juéde}{一个人|yígèrén}{散步|sànbù}{太|tài}{累|lèi}", "{担心|dānxīn}{有人|yǒurén}{把|bǎ}{纸条|zhǐtiáo}{拿|ná}{走|zǒu}"], "correctIndex": 1, "explanation": "Năm người chưa hề gặp mặt nhưng cùng làm một việc theo mảnh giấy, nên tác giả thấy gần gũi với người lạ (陌生人)."}
+ ]
+}

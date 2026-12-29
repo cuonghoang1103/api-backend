@@ -151,6 +151,10 @@ const HSK1: H[] = [
   { c: '奶', s: 5, p: 'nǎi', m: 'Bà, sữa', rad: '女', mn: 'Nữ (女) + 乃 — bà, và sữa mẹ.', ex: [{ word: '奶奶', reading: 'nǎinai', meaningVi: 'bà nội' }, { word: '牛奶', reading: 'niúnǎi', meaningVi: 'sữa bò' }] },
 ];
 
+// Chữ hay gặp sớm nên soạn chung ở đây, nhưng danh sách trong repo (`content/ctlanguage/chuan/zh/hsk30-chu.json`) xếp cấp khác.
+// CSDL đã chạy bản cũ: sửa bằng `scripts/sua-cap-chu-han.mjs`.
+const CAP_KHAC: Record<string, string> = { 入: 'HSK2', 目: 'HSK2' };
+
 async function main() {
   const lang = await prisma.language.findUnique({ where: { code: 'zh' }, select: { id: true } });
   if (!lang) { console.log('[hanzi:zh] chưa có ngôn ngữ zh — bỏ qua'); return; }
@@ -178,7 +182,7 @@ async function main() {
       data: {
         languageId: lang.id,
         char: h.c,
-        level: 'HSK1',
+        level: CAP_KHAC[h.c] ?? 'HSK1',
         strokeCount: h.s,
         pinyin: h.p,
         meaningVi: h.m,

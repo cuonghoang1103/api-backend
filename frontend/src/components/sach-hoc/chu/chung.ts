@@ -31,7 +31,7 @@ const vi = {
   ngheNut: 'Nghe',
   chinhXac: 'Chính xác.',
   chuaDungNghe: 'Chưa đúng — bấm **Nghe** lại rồi sửa và Chấm lần nữa.',
-  buoiGom: 'Buổi này gói gọn:',
+  buoiGom: 'Phần này gồm:',
   lichHoc: 'Lịch học:',
   homNayThuong: 'hôm nay',
   hocTiep: 'Học tiếp',
@@ -78,7 +78,7 @@ const vi = {
 
   // TongQuan.tsx
   tongQuanNhan: 'Tổng quan · Overview',
-  buoiGomDs: (g: number, v: number, k: number, q: number, p: number) => `${g ? `${g} điểm ngữ pháp, ` : ''}${v ? `${v} từ & cụm từ, ` : ''}${k} bài kỹ năng${q ? `, ${q} bài tập` : ''}. Khoảng ${p} phút.`,
+  buoiGomDs: (g: number, v: number, k: number, q: number, p: number) => `${g ? `${g} điểm ngữ pháp, ` : ''}${v ? `${v} từ & cụm từ, ` : ''}${k} bài kỹ năng${q ? `, ${q} bài tập` : ''}. ${dai(p, true)}`,
   dangSoan: 'Buổi này đang được soạn theo sách. Bài sẽ hiện ở đây khi soạn xong.',
   vaoHoc: 'Vào học',
   hocVideo: (n: number, p: number) => `Học bằng video — xem theo thứ tự ${n} video${p ? ` (~${p} phút)` : ''}`,
@@ -208,7 +208,7 @@ const vi = {
   gioHoc: 'Giờ học',
   luuKeHoach: 'Lưu kế hoạch',
   huy: 'Huỷ',
-  uocTinh: (con: number, dv: string, thieu: boolean, k: number, tuan: number, th: number, nam: number, g: number) => `Còn ${con} ${dv}${thieu ? ' đang có nội dung' : ''}. Học ${k} ${dv} mỗi tuần thì còn khoảng ${tuan} tuần, tầm tháng ${th}/${nam}. Một ${dv} trung bình khoảng ${soThap(g, 'vi')} giờ nếu học hết mọi mục, tức khoảng ${soThap(g * k, 'vi')} giờ mỗi tuần.`,
+  uocTinh: (con: number, dv: string, thieu: boolean, k: number, tuan: number, th: number, nam: number, g: number, gc: number) => `Còn ${con} ${dv}${thieu ? ' đang có nội dung' : ''}. Học ${k} ${dv} mỗi tuần thì còn khoảng ${tuan} tuần, tầm tháng ${th}/${nam}. Một ${dv} có khoảng ${soThap(gc, 'vi')} giờ phần chính${g > gc ? `, làm hết cả ôn tập và luyện thêm thì khoảng ${soThap(g, 'vi')} giờ` : ''}.${gc >= 2 ? ` Chia phần chính thành buổi 45 phút thì mỗi tuần khoảng ${Math.ceil(gc * k * 60 / 45)} buổi.` : ''} Số giờ là ước lượng, bạn học nhanh hay chậm hơn đều bình thường.`,
   chonMotNgay: 'Chọn ít nhất một ngày để thấy thời gian cần học.',
   hocDeu: 'Học đều quan trọng hơn học nhiều.',
   lichTom: (thu: string, gio: string, dau: string, cuoi: string) => `Học **${thu}** lúc **${gio}**, bắt đầu ${dau}. Dự kiến xong: **${cuoi}**.`,
@@ -581,13 +581,15 @@ const vi = {
   thuLai: 'Thử lại',
   daHocXong: 'Đã học xong',
   danhDau: 'Đánh dấu đã học',
+  xongRoiSang: 'Học xong rồi, sang:',
+  sangChuaXong: 'Chưa xong, sang phần sau',
   xoaDiem: 'Xoá điểm và làm lại',
   baiTiepNhan: 'Bài tiếp:',
   xemTongKet: (n: number, _t: string) => `Xem tổng kết buổi ${n}`,
   amHaySai: 'những âm người Việt hay đọc sai',
 
   // CaNgay.tsx
-  gomCo: (g: number, v: number, k: number, q: number, p: number) => `${[g && `${g} điểm ngữ pháp`, v && `${v} từ và cụm từ`, k && `${k} bài kỹ năng`, q && `${q} bài tập`].filter(Boolean).join(', ')}. Khoảng ${p} phút.`,
+  gomCo: (g: number, v: number, k: number, q: number, p: number) => `${[g && `${g} điểm ngữ pháp`, v && `${v} từ và cụm từ`, k && `${k} bài kỹ năng`, q && `${q} bài tập`].filter(Boolean).join(', ')}. ${dai(p, true)}`,
   batDau: 'Bắt đầu',
   onLaiDau: 'Ôn lại từ đầu',
   moiVao: 'Mới vào khoá?',
@@ -717,7 +719,7 @@ const en: typeof vi = {
   cauChuaLam: (n) => `${n} not answered`,
   vietHoa: (t) => `Names take a capital: **${t}** (the IELTS test accepts either).`,
   tongQuanNhan: 'Overview',
-  buoiGomDs: (g, v, k, q, p) => `${[g && so(g, 'grammar point'), v && so(v, 'word or phrase', 'words and phrases'), k && so(k, 'skills section'), q && so(q, 'exercise')].filter(Boolean).join(', ')}. About ${p} min.`,
+  buoiGomDs: (g, v, k, q, p) => `${[g && so(g, 'grammar point'), v && so(v, 'word or phrase', 'words and phrases'), k && so(k, 'skills section'), q && so(q, 'exercise')].filter(Boolean).join(', ')}. ${dai(p, false)}`,
   dangSoan: 'This part is still being written. It will appear here when it is ready.',
   vaoHoc: 'Start',
   hocVideo: (n, p) => `Learn by video: ${so(n, 'video')} in order${p ? ` (~${p} min)` : ''}`,
@@ -839,7 +841,7 @@ const en: typeof vi = {
   gioHoc: 'Study time',
   luuKeHoach: 'Save plan',
   huy: 'Cancel',
-  uocTinh: (con, dv, thieu, k, tuan, th, nam, g) => `${so(con, dv)} left${thieu ? ' among those ready' : ''}. At ${k} a week that is about ${so(tuan, 'week')}, around ${tenThang(th)} ${nam}. One ${dv} takes about ${so(g, 'hour')} if you do every section, so about ${so(g * k, 'hour')} a week.`,
+  uocTinh: (con, dv, thieu, k, tuan, th, nam, g, gc) => `${so(con, dv)} left${thieu ? ' among those ready' : ''}. At ${k} a week that is about ${so(tuan, 'week')}, around ${tenThang(th)} ${nam}. One ${dv} has about ${so(gc, 'hour')} of core sections${g > gc ? `, or about ${so(g, 'hour')} with all the review and extra practice` : ''}.${gc >= 2 ? ` In 45-minute sessions, the core comes to about ${Math.ceil(gc * k * 60 / 45)} sessions a week.` : ''} These hours are estimates. Going faster or slower is fine.`,
   chonMotNgay: 'Pick at least one day to see how long it will take.',
   hocDeu: 'Steady beats fast.',
   lichTom: (thu, gio, dau, cuoi) => `**${thu}** at **${gio}**, starting ${dau}. Expected finish: **${cuoi}**.`,
@@ -1177,11 +1179,13 @@ const en: typeof vi = {
   thuLai: 'Try again',
   daHocXong: 'Done',
   danhDau: 'Mark as done',
+  xongRoiSang: 'Done, go to:',
+  sangChuaXong: 'Not done yet, skip ahead',
   xoaDiem: 'Clear scores and redo',
   baiTiepNhan: 'Next:',
   xemTongKet: (n, t) => `${t} summary`,
   amHaySai: 'sounds learners often get wrong',
-  gomCo: (g, v, k, q, p) => `${[g && so(g, 'grammar point'), v && so(v, 'word or phrase', 'words and phrases'), k && so(k, 'skills section'), q && so(q, 'exercise')].filter(Boolean).join(', ')}. About ${p} min.`,
+  gomCo: (g, v, k, q, p) => `${[g && so(g, 'grammar point'), v && so(v, 'word or phrase', 'words and phrases'), k && so(k, 'skills section'), q && so(q, 'exercise')].filter(Boolean).join(', ')}. ${dai(p, false)}`,
   batDau: 'Start',
   onLaiDau: 'Review from the start',
   moiVao: 'New here?',
@@ -1230,6 +1234,13 @@ const en: typeof vi = {
   loiMicro: 'The microphone did not open. Allow your browser to use it, then try again.',
   gianDoan: 'The answer was cut off (the page reloaded or the connection dropped).',
   ghiChuTiengViet: 'Lesson explanations are in Vietnamese for now.',
+};
+
+/** Thời lượng một phần. Dài hơn hai giờ thì nói theo giờ và nhắc chia nhiều buổi: "khoảng 1025 phút" làm người học tưởng phải xong trong một lần ngồi. */
+const dai = (p: number, viet: boolean) => {
+  if (p <= 120) return viet ? `Khoảng ${p} phút.` : `About ${p} min.`;
+  const gio = Math.round(p / 60);
+  return viet ? `Cả thảy khoảng ${gio} giờ, tính luôn bài luyện thêm, chia ra học nhiều buổi.` : `About ${gio} hours in total with the extra practice. Spread it over several sessions.`;
 };
 
 /** Hai bảng chữ (test quét: chu/chu.test.ts). */

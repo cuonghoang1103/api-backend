@@ -1,0 +1,41 @@
+{
+ "id": "zh-wo-de-jia",
+ "nn": "zh",
+ "cap": "HSK1",
+ "tua": "我的家",
+ "tuaViet": "Gia đình tôi",
+ "gioiThieu": "Giới thiệu bốn người trong một gia đình ở Hà Nội, công việc và cuối tuần của họ.",
+ "chuDe": "Gia đình",
+ "cu": true,
+ "doan": [
+  [
+   {"t": "{我|wǒ}{家|jiā}{有|yǒu}{四|sì}{口|kǒu}{人|rén}：{爸爸|bàba}、{妈妈|māma}、{妹妹|mèimei}{和|hé}{我|wǒ}。", "v": "Nhà tôi có bốn người: bố, mẹ, em gái và tôi."},
+   {"t": "{爸爸|bàba}{是|shì}{医生|yīshēng}，{他|tā}{工作|gōngzuò}{很|hěn}{忙|máng}。", "v": "Bố là bác sĩ, công việc của bố rất bận."},
+   {"t": "{妈妈|māma}{是|shì}{老师|lǎoshī}，{她|tā}{做|zuò}{的|de}{菜|cài}{非常|fēicháng}{好吃|hǎochī}。", "v": "Mẹ là giáo viên, món mẹ nấu rất ngon."},
+   {"t": "{妹妹|mèimei}{今年|jīnnián}{上|shàng}{大学|dàxué}，{她|tā}{学|xué}{的|de}{是|shì}{经济|jīngjì}。", "v": "Em gái năm nay học đại học, ngành kinh tế."}
+  ],
+  [
+   {"t": "{我们|wǒmen}{家|jiā}{住|zhù}{在|zài}{河内|Hénèi}，{房子|fángzi}{不|bú}{大|dà}，{但是|dànshì}{很|hěn}{舒服|shūfu}。", "v": "Nhà tôi ở Hà Nội, nhà không to nhưng rất thoải mái."},
+   {"t": "{周末|zhōumò}{我们|wǒmen}{常常|chángcháng}{一起|yìqǐ}{吃饭|chīfàn}、{看|kàn}{电视|diànshì}、{聊天|liáotiān}。", "v": "Cuối tuần chúng tôi thường cùng nhau ăn cơm, xem tivi, trò chuyện."},
+   {"t": "{我|wǒ}{爱|ài}{我|wǒ}{的|de}{家|jiā}。", "v": "Tôi yêu gia đình tôi."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "口", "doc": "kǒu", "nghia": "(lượng từ) đếm số người trong nhà"},
+  {"chu": "医生", "doc": "yīshēng", "nghia": "bác sĩ"},
+  {"chu": "忙", "doc": "máng", "nghia": "bận"},
+  {"chu": "大学", "doc": "dàxué", "nghia": "đại học"},
+  {"chu": "经济", "doc": "jīngjì", "nghia": "kinh tế"},
+  {"chu": "房子", "doc": "fángzi", "nghia": "ngôi nhà, căn nhà"},
+  {"chu": "舒服", "doc": "shūfu", "nghia": "thoải mái, dễ chịu"},
+  {"chu": "周末", "doc": "zhōumò", "nghia": "cuối tuần"},
+  {"chu": "聊天", "doc": "liáotiān", "nghia": "trò chuyện"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Ai trong nhà là giáo viên?", "options": ["Bố", "Mẹ", "Em gái", "Người viết"], "correctIndex": 1, "explanation": "妈妈是老师: 老师 là giáo viên. Bố là 医生, bác sĩ."},
+  {"id": "q2", "kind": "mc", "prompt": "Em gái đang làm gì?", "options": ["Đi làm ở ngân hàng", "Học trung học", "Học đại học", "Dạy học cùng mẹ ở Hà Nội"], "correctIndex": 2, "explanation": "妹妹今年上大学: 上大学 là học đại học. 经济 (kinh tế) là ngành em học, không phải nơi làm việc."},
+  {"id": "q3", "kind": "mc", "prompt": "Ngôi nhà của gia đình thế nào?", "options": ["Rất to và mới", "To nhưng ồn", "Nhỏ và không thoải mái", "Không to nhưng thoải mái"], "correctIndex": 3, "explanation": "房子不大，但是很舒服: 但是 (nhưng) nối hai ý trái nhau, không to nhưng dễ chịu."},
+  {"id": "q4", "kind": "mc", "prompt": "Cuối tuần cả nhà thường KHÔNG làm việc nào (bài không nhắc)?", "options": ["Đi du lịch", "Ăn cơm cùng nhau", "Xem tivi", "Trò chuyện"], "correctIndex": 0, "explanation": "Bài kể 吃饭、看电视、聊天, tức ăn cơm, xem tivi, trò chuyện. Không có chuyện đi du lịch."},
+  {"id": "q5", "kind": "mc", "prompt": "Trong câu 我家有四口人, chữ 口 dùng để làm gì?", "options": ["Chỉ cái miệng của từng người", "Chỉ bốn cái cửa", "Đếm số người trong gia đình", "Nói gia đình thích ăn"], "correctIndex": 2, "explanation": "口 vốn nghĩa là miệng, ở đây là lượng từ đếm người trong một nhà. Đếm người nói chung thường dùng 个."}
+ ]
+}

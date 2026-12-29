@@ -1,0 +1,43 @@
+{
+ "id": "ja-densha-no-manaa",
+ "nn": "ja",
+ "cap": "N4",
+ "tua": "電車のマナー",
+ "tuaViet": "Phép lịch sự trên tàu điện",
+ "gioiThieu": "Gọi điện, đeo ba lô, lên xuống tàu: nên làm gì để không phiền người khác.",
+ "chuDe": "Đời sống ở Nhật",
+ "cu": true,
+ "sua": "\"Không được gọi điện\" đổi thành \"nên tránh gọi điện\" vì đây là phép lịch sự; \"tắt nguồn ở gần ghế ưu tiên\" là lời nhắc cũ, nay chủ yếu khi tàu đông.",
+ "doan": [
+  [
+   {"t": "{日本|にほん}の{電車|でんしゃ}の{中|なか}では、いくつかのマナーがあります。", "v": "Trên tàu điện Nhật có vài phép lịch sự."},
+   {"t": "まず、{電車|でんしゃ}の{中|なか}では{電話|でんわ}で{話|はな}さないほうがいいです。", "v": "Trước hết, trong tàu nên tránh nói chuyện điện thoại."},
+   {"t": "メールやゲームは{大丈夫|だいじょうぶ}ですが、{音|おと}を{出|だ}さないようにしましょう。", "v": "Nhắn tin hay chơi game thì được, nhưng chú ý đừng để phát ra tiếng."}
+  ],
+  [
+   {"t": "{優先席|ゆうせんせき}の{近|ちか}くでは、{混|こ}んでいるとき、{携帯電話|けいたいでんわ}の{電源|でんげん}を{切|き}るように{言|い}われることがあります。", "v": "Gần ghế ưu tiên, lúc đông người, có khi bạn được nhắc tắt nguồn điện thoại."},
+   {"t": "また、{混|こ}んでいる{電車|でんしゃ}では、リュックは{前|まえ}に{持|も}ちます。", "v": "Ngoài ra, khi tàu đông thì đeo ba lô ra phía trước."},
+   {"t": "{降|お}りる{人|ひと}が{先|さき}で、{乗|の}る{人|ひと}は{後|あと}です。", "v": "Người xuống đi trước, người lên đi sau."},
+   {"t": "マナーを{守|まも}って、{気持|きも}ちよく{電車|でんしゃ}に{乗|の}りましょう。", "v": "Hãy giữ phép lịch sự để ai đi tàu cũng thấy dễ chịu."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "いくつか", "nghia": "vài, một số"},
+  {"chu": "大丈夫", "doc": "だいじょうぶ", "nghia": "không sao, được"},
+  {"chu": "音を出す", "doc": "おとをだす", "nghia": "phát ra tiếng"},
+  {"chu": "優先席", "doc": "ゆうせんせき", "nghia": "ghế ưu tiên"},
+  {"chu": "混む", "doc": "こむ", "nghia": "đông đúc"},
+  {"chu": "電源を切る", "doc": "でんげんをきる", "nghia": "tắt nguồn"},
+  {"chu": "降りる", "doc": "おりる", "nghia": "xuống (tàu, xe)"},
+  {"chu": "乗る", "doc": "のる", "nghia": "lên, đi (tàu, xe)"},
+  {"chu": "守る", "doc": "まもる", "nghia": "giữ, tuân theo"},
+  {"chu": "気持ちよく", "doc": "きもちよく", "nghia": "một cách dễ chịu"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "Trong tàu, việc nào nên tránh?", "options": ["Nhắn tin", "Chơi game tắt tiếng", "Nói chuyện điện thoại", "Đọc sách có bìa quá to"], "correctIndex": 2, "explanation": "電話で話さないほうがいいです: 〜ないほうがいい là \"không nên, nên tránh\". メールやゲームは大丈夫です."},
+  {"id": "q2", "kind": "mc", "prompt": "Khi tàu đông, nên mang ba lô thế nào?", "options": ["Đeo ra phía trước", "Để dưới sàn", "Đeo sau lưng như thường", "Đưa người khác giữ"], "correctIndex": 0, "explanation": "リュックは前に持ちます: 前 là phía trước, để không va vào người phía sau."},
+  {"id": "q3", "kind": "mc", "prompt": "Khi cửa tàu mở, ai đi trước?", "options": ["Người lên tàu", "Người lớn tuổi", "Người lên có mang ba lô", "Người xuống tàu"], "correctIndex": 3, "explanation": "降りる人が先で、乗る人は後です: 降りる là xuống, 乗る là lên."},
+  {"id": "q4", "kind": "mc", "prompt": "Về việc tắt nguồn điện thoại, bài nói gì?", "options": ["Lúc nào cũng phải tắt", "Lúc đông, gần ghế ưu tiên, có khi được nhắc tắt", "Chỉ cần tắt khi có nhân viên tàu đi qua nhắc nhở", "Không bao giờ cần tắt"], "correctIndex": 1, "explanation": "混んでいるとき và 言われることがあります (có khi được bảo): không phải lúc nào cũng vậy."},
+  {"id": "q5", "kind": "mc", "prompt": "音を出さないようにしましょう nghĩa là gì?", "options": ["Hãy nghe cho kỹ", "Hãy mở tiếng nhỏ", "Hãy chú ý đừng để phát ra tiếng", "Hãy hỏi trước khi mở nhạc"], "correctIndex": 2, "explanation": "〜ないようにする là cố gắng để không làm việc gì."}
+ ]
+}

@@ -8,7 +8,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useBaoKhi } from '@/components/cuongmini/gan/useBaoKhi';
 import { RotateCcw, X } from 'lucide-react';
-import { GIONG_MAC_DINH, NutNghe, css as s, phat } from './chung';
+import { GIONG_MAC_DINH, HanViet, NutNghe, css as s, phat } from './chung';
 import { chamOnThe } from '@/lib/ctlanguage/dongBo';
 import { CHAM_ON, chamThe, moTaCham, type ChamOn, type NnCTL, type TheTuCTL } from '@/lib/ctlanguage/soTu';
 import { useChu } from '@/app/language/chu/chung';
@@ -74,7 +74,7 @@ export function OnThe({ nn, the, dong, tuDoc }: { nn: NnCTL; the: TheTuCTL[]; do
                   <div onClick={(e) => e.stopPropagation()}><NutNghe chu={t.muc.chu} nn={nn} /></div>
                   {lat ? (
                     <>
-                      {t.muc.doc && t.muc.doc !== t.muc.chu ? <div className={s.theDoc}>{t.muc.doc.replace(/[『』]/g, '')}{t.muc.hanViet ? ` · ${t.muc.hanViet}` : ''}</div> : null}
+                      {t.muc.doc && t.muc.doc !== t.muc.chu ? <div className={s.theDoc}>{t.muc.doc.replace(/[『』]/g, '')}<HanViet am={t.muc.hanViet} /></div> : null}
                       <div className={s.theNghia}>{t.muc.nghiaVi || t.muc.nghiaEn || '—'}</div>
                     </>
                   ) : <div className={s.note}><RotateCcw size={13} style={{ display: 'inline' }} /> {tx.bamLat}</div>}

@@ -1,6 +1,7 @@
 'use client';
 /**
- * ✍️ Luyện viết chữ Hán TIẾNG TRUNG theo nét — HSK 3.0 cấp 1–4 (1.200 chữ giản thể), 29/11/2026.
+ * ✍️ Luyện viết chữ Hán TIẾNG TRUNG theo nét — HSK 3.0 đủ cấp 1–6 và nhóm 7–9 (3.000 chữ giản thể).
+ * 29/11/2026 cấp 1–4; 29/12/2026 thêm cấp 5, 6 và nhóm 7–9 (chuẩn gộp chung, trang chia 4 phần cho nhẹ).
  *
  * Ba chặng như trang /hanzi (dùng lại đúng `HanziWriterBox` — hanzi-writer): 1 · Xem thứ tự nét (hoạt hình) →
  * 2 · Tô theo nét mờ (chấm từng nét: sai báo đỏ, sai 3 lần thì gợi ý) → 3 · Viết từ trí nhớ (không mẫu). Viết bằng
@@ -9,7 +10,7 @@
  * Khác /hanzi (danh sách do admin soạn trong CSDL): danh sách ở đây là CHUẨN HSK, dữ liệu nét tĩnh trong repo
  * (`content/ctlanguage/zh-net`, API công khai `/ctlanguage/zh-net`) ⇒ khách luyện được, không cần đăng nhập.
  * Pinyin + âm Hán Việt + nghĩa ghép sẵn ở server từ Cầu Hán Việt; từ ghép lấy thêm từ `/ctlanguage/han-viet/:chu`.
- * Tiến độ lưu trên máy (localStorage). Chỉ tiếng Trung: `/language/ja/viet-chu` chỉ dẫn sang trang phù hợp.
+ * Tiến độ lưu trên máy (localStorage), theo TỪNG CHỮ chứ không theo cấp ⇒ thêm cấp không động tới tiến độ cũ. Chỉ tiếng Trung: `/language/ja/viet-chu` chỉ dẫn sang trang phù hợp.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { baoHoc } from '@/components/cuongmini/gan/baoHoc';
@@ -19,7 +20,7 @@ import { Check, ChevronLeft, ChevronRight, Loader2, PenTool, Play, RotateCcw, Se
 import { SectionShell, EmptyState, SpeakerButton } from '@/components/language/primitives';
 import { HanziWriterBox, type HanziWriterHandle } from '@/components/language/hanzi/HanziWriterBox';
 import { apiHanViet, type TuGhepHV } from '@/lib/ctlanguage/api';
-import { CAP_ZH_NET, apiZhNet, docTienDo, ghiLanViet, luuTienDo, type CapZhNet, type MucChuZh, type TienDoChu } from '@/lib/ctlanguage/zhNet';
+import { CAP_ZH_NET, apiZhNet, docTienDo, ghiLanViet, laNhomCao, luuTienDo, tenCapZh, type CapZhNet, type MucChuZh, type TienDoChu } from '@/lib/ctlanguage/zhNet';
 import { docTruyVan, ghiTruyVan } from '@/components/sach-hoc/moiTruong';
 import { useChu } from '@/app/language/chu/chung';
 import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
@@ -77,6 +78,13 @@ function VietChuZh() {
     if (qc && (CAP_ZH_NET as readonly string[]).includes(qc)) setCap(qc as CapZhNet);
     const c = q.get('c');
     if (c) setChon(c);
+    // Liên kết chỉ có chữ, không có cấp ⇒ hỏi server chữ thuộc cấp nào để thẻ có đủ pinyin, nghĩa, nút trước/sau.
+    if (c && !qc) {
+      apiZhNet.net(c).then((r) => {
+        const cc = (r as { cap?: string }).cap;
+        if (cc && (CAP_ZH_NET as readonly string[]).includes(cc)) setCap(cc as CapZhNet);
+      }).catch(() => { /* ô viết tự báo lỗi tải nét */ });
+    }
   }, []);
 
   useEffect(() => {
@@ -115,16 +123,18 @@ function VietChuZh() {
       icon={<PenTool className="text-ao-cam" />}
       right={ds.length > 0 ? (
         <span className="inline-flex items-center gap-1.5 rounded-full bg-ao-dung/10 px-3 py-1.5 text-sm font-semibold text-ao-dung ring-1 ring-ao-dung/25">
-          <Trophy size={14} /> {tx.daNhoHsk(nhoDuoc, ds.length, cap)}</span>
+          <Trophy size={14} /> {tx.daNhoHsk(nhoDuoc, ds.length, tenCapZh(cap))}</span>
       ) : undefined}
     >
-      <p className="mb-3 text-sm text-text-muted">{tx.vietMo}</p>
+      <p className="mb-3 text-sm text-text-muted">{tx.vietMo}{' '}{tx.vietLuuMay}{' '}
+        <Link href="/language/zh/hanzi" className="font-semibold text-ao-nhan underline">{tx.sangHanzi}</Link>
+      </p>
 
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
         {CAP_ZH_NET.map((c) => (
           <button key={c} type="button" onClick={() => doiCap(c)} aria-pressed={cap === c}
             className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 transition ${cap === c ? 'bg-ao-cam/15 text-ao-cam ring-ao-cam/40' : 'bg-[var(--bg-surface)] text-text-muted ring-[var(--border-color)]'}`}>
-            HSK {c}
+            HSK {tenCapZh(c)}
           </button>
         ))}
         <label className="ml-auto flex min-w-[12rem] flex-1 items-center gap-2 rounded-full bg-[var(--bg-surface)] px-3 py-1.5 ring-1 ring-[var(--border-color)] sm:max-w-xs">
@@ -133,6 +143,8 @@ function VietChuZh() {
             className="min-w-0 flex-1 bg-transparent text-sm text-text-primary outline-none" aria-label={tx.timChu} />
         </label>
       </div>
+
+      {laNhomCao(cap) && <p className="mb-3 text-xs text-text-muted">{tx.nhomCaoMo}</p>}
 
       {muc && (
         <TheLuyen

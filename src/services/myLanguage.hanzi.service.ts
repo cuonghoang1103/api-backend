@@ -14,6 +14,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { prisma } from '../config/database.js';
 import { BadRequestError, NotFoundError } from '../middleware/errorHandler.js';
+import { xepCapHanzi } from './myLanguage.capHanzi.js';
 
 const require = createRequire(import.meta.url);
 
@@ -126,7 +127,7 @@ export async function listChars(
   }
 
   return {
-    levels: [...levelRows.map((r) => r.level).filter((l): l is string => !!l), ...extraLevels],
+    levels: xepCapHanzi(levelRows.map((r) => r.level), extraLevels),
     chars: rows.map((r) => toDto(r as never)),
   };
 }

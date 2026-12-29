@@ -1,0 +1,46 @@
+{
+ "id": "ja-shokuji-no-manaa",
+ "nn": "ja",
+ "cap": "N4",
+ "tua": "日本の食事のマナー",
+ "tuaViet": "Phép lịch sự khi ăn ở Nhật",
+ "gioiThieu": "Nói gì trước và sau bữa ăn, dùng đũa ra sao, ăn mì có được húp thành tiếng không.",
+ "chuDe": "Văn hoá",
+ "cu": true,
+ "sua": "Bỏ câu \"húp thành tiếng là dấu hiệu khen ngon\" vì không đúng với mọi người; thêm việc có người không thích tiếng húp.",
+ "doan": [
+  [
+   {"t": "{日本|にほん}では、{食事|しょくじ}の{前|まえ}に「いただきます」と{言|い}います。", "v": "Ở Nhật, trước bữa ăn người ta nói \"itadakimasu\"."},
+   {"t": "{食事|しょくじ}の{後|あと}には「ごちそうさまでした」と{言|い}います。", "v": "Ăn xong thì nói \"gochisousama deshita\"."},
+   {"t": "これは、{料理|りょうり}を{作|つく}った{人|ひと}や{食|た}べ{物|もの}に{感謝|かんしゃ}する{言葉|ことば}です。", "v": "Đây là lời cảm ơn người nấu và thức ăn."}
+  ],
+  [
+   {"t": "はしの{使|つか}い{方|かた}にもルールがあります。", "v": "Cách dùng đũa cũng có quy tắc."},
+   {"t": "はしからはしへ{食|た}べ{物|もの}を{渡|わた}してはいけません。", "v": "Không được chuyền thức ăn từ đũa sang đũa."},
+   {"t": "ご{飯|はん}にはしを{立|た}ててもいけません。", "v": "Cũng không được cắm đũa đứng vào bát cơm."},
+   {"t": "どちらもお{葬式|そうしき}を{思|おも}い{出|だ}させるからです。", "v": "Vì cả hai việc đều gợi nhớ tới đám tang."},
+   {"t": "そばやラーメンは、{少|すこ}し{音|おと}を{立|た}てて{食|た}べる{人|ひと}が{多|おお}いです。", "v": "Với mì soba hay ramen, nhiều người ăn có húp thành tiếng một chút."},
+   {"t": "でも、{音|おと}が{好|す}きではない{人|ひと}もいますから、{無理|むり}にまねをしなくてもいいです。", "v": "Nhưng cũng có người không thích tiếng ấy, nên bạn không cần cố bắt chước."}
+  ]
+ ],
+ "tuVung": [
+  {"chu": "食事", "doc": "しょくじ", "nghia": "bữa ăn"},
+  {"chu": "感謝する", "doc": "かんしゃする", "nghia": "cảm ơn, biết ơn"},
+  {"chu": "言葉", "doc": "ことば", "nghia": "lời nói, từ ngữ"},
+  {"chu": "はし", "nghia": "đũa"},
+  {"chu": "使い方", "doc": "つかいかた", "nghia": "cách dùng"},
+  {"chu": "渡す", "doc": "わたす", "nghia": "đưa, chuyền"},
+  {"chu": "立てる", "doc": "たてる", "nghia": "dựng, cắm đứng"},
+  {"chu": "お葬式", "doc": "おそうしき", "nghia": "đám tang"},
+  {"chu": "音を立てる", "doc": "おとをたてる", "nghia": "gây ra tiếng"},
+  {"chu": "無理に", "doc": "むりに", "nghia": "cố, gượng ép"},
+  {"chu": "まね", "nghia": "sự bắt chước"}
+ ],
+ "cauHoi": [
+  {"id": "q1", "kind": "mc", "prompt": "ごちそうさまでした nói lúc nào?", "options": ["Trước khi ăn", "Khi gọi món", "Sau khi ăn", "Khi trả tiền"], "correctIndex": 2, "explanation": "食事の後には「ごちそうさまでした」: 後 là sau. Trước khi ăn thì nói いただきます."},
+  {"id": "q2", "kind": "mc", "prompt": "Hai câu chào đó để làm gì?", "options": ["Cảm ơn người nấu và thức ăn", "Xin phép người lớn tuổi ăn trước", "Khen quán đẹp", "Xin thêm cơm"], "correctIndex": 0, "explanation": "料理を作った人や食べ物に感謝する言葉: 感謝 là biết ơn."},
+  {"id": "q3", "kind": "mc", "prompt": "Vì sao không cắm đũa đứng vào bát cơm?", "options": ["Vì đũa dễ gãy khi cắm vào cơm", "Vì cơm bị nguội", "Vì khó gắp", "Vì gợi nhớ tới đám tang"], "correctIndex": 3, "explanation": "どちらもお葬式を思い出させるからです: 〜からです nêu lý do."},
+  {"id": "q4", "kind": "mc", "prompt": "Về chuyện húp mì thành tiếng, bài nói gì?", "options": ["Ai cũng phải húp thành tiếng", "Nhiều người làm vậy, nhưng có người không thích", "Bị cấm ở mọi quán", "Chỉ trẻ con mới làm"], "correctIndex": 1, "explanation": "音を立てて食べる人が多いです rồi でも、音が好きではない人もいます: nhiều người, không phải tất cả."},
+  {"id": "q5", "kind": "mc", "prompt": "まねをしなくてもいいです nghĩa là gì?", "options": ["Không được bắt chước", "Hãy bắt chước đi", "Không cần bắt chước cũng được", "Đã bắt chước rồi thì phải làm tiếp"], "correctIndex": 2, "explanation": "〜なくてもいい là không cần làm. 〜てはいけない mới là không được làm."}
+ ]
+}

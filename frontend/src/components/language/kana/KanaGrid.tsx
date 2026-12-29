@@ -135,6 +135,8 @@ function KanaCell({
   const wrapRef = useRef<HTMLSpanElement>(null);
   const speak = () => wrapRef.current?.querySelector('button')?.click();
   const isLong = [...(item.character ?? '')].length > 4;
+  /** Thẻ có mẹo đọc: thẻ rộng, chữ canh trái, mẹo hiện TRỌN, không cắt "…" (OCATCHU2912). */
+  const coMeo = !!(showNote && item.note);
 
   const [open, setOpen] = useState(false);
   // Single click → speak, double click → open detail. Defer the speak briefly so
@@ -177,41 +179,49 @@ function KanaCell({
         }}
         title={item.note ? nd(item.note) : undefined}
         aria-label={tx.chuNhanNghe(nd(item.character), item.romanization ? ` (${nd(item.romanization)})` : '')}
-        className={`card group relative flex cursor-pointer select-none flex-col items-center justify-center gap-1 rounded-xl transition hover:border-ao-nhan/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ao-nhan/50 ${
-          isLong ? 'min-h-[6rem] p-2' : 'aspect-square p-1'
+        className={`card group relative flex cursor-pointer select-none flex-col gap-1 rounded-xl transition hover:border-ao-nhan/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ao-nhan/50 ${
+          coMeo ? 'items-start justify-start p-3 pr-10' : `items-center justify-center ${isLong ? 'min-h-[6rem] p-2' : 'aspect-square p-1'}`
         }`}
       >
         <span
-          className={`max-w-full break-words text-center font-heading font-bold text-text-primary ${charSizeClass(
+          className={`max-w-full break-words ${coMeo ? 'text-left' : 'text-center'} font-heading font-bold text-text-primary ${charSizeClass(
             item.character ?? '',
           )}`}
         >
           {nd(item.character)}
         </span>
         {!hideRomaji && item.romanization && (
-          <span className="line-clamp-2 max-w-full break-words text-center text-[11px] font-medium leading-tight text-text-muted">
+          <span className={`max-w-full break-words font-medium ${coMeo ? 'text-left text-[15px] leading-snug text-text-primary' : 'text-center text-[11px] leading-tight text-text-muted'}`}>
             {nd(item.romanization)}
           </span>
         )}
-        {showNote && item.note && (
-          <span className={`max-w-full text-center text-[9px] leading-tight text-text-muted ${isLong ? 'line-clamp-2' : 'line-clamp-1'}`}>
-            {nd(item.note)}
+        {coMeo && (
+          <span className="max-w-full break-words text-left text-[14px] leading-relaxed text-text-secondary">
+            {nd(item.note ?? '')}
           </span>
         )}
         {speakable && (
           <span
             ref={wrapRef}
-            className="absolute right-0.5 top-0.5 opacity-60 transition group-hover:opacity-100 group-focus-within:opacity-100"
+            className="absolute right-0.5 top-0.5 opacity-80 transition group-hover:opacity-100 group-focus-within:opacity-100"
           >
             <SpeakerButton text={speakable.text} forceLang={speakable.lang} audioUrl={item.audioUrl} size={13} className="h-6 w-6" />
           </span>
         )}
-        {/* Advertises the double-click-to-expand gesture (hover only, non-interactive). */}
-        <Maximize2
-          size={11}
-          aria-hidden
-          className="pointer-events-none absolute bottom-1 left-1 text-text-muted opacity-0 transition group-hover:opacity-70"
-        />
+        {/* Mở thẻ lớn. Trước đây chỉ mở được bằng bấm đúp, không ai biết, và màn cảm ứng thì không có. Thẻ có mẹo đã hiện đủ chữ nên không cần. */}
+        {!coMeo && (
+          <button
+            type="button"
+            aria-label={tx.moThe(nd(item.character))}
+            title={tx.moThe(nd(item.character))}
+            onClick={(e) => { e.stopPropagation(); setOpen(true); }}
+            onDoubleClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => e.stopPropagation()}
+            className="absolute bottom-0 left-0 inline-flex h-7 w-7 items-center justify-center rounded-lg text-text-muted opacity-60 transition hover:opacity-100 focus-visible:opacity-100"
+          >
+            <Maximize2 size={12} aria-hidden />
+          </button>
+        )}
       </div>
 
       <AnimatePresence>
@@ -349,7 +359,7 @@ export default function KanaGrid({
   // ── Flat: simple wrapped row (special marks っ / ー, IPA, pinyin …) ──
   if (mode === 'flat' || !built) {
     return (
-      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+      <div className={items.some((i) => i.note) ? 'grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3' : 'grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8'}>
         {items.map((item) => (
           <KanaCell key={item.id} item={item} hideRomaji={hideRomaji} showNote code={code} />
         ))}

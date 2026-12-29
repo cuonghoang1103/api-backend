@@ -1,0 +1,167 @@
+{
+ "ma": "02-cong-viec-it",
+ "nn": "en",
+ "ten": "Công việc IT",
+ "cau": [
+  {
+   "cap": "A2",
+   "hoi": "What are you working on today?",
+   "nghiaHoi": "Hôm nay bạn làm gì?",
+   "ngan": "I'm working on the login page.",
+   "nghiaNgan": "Mình đang làm trang đăng nhập.",
+   "day": "I'm working on the login page. I finished the form yesterday, and today I'm adding error messages.",
+   "nghiaDay": "Mình đang làm trang đăng nhập. Hôm qua mình xong phần biểu mẫu, hôm nay thêm thông báo lỗi.",
+   "meo": "\"Work on\" là đang làm một việc cụ thể, đừng bỏ \"on\". Buổi họp ngắn hằng ngày hay dùng đúng câu này."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Is it done?",
+   "nghiaHoi": "Xong chưa?",
+   "ngan": "Almost. I need one more hour.",
+   "nghiaNgan": "Gần xong rồi. Mình cần thêm một tiếng.",
+   "day": "Almost. The page works, but I still need to test it on a phone. I need one more hour.",
+   "nghiaDay": "Gần xong rồi. Trang chạy được, nhưng mình còn phải thử trên điện thoại. Mình cần thêm một tiếng.",
+   "meo": "Đừng đáp mỗi \"Not yet\". Nói còn thiếu gì và cần bao lâu thì người hỏi khỏi hỏi lại. \"One more hour\", không phải \"more one hour\"."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Can you help me with this error?",
+   "nghiaHoi": "Bạn giúp mình lỗi này được không?",
+   "ngan": "Sure. Can you show me the message?",
+   "nghiaNgan": "Được chứ. Bạn cho mình xem thông báo lỗi nhé?",
+   "day": "Sure. Can you show me the message? I also want to see what you did just before it happened.",
+   "nghiaDay": "Được chứ. Bạn cho mình xem thông báo lỗi nhé? Mình cũng muốn xem ngay trước đó bạn đã làm gì.",
+   "meo": "Nói \"help me with this error\", không nói \"help me this error\". Khi đi nhờ, gửi luôn nội dung lỗi thì được giúp nhanh hơn."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Where is the file?",
+   "nghiaHoi": "Tệp đó ở đâu?",
+   "ngan": "It's in the shared folder.",
+   "nghiaNgan": "Trong thư mục dùng chung.",
+   "day": "It's in the shared folder. Open \"Design\", and look for the file with today's date.",
+   "nghiaDay": "Trong thư mục dùng chung. Bạn mở \"Design\" rồi tìm tệp có ngày hôm nay.",
+   "meo": "Tệp nằm TRONG thư mục: \"in the folder\". Nằm trên máy chủ hay trên máy tính thì hay dùng \"on\": \"on the server\", \"on my laptop\"."
+  },
+  {
+   "cap": "A2",
+   "hoi": "What time is the meeting?",
+   "nghiaHoi": "Mấy giờ họp?",
+   "ngan": "It's at ten.",
+   "nghiaNgan": "Mười giờ.",
+   "day": "It's at ten, and it's online. I'll send you the link a few minutes before.",
+   "nghiaDay": "Mười giờ, họp trực tuyến. Trước giờ họp vài phút mình sẽ gửi đường dẫn cho bạn.",
+   "meo": "\"At\" cho giờ, \"on\" cho ngày: \"at ten on Monday\". Quyết định ngay lúc nói thì dùng \"I'll send\", không dùng \"I send\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Could you give me a quick update?",
+   "nghiaHoi": "Bạn cập nhật nhanh giúp mình được không?",
+   "ngan": "The search is done, and I'm starting on the filters.",
+   "nghiaNgan": "Phần tìm kiếm xong rồi, mình bắt đầu làm bộ lọc.",
+   "day": "The search is done and tested. I'm starting on the filters today, and I should have them ready by Thursday unless something unexpected comes up.",
+   "nghiaDay": "Phần tìm kiếm đã xong và đã kiểm thử. Hôm nay mình bắt đầu làm bộ lọc, chắc thứ Năm là xong, trừ khi có chuyện ngoài dự tính.",
+   "meo": "\"By Thursday\" là chậm nhất thứ Năm, \"until Thursday\" là kéo dài tới thứ Năm. \"I should have it ready\" là dự đoán có cơ sở, không phải lời hứa chắc."
+  },
+  {
+   "cap": "B1",
+   "hoi": "How long will this take?",
+   "nghiaHoi": "Việc này mất bao lâu?",
+   "ngan": "About two days, I think.",
+   "nghiaNgan": "Mình nghĩ khoảng hai ngày.",
+   "day": "I'd say about two days. The code itself is quick, but I want to leave time for testing. I'll know more after I look at the old version.",
+   "nghiaDay": "Mình đoán khoảng hai ngày. Viết mã thì nhanh, nhưng mình muốn chừa thời gian kiểm thử. Xem bản cũ xong mình sẽ nói chắc hơn.",
+   "meo": "Nói \"It'll take two days\", chủ ngữ là việc. Khi chưa chắc, dùng \"about\" hay \"I'd say\" rồi hẹn lúc nào có số chính xác hơn."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What's blocking you?",
+   "nghiaHoi": "Bạn đang vướng gì?",
+   "ngan": "I'm waiting for access to the test server.",
+   "nghiaNgan": "Mình đang chờ quyền vào máy chủ thử nghiệm.",
+   "day": "I'm waiting for access to the test server. I asked for it yesterday morning. In the meantime, I'm writing the tests so I don't lose time.",
+   "nghiaDay": "Mình đang chờ quyền vào máy chủ thử nghiệm. Mình xin từ sáng hôm qua. Trong lúc chờ, mình viết sẵn phần kiểm thử để khỏi mất thời gian.",
+   "meo": "\"Access\" là danh từ không đếm được, đi với \"to\": \"access to the server\", không phải \"an access of\". \"In the meantime\" là trong lúc chờ."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Can you walk me through your change?",
+   "nghiaHoi": "Bạn trình bày phần bạn vừa sửa cho mình nghe nhé?",
+   "ngan": "Sure. I moved the price check to the server.",
+   "nghiaNgan": "Được. Mình chuyển phần kiểm tra giá sang máy chủ.",
+   "day": "Sure. Before, the browser checked the price, so users could change it. I moved that check to the server, and I added two tests to cover it.",
+   "nghiaDay": "Được. Trước đây trình duyệt kiểm tra giá nên người dùng sửa được. Mình chuyển phần kiểm tra đó sang máy chủ và thêm hai bài kiểm thử cho nó.",
+   "meo": "\"Walk me through\" là trình bày từng bước, không liên quan đi bộ. Trả lời theo trình tự: trước đây thế nào, mình đổi gì, đã kiểm ra sao."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Did you test it?",
+   "nghiaHoi": "Bạn kiểm thử chưa?",
+   "ngan": "Yes, but only in Chrome so far.",
+   "nghiaNgan": "Rồi, nhưng tới giờ mới thử trên Chrome.",
+   "day": "Yes, I tested the main steps in Chrome, and they all worked. I haven't tried Safari yet, so I'll do that before I ask for a review.",
+   "nghiaDay": "Rồi, mình đã thử các bước chính trên Chrome và đều chạy. Mình chưa thử Safari, nên sẽ thử trước khi nhờ người xem mã.",
+   "meo": "Nói rõ phần nào CHƯA thử thì đáng tin hơn chỉ nói \"Yes\". \"So far\" là tính tới lúc này, còn có thể thay đổi."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Why did the site go down last night?",
+   "nghiaHoi": "Sao tối qua trang web bị sập?",
+   "ngan": "The server ran out of disk space.",
+   "nghiaNgan": "Máy chủ hết dung lượng ổ đĩa.",
+   "day": "The server ran out of disk space because the log files got too big. We deleted the old ones, and the site was back up in twenty minutes.",
+   "nghiaDay": "Máy chủ hết dung lượng ổ đĩa vì các tệp nhật ký quá lớn. Bọn mình xoá tệp cũ, và hai mươi phút sau trang chạy lại.",
+   "meo": "\"Go down\" là sập, \"be back up\" là chạy lại. \"Run out of\" là cạn sạch, đi thẳng với thứ bị hết."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Are you free for a quick call?",
+   "nghiaHoi": "Bạn rảnh gọi nhanh một chút không?",
+   "ngan": "Can we do it in ten minutes?",
+   "nghiaNgan": "Mười phút nữa được không?",
+   "day": "I'm in the middle of something right now. Can we do it in ten minutes? If it's urgent, just send me a message, and I'll answer right away.",
+   "nghiaDay": "Mình đang dở tay. Mười phút nữa được không? Nếu gấp thì bạn cứ nhắn, mình trả lời ngay.",
+   "meo": "\"In ten minutes\" là mười phút NỮA, không phải trong vòng mười phút (\"within ten minutes\"). Từ chối kèm giờ khác thì lịch sự hơn chỉ nói \"I'm busy\"."
+  },
+  {
+   "cap": "B2",
+   "hoi": "Would you push back on this deadline?",
+   "nghiaHoi": "Bạn có đề nghị xem lại hạn này không?",
+   "ngan": "Yes, but I'd offer a smaller version for the same date.",
+   "nghiaNgan": "Có, nhưng mình sẽ đề xuất một bản gọn hơn, vẫn đúng ngày đó.",
+   "day": "I would, but not with a flat no. I'd say that the full version needs another week, then offer a smaller one we could ship on time. That way, they get to choose what matters more to them.",
+   "nghiaDay": "Có, nhưng không phải kiểu từ chối thẳng. Mình sẽ nói bản đầy đủ cần thêm một tuần, rồi đề xuất bản gọn hơn kịp đưa ra đúng hạn. Như vậy họ được tự chọn điều nào quan trọng hơn.",
+   "meo": "\"Push back ON something\" là phản đối lịch sự. \"Push the deadline back\" lại là lùi hạn. Hai cách nói rất giống nhau nên để ý \"on\"."
+  },
+  {
+   "cap": "B2",
+   "hoi": "What trade-offs did you consider?",
+   "nghiaHoi": "Bạn đã cân nhắc những đánh đổi nào?",
+   "ngan": "Speed now against how hard it would be to change later.",
+   "nghiaNgan": "Làm nhanh lúc này so với chuyện sau này khó sửa.",
+   "day": "Mainly speed now against flexibility later. A ready-made tool would have saved us two weeks, but we'd have been stuck with its limits. In the end, we chose the tool and kept our own code separate, so we can replace it if we have to.",
+   "nghiaDay": "Chủ yếu là nhanh lúc này so với linh hoạt về sau. Công cụ có sẵn tiết kiệm được hai tuần, nhưng mình sẽ bị bó trong giới hạn của nó. Cuối cùng bọn mình chọn công cụ đó và tách riêng mã của mình, để cần thì thay được.",
+   "meo": "Nói về lựa chọn đã không xảy ra: \"would have saved\", \"would have been stuck\". Trade-off thường đi với \"between A and B\"."
+  },
+  {
+   "cap": "B2",
+   "hoi": "How do you review someone's code without upsetting them?",
+   "nghiaHoi": "Làm sao góp ý mã của người khác mà không làm họ khó chịu?",
+   "ngan": "I comment on the code, not on the person.",
+   "nghiaNgan": "Mình nhận xét về mã, không nhận xét về người.",
+   "day": "I comment on the code, not on the person, and I ask before I assume. \"What happens if this list is empty?\" works much better than \"You forgot the empty case.\" I also point out what I liked, as long as I really mean it.",
+   "nghiaDay": "Mình nhận xét về mã, không nhận xét về người, và hỏi trước khi kết luận. \"Nếu danh sách này rỗng thì sao?\" hiệu quả hơn nhiều so với \"Bạn quên trường hợp rỗng rồi.\" Mình cũng nêu điểm mình thích, miễn là thấy vậy thật.",
+   "meo": "Câu bắt đầu bằng \"You forgot...\" dễ nghe như trách móc. Đổi thành câu hỏi \"What happens if...?\" thì nhẹ hơn mà vẫn chỉ đúng chỗ."
+  },
+  {
+   "cap": "B2",
+   "hoi": "What did you learn from the last outage?",
+   "nghiaHoi": "Bạn rút ra gì từ lần sập hệ thống gần nhất?",
+   "ngan": "Our alerts were too noisy, so nobody trusted them.",
+   "nghiaNgan": "Cảnh báo của bọn mình kêu quá nhiều nên chẳng ai tin nữa.",
+   "day": "The real problem wasn't the bug. Our alerts had been so noisy that nobody trusted them anymore, so the first warning sat there for half an hour. We've since cut them down to the few that actually need a person.",
+   "nghiaDay": "Vấn đề thật không nằm ở lỗi. Cảnh báo kêu nhiều tới mức chẳng ai tin nữa, nên cảnh báo đầu tiên nằm đó nửa tiếng. Từ đó bọn mình cắt bớt, chỉ giữ vài cái thật sự cần người xử lý.",
+   "meo": "\"Had been so noisy that...\" là chuyện kéo dài trước thời điểm sập. \"We've since...\" nghĩa là \"từ đó đến nay đã\", không phải \"bởi vì\"."
+  }
+ ]
+}

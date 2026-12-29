@@ -1,10 +1,10 @@
 /**
- * Khung chung của nap-bai-doc.mjs và nap-bai-nghe.mjs. Mặc định XEM THỬ; chỉ `--ghi` mới đụng CSDL.
+ * Khung chung của nap-bai-doc.mjs, nap-bai-nghe.mjs và nap-hoi-dap.mjs. Mặc định XEM THỬ; chỉ `--ghi` mới đụng CSDL.
  *   --chi-tiet          in từng chỗ khác nhau trước → sau      --tieng en|zh|ja    chỉ một tiếng
  *   --ghi               ghi; bản cũ lưu ra tệp trước khi ghi   --sao-luu <thư mục> nơi để tệp sao lưu (mặc định: thư mục đang đứng)
  *   --hoan-tac <tệp>    xem thử hoàn tác; thêm --ghi để làm thật
  *   --ep                đè cả bài đã có người sửa tay (vẫn có sao lưu)
- * Khớp theo tiếng + tựa. Bài cũ giữ id, thứ tự, tựa (tiến độ gắn theo id); bài mới xếp nối đuôi. KHÔNG BAO GIỜ XOÁ: hoàn tác trả
+ * Khớp theo tiếng + tựa (hỏi đáp không có tựa nên khớp theo câu hỏi: `khoa`). Bài cũ giữ id, thứ tự, tựa (tiến độ gắn theo id); bài mới xếp nối đuôi. KHÔNG BAO GIỜ XOÁ: hoàn tác trả
  * bài cũ về bản trước, còn bài mới thì in id để người quản trị tự xoá nếu muốn.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -23,7 +23,7 @@ export function khacNhau(cu, moi) {
     const c = cu[cot];
     if (cot === 'questions') {
       ra.push(`câu hỏi: ${c?.length ?? 0} câu → ${v?.length ?? 0} câu, có lựa chọn ${c?.filter((q) => q.options).length ?? 0} → ${v?.filter((q) => q.options).length ?? 0}, có lời giải ${c?.filter((q) => q.explanation).length ?? 0} → ${v?.filter((q) => q.explanation).length ?? 0}`);
-    } else if (cot === 'content' || cot === 'transcript' || cot === 'translation') {
+    } else if (cot === 'content' || cot === 'transcript' || cot === 'translation' || cot === 'answer' || cot === 'meaningVi') {
       const a = tachDong(c), b = tachDong(v), sa = new Set(a), sb = new Set(b);
       const mat = a.filter((x) => !sb.has(x)), them = b.filter((x) => !sa.has(x));
       if (!mat.length && !them.length) ra.push(`${cot}: chữ không đổi${cot === 'content' ? ', thêm phần soạn (tựa Việt, cách đọc, bảng từ)' : ''}`);
@@ -33,7 +33,7 @@ export function khacNhau(cu, moi) {
   return ra;
 }
 
-/** @param {{ten:string, lenh:string, bang:string, cot:string[], cotJson:string[], docKho:(nn:string)=>any[], goi:(b:any)=>any, bamDong:(d:any)=>string[], quyetDinh:Function, banGoc:()=>any, macDinh?:object}} o */
+/** @param {{ten:string, lenh:string, bang:string, cot:string[], cotJson:string[], docKho:(nn:string)=>any[], goi:(b:any)=>any, bamDong:(d:any)=>string[], quyetDinh:Function, banGoc:()=>any, macDinh?:object, khoa?:string}} o */
 export async function chayNap(o) {
   const args = process.argv.slice(2);
   const CO = ['--ghi', '--ep', '--chi-tiet'], CO_GT = ['--tieng', '--hoan-tac', '--sao-luu'];
@@ -43,7 +43,8 @@ export async function chayNap(o) {
   const la = args.filter((a, i) => !CO.includes(a) && !CO_GT.includes(a) && !CO_GT.includes(args[i - 1]));
   if (la.length || hoanTac === '' || saoLuu === '' || (tieng !== null && !CAC_TIENG.includes(tieng))) { console.error('Tham số không hiểu:', la.join(' ') || args.join(' ')); process.exit(2); }
 
-  const COT = Object.fromEntries(['id', 'title', ...o.cot].map((c) => [c, true]));
+  const KHOA = o.khoa ?? 'title';
+  const COT = Object.fromEntries(['id', KHOA, ...o.cot].map((c) => [c, true]));
   const prisma = new PrismaClient();
   const bang = prisma[o.bang];
 
@@ -57,7 +58,7 @@ export async function chayNap(o) {
       const demThem = dem.them;
       let order = ((await bang.aggregate({ where: { languageId: lang.id }, _max: { order: true } }))._max.order ?? -1) + 1;
       for (const b of o.docKho(nn)) {
-        const co = await bang.findMany({ where: { languageId: lang.id, title: b.tua }, select: COT, orderBy: { id: 'asc' } });
+        const co = await bang.findMany({ where: { languageId: lang.id, [KHOA]: b.tua }, select: COT, orderBy: { id: 'asc' } });
         if (co.length > 1) { dem.boQua++; console.log(`[${nn}] ${b.cap} ${b.tua}: có ${co.length} bài trùng tựa (id ${co.map((x) => x.id).join(', ')}), KHÔNG đụng`); continue; }
         const q = o.quyetDinh(co[0], o.goi(b), goc[nn]?.[b.tua], EP);
         dem[q.viec]++;
@@ -78,7 +79,7 @@ export async function chayNap(o) {
     writeFileSync(tep, JSON.stringify(luu, null, 1), { flag: 'wx' });
     const kq = await prisma.$transaction([
       ...sua.map((s) => bang.update({ where: { id: s.cu.id }, data: s.data, select: { id: true } })),
-      ...them.map((data) => bang.create({ data, select: { id: true, title: true } })),
+      ...them.map((data) => bang.create({ data, select: { id: true, [KHOA]: true } })),
     ]);
     luu.them = kq.slice(sua.length);
     writeFileSync(tep, JSON.stringify(luu, null, 1));
@@ -91,15 +92,15 @@ export async function chayNap(o) {
     const viec = [];
     for (const { cu, bamMoi } of luu.sua) {
       const nay = await bang.findUnique({ where: { id: cu.id }, select: COT });
-      if (!nay) { console.log(`#${cu.id} ${cu.title}: không còn trong CSDL`); continue; }
-      if (!EP && o.bamDong(nay).join() !== bamMoi.join()) { console.log(`#${cu.id} ${cu.title}: đã đổi sau lần nạp đó, KHÔNG đụng`); continue; }
-      console.log(`#${cu.id} ${cu.title}: trả về bản cũ`);
+      if (!nay) { console.log(`#${cu.id} ${cu[KHOA]}: không còn trong CSDL`); continue; }
+      if (!EP && o.bamDong(nay).join() !== bamMoi.join()) { console.log(`#${cu.id} ${cu[KHOA]}: đã đổi sau lần nạp đó, KHÔNG đụng`); continue; }
+      console.log(`#${cu.id} ${cu[KHOA]}: trả về bản cũ`);
       const data = Object.fromEntries(o.cot.map((k) => [k, cu[k]]));
       // Cột Json rỗng: Prisma cần DbNull, không nhận null trần.
       for (const k of o.cotJson) if (data[k] === null) data[k] = Prisma.DbNull;
       viec.push({ where: { id: cu.id }, data });
     }
-    if (luu.them.length) console.log(`Bài mới của lần nạp đó vẫn còn, xoá tay ở trang quản trị nếu muốn: ${luu.them.map((x) => `#${x.id} ${x.title}`).join(' · ')}`);
+    if (luu.them.length) console.log(`Bài mới của lần nạp đó vẫn còn, xoá tay ở trang quản trị nếu muốn: ${luu.them.map((x) => `#${x.id} ${x[KHOA]}`).join(' · ')}`);
     if (!GHI) { console.log(`XEM THỬ, sẽ trả lại ${viec.length} bài. Thêm --ghi để làm thật.`); return; }
     await prisma.$transaction(viec.map((v) => bang.update({ ...v, select: { id: true } })));
     console.log(`Đã trả lại ${viec.length} bài.`);

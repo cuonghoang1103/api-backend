@@ -1,0 +1,247 @@
+{
+ "ma": "01-gioi-thieu",
+ "nn": "en",
+ "ten": "Giới thiệu bản thân",
+ "cau": [
+  {
+   "cap": "A2",
+   "hoi": "What's your name?",
+   "nghiaHoi": "Bạn tên gì?",
+   "ngan": "I'm Bao. Nice to meet you.",
+   "nghiaNgan": "Mình là Bảo. Rất vui được gặp bạn.",
+   "day": "I'm Bao. It's spelled B-A-O, and it sounds a bit like \"bow\", as in \"take a bow\". What's your name?",
+   "nghiaDay": "Mình là Bảo. Viết là B-A-O, đọc hơi giống \"bow\" trong \"take a bow\". Còn bạn tên gì?",
+   "meo": "Khi nói chuyện, \"I'm Bao\" tự nhiên hơn \"My name is Bao\". Tên Việt khó nghe với người nước ngoài, nên đánh vần sẵn một lần và cho họ một từ gần giống."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Where are you from?",
+   "nghiaHoi": "Bạn đến từ đâu?",
+   "ngan": "I'm from Vietnam.",
+   "nghiaNgan": "Mình đến từ Việt Nam.",
+   "day": "I'm from Vietnam. I grew up in a small town near the sea, but I live in Da Nang now.",
+   "nghiaDay": "Mình đến từ Việt Nam. Mình lớn lên ở một thị trấn nhỏ gần biển, nhưng giờ sống ở Đà Nẵng.",
+   "meo": "Nói \"I'm from\" hoặc \"I come from\", không nói \"I'm come from\". Muốn nói nơi lớn lên thì dùng \"I grew up in\"."
+  },
+  {
+   "cap": "A2",
+   "hoi": "What do you do?",
+   "nghiaHoi": "Bạn làm nghề gì?",
+   "ngan": "I'm a software developer.",
+   "nghiaNgan": "Mình là lập trình viên.",
+   "day": "I'm a software developer. I work for a small company, and I make apps for restaurants.",
+   "nghiaDay": "Mình là lập trình viên. Mình làm cho một công ty nhỏ, chuyên làm ứng dụng cho nhà hàng.",
+   "meo": "Câu này hỏi nghề, không hỏi bạn đang làm gì lúc này. Nhớ mạo từ trước tên nghề: \"I'm a developer\", không phải \"I'm developer\"."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Are you a student, or do you work?",
+   "nghiaHoi": "Bạn còn đi học hay đã đi làm?",
+   "ngan": "I'm a student, but I also work part-time.",
+   "nghiaNgan": "Mình là sinh viên, nhưng cũng đi làm bán thời gian.",
+   "day": "I'm in my third year of college. I study computer science, and I work part-time at a phone shop on weekends.",
+   "nghiaDay": "Mình đang học đại học năm thứ ba. Mình học khoa học máy tính, và cuối tuần làm thêm ở một cửa hàng điện thoại.",
+   "meo": "\"Part-time\" vừa là trạng từ (I work part-time) vừa là tính từ (a part-time job). Đừng nói \"I work a part-time\" rồi bỏ lửng."
+  },
+  {
+   "cap": "A2",
+   "hoi": "How long have you lived here?",
+   "nghiaHoi": "Bạn sống ở đây bao lâu rồi?",
+   "ngan": "I've lived here for two years.",
+   "nghiaNgan": "Mình sống ở đây được hai năm rồi.",
+   "day": "I've lived here for two years. I moved here for work, and I really like it.",
+   "nghiaDay": "Mình sống ở đây được hai năm rồi. Mình chuyển đến đây vì công việc, và mình rất thích.",
+   "meo": "Việc bắt đầu trước đây và còn tiếp tục thì dùng \"I've lived\". \"I lived here for two years\" thường làm người nghe hiểu là giờ bạn không còn ở đây."
+  },
+  {
+   "cap": "A2",
+   "hoi": "What do you do in your free time?",
+   "nghiaHoi": "Lúc rảnh bạn hay làm gì?",
+   "ngan": "I usually read or go for a run.",
+   "nghiaNgan": "Mình thường đọc sách hoặc đi chạy bộ.",
+   "day": "I usually read or go for a run. On weekends, I like to try new coffee shops with my friends.",
+   "nghiaDay": "Mình thường đọc sách hoặc đi chạy bộ. Cuối tuần, mình thích cùng bạn bè thử những quán cà phê mới.",
+   "meo": "Trạng từ chỉ mức độ thường xuyên đứng trước động từ thường: \"I usually read\". Người Mỹ hay nói \"on weekends\", người Anh hay nói \"at weekends\"."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Do you have any brothers or sisters?",
+   "nghiaHoi": "Bạn có anh chị em không?",
+   "ngan": "Yes, I have one older sister.",
+   "nghiaNgan": "Có, mình có một chị gái.",
+   "day": "Yes, I have one older sister. She's a nurse, and she lives in Hue with her family.",
+   "nghiaDay": "Có, mình có một chị gái. Chị là y tá, sống ở Huế cùng gia đình.",
+   "meo": "Tiếng Anh không bắt buộc nói rõ anh hay em. Muốn rõ thì thêm \"older\" hoặc \"younger\": \"my older sister\", \"my younger brother\"."
+  },
+  {
+   "cap": "A2",
+   "hoi": "What languages do you speak?",
+   "nghiaHoi": "Bạn nói được những tiếng nào?",
+   "ngan": "I speak Vietnamese and some English.",
+   "nghiaNgan": "Mình nói tiếng Việt và một chút tiếng Anh.",
+   "day": "I speak Vietnamese, and I'm learning English. My reading is okay, but I need more speaking practice.",
+   "nghiaDay": "Mình nói tiếng Việt và đang học tiếng Anh. Mình đọc cũng ổn, nhưng cần luyện nói nhiều hơn.",
+   "meo": "Nói \"I speak English\", không cần \"I can speak English language\". Đừng mở đầu bằng \"My English is very bad\": nói phần mình đang luyện thì tự tin hơn."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Can you say that again, please?",
+   "nghiaHoi": "Bạn nói lại giúp mình được không?",
+   "ngan": "Sure. I said I'm new here.",
+   "nghiaNgan": "Được chứ. Mình nói là mình mới tới đây.",
+   "day": "Sure, no problem. I said I'm new here. I just started this week, so I don't know many people yet.",
+   "nghiaDay": "Được chứ, không sao. Mình nói là mình mới tới đây. Mình mới bắt đầu tuần này nên chưa quen nhiều người.",
+   "meo": "Khi chính bạn không nghe kịp, dùng luôn câu hỏi này. Chỉ nói \"Again!\" nghe như ra lệnh, \"What?\" thì dễ bị hiểu là cộc."
+  },
+  {
+   "cap": "A2",
+   "hoi": "What should I call you?",
+   "nghiaHoi": "Mình nên gọi bạn là gì?",
+   "ngan": "You can call me Thu.",
+   "nghiaNgan": "Bạn cứ gọi mình là Thư.",
+   "day": "My full name is Le Anh Thu, but you can call me Thu. Everyone at work does.",
+   "nghiaDay": "Tên đầy đủ của mình là Lê Anh Thư, nhưng bạn cứ gọi mình là Thư. Ở chỗ làm ai cũng gọi vậy.",
+   "meo": "Nói \"call me Thu\", không nói \"call me is Thu\". Người Việt để họ trước tên, nên nói rõ phần nào là tên gọi để người nước ngoài khỏi gọi bạn bằng họ."
+  },
+  {
+   "cap": "A2",
+   "hoi": "What kind of music do you like?",
+   "nghiaHoi": "Bạn thích thể loại nhạc nào?",
+   "ngan": "I like pop music.",
+   "nghiaNgan": "Mình thích nhạc pop.",
+   "day": "I like pop music, but I listen to quiet piano music when I work. How about you?",
+   "nghiaDay": "Mình thích nhạc pop, nhưng lúc làm việc thì nghe nhạc piano nhẹ. Còn bạn?",
+   "meo": "Nói thích chung thì không cần \"the\": \"I like pop music\". Nhớ \"listen to music\", đừng bỏ \"to\"."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Is this your first time here?",
+   "nghiaHoi": "Đây là lần đầu bạn đến đây à?",
+   "ngan": "Yes, it is. It's really nice.",
+   "nghiaNgan": "Vâng, lần đầu. Chỗ này đẹp thật.",
+   "day": "Yes, it's my first time. A friend told me about this event, and I wanted to meet new people.",
+   "nghiaDay": "Vâng, lần đầu mình đến. Một người bạn kể cho mình về sự kiện này, và mình muốn gặp thêm người mới.",
+   "meo": "Câu hay nghe ở buổi gặp mặt. Đừng chỉ đáp \"Yes\": thêm một câu về lý do bạn đến là cuộc nói chuyện có đường đi tiếp."
+  },
+  {
+   "cap": "B1",
+   "hoi": "How would you describe yourself?",
+   "nghiaHoi": "Bạn sẽ mô tả bản thân thế nào?",
+   "ngan": "I'm quiet at first, but I open up quickly.",
+   "nghiaNgan": "Ban đầu mình hơi ít nói, nhưng cởi mở khá nhanh.",
+   "day": "I'm a bit quiet at first, but I open up once I get to know people. My friends say I'm patient, and they usually come to me when their computers break.",
+   "nghiaDay": "Ban đầu mình hơi ít nói, nhưng quen rồi thì cởi mở hơn. Bạn bè bảo mình kiên nhẫn, và máy tính hỏng là họ thường tìm mình.",
+   "meo": "Kể một tính cách kèm một ví dụ nhỏ thì đáng tin hơn liệt kê \"friendly, hard-working, honest\". \"Open up\" là cởi mở, chịu chia sẻ."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What made you choose this field?",
+   "nghiaHoi": "Điều gì khiến bạn chọn ngành này?",
+   "ngan": "I've always liked taking things apart to see how they work.",
+   "nghiaNgan": "Mình vốn thích tháo đồ ra xem chúng chạy thế nào.",
+   "day": "I've always liked taking things apart to see how they work. In high school, I built a simple website for my aunt's bakery, and I was hooked after that.",
+   "nghiaDay": "Mình vốn thích tháo đồ ra xem chúng chạy thế nào. Hồi cấp ba, mình làm một trang web đơn giản cho tiệm bánh của dì, và từ đó mê luôn.",
+   "meo": "\"Make somebody do something\" không có \"to\": \"What made you choose\", không phải \"made you to choose\". \"I was hooked\" là cách nói thân mật cho \"mê luôn\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What are you working on these days?",
+   "nghiaHoi": "Dạo này bạn đang làm gì?",
+   "ngan": "I'm building a small app that tracks spending.",
+   "nghiaNgan": "Mình đang làm một ứng dụng nhỏ để theo dõi chi tiêu.",
+   "day": "I'm building a small app that helps people track their spending. It's still pretty basic, but a few friends are already testing it for me.",
+   "nghiaDay": "Mình đang làm một ứng dụng nhỏ giúp mọi người theo dõi chi tiêu. Nó còn khá sơ sài, nhưng đã có vài người bạn dùng thử giúp mình.",
+   "meo": "Việc đang làm dở trong giai đoạn này thì dùng hiện tại tiếp diễn: \"I'm building\". \"I build an app\" nghe như thói quen, không hợp ở đây."
+  },
+  {
+   "cap": "B1",
+   "hoi": "How did you learn English?",
+   "nghiaHoi": "Bạn học tiếng Anh bằng cách nào?",
+   "ngan": "Mostly by watching videos and talking to myself.",
+   "nghiaNgan": "Chủ yếu là xem video và tự nói một mình.",
+   "day": "I learned the basics at school, but I couldn't really speak. Then I started repeating lines from videos every morning, and that helped a lot.",
+   "nghiaDay": "Mình học phần cơ bản ở trường, nhưng gần như không nói được. Sau đó sáng nào mình cũng nhắc lại các câu trong video, và cách đó giúp mình rất nhiều.",
+   "meo": "Trả lời \"bằng cách nào\" thì dùng \"by\" + động từ -ing: \"by watching\". Nói \"at school\", không nói \"at the school\" khi nghĩa là hồi đi học."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What's something people don't know about you?",
+   "nghiaHoi": "Có điều gì về bạn mà mọi người chưa biết?",
+   "ngan": "I used to play chess in competitions.",
+   "nghiaNgan": "Trước đây mình từng thi đấu cờ vua.",
+   "day": "I used to play chess in competitions when I was a kid. I wasn't very good, but it taught me to lose without getting upset.",
+   "nghiaDay": "Hồi nhỏ mình từng thi đấu cờ vua. Mình chơi không giỏi lắm, nhưng nó dạy mình thua mà không bực.",
+   "meo": "\"I used to play\" là trước đây có, giờ không còn. Đừng lẫn với \"I'm used to playing\" nghĩa là đã quen với việc chơi."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What brings you to this event?",
+   "nghiaHoi": "Điều gì đưa bạn đến sự kiện này?",
+   "ngan": "I'm hoping to meet other developers.",
+   "nghiaNgan": "Mình mong gặp thêm các lập trình viên khác.",
+   "day": "I'm hoping to meet other developers. I work remotely, so I don't get many chances to talk about code in person.",
+   "nghiaDay": "Mình mong gặp thêm các lập trình viên khác. Mình làm việc từ xa nên ít có dịp nói chuyện nghề trực tiếp.",
+   "meo": "\"What brings you here?\" là cách hỏi lý do rất lịch sự, đừng hiểu là hỏi phương tiện đi lại. \"In person\" là gặp trực tiếp."
+  },
+  {
+   "cap": "B1",
+   "hoi": "How do you usually spend your weekends?",
+   "nghiaHoi": "Cuối tuần của bạn thường thế nào?",
+   "ngan": "I keep Saturdays free and catch up on chores on Sundays.",
+   "nghiaNgan": "Mình để thứ Bảy rảnh và làm nốt việc nhà vào Chủ nhật.",
+   "day": "I try to keep Saturdays free for my family. On Sundays, I catch up on chores and plan the week ahead, so Monday doesn't feel so bad.",
+   "nghiaDay": "Mình cố để thứ Bảy trống cho gia đình. Chủ nhật mình làm nốt việc nhà và lên kế hoạch cho tuần tới, nên thứ Hai đỡ mệt.",
+   "meo": "\"Spend\" đi với thời gian rồi động từ -ing: \"I spend my weekends reading\", không phải \"to read\". \"Catch up on\" là làm bù phần còn đọng."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What do you like most about where you live?",
+   "nghiaHoi": "Bạn thích nhất điều gì ở nơi mình sống?",
+   "ngan": "Everything I need is within walking distance.",
+   "nghiaNgan": "Mọi thứ mình cần đều đi bộ tới được.",
+   "day": "I like that everything I need is within walking distance. There's a market around the corner, and I know most of the people who sell there.",
+   "nghiaDay": "Mình thích ở chỗ mọi thứ mình cần đều đi bộ tới được. Ngay góc phố có một cái chợ, và mình quen gần hết người bán ở đó.",
+   "meo": "Nói cái mình thích là cả một ý thì dùng \"I like that...\". \"Around the corner\" là rất gần, có khi dùng theo nghĩa bóng là sắp đến."
+  },
+  {
+   "cap": "B2",
+   "hoi": "If you had to introduce yourself in one minute, what would you say?",
+   "nghiaHoi": "Nếu phải giới thiệu bản thân trong một phút, bạn sẽ nói gì?",
+   "ngan": "I'd say who I help, how I help them, and what I'm working on now.",
+   "nghiaNgan": "Mình sẽ nói mình giúp ai, giúp bằng cách nào và hiện đang làm gì.",
+   "day": "I'm Thu. I build booking tools for small clinics, mostly the parts patients never notice when they work. Before that, I spent three years in customer support, which is probably why I care so much about clear error messages.",
+   "nghiaDay": "Mình là Thư. Mình làm công cụ đặt lịch cho các phòng khám nhỏ, chủ yếu là những phần mà khi chạy tốt thì bệnh nhân chẳng để ý. Trước đó mình có ba năm làm chăm sóc khách hàng, có lẽ vì vậy mà mình rất để tâm chuyện báo lỗi phải rõ ràng.",
+   "meo": "Bài một phút nên có ba ý: hiện tại, trước đây, và điều bạn để tâm. Kể hết quê quán, tuổi, gia đình như sơ yếu lý lịch thường làm người nghe quên phần chính."
+  },
+  {
+   "cap": "B2",
+   "hoi": "How has your job changed you as a person?",
+   "nghiaHoi": "Công việc đã thay đổi con người bạn thế nào?",
+   "ngan": "It's made me a lot more patient with things I don't understand.",
+   "nghiaNgan": "Nó làm mình kiên nhẫn hơn nhiều với những thứ mình chưa hiểu.",
+   "day": "It's made me a lot more patient. When something breaks now, my first thought is \"What changed?\" rather than \"Whose fault is it?\", and I've noticed I do the same at home.",
+   "nghiaDay": "Nó làm mình kiên nhẫn hơn nhiều. Giờ khi có gì hỏng, ý nghĩ đầu tiên của mình là \"Có gì vừa thay đổi?\" chứ không phải \"Lỗi của ai?\", và mình thấy ở nhà mình cũng vậy.",
+   "meo": "\"It's made me\" là \"it has made me\", khác \"it's making me\". So sánh hai cách nghĩ thì dùng \"rather than\", trang trọng hơn \"not\" một chút."
+  },
+  {
+   "cap": "B2",
+   "hoi": "What's a turning point you often think about?",
+   "nghiaHoi": "Có bước ngoặt nào bạn hay nghĩ lại không?",
+   "ngan": "Turning down a safe job to finish a project I believed in.",
+   "nghiaNgan": "Lần mình từ chối một việc ổn định để làm xong dự án mình tin tưởng.",
+   "day": "A few years ago, I turned down a safe job so I could finish a project I believed in. The project itself didn't make much money, but the people I met through it are the reason I'm doing what I do today.",
+   "nghiaDay": "Vài năm trước, mình từ chối một việc ổn định để làm xong dự án mình tin tưởng. Bản thân dự án không kiếm được bao nhiêu, nhưng nhờ những người gặp qua đó mà mình đang làm công việc hiện tại.",
+   "meo": "\"Turn down\" là từ chối lời mời hay lời đề nghị. Kể chuyện có mốc rõ như \"a few years ago\" thì dùng quá khứ đơn, đừng dùng \"have turned down\"."
+  },
+  {
+   "cap": "B2",
+   "hoi": "How would your closest friends describe you?",
+   "nghiaHoi": "Bạn thân sẽ tả bạn thế nào?",
+   "ngan": "They'd say I'm reliable, if a little stubborn.",
+   "nghiaNgan": "Họ sẽ bảo mình đáng tin, dù hơi bướng.",
+   "day": "They'd probably say I'm reliable, if a little stubborn. I'm the one who remembers birthdays and shows up early to help set up, but I also find it hard to admit when I'm lost.",
+   "nghiaDay": "Chắc họ sẽ bảo mình đáng tin, dù hơi bướng. Mình là người nhớ sinh nhật mọi người và đến sớm phụ chuẩn bị, nhưng cũng khó chịu nhận là mình bị lạc đường.",
+   "meo": "\"They'd\" ở đây là \"they would\". Cụm \"reliable, if a little stubborn\" nghĩa là \"đáng tin, tuy hơi bướng\": chữ \"if\" không mang nghĩa điều kiện."
+  }
+ ]
+}

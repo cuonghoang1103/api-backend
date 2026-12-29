@@ -1,0 +1,247 @@
+{
+ "ma": "09-doi-song",
+ "nn": "en",
+ "ten": "Đời sống",
+ "cau": [
+  {
+   "cap": "A2",
+   "hoi": "How are you doing?",
+   "nghiaHoi": "Dạo này bạn thế nào?",
+   "ngan": "Pretty good. How about you?",
+   "nghiaNgan": "Khá ổn. Còn bạn?",
+   "day": "Pretty good. It's been a busy week, but I got some good sleep last night. How about you?",
+   "nghiaDay": "Khá ổn. Tuần này hơi bận, nhưng tối qua mình ngủ ngon. Còn bạn?",
+   "meo": "Không cần đáp \"I'm fine, thank you, and you?\" lần nào cũng giống nhau. \"Pretty good\", \"Not bad\", \"A bit tired\" đều tự nhiên."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Can I get you anything to drink?",
+   "nghiaHoi": "Bạn uống gì để mình lấy?",
+   "ngan": "Just water, please.",
+   "nghiaNgan": "Cho mình nước lọc thôi.",
+   "day": "Just water, please. I already had two cups of coffee this morning, so that's enough for today.",
+   "nghiaDay": "Cho mình nước lọc thôi. Sáng nay mình uống hai ly cà phê rồi, hôm nay vậy là đủ.",
+   "meo": "Khi được mời, \"Just water, please\" lịch sự và gọn. \"I want water\" nghe cộc; \"I'd like some water\" thì được."
+  },
+  {
+   "cap": "A2",
+   "hoi": "How much is this?",
+   "nghiaHoi": "Cái này bao nhiêu tiền?",
+   "ngan": "It's five dollars.",
+   "nghiaNgan": "Năm đô.",
+   "day": "It's five dollars, or two for eight. We take cards, but cash is faster.",
+   "nghiaDay": "Năm đô một cái, hai cái thì tám đô. Bên mình nhận thẻ, nhưng tiền mặt nhanh hơn.",
+   "meo": "Hỏi giá một món: \"How much is this?\", nhiều món: \"How much are these?\". \"Two for eight\" là hai cái giá tám."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Do you have this in a bigger size?",
+   "nghiaHoi": "Mẫu này có cỡ lớn hơn không?",
+   "ngan": "Yes, let me get one for you.",
+   "nghiaNgan": "Có, để em lấy cho anh.",
+   "day": "I think so. Let me check in the back. Do you want the same color, or would you like to try the black one, too?",
+   "nghiaDay": "Chắc là có. Để em vào trong xem. Anh lấy đúng màu này, hay muốn thử luôn cái màu đen?",
+   "meo": "\"In a bigger size\", \"in black\", \"in blue\": cỡ và màu đều đi với \"in\". \"The back\" là kho phía sau cửa hàng."
+  },
+  {
+   "cap": "A2",
+   "hoi": "How do I get to the train station?",
+   "nghiaHoi": "Đến ga tàu đi đường nào ạ?",
+   "ngan": "Go straight and turn left at the bank.",
+   "nghiaNgan": "Đi thẳng rồi rẽ trái ở chỗ ngân hàng.",
+   "day": "Go straight for two blocks, and turn left at the bank. The station is on your right. It's about ten minutes on foot.",
+   "nghiaDay": "Đi thẳng hai dãy phố rồi rẽ trái ở chỗ ngân hàng. Nhà ga nằm bên phải. Đi bộ khoảng mười phút.",
+   "meo": "Nhắc lại đường vừa nghe để chắc mình hiểu đúng: \"So, left at the bank?\". Hỏi là \"How do I get to...?\", không phải \"How to go to...?\"."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Are you ready to order?",
+   "nghiaHoi": "Mình gọi món chưa ạ?",
+   "ngan": "Yes. I'll have the chicken rice, please.",
+   "nghiaNgan": "Rồi. Cho mình cơm gà.",
+   "day": "Yes. I'll have the chicken rice, please, and an iced tea with no sugar. Is the soup spicy?",
+   "nghiaDay": "Rồi. Cho mình cơm gà và một trà đá không đường. Canh có cay không ạ?",
+   "meo": "Gọi món dùng \"I'll have...\" hoặc \"Can I get...?\". \"Give me chicken rice\" đúng ngữ pháp nhưng nghe như ra lệnh."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Are you feeling okay?",
+   "nghiaHoi": "Bạn có khoẻ không đấy?",
+   "ngan": "Not really. I have a headache.",
+   "nghiaNgan": "Không khoẻ lắm. Mình đau đầu.",
+   "day": "Not really. I have a headache, and I didn't sleep well. I think I'll go home early today.",
+   "nghiaDay": "Không khoẻ lắm. Mình đau đầu, đêm qua lại ngủ không ngon. Chắc hôm nay mình về sớm.",
+   "meo": "\"I have a headache\", \"I have a cold\", \"I have a fever\" đều có \"a\". \"I'm headache\" là lỗi rất hay gặp vì dịch thẳng từ tiếng Việt."
+  },
+  {
+   "cap": "A2",
+   "hoi": "What are you doing this weekend?",
+   "nghiaHoi": "Cuối tuần này bạn làm gì?",
+   "ngan": "I'm visiting my parents.",
+   "nghiaNgan": "Mình về thăm bố mẹ.",
+   "day": "I'm visiting my parents. We're cooking together on Saturday, and I'm coming back on Sunday night.",
+   "nghiaDay": "Mình về thăm bố mẹ. Thứ Bảy cả nhà nấu ăn cùng nhau, tối Chủ nhật mình quay lại.",
+   "meo": "Kế hoạch đã sắp xếp thì dùng hiện tại tiếp diễn: \"I'm visiting\". Đáp \"Nothing much\" cũng được, và thường mở đường cho một lời rủ."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Do you want to get lunch?",
+   "nghiaHoi": "Đi ăn trưa không?",
+   "ngan": "Sure. Give me five minutes.",
+   "nghiaNgan": "Đi chứ. Đợi mình năm phút.",
+   "day": "Sure. Give me five minutes to finish this email. How about the noodle place on the corner?",
+   "nghiaDay": "Đi chứ. Đợi mình năm phút viết xong thư này. Quán phở góc đường được không?",
+   "meo": "\"Get lunch\", \"grab lunch\" là đi ăn trưa, thân mật. Bữa ăn thường không có \"a\" hay \"the\": \"have lunch\", không nói \"have a lunch\"."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Is this seat taken?",
+   "nghiaHoi": "Chỗ này có ai ngồi chưa ạ?",
+   "ngan": "No, go ahead.",
+   "nghiaNgan": "Chưa, bạn ngồi đi.",
+   "day": "No, go ahead. Let me move my bag. Are you waiting for the same flight?",
+   "nghiaDay": "Chưa, bạn ngồi đi. Để mình dời cái túi. Bạn cũng đợi chuyến bay này à?",
+   "meo": "Để ý: \"No\" ở đây nghĩa là chỗ còn trống, bạn ngồi được. Đáp \"Yes\" là đã có người, dễ nói nhầm vì mình muốn mời họ ngồi."
+  },
+  {
+   "cap": "A2",
+   "hoi": "What time do you usually get up?",
+   "nghiaHoi": "Bạn thường dậy lúc mấy giờ?",
+   "ngan": "I usually get up at six.",
+   "nghiaNgan": "Mình thường dậy lúc sáu giờ.",
+   "day": "I usually get up at six, but on Sundays I sleep until eight. I need a quiet hour before work.",
+   "nghiaDay": "Mình thường dậy lúc sáu giờ, nhưng Chủ nhật thì ngủ tới tám giờ. Mình cần một tiếng yên tĩnh trước khi làm việc.",
+   "meo": "\"Wake up\" là tỉnh giấc, \"get up\" là ra khỏi giường. Hai việc này có khi cách nhau cả tiếng."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Can you turn the music down a little?",
+   "nghiaHoi": "Bạn vặn nhỏ nhạc một chút được không?",
+   "ngan": "Oh, sorry. Is this better?",
+   "nghiaNgan": "Ồ, xin lỗi. Vậy được chưa?",
+   "day": "Oh, sorry. Is this better? I didn't know you could hear it. Just knock on my door next time.",
+   "nghiaDay": "Ồ, xin lỗi. Vậy được chưa? Mình không biết là bên bạn nghe thấy. Lần sau cứ gõ cửa nhé.",
+   "meo": "\"Turn down\" là vặn nhỏ, \"turn off\" là tắt hẳn. Thêm \"a little\" thì lời nhờ nhẹ hơn nhiều."
+  },
+  {
+   "cap": "B1",
+   "hoi": "How was your weekend?",
+   "nghiaHoi": "Cuối tuần của bạn thế nào?",
+   "ngan": "Quiet, but nice. I finally fixed my bike.",
+   "nghiaNgan": "Yên ả mà vui. Cuối cùng mình cũng sửa xong cái xe đạp.",
+   "day": "Quiet, but nice. I finally fixed my bike, and I rode it to the lake on Sunday. My legs still hurt. What about yours?",
+   "nghiaDay": "Yên ả mà vui. Cuối cùng mình cũng sửa xong cái xe đạp, rồi Chủ nhật đạp ra hồ. Chân vẫn còn đau. Còn bạn thì sao?",
+   "meo": "Câu mở chuyện sáng thứ Hai. Một chi tiết nhỏ và một câu hỏi lại là đủ, không cần kể hết hai ngày. \"Yours\" thay cho \"your weekend\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Would you mind taking a picture of us?",
+   "nghiaHoi": "Bạn chụp giúp bọn mình một tấm được không?",
+   "ngan": "Not at all. Do you want the bridge in it?",
+   "nghiaNgan": "Được chứ. Bạn có muốn lấy cả cây cầu không?",
+   "day": "Not at all. Do you want the bridge in it? Okay, move a little to the left. I'll take a few so you can choose.",
+   "nghiaDay": "Được chứ. Bạn có muốn lấy cả cây cầu không? Rồi, dịch sang trái một chút. Mình chụp vài tấm cho bạn chọn nhé.",
+   "meo": "\"Would you mind...?\" nghĩa đen là \"có phiền không\", nên đồng ý giúp thì đáp \"Not at all\" hoặc \"No problem\". Sau \"mind\" dùng động từ -ing."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What's wrong with your phone?",
+   "nghiaHoi": "Điện thoại của bạn bị sao thế?",
+   "ngan": "The battery dies after about two hours.",
+   "nghiaNgan": "Pin cứ khoảng hai tiếng là hết.",
+   "day": "The battery dies after about two hours, even when I'm not using it. It started after I dropped it last week. Is it cheaper to fix it or to get a new one?",
+   "nghiaDay": "Pin cứ khoảng hai tiếng là hết, kể cả khi mình không dùng. Từ hôm mình đánh rơi tuần trước là bị vậy. Sửa rẻ hơn hay mua cái mới rẻ hơn?",
+   "meo": "Mang đồ đi sửa thì nói đủ: bị gì, từ bao giờ, trước đó có chuyện gì. \"The battery dies\" là hết pin, còn \"My phone died\" cũng thường chỉ là hết pin."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Could I return this?",
+   "nghiaHoi": "Mình trả lại món này được không?",
+   "ngan": "Yes, if you have the receipt.",
+   "nghiaNgan": "Được, nếu anh còn hoá đơn.",
+   "day": "Yes, if you have the receipt and it's been less than thirty days. Would you like your money back, or do you want to choose something else?",
+   "nghiaDay": "Được, nếu anh còn hoá đơn và chưa quá ba mươi ngày. Anh muốn nhận lại tiền hay đổi món khác?",
+   "meo": "\"Receipt\" đọc là /rɪˈsiːt/, chữ \"p\" câm. \"Return\" là trả lại, \"exchange\" là đổi, \"refund\" là hoàn tiền."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What's your apartment like?",
+   "nghiaHoi": "Căn hộ của bạn thế nào?",
+   "ngan": "It's small, but it gets a lot of light.",
+   "nghiaNgan": "Nhỏ thôi, nhưng rất nhiều ánh sáng.",
+   "day": "It's small, but it gets a lot of light. The kitchen is tiny, so I mostly make simple food. The best thing is that it's five minutes from work.",
+   "nghiaDay": "Nhỏ thôi, nhưng rất nhiều ánh sáng. Bếp bé tí nên mình chủ yếu nấu món đơn giản. Hay nhất là cách chỗ làm có năm phút.",
+   "meo": "\"What's it like?\" là hỏi nó thế nào, không phải \"bạn có thích không\". Trả lời bằng cách tả, đừng đáp \"I like it\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Do you want to join us on Saturday?",
+   "nghiaHoi": "Thứ Bảy đi cùng bọn mình không?",
+   "ngan": "I'd love to, but I already have plans.",
+   "nghiaNgan": "Mình thích lắm, nhưng lỡ có hẹn rồi.",
+   "day": "I'd love to, but I already have plans. I promised to help my sister move. Can I join you next time? I really want to see that place.",
+   "nghiaDay": "Mình thích lắm, nhưng lỡ có hẹn rồi. Mình hứa giúp chị gái chuyển nhà. Lần sau cho mình đi cùng nhé? Mình muốn tới chỗ đó lắm.",
+   "meo": "Từ chối khéo: tỏ ý thích, nêu lý do ngắn, hẹn dịp khác. \"Join us\" không có \"with\" khi rủ đi cùng."
+  },
+  {
+   "cap": "B1",
+   "hoi": "How do you stay healthy with a desk job?",
+   "nghiaHoi": "Làm việc ngồi bàn thì bạn giữ sức khoẻ thế nào?",
+   "ngan": "I walk during phone calls and go to bed on time.",
+   "nghiaNgan": "Mình đi bộ lúc nghe điện thoại và đi ngủ đúng giờ.",
+   "day": "I walk during phone calls, and I try to go to bed on time. I joined a gym twice and quit twice, so now I just take the stairs. It's not much, but I actually do it.",
+   "nghiaDay": "Mình đi bộ lúc nghe điện thoại, và cố đi ngủ đúng giờ. Mình đăng ký phòng tập hai lần, bỏ cả hai, nên giờ chỉ leo cầu thang bộ. Chẳng nhiều nhặn gì, nhưng mình làm được thật.",
+   "meo": "\"Actually\" là \"thật sự, thật ra\", không phải \"hiện tại\". \"On time\" là đúng giờ, \"in time\" là kịp lúc."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Have you eaten here before?",
+   "nghiaHoi": "Bạn ăn ở đây bao giờ chưa?",
+   "ngan": "Yes, a couple of times. Try the grilled fish.",
+   "nghiaNgan": "Rồi, vài lần. Bạn thử món cá nướng đi.",
+   "day": "Yes, a couple of times. Try the grilled fish. It's what everyone comes for. The portions are huge, though, so let's share one and get some vegetables.",
+   "nghiaDay": "Rồi, vài lần. Bạn thử món cá nướng đi, ai đến cũng vì món đó. Có điều phần ăn to lắm, nên mình gọi chung một phần rồi thêm rau nhé.",
+   "meo": "\"Though\" cuối ý nghĩa là \"có điều, tuy vậy\", rất hay dùng khi nói. \"A couple of\" là hai, hoặc nói chung là một vài."
+  },
+  {
+   "cap": "B2",
+   "hoi": "How do you say no to a friend who always asks for favors?",
+   "nghiaHoi": "Làm sao từ chối một người bạn lúc nào cũng nhờ vả?",
+   "ngan": "I say what I can do instead of only what I can't.",
+   "nghiaNgan": "Mình nói điều mình giúp được, thay vì chỉ nói điều không giúp được.",
+   "day": "I try to say what I can do instead of only what I can't: \"I can't drive you on Friday, but I can lend you my bike.\" And I've stopped giving long excuses. The longer the excuse, the easier it is to argue with.",
+   "nghiaDay": "Mình cố nói điều mình giúp được thay vì chỉ nói điều không giúp được: \"Thứ Sáu mình không chở bạn được, nhưng cho bạn mượn xe đạp thì được.\" Và mình thôi viện lý do dài dòng. Lý do càng dài thì càng dễ bị bắt bẻ.",
+   "meo": "\"The longer..., the easier...\" là \"càng... càng...\". \"Ask for a favor\" là nhờ giúp, \"do someone a favor\" là giúp ai."
+  },
+  {
+   "cap": "B2",
+   "hoi": "What's a small habit that made a big difference for you?",
+   "nghiaHoi": "Thói quen nhỏ nào đã tạo khác biệt lớn cho bạn?",
+   "ngan": "Leaving my phone in the kitchen at night.",
+   "nghiaNgan": "Để điện thoại trong bếp vào ban đêm.",
+   "day": "Leaving my phone in the kitchen at night. I'd tried apps, timers, and promises to myself, and none of them lasted a week. What finally worked was having to get out of bed to check it, which it turns out I'm far too lazy to do.",
+   "nghiaDay": "Để điện thoại trong bếp vào ban đêm. Mình từng thử ứng dụng, hẹn giờ, tự hứa với mình, chẳng cái nào qua nổi một tuần. Cuối cùng cách hiệu quả là phải ra khỏi giường mới xem được, mà hoá ra mình lười quá nên thôi luôn.",
+   "meo": "\"Make a difference\" là tạo khác biệt, có \"a\". \"Far too lazy\" nhấn mạnh hơn \"too lazy\". Trả lời bằng cụm -ing là đủ, không cần câu trọn."
+  },
+  {
+   "cap": "B2",
+   "hoi": "Do you think social media does more harm than good?",
+   "nghiaHoi": "Bạn có nghĩ mạng xã hội hại nhiều hơn lợi không?",
+   "ngan": "It depends on whether you choose it or it chooses for you.",
+   "nghiaNgan": "Tuỳ vào việc bạn chủ động chọn hay để nó chọn thay bạn.",
+   "day": "It depends on how you use it. I've made real friends through it, and I've also lost whole evenings to videos I can't remember. If I open it for a reason, it's fine. If I open it because I'm bored, I nearly always feel worse afterward.",
+   "nghiaDay": "Tuỳ cách mình dùng. Mình có những người bạn thật quen qua đó, và cũng mất trọn nhiều buổi tối cho những video chẳng nhớ nổi. Mở ra vì có việc thì ổn. Mở ra vì chán thì gần như lần nào xong cũng thấy tệ hơn.",
+   "meo": "\"It depends on\" + danh từ hoặc mệnh đề \"how/whether\". Đừng bỏ \"on\" khi có phần theo sau. \"Do harm\", \"do good\" đi với \"do\", không phải \"make\"."
+  },
+  {
+   "cap": "B2",
+   "hoi": "Would you ever move to another country?",
+   "nghiaHoi": "Có bao giờ bạn muốn chuyển sang nước khác sống không?",
+   "ngan": "For a year or two, yes. For good, I'm not so sure.",
+   "nghiaNgan": "Một hai năm thì có. Ở hẳn thì mình không chắc.",
+   "day": "For a year or two, definitely. I'd love to find out who I am somewhere nobody knows me. Moving for good is a different question, though. My parents aren't getting any younger, and a video call isn't the same as showing up for dinner.",
+   "nghiaDay": "Một hai năm thì chắc chắn có. Mình muốn biết mình là ai ở một nơi chẳng ai biết mình. Còn chuyển hẳn thì là chuyện khác. Bố mẹ mình ngày một lớn tuổi, và gọi video không giống như có mặt trong bữa cơm.",
+   "meo": "\"For good\" là vĩnh viễn, không phải \"cho tốt\". \"Aren't getting any younger\" là cách nói nhẹ của \"đang già đi\"."
+  }
+ ]
+}

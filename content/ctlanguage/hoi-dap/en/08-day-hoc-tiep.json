@@ -1,0 +1,167 @@
+{
+ "ma": "08-day-hoc-tiep",
+ "nn": "en",
+ "ten": "Dạy học, phần tiếp",
+ "cau": [
+  {
+   "cap": "A2",
+   "hoi": "Is this the right answer?",
+   "nghiaHoi": "Đáp án này đúng không ạ?",
+   "ngan": "Almost. Look at the last word again.",
+   "nghiaNgan": "Gần đúng rồi. Bạn xem lại từ cuối nhé.",
+   "day": "Almost. The idea is right, but look at the last word again. Is it one book or two books?",
+   "nghiaDay": "Gần đúng rồi. Ý thì đúng, nhưng bạn xem lại từ cuối nhé. Một quyển sách hay hai quyển?",
+   "meo": "\"Almost\" nhẹ hơn \"Wrong\" mà vẫn rõ là chưa đúng. Chỉ chỗ cần xem lại rồi để học viên tự sửa thì họ nhớ lâu hơn."
+  },
+  {
+   "cap": "A2",
+   "hoi": "What page are we on?",
+   "nghiaHoi": "Mình đang ở trang mấy ạ?",
+   "ngan": "We're on page twelve.",
+   "nghiaNgan": "Mình đang ở trang mười hai.",
+   "day": "We're on page twelve. Look at the picture at the top, and read the first two lines.",
+   "nghiaDay": "Mình đang ở trang mười hai. Nhìn hình ở đầu trang rồi đọc hai dòng đầu.",
+   "meo": "Số trang đi với \"on\": \"on page twelve\". Vị trí trong trang thì \"at the top\", \"at the bottom\", \"on the left\"."
+  },
+  {
+   "cap": "A2",
+   "hoi": "How do you say this in English?",
+   "nghiaHoi": "Cái này nói tiếng Anh thế nào ạ?",
+   "ngan": "It's called a charger.",
+   "nghiaNgan": "Nó gọi là \"charger\", cục sạc.",
+   "day": "It's called a charger. You can say, \"Can I borrow your charger?\" Now you try it.",
+   "nghiaDay": "Nó gọi là \"charger\", cục sạc. Bạn có thể nói: \"Cho mình mượn cục sạc được không?\" Giờ bạn thử đi.",
+   "meo": "\"How do you say...?\" là câu chuẩn, không phải \"How to say this?\" (đây chỉ là một cụm, chưa thành câu hỏi). Dạy từ mới thì cho luôn một câu dùng được."
+  },
+  {
+   "cap": "A2",
+   "hoi": "Can I hand this in tomorrow?",
+   "nghiaHoi": "Mai em nộp bài này được không ạ?",
+   "ngan": "Yes, but please send it before noon.",
+   "nghiaNgan": "Được, nhưng gửi trước mười hai giờ trưa nhé.",
+   "day": "Yes, but please send it before noon, because I check homework after lunch. Is everything okay?",
+   "nghiaDay": "Được, nhưng gửi trước mười hai giờ trưa nhé, vì ăn trưa xong mình chấm bài. Mọi chuyện ổn cả chứ?",
+   "meo": "\"Hand something in\" là nộp; với đại từ thì \"hand it in\". \"Homework\" không đếm được, nên không có \"homeworks\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Am I going too fast?",
+   "nghiaHoi": "Mình giảng có nhanh quá không?",
+   "ngan": "A little. Could you go over the last step again?",
+   "nghiaNgan": "Hơi nhanh ạ. Thầy nói lại bước cuối được không ạ?",
+   "day": "A little, yes. I followed the first part, but I got lost when you opened the second file. Could you go over that step again?",
+   "nghiaDay": "Hơi nhanh ạ. Phần đầu em theo kịp, nhưng lúc thầy mở tệp thứ hai thì em không theo được nữa. Thầy nói lại bước đó được không ạ?",
+   "meo": "Hỏi \"Am I going too fast?\" dễ được trả lời thật hơn \"Do you understand?\", vì câu sau nhiều người chỉ gật. \"Go over\" là xem lại, nói lại."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What's the difference between these two words?",
+   "nghiaHoi": "Hai từ này khác nhau chỗ nào?",
+   "ngan": "You borrow something from someone, and you lend something to someone.",
+   "nghiaNgan": "\"Borrow\" là mượn của ai, \"lend\" là cho ai mượn.",
+   "day": "Both are about using something for a short time, but the direction is different. You borrow a pen from me, and I lend a pen to you. Try making one sentence with each word.",
+   "nghiaDay": "Cả hai đều nói về việc dùng một thứ trong thời gian ngắn, nhưng khác chiều. \"You borrow a pen from me\" là bạn mượn bút của mình, \"I lend a pen to you\" là mình cho bạn mượn. Bạn thử đặt mỗi từ một câu xem.",
+   "meo": "Tiếng Việt dùng \"mượn\" cho cả hai chiều nên rất dễ lẫn. Nhìn giới từ: \"borrow from\", \"lend to\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What if I make a mistake in front of everyone?",
+   "nghiaHoi": "Lỡ em sai trước mặt mọi người thì sao ạ?",
+   "ngan": "Then we all learn something from it.",
+   "nghiaNgan": "Thì cả lớp cùng học được thêm một điều.",
+   "day": "Then we all learn something from it. I make mistakes in this class, too, and you're welcome to point them out. Nobody here is going to laugh at you for trying.",
+   "nghiaDay": "Thì cả lớp cùng học được thêm một điều. Trong lớp này mình cũng có lúc sai, và các bạn cứ chỉ ra. Ở đây không ai cười bạn vì đã thử đâu.",
+   "meo": "\"Make a mistake\", không phải \"do a mistake\". \"You're welcome to...\" ở đây là \"bạn cứ thoải mái\", không phải câu đáp lời cảm ơn."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Can you work in pairs for five minutes?",
+   "nghiaHoi": "Các bạn làm theo cặp trong năm phút nhé?",
+   "ngan": "Sure. Which question should we start with?",
+   "nghiaNgan": "Dạ được. Bọn em bắt đầu từ câu nào ạ?",
+   "day": "Sure. Which question should we start with? There are three of us at this table, so can we work as a group?",
+   "nghiaDay": "Dạ được. Bọn em bắt đầu từ câu nào ạ? Bàn em có ba người, vậy làm thành một nhóm được không ạ?",
+   "meo": "Đây thực ra là lời yêu cầu nói dưới dạng câu hỏi. \"In pairs\" là theo cặp, \"in groups of three\" là nhóm ba người."
+  },
+  {
+   "cap": "B1",
+   "hoi": "Do I need to know math to learn programming?",
+   "nghiaHoi": "Học lập trình có cần giỏi toán không?",
+   "ngan": "Not much, at least at the beginning.",
+   "nghiaNgan": "Không nhiều, ít nhất là lúc mới học.",
+   "day": "Not much, at least at the beginning. For websites, simple math is usually enough. If you go into games or machine learning later, you'll need more, but you can learn it when you get there.",
+   "nghiaDay": "Không nhiều, ít nhất là lúc mới học. Làm trang web thì toán cơ bản thường là đủ. Sau này nếu làm trò chơi hay học máy thì cần nhiều hơn, nhưng tới lúc đó học cũng được.",
+   "meo": "Nói \"at least at the beginning\" để không hứa quá. Người Mỹ viết \"math\", người Anh viết \"maths\"."
+  },
+  {
+   "cap": "B1",
+   "hoi": "How will I know if I'm making progress?",
+   "nghiaHoi": "Làm sao em biết mình có tiến bộ?",
+   "ngan": "Keep your first project, and look at it again in two months.",
+   "nghiaNgan": "Giữ lại bài đầu tiên, hai tháng sau mở ra xem.",
+   "day": "Keep your first project, and look at it again in two months. If it makes you a little embarrassed, you've learned a lot. I still have my first website, and it's terrible.",
+   "nghiaDay": "Giữ lại bài đầu tiên, hai tháng sau mở ra xem. Nếu thấy hơi ngượng thì bạn đã học được nhiều rồi. Mình vẫn giữ trang web đầu tiên của mình, và nó dở kinh khủng.",
+   "meo": "\"Make progress\": \"progress\" không đếm được, không có \"a progress\". \"Embarrassed\" là người thấy ngượng, \"embarrassing\" là chuyện gây ngượng."
+  },
+  {
+   "cap": "B1",
+   "hoi": "What should I do before the next class?",
+   "nghiaHoi": "Trước buổi sau em cần làm gì ạ?",
+   "ngan": "Finish exercise two, and bring one question.",
+   "nghiaNgan": "Làm xong bài tập hai, và mang theo một câu hỏi.",
+   "day": "Finish exercise two, and bring one question. It can be about anything that confused you today. We'll spend the first ten minutes on your questions, so please don't come without one.",
+   "nghiaDay": "Làm xong bài tập hai, và mang theo một câu hỏi. Hỏi về bất cứ chỗ nào hôm nay bạn thấy rối cũng được. Mười phút đầu mình sẽ dành cho câu hỏi của các bạn, nên đừng đến tay không nhé.",
+   "meo": "Giao việc nên ngắn và đếm được: một bài, một câu hỏi. \"Spend + thời gian + on + danh từ\" là dành thời gian cho việc gì."
+  },
+  {
+   "cap": "B2",
+   "hoi": "How do you correct a student without hurting their confidence?",
+   "nghiaHoi": "Sửa lỗi thế nào để học viên không mất tự tin?",
+   "ngan": "I repeat the sentence correctly and move on.",
+   "nghiaNgan": "Mình nhắc lại câu đó cho đúng rồi nói tiếp.",
+   "day": "While they're speaking, I just repeat the sentence correctly and move on. If the same mistake keeps coming back, I write it down and bring it up with the whole class later, without saying whose it was. People can handle being corrected. What hurts is being interrupted.",
+   "nghiaDay": "Lúc họ đang nói, mình chỉ nhắc lại câu đó cho đúng rồi nói tiếp. Nếu một lỗi cứ lặp lại, mình ghi ra và lát sau nêu với cả lớp, không nói là của ai. Người ta chịu được chuyện bị sửa, cái làm họ nản là bị ngắt lời.",
+   "meo": "\"Move on\" là đi tiếp, không dừng lại ở đó nữa. \"Being corrected\", \"being interrupted\" là dạng bị động của động từ -ing."
+  },
+  {
+   "cap": "B2",
+   "hoi": "Isn't it better to just show them the answer?",
+   "nghiaHoi": "Cho họ xem luôn đáp án chẳng phải tốt hơn sao?",
+   "ngan": "It's faster, but they won't remember it next week.",
+   "nghiaNgan": "Nhanh hơn, nhưng tuần sau họ chẳng còn nhớ.",
+   "day": "It's faster, and sometimes that's the right call. But if they haven't struggled with it at all, they rarely remember it a week later. I usually give one hint, wait, and then show the answer to anyone who still needs it.",
+   "nghiaDay": "Nhanh hơn, và đôi khi làm vậy là đúng. Nhưng nếu họ chưa phải vật lộn chút nào thì một tuần sau hiếm khi còn nhớ. Mình thường gợi ý một câu, đợi, rồi mới cho xem đáp án nếu ai vẫn cần.",
+   "meo": "Câu hỏi bắt đầu bằng \"Isn't it...?\" là gợi ý mình nghĩ vậy, không phải hỏi trung lập. \"The right call\" là quyết định đúng."
+  },
+  {
+   "cap": "B2",
+   "hoi": "How do you keep people engaged in an online class?",
+   "nghiaHoi": "Làm sao giữ người học tập trung trong lớp trực tuyến?",
+   "ngan": "I ask them to do something every five minutes.",
+   "nghiaNgan": "Cứ năm phút mình lại cho họ làm một việc gì đó.",
+   "day": "I ask them to do something every five minutes, even if it's just typing one word in the chat. I also keep the slides almost empty, since people can't read and listen at the same time. And I stop ten minutes early, which nobody has ever complained about.",
+   "nghiaDay": "Cứ năm phút mình lại cho họ làm một việc gì đó, dù chỉ là gõ một từ vào khung chat. Mình cũng để trang chiếu gần như trống, vì người ta khó vừa đọc vừa nghe cùng lúc. Và mình dừng sớm mười phút, chuyện này thì chưa ai phàn nàn bao giờ.",
+   "meo": "\"Engaged\" ở đây là chú ý, tham gia; ngữ cảnh khác có thể là \"đã đính hôn\". \"Which\" cuối câu thay cho cả ý phía trước."
+  },
+  {
+   "cap": "B2",
+   "hoi": "Would you recommend learning with AI?",
+   "nghiaHoi": "Bạn có khuyên học cùng AI không?",
+   "ngan": "Yes, as a practice partner, not as someone who does it for you.",
+   "nghiaNgan": "Có, như một bạn tập, chứ không phải người làm thay.",
+   "day": "Yes, as a practice partner. Ask it to quiz you, to explain a mistake three different ways, or to play the customer. But write your own answer first. If the first draft is always the machine's, you're practicing reading, not writing.",
+   "nghiaDay": "Có, như một bạn tập. Bảo nó đố bạn, giải thích một lỗi theo ba cách, hoặc đóng vai khách hàng. Nhưng hãy tự viết câu trả lời của mình trước. Nếu bản nháp đầu lúc nào cũng của máy thì bạn đang luyện đọc chứ không phải luyện viết.",
+   "meo": "\"Recommend\" + danh từ hoặc -ing: \"I recommend learning\", không phải \"recommend you to learn\". AI vẫn có thể sai, nên chuyện quan trọng thì tra lại nguồn khác."
+  },
+  {
+   "cap": "B2",
+   "hoi": "What do you wish someone had told you when you started teaching?",
+   "nghiaHoi": "Lúc mới đi dạy, bạn ước có ai nói trước với mình điều gì?",
+   "ngan": "That finishing the lesson plan isn't the goal.",
+   "nghiaNgan": "Rằng dạy hết giáo án không phải là mục tiêu.",
+   "day": "That finishing the lesson plan isn't the goal. I used to rush through the last ten minutes just to cover everything, and nobody remembered any of it. Now I plan less than I think I need, and I'm still surprised by how much time questions take.",
+   "nghiaDay": "Rằng dạy hết giáo án không phải là mục tiêu. Trước đây mình hay chạy vội mười phút cuối chỉ để cho đủ bài, và chẳng ai nhớ gì. Giờ mình soạn ít hơn mức mình nghĩ là cần, mà vẫn ngạc nhiên vì phần hỏi đáp tốn nhiều thời gian đến vậy.",
+   "meo": "\"Wish\" + quá khứ hoàn thành là tiếc chuyện đã qua: \"I wish someone had told me\". \"Cover\" ở đây là dạy hết, đi qua đủ nội dung."
+  }
+ ]
+}

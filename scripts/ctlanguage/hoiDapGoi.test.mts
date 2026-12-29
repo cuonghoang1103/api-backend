@@ -23,6 +23,11 @@ test('hỏi đáp: đủ phần, đúng tiếng ở từng cột, độ dài h�
   }
 });
 
+test('hỏi đáp tiếng Anh: đủ 160 câu, chia A2, B1, B2', () => {
+  const dem = KHO.reduce<Record<string, number>>((o, c) => ({ ...o, [c.cap]: (o[c.cap] ?? 0) + 1 }), {});
+  assert.deepEqual(dem, { A2: 54, B1: 62, B2: 44 });
+});
+
 test('không trùng câu hỏi, kể cả với câu Anh mà seed nạp ở mỗi lần đưa lên', () => {
   const nguon = readFileSync(path.join(THU_MUC_HOI_DAP, '../../../prisma/seed.my-language.ts'), 'utf8');
   const doan = nguon.slice(nguon.indexOf('const EN_QNA'), nguon.indexOf('const JA_ALPHABET'));

@@ -317,6 +317,24 @@ const SPECS: Spec[] = [
       return out;
     },
   },
+  // Quay vlog và dạy khoá bằng tiếng Anh (12 ngày, 29/12/2026): vlog/ngay/ngayN.ts export NGAY_N; mọi id phải `vldN-…`.
+  {
+    name: 'Tiếng Anh Quay vlog và dạy khoá',
+    dir: join(LANG, 'vlog/ngay'),
+    loader: 'index.ts',
+    prefix: 'ngay',
+    idPrefix: (n) => `vld${n}-`,
+    written: async () => {
+      const dir = join(LANG, 'vlog/ngay');
+      const out: Record<number, Lesson[]> = {};
+      for (const n of numbered(dir, 'ngay')) {
+        const ls: Lesson[] = (await load(join(dir, `ngay${n}.ts`)))[`NGAY_${n}`];
+        if (!Array.isArray(ls)) throw new Error(`vlog/ngay${n}.ts không export NGAY_${n}`);
+        out[n] = ls;
+      }
+      return out;
+    },
+  },
   // Khoá JP (tiếng Nhật 0→N1) và CH (tiếng Trung 0→HSK 6), 05/10/2026: baiN.ts export BAI_N.
   ...(['jp', 'ch'] as const).map((k): Spec => ({
     name: k.toUpperCase(),
@@ -373,8 +391,12 @@ function render(spec: Spec, written: Record<number, Lesson[]>): string {
 }
 
 const check = process.argv.includes('--check');
+/** `--chi=vlog` chỉ sinh khoá có thư mục đó, để không ghi đè mục lục khoá người khác đang soạn dở trong cùng cây. */
+const chi = process.argv.find((a) => a.startsWith('--chi='))?.slice(6);
+const chon = chi ? SPECS.filter((s) => relative(LANG, s.dir).split('/').includes(chi)) : SPECS;
+if (!chon.length) throw new Error(`--chi=${chi}: không có khoá nào ở thư mục này`);
 let bad = 0;
-for (const spec of SPECS) {
+for (const spec of chon) {
   const written = await spec.written();
   const file = join(spec.dir, 'manifest.ts');
   const rel = relative(ROOT, file);

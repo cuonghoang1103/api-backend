@@ -40,9 +40,10 @@ export const SACH = 'sach1';
  * N = số bài: bai cnN / cnN-<bước>, baitap cnN-kiem, kehoach the-N). Hợp đồng: docs/ctl-parity.md.
  * Tiếng Anh từ số 0 — Nền tảng A0 (nentang1, 01/12/2026, `/language/en/nen-tang`): bai/baitap `a0dN-…` như các khoá sách khác.
  * Bắc cầu nghe–nói A1 → A2 (baccau1, 29/12/2026, `/language/en/bac-cau`): bai/baitap `bcdN-…` như các khoá sách khác.
+ * Quay vlog và dạy khoá bằng tiếng Anh (vlog1, 29/12/2026, `/language/en/vlog`): bai/baitap `vldN-…`.
  * Cột `stage` là VARCHAR(12) ⇒ thêm khoá mới chỉ cần thêm chuỗi ở đây, không migration.
  */
-export const CAC_SACH = [SACH, 'sach2', 'sach3', 'sach4', 'sach5', 'giaotiep1', 'nentang1', 'baccau1', 'caunen1', 'dekirucau1', 'dekiru1', 'jp1', 'ch1'] as const;
+export const CAC_SACH = [SACH, 'sach2', 'sach3', 'sach4', 'sach5', 'giaotiep1', 'nentang1', 'baccau1', 'vlog1', 'caunen1', 'dekirucau1', 'dekiru1', 'jp1', 'ch1'] as const;
 /** Khoá câu nền (thẻ ôn lặp nén trong `kehoach the-N`). */
 const CAU_NEN_STAGES = new Set<string>(['caunen1', 'dekirucau1']);
 const laMaSach = (v: string): boolean => (CAC_SACH as readonly string[]).includes(v);

@@ -75,6 +75,8 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   { mau: '/language/:code/nen-tang', nap: () => import('@/app/language/[code]/nen-tang/page') },
   // Bắc cầu nghe–nói A1 → A2 (29/12/2026): khoá sach-hoc riêng (stage baccau1), đang soạn.
   { mau: '/language/:code/bac-cau', nap: () => import('@/app/language/[code]/bac-cau/page') },
+  // Quay vlog và dạy khoá bằng tiếng Anh (29/12/2026): khoá sach-hoc riêng (stage vlog1), 12 ngày.
+  { mau: '/language/:code/vlog', nap: () => import('@/app/language/[code]/vlog/page') },
   // 1000 câu nền — dịch 2 chiều (28/11/2026): 30 ngày cho người mất gốc; ?ngay=N / ?on=1 / ?in=1 qua kho truy vấn của shim.
   { mau: '/language/:code/cau-nen', nap: () => import('@/app/language/[code]/cau-nen/page') },
   { mau: '/language/:code/stats', nap: () => import('@/app/language/[code]/stats/page') },

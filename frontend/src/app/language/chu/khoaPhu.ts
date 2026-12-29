@@ -4,6 +4,7 @@ const vi = {
   moGiaoTiep: 'Mở Tiếng Anh giao tiếp',
   moNenTang: 'Mở Tiếng Anh từ số 0',
   moBacCau: 'Mở Bắc cầu nghe–nói',
+  moVlog: 'Mở khoá Quay vlog và dạy khoá',
   chiTiengNhat: 'Khoá JP chỉ có ở mục Tiếng Nhật.',
   moKhoa: 'Mở khoá',
 };
@@ -13,6 +14,7 @@ const en: typeof vi = {
   moGiaoTiep: 'Open Everyday English',
   moNenTang: 'Open English from zero',
   moBacCau: 'Open the A1 to A2 bridge',
+  moVlog: 'Open Vlogging and teaching',
   chiTiengNhat: 'The JP course is only available for Japanese.',
   moKhoa: 'Open the course',
 };

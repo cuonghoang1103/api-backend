@@ -1,0 +1,533 @@
+{
+  "id": "en-ds-c1-03",
+  "nn": "en",
+  "danhMuc": "doi-song",
+  "cap": "C1",
+  "so": 3,
+  "tieuDe": "You Might Have Asked",
+  "tieuDeViet": "Đáng lẽ cậu nên hỏi tớ một câu",
+  "moTa": "Theo đăng một video ngắn về ngọn hải đăng, và Nadia, bạn cùng nhà, lọt vào khung hình mười một giây. Đúng hôm đó cô báo ốm. Cuộc cãi nhau bắt đầu bằng một lời xin lỗi có chữ \"nhưng\", đi qua chuyện luật và chuyện tình bạn, rồi tới một lời xin lỗi tử tế. Dành cho ai hay quay phim người khác.",
+  "chuDe": "Xin phép & xin lỗi",
+  "bieuTuong": "person.2.fill",
+  "nguoi": [
+    {
+      "ma": "N",
+      "ten": "Nadia",
+      "giong": "au-nu",
+      "vai": "bạn cùng nhà, bị lọt vào video"
+    },
+    {
+      "ma": "T",
+      "ten": "Theo",
+      "giong": "us-nam",
+      "vai": "người hay đăng video"
+    }
+  ],
+  "loi": [
+    {
+      "ai": "T",
+      "t": "You've been quiet all evening. Is everything all right?",
+      "v": "Cả tối nay cậu im thế. Mọi chuyện ổn chứ?"
+    },
+    {
+      "ai": "N",
+      "t": "I'm fine.",
+      "v": "Tớ ổn."
+    },
+    {
+      "ai": "T",
+      "t": "That was a very short \"fine\".",
+      "v": "Chữ \"ổn\" đó nghe cụt quá."
+    },
+    {
+      "ai": "N",
+      "t": "All right. My boss asked me this morning whether I'd enjoyed the beach on Thursday.",
+      "v": "Thôi được. Sáng nay sếp hỏi tớ thứ Năm đi biển có vui không."
+    },
+    {
+      "ai": "T",
+      "t": "Okay. And… had you?",
+      "v": "Ừ. Rồi… có vui không?"
+    },
+    {
+      "ai": "N",
+      "t": "Theo, on Thursday I told him I was at home with a migraine.",
+      "v": "Theo, thứ Năm tớ báo với sếp là tớ ở nhà vì đau nửa đầu."
+    },
+    {
+      "ai": "T",
+      "t": "Oh. Oh no. The video.",
+      "v": "Ôi. Thôi chết. Cái video."
+    },
+    {
+      "ai": "N",
+      "t": "The video. Eleven seconds of me, walking behind you with an ice cream.",
+      "v": "Cái video. Mười một giây tớ đi sau lưng cậu, tay cầm que kem."
+    },
+    {
+      "ai": "T",
+      "t": "I honestly didn't notice you were in shot. It's a clip about the lighthouse.",
+      "v": "Thật lòng là tớ không để ý cậu lọt vào khung hình. Đoạn đó quay về ngọn hải đăng mà."
+    },
+    {
+      "ai": "N",
+      "t": "Forty thousand people noticed. One of them was my boss's wife.",
+      "v": "Bốn mươi nghìn người để ý. Một trong số đó là vợ sếp tớ."
+    },
+    {
+      "ai": "T",
+      "t": "Look, I'm sorry if it's made things awkward for you, but you did lie to him, didn't you? That part's not really on me.",
+      "v": "Này, tớ xin lỗi nếu chuyện đó làm cậu khó xử, nhưng cậu có nói dối sếp thật mà, đúng không? Phần đó đâu phải lỗi tớ.",
+      "np": [
+        {
+          "mau": "do/did + V (nhấn mạnh)",
+          "giai": "Thêm do/does/did trước động từ nguyên mẫu để nhấn \"có thật là đã…\", thường khi muốn phản bác.",
+          "vd": "I did call you, but you didn't pick up.",
+          "vdV": "Tớ có gọi cậu thật, mà cậu không nghe máy."
+        },
+        {
+          "mau": "be on + sb",
+          "giai": "Là lỗi, là trách nhiệm của ai (văn nói).",
+          "vd": "The delay is on me; I forgot to book the room.",
+          "vdV": "Chậm trễ là lỗi tại tôi, tôi quên đặt phòng."
+        }
+      ]
+    },
+    {
+      "ai": "N",
+      "t": "See, that's a sorry with a \"but\" in it. And an \"if\", for good measure.",
+      "v": "Đấy, lời xin lỗi có chữ \"nhưng\". Lại còn kèm thêm chữ \"nếu\" cho đủ bộ.",
+      "np": [
+        {
+          "mau": "for good measure",
+          "giai": "Thêm vào \"cho đủ bộ, cho chắc\": một thứ được bồi thêm sau thứ đã có.",
+          "vd": "He checked the lock twice, then once more for good measure.",
+          "vdV": "Anh ấy kiểm tra khoá hai lần, rồi thêm lần nữa cho chắc."
+        }
+      ]
+    },
+    {
+      "ai": "T",
+      "t": "I'm just saying there are two sides to it.",
+      "v": "Tớ chỉ nói là chuyện này có hai phía."
+    },
+    {
+      "ai": "N",
+      "t": "There are. And I'll deal with mine. I've already told him the truth, as it happens, and it was every bit as unpleasant as you'd imagine.",
+      "v": "Có hai phía. Phần tớ thì tớ tự lo. Thật ra tớ đã nói thật với sếp rồi, và nó khó chịu đúng y như cậu tưởng tượng.",
+      "np": [
+        {
+          "mau": "every bit as + adj + as",
+          "giai": "Hoàn toàn… chẳng kém gì; nhấn mạnh hơn \"just as… as\".",
+          "vd": "The sequel is every bit as good as the original.",
+          "vdV": "Phần hai hay chẳng kém gì phần đầu."
+        }
+      ]
+    },
+    {
+      "ai": "T",
+      "t": "So what is it you're angry about, if it's not getting caught?",
+      "v": "Vậy cậu giận chuyện gì, nếu không phải vì bị phát hiện?"
+    },
+    {
+      "ai": "N",
+      "t": "I'm angry that I wasn't given a choice. You might have asked. It would've taken you five seconds.",
+      "v": "Tớ giận vì tớ không được chọn. Đáng lẽ cậu nên hỏi tớ một câu. Chỉ mất năm giây thôi.",
+      "khac": [
+        {
+          "kieu": "nhấn mạnh",
+          "t": "You could at least have asked me first.",
+          "v": "Ít nhất cậu cũng phải hỏi tớ trước chứ."
+        },
+        {
+          "kieu": "mềm mỏng",
+          "t": "I'd have appreciated a quick heads-up.",
+          "v": "Giá mà cậu báo tớ trước một tiếng thì hay."
+        }
+      ],
+      "np": [
+        {
+          "mau": "might have + V3 (trách)",
+          "giai": "\"Đáng lẽ bạn nên…\": trách nhẹ vì người kia đã không làm. Giọng ở chữ \"might\" quyết định sắc thái.",
+          "vd": "You might have told me the shop was closed!",
+          "vdV": "Đáng lẽ cậu nên báo tớ là tiệm đóng cửa chứ!"
+        }
+      ]
+    },
+    {
+      "ai": "T",
+      "t": "It was a public beach, though. Legally, I'm pretty sure anyone can film there.",
+      "v": "Nhưng đó là bãi biển công cộng. Về luật thì tớ khá chắc là ai cũng được quay."
+    },
+    {
+      "ai": "N",
+      "t": "I didn't ask what was legal. If a stranger had done it, I'd have shrugged it off. But you're not a stranger. You live in my house.",
+      "v": "Tớ đâu hỏi cái gì đúng luật. Người lạ quay thì tớ nhún vai cho qua. Nhưng cậu đâu phải người lạ. Cậu sống chung nhà với tớ.",
+      "np": [
+        {
+          "mau": "If + had V3, would have + V3",
+          "giai": "Giả định trái với quá khứ: việc đã không xảy ra, nên kết quả cũng không xảy ra.",
+          "vd": "If I had known, I would have waited for you.",
+          "vdV": "Nếu tôi biết thì tôi đã đợi bạn."
+        }
+      ]
+    },
+    {
+      "ai": "T",
+      "t": "Okay. Yeah. That's fair.",
+      "v": "Ừ. Đúng. Cậu nói phải."
+    },
+    {
+      "ai": "N",
+      "t": "And it's not the first time, is it? There was the karaoke thing. There was my mum's birthday dinner.",
+      "v": "Mà cũng không phải lần đầu, đúng không? Có vụ karaoke. Rồi bữa tối sinh nhật mẹ tớ."
+    },
+    {
+      "ai": "T",
+      "t": "Your mum loved that one. She shared it with half of Perth.",
+      "v": "Mẹ cậu thích video đó lắm mà. Bác ấy chia sẻ cho nửa thành phố Perth luôn."
+    },
+    {
+      "ai": "N",
+      "t": "Mum loved it. I was the one in the corner in my dressing gown. Nobody thought to check with me.",
+      "v": "Mẹ thì thích. Còn tớ là đứa mặc áo choàng ngủ ngồi trong góc. Chẳng ai nghĩ tới chuyện hỏi tớ."
+    },
+    {
+      "ai": "T",
+      "t": "Why didn't you say anything at the time?",
+      "v": "Sao lúc đó cậu không nói gì?"
+    },
+    {
+      "ai": "N",
+      "t": "Because you were so pleased with it. And because every time I've so much as hinted, you've said, \"Relax, you look great.\" As if how I looked were the issue.",
+      "v": "Vì cậu đang thích nó quá. Và vì lần nào tớ mới bóng gió một câu là cậu đã bảo: \"Thoải mái đi, trông cậu đẹp mà.\" Cứ như chuyện là ở chỗ trông tớ thế nào ấy.",
+      "np": [
+        {
+          "mau": "so much as + V",
+          "giai": "Dù chỉ là…, ngay cả…: nêu một việc rất nhỏ mà cũng đủ gây ra chuyện hoặc cũng không làm.",
+          "vd": "He left without so much as saying goodbye.",
+          "vdV": "Anh ta bỏ đi mà chẳng buồn chào lấy một câu."
+        },
+        {
+          "mau": "As if + S + were…",
+          "giai": "Câu đứng riêng, mỉa mai một ý vô lý: \"Cứ như là…\". Dùng \"were\" vì đó là điều không đúng.",
+          "vd": "As if money were the problem!",
+          "vdV": "Cứ như vấn đề là ở tiền ấy!"
+        }
+      ]
+    },
+    {
+      "ai": "T",
+      "t": "Ouch. I do say that, don't I?",
+      "v": "Đau thật. Đúng là tớ hay nói câu đó nhỉ?"
+    },
+    {
+      "ai": "N",
+      "t": "Word for word.",
+      "v": "Không sai một chữ."
+    },
+    {
+      "ai": "T",
+      "t": "Can I ask you something? Why weren't you at work on Thursday? You don't have to tell me.",
+      "v": "Tớ hỏi cậu một câu được không? Sao hôm thứ Năm cậu không đi làm? Không muốn nói cũng không sao."
+    },
+    {
+      "ai": "N",
+      "t": "I'd had an interview. For another job. And I went to the beach afterwards because it had gone so badly that I couldn't face coming home and telling you about it.",
+      "v": "Tớ đi phỏng vấn. Chỗ làm khác. Rồi tớ ra biển, vì phỏng vấn tệ tới mức tớ không đủ can đảm về nhà kể cho cậu.",
+      "np": [
+        {
+          "mau": "can't face + V-ing",
+          "giai": "Không đủ can đảm hay sức lực để đối mặt với một việc ngại ngùng, mệt mỏi.",
+          "vd": "I can't face cooking tonight; let's order something.",
+          "vdV": "Tối nay tôi chẳng còn sức nấu nướng, gọi đồ ăn đi."
+        }
+      ]
+    },
+    {
+      "ai": "T",
+      "t": "You had an interview? You never said.",
+      "v": "Cậu đi phỏng vấn à? Cậu có nói gì đâu."
+    },
+    {
+      "ai": "N",
+      "t": "No, I was waiting for the right moment. And now my boss knows I'm looking for another job, and you know, and forty thousand people know what flavour of ice cream I eat when I'm miserable.",
+      "v": "Không, tớ đang đợi lúc thích hợp. Giờ thì sếp biết tớ đang tìm việc khác, cậu biết, và bốn mươi nghìn người biết tớ ăn kem vị gì lúc khổ sở."
+    },
+    {
+      "ai": "T",
+      "t": "Pistachio.",
+      "v": "Vị hạt dẻ cười."
+    },
+    {
+      "ai": "N",
+      "t": "Don't.",
+      "v": "Thôi đi."
+    },
+    {
+      "ai": "T",
+      "t": "Sorry. Okay. Let me try this again, without the \"but\". I put you in front of a lot of people without asking you, and it cost you something. That was careless of me, and I'm sorry.",
+      "v": "Xin lỗi. Để tớ nói lại, bỏ chữ \"nhưng\" đi. Tớ đưa cậu ra trước rất nhiều người mà không hỏi, và cậu phải trả giá vì chuyện đó. Tớ đã vô ý, và tớ xin lỗi.",
+      "khac": [
+        {
+          "kieu": "trang trọng",
+          "t": "I should have asked for your permission, and I apologise for the trouble it has caused you.",
+          "v": "Đáng lẽ tôi phải xin phép chị, và tôi xin lỗi vì những phiền phức đã gây ra.",
+          "ghiChu": "email, công việc"
+        },
+        {
+          "kieu": "thân mật",
+          "t": "I messed up. I should've asked. I'm sorry.",
+          "v": "Tớ sai rồi. Đáng lẽ tớ phải hỏi. Tớ xin lỗi."
+        }
+      ],
+      "np": [
+        {
+          "mau": "it/that is/was + adj + of + sb (+ to V)",
+          "giai": "Nhận xét việc ai đó làm cho thấy họ là người thế nào: careless, kind, rude, sensible…",
+          "vd": "It was careless of me to leave the door open.",
+          "vdV": "Tôi thật vô ý khi để cửa mở."
+        }
+      ]
+    },
+    {
+      "ai": "N",
+      "t": "Thank you. That's the one I was waiting for.",
+      "v": "Cảm ơn cậu. Tớ đợi đúng câu đó."
+    },
+    {
+      "ai": "T",
+      "t": "I'll take it down tonight.",
+      "v": "Tối nay tớ gỡ xuống."
+    },
+    {
+      "ai": "N",
+      "t": "I don't know that there's much point now. Everyone who matters has already seen it.",
+      "v": "Tớ không chắc giờ gỡ còn ích gì nữa. Người cần tránh thì xem hết rồi."
+    },
+    {
+      "ai": "T",
+      "t": "I'd still like to. If only so that you don't have to come across it again.",
+      "v": "Tớ vẫn muốn gỡ. Dù chỉ để cậu khỏi phải bắt gặp nó lần nữa.",
+      "np": [
+        {
+          "mau": "if only + so that / to V / because",
+          "giai": "\"Dù chỉ là để / vì…\": nêu một lý do nhỏ nhưng đủ để làm. Khác với \"If only…!\" (giá mà).",
+          "vd": "You should go, if only to say hello.",
+          "vdV": "Bạn nên tới, dù chỉ để chào một câu."
+        }
+      ]
+    },
+    {
+      "ai": "N",
+      "t": "All right. Then yes, please.",
+      "v": "Được. Vậy thì gỡ giúp tớ."
+    },
+    {
+      "ai": "T",
+      "t": "And from now on, if there's a face in it and it isn't mine, I ask before I post. Not \"by the way, you're in this\". Before.",
+      "v": "Và từ giờ, nếu trong hình có khuôn mặt nào không phải mặt tớ thì tớ hỏi trước khi đăng. Không phải kiểu \"à, có cậu trong này đấy\". Hỏi trước."
+    },
+    {
+      "ai": "N",
+      "t": "Even if it ruins the shot?",
+      "v": "Kể cả khi vì thế mà hỏng cảnh quay?"
+    },
+    {
+      "ai": "T",
+      "t": "Even if it ruins the shot. Within reason. I mean, I can't go chasing every jogger down the beach.",
+      "v": "Kể cả thế. Trong chừng mực hợp lý. Ý tớ là tớ đâu thể chạy theo từng người chạy bộ trên bãi biển."
+    },
+    {
+      "ai": "N",
+      "t": "Nobody's asking you to chase joggers. I'm talking about the people who've got a key to the front door.",
+      "v": "Không ai bắt cậu đuổi theo người chạy bộ. Tớ nói tới những người có chìa khoá cửa nhà mình kia."
+    },
+    {
+      "ai": "T",
+      "t": "Deal. So how badly did the interview go?",
+      "v": "Đồng ý. Thế buổi phỏng vấn tệ tới mức nào?"
+    },
+    {
+      "ai": "N",
+      "t": "They asked me where I saw myself in five years, and I said, \"Not here.\" I meant my current job. They didn't take it that way.",
+      "v": "Họ hỏi năm năm nữa tớ thấy mình ở đâu, tớ đáp: \"Không phải ở đây.\" Ý tớ là chỗ làm hiện tại. Họ lại không hiểu theo hướng đó."
+    },
+    {
+      "ai": "T",
+      "t": "Oh, Nadia.",
+      "v": "Trời ơi, Nadia."
+    },
+    {
+      "ai": "N",
+      "t": "You can laugh. I'm nearly at the stage where I can.",
+      "v": "Cậu cười đi. Tớ cũng sắp cười được rồi."
+    },
+    {
+      "ai": "T",
+      "t": "I'm not laughing. I'm thinking it'd make a brilliant… no. Forget I spoke.",
+      "v": "Tớ có cười đâu. Tớ đang nghĩ chuyện này mà làm thành… thôi. Coi như tớ chưa nói gì."
+    },
+    {
+      "ai": "N",
+      "t": "Good instinct. Hold on to it.",
+      "v": "Phản xạ tốt đấy. Cứ giữ lấy."
+    }
+  ],
+  "tuVung": [
+    {
+      "chu": "migraine",
+      "doc": "/ˈmiːɡreɪn/",
+      "nghia": "chứng đau nửa đầu",
+      "vd": "She gets a migraine when she's tired."
+    },
+    {
+      "chu": "in shot",
+      "doc": "/ɪn ʃɒt/",
+      "nghia": "lọt vào khung hình",
+      "vd": "Is my hand in shot?"
+    },
+    {
+      "chu": "lighthouse",
+      "doc": "/ˈlaɪthaʊs/",
+      "nghia": "ngọn hải đăng",
+      "vd": "We walked out to the lighthouse."
+    },
+    {
+      "chu": "awkward",
+      "doc": "/ˈɔːkwəd/",
+      "nghia": "khó xử, ngượng",
+      "vd": "There was an awkward silence."
+    },
+    {
+      "chu": "for good measure",
+      "doc": "/fə ɡʊd ˈmeʒə/",
+      "nghia": "thêm vào cho chắc, cho đủ bộ",
+      "vd": "I added more garlic for good measure."
+    },
+    {
+      "chu": "getting caught",
+      "doc": "/ˈɡetɪŋ kɔːt/",
+      "nghia": "bị bắt quả tang (get caught)",
+      "vd": "He's afraid of getting caught."
+    },
+    {
+      "chu": "shrugged it off",
+      "doc": "/ʃrʌɡd ɪt ɒf/",
+      "nghia": "nhún vai cho qua (shrug off)",
+      "vd": "She was criticised, but she shrugged it off."
+    },
+    {
+      "chu": "dressing gown",
+      "doc": "/ˈdresɪŋ ɡaʊn/",
+      "nghia": "áo choàng mặc ở nhà",
+      "vd": "He answered the door in his dressing gown."
+    },
+    {
+      "chu": "hinted",
+      "doc": "/ˈhɪntɪd/",
+      "nghia": "nói bóng gió, gợi ý (hint)",
+      "vd": "He hinted that he might leave."
+    },
+    {
+      "chu": "Word for word",
+      "doc": "/wɜːd fə wɜːd/",
+      "nghia": "nguyên văn, đúng từng chữ",
+      "vd": "She repeated my sentence word for word."
+    },
+    {
+      "chu": "miserable",
+      "doc": "/ˈmɪzrəbl/",
+      "nghia": "khổ sở, buồn bã",
+      "vd": "I felt miserable all weekend."
+    },
+    {
+      "chu": "careless",
+      "doc": "/ˈkeələs/",
+      "nghia": "vô ý, bất cẩn",
+      "vd": "It was a careless mistake."
+    },
+    {
+      "chu": "take it down",
+      "doc": "/teɪk ɪt daʊn/",
+      "nghia": "gỡ xuống (bài đăng)",
+      "vd": "Please take it down; I didn't agree to it."
+    },
+    {
+      "chu": "come across",
+      "doc": "/kʌm əˈkrɒs/",
+      "nghia": "tình cờ bắt gặp",
+      "vd": "I came across an old photo of us."
+    },
+    {
+      "chu": "Within reason",
+      "doc": "/wɪˈðɪn ˈriːzn/",
+      "nghia": "trong chừng mực hợp lý",
+      "vd": "You can order anything, within reason."
+    }
+  ],
+  "yNghia": "Được phép quay theo luật chưa chắc đã là tử tế với người sống cạnh mình. Một câu hỏi năm giây giữ được cả tình bạn lẫn quyền tự quyết của người kia. Và khi lỡ làm sai, lời xin lỗi có \"nếu\" hay \"nhưng\" chỉ là lời bào chữa; hãy nói rõ mình đã làm gì, người kia mất gì, rồi dừng lại.",
+  "meo": [
+    "Lời xin lỗi hỏng: \"I'm sorry IF…, BUT…\". Lời xin lỗi tốt có ba phần: việc mình làm + hậu quả với người kia + \"That was careless of me, and I'm sorry.\"",
+    "\"You might have asked\" không có nghĩa \"có lẽ cậu đã hỏi\", mà là lời trách \"đáng lẽ phải hỏi\". Nghe giọng nhấn ở \"might\".",
+    "Xin phép trước khi đăng: \"You're in this one. Are you happy for me to post it?\"",
+    "\"I don't know that there's much point\" là cách nói nhẹ của \"there isn't much point\"."
+  ],
+  "cauHoi": [
+    {
+      "hoi": "Vì sao Nadia bắt bẻ chữ \"but\" và \"if\" trong lời xin lỗi đầu tiên của Theo?",
+      "chon": [
+        "Vì Theo bối rối nên dùng sai ngữ pháp ở hai chỗ đó",
+        "Vì cô cho rằng Theo cố tình quay mình",
+        "Vì chúng biến lời xin lỗi thành lời bào chữa",
+        "Vì cô muốn anh xin lỗi cả sếp của mình"
+      ],
+      "dung": 2,
+      "giai": "\"If\" đặt nghi vấn về thiệt hại, \"but\" chuyển sang trách người kia, nên lời xin lỗi thành lời bào chữa."
+    },
+    {
+      "hoi": "Điều thật sự làm Nadia giận là gì?",
+      "chon": [
+        "Cô không được tự quyết việc mình xuất hiện trước người lạ",
+        "Lời nói dối của cô bị sếp phát hiện",
+        "Video quay lúc cô trông khổ sở, khiến cô bị nhiều người cười",
+        "Theo kiếm tiền từ hình ảnh của cô"
+      ],
+      "dung": 0,
+      "giai": "\"I'm angry that I wasn't given a choice.\""
+    },
+    {
+      "hoi": "Theo nhắc tới \"public beach\" và luật; Nadia đáp lại bằng lập luận nào?",
+      "chon": [
+        "Luật ở bãi biển đó thật ra cấm quay phim",
+        "Người thân phải giữ chuẩn cao hơn mức \"đúng luật\"",
+        "Người lạ quay thì cô còn giận hơn, vì họ không biết cô là ai",
+        "Cô sẽ nhờ người am hiểu luật xem lại"
+      ],
+      "dung": 1,
+      "giai": "\"If a stranger had done it, I'd have shrugged it off. But you're not a stranger.\""
+    },
+    {
+      "hoi": "\"You look great\" không giải quyết được gì, vì sao?",
+      "chon": [
+        "Vì Nadia không tin đó là lời khen thật",
+        "Vì Theo nói câu đó với tất cả mọi người",
+        "Vì cô ngại nghe khen, nhất là lời khen về cách ăn mặc",
+        "Vì vấn đề là sự đồng ý, không phải ngoại hình"
+      ],
+      "dung": 3,
+      "giai": "\"As if how I looked were the issue\": Theo trả lời nhầm vấn đề."
+    },
+    {
+      "hoi": "Cuối bài, Theo bỏ dở \"it'd make a brilliant… no\". Điều này cho thấy gì?",
+      "chon": [
+        "Anh vẫn định đăng chuyện phỏng vấn mà không hỏi",
+        "Anh thấy câu chuyện đó không đáng cười",
+        "Thói quen cũ vẫn còn, nhưng anh đã biết tự dừng",
+        "Anh quên mất từ mình định nói"
+      ],
+      "dung": 2,
+      "giai": "Anh suýt nói \"a brilliant video\" rồi tự dừng, nên Nadia khen \"Good instinct\"."
+    }
+  ]
+}

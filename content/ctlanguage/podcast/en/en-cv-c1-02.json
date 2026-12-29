@@ -1,0 +1,503 @@
+{
+  "id": "en-cv-c1-02",
+  "nn": "en",
+  "danhMuc": "cong-viec",
+  "cap": "C1",
+  "so": 2,
+  "tieuDe": "Just One Tiny Thing",
+  "tieuDeViet": "Chỉ một việc nhỏ xíu thôi",
+  "moTa": "Trâm làm video đào tạo theo hợp đồng. Khách hàng Gareth gọi, nhờ \"một việc nhỏ xíu\": thêm tiếng Pháp, tiếng Đức và cả phần câu đố. Cô không nói \"không\" câu nào, chỉ cho anh thấy mỗi chữ \"có\" giá bao nhiêu. Cách hỏi ra nhu cầu thật, đưa ba phương án và giữ quan hệ khi khách đòi thêm việc.",
+  "chuDe": "Khách đòi thêm việc",
+  "bieuTuong": "doc.text.fill",
+  "nguoi": [
+    {
+      "ma": "R",
+      "ten": "Trâm",
+      "giong": "us-nu",
+      "vai": "người làm video đào tạo tự do"
+    },
+    {
+      "ma": "G",
+      "ten": "Gareth",
+      "giong": "uk-nam",
+      "vai": "khách hàng, phụ trách đào tạo"
+    },
+    {
+      "ma": "B",
+      "ten": "Bex",
+      "giong": "au-nu",
+      "vai": "người làm chung phòng với Trâm"
+    }
+  ],
+  "loi": [
+    {
+      "ai": "G",
+      "t": "Trâm, hello! Thanks for hopping on. This won't take long. It's just one tiny thing.",
+      "v": "Chào Trâm! Cảm ơn chị đã vào gọi. Nhanh thôi. Chỉ một việc nhỏ xíu."
+    },
+    {
+      "ai": "R",
+      "t": "Hi, Gareth. I've learned to brace myself when you say \"tiny\".",
+      "v": "Chào anh Gareth. Tôi rút kinh nghiệm rồi, cứ nghe anh nói \"nhỏ xíu\" là phải chuẩn bị tinh thần."
+    },
+    {
+      "ai": "G",
+      "t": "Fair enough. No, it's only that we were looking at the training videos, which are lovely, by the way, everybody's thrilled, and we thought: wouldn't it be nice to have them in French and German as well?",
+      "v": "Chị nói cũng phải. Không, chỉ là bọn tôi vừa xem mấy video đào tạo, đẹp lắm nhé, ai cũng mê, rồi bọn tôi nghĩ: có thêm bản tiếng Pháp và tiếng Đức thì hay biết mấy?",
+      "np": [
+        {
+          "mau": "it's only that + mệnh đề",
+          "giai": "\"Chỉ là…\": rào trước để một yêu cầu nghe nhẹ đi, thường ngay trước điều không nhẹ chút nào.",
+          "vd": "I like the flat. It's only that the kitchen is tiny.",
+          "vdV": "Tôi thích căn hộ này. Chỉ là bếp bé quá."
+        }
+      ]
+    },
+    {
+      "ai": "R",
+      "t": "I see. When you say \"have them in French and German\", do you mean subtitles, or a full voice-over?",
+      "v": "Tôi hiểu. Anh nói \"có bản tiếng Pháp và tiếng Đức\" là phụ đề, hay lồng tiếng toàn bộ?",
+      "khac": [
+        {
+          "kieu": "lịch sự",
+          "t": "Just so I've understood, are we talking about subtitles or a full voice-over?",
+          "v": "Để chắc là tôi hiểu đúng, mình đang nói tới phụ đề hay lồng tiếng toàn bộ?"
+        }
+      ],
+      "np": [
+        {
+          "mau": "When you say X, do you mean A or B?",
+          "giai": "Câu hỏi làm rõ một yêu cầu mơ hồ mà không tỏ ý bắt bẻ.",
+          "vd": "When you say \"soon\", do you mean this week or this month?",
+          "vdV": "Anh nói \"sớm\" là trong tuần này hay trong tháng này?"
+        }
+      ]
+    },
+    {
+      "ai": "G",
+      "t": "Well, voice-over, ideally. The finance people in Lyon don't really do subtitles.",
+      "v": "À, lý tưởng thì là lồng tiếng. Dân tài chính ở Lyon không khoái phụ đề lắm."
+    },
+    {
+      "ai": "R",
+      "t": "Right. And is this as well as the quiz section you mentioned last week?",
+      "v": "Vâng. Và cái này là cộng thêm với phần câu đố anh nhắc tuần trước?"
+    },
+    {
+      "ai": "G",
+      "t": "Oh, the quizzes, yes. I'd assumed those were more or less included.",
+      "v": "À, câu đố, đúng rồi. Tôi cứ nghĩ phần đó coi như có sẵn trong gói rồi."
+    },
+    {
+      "ai": "R",
+      "t": "Let me pull up the agreement, just so we're both looking at the same thing. We've got eight videos, one language and two rounds of changes. There's nothing in there about quizzes.",
+      "v": "Để tôi mở bản thoả thuận ra, cho hai bên cùng nhìn một thứ. Ta có tám video, một ngôn ngữ và hai vòng chỉnh sửa. Trong đó không có gì về câu đố.",
+      "khac": [
+        {
+          "kieu": "mềm mỏng",
+          "t": "Would it help if we both had the agreement in front of us?",
+          "v": "Hai bên cùng mở bản thoả thuận ra xem thì có tiện hơn không ạ?"
+        }
+      ]
+    },
+    {
+      "ai": "G",
+      "t": "No, no, I'm sure you're right on paper. I suppose we've always thought of you as more of a partner than a supplier.",
+      "v": "Không, không, trên giấy tờ thì chắc chị đúng. Chỉ là bọn tôi xưa nay vẫn coi chị là đối tác hơn là bên cung cấp.",
+      "np": [
+        {
+          "mau": "more of a + N1 + than + a + N2",
+          "giai": "Giống N1 hơn là N2: xếp loại một người, một vật.",
+          "vd": "He's more of a listener than a talker.",
+          "vdV": "Anh ấy thuộc kiểu người nghe hơn là người nói."
+        }
+      ]
+    },
+    {
+      "ai": "R",
+      "t": "That's kind of you, and I'd like to think so too. Which is exactly why I'd rather raise this now than send you a surprising invoice in March.",
+      "v": "Anh nói vậy tôi quý lắm, và tôi cũng muốn nghĩ thế. Chính vì vậy tôi thà nói luôn bây giờ còn hơn gửi anh một hoá đơn bất ngờ vào tháng Ba.",
+      "np": [
+        {
+          "mau": "would rather + V + than + V",
+          "giai": "Thà… còn hơn…; hai vế đều là động từ nguyên mẫu không \"to\".",
+          "vd": "I'd rather walk than wait another hour.",
+          "vdV": "Tôi thà đi bộ còn hơn đợi thêm một tiếng."
+        }
+      ]
+    },
+    {
+      "ai": "G",
+      "t": "Hmm. I'm not going to lie, there isn't a great deal left in the pot.",
+      "v": "Hừm. Không giấu gì chị, quỹ chẳng còn lại bao nhiêu."
+    },
+    {
+      "ai": "R",
+      "t": "That's helpful to know. Could I ask what's driving the French and German? Is there a date you're working towards?",
+      "v": "Anh cho biết vậy là tôi dễ liệu hơn rồi. Cho tôi hỏi, vì sao lại cần tiếng Pháp và tiếng Đức? Bên anh đang nhắm tới ngày nào à?"
+    },
+    {
+      "ai": "G",
+      "t": "Lyon opens on the second of April. Between you and me, I may have told them it was already in hand.",
+      "v": "Văn phòng Lyon mở ngày mùng hai tháng Tư. Nói riêng với chị thôi nhé, hình như tôi có lỡ bảo họ là việc đang đâu vào đấy cả rồi.",
+      "np": [
+        {
+          "mau": "may have + V3 (thú nhận khéo)",
+          "giai": "Nghĩa đen \"có thể đã…\", nhưng người nói biết thừa là mình đã làm: thú nhận nửa đùa.",
+          "vd": "I may have eaten the last biscuit.",
+          "vdV": "Hình như tớ có lỡ ăn mất cái bánh cuối cùng."
+        }
+      ]
+    },
+    {
+      "ai": "R",
+      "t": "Ah.",
+      "v": "À."
+    },
+    {
+      "ai": "G",
+      "t": "Quite.",
+      "v": "Vâng, đúng thế đấy."
+    },
+    {
+      "ai": "R",
+      "t": "Okay, so that tells me what really matters is Lyon, and German could follow. Is that a fair summary?",
+      "v": "Vậy tôi hiểu là Lyon mới thật sự quan trọng, còn tiếng Đức có thể làm sau. Tóm lại như vậy có đúng không?"
+    },
+    {
+      "ai": "G",
+      "t": "I'd need to square it with Dieter, but yes, if push came to shove.",
+      "v": "Tôi phải thống nhất với Dieter đã, nhưng đúng, nếu buộc phải chọn."
+    },
+    {
+      "ai": "R",
+      "t": "Then here's how I see it. There are three ways we could go. Option one: we add everything, French, German and quizzes, and both the budget and the deadline move.",
+      "v": "Vậy tôi thấy thế này. Ta có ba hướng. Phương án một: thêm tất, cả tiếng Pháp, tiếng Đức lẫn câu đố, và ngân sách lẫn thời hạn đều phải dời."
+    },
+    {
+      "ai": "G",
+      "t": "I don't love option one.",
+      "v": "Tôi không mê phương án một lắm."
+    },
+    {
+      "ai": "R",
+      "t": "I didn't think you would. Option two: we keep the budget where it is and swap things round. You get a French voice-over for the four videos Lyon actually needs on day one, and we drop videos seven and eight.",
+      "v": "Tôi cũng đoán vậy. Phương án hai: giữ nguyên ngân sách và đổi chỗ các việc. Anh có lồng tiếng Pháp cho bốn video mà Lyon thật sự cần ngay ngày đầu, và ta bỏ video bảy với video tám."
+    },
+    {
+      "ai": "G",
+      "t": "Drop them altogether? Seven is the chief executive's favourite.",
+      "v": "Bỏ hẳn à? Video bảy là video tổng giám đốc thích nhất đấy."
+    },
+    {
+      "ai": "R",
+      "t": "Is it his favourite because people need it, or because he's in it?",
+      "v": "Ông ấy thích vì mọi người cần nó, hay vì có mặt ông ấy trong đó?"
+    },
+    {
+      "ai": "G",
+      "t": "I couldn't possibly comment.",
+      "v": "Tôi xin phép không bình luận.",
+      "np": [
+        {
+          "mau": "I couldn't possibly + V",
+          "giai": "\"Tôi đâu dám…\": từ chối lịch sự. \"I couldn't possibly comment\" thường ngầm nghĩa \"chị đoán đúng rồi đấy\".",
+          "vd": "I couldn't possibly accept such an expensive gift.",
+          "vdV": "Tôi đâu dám nhận món quà đắt thế này."
+        }
+      ]
+    },
+    {
+      "ai": "R",
+      "t": "Then option three: we keep all eight in English, as agreed, and I quote separately for French. You'd have a number by Thursday, and you could take it to whoever holds the purse strings.",
+      "v": "Còn phương án ba: giữ đủ tám video tiếng Anh như đã thoả thuận, và tôi báo giá riêng cho bản tiếng Pháp. Thứ Năm anh sẽ có con số để trình người giữ hầu bao."
+    },
+    {
+      "ai": "G",
+      "t": "And the quizzes?",
+      "v": "Còn phần câu đố?"
+    },
+    {
+      "ai": "R",
+      "t": "The quizzes I'd park until we know whether anyone's watching the videos to the end. If they aren't, a quiz won't fix it.",
+      "v": "Câu đố thì tôi để đó đã, chờ xem có ai xem hết video không. Nếu không ai xem hết thì có thêm câu đố cũng chẳng cứu được."
+    },
+    {
+      "ai": "G",
+      "t": "That's rather blunt.",
+      "v": "Chị nói hơi thẳng đấy."
+    },
+    {
+      "ai": "R",
+      "t": "It is, a little. But I'd sooner you heard it from me than from your own statistics.",
+      "v": "Vâng, hơi thẳng thật. Nhưng tôi thà để anh nghe từ tôi còn hơn nghe từ số liệu của chính bên anh.",
+      "np": [
+        {
+          "mau": "would sooner + S + V (quá khứ)",
+          "giai": "\"Tôi muốn ai đó làm gì hơn\"; giống \"would rather + S + V2\", động từ lùi về quá khứ dù nói hiện tại.",
+          "vd": "I'd sooner you told me the truth.",
+          "vdV": "Tôi muốn anh nói thật với tôi hơn."
+        }
+      ]
+    },
+    {
+      "ai": "G",
+      "t": "No, it's a reasonable point. What would you do, if you were in my shoes?",
+      "v": "Không, chị nói có lý. Nếu là tôi thì chị sẽ làm thế nào?"
+    },
+    {
+      "ai": "R",
+      "t": "Honestly? Two for April, and three once the new budget year starts. Nobody in Lyon will miss a video they've never heard of.",
+      "v": "Nói thật nhé? Phương án hai cho kịp tháng Tư, rồi phương án ba khi sang năm ngân sách mới. Ở Lyon chẳng ai tiếc một video mà họ chưa từng nghe tên đâu."
+    },
+    {
+      "ai": "G",
+      "t": "And you couldn't just throw in the French as a gesture of goodwill?",
+      "v": "Chị không tặng kèm luôn bản tiếng Pháp cho có tình được à?"
+    },
+    {
+      "ai": "R",
+      "t": "I could, but I'd have to cut corners to do it, and you'd be the one standing in front of Lyon when it showed.",
+      "v": "Cũng được, nhưng tôi sẽ phải làm ẩu, và khi chuyện đó lộ ra thì người đứng trước cả văn phòng Lyon là anh.",
+      "khac": [
+        {
+          "kieu": "chuyên nghiệp",
+          "t": "I'd be reluctant to, because the quality would suffer, and that reflects on both of us.",
+          "v": "Tôi ngại làm vậy, vì chất lượng sẽ giảm và cả hai bên đều mang tiếng."
+        }
+      ]
+    },
+    {
+      "ai": "G",
+      "t": "Hmm. When you put it like that.",
+      "v": "Hừm. Chị nói thế thì…"
+    },
+    {
+      "ai": "R",
+      "t": "What I can do is hold the current rate for anything you confirm by the end of next week.",
+      "v": "Điều tôi làm được là giữ mức giá hiện tại cho mọi việc anh chốt trước cuối tuần sau.",
+      "np": [
+        {
+          "mau": "What I can do is + V",
+          "giai": "Sau khi từ chối, chuyển sang điều mình làm được: giữ cuộc nói chuyện mở.",
+          "vd": "What I can do is send you a draft tonight.",
+          "vdV": "Điều tôi làm được là gửi anh bản nháp tối nay."
+        }
+      ]
+    },
+    {
+      "ai": "G",
+      "t": "That's decent of you. Right, let me talk to Dieter, and to you-know-who about video seven.",
+      "v": "Chị thật biết điều. Rồi, để tôi nói chuyện với Dieter, và với người-mà-ai-cũng-biết về video bảy."
+    },
+    {
+      "ai": "R",
+      "t": "Good luck with that. I'll put what we've discussed in an email this afternoon, so nobody has to rely on memory.",
+      "v": "Chúc anh may mắn vụ đó. Chiều nay tôi sẽ ghi lại những gì đã bàn vào email, để không ai phải dựa vào trí nhớ."
+    },
+    {
+      "ai": "G",
+      "t": "Including the bit about April?",
+      "v": "Kể cả đoạn về tháng Tư à?"
+    },
+    {
+      "ai": "R",
+      "t": "I'll say there's a firm date. I don't think I need to say how it came to be firm.",
+      "v": "Tôi sẽ viết là ngày đó đã chốt. Còn vì sao nó thành ra chốt thì chắc không cần kể.",
+      "np": [
+        {
+          "mau": "come to + V",
+          "giai": "Dần dần, rốt cuộc trở thành… \"how it came to be\" = vì đâu mà thành ra thế.",
+          "vd": "How did you come to live in Lisbon?",
+          "vdV": "Cơ duyên nào khiến bạn sống ở Lisbon?"
+        }
+      ]
+    },
+    {
+      "ai": "G",
+      "t": "You're a star.",
+      "v": "Chị đúng là cứu tinh."
+    },
+    {
+      "ai": "B",
+      "t": "Was that Gareth? You've got your \"I stayed polite\" face on.",
+      "v": "Gareth gọi à? Mặt cậu đang đúng kiểu \"mình đã giữ lịch sự\"."
+    },
+    {
+      "ai": "R",
+      "t": "He wanted two more languages and a set of quizzes. As a tiny thing.",
+      "v": "Anh ấy muốn thêm hai ngôn ngữ và một bộ câu đố. Gọi là việc nhỏ xíu."
+    },
+    {
+      "ai": "B",
+      "t": "And you said no?",
+      "v": "Và cậu từ chối?"
+    },
+    {
+      "ai": "R",
+      "t": "I never actually said no. I just kept showing him what yes would cost.",
+      "v": "Tớ chưa hề nói \"không\". Tớ chỉ cho anh ấy thấy chữ \"có\" giá bao nhiêu thôi."
+    },
+    {
+      "ai": "B",
+      "t": "I'm stealing that.",
+      "v": "Tớ xin câu đó nhé."
+    }
+  ],
+  "tuVung": [
+    {
+      "chu": "brace myself",
+      "doc": "/breɪs maɪˈself/",
+      "nghia": "chuẩn bị tinh thần đón điều khó chịu (brace yourself)",
+      "vd": "I braced myself for bad news."
+    },
+    {
+      "chu": "thrilled",
+      "doc": "/θrɪld/",
+      "nghia": "rất vui, phấn khích",
+      "vd": "We're thrilled with the result."
+    },
+    {
+      "chu": "voice-over",
+      "doc": "/ˈvɔɪs əʊvə/",
+      "nghia": "lời lồng tiếng, lời thuyết minh",
+      "vd": "The video needs a clear voice-over."
+    },
+    {
+      "chu": "supplier",
+      "doc": "/səˈplaɪə/",
+      "nghia": "bên cung cấp",
+      "vd": "We changed our paper supplier."
+    },
+    {
+      "chu": "invoice",
+      "doc": "/ˈɪnvɔɪs/",
+      "nghia": "hoá đơn",
+      "vd": "I'll send the invoice on Friday."
+    },
+    {
+      "chu": "in hand",
+      "doc": "/ɪn hænd/",
+      "nghia": "đang được lo liệu, trong tầm kiểm soát",
+      "vd": "Don't worry, it's all in hand."
+    },
+    {
+      "chu": "square it with",
+      "doc": "/skweə ɪt wɪð/",
+      "nghia": "thống nhất, xin ý kiến ai cho xuôi",
+      "vd": "I'll square it with my manager first."
+    },
+    {
+      "chu": "if push came to shove",
+      "doc": "/ɪf pʊʃ keɪm tə ʃʌv/",
+      "nghia": "nếu tới lúc buộc phải chọn (if push comes to shove)",
+      "vd": "If push came to shove, I'd sell the car."
+    },
+    {
+      "chu": "holds the purse strings",
+      "doc": "/həʊldz ðə ˈpɜːs strɪŋz/",
+      "nghia": "nắm hầu bao, quyết chuyện tiền",
+      "vd": "In our house, my sister holds the purse strings."
+    },
+    {
+      "chu": "park",
+      "doc": "/pɑːk/",
+      "nghia": "tạm gác lại (văn công sở)",
+      "vd": "Let's park that question for now."
+    },
+    {
+      "chu": "blunt",
+      "doc": "/blʌnt/",
+      "nghia": "thẳng thừng",
+      "vd": "She's blunt, but she's usually right."
+    },
+    {
+      "chu": "throw in",
+      "doc": "/θrəʊ ɪn/",
+      "nghia": "tặng kèm, cho thêm",
+      "vd": "They threw in a free bag."
+    },
+    {
+      "chu": "gesture of goodwill",
+      "doc": "/ˈdʒestʃər əv ɡʊdˈwɪl/",
+      "nghia": "cử chỉ thiện chí",
+      "vd": "He refunded me as a gesture of goodwill."
+    },
+    {
+      "chu": "cut corners",
+      "doc": "/kʌt ˈkɔːnəz/",
+      "nghia": "làm ẩu, đốt cháy giai đoạn",
+      "vd": "Don't cut corners on safety."
+    },
+    {
+      "chu": "firm date",
+      "doc": "/fɜːm deɪt/",
+      "nghia": "ngày đã chốt",
+      "vd": "We need a firm date for the launch."
+    }
+  ],
+  "yNghia": "Giữ ranh giới không nhất thiết phải nói \"không\". Khi khách đòi thêm việc, hãy hỏi xem điều gì thật sự gấp, đặt cái giá của từng lựa chọn lên bàn, rồi để họ chọn. Nói sớm và nói rõ là một cách tôn trọng: không ai thích hoá đơn bất ngờ.",
+  "meo": [
+    "Ba bước khi bị đòi thêm việc: làm rõ (\"When you say…, do you mean…?\") → tìm nhu cầu thật (\"What's driving…?\") → đưa ba phương án có giá.",
+    "Tiếng Anh công sở hay nói vòng: \"I don't love option one\" = tôi không muốn; \"That's rather blunt\" = hơi khó nghe đấy; \"I couldn't possibly comment\" = chị đoán đúng rồi.",
+    "Thay vì \"I can't\", thử \"What I can do is…\". Người nghe nhớ phần bạn làm được.",
+    "Sau cuộc gọi, luôn gửi email tóm tắt: \"I'll put what we've discussed in an email, so nobody has to rely on memory.\""
+  ],
+  "cauHoi": [
+    {
+      "hoi": "Khi Gareth nói \"more of a partner than a supplier\", anh đang ngầm làm gì?",
+      "chon": [
+        "Đề nghị ký hợp đồng dài hạn hơn",
+        "Dùng tình cảm để cô khó đòi thêm tiền",
+        "Phàn nàn rằng bản thoả thuận viết quá sơ sài, khó hiểu",
+        "Xin lỗi vì chưa đọc kỹ thoả thuận"
+      ],
+      "dung": 1,
+      "giai": "Lời khen được dùng làm sức ép: đã là đối tác thì đừng tính toán từng khoản."
+    },
+    {
+      "hoi": "Câu \"I may have told them it was already in hand\" cho biết điều gì?",
+      "chon": [
+        "Gareth không nhớ mình đã nói gì với Lyon",
+        "Bản tiếng Pháp đã làm xong một phần",
+        "Lyon tự ý công bố ngày khai trương mà không hỏi anh",
+        "Gareth đã hứa với Lyon khi chưa có gì"
+      ],
+      "dung": 3,
+      "giai": "\"may have\" ở đây là lời thú nhận khéo: anh đã lỡ hứa trước, nên mới gấp."
+    },
+    {
+      "hoi": "Trâm hỏi \"because people need it, or because he's in it?\" nhằm mục đích gì?",
+      "chon": [
+        "Chỉ ra video đó được ưu ái không phải vì hữu ích",
+        "Tìm hiểu xem ai đóng vai chính trong video",
+        "Khen tổng giám đốc có khiếu trước ống kính",
+        "Chê chất lượng hình ảnh của video bảy"
+      ],
+      "dung": 0,
+      "giai": "Cô gợi rằng video bảy được giữ vì sĩ diện, không vì nhu cầu, để có lý do bỏ nó."
+    },
+    {
+      "hoi": "Vì sao Trâm muốn gác phần câu đố lại?",
+      "chon": [
+        "Vì cô không biết làm câu đố",
+        "Vì Lyon không thích câu đố",
+        "Vì chưa rõ có ai xem hết video hay không",
+        "Vì phần đó đã nằm trong gói khác"
+      ],
+      "dung": 2,
+      "giai": "\"If they aren't, a quiz won't fix it.\""
+    },
+    {
+      "hoi": "Trong email tóm tắt, Trâm sẽ xử lý \"đoạn về tháng Tư\" thế nào?",
+      "chon": [
+        "Bỏ hẳn, không nhắc tới tháng Tư",
+        "Ghi ngày đã chốt, giữ kín chuyện Gareth lỡ hứa",
+        "Ghi rõ Gareth hứa trước để tự bảo vệ",
+        "Để Gareth tự viết phần đó rồi gửi lại cho cô duyệt"
+      ],
+      "dung": 1,
+      "giai": "\"I'll say there's a firm date. I don't think I need to say how it came to be firm.\""
+    }
+  ]
+}

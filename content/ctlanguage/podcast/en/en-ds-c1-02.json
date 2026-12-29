@@ -1,0 +1,529 @@
+{
+  "id": "en-ds-c1-02",
+  "nn": "en",
+  "danhMuc": "doi-song",
+  "cap": "C1",
+  "so": 2,
+  "tieuDe": "Talk to One Person",
+  "tieuDeViet": "Hãy nói với một người thôi",
+  "moTa": "Năm giờ sáng ở chợ, Vy quay đến lần thứ sáu mà vẫn thấy mình như tiếp viên đọc thẻ an toàn bay. Callum, bạn cô và từng làm phát thanh, đề nghị bỏ kịch bản và chỉ nói với đúng một người. Cô không biết đèn máy quay đã bật từ lâu. Cách nói trước ống kính cho tự nhiên, và lỗi nào thật sự đáng lo.",
+  "chuDe": "Quay vlog & nói tự nhiên",
+  "bieuTuong": "video.fill",
+  "nguoi": [
+    {
+      "ma": "V",
+      "ten": "Vy",
+      "giong": "us-nu",
+      "vai": "người mới tập quay vlog du lịch"
+    },
+    {
+      "ma": "C",
+      "ten": "Callum",
+      "giong": "uk-nam",
+      "vai": "bạn cầm máy, từng làm phát thanh"
+    }
+  ],
+  "loi": [
+    {
+      "ai": "V",
+      "t": "Right, that's take six, and I still sound like a flight attendant reading the safety card.",
+      "v": "Rồi, lần quay thứ sáu, mà nghe tớ vẫn như tiếp viên hàng không đọc thẻ hướng dẫn an toàn."
+    },
+    {
+      "ai": "C",
+      "t": "You do, a bit. Take one was better, if I'm honest. You tripped over your words, but at least you sounded as though you meant them.",
+      "v": "Ừ, hơi giống thật. Nói thẳng nhé, lần đầu còn hay hơn. Cậu có vấp, nhưng ít ra nghe như cậu thật lòng muốn nói điều đó.",
+      "np": [
+        {
+          "mau": "sound as though + mệnh đề",
+          "giai": "Nghe như thể… \"as though\" = \"as if\", dùng để tả ấn tượng mình có được khi nghe.",
+          "vd": "He sounded as though he had just woken up.",
+          "vdV": "Nghe giọng anh ấy như thể vừa ngủ dậy."
+        }
+      ]
+    },
+    {
+      "ai": "V",
+      "t": "Take one had me saying \"um\" eleven times. I counted.",
+      "v": "Lần đầu tớ \"ừm\" tới mười một lần. Tớ đếm rồi."
+    },
+    {
+      "ai": "C",
+      "t": "Nobody else will. Look, can I say something without you throwing that microphone at me?",
+      "v": "Ngoài cậu ra chẳng ai đếm đâu. Này, tớ nói một điều mà cậu đừng ném cái micro vào tớ được không?",
+      "np": [
+        {
+          "mau": "without + O + V-ing",
+          "giai": "Mà (ai đó) không làm gì. Tân ngữ đứng trước V-ing chỉ rõ người làm hành động.",
+          "vd": "She slipped out without anyone noticing.",
+          "vdV": "Cô ấy lẻn ra mà không ai để ý."
+        }
+      ]
+    },
+    {
+      "ai": "V",
+      "t": "That rather depends on what it is.",
+      "v": "Cái đó còn tuỳ là điều gì đã."
+    },
+    {
+      "ai": "C",
+      "t": "The script's the problem. It's a lovely script, but it was written to be read, not said. Who opens a conversation with \"Nestled in the heart of the old quarter\"?",
+      "v": "Vấn đề nằm ở kịch bản. Kịch bản hay, nhưng viết để đọc bằng mắt chứ không phải để nói ra miệng. Có ai mở đầu câu chuyện bằng \"Nép mình giữa lòng phố cổ\" không?"
+    },
+    {
+      "ai": "V",
+      "t": "Every travel video I've ever watched.",
+      "v": "Video du lịch nào tớ từng xem cũng thế."
+    },
+    {
+      "ai": "C",
+      "t": "Precisely. And could you tell any of them apart?",
+      "v": "Chính xác. Thế cậu có phân biệt nổi cái nào với cái nào không?",
+      "np": [
+        {
+          "mau": "tell + O + apart",
+          "giai": "Phân biệt được những thứ na ná nhau; hay đi với can/could.",
+          "vd": "The twins are so alike that I can't tell them apart.",
+          "vdV": "Hai đứa sinh đôi giống nhau tới mức tôi không phân biệt nổi."
+        }
+      ]
+    },
+    {
+      "ai": "V",
+      "t": "Ouch. Okay. But if I throw the script away, I'll dry up. My mind goes blank the second that red light comes on.",
+      "v": "Đau đấy. Thôi được. Nhưng bỏ kịch bản đi thì tớ cứng họng mất. Đèn đỏ vừa bật là đầu tớ trống rỗng.",
+      "np": [
+        {
+          "mau": "the second (that) + S + V",
+          "giai": "Ngay giây phút… Mạnh hơn \"as soon as\"; tương tự: the moment, the minute.",
+          "vd": "He started complaining the second he sat down.",
+          "vdV": "Anh ta vừa ngồi xuống là than phiền ngay."
+        }
+      ]
+    },
+    {
+      "ai": "C",
+      "t": "I'm not saying throw it away. I'm saying cut it down to three bullet points and trust yourself to fill in the gaps.",
+      "v": "Tớ đâu bảo vứt đi. Tớ bảo rút gọn còn ba gạch đầu dòng, rồi tin là mình tự lấp được chỗ trống.",
+      "khac": [
+        {
+          "kieu": "mềm mỏng",
+          "t": "What if you kept just three bullet points and filled in the rest as you went?",
+          "v": "Hay là cậu chỉ giữ ba gạch đầu dòng, phần còn lại vừa nói vừa thêm?",
+          "ghiChu": "gợi ý thay vì bảo thẳng"
+        }
+      ]
+    },
+    {
+      "ai": "V",
+      "t": "Easy for you to say. You were on the radio for ten years. And you're doing it in your first language.",
+      "v": "Cậu nói thì dễ. Cậu làm phát thanh mười năm. Mà cậu lại nói bằng tiếng mẹ đẻ."
+    },
+    {
+      "ai": "C",
+      "t": "True, and I'm not going to pretend that doesn't help. But you know what the first thing they taught us was? There's no such thing as \"the audience\".",
+      "v": "Đúng, và tớ sẽ không vờ như chuyện đó chẳng giúp gì. Nhưng cậu biết điều đầu tiên họ dạy bọn tớ là gì không? Làm gì có thứ gọi là \"khán giả\".",
+      "np": [
+        {
+          "mau": "there's no such thing as + N",
+          "giai": "Không hề có thứ gọi là… Dùng để bác bỏ một khái niệm mà người ta tưởng là có thật.",
+          "vd": "There's no such thing as a free lunch.",
+          "vdV": "Trên đời làm gì có bữa trưa nào miễn phí."
+        }
+      ]
+    },
+    {
+      "ai": "V",
+      "t": "Meaning what?",
+      "v": "Nghĩa là sao?"
+    },
+    {
+      "ai": "C",
+      "t": "Meaning nobody listens as a crowd. They listen on their own, doing the washing-up. So you pick one person and you talk to them.",
+      "v": "Nghĩa là chẳng ai nghe với tư cách một đám đông. Người ta nghe một mình, lúc đang rửa bát. Vậy nên cậu chọn một người rồi nói với người đó."
+    },
+    {
+      "ai": "V",
+      "t": "One real person, or an imaginary one?",
+      "v": "Người thật hay người tưởng tượng?"
+    },
+    {
+      "ai": "C",
+      "t": "Real, ideally. Somebody who'd tease you if you started putting on a voice.",
+      "v": "Người thật thì tốt nhất. Ai đó sẽ trêu cậu ngay nếu cậu giở giọng điệu đà."
+    },
+    {
+      "ai": "V",
+      "t": "That'd be my sister. She once muted me in the middle of my own birthday speech.",
+      "v": "Thế thì là chị tớ rồi. Có lần chị ấy tắt tiếng tớ ngay giữa bài phát biểu sinh nhật của chính tớ."
+    },
+    {
+      "ai": "C",
+      "t": "Perfect. So your sister's behind this lens. You've got two minutes to convince her this market's worth getting up at five for. What do you tell her?",
+      "v": "Tuyệt. Vậy chị cậu đang ở sau ống kính này. Cậu có hai phút để thuyết phục chị rằng cái chợ này đáng để dậy từ năm giờ sáng. Cậu nói gì?",
+      "np": [
+        {
+          "mau": "be worth + V-ing",
+          "giai": "Đáng để làm gì. Sau \"worth\" luôn là V-ing, kể cả khi còn giới từ ở cuối câu (get up for).",
+          "vd": "The museum is worth visiting even if you only have an hour.",
+          "vdV": "Bảo tàng đó đáng ghé dù bạn chỉ có một tiếng."
+        }
+      ]
+    },
+    {
+      "ai": "V",
+      "t": "I'd tell her… well, I'd start with the smell, I suppose. Wet stone and coriander, and then that wave of charcoal when the lady in the corner fans her stove.",
+      "v": "Tớ sẽ nói… ừm, chắc tớ bắt đầu từ mùi. Mùi đá ướt với rau mùi, rồi cả luồng khói than ùa tới khi bà ở góc kia quạt bếp."
+    },
+    {
+      "ai": "C",
+      "t": "Carry on.",
+      "v": "Cứ nói tiếp đi."
+    },
+    {
+      "ai": "V",
+      "t": "And I'd tell her not to bother with the stalls at the front, because that's where everyone stops. The good stuff's at the back, past the woman who shouts at you for touching the fruit.",
+      "v": "Và tớ sẽ dặn chị đừng mất công với mấy sạp phía trước, vì ai cũng dừng ở đó. Đồ ngon nằm phía sau, đi quá cái bà hay quát người ta vì sờ vào hoa quả ấy.",
+      "np": [
+        {
+          "mau": "not bother with + N",
+          "giai": "Không mất công với thứ gì; \"not bother to V / V-ing\" = chẳng buồn làm gì.",
+          "vd": "Don't bother with the starters; the main course is huge.",
+          "vdV": "Đừng gọi khai vị làm gì, món chính to lắm."
+        }
+      ]
+    },
+    {
+      "ai": "C",
+      "t": "Does she really shout?",
+      "v": "Bà ấy quát thật à?"
+    },
+    {
+      "ai": "V",
+      "t": "She shouted at me for looking at it. Then she gave me a mango and wouldn't take any money. I still haven't worked out whether she likes me.",
+      "v": "Tớ mới nhìn thôi đã bị quát rồi. Xong bà ấy cho tớ quả xoài, nhất định không lấy tiền. Đến giờ tớ vẫn chưa hiểu bà ấy có thích tớ hay không.",
+      "np": [
+        {
+          "mau": "wouldn't + V (quá khứ)",
+          "giai": "Nhất quyết không chịu làm gì trong quá khứ, chỉ sự cương quyết chứ không phải giả định.",
+          "vd": "I offered to pay, but he wouldn't let me.",
+          "vdV": "Tôi đòi trả tiền mà anh ấy nhất định không cho."
+        }
+      ]
+    },
+    {
+      "ai": "C",
+      "t": "Vy, the light's been on for the last minute and a half.",
+      "v": "Vy này, đèn máy quay sáng được một phút rưỡi rồi đấy."
+    },
+    {
+      "ai": "V",
+      "t": "You're joking. You were filming that? I had my hood up!",
+      "v": "Cậu đùa à? Cậu quay đoạn đó thật sao? Tớ còn đang trùm mũ áo!"
+    },
+    {
+      "ai": "C",
+      "t": "You did, and I'd keep every second of it. \"I still haven't worked out whether she likes me.\" You couldn't have written that.",
+      "v": "Ừ, và tớ sẽ giữ lại từng giây. \"Đến giờ tớ vẫn chưa hiểu bà ấy có thích tớ hay không.\" Câu đó cậu ngồi viết cũng chẳng ra được.",
+      "np": [
+        {
+          "mau": "couldn't have + V3",
+          "giai": "Không thể nào đã làm được: khẳng định một việc trong quá khứ là bất khả.",
+          "vd": "You couldn't have known it would rain.",
+          "vdV": "Làm sao bạn biết trước là trời sẽ mưa được."
+        }
+      ]
+    },
+    {
+      "ai": "V",
+      "t": "My grammar went all over the place, though. I'm fairly sure a verb went missing somewhere.",
+      "v": "Nhưng ngữ pháp của tớ lộn xộn hết cả. Tớ khá chắc là có động từ nào đó rơi mất rồi."
+    },
+    {
+      "ai": "C",
+      "t": "One did. I noticed, and then I forgot, because I wanted to know about the mango.",
+      "v": "Có rơi một cái thật. Tớ để ý, rồi quên luôn, vì tớ muốn biết chuyện quả xoài."
+    },
+    {
+      "ai": "V",
+      "t": "So you're telling me mistakes don't matter.",
+      "v": "Vậy ý cậu là lỗi sai không quan trọng."
+    },
+    {
+      "ai": "C",
+      "t": "No, I'd never say that. If people can't follow you, it matters a great deal. There's a difference between an error that gets in the way and one that just proves you're thinking.",
+      "v": "Không, tớ chẳng bao giờ nói thế. Nếu người ta không hiểu nổi cậu thì quan trọng lắm chứ. Có lỗi cản trở người nghe, và có lỗi chỉ chứng tỏ là cậu đang suy nghĩ. Hai thứ đó khác nhau.",
+      "khac": [
+        {
+          "kieu": "trang trọng",
+          "t": "Some errors impede understanding; others merely show that the speaker is thinking on their feet.",
+          "v": "Có lỗi gây trở ngại cho việc hiểu; có lỗi chỉ cho thấy người nói đang ứng biến."
+        }
+      ]
+    },
+    {
+      "ai": "V",
+      "t": "My old English teacher would have a fit.",
+      "v": "Cô giáo tiếng Anh cũ của tớ mà nghe được chắc phát điên."
+    },
+    {
+      "ai": "C",
+      "t": "Your old English teacher wasn't trying to hold anyone's attention past the first eight seconds.",
+      "v": "Cô giáo cũ của cậu đâu cần giữ chân ai quá tám giây đầu."
+    },
+    {
+      "ai": "V",
+      "t": "She had a captive audience, to be fair.",
+      "v": "Công bằng mà nói thì khán giả của cô ấy có muốn cũng chẳng bỏ đi được.",
+      "np": [
+        {
+          "mau": "to be fair",
+          "giai": "Công bằng mà nói: thêm một chi tiết để nhận xét vừa nêu được cân bằng hơn, đứng đầu hay cuối câu đều được.",
+          "vd": "The food was cold. To be fair, we were an hour late.",
+          "vdV": "Đồ ăn nguội ngắt. Công bằng mà nói thì bọn tôi đến muộn cả tiếng."
+        }
+      ]
+    },
+    {
+      "ai": "C",
+      "t": "So here's my suggestion. Do the opening once more, no script, same story. If it's worse, we'll go back to yours and I'll never mention it again.",
+      "v": "Vậy tớ đề nghị thế này. Làm lại đoạn mở đầu một lần nữa, không kịch bản, vẫn chuyện đó. Nếu dở hơn thì quay về bản của cậu, và tớ sẽ không bao giờ nhắc lại nữa.",
+      "khac": [
+        {
+          "kieu": "lịch sự",
+          "t": "Would you be willing to try the opening once more without the script?",
+          "v": "Cậu có sẵn lòng thử lại đoạn mở đầu một lần nữa mà không dùng kịch bản không?"
+        }
+      ]
+    },
+    {
+      "ai": "V",
+      "t": "You will, though.",
+      "v": "Cậu sẽ nhắc cho xem."
+    },
+    {
+      "ai": "C",
+      "t": "I will, yes. Relentlessly.",
+      "v": "Ừ, tớ sẽ nhắc. Nhắc mãi không thôi."
+    },
+    {
+      "ai": "V",
+      "t": "Fine. But I'm taking the hood down this time.",
+      "v": "Được rồi. Nhưng lần này tớ bỏ mũ xuống."
+    },
+    {
+      "ai": "C",
+      "t": "If you must. I'd actually leave it.",
+      "v": "Tuỳ cậu. Là tớ thì tớ để nguyên.",
+      "khac": [
+        {
+          "kieu": "thân mật",
+          "t": "Up to you. I'd keep it on, though.",
+          "v": "Tuỳ cậu thôi. Nhưng tớ thì cứ để thế."
+        }
+      ]
+    },
+    {
+      "ai": "V",
+      "t": "Okay. One person, two minutes, no flight attendant.",
+      "v": "Rồi. Một người, hai phút, không tiếp viên hàng không."
+    },
+    {
+      "ai": "V",
+      "t": "So, you know how I always say I'm not a morning person? Well, it's ten past five, I'm soaked, and I've just been told off by a woman with a mango.",
+      "v": "Này, chị biết em lúc nào cũng bảo em không dậy sớm được đúng không? Giờ là năm giờ mười, em ướt sũng, và vừa bị một bà cầm quả xoài mắng cho một trận.",
+      "np": [
+        {
+          "mau": "be told off (by sb) (for + V-ing)",
+          "giai": "Bị mắng. \"tell sb off\" là cụm động từ đời thường; dạng bị động rất hay gặp.",
+          "vd": "We were told off for talking in the library.",
+          "vdV": "Bọn tôi bị nhắc vì nói chuyện trong thư viện."
+        }
+      ]
+    },
+    {
+      "ai": "C",
+      "t": "And cut. No, hang on, don't cut. What did she say to you?",
+      "v": "Cắt. Khoan, đừng cắt. Bà ấy nói gì với cậu thế?"
+    },
+    {
+      "ai": "V",
+      "t": "Ha! You see? You want to know.",
+      "v": "Ha! Thấy chưa? Cậu muốn biết kìa."
+    },
+    {
+      "ai": "C",
+      "t": "I do. And so will everybody else. Sorry, so will your sister.",
+      "v": "Ừ, muốn thật. Và mọi người khác cũng thế. Xin lỗi, chị cậu cũng thế.",
+      "np": [
+        {
+          "mau": "so + trợ động từ + S",
+          "giai": "…cũng vậy: đồng tình với câu khẳng định đứng trước; trợ động từ chia theo thì và chủ ngữ của câu mới.",
+          "vd": "I loved the film, and so did my parents.",
+          "vdV": "Tôi rất thích bộ phim, bố mẹ tôi cũng thế."
+        }
+      ]
+    },
+    {
+      "ai": "V",
+      "t": "You realise she's going to ask for a share of the money.",
+      "v": "Cậu biết là chị ấy thể nào cũng đòi chia tiền chứ."
+    }
+  ],
+  "tuVung": [
+    {
+      "chu": "tripped over your words",
+      "doc": "/trɪpt ˈəʊvə jə wɜːdz/",
+      "nghia": "nói vấp, líu lưỡi (trip over your words)",
+      "vd": "I was so nervous that I tripped over my words."
+    },
+    {
+      "chu": "dry up",
+      "doc": "/draɪ ʌp/",
+      "nghia": "đang nói thì cứng họng, hết ý",
+      "vd": "I always dry up in front of a camera."
+    },
+    {
+      "chu": "goes blank",
+      "doc": "/ɡəʊz blæŋk/",
+      "nghia": "(đầu óc) trống rỗng (go blank)",
+      "vd": "My mind goes blank in exams."
+    },
+    {
+      "chu": "fill in the gaps",
+      "doc": "/fɪl ɪn ðə ɡæps/",
+      "nghia": "tự lấp phần còn thiếu",
+      "vd": "Read the outline and fill in the gaps yourself."
+    },
+    {
+      "chu": "washing-up",
+      "doc": "/ˌwɒʃɪŋ ˈʌp/",
+      "nghia": "việc rửa bát (Anh)",
+      "vd": "I listen to podcasts while doing the washing-up."
+    },
+    {
+      "chu": "putting on a voice",
+      "doc": "/ˈpʊtɪŋ ɒn ə vɔɪs/",
+      "nghia": "giở giọng khác, nói giọng không tự nhiên",
+      "vd": "Stop putting on a voice and just talk."
+    },
+    {
+      "chu": "charcoal",
+      "doc": "/ˈtʃɑːkəʊl/",
+      "nghia": "than củi",
+      "vd": "We cooked the fish over charcoal."
+    },
+    {
+      "chu": "stalls",
+      "doc": "/stɔːlz/",
+      "nghia": "sạp, quầy hàng ở chợ (stall)",
+      "vd": "The fruit stalls open at four."
+    },
+    {
+      "chu": "worked out",
+      "doc": "/wɜːkt aʊt/",
+      "nghia": "hiểu ra, tìm ra (work out)",
+      "vd": "I finally worked out how the lens opens."
+    },
+    {
+      "chu": "all over the place",
+      "doc": "/ɔːl ˈəʊvə ðə pleɪs/",
+      "nghia": "lộn xộn, chẳng đâu vào đâu",
+      "vd": "My notes are all over the place."
+    },
+    {
+      "chu": "gets in the way",
+      "doc": "/ɡets ɪn ðə weɪ/",
+      "nghia": "cản trở, vướng (get in the way)",
+      "vd": "Background noise gets in the way."
+    },
+    {
+      "chu": "have a fit",
+      "doc": "/hæv ə fɪt/",
+      "nghia": "nổi đoá, phát điên lên (văn nói)",
+      "vd": "My dad will have a fit when he sees the bill."
+    },
+    {
+      "chu": "captive audience",
+      "doc": "/ˌkæptɪv ˈɔːdiəns/",
+      "nghia": "khán giả buộc phải ngồi nghe, không bỏ đi được",
+      "vd": "On a long flight, you're a captive audience."
+    },
+    {
+      "chu": "Relentlessly",
+      "doc": "/rɪˈlentləsli/",
+      "nghia": "dai dẳng, không ngừng nghỉ",
+      "vd": "He teased her relentlessly."
+    },
+    {
+      "chu": "soaked",
+      "doc": "/səʊkt/",
+      "nghia": "ướt sũng",
+      "vd": "We forgot our umbrellas and got soaked."
+    }
+  ],
+  "yNghia": "Nói hay trước ống kính không phải là nói không sai chữ nào, mà là nói như đang kể cho một người mình quen. Kịch bản giúp ta khỏi lạc, nhưng chi tiết sống (mùi than, quả xoài, bà bán hàng khó hiểu) mới giữ người nghe ở lại. Lỗi nào làm người ta không hiểu thì sửa; lỗi chỉ cho thấy mình đang nghĩ thì cứ để đó.",
+  "meo": [
+    "Trước khi quay, rút kịch bản còn ba gạch đầu dòng rồi nghĩ tới một người thật. Câu mở \"You know how I always say…?\" lập tức kéo người nghe vào chuyện.",
+    "Từ chối nhẹ mà có duyên: \"That rather depends on what it is\", \"If you must\", \"Easy for you to say\".",
+    "Cụm nói về lúc bí lời: dry up, my mind goes blank, trip over my words. Nói được cảm giác đó bằng tiếng Anh cũng là một cách vượt qua nó.",
+    "\"captive audience\" là lời nói đùa: khán giả ngồi yên vì không đi đâu được, không phải vì bị cuốn hút."
+  ],
+  "cauHoi": [
+    {
+      "hoi": "Khi Vy đáp \"That rather depends on what it is\", cô đang tỏ thái độ gì?",
+      "chon": [
+        "Khó chịu vì Callum liên tục ngắt lời mình",
+        "Nửa đùa nửa đề phòng, chưa hứa sẽ dễ tính",
+        "Đồng ý nghe và cam kết không giận",
+        "Không hiểu Callum muốn hỏi gì"
+      ],
+      "dung": 1,
+      "giai": "\"That rather depends\" là cách chừa đường lui: chưa đồng ý, chưa từ chối, giọng đùa vì Callum vừa nhắc chuyện ném micro."
+    },
+    {
+      "hoi": "Callum hỏi \"could you tell any of them apart?\" để ngụ ý điều gì?",
+      "chon": [
+        "Vy xem quá ít video du lịch nên thiếu mẫu để học",
+        "Các video đó khác nhau nhiều hơn Vy tưởng",
+        "Vy nên chọn một video nổi tiếng làm khuôn",
+        "Lối mở đầu ấy khiến video nào cũng na ná nhau"
+      ],
+      "dung": 3,
+      "giai": "Ý ngầm: nếu mở đầu giống mọi video khác thì video của Vy cũng chìm lẫn trong đó."
+    },
+    {
+      "hoi": "Vì sao Callum khuyên chọn một người THẬT để nói cùng?",
+      "chon": [
+        "Người đó sẽ bắt bài ngay khi Vy nói giọng điệu đà",
+        "Người đó có thể góp ý sửa ngữ pháp sau khi xem",
+        "Nhờ vậy video sẽ có ít nhất một lượt xem chắc chắn",
+        "Vì người thật thì dễ thuyết phục hơn người tưởng tượng"
+      ],
+      "dung": 0,
+      "giai": "\"Somebody who'd tease you if you started putting on a voice\": người quen làm ta ngại nói giọng giả."
+    },
+    {
+      "hoi": "Quan điểm của Callum về lỗi sai là gì?",
+      "chon": [
+        "Lỗi nào cũng nên giữ lại vì làm video tự nhiên hơn",
+        "Không nên đăng video khi còn sai ngữ pháp",
+        "Lỗi cản trở việc hiểu mới đáng lo",
+        "Chỉ người bản ngữ mới được phép nói sai"
+      ],
+      "dung": 2,
+      "giai": "\"There's a difference between an error that gets in the way and one that just proves you're thinking.\""
+    },
+    {
+      "hoi": "Câu \"She had a captive audience, to be fair\" ngầm nói gì về cô giáo cũ?",
+      "chon": [
+        "Cô rất giỏi cuốn hút người nghe",
+        "Học trò không bỏ đi được, nên cô chẳng phải lo giữ chân họ",
+        "Cô chưa từng đứng trước ống kính",
+        "Cô khắt khe hơn mức cần thiết"
+      ],
+      "dung": 1,
+      "giai": "Học trò không thể bỏ ra ngoài, khác với người xem video lướt đi lúc nào cũng được."
+    }
+  ]
+}

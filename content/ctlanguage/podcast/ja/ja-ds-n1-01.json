@@ -1,0 +1,562 @@
+{
+  "id": "ja-ds-n1-01",
+  "nn": "ja",
+  "danhMuc": "doi-song",
+  "cap": "N1",
+  "so": 1,
+  "tieuDe": "捨てるに捨てられない",
+  "tieuDeViet": "Muốn bỏ mà không bỏ được",
+  "moTa": "Mẹ vừa chuyển vào viện dưỡng lão. Hai chị em Kayo và Yuki dọn căn nhà cũ, và những cuốn sổ tay của mẹ làm lộ ra điều suốt mấy năm không ai nói. Hội thoại gia đình N1, thể thường: 〜たら最後, 〜ならまだしも, 〜たところで, 〜をいいことに, 〜たら〜たで, 〜ものを, ただでさえ.",
+  "chuDe": "Dọn nhà bố mẹ, chị em",
+  "bieuTuong": "shippingbox.fill",
+  "nguoi": [
+    {
+      "ma": "K",
+      "ten": "佳代",
+      "giong": "ja-nu",
+      "vai": "chị gái, sống gần mẹ"
+    },
+    {
+      "ma": "Y",
+      "ten": "由紀",
+      "giong": "ja2-nu",
+      "vai": "em gái, sống ở Tōkyō"
+    }
+  ],
+  "loi": [
+    {
+      "ai": "Y",
+      "t": "お姉ちゃん、この段ボール、全部お母さんの手帳だよ。三十冊はあるんじゃない。",
+      "doc": "おねえちゃん、このだんボール、ぜんぶおかあさんのてちょうだよ。さんじゅっさつはあるんじゃない。",
+      "v": "Chị ơi, thùng này toàn sổ tay của mẹ. Chắc phải ba mươi cuốn ấy."
+    },
+    {
+      "ai": "K",
+      "t": "ああ、それはこっちに置いといて。見始めたら最後、一日が終わるから。",
+      "doc": "ああ、それはこっちにおいといて。みはじめたらさいご、いちにちがおわるから。",
+      "v": "À, cái đó để bên này. Đã mở ra xem là hết cả ngày đấy.",
+      "np": [
+        {
+          "mau": "〜たら最後",
+          "giai": "Một khi đã… thì coi như xong, hậu quả không tránh được.",
+          "vd": "彼は話し始めたら最後、一時間は止まらない。",
+          "vdDoc": "かれははなしはじめたらさいご、いちじかんはとまらない。",
+          "vdV": "Anh ta mà đã mở miệng thì cả tiếng cũng không dừng."
+        }
+      ]
+    },
+    {
+      "ai": "Y",
+      "t": "でも、中身も見ないで捨てるわけにはいかないでしょう。",
+      "doc": "でも、なかみもみないですてるわけにはいかないでしょう。",
+      "v": "Nhưng đâu thể vứt đi mà không xem bên trong có gì."
+    },
+    {
+      "ai": "K",
+      "t": "誰も捨てるなんて言ってないよ。置いといてって言っただけ。",
+      "doc": "だれもすてるなんていってないよ。おいといてっていっただけ。",
+      "v": "Có ai bảo vứt đâu. Chị chỉ bảo để đó thôi."
+    },
+    {
+      "ai": "Y",
+      "t": "……ごめん。言い方がきつかったね。",
+      "doc": "……ごめん。いいかたがきつかったね。",
+      "v": "…Em xin lỗi. Em nói hơi nặng lời.",
+      "khac": [
+        {
+          "kieu": "ngắn gọn",
+          "t": "ごめん、言いすぎた。",
+          "doc": "ごめん、いいすぎた。",
+          "v": "Xin lỗi, em lỡ lời.",
+          "ghiChu": "người trong nhà, bạn thân"
+        },
+        {
+          "kieu": "lịch sự",
+          "t": "きつい言い方をしてしまって、すみませんでした。",
+          "doc": "きついいいかたをしてしまって、すみませんでした。",
+          "v": "Tôi xin lỗi vì đã nói nặng lời.",
+          "ghiChu": "đồng nghiệp, người không thân"
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "いいよ。それより、押し入れの布団、どうする。業者さん、金曜には来るんだけど。",
+      "doc": "いいよ。それより、おしいれのふとん、どうする。ぎょうしゃさん、きんようにはくるんだけど。",
+      "v": "Không sao. Quan trọng hơn là chăn đệm trong tủ tường tính sao đây. Thứ Sáu bên dọn đồ tới rồi."
+    },
+    {
+      "ai": "Y",
+      "t": "金曜？来月って言ってなかった？お母さんが施設に移って、まだ三週間だよ。",
+      "doc": "きんよう？らいげつっていってなかった？おかあさんがしせつにうつって、まださんしゅうかんだよ。",
+      "v": "Thứ Sáu này á? Chị bảo tháng sau cơ mà? Mẹ vào viện dưỡng lão mới được ba tuần."
+    },
+    {
+      "ai": "K",
+      "t": "三週間ならまだしも、三か月、半年って延ばしていくうちに、家って傷むの。この間なんて、雨漏りしてたんだから。",
+      "doc": "さんしゅうかんならまだしも、さんかげつ、はんとしってのばしていくうちに、いえっていたむの。このあいだなんて、あまもりしてたんだから。",
+      "v": "Ba tuần thì còn được, chứ cứ lần lữa ba tháng, nửa năm là nhà hỏng dần. Hôm nọ còn dột nữa kìa.",
+      "np": [
+        {
+          "mau": "〜ならまだしも",
+          "giai": "Nếu là… thì còn chấp nhận được, đằng này… (vế sau tệ hơn).",
+          "vd": "一回ならまだしも、三回も忘れるなんて。",
+          "vdDoc": "いっかいならまだしも、さんかいもわすれるなんて。",
+          "vdV": "Quên một lần thì còn được, đằng này quên tới ba lần."
+        }
+      ]
+    },
+    {
+      "ai": "Y",
+      "t": "そんなの、初めて聞いた。",
+      "doc": "そんなの、はじめてきいた。",
+      "v": "Chuyện đó giờ em mới nghe."
+    },
+    {
+      "ai": "K",
+      "t": "言ったところで、東京から雨漏りを直しに来られるわけじゃないでしょう。",
+      "doc": "いったところで、とうきょうからあまもりをなおしにこられるわけじゃないでしょう。",
+      "v": "Có nói thì em cũng đâu từ Tōkyō về sửa mái dột được.",
+      "np": [
+        {
+          "mau": "〜たところで",
+          "giai": "Dù có… thì cũng (vô ích). Vế sau là kết quả phủ định hoặc không đáng kể.",
+          "vd": "今から急いだところで、間に合わないよ。",
+          "vdDoc": "いまからいそいだところで、まにあわないよ。",
+          "vdV": "Giờ có vội cũng chẳng kịp đâu."
+        }
+      ]
+    },
+    {
+      "ai": "Y",
+      "t": "それはそうだけど……言ってくれれば、お金を出すなり、業者を探すなり、できることはあったと思う。",
+      "doc": "それはそうだけど……いってくれれば、おかねをだすなり、ぎょうしゃをさがすなり、できることはあったとおもう。",
+      "v": "Thì đúng thế, nhưng… giá chị nói, em góp tiền hay tìm thợ, vẫn có việc em làm được mà.",
+      "np": [
+        {
+          "mau": "〜なり〜なり",
+          "giai": "Hoặc… hoặc…: nêu vài cách, ngụ ý chọn cách nào cũng được.",
+          "vd": "わからなければ、先生に聞くなり、辞書で調べるなりしなさい。",
+          "vdDoc": "わからなければ、せんせいにきくなり、じしょでしらべるなりしなさい。",
+          "vdV": "Không hiểu thì hỏi thầy cô hay tra từ điển đi."
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "うん。そうだね。たぶん、私が勝手に、聞くまでもないって決めつけてた。",
+      "doc": "うん。そうだね。たぶん、わたしがかってに、きくまでもないってきめつけてた。",
+      "v": "Ừ. Đúng vậy. Chắc là chị tự tiện kết luận rằng chẳng cần hỏi em.",
+      "np": [
+        {
+          "mau": "V-るまでもない",
+          "giai": "Không cần phải…, vì đã quá rõ hoặc quá nhỏ.",
+          "vd": "これくらいの傷なら、病院に行くまでもない。",
+          "vdDoc": "これくらいのきずなら、びょういんにいくまでもない。",
+          "vdV": "Vết thương cỡ này thì không cần đi viện."
+        }
+      ]
+    },
+    {
+      "ai": "Y",
+      "t": "私ね、お姉ちゃんが全部やってくれてるのをいいことに、考えないようにしてたの。毎月電話はしてたけど、「変わりない？」って聞いて、「変わりないよ」って言われて、それで安心したふりをしてた。",
+      "doc": "わたしね、おねえちゃんがぜんぶやってくれてるのをいいことに、かんがえないようにしてたの。まいつきでんわはしてたけど、「かわりない？」ってきいて、「かわりないよ」っていわれて、それであんしんしたふりをしてた。",
+      "v": "Em ấy mà, em vin vào chuyện chị lo hết để khỏi phải nghĩ. Tháng nào em cũng gọi, hỏi \"Vẫn thế chứ chị?\", nghe đáp \"Vẫn thế\", rồi giả vờ yên tâm.",
+      "np": [
+        {
+          "mau": "〜をいいことに",
+          "giai": "Lợi dụng, vin vào một tình huống thuận cho mình (bị chê).",
+          "vd": "先生がいないのをいいことに、みんな騒いでいる。",
+          "vdDoc": "せんせいがいないのをいいことに、みんなさわいでいる。",
+          "vdV": "Nhân lúc không có thầy, cả lớp làm ồn."
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "「変わりないよ」って答える私も私だけどね。",
+      "doc": "「かわりないよ」ってこたえるわたしもわたしだけどね。",
+      "v": "Chị cứ đáp \"vẫn thế\" thì chị cũng có lỗi mà."
+    },
+    {
+      "ai": "Y",
+      "t": "本当は、大変だった？",
+      "doc": "ほんとうは、たいへんだった？",
+      "v": "Thật ra chị vất vả lắm phải không?",
+      "khac": [
+        {
+          "kieu": "mềm mỏng",
+          "t": "無理してたんじゃない？",
+          "doc": "むりしてたんじゃない？",
+          "v": "Chị đã cố quá sức phải không?"
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "大変じゃなかったと言えば嘘になるかな。でも、大変だって言ったら言ったで、あんた、仕事を辞めて帰ってくるって言い出しかねないから。",
+      "doc": "たいへんじゃなかったといえばうそになるかな。でも、たいへんだっていったらいったで、あんた、しごとをやめてかえってくるっていいだしかねないから。",
+      "v": "Bảo không vất vả thì là nói dối. Nhưng nếu nói ra là vất vả thì lại khổ kiểu khác, em dám đòi nghỉ việc về đây lắm.",
+      "np": [
+        {
+          "mau": "〜たら〜たで",
+          "giai": "Có… thì lại có chuyện của việc đó: đằng nào cũng có cái khó riêng.",
+          "vd": "子どもは、いたらいたで大変だが、いないと寂しい。",
+          "vdDoc": "こどもは、いたらいたでたいへんだが、いないとさびしい。",
+          "vdV": "Có con thì vất vả kiểu có con, mà không có thì buồn."
+        }
+      ]
+    },
+    {
+      "ai": "Y",
+      "t": "……言ったかもしれない。",
+      "doc": "……いったかもしれない。",
+      "v": "…Có khi em nói thế thật."
+    },
+    {
+      "ai": "K",
+      "t": "でしょう。だから言えなかったの。言えないのをあんたのせいにして、勝手に腹を立ててた。",
+      "doc": "でしょう。だからいえなかったの。いえないのをあんたのせいにして、かってにはらをたててた。",
+      "v": "Thấy chưa. Nên chị không nói được. Rồi chị đổ tại em mà mình không nói được, tự giận một mình."
+    },
+    {
+      "ai": "Y",
+      "t": "怒ってたの？",
+      "doc": "おこってたの？",
+      "v": "Chị giận em à?"
+    },
+    {
+      "ai": "K",
+      "t": "去年のお正月、あんたが「お母さん、元気そうでよかった」って言って帰った日、台所でお皿を一枚割った。わざとじゃないよ。わざとじゃないけど、すっきりした。",
+      "doc": "きょねんのおしょうがつ、あんたが「おかあさん、げんきそうでよかった」っていってかえったひ、だいどころでおさらをいちまいわった。わざとじゃないよ。わざとじゃないけど、すっきりした。",
+      "v": "Tết năm ngoái, hôm em nói \"Trông mẹ khoẻ thế này, mừng quá\" rồi về, chị làm vỡ một cái đĩa trong bếp. Không cố ý đâu. Không cố ý, nhưng nhẹ cả người."
+    },
+    {
+      "ai": "Y",
+      "t": "あの青いお皿？「手が滑った」って言ってた。",
+      "doc": "あのあおいおさら？「てがすべった」っていってた。",
+      "v": "Cái đĩa xanh ấy à? Chị bảo là \"trượt tay\" mà."
+    },
+    {
+      "ai": "K",
+      "t": "滑ったことにしたの。",
+      "doc": "すべったことにしたの。",
+      "v": "Chị cứ coi như là trượt tay thôi.",
+      "np": [
+        {
+          "mau": "V-たことにする",
+          "giai": "Coi như là đã…, dù thật ra không phải vậy.",
+          "vd": "この話は聞かなかったことにするね。",
+          "vdDoc": "このはなしはきかなかったことにするね。",
+          "vdV": "Chuyện này tớ coi như chưa nghe nhé."
+        }
+      ]
+    },
+    {
+      "ai": "Y",
+      "t": "……ねえ、これ見て。手帳、開いちゃった。平成十年の三月四日。「由紀、合格。佳代、泣く」。",
+      "doc": "……ねえ、これみて。てちょう、ひらいちゃった。へいせいじゅうねんのさんがつよっか。「ゆき、ごうかく。かよ、なく」。",
+      "v": "…Chị ơi, xem này. Em lỡ mở sổ rồi. Ngày 4 tháng 3 năm Bình Thành thứ mười. \"Yuki thi đỗ. Kayo khóc.\""
+    },
+    {
+      "ai": "K",
+      "t": "泣いてない。",
+      "doc": "ないてない。",
+      "v": "Chị không khóc."
+    },
+    {
+      "ai": "Y",
+      "t": "書いてあるもん。「本人より先に姉が泣く」って。",
+      "doc": "かいてあるもん。「ほんにんよりさきにあねがなく」って。",
+      "v": "Mẹ viết rành rành đây này. \"Chị khóc trước cả người thi đỗ.\""
+    },
+    {
+      "ai": "K",
+      "t": "お母さん、そういうことだけは、一日たりとも書き忘れないんだから。",
+      "doc": "おかあさん、そういうことだけは、いちにちたりともかきわすれないんだから。",
+      "v": "Mẹ là thế, riêng mấy chuyện đó thì chẳng quên ghi lấy một ngày.",
+      "np": [
+        {
+          "mau": "一 + trợ số từ + たりとも〜ない",
+          "giai": "Dù chỉ một… cũng không (nhấn mạnh, trang trọng).",
+          "vd": "水は一滴たりとも無駄にできない。",
+          "vdDoc": "みずはいってきたりともむだにできない。",
+          "vdV": "Nước thì một giọt cũng không được lãng phí."
+        }
+      ]
+    },
+    {
+      "ai": "Y",
+      "t": "次のページ。「佳代に苦労ばかりかける。言えばいいものを、あの子は何も言わない」。",
+      "doc": "つぎのページ。「かよにくろうばかりかける。いえばいいものを、あのこはなにもいわない」。",
+      "v": "Trang sau. \"Toàn để Kayo phải vất vả. Cứ nói ra là được, thế mà con bé chẳng nói gì.\"",
+      "np": [
+        {
+          "mau": "〜ば(いい)ものを",
+          "giai": "Giá mà… thì đã tốt, thế mà…: tiếc hoặc trách.",
+          "vd": "もっと早く言ってくれれば手伝ったものを。",
+          "vdDoc": "もっとはやくいってくれればてつだったものを。",
+          "vdV": "Giá mà nói sớm hơn thì tôi đã giúp rồi."
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "……ちょっと、貸して。",
+      "doc": "……ちょっと、かして。",
+      "v": "…Đưa chị xem nào."
+    },
+    {
+      "ai": "Y",
+      "t": "似てるんだよ、お母さんとお姉ちゃん。肝心なことほど、言わずに書いとくか、言わずに割るか。",
+      "doc": "にてるんだよ、おかあさんとおねえちゃん。かんじんなことほど、いわずにかいとくか、いわずにわるか。",
+      "v": "Mẹ với chị giống nhau thật. Chuyện càng quan trọng thì một người lẳng lặng viết ra, một người lẳng lặng làm vỡ đĩa."
+    },
+    {
+      "ai": "K",
+      "t": "人を皿割りの名人みたいに言わないで。",
+      "doc": "ひとをさらわりのめいじんみたいにいわないで。",
+      "v": "Đừng nói như thể chị là bậc thầy đập đĩa."
+    },
+    {
+      "ai": "Y",
+      "t": "金曜日の業者さん、布団と食器棚だけにしてもらわない？手帳と写真は、私が東京に持って帰って、少しずつ整理する。",
+      "doc": "きんようびのぎょうしゃさん、ふとんとしょっきだなだけにしてもらわない？てちょうとしゃしんは、わたしがとうきょうにもってかえって、すこしずつせいりする。",
+      "v": "Hôm thứ Sáu mình nhờ họ chở chăn đệm với tủ bát thôi được không? Sổ và ảnh em mang về Tōkyō, sắp xếp dần."
+    },
+    {
+      "ai": "K",
+      "t": "あんたの部屋、ただでさえ狭いのに。",
+      "doc": "あんたのへや、ただでさえせまいのに。",
+      "v": "Phòng em vốn đã chật rồi còn gì.",
+      "np": [
+        {
+          "mau": "ただでさえ",
+          "giai": "Vốn dĩ đã… rồi (nay còn thêm chuyện khiến nặng hơn).",
+          "vd": "ただでさえ忙しいのに、また仕事が増えた。",
+          "vdDoc": "ただでさえいそがしいのに、またしごとがふえた。",
+          "vdV": "Vốn đã bận rồi mà lại thêm việc."
+        }
+      ]
+    },
+    {
+      "ai": "Y",
+      "t": "狭かろうが何だろうが、それくらいはやらせてよ。毎週日曜、一冊ずつ、電話で読み上げるから。",
+      "doc": "せまかろうがなんだろうが、それくらいはやらせてよ。まいしゅうにちよう、いっさつずつ、でんわでよみあげるから。",
+      "v": "Chật hay gì đi nữa thì việc đó cứ để em làm. Chủ nhật nào em cũng gọi, đọc cho chị nghe từng cuốn.",
+      "np": [
+        {
+          "mau": "〜(か)ろうが何だろうが",
+          "giai": "Dù có… hay gì đi nữa thì cũng: bất chấp điều kiện.",
+          "vd": "高かろうが何だろうが、必要なものは買う。",
+          "vdDoc": "たかかろうがなんだろうが、ひつようなものはかう。",
+          "vdV": "Đắt hay gì đi nữa, thứ cần thì vẫn mua."
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "三十冊だよ。半年以上かかる。",
+      "doc": "さんじゅっさつだよ。はんとしいじょうかかる。",
+      "v": "Ba mươi cuốn đấy. Phải hơn nửa năm."
+    },
+    {
+      "ai": "Y",
+      "t": "ちょうどいいじゃない。その間は、「変わりない？」以外の話ができる。",
+      "doc": "ちょうどいいじゃない。そのあいだは、「かわりない？」いがいのはなしができる。",
+      "v": "Vừa đẹp. Trong thời gian đó, chị em mình có chuyện để nói ngoài câu \"Vẫn thế chứ?\"."
+    },
+    {
+      "ai": "K",
+      "t": "……じゃあ、さっきの、平成十年の。あれだけは、今日、持って帰っていい？",
+      "doc": "……じゃあ、さっきの、へいせいじゅうねんの。あれだけは、きょう、もってかえっていい？",
+      "v": "…Vậy cuốn lúc nãy, cuốn năm Bình Thành thứ mười ấy. Riêng cuốn đó, hôm nay chị mang về được không?"
+    },
+    {
+      "ai": "Y",
+      "t": "だめ。順番。最初の一冊から。",
+      "doc": "だめ。じゅんばん。さいしょのいっさつから。",
+      "v": "Không được. Theo thứ tự. Từ cuốn đầu tiên."
+    },
+    {
+      "ai": "K",
+      "t": "けち。",
+      "doc": "けち。",
+      "v": "Đồ keo kiệt."
+    },
+    {
+      "ai": "Y",
+      "t": "お姉ちゃん。泣いてる？",
+      "doc": "おねえちゃん。ないてる？",
+      "v": "Chị ơi. Chị khóc đấy à?"
+    },
+    {
+      "ai": "K",
+      "t": "ほこり。この部屋、ほこりがすごいの。",
+      "doc": "ほこり。このへや、ほこりがすごいの。",
+      "v": "Bụi đấy. Phòng này bụi kinh khủng."
+    },
+    {
+      "ai": "Y",
+      "t": "そういうことにしとくね。",
+      "doc": "そういうことにしとくね。",
+      "v": "Thì em cứ coi là vậy nhé."
+    }
+  ],
+  "tuVung": [
+    {
+      "chu": "押し入れ",
+      "doc": "おしいれ",
+      "nghia": "tủ tường kiểu Nhật để chăn đệm",
+      "vd": "布団を押し入れにしまう。"
+    },
+    {
+      "chu": "業者",
+      "doc": "ぎょうしゃ",
+      "nghia": "bên làm dịch vụ (dọn dẹp, sửa chữa…)",
+      "vd": "業者に見積もりを頼んだ。"
+    },
+    {
+      "chu": "施設",
+      "doc": "しせつ",
+      "nghia": "cơ sở; ở đây là viện dưỡng lão",
+      "vd": "祖父は去年、施設に入った。"
+    },
+    {
+      "chu": "傷む",
+      "doc": "いたむ",
+      "nghia": "hư hỏng, xuống cấp",
+      "vd": "古い家はすぐに傷む。"
+    },
+    {
+      "chu": "雨漏り",
+      "doc": "あまもり",
+      "nghia": "dột mưa",
+      "vd": "台風で雨漏りがひどくなった。"
+    },
+    {
+      "chu": "決めつけてた",
+      "doc": "きめつけてた",
+      "nghia": "tự kết luận một chiều (決めつける)",
+      "vd": "話も聞かずに決めつけないで。"
+    },
+    {
+      "chu": "腹を立ててた",
+      "doc": "はらをたててた",
+      "nghia": "nổi giận (腹を立てる)",
+      "vd": "父は小さなことで腹を立てる。"
+    },
+    {
+      "chu": "すっきりした",
+      "doc": "すっきりした",
+      "nghia": "nhẹ cả người, thoải mái",
+      "vd": "全部話したら、すっきりした。"
+    },
+    {
+      "chu": "滑った",
+      "doc": "すべった",
+      "nghia": "trượt (滑る)",
+      "vd": "手が滑って、コップを落とした。"
+    },
+    {
+      "chu": "本人",
+      "doc": "ほんにん",
+      "nghia": "chính người đó, đương sự",
+      "vd": "本人に聞かないとわからない。"
+    },
+    {
+      "chu": "苦労",
+      "doc": "くろう",
+      "nghia": "sự vất vả, cực nhọc",
+      "vd": "親に苦労をかけた。"
+    },
+    {
+      "chu": "肝心な",
+      "doc": "かんじんな",
+      "nghia": "cốt yếu, quan trọng nhất",
+      "vd": "肝心なことを言い忘れた。"
+    },
+    {
+      "chu": "名人",
+      "doc": "めいじん",
+      "nghia": "bậc thầy, tay cừ",
+      "vd": "母は漬物の名人だ。"
+    },
+    {
+      "chu": "食器棚",
+      "doc": "しょっきだな",
+      "nghia": "tủ bát đĩa",
+      "vd": "食器棚の奥に古い皿があった。"
+    },
+    {
+      "chu": "けち",
+      "doc": "けち",
+      "nghia": "keo kiệt",
+      "vd": "一口くらいくれてもいいのに、けちだね。"
+    }
+  ],
+  "yNghia": "Trong nhà, điều khó nói nhất thường là \"em mệt\" và \"chị cần giúp\". Người gánh việc im lặng vì sợ làm phiền, người ở xa yên tâm vì muốn yên tâm. Căn nhà rồi phải dọn, nhưng thứ nên giữ lại là một cớ để gọi nhau mỗi Chủ nhật và nói nhiều hơn câu \"vẫn thế\".",
+  "meo": [
+    "Nói tắt trong gia đình: 置いといて (= 置いておいて), 書いとく (= 書いておく), しとく (= しておく), 〜てる (= 〜ている).",
+    "「〜って」 trong hội thoại thay cho cả と (trích lời) lẫn は / というのは (家って傷むの).",
+    "あんた chỉ dùng trong nhà hoặc với người rất thân; nói với người khác là thô.",
+    "「私も私だ」 = tôi cũng có lỗi, tôi cũng chẳng ra sao: lặp danh từ để tự trách hoặc trách nhẹ."
+  ],
+  "cauHoi": [
+    {
+      "hoi": "Vì sao Kayo không báo cho em chuyện mái dột?",
+      "chon": [
+        "Vì mẹ dặn không được kể cho Yuki",
+        "Vì chị tự cho rằng có nói cũng chẳng ích gì",
+        "Vì chị sợ em gái nghe xong sẽ đòi bán căn nhà",
+        "Vì mái chỉ dột nhẹ, chị đã sửa xong"
+      ],
+      "dung": 1,
+      "giai": "言ったところで…: chị tự kết luận rằng nói cũng vô ích (聞くまでもないって決めつけてた)."
+    },
+    {
+      "hoi": "Chuyện chiếc đĩa vỡ cho thấy điều gì?",
+      "chon": [
+        "Kayo vụng về và hay làm vỡ đồ",
+        "Kayo muốn mẹ biết mình đang giận",
+        "Kayo tiếc chiếc đĩa xanh của mẹ",
+        "Kayo đã dồn nén bực bội mà không nói"
+      ],
+      "dung": 3,
+      "giai": "\"Không cố ý, nhưng nhẹ cả người\": cơn giận không nói ra được đi ra bằng đường khác."
+    },
+    {
+      "hoi": "Dòng chữ của mẹ 「言えばいいものを、あの子は何も言わない」 có thái độ gì?",
+      "chon": [
+        "Xót con, tiếc vì con không chịu nói ra",
+        "Giận vì con giấu mẹ một chuyện hệ trọng",
+        "Khen con biết giữ kín chuyện trong nhà",
+        "Thờ ơ, chỉ ghi lại chuyện trong ngày cho nhớ"
+      ],
+      "dung": 0,
+      "giai": "〜ものを diễn tả tiếc và xót: mẹ biết con khổ mà không chịu nói."
+    },
+    {
+      "hoi": "Yuki muốn đọc sổ qua điện thoại mỗi Chủ nhật chủ yếu để làm gì?",
+      "chon": [
+        "Để kiểm tra xem mẹ ghi đúng sự thật không",
+        "Để chị khỏi phải tự đọc vì mắt chị dạo này đã kém",
+        "Để hai chị em có chuyện thật mà nói với nhau",
+        "Để dọn xong căn nhà trước cuối năm"
+      ],
+      "dung": 2,
+      "giai": "「変わりない？」以外の話ができる: một cái cớ để hai chị em nói chuyện thật."
+    },
+    {
+      "hoi": "Câu cuối 「そういうことにしとくね」 nghĩa là gì trong tình huống này?",
+      "chon": [
+        "Em tin là phòng bụi thật và sẽ quét dọn",
+        "Em biết chị khóc nhưng không vạch ra",
+        "Em đồng ý đổi lịch bên dọn đồ",
+        "Em trách chị lại nói dối mình lần nữa"
+      ],
+      "dung": 1,
+      "giai": "Yuki biết chị khóc nhưng để chị giữ thể diện, y như 滑ったことにした."
+    }
+  ]
+}

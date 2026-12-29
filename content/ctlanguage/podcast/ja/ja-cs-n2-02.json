@@ -1,0 +1,518 @@
+{
+  "id": "ja-cs-n2-02",
+  "nn": "ja",
+  "danhMuc": "chia-se",
+  "cap": "N2",
+  "so": 2,
+  "tieuDe": "しゃべらない動画",
+  "tieuDeViet": "Video không lời",
+  "moTa": "Minami muốn làm video dạy nấu ăn, nhưng hễ máy quay chạy là đầu cô trống rỗng. Quay lại ba mươi lần, cô bỏ cuộc và đăng luôn video không lời. Có người khen, có người chê, và cô thừa nhận một nửa là mình đang trốn. Podcast N2: 〜果てる, 〜でしかない, 〜につれて, 〜ざるを得ない, 〜代わりに, 〜まま.",
+  "chuDe": "Làm video, sợ nói trước máy quay",
+  "bieuTuong": "video.slash.fill",
+  "nguoi": [
+    {
+      "ma": "K",
+      "ten": "北川",
+      "giong": "ja-nam",
+      "vai": "người dẫn chương trình"
+    },
+    {
+      "ma": "N",
+      "ten": "美波",
+      "giong": "ja-nu",
+      "vai": "người làm video nấu ăn"
+    }
+  ],
+  "loi": [
+    {
+      "ai": "K",
+      "t": "「あしたのヒント」、北川です。今日のゲストは、料理の動画を作っている美波さんです。実はこの方、動画の中で一言もしゃべりません。",
+      "doc": "「あしたのヒント」、きたがわです。きょうのゲストは、りょうりのどうがをつくっているみなみさんです。じつはこのかた、どうがのなかでひとこともしゃべりません。",
+      "v": "Chương trình \"Gợi ý cho ngày mai\", tôi là Kitagawa. Khách mời hôm nay là chị Minami, người làm video nấu ăn. Thật ra trong video, chị ấy không nói một lời nào."
+    },
+    {
+      "ai": "N",
+      "t": "美波です。こんにちは。……今日はしゃべらないといけないので、朝からおなかが痛いです。",
+      "doc": "みなみです。こんにちは。……きょうはしゃべらないといけないので、あさからおなかがいたいです。",
+      "v": "Tôi là Minami. Xin chào. …Hôm nay phải nói nên tôi đau bụng từ sáng."
+    },
+    {
+      "ai": "K",
+      "t": "どうぞ、気楽に。そもそも、どうして話さない動画を始めたんですか。",
+      "doc": "どうぞ、きらくに。そもそも、どうしてはなさないどうがをはじめたんですか。",
+      "v": "Chị cứ thoải mái. Trước hết, vì sao chị lại bắt đầu làm video không lời?"
+    },
+    {
+      "ai": "N",
+      "t": "始めたというより、話せなかったんです。最初は、普通に話しながら作るつもりでした。",
+      "doc": "はじめたというより、はなせなかったんです。さいしょは、ふつうにはなしながらつくるつもりでした。",
+      "v": "Nói là bắt đầu thì không đúng, mà là tôi không nói được. Ban đầu tôi định vừa nấu vừa nói như bình thường.",
+      "np": [
+        {
+          "mau": "〜つもりだった",
+          "giai": "Đã định… (nhưng thực tế không như vậy).",
+          "vd": "早く寝るつもりだったが、二時になってしまった。",
+          "vdDoc": "はやくねるつもりだったが、にじになってしまった。",
+          "vdV": "Tôi định ngủ sớm mà rồi tới hai giờ mới ngủ."
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "ところが？",
+      "doc": "ところが？",
+      "v": "Nhưng mà?"
+    },
+    {
+      "ai": "N",
+      "t": "カメラが回ると、頭が真っ白になって。卵を割りながら、「えー、これは、卵です」って。",
+      "doc": "カメラがまわると、あたまがまっしろになって。たまごをわりながら、「えー、これは、たまごです」って。",
+      "v": "Máy quay vừa chạy là đầu tôi trống rỗng. Tôi vừa đập trứng vừa nói: \"Ờ, đây là, quả trứng.\""
+    },
+    {
+      "ai": "K",
+      "t": "間違ってはいませんけどね。",
+      "doc": "まちがってはいませんけどね。",
+      "v": "Thì cũng có sai đâu."
+    },
+    {
+      "ai": "N",
+      "t": "見ればわかりますよね。その日だけで、三十回は撮り直しました。卵も三十個使いました。",
+      "doc": "みればわかりますよね。そのひだけで、さんじゅっかいはとりなおしました。たまごもさんじゅっこつかいました。",
+      "v": "Nhìn là biết mà, đúng không ạ. Riêng hôm đó tôi quay lại phải ba mươi lần. Trứng cũng dùng hết ba mươi quả."
+    },
+    {
+      "ai": "K",
+      "t": "その卵は、どうしたんですか。",
+      "doc": "そのたまごは、どうしたんですか。",
+      "v": "Số trứng đó chị làm gì ạ?"
+    },
+    {
+      "ai": "N",
+      "t": "全部、茶わん蒸しにして、近所に配りました。おかげで、知り合いが増えました。",
+      "doc": "ぜんぶ、ちゃわんむしにして、きんじょにくばりました。おかげで、しりあいがふえました。",
+      "v": "Tôi làm hết thành trứng hấp, đem biếu hàng xóm. Nhờ vậy mà quen thêm được nhiều người."
+    },
+    {
+      "ai": "K",
+      "t": "それで、話すのをあきらめた。",
+      "doc": "それで、はなすのをあきらめた。",
+      "v": "Và thế là chị bỏ ý định nói."
+    },
+    {
+      "ai": "N",
+      "t": "はい。あきらめたというか、疲れ果てて、声を消して、そのまま載せたんです。包丁の音と、お湯の音だけで。",
+      "doc": "はい。あきらめたというか、つかれはてて、こえをけして、そのままのせたんです。ほうちょうのおとと、おゆのおとだけで。",
+      "v": "Vâng. Cũng không hẳn là bỏ, mà là mệt rã rời, tôi tắt tiếng rồi đăng luôn. Chỉ có tiếng dao với tiếng nước sôi.",
+      "np": [
+        {
+          "mau": "V-ます + 果てる",
+          "giai": "Đến kiệt cùng, hoàn toàn (thường với 疲れる, 困る, 変わる).",
+          "vd": "困り果てて、警察に電話した。",
+          "vdDoc": "こまりはてて、けいさつにでんわした。",
+          "vdV": "Bí quá, tôi gọi cho cảnh sát."
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "反応はどうでした？",
+      "doc": "はんのうはどうでした？",
+      "v": "Phản ứng thế nào ạ?"
+    },
+    {
+      "ai": "N",
+      "t": "最初の一か月は、見てくれたのは母だけでした。しかも母は、「音が出ないよ、壊れてるよ」って電話してきて。",
+      "doc": "さいしょのいっかげつは、みてくれたのはははだけでした。しかもははは、「おとがでないよ、こわれてるよ」ってでんわしてきて。",
+      "v": "Tháng đầu, người xem chỉ có mẹ tôi. Mà mẹ còn gọi điện bảo: \"Không có tiếng đâu con, hỏng rồi.\""
+    },
+    {
+      "ai": "K",
+      "t": "お母さんまで。",
+      "doc": "おかあさんまで。",
+      "v": "Tới cả mẹ chị."
+    },
+    {
+      "ai": "N",
+      "t": "でも、ある日、知らない方からコメントが来たんです。「耳が聞こえにくいので、話についていけない動画が多いです。ここは、最後まで一緒に作れました」って。",
+      "doc": "でも、あるひ、しらないかたからコメントがきたんです。「みみがきこえにくいので、はなしについていけないどうががおおいです。ここは、さいごまでいっしょにつくれました」って。",
+      "v": "Nhưng một hôm, có bình luận của một người lạ. \"Tai tôi nghe kém nên nhiều video tôi không theo kịp lời. Ở đây tôi nấu theo được tới cuối.\""
+    },
+    {
+      "ai": "K",
+      "t": "話せなかったからこそ、届いた人がいたんですね。",
+      "doc": "はなせなかったからこそ、とどいたひとがいたんですね。",
+      "v": "Chính vì chị không nói được mà video mới tới được với người ấy."
+    },
+    {
+      "ai": "N",
+      "t": "びっくりしました。私にとっては、欠点でしかなかったので。",
+      "doc": "びっくりしました。わたしにとっては、けってんでしかなかったので。",
+      "v": "Tôi ngạc nhiên lắm. Vì với tôi, chuyện đó chỉ là khuyết điểm, không hơn.",
+      "np": [
+        {
+          "mau": "N + でしかない",
+          "giai": "Chỉ là…, không hơn (đánh giá thấp).",
+          "vd": "それは言い訳でしかない。",
+          "vdDoc": "それはいいわけでしかない。",
+          "vdV": "Đó chỉ là lời bào chữa."
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "それからは、順調に？",
+      "doc": "それからは、じゅんちょうに？",
+      "v": "Từ đó thì thuận lợi ạ?"
+    },
+    {
+      "ai": "N",
+      "t": "それが、そうでもないんです。見る人が増えるにつれて、「手抜きだ」とか、「感じが悪い」とか、言われるようになりました。",
+      "doc": "それが、そうでもないんです。みるひとがふえるにつれて、「てぬきだ」とか、「かんじがわるい」とか、いわれるようになりました。",
+      "v": "Cũng không hẳn. Càng nhiều người xem thì tôi càng bị nói là \"làm qua loa\", là \"khó ưa\".",
+      "np": [
+        {
+          "mau": "〜につれて",
+          "giai": "Càng… thì càng (hai việc cùng thay đổi).",
+          "vd": "年を取るにつれて、父は優しくなった。",
+          "vdDoc": "としをとるにつれて、ちちはやさしくなった。",
+          "vdV": "Càng có tuổi, bố tôi càng hiền."
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "そういう言葉は、つらいですよね。",
+      "doc": "そういうことばは、つらいですよね。",
+      "v": "Nghe những lời đó thì buồn lắm."
+    },
+    {
+      "ai": "N",
+      "t": "はい。一時は、無理にでも話さざるを得ないのかな、と悩みました。でも、無理をして話している動画を見直してみたら、料理がおいしそうに見えないんです。",
+      "doc": "はい。いちじは、むりにでもはなさざるをえないのかな、となやみました。でも、むりをしてはなしているどうがをみなおしてみたら、りょうりがおいしそうにみえないんです。",
+      "v": "Vâng. Có lúc tôi trăn trở, hay là mình đành phải cố mà nói. Nhưng khi xem lại những video cố nói ấy, món ăn trông chẳng ngon chút nào.",
+      "np": [
+        {
+          "mau": "V-ない + ざるを得ない",
+          "giai": "Đành phải…, không còn cách nào khác (する → せざるを得ない).",
+          "vd": "電車が止まったので、歩かざるを得なかった。",
+          "vdDoc": "でんしゃがとまったので、あるかざるをえなかった。",
+          "vdV": "Tàu dừng nên tôi đành phải đi bộ."
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "作っている人が、苦しそうだから。",
+      "doc": "つくっているひとが、くるしそうだから。",
+      "v": "Vì người nấu trông khổ sở."
+    },
+    {
+      "ai": "N",
+      "t": "そうなんです。なので、話さない代わりに、字幕を工夫することにしました。「ここで火を弱める」だけじゃなくて、「ここで私は一度失敗しました」とか。",
+      "doc": "そうなんです。なので、はなさないかわりに、じまくをくふうすることにしました。「ここでひをよわめる」だけじゃなくて、「ここでわたしはいちどしっぱいしました」とか。",
+      "v": "Đúng thế ạ. Nên thay cho việc nói, tôi chăm chút phần phụ đề. Không chỉ \"vặn nhỏ lửa\", mà cả \"chỗ này tôi từng làm hỏng một lần\".",
+      "np": [
+        {
+          "mau": "〜代わりに",
+          "giai": "Thay cho, bù lại cho việc…",
+          "vd": "映画に行く代わりに、家で本を読んだ。",
+          "vdDoc": "えいがにいくかわりに、いえでほんをよんだ。",
+          "vdV": "Thay vì đi xem phim, tôi ở nhà đọc sách."
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "失敗も書くんですね。",
+      "doc": "しっぱいもかくんですね。",
+      "v": "Chị viết cả chuyện làm hỏng nữa."
+    },
+    {
+      "ai": "N",
+      "t": "書きます。そうしたら、「私も同じところで焦がしました」というコメントが、どんどん来て。",
+      "doc": "かきます。そうしたら、「わたしもおなじところでこがしました」というコメントが、どんどんきて。",
+      "v": "Vâng. Thế là bình luận kiểu \"Tôi cũng làm cháy đúng chỗ đó\" cứ tới dồn dập."
+    },
+    {
+      "ai": "K",
+      "t": "ただ、美波さん。あえて意地悪な質問をしますが、話す練習から逃げているだけだ、とは思いませんか。",
+      "doc": "ただ、みなみさん。あえていじわるなしつもんをしますが、はなすれんしゅうからにげているだけだ、とはおもいませんか。",
+      "v": "Có điều, chị Minami. Tôi cố tình hỏi một câu ác ý: chị có nghĩ là mình chỉ đang trốn việc tập nói không?",
+      "khac": [
+        {
+          "kieu": "mềm mỏng",
+          "t": "失礼な質問かもしれませんが、話すことを避けている、という面はありませんか。",
+          "doc": "しつれいなしつもんかもしれませんが、はなすことをさけている、というめんはありませんか。",
+          "v": "Có thể câu này hơi thất lễ, nhưng liệu có phần nào là chị đang né việc nói không?"
+        }
+      ]
+    },
+    {
+      "ai": "N",
+      "t": "……思います。半分は、そのとおりだと思います。",
+      "doc": "……おもいます。はんぶんは、そのとおりだとおもいます。",
+      "v": "…Có ạ. Tôi nghĩ một nửa đúng là như vậy."
+    },
+    {
+      "ai": "K",
+      "t": "あ、認めるんですか。",
+      "doc": "あ、みとめるんですか。",
+      "v": "Ơ, chị thừa nhận luôn ạ?"
+    },
+    {
+      "ai": "N",
+      "t": "はい。だから、今日、ここに来ました。断るつもりで返事を書いていたのに、書いているうちに、これを断ったら一生断り続けるだろうなと思って。",
+      "doc": "はい。だから、きょう、ここにきました。ことわるつもりでへんじをかいていたのに、かいているうちに、これをことわったらいっしょうことわりつづけるだろうなとおもって。",
+      "v": "Vâng. Nên hôm nay tôi mới tới đây. Tôi đang viết thư từ chối, nhưng viết được một lúc thì nghĩ: từ chối lần này thì chắc mình sẽ từ chối cả đời.",
+      "np": [
+        {
+          "mau": "V-ている + うちに",
+          "giai": "Đang làm… thì dần dần có thay đổi xảy ra.",
+          "vd": "話しているうちに、仲よくなった。",
+          "vdDoc": "はなしているうちに、なかよくなった。",
+          "vdV": "Nói chuyện một lúc thì thành thân nhau."
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "で、実際に話してみて、いかがですか。",
+      "doc": "で、じっさいにはなしてみて、いかがですか。",
+      "v": "Vậy giờ nói thật rồi, chị thấy thế nào?"
+    },
+    {
+      "ai": "N",
+      "t": "心臓はまだうるさいです。でも、北川さんの目を見て話せば、カメラよりはずっと楽です。",
+      "doc": "しんぞうはまだうるさいです。でも、きたがわさんのめをみてはなせば、カメラよりはずっとらくです。",
+      "v": "Tim tôi vẫn đập ầm ầm. Nhưng nhìn vào mắt anh mà nói thì dễ hơn nói với máy quay nhiều."
+    },
+    {
+      "ai": "K",
+      "t": "それは、もしかしたら、動画にも使えるヒントかもしれませんね。一人に向かって話す、という。",
+      "doc": "それは、もしかしたら、どうがにもつかえるヒントかもしれませんね。ひとりにむかってはなす、という。",
+      "v": "Biết đâu đó cũng là gợi ý dùng được cho video đấy. Nói với một người thôi."
+    },
+    {
+      "ai": "N",
+      "t": "実は、来月、初めて声を入れてみようと思っているんです。全部ではなくて、最後の一言だけ。",
+      "doc": "じつは、らいげつ、はじめてこえをいれてみようとおもっているんです。ぜんぶではなくて、さいごのひとことだけ。",
+      "v": "Thật ra tháng sau tôi định thử đưa giọng vào lần đầu tiên. Không phải cả video, chỉ câu cuối thôi."
+    },
+    {
+      "ai": "K",
+      "t": "おお。何を言うか、もう決まっているんですか。",
+      "doc": "おお。なにをいうか、もうきまっているんですか。",
+      "v": "Ồ. Chị đã định sẽ nói gì chưa?"
+    },
+    {
+      "ai": "N",
+      "t": "「いただきます」です。何回撮り直しても、これなら卵は減りませんから。",
+      "doc": "「いただきます」です。なんかいとりなおしても、これならたまごはへりませんから。",
+      "v": "Là \"Mời cả nhà dùng bữa\". Câu này thì quay lại bao nhiêu lần cũng không tốn trứng ạ."
+    },
+    {
+      "ai": "K",
+      "t": "楽しみにしています。最後に、話すのが苦手な方に、一言お願いします。",
+      "doc": "たのしみにしています。さいごに、はなすのがにがてなかたに、ひとことおねがいします。",
+      "v": "Tôi rất mong đợi. Cuối cùng, xin chị một lời cho những ai ngại nói."
+    },
+    {
+      "ai": "N",
+      "t": "苦手なままでも、始められることはあります。うまくなってから始めようとすると、いつまでたっても始められませんから。",
+      "doc": "にがてなままでも、はじめられることはあります。うまくなってからはじめようとすると、いつまでたってもはじめられませんから。",
+      "v": "Có những việc vẫn bắt đầu được dù mình còn kém. Chứ đợi giỏi rồi mới bắt đầu thì chẳng bao giờ bắt đầu được.",
+      "khac": [
+        {
+          "kieu": "ngắn gọn",
+          "t": "下手でもいいから、始めてください。",
+          "doc": "へたでもいいから、はじめてください。",
+          "v": "Kém cũng được, cứ bắt đầu đi."
+        }
+      ],
+      "np": [
+        {
+          "mau": "〜まま",
+          "giai": "Giữ nguyên trạng thái đó mà…",
+          "vd": "靴を履いたまま、部屋に入らないで。",
+          "vdDoc": "くつをはいたまま、へやにはいらないで。",
+          "vdV": "Đừng để nguyên giày mà vào phòng."
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "美波さん、ありがとうございました。ちなみに、もう二十分も話していますよ。",
+      "doc": "みなみさん、ありがとうございました。ちなみに、もうにじゅっぷんもはなしていますよ。",
+      "v": "Cảm ơn chị Minami. Nhân tiện, chị nói được hai mươi phút rồi đấy."
+    },
+    {
+      "ai": "N",
+      "t": "えっ……。急におなかが痛くなってきました。",
+      "doc": "えっ……。きゅうにおなかがいたくなってきました。",
+      "v": "Ơ… Tự nhiên tôi lại đau bụng rồi."
+    }
+  ],
+  "tuVung": [
+    {
+      "chu": "一言",
+      "doc": "ひとこと",
+      "nghia": "một lời, một câu",
+      "vd": "彼は一言も言わずに帰った。"
+    },
+    {
+      "chu": "気楽に",
+      "doc": "きらくに",
+      "nghia": "thoải mái, không gò bó",
+      "vd": "気楽に話してください。"
+    },
+    {
+      "chu": "真っ白",
+      "doc": "まっしろ",
+      "nghia": "trắng xoá; (đầu) trống rỗng",
+      "vd": "緊張で頭が真っ白になった。"
+    },
+    {
+      "chu": "撮り直し",
+      "doc": "とりなおし",
+      "nghia": "quay lại, chụp lại (撮り直す)",
+      "vd": "写真の撮り直しをお願いした。"
+    },
+    {
+      "chu": "茶わん蒸し",
+      "doc": "ちゃわんむし",
+      "nghia": "trứng hấp kiểu Nhật",
+      "vd": "母の茶わん蒸しが好きだ。"
+    },
+    {
+      "chu": "配りました",
+      "doc": "くばりました",
+      "nghia": "phát, chia, biếu từng nhà (配る)",
+      "vd": "近所にお菓子を配った。"
+    },
+    {
+      "chu": "包丁",
+      "doc": "ほうちょう",
+      "nghia": "dao làm bếp",
+      "vd": "包丁で手を切ってしまった。"
+    },
+    {
+      "chu": "欠点",
+      "doc": "けってん",
+      "nghia": "khuyết điểm",
+      "vd": "誰にでも欠点はある。"
+    },
+    {
+      "chu": "順調",
+      "doc": "じゅんちょう",
+      "nghia": "thuận lợi, suôn sẻ",
+      "vd": "仕事は順調に進んでいる。"
+    },
+    {
+      "chu": "手抜き",
+      "doc": "てぬき",
+      "nghia": "làm qua loa, làm tắt",
+      "vd": "手抜きの工事が問題になった。"
+    },
+    {
+      "chu": "字幕",
+      "doc": "じまく",
+      "nghia": "phụ đề",
+      "vd": "字幕を見ながら映画を見る。"
+    },
+    {
+      "chu": "工夫",
+      "doc": "くふう",
+      "nghia": "sự tìm tòi, chăm chút cách làm",
+      "vd": "料理の見せ方を工夫する。"
+    },
+    {
+      "chu": "焦がしました",
+      "doc": "こがしました",
+      "nghia": "làm cháy (焦がす)",
+      "vd": "魚を焦がしてしまった。"
+    },
+    {
+      "chu": "あえて",
+      "doc": "あえて",
+      "nghia": "cố tình, dám (dù biết khó)",
+      "vd": "あえて難しい道を選んだ。"
+    },
+    {
+      "chu": "意地悪",
+      "doc": "いじわる",
+      "nghia": "ác ý, xấu tính",
+      "vd": "意地悪なことを言わないで。"
+    },
+    {
+      "chu": "認める",
+      "doc": "みとめる",
+      "nghia": "thừa nhận",
+      "vd": "自分の失敗を認める。"
+    }
+  ],
+  "yNghia": "Điểm yếu có khi mở ra một cánh cửa mà người giỏi không thấy, nhưng cũng có thể là chỗ ta núp. Minami thành thật với cả hai điều: video không lời giúp được người khác, và một nửa trong đó là cô đang trốn. Bắt đầu lúc còn kém, rồi mỗi lần tiến một câu.",
+  "meo": [
+    "Nói trước máy quay: nhìn vào mắt một người, đừng nói với cái ống kính (一人に向かって話す).",
+    "Phân biệt 撮る (quay, chụp), 取る (lấy), 録る (thu âm): cùng đọc とる.",
+    "「〜というより」, 「〜というか」 dùng để sửa lại lời mình hoặc lời người khác cho đúng hơn.",
+    "Hỏi khó mà lịch sự: báo trước bằng 「あえて意地悪な質問をしますが」."
+  ],
+  "cauHoi": [
+    {
+      "hoi": "Vì sao video đầu tiên của Minami không có tiếng?",
+      "chon": [
+        "Vì micro bị hỏng mà cô không biết",
+        "Vì cô muốn làm video riêng cho người nghe kém",
+        "Vì cô mệt quá, tắt tiếng rồi đăng luôn",
+        "Vì mẹ cô khuyên như thế"
+      ],
+      "dung": 2,
+      "giai": "疲れ果てて、声を消して、そのまま載せた."
+    },
+    {
+      "hoi": "Bình luận của người nghe kém thay đổi điều gì trong cô?",
+      "chon": [
+        "Cô quyết định bỏ hẳn việc tập nói",
+        "Cô thấy điều mình coi là khuyết điểm lại có ích",
+        "Cô nhận ra người xem không cần tới phụ đề nữa",
+        "Cô bắt đầu dạy nấu ăn trực tiếp"
+      ],
+      "dung": 1,
+      "giai": "私にとっては、欠点でしかなかったので: cô bất ngờ vì khuyết điểm lại có ích cho người khác."
+    },
+    {
+      "hoi": "Vì sao cô không cố nói trong video dù bị chê?",
+      "chon": [
+        "Vì mẹ cô bảo giọng cô nghe không hợp với video",
+        "Vì người dẫn chương trình khuyên không nên",
+        "Vì cô sợ mất những người xem đầu tiên",
+        "Vì lúc cố nói, món ăn trông mất ngon"
+      ],
+      "dung": 3,
+      "giai": "無理をして話している動画…料理がおいしそうに見えない."
+    },
+    {
+      "hoi": "Cô phản ứng thế nào khi bị hỏi có phải đang trốn không?",
+      "chon": [
+        "Nhận là đúng một nửa",
+        "Giận và đòi dừng buổi nói chuyện",
+        "Phủ nhận, vì video vẫn có ích cho người khác",
+        "Cười rồi chuyển sang chuyện quả trứng"
+      ],
+      "dung": 0,
+      "giai": "半分は、そのとおりだと思います."
+    },
+    {
+      "hoi": "Vì sao cô chọn câu 「いただきます」 để nói đầu tiên?",
+      "chon": [
+        "Vì đó là câu người xem yêu cầu nhiều nhất",
+        "Vì câu đó ai cũng hiểu nên không cần làm phụ đề nữa",
+        "Vì ngắn, quay lại bao nhiêu lần cũng không tốn trứng",
+        "Vì mẹ cô luôn nói câu đó trước khi ăn cơm"
+      ],
+      "dung": 2,
+      "giai": "Lời đùa: 何回撮り直しても、これなら卵は減りません; cũng là bước nhỏ, chỉ một câu cuối."
+    }
+  ]
+}

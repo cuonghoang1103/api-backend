@@ -1,0 +1,520 @@
+{
+  "id": "ja-ds-n1-02",
+  "nn": "ja",
+  "danhMuc": "doi-song",
+  "cap": "N1",
+  "so": 2,
+  "tieuDe": "写さないという約束",
+  "tieuDeViet": "Lời hứa không quay",
+  "moTa": "Linh làm video về những cửa tiệm cũ và xin quay một quán cà phê bốn mươi năm tuổi. Ông chủ từ chối khéo tới mức suýt không nhận ra. Từ một lời từ chối, hai người tìm ra cách giữ lại quán mà không lộ quán. N1: 〜が早いか, 〜ても差し支えない, 〜を承知の上で, 〜はもとより, 〜たいがために, 〜たらそれまでだ.",
+  "chuDe": "Xin phép quay phim",
+  "bieuTuong": "cup.and.saucer.fill",
+  "nguoi": [
+    {
+      "ma": "R",
+      "ten": "リン",
+      "giong": "ja-nu",
+      "vai": "người Việt làm video về phố cũ"
+    },
+    {
+      "ma": "S",
+      "ten": "志村",
+      "giong": "ja-nam",
+      "vai": "chủ quán cà phê"
+    }
+  ],
+  "loi": [
+    {
+      "ai": "R",
+      "t": "ごちそうさまでした。コーヒー、本当においしかったです。……あの、マスター、少しだけお時間よろしいでしょうか。",
+      "doc": "ごちそうさまでした。コーヒー、ほんとうにおいしかったです。……あの、マスター、すこしだけおじかんよろしいでしょうか。",
+      "v": "Cảm ơn bác, cà phê ngon thật ạ. …Bác chủ ơi, cháu xin bác chút thời gian được không ạ?"
+    },
+    {
+      "ai": "S",
+      "t": "どうぞ。今日はこの雨ですから、見てのとおり、閑古鳥が鳴いていますよ。",
+      "doc": "どうぞ。きょうはこのあめですから、みてのとおり、かんこどりがないていますよ。",
+      "v": "Mời cô. Hôm nay mưa thế này, cô thấy đấy, quán vắng như chùa Bà Đanh."
+    },
+    {
+      "ai": "R",
+      "t": "実は私、この町の古いお店を紹介する動画を作っておりまして。できれば、こちらの店内を撮影させていただけないかと。",
+      "doc": "じつはわたし、このまちのふるいおみせをしょうかいするどうがをつくっておりまして。できれば、こちらのてんないをさつえいさせていただけないかと。",
+      "v": "Thật ra cháu đang làm video giới thiệu những cửa tiệm lâu đời ở khu này. Nếu được, cháu muốn xin phép quay bên trong quán ạ.",
+      "khac": [
+        {
+          "kieu": "tự nhiên hơn",
+          "t": "あの、お店の中を少し撮らせてもらってもいいですか。",
+          "doc": "あの、おみせのなかをすこしとらせてもらってもいいですか。",
+          "v": "Dạ, cho em quay một chút trong quán được không ạ?",
+          "ghiChu": "quán bình dân, người trẻ"
+        }
+      ]
+    },
+    {
+      "ai": "S",
+      "t": "ああ、動画ですか。それは、それは。最近は皆さん、熱心ですねえ。",
+      "doc": "ああ、どうがですか。それは、それは。さいきんはみなさん、ねっしんですねえ。",
+      "v": "À, video à. Thế cơ đấy. Dạo này mọi người nhiệt tình quá nhỉ."
+    },
+    {
+      "ai": "R",
+      "t": "……今のは、お断りになったということでしょうか。",
+      "doc": "……いまのは、おことわりになったということでしょうか。",
+      "v": "…Vừa rồi có phải là bác đã từ chối không ạ?"
+    },
+    {
+      "ai": "S",
+      "t": "ほう。日本に来て、長いんですか。",
+      "doc": "ほう。にほんにきて、ながいんですか。",
+      "v": "Ồ. Cô sang Nhật lâu chưa?"
+    },
+    {
+      "ai": "R",
+      "t": "八年になります。「熱心ですねえ」で引き下がれるようになるまでに、五年かかりました。",
+      "doc": "はちねんになります。「ねっしんですねえ」でひきさがれるようになるまでに、ごねんかかりました。",
+      "v": "Dạ được tám năm. Để nghe câu \"nhiệt tình quá nhỉ\" mà biết đường rút lui, cháu mất năm năm ạ."
+    },
+    {
+      "ai": "S",
+      "t": "ははは。これは一本取られました。では、率直に申しましょう。お断りしたいんです。",
+      "doc": "ははは。これはいっぽんとられました。では、そっちょくにもうしましょう。おことわりしたいんです。",
+      "v": "Ha ha. Cô cho tôi một vố rồi. Vậy tôi xin nói thẳng. Tôi muốn từ chối."
+    },
+    {
+      "ai": "R",
+      "t": "理由を伺っても差し支えないでしょうか。",
+      "doc": "りゆうをうかがってもさしつかえないでしょうか。",
+      "v": "Cháu hỏi lý do thì có tiện không ạ?",
+      "np": [
+        {
+          "mau": "〜ても差し支えない",
+          "giai": "Làm… cũng không sao, không gì bất tiện (trang trọng hơn 〜てもいい).",
+          "vd": "明日お電話しても差し支えないでしょうか。",
+          "vdDoc": "あしたおでんわしてもさしつかえないでしょうか。",
+          "vdV": "Ngày mai tôi gọi điện có tiện không ạ?"
+        }
+      ]
+    },
+    {
+      "ai": "S",
+      "t": "三年ほど前、雑誌に載ったことがありましてね。載るが早いか、店の前に列ができました。",
+      "doc": "さんねんほどまえ、ざっしにのったことがありましてね。のるがはやいか、みせのまえにれつができました。",
+      "v": "Chừng ba năm trước, quán tôi từng được lên tạp chí. Vừa đăng xong là trước quán đã xếp thành hàng.",
+      "np": [
+        {
+          "mau": "V-るが早いか",
+          "giai": "Vừa… xong là lập tức… (văn viết, kể chuyện).",
+          "vd": "ベルが鳴るが早いか、子どもたちは外へ飛び出した。",
+          "vdDoc": "ベルがなるがはやいか、こどもたちはそとへとびだした。",
+          "vdV": "Chuông vừa reo là lũ trẻ đã ùa ra ngoài."
+        }
+      ]
+    },
+    {
+      "ai": "R",
+      "t": "商売としては、ありがたいお話では。",
+      "doc": "しょうばいとしては、ありがたいおはなしでは。",
+      "v": "Về mặt buôn bán thì đó là chuyện đáng mừng chứ ạ."
+    },
+    {
+      "ai": "S",
+      "t": "ありがたくないと言えば、罰が当たります。ただ、列ができた途端、毎朝来ていた常連さんが、一人、また一人と来なくなった。",
+      "doc": "ありがたくないといえば、ばちがあたります。ただ、れつができたとたん、まいあさきていたじょうれんさんが、ひとり、またひとりとこなくなった。",
+      "v": "Bảo không mừng thì trời phạt. Có điều, hàng người vừa xuất hiện thì những khách quen sáng nào cũng tới lại lần lượt thôi không đến nữa."
+    },
+    {
+      "ai": "R",
+      "t": "並んでまでは、いらっしゃらないと。",
+      "doc": "ならんでまでは、いらっしゃらないと。",
+      "v": "Tức là phải xếp hàng thì các bác ấy không tới ạ."
+    },
+    {
+      "ai": "S",
+      "t": "ええ。あの方たちは、コーヒーを飲みに来ていたのではないんです。黙って座っていられる場所に、来ていたんですよ。",
+      "doc": "ええ。あのかたたちは、コーヒーをのみにきていたのではないんです。だまってすわっていられるばしょに、きていたんですよ。",
+      "v": "Phải. Những vị ấy đâu phải đến để uống cà phê. Họ đến một nơi mà họ được ngồi im lặng."
+    },
+    {
+      "ai": "R",
+      "t": "黙って座っていられる場所。",
+      "doc": "だまってすわっていられるばしょ。",
+      "v": "Một nơi được ngồi im lặng."
+    },
+    {
+      "ai": "S",
+      "t": "奥さんを亡くした方もいれば、会社を辞めたことを家族に言えずにいる方もいた。カメラを向けられては、休まるものも休まりません。",
+      "doc": "おくさんをなくしたかたもいれば、かいしゃをやめたことをかぞくにいえずにいるかたもいた。カメラをむけられては、やすまるものもやすまりません。",
+      "v": "Có người vợ vừa mất, có người bỏ việc mà chưa dám nói với gia đình. Bị chĩa máy quay vào thì còn thư thái làm sao được.",
+      "np": [
+        {
+          "mau": "〜もいれば〜もいる",
+          "giai": "Có người (con)… cũng có người (con)…: liệt kê những trường hợp khác nhau.",
+          "vd": "賛成する人もいれば、反対する人もいる。",
+          "vdDoc": "さんせいするひともいれば、はんたいするひともいる。",
+          "vdV": "Có người tán thành, cũng có người phản đối."
+        }
+      ]
+    },
+    {
+      "ai": "R",
+      "t": "……恥ずかしながら、そこまで考えが及びませんでした。きれいなカップと、古い時計のことばかり見ていました。",
+      "doc": "……はずかしながら、そこまでかんがえがおよびませんでした。きれいなカップと、ふるいとけいのことばかりみていました。",
+      "v": "…Nói ra thật xấu hổ, cháu chưa nghĩ được tới đó. Cháu chỉ mải nhìn mấy chiếc tách đẹp với cái đồng hồ cổ."
+    },
+    {
+      "ai": "S",
+      "t": "いや、あのカップに目を留めてくださったのは嬉しいですよ。うちの家内が、一つずつ選んだものですから。",
+      "doc": "いや、あのカップにめをとめてくださったのはうれしいですよ。うちのかないが、ひとつずつえらんだものですから。",
+      "v": "Không, cô để mắt tới mấy cái tách đó là tôi vui rồi. Nhà tôi chọn từng cái một đấy."
+    },
+    {
+      "ai": "R",
+      "t": "奥様は、今は。",
+      "doc": "おくさまは、いまは。",
+      "v": "Bác gái giờ thì…"
+    },
+    {
+      "ai": "S",
+      "t": "去年の秋から、店には出ておりません。膝を悪くしましてね。口だけは、前にもまして達者ですが。",
+      "doc": "きょねんのあきから、みせにはでておりません。ひざをわるくしましてね。くちだけは、まえにもましてたっしゃですが。",
+      "v": "Từ mùa thu năm ngoái bà ấy không ra quán nữa. Đau đầu gối. Riêng cái miệng thì còn khoẻ hơn trước.",
+      "np": [
+        {
+          "mau": "〜にもまして",
+          "giai": "Hơn cả… (vốn đã nhiều).",
+          "vd": "今年の夏は、去年にもまして暑い。",
+          "vdDoc": "ことしのなつは、きょねんにもましてあつい。",
+          "vdV": "Mùa hè năm nay còn nóng hơn cả năm ngoái."
+        }
+      ]
+    },
+    {
+      "ai": "R",
+      "t": "それは何よりです。……マスター、もう一つだけ、伺わせてください。このお店がいつかなくなるとしたら、何か残しておきたいものはありませんか。",
+      "doc": "それはなによりです。……マスター、もうひとつだけ、うかがわせてください。このおみせがいつかなくなるとしたら、なにかのこしておきたいものはありませんか。",
+      "v": "Vậy là mừng rồi ạ. …Bác ơi, cho cháu hỏi thêm một câu thôi. Nếu một ngày nào đó quán không còn nữa, có điều gì bác muốn giữ lại không ạ?"
+    },
+    {
+      "ai": "S",
+      "t": "ずいぶん遠慮のないことをお聞きになる。",
+      "doc": "ずいぶんえんりょのないことをおききになる。",
+      "v": "Cô hỏi câu bạo gan quá nhỉ."
+    },
+    {
+      "ai": "R",
+      "t": "すみません。失礼を承知の上で、伺いました。",
+      "doc": "すみません。しつれいをしょうちのうえで、うかがいました。",
+      "v": "Cháu xin lỗi. Cháu biết là thất lễ mà vẫn hỏi ạ.",
+      "np": [
+        {
+          "mau": "〜を承知の上で",
+          "giai": "Biết rõ là… mà vẫn làm.",
+          "vd": "無理を承知の上で、お願いに参りました。",
+          "vdDoc": "むりをしょうちのうえで、おねがいにまいりました。",
+          "vdV": "Biết là quá đáng nhưng tôi vẫn tới để nhờ."
+        }
+      ]
+    },
+    {
+      "ai": "S",
+      "t": "……音ですね。",
+      "doc": "……おとですね。",
+      "v": "…Âm thanh."
+    },
+    {
+      "ai": "R",
+      "t": "音、ですか。",
+      "doc": "おと、ですか。",
+      "v": "Âm thanh ạ?"
+    },
+    {
+      "ai": "S",
+      "t": "開店前に、豆を挽く音。やかんが鳴って、それから、一人目のお客さんが戸を開ける音。四十年、毎日聞いてきたのに、録っておこうなどとは、考えたこともなかった。",
+      "doc": "かいてんまえに、まめをひくおと。やかんがなって、それから、ひとりめのおきゃくさんがとをあけるおと。よんじゅうねん、まいにちきいてきたのに、とっておこうなどとは、かんがえたこともなかった。",
+      "v": "Tiếng xay cà phê trước giờ mở cửa. Tiếng ấm nước reo, rồi tiếng người khách đầu tiên mở cửa. Bốn mươi năm ngày nào cũng nghe, vậy mà tôi chưa từng nghĩ tới chuyện thu lại."
+    },
+    {
+      "ai": "R",
+      "t": "それなら、お客様の顔を一人も映さずに撮れます。開店前の三十分だけ、手元と、音だけを。",
+      "doc": "それなら、おきゃくさまのかおをひとりもうつさずにとれます。かいてんまえのさんじゅっぷんだけ、てもとと、おとだけを。",
+      "v": "Vậy thì cháu quay được mà không để lộ mặt một vị khách nào. Chỉ ba mươi phút trước giờ mở cửa, chỉ đôi tay và âm thanh thôi ạ."
+    },
+    {
+      "ai": "S",
+      "t": "店の名前は。",
+      "doc": "みせのなまえは。",
+      "v": "Còn tên quán?"
+    },
+    {
+      "ai": "R",
+      "t": "出しません。場所がわかるものは、看板はもとより、マッチ箱一つ映しません。",
+      "doc": "だしません。ばしょがわかるものは、かんばんはもとより、マッチばこひとつうつしません。",
+      "v": "Cháu không nêu tên. Những gì để lộ địa điểm thì đừng nói tới biển hiệu, một cái hộp diêm cháu cũng không quay.",
+      "np": [
+        {
+          "mau": "〜はもとより",
+          "giai": "…thì khỏi phải nói, ngay cả… cũng (trang trọng của 〜はもちろん).",
+          "vd": "彼は英語はもとより、中国語も話せる。",
+          "vdDoc": "かれはえいごはもとより、ちゅうごくごもはなせる。",
+          "vdV": "Anh ấy tiếng Anh thì khỏi nói, cả tiếng Trung cũng nói được."
+        }
+      ]
+    },
+    {
+      "ai": "S",
+      "t": "それでは、あなたの動画として、成り立たないでしょう。宣伝にもならなければ、人も集まらない。",
+      "doc": "それでは、あなたのどうがとして、なりたたないでしょう。せんでんにもならなければ、ひともあつまらない。",
+      "v": "Thế thì video của cô còn ra gì nữa. Quảng cáo không ra quảng cáo, mà người xem cũng chẳng có."
+    },
+    {
+      "ai": "R",
+      "t": "お店を知ってもらいたいがために、無理を申しました。でも、お話を伺っているうちに、知られずにいる権利もあるのだと気づきました。",
+      "doc": "おみせをしってもらいたいがために、むりをもうしました。でも、おはなしをうかがっているうちに、しられずにいるけんりもあるのだときづきました。",
+      "v": "Chỉ vì muốn mọi người biết tới quán mà cháu đã nài bác. Nhưng nghe bác kể, cháu nhận ra là cũng có quyền được không ai biết tới.",
+      "np": [
+        {
+          "mau": "V-たいがために",
+          "giai": "Chỉ vì muốn… mà (làm, thường là cố làm).",
+          "vd": "彼に会いたいがために、わざわざ遠回りをした。",
+          "vdDoc": "かれにあいたいがために、わざわざとおまわりをした。",
+          "vdV": "Chỉ vì muốn gặp anh ấy mà tôi cố tình đi đường vòng."
+        }
+      ]
+    },
+    {
+      "ai": "S",
+      "t": "権利とは、また大げさな。",
+      "doc": "けんりとは、またおおげさな。",
+      "v": "Gọi là \"quyền\" thì to tát quá."
+    },
+    {
+      "ai": "R",
+      "t": "大げさでしょうか。",
+      "doc": "おおげさでしょうか。",
+      "v": "To tát quá ạ?"
+    },
+    {
+      "ai": "S",
+      "t": "……いいえ。ちょうどいい言葉が、見つからずにいたんです。",
+      "doc": "……いいえ。ちょうどいいことばが、みつからずにいたんです。",
+      "v": "…Không. Bấy lâu nay tôi tìm mãi không ra chữ nào vừa vặn."
+    },
+    {
+      "ai": "S",
+      "t": "条件が二つあります。できたものは、載せる前に、家内に見せてやってください。",
+      "doc": "じょうけんがふたつあります。できたものは、のせるまえに、かないにみせてやってください。",
+      "v": "Tôi có hai điều kiện. Làm xong thì trước khi đăng, cho nhà tôi xem đã."
+    },
+    {
+      "ai": "R",
+      "t": "もちろんです。もう一つは。",
+      "doc": "もちろんです。もうひとつは。",
+      "v": "Dạ, tất nhiên ạ. Còn điều thứ hai?"
+    },
+    {
+      "ai": "S",
+      "t": "明日の朝、六時半に来ること。一分でも遅れたら、それまでです。やかんは待ってくれませんから。",
+      "doc": "あしたのあさ、ろくじはんにくること。いっぷんでもおくれたら、それまでです。やかんはまってくれませんから。",
+      "v": "Sáng mai, sáu rưỡi có mặt. Trễ một phút là thôi luôn. Ấm nước nó không đợi ai đâu.",
+      "np": [
+        {
+          "mau": "〜たら、それまでだ",
+          "giai": "Nếu… thì coi như hết, chấm dứt.",
+          "vd": "どんなにいい道具でも、使わなかったらそれまでだ。",
+          "vdDoc": "どんなにいいどうぐでも、つかわなかったらそれまでだ。",
+          "vdV": "Đồ nghề tốt mấy mà không dùng thì cũng bằng không."
+        }
+      ]
+    },
+    {
+      "ai": "R",
+      "t": "必ず伺います。……マスター、それは、引き受けてくださったということですよね。",
+      "doc": "かならずうかがいます。……マスター、それは、ひきうけてくださったということですよね。",
+      "v": "Cháu nhất định sẽ tới. …Bác ơi, thế tức là bác nhận lời rồi phải không ạ?",
+      "khac": [
+        {
+          "kieu": "trang trọng",
+          "t": "お引き受けいただけたものと理解してよろしいでしょうか。",
+          "doc": "おひきうけいただけたものとりかいしてよろしいでしょうか。",
+          "v": "Tôi hiểu là quý vị đã nhận lời, có đúng không ạ?",
+          "ghiChu": "email, công việc"
+        }
+      ]
+    },
+    {
+      "ai": "S",
+      "t": "八年も日本にいらして、まだそこを確かめますか。",
+      "doc": "はちねんもにほんにいらして、まだそこをたしかめますか。",
+      "v": "Ở Nhật tận tám năm mà cô vẫn còn phải hỏi lại chỗ đó à?"
+    },
+    {
+      "ai": "R",
+      "t": "確かめて損をしたことは、一度もありませんので。",
+      "doc": "たしかめてそんをしたことは、いちどもありませんので。",
+      "v": "Dạ, hỏi lại cho chắc thì cháu chưa bao giờ thiệt cả."
+    },
+    {
+      "ai": "S",
+      "t": "それは、結構な心がけです。",
+      "doc": "それは、けっこうなこころがけです。",
+      "v": "Nghĩ được vậy là tốt."
+    }
+  ],
+  "tuVung": [
+    {
+      "chu": "閑古鳥が鳴いて",
+      "doc": "かんこどりがないて",
+      "nghia": "(quán) vắng tanh (閑古鳥が鳴く)",
+      "vd": "平日の昼は閑古鳥が鳴いている。"
+    },
+    {
+      "chu": "引き下がれる",
+      "doc": "ひきさがれる",
+      "nghia": "rút lui được (引き下がる)",
+      "vd": "ここで引き下がるわけにはいかない。"
+    },
+    {
+      "chu": "一本取られました",
+      "doc": "いっぽんとられました",
+      "nghia": "bị đối phương cho một vố, chịu thua (一本取られる)",
+      "vd": "その答えには一本取られた。"
+    },
+    {
+      "chu": "率直に",
+      "doc": "そっちょくに",
+      "nghia": "thẳng thắn",
+      "vd": "率直に言って、賛成できない。"
+    },
+    {
+      "chu": "罰が当たります",
+      "doc": "ばちがあたります",
+      "nghia": "bị trời phạt (罰が当たる)",
+      "vd": "食べ物を粗末にすると罰が当たる。"
+    },
+    {
+      "chu": "常連",
+      "doc": "じょうれん",
+      "nghia": "khách quen",
+      "vd": "彼はこの店の常連だ。"
+    },
+    {
+      "chu": "目を留めて",
+      "doc": "めをとめて",
+      "nghia": "để mắt tới, chú ý (目を留める)",
+      "vd": "一枚の絵に目を留めた。"
+    },
+    {
+      "chu": "家内",
+      "doc": "かない",
+      "nghia": "nhà tôi, vợ tôi (cách nói của người lớn tuổi)",
+      "vd": "家内と相談してみます。"
+    },
+    {
+      "chu": "達者",
+      "doc": "たっしゃ",
+      "nghia": "khoẻ khoắn, giỏi giang",
+      "vd": "祖母は九十歳だが、口は達者だ。"
+    },
+    {
+      "chu": "挽く",
+      "doc": "ひく",
+      "nghia": "xay (cà phê, bột)",
+      "vd": "毎朝、豆を挽いている。"
+    },
+    {
+      "chu": "手元",
+      "doc": "てもと",
+      "nghia": "chỗ tay làm; ngay bên tay",
+      "vd": "料理をする手元を撮る。"
+    },
+    {
+      "chu": "成り立たない",
+      "doc": "なりたたない",
+      "nghia": "không thành, không trụ được (成り立つ)",
+      "vd": "この値段では商売が成り立たない。"
+    },
+    {
+      "chu": "宣伝",
+      "doc": "せんでん",
+      "nghia": "quảng cáo, tuyên truyền",
+      "vd": "店の宣伝に動画を使う。"
+    },
+    {
+      "chu": "大げさな",
+      "doc": "おおげさな",
+      "nghia": "phóng đại, to tát",
+      "vd": "大げさな言い方をしないで。"
+    },
+    {
+      "chu": "心がけ",
+      "doc": "こころがけ",
+      "nghia": "ý thức, sự giữ mình",
+      "vd": "日ごろの心がけが大事だ。"
+    }
+  ],
+  "yNghia": "Có những nơi sống được chính vì ít người biết tới. Người cầm máy quay không chỉ xin phép về mặt luật, mà còn phải hỏi: ai đang trú ở đây, và ống kính của mình lấy đi của họ điều gì. Một lời từ chối được lắng nghe tới cùng có thể mở ra một cách làm hay hơn ý định ban đầu.",
+  "meo": [
+    "Từ chối kiểu Nhật thường không có chữ \"không\": 「それは、それは」「熱心ですねえ」 nghe như khen, nhưng không nói gì tới lời mình xin thì là từ chối.",
+    "Bỏ lửng cuối câu để lịch sự: 〜いただけないかと。 / 奥様は、今は。 / ありがたいお話では。",
+    "罰: đọc ばち khi là trời phạt, ばつ khi là hình phạt.",
+    "映す (hiện lên hình), 写す (chụp, chép), 撮る (quay, chụp), 録る (thu âm): bốn chữ dễ lẫn khi nói về làm video."
+  ],
+  "cauHoi": [
+    {
+      "hoi": "Vì sao Linh hiểu câu 「熱心ですねえ」 là lời từ chối?",
+      "chon": [
+        "Ông khen bâng quơ, lảng không đáp vào lời cô xin",
+        "Ông nói bằng giọng bực bội và quay lưng đi",
+        "Câu đó trong từ điển có nghĩa là từ chối",
+        "Ông vừa treo biển cấm quay phim"
+      ],
+      "dung": 0,
+      "giai": "Ông khen mà không trả lời điều cô xin; cô đã mất năm năm để nghe ra điều đó."
+    },
+    {
+      "hoi": "Ông chủ buồn vì điều gì sau khi quán lên tạp chí?",
+      "chon": [
+        "Khách mới chê cà phê đắt và khó uống",
+        "Tạp chí viết sai về lịch sử của quán",
+        "Vợ ông phải làm quá sức nên đau đầu gối",
+        "Khách quen mất đi chỗ yên tĩnh của họ"
+      ],
+      "dung": 3,
+      "giai": "常連さんが、一人、また一人と来なくなった."
+    },
+    {
+      "hoi": "Điều ông muốn giữ lại nhất là gì?",
+      "chon": [
+        "Những chiếc tách vợ ông chọn từng cái",
+        "Âm thanh của quán mỗi sáng",
+        "Chiếc đồng hồ cổ treo trên tường",
+        "Tên quán và tấm biển hiệu bốn mươi năm tuổi"
+      ],
+      "dung": 1,
+      "giai": "音ですね: tiếng xay cà phê, ấm nước, cánh cửa."
+    },
+    {
+      "hoi": "「ちょうどいい言葉が、見つからずにいたんです」 cho thấy ông nghĩ gì về lời Linh?",
+      "chon": [
+        "Ông thấy cô dùng sai từ và muốn sửa cho đúng",
+        "Ông chưa tìm được lời để từ chối cô lần nữa",
+        "Cô đã gọi đúng tên điều ông vẫn nghĩ",
+        "Ông tiếc vì không giỏi ăn nói như cô"
+      ],
+      "dung": 2,
+      "giai": "Lúc đầu ông chê \"to tát\", nhưng rồi nhận ra \"quyền được không ai biết tới\" đúng là điều ông vẫn nghĩ."
+    },
+    {
+      "hoi": "Cuối bài, vì sao Linh vẫn hỏi lại cho chắc?",
+      "chon": [
+        "Vì cô không nghe rõ giờ hẹn sáng hôm sau",
+        "Vì theo cô, hỏi lại chẳng bao giờ thiệt",
+        "Vì cô muốn có bằng chứng ghi âm lời hứa",
+        "Vì cô nghi ông sẽ đổi ý như lần với tạp chí"
+      ],
+      "dung": 1,
+      "giai": "確かめて損をしたことは、一度もありませんので."
+    }
+  ]
+}

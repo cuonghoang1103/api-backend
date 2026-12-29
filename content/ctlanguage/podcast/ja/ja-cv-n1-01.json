@@ -1,0 +1,533 @@
+{
+  "id": "ja-cv-n1-01",
+  "nn": "ja",
+  "danhMuc": "cong-viec",
+  "cap": "N1",
+  "so": 1,
+  "tieuDe": "お引き受けする前に",
+  "tieuDeViet": "Trước khi tôi nhận lời",
+  "moTa": "Trưởng ban Ōkubo muốn giao cho trưởng phòng Kiritani một dự án đang sa lầy, kèm những câu rất đẹp tai. Cô không từ chối, cũng chưa nhận: cô hỏi vì sao người trước phải rút, rồi đặt từng điều kiện. Kính ngữ đàm phán N1: 〜をおいてほかにいない, 〜を余儀なくされる, 〜きらいがある, 〜ては元も子もない, 〜に即して, 〜の一点張り.",
+  "chuDe": "Thương lượng khi được giao việc",
+  "bieuTuong": "signature",
+  "nguoi": [
+    {
+      "ma": "O",
+      "ten": "大久保",
+      "giong": "ja-nam",
+      "vai": "trưởng ban (部長)"
+    },
+    {
+      "ma": "K",
+      "ten": "桐谷",
+      "giong": "ja-nu",
+      "vai": "trưởng phòng (課長)"
+    }
+  ],
+  "loi": [
+    {
+      "ai": "O",
+      "t": "桐谷さん、忙しいところ悪いね。まあ、座って。",
+      "doc": "きりたにさん、いそがしいところわるいね。まあ、すわって。",
+      "v": "Kiritani, đang bận mà gọi cô, xin lỗi nhé. Nào, ngồi đi."
+    },
+    {
+      "ai": "K",
+      "t": "失礼いたします。何か、急ぎの件でしょうか。",
+      "doc": "しつれいいたします。なにか、いそぎのけんでしょうか。",
+      "v": "Tôi xin phép ạ. Có việc gì gấp không, thưa anh?"
+    },
+    {
+      "ai": "O",
+      "t": "急ぎというほどでもないんだが……例の研修システムの件、耳に入っているだろう。",
+      "doc": "いそぎというほどでもないんだが……れいのけんしゅうシステムのけん、みみにはいっているだろう。",
+      "v": "Cũng không hẳn là gấp… Vụ hệ thống đào tạo ấy, chắc cô có nghe rồi.",
+      "np": [
+        {
+          "mau": "〜というほどでもない",
+          "giai": "Không tới mức gọi là…: giảm nhẹ một đánh giá.",
+          "vd": "病気というほどでもないが、少し体がだるい。",
+          "vdDoc": "びょうきというほどでもないが、すこしからだがだるい。",
+          "vdV": "Không tới mức gọi là bệnh, nhưng người hơi uể oải."
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "担当の方が代わられるという話でしたら、噂程度には。",
+      "doc": "たんとうのかたがかわられるというはなしでしたら、うわさていどには。",
+      "v": "Nếu là chuyện đổi người phụ trách thì tôi cũng nghe phong thanh ạ."
+    },
+    {
+      "ai": "O",
+      "t": "噂というものは、早いね。そこで、だ。後任は、桐谷さんをおいてほかにいないというのが、上の一致した意見でね。",
+      "doc": "うわさというものは、はやいね。そこで、だ。こうにんは、きりたにさんをおいてほかにいないというのが、うえのいっちしたいけんでね。",
+      "v": "Tin đồn đi nhanh thật. Chuyện là thế này. Người kế nhiệm thì ngoài cô Kiritani ra không còn ai khác, cấp trên đều nhất trí như vậy.",
+      "np": [
+        {
+          "mau": "〜をおいてほかに(い)ない",
+          "giai": "Ngoài… ra không còn ai, không còn gì khác (đánh giá rất cao).",
+          "vd": "この役ができるのは、彼女をおいてほかにいない。",
+          "vdDoc": "このやくができるのは、かのじょをおいてほかにいない。",
+          "vdV": "Đóng được vai này thì ngoài cô ấy ra không còn ai."
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "身に余るお話です。……ただ、お返事をする前に、いくつか伺ってもよろしいでしょうか。",
+      "doc": "みにあまるおはなしです。……ただ、おへんじをするまえに、いくつかうかがってもよろしいでしょうか。",
+      "v": "Lời đề nghị vượt quá sức tôi. …Có điều, trước khi trả lời, tôi xin hỏi vài điều được không ạ?",
+      "khac": [
+        {
+          "kieu": "mềm mỏng",
+          "t": "大変ありがたいお話ですが、少し確認させていただいてもよろしいでしょうか。",
+          "doc": "たいへんありがたいおはなしですが、すこしかくにんさせていただいてもよろしいでしょうか。",
+          "v": "Tôi rất cảm kích, nhưng cho phép tôi xác nhận một vài điểm được không ạ?"
+        }
+      ]
+    },
+    {
+      "ai": "O",
+      "t": "もちろん。前向きに考えてくれているなら、何でも聞いてほしい。",
+      "doc": "もちろん。まえむきにかんがえてくれているなら、なんでもきいてほしい。",
+      "v": "Tất nhiên. Nếu cô đang cân nhắc theo hướng tích cực thì cứ hỏi bất cứ điều gì."
+    },
+    {
+      "ai": "K",
+      "t": "ありがとうございます。まず、今の担当の方は、なぜ外れることになったのでしょう。",
+      "doc": "ありがとうございます。まず、いまのたんとうのかたは、なぜはずれることになったのでしょう。",
+      "v": "Cảm ơn anh. Trước hết, vì sao người đang phụ trách lại phải rút ạ?"
+    },
+    {
+      "ai": "O",
+      "t": "まあ、いろいろと事情があってね。",
+      "doc": "まあ、いろいろとじじょうがあってね。",
+      "v": "À, cũng có nhiều lý do."
+    },
+    {
+      "ai": "K",
+      "t": "差し支えのない範囲で結構です。同じことを繰り返さないためにも、伺っておきたいのです。",
+      "doc": "さしつかえのないはんいでけっこうです。おなじことをくりかえさないためにも、うかがっておきたいのです。",
+      "v": "Anh nói trong phạm vi tiện nói cũng được ạ. Tôi muốn biết trước, cũng là để không lặp lại chuyện cũ."
+    },
+    {
+      "ai": "O",
+      "t": "……率直に言おう。半年で、三回、計画の見直しを余儀なくされた。そのたびに、現場と上層部の板挟みになってね。",
+      "doc": "……そっちょくにいおう。はんとしで、さんかい、けいかくのみなおしをよぎなくされた。そのたびに、げんばとじょうそうぶのいたばさみになってね。",
+      "v": "…Tôi nói thẳng vậy. Trong nửa năm, ba lần buộc phải làm lại kế hoạch. Lần nào cậu ấy cũng kẹt giữa những người trực tiếp làm và ban lãnh đạo.",
+      "np": [
+        {
+          "mau": "N + を余儀なくされる",
+          "giai": "Buộc phải… vì hoàn cảnh, không có lựa chọn khác.",
+          "vd": "大雪で、試合は中止を余儀なくされた。",
+          "vdDoc": "おおゆきで、しあいはちゅうしをよぎなくされた。",
+          "vdV": "Vì tuyết lớn, trận đấu buộc phải huỷ."
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "見直しの原因は、どちらにあったのでしょうか。",
+      "doc": "みなおしのげんいんは、どちらにあったのでしょうか。",
+      "v": "Nguyên nhân phải làm lại nằm ở bên nào ạ?"
+    },
+    {
+      "ai": "O",
+      "t": "強いて言えば、上だな。使う人の声を聞かずに、機能ばかり増やしてきたきらいがある。",
+      "doc": "しいていえば、うえだな。つかうひとのこえをきかずに、きのうばかりふやしてきたきらいがある。",
+      "v": "Nếu buộc phải nói thì là ở trên. Có cái tật không nghe người dùng mà cứ thêm hết tính năng này tới tính năng khác.",
+      "np": [
+        {
+          "mau": "〜きらいがある",
+          "giai": "Có khuynh hướng (xấu)…: phê bình ý nhị.",
+          "vd": "彼は物事を悪く考えるきらいがある。",
+          "vdDoc": "かれはものごとをわるくかんがえるきらいがある。",
+          "vdV": "Anh ấy có tật hay nghĩ mọi chuyện theo hướng xấu."
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "だとすれば、担当者が誰であれ、結果は同じだったのではないでしょうか。",
+      "doc": "だとすれば、たんとうしゃがだれであれ、けっかはおなじだったのではないでしょうか。",
+      "v": "Nếu vậy thì dù ai phụ trách, kết quả chẳng phải cũng thế sao ạ?",
+      "np": [
+        {
+          "mau": "疑問詞 + であれ",
+          "giai": "Dù là (ai, gì, thế nào) đi nữa.",
+          "vd": "理由が何であれ、暴力は許されない。",
+          "vdDoc": "りゆうがなんであれ、ぼうりょくはゆるされない。",
+          "vdV": "Dù lý do là gì, bạo lực cũng không được chấp nhận."
+        }
+      ]
+    },
+    {
+      "ai": "O",
+      "t": "手厳しいね。",
+      "doc": "てきびしいね。",
+      "v": "Cô nói gắt thật."
+    },
+    {
+      "ai": "K",
+      "t": "失礼いたしました。ただ、担当者を代えただけで片づく問題であれば、私が呼ばれることもなかったはずです。",
+      "doc": "しつれいいたしました。ただ、たんとうしゃをかえただけでかたづくもんだいであれば、わたしがよばれることもなかったはずです。",
+      "v": "Tôi xin lỗi. Nhưng nếu chỉ đổi người phụ trách là xong thì hẳn cũng không cần gọi tới tôi."
+    },
+    {
+      "ai": "O",
+      "t": "……返す言葉もないよ。それで、桐谷さんなら、どうする。",
+      "doc": "……かえすことばもないよ。それで、きりたにさんなら、どうする。",
+      "v": "…Tôi không cãi vào đâu được. Vậy nếu là cô Kiritani thì cô làm thế nào?"
+    },
+    {
+      "ai": "K",
+      "t": "お引き受けするとしたら、という前提で申し上げます。お願いしたいことが三つございます。",
+      "doc": "おひきうけするとしたら、というぜんていでもうしあげます。おねがいしたいことがみっつございます。",
+      "v": "Tôi xin nói với giả định là nếu tôi nhận. Tôi có ba điều muốn đề nghị."
+    },
+    {
+      "ai": "O",
+      "t": "聞こう。",
+      "doc": "きこう。",
+      "v": "Tôi nghe đây."
+    },
+    {
+      "ai": "K",
+      "t": "一つ目は、期限です。四月の公開は、見送っていただきたいと存じます。",
+      "doc": "ひとつめは、きげんです。しがつのこうかいは、みおくっていただきたいとぞんじます。",
+      "v": "Thứ nhất là thời hạn. Tôi mong anh cho hoãn việc ra mắt vào tháng Tư."
+    },
+    {
+      "ai": "O",
+      "t": "それは難しい。四月という日付は、もう社外にも出ている。",
+      "doc": "それはむずかしい。しがつというひづけは、もうしゃがいにもでている。",
+      "v": "Khó đấy. Mốc tháng Tư đã công bố ra cả bên ngoài rồi."
+    },
+    {
+      "ai": "K",
+      "t": "承知しております。ですから、四月には、新入社員向けの部分に限って公開します。全体を急いで質を落としては、元も子もありません。",
+      "doc": "しょうちしております。ですから、しがつには、しんにゅうしゃいんむけのぶぶんにかぎってこうかいします。ぜんたいをいそいでしつをおとしては、もともこもありません。",
+      "v": "Tôi biết ạ. Vì vậy, tháng Tư ta chỉ ra mắt phần dành cho nhân viên mới. Vội vàng làm hết mà chất lượng tụt thì coi như mất cả chì lẫn chài.",
+      "np": [
+        {
+          "mau": "〜ては元も子もない",
+          "giai": "Nếu… thì mất cả vốn lẫn lãi, công cốc.",
+          "vd": "無理をして体を壊しては元も子もない。",
+          "vdDoc": "むりをしてからだをこわしてはもともこもない。",
+          "vdV": "Cố quá mà hỏng sức khoẻ thì công cốc."
+        }
+      ]
+    },
+    {
+      "ai": "O",
+      "t": "なるほど。約束した日付は守りつつ、中身を絞るわけか。",
+      "doc": "なるほど。やくそくしたひづけはまもりつつ、なかみをしぼるわけか。",
+      "v": "Ra vậy. Vẫn giữ ngày đã hứa, nhưng thu gọn nội dung lại."
+    },
+    {
+      "ai": "K",
+      "t": "二つ目は、仕様を決める場に、実際に使う社員を二人入れること。現場の実情に即して判断したいのです。",
+      "doc": "ふたつめは、しようをきめるばに、じっさいにつかうしゃいんをふたりいれること。げんばのじつじょうにそくしてはんだんしたいのです。",
+      "v": "Thứ hai là cho hai nhân viên thật sự dùng hệ thống vào buổi chốt yêu cầu. Tôi muốn quyết định bám sát tình hình thực tế.",
+      "np": [
+        {
+          "mau": "〜に即して",
+          "giai": "Bám sát, đúng theo (thực tế, quy định, kinh nghiệm).",
+          "vd": "事実に即して説明してください。",
+          "vdDoc": "じじつにそくしてせつめいしてください。",
+          "vdV": "Hãy giải thích bám sát sự thật."
+        }
+      ]
+    },
+    {
+      "ai": "O",
+      "t": "それは構わない。むしろ、今までいなかったのがおかしいくらいだ。",
+      "doc": "それはかまわない。むしろ、いままでいなかったのがおかしいくらいだ。",
+      "v": "Việc đó thì được. Đúng ra, xưa nay không có họ mới là lạ."
+    },
+    {
+      "ai": "K",
+      "t": "三つ目が、一番申し上げにくいのですが。",
+      "doc": "みっつめが、いちばんもうしあげにくいのですが。",
+      "v": "Điều thứ ba là khó nói nhất ạ."
+    },
+    {
+      "ai": "O",
+      "t": "ここまで来たら、遠慮はいらないよ。",
+      "doc": "ここまできたら、えんりょはいらないよ。",
+      "v": "Đã tới nước này thì khỏi giữ ý."
+    },
+    {
+      "ai": "K",
+      "t": "途中で仕様を増やしたいというご要望が出た場合、必ず部長を通していただきたいのです。そして、その際は、代わりに何を削るかも、併せて決めていただきたい。",
+      "doc": "とちゅうでしようをふやしたいというごようぼうがでたばあい、かならずぶちょうをとおしていただきたいのです。そして、そのさいは、かわりになにをけずるかも、あわせてきめていただきたい。",
+      "v": "Nếu giữa chừng có ai muốn thêm yêu cầu, tôi mong nhất định phải qua anh. Và khi đó, mong anh quyết luôn là bỏ bớt cái gì để đổi lại."
+    },
+    {
+      "ai": "O",
+      "t": "つまり、私に盾になれ、と。",
+      "doc": "つまり、わたしにたてになれ、と。",
+      "v": "Tức là cô bảo tôi làm tấm khiên."
+    },
+    {
+      "ai": "K",
+      "t": "盾とは申しません。門でいていただければ、十分です。",
+      "doc": "たてとはもうしません。もんでいていただければ、じゅうぶんです。",
+      "v": "Tôi không dám nói là khiên. Anh làm cánh cổng cho là đủ rồi ạ."
+    },
+    {
+      "ai": "O",
+      "t": "門か。……うまいことを言うね。しかし、私が断りきれなかったら、どうする。",
+      "doc": "もんか。……うまいことをいうね。しかし、わたしがことわりきれなかったら、どうする。",
+      "v": "Cánh cổng à. …Cô khéo nói thật. Nhưng nếu tôi không từ chối nổi thì sao?"
+    },
+    {
+      "ai": "K",
+      "t": "そのときは、断りきれなかったという事実を、日付とともに記録に残します。どなたかを責めるためではなく、次に同じ場に立つ人のために。",
+      "doc": "そのときは、ことわりきれなかったというじじつを、ひづけとともにきろくにのこします。どなたかをせめるためではなく、つぎにおなじばにたつひとのために。",
+      "v": "Khi đó, tôi sẽ ghi lại việc đã không từ chối được, kèm ngày tháng. Không phải để trách ai, mà để cho người sau đứng vào chỗ này."
+    },
+    {
+      "ai": "O",
+      "t": "前の担当にも、それをしてやるべきだったな。",
+      "doc": "まえのたんとうにも、それをしてやるべきだったな。",
+      "v": "Đáng lẽ tôi cũng nên làm thế cho người trước."
+    },
+    {
+      "ai": "K",
+      "t": "……部長、彼は今、どうされていますか。",
+      "doc": "……ぶちょう、かれはいま、どうされていますか。",
+      "v": "…Thưa anh, giờ cậu ấy thế nào rồi ạ?"
+    },
+    {
+      "ai": "O",
+      "t": "来週から、休みに入る。本人は大丈夫の一点張りだったが、大丈夫なはずがなかったんだ。",
+      "doc": "らいしゅうから、やすみにはいる。ほんにんはだいじょうぶのいってんばりだったが、だいじょうぶなはずがなかったんだ。",
+      "v": "Tuần sau cậu ấy bắt đầu nghỉ. Bản thân cậu ấy thì một mực bảo không sao, nhưng làm sao mà không sao được.",
+      "np": [
+        {
+          "mau": "N + の一点張り",
+          "giai": "Khăng khăng một câu, một kiểu duy nhất.",
+          "vd": "何を聞いても、知らないの一点張りだった。",
+          "vdDoc": "なにをきいても、しらないのいってんばりだった。",
+          "vdV": "Hỏi gì cũng chỉ một mực nói không biết."
+        }
+      ]
+    },
+    {
+      "ai": "K",
+      "t": "では、もう一つだけ、付け加えさせてください。彼が戻ってきたとき、失敗した人として扱わないこと。計画に無理があったのであって、彼に力がなかったのではありませんから。",
+      "doc": "では、もうひとつだけ、つけくわえさせてください。かれがもどってきたとき、しっぱいしたひととしてあつかわないこと。けいかくにむりがあったのであって、かれにちからがなかったのではありませんから。",
+      "v": "Vậy cho tôi thêm một điều nữa thôi. Khi cậu ấy quay lại, xin đừng coi cậu ấy là người thất bại. Vì kế hoạch quá sức, chứ không phải cậu ấy kém.",
+      "np": [
+        {
+          "mau": "AのであってBのではない",
+          "giai": "Là A chứ không phải B: khẳng định lại bản chất.",
+          "vd": "怒っているのであって、悲しいのではない。",
+          "vdDoc": "おこっているのであって、かなしいのではない。",
+          "vdV": "Tôi đang giận chứ không phải buồn."
+        }
+      ]
+    },
+    {
+      "ai": "O",
+      "t": "条件は三つじゃなかったのか。",
+      "doc": "じょうけんはみっつじゃなかったのか。",
+      "v": "Chẳng phải có ba điều kiện thôi sao?"
+    },
+    {
+      "ai": "K",
+      "t": "四つ目は、条件ではなく、お願いです。",
+      "doc": "よっつめは、じょうけんではなく、おねがいです。",
+      "v": "Điều thứ tư không phải điều kiện, mà là lời nhờ ạ."
+    },
+    {
+      "ai": "O",
+      "t": "……わかった。全部、文書にして、明日持ってきなさい。上には、私から話を通しておく。",
+      "doc": "……わかった。ぜんぶ、ぶんしょにして、あしたもってきなさい。うえには、わたしからはなしをとおしておく。",
+      "v": "…Tôi hiểu rồi. Viết tất cả thành văn bản, mai mang tới đây. Phía trên để tôi nói trước."
+    },
+    {
+      "ai": "K",
+      "t": "ありがとうございます。その文書に判をいただけましたら、正式にお引き受けいたします。",
+      "doc": "ありがとうございます。そのぶんしょにはんをいただけましたら、せいしきにおひきうけいたします。",
+      "v": "Cảm ơn anh. Khi văn bản đó có dấu của anh, tôi sẽ chính thức nhận việc.",
+      "khac": [
+        {
+          "kieu": "chuyên nghiệp",
+          "t": "条件が書面で確認でき次第、正式にお返事いたします。",
+          "doc": "じょうけんがしょめんでかくにんできしだい、せいしきにおへんじいたします。",
+          "v": "Ngay khi xác nhận được các điều kiện bằng văn bản, tôi sẽ trả lời chính thức."
+        }
+      ]
+    },
+    {
+      "ai": "O",
+      "t": "まだ引き受けたことにはなっていなかったのか。",
+      "doc": "まだひきうけたことにはなっていなかったのか。",
+      "v": "Hoá ra vẫn chưa tính là cô nhận à?"
+    },
+    {
+      "ai": "K",
+      "t": "前向きに検討させていただいている、という段階でございます。",
+      "doc": "まえむきにけんとうさせていただいている、というだんかいでございます。",
+      "v": "Dạ, mới ở giai đoạn cân nhắc theo hướng tích cực thôi ạ."
+    }
+  ],
+  "tuVung": [
+    {
+      "chu": "例の",
+      "doc": "れいの",
+      "nghia": "vụ ấy, cái mà cả hai cùng biết",
+      "vd": "例の件、どうなりましたか。"
+    },
+    {
+      "chu": "後任",
+      "doc": "こうにん",
+      "nghia": "người kế nhiệm",
+      "vd": "後任がまだ決まらない。"
+    },
+    {
+      "chu": "身に余る",
+      "doc": "みにあまる",
+      "nghia": "quá sức, quá phần mình (nói khiêm nhường)",
+      "vd": "身に余る光栄です。"
+    },
+    {
+      "chu": "前向きに",
+      "doc": "まえむきに",
+      "nghia": "theo hướng tích cực (nhiều khi là lời hứa mơ hồ)",
+      "vd": "前向きに検討します。"
+    },
+    {
+      "chu": "差し支えのない",
+      "doc": "さしつかえのない",
+      "nghia": "không gì bất tiện",
+      "vd": "差し支えのない範囲で教えてください。"
+    },
+    {
+      "chu": "見直し",
+      "doc": "みなおし",
+      "nghia": "sự xem lại, làm lại",
+      "vd": "予算の見直しが必要だ。"
+    },
+    {
+      "chu": "上層部",
+      "doc": "じょうそうぶ",
+      "nghia": "ban lãnh đạo, cấp cao",
+      "vd": "上層部の判断を待つ。"
+    },
+    {
+      "chu": "板挟み",
+      "doc": "いたばさみ",
+      "nghia": "bị kẹt giữa hai bên",
+      "vd": "親と妻の板挟みになる。"
+    },
+    {
+      "chu": "強いて言えば",
+      "doc": "しいていえば",
+      "nghia": "nếu buộc phải nói",
+      "vd": "強いて言えば、少し甘すぎる。"
+    },
+    {
+      "chu": "手厳しい",
+      "doc": "てきびしい",
+      "nghia": "gay gắt, không nương lời",
+      "vd": "手厳しい批判を受けた。"
+    },
+    {
+      "chu": "見送って",
+      "doc": "みおくって",
+      "nghia": "hoãn, bỏ qua lần này (見送る)",
+      "vd": "今回は発売を見送った。"
+    },
+    {
+      "chu": "仕様",
+      "doc": "しよう",
+      "nghia": "yêu cầu kỹ thuật, đặc tả",
+      "vd": "仕様が途中で変わった。"
+    },
+    {
+      "chu": "盾",
+      "doc": "たて",
+      "nghia": "tấm khiên",
+      "vd": "規則を盾に取る。"
+    },
+    {
+      "chu": "判",
+      "doc": "はん",
+      "nghia": "con dấu",
+      "vd": "書類に判を押す。"
+    },
+    {
+      "chu": "段階",
+      "doc": "だんかい",
+      "nghia": "giai đoạn",
+      "vd": "まだ準備の段階だ。"
+    }
+  ],
+  "yNghia": "Được khen là \"ngoài cô ra không còn ai\" chưa phải lý do để nhận việc. Hỏi vì sao người trước không làm nổi, đòi điều kiện sửa cái gốc, và ghi mọi thứ ra giấy: đó là trách nhiệm chứ không phải khó tính. Người nhận việc khó mà vẫn nhớ bảo vệ người đi trước mới là người đáng giao.",
+  "meo": [
+    "Ở công sở Nhật, 「前向きに検討します」 không phải là \"đồng ý\". Kiritani dùng đúng câu mơ hồ ấy để trả lại cho sếp.",
+    "Hỏi chuyện tế nhị: 「差し支えのない範囲で結構です」, mở đường cho người kia chọn nói tới đâu.",
+    "「見送る」 trong công việc nghĩa là hoãn hoặc bỏ qua lần này; nghĩa gốc là tiễn ai đó.",
+    "Đặt điều kiện bằng thể nhờ: 〜ていただきたいと存じます, 〜ていただければ十分です."
+  ],
+  "cauHoi": [
+    {
+      "hoi": "Khi sếp nói 「いろいろと事情があってね」, Kiritani phản ứng thế nào?",
+      "chon": [
+        "Bỏ qua, vì hiểu rằng không nên hỏi thêm",
+        "Đoán ra lý do rồi nói thẳng trước mặt sếp",
+        "Cho sếp đường lui nhưng vẫn giữ câu hỏi",
+        "Bày tỏ thất vọng và xin về chỗ ngồi"
+      ],
+      "dung": 2,
+      "giai": "Cô hạ mức đòi hỏi (差し支えのない範囲で) nhưng vẫn giữ câu hỏi, có nêu lý do."
+    },
+    {
+      "hoi": "Theo cô, vì sao chỉ đổi người phụ trách là chưa đủ?",
+      "chon": [
+        "Vì cái gốc là yêu cầu cứ phình ra từ cấp trên",
+        "Vì người phụ trách mới sẽ thiếu kinh nghiệm",
+        "Vì đội trực tiếp làm không chịu hợp tác",
+        "Vì ngân sách đã bị cắt từ nửa năm trước"
+      ],
+      "dung": 0,
+      "giai": "担当者が誰であれ、結果は同じ: gốc là ban lãnh đạo cứ thêm tính năng mà không nghe người dùng."
+    },
+    {
+      "hoi": "Hình ảnh \"cánh cổng\" khác \"tấm khiên\" ở chỗ nào?",
+      "chon": [
+        "Cổng thì đóng lại, không cho yêu cầu nào lọt vào",
+        "Cổng nghe lịch sự hơn nhưng nghĩa y hệt",
+        "Cổng là việc của cô, khiên là việc của sếp",
+        "Cổng chỉ cần kiểm soát lối vào, không phải đỡ đòn thay"
+      ],
+      "dung": 3,
+      "giai": "Khiên là đỡ đòn cho cô; cổng là nơi mọi yêu cầu phải đi qua và được cân nhắc."
+    },
+    {
+      "hoi": "Điều thứ tư cô nêu cho thấy cô nghĩ gì về người tiền nhiệm?",
+      "chon": [
+        "Cậu ấy yếu nhưng đáng được thông cảm",
+        "Cậu ấy bị đặt vào việc bất khả, không phải kém",
+        "Cậu ấy nên được giao lại chính dự án này",
+        "Cậu ấy đã giấu tình hình quá lâu nên cũng có lỗi"
+      ],
+      "dung": 1,
+      "giai": "計画に無理があったのであって、彼に力がなかったのではありません."
+    },
+    {
+      "hoi": "Câu cuối của Kiritani hài hước ở điểm nào?",
+      "chon": [
+        "Cô giả vờ quên những gì vừa thoả thuận xong",
+        "Cô chê sếp không hiểu kính ngữ",
+        "Cô trả lại sếp đúng kiểu nói lửng của sếp",
+        "Cô đòi thêm điều kiện thứ năm"
+      ],
+      "dung": 2,
+      "giai": "「前向きに」 là lời sếp dùng lúc đầu và cũng là câu lảng tránh kinh điển của cấp trên."
+    }
+  ]
+}

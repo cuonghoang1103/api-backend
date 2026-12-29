@@ -1,0 +1,499 @@
+{
+  "id": "zh-cs-hsk6-03",
+  "nn": "zh",
+  "danhMuc": "chia-se",
+  "cap": "HSK6",
+  "so": 3,
+  "tieuDe": "讲得太好的老师",
+  "tieuDeViet": "Người thầy giảng quá hay",
+  "moTa": "Lương Chu dạy học qua mạng, lớp nào cũng được khen \"nghe là hiểu ngay\". Rồi một học viên viết: \"Thầy giảng hay quá, tắt máy là em chẳng làm được gì.\" Anh bỏ nửa bài giảng, bắt mình im lặng ba mươi giây. Podcast HSK6: 与其说…不如说…, 以至于, 恨不得, 不见得, 归根到底, 反之, 任凭.",
+  "chuDe": "Dạy học, tự học",
+  "bieuTuong": "person.wave.2.fill",
+  "nguoi": [
+    {
+      "ma": "M",
+      "ten": "Tống Dao",
+      "giong": "zh-nu",
+      "vai": "người dẫn podcast"
+    },
+    {
+      "ma": "L",
+      "ten": "Lương Chu",
+      "giong": "zh-nam",
+      "vai": "người dạy học trực tuyến"
+    }
+  ],
+  "loi": [
+    {
+      "ai": "M",
+      "t": "欢迎收听《慢一点儿》，我是宋瑶。今天请来的嘉宾，是在网上教了六年课的梁舟老师。",
+      "doc": "Huānyíng shōutīng 《Màn yìdiǎnr》, wǒ shì Sòng Yáo. Jīntiān qǐng lái de jiābīn, shì zài wǎng shang jiāo le liù nián kè de Liáng Zhōu lǎoshī.",
+      "v": "Chào mừng các bạn đến với \"Chậm một chút\", tôi là Tống Dao. Khách mời hôm nay là thầy Lương Chu, người dạy học trên mạng đã sáu năm."
+    },
+    {
+      "ai": "L",
+      "t": "大家好。先说明一下，我语速快，宋瑶刚才已经警告过我两次了。",
+      "doc": "Dàjiā hǎo. Xiān shuōmíng yíxià, wǒ yǔsù kuài, Sòng Yáo gāngcái yǐjīng jǐnggào guo wǒ liǎng cì le.",
+      "v": "Chào mọi người. Nói trước là tôi nói nhanh, vừa nãy Tống Dao đã cảnh cáo tôi hai lần rồi."
+    },
+    {
+      "ai": "M",
+      "t": "三次。我听说，您的课以前评分特别高，后来您却自己动手把它“改差”了？",
+      "doc": "Sān cì. Wǒ tīngshuō, nín de kè yǐqián píngfēn tèbié gāo, hòulái nín què zìjǐ dòngshǒu bǎ tā “gǎi chà” le?",
+      "v": "Ba lần. Tôi nghe nói khoá học của anh trước đây được chấm điểm rất cao, vậy mà sau này chính anh lại ra tay \"sửa cho dở đi\"?"
+    },
+    {
+      "ai": "L",
+      "t": "与其说是改差了，不如说是改得没那么好听了。",
+      "doc": "Yǔqí shuō shì gǎi chà le, bùrú shuō shì gǎi de méi nàme hǎotīng le.",
+      "v": "Nói là sửa cho dở đi thì không bằng nói là sửa cho bớt lọt tai.",
+      "np": [
+        {
+          "mau": "与其说 A，不如说 B",
+          "giai": "Nói là A thì không đúng bằng nói là B (chỉnh lại nhận định).",
+          "vd": "与其说他聪明，不如说他努力。",
+          "vdDoc": "Yǔqí shuō tā cōngming, bùrú shuō tā nǔlì.",
+          "vdV": "Nói anh ấy thông minh thì không bằng nói anh ấy chăm."
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "这话怎么讲？",
+      "doc": "Zhè huà zěnme jiǎng?",
+      "v": "Nghĩa là sao ạ?"
+    },
+    {
+      "ai": "L",
+      "t": "以前我备课，恨不得把每个难点都嚼碎了，再喂到学生嘴里。留言里清一色都是“一听就懂”。",
+      "doc": "Yǐqián wǒ bèikè, hènbude bǎ měi ge nándiǎn dōu jiáo suì le, zài wèi dào xuésheng zuǐ li. Liúyán li qīngyísè dōu shì “yì tīng jiù dǒng”.",
+      "v": "Trước đây soạn bài, tôi chỉ muốn nhai nát từng chỗ khó rồi đút tận miệng học viên. Bình luận đồng loạt là \"nghe phát hiểu ngay\".",
+      "np": [
+        {
+          "mau": "恨不得 + V",
+          "giai": "恨不得 = chỉ muốn, hận không thể (mong muốn mãnh liệt, thường khó thành thật).",
+          "vd": "我恨不得马上飞回家。",
+          "vdDoc": "Wǒ hènbude mǎshàng fēi huí jiā.",
+          "vdV": "Tôi chỉ muốn bay ngay về nhà."
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "这不是挺好的吗？",
+      "doc": "Zhè bú shì tǐng hǎo de ma?",
+      "v": "Thế chẳng phải rất tốt sao?"
+    },
+    {
+      "ai": "L",
+      "t": "我也以为挺好。直到有个学生给我留了一句话，我看完以后，一整夜没合眼。",
+      "doc": "Wǒ yě yǐwéi tǐng hǎo. Zhídào yǒu ge xuésheng gěi wǒ liú le yí jù huà, wǒ kàn wán yǐhòu, yì zhěng yè méi hé yǎn.",
+      "v": "Tôi cũng tưởng là tốt. Cho tới khi một học viên để lại cho tôi một câu, đọc xong tôi thức trắng cả đêm."
+    },
+    {
+      "ai": "M",
+      "t": "骂您了？",
+      "doc": "Mà nín le?",
+      "v": "Mắng anh ạ?"
+    },
+    {
+      "ai": "L",
+      "t": "要是骂我倒好了。他说：“老师，您讲得太好了，好到我关了视频，什么都不会做。”",
+      "doc": "Yàoshi mà wǒ dào hǎo le. Tā shuō: “Lǎoshī, nín jiǎng de tài hǎo le, hǎo dào wǒ guān le shìpín, shénme dōu bú huì zuò.”",
+      "v": "Giá mà mắng thì còn đỡ. Cậu ấy viết: \"Thầy giảng hay quá, hay tới mức tắt video là em chẳng làm được gì.\""
+    },
+    {
+      "ai": "M",
+      "t": "……这句话，听着像夸人，仔细一想，挺扎心的。",
+      "doc": "…… Zhè jù huà, tīng zhe xiàng kuā rén, zǐxì yì xiǎng, tǐng zhāxīn de.",
+      "v": "…Câu này nghe như khen, nghĩ kỹ thì đau thật."
+    },
+    {
+      "ai": "L",
+      "t": "可不是。我回头去查数据，才发现视频几乎人人都看完了，练习却只有一成的人交。",
+      "doc": "Kě bú shì. Wǒ huítóu qù chá shùjù, cái fāxiàn shìpín jīhū rénrén dōu kàn wán le, liànxí què zhǐ yǒu yì chéng de rén jiāo.",
+      "v": "Chứ còn gì nữa. Tôi quay lại xem số liệu mới phát hiện video thì gần như ai cũng xem hết, mà bài tập chỉ có một phần mười số người nộp."
+    },
+    {
+      "ai": "M",
+      "t": "也就是说，大家不是学会了，而是看爽了。",
+      "doc": "Yě jiùshì shuō, dàjiā bú shì xuéhuì le, ér shì kàn shuǎng le.",
+      "v": "Tức là mọi người không phải học được, mà là xem cho đã.",
+      "np": [
+        {
+          "mau": "不是 A，而是 B",
+          "giai": "Không phải A, mà là B.",
+          "vd": "我不是不想去，而是没时间。",
+          "vdDoc": "Wǒ bú shì bù xiǎng qù, ér shì méi shíjiān.",
+          "vdV": "Không phải tôi không muốn đi, mà là không có thời gian."
+        }
+      ]
+    },
+    {
+      "ai": "L",
+      "t": "对，“看懂了”和“会做了”，中间隔着一条河。我天天站在岸上替他们游，还嫌他们不会水。",
+      "doc": "Duì, “kàn dǒng le” hé “huì zuò le”, zhōngjiān gé zhe yì tiáo hé. Wǒ tiāntiān zhàn zài àn shang tì tāmen yóu, hái xián tāmen bú huì shuǐ.",
+      "v": "Đúng, \"xem hiểu\" với \"làm được\" cách nhau cả một con sông. Ngày nào tôi cũng bơi thay họ, lại còn chê họ không biết bơi."
+    },
+    {
+      "ai": "M",
+      "t": "那您是怎么改的呢？",
+      "doc": "Nà nín shì zěnme gǎi de ne?",
+      "v": "Vậy anh sửa thế nào?"
+    },
+    {
+      "ai": "L",
+      "t": "第一步，把讲解砍掉一半。第二步，每讲五分钟就停下来出一道题，留三十秒，一句话也不说。",
+      "doc": "Dì yī bù, bǎ jiǎngjiě kǎn diào yí bàn. Dì èr bù, měi jiǎng wǔ fēnzhōng jiù tíng xiàlai chū yí dào tí, liú sānshí miǎo, yí jù huà yě bù shuō.",
+      "v": "Bước một, chém bỏ một nửa phần giảng. Bước hai, cứ giảng năm phút là dừng, ra một câu hỏi, để ba mươi giây, không nói câu nào."
+    },
+    {
+      "ai": "M",
+      "t": "三十秒一声不吭，这对您来说，恐怕比讲课还难吧？",
+      "doc": "Sānshí miǎo yì shēng bù kēng, zhè duì nín lái shuō, kǒngpà bǐ jiǎngkè hái nán ba?",
+      "v": "Ba mươi giây im phăng phắc, với anh chắc còn khó hơn giảng bài nhỉ?"
+    },
+    {
+      "ai": "L",
+      "t": "太难了。头一回录的时候，我数到第八秒就憋不住了，张嘴就把答案说了出来。",
+      "doc": "Tài nán le. Tóu yì huí lù de shíhou, wǒ shǔ dào dì bā miǎo jiù biē bu zhù le, zhāngzuǐ jiù bǎ dá'àn shuō le chūlai.",
+      "v": "Khó kinh khủng. Lần đầu quay, đếm tới giây thứ tám là tôi không nhịn nổi, mở miệng nói luôn đáp án."
+    },
+    {
+      "ai": "M",
+      "t": "哈哈哈，那观众的反应呢？",
+      "doc": "Hāhāhā, nà guānzhòng de fǎnyìng ne?",
+      "v": "Ha ha ha, thế người xem phản ứng ra sao?"
+    },
+    {
+      "ai": "L",
+      "t": "评分一路往下掉。有人说我偷懒，有人说“花钱是来听课的，不是来做题的”，还有人问我是不是网断了。",
+      "doc": "Píngfēn yílù wǎng xià diào. Yǒu rén shuō wǒ tōulǎn, yǒu rén shuō “huā qián shì lái tīngkè de, bú shì lái zuò tí de”, hái yǒu rén wèn wǒ shì bu shì wǎng duàn le.",
+      "v": "Điểm tụt một mạch. Người thì bảo tôi lười, người thì bảo \"bỏ tiền ra để nghe giảng chứ không phải để làm bài\", có người còn hỏi hay là mạng đứt."
+    },
+    {
+      "ai": "M",
+      "t": "您没动摇过？",
+      "doc": "Nín méi dòngyáo guo?",
+      "v": "Anh không lung lay sao?"
+    },
+    {
+      "ai": "L",
+      "t": "怎么没有？收入少了三成，我爱人看着账单，任凭我怎么解释，她就回一句：“那你能不能吃三成的饭？”",
+      "doc": "Zěnme méiyǒu? Shōurù shǎo le sān chéng, wǒ àiren kàn zhe zhàngdān, rènpíng wǒ zěnme jiěshì, tā jiù huí yí jù: “Nà nǐ néng bu néng chī sān chéng de fàn?”",
+      "v": "Sao lại không? Thu nhập giảm ba phần mười, vợ tôi nhìn hoá đơn, mặc cho tôi giải thích thế nào, cô ấy chỉ đáp một câu: \"Thế anh ăn ba phần mười suất cơm được không?\"",
+      "np": [
+        {
+          "mau": "任凭……，(都/也/就)……",
+          "giai": "任凭 = mặc cho, dù thế nào (kết quả vẫn không đổi).",
+          "vd": "任凭我怎么劝，他都不听。",
+          "vdDoc": "Rènpíng wǒ zěnme quàn, tā dōu bù tīng.",
+          "vdV": "Mặc cho tôi khuyên thế nào, anh ấy cũng không nghe."
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "您爱人说话，也挺扎心的。",
+      "doc": "Nín àiren shuōhuà, yě tǐng zhāxīn de.",
+      "v": "Chị nhà nói cũng đau thật."
+    },
+    {
+      "ai": "L",
+      "t": "我们家的传统。不过半年以后，情况慢慢变了，交练习的人从一成涨到了将近一半。",
+      "doc": "Wǒmen jiā de chuántǒng. Búguò bàn nián yǐhòu, qíngkuàng mànmàn biàn le, jiāo liànxí de rén cóng yì chéng zhǎng dào le jiāngjìn yí bàn.",
+      "v": "Truyền thống nhà tôi đấy. Nhưng nửa năm sau, tình hình dần thay đổi, số người nộp bài tập từ một phần mười tăng lên gần một nửa."
+    },
+    {
+      "ai": "M",
+      "t": "等一下，我得替听众挑个刺儿。会不会是不爱做题的人都走了，剩下的本来就爱学？",
+      "doc": "Děng yíxià, wǒ děi tì tīngzhòng tiāo ge cìr. Huì bu huì shì bú ài zuò tí de rén dōu zǒu le, shèng xià de běnlái jiù ài xué?",
+      "v": "Khoan đã, tôi phải bắt bẻ thay thính giả một chút. Biết đâu người không thích làm bài bỏ đi hết rồi, còn lại vốn là người ham học?"
+    },
+    {
+      "ai": "L",
+      "t": "……问得好。说实话，我不敢排除这个可能。所以我不会说，我的办法对谁都管用。",
+      "doc": "…… Wèn de hǎo. Shuō shíhuà, wǒ bù gǎn páichú zhège kěnéng. Suǒyǐ wǒ bú huì shuō, wǒ de bànfǎ duì shéi dōu guǎnyòng.",
+      "v": "…Hỏi hay lắm. Nói thật, tôi không dám loại trừ khả năng đó. Nên tôi sẽ không nói cách của mình hợp với tất cả mọi người."
+    },
+    {
+      "ai": "M",
+      "t": "难得有嘉宾这么爽快地承认。",
+      "doc": "Nándé yǒu jiābīn zhème shuǎngkuai de chéngrèn.",
+      "v": "Hiếm có khách mời nào thừa nhận sảng khoái thế này."
+    },
+    {
+      "ai": "L",
+      "t": "可有一件事，我是确定的。当初留言的那个学生，去年自己也开了一门课，教人修自行车。",
+      "doc": "Kě yǒu yí jiàn shì, wǒ shì quèdìng de. Dāngchū liúyán de nàge xuésheng, qùnián zìjǐ yě kāi le yì mén kè, jiāo rén xiū zìxíngchē.",
+      "v": "Nhưng có một điều tôi chắc chắn. Cậu học viên để lại lời nhắn ngày ấy, năm ngoái cũng tự mở một khoá, dạy người ta sửa xe đạp."
+    },
+    {
+      "ai": "M",
+      "t": "您去听了吗？",
+      "doc": "Nín qù tīng le ma?",
+      "v": "Anh có vào nghe không?"
+    },
+    {
+      "ai": "L",
+      "t": "听了。讲得磕磕巴巴，可是每讲一步，他都停下来说：“轮到您了，我等着。”",
+      "doc": "Tīng le. Jiǎng de kēkebābā, kěshì měi jiǎng yí bù, tā dōu tíng xiàlai shuō: “Lún dào nín le, wǒ děng zhe.”",
+      "v": "Có. Cậu ấy giảng lắp ba lắp bắp, nhưng cứ xong một bước lại dừng và nói: \"Tới lượt anh chị, em đợi.\""
+    },
+    {
+      "ai": "M",
+      "t": "听到这句，您什么感觉？",
+      "doc": "Tīngdào zhè jù, nín shénme gǎnjué?",
+      "v": "Nghe câu ấy, anh cảm thấy thế nào?"
+    },
+    {
+      "ai": "L",
+      "t": "有点儿嫉妒。我练了半年才憋住的那三十秒，他天生就有。",
+      "doc": "Yǒudiǎnr jídù. Wǒ liàn le bàn nián cái biē zhù de nà sānshí miǎo, tā tiānshēng jiù yǒu.",
+      "v": "Hơi ghen tị. Ba mươi giây mà tôi tập nửa năm mới nhịn được, cậu ấy có sẵn từ trong máu."
+    },
+    {
+      "ai": "M",
+      "t": "那么，对正在自学的听众，您有什么建议？",
+      "doc": "Nàme, duì zhèngzài zìxué de tīngzhòng, nín yǒu shénme jiànyì?",
+      "v": "Vậy với những thính giả đang tự học, anh có lời khuyên gì?"
+    },
+    {
+      "ai": "L",
+      "t": "听得舒服，不见得学得扎实。反之，卡住的时候，往往才是真正在学。",
+      "doc": "Tīng de shūfu, bújiàn de xué de zhāshi. Fǎnzhī, qiǎ zhù de shíhou, wǎngwǎng cái shì zhēnzhèng zài xué.",
+      "v": "Nghe thấy dễ chịu chưa chắc đã học chắc. Ngược lại, lúc bị tắc thường mới là lúc đang học thật.",
+      "np": [
+        {
+          "mau": "不见得",
+          "giai": "不见得 = chưa chắc, không hẳn (khẩu ngữ, phủ định nhẹ).",
+          "vd": "下雨了，他不见得会来。",
+          "vdDoc": "Xià yǔ le, tā bújiàn de huì lái.",
+          "vdV": "Mưa rồi, chưa chắc anh ấy đã tới."
+        },
+        {
+          "mau": "……。反之，……",
+          "giai": "反之 = ngược lại, trái lại (nối hai ý đối nhau, văn viết).",
+          "vd": "多练习，进步就快；反之，就慢。",
+          "vdDoc": "Duō liànxí, jìnbù jiù kuài; fǎnzhī, jiù màn.",
+          "vdV": "Luyện nhiều thì tiến bộ nhanh; ngược lại thì chậm."
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "可卡久了，人是会放弃的呀。",
+      "doc": "Kě qiǎ jiǔ le, rén shì huì fàngqì de ya.",
+      "v": "Nhưng tắc lâu quá thì người ta bỏ cuộc mất."
+    },
+    {
+      "ai": "L",
+      "t": "所以要给自己定个期限：卡二十分钟，就去问人。硬撑和偷懒一样，都学不到东西。",
+      "doc": "Suǒyǐ yào gěi zìjǐ dìng ge qīxiàn: qiǎ èrshí fēnzhōng, jiù qù wèn rén. Yìngchēng hé tōulǎn yíyàng, dōu xué bu dào dōngxi.",
+      "v": "Nên phải tự đặt thời hạn: tắc hai mươi phút là đi hỏi. Cố gồng cũng như lười, đều chẳng học được gì.",
+      "khac": [
+        {
+          "kieu": "ngắn gọn",
+          "t": "卡二十分钟，还不会，就问。",
+          "doc": "Qiǎ èrshí fēnzhōng, hái bú huì, jiù wèn.",
+          "v": "Tắc hai mươi phút mà vẫn chưa ra thì hỏi."
+        }
+      ]
+    },
+    {
+      "ai": "M",
+      "t": "归根到底，老师该做什么呢？",
+      "doc": "Guīgēn dàodǐ, lǎoshī gāi zuò shénme ne?",
+      "v": "Rốt cuộc thì người thầy nên làm gì?",
+      "np": [
+        {
+          "mau": "归根到底",
+          "giai": "归根到底 = suy cho cùng, rốt cuộc (rút về điều cốt lõi).",
+          "vd": "归根到底，这是一个信任的问题。",
+          "vdDoc": "Guīgēn dàodǐ, zhè shì yí ge xìnrèn de wèntí.",
+          "vdV": "Suy cho cùng, đây là vấn đề niềm tin."
+        }
+      ]
+    },
+    {
+      "ai": "L",
+      "t": "我现在的答案是：让自己一点儿一点儿变得多余。哪天学生不需要我了，那才算教成了。",
+      "doc": "Wǒ xiànzài de dá'àn shì: ràng zìjǐ yìdiǎnr yìdiǎnr biàn de duōyú. Nǎ tiān xuésheng bù xūyào wǒ le, nà cái suàn jiāo chéng le.",
+      "v": "Câu trả lời hiện giờ của tôi là: làm cho mình dần dần thành thừa. Hôm nào học viên không cần tôi nữa, thế mới gọi là dạy được."
+    },
+    {
+      "ai": "M",
+      "t": "说得真好，我本来想接一句……算了，我也学您，停三十秒。",
+      "doc": "Shuō de zhēn hǎo, wǒ běnlái xiǎng jiē yí jù…… suàn le, wǒ yě xué nín, tíng sānshí miǎo.",
+      "v": "Hay quá, tôi vốn định nói tiếp một câu… thôi, tôi cũng học anh, dừng ba mươi giây."
+    },
+    {
+      "ai": "L",
+      "t": "……八秒了，宋瑶，我又憋不住了。",
+      "doc": "…… Bā miǎo le, Sòng Yáo, wǒ yòu biē bu zhù le.",
+      "v": "…Tám giây rồi, Tống Dao, tôi lại không nhịn được nữa."
+    }
+  ],
+  "tuVung": [
+    {
+      "chu": "嘉宾",
+      "doc": "jiābīn",
+      "nghia": "khách mời",
+      "vd": "今天的嘉宾是一位作家。"
+    },
+    {
+      "chu": "评分",
+      "doc": "píngfēn",
+      "nghia": "điểm đánh giá, chấm điểm",
+      "vd": "这部电影的评分很高。"
+    },
+    {
+      "chu": "备课",
+      "doc": "bèikè",
+      "nghia": "soạn bài, chuẩn bị bài dạy",
+      "vd": "老师每天晚上备课。"
+    },
+    {
+      "chu": "嚼碎",
+      "doc": "jiáo suì",
+      "nghia": "nhai nát",
+      "vd": "把药嚼碎了再吃。"
+    },
+    {
+      "chu": "清一色",
+      "doc": "qīngyísè",
+      "nghia": "đồng loạt một kiểu",
+      "vd": "他们清一色穿着白衬衫。"
+    },
+    {
+      "chu": "扎心",
+      "doc": "zhāxīn",
+      "nghia": "đau lòng, nói trúng chỗ đau (khẩu ngữ)",
+      "vd": "这句话真扎心。"
+    },
+    {
+      "chu": "讲解",
+      "doc": "jiǎngjiě",
+      "nghia": "giảng giải, thuyết minh",
+      "vd": "他的讲解很清楚。"
+    },
+    {
+      "chu": "一声不吭",
+      "doc": "yì shēng bù kēng",
+      "nghia": "im phăng phắc, không nói một lời",
+      "vd": "他坐在那儿一声不吭。"
+    },
+    {
+      "chu": "憋不住",
+      "doc": "biē bu zhù",
+      "nghia": "không nhịn được",
+      "vd": "我憋不住笑了出来。"
+    },
+    {
+      "chu": "偷懒",
+      "doc": "tōulǎn",
+      "nghia": "lười, làm biếng",
+      "vd": "干活儿不要偷懒。"
+    },
+    {
+      "chu": "动摇",
+      "doc": "dòngyáo",
+      "nghia": "lung lay, dao động",
+      "vd": "他的决心从来没有动摇过。"
+    },
+    {
+      "chu": "挑个刺儿",
+      "doc": "tiāo ge cìr",
+      "nghia": "bắt bẻ, bới lỗi (挑刺儿)",
+      "vd": "我来挑个刺儿：这个数字不对。"
+    },
+    {
+      "chu": "管用",
+      "doc": "guǎnyòng",
+      "nghia": "có tác dụng, dùng được",
+      "vd": "这个办法很管用。"
+    },
+    {
+      "chu": "磕磕巴巴",
+      "doc": "kēkebābā",
+      "nghia": "lắp ba lắp bắp",
+      "vd": "他磕磕巴巴地回答了问题。"
+    },
+    {
+      "chu": "嫉妒",
+      "doc": "jídù",
+      "nghia": "ghen tị",
+      "vd": "她有点儿嫉妒姐姐。"
+    },
+    {
+      "chu": "硬撑",
+      "doc": "yìngchēng",
+      "nghia": "cố gồng, cố chịu",
+      "vd": "病了就休息，别硬撑。"
+    }
+  ],
+  "yNghia": "Bài giảng trơn tru dễ cho ta cảm giác đã hiểu, nhưng cảm giác hiểu không phải là làm được. Chừa ra khoảng lặng để người học tự vấp mới là dạy. Và khi có ai bắt bẻ con số đẹp của mình, thừa nhận \"tôi chưa loại trừ được\" lại làm lời nói đáng tin hơn.",
+  "meo": [
+    "成 trong số liệu: 一成 = một phần mười, 三成 = ba phần mười.",
+    "Bắt bẻ lịch sự: 我得替听众挑个刺儿 (tôi xin bắt bẻ thay thính giả).",
+    "卡住 đọc qiǎ zhù (mắc kẹt); chữ 卡 trong 银行卡 đọc kǎ. Nhiều người nói 卡住 là kǎ zhù, nghe vẫn hiểu.",
+    "不会水 là khẩu ngữ, nghĩa là không biết bơi."
+  ],
+  "cauHoi": [
+    {
+      "hoi": "Vì sao câu nhận xét của học viên làm Lương Chu mất ngủ?",
+      "chon": [
+        "Vì đó là lời chê thẳng đầu tiên anh nhận được từ khi đi dạy",
+        "Vì học viên đòi trả lại tiền khoá học",
+        "Vì lời khen ấy lộ ra là họ chưa làm được gì",
+        "Vì câu đó bị nhiều người khác chia sẻ lại"
+      ],
+      "dung": 2,
+      "giai": "Câu khen lại cho thấy học viên phụ thuộc hoàn toàn vào bài giảng."
+    },
+    {
+      "hoi": "Hình ảnh \"bơi thay họ\" nói điều gì?",
+      "chon": [
+        "Thầy làm thay phần của người học",
+        "Thầy dạy quá nhanh nên người học bị bỏ lại",
+        "Thầy chọn những bài quá khó so với lớp",
+        "Thầy thiếu kinh nghiệm trong nghề của mình"
+      ],
+      "dung": 0,
+      "giai": "天天站在岸上替他们游: thầy làm hết phần việc mà người học phải tự làm."
+    },
+    {
+      "hoi": "Tống Dao bắt bẻ con số \"gần một nửa nộp bài\" ở điểm nào?",
+      "chon": [
+        "Số liệu do chính anh tự tính nên có thể sai",
+        "Nửa năm là quá ngắn để kết luận",
+        "Nhiều người nộp bài làm hộ nhau",
+        "Có thể chỉ vì người lười đã rời đi"
+      ],
+      "dung": 3,
+      "giai": "Có thể tỉ lệ tăng chỉ vì người không thích làm bài đã bỏ đi."
+    },
+    {
+      "hoi": "Anh phản ứng ra sao trước câu bắt bẻ đó?",
+      "chon": [
+        "Đưa thêm số liệu để bác bỏ ngay",
+        "Thừa nhận là mình không loại trừ được khả năng ấy",
+        "Lảng ngay sang chuyện cậu học viên cũ dạy sửa xe đạp",
+        "Tỏ ra khó chịu vì bị hỏi khó"
+      ],
+      "dung": 1,
+      "giai": "我不敢排除这个可能: anh thừa nhận giới hạn của kết luận."
+    },
+    {
+      "hoi": "\"Làm cho mình dần dần thành thừa\" nghĩa là gì?",
+      "chon": [
+        "Người thầy nên nghỉ dạy trước khi học viên thấy chán",
+        "Nên để máy móc giảng thay thầy",
+        "Đích của việc dạy là học viên tự đi được",
+        "Người thầy giỏi thì không cần soạn bài"
+      ],
+      "dung": 2,
+      "giai": "哪天学生不需要我了，那才算教成了."
+    }
+  ]
+}

@@ -1,0 +1,534 @@
+{
+  "id": "zh-ds-hsk6-02",
+  "nn": "zh",
+  "danhMuc": "doi-song",
+  "cap": "HSK6",
+  "so": 2,
+  "tieuDe": "还剩七张",
+  "tieuDeViet": "Còn lại bảy tấm",
+  "moTa": "Tề đến xem một chiếc máy ảnh phim cũ rao giá đắt gấp đôi thị trường. Ông Hàn cố tình để giá cao, vì không muốn bán cho người mua đi bán lại. Rồi cô nhận ra trong máy vẫn còn cuộn phim của vợ ông. Khẩu ngữ HSK6: 省得, 倒手, 掂量, 没准儿, 糟蹋, 打包票, 在理, 不饶人.",
+  "chuDe": "Máy ảnh cũ, người đã khuất",
+  "bieuTuong": "camera.fill",
+  "nguoi": [
+    {
+      "ma": "Q",
+      "ten": "Tiểu Tề",
+      "giong": "zh-nu",
+      "vai": "cô gái tìm mua máy ảnh phim"
+    },
+    {
+      "ma": "H",
+      "ten": "Ông Hàn",
+      "giong": "zh-nam",
+      "vai": "người bán, sống một mình"
+    }
+  ],
+  "loi": [
+    {
+      "ai": "Q",
+      "t": "您好，请问是韩先生吗？我是在网上约好来看相机的。",
+      "doc": "Nín hǎo, qǐngwèn shì Hán xiānsheng ma? Wǒ shì zài wǎng shang yuē hǎo lái kàn xiàngjī de.",
+      "v": "Chào bác, bác có phải bác Hàn không ạ? Cháu hẹn trên mạng tới xem máy ảnh ạ."
+    },
+    {
+      "ai": "H",
+      "t": "进来吧。鞋不用换，地板比我还旧。",
+      "doc": "Jìnlai ba. Xié búyòng huàn, dìbǎn bǐ wǒ hái jiù.",
+      "v": "Vào đi. Khỏi thay dép, sàn nhà còn cũ hơn cả tôi."
+    },
+    {
+      "ai": "Q",
+      "t": "打扰了。……就是这台？比照片上还新。",
+      "doc": "Dǎrǎo le. …… Jiù shì zhè tái? Bǐ zhàopiàn shang hái xīn.",
+      "v": "Cháu làm phiền bác. …Là chiếc này ạ? Trông còn mới hơn trong ảnh."
+    },
+    {
+      "ai": "H",
+      "t": "你先别急着夸。夸完了再砍价，这一套我见得多了。",
+      "doc": "Nǐ xiān bié jízhe kuā. Kuā wán le zài kǎnjià, zhè yí tào wǒ jiàn de duō le.",
+      "v": "Khoan vội khen. Khen xong rồi trả giá, bài đó tôi gặp nhiều rồi."
+    },
+    {
+      "ai": "Q",
+      "t": "哈哈，被您看穿了。那我就直说，您标的价，比市面上贵了将近一倍。",
+      "doc": "Hāhā, bèi nín kànchuān le. Nà wǒ jiù zhí shuō, nín biāo de jià, bǐ shìmiàn shang guì le jiāngjìn yí bèi.",
+      "v": "Ha ha, bị bác nhìn thấu rồi. Vậy cháu nói thẳng, giá bác đề đắt gần gấp đôi ngoài thị trường.",
+      "np": [
+        {
+          "mau": "被 + người + V + bổ ngữ",
+          "giai": "Câu bị động: bị ai làm gì; động từ phải có kết quả đi sau (看穿了, 发现了).",
+          "vd": "我的秘密被他发现了。",
+          "vdDoc": "Wǒ de mìmì bèi tā fāxiàn le.",
+          "vdV": "Bí mật của tôi bị anh ấy phát hiện rồi."
+        }
+      ]
+    },
+    {
+      "ai": "H",
+      "t": "没错。",
+      "doc": "Méi cuò.",
+      "v": "Đúng thế."
+    },
+    {
+      "ai": "Q",
+      "t": "能问问为什么吗？",
+      "doc": "Néng wènwen wèishénme ma?",
+      "v": "Cháu hỏi vì sao được không ạ?"
+    },
+    {
+      "ai": "H",
+      "t": "嫌贵的人，转身就走，省得我一个一个地应付。",
+      "doc": "Xián guì de rén, zhuǎnshēn jiù zǒu, shěngde wǒ yí ge yí ge de yìngfu.",
+      "v": "Ai chê đắt thì quay lưng đi luôn, đỡ cho tôi phải tiếp từng người.",
+      "np": [
+        {
+          "mau": "……，省得……",
+          "giai": "省得 = đỡ phải, để khỏi (khẩu ngữ hơn 免得).",
+          "vd": "你带把伞吧，省得淋雨。",
+          "vdDoc": "Nǐ dài bǎ sǎn ba, shěngde lín yǔ.",
+          "vdV": "Cậu mang ô đi, đỡ bị ướt mưa."
+        }
+      ]
+    },
+    {
+      "ai": "Q",
+      "t": "这么说，您其实不太想卖？",
+      "doc": "Zhème shuō, nín qíshí bú tài xiǎng mài?",
+      "v": "Nói vậy là thật ra bác không muốn bán lắm ạ?",
+      "khac": [
+        {
+          "kieu": "lịch sự",
+          "t": "听您的意思，您是不是还舍不得？",
+          "doc": "Tīng nín de yìsi, nín shì bu shì hái shěbude?",
+          "v": "Nghe ý bác thì có phải bác vẫn còn tiếc không ạ?"
+        }
+      ]
+    },
+    {
+      "ai": "H",
+      "t": "想卖，只是不想卖给倒手赚差价的。上礼拜来了三个，机器都没拿起来，先问能不能再便宜五百。",
+      "doc": "Xiǎng mài, zhǐshì bù xiǎng mài gěi dǎoshǒu zhuàn chājià de. Shàng lǐbài lái le sān ge, jīqì dōu méi ná qǐlai, xiān wèn néng bu néng zài piányi wǔ bǎi.",
+      "v": "Muốn bán chứ, chỉ là không muốn bán cho dân mua đi bán lại kiếm chênh lệch. Tuần trước có ba người tới, máy còn chưa cầm lên đã hỏi bớt năm trăm được không."
+    },
+    {
+      "ai": "Q",
+      "t": "那您怎么知道我不是？",
+      "doc": "Nà nín zěnme zhīdào wǒ bú shì?",
+      "v": "Thế sao bác biết cháu không phải loại đó?"
+    },
+    {
+      "ai": "H",
+      "t": "你进门以后，先看的是镜头，后看的才是我。",
+      "doc": "Nǐ jìn mén yǐhòu, xiān kàn de shì jìngtóu, hòu kàn de cái shì wǒ.",
+      "v": "Vào cửa, thứ cô nhìn trước là ống kính, sau đó mới tới tôi."
+    },
+    {
+      "ai": "Q",
+      "t": "……这算是夸我吗？",
+      "doc": "…… Zhè suànshì kuā wǒ ma?",
+      "v": "…Đó có tính là khen cháu không ạ?"
+    },
+    {
+      "ai": "H",
+      "t": "算。你买它，打算拍什么？",
+      "doc": "Suàn. Nǐ mǎi tā, dǎsuan pāi shénme?",
+      "v": "Tính. Cô mua nó định chụp gì?"
+    },
+    {
+      "ai": "Q",
+      "t": "拍我奶奶。她今年八十六了，记性一天不如一天。手机我也拍过，拍了几千张，可拍完一张也没再看过。",
+      "doc": "Pāi wǒ nǎinai. Tā jīnnián bāshíliù le, jìxing yì tiān bùrú yì tiān. Shǒujī wǒ yě pāi guo, pāi le jǐ qiān zhāng, kě pāi wán yì zhāng yě méi zài kàn guo.",
+      "v": "Chụp bà cháu ạ. Bà năm nay tám mươi sáu, trí nhớ mỗi ngày một kém. Cháu cũng chụp bằng điện thoại rồi, chụp mấy nghìn tấm mà chụp xong chẳng xem lại tấm nào.",
+      "np": [
+        {
+          "mau": "一天不如一天",
+          "giai": "一 + lượng từ + 不如 + 一 + lượng từ = mỗi (ngày, năm, lần) một kém đi.",
+          "vd": "他的身体一年不如一年。",
+          "vdDoc": "Tā de shēntǐ yì nián bùrú yì nián.",
+          "vdV": "Sức khoẻ ông ấy mỗi năm một kém."
+        }
+      ]
+    },
+    {
+      "ai": "H",
+      "t": "手机嘛，来得太容易，自然就不当回事。",
+      "doc": "Shǒujī ma, lái de tài róngyì, zìrán jiù bú dàng huí shì.",
+      "v": "Điện thoại mà, có được dễ quá thì tự nhiên người ta chẳng coi ra gì."
+    },
+    {
+      "ai": "Q",
+      "t": "对，就是这个意思。胶卷一卷只有三十六张，每按一下都得掂量掂量，没准儿反而能留下点儿什么。",
+      "doc": "Duì, jiù shì zhège yìsi. Jiāojuǎn yì juǎn zhǐ yǒu sānshíliù zhāng, měi àn yíxià dōu děi diānliang diānliang, méizhǔnr fǎn'ér néng liú xià diǎnr shénme.",
+      "v": "Vâng, đúng ý đó ạ. Phim thì một cuộn chỉ có ba mươi sáu tấm, mỗi lần bấm đều phải cân nhắc, biết đâu lại giữ được chút gì.",
+      "np": [
+        {
+          "mau": "没准儿 + mệnh đề",
+          "giai": "没准儿 = biết đâu, không chừng (khẩu ngữ, phỏng đoán).",
+          "vd": "别着急，没准儿他一会儿就来。",
+          "vdDoc": "Bié zháojí, méizhǔnr tā yíhuìr jiù lái.",
+          "vdV": "Đừng sốt ruột, biết đâu lát nữa anh ấy tới."
+        }
+      ]
+    },
+    {
+      "ai": "H",
+      "t": "掂量归掂量，可别掂量得太久。人不等你。",
+      "doc": "Diānliang guī diānliang, kě bié diānliang de tài jiǔ. Rén bù děng nǐ.",
+      "v": "Cân nhắc thì cứ cân nhắc, nhưng đừng cân nhắc lâu quá. Người ta không đợi mình đâu.",
+      "np": [
+        {
+          "mau": "A 归 A，(可/但)……",
+          "giai": "A thì A, nhưng…: thừa nhận A rồi nêu điều quan trọng hơn.",
+          "vd": "朋友归朋友，钱还是要算清楚。",
+          "vdDoc": "Péngyou guī péngyou, qián háishi yào suàn qīngchu.",
+          "vdV": "Bạn bè là bạn bè, tiền nong vẫn phải tính rõ."
+        }
+      ]
+    },
+    {
+      "ai": "Q",
+      "t": "这台相机，原先是您自己用的？",
+      "doc": "Zhè tái xiàngjī, yuánxiān shì nín zìjǐ yòng de?",
+      "v": "Chiếc máy này trước đây là bác tự dùng ạ?"
+    },
+    {
+      "ai": "H",
+      "t": "我爱人的。她在照相馆干了一辈子，给别人拍了无数张全家福，我们自己家，一张像样的都没有。",
+      "doc": "Wǒ àiren de. Tā zài zhàoxiàngguǎn gàn le yíbèizi, gěi biérén pāi le wúshù zhāng quánjiāfú, wǒmen zìjǐ jiā, yì zhāng xiàngyàng de dōu méiyǒu.",
+      "v": "Của nhà tôi. Bà ấy làm ở hiệu ảnh cả đời, chụp cho người ta không biết bao nhiêu ảnh gia đình, còn nhà mình thì chẳng có lấy một tấm cho ra hồn."
+    },
+    {
+      "ai": "Q",
+      "t": "怎么会呢？",
+      "doc": "Zěnme huì ne?",
+      "v": "Sao lại thế ạ?"
+    },
+    {
+      "ai": "H",
+      "t": "她总说，不着急，等孩子放假，等天气好，等她把头发烫一烫。等来等去……前年冬天，人就走了。",
+      "doc": "Tā zǒng shuō, bù zháojí, děng háizi fàngjià, děng tiānqì hǎo, děng tā bǎ tóufa tàng yi tàng. Děng lái děng qù…… qiánnián dōngtiān, rén jiù zǒu le.",
+      "v": "Bà ấy cứ bảo không vội, đợi con nghỉ học, đợi hôm nào đẹp trời, đợi bà ấy uốn cái tóc đã. Đợi tới đợi lui… mùa đông năm kia thì bà ấy đi.",
+      "np": [
+        {
+          "mau": "V 来 V 去",
+          "giai": "Làm đi làm lại, loay hoay mãi (thường không tới đâu).",
+          "vd": "他想来想去，还是没决定。",
+          "vdDoc": "Tā xiǎng lái xiǎng qù, háishi méi juédìng.",
+          "vdV": "Anh ấy nghĩ đi nghĩ lại mà vẫn chưa quyết."
+        }
+      ]
+    },
+    {
+      "ai": "Q",
+      "t": "对不起，我不该问的。",
+      "doc": "Duìbuqǐ, wǒ bù gāi wèn de.",
+      "v": "Cháu xin lỗi, đáng ra cháu không nên hỏi."
+    },
+    {
+      "ai": "H",
+      "t": "没什么该不该的。东西摆在柜子里，我天天看着，反倒觉得是我把它关起来了。她要是知道，准得骂我糟蹋东西。",
+      "doc": "Méi shénme gāi bu gāi de. Dōngxi bǎi zài guìzi li, wǒ tiāntiān kàn zhe, fǎndào juéde shì wǒ bǎ tā guān qǐlai le. Tā yàoshi zhīdào, zhǔn děi mà wǒ zāota dōngxi.",
+      "v": "Có gì mà nên với không nên. Đồ bày trong tủ, ngày nào tôi cũng nhìn, lại thấy như chính tôi nhốt nó lại. Bà ấy mà biết, thể nào cũng mắng tôi phí của."
+    },
+    {
+      "ai": "Q",
+      "t": "韩先生，里面好像还有胶卷。您看，这儿显示的是二十九。",
+      "doc": "Hán xiānsheng, lǐmiàn hǎoxiàng hái yǒu jiāojuǎn. Nín kàn, zhèr xiǎnshì de shì èrshíjiǔ.",
+      "v": "Bác Hàn ơi, hình như bên trong vẫn còn phim. Bác xem, chỗ này hiện số hai mươi chín."
+    },
+    {
+      "ai": "H",
+      "t": "什么？不可能，我从来没动过。",
+      "doc": "Shénme? Bù kěnéng, wǒ cónglái méi dòng guo.",
+      "v": "Cái gì? Không thể nào, tôi chưa đụng vào bao giờ."
+    },
+    {
+      "ai": "Q",
+      "t": "那就是说，前面二十九张，是阿姨拍的。后面还剩七张。",
+      "doc": "Nà jiù shì shuō, qiánmiàn èrshíjiǔ zhāng, shì āyí pāi de. Hòumiàn hái shèng qī zhāng.",
+      "v": "Vậy tức là hai mươi chín tấm đầu do bác gái chụp. Còn lại bảy tấm."
+    },
+    {
+      "ai": "H",
+      "t": "你……你等等，让我坐下。",
+      "doc": "Nǐ…… nǐ děngdeng, ràng wǒ zuò xià.",
+      "v": "Cô… cô đợi chút, để tôi ngồi xuống đã."
+    },
+    {
+      "ai": "Q",
+      "t": "您别急。放了这么久，能不能洗出来，我不敢打包票，但我认识一家老店，师傅手艺特别好。",
+      "doc": "Nín bié jí. Fàng le zhème jiǔ, néng bu néng xǐ chūlai, wǒ bù gǎn dǎ bāopiào, dàn wǒ rènshi yì jiā lǎo diàn, shīfu shǒuyì tèbié hǎo.",
+      "v": "Bác đừng cuống ạ. Để lâu thế này, có rửa ra được không cháu không dám chắc, nhưng cháu quen một hiệu lâu năm, bác thợ tay nghề giỏi lắm."
+    },
+    {
+      "ai": "H",
+      "t": "要是洗出来一片空白呢？",
+      "doc": "Yàoshi xǐ chūlai yí piàn kòngbái ne?",
+      "v": "Nếu rửa ra mà trắng xoá thì sao?"
+    },
+    {
+      "ai": "Q",
+      "t": "那也不过是跟现在一样。可要是不去洗，您往后每天都得猜。",
+      "doc": "Nà yě búguò shì gēn xiànzài yíyàng. Kě yàoshi bú qù xǐ, nín wǎnghòu měitiān dōu děi cāi.",
+      "v": "Thì cũng chỉ như bây giờ thôi ạ. Nhưng nếu không đi rửa, từ nay ngày nào bác cũng phải đoán."
+    },
+    {
+      "ai": "H",
+      "t": "你这个姑娘，说话跟她一个腔调，句句在理，句句不饶人。",
+      "doc": "Nǐ zhège gūniang, shuōhuà gēn tā yí ge qiāngdiào, jùjù zàilǐ, jùjù bù ráo rén.",
+      "v": "Cô này nói năng y hệt giọng bà ấy, câu nào cũng có lý, câu nào cũng chẳng tha cho ai."
+    },
+    {
+      "ai": "Q",
+      "t": "这样吧，相机我今天先不买。您先把剩下的七张拍完，咱们再一起拿去洗。",
+      "doc": "Zhèyàng ba, xiàngjī wǒ jīntiān xiān bù mǎi. Nín xiān bǎ shèng xià de qī zhāng pāi wán, zánmen zài yìqǐ ná qù xǐ.",
+      "v": "Thế này bác nhé, hôm nay cháu chưa mua máy vội. Bác cứ chụp nốt bảy tấm còn lại, rồi hai bác cháu mình cùng mang đi rửa."
+    },
+    {
+      "ai": "H",
+      "t": "七张，拍什么呢？家里就我一个人。",
+      "doc": "Qī zhāng, pāi shénme ne? Jiā li jiù wǒ yí ge rén.",
+      "v": "Bảy tấm, chụp cái gì đây? Nhà có mỗi mình tôi."
+    },
+    {
+      "ai": "Q",
+      "t": "那就拍您啊。阿姨拍了一辈子别人，您总得替她留一张自己的。",
+      "doc": "Nà jiù pāi nín a. Āyí pāi le yíbèizi biérén, nín zǒngděi tì tā liú yì zhāng zìjǐ de.",
+      "v": "Thì chụp bác ạ. Bác gái cả đời chụp cho người khác, bác cũng phải thay bác ấy giữ một tấm của chính mình chứ.",
+      "np": [
+        {
+          "mau": "总得 + V",
+          "giai": "总得 = thế nào cũng phải, dù sao cũng cần.",
+          "vd": "再忙，饭总得吃吧。",
+          "vdDoc": "Zài máng, fàn zǒngděi chī ba.",
+          "vdV": "Bận mấy thì cũng phải ăn cơm chứ."
+        }
+      ]
+    },
+    {
+      "ai": "H",
+      "t": "那得先理个发。",
+      "doc": "Nà děi xiān lǐ ge fà.",
+      "v": "Thế thì phải cắt tóc cái đã."
+    },
+    {
+      "ai": "Q",
+      "t": "您瞧，又来了。“等我把头发理一理。”",
+      "doc": "Nín qiáo, yòu lái le. “Děng wǒ bǎ tóufa lǐ yi lǐ.”",
+      "v": "Đấy, bác lại thế rồi. \"Đợi tôi cắt cái tóc đã.\""
+    },
+    {
+      "ai": "H",
+      "t": "……哈哈哈！好，不等了，就现在。你来帮我按。",
+      "doc": "…… Hāhāhā! Hǎo, bù děng le, jiù xiànzài. Nǐ lái bāng wǒ àn.",
+      "v": "…Ha ha ha! Được, không đợi nữa, ngay bây giờ. Cô bấm giúp tôi."
+    },
+    {
+      "ai": "Q",
+      "t": "您坐到窗户边上来，光线好。别看我，看镜头。",
+      "doc": "Nín zuò dào chuānghu biān shang lái, guāngxiàn hǎo. Bié kàn wǒ, kàn jìngtóu.",
+      "v": "Bác ngồi ra cạnh cửa sổ đi ạ, ánh sáng đẹp. Đừng nhìn cháu, nhìn vào ống kính."
+    },
+    {
+      "ai": "H",
+      "t": "价钱的事，咱们怎么算？",
+      "doc": "Jiàqian de shì, zánmen zěnme suàn?",
+      "v": "Còn chuyện giá cả thì ta tính sao?"
+    },
+    {
+      "ai": "Q",
+      "t": "照片洗出来再说。",
+      "doc": "Zhàopiàn xǐ chūlai zàishuō.",
+      "v": "Rửa ảnh xong rồi tính ạ."
+    },
+    {
+      "ai": "H",
+      "t": "行。不管洗得出洗不出，这台相机我给你留着。价钱嘛，按市面上的来。",
+      "doc": "Xíng. Bùguǎn xǐ de chū xǐ bu chū, zhè tái xiàngjī wǒ gěi nǐ liú zhe. Jiàqian ma, àn shìmiàn shang de lái.",
+      "v": "Được. Rửa ra hay không ra, chiếc máy này tôi vẫn để dành cho cô. Giá thì cứ theo thị trường.",
+      "np": [
+        {
+          "mau": "不管……，(都/也)……",
+          "giai": "不管 = bất kể; vế đầu nêu nhiều khả năng (A 不 A, 谁, 怎么…).",
+          "vd": "不管你去不去，我都要去。",
+          "vdDoc": "Bùguǎn nǐ qù bu qù, wǒ dōu yào qù.",
+          "vdV": "Dù bạn có đi hay không, tôi vẫn đi."
+        }
+      ]
+    },
+    {
+      "ai": "Q",
+      "t": "您不是标了一倍的价吗？",
+      "doc": "Nín bú shì biāo le yí bèi de jià ma?",
+      "v": "Bác đề giá gấp đôi cơ mà?"
+    },
+    {
+      "ai": "H",
+      "t": "多出来的那一半，你刚才已经付过了。",
+      "doc": "Duō chūlai de nà yí bàn, nǐ gāngcái yǐjīng fù guo le.",
+      "v": "Nửa dôi ra ấy, vừa rồi cô trả rồi."
+    }
+  ],
+  "tuVung": [
+    {
+      "chu": "砍价",
+      "doc": "kǎnjià",
+      "nghia": "trả giá, mặc cả",
+      "vd": "她很会砍价。"
+    },
+    {
+      "chu": "看穿",
+      "doc": "kànchuān",
+      "nghia": "nhìn thấu",
+      "vd": "我一眼就看穿了他的心思。"
+    },
+    {
+      "chu": "应付",
+      "doc": "yìngfu",
+      "nghia": "tiếp, đối phó",
+      "vd": "客人太多，我应付不过来。"
+    },
+    {
+      "chu": "倒手",
+      "doc": "dǎoshǒu",
+      "nghia": "mua đi bán lại",
+      "vd": "他靠倒手旧书赚钱。"
+    },
+    {
+      "chu": "差价",
+      "doc": "chājià",
+      "nghia": "chênh lệch giá",
+      "vd": "中间的差价不小。"
+    },
+    {
+      "chu": "记性",
+      "doc": "jìxing",
+      "nghia": "trí nhớ",
+      "vd": "我记性不好，得写下来。"
+    },
+    {
+      "chu": "胶卷",
+      "doc": "jiāojuǎn",
+      "nghia": "cuộn phim máy ảnh",
+      "vd": "现在用胶卷的人不多了。"
+    },
+    {
+      "chu": "掂量",
+      "doc": "diānliang",
+      "nghia": "cân nhắc, nhẩm tính nặng nhẹ",
+      "vd": "这件事你自己掂量掂量。"
+    },
+    {
+      "chu": "全家福",
+      "doc": "quánjiāfú",
+      "nghia": "ảnh chụp cả nhà",
+      "vd": "过年的时候，我们拍了一张全家福。"
+    },
+    {
+      "chu": "像样",
+      "doc": "xiàngyàng",
+      "nghia": "ra hồn, tử tế",
+      "vd": "他连一件像样的衣服都没有。"
+    },
+    {
+      "chu": "糟蹋",
+      "doc": "zāota",
+      "nghia": "làm phí, phá của",
+      "vd": "别糟蹋粮食。"
+    },
+    {
+      "chu": "打包票",
+      "doc": "dǎ bāopiào",
+      "nghia": "cam đoan chắc chắn",
+      "vd": "这件事我可不敢打包票。"
+    },
+    {
+      "chu": "手艺",
+      "doc": "shǒuyì",
+      "nghia": "tay nghề",
+      "vd": "这位师傅手艺很好。"
+    },
+    {
+      "chu": "腔调",
+      "doc": "qiāngdiào",
+      "nghia": "giọng điệu",
+      "vd": "他说话的腔调很像他父亲。"
+    },
+    {
+      "chu": "在理",
+      "doc": "zàilǐ",
+      "nghia": "có lý",
+      "vd": "你说得在理。"
+    },
+    {
+      "chu": "不饶人",
+      "doc": "bù ráo rén",
+      "nghia": "không chịu nhường, chẳng tha ai",
+      "vd": "她嘴上不饶人，心却很软。"
+    }
+  ],
+  "yNghia": "Đợi cho đẹp trời, đợi uốn xong mái tóc, đợi con về đủ: nhiều tấm ảnh quan trọng nhất đời đã không được chụp vì như thế. Giá trị của món đồ cũ nằm ở câu chuyện đi cùng nó; và đôi khi người mua trả giá không phải bằng tiền, mà bằng việc chịu nghe câu chuyện ấy.",
+  "meo": [
+    "爱人 ở Trung Quốc đại lục là cách người lớn tuổi gọi vợ hoặc chồng, không phải \"người yêu\".",
+    "Nói tránh về cái chết: 人就走了 (người đã đi).",
+    "Chữ đa âm: 不当回事 đọc dàng; 倒手 đọc dǎo; 空白 đọc kòng; 糟蹋 đọc zāota.",
+    "V 一 V (烫一烫, 理一理) làm nhẹ hành động: \"uốn một chút, cắt sơ qua\"."
+  ],
+  "cauHoi": [
+    {
+      "hoi": "Vì sao ông Hàn đề giá cao gấp đôi?",
+      "chon": [
+        "Vì chiếc máy hiếm, ngoài thị trường không còn",
+        "Vì ông không biết giá thật trên mạng là bao nhiêu",
+        "Để tự khắc lọc bớt người mua chỉ nghĩ tới lời lãi",
+        "Để có chỗ bớt giá khi khách mặc cả"
+      ],
+      "dung": 2,
+      "giai": "省得我一个一个地应付: giá cao để loại người chỉ hỏi giá."
+    },
+    {
+      "hoi": "Ông tin Tề không phải dân buôn nhờ chi tiết nào?",
+      "chon": [
+        "Vào nhà cô để ý ống kính trước",
+        "Cô không hề nhắc tới chuyện giá cả",
+        "Cô biết tên người vợ đã mất",
+        "Cô mang theo ảnh của bà nội mình"
+      ],
+      "dung": 0,
+      "giai": "先看的是镜头，后看的才是我."
+    },
+    {
+      "hoi": "Câu \"人不等你\" gợi điều gì về ông Hàn?",
+      "chon": [
+        "Ông sốt ruột vì cô xem máy quá lâu",
+        "Ông sắp dọn khỏi căn nhà này",
+        "Ông đang nghĩ tới người vợ mà ông không kịp chụp",
+        "Ông có hẹn với một người mua khác"
+      ],
+      "dung": 2,
+      "giai": "Ông nói từ kinh nghiệm: vợ ông mất khi cả nhà còn mải \"đợi\"."
+    },
+    {
+      "hoi": "Vì sao Tề nói \"又来了\" khi ông đòi đi cắt tóc?",
+      "chon": [
+        "Vì ông đã cắt tóc một lần trong buổi hôm đó",
+        "Vì ông lặp lại đúng kiểu lần lữa của vợ mình",
+        "Vì cô bực khi phải chờ người già chuẩn bị",
+        "Vì hiệu cắt tóc gần đó đã đóng cửa"
+      ],
+      "dung": 1,
+      "giai": "Người vợ từng lần lữa vì muốn uốn tóc; ông đang lặp lại đúng điều đó."
+    },
+    {
+      "hoi": "Câu cuối \"nửa dôi ra, cô trả rồi\" có nghĩa là gì?",
+      "chon": [
+        "Cô đã chuyển khoản trước một nửa số tiền",
+        "Cô phải trả thêm khi ảnh rửa xong",
+        "Ông nhớ nhầm rằng cô đã đưa tiền đặt cọc",
+        "Tấm lòng của cô thay cho khoản tiền ấy"
+      ],
+      "dung": 3,
+      "giai": "Sự lắng nghe và việc tìm ra cuộn phim đáng giá bằng phần tiền ông đòi thêm."
+    }
+  ]
+}

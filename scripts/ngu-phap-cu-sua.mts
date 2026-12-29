@@ -1,0 +1,127 @@
+// Áp bản sửa nội dung cho các điểm ngữ pháp cũ (LangGrammarPoint), đọc từ content/ngu-phap-cu-sua/<nn>.json.
+//   npx tsx scripts/ngu-phap-cu-sua.mts                       xem thử cả ba tiếng, không ghi gì
+//   npx tsx scripts/ngu-phap-cu-sua.mts --nn=zh               xem thử một tiếng
+//   npx tsx scripts/ngu-phap-cu-sua.mts --nn=zh --ghi         ghi thật
+//   npx tsx scripts/ngu-phap-cu-sua.mts --hoan-tac [--ghi]    trả về giá trị cũ cũng từ tệp json đó
+// Chỉ đổi trường nào đang có đúng giá trị nguồn; khác thì bỏ qua và báo. Không tạo, không xoá, không đổi id, level, order.
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+export const TIENG = ['zh', 'ja', 'en'] as const;
+const COT = ['title', 'structure', 'explanation', 'commonMistakes', 'comparedWith'] as const;
+type Cot = (typeof COT)[number];
+const VI_DU = /^examples\[(\d+)\]\.(sentence|pronunciation|meaningVi)$/;
+
+export type MucSua = { nn: string; level: string | null; title: string; truong: string; cu: string | null; moi: string | null; loai: string; lyDo: string };
+export type BanGhi = { id: number; level: string | null; title: string; structure: string; explanation: unknown; examples: unknown; commonMistakes: string | null; comparedWith: string | null };
+export type Chieu = 'sua' | 'hoan-tac';
+export type ThayDoi = { id: number; title: string; data: Partial<Record<Cot | 'examples', unknown>>; soTruong: number };
+export type KetQua = { doi: ThayDoi[]; daXong: number; lech: { title: string; truong: string; dangCo: unknown }[]; khongThay: string[]; trung: string[] };
+
+/** Đọc một trường; thiếu khoá hoặc thiếu ví dụ thì trả undefined để không bị coi là null. */
+export function docTruong(b: BanGhi, truong: string): unknown {
+  const m = VI_DU.exec(truong);
+  if (!m) return (COT as readonly string[]).includes(truong) ? b[truong as Cot] : undefined;
+  const v = Array.isArray(b.examples) ? (b.examples[Number(m[1])] as Record<string, unknown> | undefined) : undefined;
+  return v && typeof v === 'object' ? (v[m[2]] ?? null) : undefined;
+}
+
+/** Lỗi trong tệp json: trường lạ, cũ trùng mới, một trường ghi hai lần. */
+export function soatTep(sua: MucSua[], nn: string): string[] {
+  const loi: string[] = []; const thay = new Set<string>();
+  for (const s of sua) {
+    const ten = `${s.level} | ${s.title} | ${s.truong}`;
+    if (s.nn !== nn) loi.push(`sai tiếng: ${ten}`);
+    if (!(COT as readonly string[]).includes(s.truong) && !VI_DU.test(s.truong)) loi.push(`trường lạ: ${ten}`);
+    if (s.cu === s.moi) loi.push(`cũ trùng mới: ${ten}`);
+    if (!s.moi?.trim()) loi.push(`giá trị mới rỗng: ${ten}`);
+    if (s.truong === 'title' && (s.moi?.length ?? 0) > 255) loi.push(`tiêu đề quá 255 chữ: ${ten}`);
+    if (s.truong === 'title' && s.cu !== s.title) loi.push(`tiêu đề cũ không khớp khoá: ${ten}`);
+    if (!s.lyDo?.trim()) loi.push(`thiếu lý do: ${ten}`);
+    if (thay.has(ten)) loi.push(`ghi hai lần: ${ten}`);
+    thay.add(ten);
+  }
+  return loi;
+}
+
+/** Tính thay đổi, không đụng tới bản ghi đầu vào. Ba trường của một ví dụ đi cùng nhau: lệch một trường thì bỏ cả ví dụ. */
+export function lapKeHoach(banGhi: BanGhi[], sua: MucSua[], chieu: Chieu = 'sua'): KetQua {
+  const kq: KetQua = { doi: [], daXong: 0, lech: [], khongThay: [], trung: [] };
+  const nhom = new Map<string, MucSua[]>();
+  for (const s of sua) { const k = `${s.level ?? ''}\u0000${s.title}`; nhom.set(k, [...(nhom.get(k) ?? []), s]); }
+  for (const ds of nhom.values()) {
+    const { level, title } = ds[0];
+    const tenMoi = ds.find((s) => s.truong === 'title')?.moi;
+    const khop = banGhi.filter((b) => b.level === level && (b.title === title || b.title === tenMoi));
+    if (khop.length !== 1) { (khop.length ? kq.trung : kq.khongThay).push(`${level} | ${title}`); continue; }
+    const b = khop[0];
+    const can = new Map<string, { truong: string; dich: string | null }[]>(); const hong = new Set<string>();
+    for (const s of ds) {
+      const [nguon, dich] = chieu === 'sua' ? [s.cu, s.moi] : [s.moi, s.cu];
+      const co = docTruong(b, s.truong); const khoi = s.truong.split('.')[0];
+      if (co === dich) kq.daXong++;
+      else if (co === nguon) can.set(khoi, [...(can.get(khoi) ?? []), { truong: s.truong, dich }]);
+      else { hong.add(khoi); kq.lech.push({ title: `${level} | ${title}`, truong: s.truong, dangCo: co }); }
+    }
+    const data: ThayDoi['data'] = {}; let soTruong = 0;
+    for (const [khoi, ds2] of can) {
+      if (hong.has(khoi)) { for (const d of ds2) kq.lech.push({ title: `${level} | ${title}`, truong: `${d.truong} (bỏ theo vì cùng ví dụ)`, dangCo: docTruong(b, d.truong) }); continue; }
+      for (const { truong, dich } of ds2) {
+        const m = VI_DU.exec(truong); soTruong++;
+        if (!m) { data[truong as Cot] = dich; continue; }
+        const vd = (data.examples ??= structuredClone(b.examples)) as Record<string, unknown>[];
+        vd[Number(m[1])][m[2]] = dich;
+      }
+    }
+    if (soTruong) kq.doi.push({ id: b.id, title: `${level} | ${title}`, data, soTruong });
+  }
+  return kq;
+}
+
+export function docTep(nn: string, goc = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')): MucSua[] | null {
+  const f = path.join(goc, 'content/ngu-phap-cu-sua', `${nn}.json`);
+  return existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as MucSua[]) : null;
+}
+
+async function chay(argv: string[]) {
+  const la = argv.filter((a) => !/^--(ghi|hoan-tac|nn=(zh|ja|en))$/.test(a));
+  if (la.length) throw new Error(`Tham số lạ: ${la.join(' ')}`);
+  const ghi = argv.includes('--ghi'); const chieu: Chieu = argv.includes('--hoan-tac') ? 'hoan-tac' : 'sua';
+  const chon = argv.find((a) => a.startsWith('--nn='))?.slice(5);
+  const viec: { nn: string; sua: MucSua[] }[] = [];
+  for (const nn of chon ? [chon] : TIENG) {
+    const sua = docTep(nn);
+    if (!sua) { console.log(`${nn}: chưa có tệp sửa`); continue; }
+    const loi = soatTep(sua, nn);
+    if (loi.length) throw new Error(`Tệp ${nn}.json có lỗi:\n${loi.join('\n')}`);
+    viec.push({ nn, sua });
+  }
+  const { PrismaClient } = await import('@prisma/client');
+  const prisma = new PrismaClient();
+  try {
+    await prisma.$transaction(async (tx) => {
+      for (const { nn, sua } of viec) {
+        const ds = await tx.langGrammarPoint.findMany({ where: { language: { code: nn } } });
+        const kq = lapKeHoach(ds as BanGhi[], sua, chieu);
+        const n = kq.doi.reduce((t, d) => t + d.soTruong, 0);
+        console.log(`\n${nn}: ${kq.doi.length} điểm, ${n} trường ${ghi ? 'được đổi' : 'sẽ đổi'}; ${kq.daXong} trường đã đúng sẵn; ${kq.lech.length} trường lệch, bỏ qua`);
+        if (!ghi) for (const d of kq.doi) console.log(`  ~ ${d.title} (${d.soTruong})`);
+        for (const l of kq.lech) console.log(`  ! lệch ${l.title} | ${l.truong} | đang có: ${JSON.stringify(l.dangCo)?.slice(0, 120)}`);
+        for (const t of kq.khongThay) console.log(`  ! không thấy ${t}`);
+        for (const t of kq.trung) console.log(`  ! nhiều bản ghi cùng tên, bỏ qua ${t}`);
+        if (!ghi) continue;
+        for (const d of kq.doi) {
+          // updatedAt làm khoá: có người vừa sửa thì huỷ cả lượt thay vì ghi đè.
+          const { count } = await tx.langGrammarPoint.updateMany({ where: { id: d.id, updatedAt: ds.find((b) => b.id === d.id)!.updatedAt }, data: d.data as never });
+          if (count !== 1) throw new Error(`${nn} | ${d.title}: bản ghi vừa bị sửa, huỷ cả lượt`);
+        }
+      }
+    }, { timeout: 120_000, maxWait: 10_000 });
+    console.log(ghi ? '\nĐã ghi xong.' : '\nChỉ xem thử, chưa ghi gì. Thêm --ghi để ghi.');
+  } finally { await prisma.$disconnect(); }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  chay(process.argv.slice(2)).catch((e) => { console.error(e instanceof Error ? e.message : e); process.exitCode = 1; });
+}

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web — Bảng chào: nút đóng đè tên khoá, huy hiệu che chữ chuỗi ngày (BANGCHAODE2912)
+- **Triệu chứng:** Màn rộng 820, khoá Nhật: nút đóng nằm đè lên cuối tên khoá, rõ nhất khi giao diện tiếng Anh. Khoá IELTS giao diện tiếng Anh: huy hiệu "Record" che chữ "-day streak".
+- **Nguyên nhân:** Nút đóng và huy hiệu đặt tuyệt đối nên chữ không biết mà tránh. Bản tiếng Việt chữ dài ngắn khác nên ít lộ.
+- **Cách sửa (commit cùng mục này):** Trên 720 px, tên khoá chừa chỗ cho nút đóng và tự xuống dòng. Ô chuỗi ngày có huy hiệu thì đệm trên 16 px thay cho 10.
+- **Ảnh hưởng:** Bảng chào ba khoá, chỉ đổi khoảng cách.
+- **Bài học:** Bố cục phải xem ở cả hai ngôn ngữ giao diện, và đo hình chữ nhật của chữ với nút thay vì chỉ liếc ảnh.
+
 ### 29/12/2026 — Web — Bấm tắt tiếng mà CuongMini vẫn nói nốt câu (TATNGAY2912)
 - **Triệu chứng:** Tắt tiếng ở con robot nổi hay trong Cài đặt lúc CuongMini đang chào thì nó nói hết câu mới im. Ở sảnh, bật lại thì nó đọc lại câu cũ.
 - **Nguyên nhân:** CuongMini có hai máy phát. Nút tắt chỉ dừng máy phát phản ứng, không biết thẻ audio của bảng chào và sảnh. Tắt bằng đường khác (đồng bộ từ máy khác) thì không máy nào dừng.

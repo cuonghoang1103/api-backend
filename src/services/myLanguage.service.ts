@@ -170,6 +170,10 @@ async function tienDoTheoTieng(userId: number) {
   return new Map(rows.map((r) => [r.languageId, r]));
 }
 
+/** Mẫu số của "đã học" ở sảnh: đủ đúng những loại mục mà `tienDoTheoTieng` đếm, kể cả bài đọc, nếu không người đọc hết bài sẽ vượt tổng. */
+export const tongMucTienDo = (c: Record<'words' | 'grammar' | 'alphabet' | 'listening' | 'conversation' | 'reading' | 'qna', number>): number =>
+  c.words + c.grammar + c.alphabet + c.listening + c.conversation + c.reading + c.qna;
+
 /** Landing: active languages with content counts + (optional) per-user progress summary. */
 export async function getLanguages(userId?: number) {
   // GLOBAL content counts are cached (120s) — same for everyone. Falls
@@ -185,8 +189,7 @@ export async function getLanguages(userId?: number) {
 
   return globalLangs.map((lang) => {
     const c = lang.counts;
-    // `total` intentionally excludes `reading` (preserves original formula).
-    const total = c.words + c.grammar + c.alphabet + c.listening + c.conversation + c.qna;
+    const total = tongMucTienDo(c);
     const { learned, mastered, due } = theoTieng.get(lang.id) ?? { learned: 0, mastered: 0, due: 0 };
     return { ...lang, progress: { learned, mastered, due, total } };
   });

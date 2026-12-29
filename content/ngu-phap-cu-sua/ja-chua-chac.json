@@ -1,0 +1,2968 @@
+[
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜，顾りも없이",
+  "truong": "title",
+  "cu": "〜，顾りも없이",
+  "moi": "〜を顧みず／〜も顧みず",
+  "loai": "lan-tieng",
+  "lyDo": "tên mục lẫn chữ Hàn và chữ Hán giản thể, không phải tiếng Nhật",
+  "muc": "C",
+  "nguon": [
+   "J:kaerimiru",
+   "N:n1-kaerimizu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜，顾りも없이",
+  "truong": "structure",
+  "cu": "〜（か）顾りも없이",
+  "moi": "名詞＋を顧みず／も顧みず",
+  "loai": "lan-tieng",
+  "lyDo": "công thức lẫn chữ Hàn",
+  "muc": "C",
+  "nguon": [
+   "J:kaerimiru",
+   "N:n1-kaerimizu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜，顾りも없이",
+  "truong": "explanation",
+  "cu": "Diễn tả hành động xảy ra quá nhanh, không kịp nhận ra hay kịp suy nghĩ. Thường dùng để miêu tả sự việc vượt ngoài dự kiến.",
+  "moi": "Không màng tới, bất chấp (nguy hiểm, gia đình, lời can ngăn...) mà vẫn làm. Văn viết, trang trọng.",
+  "loai": "giai-thich",
+  "lyDo": "nghĩa cũ \"quá nhanh, không kịp nhận ra\" không phải của mẫu này",
+  "muc": "C",
+  "nguon": [
+   "J:kaerimiru",
+   "N:n1-kaerimizu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜，顾りも없이",
+  "truong": "examples[0].sentence",
+  "cu": "彼は知らせを聞くや否や、顾りも없이飛び出していった。",
+  "moi": "彼は危険を顧みず、川に飛び込んで子供を助けた。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ lẫn chữ Hàn, phiên âm sai",
+  "muc": "C",
+  "nguon": [
+   "J:kaerimiru",
+   "N:n1-kaerimizu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜，顾りも없이",
+  "truong": "examples[0].pronunciation",
+  "cu": "かれはしらせをきくやいなや、そっちもことなくとびだしていった。",
+  "moi": "かれはきけんをかえりみず、かわにとびこんでこどもをたすけた。",
+  "loai": "phien-am",
+  "lyDo": "câu cũ lẫn chữ Hàn, phiên âm sai",
+  "muc": "C",
+  "nguon": [
+   "J:kaerimiru",
+   "N:n1-kaerimizu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜，顾りも없이",
+  "truong": "examples[0].meaningVi",
+  "cu": "Anh ấy vừa nghe tin xong, không kịp suy nghĩ gì đã lao ra ngoài.",
+  "moi": "Anh ấy bất chấp nguy hiểm, nhảy xuống sông cứu đứa bé.",
+  "loai": "nghia",
+  "lyDo": "câu cũ lẫn chữ Hàn, phiên âm sai",
+  "muc": "C",
+  "nguon": [
+   "J:kaerimiru",
+   "N:n1-kaerimizu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜，顾りも없이",
+  "truong": "commonMistakes",
+  "cu": "Không nhầm lẫn với 〜や否や (vừa... đã...).",
+  "moi": "Viết nhầm chữ Hán: 顧みる (ngoảnh lại, để tâm) khác 省みる (tự xét lại mình), dù cùng đọc かえりみる.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ so với や否や không liên quan",
+  "muc": "C",
+  "nguon": [
+   "J:kaerimiru",
+   "N:n1-kaerimizu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜，顾りも없이",
+  "truong": "comparedWith",
+  "cu": "〜や否や nhấn mạnh tính tức thời, còn 〜顾りも없이 nhấn mạnh sự vội vàng.",
+  "moi": "〜にもかかわらず chỉ nêu hai việc trái nhau; 〜を顧みず nói người làm biết rõ mà không màng tới.",
+  "loai": "so-sanh",
+  "lyDo": "lẫn chữ Hàn, so sánh sai nghĩa",
+  "muc": "C",
+  "nguon": [
+   "J:kaerimiru",
+   "N:n1-kaerimizu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜そばから",
+  "truong": "explanation",
+  "cu": "Mỗi khi làm điều gì đó thì lập tức xảy ra điều ngược lại. Diễn tả sự lặp đi lặp lại không ngừng, thường với nghĩa tiêu cực.",
+  "moi": "Vừa làm xong thì lập tức lại xảy ra điều làm công sức thành uổng. Diễn tả sự lặp đi lặp lại không ngừng, thường với nghĩa tiêu cực.",
+  "loai": "giai-thich",
+  "lyDo": "không phải \"điều ngược lại\" nói chung",
+  "muc": "C",
+  "nguon": [
+   "N:n1-sobakara"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜にもかかわらず",
+  "truong": "commonMistakes",
+  "cu": "Không nhầm với によって, dùng sai ngữ cảnh. Không thêm の trướcにもかかわらず.",
+  "moi": "Thêm だ hoặc の sai chỗ. Danh từ ghép thẳng: 雨にもかかわらず, không nói 雨のにもかかわらず hay 雨だにもかかわらず. Có thể dùng 雨であるにもかかわらず.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ dính chữ, so với によって không liên quan",
+  "muc": "C",
+  "nguon": [
+   "N:n2-nimokakawarazu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜に違いない",
+  "truong": "commonMistakes",
+  "cu": "Không dùng với たい、ない vì đây là suy luận về sự thật khách quan.",
+  "moi": "Giữ だ trước に違いない. Sai: 学生だに違いない. Đúng: 学生に違いない. Thể ない vẫn dùng được: 来ないに違いない (chắc là không đến). Không dùng cho ý định của chính mình.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ cấm ない là sai",
+  "muc": "C",
+  "nguon": [
+   "J:chigainai",
+   "T:ja076"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜に過ぎない",
+  "truong": "examples[1].sentence",
+  "cu": "私が言ったことは事実を踏まえたに過ぎない。",
+  "moi": "私は事実を述べたに過ぎない。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ không tự nhiên, phiên âm sai và còn chữ Hán",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜に過ぎない",
+  "truong": "examples[1].pronunciation",
+  "cu": "わたしかいったことはじじつを踏まえたにすぎない。",
+  "moi": "わたしはじじつをのべたにすぎない。",
+  "loai": "phien-am",
+  "lyDo": "câu cũ không tự nhiên, phiên âm sai và còn chữ Hán",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜に過ぎない",
+  "truong": "examples[1].meaningVi",
+  "cu": "Điều tôi nói chỉ là dựa trên sự thật mà thôi.",
+  "moi": "Tôi chỉ nói lên sự thật mà thôi.",
+  "loai": "nghia",
+  "lyDo": "câu cũ không tự nhiên, phiên âm sai và còn chữ Hán",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜ものではない",
+  "truong": "commonMistakes",
+  "cu": "Quên rằng đây là cách nói trang trọng, không phải thân mật. Không dùng cho quy định cứng nhắc (dùng てはいけない).",
+  "moi": "Dùng để khuyên người trên: đây là lời răn theo lẽ thường, hay do người lớn nói với người nhỏ. Không dùng cho quy định cứng nhắc (dùng てはいけない).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "〜ものではない không phải cách nói trang trọng",
+  "muc": "C",
+  "nguon": [
+   "N:n2-monoda"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜か〜まいか",
+  "truong": "structure",
+  "cu": "動詞辞書形＋か＋同一動詞＋まいか",
+  "moi": "動詞意向形／辞書形＋か＋同じ動詞の辞書形＋まいか（行こうか行くまいか）",
+  "loai": "cau-truc",
+  "lyDo": "thiếu dạng ý chí, là dạng hay gặp nhất",
+  "muc": "C",
+  "nguon": [
+   "N:n2-mai",
+   "N:n4-kadouka"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜か〜まいか",
+  "truong": "comparedWith",
+  "cu": "～か～か要不要 biểu thị sự cần thiết; ～か～まいか biểu thị sự phân vân của chủ nhân.",
+  "moi": "～かどうか chỉ là \"có... hay không\", trung tính; ～か～まいか nói người trong cuộc đang phân vân, trang trọng hơn.",
+  "loai": "lan-tieng",
+  "lyDo": "lẫn chữ Trung",
+  "muc": "C",
+  "nguon": [
+   "N:n2-mai",
+   "N:n4-kadouka"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜ようによっては",
+  "truong": "structure",
+  "cu": "動詞辞書形＋ようによっては",
+  "moi": "動詞ます形（bỏ ます）＋ようによっては",
+  "loai": "cau-truc",
+  "lyDo": "見よう, 考えよう ghép từ thể ます, không phải thể từ điển",
+  "muc": "C",
+  "nguon": [
+   "N:lptn1-you"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜ようによっては",
+  "truong": "examples[0].sentence",
+  "cu": "見ようによっては、この絵は有名に見えます。",
+  "moi": "見ようによっては、この絵は人の顔に見えます。",
+  "loai": "vi-du",
+  "lyDo": "\"trông nổi tiếng\" vô nghĩa",
+  "muc": "C",
+  "nguon": [
+   "N:lptn1-you"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜ようによっては",
+  "truong": "examples[0].pronunciation",
+  "cu": "みようによっては、このえはゆうめいにみえます。",
+  "moi": "みようによっては、このえはひとのかおにみえます。",
+  "loai": "phien-am",
+  "lyDo": "\"trông nổi tiếng\" vô nghĩa",
+  "muc": "C",
+  "nguon": [
+   "N:lptn1-you"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜ようによっては",
+  "truong": "examples[0].meaningVi",
+  "cu": "Tùy cách nhìn, bức tranh này có thể trông nổi tiếng.",
+  "moi": "Tùy cách nhìn, bức tranh này trông giống mặt người.",
+  "loai": "nghia",
+  "lyDo": "\"trông nổi tiếng\" vô nghĩa",
+  "muc": "C",
+  "nguon": [
+   "N:lptn1-you"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜抜きの",
+  "truong": "comparedWith",
+  "cu": "～なしで có thể dùng với động từ; 抜きの chỉ dùng như tính từ đứng trước danh từ.",
+  "moi": "～なしで / なしの là \"không có\" nói chung; 抜き hàm ý lẽ ra có mà bỏ đi: わさび抜きの寿司 (sushi không cho wasabi). Trước động từ dùng 抜きで.",
+  "loai": "so-sanh",
+  "lyDo": "なしで cũng đi sau danh từ, không đi với động từ",
+  "muc": "C",
+  "nguon": [
+   "N:n2-nukinishite"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜に決まっている",
+  "truong": "examples[0].sentence",
+  "cu": "子供は元気がないに決まっている。",
+  "moi": "子供は甘いものが好きに決まっている。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ khẳng định \"trẻ con đương nhiên không khỏe\", vô lý",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜に決まっている",
+  "truong": "examples[0].pronunciation",
+  "cu": "こどもはげんきがないにきまっている。",
+  "moi": "こどもはあまいものがすきにきまっている。",
+  "loai": "phien-am",
+  "lyDo": "câu cũ khẳng định \"trẻ con đương nhiên không khỏe\", vô lý",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜に決まっている",
+  "truong": "examples[0].meaningVi",
+  "cu": "Trẻ con hẳn là không có sức sống chứ.",
+  "moi": "Trẻ con thì đương nhiên là thích đồ ngọt.",
+  "loai": "nghia",
+  "lyDo": "câu cũ khẳng định \"trẻ con đương nhiên không khỏe\", vô lý",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜つつ",
+  "truong": "comparedWith",
+  "cu": "〜ながら意思相同，但〜ながら更口语，〜つつ更书面。",
+  "moi": "〜ながら cùng nghĩa nhưng dùng khi nói hằng ngày; 〜つつ thiên về văn viết.",
+  "loai": "lan-tieng",
+  "lyDo": "viết bằng tiếng Trung",
+  "muc": "C",
+  "nguon": [
+   "N:n2-tsutsu"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜か否か",
+  "truong": "explanation",
+  "cu": "表示「是否...」，书面语表达方式，常与「〜を」搭配使用。用于正式场合询问某事是否成立。",
+  "moi": "Nghĩa là \"có... hay không\". Văn viết, trang trọng, dùng khi bàn việc gì đó có xảy ra, có đúng hay không.",
+  "loai": "lan-tieng",
+  "lyDo": "giải thích bằng tiếng Trung",
+  "muc": "C",
+  "nguon": [
+   "N:n4-kadouka"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜か否か",
+  "truong": "commonMistakes",
+  "cu": "不要在「か否か」前加「か」，会造成重复。",
+  "moi": "Không thêm か lần nữa trước 「か否か」. Danh từ, tính từ な ghép qua である: 事実であるか否か.",
+  "loai": "lan-tieng",
+  "lyDo": "viết bằng tiếng Trung",
+  "muc": "C",
+  "nguon": [
+   "N:n4-kadouka"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜か否か",
+  "truong": "comparedWith",
+  "cu": "〜かどうか意思相同，但〜か否か更正式、书面。",
+  "moi": "〜かどうか cùng nghĩa, dùng hằng ngày; 〜か否か trang trọng, hay gặp trong văn bản.",
+  "loai": "lan-tieng",
+  "lyDo": "viết bằng tiếng Trung",
+  "muc": "C",
+  "nguon": [
+   "N:n4-kadouka"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜ときたら",
+  "truong": "commonMistakes",
+  "cu": "「ときたら」只能用于人或特定话题，不能用于客观陈述。",
+  "moi": "Dùng cho câu nói khách quan hoặc yêu cầu, rủ rê. Vế sau phải là lời chê, than phiền; không nói 彼ときたら、会いに行こう.",
+  "loai": "lan-tieng",
+  "lyDo": "viết bằng tiếng Trung",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜きらいがある",
+  "truong": "commonMistakes",
+  "cu": "只能用于负面的倾向，不能用于正面情况。",
+  "moi": "Chỉ dùng cho khuynh hướng không tốt, không dùng để khen. Thường không nói về chính mình.",
+  "loai": "lan-tieng",
+  "lyDo": "viết bằng tiếng Trung",
+  "muc": "C",
+  "nguon": [
+   "N:n1-kiraigaaru"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜すら／ですら",
+  "truong": "commonMistakes",
+  "cu": "「すら」比「ですら」更书面，「も」不能替代「すら」的所有用法。",
+  "moi": "Để cả が, を cùng すら. すら thay cho が, を (名前すら書けない); các trợ từ khác giữ lại trước すら: 親にすら言えない.",
+  "loai": "lan-tieng",
+  "lyDo": "viết bằng tiếng Trung",
+  "muc": "C",
+  "nguon": [
+   "N:n1-sura"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜でもって",
+  "truong": "explanation",
+  "cu": "表示「凭借、用、以」，说明手段、方法或原因。书面语，可用于正式场合。",
+  "moi": "Nghĩa là \"bằng, nhờ\". Nêu phương tiện, cách thức, giống 〜で nhưng nhấn mạnh hơn, hơi trang trọng.",
+  "loai": "lan-tieng",
+  "lyDo": "giải thích bằng tiếng Trung",
+  "muc": "C",
+  "nguon": [
+   "N:n1-womotte"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜でもって",
+  "truong": "commonMistakes",
+  "cu": "在口语中「〜でもって」有时会被简化为「で」，但正式场合两者有区别。",
+  "moi": "Trong khẩu ngữ, でもって đứng đầu câu lại nghĩa là \"rồi, thế rồi\" (= それで), khác với mẫu này.",
+  "loai": "lan-tieng",
+  "lyDo": "viết bằng tiếng Trung",
+  "muc": "C",
+  "nguon": [
+   "N:n1-womotte"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜でもって",
+  "truong": "comparedWith",
+  "cu": "〜によって可表示手段和原因，但〜でもって更强调具体的方法或工具。",
+  "moi": "〜によって chỉ cả phương tiện lẫn nguyên nhân; 〜をもって trang trọng hơn 〜でもって, hay dùng trong văn bản.",
+  "loai": "lan-tieng",
+  "lyDo": "viết bằng tiếng Trung",
+  "muc": "C",
+  "nguon": [
+   "N:n1-womotte"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜かと思いきや",
+  "truong": "comparedWith",
+  "cu": "〜かと思うと强调时间紧密，〜かと思いきや强调预期与现实的反差。",
+  "moi": "〜かと思うと nói hai việc nối nhau rất nhanh; 〜かと思いきや nói thực tế trái dự đoán.",
+  "loai": "lan-tieng",
+  "lyDo": "viết bằng tiếng Trung",
+  "muc": "C",
+  "nguon": [
+   "N:n1-katoomoikiya"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜ようとしない",
+  "truong": "explanation",
+  "cu": "表示「根本不想...、迟迟不...」，强调某人完全缺乏做某事的意愿，语气强烈。",
+  "moi": "Nghĩa là \"không chịu, nhất định không...\". Nói người khác không hề có ý muốn làm, thường kèm ý không hài lòng.",
+  "loai": "lan-tieng",
+  "lyDo": "giải thích bằng tiếng Trung",
+  "muc": "C",
+  "nguon": [
+   "N:n3-youtosuru"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜ようとしない",
+  "truong": "commonMistakes",
+  "cu": "只能用于描述他人，第三人称的负面评价，不要用于正面情况。",
+  "moi": "Không dùng cho ý định của chính người nói. Nói về mình thì dùng 〜つもりはない.",
+  "loai": "lan-tieng",
+  "lyDo": "viết bằng tiếng Trung",
+  "muc": "C",
+  "nguon": [
+   "N:n3-youtosuru"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜ようとしない",
+  "truong": "comparedWith",
+  "cu": "〜ない偏向客观描述，〜ようとしない强调主观意愿的缺失，语感更强。",
+  "moi": "〜ない chỉ nói là không làm; 〜ようとしない nhấn mạnh không có ý muốn làm, dù được nhắc hay nên làm.",
+  "loai": "lan-tieng",
+  "lyDo": "viết bằng tiếng Trung",
+  "muc": "C",
+  "nguon": [
+   "N:n3-youtosuru"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜たものではない",
+  "truong": "structure",
+  "cu": "動詞た形＋ものではない",
+  "moi": "動詞可能形のた形＋ものではない（食べられたものではない）",
+  "loai": "cau-truc",
+  "lyDo": "phải dùng thể khả năng",
+  "muc": "C",
+  "nguon": [
+   "N:n2-tamonodewanai"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜たものではない",
+  "truong": "examples[1].sentence",
+  "cu": "彼の口笛は聞いたものではない。",
+  "moi": "彼の口笛は聞けたものではない。",
+  "loai": "vi-du",
+  "lyDo": "phải dùng thể khả năng",
+  "muc": "C",
+  "nguon": [
+   "N:n2-tamonodewanai"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜たものではない",
+  "truong": "examples[1].pronunciation",
+  "cu": "かれのくちぶえはきいたものではない。",
+  "moi": "かれのくちぶえはきけたものではない。",
+  "loai": "phien-am",
+  "lyDo": "theo câu mới",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜たものではない",
+  "truong": "commonMistakes",
+  "cu": "不要和「〜ものではない」（不应该）混淆，〜たものではない 表示程度厉害难以承受。",
+  "moi": "Đừng lẫn với 辞書形＋ものではない (không nên): 聞くものではない là \"không nên hỏi/nghe\", còn 聞けたものではない là \"không nghe nổi\".",
+  "loai": "lan-tieng",
+  "lyDo": "viết bằng tiếng Trung",
+  "muc": "C",
+  "nguon": [
+   "N:n2-tamonodewanai"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜たものではない",
+  "truong": "comparedWith",
+  "cu": "〜ものではない表示伦理上的不应该，〜たものではない表示程度上的难以承受。",
+  "moi": "〜ものではない là lời răn theo lẽ thường; 可能形た＋ものではない là lời chê quá tệ.",
+  "loai": "lan-tieng",
+  "lyDo": "viết bằng tiếng Trung",
+  "muc": "C",
+  "nguon": [
+   "N:n2-tamonodewanai"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜にすぎない",
+  "truong": "commonMistakes",
+  "cu": "Học sinh thường nhầm với 〜に過ぎない (cách viết khác của cùng một từ). Cần phân biệt: にすぎない nhấn mạnh tính chất tầm thường, trong khi 〜に過ぎない dùng trong văn viết trang trọng hơn.",
+  "moi": "Giữ だ trước にすぎない. Sai: 学生だにすぎない. Đúng: 学生にすぎない. すぎない và 過ぎない chỉ là hai cách viết, nghĩa như nhau.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "hai cách viết không khác sắc thái",
+  "muc": "C",
+  "nguon": [
+   "N:n2-nisuginai",
+   "J:suginai1"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜にすぎない",
+  "truong": "comparedWith",
+  "cu": "〜に過ぎない (cách viết: 過ぎない) mang nghĩa tương tự nhưng trang trọng hơn, thường dùng trong văn viết.",
+  "moi": "〜だけだ trung tính; 〜にすぎない hàm ý không đáng kể, không hơn thế, trang trọng hơn.",
+  "loai": "so-sanh",
+  "lyDo": "mục cũ so mẫu với chính nó",
+  "muc": "C",
+  "nguon": [
+   "N:n2-nisuginai",
+   "J:suginai1"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜なくてもいい",
+  "truong": "comparedWith",
+  "cu": "〜지 않아도 됩니다 và 〜지 않아도 괜찮습니다 trong tiếng Hàn đều tương đương về nghĩa.",
+  "moi": "〜なくてもかまいません cùng nghĩa, lịch sự hơn. Trái nghĩa là 〜なければならない (phải làm).",
+  "loai": "lan-tieng",
+  "lyDo": "so với tiếng Hàn, không hợp người học Việt",
+  "muc": "C",
+  "nguon": [
+   "J:nakutemoii"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜たことがある",
+  "truong": "explanation",
+  "cu": "Diễn tả kinh nghiệm đã từng làm điều gì đó, thường dùng với các trạng từ chỉ thời gian như いつか、前に. Nghĩa là 'đã từng...'.",
+  "moi": "Diễn tả kinh nghiệm đã từng làm điều gì đó, thường dùng với các trạng từ chỉ thời gian như 前に、以前. Nghĩa là 'đã từng...'.",
+  "loai": "giai-thich",
+  "lyDo": "いつか không đi với mẫu kinh nghiệm này",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜たことがある",
+  "truong": "commonMistakes",
+  "cu": "Dùng sai thể vì quên rằng phải dùng thể ました cho quá khứ, chính xác là た形 chứ không phải ない形.",
+  "moi": "Dùng thể từ điển: 富士山に登ることがある là \"thỉnh thoảng có leo\". Kinh nghiệm phải dùng た形: 登ったことがある. Không dùng với mốc rất gần như 昨日.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ viết hỏng",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜たことがある",
+  "truong": "comparedWith",
+  "cu": "〜해 본 적이 있다 trong tiếng Hàn mang nghĩa tương đương là 'đã từng làm'. Cả hai đều nhấn mạnh trải nghiệm trong quá khứ.",
+  "moi": "〜た chỉ nói việc đã xảy ra; 〜たことがある nói đã từng có kinh nghiệm. Chưa từng: 〜たことがない.",
+  "loai": "lan-tieng",
+  "lyDo": "so với tiếng Hàn, không hợp người học Việt",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜やすい／〜にくい",
+  "truong": "comparedWith",
+  "cu": "〜하기 쉽다 và 〜하기 어렵다 trong tiếng Hàn tương ứng với やすい và にくい.",
+  "moi": "〜やすい còn nghĩa \"hay bị, dễ xảy ra\" (風邪をひきやすい). Để nói biết làm hay không thì dùng thể khả năng.",
+  "loai": "lan-tieng",
+  "lyDo": "so với tiếng Hàn, không hợp người học Việt",
+  "muc": "C",
+  "nguon": [
+   "N:n4-yasui",
+   "N:n4-nikui"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜てしまう",
+  "truong": "explanation",
+  "cu": "Diễn tả hành động được thực hiện hoàn toàn, thường mang sắc thái tiếc nuối, không thể khôi phục. Trong giao tiếp thường được rút gọn thành ちゃった、じゃった.",
+  "moi": "Diễn tả hành động được thực hiện hoàn toàn, thường mang sắc thái tiếc nuối, không thể khôi phục. Trong giao tiếp thường được rút gọn thành ちゃった、じゃった (từ 〜てしまった, 〜でしまった).",
+  "loai": "giai-thich",
+  "lyDo": "ghi rõ dạng gốc để khỏi lẫn với じゃ",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜たばかり",
+  "truong": "comparedWith",
+  "cu": "〜한ばっかり trong tiếng Hàn cũng diễn tả 'vừa mới làm' tương tự.",
+  "moi": "〜たところ là đúng lúc vừa làm xong; 〜たばかり theo cảm giác người nói, cách đây vài tháng vẫn dùng được.",
+  "loai": "lan-tieng",
+  "lyDo": "so với tiếng Hàn, không hợp người học Việt",
+  "muc": "C",
+  "nguon": [
+   "N:n4-tabakari"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜たまま",
+  "truong": "commonMistakes",
+  "cu": "Dùng sai thể vì まま yêu cầu thể た đứng trước, không phải thể ない, nhầm lẫn với っぱなし có nghĩa tương tự nhưng thiên về tiêu cực hơn.",
+  "moi": "Dùng thể từ điển hoặc て形 trước まま. Sai: 窓を開けてまま寝た. Đúng: 窓を開けたまま寝た. Phủ định vẫn dùng được ない形: 電気を消さないまま寝た.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ nói không dùng thể ない là sai",
+  "muc": "C",
+  "nguon": [
+   "N:n4-mama"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜たまま",
+  "truong": "comparedWith",
+  "cu": "〜한 채로 trong tiếng Hàn tương đương về nghĩa 'cứ giữ nguyên trạng thái'.",
+  "moi": "〜っぱなし cũng là để nguyên nhưng hàm ý chê; 〜たまま trung tính.",
+  "loai": "lan-tieng",
+  "lyDo": "so với tiếng Hàn, không hợp người học Việt",
+  "muc": "C",
+  "nguon": [
+   "N:n4-mama"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜とき",
+  "truong": "comparedWith",
+  "cu": "〜할 때 trong tiếng Hàn tương đương hoàn toàn về nghĩa và cách dùng.",
+  "moi": "〜とき nói một thời điểm; 〜たら, 〜と nói điều kiện hoặc trình tự. 行くとき là trước khi tới nơi, 行ったとき là khi đã tới.",
+  "loai": "lan-tieng",
+  "lyDo": "so với tiếng Hàn, không hợp người học Việt",
+  "muc": "C",
+  "nguon": [
+   "N:n5-toki"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜ましょうか",
+  "truong": "comparedWith",
+  "cu": "〜할까요 trong tiếng Hàn mang nghĩa tương đương là 'chúng ta làm... nhé?' hoặc 'tôi làm... được không?'",
+  "moi": "〜ませんか mời lịch sự, để người nghe quyết định; 〜ましょう chủ động rủ; 〜ましょうか hỏi ý hoặc ngỏ ý giúp.",
+  "loai": "lan-tieng",
+  "lyDo": "so với tiếng Hàn, không hợp người học Việt",
+  "muc": "C",
+  "nguon": [
+   "N:n5-mashouka",
+   "N:n5-masho",
+   "N:n5-masenka"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜ことができる（thể khả thể）",
+  "truong": "title",
+  "cu": "〜ことができる（thể khả thể）",
+  "moi": "〜ことができる（có thể）",
+  "loai": "dien-dat",
+  "lyDo": "\"thể khả thể\" không phải thuật ngữ",
+  "muc": "C",
+  "nguon": [
+   "T:ja072",
+   "T:ja074"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜ことができる（thể khả thể）",
+  "truong": "comparedWith",
+  "cu": "So với 〜できます thường đứng riêng, 〜ことができる nhấn mạnh hơn vào năng lực hoặc sự cho phép.",
+  "moi": "Thể khả năng (話せる) cùng nghĩa, ngắn gọn hơn; 〜ことができる trang trọng hơn, hay gặp trong quy định, thông báo. Danh từ dùng thẳng できる: 日本語ができる.",
+  "loai": "so-sanh",
+  "lyDo": "so sánh cũ không rõ",
+  "muc": "C",
+  "nguon": [
+   "T:ja072",
+   "T:ja074"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜たい（thể diễn tả mong muốn）",
+  "truong": "commonMistakes",
+  "cu": "Dùng たいです cho người khác trực tiếp bị coi là thô lỗ. Nên dùng たいたいと思います hoặc たいようです.",
+  "moi": "Sai: 妹は日本へ行きたいです. Đúng: 妹は日本へ行きたがっています. Hỏi người trên trực tiếp 飲みたいですか cũng kém lịch sự, nên hỏi お飲みになりますか / いかがですか.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "たいたいと思います không tồn tại",
+  "muc": "C",
+  "nguon": [
+   "N:n5-tai",
+   "T:ja067"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜たい（thể diễn tả mong muốn）",
+  "truong": "comparedWith",
+  "cu": "〜たい nhấn mạnh mong muốn cá nhân, còn 〜ほしい là mong muốn có ai đó/điều gì đó.",
+  "moi": "〜たい nhấn mạnh mong muốn cá nhân, còn 〜がほしい là muốn có vật gì; 〜てほしい là muốn người khác làm gì.",
+  "loai": "so-sanh",
+  "lyDo": "nói rõ hai mẫu",
+  "muc": "C",
+  "nguon": [
+   "N:n5-tai",
+   "T:ja067"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜ましょう（thể đề nghị, lời mời）",
+  "truong": "examples[1].sentence",
+  "cu": "私がそれをしましょう。",
+  "moi": "では、始めましょう。",
+  "loai": "vi-du",
+  "lyDo": "\"Để tôi làm\" tự nhiên phải là しましょうか",
+  "muc": "C",
+  "nguon": [
+   "N:n5-masho",
+   "T:ja063"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜ましょう（thể đề nghị, lời mời）",
+  "truong": "examples[1].pronunciation",
+  "cu": "わたしがそれをしましょう",
+  "moi": "では、はじめましょう。",
+  "loai": "phien-am",
+  "lyDo": "\"Để tôi làm\" tự nhiên phải là しましょうか",
+  "muc": "C",
+  "nguon": [
+   "N:n5-masho",
+   "T:ja063"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜ましょう（thể đề nghị, lời mời）",
+  "truong": "examples[1].meaningVi",
+  "cu": "Để tôi làm điều đó.",
+  "moi": "Nào, chúng ta bắt đầu thôi.",
+  "loai": "nghia",
+  "lyDo": "\"Để tôi làm\" tự nhiên phải là しましょうか",
+  "muc": "C",
+  "nguon": [
+   "N:n5-masho",
+   "T:ja063"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜たらどうですか（đề nghị khuyên）",
+  "truong": "structure",
+  "cu": "Động từ thể た + らどうですか",
+  "moi": "Động từ thể た + ら + どうですか",
+  "loai": "cau-truc",
+  "lyDo": "tách rõ たら và どうですか",
+  "muc": "C",
+  "nguon": [
+   "N:n4-taradoodesuka"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜たらどうですか（đề nghị khuyên）",
+  "truong": "explanation",
+  "cu": "Dùng để đưa ra gợi ý, khuyên nhủ ai đó nên làm gì đó. Mềm hơn たらよいです và mang tính thảo luận, đề nghị.",
+  "moi": "Dùng để đưa ra gợi ý, khuyên nhủ ai đó nên làm gì đó. Mang tính gợi ý; với người trên nên tránh vì nghe như dạy bảo.",
+  "loai": "giai-thich",
+  "lyDo": "たらよいです là mẫu khác nghĩa",
+  "muc": "C",
+  "nguon": [
+   "N:n4-taradoodesuka"
+  ],
+  "doiChieu": "trai",
+  "ghiChu": "Bản cũ ghi \"mềm hơn たらよい\". Một nguồn lại nói たらどうですか là gợi ý trực tiếp hơn たほうがいい."
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜ために（mục đích, lý do）",
+  "truong": "explanation",
+  "cu": "Dùng để diễn tả mục đích (để làm gì) hoặc lý do, nguyên nhân của một kết quả. Khi đứng đầu câu thường mang nghĩa 'vì... nên...'.",
+  "moi": "Dùng để diễn tả mục đích (để làm gì) hoặc lý do, nguyên nhân của một kết quả. Nghĩa nguyên nhân thường đi với danh từ + の hoặc thể た (遅れたために).",
+  "loai": "giai-thich",
+  "lyDo": "nghĩa không phụ thuộc vị trí đầu câu",
+  "muc": "C",
+  "nguon": [
+   "N:n4-tameni"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜でしょう（suy đoán, hỏi ý kiến）",
+  "truong": "commonMistakes",
+  "cu": "Phân biệt でしょう với ます (thể quan sát) và ません (phủ định suy đoán). Cần thêm ない trước でしょう.",
+  "moi": "Giữ だ trước でしょう. Sai: 雨だでしょう. Đúng: 雨でしょう. Dùng thể thông thường trước でしょう: 行くでしょう, không nói 行きますでしょう.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ \"cần thêm ない trước でしょう\" là sai",
+  "muc": "C",
+  "nguon": [
+   "T:ja075",
+   "N:n4-deshou"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜とおりに（như, giống như）",
+  "truong": "comparedWith",
+  "cu": "〜ように có nghĩa tương tự nhưng ように nhấn mạnh mục tiêu/kết quả, còn とおりに nhấn mạnh sự giống hệt.",
+  "moi": "〜ように có nghĩa tương tự nhưng ように chỉ là \"giống như, theo như\" nói chung, còn とおりに nhấn mạnh sự giống hệt.",
+  "loai": "so-sanh",
+  "lyDo": "nghĩa \"mục tiêu\" của ように không liên quan ở đây",
+  "muc": "C",
+  "nguon": [
+   "N:n3-toorini"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜おそれはあります（có khả năng xấu xảy ra）",
+  "truong": "title",
+  "cu": "〜おそれはあります（có khả năng xấu xảy ra）",
+  "moi": "〜おそれがあります（có khả năng xấu xảy ra）",
+  "loai": "cau-truc",
+  "lyDo": "mẫu đúng là おそれがある, chính ví dụ cũng dùng が",
+  "muc": "C",
+  "nguon": [
+   "N:n3-osoregaaru"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜たほうがよい（nên làm thì tốt hơn）",
+  "truong": "explanation",
+  "cu": "Dùng để khuyên ai đó nên làm gì đó, diễn tả ý kiến cá nhân cho rằng cách này tốt hơn. Trang trọng hơn dùng たらどうですか.",
+  "moi": "Dùng để khuyên ai đó nên làm gì đó, diễn tả ý kiến cá nhân cho rằng cách này tốt hơn. Mạnh hơn たらどうですか: ngầm ý không làm thì không hay.",
+  "loai": "giai-thich",
+  "lyDo": "khác nhau ở mức độ, không phải độ trang trọng",
+  "muc": "C",
+  "nguon": [
+   "N:n4-hougaii",
+   "J:hougaii",
+   "N:n4-taradoodesuka"
+  ],
+  "doiChieu": "trai",
+  "ghiChu": "Nguồn đồng ý たほうがいい hàm ý \"không làm thì không hay\", nhưng một nguồn nói たらどうですか mới là cách gợi ý trực tiếp hơn."
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜たほうがよい（nên làm thì tốt hơn）",
+  "truong": "comparedWith",
+  "cu": "〜た方がいい tương tự nhưng ほうがよい trang trọng và nghiêm túc hơn, thường dùng trong văn viết hoặc khuyên nhủ quan trọng.",
+  "moi": "〜たほうがいい cùng nghĩa, dùng khi nói hằng ngày; よい trang trọng hơn. 〜たらどうですか chỉ là gợi ý.",
+  "loai": "so-sanh",
+  "lyDo": "hai mục so sánh cùng một mẫu, làm rõ",
+  "muc": "C",
+  "nguon": [
+   "N:n4-hougaii",
+   "J:hougaii",
+   "N:n4-taradoodesuka"
+  ],
+  "doiChieu": "trai",
+  "ghiChu": "Một nguồn nói たらどうですか trực tiếp hơn たほうがいい, khác ý \"chỉ là gợi ý\"."
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜たきり（〜ない）：Từ sau khi... thì không... bao giờ",
+  "truong": "title",
+  "cu": "〜たきり（〜ない）：Từ sau khi... thì không... bao giờ",
+  "moi": "〜たきり（〜ない）：Từ sau khi... thì không... nữa",
+  "loai": "dien-dat",
+  "lyDo": "たきり không có nghĩa \"không bao giờ\"",
+  "muc": "C",
+  "nguon": [
+   "N:n2-kiri",
+   "J:takiri"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜たきり（〜ない）：Từ sau khi... thì không... bao giờ",
+  "truong": "structure",
+  "cu": "Động từ thể quá khứ ＋ きり（＋ động từ phủ định）",
+  "moi": "Động từ thể た + きり，+ câu phủ định / trạng thái kéo dài",
+  "loai": "cau-truc",
+  "lyDo": "cần ghi rõ thể た",
+  "muc": "C",
+  "nguon": [
+   "N:n2-kiri",
+   "J:takiri"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜たきり（〜ない）：Từ sau khi... thì không... bao giờ",
+  "truong": "examples[0].sentence",
+  "cu": "日本を出たきり、故郷に帰っていない。",
+  "moi": "故郷を出たきり、一度も帰っていない。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ rời Nhật mà \"chưa về quê hương\", khó hiểu",
+  "muc": "C",
+  "nguon": [
+   "N:n2-kiri",
+   "J:takiri"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜たきり（〜ない）：Từ sau khi... thì không... bao giờ",
+  "truong": "examples[0].pronunciation",
+  "cu": "にほんを でたきり、こきょうにかえっていない。",
+  "moi": "こきょうをでたきり、いちどもかえっていない。",
+  "loai": "phien-am",
+  "lyDo": "câu cũ rời Nhật mà \"chưa về quê hương\", khó hiểu",
+  "muc": "C",
+  "nguon": [
+   "N:n2-kiri",
+   "J:takiri"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜たきり（〜ない）：Từ sau khi... thì không... bao giờ",
+  "truong": "examples[0].meaningVi",
+  "cu": "Từ khi rời Nhật Bản, tôi chưa về lại quê hương.",
+  "moi": "Từ khi rời quê, tôi chưa về lại lần nào.",
+  "loai": "nghia",
+  "lyDo": "câu cũ rời Nhật mà \"chưa về quê hương\", khó hiểu",
+  "muc": "C",
+  "nguon": [
+   "N:n2-kiri",
+   "J:takiri"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N3",
+  "title": "〜たきり（〜ない）：Từ sau khi... thì không... bao giờ",
+  "truong": "commonMistakes",
+  "cu": "Quên thêm trợ từ phủ định ない phía sau. ～たっきり không có nghĩa là 'chỉ một lần' mà là 'từ lúc đó thì không bao giờ...'. Cần phân biệt với ～だけ（chỉ）dùng để nhấn mạnh số lượng giới hạn.",
+  "moi": "Vế sau là việc diễn tiến bình thường. Sai: 会ったきり、よく話した. Vế sau phải là \"không... nữa\" hoặc trạng thái giữ nguyên (寝たきり). Khác với きり chỉ số lượng: 二人きり là chỉ có hai người.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ khó hiểu, \"không bao giờ\" sai",
+  "muc": "C",
+  "nguon": [
+   "N:n2-kiri",
+   "J:takiri"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N5",
+  "title": "Thể trang trọng của động từ (ます形)",
+  "truong": "explanation",
+  "cu": "Đây là thể trang trọng cơ bản nhất trong tiếng Nhật, dùng khi nói chuyện với người lớn tuổi hoặc trong môi trường công việc. Đuôi ます dùng cho khẳng định, ません cho phủ định hiện tại, ました cho quá khứ khẳng định, ませんでした cho quá khứ phủ định.",
+  "moi": "Đây là thể lịch sự cơ bản, dùng với người chưa thân, người lớn tuổi hoặc trong công việc. Đuôi ます dùng cho khẳng định, ません cho phủ định hiện tại, ました cho quá khứ khẳng định, ませんでした cho quá khứ phủ định.",
+  "loai": "giai-thich",
+  "lyDo": "ます là lịch sự, chưa phải trang trọng nhất",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N5",
+  "title": "〜てもいい (Có thể ~ được không?)",
+  "truong": "title",
+  "cu": "〜てもいい (Có thể ~ được không?)",
+  "moi": "〜てもいい (Được phép ~)",
+  "loai": "dien-dat",
+  "lyDo": "てもいい là câu cho phép, không phải câu hỏi",
+  "muc": "C",
+  "nguon": [
+   "N:n5-temoiidesuka",
+   "T:ja058"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N5",
+  "title": "〜なければならない / 〜ないと (Phải ~, không thì ~)",
+  "truong": "examples[0].sentence",
+  "cu": "明日、考试があるから勉強しなければならない。",
+  "moi": "明日、試験があるから勉強しなければならない。",
+  "loai": "lan-tieng",
+  "lyDo": "câu cũ dùng chữ Trung 考试, phiên âm bịa",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N5",
+  "title": "〜なければならない / 〜ないと (Phải ~, không thì ~)",
+  "truong": "examples[0].pronunciation",
+  "cu": "あした、こうしてんがあるからべんきょうしなければならない。",
+  "moi": "あした、しけんがあるからべんきょうしなければならない。",
+  "loai": "phien-am",
+  "lyDo": "câu cũ dùng chữ Trung 考试, phiên âm bịa",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N5",
+  "title": "〜なければならない / 〜ないと (Phải ~, không thì ~)",
+  "truong": "comparedWith",
+  "cu": "〜なければない tương tự như 〜ないと nhưng trang trọng và formal hơn.",
+  "moi": "〜なければならない dùng cả khi viết; 〜ないと là khẩu ngữ, thường lược いけない ở cuối.",
+  "loai": "dien-dat",
+  "lyDo": "〜なければない không tồn tại",
+  "muc": "C",
+  "nguon": [
+   "N:n5-nakerebanaranai"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N5",
+  "title": "〜てから (Sau khi ~ thì ~)",
+  "truong": "comparedWith",
+  "cu": "〜前に diễn tả hành động chưa xảy ra (trước khi ~), còn てから diễn tả hành động đã xảy ra (sau khi ~).",
+  "moi": "〜前に là trước khi, đi với thể từ điển (食べる前に); 〜てから là sau khi, đi với て形. 〜たあとで cũng là sau khi, không nhấn \"làm xong cái này đã\".",
+  "loai": "so-sanh",
+  "lyDo": "てから dùng cả cho việc chưa xảy ra",
+  "muc": "C",
+  "nguon": [
+   "N:n5-tekara"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜をよそに",
+  "truong": "commonMistakes",
+  "cu": "Không nên dùng với động từ tích cực hoặc khi nói về chính mình.",
+  "moi": "Trước をよそに là danh từ như 心配, 批判, 期待; không dùng để nói về chính mình.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "\"động từ tích cực\" không đúng, mẫu này đi với danh từ",
+  "muc": "C",
+  "nguon": [
+   "N:n1-woyosoni",
+   "J:yosoni"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜はさておき",
+  "truong": "commonMistakes",
+  "cu": "Có thể nhầm với 〜はおいて (ngoài ra, trừ).",
+  "moi": "Lẫn với 〜をおいて (ngoài... ra thì không có ai/cái nào khác): 彼をおいて適任者はいない.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "〜はおいて không phải mẫu đó",
+  "muc": "C",
+  "nguon": [
+   "N:n2-grammarasateoki"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜と相まって",
+  "truong": "examples[0].sentence",
+  "cu": "暖かい陽気と美しい花見景色が相まって、最高の春となった。",
+  "moi": "暖かい天気が満開の桜と相まって、最高の花見になった。",
+  "loai": "lan-tieng",
+  "lyDo": "phiên âm cũ lẫn chữ Hàn, chữ Trung; 花見景色 không tự nhiên",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜と相まって",
+  "truong": "examples[0].pronunciation",
+  "cu": "あたたかいようきと 아름다운花儿みけしきがあ相まって、さいこうのはるとなった。",
+  "moi": "あたたかいてんきがまんかいのさくらとあいまって、さいこうのはなみになった。",
+  "loai": "phien-am",
+  "lyDo": "phiên âm cũ lẫn chữ Hàn, chữ Trung; 花見景色 không tự nhiên",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜と相まって",
+  "truong": "examples[0].meaningVi",
+  "cu": "Thời tiết ấm áp kết hợp với cảnh hoa anh đào đẹp, tạo nên một mùa xuân tuyệt vời nhất.",
+  "moi": "Thời tiết ấm áp cộng với hoa anh đào nở rộ đã tạo nên một buổi ngắm hoa tuyệt vời.",
+  "loai": "nghia",
+  "lyDo": "phiên âm cũ lẫn chữ Hàn, chữ Trung; 花見景色 không tự nhiên",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜を余儀なくされる",
+  "truong": "commonMistakes",
+  "cu": "Cần phân biệt với 〜余儀なくする (tự ép buộc mình) - đây là bị động, không phải chủ động.",
+  "moi": "Lẫn với 〜を余儀なくさせる. 余儀なくされる: người chịu buộc phải làm; 余儀なくさせる: hoàn cảnh ép người khác phải làm (台風が中止を余儀なくさせた).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "余儀なくする không có nghĩa \"tự ép mình\"",
+  "muc": "C",
+  "nguon": [
+   "N:n1-woyoginakusareru"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ば〜ほど",
+  "truong": "commonMistakes",
+  "cu": "Cả hai vế phải cùng chủ ngữ và cùng chủ đề, nếu khác nhau cần thêm どちらも.",
+  "moi": "Bỏ lặp từ hoặc dùng thể た. Phải lặp cùng một từ: 考えれば考えるほど. する thành すればするほど. Hai vế không cần cùng chủ ngữ: 値段が高ければ高いほど客が減る.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ bắt buộc cùng chủ ngữ là sai, どちらも không liên quan",
+  "muc": "C",
+  "nguon": [
+   "N:n3-hodo"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜うが〜うが（〜ても〜ても）",
+  "truong": "commonMistakes",
+  "cu": "Nhầm lẫn thể từ vựng: dùng thể ます hoặc たい thay vì thể う.",
+  "moi": "Dùng thể thông thường thay cho thể ý chí. Sai: 雨が降るが、雪が降るが. Đúng: 雨が降ろうが、雪が降ろうが. Cặp phủ định dùng まい: 行こうが行くまいが.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "\"thể từ vựng\" và cách nói cũ khó hiểu",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜うが〜うが（〜ても〜ても）",
+  "truong": "comparedWith",
+  "cu": "〜ても similar nhưng ít trang trọng hơn. 〜うが〜うが mang tính văn phong hơn.",
+  "moi": "〜ても cùng nghĩa, ít trang trọng hơn. 〜うが〜うが thiên về văn viết, giọng mạnh hơn.",
+  "loai": "dien-dat",
+  "lyDo": "lẫn tiếng Anh",
+  "muc": "C",
+  "nguon": [
+   "N:n1-youga"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜にかかわらず／にもかかわらず",
+  "truong": "comparedWith",
+  "cu": "〜ても similar nhưng にかかわらず trang trọng và văn viết hơn.",
+  "moi": "〜を問わず cũng là \"bất kể\", đi với danh từ (年齢を問わず). 〜のに cùng nghĩa với にもかかわらず nhưng là khẩu ngữ.",
+  "loai": "dien-dat",
+  "lyDo": "lẫn tiếng Anh",
+  "muc": "C",
+  "nguon": [
+   "N:n2-towazu",
+   "N:n2-nimokakawarazu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜uance",
+  "truong": "title",
+  "cu": "〜uance",
+  "moi": "〜に加え（て）",
+  "loai": "lan-tieng",
+  "lyDo": "tên mục \"uance\" là chữ rác, không phải mẫu tiếng Nhật; hai ví dụ cũ đều nói \"thêm vào đó\" (加之)",
+  "muc": "C",
+  "nguon": [
+   "J:kuwaeru",
+   "J:kuwaeru2",
+   "N:n2-nikuwaete"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜uance",
+  "truong": "structure",
+  "cu": "普通形句子（ナ形ーな／的名）＋uance",
+  "moi": "名詞＋に加え（て）",
+  "loai": "lan-tieng",
+  "lyDo": "công thức cũ là chữ rác",
+  "muc": "C",
+  "nguon": [
+   "J:kuwaeru",
+   "J:kuwaeru2",
+   "N:n2-nikuwaete"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜uance",
+  "truong": "explanation",
+  "cu": "Chỉ nguyên nhân, lý do dẫn đến kết quả. Thường dùng trong văn viết và phát biểu trang trọng. Tương đưuơng với 'bởi vì', 'do', 'tại'.",
+  "moi": "Nghĩa là \"thêm vào..., không chỉ... mà còn\". Nêu một điều đã có rồi cộng thêm điều nữa cùng hướng. Hơi trang trọng, hay dùng trong văn viết.",
+  "loai": "giai-thich",
+  "lyDo": "giải thích cũ nói nguyên nhân, không khớp ví dụ",
+  "muc": "C",
+  "nguon": [
+   "J:kuwaeru",
+   "J:kuwaeru2",
+   "N:n2-nikuwaete"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜uance",
+  "truong": "examples[0].sentence",
+  "cu": "長引く不退 em，加之 fo は精神的に厳しい。",
+  "moi": "長引く病気に加え、失業もして、精神的に厳しい。",
+  "loai": "lan-tieng",
+  "lyDo": "câu cũ lẫn chữ rác, giữ đúng ý của phần dịch",
+  "muc": "C",
+  "nguon": [
+   "J:kuwaeru",
+   "J:kuwaeru2",
+   "N:n2-nikuwaete"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜uance",
+  "truong": "examples[0].pronunciation",
+  "cu": "ながびくふめつぶ，加之ふごうはせいしんてきにきびしい。",
+  "moi": "ながびくびょうきにくわえ、しつぎょうもして、せいしんてきにきびしい。",
+  "loai": "phien-am",
+  "lyDo": "câu cũ lẫn chữ rác, giữ đúng ý của phần dịch",
+  "muc": "C",
+  "nguon": [
+   "J:kuwaeru",
+   "J:kuwaeru2",
+   "N:n2-nikuwaete"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜uance",
+  "truong": "examples[0].meaningVi",
+  "cu": "Bệnh kéo dài không khỏi, thêm vào đó việc mất việc làm khiến tinh thần rất khó khăn.",
+  "moi": "Bệnh kéo dài, thêm vào đó còn mất việc nên tinh thần rất khó khăn.",
+  "loai": "nghia",
+  "lyDo": "câu cũ lẫn chữ rác, giữ đúng ý của phần dịch",
+  "muc": "C",
+  "nguon": [
+   "J:kuwaeru",
+   "J:kuwaeru2",
+   "N:n2-nikuwaete"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜uance",
+  "truong": "examples[1].sentence",
+  "cu": "人口減少，加之労働力不足が深刻化している。",
+  "moi": "人口減少に加えて、労働力不足も深刻化している。",
+  "loai": "lan-tieng",
+  "lyDo": "câu cũ dùng 加之 kiểu Trung",
+  "muc": "C",
+  "nguon": [
+   "J:kuwaeru",
+   "J:kuwaeru2",
+   "N:n2-nikuwaete"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜uance",
+  "truong": "examples[1].pronunciation",
+  "cu": "じんこうげんしょう，加之ろうどうりょくふそくがしんこくかしている。",
+  "moi": "じんこうげんしょうにくわえて、ろうどうりょくぶそくもしんこくかしている。",
+  "loai": "phien-am",
+  "lyDo": "câu cũ dùng 加之 kiểu Trung",
+  "muc": "C",
+  "nguon": [
+   "J:kuwaeru",
+   "J:kuwaeru2",
+   "N:n2-nikuwaete"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜uance",
+  "truong": "examples[1].meaningVi",
+  "cu": "Sự suy giảm dân số, cùng với đó là tình trạng thiếu hụt nhân lực đang ngày càng nghiêm trọng.",
+  "moi": "Cùng với sự suy giảm dân số, tình trạng thiếu lao động cũng ngày càng nghiêm trọng.",
+  "loai": "nghia",
+  "lyDo": "câu cũ dùng 加之 kiểu Trung",
+  "muc": "C",
+  "nguon": [
+   "J:kuwaeru",
+   "J:kuwaeru2",
+   "N:n2-nikuwaete"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜uance",
+  "truong": "commonMistakes",
+  "cu": "Dùng trong hội thoại thông thường, nên dùng ～再加上, ～も.",
+  "moi": "Hai điều phải cùng hướng (cùng tốt hoặc cùng xấu). Vế sau hay có も.",
+  "loai": "lan-tieng",
+  "lyDo": "viết bằng tiếng Trung",
+  "muc": "C",
+  "nguon": [
+   "J:kuwaeru",
+   "J:kuwaeru2",
+   "N:n2-nikuwaete"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜uance",
+  "truong": "comparedWith",
+  "cu": "～再加上 nhẹ nhàng hơn trong hội thoại, ～uance mang tính trang trọng, văn viết.",
+  "moi": "〜だけでなく dùng khi nói hằng ngày; 〜に加えて trang trọng hơn. 〜上に cũng là \"thêm vào đó\" nhưng đi với câu, tính từ.",
+  "loai": "lan-tieng",
+  "lyDo": "viết bằng tiếng Trung",
+  "muc": "C",
+  "nguon": [
+   "J:kuwaeru",
+   "J:kuwaeru2",
+   "N:n2-nikuwaete"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜を込めて",
+  "truong": "examples[1].sentence",
+  "cu": "彼は声を込めて歌った。",
+  "moi": "感謝の気持ちを込めて、手紙を書いた。",
+  "loai": "vi-du",
+  "lyDo": "声を込めて không tự nhiên, thường là 心を込めて, 力を込めて",
+  "muc": "C",
+  "nguon": [
+   "N:n3-wokomete"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜を込めて",
+  "truong": "examples[1].pronunciation",
+  "cu": "かれはこえを込めてうたった。",
+  "moi": "かんしゃのきもちをこめて、てがみをかいた。",
+  "loai": "phien-am",
+  "lyDo": "声を込めて không tự nhiên, thường là 心を込めて, 力を込めて",
+  "muc": "C",
+  "nguon": [
+   "N:n3-wokomete"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜を込めて",
+  "truong": "examples[1].meaningVi",
+  "cu": "Anh ấy hát với tất cả sức lực của giọng nói.",
+  "moi": "Tôi viết thư với tất cả lòng biết ơn.",
+  "loai": "nghia",
+  "lyDo": "声を込めて không tự nhiên, thường là 心を込めて, 力を込めて",
+  "muc": "C",
+  "nguon": [
+   "N:n3-wokomete"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜を込めて",
+  "truong": "commonMistakes",
+  "cu": "Không nhầm với 〜込めて vì sai chính tả, đúng là を込めて.",
+  "moi": "Trước を込めて phải là danh từ chỉ tình cảm, sức lực, ý nguyện: 心, 愛, 感謝, 願い, 力. Trước danh từ dùng を込めた: 心を込めた贈り物.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ so 込めて với chính nó",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜を込めて",
+  "truong": "comparedWith",
+  "cu": "〜込めて nhấn mạnh tập trung, còn 〜込めて mang nghĩa trao hết tâm huyết.",
+  "moi": "〜でいっぱい chỉ nói đầy ắp cảm xúc; 〜を込めて nói gửi tình cảm đó vào việc làm.",
+  "loai": "so-sanh",
+  "lyDo": "lời cũ so 込めて với chính nó",
+  "muc": "C",
+  "nguon": [
+   "N:n3-wokomete"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜に違いない（にちがいない）",
+  "truong": "examples[1].sentence",
+  "cu": "忙しそうにしていたら、成功に違いない。",
+  "moi": "電気がついているから、彼は家にいるに違いない。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ vô lý (trông bận rộn thì \"chắc thành công\")",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜に違いない（にちがいない）",
+  "truong": "examples[1].pronunciation",
+  "cu": "いそがしそうにしていたら、せいこうにちがいない。",
+  "moi": "でんきがついているから、かれはいえにいるにちがいない。",
+  "loai": "phien-am",
+  "lyDo": "câu cũ vô lý (trông bận rộn thì \"chắc thành công\")",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜に違いない（にちがいない）",
+  "truong": "examples[1].meaningVi",
+  "cu": "Nếu làm việc bận rộn như vậy, hẳn là sẽ thành công.",
+  "moi": "Đèn đang sáng nên chắc chắn là anh ấy ở nhà.",
+  "loai": "nghia",
+  "lyDo": "câu cũ vô lý (trông bận rộn thì \"chắc thành công\")",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜ながら（も）",
+  "truong": "commonMistakes",
+  "cu": "ながら chỉ nối hai vế cùng chủ ngữ. Không dùng khi hai vế có chủ ngữ khác nhau.",
+  "moi": "Nghĩa \"vừa... vừa\" cần cùng một chủ ngữ. Sai: 母が料理をしながら、私は勉強した. Hai người khác nhau thì dùng 〜間 / 〜ている間に.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "thêm câu sai, giới hạn đúng nghĩa",
+  "muc": "C",
+  "nguon": [
+   "N:n2-nagara"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜ざるを得ない（ざるをえない）",
+  "truong": "comparedWith",
+  "cu": "〜ないわけにはいかない mang nghĩa tương tự nhưng trang trọng hơn và nhấn mạnh nghĩa vụ hơn.",
+  "moi": "〜ないわけにはいかない nghiêng về nghĩa vụ, tình lý xã hội; 〜ざるを得ない nói hoàn cảnh không cho lựa chọn khác, giọng cứng hơn.",
+  "loai": "so-sanh",
+  "lyDo": "ざるを得ない mới là dạng trang trọng hơn",
+  "muc": "C",
+  "nguon": [
+   "N:n2-zaruoenai",
+   "J:zaru"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜ものです",
+  "truong": "examples[1].sentence",
+  "cu": "光陰矢のように過ぎるものだ。",
+  "moi": "時間がたつのは早いものだ。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ không tự nhiên, phiên âm sai すぐもの",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜ものです",
+  "truong": "examples[1].pronunciation",
+  "cu": "こういんやのようにすぐものだ。",
+  "moi": "じかんがたつのははやいものだ。",
+  "loai": "phien-am",
+  "lyDo": "câu cũ không tự nhiên, phiên âm sai すぐもの",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜ものです",
+  "truong": "examples[1].meaningVi",
+  "cu": "Thời gian trôi qua nhanh như mũi tên vậy.",
+  "moi": "Thời gian trôi qua thật nhanh.",
+  "loai": "nghia",
+  "lyDo": "câu cũ không tự nhiên, phiên âm sai すぐもの",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜たあげく（に）",
+  "truong": "examples[0].sentence",
+  "cu": "長い議論のあげく、結論が出た。",
+  "moi": "長い口論のあげく、二人は別れてしまった。",
+  "loai": "vi-du",
+  "lyDo": "あげく đi với kết quả xấu; câu cũ kết quả trung tính, phiên âm sai",
+  "muc": "C",
+  "nguon": [
+   "J:ageku",
+   "J:ageku2",
+   "N:n2-ageku"
+  ],
+  "doiChieu": "trai",
+  "ghiChu": "Đại từ tuyền không đòi kết quả xấu (có ví dụ さんざん迷ったあげく買ってしまった); trang dạy tiếng nói thường là kết quả xấu."
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜たあげく（に）",
+  "truong": "examples[0].pronunciation",
+  "cu": "ながいろんぎのあげく、けつろんができた。",
+  "moi": "ながいこうろんのあげく、ふたりはわかれてしまった。",
+  "loai": "phien-am",
+  "lyDo": "あげく đi với kết quả xấu; câu cũ kết quả trung tính, phiên âm sai",
+  "muc": "C",
+  "nguon": [
+   "J:ageku",
+   "J:ageku2",
+   "N:n2-ageku"
+  ],
+  "doiChieu": "trai",
+  "ghiChu": "Như câu tiếng Nhật ở trên."
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜たあげく（に）",
+  "truong": "examples[0].meaningVi",
+  "cu": "Sau một cuộc tranh luận dài, cuối cùng cũng đưa ra kết luận.",
+  "moi": "Sau một hồi cãi nhau dài, rốt cuộc hai người chia tay.",
+  "loai": "nghia",
+  "lyDo": "あげく đi với kết quả xấu; câu cũ kết quả trung tính, phiên âm sai",
+  "muc": "C",
+  "nguon": [
+   "J:ageku",
+   "J:ageku2",
+   "N:n2-ageku"
+  ],
+  "doiChieu": "trai",
+  "ghiChu": "Như câu tiếng Nhật ở trên."
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜にとどまらず",
+  "truong": "comparedWith",
+  "cu": "〜뿐만 아니라 tương đương nhưng trang trọng hơn, còn 〜にとどまらず nhấn mạnh ranh giới ban đầu bị vượt qua.",
+  "moi": "〜だけでなく dùng khi nói hằng ngày; 〜にとどまらず trang trọng, nhấn mạnh đã vượt ra ngoài phạm vi ban đầu.",
+  "loai": "lan-tieng",
+  "lyDo": "so với tiếng Hàn, không hợp người học Việt",
+  "muc": "C",
+  "nguon": [
+   "N:n1-nitodomarazu"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ばこそ",
+  "truong": "commonMistakes",
+  "cu": "Hay dùng nhầm với ただ〜から, không có sức nhấn mạnh bằng.",
+  "moi": "Dùng cho lý do xấu hoặc lý do đơn thuần. Vế trước là lý do tốt đẹp, vế sau thường kết bằng のだ: 君のためを思えばこそ言うのだ.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "ただ〜から không phải mẫu dễ lẫn",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜んばかり",
+  "truong": "examples[0].sentence",
+  "cu": "娘は泣き出さんばかりに泣いていた。",
+  "moi": "彼は今にも殴りかからんばかりの勢いだった。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ \"khóc như sắp khóc\" vô lý",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜んばかり",
+  "truong": "examples[0].pronunciation",
+  "cu": "むすめはなきださんばかりにないていた。",
+  "moi": "かれはいまにもなぐりかからんばかりのいきおいだった。",
+  "loai": "phien-am",
+  "lyDo": "câu cũ \"khóc như sắp khóc\" vô lý",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜んばかり",
+  "truong": "examples[0].meaningVi",
+  "cu": "Con gái khóc gần như sắp khóc òa lên vậy.",
+  "moi": "Anh ta hùng hổ như sắp lao vào đánh đến nơi.",
+  "loai": "nghia",
+  "lyDo": "câu cũ \"khóc như sắp khóc\" vô lý",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜を禁じえない",
+  "truong": "commonMistakes",
+  "cu": "Dùng với động từ tích cực như 喜ぶ（よろこぶ）sẽ bị coi là không tự nhiên.",
+  "moi": "Ghép với động từ hoặc dùng cho người khác. Trước を phải là danh từ chỉ cảm xúc, chủ thể thường là người nói.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "vấn đề không phải \"động từ tích cực\" mà là phải dùng danh từ",
+  "muc": "C",
+  "nguon": [
+   "J:kinjiru"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜いかんで（は）",
+  "truong": "commonMistakes",
+  "cu": "Nhầm với 〜によって, nhưng いかんで nhấn mạnh ý chí và quyết định của con người hơn.",
+  "moi": "Hiểu nhầm いかんで là \"không được\" (いかん = いけない). Ở đây 如何(いかん) nghĩa là \"thế nào\", いかんで là \"tùy thế nào\".",
+  "loai": "loi-thuong-gap",
+  "lyDo": "いかんで không chỉ nói về ý chí con người",
+  "muc": "C",
+  "nguon": [
+   "J:ikan",
+   "N:n1-ikan",
+   "N:n1-ikannikakawarazu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜いかんで（は）",
+  "truong": "comparedWith",
+  "cu": "〜によって chỉ phương tiện hay nguyên nhân khách quan, còn いかんで nhấn mạnh yếu tố chủ quan quyết định.",
+  "moi": "〜次第で cùng nghĩa, dùng khi nói hằng ngày; 〜いかんで trang trọng. 〜いかんによらず là \"bất kể... thế nào\".",
+  "loai": "so-sanh",
+  "lyDo": "phân biệt cũ (chủ quan / khách quan) không đúng",
+  "muc": "C",
+  "nguon": [
+   "J:ikan",
+   "N:n1-ikan",
+   "N:n1-ikannikakawarazu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ときている",
+  "truong": "structure",
+  "cu": "名詞＋ときている",
+  "moi": "名詞／い形容詞／な形容詞語幹＋ときている（から／ので）",
+  "loai": "cau-truc",
+  "lyDo": "đi được với tính từ",
+  "muc": "C",
+  "nguon": [
+   "J:ikan",
+   "N:n1-ikan",
+   "N:n1-ikannikakawarazu"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ときている",
+  "truong": "explanation",
+  "cu": "Diễn tả 'nói đến... thì', nhấn mạnh đặc điểm tiêu biểu của ai/cái gì đó một cách tự nhiên. Thường dùng để phê phán nhẹ hoặc giải thích lý do hiển nhiên.",
+  "moi": "Nêu một đặc điểm nổi bật rồi kết luận \"đã thế lại... nên đương nhiên là...\". Khẩu ngữ, có ý nhấn mạnh.",
+  "loai": "giai-thich",
+  "lyDo": "\"nói đến... thì\" là nghĩa của ときたら",
+  "muc": "C",
+  "nguon": [
+   "J:ikan",
+   "N:n1-ikan",
+   "N:n1-ikannikakawarazu"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ときている",
+  "truong": "examples[0].sentence",
+  "cu": "初心者ときているから、分からないのは当然だ。",
+  "moi": "この店は安くておいしいときているから、いつも混んでいる。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ không tự nhiên, phiên âm còn chữ Hán",
+  "muc": "C",
+  "nguon": [
+   "J:ikan",
+   "N:n1-ikan",
+   "N:n1-ikannikakawarazu"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ときている",
+  "truong": "examples[0].pronunciation",
+  "cu": "しょしんしゃときているから、ふ分からないのはとうぜんのだ。",
+  "moi": "このみせはやすくておいしいときているから、いつもこんでいる。",
+  "loai": "phien-am",
+  "lyDo": "câu cũ không tự nhiên, phiên âm còn chữ Hán",
+  "muc": "C",
+  "nguon": [
+   "J:ikan",
+   "N:n1-ikan",
+   "N:n1-ikannikakawarazu"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ときている",
+  "truong": "examples[0].meaningVi",
+  "cu": "Vì đang là người mới bắt đầu mà, không biết là chuyện đương nhiên.",
+  "moi": "Quán này đã rẻ lại ngon nên lúc nào cũng đông.",
+  "loai": "nghia",
+  "lyDo": "câu cũ không tự nhiên, phiên âm còn chữ Hán",
+  "muc": "C",
+  "nguon": [
+   "J:ikan",
+   "N:n1-ikan",
+   "N:n1-ikannikakawarazu"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ときている",
+  "truong": "commonMistakes",
+  "cu": "Dùng với động từ, phải là danh từ có tính chất đặc trưng.",
+  "moi": "Lẫn với 〜ときたら (cái... ấy à, ý chê). 〜ときている dùng cho cả điều tốt lẫn điều xấu.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "câu cũ tự mâu thuẫn",
+  "muc": "C",
+  "nguon": [
+   "J:ikan",
+   "N:n1-ikan",
+   "N:n1-ikannikakawarazu"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ましきの",
+  "truong": "title",
+  "cu": "〜ましきの",
+  "moi": "〜まじき（〜にあるまじき）",
+  "loai": "cau-truc",
+  "lyDo": "ましきの không tồn tại; mẫu đúng là まじき",
+  "muc": "C",
+  "nguon": [
+   "J:majiki",
+   "J:majiki2",
+   "N:n1-majiki"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ましきの",
+  "truong": "structure",
+  "cu": "名詞＋ましきの",
+  "moi": "名詞（địa vị, nghề）＋にあるまじき＋名詞／動詞辞書形＋まじき＋名詞",
+  "loai": "cau-truc",
+  "lyDo": "công thức cũ sai mẫu",
+  "muc": "C",
+  "nguon": [
+   "J:majiki",
+   "J:majiki2",
+   "N:n1-majiki"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ましきの",
+  "truong": "explanation",
+  "cu": "Diễn tả 'đúng với phép tắc, như lẽ thường'. Dùng để nói ai đó hành động đúng chuẩn mực xã hội. Khá trang trọng và văn chương.",
+  "moi": "Nghĩa là \"không thể chấp nhận được ở (một người có vai trò đó)\". Phê phán hành vi không xứng với tư cách. Văn viết, rất cứng.",
+  "loai": "giai-thich",
+  "lyDo": "nghĩa cũ \"đúng chuẩn mực\" ngược hẳn nghĩa thật",
+  "muc": "C",
+  "nguon": [
+   "J:majiki",
+   "J:majiki2",
+   "N:n1-majiki"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ましきの",
+  "truong": "examples[0].sentence",
+  "cu": "紳士ましきの振る舞いだった。",
+  "moi": "それは教師にあるまじき行為だ。",
+  "loai": "vi-du",
+  "lyDo": "câu cũ sai mẫu và dịch ngược nghĩa",
+  "muc": "C",
+  "nguon": [
+   "J:majiki",
+   "J:majiki2",
+   "N:n1-majiki"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ましきの",
+  "truong": "examples[0].pronunciation",
+  "cu": "しんしましきのふるまいだった。",
+  "moi": "それはきょうしにあるまじきこういだ。",
+  "loai": "phien-am",
+  "lyDo": "câu cũ sai mẫu và dịch ngược nghĩa",
+  "muc": "C",
+  "nguon": [
+   "J:majiki",
+   "J:majiki2",
+   "N:n1-majiki"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ましきの",
+  "truong": "examples[0].meaningVi",
+  "cu": "Đó là cư xử đúng như một quý ông.",
+  "moi": "Đó là hành vi không thể chấp nhận được ở một giáo viên.",
+  "loai": "nghia",
+  "lyDo": "câu cũ sai mẫu và dịch ngược nghĩa",
+  "muc": "C",
+  "nguon": [
+   "J:majiki",
+   "J:majiki2",
+   "N:n1-majiki"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ましきの",
+  "truong": "commonMistakes",
+  "cu": "Phải dùng với danh từ chỉ người hoặc vai trò xã hội, không dùng cho hoàn cảnh thường ngày.",
+  "moi": "Hiểu ngược thành khen. 教師にあるまじき là \"không đáng có ở một giáo viên\". Hay đi với 行為, 発言, 態度.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ theo nghĩa sai",
+  "muc": "C",
+  "nguon": [
+   "J:majiki",
+   "J:majiki2",
+   "N:n1-majiki"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ましきの",
+  "truong": "comparedWith",
+  "cu": "〜とおり diễn tả 'đúng như', còn 〜ましきの nhấn mạnh phẩm chất đạo đức, hành vi đúng mực.",
+  "moi": "〜べからざる cũng là \"không được phép\", rất cứng; 〜らしい mới là \"đúng chất, đúng kiểu\": 教師らしい.",
+  "loai": "so-sanh",
+  "lyDo": "lời cũ theo nghĩa sai",
+  "muc": "C",
+  "nguon": [
+   "J:majiki",
+   "J:majiki2",
+   "N:n1-majiki"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜なしに（は）",
+  "truong": "structure",
+  "cu": "名詞＋なしに（は）/ 動詞の普通形＋ことなく",
+  "moi": "名詞／動詞辞書形＋こと＋なしに（は）",
+  "loai": "cau-truc",
+  "lyDo": "ことなく là mẫu khác",
+  "muc": "C",
+  "nguon": [
+   "N:n1-nashini",
+   "J:nashini"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜なしに（は）",
+  "truong": "comparedWith",
+  "cu": "〜がなければ/〜がなかったら diễn tả điều kiện thực tế, còn 〜なしに diễn tả mệnh đề trừu tượng, triết lý.",
+  "moi": "〜なければ dùng khi nói hằng ngày; 〜なしに(は) trang trọng hơn. 〜ことなく là \"mà không làm...\", chỉ cách làm.",
+  "loai": "so-sanh",
+  "lyDo": "phân biệt \"thực tế / triết lý\" không có căn cứ",
+  "muc": "C",
+  "nguon": [
+   "N:n1-nashini",
+   "J:nashini"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜かたわら",
+  "truong": "examples[0].sentence",
+  "cu": "ertationを書き上げるかたわら、アルバイトも続けた。",
+  "moi": "彼は会社に勤めるかたわら、小説を書いている。",
+  "loai": "lan-tieng",
+  "lyDo": "câu cũ có chữ rác \"ertation\", phiên âm bịa",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜かたわら",
+  "truong": "examples[0].pronunciation",
+  "cu": "いはくしょをかきあげるかたわら、アルバイトもつづけた。",
+  "moi": "かれはかいしゃにつとめるかたわら、しょうせつをかいている。",
+  "loai": "phien-am",
+  "lyDo": "câu cũ có chữ rác \"ertation\", phiên âm bịa",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜かたわら",
+  "truong": "examples[0].meaningVi",
+  "cu": "Bên cạnh việc hoàn thành luận văn, tôi còn tiếp tục làm thêm.",
+  "moi": "Anh ấy vừa đi làm công ty, vừa viết tiểu thuyết.",
+  "loai": "nghia",
+  "lyDo": "câu cũ có chữ rác \"ertation\", phiên âm bịa",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜もさることながら",
+  "truong": "explanation",
+  "cu": "Diễn tả ý nghĩa '～thì đương nhiên rồi, nhưng ~ cũng quan trọng không kém', dùng để nhấn mạnh rằng ngoài yếu tố chính ra, yếu tố phụ cũng rất đáng chú ý.",
+  "moi": "Diễn tả ý nghĩa '～thì đương nhiên rồi, nhưng ~ còn đáng nói hơn', dùng để nhấn mạnh rằng ngoài yếu tố chính ra, yếu tố phụ cũng rất đáng chú ý.",
+  "loai": "giai-thich",
+  "lyDo": "vế sau là phần được nhấn mạnh",
+  "muc": "C",
+  "nguon": [
+   "N:n1-mosarukotonagara",
+   "J:sarukoto"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ままだ",
+  "truong": "examples[1].sentence",
+  "cu": "三年経っても彼女は同じ場所にいるままだ。",
+  "moi": "三年たっても、部屋は昔のままだ。",
+  "loai": "vi-du",
+  "lyDo": "いるままだ không dùng được",
+  "muc": "C",
+  "nguon": [
+   "N:n4-mama"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ままだ",
+  "truong": "examples[1].pronunciation",
+  "cu": "さんねんたってもかのじょはおなじばしょにいるままだ。",
+  "moi": "さんねんたっても、へやはむかしのままだ。",
+  "loai": "phien-am",
+  "lyDo": "いるままだ không dùng được",
+  "muc": "C",
+  "nguon": [
+   "N:n4-mama"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ままだ",
+  "truong": "examples[1].meaningVi",
+  "cu": "Dù đã ba năm trôi qua, cô ấy vẫn còn ở cùng một chỗ.",
+  "moi": "Đã ba năm trôi qua mà căn phòng vẫn y như xưa.",
+  "loai": "nghia",
+  "lyDo": "いるままだ không dùng được",
+  "muc": "C",
+  "nguon": [
+   "N:n4-mama"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ままだ",
+  "truong": "explanation",
+  "cu": "Diễn tả trạng thái 'vẫn còn ~, vẫn giữ nguyên ~', nhấn mạnh rằng tình trạng vẫn tiếp tục không thay đổi từ trước đến giờ, thường mang nghĩa tiêu cực khi chỉ ra vấn đề chưa được giải quyết.",
+  "moi": "Diễn tả trạng thái 'vẫn còn ~, vẫn giữ nguyên ~', nhấn mạnh rằng tình trạng vẫn tiếp tục không thay đổi từ trước đến giờ. Có thể trung tính hoặc hàm ý chưa được giải quyết.",
+  "loai": "giai-thich",
+  "lyDo": "không phải lúc nào cũng tiêu cực",
+  "muc": "C",
+  "nguon": [
+   "N:n4-mama"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜极みだ",
+  "truong": "title",
+  "cu": "〜极みだ",
+  "moi": "〜極みだ",
+  "loai": "lan-tieng",
+  "lyDo": "极 là chữ Hán giản thể",
+  "muc": "C",
+  "nguon": [
+   "J:kiwami",
+   "N:n1-nokiwami"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜极みだ",
+  "truong": "structure",
+  "cu": "N＋の／Adj＋极みだ",
+  "moi": "名詞＋の極みだ",
+  "loai": "lan-tieng",
+  "lyDo": "chữ giản thể; い形容詞 không ghép thẳng",
+  "muc": "C",
+  "nguon": [
+   "J:kiwami",
+   "N:n1-nokiwami"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜极みだ",
+  "truong": "examples[0].sentence",
+  "cu": "それは同情の极みだ。",
+  "moi": "優勝できて、感激の極みだ。",
+  "loai": "vi-du",
+  "lyDo": "同情の极み lẫn chữ giản thể và không tự nhiên",
+  "muc": "C",
+  "nguon": [
+   "J:kiwami",
+   "N:n1-nokiwami"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜极みだ",
+  "truong": "examples[0].pronunciation",
+  "cu": "それはどうじょうのきわみだ。",
+  "moi": "ゆうしょうできて、かんげきのきわみだ。",
+  "loai": "phien-am",
+  "lyDo": "同情の极み lẫn chữ giản thể và không tự nhiên",
+  "muc": "C",
+  "nguon": [
+   "J:kiwami",
+   "N:n1-nokiwami"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜极みだ",
+  "truong": "examples[0].meaningVi",
+  "cu": "Đó là sự đồng cảm đến cực độ.",
+  "moi": "Được vô địch, tôi xúc động vô cùng.",
+  "loai": "nghia",
+  "lyDo": "同情の极み lẫn chữ giản thể và không tự nhiên",
+  "muc": "C",
+  "nguon": [
+   "J:kiwami",
+   "N:n1-nokiwami"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜极みだ",
+  "truong": "commonMistakes",
+  "cu": "Không dùng cho sự việc xấu một cách quá mức mà chỉ dùng để diễn tả mức độ cảm xúc hoặc tính chất. Không nhầm với ～极まる.",
+  "moi": "Ghép thẳng với tính từ. Phải là danh từ + の: 感激の極み, 光栄の極み, 痛恨の極み, 贅沢の極み. Dùng được cho cả điều tốt lẫn điều xấu.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ cấm dùng cho việc xấu là sai",
+  "muc": "C",
+  "nguon": [
+   "J:kiwami",
+   "N:n1-nokiwami"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜极みだ",
+  "truong": "comparedWith",
+  "cu": "～极まる diễn tả 'cực kỳ ~' như tính từ trừu tượng, còn ～极みだ diễn tả 'sự ~ đến cực độ' như danh từ.",
+  "moi": "〜極まる / 〜極まりない đi với tính từ な, thường ý xấu (失礼極まりない); 〜の極み đi với danh từ.",
+  "loai": "lan-tieng",
+  "lyDo": "lẫn chữ giản thể, phân biệt không rõ",
+  "muc": "C",
+  "nguon": [
+   "J:kiwami",
+   "N:n1-nokiwami"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜をいいことに（して）",
+  "truong": "comparedWith",
+  "cu": "～をものにして mang nghĩa tích cực là tận dụng để đạt thành công, còn ～をいいことに mang nghĩa tiêu cực là lợi dụng để gây hại.",
+  "moi": "～を活かして mang nghĩa tích cực là tận dụng, phát huy, còn ～をいいことに mang nghĩa tiêu cực là lợi dụng để gây hại.",
+  "loai": "so-sanh",
+  "lyDo": "ものにする là \"nắm được, làm chủ được\"",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite waすまされる",
+  "truong": "title",
+  "cu": "〜nite waすまされる",
+  "moi": "〜ではすまされない",
+  "loai": "lan-tieng",
+  "lyDo": "tên mục có chữ rác \"nite wa\"",
+  "muc": "C",
+  "nguon": [
+   "J:sumasu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite waすまされる",
+  "truong": "structure",
+  "cu": "N／Vる＋nite waすまされない",
+  "moi": "名詞／普通形＋では／だけでは＋すまされない",
+  "loai": "lan-tieng",
+  "lyDo": "chữ rác",
+  "muc": "C",
+  "nguon": [
+   "J:sumasu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite waすまされる",
+  "truong": "explanation",
+  "cu": "Diễn tả 'không thể bỏ qua ~, không thể coi thường ~', dùng để nhấn mạnh rằng điều gì đó rất quan trọng, không thể xem nhẹ, và đòi hỏi sự chú ý nghiêm túc.",
+  "moi": "Nghĩa là \"không thể chỉ... là xong, không thể cho qua\". Nói việc nghiêm trọng, phải chịu trách nhiệm hoặc phải làm hơn thế.",
+  "loai": "giai-thich",
+  "lyDo": "nghĩa cũ thiếu ý chính \"không thể cho qua bằng...\"",
+  "muc": "C",
+  "nguon": [
+   "J:sumasu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite waすまされる",
+  "truong": "examples[0].sentence",
+  "cu": "地震の被害は数字nite waすまされない。",
+  "moi": "これだけの事故は「知らなかった」ではすまされない。",
+  "loai": "lan-tieng",
+  "lyDo": "câu cũ có chữ rác, vô nghĩa",
+  "muc": "C",
+  "nguon": [
+   "J:sumasu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite waすまされる",
+  "truong": "examples[0].pronunciation",
+  "cu": "じしんのひがいはすうじnite waすまされない。",
+  "moi": "これだけのじこは「しらなかった」ではすまされない。",
+  "loai": "phien-am",
+  "lyDo": "câu cũ có chữ rác, vô nghĩa",
+  "muc": "C",
+  "nguon": [
+   "J:sumasu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite waすまされる",
+  "truong": "examples[0].meaningVi",
+  "cu": "Thiệt hại của động đất không thể coi nhẹ chỉ qua con số.",
+  "moi": "Tai nạn cỡ này thì không thể nói \"tôi không biết\" là xong.",
+  "loai": "nghia",
+  "lyDo": "câu cũ có chữ rác, vô nghĩa",
+  "muc": "C",
+  "nguon": [
+   "J:sumasu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite waすまされる",
+  "truong": "examples[1].sentence",
+  "cu": "彼女の才能nite waすまされない。",
+  "moi": "謝るだけではすまされない問題だ。",
+  "loai": "lan-tieng",
+  "lyDo": "câu cũ có chữ rác, vô nghĩa",
+  "muc": "C",
+  "nguon": [
+   "J:sumasu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite waすまされる",
+  "truong": "examples[1].pronunciation",
+  "cu": "かのじょのさいのうnite waすまされない。",
+  "moi": "あやまるだけではすまされないもんだいだ。",
+  "loai": "phien-am",
+  "lyDo": "câu cũ có chữ rác, vô nghĩa",
+  "muc": "C",
+  "nguon": [
+   "J:sumasu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite waすまされる",
+  "truong": "examples[1].meaningVi",
+  "cu": "Tài năng của cô ấy không thể bỏ qua được.",
+  "moi": "Đây là chuyện không thể chỉ xin lỗi là xong.",
+  "loai": "nghia",
+  "lyDo": "câu cũ có chữ rác, vô nghĩa",
+  "muc": "C",
+  "nguon": [
+   "J:sumasu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite waすまされる",
+  "truong": "commonMistakes",
+  "cu": "Thường bị nhầm với các cấu trúc phủ định khác nhưng ý nghĩa ở đây là khẳng định sự quan trọng, không phải phủ định đơn thuần.",
+  "moi": "Dùng cho việc nhỏ. Mẫu này có giọng phê phán, đòi trách nhiệm. Trước ではすまされない hay là lời bào chữa hoặc cách xử lý qua loa.",
+  "loai": "lan-tieng",
+  "lyDo": "lời cũ chung chung",
+  "muc": "C",
+  "nguon": [
+   "J:sumasu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite waすまされる",
+  "truong": "comparedWith",
+  "cu": "～にとどまらない nhấn mạnh phạm vi mở rộng, còn ～nite waすまされない nhấn mạnh tầm quan trọng không thể coi thường.",
+  "moi": "〜ではすまない cùng nghĩa, nhẹ hơn; 〜にとどまらない chỉ nói phạm vi lan rộng, không có ý trách.",
+  "loai": "lan-tieng",
+  "lyDo": "có chữ rác",
+  "muc": "C",
+  "nguon": [
+   "J:sumasu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite iruのだった",
+  "truong": "title",
+  "cu": "〜nite iruのだった",
+  "moi": "〜のだった",
+  "loai": "lan-tieng",
+  "lyDo": "tên mục có chữ rác \"nite iru\"",
+  "muc": "C",
+  "nguon": [
+   "J:nodatta",
+   "J:nodatta2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite iruのだった",
+  "truong": "structure",
+  "cu": "Vる＋nite iruのだった",
+  "moi": "動詞辞書形／た形＋のだった（んだった）",
+  "loai": "lan-tieng",
+  "lyDo": "chữ rác",
+  "muc": "C",
+  "nguon": [
+   "J:nodatta",
+   "J:nodatta2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite iruのだった",
+  "truong": "explanation",
+  "cu": "Diễn tả 'hóa ra là ~, thì ra là ~', dùng để diễn tả sự bất ngờ hoặc phát hiện ra điều gì đó, thường dùng khi nhận ra sự thật ngược với suy nghĩ trước đó.",
+  "moi": "Có ba cách dùng: (1) tiếc là đã không làm: \"biết thế đã...\" (thường 〜ておくのだった); (2) trong truyện kể, nhấn mạnh sự việc ở cuối đoạn; (3) sực nhớ ra điều mình vốn đã biết, hay gặp dạng 〜んだった: そうだ、今日は休みなんだった.",
+  "loai": "giai-thich",
+  "lyDo": "bản cũ chỉ nói \"hoá ra\", thiếu các cách dùng có trong nguồn",
+  "muc": "C",
+  "nguon": [
+   "J:nodatta",
+   "J:nodatta2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite iruのだった",
+  "truong": "examples[0].sentence",
+  "cu": "この問題がこんなに難しいnite iruのだった。",
+  "moi": "もっと早く相談しておくのだった。",
+  "loai": "lan-tieng",
+  "lyDo": "câu cũ có chữ rác",
+  "muc": "C",
+  "nguon": [
+   "J:nodatta",
+   "J:nodatta2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite iruのだった",
+  "truong": "examples[0].pronunciation",
+  "cu": "このもんだいがこんなにむずかしいnite iruのだった。",
+  "moi": "もっとはやくそうだんしておくのだった。",
+  "loai": "phien-am",
+  "lyDo": "câu cũ có chữ rác",
+  "muc": "C",
+  "nguon": [
+   "J:nodatta",
+   "J:nodatta2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite iruのだった",
+  "truong": "examples[0].meaningVi",
+  "cu": "Hóa ra vấn đề này khó đến như vậy.",
+  "moi": "Biết thế đã bàn sớm hơn.",
+  "loai": "nghia",
+  "lyDo": "câu cũ có chữ rác",
+  "muc": "C",
+  "nguon": [
+   "J:nodatta",
+   "J:nodatta2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite iruのだった",
+  "truong": "examples[1].sentence",
+  "cu": "彼はフランス語ができるnite iruのだった。",
+  "moi": "こうして二人は、また出会うのだった。",
+  "loai": "lan-tieng",
+  "lyDo": "câu cũ có chữ rác",
+  "muc": "C",
+  "nguon": [
+   "J:nodatta",
+   "J:nodatta2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite iruのだった",
+  "truong": "examples[1].pronunciation",
+  "cu": "かれはフランスごができるnite iruのだった。",
+  "moi": "こうしてふたりは、またであうのだった。",
+  "loai": "phien-am",
+  "lyDo": "câu cũ có chữ rác",
+  "muc": "C",
+  "nguon": [
+   "J:nodatta",
+   "J:nodatta2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite iruのだった",
+  "truong": "examples[1].meaningVi",
+  "cu": "Hóa ra anh ấy có thể nói tiếng Pháp.",
+  "moi": "Thế là hai người lại gặp nhau.",
+  "loai": "nghia",
+  "lyDo": "câu cũ có chữ rác",
+  "muc": "C",
+  "nguon": [
+   "J:nodatta",
+   "J:nodatta2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite iruのだった",
+  "truong": "commonMistakes",
+  "cu": "Không dùng để nói về sự việc đang xảy ra, mà dùng khi phát hiện ra điều mới mẻ hoặc ngược với kỳ vọng. Cần phân biệt với ～たのだ.",
+  "moi": "Dùng た形 khi muốn nói tiếc: 相談したのだった chỉ là kể lại hoặc sực nhớ ra. Tiếc vì không làm phải là thể từ điển: 相談するのだった / 相談しておくのだった.",
+  "loai": "lan-tieng",
+  "lyDo": "có chữ rác",
+  "muc": "C",
+  "nguon": [
+   "J:nodatta",
+   "J:nodatta2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜nite iruのだった",
+  "truong": "comparedWith",
+  "cu": "～たのだ dùng để giải thích lý do hoặc làm rõ, còn ～nite iruのだった dùng để thể hiện sự bất ngờ khi phát hiện ra điều gì đó.",
+  "moi": "〜ばよかった cũng là tiếc, dùng phổ biến hơn: 相談すればよかった. 〜のだ giải thích lý do.",
+  "loai": "lan-tieng",
+  "lyDo": "có chữ rác",
+  "muc": "C",
+  "nguon": [
+   "J:nodatta",
+   "J:nodatta2"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜べく",
+  "truong": "commonMistakes",
+  "cu": "Với động từ する, dùng するべく chứ không dùng すべく trong cách dùng thông thường. Không dùng cho mục đích vô ý hoặc hiện tượng tự nhiên.",
+  "moi": "Với する, cả すべく lẫn するべく đều đúng, すべく hay gặp hơn. Vế sau không dùng câu nhờ vả, mệnh lệnh. Không dùng cho mục đích vô ý hoặc hiện tượng tự nhiên.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ cấm すべく, trái với chính ví dụ 解決すべく",
+  "muc": "C",
+  "nguon": [
+   "J:beku",
+   "J:beku2"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ごとく",
+  "truong": "structure",
+  "cu": "Nの＋ごとく／V辞書形＋がごとく",
+  "moi": "Nの＋ごとく／V辞書形・た形＋(が)ごとく",
+  "loai": "cau-truc",
+  "lyDo": "が không bắt buộc",
+  "muc": "C",
+  "nguon": [
+   "N:n1-gotoki"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜ごとく",
+  "truong": "commonMistakes",
+  "cu": "Không dùng nhiều trong hội thoại thông thường vì mang sắc thái văn chương. Với động từ, cần dùng dạng Vるがごとく.",
+  "moi": "Không dùng nhiều trong hội thoại thông thường vì mang sắc thái văn chương. Trước danh từ dùng ごとき: 風のごとき速さ. Cuối câu dùng ごとし: 光陰矢のごとし.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "động từ + ごとく không có が vẫn đúng (前述したごとく)",
+  "muc": "C",
+  "nguon": [
+   "N:n1-gotoki"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N1",
+  "title": "〜にして",
+  "truong": "commonMistakes",
+  "cu": "Trong nghĩa thời điểm, thường đi với tuổi tác hoặc giai đoạn như 今にして, この時にして. Không nhầm với にして là dạng liên kết đơn giản của trợ từ に và động từ する.",
+  "moi": "Bỏ 初めて, ようやく ở vế sau khiến câu mất ý \"mãi đến lúc đó\". Nghĩa kia: 彼は医者にして小説家だ (vừa là bác sĩ vừa là nhà văn).",
+  "loai": "loi-thuong-gap",
+  "lyDo": "この時にして không tự nhiên; thêm ví dụ cho nghĩa thứ hai",
+  "muc": "C",
+  "nguon": [
+   "N:n1-nishite"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜にかたくない",
+  "truong": "structure",
+  "cu": "Vる・N＋にかたくない",
+  "moi": "N（想像・理解・察する）＋にかたくない",
+  "loai": "cau-truc",
+  "lyDo": "chỉ đi với vài từ cố định",
+  "muc": "C",
+  "nguon": [
+   "N:n1-nikatakunai"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜ことなく",
+  "truong": "commonMistakes",
+  "cu": "Không dùng với ý muốn, mệnh lệnh hoặc lời mời ở vế sau. Không nhầm với 〜ないで, vì 〜ことなく có sắc thái trang trọng và nhấn mạnh sự không xảy ra của hành động.",
+  "moi": "Dùng trong hội thoại thân mật. Nói hằng ngày dùng 〜ないで: 休まないで働いた. 〜ことなく nhấn mạnh việc đáng lẽ dễ xảy ra mà không xảy ra. Vế sau vẫn có thể là lời khuyên: 諦めることなく続けてください.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "lời cũ cấm mệnh lệnh ở vế sau là sai",
+  "muc": "C",
+  "nguon": [
+   "N:n2-kotonaku"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜ことなく",
+  "truong": "comparedWith",
+  "cu": "〜ずに thường dùng trong hội thoại và mô tả hành động không làm, còn 〜ことなく trang trọng hơn và hay dùng trong câu tường thuật.",
+  "moi": "〜ないで dùng khi nói hằng ngày; 〜ずに hơi trang trọng; 〜ことなく trang trọng nhất, hay gặp trong văn viết.",
+  "loai": "so-sanh",
+  "lyDo": "〜ずに không phải dạng khẩu ngữ",
+  "muc": "C",
+  "nguon": [
+   "N:n2-kotonaku"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N2",
+  "title": "〜得る",
+  "truong": "explanation",
+  "cu": "Dùng để diễn tả một việc có khả năng xảy ra hoặc có thể thực hiện được. Dạng phủ định 〜得ない thường nhấn mạnh rằng điều đó không thể xảy ra hoặc không thể chấp nhận được.",
+  "moi": "Dùng để diễn tả một việc có khả năng xảy ra hoặc có thể thực hiện được. Dạng phủ định 〜得ない (đọc là えない) nhấn mạnh rằng điều đó không thể xảy ra.",
+  "loai": "giai-thich",
+  "lyDo": "得ない không có nghĩa \"không chấp nhận được\"; thêm cách đọc",
+  "muc": "C",
+  "nguon": [
+   "N:n2-uru"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N5",
+  "title": "Thể て — cách chia và vai trò",
+  "truong": "structure",
+  "cu": "V nhóm 1: う→って, く→いて, ぐ→いで, す→して, む/ぶ/ぬ→んで ／ nhóm 2: る→て ／ 来る→きて, する→して",
+  "moi": "V nhóm 1: う/つ/る→って, く→いて, ぐ→いで, す→して, む/ぶ/ぬ→んで ／ nhóm 2: る→て ／ 来る→きて, する→して",
+  "loai": "cau-truc",
+  "lyDo": "thiếu đuôi つ, る (待って, 帰って)",
+  "muc": "C",
+  "doiChieu": "chua-co"
+ },
+ {
+  "nn": "ja",
+  "level": "N5",
+  "title": "〜なくてもいいです — không cần làm...",
+  "truong": "commonMistakes",
+  "cu": "❌ 来ないでもいいです → ✅ 来なくてもいいです (ない → なくて)",
+  "moi": "❌ 来なくもいいです → ✅ 来なくてもいいです (đừng bỏ sót て) | Mức độ dùng: 来なくてもいいです là dạng chuẩn trong sách và bài thi; 来ないでもいいです vẫn nghe trong khẩu ngữ.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "来ないでもいい vẫn được dùng trong khẩu ngữ, không nên gạch là sai",
+  "muc": "C",
+  "nguon": [
+   "J:nakutemoii",
+   "J:naidemoii2"
+  ],
+  "doiChieu": "trai",
+  "ghiChu": "Diễn đàn Bunpro: người nói ないでもいい có trong từ điển nhưng hiếm, người nói hay nghe. Không có nguồn hạng 1."
+ },
+ {
+  "nn": "ja",
+  "level": "N5",
+  "title": "〜のが好きです／上手です／下手です — thích／giỏi／kém làm gì",
+  "truong": "commonMistakes",
+  "cu": "❌ 泳ぐことが好き và 泳ぐのが好き đều đúng, nhưng ❌ 泳ぎのが好き là sai (phải dùng thể từ điển + の)",
+  "moi": "✅ 泳ぐことが好き và 泳ぐのが好き đều đúng, nhưng ❌ 泳ぎのが好き là sai (phải dùng thể từ điển + の)",
+  "loai": "dien-dat",
+  "lyDo": "đánh dấu sai cho câu đúng",
+  "muc": "C",
+  "nguon": [
+   "T:ja070",
+   "T:ja080"
+  ],
+  "doiChieu": "mot-phan"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "〜と言いました／〜と言っていました — đã nói rằng...",
+  "truong": "comparedWith",
+  "cu": "〜そうです (truyền văn) = \"nghe nói\" không rõ nguồn; 〜と言っていました = truyền đạt lời của người cụ thể.",
+  "moi": "〜そうです (truyền văn) = \"nghe nói\", nguồn có thể là tin tức, người khác (〜によると); 〜と言っていました = truyền đạt lời của người cụ thể.",
+  "loai": "so-sanh",
+  "lyDo": "そうです thường nêu được nguồn, xem mục 〜そうです (2)",
+  "muc": "C",
+  "nguon": [
+   "J:soudesu",
+   "N:n4-soudesu"
+  ],
+  "doiChieu": "ung-ho"
+ },
+ {
+  "nn": "ja",
+  "level": "N4",
+  "title": "Thể khả năng 〜られる／〜える — có thể làm...",
+  "truong": "commonMistakes",
+  "cu": "❌ 日本語を話せます → ✅ 日本語が話せます (thể khả năng thường dùng が)",
+  "moi": "Mức độ dùng: 日本語が話せます là dạng chuẩn trong sách và bài thi; 日本語を話せます ngày nay cũng được nhiều người dùng, nhất là khi nói. Làm bài thi sơ cấp thì chọn が.",
+  "loai": "loi-thuong-gap",
+  "lyDo": "を đi với thể khả năng ngày nay được chấp nhận, không nên gạch là sai",
+  "muc": "C",
+  "nguon": [
+   "J:kanou",
+   "J:kanou2"
+  ],
+  "doiChieu": "ung-ho"
+ }
+]

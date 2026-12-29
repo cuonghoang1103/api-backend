@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { BANG } from '../frontend/src/app/language/chu/noiDung/nguPhap.js';
-import { apDung, banNguonJpd113, docTep, docTruong, lapKeHoach, soatTep, TEP_JPD113, TIENG, type BanGhi, type KetQua, type Kho, type MucSua } from './ngu-phap-cu-sua.mjs';
+import { apDung, banNguonJpd113, docDoiTen, docTep, docTruong, lapKeHoach, soatTep, tepChuaChac, TEP_JPD113, TIENG, type Bo, type BanGhi, type KetQua, type Kho, type MucSua } from './ngu-phap-cu-sua.mjs';
 
 const ban = (o: Partial<BanGhi> = {}): BanGhi => ({
   id: 7, level: 'HSK1', title: 'A cũ', structure: 'S cũ', explanation: '<p>X</p>', commonMistakes: null, comparedWith: 'C',
   examples: [{ sentence: 's1', pronunciation: 'p1', meaningVi: 'v1', them: 1 }, { sentence: 's2', meaningVi: 'v2' }], ...o,
 });
-const sua = (truong: string, cu: string | null, moi: string | null, o: Partial<MucSua> = {}): MucSua => ({ nn: 'zh', level: 'HSK1', title: 'A cũ', truong, cu, moi, loai: 'nghia', lyDo: 'l', ...o });
+const sua = (truong: string, cu: string | null, moi: string | null, o: Partial<MucSua> = {}): MucSua => ({ nn: 'zh', level: 'HSK1', title: 'A cũ', truong, cu, moi, loai: 'nghia', lyDo: 'l', muc: truong === 'title' ? 'C' : 'A', ...o });
 /** Áp kế hoạch lên bản sao, như cơ sở dữ liệu sẽ làm. */
 const ap = (ds: BanGhi[], kq: KetQua) => ds.map((b) => ({ ...b, ...kq.doi.find((d) => d.id === b.id)?.data }) as BanGhi);
 
@@ -61,7 +61,8 @@ test('không thấy, trùng tên, sai cấp, thiếu ví dụ thì không đổi
 });
 
 test('soatTep bắt trường lạ, trùng, rỗng', () => {
-  assert.deepEqual(soatTep(BO, 'zh'), []);
+  assert.deepEqual(soatTep(BO.slice(1), 'zh'), []);
+  assert.deepEqual(soatTep(BO.slice(0, 1), 'zh', 'chua-chac'), []);
   assert.equal(soatTep([sua('id', '1', '2')], 'zh').length, 1);
   assert.equal(soatTep([sua('structure', 'a', 'a')], 'zh').length, 1);
   assert.equal(soatTep([sua('structure', 'a', ' ')], 'zh').length, 1);
@@ -98,9 +99,11 @@ function khoGia(theoTieng: Record<string, BanGhi[]>) {
 }
 const im = () => {};
 
-for (const ten of [...TIENG, TEP_JPD113]) test(`tệp ${ten}.json: ghi, ghi lại, hoàn tác, hoàn tác lại trên kho giả`, async () => {
+const CAC_BO: [string, Bo][] = [...TIENG.map((n): [string, Bo] => [n, 'chung']), ...TIENG.map((n): [string, Bo] => [tepChuaChac(n), 'chua-chac']), [TEP_JPD113, 'jpd113']];
+
+for (const [ten, loaiBo] of CAC_BO) test(`tệp ${ten}.json: ghi, ghi lại, hoàn tác, hoàn tác lại trên kho giả`, async () => {
   const nn = ten.slice(0, 2); const bo = docTep(ten); assert.ok(bo, `thiếu ${ten}.json`);
-  assert.deepEqual(soatTep(bo, nn, ten === TEP_JPD113), []);
+  assert.deepEqual(soatTep(bo, nn, loaiBo), []);
   const ds = dungTuTep(bo); const ke = ban({ id: 9001, title: 'mục không liên quan' });
   const kq = lapKeHoach(ds, bo);
   assert.deepEqual([kq.lech, kq.khongThay, kq.trung], [[], [], []]);
@@ -132,8 +135,44 @@ test('có người sửa xen giữa thì ném lỗi và giao dịch trả lại 
 });
 
 test('JPD113 nằm ở tệp riêng: lẫn vào bộ mặc định, hay mục khác lẫn vào bộ JPD113, đều bị chặn', () => {
-  assert.equal(soatTep(docTep(TEP_JPD113)!, 'ja').length, docTep(TEP_JPD113)!.length);
-  assert.equal(soatTep([sua('structure', 'a', 'b')], 'zh', true).length, 1);
+  assert.equal(soatTep(docTep(TEP_JPD113)!, 'ja').filter((l) => l.startsWith('JPD113')).length, docTep(TEP_JPD113)!.length);
+  assert.equal(soatTep([sua('structure', 'a', 'b')], 'zh', 'jpd113').length, 1);
+});
+
+test('mức C chỉ nằm ở tệp chua-chac, năm mục đổi tên hoặc đổi nghĩa nằm trọn ở đó', () => {
+  assert.match(soatTep([sua('structure', 'a', 'b', { muc: 'C' })], 'zh')[0], /mức C phải nằm/);
+  assert.match(soatTep([sua('structure', 'a', 'b')], 'zh', 'chua-chac')[0], /chỉ được có mức C/);
+  assert.match(soatTep([sua('structure', 'a', 'b', { muc: 'B' })], 'zh')[0], /mức B thiếu nguồn/);
+  for (const nn of TIENG) assert.ok(docTep(nn)!.every((s) => s.muc !== 'C' && s.truong !== 'title'));
+  const nam = [['ja', '〜ましきの'], ['ja', '〜nite iruのだった'], ['ja', '〜uance'], ['en', 'Comparative Clauses with Repeated Nouns'], ['en', 'Inverse Linking']];
+  for (const [nn, ten] of nam) {
+    assert.ok(docTep(tepChuaChac(nn))!.some((s) => s.truong === 'title' && s.title.startsWith(ten)), ten);
+    assert.ok(!docTep(nn)!.some((s) => s.title.startsWith(ten)), ten);
+  }
+});
+
+test('mọi khoá nguồn đều có trong nguon.json, chỗ ghi nguồn trái nhau có lời chú', () => {
+  const nguon = JSON.parse(readFileSync(new URL('../content/ngu-phap-cu-sua/nguon.json', import.meta.url), 'utf8')) as Record<string, { hang: number; url: string }>;
+  for (const [ten] of CAC_BO) for (const s of docTep(ten)!) {
+    for (const k of s.nguon ?? []) assert.match(nguon[k]?.url ?? '', /^https:/, k);
+    if (s.doiChieu === 'trai') assert.ok(s.ghiChu, s.title);
+    if (s.muc === 'C') assert.equal(s.doiChieu === 'chua-co', !s.nguon?.length, s.title);
+  }
+});
+
+for (const nn of TIENG) test(`${nn}: bộ chung và bộ chưa chắc ghi, hoàn tác theo thứ tự nào cũng ra cùng kết quả`, async () => {
+  const chung = { nn, sua: docTep(nn)!, doiTen: docDoiTen(nn) }; const c = { nn, sua: docTep(tepChuaChac(nn))!, doiTen: docDoiTen(nn) };
+  const ds = dungTuTep([...chung.sua, ...c.sua]); const kq: unknown[] = [];
+  for (const [truoc, sau] of [[chung, c], [c, chung]]) {
+    const k = khoGia({ [nn]: ds }); const goc = k.noiDung(); const loi: string[] = []; const nghe = (s: string) => { if (s.includes('!')) loi.push(s); };
+    await apDung(k.tx, [truoc], 'sua', true, nghe); const giua = k.noiDung();
+    await apDung(k.tx, [sau], 'sua', true, nghe); kq.push(k.noiDung());
+    await apDung(k.tx, [sau], 'hoan-tac', true, nghe); assert.deepEqual(k.noiDung(), giua);
+    await apDung(k.tx, [sau], 'sua', true, nghe);
+    await apDung(k.tx, [truoc], 'hoan-tac', true, nghe); await apDung(k.tx, [sau], 'hoan-tac', true, nghe);
+    assert.deepEqual(k.noiDung(), goc); assert.deepEqual(loi, []);
+  }
+  assert.deepEqual(kq[0], kq[1]);
 });
 
 test('nguồn JPD113 hoặc nguyên bản cũ, hoặc đã áp đủ bản vá; không được nửa nọ nửa kia', async (t) => {
@@ -147,5 +186,5 @@ test('tên và công thức mới đều có bản tiếng Anh cho giao diện E
   const khoa = JSON.parse(readFileSync(new URL('../content/ngu-phap-cu-sua/khoa-giao-dien-en.json', import.meta.url), 'utf8')) as { cu: string; moi: string }[];
   for (const k of khoa) assert.ok(BANG[k.moi], k.moi);
   const viet = /[ăâđêôơưạảãậấầẩẫặắằẳẵẹẻẽệếềểễịỉĩọỏõộốồổỗợớờởỡụủũựứừửữỵỷỹỳ]/i;
-  for (const nn of [...TIENG, TEP_JPD113]) for (const s of docTep(nn)!) if ((s.truong === 'title' || s.truong === 'structure') && viet.test(s.moi!)) assert.ok(BANG[s.moi!], `${nn}: ${s.moi}`);
+  for (const [nn] of CAC_BO) for (const s of docTep(nn)!) if ((s.truong === 'title' || s.truong === 'structure') && viet.test(s.moi!)) assert.ok(BANG[s.moi!], `${nn}: ${s.moi}`);
 });

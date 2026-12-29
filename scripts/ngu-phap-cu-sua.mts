@@ -4,6 +4,8 @@
 //   npx tsx scripts/ngu-phap-cu-sua.mts --nn=zh --ghi         ghi thật
 //   npx tsx scripts/ngu-phap-cu-sua.mts --hoan-tac [--ghi]    trả về giá trị cũ cũng từ tệp json đó
 //   npx tsx scripts/ngu-phap-cu-sua.mts --jpd113 [--hoan-tac] [--ghi]   CHỈ bộ JPD113; không có cờ này thì bộ đó không bao giờ chạy
+//   npx tsx scripts/ngu-phap-cu-sua.mts --chua-chac [--nn=zh] [--hoan-tac] [--ghi]   CHỈ các chỗ mức C (<nn>-chua-chac.json); không có cờ này thì không bao giờ chạy
+// Mức: A máy kiểm được hoặc hiển nhiên; B quy tắc phổ thông có nguồn, hoặc chỉ sửa cho khớp chính bài; C chưa chắc, người phải xem từng chỗ. Nguồn: nguon.json.
 // JPD113 duyệt riêng vì mỗi lần đưa web, deploy.sh nạp lại các mục đó từ content/grammar/jpd113-grammar.mjs.
 // Chỉ đổi trường nào đang có đúng giá trị nguồn; khác thì bỏ qua và báo. Không tạo, không xoá, không đổi id, level, order.
 import { existsSync, readFileSync } from 'node:fs';
@@ -12,12 +14,14 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const TIENG = ['zh', 'ja', 'en'] as const;
 export const TEP_JPD113 = 'ja-jpd113';
+export const tepChuaChac = (nn: string) => `${nn}-chua-chac`;
+export type Bo = 'chung' | 'jpd113' | 'chua-chac';
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const COT = ['title', 'structure', 'explanation', 'commonMistakes', 'comparedWith'] as const;
 type Cot = (typeof COT)[number];
 const VI_DU = /^examples\[(\d+)\]\.(sentence|pronunciation|meaningVi)$/;
 
-export type MucSua = { nn: string; level: string | null; title: string; truong: string; cu: string | null; moi: string | null; loai: string; lyDo: string };
+export type MucSua = { nn: string; level: string | null; title: string; truong: string; cu: string | null; moi: string | null; loai: string; lyDo: string; muc: 'A' | 'B' | 'C'; canCu?: 'kiem-duoc' | 'theo-bai'; nguon?: string[]; doiChieu?: 'ung-ho' | 'mot-phan' | 'trai' | 'chua-co'; ghiChu?: string };
 export type BanGhi = { id: number; level: string | null; title: string; structure: string; explanation: unknown; examples: unknown; commonMistakes: string | null; comparedWith: string | null };
 export type Chieu = 'sua' | 'hoan-tac';
 export type ThayDoi = { id: number; title: string; data: Partial<Record<Cot | 'examples', unknown>>; soTruong: number };
@@ -31,13 +35,18 @@ export function docTruong(b: BanGhi, truong: string): unknown {
   return v && typeof v === 'object' ? (v[m[2]] ?? null) : undefined;
 }
 
-/** Lỗi trong tệp json: trường lạ, cũ trùng mới, một trường ghi hai lần. */
-export function soatTep(sua: MucSua[], nn: string, jpd113 = false): string[] {
+/** Lỗi trong tệp json: trường lạ, cũ trùng mới, một trường ghi hai lần, mục nằm sai bộ. */
+export function soatTep(sua: MucSua[], nn: string, bo: Bo = 'chung'): string[] {
+  const jpd113 = bo === 'jpd113';
   const loi: string[] = []; const thay = new Set<string>();
   for (const s of sua) {
     const ten = `${s.level} | ${s.title} | ${s.truong}`;
     if (s.nn !== nn) loi.push(`sai tiếng: ${ten}`);
     if ((s.level === 'JPD113') !== jpd113) loi.push(`${jpd113 ? 'chỉ được có JPD113' : 'JPD113 phải nằm ở tệp riêng'}: ${ten}`);
+    if (!['A', 'B', 'C'].includes(s.muc)) loi.push(`thiếu mức A/B/C: ${ten}`);
+    else if (!jpd113 && (s.muc === 'C') !== (bo === 'chua-chac')) loi.push(`${s.muc === 'C' ? 'mức C phải nằm ở tệp chua-chac' : 'tệp chua-chac chỉ được có mức C'}: ${ten}`);
+    if (!jpd113 && s.truong === 'title' && s.muc !== 'C') loi.push(`đổi tên mục phải là mức C: ${ten}`);
+    if (s.muc === 'B' && !s.nguon?.length && s.canCu !== 'theo-bai') loi.push(`mức B thiếu nguồn: ${ten}`);
     if (!(COT as readonly string[]).includes(s.truong) && !VI_DU.test(s.truong)) loi.push(`trường lạ: ${ten}`);
     if (s.cu === s.moi) loi.push(`cũ trùng mới: ${ten}`);
     if (!s.moi?.trim()) loi.push(`giá trị mới rỗng: ${ten}`);
@@ -50,14 +59,14 @@ export function soatTep(sua: MucSua[], nn: string, jpd113 = false): string[] {
   return loi;
 }
 
-/** Tính thay đổi, không đụng tới bản ghi đầu vào. Ba trường của một ví dụ đi cùng nhau: lệch một trường thì bỏ cả ví dụ. */
-export function lapKeHoach(banGhi: BanGhi[], sua: MucSua[], chieu: Chieu = 'sua'): KetQua {
+/** Tính thay đổi, không đụng tới bản ghi đầu vào. `doiTen` là các chỗ đổi tên mục ở mọi bộ, để bộ này vẫn tìm ra mục mà bộ kia đã đổi tên. Ba trường của một ví dụ đi cùng nhau: lệch một trường thì bỏ cả ví dụ. */
+export function lapKeHoach(banGhi: BanGhi[], sua: MucSua[], chieu: Chieu = 'sua', doiTen: MucSua[] = sua): KetQua {
   const kq: KetQua = { doi: [], daXong: 0, lech: [], khongThay: [], trung: [] };
   const nhom = new Map<string, MucSua[]>();
   for (const s of sua) { const k = `${s.level ?? ''}\u0000${s.title}`; nhom.set(k, [...(nhom.get(k) ?? []), s]); }
   for (const ds of nhom.values()) {
     const { level, title } = ds[0];
-    const tenMoi = ds.find((s) => s.truong === 'title')?.moi;
+    const tenMoi = doiTen.find((s) => s.truong === 'title' && s.level === level && s.title === title)?.moi;
     const khop = banGhi.filter((b) => b.level === level && (b.title === title || b.title === tenMoi));
     if (khop.length !== 1) { (khop.length ? kq.trung : kq.khongThay).push(`${level} | ${title}`); continue; }
     const b = khop[0];
@@ -89,6 +98,9 @@ export function docTep(ten: string): MucSua[] | null {
   return existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as MucSua[]) : null;
 }
 
+/** Mọi chỗ đổi tên mục của một tiếng, ở cả bộ chung lẫn bộ chưa chắc. */
+export const docDoiTen = (nn: string): MucSua[] => [nn, tepChuaChac(nn)].flatMap((t) => docTep(t) ?? []).filter((s) => s.truong === 'title');
+
 /** Tệp nguồn JPD113 đang ở bản nào so với bộ sửa. null: cây làm việc không có tệp nguồn. */
 export async function banNguonJpd113(sua: MucSua[]): Promise<'cũ' | 'mới' | 'lẫn' | null> {
   const f = path.join(GOC, 'content/grammar/jpd113-grammar.mjs');
@@ -103,10 +115,10 @@ type DongDb = BanGhi & { updatedAt: Date };
 export type Kho = { langGrammarPoint: { findMany(a: { where: { language: { code: string } } }): Promise<DongDb[]>; updateMany(a: { where: { id: number; updatedAt: Date }; data: ThayDoi['data'] }): Promise<{ count: number }> } };
 
 /** Một lượt xem thử hoặc ghi, chạy bên trong giao dịch. Lỗi giữa chừng thì ném ra để giao dịch huỷ hết. */
-export async function apDung(tx: Kho, viec: { nn: string; sua: MucSua[] }[], chieu: Chieu, ghi: boolean, ghiNhan: (s: string) => void = console.log) {
-  for (const { nn, sua } of viec) {
+export async function apDung(tx: Kho, viec: { nn: string; sua: MucSua[]; doiTen?: MucSua[] }[], chieu: Chieu, ghi: boolean, ghiNhan: (s: string) => void = console.log) {
+  for (const { nn, sua, doiTen } of viec) {
     const ds = await tx.langGrammarPoint.findMany({ where: { language: { code: nn } } });
-    const kq = lapKeHoach(ds, sua, chieu);
+    const kq = lapKeHoach(ds, sua, chieu, doiTen);
     const n = kq.doi.reduce((t, d) => t + d.soTruong, 0);
     ghiNhan(`\n${nn}: ${kq.doi.length} điểm, ${n} trường ${ghi ? 'được đổi' : 'sẽ đổi'}; ${kq.daXong} trường đã đúng sẵn; ${kq.lech.length} trường lệch, bỏ qua`);
     if (!ghi) for (const d of kq.doi) ghiNhan(`  ~ ${d.title} (${d.soTruong})`);
@@ -123,25 +135,28 @@ export async function apDung(tx: Kho, viec: { nn: string; sua: MucSua[] }[], chi
 }
 
 async function chay(argv: string[]) {
-  const la = argv.filter((a) => !/^--(ghi|hoan-tac|jpd113|nn=(zh|ja|en))$/.test(a));
+  const la = argv.filter((a) => !/^--(ghi|hoan-tac|jpd113|chua-chac|nn=(zh|ja|en))$/.test(a));
   if (la.length) throw new Error(`Tham số lạ: ${la.join(' ')}`);
   const ghi = argv.includes('--ghi'); const chieu: Chieu = argv.includes('--hoan-tac') ? 'hoan-tac' : 'sua';
   const chon = argv.find((a) => a.startsWith('--nn='))?.slice(5);
   const jpd113 = argv.includes('--jpd113');
-  if (jpd113 && chon) throw new Error('--jpd113 chạy riêng, không đi cùng --nn');
-  const viec: { nn: string; sua: MucSua[] }[] = [];
-  for (const ten of jpd113 ? [TEP_JPD113] : chon ? [chon] : TIENG) {
+  const chuaChac = argv.includes('--chua-chac');
+  if (jpd113 && (chon || chuaChac)) throw new Error('--jpd113 chạy riêng, không đi cùng --nn hay --chua-chac');
+  const bo: Bo = jpd113 ? 'jpd113' : chuaChac ? 'chua-chac' : 'chung';
+  const viec: { nn: string; sua: MucSua[]; doiTen: MucSua[] }[] = [];
+  for (const ten of jpd113 ? [TEP_JPD113] : (chon ? [chon] : [...TIENG]).map((n) => (chuaChac ? tepChuaChac(n) : n))) {
     const sua = docTep(ten); const nn = ten.slice(0, 2);
     if (!sua) { console.log(`${ten}: chưa có tệp sửa`); continue; }
-    const loi = soatTep(sua, nn, jpd113);
+    const loi = soatTep(sua, nn, bo);
     if (loi.length) throw new Error(`Tệp ${ten}.json có lỗi:\n${loi.join('\n')}`);
-    viec.push({ nn, sua });
+    viec.push({ nn, sua, doiTen: docDoiTen(nn) });
   }
   if (jpd113 && viec.length) {
     const nguon = await banNguonJpd113(viec[0].sua); const muon = chieu === 'sua' ? 'mới' : 'cũ';
     console.log(`Nguồn content/grammar/jpd113-grammar.mjs: bản ${nguon ?? 'không có trong cây này'}.`);
     if (nguon !== muon) console.log(`! Nguồn chưa phải bản ${muon}: lần đưa web sau, seed sẽ ghi các mục JPD113 theo nguồn, đè lên lượt này.`);
   }
+  if (chuaChac) console.log('! Bộ mức C: chưa chắc, phải xem từng chỗ trước khi thêm --ghi.');
   const { PrismaClient } = await import('@prisma/client');
   const prisma = new PrismaClient();
   try {

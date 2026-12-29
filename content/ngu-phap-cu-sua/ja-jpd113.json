@@ -7,7 +7,9 @@
   "cu": "Dùng こんにちは vào buổi sáng sớm (phải おはようございます tới ~10-11h). Đọc は trong こんにちは/こんばんは thành \"ha\" thay vì \"wa\" — は chỉ đọc \"wa\" khi làm trợ từ, còn trong these cụm chào cố định nó cũng theo quy ước đọc \"wa\" vì về mặt lịch sử đây từng là trợ từ chủ đề của một câu dài hơn.",
   "moi": "Dùng こんにちは vào buổi sáng sớm (phải おはようございます tới ~10-11h). Đọc は trong こんにちは/こんばんは thành \"ha\" thay vì \"wa\" — は chỉ đọc \"wa\" khi làm trợ từ, còn trong các cụm chào cố định nó cũng theo quy ước đọc \"wa\" vì về mặt lịch sử đây từng là trợ từ chủ đề của một câu dài hơn.",
   "loai": "dien-dat",
-  "lyDo": "sót chữ tiếng Anh"
+  "lyDo": "sót chữ tiếng Anh",
+  "muc": "A",
+  "canCu": "kiem-duoc"
  },
  {
   "nn": "ja",
@@ -17,7 +19,9 @@
   "cu": "<p>Số tiếng Nhật xây từ 1-10 rồi ghép lại đều đặn: 20 = に+じゅう (にじゅう), 34 = さんじゅう+よん (さんじゅうよん), 99 = きゅうじゅうきゅう. Điều khác biệt lớn nhất so với tiếng Việt/tiếng Anh là <strong>tiếng Nhật nhóm số theo mỗi 4 chữ số (万 = 10.000)</strong>, không phải mỗi 3 chữ số (nghìn) như hệ phương Tây.</p>\n<p>Vì vậy: 一万 (1万) = 10⁴ = 10.000, 一億 (1億) = 10⁸ = 100.000.000. Kết quả là <b>100万 = 1 triệu</b> (không phải \"trăm nghìn\"!) và <b>1億 = 100 triệu</b>. Đây là điều số 1 người học tiếng Việt phải \"lập trình lại\" trong đầu khi đọc số lớn tiếng Nhật.</p>\n<p><b>Mẹo đọc số lớn:</b> nhẩm đặt lại dấu phẩy mỗi 4 chữ số từ phải sang, thay vì mỗi 3 chữ số. Ví dụ 25.300 → tách thành 2 万 (25) + 5.300 → にまん ごせん さんびゃく.</p>",
   "moi": "<p>Số tiếng Nhật xây từ 1-10 rồi ghép lại đều đặn: 20 = に+じゅう (にじゅう), 34 = さんじゅう+よん (さんじゅうよん), 99 = きゅうじゅうきゅう. Điều khác biệt lớn nhất so với tiếng Việt/tiếng Anh là <strong>tiếng Nhật nhóm số theo mỗi 4 chữ số (万 = 10.000)</strong>, không phải mỗi 3 chữ số (nghìn) như hệ phương Tây.</p>\n<p>Vì vậy: 一万 (1万) = 10⁴ = 10.000, 一億 (1億) = 10⁸ = 100.000.000. Kết quả là <b>100万 = 1 triệu</b> (không phải \"trăm nghìn\"!) và <b>1億 = 100 triệu</b>. Đây là điều số 1 người học tiếng Việt phải \"lập trình lại\" trong đầu khi đọc số lớn tiếng Nhật.</p>\n<p><b>Mẹo đọc số lớn:</b> nhẩm đặt lại dấu phẩy mỗi 4 chữ số từ phải sang, thay vì mỗi 3 chữ số. Ví dụ 25.300 → tách thành 2万 (20.000) + 5.300 → にまん ごせん さんびゃく.</p>",
   "loai": "giai-thich",
-  "lyDo": "ghi nhầm (25), gây hiểu sai"
+  "lyDo": "ghi nhầm (25), gây hiểu sai",
+  "muc": "A",
+  "canCu": "kiem-duoc"
  },
  {
   "nn": "ja",
@@ -25,9 +29,14 @@
   "title": "[C3] [số]日 — ngày trong tháng (bất quy tắc 1-10, 14, 20, 24)",
   "truong": "explanation",
   "cu": "<p>Ngày 1-10 trong tháng KHÔNG dùng số đếm thông thường + にち, mà dùng 10 từ số thuần Nhật (kun) cổ, phải học thuộc nguyên khối:</p>\n<p>1日=<b>ついたち</b>、2日=<b>ふつか</b>、3日=<b>みっか</b>、4日=<b>よっか</b>、5日=<b>いつか</b>、6日=<b>むいか</b>、7日=<b>なのか</b>、8日=<b>ようか</b>、9日=<b>ここのか</b>、10日=<b>とおか</b>。</p>\n<p>Từ 11 trở đi phần lớn đều đặn: [số] + にち (11日=じゅういちにち). Ba ngoại lệ cần nhớ thêm: <b>14日=じゅうよっか</b>、<b>20日=はつか</b> (hoàn toàn khác quy tắc, giống 20歳=はたち)、<b>24日=にじゅうよっか</b>.</p>\n<p><span class=\"badge\">Mẹo</span> Các từ ngày 1-10 vọng lại cách đếm vật thuần Nhật ひとつ・ふたつ・みっつ… (một cái, hai cái…) mà bạn sẽ gặp ở N5 — nếu quen ひとつふたつ trước, nhóm ngày tháng này dễ nhớ hơn hẳn.</p>",
-  "moi": "<p>Ngày 1-10 trong tháng KHÔNG dùng số đếm thông thường + にち, mà dùng 10 từ số thuần Nhật (kun) cổ, phải học thuộc nguyên khối:</p>\n<p>1日=<b>ついたち</b>、2日=<b>ふつか</b>、3日=<b>みっか</b>、4日=<b>よっか</b>、5日=<b>いつか</b>、6日=<b>むいか</b>、7日=<b>なのか</b>、8日=<b>ようか</b>、9日=<b>ここのか</b>、10日=<b>とおか</b>。</p>\n<p>Từ 11 trở đi phần lớn đều đặn: [số] + にち (11日=じゅういちにち). Số 7 và 9 đọc しち, く: 17日=じゅうしちにち, 19日=じゅうくにち. Ba ngoại lệ cần nhớ thêm: <b>14日=じゅうよっか</b>、<b>20日=はつか</b> (hoàn toàn khác quy tắc, giống 20歳=はたち)、<b>24日=にじゅうよっか</b>.</p>\n<p><span class=\"badge\">Mẹo</span> Các từ ngày 1-10 vọng lại cách đếm vật thuần Nhật ひとつ・ふたつ・みっつ… (một cái, hai cái…) mà bạn sẽ gặp ở N5 — nếu quen ひとつふたつ trước, nhóm ngày tháng này dễ nhớ hơn hẳn.</p>",
+  "moi": "<p>Ngày 1-10 trong tháng KHÔNG dùng số đếm thông thường + にち, mà dùng 10 từ số thuần Nhật (kun) cổ, phải học thuộc nguyên khối:</p>\n<p>1日=<b>ついたち</b>、2日=<b>ふつか</b>、3日=<b>みっか</b>、4日=<b>よっか</b>、5日=<b>いつか</b>、6日=<b>むいか</b>、7日=<b>なのか</b>、8日=<b>ようか</b>、9日=<b>ここのか</b>、10日=<b>とおか</b>。</p>\n<p>Từ 11 trở đi phần lớn đều đặn: [số] + にち (11日=じゅういちにち). Số 9 đọc く: 19日=じゅうくにち. Số 7 thường đọc しち: 17日=じゅうしちにち, cũng gặp じゅうななにち. Ba ngoại lệ cần nhớ thêm: <b>14日=じゅうよっか</b>、<b>20日=はつか</b> (hoàn toàn khác quy tắc, giống 20歳=はたち)、<b>24日=にじゅうよっか</b>.</p>\n<p><span class=\"badge\">Mẹo</span> Các từ ngày 1-10 vọng lại cách đếm vật thuần Nhật ひとつ・ふたつ・みっつ… (một cái, hai cái…) mà bạn sẽ gặp ở N5 — nếu quen ひとつふたつ trước, nhóm ngày tháng này dễ nhớ hơn hẳn.</p>",
   "loai": "giai-thich",
-  "lyDo": "thiếu cách đọc 17, 19, 27, 29 nên dễ đọc nhầm なな, きゅう"
+  "lyDo": "thiếu cách đọc 17, 19, 27, 29 nên dễ đọc nhầm なな, きゅう",
+  "muc": "C",
+  "nguon": [
+   "J:ngay2"
+  ],
+  "doiChieu": "ung-ho"
  },
  {
   "nn": "ja",
@@ -37,7 +46,11 @@
   "cu": "<p>時 (じ, giờ) và 分 (ふん/ぷん, phút) ghép trực tiếp sau số. 時 đọc đều đặn (4時=よじ là ngoại lệ nhỏ, đọc よじ không phải よんじ), nhưng 分 đổi âm đầu tuỳ số đứng trước — ぷん sau các số 1,3,4,6,8,10 (いっぷん、さんぷん、よんぷん、ろっぷん、はっぷん、じゅっぷん) và ふん sau các số còn lại (にふん、ごふん、ななふん、きゅうふん).</p>\n<p>Câu hỏi giờ dùng <b>何時</b> đọc <b>なんじ</b> (theo đúng quy tắc 何 đọc なん trước trợ số từ).</p>",
   "moi": "<p>時 (じ, giờ) và 分 (ふん/ぷん, phút) ghép trực tiếp sau số. 時 đọc đều đặn trừ ba giờ: 4時=よじ (không phải よんじ), 7時=しちじ, 9時=くじ (không phải きゅうじ). Còn 分 đổi âm đầu tuỳ số đứng trước — ぷん sau các số 1,3,4,6,8,10 (いっぷん、さんぷん、よんぷん、ろっぷん、はっぷん、じゅっぷん) và ふん sau các số còn lại (にふん、ごふん、ななふん、きゅうふん).</p>\n<p>Câu hỏi giờ dùng <b>何時</b> đọc <b>なんじ</b> (theo đúng quy tắc 何 đọc なん trước trợ số từ).</p>",
   "loai": "giai-thich",
-  "lyDo": "thiếu 7時, 9時"
+  "lyDo": "thiếu 7時, 9時",
+  "muc": "B",
+  "nguon": [
+   "T:ja018"
+  ]
  },
  {
   "nn": "ja",
@@ -47,7 +60,11 @@
   "cu": "<p>は đứng ngay sau một danh từ để đánh dấu <strong>chủ đề</strong> — cái mà cả câu đang nói tới. Trật tự câu tiếng Nhật là Chủ–Tân–Động (SOV), nên は xuất hiện gần đầu câu còn động từ/です nằm ở cuối.</p>\n<p>は là trợ từ duy nhất trong nhóm は/へ/を bị \"đọc khác chữ\": viết bằng hiragana は (bình thường đọc \"ha\") nhưng trong vai trò trợ từ chủ đề LUÔN đọc <b>\"wa\"</b>.</p>",
   "moi": "<p>は đứng ngay sau một danh từ để đánh dấu <strong>chủ đề</strong> — cái mà cả câu đang nói tới. Trật tự câu tiếng Nhật là Chủ–Tân–Động (SOV), nên は xuất hiện gần đầu câu còn động từ/です nằm ở cuối.</p>\n<p>は, へ, を là ba trợ từ \"đọc khác chữ\" (wa, e, o). Riêng は: viết bằng hiragana は (bình thường đọc \"ha\") nhưng trong vai trò trợ từ chủ đề LUÔN đọc <b>\"wa\"</b>.</p>",
   "loai": "giai-thich",
-  "lyDo": "nói は là trợ từ duy nhất đọc khác chữ là sai, へ và を cũng vậy"
+  "lyDo": "nói は là trợ từ duy nhất đọc khác chữ là sai, へ và を cũng vậy",
+  "muc": "B",
+  "nguon": [
+   "T:ja053"
+  ]
  },
  {
   "nn": "ja",
@@ -57,7 +74,13 @@
   "cu": "Trong đề trắc nghiệm: chỗ trống ngay trước ですか mà không có trợ từ nào khác gần đó thường được điền bằng chính か (để câu thành câu hỏi hợp ngữ pháp) hoặc bằng も (nếu câu lặp lại một sự việc đã nói về người khác) — luôn đọc câu TRƯỚC chỗ trống để tìm chủ đề trùng lặp, đó là manh mối quyết định giữa hai lựa chọn này.",
   "moi": "Trong đề trắc nghiệm: chỗ trống ở CUỐI câu, ngay sau です, thường là か (để câu thành câu hỏi). Chỗ trống ngay sau danh từ ở đầu câu thì chọn は, hoặc も nếu câu lặp lại điều đã nói về người khác — hãy đọc câu TRƯỚC để biết.",
   "loai": "giai-thich",
-  "lyDo": "か không thể đứng trước ですか, mẹo cũ dẫn tới đáp án sai"
+  "lyDo": "か không thể đứng trước ですか, mẹo cũ dẫn tới đáp án sai",
+  "muc": "C",
+  "nguon": [
+   "T:ja005"
+  ],
+  "doiChieu": "mot-phan",
+  "ghiChu": "Nguồn chỉ cho thấy か đứng cuối câu hỏi; phần mẹo làm bài không có nguồn."
  },
  {
   "nn": "ja",
@@ -67,7 +90,9 @@
   "cu": "(danh từ trần かばん theo ngay sau)",
   "moi": "Kono kaban wa watashi no desu.",
   "loai": "phien-am",
-  "lyDo": "ô phiên âm đang chứa lời chú tiếng Việt"
+  "lyDo": "ô phiên âm đang chứa lời chú tiếng Việt",
+  "muc": "A",
+  "canCu": "kiem-duoc"
  },
  {
   "nn": "ja",
@@ -77,7 +102,9 @@
   "cu": "(không có gì theo sau ngoài は)",
   "moi": "Kore wa nan desu ka.",
   "loai": "phien-am",
-  "lyDo": "ô phiên âm đang chứa lời chú tiếng Việt"
+  "lyDo": "ô phiên âm đang chứa lời chú tiếng Việt",
+  "muc": "A",
+  "canCu": "kiem-duoc"
  },
  {
   "nn": "ja",
@@ -87,7 +114,11 @@
   "cu": "<p>Cả hai đều dịch là \"có/tồn tại\", nhưng chọn động từ nào phụ thuộc <strong>HOÀN TOÀN vào việc chủ thể có SỐNG hay không</strong>, không phụ thuộc kích thước hay tính chất khác.</p>\n<ul>\n<li><b>あります</b> — dùng cho vật vô tri: sách, xe, tòa nhà, đồ vật bất kỳ. 本があります (có một quyển sách).</li>\n<li><b>います</b> — dùng cho vật hữu sinh: người, động vật. 猫がいます (có một con mèo).</li>\n</ul>\n<p>Trợ từ が (chưa dạy sâu ở JPD113 nhưng xuất hiện cố định trong mẫu này) đánh dấu CHỦ THỂ đang tồn tại, khác は (chủ đề của câu nói chung).</p>",
   "moi": "<p>Cả hai đều dịch là \"có/tồn tại\", nhưng chọn động từ nào phụ thuộc <strong>vào việc chủ thể có phải NGƯỜI hoặc ĐỘNG VẬT hay không</strong>, không phụ thuộc kích thước hay tính chất khác.</p>\n<ul>\n<li><b>あります</b> — dùng cho vật vô tri: sách, xe, tòa nhà, đồ vật bất kỳ. 本があります (có một quyển sách).</li>\n<li><b>います</b> — dùng cho người, động vật. 猫がいます (có một con mèo).</li><li><b>Cây cối, hoa</b> tuy sống nhưng không tự di chuyển nên dùng あります: 木があります.</li>\n</ul>\n<p>Trợ từ が (chưa dạy sâu ở JPD113 nhưng xuất hiện cố định trong mẫu này) đánh dấu CHỦ THỂ đang tồn tại, khác は (chủ đề của câu nói chung).</p>",
   "loai": "giai-thich",
-  "lyDo": "tiêu chí \"có sống hay không\" sẽ khiến người học dùng います cho cây; cây cối cũng sống nhưng dùng あります"
+  "lyDo": "tiêu chí \"có sống hay không\" sẽ khiến người học dùng います cho cây; cây cối cũng sống nhưng dùng あります",
+  "muc": "B",
+  "nguon": [
+   "T:ja005"
+  ]
  },
  {
   "nn": "ja",
@@ -97,7 +128,11 @@
   "cu": "Chọn います/あります theo KÍCH THƯỚC (nghĩ vật to dùng います) thay vì theo tiêu chí SỐNG hay KHÔNG SỐNG — đây là lỗi tư duy phổ biến nhất. Ví dụ: xe hơi rất to nhưng vẫn dùng あります vì là vật vô tri.",
   "moi": "Chọn います/あります theo KÍCH THƯỚC (nghĩ vật to dùng います) thay vì theo tiêu chí NGƯỜI, ĐỘNG VẬT (います) hay ĐỒ VẬT, CÂY CỐI (あります) — đây là lỗi tư duy phổ biến nhất. Ví dụ: xe hơi rất to nhưng vẫn dùng あります vì là vật vô tri.",
   "loai": "giai-thich",
-  "lyDo": "cây cối cũng sống nhưng dùng あります"
+  "lyDo": "cây cối cũng sống nhưng dùng あります",
+  "muc": "B",
+  "nguon": [
+   "T:ja005"
+  ]
  },
  {
   "nn": "ja",
@@ -107,7 +142,11 @@
   "cu": "<p>Năm/sáu từ hỏi này xuất hiện trong gần như mọi đoạn hội thoại của đề thi. Học mỗi từ CÙNG với dạng câu trả lời điển hình của nó — đó là cách nhanh nhất để giải câu điền chỗ trống.</p>\n<table><thead><tr><th>Từ hỏi</th><th>Trả lời điển hình</th></tr></thead><tbody>\n<tr><td>なに／なん (何)</td><td>một vật/tên: ほんです、がくせいです</td></tr>\n<tr><td>だれ (誰)</td><td>một người: アンさんです</td></tr>\n<tr><td>どこ</td><td>một nơi: がっこうです、ここです</td></tr>\n<tr><td>いつ</td><td>một mốc thời gian: あした、8月4日です</td></tr>\n<tr><td>どちら</td><td>nơi/hướng, lịch sự: ベトナムです</td></tr>\n</tbody></table>\n<p><b>Quy tắc đọc 何:</b> đọc <b>なに</b> khi đứng một mình hoặc trước で/を/が (何ですか thực chất vẫn có ngoại lệ — xem dưới); đọc <b>なん</b> ngay trước です/だ hoặc trước trợ số từ/trợ từ bắt đầu bằng な・だ・と (何時なんじ、何人なんにん、何曜日なんようび、何ですかなんですか).</p>\n<p><b>Kỹ thuật làm bài:</b> khi câu điền chỗ trống cho sẵn CÂU TRẢ LỜI nhưng để trống từ hỏi, hãy đọc câu trả lời TRƯỚC — loại của nó (người/nơi/thời gian/vật) cho biết ngay từ hỏi nào phù hợp.</p>",
   "moi": "<p>Năm/sáu từ hỏi này xuất hiện trong gần như mọi đoạn hội thoại của đề thi. Học mỗi từ CÙNG với dạng câu trả lời điển hình của nó — đó là cách nhanh nhất để giải câu điền chỗ trống.</p>\n<table><thead><tr><th>Từ hỏi</th><th>Trả lời điển hình</th></tr></thead><tbody>\n<tr><td>なに／なん (何)</td><td>một vật/tên: ほんです、がくせいです</td></tr>\n<tr><td>だれ (誰)</td><td>một người: アンさんです</td></tr>\n<tr><td>どこ</td><td>một nơi: がっこうです、ここです</td></tr>\n<tr><td>いつ</td><td>một mốc thời gian: あした、8月4日です</td></tr>\n<tr><td>どちら</td><td>nơi/hướng, lịch sự: ベトナムです</td></tr>\n</tbody></table>\n<p><b>Quy tắc đọc 何:</b> đọc <b>なに</b> khi đứng một mình hoặc trước が・を・も; đọc <b>なん</b> ngay trước です/だ, trước の・と và trước trợ số từ (何時なんじ、何人なんにん、何曜日なんようび、何ですかなんですか).</p>\n<p><b>Kỹ thuật làm bài:</b> khi câu điền chỗ trống cho sẵn CÂU TRẢ LỜI nhưng để trống từ hỏi, hãy đọc câu trả lời TRƯỚC — loại của nó (người/nơi/thời gian/vật) cho biết ngay từ hỏi nào phù hợp.</p>",
   "loai": "giai-thich",
-  "lyDo": "quy tắc cũ tự mâu thuẫn, xếp です vào nhóm なに rồi lại nói ngoại lệ"
+  "lyDo": "quy tắc cũ tự mâu thuẫn, xếp です vào nhóm なに rồi lại nói ngoại lệ",
+  "muc": "B",
+  "nguon": [
+   "J:nani2"
+  ]
  },
  {
   "nn": "ja",
@@ -117,7 +156,9 @@
   "cu": "(câu trả lời là tên người)",
   "moi": "Dare desu ka. — An-san desu.",
   "loai": "phien-am",
-  "lyDo": "ô phiên âm đang chứa lời chú tiếng Việt"
+  "lyDo": "ô phiên âm đang chứa lời chú tiếng Việt",
+  "muc": "A",
+  "canCu": "kiem-duoc"
  },
  {
   "nn": "ja",
@@ -127,7 +168,9 @@
   "cu": "(câu trả lời là thứ trong tuần)",
   "moi": "Nan-yōbi desu ka. — Kayōbi desu.",
   "loai": "phien-am",
-  "lyDo": "ô phiên âm đang chứa lời chú tiếng Việt"
+  "lyDo": "ô phiên âm đang chứa lời chú tiếng Việt",
+  "muc": "A",
+  "canCu": "kiem-duoc"
  },
  {
   "nn": "ja",
@@ -137,7 +180,11 @@
   "cu": "<p>を đánh dấu <strong>tân ngữ trực tiếp</strong> — vật bị hành động của động từ tác động lên. を viết bằng hiragana を nhưng đọc \"o\" (âm giống hệt お) — nó CHỈ tồn tại với vai trò trợ từ tân ngữ này, không bao giờ xuất hiện như một âm tiết bình thường trong từ.</p>\n<p>Nếu thấy を trong một câu, nó LUÔN đánh dấu tân ngữ ngay trước nó — dấu hiệu chắc chắn 100% để nhận diện.</p>",
   "moi": "<p>を đánh dấu <strong>tân ngữ trực tiếp</strong> — vật bị hành động của động từ tác động lên. を viết bằng hiragana を nhưng đọc \"o\" (âm giống hệt お) — nó CHỈ tồn tại với vai trò trợ từ tân ngữ này, không bao giờ xuất hiện như một âm tiết bình thường trong từ.</p>\n<p>Ở trình độ này, thấy を thì danh từ ngay trước nó gần như luôn là tân ngữ. Sau này sẽ gặp thêm を chỉ nơi đi qua hoặc rời khỏi: こうえんを さんぽします, いえを でます.</p>",
   "loai": "giai-thich",
-  "lyDo": "\"chắc chắn 100%\" là sai, を còn đi với động từ di chuyển"
+  "lyDo": "\"chắc chắn 100%\" là sai, を còn đi với động từ di chuyển",
+  "muc": "B",
+  "nguon": [
+   "T:ja053"
+  ]
  },
  {
   "nn": "ja",
@@ -147,7 +194,11 @@
   "cu": "So với に/で/へ (các mục kế tiếp): を luôn đánh dấu TÂN NGỮ (vật bị tác động trực tiếp bởi động từ như ăn/uống/đọc/mua/học), không bao giờ đánh dấu địa điểm hay thời gian.",
   "moi": "So với に/で/へ (các mục kế tiếp): を luôn đánh dấu TÂN NGỮ (vật bị tác động trực tiếp bởi động từ như ăn/uống/đọc/mua/học), không đánh dấu điểm đến hay thời gian.",
   "loai": "giai-thich",
-  "lyDo": "を vẫn đánh dấu nơi đi qua, nơi rời khỏi"
+  "lyDo": "を vẫn đánh dấu nơi đi qua, nơi rời khỏi",
+  "muc": "B",
+  "nguon": [
+   "T:ja053"
+  ]
  },
  {
   "nn": "ja",
@@ -157,7 +208,11 @@
   "cu": "<p>に có hai vai trò chính ở trình độ này: (1) đánh dấu <strong>một mốc thời gian cụ thể</strong> (giờ đồng hồ, không dùng cho ngày/tháng chung chung như \"hôm nay/ngày mai\"), và (2) đánh dấu <strong>điểm đến</strong> cùng vai trò với へ khi đi cùng いきます/きます/かえります.</p>\n<p><span class=\"badge\">Lưu ý quan trọng</span> に và へ CÙNG đánh dấu được điểm đến (がっこうに行きます = がっこうへ行きます, có thể thay nhau), nhưng CHỈ に đánh dấu được giờ đồng hồ cụ thể (7時に) — へ KHÔNG BAO GIỜ làm việc này.</p>",
   "moi": "<p>に có hai vai trò chính ở trình độ này: (1) đánh dấu <strong>một mốc thời gian cụ thể</strong> (giờ, ngày, tháng, thứ: 7時に, 9月に, 月曜日に; không dùng với từ như きょう, あした, まいにち), và (2) đánh dấu <strong>điểm đến</strong> cùng vai trò với へ khi đi cùng いきます/きます/かえります.</p>\n<p><span class=\"badge\">Lưu ý quan trọng</span> に và へ CÙNG đánh dấu được điểm đến (がっこうに行きます = がっこうへ行きます, có thể thay nhau), nhưng CHỈ に đánh dấu được giờ đồng hồ cụ thể (7時に) — へ KHÔNG BAO GIỜ làm việc này.</p>",
   "loai": "giai-thich",
-  "lyDo": "câu cũ khiến hiểu là chỉ giờ mới dùng に"
+  "lyDo": "câu cũ khiến hiểu là chỉ giờ mới dùng に",
+  "muc": "B",
+  "nguon": [
+   "T:ja029"
+  ]
  },
  {
   "nn": "ja",
@@ -167,7 +222,12 @@
   "cu": "<p>ません là dạng phủ định của ます — thay đuôi ます bằng ません để nói \"không làm gì đó\". Đây là quy tắc đơn giản, đều đặn cho MỌI động từ ở thể ます, không có ngoại lệ.</p>\n<p><span class=\"badge\">Đừng nhầm</span> ません (phủ định ĐỘNG TỪ) hoàn toàn khác ではありません/じゃないです (phủ định です, dùng cho danh từ/tính từ) — hai cặp khẳng định/phủ định này gắn vào hai LOẠI TỪ khác nhau, không thể hoán đổi.</p>",
   "moi": "<p>ません là dạng phủ định của ます — thay đuôi ます bằng ません để nói \"không làm gì đó\". Đây là quy tắc đơn giản, đều đặn cho MỌI động từ ở thể ます, không có ngoại lệ.</p>\n<p><span class=\"badge\">Đừng nhầm</span> ません (phủ định ĐỘNG TỪ) hoàn toàn khác ではありません/じゃないです (phủ định です, dùng cho danh từ và tính từ-な) — hai cặp khẳng định/phủ định này gắn vào hai LOẠI TỪ khác nhau, không thể hoán đổi.</p>",
   "loai": "giai-thich",
-  "lyDo": "tính từ-い phủ định bằng くないです"
+  "lyDo": "tính từ-い phủ định bằng くないです",
+  "muc": "B",
+  "nguon": [
+   "T:ja030",
+   "T:ja036"
+  ]
  },
  {
   "nn": "ja",
@@ -177,7 +237,12 @@
   "cu": "So với ではありません/じゃないです (phủ định です đã học ở Chương 4): ません chỉ dùng cho ĐỘNG TỪ ở thể ます; ではありません/じゃないです chỉ dùng cho DANH TỪ/TÍNH TỪ ở thể です. Nhìn từ ngay trước để biết dùng cặp nào.",
   "moi": "So với ではありません/じゃないです (phủ định です đã học ở Chương 4): ません chỉ dùng cho ĐỘNG TỪ ở thể ます; ではありません/じゃないです chỉ dùng cho DANH TỪ/TÍNH TỪ-な ở thể です. Nhìn từ ngay trước để biết dùng cặp nào.",
   "loai": "giai-thich",
-  "lyDo": "tính từ-い phủ định bằng くないです"
+  "lyDo": "tính từ-い phủ định bằng くないです",
+  "muc": "B",
+  "nguon": [
+   "T:ja030",
+   "T:ja036"
+  ]
  },
  {
   "nn": "ja",
@@ -187,7 +252,11 @@
   "cu": "<p>します và きます là hai động từ <strong>bất quy tắc nhóm 3</strong> duy nhất trong tiếng Nhật (mọi động từ khác thuộc nhóm 1 hoặc nhóm 2 với quy tắc chia riêng, học ở N5). Ở A1.1 chỉ cần nhớ mặt chữ và cách dùng, chưa cần hiểu vì sao chúng \"bất quy tắc\".</p>\n<p>Vai trò quan trọng nhất của します ở trình độ này: ghép với BẤT KỲ danh từ nào để tạo động từ mới, theo công thức <b>[danh từ] + します = \"làm [danh từ đó]\"</b>. Đây là cách tiếng Nhật liên tục tạo động từ mới từ danh từ (đặc biệt là từ Hán-Nhật và từ mượn).</p>",
   "moi": "<p>します và きます là hai động từ <strong>bất quy tắc nhóm 3</strong> duy nhất trong tiếng Nhật (mọi động từ khác thuộc nhóm 1 hoặc nhóm 2 với quy tắc chia riêng, học ở N5). Ở A1.1 chỉ cần nhớ mặt chữ và cách dùng, chưa cần hiểu vì sao chúng \"bất quy tắc\".</p>\n<p>Vai trò quan trọng nhất của します ở trình độ này: ghép với danh từ CHỈ HÀNH ĐỘNG (べんきょう, うんてん, かいもの...) để tạo động từ mới, theo công thức <b>[danh từ] + します = \"làm [danh từ đó]\"</b>. Đây là cách tiếng Nhật liên tục tạo động từ mới từ danh từ (đặc biệt là từ Hán-Nhật và từ mượn).</p>",
   "loai": "giai-thich",
-  "lyDo": "không phải danh từ nào cũng ghép được với します"
+  "lyDo": "không phải danh từ nào cũng ghép được với します",
+  "muc": "B",
+  "nguon": [
+   "J:suru"
+  ]
  },
  {
   "nn": "ja",
@@ -197,6 +266,8 @@
   "cu": "",
   "moi": "Gakkō e ikimasu.",
   "loai": "phien-am",
-  "lyDo": "thiếu phiên âm"
+  "lyDo": "thiếu phiên âm",
+  "muc": "A",
+  "canCu": "kiem-duoc"
  }
 ]

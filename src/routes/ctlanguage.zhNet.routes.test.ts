@@ -81,6 +81,23 @@ test('thư mục dữ liệu giữ nguyên văn giấy phép + NGUON.md ghi côn
   assert.match(readFileSync('content/ctlanguage/zh-net/NGUON.md', 'utf8'), /Arphic Public License/);
 });
 
+test('nghĩa tiếng Việt: đủ 3.000 chữ, bảng soạn tay thắng, pinyin ghi kèm là âm có thật của chữ', async () => {
+  const { danhSachCapZh, CAP_ZH_NET } = await import('../services/ctlanguage/zhNet.js');
+  const nghia = JSON.parse(readFileSync('content/ctlanguage/zh-net/nghia.json', 'utf8')).chu as Record<string, string>;
+  const ds = new Map(CAP_ZH_NET.flatMap((cap) => danhSachCapZh(cap).chu).map((x) => [x.c, x]));
+  assert.deepEqual([...ds.values()].filter((x) => !x.nghia).map((x) => x.c), [], 'chữ còn hiện nghĩa tiếng Anh');
+  for (const [c, n] of Object.entries(nghia)) {
+    const m = ds.get(c);
+    assert.ok(m, `${c} không có trong 3.000 chữ`);
+    assert.equal(m.nghia, n);
+    assert.ok(n === n.trim() && n.length > 0 && n.length <= 80, `${c}: ${n}`);
+    // "(jù) câu" ⇒ jù phải nằm trong danh sách pinyin của chữ.
+    for (const [, p] of n.matchAll(/(?:^|; )\(([a-zāáǎàēéěèīíǐìōóǒòūúǔùüǘǚǜ]+)\)/g)) {
+      if (/[āáǎàēéěèīíǐìōóǒòūúǔùǘǚǜ]/.test(p!)) assert.ok(m.py.includes(p!), `${c} không có âm ${p}`);
+    }
+  }
+});
+
 test('index.ts gắn /ctlanguage/zh-net TRƯỚC router chung; deploy.sh smoke-test có tuyến', () => {
   const idx = readFileSync('src/index.ts', 'utf8');
   const chung = idx.indexOf("app.use('/api/v1/ctlanguage', ctLanguageRoutes)");

@@ -13,8 +13,9 @@
  * chữ thuộc cấp đó, và giữ dạng chuỗi JSON từng chữ chứ không giữ cây đối tượng.
  *
  * Pinyin / nghĩa / âm Hán Việt ghép lúc chạy từ Cầu Hán Việt (`content/ctlanguage/han-viet/chu.json`); chữ nhiều âm
- * hoặc gộp nhiều chữ phồn thể (干, 当, 药, 脏…) lấy theo bảng soạn tay `zh-net/am-doc.json`. Tuyến công khai:
- * `routes/ctlanguage.zhNet.routes.ts`. Hợp đồng iOS: docs/ctl-parity.md.
+ * hoặc gộp nhiều chữ phồn thể (干, 当, 药, 脏…) lấy theo bảng soạn tay `zh-net/am-doc.json`. Nghĩa Việt theo cách dùng
+ * tiếng Trung ở `zh-net/nghia.json` (soạn tay) thắng mọi nguồn: nghĩa ở `chu.json` lấy từ khoá tiếng Nhật. Tuyến công
+ * khai: `routes/ctlanguage.zhNet.routes.ts`. Hợp đồng iOS: docs/ctl-parity.md.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -63,6 +64,7 @@ function docTep<T>(thuMuc: string, ten: string, khongCo: T): T {
 export function napZhNet(thuMuc = THU_MUC_ZH_NET): Kho {
   const mucLuc = docTep<MucLuc>(thuMuc, 'muc-luc.json', {});
   const amDoc = docTep<{ chu: AmDoc }>(thuMuc, 'am-doc.json', { chu: {} }).chu;
+  const nghiaTrung = docTep<{ chu: Record<string, string> }>(thuMuc, 'nghia.json', { chu: {} }).chu;
   // Ghép pinyin / âm HV / nghĩa từ Cầu Hán Việt. Nhóm có chữ này ở cột `zh` được ưu tiên: 税, 悦, 遥 còn có một nhóm
   // chỉ gồm chữ NHẬT mang cùng khoá, nhóm đó không có pinyin.
   type Am = { py: string[]; hv: string[]; nghia: string | null; en: string | null };
@@ -83,7 +85,7 @@ export function napZhNet(thuMuc = THU_MUC_ZH_NET): Kho {
       const tay = amDoc[c];
       return {
         c, soNet, py: tay?.py ?? m?.py ?? [], hv: tay?.hv ?? m?.hv ?? [],
-        nghia: tay?.nghia ?? m?.nghia ?? null, en: m?.en ?? null,
+        nghia: nghiaTrung[c] ?? tay?.nghia ?? m?.nghia ?? null, en: m?.en ?? null,
       };
     }));
   }

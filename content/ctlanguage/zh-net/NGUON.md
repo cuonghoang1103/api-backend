@@ -11,7 +11,8 @@ Cấp 1–4 dựng ngày **29/11/2026**; cấp 5, 6 và nhóm 7–9 dựng ngày
 | `hsk-5.json`, `hsk-6.json` | cấp 5 và 6, mỗi tệp 300 chữ, cùng khuôn |
 | `hsk-7-9-1.json` … `hsk-7-9-4.json` | nhóm 7–9: 1.200 chữ, cắt đều 4 **phần** 300 chữ theo thứ tự pinyin của danh sách. Chuẩn gộp chung cấp 7–9, nên phần 1–4 KHÔNG phải cấp 7, 8, 9 |
 | `muc-luc.json` | sinh cùng lúc: chữ + số nét + chữ thiếu nét của từng tệp (không có nét). Máy chủ trả danh sách từ đây, chỉ mở tệp nét khi cần |
-| `am-doc.json` | **soạn tay** 29/12/2026: âm đọc cho 319 chữ nhiều âm hoặc gộp nhiều chữ phồn thể, kèm âm Hán Việt và nghĩa khi Cầu Hán Việt chọn nhầm nhóm (xem dưới) |
+| `am-doc.json` | **soạn tay** 29/12/2026: âm đọc cho 322 chữ nhiều âm hoặc gộp nhiều chữ phồn thể, kèm âm Hán Việt và nghĩa khi Cầu Hán Việt chọn nhầm nhóm (xem dưới) |
+| `nghia.json` | **soạn tay** 29/12/2026: nghĩa Việt ngắn theo cách dùng tiếng Trung. Thắng nghĩa trong `am-doc.json` và `../han-viet/chu.json`, vì nghĩa ở `chu.json` lấy từ thẻ chữ của khoá tiếng Nhật |
 | `ARPHICPL.TXT` | **nguyên văn** giấy phép Arphic Public License — KHÔNG được sửa (APL mục 1) |
 
 Dựng lại: `node scripts/zh-net-tach.mjs` · kiểm khớp nguồn + giấy phép: `node scripts/zh-net-tach.mjs --kiem`.

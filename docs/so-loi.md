@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web — kiểm trước khi đẩy mã đỏ một lần rồi xanh, do test tự canh giờ (TROGIANG2912)
+- **Triệu chứng:** sau khi bản 30f0a65be đã chạy thật, `npm test` hỏng ở ca "phòng thi: cổng đầu im lặng quá hạn…"; chạy riêng lại 20 lần, cả lúc máy rất nặng, đều đạt.
+- **Nguyên nhân:** ca này ngủ 20 ms rồi xoá bộ đếm lần ngắt, trong khi hạn bỏ cuộc là 60 ms. Tiến trình khựng tới khoảng 54 ms là xoá nhầm chính ba lần ngắt đang chờ đếm. Kéo dài quãng ngủ thì hỏng 15/15 lần; lúc hỏng thật vì sao khựng thì chưa biết.
+- **Cách sửa (commit cùng mục này):** mỗi lượt gọi mang số của ca kiểm, lần ngắt đến muộn của ca trước không được đếm; cổng giả tự im ba lượt đầu, không phải đổi kiểu giữa chừng. Thêm hạn 15 giây để hỏng thì báo tên, không treo.
+- **Ảnh hưởng:** không ảnh hưởng người dùng, chỉ tệp kiểm thử. Khựng 80 ms: bản cũ hỏng 3/3, bản mới đạt 3/3; bỏ lệnh ngắt trong mã thật thì ca này vẫn đỏ.
+- **Bài học:** đừng xoá bộ đếm dùng chung theo giờ; gắn sự kiện với đúng ca kiểm. Chạy lại thấy xanh chưa phải là hết lỗi.
+
 ### 29/12/2026 — Web cả trang — mùa đông: cuộn rớt vài khung dù không việc nào chạy lâu (TUYETKHUNG2912)
 - **Triệu chứng:** đo trên web thật bằng `scripts/do-muot.mjs`, máy thường: trang chủ 1,2 tới 2,0% khung dài hơn 25 ms, /language 1,2 tới 2,7%; tắt hiệu ứng thì còn 0,2%. Việc dài nhất ở luồng chính chỉ 4,6 ms.
 - **Nguyên nhân:** `chuDeMua/v2/tuyetRoi.ts` giao hẳn canvas của trang cho luồng phụ (`transferControlToOffscreen`). Chỉ cần có một canvas như vậy là trang rớt khung lúc cuộn, kể cả khi luồng phụ đang nghỉ và canvas đang giấu.

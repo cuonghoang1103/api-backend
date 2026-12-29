@@ -4,15 +4,15 @@ import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import test, { after, beforeEach } from 'node:test';
 
-type Kieu = 'du' | 'cham' | 'loi' | 'tran' | 'cut' | 'tiengAnh' | 'treo' | 'im';
-const goi: any[] = []; let kieu: Kieu = 'du'; let dangChay = 0; let dinh = 0; let ngat = 0; const soGhi: any[] = [];
+type Kieu = 'du' | 'cham' | 'loi' | 'tran' | 'cut' | 'tiengAnh' | 'treo' | 'im' | 'imBaDau';
+const goi: any[] = []; let kieu: Kieu = 'du'; let dangChay = 0; let dinh = 0; let ngat = 0; let luot = 0; const soGhi: any[] = [];
 const DAI = 'Đây là câu trả lời mẫu đủ dài để vượt qua ngưỡng tám mươi ký tự của máy chủ khi lưu câu trả lời dùng chung. ';
 const cong = http.createServer((q, r) => {
   let b = ''; q.on('data', (d) => { b += d; });
   q.on('end', async () => {
-    const j = JSON.parse(b); goi.push(j); const luc = kieu; /* chốt ngay: máy bận thì test đã đổi `kieu` trước khi hẹn giờ dưới đây chạy (CONGGIA2412) */ dinh = Math.max(dinh, ++dangChay);
+    const j = JSON.parse(b); goi.push(j); const cuaLuot = luot; const luc = kieu === 'imBaDau' ? (goi.length <= 3 ? 'im' : 'du') : kieu; /* chốt ngay: máy bận thì test đã đổi `kieu` trước khi hẹn giờ dưới đây chạy (CONGGIA2412) */ dinh = Math.max(dinh, ++dangChay);
     await new Promise((z) => setTimeout(z, luc === 'cham' ? 40 : 1)); dangChay--;
-    r.on('close', () => { if (!r.writableFinished) ngat++; });
+    r.on('close', () => { if (!r.writableFinished && cuaLuot === luot) ngat++; /* lần ngắt đến muộn của test trước không tính vào test này (TROGIANG2912) */ });
     if (luc === 'im') return;
     if (luc === 'loi') { r.writeHead(400, { 'content-type': 'application/json' }); r.end('{"error":{"message":"hỏng"}}'); return; }
     const claude = q.url!.includes('/messages'); const text = luc === 'tiengAnh' ? 'This answer is entirely in English although the reader asked for Vietnamese. '.repeat(4) : DAI + goi.length;
@@ -66,7 +66,7 @@ const { dangGiu } = await import('./llm/giuCho.js');
 
 const BAI = (content = '<p>Nội dung bài</p>', lessonType = 'DOCUMENT', details: unknown = null) =>
   ({ id: 7, title: 'Bài', content, lessonType, details, section: { title: 'C', course: { courseCode: 'SE1', title: 'K', slug: 'k', instructorId: 99 } } });
-beforeEach(() => { goi.length = 0; cache.clear(); daDung = 0; dinh = 0; ngat = 0; soGhi.length = 0; kieu = 'du'; bai = BAI(); chiTiet = {}; phuDe = null; nop = null; });
+beforeEach(() => { luot++; goi.length = 0; cache.clear(); daDung = 0; dinh = 0; ngat = 0; soGhi.length = 0; kieu = 'du'; bai = BAI(); chiTiet = {}; phuDe = null; nop = null; });
 after(() => { cong.closeAllConnections(); cong.close(); globalThis.fetch = thatFetch; });
 const hoi = (o: Record<string, unknown>) => S.streamCourseTutor(7, { userId: 1, question: 'câu gì đó', ...o }, () => {});
 const nghi = () => new Promise((z) => setTimeout(z, 15));
@@ -149,16 +149,15 @@ test('đóng trang khi còn xếp hàng: rời hàng, không gọi cổng', asyn
   c.abort(); await Promise.allSettled(cu); assert.equal(dangGiu(1), 0);
 });
 
-test('phòng thi: cổng đầu im lặng quá hạn thì bị ngắt hẳn trước khi sang cổng khác, một câu không giữ hai làn', async () => {
+test('phòng thi: cổng đầu im lặng quá hạn thì bị ngắt hẳn trước khi sang cổng khác, một câu không giữ hai làn', { timeout: 15_000 }, async () => {
   const { askExamTutorStream } = await import('./examTutor.service.js');
   const cau = { id: 9, examId: 3, sectionId: 4, prompt: 'Chọn A hay B?', options: [], correctIndexes: [0], explanation: 'vì A', sampleSolution: null, rubric: null, exam: { id: 3, title: 'Đề', isPublished: true, course: null } };
   Object.defineProperty(prisma, 'examQuestion', { value: { findUnique: async () => cau, findFirst: async () => cau }, configurable: true });
   Object.defineProperty(prisma, 'examQuestionComment', { value: { findFirst: async () => null, create: async () => ({ id: 1 }) }, configurable: true });
   Object.defineProperty(prisma, 'examAttempt', { value: { findMany: async () => [] }, configurable: true }); Object.defineProperty(prisma, 'appSetting', { value: { findUnique: async () => null }, configurable: true });
-  process.env.EXAM_TUTOR_CHO_CHU_MS = '60'; kieu = 'im';
+  process.env.EXAM_TUTOR_CHO_CHU_MS = '60'; kieu = 'imBaDau'; // ba lượt đầu im, lượt sau trả lời: không phải canh giờ để đổi kiểu
   try {
     const ds = Array.from({ length: 3 }, (_, i) => askExamTutorStream({ userId: 5, questionId: 9, mode: 'free_qa', question: `vì sao ${i}?`, history: [{ role: 'user', content: 'x' }] }, () => {}));
-    await doi(() => goi.length === 3); await new Promise((z) => setTimeout(z, 20)); kieu = 'du'; ngat = 0; // bỏ các lần ngắt đến muộn của test trước
     const kq = await Promise.all(ds); assert.ok(kq.every((x) => x.answer)); await doi(() => ngat === 3);
     assert.equal(goi.length, 6); assert.equal(dangGiu(5), 0);
     assert.equal(soGhi.filter((x) => !x.success).length, 3); assert.ok(soGhi.filter((x) => !x.success).every((x) => x.inputTokens === 0), 'máy chủ tự bỏ cuộc thì không tính cho người hỏi');

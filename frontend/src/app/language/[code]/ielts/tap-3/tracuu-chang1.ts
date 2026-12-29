@@ -30,7 +30,7 @@ export const TRA_CONG_THUC_CHANG1: Block[] = [
     rows: [
       ['Sự thật, thói quen', 'S + V(s/es)', 'The government **spends** a lot on roads.'],
       ['Xu hướng đang đổi (more and more, these days)', 'S + am / is / are + V-ing', 'More people **are choosing** to work from home.'],
-      ['Động từ trạng thái (know, believe, want, have = có, belong, seem)', 'luôn thể đơn', 'I **agree** with this view. (~~am agreeing~~)'],
+      ['Động từ trạng thái (know, believe, want, have = có, belong, seem)', 'thể đơn (đổi nghĩa hành động thì tiếp diễn được: having lunch)', 'I **agree** with this view. (~~am agreeing~~)'],
       ['Mốc đã đóng: in 2019 · last year · ago', 'S + V-ed / V2', 'The city **built** a bridge in 2019.'],
       ['Khoảng chưa đóng: so far · this year · over the past ten years · for / since', 'S + have / has + V3', 'The city **has built** three bridges over the past ten years.'],
       ['Thói quen / trạng thái ngày xưa', 'S + used to + V (would chỉ cho hành động)', 'I **used to live** in Hue.'],
@@ -219,10 +219,10 @@ export const TRA_CONG_THUC_CHANG1: Block[] = [
   },
   { t: 'rule', formula: 'Nói chung: Ø + N số nhiều (mặc định) · The + N số ít (học thuật) · A / An + N số ít (định nghĩa)', vi: 'Không dùng the + danh từ số nhiều cho câu nói chung về một loại (the + số nhiều = một nhóm cụ thể). Ngoại lệ: tên dân tộc — the Germans, the Thais (mục 4).' },
 
-  { t: 'h', text: '14. Danh từ chung luôn có the — và nhóm luôn Ø (Ngày 3 · mục 3)' },
+  { t: 'h', text: '14. Khi nói chung: nhóm đi với the — và nhóm Ø (Ngày 3 · mục 3)' },
   {
     t: 'table',
-    head: ['Luôn the', 'Luôn Ø khi nói chung'],
+    head: ['Có the (kể cả khi nói chung)', 'Ø khi nói chung'],
     rows: [
       ['the environment · the climate · the weather', 'society (~~the society~~) · nature (~~the nature~~)'],
       ['the government · the state · the police', 'people · humanity · life · health'],

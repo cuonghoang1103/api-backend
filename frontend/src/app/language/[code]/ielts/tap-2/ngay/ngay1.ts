@@ -114,7 +114,7 @@ const T2D1_GRAMMAR: Lesson = {
       t: 'note',
       title: 'Cẩn thận',
       items: [
-        '**Nghề nghiệp số ít luôn có a / an**: ~~I am student.~~ ~~She is engineer.~~ → I am **a** student. She is **an** engineer. (Số nhiều thì Ø: They are **engineers**.)',
+        '**Nói ai làm nghề gì (số ít) thì cần a / an**: ~~I am student.~~ ~~She is engineer.~~ → I am **a** student. She is **an** engineer. (Số nhiều thì Ø: They are **engineers**. Nói rõ là ai của mình thì dùng my / her…: She is **my** teacher.)',
         'Đừng dùng **a / an** với danh từ **không đếm được**: ~~an advice~~, ~~a homework~~, ~~a good news~~ → **some advice**, **a piece of** advice, **good news**.',
         '**a / an** không đi với danh từ **số nhiều**: ~~a books~~ → **books / some books**.',
       ],
@@ -122,7 +122,7 @@ const T2D1_GRAMMAR: Lesson = {
     {
       t: 'rule',
       formula: 'a / an + N đếm được số ít — lần đầu · nghề nghiệp (She is an engineer) · "mỗi" (twice a week)',
-      vi: 'Danh từ đếm được số ít KHÔNG BAO GIỜ đứng trần: phải có a / an, the, my, this…',
+      vi: 'Danh từ đếm được số ít không đứng trần: cần a / an, the, my, this… Trừ cụm cố định như by bus, go to school, in bed.',
     },
     {
       t: 'quiz',
@@ -333,7 +333,7 @@ const T2D1_GRAMMAR: Lesson = {
       t: 'note',
       title: 'Mẹo: tự soát mạo từ trong bài viết (1 phút)',
       items: [
-        'Gạch dưới **mọi danh từ đếm được số ít** trong bài: chữ nào **đứng trần** (không a / the / my / this…) là **lỗi chắc chắn**.',
+        'Gạch dưới **mọi danh từ đếm được số ít** trong bài: chữ nào **đứng trần** (không a / the / my / this…) thì **gần như chắc chắn là lỗi**, trừ cụm cố định như **by bus**, **go to school**.',
         'Khoanh **mọi chữ the**: hỏi "người đọc biết **cái nào** chưa?". Nếu câu đang nói **chung chung** → xoá the.',
         'Nhìn câu so sánh nhất và cụm **of**: thiếu the thì thêm.',
       ],

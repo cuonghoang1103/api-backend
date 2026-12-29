@@ -162,7 +162,7 @@ const T2D3_GRAMMAR: Lesson = {
     { t: 'h', text: '3. Giới từ chuyển động' },
     {
       t: 'p',
-      text: 'Giới từ chuyển động trả lời câu hỏi "**đi về đâu / đi qua đâu?**", luôn đi với động từ chuyển động: go, walk, drive, run, come, cross… Đây là ngôn ngữ của **chỉ đường** (Listening Part 2 bản đồ, Ngày 7) và **Task 1 bản đồ** (Ngày 22).',
+      text: 'Giới từ chuyển động trả lời câu hỏi "**đi về đâu / đi qua đâu?**", nên hay đi với động từ chuyển động: go, walk, drive, run, come, cross… Đây là ngôn ngữ của **chỉ đường** (Listening Part 2 bản đồ, Ngày 7) và **Task 1 bản đồ** (Ngày 22).',
     },
     {
       t: 'table',

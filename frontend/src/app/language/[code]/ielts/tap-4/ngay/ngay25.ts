@@ -111,7 +111,7 @@ export const NGAY_25: Lesson[] = [
         title: "⚠️ Hai chỗ người Việt hay đọc sai",
         items: [
           "**had been considered … until** — người đọc dừng ở “considered incurable” và chọn “bệnh không chữa được”. Chữ **until** báo tình trạng đó **đã chấm dứt**. Câu hỏi “The disease can now be treated” ⇒ TRUE.",
-          "**had hoped / had expected / had been expected to** — tiếng Việt “đã hy vọng” không cho biết kết quả. Tiếng Anh dùng quá khứ hoàn thành ở đây gần như luôn ngụ ý **thực tế khác đi**: The project had been expected to take ten years ⇒ nó đã kéo dài hơn (hoặc ngắn hơn) — đọc tiếp câu sau để biết.",
+          "**had hoped / had expected / had been expected to** — tiếng Việt “đã hy vọng” không cho biết kết quả. Tiếng Anh dùng quá khứ hoàn thành ở đây thường ngụ ý **thực tế khác đi**: The project had been expected to take ten years ⇒ nó đã kéo dài hơn (hoặc ngắn hơn) — đọc tiếp câu sau để biết.",
           "Tiếng Việt không chia thì nên bạn quen dựa vào **thứ tự chữ**. Tiếng Anh học thuật không giữ thứ tự đó — hãy dựa vào **dạng động từ**.",
         ],
       },

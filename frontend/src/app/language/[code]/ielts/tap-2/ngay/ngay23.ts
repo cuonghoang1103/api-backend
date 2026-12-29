@@ -35,7 +35,7 @@ const T2D23_GRAMMAR: Lesson = {
     { t: "h", text: "1. too — “quá … (đến mức không thể)”" },
     {
       t: "p",
-      text: "**too** đứng trước tính từ / trạng từ, nghĩa là **nhiều hơn mức chấp nhận được** — luôn kéo theo một **hệ quả xấu** (không làm được, gây khó chịu). Tiếng Việt “quá” vừa dùng để chê (quá nóng) vừa dùng để khen (quá đẹp, quá ngon) — tiếng Anh **too chỉ dùng để chê**. Muốn khen thì dùng **so / really / extremely**.",
+      text: "**too** đứng trước tính từ / trạng từ, nghĩa là **nhiều hơn mức chấp nhận được** — thường kéo theo một **hệ quả xấu** (không làm được, gây khó chịu). Tiếng Việt “quá” vừa dùng để chê (quá nóng) vừa dùng để khen (quá đẹp, quá ngon) — tiếng Anh **too thường để chê**. Muốn khen thì dùng **so / really / extremely**. (Có vài câu quen miệng không chê: **You're too kind!** — Bạn tốt với tôi quá! · **It's not too bad.** — Cũng không tệ lắm.)",
     },
     {
       t: "patterns",

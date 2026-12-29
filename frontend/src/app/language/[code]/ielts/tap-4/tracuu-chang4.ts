@@ -17,7 +17,7 @@ export const TRA_CONG_THUC_CHANG4: Block[] = [
       { formula: "Had + S + V3, S + would + V (now)", vi: "Đảo ngữ thay if (trang trọng, Task 2); phủ định viết rời: Had it not…", examples: [{ en: "Had the dam not been built, the valley would still be farmland.", vi: "Nếu con đập không được xây thì thung lũng vẫn là đất nông nghiệp." }] },
     ],
   },
-  { t: "rule", formula: "If + S + had + V3, S + would + V + now  ·  If + S + V2 / were, S + would + have + V3", vi: "Mỗi vế tự hỏi: lúc nào? có thật không? Vế if không bao giờ có would." },
+  { t: "rule", formula: "If + S + had + V3, S + would + V + now  ·  If + S + V2 / were, S + would + have + V3", vi: "Mỗi vế tự hỏi: lúc nào? có thật không? Trong các mẫu này, vế if không có would." },
 
   { t: "h", text: "4.2 (Ngày 19 · mục 4) would · could · might trong vế chính" },
   {

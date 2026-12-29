@@ -25,7 +25,7 @@ const T3D3_GRAMMAR: Lesson = {
         "Đẩy tiêu chí **GRA** (Grammatical Range & Accuracy — độ đa dạng và chính xác ngữ pháp) của **Writing và Speaking** từ 5 lên 6. Band 6 cho phép có lỗi, nhưng lỗi phải **ít dần và không làm sai nghĩa**. Mạo từ là loại lỗi còn sót **nhiều nhất** trong bài band 5.5 của người Việt.",
         "**Tập 2 Ngày 1** đã dạy hệ thống a / an / the / Ø (Ø = không dùng mạo từ) bằng 3 câu hỏi. Hôm nay là **vòng 2**: 6 chỗ khó hơn mà 3 câu hỏi đó chưa đủ.",
         "Nói **chung về một loại** có 3 cách: ==**Computers** are…== · ==**The computer** is…== · ==**A computer** is…== — mỗi cách một sắc thái.",
-        "Một nhóm danh từ chung **luôn có the**: **the environment, the government, the economy, the internet, the media, the public**. Một nhóm **không bao giờ có**: ~~the society~~, ~~the nature~~ → **society, nature**.",
+        "Khi nói chung, một nhóm danh từ **đi với the**: **the environment, the government, the economy, the internet, the media, the public**. Một nhóm **không có the**: ~~the society~~, ~~the nature~~ → **society, nature**.",
         "Có cụm **of / that / which** chỉ rõ phía sau → thường là **the**: **the** education **of** children. Nhưng **a number of, a lack of, a rise of 5 %** vẫn là **a**.",
         "Cuối bài có **bảng tự soát 4 bước** — dùng cho mọi bài viết từ nay tới ngày thi.",
       ],
@@ -134,10 +134,10 @@ const T3D3_GRAMMAR: Lesson = {
       ],
     },
 
-    { t: "h", text: "3. Nhóm danh từ chung LUÔN có the — và nhóm KHÔNG BAO GIỜ có" },
+    { t: "h", text: "3. Khi nói chung: nhóm danh từ đi với the — và nhóm không có the" },
     {
       t: "p",
-      text: "Có những thứ mà **cả xã hội cùng chia sẻ một cái**: một môi trường, một chính phủ (của nước đang nói tới), một nền kinh tế, một mạng internet. Vì “ai cũng biết là cái nào”, chúng **luôn đi với the**, kể cả khi câu đang nói chung. Ngược lại, một số danh từ **rất trừu tượng** (society, nature) lại **không** có the. Nhóm này phải học thuộc — không suy ra được từ tiếng Việt.",
+      text: "Có những thứ mà **cả xã hội cùng chia sẻ một cái**: một môi trường, một chính phủ (của nước đang nói tới), một nền kinh tế, một mạng internet. Vì “ai cũng biết là cái nào”, chúng **đi với the** kể cả khi câu đang nói chung. Ngược lại, một số danh từ **rất trừu tượng** (society, nature) lại **không** có the. Nhóm này phải học thuộc — không suy ra được từ tiếng Việt.",
     },
     {
       t: "sodo",
@@ -145,7 +145,7 @@ const T3D3_GRAMMAR: Lesson = {
       title: "Hai nhóm phải thuộc",
       cols: [
         {
-          title: "**Luôn the** — thứ cả xã hội chia sẻ",
+          title: "**Có the** — thứ cả xã hội chia sẻ",
           items: [
             "**the** environment · **the** climate · **the** weather",
             "**the** government · **the** state · **the** police",
@@ -157,7 +157,7 @@ const T3D3_GRAMMAR: Lesson = {
           ],
         },
         {
-          title: "**Luôn Ø** khi nói chung",
+          title: "**Ø** khi nói chung",
           items: [
             "**society** (~~the society~~)",
             "**nature** (~~the nature~~) · **space** (vũ trụ)",
@@ -169,7 +169,7 @@ const T3D3_GRAMMAR: Lesson = {
           ],
         },
       ],
-      caption: "Mẹo: bên trái là những thứ CHỈ CÓ MỘT trong đời sống chung (một chính phủ, một môi trường). Bên phải là khái niệm trừu tượng, không đếm được. ⚠️ Khi từ bên trái chỉ đứng bổ nghĩa cho danh từ khác thì mạo từ theo danh từ chính: **climate change**, **government spending**, **internet access** (Ø — nói chung).",
+      caption: "Mẹo: bên trái là những thứ CHỈ CÓ MỘT trong đời sống chung (một chính phủ, một môi trường). Bên phải là khái niệm trừu tượng, không đếm được. ⚠️ Khi từ bên trái chỉ đứng bổ nghĩa cho danh từ khác thì mạo từ theo danh từ chính: **climate change**, **government spending**, **internet access** (Ø — nói chung). Và khi có tính từ nói **một kiểu** thì cũng đổi: **a warm climate** (một kiểu khí hậu ấm), **in cold weather** (khi trời lạnh).",
     },
     {
       t: "examples",
@@ -447,7 +447,7 @@ const T3D3_GRAMMAR: Lesson = {
       kind: "flow",
       title: "Soát mạo từ sau khi viết xong (nâng cấp từ mẹo 1 phút của T2 N1)",
       steps: [
-        { label: "① Gạch dưới mọi **danh từ đếm được số ít**", sub: "Chữ nào đứng trần (không a / the / my / this / each…) = **lỗi chắc chắn**. Thêm a / the hoặc đổi sang số nhiều." },
+        { label: "① Gạch dưới mọi **danh từ đếm được số ít**", sub: "Chữ nào đứng trần (không a / the / my / this / each…) = **gần như chắc chắn là lỗi** (trừ cụm cố định: by bus, at school). Thêm a / the hoặc đổi sang số nhiều." },
         { label: "② Khoanh mọi chữ **the**", sub: "Hỏi: người đọc biết cái nào chưa? Câu nói chung với **số nhiều / không đếm được** mà có the → xoá (trừ nhóm mục 3: the environment, the government…)." },
         { label: "③ Tìm **6 từ đen**: society · nature · people · research · information · advice", sub: "Không the society / the nature (nói chung); không a / an, không -s với research, information, advice, evidence, equipment." },
         { label: "④ Soát **cụm cố định** và cụm **of**", sub: "play **a** role · as **a** result · **the** number of · **the** same · **most** people · in **the** 1990s · so sánh nhất có the." },

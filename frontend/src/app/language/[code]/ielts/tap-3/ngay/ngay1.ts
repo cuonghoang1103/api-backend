@@ -114,7 +114,7 @@ const T3D1_GRAMMAR: Lesson = {
     },
     {
       t: "table",
-      caption: "Động từ trạng thái (stative verbs) — KHÔNG dùng ở thể tiếp diễn",
+      caption: "Động từ trạng thái (stative verbs) — ở nghĩa dưới đây thì không dùng tiếp diễn",
       head: ["Nhóm", "Động từ", "Sai → Đúng"],
       rows: [
         ["Suy nghĩ, ý kiến", "know · believe · think (= cho rằng) · understand · agree · remember · mean", "~~I am agreeing with this view.~~ → I **agree** with this view."],
@@ -129,13 +129,13 @@ const T3D1_GRAMMAR: Lesson = {
       items: [
         "Quên **-s / -es** khi chủ ngữ là danh từ số ít hoặc danh từ không đếm được: ~~The government spend~~ → The government **spends**; ~~Technology make~~ → Technology **makes**.",
         "Dùng hiện tại đơn cho xu hướng đang đổi: Nowadays, more people **work** online — câu này không sai, nhưng Nowadays, more and more people **are working** online nói rõ hơn ý “đang tăng dần lên”.",
-        "**think** có hai nghĩa: I **think** it is unfair (cho rằng — trạng thái, không tiếp diễn) · I **am thinking** about changing my job (đang cân nhắc — hành động, tiếp diễn được).",
+        "**think** có hai nghĩa: I **think** it is unfair (cho rằng — trạng thái, không tiếp diễn) · I **am thinking** about changing my job (đang cân nhắc — hành động, tiếp diễn được). **have** và **see** cũng vậy: We **are having** lunch (đang ăn trưa) · I **am seeing** the dentist tomorrow (có hẹn khám răng ngày mai).",
       ],
     },
     {
       t: "rule",
       formula: "Sự thật / thói quen → S + V(s/es) · Đang dở / tạm thời / xu hướng đang đổi → S + am / is / are + V-ing",
-      vi: "Động từ trạng thái (know, believe, want, have = có, seem…) luôn ở thể đơn.",
+      vi: "Động từ trạng thái (know, believe, want, have = có, seem…) dùng thể đơn. Đổi sang nghĩa hành động thì tiếp diễn được: I'm having lunch.",
     },
     {
       t: "quiz",

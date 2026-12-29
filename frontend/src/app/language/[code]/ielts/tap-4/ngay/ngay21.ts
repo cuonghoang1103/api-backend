@@ -119,7 +119,7 @@ export const NGAY_21: Lesson[] = [
           "Dùng V-ing thay danh từ gốc: ~~the increasing of prices~~ → **the increase in prices**; ~~the developing of technology~~ → **the development of technology**. Có danh từ gốc thì dùng danh từ gốc.",
           "Quên đổi trạng từ: ~~the rapidly growth~~ → **the rapid growth**.",
           "Động từ chia theo danh từ đứng gần: ~~The growth of cities **have** created…~~ → **The growth** of cities **has** created… (chủ ngữ thật là growth).",
-          "Mất mạo từ: ~~Rise in prices led to…~~ → **The / A** rise in prices led to… (danh từ đếm được số ít luôn cần mạo từ).",
+          "Mất mạo từ: ~~Rise in prices led to…~~ → **The / A** rise in prices led to… (danh từ đếm được số ít cần a / the, hoặc this, its…).",
           "Sai giới từ: ~~a rise of prices~~ (of chỉ dùng với con số: a rise **of 5%**) · ~~the reason of~~ → the reason **for** · ~~solution of~~ → a solution **to**.",
           "Giữ nguyên because sau khi đã danh hoá: ~~Because the rise in prices, …~~ → **Because of / Owing to** the rise in prices, …",
         ],

@@ -212,7 +212,7 @@ const T2D9_NGU_PHAP: Lesson = {
     {
       t: "rule",
       formula: "the + adj-est / the most + adj + in (nơi) / of (nhóm) · one of the + adj-est + N(s) · the second + adj-est",
-      vi: "So sánh nhất luôn có THE; “một trong những” đi với danh từ số nhiều.",
+      vi: "Trước tính từ so sánh nhất cần THE, hoặc my / his / their…: the best day · my best friend. “Một trong những” đi với danh từ số nhiều.",
     },
     {
       t: "quiz",

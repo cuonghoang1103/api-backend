@@ -407,7 +407,7 @@ const T2D13_GRAMMAR: Lesson = {
     {
       t: "rule",
       formula: "Unless + S + V(s/es) = If + S + don't / doesn't + V",
-      vi: "unless đã mang nghĩa phủ định — vế sau unless luôn khẳng định, không có will.",
+      vi: "unless đã mang nghĩa phủ định — vế sau unless thường ở dạng khẳng định, và không dùng will để nói tương lai.",
     },
     {
       t: "quiz",

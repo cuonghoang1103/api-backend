@@ -253,7 +253,7 @@ export const NGAY_7: Lesson[] = [
       { t: "h", text: "4. do / does / did nhấn mạnh — “quả thật là có”" },
       {
         t: "p",
-        text: "Trong câu **khẳng định**, thêm ==do / does / did== trước động từ nguyên mẫu để nhấn rằng điều đó **có thật** — thường là sau khi vừa nhượng bộ hoặc khi phản bác người cho là không. Khi nói, **do** được đọc mạnh. Chỉ dùng với hiện tại đơn và quá khứ đơn; các thì khác đã có trợ động từ (is, has, will) — ta chỉ cần nhấn giọng vào trợ động từ đó.",
+        text: "Trong câu **khẳng định**, thêm ==do / does / did== trước động từ nguyên mẫu để nhấn rằng điều đó **có thật** — thường là sau khi vừa nhượng bộ hoặc khi phản bác người cho là không. Khi nói, **do** được đọc mạnh. Dùng với hiện tại đơn và quá khứ đơn (và trong lời mời, lời nhắc: **Do sit down** — Mời ngồi ạ); các thì khác đã có trợ động từ (is, has, will) — ta chỉ cần nhấn giọng vào trợ động từ đó.",
       },
       {
         t: "examples",

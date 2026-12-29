@@ -210,7 +210,7 @@ const T2D15_GRAMMAR: Lesson = {
       items: [
         "Bỏ who / which / that khi nó làm **tân ngữ** gọi là **lược bỏ đại từ quan hệ** (omitting the relative pronoun). Mệnh đề vẫn nguyên chủ ngữ + động từ: the book **I bought**.",
         "**Rút gọn mệnh đề quan hệ** (reduced relative clause) là chuyện khác: biến cả mệnh đề thành **V-ing / V3** — the man **sitting** next to me, the money **raised** last year. Phần đó học ở **Tập 3 (Ngày 17)**; hôm nay chưa dùng.",
-        "Trong **văn nói**, người bản xứ gần như **luôn lược bỏ** đại từ tân ngữ (the film I saw). Trong **Writing**, giữ that / which cũng hoàn toàn đúng — chọn cách bạn chắc chắn.",
+        "Trong **văn nói**, người bản xứ **rất hay lược bỏ** đại từ tân ngữ (the film I saw). Trong **Writing**, giữ that / which cũng hoàn toàn đúng — chọn cách bạn chắc chắn.",
       ],
     },
     {
@@ -219,7 +219,7 @@ const T2D15_GRAMMAR: Lesson = {
       items: [
         "~~The man who **he** lives next door is a doctor.~~ → The man who lives next door is a doctor. (**who** đã là chủ ngữ — không thêm he.)",
         "~~This is the book that I bought **it** yesterday.~~ → This is the book (that) I bought yesterday. (**that** đã là tân ngữ — không thêm it.)",
-        "Vì sao hay sai: tiếng Việt nói “quyển sách mà tôi mua **nó**”… được, tiếng Anh thì không. Mỗi mệnh đề chỉ có **một** chủ ngữ và **một** tân ngữ cho mỗi động từ.",
+        "Vì sao hay sai: tiếng Việt nói “quyển sách mà tôi mua **nó**”… được, tiếng Anh thì không. Nhớ một câu: who / which / that **đã làm** chủ ngữ hay tân ngữ rồi thì đừng thêm he / she / it cho đúng vai đó nữa.",
       ],
     },
     {

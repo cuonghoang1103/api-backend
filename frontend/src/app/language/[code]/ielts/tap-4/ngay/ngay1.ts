@@ -52,7 +52,7 @@ export const NGAY_1: Lesson[] = [
         rows: [
           ["1", "Từ hạn định (determiner)", "**the** / a / this / many / several", "Mạo từ nằm ở ô này"],
           ["2", "Tính từ (và trạng từ đứng trước nó)", "**rapidly growing** / significant", "Ý kiến → kích cỡ → tuổi → màu → nguồn gốc → chất liệu"],
-          ["3", "Danh từ làm tính từ", "**tourism** industry / **government** policy", "Luôn số ít: a **car** factory (~~cars factory~~)"],
+          ["3", "Danh từ làm tính từ", "**tourism** industry / **government** policy", "Thường số ít: a **car** factory (~~cars factory~~). Vài cụm giữ -s: a **sports** car"],
           ["4", "==Danh từ chính== (head noun)", "**industry**", "Động từ chia theo từ này"],
           ["5", "Phần bổ nghĩa sau", "**in South-East Asia** / that employs millions", "Giới từ + N · mệnh đề quan hệ · V-ing / V3 · to V"],
         ],
@@ -121,7 +121,7 @@ export const NGAY_1: Lesson[] = [
           "Khi nói (Speaking), đừng dừng lại để nghĩ mạo từ. Hãy học thuộc cả cụm: **play an important role**, **have a negative effect on**, **the vast majority of** — cụm đúng thì mạo từ đúng theo.",
         ],
       },
-      { t: "rule", formula: "N đếm được số ít KHÔNG BAO GIỜ đứng trần: phải có a / an / the / this / my…", vi: "~~It has positive effect~~ → It has a positive effect. Đây là lỗi thiếu mạo từ hay gặp nhất." },
+      { t: "rule", formula: "N đếm được số ít không đứng trần: cần a / an / the / this / my… (trừ cụm cố định: by car, at university)", vi: "~~It has positive effect~~ → It has a positive effect. Đây là lỗi thiếu mạo từ hay gặp nhất." },
 
       /* ── 3 ── */
       { t: "h", text: "3. Bổ nghĩa TRƯỚC danh từ ở band 7: trạng từ + tính từ, tính từ ghép, danh từ làm tính từ" },

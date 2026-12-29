@@ -254,7 +254,7 @@ export const NGAY_19: Lesson[] = [
         title: "⚠️ Năm lỗi hay sai với từ thay if",
         items: [
           "~~provided that the government will invest~~ · ~~as long as you will work hard~~ — sau các từ này là **hiện tại đơn** (như sau if loại 1).",
-          "**provided that / as long as** chỉ dùng cho điều kiện dẫn tới kết quả **mong muốn**. ~~Provided that temperatures rise, crops will fail.~~ → **If** temperatures rise, crops will fail.",
+          "**provided that / as long as** (= miễn là) hợp với điều kiện dẫn tới kết quả người nói **mong muốn** hoặc cho phép. ~~Provided that temperatures rise, crops will fail.~~ → **If** temperatures rise, crops will fail.",
           "**unless** không thay được “if… not” khi câu giả định trái thực tế mang nghĩa “vì… không”: ~~Unless he were so lazy, he would pass.~~ → **If he weren't** so lazy, he would pass.",
           "**as long as** còn nghĩa thời gian “lâu chừng nào”: You can stay **as long as** you like. Nhìn ngữ cảnh để phân biệt.",
           "**in case** không phải “nếu”: Take an umbrella **in case** it rains = mang **phòng khi** mưa (mang trước). ~~In case it rains, I will stay home~~ → **If** it rains…",

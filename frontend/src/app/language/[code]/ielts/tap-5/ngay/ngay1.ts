@@ -194,10 +194,10 @@ export const NGAY_1: Lesson[] = [
       { t: "h", text: "3. Kiểm soát thì ② — bốn chỗ người band 7 vẫn trượt" },
       {
         t: "table",
-        head: ["Bẫy", "Sai", "Đúng", "Vì sao"],
+        head: ["Bẫy", "Sai / nên tránh", "Đúng", "Vì sao"],
         rows: [
           ["① Mệnh đề thời gian nói về tương lai", "~~Once the law **will come** into force, prices will rise.~~", "Once the law **comes** into force, prices will rise.", "Sau when / once / until / as soon as / by the time / before / after: **hiện tại**, không will."],
-          ["② By + mốc tương lai", "~~By 2050, the population **will double**.~~", "By 2050, the population **will have doubled**.", "By = “tính tới lúc đó đã xong” → will have + V3. (will double chỉ đúng với **in** 2050 / **over** the next 30 years.)"],
+          ["② By + mốc tương lai", "By 2050, the population **will double**. (báo chí vẫn viết, nhưng chưa nói rõ là đã xong)", "By 2050, the population **will have doubled**.", "By = “tính tới lúc đó đã xong” → will have + V3 là cách chắc nhất trong bài thi. will double hợp hơn với **over** the next 30 years."],
           ["③ By the time + quá khứ", "~~By the time help arrived, the fire **destroyed** the roof.~~", "By the time help arrived, the fire **had destroyed** the roof.", "Việc xảy ra trước một mốc quá khứ → had + V3."],
           ["④ Động từ trạng thái", "~~More people **are believing** / the board **is consisting of**…~~", "More people **believe** / the board **consists of**…", "believe, know, own, belong, consist, contain, depend, seem, involve (= bao gồm): không dùng tiếp diễn."],
         ],
@@ -233,7 +233,7 @@ export const NGAY_1: Lesson[] = [
           "Động từ trạng thái dùng tiếp diễn được khi đổi nghĩa: I **am thinking of** moving (đang cân nhắc) — nhưng I **think** that… (cho rằng).",
         ],
       },
-      { t: "rule", formula: "when / once / until + S + V(s/es)  ·  By + mốc tương lai → will have + V3  ·  By the time + V2 → had + V3", vi: "Sau từ nối thời gian không có will; By luôn đi với thì hoàn thành." },
+      { t: "rule", formula: "when / once / until + S + V(s/es)  ·  By + mốc tương lai → will have + V3  ·  By the time + V2 → had + V3", vi: "Sau từ nối thời gian không có will. By + mốc, nói việc đã xong → thì hoàn thành; nói trạng thái lúc đó thì dùng thì đơn (By 2010, most homes had internet access)." },
       {
         t: "quiz",
         id: "t5d1-bon-bay",
@@ -522,7 +522,7 @@ export const NGAY_1: Lesson[] = [
         title: "Chọn phương án đúng (10 câu)",
         items: [
           { q: "Since the turn of the century, life expectancy in the region ___ by almost six years.", options: ["rose", "has risen", "had risen", "is rising"], correct: 1, why: "Since + mốc, kéo tới bây giờ → hiện tại hoàn thành." },
-          { q: "By 2060, a third of the population ___ the age of 65.", options: ["will pass", "will have passed", "passes", "has passed"], correct: 1, why: "By + mốc tương lai → will have + V3." },
+          { q: "By 2060, a third of the population ___ the age of 65.", options: ["had passed", "will have passed", "passes", "has passed"], correct: 1, why: "By + mốc tương lai → will have + V3." },
           { q: "Until the results ___, the ministry will make no comment.", options: ["will be published", "would be published", "are published", "were published"], correct: 2, why: "until + hiện tại (bị động): are published." },
           { q: "The 2018 trial ___ that the drug ___ most effective in younger patients.", options: ["finds / was", "found / is", "has found / was", "found / has been"], correct: 1, why: "Phát hiện có năm → found; điều phát hiện vẫn đúng → is." },
           { q: "Câu nào rào đón đúng liều?", options: ["It may possibly be that prices could perhaps rise.", "Prices will definitely always rise.", "Prices are likely to rise.", "It is likely that prices will probably rise."], correct: 2, why: "Một nhận định — một hedge. A và D rào chồng; B tuyệt đối hoá." },
@@ -1269,7 +1269,7 @@ export const NGAY_1: Lesson[] = [
         grammar: "has + V3 · will have + V3 · There is little evidence that… · This + N · by no means",
         items: [
           { q: "Kể từ năm 2010, số sinh viên quốc tế đã tăng gấp đôi.", answers: ["Since 2010, the number of international students has doubled.", "The number of international students has doubled since 2010."], hint: "since 2010 · the number of · double" },
-          { q: "Đến năm 2050, dân số thế giới sẽ đạt mười tỉ người.", answers: ["By 2050, the world's population will have reached ten billion.", "By 2050, the world population will have reached ten billion.", "By 2050, the world's population will have reached 10 billion."], hint: "By 2050 · will have reached · ten billion" },
+          { q: "Đến năm 2050, dân số thế giới sẽ đạt mười tỉ người.", answers: ["By 2050, the world's population will have reached ten billion.", "By 2050, the world population will have reached ten billion.", "By 2050, the world's population will have reached 10 billion.", "By 2050, the world's population will reach ten billion.", "By 2050, the world population will reach ten billion."], hint: "By 2050 · will have reached · ten billion" },
           { q: "Có rất ít bằng chứng cho thấy đồng phục cải thiện kết quả học tập.", answers: ["There is little evidence that school uniforms improve academic results.", "There is little evidence that uniforms improve academic results.", "There is little evidence to suggest that school uniforms improve academic results.", "There is little evidence that school uniforms improve academic performance."], hint: "little evidence · school uniforms · improve · academic results" },
           { q: "Giá thuê nhà đã tăng mạnh. Sự gia tăng này đã buộc nhiều gia đình rời khỏi trung tâm.", answers: ["Rents have risen sharply. This rise has forced many families to leave the centre.", "Rents have risen sharply. This increase has forced many families to leave the centre.", "Rents have risen sharply. This increase has forced many families out of the centre.", "Rents have risen sharply. This rise has forced many families out of the centre."], hint: "rents · rise sharply · This rise / increase · force … to leave" },
           { q: "Công nghệ hoàn toàn không phải là giải pháp duy nhất.", answers: ["Technology is by no means the only solution."], hint: "by no means · the only solution" },

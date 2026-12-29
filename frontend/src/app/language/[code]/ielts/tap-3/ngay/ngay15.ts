@@ -115,14 +115,14 @@ export const NGAY_15: Lesson[] = [
         t: "note",
         title: "⚠️ Người Việt hay sai ở loại 2",
         items: [
-          "Đặt **would** trong mệnh đề if: ~~If I would have more time, I would travel.~~ ⇒ If I **had** more time, I would travel. Mệnh đề if KHÔNG có would.",
+          "Đặt **would** trong mệnh đề if: ~~If I would have more time, I would travel.~~ ⇒ If I **had** more time, I would travel. Mệnh đề if loại 2 không có would. (Ngoại lệ: lời nhờ lịch sự, ở đó would = “vui lòng”: **If you would wait here**, I'll call the manager. — Nếu anh vui lòng đợi ở đây, tôi sẽ gọi quản lý.)",
           "Trộn nửa loại 1 nửa loại 2: ~~If the government invested more, pollution will fall.~~ ⇒ … pollution **would** fall.",
           "Tưởng quá khứ đơn ở đây là chuyện quá khứ: “If I **had** a car” = nếu BÂY GIỜ tôi có xe, không phải “hồi đó”.",
           "Sau would vẫn chia động từ: ~~it would helps~~ · ~~would to help~~ ⇒ it would **help** (nguyên mẫu không to).",
           "Văn viết học thuật: **If I were / If it were**, không viết ~~If I was~~ (văn nói thân mật chấp nhận was; bài thi viết nên dùng were).",
         ],
       },
-      { t: "rule", formula: "If + S + V-ed / were, S + would / could / might + V", vi: "Tưởng tượng trái với hiện tại hoặc khó xảy ra ở tương lai. Mệnh đề if không bao giờ có would." },
+      { t: "rule", formula: "If + S + V-ed / were, S + would / could / might + V", vi: "Tưởng tượng trái với hiện tại hoặc khó xảy ra ở tương lai. Ở loại 2, would chỉ đứng ở vế chính, không đứng trong vế if." },
       {
         t: "quiz",
         id: "t3d15-loai2-dich",

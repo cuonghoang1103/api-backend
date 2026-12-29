@@ -130,8 +130,8 @@ export const NGAY_25: Lesson[] = [
             ],
           },
           {
-            formula: "N + N (danh từ thứ nhất làm tính từ — luôn SỐ ÍT)",
-            vi: "Danh từ đứng trước nói rõ loại / lĩnh vực của danh từ sau. Danh từ đứng trước không thêm -s.",
+            formula: "N + N (danh từ thứ nhất làm tính từ — thường SỐ ÍT)",
+            vi: "Danh từ đứng trước nói rõ loại / lĩnh vực của danh từ sau và thường không thêm -s. Một số từ vẫn giữ -s, học theo cụm: **sports** car (xe thể thao), **savings** account (tài khoản tiết kiệm), **customs** officer (nhân viên hải quan).",
             examples: [
               { en: "government policy · car ownership · energy consumption · a university student", vi: "chính sách của chính phủ · việc sở hữu ô tô · mức tiêu thụ năng lượng · một sinh viên đại học" },
               { en: "Car ownership has doubled over the past decade.", vi: "Tỉ lệ sở hữu ô tô đã tăng gấp đôi trong thập kỷ qua." },
@@ -178,7 +178,7 @@ export const NGAY_25: Lesson[] = [
           "Chồng quá 2 danh từ bổ nghĩa làm câu khó đọc: ~~the city centre traffic congestion reduction plan~~ → the plan **to reduce traffic congestion in the city centre**. Quá 2 danh từ ⇒ đẩy bớt ra phía sau.",
         ],
       },
-      { t: "rule", formula: "a / the + (số-N số ít) + adj + N số ít + N chính", vi: "Mọi thứ đứng trước danh từ chính đều không thêm -s: a five-year government plan." },
+      { t: "rule", formula: "a / the + (số-N số ít) + adj + N số ít + N chính", vi: "Từ bổ nghĩa đứng trước danh từ chính thường không thêm -s: a five-year government plan. Vài cụm giữ -s: sports car, savings account." },
       {
         t: "quiz",
         id: "t3d25-truoc-dich",
@@ -363,7 +363,7 @@ export const NGAY_25: Lesson[] = [
         title: "⚠️ Bốn lỗi người Việt hay sai khi danh hoá",
         items: [
           "Giữ nguyên trạng từ: ~~a sharply rise~~ → a **sharp** rise · ~~a dramatically change~~ → a **dramatic** change.",
-          "Quên mạo từ: ~~There was sharp rise~~ → There was **a** sharp rise. Danh từ đếm được số ít luôn cần a / an / the. (growth, progress, employment, pollution không đếm được ⇒ không “a”.)",
+          "Quên mạo từ: ~~There was sharp rise~~ → There was **a** sharp rise. Danh từ đếm được số ít cần a / an / the (hoặc this, its…). (growth, progress, employment, pollution không đếm được ⇒ không “a”.)",
           "Dùng V-ing thay cho danh từ đã có sẵn: ~~the developing of technology~~ → the **development** of technology · ~~the increasing of prices~~ → the **increase in** prices. Có danh từ riêng thì dùng danh từ riêng.",
           "Danh hoá xong lại thiếu động từ chính: ~~The introduction of new laws in 2020.~~ (chưa thành câu) → The introduction of new laws in 2020 **reduced** pollution.",
         ],

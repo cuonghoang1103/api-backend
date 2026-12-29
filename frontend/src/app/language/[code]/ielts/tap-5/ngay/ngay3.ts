@@ -102,7 +102,7 @@ export const NGAY_3: Lesson[] = [
         items: [
           "Chia theo danh từ **gần nhất**: ~~The quality of the roads have improved.~~ → **has** improved.",
           "Quên -s sau mệnh đề quan hệ dài: ~~A child who spends hours on screens and rarely plays outside tend to…~~ → **tends**.",
-          "Chủ ngữ là V-ing hoặc cả một mệnh đề ⇒ **luôn số ít**: **Raising** taxes on sugary drinks **is** unpopular. · **What matters** most **is** consistency.",
+          "Chủ ngữ là một V-ing hoặc cả một mệnh đề ⇒ **số ít**: **Raising** taxes on sugary drinks **is** unpopular. · **What matters** most **is** consistency. (Hai việc khác nhau nối bằng and thì số nhiều: **Reading and writing are** different skills.)",
           "Đảo ngữ và There: động từ theo danh từ **đứng sau**: There **are** a number of reasons. · Among the causes **is** a lack of funding.",
         ],
       },
@@ -191,7 +191,7 @@ export const NGAY_3: Lesson[] = [
           "Thấy **of** sau danh từ ⇒ phần lớn cần the ở trước: the cost of living, the role of parents, the spread of misinformation.",
         ],
       },
-      { t: "rule", formula: "N đếm được số ít ⇒ luôn có a / an / the · N trừu tượng nói chung ⇒ không mạo từ · N + of … ⇒ the", vi: "Ba kiểm tra này bắt được phần lớn lỗi mạo từ của người Việt ở band 7." },
+      { t: "rule", formula: "N đếm được số ít ⇒ cần a / an / the (hoặc my, this, its…) · N trừu tượng nói chung ⇒ không mạo từ · N + of … ⇒ the", vi: "Ba kiểm tra này bắt được phần lớn lỗi mạo từ của người Việt ở band 7." },
       {
         t: "quiz", id: "t5d3-mao-tu-dich", kind: "translate", title: "Dịch sang tiếng Anh — mạo từ (5 câu)", grammar: "Bốn câu hỏi chọn mạo từ",
         items: [
@@ -294,7 +294,7 @@ export const NGAY_3: Lesson[] = [
         caption: "Mẫu — ba dòng của một người học band 7. Bạn tự lập bảng của mình với ít nhất 6 dòng.",
         rows: [
           ["~~The amount of cars have increased.~~", "The **number** of cars **has** increased.", "Chủ – vị", "The number of… ⇒ has. (Và cars đếm được ⇒ number, không amount.)"],
-          ["~~Government should protect the nature.~~", "**The** government should protect **nature**.", "Mạo từ", "Government luôn có the. Nature / society không bao giờ có the."],
+          ["~~Government should protect the nature.~~", "**The** government should protect **nature**.", "Mạo từ", "Chính phủ của một nước ⇒ the government. Nature / society nói chung ⇒ không the."],
           ["~~This will affect to young people.~~", "This will **affect** young people.", "Giới từ", "affect + người luôn. Effect ON — affect không gì cả."],
         ],
       },

@@ -160,7 +160,7 @@ export const TRA_CONG_THUC_CHANG2: Block[] = [
     t: "patterns",
     rows: [
       { formula: "much / far / considerably / slightly + adj-er / more + adj + than", vi: "Mức độ trước so sánh hơn — không dùng very.", examples: [{ en: "The metro is much faster than the bus.", vi: "Metro nhanh hơn xe buýt nhiều." }] },
-      { formula: "the + adj-est / the most + adj + in (nơi) / of (nhóm) · one of the + adj-est + N(s) · the second + adj-est", vi: "So sánh nhất luôn có the.", examples: [{ en: "The bus was the second most popular mode of transport.", vi: "Xe buýt là phương tiện phổ biến thứ hai." }] },
+      { formula: "the + adj-est / the most + adj + in (nơi) / of (nhóm) · one of the + adj-est + N(s) · the second + adj-est", vi: "Trước tính từ so sánh nhất cần the, hoặc my / his / their (my best friend).", examples: [{ en: "The bus was the second most popular mode of transport.", vi: "Xe buýt là phương tiện phổ biến thứ hai." }] },
       { formula: "as + adj + as · not as + adj + as · the same (+ N) as · similar to · different from", vi: "Bằng · kém · giống · khác.", examples: [{ en: "The bus isn't as fast as the metro.", vi: "Xe buýt không nhanh bằng metro." }] },
       { formula: "more + N · fewer + N(s) đếm được · less + N không đếm được", vi: "So sánh với danh từ.", examples: [{ en: "Fewer people read printed newspapers nowadays.", vi: "Ngày nay ít người đọc báo giấy hơn." }] },
     ],

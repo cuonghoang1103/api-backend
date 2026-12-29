@@ -5,6 +5,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Eye, EyeOff, Languages, Pause, Play, PlayCircle, SkipBack, SkipForward, Snail, Square, Volume2 } from 'lucide-react';
+import { BaoThanhNghe } from '@/components/language/ctl/BaoThanhNghe';
 import { getRate, onRate, setRate, stopAudio, type Voice } from '@/components/sach-hoc/audio';
 import { css as c, phat } from '@/components/language/ctl/chung';
 import { ChuDoc } from '@/components/language/ctl/ChuDoc';
@@ -88,7 +89,7 @@ export function HoiThoai({ h, nn, onTu, nhan }: { h: Goi; nn: NnDoc; onTu: (tu: 
         })}
       </div>
 
-      <div className={c.playBar}>
+      <div className={c.playBar}><BaoThanhNghe />
         <button type="button" className={c.playSide} onClick={() => phatTu('ca', cho - 1)} disabled={cho <= 0} aria-label={tx.cauTruoc}><SkipBack size={20} /></button>
         <button type="button" className={c.playMain} onClick={() => (ca ? stopAudio() : phatTu('ca', cho >= n - 1 ? 0 : cho))} aria-label={ca ? tx.tamDung : tx.ngheCaBai}>
           {ca ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" />}</button>

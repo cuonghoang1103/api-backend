@@ -15,6 +15,7 @@ import {
   ArrowLeftRight, CheckCircle2, Eye, EyeOff, Heart, Lightbulb, ListChecks, Pause, Play, PlayCircle, Puzzle, Repeat1, SkipBack,
   SkipForward, Snail, Square, TextQuote, Users, XCircle,
 } from 'lucide-react';
+import { BaoThanhNghe } from '@/components/language/ctl/BaoThanhNghe';
 import { getRate, onRate, setRate, stopAudio, type Clip, type Voice } from '@/components/sach-hoc/audio';
 import { CauBamDuoc, GIONG_MAC_DINH, KhungCTL, NutLuu, NutNghe, TraNhanh, capCss, css as s, idMucSan, moTaCap, phat as phatTieng } from '@/components/language/ctl/chung';
 import { NutPhatAm } from '@/components/language/ctl/LuyenPhatAm';
@@ -305,7 +306,7 @@ export default function TapPodcastPage() {
               })}
             </div>
 
-            <div className={s.playBar}>
+            <div className={s.playBar}><BaoThanhNghe />
               <button type="button" className={s.playSide} onClick={() => phatTu(hien - 1)} disabled={hien <= 0} aria-label={tx.cauTruoc}><SkipBack size={20} /></button>
               <button type="button" className={s.playMain} onClick={() => (dangCaBai ? stopAudio() : phatTu(hien))} aria-label={dangCaBai ? tx.tamDung : tx.ngheCaBai}>
                 {dangCaBai ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" />}

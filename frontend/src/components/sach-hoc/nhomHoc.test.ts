@@ -4,8 +4,10 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 // @ts-expect-error — Node chạy thẳng tệp .ts (strip-types) nên phải ghi đuôi .ts; tsc của Next không cho.
-import { mucHocTiep, xepNhomHoc } from './nhomHoc.ts';
+import { khongLapNhan, mucHocTiep, xepNhomHoc } from './nhomHoc.ts';
 // @ts-expect-error — như trên.
 import { NHOM_HOC_DEKIRU, ganNhomHocDekiru, nhomCuaMuc } from '../../app/language/[code]/dekiru/nhomHoc.ts';
 
@@ -52,4 +54,18 @@ test('Học tiếp = mục chưa xong đầu tiên theo nhóm', () => {
   assert.equal(mucHocTiep(g, ['b1-tu-vung'], ready)!.lesson.id, 'b1-hinh-tu');
   assert.equal(mucHocTiep(g, ['b1-tu-vung', 'b1-hinh-tu', 'b1-ngu-phap'], ready)!.lesson.id, 'b1-sach');
   assert.equal(mucHocTiep(g, ['b1-tu-vung', 'b1-hinh-tu', 'b1-ngu-phap', 'b1-sach'], ready), null);
+});
+
+test('ô Học tiếp không ghi nhãn hai lần', () => {
+  assert.equal(khongLapNhan('Bắt đầu', 'Bắt đầu: từ câu đơn tới nói liền một phút'), '');
+  assert.equal(khongLapNhan('Bắt đầu', 'Bắt đầu tại đây'), '');
+  assert.equal(khongLapNhan('Nghe', 'mười giây đầu nói gì?'), 'Nghe: ');
+});
+
+test('thanh nghe dính đáy thì robot nổi đứng cao hơn thanh, ở cả bài đọc, bài nghe và podcast', () => {
+  const goc = path.join(import.meta.dirname, '../../app');
+  assert.match(readFileSync(path.join(goc, 'ui-v2.css'), 'utf8'), /html\.ui-v2\.co-thanh-nghe body \.ai-robot-fab \{\s*bottom:/);
+  for (const t of ['reading/BaiDoc.tsx', 'listening/HoiThoai.tsx', 'podcast/[id]/page.tsx']) {
+    assert.match(readFileSync(path.join(goc, 'language/[code]', t), 'utf8'), /\.playBar\}><BaoThanhNghe \/>/, t);
+  }
 });

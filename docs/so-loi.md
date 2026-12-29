@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web — điện thoại: CuongMini che nút tốc độ ở bài đọc, bài nghe, podcast; ô Học tiếp ghi "Bắt đầu: Bắt đầu:" (THANHNGHE2912)
+- **Triệu chứng:** ở màn hẹp, robot nổi nằm đúng trên nút chọn tốc độ của thanh "Nghe cả bài". Khoá tiếng Anh mới hiện "Bắt đầu: Bắt đầu: từ câu đơn…".
+- **Nguyên nhân:** thanh nghe dính đáy nhưng không báo cho robot như thanh đáy của trang học. Tên mục đã mở đầu bằng chính nhãn của nó.
+- **Cách sửa (commit cùng mục này):** thanh nghe gắn lớp `co-thanh-nghe`, robot đứng cao hơn thanh 12px. Nhãn chỉ ghi khi tên mục chưa có.
+- **Ảnh hưởng:** ba loại trang nói trên ở màn dưới 1024px.
+- **Bài học:** thêm một thanh dính đáy thì phải khai với nút nổi. Xem ảnh cỡ điện thoại của trang thật mới thấy lỗi kiểu này.
+
 ### 29/12/2026 — Web — Bảng chào: nút đóng đè tên khoá, huy hiệu che chữ chuỗi ngày (BANGCHAODE2912)
 - **Triệu chứng:** Màn rộng 820, khoá Nhật: nút đóng nằm đè lên cuối tên khoá, rõ nhất khi giao diện tiếng Anh. Khoá IELTS giao diện tiếng Anh: huy hiệu "Record" che chữ "-day streak".
 - **Nguyên nhân:** Nút đóng và huy hiệu đặt tuyệt đối nên chữ không biết mà tránh. Bản tiếng Việt chữ dài ngắn khác nên ít lộ.

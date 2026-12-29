@@ -195,7 +195,7 @@ export async function getLanguages(userId?: number) {
 /** One language with per-section counts. */
 export async function getLanguageOverview(code: string) {
   const lang = await getLanguageOrThrow(code);
-  const [alphabet, vocab, grammar, listening, conversation, reading, qna] = await Promise.all([
+  const [alphabet, vocab, grammar, listening, conversation, reading, qna, hanzi] = await Promise.all([
     prisma.langAlphabetItem.count({ where: { group: { languageId: lang.id } } }),
     prisma.langVocabWord.count({ where: { category: { languageId: lang.id } } }),
     prisma.langGrammarPoint.count({ where: { languageId: lang.id } }),
@@ -203,8 +203,9 @@ export async function getLanguageOverview(code: string) {
     prisma.langConversationItem.count({ where: { languageId: lang.id } }),
     prisma.langReadingArticle.count({ where: { languageId: lang.id } }),
     prisma.langQnaItem.count({ where: { languageId: lang.id } }),
+    prisma.langHanziChar.count({ where: { languageId: lang.id } }),
   ]);
-  return { ...lang, counts: { alphabet, vocab, grammar, listening, conversation, reading, qna } };
+  return { ...lang, counts: { alphabet, vocab, grammar, listening, conversation, reading, qna, hanzi } };
 }
 
 export async function getAlphabet(code: string) {

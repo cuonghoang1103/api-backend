@@ -48,6 +48,8 @@ export interface LanguageOverview extends Language {
     conversation: number;
     reading: number;
     qna: number;
+    /** Số chữ Hán (ja, zh). Máy chủ bản cũ không trả trường này. */
+    hanzi?: number;
   };
 }
 

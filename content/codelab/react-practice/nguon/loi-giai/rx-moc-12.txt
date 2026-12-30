@@ -1,0 +1,29 @@
+=== 1
+[vi]
+Cần ba giá trị có vai riêng: `state` là tên đã được xác nhận và cờ lỗi (`useActionState`), `shown` là tên đang hiển thị (`useOptimistic` dựa trên `state.name`), còn `pending` nằm trong nút.
+
+**Xem trước:** trong action, gọi `preview(name)` với tên **vừa gửi**, trước mọi `await`.
+
+**Kết quả:** `commit` bắt lỗi của `save`. Thành công trả tên mới; bị từ chối trả `previous.name` kèm `error:true`.
+
+[code]
+
+**Chạy tay:** đang là "A", gõ "B", "Lưu": tiêu đề "B", nút "Đang lưu" và khoá. Resolve: state thành B, lạc quan hết hiệu lực, vẫn "B". Lần khác reject: state giữ A, tiêu đề tự về "A", hiện "Không lưu được".
+
+**Lỗi hay mắc:** `preview(state.name)`, lúc chờ chẳng thấy gì đổi. Hoặc `error:false` trong `catch`: tên lùi về mà không ai báo, người dùng tưởng đã lưu.
+
+Không có lệnh nào "hoàn tác" giá trị lạc quan: khi action xong, `useOptimistic` đơn giản lại theo `state.name`. Vì thế phải trả state mới, đừng ném lỗi ra ngoài action. React xoá ô nhập không điều khiển sau khi action chạy xong, kể cả khi bị từ chối ở đây, vì action không ném; muốn giữ chữ thì đặt `defaultValue`. Đề chạy trên máy bạn.
+[en]
+Three values with separate jobs: `state` holds the confirmed name and error flag (`useActionState`), `shown` is what is displayed (`useOptimistic` over `state.name`), and `pending` lives in the button.
+
+**Preview:** inside the action call `preview(name)` with the name **just submitted**, before any `await`.
+
+**Outcome:** `commit` catches `save`'s failure. Success returns the new name; rejection returns `previous.name` with `error:true`.
+
+[code]
+
+**Trace it:** currently "A", type "B", "Lưu": heading "B", button "Đang lưu", disabled. Resolve: state becomes B, the optimistic layer ends, still "B". On another run reject: state keeps A, the heading returns to "A", "Không lưu được" appears.
+
+**Common mistakes:** `preview(state.name)`, so nothing changes while waiting. Or `error:false` in `catch`: the name reverts with no notice and the user thinks it saved.
+
+Nothing "undoes" the optimistic value: when the action ends, `useOptimistic` simply follows `state.name` again. So return new state rather than throwing out of the action. React resets the uncontrolled input once the action completes, even on rejection here since the action does not throw; to keep the text, set `defaultValue`. This runs on your machine.

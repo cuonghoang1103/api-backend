@@ -1,5 +1,6 @@
 import { lesson,pack,base,get,pieces,chunks,streamOpt,sse,wire } from './_stream.mjs';
-const model=base+`from contextlib import aclosing
+const model=base+`log=[]
+from contextlib import aclosing
 async def model():
     try:
         for word in ["one","two","three"]:
@@ -30,7 +31,7 @@ export default lesson('fa-7-3-stream-llm', '7.3 Model streams', pack('stream', [
     [["yield word\n@app","yield word.upper()\n@app"],["yield word\n@app","await asyncio.sleep(1)\n            yield word\n@app"],["yield word\n@app","yield str(word)\n@app"]],
     opt],
   ["Nguồn bị lỗi|Source failure",
-    base+`async def source():
+    base.replace("import asyncio","")+`async def source():
     yield "hello"
     raise ValueError("offline")
 async def relay():

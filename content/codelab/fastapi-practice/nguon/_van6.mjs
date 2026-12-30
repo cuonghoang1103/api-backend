@@ -97,14 +97,14 @@ Bạn giữ \`ready\` để máy khác nhìn thấy việc. Máy khác sẽ nh�
 
 Ba đồng hồ
 Lâm hẹn gửi thư nhắc việc lúc 8 giờ sáng. Đội kỹ thuật tăng số tiến trình để trang mở nhanh hơn. Sáng hôm sau khách nhận nhiều thư giống hệt nhau và Lâm muốn tìm nguyên nhân.|Lam schedules a reminder for 8 a.m. The team adds workers to speed up the site. Customers get repeated emails the next morning and Lam wants to know why.
-\`fire\` mô phỏng một lần đến giờ hẹn với \`workers\` tiến trình. Mỗi tiến trình ghi \`mail\` vào \`log\`. Tập \`runs\` và hàm \`tick\` có sẵn nhưng \`fire\` không dùng.|\`fire\` simulates one scheduled time with \`workers\` processes. Each appends \`mail\` to \`log\`. The set \`runs\` and helper \`tick\` are present but unused by \`fire\`.
+\`fire\` mô phỏng một lần đến giờ hẹn với \`workers\` tiến trình. Mỗi tiến trình ghi \`mail\` vào \`log\`.|\`fire\` simulates one scheduled time with \`workers\` processes. Each appends \`mail\` to \`log\`.
 Đọc số tiến trình từ đường dẫn, đếm lượt lặp rồi ghi số JSON trả về cho từng \`POST /tick/{workers}\`.|Read the worker count from the path, count loop iterations and record the JSON number for each \`POST /tick/{workers}\`.
 Mỗi vòng lặp ghi mấy dòng?|How many entries does one iteration add?
 Có bước nào kiểm thư đã gửi chưa?|Does anything check whether the mail was sent already?
 Với một tiến trình, \`fire\` thêm một dòng và trả 1. Với hai tiến trình, nó thêm hai dòng và trả 2. Nhóm cuối có ba tiến trình nên nhận 3.|With one worker \`fire\` logs once and returns 1. Two workers give two entries and return 2. Three workers give 3.
 Lâm nghĩ một giờ hẹn sẽ sinh đúng một thư vì lịch chỉ có một dòng. Khi mỗi tiến trình tự chạy lịch, khách nhận một bản cho mỗi tiến trình.|Lam expects one email because the schedule has one entry. When each worker runs its own schedule, customers get one copy per worker.
 Hệ thống thật có thể giao lịch cho một tiến trình chuyên trách. Nếu tiến trình ấy khởi động lại, mã công việc theo ngày vẫn giúp ngăn gửi trùng.|A real system can use a dedicated scheduler. A daily job ID still helps prevent duplicate delivery after restart.
-Bạn chọn 1 cho cả ba vì thấy \`runs\` là tập hợp. \`fire\` chưa dùng tập đó.|You choose 1 each time because \`runs\` is a set. \`fire\` never uses it.
+Bạn chọn 1 cho cả ba vì lịch chỉ có một mốc. Vòng lặp vẫn ghi một dòng cho mỗi worker.|You choose 1 because the schedule has one trigger. The loop writes one entry per worker.
 Bạn cộng thành 6 vì các lượt dùng chung \`log\`. Mỗi nhóm có nhật ký mới.|You add up to 6 because the log looks shared. Each group has a fresh log.
 
 Lời nhắc mỗi ngày
@@ -157,7 +157,7 @@ Bạn ghi số lượt thử vì \`log\` lưu số đó. Đề hỏi thời gian
 
 Lỗi địa chỉ
 Mỹ theo dõi thư thông báo khi đơn hàng được giao. Một địa chỉ sai cứ bị gửi lại trong khi máy nhận bận chỉ cần đợi một lúc. Những lượt gửi vô ích làm thư hợp lệ bị chậm.|My monitors delivery emails. A bad address keeps getting retries while a busy server only needs time. Pointless attempts delay valid messages.
-\`log\` là danh sách trống để ghi trạng thái cuối. \`deliver\` có sẵn cho bài thử lại, còn ở đây đường dẫn đã cho biết kết quả gửi.|\`log\` starts empty for final states. \`deliver\` is for retry exercises. Here the path already tells you the outcome.
+\`log\` là danh sách trống để ghi trạng thái cuối. Đường dẫn cho biết kết quả gửi để bạn quyết định có nên thử lại.|\`log\` starts empty for final states. The path gives the delivery result so you can decide whether to retry.
 Viết \`mail\` cho \`POST /mail/{kind}\` với ba giá trị chuỗi \`ok\`, \`bad\` và \`busy\`.~Đổi \`ok\` thành \`sent\`, \`bad\` thành \`dead\` và \`busy\` thành \`retry\`.~Ghi trạng thái tương ứng một lần vào \`log\` rồi trả 200 với đối tượng như \`{"state": "dead"}\`.|Write \`mail\` for \`POST /mail/{kind}\` with string values \`ok\`, \`bad\` and \`busy\`.~Map \`ok\` to \`sent\`, \`bad\` to \`dead\` and \`busy\` to \`retry\`.~Log the resulting state once in \`log\` and return 200 with an object such as \`{"state": "dead"}\`.
 Lỗi nào có thể tự hết nếu chờ?|Which failure may clear after a wait?
 Hãy dùng cùng một giá trị để ghi sổ và trả cho quầy.|Use the same state for the log and the response.

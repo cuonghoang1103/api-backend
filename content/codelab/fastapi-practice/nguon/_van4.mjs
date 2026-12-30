@@ -109,13 +109,13 @@ Bạn cộng cả các lần trước vì \`log\` ở ngoài hàm. \`visits\` x�
 
 Số bản in
 Bình kiểm số bản in trên mỗi kệ trước khi đặt thêm. Sách có thể dày hàng trăm trang nhưng anh chỉ cần một con số. Nếu máy đọc hết hồ sơ sách, cả quầy phải đợi mỗi lần kiểm.|Binh checks copies on a shelf before ordering more. He needs just a number for books that can run to hundreds of pages. Loading every record would slow the desk.
-\`Book.shelf\` chứa mã kệ của từng bản. Kệ 1 có sách 1 và 2, kệ 2 có sách 3, kệ 3 trống. \`log\` ghi mỗi câu \`SELECT\`.|\`Book.shelf\` holds the shelf ID for each copy. Shelf 1 has books 1 and 2, shelf 2 has book 3 and shelf 3 is empty. \`log\` records each \`SELECT\`.
+\`Book.shelf_id\` chứa mã kệ của từng bản. Kệ 1 có sách 1 và 2, kệ 2 có sách 3, kệ 3 trống. \`log\` ghi mỗi câu \`SELECT\`.|\`Book.shelf_id\` holds the shelf ID for each copy. Shelf 1 has books 1 and 2, shelf 2 has book 3 and shelf 3 is empty. \`log\` records each \`SELECT\`.
 Viết \`copies\` cho \`GET /copies/{shelf_id}\` với mã kệ nguyên.~Dùng đúng một câu \`SELECT\` để đếm sách của kệ đó. Trả 200 với \`{"count": 2}\` cho kệ 1 và \`{"count": 0}\` khi không có sách.|Write \`copies\` for \`GET /copies/{shelf_id}\` with an integer ID.~Use one \`SELECT\` to count books on that shelf. Return 200 with \`{"count": 2}\` for shelf 1 and \`{"count": 0}\` when no book matches.
 Cột nào có cùng giá trị trên hai cuốn ở kệ 1?|Which column has the same value for both books on shelf 1?
 \`func.count()\` cần đếm từ bảng nào và theo điều kiện nào?|Which table and filter should \`func.count()\` use?
 Khi Bình tra kệ 1, hàm chọn bảng \`Book\` và lọc theo \`shelf\`. Cơ sở dữ liệu đếm hai dòng phù hợp rồi gửi một số cho \`scalar\`. Với kệ 3, phép đếm vẫn trả một số, lần này là 0.|For shelf 1 the handler filters \`Book\` by \`shelf\`. The database counts two matches and sends one number to \`scalar\`. Shelf 3 still gives a number, this time 0.
 Lấy kệ rồi gọi \`len\` trên danh sách sách cho đúng số ở cả ba kệ. Tuy vậy, cách ấy cần thêm một lượt đọc và chuyển cả dữ liệu từng bản về máy của Bình.|Loading a shelf and taking the list length gives the right count. It costs an extra query and transfers each book record.
-Nếu kho có hàng triệu bản, nhóm có thể xem kế hoạch truy vấn để biết có cần chỉ mục trên \`book.shelf\` hay không. Chỉ mục ấy giúp tìm các bản cùng kệ nhanh hơn.|With millions of copies, inspect the query plan for a possible index on \`book.shelf\`. It can speed up finding books on one shelf.
+Nếu kho có hàng triệu bản, nhóm có thể xem kế hoạch truy vấn để biết có cần chỉ mục trên \`book.shelf_id\` hay không. Chỉ mục ấy giúp tìm các bản cùng kệ nhanh hơn.|With millions of copies, inspect the query plan for a possible index on \`book.shelf_id\`. It can speed up finding books on one shelf.
 Bạn lọc \`Book.id\` vì đường dẫn có mã. Mã ấy chỉ kệ, còn \`Book.id\` chỉ một cuốn.|You filter \`Book.id\` because the URL has an ID. It names a shelf, while \`Book.id\` names one book.
 Bạn bỏ điều kiện vì nghĩ đã chọn đúng bảng. Khi đó kệ nào cũng hiện tổng cả kho.|You omit the filter because the table is right. Every shelf then shows the warehouse total.
 

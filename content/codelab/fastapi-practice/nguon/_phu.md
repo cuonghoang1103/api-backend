@@ -1,4 +1,4 @@
-# FastAPI, Mục 0 đến Chương 7
+# FastAPI, Mục 0 đến Chương 14
 
 Số sau dấu chấm cuối chỉ vị trí đề trong bài, theo thứ tự ở `_track.json`. Bài thường lần lượt là đọc, viết, viết mở rộng và sửa. Hai bài mở đầu có một đề đọc và một đề viết. Mỗi lab có hai đề, mỗi đề chia ba nhóm kiểm. Các bài quiz nằm trong khóa học.
 
@@ -31,7 +31,7 @@ Số sau dấu chấm cuối chỉ vị trí đề trong bài, theo thứ tự �
 | 4.4 | 4.4.1 Cột tên bị mất đọc migration DROP rồi ADD. 4.4.2 Thẻ hội viên đổi tên cột. 4.4.3 Thẻ chưa xếp nhóm thêm cột bắt buộc có mặc định. 4.4.4 Hai lần nâng cấp kiểm cấu trúc trước khi sửa. |
 | 4.5 | 4.5.1 Chỗ cuối đọc số dòng sửa. 4.5.2 Vé lên đài dùng UPDATE có điều kiện. 4.5.3 Phiếu đặt trước kiểm version. 4.5.4 Hai nút bấm thử hai lượt cùng phiên bản. |
 | 4.6 | 4.6.1 Kho dụng cụ ghép UNIQUE, CHECK, xuất hàng. 4.6.2 Đổi người giữ vé ghi lịch sử cùng giao dịch và từ chối bản cũ. |
-| 5.1 | 5.1.1 Ba lượt ở quầy so lỗi đăng nhập. 5.1.2 Dấu vân tay vé so dấu băm. 5.1.3 Cửa kho trà dùng scrypt, compare_digest, mẫu giả và nhật ký. 5.1.4 Quầy vé đêm giới hạn lần sai. |
+| 5.1 | 5.1.1 Ba lượt ở quầy so lỗi đăng nhập. 5.1.2 Dấu vân tay vé so dấu băm. 5.1.3 Cửa kho trà dùng Argon2id, verify, mẫu giả và nhật ký. 5.1.4 Quầy vé đêm giới hạn lần sai. |
 | 5.2 | 5.2.1 Vé vào bể xét ranh giới hết hạn. 5.2.2 Hạn thẻ xe dùng đồng hồ thay được. 5.2.3 Vé một buổi cấp mã ngẫu nhiên. 5.2.4 Thẻ thu hồi xét trạng thái hiện tại. |
 | 5.3 | 5.3.1 Bảng lịch phân biệt 401 và 403. 5.3.2 Thẻ sửa lịch lấy giao của vai và scope. 5.3.3 Quyền xin thêm giới hạn quyền cấp. 5.3.4 Vai trò vừa đổi kiểm quyền mới. |
 | 5.4 | 5.4.1 Lúc rời quầy đọc trạng thái sau logout. 5.4.2 Đóng phiên thu hồi một thẻ. 5.4.3 Đổi phiếu xoay mã. 5.4.4 Phiếu đã dùng thu hồi các vé cùng chủ khi thấy mã cũ. |
@@ -53,8 +53,49 @@ Số sau dấu chấm cuối chỉ vị trí đề trong bài, theo thứ tự �
 
 Chương 4 dùng SQLAlchemy 2.0.48 đồng bộ và SQLite trong RAM. PostgreSQL có khóa dòng, SKIP LOCKED và giao dịch trên nhiều kết nối. Hai lượt together ở đây cùng vòng lặp, chỉ kiểm điều kiện ghi và kết quả quan sát được. Migration dùng SQL viết tay, không chạy Alembic.
 
-Chương 5 dùng dữ liệu giả, scrypt với chi phí thấp để chạy bài, hmac.compare_digest và secrets. Thẻ trong bài là mã tra bảng, không phải JWT. Ứng dụng thật dùng pwdlib với Argon2id và PyJWT, kiểm chữ ký, hạn và đối tượng nhận. Chương 6 mô phỏng việc mất tiến trình và mất xác nhận, không bảo đảm độ bền của RAM. Chương 7 dùng StreamingResponse, SSE viết tay và WebSocket trong bộ nhớ. Các bài đọc khung từ phía máy khách dùng Python, không chạy React.
+Chương 5 dùng dữ liệu giả, argon2-cffi với chi phí thấp để chạy bài, hmac.compare_digest và secrets. Thẻ trong bài là mã tra bảng, không phải JWT. Ứng dụng thật dùng pwdlib với Argon2id và PyJWT, kiểm chữ ký, hạn và đối tượng nhận. Chương 6 mô phỏng việc mất tiến trình và mất xác nhận, không bảo đảm độ bền của RAM. Chương 7 dùng StreamingResponse, SSE viết tay và WebSocket trong bộ nhớ. Các bài đọc khung từ phía máy khách dùng Python, không chạy React.
 
 Các bài dùng Python 3.14, FastAPI 0.136.1, Starlette 1.0.0, Pydantic 2.12.5 và httpx 0.28.1. Bài 2.3 dùng BaseModel với os.environ và từ điển cục bộ. Bài 2.4 dùng exclude_unset thay cho MISSING. Bài 3.4 tập trung vào bộ đếm trong một tiến trình. Bài 1.6 dùng đồng hồ giả, không đo thông lượng thật. Các bài về cấu hình máy chủ, lỗi cổng, cài gói, sinh mã TypeScript và nhiều tiến trình cần thực hành bên ngoài máy chấm.
 
-Tải ZIP từ trình soạn thảo để lấy main.py, tệp hỗ trợ và try_api.py. Trong môi trường có fastapi[standard] và httpx, chạy `python try_api.py` để thử một yêu cầu bằng TestClient thường. Mỗi đề viết hoặc sửa đều có ví dụ chạy bằng `fastapi dev` ở cuối.
+Tải ZIP từ trình soạn thảo để lấy main.py, tệp hỗ trợ và try_api.py. Trong môi trường có fastapi[standard], httpx và các gói mà đề yêu cầu như argon2-cffi hoặc SQLAlchemy, chạy `python try_api.py` để thử một yêu cầu bằng TestClient thường. Mỗi đề viết hoặc sửa đều có ví dụ chạy bằng `fastapi dev` ở cuối.
+
+## Chương 8–14
+
+Mỗi dòng ghi các ý theo thứ tự đề của bài. Các bài lab có một đề với ba nhóm điểm. Bài có hạ tầng ngoài trình duyệt dùng dữ liệu mẫu, cờ trạng thái hoặc bộ giả. Các bài thử không mở cổng mạng.
+
+| Bài | Nội dung luyện |
+| --- | --- |
+| 8.1 | Ngoại lệ nghiệp vụ, trình xử lý riêng, số tra cứu lỗi và log. |
+| 8.2 | Vòng vào và ra của middleware, từ chối bằng phản hồi, thêm header cho cả lượt lỗi. |
+| 8.3 | Origin và phản hồi bị trình duyệt giấu, danh sách cho phép, preflight có cookie. |
+| 8.4 | Cửa sổ cố định, giới hạn theo người và Retry-After, địa chỉ từ proxy tin cậy. |
+| 8.5 | Dấu đầu tệp, trần theo byte và ghi đủ mới lưu, tên do hệ thống cấp. |
+| 8.6 | Đếm lượt đọc nguồn, xóa cache theo khóa, cách ly dữ liệu theo người. |
+| 8.7 | Kiểm ảnh giả, xử lý lỗi lưu và báo mã sự cố. |
+| 9.1 | Trạng thái giữa các lượt, test hậu quả sau từ chối, kiểm sổ trống. |
+| 9.2 | Lifespan, nhận chỗ cuối và điểm nhường trong test đồng thời. |
+| 9.3 | Thay dependency, bộ giả có nhật ký, rollback giao dịch thử. |
+| 9.4 | Đếm mẩu, ngắt luồng và kiểm dọn dẹp. |
+| 9.5 | Test kiểm đơn hợp lệ, đơn bị từ chối, trường thừa và trạng thái kho. |
+| 10.1 | Ngân sách kết nối, lệnh Uvicorn, số worker còn hoạt động. |
+| 10.2 | Thứ tự lớp ảnh, đoạn Dockerfile khóa gói, lệnh chạy dạng danh sách. |
+| 10.3 | Mặc định nghiêm, kiểm cấu hình giả, live và ready. |
+| 10.4 | Cổng công khai, đệm trên proxy, thứ tự khởi động. |
+| 10.5 | Mã yêu cầu, phân vị và lỗi theo log, tuổi việc cũ nhất. |
+| 10.6 | Chọn bản sẵn sàng, hạn chờ dừng, thời điểm bỏ cột cũ. |
+| 11.1 | Lịch sử theo con trỏ, vai trò trong tin gửi mô hình, một lượt trả lời mỗi phòng. |
+| 11.2 | Nhịp lưu, lưu trước báo xong, dừng từng phiên, truyền lời dẫn và lưu phần đã nhận khi khách rời. |
+| 11.3 | Mô hình giả, khôi phục dependency, cách ly phiên. |
+| 11.4 | Tiền tố qua cổng, kiểm trước khi phát hành, số worker theo nơi lưu trạng thái. |
+| 12.1 | Lọc phản hồi, cấm trường thừa, chọn trường khi tự dựng JSONResponse. |
+| 12.2 | Gắn giá trị SQL, danh sách cột sắp xếp, ánh xạ tên cột. |
+| 12.3 | Tên tệp do kho cấp, nguồn theo danh sách cho phép, kiểm tên POSIX. |
+| 12.4 | Đường ẩn trong tài liệu, lỗi công khai và nhật ký, giới hạn số liệu nội bộ. |
+| 12.5 | Vá lỗi quyền sở hữu và kiểm hồi quy cả đọc lẫn sửa. |
+| 13.1 | Bỏ lượt khởi động, phân vị theo hạng, đếm lượt thất bại. |
+| 13.2 | Thời gian chờ pool và SQL, bốn giai đoạn, giới hạn nguồn lực. |
+| 13.3 | Trần nhận việc, 503 và Retry-After, giãn thời điểm thử lại. |
+| 13.4 | So trước và sau, kiểm tính đúng của kết quả trước khi công nhận tốc độ. |
+| 14.1 | Diễn giải tỷ lệ, số liệu đo được và giới hạn của bằng chứng. |
+
+Tất cả 32 bài có bài giảng đều có đề. Các bài quiz 8.8, 9.6, 10.7 và 14.2 đã có câu hỏi riêng trong khoá.

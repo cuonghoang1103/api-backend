@@ -43,7 +43,7 @@ const probe = `def reply(r):
         return [r.status_code, r.json()]
     return [r.status_code, r.text]
 `;
-const clock = `# Trang chấm có caller. Khi tải về, dùng đồng hồ đơn điệu của Python.
+const clock = `# Use a monotonic clock when running locally.
 try:
     from caller import now
 except ModuleNotFoundError:
@@ -67,7 +67,7 @@ const file = (code, starter) => ({ 'main.py': format(code, starter) });
 const run = call => `from fastapi.testclient import TestClient
 from main import app
 
-# TestClient thông thường, không dùng caller.py. Run with python try_api.py.
+# Run with python try_api.py.
 with TestClient(app, raise_server_exceptions=False) as client:
     response = client.${call}
     print(response.status_code, response.text)
@@ -86,9 +86,9 @@ const ask = call => {
 // Mỗi bài khai báo mô tả, yêu cầu, hai gợi ý, ba đoạn giải thích và hai lỗi.
 export function task(ten, source, cases, changes, opts = {}) {
   const [name, en] = pair(ten);
-  const code = app + source;
+  const code = (source.includes('HTTPException') ? app : 'from fastapi import FastAPI\napp = FastAPI()\n') + source;
   const read = !changes;
-  const [story, ready, rules, first, second, flow, failure, advice, ...errors] = descriptions.get(name);
+  const [story, ready, rules, first, second, flow, failure, advice, ...errors] = opts.prose ?? descriptions.get(name);
   const [viRules, enRules] = pair(rules).map(text => text.split('~'));
   if (viRules.length !== enRules.length) throw Error(name);
   const req = viRules.map((rule, i) => rule + '|' + enRules[i]);
@@ -117,12 +117,13 @@ export function task(ten, source, cases, changes, opts = {}) {
   const sample = opts.sample ?? cases[0][0];
   const match = method(sample);
   const call = match ? match[1].toLowerCase()+'('+json(match[2])+(match[3]?', json='+py(JSON.parse(match[3])):'')+')' : 'get("/docs")';
+  const solution = file(answer);
   const d = ham({
     ten:[en,name], mo:['',''], yeu:[], gt:['',''], goiY:[first, second].map(x=>pair(x).reverse()),
     loi:errors.map(x=>pair(x).reverse()), kho:options?'HARD':read?'EASY':'MEDIUM',
-    phut:options?45:read?7:18, tepChinh:'main.py', can:opts.db?['fastapi','sqlalchemy']:['fastapi'],
+    phut:options?45:read?7:18, tepChinh:'main.py', can:opts.db?['fastapi','sqlalchemy']:code.includes('from argon2 import')?['fastapi','argon2-cffi']:['fastapi'],
     tepDe:{'caller.py':caller,'probe.py':probe,...help,'try_api.py':opts.localCode??run(call)},
-    dau:file(start,true),giai:file(answer),ca:checks,
+    dau: { "main.py": format(start, true, solution["main.py"]) }, giai: solution, ca: checks,
     sai:wrong.map((c,i)=>['lỗi '+(i+1),{ "main.py": read?code+'\n\ndef predict():\n    return '+py(c)+'\n':replace(code,c) }]),
     dung:[['cách khác',file(other)]],
     viDu:[{input:checks[0][1][0],output:checks[0][2].mong}],

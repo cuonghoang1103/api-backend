@@ -1,5 +1,5 @@
 import { lesson,pack,base,get,pieces,chunks,streamOpt,sse,wire } from './_stream.mjs';
-const code=base+wire+`async def events():
+const code=base.replace("import asyncio","")+wire+`async def events():
     for event_id,word in enumerate(["red","blue"],1):
         yield frame(event_id,word)
 @app.get("/colors")

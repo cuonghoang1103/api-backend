@@ -6,12 +6,12 @@ log=[]
 const ask="def ask(text,path=\"/talk\"):\n    with client.websocket_connect(path) as ws:\n        ws.send_text(text)\n        return ws.receive_text()";
 const quote="from fastapi import WebSocketDisconnect\n\ndef quote(value):\n    try:\n        with client.websocket_connect(\"/count\") as ws:\n            ws.send_json({\"seats\":value})\n            return ws.receive_json()\n    except WebSocketDisconnect as exc:return exc.code";
 const code=base+`@app.websocket("/talk")
-async def talk(socket:WebSocket):
-    await socket.accept()
+async def talk(connection:WebSocket):
+    await connection.accept()
     try:
         while True:
-            message=await socket.receive_text()
-            await socket.send_text("reply:"+message)
+            message=await connection.receive_text()
+            await connection.send_text("reply:"+message)
     except WebSocketDisconnect:log.append("closed")
 `;
 const tests=[['ask("hi")',"reply:hi"],['ask("bye")',"reply:bye"],["log",["closed"],'ask("hi")']];
@@ -34,17 +34,18 @@ export default lesson('fa-7-5-websocket', '7.5 WebSocket', pack('stream', [
     [["\"reply:\"+message","message"],["log.append(\"closed\")","pass"],["\"reply:\"+message","f'reply:{message}'"]],
     opts],
   ["Bộ đếm vé|Ticket counter",
-    base+`from pydantic import BaseModel,Field,ValidationError
+    `from fastapi import WebSocket
+from pydantic import BaseModel,Field,ValidationError
 class Order(BaseModel):
     seats:int=Field(gt=0,strict=True)
 @app.websocket("/count")
-async def count(socket:WebSocket):
-    await socket.accept()
-    try:order=Order.model_validate(await socket.receive_json())
+async def count(connection:WebSocket):
+    await connection.accept()
+    try:order=Order.model_validate(await connection.receive_json())
     except ValidationError:
-        await socket.close(1008)
+        await connection.close(1008)
         return
-    await socket.send_json({"tickets":order.seats*2})
+    await connection.send_json({"tickets":order.seats*2})
 
 `,
     [["quote(2)",{tickets:4}],["quote(0)",1008],["quote(True)",1008],["quote(4)",{tickets:8}]],

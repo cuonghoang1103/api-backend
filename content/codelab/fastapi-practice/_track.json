@@ -7,7 +7,7 @@
   "docsUrl": "https://fastapi.tiangolo.com",
   "status": "PUBLISHED",
   "level": "BEGINNER",
-  "description": "Luyện cùng khoá FastAPI từ Mục 0 đến Chương 7. Đọc mã, đoán câu trả lời, viết API và sửa lỗi. Máy chấm gọi ứng dụng ngay trong trình duyệt bằng Python. Bạn có thể tải mã về để chạy lại trong VS Code.",
+  "description": "Luyện cùng khoá FastAPI từ Mục 0 đến Chương 14. Đọc mã, đoán câu trả lời, viết API và sửa lỗi. Máy chấm gọi ứng dụng ngay trong trình duyệt bằng Python. Bạn có thể tải mã về để chạy lại trong VS Code.",
   "modules": [
     {
       "slug": "fa-0-8-bat-dau-tai-day",
@@ -272,6 +272,198 @@
       "name": "7.6 Lab: replay and shutdown",
       "level": "INTERMEDIATE",
       "description": "Bản tin nhà ga · Buổi đọc thơ"
+    },
+    {
+      "slug": "fa-8-1-exception-handler",
+      "name": "8.1 — Custom exception handlers",
+      "level": "BEGINNER",
+      "description": "Ngày nghỉ · Lịch tưới · Số tra cứu"
+    },
+    {
+      "slug": "fa-8-2-middleware",
+      "name": "8.2 — Writing middleware",
+      "level": "BEGINNER",
+      "description": "Dấu chân · Cửa tạm khóa · Mã trên vé"
+    },
+    {
+      "slug": "fa-8-3-cors",
+      "name": "8.3 — CORS for a browser frontend",
+      "level": "BEGINNER",
+      "description": "Hai màn hình · Kho vải · Lời hỏi trước"
+    },
+    {
+      "slug": "fa-8-4-rate-limit",
+      "name": "8.4 — Basic rate limiting",
+      "level": "BEGINNER",
+      "description": "Mép giờ · Máy quét thẻ · Địa chỉ chuyển tiếp"
+    },
+    {
+      "slug": "fa-8-5-upload-tep",
+      "name": "8.5 — File uploads: UploadFile, size limits, streaming large files and presigned URLs",
+      "level": "BEGINNER",
+      "description": "Chữ đầu tệp · Trần bản ghi · Tên trên kho"
+    },
+    {
+      "slug": "fa-8-6-cache-redis",
+      "name": "8.6 — Caching with Redis: response caching, invalidation and caching LLM answers",
+      "level": "BEGINNER",
+      "description": "Sổ khách quen · Bảng giá hoa · Thẻ hội diễn"
+    },
+    {
+      "slug": "fa-8-7-lab",
+      "name": "8.7 — Lab 8: photos of the delivery",
+      "level": "INTERMEDIATE",
+      "description": "Ảnh bàn giao"
+    },
+    {
+      "slug": "fa-9-1-testclient",
+      "name": "9.1 — TestClient basics",
+      "level": "BEGINNER",
+      "description": "Lượt nhập chung · Đơn bị từ chối · Sổ kiểm trống"
+    },
+    {
+      "slug": "fa-9-2-async-client",
+      "name": "9.2 — httpx.AsyncClient for async endpoint tests",
+      "level": "BEGINNER",
+      "description": "Cửa mở lúc nào · Hai tay cùng lấy · Lượt nhường sai chỗ"
+    },
+    {
+      "slug": "fa-9-3-override-dep",
+      "name": "9.3 — Overriding dependencies in tests",
+      "level": "BEGINNER",
+      "description": "Người đóng thế · Sổ tin nhắn · Giao dịch thử"
+    },
+    {
+      "slug": "fa-9-4-test-stream",
+      "name": "9.4 — Testing streaming endpoints",
+      "level": "BEGINNER",
+      "description": "Lượt nghe thử · Dấu đóng · Sổ người nghe"
+    },
+    {
+      "slug": "fa-9-5-lab",
+      "name": "9.5 — Lab 9: tests that go red",
+      "level": "INTERMEDIATE",
+      "description": "Bộ thử đặt vật liệu"
+    },
+    {
+      "slug": "fa-10-1-uvicorn-gunicorn",
+      "name": "10.1 — Uvicorn workers vs Gunicorn + Uvicorn",
+      "level": "BEGINNER",
+      "description": "Số kết nối · Lệnh chạy ca đêm · Worker mất liên lạc"
+    },
+    {
+      "slug": "fa-10-2-dockerfile-fastapi",
+      "name": "10.2 — A production Dockerfile for FastAPI",
+      "level": "BEGINNER",
+      "description": "Lớp phải dựng lại · Thứ tự đóng gói · Lệnh khởi động"
+    },
+    {
+      "slug": "fa-10-3-bien-moi-truong-prod",
+      "name": "10.3 — Environment variables and secrets in production",
+      "level": "BEGINNER",
+      "description": "Chế độ mặc định · Máy thiếu chìa · Đèn xanh sai"
+    },
+    {
+      "slug": "fa-10-4-checkpoint-deploy",
+      "name": "10.4 — Deploying to a VPS behind Nginx",
+      "level": "BEGINNER",
+      "description": "Một cổng · Cổng chuyển tin · Khởi động sớm"
+    },
+    {
+      "slug": "fa-10-5-opentelemetry",
+      "name": "10.5 — Observability for FastAPI: request IDs, structured logs, metrics and OpenTelemetry traces",
+      "level": "BEGINNER",
+      "description": "Dấu theo yêu cầu · Ba lượt đo · Việc cũ nhất"
+    },
+    {
+      "slug": "fa-10-6-doi-ban-khong-roi",
+      "name": "10.6 — A new version without a lost request",
+      "level": "BEGINNER",
+      "description": "Đổi quầy · Hạn chờ tắt · Cột cũ"
+    },
+    {
+      "slug": "fa-11-1-thiet-ke-api",
+      "name": "11.1 — Designing the API: chat endpoint + history",
+      "level": "BEGINNER",
+      "description": "Trang tin cũ · Lời của khách · Hai câu trả lời"
+    },
+    {
+      "slug": "fa-11-2-stream-va-luu",
+      "name": "11.2 — Streaming the AI reply while saving it",
+      "level": "BEGINNER",
+      "description": "Nhịp lưu · Lưu rồi báo · Nút dừng · Bản ghi lời dẫn"
+    },
+    {
+      "slug": "fa-11-3-test-toan-dien",
+      "name": "11.3 — Testing the whole flow",
+      "level": "BEGINNER",
+      "description": "Bản trả lời giả · Khôi phục sau thử · Phiên của ai"
+    },
+    {
+      "slug": "fa-11-4-deploy-tong-ket",
+      "name": "11.4 — Deploying it and the final checklist",
+      "level": "BEGINNER",
+      "description": "Đường qua cổng · Ba phép thử · Máy nào giữ phiên"
+    },
+    {
+      "slug": "fa-12-1-thua-truong",
+      "name": "12.1 — Too many fields in, too many fields out",
+      "level": "BEGINNER",
+      "description": "Tấm thẻ công khai · Phiếu nhập giống · Giá bên trong"
+    },
+    {
+      "slug": "fa-12-2-tiem-sql",
+      "name": "12.2 — SQL injection through text() and sorting",
+      "level": "BEGINNER",
+      "description": "Nhãn trùng · Thứ tự công khai · Tên cột của quầy"
+    },
+    {
+      "slug": "fa-12-3-tep-va-dia-chi",
+      "name": "12.3 — Uploaded files and addresses from users",
+      "level": "BEGINNER",
+      "description": "Tên do kho cấp · Danh sách nguồn · Tên một tầng"
+    },
+    {
+      "slug": "fa-12-4-lo-loi",
+      "name": "12.4 — Leaking errors, leaking docs, counting by trying",
+      "level": "BEGINNER",
+      "description": "Đường ẩn trên bản đồ · Phiếu hỏng máy · Số lượt nội bộ"
+    },
+    {
+      "slug": "fa-12-5-lab",
+      "name": "12.5 — Lab 12: somebody else attacks your project",
+      "level": "INTERMEDIATE",
+      "description": "Bản vẽ kín"
+    },
+    {
+      "slug": "fa-13-1-do-cho-dung",
+      "name": "13.1 — Measuring properly",
+      "level": "BEGINNER",
+      "description": "Lần mở máy · Đuôi thời gian · Số lượt thất bại"
+    },
+    {
+      "slug": "fa-13-2-nut-that",
+      "name": "13.2 — Finding the bottleneck: pool, threads, SQL, JSON",
+      "level": "BEGINNER",
+      "description": "Chờ hay chạy · Bốn đồng hồ · Chỗ hẹp nhất"
+    },
+    {
+      "slug": "fa-13-3-tu-choi-tu-te",
+      "name": "13.3 — Ceilings, and refusing politely",
+      "level": "BEGINNER",
+      "description": "Hạn nhận việc · Hẹn quay lại · Cùng giờ quay lại"
+    },
+    {
+      "slug": "fa-13-4-lab",
+      "name": "13.4 — Lab 13: before and after",
+      "level": "INTERMEDIATE",
+      "description": "Báo cáo đo lại"
+    },
+    {
+      "slug": "fa-14-1-phong-van",
+      "name": "14.1 — Twenty interview questions",
+      "level": "BEGINNER",
+      "description": "Tỷ lệ ở bàn phỏng vấn · Bằng chứng ngắn · Lời khẳng định sớm"
     }
   ]
 }

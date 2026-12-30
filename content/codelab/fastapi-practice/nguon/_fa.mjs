@@ -75,9 +75,7 @@ function dungDe(s) {
 }
 
 function mauTrenMay(call) {
-  return `"""Chạy bằng python try_api.py trong thư mục chứa main.py.
-Dùng TestClient thông thường của FastAPI với httpx. Cần fastapi[standard] và httpx.
-Run python try_api.py next to main.py with fastapi[standard] and httpx.
+  return `"""Run python try_api.py next to main.py with fastapi[standard] and httpx.
 """
 from fastapi.testclient import TestClient
 from main import app

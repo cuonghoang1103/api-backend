@@ -30,7 +30,7 @@ const WF: ModuleToc[] = [
 ];
 
 describe('soChuongCuaModule', () => {
-  it('FastAPI nối bài mở đầu và bảy chương với khoá học', () => {
+  it('FastAPI nối bài mở đầu và mười bốn chương với khoá học', () => {
     const track = 'fastapi-practice';
     const ml = dungMucLuc(track, [
       mod(0, 'fa-0-8-bat-dau-tai-day', '0.8 Why FastAPI'),
@@ -42,6 +42,13 @@ describe('soChuongCuaModule', () => {
       mod(6, 'fa-5-1-oauth2-form', '5.1 Login'),
       mod(7, 'fa-6-1-background-tasks', '6.1 Background tasks'),
       mod(8, 'fa-7-1-streamingresponse', '7.1 Streaming'),
+      mod(9, 'fa-8-1-exception-handler', '8.1 Errors, middleware and CORS'),
+      mod(10, 'fa-9-1-testclient', '9.1 Testing FastAPI'),
+      mod(11, 'fa-10-1-uvicorn-gunicorn', '10.1 Docker and deployment'),
+      mod(12, 'fa-11-1-thiet-ke-api', '11.1 Capstone: a streaming AI API'),
+      mod(13, 'fa-12-1-thua-truong', '12.1 Attack your own API'),
+      mod(14, 'fa-13-1-do-cho-dung', '13.1 Under load'),
+      mod(15, 'fa-14-1-phong-van', '14.1 The end, and the interview'),
     ]);
     assert.equal(duongBaiHoc(track, 'fa-0-1-cai-dat'), '/code-lab/fastapi-practice?bai=fa-0-1-cai-dat&khoa=fastapi');
     assert.deepEqual(ml.nhom.map(g => g.ten), [
@@ -49,6 +56,13 @@ describe('soChuongCuaModule', () => {
       'Chương 2 — Pydantic v2 đào sâu', 'Chương 3 — Dependency Injection',
       'Chương 4 — Cơ sở dữ liệu với SQLModel/SQLAlchemy', 'Chương 5 — Xác thực',
       'Chương 6 — Tác vụ nền', 'Chương 7 — Streaming cho phản hồi AI',
+      'Chương 8 — Lỗi, middleware và CORS',
+      'Chương 9 — Test FastAPI',
+      'Chương 10 — Docker và deploy',
+      'Chương 11 — Dự án cuối khoá: API AI có streaming',
+      'Chương 12 — Tự tấn công API của mình',
+      'Chương 13 — Chịu tải',
+      'Chương 14 — Kết khoá và phỏng vấn',
     ]);
     datNgonDich('en');
     try {

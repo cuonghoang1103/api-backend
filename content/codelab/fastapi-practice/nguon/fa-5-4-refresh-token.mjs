@@ -1,6 +1,5 @@
 import { lesson,pack,get,post,error,status,answer } from './_pack.mjs';
-const base=`import secrets
-active={
+const base=`active={
     "a":"A",
     "b":"B",
 }
@@ -17,7 +16,8 @@ def logout(key:str):
     del active[key]
     return {"closed":True}
 `;
-const exchange=base+`used={}
+const exchange=base+`import secrets
+used={}
 @app.post("/refresh/{key}")
 def refresh(key:str):
     if key in used:

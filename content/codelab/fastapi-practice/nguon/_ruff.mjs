@@ -17,12 +17,14 @@ function run(args, code) {
 }
 
 // Giữ cả import cần dùng ở phần viết tiếp trong mã khởi đầu.
-export function format(code, starter = false) {
-  const key = starter + code;
+export function format(code, starter = false, solution = "") {
+  const key = starter + code + solution;
   if (cache.has(key)) return cache.get(key);
   const lines = code.split('\n');
   const atTop = line => /^(?:from |import )/.test(line);
-  const imports = lines.filter(atTop);
+  const imports = lines.filter(atTop).filter(line =>
+    !starter || !solution || line.split('import ').at(-1).split(/, */).some(name =>
+      solution.includes(name.split(' as ').at(-1))));
   const body = lines.filter(line => !atTop(line));
   const source = [...imports, '', ...body].join('\n');
   const rules = starter ? 'I' : 'I,F401';

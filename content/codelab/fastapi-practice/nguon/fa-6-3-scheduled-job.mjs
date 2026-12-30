@@ -1,13 +1,13 @@
 import { lesson,pack,get,post,error,status,answer } from './_pack.mjs';
-const base=`import asyncio
+const clock=`import asyncio
 import lab_clock as caller
-runs=set()
-log=[]
 async def tick(seconds):
     await asyncio.sleep(seconds)
     return int(caller.now())
 `;
-const once=base+`@app.post("/run/{day}")
+const once=`runs = set()
+log = []
+@app.post("/run/{day}")
 def run(day:int):
     if day not in runs:
         runs.add(day)
@@ -17,7 +17,8 @@ def run(day:int):
 const calls=[post("/run/1",{count:1}),post("/run/1",{count:1},'client.post("/run/1")'),post("/run/2",{count:2},'client.post("/run/1")')];
 export default lesson('fa-6-3-scheduled-job', '6.3 Scheduling', pack('job', [
   ["Ba đồng hồ|Three clocks",
-    base+`@app.post("/tick/{workers}")
+    `log = []
+@app.post("/tick/{workers}")
 def fire(workers:int):
     for _ in range(workers):log.append("mail")
     return len(log)
@@ -30,7 +31,7 @@ def fire(workers:int):
     calls,
     [["if day not in runs:","if True:"],["runs.add(day)","pass"],["if day not in runs:","if day not in log:"]]],
   ["Đèn bật đúng giờ|Lights on time",
-    base+`start=caller.now()
+    clock+`start=caller.now()
 @app.get("/light")
 async def light(wait:int):
     await tick(wait)

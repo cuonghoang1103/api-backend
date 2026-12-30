@@ -36,7 +36,9 @@ def visit(name:str,tasks:BackgroundTasks):
     [post("/visit/A",{accepted:true}),["log",["A","print"],'client.post("/visit/A")'],["[log,caller.now()-t==4]",[["B","print"],true],"t=caller.now()\nclient.post('/visit/B')"]],
     [["tasks.add_task(send,name)","pass"],["tasks.add_task(send,\"print\")","pass"],["tasks.add_task(send,name)","tasks.add_task(send,name=name)"]]],
   ["Việc thứ hai|Second task",
-    base+`def deliver(name):
+    `from fastapi import BackgroundTasks
+log = []
+def deliver(name):
     if name=="bad":raise ValueError("offline")
     log.append(name)
 def safe(name):

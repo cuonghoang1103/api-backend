@@ -1,5 +1,5 @@
 import { lesson,pack,base,get,post,pieces,chunks,streamOpt,sse,wire,groups } from './_stream.mjs';
-const seq=base+wire+`from fastapi import Header
+const seq=base.replace("import asyncio","import json")+wire+`from fastapi import Header
 events=[]
 @app.post("/add/{word}")
 def add(word:str):
@@ -24,7 +24,8 @@ export default lesson('fa-7-6-lab', '7.6 Lab: replay and shutdown', pack('stream
     [["event_id>last_event_id","event_id>=last_event_id"],["json.dumps(word)","word"],["enumerate(events,1)","enumerate(events,start=1)"]],
     {...opt,groups:groups(2,3,3)}],
   ["Buổi đọc thơ|Poetry reading",
-    base+wire+`async def source(fail):
+    base+wire+`log=[]
+async def source(fail):
     for event_id,word in enumerate(["one","two","three"],1):
         await asyncio.sleep(1)
         if fail and event_id==2:raise ValueError("offline")

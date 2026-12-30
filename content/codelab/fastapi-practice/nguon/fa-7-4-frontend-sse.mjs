@@ -1,5 +1,5 @@
 import { lesson,pack,base,get,pieces,chunks,streamOpt,sse,wire } from './_stream.mjs';
-const code=base+wire+`from fastapi import Header
+const code=base.replace("import asyncio","")+wire+`from fastapi import Header
 words=["open","ready","done"]
 @app.get("/news")
 def news(last_event_id:int=Header(0)):
@@ -24,7 +24,7 @@ export default lesson('fa-7-4-frontend-sse', '7.4 Reconnecting', pack('stream', 
     [[">last_event_id",">=last_event_id"],["Header(0)","Header(1)"],["enumerate(words,1)","enumerate(words,start=1)"]],
     opt],
   ["Tách gói tin|Split frames",
-    base+`from pydantic import BaseModel
+    `from pydantic import BaseModel
 class Input(BaseModel):
     parts:list[str]
 @app.post("/parse")

@@ -1,6 +1,5 @@
 import { lesson,pack,get,post,error,status,answer } from './_pack.mjs';
-const base=`from pydantic import BaseModel,ConfigDict
-rows={
+const base=`rows={
     1:{"owner":"A",
     "title":"Sun",
     "private":"note"},
@@ -17,7 +16,8 @@ const view=base+`@app.get("/notes/{note_id}")
 def note(note_id:int,who:str):
     return {"title":find(note_id,who)["title"]}
 `;
-const patch=base+`class Form(BaseModel):
+const patch=base+`from pydantic import BaseModel, ConfigDict
+class Form(BaseModel):
     model_config=ConfigDict(extra="forbid")
     title:str
 @app.patch("/notes/{note_id}")

@@ -22,7 +22,8 @@ export default lesson('fa-6-4-xu-ly-loi-job', '6.4 Retries', pack('job', [
     null,
     {sample:"POST /send"}],
   ["Lỗi địa chỉ|Address failure",
-    base+`@app.post("/mail/{kind}")
+    `log = []
+@app.post("/mail/{kind}")
 def mail(kind:str):
     state={"bad":"dead","ok":"sent","busy":"retry"}[kind]
     log.append(state)

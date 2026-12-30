@@ -9,7 +9,7 @@ export const db = kit('db');
 export const sql = `from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
-# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.
+# Share one in-memory database across requests.
 engine = create_engine("sqlite://", poolclass=StaticPool, connect_args={"check_same_thread": False})
 `;
 export const init = (ddl, seed = '') => {

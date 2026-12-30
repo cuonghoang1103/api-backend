@@ -21,7 +21,8 @@ export default lesson('fa-7-1-streamingresponse', '7.1 Streaming responses', pac
     [["yield \"id\\n\"","pass"],["range(ticket_count)","range(ticket_count+1)"],["yield f\"{ticket_id}\\n\"","yield str(ticket_id)+'\\n'"]],
     {...streamOpt("/csv",["ba dòng id, 0, 1","three lines id, 0, 1"])}],
   ["Dừng đọc|Stop reading",
-    base+`async def levels():
+    base+`log=[]
+async def levels():
     try:
         for level in range(3):
             yield str(level)

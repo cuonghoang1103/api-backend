@@ -62,6 +62,13 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 5() { return dich('Xác thực', 'Authentication'); },
     get 6() { return dich('Tác vụ nền', 'Background tasks and jobs'); },
     get 7() { return dich('Streaming cho phản hồi AI', 'Streaming for AI responses'); },
+    get 8() { return dich('Lỗi, middleware và CORS', 'Errors, middleware and CORS'); },
+    get 9() { return dich('Test FastAPI', 'Testing FastAPI'); },
+    get 10() { return dich('Docker và deploy', 'Docker and deployment'); },
+    get 11() { return dich('Dự án cuối khoá: API AI có streaming', 'Capstone: a streaming AI API'); },
+    get 12() { return dich('Tự tấn công API của mình', 'Attack your own API'); },
+    get 13() { return dich('Chịu tải', 'Under load'); },
+    get 14() { return dich('Kết khoá và phỏng vấn', 'The end, and the interview'); },
   },
   'docker-practice': {
     get 1() { return dich('Container & image: mô hình tư duy', 'Containers & images: the mental model'); },

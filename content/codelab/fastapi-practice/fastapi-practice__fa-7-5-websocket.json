@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect\n\napp = FastAPI()\nlog = []\n\n\n@app.websocket(\"/talk\")\nasync def talk(socket: WebSocket):\n    await socket.accept()\n    try:\n        while True:\n            message = await socket.receive_text()\n            await socket.send_text(\"reply:\" + message)\n    except WebSocketDisconnect:\n        log.append(\"closed\")\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI, WebSocket, WebSocketDisconnect\n\napp = FastAPI()\nlog = []\n\n\n@app.websocket(\"/talk\")\nasync def talk(connection: WebSocket):\n    await connection.accept()\n    try:\n        while True:\n            message = await connection.receive_text()\n            await connection.send_text(\"reply:\" + message)\n    except WebSocketDisconnect:\n        log.append(\"closed\")\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, WebSocket, WebSocketDisconnect\n\napp = FastAPI()\nlog = []\n\n\n@app.websocket(\"/talk\")\nasync def talk(socket: WebSocket):\n    await socket.accept()\n    try:\n        while True:\n            message = await socket.receive_text()\n            await socket.send_text(\"reply:\" + message)\n    except WebSocketDisconnect:\n        log.append(\"closed\")\n\n\ndef predict():\n    return [\"reply:hi\", \"reply:bye\", \"reply:A\"]\n"
+          "code": "from fastapi import FastAPI, WebSocket, WebSocketDisconnect\n\napp = FastAPI()\nlog = []\n\n\n@app.websocket(\"/talk\")\nasync def talk(connection: WebSocket):\n    await connection.accept()\n    try:\n        while True:\n            message = await connection.receive_text()\n            await connection.send_text(\"reply:\" + message)\n    except WebSocketDisconnect:\n        log.append(\"closed\")\n\n\ndef predict():\n    return [\"reply:hi\", \"reply:bye\", \"reply:A\"]\n"
         }
       ],
       "solutionExplanationHtml": "<p><code>ask(\"hi\")</code> sends hi and gets <code>reply:hi</code>. <code>ask(\"bye\")</code> opens another connection and gets <code>reply:bye</code>. The last sends A and gets <code>reply:A</code> with its capital intact.</p>\n<p>Waiting for a greeting feels natural after connecting. The server already waits for Van's text, so both ends would wait.</p>\n<p>A real radio service should verify identity before accepting a connection. Opening the link alone should never grant the right to speak to the store.</p>",
@@ -141,14 +141,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect\n\napp = FastAPI()\nlog = []\n"
+          "code": "from fastapi import FastAPI, WebSocket, WebSocketDisconnect\n\napp = FastAPI()\nlog = []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, WebSocket, WebSocketDisconnect\n\napp = FastAPI()\nlog = []\n\n\n@app.websocket(\"/talk\")\nasync def talk(socket: WebSocket):\n    await socket.accept()\n    try:\n        while True:\n            message = await socket.receive_text()\n            await socket.send_text(\"reply:\" + message)\n    except WebSocketDisconnect:\n        log.append(\"closed\")\n"
+          "code": "from fastapi import FastAPI, WebSocket, WebSocketDisconnect\n\napp = FastAPI()\nlog = []\n\n\n@app.websocket(\"/talk\")\nasync def talk(connection: WebSocket):\n    await connection.accept()\n    try:\n        while True:\n            message = await connection.receive_text()\n            await connection.send_text(\"reply:\" + message)\n    except WebSocketDisconnect:\n        log.append(\"closed\")\n"
         }
       ],
       "solutionExplanationHtml": "<p><code>talk</code> accepts the connection and waits. For a and then b, each loop reads one message and replies with <code>reply:a</code> then <code>reply:b</code>. The next read detects departure and logs <code>closed</code>.</p>\n<p>One receive and one send resembles a normal HTTP handler. On a follow-up the handler has already ended, leaving Phuong without a connection.</p>\n<p>A real desk can track connections per worker. Remove the departing visitor's connection so later messages never target a closed socket.</p>",
@@ -254,14 +254,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect\nfrom pydantic import BaseModel, Field, ValidationError\n\napp = FastAPI()\nlog = []\n\n\nclass Order(BaseModel):\n    seats: int = Field(gt=0, strict=True)\n"
+          "code": "from fastapi import FastAPI, WebSocket\nfrom pydantic import BaseModel, Field, ValidationError\n\napp = FastAPI()\n\n\nclass Order(BaseModel):\n    seats: int = Field(gt=0, strict=True)\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, WebSocket\nfrom pydantic import BaseModel, Field, ValidationError\n\napp = FastAPI()\nlog = []\n\n\nclass Order(BaseModel):\n    seats: int = Field(gt=0, strict=True)\n\n\n@app.websocket(\"/count\")\nasync def count(socket: WebSocket):\n    await socket.accept()\n    try:\n        order = Order.model_validate(await socket.receive_json())\n    except ValidationError:\n        await socket.close(1008)\n        return\n    await socket.send_json({\"tickets\": order.seats * 2})\n"
+          "code": "from fastapi import FastAPI, WebSocket\nfrom pydantic import BaseModel, Field, ValidationError\n\napp = FastAPI()\n\n\nclass Order(BaseModel):\n    seats: int = Field(gt=0, strict=True)\n\n\n@app.websocket(\"/count\")\nasync def count(connection: WebSocket):\n    await connection.accept()\n    try:\n        order = Order.model_validate(await connection.receive_json())\n    except ValidationError:\n        await connection.close(1008)\n        return\n    await connection.send_json({\"tickets\": order.seats * 2})\n"
         }
       ],
       "solutionExplanationHtml": "<p>The terminal reads <code>{\"seats\": 2}</code> and <code>Order</code> confirms a positive integer. The handler doubles it and sends <code>{\"tickets\": 4}</code>. For <code>true</code> or 0 validation fails, so it closes with 1008 before sending.</p>\n<p>Checking only greater than zero seems enough for a positive count. Python treats <code>True</code> as 1 in arithmetic, so a checkbox could yield two tickets.</p>\n<p>A real desk may cap seats by capacity and reserve them in a transaction. Input validation checks the number, while availability needs a live lookup.</p>",
@@ -367,14 +367,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect\n\napp = FastAPI()\nlog = []\n\n\n@app.websocket(\"/talk\")\nasync def talk(socket: WebSocket):\n    await socket.accept()\n    try:\n        while True:\n            message = await socket.receive_text()\n            await socket.send_text(\"reply:\" + message)\n    except WebSocketDisconnect:\n        pass\n"
+          "code": "from fastapi import FastAPI, WebSocket, WebSocketDisconnect\n\napp = FastAPI()\nlog = []\n\n\n@app.websocket(\"/talk\")\nasync def talk(connection: WebSocket):\n    await connection.accept()\n    try:\n        while True:\n            message = await connection.receive_text()\n            await connection.send_text(\"reply:\" + message)\n    except WebSocketDisconnect:\n        pass\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, WebSocket, WebSocketDisconnect\n\napp = FastAPI()\nlog = []\n\n\n@app.websocket(\"/talk\")\nasync def talk(socket: WebSocket):\n    await socket.accept()\n    try:\n        while True:\n            message = await socket.receive_text()\n            await socket.send_text(\"reply:\" + message)\n    except WebSocketDisconnect:\n        log.append(\"closed\")\n"
+          "code": "from fastapi import FastAPI, WebSocket, WebSocketDisconnect\n\napp = FastAPI()\nlog = []\n\n\n@app.websocket(\"/talk\")\nasync def talk(connection: WebSocket):\n    await connection.accept()\n    try:\n        while True:\n            message = await connection.receive_text()\n            await connection.send_text(\"reply:\" + message)\n    except WebSocketDisconnect:\n        log.append(\"closed\")\n"
         }
       ],
       "solutionExplanationHtml": "<p>The visitor sends hi and gets <code>reply:hi</code>. The next <code>receive_text</code> raises <code>WebSocketDisconnect</code> when the visitor closes the socket. The handler logs <code>closed</code> once and exits.</p>\n<p>Ignoring the exception seems reasonable for a normal departure. With no log entry Truc still sees that visitor waiting.</p>\n<p>A real client can lose the network without a close signal. Heartbeats and timeouts can help clear stale sessions.</p>",

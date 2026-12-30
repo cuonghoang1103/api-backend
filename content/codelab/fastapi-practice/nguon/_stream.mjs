@@ -1,7 +1,7 @@
 export * from './_pack.mjs';
-export const base=`import asyncio,json
+export const base=`import asyncio
 from fastapi.responses import StreamingResponse
-log=[]
+
 `;
 export const pieces=(path,expected,options='',setup='')=>[
   '[[int(t) if t.is_integer() else t, s] for t, s in client.pieces("GET",'+JSON.stringify(path)+options+')]',

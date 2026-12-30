@@ -8,6 +8,7 @@ import { describe, it } from 'node:test';
 
 import {
   PRACTICE_TRACK_BY_COURSE,
+  PRACTICE_CATALOG,
   apChotLoiGiai,
   chapterPrefixOf,
   chotLoiGiai,
@@ -23,6 +24,13 @@ import {
 } from './codeLab.practice.js';
 
 describe('practiceTrackSlugFor / isPracticeCourse', () => {
+  it('Git có bộ riêng trong danh mục khoá học', () => {
+    assert.equal(isPracticeCourse('git'), true);
+    assert.equal(practiceTrackSlugFor('git'), 'git-practice');
+    assert.deepEqual(PRACTICE_CATALOG.filter(m => m.courseSlug === 'git'), [
+      { loai: 'course', ten: 'Git & GitHub', courseSlug: 'git', trackSlug: 'git-practice' },
+    ]);
+  });
   it('khoá trong bảng ⇒ track khai trong bảng', () => {
     assert.equal(practiceTrackSlugFor('web-foundations'), 'web-foundations-practice');
     assert.equal(practiceTrackSlugFor('front-end-web-development-with-react'), 'fer202-practice');

@@ -40,6 +40,7 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
   'csd201-practice': 'data-structures-and-algorithms',
   'python-practice': 'python',
   'linux-bash-practice': 'linux-bash',
+  'git-practice': 'git',
   'rag-practice': 'rag-vector-search',
   'agents-practice': 'ai-agents',
 });
@@ -50,6 +51,11 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
  * `GET /courses/web-foundations` nặng ~300 KB chỉ để lấy 15 dòng tên. Thiếu tên ⇒ "Chương N".
  */
 export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>>>> = Object.freeze({
+  'git-practice': {
+    get 1() { return dich('Mô hình: ảnh chụp, không phải bản khác biệt', 'The model: snapshots, not diffs'); },
+    get 2() { return dich('Đọc lịch sử: khảo cổ trên chính mã của bạn', 'Reading history: archaeology on your own code'); },
+    get 3() { return dich('Nhánh & hợp nhất', 'Branching & merging'); },
+  },
   'spring-boot-practice': {
     get 3() { return dich('Lõi Spring, nhìn từ bên trong', 'Spring core, from the inside'); },
     get 4() { return dich('REST controller', 'REST controllers'); },

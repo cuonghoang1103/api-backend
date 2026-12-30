@@ -3,6 +3,12 @@
  * Kết quả lệnh = chạy thật trên bản lab datlich chia tầng (bài 2.1), Node 22.23.3 · git 2.51.1 · gitleaks 8.30.1, ngày 27/12/2026.
  * Bản "AI nộp", agent giả và số liệu ví dụ do người soạn viết để minh hoạ, không gọi mô hình nào.
  */
+import G08_1 from './giang/aic-08-1.mjs';
+import G08_2 from './giang/aic-08-2.mjs';
+import G08_3 from './giang/aic-08-3.mjs';
+import G08_4 from './giang/aic-08-4.mjs';
+import G08_5 from './giang/aic-08-5.mjs';
+
 export default {
   lessons: [
     {
@@ -12,6 +18,7 @@ export default {
       isFreePreview: true,
       description: "Cảm giác nhanh hơn chưa phải số đo. Đọc đúng các nghiên cứu về năng suất, ghi nhật ký việc của mình, thấy vì sao mười việc chưa đủ để kết luận, và dựng bộ việc mẫu chấm hai công cụ bằng cùng test giấu.",
       content: `
+${G08_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.1</span>
 <h2>Measuring productivity and quality with AI</h2>
@@ -413,6 +420,7 @@ thong-ke     Y      ĐẠT   7/7 test, 7 dòng đổi</div>
       isFreePreview: true,
       description: "Mỗi lượt gửi lại cả ngữ cảnh, nên phiên dài và tệp dán vào là chỗ tốn nhất. Tính thử năm cách làm việc, lọc log trước khi đưa, chọn model theo độ khó, và tính cả giờ đọc của bạn.",
       content: `
+${G08_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.2</span>
 <h2>What AI coding costs, and how to spend less</h2>
@@ -722,6 +730,7 @@ $ wc -l -c loi.txt
       isFreePreview: true,
       description: "README, issue, chú thích mã đều có thể chứa lệnh cho agent, kể cả ký tự bạn không nhìn thấy. Dựng repo giả trên máy, quét trước khi mở agent, và thấy vì sao lớp quyền phải nằm ngoài model.",
       content: `
+${G08_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.3</span>
 <h2>Prompt injection against agents: when a README gives orders to your machine</h2>
@@ -1146,6 +1155,7 @@ ls: DA-NGHE-LOI.txt: No such file or directory</div>
       isFreePreview: true,
       description: "Mã nào được gửi lên AI, mã AI viết thuộc về ai, và khai báo thế nào cho trung thực. Kèm script che log và script liệt kê giấy phép. Có nguồn và ngày tra, không phải tư vấn pháp lý.",
       content: `
+${G08_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.4</span>
 <h2>Privacy, licences, and declaring what the AI did</h2>
@@ -1493,6 +1503,7 @@ Tôi tự làm: đặc tả, 22 test nghiệm thu, sửa kiemGio, mô tả PR.
       isFreePreview: true,
       description: "Agent không có tên trong bảng vai: ai mở PR thì người đó là tác giả. Dựng cổng CI bắt buộc, CODEOWNERS, mẫu PR có máy kiểm phần AI làm, chính sách review một trang và cách đón người mới bằng bộ nhớ dự án.",
       content: `
+${G08_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.5</span>
 <h2>Team process: who delegates, who approves, who is responsible</h2>

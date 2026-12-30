@@ -3,6 +3,11 @@
  * Kết quả lệnh = chạy thật trên bản lab datlich chia tầng (bài 2.1), Node 22.23.3 · git 2.51.1 · gitleaks 8.30.1, ngày 27/12/2026.
  * Bản "AI nộp", agent giả và số liệu ví dụ do người soạn viết để minh hoạ, không gọi mô hình nào.
  */
+import G09_1 from './giang/aic-09-1.mjs';
+import G09_2 from './giang/aic-09-2.mjs';
+import G09_3 from './giang/aic-09-3.mjs';
+import G09_4 from './giang/aic-09-4.mjs';
+
 export default {
   lessons: [
     {
@@ -12,6 +17,7 @@ export default {
       isFreePreview: true,
       description: "Dự án cuối bắt đầu từ một yêu cầu mơ hồ: đặt phòng lặp hằng tuần cho datlich. Hỏi cho rõ, viết đặc tả một trang, cắt việc thành ba luồng có lệnh kiểm riêng, viết 22 test nghiệm thu đang đỏ và rubric chấm.",
       content: `
+${G09_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.1</span>
 <h2>Capstone: from one vague sentence to a plan you can hand over</h2>
@@ -545,6 +551,7 @@ $ git tag hop-dong-lap</div>
       isFreePreview: true,
       description: "Giao ba luồng việc cho agent, mỗi luồng một worktree. Điểm dừng kiểm bắt được hai bản nộp sai thật: ngày lệch theo múi giờ và lịch lưu dở. Cách kéo một agent đi lạc về, gộp nhánh và ghi nhật ký quyết định.",
       content: `
+${G09_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.2</span>
 <h2>Capstone: delegate three streams, and catch the agent when it wanders off</h2>
@@ -1034,6 +1041,7 @@ $ git diff -U0 -- src/api.mjs | grep -E '^[-+] '
       isFreePreview: true,
       description: "28 test xanh vẫn để lọt lịch không có giờ. Dựng cổng chất lượng một lệnh, tự thử phá, cố ý làm hỏng mã để đo test, rà bảo mật, và đo thời gian cùng số lần trả lại.",
       content: `
+${G09_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.3</span>
 <h2>Capstone: quality gates, and the bug that 28 green tests did not see</h2>
@@ -1567,6 +1575,7 @@ console.table(Object.fromEntries(Object.entries(luong).map(([t, { moc, ...so }])
       isFreePreview: true,
       description: "Viết PR người khác đọc được trong mười phút, tập lùi lại trước khi cần, bàn giao một trang, rồi kể dự án theo STAR: AI làm gì, bạn quyết định gì. Kèm câu hỏi phỏng vấn và cách trả lời thật.",
       content: `
+${G09_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.4</span>
 <h2>Capstone: the PR, the handover, and telling the story in interviews</h2>

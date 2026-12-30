@@ -3,6 +3,10 @@
  * Mọi kết quả git/test/node trong bài chạy THẬT ngày 27/12/2026 (macOS, Node 22.23.3, git 2.51.1). Số token GPT-2 đo bằng tệp từ vựng GPT-2 có sẵn trên máy.
  * Số token o200k_base lấy từ bài 0-8 (s00-bat-dau.mjs). Tên chế độ, gói, trang giá tra ở trang chính thức ngày 27/12/2026.
  */
+import G00_1 from './giang/aic-00-1.mjs';
+import G00_2 from './giang/aic-00-2.mjs';
+import G00_3 from './giang/aic-00-3.mjs';
+
 export default {
   lessons: [
     {
@@ -12,6 +16,7 @@ export default {
       isFreePreview: true,
       description: "Token và bộ tách token (cùng một câu tiếng Việt: 50 token với bộ của GPT-2, 16 với bộ mới), đoán chữ kế tiếp và temperature, cửa sổ ngữ cảnh có hạn nên quên phần đầu và lẫn phần giữa, vì sao mô hình bịa mà vẫn trôi chảy, và mốc kiến thức. Mỗi ý kèm việc bạn cần làm khác đi khi viết mã.",
       content: `
+${G00_1}
 <div class="ml-en">
 <span class="eyebrow">Section 0 · Lesson 0.1</span>
 <h2>How LLMs work: just enough to use them well</h2>
@@ -289,6 +294,7 @@ for (const cau of hoiThoai) {
       isFreePreview: true,
       description: "Bốn kiểu công cụ AI (chat, gợi ý trong IDE, agent, API) và việc hợp với từng kiểu, mức quyền từ chỉ gợi ý tới tự chạy lệnh, gói thuê bao so với trả theo token, bảng chọn theo việc, cách bắt đầu miễn phí, và điều cần đọc trước khi dán mã vào một dịch vụ.",
       content: `
+${G00_2}
 <div class="ml-en">
 <span class="eyebrow">Section 0 · Lesson 0.2</span>
 <h2>The tool landscape: chat, IDE suggestions, agents, APIs</h2>
@@ -520,6 +526,7 @@ for (const cau of hoiThoai) {
       isFreePreview: true,
       description: "Tự dựng repo lab datlich: API đặt lịch phòng học nhóm bằng Node 22 và node:test, không cài gói nào. Đủ bảy tệp để chép, một test đỏ để tự sửa tay, nhánh riêng, commit nhỏ, .env giả, và checklist tech lead dùng suốt khoá.",
       content: `
+${G00_3}
 <div class="ml-en">
 <span class="eyebrow">Section 0 · Lesson 0.3</span>
 <h2>The course lab project and a safe environment</h2>

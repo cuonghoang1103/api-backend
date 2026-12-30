@@ -3,6 +3,12 @@
  * Kết quả lệnh = chạy thật trên repo lab datlich, Node 22.23.3 · git 2.51.1 · npm 10.9.9 · gitleaks 8.30.1, ngày 27/12/2026.
  * Đoạn "AI trả lời" và các diff mang lỗi do người soạn viết làm ví dụ minh hoạ, không gọi mô hình nào.
  */
+import G02_1 from './giang/aic-02-1.mjs';
+import G02_2 from './giang/aic-02-2.mjs';
+import G02_3 from './giang/aic-02-3.mjs';
+import G02_4 from './giang/aic-02-4.mjs';
+import G02_5 from './giang/aic-02-5.mjs';
+
 export default {
   lessons: [
     {
@@ -12,6 +18,7 @@ export default {
       isFreePreview: true,
       description: "Đọc một bản diff AI có 7/7 test xanh mà vẫn mang bốn lỗi thật: thừa, đoán, nuốt lỗi, sửa lan. Thứ tự đọc từ tổng quan tới từng dòng, biến nghi ngờ thành test, và checklist review dùng cho đồ án.",
       content: `
+${G02_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.1</span>
 <h2>Review AI code like a senior: green tests do not mean done</h2>
@@ -777,6 +784,7 @@ $ git diff --stat goc -- src
       isFreePreview: true,
       description: "Viết test trước rồi mới giao AI. Gặp cái bẫy agent sửa test cho xanh, đọc diff của test trước diff của mã, dựng script chặn, và viết test biên, test lỗi bắt đúng mã lỗi. Chạy thật trên repo datlich.",
       content: `
+${G02_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.2</span>
 <h2>Tests as the contract: you write the terms, the AI does the work</h2>
@@ -1274,6 +1282,7 @@ not ok 2 - chặt: hỏi đúng lỗi nào
       isFreePreview: true,
       description: "Ba kiểu bịa: hàm không có, tham số bị bỏ qua trong im lặng, API đúng ở phiên bản khác (React 18/19, Spring Boot 3/4). Kiểm gói npm và Maven trước khi cài, số liệu nghiên cứu về slopsquatting, và bốn bước kiểm nguồn.",
       content: `
+${G02_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.3</span>
 <h2>Invented APIs, packages and facts: check that it exists before you trust it</h2>
@@ -1683,6 +1692,7 @@ ignore-scripts = false</div>
       isFreePreview: true,
       description: "Rà một diff chạy đúng mà không an toàn: thiếu kiểm chủ sở hữu (IDOR), CORS mở toang, lộ dấu vết lỗi, SQL ghép chuỗi, khoá trong mã. Viết bảng quyền thành test, vá, chạy lại, và biết giới hạn của công cụ quét.",
       content: `
+${G02_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.4</span>
 <h2>Security review of generated code: working is not the same as safe</h2>
@@ -2202,6 +2212,7 @@ src/api.mjs:39:    return tra(500, { loi: 'LOI_MAY_CHU', chiTiet: e.stack });</d
       isFreePreview: true,
       description: "Ba bài kiểm trước khi nhận mã: giải thích từng dòng, vẽ luồng dữ liệu bằng số thật, tắt AI viết lại phần lõi. Tìm ra lỗi sort() mà test xanh không thấy. Khi nào được nhận mã chưa hiểu hết, và cách khai báo dùng AI.",
       content: `
+${G02_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.5</span>
 <h2>Understand it well enough to explain it: the last check before you accept code</h2>

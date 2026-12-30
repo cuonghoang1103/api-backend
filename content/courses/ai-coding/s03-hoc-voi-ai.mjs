@@ -3,6 +3,11 @@
  * Kết quả lệnh = chạy thật trên repo lab datlich, Node 22.23.3 · git 2.51.1 · npm 10.9.9 · gitleaks 8.30.1, ngày 27/12/2026.
  * Đoạn "AI trả lời" và các diff mang lỗi do người soạn viết làm ví dụ minh hoạ, không gọi mô hình nào.
  */
+import G03_1 from './giang/aic-03-1.mjs';
+import G03_2 from './giang/aic-03-2.mjs';
+import G03_3 from './giang/aic-03-3.mjs';
+import G03_4 from './giang/aic-03-4.mjs';
+
 export default {
   lessons: [
     {
@@ -12,6 +17,7 @@ export default {
       isFreePreview: true,
       description: "Học với AI mà vẫn tự giỏi lên: đọc quy định môn học trước, tự làm 20 phút, xin gợi ý theo bốn bậc, rồi để AI hỏi ngược lại. Có một bài tập chạy thật từ test đỏ tới xanh chỉ nhờ một câu gợi ý.",
       content: `
+${G03_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 3 · Lesson 3.1</span>
 <h2>AI as a tutor, not a ghostwriter</h2>
@@ -283,6 +289,7 @@ Khi tôi làm xong, hỏi tôi 3 câu để kiểm tôi có hiểu không.</div>
       isFreePreview: true,
       description: "Đọc repo lạ theo bốn bước: vẽ bản đồ bằng git, hỏi AI một câu hẹp và bắt trích tệp:dòng, tự mở kiểm từng trích dẫn, rồi chứng minh bằng cách phá mã xem test nào đỏ.",
       content: `
+${G03_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 3 · Lesson 3.2</span>
 <h2>Reading an unfamiliar codebase with AI: make it point, then look yourself</h2>
@@ -596,6 +603,7 @@ Chưa rõ: dữ liệu nằm trong bộ nhớ, tắt máy chủ là mất. Cố 
       isFreePreview: true,
       description: "Gỡ một lỗi thật giữa form React và API: tái hiện bằng một lệnh, báo lỗi sáu phần, ba giả thuyết kèm phép thử, hai lần sửa mò hỏng thế nào, và khi nào phải dừng để bắt đầu lại.",
       content: `
+${G03_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 3 · Lesson 3.3</span>
 <h2>Debugging with AI: bring evidence, test hypotheses, know when to stop</h2>
@@ -953,6 +961,7 @@ $ node tai-hien.mjs
       isFreePreview: true,
       description: "Dùng AI để cần nó ít dần: đọc tài liệu gốc theo ba lượt, viết commit, PR, issue ngắn và đúng sự thật, chặn AI nói quá, và luyện phỏng vấn kỹ thuật bằng chính lỗi bạn đã sửa.",
       content: `
+${G03_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 3 · Lesson 3.4</span>
 <h2>Technical English with AI: read the original, write short and true, practise speaking</h2>

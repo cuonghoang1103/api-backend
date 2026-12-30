@@ -4,6 +4,11 @@
  * KHÔNG gọi mô hình AI nào: phần "AI viết" do người soạn viết tay và ghi "ví dụ minh họa"; tac-tu-gia.mjs ở bài 5.3 là chương trình giả, bài có nói rõ.
  * Skill, quyền, đường dẫn cấu hình của công cụ: tra trang chính thức ngày 27/12/2026, link nằm trong từng bài.
  */
+import G05_1 from './giang/aic-05-1.mjs';
+import G05_2 from './giang/aic-05-2.mjs';
+import G05_3 from './giang/aic-05-3.mjs';
+import G05_4 from './giang/aic-05-4.mjs';
+
 export default {
   lessons: [
     {
@@ -13,6 +18,7 @@ export default {
       isFreePreview: true,
       description: "Prompt giao việc cho agent khác prompt trong sản phẩm ra sao. Viết phiếu giao việc thành tệp trong repo, dùng một script nhỏ soát phiếu trước khi giao, và sửa hướng agent bằng bằng chứng thay cho lời than.",
       content: `
+${G05_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 5 · Lesson 5.1</span>
 <h2>Writing the task: a ticket that can be checked</h2>
@@ -530,6 +536,7 @@ index 04e1f7d..1884694 100644
       isFreePreview: true,
       description: "Chỉ vào một tệp mẫu thay cho mô tả dài. So hai diff của cùng một việc, một bản theo mẫu tốt và một bản theo mẫu cũ, học cách tìm mẫu còn dùng được, dọn mẫu lỗi thời và viết script soát khuôn.",
       content: `
+${G05_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 5 · Lesson 5.2</span>
 <h2>Point to a sample file</h2>
@@ -915,6 +922,7 @@ process.exitCode = hong ? 1 : 0;</code></pre>
       isFreePreview: true,
       description: "Biến lời nhắc hay lặp lại thành skill nằm trong repo, có lịch sử và được soát bằng PR. Dựng một script chạy lại prompt trên các diff lỗi cũ để biết bản prompt mới có tốt hơn thật không.",
       content: `
+${G05_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 5 · Lesson 5.3</span>
 <h2>Prompts that live in the repo</h2>
@@ -1394,6 +1402,7 @@ các skill hợp lệ</div>
       isFreePreview: true,
       description: "Giao việc bằng tiếng Việt mà mã và commit bằng tiếng Anh thì cần quy ước gì. Giữ thuật ngữ thống nhất giữa mã và giao diện bằng một script, và nhận ra các bẫy chữ có dấu: hai cách mã hóa, ranh giới từ trong regex, chữ đ, sai bảng mã.",
       content: `
+${G05_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 5 · Lesson 5.4</span>
 <h2>Vietnamese instructions, English code</h2>

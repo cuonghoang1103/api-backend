@@ -4,6 +4,12 @@
  * KHÔNG gọi mô hình AI nào: phần "agent làm" do người soạn viết tay và ghi rõ trong bài. Khoá trong bài là khoá giả sinh lúc chạy, đã che.
  * Cách cài, chế độ quyền, tệp bộ nhớ, sandbox, worktree của công cụ: tra trang chính thức ngày 27/12/2026, link nằm trong từng bài.
  */
+import G01_8 from './giang/aic-01-8.mjs';
+import G01_1 from './giang/aic-01-1.mjs';
+import G01_2 from './giang/aic-01-2.mjs';
+import G01_3 from './giang/aic-01-3.mjs';
+import G01_4 from './giang/aic-01-4.mjs';
+
 export default {
   lessons: [
     {
@@ -13,6 +19,7 @@ export default {
       isFreePreview: true,
       description: "Buổi đầu làm việc với agent trên repo datlich: cài và đăng nhập (lệnh tra ngày 27/12/2026), xem chế độ quyền trước tiên, bắt agent đọc repo rồi tự kiểm lời tóm tắt, viết test đỏ rồi giao một việc nhỏ, đọc diff từng dòng, thử phá để chắc test có tác dụng, và commit.",
       content: `
+${G01_8}
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · First session</span>
 <h2>Your first session with a coding agent</h2>
@@ -141,22 +148,25 @@ $ npm test 2&gt;&amp;1 | grep -E "^(not ok|# (tests|pass|fail))"
 </ol>
 
 <h3>Step 7. Break it once</h3>
-<p>A green test may be green for the wrong reason. Change <code>&gt;</code> to <code>&gt;=</code> in the new line and run the tests:</p>
-<div class="out">$ npm test 2&gt;&amp;1 | grep -E "^(not ok|# (tests|pass|fail))"
+<p>A green test may be green for the wrong reason. First stage the version you have just read: <code>git add src/server.mjs</code>. Without <code>--staged</code>, <code>git restore</code> copies the file back from what you staged. If you skip this step, it goes back to the last commit and the agent's line is lost too.</p>
+<p>Now change <code>&gt;</code> to <code>&gt;=</code> in the new line and run the tests:</p>
+<div class="out">$ git add src/server.mjs
+$ npm test 2&gt;&amp;1 | grep -E "^(not ok|# (tests|pass|fail))"
 not ok 8 - kết thúc đúng lúc bắt đầu: 400
 # tests 8
 # pass 7
 # fail 1
 $ git restore src/server.mjs
 $ git status --short
+M  src/server.mjs
 $ npm test 2&gt;&amp;1 | grep -E "^(not ok|# (tests|pass|fail))"
 # tests 8
 # pass 8
 # fail 0</div>
-<p>Test 8 turned red, so it really guards the line. Then <code>git restore</code> brought the good version back. This takes thirty seconds and tells you more than reading the test again.</p>
+<p>Test 8 turned red, so it really guards the line. Then <code>git restore</code> brought the good version back. In <code>M  src/server.mjs</code>, the M is in the first column: the change is staged and ready to commit. This takes thirty seconds and tells you more than reading the test again.</p>
 
 <h3>Step 8. Commit it yourself</h3>
-<div class="out">$ git add src/server.mjs &amp;&amp; git commit -qm "fix: từ chối lịch có giờ kết thúc không sau giờ bắt đầu"
+<div class="out">$ git commit -qm "fix: từ chối lịch có giờ kết thúc không sau giờ bắt đầu"
 $ git log --oneline
 9851391 fix: từ chối lịch có giờ kết thúc không sau giờ bắt đầu
 e4db6ae test: lịch có giờ kết thúc không sau giờ bắt đầu phải bị từ chối
@@ -165,7 +175,7 @@ e4db6ae test: lịch có giờ kết thúc không sau giờ bắt đầu phải 
 
 <h3>When the first session goes wrong</h3>
 <ul>
-<li><strong>It changes many files.</strong> Stop it (<code>Esc</code> in Claude Code), run <code>git restore .</code>, and ask again with a clearer limit. <code>git restore .</code> drops every uncommitted change to tracked files, so commit your own work first.</li>
+<li><strong>It changes many files.</strong> Stop it (<code>Esc</code> in Claude Code), run <code>git restore .</code>, and ask again with a clearer limit. <code>git restore .</code> drops every change to tracked files that you have not staged or committed, so commit your own work first.</li>
 <li><strong>It says "all tests pass" but you see red.</strong> Believe your terminal. Paste the exact output back.</li>
 <li><strong>It keeps trying the same fix.</strong> After two failed attempts, stop. Start a new session with the error, what was tried, and why it failed.</li>
 <li><strong>You approve without reading.</strong> If you notice this, the task is too big. Make it smaller.</li>
@@ -323,22 +333,25 @@ $ npm test 2&gt;&amp;1 | grep -E "^(not ok|# (tests|pass|fail))"
 </ol>
 
 <h3>Bước 7. Thử phá một lần</h3>
-<p>Test xanh có thể xanh vì lý do sai. Hãy đổi <code>&gt;</code> thành <code>&gt;=</code> trong dòng mới rồi chạy test:</p>
-<div class="out">$ npm test 2&gt;&amp;1 | grep -E "^(not ok|# (tests|pass|fail))"
+<p>Test xanh có thể xanh vì lý do sai. Trước hết, đưa bản bạn vừa đọc vào vùng chờ: <code>git add src/server.mjs</code>. Khi không có <code>--staged</code>, lệnh <code>git restore</code> lấy lại tệp từ chính vùng chờ này. Bỏ qua bước đó thì nó lùi về lần commit trước, và dòng của agent cũng mất theo.</p>
+<p>Giờ đổi <code>&gt;</code> thành <code>&gt;=</code> trong dòng mới rồi chạy test:</p>
+<div class="out">$ git add src/server.mjs
+$ npm test 2&gt;&amp;1 | grep -E "^(not ok|# (tests|pass|fail))"
 not ok 8 - kết thúc đúng lúc bắt đầu: 400
 # tests 8
 # pass 7
 # fail 1
 $ git restore src/server.mjs
 $ git status --short
+M  src/server.mjs
 $ npm test 2&gt;&amp;1 | grep -E "^(not ok|# (tests|pass|fail))"
 # tests 8
 # pass 8
 # fail 0</div>
-<p>Test số 8 chuyển đỏ, vậy nó thật sự canh dòng này. Sau đó <code>git restore</code> lấy lại bản đúng. Việc này mất ba mươi giây và cho bạn biết nhiều hơn là đọc lại bài test.</p>
+<p>Test số 8 chuyển đỏ, vậy nó thật sự canh dòng này. Sau đó <code>git restore</code> lấy lại bản đúng. Trong <code>M  src/server.mjs</code>, chữ M nằm ở cột đầu: thay đổi đã ở vùng chờ, sẵn sàng để commit. Việc này mất ba mươi giây và cho bạn biết nhiều hơn là đọc lại bài test.</p>
 
 <h3>Bước 8. Tự tay commit</h3>
-<div class="out">$ git add src/server.mjs &amp;&amp; git commit -qm "fix: từ chối lịch có giờ kết thúc không sau giờ bắt đầu"
+<div class="out">$ git commit -qm "fix: từ chối lịch có giờ kết thúc không sau giờ bắt đầu"
 $ git log --oneline
 9851391 fix: từ chối lịch có giờ kết thúc không sau giờ bắt đầu
 e4db6ae test: lịch có giờ kết thúc không sau giờ bắt đầu phải bị từ chối
@@ -347,7 +360,7 @@ e4db6ae test: lịch có giờ kết thúc không sau giờ bắt đầu phải 
 
 <h3>Khi buổi đầu không suôn sẻ</h3>
 <ul>
-<li><strong>Nó sửa nhiều tệp.</strong> Dừng nó lại (phím <code>Esc</code> trong Claude Code), chạy <code>git restore .</code>, rồi giao lại với giới hạn rõ hơn. <code>git restore .</code> bỏ mọi thay đổi chưa commit ở các tệp Git đang theo dõi, nên hãy commit phần của bạn trước.</li>
+<li><strong>Nó sửa nhiều tệp.</strong> Dừng nó lại (phím <code>Esc</code> trong Claude Code), chạy <code>git restore .</code>, rồi giao lại với giới hạn rõ hơn. <code>git restore .</code> bỏ mọi thay đổi chưa đưa vào vùng chờ và chưa commit ở các tệp Git đang theo dõi, nên hãy commit phần của bạn trước.</li>
 <li><strong>Nó nói "mọi test đã xanh" mà bạn thấy đỏ.</strong> Hãy tin terminal của bạn. Dán nguyên kết quả cho nó.</li>
 <li><strong>Nó thử mãi một cách sửa.</strong> Sau hai lần hỏng thì dừng. Mở phiên mới, đưa lỗi, những cách đã thử và vì sao hỏng.</li>
 <li><strong>Bạn bấm đồng ý mà không đọc.</strong> Khi nhận ra điều này, việc đang quá lớn. Hãy chia nhỏ.</li>
@@ -386,6 +399,7 @@ e4db6ae test: lịch có giờ kết thúc không sau giờ bắt đầu phải 
       isFreePreview: true,
       description: "Viết mô tả việc như giao cho thực tập sinh ngày đầu: mục tiêu, ràng buộc, tệp liên quan, lệnh kiểm, tiêu chí xong. So hai lần giao cùng một việc huỷ lịch (mơ hồ và rõ ràng) bằng diff và test chạy thật, và một lỗ hổng mà cả test xanh cũng không thấy.",
       content: `
+${G01_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · Lesson 1.1</span>
 <h2>Writing good task descriptions</h2>
@@ -855,6 +869,7 @@ Dừng lại hỏi nếu: &lt;quyết định bạn muốn tự mình đưa ra&g
       isFreePreview: true,
       description: "Viết tệp bộ nhớ CLAUDE.md hoặc AGENTS.md cho datlich trong 25 dòng: lệnh, chỗ để mã, quy ước, điều cấm, bài học. Script soát tệp đã cũ hay chưa, bộ nhớ theo thư mục, khi nào ghi bài học mới, và chuyện thật ở kho cuongthai.com khi hai bản sao lệch nhau.",
       content: `
+${G01_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · Lesson 1.2</span>
 <h2>Project memory: CLAUDE.md, AGENTS.md and conventions</h2>
@@ -1240,6 +1255,7 @@ $ grep -c "NEVER\\*\\*" CLAUDE.md
       isFreePreview: true,
       description: "Bốn lớp giữ repo an toàn khi agent được chạy lệnh: chế độ quyền và danh sách cho phép hoặc cấm, nhánh riêng, hook gitleaks chặn bí mật trước commit (chạy thật với khoá giả), và đọc diff. Kèm đường rò từ .env qua log, góc nhìn kẻ xấu, và việc cần làm khi lỡ lộ khoá.",
       content: `
+${G01_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · Lesson 1.3</span>
 <h2>Keeping your repo safe</h2>
@@ -1629,6 +1645,7 @@ git diff --staged</code></pre>
       isFreePreview: true,
       description: "Dùng git làm lưới an toàn khi agent sửa mã: commit nhỏ làm điểm lưu, restore, revert, reset và reflog, worktree cho từng luồng việc. Dựng lại bằng lệnh thật hai tai nạn: commit cuốn theo tệp của phiên khác, và git stash dùng chung giữa các worktree.",
       content: `
+${G01_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · Lesson 1.4</span>
 <h2>Git as the safety net when working with an agent</h2>
@@ -1674,7 +1691,7 @@ Would remove nhap.txt
 $ git clean -f
 Removing nhap.txt
 $ git status --short</div>
-<p><code>git restore &lt;file&gt;</code> returns a tracked file to the last commit. New files are not tracked, so <code>restore</code> does not touch them. <code>git clean -n</code> <strong>lists</strong> what would be removed, and <code>-f</code> removes it. Always run <code>-n</code> first, because a file removed by <code>git clean</code> cannot be brought back by Git.</p>
+<p><code>git restore &lt;file&gt;</code> returns a tracked file to the last commit, or to the version you staged with <code>git add</code> if there is one. New files are not tracked, so <code>restore</code> does not touch them. <code>git clean -n</code> <strong>lists</strong> what would be removed, and <code>-f</code> removes it. Always run <code>-n</code> first, because a file removed by <code>git clean</code> cannot be brought back by Git.</p>
 <p>To keep half of an edit, use <code>git add -p</code>. It shows one piece at a time and asks whether you want it.</p>
 
 <h3>Undo 2: already committed</h3>
@@ -1929,7 +1946,7 @@ Would remove nhap.txt
 $ git clean -f
 Removing nhap.txt
 $ git status --short</div>
-<p><code>git restore &lt;tệp&gt;</code> đưa một tệp Git đang theo dõi về lần commit gần nhất. Tệp mới thì chưa được theo dõi nên <code>restore</code> không đụng tới. <code>git clean -n</code> <strong>liệt kê</strong> những gì sẽ bị xoá, còn <code>-f</code> mới xoá thật. Hãy luôn chạy <code>-n</code> trước, vì Git không lấy lại được tệp đã xoá bằng <code>git clean</code>.</p>
+<p><code>git restore &lt;tệp&gt;</code> đưa một tệp Git đang theo dõi về lần commit gần nhất, hoặc về bản bạn đã <code>git add</code> nếu có. Tệp mới thì chưa được theo dõi nên <code>restore</code> không đụng tới. <code>git clean -n</code> <strong>liệt kê</strong> những gì sẽ bị xoá, còn <code>-f</code> mới xoá thật. Hãy luôn chạy <code>-n</code> trước, vì Git không lấy lại được tệp đã xoá bằng <code>git clean</code>.</p>
 <p>Muốn giữ một nửa phần sửa, dùng <code>git add -p</code>. Lệnh này đưa ra từng đoạn và hỏi bạn có lấy không.</p>
 
 <h3>Hoàn tác 2: đã commit</h3>

@@ -1,0 +1,7 @@
+### kiem
+$ bash check.sh
+monday.txt  -> 0
+friday.txt  -> 1
+empty input -> 2
+blocked by: CRITICAL fixed left
+ĐẠT

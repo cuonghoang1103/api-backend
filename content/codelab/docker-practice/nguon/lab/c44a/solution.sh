@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -eu
-cat > ctx/Dockerfile <<'EOF'
+cat > press/Dockerfile <<'DOCKER'
 FROM alpine:3.20
 ARG ISSUE=1
-RUN echo "$ISSUE" > /issue
-ENV DISPLAY=desk
-CMD ["sh","-c","cat /issue; echo \"$DISPLAY\""]
-EOF
-docker build --progress=plain --label dkp.lab=c44a -t dkp-c44a:ok --build-arg ISSUE=8 ctx
-docker run --rm --pull=never --name dkp-c44a-run --label dkp.lab=c44a dkp-c44a:ok
-docker run --rm --pull=never --name dkp-c44a-run --label dkp.lab=c44a -e DISPLAY=hall dkp-c44a:ok
+RUN echo "issue $ISSUE" > /issue.txt
+ENV DESK=front
+CMD ["sh", "-c", "cat /issue.txt; echo \"desk $DESK\""]
+DOCKER
+docker build --label dkp.lab=c44a --build-arg ISSUE=8 -t dkp-c44a:ok press
+docker run --rm dkp-c44a:ok
+docker run --rm -e DESK=hall dkp-c44a:ok

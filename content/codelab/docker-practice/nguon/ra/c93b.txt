@@ -1,0 +1,13 @@
+### loi
+$ docker compose up -d 2>&1 | tail -1
+service "migrate" didn't complete successfully: exit 1
+$ docker compose ps -a --format 'table {{.Service}}\t{{.Status}}'
+SERVICE   STATUS
+api       Created
+migrate   Exited (1) Less than a second ago
+$ docker compose logs api | wc -l
+0
+### kiem
+$ bash check.sh
+migrate exited 0 · run again ok · api running
+ĐẠT

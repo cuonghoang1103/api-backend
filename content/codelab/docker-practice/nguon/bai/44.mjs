@@ -1,182 +1,137 @@
+// 4.4 ARG và ENV
 export default [
-{
-  kind: "read",
-  title: ["The edition on the cover","Số kỳ trên bìa"],
-  terms: ["ARG","ENV"],
-  answer: [
-    ["The first line comes from the file written by RUN. The second reads the current environment.","Dòng đầu lấy từ tệp do RUN ghi. Dòng sau đọc môi trường hiện tại."],
-    ["The override replaces the image default for this run. It cannot rewrite an earlier file or change both values.","Giá trị mới thay mặc định của ảnh trong lượt chạy này. Nó không viết lại tệp cũ nên không thể đổi cả hai."],
-    ["Check whether a setting was baked into a file before changing a deployment variable.","Hãy kiểm cấu hình có được ghi sẵn vào tệp trước khi đổi biến triển khai."]
-  ],
-  hints: [
-    ["Which value comes from cat?","Giá trị nào do cat đọc?"],
-    ["When did RUN finish?","RUN kết thúc lúc nào?"]
-  ],
-  mistakes: [
-    ["You expect a file rewrite. The variable only changes the process.","Bạn chờ tệp đổi theo vì thấy hai giá trị liên quan. Thật ra biến chỉ đổi ở tiến trình."],
-    ["You inspect the image alone. The override belongs to the run.","Bạn chỉ xem ảnh vì muốn biết giá trị mới. Thật ra giá trị ghi đè thuộc lượt chạy."]
-  ],
-  story: ["A magazine writes an edition from ARG into a file at build time. The editor also overrides the display name from ENV at runtime and checks both values.", "Tạp chí dùng ARG để ghi số kỳ vào tệp lúc dựng. Biên tập viên đổi tên hiển thị từ ENV lúc chạy rồi kiểm hai giá trị."],
-  ask: ["Which value did the run option change?","Tuỳ chọn lúc chạy đã đổi giá trị nào?"],
-  options: [
-    ["Display name","Tên hiển thị"],
-    ["Only the file","Chỉ nội dung tệp"],
-    ["Both values","Cả hai giá trị"],
-    ["Neither value","Không giá trị nào"]
-  ],
-  show: "c44a#doc",
-},
-{
-  kind: "predict",
-  title: ["A second workshop","Xưởng thứ hai"],
-  terms: ["stage","ARG"],
-  answer: [
-    ["The last stage has no local ARG declaration. The global value is available to FROM.","Stage cuối thiếu khai báo ARG riêng. Giá trị toàn cục dùng được ở FROM."],
-    ["Blue reached the first stage only. COPY transfers a file. Neither the stage name nor the base becomes ED.","Blue chỉ vào stage đầu. COPY chuyển tệp. Tên stage và tên nền đều không thành ED."],
-    ["Redeclare the argument inside each independent stage. A stage based on draft inherits arguments declared there.","Hãy khai lại tham số trong mỗi stage độc lập cần dùng. Stage dùng draft làm nền sẽ kế thừa tham số đã khai ở đó."]
-  ],
-  hints: [
-    ["What crossed the stage boundary?","Thứ gì đi qua ranh giới stage?"],
-    ["Where is ED declared again?","ED được khai lại ở đâu?"]
-  ],
-  mistakes: [
-    ["You trust the global declaration. RUN needs local scope.","Bạn tin khai báo toàn cục vì thấy nó ở đầu tệp. Thật ra RUN cần khai báo trong stage."],
-    ["You expect COPY to bring variables. It copies files.","Bạn chờ COPY mang cả biến vì thấy tệp đã sang. Thật ra nó chỉ chép tệp."]
-  ],
-  story: ["A builder sets `ED` before the first FROM. The first stage declares it again and the last stage starts afresh. No build argument is passed.", "Bộ dựng đặt `ED` trước FROM đầu. Stage đầu khai lại, stage cuối bắt đầu từ nền mới. Không có tham số truyền thêm."],
-  ask: ["What is the value after `final=`?","Sau `final=` là giá trị gì?"],
-  options: [
-    ["Empty","Rỗng"],
-    "blue",
-    "draft",
-    "alpine:3.20"
-  ],
-  after: "c44b#scope",
-  show: "ARG ED=blue\nFROM alpine:3.20 AS draft\nARG ED\nRUN echo \"$ED\" > /draft\nFROM alpine:3.20\nCOPY --from=draft /draft /draft\nRUN echo \"final=$ED\"",
-},
-{
-  kind: "order",
-  title: ["The target label","Ghi nền tảng đích"],
-  terms: [],
-  answer: [
-    ["BuildKit supplies the platform values. The stage opts into the target arguments before RUN.","BuildKit cung cấp giá trị nền tảng. Stage khai tham số đích trước RUN."],
-    ["Writing before ARG loses the values. CMD reads the file only at runtime.","Ghi trước ARG sẽ mất giá trị. CMD chỉ đọc tệp lúc chạy."],
-    ["A cross compiler can use the same target values. Proxy arguments such as HTTP_PROXY can be supplied without declaring ARG and are excluded from history by default.","Trình biên dịch chéo dùng được các giá trị này. Có thể truyền HTTP_PROXY mà không khai ARG. Mặc định tham số proxy này được loại khỏi lịch sử ảnh."]
-  ],
-  hints: [
-    ["Which platform runs the tools?","Công cụ chạy trên nền nào?"],
-    ["Which platform goes into the file?","Nền nào được ghi vào tệp?"]
-  ],
-  mistakes: [
-    ["You use BUILDARCH in the file. It describes the builder.","Bạn ghi BUILDARCH vì thấy máy dựng chạy lệnh. Thật ra đó là CPU máy dựng."],
-    ["You omit ARG. The automatic values need stage scope.","Bạn bỏ ARG vì nghe nói biến có sẵn. Thật ra trong stage vẫn phải khai."]
-  ],
-  story: ["A packager needs a file naming the target OS and CPU. The command must run on the builder platform even when the target differs. The file will be read by a release script that checks the destination before it signs the package.", "Người đóng gói cần tệp ghi hệ điều hành và CPU đích. Lệnh ghi phải chạy trên nền tảng máy dựng dù đích khác. Script phát hành sẽ đọc tệp này để đối chiếu nền tảng đích trước khi ký gói."],
-  ask: ["Select the build platform, declare the target arguments, write the file and set a default reader.","Chọn nền tảng dựng, khai tham số đích, ghi tệp rồi đặt lệnh đọc mặc định."],
-  steps: ["FROM --platform=$BUILDPLATFORM alpine:3.20","ARG TARGETOS TARGETARCH","RUN echo \"$TARGETOS/$TARGETARCH\" > /target","CMD [\"cat\",\"/target\"]"],
-},
-{
-  kind: "manual",
-  title: ["One edition, two names","Một kỳ, hai tên hiển thị"],
-  terms: ["ARG","ENV"],
-  answer: [
-    ["RUN reads ISSUE during the build. The command reads DISPLAY at runtime.","RUN đọc ISSUE lúc dựng. Lệnh khởi động đọc DISPLAY lúc chạy."],
-    ["A runtime override cannot rewrite `/issue`. ARG alone cannot supply the default display name.","Ghi đè lúc chạy không viết lại `/issue`. Chỉ dùng ARG thì thiếu tên mặc định lúc chạy."],
-    ["The edition is public. Check docker history for build arguments and image inspect for ENV. You can also pass an exported value with --build-arg ISSUE.","Số kỳ được công khai. Hãy xem tham số dựng trong docker history và ENV trong image inspect. Có thể truyền giá trị đã export bằng --build-arg ISSUE."]
-  ],
-  hints: [
-    ["What must survive in a file?","Thứ gì phải nằm trong tệp?"],
-    ["What must remain adjustable?","Thứ gì cần thay đổi được?"]
-  ],
-  mistakes: [
-    ["You set ISSUE with -e. The file already exists.","Bạn đặt ISSUE bằng -e vì muốn đổi số kỳ. Thật ra tệp đã được ghi trước đó."],
-    ["You declare DISPLAY as ARG. It disappears at runtime.","Bạn khai DISPLAY bằng ARG vì thấy RUN đọc được. Thật ra lúc chạy biến này không còn."]
-  ],
-  story: ["A publisher keeps an edition number fixed but lets each kiosk choose a display name. The starter recipe only has a hardcoded file.", "Nhà xuất bản giữ số kỳ cố định nhưng cho từng quầy chọn tên hiển thị. Dockerfile ban đầu chỉ ghi cứng một tệp."],
-  lab: "c44a",
-  hide: true,
-  steps: [
-    ["Use `ARG ISSUE=1` to write `/issue` and set `ENV DISPLAY=desk`.","Dùng `ARG ISSUE=1` để ghi `/issue` và đặt `ENV DISPLAY=desk`."],
-    ["Build `dkp-c44a:ok` from `ctx` with label `dkp.lab=c44a` and `--build-arg ISSUE=8`.","Dựng `dkp-c44a:ok` từ `ctx` với nhãn `dkp.lab=c44a` và `--build-arg ISSUE=8`."],
-    ["Run once by default and again with `-e DISPLAY=hall`.","Chạy mặc định rồi chạy lại với `-e DISPLAY=hall`."]
-  ],
-},
-{
-  kind: "manual",
-  title: ["A private approval","Phiếu duyệt riêng"],
-  terms: ["secret mount"],
-  answer: [
-    ["The mount supplies the file for a single RUN. Only the result is written into the layer.","Điểm gắn cấp tệp cho đúng một RUN. Chỉ kết quả được ghi vào tầng."],
-    ["COPY cannot reach this file. ARG could expose the value in history.","COPY không với tới tệp này. ARG có thể làm lộ giá trị trong lịch sử."],
-    ["Never print a real credential even when using a secret mount.","Ngay cả khi dùng secret mount, đừng in thông tin đăng nhập thật."]
-  ],
-  hints: [
-    ["Where does the file appear?","Tệp hiện ở đâu?"],
-    ["Which option links the two IDs?","Tuỳ chọn nào nối hai ID?"]
-  ],
-  mistakes: [
-    ["You copy the file. It lies outside ctx.","Bạn chép tệp vì thấy nó cạnh thư mục dựng. Thật ra nó nằm ngoài ctx."],
-    ["You echo the value. Logs can expose it.","Bạn in giá trị vì muốn kiểm nhanh. Thật ra log có thể làm lộ nó."]
-  ],
-  story: ["A team wants a build to require a private approval. The exercise uses a dummy file outside the context. The image may contain only the result of the check.", "Nhóm cần phiếu duyệt riêng khi dựng. Bài này dùng tệp giả bên ngoài ngữ cảnh. Ảnh chỉ được chứa kết quả kiểm tra."],
-  lab: "c44b",
-  hide: true,
-  steps: [
-    ["Read `approval` and `ctx/Dockerfile`.","Đọc `approval` và `ctx/Dockerfile`."],
-    ["Use a required secret mount with id `permit` to test `/run/secrets/permit` and write `approved` to `/status`.","Dùng secret mount bắt buộc với id `permit` để kiểm `/run/secrets/permit` rồi ghi `approved` vào `/status`."],
-    ["Build `dkp-c44b:ok` with label `dkp.lab=c44b` and `--secret id=permit,src=approval`.","Dựng `dkp-c44b:ok` với nhãn `dkp.lab=c44b` và `--secret id=permit,src=approval`."]
-  ],
-},
-{
-  kind: "incident",
-  title: ["The missing region","Vùng triển khai bị bỏ trống"],
-  terms: ["ARG"],
-  answer: [
-    ["The names differ. A standalone `RUN test -n \"$REGION\"` fails on an empty string.","Hai tên khác nhau. `RUN test -n \"$REGION\"` đứng riêng sẽ hỏng khi chuỗi rỗng."],
-    ["ENV would hide an omission and override ARG. Runtime is too late. A fresh build keeps the typo.","ENV che lỗi bỏ sót và thắng ARG. Lúc chạy đã quá muộn. Dựng mới vẫn giữ lỗi gõ."],
-    ["Validate required public inputs before expensive steps.","Hãy kiểm đầu vào công khai bắt buộc trước bước tốn thời gian."]
-  ],
-  hints: [
-    ["Compare the letters.","So từng chữ cái."],
-    ["What does -n test?","Cờ -n kiểm gì?"]
-  ],
-  mistakes: [
-    ["You trust a warning. BuildKit can ignore an unused argument.","Bạn chờ cảnh báo vì nghĩ bộ dựng biết lỗi gõ. Thật ra BuildKit có thể bỏ qua tham số lạ."],
-    ["You set a fallback. Missing input now passes.","Bạn đặt mặc định vì muốn tránh lỗi. Thật ra thiếu đầu vào vẫn qua."]
-  ],
-  story: ["A release must reject an empty region. The script passes `--build-arg REGOIN=east` and the recipe declares `ARG REGION` without a default. The build succeeds but the label that should identify the destination is blank. The team must stop the next incomplete image before publication.", "Bản phát hành phải từ chối vùng rỗng. Script truyền `--build-arg REGOIN=east` còn Dockerfile khai `ARG REGION` không có mặc định. Lượt dựng thành công nhưng nhãn ghi vùng đích lại rỗng. Nhóm cần ngăn ảnh thiếu thông tin ngay trước khi phát hành."],
-  ask: ["What fixes the typo and prevents silent omissions?","Cách nào sửa lỗi gõ và chặn lần bỏ sót sau?"],
-  options: [
-    ["Correct the name and test `-n \"$REGION\"`","Sửa tên rồi kiểm `-n \"$REGION\"`"],
-    ["Set `ENV REGION=east` before the test","Đặt `ENV REGION=east` trước phép kiểm"],
-    ["Pass `-e REGION=east` to the container","Truyền `-e REGION=east` cho container"],
-    ["Add `--no-cache` to the same command","Thêm `--no-cache` vào lệnh cũ"]
-  ],
-  show: "ARG REGION",
-},
-{
-  kind: "interview",
-  title: ["The vanished compiler","Trình biên dịch biến mất"],
-  terms: [],
-  answer: [
-    ["I saw this on a small service where TypeScript was a development dependency. I read the install log and found that we had set NODE_ENV to production before npm ci. That made npm omit development packages by default. I moved that setting to the final stage and installed the full tree in the build stage. I ran the compiler and tested the final image with the production packages alone. The extra install costs time when the lockfile changes, so I keep its inputs separate from the source.","Em gặp lỗi này ở dịch vụ dùng TypeScript làm thư viện phát triển. Em đọc log cài đặt và thấy nhóm đặt NODE_ENV thành production trước npm ci. Mặc định npm bỏ qua gói phát triển khi đó. Em dời biến sang stage cuối và cài đủ thư viện trong stage dựng. Em chạy trình biên dịch rồi thử ảnh cuối với riêng gói cần lúc chạy. Điểm trừ là phải cài thêm một lượt khi tệp khoá đổi nên em tách đầu vào cài đặt khỏi mã nguồn."]
-  ],
-  hints: [
-    ["Which command reads NODE_ENV?","Lệnh nào đọc NODE_ENV?"],
-    ["Which stage needs the compiler?","Stage nào cần trình biên dịch?"]
-  ],
-  mistakes: [
-    ["You install globally. The version can drift.","Bạn cài toàn cục vì muốn có tsc ngay. Thật ra phiên bản có thể lệch."],
-    ["You set production earlier. It hides the tools.","Bạn đặt production sớm vì muốn ảnh nhỏ. Thật ra công cụ bị bỏ qua."]
-  ],
-  ask: ["A Node build loses its compiler after you set NODE_ENV. What do you check?","Lượt dựng Node mất trình biên dịch sau khi đặt NODE_ENV. Bạn kiểm gì?"],
-  rubric: [
-    ["Checks install order","Kiểm thứ tự cài"],
-    ["Finds the development dependency","Tìm gói phát triển"],
-    ["Tests final image","Thử ảnh cuối"],
-    ["Explains the cost","Nêu chi phí"]
-  ],
-  follow: ["Would moving ENV after compilation remove installed tools?","Dời ENV sau biên dịch có gỡ công cụ đã cài không?"],
-  followAnswer: ["No. Use a clean stage with a production install.","Không. Hãy dùng stage sạch với lượt cài dành cho production."],
-},
+{ kind:'read', title:['One value stayed behind','Có một giá trị ở lại phía sau'], terms:['ARG','ENV'],
+  story:['Hạnh built the image `dkp-c44a:cover` with `--build-arg VERSION=2.0`. Now she starts it twice and looks for the two values in the environment of the container.',
+    'Hạnh dựng ảnh `dkp-c44a:cover` kèm `--build-arg VERSION=2.0`. Giờ bạn ấy chạy ảnh hai lần và tìm hai giá trị đó trong môi trường của container.'],
+  show:'c44a#doc',
+  ask:['Why does the last command not show VERSION?','Vì sao lệnh cuối không hiện VERSION?'],
+  options:[['ARG only exists during the build, it does not reach the container','ARG chỉ sống trong lúc dựng, không theo vào container'],
+    ['The first run used up the value 9.9','Lần chạy đầu đã dùng hết giá trị 9.9'],
+    ['`--build-arg` works only for names that also have an ENV line','`--build-arg` chỉ có tác dụng với tên nào có cả dòng ENV'],
+    ['`grep` hides values that contain a dot','`grep` bỏ qua giá trị có dấu chấm']],
+  answer:[['ARG is a variable for the recipe. When the build is over it is gone, and the container only gets what ENV wrote down. That is why the plain run knows COLOR and nothing about VERSION.',
+      'ARG là biến dành cho công thức. Dựng xong là nó hết, container chỉ nhận những gì ENV đã ghi lại. Vì vậy chạy trơn thì có COLOR mà không có VERSION.'],
+    ['In the first run VERSION appears because `-e` creates it, not because of ARG. Nothing is used up: every container starts from the settings of the image. The build did receive 2.0, but no line of this Dockerfile uses it.',
+      'Ở lần chạy đầu, VERSION hiện ra là do `-e` tạo ra nó, không liên quan tới ARG. Cũng chẳng có gì bị dùng hết: container nào cũng bắt đầu từ cấu hình của ảnh. Lúc dựng, giá trị 2.0 có tới nơi, chỉ là không dòng nào trong Dockerfile dùng nó.'],
+    ['Do you need the version while the program runs? Then write `ENV APP_VERSION=$VERSION` below ARG. Teams do this so that a page or a log can say which build is running.',
+      'Cần biết phiên bản cả lúc chương trình chạy? Hãy viết thêm `ENV APP_VERSION=$VERSION` dưới dòng ARG. Các nhóm hay làm vậy để trang web hoặc log nói được bản nào đang chạy.']],
+  hints:[['Which of the two lines in the Dockerfile sets something for later?','Trong hai dòng của Dockerfile, dòng nào đặt giá trị cho về sau?'],
+    ['Where did the value 9.9 come from?','Giá trị 9.9 từ đâu ra?']],
+  mistakes:[['You set VERSION with `-e` and expect files from the build to change. They were written long before.',
+      'Bạn đặt VERSION bằng `-e` rồi chờ tệp trong ảnh đổi theo vì tên giống nhau. Thật ra tệp đã được ghi từ lúc dựng.'],
+    ['You use ARG for a setting of the running program. It then finds an empty value.',
+      'Bạn khai cấu hình lúc chạy bằng ARG vì RUN đọc được nó. Thật ra tới lúc chạy thì chương trình chỉ thấy giá trị rỗng.']] },
+{ kind:'predict', title:['Blue in the first stage','Màu xanh ở stage đầu'], terms:['ARG','stage'],
+  story:['A printing shop builds in two stages. COLOR stands above the first FROM, and the first stage declares it again. The build gets no `--build-arg`.',
+    'Một xưởng in dựng ảnh qua hai stage. COLOR nằm trên dòng FROM đầu tiên, và stage đầu có khai lại nó. Lượt dựng không kèm `--build-arg` nào.'],
+  show:'ARG COLOR=blue\nFROM alpine:3.20 AS draft\nARG COLOR\nRUN echo "draft=$COLOR" | tee /draft.txt\nFROM alpine:3.20\nCOPY --from=draft /draft.txt /draft.txt\nRUN echo "final=$COLOR"',
+  ask:['What do the two RUN lines print?','Hai dòng RUN in ra gì?'],
+  options:['draft=blue\nfinal=','draft=blue\nfinal=blue','draft=\nfinal=blue','draft=\nfinal='],
+  after:'c44a#doan',
+  answer:[['An ARG above the first FROM is only known to the FROM lines. A stage that wants the value has to say `ARG COLOR` itself. The first stage does, so it prints blue. The second one does not, so nothing follows after the equals sign.',
+      'ARG đặt trên FROM đầu tiên thì chỉ các dòng FROM biết tới. Stage nào muốn dùng giá trị đó phải tự viết `ARG COLOR`. Stage đầu có viết nên in ra blue. Stage sau không viết nên sau dấu bằng chẳng có gì.'],
+    ['The two answers with an empty first line overlook the repeated ARG. The answer with blue twice expects that COPY brings the variable along, but COPY only moves files. No error appears either: an unknown variable is simply empty.',
+      'Hai đáp án có dòng đầu trống là đã bỏ qua dòng ARG khai lại. Đáp án blue cả hai dòng thì mong COPY mang biến theo, mà COPY chỉ chuyển tệp. Cũng không có lỗi nào hiện ra: biến lạ thì chỉ đơn giản là rỗng.'],
+    ['This explains many empty version numbers in finished images. When a value vanishes between two stages, look for the missing ARG below the second FROM.',
+      'Nhiều ảnh phát hành ra có số phiên bản trống cũng vì chuyện này. Giá trị biến mất giữa hai stage thì hãy tìm xem dưới dòng FROM thứ hai có thiếu ARG không.']],
+  hints:[['Count how often the line ARG COLOR appears, and where.','Đếm xem ARG COLOR xuất hiện mấy lần và nằm ở đâu.'],
+    ['Each FROM begins a new, empty room for variables.','Mỗi dòng FROM mở ra một chỗ mới, chưa có biến nào.']],
+  mistakes:[['You move all ARG lines to the top to have them in one place. The RUN lines then see nothing.',
+      'Bạn dời hết ARG lên đầu tệp vì muốn gom một chỗ. Thật ra khi đó các dòng RUN không thấy giá trị nào nữa.'],
+    ['You wait for a warning. An empty variable is allowed.',
+      'Bạn chờ Docker báo lỗi vì biến chưa được khai. Thật ra biến rỗng là hợp lệ nên lượt dựng vẫn xanh.']] },
+{ kind:'order', title:['Choose the base from outside','Chọn ảnh nền từ bên ngoài'], terms:['ARG'],
+  story:['A team wants to try new Alpine versions without editing the Dockerfile. The number should come from `--build-arg ALPINE=…`, with 3.20 as the default. A second value, VERSION, goes into the file `/version.txt`.',
+    'Một nhóm muốn thử các bản Alpine mới mà không phải sửa Dockerfile. Số phiên bản sẽ đưa vào bằng `--build-arg ALPINE=…`, mặc định là 3.20. Còn một giá trị nữa là VERSION thì được ghi vào tệp `/version.txt`.'],
+  ask:['Put the five lines in the order in which the build works.','Xếp năm dòng theo thứ tự để dựng được.'],
+  steps:['ARG ALPINE=3.20','FROM alpine:${ALPINE}','ARG VERSION','RUN echo "version $VERSION" > /version.txt','CMD ["cat", "/version.txt"]'],
+  after:'c44a#xep',
+  answer:[['ARG is the only instruction that may stand above FROM, and it has to stand there if FROM uses it. VERSION is needed inside the stage, so its ARG comes below FROM and above RUN. The output comes from a build with `--build-arg VERSION=1.4`.',
+      'ARG là chỉ thị duy nhất được đứng trên FROM, và nếu FROM dùng tới nó thì bắt buộc phải đứng đó. VERSION được dùng bên trong stage nên ARG của nó nằm dưới FROM và trên RUN. Kết quả ở trên là của lượt dựng kèm `--build-arg VERSION=1.4`.'],
+    ['With `ARG VERSION` above FROM the build still succeeds, and the file says `version` with nothing behind it. That is worse than an error, because nobody notices.',
+      'Nếu để `ARG VERSION` trên FROM thì vẫn dựng xong, nhưng trong tệp chỉ có chữ `version` rồi hết. Như vậy còn tệ hơn báo lỗi, vì chẳng ai để ý.'],
+    ['CI jobs use this to test one Dockerfile against several base versions. The default keeps the plain `docker build .` working for everybody.',
+      'Các job CI dùng cách này để thử một Dockerfile với nhiều bản ảnh nền. Có giá trị mặc định thì ai gõ `docker build .` cũng vẫn dựng được.']],
+  hints:[['Which line needs the value of ALPINE?','Dòng nào cần giá trị của ALPINE?'],
+    ['A value must be declared in the stage before a step can read it.','Giá trị phải được khai trong stage rồi bước sau mới đọc được.']],
+  mistakes:[['You put both ARG lines at the top. FROM is happy, RUN gets nothing.',
+      'Bạn đặt cả hai dòng ARG lên đầu vì chúng cùng loại. Thật ra FROM thì ổn, còn RUN không nhận được gì.'],
+    ['You drop the default 3.20. A build without the option then has no base image.',
+      'Bạn bỏ giá trị mặc định 3.20 vì đằng nào cũng truyền từ ngoài. Thật ra ai quên truyền thì lượt dựng không có ảnh nền.']] },
+{ kind:'manual', lab:'c44a', title:['Fixed issue, changing desk','Số kỳ cố định, quầy thì đổi'], terms:[],
+  story:['A publisher prints the issue number into the image, and it must never change afterwards. The name of the desk is different: each shop sets it when it starts the container. At the moment the number is fixed in the text and the desk is empty.',
+    'Nhà xuất bản ghi số kỳ vào ảnh, và sau đó số này không được đổi nữa. Tên quầy thì khác: mỗi cửa hàng tự đặt lúc chạy container. Hiện giờ số kỳ đang viết chết trong tệp, còn tên quầy thì trống.'],
+  steps:[['Read `press/Dockerfile`.','Đọc `press/Dockerfile`.'],
+    ['Let the build decide the issue through ISSUE, with 1 as the default, and write it to `/issue.txt`.','Để lượt dựng quyết định số kỳ qua ISSUE, mặc định là 1, rồi ghi vào `/issue.txt`.'],
+    ['Give the running container a DESK with the default `front`. Keep the CMD line.','Đặt cho container lúc chạy biến DESK, mặc định `front`. Giữ nguyên dòng CMD.'],
+    ['Build `dkp-c44a:ok` from `press` with ISSUE 8 and the label `dkp.lab=c44a`, then run it with and without `-e DESK=hall`.','Dựng `dkp-c44a:ok` từ `press` với ISSUE bằng 8 và nhãn `dkp.lab=c44a`, rồi chạy thử khi có và khi không có `-e DESK=hall`.']],
+  answer:[['ARG feeds the RUN line, and the number is then a piece of text in a file. ENV writes the desk into the settings of the image, where `-e` may replace it for each container. The rule is short: decided at the build is ARG, decided at the start is ENV.',
+      'ARG cung cấp giá trị cho dòng RUN, từ đó số kỳ chỉ là chữ nằm trong một tệp. ENV ghi tên quầy vào cấu hình của ảnh, và mỗi container có thể thay bằng `-e`. Quy tắc rất ngắn: chốt lúc dựng thì ARG, chốt lúc chạy thì ENV.'],
+    ['The script also starts the image with `-e ISSUE=99`, and the issue stays 8. If you had used ENV for it, every shop could change it by accident. ENV also beats ARG when both have the same name, so give them different names.',
+      'Script kiểm còn chạy ảnh với `-e ISSUE=99`, và số kỳ vẫn là 8. Nếu bạn khai nó bằng ENV thì cửa hàng nào lỡ tay cũng đổi được. Thêm một điều: ARG và ENV trùng tên thì ENV thắng, nên hãy đặt tên khác nhau.'],
+    ['At work the same pair is the commit number and the address of the database. The first is burned in by CI, the second differs between test and production.',
+      'Đi làm, cặp này thường là mã commit và địa chỉ cơ sở dữ liệu. Thứ nhất do CI ghi chết vào ảnh, thứ hai thì môi trường thử và môi trường thật mỗi nơi một khác.']],
+  hints:[['Ask for each value: who decides it, the builder or the person who starts the container?','Với mỗi giá trị hãy hỏi: ai quyết định, người dựng ảnh hay người chạy container?'],
+    ['ARG must stand above the line that uses it.','ARG phải nằm trên dòng dùng tới nó.']],
+  mistakes:[['You put ISSUE into ENV as well, to be safe. Then it can be changed from outside again.',
+      'Bạn khai ISSUE bằng cả ENV vì muốn chắc ăn. Thật ra như vậy từ bên ngoài lại sửa được số kỳ.'],
+    ['You forget `--build-arg` and get issue 1. The default hides the mistake.',
+      'Bạn thấy issue 1 mà không hiểu vì đã sửa Dockerfile đúng. Thật ra lệnh dựng thiếu `--build-arg` nên giá trị mặc định được dùng.']] },
+{ kind:'manual', lab:'c44b', title:['The permit must not stay','Mã duyệt không được ở lại'], terms:['secret mount','ARG'],
+  story:['A build may only finish when it sees a permit. The code in `permit.txt` is made up for this exercise. Somebody passed it as a build argument, and the finished image now tells it to everybody who asks. Write the step so that the code is used and leaves no trace.',
+    'Một lượt dựng chỉ được phép xong khi có mã duyệt. Mã trong `permit.txt` là mã giả dành cho bài này. Ai đó đã truyền nó bằng build argument, và giờ ai hỏi thì ảnh cũng nói ra. Hãy viết lại bước đó sao cho mã được dùng mà không để lại dấu vết.'],
+  steps:[['Search for the code in `docker history --no-trunc dkp-c44b:old`.','Tìm mã đó trong `docker history --no-trunc dkp-c44b:old`.'],
+    ['Replace ARG in `gate/Dockerfile` by a secret mount with the id `permit`. It must be required, so that a build without it fails.','Thay ARG trong `gate/Dockerfile` bằng một secret mount có id là `permit`. Nó phải là bắt buộc, để thiếu thì lượt dựng hỏng.'],
+    ['Check in the same RUN that `/run/secrets/permit` has content, and only then write `approved` to `/status.txt`.','Ngay trong RUN đó, kiểm `/run/secrets/permit` có nội dung rồi mới ghi `approved` vào `/status.txt`.'],
+    ['Build `dkp-c44b:ok` from `gate` with the label `dkp.lab=c44b` and hand over `permit.txt` with `--secret`.','Dựng `dkp-c44b:ok` từ `gate` với nhãn `dkp.lab=c44b`, đưa `permit.txt` vào bằng `--secret`.']],
+  after:'c44b#truoc',
+  answer:[['`RUN --mount=type=secret,id=permit,required=true` lays the file under `/run/secrets/permit` for this one step. It is never written into a layer. The output above shows what ARG does instead: the history repeats the value in plain text.',
+      '`RUN --mount=type=secret,id=permit,required=true` đặt tệp vào `/run/secrets/permit` chỉ trong đúng bước này. Nó không được ghi vào tầng nào. Kết quả ở trên cho thấy ARG thì ngược lại: lịch sử ảnh chép lại nguyên giá trị.'],
+    ['`COPY permit.txt` and a later `rm` would not help, because the lower layer keeps the file. ENV would be worst, since every container prints it. And without `required=true` a forgotten option gives an empty file place, not a clear error.',
+      'Chép vào bằng `COPY permit.txt` rồi `rm` ở bước sau cũng không cứu được, vì tầng dưới vẫn giữ tệp. Dùng ENV còn tệ nhất, container nào cũng in ra được. Còn nếu thiếu `required=true` thì quên đưa mã vào cũng không có câu báo rõ ràng.'],
+    ['You need this for private npm or Maven packages. If a real token has already been in a build argument, deleting the image is not enough: cancel the token and make a new one.',
+      'Bạn cần cách này khi tải gói npm hay Maven riêng của công ty. Nếu token thật đã từng nằm trong build argument thì xoá ảnh chưa đủ: phải huỷ token đó và tạo cái mới.']],
+  hints:[['The mount is an option of RUN, so it stands directly behind that word.','Mount là tuỳ chọn của RUN nên đứng ngay sau chữ đó.'],
+    ['The build command needs two things for the secret: its id and the file on your computer.','Lệnh dựng cần hai thứ cho secret: id và tệp trên máy bạn.']],
+  mistakes:[['You print the code to see whether it works. Then it stands in the build log.',
+      'Bạn in mã ra để xem có đúng không vì chưa yên tâm. Thật ra lúc đó nó nằm luôn trong log dựng.'],
+    ['You write the content of the file into another file and copy that. The secret is in a layer again.',
+      'Bạn chép nội dung secret sang một tệp khác vì muốn bước sau dùng lại. Thật ra tệp đó nằm trong tầng, mã lại lộ như cũ.']] },
+{ kind:'incident', title:['Deploy to nowhere','Triển khai tới… không đâu cả'], terms:['ARG'],
+  story:['The release script of Bảo has passed the region to the build for months. Yesterday he retyped the command. The build ended without a warning, and in the evening the image says `deploy to: ` and nothing else.',
+    'Nhiều tháng nay script phát hành của Bảo vẫn truyền vùng triển khai vào lúc dựng. Hôm qua bạn ấy gõ lại lệnh. Lượt dựng không cảnh báo gì, tới tối thì ảnh chỉ in `deploy to: ` rồi hết.'],
+  show:'c44b#loi',
+  ask:['Which change repairs it and also catches the next slip?','Thay đổi nào vừa sửa được vừa bắt được lần gõ sai sau?'],
+  options:[['Write REGION correctly and add `RUN test -n "$REGION"`','Gõ đúng REGION và thêm `RUN test -n "$REGION"`'],
+    ['Add `ENV REGION=east` to the Dockerfile','Thêm `ENV REGION=east` vào Dockerfile'],
+    ['Start the container with `-e REGION=east`','Chạy container với `-e REGION=east`'],
+    ['Build again with `--no-cache --pull`','Dựng lại với `--no-cache --pull`']],
+  answer:[['Read the option letter by letter: `REGOIN`. The Dockerfile declares `REGION`, so the value goes nowhere and REGION stays empty. `test -n` fails for an empty text, and with it the build stops at once.',
+      'Đọc từng chữ trong tuỳ chọn: `REGOIN`. Dockerfile khai `REGION`, nên giá trị chẳng đi tới đâu và REGION vẫn rỗng. `test -n` gặp chuỗi rỗng thì trả lỗi, và lượt dựng dừng lại ngay.'],
+    ['A fixed ENV would send every release to the same region and hide the next slip even better. `-e` comes too late, the text was written into `/target.txt` during the build. A build without cache repeats the same typing mistake.',
+      'Đặt cứng ENV thì bản phát hành nào cũng tới cùng một vùng, và lần gõ sai sau còn khó thấy hơn. `-e` thì đã muộn, vì dòng chữ được ghi vào `/target.txt` từ lúc dựng. Dựng không dùng cache thì vẫn lặp lại đúng lỗi gõ đó.'],
+    ['Every value that must not be empty deserves such a line near the top of the stage. It costs nothing and turns a silent mistake into a red build.',
+      'Giá trị nào không được phép trống thì đều đáng có một dòng như vậy ở đầu stage. Nó chẳng tốn gì mà biến một lỗi im lặng thành một lượt dựng đỏ.']],
+  hints:[['Compare the two names in the Dockerfile and in the command.','So cái tên trong Dockerfile với cái tên trong lệnh.'],
+    ['What should the build do when the value is missing?','Khi thiếu giá trị thì lượt dựng nên làm gì?']],
+  mistakes:[['You only correct the typing mistake. The next one will be just as silent.',
+      'Bạn chỉ sửa chữ gõ sai rồi thôi vì lỗi đã hết. Thật ra lần gõ sai kế tiếp cũng sẽ im lặng y như vậy.'],
+    ['You trust the build because it ended with success. Docker accepts names it does not know.',
+      'Bạn tin là ổn vì lượt dựng báo thành công. Thật ra gặp tên lạ trong `--build-arg`, Docker vẫn cho qua.']] },
+{ kind:'interview', title:['The compiler disappeared','Trình biên dịch biến mất'], terms:[],
+  ask:['After somebody added ENV NODE_ENV=production near the top of a Dockerfile, the build says "tsc: not found". What happened, and how do you set the variable correctly?','Có người thêm ENV NODE_ENV=production lên đầu Dockerfile, sau đó lượt dựng báo "tsc: not found". Chuyện gì xảy ra, và phải đặt biến đó thế nào cho đúng?'],
+  answer:[['ENV works from its line downwards, so npm ci already sees production. In that mode npm leaves out the devDependencies, and TypeScript is one of them. I had this in a small booking service. The log of npm showed far fewer packages than before, that gave it away. I moved the variable to the last stage. The first stage now installs everything and compiles, the last one installs only what the server needs and sets NODE_ENV for the running program. The price is a second install, but both steps are cached. Installing tsc globally would hide the problem and could bring another version.',
+    'ENV có hiệu lực từ dòng của nó trở xuống, nên tới npm ci đã là production rồi. Ở chế độ đó npm bỏ qua devDependencies, mà TypeScript nằm trong nhóm này. Em từng gặp ở một dịch vụ đặt lịch nhỏ. Log của npm cài ít gói hơn hẳn mọi khi, nhìn vào là đoán ra. Em dời biến xuống stage cuối. Stage đầu cài đủ rồi biên dịch, stage cuối chỉ cài thứ máy chủ cần và đặt NODE_ENV cho chương trình chạy. Đổi lại phải cài hai lần, nhưng cả hai bước đều có cache. Cài tsc toàn cục thì che được lỗi, mà phiên bản dễ bị lệch.']],
+  rubric:[['Knows that ENV acts on all lines below it','Biết ENV tác động mọi dòng bên dưới'],
+    ['Connects production with missing devDependencies','Nối được production với việc thiếu devDependencies'],
+    ['Sets the variable in the final stage','Đặt biến ở stage cuối'],
+    ['Names a cost','Nêu được cái giá']],
+  follow:['Would it be enough to move the ENV line below npm ci in a single stage?','Chỉ có một stage thì dời dòng ENV xuống dưới npm ci đã đủ chưa?'],
+  followAnswer:['The build works again, but the compiler and all other tools stay in the image. The second stage keeps them out.','Dựng thì được, nhưng trình biên dịch và mọi công cụ khác vẫn nằm lại trong ảnh. Phải có stage thứ hai mới bỏ ra được.'],
+  hints:[['Which lines come after the new ENV?','Những dòng nào nằm sau dòng ENV mới?'],
+    ['What does npm leave out in production?','Ở chế độ production, npm bỏ bớt thứ gì?']],
+  mistakes:[['You blame a broken cache. The same build without cache fails as well.',
+      'Bạn đổ cho cache hỏng vì hôm qua còn dựng được. Thật ra dựng không cache cũng hỏng y như vậy.'],
+    ['You remove NODE_ENV completely. Many libraries then run in their slower development mode.',
+      'Bạn bỏ hẳn NODE_ENV vì bỏ đi là hết lỗi. Thật ra lúc chạy, nhiều thư viện sẽ rơi về chế độ phát triển và chậm hơn.']] },
 ]

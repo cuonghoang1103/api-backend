@@ -11,8 +11,8 @@ sh: /job.sh: Permission denied
 $ echo $?
 126
 ### removed
-$ docker run --rm --name dkp-c13b-tmp alpine:3.20 sh -c 'echo "checking orders"; exit 2'
-checking orders
+$ docker run --rm --name dkp-c13b-tmp alpine:3.20 sh -c 'echo "order 1042 does not match"; exit 2'
+order 1042 does not match
 $ echo $?
 2
 $ docker ps -a --filter name=dkp-c13b-tmp
@@ -21,9 +21,9 @@ $ docker logs dkp-c13b-tmp
 Error response from daemon: No such container: dkp-c13b-tmp
 ### con
 $ docker run -d --name dkp-c13b-bg alpine:3.20 sh -c 'sleep 60 & echo started'
-4579794e4931eadd1368be3948be2ac3b3a2c3341746bcffdb51a58ba03d521a
+a7ffb71686c65386ae056b7eeaa7442002678a4253aafda4c6de7ec86839c782
 $ docker ps -a --filter name=dkp-c13b-bg
 CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS                     PORTS     NAMES
-4579794e4931   alpine:3.20   "sh -c 'sleep 60 & e…"   4 seconds ago   Exited (0) 3 seconds ago             dkp-c13b-bg
+a7ffb71686c6   alpine:3.20   "sh -c 'sleep 60 & e…"   3 seconds ago   Exited (0) 3 seconds ago             dkp-c13b-bg
 $ docker logs dkp-c13b-bg
 started

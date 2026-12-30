@@ -1,0 +1,13 @@
+### doc
+$ docker volume inspect dkp-c72a-photos -f '{{.Driver}} {{.Scope}} {{.Mountpoint}}'
+local local /var/lib/docker/volumes/dkp-c72a-photos/_data
+### doan
+$ docker volume ls -q --filter name=dkp-c72a-queue --filter dangling=true | wc -l
+0
+$ docker volume ls -q --filter name=dkp-c72a-queue --filter dangling=true | wc -l
+1
+### kiem
+$ bash check.sh
+dkp-c72a-invoices local
+dkp-c72a-receipts local
+ĐẠT

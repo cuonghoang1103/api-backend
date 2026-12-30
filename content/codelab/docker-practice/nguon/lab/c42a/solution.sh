@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -eu
-cat > ctx/Dockerfile <<'EOF'
+cat > menu/Dockerfile <<'DOCKER'
 FROM alpine:3.20
-COPY cards.tar /keep/
-ADD cards.tar /open/
-CMD ["find","/keep","/open"]
-EOF
-docker build --progress=plain --label dkp.lab=c42a -t dkp-c42a:ok ctx
-docker run --rm --pull=never --name dkp-c42a-run --label dkp.lab=c42a dkp-c42a:ok
+COPY --chown=1001:1001 data /data
+USER 1001
+CMD ["ls", "-ln", "/data"]
+DOCKER
+docker build --label dkp.lab=c42a -t dkp-c42a:ok menu
+docker history dkp-c42a:ok

@@ -1,183 +1,137 @@
+// 6.5 Quét và chuỗi cung ứng
 export default [
-{
-  kind: "read",
-  title: ["Who owns the package?","Gói thuộc nhóm nào?"],
-  terms: [],
-  answer: [
-    ["The inventory path ties one copy to the service.","Đường dẫn trong danh mục gắn một bản với dịch vụ."],
-    ["The other belongs to the tool. Repeated names do not merge ownership or remove the need to review the app.","Bản kia thuộc công cụ. Tên trùng không gộp quyền quản lý hay bỏ qua việc duyệt ứng dụng."],
-    ["Check package paths in scanner JSON before assigning a fix.","Hãy xem đường dẫn gói trong JSON của máy quét trước khi giao việc sửa."]
-  ],
-  hints: [
-    ["Compare the paths.","So hai đường dẫn."],
-    ["Which tree does the app load?","Ứng dụng nạp cây nào?"]
-  ],
-  mistakes: [
-    ["You group by name alone. Paths differ.","Bạn gom theo tên vì thấy cùng gói. Thật ra đường dẫn khác nhau."],
-    ["You ignore bundled tools. They still need review.","Bạn bỏ qua công cụ đi kèm vì ứng dụng không gọi. Thật ra vẫn cần xem xét chúng."]
-  ],
-  story: ["A reviewer reads a training inventory with two copies of a package. The runtime service loads packages under `/app`, while the bundled CLI lives under `/tools`.", "Người duyệt đọc danh mục thực hành có hai bản của một gói. Dịch vụ nạp gói dưới `/app`, còn công cụ dòng lệnh đi kèm nằm dưới `/tools`."],
-  ask: ["Which copy should the app team trace in its lockfile?","Nhóm ứng dụng cần truy bản nào trong tệp khoá?"],
-  options: [
-    ["The copy under `/app`","Bản dưới `/app`"],
-    ["The copy under `/tools`","Bản dưới `/tools`"],
-    ["Both because their names match","Cả hai vì trùng tên"],
-    ["Neither because the names match","Không bản nào vì trùng tên"]
-  ],
-  show: "c65a#doc",
-},
-{
-  kind: "predict",
-  title: ["The release gate","Chốt phát hành"],
-  terms: ["Trivy"],
-  answer: [
-    ["The severity filter excludes MEDIUM. The fix filter excludes the unfixed HIGH.","Bộ lọc mức độ loại MEDIUM. Bộ lọc bản vá loại HIGH chưa có cách vá."],
-    ["Neither issue meets both conditions, so the exit code remains zero.","Cả hai đều không đủ hai điều kiện nên mã thoát vẫn bằng 0."],
-    ["Keep a separate list of risks without fixes. Compare findings by package and scanner database when Scout, Grype and Trivy disagree.","Hãy giữ danh sách riêng cho rủi ro chưa vá được. Khi Scout, Grype và Trivy báo khác nhau, hãy so từng gói và cơ sở dữ liệu của máy quét."]
-  ],
-  hints: [
-    ["Which levels qualify?","Mức nào được xét?"],
-    ["Which issue has a fix?","Lỗi nào có bản vá?"]
-  ],
-  mistakes: [
-    ["You count all HIGH findings. The filter excludes unfixed ones.","Bạn đếm mọi lỗi HIGH vì thấy mức cao. Thật ra bộ lọc loại lỗi chưa vá được."],
-    ["You assume a pass means safety. Some findings were filtered.","Bạn coi qua là an toàn vì thấy mã 0. Thật ra một số phát hiện đã bị lọc."]
-  ],
-  story: ["A scan finds one HIGH issue without a fix and one MEDIUM issue with a fix. The scanner works normally and there are no other findings.", "Lượt quét thấy một lỗi HIGH chưa có bản vá và một lỗi MEDIUM đã có bản vá. Máy quét chạy bình thường và không có phát hiện khác."],
-  ask: ["What does this gate do?","Chốt này xử lý thế nào?"],
-  options: [
-    ["Passes with no matching findings","Cho qua vì không có phát hiện khớp"],
-    ["Blocks on the HIGH issue","Chặn vì lỗi HIGH"],
-    ["Blocks on the fixed MEDIUM issue","Chặn vì lỗi MEDIUM có bản vá"],
-    ["Blocks on both issues","Chặn vì cả hai lỗi"]
-  ],
-  show: "trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 app:1",
-},
-{
-  kind: "order",
-  title: ["Evidence for deployment","Bằng chứng khi triển khai"],
-  terms: ["digest"],
-  answer: [
-    ["Sign and verify the same immutable reference. Use the expected workflow and issuer.","Hãy ký và xác minh cùng tham chiếu bất biến. Dùng đúng quy trình và nhà phát hành danh tính dự kiến."],
-    ["A tag alone can move. An inventory lists components and provenance describes the build, but neither proves a trusted signature.","Chỉ dùng tag thì nó có thể đổi. Danh mục liệt kê thành phần và xuất xứ mô tả lượt dựng, nhưng cả hai chưa chứng minh chữ ký đáng tin."],
-    ["Set DIGEST from the published index before signing. The workflow and issuer must already be approved.","Hãy đặt DIGEST từ chỉ mục đã công bố trước khi ký. Quy trình và bên cấp danh tính phải được duyệt sẵn."]
-  ],
-  hints: [
-    ["Which reference stays fixed?","Tham chiếu nào cố định?"],
-    ["Who must be trusted?","Cần tin ai?"]
-  ],
-  mistakes: [
-    ["You sign a moving tag. It can point elsewhere.","Bạn ký theo tag di động vì thấy tên quen. Thật ra tag có thể trỏ nơi khác."],
-    ["You skip verification. The deployment trusts anything.","Bạn bỏ xác minh vì thấy đã ký. Thật ra lượt triển khai sẽ tin mọi ảnh."]
-  ],
-  story: ["A release team has a trusted signing workflow and a registry. The deployment must verify the exact image before using it.", "Nhóm phát hành có quy trình ký đáng tin và kho ảnh. Lượt triển khai phải xác minh đúng ảnh trước khi dùng."],
-  ask: ["Assume WORKFLOW and ISSUER are set. Publish with inventory and provenance, inspect the digest and set DIGEST, sign it, then verify the signer.","Giả sử đã đặt WORKFLOW và ISSUER. Phát hành kèm danh mục và xuất xứ, xem digest để đặt DIGEST, ký rồi xác minh người ký."],
-  steps: ["docker buildx build --sbom=true --provenance=mode=max --push -t team/api:1 .","docker buildx imagetools inspect team/api:1","cosign sign team/api@\"$DIGEST\"","cosign verify --certificate-identity \"$WORKFLOW\" --certificate-oidc-issuer \"$ISSUER\" team/api@\"$DIGEST\""],
-},
-{
-  kind: "manual",
-  title: ["An inventory lookup","Tra danh mục thành phần"],
-  terms: ["SBOM"],
-  answer: [
-    ["The second field is the package name. An exact comparison keeps both copies.","Trường hai là tên gói. So chính xác sẽ giữ cả hai bản."],
-    ["A substring search also matches tiny-tools. Selecting a single path loses one record.","Tìm chuỗi con sẽ khớp cả tiny-tools. Chọn một đường dẫn sẽ mất một dòng."],
-    ["Use the real SBOM and check affected versions when a bulletin arrives.","Khi có bản tin, hãy tra SBOM thật và kiểm phiên bản bị ảnh hưởng."]
-  ],
-  hints: [
-    ["Which field is the name?","Trường nào là tên?"],
-    ["Which other package contains the same letters?","Gói nào khác chứa cùng chuỗi chữ?"]
-  ],
-  mistakes: [
-    ["You grep a substring. It includes tiny-tools.","Bạn tìm chuỗi con vì muốn nhanh. Thật ra kết quả gồm cả tiny-tools."],
-    ["You filter only app files. A bundled copy is lost.","Bạn chỉ lọc tệp ứng dụng vì nghĩ đã đủ. Thật ra bỏ sót bản đi kèm."]
-  ],
-  story: ["An operations team needs to locate a package across two releases. The training file is a simplified SBOM with one line per component.", "Nhóm vận hành cần tìm một gói trong hai bản phát hành. Tệp thực hành là SBOM rút gọn, mỗi dòng một thành phần, do nhóm tự lập."],
-  lab: "c65a",
-  hide: true,
-  steps: [
-    ["Read `ctx/list`. Each line has release, package, version and path.","Đọc `ctx/list`. Mỗi dòng ghi bản giao, gói, phiên bản và đường dẫn."],
-    ["Set CMD to print only records whose package is exactly `tiny`. Keep both paths and the original order.","Đặt CMD để chỉ in dòng có tên gói đúng bằng `tiny`. Giữ cả hai đường dẫn và thứ tự gốc."],
-    ["Build `dkp-c65a:ok` with label `dkp.lab=c65a` from `ctx`.","Dựng `dkp-c65a:ok` từ `ctx` với nhãn `dkp.lab=c65a`."],
-    ["Run the default command and compare the result.","Chạy lệnh mặc định rồi đối chiếu kết quả."]
-  ],
-},
-{
-  kind: "manual",
-  title: ["The gate logic","Điều kiện chặn bản giao"],
-  terms: [],
-  answer: [
-    ["The gate needs both a severe level and a patch. It stops on the first match.","Cổng chặn cần cả mức nghiêm trọng lẫn bản vá. Nó dừng khi thấy dòng đầu khớp."],
-    ["Checking severity alone blocks unfixed cases. Checking patches alone blocks minor cases.","Chỉ kiểm mức độ sẽ chặn cả lỗi chưa có bản vá. Chỉ kiểm bản vá sẽ chặn lỗi nhẹ."],
-    ["Track unfixed risks separately and distinguish scanner failures from findings.","Hãy theo dõi riêng rủi ro chưa vá và phân biệt lỗi máy quét với phát hiện."]
-  ],
-  hints: [
-    ["Which two tests must both pass?","Hai điều kiện nào phải cùng đúng?"],
-    ["What if the match is on the second line?","Nếu dòng thứ hai mới khớp thì sao?"]
-  ],
-  mistakes: [
-    ["You test the first record only. Later matches matter.","Bạn chỉ kiểm dòng đầu vì muốn nhanh. Thật ra dòng sau vẫn có thể khớp."],
-    ["You treat every patch as urgent. Severity matters too.","Bạn coi mọi bản vá là khẩn cấp vì muốn chặt. Thật ra còn phải xét mức độ."]
-  ],
-  story: ["A team rehearses its gate using invented policy inputs. Each record contains severity and `fixed` or `open`. The exercise uses no scanner.", "Nhóm tập thử cổng chặn bằng dữ liệu tự đặt. Mỗi dòng có mức độ và chữ `fixed` hoặc `open`. Bài này không cần máy quét."],
-  lab: "c65b",
-  hide: true,
-  steps: [
-    ["Read `ctx/gate`. Treat `fixed` as having a patch available.","Đọc `ctx/gate`. Quy ước `fixed` là đã có bản vá."],
-    ["Make the script return 1 for any HIGH or CRITICAL record with a patch. Return 0 otherwise. Read records from stdin.","Sửa script để trả 1 nếu có dòng HIGH hoặc CRITICAL đã có bản vá. Còn lại trả 0. Đọc dữ liệu từ stdin."],
-    ["Build `dkp-c65b:ok` with label `dkp.lab=c65b` from `ctx`.","Dựng `dkp-c65b:ok` từ `ctx` với nhãn `dkp.lab=c65b`."],
-    ["Run the default command and compare the result.","Chạy lệnh mặc định rồi đối chiếu kết quả."]
-  ],
-},
-{
-  kind: "incident",
-  title: ["An old exception","Ngoại lệ cũ"],
-  terms: ["Trivy"],
-  answer: [
-    ["Trivy can read the local ignore file without an explicit flag.","Trivy có thể tự đọc tệp bỏ qua tại chỗ mà không cần cờ riêng."],
-    ["The image and database are identical. CPU and build cache do not explain this directory-specific difference.","Ảnh và cơ sở dữ liệu giống hệt nhau. CPU và cache dựng không giải thích được khác biệt theo thư mục."],
-    ["Review exceptions with a reason and expiry date.","Hãy duyệt ngoại lệ kèm lý do và ngày hết hạn."]
-  ],
-  hints: [
-    ["What differs by directory?","Thứ gì đổi theo thư mục?"],
-    ["Which entry names the missing finding?","Mục nào gọi tên phát hiện bị thiếu?"]
-  ],
-  mistakes: [
-    ["You trust the clean scan. The file may hide a finding.","Bạn tin lượt quét sạch vì thấy không còn cảnh báo. Thật ra tệp có thể che phát hiện."],
-    ["You rebuild immediately. The exception still applies.","Bạn dựng lại ngay vì nghĩ ảnh lỗi. Thật ra ngoại lệ vẫn áp dụng."]
-  ],
-  story: ["Two engineers scan the same image with the same Trivy database and flags. Only the repository root has an old `.trivyignore` entry for the finding that disappears there. The scan from a clean folder still reports the issue. The release reviewer wants to understand the difference before changing any packages.", "Hai kỹ sư quét cùng ảnh với cùng cơ sở dữ liệu Trivy và cùng cờ. Chỉ thư mục gốc kho mã có mục `.trivyignore` cũ ứng với phát hiện biến mất tại đó. Lượt quét từ thư mục sạch vẫn báo lỗi. Người duyệt cần hiểu sự khác biệt trước khi thay đổi gói nào trong ảnh."],
-  ask: ["What should they check first?","Họ nên kiểm gì trước?"],
-  options: [
-    ["The automatic ignore file","Tệp bỏ qua được đọc tự động"],
-    ["The base digest again","Digest nền lần nữa"],
-    ["The CPU architecture","Kiến trúc CPU"],
-    ["The build cache size","Dung lượng cache dựng"]
-  ],
-  show: "trivy image --scanners vuln app:1",
-},
-{
-  kind: "interview",
-  title: ["A new advisory","Bản tin lỗ hổng mới"],
-  terms: [],
-  answer: [
-    ["I looked up the affected versions in inventories for the images actually running. For one service I found the library inside a bundled tool and checked whether the application ever called it. I compared the paths with our lockfile and assigned the base update to the platform team. I kept one scanner for the release gate because databases can disagree. The cost was time spent checking reachability. I recorded a review date and scheduled a new scan after updating the base.","Em tra phiên bản bị ảnh hưởng trong danh mục của ảnh đang chạy thật. Ở một dịch vụ, em thấy thư viện nằm trong công cụ đi kèm rồi kiểm ứng dụng có gọi tới không. Em so đường dẫn với tệp khoá và giao nhóm nền tảng cập nhật ảnh nền. Em dùng một máy quét cho cổng chặn vì các cơ sở dữ liệu có thể khác nhau. Điểm trừ là tốn thời gian kiểm đường gọi. Em ghi ngày xem lại và hẹn quét sau khi cập nhật nền."]
-  ],
-  hints: [
-    ["Which images are live?","Ảnh nào đang chạy?"],
-    ["Which process uses the library?","Tiến trình nào dùng thư viện?"]
-  ],
-  mistakes: [
-    ["You count findings alone. Exposure varies.","Bạn chỉ đếm phát hiện vì muốn xếp nhanh. Thật ra mức ảnh hưởng khác nhau."],
-    ["You scan only new builds. Older releases may still run.","Bạn chỉ quét bản mới vì thấy vừa phát hành. Thật ra bản cũ có thể vẫn chạy."]
-  ],
-  ask: ["A new advisory names a library. How do you decide what to fix first?","Bản tin mới gọi tên một thư viện. Bạn quyết định sửa gì trước thế nào?"],
-  rubric: [
-    ["Checks live versions","Kiểm phiên bản đang chạy"],
-    ["Traces ownership","Tìm nhóm phụ trách"],
-    ["Checks reachability","Kiểm đường gọi"],
-    ["Records follow-up","Ghi việc theo dõi"]
-  ],
-  follow: ["How do you control a remote file used by a build?","Bạn kiểm soát tệp tải từ xa lúc dựng thế nào?"],
-  followAnswer: ["Pin the checksum and reject different bytes. Use an update bot to propose new base digests for review.","Ghim mã kiểm tổng và từ chối dữ liệu khác. Với nền, hãy dùng bot đề xuất digest mới để nhóm duyệt."],
-},
+{ kind:'read', title:['What lies in the image?','Trong ảnh có những gì?'], terms:['image'],
+  story:['A warning goes round: the package `libssl3` has a serious hole, and version 3.3.8-r0 closes it. An goes through the images of the team one after the other. For `alpine:3.20` he asks the package manager.',
+    'Có cảnh báo đang lan ra: gói `libssl3` có lỗ hổng nặng, phiên bản 3.3.8-r0 đã vá. An lần lượt xem các ảnh của nhóm. Với `alpine:3.20`, bạn ấy hỏi trình quản lý gói.'],
+  show:'c65a#doc',
+  ask:['What does the list say about this image? The number of the warning is made up for this exercise.','Danh sách nói gì về ảnh này? Số phiên bản trong cảnh báo là tự đặt cho bài tập.'],
+  options:[['It has an older version and is affected','Ảnh có bản cũ hơn nên bị ảnh hưởng'],
+    ['It has the repaired version already','Ảnh đã có sẵn bản đã vá'],
+    ['The package is not installed in it','Ảnh không cài gói này'],
+    ['The list gives no versions','Danh sách không ghi phiên bản']],
+  answer:[['The line is `libssl3-3.3.7-r0`: name, version, and the number of the Alpine build. 3.3.7 comes before 3.3.8, so the hole is open in this image.',
+      'Dòng cần tìm là `libssl3-3.3.7-r0`: tên, phiên bản, rồi số lần đóng gói của Alpine. 3.3.7 đứng trước 3.3.8, vậy ảnh này còn lỗ hổng.'],
+    ['`libcrypto3` with the same version belongs to the same project, and it should be updated together with it. The list contains only what came through `apk`. A program that somebody has copied into the image by hand does not appear here.',
+      '`libcrypto3` cùng phiên bản là gói cùng một dự án, nên cập nhật cả hai một lượt. Danh sách này chỉ có những gì cài qua `apk`. Chương trình ai đó chép tay vào ảnh thì không hiện ở đây.'],
+    ['Scanners such as Trivy read exactly such lists and compare them with a database of holes. If you can do it by hand once, you understand their reports, and also what they cannot see.',
+      'Các máy quét như Trivy cũng đọc đúng những danh sách này rồi so với cơ sở dữ liệu lỗ hổng. Tự tay làm một lần thì bạn sẽ hiểu báo cáo của chúng, và cả những gì chúng không thấy được.']],
+  hints:[['Look for the name first, then for the number behind it.','Tìm tên trước, rồi xem con số đứng sau.'],
+    ['Compare the version numbers from left to right.','So số phiên bản từ trái sang phải.']],
+  mistakes:[['You read `r0` as "no risk". It only counts how often Alpine has packed this version.',
+      'Bạn đọc `r0` thành không có rủi ro vì chữ r. Thật ra nó chỉ đếm số lần Alpine đóng gói lại phiên bản đó.'],
+    ['You stop searching after the base image. The packages of the application have their own lists.',
+      'Bạn chỉ kiểm ảnh nền rồi thôi vì thấy danh sách đã đủ dài. Thật ra thư viện của ứng dụng có danh sách riêng.']] },
+{ kind:'predict', title:['Red or green?','Xanh hay đỏ?'], terms:['Trivy'],
+  story:['CI scans the image `app:1` with Trivy, a program that looks for known holes. The scan finds two things: a hole with severity HIGH, for which there is no repaired version yet, and one with severity MEDIUM, for which there is.',
+    'CI quét ảnh `app:1` bằng Trivy, một chương trình dò lỗ hổng đã biết. Lượt quét thấy hai thứ: một lỗ hổng mức HIGH chưa có bản vá, và một lỗ hổng mức MEDIUM đã có bản vá.'],
+  show:'trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 app:1',
+  ask:['How does this step end?','Bước này kết thúc thế nào?'],
+  options:[['Green, both findings are filtered out','Xanh, cả hai phát hiện đều bị lọc bỏ'],
+    ['Red, because HIGH is above the limit','Đỏ, vì HIGH vượt mức cho phép'],
+    ['Red, because MEDIUM can be repaired','Đỏ, vì lỗi MEDIUM đã có bản vá'],
+    ['Red, because of both findings','Đỏ, vì cả hai phát hiện']],
+  answer:[['A finding counts only if it is HIGH or CRITICAL and a repair exists. The first one has no repair, the second one is only MEDIUM. Nothing is left, so the exit code is 0.',
+      'Một phát hiện chỉ được tính khi nó là HIGH hoặc CRITICAL và đã có bản vá. Cái đầu chưa có bản vá, cái sau chỉ ở mức MEDIUM. Không còn gì nên mã thoát là 0.'],
+    ['`--exit-code 1` does not mean "always fail". It says which number Trivy returns if something is left after filtering. Without this option it returns 0 even with a hundred findings, and CI stays green.',
+      '`--exit-code 1` không có nghĩa là lúc nào cũng hỏng. Nó quy định Trivy trả số nào nếu lọc xong vẫn còn phát hiện. Thiếu tuỳ chọn này thì có cả trăm phát hiện Trivy vẫn trả 0, và CI vẫn xanh.'],
+    ['Green is not the same as "no holes". Keep the HIGH finding on a list and look again next week. The gate stops only what somebody can repair today, otherwise people learn to ignore it.',
+      'Xanh không có nghĩa là không có lỗ hổng. Hãy ghi phát hiện HIGH kia vào danh sách theo dõi, tuần sau xem lại. Cổng chỉ chặn thứ hôm nay sửa được, nếu không mọi người sẽ quen bỏ qua nó.']],
+  hints:[['Test each finding against both conditions.','Xét từng phát hiện với cả hai điều kiện.'],
+    ['What does unfixed mean?','unfixed nghĩa là gì?']],
+  mistakes:[['You think `--ignore-unfixed` hides what your team has not repaired. It means that the maker has no repair yet.',
+      'Bạn hiểu `--ignore-unfixed` là bỏ qua thứ nhóm mình chưa sửa vì dịch từng chữ. Thật ra nó nói về lỗi mà bên làm ra gói chưa có bản vá.'],
+    ['You add MEDIUM and LOW to be on the safe side. A hundred findings a day are read by nobody.',
+      'Bạn thêm cả MEDIUM và LOW vì muốn chắc ăn. Thật ra mỗi ngày trăm phát hiện thì chẳng ai đọc.']] },
+{ kind:'order', title:['Signed is what will run','Ký đúng thứ sẽ chạy'], terms:['digest','SBOM','registry'],
+  story:['Before a release the server wants proof that the image comes from the team. Hạ uses cosign, a tool that signs images in the registry. The image gets a list of its parts, an SBOM, during the build. The digest is read after the push and stored in the variable DIGEST.',
+    'Trước khi phát hành, máy chủ đòi bằng chứng ảnh đúng là của nhóm. Hạ dùng cosign, một công cụ ký ảnh trên kho. Ngay lúc dựng, ảnh được kèm danh sách thành phần, gọi là SBOM. Đẩy lên xong thì đọc digest và cất vào biến DIGEST.'],
+  ask:['Put the steps from the build to the start in order.','Xếp các bước từ lúc dựng tới lúc chạy.'],
+  steps:['docker buildx build --sbom=true --push -t team/api:1 .',['Read the digest of `team/api:1` and store it in DIGEST','Đọc digest của `team/api:1` rồi cất vào DIGEST'],'cosign sign team/api@"$DIGEST"',['The server checks the signature with `cosign verify`','Máy chủ kiểm chữ ký bằng `cosign verify`'],'docker run -d team/api@"$DIGEST"'],
+  answer:[['cosign signs what lies in the registry, so the push comes first. Then everything refers to the same digest: what was signed, what was checked, and what is started.',
+      'cosign ký thứ đang nằm trên kho nên phải đẩy lên trước. Từ đó mọi bước đều nói về cùng một digest: cái được ký, cái được kiểm và cái được chạy.'],
+    ['With the tag instead of the digest there would be a gap: somebody could move `team/api:1` to another image between the check and the start. An SBOM says what is inside and a signature says who it comes from. Neither of them says that the image has no holes.',
+      'Dùng tag thay cho digest thì sẽ có kẽ hở: giữa lúc kiểm và lúc chạy, ai đó có thể chuyển `team/api:1` sang ảnh khác. SBOM cho biết bên trong có gì, chữ ký cho biết ảnh từ đâu ra. Cả hai đều không nói rằng ảnh không có lỗ hổng.'],
+    ['In a real check you also name who must have signed, for example a certain workflow. "Somebody has signed it" is worth little, because anybody can do that.',
+      'Khi kiểm thật, bạn còn phải nêu rõ ai được phép ký, chẳng hạn đúng một workflow nào đó. Chỉ biết "có người đã ký" thì gần như vô nghĩa, vì ai cũng ký được.']],
+  hints:[['The digest is known only after the push.','Đẩy lên rồi mới biết digest.'],
+    ['A check after the start comes too late.','Chạy rồi mới kiểm thì đã muộn.']],
+  mistakes:[['You sign the tag because it is shorter. Tomorrow the tag may belong to another image.',
+      'Bạn ký theo tag vì gõ ngắn hơn. Thật ra ngày mai tag đó có thể đã trỏ sang ảnh khác.'],
+    ['You build again on the server "to be safe". This is a new image, and nobody has signed it.',
+      'Bạn dựng lại trên máy chủ vì muốn chắc chắn. Thật ra đó là một ảnh mới, chưa ai ký cả.']] },
+{ kind:'manual', lab:'c65a', title:['Who has this package?','Ảnh nào có gói này?'], terms:['label'],
+  story:['Every image of this lab prints its package list, one line per package with name and version. Tomorrow a warning may come for any of these packages. Write `find.sh`, which goes through all images with the label `dkp.lab=c65a` and tells you which ones have the package.',
+    'Mỗi ảnh trong bài này in ra danh sách gói của mình, mỗi dòng gồm tên và phiên bản. Ngày mai có thể có cảnh báo về bất cứ gói nào. Hãy viết `find.sh`, script duyệt mọi ảnh có nhãn `dkp.lab=c65a` và cho biết ảnh nào có gói đó.'],
+  steps:[['Look at one list: `docker run --rm dkp-c65a:api`.','Xem thử một danh sách: `docker run --rm dkp-c65a:api`.'],
+    ['Let `bash find.sh tiny` print one line per hit: the tag of the image, a space, the version. The order does not matter.','Cho `bash find.sh tiny` in mỗi kết quả một dòng: tag của ảnh, dấu cách, phiên bản. Thứ tự không quan trọng.'],
+    ['Do not write the names of the images into the script. Images that are built later must be found as well.','Không ghi tên ảnh vào script. Ảnh dựng thêm sau này cũng phải tìm ra.'],
+    ['`tiny` is not `tiny-old`. Compare the whole name.','`tiny` khác `tiny-old`. Hãy so trọn cả tên gói.']],
+  answer:[['`docker images --filter label=dkp.lab=c65a --format \'{{.Tag}}\'` gives the tags. A loop runs each image, and `awk` prints a line only if the first field is exactly the name. The script builds an extra image called `moi` and expects it in the result.',
+      '`docker images --filter label=dkp.lab=c65a --format \'{{.Tag}}\'` cho ra các tag. Vòng lặp chạy từng ảnh, và `awk` chỉ in khi trường đầu đúng y tên gói. Script kiểm dựng thêm một ảnh tên `moi` và chờ thấy nó trong kết quả.'],
+    ['`grep tiny` also finds `tiny-old` and sends somebody off to repair an image that is healthy. A fixed list of images misses precisely the new one that nobody thinks of.',
+      '`grep tiny` thì vớ luôn cả `tiny-old`, và có người phải đi sửa một ảnh chẳng làm sao. Còn ghi cứng danh sách ảnh thì sẽ sót đúng ảnh mới mà không ai nhớ tới.'],
+    ['Companies do the same with the SBOM of every image, collected in one place. When a big warning comes, those who have such a list need ten minutes, and the others search for days.',
+      'Các công ty làm y như vậy với SBOM của mọi ảnh, gom về một chỗ. Khi có cảnh báo lớn, nơi có sẵn danh sách chỉ mất mười phút, nơi không có thì tìm mấy ngày.']],
+  hints:[['docker images can filter by label and print only one field.','docker images lọc được theo nhãn và chỉ in một trường.'],
+    ['awk can compare the first word of a line with a variable.','awk so được chữ đầu của dòng với một biến.']],
+  mistakes:[['You print the image without its version. Then nobody knows whether it is affected.',
+      'Bạn chỉ in tên ảnh vì đề hỏi ảnh nào có gói. Thật ra thiếu phiên bản thì chưa biết ảnh có bị ảnh hưởng hay không.'],
+    ['You go through all images of the machine. This starts programs you do not know.',
+      'Bạn duyệt mọi ảnh trên máy vì sợ sót. Thật ra như vậy là chạy cả những chương trình bạn không hề biết.']] },
+{ kind:'manual', lab:'c65b', title:['Block only what can be repaired','Chỉ chặn thứ sửa được'], terms:['exit code'],
+  story:['The gate in `scan` reads the result of a scan, one finding per line: severity, `fixed` or `open`, package. At the moment it stops at every HIGH, even if there is no repair. The team has started to skip it. An empty input lets it pass as well, although this usually means that the scanner has crashed.',
+    'Cổng chặn trong `scan` đọc kết quả quét, mỗi dòng một phát hiện: mức độ, `fixed` hoặc `open`, tên gói. Hiện giờ gặp HIGH nào nó cũng chặn, kể cả khi chưa có bản vá. Nhóm bắt đầu bỏ qua nó. Đầu vào trống thì nó lại cho qua, dù đó thường là lúc máy quét đã chết.'],
+  steps:[['Rewrite `scan/gate.sh`. It ends with exit code 1 only if a line has HIGH or CRITICAL in the first field and `fixed` in the second. Print these lines.','Viết lại `scan/gate.sh`. Chỉ thoát với mã 1 khi có dòng mà trường đầu là HIGH hoặc CRITICAL và trường thứ hai là `fixed`. In ra những dòng đó.'],
+    ['Exit 2 if there is not a single line of input, and 0 in all other cases.','Thoát với mã 2 nếu không có dòng nào, các trường hợp còn lại là 0.'],
+    ['Build `dkp-c65b:ok` from `scan` with the label `dkp.lab=c65b`.','Dựng `dkp-c65b:ok` từ `scan` với nhãn `dkp.lab=c65b`.'],
+    ['Try both files, for example `docker run --rm -i dkp-c65b:ok < scan/friday.txt; echo $?`.','Thử với cả hai tệp, ví dụ `docker run --rm -i dkp-c65b:ok < scan/friday.txt; echo $?`.']],
+  answer:[['`awk` reads field by field, so the test is almost a sentence: first field HIGH or CRITICAL, and second field `fixed`. In the END block `NR` is the number of lines. If it is 0, the script ends with 2.',
+      '`awk` đọc theo từng trường, nên điều kiện gần như một câu nói: trường đầu là HIGH hoặc CRITICAL, và trường hai là `fixed`. Ở khối END, `NR` là số dòng đã đọc. Bằng 0 thì script thoát với mã 2.'],
+    ['With `grep` a package called `HIGH-tools` would set off the alarm. Lines with `open` are not lost, they belong on a list that somebody looks through every week. Only they must not stop a release.',
+      'Dùng `grep` thì một gói tên `HIGH-tools` cũng làm chuông kêu. Các dòng `open` không phải bỏ đi, chúng thuộc về danh sách theo dõi mỗi tuần. Chỉ là chúng không được chặn một bản phát hành.'],
+    ['Trivy does all of this with `--ignore-unfixed`, `--severity` and `--exit-code`. Having written it once yourself, you know what to ask when the gate is green: did it find nothing, or did it not look?',
+      'Trivy làm sẵn hết những việc này với `--ignore-unfixed`, `--severity` và `--exit-code`. Đã tự viết một lần thì khi cổng xanh bạn sẽ biết hỏi: nó không thấy gì, hay nó chưa hề quét?']],
+  hints:[['Work with fields, not with the whole line.','Làm việc với từng trường chứ đừng xét cả dòng.'],
+    ['Count the lines, and decide at the end.','Đếm số dòng rồi tới cuối mới quyết định.']],
+  mistakes:[['You leave out `-i`. The container then gets no input, and the gate says 2.',
+      'Bạn quên `-i` vì lệnh vẫn chạy. Thật ra container không nhận được đầu vào nào, nên cổng trả về 2.'],
+    ['You end the script at the first hit. The team then learns about the second one only tomorrow.',
+      'Bạn cho script thoát ngay ở dòng đầu tiên khớp vì vậy là đủ để chặn. Thật ra nhóm sẽ phải đợi lần sau mới biết còn dòng thứ hai.']] },
+{ kind:'incident', title:['Same image, two results','Cùng ảnh, hai kết quả'], terms:['Trivy'],
+  story:['Trang and Vũ scan the same digest with the same version of Trivy, the same options and the same database. In the project folder Trang gets no findings, exit code 0. Vũ stands in an empty folder and gets one CRITICAL finding, exit code 1.',
+    'Trang và Vũ quét cùng một digest, cùng phiên bản Trivy, cùng tuỳ chọn và cùng cơ sở dữ liệu. Trang đứng trong thư mục dự án, không thấy phát hiện nào, mã thoát 0. Vũ đứng ở một thư mục trống, thấy một phát hiện CRITICAL, mã thoát 1.'],
+  show:'~/project$ ls -A\n.dockerignore  .git  .trivyignore  Dockerfile  package.json  src\n\n~/empty$ ls -A',
+  ask:['What should they look at first?','Hai bạn nên xem gì trước?'],
+  options:[['The file `.trivyignore` in the project folder','Tệp `.trivyignore` trong thư mục dự án'],
+    ['The file `.dockerignore` in the project folder','Tệp `.dockerignore` trong thư mục dự án'],
+    ['The first line of the `Dockerfile`','Dòng đầu của `Dockerfile`'],
+    ['The packages listed in `package.json`','Các gói ghi trong `package.json`']],
+  answer:[['Trivy reads a file called `.trivyignore` from the folder in which it is started, without being asked. The numbers of the holes listed in it are left out of the report. In the empty folder there is no such file.',
+      'Trivy tự đọc tệp tên `.trivyignore` ở thư mục mà nó được chạy, không cần ai bảo. Mã lỗ hổng nào ghi trong đó thì không hiện trong báo cáo. Ở thư mục trống thì không có tệp này.'],
+    ['The other three files play a role when an image is built. Here a finished image is scanned, and its digest is the same for both. So nothing in them can explain the difference.',
+      'Ba tệp còn lại chỉ có vai trò lúc dựng ảnh. Ở đây ảnh đã xong và cả hai quét cùng một digest, nên chúng không giải thích được sự khác nhau.'],
+    ['An ignore file is not bad in itself. It becomes dangerous when nobody knows why a line is there. Write a reason and a date behind each entry, and go through them once a month.',
+      'Bản thân tệp bỏ qua không xấu. Nó chỉ nguy hiểm khi không ai biết vì sao có dòng đó. Mỗi mục hãy ghi lý do và hạn xem lại, rồi mỗi tháng rà một lượt.']],
+  hints:[['Everything is the same except the place.','Mọi thứ giống nhau, trừ chỗ đứng.'],
+    ['Which of the file names belongs to the scanner?','Trong các tên tệp, tên nào là của máy quét?']],
+  mistakes:[['You trust the green result because it comes from the project. The empty folder shows the honest one.',
+      'Bạn tin kết quả xanh vì nó chạy trong dự án. Thật ra kết quả ở thư mục trống mới là đầy đủ.'],
+    ['You delete the file at once. Perhaps one entry has a good reason, ask first.',
+      'Bạn xoá ngay `.trivyignore` vì nó che mất lỗi. Thật ra có thể một mục trong đó có lý do chính đáng, hãy hỏi trước.']] },
+{ kind:'interview', title:['Friday, 4 p.m., a new hole','Bốn giờ chiều thứ Sáu, có lỗ hổng mới'], terms:[],
+  ask:['A serious hole in a widely used library has just been published. What do you do in the first hour?','Vừa có tin một thư viện nhiều nơi dùng bị lỗ hổng nặng. Trong giờ đầu tiên bạn làm gì?'],
+  answer:[['First I find out whether we are affected at all. I read which versions have the hole, and search the package lists of the images that are running now, not only of the newest ones. For each hit I note service, version and whether it can be reached from outside. Those come first. Then I update the lockfile, or the base image if the library comes from there, build, test and deploy. Without a repair I look for a way to turn off the dangerous part. Every half hour I inform the team. Then I scan again, because the first list may have a gap.',
+    'Đầu tiên em tìm xem mình có bị ảnh hưởng không. Em đọc xem những phiên bản nào có lỗ hổng, rồi tra danh sách gói của các ảnh đang chạy thật, không chỉ ảnh mới nhất. Mỗi chỗ trúng em ghi lại dịch vụ, phiên bản và bên ngoài có gọi vào được không. Chỗ nào mở ra ngoài thì làm trước. Rồi em nâng thư viện trong tệp khoá, hoặc đổi ảnh nền nếu nó đến từ đó, dựng, thử và triển khai. Chưa có bản vá thì em tìm cách tắt phần nguy hiểm. Cứ nửa tiếng em báo nhóm một lần. Xong xuôi em quét lại, vì danh sách đầu có thể còn sót.']],
+  rubric:[['Checks what is running, not only the newest','Kiểm thứ đang chạy, không chỉ bản mới nhất'],
+    ['Orders by how easily it can be reached','Ưu tiên theo mức dễ bị gọi tới'],
+    ['Knows where the library comes from','Biết thư viện đến từ đâu'],
+    ['Keeps the team informed','Báo tình hình cho nhóm']],
+  follow:['Two scanners disagree about one image. Whom do you believe?','Hai máy quét cho kết quả khác nhau về một ảnh. Bạn tin bên nào?'],
+  followAnswer:['Neither blindly. I look at the package and its version in the image and compare them with the original announcement.','Không tin mù quáng bên nào. Em xem gói và phiên bản có trong ảnh rồi so với bản công bố gốc.'],
+  hints:[['Before repairing: where is the library at all?','Trước khi sửa: thư viện đó đang nằm ở đâu?'],
+    ['Not every service is equally urgent.','Không phải dịch vụ nào cũng gấp như nhau.']],
+  mistakes:[['You update everything at once. If something breaks, nobody knows why.',
+      'Bạn nâng cấp hết mọi thứ cùng lúc vì đang gấp. Thật ra lỡ có gì hỏng thì không ai biết tại đâu.'],
+    ['You wait until Monday because the scan is green. The database may not know the hole yet.',
+      'Bạn để tới thứ Hai vì lượt quét vẫn xanh. Thật ra cơ sở dữ liệu có thể chưa kịp có lỗ hổng này.']] },
 ]

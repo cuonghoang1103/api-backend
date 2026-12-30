@@ -1,10 +1,18 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../_chay.sh"
-bash setup.sh >&2 || exit 1
-docker build --progress=plain --label dkp.lab=c43a -t dkp-c43a:ok ctx >&2 || exit 1
+{
+mkdir ticket meter
+printf 'FROM alpine:3.20\nENV QUEUE=A\nCMD ["echo", "queue $QUEUE"]\n' > ticket/Dockerfile
+docker build -q -t dkp-c43a:ticket ticket
+printf 'FROM alpine:3.20\nENTRYPOINT echo daily\nCMD ["weekly"]\n' > meter/Dockerfile
+docker build -q -t dkp-c43a:meter meter
+} >&2
 khoi doc
-chay 'docker image inspect dkp-c43a:ok --format '\''{{json .Config.Cmd}} {{json .Config.Env}}'\''' || exit 1
-chay 'docker run --rm --pull=never --name dkp-c43a-run --label dkp.lab=c43a -e SHIFT=late dkp-c43a:ok' || exit 1
-bash cleanup.sh --yes >&2 || exit 1
-mv ctx doc-context || exit 1
+chay 'cat ticket/Dockerfile'
+chay 'docker run --rm -e QUEUE=B dkp-c43a:ticket'
+chay 'docker run --rm -e QUEUE=B dkp-c43a:ticket env | grep QUEUE'
+khoi doan
+chay 'docker run --rm dkp-c43a:meter monthly'
+chay "docker image inspect dkp-c43a:meter --format '{{json .Config.Entrypoint}} {{json .Config.Cmd}}'"
+im 'docker image rm dkp-c43a:ticket dkp-c43a:meter'
 hoc

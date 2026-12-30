@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
 set -eu
-cat > ctx/Dockerfile <<'EOF'
+cat > batch/Dockerfile <<'DOCKER'
 FROM alpine:3.20
-COPY probe /probe
 USER 10001:10001
-CMD ["sh","/probe"]
-EOF
-docker build --progress=plain --label dkp.lab=c64a -t dkp-c64a:ok ctx
-docker run --rm --pull=never --name dkp-c64a-run --label dkp.lab=c64a --cap-drop=ALL --security-opt no-new-privileges dkp-c64a:ok > status.txt
-cat status.txt
+CMD ["grep", "-E", "^(Uid|CapEff|NoNewPrivs|Seccomp):", "/proc/self/status"]
+DOCKER
+docker build --label dkp.lab=c64a -t dkp-c64a:ok batch
+docker run --name dkp-c64a-job --label dkp.lab=c64a --cap-drop=ALL --security-opt no-new-privileges dkp-c64a:ok

@@ -1,0 +1,22 @@
+### doc
+$ grep ports compose.yaml
+    ports: ["127.0.0.1:28321:80"]
+$ docker compose config | sed -n '/ports:/,/protocol/p'
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "28321"
+        protocol: tcp
+### doan
+$ docker compose config | sed -n '/environment:/,/ZIP/p'
+    environment:
+      CODE: "0755"
+      RATE: "1.5"
+      ZIP: "493"
+### kiem
+$ bash check.sh
+APP_VERSION=1.10
+UPLOAD_MASK=0027
+PORT=3000
+ĐẠT

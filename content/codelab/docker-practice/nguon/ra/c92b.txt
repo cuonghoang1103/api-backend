@@ -1,0 +1,10 @@
+### loi
+$ grep command compose.yaml
+    command: sleep 2 && echo done
+$ docker compose logs job
+$ docker inspect dkp-c92b-job-1 -f '{{json .Config.Cmd}} {{.State.ExitCode}}'
+["sleep","2"] 0
+### kiem
+$ bash check.sh
+67108864 500000000 unless-stopped
+ĐẠT

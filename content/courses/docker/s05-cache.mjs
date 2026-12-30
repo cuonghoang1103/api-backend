@@ -220,7 +220,7 @@ Build Cache     41.06GB   21.27GB</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">--progress=plain</span><span class="v">Shows every step with its duration and whether it was <code>CACHED</code>. This is the primary tool for build performance work — the default collapsing display hides exactly what you need.</span></div>
   <div class="kv"><span class="k">docker builder du</span><span class="v">How much the cache is holding and how much is shared between builds. A useful sanity check before wondering where disk went (Lesson 3.5).</span></div>
-  <div class="kv"><span class="k">--no-cache</span><span class="v">Forces everything to rebuild. Use it to measure the true cold-build time and to prove a Dockerfile is reproducible — a build that only works with a warm cache is a build that will fail in CI.</span></div>
+  <div class="kv"><span class="k">--no-cache</span><span class="v">Forces everything to rebuild. Cache mounts (Lesson 5.3) start empty as well, so all packages are downloaded again (measured on Docker 29.6). Use it to measure the true cold-build time and to prove a Dockerfile is reproducible — a build that only works with a warm cache is a build that will fail in CI.</span></div>
   <div class="kv"><span class="k">--no-cache-filter=stage</span><span class="v">Rebuild one named stage while caching the rest. Useful when you suspect one stage has a stale cached result but do not want to pay for a full rebuild.</span></div>
 </div>
 <pre><code class="language-bash">cd ..; rm -rf cachedemo; docker rmi c:1 c:2 c:3 c:4 c:5 c:6 &gt;/dev/null 2&gt;&amp;1</code></pre>
@@ -435,7 +435,7 @@ Build Cache     41.06GB   21.27GB</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">--progress=plain</span><span class="v">Cho thấy mọi bước kèm thời lượng và việc nó có <code>CACHED</code> hay không. Đây là công cụ chính cho việc tối ưu hiệu năng dựng — bản hiển thị gấp gọn mặc định giấu đi đúng cái bạn cần.</span></div>
   <div class="kv"><span class="k">docker builder du</span><span class="v">Cache đang giữ bao nhiêu và bao nhiêu được dùng chung giữa các lượt dựng. Một phép kiểm tỉnh táo hữu ích trước khi tự hỏi đĩa đi đâu (Bài 3.5).</span></div>
-  <div class="kv"><span class="k">--no-cache</span><span class="v">Ép mọi thứ dựng lại. Hãy dùng nó để ĐO thời gian dựng nguội thật và để chứng minh một Dockerfile là tái lập được — một lượt dựng chỉ chạy được khi cache còn ấm là một lượt dựng sẽ hỏng trong CI.</span></div>
+  <div class="kv"><span class="k">--no-cache</span><span class="v">Ép mọi thứ dựng lại. Cache mount (Bài 5.3) cũng bắt đầu từ trống, nên mọi gói phải tải lại (đo trên Docker 29.6). Hãy dùng nó để ĐO thời gian dựng nguội thật và để chứng minh một Dockerfile là tái lập được — một lượt dựng chỉ chạy được khi cache còn ấm là một lượt dựng sẽ hỏng trong CI.</span></div>
   <div class="kv"><span class="k">--no-cache-filter=stage</span><span class="v">Dựng lại MỘT stage có tên trong khi vẫn dùng cache cho phần còn lại. Hữu ích khi bạn nghi một stage có kết quả lưu đệm đã cũ mà không muốn trả giá cho một lượt dựng lại toàn bộ.</span></div>
 </div>
 <pre><code class="language-bash">cd ..; rm -rf cachedemo; docker rmi c:1 c:2 c:3 c:4 c:5 c:6 &gt;/dev/null 2&gt;&amp;1</code></pre>
@@ -647,7 +647,7 @@ RUN npm ci
 COPY . .</code></pre>
 <div class="kv-grid">
   <div class="kv"><span class="k">Workspaces need every package.json</span><span class="v"><code>npm ci</code> in a workspace root reads the manifest of every workspace member. Copying only the root one fails; copying everything defeats the purpose. Enumerating them is verbose and correct.</span></div>
-  <div class="kv"><span class="k">Or use a bind mount</span><span class="v"><code>RUN --mount=type=bind,source=.,target=/src npm ci</code> reads files without copying them into a layer, so nothing about the source becomes part of that step's output. Advanced but very clean.</span></div>
+  <div class="kv"><span class="k">Or use a bind mount</span><span class="v"><code>RUN --mount=type=bind,source=package.json,target=package.json --mount=type=bind,source=package-lock.json,target=package-lock.json npm ci</code> reads the two files without copying them into a layer. Mount the files where npm looks for them, in the <code>WORKDIR</code>: with the whole project on <code>/src</code>, npm does not find the lockfile, and the mount is read-only, so <code>node_modules</code> cannot be written there.</span></div>
   <div class="kv"><span class="k">Generated files go last</span><span class="v">A <code>version.json</code> or a build stamp written by CI changes every single build. Copy it after the expensive steps, or generate it in the final stage.</span></div>
   <div class="kv"><span class="k">Static assets can go early</span><span class="v">Fonts, images and vendored libraries change rarely. Copying them in their own <code>COPY --link</code> before the source keeps them out of the volatile part of the chain.</span></div>
   <div class="kv"><span class="k">Prisma and codegen</span><span class="v"><code>COPY prisma ./prisma</code> then <code>RUN npx prisma generate</code> belongs with the dependency step, not the source step — the schema changes far less often than application code.</span></div>
@@ -871,7 +871,7 @@ RUN npm ci
 COPY . .</code></pre>
 <div class="kv-grid">
   <div class="kv"><span class="k">Workspace cần MỌI package.json</span><span class="v"><code>npm ci</code> ở gốc một workspace đọc file khai báo của MỌI thành viên. Chỉ chép cái gốc thì hỏng; chép tất cả thì phá luôn mục đích. Liệt kê ra thì dài dòng và đúng.</span></div>
-  <div class="kv"><span class="k">Hoặc dùng một bind mount</span><span class="v"><code>RUN --mount=type=bind,source=.,target=/src npm ci</code> đọc file mà KHÔNG chép chúng vào một tầng, nên không có gì về mã nguồn trở thành một phần output của bước đó. Nâng cao nhưng rất sạch.</span></div>
+  <div class="kv"><span class="k">Hoặc dùng một bind mount</span><span class="v"><code>RUN --mount=type=bind,source=package.json,target=package.json --mount=type=bind,source=package-lock.json,target=package-lock.json npm ci</code> đọc hai file mà không chép chúng vào tầng nào. Phải gắn file vào đúng chỗ npm tìm, tức là trong <code>WORKDIR</code>: gắn cả dự án vào <code>/src</code> thì npm không thấy tệp khoá, mà mount lại chỉ cho đọc nên cũng không ghi <code>node_modules</code> vào đó được.</span></div>
   <div class="kv"><span class="k">File được sinh ra thì để CUỐI</span><span class="v">Một <code>version.json</code> hay một dấu thời gian build do CI ghi thì đổi ở MỌI lượt dựng. Hãy chép nó SAU những bước đắt tiền, hoặc sinh nó ra trong stage cuối.</span></div>
   <div class="kv"><span class="k">Tài nguyên tĩnh thì để SỚM</span><span class="v">Font, hình ảnh và thư viện đóng gói sẵn thì hiếm đổi. Chép chúng bằng một <code>COPY --link</code> riêng, đặt trước mã nguồn, giữ chúng nằm ngoài phần hay biến động của cái chuỗi.</span></div>
   <div class="kv"><span class="k">Prisma và sinh mã</span><span class="v"><code>COPY prisma ./prisma</code> rồi <code>RUN npx prisma generate</code> thuộc về bước THƯ VIỆN, không phải bước mã nguồn — lược đồ đổi ít hơn hẳn mã ứng dụng.</span></div>
@@ -1117,7 +1117,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \\
   <div class="kv"><span class="k">Why the first RUN is needed</span><span class="v">Debian-based images ship <code>/etc/apt/apt.conf.d/docker-clean</code>, which deletes downloaded <code>.deb</code> files immediately. With it in place your cache mount stays empty. Removing it and setting <code>Keep-Downloaded-Packages</code> is the documented dance.</span></div>
   <div class="kv"><span class="k">No rm -rf /var/lib/apt/lists</span><span class="v">Since the lists are on a cache mount and not in a layer, cleaning them up is both unnecessary and counterproductive — you would be deleting your own cache.</span></div>
   <div class="kv"><span class="k">sharing=locked</span><span class="v">apt is not safe to run twice against the same cache directory. <code>locked</code> makes a second concurrent build wait; the default <code>shared</code> would let them corrupt each other.</span></div>
-  <div class="kv"><span class="k">Alpine is simpler</span><span class="v"><code>--mount=type=cache,target=/var/cache/apk apk add --no-cache …</code> works with no preparation, though the saving is smaller because apk packages are tiny.</span></div>
+  <div class="kv"><span class="k">Alpine is simpler</span><span class="v"><code>--mount=type=cache,target=/etc/apk/cache apk add --update-cache …</code> works with no preparation, because apk keeps its downloads in <code>/etc/apk/cache</code> as soon as this folder exists. Leave out <code>--no-cache</code> here: with it apk stores nothing and the mount stays empty. The saving is smaller than with apt, since apk packages are tiny.</span></div>
 </div>
 
 <h3>sharing and id</h3>
@@ -1351,7 +1351,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \\
   <div class="kv"><span class="k">Vì sao cần lệnh RUN đầu tiên</span><span class="v">Ảnh nền Debian có sẵn <code>/etc/apt/apt.conf.d/docker-clean</code>, thứ này XOÁ NGAY các file <code>.deb</code> vừa tải. Nó còn nằm đó thì cache mount của bạn cứ rỗng. Gỡ nó đi và đặt <code>Keep-Downloaded-Packages</code> là điệu nhảy có ghi trong tài liệu.</span></div>
   <div class="kv"><span class="k">ĐỪNG rm -rf /var/lib/apt/lists</span><span class="v">Vì mấy cái danh mục đó nằm trên một cache mount chứ không nằm trong tầng, dọn chúng vừa không cần thiết vừa phản tác dụng — bạn đang xoá chính cái cache của mình.</span></div>
   <div class="kv"><span class="k">sharing=locked</span><span class="v">apt không an toàn khi chạy hai lượt lên cùng một thư mục cache. <code>locked</code> khiến lượt dựng song song thứ hai phải CHỜ; giá trị mặc định <code>shared</code> sẽ để chúng phá lẫn nhau.</span></div>
-  <div class="kv"><span class="k">Alpine thì đơn giản hơn</span><span class="v"><code>--mount=type=cache,target=/var/cache/apk apk add --no-cache …</code> chạy được mà không cần chuẩn bị gì, dù khoản tiết kiệm nhỏ hơn vì gói của apk vốn tí hon.</span></div>
+  <div class="kv"><span class="k">Alpine thì đơn giản hơn</span><span class="v"><code>--mount=type=cache,target=/etc/apk/cache apk add --update-cache …</code> chạy được mà không cần chuẩn bị gì, vì hễ có thư mục <code>/etc/apk/cache</code> là apk cất gói đã tải vào đó. Ở đây đừng thêm <code>--no-cache</code>: có nó thì apk không giữ lại gì và mount cứ trống. Khoản tiết kiệm nhỏ hơn apt vì gói của apk vốn tí hon.</span></div>
 </div>
 
 <h3>sharing và id</h3>

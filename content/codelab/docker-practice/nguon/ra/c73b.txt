@@ -1,0 +1,12 @@
+### loi
+$ docker exec dkp-c73b-app id -u
+0
+$ docker exec dkp-c73b-app touch /reports/day.csv
+touch: /reports/day.csv: Read-only file system
+$ docker inspect dkp-c73b-app -f '{{range .Mounts}}{{.Type}} {{.Destination}} RW={{.RW}}{{end}}'
+bind /reports RW=false
+### kiem
+$ bash check.sh
+July
+checked
+ĐẠT

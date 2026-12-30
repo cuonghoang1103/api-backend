@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
 set -u
-set -o pipefail
-fail() { echo "CHƯA ĐẠT · $1"; echo "Not yet · $2"; exit 1; }
-for anh in dkp-c51a:one dkp-c51a:two; do
-  nhan=$(docker image inspect "$anh" --format '{{index .Config.Labels "dkp.lab"}}' 2>/dev/null) || fail "Chưa có ảnh $anh" "Missing image $anh"
-  [ "$nhan" = c51a ] || fail "Sai nhãn $anh" "Wrong label on $anh"
-done
-docker run --rm --pull=never --name dkp-c51a-run --label dkp.lab=c51a dkp-c51a:one test ! -x /list || fail "Bản đầu có quyền chạy" "First file is executable"
-docker run --rm --pull=never --name dkp-c51a-run --label dkp.lab=c51a dkp-c51a:two test -x /list || fail "Bản sau thiếu quyền chạy" "Second file needs execute permission"
-[ "$(docker run --rm --pull=never --name dkp-c51a-run --label dkp.lab=c51a dkp-c51a:one cat /list)" = "$(docker run --rm --pull=never --name dkp-c51a-run --label dkp.lab=c51a dkp-c51a:two cat /list)" ] || fail "Nội dung đổi" "Keep contents unchanged"
+fail() { echo "CHƯA ĐẠT · $1"; echo "Not yet  · $2"; exit 1; }
+co() { [ "$(docker image inspect "$1" --format '{{index .Config.Labels "dkp.lab"}}' 2>/dev/null)" = c51a ] || fail "Chưa có ảnh $1 mang nhãn dkp.lab=c51a" "There is no image $1 with the label dkp.lab=c51a yet"; }
+co dkp-c51a:old; co dkp-c51a:new
+cu=$(docker run --rm dkp-c51a:old) moi=$(docker run --rm dkp-c51a:new)
+[ "$(head -1 <<< "$cu")" = "$(head -1 <<< "$moi")" ] || fail "Stage catalog đã chạy lại, giờ của nó phải giữ nguyên" "The stage catalog ran again, its time must stay the same"
+[ "$(tail -1 <<< "$cu")" != "$(tail -1 <<< "$moi")" ] || fail "Dấu giờ của stage stamp vẫn là giờ cũ" "The time of the stage stamp is still the old one"
+printf 'dkp-c51a:old\n%s\ndkp-c51a:new\n%s\n' "$cu" "$moi"
 echo ĐẠT

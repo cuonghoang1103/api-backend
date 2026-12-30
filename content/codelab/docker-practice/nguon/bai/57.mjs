@@ -1,56 +1,41 @@
+// 5.7 Hai bài tổng hợp Chương 5
 export default [
-{
-  kind: "manual",
-  title: ["Three builds for a catalogue","Ba lượt dựng danh mục"],
-  terms: ["cache"],
-  answer: [
-    ["The first build forces a miss. Both later runs can reuse the sort because the changed file comes after it.","Lượt đầu buộc chạy lại. Hai lượt sau dùng lại được bước sắp vì tệp đổi nằm sau nó."],
-    ["Counting all CACHED lines mixes unrelated jobs. A fast repeat alone does not prove the edit path.","Đếm mọi dòng CACHED sẽ lẫn việc khác. Chỉ thấy lượt lặp nhanh chưa chứng minh lần sửa cũng nhanh."],
-    ["Check the output after each optimization. A missing copy can look fast too.","Hãy kiểm kết quả sau mỗi lần tối ưu. Bỏ sót lần chép cũng có thể khiến lượt dựng nhanh."]
-  ],
-  hints: [
-    ["Which job number belongs to sort?","Mã việc nào thuộc sort?"],
-    ["Which log must show a miss?","Log nào phải có lần trượt?"]
-  ],
-  mistakes: [
-    ["You count any hit. It may be a different job.","Bạn đếm mọi lần trúng vì muốn so nhanh. Thật ra có thể đó là việc khác."],
-    ["You forget stderr. The saved log can be empty.","Bạn quên thu stderr vì thấy lệnh có output. Thật ra log lưu lại có thể rỗng."]
-  ],
-  story: ["A store rebuilds a catalogue for every change to a short description. The team wants evidence that the expensive sorting step is reusable and the latest description still ships.", "Cửa hàng dựng lại danh mục mỗi khi sửa mô tả ngắn. Nhóm cần bằng chứng bước sắp xếp tốn thời gian được dùng lại mà bản mới vẫn có mô tả vừa sửa."],
-  lab: "c57a",
-  hide: true,
-  steps: [
-    ["Read `ctx/Dockerfile` and move the description copy after sorting. Keep `prices` as the only input to sort.","Đọc `ctx/Dockerfile` rồi dời bước chép mô tả xuống sau bước sắp xếp. Chỉ dùng `prices` làm đầu vào của sort."],
-    ["Build `dkp-c57a:ok` with label `dkp.lab=c57a` and `--progress=plain --no-cache`. Save stdout and stderr in `cold.log`.","Dựng `dkp-c57a:ok` với nhãn `dkp.lab=c57a` và `--progress=plain --no-cache`. Lưu stdout và stderr vào `cold.log`."],
-    ["Repeat without `--no-cache` and save `warm.log`. Change `ctx/description` to `winter` and save the third build in `edit.log`.","Lặp lại bỏ `--no-cache` rồi lưu `warm.log`. Đổi `ctx/description` thành `winter` và lưu lượt dựng thứ ba vào `edit.log`."],
-    ["Match the job numbers for RUN sort to their final statuses. Run the image to check the price order and description.","Ghép mã việc RUN sort với trạng thái cuối. Chạy ảnh để kiểm thứ tự giá và mô tả."]
-  ],
-},
-{
-  kind: "manual",
-  title: ["A reusable lookup","Dùng lại bảng tra"],
-  terms: ["cache mount","ARG"],
-  answer: [
-    ["The job label changes after lookup. The dictionary copy invalidates the lookup when its content changes.","Nhãn công việc đổi sau bước tra. Lần chép từ điển làm trượt bước tra khi nội dung đổi."],
-    ["A cache that only checks existence can return stale data. Writing the result under the mount loses it.","Cache chỉ kiểm tệp tồn tại có thể trả dữ liệu cũ. Ghi kết quả dưới điểm gắn sẽ mất tệp."],
-    ["Keep cached data optional and verify it against the current input.","Hãy để cache là phần tuỳ chọn và đối chiếu với đầu vào hiện tại."]
-  ],
-  hints: [
-    ["How can you compare two files?","Có thể so hai tệp bằng cách nào?"],
-    ["Which variable changes on each job?","Biến nào đổi theo công việc?"]
-  ],
-  mistakes: [
-    ["You reuse every existing file. A changed dictionary can be stale.","Bạn dùng lại mọi tệp có sẵn vì muốn nhanh. Thật ra từ điển có thể đã cũ."],
-    ["You declare JOB at the top. RUN sees it.","Bạn khai JOB ở đầu vì muốn gom biến. Thật ra RUN nhận giá trị đó."]
-  ],
-  story: ["A worker keeps a dictionary in a cache mount between builds. The dictionary is a small file in the context, so the build can recover when the cache is empty. A changing job name must not invalidate the lookup.", "Tiến trình giữ từ điển trong cache mount giữa các lượt dựng. Từ điển là tệp nhỏ trong ngữ cảnh nên vẫn dựng được khi cache rỗng. Tên việc hay đổi không được làm trượt bước tra."],
-  lab: "c57b",
-  hide: true,
-  steps: [
-    ["Read `ctx/dict` and `ctx/Dockerfile`. Use cache ID `dkp-c57b` at `/store` and keep `/out` outside the mount.","Đọc `ctx/dict` và `ctx/Dockerfile`. Dùng ID cache `dkp-c57b` tại `/store` và giữ `/out` ngoài điểm gắn."],
-    ["In RUN, fill `/store/word` from `/dict` when missing or different. Copy the cached word to `/out`.","Trong RUN, lấy `/dict` để ghi `/store/word` nếu tệp thiếu hoặc khác. Chép từ đã lưu sang `/out`."],
-    ["Move `ARG JOB` just above `LABEL job=$JOB`. Build `dkp-c57b:ok` from ctx with label `dkp.lab=c57b` and `--build-arg JOB=one`.","Dời `ARG JOB` ngay trước `LABEL job=$JOB`. Dựng `dkp-c57b:ok` từ ctx với nhãn `dkp.lab=c57b` và `--build-arg JOB=one`."],
-    ["Change the job to `two` and inspect the build log. Then change `ctx/dict` to `green`, rebuild with job two and run the image.","Đổi việc thành `two` rồi xem log. Sau đó đổi `ctx/dict` thành `green`, dựng lại với việc two và chạy ảnh."]
-  ],
-},
+{ kind:'manual', lab:'c57a', title:['Cold, warm, and after one edit','Nguội, ấm, và sau một lần sửa'], terms:['cache'],
+  story:['A furniture shop changes the text in `description.txt` several times a day, the prices almost never. Every change of the text takes more than three seconds, because the prices are sorted again. The owner wants proof that your version is better, so you deliver three logs with it.',
+    'Một cửa hàng nội thất ngày sửa `description.txt` mấy lần, còn giá thì gần như không đổi. Vậy mà sửa chữ nào cũng mất hơn ba giây, vì bảng giá bị sắp lại. Chủ cửa hàng muốn có bằng chứng là bản của bạn tốt hơn, nên bạn nộp kèm ba tệp log.'],
+  steps:[['Rewrite `store/Dockerfile` so that a new description no longer runs the sort step. The output of the image stays the same.','Viết lại `store/Dockerfile` để đổi phần mô tả thì bước sắp không chạy nữa. Ảnh vẫn in ra như trước.'],
+    ['Build `dkp-c57a:ok` from `store` with the label `dkp.lab=c57a` and `--progress=plain --no-cache`. Save everything Docker prints in `cold.log`.','Dựng `dkp-c57a:ok` từ `store` với nhãn `dkp.lab=c57a` và `--progress=plain --no-cache`. Lưu mọi thứ Docker in ra vào `cold.log`.'],
+    ['Build again without `--no-cache` and save the output in `warm.log`.','Dựng lại, bỏ `--no-cache`, lưu vào `warm.log`.'],
+    ['Write the single word `winter` into `store/description.txt`, build once more and save the output in `edit.log`.','Ghi đúng một chữ `winter` vào `store/description.txt`, dựng lần nữa và lưu vào `edit.log`.']],
+  answer:[['Prices, sorting, description: in this order the text comes after the slow step. In `cold.log` everything runs, in `warm.log` everything is CACHED, and in `edit.log` only the last COPY has a time of its own. Each file answers one question.',
+      'Giá, rồi sắp, rồi mới tới mô tả: theo thứ tự này phần chữ nằm sau bước chậm. Trong `cold.log` bước nào cũng chạy, trong `warm.log` bước nào cũng CACHED, còn trong `edit.log` chỉ COPY cuối có thời gian riêng. Mỗi tệp trả lời một câu hỏi.'],
+    ['Docker writes the progress to stderr, so `> cold.log` alone gives an empty file. `> cold.log 2>&1` catches both. The logs lie beside `store` and not in it, otherwise they would become part of the context.',
+      'Docker ghi tiến trình dựng ra stderr, nên chỉ viết `> cold.log` thì tệp trống trơn. Phải là `> cold.log 2>&1` mới gom đủ. Ba tệp log để cạnh `store` chứ không để bên trong, nếu không chúng thành một phần của context.'],
+    ['Attach such logs to your pull request at work. "Edit: sort step CACHED" ends the discussion faster than any explanation.',
+      'Đi làm, hãy đính kèm log kiểu này vào pull request. Một dòng "sửa mô tả: bước sắp CACHED" kết thúc tranh luận nhanh hơn mọi lời giải thích.']],
+  hints:[['Which file does the slow step not need?','Bước chậm không cần tới tệp nào?'],
+    ['An empty log file points to the second output of a program.','Tệp log trống là dấu hiệu bạn quên đường ra thứ hai của chương trình.']],
+  mistakes:[['You change the description before the warm build. Then nobody can see a build without changes.',
+      'Bạn sửa mô tả ngay trước lượt ấm vì muốn làm cho nhanh. Thật ra khi đó không còn lượt nào cho thấy lúc chưa sửa gì.'],
+    ['You use `--no-cache` for all three logs. The sort step then runs each time and proves nothing.',
+      'Bạn để `--no-cache` ở cả ba lượt vì chép lại lệnh cũ. Thật ra như vậy lần nào bước sắp cũng chạy, chẳng chứng minh được gì.']] },
+{ kind:'manual', lab:'c57b', title:['Three brakes in one Dockerfile','Ba chỗ hãm trong một Dockerfile'], terms:['cache mount','cache','ARG'],
+  story:['The team page is built for every job with a new number JOB. The installer `team/fetch.sh` needs a second per download and uses `/cache` as its store. At the moment a new job number, a changed readme and a new package all cost the full time. Only the new package has a good reason, and even then one download is enough.',
+    'Trang của nhóm được dựng cho mỗi job với một số JOB mới. Trình cài `team/fetch.sh` mất một giây mỗi lần tải và dùng `/cache` làm kho. Hiện giờ đổi số job, sửa readme hay thêm gói đều tốn trọn thời gian. Chỉ có thêm gói là lý do chính đáng, mà khi đó cũng chỉ cần tải đúng một gói.'],
+  steps:[['A new JOB must not run the install step. The number still has to be in the label `job`.','Đổi JOB thì bước cài không được chạy. Số đó vẫn phải nằm trong nhãn `job`.'],
+    ['A change in `team/readme.txt` must not run it either. The file still has to be in the image as `/src/readme.txt`.','Sửa `team/readme.txt` cũng không được làm nó chạy. Tệp này vẫn phải có trong ảnh ở `/src/readme.txt`.'],
+    ['When a package is added to `team/list.txt`, the step may run, but only the new one is downloaded.','Khi thêm một gói vào `team/list.txt` thì bước này được chạy, nhưng chỉ tải gói mới.'],
+    ['Build `dkp-c57b:ok` from `team` with the label `dkp.lab=c57b`, first with `--build-arg JOB=one`, then with `JOB=two`.','Dựng `dkp-c57b:ok` từ `team` với nhãn `dkp.lab=c57b`, lần đầu `--build-arg JOB=one`, lần sau `JOB=two`.']],
+  answer:[['One brake after the other: `ARG JOB` moves down to its LABEL. `list.txt` and `fetch.sh` get their own COPY before the install, the rest follows after it. The install step receives a cache mount on `/cache`.',
+      'Gỡ từng chỗ một: `ARG JOB` dời xuống ngay trên LABEL. `list.txt` và `fetch.sh` có dòng COPY riêng đứng trước bước cài, phần còn lại chép sau. Bước cài thì thêm một cache mount ở `/cache`.'],
+    ['Only the third repair needs the mount. The first two are about order alone, and no store in the world helps if the step does not have to run in the first place.',
+      'Chỉ chỗ thứ ba mới cần tới mount. Hai chỗ đầu thuần tuý là chuyện thứ tự, vì việc đã không cần làm thì có kho tốt mấy cũng thừa.'],
+    ['Take this lab as a checklist for a real Dockerfile: What changes in every build? What changes with the code? What changes only with the packages? From bottom to top, in this order.',
+      'Hãy giữ bài này làm danh sách kiểm cho Dockerfile thật: thứ gì lượt nào cũng đổi? Thứ gì đổi theo mã? Thứ gì chỉ đổi khi thêm thư viện? Xếp đúng theo thứ tự đó, từ dưới lên trên.']],
+  hints:[['Repair one thing, build twice, and look before you go on.','Sửa một chỗ, dựng hai lần, nhìn kết quả rồi mới sửa tiếp.'],
+    ['For each line ask what it really needs from above.','Với từng dòng, hãy hỏi nó thật sự cần gì ở phía trên.']],
+  mistakes:[['You copy only the two files and drop `COPY . /src`. The readme is then missing in the image.',
+      'Bạn chỉ chép hai tệp rồi bỏ luôn `COPY . /src` vì bước cài không cần nữa. Thật ra khi đó ảnh thiếu readme.'],
+    ['You start with the cache mount because it sounds strongest. The step still runs for every new job number.',
+      'Bạn thêm cache mount trước tiên vì nghe có vẻ mạnh nhất. Thật ra đổi số job thì bước cài vẫn chạy như cũ.']] },
 ]

@@ -1781,7 +1781,7 @@ xin chao tu may Linux</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">What you gain</span><span class="v">No NAT, no veth pair, no port publishing. Marginally lower latency, and the ability to bind low ports or use protocols that NAT breaks — mDNS, DHCP, some VPN and VoIP software.</span></div>
   <div class="kv"><span class="k">What you lose</span><span class="v">All network isolation. <code>-p</code> is ignored with a warning. Two containers cannot both bind 8080. And a compromised container is on your host's network with your host's interfaces.</span></div>
-  <div class="kv"><span class="k">Not the same on Docker Desktop</span><span class="v">On macOS and Windows, "the host" is the Linux VM, not your laptop. Host networking there behaves differently and has only recently worked at all — do not build a workflow on it.</span></div>
+  <div class="kv"><span class="k">Not the same on Docker Desktop</span><span class="v">By default "the host" on macOS and Windows is the Linux VM, not your laptop. Docker Desktop 4.34 and later has a switch: Settings → Resources → Network → "Enable host networking" (you must be signed in). With it on, a host-mode container can use TCP and UDP ports of your laptop in both directions. Still, it is off until somebody turns it on, so do not build a team workflow on it.</span></div>
   <div class="kv"><span class="k">When it is genuinely right</span><span class="v">A monitoring agent that must see the host's interfaces, a load balancer handling tens of thousands of connections where NAT is measurable, or software that needs broadcast/multicast. Otherwise: a published port.</span></div>
 </div>
 <pre><code class="language-bash"><span class="tok-comment"># -p is silently ignored in host mode — note the warning</span>
@@ -1798,7 +1798,7 @@ docker run --rm --network host alpine getent hosts localhost</code></pre>
 xin chao tu may Linux
 ::1               localhost  localhost</div>
 <p>In an alpine image, <code>localhost</code> resolves to <code>::1</code> (IPv6 loopback) FIRST. The service listens only on IPv4 <code>127.0.0.1</code>, so the connection to <code>::1</code> is refused — which looks exactly like "--network host does not work". Node 17 and later often trips over the same thing, because it keeps the address order the operating system returns. When in doubt, type <code>127.0.0.1</code>.</p>
-<p>Two more real observations: <code>docker run --rm --network host alpine hostname</code> prints <code>CuongThai</code> — the Linux machine's own name, because the container shares the machine's name too; and on the Mac, the same <code>wget http://127.0.0.1:18089/</code> with <code>--network host</code> gets <code>Connection refused</code>: "host" there is Docker Desktop's Linux VM, not the Mac.</p>
+<p>Two more real observations: <code>docker run --rm --network host alpine hostname</code> prints <code>my-server</code> — the Linux machine's own name, because the container shares the machine's name too; and on the Mac, the same <code>wget http://127.0.0.1:18089/</code> with <code>--network host</code> gets <code>Connection refused</code>: "host" there is Docker Desktop's Linux VM, not the Mac. That is the default. With "Enable host networking" switched on (Docker Desktop 4.34 and later), the call reaches the Mac.</p>
 <table>
 <tr><th>Use <code>--network host</code> when…</th><th>DON'T use it when…</th></tr>
 <tr><td>A monitoring agent must see the machine's real NICs (node-exporter, network tools)</td><td>Only to "fix" a connection bug you have not diagnosed</td></tr>
@@ -1850,7 +1850,7 @@ inet6 fe80::642f:daff:fee4:22b3/64</div>
 <li>Terminal 2: <code>docker run --rm --add-host=host.docker.internal:host-gateway alpine:3.20 wget -qO- -T 3 http://host.docker.internal:8000/</code>. Record the result.</li>
 <li>If step 3 was refused (Linux): stop the service (<code>Ctrl+C</code>), restart it with <code>--bind 0.0.0.0</code>, repeat step 3.</li>
 <li>Terminal 2: <code>docker run --rm --network host alpine:3.20 wget -qO- -T 3 http://127.0.0.1:8000/</code>. Record the result, then <code>Ctrl+C</code> the service.</li></ol>
-<p><strong>Done when:</strong> you can fill a three-row table (localhost · host.docker.internal · --network host) for your machine that matches the Mac/Linux table above: a Mac gets <code>chao nhom</code> straight away at step 3 and refused at step 5; Linux needs step 4 before step 3 works, and step 5 works.</p></div>
+<p><strong>Done when:</strong> you can fill a three-row table (localhost · host.docker.internal · --network host) for your machine that matches the Mac/Linux table above: a Mac gets <code>chao nhom</code> straight away at step 3 and refused at step 5 (unless "Enable host networking" is on); Linux needs step 4 before step 3 works, and step 5 works.</p></div>
 
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
@@ -1868,7 +1868,7 @@ inet6 fe80::642f:daff:fee4:22b3/64</div>
 <li><code>localhost</code> inside a container is that container — not the host, not another container.</li>
 <li>To reach the host: <code>host.docker.internal</code>; built into Docker Desktop, on Linux add <code>--add-host=host.docker.internal:host-gateway</code> (compose: <code>extra_hosts</code>).</li>
 <li>On Linux the host service must listen on <code>0.0.0.0</code> (or the bridge IP); on a Mac, Docker Desktop reaches even <code>127.0.0.1</code> — a difference that breaks deploys to a VPS.</li>
-<li><code>--network host</code> drops the namespace: <code>-p</code> is discarded, isolation is gone; on a Mac "host" is the VM.</li>
+<li><code>--network host</code> drops the namespace: <code>-p</code> is discarded, isolation is gone; on a Mac "host" is the VM by default.</li>
 <li>In alpine, <code>localhost</code> resolves to <code>::1</code> first — an IPv4-only service refuses; type <code>127.0.0.1</code> when in doubt.</li>
 <li><code>--network container:app</code> lets a debugging tool see through the app's eyes without touching the app image.</li>
 </ul>
@@ -1993,7 +1993,7 @@ xin chao tu may Linux</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">Bạn được gì</span><span class="v">Không NAT, không cặp veth, không công bố cổng. Độ trễ thấp hơn một chút, và khả năng gắn vào cổng thấp hay dùng những giao thức mà NAT làm hỏng — mDNS, DHCP, vài phần mềm VPN và VoIP.</span></div>
   <div class="kv"><span class="k">Bạn mất gì</span><span class="v">Toàn bộ sự cách ly mạng. <code>-p</code> bị bỏ qua kèm một cảnh báo. Hai container không thể cùng gắn vào 8080. Và một container bị chiếm là đang nằm trên mạng của máy chủ bạn với các giao diện của máy chủ bạn.</span></div>
-  <div class="kv"><span class="k">Không giống nhau trên Docker Desktop</span><span class="v">Trên macOS và Windows, "máy chủ" là cái máy ảo Linux, không phải máy cá nhân của bạn. Mạng host ở đó hành xử khác và mãi gần đây mới chạy được — đừng dựng quy trình làm việc trên nó.</span></div>
+  <div class="kv"><span class="k">Không giống nhau trên Docker Desktop</span><span class="v">Mặc định, "máy chủ" trên macOS và Windows là cái máy ảo Linux, không phải máy cá nhân của bạn. Docker Desktop từ bản 4.34 có một công tắc: Settings → Resources → Network → "Enable host networking" (phải đăng nhập). Bật lên thì container ở chế độ host dùng được cổng TCP và UDP của máy bạn, theo cả hai chiều. Nhưng chưa ai bật thì nó vẫn tắt, nên đừng dựng quy trình chung của nhóm trên nó.</span></div>
   <div class="kv"><span class="k">Khi nào nó thật sự đúng</span><span class="v">Một agent giám sát buộc phải nhìn thấy các giao diện của máy chủ, một bộ cân bằng tải xử lý hàng chục nghìn kết nối nơi NAT đo được, hoặc phần mềm cần broadcast/multicast. Còn lại: một cổng công bố.</span></div>
 </div>
 <pre><code class="language-bash"><span class="tok-comment"># -p bị lặng lẽ bỏ qua ở chế độ host — để ý dòng cảnh báo</span>
@@ -2010,7 +2010,7 @@ docker run --rm --network host alpine getent hosts localhost</code></pre>
 xin chao tu may Linux
 ::1               localhost  localhost</div>
 <p>Trong ảnh alpine, <code>localhost</code> phân giải ra <code>::1</code> (loopback IPv6) TRƯỚC. Dịch vụ chỉ nghe IPv4 <code>127.0.0.1</code> nên kết nối tới <code>::1</code> bị từ chối — trông y hệt "--network host không chạy". Node từ bản 17 cũng hay dính đúng chuyện này, vì nó giữ nguyên thứ tự địa chỉ mà hệ điều hành trả về. Khi nghi ngờ, gõ thẳng <code>127.0.0.1</code>.</p>
-<p>Thêm hai quan sát thật: <code>docker run --rm --network host alpine hostname</code> in <code>CuongThai</code> — tên của chính máy Linux, vì container chung luôn tên máy; còn trên Mac, cùng lệnh <code>wget http://127.0.0.1:18089/</code> với <code>--network host</code> bị <code>Connection refused</code>: "host" ở đó là máy ảo Linux của Docker Desktop, không phải máy Mac.</p>
+<p>Thêm hai quan sát thật: <code>docker run --rm --network host alpine hostname</code> in <code>my-server</code> — tên của chính máy Linux, vì container chung luôn tên máy; còn trên Mac, cùng lệnh <code>wget http://127.0.0.1:18089/</code> với <code>--network host</code> bị <code>Connection refused</code>: "host" ở đó là máy ảo Linux của Docker Desktop, không phải máy Mac. Đó là cài đặt mặc định. Nếu đã bật "Enable host networking" (Docker Desktop từ 4.34) thì lời gọi tới được máy Mac.</p>
 <table>
 <tr><th>Dùng <code>--network host</code> khi…</th><th>ĐỪNG dùng khi…</th></tr>
 <tr><td>Agent giám sát cần thấy card thật của máy (node-exporter, công cụ đo mạng)</td><td>Chỉ để "sửa" một lỗi kết nối chưa rõ nguyên nhân</td></tr>
@@ -2062,7 +2062,7 @@ inet6 fe80::642f:daff:fee4:22b3/64</div>
 <li>Terminal 2: <code>docker run --rm --add-host=host.docker.internal:host-gateway alpine:3.20 wget -qO- -T 3 http://host.docker.internal:8000/</code>. Ghi kết quả.</li>
 <li>Nếu bước 3 refused (Linux): dừng dịch vụ (<code>Ctrl+C</code>), chạy lại với <code>--bind 0.0.0.0</code>, lặp bước 3.</li>
 <li>Terminal 2: <code>docker run --rm --network host alpine:3.20 wget -qO- -T 3 http://127.0.0.1:8000/</code>. Ghi kết quả, rồi <code>Ctrl+C</code> dừng dịch vụ.</li></ol>
-<p><strong>Đạt khi:</strong> bạn điền được bảng 3 dòng (localhost · host.docker.internal · --network host) cho máy của mình, khớp với bảng Mac/Linux ở trên: Mac lấy được <code>chao nhom</code> ngay ở bước 3 và refused ở bước 5; Linux cần bước 4 rồi mới lấy được ở bước 3, và bước 5 lấy được.</p></div>
+<p><strong>Đạt khi:</strong> bạn điền được bảng 3 dòng (localhost · host.docker.internal · --network host) cho máy của mình, khớp với bảng Mac/Linux ở trên: Mac lấy được <code>chao nhom</code> ngay ở bước 3 và refused ở bước 5 (trừ khi đã bật "Enable host networking"); Linux cần bước 4 rồi mới lấy được ở bước 3, và bước 5 lấy được.</p></div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
@@ -2080,7 +2080,7 @@ inet6 fe80::642f:daff:fee4:22b3/64</div>
 <li><code>localhost</code> trong container là chính container đó — không phải máy chủ, không phải container khác.</li>
 <li>Gọi máy chủ từ container: <code>host.docker.internal</code>; Docker Desktop có sẵn, Linux cần <code>--add-host=host.docker.internal:host-gateway</code> (compose: <code>extra_hosts</code>).</li>
 <li>Trên Linux dịch vụ của máy chủ phải nghe <code>0.0.0.0</code> (hoặc IP cầu); trên Mac Docker Desktop chuyển được cả tới <code>127.0.0.1</code> — khác biệt hay làm vỡ khi lên VPS.</li>
-<li><code>--network host</code> bỏ namespace: <code>-p</code> bị vứt, mất cách ly; trên Mac "host" là máy ảo.</li>
+<li><code>--network host</code> bỏ namespace: <code>-p</code> bị vứt, mất cách ly; trên Mac "host" mặc định là máy ảo.</li>
 <li>Trong alpine, <code>localhost</code> ra <code>::1</code> trước — dịch vụ chỉ nghe IPv4 sẽ refused; gõ <code>127.0.0.1</code> khi nghi ngờ.</li>
 <li><code>--network container:app</code> cho công cụ gỡ lỗi nhìn đúng bằng mắt của app mà không đụng tới ảnh app.</li>
 </ul>

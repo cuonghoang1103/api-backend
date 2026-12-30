@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../_chay.sh"
-bash setup.sh >&2 || exit 1
-bash solution.sh >&2 || exit 1
 khoi doc
-chay 'cat ctx/list' || exit 1
-chay 'docker run --rm --pull=never --name dkp-c65a-run --label dkp.lab=c65a dkp-c65a:ok' || exit 1
-bash cleanup.sh --yes >&2 || exit 1
-mv ctx doc-context || exit 1
+chay "docker run --rm --name dkp-c65a-apk alpine:3.20 apk info -v 2>/dev/null | sort"
 hoc

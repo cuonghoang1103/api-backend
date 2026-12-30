@@ -1,9 +1,15 @@
 #!/usr/bin/env bash
 set -eu
-cat > ctx/Dockerfile <<'EOF'
+docker history dkp-c63a:old
+cat > cards/Dockerfile <<'DOCKER'
+FROM alpine:3.20 AS unpack
+COPY archive.tar /tmp/archive.tar
+RUN mkdir /app && tar -xf /tmp/archive.tar -C /app card.txt
+
 FROM alpine:3.20
-RUN dd if=/dev/zero of=/temp bs=1024 count=256 && echo done > /receipt && rm /temp
-CMD ["cat","/receipt"]
-EOF
-docker build --progress=plain --label dkp.lab=c63a -t dkp-c63a:ok ctx
-docker run --rm --pull=never --name dkp-c63a-run --label dkp.lab=c63a dkp-c63a:ok
+COPY --from=unpack /app /app
+CMD ["cat", "/app/card.txt"]
+DOCKER
+docker build --label dkp.lab=c63a -t dkp-c63a:ok cards
+docker history dkp-c63a:ok
+docker run --rm dkp-c63a:ok

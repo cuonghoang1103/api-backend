@@ -1,0 +1,12 @@
+### loi
+$ docker cp dummy dkp-c74b-copy:/keys/token; echo "exit=$?"
+exit=0
+$ docker exec dkp-c74b-copy ls /keys/token
+ls: /keys/token: No such file or directory
+$ docker diff dkp-c74b-copy
+A /keys
+A /keys/token
+### kiem
+$ bash check.sh
+/keys/token 600
+ĐẠT

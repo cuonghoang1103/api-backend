@@ -1,178 +1,135 @@
+// 4.5 Công thức cho từng loại ứng dụng
 export default [
-{
-  kind: "read",
-  title: ["The inherited server","Máy chủ có sẵn"],
-  terms: [],
-  answer: [
-    ["Both arrays match. The final FROM supplies them.","Hai mảng trùng nhau. FROM cuối cung cấp chúng."],
-    ["COPY adds files. HTML is served after startup. A port cannot select a program.","COPY thêm tệp. HTML được phục vụ sau khi khởi động. Cổng không chọn chương trình."],
-    ["Inspect the base before overriding its script.","Hãy xem ảnh nền trước khi ghi đè script của nó."]
-  ],
-  hints: [
-    ["Compare both arrays.","So hai mảng."],
-    ["Which line selects the base?","Dòng nào chọn nền?"]
-  ],
-  mistakes: [
-    ["You add CMD. It can replace useful defaults.","Bạn thêm CMD vì thấy thiếu lệnh. Thật ra có thể mất mặc định hữu ích."],
-    ["You rely on the port. It runs nothing.","Bạn trông chờ vào cổng vì thấy số 80. Thật ra cổng không chạy chương trình."]
-  ],
-  story: ["A designer ships a static menu. The final recipe has no start command. A reviewer compares the base and the new image.", "Nhóm thiết kế phát hành thực đơn tĩnh. Dockerfile cuối không có lệnh khởi động. Người duyệt so ảnh nền và ảnh mới."],
-  ask: ["Why can the image start a server?","Vì sao ảnh mới vẫn khởi động được máy chủ?"],
-  options: [
-    ["It inherited the startup settings","Nó kế thừa cấu hình khởi động"],
-    ["COPY runs the server","COPY chạy máy chủ"],
-    ["HTML starts nginx","HTML khởi động nginx"],
-    ["Docker chooses a server by port","Docker chọn máy chủ theo cổng"]
-  ],
-  show: "c45b#doc",
-},
-{
-  kind: "predict",
-  title: ["A public link","Đường dẫn công khai"],
-  terms: [],
-  answer: [
-    ["The bundle already contains blue.","Mã trình duyệt đã chứa blue."],
-    ["Green reaches the server environment only. The browser neither joins the values nor loses the first.","Green chỉ vào môi trường máy chủ. Trình duyệt không ghép hai giá trị và cũng không mất giá trị cũ."],
-    ["Build per public configuration or serve a separate runtime config.","Hãy dựng theo từng cấu hình công khai hoặc để máy chủ cấp cấu hình riêng lúc chạy."]
-  ],
-  hints: [
-    ["When is JavaScript generated?","JavaScript sinh lúc nào?"],
-    ["Does the browser read the container environment?","Trình duyệt có đọc môi trường container không?"]
-  ],
-  mistakes: [
-    ["You restart. The bundle stays fixed.","Bạn bật lại máy chủ vì muốn đọc biến mới. Thật ra mã đã đóng gói vẫn giữ nguyên."],
-    ["You use a public prefix for private data. Clients can read it.","Bạn dùng tiền tố công khai vì nghĩ biến chỉ ở máy chủ. Thật ra khách đọc được giá trị."]
-  ],
-  story: ["A Next.js page reads `process.env.NEXT_PUBLIC_SHOP` directly. The build embeds `blue` in the browser bundle. The operator starts the same image with a new value. The page was built for a test shop and the team wants to reuse the bundle for a second shop without compiling it again.", "Trang Next.js đọc trực tiếp `process.env.NEXT_PUBLIC_SHOP`. Lượt dựng nhúng `blue` vào mã trình duyệt. Người vận hành chạy cùng ảnh với giá trị mới. Trang được dựng cho cửa hàng thử nghiệm và nhóm muốn dùng lại mã đã đóng gói cho cửa hàng thứ hai mà không biên dịch lại."],
-  ask: ["What does the browser display?","Trình duyệt hiện gì?"],
-  options: ["blue","green","blue green",["Empty","Chuỗi rỗng"]],
-  show: "docker run -e NEXT_PUBLIC_SHOP=green web",
-},
-{
-  kind: "order",
-  title: ["The production tree","Cây thư viện chạy thật"],
-  terms: [],
-  answer: [
-    ["Build inherits manifests and replaces its own tree. The runtime takes the original tree and output.","Stage build kế thừa bản khai và thay cây thư viện riêng. Stage chạy lấy cây ban đầu và kết quả."],
-    ["The production install lacks the compiler. Copying the build tree would include development tools.","Chỉ cài gói chạy thật thì thiếu trình biên dịch. Chép cây build sẽ mang theo công cụ phát triển."],
-    ["If Prisma generates a client inside node_modules, verify the exact tree being shipped.","Nếu Prisma sinh client trong node_modules, hãy kiểm đúng cây thư viện đem đi."]
-  ],
-  hints: [
-    ["Which stage gets the compiler?","Stage nào nhận trình biên dịch?"],
-    ["Where does dist first exist?","dist xuất hiện đầu tiên ở đâu?"]
-  ],
-  mistakes: [
-    ["You copy build dependencies. They include the compiler.","Bạn chép cây build vì thấy biên dịch thành công. Thật ra cây đó có cả trình biên dịch."],
-    ["You install only production packages. Compilation needs more.","Bạn chỉ cài gói chạy thật vì muốn tiết kiệm. Thật ra biên dịch cần thêm gói."]
-  ],
-  story: ["A TypeScript service needs a compiler and production dependencies. The runtime takes only the production tree and compiled directory.", "Dịch vụ TypeScript cần trình biên dịch và thư viện chạy thật. Stage cuối chỉ lấy cây thư viện chạy thật và thư mục đã biên dịch."],
-  ask: ["Create deps and install production packages, then build with all packages, then copy dependencies before output into a fresh runtime.","Tạo deps và cài gói chạy thật, sau đó biên dịch với đủ gói rồi chép thư viện trước kết quả vào stage chạy mới."],
-  steps: ["FROM node:22-alpine AS deps","WORKDIR /app","COPY package*.json ./","RUN npm ci --omit=dev","FROM deps AS build","RUN npm ci","COPY src ./src","RUN npm run build","FROM node:22-alpine","COPY --from=deps /app/node_modules /app/node_modules","COPY --from=build /app/dist /app/dist"],
-},
-{
-  kind: "manual",
-  title: ["A certificate bundle","Bộ chứng chỉ cho ứng dụng"],
-  terms: ["scratch"],
-  answer: [
-    ["Scratch has no trust store. The named source supplies the bundle.","Scratch không có kho chứng chỉ. Stage có tên cấp bộ chứng chỉ."],
-    ["A static program can still need data files. The text stand-in cannot run.","Chương trình tĩnh vẫn có thể cần tệp dữ liệu. Tệp chữ mô phỏng không chạy được."],
-    ["For Go, build on BUILDPLATFORM with CGO_ENABLED=0 and the target OS and CPU. Test HTTPS with a real binary. Distroless can supply certificates too.","Với Go, hãy dựng trên BUILDPLATFORM với CGO_ENABLED=0 cùng hệ điều hành và CPU đích. Thử HTTPS bằng chương trình thật. Distroless cũng có thể cấp chứng chỉ."]
-  ],
-  hints: [
-    ["Which stage has the bundle?","Stage nào có bộ chứng chỉ?"],
-    ["Where is the final root?","Gốc ảnh cuối nằm ở đâu?"]
-  ],
-  mistakes: [
-    ["You assume static means no data. TLS needs trust roots.","Bạn bỏ chứng chỉ vì thấy chương trình tĩnh. Thật ra TLS vẫn cần nguồn tin cậy."],
-    ["You use RUN in scratch. There is no shell.","Bạn gọi RUN trong scratch vì muốn kiểm tệp. Thật ra ở đó thiếu shell."]
-  ],
-  story: ["A Go tool uses a static binary and needs trusted certificates. For this exercise a text file models the binary. The output is a scratch image for inspection only.", "Công cụ Go chạy tĩnh cần bộ chứng chỉ tin cậy. Bài này dùng tệp chữ thay cho chương trình. Ảnh scratch chỉ để kiểm nội dung."],
-  lab: "c45a",
-  hide: true,
-  steps: [
-    ["Read `ctx/Dockerfile` and the mock file `ctx/tool`.","Đọc `ctx/Dockerfile` và tệp mô phỏng `ctx/tool`."],
-    ["Copy `/etc/ssl/certs/ca-certificates.crt` from stage `certs` to the same path in scratch.","Chép `/etc/ssl/certs/ca-certificates.crt` từ stage `certs` vào cùng đường dẫn trong scratch."],
-    ["Build `dkp-c45a:ok` with label `dkp.lab=c45a` from `ctx`.","Dựng `dkp-c45a:ok` từ `ctx` với nhãn `dkp.lab=c45a`."],
-    ["Inspect the history without running the mock program.","Xem lịch sử ảnh và chỉ kiểm tệp mô phỏng."]
-  ],
-},
-{
-  kind: "manual",
-  title: ["A route without a file","Đường dẫn không có tệp"],
-  terms: [],
-  answer: [
-    ["The server checks the path first. A missing route falls back to the entry page.","Máy chủ tìm đường dẫn trước. Nếu thiếu thì trả trang vào của ứng dụng."],
-    ["Always returning HTML breaks CSS. The base already starts nginx.","Luôn trả HTML sẽ làm hỏng CSS. Ảnh nền đã khởi động nginx."],
-    ["Cache assets for long periods only if names change with content.","Chỉ nên lưu đệm lâu tài nguyên có tên đổi theo nội dung."]
-  ],
-  hints: [
-    ["Which file exists?","Tệp nào có thật?"],
-    ["What is the last fallback?","Đích dự phòng cuối là gì?"]
-  ],
-  mistakes: [
-    ["You return HTML for all paths. CSS breaks.","Bạn trả HTML cho mọi đường dẫn vì muốn hỗ trợ trang con. Thật ra CSS sẽ hỏng."],
-    ["You leave 404 as fallback. The route fails.","Bạn giữ 404 vì nghĩ thiếu tệp là lỗi. Thật ra trang con cần ứng dụng xử lý."]
-  ],
-  story: ["A shop has a client route `/orders`. Nginx must serve the main page there and still return the real file `/theme.css`.", "Trang bán hàng có đường dẫn `/orders` do trình duyệt xử lý. Nginx cần trả trang chính ở đó và vẫn trả đúng tệp `/theme.css`."],
-  lab: "c45b",
-  hide: true,
-  steps: [
-    ["Read `ctx/site.conf` and the two files in `ctx/site`.","Đọc `ctx/site.conf` và hai tệp trong `ctx/site`."],
-    ["Use `try_files` to fall back to `/index.html` when a path is missing.","Dùng `try_files` để trả `/index.html` khi thiếu đường dẫn."],
-    ["Build `dkp-c45b:ok` with label `dkp.lab=c45b` from `ctx`.","Dựng `dkp-c45b:ok` từ `ctx` với nhãn `dkp.lab=c45b`."],
-    ["Check both paths with wget inside the container.","Kiểm cả hai đường dẫn bằng wget trong container."]
-  ],
-},
-{
-  kind: "incident",
-  title: ["A page without pictures","Trang mất hình"],
-  terms: [],
-  answer: [
-    ["Standalone leaves both directories out. Copy them beside the server.","Standalone bỏ cả hai thư mục. Hãy chép vào đúng đường dẫn cạnh máy chủ."],
-    ["HOSTNAME affects listening. Public alone misses CSS. Installing packages cannot recover built assets.","HOSTNAME ảnh hưởng địa chỉ nghe. Chỉ public thì thiếu CSS. Cài gói không lấy lại tài nguyên đã dựng."],
-    ["Test assets after a fresh start. Test localhost separately. A standalone server using the container hostname may need HOSTNAME=0.0.0.0 for a local probe.","Hãy thử tài nguyên sau khi khởi động mới. Kiểm riêng localhost. Máy chủ standalone dùng tên container có thể cần HOSTNAME=0.0.0.0 để phép kiểm nội bộ gọi được."]
-  ],
-  hints: [
-    ["What was copied?","Đã chép những gì?"],
-    ["Which requests reach the server?","Yêu cầu nào tới máy chủ?"]
-  ],
-  mistakes: [
-    ["You change the port. HTTP works.","Bạn đổi cổng vì thấy trang lỗi. Thật ra HTTP đã hoạt động."],
-    ["You copy only CSS. The logo still fails.","Bạn chỉ chép CSS vì muốn sửa giao diện. Thật ra logo vẫn thiếu."]
-  ],
-  story: ["Next.js standalone serves HTML. The browser gets 404 for CSS and a logo from `public`. The build output contains both directories. The release uses the generated server and has no external asset host.", "Next.js standalone trả HTML. Trình duyệt nhận 404 cho CSS và logo từ `public`. Kết quả dựng có đủ hai thư mục. Bản giao dùng máy chủ được sinh tự động và không có nơi phục vụ tài nguyên riêng."],
-  ask: ["Which change brings back both assets?","Thay đổi nào khôi phục cả hai tài nguyên?"],
-  options: [
-    ["Copy `.next/static` and `public` separately","Chép riêng `.next/static` và `public`"],
-    ["Set `HOSTNAME=0.0.0.0`","Đặt `HOSTNAME=0.0.0.0`"],
-    ["Copy only `public`","Chỉ chép `public`"],
-    ["Run `npm ci` in the final stage","Chạy `npm ci` ở stage cuối"]
-  ],
-  show: "COPY --from=build /app/.next/standalone ./",
-},
-{
-  kind: "interview",
-  title: ["A Python service","Dịch vụ Python"],
-  terms: [],
-  answer: [
-    ["I packaged a small API with a driver that needed a compiler. I used Python slim in both stages and installed the build tools and headers in the first. I copied the installed packages from a separate prefix and kept only the runtime library in the last stage. I tested a real database call and set PYTHONUNBUFFERED so startup messages appeared quickly. Slim costs more space than some Alpine builds, but it let us use the wheels we had tested. I also checked the server address from outside the container.","Em từng đóng gói API nhỏ có trình điều khiển cần biên dịch. Em dùng Python slim ở cả hai stage, cài trình biên dịch và tệp tiêu đề ở stage đầu. Em chép gói đã cài từ thư mục riêng và chỉ giữ thư viện lúc chạy ở stage cuối. Em thử gọi cơ sở dữ liệu thật rồi đặt PYTHONUNBUFFERED để thấy log sớm. Slim có thể tốn thêm chỗ so với Alpine nhưng dùng được các gói dựng sẵn đã thử. Em còn kiểm địa chỉ nghe từ bên ngoài container."]
-  ],
-  hints: [
-    ["What does the compiler need?","Trình biên dịch cần gì?"],
-    ["What does the driver load at runtime?","Trình điều khiển nạp gì lúc chạy?"]
-  ],
-  mistakes: [
-    ["You ship the compiler. It is only needed to build.","Bạn mang cả trình biên dịch vì thấy cài gói cần nó. Thật ra lúc chạy thường không cần."],
-    ["You remove every system library. The driver can fail to load.","Bạn bỏ hết thư viện hệ thống vì muốn gọn. Thật ra trình điều khiển có thể không nạp được."]
-  ],
-  ask: ["How do you package a Python service with a compiled database driver?","Bạn đóng gói dịch vụ Python có trình điều khiển cơ sở dữ liệu cần biên dịch thế nào?"],
-  rubric: [
-    ["Separates build tools","Tách công cụ dựng"],
-    ["Keeps runtime libraries","Giữ thư viện lúc chạy"],
-    ["Tests a real call","Thử gọi thật"],
-    ["Names a trade-off","Nêu điểm trừ"]
-  ],
-  follow: ["Why can a local probe pass while published requests fail?","Vì sao kiểm nội bộ qua mà gọi qua cổng đã mở lại hỏng?"],
-  followAnswer: ["The service may listen on 127.0.0.1 alone. Check the bind address and use 0.0.0.0 if appropriate.","Dịch vụ có thể chỉ nghe trên 127.0.0.1. Hãy kiểm địa chỉ nghe và dùng 0.0.0.0 nếu phù hợp."],
-},
+{ kind:'read', title:['A menu without a start command','Thực đơn không có lệnh khởi động'], terms:['ENTRYPOINT','CMD'],
+  story:['The Dockerfile of a menu page has only two lines and no CMD. The reviewer wants to send it back as unfinished. Trinh compares the settings of both images before she answers.',
+    'Dockerfile của trang thực đơn chỉ có hai dòng và không có CMD. Người duyệt định trả về vì cho là viết chưa xong. Trinh so cấu hình của hai ảnh trước khi trả lời.'],
+  show:'c45b#doc',
+  ask:['Is the start command missing?','Có thiếu lệnh khởi động không?'],
+  options:[['No, the image inherits it from `nginx:1.27-alpine`','Không, ảnh được thừa hưởng từ `nginx:1.27-alpine`'],
+    ['No, `index.html` starts the server when it is opened','Không, mở `index.html` là máy chủ tự chạy'],
+    ['Yes, it only works if you add one to `docker run`','Có, phải gõ thêm lệnh khi `docker run` mới chạy'],
+    ['Yes, inspect shows the base image by mistake','Có, inspect đang hiện nhầm của ảnh nền']],
+  answer:[['The last two outputs are identical. FROM takes over the files and also the settings of the base image, and those stay as long as no line below replaces them. So the finished image starts nginx.',
+      'Hai kết quả cuối giống hệt nhau. FROM lấy cả tệp lẫn cấu hình của ảnh nền, và cấu hình đó còn nguyên chừng nào chưa có dòng nào bên dưới thay nó. Vậy ảnh này chạy lên là có nginx.'],
+    ['An HTML file is only delivered, it starts nothing. A command after `docker run` is needed only when an image has neither ENTRYPOINT nor CMD. And inspect was asked for `dkp-c45b:menu`, it answers for exactly this image.',
+      'Tệp HTML chỉ được gửi đi, nó không khởi động gì cả. Chỉ khi ảnh không có cả ENTRYPOINT lẫn CMD thì mới bắt buộc gõ lệnh sau `docker run`. Còn inspect thì được hỏi về `dkp-c45b:menu`, nên nó trả lời đúng về ảnh này.'],
+    ['Short Dockerfiles are normal for static pages. Be careful with your own ENTRYPOINT: in a child image it also removes the inherited CMD.',
+      'Dockerfile ngắn như vậy là bình thường với trang tĩnh. Chỉ cẩn thận khi tự viết ENTRYPOINT: ở ảnh con, dòng đó xoá luôn cả CMD được thừa hưởng.']],
+  hints:[['Compare the last two lines of output word by word.','So từng chữ hai dòng kết quả cuối.'],
+    ['What else does FROM bring along besides files?','Ngoài tệp ra, FROM còn mang theo gì?']],
+  mistakes:[['You add `CMD ["nginx"]`, because every Dockerfile should have one. Then nginx goes into the background and the container ends.',
+      'Bạn thêm `CMD ["nginx"]` vì nghĩ Dockerfile nào cũng phải có. Thật ra thiếu `daemon off;` thì nginx chạy nền và container tắt luôn.'],
+    ['You judge an image by its Dockerfile alone. Half of it may come from the base.',
+      'Bạn chỉ đọc Dockerfile rồi kết luận về ảnh vì tưởng mọi thứ nằm ở đó. Thật ra có khi một nửa đến từ ảnh nền.']] },
+{ kind:'predict', title:['The green shop stays blue','Cửa hàng xanh lá vẫn xanh dương'], terms:['environment variable'],
+  story:['The build of this page writes the value of NEXT_PUBLIC_SHOP into the JavaScript file that browsers download. It was built with `blue`. For the second shop Hoàng starts the same image with another value.',
+    'Khi dựng trang này, giá trị của NEXT_PUBLIC_SHOP được ghi thẳng vào tệp JavaScript mà trình duyệt tải về. Ảnh đã dựng với `blue`. Tới cửa hàng thứ hai, Hoàng chạy đúng ảnh đó với một giá trị khác.'],
+  show:'$ docker run --rm -e NEXT_PUBLIC_SHOP=green dkp-c45a:web\nconst shop = "????";',
+  ask:['Which word stands between the quotes?','Chữ nào nằm giữa hai dấu nháy?'],
+  options:['blue','green',['Nothing, the quotes are empty','Không có gì, để trống'],['Both, blue and then green','Cả hai, blue rồi tới green']],
+  after:'c45a#doan',
+  answer:[['The file was written during the build, and the word `blue` is part of its text. `-e` changes the environment of the server program. It does not open finished files and edit them.',
+      'Tệp được ghi từ lúc dựng, chữ `blue` đã là một phần nội dung của nó. `-e` chỉ đổi môi trường của chương trình máy chủ. Nó không mở tệp đã xong ra để sửa.'],
+    ['Green does arrive in the container, but nobody reads it there. An empty text would mean that the value was missing at the build. Two values never appear, because the text is replaced once and then done.',
+      'Green có vào tới container, chỉ là ở đó chẳng ai đọc nó. Trống thì phải là lúc dựng thiếu giá trị. Còn hai giá trị cùng hiện thì không thể, vì chữ chỉ được thay một lần rồi thôi.'],
+    ['In Next.js every name with NEXT_PUBLIC_ behaves like this, in Vite it is VITE_. Either build one image per shop, or let the page ask the server for its settings. And never put a secret behind such a name: every visitor can read it.',
+      'Trong Next.js, tên nào có NEXT_PUBLIC_ cũng như vậy, bên Vite thì là VITE_. Hoặc dựng cho mỗi cửa hàng một ảnh, hoặc để trang hỏi máy chủ lấy cấu hình. Và đừng bao giờ đặt bí mật vào tên kiểu này, khách nào cũng đọc được.']],
+  hints:[['When was the JavaScript file written?','Tệp JavaScript được ghi lúc nào?'],
+    ['Who reads the environment of the container, and who runs this file?','Ai đọc môi trường của container, còn ai chạy tệp này?']],
+  mistakes:[['You restart the container a few times. The file does not change by that.',
+      'Bạn khởi động lại container vài lần vì nghĩ nó chưa nhận biến. Thật ra tệp không vì thế mà đổi.'],
+    ['You expect the same behaviour for all variables. Values read only on the server do change with `-e`.',
+      'Bạn kết luận là `-e` vô dụng với Next.js vì thấy lần này không ăn. Thật ra biến chỉ đọc ở phía máy chủ thì vẫn đổi được.']] },
+{ kind:'order', title:['Eight lines for a static page','Tám dòng cho một trang tĩnh'], terms:['stage','lockfile'],
+  story:['A React page is compiled with Node, and the result in `/app/dist` is a set of plain files. The first stage should install and compile, the second one only deliver the files with nginx. After a change in the source code the packages should not be installed again.',
+    'Một trang React được biên dịch bằng Node, kết quả trong `/app/dist` chỉ là các tệp tĩnh. Stage đầu lo cài đặt và biên dịch, stage sau chỉ việc phục vụ các tệp đó bằng nginx. Khi sửa mã nguồn thì không phải cài lại thư viện.'],
+  ask:['Put the lines in the right order.','Xếp các dòng cho đúng thứ tự.'],
+  steps:['FROM node:22-alpine AS build','WORKDIR /app','COPY package.json package-lock.json ./','RUN npm ci','COPY . .','RUN npm run build','FROM nginx:1.27-alpine','COPY --from=build /app/dist /usr/share/nginx/html'],
+  answer:[['The first stage needs Node, a folder, the two package files, the packages, then the source code and the compiler. A new FROM begins the second stage, and the last line fetches only the finished folder from the first.',
+      'Stage đầu cần Node, một thư mục, hai tệp khai gói, các gói, rồi mới tới mã nguồn và bước biên dịch. Dòng FROM mới mở ra stage thứ hai, và dòng cuối chỉ lấy đúng thư mục thành phẩm từ stage đầu.'],
+    ['With `COPY . .` before `npm ci` the page would build as well, but every changed letter in the code would install all packages again. That is why the package files come first, on their own.',
+      'Để `COPY . .` trước `npm ci` thì vẫn dựng được, nhưng sửa một chữ trong mã là phải cài lại toàn bộ thư viện. Vì vậy hai tệp khai gói mới được chép riêng và chép trước.'],
+    ['The finished image contains no Node, no source code and no `node_modules`. This pattern fits React, Vue, Angular and documentation sites, only the name of the output folder changes.',
+      'Ảnh cuối không có Node, không có mã nguồn, cũng không có `node_modules`. Khuôn này dùng được cho React, Vue, Angular lẫn trang tài liệu, chỉ khác tên thư mục kết quả.']],
+  hints:[['Which stage may know Node, and which one only nginx?','Stage nào được có Node, stage nào chỉ cần nginx?'],
+    ['Files that rarely change go in before files that change every day.','Tệp ít đổi đi trước, tệp ngày nào cũng đổi đi sau.']],
+  mistakes:[['You put npm and nginx into one stage. It works, and the image weighs several times as much.',
+      'Bạn gộp Node và nginx vào một stage vì đỡ phải nghĩ. Thật ra vẫn chạy, chỉ là ảnh nặng gấp mấy lần.'],
+    ['You forget `--from=build`. COPY then looks for the folder on your computer.',
+      'Bạn bỏ quên `--from=build` vì thư mục trông rất quen. Thật ra khi đó COPY đi tìm nó trên máy của bạn.']] },
+{ kind:'manual', lab:'c45a', title:['Only the finished page','Chỉ giao trang đã xong'], terms:['stage'],
+  story:['The menu page of a café is made by `build.sh`, which turns `menu.txt` into `dist/index.html`. The present Dockerfile does everything inside nginx, so visitors can also download the script, the raw list and a note about higher prices.',
+    'Trang thực đơn của một quán cà phê do `build.sh` tạo ra: script này biến `menu.txt` thành `dist/index.html`. Dockerfile hiện giờ làm hết mọi việc ngay trong ảnh nginx, nên khách tải được cả script, danh sách thô lẫn một ghi chú về chuyện sắp tăng giá.'],
+  steps:[['List `/usr/share/nginx/html` in `dkp-c45a:old` and see what visitors can download.','Liệt kê `/usr/share/nginx/html` trong `dkp-c45a:old` để thấy khách tải được những gì.'],
+    ['Write two stages in `cafe/Dockerfile`: run `build.sh` on `alpine:3.20`, then copy only the content of `dist` into `nginx:1.27-alpine`.','Viết `cafe/Dockerfile` thành hai stage: chạy `build.sh` trên `alpine:3.20`, rồi chỉ chép nội dung của `dist` sang `nginx:1.27-alpine`.'],
+    ['Build `dkp-c45a:ok` from `cafe` with the label `dkp.lab=c45a`.','Dựng `dkp-c45a:ok` từ `cafe` với nhãn `dkp.lab=c45a`.'],
+    ['List the same folder in the new image. `50x.html` comes with nginx and may stay.','Liệt kê lại thư mục đó trong ảnh mới. `50x.html` là của nginx có sẵn, để nguyên cũng được.']],
+  answer:[['The first stage may be untidy, because nothing of it is delivered. The line `COPY --from=build /src/dist /usr/share/nginx/html` is the only door between the two, and only the finished page goes through.',
+      'Stage đầu có bừa bộn cũng không sao, vì không thứ gì trong đó được giao đi. Dòng `COPY --from=build /src/dist /usr/share/nginx/html` là cánh cửa duy nhất giữa hai bên, và chỉ trang đã xong đi qua.'],
+    ['Deleting the extra files in a RUN step also cleans the folder. But then you need a complete list of what to delete, and a new draft next week is public again. The script adds a dish to `menu.txt` and builds once more, so a page made by hand does not pass.',
+      'Xoá các tệp thừa bằng một bước RUN thì thư mục cũng sạch. Nhưng bạn phải kể đủ tên từng tệp, và tuần sau có bản nháp mới là lại lộ. Script kiểm còn thêm một món vào `menu.txt` rồi dựng lại, nên trang viết tay sẽ không qua được.'],
+    ['Look into the public folder of your own images once in a while. Source maps, `.git` and backup files are found there more often than you would think.',
+      'Thỉnh thoảng hãy nhìn vào thư mục công khai trong ảnh của chính bạn. Source map, thư mục `.git`, tệp sao lưu nằm trong đó nhiều hơn bạn tưởng.']],
+  hints:[['The first stage needs a name, so that the second can refer to it.','Stage đầu cần một cái tên để stage sau gọi tới.'],
+    ['build.sh creates dist in the folder it runs in.','build.sh tạo dist ngay trong thư mục mà nó đang chạy.']],
+  mistakes:[['You copy `/src` instead of `/src/dist`. Then everything is public again.',
+      'Bạn chép `/src` thay vì `/src/dist` vì lấy cả thư mục cho chắc. Thật ra như vậy mọi thứ lại công khai như cũ.'],
+    ['You add your own CMD to the last stage. nginx already brings the right one.',
+      'Bạn thêm CMD vào stage cuối vì sợ thiếu lệnh chạy. Thật ra ảnh nginx đã mang sẵn lệnh đúng.']] },
+{ kind:'manual', lab:'c45b', title:['A page address without a file','Địa chỉ có thật, tệp thì không'], terms:[],
+  story:['The shop is one HTML page. When you click on "Orders", the browser shows the address `/orders`, and JavaScript draws the content. But whoever reloads this address gets 404, because nginx looks for a file with that name. The style file must keep working.',
+    'Cửa hàng này chỉ có một trang HTML. Bấm vào "Đơn hàng" thì trình duyệt hiện địa chỉ `/orders`, còn nội dung do JavaScript vẽ ra. Nhưng ai tải lại đúng địa chỉ đó thì nhận 404, vì nginx đi tìm một tệp trùng tên. Tệp giao diện thì vẫn phải chạy như thường.'],
+  steps:[['Read `shop/site.conf` and look at the files in `shop/site`.','Đọc `shop/site.conf` và xem các tệp trong `shop/site`.'],
+    ['Change the line `try_files` so that nginx answers with `/index.html` when it finds nothing.','Sửa dòng `try_files` để nginx trả `/index.html` khi không tìm thấy gì.'],
+    ['Build `dkp-c45b:ok` from `shop` with the label `dkp.lab=c45b`. The script starts the image and calls both addresses.','Dựng `dkp-c45b:ok` từ `shop` với nhãn `dkp.lab=c45b`. Script kiểm sẽ tự chạy ảnh và gọi cả hai địa chỉ.']],
+  after:'c45b#truoc',
+  answer:[['`try_files $uri $uri/ /index.html` reads like a list of attempts: the file, then a folder, then the start page. `/theme.css` is found in the first attempt and keeps its type `text/css`. `/orders` reaches the third one.',
+      '`try_files $uri $uri/ /index.html` đọc như một danh sách thử lần lượt: tệp, rồi thư mục, rồi trang chính. `/theme.css` được tìm thấy ngay lần đầu nên vẫn mang kiểu `text/css`. `/orders` thì tới lần thứ ba mới có.'],
+    ['Writing only `/index.html` into the line would send HTML for the style file too, and the page would lose its colours. Making a file named `orders` would help one address, and the application has dozens.',
+      'Nếu trong dòng đó chỉ ghi `/index.html` thì gọi tệp giao diện cũng ra HTML, trang sẽ mất hết màu. Tạo hẳn một tệp tên `orders` thì cứu được một địa chỉ, mà ứng dụng có tới mấy chục cái.'],
+    ['"It works until I press F5" is the typical sentence for this mistake after the first release of a React or Vue application.',
+      '"Đang chạy bình thường, bấm F5 là 404" là câu than điển hình sau lần đầu phát hành một ứng dụng React hay Vue.']],
+  hints:[['The last entry of try_files is what nginx uses when all others fail.','Mục cuối của try_files là thứ nginx dùng khi các mục trước đều không có.'],
+    ['After a change in site.conf the image must be built again.','Sửa site.conf xong phải dựng lại ảnh.']],
+  mistakes:[['You add a separate block `location /orders`, because only this address was reported. Every other page address of the application fails in the same way.',
+      'Bạn thêm một khối `location /orders` riêng vì chỉ thấy địa chỉ đó hỏng. Thật ra địa chỉ con nào của ứng dụng cũng hỏng như vậy.'],
+    ['You test only `/orders`. A broken style file is easy to miss with curl.',
+      'Bạn chỉ thử `/orders` vì đó là chỗ báo lỗi. Thật ra phải thử cả `/theme.css`, giao diện hỏng thì nhìn bằng curl rất khó thấy.']] },
+{ kind:'incident', title:['The text is there, the pictures are not','Có chữ mà không có hình'], terms:['stage'],
+  story:['A Next.js shop is built with `output: "standalone"`, which puts a small server into `.next/standalone`. After the release the page shows its text, but every request below `/_next/static` and the logo from `public` answer 404. The build stage contains all the folders.',
+    'Một cửa hàng Next.js được dựng với `output: "standalone"`, tuỳ chọn này gom một máy chủ gọn vào `.next/standalone`. Phát hành xong, trang hiện chữ bình thường nhưng mọi yêu cầu dưới `/_next/static` và logo trong `public` đều trả 404. Ở stage build thì các thư mục vẫn đủ.'],
+  show:'FROM node:22-alpine\nWORKDIR /app\nCOPY --from=build /app/.next/standalone ./\nCMD ["node", "server.js"]',
+  ask:['Which lines bring back both, the styles and the logo?','Thêm những dòng nào thì có lại cả giao diện lẫn logo?'],
+  options:[['COPY for `.next/static` and COPY for `public`','COPY cho `.next/static` và COPY cho `public`'],
+    ['COPY for `public` only','Chỉ COPY cho `public`'],
+    ['`RUN npm ci` in the last stage','`RUN npm ci` trong stage cuối'],
+    ['`ENV HOSTNAME=0.0.0.0` before CMD','`ENV HOSTNAME=0.0.0.0` trước CMD']],
+  answer:[['The standalone folder contains the server and the libraries it needs. Next.js leaves out the static files on purpose, because many teams deliver them from another server. So they have to be copied: `COPY --from=build /app/.next/static ./.next/static` and `COPY --from=build /app/public ./public`.',
+      'Thư mục standalone gồm máy chủ và những thư viện nó cần. Next.js cố ý không gom các tệp tĩnh vào, vì nhiều nhóm phục vụ chúng từ một máy chủ khác. Vậy nên phải tự chép: `COPY --from=build /app/.next/static ./.next/static` và `COPY --from=build /app/public ./public`.'],
+    ['`public` alone brings the logo and not the styles. `npm ci` installs packages, but the missing files are results of the build. `HOSTNAME` decides from where the server can be reached, and it is reachable: the text arrives.',
+      'Chỉ có `public` thì được logo mà vẫn mất giao diện. `npm ci` cài thư viện, trong khi thứ đang thiếu là kết quả của lượt dựng. `HOSTNAME` quyết định gọi máy chủ từ đâu được, mà máy chủ thì vẫn gọi được, bằng chứng là chữ đã hiện.'],
+    ['A quick look at the page would have shown it. Add one request for a style file to your test after the release, not only one for the start page.',
+      'Chỉ cần mở trang ra nhìn là thấy ngay. Phép kiểm sau phát hành nên gọi thêm một tệp giao diện, đừng chỉ gọi trang chủ.']],
+  hints:[['Two different groups of files are missing.','Có hai nhóm tệp khác nhau đang thiếu.'],
+    ['What does the last stage take from the build stage?','Stage cuối lấy những gì từ stage build?']],
+  mistakes:[['You copy the whole `/app` from the build stage. The page is complete, and the small image is gone.',
+      'Bạn chép cả `/app` từ stage build vì như vậy chắc chắn đủ. Thật ra trang đủ thật, nhưng ảnh nhỏ gọn thì mất luôn.'],
+    ['You copy `static` to `./static`. The server looks for it below `.next`.',
+      'Bạn chép vào `./static` vì địa chỉ có chữ static. Thật ra máy chủ tìm nó bên trong `.next`.']] },
+{ kind:'interview', title:['Packing a Python service','Đóng gói một dịch vụ Python'], terms:[],
+  ask:['You have to put a Python API with a database driver into an image. Describe your Dockerfile and the reason for each choice.','Bạn phải đóng gói một API Python có thư viện kết nối cơ sở dữ liệu. Hãy mô tả Dockerfile và lý do của từng lựa chọn.'],
+  answer:[['I start from python slim, not Alpine, because most ready-made packages are published for the library that Debian uses. In the first stage I install the compiler and the headers and put all packages into a virtual environment. The second stage copies only this folder, plus the one system library the driver loads at run time. The requirements file is copied before the code, so a code change does not install anything. I set PYTHONUNBUFFERED, otherwise the log arrives late, and the server listens on 0.0.0.0. The price is about a hundred megabytes more than Alpine. I accept that, because builds are faster and I meet fewer surprises.',
+    'Em chọn python bản slim chứ không phải Alpine, vì đa số gói dựng sẵn được phát hành cho thư viện C mà Debian dùng. Stage đầu em cài trình biên dịch, tệp tiêu đề, rồi đưa hết gói vào một môi trường ảo. Stage sau chỉ chép thư mục đó, thêm đúng thư viện hệ thống mà phần kết nối cần lúc chạy. Tệp requirements được chép trước mã nên sửa mã không phải cài lại. Em đặt PYTHONUNBUFFERED để log ra ngay, và cho máy chủ nghe ở 0.0.0.0. Cái giá là nặng hơn Alpine cỡ trăm MB, đổi lại dựng nhanh và ít gặp chuyện bất ngờ.']],
+  rubric:[['Gives a reason for the base image','Có lý do khi chọn ảnh nền'],
+    ['Leaves the compiler in the first stage','Để trình biên dịch lại ở stage đầu'],
+    ['Copies requirements before the code','Chép requirements trước mã'],
+    ['Thinks of the log and the listening address','Nhớ tới log và địa chỉ nghe']],
+  follow:['Calls from inside the container work, calls through the published port do not. What do you check first?','Gọi từ trong container thì được, gọi qua cổng đã mở thì không. Bạn kiểm gì trước?'],
+  followAnswer:['The address the server listens on. With 127.0.0.1 it only hears calls from its own container.','Địa chỉ mà máy chủ đang nghe. Nghe ở 127.0.0.1 thì nó chỉ nhận lời gọi từ chính container đó.'],
+  hints:[['Follow the order of a Dockerfile: base, packages, code, start.','Đi theo thứ tự của Dockerfile: ảnh nền, thư viện, mã, khởi động.'],
+    ['Say what is needed at the build and what is needed later.','Nói rõ thứ nào cần lúc dựng, thứ nào cần về sau.']],
+  mistakes:[['You take Alpine because it is the smallest. Some packages must then be compiled during every fresh build.',
+      'Bạn chọn Alpine vì nó nhỏ nhất. Thật ra gói nào không có bản dựng sẵn cho Alpine thì phải biên dịch, lượt dựng lâu hơn hẳn.'],
+    ['You remove all system libraries from the second stage. The driver then fails at the first query.',
+      'Bạn bỏ hết thư viện hệ thống ở stage sau vì muốn ảnh gọn. Thật ra thư viện kết nối cần một tệp trong số đó mới nạp được.']] },
 ]

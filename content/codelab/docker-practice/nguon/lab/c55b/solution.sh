@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 set -eu
-cat > ctx/Dockerfile <<'EOF'
-FROM alpine:3.20
-RUN sleep 1 && echo left > /left
+cat > pair/Dockerfile <<'DOCKER'
+FROM alpine:3.20 AS left
+RUN sleep 3 && echo "label A" > /left.txt
+
 FROM alpine:3.20 AS right
-RUN sleep 1 && echo right > /right
+RUN sleep 3 && echo "label B" > /right.txt
+
 FROM alpine:3.20
-COPY --from=0 /left /left
-COPY --from=right /right /right
-CMD ["cat","/left","/right"]
-EOF
-time docker build --progress=plain --label dkp.lab=c55b -t dkp-c55b:ok --no-cache ctx
-docker run --rm --pull=never --name dkp-c55b-run --label dkp.lab=c55b dkp-c55b:ok
+COPY --from=left /left.txt /
+COPY --from=right /right.txt /
+CMD ["cat", "/left.txt", "/right.txt"]
+DOCKER
+time docker build --label dkp.lab=c55b --no-cache -t dkp-c55b:ok pair
+docker run --rm dkp-c55b:ok

@@ -1,0 +1,35 @@
+### doc
+$ cat desk/Dockerfile
+FROM alpine:3.20
+COPY cards.tar /keep/
+ADD cards.tar /open/
+$ docker run --rm dkp-c42a:desk ls /keep /open
+/keep:
+cards.tar
+
+/open:
+card-1.txt
+card-2.txt
+### doan
+$ docker run --name dkp-c42a-one dkp-c42a:queue
+2
+$ docker run --name dkp-c42a-two dkp-c42a:queue
+2
+$ docker container inspect dkp-c42a-one --format '{{range .Mounts}}{{.Type}} {{.Destination}} {{.Name}}{{end}}'
+volume /tally d72449bfdc9fedc9cc03292bc3b2a65fc15ddc562e72b08ae44df242a8a218cf
+$ docker container inspect dkp-c42a-two --format '{{range .Mounts}}{{.Type}} {{.Destination}} {{.Name}}{{end}}'
+volume /tally afe3a32f69529e64c9e40c4c62fb0c883c6901b6311b356add487c2b96c22c70
+### truoc
+$ docker history dkp-c42a:old --format '{{.Size}}  {{.CreatedBy}}'
+0B  CMD ["ls" "-ln" "/data"]
+0B  USER 1001
+3.01MB  RUN /bin/sh -c chown -R 1001:1001 /data # bu…
+3.01MB  COPY data /data # buildkit
+0B  CMD ["/bin/sh"]
+9.44MB  ADD alpine-minirootfs-3.20.10-x86_64.tar.gz …
+### kiem
+$ bash check.sh
+ok  19.1MB
+old  25.1MB
+owner 1001:1001
+ĐẠT

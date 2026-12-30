@@ -1,0 +1,36 @@
+### doc
+$ touch words/words.txt
+$ docker build --progress=plain -t dkp-c51a:words words 2>&1 | grep -E '^#[0-9]+ (\[|CACHED|DONE)'
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/alpine:3.20
+#2 DONE 0.1s
+#3 [internal] load .dockerignore
+#3 DONE 0.0s
+#4 [1/3] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#4 DONE 0.0s
+#5 [internal] load build context
+#5 DONE 0.0s
+#6 [2/3] COPY words.txt /words.txt
+#6 CACHED
+#7 [3/3] RUN sort /words.txt > /sorted.txt
+#7 CACHED
+#8 DONE 0.1s
+### thu
+$ docker build -q -t dkp-c51a:new book
+sha256:c1026b2b412a1afe29ea57f5311116df9dae0b9b7812254e0800562b756c412c
+$ docker run --rm dkp-c51a:old
+catalog 2026-12-30 20:02:33
+stamp   2026-12-30 20:02:33
+$ docker run --rm dkp-c51a:new
+catalog 2026-12-30 20:02:33
+stamp   2026-12-30 20:02:33
+### kiem
+$ bash check.sh
+dkp-c51a:old
+catalog 2026-12-30 20:02:33
+stamp   2026-12-30 20:02:33
+dkp-c51a:new
+catalog 2026-12-30 20:02:33
+stamp   2026-12-30 20:02:46
+ĐẠT

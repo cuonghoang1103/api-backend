@@ -1,8 +1,8 @@
 // 3.3 Registry: đẩy và kéo
 export default [
 { kind:'read', title:['A digest is not a receipt','Có digest chưa phải đã đẩy lên'], terms:['registry','digest'],
-  story:['Bích asks whether the image is already in the registry. A colleague sends this output from his laptop and writes: "It has a digest, so it must be uploaded." Bích is not sure.',
-    'Bích hỏi ảnh đã có trên kho chưa. Đồng nghiệp gửi đoạn output này từ laptop của anh ấy, kèm câu: "Có digest rồi nghĩa là đã đẩy lên". Bích thấy chưa chắc.'],
+  story:['Bích asks whether the image is already in the registry of the team, `registry.example.com`. A colleague sends this output from his laptop and writes: "It has a digest, so it must be uploaded." Bích is not sure.',
+    'Bích hỏi ảnh đã có trên kho của nhóm, `registry.example.com`, hay chưa. Đồng nghiệp gửi đoạn output này từ laptop của anh ấy, kèm câu: "Có digest rồi nghĩa là đã đẩy lên". Bích thấy chưa chắc.'],
   show:'c33a#doc',
   ask:['Does this output prove that the image was pushed?','Output này có chứng minh ảnh đã được đẩy lên không?'],
   options:[['No, both commands only read this laptop','Không, cả hai lệnh chỉ đọc trên laptop này'],

@@ -1,183 +1,135 @@
+// 6.3 Cắt dung lượng
 export default [
-{
-  kind: "read",
-  title: ["A large temporary file","Tệp tạm chiếm chỗ"],
-  terms: [],
-  answer: [
-    ["History lists the newest step first. The write has a nonzero size and deletion only hides the lower file.","Lịch sử xếp bước mới nhất lên đầu. Lần ghi có dung lượng và lần xoá chỉ che tệp tầng dưới."],
-    ["The deletion records a marker. CMD is metadata and the base predates this file.","Lần xoá ghi dấu. CMD là cấu hình và nền có từ trước tệp này."],
-    ["Check layer sizes even if the live directory looks empty.","Hãy kiểm dung lượng tầng dù thư mục lúc chạy trông rỗng."]
-  ],
-  hints: [
-    ["Read history from the bottom.","Đọc lịch sử từ dưới lên."],
-    ["Which command first wrote the bytes?","Lệnh nào ghi byte đầu tiên?"]
-  ],
-  mistakes: [
-    ["You look only at du. It misses hidden data.","Bạn chỉ xem du vì thấy thư mục rỗng. Thật ra tệp bị che vẫn nằm trong tầng."],
-    ["You read the top row as the first step. It is newest.","Bạn coi dòng đầu là bước đầu vì quen đọc xuôi. Thật ra đó là bước mới nhất."]
-  ],
-  story: ["A packaging job creates a temporary file and deletes it in the next step. The engineer checks history to find out why the image still takes space.", "Việc đóng gói tạo tệp tạm rồi xoá ở bước sau. Kỹ sư xem lịch sử để hiểu vì sao ảnh vẫn tốn chỗ."],
-  ask: ["Which row accounts for the temporary data?","Dòng nào chứa dữ liệu tạm?"],
-  options: [
-    ["The earlier write","Lần ghi trước đó"],
-    ["The later deletion","Lần xoá sau đó"],
-    ["The CMD row","Dòng CMD"],
-    ["The base image alone","Chỉ ảnh nền"]
-  ],
-  show: "c63a#doc",
-},
-{
-  kind: "predict",
-  title: ["A migrated gate","Cổng kiểm sau khi đổi máy"],
-  terms: [],
-  answer: [
-    ["The compressed count can be smaller than the old measurement.","Số byte nén có thể nhỏ hơn số đo cũ."],
-    ["Inspect reads metadata. It does not compress files, measure CPU or remove layers.","Inspect đọc thông tin ảnh. Nó không nén tệp, đo CPU hay xoá tầng."],
-    ["Calibrate against both columns on the actual CI machine.","Hãy đối chiếu cả hai cột trên đúng máy CI."]
-  ],
-  hints: [
-    ["Which number is being compared?","Con số nào được so?"],
-    ["What changed besides the image?","Ngoài ảnh thì thứ gì đã đổi?"]
-  ],
-  mistakes: [
-    ["You trust a familiar field. Its meaning changed.","Bạn tin trường quen thuộc vì thấy cùng tên. Thật ra ý nghĩa số đo đã đổi."],
-    ["You compare unrelated units. The limit is in bytes.","Bạn so khác đơn vị vì thấy cùng con số. Thật ra ngưỡng tính bằng byte."]
-  ],
-  story: ["A CI worker used to report uncompressed bytes in `.Size`. Its replacement reports compressed bytes. The team kept the same limit for the same image. The policy was written to prevent an unpacked deployment from exceeding the space available on a small server.", "Máy CI cũ báo số byte giải nén ở `.Size`. Máy mới báo số byte nén. Nhóm giữ nguyên ngưỡng cho cùng ảnh. Chính sách ban đầu nhằm tránh việc giải nén ảnh vượt chỗ trống trên máy chủ nhỏ."],
-  ask: ["What risk does this create?","Rủi ro nào xuất hiện?"],
-  options: [
-    ["A large unpacked image can pass","Ảnh giải nén lớn vẫn có thể qua"],
-    ["The image is automatically compressed again","Ảnh tự nén lại lần nữa"],
-    ["The old limit now measures CPU","Ngưỡng cũ nay đo CPU"],
-    ["The image loses its layers","Ảnh mất tầng"]
-  ],
-  show: "docker image inspect app --format '{{.Size}}'",
-},
-{
-  kind: "order",
-  title: ["Find the largest package","Tìm gói lớn nhất"],
-  terms: [],
-  answer: [
-    ["The first two commands measure the image and its history. The others inspect current files.","Hai lệnh đầu đo ảnh và lịch sử. Hai lệnh sau kiểm tệp hiện có."],
-    ["A directory listing cannot explain hidden layers. A history row cannot name every package inside a copy.","Danh sách thư mục không giải thích tầng bị che. Một dòng lịch sử không kể hết gói trong COPY."],
-    ["Check hidden folders separately. Tools such as dive can estimate wasted bytes.","Hãy kiểm riêng thư mục ẩn. Công cụ như dive có thể ước lượng dung lượng lãng phí."]
-  ],
-  hints: [
-    ["Which command sees old layers?","Lệnh nào thấy tầng cũ?"],
-    ["Which one ranks children?","Lệnh nào xếp hạng mục con?"]
-  ],
-  mistakes: [
-    ["You use plain sorting. Units differ.","Bạn sắp chữ thông thường vì thấy có số. Thật ra đơn vị có thể khác nhau."],
-    ["You ignore hidden folders. The glob skips them.","Bạn bỏ thư mục ẩn vì thấy đã dùng sao. Thật ra mẫu đó bỏ qua tên bắt đầu bằng dấu chấm."]
-  ],
-  story: ["A service image has a shell and GNU du. The reviewer wants to separate a large base from a bulky dependency directory. The image already exists locally and the final command must list the five largest visible entries in descending order.", "Ảnh dịch vụ có shell và GNU du. Người duyệt muốn phân biệt ảnh nền lớn với thư mục thư viện nặng. Ảnh đã có sẵn trên máy. Lệnh cuối phải liệt kê năm mục hiện được có dung lượng lớn nhất theo thứ tự giảm dần."],
-  ask: ["Read both image sizes, inspect layer sizes, measure the dependency directory, then rank its visible children.","Đọc hai kích thước ảnh, xem dung lượng tầng, đo thư mục thư viện rồi xếp hạng các mục con hiện được."],
-  steps: ["docker images api","docker history api --format '{{.Size}} {{.CreatedBy}}'","docker run --rm api du -sh /app/node_modules","docker run --rm api sh -c 'du -sh /app/node_modules/* | sort -hr | head -5'"],
-},
-{
-  kind: "manual",
-  title: ["Clean before committing","Dọn trước khi ghi tầng"],
-  terms: [],
-  answer: [
-    ["The temporary file is gone before the layer is saved.","Tệp tạm biến mất trước khi lưu tầng."],
-    ["Two separate steps keep the original data. Removing the receipt would break the job.","Hai bước riêng giữ dữ liệu gốc. Bỏ biên nhận sẽ làm hỏng công việc."],
-    ["Use the same pattern for temporary package indexes. For pip, --no-cache-dir avoids storing the download cache.","Hãy dùng cách này cho danh mục gói tạm. Với pip, --no-cache-dir giúp tránh lưu cache tải gói."]
-  ],
-  hints: [
-    ["When is the layer committed?","Tầng được ghi lúc nào?"],
-    ["Which file must survive?","Tệp nào cần giữ?"]
-  ],
-  mistakes: [
-    ["You delete later. The bytes remain.","Bạn xoá sau vì muốn tách lệnh. Thật ra byte vẫn còn."],
-    ["You remove the whole RUN. The receipt is lost.","Bạn bỏ cả RUN vì muốn giảm dung lượng. Thật ra mất biên nhận."]
-  ],
-  story: ["A packaging job writes a temporary file and keeps only a short receipt. The image should not ship the temporary bytes.", "Việc đóng gói ghi tệp tạm và chỉ giữ biên nhận ngắn. Ảnh cần bỏ phần dữ liệu tạm."],
-  lab: "c63a",
-  hide: true,
-  steps: [
-    ["Compare the two RUN lines in `ctx/Dockerfile`.","So hai dòng RUN trong `ctx/Dockerfile`."],
-    ["Combine creation and deletion in one RUN, preserving the receipt.","Gộp tạo và xoá trong cùng RUN, giữ biên nhận."],
-    ["Build `dkp-c63a:ok` with label `dkp.lab=c63a` from `ctx`.","Dựng `dkp-c63a:ok` từ `ctx` với nhãn `dkp.lab=c63a`."],
-    ["Run the default command and compare the result.","Chạy lệnh mặc định rồi đối chiếu kết quả."]
-  ],
-},
-{
-  kind: "manual",
-  title: ["A byte budget","Ngưỡng tính bằng byte"],
-  terms: [],
-  answer: [
-    ["The test compares integer bytes on the current worker. Equality passes.","Phép kiểm so số byte nguyên trên máy hiện tại. Bằng ngưỡng thì qua."],
-    ["Human-readable sizes are rounded. A copied limit may represent a different metric elsewhere.","Dung lượng dễ đọc đã làm tròn. Ngưỡng chép từ máy khác có thể ứng với chỉ số khác."],
-    ["Document the measured column when setting a CI policy.","Hãy ghi rõ cột đo khi đặt chính sách CI."]
-  ],
-  hints: [
-    ["Which field is numeric?","Trường nào là số?"],
-    ["Which comparison includes equality?","Phép so nào nhận cả trường hợp bằng?"]
-  ],
-  mistakes: [
-    ["You use rounded MB. The boundary moves.","Bạn dùng MB làm tròn vì muốn dễ đọc. Thật ra ranh giới bị lệch."],
-    ["You reject equality. The limit permits it.","Bạn chặn cả khi bằng vì muốn chặt. Thật ra ngưỡng cho phép bằng."]
-  ],
-  story: ["A release team wants a local size gate. The worker may report a different metric from another machine, so the team needs a measurement before choosing a limit.", "Nhóm phát hành cần chốt dung lượng tại máy dựng. Chỉ số có thể khác máy khác nên nhóm cần đo trước khi chọn ngưỡng."],
-  lab: "c63b",
-  hide: true,
-  steps: [
-    ["Build `dkp-c63b:ok` with label `dkp.lab=c63b` from `ctx`.","Dựng `dkp-c63b:ok` từ `ctx` với nhãn `dkp.lab=c63b`."],
-    ["Compare `docker images` with `docker image inspect` using `{{.Size}}`.","So `docker images` với `docker image inspect` dùng `{{.Size}}`."],
-    ["Write `gate.sh` to accept a byte limit as its first argument. Return 0 at or below the limit and 1 above it.","Viết `gate.sh` nhận ngưỡng byte ở tham số đầu. Trả 0 khi bằng hoặc dưới ngưỡng, 1 khi vượt."],
-    ["Test the boundary and one byte below it.","Thử đúng ngưỡng và thấp hơn một byte."]
-  ],
-},
-{
-  kind: "incident",
-  title: ["The surviving CLI","Công cụ dòng lệnh còn sót"],
-  terms: [],
-  answer: [
-    ["The CLI is optional for this runtime. Keep the client and its engine.","CLI không cần cho lượt chạy này. Hãy giữ client và engine của nó."],
-    ["The other choices break a required component. The optional peer relationship explains why pruning kept the CLI.","Các cách kia bỏ thành phần cần thiết. Quan hệ phụ thuộc ngang hàng tuỳ chọn giải thích vì sao CLI còn lại."],
-    ["Run a database query and measure the result with du.","Hãy thử truy vấn cơ sở dữ liệu và đo lại bằng du."]
-  ],
-  hints: [
-    ["Which process runs migrations?","Tiến trình nào chạy migration?"],
-    ["Which engine serves the API?","Engine nào phục vụ API?"]
-  ],
-  mistakes: [
-    ["You trust prune alone. Optional peers can survive.","Bạn tin prune đã đủ vì thấy gói thuộc dev. Thật ra gói ngang hàng tuỳ chọn có thể còn."],
-    ["You remove the hidden directory. It holds the client.","Bạn xoá thư mục ẩn vì muốn tiết kiệm. Thật ra nó chứa client."]
-  ],
-  story: ["An API runs migrations separately. After `npm prune --omit=dev`, the Prisma CLI is still present because the lockfile marks it devOptional. The service needs its generated client.", "API chạy migration riêng. Sau `npm prune --omit=dev`, Prisma CLI vẫn còn vì tệp khoá đánh dấu devOptional. Dịch vụ cần client đã sinh."],
-  ask: ["Which removal should be tested first?","Nên thử loại phần nào trước?"],
-  options: [
-    ["Remove the CLI before copying","Bỏ CLI trước khi chép"],
-    ["Remove the generated client","Bỏ client đã sinh"],
-    ["Remove all Prisma packages","Bỏ mọi gói Prisma"],
-    ["Remove the runtime engine only","Chỉ bỏ engine lúc chạy"]
-  ],
-  show: "node_modules/prisma~node_modules/@prisma/client~node_modules/.prisma/client",
-},
-{
-  kind: "interview",
-  title: ["The first cut","Cắt phần nào trước?"],
-  terms: [],
-  answer: [
-    ["I examined the history of a Python service and found that its compiler and development headers accounted for most of the overhead. I moved them to a build stage and copied installed packages from a separate prefix into a slim runtime. I kept the required shared libraries and tested a real database request. The cost was an extra stage and more maintenance when native dependencies changed. I checked the download size again before considering smaller changes such as skipping bytecode compilation.","Em xem lịch sử ảnh dịch vụ Python và thấy trình biên dịch cùng tệp tiêu đề chiếm phần lớn dung lượng dư. Em chuyển chúng sang stage dựng rồi chép gói đã cài từ thư mục riêng vào nền slim. Em giữ thư viện dùng chung cần thiết và thử truy vấn thật. Điểm trừ là có thêm stage phải bảo trì khi thư viện native đổi. Em đo lại dung lượng tải trước khi cân nhắc thay đổi nhỏ hơn như bỏ biên dịch bytecode."]
-  ],
-  hints: [
-    ["What is the largest row?","Dòng nào lớn nhất?"],
-    ["What must stay available?","Thứ gì cần giữ lại?"]
-  ],
-  mistakes: [
-    ["You remove all libraries. Native packages may break.","Bạn bỏ mọi thư viện vì muốn nhỏ hơn. Thật ra gói native có thể hỏng."],
-    ["You count layers. A single layer can dominate.","Bạn đếm số tầng vì muốn đo độ nặng. Thật ra một tầng có thể chiếm phần lớn."]
-  ],
-  ask: ["How do you reduce a large image without losing important files?","Bạn giảm dung lượng ảnh lớn thế nào để vẫn giữ đủ tệp?"],
-  rubric: [
-    ["Measures before editing","Đo trước khi sửa"],
-    ["Separates build tools","Tách công cụ dựng"],
-    ["Tests runtime","Thử lúc chạy"],
-    ["Measures again","Đo lại"]
-  ],
-  follow: ["Would flattening every image help a fleet?","Ép phẳng mọi ảnh có lợi cho cả cụm không?"],
-  followAnswer: ["It can destroy sharing of common base layers, increasing total disk use.","Việc đó có thể làm mất khả năng dùng chung tầng nền và tăng tổng dung lượng đĩa."],
-},
+{ kind:'read', title:['Five megabytes in an empty folder','5 MB trong thư mục trống'], terms:['layer'],
+  story:['A build writes a temporary file, counts its bytes and deletes it again. `ls /tmp` prints nothing, so the folder is empty. Even so the image is 5 MB heavier than its base.',
+    'Một lượt dựng ghi ra tệp tạm, đếm số byte rồi xoá tệp đi. `ls /tmp` không in ra gì, tức là thư mục trống. Vậy mà ảnh vẫn nặng hơn ảnh nền 5 MB.'],
+  show:'c63a#doc',
+  ask:['Where are the 5 MB?','5 MB đó nằm ở đâu?'],
+  options:[['In the layer of the step with `head`','Trong tầng của bước có `head`'],
+    ['In the layer of the step with `rm`','Trong tầng của bước có `rm`'],
+    ['In the base image from Alpine','Trong ảnh nền Alpine'],
+    ['In the receipt written by `wc`','Trong tờ biên nhận do `wc` ghi']],
+  answer:[['`docker history` lists the newest step first, so read it from below: base 9.44 MB, `head` 5 MB, `wc` 4.1 kB, `rm` 0 B. The file was stored when the step with `head` ended, and nothing after that can make this layer smaller.',
+      '`docker history` xếp bước mới nhất lên đầu, nên hãy đọc từ dưới lên: ảnh nền 9,44 MB, `head` 5 MB, `wc` 4,1 kB, `rm` 0 B. Tệp đã được lưu lúc bước có `head` kết thúc, và không gì phía sau làm tầng đó nhỏ lại được.'],
+    ['`rm` adds only a note that the file is hidden, that is why `ls` shows nothing. The base image has its own line, and the receipt is a few bytes.',
+      '`rm` chỉ thêm một ghi chú là tệp này đã bị che, vì vậy `ls` không thấy gì. Ảnh nền có dòng riêng của nó, còn tờ biên nhận chỉ vài byte.'],
+    ['This is the first command to use on any image that is too large. Look for the big numbers and ask at each one: does the running program need this?',
+      'Gặp ảnh nào quá nặng thì đây là lệnh đầu tiên nên gõ. Tìm những con số lớn và hỏi ở từng dòng: lúc chạy, chương trình có cần thứ này không?']],
+  hints:[['The order of the lines is the reverse of the Dockerfile.','Thứ tự các dòng ngược với Dockerfile.'],
+    ['Which line has about 5 MB?','Dòng nào có khoảng 5 MB?']],
+  mistakes:[['You think 0 B for `rm` is an error in the display. It is right, deleting costs almost nothing and saves nothing.',
+      'Bạn tưởng 0 B ở dòng `rm` là hiển thị sai vì rõ ràng có xoá tệp. Thật ra nó đúng: xoá thì chẳng tốn chỗ, mà cũng chẳng bớt được chỗ nào.'],
+    ['You look only into the running container. Hidden files cannot be seen there.',
+      'Bạn chỉ vào container để xem vì đó là chỗ chương trình chạy. Thật ra ở đó không thấy được những tệp đã bị che.']] },
+{ kind:'predict', title:['Which size does the gate see?','Cổng chặn đọc số nào?'], terms:[],
+  story:['CI should refuse images above 20 MB. Long writes a script that reads `.Size` from `docker image inspect`. First he looks at the image `dkp-c63b:heavy`, which has a file of 6 MB on top of Alpine. The files in it take about 15 MB, and compressed for the transport they are about 10 MB.',
+    'CI phải từ chối ảnh nặng hơn 20 MB. Long viết một script đọc `.Size` từ `docker image inspect`. Trước hết bạn ấy xem ảnh `dkp-c63b:heavy`, gồm Alpine cộng thêm một tệp 6 MB. Các tệp trong ảnh chiếm khoảng 15 MB, còn nén lại để tải đi thì khoảng 10 MB.'],
+  show:"$ docker images dkp-c63b:heavy\n$ docker image inspect dkp-c63b:heavy --format '{{.Size}}'",
+  ask:['He works on a Linux server with Docker 29, which keeps images in the containerd store. What does `.Size` print?','Bạn ấy đang ở một máy chủ Linux chạy Docker 29, ảnh cất trong kho containerd. `.Size` in ra số nào?'],
+  options:[['About 10 million, the compressed size','Khoảng 10 triệu, tức cỡ sau khi nén'],
+    ['About 15 million, the unpacked files','Khoảng 15 triệu, tức cỡ các tệp đã bung'],
+    ['About 25 million, both together','Khoảng 25 triệu, tức cả hai cộng lại'],
+    ['About 6 million, only the new file','Khoảng 6 triệu, tức riêng tệp thêm vào']],
+  after:'c63b#doan',
+  answer:[['With this store Docker keeps the compressed layers and the unpacked files. `docker images` shows both together as DISK USAGE and the compressed part as CONTENT SIZE. `.Size` is the same as CONTENT SIZE.',
+      'Với kho này, Docker giữ cả tầng nén lẫn các tệp đã bung. `docker images` ghi tổng hai phần ở cột DISK USAGE và phần nén ở cột CONTENT SIZE. `.Size` chính là CONTENT SIZE.'],
+    ['On an older machine with the store called overlay2 the same command prints the unpacked size, about 15 million, and some versions of Docker Desktop give the total. One image, one command, different numbers. A limit of 12 MB would let the image pass here and stop it there.',
+      'Trên máy cũ dùng kho tên là overlay2, cùng câu lệnh đó lại in cỡ đã bung, khoảng 15 triệu, còn vài bản Docker Desktop thì in tổng. Một ảnh, một lệnh mà ra mấy con số. Đặt ngưỡng 12 MB thì ở đây cho qua, ở kia lại chặn.'],
+    ['So write next to the limit which size it means, and check it once on the CI machine itself. When a gate suddenly turns green after an update, ask whether the image has changed or the ruler.',
+      'Vì vậy hãy ghi rõ cạnh con số ngưỡng xem nó đo cỡ nào, và thử một lần trên chính máy CI. Nếu cập nhật xong mà cổng chặn bỗng dưng xanh, hãy hỏi: ảnh thay đổi hay cái thước thay đổi?']],
+  hints:[['Two columns of docker images show sizes. Which one could it be?','docker images có hai cột dung lượng. Nó ứng với cột nào?'],
+    ['The new store keeps what comes from the registry.','Kho mới giữ nguyên những gì tải về từ kho ảnh.']],
+  mistakes:[['You copy a limit from an old blog. It may have been measured in another way.',
+      'Bạn chép ngưỡng từ một bài viết cũ vì con số nghe hợp lý. Thật ra người viết có thể đã đo bằng cách khác.'],
+    ['You compare numbers from two machines without looking at the store. `docker info` tells you which one is in use.',
+      'Bạn so số của hai máy vì tưởng cùng lệnh thì cùng nghĩa. Thật ra phải xem kho ảnh trước, `docker info` cho biết máy đang dùng loại nào.']] },
+{ kind:'order', title:['From the whole to the largest package','Từ cả ảnh tới gói nặng nhất'], terms:['layer'],
+  story:['The image `api` weighs far too much, and nobody knows why. Hằng wants to get closer step by step: first the whole image, then its layers, then the folder with the packages, and in the end the five heaviest packages in it.',
+    'Ảnh `api` nặng quá mức mà không ai biết vì sao. Hằng muốn khoanh vùng dần: đầu tiên là cả ảnh, rồi các tầng, rồi thư mục chứa thư viện, cuối cùng là năm thư viện nặng nhất trong đó.'],
+  ask:['Put the commands in this order.','Xếp các lệnh theo trình tự đó.'],
+  steps:['docker images api',"docker history api --format '{{.Size}}  {{.CreatedBy}}'",'docker run --rm api du -sh /app/node_modules',"docker run --rm api sh -c 'du -sh /app/node_modules/* | sort -rh | head -5'"],
+  answer:[['Each command answers the question of the one before: How much? In which step? In which folder? Which package? After two minutes you have a name, and you can ask whether the program needs it.',
+      'Lệnh sau trả lời câu hỏi mà lệnh trước để lại: Nặng bao nhiêu? Ở bước nào? Ở thư mục nào? Gói nào? Sau hai phút bạn có một cái tên, và có thể hỏi chương trình có cần nó không.'],
+    ['If you begin with `du`, you may search in the wrong folder, and you never see files that were deleted in a later layer. Folders that begin with a dot, such as `.prisma`, are missing from the star as well.',
+      'Bắt đầu bằng `du` thì có khi tìm nhầm thư mục, mà cũng không bao giờ thấy những tệp đã bị xoá ở tầng sau. Thư mục có dấu chấm đứng đầu như `.prisma` thì dấu sao cũng bỏ sót.'],
+    ['For images without a shell there is `dive`. It shows every layer with its files, and it even estimates how much space is wasted.',
+      'Với ảnh không có shell thì đã có `dive`. Nó cho xem từng tầng gồm những tệp nào, và còn ước lượng được bao nhiêu chỗ đang bị lãng phí.']],
+  hints:[['Go from the largest view to the smallest.','Đi từ góc nhìn rộng nhất tới hẹp nhất.'],
+    ['The last command needs the folder that you found before.','Lệnh cuối cần tới thư mục tìm được trước đó.']],
+  mistakes:[['You start to delete files on a guess. The heaviest thing is often something else.',
+      'Bạn xoá thử vài thứ theo cảm giác vì muốn nhanh. Thật ra thứ nặng nhất nhiều khi nằm ở chỗ khác hẳn.'],
+    ['You sort with `sort -r` only. Then 9K stands above 200M.',
+      'Bạn chỉ dùng `sort -r` vì thấy số nào cũng được xếp. Thật ra thiếu `-h` thì 9K có thể đứng trên 200M.']] },
+{ kind:'manual', lab:'c63a', title:['One card from a big archive','Một tấm thiệp trong gói lớn'], terms:['stage'],
+  story:['The image `dkp-c63a:old` prints a greeting card. It gets the card from an archive that also contains 4 MB of photos. The Dockerfile deletes the archive at the end, and still the image is far too heavy. Deliver the card, and nothing else.',
+    'Ảnh `dkp-c63a:old` in ra một tấm thiệp. Nó lấy tấm thiệp từ một gói nén có kèm 4 MB ảnh chụp. Dockerfile có xoá gói ở cuối, vậy mà ảnh vẫn quá nặng. Hãy giao đúng tấm thiệp, không kèm gì khác.'],
+  steps:[['Look for the heavy line in `docker history dkp-c63a:old`.','Tìm dòng nặng trong `docker history dkp-c63a:old`.'],
+    ['Rewrite `cards/Dockerfile` with two stages. The archive may only appear in the first one.','Viết lại `cards/Dockerfile` thành hai stage. Gói nén chỉ được xuất hiện ở stage đầu.'],
+    ['Build `dkp-c63a:ok` from `cards` with the label `dkp.lab=c63a`. The image prints the same card.','Dựng `dkp-c63a:ok` từ `cards` với nhãn `dkp.lab=c63a`. Ảnh vẫn in tấm thiệp như cũ.'],
+    ['Compare both images with `docker images`.','So hai ảnh bằng `docker images`.']],
+  answer:[['The first stage copies and unpacks, the second begins with a clean Alpine and takes `/app` with `COPY --from`. The layer of the archive now belongs to a stage that is not delivered. The measured DISK USAGE fell from 21.1 MB to 13.1 MB: 4 MB unpacked and 4 MB compressed.',
+      'Stage đầu chép vào và bung ra, stage sau bắt đầu từ Alpine sạch rồi lấy `/app` bằng `COPY --from`. Tầng chứa gói nén giờ thuộc về một stage không được giao. Cột DISK USAGE đo được giảm từ 21,1 MB còn 13,1 MB: 4 MB đã bung và 4 MB nén.'],
+    ['Joining `tar` and `rm` in one RUN does not help here, because the archive came in with COPY, and COPY has its own layer. It would help only if RUN itself fetched the archive.',
+      'Gộp `tar` và `rm` vào một RUN không giúp được ở đây, vì gói nén đi vào bằng COPY, mà COPY có tầng riêng. Chỉ khi chính RUN tải gói về thì cách gộp mới có tác dụng.'],
+    ['Installers, archives, source code, test data: all of them follow this pattern. In the first stage you may be as untidy as you like, as long as the second takes only the result.',
+      'Bộ cài, gói nén, mã nguồn, dữ liệu thử đều theo khuôn này. Ở stage đầu bạn bừa bộn thế nào cũng được, miễn là stage sau chỉ lấy thành phẩm.']],
+  hints:[['Which instruction brings the archive in?','Chỉ thị nào đưa gói nén vào?'],
+    ['The second stage needs only one folder.','Stage sau chỉ cần đúng một thư mục.']],
+  mistakes:[['You write a second `rm` to be safe. Hidden twice is as heavy as hidden once.',
+      'Bạn thêm một lệnh `rm` nữa vì muốn chắc chắn. Thật ra che hai lần thì cũng nặng y như che một lần.'],
+    ['You copy `/` from the first stage. The archive comes along again.',
+      'Bạn chép cả `/` từ stage đầu vì sợ sót tệp. Thật ra gói nén lại theo sang.']] },
+{ kind:'manual', lab:'c63b', title:['The gate says no','Cổng chặn biết nói không'], terms:['exit code'],
+  story:['Write a small gate for CI: `gate.sh` gets the name of an image and a limit in bytes. At the moment it lets everything pass. Two images are ready to try it with, `dkp-c63b:light` and `dkp-c63b:heavy`.',
+    'Hãy viết một cổng chặn nhỏ cho CI: `gate.sh` nhận tên ảnh và ngưỡng tính bằng byte. Hiện giờ nó cho qua tất cả. Có sẵn hai ảnh để thử là `dkp-c63b:light` và `dkp-c63b:heavy`.'],
+  steps:[['Read the size with `docker image inspect` and the field `.Size`.','Đọc dung lượng bằng `docker image inspect` và trường `.Size`.'],
+    ['End with exit code 0 if the image is not larger than the limit, and with 1 if it is larger. An image exactly at the limit passes.','Thoát với mã 0 nếu ảnh không vượt ngưỡng, mã 1 nếu vượt. Ảnh vừa đúng bằng ngưỡng thì được qua.'],
+    ['End with 2 if the image does not exist. This must never look like "fits".','Thoát với mã 2 nếu không có ảnh đó. Trường hợp này không bao giờ được lẫn với "vừa".'],
+    ['Try it, for example `bash gate.sh dkp-c63b:heavy 5000000; echo $?`.','Chạy thử, ví dụ `bash gate.sh dkp-c63b:heavy 5000000; echo $?`.']],
+  answer:[['The script first saves the number. If `docker image inspect` fails, it ends with 2 at once. After that one comparison is enough: `[ "$size" -le "$2" ]` gives 0 or 1, and as the last line it is also the exit code of the script.',
+      'Trước tiên script cất con số lại. Nếu `docker image inspect` hỏng thì thoát ngay với mã 2. Sau đó chỉ cần một phép so: `[ "$size" -le "$2" ]` cho 0 hoặc 1, và vì là dòng cuối nên đó cũng là mã thoát của script.'],
+    ['Without the special case an unknown image leaves the variable empty. Then the comparison itself is an error, and depending on how the script is written, CI may take it for a pass. A gate that cannot measure has to say so.',
+      'Không tách riêng thì ảnh không tồn tại sẽ để lại một biến rỗng. Khi đó chính phép so bị lỗi, và tuỳ cách viết, CI có thể hiểu là đạt. Cổng chặn không đo được thì phải nói là không đo được.'],
+    ['Choose the limit from your own history: the size of today plus about ten percent. A gate that never rings is as useless as one that rings every day.',
+      'Hãy chọn ngưỡng theo lịch sử của chính ảnh đó: cỡ hôm nay cộng thêm chừng mười phần trăm. Cổng không bao giờ kêu thì vô ích, mà ngày nào cũng kêu thì cũng vậy.']],
+  hints:[['An assignment such as x=$(...) keeps the exit code of the command.','Phép gán như x=$(...) vẫn giữ mã thoát của lệnh bên trong.'],
+    ['Less than or equal is -le.','Nhỏ hơn hoặc bằng là -le.']],
+  mistakes:[['You compare with `-lt`. The image that is exactly at the limit is then refused.',
+      'Bạn so bằng `-lt` vì nghĩ nhỏ hơn là đủ. Thật ra khi đó ảnh vừa đúng ngưỡng bị từ chối.'],
+    ['You read the size from `docker images`. "25.1MB" is meant for people and cannot be compared.',
+      'Bạn lấy số từ `docker images` vì nhìn quen hơn. Thật ra "25.1MB" là để cho người đọc, Bash không so được.']] },
+{ kind:'incident', title:['Pruned, and still 60 MB too much','Đã tỉa mà vẫn thừa 60 MB'], terms:['lockfile'],
+  story:['The API creates its tables in a separate job, so the server only needs the generated Prisma client. Tín has already run `npm prune --omit=dev`. The command line tool of Prisma is still there, because the lockfile marks it as `devOptional`: the client names it as an optional partner.',
+    'API này tạo bảng bằng một job riêng, nên máy chủ chỉ cần Prisma client đã sinh sẵn. Tín đã chạy `npm prune --omit=dev`. Công cụ dòng lệnh của Prisma vẫn nằm đó, vì tệp khoá đánh dấu nó là `devOptional`: client khai nó là gói đi kèm không bắt buộc.'],
+  show:'node_modules/prisma          (command line tool)\nnode_modules/@prisma/client  (client library)\nnode_modules/.prisma/client  (generated code and engine)',
+  ask:['Which folder should he try to remove before the copy into the last stage?','Bạn ấy nên thử bỏ thư mục nào trước khi chép sang stage cuối?'],
+  options:['node_modules/prisma','node_modules/@prisma/client','node_modules/.prisma/client',['All three of them','Cả ba thư mục']],
+  answer:[['`node_modules/prisma` is the tool behind `npx prisma`. It generates the client and applies migrations, both of which are finished before the server starts. The program itself loads the other two.',
+      '`node_modules/prisma` là công cụ đứng sau `npx prisma`. Nó sinh client và chạy migration, mà cả hai việc đều xong trước khi máy chủ khởi động. Còn bản thân chương trình thì nạp hai thư mục kia.'],
+    ['Without `@prisma/client` or `.prisma/client` the first query fails. `npm prune` did nothing wrong: it keeps what a package has named as an optional partner, and it cannot know how you run your migrations.',
+      'Thiếu `@prisma/client` hay `.prisma/client` thì câu truy vấn đầu tiên đã hỏng. `npm prune` cũng không sai: nó giữ thứ mà một gói đã khai là đi kèm, và nó không thể biết bạn chạy migration bằng cách nào.'],
+    ['Remove it in the build stage, start the image and read one row. If a container of yours calls `prisma migrate deploy` at the start, leave the tool in, or that container will not start.',
+      'Hãy xoá ở stage dựng, chạy ảnh rồi đọc thử một dòng. Nếu có container nào của bạn gọi `prisma migrate deploy` lúc khởi động thì phải để công cụ lại, không thì container đó không lên nổi.']],
+  hints:[['Which of the three does the program load while it is running?','Trong ba thư mục, lúc chạy chương trình nạp cái nào?'],
+    ['Read the remarks in brackets.','Đọc phần ghi chú trong ngoặc.']],
+  mistakes:[['You remove everything with "prisma" in its name. The client is what the program works with.',
+      'Bạn xoá mọi thứ có chữ prisma vì chúng trông như một nhóm. Thật ra client chính là thứ chương trình đang dùng.'],
+    ['You delete it in the last stage with RUN. The layer of COPY keeps the 60 MB.',
+      'Bạn xoá bằng RUN ở stage cuối vì đó là ảnh cần nhẹ. Thật ra tầng của COPY vẫn giữ đủ 60 MB.']] },
+{ kind:'interview', title:['From 1.4 GB down','Kéo ảnh 1,4 GB xuống'], terms:[],
+  ask:['An image of your team weighs 1.4 GB. How do you make it smaller without breaking the service?','Một ảnh của nhóm bạn nặng 1,4 GB. Bạn làm nhẹ nó thế nào mà không làm hỏng dịch vụ?'],
+  answer:[['I measure before I cut. docker history shows me which layers are heavy, and du shows the largest folders in them. In a Python service I found the compiler, the headers and a folder of test pictures, together more than half. I moved the build into its own stage and copied only the installed packages. The pictures went into .dockerignore. Then I started the new image, sent real requests and ran the tests, because a missing library is only noticed at runtime. We ended at 310 MB. Small things like single cache files I left alone: they save little and make the Dockerfile harder to read.',
+    'Em đo rồi mới cắt. docker history cho thấy tầng nào nặng, du cho thấy thư mục nào to nhất trong đó. Ở một dịch vụ Python, em thấy trình biên dịch, các tệp header và một thư mục ảnh dùng để thử, cộng lại hơn một nửa. Em chuyển phần dựng sang stage riêng, chỉ chép các gói đã cài. Mấy tấm ảnh thì ghi vào .dockerignore. Rồi em chạy ảnh mới, gửi yêu cầu thật và chạy bộ thử, vì thiếu thư viện thì lúc chạy mới lộ ra. Cuối cùng còn 310 MB. Mấy thứ lặt vặt như từng tệp cache thì em bỏ qua: bớt chẳng bao nhiêu mà Dockerfile lại khó đọc.']],
+  rubric:[['Measures layers and folders first','Đo tầng và thư mục trước'],
+    ['Separates building from running','Tách phần dựng khỏi phần chạy'],
+    ['Tests the smaller image','Thử lại ảnh đã làm nhẹ'],
+    ['Knows when to stop','Biết dừng đúng lúc']],
+  follow:['Would you press all layers into a single one?','Bạn có ép mọi tầng thành một không?'],
+  followAnswer:['Usually not. Servers share the layers of a common base, and with one single layer each image has to be loaded completely.','Thường là không. Các ảnh cùng nền dùng chung tầng, ép thành một thì ảnh nào cũng phải tải trọn vẹn.'],
+  hints:[['Name the first command you would type.','Nêu lệnh đầu tiên bạn sẽ gõ.'],
+    ['How do you know afterwards that nothing is missing?','Làm sao biết là không thiếu gì sau khi cắt?']],
+  mistakes:[['You propose Alpine at once. If the weight comes from your packages, it changes little.',
+      'Bạn đề nghị đổi sang Alpine ngay vì đó là mẹo quen thuộc. Thật ra nếu nặng do thư viện thì đổi nền chẳng ăn thua.'],
+    ['You do not say how you test. A small image that does not start helps nobody.',
+      'Bạn quên nói cách thử lại vì đang mải nói về dung lượng. Thật ra ảnh nhẹ mà không chạy được thì vô ích.']] },
 ]

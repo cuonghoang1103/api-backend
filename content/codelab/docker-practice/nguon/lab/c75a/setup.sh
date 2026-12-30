@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -eu
+# 1. Ảnh bài này cần, và tên chưa ai dùng / The image this lab needs, and free names
+anh=alpine:3.20
+docker image inspect "$anh" >/dev/null 2>&1 || {
+  echo "Chưa dựng được: máy bạn thiếu ảnh $anh, hoặc Docker chưa bật. Hãy chạy: docker pull $anh"
+  echo "Cannot start: the image $anh is missing, or Docker is not running. Run: docker pull $anh"
+  exit 1
+}
+if [ -n "$(docker ps -aq --filter name=dkp-c75a)$(docker volume ls -q --filter name=dkp-c75a)$(docker network ls -q --filter name=dkp-c75a)" ]; then
+  echo "Đã có thứ mang tên dkp-c75a từ lần trước. Hãy chạy: bash cleanup.sh --yes"
+  echo "Something named dkp-c75a is left from an earlier try. Run: bash cleanup.sh --yes"
+  exit 1
+fi
+# 2. Volume đơn hàng, có một tệp ẩn / The orders volume, with one hidden file
+docker volume create --label dkp.lab=c75a dkp-c75a-orders
+docker run --rm --name dkp-c75a-fill --label dkp.lab=c75a -v dkp-c75a-orders:/d alpine:3.20 sh -c 'echo "order 20" > /d/orders.csv; echo 1 > /d/.index'
+mkdir -p out

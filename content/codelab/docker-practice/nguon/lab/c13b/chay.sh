@@ -8,7 +8,7 @@ khoi perm
 chay "docker run --name dkp-c13b-job alpine:3.20 sh -c 'echo \"echo hi\" > /job.sh; /job.sh'"
 chay 'echo $?'
 khoi removed
-chay "docker run --rm --name dkp-c13b-tmp alpine:3.20 sh -c 'echo \"checking orders\"; exit 2'"
+chay "docker run --rm --name dkp-c13b-tmp alpine:3.20 sh -c 'echo \"order 1042 does not match\"; exit 2'"
 chay 'echo $?'
 chay 'docker ps -a --filter name=dkp-c13b-tmp'
 chay 'docker logs dkp-c13b-tmp'

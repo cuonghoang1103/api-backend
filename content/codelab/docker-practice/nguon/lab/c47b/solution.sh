@@ -1,22 +1,23 @@
 #!/usr/bin/env bash
 set -eu
-cat > ctx/start <<'EOF'
+cat > counter/start.sh <<'TXT'
 #!/bin/sh
-set -e
-test -s edition
-echo ready >&2
+set -eu
+[ -s /desk/edition ] || { echo "/desk/edition is empty" >&2; exit 1; }
+echo "ready" >&2
 exec "$@"
-EOF
-cat > ctx/Dockerfile <<'EOF'
+TXT
+cat > counter/Dockerfile <<'DOCKER'
 FROM alpine:3.20
 WORKDIR /desk
+COPY --chmod=755 start.sh ./
 ARG EDITION
-RUN test -n "$EDITION" && echo "$EDITION" > edition
+RUN printf '%s' "$EDITION" > edition
 ENV SHIFT=day
-COPY --chmod=755 start ./
-ENTRYPOINT ["./start"]
-CMD ["sh","-c","cat edition; echo \"$SHIFT\""]
-EOF
-docker build --progress=plain --label dkp.lab=c47b -t dkp-c47b:ok --build-arg EDITION=42 ctx
-docker run --rm --pull=never --name dkp-c47b-run --label dkp.lab=c47b -e SHIFT=night dkp-c47b:ok
-docker run --rm --pull=never --name dkp-c47b-run --label dkp.lab=c47b dkp-c47b:ok printf "<%s>" "job one"
+ENTRYPOINT ["/desk/start.sh"]
+CMD ["sh", "-c", "echo \"edition $(cat edition)\"; echo \"shift $SHIFT\""]
+DOCKER
+docker build --label dkp.lab=c47b --build-arg EDITION=42 -t dkp-c47b:ok counter
+docker run --rm dkp-c47b:ok
+docker run --rm -e SHIFT=night dkp-c47b:ok
+docker run --rm dkp-c47b:ok printf '<%s>' "job one"; echo

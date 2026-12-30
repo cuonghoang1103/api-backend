@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
 set -eu
-docker build --progress=plain --label dkp.lab=c54b -t dkp-c54b:ok --cache-from type=local,src=dkp-c54b-cache ctx > build.log 2>&1
-docker run --rm --pull=never --name dkp-c54b-run --label dkp.lab=c54b dkp-c54b:ok
+cat > ci.sh <<'TXT'
+#!/usr/bin/env bash
+# BRANCH=main bash ci.sh
+set -eu
+echo "branch: $BRANCH"
+ghi=()
+if [ "$BRANCH" = main ]; then ghi=(--cache-to type=local,dest=cache-svc,mode=max); fi
+docker build --label dkp.lab=c54b -t dkp-c54b:ok --progress=plain \
+  --cache-from type=local,src=cache-svc ${ghi[@]+"${ghi[@]}"} svc
+TXT
+BRANCH=fix-typo bash ci.sh
+BRANCH=main bash ci.sh

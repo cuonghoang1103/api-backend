@@ -1,181 +1,138 @@
+// 4.1 Dockerfile đầu tiên
 export default [
-{
-  kind: "read",
-  title: ["A file beside the recipe","Tệp nằm cạnh Dockerfile"],
-  terms: ["context"],
-  answer: [
-    ["The last argument is `ctx`. The printed value matches the file at its root.","Tham số cuối là `ctx`. Dòng in ra khớp với tệp ở gốc thư mục này."],
-    ["`-f` selects the recipe only. `/app` is the destination in the image. The shell folder is one level above the context.","`-f` chỉ chọn Dockerfile. `/app` là đích trong ảnh. Thư mục đang đứng cao hơn ngữ cảnh một cấp."],
-    ["When a team moves recipes into one folder, check the last word of each build command.","Khi gom Dockerfile về một chỗ, hãy kiểm chữ cuối trong từng lệnh dựng."]
-  ],
-  hints: [
-    ["Compare the two cat results.","So hai kết quả của cat."],
-    ["Find the last word of the build command.","Tìm chữ cuối của lệnh dựng."]
-  ],
-  mistakes: [
-    ["You move the price list beside the recipe. The source stays relative to ctx.","Bạn dời bảng giá cạnh Dockerfile vì nghĩ COPY tìm ở đó. Thật ra nguồn tính từ ctx."],
-    ["You search the host for /app. It is inside the image.","Bạn tìm /app trên máy vì thấy WORKDIR ghi vậy. Thật ra đó là đường dẫn trong ảnh."]
-  ],
-  story: ["A packing team keeps its Dockerfile in `ops/`. The clerk wants to know which price list from the build context went into the image before printing labels.", "Nhóm đóng hàng để Dockerfile trong `ops/`. Trước khi in nhãn, nhân viên kho muốn biết bảng giá nào trong ngữ cảnh dựng đã được đưa vào ảnh."],
-  ask: ["Which file did COPY read?","COPY đã đọc tệp nào?"],
-  options: [
-    ["`ctx/rate`","`ctx/rate`"],
-    ["`ctx/ops/rate`","`ctx/ops/rate`"],
-    ["`ctx/app/rate`","`ctx/app/rate`"],
-    ["`rate` in the current folder","`rate` ở thư mục đang đứng"]
-  ],
-  show: "c41a#doc",
-},
-{
-  kind: "predict",
-  title: ["The unseen recordings","Kho ghi âm nằm ngoài lượt chép"],
-  terms: ["BuildKit"],
-  answer: [
-    ["BuildKit asks for the paths it needs. The greeting is the only payload copied here.","BuildKit yêu cầu đúng đường dẫn cần dùng. Ở đây chỉ có lời chào được chép vào ảnh."],
-    ["A fresh builder still selects paths. It needs the greeting as well as the recipe. The audio folder is never requested by COPY.","Bộ dựng mới vẫn chọn đường dẫn. Nó cần cả lời chào lẫn Dockerfile. COPY không yêu cầu thư mục ghi âm."],
-    ["Check the context transfer line on a fresh machine. A repeat may send only changes.","Hãy xem dòng chuyển ngữ cảnh trên máy mới. Dựng lại có thể chỉ gửi phần thay đổi."]
-  ],
-  hints: [
-    ["Which paths does COPY name?","COPY gọi tên những đường dẫn nào?"],
-    ["Would a broad COPY change the request?","Chép cả thư mục thì yêu cầu có đổi không?"]
-  ],
-  mistakes: [
-    ["You estimate traffic from du because it counts every file. The builder selects inputs.","Bạn lấy số của du vì lệnh đó đếm hết tệp. Thật ra bộ dựng chọn đầu vào theo nhu cầu."],
-    ["You drop the ignore list because today is fast. A later COPY can include the audio.","Bạn bỏ danh sách loại trừ vì hôm nay dựng nhanh. Thật ra lần sau có người chép cả thư mục thì bản ghi cũng đi theo."]
-  ],
-  story: ["A call centre keeps 2 GB of audio beside its greeting. On a fresh builder, the only input named by COPY is a short text file.", "Tổng đài để 2 GB ghi âm bên cạnh lời chào. Bộ dựng còn mới và COPY chỉ gọi tên một tệp văn bản ngắn."],
-  ask: ["What does BuildKit need from this folder?","BuildKit cần lấy gì từ thư mục này?"],
-  options: [
-    ["The greeting and build inputs","Lời chào và dữ liệu phục vụ việc dựng"],
-    ["All audio and the greeting","Cả kho ghi âm và lời chào"],
-    ["Only the Dockerfile","Chỉ Dockerfile"],
-    ["All audio metadata and contents","Toàn bộ nội dung và thông tin từng bản ghi"]
-  ],
-  show: "FROM alpine:3.20\nCOPY greeting /greeting",
-},
-{
-  kind: "order",
-  title: ["The first route sheet","Tờ chỉ đường đầu tiên"],
-  terms: [],
-  answer: [
-    ["The build creates the tag. History shows the recipe from the last step back. The run creates `trial` and its log survives exit.","Lệnh dựng tạo tag. Lịch sử hiện các bước từ cuối về đầu. Lượt chạy tạo `trial` và log còn sau khi tiến trình thoát."],
-    ["History needs the image. Logs need the container, so reading them before the run cannot work.","Lịch sử cần ảnh. Log cần container nên đọc trước lượt chạy sẽ hỏng."],
-    ["Keep a failed trial until you have read its log. A run with `--rm` would remove it.","Hãy giữ lượt thử hỏng tới khi đọc xong log. Thêm `--rm` thì container bị xoá ngay."]
-  ],
-  hints: [
-    ["Which name belongs to the image?","Tên nào thuộc về ảnh?"],
-    ["Which command creates trial?","Lệnh nào tạo trial?"]
-  ],
-  mistakes: [
-    ["You ask for logs of route:1 because it names the release. Logs belong to trial.","Bạn đọc log của route:1 vì đó là tên bản phát hành. Thật ra log thuộc về trial."],
-    ["You use history for the printed route because it lists commands. It records build steps.","Bạn tìm lộ trình trong history vì thấy lệnh ở đó. Thật ra nó ghi các bước dựng."]
-  ],
-  story: ["A courier has a Dockerfile that prints a route and exits. The dispatcher wants a record of the build and the output of a named test container. The dispatcher has not built the image on this machine yet.", "Nhân viên giao hàng có Dockerfile in lộ trình rồi thoát. Điều phối viên cần lưu thông tin bản dựng và kết quả của một container thử có tên. Điều phối viên chưa dựng ảnh trên máy này."],
-  ask: ["Build `route:1`, check its history, run it as `trial`, then read its logs.","Dựng `route:1`, xem lịch sử ảnh, chạy với tên `trial` rồi đọc log."],
-  steps: ["docker build -t route:1 .","docker history route:1","docker run --name trial route:1","docker logs trial"],
-},
-{
-  kind: "manual",
-  title: ["The correct tariff","Chọn đúng bảng giá"],
-  terms: ["context"],
-  answer: [
-    ["The context supplies `rate`. WORKDIR creates `/app` and the relative destination lands there.","Ngữ cảnh cung cấp `rate`. WORKDIR tạo `/app` và đích tương đối nằm ở đó."],
-    ["Choosing `ctx/ops` would build fine with the test rate. A successful build alone misses this.","Chọn `ctx/ops` vẫn dựng được với giá thử. Chỉ nhìn trạng thái dựng thì bỏ sót lỗi."],
-    ["Keep the context explicit in release scripts so that a change of folder cannot change a tariff.","Hãy ghi rõ ngữ cảnh trong script phát hành để việc đổi thư mục không làm lệch giá."]
-  ],
-  hints: [
-    ["Read the source of COPY from the final argument.","Đọc nguồn COPY từ tham số cuối."],
-    ["Look for the default command in Pack.","Tìm lệnh mặc định trong Pack."]
-  ],
-  mistakes: [
-    ["You use ctx/ops because Pack lives there. That selects the test rate.","Bạn chọn ctx/ops vì Pack nằm đó. Thật ra cách này lấy giá thử."],
-    ["You pass cat at runtime because you want to see the rate. The default already does it.","Bạn truyền cat lúc chạy vì muốn xem giá. Thật ra lệnh mặc định đã làm việc đó."]
-  ],
-  story: ["A warehouse has a test tariff in `ctx/ops` and a live one at the root of `ctx`. The release must use the live file and print it by default.", "Kho có bảng giá thử trong `ctx/ops` và bảng giá đang áp dụng ở gốc `ctx`. Bản phát hành phải dùng bảng giá thật và tự in ra khi chạy."],
-  lab: "c41a",
-  hide: true,
-  steps: [
-    ["Read both files and `ctx/ops/Pack`.","Đọc hai tệp và `ctx/ops/Pack`."],
-    ["Build `dkp-c41a:ok` with label `dkp.lab=c41a`, using `-f ctx/ops/Pack` and context `ctx`.","Dựng `dkp-c41a:ok` với nhãn `dkp.lab=c41a`, dùng `-f ctx/ops/Pack` và ngữ cảnh `ctx`."],
-    ["Run the image without a command and check the tariff.","Chạy ảnh không thêm lệnh rồi đối chiếu giá."]
-  ],
-},
-{
-  kind: "manual",
-  title: ["Only the signed notices","Chỉ giữ thông báo đã duyệt"],
-  terms: ["context"],
-  answer: [
-    ["The first pattern excludes all entries. The exception lets the builder walk the public tree.","Mẫu đầu loại hết. Dòng ngoại lệ cho bộ dựng đi vào cây thư mục public."],
-    ["A list of today’s logs would miss tomorrow’s names. The ignore file must sit at the context root.","Liệt kê log hôm nay sẽ sót tên mới ngày mai. Tệp loại trừ phải nằm ở gốc ngữ cảnh."],
-    ["A broad copy is worth checking with `find` when a project adds generated files.","Khi dự án thêm tệp sinh tự động, hãy kiểm bằng `find` nếu đang chép cả thư mục."]
-  ],
-  hints: [
-    ["Which pattern admits an excluded path?","Mẫu nào nhận lại đường dẫn đã loại?"],
-    ["Check the order of the two patterns.","Xem thứ tự hai mẫu."]
-  ],
-  mistakes: [
-    ["You place the list outside ctx because that is where you type. Docker looks inside ctx.","Bạn đặt danh sách ngoài ctx vì đang gõ lệnh ở đó. Thật ra Docker tìm trong ctx."],
-    ["You allow only one notice because it is the current one. Future notices would be lost.","Bạn chỉ cho phép một thông báo vì hôm nay chỉ có tệp đó. Thật ra thông báo mới sẽ bị bỏ qua."]
-  ],
-  story: ["A help desk ships notices from `ctx`. Draft logs keep changing and the team wants an allow list that also admits future notices under `public/`.", "Bộ phận hỗ trợ phát hành thông báo từ `ctx`. Nhật ký nháp đổi liên tục nên nhóm muốn dùng danh sách cho phép, kể cả thông báo mới sau này trong `public/`."],
-  lab: "c41b",
-  hide: true,
-  steps: [
-    ["Inspect the context `ctx` and keep the broad COPY in the Dockerfile.","Xem ngữ cảnh `ctx` và giữ nguyên dòng COPY cả thư mục trong Dockerfile."],
-    ["Write `ctx/.dockerignore` to exclude everything except `public/` and its contents.","Viết `ctx/.dockerignore` để loại hết trừ `public/` và nội dung bên trong."],
-    ["Build `dkp-c41b:ok` with label `dkp.lab=c41b` and run its default listing.","Dựng `dkp-c41b:ok` với nhãn `dkp.lab=c41b` rồi chạy lệnh liệt kê mặc định."]
-  ],
-},
-{
-  kind: "incident",
-  title: ["Two versions of a library","Hai bản khai thư viện"],
-  terms: ["lockfile"],
-  answer: [
-    ["`npm ci` checks that the two declarations agree. Regenerate the lockfile with `npm install --package-lock-only` and review the change.","`npm ci` kiểm hai bản khai có khớp nhau không. Hãy tạo lại tệp khoá bằng `npm install --package-lock-only` rồi xem phần thay đổi."],
-    ["Deleting the lockfile takes away a required input. Pulling a base cannot fix it. Installing during release could resolve a new tree without review.","Xoá tệp khoá là bỏ đầu vào bắt buộc. Kéo nền mới không sửa được tệp này. Cài bằng `npm install` lúc phát hành có thể chọn cây thư viện chưa qua duyệt."],
-    ["Test the pair on a clean checkout before handing it to CI.","Hãy thử cả cặp trên bản mã mới lấy về trước khi giao cho CI."]
-  ],
-  hints: [
-    ["Which input describes exact versions?","Đầu vào nào ghi phiên bản cụ thể?"],
-    ["What changed outside the image?","Thứ gì vừa đổi bên ngoài ảnh?"]
-  ],
-  mistakes: [
-    ["You clear the cache because the build stopped. The two files still disagree.","Bạn xoá cache vì lượt dựng dừng. Thật ra hai tệp vẫn lệch nhau."],
-    ["You edit only the image recipe because CI failed. The missing change belongs in source control.","Bạn chỉ sửa Dockerfile vì CI báo lỗi. Thật ra phần thiếu cần được lưu cùng mã nguồn."]
-  ],
-  story: ["A booking service adds a library to `package.json` but forgets to update the lockfile. The release script runs `npm ci` with both files present and the registry is reachable.", "Dịch vụ đặt lịch thêm thư viện vào `package.json` nhưng quên cập nhật tệp khoá. Script phát hành chạy `npm ci` với đủ hai tệp và vẫn truy cập được kho gói."],
-  ask: ["What should the author do before the next build?","Tác giả cần làm gì trước lượt dựng tiếp theo?"],
-  options: [
-    ["Update and commit the lockfile","Cập nhật và lưu tệp khoá vào Git"],
-    ["Delete the lockfile and keep `npm ci`","Xoá tệp khoá rồi giữ `npm ci`"],
-    ["Force a fresh base with `--pull`","Dùng `--pull` để lấy nền mới"],
-    ["Replace `npm ci` with `npm install` in the release","Đổi `npm ci` thành `npm install` trong bản phát hành"]
-  ],
-  show: "npm ci --omit=dev",
-},
-{
-  kind: "interview",
-  title: ["A change after lunch","Sửa câu chào sau giờ nghỉ"],
-  terms: [],
-  answer: [
-    ["I once changed a greeting for a support team and built a new tag. I checked that the build used the right folder and ran a short test with that tag. The running container still used the old image. I started another container on a free local port and called its greeting route. That took extra memory while both copies ran. Once I saw the new text I moved traffic and kept the old tag for a quick return if the next check failed.","Có lần em sửa lời chào của tổng đài rồi dựng ảnh với tag mới. Em kiểm tra thư mục dựng và chạy thử đúng tag đó. Container đang phục vụ khách vẫn dùng ảnh cũ. Em tạo container thứ hai trên một cổng trống ở máy, gọi đường dẫn trả lời chào rồi so nội dung. Cách này tốn thêm RAM trong lúc chạy cả hai bản. Khi thấy đúng câu mới, em chuyển khách sang bản mới và giữ tag cũ để quay lại nếu cần."]
-  ],
-  hints: [
-    ["Separate building from serving requests.","Tách lúc dựng với lúc phục vụ khách."],
-    ["Think about a safe trial port.","Nghĩ xem thử trên cổng nào."]
-  ],
-  mistakes: [
-    ["You restart because the tag moved. The old container keeps its image.","Bạn bật lại vì tag đã đổi. Thật ra container cũ giữ ảnh ban đầu."],
-    ["You check only the build because it finished. The client may still reach the old copy.","Bạn chỉ kiểm lượt dựng vì đã chạy xong. Thật ra khách có thể vẫn gọi bản cũ."]
-  ],
-  ask: ["A service still prints the old greeting after you build its new image. How do you release the change and verify it?","Dịch vụ vẫn in lời chào cũ sau khi bạn dựng ảnh mới. Bạn phát hành thay đổi và kiểm tra thế nào?"],
-  rubric: [
-    ["Checks context and tag","Kiểm ngữ cảnh và tag"],
-    ["Creates a new container","Tạo container mới"],
-    ["Tests the actual response","Thử nội dung trả về"],
-    ["Names a cost","Nêu cái giá phải trả"]
-  ],
-  follow: ["Would restarting the old container work?","Bật lại container cũ có được không?"],
-  followAnswer: ["No. It keeps its original image ID.","Không. Nó giữ ID ảnh ban đầu."],
-},
+{ kind:'read', title:['Two price lists, one COPY','Hai bảng giá, một dòng COPY'], terms:['context'],
+  story:['Quân keeps the Dockerfile in `shop/ops`. A test price list lies right beside it, and the real one lies one folder higher, in `shop`. He builds and runs the image to see which list went in.',
+    'Quân để Dockerfile trong `shop/ops`. Ngay cạnh nó có một bảng giá thử, còn bảng giá thật nằm ở thư mục trên, tức là `shop`. Bạn ấy dựng rồi chạy ảnh để xem bảng nào đã vào trong.'],
+  show:'c41a#doc',
+  ask:['Why did the real price list go into the image?','Vì sao bảng giá thật lại là bảng vào ảnh?'],
+  options:[['The last word of the build command is `shop`, and COPY starts from there','Chữ cuối của lệnh dựng là `shop`, và COPY tìm tệp từ đó'],
+    ['COPY always takes the file that was changed last','COPY luôn lấy tệp được sửa gần đây nhất'],
+    ['Docker skips files that contain the word test','Docker bỏ qua những tệp có chữ test'],
+    ['COPY looks one folder above the Dockerfile','COPY tìm ở thư mục nằm trên Dockerfile một cấp']],
+  answer:[['The last argument of `docker build` is the folder Docker may read from, the context. Here it is `shop`, so `COPY price.txt` means `shop/price.txt`. The output `latte 45000` confirms it.',
+      'Tham số cuối của `docker build` là thư mục mà Docker được đọc, gọi là context. Ở đây nó là `shop`, nên `COPY price.txt` nghĩa là `shop/price.txt`. Kết quả `latte 45000` xác nhận điều đó.'],
+    ['`-f` only says where the recipe lies. It does not move the starting point of COPY, neither beside the Dockerfile nor one folder above it. Docker also does not look at dates or at the content to choose a file.',
+      '`-f` chỉ nói công thức nằm ở đâu. Nó không dời điểm bắt đầu của COPY, dù là về cạnh Dockerfile hay lên trên một cấp. Docker cũng không nhìn ngày sửa hay nội dung để chọn tệp.'],
+    ['Many projects collect their Dockerfiles in one folder such as `ops` or `docker`. When a wrong file ends up in an image there, read the last word of the build command first.',
+      'Nhiều dự án gom Dockerfile vào một thư mục như `ops` hay `docker`. Khi thấy tệp sai lọt vào ảnh, hãy đọc chữ cuối cùng của lệnh dựng trước tiên.']],
+  hints:[['The build command names two paths. Which one is a folder?','Lệnh dựng nhắc tới hai đường dẫn. Đường dẫn nào là thư mục?'],
+    ['Read the output of the last command and look for the same line above.','Đọc kết quả của lệnh cuối rồi tìm dòng giống vậy ở phía trên.']],
+  mistakes:[['You move the price list beside the Dockerfile because the two belong together. COPY still counts from the context.',
+      'Bạn dời bảng giá tới cạnh Dockerfile vì nghĩ hai tệp phải đi cùng nhau. Thật ra COPY vẫn tính từ context.'],
+    ['You run the build in another folder and wonder about the result. A relative context changes with the folder you stand in.',
+      'Bạn đứng ở thư mục khác rồi gõ lại đúng lệnh cũ vì nghĩ lệnh giống nhau thì kết quả giống nhau. Thật ra `shop` là đường dẫn tương đối, nó đổi theo chỗ bạn đứng.']] },
+{ kind:'predict', title:['58 MB beside a short greeting','58 MB nằm cạnh một câu chào'], terms:['BuildKit','context'],
+  story:['A call centre keeps its recordings in the folder `hall/calls`. The Dockerfile in `hall` needs only the small file `greeting.txt`. There is no `.dockerignore`, and this is the first build on this machine.',
+    'Một tổng đài để các bản ghi âm trong thư mục `hall/calls`. Dockerfile trong `hall` chỉ cần tệp nhỏ `greeting.txt`. Dự án chưa có `.dockerignore`, và đây là lần dựng đầu tiên trên máy này.'],
+  show:'$ du -sh hall/calls\n58M     hall/calls\n$ cat hall/Dockerfile\nFROM alpine:3.20\nCOPY greeting.txt /greeting.txt\n$ docker build -t dkp-c41a:hall hall',
+  ask:['How much does Docker load from the folder `hall`?','Docker sẽ nạp bao nhiêu dữ liệu từ thư mục `hall`?'],
+  options:[['About a hundred bytes, only what COPY names','Khoảng một trăm byte, đúng thứ COPY nhắc tới'],
+    ['About 58 MB, the whole folder goes first','Khoảng 58 MB, cả thư mục được gửi đi trước'],
+    ['Nothing, COPY reads the disk directly','Không nạp gì, COPY đọc thẳng từ ổ đĩa'],
+    ['About 29 MB, the recordings are compressed','Khoảng 29 MB, bản ghi âm được nén lại']],
+  after:'c41a#doan',
+  answer:[['BuildKit reads the Dockerfile first and then asks only for the paths it needs. The line `transferring context: 105B` is the proof: the greeting plus some file information. The other line, with 2 bytes, is the search for `.dockerignore`.',
+      'BuildKit đọc Dockerfile trước, rồi chỉ xin đúng những đường dẫn cần dùng. Dòng `transferring context: 105B` là bằng chứng: đó là câu chào kèm vài thông tin về tệp. Dòng 2 byte còn lại là lúc nó tìm `.dockerignore`.'],
+    ['The old builder really sent the whole folder, and many guides still describe that. Compression plays no part here. And something is always loaded, because the builder is a separate program that does not see your disk.',
+      'Bộ dựng đời cũ đúng là gửi cả thư mục, nhiều bài hướng dẫn vẫn còn viết như vậy. Ở đây không có chuyện nén. Còn "không nạp gì" cũng sai, vì bộ dựng là một chương trình riêng, nó không nhìn thẳng vào ổ đĩa của bạn.'],
+    ['One day a colleague writes `COPY . /app`, and then all 58 MB travel and land in the image. A `.dockerignore` protects you before that day comes.',
+      'Rồi sẽ có ngày đồng nghiệp viết `COPY . /app`, lúc đó cả 58 MB vừa phải đi đường vừa nằm lại trong ảnh. Có `.dockerignore` từ sớm thì ngày đó không sao cả.']],
+  hints:[['Which files does the Dockerfile mention by name?','Dockerfile gọi tên những tệp nào?'],
+    ['The current builder reads the recipe before it asks for files.','Bộ dựng hiện nay đọc công thức trước rồi mới xin tệp.']],
+  mistakes:[['You leave out `.dockerignore` because the build is fast today. The first `COPY .` changes that.',
+      'Bạn bỏ qua `.dockerignore` vì hôm nay dựng vẫn nhanh. Thật ra chỉ cần một dòng `COPY .` là mọi thứ khác ngay.'],
+    ['You compare this number with the size of the image. It only counts what travels from your folder to the builder.',
+      'Bạn lấy con số này làm dung lượng ảnh vì cả hai đều hiện lúc dựng. Thật ra nó chỉ đếm phần đi từ thư mục của bạn sang bộ dựng.']] },
+{ kind:'order', title:['From recipe to answer','Từ công thức tới câu trả lời'], terms:[],
+  story:['Mai has just written the Dockerfile of a small web app that listens on port 80. The image does not exist yet. She wants to see it answer on her own machine, on port 28410, before she shows it to anybody.',
+    'Mai vừa viết xong Dockerfile cho một trang web nhỏ, nghe ở cổng 80. Ảnh chưa có trên máy. Bạn ấy muốn thấy nó trả lời ngay trên máy mình, ở cổng 28410, rồi mới đưa cho người khác xem.'],
+  ask:['Put the commands in this order: build, look at the finished image, start it, read its log, call the page.','Xếp các lệnh theo trình tự: dựng, xem ảnh vừa có, chạy nó lên, đọc log, gọi thử trang.'],
+  steps:['docker build -t hello:1 .','docker images hello','docker run -d --name hello-web -p 127.0.0.1:28410:80 hello:1','docker logs hello-web','curl http://127.0.0.1:28410/'],
+  answer:[['The build creates the image `hello:1`, and `docker images` shows that it is there. Only then can `docker run` make a container from it. The log and the page belong to the container, so they come after the start.',
+      'Lệnh dựng tạo ra ảnh `hello:1`, `docker images` cho thấy nó đã có mặt. Có ảnh rồi `docker run` mới tạo được container. Log và trang web là của container, nên hai lệnh đó đứng sau bước chạy.'],
+    ['`docker logs` wants the name of the container, `hello-web`, not the name of the image. The dot at the end of the first command is the context, and leaving it out is the most common typing mistake.',
+      '`docker logs` cần tên container là `hello-web`, không phải tên ảnh. Dấu chấm cuối lệnh đầu tiên là context, quên nó là lỗi gõ hay gặp nhất.'],
+    ['You repeat these five steps every day at work. After a change in the code you need all of them again: a running container keeps the image it was started from.',
+      'Đi làm, ngày nào bạn cũng lặp lại năm bước này. Sửa mã xong thì phải làm lại từ đầu, vì container đang chạy vẫn giữ ảnh cũ mà nó được tạo ra từ đó.']],
+  hints:[['Two of the commands need a name that another command creates.','Có hai lệnh cần một cái tên do lệnh khác tạo ra.'],
+    ['Look for the name hello-web and for the name hello:1.','Để ý tên hello-web và tên hello:1.']],
+  mistakes:[['You read the log of `hello:1`. An image has no log.',
+      'Bạn đọc log của `hello:1` vì đó là cái tên vừa đặt. Thật ra ảnh không có log, chỉ container mới có.'],
+    ['You build again and call the page at once. The old container still answers.',
+      'Bạn dựng lại rồi gọi trang ngay vì nghĩ container tự lấy ảnh mới. Thật ra container cũ vẫn đang trả lời.']] },
+{ kind:'manual', lab:'c41a', title:['The tax file lies next door','Tệp thuế nằm ở thư mục bên cạnh'], terms:['context'],
+  story:['The report service lies in `work/api`, the tax rate that several services share lies in `work/shared`. Somebody wrote `COPY ../shared/tax.txt` and built with the folder `work/api`. The build fails. Make it work without copying the tax file to a second place.',
+    'Dịch vụ báo cáo nằm trong `work/api`, còn mức thuế mà nhiều dịch vụ dùng chung nằm trong `work/shared`. Ai đó đã viết `COPY ../shared/tax.txt` rồi dựng với thư mục `work/api`, và lượt dựng hỏng. Hãy sửa cho chạy được mà không chép tệp thuế ra chỗ thứ hai.'],
+  steps:[['Read `work/api/Dockerfile` and decide which folder contains both files it needs.','Đọc `work/api/Dockerfile` và tìm xem thư mục nào chứa cả hai tệp mà nó cần.'],
+    ['Change the two COPY lines so that they count from that folder.','Sửa hai dòng COPY để đường dẫn tính từ thư mục đó.'],
+    ['Build `dkp-c41a:ok` with the label `dkp.lab=c41a`. Name the Dockerfile with `-f` and give the folder as the last word.','Dựng `dkp-c41a:ok` với nhãn `dkp.lab=c41a`. Dùng `-f` để chỉ Dockerfile, và ghi thư mục đó ở cuối lệnh.'],
+    ['Run the image. It must print the tax rate.','Chạy ảnh. Nó phải in ra mức thuế.']],
+  after:'c41a#hong',
+  answer:[['The message `"/shared/tax.txt": not found` shows what happened: Docker cut off the `..` and searched inside the context. A build never sees anything outside this folder. So the context has to grow to `work`, and both COPY lines then start with `api/` and `shared/`.',
+      'Câu báo `"/shared/tax.txt": not found` nói rõ chuyện đã xảy ra: Docker cắt bỏ phần `..` rồi tìm bên trong context. Lượt dựng không bao giờ nhìn thấy thứ gì nằm ngoài thư mục đó. Vì vậy phải lấy context rộng hơn là `work`, và hai dòng COPY bắt đầu bằng `api/` và `shared/`.'],
+    ['A second copy of `tax.txt` in `api` would also build. But the script changes the rate and builds again, and a forgotten copy would then print the old one. This is exactly the mistake that hurts in real life.',
+      'Chép thêm một bản `tax.txt` vào `api` thì cũng dựng được. Nhưng script kiểm sẽ đổi mức thuế rồi dựng lại, và bản chép bị quên sẽ in ra mức cũ. Ngoài đời, đúng cái quên này mới gây chuyện.'],
+    ['You will meet this in every repository that holds several services. The usual answer is the same: context at the root, `-f` for the Dockerfile of one service, and a `.dockerignore` at the root.',
+      'Kho mã nào chứa nhiều dịch vụ cũng gặp chuyện này. Cách làm quen thuộc vẫn là: context ở gốc, `-f` chỉ tới Dockerfile của từng dịch vụ, và một `.dockerignore` đặt ở gốc.']],
+  hints:[['Which folder is the closest one that contains api and shared?','Thư mục gần nhất chứa cả api lẫn shared là thư mục nào?'],
+    ['With a larger context the path to report.sh changes as well.','Context rộng ra thì đường dẫn tới report.sh cũng đổi theo.']],
+  mistakes:[['You change only the line of the tax file. `report.sh` is then not found, because it also counts from the new folder.',
+      'Bạn chỉ sửa dòng của tệp thuế vì lỗi chỉ nhắc tới nó. Thật ra `report.sh` cũng tính từ thư mục mới nên sẽ tới lượt nó không tìm thấy.'],
+    ['You go into `work/api` and build with `..` as the context, but keep the old COPY lines. The folder is right, the paths are not.',
+      'Bạn đứng trong `work/api`, dựng với `..` mà để nguyên các dòng COPY vì nghĩ chỉ context sai. Thật ra context đã đúng nhưng đường dẫn thì vẫn cũ.']] },
+{ kind:'manual', lab:'c41b', title:['Only the public folder may travel','Chỉ thư mục public được đi'], terms:['context'],
+  story:['The site has a Dockerfile with `COPY . /srv`, and the team wants to keep this line. The folder `site` also holds drafts, a debug log and a file `.env` with a made-up key. New files of this kind appear every week, so a list of forbidden names would always be too late.',
+    'Trang web có Dockerfile chứa dòng `COPY . /srv`, và nhóm muốn giữ nguyên dòng này. Trong thư mục `site` còn có bản nháp, log gỡ lỗi và tệp `.env` chứa một khoá giả. Tuần nào cũng có thêm tệp kiểu đó, nên liệt kê từng tên bị cấm thì lúc nào cũng chậm một bước.'],
+  steps:[['Look at the files in `site`, including the hidden ones.','Xem các tệp trong `site`, kể cả tệp ẩn.'],
+    ['Write `site/.dockerignore` so that everything stays out except the folder `public` and what is in it.','Viết `site/.dockerignore` sao cho mọi thứ bị giữ lại bên ngoài, trừ thư mục `public` và những gì trong đó.'],
+    ['Build `dkp-c41b:ok` from `site` with the label `dkp.lab=c41b`.','Dựng `dkp-c41b:ok` từ `site` với nhãn `dkp.lab=c41b`.'],
+    ['Run the image. It lists its own files below `/srv`.','Chạy ảnh. Nó tự liệt kê các tệp của mình dưới `/srv`.']],
+  answer:[['Two lines are enough: `*` shuts everything out, `!public` opens one folder again. The test adds a new page and a new secret file and builds once more. Only the page arrives, because the list says what is allowed.',
+      'Chỉ cần hai dòng: `*` chặn tất cả, `!public` mở lại đúng một thư mục. Script kiểm thêm một trang mới và một tệp bí mật mới rồi dựng lại. Chỉ trang mới lọt vào, vì danh sách này ghi thứ được phép.'],
+    ['A list such as `.env`, `*.log`, `drafts` would pass today and miss the next file. The order matters too: a later line wins, so `!public` has to stand below `*`. And the file must lie in `site`, at the root of the context.',
+      'Danh sách kiểu `.env`, `*.log`, `drafts` thì hôm nay đạt, tới tệp kế tiếp là sót. Thứ tự cũng quan trọng: dòng sau thắng dòng trước, nên `!public` phải nằm dưới `*`. Và tệp này phải nằm trong `site`, tức là ở gốc context.'],
+    ['Secrets reach images mostly through `COPY .` in a hurry. An image that was pushed once can be read by everybody with access to the registry, so this small file is worth writing on the first day.',
+      'Bí mật lọt vào ảnh phần lớn là do một dòng `COPY .` viết vội. Ảnh đã đẩy lên kho thì ai có quyền vào kho đều đọc được, nên tệp nhỏ này đáng viết ngay từ ngày đầu.']],
+  hints:[['Start with a line that matches every name.','Bắt đầu bằng một dòng khớp với mọi cái tên.'],
+    ['An exclamation mark takes something back out of the ban.','Dấu chấm than dùng để gỡ một thứ ra khỏi lệnh cấm.']],
+  mistakes:[['You put `.dockerignore` beside `setup.sh`. Docker looks for it only at the root of the context, here `site`.',
+      'Bạn đặt `.dockerignore` cạnh `setup.sh` vì đang đứng ở đó. Thật ra Docker chỉ tìm nó ở gốc context, ở đây là `site`.'],
+    ['You trust `.gitignore`. Docker does not read that file.',
+      'Bạn yên tâm vì `.env` đã có trong `.gitignore`. Thật ra Docker không đọc tệp đó.']] },
+{ kind:'incident', title:['The library nobody wrote down','Thư viện chưa ai ghi vào sổ'], terms:['lockfile'],
+  story:['Khoa added the library `ms` to `package.json` by hand and pushed. On his laptop everything works, because he had installed it earlier. The build on the CI server stops at `npm ci`. The Dockerfile has not changed for weeks.',
+    'Khoa tự tay thêm thư viện `ms` vào `package.json` rồi đẩy mã lên. Trên laptop của bạn ấy mọi thứ vẫn chạy, vì thư viện đã được cài từ trước. Máy CI thì dừng ở `npm ci`. Dockerfile nhiều tuần nay không ai sửa.'],
+  show:'c41b#loi',
+  ask:['What should Khoa do before the next build?','Khoa cần làm gì trước lượt dựng kế tiếp?'],
+  options:[['Bring `package-lock.json` up to date and commit it','Cập nhật `package-lock.json` rồi commit cùng'],
+    ['Add `--no-cache` to the build command','Thêm `--no-cache` vào lệnh dựng'],
+    ['Pull a newer image for `node:22-alpine`','Kéo bản mới hơn của `node:22-alpine`'],
+    ['Delete `package-lock.json` from the project','Xoá `package-lock.json` khỏi dự án']],
+  answer:[['The message names the reason: `Missing: ms@2.1.3 from lock file`. `package.json` asks for `ms`, the lockfile does not know it, and `npm ci` refuses to guess. `npm install --package-lock-only` writes the missing entry, then both files go into one commit.',
+      'Câu báo đã gọi tên lý do: `Missing: ms@2.1.3 from lock file`. `package.json` đòi `ms`, tệp khoá không biết nó, và `npm ci` không chịu đoán. Chạy `npm install --package-lock-only` để ghi thêm mục còn thiếu, rồi commit cả hai tệp một lượt.'],
+    ['Without cache the same two files meet again and the build stops at the same place. A newer Node does not change the files either. If the lockfile is gone, `npm ci` stops as well, because it needs one.',
+      'Dựng không dùng cache thì vẫn là hai tệp ấy gặp nhau và vẫn dừng đúng chỗ cũ. Node mới hơn cũng không sửa tệp giúp bạn. Còn xoá tệp khoá thì `npm ci` cũng dừng, vì nó bắt buộc phải có tệp này.'],
+    ['Be glad about this error. With `npm install` in the Dockerfile the build would have picked some version by itself, and nobody would have tested that one.',
+      'Gặp lỗi này là may. Nếu Dockerfile dùng `npm install` thì lượt dựng sẽ tự chọn một phiên bản nào đó, và chưa ai thử phiên bản ấy cả.']],
+  hints:[['Read the line that contains the word Missing.','Đọc dòng có chữ Missing.'],
+    ['Which of the two files did he not touch?','Trong hai tệp, tệp nào bạn ấy chưa đụng tới?']],
+  mistakes:[['You replace `npm ci` by `npm install`, because then the build is green. The versions may then change from build to build.',
+      'Bạn đổi `npm ci` thành `npm install` vì làm vậy thì dựng xanh ngay. Thật ra từ đó mỗi lượt dựng có thể ra một bộ phiên bản khác.'],
+    ['You look for the mistake in the Dockerfile. The step only reported what the two files say.',
+      'Bạn soi Dockerfile vì lỗi hiện ra lúc dựng. Thật ra bước đó chỉ báo lại chỗ hai tệp không khớp nhau.']] },
+{ kind:'interview', title:['The page still shows the old text','Trang vẫn hiện câu cũ'], terms:[],
+  ask:['You changed one sentence, built the image again and got no error, but the page still shows the old sentence. How do you find the reason?','Bạn sửa một câu trên trang, dựng lại ảnh không lỗi gì, mà trang vẫn hiện câu cũ. Bạn tìm nguyên nhân thế nào?'],
+  answer:[['I follow the sentence step by step. First I run a new container from the new tag and read the file inside it. If the new sentence is there, the build was right and the running container is simply still the old one, because a build never changes a container. Then I replace the container. If the file is old, I look at the build command: which folder is the context, and does COPY take the file I edited? Once I had edited a copy in another folder and lost half an hour. The check costs one extra container, but it cuts the problem in two at once.',
+    'Em lần theo câu chữ từng bước. Đầu tiên em chạy một container mới từ tag mới rồi đọc tệp ở bên trong. Nếu câu mới đã có thì lượt dựng đúng, chỉ là container đang phục vụ vẫn là cái cũ, vì dựng ảnh không đụng tới container đang chạy. Em thay container đó. Nếu tệp vẫn cũ thì em xem lại lệnh dựng: context là thư mục nào, COPY có lấy đúng tệp em vừa sửa không. Có lần em sửa nhầm bản nằm ở thư mục khác, mất nửa tiếng. Cách này tốn thêm một container, đổi lại chia đôi được vấn đề ngay từ đầu.']],
+  rubric:[['Looks inside a fresh container of the new tag','Đọc tệp trong một container mới tạo từ tag mới'],
+    ['Knows that a build does not change running containers','Biết dựng ảnh không đổi container đang chạy'],
+    ['Checks the context and the COPY line','Kiểm context và dòng COPY']],
+  follow:['Is docker restart enough to bring the new sentence to the page?','Chỉ docker restart thôi thì trang có ra câu mới không?'],
+  followAnswer:['No. A restart uses the same container with the same old image. You have to remove it and run a new one.','Không ạ. Bật lại thì vẫn là container đó với ảnh cũ. Phải xoá đi rồi chạy container mới từ ảnh mới.'],
+  hints:[['Is the new sentence in the image, or not? Answer that first.','Câu mới đã có trong ảnh chưa? Trả lời câu đó trước.'],
+    ['Think of the two things that carry the name of your app: the image and the container.','Có hai thứ cùng mang tên ứng dụng của bạn: ảnh và container.']],
+  mistakes:[['You start with `--no-cache`. COPY notices a changed file by itself.',
+      'Bạn vội thêm `--no-cache` vì nghi cache giữ câu cũ. Thật ra tệp đổi nội dung thì COPY tự nhận ra.'],
+    ['You only talk about the build. In most cases the old container is the reason.',
+      'Bạn chỉ nói về lượt dựng vì câu hỏi nhắc tới nó. Thật ra phần lớn trường hợp là do container cũ.']] },
 ]

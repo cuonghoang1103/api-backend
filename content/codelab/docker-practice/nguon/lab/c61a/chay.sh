@@ -1,10 +1,20 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../_chay.sh"
-bash setup.sh >&2 || exit 1
-bash solution.sh >&2 || exit 1
+{
+mkdir shop
+cat > shop/Dockerfile <<'DOCKER'
+FROM alpine:3.20 AS build
+RUN echo "shop 1.0" > /app.txt
+
+FROM build AS test
+RUN echo "1 test failed" && exit 1
+
+FROM alpine:3.20
+COPY --from=build /app.txt /app.txt
+DOCKER
+} >&2
 khoi doc
-chay 'cat ctx/Dockerfile' || exit 1
-chay 'docker build --progress=plain --label dkp.lab=c61a -t dkp-c61a:ok --no-cache ctx' || exit 1
-bash cleanup.sh --yes >&2 || exit 1
-mv ctx doc-context || exit 1
+chay 'cat shop/Dockerfile'
+chay "docker build --progress=plain -t dkp-c61a:shop shop 2>&1 | grep -E '^#[0-9]+ (\[[a-z]|DONE|ERROR)'; echo \"exit \${PIPESTATUS[0]}\""
+im 'docker image rm dkp-c61a:shop'
 hoc

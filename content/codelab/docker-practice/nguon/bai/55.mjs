@@ -1,184 +1,139 @@
+// 5.5 Tìm chỗ chậm
 export default [
-{
-  kind: "read",
-  title: ["A warning before work","Cảnh báo trước khi dựng"],
-  terms: [],
-  answer: [
-    ["The diagnostic points at COPY. The builder reads that variable itself.","Cảnh báo chỉ tới COPY. Bộ dựng tự đọc biến ở đó."],
-    ["The shell handles the RUN text. FROM has no reference, so there is only one relevant use.","Shell xử lý nội dung RUN. FROM không dùng biến nên chỉ có một chỗ liên quan."],
-    ["Run the check before a full build and watch its exit code. A successful check does not run the shell commands.","Hãy kiểm trước khi dựng đầy đủ và để ý mã thoát. Lượt kiểm qua vẫn chưa chạy các lệnh shell."]
-  ],
-  hints: [
-    ["Find the line number.","Tìm số dòng."],
-    ["Who reads the shell text?","Ai đọc lệnh shell?"]
-  ],
-  mistakes: [
-    ["You expect both warnings. RUN delegates to sh.","Bạn chờ hai cảnh báo vì thấy cùng biến. Thật ra RUN giao việc cho sh."],
-    ["You treat the check as a build. It does not create an image.","Bạn coi lượt kiểm là lượt dựng vì thấy tiến trình. Thật ra nó không tạo ảnh."]
-  ],
-  story: ["A reviewer uses `docker build --check` on a recipe with two references to the same missing variable. The CI job needs to know which line the checker can see.", "Người duyệt dùng `docker build --check` trên Dockerfile có hai chỗ gọi cùng biến chưa khai. Nhóm CI muốn biết bộ kiểm nhìn thấy dòng nào."],
-  ask: ["Which use triggers UndefinedVar?","Chỗ nào gây cảnh báo UndefinedVar?"],
-  options: [
-    ["The COPY source","Nguồn của COPY"],
-    ["The shell text in RUN","Nội dung shell trong RUN"],
-    ["Both uses","Cả hai chỗ"],
-    ["The FROM line","Dòng FROM"]
-  ],
-  show: "c55a#doc",
-},
-{
-  kind: "predict",
-  title: ["Two independent jobs","Hai việc độc lập"],
-  terms: [],
-  answer: [
-    ["Both waits can start together. The last stage needs both results.","Hai lần chờ có thể bắt đầu cùng lúc. Stage cuối cần cả hai kết quả."],
-    ["Six seconds assumes a dependency. There is no third wait and no cache to skip the work.","Sáu giây là khi có phụ thuộc. Không có lần chờ thứ ba hay cache để bỏ qua công việc."],
-    ["Compare elapsed time with job durations instead of adding every line.","Hãy so thời gian thực với thời lượng từng việc thay vì cộng mọi dòng."]
-  ],
-  hints: [
-    ["Does b read a?","Stage b có đọc a không?"],
-    ["Which stage waits for both?","Stage nào chờ cả hai?"]
-  ],
-  mistakes: [
-    ["You add all durations. Work overlaps.","Bạn cộng mọi thời lượng vì thấy hai dòng. Thật ra công việc có thể trùng thời gian."],
-    ["You count the final stage as a wait. It only copies.","Bạn tính thêm lần chờ cuối vì thấy ba stage. Thật ra stage cuối chỉ chép."]
-  ],
-  story: ["Two independent stages each spend three seconds waiting. A third copies both results. Assume no cache and ignore startup and export time.", "Hai stage độc lập mỗi cái chờ ba giây. Stage thứ ba chép cả hai kết quả. Giả sử không có cache và bỏ qua thời gian khởi động, xuất ảnh."],
-  ask: ["With two available workers, how long can the waits take together?","Có hai chỗ chạy song song thì hai lần chờ cộng lại có thể mất bao lâu?"],
-  options: [
-    ["About 3 seconds","Khoảng 3 giây"],
-    ["About 6 seconds","Khoảng 6 giây"],
-    ["About 9 seconds","Khoảng 9 giây"],
-    ["Almost zero","Gần như bằng không"]
-  ],
-  after: "c55b#parallel",
-  show: "FROM alpine:3.20 AS a\nRUN sleep 3 && touch /a\nFROM alpine:3.20 AS b\nRUN sleep 3 && touch /b\nFROM alpine:3.20\nCOPY --from=a /a /a\nCOPY --from=b /b /b",
-},
-{
-  kind: "order",
-  title: ["Three measurements","Ba phép đo"],
-  terms: [],
-  answer: [
-    ["The first run bypasses cache. The second measures reuse and the third isolates one edit.","Lượt đầu bỏ qua cache. Lượt hai đo khả năng dùng lại và lượt ba tách riêng một lần sửa."],
-    ["Editing earlier spoils the baseline. Using the bypass again would hide reuse.","Sửa sớm làm mất mốc đối chiếu. Dùng lại cờ bỏ cache sẽ che khả năng dùng lại."],
-    ["Read real time in Bash and total in zsh.","Hãy đọc real trong Bash và total trong zsh."]
-  ],
-  hints: [
-    ["Which run must be unchanged?","Lượt nào cần giữ nguyên?"],
-    ["What captures progress?","Thứ gì thu log tiến trình?"]
-  ],
-  mistakes: [
-    ["You compare CPU time. Waiting also matters.","Bạn so thời gian CPU vì muốn đo tốc độ. Thật ra thời gian chờ cũng có giá trị."],
-    ["You bypass cache twice. Warm reuse is hidden.","Bạn bỏ cache hai lần vì muốn công bằng. Thật ra không đo được lượt ấm."]
-  ],
-  story: ["A release engineer needs to distinguish a slow cold build from a slow edit cycle. The file `src/msg` is the only planned change. The engineer starts with an existing Dockerfile and writes the log in the project. The log is excluded by .dockerignore.", "Kỹ sư phát hành cần phân biệt dựng nguội chậm với sửa mã chậm. Chỉ `src/msg` được phép đổi. Kỹ sư đã có Dockerfile và ghi log trong dự án. Tệp log đã được loại bằng .dockerignore."],
-  ask: ["Measure cold, repeat unchanged, edit the file, then capture the timed build with its plain log.","Đo lượt nguội, lặp lại nguyên trạng, sửa tệp rồi đo lượt dựng có lưu log dạng chữ."],
-  steps: ["time docker build --no-cache -t note:1 .","time docker build -t note:2 .","echo revised > src/msg","time docker build --progress=plain -t note:3 . > edit.log 2>&1"],
-},
-{
-  kind: "manual",
-  title: ["A clean lint run","Dọn cảnh báo trước khi dựng"],
-  terms: [],
-  answer: [
-    ["The declaration supplies a default at the point COPY reads it.","Khai báo cấp giá trị mặc định tại chỗ COPY đọc biến."],
-    ["Declaring it later cannot fix the earlier reference. A shell variable alone is insufficient.","Khai sau không sửa được chỗ dùng trước. Chỉ đặt biến trong shell chưa đủ."],
-    ["Keep checking and building as separate CI steps.","Hãy giữ bước kiểm và dựng riêng trong CI."]
-  ],
-  hints: [
-    ["Which instruction reads SOURCE?","Chỉ thị nào đọc SOURCE?"],
-    ["Where does the default belong?","Mặc định nên đặt đâu?"]
-  ],
-  mistakes: [
-    ["You put ARG last. The reference comes first.","Bạn đặt ARG cuối vì muốn gom cấu hình. Thật ra chỗ dùng nằm trước."],
-    ["You skip the build. Checking creates no image.","Bạn bỏ bước dựng vì thấy kiểm đã qua. Thật ra lượt kiểm không tạo ảnh."]
-  ],
-  story: ["A label printer uses a variable in COPY. The check fails before the release and the team wants to keep the variable configurable.", "Máy in nhãn dùng biến trong COPY. Lượt kiểm hỏng trước khi phát hành và nhóm muốn giữ biến tuỳ chỉnh được."],
-  lab: "c55a",
-  hide: true,
-  steps: [
-    ["Run `docker build --check ctx` and read the warning.","Chạy `docker build --check ctx` rồi đọc cảnh báo."],
-    ["Declare `ARG SOURCE=card` before COPY. Repeat the check.","Khai `ARG SOURCE=card` trước COPY. Kiểm lại."],
-    ["Build `dkp-c55a:ok` with label `dkp.lab=c55a` from `ctx`.","Dựng `dkp-c55a:ok` từ `ctx` với nhãn `dkp.lab=c55a`."],
-    ["Run the default command and compare the result.","Chạy lệnh mặc định rồi đối chiếu kết quả."]
-  ],
-},
-{
-  kind: "manual",
-  title: ["Uncouple two jobs","Tách hai việc dựng"],
-  terms: [],
-  answer: [
-    ["The two preparation stages can now run together.","Hai stage chuẩn bị giờ có thể chạy cùng lúc."],
-    ["Removing a final copy loses a label. Cached steps would hide the waits.","Bỏ lần chép cuối sẽ mất nhãn. Cache sẽ che thời gian chờ."],
-    ["Check the dependency graph before trusting a timing difference.","Hãy kiểm quan hệ phụ thuộc trước khi tin chênh lệch thời gian."]
-  ],
-  hints: [
-    ["Which stage needs both labels?","Stage nào cần cả hai nhãn?"],
-    ["What does right actually use?","Right thật sự dùng gì?"]
-  ],
-  mistakes: [
-    ["You delete the final copy. A label is lost.","Bạn xoá lần chép cuối vì muốn bỏ phụ thuộc. Thật ra mất một nhãn."],
-    ["You time a warm build. It may skip both waits.","Bạn đo lượt ấm vì muốn nhanh. Thật ra có thể bỏ qua cả hai lần chờ."]
-  ],
-  story: ["A team prepares two labels. The second job unnecessarily reads the first label. Both labels must reach the result.", "Nhóm chuẩn bị hai nhãn. Việc thứ hai đọc nhãn đầu dù không cần. Cả hai nhãn phải tới kết quả."],
-  lab: "c55b",
-  hide: true,
-  steps: [
-    ["Find the dependency in stage `right`.","Tìm dòng tạo phụ thuộc ở stage `right`."],
-    ["Remove it and keep both final copies. Use plain progress and `--no-cache` to watch the two waits.","Bỏ dòng đó, giữ hai lần chép cuối. Dùng tiến trình dạng chữ và `--no-cache` để xem hai lần chờ."],
-    ["Build `dkp-c55b:ok` with label `dkp.lab=c55b` from `ctx`.","Dựng `dkp-c55b:ok` từ `ctx` với nhãn `dkp.lab=c55b`."],
-    ["Run the default command and compare the result.","Chạy lệnh mặc định rồi đối chiếu kết quả."]
-  ],
-},
-{
-  kind: "incident",
-  title: ["A slow compiler on one machine","Biên dịch chậm trên một máy"],
-  terms: ["amd64"],
-  answer: [
-    ["Run the same CPU task on both platforms with cache bypassed.","Hãy chạy cùng tác vụ CPU trên hai nền tảng và bỏ qua cache."],
-    ["Registry access and transfer are not the slow steps. A warm run might skip compilation altogether.","Truy cập kho và chuyển tệp không phải bước chậm. Lượt ấm có thể bỏ qua biên dịch."],
-    ["Use a native build stage with cross compilation when supported.","Hãy dùng stage dựng chạy trực tiếp và biên dịch chéo nếu hỗ trợ."]
-  ],
-  hints: [
-    ["What work consumes CPU?","Việc nào ăn CPU?"],
-    ["Which condition must stay fixed?","Điều kiện nào cần giữ nguyên?"]
-  ],
-  mistakes: [
-    ["You clear cache repeatedly. Emulation remains.","Bạn xoá cache nhiều lần vì nghĩ cache hỏng. Thật ra giả lập vẫn còn."],
-    ["You compare different projects. The workload changes.","Bạn so hai dự án vì muốn có số liệu. Thật ra khối lượng việc đã đổi."]
-  ],
-  story: ["A team builds an amd64 image on two machines with empty caches. The arm64 machine emulates amd64 and only the CPU-heavy compiler is much slower.", "Nhóm dựng ảnh amd64 trên hai máy có cache rỗng. Máy arm64 giả lập amd64 và chỉ bước biên dịch nặng CPU chậm hơn nhiều."],
-  ask: ["Which test isolates emulation?","Phép thử nào tách riêng ảnh hưởng của giả lập?"],
-  options: [
-    ["Compare native and emulated builds on the same machine","So dựng gốc và giả lập trên cùng máy"],
-    ["Change the registry password","Đổi mật khẩu kho ảnh"],
-    ["Remove source files from context","Bỏ mã nguồn khỏi ngữ cảnh"],
-    ["Compare a warm build with a cold build","So lượt ấm với lượt nguội"]
-  ],
-  show: "docker version --format '{{.Server.Arch}}'",
-},
-{
-  kind: "interview",
-  title: ["Where the seconds went","Thời gian mất ở đâu"],
-  terms: [],
-  answer: [
-    ["I timed a cold run, a repeat with unchanged files and a run after one source edit. On our worker only the cold and edited runs were slow. The plain log showed a long install after a broad copy and a costly image export. I moved the manifest copy ahead of the install and tested again. That added a few lines to maintain when inputs changed. I checked context transfer, build flags and architecture too, then measured the export separately before changing the final image.","Em đo lượt nguội, lượt không sửa gì và lượt sau khi sửa một tệp. Máy nhóm em chỉ chậm ở lượt nguội và lượt sửa. Log dạng chữ cho thấy bước cài sau lần chép cả thư mục tốn nhiều thời gian, xuất ảnh cũng chậm. Em dời bản khai lên trước bước cài rồi thử lại. Điểm trừ là phải bảo trì thêm vài dòng khi đầu vào đổi. Em kiểm cả ngữ cảnh, cờ dựng, kiến trúc rồi đo riêng bước xuất trước khi sửa ảnh cuối."]
-  ],
-  hints: [
-    ["Which run isolates the edit?","Lượt nào tách riêng lần sửa?"],
-    ["Which line is outside the recipe?","Dòng nào nằm ngoài Dockerfile?"]
-  ],
-  mistakes: [
-    ["You read only the total. Export time is hidden.","Bạn chỉ đọc tổng thời gian vì muốn nhanh. Thật ra khó thấy chi phí xuất ảnh."],
-    ["You optimize a tiny step. The long step dominates.","Bạn tối ưu bước nhỏ vì dễ sửa. Thật ra bước dài mới chiếm phần lớn thời gian."]
-  ],
-  ask: ["How do you diagnose a build that feels slow after every edit?","Bạn chẩn đoán lượt dựng chậm sau mỗi lần sửa thế nào?"],
-  rubric: [
-    ["Takes three measurements","Đo ba lượt"],
-    ["Finds a costly job","Tìm việc tốn thời gian"],
-    ["Explains the change","Giải thích thay đổi"],
-    ["Measures again","Đo lại"]
-  ],
-  follow: ["What if the unchanged build is slow too?","Nếu lượt giữ nguyên cũng chậm thì sao?"],
-  followAnswer: ["Look for a changing argument, generated files, forced cache bypass or slow metadata requests.","Hãy tìm tham số hay đổi, tệp tự sinh, cờ bỏ cache hoặc truy vấn thông tin ảnh chậm."],
-},
+{ kind:'read', title:['A question before the build','Hỏi trước khi dựng'], terms:[],
+  story:['`docker build --check` reads a Dockerfile and looks for mistakes without running a single step. Trúc uses it in CI, before the real build. Today the job is red.',
+    '`docker build --check` đọc Dockerfile để tìm chỗ sai mà không chạy bước nào. Trúc đặt lệnh này trong CI, trước lượt dựng thật. Hôm nay job báo đỏ.'],
+  show:'c55a#doc',
+  ask:['What does the message tell her?','Thông báo này nói gì?'],
+  options:[['Line 2 uses `$SRC`, and nothing gives it a value','Dòng 2 dùng `$SRC`, mà không nơi nào đặt giá trị cho nó'],
+    ['The file `menu.txt` is missing in the folder','Trong thư mục thiếu tệp `menu.txt`'],
+    ['The image `alpine:3.20` could not be loaded','Không tải được ảnh `alpine:3.20`'],
+    ['Only a hint, the CI job goes on','Chỉ là lời nhắc, job CI vẫn chạy tiếp']],
+  answer:[['The name of the rule is `UndefinedVar`, and the arrows `>>>` point to line 2. A line `ARG SRC` with a value is missing above it.',
+      'Tên của quy tắc là `UndefinedVar`, còn mũi tên `>>>` chỉ vào dòng 2. Phía trên thiếu một dòng `ARG SRC` có giá trị.'],
+    ['Nothing was built, so nobody has looked for `menu.txt` yet. The base image was found, step #2 says DONE. And it is more than a hint: `exit 1` stops a CI job.',
+      'Chưa có gì được dựng nên cũng chưa ai đi tìm `menu.txt`. Ảnh nền thì đã thấy, bước #2 ghi DONE. Và đây không chỉ là lời nhắc: `exit 1` sẽ làm job CI dừng lại.'],
+    ['Without the check this Dockerfile does build. An empty `$SRC` turns the line into a copy of the whole folder. Such a mistake costs one second here and an afternoon later.',
+      'Không kiểm trước thì Dockerfile này vẫn dựng được. `$SRC` rỗng khiến dòng đó thành chép cả thư mục. Lỗi kiểu này bắt ở đây chỉ mất một giây, để về sau thì mất cả buổi chiều.']],
+  hints:[['Read the line that begins with WARNING and the one below it.','Đọc dòng bắt đầu bằng WARNING và dòng ngay dưới.'],
+    ['What does the number after exit mean for CI?','Con số sau chữ exit có nghĩa gì với CI?']],
+  mistakes:[['You take a green check as proof that the image works. No command has been run.',
+      'Bạn thấy `--check` sạch là coi như ảnh chạy được vì nó không báo gì. Thật ra chưa có câu lệnh nào được chạy cả.'],
+    ['You create a file called `SRC`. The message is about a variable.',
+      'Bạn tạo một tệp tên `SRC` vì thấy tên đó trong dòng COPY. Thật ra thông báo nói về một biến.']] },
+{ kind:'predict', title:['Two waits of five seconds','Hai lần chờ năm giây'], terms:['stage'],
+  story:['The stages `css` and `js` have nothing to do with each other. Each of them waits five seconds in place of real work. The last stage copies both results. Khải builds without any cache and stops the time.',
+    'Hai stage `css` và `js` không dính dáng gì tới nhau. Mỗi stage chờ năm giây thay cho công việc thật. Stage cuối chép cả hai kết quả. Khải dựng không dùng cache rồi bấm giờ.'],
+  show:'FROM alpine:3.20 AS css\nRUN sleep 5 && echo css > /css.txt\nFROM alpine:3.20 AS js\nRUN sleep 5 && echo js > /js.txt\nFROM alpine:3.20\nCOPY --from=css /css.txt /\nCOPY --from=js /js.txt /',
+  ask:['How long does the build take?','Lượt dựng mất bao lâu?'],
+  options:[['More than 5 seconds, but less than 10','Hơn 5 giây nhưng chưa tới 10 giây'],
+    ['At least 10 seconds, the waits add up','Ít nhất 10 giây, vì hai lần chờ cộng lại'],
+    ['Less than 5 seconds, waiting is skipped','Chưa tới 5 giây, vì bước chờ bị bỏ qua'],
+    ['At least 15 seconds, with the last stage','Ít nhất 15 giây, tính cả stage cuối']],
+  after:'c55b#doan',
+  answer:[['BuildKit looks for work that does not depend on other work and starts it at the same time. Both waits run side by side, so they cost five seconds together. The rest is the start of the containers and the writing of the image. This machine was busy, on a quiet one it is closer to six.',
+      'BuildKit tìm những việc không phụ thuộc nhau và cho chạy cùng lúc. Hai lần chờ chạy song song nên cộng lại chỉ tốn năm giây. Phần còn lại là lúc khởi động container và ghi ảnh. Máy đo ở đây đang bận, máy rảnh thì gần sáu giây hơn.'],
+    ['Ten seconds would come from a chain, where `js` needs something from `css`. Nothing is skipped without a cache. The last stage only copies two small files.',
+      'Muốn thành mười giây thì phải là một chuỗi, tức là `js` cần thứ gì đó từ `css`. Không dùng cache thì chẳng có gì bị bỏ qua. Stage cuối chỉ chép hai tệp nhỏ.'],
+    ['So the times in a build log must not be added up. The build is as long as its longest chain, and only shortening that chain helps.',
+      'Vì vậy đừng cộng các mốc thời gian trong log dựng. Lượt dựng dài bằng chuỗi việc dài nhất của nó, và chỉ rút ngắn chuỗi đó mới có ích.']],
+  hints:[['Does js need anything from css?','js có cần gì từ css không?'],
+    ['Two people can each boil an egg at the same time.','Hai người có thể luộc trứng cùng một lúc.']],
+  mistakes:[['You add all the seconds from the log. Steps that overlap are then counted twice.',
+      'Bạn cộng mọi số giây trong log vì chúng nằm nối nhau. Thật ra các bước chạy chồng lên nhau nên bị tính hai lần.'],
+    ['You split everything into stages to be faster. Two heavy steps then fight for the same processor.',
+      'Bạn chia thật nhiều stage vì muốn chạy song song hết. Thật ra hai việc nặng cùng lúc sẽ giành nhau CPU.']] },
+{ kind:'order', title:['Three measurements','Ba lần bấm giờ'], terms:['cache'],
+  story:['"The build is slow" can mean three things. Mẫn wants to know which one it is: slow on an empty machine, slow without any change, or slow after a small change in `src/app.js`. The log files are listed in `.dockerignore`.',
+    '"Dựng chậm lắm" có thể là ba chuyện khác nhau. Mẫn muốn biết là chuyện nào: chậm trên máy trống, chậm dù không sửa gì, hay chậm sau một sửa nhỏ trong `src/app.js`. Các tệp log đã được ghi vào `.dockerignore`.'],
+  ask:['Put the commands in order: cold build, build without a change, change, build after the change, then look for the slow steps of the last one.','Xếp các lệnh theo trình tự: dựng nguội, dựng khi chưa sửa gì, sửa, dựng sau khi sửa, rồi tìm bước chậm của lượt cuối.'],
+  steps:['time docker build --no-cache -t app .','time docker build -t app .',"echo '// test' >> src/app.js",'time docker build --progress=plain -t app . > edit.log 2>&1',"grep DONE edit.log"],
+  answer:[['Three numbers, three cases. The first shows what a new machine has to do. The second should be a second or two. The third is the one you feel all day, and its log tells you which steps were repeated.',
+      'Ba con số cho ba trường hợp. Số đầu cho biết máy mới phải làm bao nhiêu việc. Số thứ hai chỉ nên là một hai giây. Số thứ ba là thứ bạn chịu đựng cả ngày, và log của nó cho biết những bước nào bị làm lại.'],
+    ['If you change the file before the second build, you can no longer tell the last two cases apart. `2>&1` is needed because Docker writes the progress to stderr.',
+      'Sửa tệp trước lượt thứ hai thì không còn phân biệt được hai trường hợp sau. `2>&1` là bắt buộc vì Docker ghi tiến trình dựng ra stderr.'],
+    ['Do this before every "optimisation" and once more after it. Then you can write "from 4 minutes to 35 seconds after a code change" in your pull request, and nobody has to believe you.',
+      'Hãy đo như vậy trước mỗi lần "tối ưu" và đo lại lần nữa sau đó. Khi ấy bạn viết được vào pull request "sửa mã xong dựng lại từ 4 phút còn 35 giây", không ai phải tin suông.']],
+  hints:[['The cold build fills the cache for the second one.','Lượt nguội sẽ làm đầy cache cho lượt thứ hai.'],
+    ['You can only search a log that has been written.','Phải có log rồi mới tìm trong đó được.']],
+  mistakes:[['You only measure with `--no-cache`. Nobody works like that during the day.',
+      'Bạn chỉ đo với `--no-cache` vì con số đó ổn định nhất. Thật ra cả ngày làm việc chẳng ai dựng như vậy.'],
+    ['You write the log into the project without `.dockerignore`. The log then changes the context for the next build.',
+      'Bạn ghi log vào dự án mà quên `.dockerignore` vì nghĩ log thì vô hại. Thật ra tệp log làm context của lượt sau bị đổi.']] },
+{ kind:'manual', lab:'c55a', title:['Until the checker is silent','Sửa tới khi hết cảnh báo'], terms:[],
+  story:['The image in `tag` builds and runs. All the same `docker build --check` lists four warnings, and one of them is a real mistake: more files get into the image than intended. Repair all four without changing what the image does.',
+    'Ảnh trong `tag` dựng được và chạy được. Vậy mà `docker build --check` liệt kê bốn cảnh báo, và một trong số đó là lỗi thật: ảnh đang chứa nhiều tệp hơn dự định. Hãy sửa cả bốn mà không đổi việc ảnh đang làm.'],
+  steps:[['Run `docker build --check tag` and read the four WARNING lines.','Chạy `docker build --check tag` và đọc bốn dòng WARNING.'],
+    ['Repair `tag/Dockerfile`. Only `card.txt` may lie in `/card`, the variable SIZE stays `small`, and the image still prints the card.','Sửa `tag/Dockerfile`. Trong `/card` chỉ được có `card.txt`, biến SIZE vẫn là `small`, và ảnh vẫn in tấm thẻ.'],
+    ['Check again until it says `no warnings found`.','Kiểm lại tới khi nó báo `no warnings found`.'],
+    ['Build `dkp-c55a:ok` from `tag` with the label `dkp.lab=c55a` and run it.','Dựng `dkp-c55a:ok` từ `tag` với nhãn `dkp.lab=c55a` rồi chạy thử.']],
+  after:'c55a#truoc',
+  answer:[['`FromAsCasing` wants `AS` in capitals like `FROM`. `LegacyKeyValueFormat` wants `ENV SIZE=small`. `JSONArgsRecommended` wants the list `["cat", "/card/card.txt"]`. `UndefinedVar` is the serious one: with `ARG FILE=card.txt` the variable gets a value.',
+      '`FromAsCasing` muốn `AS` viết hoa cho đều với `FROM`. `LegacyKeyValueFormat` muốn `ENV SIZE=small`. `JSONArgsRecommended` muốn viết thành danh sách `["cat", "/card/card.txt"]`. `UndefinedVar` mới là chuyện nặng: thêm `ARG FILE=card.txt` thì biến mới có giá trị.'],
+    ['Before, `$FILE` was empty, and a COPY with an empty source takes the whole folder. The list above shows the Dockerfile lying beside the card. In another project it could have been a file with passwords.',
+      'Trước đó `$FILE` rỗng, và COPY với nguồn rỗng thì chép cả thư mục. Danh sách ở trên cho thấy Dockerfile nằm ngay cạnh tấm thẻ. Ở dự án khác, thứ nằm đó có thể là một tệp mật khẩu.'],
+    ['Three of the four are about style, and a team that ignores them soon ignores the fourth. That is the reason for a clean zero.',
+      'Ba trong bốn cảnh báo chỉ là chuyện cách viết, nhưng nhóm nào quen bỏ qua chúng thì rồi cũng bỏ qua cái thứ tư. Vì vậy mới nên giữ cho sạch hẳn.']],
+  hints:[['Each warning ends with a line number.','Cảnh báo nào cũng kèm số dòng.'],
+    ['A default value for ARG is written with an equals sign.','Giá trị mặc định của ARG viết bằng dấu bằng.']],
+  mistakes:[['You write `COPY . /card/` to get rid of the variable. The warning is gone, the wrong files are still there.',
+      'Bạn viết `COPY . /card/` cho khỏi vướng biến vì như vậy hết cảnh báo. Thật ra mấy tệp thừa vẫn nằm trong ảnh.'],
+    ['You remove SIZE, because the program does not use it here. The task was to keep the behaviour.',
+      'Bạn xoá luôn SIZE vì thấy chưa ai dùng. Thật ra đề yêu cầu giữ nguyên những gì ảnh đang có.']] },
+{ kind:'manual', lab:'c55b', title:['Two jobs that wait for no reason','Hai việc chờ nhau vô cớ'], terms:['stage'],
+  story:['The lines "label A" and "label B" are made in two stages, each with three seconds of work. One line makes the second stage wait for the first, although it never uses that file. Remove the reason, so that both can run at the same time. The waits themselves stay.',
+    'Hai dòng chữ "label A" và "label B" được làm ở hai stage, mỗi stage có ba giây công việc. Có một dòng khiến stage thứ hai phải chờ stage đầu, dù nó không hề dùng tới tệp lấy về. Hãy bỏ lý do đó để hai bên chạy cùng lúc. Bản thân hai lần chờ thì giữ nguyên.'],
+  steps:[['Build `dkp-c55b:ok` from `pair` with `--no-cache` and the label `dkp.lab=c55b`, and stop the time with `time`.','Dựng `dkp-c55b:ok` từ `pair` với `--no-cache` và nhãn `dkp.lab=c55b`, bấm giờ bằng `time`.'],
+    ['Find the line in `pair/Dockerfile` that connects the two stages without need, and remove it.','Tìm dòng nối hai stage một cách vô ích trong `pair/Dockerfile` rồi bỏ đi.'],
+    ['Build in the same way again and compare. The image must still print both lines.','Dựng lại y như vậy rồi so thời gian. Ảnh vẫn phải in đủ hai dòng.']],
+  after:'c55b#truoc',
+  answer:[['`COPY --from=left /left.txt /unused.txt` stands in the stage `right`. For BuildKit this is a promise: right needs left. Without the line there are two independent jobs, and they start together. The time above is from the old Dockerfile.',
+      '`COPY --from=left /left.txt /unused.txt` nằm trong stage `right`. Với BuildKit thì đó là một lời khẳng định: right cần left. Bỏ dòng này đi thì còn hai việc độc lập và chúng khởi động cùng lúc. Thời gian ở trên là của Dockerfile cũ.'],
+    ['The script does not trust a clock, because a busy machine is slow anyway. It builds with `--target right` and looks whether `left` appears in the log. Two COPY lines in the last stage are fine, they only collect the results.',
+      'Script kiểm không tin vào đồng hồ, vì máy đang bận thì đằng nào cũng chậm. Nó dựng với `--target right` rồi xem trong log có `left` không. Hai dòng COPY ở stage cuối thì không sao, chúng chỉ gom kết quả.'],
+    ['Real chains look less obvious: a stage that begins with `FROM build` only because it was convenient. Ask what it really takes from there.',
+      'Ngoài đời, chuỗi chờ khó thấy hơn: có stage bắt đầu bằng `FROM build` chỉ vì tiện tay. Hãy hỏi xem nó thật sự lấy gì từ đó.']],
+  hints:[['Which file is copied but never read?','Tệp nào được chép vào mà không ai đọc?'],
+    ['Look only at the stage called right.','Chỉ cần nhìn stage tên là right.']],
+  mistakes:[['You shorten the `sleep`. Then the build is faster, but you have only removed the work.',
+      'Bạn rút ngắn `sleep` vì như vậy chắc chắn nhanh hơn. Thật ra đó chỉ là bớt việc chứ không phải bỏ chỗ chờ.'],
+    ['You remove the COPY from the last stage. The image then prints one line only.',
+      'Bạn xoá nhầm dòng COPY ở stage cuối vì hai dòng trông giống nhau. Thật ra khi đó ảnh chỉ còn in một dòng.']] },
+{ kind:'incident', title:['Slow only on one laptop','Chỉ chậm trên một laptop'], terms:['amd64'],
+  story:['Two colleagues build the same commit without cache. Downloads take the same time on both laptops. But the step `npm run build` needs 40 seconds on the one of Tâm and 6 minutes on the one of Uyên. The commands below come from Uyên\'s laptop.',
+    'Hai đồng nghiệp dựng cùng một commit, đều không dùng cache. Phần tải về thì hai laptop mất thời gian như nhau. Nhưng bước `npm run build` trên máy của Tâm mất 40 giây, còn máy của Uyên mất 6 phút. Các lệnh dưới đây lấy từ máy của Uyên.'],
+  show:"$ docker version --format '{{.Server.Arch}}'\narm64\n$ history | grep 'docker build'\n  212  docker build --no-cache --platform linux/amd64 -t shop .",
+  ask:['What is the most likely reason?','Nguyên nhân nào có khả năng nhất?'],
+  options:[['The laptop has to imitate another processor','Laptop phải giả lập một loại CPU khác'],
+    ['The laptop has a slower internet line','Đường mạng của laptop này chậm hơn'],
+    ['The Dockerfile is in the wrong order','Dockerfile xếp sai thứ tự'],
+    ['Her layer cache is damaged','Cache tầng trên máy đó bị hỏng']],
+  answer:[['The server says `arm64`, and the build asks for `linux/amd64`. Every instruction of the compiler is then translated by an emulator. Steps with a lot of computing suffer most, downloads hardly at all, and that is just what the numbers show.',
+      'Docker trên máy này báo `arm64`, còn lệnh dựng lại đòi `linux/amd64`. Khi đó từng lệnh máy của trình biên dịch phải đi qua bộ giả lập. Bước nào tính toán nhiều thì khổ nhất, phần tải về gần như không ảnh hưởng, và các con số cho thấy đúng như vậy.'],
+    ['A slow line would show in the downloads. The order of the Dockerfile is the same on both machines, and `--no-cache` leaves the cache out of the game.',
+      'Mạng chậm thì phải lộ ra ở phần tải. Thứ tự trong Dockerfile thì hai máy giống nhau, còn `--no-cache` thì cache đã không tham gia rồi.'],
+    ['To prove it, let her build once without `--platform`. As a repair, the compile stage can run on her own processor with `FROM --platform=$BUILDPLATFORM`, if its result does not depend on the processor, as with JavaScript. Or CI builds the version for the server.',
+      'Muốn chắc thì dựng thử một lượt bỏ `--platform`. Để sửa, có thể cho stage biên dịch chạy bằng CPU thật của máy với `FROM --platform=$BUILDPLATFORM`, miễn là kết quả không phụ thuộc loại CPU, như JavaScript. Hoặc để CI dựng bản cho máy chủ.']],
+  hints:[['Two names of processors appear in the output.','Trong kết quả có tên của hai loại CPU.'],
+    ['Which kind of step is slow, loading or computing?','Loại bước nào chậm: tải về hay tính toán?']],
+  mistakes:[['You tell her to buy a new laptop. The one she has may even be the faster one.',
+      'Bạn khuyên đổi laptop vì thấy chậm hơn hẳn. Thật ra máy đó có khi còn mạnh hơn, chỉ là đang phải giả lập.'],
+    ['You drop `--platform` for the release too. The image then does not fit the server.',
+      'Bạn bỏ `--platform` cho cả bản phát hành vì dựng nhanh hẳn. Thật ra ảnh đó không hợp với CPU của máy chủ.']] },
+{ kind:'interview', title:['Where did the minutes go?','Mấy phút đó đi đâu?'], terms:[],
+  ask:['After every small code change a build takes 5 minutes. Tell me how you find the reason.','Sửa một chữ trong mã cũng mất 5 phút để dựng lại. Bạn tìm nguyên nhân thế nào?'],
+  answer:[['I measure three builds: without cache, without any change, and after changing one file. If the second is fast and the third slow, the order in the Dockerfile is my suspect. I save the plain log of the third build and search for the first step without CACHED. In a report service it was COPY . . above npm ci, so every change installed 900 packages. Moving the package files up took five lines, and the build went down to forty seconds. If even the unchanged build is slow, I look for a file or a date that is different each time. Then I measure again, because my first guess is not always right.',
+    'Em đo ba lượt: không cache, không sửa gì, và sau khi sửa một tệp. Lượt hai nhanh mà lượt ba chậm thì em nghi thứ tự trong Dockerfile. Em lưu log dạng chữ của lượt ba rồi tìm bước đầu tiên không có CACHED. Ở một dịch vụ báo cáo, thủ phạm là COPY . . nằm trên npm ci, nên sửa gì cũng cài lại 900 gói. Đưa tệp khai gói lên trước mất năm dòng, lượt dựng còn bốn mươi giây. Còn nếu không sửa gì mà vẫn chậm thì em tìm một tệp hoặc một mốc giờ lượt nào cũng khác. Sửa xong em đo lại, vì đoán lần đầu không phải lúc nào cũng trúng.']],
+  rubric:[['Measures different cases separately','Đo riêng từng trường hợp'],
+    ['Finds the first step without CACHED','Tìm bước đầu tiên không có CACHED'],
+    ['Names a concrete change','Nêu được một chỗ sửa cụ thể'],
+    ['Measures again afterwards','Đo lại sau khi sửa']],
+  follow:['All steps say CACHED and the build still takes a minute. Where do you look now?','Bước nào cũng CACHED mà vẫn mất một phút. Giờ bạn nhìn vào đâu?'],
+  followAnswer:['At the lines around the steps: loading a huge context, asking the registry for the base image, and exporting or pushing a large image.','Nhìn các dòng quanh các bước: nạp một context quá lớn, hỏi kho về ảnh nền, và lúc xuất hoặc đẩy một ảnh nặng.'],
+  hints:[['Before you look for a reason: slow compared with what?','Trước khi tìm nguyên nhân: chậm so với cái gì?'],
+    ['Tell the story of one case with its numbers.','Kể một ca cụ thể kèm con số.']],
+  mistakes:[['You list ten general tips. The question asks how you find the reason.',
+      'Bạn liệt kê mười mẹo chung vì muốn tỏ ra biết nhiều. Thật ra người hỏi muốn nghe cách bạn tìm nguyên nhân.'],
+    ['You do not mention numbers. Without them nobody knows whether it helped.',
+      'Bạn kể mà không có con số nào vì nghĩ không quan trọng. Thật ra thiếu số thì không ai biết đã nhanh hơn hay chưa.']] },
 ]

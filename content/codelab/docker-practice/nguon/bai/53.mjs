@@ -1,183 +1,135 @@
+// 5.3 Cache mount
 export default [
-{
-  kind: "read",
-  title: ["A lost index","Chỉ mục thất lạc"],
-  terms: ["cache mount"],
-  answer: [
-    ["The output went into a temporary mount outside the layer.","Kết quả đi vào điểm gắn tạm ngoài tầng ảnh."],
-    ["The build succeeded with a sort command. The base remains and ls only lists files.","Lượt dựng thành công với lệnh sort. Nền vẫn còn và ls chỉ liệt kê tệp."],
-    ["Write deliverables outside temporary mounts.","Hãy ghi kết quả cần giao ngoài điểm gắn tạm."]
-  ],
-  hints: [
-    ["Compare the two paths.","So hai đường dẫn."],
-    ["Which command writes the file?","Lệnh nào ghi tệp?"]
-  ],
-  mistakes: [
-    ["You add another RUN. It has no mount.","Bạn thêm RUN vì nghĩ thư mục vẫn còn. Thật ra lệnh mới không có điểm gắn."],
-    ["You blame ls. It only reads.","Bạn đổ lỗi cho ls vì thấy thiếu tệp. Thật ra lệnh đó chỉ đọc."]
-  ],
-  story: ["A search tool generates a file in a cache mount. Its author checks the image before shipping.", "Công cụ tìm kiếm sinh tệp trong cache mount. Tác giả kiểm ảnh trước khi giao."],
-  ask: ["Why is the file missing?","Vì sao thiếu tệp?"],
-  options: [
-    ["The mount ended with RUN","Điểm gắn hết hiệu lực sau RUN"],
-    ["The sort never ran","Lệnh sort chưa chạy"],
-    ["The base was lost","Ảnh mất nền"],
-    ["The listing removed it","Lệnh liệt kê đã xoá tệp"]
-  ],
-  show: "c53a#doc",
-},
-{
-  kind: "predict",
-  title: ["One new package","Thêm một gói"],
-  terms: ["cache"],
-  answer: [
-    ["A layer miss runs npm ci. The mount supplies old archives.","Trượt tầng thì npm ci chạy. Điểm gắn cấp gói cũ."],
-    ["The lockfile changed. The old tree differs from the download cache and old archives need no new download.","Tệp khoá đã đổi. Cây đã cài khác kho tải về và gói cũ không cần tải lại."],
-    ["Measure both unchanged and changed installs. For pip, look for the download cache under /root/.cache/pip when running as root.","Hãy đo cả lượt giữ nguyên lẫn lượt đổi thư viện. Với pip chạy bằng root, hãy kiểm kho tải về dưới /root/.cache/pip."]
-  ],
-  hints: [
-    ["Which input changed?","Đầu vào nào đổi?"],
-    ["What lives in the mount?","Điểm gắn chứa gì?"]
-  ],
-  mistakes: [
-    ["You expect a layer hit. The lockfile changed.","Bạn chờ dùng lại tầng vì thấy cache ấm. Thật ra tệp khoá đã đổi."],
-    ["You mount node_modules. Output disappears.","Bạn gắn node_modules vì muốn giữ gói đã cài. Thật ra kết quả sẽ biến mất."]
-  ],
-  story: ["A new lockfile forces npm ci to run. The download cache holds all the old valid archives. Only one new archive is needed.", "Tệp khoá mới buộc npm ci chạy. Cache tải về giữ đủ gói cũ còn hợp lệ. Chỉ cần thêm một gói mới."],
-  ask: ["What work remains?","Còn việc gì phải làm?"],
-  options: [
-    ["Rebuild the tree and fetch the new archive","Dựng lại cây và tải gói mới"],
-    ["Skip npm ci entirely","Bỏ qua hẳn npm ci"],
-    ["Fetch every archive again","Tải lại mọi gói"],
-    ["Reuse the old installed tree unchanged","Giữ nguyên cây thư viện đã cài"]
-  ],
-  show: "RUN --mount=type=cache,target=/root/.npm npm ci",
-},
-{
-  kind: "order",
-  title: ["A shared apt store","Kho apt dùng chung"],
-  terms: ["cache"],
-  answer: [
-    ["Removing docker-clean retains downloads. Locked access makes concurrent users wait.","Gỡ docker-clean để giữ gói tải về. Khoá buộc lượt dùng đồng thời chờ."],
-    ["Changing cleanup after installation is too late. Shared writes can conflict.","Sửa cách dọn sau khi cài thì quá muộn. Ghi chung có thể xung đột."],
-    ["Mount apt lists separately to retain those too.","Hãy gắn riêng danh mục apt nếu cần giữ cả phần đó."]
-  ],
-  hints: [
-    ["What removes downloads?","Thứ gì xoá gói đã tải?"],
-    ["Who must wait?","Ai cần chờ?"]
-  ],
-  mistakes: [
-    ["You use shared writes. Apt needs locking.","Bạn dùng ghi chung vì muốn song song. Thật ra apt cần khoá."],
-    ["You keep docker-clean. It removes packages.","Bạn giữ docker-clean vì muốn ảnh gọn. Thật ra nó xoá gói tải về."]
-  ],
-  story: ["Two jobs share an apt cache. Debian clears downloads after installation and apt needs exclusive access. The team needs curl in the final image and wants to keep downloaded packages available for a future install on the same worker.", "Hai lượt dựng dùng chung cache apt. Debian xoá gói sau khi cài và apt cần truy cập riêng từng lượt. Nhóm cần curl trong ảnh cuối và muốn giữ gói đã tải cho lần cài sau trên cùng máy dựng."],
-  ask: ["Select the base, disable cleanup, update and install with a locked cache, then set the default command.","Chọn nền, tắt dọn tự động, cập nhật và cài với cache có khoá rồi đặt lệnh mặc định."],
-  steps: ["FROM debian:bookworm-slim","RUN rm -f /etc/apt/apt.conf.d/docker-clean","RUN --mount=type=cache,target=/var/cache/apt,sharing=locked apt-get update && apt-get install -y curl","CMD [\"curl\",\"--version\"]"],
-},
-{
-  kind: "manual",
-  title: ["Keep the result","Giữ lại kết quả"],
-  terms: ["cache mount"],
-  answer: [
-    ["The result enters the layer. Temporary data can stay in the cache.","Kết quả được ghi vào tầng. Dữ liệu tạm có thể nằm trong cache."],
-    ["Writing under the mount hides the result. Changing CMD cannot recover it.","Ghi dưới điểm gắn khiến bước sau không thấy kết quả. Đổi CMD không lấy lại được tệp."],
-    ["Separate download folders from installed files.","Hãy tách thư mục tải gói khỏi tệp đã cài."]
-  ],
-  hints: [
-    ["Which path is mounted?","Đường dẫn nào được gắn?"],
-    ["Which path does CMD read?","CMD đọc đường dẫn nào?"]
-  ],
-  mistakes: [
-    ["You move CMD. The file stays temporary.","Bạn dời CMD vì muốn đọc sớm hơn. Thật ra tệp vẫn tạm thời."],
-    ["You remove the cache. The task needs it.","Bạn bỏ cache vì muốn giữ tệp. Thật ra bài này cần giữ điểm gắn."]
-  ],
-  story: ["A worker sorts names in a cache mount. The list disappears when the worker starts.", "Tiến trình sắp tên trong cache mount. Danh sách biến mất khi chạy ảnh."],
-  lab: "c53a",
-  hide: true,
-  steps: [
-    ["Read `ctx/Dockerfile` and locate the temporary folder.","Đọc `ctx/Dockerfile` rồi tìm thư mục tạm."],
-    ["Keep the mount but write the list to `/result` outside it.","Giữ điểm gắn nhưng ghi danh sách ra `/result` bên ngoài."],
-    ["Build `dkp-c53a:ok` with label `dkp.lab=c53a` from `ctx`.","Dựng `dkp-c53a:ok` từ `ctx` với nhãn `dkp.lab=c53a`."],
-    ["Run the default command and compare the result.","Chạy lệnh mặc định rồi đối chiếu kết quả."]
-  ],
-},
-{
-  kind: "manual",
-  title: ["A shared word","Dùng lại một từ"],
-  terms: ["cache"],
-  answer: [
-    ["The same ID links the targets on this builder.","Cùng ID nối hai đích trên bộ dựng này."],
-    ["Different IDs select different stores. Changing CMD cannot help a failed RUN.","ID khác nhau chọn hai kho khác. Đổi CMD không giúp RUN đã hỏng."],
-    ["A real build must also handle an empty cache.","Bản dựng thật còn phải xử lý được cache rỗng."]
-  ],
-  hints: [
-    ["Which value identifies the store?","Giá trị nào nhận diện kho?"],
-    ["Where does the word first appear?","Từ xuất hiện lần đầu ở đâu?"]
-  ],
-  mistakes: [
-    ["You match paths only. IDs can differ.","Bạn chỉ so đường dẫn vì thấy cùng thư mục. Thật ra ID có thể khác."],
-    ["You rely on permanent cache. It can be evicted.","Bạn tin cache tồn tại mãi vì thấy dùng lại được. Thật ra nó có thể bị thu hồi."]
-  ],
-  story: ["A translation worker saves a word for the next step. Two cache mounts have different targets and the second step cannot find the word.", "Bộ dịch lưu một từ cho bước sau. Hai điểm gắn cache có đích khác nhau và bước sau không tìm thấy từ đó."],
-  lab: "c53b",
-  hide: true,
-  steps: [
-    ["Compare both IDs in the recipe.","So hai ID trong Dockerfile."],
-    ["Use `id=dkp-c53b` for both, keeping both targets.","Dùng `id=dkp-c53b` cho cả hai và giữ nguyên hai đích."],
-    ["Build `dkp-c53b:ok` with label `dkp.lab=c53b` from `ctx`.","Dựng `dkp-c53b:ok` từ `ctx` với nhãn `dkp.lab=c53b`."],
-    ["Run the default command and compare the result.","Chạy lệnh mặc định rồi đối chiếu kết quả."]
-  ],
-},
-{
-  kind: "incident",
-  title: ["The unwritable cache","Cache không ghi được"],
-  terms: ["cache mount","UID"],
-  answer: [
-    ["Set ownership when creating the cache.","Đặt chủ khi tạo cache."],
-    ["Locking controls concurrency. Root changes identity. The working directory does not change ownership.","Khoá điều phối truy cập. Dùng root đổi người dùng. Đổi thư mục không đổi chủ."],
-    ["Use a fresh ID if the existing mount has the wrong owner.","Hãy dùng ID mới khi cache cũ đã sai chủ."]
-  ],
-  hints: [
-    ["Who owns the mount?","Ai sở hữu điểm gắn?"],
-    ["Who needs write access?","Ai cần quyền ghi?"]
-  ],
-  mistakes: [
-    ["You lock it. The owner stays root.","Bạn khoá cache vì nghĩ có tranh chấp. Thật ra chủ vẫn là root."],
-    ["You change the parent. The mount has its own owner.","Bạn đổi chủ thư mục cha vì muốn cấp quyền. Thật ra điểm gắn có chủ riêng."]
-  ],
-  story: ["A worker runs as UID and GID 1001. A fresh cache mount belongs to root and has mode 755. The worker cannot write.", "Tiến trình dùng UID và GID 1001. Cache mount mới thuộc root với quyền 755. Tiến trình không ghi được."],
-  ask: ["How can it keep its identity and write?","Làm sao ghi được mà vẫn giữ người dùng?"],
-  options: [
-    ["Set `uid=1001,gid=1001`","Đặt `uid=1001,gid=1001`"],
-    ["Set `sharing=locked` only","Chỉ đặt `sharing=locked`"],
-    ["Set `USER root` for all steps","Đặt `USER root` cho mọi bước"],
-    ["Change the working directory","Đổi thư mục làm việc"]
-  ],
-  show: "USER 1001:1001~RUN --mount=type=cache,target=/cache touch /cache/entry",
-},
-{
-  kind: "interview",
-  title: ["Sharing downloads","Chia sẻ gói tải về"],
-  terms: [],
-  answer: [
-    ["I checked the download directory on a Node build before adding a cache mount. The install ran as root and used /root/.npm. I kept the installed tree outside the mount and tested again with a changed lockfile. For npm I used shared access, while apt needs locked access because concurrent writes can conflict. That can make one build wait for another. I also checked the builder disk usage and made sure a cold run worked after the cache was gone.","Em kiểm thư mục tải gói của bản dựng Node trước khi thêm cache mount. Lượt cài chạy bằng root và dùng /root/.npm. Em giữ cây thư viện bên ngoài điểm gắn rồi thử lại với tệp khoá đã đổi. Với npm em dùng shared, còn apt cần locked vì ghi đồng thời có thể xung đột. Điểm trừ là một lượt dựng có thể phải chờ lượt khác. Em còn xem dung lượng bộ dựng và thử dựng nguội khi cache đã mất."]
-  ],
-  hints: [
-    ["Who writes the files?","Ai ghi tệp?"],
-    ["What happens on eviction?","Khi cache bị thu hồi thì sao?"]
-  ],
-  mistakes: [
-    ["You cache installed modules. They disappear.","Bạn lưu cả thư viện đã cài vì muốn nhanh. Thật ra chúng biến mất."],
-    ["You ignore disk use. Mounts can grow.","Bạn bỏ qua dung lượng vì thấy ảnh nhỏ. Thật ra cache vẫn có thể phình ra."]
-  ],
-  ask: ["How do you choose a cache directory and sharing mode?","Bạn chọn thư mục cache và cách chia sẻ thế nào?"],
-  rubric: [
-    ["Finds target","Tìm đích"],
-    ["Keeps output outside","Giữ kết quả bên ngoài"],
-    ["Chooses sharing","Chọn cách chia sẻ"],
-    ["Tests cold build","Thử dựng nguội"]
-  ],
-  follow: ["When would you use private?","Khi nào bạn dùng private?"],
-  followAnswer: ["When concurrent writers need separate caches.","Khi các lượt ghi đồng thời cần cache riêng."],
-},
+{ kind:'read', title:['Three from the store, one from the network','Ba gói lấy trong kho, một gói phải tải'], terms:['cache mount'],
+  story:['`fetch.sh` is a tiny package installer for this exercise. It keeps each package in `/cache` and downloads only what is not there. Yesterday the image was built with express, zod and pg. Today Hiếu adds redis to the list and builds again.',
+    '`fetch.sh` là một trình cài gói tí hon dành cho bài này. Nó cất từng gói vào `/cache` và chỉ tải thứ chưa có ở đó. Hôm qua ảnh được dựng với express, zod và pg. Hôm nay Hiếu thêm redis vào danh sách rồi dựng lại.'],
+  show:'c53a#doc',
+  ask:['What does the output prove?','Kết quả này chứng tỏ điều gì?'],
+  options:[['The step ran again, but it found the old packages in `/cache`','Bước này có chạy lại, nhưng tìm thấy gói cũ trong `/cache`'],
+    ['The step came from the cache, only redis was added','Bước này lấy từ cache, chỉ thêm redis vào'],
+    ['The packages were stored in the image `dkp-c53a:doc`','Các gói đã được cất trong ảnh `dkp-c53a:doc`'],
+    ['`fetch.sh` compares the list with the installed programs','`fetch.sh` so danh sách với các chương trình đã cài']],
+  answer:[['The list changed, so RUN had to start again: a step from the cache would not print a single line. But the folder `/cache` still held three packages from the last build, and only redis was loaded.',
+      'Danh sách đổi nên RUN phải chạy lại: bước lấy từ cache thì đã không in ra dòng nào. Nhưng thư mục `/cache` vẫn còn ba gói từ lượt trước, nên chỉ redis phải tải.'],
+    ['These are two different stores. The layer cache keeps the result of a whole step, all or nothing. The cache mount keeps a folder between builds, on the build machine and not in the image. The script knows nothing about installed programs, it only looks for files in `/cache`.',
+      'Đây là hai cái kho khác nhau. Cache tầng giữ kết quả của cả một bước, được thì được hết, trượt là trượt hết. Cache mount giữ một thư mục giữa các lượt dựng, nằm trên máy dựng chứ không nằm trong ảnh. Còn script chẳng biết gì về chương trình đã cài, nó chỉ tìm tệp trong `/cache`.'],
+    ['npm, pip, Maven and Go all have such a folder: `/root/.npm`, `/root/.cache/pip`, `/root/.m2`, `/go/pkg/mod`. Put the mount there, and a new package costs one download instead of five hundred.',
+      'npm, pip, Maven, Go đều có một thư mục như vậy: `/root/.npm`, `/root/.cache/pip`, `/root/.m2`, `/go/pkg/mod`. Đặt mount vào đó thì thêm một gói chỉ tốn một lần tải, không phải năm trăm lần.']],
+  hints:[['Would a skipped step print anything?','Bước bị bỏ qua thì có in ra gì không?'],
+    ['Look for the folder named in target.','Để ý thư mục ghi ở target.']],
+  mistakes:[['You look for `/cache` in the finished image. The mount is empty there.',
+      'Bạn tìm các gói trong `/cache` của ảnh vì đường dẫn ghi như vậy. Thật ra trong ảnh thì thư mục đó trống.'],
+    ['You think the mount makes the step skip. It only makes a necessary run shorter.',
+      'Bạn tưởng có mount thì bước này khỏi chạy vì cùng mang chữ cache. Thật ra nó chỉ làm cho lần chạy bắt buộc được ngắn hơn.']] },
+{ kind:'predict', title:['No cache at all?','Bỏ cache là bỏ những gì?'], terms:['cache mount'],
+  story:['The four packages express, zod, pg and redis now lie in the cache mount. The Dockerfile and the list stay as they are. Hiếu wants a completely fresh build and adds `--no-cache`.',
+    'Bốn gói express, zod, pg, redis giờ đã nằm trong cache mount. Dockerfile và danh sách giữ nguyên. Hiếu muốn một lượt dựng thật sạch nên thêm `--no-cache`.'],
+  show:"$ docker build --no-cache --progress=plain -t dkp-c53a:doc packs 2>&1 | grep -E 'downloaded|from cache'",
+  ask:['How many packages are downloaded?','Có bao nhiêu gói phải tải về?'],
+  options:[['All four','Cả bốn'],['None, all four come from the mount','Không gói nào, cả bốn lấy từ mount'],['Only redis, the newest','Chỉ redis, gói mới nhất'],['No lines appear, the step is skipped','Không hiện dòng nào vì bước bị bỏ qua']],
+  after:'c53a#doan',
+  answer:[['`--no-cache` does not only ignore the finished layers. For this build Docker also hands out an empty folder for the cache mount, so the script finds nothing and loads all four.',
+      '`--no-cache` không chỉ bỏ qua các tầng đã dựng. Ở lượt này Docker còn đưa ra một thư mục trống cho cache mount, nên script không thấy gì và tải cả bốn gói.'],
+    ['Many people expect "none", because the mount is a separate store. The measured output says otherwise. Redis is not special, the script does not know any order. And a build without cache never skips a RUN step.',
+      'Nhiều người đoán "không gói nào", vì mount là một kho riêng. Kết quả đo được thì ngược lại. Redis cũng chẳng có gì đặc biệt, script không biết gói nào mới gói nào cũ. Còn dựng không cache thì không bước RUN nào bị bỏ qua.'],
+    ['This makes `--no-cache` a fair test for the worst case: a brand-new CI machine without any store. If your build needs twenty minutes then, you want to know it before the first release from that machine.',
+      'Nhờ vậy `--no-cache` là phép thử công bằng cho trường hợp xấu nhất: một máy CI mới tinh, không có kho nào. Nếu lúc đó lượt dựng mất hai mươi phút thì bạn nên biết trước ngày phát hành đầu tiên từ máy ấy.']],
+  hints:[['The option promises a build as if it were the first one.','Tuỳ chọn này hứa hẹn một lượt dựng như thể lần đầu.'],
+    ['Would a mount full of packages fit that promise?','Một mount đầy gói thì có hợp với lời hứa đó không?']],
+  mistakes:[['You use `--no-cache` in CI "to be safe". Every build then downloads the whole world.',
+      'Bạn đặt `--no-cache` trong CI vì muốn chắc ăn. Thật ra như vậy lượt nào cũng tải lại mọi thứ từ đầu.'],
+    ['You want to refresh one stage and take the big option. `--no-cache-filter` does it for a single stage.',
+      'Bạn dùng `--no-cache` chỉ để làm mới một stage vì quen tay. Thật ra đã có `--no-cache-filter` cho đúng một stage.']] },
+{ kind:'order', title:['Keep the packages of apt','Giữ lại gói mà apt đã tải'], terms:['cache mount'],
+  story:['The Debian image contains a small setting, `docker-clean`, that deletes package files right after the install. With it a cache mount for apt stays empty. The finished image should start `curl --version` by default.',
+    'Ảnh Debian có sẵn một thiết lập nhỏ tên là `docker-clean`, nó xoá các tệp gói ngay sau khi cài. Còn nó thì cache mount cho apt lúc nào cũng trống. Ảnh làm xong phải mặc định chạy `curl --version`.'],
+  ask:['Put the lines in order, so that the next build finds the downloaded packages.','Xếp các dòng sao cho lượt dựng sau tìm thấy các gói đã tải.'],
+  steps:['FROM debian:bookworm-slim','RUN rm -f /etc/apt/apt.conf.d/docker-clean','RUN --mount=type=cache,target=/var/cache/apt,sharing=locked apt-get update && apt-get install -y curl','CMD ["curl", "--version"]'],
+  answer:[['The setting must go before apt runs, otherwise apt empties the store at the end of the install. After that the packages stay in `/var/cache/apt`, inside the mount.',
+      'Thiết lập kia phải được gỡ trước khi apt chạy, nếu không cài xong apt sẽ dọn sạch kho. Gỡ rồi thì các gói nằm lại trong `/var/cache/apt`, tức là trong mount.'],
+    ['`sharing=locked` lets only one build at a time use the folder, the second one waits. apt needs that, because it cannot share its store. npm can, so there you leave the option out.',
+      '`sharing=locked` chỉ cho mỗi lúc một lượt dựng dùng thư mục, lượt thứ hai phải chờ. apt cần vậy vì nó không dùng chung kho được. npm thì được, nên với npm bạn bỏ tuỳ chọn này đi.'],
+    ['`rm -rf /var/cache/apt` at the end of the step, as in old recipes, would now throw away your own store. The mount is not in the image anyway, so there is nothing to clean.',
+      'Các công thức cũ hay có `rm -rf /var/cache/apt` ở cuối bước, giờ làm vậy là vứt đi chính cái kho của mình. Đằng nào mount cũng không nằm trong ảnh nên không cần dọn.']],
+  hints:[['Something in the base image works against your plan. Remove it first.','Trong ảnh nền có thứ đang phá kế hoạch của bạn. Gỡ nó trước.'],
+    ['CMD needs a program that is already installed.','CMD cần một chương trình đã được cài.']],
+  mistakes:[['You split update and install into two RUN lines. The old trap with the package list is back.',
+      'Bạn tách update và install thành hai dòng RUN vì dễ đọc hơn. Thật ra cái bẫy danh mục gói cũ lại quay về.'],
+    ['You copy `sharing=locked` to every mount. Builds then wait for each other without need.',
+      'Bạn chép `sharing=locked` cho mọi mount vì nghe có vẻ an toàn. Thật ra nhiều lượt dựng sẽ phải chờ nhau một cách vô ích.']] },
+{ kind:'manual', lab:'c53a', title:['One package more, one download more','Thêm một gói, tải đúng một gói'], terms:['cache mount'],
+  story:['The team adds a package every few days, and every time all of them are downloaded again. Here `packs/fetch.sh` plays the installer: it uses `/cache` as its store and needs one second per download. Your task is to keep this store between builds, but not in the image.',
+    'Cứ vài hôm nhóm lại thêm một gói, và lần nào cũng phải tải lại tất cả. Ở đây `packs/fetch.sh` đóng vai trình cài: nó dùng `/cache` làm kho và mỗi lần tải mất một giây. Việc của bạn là giữ được cái kho này giữa các lượt dựng mà không để nó nằm trong ảnh.'],
+  steps:[['Read `packs/fetch.sh` and `packs/Dockerfile`.','Đọc `packs/fetch.sh` và `packs/Dockerfile`.'],
+    ['Give the RUN step a cache mount for `/cache`.','Thêm cho bước RUN một cache mount ở `/cache`.'],
+    ['Build `dkp-c53a:ok` from `packs` with the label `dkp.lab=c53a`.','Dựng `dkp-c53a:ok` từ `packs` với nhãn `dkp.lab=c53a`.'],
+    ['Add `redis` as a new line to `packs/list.txt` and build again with `--progress=plain`. Only redis may be downloaded.','Thêm một dòng `redis` vào `packs/list.txt` rồi dựng lại với `--progress=plain`. Chỉ redis được phép tải.']],
+  answer:[['`RUN --mount=type=cache,target=/cache sh /fetch.sh` is all it takes. The step still runs at every change of the list, but it starts with a full store. `id=` is optional: without it the path is the name, and two projects with the same path share one store.',
+      'Chỉ cần `RUN --mount=type=cache,target=/cache sh /fetch.sh`. Bước này vẫn chạy mỗi khi danh sách đổi, nhưng bắt đầu với một cái kho đầy. `id=` có hay không cũng được: thiếu nó thì đường dẫn là tên kho, và hai dự án trùng đường dẫn sẽ dùng chung.'],
+    ['The packages in `/lib-app` are copies outside of the mount, that is why they are in the image. If the script only left them in `/cache`, the finished image would have nothing.',
+      'Các gói trong `/lib-app` là bản chép nằm ngoài mount, nhờ vậy chúng có trong ảnh. Nếu script chỉ để chúng trong `/cache` thì ảnh dựng ra sẽ chẳng có gì.'],
+    ['Treat the store as a bonus. Docker may empty it when space runs short, and a new machine starts without it. The build has to work either way.',
+      'Hãy coi cái kho này là phần thưởng thêm. Thiếu chỗ thì Docker có thể dọn nó, còn máy mới thì chưa có. Có hay không có kho, lượt dựng cũng phải chạy được.']],
+  hints:[['The mount takes a type and a target.','Mount này cần type và target.'],
+    ['Run the script check.sh only after you have built with redis.','Dựng lại sau khi thêm redis rồi mới chạy check.sh.']],
+  mistakes:[['You use `type=bind`. Then the store would have to lie in your project, and nothing is written back to it.',
+      'Bạn dùng `type=bind` vì vừa học ở bài trước. Thật ra loại đó lấy tệp từ dự án của bạn và không ghi gì trở lại.'],
+    ['You put `/lib-app` on the mount, because that is where the packages should be. After the step it is empty in the image.',
+      'Bạn gắn mount vào `/lib-app` vì đó là nơi cần có gói. Thật ra bước này xong thì trong ảnh, thư mục đó trống trơn.']] },
+{ kind:'manual', lab:'c53b', title:['A store with the wrong owner','Kho không cho người dùng 1001 ghi'], terms:['cache mount','UID'],
+  story:['For safety the build steps of this image run as user 1001. The step with the cache mount fails, because this user may not write into `/cache`. The team wants to keep both, the user and the mount. Opening the folder for everybody is not allowed.',
+    'Để an toàn, các bước dựng của ảnh này chạy bằng người dùng 1001. Bước có cache mount bị hỏng, vì người dùng này không được ghi vào `/cache`. Nhóm muốn giữ cả hai: vừa người dùng 1001, vừa mount. Không được mở thư mục cho tất cả mọi người.'],
+  steps:[['Build `dkp-c53b:ok` from `visit` with the label `dkp.lab=c53b` and read the error.','Dựng `dkp-c53b:ok` từ `visit` với nhãn `dkp.lab=c53b` và đọc câu lỗi.'],
+    ['Change only the options of the mount in `visit/Dockerfile`, so that the store belongs to user and group 1001.','Trong `visit/Dockerfile`, chỉ sửa tuỳ chọn của mount để kho thuộc về người dùng và nhóm 1001.'],
+    ['Build again and run the image. It says which user built it.','Dựng lại rồi chạy ảnh. Nó cho biết người dùng nào đã dựng.']],
+  after:'c53b#hong',
+  answer:[['A new cache mount belongs to root, whatever USER says. `uid=1001,gid=1001` in the mount options gives it to the right owner when it is created.',
+      'Cache mount mới tạo thì thuộc về root, bất kể USER ghi gì. Thêm `uid=1001,gid=1001` vào tuỳ chọn của mount thì lúc tạo ra nó đã thuộc đúng chủ.'],
+    ['`RUN chown /cache` in an earlier step changes the folder in the image, but the mount covers it. `mode=0777` would work and lets every user change the store, so the script rejects it. Going back to root gives up the protection.',
+      'Chạy `RUN chown /cache` ở bước trước thì chỉ đổi thư mục trong ảnh, mà mount lại phủ lên trên. `mode=0777` thì chạy được nhưng ai cũng sửa được kho, nên script kiểm không nhận. Quay lại root thì mất phần bảo vệ.'],
+    ['With other numbers Docker opens a new, empty store, even when the `id` is the same. So the first build after this change downloads everything once more. That is normal and happens only once.',
+      'Đổi hai con số này thì Docker mở một kho mới còn trống, dù `id` vẫn như cũ. Vì vậy lượt dựng đầu sau khi sửa sẽ phải tải lại mọi thứ. Chuyện đó bình thường và chỉ xảy ra một lần.']],
+  hints:[['The options stand in the same list as type and target, separated by commas.','Các tuỳ chọn nằm chung dãy với type và target, cách nhau bằng dấu phẩy.'],
+    ['Linux knows the owner by a number, and the group by another.','Linux nhận chủ tệp bằng một con số, nhóm bằng một con số khác.']],
+  mistakes:[['You move USER below the RUN step. The step then runs as root, and the image reports user 0.',
+      'Bạn dời USER xuống dưới RUN vì làm vậy là hết lỗi. Thật ra khi đó bước này chạy bằng root, và ảnh báo người dùng 0.'],
+    ['You set only `uid`. The group then stays root, which is not what the team asked for.',
+      'Bạn chỉ đặt `uid` vì ghi được là thấy đủ. Thật ra nhóm của thư mục khi đó vẫn là root, chưa đúng yêu cầu.']] },
+{ kind:'incident', title:['The index that the build has seen','Chỉ mục mà chỉ lượt dựng nhìn thấy'], terms:['cache mount'],
+  story:['Nga wants to speed up a search index and puts a cache mount on `/out`. The build prints `index.txt`, so the file was made. The container does not find it.',
+    'Nga muốn dựng chỉ mục tìm kiếm nhanh hơn nên đặt một cache mount vào `/out`. Lúc dựng có in ra `index.txt`, tức là tệp đã được tạo. Vậy mà container lại không tìm thấy.'],
+  show:'c53b#loi',
+  ask:['What is the right repair?','Sửa thế nào là đúng?'],
+  options:[['Write the index to a path outside the mount','Ghi chỉ mục ra một đường dẫn nằm ngoài mount'],
+    ['Add `VOLUME /out` below the RUN step','Thêm `VOLUME /out` dưới bước RUN'],
+    ['Replace `type=cache` by `type=bind`','Thay `type=cache` bằng `type=bind`'],
+    ['Copy it with `COPY /out/index.txt /out/`','Chép vào bằng `COPY /out/index.txt /out/`']],
+  answer:[['During the step a store of the build machine lay over `/out`. The file went into this store and not into the image. If the result is written to `/index.txt`, it lands in the layer. A cache mount is only meant for things that can be made or loaded again.',
+      'Trong lúc chạy bước đó, một cái kho của máy dựng phủ lên `/out`. Tệp đi vào kho chứ không đi vào ảnh. Ghi kết quả ra `/index.txt` thì nó nằm trong tầng. Cache mount chỉ dành cho những thứ mất đi vẫn làm lại hoặc tải lại được.'],
+    ['VOLUME creates an empty folder for each container and does not fetch anything back. A bind mount also ends with the step, and by default it is read-only. COPY looks for `/out/index.txt` in your project, where it never was.',
+      'VOLUME chỉ tạo cho mỗi container một thư mục trống, không lấy lại được gì. Bind mount cũng hết khi bước này xong, mà mặc định còn chỉ cho đọc. COPY thì đi tìm `/out/index.txt` trong dự án của bạn, nơi chưa từng có nó.'],
+    ['The same mistake with `target=/app/node_modules` gives the message "Cannot find module" at the start. Mount the store of the package manager, never the folder that the program needs.',
+      'Cũng lỗi này mà đặt `target=/app/node_modules` thì lúc chạy sẽ gặp "Cannot find module". Hãy gắn mount vào kho của trình cài gói, đừng gắn vào thư mục mà chương trình cần.']],
+  hints:[['Where does the content of a cache mount live?','Nội dung của cache mount nằm ở đâu?'],
+    ['Compare the target of the mount with the path in CMD.','So target của mount với đường dẫn trong CMD.']],
+  mistakes:[['You trust the `ls` in the build. It ran while the mount was still there.',
+      'Bạn tin vào `ls` lúc dựng vì nó in ra tên tệp. Thật ra lúc đó mount vẫn còn đang gắn.'],
+    ['You build once more in the hope that it was an accident. The result will be the same.',
+      'Bạn dựng lại lần nữa vì nghĩ chắc lỗi thoáng qua. Thật ra lần nào kết quả cũng vậy.']] },
+{ kind:'interview', title:['Two kinds of cache','Hai loại cache'], terms:[],
+  ask:['What is the difference between the layer cache and a cache mount, and when do you need both?','Cache tầng và cache mount khác nhau thế nào, khi nào cần cả hai?'],
+  answer:[['The layer cache keeps the result of a finished step. If nothing above it has changed, the step is skipped completely. A cache mount is a folder that survives between builds, and it helps when the step does have to run. In our Node service I use both. The package files are copied first, so on most days npm ci is skipped. When someone adds a package, it runs, but it finds the old downloads under /root/.npm, and four minutes become forty seconds. The folder is not part of the image. The price: a new CI machine starts with an empty store, so I also measure the build without it.',
+    'Cache tầng giữ kết quả của một bước đã xong. Phía trên không có gì đổi thì cả bước được bỏ qua. Cache mount là một thư mục còn lại giữa các lượt dựng, nó có ích khi bước đó buộc phải chạy. Dịch vụ Node của nhóm em dùng cả hai. Tệp khai gói được chép trước nên phần lớn các ngày npm ci được bỏ qua. Có người thêm gói thì nó chạy, nhưng các gói cũ vẫn còn trong /root/.npm, từ bốn phút còn bốn mươi giây. Thư mục này không nằm trong ảnh. Điểm trừ là máy CI mới thì kho trống, nên em đo cả lượt dựng khi không có nó.']],
+  rubric:[['Layer cache: the step is skipped','Cache tầng: bỏ qua cả bước'],
+    ['Cache mount: the step runs with old files at hand','Cache mount: bước vẫn chạy nhưng có sẵn tệp cũ'],
+    ['Knows it is not in the image','Biết nó không nằm trong ảnh'],
+    ['Mentions a fresh machine','Nhắc tới máy mới chưa có gì']],
+  follow:['Two builds use the same mount at the same time. Is that a problem?','Hai lượt dựng cùng dùng một mount vào cùng lúc thì có sao không?'],
+  followAnswer:['It depends on the tool. npm can share its store, for apt I set sharing=locked, so one build waits for the other.','Còn tuỳ công cụ. npm dùng chung được, còn với apt em đặt sharing=locked để lượt này chờ lượt kia.'],
+  hints:[['Explain with one step: when is it skipped, when does it run faster?','Lấy một bước làm ví dụ: khi nào nó được bỏ qua, khi nào nó chạy nhanh hơn?'],
+    ['Say where the files of each cache live.','Nói rõ tệp của mỗi loại cache nằm ở đâu.']],
+  mistakes:[['You say that a cache mount makes the image smaller. It only keeps downloads out that would have been in it.',
+      'Bạn nói cache mount làm ảnh nhỏ đi vì thấy ảnh nhẹ hơn thật. Thật ra nó chỉ giữ phần tải về ở ngoài, còn việc chính là đỡ phải tải lại.'],
+    ['You describe only one of the two. The question is about the difference.',
+      'Bạn chỉ tả một loại vì mình hay dùng loại đó. Thật ra câu hỏi cần sự khác nhau giữa hai bên.']] },
 ]

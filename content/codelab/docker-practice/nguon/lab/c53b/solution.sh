@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 set -eu
-cat > ctx/Dockerfile <<'EOF'
+cat > visit/Dockerfile <<'DOCKER'
 FROM alpine:3.20
-RUN --mount=type=cache,id=dkp-c53b,target=/one echo hello > /one/word
-RUN --mount=type=cache,id=dkp-c53b,target=/two cat /two/word > /out
-CMD ["cat","/out"]
-EOF
-docker build --progress=plain --label dkp.lab=c53b -t dkp-c53b:ok --no-cache ctx
-docker run --rm --pull=never --name dkp-c53b-run --label dkp.lab=c53b dkp-c53b:ok
+WORKDIR /work
+RUN chown 1001:1001 /work
+USER 1001:1001
+RUN --mount=type=cache,id=dkp-c53b,target=/cache,uid=1001,gid=1001 \
+    echo "built by user $(id -u)" > /cache/log && cp /cache/log /work/log
+CMD ["cat", "/work/log"]
+DOCKER
+docker build --label dkp.lab=c53b -t dkp-c53b:ok visit
+docker run --rm dkp-c53b:ok

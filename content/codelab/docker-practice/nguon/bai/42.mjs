@@ -1,181 +1,134 @@
+// 4.2 Các chỉ thị
 export default [
-{
-  kind: "read",
-  title: ["The missing bundle","Gói tài liệu biến mất"],
-  terms: [],
-  answer: [
-    ["The listing under `/keep` contains the archive name. COPY keeps its bytes.","Danh sách dưới `/keep` có tên tệp nén. COPY giữ nguyên nội dung."],
-    ["ADD expands a local tar into `/open`. The extracted file there is only one member of the archive.","ADD bung tar cục bộ vào `/open`. Tệp ở đó chỉ là một thành viên trong gói."],
-    ["Use COPY for a download. For a remote ADD, pin the expected checksum so a changed file stops the build.","Hãy dùng COPY cho tệp tải về. Nếu dùng ADD từ URL, hãy ghim mã kiểm tổng để lượt dựng dừng khi nội dung đổi."]
-  ],
-  hints: [
-    ["Look for the extension.","Tìm phần đuôi tên tệp."],
-    ["Compare the verbs.","So hai chỉ thị."]
-  ],
-  mistakes: [
-    ["You expect both to copy. ADD unpacks tar.","Bạn chọn ADD cho tệp tải về vì nghĩ nó chép nguyên gói. Thật ra nó bung tar cục bộ."],
-    ["You look for an unpack step. ADD already did it.","Bạn tìm lệnh tar riêng vì đã thấy tệp lẻ. Thật ra ADD tự bung gói."]
-  ],
-  story: ["A librarian expects a tar file for download. She compares two directories in a test image before opening the download page.", "Thủ thư cần tệp tar để cho tải về. Trước khi mở trang tải, bạn ấy so hai thư mục trong ảnh thử."],
-  ask: ["Where is the original archive?","Tệp nén nguyên vẹn nằm ở đâu?"],
-  options: [
-    ["`/keep`","`/keep`"],
-    ["`/open`","`/open`"],
-    ["Both folders","Cả hai thư mục"],
-    ["Neither folder","Không thư mục nào"]
-  ],
-  show: "c42a#doc",
-},
-{
-  kind: "predict",
-  title: ["A fresh counter","Bộ đếm mới mỗi lượt"],
-  terms: ["volume","BuildKit"],
-  answer: [
-    ["BuildKit keeps the file. Each new anonymous volume starts with a copy of the directory.","BuildKit giữ tệp. Mỗi volume vô danh mới nhận bản sao nội dung thư mục."],
-    ["A path does not name a shared volume. The old builder could discard later writes. A fresh volume here gets the seed file too.","Đường dẫn không đặt tên volume chung. Bộ dựng cũ có thể bỏ phần ghi sau VOLUME. Ở đây volume mới vẫn nhận tệp ban đầu."],
-    ["Avoid implicit storage for a disposable counter. Stopped containers can leave volumes behind.","Với bộ đếm dùng tạm, nên tránh tạo kho ngầm. Container đã dừng có thể để lại volume."]
-  ],
-  hints: [
-    ["Who creates the directory?","Ai tạo thư mục?"],
-    ["Is there a shared name?","Có tên chung nào không?"]
-  ],
-  mistakes: [
-    ["You rely on the path for sharing. Each run gets a new volume.","Bạn trông chờ dùng chung vì thấy cùng đường dẫn. Thật ra mỗi lượt có volume mới."],
-    ["You skip mkdir. VOLUME does not create it at build time.","Bạn bỏ mkdir vì nghĩ VOLUME đã tạo thư mục. Thật ra lúc dựng vẫn cần mkdir."]
-  ],
-  story: ["A kiosk image declares `VOLUME /tally`. The builder is BuildKit. The team runs it twice without mounting anything or using `--rm`.", "Ảnh quầy vé khai `VOLUME /tally`. Nhóm dùng BuildKit và chạy hai lần, không gắn gì thêm, không dùng `--rm`."],
-  ask: ["What happens to the count?","Bộ đếm sẽ ra sao?"],
-  options: [
-    ["Each run reads 1 in its own volume","Mỗi lượt đọc 1 trong volume riêng"],
-    ["Both read 1 from a shared volume","Cả hai đọc 1 từ volume chung"],
-    ["Both fail because the file is lost","Cả hai lỗi vì mất tệp"],
-    ["The second run starts with an empty volume","Lượt sau có volume rỗng"]
-  ],
-  show: "VOLUME /tally\nRUN mkdir -p /tally && echo 1 > /tally/count\nCMD [\"cat\",\"/tally/count\"]",
-},
-{
-  kind: "order",
-  title: ["A clean export","Xuất danh sách sạch"],
-  terms: ["pipefail"],
-  answer: [
-    ["WORKDIR sets the destination and the working folder. SHELL applies pipefail to the later RUN.","WORKDIR đặt cả đích chép lẫn thư mục làm việc. SHELL áp dụng pipefail cho RUN sau đó."],
-    ["A separate `RUN cd` would end with its shell. Setting SHELL after the pipe cannot change its result.","`RUN cd` riêng kết thúc cùng shell. Đặt SHELL sau ống dẫn thì quá muộn."],
-    ["For a single sort, `sort items` avoids the pipe. A plain shell normally returns the status of the last command in a pipe.","Nếu chỉ cần sắp xếp, `sort items` giúp bỏ hẳn ống dẫn. Shell thường lấy mã thoát của lệnh cuối trong ống dẫn."]
-  ],
-  hints: [
-    ["Which step needs items?","Bước nào cần items?"],
-    ["Which shell reads the pipe?","Shell nào đọc ống dẫn?"]
-  ],
-  mistakes: [
-    ["You rely on cd. Each RUN starts fresh.","Bạn dùng cd riêng vì quen gõ ở terminal. Thật ra mỗi RUN mở shell mới."],
-    ["You trust sort. It can succeed on empty input.","Bạn tin mã thoát của sort vì thấy nó chạy xong. Thật ra nó vẫn có thể thành công với đầu vào rỗng."]
-  ],
-  story: ["A shop must sort a list in `/work`. The input is `items` at the context root. Its build must fail if either side of the pipe fails.", "Cửa hàng cần sắp danh sách trong `/work`. Tệp `items` nằm ở gốc ngữ cảnh. Lượt dựng phải hỏng nếu một trong hai đầu ống dẫn lỗi."],
-  ask: ["Select Alpine, set the directory, copy the input, set the shell, then sort.","Chọn Alpine, đặt thư mục, chép đầu vào, đặt shell rồi sắp danh sách."],
-  steps: ["FROM alpine:3.20","WORKDIR /work","COPY items ./","SHELL [\"/bin/sh\",\"-eo\",\"pipefail\",\"-c\"]","RUN cat items | sort > sorted"],
-},
-{
-  kind: "manual",
-  title: ["Keep the original","Giữ bản gốc để đối chiếu"],
-  terms: [],
-  answer: [
-    ["COPY takes the file into a directory when the destination ends in `/`. ADD unpacks it separately.","COPY đưa tệp vào thư mục khi đích kết thúc bằng `/`. ADD bung gói riêng."],
-    ["Using ADD for both loses the download. Copying to `/keep` alone could create a file with that name.","Dùng ADD cả hai lần thì mất bản tải về. Chép tới `/keep` có thể tạo tệp mang tên đó."],
-    ["Check the file path a client uses, including the last slash in the recipe.","Hãy đối chiếu đường dẫn khách dùng với cả dấu gạch chéo cuối trong Dockerfile."]
-  ],
-  hints: [
-    ["Which operation preserves bytes?","Thao tác nào giữ nguyên từng byte?"],
-    ["Is keep a folder yet?","Thư mục keep đã có chưa?"]
-  ],
-  mistakes: [
-    ["You unpack twice. The download is missing.","Bạn bung hai lần vì đều dùng chung gói. Thật ra khách cần bản nguyên vẹn."],
-    ["You omit the slash. The destination can be a file.","Bạn bỏ dấu cuối vì nghĩ đích luôn là thư mục. Thật ra đích có thể thành tên tệp."]
-  ],
-  story: ["An archive desk needs the original package and an extracted card. The test image has the card but the download folder is wrong.", "Quầy lưu trữ cần cả gói gốc và phiếu đã bung. Ảnh thử có phiếu nhưng thư mục tải về đang sai."],
-  lab: "c42a",
-  hide: true,
-  steps: [
-    ["Read `ctx/Dockerfile` and list `ctx/cards.tar` with `tar -tf`.","Đọc `ctx/Dockerfile` rồi xem `ctx/cards.tar` bằng `tar -tf`."],
-    ["Keep the archive at `/keep/cards.tar` and unpack it under `/open`.","Giữ gói ở `/keep/cards.tar` và bung vào `/open`."],
-    ["Build `dkp-c42a:ok` with label `dkp.lab=c42a` and run the listing.","Dựng `dkp-c42a:ok` với nhãn `dkp.lab=c42a` rồi chạy lệnh liệt kê."]
-  ],
-},
-{
-  kind: "manual",
-  title: ["A failed import","Lượt nhập lỗi vẫn báo xong"],
-  terms: ["heredoc"],
-  answer: [
-    ["The heredoc runs as a script. `set -e` stops it at the failed standalone test.","Khối heredoc chạy như script. `set -e` dừng ngay khi lệnh test độc lập hỏng."],
-    ["The last echo would otherwise hide the error. A file on the host alone cannot satisfy the test.","Nếu thiếu cờ này, echo cuối che mất lỗi. Chỉ có tệp trên máy thì phép kiểm vẫn trượt."],
-    ["Try the failure path. Docker 29 supports this heredoc with its built-in frontend. A syntax directive can select a different frontend.","Hãy thử cả trường hợp hỏng. Bộ đọc có sẵn trong Docker 29 hỗ trợ heredoc này. Dòng chỉ dẫn syntax có thể chọn bộ đọc khác."]
-  ],
-  hints: [
-    ["What sets the exit status?","Lệnh nào quyết định mã thoát?"],
-    ["Where must list exist?","Tệp list phải có ở đâu?"]
-  ],
-  mistakes: [
-    ["You add the file after RUN. The test comes first.","Bạn chép sau RUN vì nghĩ cả ảnh được xét cùng lúc. Thật ra lệnh test chạy trước."],
-    ["You add set -e after the test. It comes too late.","Bạn đặt set -e cuối khối vì thấy đó là chỗ báo kết quả. Thật ra lỗi đã qua."]
-  ],
-  story: ["A store checks a manifest before writing a receipt. The first command fails but the last one succeeds. Make the build stop at the first error.", "Kho kiểm danh sách trước khi ghi biên nhận. Lệnh đầu hỏng nhưng lệnh cuối thành công. Hãy cho lượt dựng dừng ngay khi có lỗi."],
-  lab: "c42b",
-  hide: true,
-  steps: [
-    ["Read the RUN heredoc in `ctx/Dockerfile`.","Đọc khối heredoc RUN trong `ctx/Dockerfile`."],
-    ["Start the block with `set -e`. Try building `dkp-c42b:ok` with label `dkp.lab=c42b` before adding the missing file.","Mở đầu khối bằng `set -e`. Thử dựng `dkp-c42b:ok` với nhãn `dkp.lab=c42b` trước khi thêm tệp thiếu."],
-    ["Create `ctx/list` with `ok`, copy it to `/list` before RUN and build again.","Tạo `ctx/list` chứa `ok`, chép vào `/list` trước RUN rồi dựng lại."]
-  ],
-},
-{
-  kind: "incident",
-  title: ["The inherited check","Phép kiểm từ ảnh cha"],
-  terms: [],
-  answer: [
-    ["ONBUILD records a trigger. The child executes it just after FROM.","ONBUILD đăng ký lệnh chờ. Ảnh con thực hiện ngay sau FROM."],
-    ["The parent only records the instruction. Neither run performs a build-time copy.","Ảnh cha chỉ ghi lại chỉ thị. Cả hai lượt chạy đều không thực hiện COPY lúc dựng."],
-    ["Inspect inherited triggers before debugging a child recipe that looks complete.","Hãy xem lệnh kế thừa khi Dockerfile con trông đã đầy đủ."]
-  ],
-  hints: [
-    ["Which recipe declares the trigger?","Dockerfile nào khai lệnh chờ?"],
-    ["Who supplies the context later?","Ai cung cấp ngữ cảnh sau đó?"]
-  ],
-  mistakes: [
-    ["You add it to the parent. The child needs it.","Bạn thêm tệp vào ảnh cha vì thấy lệnh ở đó. Thật ra ngữ cảnh con mới cần tệp."],
-    ["You change CMD. The build fails earlier.","Bạn sửa CMD vì nghĩ lỗi lúc chạy. Thật ra lượt dựng đã hỏng trước đó."]
-  ],
-  story: ["A template maintainer adds `ONBUILD COPY manifest /manifest` to a base. A child uses that base and has no manifest in its context. The parent build succeeded yesterday, and the child recipe has no explicit copy step.", "Người quản lý mẫu thêm `ONBUILD COPY manifest /manifest` vào ảnh nền. Ảnh con dùng nền đó nhưng ngữ cảnh thiếu manifest. Ảnh cha đã dựng thành công hôm qua, còn Dockerfile con không ghi dòng chép tệp nào."],
-  ask: ["When does the missing input matter?","Khi nào tệp thiếu gây lỗi?"],
-  options: [
-    ["When building the child","Khi dựng ảnh con"],
-    ["When running the parent","Khi chạy ảnh cha"],
-    ["When building the parent","Khi dựng ảnh cha"],
-    ["When starting the child","Khi chạy ảnh con"]
-  ],
-  show: "ONBUILD COPY manifest /manifest",
-},
-{
-  kind: "interview",
-  title: ["A smaller release","Giảm dung lượng khi đổi chủ"],
-  terms: [],
-  answer: [
-    ["I once found a large ownership change in the history of a document service. Changing a file in a lower layer can copy the whole file up. I set the owner during COPY and set the script mode there too. I put USER after the steps that needed root and checked the service with a real request. The trade-off is that numeric IDs need a clear agreement across teams. I also checked the health command and the stop signal for that specific service.","Có lần em xem lịch sử ảnh của dịch vụ tài liệu và thấy tầng đổi chủ rất lớn. Sửa quyền có thể khiến cả tệp ở tầng dưới bị chép lên. Em đặt chủ ngay khi COPY, đặt luôn quyền chạy cho script rồi chuyển USER sau các bước cần root. Em gọi thử dịch vụ để kiểm quyền. Điểm trừ là các nhóm phải thống nhất số người dùng. Em còn kiểm lệnh thử sức khoẻ và tín hiệu dừng phù hợp với dịch vụ đó."]
-  ],
-  hints: [
-    ["Which change rewrites data?","Thay đổi nào ghi lại dữ liệu?"],
-    ["When does the service lose root?","Dịch vụ bỏ quyền root lúc nào?"]
-  ],
-  mistakes: [
-    ["You change USER alone. File owners stay the same.","Bạn chỉ đổi USER vì nghĩ chủ tệp cũng đổi. Thật ra quyền sở hữu vẫn giữ nguyên."],
-    ["You drop the stop signal blindly. Programs differ.","Bạn bỏ tín hiệu dừng vì nghĩ mọi chương trình giống nhau. Thật ra mỗi dịch vụ có cách dừng riêng."]
-  ],
-  ask: ["A release adds a large layer just to change ownership. How would you review the recipe?","Bản phát hành thêm một tầng lớn chỉ để đổi chủ tệp. Bạn duyệt Dockerfile thế nào?"],
-  rubric: [
-    ["Reads history","Đọc lịch sử"],
-    ["Explains copy-up","Giải thích chép lên"],
-    ["Sets ownership during COPY","Đặt chủ khi chép"],
-    ["Tests runtime access","Thử quyền lúc chạy"]
-  ],
-  follow: ["Does a label start a health test?","Nhãn có khởi động phép kiểm sức khoẻ không?"],
-  followAnswer: ["No. LABEL records metadata. HEALTHCHECK defines the test.","Không. LABEL ghi thông tin mô tả. HEALTHCHECK mới khai phép kiểm."],
-},
+{ kind:'read', title:['The archive that came apart','Tệp nén tự bung ra'], terms:[],
+  story:['A library offers the file `cards.tar` for download. Trâm is not sure whether COPY or ADD is the right word, so she uses both in a test image and lists the two folders.',
+    'Thư viện muốn cho độc giả tải tệp `cards.tar`. Trâm chưa chắc nên dùng COPY hay ADD, nên bạn ấy viết cả hai vào một ảnh thử rồi liệt kê hai thư mục.'],
+  show:'c42a#doc',
+  ask:['Which line must stay so that readers can download the archive?','Muốn độc giả tải được tệp nén thì phải giữ dòng nào?'],
+  options:[['`COPY cards.tar /keep/`','`COPY cards.tar /keep/`'],['`ADD cards.tar /open/`','`ADD cards.tar /open/`'],
+    ['Both lines, one packs what the other unpacks','Cả hai, một dòng bung ra thì dòng kia gói lại'],
+    ['Neither, tar files cannot be in an image','Không dòng nào, ảnh không chứa được tệp tar']],
+  answer:[['The list below `/keep` shows `cards.tar` itself, the list below `/open` only shows the two cards that were in it. COPY puts a file into the image as it is. ADD unpacks a local tar file on the way.',
+      'Danh sách dưới `/keep` có chính tệp `cards.tar`, còn dưới `/open` chỉ có hai tấm thẻ vốn nằm trong đó. COPY đưa tệp vào ảnh y nguyên. ADD thì bung tệp tar trên máy ra giữa đường.'],
+    ['The two lines do not depend on each other, so nothing is packed again. And the first folder shows that an image can hold a tar file like any other file.',
+      'Hai dòng này không dính dáng gì tới nhau nên chẳng có chuyện gói lại. Thư mục đầu cũng cho thấy ảnh chứa tệp tar được như mọi tệp khác.'],
+    ['That is why reviewers prefer COPY: it does one thing. Use ADD when you really want the unpacking, or for a download from a URL with `--checksum`.',
+      'Vì vậy người duyệt mã thích COPY hơn: nó chỉ làm đúng một việc. Chỉ dùng ADD khi thật sự muốn bung tệp, hoặc khi tải từ một URL và có kèm `--checksum`.']],
+  hints:[['In which folder do you see a name that ends with .tar?','Thư mục nào có cái tên kết thúc bằng .tar?'],
+    ['Compare the last line of each list with the Dockerfile.','So từng danh sách với dòng tương ứng trong Dockerfile.']],
+  mistakes:[['You choose ADD because it can do more. For a download that extra work is the damage.',
+      'Bạn chọn ADD vì nó làm được nhiều hơn. Thật ra với tệp để tải về, chính phần làm thêm đó gây hỏng việc.'],
+    ['You expect ADD to unpack a tar file from a URL as well. Files from a URL stay as they are.',
+      'Bạn chờ ADD bung cả tệp tar lấy từ URL vì thấy nó bung tệp trên máy. Thật ra tệp tải từ URL được giữ nguyên.']] },
+{ kind:'predict', title:['The counter that never reaches three','Bộ đếm không bao giờ tới ba'], terms:['volume'],
+  story:['The image of a ticket desk holds a counter that starts at 1. Every run adds 1, saves the number and prints it. Huy starts the image twice under two names, without `-v` and without `--rm`.',
+    'Ảnh của quầy vé có một bộ đếm bắt đầu từ 1. Mỗi lần chạy, nó cộng thêm 1, lưu lại rồi in ra. Huy chạy ảnh này hai lần dưới hai cái tên, không dùng `-v` và cũng không dùng `--rm`.'],
+  show:'FROM alpine:3.20\nVOLUME /tally\nRUN mkdir -p /tally && echo 1 > /tally/count\nCMD ["sh", "-c", "echo $(( $(cat /tally/count) + 1 )) > /tally/count; cat /tally/count"]',
+  ask:['What do the first run and the second run print?','Lần chạy đầu và lần chạy sau in ra số mấy?'],
+  options:[['2, then 2','2 rồi 2'],['2, then 3','2 rồi 3'],['1, then 2','1 rồi 2'],['An error, the file is missing','Báo lỗi vì không có tệp']],
+  after:'c42a#doan',
+  answer:[['`VOLUME /tally` makes Docker create a new volume without a name for every container. Each new volume starts with a copy of what the image has at this path, so both runs begin at 1 and print 2. The two long names above are two different volumes.',
+      '`VOLUME /tally` khiến Docker tạo cho mỗi container một volume mới không tên. Volume mới nào cũng bắt đầu bằng bản sao của thứ ảnh đang có ở đường dẫn đó, nên cả hai lần đều đếm từ 1 và in ra 2. Hai cái tên dài ở trên là hai volume khác nhau.'],
+    ['3 would need a shared volume, and that takes a name in the run command, such as `-v tally:/tally`. 1 forgets that the program adds before it prints. The file is there, because BuildKit keeps what RUN writes after the line VOLUME. The old builder threw it away.',
+      'Muốn ra 3 thì hai lần chạy phải dùng chung volume, tức là phải đặt tên trong lệnh chạy, chẳng hạn `-v tally:/tally`. Đáp án 1 thì quên rằng chương trình cộng trước rồi mới in. Tệp vẫn có, vì BuildKit giữ lại những gì RUN ghi sau dòng VOLUME. Bộ dựng đời cũ mới là thứ vứt chúng đi.'],
+    ['Such nameless volumes stay behind when the container is removed without `-v`. If a server fills up with them, look for a VOLUME line in the images. Most teams leave it out and name the volume when they run the container.',
+      'Loại volume không tên này còn nằm lại nếu xoá container mà không kèm `-v`. Máy chủ đầy những volume như vậy thì hãy tìm dòng VOLUME trong các ảnh. Đa số nhóm bỏ hẳn dòng này và đặt tên volume lúc chạy container.']],
+  hints:[['Does the Dockerfile give the volume a name?','Dockerfile có đặt tên cho volume không?'],
+    ['What is in a fresh volume when the image already has files at that path?','Volume mới tinh sẽ có gì khi ảnh đã có sẵn tệp ở đường dẫn đó?']],
+  mistakes:[['You take the path `/tally` for the name of the volume. It only says where the volume is attached.',
+      'Bạn coi `/tally` là tên volume vì chỉ thấy mỗi chữ đó. Thật ra nó chỉ nói volume được gắn vào đâu.'],
+    ['You put VOLUME into the image to keep data safe. Without a name nobody finds the data again.',
+      'Bạn thêm VOLUME vào ảnh vì muốn giữ dữ liệu an toàn. Thật ra volume không tên thì về sau rất khó tìm lại.']] },
+{ kind:'order', title:['A sort that reports its failure','Bước sắp xếp biết báo lỗi'], terms:['pipefail'],
+  story:['A shop sorts its list `items.txt` during the build with `cat items.txt | sort`. A shell normally reports only the result of the last program in such a chain, so a failing `cat` would go unnoticed. The Dockerfile should therefore switch on pipefail before the chain runs.',
+    'Một cửa hàng sắp danh sách `items.txt` ngay lúc dựng, bằng `cat items.txt | sort`. Bình thường shell chỉ báo kết quả của chương trình cuối trong chuỗi như vậy, nên `cat` có hỏng cũng không ai hay. Vì thế Dockerfile cần bật pipefail trước khi chạy chuỗi lệnh.'],
+  ask:['Put the lines in this order: base image, working folder, list, stricter shell, sorting.','Xếp các dòng theo trình tự: ảnh nền, thư mục làm việc, danh sách, shell chặt hơn, bước sắp xếp.'],
+  steps:['FROM alpine:3.20','WORKDIR /work','COPY items.txt ./','SHELL ["/bin/sh", "-eo", "pipefail", "-c"]','RUN cat items.txt | sort > sorted.txt'],
+  answer:[['FROM always opens the recipe. WORKDIR creates `/work` and makes it the starting point, so the `./` of COPY and the plain names in RUN mean this folder. SHELL changes the shell for every RUN below it.',
+      'FROM luôn mở đầu công thức. WORKDIR tạo `/work` và lấy nó làm chỗ đứng, nhờ vậy `./` của COPY và các tên tệp trong RUN đều hiểu là thư mục này. SHELL đổi shell cho mọi dòng RUN nằm dưới nó.'],
+    ['If SHELL stood below RUN, it would come too late: a line in a Dockerfile only affects the lines after it. `RUN cd /work` instead of WORKDIR would not help either, because the next RUN starts in the old folder again.',
+      'Đặt SHELL dưới RUN thì đã muộn, vì một dòng trong Dockerfile chỉ ảnh hưởng tới các dòng sau nó. Thay WORKDIR bằng `RUN cd /work` cũng không được, vì tới dòng RUN kế tiếp thì lại quay về thư mục cũ.'],
+    ['Look for this pattern in downloads: `curl … | tar …` in a RUN line. When the download breaks, only pipefail makes the build stop. Here you could also write `sort items.txt` and need no chain at all.',
+      'Hãy để ý kiểu này ở các bước tải: `curl … | tar …` trong một dòng RUN. Tải hỏng giữa chừng thì chỉ có pipefail mới làm lượt dựng dừng. Riêng ở đây bạn cũng có thể viết `sort items.txt` và khỏi cần chuỗi lệnh.']],
+  hints:[['Which line needs the file to be in the image already?','Dòng nào cần tệp đã nằm sẵn trong ảnh?'],
+    ['The strict shell must be there before the step it should watch.','Shell chặt phải có trước bước mà nó canh chừng.']],
+  mistakes:[['You write `RUN cd /work` because it works in a terminal. Every RUN begins again in the folder set by WORKDIR.',
+      'Bạn viết `RUN cd /work` vì ở terminal vẫn làm vậy. Thật ra mỗi dòng RUN lại bắt đầu từ thư mục do WORKDIR đặt.'],
+    ['You believe the build is fine because `sort` ended with 0. It also ends with 0 when it receives nothing.',
+      'Bạn yên tâm vì `sort` thoát với mã 0. Thật ra không nhận được gì thì nó vẫn thoát với mã 0.']] },
+{ kind:'manual', lab:'c42a', title:['Three megabytes for a new owner','Ba MB chỉ để đổi chủ tệp'], terms:['layer','UID'],
+  story:['The menu image is larger than its files. The program runs as user 1001, and the Dockerfile first copies the photos and then changes their owner in a second step. The history shows two layers of the same size. Get rid of the second one.',
+    'Ảnh thực đơn nặng hơn hẳn các tệp bên trong. Chương trình chạy bằng người dùng 1001, và Dockerfile chép ảnh món ăn vào trước, sau đó mới đổi chủ tệp ở một bước riêng. Lịch sử ảnh hiện hai tầng nặng bằng nhau. Hãy bỏ được tầng thứ hai.'],
+  steps:[['Read `docker history dkp-c42a:old` and find the two layers of 3 MB.','Đọc `docker history dkp-c42a:old` và tìm hai tầng nặng 3 MB.'],
+    ['Change `menu/Dockerfile` so that the files already belong to 1001:1001 when they are copied. The program must still run as 1001.','Sửa `menu/Dockerfile` để tệp thuộc về 1001:1001 ngay khi được chép vào. Chương trình vẫn phải chạy bằng 1001.'],
+    ['Build `dkp-c42a:ok` from `menu` with the label `dkp.lab=c42a`.','Dựng `dkp-c42a:ok` từ `menu` với nhãn `dkp.lab=c42a`.']],
+  after:'c42a#truoc',
+  answer:[['A layer stores whole files. When `chown` touches a file from a lower layer, the file is stored a second time, with the new owner. `COPY --chown=1001:1001` writes it once and correctly, and 6 MB of disk use disappear from the image.',
+      'Một tầng lưu cả tệp chứ không lưu phần chênh lệch. `chown` đụng vào tệp của tầng dưới thì tệp bị lưu thêm một lần nữa, chỉ để ghi chủ mới. `COPY --chown=1001:1001` ghi đúng ngay từ đầu, và ảnh bớt được 6 MB trên ổ đĩa.'],
+    ['`USER 1001` alone does not help: it says who runs the program, not who owns the files. The size falls by 6 and not by 3, because `DISK USAGE` counts the packed and the unpacked form of the layer.',
+      'Chỉ có `USER 1001` thì không đủ: dòng đó nói ai chạy chương trình, không nói ai là chủ tệp. Giảm 6 chứ không phải 3, vì cột `DISK USAGE` tính cả bản nén lẫn bản đã bung của tầng.'],
+    ['With a Node or Python app this step doubles hundreds of megabytes of libraries. `chmod` in a separate RUN does the same damage, and `COPY --chmod=755` is the cure.',
+      'Với ứng dụng Node hay Python, bước này nhân đôi cả mấy trăm MB thư viện. `chmod` ở một dòng RUN riêng cũng gây hại y như vậy, và cách chữa là `COPY --chmod=755`.']],
+  hints:[['COPY has an option that sets the owner.','COPY có một tuỳ chọn để đặt chủ tệp.'],
+    ['The number of the user must stand on both sides, user and group.','Con số cần ghi ở cả hai vế, người dùng và nhóm.']],
+  mistakes:[['You put COPY and chown into neighbouring lines and expect Docker to merge them. Every one of them makes its own layer.',
+      'Bạn đặt COPY và chown sát nhau vì nghĩ Docker sẽ gộp lại. Thật ra mỗi dòng vẫn tạo một tầng riêng.'],
+    ['You write a user name such as `app` into `--chown`. The name must exist in the image, a number always works.',
+      'Bạn ghi tên `app` vào `--chown` vì dễ đọc hơn. Thật ra tên đó phải có sẵn trong ảnh, còn con số thì lúc nào cũng dùng được.']] },
+{ kind:'manual', lab:'c42b', title:['Finished, with an empty list','Báo xong mà danh sách trống'], terms:['heredoc'],
+  story:['During the build a kitchen image sorts the orders and writes a receipt. The build succeeds and the receipt says "import finished", but `/orders.txt` is empty. Your job has two parts: a missing file must stop the build, and then the orders must really get in.',
+    'Lúc dựng, ảnh của nhà bếp sắp các đơn hàng rồi ghi biên nhận. Lượt dựng thành công, biên nhận ghi "import finished", mà `/orders.txt` lại trống. Việc của bạn có hai phần: thiếu tệp thì lượt dựng phải dừng, sau đó đơn hàng phải thật sự vào được ảnh.'],
+  steps:[['Run `dkp-c42b:old` and read the block between `<<EOF` and `EOF` in `orders/Dockerfile`.','Chạy `dkp-c42b:old` rồi đọc khối nằm giữa `<<EOF` và `EOF` trong `orders/Dockerfile`.'],
+    ['Make the block stop at the first failing command. Build once. It must fail now.','Làm cho khối đó dừng ở lệnh hỏng đầu tiên. Dựng thử một lần, lúc này nó phải hỏng.'],
+    ['Copy `orders.txt` to `/in/orders.txt` before the block and build `dkp-c42b:ok` from `orders` with the label `dkp.lab=c42b`.','Chép `orders.txt` vào `/in/orders.txt` trước khối đó, rồi dựng `dkp-c42b:ok` từ `orders` với nhãn `dkp.lab=c42b`.']],
+  after:'c42b#truoc',
+  answer:[['The block runs like a small script, and a script goes on after an error. `sort` found no file, `echo` succeeded, and Docker saw only the result of the last command. `set -e` as the first line of the block stops it at once.',
+      'Khối này chạy như một script nhỏ, mà script thì gặp lỗi vẫn chạy tiếp. `sort` không thấy tệp, `echo` thì thành công, và Docker chỉ nhìn thấy kết quả của lệnh cuối. Đặt `set -e` ở dòng đầu khối là nó dừng ngay.'],
+    ['Copying the file alone would fix today\'s image and keep the trap. That is why the script also removes `orders.txt` and builds again: it expects exit code 2, the code of `sort` for a missing file.',
+      'Chỉ chép tệp vào thì ảnh hôm nay đúng, nhưng cái bẫy vẫn còn đó. Vì vậy script kiểm còn bỏ `orders.txt` đi rồi dựng lại: nó chờ mã thoát 2, là mã `sort` trả về khi thiếu tệp.'],
+    ['Heredocs make long RUN steps readable and are used more and more. The old way with `&&` stops by itself, the new way needs `set -e`. People forget it exactly when they rewrite one into the other.',
+      'Heredoc giúp các bước RUN dài dễ đọc nên ngày càng nhiều người dùng. Cách cũ nối bằng `&&` thì tự dừng, cách mới thì phải có `set -e`. Người ta hay quên đúng vào lúc đổi từ cách cũ sang cách mới.']],
+  hints:[['One short line at the top of the block changes how it treats errors.','Một dòng ngắn ở đầu khối sẽ đổi cách nó xử lý lỗi.'],
+    ['Steps run from top to bottom, so the file must be there before RUN.','Các bước chạy từ trên xuống, nên tệp phải có mặt trước RUN.']],
+  mistakes:[['You put `set -e` at the end of the block. By then the error is long gone.',
+      'Bạn đặt `set -e` ở cuối khối vì coi đó là bước kiểm tra. Thật ra lúc ấy lỗi đã trôi qua từ lâu.'],
+    ['You trust the receipt. It only proves that the last line was reached.',
+      'Bạn tin vào biên nhận vì nó ghi đã xong. Thật ra nó chỉ chứng tỏ script đã chạy tới dòng cuối.']] },
+{ kind:'incident', title:['Permission denied on line three','Bị từ chối ngay dòng ba'], terms:['UID'],
+  story:['After a security talk Phát adds `USER 1001` to the notes image, directly under FROM. Since then the build stops. His colleague suggests going back to root.',
+    'Nghe xong một buổi nói về bảo mật, Phát thêm `USER 1001` vào ảnh ghi chú, ngay dưới dòng FROM. Từ đó lượt dựng không qua được nữa. Đồng nghiệp khuyên bạn ấy quay lại dùng root.'],
+  show:'c42b#loi',
+  ask:['Which change repairs the build and keeps the program away from root?','Sửa thế nào để dựng được mà chương trình vẫn không chạy bằng root?'],
+  options:[['Create the folder and give it to 1001 first, then write USER','Tạo thư mục và giao cho 1001 trước, rồi mới tới USER'],
+    ['Write `USER 1001` twice, above and below RUN','Viết `USER 1001` hai lần, trên và dưới RUN'],
+    ['Delete the line USER from the Dockerfile','Xoá dòng USER khỏi Dockerfile'],
+    ['Start the container with `--user 0`','Chạy container với `--user 0`']],
+  answer:[['USER applies to every line below it, also to RUN. `/var/lib` belongs to root, so user 1001 may not create a folder there. Do the preparation as root: `RUN mkdir /var/lib/notes && chown 1001:1001 /var/lib/notes`, and put `USER 1001` below it.',
+      'USER có hiệu lực với mọi dòng bên dưới, kể cả RUN. `/var/lib` là của root nên người dùng 1001 không được tạo thư mục ở đó. Hãy để root làm phần chuẩn bị: `RUN mkdir /var/lib/notes && chown 1001:1001 /var/lib/notes`, rồi mới đặt `USER 1001` ở dưới.'],
+    ['A second USER line changes nothing, because the one above RUN is the problem. Without USER the build works, but the program runs as root again. `--user 0` belongs to `docker run`, and there is no image to run yet.',
+      'Thêm một dòng USER nữa cũng vô ích, vì chính dòng nằm trên RUN mới gây lỗi. Xoá USER thì dựng được nhưng chương trình lại chạy bằng root. Còn `--user 0` là của `docker run`, mà ảnh thì đã dựng xong đâu.'],
+    ['In most Dockerfiles USER is one of the last lines, just before the start command. When you review one, check that nothing below it still needs root.',
+      'Trong đa số Dockerfile, USER là một trong những dòng cuối, ngay trước lệnh khởi động. Khi duyệt mã, hãy xem dưới nó có còn dòng nào cần quyền root không.']],
+  hints:[['Who runs line 3?','Ai là người chạy dòng số 3?'],
+    ['The message names a folder. Who owns the folder above it?','Câu báo có nhắc một thư mục. Thư mục chứa nó là của ai?']],
+  mistakes:[['You open the folder for everybody with `chmod 777`. The program then works, and so does everything else that breaks in.',
+      'Bạn mở thư mục bằng `chmod 777` vì muốn nhanh hết lỗi. Thật ra ai lọt được vào container cũng ghi được vào đó.'],
+    ['You move USER down but forget the owner of the folder. The build passes and the program fails when it writes.',
+      'Bạn dời USER xuống rồi thôi vì thấy đã dựng được. Thật ra thư mục vẫn là của root, tới lúc ghi thì chương trình mới hỏng.']] },
+{ kind:'interview', title:['Which lines add weight?','Dòng nào làm ảnh nặng thêm?'], terms:[],
+  ask:['Which Dockerfile instructions add files to the image, and which only change its settings? How do you use that in a review?','Trong Dockerfile, dòng nào thêm tệp vào ảnh, dòng nào chỉ đổi cấu hình? Khi duyệt mã bạn dùng điều đó thế nào?'],
+  answer:[['RUN, COPY and ADD write files, so they make layers with a size. CMD, ENTRYPOINT, ENV, USER, LABEL and EXPOSE only change the settings, and docker history shows zero bytes for them. WORKDIR creates a folder if it is missing. In a review I read the history from the biggest number down. In our document service I found the same 200 megabytes twice, first in COPY, then in a chown step. We set the owner during the copy, and the second layer was gone. The price is that everybody must agree on one user number. I do not count lines any more, because ten settings cost nothing.',
+    'RUN, COPY và ADD ghi tệp nên tạo ra tầng có dung lượng. CMD, ENTRYPOINT, ENV, USER, LABEL, EXPOSE chỉ đổi cấu hình, docker history ghi 0 byte. WORKDIR thì tạo thư mục nếu chưa có. Khi duyệt, em đọc lịch sử ảnh từ con số lớn nhất trở xuống. Ở dịch vụ tài liệu của nhóm, em thấy cùng 200 MB nằm hai lần, một ở COPY, một ở bước chown. Nhóm em đặt chủ tệp ngay lúc chép và tầng thứ hai biến mất. Đổi lại mọi người phải thống nhất một số người dùng. Em cũng không còn đếm số dòng nữa, vì mười dòng cấu hình chẳng tốn gì.']],
+  rubric:[['Names RUN, COPY and ADD','Kể đúng RUN, COPY, ADD'],
+    ['Knows that settings show 0 bytes','Biết các dòng cấu hình là 0 byte'],
+    ['Reads docker history','Dùng docker history để xem'],
+    ['Gives an example of doubled files','Có ví dụ tệp bị lưu hai lần']],
+  follow:['Does EXPOSE 80 open the port on your computer?','EXPOSE 80 có mở cổng trên máy của bạn không?'],
+  followAnswer:['No. It only writes down which port the program uses. The option -p of docker run opens it.','Không ạ. Dòng đó chỉ ghi lại chương trình dùng cổng nào. Muốn mở thì phải có -p trong docker run.'],
+  hints:[['Think of the SIZE column of docker history.','Nhớ lại cột SIZE của docker history.'],
+    ['Sort the instructions into two groups before you speak.','Chia các chỉ thị thành hai nhóm rồi hãy nói.']],
+  mistakes:[['You join everything into one RUN to save layers. The number of layers hardly matters, their content does.',
+      'Bạn dồn hết vào một dòng RUN vì muốn bớt tầng. Thật ra số tầng gần như không quan trọng, thứ nằm trong tầng mới quan trọng.'],
+    ['You say that USER changes the owner of the files. It only changes who runs the next steps and the program.',
+      'Bạn nói USER đổi chủ các tệp vì nó nhắc tới người dùng. Thật ra nó chỉ đổi người chạy các bước sau và chạy chương trình.']] },
 ]

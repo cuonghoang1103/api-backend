@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../_chay.sh"
-bash setup.sh >&2 || exit 1
+im 'bash setup.sh'
+im 'docker build -q --cache-to type=local,dest=cache-min,mode=min -t dkp-c54a:doc label'
+im 'docker build -q --cache-to type=local,dest=cache-max,mode=max -t dkp-c54a:doc label'
 khoi doc
-chay 'docker build --progress=plain --label dkp.lab=c54a -t dkp-c54a:ok --cache-to type=local,dest=dkp-c54a-cache,mode=max ctx' || exit 1
-chay 'ls dkp-c54a-cache' || exit 1
-bash cleanup.sh --yes >&2 || exit 1
-mv ctx doc-context || exit 1
+chay 'cat label/Dockerfile'
+chay 'ls cache-min cache-max'
+chay 'du -sh cache-min cache-max'
+im 'bash cleanup.sh --yes'
 hoc

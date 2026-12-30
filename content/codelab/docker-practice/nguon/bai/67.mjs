@@ -1,57 +1,42 @@
+// 6.7 Hai bài tổng hợp Chương 6
 export default [
-{
-  kind: "manual",
-  title: ["An audited price list","Bảng giá có bước kiểm tra"],
-  terms: ["stage"],
-  answer: [
-    ["The final stage depends on a passed test and takes only the sorted file. Ownership is set during copy.","Stage cuối phụ thuộc phép kiểm đã qua và chỉ lấy tệp đã sắp. Chủ tệp được đặt lúc chép."],
-    ["Deleting the fixture later leaves its layer. Copying directly from prep could skip the test.","Xoá dữ liệu thử sau vẫn giữ tầng chứa nó. Chép trực tiếp từ prep có thể bỏ qua test."],
-    ["Compare history and runtime files before accepting a smaller image.","Hãy so lịch sử và tệp lúc chạy trước khi nhận bản ảnh nhẹ hơn."]
-  ],
-  hints: [
-    ["Which source forces the test to run?","Nguồn nào buộc phép kiểm chạy?"],
-    ["What should be visible in prod?","Prod cần thấy gì?"]
-  ],
-  mistakes: [
-    ["You inherit the test stage. Its fixture remains.","Bạn cho prod kế thừa test vì thấy đã có kết quả. Thật ra dữ liệu thử vẫn còn."],
-    ["You change ownership later. That can copy data up.","Bạn đổi chủ sau khi chép vì muốn tách bước. Thật ra có thể phát sinh thêm tầng dữ liệu."]
-  ],
-  story: ["A shop needs a sorted list in a small image. The build stage carries a large test file and the release must check the order before shipping.", "Cửa hàng cần bảng giá đã sắp trong ảnh nhỏ. Stage dựng chứa tệp thử lớn và bản giao phải kiểm thứ tự trước khi phát hành."],
-  lab: "c67a",
-  hide: true,
-  steps: [
-    ["Read `ctx/Dockerfile` and keep the sort in `prep`.","Đọc `ctx/Dockerfile` rồi giữ bước sắp xếp trong `prep`."],
-    ["Create `test` from `prep` and compare `/out` with `ctx/expected` using `cmp`. Build `dkp-c67a:test` with label `dkp.lab=c67a` and `--target test`.","Tạo `test` từ `prep` rồi dùng `cmp` so `/out` với `ctx/expected`. Dựng `dkp-c67a:test` với nhãn `dkp.lab=c67a` và `--target test`."],
-    ["Start a clean Alpine stage, copy only `/out` from test with owner `10001:10001`, set USER to that identity and make CMD print the list.","Mở stage Alpine sạch, chỉ chép `/out` từ test với chủ `10001:10001`, đặt USER tương ứng và cho CMD in danh sách."],
-    ["Build `dkp-c67a:prod` with the same label. Compare both histories and run prod with read-only root and all capabilities dropped.","Dựng `dkp-c67a:prod` cùng nhãn. So hai lịch sử rồi chạy prod với gốc chỉ đọc và bỏ hết capability."]
-  ],
-},
-{
-  kind: "manual",
-  title: ["An offline checker","Công cụ kiểm tra ngoại tuyến"],
-  terms: ["scratch","loader"],
-  answer: [
-    ["Scratch needs the loader at its original path. The numeric user works without a password database.","Scratch cần trình nạp ở đường dẫn gốc. Số người dùng hoạt động được khi thiếu cơ sở dữ liệu tài khoản."],
-    ["A component label is only a note. BusyBox itself can still provide shell applets.","Nhãn thành phần chỉ là ghi chú. Chính BusyBox vẫn có thể cấp tiện ích shell."],
-    ["Use a real SBOM and a trusted build record for release evidence.","Hãy dùng SBOM thật và hồ sơ dựng đáng tin làm bằng chứng phát hành."]
-  ],
-  hints: [
-    ["What path is encoded in the executable?","Đường dẫn nào được ghi trong tệp chạy?"],
-    ["Which field identifies the image?","Trường nào nhận diện ảnh?"]
-  ],
-  mistakes: [
-    ["You hardcode a loader name. Other architectures differ.","Bạn ghi cứng tên trình nạp vì thấy máy mình chạy. Thật ra kiến trúc khác dùng tên khác."],
-    ["You treat the label as proof. Anyone building can set it.","Bạn coi nhãn là bằng chứng vì thấy có tên gói. Thật ra ai dựng ảnh cũng đặt được nhãn."]
-  ],
-  story: ["An operations team needs an offline BusyBox command for amd64 and arm64. The team wants a short component note and a repeatable check of the final image.", "Nhóm vận hành cần lệnh BusyBox ngoại tuyến cho amd64 và arm64. Nhóm cần ghi chú thành phần và phép kiểm lặp lại được cho ảnh cuối."],
-  lab: "c67b",
-  hide: true,
-  steps: [
-    ["Read the recipe and copy the matching musl loader from `tools` into scratch.","Đọc Dockerfile rồi chép trình nạp musl phù hợp từ `tools` sang scratch."],
-    ["Set `USER 10001:10001` and CMD to `[\"/tool\",\"id\",\"-u\"]`. Add label `component=busybox`.","Đặt `USER 10001:10001` và CMD là `[\"/tool\",\"id\",\"-u\"]`. Thêm nhãn `component=busybox`."],
-    ["Build `dkp-c67b:ok` with label `dkp.lab=c67b` from `ctx`.","Dựng `dkp-c67b:ok` từ `ctx` với nhãn `dkp.lab=c67b`."],
-    ["Run with `--read-only --cap-drop=ALL --security-opt no-new-privileges`. Check the numeric result and list the loader using `/tool ls /lib`.","Chạy với `--read-only --cap-drop=ALL --security-opt no-new-privileges`. Kiểm số in ra rồi liệt kê trình nạp bằng `/tool ls /lib`."],
-    ["Write `inventory.txt` with the image ID and component label on one line, separated by a space. Use `docker image inspect`.","Ghi `inventory.txt` gồm ID ảnh và nhãn thành phần trên một dòng, cách nhau bằng dấu cách. Dùng `docker image inspect`."]
-  ],
-},
+{ kind:'manual', lab:'c67a', title:['A price list ready for customers','Bảng cước sẵn sàng giao khách'], terms:['stage','UID'],
+  story:['The image `dkp-c67a:old` prints the tariff of a delivery service, sorted by zone. It also carries 3 MB of test data, runs as root, and nobody checks whether the tariff is right. Make a version from it that you would hand to a customer.',
+    'Ảnh `dkp-c67a:old` in bảng cước của một hãng giao hàng, xếp theo khu vực. Nó còn mang theo 3 MB dữ liệu thử, chạy bằng root, và chẳng ai kiểm bảng cước có đúng không. Hãy làm ra một bản mà bạn dám giao cho khách.'],
+  steps:[['Divide `tariff/Dockerfile` into three stages: one prepares `/tariff.txt`, `test` compares it with `/src/expected.txt`, the last one delivers it.','Chia `tariff/Dockerfile` thành ba stage: một stage chuẩn bị `/tariff.txt`, `test` so nó với `/src/expected.txt`, stage cuối để giao.'],
+    ['A build without `--target` must stop if the tariff is wrong.','Dựng không ghi `--target` cũng phải dừng nếu bảng cước sai.'],
+    ['The last image runs as `10001:10001`, the file belongs to this user, and nothing of the test data is in it.','Ảnh cuối chạy bằng `10001:10001`, tệp thuộc về người dùng này, và không còn chút dữ liệu thử nào.'],
+    ['Build `dkp-c67a:test` with `--target test` and `dkp-c67a:prod` without a target, both with the label `dkp.lab=c67a`.','Dựng `dkp-c67a:test` với `--target test` và `dkp-c67a:prod` không ghi target, cả hai có nhãn `dkp.lab=c67a`.'],
+    ['Start `dkp-c67a:prod` with `--rm --read-only --cap-drop=ALL`. It must print three zones.','Chạy `dkp-c67a:prod` với `--rm --read-only --cap-drop=ALL`. Nó phải in đủ ba khu vực.']],
+  answer:[['`COPY --from=test --chown=10001:10001 /tariff.txt /tariff.txt` does three things in one line: it makes the test necessary, it leaves everything else behind, and it sets the owner. `USER 10001:10001` follows.',
+      '`COPY --from=test --chown=10001:10001 /tariff.txt /tariff.txt` làm ba việc trong một dòng: bắt buộc phải thử, bỏ lại mọi thứ khác, và đặt chủ cho tệp. Sau đó là `USER 10001:10001`.'],
+    ['The program only reads, so it does not even need a tmpfs. DISK USAGE fell from 19.1 MB to 13.1 MB. The test image stays large, and that is fine, because it never leaves your house.',
+      'Chương trình chỉ đọc nên còn chẳng cần tới tmpfs. DISK USAGE giảm từ 19,1 MB còn 13,1 MB. Ảnh test vẫn nặng, và chuyện đó không sao, vì nó không bao giờ rời khỏi chỗ bạn.'],
+    ['You can take this Dockerfile as a pattern for your own projects. The names change, the three questions stay: is it right, is it small, what may it do?',
+      'Bạn có thể lấy Dockerfile này làm khuôn cho dự án của mình. Tên thì đổi, còn ba câu hỏi thì vẫn vậy: có đúng không, có gọn không, được phép làm những gì?']],
+  hints:[['Which stage must the last COPY come from, so that the test is not skipped?','COPY cuối phải lấy từ stage nào thì bài thử mới không bị bỏ qua?'],
+    ['cmp ends with an error as soon as two files differ.','cmp báo lỗi ngay khi hai tệp khác nhau.']],
+  mistakes:[['You build only the test image and are satisfied. The image for the customer is another one.',
+      'Bạn dựng ảnh test thấy xanh là yên tâm vì bảng cước đã đúng. Thật ra ảnh giao khách là một ảnh khác.'],
+    ['You use `RUN chown` in the last stage. This writes the file a second time into a new layer.',
+      'Bạn dùng `RUN chown` ở stage cuối vì quen tay. Thật ra làm vậy là ghi tệp thêm một lần nữa vào tầng mới.']] },
+{ kind:'manual', lab:'c67b', title:['A tool for a place without a network','Công cụ cho nơi không có mạng'], terms:['scratch','loader'],
+  story:['A small tool goes to a branch office that has no internet. Nothing can be loaded there afterwards, so the image must be complete, and it should contain as little as possible. The colleagues there also want a note that says which image it is and what is in it.',
+    'Một công cụ nhỏ sắp được gửi tới chi nhánh không có internet. Tới đó rồi thì không tải thêm được gì, nên ảnh phải đủ, mà lại càng ít thứ càng tốt. Người ở đó còn muốn có tờ giấy ghi rõ đây là ảnh nào và bên trong có gì.'],
+  steps:[['Repair `checker/Dockerfile`: BusyBox on `scratch` needs its loader. Copy it so that it works on every processor.','Sửa `checker/Dockerfile`: BusyBox trên `scratch` còn thiếu trình nạp. Hãy chép sao cho loại CPU nào cũng dùng được.'],
+    ['Add the label `component=busybox` and the user `10001:10001` in the Dockerfile.','Thêm nhãn `component=busybox` và người dùng `10001:10001` vào Dockerfile.'],
+    ['Build `dkp-c67b:ok` from `checker` with the label `dkp.lab=c67b`. Run it with `--rm --read-only --cap-drop=ALL --security-opt no-new-privileges`, it prints 10001.','Dựng `dkp-c67b:ok` từ `checker` với nhãn `dkp.lab=c67b`. Chạy nó với `--rm --read-only --cap-drop=ALL --security-opt no-new-privileges`, nó in ra 10001.'],
+    ['Write one line into `inventory.txt`: the Id of the image from `docker image inspect`, a space, and `busybox`.','Ghi một dòng vào `inventory.txt`: Id của ảnh lấy từ `docker image inspect`, dấu cách, rồi `busybox`.']],
+  answer:[['The loader comes over with `COPY --from=tools /lib/ld-musl-*.so.1 /lib/`. `USER` with numbers works although `scratch` has no list of users. The Id and the label can be read in a single `docker image inspect` with `--format`.',
+      'Trình nạp được mang sang bằng `COPY --from=tools /lib/ld-musl-*.so.1 /lib/`. `USER` viết bằng số thì chạy được dù `scratch` không có danh sách người dùng. Id và nhãn đọc được trong một lệnh `docker image inspect` với `--format`.'],
+    ['The Id depends on the content. If you change the Dockerfile and build again, the note is out of date, so write it last. The name `checker:latest` on the note would say nothing, because any image can be called that.',
+      'Id phụ thuộc vào nội dung. Sửa Dockerfile rồi dựng lại là tờ giấy hết đúng, vậy nên hãy ghi nó sau cùng. Còn nếu chỉ ghi tên `checker:latest` thì chẳng nói lên gì, vì ảnh nào cũng có thể mang tên đó.'],
+    ['This line is a tiny SBOM. A real one lists every package with its version and is made during the build with `--sbom=true`. The purpose is the same: months later somebody can say what was delivered.',
+      'Dòng này là một SBOM tí hon. Bản thật liệt kê mọi gói kèm phiên bản và được tạo ngay lúc dựng bằng `--sbom=true`. Mục đích thì như nhau: vài tháng sau vẫn có người nói được mình đã giao những gì.']],
+  hints:[['Remember what ldd showed for BusyBox.','Nhớ lại ldd đã cho thấy gì về BusyBox.'],
+    ['A template of --format can contain two fields.','Một mẫu của --format chứa được hai trường.']],
+  mistakes:[['You write `inventory.txt` first and then change the Dockerfile once more. The Id no longer fits.',
+      'Bạn ghi `inventory.txt` rồi lại sửa Dockerfile thêm lần nữa vì sót một dòng. Thật ra Id đã khác, tờ giấy không còn đúng.'],
+    ['You write `USER app`. In `scratch` nobody has this name, and the container does not start.',
+      'Bạn viết `USER app` vì tên dễ đọc hơn số. Thật ra trong `scratch` không có ai tên đó, container sẽ không khởi động được.']] },
 ]

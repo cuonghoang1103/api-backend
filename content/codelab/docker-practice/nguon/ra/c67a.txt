@@ -1,0 +1,10 @@
+### kiem
+$ bash check.sh
+test  19.1MB
+old  19.1MB
+prod  13.1MB
+zone A 30
+zone B 60
+zone C 90
+wrong tariff -> build stops
+ĐẠT

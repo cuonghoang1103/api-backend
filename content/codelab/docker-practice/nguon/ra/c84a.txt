@@ -1,0 +1,15 @@
+### doc
+$ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:28241
+200
+$ docker exec dkp-c84a-robot curl -sS http://localhost:28241
+curl: (7) Failed to connect to localhost port 28241 after 0 ms: Could not connect to server
+### doan
+$ docker run --rm --name dkp-c84a-side --network container:dkp-c84a-site nginx:1.27-alpine curl -s -o /dev/null -w '%{http_code}\n' http://localhost
+200
+$ docker run --rm --name dkp-c84a-side nginx:1.27-alpine curl -sS http://localhost
+curl: (7) Failed to connect to localhost port 80 after 0 ms: Could not connect to server
+### kiem
+$ bash check.sh
+waiting=7
+127.0.0.1:9000
+ĐẠT

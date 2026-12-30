@@ -1,0 +1,5 @@
+### kiem
+$ bash check.sh
+sort step: cold ran · warm CACHED · after the edit CACHED
+chair 150|lamp 300|desk 900|winter
+ĐẠT

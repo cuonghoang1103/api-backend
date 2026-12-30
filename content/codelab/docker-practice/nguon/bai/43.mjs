@@ -1,177 +1,136 @@
+// 4.3 CMD và ENTRYPOINT
 export default [
-{
-  kind: "read",
-  title: ["The printed placeholder","Dấu đô la trên phiếu"],
-  terms: [],
-  answer: [
-    ["The command array starts with `echo`. No shell expands the dollar sign.","Mảng lệnh bắt đầu bằng `echo`. Không có shell khai triển dấu đô la."],
-    ["The variable exists and the option precedes the image. BuildKit stores the literal argument in CMD.","Biến có sẵn và tuỳ chọn đứng trước ảnh. BuildKit lưu nguyên tham số trong CMD."],
-    ["For a dynamic message use a script or explicitly call `sh -c`.","Muốn in nội dung thay đổi, hãy dùng script hoặc gọi rõ `sh -c`."]
-  ],
-  hints: [
-    ["Look at the first array element.","Xem phần tử đầu mảng."],
-    ["Who reads dollar signs?","Ai hiểu dấu đô la?"]
-  ],
-  mistakes: [
-    ["You change the default. The argument stays literal.","Bạn đổi giá trị mặc định vì nghĩ biến rỗng. Thật ra tham số vẫn là chữ nguyên văn."],
-    ["You remove the flag. That changes only the variable.","Bạn bỏ cờ chạy vì nghĩ nó cản shell. Thật ra chỉ giá trị biến đổi."]
-  ],
-  story: ["A ticket printer should show a queue name. The tester checks the image command and runs it with a queue of her own.", "Máy in vé cần ghi tên hàng chờ. Người thử xem lệnh trong ảnh rồi chạy với tên hàng chờ tự chọn."],
-  ask: ["What explains the printed text?","Vì sao phiếu in như vậy?"],
-  options: [
-    ["The argument goes straight to echo","Tham số đi thẳng tới echo"],
-    ["The image has no queue variable","Ảnh không có biến hàng chờ"],
-    ["The run option is too late","Tuỳ chọn chạy đặt quá muộn"],
-    ["The shell expands the default at build time","Shell khai triển giá trị mặc định lúc dựng"]
-  ],
-  show: "c43a#doc",
-},
-{
-  kind: "predict",
-  title: ["The silent switch","Công tắc im lặng"],
-  terms: ["ENTRYPOINT","CMD"],
-  answer: [
-    ["The shell runs `echo daily`. The command string never reads extra arguments.","Shell chạy `echo daily`. Chuỗi lệnh không đọc tham số thêm."],
-    ["The new word replaces weekly but is not appended to echo. The default is unused too.","Chữ mới thay weekly nhưng không nối vào echo. Giá trị mặc định cũng không được dùng."],
-    ["For adjustable arguments use an exec array for ENTRYPOINT. When you set a new ENTRYPOINT in a child recipe, restate any inherited CMD you still need.","Với tham số tuỳ chỉnh, hãy dùng mảng exec cho ENTRYPOINT. Khi đặt ENTRYPOINT mới trong ảnh con, hãy khai lại CMD cần dùng vì CMD kế thừa bị xoá."]
-  ],
-  hints: [
-    ["What is inside the shell command?","Chuỗi lệnh của shell chứa gì?"],
-    ["Does it refer to arguments?","Nó có dùng tham số không?"]
-  ],
-  mistakes: [
-    ["You expect a suffix. The shell ignores it.","Bạn chờ chữ mới ở cuối vì quen dạng exec. Thật ra shell bỏ qua chữ đó."],
-    ["You edit only CMD. The shell still prints daily.","Bạn chỉ sửa CMD vì nghĩ lỗi do mặc định. Thật ra shell vẫn in daily."]
-  ],
-  story: ["A meter uses a shell form ENTRYPOINT. The operator tries to switch modes by adding a word after the image name.", "Đồng hồ đo dùng ENTRYPOINT dạng shell. Người vận hành thử đổi chế độ bằng cách thêm một chữ sau tên ảnh."],
-  ask: ["Which text appears?","Chữ nào xuất hiện?"],
-  options: ["daily","weekly","monthly","daily monthly"],
-  after: "c43b#shell",
-  show: "ENTRYPOINT echo daily\nCMD [\"weekly\"]\n$ docker run meter monthly",
-},
-{
-  kind: "order",
-  title: ["An empty shell","Vào shell với lệnh riêng"],
-  terms: [],
-  answer: [
-    ["The override clears the default CMD. Each run supplies a new shell command.","Lệnh thay thế xoá CMD mặc định. Mỗi lượt chạy cấp lệnh mới cho shell."],
-    ["Adding `ls` alone would send it to the exporter. Inspect reads the image before either run.","Chỉ thêm `ls` thì trình xuất nhận chữ đó. Inspect đọc ảnh trước hai lượt chạy."],
-    ["Check inherited settings too. An image with neither CMD nor ENTRYPOINT needs a command on the run line.","Hãy kiểm cả cấu hình kế thừa. Ảnh thiếu cả CMD lẫn ENTRYPOINT cần lệnh trên dòng docker run."]
-  ],
-  hints: [
-    ["Which field is fixed?","Trường nào cố định?"],
-    ["What does sh need after -c?","Sau -c, sh cần gì?"]
-  ],
-  mistakes: [
-    ["You pass sh as an argument. The exporter still starts.","Bạn truyền sh sau tên ảnh vì nghĩ đó là lệnh mới. Thật ra trình xuất vẫn chạy."],
-    ["You omit the new command. CMD has been cleared.","Bạn bỏ lệnh mới vì trông chờ CMD. Thật ra CMD đã bị xoá."]
-  ],
-  story: ["A report image runs an exporter by default. A reviewer wants to see both configured arrays and then inspect the folder without starting the exporter.", "Ảnh báo cáo mặc định chạy trình xuất dữ liệu. Người duyệt cần xem hai mảng cấu hình rồi kiểm thư mục mà không khởi động trình xuất."],
-  ask: ["Read ENTRYPOINT, read CMD, print the working folder with an override, then list its contents the same way.","Đọc ENTRYPOINT, đọc CMD, dùng lệnh thay thế để in thư mục làm việc rồi liệt kê nội dung theo cách đó."],
-  steps: ["docker image inspect report --format '{{json .Config.Entrypoint}}'","docker image inspect report --format '{{json .Config.Cmd}}'","docker run --rm --entrypoint sh report -c pwd","docker run --rm --entrypoint sh report -c ls"],
-},
-{
-  kind: "manual",
-  title: ["A greeting per shift","Lời chào theo ca"],
-  terms: [],
-  answer: [
-    ["The last CMD wins. The explicit shell expands SHIFT at runtime and exec hands over the process.","CMD cuối thắng. Shell được gọi rõ ràng để khai triển SHIFT lúc chạy rồi exec bàn giao tiến trình."],
-    ["A plain JSON argument keeps the dollar sign. Single quotes around array elements are invalid JSON.","Tham số JSON thông thường giữ dấu đô la. Nháy đơn quanh phần tử mảng sai cú pháp JSON."],
-    ["Try a value with spaces when the shift name comes from a form.","Hãy thử cả tên ca chứa dấu cách nếu lấy từ biểu mẫu."]
-  ],
-  hints: [
-    ["Which CMD survives?","CMD nào còn hiệu lực?"],
-    ["Who expands SHIFT?","Ai khai triển SHIFT?"]
-  ],
-  mistakes: [
-    ["You fix the first CMD. The last one wins.","Bạn sửa CMD đầu vì thấy nó trước. Thật ra CMD cuối mới có hiệu lực."],
-    ["You use single quotes. JSON needs double quotes.","Bạn dùng nháy đơn vì quen viết shell. Thật ra JSON cần nháy kép."]
-  ],
-  story: ["A receptionist sets `SHIFT` when a shift begins. Two CMD lines survived a merge and the last one prints a placeholder.", "Lễ tân đặt `SHIFT` khi bắt đầu ca. Sau khi ghép mã còn hai dòng CMD và dòng cuối in nguyên tên biến."],
-  lab: "c43a",
-  hide: true,
-  steps: [
-    ["Read the recipe and identify the effective CMD.","Đọc Dockerfile và xác định CMD có hiệu lực."],
-    ["Keep one JSON CMD that uses `sh -c` and `exec` to print the value of SHIFT.","Giữ một CMD dạng JSON dùng `sh -c` và `exec` để in giá trị SHIFT."],
-    ["Build `dkp-c43a:ok` with label `dkp.lab=c43a` and try `-e SHIFT=late`.","Dựng `dkp-c43a:ok` với nhãn `dkp.lab=c43a` rồi thử `-e SHIFT=late`."]
-  ],
-},
-{
-  kind: "manual",
-  title: ["Pass on the arguments","Bàn giao nguyên tham số"],
-  terms: ["stderr"],
-  answer: [
-    ["`exec \"$@\"` preserves each argument and gives the job PID 1. The test runs before handover.","`exec \"$@\"` giữ từng tham số và giao PID 1 cho công việc. Phép kiểm chạy trước bàn giao."],
-    ["Without quotes the name splits. Without exec the shell can stay. A hardcoded job ignores overrides.","Thiếu nháy thì tên bị tách. Thiếu exec thì shell có thể ở lại. Viết cứng lệnh sẽ bỏ qua phần thay thế."],
-    ["Separate setup messages from machine-readable output.","Hãy tách thông báo chuẩn bị khỏi kết quả dành cho máy đọc."]
-  ],
-  hints: [
-    ["Which stream carries the notice?","Thông báo đi theo luồng nào?"],
-    ["How many arguments contain pages?","Có mấy tham số chứa chữ pages?"]
-  ],
-  mistakes: [
-    ["You hardcode the job. The override is lost.","Bạn viết cứng lệnh in vì thấy mặc định đúng. Thật ra lệnh thay thế bị bỏ qua."],
-    ["You remove quotes. The job splits.","Bạn bỏ nháy vì nghĩ mỗi chữ là một tham số. Thật ra tên việc bị tách."]
-  ],
-  story: ["A print worker checks a starter file before taking a job. Its script must keep the default job and also accept a replacement with spaces.", "Tiến trình in kiểm tệp khởi động trước khi nhận việc. Script phải giữ được việc mặc định và nhận cả lệnh thay thế có dấu cách."],
-  lab: "c43b",
-  hide: true,
-  steps: [
-    ["Read `ctx/start` and the recipe.","Đọc `ctx/start` và Dockerfile."],
-    ["Stop on a failed test, write the notice to stderr and replace the shell with the supplied command.","Dừng nếu test hỏng, ghi thông báo ra stderr rồi thay shell bằng lệnh được truyền."],
-    ["Build `dkp-c43b:ok` with label `dkp.lab=c43b` and try `printf \"<%s>\" \"two pages\"` as a replacement.","Dựng `dkp-c43b:ok` với nhãn `dkp.lab=c43b` rồi thử lệnh thay thế `printf \"<%s>\" \"two pages\"`."]
-  ],
-},
-{
-  kind: "incident",
-  title: ["A hidden byte","Một byte khó thấy"],
-  terms: ["CRLF"],
-  answer: [
-    ["CRLF leaves a carriage return in the interpreter name. LF removes that byte.","CRLF để lại ký tự xuống dòng trong tên trình thông dịch. LF bỏ byte đó."],
-    ["Permissions are already set. A different shell or directory cannot correct the stored path.","Quyền đã đủ. Thêm shell hay đổi thư mục đều không sửa đường dẫn đã ghi."],
-    ["Set `*.sh text eol=lf` in `.gitattributes` for shared scripts.","Hãy đặt `*.sh text eol=lf` trong `.gitattributes` cho script dùng chung."]
-  ],
-  hints: [
-    ["Look at the two final bytes.","Xem hai byte cuối."],
-    ["What reads the first line?","Ai đọc dòng đầu?"]
-  ],
-  mistakes: [
-    ["You change permissions. The extra byte stays.","Bạn đổi quyền vì thấy script không chạy. Thật ra byte thừa vẫn còn."],
-    ["You fix the local file only. The image stays old.","Bạn chỉ sửa tệp trên máy vì nghĩ ảnh đọc lại tệp. Thật ra ảnh vẫn giữ bản cũ."]
-  ],
-  story: ["A script works until a colleague saves it on Windows. It is executable and `/bin/sh` exists. A byte dump shows a possible CRLF ending with `0d 0a`.", "Script chạy được đến khi đồng nghiệp lưu trên Windows. Tệp có quyền chạy và `/bin/sh` tồn tại. Dòng đầu có dấu hiệu dùng CRLF vì kết thúc bằng `0d 0a`."],
-  ask: ["Which repair keeps direct execution?","Sửa thế nào để vẫn chạy trực tiếp?"],
-  options: [
-    ["Save with LF and rebuild","Lưu kiểu LF rồi dựng lại"],
-    ["Set execute permission again","Cấp lại quyền chạy"],
-    ["Install a second shell","Cài thêm shell"],
-    ["Change the working directory","Đổi thư mục làm việc"]
-  ],
-  show: "#!/bin/sh",
-},
-{
-  kind: "interview",
-  title: ["Starting without a wrapper","Chạy thẳng chương trình"],
-  terms: [],
-  answer: [
-    ["I checked a queue worker with ps and found npm as PID 1 and Node underneath it. The npm version we used did forward the stop signal, but that extra process still took memory and hid the real command. I read the start script and ran Node directly with an exec array. I then stopped a worker during a test job and checked its final log. The downside is that we must keep the command in sync with changes to the package script.","Em xem ps của tiến trình xử lý hàng đợi và thấy npm giữ PID 1, bên dưới mới là Node. Bản npm nhóm em dùng có chuyển tín hiệu dừng nhưng tiến trình phụ vẫn tốn RAM và che lệnh thật. Em đọc script khởi động, gọi thẳng Node bằng mảng exec rồi thử dừng giữa một công việc và xem log cuối. Điểm trừ là phải cập nhật lệnh trong Dockerfile mỗi khi nhóm đổi script trong gói."]
-  ],
-  hints: [
-    ["Which process takes signals?","Tiến trình nào nhận tín hiệu?"],
-    ["What might the package script do first?","Script trong gói có thể làm gì trước?"]
-  ],
-  mistakes: [
-    ["You assume npm always drops signals. Versions vary.","Bạn quy hết cho npm vì nhớ lỗi bản cũ. Thật ra hành vi tuỳ phiên bản."],
-    ["You skip the start script. It may prepare files.","Bạn bỏ qua script vì nghĩ chỉ gọi Node. Thật ra nó có thể chuẩn bị tệp."]
-  ],
-  ask: ["Why would you replace npm start in a production image?","Vì sao bạn muốn thay npm start trong ảnh chạy thật?"],
-  rubric: [
-    ["Checks the real process","Kiểm tiến trình thật"],
-    ["Tests signals","Thử tín hiệu"],
-    ["Names the extra cost","Nêu chi phí"],
-    ["Checks the script","Kiểm script"]
-  ],
-  follow: ["Is shell form always slow to stop?","Dạng shell lúc nào cũng dừng chậm à?"],
-  followAnswer: ["No. Some shells replace themselves with the last command. Check PID 1 on the actual base.","Không. Có shell tự thay bằng lệnh cuối. Hãy kiểm PID 1 trên đúng ảnh nền."],
-},
+{ kind:'read', title:['The ticket prints a dollar sign','Phiếu in ra cả dấu đô la'], terms:['CMD','environment variable'],
+  story:['A ticket machine should print the name of its queue. Oanh passes `QUEUE=B` when she starts the container, and the paper shows `queue $QUEUE`. The third command proves that the variable did arrive.',
+    'Máy in phiếu phải in tên hàng chờ. Oanh truyền `QUEUE=B` lúc chạy container, vậy mà tờ phiếu lại ghi `queue $QUEUE`. Lệnh thứ ba cho thấy biến đã vào tới nơi.'],
+  show:'c43a#doc',
+  ask:['Why does the name of the queue not appear?','Vì sao tên hàng chờ không hiện ra?'],
+  options:[['No shell runs here, so nobody replaces `$QUEUE`','Ở đây không có shell, nên chẳng ai thay `$QUEUE`'],
+    ['The variable was set after the program started','Biến được đặt sau khi chương trình đã chạy'],
+    ['`ENV QUEUE=A` blocks the value from outside','`ENV QUEUE=A` chặn giá trị từ bên ngoài'],
+    ['`echo` cannot print variables in Alpine','`echo` của Alpine không in được biến']],
+  answer:[['CMD is written as a list in square brackets. In this form Docker starts `echo` directly and hands over the text as it stands. Replacing `$QUEUE` by its value is the work of a shell, and no shell takes part.',
+      'CMD ở đây viết dạng danh sách trong ngoặc vuông. Viết như vậy thì Docker chạy thẳng `echo` và đưa nguyên dòng chữ cho nó. Thay `$QUEUE` bằng giá trị là việc của shell, mà ở đây không có shell nào tham gia.'],
+    ['`env` prints `QUEUE=B`, so the value was there in time and it did win against ENV. `echo` never deals with variables, in no distribution: it only prints what it is given.',
+      '`env` in ra `QUEUE=B`, vậy là giá trị có mặt đúng lúc và cũng thắng được ENV. Còn `echo` thì ở bản Linux nào cũng vậy, nó không xử lý biến mà chỉ in thứ được đưa cho.'],
+    ['You see the same in Compose files and Kubernetes. When a literal `$NAME` turns up in a log, ask who should have replaced it. The usual cure is `["sh", "-c", "…"]` or a small start script.',
+      'Bạn sẽ gặp lại chuyện này trong tệp Compose và Kubernetes. Thấy log in nguyên chữ `$TÊN` thì hãy hỏi: ai đáng lẽ phải thay nó? Cách chữa quen thuộc là `["sh", "-c", "…"]` hoặc một script khởi động nhỏ.']],
+  hints:[['Which program does the list in CMD start first?','Danh sách trong CMD chạy chương trình nào đầu tiên?'],
+    ['On your terminal somebody replaces the variable before echo sees it. Who?','Ở terminal, có ai đó thay biến trước khi echo nhìn thấy. Ai vậy?']],
+  mistakes:[['You change the value in ENV and build again. The text stays the same, because nobody reads the variable.',
+      'Bạn đổi giá trị trong ENV rồi dựng lại vì nghĩ biến bị sai. Thật ra chẳng ai đọc biến đó nên dòng chữ vẫn y nguyên.'],
+    ['You use single quotes in the list. JSON only knows double quotes, and Docker then treats the line as plain shell text.',
+      'Bạn dùng nháy đơn trong danh sách vì quen tay gõ shell. Thật ra JSON chỉ nhận nháy kép, sai kiểu nháy thì Docker coi cả dòng là lệnh shell.']] },
+{ kind:'predict', title:['The word nobody listens to','Chữ gõ thêm chẳng ai nghe'], terms:['ENTRYPOINT','CMD'],
+  story:['The image `meter` prints a report. Its Dockerfile uses the form without brackets for ENTRYPOINT. The operator wants the monthly report and writes the word behind the name of the image.',
+    'Ảnh `meter` in báo cáo. Trong Dockerfile, ENTRYPOINT được viết dạng không có ngoặc vuông. Người vận hành muốn báo cáo tháng nên gõ thêm chữ đó sau tên ảnh.'],
+  show:'FROM alpine:3.20\nENTRYPOINT echo daily\nCMD ["weekly"]\n\n$ docker run --rm dkp-c43a:meter monthly',
+  ask:['What does it print?','Lệnh này in ra gì?'],
+  options:['daily','weekly','monthly','daily monthly'],
+  after:'c43a#doan',
+  answer:[['Without brackets Docker turns the line into `/bin/sh -c "echo daily"`. The word `monthly` is still handed to the shell, but the text `echo daily` does not ask for it. So it disappears without a warning.',
+      'Không có ngoặc vuông thì Docker đổi dòng đó thành `/bin/sh -c "echo daily"`. Chữ `monthly` vẫn được đưa cho shell, nhưng câu lệnh `echo daily` không hề dùng tới. Vậy là nó biến mất mà không có cảnh báo nào.'],
+    ['`weekly` is lost for the same reason, and on top of that `monthly` replaced it. `daily monthly` would come from the form with brackets, `ENTRYPOINT ["echo", "daily"]`, because then the words are put together. `monthly` alone would need `--entrypoint`.',
+      '`weekly` cũng mất vì lý do ấy, hơn nữa còn bị `monthly` thay chỗ. Muốn ra `daily monthly` thì phải viết có ngoặc, `ENTRYPOINT ["echo", "daily"]`, khi đó các chữ mới được nối lại. Còn chỉ ra `monthly` thì cần tới `--entrypoint`.'],
+    ['If options after the image name have no effect, run `docker image inspect` and look for `/bin/sh -c` in the ENTRYPOINT. An image that others will call with arguments needs the form with brackets.',
+      'Khi thấy tuỳ chọn gõ sau tên ảnh không ăn thua, hãy chạy `docker image inspect` xem ENTRYPOINT có `/bin/sh -c` không. Ảnh nào để người khác gọi kèm tham số thì phải viết dạng có ngoặc.']],
+  hints:[['Which program really receives the word monthly?','Thật ra chương trình nào nhận được chữ monthly?'],
+    ['Does the line after ENTRYPOINT have a place for extra words?','Câu lệnh sau ENTRYPOINT có chỗ nào dành cho chữ thêm vào không?']],
+  mistakes:[['You try to repair this with another CMD. CMD only delivers words, and this shell ignores them.',
+      'Bạn sửa CMD vì nghĩ mặc định bị sai. Thật ra CMD chỉ cung cấp thêm chữ, mà shell này thì không dùng chữ nào.'],
+    ['You mix up the two jobs. ENTRYPOINT is the program, CMD the words for it, as long as both use brackets.',
+      'Bạn lẫn hai dòng với nhau vì dòng nào cũng nằm cuối Dockerfile. Thật ra ENTRYPOINT là chương trình, CMD là tham số cho nó, với điều kiện cả hai viết có ngoặc.']] },
+{ kind:'order', title:['Look inside without starting the export','Vào xem mà không chạy bản xuất'], terms:['ENTRYPOINT'],
+  story:['The image `report:1` exports a whole database as soon as it starts, and that takes an hour. Sơn only wants to know which files are in it. First he reads what the image would start, then he opens it with another program.',
+    'Ảnh `report:1` hễ chạy là xuất cả cơ sở dữ liệu, mất một tiếng. Sơn chỉ muốn biết bên trong có những tệp gì. Bạn ấy đọc trước xem ảnh định chạy cái gì, sau đó mở nó bằng một chương trình khác.'],
+  ask:['Put the steps in this order: read ENTRYPOINT, read CMD, start a container that only opens a shell, and inside it look at the current folder and leave.','Xếp theo trình tự: đọc ENTRYPOINT, đọc CMD, chạy một container chỉ mở shell, ở trong đó xem thư mục đang đứng rồi thoát ra.'],
+  steps:["docker image inspect report:1 --format '{{json .Config.Entrypoint}}'","docker image inspect report:1 --format '{{json .Config.Cmd}}'",'docker run --rm -it --entrypoint sh report:1','ls -l','exit'],
+  answer:[['The two inspect commands read the settings of the image and start nothing. `--entrypoint sh` replaces the exporter by a shell for this one container. `ls -l` and `exit` are typed inside it.',
+      'Hai lệnh inspect chỉ đọc cấu hình của ảnh, không chạy gì cả. `--entrypoint sh` thay chương trình xuất dữ liệu bằng một shell, riêng cho container này. `ls -l` và `exit` thì gõ ở bên trong.'],
+    ['`docker run -it report:1 sh` would not help: the exporter stays in place and receives `sh` as an argument. And after `--entrypoint` the CMD of the image is no longer used either.',
+      'Gõ `docker run -it report:1 sh` thì không được: chương trình xuất vẫn chạy và chỉ nhận `sh` làm tham số. Ngoài ra, đã dùng `--entrypoint` thì CMD của ảnh cũng không được dùng nữa.'],
+    ['This is the first move with an image that ends right after the start. You get in, look at the files and variables, and run the start command by hand.',
+      'Gặp ảnh vừa chạy đã tắt thì đây là nước đi đầu tiên. Bạn vào được bên trong, xem tệp, xem biến, rồi tự tay gõ lệnh khởi động.']],
+  hints:[['Reading the settings comes before starting anything.','Đọc cấu hình trước, chạy sau.'],
+    ['Two of the steps can only be typed inside the container.','Có hai bước chỉ gõ được khi đã ở trong container.']],
+  mistakes:[['You write `--entrypoint sh` behind the name of the image. There it is only an argument for the exporter.',
+      'Bạn viết `--entrypoint sh` sau tên ảnh vì quen thêm lệnh ở cuối. Thật ra nằm ở đó thì nó chỉ là tham số cho chương trình xuất.'],
+    ['You use `docker exec` for this. It needs a container that is already running.',
+      'Bạn dùng `docker exec` vì vẫn hay vào container bằng lệnh đó. Thật ra nó cần một container đang chạy sẵn.']] },
+{ kind:'manual', lab:'c43a', title:['Say which shift it is','In đúng ca đang trực'], terms:['CMD'],
+  story:['The desk image should print the shift, `day` by default and `night` when the evening team sets `SHIFT=night`. After two branches were merged the Dockerfile has two CMD lines, and the image prints the name of the variable.',
+    'Ảnh của quầy lễ tân phải in ca trực: mặc định là `day`, còn nhóm tối đặt `SHIFT=night` thì in `night`. Sau khi ghép hai nhánh mã, Dockerfile có hai dòng CMD và ảnh in ra tên của biến.'],
+  steps:[['Run `dkp-c43a:old` and find out which of the two CMD lines counts.','Chạy `dkp-c43a:old` và tìm xem dòng CMD nào có hiệu lực.'],
+    ['Leave one CMD in `desk/Dockerfile`. It must print `shift: ` and the value of SHIFT.','Để lại một dòng CMD trong `desk/Dockerfile`. Nó phải in `shift: ` kèm giá trị của SHIFT.'],
+    ['Build `dkp-c43a:ok` from `desk` with the label `dkp.lab=c43a`.','Dựng `dkp-c43a:ok` từ `desk` với nhãn `dkp.lab=c43a`.'],
+    ['Run it once as it is and once with `-e SHIFT=night`.','Chạy một lần để nguyên, một lần kèm `-e SHIFT=night`.']],
+  answer:[['The last CMD wins, the first one is ignored. The remaining line starts a shell by name: `["sh", "-c", "…"]`. This shell replaces `$SHIFT` when the container starts, and that is late enough to see the value from `-e`.',
+      'Dòng CMD cuối thắng, dòng trước bị bỏ qua. Dòng còn lại gọi thẳng một shell: `["sh", "-c", "…"]`. Shell này thay `$SHIFT` lúc container khởi động, tức là đủ muộn để thấy giá trị từ `-e`.'],
+    ['`CMD echo "shift: $SHIFT"` without brackets gives the same output, because Docker adds the shell by itself. Written out you see what happens. The word `exec` makes the program take the place of the shell, so later it receives the stop signal itself.',
+      'Viết `CMD echo "shift: $SHIFT"` không ngoặc cũng ra kết quả y hệt, vì Docker tự thêm shell vào. Viết đủ thì người đọc thấy rõ chuyện gì xảy ra. Chữ `exec` khiến chương trình thế chỗ shell, nhờ đó sau này nó tự nhận được tín hiệu dừng.'],
+    ['Inside the double quotes of JSON your own quotes need a backslash: `\\"`. If that gets hard to read, it is time for a start script.',
+      'Trong cặp nháy kép của JSON, dấu nháy của bạn phải có gạch chéo ngược đứng trước: `\\"`. Khi nào nhìn thấy rối thì đó là lúc nên tách ra một script khởi động.']],
+  hints:[['Somebody has to replace the variable. Start that somebody by name.','Phải có ai đó thay biến. Hãy gọi đích danh chương trình đó.'],
+    ['Docker shows no error for a second CMD line, so count them.','Có hai dòng CMD Docker cũng không báo lỗi, bạn phải tự đếm.']],
+  mistakes:[['You repair the first CMD, because you read from the top. Only the last one counts.',
+      'Bạn sửa dòng CMD đầu vì đọc từ trên xuống. Thật ra chỉ dòng cuối có hiệu lực.'],
+    ['You write the value into the Dockerfile. Then the evening team has to build its own image.',
+      'Bạn ghi thẳng chữ `day` vào CMD vì chạy thử thấy đúng. Thật ra như vậy nhóm tối phải dựng một ảnh riêng.']] },
+{ kind:'manual', lab:'c43b', title:['Hand the job over properly','Trao việc cho đúng cách'], terms:['stderr'],
+  story:['A worker image starts with the script `start.sh`. It should check its settings, say "starting" and then run the job it was given. Three things are wrong: an argument with a space falls into two pieces, the greeting mixes with the result, and the job runs beside the script instead of in its place.',
+    'Một ảnh xử lý việc khởi động bằng script `start.sh`. Script này phải kiểm cấu hình, báo "starting" rồi chạy công việc được giao. Đang có ba chỗ hỏng: tham số có dấu cách bị xé làm hai, câu chào lẫn vào kết quả, và công việc chạy bên cạnh script chứ không thế chỗ nó.'],
+  steps:[['Read `worker/start.sh` and the output that `setup.sh` printed.','Đọc `worker/start.sh` và output mà `setup.sh` vừa in ra.'],
+    ['Let the script stop with an error when `/etc/job.conf` is empty.','Cho script dừng và báo lỗi khi `/etc/job.conf` trống.'],
+    ['Send "starting" to stderr, and hand over to the given command with all its arguments unchanged.','Đưa câu "starting" ra stderr, rồi trao lại cho lệnh được giao với mọi tham số giữ nguyên.'],
+    ['Build `dkp-c43b:ok` from `worker` with the label `dkp.lab=c43b`.','Dựng `dkp-c43b:ok` từ `worker` với nhãn `dkp.lab=c43b`.']],
+  after:'c43b#truoc',
+  answer:[['`exec "$@"` does two jobs. The quotes keep every argument in one piece, so `two pages` stays together. `exec` replaces the script by the command, which then runs as PID 1 and receives the stop signal from Docker.',
+      '`exec "$@"` làm được hai việc. Dấu nháy giữ mỗi tham số nguyên một khối, nên `two pages` không bị xé ra. `exec` cho lệnh thế chỗ script, nhờ vậy nó là PID 1 và nhận được tín hiệu dừng từ Docker.'],
+    ['`$*` and `$@` without quotes break at every space. A fixed command at the end of the script would work today and ignore every other job. The greeting belongs to stderr, because other programs read stdout.',
+      '`$*` và `$@` không có nháy thì gặp dấu cách nào cũng bị tách. Viết cứng một lệnh ở cuối script thì hôm nay chạy được, nhưng mọi việc khác sẽ bị bỏ qua. Câu chào phải ra stderr vì stdout là thứ chương trình khác sẽ đọc.'],
+    ['You find exactly this last line in the start scripts of the official images for PostgreSQL, Redis and nginx. When you write your own, copy their pattern: check, prepare, `exec "$@"`.',
+      'Dòng cuối này có nguyên văn trong script khởi động của các ảnh chính thức như PostgreSQL, Redis, nginx. Khi tự viết, hãy theo đúng khuôn của họ: kiểm tra, chuẩn bị, rồi `exec "$@"`.']],
+  hints:[['The test -s of the shell is true when a file has content.','Phép thử -s của shell đúng khi tệp có nội dung.'],
+    ['One word before the last line changes who is process number one.','Thêm một chữ trước dòng cuối là đổi được ai làm tiến trình số một.']],
+  mistakes:[['You test only `docker run` without arguments. The default job has no space in a dangerous place.',
+      'Bạn chỉ thử `docker run` không kèm tham số vì thấy việc mặc định chạy đúng. Thật ra lỗi tách chữ chỉ lộ khi tham số có dấu cách.'],
+    ['You write the message after `exec`. Nothing below that line is ever run.',
+      'Bạn thêm một câu báo xong ở dưới `exec` vì muốn biết việc đã hết. Thật ra không dòng nào dưới đó được chạy nữa.']] },
+{ kind:'incident', title:['The file is there, Linux says no','Tệp có đó mà Linux bảo không'], terms:[],
+  story:['Yến edited `start.sh` on a Windows laptop and built the report image again. The container now stops at once. The file is in the image, it may be executed, and Alpine does have `/bin/sh`.',
+    'Yến sửa `start.sh` trên một laptop Windows rồi dựng lại ảnh báo cáo. Từ đó container vừa chạy đã dừng. Tệp có trong ảnh, có quyền chạy, và Alpine cũng có sẵn `/bin/sh`.'],
+  show:'c43b#loi',
+  ask:['What must be repaired?','Phải sửa chỗ nào?'],
+  options:[['The line ends of `start.sh`, then build again','Kiểu xuống dòng của `start.sh`, rồi dựng lại'],
+    ['The permissions, with `chmod 777 /start.sh`','Quyền của tệp, bằng `chmod 777 /start.sh`'],
+    ['The path, it must be `./start.sh`','Đường dẫn, phải là `./start.sh` mới đúng'],
+    ['The base image, it lacks the program `sh`','Ảnh nền, vì nó thiếu chương trình `sh`']],
+  answer:[['`od -c` shows `\\r \\n` at the end of the first line. Windows ends lines with these two characters, Linux with `\\n` alone. Linux therefore looks for a program called `/bin/sh\\r`, does not find it, and reports `no such file or directory`.',
+      '`od -c` cho thấy `\\r \\n` ở cuối dòng đầu. Windows kết thúc dòng bằng hai ký tự này, Linux chỉ dùng `\\n`. Vì vậy Linux đi tìm một chương trình tên là `/bin/sh\\r`, không thấy, nên báo `no such file or directory`.'],
+    ['The missing thing is the interpreter and not the script. The list shows `-rwxr-xr-x`, so permission is fine, and a missing permission has its own message. The path was found, and the same image ran `ls` a moment later, so programs are there.',
+      'Thứ không tìm thấy là chương trình đọc script, không phải script. Danh sách ghi `-rwxr-xr-x` nên quyền đã đủ, mà thiếu quyền thì câu báo cũng khác. Đường dẫn vẫn đúng, và ngay sau đó chính ảnh này chạy được `ls`, tức là không thiếu chương trình.'],
+    ['Convert the file, for example with `sed` or in the status bar of VS Code (CRLF to LF). A line `*.sh text eol=lf` in `.gitattributes` keeps the whole team safe.',
+      'Hãy đổi kiểu xuống dòng, chẳng hạn bằng `sed` hoặc bấm vào chữ CRLF ở thanh dưới của VS Code để chuyển sang LF. Thêm dòng `*.sh text eol=lf` vào `.gitattributes` thì cả nhóm không ai dính lại nữa.']],
+  hints:[['Look at the last two characters of the third output.','Nhìn hai ký tự cuối ở kết quả của lệnh thứ ba.'],
+    ['Which program does the first line of the script ask for, letter by letter?','Đọc từng ký tự: dòng đầu của script đang gọi chương trình tên gì?']],
+  mistakes:[['You search for a mistake in COPY because of the words "no such file". `ls` shows the file.',
+      'Bạn soi dòng COPY vì thấy câu "no such file". Thật ra `ls` cho thấy tệp vẫn ở đúng chỗ.'],
+    ['You correct the file on the laptop and start the old image. The image still holds the old bytes.',
+      'Bạn sửa tệp trên laptop rồi chạy lại ngay vì nghĩ vậy là xong. Thật ra ảnh vẫn giữ những byte cũ, phải dựng lại.']] },
+{ kind:'interview', title:['Why not npm start?','Sao không dùng npm start?'], terms:[],
+  ask:['Many Dockerfiles end with CMD ["npm", "start"]. Would you change that for production, and why?','Nhiều Dockerfile kết thúc bằng CMD ["npm", "start"]. Đưa lên chạy thật bạn có đổi không, vì sao?'],
+  answer:[['Yes, I start node directly. With npm start, npm is process number one, and my server runs below it. When Docker stops the container, it sends the signal to npm, and depending on the version and the shell in between, my server may not hear it and is killed after ten seconds with requests still open. I check it with ps inside the container and with the time that docker stop needs. The change is small: I read the script in package.json and write that command as a list. The price is that this command now stands in two places, so I add a comment there.',
+    'Em có đổi, em gọi thẳng node. Dùng npm start thì npm là tiến trình số một, máy chủ của em nằm bên dưới. Khi Docker dừng container, tín hiệu tới npm, và tuỳ phiên bản, tuỳ shell ở giữa, máy chủ của em có thể không nghe thấy rồi bị tắt ngang sau mười giây khi vẫn còn yêu cầu dở. Em kiểm bằng ps trong container và đo xem docker stop mất bao lâu. Sửa thì ít thôi: em đọc script trong package.json rồi viết lệnh đó thành danh sách. Điểm trừ là lệnh này giờ nằm ở hai chỗ nên em ghi chú lại.']],
+  rubric:[['Knows what runs as process number one','Biết ai đang là tiến trình số một'],
+    ['Explains what happens at docker stop','Giải thích được chuyện xảy ra khi docker stop'],
+    ['Measures instead of guessing','Có cách đo chứ không đoán'],
+    ['Names a disadvantage','Nêu được điểm trừ']],
+  follow:['Your server is process number one now and still needs ten seconds to stop. What is missing?','Giờ máy chủ đã là tiến trình số một mà dừng vẫn mất mười giây. Còn thiếu gì?'],
+  followAnswer:['The code must listen for SIGTERM, stop taking new requests, finish the open ones and end by itself.','Trong mã phải bắt tín hiệu SIGTERM, ngừng nhận yêu cầu mới, làm nốt yêu cầu dở rồi tự thoát.'],
+  hints:[['Start with the question who receives the stop signal.','Bắt đầu từ câu hỏi: ai nhận tín hiệu dừng?'],
+    ['docker stop waits a while before it uses force. How long?','docker stop chờ một lúc rồi mới tắt ngang. Chờ bao lâu?']],
+  mistakes:[['You say that npm never passes signals on. That depends on the version, so measure.',
+      'Bạn nói npm không bao giờ chuyển tín hiệu vì từng đọc ở đâu đó. Thật ra còn tuỳ phiên bản, nên phải đo.'],
+    ['You forget what npm start did besides node, for example setting variables.',
+      'Bạn chỉ chép tên tệp vào CMD vì nghĩ npm start chỉ gọi node. Thật ra script trong package.json có thể còn đặt thêm biến.']] },
 ]

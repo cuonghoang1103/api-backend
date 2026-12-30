@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../_chay.sh"
-bash setup.sh >&2 || exit 1
-bash solution.sh >&2 || exit 1
+im 'bash setup.sh'
 khoi doc
-chay 'docker run --rm --pull=never --name dkp-c64a-run --label dkp.lab=c64a --cap-drop=ALL --security-opt no-new-privileges dkp-c64a:ok' || exit 1
-bash cleanup.sh --yes >&2 || exit 1
-mv ctx doc-context || exit 1
+chay 'docker run --rm dkp-c64a:old'
+chay 'docker run --rm --cap-drop=ALL dkp-c64a:old'
+im 'bash cleanup.sh --yes'
 hoc

@@ -1,182 +1,137 @@
+// 5.1 Điều gì quyết định cache
 export default [
-{
-  kind: "read",
-  title: ["A newer timestamp","Giờ sửa mới hơn"],
-  terms: ["cache"],
-  answer: [
-    ["Match the COPY job number to CACHED. The modification time alone does not change the key.","Ghép số việc COPY với CACHED. Chỉ đổi giờ sửa thì khoá giữ nguyên."],
-    ["The file is still present. Two lines describe one job. The time change did not force a copy.","Tệp vẫn có mặt. Hai dòng mô tả một việc. Đổi giờ không ép chép lại."],
-    ["Use plain output and include stderr when filtering build logs.","Hãy dùng log dạng chữ và thu cả stderr khi lọc."]
-  ],
-  hints: [
-    ["Match the numbers after #.","Ghép các số sau dấu #."],
-    ["Read the final status for that job.","Đọc trạng thái cuối của việc đó."]
-  ],
-  mistakes: [
-    ["You count both lines. They share a job ID.","Bạn đếm hai lượt vì thấy hai dòng. Thật ra chúng cùng mã việc."],
-    ["You use the FROM status. It is a separate job.","Bạn đọc trạng thái FROM vì thấy nó đứng đầu. Thật ra đó là việc riêng."]
-  ],
-  story: ["A translator touches a dictionary without editing it. The cache log is in plain mode and the team wants to know if the copy ran again.", "Người dịch dùng touch lên từ điển mà không sửa nội dung. Nhóm đọc log cache dạng chữ để biết bước chép có chạy lại không."],
-  ask: ["What happened to COPY?","Bước COPY ra sao?"],
-  options: [
-    ["It reused the layer","Nó dùng lại tầng cũ"],
-    ["It copied the file because the time changed","Nó chép lại vì giờ sửa đổi"],
-    ["It skipped the file entirely","Nó bỏ hẳn tệp"],
-    ["It ran twice because there are two lines","Nó chạy hai lần vì có hai dòng"]
-  ],
-  show: "c51a#doc",
-},
-{
-  kind: "predict",
-  title: ["A date nobody reads","Ngày dựng không ai đọc"],
-  terms: ["cache","ARG"],
-  answer: [
-    ["RUN receives STAMP in its environment even without a reference in the command.","RUN nhận STAMP trong môi trường dù câu lệnh không nhắc tới biến."],
-    ["The first COPY does not use STAMP. The last copy depends on the changed RUN, so it misses later.","COPY đầu không dùng STAMP. Lần chép cuối phụ thuộc RUN đã đổi nên trượt sau."],
-    ["Declare changing release data just before the label that needs it.","Hãy khai dữ liệu phát hành hay đổi ngay trước nhãn cần dùng."]
-  ],
-  hints: [
-    ["Which command gets an environment?","Lệnh nào nhận môi trường?"],
-    ["Which copy follows the sort?","Lần chép nào sau bước sắp xếp?"]
-  ],
-  mistakes: [
-    ["You blame the declaration. The first consumer matters.","Bạn đổ lỗi cho dòng khai báo vì thấy nó đứng sớm. Thật ra phải xét bước dùng giá trị."],
-    ["You ignore the final copy. Its parent changed.","Bạn bỏ qua lần chép cuối vì tệp vẫn như cũ. Thật ra bước cha đã đổi."]
-  ],
-  story: ["A report build has a warm cache. Only the value passed to `STAMP` changes. No cached result exists for the new value.", "Bản dựng báo cáo có cache ấm. Chỉ giá trị truyền cho `STAMP` đổi. Cache chưa có kết quả nào với giá trị mới."],
-  ask: ["Which instruction first misses the cache?","Chỉ thị nào trượt cache đầu tiên?"],
-  options: [
-    ["`RUN sort`","`RUN sort`"],
-    ["`COPY list`","`COPY list`"],
-    ["`COPY footer`","`COPY footer`"],
-    ["None","Không bước nào"]
-  ],
-  after: "c51b#arg",
-  show: "FROM alpine:3.20\nARG STAMP\nCOPY list /list\nRUN sort /list > /sorted\nCOPY footer /footer",
-},
-{
-  kind: "order",
-  title: ["An isolated refresh","Làm mới riêng một stage"],
-  terms: ["cache","stage"],
-  answer: [
-    ["The filter names a stage. Its independent siblings can still reuse earlier results.","Bộ lọc gọi tên stage. Các stage độc lập vẫn dùng lại kết quả cũ."],
-    ["A global cache bypass would rerun all steps. Pulling a new base could change the starting point.","Bỏ cache toàn bộ sẽ chạy lại mọi bước. Kéo nền mới có thể đổi điểm xuất phát."],
-    ["A dependent stage may also need to run if the catalogue changes. A new base digest changes the starting point for all dependent steps.","Stage phụ thuộc có thể phải chạy lại nếu danh mục đổi. Digest nền mới đổi điểm xuất phát của mọi bước phụ thuộc nền đó."]
-  ],
-  hints: [
-    ["Which command names vendor?","Lệnh nào gọi tên vendor?"],
-    ["Which tag belongs to the second run?","Tag nào thuộc lượt thứ hai?"]
-  ],
-  mistakes: [
-    ["You use --pull for freshness. It checks the base.","Bạn dùng --pull vì muốn lấy dữ liệu mới. Thật ra cờ này kiểm ảnh nền."],
-    ["You clear shared cache. Other builds lose it.","Bạn xoá cache chung vì muốn thử riêng một stage. Thật ra các bản dựng khác cũng mất cache."]
-  ],
-  story: ["A vendor stage fetches a catalogue. The team wants to rerun just that stage without changing the base or clearing other cached steps.", "Stage vendor lấy danh mục. Nhóm cần chạy lại riêng stage này, giữ nguyên nền và cache các bước độc lập."],
-  ask: ["Check cache size, run a baseline, refresh `vendor`, then inspect the final image history.","Xem dung lượng cache, dựng bản đối chiếu, làm mới `vendor` rồi xem lịch sử ảnh cuối."],
-  steps: ["docker builder du","docker build --progress=plain -t book:old .","docker build --no-cache-filter=vendor --progress=plain -t book:new .","docker history book:new"],
-},
-{
-  kind: "manual",
-  title: ["A change of mode","Đổi quyền tệp"],
-  terms: ["cache"],
-  answer: [
-    ["The key includes file mode, path and content. A timestamp alone is ignored.","Khoá gồm quyền, đường dẫn và nội dung tệp. Chỉ đổi giờ sửa thì không ảnh hưởng."],
-    ["Changing text would mix two causes. Checking only the host would miss the stored mode.","Sửa chữ sẽ trộn hai nguyên nhân. Chỉ kiểm trên máy sẽ bỏ sót quyền đã lưu."],
-    ["Use a fresh input if an older build already cached both variants.","Hãy dùng đầu vào mới nếu cả hai bản từng có trong cache."]
-  ],
-  hints: [
-    ["What does touch change?","Touch đổi gì?"],
-    ["Which test checks execution permission?","Phép kiểm nào xem quyền chạy?"]
-  ],
-  mistakes: [
-    ["You edit text too. The cause is unclear.","Bạn sửa cả nội dung vì muốn chắc có thay đổi. Thật ra khó tách nguyên nhân."],
-    ["You rebuild one tag only. The first result is lost.","Bạn chỉ dựng một tag vì muốn tiết kiệm. Thật ra mất bản để đối chiếu."]
-  ],
-  story: ["A publisher wants to know whether execute permission changes the copy cache key. The source text must stay unchanged.", "Nhóm xuất bản cần biết quyền chạy có làm đổi khoá cache của COPY hay không. Nội dung tệp phải giữ nguyên."],
-  lab: "c51a",
-  hide: true,
-  steps: [
-    ["Build `dkp-c51a:one, dkp-c51a:two` from ctx with label `dkp.lab=c51a` and `--progress=plain`.","Dựng `dkp-c51a:one, dkp-c51a:two` từ ctx với nhãn `dkp.lab=c51a` và `--progress=plain`."],
-    ["Touch `ctx/list` and rebuild the first tag. Read the COPY status.","Dùng touch với `ctx/list` rồi dựng lại tag đầu. Đọc trạng thái COPY."],
-    ["Change the mode to 755 and build the second tag. Compare permissions in both images.","Đổi quyền thành 755 và dựng tag thứ hai. So quyền trong hai ảnh."]
-  ],
-},
-{
-  kind: "manual",
-  title: ["A late revision","Mã sửa đổi đặt cuối"],
-  terms: ["ARG"],
-  answer: [
-    ["The sort no longer receives REV. Only the label needs it.","Bước sắp xếp không còn nhận REV. Chỉ nhãn cần biến này."],
-    ["Moving only LABEL leaves the argument in RUN. An unchanged command can still have a new key.","Chỉ dời LABEL thì RUN vẫn nhận biến. Lệnh giữ nguyên vẫn có thể đổi khoá."],
-    ["Inspect the final label as well as the cache log.","Hãy kiểm nhãn cuối cùng với cả log cache."]
-  ],
-  hints: [
-    ["Where is REV first needed?","REV cần lần đầu ở đâu?"],
-    ["Which step gets every declared argument?","Bước nào nhận mọi tham số đã khai?"]
-  ],
-  mistakes: [
-    ["You move only the label. RUN still sees REV.","Bạn chỉ dời nhãn vì thấy nó dùng REV. Thật ra RUN vẫn nhận biến."],
-    ["You hardcode 3. The next release fails.","Bạn ghi cứng số 3 vì muốn khớp lần này. Thật ra bản sau sẽ sai."]
-  ],
-  story: ["A cataloguer stamps every release. The date changes each time and the sorting step should stay reusable.", "Người quản lý danh mục đánh dấu mỗi bản phát hành. Ngày đổi mỗi lượt nhưng bước sắp xếp cần được dùng lại."],
-  lab: "c51b",
-  hide: true,
-  steps: [
-    ["Move `ARG REV` after the sort, immediately before LABEL.","Dời `ARG REV` xuống sau bước sắp xếp, ngay trước LABEL."],
-    ["Build `dkp-c51b:ok` from ctx with label `dkp.lab=c51b` and `--build-arg REV=2`.","Dựng `dkp-c51b:ok` từ ctx với nhãn `dkp.lab=c51b` và `--build-arg REV=2`."],
-    ["Repeat with REV=3 and inspect label `rev`.","Lặp lại với REV=3 rồi xem nhãn `rev`."]
-  ],
-},
-{
-  kind: "incident",
-  title: ["A vanished package","Gói đã rời kho"],
-  terms: ["cache"],
-  answer: [
-    ["A changed install list now changes the key of the whole RUN.","Danh sách cài đổi sẽ đổi khoá của cả RUN."],
-    ["Updating later is too late. CMD and the result tag do not refresh the earlier index.","Cập nhật sau thì quá muộn. CMD và tag kết quả không làm mới danh mục trước đó."],
-    ["Remove apt lists in that same step when they are not mounted.","Hãy dọn danh mục apt trong cùng bước nếu không dùng điểm gắn."]
-  ],
-  hints: [
-    ["What stayed cached?","Bước nào còn dùng cache?"],
-    ["Which command changed?","Lệnh nào đổi?"]
-  ],
-  mistakes: [
-    ["You retry the same build. The index stays old.","Bạn thử lại vì nghĩ mạng chập chờn. Thật ra danh mục vẫn cũ."],
-    ["You move update last. Installation already failed.","Bạn đưa update xuống cuối vì muốn có danh mục mới. Thật ra lệnh cài đã hỏng."]
-  ],
-  story: ["A maintainer adds a package to an install command. The update step comes from cache from last month and the mirror has removed the old version. The new install command now asks the mirror for a version that appears only in the old index. The team wants a durable fix in the recipe.", "Người bảo trì thêm gói vào lệnh cài. Bước cập nhật dùng cache tháng trước và kho đã bỏ phiên bản cũ. Lệnh cài mới hỏi kho gói về phiên bản chỉ còn trong danh mục cũ. Nhóm muốn sửa ngay trong Dockerfile để tránh lặp lại lỗi."],
-  ask: ["Which change keeps the index fresh when the package list changes?","Cách nào làm mới danh mục mỗi khi danh sách gói đổi?"],
-  options: [
-    ["Combine update and install in one RUN","Gộp update và install trong một RUN"],
-    ["Move update below install","Dời update xuống sau install"],
-    ["Add a new CMD","Thêm CMD mới"],
-    ["Change only the image tag","Chỉ đổi tag ảnh"]
-  ],
-  show: "RUN apt-get update~RUN apt-get install -y curl",
-},
-{
-  kind: "interview",
-  title: ["A cold teammate","Máy đồng nghiệp chưa có cache"],
-  terms: [],
-  answer: [
-    ["I checked a case like this on a reporting job. We had identical files but used different builders. I compared the base digest and the build flags first, then read the plain log and checked the cache size on each builder. My machine had a warm cache from an earlier build. I repeated the test without cache to compare cold times. That took several extra minutes, but it helped us avoid changing a working recipe. We then tested a shared cache for fresh machines.","Em gặp chuyện này khi dựng công cụ báo cáo. Hai máy có cùng tệp nhưng dùng bộ dựng khác nhau. Em so digest nền và cờ dựng trước, rồi đọc log dạng chữ và xem dung lượng cache từng bộ dựng. Máy em có sẵn kết quả từ lượt trước. Em thử lại không dùng cache để so thời gian dựng nguội. Cách này tốn thêm vài phút nhưng giúp nhóm tránh sửa Dockerfile đang chạy tốt. Sau đó em thử chia sẻ cache cho máy mới."]
-  ],
-  hints: [
-    ["Compare the machines first.","So hai máy trước."],
-    ["What can survive a previous build?","Thứ gì còn từ lần dựng trước?"]
-  ],
-  mistakes: [
-    ["You blame the folder name. Equal inputs can reuse results.","Bạn đổ cho tên thư mục vì thấy đường dẫn khác. Thật ra đầu vào giống nhau vẫn dùng lại được."],
-    ["You compare only total time. It hides the slow step.","Bạn chỉ so tổng thời gian vì muốn nhanh. Thật ra khó thấy bước chậm."]
-  ],
-  ask: ["Why does a teammate rebuild every layer when your local build is fast?","Vì sao máy đồng nghiệp dựng lại mọi tầng trong khi máy bạn rất nhanh?"],
-  rubric: [
-    ["Checks base","Kiểm nền"],
-    ["Checks builder","Kiểm bộ dựng"],
-    ["Measures cold time","Đo lượt nguội"],
-    ["Names the cost","Nêu chi phí"]
-  ],
-  follow: ["Does a new base digest matter?","Digest nền đổi có ảnh hưởng không?"],
-  followAnswer: ["Yes. Steps depending on that base must be evaluated again.","Có. Các bước phụ thuộc nền đó phải được xét lại."],
-},
+{ kind:'read', title:['Touched but not changed','Đụng vào mà không đổi'], terms:['cache'],
+  story:['Diệp saved the word list again without changing a letter, so the file has a new date. Here `touch` does the same. She expects that Docker copies and sorts the list once more.',
+    'Diệp lỡ tay bấm lưu lại danh sách từ mà không sửa chữ nào, nên tệp có giờ mới. Ở đây `touch` làm đúng việc đó. Bạn ấy đoán Docker sẽ chép rồi sắp lại danh sách.'],
+  show:'c51a#doc',
+  ask:['Was the list copied and sorted again?','Danh sách có được chép và sắp lại không?'],
+  options:[['No, both steps are taken from the cache','Không, cả hai bước đều lấy từ cache'],
+    ['Yes, both steps ran because the date is new','Có, cả hai bước chạy lại vì giờ đã khác'],
+    ['It was copied again, but not sorted','Có chép lại nhưng không sắp lại'],
+    ['It was sorted again, but not copied','Có sắp lại nhưng không chép lại']],
+  answer:[['Look at the numbers at the start of the lines: #6 is the COPY and says CACHED, #7 is the sort and says CACHED too. For COPY Docker compares the content of the files, and the content is the same.',
+      'Nhìn các số đầu dòng: #6 là bước COPY và ghi CACHED, #7 là bước sắp và cũng ghi CACHED. Với COPY, Docker so nội dung tệp, mà nội dung thì vẫn y như cũ.'],
+    ['The date is left out of the comparison on purpose. Otherwise every fresh `git clone` would throw the cache away, because it gives all files a new date. A step below a COPY only runs again when this COPY, or something above it, has changed.',
+      'Giờ sửa cố ý không được tính vào. Nếu tính thì cứ `git clone` mới là mất sạch cache, vì mọi tệp đều mang giờ mới. Bước nằm dưới COPY chỉ chạy lại khi chính COPY đó, hoặc thứ gì phía trên, đã đổi.'],
+    ['`--progress=plain` shows a build in this form, line by line. Get used to it: at work you will search such logs for the first step without CACHED.',
+      '`--progress=plain` in lượt dựng ra kiểu từng dòng như thế này. Hãy tập đọc cho quen: đi làm, bạn sẽ dò trong những log như vậy để tìm bước đầu tiên không có chữ CACHED.']],
+  hints:[['Lines with the same number belong to the same step.','Các dòng cùng số là của cùng một bước.'],
+    ['Which word would you see instead of CACHED if a step had run?','Nếu bước đó thật sự chạy thì thay cho CACHED sẽ là chữ gì?']],
+  mistakes:[['You read `DONE 0.1s` at the end as a sign of work. This is the step that writes the image.',
+      'Bạn thấy `DONE` ở dòng cuối và nghĩ mọi thứ đã chạy lại vì có ghi thời gian. Thật ra đó là bước ghi ảnh ra, lượt nào cũng có.'],
+    ['You use `touch` to force a new build. It has no effect, `--no-cache` has.',
+      'Bạn dùng `touch` để ép dựng lại vì với `make` thì được. Thật ra Docker không nhìn giờ sửa, muốn ép thì dùng `--no-cache`.']] },
+{ kind:'predict', title:['A stamp nobody uses','Con dấu không ai dùng tới'], terms:['ARG'],
+  story:['Kiên builds the report every day and passes the time as STAMP. No line of the Dockerfile uses it so far. The image was built a minute ago with another STAMP, and no file has changed since.',
+    'Ngày nào Kiên cũng dựng ảnh báo cáo và truyền thời điểm vào STAMP. Tới giờ chưa có dòng nào trong Dockerfile dùng tới nó. Ảnh vừa được dựng một phút trước với một STAMP khác, từ đó tới giờ không tệp nào thay đổi.'],
+  show:'FROM alpine:3.20\nARG STAMP\nCOPY list.txt /list.txt\nRUN sort /list.txt > /sorted.txt\nCOPY footer.txt /footer.txt',
+  ask:['Which is the first step that has to run again?','Bước đầu tiên phải chạy lại là bước nào?'],
+  options:['RUN sort /list.txt > /sorted.txt','COPY list.txt /list.txt','COPY footer.txt /footer.txt',['None, STAMP is not used anywhere','Không bước nào, vì STAMP chưa được dùng']],
+  after:'c51b#doan',
+  answer:[['A RUN step gets every ARG above it as a variable. Docker cannot know whether the command reads it, so a new value counts as a new command. In the output, `#6` is CACHED and `#7`, the sort, has run.',
+      'Bước RUN nào cũng nhận mọi ARG nằm trên nó dưới dạng biến. Docker không thể biết câu lệnh có đọc biến đó không, nên giá trị mới được coi như câu lệnh mới. Trong kết quả, `#6` là CACHED, còn `#7`, tức bước sắp, đã chạy.'],
+    ['COPY only looks at its files and at the variables written in its own line. The first COPY therefore stays cached. The second one runs too, but only because the step above it was done again.',
+      'COPY chỉ nhìn tệp của nó và những biến được viết ngay trong dòng. Vì vậy COPY đầu vẫn lấy từ cache. COPY sau cũng chạy lại, nhưng chỉ vì bước ngay trên nó đã được làm lại.'],
+    ['Build numbers, dates and commit IDs are different in every build. Declare them as low as possible, directly above the line that needs them.',
+      'Số bản dựng, ngày giờ, mã commit thì lượt nào cũng khác. Hãy khai chúng càng thấp càng tốt, ngay trên dòng cần tới.']],
+  hints:[['Which kind of step can read variables without naming them in the Dockerfile?','Loại bước nào có thể đọc biến mà Dockerfile không cần nhắc tên?'],
+    ['ARG itself writes no files, but it changes what comes after it.','Bản thân ARG không ghi tệp nào, nhưng nó tác động tới phần phía sau.']],
+  mistakes:[['You keep the ARG at the top because it looks tidy. All installs below it then run in every build.',
+      'Bạn để ARG ở đầu tệp vì nhìn gọn. Thật ra như vậy mọi bước cài đặt bên dưới đều chạy lại mỗi lượt dựng.'],
+    ['You believe an unused value is harmless. For the cache it counts.',
+      'Bạn yên tâm vì giá trị đó chẳng ai dùng. Thật ra với cache thì nó vẫn được tính.']] },
+{ kind:'order', title:['One letter in app.js','Sửa một chữ trong app.js'], terms:['cache'],
+  story:['A Node service was built an hour ago. Now Vy corrects one letter in `src/app.js` and builds again. The Dockerfile has these steps: COPY of the package files, `RUN npm ci`, COPY of `src`, `RUN npm run build`.',
+    'Một dịch vụ Node vừa được dựng cách đây một tiếng. Giờ Vy sửa một chữ trong `src/app.js` rồi dựng lại. Dockerfile có các bước: COPY các tệp khai gói, `RUN npm ci`, COPY thư mục `src`, `RUN npm run build`.'],
+  ask:['Put what happens during this build in order.','Xếp những gì diễn ra trong lượt dựng này theo thứ tự.'],
+  steps:[['Docker reads the Dockerfile and the files of the context','Docker đọc Dockerfile và các tệp trong context'],
+    ['The package files are the same, their COPY comes from the cache','Tệp khai gói không đổi, bước COPY của chúng lấy từ cache'],
+    ['The command and everything above it are the same, so `npm ci` is skipped','Câu lệnh và mọi thứ phía trên không đổi, nên `npm ci` được bỏ qua'],
+    ['The content of `src` differs, its COPY is done again','Nội dung `src` đã khác, bước COPY của nó làm lại'],
+    ['`npm run build` runs, although its text has not changed','`npm run build` chạy, dù câu lệnh không đổi chữ nào']],
+  answer:[['Docker walks through the steps from top to bottom and asks each time: same instruction, same input, same step above? The first "no" comes at the COPY of `src`. From there on nothing can be taken from the cache.',
+      'Docker đi từ trên xuống và tới bước nào cũng hỏi: chỉ thị có giống không, đầu vào có giống không, bước phía trên có giống không? Câu "không" đầu tiên nằm ở COPY của `src`. Từ đó trở xuống không lấy được gì từ cache nữa.'],
+    ['The last step shows why: its text is the same, but it works on other files now. An old result would be wrong.',
+      'Bước cuối cho thấy lý do: chữ trong lệnh vẫn vậy nhưng nó làm việc trên những tệp đã khác. Lấy kết quả cũ thì sai.'],
+    ['With this picture in your head you can read any slow build: find the first miss, and ask what changed there. Everything below is only a consequence.',
+      'Nhớ được hình ảnh này thì lượt dựng chậm nào bạn cũng đọc ra: tìm chỗ trượt đầu tiên rồi hỏi ở đó có gì đổi. Mọi thứ bên dưới chỉ là hệ quả.']],
+  hints:[['The steps are checked in the order of the Dockerfile.','Các bước được xét theo đúng thứ tự trong Dockerfile.'],
+    ['Where does the letter in app.js come into play for the first time?','Chữ vừa sửa trong app.js bắt đầu có tác động ở bước nào?']],
+  mistakes:[['You believe Docker compares only the text of RUN. It also counts what lies above.',
+      'Bạn nghĩ RUN chỉ được so bằng chữ trong lệnh vì tài liệu hay nói vậy. Thật ra mọi thứ phía trên nó cũng được tính.'],
+    ['You wait for `npm ci` to notice a new version of a package. It is skipped as long as the package files stay the same.',
+      'Bạn chờ `npm ci` tự lấy bản mới của thư viện vì hôm nay có dựng lại. Thật ra tệp khai gói chưa đổi thì bước đó vẫn bị bỏ qua.']] },
+{ kind:'manual', lab:'c51a', title:['Refresh only the stamp','Chỉ làm mới con dấu'], terms:['stage','cache'],
+  story:['The image `dkp-c51a:old` has two stages. `catalog` sorts the titles, `stamp` writes down when the image was made, and both save the time at which they ran. The stamp has to be new for every release. The catalogue is expensive in real life and must not run again.',
+    'Ảnh `dkp-c51a:old` có hai stage. `catalog` sắp tên sách, `stamp` ghi lại lúc ảnh được làm ra, và cả hai đều lưu giờ mình chạy. Mỗi lần phát hành phải có dấu giờ mới. Còn danh mục thì ngoài đời rất tốn thời gian nên không được chạy lại.'],
+  steps:[['Build `dkp-c51a:new` from `book` with the label `dkp.lab=c51a`, without changing any file. Compare the two times with those of `dkp-c51a:old`.','Dựng `dkp-c51a:new` từ `book` với nhãn `dkp.lab=c51a`, không sửa tệp nào. So hai mốc giờ với `dkp-c51a:old`.'],
+    ['Build the same tag again, and let Docker ignore the cache for the stage `stamp` only.','Dựng lại đúng tag đó, và bảo Docker chỉ bỏ cache của riêng stage `stamp`.'],
+    ['Run both images. The time of the catalogue must be the same, the time of the stamp must differ.','Chạy cả hai ảnh. Giờ của catalog phải giống nhau, giờ của stamp phải khác nhau.']],
+  answer:[['The first build changes nothing: `date` is just text for the cache, and the text is the same. `--no-cache-filter=stamp` names one stage that has to run again, all others may use the cache.',
+      'Lượt dựng đầu không đổi được gì: với cache thì `date` chỉ là một dòng chữ, mà chữ thì vẫn vậy. `--no-cache-filter=stamp` chỉ đích danh một stage phải chạy lại, các stage khác vẫn được dùng cache.'],
+    ['`--no-cache` would refresh both and make you wait for the catalogue. Changing a file in `stamp` just to trigger it works as well, but it leaves a senseless change in Git.',
+      'Dùng `--no-cache` thì cả hai chạy lại và bạn phải ngồi chờ danh mục. Sửa bừa một chữ trong stage `stamp` cũng được, nhưng để lại trong Git một thay đổi chẳng có nghĩa gì.'],
+    ['The everyday use is a stage that fetches something from the network, such as security updates. The command does not change, the answer from outside does.',
+      'Ngoài đời, cờ này hay dùng cho stage lấy thứ gì đó từ mạng, chẳng hạn bản vá bảo mật. Câu lệnh thì không đổi, nhưng thứ nhận về từ bên ngoài đã khác.']],
+  hints:[['The option is a longer brother of --no-cache.','Tuỳ chọn cần tìm có tên bắt đầu giống --no-cache.'],
+    ['It wants the name that stands behind AS.','Nó cần cái tên đứng sau chữ AS.']],
+  mistakes:[['You expect `date` to give the current time in every build. A step from the cache is not run.',
+      'Bạn chờ `date` lượt nào cũng ra giờ hiện tại vì nó là lệnh xem giờ. Thật ra bước lấy từ cache thì không hề chạy.'],
+    ['You write the name of a stage that does not exist, for example `stamps`. Docker says nothing and uses the cache.',
+      'Bạn gõ nhầm tên stage mà không hay vì lượt dựng vẫn xong. Thật ra Docker không báo gì, nên phải xem lại giờ trong ảnh.']] },
+{ kind:'manual', lab:'c51b', title:['A new number, the same work','Số mới, việc thì như cũ'], terms:['ARG'],
+  story:['Every release gets a new number REV, and it ends up in a label. Since then each build sorts the whole catalogue again, although not one item has changed. Two seconds of waiting stand for ten minutes in the real project.',
+    'Mỗi lần phát hành có một số REV mới, và số này được ghi vào nhãn của ảnh. Từ khi có nó, lượt dựng nào cũng sắp lại cả danh mục dù không món nào thay đổi. Hai giây chờ ở đây thay cho mười phút trong dự án thật.'],
+  steps:[['Build `dkp-c51b:ok` from `catalog` twice with the label `dkp.lab=c51b`, once with `--build-arg REV=1` and once with `REV=2`. Watch the step with `sleep`.','Dựng `dkp-c51b:ok` từ `catalog` hai lần với nhãn `dkp.lab=c51b`, một lần `--build-arg REV=1`, một lần `REV=2`. Để ý bước có `sleep`.'],
+    ['Move one line in `catalog/Dockerfile`, so that a new REV no longer touches the sort step.','Dời một dòng trong `catalog/Dockerfile` để REV mới không còn đụng tới bước sắp.'],
+    ['Build with REV=2 and then with REV=3. The label `rev` must be 3 in the end, and the last build must not sort.','Dựng với REV=2 rồi REV=3. Cuối cùng nhãn `rev` phải là 3, và lượt cuối không được sắp lại.']],
+  answer:[['`ARG REV` moves from the top to the place directly above `LABEL rev=$REV`. The sort step then has only the base and the list above it, and neither of them changes between two releases.',
+      '`ARG REV` dời từ đầu tệp xuống ngay trên `LABEL rev=$REV`. Khi đó phía trên bước sắp chỉ còn ảnh nền và danh sách, mà giữa hai lần phát hành thì cả hai đều không đổi.'],
+    ['Removing the number would be fast too, but then nobody could tell the releases apart. A fixed number in the LABEL line is the same loss in another form. Moving one line keeps everything.',
+      'Bỏ hẳn số đó đi thì cũng nhanh, nhưng không ai phân biệt được các bản phát hành nữa. Viết cứng một số vào dòng LABEL cũng là mất mát y như vậy. Dời một dòng thì giữ được tất cả.'],
+    ['Go through the Dockerfiles at work and look for ARG lines with VERSION, COMMIT or DATE above an install step. This is one of the cheapest speed-ups there is.',
+      'Hãy lướt các Dockerfile ở chỗ làm, tìm dòng ARG có VERSION, COMMIT hay DATE nằm trên bước cài đặt. Đây là một trong những cách tăng tốc rẻ nhất.']],
+  hints:[['Which line really needs REV?','Dòng nào thật sự cần tới REV?'],
+    ['A step only cares about what stands above it.','Một bước chỉ bị ảnh hưởng bởi những gì nằm trên nó.']],
+  mistakes:[['You move the LABEL line to the top as well, so that they stay together. The sort step then has REV above it again.',
+      'Bạn dời cả LABEL lên trên vì muốn hai dòng đi cùng nhau. Thật ra như vậy REV lại nằm trên bước sắp.'],
+    ['You test with the same REV twice. Then everything is cached even in the old Dockerfile.',
+      'Bạn thử hai lần với cùng một REV rồi kết luận là đã nhanh vì thấy CACHED. Thật ra Dockerfile cũ cũng vậy thôi, phải đổi số mới biết.']] },
+{ kind:'incident', title:['A package list from last month','Danh mục gói từ tháng trước'], terms:['cache'],
+  story:['The image was built a month ago with git. Today Thảo adds `curl` to the second line. The first line comes from the cache, and the install stops with `404 Not Found` for the package file. On a new machine the same Dockerfile works.',
+    'Ảnh này được dựng từ tháng trước, khi đó chỉ có git. Hôm nay Thảo thêm `curl` vào dòng thứ hai. Dòng đầu lấy từ cache, còn bước cài dừng với `404 Not Found` khi tải tệp gói. Mang đúng Dockerfile này sang máy mới thì lại dựng được.'],
+  show:'FROM debian:bookworm-slim\nRUN apt-get update\nRUN apt-get install -y git curl',
+  ask:['Which change makes sure that this does not happen again?','Sửa thế nào để chuyện này không lặp lại?'],
+  options:[['`RUN apt-get update && apt-get install -y git curl`','`RUN apt-get update && apt-get install -y git curl`'],
+    ['A second `RUN apt-get update` below the install','Thêm một `RUN apt-get update` dưới bước cài'],
+    ['A new tag for the finished image, such as `:2`','Đặt tag mới cho ảnh dựng ra, chẳng hạn `:2`'],
+    ['`RUN apt-get install -y git curl --fix-missing`','`RUN apt-get install -y git curl --fix-missing`']],
+  answer:[['The text `apt-get update` has not changed, so Docker takes the list of packages from last month. The server has replaced the old package files since then, and the list points to names that are gone. In one RUN, a new package changes the text, and the list is fetched again.',
+      'Chữ `apt-get update` không đổi, nên Docker lấy lại danh mục gói của tháng trước. Từ đó tới nay kho đã thay các tệp gói cũ, và danh mục trỏ tới những cái tên không còn nữa. Gộp vào một RUN thì thêm gói là chữ đổi, danh mục được tải lại.'],
+    ['An update below the install comes too late for it. The tag is only the name of the result. `--fix-missing` skips what cannot be loaded, so the build may pass without curl.',
+      'Cập nhật nằm dưới thì đã muộn đối với bước cài. Tag chỉ là tên của thành phẩm. Còn `--fix-missing` sẽ bỏ qua thứ không tải được, có khi dựng xong mà không có curl.'],
+    ['`--no-cache` helps once, today. It is good for a quick test, the repair belongs in the Dockerfile. Many teams also add `rm -rf /var/lib/apt/lists/*` to the same RUN to keep the list out of the image.',
+      '`--no-cache` thì cứu được đúng hôm nay. Dùng để thử nhanh thì tốt, còn sửa thì phải sửa trong Dockerfile. Nhiều nhóm còn thêm `rm -rf /var/lib/apt/lists/*` vào cùng RUN đó để danh mục không nằm lại trong ảnh.']],
+  hints:[['Why does a new machine not have this problem?','Vì sao máy mới không gặp lỗi này?'],
+    ['What must happen together, whenever the list of packages changes?','Mỗi khi danh sách gói đổi thì việc gì phải làm cùng?']],
+  mistakes:[['You blame the server of Debian. It works well for everybody who asks with a fresh list.',
+      'Bạn đổ cho kho của Debian vì thấy số 404. Thật ra ai hỏi bằng danh mục mới thì kho vẫn trả đủ.'],
+    ['You clear the whole cache of the machine. The trap is still in the Dockerfile.',
+      'Bạn xoá hết cache của máy vì làm vậy là dựng được. Thật ra cái bẫy vẫn nằm trong Dockerfile, tháng sau lại gặp.']] },
+{ kind:'interview', title:['Fast for me, slow for you','Máy em nhanh, máy anh chậm'], terms:[],
+  ask:['A build takes 10 seconds on your machine and 6 minutes on a colleague\'s machine, with the same commit. How do you explain it, and what do you do?','Cùng một commit, máy bạn dựng 10 giây, máy đồng nghiệp mất 6 phút. Bạn giải thích thế nào và làm gì?'],
+  answer:[['My first thought is that my number is the special one. My machine has the results of earlier builds, a new machine has none. I check it by building once with --no-cache on my side. If I also need about six minutes, the Dockerfile is not broken, we only compared a warm build with a cold one. Then I ask my colleague to build a second time. If that is still slow, I read the plain log and look for the first step without CACHED. For new machines and CI we can share the cache through the registry. That costs storage and upload time, so I measure whether it pays.',
+    'Ý đầu tiên của em là chính con số của em mới đặc biệt. Máy em có sẵn kết quả từ các lượt trước, máy mới thì chưa có gì. Em kiểm bằng cách tự dựng một lượt với --no-cache. Nếu em cũng mất khoảng sáu phút thì Dockerfile không hỏng, chỉ là hai bên đang so lượt ấm với lượt nguội. Rồi em nhờ đồng nghiệp dựng lần thứ hai. Vẫn chậm thì em đọc log dạng chữ, tìm bước đầu tiên không có CACHED. Với máy mới và CI, nhóm có thể chia sẻ cache qua kho ảnh. Cách này tốn chỗ và thời gian tải lên nên em đo rồi mới quyết.']],
+  rubric:[['Separates a cold build from a warm one','Phân biệt lượt nguội với lượt ấm'],
+    ['Checks with --no-cache on the fast machine','Kiểm bằng --no-cache trên máy nhanh'],
+    ['Looks for the first step without CACHED','Tìm bước đầu tiên không có CACHED'],
+    ['Knows that a cache can be shared','Biết cache có thể chia sẻ']],
+  follow:['Your colleague builds twice in a row, and npm ci runs both times. What could be the reason?','Đồng nghiệp dựng hai lần liền mà lần nào npm ci cũng chạy. Có thể vì sao?'],
+  followAnswer:['Something above npm ci changes in every build, for example COPY . . with a log file in it, or an ARG with the date.','Có thứ gì đó phía trên npm ci lượt nào cũng đổi, chẳng hạn COPY . . kéo theo một tệp log, hoặc một ARG chứa ngày giờ.'],
+  hints:[['Which of the two numbers is the normal one for a new machine?','Trong hai con số, số nào mới là bình thường với máy mới?'],
+    ['Give one check that settles the question.','Nêu một phép kiểm đủ để ngã ngũ.']],
+  mistakes:[['You compare the processors of the two machines first. That rarely explains a factor of 36.',
+      'Bạn so CPU hai máy trước tiên vì chậm thì nghĩ ngay tới máy yếu. Thật ra máy yếu hiếm khi chậm hơn tới 36 lần.'],
+    ['You start to rewrite the Dockerfile at once. Measure first.',
+      'Bạn bắt tay sửa Dockerfile ngay vì muốn giúp cho nhanh. Thật ra chưa đo thì chưa biết nó có vấn đề hay không.']] },
 ]

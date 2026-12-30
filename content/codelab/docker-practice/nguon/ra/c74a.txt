@@ -1,0 +1,19 @@
+### doc
+$ docker exec dkp-c74a-app touch /tmp/a
+$ docker exec dkp-c74a-app touch /files/a
+$ docker exec dkp-c74a-app touch /etc/a
+touch: /etc/a: Read-only file system
+$ docker inspect dkp-c74a-app -f '{{.HostConfig.Tmpfs}} {{range .Mounts}}{{.Type}} {{.Destination}}{{end}}'
+map[/tmp:size=8m] volume /files
+### doan
+$ docker restart -t 1 dkp-c74a-pad
+dkp-c74a-pad
+$ docker exec dkp-c74a-pad ls /scratch | wc -l
+0
+$ docker exec dkp-c74a-pad cat /plan
+plan
+### kiem
+$ bash check.sh
+<title>Welcome to nginx!</title>
+touch: /etc/nginx/x: Read-only file system
+ĐẠT

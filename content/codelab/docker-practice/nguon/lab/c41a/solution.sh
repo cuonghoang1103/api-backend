@@ -1,4 +1,11 @@
 #!/usr/bin/env bash
 set -eu
-docker build --progress=plain --label dkp.lab=c41a -t dkp-c41a:ok -f ctx/ops/Pack ctx
-docker run --rm --pull=never --name dkp-c41a-run --label dkp.lab=c41a dkp-c41a:ok
+cat > work/api/Dockerfile <<'DOCKER'
+FROM alpine:3.20
+WORKDIR /app
+COPY api/report.sh ./
+COPY shared/tax.txt ./
+CMD ["sh", "report.sh"]
+DOCKER
+docker build --label dkp.lab=c41a -t dkp-c41a:ok -f work/api/Dockerfile work
+docker run --rm dkp-c41a:ok

@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 set -u
-set -o pipefail
-fail() { echo "CHƯA ĐẠT · $1"; echo "Not yet · $2"; exit 1; }
-for anh in dkp-c43a:ok; do
-  nhan=$(docker image inspect "$anh" --format '{{index .Config.Labels "dkp.lab"}}' 2>/dev/null) || fail "Chưa có ảnh $anh" "Missing image $anh"
-  [ "$nhan" = c43a ] || fail "Sai nhãn $anh" "Wrong label on $anh"
-done
-[ "$(grep -c "^CMD " ctx/Dockerfile)" = "1" ] || fail "Chỉ giữ một CMD" "Keep one CMD"
-cat ctx/Dockerfile | grep -Fq 'exec echo' || fail "Thiếu exec echo" "Use exec echo"
-[ "$(docker run --rm --pull=never --name dkp-c43a-run --label dkp.lab=c43a -e SHIFT=late dkp-c43a:ok)" = "late" ] || fail "Chưa khai triển SHIFT" "Check SHIFT"
+fail() { echo "CHƯA ĐẠT · $1"; echo "Not yet  · $2"; exit 1; }
+co() { [ "$(docker image inspect "$1" --format '{{index .Config.Labels "dkp.lab"}}' 2>/dev/null)" = c43a ] || fail "Chưa có ảnh $1 mang nhãn dkp.lab=c43a" "There is no image $1 with the label dkp.lab=c43a yet"; }
+co dkp-c43a:ok
+[ "$(grep -c '^CMD' desk/Dockerfile)" = 1 ] || fail "Dockerfile vẫn có $(grep -c '^CMD' desk/Dockerfile) dòng CMD, chỉ giữ một" "The Dockerfile has $(grep -c '^CMD' desk/Dockerfile) CMD lines, keep one"
+ngay=$(docker run --rm dkp-c43a:ok)
+toi=$(docker run --rm -e SHIFT=night dkp-c43a:ok)
+[ "$ngay" = "shift: day" ] || fail "Chạy trơn phải in shift: day, đang in: $ngay" "A plain run must print shift: day, it prints: $ngay"
+[ "$toi" = "shift: night" ] || fail "Chạy với -e SHIFT=night phải in shift: night, đang in: $toi" "With -e SHIFT=night it must print shift: night, it prints: $toi"
+echo "default           -> $ngay"
+echo "-e SHIFT=night    -> $toi"
 echo ĐẠT

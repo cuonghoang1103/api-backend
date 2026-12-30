@@ -1,183 +1,137 @@
+// 6.2 Chọn ảnh nền
 export default [
-{
-  kind: "read",
-  title: ["A file that cannot start","Có tệp mà không chạy được"],
-  terms: ["loader","scratch"],
-  answer: [
-    ["The kernel needs the loader recorded in the executable before starting it.","Nhân cần trình nạp ghi trong tệp chạy trước khi khởi động chương trình."],
-    ["The recipe and source are build inputs. Certificates matter later for TLS.","Dockerfile và mã nguồn là đầu vào lúc dựng. Chứng chỉ cần sau đó cho TLS."],
-    ["Read the interpreter path when a file exists but execution says it is missing.","Hãy xem đường dẫn trình nạp khi tệp có mặt mà lệnh chạy báo thiếu."]
-  ],
-  hints: [
-    ["What starts before the program?","Thứ gì chạy trước chương trình?"],
-    ["What does scratch contain by default?","Scratch có sẵn gì?"]
-  ],
-  mistakes: [
-    ["You add source code. The loader is absent.","Bạn thêm mã nguồn vì nghĩ chương trình thiếu tệp. Thật ra thứ thiếu là trình nạp."],
-    ["You switch CPU. The architecture already matches.","Bạn đổi CPU vì thấy lỗi khởi động. Thật ra kiến trúc đã khớp."]
-  ],
-  story: ["A technician moves an Alpine executable into scratch. The file is present and executable. The CPU matches and the program is dynamically linked. The kernel reports a missing path.", "Kỹ thuật viên chuyển chương trình Alpine sang scratch. Tệp có mặt, có quyền chạy và CPU khớp. Chương trình dùng liên kết động. Nhân báo thiếu đường dẫn."],
-  ask: ["Which missing file can explain the error?","Tệp thiếu nào giải thích được lỗi?"],
-  options: [
-    ["The dynamic loader","Trình nạp động"],
-    ["The original Dockerfile","Dockerfile gốc"],
-    ["A certificate bundle","Bộ chứng chỉ"],
-    ["The source code","Mã nguồn"]
-  ],
-  show: "c62a#doc",
-},
-{
-  kind: "predict",
-  title: ["The wrong engine","Engine sai nền"],
-  terms: ["libc"],
-  answer: [
-    ["Alpine uses musl. The supplied engine expects glibc.","Alpine dùng musl. Engine được cấp cần glibc."],
-    ["The CPUs already match. Tags and ports cannot prove binary compatibility.","CPU đã khớp. Tag và cổng không chứng minh được tương thích nhị phân."],
-    ["Generate for the runtime platform and test the first connection before release.","Hãy sinh engine cho nền lúc chạy và thử kết nối đầu tiên trước khi giao."]
-  ],
-  hints: [
-    ["Which library changed?","Thư viện nào đổi?"],
-    ["Does COPY translate a binary?","COPY có chuyển đổi chương trình không?"]
-  ],
-  mistakes: [
-    ["You check OpenSSL alone. libc still differs.","Bạn chỉ kiểm OpenSSL vì thấy tên engine có openssl. Thật ra libc vẫn khác."],
-    ["You trust build success. The engine has not run.","Bạn tin lượt dựng xanh vì thấy chép xong. Thật ra engine chưa chạy."]
-  ],
-  story: ["A database API uses a glibc engine generated on Debian. The final image runs Alpine on the same CPU and includes OpenSSL. Only the Debian engine is present.", "API cơ sở dữ liệu dùng engine glibc sinh trên Debian. Ảnh cuối chạy Alpine cùng CPU và có OpenSSL. Chỉ engine Debian có mặt."],
-  ask: ["Which check should reject the release?","Phép kiểm nào cần chặn bản giao?"],
-  options: [
-    ["Compare libc and engine family","So libc với họ engine"],
-    ["Compare CPU names only","Chỉ so tên CPU"],
-    ["Check the image tag only","Chỉ kiểm tag ảnh"],
-    ["Count exposed ports","Đếm cổng khai báo"]
-  ],
-  show: "FROM node:22-alpine\nCOPY --from=build /app/node_modules /app/node_modules",
-},
-{
-  kind: "order",
-  title: ["Pin a tested base","Ghim nền đã kiểm"],
-  terms: ["digest"],
-  answer: [
-    ["The reference pins the index. Docker can select the appropriate platform entry.","Tham chiếu ghim chỉ mục. Docker có thể chọn mục đúng nền tảng."],
-    ["A moving tag alone can change the OS release. A single platform digest may exclude the other CPU.","Chỉ dùng tag di động có thể đổi bản hệ điều hành. Digest một nền tảng có thể loại CPU kia."],
-    ["Review updates on a schedule so pins do not freeze old fixes.","Hãy duyệt cập nhật định kỳ để bản ghim nhận được bản vá mới."]
-  ],
-  hints: [
-    ["Which file contains the reference?","Tệp nào chứa tham chiếu?"],
-    ["Which command prints both sizes?","Lệnh nào in hai kích thước?"]
-  ],
-  mistakes: [
-    ["You pin a single variant. Other CPUs may fail.","Bạn ghim một bản riêng vì thấy digest cố định. Thật ra CPU khác có thể hỏng."],
-    ["You freeze updates. Fixes stop arriving.","Bạn ngừng cập nhật vì muốn ổn định. Thật ra bản vá không tự tới."]
-  ],
-  story: ["A maintainer wants a repeatable base for two CPU families. The approved digest is an index digest stored in `base.ref`, including the image name.", "Người bảo trì cần nền tái lập cho hai họ CPU. Digest đã duyệt là digest của chỉ mục, lưu trong `base.ref` kèm tên ảnh."],
-  ask: ["Read the approved reference, write the FROM line, build, then check both size columns.","Đọc tham chiếu đã duyệt, ghi dòng FROM, dựng rồi xem hai cột dung lượng."],
-  steps: ["cat base.ref","printf \"FROM %s\\n\" \"$(cat base.ref)\" > Dockerfile","docker build -t base:test .","docker images base:test"],
-},
-{
-  kind: "manual",
-  title: ["Supply the loader","Đưa trình nạp vào ảnh"],
-  terms: ["loader"],
-  answer: [
-    ["The kernel looks up the loader by its original path. The wildcard selects the native variant.","Nhân tìm trình nạp theo đường dẫn gốc. Mẫu chọn bản phù hợp CPU."],
-    ["Renaming the loader breaks lookup. Copying the full base defeats the minimal image.","Đổi tên khiến nhân không tìm được. Chép cả nền làm mất mục tiêu tối giản."],
-    ["Check other shared libraries for larger programs.","Với chương trình lớn hơn, hãy kiểm thêm thư viện dùng chung."]
-  ],
-  hints: [
-    ["Where does the interpreter live?","Trình nạp nằm ở đâu?"],
-    ["What suffix changes with CPU?","Phần đuôi nào đổi theo CPU?"]
-  ],
-  mistakes: [
-    ["You copy only the executable. Its loader is missing.","Bạn chỉ chép tệp chạy vì thấy đã đủ quyền. Thật ra thiếu trình nạp."],
-    ["You hardcode amd64. ARM uses another name.","Bạn ghi cứng amd64 vì thấy máy mình chạy. Thật ra ARM dùng tên khác."]
-  ],
-  story: ["A minimal image contains only the dynamic BusyBox executable from Alpine. The release needs to run on either amd64 or arm64 without hardcoding a loader filename.", "Ảnh tối giản chỉ chứa BusyBox liên kết động từ Alpine. Bản giao cần chạy được trên amd64 hoặc arm64 mà không ghi cứng tên trình nạp."],
-  lab: "c62a",
-  hide: true,
-  steps: [
-    ["Find the loader in the `tools` stage under `/lib/ld-musl-*`.","Tìm trình nạp trong stage `tools` ở `/lib/ld-musl-*`."],
-    ["Copy it into `/lib/` in the final stage, preserving its name.","Chép vào `/lib/` trong stage cuối và giữ tên."],
-    ["Build `dkp-c62a:ok` with label `dkp.lab=c62a` from `ctx`.","Dựng `dkp-c62a:ok` từ `ctx` với nhãn `dkp.lab=c62a`."],
-    ["Run the default command and compare the result.","Chạy lệnh mặc định rồi đối chiếu kết quả."]
-  ],
-},
-{
-  kind: "manual",
-  title: ["A release guard","Chốt trước khi phát hành"],
-  terms: ["loader"],
-  answer: [
-    ["The script checks the loader and the marker together. The file only models an engine.","Script kiểm trình nạp cùng dấu nhận diện. Tệp chỉ mô phỏng engine."],
-    ["Checking one file allows mismatches. A marker alone cannot prove a real database connection.","Chỉ kiểm một tệp có thể bỏ sót lệch nền. Dấu nhận diện chưa chứng minh kết nối thật."],
-    ["For Prisma check the real filenames, OpenSSL version and CPU too.","Với Prisma hãy kiểm thêm tên engine thật, phiên bản OpenSSL và CPU."]
-  ],
-  hints: [
-    ["Which path identifies musl?","Đường dẫn nào nhận diện musl?"],
-    ["What should happen if both markers exist?","Nếu có cả hai dấu thì sao?"]
-  ],
-  mistakes: [
-    ["You accept both markers. This policy allows one.","Bạn nhận cả hai dấu vì muốn linh hoạt. Thật ra quy định chỉ cho một."],
-    ["You check the base name. The files can disagree.","Bạn chỉ kiểm tên nền vì thấy Alpine. Thật ra tệp engine vẫn có thể lệch."]
-  ],
-  story: ["A team models a Prisma engine with an empty file. Its Alpine image must contain only a musl marker and a startup check must reject a Debian marker.", "Nhóm mô phỏng engine Prisma bằng tệp rỗng. Ảnh Alpine chỉ được có dấu musl và phép kiểm lúc chạy phải từ chối dấu Debian."],
-  lab: "c62b",
-  hide: true,
-  steps: [
-    ["Read `ctx/check-engine` and the recipe. Replace the Debian marker with `/engine/musl`.","Đọc `ctx/check-engine` và Dockerfile. Thay dấu Debian bằng `/engine/musl`."],
-    ["Require a musl loader and the musl marker, and reject `/engine/debian`.","Yêu cầu có trình nạp musl và dấu musl, đồng thời từ chối `/engine/debian`."],
-    ["Build `dkp-c62b:ok` with label `dkp.lab=c62b` from `ctx`.","Dựng `dkp-c62b:ok` từ `ctx` với nhãn `dkp.lab=c62b`."],
-    ["Run the default command and compare the result.","Chạy lệnh mặc định rồi đối chiếu kết quả."]
-  ],
-},
-{
-  kind: "incident",
-  title: ["A slow Python install","Cài Python chậm"],
-  terms: ["wheel","libc"],
-  answer: [
-    ["Manylinux targets glibc. A matching Python slim image can use the wheel.","Manylinux nhắm tới glibc. Ảnh Python slim phù hợp dùng được wheel."],
-    ["Alpine still uses musl after a tag change. Scratch lacks Python itself.","Alpine vẫn dùng musl sau khi đổi tag. Scratch thiếu cả Python."],
-    ["Check for a musllinux wheel before ruling out Alpine for another package.","Hãy kiểm có wheel musllinux trước khi loại Alpine cho gói khác."]
-  ],
-  hints: [
-    ["Which libc is required?","Cần libc nào?"],
-    ["Which base includes Python?","Nền nào có Python?"]
-  ],
-  mistakes: [
-    ["You assume every wheel fits. Tags encode compatibility.","Bạn tin mọi wheel đều dùng được vì thấy đúng CPU. Thật ra tag còn ghi khả năng tương thích."],
-    ["You add a compiler. That still builds from source.","Bạn thêm trình biên dịch vì muốn cài nhanh. Thật ra vẫn phải dựng từ mã nguồn."]
-  ],
-  story: ["A scientific package has only a manylinux wheel for the required version and CPU. The Alpine build compiles from source and times out.", "Gói tính toán chỉ có wheel manylinux cho đúng phiên bản và CPU cần dùng. Lượt dựng Alpine phải biên dịch từ mã nguồn rồi quá giờ."],
-  ask: ["Which base has a libc that lets pip use that wheel?","Nền nào có libc cho phép pip dùng wheel đó?"],
-  options: [
-    ["A compatible Debian slim image","Ảnh Debian slim tương thích"],
-    ["A smaller Alpine release","Bản Alpine nhỏ hơn"],
-    ["An empty scratch image","Ảnh scratch trống"],
-    ["The same Alpine image with a new tag","Cùng ảnh Alpine với tag mới"]
-  ],
-  show: "FROM python:3.12-alpine",
-},
-{
-  kind: "interview",
-  title: ["A smaller base","Chọn nền nhẹ hơn"],
-  terms: [],
-  answer: [
-    ["I tested an image processing service on Alpine and Debian slim. The native module already had a glibc build, so I chose slim and ran an actual conversion on the target CPU. I compared download size and disk use separately and reviewed the scan findings by package. The extra download was worth avoiding a source build. I would consider distroless once the service is stable, but I would keep a debug variant because the release would have no shell for a quick inspection.","Em từng thử dịch vụ xử lý ảnh trên Alpine và Debian slim. Mô-đun native đã có bản glibc nên em chọn slim rồi chạy thử chuyển đổi ảnh trên CPU đích. Em so riêng dung lượng tải và dung lượng đĩa, sau đó xem từng gói có cảnh báo. Điểm trừ là tải thêm dữ liệu nhưng tránh được việc biên dịch từ nguồn. Khi dịch vụ ổn định em cân nhắc distroless và giữ bản gỡ lỗi vì ảnh giao sẽ không có shell để kiểm nhanh."]
-  ],
-  hints: [
-    ["What does the binary require?","Chương trình cần gì?"],
-    ["Which metric describes a download?","Chỉ số nào nói về lượt tải?"]
-  ],
-  mistakes: [
-    ["You choose by size alone. The module may fail.","Bạn chỉ chọn theo dung lượng vì muốn tải nhanh. Thật ra mô-đun có thể hỏng."],
-    ["You count all findings equally. Exposure varies.","Bạn đếm mọi cảnh báo như nhau vì muốn so nhanh. Thật ra mức ảnh hưởng khác nhau."]
-  ],
-  ask: ["How do you choose a base for a service with native modules?","Bạn chọn ảnh nền cho dịch vụ có mô-đun native thế nào?"],
-  rubric: [
-    ["Checks compatibility","Kiểm tương thích"],
-    ["Measures both sizes","Đo hai kích thước"],
-    ["Runs a real task","Chạy thử việc thật"],
-    ["Names a trade-off","Nêu điểm trừ"]
-  ],
-  follow: ["What else might differ on Alpine?","Trên Alpine còn gì có thể khác?"],
-  followAnswer: ["DNS resolution and allocation under load can differ. Test the actual workload.","Phân giải DNS và cấp phát bộ nhớ khi tải cao có thể khác. Hãy thử tải thực tế."],
-},
+{ kind:'read', title:['The file is there, and yet it is not','Tệp có đó mà lại bảo không có'], terms:['loader','scratch'],
+  story:['Sang wants the smallest image he can get and puts BusyBox into `scratch`. The copy works, the file is in the image, and it may be executed. All the same the start fails.',
+    'Sang muốn có ảnh nhỏ nhất có thể nên đặt BusyBox vào `scratch`. Chép vào xong xuôi, tệp nằm trong ảnh, quyền chạy cũng có. Vậy mà khởi động lại hỏng.'],
+  show:'c62a#doc',
+  ask:['What is really missing?','Thật ra đang thiếu thứ gì?'],
+  options:[['The loader `/lib/ld-musl-x86_64.so.1`','Trình nạp `/lib/ld-musl-x86_64.so.1`'],
+    ['The program `/busybox` itself','Chính chương trình `/busybox`'],
+    ['A shell to start the command','Một shell để chạy câu lệnh'],
+    ['The right to execute the file','Quyền chạy của tệp']],
+  answer:[['The kernel opens `/busybox` and reads in it: "start me with /lib/ld-musl-x86_64.so.1". This second file does not exist in the empty image, and the message sounds as if the program were missing. `ldd` in the last command shows the same path.',
+      'Nhân mở `/busybox` ra và đọc thấy bên trong: "hãy chạy tôi bằng /lib/ld-musl-x86_64.so.1". Tệp thứ hai này không có trong ảnh trống, và câu báo lỗi nghe như thể thiếu chính chương trình. Lệnh `ldd` ở cuối cũng chỉ ra đúng đường dẫn đó.'],
+    ['CMD is written as a list, so no shell is needed. A missing right would give "permission denied". And if `/busybox` were absent, COPY would already have stopped the build.',
+      'CMD viết dạng danh sách nên không cần shell. Thiếu quyền thì câu lỗi phải là "permission denied". Còn nếu không có `/busybox` thì ngay bước COPY đã dừng rồi.'],
+    ['You will meet this message again when a program built on Debian is copied into an Alpine image. Remember: "no such file" can mean the loader, and `ldd` tells you which one.',
+      'Bạn sẽ gặp lại câu này khi chép một chương trình dựng trên Debian vào ảnh Alpine. Hãy nhớ: "no such file" có thể là nói về trình nạp, và `ldd` cho biết đó là tệp nào.']],
+  hints:[['COPY went well. So which file can the message mean?','COPY đã chạy êm. Vậy câu lỗi đang nói tới tệp nào?'],
+    ['Compare the output of ldd with the lines of the Dockerfile.','So kết quả của ldd với các dòng trong Dockerfile.']],
+  mistakes:[['You copy `/bin/sh` into the image. It needs the same loader and fails in the same way.',
+      'Bạn chép thêm `/bin/sh` vào ảnh vì nghĩ phải có shell mới chạy được. Thật ra nó cũng cần đúng trình nạp đó và hỏng y như vậy.'],
+    ['You run `chmod +x` again and again. The rights were never the problem.',
+      'Bạn thử `chmod +x` mấy lần vì chạy không được thì nghĩ ngay tới quyền. Thật ra quyền của tệp vẫn ổn từ đầu.']] },
+{ kind:'predict', title:['Copied from Debian to Alpine','Chép từ Debian sang Alpine'], terms:['amd64'],
+  story:['Prisma talks to the database through a compiled file, the engine. `prisma generate` runs in a Debian stage and chooses the engine for the system it finds there. My copies the result into a small Alpine image. Both images are for amd64, and OpenSSL 3 is installed in both.',
+    'Prisma nói chuyện với cơ sở dữ liệu qua một tệp đã biên dịch, gọi là engine. `prisma generate` chạy trong một stage Debian và chọn engine hợp với hệ điều hành ở đó. My chép kết quả sang một ảnh Alpine cho nhẹ. Cả hai ảnh đều là amd64, cả hai đều có OpenSSL 3.'],
+  show:'FROM node:22-slim AS build\nWORKDIR /app\nCOPY . .\nRUN npm ci && npx prisma generate\n\nFROM node:22-alpine\nWORKDIR /app\nCOPY --from=build /app ./\nCMD ["node", "index.js"]',
+  ask:['What happens when the service asks the database for the first time?','Chuyện gì xảy ra khi dịch vụ hỏi cơ sở dữ liệu lần đầu?'],
+  options:[['It stops, there is no engine for Alpine','Nó dừng vì không có engine cho Alpine'],
+    ['It works, because both are amd64','Nó chạy tốt vì cả hai đều là amd64'],
+    ['It works, because both have OpenSSL 3','Nó chạy tốt vì cả hai đều có OpenSSL 3'],
+    ['It cannot happen, the build stops before','Không tới lúc đó, lượt dựng đã dừng trước rồi']],
+  answer:[['The engine was made for Debian and expects glibc. Alpine has musl. Prisma looks for a file with `linux-musl` in its name, does not find it and gives up, together with the list of places it has searched.',
+      'Engine này làm cho Debian và cần glibc, còn Alpine dùng musl. Prisma đi tìm tệp có chữ `linux-musl` trong tên, không thấy thì bỏ cuộc và in ra danh sách những chỗ đã tìm.'],
+    ['The processor and OpenSSL do fit, and both are necessary. But they are only two of three conditions. The build ends well, because COPY moves files and does not ask whether they will run.',
+      'CPU và OpenSSL thì đúng là khớp, và thiếu cái nào cũng không được. Nhưng đó mới là hai trong ba điều kiện. Lượt dựng vẫn xong, vì COPY chỉ chuyển tệp chứ không hỏi tệp đó có chạy được không.'],
+    ['Use the same family in both stages, or list the target under `binaryTargets` in the schema. And let CI ask the finished image for one row from a test database. This mistake is invisible until then.',
+      'Hãy dùng cùng một họ ảnh cho cả hai stage, hoặc ghi thêm nền đích vào `binaryTargets` trong lược đồ. Và cho CI chạy ảnh vừa dựng, đọc thử một dòng từ cơ sở dữ liệu thử nghiệm. Trước lúc đó thì lỗi này hoàn toàn vô hình.']],
+  hints:[['Three things must fit: processor, OpenSSL and one more.','Có ba thứ phải khớp: CPU, OpenSSL và một thứ nữa.'],
+    ['Which C library does each of the two images use?','Mỗi ảnh dùng thư viện C nào?']],
+  mistakes:[['You trust the green build. Nobody has started the program yet.',
+      'Bạn yên tâm vì lượt dựng đã xanh. Thật ra chưa ai chạy thử chương trình lần nào.'],
+    ['You install glibc by hand on Alpine. That is more trouble than taking the slim image.',
+      'Bạn cài thêm glibc vào Alpine vì muốn giữ ảnh nhỏ. Thật ra cách đó phiền hơn nhiều so với việc dùng ảnh slim.']] },
+{ kind:'order', title:['A base that stays the same','Ảnh nền không tự đổi'], terms:['digest'],
+  story:['A tag can point to a new image tomorrow. For the next release Phúc wants to fix the base by its digest. He will read the digest first and then write it into the first line of the Dockerfile, so that the build uses exactly this image.',
+    'Một tag ngày mai có thể trỏ sang ảnh khác. Cho bản phát hành tới, Phúc muốn cố định ảnh nền bằng digest. Bạn ấy đọc digest trước, ghi nó vào dòng đầu của Dockerfile, rồi dựng với đúng ảnh đó.'],
+  ask:['Put his steps in order.','Xếp các bước của bạn ấy theo thứ tự.'],
+  steps:['docker buildx imagetools inspect node:22-alpine',['Copy the value of the first line `Digest:`','Chép giá trị ở dòng `Digest:` đầu tiên'],['Write `FROM node:22-alpine@sha256:…` into the Dockerfile','Ghi `FROM node:22-alpine@sha256:…` vào Dockerfile'],'docker build -t app:test .',['Start `app:test` and try one real request','Chạy `app:test` và gọi thử một yêu cầu thật'],['Commit the changed Dockerfile','Commit Dockerfile đã sửa']],
+  answer:[['The first `Digest:` belongs to the list of all platforms. With it, a laptop with ARM and a server with amd64 both find their own image. The digests further down stand for one processor each.',
+      'Dòng `Digest:` đầu tiên là của danh sách gồm mọi nền tảng. Dùng nó thì laptop ARM và máy chủ amd64 đều tìm được ảnh của mình. Các digest phía dưới thì mỗi cái chỉ dành cho một loại CPU.'],
+    ['Docker follows the digest, the tag in front is only a note for people. It is worth keeping, otherwise nobody knows what the long number once was.',
+      'Docker chỉ theo digest, còn tag đứng trước là để cho người đọc. Vẫn nên giữ nó, không thì chẳng ai biết dãy số dài kia vốn là ảnh gì.'],
+    ['A fixed base gets no security patches by itself. Let a bot such as Renovate propose the new digest every week. Then each update is a pull request that runs through the tests.',
+      'Nền đã cố định thì không tự nhận bản vá bảo mật. Hãy để một con bot như Renovate mỗi tuần đề xuất digest mới. Khi đó mỗi lần cập nhật là một pull request có chạy qua bộ thử.']],
+  hints:[['You cannot write down a value that you have not read.','Chưa đọc được thì chưa có gì để ghi.'],
+    ['Commit only what you have tried.','Thử rồi mới commit.']],
+  mistakes:[['You take the digest of the amd64 entry. On a machine with ARM the build then has to imitate another processor.',
+      'Bạn lấy digest của mục amd64 vì máy chủ là loại đó. Thật ra trên máy ARM, lượt dựng sẽ phải giả lập CPU khác.'],
+    ['You fix the base and forget it. In a year it has a long list of known holes.',
+      'Bạn ghim xong rồi quên luôn vì thấy mọi thứ ổn định. Thật ra một năm sau nó đã có cả danh sách lỗ hổng.']] },
+{ kind:'manual', lab:'c62a', title:['An image with two files','Ảnh chỉ có hai tệp'], terms:['scratch','loader'],
+  story:['The image `dkp-c62a:old` should greet from an empty base, but the program does not start. Find out what it needs, and add only this. In the end the image has exactly two files.',
+    'Ảnh `dkp-c62a:old` đáng lẽ in lời chào từ một ảnh nền trống, nhưng chương trình không khởi động được. Hãy tìm xem nó cần gì và chỉ thêm đúng thứ đó. Cuối cùng trong ảnh có đúng hai tệp.'],
+  steps:[['Run `dkp-c62a:old` and read the message.','Chạy `dkp-c62a:old` và đọc câu báo lỗi.'],
+    ['Ask the program in `alpine:3.20` with `ldd /bin/busybox`. Name the container `dkp-c62a-ldd` and start it with `--rm`.','Dùng `ldd /bin/busybox` trong `alpine:3.20` để hỏi. Đặt tên container là `dkp-c62a-ldd` và chạy với `--rm`.'],
+    ['Copy the missing file in `mini/Dockerfile`. The last stage remains `FROM scratch`.','Chép tệp còn thiếu trong `mini/Dockerfile`. Stage cuối vẫn là `FROM scratch`.'],
+    ['Build `dkp-c62a:ok` from `mini` with the label `dkp.lab=c62a` and run it.','Dựng `dkp-c62a:ok` từ `mini` với nhãn `dkp.lab=c62a` rồi chạy.']],
+  answer:[['`COPY --from=tools /lib/ld-musl-*.so.1 /lib/` brings the loader to the place that the program names. In Alpine this file is the C library at the same time, so one file is enough. The star makes the line work on ARM too, where the name ends differently.',
+      '`COPY --from=tools /lib/ld-musl-*.so.1 /lib/` đưa trình nạp tới đúng chỗ chương trình gọi. Ở Alpine, tệp này đồng thời là thư viện C nên một tệp là đủ. Dấu sao giúp dòng này chạy được cả trên ARM, nơi tên tệp có đuôi khác.'],
+    ['Copying the whole of `/lib` would work and drags along files that nobody has asked for. A loader in `/` does not help: the program looks only at the path written in it.',
+      'Chép cả `/lib` thì cũng chạy, nhưng kéo theo một đống tệp không ai cần. Để trình nạp ở `/` thì vô ích: chương trình chỉ tìm đúng đường dẫn ghi trong nó.'],
+    ['Real services on `scratch` usually need two more things: certificates for HTTPS and the time zone data. If you find yourself copying a third and a fourth file, take a distroless image instead.',
+      'Dịch vụ thật chạy trên `scratch` thường còn cần hai thứ: chứng chỉ cho HTTPS và dữ liệu múi giờ. Khi thấy mình phải chép tới tệp thứ ba, thứ tư, hãy chuyển sang ảnh distroless.']],
+  hints:[['Look at the path in the first line of ldd.','Nhìn đường dẫn ở dòng đầu của ldd.'],
+    ['It has to lie in the same folder in the new image.','Trong ảnh mới, nó phải nằm đúng thư mục như vậy.']],
+  mistakes:[['You change `FROM scratch` to `FROM alpine:3.20`. It runs, and it is no longer the task.',
+      'Bạn đổi `FROM scratch` thành `FROM alpine:3.20` vì như vậy chạy được ngay. Thật ra khi đó ảnh không còn là ảnh trống mà đề yêu cầu.'],
+    ['You write the name with x86_64 into the Dockerfile. On an ARM laptop COPY finds nothing.',
+      'Bạn ghi hẳn tên có x86_64 vào Dockerfile vì chép từ kết quả ldd. Thật ra trên laptop ARM, COPY sẽ không tìm thấy tệp đó.']] },
+{ kind:'manual', lab:'c62b', title:['Stop the wrong engine','Chặn engine sai'], terms:['libc'],
+  story:['An engine for Debian has landed in an Alpine image, and nobody noticed before the first request. The files in this lab are empty, only their names are real. Write a check that runs during the build and stops it, whenever engine and image do not fit together.',
+    'Một engine của Debian đã lọt vào ảnh Alpine, và mãi tới yêu cầu đầu tiên mới có người phát hiện. Các tệp trong bài này đều rỗng, chỉ có tên là giống thật. Hãy viết một phép kiểm chạy ngay lúc dựng và dừng lượt dựng mỗi khi engine không hợp với ảnh.'],
+  steps:[['Complete `api/check-engine.sh`. In an image with musl every file `/engine/libquery_engine-*` must be one for `linux-musl`. A wrong engine or none at all gives exit 1.','Viết tiếp `api/check-engine.sh`. Trong ảnh dùng musl, mọi tệp `/engine/libquery_engine-*` phải là loại `linux-musl`. Có engine sai hoặc không có engine nào thì thoát với mã 1.'],
+    ['Call the script with RUN in the last stage of `api/Dockerfile`, and see how the build stops.','Gọi script bằng RUN ở stage cuối của `api/Dockerfile` và xem lượt dựng dừng lại.'],
+    ['Then let the first stage create the right file, `libquery_engine-linux-musl-openssl-3.0.x.so.node`.','Sau đó cho stage đầu tạo đúng tệp cần, `libquery_engine-linux-musl-openssl-3.0.x.so.node`.'],
+    ['Build `dkp-c62b:ok` from `api` with the label `dkp.lab=c62b`.','Dựng `dkp-c62b:ok` từ `api` với nhãn `dkp.lab=c62b`.']],
+  answer:[['An image with musl has a file `/lib/ld-musl-*`, this is a simple sign to recognise it by. Then the script goes through the engines and compares the names. RUN with an exit code other than 0 stops the build, so no faulty image gets a tag.',
+      'Ảnh dùng musl thì có tệp `/lib/ld-musl-*`, đó là dấu hiệu nhận biết đơn giản. Sau đó script duyệt từng engine và so tên. RUN trả mã khác 0 thì lượt dựng dừng, nên không ảnh lỗi nào có được tag.'],
+    ['The case without any engine is forgotten easily. In `sh` a pattern without a match stays as it is, with the star in it, and it does not contain `linux-musl`. So a loop with `case` catches this as well.',
+      'Trường hợp không có engine nào rất hay bị quên. Trong `sh`, mẫu không khớp tệp nào thì giữ nguyên cả dấu sao, và nó không chứa `linux-musl`. Nhờ vậy vòng lặp với `case` bắt được luôn trường hợp này.'],
+    ['Names are only the first barrier. In a real project add a second one: start the finished image and read one row. A check in the build costs a second, an outage in the evening costs more.',
+      'So tên chỉ là chốt đầu tiên. Dự án thật nên có chốt thứ hai: chạy ảnh vừa dựng và đọc thử một dòng dữ liệu. Phép kiểm lúc dựng tốn một giây, còn sự cố buổi tối thì tốn hơn nhiều.']],
+  hints:[['First decide what kind of image you are in, then look at the names.','Xác định mình đang ở loại ảnh nào trước, rồi mới xét tên tệp.'],
+    ['Try the script in the build with the old file before you repair it.','Thử script với tệp cũ trong lượt dựng rồi mới sửa engine.']],
+  mistakes:[['You run the check in the first stage. That one has another base in real life, and so the answer is worthless.',
+      'Bạn chạy phép kiểm ở stage đầu vì engine được tạo ở đó. Thật ra ngoài đời stage đó dùng ảnh nền khác, kết quả không nói lên gì.'],
+    ['You only print a warning. Nobody reads warnings in a log of 400 lines.',
+      'Bạn chỉ in cảnh báo rồi cho qua vì ngại làm hỏng lượt dựng. Thật ra chẳng ai đọc cảnh báo trong một log 400 dòng.']] },
+{ kind:'incident', title:['Twelve minutes for one package','Mười hai phút cho một gói'], terms:[],
+  story:['To save space Linh has changed the base from `python:3.12-slim` to `python:3.12-alpine`. Since then `pip install` compiles the package `routemath` for 12 minutes. Before, it took 9 seconds. The page of the package lists the files below for Python 3.12.',
+    'Muốn ảnh nhẹ hơn, Linh đổi ảnh nền từ `python:3.12-slim` sang `python:3.12-alpine`. Từ đó `pip install` phải biên dịch gói `routemath` suốt 12 phút. Trước đây chỉ mất 9 giây. Trang của gói liệt kê các tệp dưới đây cho Python 3.12.'],
+  show:'routemath-2.1-cp312-cp312-manylinux_2_17_x86_64.whl\nroutemath-2.1-cp312-cp312-macosx_11_0_arm64.whl\nroutemath-2.1.tar.gz',
+  ask:['What is the simplest good solution?','Cách nào vừa đơn giản vừa đúng?'],
+  options:[['Go back to `python:3.12-slim`','Quay lại `python:3.12-slim`'],
+    ['Rename the manylinux file for Alpine','Đổi tên tệp manylinux cho hợp với Alpine'],
+    ['Use a newer tag of the Alpine image','Dùng tag mới hơn của ảnh Alpine'],
+    ['Give the build machine more processors','Cấp thêm CPU cho máy dựng']],
+  answer:[['A wheel is a package that is already compiled. `manylinux` is for systems with glibc, such as Debian. For Alpine there would have to be a `musllinux` file, and the list has none. So pip takes the source, the `.tar.gz`, and compiles it.',
+      'Wheel là gói đã biên dịch sẵn. `manylinux` dành cho hệ dùng glibc như Debian. Alpine thì cần tệp `musllinux`, mà danh sách không có. Vì vậy pip lấy mã nguồn, tức tệp `.tar.gz`, rồi tự biên dịch.'],
+    ['A new name does not change the content of the file. Every tag of Alpine uses musl. More processors make the wrong way a little faster.',
+      'Đổi tên không làm nội dung tệp khác đi. Tag nào của Alpine cũng dùng musl. Thêm CPU thì chỉ là đi sai đường nhanh hơn một chút.'],
+    ['Many popular packages do have musllinux files today, so look at the list before you decide. Compare the finished images too: with the compiler left inside, the "small" one is often the larger.',
+      'Ngày nay nhiều gói phổ biến đã có tệp musllinux, nên hãy xem danh sách rồi hẵng quyết. Cũng nên so hai ảnh làm xong: nếu trình biên dịch còn nằm lại, ảnh "nhỏ" nhiều khi lại là ảnh to hơn.']],
+  hints:[['Which of the three files fits Alpine?','Trong ba tệp, tệp nào hợp với Alpine?'],
+    ['The word many in manylinux means many systems with one kind of C library.','Chữ many trong manylinux là nhiều hệ điều hành cùng một loại thư viện C.']],
+  mistakes:[['You install gcc and are happy that it works. The 12 minutes come back with every new version.',
+      'Bạn cài thêm gcc rồi thôi vì như vậy đã dựng được. Thật ra cứ mỗi lần đổi phiên bản là lại chờ 12 phút.'],
+    ['You conclude that Alpine is always bad for Python. For packages without compiled parts it works well.',
+      'Bạn kết luận Alpine luôn dở với Python vì vừa gặp chuyện này. Thật ra gói không có phần biên dịch thì vẫn chạy tốt.']] },
+{ kind:'interview', title:['Which base would you take?','Bạn chọn ảnh nền nào?'], terms:[],
+  ask:['Your team starts a new Node service that resizes pictures. How do you choose the base image?','Nhóm bạn bắt đầu một dịch vụ Node mới để đổi cỡ ảnh. Bạn chọn ảnh nền thế nào?'],
+  answer:[['I look first at the packages with compiled parts, here the picture library. If it offers ready files for glibc and musl, both Debian slim and Alpine are possible. I build both and resize one real photo in each, on the processor of our server. In my last project slim was 40 MB larger, but it ran at once, and all our other services used it too, so the servers shared the base layer. That is why we took slim. I write the version into the tag, not latest, and let a bot propose updates. Distroless would be a later step, because without a shell it is harder to look for errors.',
+    'Em xem các gói có phần biên dịch trước, ở đây là thư viện xử lý ảnh. Nếu nó có sẵn tệp cho cả glibc lẫn musl thì Debian slim hay Alpine đều được. Em dựng cả hai và đổi cỡ thử một tấm ảnh thật, trên đúng loại CPU của máy chủ. Ở dự án trước, slim nặng hơn 40 MB nhưng chạy được ngay, các dịch vụ khác cũng dùng nó nên máy chủ dùng chung tầng nền. Vì vậy nhóm em chọn slim. Em ghi rõ phiên bản trong tag chứ không dùng latest, và để bot đề xuất cập nhật. Distroless thì để sau, vì không có shell thì khó tìm lỗi hơn.']],
+  rubric:[['Checks compiled packages first','Xem các gói có phần biên dịch trước'],
+    ['Tries real work on the target processor','Thử việc thật trên đúng loại CPU'],
+    ['Weighs size against effort','Cân dung lượng với công sức'],
+    ['Has a plan for updates','Có kế hoạch cập nhật']],
+  follow:['Is the smallest image always the safest?','Ảnh nhỏ nhất có phải luôn an toàn nhất không?'],
+  followAnswer:['Fewer packages mean fewer known holes, but an old small image is worse than a fresh larger one. Regular updates matter more.','Ít gói thì ít lỗ hổng đã biết hơn, nhưng ảnh nhỏ mà cũ thì tệ hơn ảnh to hơn mà mới. Cập nhật đều đặn quan trọng hơn.'],
+  hints:[['Which part of this service depends on the system?','Phần nào của dịch vụ này phụ thuộc hệ điều hành?'],
+    ['Say what you would measure before you decide.','Nói rõ bạn sẽ đo gì trước khi chọn.']],
+  mistakes:[['You answer "Alpine, because it is small" and stop. The question asks how you choose.',
+      'Bạn trả lời ngay là Alpine vì nó nhỏ. Thật ra người hỏi muốn nghe cách bạn cân nhắc.'],
+    ['You compare only the numbers of the two base images. The packages of the service come on top.',
+      'Bạn chỉ so dung lượng hai ảnh nền vì tra được ngay. Thật ra phần thư viện của dịch vụ thường nặng hơn nhiều.']] },
 ]

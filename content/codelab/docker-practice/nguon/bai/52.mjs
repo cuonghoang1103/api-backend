@@ -1,178 +1,132 @@
+// 5.2 Thứ tự trong Dockerfile
 export default [
-{
-  kind: "read",
-  title: ["A new footnote","Thêm chú thích cuối trang"],
-  terms: ["cache"],
-  answer: [
-    ["COPY takes the entire folder. Its changed input invalidates the following sort.","COPY lấy cả thư mục. Đầu vào đổi khiến bước sort sau đó trượt cache."],
-    ["The command, base and prices stayed fixed. The notes alone are enough.","Lệnh, nền và giá đều giữ nguyên. Chỉ ghi chú đổi đã đủ."],
-    ["Copy the table by name before processing it. Put stable assets in their own copy before the source.","Hãy chép riêng bảng theo tên trước khi xử lý. Tài nguyên ổn định nên được chép riêng trước mã nguồn."]
-  ],
-  hints: [
-    ["What does the dot include?","Dấu chấm bao gồm gì?"],
-    ["Which job follows COPY?","Việc nào theo sau COPY?"]
-  ],
-  mistakes: [
-    ["You blame sort. Its parent changed.","Bạn đổ cho sort vì thấy lệnh chạy lại. Thật ra bước trước đã đổi."],
-    ["You rename the tag. Inputs remain identical.","Bạn đổi tag vì muốn đổi thứ tự dựng. Thật ra đầu vào vẫn như cũ."]
-  ],
-  story: ["An editor changes only the notes beside a price table. The build team wants to know why the expensive sorting step ran again.", "Biên tập viên chỉ sửa ghi chú cạnh bảng giá. Nhóm dựng cần biết vì sao bước sắp xếp tốn thời gian lại chạy."],
-  ask: ["Which input caused the miss?","Đầu vào nào làm trượt cache?"],
-  options: [
-    ["The notes","Tệp ghi chú"],
-    ["The sort command changed","Lệnh sort đổi"],
-    ["The base was replaced","Ảnh nền bị thay"],
-    ["A new price was added","Có giá mới"]
-  ],
-  show: "c52a#doc",
-},
-{
-  kind: "predict",
-  title: ["A schema change","Sửa lược đồ"],
-  terms: ["cache"],
-  answer: [
-    ["The package files precede the changed schema, so npm ci keeps its key.","Bản khai gói đứng trước lược đồ đổi nên npm ci giữ khoá."],
-    ["Generation needs the new schema. Compilation depends on it even if source is unchanged.","Bước sinh mã cần lược đồ mới. Biên dịch phụ thuộc nó dù mã nguồn giữ nguyên."],
-    ["Keep generated clients close to their true inputs. Copy the compiler configuration before compiling.","Hãy đặt bước sinh client cạnh đúng đầu vào cần dùng. Nhớ chép cấu hình trình biên dịch trước bước biên dịch."]
-  ],
-  hints: [
-    ["Find the first changed copy.","Tìm lần chép đầu tiên bị đổi."],
-    ["What follows that copy?","Sau lần chép đó còn bước nào?"]
-  ],
-  mistakes: [
-    ["You assume source controls everything. Schema matters too.","Bạn chỉ xét mã nguồn vì thấy src giữ nguyên. Thật ra lược đồ cũng là đầu vào."],
-    ["You reinstall unnecessarily. The manifests are stable.","Bạn cài lại gói vì thấy lược đồ đổi. Thật ra bản khai thư viện vẫn giữ nguyên."]
-  ],
-  story: ["A team installs packages, generates a client from a schema and compiles the service. The cache is warm and only the schema changes. The team has not built this revision before.", "Nhóm cài gói, sinh client từ lược đồ rồi biên dịch dịch vụ. Cache đã ấm và chỉ lược đồ đổi. Nhóm chưa từng dựng bản lược đồ mới này."],
-  ask: ["Which costly step is still reusable?","Bước tốn thời gian nào còn dùng lại được?"],
-  options: ["npm ci","npx prisma generate","npm run build",["All three","Cả ba"]],
-  show: "COPY package*.json ./\nRUN npm ci\nCOPY prisma ./prisma\nRUN npx prisma generate\nCOPY src ./src\nRUN npm run build",
-},
-{
-  kind: "order",
-  title: ["Three package lists","Ba bản khai gói"],
-  terms: ["workspace"],
-  answer: [
-    ["The installer sees the same member paths as the workspace.","Trình cài thấy đúng đường dẫn của từng thành viên trong kho mã."],
-    ["Root files alone omit member inputs. Copying all files first ties installation to edits.","Chỉ lấy tệp gốc thì thiếu đầu vào thành viên. Chép hết trước sẽ khiến sửa mã cũng phải cài lại."],
-    ["Add a manifest copy when a new member joins.","Hãy thêm dòng chép bản khai khi có thành viên mới."]
-  ],
-  hints: [
-    ["Which files describe the members?","Tệp nào mô tả thành viên?"],
-    ["Which step should ignore source edits?","Bước nào cần bỏ qua thay đổi mã?"]
-  ],
-  mistakes: [
-    ["You flatten the manifests. Names collide.","Bạn gom bản khai vào một chỗ vì muốn gọn. Thật ra tên tệp trùng nhau."],
-    ["You copy the whole workspace first. Every edit matters.","Bạn chép cả kho trước vì sợ thiếu tệp. Thật ra mọi lần sửa đều ảnh hưởng."]
-  ],
-  story: ["A workspace has a root lockfile and two members, api and web. The installer needs all three manifests but no source files.", "Workspace có tệp khoá ở gốc và hai thành viên api, web. Trình cài cần cả ba bản khai nhưng chưa cần mã nguồn."],
-  ask: ["Copy the root files, then api and web manifests in that order. Install before copying all source files.","Chép tệp gốc rồi bản khai api và web theo thứ tự đó. Cài gói trước khi chép toàn bộ mã nguồn."],
-  steps: ["COPY package.json package-lock.json ./","COPY api/package.json api/","COPY web/package.json web/","RUN npm ci","COPY . ."],
-},
-{
-  kind: "manual",
-  title: ["A stable price table","Bảng giá ổn định"],
-  terms: [],
-  answer: [
-    ["The note is downstream of sorting. The two outputs still reach the container.","Ghi chú đứng sau bước sắp. Cả hai kết quả vẫn vào container."],
-    ["A broad copy would include the note too early. Dropping the note would lose required output.","Chép cả thư mục sẽ lấy ghi chú quá sớm. Bỏ hẳn ghi chú sẽ thiếu kết quả."],
-    ["Check the saved step and the changed output together.","Hãy kiểm cả bước dùng lại và kết quả vừa đổi."]
-  ],
-  hints: [
-    ["Which file is stable?","Tệp nào ổn định?"],
-    ["Which one can wait?","Tệp nào chép sau được?"]
-  ],
-  mistakes: [
-    ["You ignore the note. It must ship.","Bạn loại ghi chú vì muốn giữ cache. Thật ra ghi chú vẫn cần giao."],
-    ["You keep broad COPY. It includes the note.","Bạn giữ COPY cả thư mục vì đỡ viết thêm dòng. Thật ra ghi chú vẫn vào sớm."]
-  ],
-  story: ["A shop ships a sorted price list and a changing note. Sorting must stay reusable when only the note changes.", "Cửa hàng giao bảng giá đã sắp và ghi chú hay đổi. Bước sắp phải dùng lại được khi chỉ ghi chú thay đổi."],
-  lab: "c52a",
-  hide: true,
-  steps: [
-    ["Read the recipe and identify what sort reads.","Đọc Dockerfile và xác định đầu vào của sort."],
-    ["Copy only `prices` before sorting. Copy `notes` afterwards.","Chỉ chép `prices` trước khi sắp. Chép `notes` sau đó."],
-    ["Build `dkp-c52a:ok` with label `dkp.lab=c52a` from `ctx`.","Dựng `dkp-c52a:ok` từ `ctx` với nhãn `dkp.lab=c52a`."],
-    ["Edit `ctx/notes` to `sale` and repeat the build.","Sửa `ctx/notes` thành `sale` rồi dựng lại."]
-  ],
-},
-{
-  kind: "manual",
-  title: ["A daily stamp","Dấu ngày phát hành"],
-  terms: [],
-  answer: [
-    ["Only the plan feeds generation. The stamp is added after that work.","Chỉ kế hoạch cấp đầu vào cho bước sinh lộ trình. Dấu ngày được thêm sau đó."],
-    ["Placing the stamp before the plan would invalidate both steps. Ignoring it would lose the date.","Đặt dấu trước kế hoạch khiến cả hai bước trượt. Loại nó thì mất ngày."],
-    ["Watch for generated files that change even without a commit.","Hãy để ý tệp tự sinh thay đổi cả khi không có commit."]
-  ],
-  hints: [
-    ["Which input changes every day?","Đầu vào nào đổi mỗi ngày?"],
-    ["Does the generator read the stamp?","Bộ sinh có đọc dấu ngày không?"]
-  ],
-  mistakes: [
-    ["You move the plan instead. The stamp still comes first.","Bạn dời kế hoạch vì muốn tách đầu vào. Thật ra dấu ngày vẫn đứng đầu."],
-    ["You omit the stamp. The release loses its date.","Bạn bỏ dấu ngày vì nghĩ chỉ CI cần. Thật ra bản giao thiếu ngày."]
-  ],
-  story: ["A delivery job generates a route from a stable plan. The CI stamp changes on every run and must appear in the final output.", "Công việc giao hàng sinh lộ trình từ kế hoạch ổn định. Dấu CI đổi mỗi lượt và phải có trong kết quả cuối."],
-  lab: "c52b",
-  hide: true,
-  steps: [
-    ["Read `ctx/plan` and `ctx/stamp`.","Đọc `ctx/plan` và `ctx/stamp`."],
-    ["Move the stamp copy after route generation. Keep the plan and generated route in the image.","Dời bước chép stamp xuống sau khi sinh lộ trình. Giữ cả kế hoạch lẫn lộ trình trong ảnh."],
-    ["Build `dkp-c52b:ok` with label `dkp.lab=c52b` from `ctx`.","Dựng `dkp-c52b:ok` từ `ctx` với nhãn `dkp.lab=c52b`."],
-    ["Change `ctx/stamp` to `day2` and build again.","Đổi `ctx/stamp` thành `day2` rồi dựng lại."]
-  ],
-},
-{
-  kind: "incident",
-  title: ["The vanished dictionary","Từ điển biến mất"],
-  terms: ["bind mount"],
-  answer: [
-    ["The temporary mount ends with RUN. COPY stores the file in the image.","Điểm gắn tạm kết thúc cùng RUN. COPY lưu tệp trong ảnh."],
-    ["A larger mount or a second temporary mount still disappears. Tags cannot add files.","Gắn rộng hơn hay gắn tạm lần hai vẫn mất tệp. Tag không thêm tệp."],
-    ["Mount only needed inputs because their contents affect the cache key.","Chỉ gắn đầu vào cần thiết vì nội dung ảnh hưởng khoá cache."]
-  ],
-  hints: [
-    ["Which path is temporary?","Đường dẫn nào tạm thời?"],
-    ["What remains outside it?","Thứ gì còn bên ngoài?"]
-  ],
-  mistakes: [
-    ["You mount the whole source. Edits now affect the key.","Bạn gắn cả mã nguồn vì sợ thiếu tệp. Thật ra mọi lần sửa đều ảnh hưởng khoá."],
-    ["You assume the mount persists. It ends with RUN.","Bạn trông chờ điểm gắn còn đó vì thấy RUN đọc được. Thật ra nó hết hiệu lực sau RUN."]
-  ],
-  story: ["A build reads a dictionary through a bind mount and generates an index outside the mount. The service needs the dictionary too, but only the index survives.", "Lượt dựng đọc từ điển qua bind mount rồi sinh chỉ mục bên ngoài điểm gắn. Dịch vụ cần cả từ điển nhưng chỉ còn chỉ mục."],
-  ask: ["How should the team keep the dictionary?","Nhóm nên giữ từ điển bằng cách nào?"],
-  options: [
-    ["Copy it into the final image","Chép nó vào ảnh cuối"],
-    ["Mount the entire repository during RUN","Gắn cả kho mã trong RUN"],
-    ["Add a second temporary mount","Thêm điểm gắn tạm thứ hai"],
-    ["Change the build tag","Đổi tag bản dựng"]
-  ],
-  show: "RUN --mount=type=bind,source=dict,target=/dict sort /dict > /idx",
-},
-{
-  kind: "interview",
-  title: ["How many RUN lines?","Nên gộp bao nhiêu dòng RUN?"],
-  terms: [],
-  answer: [
-    ["I once measured a build that installed a compiler every time a package changed. I put the rarely changed tools in a separate step in the build stage, then installed dependencies and copied the source. That kept the tool layer reusable. The downside was more space in the local build cache. I copied only the compiled output into the final image. For a single stage I would install and remove temporary tools within one RUN, then measure again after a package change.","Em từng đo một lượt dựng cứ đổi gói là cài lại trình biên dịch. Em tách công cụ ít đổi thành bước riêng trong stage dựng rồi mới cài thư viện và chép mã nguồn. Nhờ vậy tầng công cụ được dùng lại. Điểm trừ là cache trên máy tốn thêm chỗ. Em chỉ chép kết quả biên dịch sang ảnh cuối. Nếu chỉ có một stage, em sẽ cài và gỡ công cụ tạm trong cùng RUN rồi đo lại sau khi đổi gói."]
-  ],
-  hints: [
-    ["What changes most often?","Thứ gì đổi thường xuyên nhất?"],
-    ["Which files ship?","Tệp nào được giao?"]
-  ],
-  mistakes: [
-    ["You group everything. Small edits repeat installation.","Bạn gộp hết vì muốn ít tầng. Thật ra sửa nhẹ cũng cài lại."],
-    ["You delete in a later step. The old bytes remain.","Bạn xoá ở bước sau vì muốn ảnh nhẹ. Thật ra byte cũ vẫn còn."]
-  ],
-  ask: ["When would you group installation and cleanup, and when would you split them?","Khi nào bạn gộp cài đặt với dọn dẹp, khi nào tách ra?"],
-  rubric: [
-    ["Measures changes","Đo khi có thay đổi"],
-    ["Protects expensive work","Giữ bước đắt"],
-    ["Explains cleanup","Giải thích cách dọn"],
-    ["Names a cost","Nêu chi phí"]
-  ],
-  follow: ["Would fewer layers always help?","Ít tầng hơn lúc nào cũng tốt à?"],
-  followAnswer: ["No. One large step can repeat expensive work after a small change.","Không. Một bước lớn có thể lặp lại việc tốn kém chỉ vì thay đổi nhỏ."],
-},
+{ kind:'read', title:['A readme that costs three seconds','Tệp readme tốn mất ba giây'], terms:['cache'],
+  story:['Tú changes one sentence in `readme.txt`. The build then works for more than three seconds, although no price was changed. He shows you the Dockerfile and the log.',
+    'Tú sửa một câu trong `readme.txt`. Lượt dựng sau đó mất hơn ba giây dù không giá nào thay đổi. Bạn ấy đưa cho bạn xem Dockerfile và log.'],
+  show:'c52a#doc',
+  ask:['Why were the prices sorted again?','Vì sao bảng giá bị sắp lại?'],
+  options:[['The readme goes in with the same COPY as the prices','Readme được chép chung một dòng COPY với bảng giá'],
+    ['`sort` reads every file in the folder `/src`','`sort` đọc mọi tệp trong thư mục `/src`'],
+    ['Steps with `sleep` are never taken from the cache','Bước có `sleep` thì không bao giờ được lấy từ cache'],
+    ['The base image was downloaded again','Ảnh nền đã được tải lại']],
+  answer:[['`COPY . /src` takes the whole folder as one input. One changed sentence makes this step new (#6 has a time and not CACHED), and so everything below it runs, too.',
+      '`COPY . /src` coi cả thư mục là một đầu vào duy nhất. Sửa một câu là bước này thành mới (#6 ghi thời gian chứ không ghi CACHED), và mọi thứ dưới nó cũng phải chạy.'],
+    ['The command names `/src/prices.txt` only, so it does not read the readme. `sleep` has no special role, a step is a step. And the line of the base image says CACHED.',
+      'Câu lệnh chỉ nhắc tới `/src/prices.txt` nên nó không hề đọc readme. `sleep` chẳng có gì đặc biệt, bước nào cũng như bước nào. Còn dòng của ảnh nền thì ghi CACHED.'],
+    ['Three seconds do not hurt. In a real project the step below is `npm ci` or `mvn package`, and then every corrected typing mistake costs minutes.',
+      'Ba giây thì chẳng sao. Trong dự án thật, bước nằm dưới là `npm ci` hay `mvn package`, và khi đó sửa một lỗi chính tả cũng mất vài phút.']],
+  hints:[['Which of the steps with a time is the first one?','Trong các bước có ghi thời gian, bước nào đứng đầu?'],
+    ['What does the dot in COPY stand for?','Dấu chấm trong COPY nghĩa là gì?']],
+  mistakes:[['You look only at the slow step. The cause stands one line above it.',
+      'Bạn chỉ nhìn vào bước chậm vì nó tốn thời gian nhất. Thật ra nguyên nhân nằm ở dòng ngay trên nó.'],
+    ['You add the readme to `.dockerignore`. This helps, until the next small file arrives.',
+      'Bạn thêm readme vào `.dockerignore` rồi coi như xong vì lượt sau đã nhanh. Thật ra có thêm một tệp nhỏ khác là lại y như cũ.']] },
+{ kind:'predict', title:['One new field in the schema','Thêm một cột vào lược đồ'], terms:['cache'],
+  story:['A service uses Prisma, a tool that generates code from the file `prisma/schema.prisma`. The last build was five minutes ago. Since then Lan added one field to the schema and changed nothing else.',
+    'Một dịch vụ dùng Prisma, công cụ sinh mã từ tệp `prisma/schema.prisma`. Lượt dựng gần nhất cách đây năm phút. Từ đó Lan chỉ thêm một cột vào lược đồ, ngoài ra không sửa gì.'],
+  show:'COPY package.json package-lock.json ./\nRUN npm ci\nCOPY prisma ./prisma\nRUN npx prisma generate\nCOPY src ./src\nRUN npm run build',
+  ask:['Which of the three RUN steps comes from the cache?','Trong ba bước RUN, bước nào lấy được từ cache?'],
+  options:[['Only `npm ci`','Chỉ `npm ci`'],['`npm ci` and `npm run build`','`npm ci` và `npm run build`'],['All except `npm ci`','Tất cả trừ `npm ci`'],['None of them','Không bước nào']],
+  answer:[['Only `npm ci` stands above the changed file. The package files are the same, so nothing it depends on has moved.',
+      'Chỉ có `npm ci` nằm trên tệp vừa sửa. Tệp khai gói vẫn như cũ nên mọi thứ nó phụ thuộc đều chưa đổi.'],
+    ['`npm run build` looks unchanged, because `src` is the same. But two steps above it were done again, and the generated code may have changed. The cache follows the order of the lines, not your knowledge of the project.',
+      '`npm run build` trông như không đổi vì `src` vẫn vậy. Nhưng có hai bước phía trên đã làm lại, và mã sinh ra có thể đã khác. Cache đi theo thứ tự các dòng, không đi theo hiểu biết của bạn về dự án.'],
+    ['With `COPY . .` as the first line the answer would be "none", and a change of the schema would install all packages again. Splitting COPY by "how often does this change" is the whole art.',
+      'Nếu dòng đầu là `COPY . .` thì câu trả lời là "không bước nào", và sửa lược đồ cũng phải cài lại hết thư viện. Bí quyết chỉ là tách COPY theo câu hỏi: thứ này bao lâu mới đổi một lần?']],
+  hints:[['Mark the line whose input has changed.','Đánh dấu dòng có đầu vào vừa đổi.'],
+    ['Everything below your mark is done again.','Mọi thứ dưới dấu đó đều làm lại.']],
+  mistakes:[['You judge each step by its own files. The steps above count as well.',
+      'Bạn xét từng bước theo tệp của riêng nó vì thấy hợp lý. Thật ra các bước nằm trên cũng được tính.'],
+    ['You put the schema below `src` to save time. Then the program is compiled without the generated code.',
+      'Bạn dời lược đồ xuống dưới `src` vì muốn giữ thêm cache. Thật ra khi đó bước biên dịch có thể chạy mà chưa có mã sinh ra.']] },
+{ kind:'order', title:['Two apps, one install','Hai ứng dụng, một lần cài'], terms:['workspace','lockfile'],
+  story:['One repository holds the apps `api` and `web` as npm workspaces. The lockfile lies at the root, and each app has its own `package.json`. npm needs all three before it can install, but it does not need any source code.',
+    'Một kho mã chứa hai ứng dụng `api` và `web` dưới dạng npm workspace. Tệp khoá nằm ở gốc, mỗi ứng dụng có `package.json` riêng. npm cần đủ cả ba nơi mới cài được, nhưng chưa cần tới mã nguồn.'],
+  ask:['Put the lines in this order: files of the root, then `api`, then `web`, and after that whatever makes later builds fast.','Xếp các dòng theo trình tự: tệp ở gốc, rồi `api`, rồi `web`, sau đó xếp sao cho các lượt dựng sau được nhanh.'],
+  steps:['COPY package.json package-lock.json ./','COPY api/package.json api/','COPY web/package.json web/','RUN npm ci','COPY . .'],
+  answer:[['The three small files change only when somebody adds a package. So the install stays in the cache on all the days when people simply write code. `COPY . .` brings the rest afterwards.',
+      'Ba tệp nhỏ này chỉ đổi khi có người thêm thư viện. Vì vậy vào những ngày mọi người chỉ viết mã, bước cài vẫn nằm trong cache. `COPY . .` mang nốt phần còn lại vào sau.'],
+    ['Without the files of `api` and `web`, npm finds a lockfile that speaks of folders it cannot see. With `COPY . .` before `npm ci` the install works and runs at every change.',
+      'Thiếu tệp của `api` và `web` thì npm gặp một tệp khoá nhắc tới những thư mục nó không thấy. Còn để `COPY . .` trước `npm ci` thì vẫn cài được, nhưng hễ sửa gì là cài lại.'],
+    ['Whoever adds a third app must also add a third COPY line. Leave a comment there, because this is forgotten in nearly every team.',
+      'Ai thêm ứng dụng thứ ba thì phải thêm dòng COPY thứ ba. Hãy để lại một dòng ghi chú ở đó, vì nhóm nào cũng có lần quên.']],
+  hints:[['What does npm ci have to know before it starts?','npm ci phải biết những gì trước khi bắt đầu?'],
+    ['The line that changes most often belongs to the end.','Dòng nào hay đổi nhất thì để cuối.']],
+  mistakes:[['You write `COPY */package.json ./`. All files land in one folder and overwrite each other.',
+      'Bạn viết `COPY */package.json ./` vì muốn gộp cho gọn. Thật ra các tệp cùng tên rơi vào một thư mục và ghi đè lên nhau.'],
+    ['You forget `node_modules` in `.dockerignore`. The last COPY then puts the packages of your laptop over the installed ones.',
+      'Bạn quên ghi `node_modules` vào `.dockerignore` vì trên máy vẫn chạy bình thường. Thật ra dòng COPY cuối sẽ chép đè thư viện trên laptop lên bản vừa cài.']] },
+{ kind:'manual', lab:'c52a', title:['Notes change, prices do not','Ghi chú đổi, giá thì không'], terms:['cache'],
+  story:['The price board of a café consists of a sorted list and a note such as "open until 21:00". The note changes every day, the prices perhaps once a month. Sorting takes two seconds here and stands for a long calculation. Changing the note must not start it.',
+    'Bảng giá của quán gồm một danh sách đã sắp và một dòng ghi chú kiểu "open until 21:00". Ghi chú ngày nào cũng đổi, giá thì cả tháng mới đổi một lần. Bước sắp ở đây mất hai giây, tượng trưng cho một phép tính lâu. Sửa ghi chú thì không được làm nó chạy lại.'],
+  steps:[['Rewrite `price/Dockerfile` with two COPY lines. The finished image must print the same as before.','Viết lại `price/Dockerfile` với hai dòng COPY. Ảnh dựng ra phải in giống như trước.'],
+    ['Build `dkp-c52a:ok` from `price` with the label `dkp.lab=c52a`.','Dựng `dkp-c52a:ok` từ `price` với nhãn `dkp.lab=c52a`.'],
+    ['Change `price/notes.txt` to `sale on Friday` and build again. The sort step has to say CACHED.','Sửa `price/notes.txt` thành `sale on Friday` rồi dựng lại. Bước sắp phải ghi CACHED.']],
+  answer:[['Prices first, then the calculation, then the note: `COPY prices.txt`, `RUN … sort`, `COPY notes.txt`. The note now stands below the slow step and cannot disturb it any more.',
+      'Giá trước, rồi tính toán, rồi mới tới ghi chú: `COPY prices.txt`, `RUN … sort`, `COPY notes.txt`. Ghi chú giờ nằm dưới bước chậm nên không quấy rầy nó được nữa.'],
+    ['The script also adds a new price and expects that the sort step does run. If you had left the prices out of the COPY, or written the sorted list by hand, the board would be fast and wrong.',
+      'Script kiểm còn thêm một món mới và chờ bước sắp phải chạy. Nếu bạn không chép tệp giá, hoặc tự gõ sẵn danh sách đã sắp, thì bảng giá nhanh thật mà sai.'],
+    ['Ask one question for every COPY you review: what else comes along that the next step does not need?',
+      'Khi duyệt một dòng COPY, hãy hỏi đúng một câu: có thứ gì đi theo mà bước kế tiếp không cần tới không?']],
+  hints:[['Which file does the sort step read?','Bước sắp đọc tệp nào?'],
+    ['The other file may come after the slow step.','Tệp còn lại có thể vào sau bước chậm.']],
+  mistakes:[['You split the COPY but leave both lines above RUN. For the cache nothing has changed.',
+      'Bạn tách thành hai dòng COPY mà để cả hai trên RUN vì nghĩ tách ra là đủ. Thật ra với cache thì chẳng khác gì trước.'],
+    ['You change the note before the first build. Then you have nothing to compare with.',
+      'Bạn sửa ghi chú trước lượt dựng đầu vì muốn làm một lần cho xong. Thật ra như vậy không có gì để so, chưa biết cache có giữ được không.']] },
+{ kind:'manual', lab:'c52b', title:['Read it, do not keep it','Chỉ đọc, đừng giữ lại'], terms:['bind mount','layer'],
+  story:['The image `dkp-c52b:old` counts visits. It copies a list with 400,000 lines, writes one number to `/summary.txt`, and never needs the list again. The list stays in the image all the same. Let the build read it from the context without copying it.',
+    'Ảnh `dkp-c52b:old` đếm lượt khách. Nó chép vào một danh sách 400.000 dòng, ghi đúng một con số vào `/summary.txt`, rồi không bao giờ cần danh sách nữa. Vậy mà danh sách vẫn nằm lại trong ảnh. Hãy để lượt dựng đọc nó từ context mà không chép vào.'],
+  steps:[['Find the layer of the list in `docker history dkp-c52b:old`.','Tìm tầng chứa danh sách trong `docker history dkp-c52b:old`.'],
+    ['In `count/Dockerfile` replace COPY by a bind mount in the RUN step. The file should appear at the same place, `/raw/visits.txt`.','Trong `count/Dockerfile`, thay COPY bằng một bind mount ngay trong bước RUN. Tệp vẫn hiện ở đúng chỗ cũ, `/raw/visits.txt`.'],
+    ['Build `dkp-c52b:ok` from `count` with the label `dkp.lab=c52b`, run it, and compare the sizes of both images.','Dựng `dkp-c52b:ok` từ `count` với nhãn `dkp.lab=c52b`, chạy thử rồi so dung lượng hai ảnh.']],
+  answer:[['`RUN --mount=type=bind,source=visits.txt,target=/raw/visits.txt` shows the file to this one command. When the command ends, the mount is gone, and only `/summary.txt` is written into a layer.',
+      '`RUN --mount=type=bind,source=visits.txt,target=/raw/visits.txt` đưa tệp ra cho đúng một câu lệnh đọc. Lệnh xong thì mount cũng hết, trong tầng chỉ còn lại `/summary.txt`.'],
+    ['`RUN rm` in a later step would not make the image smaller, because the layer of COPY still holds the list. The cache works as before: the script adds one line to the list, and the number goes up by one.',
+      'Thêm `RUN rm` ở bước sau thì ảnh không nhẹ đi, vì tầng của COPY vẫn giữ danh sách. Cache thì vẫn hoạt động như cũ: script kiểm thêm một dòng vào danh sách và con số tăng lên một.'],
+    ['It suits everything that is only read during the build: large data, installation packages, the requirements file for `pip install -r`. Without `rw` the mount is read-only, so the command cannot damage your files.',
+      'Cách này hợp với mọi thứ chỉ cần đọc lúc dựng: dữ liệu lớn, gói cài đặt, tệp requirements cho `pip install -r`. Không ghi `rw` thì mount chỉ cho đọc, nên câu lệnh không làm hỏng tệp của bạn được.']],
+  hints:[['A mount is written directly behind RUN, before the command.','Mount được viết ngay sau RUN, trước câu lệnh.'],
+    ['source counts from the context, target is a path in the image.','source tính từ context, target là đường dẫn trong ảnh.']],
+  mistakes:[['You use `-v` with `docker build`. This option belongs to `docker run`.',
+      'Bạn thêm `-v` vào `docker build` vì quen dùng lúc chạy container. Thật ra tuỳ chọn đó chỉ có ở `docker run`.'],
+    ['You write the summary into `/raw`. Files in the mount do not stay.',
+      'Bạn ghi kết quả vào `/raw` vì tiện để chung một chỗ. Thật ra thứ gì ghi trong mount thì không ở lại trong ảnh.']] },
+{ kind:'incident', title:['The dictionary was here a moment ago','Từ điển vừa mới ở đây'], terms:['bind mount'],
+  story:['To save space Quyên changed COPY into a bind mount. The build is fine and the index is complete. But the program also shows the dictionary itself, and there it fails.',
+    'Muốn ảnh nhẹ hơn, Quyên đổi COPY thành bind mount. Lượt dựng vẫn tốt, chỉ mục đầy đủ. Nhưng chương trình còn phải hiện cả từ điển, và nó hỏng đúng chỗ đó.'],
+  show:'c52b#loi',
+  ask:['How does the program get its dictionary back?','Làm sao để chương trình có lại từ điển?'],
+  options:[['Use `COPY words.txt /dict/words.txt` again','Dùng lại `COPY words.txt /dict/words.txt`'],
+    ['Add `rw` to the options of the mount','Thêm `rw` vào các tuỳ chọn của mount'],
+    ['Repeat the same mount in a second RUN','Lặp lại đúng mount đó ở một RUN thứ hai'],
+    ['Build with `--no-cache`, so the file is read again','Dựng với `--no-cache` để đọc lại tệp']],
+  answer:[['A bind mount in RUN lives as long as this command. `/index.txt` was written outside of the mount and stayed, `/dict/words.txt` only lay there for a visit. The running program needs the file, so it has to go into a layer, and that is what COPY does.',
+      'Bind mount trong RUN chỉ sống bằng đúng câu lệnh đó. `/index.txt` được ghi bên ngoài mount nên còn lại, còn `/dict/words.txt` chỉ ghé qua. Chương trình lúc chạy cần tệp này, vậy nó phải nằm trong một tầng, và đó là việc của COPY.'],
+    ['`rw` allows writing during the step, and even those changes are thrown away. A second RUN shows the file a second time and forgets it again. The cache is not involved, the step did exactly what it should.',
+      '`rw` cho phép ghi trong lúc chạy, mà cả những thay đổi ấy cũng bị bỏ đi. RUN thứ hai thì tệp lại hiện ra rồi lại mất. Cache cũng không liên quan, bước này đã làm đúng việc của nó.'],
+    ['So decide by one question: does the running program need this file? Yes means COPY, no means a mount.',
+      'Vậy hãy quyết định bằng một câu hỏi: lúc chạy, chương trình có cần tệp này không? Có thì COPY, không thì mount.']],
+  hints:[['Which of the two files was written by the command itself?','Trong hai tệp, tệp nào do chính câu lệnh ghi ra?'],
+    ['How long does a mount of RUN last?','Mount của RUN kéo dài bao lâu?']],
+  mistakes:[['You search for a line that deletes the file. Nothing was deleted, it was never in the image.',
+      'Bạn đi tìm bước nào đã xoá tệp vì rõ ràng lúc dựng nó có đó. Thật ra không ai xoá cả, nó chưa bao giờ nằm trong ảnh.'],
+    ['You mix this up with a bind mount of `docker run`. That one connects a folder of your machine while the container is running.',
+      'Bạn lẫn nó với bind mount của `docker run` vì trùng tên. Thật ra loại kia nối thư mục trên máy vào suốt lúc container chạy.']] },
+{ kind:'interview', title:['One RUN or five?','Một dòng RUN hay năm?'], terms:[],
+  ask:['Some people join all commands into one RUN, others write one RUN per command. How do you decide?','Có người gộp mọi lệnh vào một RUN, có người mỗi lệnh một RUN. Bạn quyết định thế nào?'],
+  answer:[['I ask two questions: do these commands change together, and does one of them clean up after another? Update, install and removing the package list belong into one RUN, because a file that I delete in a later layer still takes space. Tools that never change and packages that change every week get separate steps, so the first one stays in the cache. In our reporting service everything stood in one RUN, and each new package also installed the compiler again, about four minutes. After splitting it was thirty seconds. In a build stage I split freely, because only the result is copied. The price is a larger cache on the build machine.',
+    'Em hỏi hai câu: các lệnh này có đổi cùng lúc không, và có lệnh nào dọn cho lệnh khác không? Cập nhật, cài và xoá danh mục gói thì nằm chung một RUN, vì tệp bị xoá ở tầng sau vẫn chiếm chỗ. Công cụ không bao giờ đổi với thư viện tuần nào cũng đổi thì em tách riêng, để bước đầu còn nằm trong cache. Dịch vụ báo cáo nhóm em từng gộp hết vào một RUN, thêm một gói là cài lại cả trình biên dịch, mất chừng bốn phút. Tách ra còn ba mươi giây. Ở stage dựng thì em tách thoải mái, đổi lại máy dựng tốn thêm chỗ cho cache.']],
+  rubric:[['Groups commands that change together','Gộp các lệnh đổi cùng nhau'],
+    ['Cleans up in the same RUN','Dọn ngay trong cùng RUN'],
+    ['Explains the effect on the cache','Giải thích ảnh hưởng tới cache'],
+    ['Knows that a build stage follows other rules','Biết stage dựng thì khác']],
+  follow:['Is an image with fewer layers always smaller?','Ảnh ít tầng hơn thì lúc nào cũng nhẹ hơn ạ?'],
+  followAnswer:['No. The size comes from the files. Joining only helps when files are created and deleted in the same step.','Không. Dung lượng do tệp quyết định. Gộp chỉ có lợi khi tệp được tạo ra và xoá đi trong cùng một bước.'],
+  hints:[['Think of a package that you add next week.','Thử nghĩ tới lúc tuần sau bạn thêm một gói.'],
+    ['When does deleting a file really save space?','Khi nào xoá tệp mới thật sự đỡ tốn chỗ?']],
+  mistakes:[['You give a fixed number of layers as a rule. Nobody can explain such a number.',
+      'Bạn đưa ra một con số tầng tối đa vì nghe có vẻ chắc chắn. Thật ra không ai giải thích được con số đó từ đâu ra.'],
+    ['You only speak about size. For everyday work the cache matters more.',
+      'Bạn chỉ nói về dung lượng vì hay thấy bài viết nhấn mạnh. Thật ra trong việc hằng ngày, cache mới là thứ bạn cảm nhận được.']] },
 ]

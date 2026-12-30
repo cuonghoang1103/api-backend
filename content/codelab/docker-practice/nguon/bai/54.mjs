@@ -1,183 +1,136 @@
+// 5.4 Cache cho CI
 export default [
-{
-  kind: "read",
-  title: ["An exported cache","Cache đã xuất"],
-  terms: ["cache"],
-  answer: [
-    ["The destination contains an OCI index and content blobs.","Thư mục đích chứa chỉ mục OCI và các khối dữ liệu."],
-    ["A tag identifies an image. Neither the recipe nor its copied file proves an export.","Tag nhận diện ảnh. Dockerfile và tệp đã chép đều chưa chứng minh cache được xuất."],
-    ["Check a second builder to prove a hit came from the export.","Hãy thử bộ dựng thứ hai để chứng minh kết quả đến từ cache đã xuất."]
-  ],
-  hints: [
-    ["Read the destination after dest=.","Xem đích sau dest=."],
-    ["Which files form the index layout?","Tệp nào tạo bố cục chỉ mục?"]
-  ],
-  mistakes: [
-    ["You inspect only the image. The cache is separate.","Bạn chỉ xem ảnh vì thấy tag mới. Thật ra cache nằm riêng."],
-    ["You trust a local hit. The builder may already know it.","Bạn tin lượt trúng trên máy vì thấy CACHED. Thật ra bộ dựng có thể đã lưu từ trước."]
-  ],
-  story: ["A CI operator wants a folder to pass to another job. She checks the output directory after building with the default Docker 29 containerd store.", "Người vận hành CI cần thư mục chuyển sang việc khác. Bạn ấy kiểm thư mục kết quả sau khi dựng với kho containerd mặc định của Docker 29."],
-  ask: ["What identifies a local cache export?","Dấu hiệu nào nhận ra cache xuất cục bộ?"],
-  options: [
-    ["The index and blobs","Chỉ mục và blobs"],
-    ["The image tag alone","Chỉ tag ảnh"],
-    ["The Dockerfile in ctx","Dockerfile trong ctx"],
-    ["The source file in the image","Tệp nguồn trong ảnh"]
-  ],
-  show: "c54a#doc",
-},
-{
-  kind: "predict",
-  title: ["A new runner","Máy CI mới"],
-  terms: ["cache mount"],
-  answer: [
-    ["The export carries layer results. The mutable mount belongs to the original builder.","Bản xuất mang kết quả tầng. Điểm gắn ghi được thuộc bộ dựng cũ."],
-    ["Max includes intermediate layers but no mount data. Neither the final image nor installed modules become downloads.","Max có tầng trung gian nhưng thiếu dữ liệu điểm gắn. Ảnh cuối và thư viện đã cài đều không thành gói tải về."],
-    ["Measure changed lockfiles separately on fresh runners.","Hãy đo riêng trường hợp đổi tệp khoá trên máy mới."]
-  ],
-  hints: [
-    ["What does max export?","Max xuất thứ gì?"],
-    ["Which store is local?","Kho nào nằm cục bộ?"]
-  ],
-  mistakes: [
-    ["You trust max for downloads. Mounts stay local.","Bạn tin max mang gói tải về vì thấy chữ tối đa. Thật ra điểm gắn vẫn ở máy cũ."],
-    ["You expect a hit. The lockfile changed.","Bạn chờ trúng cache vì đã nhập tầng cũ. Thật ra tệp khoá đã đổi."]
-  ],
-  story: ["A clean runner imports a registry cache exported with mode=max. A changed lockfile forces an install that uses a cache mount. The runner has no local downloads.", "Máy CI mới nhập cache registry đã xuất với mode=max. Tệp khoá đổi buộc cài lại bằng cache mount. Máy chưa có gói tải về."],
-  ask: ["What happens to the download store?","Kho tải gói ra sao?"],
-  options: [
-    ["It starts empty","Nó bắt đầu rỗng"],
-    ["It contains every old archive","Nó có mọi gói cũ"],
-    ["It contains the final image only","Nó chỉ chứa ảnh cuối"],
-    ["It receives the previous node_modules tree","Nó nhận cây node_modules trước đó"]
-  ],
-  show: "RUN --mount=type=cache,target=/root/.npm npm ci",
-},
-{
-  kind: "order",
-  title: ["Read access for review","Quyền đọc cho lượt duyệt"],
-  terms: ["cache"],
-  answer: [
-    ["The main job writes the cache reference. Review only imports it and loads a local image.","Việc chính ghi vào tag cache. Lượt duyệt chỉ nhập và nạp ảnh cục bộ."],
-    ["Reversing the flags loses reuse or needs write rights. The release tag should stay separate.","Đảo cờ sẽ mất khả năng dùng lại hoặc cần quyền ghi. Tag phát hành nên để riêng."],
-    ["Keep publication restricted to trusted jobs.","Hãy giới hạn phát hành cho công việc đáng tin cậy."]
-  ],
-  hints: [
-    ["Which flag writes?","Cờ nào ghi?"],
-    ["Which tag holds the image?","Tag nào giữ ảnh?"]
-  ],
-  mistakes: [
-    ["You export on review. It lacks write rights.","Bạn xuất khi duyệt vì muốn cập nhật cache. Thật ra lượt duyệt thiếu quyền ghi."],
-    ["You share a release tag. The cache can replace it.","Bạn dùng chung tag phát hành vì muốn gọn. Thật ra cache có thể ghi đè tag đó."]
-  ],
-  story: ["A main branch job writes a separate registry cache. A review job can only read it. Both jobs already have access to the registry. The team needs to keep its release tag available and avoid publishing any image from the review job.", "Việc trên nhánh chính ghi cache riêng lên kho. Việc duyệt chỉ được đọc. Cả hai đã có quyền truy cập kho. Nhóm cần giữ tag phát hành riêng và tránh đẩy ảnh từ lượt duyệt."],
-  ask: ["Check the builder, export from main, import in review, then inspect the local review image.","Kiểm bộ dựng, xuất từ nhánh chính, nhập khi duyệt rồi xem ảnh duyệt trên máy."],
-  steps: ["docker buildx ls","docker buildx build --cache-to type=registry,ref=team/shop:buildcache,mode=max --load -t shop:main .","docker buildx build --cache-from type=registry,ref=team/shop:buildcache --load -t shop:review .","docker image inspect shop:review"],
-},
-{
-  kind: "manual",
-  title: ["A local handoff","Chuyển cache qua thư mục"],
-  terms: ["stage"],
-  answer: [
-    ["Max includes intermediate results. The local destination is a directory.","Max gồm kết quả trung gian. Đích cục bộ là thư mục."],
-    ["Min only exports final image layers. An image tag alone is no local export.","Min chỉ xuất tầng ảnh cuối. Chỉ đặt tag ảnh thì chưa xuất ra thư mục."],
-    ["Keep exports outside context so COPY cannot collect them.","Hãy để bản xuất ngoài ngữ cảnh để COPY không lấy nhầm."]
-  ],
-  hints: [
-    ["Where is the prepare stage?","Stage chuẩn bị ở đâu?"],
-    ["Which mode includes its layers?","Chế độ nào gồm tầng của nó?"]
-  ],
-  mistakes: [
-    ["You use min. Intermediate results are omitted.","Bạn dùng min vì muốn tiết kiệm. Thật ra thiếu kết quả trung gian."],
-    ["You export into ctx. A broad COPY could include it.","Bạn xuất vào ctx vì muốn gom tệp. Thật ra COPY rộng có thể lấy cả cache."]
-  ],
-  story: ["A runner with Docker 29 and the containerd image store needs to hand off a two-stage build. The next job needs intermediate results too.", "Máy Docker 29 dùng kho ảnh containerd cần chuyển bản dựng hai stage. Việc sau cần cả kết quả trung gian."],
-  lab: "c54a",
-  hide: true,
-  steps: [
-    ["Read the recipe and identify the stage that prepares the label.","Đọc Dockerfile và tìm stage tạo nhãn."],
-    ["Add `--cache-to type=local,dest=dkp-c54a-cache,mode=max` to the build. Keep the export outside ctx.","Thêm `--cache-to type=local,dest=dkp-c54a-cache,mode=max` vào lệnh dựng. Đặt bản xuất ngoài ctx."],
-    ["Build `dkp-c54a:ok` with label `dkp.lab=c54a` from `ctx`.","Dựng `dkp-c54a:ok` từ `ctx` với nhãn `dkp.lab=c54a`."],
-    ["Run the default command and compare the result.","Chạy lệnh mặc định rồi đối chiếu kết quả."]
-  ],
-},
-{
-  kind: "manual",
-  title: ["Import without a registry","Nhập cache không cần kho ảnh"],
-  terms: ["cache"],
-  answer: [
-    ["The import reads a directory. The log records the cache importer and the step status.","Lệnh nhập đọc thư mục. Log ghi việc nhập cache và trạng thái bước."],
-    ["A local hit alone could come from the same builder. Exporting again would not prove an import.","Trúng cache trên máy có thể nhờ bộ dựng cũ. Xuất lại không chứng minh đã nhập."],
-    ["A clean runner gives a stronger test.","Máy CI mới cho phép thử chắc chắn hơn."]
-  ],
-  hints: [
-    ["Which flag reads?","Cờ nào đọc?"],
-    ["Where does progress go?","Tiến trình được in vào đâu?"]
-  ],
-  mistakes: [
-    ["You capture stdout only. Progress goes to stderr.","Bạn chỉ thu stdout vì thấy chữ trên màn hình. Thật ra tiến trình đi qua stderr."],
-    ["You claim the source of a hit. The builder has its own cache.","Bạn khẳng định nguồn cache vì thấy CACHED. Thật ra bộ dựng có cache riêng."]
-  ],
-  story: ["A local worker with the containerd image store has a prepared cache directory. It needs to use that directory for a new build and keep a plain log.", "Máy dựng dùng kho containerd có sẵn thư mục cache. Nhóm cần dùng thư mục ấy khi dựng mới và giữ log dạng chữ."],
-  lab: "c54b",
-  hide: true,
-  steps: [
-    ["Inspect `dkp-c54b-cache/index.json` and `ctx/Dockerfile`.","Xem `dkp-c54b-cache/index.json` và `ctx/Dockerfile`."],
-    ["Use `--cache-from type=local,src=dkp-c54b-cache` and save the entire build log to `build.log` with `> build.log 2>&1`.","Dùng `--cache-from type=local,src=dkp-c54b-cache` và lưu cả log vào `build.log` bằng `> build.log 2>&1`."],
-    ["Build `dkp-c54b:seed, dkp-c54b:ok` with label `dkp.lab=c54b` from `ctx`.","Dựng `dkp-c54b:seed, dkp-c54b:ok` từ `ctx` với nhãn `dkp.lab=c54b`."],
-    ["Run the default command and compare the result.","Chạy lệnh mặc định rồi đối chiếu kết quả."]
-  ],
-},
-{
-  kind: "incident",
-  title: ["A cache that shrinks away","Cache bị đẩy ra"],
-  terms: ["cache"],
-  answer: [
-    ["Limit large exports to the job that benefits. Measure quota use after the change.","Hãy giới hạn bản xuất lớn cho việc có lợi. Đo lại mức dùng sau khi đổi."],
-    ["More exports add pressure. A release tag cannot increase the cache quota.","Xuất thêm làm tăng áp lực. Tag phát hành không tăng hạn mức cache."],
-    ["Use separate scopes and check branch access before sharing. A pull request may read the default branch cache without being able to update it.","Hãy đặt phạm vi riêng và kiểm quyền theo nhánh trước khi chia sẻ. Lượt duyệt có thể đọc cache nhánh mặc định mà không ghi lại được vào đó."]
-  ],
-  hints: [
-    ["Which job needs intermediate layers?","Việc nào cần tầng trung gian?"],
-    ["What is shared?","Thứ gì dùng chung?"]
-  ],
-  mistakes: [
-    ["You add exports. They consume space.","Bạn tăng số lượt xuất vì muốn giữ cache. Thật ra chúng tốn chỗ."],
-    ["You change a tag. The quota stays fixed.","Bạn đổi tag vì nghĩ kho sẽ rộng hơn. Thật ra hạn mức vẫn vậy."]
-  ],
-  story: ["A GitHub Actions repository shares a fixed cache quota. Large mode=max exports started evicting old test caches. The team needs intermediate layers for one service only and cannot raise its quota. The cost of exporting intermediate results now exceeds the time saved on the other services.", "Kho GitHub Actions dùng chung hạn mức cache. Bản xuất mode=max lớn bắt đầu đẩy cache kiểm thử cũ ra. Chỉ một dịch vụ cần tầng trung gian và nhóm không thể tăng hạn mức. Chi phí xuất kết quả trung gian nay lớn hơn thời gian tiết kiệm ở các dịch vụ còn lại."],
-  ask: ["Which change best fits the constraint?","Thay đổi nào hợp với giới hạn này?"],
-  options: [
-    ["Reserve max for that service","Chỉ dùng max cho dịch vụ cần nó"],
-    ["Export every branch again","Xuất lại trên mọi nhánh"],
-    ["Use max for all tests too","Dùng max cho mọi lượt kiểm thử"],
-    ["Change the release tag only","Chỉ đổi tag phát hành"]
-  ],
-  show: "cache-to: type=gha,mode=max",
-},
-{
-  kind: "interview",
-  title: ["Choosing a CI store","Chọn kho cho CI"],
-  terms: [],
-  answer: [
-    ["I had two teams building the same service on different CI systems. I used a separate registry reference and exported with mode=max from the trusted main job. The review jobs only imported it. I verified the install step on a fresh worker after a source edit. The downside was more storage and upload time, so I measured both costs and set a retention policy. For a small single-stage image I would consider inline caching instead. I also checked whether the builder supported export.","Em từng có hai nhóm dựng cùng dịch vụ trên hai hệ CI. Em dùng tag riêng trong kho ảnh và xuất mode=max từ việc đáng tin trên nhánh chính. Lượt duyệt chỉ nhập cache. Em kiểm bước cài trên máy mới sau khi sửa mã. Điểm trừ là tốn thêm dung lượng và thời gian tải lên nên em đo cả hai rồi đặt thời hạn lưu. Với ảnh nhỏ chỉ có một stage, em cân nhắc cache inline. Em còn kiểm bộ dựng có hỗ trợ xuất không."]
-  ],
-  hints: [
-    ["Who can write?","Ai được ghi?"],
-    ["Which layers must travel?","Tầng nào cần chuyển?"]
-  ],
-  mistakes: [
-    ["You choose inline for all stages. It supports min only.","Bạn chọn inline cho mọi stage vì đỡ tạo kho. Thật ra nó chỉ hỗ trợ min."],
-    ["You compare two warm runs. Local cache hides errors.","Bạn so hai lượt ấm vì muốn nhanh. Thật ra cache cục bộ che lỗi."]
-  ],
-  ask: ["How would you share a slow build stage across CI systems?","Bạn chia sẻ stage dựng chậm giữa nhiều hệ CI thế nào?"],
-  rubric: [
-    ["Chooses a backend","Chọn kho"],
-    ["Uses max","Dùng max"],
-    ["Tests fresh worker","Thử máy mới"],
-    ["Measures cost","Đo chi phí"]
-  ],
-  follow: ["What if the default driver rejects export?","Nếu driver mặc định từ chối xuất thì sao?"],
-  followAnswer: ["Check the image store. A separate docker-container builder supports export on older setups.","Hãy xem kho ảnh. Bộ dựng docker-container riêng hỗ trợ xuất trên cấu hình cũ."],
-},
+{ kind:'read', title:['Where are the other four megabytes?','Bốn MB kia nằm ở đâu?'], terms:['stage','cache'],
+  story:['A CI machine is thrown away after every job, so Bình saves the cache in a folder that can be stored somewhere else. He tries both modes, `min` and `max`, with the Dockerfile below. Its first stage writes a file of about 4 MB.',
+    'Máy CI chạy xong mỗi job là bị xoá, nên Bình lưu cache ra một thư mục để cất ở chỗ khác. Bạn ấy thử cả hai chế độ `min` và `max` với Dockerfile bên dưới. Stage đầu của nó ghi ra một tệp cỡ 4 MB.'],
+  show:'c54a#doc',
+  ask:['What does `cache-max` contain that `cache-min` lacks?','`cache-max` có gì mà `cache-min` không có?'],
+  options:[['The layers of the stage `prep`','Các tầng của stage `prep`'],
+    ['The finished image, ready to be started','Ảnh hoàn chỉnh, chạy được ngay'],
+    ['The base image `alpine:3.20`','Ảnh nền `alpine:3.20`'],
+    ['The Dockerfile and the context','Dockerfile và context']],
+  answer:[['The folders look the same from outside, the size tells them apart. 7.4 minus 3.5 is about 4 MB, the size of `/raw.bin` in the stage `prep`. `min` saves only the layers that end up in the finished image, `max` saves those of all stages.',
+      'Nhìn từ ngoài hai thư mục giống hệt nhau, chỉ dung lượng là khác. 7,4 trừ 3,5 còn khoảng 4 MB, đúng bằng `/raw.bin` trong stage `prep`. `min` chỉ lưu những tầng có mặt trong ảnh cuối, `max` lưu tầng của mọi stage.'],
+    ['Neither folder is an image that you can run, both are material for the next build. The base layer is in both, because it belongs to the final image. Dockerfile and context come from Git and are not part of a cache.',
+      'Cả hai đều không phải là ảnh chạy được, chúng là vật liệu cho lượt dựng sau. Tầng của ảnh nền thì bên nào cũng có vì nó thuộc ảnh cuối. Còn Dockerfile và context lấy từ Git, không nằm trong cache.'],
+    ['In a multi-stage build the slow work is usually in the first stages. With `min`, a new CI machine then repeats exactly the slow part, and people say "the cache does not work".',
+      'Dựng nhiều stage thì việc chậm thường nằm ở các stage đầu. Dùng `min` thì máy CI mới phải làm lại đúng phần chậm đó, và mọi người bảo nhau "cache không ăn thua".']],
+  hints:[['Compute the difference between the two sizes.','Lấy hai dung lượng trừ cho nhau.'],
+    ['Which step in the Dockerfile writes about that much?','Bước nào trong Dockerfile ghi ra cỡ đó?']],
+  mistakes:[['You compare only the lists of names. They are the same in both folders.',
+      'Bạn chỉ so danh sách tên rồi kết luận hai bên như nhau vì trông giống hệt. Thật ra phải xem dung lượng.'],
+    ['You always take `max`. It costs time for the upload, and an image with one stage gains nothing from it.',
+      'Bạn lúc nào cũng chọn `max` vì nghĩ nhiều hơn là tốt hơn. Thật ra tải lên lâu hơn, và ảnh chỉ có một stage thì chẳng lợi gì.']] },
+{ kind:'predict', title:['New machine, new package','Máy mới, thêm gói mới'], terms:['cache mount','lockfile'],
+  story:['Every CI job runs on a fresh machine. It imports the layer cache from the registry, saved with `mode=max`. In this commit somebody has added a package, so the lockfile is different from the last build.',
+    'Mỗi job CI chạy trên một máy mới tinh. Nó nạp cache tầng từ kho ảnh, đã lưu với `mode=max`. Trong commit này có người thêm một thư viện, nên tệp khoá khác với lượt dựng trước.'],
+  show:'FROM node:22-alpine\nWORKDIR /app\nCOPY package.json package-lock.json ./\nRUN --mount=type=cache,target=/root/.npm npm ci',
+  ask:['What does `npm ci` find in `/root/.npm`?','`npm ci` sẽ thấy gì trong `/root/.npm`?'],
+  options:[['Nothing, it has to download every package','Không có gì, phải tải lại mọi gói'],
+    ['All packages except the new one','Mọi gói, trừ gói mới thêm'],
+    ['All packages, `npm ci` is skipped','Đủ mọi gói, `npm ci` được bỏ qua'],
+    ['The folder `node_modules` of the last job','Thư mục `node_modules` của job trước']],
+  answer:[['The saved cache consists of layers. A cache mount is not a layer, it lives on the machine where the build ran, and that machine is gone. So the folder is empty here.',
+      'Cache lưu lên kho gồm các tầng. Cache mount không phải là tầng, nó nằm trên chính máy đã chạy lượt dựng, mà máy đó thì không còn nữa. Vì vậy ở đây thư mục này trống.'],
+    ['"All except the new one" is true on your laptop, where the mount survives. The step cannot be skipped because the lockfile has changed. And `node_modules` belongs to the finished step, it has never been in `/root/.npm`.',
+      '"Mọi gói trừ gói mới" thì đúng trên laptop của bạn, nơi mount còn lại. Bước này không bỏ qua được vì tệp khoá đã đổi. Còn `node_modules` là kết quả của bước, nó chưa bao giờ nằm trong `/root/.npm`.'],
+    ['Teams solve this in different ways: a build machine that is not thrown away, the package cache of the CI service, or simply living with one slow build per new package. Measure how often it happens before you build something clever.',
+      'Mỗi nhóm giải quyết một kiểu: dùng một máy dựng không bị xoá, dùng phần lưu gói của dịch vụ CI, hoặc chấp nhận mỗi lần thêm gói thì chậm một lượt. Hãy đo xem chuyện đó xảy ra bao nhiêu lần rồi hẵng làm thứ gì cầu kỳ.']],
+  hints:[['Where does a cache mount live?','Cache mount nằm ở đâu?'],
+    ['What exactly is exported with mode=max?','mode=max xuất ra đúng những gì?']],
+  mistakes:[['You read "max" as "everything". It means the layers of all stages.',
+      'Bạn hiểu max là lưu hết mọi thứ vì cái tên nghe như vậy. Thật ra nó chỉ là tầng của mọi stage.'],
+    ['You remove the mount because it is useless in CI. On the laptops of the team it saves time every day.',
+      'Bạn gỡ mount đi vì thấy nó vô ích trên CI. Thật ra trên laptop của cả nhóm thì ngày nào nó cũng tiết kiệm thời gian.']] },
+{ kind:'order', title:['Main writes, the review reads','Nhánh main ghi, lượt duyệt đọc'], terms:['registry','cache'],
+  story:['The cache of a shop lies in the registry under its own tag, `team/shop:buildcache`. The job on the branch main may write it. A review job runs on another new machine, may only read, and tests the image it has built. Both have to log in first, and the job on main runs first.',
+    'Cache của cửa hàng nằm trên kho ảnh dưới một tag riêng là `team/shop:buildcache`. Job trên nhánh main được phép ghi. Job duyệt mã chạy trên một máy mới khác, chỉ được đọc, và phải thử ảnh nó vừa dựng. Job nào cũng phải đăng nhập trước, và job trên main chạy trước.'],
+  ask:['Put the commands of both jobs in the order in which they run.','Xếp lệnh của cả hai job theo thứ tự chạy.'],
+  steps:['main$ docker login','main$ docker buildx build --cache-to type=registry,ref=team/shop:buildcache,mode=max --push -t team/shop:main .','review$ docker login','review$ docker buildx build --cache-from type=registry,ref=team/shop:buildcache --load -t shop:review .','review$ docker run --rm shop:review npm test'],
+  answer:[['`--cache-to` saves, `--cache-from` reads. The review job has only the second option, and `--load` puts its image on its own machine instead of the registry. Then the test can start it.',
+      '`--cache-to` để ghi, `--cache-from` để đọc. Job duyệt chỉ có tuỳ chọn thứ hai, và `--load` đưa ảnh về chính máy của nó thay vì lên kho. Có ảnh rồi mới chạy được phép thử.'],
+    ['If every branch wrote to the same tag, the last one would win, and an unfinished branch could push its layers to everybody. Separate tags for cache and release keep both readable.',
+      'Nếu nhánh nào cũng ghi vào cùng một tag thì nhánh ghi sau thắng, và một nhánh đang làm dở có thể đẩy tầng của mình cho mọi người dùng. Tách tag cache với tag phát hành thì nhìn vào cũng dễ hiểu.'],
+    ['Write access is also a question of safety: a pull request from a stranger must never be able to change what the next release is built from.',
+      'Quyền ghi còn là chuyện an toàn: một pull request của người lạ không bao giờ được phép thay đổi thứ mà bản phát hành sau sẽ dựa vào.']],
+  hints:[['The names in front of the commands tell you the machine.','Chữ đứng trước mỗi lệnh cho biết máy nào.'],
+    ['Nobody can read a cache that has not been written.','Cache chưa ai ghi thì chưa ai đọc được.']],
+  mistakes:[['You use the tag `team/shop:main` for the cache as well. The cache then replaces your release.',
+      'Bạn dùng luôn tag `team/shop:main` cho cache vì đỡ phải đặt thêm tên. Thật ra cache sẽ ghi đè lên bản phát hành.'],
+    ['You leave out `--load`. Depending on the builder, the image is then not on the machine and the test cannot find it.',
+      'Bạn bỏ `--load` vì trên laptop không cần. Thật ra tuỳ bộ dựng, thiếu nó thì ảnh không nằm trên máy và bước thử không tìm thấy.']] },
+{ kind:'manual', lab:'c54a', title:['Pack the whole cache','Đóng gói đủ cả cache'], terms:['cache','stage'],
+  story:['Tonight the build moves to a new machine. The first stage of the image in `label` needs a long time in real life, and the new machine should not repeat it. Save the cache in a folder that you could carry over, with the layers of every stage.',
+    'Tối nay việc dựng ảnh chuyển sang máy mới. Stage đầu của ảnh trong `label` ngoài đời chạy rất lâu, máy mới không nên làm lại nó. Hãy lưu cache ra một thư mục mang đi được, trong đó có tầng của mọi stage.'],
+  steps:[['Read `label/Dockerfile` and find the stage whose layers are not in the final image.','Đọc `label/Dockerfile` và tìm stage có tầng không nằm trong ảnh cuối.'],
+    ['Build `dkp-c54a:ok` from `label` with the label `dkp.lab=c54a` and export the cache with `--cache-to` to the folder `cache-label`, which lies beside `label`. Use the type `local`.','Dựng `dkp-c54a:ok` từ `label` với nhãn `dkp.lab=c54a`, đồng thời xuất cache bằng `--cache-to` ra thư mục `cache-label` nằm cạnh `label`. Dùng type `local`.'],
+    ['Choose the mode that also saves the layers of the first stage, and check the size with `du -sh cache-label`.','Chọn chế độ lưu được cả tầng của stage đầu, rồi xem dung lượng bằng `du -sh cache-label`.']],
+  answer:[['`--cache-to type=local,dest=cache-label,mode=max` writes the folder. `index.json` is the table of contents, the data lie in `blobs`. On the other machine `--cache-from type=local,src=cache-label` reads it.',
+      '`--cache-to type=local,dest=cache-label,mode=max` ghi ra thư mục đó. `index.json` là mục lục, còn dữ liệu nằm trong `blobs`. Sang máy kia thì đọc bằng `--cache-from type=local,src=cache-label`.'],
+    ['Without `mode=max` you get `min`, and the 4 MB of the stage `prep` are missing. The folder must not lie inside `label`, because then it would be part of the context of the next build. `docker save` is something else: it writes the finished image.',
+      'Không ghi `mode=max` thì mặc định là `min`, và 4 MB của stage `prep` sẽ thiếu. Thư mục này cũng không được nằm trong `label`, vì khi đó nó thành một phần của context ở lượt sau. Còn `docker save` là chuyện khác: nó ghi ra ảnh đã xong.'],
+    ['With GitHub Actions you would write `type=gha`, for several CI systems `type=registry`. The words change, the question min or max stays.',
+      'Với GitHub Actions bạn sẽ ghi `type=gha`, dùng nhiều hệ CI thì ghi `type=registry`. Chữ thì khác, câu hỏi min hay max thì vẫn vậy.']],
+  hints:[['The option takes a list: type, dest and mode.','Tuỳ chọn này nhận một dãy: type, dest và mode.'],
+    ['If the folder is smaller than 4 MB, something is missing.','Thư mục nhỏ hơn 4 MB thì còn thiếu.']],
+  mistakes:[['You write `--cache-from` because you think of the new machine. This machine has to write first.',
+      'Bạn gõ `--cache-from` vì đang nghĩ tới máy mới. Thật ra máy này phải ghi ra trước đã.'],
+    ['You check only that the folder exists. With `mode=min` it exists, too.',
+      'Bạn thấy có thư mục là yên tâm vì lệnh không báo lỗi. Thật ra dùng `mode=min` cũng có thư mục y như vậy.']] },
+{ kind:'manual', lab:'c54b', title:['Only main may write','Chỉ nhánh main được ghi'], terms:['cache'],
+  story:['The script `ci.sh` receives the name of the branch in the variable BRANCH and builds the image from `svc`. At the moment every branch overwrites the shared cache `cache-svc`, and none of them reads it. Repair the script: all branches read, only `main` writes.',
+    'Script `ci.sh` nhận tên nhánh qua biến BRANCH và dựng ảnh từ `svc`. Hiện giờ nhánh nào cũng ghi đè lên cache dùng chung `cache-svc`, mà chẳng nhánh nào đọc nó. Hãy sửa script: mọi nhánh đều đọc, chỉ `main` được ghi.'],
+  steps:[['Run `BRANCH=fix-typo bash ci.sh` and look for a line about importing a cache. There is none.','Chạy `BRANCH=fix-typo bash ci.sh` và tìm dòng nói về việc nạp cache. Hiện chưa có dòng nào.'],
+    ['Let every run read the folder `cache-svc` with `--cache-from`.','Cho mọi lượt chạy đọc thư mục `cache-svc` bằng `--cache-from`.'],
+    ['Add `--cache-to` only when BRANCH is `main`. Keep the tag `dkp-c54b:ok` and the label `dkp.lab=c54b`.','Chỉ thêm `--cache-to` khi BRANCH là `main`. Giữ nguyên tag `dkp-c54b:ok` và nhãn `dkp.lab=c54b`.'],
+    ['Try both branches.','Thử với cả hai nhánh.']],
+  answer:[['The build command is the same for all, only one part is optional. In Bash an array is the clean way: it stays empty for a branch and holds the two words of `--cache-to` for main. The log then shows `importing cache manifest from local`.',
+      'Lệnh dựng thì nhánh nào cũng như nhau, chỉ có một phần là tuỳ trường hợp. Trong Bash, dùng mảng là gọn nhất: với nhánh khác thì mảng rỗng, với main thì nó chứa hai chữ của `--cache-to`. Khi đó log sẽ hiện `importing cache manifest from local`.'],
+    ['Two complete commands in an `if` work as well, but soon somebody changes one and forgets the other. The script compares the folder before and after a run of `fix-typo`: not one byte may differ.',
+      'Viết hai lệnh đầy đủ trong `if` cũng chạy, nhưng rồi sẽ có người sửa bên này mà quên bên kia. Script kiểm so thư mục trước và sau khi chạy `fix-typo`: không được khác một byte nào.'],
+    ['GitHub follows the same idea by itself: a pull request can read the cache of main, but what it writes stays with the pull request.',
+      'GitHub vốn cũng làm theo ý này: pull request đọc được cache của main, nhưng thứ nó ghi ra thì chỉ nằm lại với pull request đó.']],
+  hints:[['Reading uses src, writing uses dest.','Đọc thì dùng src, ghi thì dùng dest.'],
+    ['Which part of the command must disappear when BRANCH is not main?','Phần nào của lệnh phải biến mất khi BRANCH không phải main?']],
+  mistakes:[['You leave the option in and only empty its value: `--cache-to ""`. Docker reports an error then.',
+      'Bạn để nguyên `--cache-to` rồi cho giá trị rỗng vì đỡ phải sửa nhiều. Thật ra Docker sẽ báo lỗi, phải bỏ cả tuỳ chọn.'],
+    ['You protect main by comparing with `!=`. Then every branch writes except main.',
+      'Bạn viết ngược điều kiện vì vội. Thật ra khi đó nhánh nào cũng ghi, chỉ riêng main là không.']] },
+{ kind:'incident', title:['The cache that pushes others out','Cache của mình đẩy cache người khác'], terms:['cache'],
+  story:['Ten services share the cache space of one repository on GitHub, 10 GB in all. Since last week all ten save with `mode=max`. Now builds that used to be fast start from zero again and again, and the old entries are gone from the list. Only the service `video` has a slow first stage.',
+    'Mười dịch vụ dùng chung chỗ chứa cache của một kho mã trên GitHub, tổng cộng 10 GB. Từ tuần trước cả mười đều lưu với `mode=max`. Giờ những lượt dựng vốn nhanh cứ phải làm lại từ đầu, và các mục cũ đã biến khỏi danh sách cache. Chỉ riêng dịch vụ `video` có stage đầu chạy lâu.'],
+  show:'cache-from: type=gha\ncache-to: type=gha,mode=max',
+  ask:['Which change fits the cause?','Thay đổi nào đúng với nguyên nhân?'],
+  options:[['`mode=max` for `video` only, `min` for the others','Chỉ `video` dùng `mode=max`, còn lại dùng `min`'],
+    ['`mode=max` on every branch, not only on main','Dùng `mode=max` cho mọi nhánh, không riêng main'],
+    ['`--no-cache` for the nine fast services','Dùng `--no-cache` cho chín dịch vụ nhanh'],
+    ['A new release tag for each of the ten services','Đặt tag phát hành mới cho cả mười dịch vụ']],
+  answer:[['The space is limited. When it is full, GitHub removes entries that have not been used for a while. Ten services with all their middle layers fill it so fast that nobody finds yesterday\'s entry. Nine of them gain nothing from those layers.',
+      'Chỗ chứa có hạn. Đầy thì GitHub xoá bớt những mục lâu không dùng. Mười dịch vụ cùng lưu cả tầng trung gian thì đầy nhanh tới mức chẳng ai còn thấy mục của hôm qua. Mà chín dịch vụ trong đó có lợi gì từ các tầng ấy đâu.'],
+    ['Saving on every branch makes it worse. Without cache the nine are slow for certain. Release tags belong to the registry and have nothing to do with this space.',
+      'Lưu ở mọi nhánh thì càng tệ hơn. Không dùng cache thì chín dịch vụ kia chắc chắn chậm. Còn tag phát hành nằm ở kho ảnh, chẳng liên quan gì tới chỗ chứa này.'],
+    ['Give each service its own `scope=` as well, otherwise they overwrite each other under the same name. And if 10 GB are still not enough, a cache in the registry is the next step.',
+      'Cũng nên đặt cho mỗi dịch vụ một `scope=` riêng, không thì chúng ghi đè nhau dưới cùng một tên. Nếu 10 GB vẫn chưa đủ thì bước tiếp theo là đưa cache lên kho ảnh.']],
+  hints:[['Something is full. What fills it?','Có một chỗ đang đầy. Thứ gì làm nó đầy?'],
+    ['Who really needs the layers of the first stage?','Ai thật sự cần tầng của stage đầu?']],
+  mistakes:[['You look for the reason in the Dockerfiles. They have not changed, the way of saving has.',
+      'Bạn đi soi Dockerfile của từng dịch vụ vì chúng chậm đi. Thật ra Dockerfile không đổi, cách lưu cache mới đổi.'],
+    ['You delete all entries by hand. A few days later the space is full again.',
+      'Bạn xoá tay hết các mục vì muốn lấy lại chỗ. Thật ra vài hôm sau lại đầy như cũ.']] },
+{ kind:'interview', title:['Fast builds on throw-away machines','Dựng nhanh trên máy dùng một lần'], terms:[],
+  ask:['Your CI starts every job on a clean machine, and each build takes 8 minutes. How do you bring that down?','CI của bạn chạy mỗi job trên một máy sạch, lượt dựng nào cũng mất 8 phút. Bạn giảm xuống bằng cách nào?'],
+  answer:[['A clean machine has no cache, so I have to bring one. First I check that the Dockerfile deserves it: package files before the code, slow steps at the top. Then I save the cache from the main branch in the registry with mode=max, because the slow npm ci is in the first stage, and every job reads it. In our project a normal change went from eight minutes to under two. I test it on a really fresh runner, not on my laptop. The price is the upload after each build on main and the space in the registry, so I set a rule that removes old cache tags. Review jobs only get read access.',
+    'Máy sạch thì không có cache, nên em phải mang cache tới. Trước tiên em xem Dockerfile có đáng để lưu chưa: tệp khai gói chép trước mã, bước chậm nằm trên. Rồi em cho nhánh main lưu cache lên kho ảnh với mode=max, vì npm ci chậm nằm ở stage đầu, còn job nào cũng đọc được. Ở dự án của nhóm em, một thay đổi bình thường từ tám phút còn dưới hai phút. Em thử trên một runner mới thật sự chứ không thử trên laptop. Đổi lại phải tải lên sau mỗi lượt main và tốn chỗ trên kho, nên em đặt lịch xoá tag cache cũ. Job duyệt mã chỉ có quyền đọc.']],
+  rubric:[['Knows why the machine is slow','Hiểu vì sao máy sạch thì chậm'],
+    ['Puts the Dockerfile in order first','Sửa thứ tự Dockerfile trước'],
+    ['Explains min and max','Giải thích được min và max'],
+    ['Thinks about who may write','Nghĩ tới việc ai được ghi']],
+  follow:['A colleague adds one package, and the build takes 8 minutes again. Did your cache fail?','Đồng nghiệp thêm một thư viện, lượt đó lại mất 8 phút. Cache của bạn hỏng à?'],
+  followAnswer:['No. The lockfile changed, so npm ci runs, and a cache mount is not exported. That is the expected slow case.','Không ạ. Tệp khoá đổi nên npm ci phải chạy, mà cache mount thì không được xuất theo. Đó là trường hợp chậm đã biết trước.'],
+  hints:[['Which steps should be skipped on a normal day?','Ngày bình thường thì những bước nào nên được bỏ qua?'],
+    ['Where could a cache live, if the machine is thrown away?','Máy bị xoá thì cache có thể nằm ở đâu?']],
+  mistakes:[['You ask for a stronger machine at once. It downloads the same packages again.',
+      'Bạn xin máy mạnh hơn trước tiên vì đó là cách dễ nhất. Thật ra máy mạnh cũng vẫn phải tải lại từng ấy gói.'],
+    ['You measure on your laptop. It always has a cache.',
+      'Bạn đo trên laptop rồi báo kết quả vì tiện. Thật ra laptop lúc nào cũng có sẵn cache.']] },
 ]

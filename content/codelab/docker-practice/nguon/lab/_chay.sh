@@ -19,6 +19,18 @@ cp "$nguon"/* "$work/bai/"
 cd "$work/bai"
 [ -f setup.sh ] || rm -f cleanup.sh   # lab chỉ để thu output thì dọn bằng DON, DON_ANH
 _ma=0
+case $DKP_LAB in
+  c[789][1-5][ab])
+    unset COMPOSE_FILE COMPOSE_PROFILES COMPOSE_PROJECT_NAME COMPOSE_ENV_FILES
+    for type in network volume; do
+      existing=$(docker "$type" ls -q --filter "name=dkp-$DKP_LAB") || exit 1
+      if [ -n "$existing" ]; then echo "Đã có $type của $DKP_LAB" >&2; exit 1; fi
+    done
+    if [ -n "$(docker ps -aq --filter "name=dkp-$DKP_LAB")" ]; then
+      echo "Đã có container của $DKP_LAB" >&2
+      exit 1
+    fi ;;
+esac
 don() {
   _loi=$?
   trap - EXIT
@@ -31,6 +43,20 @@ don() {
   for anh in ${DON_ANH:-}; do
     if docker image inspect "$anh" >/dev/null 2>&1; then docker image rm "$anh" >&2 || _loi=1; fi
   done
+  case $DKP_LAB in
+    c[789][1-5][ab])
+      for type in network volume; do
+        if [ -n "$(docker "$type" ls -q --filter "label=dkp.lab=$DKP_LAB")" ]; then
+          echo "CÒN SÓT $type của $DKP_LAB" >&2
+          _loi=1
+        fi
+      done ;;
+  esac
+  # Dựng lại cùng một tag thì bản cũ còn đó dưới dạng <none>, chỉ nhãn mới nhận ra được.
+  if [[ $DKP_LAB =~ ^c[456] ]]; then
+    for ma in $(docker images -aq --no-trunc --filter "label=dkp.lab=$DKP_LAB" | sort -u); do docker image rm -f "$ma" >&2 || _loi=1; done
+    [ -z "$(docker images -aq --filter "label=dkp.lab=$DKP_LAB")" ] || { echo "CÒN SÓT ảnh mang nhãn $DKP_LAB" >&2; _loi=1; }
+  fi
   if [ -n "$(docker ps -aq --filter "label=dkp.lab=$DKP_LAB")$(docker images -q --filter "reference=dkp-$DKP_LAB*:*")" ]; then
     echo "CÒN SÓT container hoặc ảnh của $DKP_LAB" >&2; _loi=1
   fi

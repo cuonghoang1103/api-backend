@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 set -eu
-cat > ctx/Dockerfile <<'EOF'
-FROM alpine:3.20
-COPY list /list
-CMD ["awk","$2 == \"tiny\"","/list"]
-EOF
-docker build --progress=plain --label dkp.lab=c65a -t dkp-c65a:ok ctx
-docker run --rm --pull=never --name dkp-c65a-run --label dkp.lab=c65a dkp-c65a:ok
+docker run --rm dkp-c65a:api
+cat > find.sh <<'TXT'
+#!/usr/bin/env bash
+# bash find.sh <package>   in tag và phiên bản của mỗi ảnh có gói đó / print tag and version per image
+set -eu
+for tag in $(docker images --filter label=dkp.lab=c65a --format '{{.Tag}}'); do
+  docker run --rm "dkp-c65a:$tag" | awk -v goi="$1" -v tag="$tag" '$1 == goi {print tag, $2}'
+done
+TXT
+bash find.sh tiny

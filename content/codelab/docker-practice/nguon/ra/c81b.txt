@@ -1,0 +1,13 @@
+### loi
+$ docker network rm dkp-c81b-spring
+Error response from daemon: error while removing network: network dkp-c81b-spring has active endpoints (name:"dkp-c81b-old" id:"77a227de83bd")
+exit status 1
+$ docker network inspect dkp-c81b-spring -f '{{range .Containers}}{{.Name}}{{end}}'
+dkp-c81b-old
+$ docker ps --filter name=dkp-c81b-old --format '{{.Names}} · {{.Image}} · {{.Status}}'
+dkp-c81b-old · alpine:3.20 · Up Less than a second
+### kiem
+$ bash check.sh
+ready
+db: 0 default route · app: 1
+ĐẠT

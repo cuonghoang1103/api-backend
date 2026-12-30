@@ -1,0 +1,7 @@
+### kiem
+$ bash check.sh
+default        -> edition 42|shift day
+SHIFT=night    -> edition 42|shift night
+own command    -> <job one>
+no EDITION     -> refused
+ĐẠT

@@ -1,59 +1,43 @@
+// 4.7 Hai bài tổng hợp Chương 4
 export default [
-{
-  kind: "manual",
-  title: ["A release notice","Thông báo phát hành"],
-  terms: [],
-  answer: [
-    ["The image carries the notice and a local probe. Publishing maps a host port to the server.","Ảnh mang thông báo và phép kiểm nội bộ. Lệnh mở cổng nối cổng máy với máy chủ web."],
-    ["EXPOSE cannot publish the port. A check inside the container does not test the host mapping.","EXPOSE không mở cổng ra máy. Phép kiểm bên trong container không thử được ánh xạ bên ngoài."],
-    ["Check both the health state and the text served to a client.","Hãy kiểm cả trạng thái sức khoẻ lẫn nội dung trả cho khách."]
-  ],
-  hints: [
-    ["What directory does nginx serve?","Nginx phục vụ thư mục nào?"],
-    ["Which address belongs to the probe?","Địa chỉ nào dành cho phép kiểm?"]
-  ],
-  mistakes: [
-    ["You use the host port in the probe. The server listens on 80.","Bạn dùng cổng máy trong phép kiểm vì thấy curl gọi được. Thật ra máy chủ web nghe ở 80."],
-    ["You copy drafts alongside the page. A client could fetch them.","Bạn chép bản nháp cùng trang vì muốn giữ lịch sử. Thật ra khách có thể tải được."]
-  ],
-  story: ["A support team wants a local preview of a release notice. The preview must show only approved text and provide a health check before the team shares the page.", "Nhóm hỗ trợ cần xem trước thông báo phát hành trên máy. Bản thử chỉ được hiện nội dung đã duyệt và phải có phép kiểm sức khoẻ trước khi nhóm chia sẻ trang."],
-  lab: "c47a",
-  hide: true,
-  steps: [
-    ["Read `ctx/site` and `ctx/drafts`. Exclude drafts with `ctx/.dockerignore`.","Xem `ctx/site` và `ctx/drafts`. Loại bản nháp bằng `ctx/.dockerignore`."],
-    ["Use `nginx:1.27-alpine` and copy the site contents to `/usr/share/nginx/html`. Keep the inherited start command and stop signal.","Dùng `nginx:1.27-alpine` rồi chép nội dung site vào `/usr/share/nginx/html`. Giữ lệnh khởi động và tín hiệu dừng kế thừa."],
-    ["Set label `release=preview`, document port 80 and add a health check with `wget -qO- http://127.0.0.1/` every 2 seconds.","Đặt nhãn `release=preview`, khai cổng 80 và thêm phép kiểm bằng `wget -qO- http://127.0.0.1/` mỗi 2 giây."],
-    ["Build `dkp-c47a:ok` with label `dkp.lab=c47a` from `ctx`.","Dựng `dkp-c47a:ok` từ `ctx` với nhãn `dkp.lab=c47a`."],
-    ["Start `dkp-c47a-web` in the background with label `dkp.lab=c47a` and publish `127.0.0.1:28471:80`.","Chạy nền `dkp-c47a-web` với nhãn `dkp.lab=c47a` và mở `127.0.0.1:28471:80`."],
-    ["Read the logs, wait for healthy status and check the page with `curl -fsS http://127.0.0.1:28471/`.","Đọc log, chờ trạng thái healthy rồi kiểm trang bằng `curl -fsS http://127.0.0.1:28471/`."]
-  ],
-},
-{
-  kind: "manual",
-  title: ["A handover at the desk","Bàn giao ca trực"],
-  terms: [],
-  answer: [
-    ["The build writes the edition once. The shell expands the current shift. The script passes all arguments to the selected command.","Lượt dựng ghi số kỳ một lần. Shell khai triển ca hiện tại. Script chuyển đủ tham số cho lệnh đã chọn."],
-    ["A hardcoded command would ignore overrides. An unquoted argument list splits job names.","Viết cứng lệnh sẽ bỏ qua lệnh thay thế. Danh sách tham số không bọc nháy sẽ tách tên việc."],
-    ["Keep preparation messages separate from printed data.","Hãy tách thông báo chuẩn bị khỏi dữ liệu in."]
-  ],
-  hints: [
-    ["Which value belongs in a file?","Giá trị nào cần nằm trong tệp?"],
-    ["Which line hands over PID 1?","Dòng nào bàn giao PID 1?"]
-  ],
-  mistakes: [
-    ["You set the edition only at runtime. The file is missing.","Bạn chỉ đặt số kỳ lúc chạy vì muốn dễ đổi. Thật ra tệp vẫn thiếu."],
-    ["You print readiness on stdout. It mixes with the data.","Bạn in báo sẵn sàng ra stdout vì muốn xem ngay. Thật ra thông báo lẫn vào dữ liệu."]
-  ],
-  story: ["A desk printer needs its edition fixed during the build. The shift can change at runtime and the operator must be able to replace the print command.", "Máy in quầy cần cố định số kỳ khi dựng ảnh. Ca trực có thể đổi lúc chạy và người vận hành phải thay được lệnh in."],
-  lab: "c47b",
-  hide: true,
-  steps: [
-    ["Read `ctx/start` and `ctx/Dockerfile`. Set `WORKDIR /desk` and copy the script with mode 755.","Đọc `ctx/start` và `ctx/Dockerfile`. Đặt `WORKDIR /desk` rồi chép script với quyền 755."],
-    ["Write `ARG EDITION` to the file `edition` during build and give `SHIFT` the default `day` through ENV.","Ghi `ARG EDITION` vào tệp `edition` lúc dựng và đặt mặc định `day` cho `SHIFT` bằng ENV."],
-    ["Make the entry script check that the edition file is nonempty, print `ready` to stderr and hand over the command with arguments intact.","Cho script kiểm tệp edition có nội dung, in `ready` ra stderr rồi bàn giao nguyên lệnh và tham số."],
-    ["Set the default command to print the edition and shift on separate lines. Build `dkp-c47b:ok` with label `dkp.lab=c47b` and `--build-arg EDITION=42`.","Đặt lệnh mặc định in số kỳ và ca trên hai dòng. Dựng `dkp-c47b:ok` với nhãn `dkp.lab=c47b` và `--build-arg EDITION=42`."],
-    ["Try `-e SHIFT=night` and replace the command with `printf \"<%s>\" \"job one\"` in a separate run.","Thử `-e SHIFT=night` rồi thay lệnh bằng `printf \"<%s>\" \"job one\"` ở lượt riêng."]
-  ],
-},
+{ kind:'manual', lab:'c47a', title:['The release notice goes online','Đưa thông báo phát hành lên trang'], terms:['healthcheck','port mapping','context'],
+  story:['The support team wants to see the notice for version 3 on this machine before customers do. The folder `notice` holds the approved page in `public` and a price list in `drafts` that nobody may see yet. The image must also tell Docker whether the page still answers.',
+    'Nhóm hỗ trợ muốn xem trước thông báo phiên bản 3 trên máy này, trước khi khách nhìn thấy. Thư mục `notice` có trang đã duyệt nằm trong `public`, còn trong `drafts` là một bảng giá chưa ai được xem. Ảnh cũng phải tự báo cho Docker biết trang còn trả lời hay không.'],
+  steps:[['Keep `drafts` out of the context with `notice/.dockerignore`.','Giữ `drafts` nằm ngoài context bằng `notice/.dockerignore`.'],
+    ['Write `notice/Dockerfile`: base `nginx:1.27-alpine`, the content of `public` in `/usr/share/nginx/html`, the label `release=preview`, port 80 noted with EXPOSE.','Viết `notice/Dockerfile`: nền `nginx:1.27-alpine`, nội dung của `public` nằm trong `/usr/share/nginx/html`, nhãn `release=preview`, ghi chú cổng 80 bằng EXPOSE.'],
+    ['Add a HEALTHCHECK every 2 seconds that calls `http://127.0.0.1/` with `wget -qO-`.','Thêm HEALTHCHECK chạy mỗi 2 giây, dùng `wget -qO-` gọi `http://127.0.0.1/`.'],
+    ['Build `dkp-c47a:ok` from `notice` with the label `dkp.lab=c47a`.','Dựng `dkp-c47a:ok` từ `notice` với nhãn `dkp.lab=c47a`.'],
+    ['Start it in the background as `dkp-c47a-web` with the same label and `-p 127.0.0.1:28471:80`. Wait until `docker ps` says healthy, then open the page with curl.','Chạy nền với tên `dkp-c47a-web`, cùng nhãn đó và `-p 127.0.0.1:28471:80`. Chờ tới khi `docker ps` ghi healthy rồi mở trang bằng curl.']],
+  answer:[['Two addresses play a part here. The healthcheck runs inside the container and calls port 80, you call port 28471 from outside. Both must work: the first says that nginx answers, the second that the way in is open.',
+      'Ở đây có hai địa chỉ. HEALTHCHECK chạy bên trong container nên gọi cổng 80, còn bạn gọi từ ngoài vào cổng 28471. Cả hai đều phải chạy: cái đầu cho biết nginx có trả lời, cái sau cho biết lối vào đã mở.'],
+    ['EXPOSE does not open anything, `-p` does. And although `COPY public` already leaves the draft out, `.dockerignore` is still worth it: the script builds a test image with `COPY .` to see whether the draft would slip in some day.',
+      'EXPOSE không mở cổng nào cả, `-p` mới mở. Tuy `COPY public` đã bỏ bản nháp ra ngoài, `.dockerignore` vẫn đáng viết: script kiểm dựng thử một ảnh với `COPY .` để xem lỡ sau này có người viết như vậy thì bản nháp có lọt vào không.'],
+    ['A container can be `Up` while the page is dead. With a health state, Compose and your monitoring can wait for it or raise an alarm. Two seconds are for this exercise, at work 10 to 30 are common.',
+      'Container có thể vẫn ghi `Up` trong khi trang đã chết. Có trạng thái sức khoẻ thì Compose biết đường mà chờ, hệ thống theo dõi biết đường mà báo. Hai giây là cho bài tập, đi làm thường đặt 10 tới 30 giây.']],
+  hints:[['Which port does nginx know inside the container?','Ở trong container, nginx biết cổng nào?'],
+    ['A fresh container shows health: starting for a moment.','Container vừa chạy lên sẽ hiện health: starting một lúc.']],
+  mistakes:[['You let the healthcheck call port 28471, because curl uses it. Inside the container nobody listens there.',
+      'Bạn cho HEALTHCHECK gọi cổng 28471 vì curl gọi cổng đó thì được. Thật ra bên trong container chẳng có ai nghe ở cổng này.'],
+    ['You change the Dockerfile, build, and test the container that is still running. Remove it first.',
+      'Bạn sửa Dockerfile, dựng lại rồi thử ngay vì tên ảnh không đổi. Thật ra container đang chạy vẫn dùng ảnh cũ, phải xoá nó trước.']] },
+{ kind:'manual', lab:'c47b', title:['The slip for the next shift','Phiếu bàn giao cho ca sau'], terms:[],
+  story:['At the end of each shift a counter prints a slip with the edition of the form and the name of the shift. The edition is decided when the image is built. The shift is decided when the container starts, and the operator may also replace the whole command. Only a skeleton exists so far.',
+    'Cuối mỗi ca, quầy in một tờ phiếu ghi số hiệu mẫu phiếu và tên ca. Số hiệu mẫu được chốt lúc dựng ảnh. Tên ca thì tới lúc chạy container mới biết, và người vận hành còn có thể thay cả câu lệnh. Hiện mới chỉ có cái khung.'],
+  steps:[['In `counter/Dockerfile` work in `/desk`, copy `start.sh` there so that it can be executed, and write the build value EDITION into the file `/desk/edition`.','Trong `counter/Dockerfile`, làm việc ở `/desk`, chép `start.sh` vào đó sao cho chạy được, và ghi giá trị EDITION lúc dựng vào tệp `/desk/edition`.'],
+    ['Give SHIFT the default `day`.','Đặt mặc định `day` cho SHIFT.'],
+    ['`start.sh` must stop when `edition` is empty, write `ready` to stderr, and then hand over to the given command.','`start.sh` phải dừng khi `edition` trống, ghi `ready` ra stderr, rồi trao lại cho lệnh được đưa vào.'],
+    ['Without a command the container prints two lines, `edition 42` and `shift day`.','Không gõ thêm lệnh thì container in hai dòng, `edition 42` và `shift day`.'],
+    ['Build `dkp-c47b:ok` from `counter` with EDITION 42 and the label `dkp.lab=c47b`. Try `-e SHIFT=night`, and also `printf "<%s>" "job one"` as the command.','Dựng `dkp-c47b:ok` từ `counter` với EDITION bằng 42 và nhãn `dkp.lab=c47b`. Thử `-e SHIFT=night`, và thử thay lệnh bằng `printf "<%s>" "job one"`.']],
+  answer:[['Every line of the chapter has its place here. ARG and RUN fix the edition, ENV gives a default for the shift, ENTRYPOINT is the script, and CMD is the job that can be replaced. `exec "$@"` connects the last two.',
+      'Mỗi thứ học trong chương đều có chỗ của nó ở đây. ARG cùng RUN chốt số hiệu mẫu, ENV cho tên ca một giá trị mặc định, ENTRYPOINT là script, còn CMD là phần việc thay được. `exec "$@"` nối hai thứ cuối lại với nhau.'],
+    ['The CMD needs `sh -c`, because `$SHIFT` must be replaced at the start. And a build without EDITION succeeds, so somebody has to notice the empty file: here it is the script, before anything is printed.',
+      'CMD phải dùng `sh -c`, vì `$SHIFT` cần được thay lúc khởi động. Còn dựng mà thiếu EDITION thì vẫn xong, nên phải có ai đó phát hiện tệp trống: ở đây là script, trước khi in ra bất cứ thứ gì.'],
+    ['This is already the shape of a real service image: fixed facts from the build, settings from outside, a check at the start, and a program that takes over.',
+      'Đây đã là dáng dấp của một ảnh dịch vụ thật: thông tin cố định từ lúc dựng, cấu hình từ bên ngoài, một bước kiểm khi khởi động, rồi chương trình lên thay chỗ.']],
+  hints:[['Sort the values first: which one belongs to the build, which one to the start?','Phân loại trước: giá trị nào thuộc lúc dựng, giá trị nào thuộc lúc chạy?'],
+    ['If the replaced command loses a space, look at the quotes in start.sh.','Thay lệnh mà bị mất dấu cách thì xem lại dấu nháy trong start.sh.']],
+  mistakes:[['You print the slip inside `start.sh`. Then the operator cannot replace the command.',
+      'Bạn in phiếu ngay trong `start.sh` vì viết một chỗ cho gọn. Thật ra như vậy người vận hành không thay lệnh được nữa.'],
+    ['You write `ready` to stdout. A printer program would then print it on the slip.',
+      'Bạn in `ready` ra stdout vì dễ nhìn thấy. Thật ra chương trình in sẽ in luôn chữ đó lên phiếu.']] },
 ]

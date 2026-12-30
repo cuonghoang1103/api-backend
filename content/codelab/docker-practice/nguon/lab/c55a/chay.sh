@@ -1,11 +1,19 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../_chay.sh"
-bash setup.sh >&2 || exit 1
+{
+mkdir -p menu
+echo "pho" > menu/menu.txt
+cat > menu/Dockerfile <<'DOCKER'
+FROM alpine:3.20
+COPY $SRC /menu/
+CMD ["cat", "/menu/menu.txt"]
+DOCKER
+} >&2
 khoi doc
-chay 'cat ctx/Dockerfile' || exit 1
-chay 'docker build --progress=plain --label dkp.lab=c55a -t dkp-c55a:ok --check ctx'
-[ "$_ma" -ne 0 ] || exit 1
-chay 'echo $?' || exit 1
-bash cleanup.sh --yes >&2 || exit 1
-mv ctx doc-context || exit 1
+chay 'docker build --check menu; echo "exit $?"'
+im 'bash setup.sh; docker build -q -t dkp-c55a:ok tag'
+khoi truoc
+chay 'docker build --check tag 2>&1 | grep WARNING'
+chay 'docker run --rm dkp-c55a:ok ls /card'
+im 'bash cleanup.sh --yes'
 hoc

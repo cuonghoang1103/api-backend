@@ -1,0 +1,14 @@
+### doc
+$ docker history dkp-c63a:pack --format '{{.Size}}  {{.CreatedBy}}'
+0B  RUN /bin/sh -c rm /tmp/parts # buildkit
+4.1kB  RUN /bin/sh -c wc -c < /tmp/parts > /receipt…
+5MB  RUN /bin/sh -c head -c 5000000 /dev/urandom …
+0B  CMD ["/bin/sh"]
+9.44MB  ADD alpine-minirootfs-3.20.10-x86_64.tar.gz …
+$ docker run --rm dkp-c63a:pack ls /tmp
+### kiem
+$ bash check.sh
+ok  13.1MB
+old  21.1MB
+layers above 1 MB: 1
+ĐẠT

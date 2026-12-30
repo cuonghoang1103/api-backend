@@ -2315,8 +2315,8 @@ Build Cache     875       0         355.1GB   305.8GB
 <h3>The cleanup ladder</h3>
 ${slide('dk-03', 25, 'The disk clean-up ladder: climb from the bottom, more risk at each step')}
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">1 · Build cache — zero risk</span><span class="lz-t">docker builder prune -f</span><span class="lz-d">Costs only a slower next build. Often frees more than everything else combined. Start here, always.</span></div>
-  <div class="lz-step"><span class="lz-k">2 · Dangling images — zero risk</span><span class="lz-t">docker image prune -f</span><span class="lz-d">Untagged images only. Nothing can reference them by name, so nothing can break.</span></div>
+  <div class="lz-step"><span class="lz-k">1 · Build cache — costs only time</span><span class="lz-t">docker builder prune -f</span><span class="lz-d">Costs only a slower next build. Often frees more than everything else combined. Start here, always.</span></div>
+  <div class="lz-step"><span class="lz-k">2 · Dangling images — low risk</span><span class="lz-t">docker image prune -f</span><span class="lz-d">Untagged images only, and never one that a container still uses. The one thing you can lose is an old build you planned to go back to by its ID: tag that one first.</span></div>
   <div class="lz-step"><span class="lz-k">3 · Stopped containers — near-zero risk</span><span class="lz-t">docker container prune -f</span><span class="lz-d">You lose their logs and exit codes. Check for anything you still need to look at first — <code>docker ps -a --filter status=exited</code>.</span></div>
   <div class="lz-step"><span class="lz-k">4 · Old tagged images — think first</span><span class="lz-t">docker image prune -a --filter "until=336h"</span><span class="lz-d">Removes tagged images older than two weeks that no container uses. Costs a re-pull, and on a production host it may remove the image you would roll back to.</span></div>
   <div class="lz-step"><span class="lz-k">5 · Volumes — DANGEROUS</span><span class="lz-t">docker volume ls -f dangling=true, then read the list</span><span class="lz-d">Never prune volumes reflexively. Look at each one, confirm what it holds, and take a backup of anything you are unsure about. This is the step that deletes databases.</span></div>
@@ -2346,7 +2346,7 @@ Build Cache     0         0         0B        0B</div>
 <tr><td><code>docker system prune</code></td><td>stopped containers + unused networks + dangling images + build cache</td><td>volumes (unless <code>--volumes</code>, which adds anonymous ones)</td></tr>
 </table>
 <p>Every one of them accepts <code>--filter</code>, and that is the safe way to practise: give your experiments a label and prune <em>only</em> that label. This course does exactly that — every object it creates carries <code>--label dkhoc=03</code> (or <code>LABEL dkhoc=03</code> in the Dockerfile), so a demo prune can never reach the other 60-odd volumes on the machine.</p>
-<p>16.6GB from three zero-risk commands. That is the usual shape: most of what accumulates is cache and dangling layers, and clearing it requires no judgement at all.</p>
+<p>16.6GB from three low-risk commands. That is the usual shape: most of what accumulates is cache and dangling layers, and clearing it needs only two checks first: tag an old image you may still want, and save the logs of stopped containers.</p>
 
 <h3>Filters, so you keep what matters</h3>
 ${slide('dk-03', 26, 'prune -a also deletes the version you meant to roll back to')}
@@ -2533,7 +2533,7 @@ Sun 2026-08-24 04:00:00 UTC 1 day 6h  -     -       docker-prune.timer  docker-p
 </a>
 
 <div class="pitfall"><strong>Pitfall:</strong> <code>docker system prune -a --volumes</code> as a reflex when a disk fills. It removes every unused image, every stopped container, every network — and <strong>every anonymous volume not attached to a container</strong> (since Docker Engine 23 named volumes are skipped unless you also use <code>docker volume prune -a</code> — older engines took named ones too). If your database volume was anonymous — the default when Postgres runs without <code>-v</code> — and its container had already been removed, the data is gone, with no confirmation beyond a generic <code>y/N</code> that does not name what it is about to delete. There is no undo. Run the ladder above in order, never add <code>--volumes</code> to an automated job, and take a backup before any cleanup on a machine holding data you cannot recreate.</div>
-<p class="note-ct"><strong>Three things to remember.</strong> Build cache and dangling images are usually most of the problem and are risk-free to delete, so <code>docker builder prune</code> and <code>docker image prune</code> come first, always. <code>-a</code> removes images no <em>running</em> container uses, which on a server includes the release you would roll back to — use <code>--filter until=</code> with a window wider than your rollback horizon. And never automate volume pruning: name your volumes, look inside before deleting, and remember that an anonymous volume with a random name is quite often somebody's database.</p>
+<p class="note-ct"><strong>Three things to remember.</strong> Build cache and dangling images are usually most of the problem and are low-risk to delete, so <code>docker builder prune</code> and <code>docker image prune</code> come first, always. <code>-a</code> removes images no <em>running</em> container uses, which on a server includes the release you would roll back to — use <code>--filter until=</code> with a window wider than your rollback horizon. And never automate volume pruning: name your volumes, look inside before deleting, and remember that an anonymous volume with a random name is quite often somebody's database.</p>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Bài 3.5</span>
@@ -2596,8 +2596,8 @@ Build Cache     875       0         355.1GB   305.8GB
 <h3>Cái thang dọn dẹp</h3>
 ${slide('dk-03', 25, 'Thang dọn đĩa: leo từ dưới lên, rủi ro tăng mỗi bậc')}
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">1 · Bộ đệm dựng — không rủi ro</span><span class="lz-t">docker builder prune -f</span><span class="lz-d">Chỉ tốn một lượt dựng kế tiếp chậm hơn. Thường giải phóng nhiều hơn tất cả những cái còn lại cộng lại. Hãy bắt đầu từ đây, luôn luôn.</span></div>
-  <div class="lz-step"><span class="lz-k">2 · Ảnh mồ côi — không rủi ro</span><span class="lz-t">docker image prune -f</span><span class="lz-d">Chỉ những ảnh không có tag. Không gì tham chiếu tới chúng bằng tên được, nên không gì hỏng được.</span></div>
+  <div class="lz-step"><span class="lz-k">1 · Bộ đệm dựng — chỉ tốn thời gian</span><span class="lz-t">docker builder prune -f</span><span class="lz-d">Chỉ tốn một lượt dựng kế tiếp chậm hơn. Thường giải phóng nhiều hơn tất cả những cái còn lại cộng lại. Hãy bắt đầu từ đây, luôn luôn.</span></div>
+  <div class="lz-step"><span class="lz-k">2 · Ảnh mồ côi — ít rủi ro</span><span class="lz-t">docker image prune -f</span><span class="lz-d">Chỉ những ảnh không có tag, và không bao giờ đụng tới ảnh còn container dùng. Thứ duy nhất có thể mất là một bản dựng cũ bạn định quay lui bằng ID: hãy gắn tag cho nó trước.</span></div>
   <div class="lz-step"><span class="lz-k">3 · Container đã dừng — gần như không rủi ro</span><span class="lz-t">docker container prune -f</span><span class="lz-d">Bạn mất log và mã thoát của chúng. Hãy kiểm trước xem còn thứ gì bạn cần xem không — <code>docker ps -a --filter status=exited</code>.</span></div>
   <div class="lz-step"><span class="lz-k">4 · Ảnh cũ có tag — nghĩ trước đã</span><span class="lz-t">docker image prune -a --filter "until=336h"</span><span class="lz-d">Gỡ những ảnh có tag cũ hơn hai tuần mà không container nào dùng. Tốn một lượt kéo lại, và trên máy chủ production nó có thể gỡ mất cái ảnh bạn định quay lui về.</span></div>
   <div class="lz-step"><span class="lz-k">5 · Volume — NGUY HIỂM</span><span class="lz-t">docker volume ls -f dangling=true, rồi ĐỌC cái danh sách</span><span class="lz-d">Đừng bao giờ tỉa volume theo phản xạ. Hãy nhìn từng cái, xác nhận nó chứa gì, và sao lưu bất cứ thứ gì bạn không chắc. Đây là bước xoá mất cơ sở dữ liệu.</span></div>
@@ -2627,7 +2627,7 @@ Build Cache     0         0         0B        0B</div>
 <tr><td><code>docker system prune</code></td><td>container đã dừng + mạng không dùng + ảnh mồ côi + bộ đệm dựng</td><td>volume (trừ khi có <code>--volumes</code>, thêm cả volume vô danh)</td></tr>
 </table>
 <p>Lệnh nào cũng nhận <code>--filter</code>, và đó là cách an toàn để tập: gắn nhãn cho những thứ bạn thử nghiệm và chỉ tỉa ĐÚNG nhãn đó. Khoá này làm đúng như vậy — mọi đối tượng nó tạo ra đều mang <code>--label dkhoc=03</code> (hoặc <code>LABEL dkhoc=03</code> trong Dockerfile), nên một lượt prune minh hoạ không bao giờ với tới hơn 60 volume khác đang nằm trên máy.</p>
-<p>16,6GB từ ba câu lệnh không rủi ro. Đó là hình hài thường gặp: phần lớn thứ tích tụ lại là bộ đệm và tầng mồ côi, và dọn nó đi hoàn toàn không cần phán đoán gì.</p>
+<p>16,6GB từ ba câu lệnh ít rủi ro. Đó là hình hài thường gặp: phần lớn thứ tích tụ lại là bộ đệm và tầng mồ côi, và trước khi dọn chỉ cần kiểm hai việc: gắn tag cho ảnh cũ còn muốn giữ, và lưu log của container đã dừng.</p>
 
 <h3>Bộ lọc, để bạn giữ lại thứ đáng giữ</h3>
 ${slide('dk-03', 26, 'prune -a xoá luôn bản bạn định quay lui về')}
@@ -2814,7 +2814,7 @@ Sun 2026-08-24 04:00:00 UTC 1 day 6h  -     -       docker-prune.timer  docker-p
 </a>
 
 <div class="pitfall"><strong>Bẫy:</strong> <code>docker system prune -a --volumes</code> như một phản xạ khi đĩa đầy. Nó gỡ mọi ảnh không dùng, mọi container đã dừng, mọi mạng — và <strong>MỌI VOLUME VÔ DANH không gắn vào container nào</strong> (từ Docker Engine 23, volume có tên được bỏ qua trừ khi bạn dùng thêm <code>docker volume prune -a</code> — các bản cũ hơn lấy cả volume có tên). Nếu volume CSDL của bạn là vô danh — mặc định khi Postgres chạy thiếu <code>-v</code> — và container của nó đã bị xoá, thì dữ liệu biến mất, không có xác nhận nào ngoài một câu <code>y/N</code> chung chung chẳng gọi tên thứ nó sắp xoá. Không có hoàn tác. Hãy chạy cái thang ở trên theo thứ tự, đừng bao giờ thêm <code>--volumes</code> vào một công việc tự động, và hãy sao lưu trước mọi lần dọn dẹp trên một cái máy giữ dữ liệu bạn không tạo lại được.</div>
-<p class="note-ct"><strong>Ba thứ cần nhớ.</strong> Bộ đệm dựng và ảnh mồ côi thường là phần lớn vấn đề và xoá chúng không rủi ro, nên <code>docker builder prune</code> với <code>docker image prune</code> đi trước, luôn luôn. <code>-a</code> gỡ những ảnh không container ĐANG CHẠY nào dùng, mà trên máy chủ thì điều đó bao gồm cả bản phát hành bạn định quay lui về — hãy dùng <code>--filter until=</code> với một cửa sổ rộng hơn chân trời quay lui. Và ĐỪNG BAO GIỜ tự động hoá việc tỉa volume: hãy đặt tên cho volume, nhìn vào bên trong trước khi xoá, và nhớ rằng một volume vô danh mang tên ngẫu nhiên rất thường là cơ sở dữ liệu của một ai đó.</p>
+<p class="note-ct"><strong>Ba thứ cần nhớ.</strong> Bộ đệm dựng và ảnh mồ côi thường là phần lớn vấn đề và xoá chúng ít rủi ro, nên <code>docker builder prune</code> với <code>docker image prune</code> đi trước, luôn luôn. <code>-a</code> gỡ những ảnh không container ĐANG CHẠY nào dùng, mà trên máy chủ thì điều đó bao gồm cả bản phát hành bạn định quay lui về — hãy dùng <code>--filter until=</code> với một cửa sổ rộng hơn chân trời quay lui. Và ĐỪNG BAO GIỜ tự động hoá việc tỉa volume: hãy đặt tên cho volume, nhìn vào bên trong trước khi xoá, và nhớ rằng một volume vô danh mang tên ngẫu nhiên rất thường là cơ sở dữ liệu của một ai đó.</p>
 </div>
 <div class="ml-en">
 <h3>🔗 Connected lessons</h3>
@@ -2988,7 +2988,7 @@ ${slide('dk-03', 30, 'Bảng tra nhanh Chương 3')}
             question: 'The VPS disk is at 95% and PostgreSQL runs on it. docker system df shows Build Cache 7.6GB and many <none> images. What do you run first?|||Đĩa VPS đã 95% và PostgreSQL đang chạy trên nó. docker system df cho thấy Build Cache 7.6GB và nhiều ảnh <none>. Bạn chạy gì trước?',
             options: [
               'docker system prune -a --volumes -f, which frees the most space in one go|||docker system prune -a --volumes -f, thứ giải phóng nhiều nhất trong một lần',
-              'docker builder prune -f, then docker image prune -f — both zero-risk; then measure again before going further|||docker builder prune -f, rồi docker image prune -f — cả hai không rủi ro; rồi đo lại trước khi đi tiếp',
+              'docker builder prune -f, then docker image prune -f — both low-risk; then measure again before going further|||docker builder prune -f, rồi docker image prune -f — cả hai ít rủi ro; rồi đo lại trước khi đi tiếp',
               'docker volume prune -a -f, because volumes are usually the biggest item|||docker volume prune -a -f, vì volume thường là thứ lớn nhất',
               'Stop PostgreSQL first, then docker image prune -a -f so its image can be cleaned too|||Dừng PostgreSQL trước, rồi docker image prune -a -f để dọn luôn ảnh của nó',
             ],

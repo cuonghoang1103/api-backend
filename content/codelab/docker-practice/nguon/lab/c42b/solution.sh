@@ -1,14 +1,24 @@
 #!/usr/bin/env bash
 set -eu
-cat > ctx/Dockerfile <<'DOCKERFILE'
+cat > orders/Dockerfile <<'DOCKER'
 FROM alpine:3.20
-COPY list /list
 RUN <<EOF
 set -e
-test -s /list
-echo ready > /receipt
+sort /in/orders.txt > /orders.txt
+echo "import finished" > /receipt.txt
 EOF
-DOCKERFILE
-if docker build --progress=plain --label dkp.lab=c42b -t dkp-c42b:ok ctx; then exit 1; fi
-printf '%s\n' 'ok' > ctx/list
-docker build --progress=plain --label dkp.lab=c42b -t dkp-c42b:ok ctx
+CMD ["head", "/orders.txt", "/receipt.txt"]
+DOCKER
+docker build --label dkp.lab=c42b -t dkp-c42b:ok orders || echo "Hỏng đúng như mong đợi / fails as it should"
+cat > orders/Dockerfile <<'DOCKER'
+FROM alpine:3.20
+COPY orders.txt /in/orders.txt
+RUN <<EOF
+set -e
+sort /in/orders.txt > /orders.txt
+echo "import finished" > /receipt.txt
+EOF
+CMD ["head", "/orders.txt", "/receipt.txt"]
+DOCKER
+docker build --label dkp.lab=c42b -t dkp-c42b:ok orders
+docker run --rm dkp-c42b:ok

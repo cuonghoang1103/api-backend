@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
 set -eu
-cat > ctx/Dockerfile <<'EOF'
+cat > race/Dockerfile <<'DOCKER'
 FROM alpine:3.20 AS prep
-RUN echo ready > /label
+COPY numbers.txt /numbers.txt
+RUN sort -n /numbers.txt > /out.txt
+
 FROM prep AS test
-RUN false
+COPY expected.txt /expected.txt
+RUN cmp /out.txt /expected.txt
+
 FROM alpine:3.20
-COPY --from=prep /label /label
-CMD ["cat","/label"]
-EOF
-if docker build --progress=plain --label dkp.lab=c61a -t dkp-c61a:ok --target test ctx; then exit 1; fi
-docker build --progress=plain --label dkp.lab=c61a -t dkp-c61a:ok ctx
-docker run --rm --pull=never --name dkp-c61a-run --label dkp.lab=c61a dkp-c61a:ok
+COPY --from=test /out.txt /out.txt
+CMD ["cat", "/out.txt"]
+DOCKER
+docker build --label dkp.lab=c61a -t dkp-c61a:ok race
+docker run --rm dkp-c61a:ok

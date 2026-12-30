@@ -1,8 +1,17 @@
 #!/usr/bin/env bash
 set -eu
-sed 's/FROM alpine:3.20 AS dev/FROM base AS dev/' ctx/Dockerfile > revised
-mv revised ctx/Dockerfile
-docker build --progress=plain --label dkp.lab=c61b -t dkp-c61b:dev --target dev ctx
-docker build --progress=plain --label dkp.lab=c61b -t dkp-c61b:prod ctx
-docker run --rm --pull=never --name dkp-c61b-run --label dkp.lab=c61b dkp-c61b:dev cat /out /sample
-docker run --rm --pull=never --name dkp-c61b-run --label dkp.lab=c61b dkp-c61b:prod
+cat > tool/Dockerfile <<'DOCKER'
+FROM alpine:3.20 AS base
+WORKDIR /app
+COPY report.sh ./
+CMD ["sh", "report.sh"]
+
+FROM base AS dev
+COPY samples ./samples
+
+FROM base AS prod
+DOCKER
+docker build --label dkp.lab=c61b --target dev -t dkp-c61b:dev tool
+docker build --label dkp.lab=c61b -t dkp-c61b:prod tool
+docker run --rm dkp-c61b:dev ls /app
+docker run --rm dkp-c61b:prod ls /app

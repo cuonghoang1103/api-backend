@@ -896,7 +896,7 @@ volume 6fb8fab50e078a21308a967271fab7ecd6813b625a9eddaece85168e52345b60 -&gt; /d
 </a>
 
 <div class="pitfall"><strong>Pitfall:</strong> <code>RUN chown -R node:node /app</code> after copying. It looks harmless and it duplicates every file in <code>/app</code> into a new layer, because changing a file's metadata is a write and writes copy up (Lesson 1.2). On a <code>node_modules</code> with 40,000 files that is hundreds of megabytes added to the image for a permission change. Use <code>COPY --chown=node:node</code> instead, which sets ownership as the files are written and costs nothing. The same applies to <code>RUN chmod -R</code>: prefer <code>COPY --chmod</code>.</div>
-<p class="note-ct"><strong>Three things to remember.</strong> Put <code># syntax=docker/dockerfile:1</code> on the first line of every Dockerfile — it unlocks cache mounts, secret mounts and heredocs at no cost. Use <code>COPY</code>, not <code>ADD</code>: <code>ADD</code>'s auto-extract and URL download are both surprising, and the URL form does not verify anything. And do not put <code>VOLUME</code> in your own application image — it discards files written afterwards and leaks an anonymous volume on every run.</p>
+<p class="note-ct"><strong>Three things to remember.</strong> Put <code># syntax=docker/dockerfile:1</code> on the first line of every Dockerfile — it unlocks cache mounts, secret mounts and heredocs at no cost. Use <code>COPY</code>, not <code>ADD</code>: <code>ADD</code>'s auto-extract and URL download are both surprising, and the URL form does not verify anything. And do not put <code>VOLUME</code> in your own application image — it leaves an anonymous volume behind on every run without <code>--rm</code>, and the old builder even throws away files written after it.</p>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.2</span>
@@ -1168,7 +1168,7 @@ volume 6fb8fab50e078a21308a967271fab7ecd6813b625a9eddaece85168e52345b60 -&gt; /d
 </a>
 
 <div class="pitfall"><strong>Bẫy:</strong> <code>RUN chown -R node:node /app</code> sau khi chép. Nó trông vô hại và nó NHÂN ĐÔI mọi file trong <code>/app</code> vào một tầng mới, vì đổi siêu dữ liệu của một file cũng là một lần GHI, và ghi thì chép-lên (Bài 1.2). Trên một <code>node_modules</code> có 40.000 file thì đó là hàng trăm megabyte thêm vào ảnh chỉ để đổi quyền. Hãy dùng <code>COPY --chown=node:node</code>, nó đặt quyền sở hữu ngay lúc file được ghi ra và không tốn gì. Điều tương tự áp cho <code>RUN chmod -R</code>: hãy ưu tiên <code>COPY --chmod</code>.</div>
-<p class="note-ct"><strong>Ba thứ cần nhớ.</strong> Hãy đặt <code># syntax=docker/dockerfile:1</code> ở dòng đầu tiên của mọi Dockerfile — nó mở khoá cache mount, secret mount và heredoc mà không tốn gì. Hãy dùng <code>COPY</code>, đừng dùng <code>ADD</code>: việc tự giải nén và tải URL của <code>ADD</code> đều gây bất ngờ, và dạng URL thì chẳng kiểm chứng gì cả. Và đừng đặt <code>VOLUME</code> trong ảnh ứng dụng của chính bạn — nó vứt đi những file ghi sau đó và rò một volume vô danh ở mọi lượt chạy.</p>
+<p class="note-ct"><strong>Ba thứ cần nhớ.</strong> Hãy đặt <code># syntax=docker/dockerfile:1</code> ở dòng đầu tiên của mọi Dockerfile — nó mở khoá cache mount, secret mount và heredoc mà không tốn gì. Hãy dùng <code>COPY</code>, đừng dùng <code>ADD</code>: việc tự giải nén và tải URL của <code>ADD</code> đều gây bất ngờ, và dạng URL thì chẳng kiểm chứng gì cả. Và đừng đặt <code>VOLUME</code> trong ảnh ứng dụng của chính bạn — mỗi lần chạy không có <code>--rm</code> là để lại một volume vô danh, còn bộ dựng cũ thì vứt luôn những file ghi sau dòng đó.</p>
 </div>
 <div class="ml-en">
 <h3>🔗 Connected lessons</h3>
@@ -1946,7 +1946,7 @@ EOF
 docker history leaky --no-trunc --format '{{.CreatedBy}}' | grep -i token</code></pre>
 <div class="out">RUN |1 NPM_TOKEN=npm_SuperSecret123 /bin/sh -c echo "//registry.npmjs.org/:_authToken=&#36;{NPM_TOKEN}" &gt; /root/.npmrc  &amp;&amp; echo "pretending to install"  &amp;&amp; rm /root/.npmrc # buildkit
 ARG NPM_TOKEN=npm_SuperSecret123</div>
-<div class="callout warn"><strong>The token is in the image metadata, in plain text, forever.</strong> Deleting the <code>.npmrc</code> in the same <code>RUN</code> removed the file but not the argument — and even if it had not been in <code>history</code>, the file would still be in that layer's tar (Lesson 1.2). Anyone who pulls this image can read the token with one command. The correct mechanism is a BuildKit secret mount, which makes the value available to one <code>RUN</code> and writes it into no layer at all:
+<div class="callout warn"><strong>The token is in the image metadata, in plain text, forever.</strong> Deleting the <code>.npmrc</code> in the same <code>RUN</code> did its job for the file: it is not in the layer. The argument is another matter, it is stored with the command itself. (Delete the file in a <em>later</em> <code>RUN</code> and it stays in the layer below as well, Lesson 1.2.) Anyone who pulls this image can read the token with one command. The correct mechanism is a BuildKit secret mount, which makes the value available to one <code>RUN</code> and writes it into no layer at all:
 <pre><code># syntax=docker/dockerfile:1
 FROM node:22-alpine
 WORKDIR /app
@@ -2171,7 +2171,7 @@ EOF
 docker history leaky --no-trunc --format '{{.CreatedBy}}' | grep -i token</code></pre>
 <div class="out">RUN |1 NPM_TOKEN=npm_SuperSecret123 /bin/sh -c echo "//registry.npmjs.org/:_authToken=&#36;{NPM_TOKEN}" &gt; /root/.npmrc  &amp;&amp; echo "pretending to install"  &amp;&amp; rm /root/.npmrc # buildkit
 ARG NPM_TOKEN=npm_SuperSecret123</div>
-<div class="callout warn"><strong>Cái token nằm trong siêu dữ liệu của ảnh, bằng chữ thường, mãi mãi.</strong> Xoá <code>.npmrc</code> trong CÙNG một lệnh <code>RUN</code> đã gỡ được cái file nhưng KHÔNG gỡ được cái tham số — và kể cả nếu nó không nằm trong <code>history</code> thì cái file vẫn nằm trong file tar của tầng đó (Bài 1.2). Bất cứ ai kéo ảnh này về đều đọc được cái token bằng một câu lệnh. Cơ chế ĐÚNG là một secret mount của BuildKit, nó khiến giá trị có mặt cho ĐÚNG MỘT lệnh <code>RUN</code> và không ghi vào tầng nào cả:
+<div class="callout warn"><strong>Cái token nằm trong siêu dữ liệu của ảnh, bằng chữ thường, mãi mãi.</strong> Xoá <code>.npmrc</code> trong CÙNG một lệnh <code>RUN</code> thì có tác dụng với cái file: nó không nằm trong tầng. Nhưng tham số thì khác, nó được lưu cùng với chính câu lệnh. (Còn nếu xoá file ở một <code>RUN</code> <em>phía sau</em> thì file vẫn nằm lại ở tầng dưới, xem Bài 1.2.) Bất cứ ai kéo ảnh này về đều đọc được cái token bằng một câu lệnh. Cơ chế ĐÚNG là một secret mount của BuildKit, nó khiến giá trị có mặt cho ĐÚNG MỘT lệnh <code>RUN</code> và không ghi vào tầng nào cả:
 <pre><code># syntax=docker/dockerfile:1
 FROM node:22-alpine
 WORKDIR /app

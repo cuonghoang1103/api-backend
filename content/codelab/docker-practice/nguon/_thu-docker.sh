@@ -15,7 +15,7 @@ chuan_hoa() { # chỉ dùng để so hai lượt thu, không đụng tới tệp
 if [[ ${1:-} == --so ]]; then diff <(chuan_hoa "$2") <(chuan_hoa "$3") && echo "Giống nhau sau khi bỏ mã, giờ, PID"; exit; fi
 
 mkdir -p ra
-labs=("$@"); [[ $# -gt 0 ]] || labs=($(cd lab && ls -d c[1-6][1-57]*))
+labs=("$@"); [[ $# -gt 0 ]] || labs=($(cd lab && ls -d c[1-9][1-57]*))
 hong=0
 for id in "${labs[@]}"; do
   [[ $id =~ ^c[0-9]{2,3}[a-z]?$ && -f lab/$id/chay.sh ]] || { echo "Không có lab $id" >&2; exit 2; }

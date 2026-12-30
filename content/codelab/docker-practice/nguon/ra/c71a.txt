@@ -1,0 +1,18 @@
+### doc
+$ ls dkp-c71a-rates
+prices.txt
+$ docker run -d --name dkp-c71a-app -v dkp-c71a-rates:/rates alpine:3.20 sleep 1d
+df47668cce8b58285512c3805d687612c30a6853f4ac3c9f2d4c03527d50e085
+$ docker exec dkp-c71a-app ls /rates | wc -l
+0
+$ docker inspect dkp-c71a-app -f '{{range .Mounts}}{{.Type}} {{.Name}} {{.Destination}}{{end}}'
+volume dkp-c71a-rates /rates
+### doan
+$ docker run --rm --name dkp-c71a-read nginx:1.27-alpine grep "<title>" /usr/share/nginx/html/index.html
+<title>Welcome to nginx!</title>
+$ docker run --rm --name dkp-c71a-read -v dkp-c71a-page:/usr/share/nginx/html nginx:1.27-alpine cat /usr/share/nginx/html/index.html
+June
+### kiem
+$ bash check.sh
+1042
+ĐẠT

@@ -1,0 +1,29 @@
+### doc
+$ cat guide/Dockerfile
+FROM alpine:3.20
+COPY . /src
+RUN sleep 3 && sort /src/prices.txt > /sorted.txt
+$ echo 'second draft 13706' > guide/readme.txt
+$ docker build --progress=plain -t dkp-c52a:guide guide 2>&1 | grep -E '^#[0-9]+ (\[[0-9]|CACHED|DONE)'
+#1 DONE 0.0s
+#2 DONE 0.0s
+#3 DONE 0.0s
+#4 [1/3] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#4 DONE 0.1s
+#5 DONE 0.0s
+#4 [1/3] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#4 CACHED
+#6 [2/3] COPY . /src
+#6 DONE 0.1s
+#7 [3/3] RUN sleep 3 && sort /src/prices.txt > /sorted.txt
+#7 DONE 3.3s
+#8 DONE 0.4s
+### kiem
+$ bash check.sh
+latte 45000
+milk 30000
+tea 25000
+sale on Friday
+notes.txt changed  -> sort step: CACHED
+prices.txt changed -> sort step: ran
+ĐẠT

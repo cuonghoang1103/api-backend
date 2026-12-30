@@ -1,0 +1,19 @@
+### doc
+$ ls -A conf | wc -l
+0
+$ docker run --rm --name dkp-c73a-web -v "$PWD/conf:/etc/nginx:ro" nginx:1.27-alpine ls /etc/nginx | wc -l
+0
+$ docker run --rm --name dkp-c73a-web nginx:1.27-alpine ls /etc/nginx | wc -l
+8
+### doan
+$ echo new > next.txt && mv next.txt rule.txt
+$ docker exec dkp-c73a-one cat /rule.txt
+old
+$ docker restart -t 1 dkp-c73a-one
+dkp-c73a-one
+$ docker exec dkp-c73a-one cat /rule.txt
+new
+### kiem
+$ bash check.sh
+newer
+ĐẠT

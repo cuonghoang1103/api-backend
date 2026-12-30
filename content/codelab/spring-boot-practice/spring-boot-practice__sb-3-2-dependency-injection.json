@@ -469,7 +469,7 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Deleting dry breaks the candidate count in wetBench.|||Xoá dry khiến wetBench trượt kiểm số lượng."
+          "loi": "Removing only @Bean from dry breaks the candidate count in wetBench; deleting the method stops dryBench from compiling.|||Bỏ riêng @Bean trên dry thì wetBench trượt kiểm số lượng; xoá cả phương thức thì dryBench không biên dịch được."
         },
         {
           "loi": "Will wetBench print anything before startup fails? wetBench starts the context and counts labels. dryBench checks the dry label.|||Bạn đoán wetBench in được chữ nào trước khi ứng dụng dừng? wetBench mở context và đếm hai nhãn. dryBench kiểm nội dung nhãn khô."

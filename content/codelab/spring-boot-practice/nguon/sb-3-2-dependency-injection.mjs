@@ -39,7 +39,7 @@ choice(
     "Hai bàn cùng dùng Label. Bàn khô vẫn phải lấy được nhãn riêng.~Two benches use Label. The dry bench still needs its own sign.",
     "Chỉ định nguồn wet tại tham số của label. Giữ cả hai bean và tên source.~Select wet at the label parameter. Keep both beans and the name source.",
     ["Dòng NoUniqueBeanDefinitionException liệt kê hai tên. Cần thu hẹp tại nơi dùng.~NoUniqueBeanDefinitionException lists two names. Narrow them at the injection site.","@Qualifier(\"wet\") giữ ứng viên trả WET. dryBench vẫn kiểm được DRY.~@Qualifier(\"wet\") selects the WET supplier. dryBench still verifies DRY."],
-    "Xoá dry khiến wetBench trượt kiểm số lượng.~Deleting dry breaks the candidate count in wetBench.",
+    "Bỏ riêng @Bean trên dry thì wetBench trượt kiểm số lượng; xoá cả phương thức thì dryBench không biên dịch được.~Removing only @Bean from dry breaks the candidate count in wetBench; deleting the method stops dryBench from compiling.",
     "@Primary trên wet cũng giải được ca này nhưng đổi mặc định của mọi nơi.~@Primary on wet also resolves this case but changes the default everywhere.",
     /Exception:|OBS /,
     "fix"),

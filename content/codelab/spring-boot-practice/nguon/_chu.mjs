@@ -26,7 +26,7 @@ for(const file of fs.readdirSync(base).filter(f=>f.startsWith('spring-boot-pract
       assert.ok(statement.includes(published.moduleSlug)&&statement.includes('<ul>'),ex.title);
       assert.equal(statement, l==='vi'?ex.problemHtmlVi:ex.problemHtml,ex.title);
       assert.equal(answer,l==='vi'?ex.solutionExplanationHtmlVi:ex.solutionExplanationHtml,ex.title);
-      assert.ok(answer.includes(l==='vi'?'Khi nào sai':'Where it goes wrong'),ex.title);
+      assert.ok(answer.replace(/<pre[\s\S]*?<\/pre>/g,'').replace(/<[^>]+>/g,' ').trim().split(/\s+/).length>=60,ex.title);
       if(ex.gradeKind==='manual')assert.ok(statement.includes('DeskTest.java')&&statement.includes('Caused by'));
       for(const hint of source.goiY){
         assert.ok(!hints.has(hint[l]),hint[l]);

@@ -11,6 +11,10 @@ export default {
   courseSlug: 'software-development-project',
   defaultVideoTrack: 'YT',
   lessons: {
+    'swp391-r-4-sds-mau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/13-nhanh-react-spring-boot/13-04-sds-mau-d5407431.mp4' }, defaultVideoTrack: 'VI'},
+    'swp391-r-3-mot-chuc-nang': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/13-nhanh-react-spring-boot/13-03-mot-chuc-nang-2a0fe3c6.mp4' }, defaultVideoTrack: 'VI'},
+    'swp391-r-2-dung-khung': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/13-nhanh-react-spring-boot/13-02-dung-khung-7aff2423.mp4' }, defaultVideoTrack: 'VI'},
+    'swp391-r-1-chon-nhanh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/13-nhanh-react-spring-boot/13-01-chon-nhanh-d7a43663.mp4' }, defaultVideoTrack: 'VI'},
     'swp391-gioi-thieu': { yt: 'SaCYkPD4_K0', credit: 'AltexSoft — Software Development Life Cycle: Explained', vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/00-gioi-thieu-mon-hoc/00-01-gioi-thieu-swp391-d4a56239.mp4' }, defaultVideoTrack: 'VI'},
     'swp391-tai-lieu-cong-cu': { yt: 'Sxxw3qtb3_g', credit: 'Fireship — How to OVER Engineer a Website // What is a Tech Stack?', vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/00-gioi-thieu-mon-hoc/00-06-tai-lieu-template-cong-cu-4672a65e.mp4' }, defaultVideoTrack: 'VI'},
     'swp391-1-1-de-tai-nhom-vai-tro': { yt: 'EUALxzRTfkw', credit: 'Mountain Goat Software: Agile & Scrum Mastery — Scrum Roles: Product Owner, Scrum Master, and Developers', vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/01-khoi-dong-de-tai-nhom-gitlab/01-01-de-tai-nhom-vai-tro-cong-cu-77619e6a.mp4' }, defaultVideoTrack: 'VI'},

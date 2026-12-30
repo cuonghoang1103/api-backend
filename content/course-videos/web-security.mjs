@@ -7,6 +7,9 @@ export default {
   courseSlug: 'web-security',
   defaultVideoTrack: 'VI',
   lessons: {
+    'sec-8-4-it-phu-thuoc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/08-chuoi-cung-ung/08-04-it-phu-thuoc-f77878a7.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-7-3-docker-ci': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/07-bi-mat-va-cau-hinh/07-03-docker-ci-c04acbd0.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-0-2-mo-hinh-de-doa': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/00-nen-tang/00-02-mo-hinh-de-doa-9011c565.mp4' }, defaultVideoTrack: 'VI'},
     'sec-10-1-checklist': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/10-ra-soat-bao-mat/10-01-checklist-bao-mat-35202c17.mp4' }, defaultVideoTrack: 'VI'},
     'sec-0-3-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/00-nen-tang-bao-mat/00-05-lab-0-moc-du-an-0-8cee40cd.mp4' }, defaultVideoTrack: 'VI'},
     'sec-0-1-phong-thi-nghiem': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/00-nen-tang-va-phong-thi-nghiem/00-03-phong-thi-nghiem-1107c940.mp4' }, defaultVideoTrack: 'VI'},

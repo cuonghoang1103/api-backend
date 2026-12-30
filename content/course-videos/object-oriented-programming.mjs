@@ -7,6 +7,8 @@ export default {
   courseSlug: 'object-oriented-programming',
   defaultVideoTrack: 'YT',
   lessons: {
+    'pro192-java-tu-so-0': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-10-java-tu-so-0-5b7fa2d1.mp4' }, defaultVideoTrack: 'VI'},
+    'pro192-cai-moi-truong-spring': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-11-cai-jdk21-vscode-5ee147d4.mp4' }, defaultVideoTrack: 'VI'},
     // 0.1 — About PRO192 & the course map → a full Java course as the getting-started overview
     "pro192-gioi-thieu": { yt: "xTtL8E4LzTQ", credit: "Bro Code — Java Full Course for free ☕", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-c58a3b2e.mp4' }, defaultVideoTrack: 'VI'},
     // 1.1 — Why objects? Procedural vs OO (conceptual OOP overview)

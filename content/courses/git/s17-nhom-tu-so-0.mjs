@@ -348,7 +348,7 @@ ${LT('git-0-3-cai-dat-cau-hinh', '↩️', 'Bài 0.3 — Cài đặt và cấu h
 
 <h3>Why "key does not contain a section"</h3>
 ${slide(D, 8, 'The error key does not contain a section')}
-<p><code>git config</code> always takes a <em>key</em> and a <em>value</em>. A key has two parts joined by a dot: <code>section.name</code>, such as <code>user.name</code> or <code>core.autocrlf</code>. Long gave only one word, so Git read <code>longbh2006</code> as a key and could not find the dot. The variant with a space instead of a dot fails the same way:</p>
+<p>To set something, <code>git config</code> needs a <em>key</em> and a <em>value</em>; with a key alone it only reads the value back. A key has two parts joined by a dot: <code>section.name</code>, such as <code>user.name</code> or <code>core.autocrlf</code>. Long gave only one word, so Git read <code>longbh2006</code> as a key and could not find the dot. The variant with a space instead of a dot fails the same way:</p>
 <pre><code class="language-bash">git config --global longbh2006
 git config --global user name <span class="tok-string">"Bui Hoang Long"</span></code></pre>
 <div class="out">error: key does not contain a section: longbh2006
@@ -472,7 +472,7 @@ ${LT('git-14-4-windows-crlf', '↔️', 'Lesson 14.4 — Working with Windows te
 
 <h3>Vì sao "key does not contain a section"</h3>
 ${slide(D, 8, 'Lỗi key does not contain a section')}
-<p><code>git config</code> luôn nhận một <em>khoá</em> (key) và một <em>giá trị</em> (value). Khoá gồm hai phần nối bằng dấu chấm: <code>mục.tên</code> (section.name), như <code>user.name</code> hay <code>core.autocrlf</code>. Long chỉ đưa một chữ, nên Git đọc <code>longbh2006</code> là khoá và không tìm thấy dấu chấm. Biến thể dùng dấu cách thay dấu chấm cũng hỏng y như vậy:</p>
+<p>Muốn đặt cấu hình, <code>git config</code> cần một <em>khoá</em> (key) và một <em>giá trị</em> (value); chỉ đưa khoá thì nó đọc lại giá trị đang có. Khoá gồm hai phần nối bằng dấu chấm: <code>mục.tên</code> (section.name), như <code>user.name</code> hay <code>core.autocrlf</code>. Long chỉ đưa một chữ, nên Git đọc <code>longbh2006</code> là khoá và không tìm thấy dấu chấm. Biến thể dùng dấu cách thay dấu chấm cũng hỏng y như vậy:</p>
 <pre><code class="language-bash">git config --global longbh2006
 git config --global user name <span class="tok-string">"Bui Hoang Long"</span></code></pre>
 <div class="out">error: key does not contain a section: longbh2006

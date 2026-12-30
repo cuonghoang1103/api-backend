@@ -7,6 +7,9 @@ export default {
   courseSlug: 'infrastructure-as-code',
   defaultVideoTrack: 'VI',
   lessons: {
+    'iac-11-4-gitops': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/infrastructure-as-code/11-iac-trong-ci-cd-va-gitops/11-04-gitops-5abf0c36.mp4' }, defaultVideoTrack: 'VI'},
+    'iac-8-1-role': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/infrastructure-as-code/08-ansible-quy-mo-lon/08-01-role-va-collection-1e7b0c31.mp4' }, defaultVideoTrack: 'VI'},
+    'iac-7-3-idempotent': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/infrastructure-as-code/07-ansible-can-ban/07-03-tinh-idempotent-e8e71c2c.mp4' }, defaultVideoTrack: 'VI'},
     'iac-0-8-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/infrastructure-as-code/00-bat-dau-tai-day/00-01-bat-dau-tai-day-3e43e0f4.mp4' }, defaultVideoTrack: 'VI'},
     'iac-0-9-bat-dau-hoc-xong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/infrastructure-as-code/00-bat-dau-tai-day/00-02-bat-dau-hoc-xong-b2b78ea6.mp4' }, defaultVideoTrack: 'VI'},
     'iac-0-1-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/infrastructure-as-code/00-dung-lab/00-01-dung-lab-d53dec5b.mp4' }, defaultVideoTrack: 'VI'},

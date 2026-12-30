@@ -7,6 +7,10 @@ export default {
   courseSlug: 'devsecops',
   defaultVideoTrack: 'VI',
   lessons: {
+    'dso-11-2-xay': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/devsecops/11-du-an-cuoi-khoa/11-02-xay-cd1ab8fa.mp4' }, defaultVideoTrack: 'VI'},
+    'dso-10-1-quy-trinh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/devsecops/10-quan-ly-lo-hong/10-01-quy-trinh-9f0c86cb.mp4' }, defaultVideoTrack: 'VI'},
+    'dso-6-4-gioi-han': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/devsecops/06-dast-va-api/06-04-gioi-han-94302f8f.mp4' }, defaultVideoTrack: 'VI'},
+    'dso-5-2-trivy-ci': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/devsecops/05-container-va-iac/05-02-trivy-ci-e58907d2.mp4' }, defaultVideoTrack: 'VI'},
     'dso-0-1-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/devsecops/00-dung-lab/00-01-dung-lab-2cbc6783.mp4' }, defaultVideoTrack: 'VI'},
     'dso-1-4-champions': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/devsecops/01-nen-tang-quy-trinh-va-con-nguoi/01-04-champions-0fe22b91.mp4' }, defaultVideoTrack: 'VI'},
     'dso-0-9-bat-dau-hoc-xong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/devsecops/00-bat-dau-tai-day/00-02-bat-dau-hoc-xong-ff38721b.mp4' }, defaultVideoTrack: 'VI'},

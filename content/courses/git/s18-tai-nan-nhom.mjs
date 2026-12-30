@@ -1122,7 +1122,7 @@ git fetch</code></pre>
 </div>
 
 <h3>📌 Summary</h3>
-<ul><li>A pull is a fetch plus a merge; every sync error comes from the merge half, and <code>git fetch</code> is always safe.</li><li>"Would be overwritten" means commit (or stash) first; "no tracking information" means push with <code>-u</code> or name the remote and branch.</li><li>"Rejected (fetch first)" and "divergent branches" mean: choose merge or rebase once, integrate, then push.</li><li>A merge is the safer default for beginners; a rebase gives a straight line but rewrites your own unshared commits.</li><li><code>--force</code> is not a fix for "rejected": it deletes teammates' commits from the shared branch.</li></ul>
+<ul><li>A pull is a fetch plus a merge; the pull errors in this lesson come from the merge half (a wrong remote address or a lost network fails earlier, at the fetch), and <code>git fetch</code> is always safe.</li><li>"Would be overwritten" means commit (or stash) first; "no tracking information" means push with <code>-u</code> or name the remote and branch.</li><li>"Rejected (fetch first)" and "divergent branches" mean: choose merge or rebase once, integrate, then push.</li><li>A merge is the safer default for beginners; a rebase gives a straight line but rewrites your own unshared commits.</li><li><code>--force</code> is not a fix for "rejected": it deletes teammates' commits from the shared branch.</li></ul>
 
 <a class="link-card" href="https://docs.github.com/en/get-started/using-git/dealing-with-non-fast-forward-errors" target="_blank" rel="noopener">
   <span class="lc-ico">📖</span>
@@ -1338,7 +1338,7 @@ git fetch</code></pre>
 </div>
 
 <h3>📌 Tóm tắt</h3>
-<ul><li>Pull là fetch cộng merge; mọi lỗi đồng bộ đến từ nửa merge, và <code>git fetch</code> luôn an toàn.</li><li>"Would be overwritten" nghĩa là commit (hoặc stash) trước; "no tracking information" nghĩa là push với <code>-u</code> hoặc nêu rõ remote và nhánh.</li><li>"Rejected (fetch first)" và "divergent branches" nghĩa là: chọn merge hay rebase một lần, tích hợp, rồi push.</li><li>Merge là mặc định an toàn hơn cho người mới; rebase cho đường thẳng nhưng viết lại commit chưa chia sẻ của bạn.</li><li><code>--force</code> không phải cách sửa "rejected": nó xoá commit của đồng đội khỏi nhánh chung.</li></ul>
+<ul><li>Pull là fetch cộng merge; các lỗi pull trong bài này đến từ nửa merge (địa chỉ remote sai hay mất mạng thì hỏng sớm hơn, ngay lúc fetch), và <code>git fetch</code> luôn an toàn.</li><li>"Would be overwritten" nghĩa là commit (hoặc stash) trước; "no tracking information" nghĩa là push với <code>-u</code> hoặc nêu rõ remote và nhánh.</li><li>"Rejected (fetch first)" và "divergent branches" nghĩa là: chọn merge hay rebase một lần, tích hợp, rồi push.</li><li>Merge là mặc định an toàn hơn cho người mới; rebase cho đường thẳng nhưng viết lại commit chưa chia sẻ của bạn.</li><li><code>--force</code> không phải cách sửa "rejected": nó xoá commit của đồng đội khỏi nhánh chung.</li></ul>
 
 <a class="link-card" href="https://docs.github.com/en/get-started/using-git/dealing-with-non-fast-forward-errors" target="_blank" rel="noopener">
   <span class="lc-ico">📖</span>

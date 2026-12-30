@@ -62,6 +62,23 @@ const MAX_BYTE_TEP = 300 * 1024;
 const MAX_TONG = 20 * 1024 * 1024;
 
 /**
+ * Biểu thức sau `return` hoặc sau dấu gán, tới dấu `;` gần nhất (tối đa 2.000 ký tự, không vắt qua `{`).
+ * Tương đương /(?:\breturn\s+|[^=!<>]=\s*)(?=\S)([^;{]{1,2000});/g nhưng chỉ đi một lượt: bài có nghìn dấu `=` mà thiếu `;` không làm nó dò lại từ đầu.
+ */
+export function* bieuThucVePhai(noi: string): Generator<{ index: number; chu: string }> {
+  const dau = /(?:\breturn\s+|[^=!<>]=\s*)(?=\S)/g;
+  let chan = -1; // vị trí `;` hoặc `{` gần nhất kể từ chỗ đang xét, chỉ tiến không lùi
+  for (let m = dau.exec(noi); m; m = dau.exec(noi)) {
+    const bd = m.index + m[0].length;
+    if (chan < bd) { chan = bd; while (chan < noi.length && noi[chan] !== ';' && noi[chan] !== '{') chan += 1; }
+    if (noi[chan] === ';' && chan > bd && chan - bd <= 2000) {
+      yield { index: m.index, chu: noi.slice(bd, chan) };
+      dau.lastIndex = chan + 1;
+    } else dau.lastIndex = m.index + 1;
+  }
+}
+
+/**
  * Lấy mọi tệp .java trong zip, đường dẫn đã bỏ thư mục gốc chung.
  *
  * Chạy SAU `buildProjectDigest` (bước đó đã chặn zip hỏng / zip bom), nhưng vẫn
@@ -1015,8 +1032,8 @@ function soatThan(
     }
   }
   dem = demDong();
-  for (const m of noi.matchAll(/(?:\breturn\s+|[^=!<>]=\s*)(?=\S)([^;{]{1,2000});/g)) {
-    const bt = m[1]!;
+  for (const m of bieuThucVePhai(noi)) {
+    const bt = m.chu;
     if (bt.trim().startsWith('new ') || bt.includes('->')) continue;
     const so = dongDau + dem(m.index);
     for (const [muc, ghi] of soatNgoac(bt)) g.ghi('3.3', muc, f, so, ghi);

@@ -9,7 +9,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { soatDuAn, tomTatChoPrompt, type TepJava } from './soatJava.js';
+import { bieuThucVePhai, soatDuAn, tomTatChoPrompt, type TepJava } from './soatJava.js';
 import { CHECKLIST_THAY } from './checklistThay.js';
 
 /** Một project nhỏ viết ĐÚNG tờ giấy — mọi mục máy chấm phải là "dat". */
@@ -422,4 +422,20 @@ test('danh sách mục máy chấm khớp tờ giấy, và tóm tắt cho prompt
   const tom = tomTatChoPrompt(khongRepo);
   assert.match(tom, /repository\/: MISSING/);
   assert.match(tom, /\[1\.1\] truot/);
+});
+
+test('bieuThucVePhai: khớp đúng như phép dò cũ trên chữ ngẫu nhiên, và không chậm khi thiếu dấu chấm phẩy', () => {
+  const cu = /(?:\breturn\s+|[^=!<>]=\s*)(?=\S)([^;{]{1,2000});/g;
+  const manh = ['=', '==', '!=', ' ', '\n', ';', '{', '}', 'return', 'return ', 'a', 'xreturn ', '(a+b)', '<=', '= ', ' = new X()', '->'];
+  let hat = 7; const so = (n: number) => { hat = (hat * 1103515245 + 12345) % 2147483648; return Math.floor((hat / 2147483648) * n); };
+  let coKhop = 0;
+  for (let i = 0; i < 4000; i += 1) {
+    const s = Array.from({ length: so(24) }, () => manh[so(manh.length)]).join('');
+    const mong = [...s.matchAll(cu)].map((m) => ({ index: m.index, chu: m[1]! }));
+    coKhop += mong.length; assert.deepEqual([...bieuThucVePhai(s)], mong, JSON.stringify(s));
+  }
+  assert.ok(coKhop > 1000);
+  for (const n of [1999, 2000, 2001]) { const s = `x=${'a'.repeat(n)};`; assert.equal([...bieuThucVePhai(s)].length, [...s.matchAll(cu)].length, String(n)); }
+  const t = performance.now(); assert.equal([...bieuThucVePhai('a=b '.repeat(200_000))].length, 0);
+  assert.ok(performance.now() - t < 1500);
 });

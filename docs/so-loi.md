@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — Bộ soát bài Java dò lại từ đầu ở mỗi dấu gán khi bài thiếu dấu chấm phẩy (WEB-96)
+- Triệu chứng: kiểm tra tự động trên GitHub đỏ ở "không có regex chậm hơn tuyến tính", còn máy Mac và bước kiểm trước khi đẩy vẫn xanh.
+- Nguyên nhân: `src/services/labRoom/soatJava.ts` tìm biểu thức sau `return` hoặc dấu gán bằng phép dò quét tới 2.000 ký tự cho từng dấu gán; máy GitHub chậm hơn nên vượt ngưỡng 50 ms, máy nhanh thì lọt.
+- Cách sửa: thay bằng `bieuThucVePhai()` đi một lượt, kết quả y hệt trên 4.000 đoạn chữ ngẫu nhiên (commit cùng mục này).
+- Ảnh hưởng: web không hỏng; chỉ nhãn kiểm tra trên GitHub đỏ sau đợt lên web 30/12.
+- Bài học: phép đo theo thời gian nằm sát ngưỡng thì mỗi máy một kết quả; gặp mẫu sát ngưỡng thì viết lại mẫu, đừng nới ngưỡng.
+
 ### 30/12/2026 — Web — Bài Git giải nghĩa từ không có trong đề, ô dán kết quả trùng mã định danh (WEB-95)
 - Triệu chứng: đề Git 1.1 mở đầu bằng nghĩa của "Lease" dù bài nói về vùng chờ; bấm nhãn ô "Dán kết quả" thì con trỏ nhảy vào nút thẻ.
 - Nguyên nhân: `nguon/_tu.mjs` dò thuật ngữ bằng regex không có ranh giới từ ("release" chứa "lease", "ahead" chứa "HEAD"); `KhungDan.tsx` đặt `id="cl-kb-dan"` trùng id của nút thẻ trong `KiemBai.tsx`.

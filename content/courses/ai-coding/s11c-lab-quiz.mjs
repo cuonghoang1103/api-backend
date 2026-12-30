@@ -298,7 +298,7 @@ ${ds(['Mình biết bức tường của Codex chặn gì, và không chặn gì
             ['The wall hides .env, because it is a secret file', 'Tường giấu .env, vì đó là tệp bí mật', 'The wall does not know which file is secret unless you tell it.', 'tường không biết tệp nào là bí mật, trừ khi bạn khai.'],
             ['It can read .env until a rule closes that file', 'Nó đọc được .env cho tới khi có luật đóng tệp đó', 'By default the wall stops writing outside and the network. Reading stays open, so one line in the profile has to close .env.', 'Mặc định tường chặn ghi ra ngoài và chặn mạng. Đọc thì vẫn mở, nên phải có một dòng trong hồ sơ quyền đóng .env lại.'],
             ['It cannot read any file without asking', 'Nó không đọc được tệp nào nếu chưa hỏi', 'reading the project is its normal work and needs no question.', 'đọc dự án là việc bình thường của nó, không cần hỏi.'],
-            ['It is safe, because the network is off', 'An toàn, vì mạng đang tắt', 'whatever it reads still goes to the model as part of the conversation.', 'thứ nó đọc vẫn được gửi lên mô hình trong cuộc trò chuyện.'],
+            ['It is safe, because the network is off behind the wall', 'An toàn, vì đằng sau bức tường thì mạng đang tắt rồi', 'whatever it reads still goes to the model as part of the conversation.', 'thứ nó đọc vẫn được gửi lên mô hình trong cuộc trò chuyện.'],
           ]),
           cau('Behind the wall, `npm test` hangs. The first line says: listen EPERM. What do you do?', 'Ở sau tường, `npm test` đứng im. Dòng đầu ghi: listen EPERM. Bạn làm gì?', 3, [
             ['Start Codex again without a sandbox', 'Mở lại Codex, bỏ hộp cát', 'this removes every wall because of one small port.', 'chỉ vì một cái cổng nhỏ mà dỡ hết tường.'],
@@ -310,7 +310,7 @@ ${ds(['Mình biết bức tường của Codex chặn gì, và không chặn gì
             ['In AGENTS.md, and CLAUDE.md only points to it', 'Trong AGENTS.md, còn CLAUDE.md chỉ trỏ sang', 'One place to write, two tools that read. A line `@AGENTS.md` in CLAUDE.md is enough.', 'Viết một chỗ, hai công cụ cùng đọc. Trong CLAUDE.md chỉ cần dòng `@AGENTS.md`.'],
             ['In both files, the same text twice', 'Trong cả hai tệp, chép y như nhau', 'copies drift apart, and nobody notices when.', 'hai bản chép sẽ lệch dần mà không ai hay.'],
             ['Only in CLAUDE.md, Codex reads it as well', 'Chỉ trong CLAUDE.md, Codex cũng đọc', 'in the real run Codex did not know the rule until AGENTS.md existed.', 'ở lượt chạy thật, chưa có AGENTS.md thì Codex không biết luật này.'],
-            ['In the first message of each session', 'Trong tin đầu tiên của mỗi phiên', 'you will forget it on the third day.', 'tới ngày thứ ba là bạn quên.'],
+            ['In the first message of each session, by both of you', 'Trong tin đầu tiên của mỗi phiên, cả hai cùng nhắc', 'you will forget it on the third day.', 'tới ngày thứ ba là bạn quên.'],
           ]),
           cau('An agent with a browser says: “The phone page is repaired, all 29 tests pass.” What do you ask for?', 'Agent có trình duyệt báo: “Trang trên điện thoại sửa xong, 29 test đều đạt.” Bạn đòi thêm gì?', 2, [
             ['Nothing, 29 of 29 is enough', 'Không cần gì, 29/29 là đủ', 'the new test only looked for a line of CSS. No test saw the screen.', 'bài test mới chỉ tìm một dòng CSS. Không bài nào nhìn màn hình.'],
@@ -325,7 +325,7 @@ ${ds(['Mình biết bức tường của Codex chặn gì, và không chặn gì
             ['Report the tutorial as wrong', 'Báo là bài hướng dẫn sai', 'it was probably right on the day it was written.', 'có lẽ ngày viết ra thì nó đúng.'],
           ]),
           cau('Your quota is empty in the middle of a task, and Lan continues with Codex. What must not be missing on the page?', 'Đang dở việc thì cạn hạn mức, Lan làm tiếp bằng Codex. Trên tờ bàn giao không được thiếu gì?', 3, [
-            ['The names of all changed files', 'Tên mọi tệp đã sửa', '`git status` shows them in a second.', '`git status` cho thấy ngay trong một giây.'],
+            ['The names of all changed files, with the number of lines', 'Tên mọi tệp đã sửa, kèm số dòng ở từng tệp', '`git status` shows them in a second.', '`git status` cho thấy ngay trong một giây.'],
             ['The complete conversation', 'Toàn bộ cuộc trò chuyện', 'it is full of ideas that were dropped, and nothing marks them.', 'trong đó đầy ý đã bỏ mà không có gì đánh dấu là đã bỏ.'],
             ['An apology for the unfinished code', 'Lời xin lỗi vì mã còn dở', 'friendly, but she needs facts.', 'dễ thương đấy, nhưng bạn ấy cần dữ kiện.'],
             ['What was decided and is written nowhere else', 'Điều đã chốt mà không ghi ở đâu khác', 'Code and tests show what exists. The limit of 240 minutes was only in the chat, and without the page 300 was accepted.', 'Mã và test cho thấy cái đang có. Giới hạn 240 phút chỉ nằm trong chat, thiếu tờ giấy là 300 vẫn được nhận.'],
@@ -338,7 +338,7 @@ ${ds(['Mình biết bức tường của Codex chặn gì, và không chặn gì
           ]),
           cau('Claude Code and Codex each get 16 of 16 in three rounds. What is an honest sentence?', 'Claude Code và Codex đều được 16/16 trong cả ba lượt. Câu nào là câu thật thà?', 2, [
             ['Both tools are equally good', 'Hai công cụ giỏi ngang nhau', 'six runs of one small task cannot carry such a big sentence.', 'sáu lượt của một việc nhỏ không đỡ nổi một câu to như vậy.'],
-            ['Codex wins, it was six seconds faster', 'Codex thắng, vì nhanh hơn sáu giây', 'six seconds change with the time of day.', 'sáu giây thì đổi giờ trong ngày là đổi.'],
+            ['Codex wins, because on average it was six seconds faster', 'Codex thắng, vì tính trung bình nó nhanh hơn sáu giây', 'six seconds change with the time of day.', 'sáu giây thì đổi giờ trong ngày là đổi.'],
             ['This task was too easy to tell them apart', 'Đề này dễ quá nên không phân biệt được', 'When everybody has full marks, the test has reached its limit, not the tools.', 'Ai cũng điểm tối đa thì đó là giới hạn của đề, không phải của công cụ.'],
             ['The hidden checks were wrong', 'Bộ kiểm giấu bị sai', 'possible, but it was tried on a version that fails, and it did fail.', 'có thể, nhưng bộ kiểm đã được thử với một bản hỏng, và nó báo hỏng.'],
           ]),
@@ -346,7 +346,7 @@ ${ds(['Mình biết bức tường của Codex chặn gì, và không chặn gì
             ['Let Claude repair it at once', 'Bảo Claude sửa ngay', 'you do not know yet whether the bug exists.', 'bạn còn chưa biết lỗi đó có thật không.'],
             ['Make the bug happen yourself with one command', 'Tự làm cho lỗi xảy ra bằng một câu lệnh', 'Then you know that it is real, you have the material for the test, and you understand the repair.', 'Vậy là biết nó có thật, có sẵn chất liệu để viết test, và hiểu được bản sửa.'],
             ['Ask Claude whether Codex is right', 'Hỏi Claude xem Codex nói đúng không', 'two opinions are still no observation.', 'hai ý kiến vẫn chưa phải một lần nhìn thấy.'],
-            ['Close it, a review always finds something', 'Đóng lại, soát thì lúc nào chẳng ra lỗi', 'in the lab this very report was real.', 'trong bài lab, chính lời báo đó là lỗi thật.'],
+            ['Close it, because a review always finds something to complain about', 'Đóng lại, vì đã soát thì lúc nào chẳng bới ra được một lỗi', 'in the lab this very report was real.', 'trong bài lab, chính lời báo đó là lỗi thật.'],
           ]),
           cau('You copy your permission rules from Claude Code into another tool. What do you have to check?', 'Bạn chép luật quyền từ Claude Code sang một công cụ khác. Phải kiểm điều gì?', 3, [
             ['Nothing, allow and deny mean the same everywhere', 'Không cần, allow với deny ở đâu cũng như nhau', 'the words are the same, the order is not.', 'chữ thì giống, thứ tự ưu tiên thì không.'],

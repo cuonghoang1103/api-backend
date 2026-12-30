@@ -770,7 +770,7 @@ ${ds(['Mình đọc được một câu hỏi quyền và nói được lệnh �
             question: 'Your settings allow "Bash(git *)" and deny "Bash(git push *)". Claude runs "git -C . push". What happens?|||Cài đặt của bạn cho phép "Bash(git *)" và cấm "Bash(git push *)". Claude chạy "git -C . push". Chuyện gì xảy ra?',
             options: [
               'It is refused, because deny always wins over allow|||Bị chặn, vì deny luôn thắng allow',
-              'It asks you, because the two rules contradict each other|||Nó hỏi bạn, vì hai luật mâu thuẫn nhau',
+              'It asks you, because the two rules contradict each other and somebody has to decide|||Nó hỏi bạn, vì hai luật mâu thuẫn nhau nên phải có người đứng ra quyết định thay nó',
               'It runs without a question: the deny text does not match, the wide allow does|||Chạy luôn, không hỏi: chữ trong luật deny không khớp, còn luật allow rộng thì khớp',
               'It is refused, because Claude Code understands that this is a push|||Bị chặn, vì Claude Code hiểu đây là một lần push',
             ],
@@ -791,7 +791,7 @@ ${ds(['Mình đọc được một câu hỏi quyền và nói được lệnh �
           {
             question: 'You use rewind to go back to an earlier point. During that time Claude had also run a shell command that deleted a file. Is the file back?|||Bạn rewind về một điểm trước đó. Trong khoảng ấy Claude có chạy một lệnh shell xoá mất một tệp. Tệp đó có trở lại không?',
             options: [
-              'Yes, rewind restores the whole folder|||Có, rewind khôi phục cả thư mục',
+              'Yes, rewind restores the whole folder exactly as it was, with every file in it|||Có, rewind khôi phục cả thư mục đúng như lúc đó, tệp nào trong ấy cũng quay về',
               'Yes, if you rewind within five minutes|||Có, nếu rewind trong vòng năm phút',
               'Only if the file was smaller than one megabyte|||Chỉ khi tệp nhỏ hơn một megabyte',
               'No. Rewind undoes changes of the editing tools. For the rest you need git|||Không. Rewind chỉ lo thay đổi của công cụ sửa tệp. Phần còn lại phải nhờ git',
@@ -813,7 +813,7 @@ ${ds(['Mình đọc được một câu hỏi quyền và nói được lệnh �
           {
             question: 'Your guard hook must stop every push. One day it crashes because of a typing mistake, and it ends with exit code 1. What happens to the push?|||Hook canh gác của bạn phải chặn mọi lần push. Một hôm nó hỏng vì gõ nhầm một chữ và kết thúc với mã thoát 1. Lần push đó thì sao?',
             options: [
-              'It is stopped, any error blocks|||Bị chặn, cứ có lỗi là chặn',
+              'It is stopped, because any error in a hook blocks the command|||Bị chặn, vì hook mà gặp lỗi gì thì lệnh cũng bị chặn lại',
               'Claude repairs the hook and tries again|||Claude tự sửa hook rồi thử lại',
               'It goes through, unless the hook says onFailure: "block"|||Nó đi qua, trừ khi hook có ghi onFailure: "block"',
               'The session ends|||Phiên làm việc kết thúc',
@@ -836,7 +836,7 @@ ${ds(['Mình đọc được một câu hỏi quyền và nói được lệnh �
             question: 'The reviewer agent reports three serious bugs. What is the next step?|||Agent soát báo ba lỗi nặng. Bước tiếp theo là gì?',
             options: [
               'Tell the main agent to repair all three|||Bảo agent chính sửa cả ba',
-              'Ask a second reviewer and take the majority|||Hỏi thêm một người soát nữa rồi lấy theo số đông',
+              'Ask two more reviewers and repair what the majority reports|||Hỏi thêm hai người soát nữa, rồi sửa những gì số đông báo',
               'Ignore them, your tests are green|||Bỏ qua, test đang xanh mà',
               'Make each one happen yourself, and write a red test for it|||Tự làm cho từng lỗi xảy ra, rồi viết test đỏ cho nó',
             ],
@@ -848,7 +848,7 @@ ${ds(['Mình đọc được một câu hỏi quyền và nói được lệnh �
             options: [
               '0, no bug was found|||0, vì có tìm thấy lỗi nào đâu',
               'One that means "not checked", so that the gate stays shut|||Một mã có nghĩa là "chưa soát được", để cánh cổng vẫn đóng',
-              '0, but with a warning in the log|||0, nhưng ghi cảnh báo vào log',
+              '0, but with a clear warning in the log for the next morning|||0, nhưng ghi một dòng cảnh báo thật rõ vào log để sáng mai đọc',
               'It should wait until the network is back|||Cứ đợi tới khi có mạng lại',
             ],
             correctIndex: 1, points: 1,
@@ -868,7 +868,7 @@ ${ds(['Mình đọc được một câu hỏi quyền và nói được lệnh �
           {
             question: 'The server now catches every error and answers 500, so it never dies. A booking whose name is an object was accepted with 201. What do visitors see?|||Máy chủ giờ bắt mọi lỗi và trả 500, nên không bao giờ chết. Một lịch có ô tên là một đối tượng đã được nhận với mã 201. Người vào trang thấy gì?',
             options: [
-              'A normal page, the net has repaired the booking|||Trang bình thường, tấm lưới đã sửa lịch đó rồi',
+              'A normal page, because the net has repaired the bad booking before showing it|||Trang bình thường, vì tấm lưới đã sửa cái lịch xấu đó trước khi hiện ra',
               'An error once, then a normal page|||Lỗi một lần, sau đó lại bình thường',
               'The home page fails every time, because the bad booking is still in the list|||Trang chủ lần nào cũng hỏng, vì lịch xấu vẫn nằm trong danh sách',
               'Nothing, the browser removes bad data|||Không thấy gì lạ, trình duyệt tự bỏ dữ liệu xấu',

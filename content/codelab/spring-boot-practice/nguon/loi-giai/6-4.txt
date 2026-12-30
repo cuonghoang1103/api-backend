@@ -36,7 +36,7 @@ So compute the flag from the **original** row count, and trim the visible part t
 [code]
 **Trace** `2 8 9 10`: size 2, three IDs; show `8,9`; `3 > 2` holds: `8,9:true`. `2 8 9`: `2 > 2` is false: `8,9:false`. `1`: no IDs, `:false`. `1 8 9`: `8:true`.
 
-`2 8 9`, exactly one page, catches `>=`: it promises another page and the user clicks "Next" into nothing. Trimming before counting makes the flag always `false`. The starter returns the input line.
+`2 8 9`, exactly one page, catches `>=`: it promises another page and the user clicks "Next" into nothing. Trimming before counting makes the flag always `false`. As given, the code echoes what was typed.
 
 This is what Spring Data's `Slice` does: request `size+1`, run no `count`. `Page` gives the total but usually costs an extra count query, expensive on big tables. Infinite scrolling only needs `Slice`.
 

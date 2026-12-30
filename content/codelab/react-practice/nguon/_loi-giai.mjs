@@ -47,7 +47,10 @@ export function thayLoiGiai(de, slug) {
     if (!ex || seen.has(index)) throw Error('Số đề sai trong lời giải: '+slug+' '+m[1]);
     seen.add(index);
     const excerpt = l => ex.giaiThich[l].match(/<pre><code>[\s\S]*?<\/code><\/pre>/)?.[0];
-    ex.giaiThich = {vi: toHtml(m[2], excerpt('vi'), slug+' '+m[1]), en: toHtml(m[3], excerpt('en'), slug+' '+m[1])};
+    // Giữ lại phần "Trả lời mẫu" (đề phỏng vấn) và "Mô tả thay đổi" (đề theo phiếu) của bản dựng.
+    const tail = l => ex.giaiThich[l].match(/<h4>(Trả lời mẫu|Sample answer|Mô tả thay đổi|Change summary)<\/h4>[\s\S]*$/)?.[0] ?? '';
+    ex.giaiThich = {vi: toHtml(m[2], excerpt('vi'), slug+' '+m[1]) + tail('vi'),
+      en: toHtml(m[3], excerpt('en'), slug+' '+m[1]) + tail('en')};
   }
   if (seen.size !== de.length) throw Error('Thiếu lời giải: '+slug+' '+seen.size+'/'+de.length);
 }

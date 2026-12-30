@@ -1293,7 +1293,10 @@ function tenantClient(tenantId: number) {
           if (doc.includes(operation)) {
             args.where = { ...(args as any).where, tenantId };
           } else if (write.includes(operation)) {
-            (args as any).data = { ...(args as any).data, tenantId };
+            const data = (args as any).data;               <span class="tok-comment">// createMany takes an array</span>
+            (args as any).data = Array.isArray(data)
+              ? data.map((d) =&gt; ({ ...d, tenantId }))
+              : { ...data, tenantId };
           }
           return query(args);
         },
@@ -1525,7 +1528,10 @@ function tenantClient(tenantId: number) {
           if (doc.includes(operation)) {
             args.where = { ...(args as any).where, tenantId };
           } else if (write.includes(operation)) {
-            (args as any).data = { ...(args as any).data, tenantId };
+            const data = (args as any).data;               <span class="tok-comment">// createMany nhận một mảng</span>
+            (args as any).data = Array.isArray(data)
+              ? data.map((d) =&gt; ({ ...d, tenantId }))
+              : { ...data, tenantId };
           }
           return query(args);
         },

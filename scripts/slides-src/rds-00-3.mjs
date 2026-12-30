@@ -262,7 +262,7 @@ const encodingDiagram = () => `<svg viewBox="0 0 1110 290" width="1110" height="
   <!-- Giữa: ngưỡng chuyển -->
   <text x="555" y="76" text-anchor="middle" font-size="18" font-weight="800" fill="#b85a2b">Crosses threshold:</text>
   <text x="555" y="102" text-anchor="middle" font-size="17" font-weight="700" fill="#404040">value &gt; 64 bytes</text>
-  <text x="555" y="126" text-anchor="middle" font-size="17" font-weight="700" fill="#404040">OR &gt; 128 fields</text>
+  <text x="555" y="126" text-anchor="middle" font-size="17" font-weight="700" fill="#404040">OR &gt; 512 fields</text>
   <line x1="446" y1="150" x2="658" y2="150" stroke="#e08a1e" stroke-width="5" marker-end="url(#mEnc)"/>
   <text x="555" y="182" text-anchor="middle" font-size="18" font-weight="800" fill="#b85a2b">Silent switch!</text>
   <text x="555" y="208" text-anchor="middle" font-size="16" fill="#666">same commands</text>

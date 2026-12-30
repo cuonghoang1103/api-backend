@@ -78,7 +78,7 @@ export default {
           ),
           options: [
             B('React cannot render arrays of elements', 'React không render được mảng phần tử'),
-            B('Curly braces take an expression, and map returns an array of elements', 'Ngoặc nhọn nhận một biểu thức, và map trả về một mảng phần tử'),
+            B('Braces take an expression; map returns one', 'Ngoặc nhọn nhận biểu thức; map là biểu thức'),
             B('map is required for keys to work', 'map là bắt buộc để key hoạt động'),
             B('for loops are slower than map in every case', 'Vòng for luôn chậm hơn map trong mọi trường hợp'),
           ],
@@ -166,7 +166,7 @@ export default {
           options: [
             B('Use Object.assign(user, { city })', 'Dùng Object.assign(user, { city })'),
             B('Set user.address.city = city directly', 'Gán user.address.city = city trực tiếp'),
-            B('Spread each level: { ...user, address: { ...user.address, city } }', 'Spread từng tầng: { ...user, address: { ...user.address, city } }'),
+            B('Spread every level down to the city', 'Spread từng tầng cho tới city'),
             B('Call setUser({ city })', 'Gọi setUser({ city })'),
           ],
           correct: 2,
@@ -184,7 +184,7 @@ export default {
             B('Read from the DOM each time', 'Đọc từ DOM mỗi lần'),
             B('Stored on the server', 'Được lưu trên server'),
             B('A constant that never updates', 'Một hằng số không bao giờ cập nhật'),
-            B('A snapshot captured for the current render', 'Một ảnh chụp được bắt cho lần render hiện tại'),
+            B('A snapshot of this render', 'Một ảnh chụp của lần render này'),
           ],
           correct: 3,
           explanation: EX(
@@ -252,7 +252,7 @@ export default {
           ),
           options: [
             B('A Server Component that renders the chart', 'Một Server Component render biểu đồ'),
-            B('A useEffect that updates the chart when data changes', 'Một useEffect cập nhật biểu đồ khi dữ liệu đổi'),
+            B('A useEffect that updates the chart', 'Một useEffect cập nhật biểu đồ'),
             B('The render body directly, on every render', 'Ngay trong thân render, ở mỗi lần render'),
             B('A useMemo that recomputes the chart', 'Một useMemo tính lại biểu đồ'),
           ],
@@ -271,7 +271,7 @@ export default {
           options: [
             B('Shared JSX markup rendered in both', 'JSX dùng chung được render ở cả hai'),
             B('One shared boolean across both components', 'Một boolean dùng chung cho cả hai component'),
-            B('Independent state each — it shares logic, not state', 'State riêng cho mỗi cái — nó chia sẻ logic, không phải state'),
+            B('Independent state, shared logic', 'State riêng, chỉ chung logic'),
             B('Nothing, because hooks cannot be reused', 'Không gì, vì hook không thể tái dùng'),
           ],
           correct: 2,
@@ -288,7 +288,7 @@ export default {
           options: [
             B('Triggering a re-render when a value changes', 'Kích hoạt render lại khi một giá trị đổi'),
             B('Persisting state to disk', 'Lưu state xuống đĩa'),
-            B('Keeping an object reference stable for a memoized child', 'Giữ tham chiếu object ổn định cho một con đã memo'),
+            B('Keeping an object reference stable', 'Giữ tham chiếu object ổn định'),
             B('Replacing useEffect for subscriptions', 'Thay useEffect cho việc đăng ký'),
           ],
           correct: 2,
@@ -305,7 +305,7 @@ export default {
           ),
           options: [
             B('Nothing — index keys are always fine', 'Không sao — key chỉ số luôn ổn'),
-            B('Inputs/checkboxes keep the wrong state after the delete', 'Ô nhập/checkbox giữ state sai sau khi xoá'),
+            B('Inputs keep the wrong state', 'Ô nhập giữ state sai'),
             B('The list becomes empty', 'Danh sách trở nên rỗng'),
             B('The app crashes immediately', 'Ứng dụng sập ngay'),
           ],
@@ -321,7 +321,7 @@ export default {
             'Reconciliation của React, khi kiểu phần tử ở một vị trí không đổi, sẽ…',
           ),
           options: [
-            B('Update the existing DOM in place and keep its state', 'Cập nhật DOM sẵn có tại chỗ và giữ state của nó'),
+            B('Update the DOM in place, keeping its state', 'Cập nhật DOM tại chỗ, giữ state'),
             B('Duplicate it into a second instance', 'Nhân đôi nó thành một thể hiện thứ hai'),
             B('Unmount the old instance and remount a new one', 'Gỡ thể hiện cũ và mount lại một cái mới'),
             B('Ignore the update and keep the old DOM', 'Bỏ qua cập nhật và giữ DOM cũ'),
@@ -358,7 +358,7 @@ export default {
           options: [
             B('It hides the route entirely', 'Nó ẩn hẳn route đi'),
             B('It makes the route dynamic', 'Nó làm route trở nên động'),
-            B('Not at all — it organizes files without adding a segment', 'Không hề — nó sắp xếp file mà không thêm đoạn'),
+            B('Not at all — no segment', 'Không hề — không thêm đoạn'),
             B('It adds /shop to the path', 'Nó thêm /shop vào đường dẫn'),
           ],
           correct: 2,
@@ -376,7 +376,7 @@ export default {
             B('Reloading the whole document each click', 'Tải lại cả tài liệu mỗi lần click'),
             B('Caching the target in localStorage', 'Cache đích trong localStorage'),
             B('Opening the target in an iframe', 'Mở đích trong một iframe'),
-            B('Soft client navigation plus prefetching the target', 'Điều hướng mềm phía client cộng prefetch đích'),
+            B('Soft navigation plus link prefetch', 'Điều hướng mềm cộng prefetch'),
           ],
           correct: 3,
           explanation: EX(
@@ -394,7 +394,7 @@ export default {
             B('Both are in the same file', 'Cả hai ở cùng một file'),
             B('It adds "use server" to the import', 'Nó thêm "use server" vào lời import'),
             B('Never — it is impossible in any way', 'Không bao giờ — hoàn toàn không thể'),
-            B('The Server Component is passed to it as children/props', 'Server Component được truyền vào nó dưới dạng children/props'),
+            B('It arrives as children or props', 'Nó được truyền vào làm children'),
           ],
           correct: 3,
           explanation: EX(
@@ -425,7 +425,7 @@ export default {
             'Lợi ích chính của việc giữ tải dữ liệu trong Server Component là…',
           ),
           options: [
-            B('Less client JS and secrets stay on the server', 'Ít JS client hơn và bí mật ở lại server'),
+            B('Less JS, safe secrets', 'Ít JS, giữ được bí mật'),
             B('Built-in animations', 'Hiệu ứng dựng sẵn'),
             B('Automatic two-way binding', 'Ràng buộc hai chiều tự động'),
             B('Faster CSS parsing', 'Phân tích CSS nhanh hơn'),
@@ -443,7 +443,7 @@ export default {
             'Hai fetch độc lập trong một Server Component có thể chạy đồng thời nên dùng…',
           ),
           options: [
-            B('await Promise.all([...]) to run them in parallel', 'await Promise.all([...]) để chạy song song'),
+            B('Promise.all to run in parallel', 'Promise.all để chạy song song'),
             B('await one, then await the other', 'await cái này, rồi await cái kia'),
             B('cache: "no-store" on both', 'cache: "no-store" cho cả hai'),
             B('useEffect for each', 'useEffect cho mỗi cái'),
@@ -484,8 +484,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Because the output depends on request-specific query values, reading <code>searchParams</code> opts the route into dynamic rendering. If you need it static, avoid request data on that segment or push it into a small dynamic child.',
-            'Vì kết quả phụ thuộc giá trị truy vấn riêng-request, đọc <code>searchParams</code> đưa route vào render động. Nếu cần tĩnh thì tránh dữ liệu request ở đoạn đó, hoặc đẩy nó vào một component con động nhỏ.',
+            'Because the output depends on request-specific query values, reading <code>searchParams</code> opts the route into dynamic rendering. If you need it static, avoid request data on that segment or read the query in a small Client Component inside <code>&lt;Suspense&gt;</code> with <code>useSearchParams</code>.',
+            'Vì kết quả phụ thuộc giá trị truy vấn riêng-request, đọc <code>searchParams</code> đưa route vào render động. Nếu cần tĩnh thì tránh dữ liệu request ở đoạn đó, hoặc đọc truy vấn trong một Client Component nhỏ bọc <code>&lt;Suspense&gt;</code> bằng <code>useSearchParams</code>.',
           ),
         }),
         // Ch11
@@ -497,13 +497,13 @@ export default {
           options: [
             B('Running heavy database queries per request', 'Chạy truy vấn cơ sở dữ liệu nặng theo request'),
             B('Rendering full pages of UI content', 'Render các trang giao diện đầy đủ'),
-            B('Auth checks, redirects and rewrites before a route runs', 'Kiểm auth, chuyển hướng và viết lại trước khi route chạy'),
+            B('Auth checks, redirects and rewrites', 'Kiểm auth, chuyển hướng và viết lại'),
             B('Styling components with CSS classes', 'Tạo kiểu component bằng class CSS'),
           ],
           correct: 2,
           explanation: EX(
-            'Middleware runs on the edge before the matched route, so it suits fast gatekeeping: check a session cookie and redirect, rewrite a path, set a header. Keep it light — heavy work belongs in the route or a Server Action.',
-            'Middleware chạy ở biên trước route khớp, nên hợp với gác cổng nhanh: kiểm cookie phiên rồi chuyển hướng, viết lại đường dẫn, đặt header. Hãy giữ nó nhẹ — việc nặng để route hoặc Server Action lo.',
+            'Middleware runs before the matched route, so it suits fast gatekeeping: check a session cookie and redirect, rewrite a path, set a header. Keep it light — heavy work belongs in the route or a Server Action.',
+            'Middleware chạy trước route khớp, nên hợp với gác cổng nhanh: kiểm cookie phiên rồi chuyển hướng, viết lại đường dẫn, đặt header. Hãy giữ nó nhẹ — việc nặng để route hoặc Server Action lo.',
           ),
         }),
         mcq({
@@ -532,7 +532,7 @@ export default {
           options: [
             B('React always runs entirely on the server', 'React luôn chạy hoàn toàn trên server'),
             B('Forms never require any JavaScript at all', 'Form không bao giờ cần chút JavaScript nào'),
-            B('The native form submit posts to the server (progressive enhancement)', 'Form gốc submit POST lên server (nâng cấp tiệm tiến)'),
+            B('The native form still posts to the server', 'Form gốc vẫn POST lên server'),
             B('The action body is inlined into the HTML', 'Thân action được nội tuyến vào HTML'),
           ],
           correct: 2,
@@ -548,7 +548,7 @@ export default {
           ),
           options: [
             B('Store it as-is; the DB will validate', 'Lưu nguyên; DB sẽ kiểm'),
-            B('Coerce and validate it on the server before use', 'Ép kiểu và kiểm tra nó trên server trước khi dùng'),
+            B('Coerce and validate it on the server', 'Ép kiểu và kiểm ở server'),
             B('Read it on the client only', 'Chỉ đọc nó trên client'),
             B('Trust it — the form guarantees a number', 'Tin nó — form bảo đảm là một số'),
           ],
@@ -582,7 +582,7 @@ export default {
             'Trên cuongthai.com, các biến thể <code>dark:</code> của Tailwind dành riêng cho…',
           ),
           options: [
-            B('The Notes wrapper (.notes-theme-root gets .dark)', 'Vỏ Notes (.notes-theme-root nhận .dark)'),
+            B('The Notes wrapper alone', 'Riêng vỏ của Notes'),
             B('Print stylesheets', 'Stylesheet lúc in'),
             B('The whole site via html.dark', 'Cả site qua html.dark'),
             B('The landing page only', 'Chỉ trang landing'),
@@ -637,7 +637,7 @@ export default {
             B('The store lost its data', 'Store mất dữ liệu'),
             B('The server cleared it', 'Server đã xoá nó'),
             B('Persistence is disabled by Next', 'Việc lưu bị Next tắt'),
-            B('It rehydrates from storage after the first render', 'Nó nạp lại từ storage sau lần render đầu'),
+            B('It rehydrates after the render', 'Nó nạp lại sau render'),
           ],
           correct: 3,
           explanation: EX(
@@ -670,7 +670,7 @@ export default {
           ),
           options: [
             B('Large JavaScript bundle sizes', 'Kích thước bundle JavaScript lớn'),
-            B('Script theft, insecure transport, and cross-site sending', 'Bị script đánh cắp, truyền không an toàn, và gửi liên trang'),
+            B('Script theft and cross-site sending', 'Bị script đánh cắp, gửi liên trang'),
             B('CSS conflicts between components', 'Xung đột CSS giữa các component'),
             B('Slow server-side rendering of the page', 'Render trang phía server chậm'),
           ],
@@ -722,7 +722,7 @@ export default {
           ),
           options: [
             B('Only the length of the file name', 'Chỉ độ dài của tên file'),
-            B('Real content-type and a max size, not just the extension', 'Loại nội dung thật và kích thước tối đa, không chỉ phần mở rộng'),
+            B('Real content type and a max size', 'Loại nội dung thật và kích thước'),
             B('Nothing at all if the client already checked', 'Không gì cả nếu client đã kiểm'),
             B('A CAPTCHA challenge on every file', 'Một thử thách CAPTCHA cho mỗi file'),
           ],
@@ -759,7 +759,7 @@ export default {
             B('document.title in an effect', 'document.title trong một effect'),
             B('A meta tag in JSX', 'Một thẻ meta trong JSX'),
             B('A static metadata object', 'Một object metadata tĩnh'),
-            B('generateMetadata (async) in the page/layout', 'generateMetadata (async) trong page/layout'),
+            B('generateMetadata, async', 'generateMetadata (dạng async)'),
           ],
           correct: 3,
           explanation: EX(
@@ -809,7 +809,7 @@ export default {
             'Một bộ test tốt có…',
           ),
           options: [
-            B('Many fast unit tests and a few high-value E2E flows', 'Nhiều unit test nhanh và một vài luồng E2E giá trị cao'),
+            B('Many unit tests, a few E2E flows', 'Nhiều unit test, vài luồng E2E'),
             B('Only end-to-end tests and nothing else', 'Chỉ end-to-end test, không gì khác'),
             B('Only snapshot tests of the markup', 'Chỉ snapshot test của markup'),
             B('No tests at all, just TypeScript types', 'Không test gì, chỉ kiểu TypeScript'),
@@ -827,7 +827,7 @@ export default {
           ),
           options: [
             B('Disabling the seed step entirely', 'Tắt hẳn bước seed'),
-            B('typecheck:seed and actually running the seed', 'typecheck:seed và chạy seed thật'),
+            B('typecheck:seed plus a seed run', 'typecheck:seed và chạy seed'),
             B('Only running tsc a few more times', 'Chỉ chạy tsc thêm vài lần'),
             B('Deleting the enum from the schema', 'Xoá enum khỏi schema'),
           ],
@@ -844,7 +844,7 @@ export default {
             'Vì sao giữ việc deploy tách khỏi trigger git push trên cuongthai.com?',
           ),
           options: [
-            B('Two push-triggered deploys once raced into real outages', 'Hai lần deploy do push từng đua nhau gây sự cố thật'),
+            B('Two deploys once raced and broke', 'Hai lần deploy từng đua nhau'),
             B('Deploys are free only on weekends', 'Deploy chỉ miễn phí cuối tuần'),
             B('Pushing is not allowed at all', 'Không được phép push chút nào'),
             B('GitHub cannot run deploys', 'GitHub không chạy deploy được'),
@@ -863,7 +863,7 @@ export default {
           options: [
             B('The origin is down', 'Origin đang sập'),
             B('404s are never cached', '404 không bao giờ được cache'),
-            B('The CDN cached the earlier 404 for its TTL', 'CDN đã cache cái 404 trước đó suốt TTL của nó'),
+            B('The CDN cached the 404', 'CDN đã cache cái 404 đó'),
             B('The file is corrupt', 'File bị hỏng'),
           ],
           correct: 2,
@@ -879,7 +879,7 @@ export default {
           ),
           options: [
             B('Clear the local development database', 'Xoá cơ sở dữ liệu dev ở máy'),
-            B('Restart the Next dev server (it fixes the file list at startup)', 'Khởi động lại server dev của Next (nó chốt danh sách file lúc khởi động)'),
+            B('Restart the Next dev server', 'Khởi động lại server dev của Next'),
             B('Rebuild the production Docker image locally', 'Dựng lại image Docker production ở máy'),
             B('Do nothing — Next hot-reloads public files', 'Không làm gì — Next tự nạp nóng file public'),
           ],

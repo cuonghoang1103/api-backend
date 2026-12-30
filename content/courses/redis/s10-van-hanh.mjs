@@ -312,7 +312,7 @@ redis-cli -p 7777 SHUTDOWN NOSAVE 2&gt;/dev/null</code></pre>
 <h3>Why an open Redis is not "just" a data leak</h3>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Every key is readable and writable</span><span class="lz-lnote">The obvious part: sessions, tokens, cached personal data, queue contents. An attacker with a connection has the same powers your application does — including <code>FLUSHALL</code>.</span></div>
-  <div class="lz-layer"><span class="lz-lname"><code>CONFIG SET</code> turns it into arbitrary file writes</span><span class="lz-lnote">This is the part that surprises people. <code>dir</code> and <code>dbfilename</code> are runtime-settable, so an attacker can point a save at any path the Redis user can write and then trigger one. The saved file contains attacker-controlled data. Whether that becomes remote code execution depends entirely on where the Redis process is allowed to write — and historically, on a default-installed Redis running as root, it did.</span></div>
+  <div class="lz-layer"><span class="lz-lname"><code>CONFIG SET</code> turns it into arbitrary file writes</span><span class="lz-lnote">This is the part that surprises people. Before Redis 7, <code>dir</code> and <code>dbfilename</code> were runtime-settable, so an attacker could point a save at any path the Redis user can write and then trigger one. Redis 7 protects both (<code>enable-protected-configs no</code>: <code>CONFIG SET dir</code> now answers "can't set protected config"), but older servers and servers that switched it back on are still exposed. The saved file contains attacker-controlled data. Whether that becomes remote code execution depends entirely on where the Redis process is allowed to write — and historically, on a default-installed Redis running as root, it did.</span></div>
   <div class="lz-layer"><span class="lz-lname">Scanners find it in minutes, not weeks</span><span class="lz-lnote">Port 6379 on a public IP is indexed continuously. There is no obscurity to rely on: an instance exposed by accident during a deploy is typically probed the same hour, and the payloads are fully automated.</span></div>
   <div class="lz-layer"><span class="lz-lname">Replication can be pointed at an attacker</span><span class="lz-lnote"><code>REPLICAOF</code> is also a runtime command, so an unprotected instance can be told to sync from a server the attacker controls — replacing your entire dataset with theirs (Chapter 11). Instant, total, and reversible only from backups.</span></div>
 </div>
@@ -335,7 +335,7 @@ LISTEN 0 511    [::1]:6379    [::]:*  users:(("redis-server",pid=1284,fd=8))
 (error) DENIED Redis is running in protected mode because protected mode is enabled and no password is set for the default user. In this mode connections are only accepted from the loopback interface. If you want to connect from external computers to Redis you may adopt one of the following solutions: ...</div>
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>bind 127.0.0.1 -::1</code> is the default</span><span class="v">And it is the strongest single line in the file: the socket is not even opened on other interfaces, so a firewall mistake cannot expose it. The <code>-</code> prefix means "bind if this address exists, do not fail to start if it does not".</span></div>
-  <div class="kv"><span class="k"><code>protected-mode yes</code> is the safety net</span><span class="v">Added in Redis 3.2 precisely because of the attacks. If there is no <code>bind</code> restriction <em>and</em> no password, Redis refuses connections from anything but loopback and returns that long explanatory error. It exists to catch the misconfiguration, not to be your security model.</span></div>
+  <div class="kv"><span class="k"><code>protected-mode yes</code> is the safety net</span><span class="v">Added in Redis 3.2 precisely because of the attacks. The default is <code>yes</code> in the server itself, but the official Docker image starts Redis with it <strong>off</strong>, so inside a container do not count on it. If there is no <code>bind</code> restriction <em>and</em> no password, Redis refuses connections from anything but loopback and returns that long explanatory error. It exists to catch the misconfiguration, not to be your security model.</span></div>
   <div class="kv"><span class="k">Binding to a private IP, not <code>0.0.0.0</code></span><span class="v">If the app is on another host, <code>bind 10.0.1.42 127.0.0.1</code> listens on the private interface only. <code>0.0.0.0</code> means every interface including whatever public one gets attached later.</span></div>
   <div class="kv"><span class="k">Verify with <code>ss</code>, not with the config</span><span class="v">The config says what was requested; <code>ss -lntp</code> says what is actually listening. Those disagree more often than you would like, especially in containers where port publishing happens outside Redis entirely.</span></div>
   <div class="kv"><span class="k">Containers bypass all of this</span><span class="v"><code>docker run -p 6379:6379</code> publishes to <em>every</em> host interface regardless of what Redis binds inside the container. Publish to <code>127.0.0.1:6379:6379</code>, or do not publish at all and use a Docker network.</span></div>
@@ -407,12 +407,12 @@ PONG</div>
   <span class="lc-body"><span class="lc-title">Practice: lock down an instance</span><span class="lc-sub">Graded exercises: audit a running instance for exposure, fix a container that publishes to every interface, switch an app to a Unix socket, and enable TLS with client certificates.</span></span>
 </a>
 
-<p class="note-ct"><strong>Three things to remember.</strong> An open Redis is not only a data leak: <code>CONFIG SET</code> makes <code>dir</code> and <code>dbfilename</code> runtime-settable, and <code>REPLICAOF</code> can be pointed at an attacker's server — so reachability plus no authentication is a full compromise, not a disclosure. The real defence is not being reachable: bind to loopback or a private address, firewall to your application hosts, and verify with <code>ss -lntp</code> rather than trusting the config. And because Redis will happily process 158,000 <code>AUTH</code> attempts a second with no lockout, a password must come from <code>ACL GENPASS</code> and never from your imagination — and it should be set even on instances you are sure nothing can reach.</p>
+<p class="note-ct"><strong>Three things to remember.</strong> An open Redis is not only a data leak: on versions before 7 <code>CONFIG SET</code> can move <code>dir</code> and <code>dbfilename</code> at runtime, and on any version <code>REPLICAOF</code> can be pointed at an attacker's server — so reachability plus no authentication is a full compromise, not a disclosure. The real defence is not being reachable: bind to loopback or a private address, firewall to your application hosts, and verify with <code>ss -lntp</code> rather than trusting the config. And because Redis will happily process 158,000 <code>AUTH</code> attempts a second with no lockout, a password must come from <code>ACL GENPASS</code> and never from your imagination — and it should be set even on instances you are sure nothing can reach.</p>
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">Reachability = compromise</span><span class="v">With no auth, being reachable is a full takeover, not just a data leak.</span></div>
   <div class="kv"><span class="k">REPLICAOF attack</span><span class="v">An open instance can be told to replicate from the attacker's server.</span></div>
-  <div class="kv"><span class="k">Runtime dir / dbfilename</span><span class="v"><code>CONFIG SET</code> makes these settable at runtime — the basis of the dump-file exploits.</span></div>
+  <div class="kv"><span class="k">Runtime dir / dbfilename</span><span class="v">Settable with <code>CONFIG SET</code> before Redis 7 — the basis of the dump-file exploits; protected by default since.</span></div>
   <div class="kv"><span class="k">bind + firewall</span><span class="v">The real defence: loopback or a private address, plus a firewall to your app hosts.</span></div>
   <div class="kv"><span class="k">ss -lntp</span><span class="v">Verify what is actually listening rather than trusting the config file.</span></div>
   <div class="kv"><span class="k">ACL GENPASS</span><span class="v">Generate the password — Redis processes ~158k <code>AUTH</code> tries/sec with no lockout.</span></div>
@@ -433,7 +433,7 @@ PONG</div>
 <h3>Vì sao một Redis mở toang không "chỉ" là rò rỉ dữ liệu</h3>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Mọi khoá đều đọc được và ghi được</span><span class="lz-lnote">Phần hiển nhiên: phiên đăng nhập, mã thông báo, dữ liệu cá nhân đã đệm, nội dung hàng đợi. Một kẻ tấn công có kết nối thì có đúng những quyền năng mà ứng dụng của bạn có — kể cả <code>FLUSHALL</code>.</span></div>
-  <div class="lz-layer"><span class="lz-lname"><code>CONFIG SET</code> biến nó thành ghi tệp tuỳ ý</span><span class="lz-lnote">Đây là phần làm người ta bất ngờ. <code>dir</code> và <code>dbfilename</code> đặt được lúc chạy, nên kẻ tấn công có thể trỏ một lần lưu vào bất cứ đường dẫn nào người dùng Redis ghi được rồi kích hoạt nó. Tệp được lưu chứa dữ liệu do kẻ tấn công kiểm soát. Chuyện đó có thành thực thi mã từ xa hay không phụ thuộc hoàn toàn vào nơi tiến trình Redis được phép ghi — và trong lịch sử, trên một Redis cài mặc định chạy dưới quyền root, nó đã thành.</span></div>
+  <div class="lz-layer"><span class="lz-lname"><code>CONFIG SET</code> biến nó thành ghi tệp tuỳ ý</span><span class="lz-lnote">Đây là phần làm người ta bất ngờ. Trước Redis 7, <code>dir</code> và <code>dbfilename</code> đặt được lúc chạy, nên kẻ tấn công trỏ được một lần lưu vào bất cứ đường dẫn nào người dùng Redis ghi được rồi kích hoạt nó. Redis 7 đã khoá cả hai lại (<code>enable-protected-configs no</code>: <code>CONFIG SET dir</code> giờ trả lời "can't set protected config"), nhưng máy chủ cũ hoặc máy chủ đã bật lại thì vẫn hở. Tệp được lưu chứa dữ liệu do kẻ tấn công kiểm soát. Chuyện đó có thành thực thi mã từ xa hay không phụ thuộc hoàn toàn vào nơi tiến trình Redis được phép ghi — và trong lịch sử, trên một Redis cài mặc định chạy dưới quyền root, nó đã thành.</span></div>
   <div class="lz-layer"><span class="lz-lname">Máy quét tìm ra nó trong vài phút, không phải vài tuần</span><span class="lz-lnote">Cổng 6379 trên một IP công cộng bị lập chỉ mục liên tục. Không có sự mờ tối nào để trông cậy: một máy vô tình bị phơi ra trong lúc deploy thường bị dò ngay trong cùng giờ đó, và các gói tấn công đều hoàn toàn tự động.</span></div>
   <div class="lz-layer"><span class="lz-lname">Phép nhân bản có thể bị trỏ về phía kẻ tấn công</span><span class="lz-lnote"><code>REPLICAOF</code> cũng là một lệnh chạy lúc đang chạy, nên một máy không được bảo vệ có thể bị bảo đồng bộ từ một máy chủ do kẻ tấn công kiểm soát — thay toàn bộ tập dữ liệu của bạn bằng của họ (Chương 11). Tức thì, trọn vẹn, và chỉ đảo ngược được từ bản sao lưu.</span></div>
 </div>
@@ -456,7 +456,7 @@ LISTEN 0 511    [::1]:6379    [::]:*  users:(("redis-server",pid=1284,fd=8))
 (error) DENIED Redis is running in protected mode because protected mode is enabled and no password is set for the default user. In this mode connections are only accepted from the loopback interface. If you want to connect from external computers to Redis you may adopt one of the following solutions: ...</div>
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>bind 127.0.0.1 -::1</code> là mặc định</span><span class="v">Và đó là dòng mạnh nhất trong cả tệp: cái socket thậm chí không được mở trên các giao diện khác, nên một sai sót tường lửa cũng không phơi nó ra được. Tiền tố <code>-</code> nghĩa là "hãy gắn nếu địa chỉ này tồn tại, đừng chết lúc khởi động nếu nó không tồn tại".</span></div>
-  <div class="kv"><span class="k"><code>protected-mode yes</code> là tấm lưới an toàn</span><span class="v">Thêm vào ở Redis 3.2 đúng vì những vụ tấn công đó. Nếu không có ràng buộc <code>bind</code> <em>và</em> không có mật khẩu, Redis từ chối mọi kết nối trừ loopback rồi trả về cái lỗi giải thích dài dằng dặc kia. Nó tồn tại để bắt cấu hình sai, không phải để làm mô hình bảo mật của bạn.</span></div>
+  <div class="kv"><span class="k"><code>protected-mode yes</code> là tấm lưới an toàn</span><span class="v">Thêm vào ở Redis 3.2 đúng vì những vụ tấn công đó. Bản thân máy chủ mặc định là <code>yes</code>, nhưng ảnh Docker chính thức khởi động Redis với nó <strong>TẮT</strong>, nên trong container thì đừng trông vào nó. Nếu không có ràng buộc <code>bind</code> <em>và</em> không có mật khẩu, Redis từ chối mọi kết nối trừ loopback rồi trả về cái lỗi giải thích dài dằng dặc kia. Nó tồn tại để bắt cấu hình sai, không phải để làm mô hình bảo mật của bạn.</span></div>
   <div class="kv"><span class="k">Hãy gắn vào một IP riêng, đừng gắn <code>0.0.0.0</code></span><span class="v">Nếu ứng dụng nằm ở máy khác thì <code>bind 10.0.1.42 127.0.0.1</code> chỉ lắng nghe trên giao diện riêng. <code>0.0.0.0</code> nghĩa là mọi giao diện, kể cả cái giao diện công cộng nào đó được gắn thêm về sau.</span></div>
   <div class="kv"><span class="k">Hãy xác minh bằng <code>ss</code>, đừng xác minh bằng cấu hình</span><span class="v">Cấu hình nói thứ đã được yêu cầu; <code>ss -lntp</code> nói thứ đang thật sự lắng nghe. Hai cái đó lệch nhau thường xuyên hơn bạn muốn, nhất là trong container nơi việc công bố cổng xảy ra hoàn toàn bên ngoài Redis.</span></div>
   <div class="kv"><span class="k">Container đi vòng qua tất cả chuyện này</span><span class="v"><code>docker run -p 6379:6379</code> công bố ra <em>mọi</em> giao diện của máy chủ bất kể Redis gắn vào đâu bên trong container. Hãy công bố ra <code>127.0.0.1:6379:6379</code>, hoặc đừng công bố gì cả mà dùng một mạng Docker.</span></div>
@@ -528,12 +528,12 @@ PONG</div>
   <span class="lc-body"><span class="lc-title">Thực hành: khoá chặt một máy</span><span class="lc-sub">Bài chấm điểm: rà soát một máy đang chạy xem có bị phơi ra không, sửa một container công bố ra mọi giao diện, chuyển một ứng dụng sang socket Unix, và bật TLS kèm chứng chỉ khách.</span></span>
 </a>
 
-<p class="note-ct"><strong>Ba điều cần nhớ.</strong> Một Redis mở toang không chỉ là rò rỉ dữ liệu: <code>CONFIG SET</code> làm cho <code>dir</code> và <code>dbfilename</code> đặt được lúc chạy, còn <code>REPLICAOF</code> thì trỏ được về máy chủ của kẻ tấn công — nên với tới được cộng không xác thực là một cú chiếm quyền trọn vẹn, không phải một vụ lộ dữ liệu. Cách phòng thủ thật là việc không với tới được: hãy gắn vào loopback hoặc một địa chỉ riêng, dựng tường lửa chỉ cho các máy ứng dụng của bạn, và xác minh bằng <code>ss -lntp</code> chứ đừng tin cấu hình. Và vì Redis vui vẻ xử lý 158.000 lượt <code>AUTH</code> mỗi giây mà không khoá tài khoản, mật khẩu phải đến từ <code>ACL GENPASS</code> chứ đừng bao giờ từ trí tưởng tượng của bạn — và nó nên được đặt ngay cả trên những máy bạn chắc chắn không gì với tới được.</p>
+<p class="note-ct"><strong>Ba điều cần nhớ.</strong> Một Redis mở toang không chỉ là rò rỉ dữ liệu: trước bản 7, <code>CONFIG SET</code> đổi được <code>dir</code> và <code>dbfilename</code> lúc chạy, còn ở mọi bản <code>REPLICAOF</code> thì trỏ được về máy chủ của kẻ tấn công — nên với tới được cộng không xác thực là một cú chiếm quyền trọn vẹn, không phải một vụ lộ dữ liệu. Cách phòng thủ thật là việc không với tới được: hãy gắn vào loopback hoặc một địa chỉ riêng, dựng tường lửa chỉ cho các máy ứng dụng của bạn, và xác minh bằng <code>ss -lntp</code> chứ đừng tin cấu hình. Và vì Redis vui vẻ xử lý 158.000 lượt <code>AUTH</code> mỗi giây mà không khoá tài khoản, mật khẩu phải đến từ <code>ACL GENPASS</code> chứ đừng bao giờ từ trí tưởng tượng của bạn — và nó nên được đặt ngay cả trên những máy bạn chắc chắn không gì với tới được.</p>
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">Với tới được = chiếm quyền</span><span class="v">Không xác thực thì với tới được là một cú chiếm quyền trọn vẹn, không chỉ rò rỉ dữ liệu.</span></div>
   <div class="kv"><span class="k">Tấn công REPLICAOF</span><span class="v">Một máy mở toang có thể bị bảo nhân bản từ máy chủ của kẻ tấn công.</span></div>
-  <div class="kv"><span class="k">dir / dbfilename lúc chạy</span><span class="v"><code>CONFIG SET</code> làm chúng đặt được lúc chạy — nền của các khai thác ghi file dump.</span></div>
+  <div class="kv"><span class="k">dir / dbfilename lúc chạy</span><span class="v">Trước Redis 7, <code>CONFIG SET</code> đổi được chúng lúc chạy — nền của các khai thác ghi file dump; từ bản 7 mặc định đã khoá.</span></div>
   <div class="kv"><span class="k">bind + tường lửa</span><span class="v">Phòng thủ thật: loopback hoặc địa chỉ riêng, cộng tường lửa chỉ cho các máy ứng dụng.</span></div>
   <div class="kv"><span class="k">ss -lntp</span><span class="v">Xác minh cái gì thật sự đang nghe thay vì tin vào tệp cấu hình.</span></div>
   <div class="kv"><span class="k">ACL GENPASS</span><span class="v">Sinh mật khẩu — Redis xử lý ~158k lượt <code>AUTH</code>/giây mà không khoá tài khoản.</span></div>
@@ -600,7 +600,7 @@ redis-cli ACL GETUSER default | head -12</code></pre>
 <h3>Building a user, one rule at a time</h3>
 <pre><code>redis-cli ACL SETUSER webapp on '&gt;s3cr3t-from-genpass' \\
   '~cache:*' '~sess:*' '&amp;events:*' \\
-  +@read +@write +@keyspace -@dangerous
+  +@read +@write +@keyspace +@connection -@dangerous
 redis-cli ACL GETUSER webapp | paste - - | head -6
 redis-cli -u redis://webapp:s3cr3t-from-genpass@127.0.0.1:6379 GET cache:x
 redis-cli -u redis://webapp:s3cr3t-from-genpass@127.0.0.1:6379 GET other:x
@@ -609,7 +609,7 @@ redis-cli -u redis://webapp:s3cr3t-from-genpass@127.0.0.1:6379 CONFIG GET maxmem
 <div class="out">OK
 flags	on
 passwords	1) "d1e4ab…"
-commands	-@all +@read +@write +@keyspace -@dangerous
+commands	-@all +@read +@write +@keyspace +@connection -@dangerous
 keys	~cache:* ~sess:*
 channels	&amp;events:*
 (nil)
@@ -759,7 +759,7 @@ redis-cli ACL GETUSER default | head -12</code></pre>
 <h3>Dựng một người dùng, từng luật một</h3>
 <pre><code>redis-cli ACL SETUSER webapp on '&gt;s3cr3t-from-genpass' \\
   '~cache:*' '~sess:*' '&amp;events:*' \\
-  +@read +@write +@keyspace -@dangerous
+  +@read +@write +@keyspace +@connection -@dangerous
 redis-cli ACL GETUSER webapp | paste - - | head -6
 redis-cli -u redis://webapp:s3cr3t-from-genpass@127.0.0.1:6379 GET cache:x
 redis-cli -u redis://webapp:s3cr3t-from-genpass@127.0.0.1:6379 GET other:x
@@ -768,7 +768,7 @@ redis-cli -u redis://webapp:s3cr3t-from-genpass@127.0.0.1:6379 CONFIG GET maxmem
 <div class="out">OK
 flags	on
 passwords	1) "d1e4ab…"
-commands	-@all +@read +@write +@keyspace -@dangerous
+commands	-@all +@read +@write +@keyspace +@connection -@dangerous
 keys	~cache:* ~sess:*
 channels	&amp;events:*
 (nil)
@@ -1581,7 +1581,7 @@ const sub      = redis.duplicate();     <span class="tok-comment">// SUBSCRIBE (
             question: 'Why is an internet-reachable Redis with no password a compromise rather than just a data leak?|||Vì sao một Redis với tới được từ Internet mà không có mật khẩu lại là một cú chiếm quyền chứ không chỉ là một vụ rò rỉ dữ liệu?',
             options: [
               'Because Redis stores everything in plaintext, so the data is more valuable than usual|||Vì Redis lưu mọi thứ ở dạng văn bản thô, nên dữ liệu có giá trị hơn bình thường',
-              'Because CONFIG SET makes dir and dbfilename runtime-settable, so an attacker can make the server write attacker-controlled data to any path it can write — and REPLICAOF can point the instance at their server|||Vì CONFIG SET làm cho dir và dbfilename đặt được lúc chạy, nên kẻ tấn công có thể bắt máy chủ ghi dữ liệu do họ kiểm soát ra bất kỳ đường dẫn nào nó ghi được — và REPLICAOF có thể trỏ cái máy về máy chủ của họ',
+              'Because REPLICAOF can point the instance at a server the attacker runs and replace your data, and before Redis 7 CONFIG SET dir also let them write files anywhere the Redis user could|||Vì REPLICAOF trỏ được cái máy về máy chủ của kẻ tấn công và thay sạch dữ liệu của bạn, còn trước Redis 7 thì CONFIG SET dir còn cho họ ghi tệp vào bất cứ đâu người dùng Redis ghi được',
               'Because Redis logs every command, so the attacker gets an audit trail of your traffic|||Vì Redis ghi nhật ký mọi lệnh, nên kẻ tấn công có được một bản ghi kiểm toán lưu lượng của bạn',
               'Because the RESP protocol can be tunnelled over HTTP, bypassing the firewall|||Vì giao thức RESP có thể đi ngầm qua HTTP, vượt qua tường lửa',
             ],

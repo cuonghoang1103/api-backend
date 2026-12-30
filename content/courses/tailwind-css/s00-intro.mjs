@@ -846,7 +846,7 @@ TONG:           11646      # do lai 14/11/2026 (luc soan khoa: 7758)
 <pre><code class="language-bash">$ grep -rho 'style={{' src --include="*.tsx" | wc -l
 </code></pre>
 
-<div class="out">3128
+<div class="out">6036      # do lai 14/11/2026 (luc soan khoa: 3128)
 </div>
 
 <p>Those are not mistakes. Inline styles are correct precisely where utility classes cannot go: a value computed at runtime that is not from a fixed set. A progress bar's width from a percentage, a chart bar's height from data, a colour from a database row, a transform from a drag position. Recall lesson 0.1 — a class that is not in your source cannot be generated, so a genuinely dynamic value <em>must</em> take the inline path.</p>
@@ -999,7 +999,7 @@ TONG:           11646      # do lai 14/11/2026 (luc soan khoa: 7758)
 <pre><code class="language-bash">$ grep -rho 'style={{' src --include="*.tsx" | wc -l
 </code></pre>
 
-<div class="out">3128
+<div class="out">6036      # do lai 14/11/2026 (luc soan khoa: 3128)
 </div>
 
 <p>Đó KHÔNG phải sai sót. Inline style đúng chính xác ở chỗ lớp tiện ích không đi tới được: một giá trị TÍNH lúc chạy và không thuộc một tập cố định. Chiều rộng thanh tiến độ từ một phần trăm, chiều cao cột biểu đồ từ dữ liệu, một màu từ một dòng cơ sở dữ liệu, một phép biến hình từ vị trí kéo. Nhớ lại bài 0.1 — một lớp không có trong mã nguồn thì không thể được sinh, nên một giá trị THẬT SỰ động <em>BẮT BUỘC</em> phải đi đường inline.</p>
@@ -1478,7 +1478,7 @@ grep -c '^\\.' out.css                      <span class="tok-comment">  # 0</spa
 <p class="lead">Six questions, nine minutes. Everything here is derivable from lesson 0.1's one sentence — if a question feels like memorisation, re-read that sentence and derive the answer instead.</p>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">0.1 — the generator</span><span class="lz-lnote">reads source as TEXT, writes a stylesheet of only what it found. 793 files, 26,343 class attributes, 3,683 distinct utilities</span></div>
-<div class="lz-layer"><span class="lz-lname">0.2 — the objection</span><span class="lz-lnote">7,758 utilities in this app express what <code>style={{}}</code> has no syntax for; 3,128 inline styles remain, correctly, for runtime-computed values</span></div>
+<div class="lz-layer"><span class="lz-lname">0.2 — the objection</span><span class="lz-lnote">11,646 utilities in this app express what <code>style={{}}</code> has no syntax for; 6,036 inline styles remain, correctly, for runtime-computed values</span></div>
 <div class="lz-layer"><span class="lz-lname">0.3 — four parts</span><span class="lz-lnote">content, directives, theme, PostCSS — all four fail identically, so diagnose by SCOPE and check the output CSS before touching the cascade</span></div>
 </div>
 </div>
@@ -1488,7 +1488,7 @@ grep -c '^\\.' out.css                      <span class="tok-comment">  # 0</spa
 <p class="lead">Sáu câu, chín phút. Mọi thứ ở đây đều SUY RA được từ một câu ở bài 0.1 — nếu một câu hỏi có cảm giác phải học thuộc, hãy đọc lại câu ấy và SUY RA đáp án.</p>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">0.1 — trình sinh</span><span class="lz-lnote">đọc mã nguồn như VĂN BẢN, viết ra bảng kiểu chỉ chứa cái nó tìm thấy. 793 file, 26.343 thuộc tính lớp, 3.683 tiện ích duy nhất</span></div>
-<div class="lz-layer"><span class="lz-lname">0.2 — lời phản đối</span><span class="lz-lnote">7.758 tiện ích trong ứng dụng này diễn đạt thứ mà <code>style={{}}</code> không có cú pháp nào; 3.128 inline style vẫn còn, ĐÚNG, cho giá trị tính lúc chạy</span></div>
+<div class="lz-layer"><span class="lz-lname">0.2 — lời phản đối</span><span class="lz-lnote">11.646 tiện ích trong ứng dụng này diễn đạt thứ mà <code>style={{}}</code> không có cú pháp nào; 6.036 inline style vẫn còn, ĐÚNG, cho giá trị tính lúc chạy</span></div>
 <div class="lz-layer"><span class="lz-lname">0.3 — bốn bộ phận</span><span class="lz-lnote">content, chỉ thị, theme, PostCSS — cả bốn hỏng y hệt nhau, nên chẩn đoán theo PHẠM VI và kiểm CSS đầu ra TRƯỚC khi động vào cascade</span></div>
 </div>
 </div>
@@ -1521,7 +1521,7 @@ grep -c '^\\.' out.css                      <span class="tok-comment">  # 0</spa
           {
             question: 'What is the strongest MEASURED answer to "utility classes are just inline styles"?|||Câu trả lời ĐO ĐƯỢC mạnh nhất cho "lớp tiện ích khác gì inline style" là gì?',
             options: [
-              'The `style` attribute has no syntax for pseudo-classes or media queries at all; this app has 7,758 utilities (5,847 state + 1,911 breakpoint) that depend on exactly that|||Thuộc tính `style` KHÔNG có cú pháp nào cho lớp giả hay media query; ứng dụng này có 7.758 tiện ích (5.847 trạng thái + 1.911 điểm ngắt) phụ thuộc đúng vào đó',
+              'The `style` attribute has no syntax for pseudo-classes or media queries at all; this app has 11,646 utilities (8,050 state + 3,596 breakpoint) that depend on exactly that|||Thuộc tính `style` KHÔNG có cú pháp nào cho lớp giả hay media query; ứng dụng này có 11.646 tiện ích (8.050 trạng thái + 3.596 điểm ngắt) phụ thuộc đúng vào đó',
               'Utility classes are shorter to type than inline style objects|||Lớp tiện ích gõ ngắn hơn object inline style',
               'Inline styles have higher specificity and cause maintenance problems|||Inline style có độ đặc hiệu cao hơn và gây khó bảo trì',
               'Utility classes scale better in large teams|||Lớp tiện ích mở rộng tốt hơn trong đội lớn',
@@ -1530,12 +1530,12 @@ grep -c '^\\.' out.css                      <span class="tok-comment">  # 0</spa
             points: 1,
           },
           {
-            question: 'This app still uses `style={{}}` 3,128 times. When is that CORRECT rather than a mistake?|||Ứng dụng này vẫn dùng `style={{}}` 3.128 lần. Khi nào đó là ĐÚNG chứ không phải sai sót?',
+            question: 'This app still uses `style={{}}` 6,036 times. When is that CORRECT rather than a mistake?|||Ứng dụng này vẫn dùng `style={{}}` 6.036 lần. Khi nào đó là ĐÚNG chứ không phải sai sót?',
             options: [
               'When the value is computed at runtime and unbounded (a percentage width, a colour from the database) — a class cannot exist for a value the generator never saw|||Khi giá trị được TÍNH lúc chạy và không chặn trên (chiều rộng phần trăm, màu từ cơ sở dữ liệu) — không thể có lớp cho một giá trị trình sinh chưa bao giờ thấy',
               'When you need the style to override a utility class|||Khi bạn cần kiểu dáng đè lên một lớp tiện ích',
               'When the component is rendered on the server|||Khi component được dựng ở phía máy chủ',
-              'Never — all 3,128 should be migrated to utility classes|||Không bao giờ — cả 3.128 chỗ nên được chuyển sang lớp tiện ích',
+              'Never — all 6,036 should be migrated to utility classes|||Không bao giờ — cả 6.036 chỗ nên được chuyển sang lớp tiện ích',
             ],
             correctIndex: 0,
             points: 1,

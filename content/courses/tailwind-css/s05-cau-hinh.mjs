@@ -112,15 +112,26 @@ B (thay the):   2 quy tac
 <p>This matters because hardcoding <code>'2rem'</code> in three config keys means a scale change silently misses two of them. The function form keeps one source of truth, which is the same argument as naming a repeated arbitrary value in lesson 1.2.</p>
 
 <div class="pitfall">
-<p><strong>Trap — extending <code>colors</code> with a key that shadows a default family.</strong> Adding <code>extend: { colors: { gray: { … } } }</code> does not merge with Tailwind's <code>gray</code> — it <em>replaces</em> that family entirely, even though you are inside <code>extend</code>. Merging happens one level deep, so extending <code>colors</code> merges families, and a family you supply overwrites the whole default family of that name. If you want to adjust two shades of grey, you must respell all eleven.</p>
+<p><strong>Trap — changing the SHAPE of a default family inside <code>extend</code>.</strong> <code>extend</code> merges nested objects all the way down. Measured on 3.4.19: <code>extend: { colors: { gray: { 500: '#888888' } } }</code> changes <code>bg-gray-500</code> and leaves <code>bg-gray-700</code> at its default, so adjusting two shades of grey means writing two shades. What does wipe the family is a different shape: <code>gray: '#888888'</code> is a single string, it replaces the whole object, and <code>bg-gray-700</code> stops existing without a warning.</p>
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> <code>theme.extend.x</code> merges into the default scale while <code>theme.x</code> replaces it wholesale — measured, that difference silently deletes <code>p-4</code> and <code>text-red-500</code> — and the merge is only one level deep, so extending a colour family overwrites that entire family rather than adding to it.</p>
+<p><strong>One sentence.</strong> <code>theme.extend.x</code> merges into the default scale while <code>theme.x</code> replaces it wholesale — measured, that difference silently deletes <code>p-4</code> and <code>text-red-500</code> — and the merge is deep, so overriding one shade keeps the rest of the family, unless you replace the family object with a single string.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">theme.extend</span><span class="v">Adds a custom value to the default scale — <code>p-4</code> and the rest keep working.</span></div>
+  <div class="kv"><span class="k">theme (top-level)</span><span class="v">Replaces the whole default scale for that key — one level of nesting deletes every default.</span></div>
+  <div class="kv"><span class="k">Default scale</span><span class="v">The built-in spacing/colour values that <code>extend</code> preserves and bare <code>theme</code> throws away.</span></div>
+  <div class="kv"><span class="k">Deep merge</span><span class="v"><code>extend</code> merges nested objects all the way down: override one shade and the other ten stay. Only a single string in place of the family wipes it.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li><code>theme.extend.x</code> adds; <code>theme.x</code> replaces the entire default scale for that key.</li><li>No error marks the boundary — the wrong one silently deletes <code>p-4</code> and <code>text-red-500</code>.</li><li>The merge is deep: overriding one shade keeps the rest of the family, unless a single string replaces the whole object.</li><li>Default to <code>extend</code> unless you deliberately want to discard the defaults.</li></ul>
+
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Theme configuration</span><span class="lc-sub">tailwindcss.com/docs/theme — the full key list, the <code>extend</code> semantics, and the closest thing to a statement of the one-level-deep merge rule.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Theme configuration</span><span class="lc-sub">tailwindcss.com/docs/theme — the full key list and the <code>extend</code> semantics, including the examples that add one shade to an existing colour family.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Customizing spacing</span><span class="lc-sub">tailwindcss.com/docs/customizing-spacing — which utilities read the spacing scale, and therefore how many classes one added key produces.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind source — resolveConfig</span><span class="lc-sub">github.com/tailwindlabs/tailwindcss — the merge implementation itself. Reading it is the fastest way to settle any question about what merges and what replaces.</span></span></div>
 <div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 1 — the scale this config extends</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — what the defaults are, and the 1,398 arbitrary values this repo pays for not extending <code>fontSize</code>.</span></span></div>
@@ -219,15 +230,26 @@ B (thay the):   2 quy tac
 <p>Chuyện này quan trọng vì đóng cứng <code>'2rem'</code> ở ba khoá config nghĩa là một cú đổi thang ÂM THẦM bỏ sót hai cái. Dạng hàm giữ MỘT nguồn sự thật, cùng lập luận với việc đặt tên cho một giá trị tuỳ ý lặp lại ở bài 1.2.</p>
 
 <div class="pitfall">
-<p><strong>Bẫy — mở rộng <code>colors</code> bằng một khoá TRÙNG TÊN một họ mặc định.</strong> Thêm <code>extend: { colors: { gray: { … } } }</code> KHÔNG trộn với <code>gray</code> của Tailwind — nó <em>THAY THẾ</em> trọn họ ấy, DÙ bạn đang ở bên trong <code>extend</code>. Việc trộn chỉ diễn ra SÂU MỘT TẦNG, nên mở rộng <code>colors</code> thì trộn các HỌ, và một họ bạn cung cấp GHI ĐÈ trọn họ mặc định cùng tên. Nếu bạn muốn chỉnh hai sắc xám, bạn phải viết lại cả mười một.</p>
+<p><strong>Bẫy — đổi HÌNH DẠNG của một họ mặc định bên trong <code>extend</code>.</strong> <code>extend</code> trộn các object lồng nhau tới tận cùng. Đo trên 3.4.19: <code>extend: { colors: { gray: { 500: '#888888' } } }</code> chỉ đổi <code>bg-gray-500</code>, còn <code>bg-gray-700</code> giữ nguyên mặc định, nên muốn chỉnh hai sắc xám thì chỉ cần viết đúng hai sắc. Thứ xoá sạch cả họ là đổi hình dạng: <code>gray: '#888888'</code> là một chuỗi đơn, nó thay trọn cái object, và <code>bg-gray-700</code> thôi tồn tại mà không có cảnh báo nào.</p>
 </div>
 
 <div class="callout">
-<p><strong>Một câu.</strong> <code>theme.extend.x</code> TRỘN vào thang mặc định còn <code>theme.x</code> THAY THẾ nó trọn gói — đo được, khác biệt ấy âm thầm XOÁ <code>p-4</code> và <code>text-red-500</code> — và phép trộn chỉ SÂU MỘT TẦNG, nên mở rộng một họ màu sẽ GHI ĐÈ trọn họ ấy chứ không thêm vào nó.</p>
+<p><strong>Một câu.</strong> <code>theme.extend.x</code> TRỘN vào thang mặc định còn <code>theme.x</code> THAY THẾ nó trọn gói — đo được, khác biệt ấy âm thầm XOÁ <code>p-4</code> và <code>text-red-500</code> — và phép trộn đi SÂU tới tận cùng, nên đè một sắc thì các sắc còn lại của họ vẫn nguyên, trừ khi bạn thay cả họ bằng một chuỗi màu đơn.</p>
 </div>
 
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">theme.extend</span><span class="v">THÊM một giá trị tuỳ biến vào thang mặc định — <code>p-4</code> và phần còn lại vẫn chạy.</span></div>
+  <div class="kv"><span class="k">theme (tầng trên)</span><span class="v">THAY THẾ trọn thang mặc định cho khoá đó — một tầng lồng xoá sạch mọi mặc định.</span></div>
+  <div class="kv"><span class="k">Default scale (thang mặc định)</span><span class="v">Các giá trị spacing/màu dựng sẵn mà <code>extend</code> giữ lại còn <code>theme</code> trần vứt đi.</span></div>
+  <div class="kv"><span class="k">Deep merge (trộn sâu)</span><span class="v"><code>extend</code> trộn các object lồng nhau tới tận cùng: đè một sắc thì mười sắc kia còn nguyên. Chỉ khi thay cả họ bằng một chuỗi màu thì họ ấy mới mất.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li><code>theme.extend.x</code> THÊM; <code>theme.x</code> THAY THẾ trọn thang mặc định của khoá đó.</li><li>Không lỗi nào đánh dấu ranh giới — chọn sai thì âm thầm xoá <code>p-4</code> và <code>text-red-500</code>.</li><li>Phép trộn đi sâu tới tận cùng: đè một sắc thì các sắc còn lại vẫn nguyên, trừ khi thay cả họ bằng một chuỗi màu.</li><li>Mặc định dùng <code>extend</code> trừ khi bạn CỐ Ý muốn bỏ các mặc định.</li></ul>
+
 <h3>Nguồn</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Theme configuration</span><span class="lc-sub">tailwindcss.com/docs/theme — danh sách khoá đầy đủ, ngữ nghĩa <code>extend</code>, và thứ gần nhất với một lời phát biểu về luật trộn-sâu-một-tầng.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Theme configuration</span><span class="lc-sub">tailwindcss.com/docs/theme — danh sách khoá đầy đủ và ngữ nghĩa <code>extend</code>, kèm ví dụ thêm một sắc vào họ màu có sẵn.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Customizing spacing</span><span class="lc-sub">tailwindcss.com/docs/customizing-spacing — những tiện ích nào ĐỌC thang spacing, và do đó một khoá thêm vào sinh ra bao nhiêu lớp.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind source — resolveConfig</span><span class="lc-sub">github.com/tailwindlabs/tailwindcss — chính phần cài đặt phép trộn. Đọc nó là cách NHANH NHẤT để dứt điểm mọi câu hỏi về cái gì trộn và cái gì thay thế.</span></span></div>
 <div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chương 1 — cái thang mà config này mở rộng</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — các mặc định là gì, và 1.398 giá trị tuỳ ý mà kho này TRẢ GIÁ vì không mở rộng <code>fontSize</code>.</span></span></div>
@@ -334,6 +356,18 @@ B (thay the):   2 quy tac
 <p><strong>One sentence.</strong> Config entries are never read after they are written, so audit them by counting real uses — this codebase declares four light-theme colours used <em>zero</em> times against four dark-theme colours used 2,677 times, and that asymmetry is not tidiness debt but the recorded cause of a screen that stayed black in light mode.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Config audit</span><span class="v">Counting real uses of each declared value instead of trusting that what was added is used.</span></div>
+  <div class="kv"><span class="k">Write-once, read-never</span><span class="v">Config entries nobody deletes: removing feels risky, leaving costs nothing visible.</span></div>
+  <div class="kv"><span class="k">Usage count</span><span class="v">A shell loop counting how often each colour family actually appears in <code>src</code>.</span></div>
+  <div class="kv"><span class="k">Light/dark asymmetry</span><span class="v">Four light-theme colours used 0 times against four dark-theme colours used 2,677 times.</span></div>
+  <div class="kv"><span class="k">Dead colour</span><span class="v">A declared family with zero uses — here the recorded cause of a black screen in light mode.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>Config entries are written once and essentially never read again — audit them by counting uses.</li><li>Measured: four light-theme colours used 0 times vs four dark-theme colours used 2,677 times.</li><li>That asymmetry is not tidiness debt — it is why the screen stayed black in light mode.</li><li>A one-line shell loop turns the invisible cost of a dead colour into a number.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">CLAUDE.md — the 2026-07-02 theme rule</span><span class="lc-sub">the constraint that makes the paired palette unworkable here: <code>dark:</code> is reserved for the Notes wrapper, so there is no sanctioned mechanism for choosing between a colour pair.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Customizing colors</span><span class="lc-sub">tailwindcss.com/docs/customizing-colors — including the section on using CSS variables as colour values, which is the model that won here.</span></span></div>
@@ -433,6 +467,18 @@ B (thay the):   2 quy tac
 <p><strong>Một câu.</strong> Các mục config KHÔNG bao giờ được đọc lại sau khi viết, nên hãy SOÁT chúng bằng cách đếm lượt dùng THẬT — kho mã này khai bốn màu theme sáng dùng <em>KHÔNG</em> lần đối chiếu bốn màu theme tối dùng 2.677 lần, và sự bất đối xứng ấy không phải nợ dọn dẹp mà là nguyên nhân ĐƯỢC GHI LẠI của một màn hình đen kịt trong theme sáng.</p>
 </div>
 
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Config audit (soát cấu hình)</span><span class="v">Đếm lượt dùng thật của mỗi giá trị đã khai thay vì tin rằng thứ đã thêm thì có dùng.</span></div>
+  <div class="kv"><span class="k">Write-once, read-never (viết một lần, không đọc lại)</span><span class="v">Mục config không ai xoá: xoá thì thấy rủi ro, để lại thì không tốn gì nhìn thấy được.</span></div>
+  <div class="kv"><span class="k">Usage count (đếm lượt dùng)</span><span class="v">Một vòng lặp shell đếm mỗi họ màu thật sự xuất hiện bao nhiêu lần trong <code>src</code>.</span></div>
+  <div class="kv"><span class="k">Light/dark asymmetry (bất đối xứng sáng/tối)</span><span class="v">Bốn màu theme sáng dùng 0 lần đối chiếu bốn màu theme tối dùng 2.677 lần.</span></div>
+  <div class="kv"><span class="k">Dead colour (màu chết)</span><span class="v">Một họ đã khai mà dùng 0 lần — ở đây là nguyên nhân được ghi lại của một màn hình đen ở theme sáng.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Mục config được viết một lần và gần như không bao giờ đọc lại — soát bằng cách đếm lượt dùng.</li><li>Đo được: bốn màu theme sáng dùng 0 lần so với bốn màu theme tối dùng 2.677 lần.</li><li>Sự bất đối xứng ấy không phải nợ dọn dẹp — nó là lý do màn hình đen kịt ở theme sáng.</li><li>Một vòng lặp shell một dòng biến cái giá vô hình của màu chết thành một con số.</li></ul>
+
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">CLAUDE.md — luật theme 02/07/2026</span><span class="lc-sub">ràng buộc khiến bảng-màu-cặp KHÔNG chạy được ở đây: <code>dark:</code> dành riêng cho vỏ bọc Notes, nên KHÔNG có cơ chế nào được phép để chọn giữa một cặp màu.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Customizing colors</span><span class="lc-sub">tailwindcss.com/docs/customizing-colors — gồm cả mục về dùng BIẾN CSS làm giá trị màu, chính là mô hình đã thắng ở đây.</span></span></div>
@@ -528,6 +574,17 @@ WRONG — theme names, hardcoded:
 <p><strong>One sentence.</strong> A name should survive every change the thing it names does not control — <code>darkbg</code> encodes a theme into 641 call sites and became unthemeable, while this repo's <code>text-primary</code>/<code>secondary</code>/<code>muted</code> family names roles and is used 4,304 times across both themes with no second code path.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Role-based naming</span><span class="v">Naming by what a value does (<code>text-primary</code>) so it survives theme changes it does not control.</span></div>
+  <div class="kv"><span class="k">Appearance-based naming</span><span class="v"><code>darkbg</code> bakes a theme into a role's name — once in 641 sites it cannot be themed.</span></div>
+  <div class="kv"><span class="k">Three-layer tokens</span><span class="v">Primitive → semantic (role) → component, the model most design systems converge on.</span></div>
+  <div class="kv"><span class="k">Unthemeable name</span><span class="v">A name encoding a condition it cannot change, forcing a second code path at every call site.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>A name should survive every change the thing it names does not control.</li><li><code>darkbg</code> encodes a theme into 641 call sites and became unthemeable.</li><li>The role family <code>text-primary</code>/<code>secondary</code>/<code>muted</code> is used 4,304 times across both themes with one code path.</li><li>Name by role, not appearance — the three-layer token model is how.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Nathan Curtis — Naming Design Tokens</span><span class="lc-sub">medium.com/eightshapes-llc — the three-layer model in full, with the vocabulary most design systems have converged on.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">W3C — Design Tokens Community Group format</span><span class="lc-sub">tr.designtokens.org — the emerging standard, which makes the primitive/semantic split explicit through token aliasing.</span></span></div>
@@ -613,6 +670,17 @@ SAI — ten THEME, dong cung:
 <div class="callout">
 <p><strong>Một câu.</strong> Một cái tên nên SỐNG SÓT qua mọi thay đổi mà thứ nó gọi tên KHÔNG kiểm soát — <code>darkbg</code> mã hoá một theme vào 641 chỗ gọi và trở nên không-đổi-theme-được, trong khi họ <code>text-primary</code>/<code>secondary</code>/<code>muted</code> của kho này đặt tên theo VAI TRÒ và được dùng 4.304 lần ở CẢ HAI theme mà không cần đường mã thứ hai.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Role-based naming (đặt tên theo vai trò)</span><span class="v">Đặt tên theo việc giá trị LÀM (<code>text-primary</code>) để nó sống sót qua thay đổi theme nó không kiểm soát.</span></div>
+  <div class="kv"><span class="k">Appearance-based naming (đặt tên theo diện mạo)</span><span class="v"><code>darkbg</code> nhét một theme vào tên của một vai trò — một khi ở 641 chỗ thì không đổi theme được.</span></div>
+  <div class="kv"><span class="k">Three-layer tokens (token ba tầng)</span><span class="v">Primitive → semantic (vai trò) → component, mô hình hầu hết hệ thiết kế hội tụ về.</span></div>
+  <div class="kv"><span class="k">Unthemeable name (tên không đổi-theme-được)</span><span class="v">Tên mã hoá một điều kiện nó không đổi được, ép một đường mã thứ hai ở mọi chỗ gọi.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Một cái tên nên sống sót qua mọi thay đổi mà thứ nó gọi tên không kiểm soát.</li><li><code>darkbg</code> mã hoá một theme vào 641 chỗ gọi và trở nên không đổi-theme-được.</li><li>Họ vai trò <code>text-primary</code>/<code>secondary</code>/<code>muted</code> dùng 4.304 lần ở cả hai theme với một đường mã.</li><li>Đặt tên theo VAI TRÒ, không theo diện mạo — mô hình token ba tầng là cách làm.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Nathan Curtis — Naming Design Tokens</span><span class="lc-sub">medium.com/eightshapes-llc — mô hình ba tầng đầy đủ, với bộ từ vựng mà hầu hết hệ thiết kế đã HỘI TỤ về.</span></span></div>
@@ -743,10 +811,10 @@ animation: {
 <p>The repo actually uses both — ten <code>motion-reduce:</code> variants exist elsewhere alongside the CSS blocks. That is fine; the failure mode to avoid is using neither, and the way to check is to search for both.</p>
 
 <h3>The pruning question</h3>
-<p>What should happen to the nine unused animations? Unlike an unused colour, an unused <code>animation</code> entry costs output bytes — its <code>keyframes</code> block is emitted whether or not the animation class is used, because <code>@keyframes</code> is not tree-shaken by class detection:</p>
+<p>What should happen to the nine unused animations? It depends on where the <code>keyframes</code> live. Built with Tailwind 3 and 4: a <code>keyframes</code> entry in the config is emitted only when a class that uses it is found, so an unused one costs zero bytes. An <code>@keyframes</code> block written by hand in a CSS file always ships:</p>
 
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname">the keyframes ship regardless</span><span class="lz-lnote">nine unused <code>@keyframes</code> blocks in every CSS payload. Small in absolute terms, but it is dead weight that no build step removes for you</span></div>
+<div class="lz-layer"><span class="lz-lname">hand-written keyframes always ship</span><span class="lz-lnote">config <code>keyframes</code> follow their class: no class, no output. A block typed straight into <code>globals.css</code> is outside that detection, so it stays in the payload until you delete it</span></div>
 <div class="lz-layer"><span class="lz-lname">they also mislead</span><span class="lz-lnote">a developer who finds <code>animate-fade-in</code> in the config reasonably assumes it is the house convention for entrance animations. Adopting it revives a nine-month-dead entry rather than following whatever the codebase actually does</span></div>
 <div class="lz-layer"><span class="lz-lname">delete, but check CSS first</span><span class="lz-lnote">the audit above greps <code>.tsx</code> and <code>.css</code>. An animation could also be referenced from a <code>style</code> attribute or a CSS <code>animation:</code> shorthand by keyframe name — search the bare keyframe name (<code>auroraDrift1</code>) before removing anything</span></div>
 </div>
@@ -758,6 +826,18 @@ animation: {
 <div class="callout">
 <p><strong>One sentence.</strong> Thirteen animations were declared and four are used, which is the same accretion lesson 5.2 found in colours — and the more useful finding is that my accessibility audit reported six unguarded animations that were in fact guarded by a CSS media query, because a check that looks at only one of two possible mechanisms manufactures defects that do not exist.</p>
 </div>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Custom animation audit</span><span class="v">Counting which of thirteen declared animations are actually used (four).</span></div>
+  <div class="kv"><span class="k">Accretion</span><span class="v">The same build-up lesson 5.2 found in colours: declared-and-unused entries accumulating over time.</span></div>
+  <div class="kv"><span class="k">False positive</span><span class="v">The audit reporting six unguarded animations that were in fact guarded — a defect that did not exist.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">The CSS media query that guarded the animations the script missed, because it checked only one mechanism.</span></div>
+  <div class="kv"><span class="k">One-mechanism check</span><span class="v">A check looking at only one of two possible guards manufactures defects that are not real.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>Thirteen animations are declared, four are used — the same accretion as unused colours.</li><li>The accessibility audit falsely flagged six "unguarded" animations.</li><li>They were guarded by a <code>prefers-reduced-motion</code> CSS media query the script never looked at.</li><li>A check that inspects only one of two possible mechanisms manufactures defects that do not exist.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — prefers-reduced-motion</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion — who enables it and why. The setting exists for vestibular disorders, not aesthetic preference.</span></span></div>
@@ -879,10 +959,10 @@ animation: {
 <p>Kho này thực ra dùng CẢ HAI — mười biến thể <code>motion-reduce:</code> tồn tại ở chỗ khác bên cạnh các khối CSS. Thế là ổn; kiểu hỏng cần tránh là dùng KHÔNG CÁI NÀO, và cách kiểm là TÌM CẢ HAI.</p>
 
 <h3>Câu hỏi TỈA BỚT</h3>
-<p>Chín hoạt ảnh không dùng nên xử lý thế nào? Khác một cái màu không dùng, một mục <code>animation</code> không dùng TỐN byte đầu ra — khối <code>keyframes</code> của nó được phát sinh BẤT KỂ lớp hoạt ảnh có được dùng hay không, vì <code>@keyframes</code> KHÔNG bị rung-cây theo phép dò lớp:</p>
+<p>Chín hoạt ảnh không dùng nên xử lý thế nào? Tuỳ <code>keyframes</code> nằm ở đâu. Dựng thử bằng Tailwind 3 và 4: một mục <code>keyframes</code> trong config chỉ được phát sinh khi có lớp dùng tới nó, nên mục không dùng tốn đúng 0 byte. Còn khối <code>@keyframes</code> viết tay trong tệp CSS thì lúc nào cũng đi theo:</p>
 
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname">keyframes ĐI THEO bất kể</span><span class="lz-lnote">chín khối <code>@keyframes</code> không dùng trong MỌI gói CSS. Nhỏ về tuyệt đối, nhưng là TRỌNG LƯỢNG CHẾT mà không bước dựng nào gỡ hộ bạn</span></div>
+<div class="lz-layer"><span class="lz-lname">keyframes viết tay luôn đi theo</span><span class="lz-lnote"><code>keyframes</code> trong config đi theo lớp của nó: không có lớp thì không có đầu ra. Khối gõ thẳng vào <code>globals.css</code> nằm ngoài phép dò ấy, nên nó ở lại trong gói cho tới khi bạn xoá</span></div>
 <div class="lz-layer"><span class="lz-lname">chúng còn GÂY HIỂU NHẦM</span><span class="lz-lnote">một lập trình viên tìm thấy <code>animate-fade-in</code> trong config sẽ HỢP LÝ cho rằng đó là quy ước nhà cho hoạt ảnh vào. Nhận nó là HỒI SINH một mục đã chết chín tháng chứ không phải theo cái kho mã THẬT SỰ làm</span></div>
 <div class="lz-layer"><span class="lz-lname">xoá, nhưng kiểm CSS TRƯỚC</span><span class="lz-lnote">cuộc soát bên trên grep <code>.tsx</code> và <code>.css</code>. Một hoạt ảnh CÒN có thể được tham chiếu từ một thuộc tính <code>style</code> hay một cú <code>animation:</code> rút gọn theo TÊN KEYFRAME — hãy tìm tên keyframe trần (<code>auroraDrift1</code>) trước khi gỡ bất cứ thứ gì</span></div>
 </div>
@@ -894,6 +974,18 @@ animation: {
 <div class="callout">
 <p><strong>Một câu.</strong> Mười ba hoạt ảnh được khai và bốn được dùng, cùng sự tích tụ mà bài 5.2 tìm ra ở phần màu — và phát hiện HỮU ÍCH HƠN là cuộc soát tiếp cận của tôi báo ra sáu hoạt ảnh không chốt mà thực ra ĐÃ được chốt bằng một media query CSS, vì một phép kiểm chỉ nhìn MỘT trong HAI cơ chế khả dĩ thì CHẾ TẠO ra những khuyết tật không tồn tại.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Custom animation audit (soát hoạt ảnh tuỳ biến)</span><span class="v">Đếm xem trong mười ba hoạt ảnh đã khai cái nào thật sự được dùng (bốn).</span></div>
+  <div class="kv"><span class="k">Accretion (sự tích tụ)</span><span class="v">Cùng sự tích tụ mà bài 5.2 tìm ra ở màu: các mục đã-khai-chưa-dùng dồn lại theo thời gian.</span></div>
+  <div class="kv"><span class="k">False positive (báo động giả)</span><span class="v">Cuộc soát báo sáu hoạt ảnh không chốt mà thực ra đã chốt — một khuyết tật không tồn tại.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">Media query CSS đã chốt các hoạt ảnh mà script bỏ sót, vì nó chỉ kiểm một cơ chế.</span></div>
+  <div class="kv"><span class="k">One-mechanism check (kiểm một cơ chế)</span><span class="v">Một phép kiểm chỉ nhìn một trong hai chốt khả dĩ thì chế tạo ra khuyết tật không có thật.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Mười ba hoạt ảnh được khai, bốn được dùng — cùng sự tích tụ như các màu không dùng.</li><li>Cuộc soát tiếp cận báo nhầm sáu hoạt ảnh "không chốt".</li><li>Chúng đã được chốt bằng một media query CSS <code>prefers-reduced-motion</code> mà script không hề nhìn tới.</li><li>Một phép kiểm chỉ xét một trong hai cơ chế khả dĩ thì chế tạo ra khuyết tật không tồn tại.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — prefers-reduced-motion</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion — ai bật nó và vì sao. Thiết lập ấy tồn tại cho các rối loạn tiền đình, không phải sở thích thẩm mỹ.</span></span></div>
@@ -1000,6 +1092,18 @@ module.exports = {
 <p><strong>One sentence.</strong> A plugin is worth it when it generates utilities from your theme or adds a variant — things plain CSS cannot do without duplication — and not worth it for a handful of fixed rules, which is why <code>plugins: []</code> here is a documented trade of one dependency and its colour opinions against roughly 300 lines of CSS the team fully controls.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Plugin</span><span class="v">Code that adds utilities, components, variants or base styles to Tailwind programmatically.</span></div>
+  <div class="kv"><span class="k">addUtilities / addComponents / addVariant</span><span class="v">The plugin APIs — the last one does something plain CSS cannot.</span></div>
+  <div class="kv"><span class="k">plugins: []</span><span class="v">This repo's documented choice to install no plugins at all.</span></div>
+  <div class="kv"><span class="k">Theme-derived utilities</span><span class="v">Utilities a plugin generates from your theme — the case where a plugin earns its keep.</span></div>
+  <div class="kv"><span class="k">Dependency cost</span><span class="v">A plugin's colour opinions and maintenance weight, traded here against ~300 lines of owned CSS.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>A plugin is worth it when it generates utilities from your theme or adds a variant.</li><li>It is not worth it for a handful of fixed rules plain CSS can express.</li><li>This repo ships <code>plugins: []</code> and wrote down the reasoning.</li><li>The trade: one dependency and its colour opinions versus ~300 lines of CSS the team fully controls.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Writing plugins</span><span class="lc-sub">tailwindcss.com/docs/plugins — <code>addUtilities</code>, <code>addComponents</code>, <code>addVariant</code>, and reading the resolved theme from inside a plugin.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">@tailwindcss/typography — README</span><span class="lc-sub">github.com/tailwindlabs/tailwindcss-typography — including the customisation section, which is worth reading specifically to gauge how much overriding a dark theme would require.</span></span></div>
@@ -1096,6 +1200,18 @@ module.exports = {
 <p><strong>Một câu.</strong> Một plugin ĐÁNG khi nó SINH tiện ích từ theme của bạn hoặc THÊM một biến thể — những thứ CSS thuần không làm được mà không trùng lặp — và KHÔNG đáng cho một nhúm quy tắc cố định, đó là lý do <code>plugins: []</code> ở đây là một cuộc đánh đổi CÓ TÀI LIỆU giữa một phụ thuộc cùng các định kiến màu của nó và khoảng 300 dòng CSS mà đội ngũ kiểm soát HOÀN TOÀN.</p>
 </div>
 
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Plugin</span><span class="v">Mã thêm tiện ích, component, biến thể hay kiểu nền vào Tailwind bằng lập trình.</span></div>
+  <div class="kv"><span class="k">addUtilities / addComponents / addVariant</span><span class="v">Các API của plugin — cái cuối làm được thứ CSS thuần không làm được.</span></div>
+  <div class="kv"><span class="k">plugins: []</span><span class="v">Lựa chọn CÓ TÀI LIỆU của kho này: không cài plugin nào.</span></div>
+  <div class="kv"><span class="k">Theme-derived utilities (tiện ích sinh từ theme)</span><span class="v">Tiện ích plugin sinh ra từ theme của bạn — ca mà một plugin đáng giá.</span></div>
+  <div class="kv"><span class="k">Dependency cost (cái giá phụ thuộc)</span><span class="v">Các định kiến màu và sức nặng bảo trì của plugin, đổi ở đây lấy ~300 dòng CSS tự sở hữu.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Một plugin đáng khi nó sinh tiện ích từ theme của bạn hoặc thêm một biến thể.</li><li>Nó không đáng cho một nhúm quy tắc cố định mà CSS thuần diễn đạt được.</li><li>Kho này giao <code>plugins: []</code> và ghi lại lý lẽ.</li><li>Cuộc đánh đổi: một phụ thuộc cùng định kiến màu của nó so với ~300 dòng CSS đội ngũ kiểm soát hoàn toàn.</li></ul>
+
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Writing plugins</span><span class="lc-sub">tailwindcss.com/docs/plugins — <code>addUtilities</code>, <code>addComponents</code>, <code>addVariant</code>, và cách đọc theme đã phân giải từ bên trong một plugin.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">@tailwindcss/typography — README</span><span class="lc-sub">github.com/tailwindlabs/tailwindcss-typography — gồm cả mục tuỳ biến, đáng đọc CỤ THỂ để ước lượng một theme tối sẽ phải đè bao nhiêu.</span></span></div>
@@ -1117,7 +1233,7 @@ module.exports = {
 <h2>What Chapter 5 measured</h2>
 <p class="lead">Eight questions, twelve minutes. This chapter is mostly about auditing what you already wrote, so several answers are counts rather than concepts.</p>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname">5.1 — extend vs replace</span><span class="lz-lnote">measured: <code>theme.x</code> silently deletes <code>p-4</code> and <code>text-red-500</code>. The merge is one level deep, so a colour family you supply overwrites the whole default family</span></div>
+<div class="lz-layer"><span class="lz-lname">5.1 — extend vs replace</span><span class="lz-lnote">measured: <code>theme.x</code> silently deletes <code>p-4</code> and <code>text-red-500</code>. The merge is deep: overriding one shade keeps the other ten, but a single string replaces the whole family</span></div>
 <div class="lz-layer"><span class="lz-lname">5.2 — the dead config</span><span class="lz-lnote">four light-theme colours at 0 uses against four dark ones at 2,677 — and that zero is the recorded cause of a screen that stayed black in light mode</span></div>
 <div class="lz-layer"><span class="lz-lname">5.3 — naming</span><span class="lz-lnote">the test: would a design change make this name a lie? <code>darkbg</code> encodes a theme; <code>text-primary/secondary/muted</code> encodes roles and is used 4,304 times across both themes</span></div>
 <div class="lz-layer"><span class="lz-lname">5.4 — the false alarm</span><span class="lz-lnote">13 animations declared, 4 used. My guard audit reported 6 unguarded — wrong, because it checked only the variant and not the CSS media query at line 2509</span></div>
@@ -1129,7 +1245,7 @@ module.exports = {
 <h2>Chương 5 đã đo được gì</h2>
 <p class="lead">Tám câu, mười hai phút. Chương này phần lớn nói về SOÁT cái bạn đã viết, nên vài đáp án là CON SỐ chứ không phải khái niệm.</p>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname">5.1 — extend đối lập thay thế</span><span class="lz-lnote">đo được: <code>theme.x</code> âm thầm XOÁ <code>p-4</code> và <code>text-red-500</code>. Phép trộn SÂU MỘT TẦNG, nên một họ màu bạn cung cấp GHI ĐÈ trọn họ mặc định</span></div>
+<div class="lz-layer"><span class="lz-lname">5.1 — extend đối lập thay thế</span><span class="lz-lnote">đo được: <code>theme.x</code> âm thầm XOÁ <code>p-4</code> và <code>text-red-500</code>. Phép trộn đi SÂU: đè một sắc thì mười sắc kia còn nguyên, nhưng một chuỗi màu đơn thì thay trọn cả họ</span></div>
 <div class="lz-layer"><span class="lz-lname">5.2 — config CHẾT</span><span class="lz-lnote">bốn màu theme sáng dùng 0 lần đối chiếu bốn màu tối dùng 2.677 — và số không ấy là nguyên nhân ĐƯỢC GHI LẠI của một màn hình đen kịt trong theme sáng</span></div>
 <div class="lz-layer"><span class="lz-lname">5.3 — đặt tên</span><span class="lz-lnote">phép kiểm: một thay đổi thiết kế có làm cái tên này thành LỜI NÓI DỐI không? <code>darkbg</code> mã hoá một theme; <code>text-primary/secondary/muted</code> mã hoá VAI TRÒ và được dùng 4.304 lần ở cả hai theme</span></div>
 <div class="lz-layer"><span class="lz-lname">5.4 — báo động giả</span><span class="lz-lnote">13 hoạt ảnh khai, 4 dùng. Cuộc soát chốt của tôi báo 6 cái không chốt — SAI, vì nó chỉ kiểm biến thể mà không kiểm media query CSS ở dòng 2509</span></div>
@@ -1154,8 +1270,8 @@ module.exports = {
           {
             question: 'Inside `extend`, you add `colors: { gray: { 500: "#888" } }`. What happens to Tailwind\'s other gray shades?|||Bên trong `extend`, bạn thêm `colors: { gray: { 500: "#888" } }`. Các sắc xám khác của Tailwind ra sao?',
             options: [
-              'They are GONE — the merge is only one level deep, so a family you supply replaces the entire default family of that name, even inside extend|||Chúng BIẾN MẤT — phép trộn chỉ SÂU MỘT TẦNG, nên một họ bạn cung cấp THAY THẾ trọn họ mặc định cùng tên, KỂ CẢ bên trong extend',
-              'They are preserved; only gray-500 is overridden|||Chúng được giữ nguyên; chỉ gray-500 bị đè',
+              'They are kept: extend merges nested objects, so only gray-500 changes|||Chúng còn nguyên: extend trộn cả object lồng nhau, nên chỉ gray-500 đổi',
+              'They are gone: a family you supply inside extend replaces the default family of that name|||Chúng biến mất: một họ bạn khai trong extend thay trọn họ mặc định cùng tên',
               'The build fails because gray already exists|||Bản dựng hỏng vì gray đã tồn tại',
               'Tailwind renames the default family to gray-default|||Tailwind đổi tên họ mặc định thành gray-default',
             ],

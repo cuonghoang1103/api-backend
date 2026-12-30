@@ -1,0 +1,24 @@
+{
+  "groupSlug": "cuongthai",
+  "slug": "nextjs",
+  "name": "Next.js",
+  "language": "typescript",
+  "color": "#111827",
+  "docsUrl": "https://nextjs.org/docs",
+  "status": "PUBLISHED",
+  "level": "BEGINNER",
+  "modules": [
+    {
+      "slug": "nextjs-17-3-seo",
+      "name": "17.3 SEO: titles, canonical, robots and sitemap",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: SEO 1: Which title does Google see? · SEO 2: One page, one canonical URL · SEO 3: robots and sitemap for each environment"
+    },
+    {
+      "slug": "nextjs-17-4-open-graph",
+      "name": "17.4 Open Graph: the card of a shared link",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Open Graph 1: Why does the card show the wrong page? · Open Graph 2: Audit a page like the scraper does"
+    }
+  ]
+}

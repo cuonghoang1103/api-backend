@@ -178,8 +178,8 @@ export default {
         // q3 · đáp án 1
         mcq({
           prompt: B(
-            'A build finishes in 93 ms with exit code 0, no warning, and an output file containing Preflight and your own hand-written rules but <b>not one utility class</b>. Which of the four moving parts is broken?',
-            'Một lượt dựng xong trong 93 ms với mã thoát 0, không cảnh báo nào, và file đầu ra chứa Preflight cùng các quy tắc bạn tự viết nhưng KHÔNG có lấy một lớp tiện ích nào. Bộ phận nào trong bốn bộ phận đang hỏng?',
+            'A build finishes with exit code 0, no warning, and an output file containing Preflight and your own hand-written rules but <b>not one utility class</b>. Which of the four moving parts is broken?',
+            'Một lượt dựng xong với mã thoát 0, không cảnh báo nào, và file đầu ra chứa Preflight cùng các quy tắc bạn tự viết nhưng KHÔNG có lấy một lớp tiện ích nào. Bộ phận nào trong bốn bộ phận đang hỏng?',
           ),
           options: [
             B(
@@ -187,8 +187,8 @@ export default {
               'PostCSS: plugin chưa từng chạy, nên cả file đi qua nguyên vẹn và chỉ phần CSS nguyên văn của bạn ló ra ở đầu kia',
             ),
             B(
-              'The injection point: the input CSS is missing <code>@tailwind utilities</code>, so there is nowhere for the utility block to be written',
-              'Điểm chèn: file CSS đầu vào thiếu <code>@tailwind utilities</code>, nên không có chỗ nào để khối tiện ích được ghi vào',
+              'The injection point: missing <code>@tailwind utilities</code> in the input CSS leaves nowhere to emit the utility block',
+              'Điểm chèn: file CSS đầu vào thiếu <code>@tailwind utilities</code> nên trình sinh không có chỗ nào để ghi khối tiện ích ra',
             ),
             B(
               'The config: <code>theme</code> was written without <code>extend</code>, which empties the scale and leaves no utilities to generate',
@@ -201,8 +201,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'The distinguishing evidence is that <b>Preflight is present</b>. Preflight is what <code>@tailwind base</code> expands into, so that directive ran and PostCSS clearly worked — which eliminates option 1. Measured: an input of ' + c('@tailwind base; @tailwind components;') + ' with no <code>@tailwind utilities</code> and a source file containing <code>mt-4</code> produces an output with zero occurrences of <code>mt-4</code>, no warning, exit 0. The utility block has no injection point, so it is simply never written. Option 4 is the other famous silent failure, and it is the reason to read the whole symptom rather than the headline: a broken glob also finishes fast and exits 0, but it takes Preflight <em>and</em> your rules with it only in the sense that it emits nothing else — the giveaway there is that a build with a good glob and a missing directive still contains your hand-written CSS in full, which it does here. Option 3 is wrong for a different reason: replacing <code>theme</code> keys removes the values behind them, but the other families keep generating, so you would still see utilities.',
-            'Bằng chứng phân biệt là <b>Preflight CÓ MẶT</b>. Preflight chính là thứ mà <code>@tailwind base</code> nở ra, nên chỉ thị ấy đã chạy và PostCSS rõ ràng hoạt động — điều đó loại phương án 1. Đo thật: một đầu vào gồm ' + c('@tailwind base; @tailwind components;') + ' không có <code>@tailwind utilities</code>, cùng một file nguồn chứa <code>mt-4</code>, cho ra một đầu ra có SỐ 0 lần xuất hiện <code>mt-4</code>, không cảnh báo, mã thoát 0. Khối tiện ích không có điểm chèn nên nó đơn giản là không bao giờ được ghi ra. Phương án 4 là cú hỏng âm thầm nổi tiếng còn lại, và đó là lý do phải đọc TOÀN BỘ triệu chứng chứ không đọc mỗi cái tít: một mẫu glob hỏng cũng xong nhanh và cũng thoát 0, nhưng dấu hiệu phân biệt là bản dựng có glob tốt mà thiếu chỉ thị thì VẪN chứa đầy đủ phần CSS bạn tự viết — đúng như ở đây. Phương án 3 sai vì một lý do khác: thay các khoá <code>theme</code> thì gỡ mất giá trị đằng sau chúng, nhưng các họ còn lại vẫn tiếp tục phát sinh, nên bạn vẫn sẽ thấy tiện ích.',
+            'Two clues settle this together: <b>Preflight is present</b>, and there is <b>no warning</b>. Preflight is what <code>@tailwind base</code> expands into, so that directive ran and PostCSS clearly worked — which eliminates option 1. Measured: an input of ' + c('@tailwind base; @tailwind components;') + ' with no <code>@tailwind utilities</code> and a source file containing <code>mt-4</code> produces an output with Preflight, your hand-written CSS, zero occurrences of <code>mt-4</code>, no warning, exit 0. The utility block has no injection point, so it is simply never written. Option 4 (a broken <code>content</code> glob) also leaves Preflight and your hand-written CSS intact and exits 0, but in Tailwind 3.4 it logs a warning (<code>No utility classes were detected in your source files…</code>) — so "no warning" rules it out. Option 3 is wrong for a different reason: replacing a <code>theme</code> key removes only that key\'s defaults, while the other families keep generating, so you would still see utilities.',
+            'Hai manh mối cùng chốt câu trả lời: <b>Preflight CÓ MẶT</b> và <b>không có cảnh báo nào</b>. Preflight chính là thứ mà <code>@tailwind base</code> nở ra, nên chỉ thị ấy đã chạy và PostCSS rõ ràng hoạt động — điều đó loại phương án 1. Đo thật: một đầu vào gồm ' + c('@tailwind base; @tailwind components;') + ' không có <code>@tailwind utilities</code>, cùng một file nguồn chứa <code>mt-4</code>, cho ra đầu ra có Preflight, có CSS bạn tự viết, SỐ 0 lần xuất hiện <code>mt-4</code>, không cảnh báo, mã thoát 0. Khối tiện ích không có điểm chèn nên nó đơn giản là không bao giờ được ghi ra. Phương án 4 (mẫu <code>content</code> hỏng) cũng giữ nguyên Preflight và CSS tự viết đồng thời thoát 0, nhưng ở Tailwind 3.4 nó in cảnh báo (<code>No utility classes were detected in your source files…</code>) — nên chi tiết "không cảnh báo" loại nó. Phương án 3 sai vì một lý do khác: thay một khoá <code>theme</code> chỉ gỡ mặc định của đúng khoá đó, các họ còn lại vẫn tiếp tục phát sinh nên bạn vẫn sẽ thấy tiện ích.',
           ),
         }),
 
@@ -226,8 +226,8 @@ export default {
               'Đơn vị số: inline style chỉ nhận số không đơn vị, nên khoảng cách theo <code>rem</code> cần một bước quy đổi mà tiện ích làm hộ bạn',
             ),
             B(
-              'Conditional rules: <code>hover:</code>, <code>md:</code>, <code>group-hover:</code> and <code>dark:</code> compile to pseudo-classes, media queries and descendant selectors, and the inline style attribute has no syntax for any of them',
-              'Quy tắc có điều kiện: <code>hover:</code>, <code>md:</code>, <code>group-hover:</code> và <code>dark:</code> biên dịch ra lớp giả, truy vấn phương tiện và selector con cháu, mà thuộc tính inline style không có cú pháp nào cho bất kỳ cái nào trong số đó',
+              'Conditional rules like <code>hover:</code>, <code>md:</code> and <code>dark:</code>: inline styles only set declarations, with no syntax for pseudo-classes or media queries',
+              'Quy tắc có điều kiện như <code>hover:</code>, <code>md:</code>, <code>dark:</code>: inline style chỉ đặt khai báo, không có cú pháp cho lớp giả hay truy vấn phương tiện',
             ),
           ],
           correct: 3,
@@ -278,8 +278,8 @@ export default {
           ),
           options: [
             B(
-              'Nothing in particular — the scale is open at both ends, so <code>text-3xs</code> and <code>text-10xl</code> resolve whenever a design needs them',
-              'Chẳng dự đoán gì đặc biệt — cái thang mở ở cả hai đầu, nên <code>text-3xs</code> và <code>text-10xl</code> phân giải được bất cứ khi nào thiết kế cần',
+              'Nothing in particular — the scale is open-ended at both ends, so classes like <code>text-3xs</code> and <code>text-10xl</code> resolve whenever a layout needs them',
+              'Chẳng dự đoán gì — cái thang mở ở cả hai đầu, nên các lớp như <code>text-3xs</code> và <code>text-10xl</code> tự phân giải bất cứ khi nào bố cục cần',
             ),
             B(
               'That small text is impossible, so any design under 12px has to be done with <code>transform: scale()</code> on a wrapper element',
@@ -290,8 +290,8 @@ export default {
               'Rằng <code>text-xs</code> là mức tối thiểu do hệ thiết kế quy định, và Tailwind từ chối một bản dựng cố đi thấp hơn nó',
             ),
             B(
-              'That anything below 12px must leave the scale, so 10px and 11px labels show up as arbitrary values such as <code>text-[10px]</code> — and a cluster of those marks a real gap in the scale',
-              'Rằng mọi thứ dưới 12px đều phải THOÁT ra ngoài thang, nên nhãn 10px và 11px hiện ra dưới dạng giá trị tuỳ ý như <code>text-[10px]</code> — và một cụm những cái đó đánh dấu một lỗ hổng thật trong thang',
+              'Sizes below 12px must leave the scale as arbitrary values like <code>text-[10px]</code>, so repeated clusters mark a real gap in the scale',
+              'Mọi cỡ dưới 12px phải dùng giá trị tuỳ ý như <code>text-[10px]</code>, nên cụm lặp lại cho thấy một lỗ hổng thật trong thang',
             ),
           ],
           correct: 3,
@@ -348,8 +348,8 @@ export default {
               'Một bộ nhân bản theo đơn vị pixel, nên <code>w-4</code> tính theo rem còn <code>w-4px</code> là bản pixel tương đương cho viền và đường mảnh',
             ),
             B(
-              'Values that are not lengths at all — fractions such as <code>w-1/3</code>, plus <code>full</code>, <code>screen</code>, <code>min</code>, <code>max</code> and <code>fit</code>, which resolve against context rather than the root font size',
-              'Những giá trị KHÔNG phải độ dài — phân số như <code>w-1/3</code>, cộng <code>full</code>, <code>screen</code>, <code>min</code>, <code>max</code> và <code>fit</code>, thứ phân giải theo NGỮ CẢNH chứ không theo cỡ chữ gốc',
+              'Keys outside the spacing scale — fractions (<code>w-1/3</code>), <code>auto</code>, <code>full</code>, <code>screen</code>, <code>fit</code> — that size by context rather than root rem',
+              'Các khoá ngoài thang khoảng cách — phân số (<code>w-1/3</code>), <code>auto</code>, <code>full</code>, <code>screen</code>, <code>fit</code> — co giãn theo ngữ cảnh thay vì rem gốc',
             ),
             B(
               'Responsive variants baked into the key itself, one per breakpoint, which is why <code>w-4</code> silently changes value at each screen size',
@@ -358,8 +358,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            '<code>width</code> inherits the 35 spacing keys and adds 35 of a completely different kind: the fraction family (<code>1/2</code> through <code>11/12</code>), <code>auto</code>, <code>full</code>, <code>screen</code>, <code>svw/lvw/dvw</code>, <code>min</code>, <code>max</code> and <code>fit</code>. The second group is the one worth learning, because those values are not numbers at all — they are <em>relationships</em>. <code>w-1/3</code> is a percentage of the parent, <code>w-screen</code> is a percentage of the viewport, and <code>w-fit</code> is a function of the content. That difference is what makes a layout survive a narrow window: <code>w-96</code> is a promise you will break at 375px, while <code>w-full</code> and <code>w-fit</code> cannot be broken because they have no fixed number to break. Option 1 confuses the negative-value syntax, which is a leading minus on the class (<code>-mt-4</code>) and applies to margins, not widths. Options 2 and 4 both describe machinery Tailwind does not have — the pixel escape hatch is <code>w-[4px]</code>, and breakpoint behaviour comes from a prefix, never from the key.',
-            '<code>width</code> kế thừa 35 khoá khoảng cách rồi thêm 35 khoá thuộc loại HOÀN TOÀN khác: họ phân số (<code>1/2</code> tới <code>11/12</code>), <code>auto</code>, <code>full</code>, <code>screen</code>, <code>svw/lvw/dvw</code>, <code>min</code>, <code>max</code> và <code>fit</code>. Nhóm thứ hai mới là nhóm đáng học, vì những giá trị ấy không phải con số — chúng là các QUAN HỆ. <code>w-1/3</code> là một phần trăm của phần tử cha, <code>w-screen</code> là một phần trăm của khung nhìn, còn <code>w-fit</code> là một hàm của nội dung. Đúng sự khác biệt đó làm một bố cục sống sót qua một cửa sổ hẹp: <code>w-96</code> là một lời hứa bạn sẽ phá ở 375px, trong khi <code>w-full</code> và <code>w-fit</code> không thể bị phá vì chúng không có con số cố định nào để mà phá. Phương án 1 nhầm với cú pháp giá trị âm, vốn là một dấu trừ đứng đầu tên lớp (<code>-mt-4</code>) và áp cho lề chứ không cho chiều rộng. Phương án 2 và 4 đều mô tả những cơ chế Tailwind không có — cửa thoát pixel là <code>w-[4px]</code>, còn hành vi theo điểm ngắt đến từ một tiền tố, không bao giờ đến từ cái khoá.',
+            '<code>width</code> inherits the 35 spacing keys and adds 35 keys that are not fixed spacing-scale steps: the fraction family (<code>1/2</code> through <code>11/12</code>), <code>auto</code>, <code>full</code>, <code>screen</code>, <code>svw/lvw/dvw</code>, <code>min</code>, <code>max</code> and <code>fit</code>. The second group is the one worth learning, because those values express <em>relationships</em> rather than fixed rem steps (even viewport lengths like <code>100vw</code> / <code>100svw</code> track the viewport rather than root font size). <code>w-1/3</code> is a percentage of the parent, <code>w-screen</code> is a percentage of the viewport, and <code>w-fit</code> is a function of the content. That difference is what makes a layout survive a narrow window: <code>w-96</code> is a promise you will break at 375px, while <code>w-full</code> and <code>w-fit</code> cannot be broken because they have no fixed number to break. Option 1 confuses the negative-value syntax, which is a leading minus on the class (<code>-mt-4</code>) and applies to margins, not widths. Options 2 and 4 both describe machinery Tailwind does not have — the pixel escape hatch is <code>w-[4px]</code>, and breakpoint behaviour comes from a prefix, never from the key.',
+            '<code>width</code> kế thừa 35 khoá khoảng cách rồi thêm 35 khoá không phải bậc cố định của thang khoảng cách: họ phân số (<code>1/2</code> tới <code>11/12</code>), <code>auto</code>, <code>full</code>, <code>screen</code>, <code>svw/lvw/dvw</code>, <code>min</code>, <code>max</code> và <code>fit</code>. Nhóm thứ hai mới là nhóm đáng học, vì những giá trị ấy diễn đạt các QUAN HỆ thay vì bậc rem cố định (kể cả độ dài khung nhìn như <code>100vw</code> / <code>100svw</code> cũng bám theo khung nhìn chứ không theo cỡ chữ gốc). <code>w-1/3</code> là phần trăm của phần tử cha, <code>w-screen</code> là phần trăm của khung nhìn, còn <code>w-fit</code> là hàm của nội dung. Đúng sự khác biệt đó làm một bố cục sống sót qua một cửa sổ hẹp: <code>w-96</code> là một lời hứa bạn sẽ phá ở 375px, trong khi <code>w-full</code> và <code>w-fit</code> không thể bị phá vì chúng không có con số cố định nào để mà phá. Phương án 1 nhầm với cú pháp giá trị âm, vốn là một dấu trừ đứng đầu tên lớp (<code>-mt-4</code>) và áp cho lề chứ không cho chiều rộng. Phương án 2 và 4 đều mô tả những cơ chế Tailwind không có — cửa thoát pixel là <code>w-[4px]</code>, còn hành vi theo điểm ngắt đến từ một tiền tố, không bao giờ đến từ cái khoá.',
           ),
         }),
 
@@ -439,8 +439,8 @@ export default {
           ),
           options: [
             B(
-              'Only an element that is a <b>later sibling</b> of the checked input, inside the same parent — a parent, an ancestor or an earlier sibling can never be reached',
-              'Chỉ một phần tử là ANH EM ĐỨNG SAU của cái input được tick, trong cùng một phần tử cha — cha, tổ tiên hay anh em đứng TRƯỚC thì không bao giờ với tới',
+              'Only a <b>later sibling</b> of the checked input in the same parent — never an ancestor or an earlier sibling',
+              'Chỉ anh em ĐỨNG SAU cái input được tick trong cùng cha — không bao giờ tới được tổ tiên hay anh em đứng trước',
             ),
             B(
               'Any descendant of the checked input, the same way <code>group-checked:</code> reaches into a subtree',
@@ -484,8 +484,8 @@ export default {
               'Mỗi tiền tố nâng độ đặc hiệu thêm một lớp, nên <code>2xl:</code> kết thúc ở 0-6-0 và thắng bằng TRỌNG LƯỢNG chứ không bằng vị trí',
             ),
             B(
-              'Unprefixed first, then <code>max-md</code> as a <code>not all and (min-width: 768px)</code> block, then the min-width blocks in strictly ascending order with <code>min-[900px]</code> slotted between <code>md</code> and <code>lg</code>',
-              'Không tiền tố trước, rồi <code>max-md</code> dưới dạng khối <code>not all and (min-width: 768px)</code>, rồi các khối min-width theo thứ tự TĂNG DẦN nghiêm ngặt với <code>min-[900px]</code> chèn vào giữa <code>md</code> và <code>lg</code>',
+              'Unprefixed first, then <code>max-md</code>, then ascending <code>min-width</code> media queries with <code>min-[900px]</code> placed between <code>md</code> and <code>lg</code>',
+              'Không tiền tố trước, rồi <code>max-md</code>, rồi các khối <code>min-width</code> tăng dần, trong đó <code>min-[900px]</code> xếp đúng giữa <code>md</code> và <code>lg</code>',
             ),
           ],
           correct: 3,
@@ -498,10 +498,10 @@ export default {
         // q13 · đáp án 1
         mcq({
           prompt: B(
-            'Same class <code>dark:bg-black</code>, three values of <code>darkMode</code>. What is the practical difference between <code>"class"</code> and <code>"selector"</code>?' +
+            'Same class <code>dark:bg-black</code>, two values of <code>darkMode</code>. What is the practical difference between <code>"class"</code> and <code>"selector"</code>?' +
             code('darkMode: "class"    ->  .dark\\:bg-black:is(.dark *)\n' +
                  'darkMode: "selector" ->  .dark\\:bg-black:where(.dark, .dark *)'),
-            'Cùng một lớp <code>dark:bg-black</code>, ba giá trị <code>darkMode</code>. Khác biệt thực tế giữa <code>"class"</code> và <code>"selector"</code> là gì?' +
+            'Cùng một lớp <code>dark:bg-black</code>, hai giá trị <code>darkMode</code>. Khác biệt thực tế giữa <code>"class"</code> và <code>"selector"</code> là gì?' +
             code('darkMode: "class"    ->  .dark\\:bg-black:is(.dark *)\n' +
                  'darkMode: "selector" ->  .dark\\:bg-black:where(.dark, .dark *)'),
           ),
@@ -511,8 +511,8 @@ export default {
               'Không khác biệt gì đáng kể — <code>:is()</code> và <code>:where()</code> là bí danh của nhau, và <code>"selector"</code> chỉ là một cái tên rõ nghĩa hơn cho cùng hành vi',
             ),
             B(
-              '<code>:where()</code> contributes zero specificity while <code>:is()</code> contributes its argument\'s, and the <code>"selector"</code> form also matches the marked element itself, not only its descendants',
-              '<code>:where()</code> đóng góp độ đặc hiệu BẰNG KHÔNG còn <code>:is()</code> đóng góp độ đặc hiệu của đối số, và dạng <code>"selector"</code> còn khớp CHÍNH phần tử được đánh dấu chứ không chỉ con cháu của nó',
+              '<code>:where()</code> adds zero specificity while <code>:is()</code> keeps its argument\'s weight, and <code>"selector"</code> also matches the <code>.dark</code> element itself',
+              '<code>:where()</code> có độ đặc hiệu bằng 0 khác <code>:is()</code>, và <code>"selector"</code> còn khớp chính phần tử mang lớp <code>.dark</code> chứ không chỉ con cháu',
             ),
             B(
               '<code>"selector"</code> reads the OS preference as well, so it combines the class strategy with <code>prefers-color-scheme</code> in a single rule',
@@ -546,8 +546,8 @@ export default {
               'Người review đúng: <code>hover:md:</code> biên dịch thành <code>@media (hover: hover)</code> thay vì một truy vấn chiều rộng, nên nó kích hoạt sai điều kiện',
             ),
             B(
-              'The reviewer is wrong: both compile to the same <code>:hover</code> rule inside the same <code>min-width: 768px</code> block, so they behave identically',
-              'Người review sai: cả hai biên dịch ra cùng một quy tắc <code>:hover</code> nằm trong cùng khối <code>min-width: 768px</code>, nên chúng cư xử y hệt nhau',
+              'The reviewer is wrong: both emit an equivalent <code>:hover</code> rule inside <code>min-width: 768px</code> with the same declaration and specificity',
+              'Người review sai: cả hai phát sinh quy tắc <code>:hover</code> tương đương trong cùng khối <code>min-width: 768px</code>, cùng khai báo và độ đặc hiệu',
             ),
             B(
               'The reviewer is wrong, but for a different reason: both work, and <code>hover:md:</code> is emitted later, so it wins any conflict between the two',
@@ -556,8 +556,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Built with both classes in one file, the output holds ' + c('@media (min-width: 768px) { .hover\\:md\\:bg-blue-500:hover {…} .md\\:hover\\:bg-red-500:hover {…} }') + ' — same media query, same pseudo-class, same specificity. The order you stack variants changes the <em>text</em> of the selector, never the set of elements it matches, because <code>:focus:hover</code> and <code>:hover:focus</code> are the same condition and a media wrapper is a wrapper either way. This is worth knowing for two reasons. It stops a class of review comments that cost time and fix nothing. And it isolates the cases where stacking order <em>does</em> matter — arbitrary variants such as <code>[&amp;>svg]:hover:</code> versus <code>hover:[&amp;>svg]:</code>, where the combinator changes which element the pseudo-class lands on. Option 4 is the near-miss and deserves care: the emit order does differ (alphabetically, <code>hover\\:md\\:</code> sorts before <code>md\\:hover\\:</code>, so it comes <em>first</em>, not last), but since the two rules set the same property to the same value, no conflict exists to win. Options 1 and 2 both assert build behaviour that measurement contradicts.',
-            'Dựng cả hai lớp trong một file, đầu ra chứa ' + c('@media (min-width: 768px) { .hover\\:md\\:bg-blue-500:hover {…} .md\\:hover\\:bg-red-500:hover {…} }') + ' — cùng truy vấn phương tiện, cùng lớp giả, cùng độ đặc hiệu. Thứ tự bạn xếp chồng các biến thể đổi VĂN BẢN của selector, không bao giờ đổi tập phần tử mà nó khớp, vì <code>:focus:hover</code> và <code>:hover:focus</code> là cùng một điều kiện, còn một lớp bọc media thì bọc kiểu nào cũng là bọc. Điều này đáng biết vì hai lẽ. Nó chấm dứt một loại nhận xét review tốn thời gian mà không sửa được gì. Và nó cô lập những ca mà thứ tự xếp chồng THẬT SỰ có ý nghĩa — các biến thể tuỳ ý như <code>[&amp;>svg]:hover:</code> so với <code>hover:[&amp;>svg]:</code>, chỗ mà bộ kết hợp đổi việc lớp giả rơi lên phần tử nào. Phương án 4 là cú suýt trúng và cần cẩn thận: thứ tự phát sinh ĐÚNG LÀ khác (theo abc, <code>hover\\:md\\:</code> đứng trước <code>md\\:hover\\:</code>, nên nó ra TRƯỚC chứ không phải sau), nhưng vì hai quy tắc đặt cùng một thuộc tính với cùng một giá trị nên không có xung đột nào để mà thắng. Phương án 1 và 2 đều khẳng định những hành vi dựng mà phép đo bác bỏ.',
+            'Built with both classes in one file, the output holds ' + c('@media (min-width: 768px) { .hover\\:md\\:p-8:hover {…} .md\\:hover\\:p-8:hover {…} }') + ' — two separate class selectors, but the same media query, the same pseudo-class, the same declaration and the same specificity. The order you stack variants changes the <em>text</em> of the selector, never the set of elements it matches, because <code>:focus:hover</code> and <code>:hover:focus</code> are the same condition and a media wrapper is a wrapper either way. This is worth knowing for two reasons. It stops a class of review comments that cost time and fix nothing. And it isolates the cases where stacking order <em>does</em> matter — arbitrary variants such as <code>[&amp;>svg]:hover:</code> versus <code>hover:[&amp;>svg]:</code>, where the combinator changes which element the pseudo-class lands on. Option 4 is the near-miss and deserves care: the emit order does differ (alphabetically, <code>hover\\:md\\:</code> sorts before <code>md\\:hover\\:</code>, so it comes <em>first</em>, not last), and here both rules set the same property to the same value anyway. Options 1 and 2 both assert build behaviour that measurement contradicts.',
+            'Dựng cả hai lớp trong một file, đầu ra chứa ' + c('@media (min-width: 768px) { .hover\\:md\\:p-8:hover {…} .md\\:hover\\:p-8:hover {…} }') + ' — hai tên lớp khác nhau, nhưng cùng truy vấn phương tiện, cùng lớp giả, cùng khai báo và cùng độ đặc hiệu. Thứ tự bạn xếp chồng các biến thể đổi VĂN BẢN của selector, không bao giờ đổi tập phần tử mà nó khớp, vì <code>:focus:hover</code> và <code>:hover:focus</code> là cùng một điều kiện, còn một lớp bọc media thì bọc kiểu nào cũng là bọc. Điều này đáng biết vì hai lẽ. Nó chấm dứt một loại nhận xét review tốn thời gian mà không sửa được gì. Và nó cô lập những ca mà thứ tự xếp chồng THẬT SỰ có ý nghĩa — các biến thể tuỳ ý như <code>[&amp;>svg]:hover:</code> so với <code>hover:[&amp;>svg]:</code>, chỗ mà bộ kết hợp đổi việc lớp giả rơi lên phần tử nào. Phương án 4 là cú suýt trúng và cần cẩn thận: thứ tự phát sinh ĐÚNG LÀ khác (theo abc, <code>hover\\:md\\:</code> đứng trước <code>md\\:hover\\:</code>, nên nó ra TRƯỚC chứ không phải sau), và ở đây cả hai quy tắc vốn đặt cùng thuộc tính với cùng giá trị. Phương án 1 và 2 đều khẳng định những hành vi dựng mà phép đo bác bỏ.',
           ),
         }),
 
@@ -727,8 +727,8 @@ export default {
               'Đặt <code>important: true</code> trong cấu hình để cả bài toán biến mất một lần, cho mọi tiện ích, ở mọi nơi',
             ),
             B(
-              'Find the winner and merge or move first — <code>cn()</code> for runtime composition, <code>@layer</code> for your own CSS — then specificity, and <code>!</code> only as a last resort',
-              'Tìm kẻ đang thắng rồi HỢP NHẤT hoặc DI DỜI trước — <code>cn()</code> cho lớp soạn lúc chạy, <code>@layer</code> cho CSS của bạn — rồi mới tới độ đặc hiệu, và <code>!</code> chỉ là cứu cánh cuối',
+              'Identify the winner, then merge with <code>cn()</code> or move your CSS into <code>@layer</code>; try specificity next and <code>!</code> last',
+              'Tìm kẻ thắng rồi hợp nhất bằng <code>cn()</code> hoặc dời CSS vào <code>@layer</code>; tới độ đặc hiệu và để <code>!</code> sau cùng',
             ),
           ],
           correct: 3,
@@ -756,53 +756,53 @@ export default {
           ),
           options: [
             B(
-              'A full copy of every declaration in <code>.btn</code> plus <code>font-size</code> — <code>@apply</code> inlines, it does not reference, so editing <code>.btn</code> later leaves the copy behind',
-              'Một bản sao ĐẦY ĐỦ mọi khai báo trong <code>.btn</code> cộng <code>font-size</code> — <code>@apply</code> NỘI TUYẾN chứ không THAM CHIẾU, nên sửa <code>.btn</code> về sau thì bản sao ở lại y nguyên',
+              'Every declaration from <code>.btn</code> copied inline plus <code>font-size</code> and <code>line-height</code>, with no link between the two built rules',
+              'Bản sao nội tuyến mọi khai báo của <code>.btn</code> cộng <code>font-size</code> và <code>line-height</code>, không còn liên kết nào giữa hai quy tắc đầu ra',
             ),
             B(
-              'Only <code>font-size</code>, plus a generated <code>composes: btn</code> declaration that links the two rules at run time',
-              'Chỉ <code>font-size</code>, cộng một khai báo <code>composes: btn</code> được phát sinh để nối hai quy tắc lúc chạy',
+              'Only <code>font-size</code> and <code>line-height</code>, plus a generated <code>composes: btn</code> declaration linking the two rules at runtime',
+              'Chỉ <code>font-size</code> và <code>line-height</code>, cộng một khai báo <code>composes: btn</code> được sinh ra để nối hai quy tắc lúc chạy',
             ),
             B(
               'Nothing: <code>@apply</code> only accepts utility class names, so applying a component class is a build error',
               'Không gì cả: <code>@apply</code> chỉ nhận tên lớp tiện ích, nên áp một lớp component là một lỗi lúc dựng',
             ),
             B(
-              'Only <code>font-size</code>, and <code>.btn-lg</code> is emitted before <code>.btn</code> so the two rules cascade together on an element carrying both',
-              'Chỉ <code>font-size</code>, và <code>.btn-lg</code> được phát sinh trước <code>.btn</code> để hai quy tắc cùng cascade trên một phần tử mang cả hai lớp',
+              'Only <code>font-size</code> and <code>line-height</code>, with <code>.btn-lg</code> emitted before <code>.btn</code> so both rules cascade on an element carrying both',
+              'Chỉ <code>font-size</code> và <code>line-height</code>, với <code>.btn-lg</code> xuất trước <code>.btn</code> để hai quy tắc cùng cascade trên phần tử mang cả hai lớp',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'Built and read: <code>.btn-lg</code> comes out holding <code>border-radius</code>, <code>padding-left</code>, <code>padding-right</code>, <code>padding-top</code>, <code>padding-bottom</code>, <code>font-weight</code> <em>and</em> <code>font-size</code> — a verbatim copy of <code>.btn</code> with one line added. There is no link between the two rules. That is the measurement that decides where reuse belongs. <code>@apply</code> looks like the obvious answer to long class strings, but it reintroduces the exact problem utilities removed: two places that must be edited together, with nothing to tell you when you miss one. It also gives up the thing that made the class string worth reading, namely that you could see the whole style without opening another file. The alternative that does not have this property is a component — a React component, or a <code>cva</code> variant table — because a component genuinely has one definition and many call sites. Option 3 is worth knowing to be false: applying a component class is legal, and that is precisely how the copy happens. Options 2 and 4 describe CSS Modules <code>composes</code> and a cascade trick, neither of which Tailwind emits.',
-            'Dựng ra rồi đọc: <code>.btn-lg</code> ló ra với <code>border-radius</code>, <code>padding-left</code>, <code>padding-right</code>, <code>padding-top</code>, <code>padding-bottom</code>, <code>font-weight</code> VÀ <code>font-size</code> — một bản sao nguyên văn của <code>.btn</code> cộng thêm một dòng. Không có mối liên kết nào giữa hai quy tắc. Đó là phép đo quyết định chỗ tái sử dụng thuộc về đâu. <code>@apply</code> trông như câu trả lời hiển nhiên cho những chuỗi lớp dài, nhưng nó mang trở lại đúng cái vấn đề mà tiện ích đã gỡ bỏ: hai chỗ phải sửa cùng nhau, và không có gì báo cho bạn khi bạn quên một chỗ. Nó cũng vứt luôn cái làm chuỗi lớp đáng đọc, tức là bạn nhìn thấy toàn bộ kiểu dáng mà không phải mở file khác. Cái thay thế không mang nhược điểm này là một COMPONENT — một component React, hoặc một bảng biến thể <code>cva</code> — vì một component thật sự có một định nghĩa và nhiều chỗ gọi. Phương án 3 đáng biết là SAI: áp một lớp component là hợp lệ, và đó chính xác là cách bản sao được tạo ra. Phương án 2 và 4 mô tả <code>composes</code> của CSS Modules và một mẹo cascade, Tailwind không phát sinh cái nào.',
+            'Built and read: <code>.btn-lg</code> comes out holding <code>border-radius</code>, <code>padding-left</code>, <code>padding-right</code>, <code>padding-top</code>, <code>padding-bottom</code>, <code>font-weight</code>, <code>font-size</code> <em>and</em> <code>line-height</code> (since <code>text-lg</code> sets both) — a verbatim inlined copy of <code>.btn</code> plus two declarations. In the generated CSS there is no reference linking the two rules. Rebuilding after editing <code>.btn</code> in source will re-expand <code>@apply</code>, so the real cost is CSS duplication (every variant repeats all base declarations) and runtime independence (overriding <code>.btn</code> in another stylesheet or in DevTools has no effect on <code>.btn-lg</code>). It also gives up single-file readability, because you can no longer see an element\'s full style without jumping to CSS. A React component or <code>cva</code> table avoids duplicating declarations while keeping one source of truth. Option 3 is worth knowing to be false: applying a component class is legal, and that is precisely how the inlining happens. Options 2 and 4 describe CSS Modules <code>composes</code> and a cascade trick, neither of which Tailwind emits.',
+            'Dựng ra rồi đọc: <code>.btn-lg</code> ló ra với <code>border-radius</code>, bốn cạnh <code>padding</code>, <code>font-weight</code>, <code>font-size</code> VÀ <code>line-height</code> (vì <code>text-lg</code> đặt cả hai) — một bản sao nội tuyến nguyên văn của <code>.btn</code> cộng thêm hai khai báo. Trong CSS đầu ra không có tham chiếu nào nối hai quy tắc. Khi sửa <code>.btn</code> trong mã nguồn rồi dựng lại, <code>@apply</code> vẫn được giải lại nên <code>.btn-lg</code> có cập nhật; cái giá thật nằm ở việc NHÂN BẢN CSS (mỗi biến thể lặp lại toàn bộ khai báo nền) và tách rời lúc chạy (ghi đè <code>.btn</code> ở bảng kiểu khác hoặc trong DevTools không ảnh hưởng <code>.btn-lg</code>). Nó cũng mất luôn ưu điểm nhìn trọn kiểu dáng ngay tại chỗ viết HTML/JSX. Một component React hoặc bảng <code>cva</code> tránh nhân bản khai báo mà vẫn giữ một nguồn chân lý duy nhất. Phương án 3 đáng biết là SAI: áp một lớp component là hợp lệ, và đó chính xác là cách bản sao nội tuyến được tạo ra. Phương án 2 và 4 mô tả <code>composes</code> của CSS Modules và một mẹo cascade, Tailwind không phát sinh cái nào.',
           ),
         }),
 
         // q21 · đáp án 2
         mcq({
           prompt: B(
-            'A component accepts a <code>className</code> prop. Which implementation actually keeps the promise that prop makes?' +
-            code('A: cn(className, "px-4 py-2 rounded")\n' +
-                 'B: `px-4 py-2 rounded ${className}`\n' +
-                 'C: cn("px-4 py-2 rounded", className)'),
-            'Một component nhận prop <code>className</code>. Cách cài đặt nào thật sự GIỮ ĐƯỢC lời hứa mà cái prop ấy đưa ra?' +
-            code('A: cn(className, "px-4 py-2 rounded")\n' +
-                 'B: `px-4 py-2 rounded ${className}`\n' +
-                 'C: cn("px-4 py-2 rounded", className)'),
+            'A component accepts a <code>className</code> prop, where <code>cn()</code> is <code>twMerge(clsx(...))</code>. Which implementation actually keeps the promise that prop makes?' +
+            code('1: cn(className, "px-4 py-2 rounded")\n' +
+                 '2: `px-4 py-2 rounded ${className}`\n' +
+                 '3: cn("px-4 py-2 rounded", className)'),
+            'Một component nhận prop <code>className</code>, trong đó <code>cn()</code> là <code>twMerge(clsx(...))</code>. Cách cài đặt nào thật sự GIỮ ĐƯỢC lời hứa mà prop ấy đưa ra?' +
+            code('1: cn(className, "px-4 py-2 rounded")\n' +
+                 '2: `px-4 py-2 rounded ${className}`\n' +
+                 '3: cn("px-4 py-2 rounded", className)'),
           ),
           options: [
             B(
-              'A — putting the caller first guarantees the component\'s own defaults are applied on top and nothing the caller passes can break the design system',
-              'A — đặt lớp của người gọi lên trước bảo đảm mặc định của chính component được áp lên trên và không gì người gọi truyền vào phá được hệ thiết kế',
+              'Form 1 — putting the caller first guarantees the component\'s own defaults are applied on top and nothing the caller passes can break the design system',
+              'Cách 1 — đặt lớp của người gọi lên trước bảo đảm mặc định của chính component được áp lên trên và không gì người gọi truyền vào phá được hệ thiết kế',
             ),
             B(
-              'B — plain concatenation is enough, because the browser applies the last class in the attribute and the caller\'s class is written last',
-              'B — nối chuỗi thường là đủ, vì trình duyệt áp lớp CUỐI trong thuộc tính và lớp của người gọi được viết sau cùng',
+              'Form 2 — plain concatenation is enough, because the browser applies the last class in the attribute and the caller\'s class is written last',
+              'Cách 2 — nối chuỗi thường là đủ, vì trình duyệt áp lớp CUỐI trong thuộc tính và lớp của người gọi được viết sau cùng',
             ),
             B(
-              'C — the caller is merged last, so <code>twMerge</code> drops the component\'s conflicting utility and the override actually takes effect',
-              'C — người gọi được hợp nhất SAU CÙNG, nên <code>twMerge</code> loại bỏ tiện ích đụng độ của component và cú ghi đè thật sự có hiệu lực',
+              'Form 3 — the caller is merged last, so <code>twMerge</code> drops the component\'s conflicting utility and the override actually takes effect',
+              'Cách 3 — người gọi được hợp nhất SAU CÙNG, nên <code>twMerge</code> loại bỏ tiện ích đụng độ của component và cú ghi đè thật sự có hiệu lực',
             ),
             B(
               'Any of the three — <code>cn()</code> sorts its arguments internally, so argument order does not affect the result',
@@ -811,8 +811,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'A <code>className</code> prop is a contract: "give me classes and I will apply them". Only C keeps it. <code>twMerge</code> resolves conflicts in argument order with the later argument winning, so with the caller last, <code>&lt;Button className="px-8"&gt;</code> really produces <code>px-8</code>. In A the component\'s own <code>px-4</code> is merged after and wins, which silently reverses the meaning of the prop — the worst kind of bug, because the call site looks correct and the override just quietly does nothing. B is the version this repository writes most often, and it is the interesting failure: it emits <code>class="px-4 py-2 rounded px-8"</code>, both rules survive into the browser, and the winner is decided by Tailwind\'s emit order. Sometimes the caller wins, sometimes it does not, on the same code, depending on which two utilities collided — <code>px-8</code> loses to <code>px-4</code>, while <code>mt-8</code> beats <code>mt-32</code>. Option 4 is false and worth checking: <code>cn()</code> is <code>twMerge(clsx(...))</code>, and both halves are strictly order-sensitive.',
-            'Một prop <code>className</code> là một HỢP ĐỒNG: "đưa lớp cho tôi và tôi sẽ áp chúng". Chỉ C giữ được nó. <code>twMerge</code> phân giải xung đột theo thứ tự đối số với đối số ĐỨNG SAU thắng, nên khi người gọi nằm cuối thì <code>&lt;Button className="px-8"&gt;</code> thật sự cho ra <code>px-8</code>. Ở A thì <code>px-4</code> của chính component được hợp nhất sau và thắng, thứ đó âm thầm ĐẢO NGƯỢC ý nghĩa của prop — loại bọ tệ nhất, vì chỗ gọi trông vẫn đúng còn cú ghi đè thì lặng lẽ không làm gì. B là bản mà kho này viết nhiều nhất, và nó là cú hỏng thú vị: nó phát ra <code>class="px-4 py-2 rounded px-8"</code>, cả hai quy tắc cùng sống tới trình duyệt, và kẻ thắng do thứ tự phát sinh của Tailwind quyết. Có lúc người gọi thắng, có lúc không, trên cùng một đoạn mã, tuỳ vào hai tiện ích nào tình cờ đụng nhau — <code>px-8</code> THUA <code>px-4</code>, còn <code>mt-8</code> lại THẮNG <code>mt-32</code>. Phương án 4 sai và đáng kiểm: <code>cn()</code> là <code>twMerge(clsx(...))</code>, và cả hai nửa đều nhạy cảm nghiêm ngặt với thứ tự.',
+            'A <code>className</code> prop is a contract: "give me classes and I will apply them". Only form 3 keeps it. <code>twMerge</code> resolves conflicts in argument order with the later argument winning, so with the caller last, <code>&lt;Button className="px-8"&gt;</code> really produces <code>px-8</code>. In form 1 the component\'s own <code>px-4</code> is merged after and wins, which silently reverses the meaning of the prop — the worst kind of bug, because the call site looks correct and the override just quietly does nothing. Form 2 is the version this repository writes most often, and it is the interesting failure: it emits <code>class="px-4 py-2 rounded px-8"</code>, both rules survive into the browser, and the winner is decided by Tailwind\'s emit order. Sometimes the caller wins, sometimes it does not, on the same code, depending on which two utilities collided — <code>px-8</code> loses to <code>px-4</code>, while <code>mt-8</code> beats <code>mt-32</code>. Option 4 is false and worth checking: <code>cn()</code> is <code>twMerge(clsx(...))</code>, and both halves are strictly order-sensitive.',
+            'Một prop <code>className</code> là một HỢP ĐỒNG: "đưa lớp cho tôi và tôi sẽ áp chúng". Chỉ cách 3 giữ được nó. <code>twMerge</code> phân giải xung đột theo thứ tự đối số với đối số ĐỨNG SAU thắng, nên khi người gọi nằm cuối thì <code>&lt;Button className="px-8"&gt;</code> thật sự cho ra <code>px-8</code>. Ở cách 1 thì <code>px-4</code> của chính component được hợp nhất sau và thắng, thứ đó âm thầm ĐẢO NGƯỢC ý nghĩa của prop — loại bọ tệ nhất, vì chỗ gọi trông vẫn đúng còn cú ghi đè thì lặng lẽ không làm gì. Cách 2 là bản mà kho này viết nhiều nhất, và nó là cú hỏng thú vị: nó phát ra <code>class="px-4 py-2 rounded px-8"</code>, cả hai quy tắc cùng sống tới trình duyệt, và kẻ thắng do thứ tự phát sinh của Tailwind quyết. Có lúc người gọi thắng, có lúc không, trên cùng một đoạn mã, tuỳ vào hai tiện ích nào tình cờ đụng nhau — <code>px-8</code> THUA <code>px-4</code>, còn <code>mt-8</code> lại THẮNG <code>mt-32</code>. Phương án 4 sai và đáng kiểm: <code>cn()</code> là <code>twMerge(clsx(...))</code>, và cả hai nửa đều nhạy cảm nghiêm ngặt với thứ tự.',
           ),
         }),
 
@@ -867,8 +867,8 @@ export default {
               'Chỉ khi component được xuất từ một gói thư viện, vì cái bảng là thứ sinh ra kiểu công khai cho các prop biến thể',
             ),
             B(
-              'When the combinations are a real matrix with compound cases and defaults — otherwise a couple of conditionals inside <code>cn()</code> is smaller, and this repository uses <code>cva</code> zero times',
-              'Khi các tổ hợp thật sự là một MA TRẬN có ca ghép và có mặc định — còn không thì vài điều kiện trong <code>cn()</code> gọn hơn, và kho này dùng <code>cva</code> ĐÚNG 0 lần',
+              'When variants form a real matrix with defaults and compound cases — otherwise a few conditionals in <code>cn()</code> are simpler',
+              'Khi các biến thể tạo thành ma trận có mặc định và ca ghép — còn không thì vài điều kiện trong <code>cn()</code> gọn hơn nhiều',
             ),
           ],
           correct: 3,
@@ -914,12 +914,12 @@ export default {
         // q25 · đáp án 1
         mcq({
           prompt: B(
-            'Two configs differ by one keyword. What is actually generated for a source file containing <code>p-4</code> and <code>text-red-500</code>?' +
-            code('A: theme: { extend: { spacing: { huge: "99px" } } }\n' +
-                 'B: theme: {           spacing: { huge: "99px" }   }'),
-            'Hai cấu hình khác nhau đúng một từ khoá. Với một file nguồn chứa <code>p-4</code> và <code>text-red-500</code> thì thật sự cái gì được phát sinh?' +
-            code('A: theme: { extend: { spacing: { huge: "99px" } } }\n' +
-                 'B: theme: {           spacing: { huge: "99px" }   }'),
+            'Two configs differ by one keyword. What is actually generated for a source file containing <code>p-4</code>, <code>p-huge</code> and <code>text-red-500</code>?' +
+            code('1: theme: { extend: { spacing: { huge: "99px" } } }\n' +
+                 '2: theme: {           spacing: { huge: "99px" }   }'),
+            'Hai cấu hình khác nhau đúng một từ khoá. Với một file nguồn chứa <code>p-4</code>, <code>p-huge</code> và <code>text-red-500</code> thì thật sự cái gì được phát sinh?' +
+            code('1: theme: { extend: { spacing: { huge: "99px" } } }\n' +
+                 '2: theme: {           spacing: { huge: "99px" }   }'),
           ),
           options: [
             B(
@@ -927,16 +927,16 @@ export default {
               'Đầu ra giống hệt: <code>extend</code> chỉ là quy ước cho dễ đọc và cả hai dạng đều hoà vào theme mặc định',
             ),
             B(
-              'A emits all three; B emits <code>p-huge</code> and <code>text-red-500</code> but not <code>p-4</code> — replacement is per key, so only <code>spacing</code> was wiped',
-              'A phát sinh cả ba; B phát sinh <code>p-huge</code> và <code>text-red-500</code> nhưng KHÔNG có <code>p-4</code> — phép thay là THEO TỪNG KHOÁ, nên chỉ <code>spacing</code> bị xoá',
+              'Config 1 emits all three; Config 2 drops <code>p-4</code> but keeps <code>p-huge</code> and <code>text-red-500</code> — replacement is per key',
+              'Cấu hình 1 xuất cả ba; cấu hình 2 mất <code>p-4</code> nhưng giữ <code>p-huge</code> và <code>text-red-500</code> — thay theo từng khoá',
             ),
             B(
-              'A emits all three; B emits only <code>p-huge</code>, because writing any key outside <code>extend</code> discards the entire default theme',
-              'A phát sinh cả ba; B chỉ phát sinh <code>p-huge</code>, vì viết bất kỳ khoá nào ngoài <code>extend</code> sẽ vứt bỏ TOÀN BỘ theme mặc định',
+              'Config 1 emits all three; Config 2 emits only <code>p-huge</code>, because writing any key outside <code>extend</code> discards the entire default theme',
+              'Cấu hình 1 phát sinh cả ba; cấu hình 2 chỉ phát sinh <code>p-huge</code>, vì viết bất kỳ khoá nào ngoài <code>extend</code> sẽ vứt bỏ TOÀN BỘ theme mặc định',
             ),
             B(
-              'B fails the build with a validation error, which is how Tailwind prevents an accidental scale wipe',
-              'B làm hỏng lượt dựng với một lỗi kiểm tra hợp lệ, và đó là cách Tailwind ngăn một cú xoá thang do sơ ý',
+              'Config 2 fails the build with a validation error, which is how Tailwind prevents an accidental scale wipe',
+              'Cấu hình 2 làm hỏng lượt dựng với một lỗi kiểm tra hợp lệ, và đó là cách Tailwind ngăn một cú xoá thang do sơ ý',
             ),
           ],
           correct: 1,
@@ -966,8 +966,8 @@ export default {
               'Họ mua được <code>!important</code> trên mọi tiện ích, vì dạng chuỗi là viết tắt của <code>important: true</code> giới hạn vào một phần tử',
             ),
             B(
-              'They bought weight — 1-1-0 beats almost any hand-written rule — and paid with a hard dependency on that wrapper existing, plus utilities that now outrank each other\'s overrides in third-party markup',
-              'Họ mua được TRỌNG LƯỢNG — 1-1-0 thắng gần như mọi quy tắc viết tay — và trả giá bằng một phụ thuộc cứng vào sự tồn tại của phần tử bọc đó, cộng những tiện ích giờ đè lên cả các cú ghi đè trong mã đánh dấu của bên thứ ba',
+              'Higher specificity (1-1-0) beating most custom rules, paid for by requiring <code>#app</code> (breaking portals) and blocking class overrides',
+              'Độ đặc hiệu 1-1-0 thắng hầu hết quy tắc viết tay, đổi lại phải bọc trong <code>#app</code> (hỏng portal ngoài nó) và khó đè bằng lớp thường',
             ),
           ],
           correct: 3,
@@ -980,8 +980,8 @@ export default {
         // q27 · đáp án 2
         mcq({
           prompt: B(
-            'You inherit a project and need to know whether it is on Tailwind 3 or 4 before touching anything. Which single check settles it fastest and most reliably?',
-            'Bạn tiếp quản một dự án và cần biết nó đang chạy Tailwind 3 hay 4 trước khi đụng vào bất cứ thứ gì. Phép kiểm đơn lẻ nào dứt điểm nhanh và chắc nhất?',
+            'You inherit a project and want to tell Tailwind 3 from Tailwind 4 by its CSS and config setup. Which check below reliably settles it?',
+            'Bạn tiếp quản một dự án và muốn phân biệt Tailwind 3 với Tailwind 4 qua phần CSS và cấu hình. Phép kiểm nào dưới đây phân biệt chắc chắn nhất?',
           ),
           options: [
             B(
@@ -993,8 +993,8 @@ export default {
               'Xem <code>hover:</code> và <code>md:</code> có biên dịch ra lớp giả và truy vấn phương tiện không, vì v4 đã thay cả hai bằng truy vấn container',
             ),
             B(
-              'The entry CSS and the config: v3 uses <code>@tailwind base/components/utilities</code> with a <code>tailwind.config.js</code>, v4 uses <code>@import "tailwindcss"</code> with a <code>@theme</code> block in CSS',
-              'File CSS đầu vào và cấu hình: v3 dùng <code>@tailwind base/components/utilities</code> với một <code>tailwind.config.js</code>, còn v4 dùng <code>@import "tailwindcss"</code> với một khối <code>@theme</code> trong CSS',
+              'The entry CSS: v3 uses <code>@tailwind</code> directives with JS config, while v4 uses <code>@import "tailwindcss"</code> and CSS-first <code>@theme</code>',
+              'File CSS đầu vào: v3 dùng chỉ thị <code>@tailwind</code> kèm config JS, còn v4 dùng <code>@import "tailwindcss"</code> và khối <code>@theme</code>',
             ),
             B(
               'Whether <code>dark:</code> works without configuration, since v3 requires <code>darkMode</code> to be set and v4 always uses the OS preference',
@@ -1003,8 +1003,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'The entry file is the fastest tell because the two versions cannot share one: v3 needs the three <code>@tailwind</code> directives and reads a JavaScript config, while v4 replaces both with <code>@import "tailwindcss"</code> and a CSS-native <code>@theme</code> block. Opening one file answers it. A second confirmation that costs one build: the important marker moved. On 3.4.14, measured, <code>!mt-4</code> emits <code>margin-top: 1rem !important</code> and <code>mt-4!</code> — the v4 suffix form — emits <b>nothing at all</b>, silently. Seeing <code>mt-4!</code> in a codebase whose build is v3 means those styles have never applied. This course, and the repository it is measured on (<code>tailwindcss: ^3.4.14</code>), are v3 throughout. Option 1 is false — the utility names in question are stable across both. Option 2 is false in both halves: v4 <em>added</em> container queries to core, it did not replace the variants. Option 4 misstates both versions: <code>dark:</code> works with no config in v3 too, defaulting to <code>media</code>.',
-            'File CSS đầu vào là dấu hiệu nhanh nhất vì hai phiên bản không thể dùng chung một cái: v3 cần ba chỉ thị <code>@tailwind</code> và đọc một file cấu hình JavaScript, còn v4 thay cả hai bằng <code>@import "tailwindcss"</code> và một khối <code>@theme</code> viết bằng chính CSS. Mở một file là xong. Một phép xác nhận thứ hai tốn đúng một lượt dựng: dấu hiệu quan trọng đã ĐỔI CHỖ. Trên 3.4.14, đo thật, <code>!mt-4</code> phát sinh <code>margin-top: 1rem !important</code>, còn <code>mt-4!</code> — dạng hậu tố của v4 — phát sinh <b>KHÔNG GÌ CẢ</b>, trong im lặng. Thấy <code>mt-4!</code> trong một kho mã mà bản dựng là v3 nghĩa là những kiểu dáng ấy chưa từng có hiệu lực. Khoá này, và cái kho mà nó đo trên đó (<code>tailwindcss: ^3.4.14</code>), là v3 từ đầu đến cuối. Phương án 1 sai — những tên tiện ích được nhắc tới đều ổn định ở cả hai bản. Phương án 2 sai ở cả hai nửa: v4 THÊM truy vấn container vào lõi chứ không thay thế các biến thể. Phương án 4 nói sai cả hai bản: <code>dark:</code> chạy mà không cần cấu hình ở v3 luôn, với mặc định là <code>media</code>.',
+            'Alongside checking the <code>tailwindcss</code> version in <code>package.json</code> or the lockfile, the entry CSS is the clearest structural tell: v3 needs the three <code>@tailwind</code> directives and reads a JavaScript config, while v4 switches to <code>@import "tailwindcss"</code> and CSS-first <code>@theme</code> (a v4 project can still keep a legacy JS config via <code>@config</code>, so the entry CSS settles it cleanly). A second confirmation that costs one build: the important marker moved. On 3.4.14, measured, <code>!mt-4</code> emits <code>margin-top: 1rem !important</code> and <code>mt-4!</code> — the v4 suffix form — emits <b>nothing at all</b>, silently. Seeing <code>mt-4!</code> in a codebase whose build is v3 means those styles have never applied. This course, and the repository it is measured on (<code>tailwindcss: ^3.4.14</code>), are v3 throughout. Option 1 is false — the utility names in question are stable across both. Option 2 is false in both halves: v4 <em>added</em> container queries to core, it did not replace the variants. Option 4 misstates both versions: <code>dark:</code> works with no config in v3 too, defaulting to <code>media</code>.',
+            'Bên cạnh việc xem phiên bản <code>tailwindcss</code> trong <code>package.json</code> hoặc lockfile, file CSS đầu vào là dấu hiệu cấu trúc rõ nhất: v3 cần ba chỉ thị <code>@tailwind</code> và đọc file cấu hình JavaScript, còn v4 chuyển sang <code>@import "tailwindcss"</code> và <code>@theme</code> viết bằng CSS (một dự án v4 vẫn có thể giữ config JS cũ qua <code>@config</code>, nên chính file CSS đầu vào mới chốt gọn). Một phép xác nhận thứ hai tốn đúng một lượt dựng: dấu hiệu quan trọng đã ĐỔI CHỖ. Trên 3.4.14, đo thật, <code>!mt-4</code> phát sinh <code>margin-top: 1rem !important</code>, còn <code>mt-4!</code> — dạng hậu tố của v4 — phát sinh <b>KHÔNG GÌ CẢ</b>, trong im lặng. Thấy <code>mt-4!</code> trong một kho mã mà bản dựng là v3 nghĩa là những kiểu dáng ấy chưa từng có hiệu lực. Khoá này, và cái kho mà nó đo trên đó (<code>tailwindcss: ^3.4.14</code>), là v3 từ đầu đến cuối. Phương án 1 sai — những tên tiện ích được nhắc tới đều ổn định ở cả hai bản. Phương án 2 sai ở cả hai nửa: v4 THÊM truy vấn container vào lõi chứ không thay thế các biến thể. Phương án 4 nói sai cả hai bản: <code>dark:</code> chạy mà không cần cấu hình ở v3 luôn, với mặc định là <code>media</code>.',
           ),
         }),
 
@@ -1016,12 +1016,12 @@ export default {
           ),
           options: [
             B(
-              'The paired-palette approach failed: writing <code>bg-darkcard dark:bg-lightcard</code> everywhere is too much friction, so the light half was never adopted and the app is dark-only in practice',
-              'Lối bảng-màu-cặp đã THẤT BẠI: viết <code>bg-darkcard dark:bg-lightcard</code> ở mọi nơi là quá phiền, nên nửa sáng chưa bao giờ được dùng và ứng dụng trên thực tế chỉ có theme tối',
+              'The paired-palette pattern went unused: keeping two colour classes per element adds friction, leaving the light tokens at zero',
+              'Khuôn bảng-màu-cặp không được theo trong thực tế: giữ đồng bộ hai lớp màu ở mỗi phần tử quá phiền, nên các khoá sáng bị bỏ không',
             ),
             B(
-              'Dead config entries cost bytes, so the fix is to delete them and the audit is complete',
-              'Các mục cấu hình chết tốn byte, nên cú vá là xoá chúng đi và cuộc soát coi như xong',
+              'Dead config entries inflate the compiled CSS bundle, so deleting the four unused keys immediately cuts file size',
+              'Các mục cấu hình chết làm phình file CSS đầu ra, nên xoá bốn khoá không dùng sẽ giảm ngay dung lượng gói',
             ),
             B(
               'The count is meaningless because unused theme keys generate no CSS, so there is nothing to act on either way',
@@ -1042,17 +1042,17 @@ export default {
         // q29 · đáp án 1
         mcq({
           prompt: B(
-            'Class names arrive from a CMS field and can be any of <code>bg-red-500</code>, <code>bg-red-600</code>, <code>bg-blue-500</code> or <code>bg-blue-600</code>. Which config change makes them work?',
-            'Tên lớp đến từ một trường của CMS và có thể là một trong <code>bg-red-500</code>, <code>bg-red-600</code>, <code>bg-blue-500</code> hoặc <code>bg-blue-600</code>. Thay đổi cấu hình nào làm chúng chạy được?',
+            'Class names arrive at runtime from a CMS API (never present in local build files) and can be any of <code>bg-red-500</code>, <code>bg-red-600</code>, <code>bg-blue-500</code> or <code>bg-blue-600</code>. Which config change makes them work?',
+            'Tên lớp được tải lúc chạy từ API của CMS (không có trong file cục bộ lúc dựng) và có thể là <code>bg-red-500</code>, <code>bg-red-600</code>, <code>bg-blue-500</code> hoặc <code>bg-blue-600</code>. Thay đổi cấu hình nào làm chúng chạy được?',
           ),
           options: [
             B(
-              'Point <code>content</code> at the CMS export as well, since the scanner reads any file type and will find the strings there',
-              'Trỏ <code>content</code> vào cả bản xuất của CMS, vì bộ quét đọc được mọi loại file và sẽ tìm thấy các chuỗi ở đó',
+              'Point <code>content</code> at a CMS snapshot file, since the build scanner reads any file format and will keep every future value covered',
+              'Trỏ <code>content</code> vào một file xuất của CMS, vì bộ quét lúc dựng đọc mọi định dạng và sẽ phủ đủ mọi giá trị về sau',
             ),
             B(
-              '<code>safelist: [{ pattern: /^bg-(red|blue)-(500|600)$/ }]</code> — the safelist generates rules for names the scanner cannot possibly see',
-              '<code>safelist: [{ pattern: /^bg-(red|blue)-(500|600)$/ }]</code> — safelist phát sinh quy tắc cho những cái tên mà bộ quét không tài nào thấy được',
+              'Add <code>safelist: [{ pattern: /^bg-(red|blue)-(500|600)$/ }]</code> so Tailwind emits rules the build scanner cannot see',
+              'Thêm <code>safelist: [{ pattern: /^bg-(red|blue)-(500|600)$/ }]</code> để Tailwind sinh các lớp bộ quét không thấy được',
             ),
             B(
               'Nothing in the config: write the four names in a CSS comment in the entry file, which the extractor also scans',
@@ -1076,10 +1076,10 @@ export default {
         mcq({
           prompt: B(
             'The config declares <code>colors: { bad: "var(--c-bad)" }</code>. A component writes <code>bg-bad/50</code>. What does the built CSS contain?' +
-            code('$ grep -c "bg-bad\\\\/50" out.css\n' +
+            code('$ grep -cF \'bg-bad\\/50\' out.css\n' +
                  '???'),
             'Cấu hình khai <code>colors: { bad: "var(--c-bad)" }</code>. Một component viết <code>bg-bad/50</code>. CSS đầu ra chứa gì?' +
-            code('$ grep -c "bg-bad\\\\/50" out.css\n' +
+            code('$ grep -cF \'bg-bad\\/50\' out.css\n' +
                  '???'),
           ),
           options: [
@@ -1092,8 +1092,8 @@ export default {
               '<code>background-color: color-mix(in srgb, var(--c-bad) 50%, transparent)</code>, đó là cách 3.4 xử lý độ mờ trên một màu biến',
             ),
             B(
-              'Zero rules — the opacity modifier needs to inject an alpha channel into the value, and it cannot do that to an opaque <code>var()</code>, so the class silently does not exist',
-              'SỐ 0 quy tắc — bổ từ độ mờ cần chèn một kênh alpha vào giá trị, và nó không làm được điều đó với một <code>var()</code> đục, nên cái lớp ấy âm thầm KHÔNG TỒN TẠI',
+              'Zero rules — Tailwind cannot inject an alpha channel into an opaque <code>var()</code>, so the class silently does not exist',
+              'SỐ 0 quy tắc — Tailwind không chèn được kênh alpha vào một <code>var()</code> đục, nên lớp ấy âm thầm không tồn tại',
             ),
             B(
               '<code>background-color: var(--c-bad)</code> with the modifier ignored, so the element renders at the variable\'s own alpha',
@@ -1102,8 +1102,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Measured on 3.4.14 with exactly that config: <code>bg-bad</code> is emitted as <code>background-color: var(--c-bad)</code>, and <code>bg-bad/50</code> is emitted <b>zero times</b>. The generator handles an opacity modifier by rebuilding the colour with an alpha channel, and it cannot see inside a <code>var()</code> to do that, so the candidate simply produces no rule. Everything about this failure is silent: the build succeeds, no warning appears, DevTools shows no struck-through declaration because there is no declaration, and the element renders fully opaque. It looks like a design choice rather than a bug. The fix is to declare the colour in channel form — <code>rgb(var(--c) / &lt;alpha-value&gt;)</code> — which is question 31. Option 4 is the plausible failure mode and is the one most people assume; the difference between "modifier ignored" and "class does not exist" matters, because only the second one is invisible to a search of the stylesheet. Options 1 and 2 describe fallbacks Tailwind 3.4 does not implement — <code>color-mix()</code> is the v4 mechanism.',
-            'Đo trên 3.4.14 với đúng cấu hình đó: <code>bg-bad</code> phát sinh ra <code>background-color: var(--c-bad)</code>, còn <code>bg-bad/50</code> phát sinh <b>SỐ 0 lần</b>. Trình sinh xử lý bổ từ độ mờ bằng cách DỰNG LẠI cái màu kèm một kênh alpha, và nó không nhìn được vào bên trong một <code>var()</code> để làm điều đó, nên cái ứng viên ấy đơn giản là không sinh ra quy tắc nào. Mọi thứ ở cú hỏng này đều im lặng: bản dựng thành công, không cảnh báo nào, DevTools không hiện khai báo nào bị gạch vì chẳng có khai báo nào, và phần tử hiện ra đục hoàn toàn. Nó trông như một lựa chọn thiết kế chứ không như một con bọ. Cú vá là khai màu theo DẠNG KÊNH — <code>rgb(var(--c) / &lt;alpha-value&gt;)</code> — tức câu 31. Phương án 4 là kiểu hỏng nghe hợp lý và là cái đa số người ta mặc định; khác biệt giữa "bổ từ bị bỏ qua" và "cái lớp không tồn tại" rất quan trọng, vì chỉ cái thứ hai mới VÔ HÌNH với một phép tìm trong bảng kiểu. Phương án 1 và 2 mô tả những cú thoái lui mà Tailwind 3.4 không cài đặt — <code>color-mix()</code> là cơ chế của v4.',
+            'Measured on 3.4.14 with exactly that config: <code>bg-bad</code> is emitted as <code>background-color: var(--c-bad)</code>, and <code>bg-bad/50</code> is emitted <b>zero times</b> (searched with fixed-string <code>grep -cF \'bg-bad\\/50\'</code> so the escaped slash is matched literally). The generator handles an opacity modifier by rebuilding the colour with an alpha channel, and it cannot see inside a <code>var()</code> to do that, so the candidate simply produces no rule. Everything about this failure is silent: the build succeeds, no warning appears, DevTools shows no struck-through declaration because there is no declaration, and the utility applies no background rule at all. The fix is to declare the colour in channel form — <code>rgb(var(--c) / &lt;alpha-value&gt;)</code> — which is question 31. Option 4 is the plausible failure mode and is the one most people assume; the difference between "modifier ignored" and "class does not exist" matters, because only the second one is invisible to a search of the stylesheet. Options 1 and 2 describe fallbacks Tailwind 3.4 does not implement — <code>color-mix()</code> is the v4 mechanism.',
+            'Đo trên 3.4.14 với đúng cấu hình đó: <code>bg-bad</code> phát sinh ra <code>background-color: var(--c-bad)</code>, còn <code>bg-bad/50</code> phát sinh <b>SỐ 0 lần</b> (tìm bằng <code>grep -cF \'bg-bad\\/50\'</code> để khớp nguyên văn dấu gạch chéo đã thoát). Trình sinh xử lý bổ từ độ mờ bằng cách DỰNG LẠI cái màu kèm một kênh alpha, và nó không nhìn được vào bên trong một <code>var()</code> để làm điều đó, nên cái ứng viên ấy đơn giản là không sinh ra quy tắc nào. Mọi thứ ở cú hỏng này đều im lặng: bản dựng thành công, không cảnh báo nào, DevTools không hiện khai báo nào bị gạch vì chẳng có khai báo nào, và tiện ích không áp quy tắc nền nào cả. Cú vá là khai màu theo DẠNG KÊNH — <code>rgb(var(--c) / &lt;alpha-value&gt;)</code> — tức câu 31. Phương án 4 là kiểu hỏng nghe hợp lý và là cái đa số người ta mặc định; khác biệt giữa "bổ từ bị bỏ qua" và "cái lớp không tồn tại" rất quan trọng, vì chỉ cái thứ hai mới VÔ HÌNH với một phép tìm trong bảng kiểu. Phương án 1 và 2 mô tả những cú thoái lui mà Tailwind 3.4 không cài đặt — <code>color-mix()</code> là cơ chế của v4.',
           ),
         }),
 
@@ -1158,8 +1158,8 @@ export default {
               'Hành vi đúng dưới <code>prefers-color-scheme</code>, vì một biến đi theo tuỳ chọn của hệ điều hành còn biến thể theo lớp thì không',
             ),
             B(
-              'One class name that is correct in every theme — the value resolves at run time from whichever block is in scope, so there is no second class to keep in sync and no way for the two to drift apart',
-              'MỘT tên lớp đúng ở MỌI theme — giá trị phân giải lúc chạy từ khối nào đang có hiệu lực, nên không có lớp thứ hai phải giữ đồng bộ và cũng không có cách nào để hai cái trôi lệch nhau',
+              'One class name works in every theme — the value resolves at runtime from the active block, with no second class to sync',
+              'MỘT tên lớp dùng chung mọi theme — giá trị phân giải lúc chạy theo khối đang áp, không có lớp thứ hai để lo trôi lệch',
             ),
           ],
           correct: 3,
@@ -1181,8 +1181,8 @@ export default {
               'Cho một màu khác nhau giữa theme sáng và tối — một cặp biến thể thì tường minh hơn và dễ grep hơn',
             ),
             B(
-              'For a value that must be readable by the build — a breakpoint, a spacing step, or anything a utility name is derived from, since <code>@media (min-width: var(--bp))</code> is not valid CSS',
-              'Cho một giá trị mà bản DỰNG phải đọc được — một điểm ngắt, một bậc khoảng cách, hay bất cứ thứ gì mà tên tiện ích được suy ra từ đó, vì <code>@media (min-width: var(--bp))</code> không phải CSS hợp lệ',
+              'Build-time values like breakpoints or scale keys — <code>@media (min-width: var(--bp))</code> is invalid and dropped by browsers',
+              'Giá trị bản dựng hay at-rule phải đọc như điểm ngắt hay khoá thang — <code>@media (min-width: var(--bp))</code> không hợp lệ trong CSS',
             ),
             B(
               'For a value that changes per component instance, because a variable set on an element cannot be read by its own declarations',
@@ -1204,11 +1204,11 @@ export default {
         mcq({
           prompt: B(
             'Two greps against this repository\'s real built stylesheet. What does the pair prove?' +
-            code('$ grep -c "^\\.bg-cat-vocab-bg {"  repo.css   ->  1\n' +
-                 '$ grep -c "bg-cat-vocab-bg\\\\/"     repo.css   ->  0'),
+            code('$ grep -c  "^\\.bg-cat-vocab-bg {"  repo.css   ->  1\n' +
+                 '$ grep -cF \'bg-cat-vocab-bg\\/\'     repo.css   ->  0'),
             'Hai lệnh grep chạy trên chính bảng kiểu đã dựng thật của kho này. Cặp kết quả đó chứng minh điều gì?' +
-            code('$ grep -c "^\\.bg-cat-vocab-bg {"  repo.css   ->  1\n' +
-                 '$ grep -c "bg-cat-vocab-bg\\\\/"     repo.css   ->  0'),
+            code('$ grep -c  "^\\.bg-cat-vocab-bg {"  repo.css   ->  1\n' +
+                 '$ grep -cF \'bg-cat-vocab-bg\\/\'     repo.css   ->  0'),
           ),
           options: [
             B(
@@ -1216,12 +1216,12 @@ export default {
               'Rằng cái lớp này không được dùng, nên trình sinh phát ra quy tắc nền từ safelist và bỏ qua các biến thể bổ từ không ai viết',
             ),
             B(
-              'That the build is stale — a rebuild would emit the modifier variants alongside the base rule',
-              'Rằng bản dựng đã cũ — dựng lại sẽ phát sinh các biến thể bổ từ cùng với quy tắc nền',
+              'That the build cache is stale — rebuilding cleanly would emit the opacity modifier variants alongside the base rule',
+              'Rằng cache dựng đã cũ — xoá cache rồi dựng lại sẽ phát sinh đầy đủ các biến thể độ mờ cùng với quy tắc nền',
             ),
             B(
-              'That the base class is alive and every opacity variant of it is dead: any <code>bg-cat-vocab-bg/70</code> written in a component renders at full opacity, with no error anywhere',
-              'Rằng lớp nền thì SỐNG còn mọi biến thể độ mờ của nó thì CHẾT: bất kỳ <code>bg-cat-vocab-bg/70</code> nào viết trong một component đều hiện ra đục hoàn toàn, và không có lỗi ở đâu cả',
+              'The base class exists while every opacity variant is dead: <code>bg-cat-vocab-bg/70</code> applies no rule at all, with zero errors',
+              'Lớp nền tồn tại còn mọi biến thể độ mờ đều chết: <code>bg-cat-vocab-bg/70</code> không áp quy tắc nào, và không có lỗi ở đâu cả',
             ),
             B(
               'Nothing about the modifiers — <code>grep</code> cannot match them because the slash is escaped in the output, so the second count is a false negative',
@@ -1230,8 +1230,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'This is question 30 confirmed on production code rather than a sandbox. The repository declares <code>cat.vocab.bg: "var(--cat-vocab-bg)"</code> — the bare <code>var()</code> form — so the base utility generates (<code>background-color: var(--cat-vocab-bg)</code>, one match) and every opacity modifier of it generates nothing (zero matches). Any component that wrote <code>bg-cat-vocab-bg/70</code> intending a translucent tint is rendering it fully opaque, and nothing in the build, the type-checker or the browser console says so. The general lesson is the one the diagnosis chapter turns into a habit: <b>the first question about a class that "does nothing" is whether the rule exists at all</b>, and one <code>grep</code> against the built file answers it in a second — far faster than DevTools, which cannot show you a declaration that was never emitted. Option 4 deserves care because the escaping worry is legitimate; the second pattern accounts for it, matching the escaped <code>\\/</code> that the generator writes, which is why a zero here is a real zero. Option 1 has it backwards: the base rule is emitted <em>because</em> the class is used.',
-            'Đây là câu 30 được xác nhận trên mã production chứ không phải trong hộp cát. Kho này khai <code>cat.vocab.bg: "var(--cat-vocab-bg)"</code> — dạng <code>var()</code> trần — nên tiện ích nền phát sinh được (<code>background-color: var(--cat-vocab-bg)</code>, một kết quả) còn mọi bổ từ độ mờ của nó thì không phát sinh gì (số 0 kết quả). Bất kỳ component nào đã viết <code>bg-cat-vocab-bg/70</code> với ý định một mảng màu trong suốt đều đang hiện ra ĐỤC HOÀN TOÀN, và không có gì trong bản dựng, trong bộ kiểm kiểu hay trong console trình duyệt nói ra điều đó. Bài học tổng quát chính là thứ mà chương chẩn đoán biến thành một thói quen: <b>câu hỏi ĐẦU TIÊN về một lớp "chẳng làm gì" là quy tắc ấy có TỒN TẠI không</b>, và một lệnh <code>grep</code> trên file đã dựng trả lời trong một giây — nhanh hơn hẳn DevTools, thứ không thể cho bạn xem một khai báo chưa từng được phát sinh. Phương án 4 đáng cẩn thận vì nỗi lo về ký tự thoát là chính đáng; mẫu thứ hai đã tính tới điều đó, nó khớp đúng dạng <code>\\/</code> đã thoát mà trình sinh ghi ra, nên số 0 ở đây là một số 0 THẬT. Phương án 1 nói ngược: quy tắc nền được phát sinh CHÍNH VÌ cái lớp có được dùng.',
+            'This is question 30 confirmed on production code rather than a sandbox. The repository declares <code>cat.vocab.bg: "var(--cat-vocab-bg)"</code> — the bare <code>var()</code> form — so the base utility generates (<code>background-color: var(--cat-vocab-bg)</code>, one match) and every opacity modifier of it generates nothing (zero matches). Any component that wrote <code>bg-cat-vocab-bg/70</code> intending a translucent tint gets no background rule at all, and nothing in the build, the type-checker or the browser console says so. The general lesson is the one the diagnosis chapter turns into a habit: <b>the first question about a class that "does nothing" is whether the rule exists at all</b>, and one <code>grep</code> against the built file answers it in a second — far faster than DevTools, which cannot show you a declaration that was never emitted. Option 4 deserves care because the escaping worry is legitimate; using fixed-string <code>grep -cF \'bg-cat-vocab-bg\\/\'</code> matches the literal <code>\\/</code> that the generator writes, which is why a zero here is a real zero. Option 1 has it backwards: the base rule is emitted <em>because</em> the class is used.',
+            'Đây là câu 30 được xác nhận trên mã production chứ không phải trong hộp cát. Kho này khai <code>cat.vocab.bg: "var(--cat-vocab-bg)"</code> — dạng <code>var()</code> trần — nên tiện ích nền phát sinh được (<code>background-color: var(--cat-vocab-bg)</code>, một kết quả) còn mọi bổ từ độ mờ của nó thì không phát sinh gì (số 0 kết quả). Bất kỳ component nào đã viết <code>bg-cat-vocab-bg/70</code> với ý định một mảng màu trong suốt đều không nhận được quy tắc nền nào cả, và không có gì trong bản dựng, trong bộ kiểm kiểu hay trong console trình duyệt nói ra điều đó. Bài học tổng quát chính là thứ mà chương chẩn đoán biến thành một thói quen: <b>câu hỏi ĐẦU TIÊN về một lớp "chẳng làm gì" là quy tắc ấy có TỒN TẠI không</b>, và một lệnh <code>grep</code> trên file đã dựng trả lời trong một giây — nhanh hơn hẳn DevTools, thứ không thể cho bạn xem một khai báo chưa từng được phát sinh. Phương án 4 đáng cẩn thận vì nỗi lo về ký tự thoát là chính đáng; lệnh chuỗi cố định <code>grep -cF \'bg-cat-vocab-bg\\/\'</code> khớp nguyên văn <code>\\/</code> mà trình sinh ghi ra, nên số 0 ở đây là một số 0 THẬT. Phương án 1 nói ngược: quy tắc nền được phát sinh CHÍNH VÌ cái lớp có được dùng.',
           ),
         }),
 
@@ -1257,8 +1257,8 @@ export default {
               'Bốn — ba layer của Tailwind cộng cái của bạn, và đó là lý do quy tắc của bạn chắc chắn thua một tiện ích',
             ),
             B(
-              'Zero — Tailwind 3 uses <code>@layer</code> as a build-time <em>relocation</em> directive and discards it, so the output is flat CSS and the CSS cascade-layer rules never apply to it',
-              'SỐ 0 — Tailwind 3 dùng <code>@layer</code> như một chỉ thị DI DỜI lúc dựng rồi vứt nó đi, nên đầu ra là CSS PHẲNG và các luật cascade layer của CSS không bao giờ áp cho nó',
+              'Zero — Tailwind 3 uses <code>@layer</code> only to relocate rules at build time and strips it, emitting flat CSS',
+              'SỐ 0 — Tailwind 3 chỉ dùng <code>@layer</code> để di dời quy tắc lúc dựng rồi xoá nó đi, xuất ra CSS phẳng',
             ),
           ],
           correct: 3,
@@ -1271,14 +1271,14 @@ export default {
         // q36 · đáp án 1
         mcq({
           prompt: B(
-            'This entry CSS is built against <code>class="px-4 hover:px-4 md:px-4 no-layer tap"</code>, and these are the measured line numbers. Which reading is right?' +
+            'This entry CSS is built against <code>class="px-4 hover:px-4 md:px-4 no-layer tap"</code>, giving these measured line numbers. Where does <code>.no-layer</code> land and what does it beat?' +
             code('@tailwind base;\n@tailwind components;\n@tailwind utilities;\n' +
                  '@layer utilities { .tap { -webkit-tap-highlight-color: transparent; } }\n' +
                  '.no-layer { padding-left: 3rem; }\n' +
                  '\n' +
                  '557 .px-4            562 .tap            566 .no-layer\n' +
                  '570 .hover\\:px-4:hover                    575 @media (min-width: 768px)'),
-            'File CSS đầu vào này được dựng với <code>class="px-4 hover:px-4 md:px-4 no-layer tap"</code>, và đây là số dòng đo được. Cách đọc nào đúng?' +
+            'File CSS đầu vào này được dựng với <code>class="px-4 hover:px-4 md:px-4 no-layer tap"</code>, cho ra số dòng đo được bên dưới. Quy tắc <code>.no-layer</code> rơi vào đâu và thắng tiện ích nào?' +
             code('@tailwind base;\n@tailwind components;\n@tailwind utilities;\n' +
                  '@layer utilities { .tap { -webkit-tap-highlight-color: transparent; } }\n' +
                  '.no-layer { padding-left: 3rem; }\n' +
@@ -1292,12 +1292,12 @@ export default {
               'Quy tắc không-layer bị đẩy lên nằm cùng phần kiểu component, nên <code>.px-4</code> đứng sau và thắng mọi xung đột với <code>.no-layer</code>',
             ),
             B(
-              'It lands exactly where it was written relative to the directives: after the plain utilities, so it beats <code>px-4</code> — but <em>before</em> the variant utilities, so <code>hover:px-4</code> and <code>md:px-4</code> still beat it',
-              'Nó rơi đúng chỗ nó được VIẾT so với các chỉ thị: sau các tiện ích thường, nên nó thắng <code>px-4</code> — nhưng TRƯỚC các tiện ích có biến thể, nên <code>hover:px-4</code> và <code>md:px-4</code> vẫn thắng nó',
+              '<code>.no-layer</code> stays where written: after <code>px-4</code> (beating it) but before <code>hover:px-4</code> and <code>md:px-4</code>, which still win',
+              '<code>.no-layer</code> giữ đúng chỗ viết: sau <code>px-4</code> (thắng nó) nhưng trước <code>hover:px-4</code> và <code>md:px-4</code>, nên hai lớp sau vẫn thắng',
             ),
             B(
-              'It goes at the very end of the file after every utility, so <code>.no-layer</code> beats all three of <code>px-4</code>, <code>hover:px-4</code> and <code>md:px-4</code>',
-              'Nó đi xuống CUỐI hẳn file sau mọi tiện ích, nên <code>.no-layer</code> thắng cả ba <code>px-4</code>, <code>hover:px-4</code> và <code>md:px-4</code>',
+              '<code>.no-layer</code> moves to the very end of the file after every utility, beating all three of <code>px-4</code>, <code>hover:px-4</code> and <code>md:px-4</code>',
+              '<code>.no-layer</code> xuống cuối hẳn file sau mọi tiện ích, nên nó thắng cả ba <code>px-4</code>, <code>hover:px-4</code> và <code>md:px-4</code>',
             ),
             B(
               'Nowhere — a rule outside any <code>@layer</code> is dropped, which is why every hand-written rule must be wrapped',
@@ -1327,12 +1327,12 @@ export default {
           ),
           options: [
             B(
-              '555 lines and 41 rules of Preflight — a reset that strips heading sizes, list markers and button appearance before anything you write',
-              '555 dòng và 41 quy tắc Preflight — một bản reset lột bỏ cỡ tiêu đề, dấu đầu dòng của danh sách và diện mạo nút TRƯỚC bất cứ thứ gì bạn viết',
+              '555 lines (41 rules): Preflight plus <code>--tw-*</code> base defaults, stripping heading sizes, list markers and button styles',
+              '555 dòng (41 quy tắc): Preflight kèm biến mặc định <code>--tw-*</code>, lột cỡ tiêu đề, dấu đầu dòng và kiểu nút mặc định',
             ),
             B(
-              'An empty file: <code>@tailwind base</code> only reserves an injection point, and the reset arrives with <code>@tailwind utilities</code>',
-              'Một file rỗng: <code>@tailwind base</code> chỉ giữ chỗ một điểm chèn, còn bản reset đi kèm <code>@tailwind utilities</code>',
+              'An empty file: <code>@tailwind base</code> only reserves an injection marker, while Preflight and base defaults arrive with <code>@tailwind utilities</code>',
+              'Một file rỗng: <code>@tailwind base</code> chỉ giữ chỗ một điểm chèn, còn Preflight và biến mặc định đi kèm <code>@tailwind utilities</code>',
             ),
             B(
               'The full default theme as CSS variables, roughly 300 lines, with no rules until a utility is generated',
@@ -1345,8 +1345,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Measured: 555 lines, 41 rules. Preflight is what <code>@tailwind base</code> expands into, and it is opinionated in a specific direction — it removes browser defaults so that every visual property on the page is one you asked for. <code>h1</code> loses its size and weight, <code>ul</code> loses its bullets and indent, <code>button</code> loses its border and background, images become <code>display: block</code>. That is coherent with the rest of Tailwind, and it is also why HTML you do not control looks broken: Markdown rendered from a CMS, an email preview, a third-party widget. Those need their styling restored explicitly, which is why this repository carries scoped rules doing exactly that. Knowing Preflight is there changes the diagnosis of a whole class of reports from "the CSS is missing" to "the CSS is present and it removed something". Option 4 names the right ancestor and the wrong behaviour — Preflight is <em>based</em> on modern-normalize but goes further, and the difference is precisely that normalize preserves defaults while Preflight removes them. Options 2 and 3 both misplace where the reset lives.',
-            'Đo thật: 555 dòng, 41 quy tắc. Preflight chính là thứ <code>@tailwind base</code> nở ra, và nó có quan điểm rõ ràng theo một hướng cụ thể — nó GỠ BỎ mặc định của trình duyệt để mọi thuộc tính thị giác trên trang đều là thứ bạn yêu cầu. <code>h1</code> mất cỡ chữ và độ đậm, <code>ul</code> mất dấu đầu dòng và phần thụt lề, <code>button</code> mất viền và nền, ảnh chuyển thành <code>display: block</code>. Điều đó nhất quán với phần còn lại của Tailwind, và nó cũng là lý do phần HTML bạn KHÔNG kiểm soát trông như hỏng: Markdown render từ một CMS, một bản xem trước email, một widget của bên thứ ba. Những thứ đó cần được ĐẶT LẠI kiểu dáng một cách tường minh, và đó là lý do kho này mang theo những quy tắc có-phạm-vi làm đúng việc ấy. Biết Preflight có ở đó sẽ đổi cách chẩn đoán cả một loại báo cáo, từ "thiếu CSS" thành "CSS có đủ và nó đã GỠ mất một thứ". Phương án 4 gọi đúng tổ tiên nhưng sai hành vi — Preflight DỰA TRÊN modern-normalize nhưng đi xa hơn, và khác biệt đúng ở chỗ normalize GIỮ mặc định còn Preflight GỠ chúng. Phương án 2 và 3 đều đặt sai chỗ bản reset nằm.',
+            'Measured on Tailwind 3.4.14: 555 lines, 41 rules — Preflight plus Tailwind\'s <code>--tw-*</code> base default custom properties. Preflight is what <code>@tailwind base</code> mainly expands into, and it is opinionated in a specific direction: it removes browser defaults so that every visual property on the page is one you asked for. <code>h1</code> loses its size and weight, <code>ul</code> loses its bullets and indent, <code>button</code> loses its border and background, images become <code>display: block</code>. That is coherent with the rest of Tailwind, and it is also why HTML you do not control looks broken: Markdown rendered from a CMS, an email preview, a third-party widget. Those need their styling restored explicitly, which is why this repository carries scoped rules doing exactly that. Knowing Preflight is there changes the diagnosis of a whole class of reports from "the CSS is missing" to "the CSS is present and it removed something". Option 4 names the right ancestor and the wrong behaviour — Preflight is <em>based</em> on modern-normalize but goes further, and the difference is precisely that normalize preserves defaults while Preflight removes them. Options 2 and 3 both misplace where the reset lives.',
+            'Đo trên Tailwind 3.4.14: 555 dòng, 41 quy tắc — gồm Preflight cùng khối biến mặc định <code>--tw-*</code> của Tailwind. Preflight là phần chính mà <code>@tailwind base</code> nở ra, và nó có quan điểm rõ ràng theo một hướng cụ thể: nó GỠ BỎ mặc định của trình duyệt để mọi thuộc tính thị giác trên trang đều là thứ bạn yêu cầu. <code>h1</code> mất cỡ chữ và độ đậm, <code>ul</code> mất dấu đầu dòng và phần thụt lề, <code>button</code> mất viền và nền, ảnh chuyển thành <code>display: block</code>. Điều đó nhất quán với phần còn lại của Tailwind, và nó cũng là lý do phần HTML bạn KHÔNG kiểm soát trông như hỏng: Markdown render từ một CMS, một bản xem trước email, một widget của bên thứ ba. Những thứ đó cần được ĐẶT LẠI kiểu dáng một cách tường minh, và đó là lý do kho này mang theo những quy tắc có-phạm-vi làm đúng việc ấy. Biết Preflight có ở đó sẽ đổi cách chẩn đoán cả một loại báo cáo, từ "thiếu CSS" thành "CSS có đủ và nó đã GỠ mất một thứ". Phương án 4 gọi đúng tổ tiên nhưng sai hành vi — Preflight DỰA TRÊN modern-normalize nhưng đi xa hơn, và khác biệt đúng ở chỗ normalize GIỮ mặc định còn Preflight GỠ chúng. Phương án 2 và 3 đều đặt sai chỗ bản reset nằm.',
           ),
         }),
 
@@ -1367,8 +1367,8 @@ export default {
               'Chỉ vị trí <code>@layer</code>: các quy tắc bạn viết vào <code>components</code> dời lên đầu, còn tiện ích và Preflight giữ nguyên thứ tự tương đối',
             ),
             B(
-              'Utilities are now emitted <em>before</em> Preflight, so the reset overrides them — <code>text-3xl</code> on an <code>h1</code> loses to Preflight\'s <code>font-size: inherit</code>',
-              'Tiện ích giờ được phát sinh TRƯỚC Preflight, nên bản reset ĐÈ LÊN chúng — <code>text-3xl</code> trên một <code>h1</code> thua <code>font-size: inherit</code> của Preflight',
+              'Utilities emit before Preflight and components, so later 0-1-0 rules like <code>[type=\'button\']</code> or component classes override them',
+              'Tiện ích xuất trước Preflight và components, nên quy tắc 0-1-0 sau đó như <code>[type=\'button\']</code> hay lớp component đè lên chúng',
             ),
             B(
               'The build silently drops <code>@tailwind components</code>, because only the first two directives are honoured in a single file',
@@ -1377,16 +1377,16 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Measured on exactly this input: the output begins with <code>.mt-4</code> at line 1 and the Preflight block starts at line 5. The directives are literal injection points — each one is replaced in place by the block it names — so their order in the input <em>is</em> their order in the output, and the file is read top to bottom by the browser like any other. With utilities first, every Preflight rule that touches a property a utility also sets now wins on source order. The visible damage is exactly where Preflight is most opinionated: headings, lists and buttons. And the reason this is worth a question is that nothing tells you. The build is green, the class is in the HTML, the rule is in the CSS, DevTools shows it struck through by a <code>*</code> or element selector that looks like it came from the browser rather than from your own stylesheet. Option 1 is the belief that produces this bug. Option 4 invents a limit that does not exist. Option 2 describes a much smaller effect than the one that actually occurs.',
-            'Đo trên đúng đầu vào này: đầu ra bắt đầu bằng <code>.mt-4</code> ở dòng 1 và khối Preflight bắt đầu ở dòng 5. Các chỉ thị là những ĐIỂM CHÈN nguyên văn — mỗi cái được thay tại chỗ bằng đúng cái khối nó gọi tên — nên thứ tự của chúng trong đầu vào CHÍNH LÀ thứ tự của chúng trong đầu ra, và file được trình duyệt đọc từ trên xuống như mọi file khác. Với tiện ích ra trước, mọi quy tắc Preflight chạm tới một thuộc tính mà tiện ích cũng đặt sẽ thắng nhờ thứ tự nguồn. Thiệt hại nhìn thấy được nằm đúng chỗ Preflight có quan điểm mạnh nhất: tiêu đề, danh sách và nút. Và lý do điều này đáng một câu hỏi là chẳng có gì báo cho bạn cả. Bản dựng xanh, cái lớp có trong HTML, quy tắc có trong CSS, DevTools hiện nó bị gạch bởi một selector <code>*</code> hay selector phần tử trông như tới từ trình duyệt chứ không phải từ chính bảng kiểu của bạn. Phương án 1 là niềm tin sinh ra con bọ này. Phương án 4 bịa ra một giới hạn không tồn tại. Phương án 2 mô tả một hiệu ứng nhỏ hơn nhiều so với thứ thật sự xảy ra.',
+            'Measured on exactly this input: the output begins with utilities at the top, followed by the Preflight block and then <code>@tailwind components</code>. The directives are literal injection points — each one is replaced in place by the block it names — so their order in the input <em>is</em> their order in the output. Source order only breaks specificity ties, so element selectors in Preflight like <code>h1</code> (0-0-1) still lose to a class utility like <code>.text-3xl</code> (0-1-0). What actually breaks are equal-specificity 0-1-0 rules now emitted <em>after</em> utilities: Preflight\'s <code>[type=\'button\'], [type=\'submit\'] { background-color: transparent; }</code> (0-1-0) overrides <code>bg-*</code> on typed buttons, <code>[hidden] { display: none; }</code> overrides <code>block</code>/<code>flex</code>, and every 0-1-0 rule in <code>@tailwind components</code> now beats utilities instead of yielding to them. And nothing warns you: the build exits 0, the rule is in the CSS, and DevTools simply shows your utility struck through by a later rule from your own stylesheet. Option 1 is the belief that produces this bug. Option 4 invents a limit that does not exist. Option 2 describes a much smaller effect than what actually occurs.',
+            'Đo trên đúng đầu vào này: đầu ra bắt đầu bằng tiện ích ở trên cùng, sau đó mới tới khối Preflight rồi <code>@tailwind components</code>. Các chỉ thị là những ĐIỂM CHÈN nguyên văn — mỗi cái được thay tại chỗ bằng đúng khối nó gọi tên — nên thứ tự của chúng trong đầu vào CHÍNH LÀ thứ tự trong đầu ra. Thứ tự nguồn chỉ phân định khi hoà độ đặc hiệu, nên selector phần tử của Preflight như <code>h1</code> (0-0-1) vẫn thua tiện ích lớp như <code>.text-3xl</code> (0-1-0). Thứ hỏng thật là các quy tắc ngang mức 0-1-0 giờ xuất hiện SAU tiện ích: <code>[type=\'button\'], [type=\'submit\'] { background-color: transparent; }</code> (0-1-0) của Preflight đè <code>bg-*</code> trên nút có <code>type</code>, <code>[hidden] { display: none; }</code> đè <code>block</code>/<code>flex</code>, và mọi quy tắc 0-1-0 trong <code>@tailwind components</code> giờ thắng tiện ích thay vì nhường nó. Và chẳng có gì cảnh báo: bản dựng thoát 0, quy tắc vẫn có trong CSS, còn DevTools chỉ gạch ngang tiện ích bởi một quy tắc đứng sau trong chính bảng kiểu của bạn. Phương án 1 là niềm tin sinh ra con bọ này. Phương án 4 bịa ra một giới hạn không tồn tại. Phương án 2 mô tả hiệu ứng nhỏ hơn nhiều so với thực tế.',
           ),
         }),
 
         // q39 · đáp án 3
         mcq({
           prompt: B(
-            'An audit of 620 hand-written selectors finds that only 139 of them depend on position in the output file. What is true of the other 481?',
-            'Một cuộc soát 620 selector viết tay tìm ra chỉ 139 cái phụ thuộc VỊ TRÍ trong file đầu ra. Điều gì đúng với 481 cái còn lại?',
+            'An audit inspects 620 hand-written selectors that conflict with single-class Tailwind utilities (<code>0-1-0</code>) and finds only 139 are fixed by moving them into <code>@layer components</code>. What explains the other 481?',
+            'Một cuộc soát kiểm 620 selector viết tay đang xung đột với tiện ích một-lớp của Tailwind (<code>0-1-0</code>) và thấy dời vào <code>@layer components</code> chỉ xử lý được 139 cái. Điều gì giải thích 481 cái còn lại?',
           ),
           options: [
             B(
@@ -1402,8 +1402,8 @@ export default {
               'Chúng không đụng với tiện ích nào cả, nên vị trí của chúng không liên quan và cuộc soát chẳng nói được gì về chúng',
             ),
             B(
-              'Most are descendant or compound selectors at 0-2-0 or higher, so they beat any 0-1-0 utility wherever they sit — moving them into a layer changes nothing and the fix must be something else',
-              'Phần lớn là selector con cháu hoặc selector ghép ở mức 0-2-0 trở lên, nên chúng thắng mọi tiện ích 0-1-0 dù nằm ở đâu — dời chúng vào một layer chẳng đổi được gì và cú vá phải là thứ khác',
+              'They sit at 0-2-0 or higher (descendant or compound selectors), so they beat 0-1-0 utilities regardless of file position',
+              'Chúng có độ đặc hiệu từ 0-2-0 trở lên (selector con cháu hay ghép), nên thắng mọi tiện ích 0-1-0 bất kể vị trí trong file',
             ),
           ],
           correct: 3,
@@ -1423,12 +1423,12 @@ export default {
           ),
           options: [
             B(
-              'The <code>content</code> glob matches nothing: fast, tiny, zero utility rules and exit 0 together are the signature of a scanner that found no files at all',
-              'Mẫu <code>content</code> không khớp gì cả: nhanh, bé, không quy tắc tiện ích nào và mã thoát 0 gộp lại chính là chữ ký của một bộ quét không tìm thấy file nào',
+              'The <code>content</code> glob matches nothing: fast, tiny, Preflight-only output with exit 0 is the empty-scan signature',
+              'Mẫu <code>content</code> không khớp file nào: nhanh, bé, chỉ còn Preflight và mã thoát 0 là dấu hiệu bộ quét rỗng',
             ),
             B(
-              'The build cache is warm, which is the expected and desirable outcome after the first run',
-              'Cache dựng đang nóng, đó là kết quả mong đợi và đáng mừng sau lượt chạy đầu tiên',
+              'The build cache is warm and reused previously generated rules, which is the expected outcome after the first build',
+              'Cache dựng đang nóng và tái dùng các quy tắc đã sinh trước đó, đó là kết quả mong đợi sau lượt chạy đầu tiên',
             ),
             B(
               'Minification was enabled, and 10 KB is the realistic minified size of a utility stylesheet for a medium application',
@@ -1453,8 +1453,8 @@ export default {
             code('Tailwind output   626,723 B raw   105,779 B gzip -9\n' +
                  'globals.css       231,149 B raw    59,298 B gzip -9'),
             'Bảng kiểu của kho này, dựng lại và cân hôm nay. So sánh nào là lập luận TRUNG THỰC về kích thước đầu ra?' +
-            code('Tailwind output   626.723 B tho   105.779 B gzip -9\n' +
-                 'globals.css       231.149 B tho    59.298 B gzip -9'),
+            code('Tailwind output   626.723 B thô   105.779 B gzip -9\n' +
+                 'globals.css       231.149 B thô    59.298 B gzip -9'),
           ),
           options: [
             B(
@@ -1466,8 +1466,8 @@ export default {
               'Không con số nào có nghĩa nếu chưa đo theo TỪNG TRANG, vì chỉ những quy tắc mà một trang dùng mới được tải về',
             ),
             B(
-              'Compression is the fair comparison: the utility output compresses 5.76:1 against 3.63:1 for the hand-written file, because sorted repetitive rules are what gzip is best at',
-              'Nén mới là phép so công bằng: đầu ra tiện ích nén được 5,76:1 so với 3,63:1 của file viết tay, vì các quy tắc lặp lại và đã sắp xếp chính là thứ gzip giỏi nhất',
+              'Compare gzipped size: utility CSS compresses 5.92:1 vs 3.90:1 for hand-written CSS, narrowing the transfer gap',
+              'So sau khi nén mới công bằng: CSS tiện ích nén 5,92:1 so với 3,90:1 của file viết tay, thu hẹp hẳn khoảng cách tải',
             ),
             B(
               'The hand-written file wins outright at 231 KB against 626 KB, and the ratio is a distraction from that gap',
@@ -1476,8 +1476,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Both files were rebuilt and gzipped today, and the ratios are the finding: 626,723 → 105,779 is <b>5.76:1</b>, while 231,149 → 59,298 is <b>3.63:1</b>. Utility CSS compresses better because it is exactly what a compressor wants — thousands of short rules, sorted, sharing long common substrings. Hand-written CSS is more varied per byte and therefore less compressible, so a file less than half the raw size transfers at more than half the cost. That is why raw size is the wrong number to argue about: it is the number people quote, and it exaggerates the difference by roughly the ratio between the two compression rates. Option 4 is the argument this measurement answers. Option 1 is not silly — parse cost is real — but it is second-order at these sizes and would need its own measurement, not a byte count. Option 2 describes per-route CSS splitting, which is a genuine technique and simply not what a single Tailwind build produces. Note also that these figures are a snapshot: the course text records 371,550 → 45,242 at 8.52:1 for an earlier state of the same repository, and it has since grown from 793 to 814 components. Re-measure before quoting.',
-            'Cả hai file đều được dựng lại và nén gzip hôm nay, và chính các tỉ số mới là phát hiện: 626.723 → 105.779 là <b>5,76:1</b>, còn 231.149 → 59.298 là <b>3,63:1</b>. CSS tiện ích nén tốt hơn vì nó đúng là thứ một bộ nén mong muốn — hàng ngàn quy tắc ngắn, đã sắp xếp, chia sẻ những chuỗi con chung rất dài. CSS viết tay đa dạng hơn trên mỗi byte nên nén kém hơn, thành ra một file có kích thước thô chưa bằng một nửa lại truyền đi tốn hơn một nửa. Đó là lý do kích thước THÔ là con số sai để đem ra cãi nhau: nó là con số người ta hay trích, và nó phóng đại khoảng cách đúng bằng tỉ lệ giữa hai tốc độ nén. Phương án 4 là chính cái lập luận mà phép đo này trả lời. Phương án 1 không ngớ ngẩn — chi phí phân tích là có thật — nhưng ở cỡ này nó là thứ yếu và sẽ cần một phép đo riêng chứ không phải một phép đếm byte. Phương án 2 mô tả việc tách CSS theo tuyến, một kỹ thuật có thật nhưng đơn giản là không phải thứ một lượt dựng Tailwind đơn lẻ tạo ra. Cũng lưu ý các con số này là một ẢNH CHỤP: giáo trình ghi 371.550 → 45.242 ở tỉ số 8,52:1 cho một trạng thái sớm hơn của cùng kho ấy, và từ đó nó đã lớn từ 793 lên 814 component. Hãy đo lại trước khi trích dẫn.',
+            'Both files were rebuilt and gzipped today, and the ratios are the finding: 626,723 → 105,779 is <b>5.92:1</b>, while 231,149 → 59,298 is <b>3.90:1</b>. Utility CSS compresses better because it is exactly what a compressor wants — thousands of short rules, sorted, sharing long common substrings. Hand-written CSS is more varied per byte and therefore less compressible, so a file less than half the raw size transfers at more than half the cost. That is why raw size is the wrong number to argue about: it is the number people quote, and it exaggerates the difference by roughly the ratio between the two compression rates. Option 4 is the argument this measurement answers. Option 1 is not silly — parse cost is real — but it is second-order at these sizes and would need its own measurement, not a byte count. Option 2 describes per-route CSS splitting, which is a genuine technique and simply not what a single Tailwind build produces. Note also that these figures are a snapshot: the course text records 371,550 → 45,242 at 8.52:1 for an earlier state of the same repository, and it has since grown from 793 to 814 components. Re-measure before quoting.',
+            'Cả hai file đều được dựng lại và nén gzip hôm nay, và chính các tỉ số mới là phát hiện: 626.723 → 105.779 là <b>5,92:1</b>, còn 231.149 → 59.298 là <b>3,90:1</b>. CSS tiện ích nén tốt hơn vì nó đúng là thứ một bộ nén mong muốn — hàng ngàn quy tắc ngắn, đã sắp xếp, chia sẻ những chuỗi con chung rất dài. CSS viết tay đa dạng hơn trên mỗi byte nên nén kém hơn, thành ra một file có kích thước thô chưa bằng một nửa lại truyền đi tốn hơn một nửa. Đó là lý do kích thước THÔ là con số sai để đem ra cãi nhau: nó là con số người ta hay trích, và nó phóng đại khoảng cách đúng bằng tỉ lệ giữa hai tốc độ nén. Phương án 4 là chính cái lập luận mà phép đo này trả lời. Phương án 1 không ngớ ngẩn — chi phí phân tích là có thật — nhưng ở cỡ này nó là thứ yếu và sẽ cần một phép đo riêng chứ không phải một phép đếm byte. Phương án 2 mô tả việc tách CSS theo tuyến, một kỹ thuật có thật nhưng đơn giản là không phải thứ một lượt dựng Tailwind đơn lẻ tạo ra. Cũng lưu ý các con số này là một ẢNH CHỤP: giáo trình ghi 371.550 → 45.242 ở tỉ số 8,52:1 cho một trạng thái sớm hơn của cùng kho ấy, và từ đó nó đã lớn từ 793 lên 814 component. Hãy đo lại trước khi trích dẫn.',
           ),
         }),
 
@@ -1494,8 +1494,8 @@ export default {
               'Có — file CSS đầu vào được chính bộ trích xuất phân tích, và một tên lớp trong chú thích là một chuỗi ứng viên hợp lệ',
             ),
             B(
-              'No — the entry CSS is not part of <code>content</code>; the same comment placed in a scanned source file would work, and <code>safelist</code> is the intended mechanism',
-              'Không — file CSS đầu vào KHÔNG thuộc <code>content</code>; chính chú thích đó đặt trong một file nguồn ĐƯỢC QUÉT thì lại chạy, và <code>safelist</code> mới là cơ chế dành cho việc này',
+              'No — the entry CSS is outside <code>content</code> so it is never scanned for classes; declare it in <code>safelist</code> instead',
+              'Không — file CSS đầu vào không thuộc <code>content</code> nên không được quét tìm tên lớp; hãy khai báo trong <code>safelist</code>',
             ),
             B(
               'Yes, but only for utilities from the default theme; classes derived from <code>extend</code> need an explicit safelist entry as well',
@@ -1516,8 +1516,8 @@ export default {
         // q43 · đáp án 3
         mcq({
           prompt: B(
-            'A stylesheet ships at about 105 KB gzipped. Which optimisation is worth doing first, and where should the work stop?',
-            'Một bảng kiểu giao đi khoảng 105 KB sau gzip. Tối ưu nào đáng làm trước, và công việc nên DỪNG ở đâu?',
+            'A large app\'s combined stylesheet (including hand-written CSS) ships at ~105 KB gzipped from ~626 KB raw. Which Tailwind-side check comes first, and where should you stop?',
+            'Bảng kiểu gộp của một ứng dụng lớn (gồm cả CSS viết tay) giao đi ~105 KB sau gzip từ ~626 KB thô. Bước kiểm phía Tailwind nào đáng làm trước, và nên dừng ở đâu?',
           ),
           options: [
             B(
@@ -1533,14 +1533,14 @@ export default {
               'Thay mọi giá trị tuỳ ý bằng bậc trên thang, vì giá trị tuỳ ý mang chi phí mỗi-quy-tắc nặng nhất',
             ),
             B(
-              'Verify compression is on and the <code>content</code> glob is correct, then stop — at ~105 KB gzipped the remaining wins are small, and several popular "optimisations" make things worse',
-              'Kiểm rằng nén đang bật và mẫu <code>content</code> đang đúng, rồi DỪNG — ở mức ~105 KB sau gzip thì phần thắng còn lại nhỏ, và vài cú "tối ưu" phổ biến còn làm mọi thứ TỆ ĐI',
+              'Verify compression, <code>content</code> glob and <code>safelist</code>, then stop — further utility tweaks yield tiny gains',
+              'Kiểm nén, mẫu <code>content</code> và <code>safelist</code> rồi dừng — tối ưu tiện ích thêm nữa lợi rất ít',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Ordered by bytes saved per unit of effort, the first two steps dominate and the rest round to nothing. Step one is confirming compression is actually enabled on the server — measured here, that is the difference between 626 KB and 105 KB, larger than every other optimisation combined and available for free. Step two is checking the <code>content</code> glob, which protects you from the opposite failure of question 40: a glob that is too <em>wide</em>, sweeping in <code>node_modules</code> or a build directory, generates utilities nobody uses and is slow as well as large. After that, stop. Trimming the palette (option 2) saves little because unused theme keys generate no CSS at all — there is nothing there to remove. Per-route splitting (option 1) fragments a file that caches perfectly across the whole site and usually increases total bytes transferred. And option 3 is actively harmful twice over: it churns a large diff for a small gain, and it replaces exact design values with approximations, which is a visual regression paid for in bytes you would not have noticed. Knowing where to stop is the actual skill here.',
-            'Xếp theo số byte tiết kiệm được trên mỗi đơn vị công sức, hai bước đầu áp đảo còn phần còn lại làm tròn thành số không. Bước một là xác nhận rằng nén THẬT SỰ đang bật trên máy chủ — đo ở đây, đó là khác biệt giữa 626 KB và 105 KB, lớn hơn mọi tối ưu khác cộng lại và có được MIỄN PHÍ. Bước hai là kiểm mẫu <code>content</code>, thứ bảo vệ bạn khỏi cú hỏng ngược với câu 40: một mẫu quá RỘNG, quét trúng <code>node_modules</code> hay một thư mục build, sẽ phát sinh những tiện ích không ai dùng và vừa chậm vừa nặng. Sau đó thì DỪNG. Cắt bảng màu (phương án 2) tiết kiệm được rất ít vì khoá theme không dùng thì không sinh ra CSS nào cả — chẳng có gì ở đó để mà gỡ. Tách theo tuyến (phương án 1) làm vỡ vụn một file vốn được cache hoàn hảo trên toàn trang và thường làm TĂNG tổng số byte truyền đi. Còn phương án 3 gây hại tới hai lần: nó tạo một cái diff to đùng để đổi lấy một cái lợi bé tí, và nó thay những giá trị thiết kế chính xác bằng các con số xấp xỉ, tức một cú thụt lùi về thị giác trả bằng những byte mà bạn vốn chẳng nhận ra. Biết chỗ DỪNG mới là kỹ năng thật ở đây.',
+            'Ordered by bytes saved per unit of effort, the first checks dominate and the rest round to nothing. Step one is confirming compression is actually enabled on the server — measured here, that is the difference between 626 KB and 105 KB, larger than every other optimisation combined and available for free. Step two is checking the <code>content</code> glob and <code>safelist</code>: a glob that is too wide (sweeping in <code>node_modules</code> or build output) or an overly broad <code>safelist</code> regex generates thousands of unused rules and explains why a Tailwind bundle ever grows unusually large. Once compression, <code>content</code> and <code>safelist</code> are clean (and the remaining size is mostly hand-written CSS plus genuinely used utilities), stop micro-optimising Tailwind utilities. Trimming the palette (option 2) saves little because unused theme keys generate no CSS at all. Per-route splitting (option 1) fragments a file that caches across the whole site and often increases total bytes transferred. And option 3 churns a huge diff for negligible savings while introducing visual approximations. Knowing where to stop is the actual skill here.',
+            'Xếp theo số byte tiết kiệm được trên mỗi đơn vị công sức, vài bước kiểm đầu áp đảo còn phần còn lại gần như không đáng kể. Bước một là xác nhận nén THẬT SỰ đang bật trên máy chủ — đo ở đây, đó là khác biệt giữa 626 KB và 105 KB, lớn hơn mọi tối ưu khác cộng lại và có được miễn phí. Bước hai là kiểm mẫu <code>content</code> và <code>safelist</code>: một mẫu quá rộng (quét trúng <code>node_modules</code> hay thư mục build) hoặc một regex <code>safelist</code> quá lỏng sẽ phát sinh hàng ngàn quy tắc không dùng và là nguyên nhân chính khiến gói Tailwind phình bất thường. Khi nén, <code>content</code> và <code>safelist</code> đã sạch (phần còn lại chủ yếu là CSS viết tay và các tiện ích thật sự dùng), hãy dừng vi tối ưu tiện ích Tailwind. Cắt bảng màu (phương án 2) tiết kiệm rất ít vì khoá theme không dùng thì không sinh CSS. Tách theo tuyến (phương án 1) làm vỡ vụn một file vốn được cache toàn trang và thường làm TĂNG tổng byte truyền đi. Còn phương án 3 tạo diff khổng lồ để đổi lấy lợi ích không đáng kể trong khi gây lệch thiết kế. Biết chỗ DỪNG mới là kỹ năng thật ở đây.',
           ),
         }),
 
@@ -1559,8 +1559,8 @@ export default {
               '<code>outline: none</code> — và như thế là ổn, vì trình duyệt tự thay bằng vòng focus của riêng nó khi outline bị gỡ khỏi một điều khiển biểu mẫu',
             ),
             B(
-              '<code>outline: 2px solid transparent; outline-offset: 2px</code> — the ring stays for Windows high-contrast mode, but visually there is no focus indicator until you add one back',
-              '<code>outline: 2px solid transparent; outline-offset: 2px</code> — vòng viền được giữ lại cho chế độ tương phản cao của Windows, nhưng về mặt thị giác thì KHÔNG còn chỉ báo focus nào cho tới khi bạn thêm lại',
+              '<code>outline: 2px solid transparent; outline-offset: 2px</code> — preserves high-contrast outlines, but removes any visible focus ring',
+              '<code>outline: 2px solid transparent; outline-offset: 2px</code> — giữ viền cho chế độ tương phản cao, nhưng xoá chỉ báo focus thường',
             ),
             B(
               '<code>outline: none</code> plus a generated <code>:focus-visible</code> ring, so the accessible behaviour is restored automatically',
@@ -1598,8 +1598,8 @@ export default {
               'Tất cả đến từ việc soạn lớp động, nên cú vá là một luật lint duy nhất cấm nội suy bên trong <code>className</code>',
             ),
             B(
-              'They fail <em>silently</em> — no build error, no console warning, no struck-through declaration in DevTools, because there is no declaration — so their number is only knowable by deliberately sweeping for it',
-              'Chúng hỏng trong IM LẶNG — không lỗi lúc dựng, không cảnh báo console, không khai báo nào bị gạch trong DevTools, vì làm gì có khai báo — nên số lượng của chúng chỉ biết được bằng cách CHỦ ĐỘNG đi quét',
+              'They fail silently — no build error, console warning or DevTools strike-through — so only an explicit sweep reveals them',
+              'Chúng hỏng âm thầm — không lỗi dựng, không cảnh báo hay gạch ngang trong DevTools — nên chỉ chủ động quét mới thấy',
             ),
           ],
           correct: 3,
@@ -1625,8 +1625,8 @@ export default {
               'Vì token dùng lại luôn là xám trung tính, và xám trung tính là sắc độ duy nhất không thể đạt 4,5:1 với bất kỳ nền nào',
             ),
             B(
-              'Because contrast is a ratio between two colours: a value tuned to pass on one background is measured against the opposite background in the other theme, and one of the two will be close to the limit or below it',
-              'Vì tương phản là một TỈ SỐ giữa HAI màu: một giá trị chỉnh cho đạt trên một nền sẽ bị đo với nền NGƯỢC LẠI ở theme kia, và một trong hai lần đo sẽ sát ngưỡng hoặc dưới ngưỡng',
+              'Contrast is a ratio between two colours: a hex tuned for one theme gets paired with the opposite surface in the other',
+              'Tương phản là tỉ số của hai màu: mã hex chỉnh cho nền ở theme này sẽ đụng nền ngược lại ở theme kia và dễ trượt ngưỡng',
             ),
             B(
               'Because WCAG applies a stricter threshold in dark mode, so a value that passes at 4.5:1 on white needs 7:1 on a dark surface',
@@ -1648,8 +1648,8 @@ export default {
           ),
           options: [
             B(
-              'A rule inside <code>@media (prefers-reduced-motion: reduce)</code> — it only guards the elements you remember to mark, so animation defined in your own CSS needs its own media block',
-              'Một quy tắc nằm trong <code>@media (prefers-reduced-motion: reduce)</code> — nó chỉ chắn được những phần tử bạn NHỚ đánh dấu, nên hoạt ảnh định nghĩa trong CSS của chính bạn cần một khối media riêng',
+              'A rule inside <code>@media (prefers-reduced-motion: reduce)</code> — opt-in per element, leaving custom CSS animations unguarded',
+              'Một quy tắc trong <code>@media (prefers-reduced-motion: reduce)</code> — chỉ bọc phần tử được gắn, không chặn hoạt ảnh CSS tự viết',
             ),
             B(
               'A rule with the selector <code>.motion-reduce\\:transition-none</code> and no wrapper, which JavaScript is expected to toggle by adding a class',
@@ -1685,8 +1685,8 @@ export default {
               '"Có thứ gì khác đang thắng không?" — mở DevTools và tìm một khai báo bị gạch ngang trên phần tử',
             ),
             B(
-              '"Was the rule generated at all?" — <code>grep</code> the class name in the built CSS file; zero matches ends the investigation before DevTools is opened',
-              '"Quy tắc có được PHÁT SINH không?" — <code>grep</code> tên lớp trong file CSS đã dựng; không kết quả nào là kết thúc cuộc điều tra trước cả khi mở DevTools',
+              '"Was the rule generated?" — search the built CSS (accounting for escaped <code>:</code> or <code>/</code>) before opening DevTools',
+              '"Quy tắc có được sinh ra không?" — tìm trong file CSS đầu ra (nhớ ký tự thoát <code>:</code>, <code>/</code>) trước khi mở DevTools',
             ),
             B(
               '"Is the specificity high enough?" — count the selector\'s classes and compare it with the competing rule',
@@ -1699,8 +1699,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'The order matters because the cheapest question also eliminates the largest category, and because every other tool in the list is <em>blind</em> to it. DevTools shows you rules that exist and lost; it has no way to show you a rule that was never emitted, so an investigation that starts there will spend its time on the cascade for a bug that has nothing to do with the cascade. One <code>grep</code> against the built file answers it in a second and splits the problem cleanly. Zero matches means the generator never saw the name, and the causes are a short list: a class composed at run time, a <code>content</code> glob that does not reach the file, an opacity modifier on a <code>var()</code> colour, a v4-style <code>mt-4!</code> in a v3 build, or a plain typo — all of which are fixed at the source, not in the cascade. One or more matches means the rule exists, the problem <em>is</em> the cascade, and only then are questions 2 through 4 worth asking: who is winning, by specificity or by position, and what is the cheapest way to change that. Options 1, 3 and 4 are all real steps of the tree, just not the first one.',
-            'Thứ tự quan trọng vì câu hỏi RẺ nhất cũng đồng thời loại được chủng loại LỚN nhất, và vì mọi công cụ khác trong danh sách đều MÙ với nó. DevTools cho bạn xem những quy tắc TỒN TẠI và đã thua; nó không có cách nào cho bạn xem một quy tắc chưa từng được phát sinh, nên một cuộc điều tra bắt đầu từ đó sẽ tiêu thời gian vào cascade cho một con bọ chẳng liên quan gì tới cascade. Một lệnh <code>grep</code> trên file đã dựng trả lời trong một giây và chẻ bài toán ra rất gọn. Không kết quả nào nghĩa là trình sinh chưa bao giờ thấy cái tên đó, và các nguyên nhân là một danh sách ngắn: một lớp soạn lúc chạy, một mẫu <code>content</code> không với tới file, một bổ từ độ mờ trên màu <code>var()</code>, một <code>mt-4!</code> kiểu v4 trong một bản dựng v3, hoặc một lỗi gõ nhầm thuần tuý — tất cả đều được sửa ở NGUỒN chứ không ở cascade. Có từ một kết quả trở lên nghĩa là quy tắc tồn tại, vấn đề ĐÚNG LÀ cascade, và chỉ khi ấy câu hỏi 2 tới 4 mới đáng hỏi: ai đang thắng, thắng bằng độ đặc hiệu hay bằng vị trí, và cách rẻ nhất để đổi điều đó là gì. Phương án 1, 3 và 4 đều là những bậc THẬT của cái cây, chỉ là không phải bậc đầu tiên.',
+            'The order matters because the cheapest question also eliminates the largest category, and because every other tool in the list is <em>blind</em> to it. DevTools shows you rules that exist and lost; it has no way to show you a rule that was never emitted, so an investigation that starts there will spend its time on the cascade for a bug that has nothing to do with the cascade. One search against the built file answers it in a second — remembering that Tailwind escapes characters like <code>:</code> and <code>/</code> in CSS selectors (so search with <code>grep -F \'md\\:bg-red-500\\/50\'</code> rather than an unescaped pattern, or zero matches can be a false negative). Zero true matches means the generator never saw the name, and the causes are a short list: a class composed at run time, a <code>content</code> glob that does not reach the file, an opacity modifier on a <code>var()</code> colour, a v4-style <code>mt-4!</code> in a v3 build, or a plain typo — all of which are fixed at the source, not in the cascade. One or more matches means the rule exists, the problem <em>is</em> the cascade, and only then are questions 2 through 4 worth asking: who is winning, by specificity or by position, and what is the cheapest way to change that. Options 1, 3 and 4 are all real steps of the tree, just not the first one.',
+            'Thứ tự quan trọng vì câu hỏi RẺ nhất cũng đồng thời loại được chủng loại LỚN nhất, và vì mọi công cụ khác trong danh sách đều MÙ với nó. DevTools cho bạn xem những quy tắc TỒN TẠI và đã thua; nó không có cách nào cho bạn xem một quy tắc chưa từng được phát sinh, nên một cuộc điều tra bắt đầu từ đó sẽ tiêu thời gian vào cascade cho một con bọ chẳng liên quan gì tới cascade. Một lệnh tìm trên file đã dựng trả lời trong một giây — nhớ rằng Tailwind thoát các ký tự như <code>:</code> và <code>/</code> trong selector CSS (nên hãy tìm bằng <code>grep -F \'md\\:bg-red-500\\/50\'</code> thay vì mẫu chưa thoát, kẻo 0 kết quả là âm tính giả). Không có kết quả thật nào nghĩa là trình sinh chưa bao giờ thấy cái tên đó, và các nguyên nhân là một danh sách ngắn: một lớp soạn lúc chạy, một mẫu <code>content</code> không với tới file, một bổ từ độ mờ trên màu <code>var()</code>, một <code>mt-4!</code> kiểu v4 trong một bản dựng v3, hoặc một lỗi gõ nhầm thuần tuý — tất cả đều được sửa ở NGUỒN chứ không ở cascade. Có từ một kết quả trở lên nghĩa là quy tắc tồn tại, vấn đề ĐÚNG LÀ cascade, và chỉ khi ấy câu hỏi 2 tới 4 mới đáng hỏi: ai đang thắng, thắng bằng độ đặc hiệu hay bằng vị trí, và cách rẻ nhất để đổi điều đó là gì. Phương án 1, 3 và 4 đều là những bậc THẬT của cái cây, chỉ là không phải bậc đầu tiên.',
           ),
         }),
 
@@ -1720,8 +1720,8 @@ export default {
               'DevTools chẳng nói được gì đáng tin ở đây, vì nó liệt kê quy tắc theo thứ tự độ đặc hiệu và không biểu diễn được một thế hoà phân định bằng thứ tự nguồn',
             ),
             B(
-              'DevTools names the winner, which is usually enough; the output file is what tells you <em>why</em> it won when both selectors are 0-1-0 — that is a position question, and position is only visible as a line number',
-              'DevTools gọi tên KẺ THẮNG, thường thế là đủ; file đầu ra mới nói cho bạn VÌ SAO nó thắng khi cả hai selector đều 0-1-0 — đó là câu hỏi về VỊ TRÍ, và vị trí chỉ nhìn thấy được dưới dạng số dòng',
+              'DevTools identifies the winning rule; the built CSS file shows <em>why</em> a 0-1-0 tie broke that way through exact line order',
+              'DevTools chỉ ra quy tắc thắng; còn file CSS đầu ra cho thấy <em>vì sao</em> thế hoà 0-1-0 phân định như vậy qua thứ tự số dòng',
             ),
             B(
               'DevTools shows the computed value only, so identifying the winning rule always requires diffing the built file against the previous build',
@@ -1739,26 +1739,26 @@ export default {
         mcq({
           prompt: B(
             'Three class-composition patterns an AI assistant commonly produces. Which diagnosis is right for all three?' +
-            code('A: className={`text-${tone}-500`}\n' +
-                 'B: className={"px-4 py-2 " + className}\n' +
-                 'C: className="!mt-4 mt-8"'),
+            code('1: className={`text-${tone}-500`}\n' +
+                 '2: className={"px-4 py-2 " + className}\n' +
+                 '3: className="!mt-4 mt-8"'),
             'Ba khuôn soạn lớp mà một trợ lý AI hay sinh ra. Chẩn đoán nào ĐÚNG cho cả ba?' +
-            code('A: className={`text-${tone}-500`}\n' +
-                 'B: className={"px-4 py-2 " + className}\n' +
-                 'C: className="!mt-4 mt-8"'),
+            code('1: className={`text-${tone}-500`}\n' +
+                 '2: className={"px-4 py-2 " + className}\n' +
+                 '3: className="!mt-4 mt-8"'),
           ),
           options: [
             B(
-              'A never generates a rule; B generates both and lets emit order pick the winner instead of the caller; C works but escalates a conflict that <code>cn()</code> would have resolved without <code>!important</code>',
-              'A không bao giờ sinh ra quy tắc; B sinh ra cả hai rồi để THỨ TỰ PHÁT SINH chọn kẻ thắng thay vì người gọi; C thì chạy nhưng leo thang một xung đột mà <code>cn()</code> đã giải quyết được không cần <code>!important</code>',
+              'Pattern 1 emits nothing; 2 lets emit order beat the caller; 3 works but escalates a conflict <code>cn()</code> could solve cleanly',
+              'Khuôn 1 không sinh quy tắc; 2 để thứ tự xuất đè người gọi; 3 chạy nhưng leo thang bằng <code>!important</code> thay vì <code>cn()</code>',
             ),
             B(
               'All three fail at build time with an unknown-class error, which is why the generator is safe against AI-written markup',
               'Cả ba đều hỏng lúc dựng với lỗi lớp không xác định, và đó là lý do trình sinh an toàn trước mã đánh dấu do AI viết',
             ),
             B(
-              'A works if <code>tone</code> is a literal union type; B is the recommended form; C is a build error because <code>!</code> may not be combined with a conflicting utility',
-              'A chạy nếu <code>tone</code> có kiểu union chữ; B là dạng được khuyến nghị; C là một lỗi lúc dựng vì <code>!</code> không được kết hợp với một tiện ích đụng độ',
+              'Pattern 1 works if <code>tone</code> is a literal union; 2 is recommended; 3 fails at build time because <code>!</code> cannot combine with a conflicting utility',
+              'Khuôn 1 chạy nếu <code>tone</code> là kiểu union chữ; khuôn 2 được khuyến nghị; khuôn 3 lỗi dựng vì <code>!</code> không đi cùng tiện ích đụng độ',
             ),
             B(
               'All three are equivalent once <code>tailwind-merge</code> is applied, so wrapping any of them in <code>cn()</code> is a complete fix',
@@ -1767,8 +1767,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Three different failures wearing the same shape, which is why one lint rule does not cover them. <b>A</b> is the generator failure: the string <code>text-red-500</code> never appears in any file, so no rule exists and the element renders unstyled — measured in question 2, and no type annotation changes it, because the type system runs in a different process from the scanner. The fix is a lookup table of complete class names, or a safelist. <b>B</b> is the contract failure of question 21: both classes reach the browser, and which one wins depends on Tailwind\'s emit order for that particular pair, so the same code honours the caller\'s override sometimes and silently ignores it other times. The fix is <code>cn(base, className)</code>. <b>C</b> is not broken — <code>!mt-4</code> does emit <code>margin-top: 1rem !important</code> and does beat <code>mt-8</code> — but it has spent the escalation ladder\'s last rung on a conflict that <code>twMerge</code> resolves for free, and it leaves the next person no move except another <code>!important</code>. Worth knowing precisely: <code>twMerge("mt-8 !mt-4")</code> keeps <em>both</em>, because the important modifier is a separate group, so wrapping C in <code>cn()</code> does not clean it up — which is what makes option 4 wrong.',
-            'Ba cú hỏng KHÁC NHAU khoác cùng một hình dạng, và đó là lý do một luật lint không phủ nổi cả ba. <b>A</b> là cú hỏng ở TRÌNH SINH: chuỗi <code>text-red-500</code> không bao giờ xuất hiện trong file nào, nên không quy tắc nào tồn tại và phần tử hiện ra không có kiểu dáng — đo ở câu 2, và không chú thích kiểu nào đổi được điều đó, vì hệ thống kiểu chạy trong một tiến trình khác với bộ quét. Cú vá là một bảng tra cứu chứa các tên lớp TRỌN VẸN, hoặc một safelist. <b>B</b> là cú hỏng ở HỢP ĐỒNG của câu 21: cả hai lớp cùng tới trình duyệt, và cái nào thắng phụ thuộc thứ tự phát sinh của Tailwind cho đúng cặp đó, nên cùng một đoạn mã lúc thì tôn trọng cú ghi đè của người gọi, lúc thì âm thầm bỏ qua. Cú vá là <code>cn(nền, className)</code>. <b>C</b> thì KHÔNG hỏng — <code>!mt-4</code> đúng là phát ra <code>margin-top: 1rem !important</code> và đúng là thắng <code>mt-8</code> — nhưng nó đã tiêu mất bậc cuối của cái thang leo thang cho một xung đột mà <code>twMerge</code> giải quyết miễn phí, và nó không để lại cho người sau nước đi nào ngoài một <code>!important</code> nữa. Đáng biết chính xác: <code>twMerge("mt-8 !mt-4")</code> giữ CẢ HAI, vì bổ từ quan trọng là một nhóm riêng, nên bọc C vào <code>cn()</code> KHÔNG dọn dẹp được nó — và đó là chỗ làm phương án 4 sai.',
+            'Three different failures wearing the same shape, which is why one lint rule does not cover them. <b>Pattern 1</b> is the generator failure: the string <code>text-red-500</code> never appears in any file, so no rule exists and the element renders unstyled — measured in question 2, and no type annotation changes it, because the type system runs in a different process from the scanner. The fix is a lookup table of complete class names, or a safelist. <b>Pattern 2</b> is the contract failure of question 21: both classes reach the browser, and which one wins depends on Tailwind\'s emit order for that particular pair, so the same code honours the caller\'s override sometimes and silently ignores it other times. The fix is <code>cn(base, className)</code>. <b>Pattern 3</b> is not broken — <code>!mt-4</code> does emit <code>margin-top: 1rem !important</code> and does beat <code>mt-8</code> — but it has spent the escalation ladder\'s last rung on a conflict that <code>twMerge</code> resolves for free, and it leaves the next person no move except another <code>!important</code>. Worth knowing precisely: <code>twMerge("mt-8 !mt-4")</code> keeps <em>both</em>, because the important modifier is a separate group, so wrapping pattern 3 in <code>cn()</code> does not clean it up — which is what makes option 4 wrong.',
+            'Ba cú hỏng KHÁC NHAU khoác cùng một hình dạng, và đó là lý do một luật lint không phủ nổi cả ba. <b>Khuôn 1</b> là cú hỏng ở TRÌNH SINH: chuỗi <code>text-red-500</code> không bao giờ xuất hiện trong file nào, nên không quy tắc nào tồn tại và phần tử hiện ra không có kiểu dáng — đo ở câu 2, và không chú thích kiểu nào đổi được điều đó, vì hệ thống kiểu chạy trong một tiến trình khác với bộ quét. Cú vá là một bảng tra cứu chứa các tên lớp TRỌN VẸN, hoặc một safelist. <b>Khuôn 2</b> là cú hỏng ở HỢP ĐỒNG của câu 21: cả hai lớp cùng tới trình duyệt, và cái nào thắng phụ thuộc thứ tự phát sinh của Tailwind cho đúng cặp đó, nên cùng một đoạn mã lúc thì tôn trọng cú ghi đè của người gọi, lúc thì âm thầm bỏ qua. Cú vá là <code>cn(nền, className)</code>. <b>Khuôn 3</b> thì KHÔNG hỏng — <code>!mt-4</code> đúng là phát ra <code>margin-top: 1rem !important</code> và đúng là thắng <code>mt-8</code> — nhưng nó đã tiêu mất bậc cuối của cái thang leo thang cho một xung đột mà <code>twMerge</code> giải quyết miễn phí, và nó không để lại cho người sau nước đi nào ngoài một <code>!important</code> nữa. Đáng biết chính xác: <code>twMerge("mt-8 !mt-4")</code> giữ CẢ HAI, vì bổ từ quan trọng là một nhóm riêng, nên bọc khuôn 3 vào <code>cn()</code> KHÔNG dọn dẹp được nó — và đó là chỗ làm phương án 4 sai.',
           ),
         }),
       ],

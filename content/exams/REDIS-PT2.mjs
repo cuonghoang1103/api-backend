@@ -130,7 +130,7 @@ export default {
             ) + 'Cách đọc nào là ĐÚNG?',
           ),
           options: [
-            B('Either threshold flips it, and on this build the entry threshold is 512 — check it, do not memorise it', 'Ngưỡng nào vượt cũng lật, và trên bản dựng này ngưỡng số trường là 512 — hãy kiểm, đừng học thuộc'),
+            B('Either threshold flips it, and here the entry threshold is 512 — check it, do not memorise it', 'Ngưỡng nào vượt cũng lật, và trên bản dựng này ngưỡng số trường là 512 — hãy kiểm, đừng học thuộc'),
             B('Only the field count matters; the 65-byte case converted because 65 fields had been added earlier', 'Chỉ số lượng trường mới quan trọng; ca 65 byte chuyển đổi là vì trước đó đã thêm 65 trường'),
             B('The entry threshold is always 128 and this instance was started with a non-default config file', 'Ngưỡng số trường luôn là 128 và instance này đã được khởi động bằng một file cấu hình khác mặc định'),
             B('Encoding depends only on total hash size in bytes; the field count is never consulted at all', 'Cách mã hoá chỉ phụ thuộc tổng kích thước hash tính bằng byte; số lượng trường không hề được xét tới'),
@@ -143,20 +143,17 @@ export default {
         }),
 
         mcq({
-          prompt: B(
-            'A background job updates <code>last_seen</code> while a request updates <code>bio</code> on the same user, at the same moment. The user is stored as a JSON string. What goes wrong, and why does a hash not have the problem?',
-            'Một việc chạy nền cập nhật <code>last_seen</code> trong lúc một request cập nhật <code>bio</code> trên cùng một người dùng, ở cùng khoảnh khắc. Người dùng được lưu dưới dạng một chuỗi JSON. Hỏng ở đâu, và vì sao hash không dính?',
-          ),
+          prompt: B('Run on a real Redis server. A login session is a hash with a 30-minute deadline, and ten minutes later the app records activity.<pre><code>&gt; HSET sess:1 user 42\n(integer) 1\n&gt; EXPIRE sess:1 1800\n(integer) 1\n… ten minutes later\n&gt; HSET sess:1 lastSeen 99\n(integer) 1\n&gt; TTL sess:1\n?</code></pre>What does the last line print, and what does that mean for a "30 minutes since last activity" session?', 'Chạy trên máy chủ Redis thật. Một phiên đăng nhập là một hash có hạn 30 phút, và mười phút sau ứng dụng ghi lại hoạt động.<pre><code>&gt; HSET sess:1 user 42\n(integer) 1\n&gt; EXPIRE sess:1 1800\n(integer) 1\n… mười phút sau\n&gt; HSET sess:1 lastSeen 99\n(integer) 1\n&gt; TTL sess:1\n?</code></pre>Dòng cuối in ra gì, và điều đó nghĩa là gì với một phiên "30 phút kể từ lần hoạt động cuối"?'),
           options: [
-            B('Nothing goes wrong: Redis serialises every write, so the two SET commands are applied one after the other', 'Không hỏng gì: Redis xếp mọi lệnh ghi theo thứ tự, nên hai lệnh SET được áp lần lượt cái này rồi cái kia'),
-            B('The JSON string is corrupted, because two writers interleave bytes inside the same value buffer', 'Chuỗi JSON bị hỏng, vì hai bên ghi đan xen từng byte vào trong cùng một vùng đệm giá trị'),
-            B('Both read the whole object, change their own field and write it back; the second write erases the first field', 'Cả hai đọc nguyên đối tượng, sửa trường của mình rồi ghi lại; lượt ghi sau xoá mất trường của lượt trước'),
-            B('Redis rejects the second write with a WRONGTYPE error, so the losing writer at least finds out it lost', 'Redis từ chối lượt ghi thứ hai bằng lỗi WRONGTYPE, nên ít nhất bên thua cũng biết là mình đã thua'),
+            B('<code>-1</code> — any write clears the deadline, exactly as a plain <code>SET</code> does, so the session is now immortal', '<code>-1</code> — lệnh ghi nào cũng xoá hạn, y như <code>SET</code> trơn, nên phiên giờ thành bất tử'),
+            B('<code>1800</code> — writing a field refreshes the key, so the window already slides without extra code', '<code>1800</code> — ghi một trường là làm mới cả khoá, nên cửa sổ đã tự trượt mà không cần thêm mã'),
+            B('About <code>1200</code> — the deadline is untouched, so a sliding window needs its own <code>EXPIRE</code>', 'Khoảng <code>1200</code> — hạn vẫn y nguyên, nên muốn cửa sổ trượt phải gọi thêm <code>EXPIRE</code>'),
+            B('<code>-2</code> — adding a field to an expiring hash recreates it, and the old key is already gone', '<code>-2</code> — thêm trường vào một hash đang đếm hạn là tạo lại nó, còn khoá cũ thì đã mất'),
           ],
           correct: 2,
           explanation: EX(
-            'Both <code>SET</code> commands succeed and both are atomic — the lost update happens in the gap between each side\'s <code>GET</code> and its <code>SET</code>, which Redis knows nothing about. Whoever writes second is holding a copy that never contained the other field\'s new value, and it overwrites it silently with no error and no log line. <code>HSET user:1042 bio …</code> touches one field, so two writers on two fields cannot collide at all — that atomic-per-field property is the reason to reach for a hash, and it is not something a JSON string can be given without a <code>WATCH</code> retry loop or a Lua script. It also sends twenty bytes instead of moving the whole object across the network twice.',
-            'Cả hai lệnh <code>SET</code> đều thành công và đều nguyên tử — chỗ mất cập nhật nằm ở khoảng trống giữa lệnh <code>GET</code> và lệnh <code>SET</code> của mỗi bên, khoảng mà Redis không hề hay biết. Bên ghi sau đang cầm một bản sao chưa từng chứa giá trị mới của trường bên kia, và nó ghi đè lên một cách âm thầm, không lỗi, không một dòng log. <code>HSET user:1042 bio …</code> chỉ đụng vào MỘT trường, nên hai bên ghi vào hai trường không thể va nhau — tính nguyên tử theo từng trường ấy chính là lý do chọn hash, và đó là thứ không thể ban cho một chuỗi JSON nếu không kèm vòng lặp thử lại bằng <code>WATCH</code> hoặc một script Lua. Nó còn gửi hai mươi byte thay vì kéo cả đối tượng qua mạng hai lượt.',
+            'A TTL belongs to the KEY. <code>SET</code> replaces the whole key, so it drops the deadline; <code>HSET</code> alters one field inside an existing key, so the deadline keeps counting. That is safe by default (you cannot create an immortal session by accident) and it also means nothing slides on its own: a user who is active at minute 29 is still logged out at minute 30. For a sliding window, send <code>HSET</code> and <code>EXPIRE sess:1 1800</code> together in one <code>MULTI</code> or pipeline. The same rule covers <code>LPUSH</code>, <code>SADD</code>, <code>ZADD</code>, <code>INCR</code> and <code>APPEND</code>.',
+            'TTL thuộc về KHOÁ. <code>SET</code> thay cả khoá nên làm rơi cái hạn; <code>HSET</code> chỉ sửa một trường bên trong khoá đang có, nên hạn vẫn đếm tiếp. Mặc định ấy an toàn (bạn không lỡ tay tạo ra phiên bất tử), và nó cũng nghĩa là chẳng có gì tự trượt: người dùng còn hoạt động ở phút 29 vẫn bị đăng xuất ở phút 30. Muốn cửa sổ trượt thì gửi <code>HSET</code> và <code>EXPIRE sess:1 1800</code> cùng nhau trong một <code>MULTI</code> hoặc một pipeline. Luật này đúng cho cả <code>LPUSH</code>, <code>SADD</code>, <code>ZADD</code>, <code>INCR</code> và <code>APPEND</code>.',
           ),
         }),
 
@@ -169,7 +166,7 @@ export default {
             B('Nothing breaks: Redis caps a hash at 512 fields and rejects further HINCRBY calls with an error', 'Không vỡ gì: Redis chặn hash ở 512 trường và từ chối các lệnh HINCRBY tiếp theo bằng một lỗi'),
             B('It breaks at the next deploy, because a hash that grew past its encoding threshold cannot be loaded from RDB', 'Nó vỡ vào lần deploy kế tiếp, vì hash đã vượt ngưỡng mã hoá thì không nạp lại được từ file RDB'),
             B('The dashboard breaks first: HGETALL starts returning fields in a non-deterministic order once encoding flips', 'Bảng điều khiển vỡ trước: HGETALL bắt đầu trả các trường theo thứ tự bất định khi cách mã hoá đổi'),
-            B('The hash now grows with traffic, so within hours the "safe" HGETALL is an O(N) command blocking the server', 'Cái hash giờ lớn theo lưu lượng, nên chỉ vài giờ là lệnh HGETALL "an toàn" thành một lệnh O(N) chặn máy chủ'),
+            B('The hash now grows with traffic, so within hours the "safe" HGETALL is an O(N) command blocking the server', 'Cái hash giờ lớn theo lưu lượng, nên lệnh HGETALL "an toàn" thành lệnh O(N) chặn máy chủ'),
           ],
           correct: 3,
           explanation: EX(
@@ -194,7 +191,7 @@ export default {
             ) + 'Vì sao chuyện này không sửa được bằng một phép kiểm trước khi tăng, cũng không sửa được bằng MULTI?',
           ),
           options: [
-            B('Reading then writing is a race between two tabs, and MULTI cannot branch on a value it has not run yet', 'Đọc rồi ghi là một cuộc đua giữa hai tab, còn MULTI không thể rẽ nhánh theo một giá trị nó chưa chạy'),
+            B('Read-then-write races between two tabs, and MULTI cannot branch on a value it has not run yet', 'Đọc rồi ghi là đua giữa hai tab, còn MULTI không rẽ nhánh được theo giá trị chưa chạy'),
             B('HINCRBY is not atomic on a negative argument, so the two commands must be combined into one HSET', 'HINCRBY không nguyên tử khi tham số âm, nên hai lệnh phải được gộp lại thành một lệnh HSET'),
             B('MULTI would work, but only if both commands touch the same field; here they touch the same key', 'MULTI vẫn được, nhưng chỉ khi hai lệnh đụng cùng một trường; ở đây chúng đụng cùng một khoá'),
             B('It can be fixed with <code>HSETNX</code>, which refuses any write that would make a field negative', 'Sửa được bằng <code>HSETNX</code>, lệnh này từ chối mọi phép ghi làm một trường trở thành số âm'),
@@ -214,7 +211,7 @@ export default {
           options: [
             B('Nothing measurable: a listpack lookup is also O(1), and every per-key command works unchanged on a field', 'Không mất gì đáng kể: tra cứu trong listpack cũng là O(1), và mọi lệnh theo khoá vẫn chạy y hệt trên một trường'),
             B('Durability: hashes are excluded from RDB snapshots, so bucketed objects are lost on every restart', 'Độ bền: hash không nằm trong ảnh chụp RDB, nên các đối tượng gom xô mất sạch sau mỗi lần khởi động lại'),
-            B('Lookups become a linear scan of the bucket, and you lose per-object SCAN, MEMORY USAGE and (before 7.4) TTL', 'Tra cứu thành quét tuyến tính trong xô, và bạn mất SCAN, MEMORY USAGE theo từng đối tượng, và (trước 7.4) mất cả TTL'),
+            B('Lookups scan the bucket linearly, and you lose per-object SCAN, MEMORY USAGE and (before 7.4) TTL', 'Tra cứu thành quét tuyến tính trong xô, và mất SCAN, MEMORY USAGE, TTL (trước 7.4) theo từng đối tượng'),
             B('Atomicity: two writers updating two different fields of the same bucket can lose one of the two writes', 'Tính nguyên tử: hai bên ghi vào hai trường khác nhau của cùng một xô có thể làm mất một trong hai lượt ghi'),
           ],
           correct: 2,
@@ -262,38 +259,32 @@ export default {
 
         // ── Chương 6 — Bộ đệm ───────────────────────────────────────────
         mcq({
-          prompt: B(
-            'Cache-aside is described as "degrades safely when Redis is down". Under what condition is that actually true?',
-            'Cache-aside được mô tả là "suy giảm an toàn khi Redis chết". Điều đó thật sự đúng với điều kiện nào?',
-          ),
+          prompt: B('Product data is cached under versioned keys: read <code>product:4201:v</code>, then <code>GET product:4201:v8</code>. Every edit runs <code>INCR product:4201:v</code> and deletes nothing. The data is always right, yet memory climbs week after week. What was forgotten?', 'Dữ liệu sản phẩm được đệm bằng khoá có phiên bản: đọc <code>product:4201:v</code>, rồi <code>GET product:4201:v8</code>. Mỗi lần sửa chạy <code>INCR product:4201:v</code> và không xoá gì. Dữ liệu luôn đúng, vậy mà bộ nhớ leo lên từng tuần. Đã quên điều gì?'),
           options: [
-            B('Always: mainstream Redis clients return null rather than throwing when the server is unreachable', 'Luôn đúng: các thư viện client Redis phổ biến trả về null chứ không ném lỗi khi không với tới máy chủ'),
-            B('Only if you catch the error and treat it as a miss — otherwise a Redis blip becomes a 500', 'Chỉ khi bạn bắt lỗi và coi nó như một lần trượt bộ đệm — nếu không thì một cú chớp của Redis thành lỗi 500'),
-            B('Only while the TTL has not elapsed, because an expired key and an unreachable server behave alike', 'Chỉ khi TTL chưa trôi qua, vì một khoá hết hạn và một máy chủ không với tới được thì hành xử như nhau'),
-            B('Only with a replica configured, so that the client library fails over to it without the caller noticing', 'Chỉ khi đã cấu hình một replica, để thư viện client tự chuyển sang nó mà bên gọi không hay biết'),
+            B('The version counter has no TTL, and a counter that lives forever is what fills the instance', 'Bộ đếm phiên bản không có TTL, và một bộ đếm sống mãi chính là thứ làm đầy máy chủ'),
+            B('The data keys were stored with no TTL, so each bump orphans one copy that nothing ever removes', 'Các khoá dữ liệu được ghi không kèm TTL, nên mỗi lần tăng lại bỏ rơi một bản không ai dọn'),
+            B('<code>INCR</code> copies the previous value into the new key, so each edit doubles the stored data', '<code>INCR</code> chép giá trị trước sang khoá mới, nên mỗi lần sửa là dữ liệu lưu trữ tăng gấp đôi'),
+            B('Readers must send <code>PERSIST</code> on the new version, otherwise Redis keeps both of them in RAM', 'Bên đọc phải gửi <code>PERSIST</code> cho phiên bản mới, nếu không Redis giữ cả hai trong RAM'),
           ],
           correct: 1,
           explanation: EX(
-            'The safe degradation is a property of your error handling, not of the pattern. A <code>GET</code> that throws and is not caught propagates out of the handler, and you have turned a performance optimisation into a hard dependency — the exact outage shape where "the cache went down and took the site with it". Two details go with it: the cache <em>write</em> should not be awaited and its failure should be swallowed, because the value is already computed and being returned, so a failed write costs one future miss and nothing else; and on a cache a short client timeout that falls through to the database beats a five-second wait. Decide that timeout deliberately rather than inheriting the default.',
-            'Việc suy giảm an toàn là tính chất của phần XỬ LÝ LỖI của bạn, chứ không phải của khuôn mẫu. Một lệnh <code>GET</code> ném lỗi mà không được bắt sẽ lan ra khỏi hàm xử lý, và bạn vừa biến một phép tối ưu hiệu năng thành một phụ thuộc cứng — đúng cái hình dạng sự cố "bộ đệm chết và kéo cả web đi theo". Kèm theo là hai chi tiết: lệnh GHI vào bộ đệm không nên await và lỗi của nó nên được nuốt đi, vì giá trị đã tính xong và đang trên đường trả về, nên một lượt ghi hỏng chỉ tốn thêm một lần trượt trong tương lai chứ không gì khác; và với một bộ đệm thì một hạn chờ ngắn phía client rồi rơi thẳng xuống cơ sở dữ liệu tốt hơn là chờ năm giây. Hãy quyết cái hạn chờ ấy có chủ đích, đừng thừa hưởng giá trị mặc định.',
+            'Versioning makes the old key unreachable, not absent: <code>product:4201:v7</code> is still in memory holding its value. The pattern trades memory for correctness, and the TTL on the data keys is what pays the memory back, so <code>SET … EX 3600</code> is part of the pattern rather than an extra. The counter itself is a few dozen bytes per product and should NOT expire: if it vanished it would restart at 1 and could point readers at an old generation that is still cached.',
+            'Đánh phiên bản làm khoá cũ không ai với tới nữa, chứ không làm nó biến mất: <code>product:4201:v7</code> vẫn nằm trong bộ nhớ cùng giá trị của nó. Khuôn mẫu này đổi bộ nhớ lấy tính đúng, và TTL trên khoá dữ liệu là thứ trả lại bộ nhớ ấy, nên <code>SET … EX 3600</code> là một phần của khuôn mẫu chứ không phải món thêm. Bản thân bộ đếm chỉ vài chục byte mỗi sản phẩm và KHÔNG nên hết hạn: nếu nó mất, nó đếm lại từ 1 và có thể trỏ bên đọc về một thế hệ cũ vẫn còn trong bộ đệm.',
           ),
         }),
 
         mcq({
-          prompt: B(
-            'On a write, why should you DELETE the cache key rather than write the new value into it?',
-            'Khi có lượt ghi, vì sao nên XOÁ khoá bộ đệm thay vì ghi giá trị mới vào đó?',
-          ),
+          prompt: B('A homepage uses "serve stale, refresh behind": the value is stored as <code>{v, staleAt}</code> with <code>staleAt</code> = now + 300 s, and the key is written with <code>EX 300</code>. Readers still wait on a slow recompute every five minutes. What is wrong?', 'Trang chủ dùng kiểu "phục vụ đồ ôi, làm mới phía sau": giá trị lưu dạng <code>{v, staleAt}</code> với <code>staleAt</code> = bây giờ + 300 giây, còn khoá được ghi kèm <code>EX 300</code>. Người đọc vẫn phải chờ một lượt tính lại chậm, cứ năm phút một lần. Sai ở đâu?'),
           options: [
-            B('Because a SET on an existing cache key is rejected unless you also re-specify the original TTL', 'Vì lệnh SET lên một khoá bộ đệm đang có sẽ bị từ chối nếu bạn không ghi lại đúng TTL ban đầu'),
-            B('Because deleting frees memory immediately while writing a value leaves the old allocation behind', 'Vì xoá thì trả lại bộ nhớ ngay, còn ghi một giá trị mới thì để lại vùng cấp phát cũ nằm đó'),
-            B('Because writing a value races: two writers can interleave so the OLDER value lands last', 'Vì ghi giá trị là một cuộc đua: hai bên ghi có thể đan xen khiến giá trị CŨ HƠN lại đáp xuống sau cùng'),
-            B('Because a cached value written by the application is not counted in <code>keyspace_hits</code> afterwards', 'Vì giá trị do ứng dụng ghi vào sẽ không được tính vào <code>keyspace_hits</code> sau đó nữa'),
+            B('Redis rounds <code>EX</code> to whole minutes, so the key disappears well before <code>staleAt</code> is reached', 'Redis làm tròn <code>EX</code> về phút nguyên, nên khoá biến mất từ lâu trước khi tới <code>staleAt</code>'),
+            B('<code>staleAt</code> has to live in its own key, because a reader cannot see a field inside the value', '<code>staleAt</code> phải nằm ở một khoá riêng, vì bên đọc không nhìn được một trường bên trong giá trị'),
+            B('The pattern needs <code>allkeys-lfu</code>, which keeps a hot key in memory after its deadline passes', 'Khuôn mẫu này cần <code>allkeys-lfu</code>, chính sách giữ khoá nóng lại trong bộ nhớ sau khi quá hạn'),
+            B('Both deadlines are equal, so when the value turns stale the key is already gone, with nothing to serve', 'Hai cái hạn bằng nhau, nên lúc giá trị thành ôi thì khoá cũng đã mất, chẳng còn gì để phục vụ'),
           ],
-          correct: 2,
+          correct: 3,
           explanation: EX(
-            'A writes DB(1), B writes DB(2), B writes cache(2), A writes cache(1) — the database says 2 and the cache says 1 for a full TTL, with no error anywhere. Deleting is idempotent, so concurrent writers cannot order themselves wrongly: whoever reads next reloads the committed truth. Two habits go with it. Prefer <code>UNLINK</code> to <code>DEL</code>, so a large key is freed on a background thread instead of blocking the single thread. And write the database <em>first</em>, delete <em>second</em> — deleting first opens a wide window in which a concurrent reader misses, reads the pre-write row and caches it for a full TTL.',
-            'A ghi DB(1), B ghi DB(2), B ghi cache(2), A ghi cache(1) — cơ sở dữ liệu nói 2 còn bộ đệm nói 1, suốt trọn một TTL, và chẳng đâu có lỗi nào cả. Xoá thì lũy đẳng, nên hai bên ghi đồng thời không thể tự xếp sai thứ tự: ai đọc kế tiếp sẽ nạp lại đúng sự thật đã commit. Kèm theo là hai thói quen. Ưu tiên <code>UNLINK</code> hơn <code>DEL</code>, để một khoá lớn được giải phóng ở luồng nền thay vì chặn cái luồng duy nhất. Và ghi cơ sở dữ liệu TRƯỚC, xoá bộ đệm SAU — xoá trước sẽ mở toang một cửa sổ để một người đọc song song trượt bộ đệm, đọc trúng hàng dữ liệu trước khi ghi, rồi nhét nó vào bộ đệm trọn một TTL.',
+            'The pattern needs two different deadlines. The logical one (<code>staleAt</code>) says "refresh me"; the physical one (<code>EX</code>) says "too old to serve at all". The gap between them is the window in which a reader gets the old value at once while one worker recomputes, so set for example <code>staleAt</code> at 5 minutes and <code>EX 3600</code>. With both at 300 seconds the gap is zero and you are back to plain cache-aside, including the crowd of misses. The gap is also the safety margin when the loader is slow or broken.',
+            'Khuôn mẫu này cần hai cái hạn KHÁC nhau. Hạn logic (<code>staleAt</code>) nói "hãy làm mới tôi"; hạn vật lý (<code>EX</code>) nói "cũ quá, đừng phục vụ nữa". Khoảng cách giữa hai hạn là cửa sổ mà bên đọc nhận ngay giá trị cũ trong lúc một worker tính lại, nên hãy đặt ví dụ <code>staleAt</code> 5 phút và <code>EX 3600</code>. Để cả hai ở 300 giây thì khoảng cách bằng không, và bạn quay về cache-aside thường, kèm luôn đám đông cùng trượt. Khoảng cách ấy cũng là biên an toàn khi hàm nạp dữ liệu chậm hay hỏng.',
           ),
         }),
 
@@ -323,8 +314,8 @@ export default {
           options: [
             B('<code>DEL</code> on an already-expired key returns an error, which propagates out of the finally block', '<code>DEL</code> trên một khoá đã hết hạn trả về lỗi, và lỗi đó lan ra khỏi khối finally'),
             B('The <code>EX 10</code> is ignored because <code>NX</code> was given, so the lock never expires and deadlocks', '<code>EX 10</code> bị bỏ qua vì đã có <code>NX</code>, nên cái khoá không bao giờ hết hạn và gây kẹt cứng'),
-            B('The lock expires mid-work, a second worker acquires it, and the finally deletes the second worker\'s lock', 'Khoá hết hạn giữa chừng, một thợ thứ hai lấy được nó, rồi khối finally xoá mất cái khoá của thợ thứ hai'),
-            B('Nothing: <code>SET … NX EX</code> renews itself on every command sent by the connection that holds it', 'Không sao cả: <code>SET … NX EX</code> tự gia hạn theo mỗi lệnh mà kết nối đang giữ nó gửi lên'),
+            B('The lock expires mid-work, another worker takes it, and the finally deletes that new lock', 'Khoá hết hạn giữa chừng, thợ khác lấy được, rồi khối finally xoá mất khoá của thợ ấy'),
+            B('Nothing: <code>SET … NX EX</code> renews itself on every command sent by the connection that holds it', 'Không sao cả: <code>SET … NX EX</code> tự gia hạn theo mỗi lệnh mà kết nối đang giữ nó gửi lên máy chủ'),
           ],
           correct: 2,
           explanation: EX(
@@ -357,7 +348,7 @@ export default {
             '<code>INFO stats</code> hiện <code>keyspace_hits:8412903</code> và <code>keyspace_misses:391208</code> — tỷ lệ trúng 95,6%. Vậy mà bộ đệm sản phẩm vẫn chạy tệ. Hai hạn chế của cặp số đó là gì?',
           ),
           options: [
-            B('They are cumulative since startup and instance-wide, so sessions can hide a product cache at 20%', 'Chúng cộng dồn từ lúc khởi động và tính cho cả instance, nên phiên đăng nhập có thể che một bộ đệm sản phẩm chỉ 20%'),
+            B('They are instance-wide totals, so sessions can hide a weak product cache', 'Chúng là tổng cả instance, nên phiên đăng nhập che mất bộ đệm sản phẩm kém'),
             B('They count only string commands, and they are reset by every <code>BGSAVE</code>', 'Chúng chỉ đếm các lệnh trên chuỗi, và chúng bị đặt lại sau mỗi lần <code>BGSAVE</code>'),
             B('They exclude keys with a TTL, and they are sampled rather than counted exactly', 'Chúng loại trừ các khoá có TTL, và chúng được lấy mẫu chứ không đếm chính xác'),
             B('They are per-connection, and they are only updated while <code>MONITOR</code> is running', 'Chúng tính theo từng kết nối, và chỉ được cập nhật khi <code>MONITOR</code> đang chạy'),
@@ -376,7 +367,7 @@ export default {
           ),
           options: [
             B('<code>UNLINK</code> only removes the key from the keyspace after the background thread finishes freeing it', '<code>UNLINK</code> chỉ gỡ khoá khỏi không gian khoá sau khi luồng nền giải phóng xong bộ nhớ'),
-            B('The read after the invalidation missed, queried a lagging read replica, and cached the pre-write row', 'Lượt đọc sau khi vô hiệu hoá đã trượt, đi hỏi một replica đọc đang trễ, rồi đệm lại hàng dữ liệu trước khi ghi'),
+            B('The read after the invalidation missed, queried a lagging read replica, and cached the pre-write row', 'Lượt đọc sau đó trượt, hỏi một replica đọc đang trễ, rồi đệm lại hàng dữ liệu trước khi ghi'),
             B('Deleting a key does not clear the client-side RESP3 tracking cache, which keeps serving the old value', 'Xoá một khoá không dọn được bộ đệm phía client của RESP3, và nó cứ tiếp tục phục vụ giá trị cũ'),
             B('The TTL was refreshed by the delete, so the key was recreated with a full lifetime by the same command', 'TTL được làm mới bởi chính lệnh xoá, nên khoá bị tạo lại với một vòng đời đầy đủ bởi cùng lệnh đó'),
           ],
@@ -412,7 +403,7 @@ export default {
             ),
           ),
           options: [
-            B('An array containing <code>(nil)</code>, returned immediately — blocking commands do not block inside MULTI', 'Một mảng chứa <code>(nil)</code>, trả về ngay lập tức — lệnh chặn không hề chặn khi ở trong MULTI'),
+            B('An array containing <code>(nil)</code>, returned at once — nothing blocks inside MULTI', 'Một mảng chứa <code>(nil)</code>, trả về ngay — lệnh chặn không chặn trong MULTI'),
             B('An array containing <code>(nil)</code>, returned after the full five seconds the timeout asked for', 'Một mảng chứa <code>(nil)</code>, trả về sau trọn năm giây đúng như hạn chờ đã yêu cầu'),
             B('<code>(error) ERR BLPOP is not allowed in transactions</code>, returned immediately', '<code>(error) ERR BLPOP is not allowed in transactions</code>, trả về ngay lập tức'),
             B('<code>(nil)</code> — the whole transaction is aborted because one command could not complete', '<code>(nil)</code> — cả giao dịch bị huỷ vì có một lệnh không hoàn tất được'),
@@ -458,7 +449,7 @@ export default {
           options: [
             B('An array containing <code>"same"</code> — the value did not change, so nothing invalidated the watch', 'Một mảng chứa <code>"same"</code> — giá trị không đổi nên chẳng có gì làm mất hiệu lực phép canh'),
             B('An array containing <code>"same"</code> — a watch only reacts to writes from OTHER connections', 'Một mảng chứa <code>"same"</code> — phép canh chỉ phản ứng với lượt ghi từ các kết nối KHÁC'),
-            B('<code>(nil)</code> — Redis tracks that the key was modified, not whether its value differs', '<code>(nil)</code> — Redis theo dõi việc khoá BỊ SỬA, chứ không theo dõi giá trị có khác đi hay không'),
+            B('<code>(nil)</code> — Redis tracks that the key was modified, not whether its value differs', '<code>(nil)</code> — Redis theo dõi việc khoá BỊ SỬA, chứ không xét giá trị có khác đi không'),
             B('<code>(error) EXECABORT …</code> — a write to a watched key is a queue-time error', '<code>(error) EXECABORT …</code> — ghi vào một khoá đang được canh là một lỗi ở thời điểm xếp hàng'),
           ],
           correct: 2,
@@ -484,15 +475,15 @@ export default {
             ) + 'Phát biểu ĐÚNG về chuyện hết hạn và WATCH là gì?',
           ),
           options: [
-            B('A key expiring AFTER you watch it still aborts; only a key already expired BEFORE the WATCH is ignored', 'Khoá hết hạn SAU khi bạn canh nó thì vẫn huỷ giao dịch; chỉ khoá đã hết hạn TRƯỚC lúc WATCH mới được bỏ qua'),
+            B('A key expiring AFTER the watch still aborts; one already expired BEFORE the WATCH is ignored', 'Khoá hết hạn SAU khi canh vẫn huỷ giao dịch; khoá đã hết hạn TRƯỚC lúc WATCH thì được bỏ qua'),
             B('Expiry never aborts a transaction; case A aborted because <code>SET r 1</code> also touches a watched key', 'Hết hạn không bao giờ huỷ giao dịch; ca A huỷ là vì <code>SET r 1</code> cũng đụng vào một khoá đang được canh'),
             B('Expiry always aborts; case B ran because <code>WATCH</code> on a missing key is silently ignored entirely', 'Hết hạn luôn huỷ giao dịch; ca B chạy được là vì <code>WATCH</code> lên một khoá không tồn tại bị bỏ qua hoàn toàn'),
             B('The difference is timing luck: with a longer wait case A would also have run', 'Khác nhau chỉ là may rủi thời điểm: chờ lâu hơn nữa thì ca A cũng sẽ chạy được'),
           ],
           correct: 0,
           explanation: EX(
-            'This is worth being precise about, because the shorthand "natural expiry does not abort a WATCH" is repeated widely and is wrong as stated. What Redis 6.0.9 changed is narrow: if the key was <em>already logically expired at the moment you called WATCH</em>, its later removal does not invalidate the watch — otherwise every transaction that watched a TTL\'d key would abort at random. A key that is alive when you watch it and expires afterwards is a modification like any other, and it aborts, reproducibly. The practical consequence: a <code>WATCH</code> retry loop over keys with short TTLs will see aborts that no other client caused, so bound the retries and back off with jitter rather than assuming a nil means someone interfered.',
-            'Chỗ này đáng nói cho chính xác, vì câu tóm tắt "hết hạn tự nhiên không huỷ WATCH" được nhắc lại khắp nơi và SAI như cách nó được phát biểu. Thứ mà Redis 6.0.9 sửa hẹp hơn nhiều: nếu cái khoá ĐÃ hết hạn về mặt logic ngay lúc bạn gọi WATCH thì việc nó bị gỡ sau đó không làm mất hiệu lực phép canh — nếu không thì mọi giao dịch canh một khoá có TTL đều sẽ huỷ một cách ngẫu nhiên. Còn một cái khoá đang sống lúc bạn canh rồi hết hạn sau đó thì là một lượt sửa như mọi lượt sửa khác, và nó huỷ giao dịch, lặp lại được. Hệ quả thực dụng: một vòng lặp thử lại bằng <code>WATCH</code> trên các khoá có TTL ngắn sẽ gặp những lần huỷ mà không client nào gây ra cả, nên hãy chặn số lần thử lại và lùi có nhiễu, thay vì đinh ninh rằng một phản hồi nil nghĩa là có ai đó chen ngang.',
+            'This is worth being precise about, because the shorthand "natural expiry does not abort a WATCH" is repeated widely and is wrong for current versions (it was true before 6.0.9). The exception that remains is narrow: if the key was <em>already logically expired at the moment you called WATCH</em>, its later removal does not invalidate the watch — otherwise every transaction that watched a TTL\'d key would abort at random. A key that is alive when you watch it and expires afterwards is a modification like any other, and it aborts, reproducibly. The practical consequence: a <code>WATCH</code> retry loop over keys with short TTLs will see aborts that no other client caused, so bound the retries and back off with jitter rather than assuming a nil means someone interfered.',
+            'Chỗ này đáng nói cho chính xác, vì câu tóm tắt "hết hạn tự nhiên không huỷ WATCH" được nhắc lại khắp nơi và SAI với các bản hiện nay (nó chỉ đúng trước bản 6.0.9). Ngoại lệ còn lại hẹp hơn nhiều: nếu cái khoá ĐÃ hết hạn về mặt logic ngay lúc bạn gọi WATCH thì việc nó bị gỡ sau đó không làm mất hiệu lực phép canh — nếu không thì mọi giao dịch canh một khoá có TTL đều sẽ huỷ một cách ngẫu nhiên. Còn một cái khoá đang sống lúc bạn canh rồi hết hạn sau đó thì là một lượt sửa như mọi lượt sửa khác, và nó huỷ giao dịch, lặp lại được. Hệ quả thực dụng: một vòng lặp thử lại bằng <code>WATCH</code> trên các khoá có TTL ngắn sẽ gặp những lần huỷ mà không client nào gây ra cả, nên hãy chặn số lần thử lại và lùi có nhiễu, thay vì đinh ninh rằng một phản hồi nil nghĩa là có ai đó chen ngang.',
           ),
         }),
 
@@ -505,7 +496,7 @@ export default {
             B('None: an unused watch is discarded when the handler\'s promise settles and the request finishes', 'Không sao: một phép canh không dùng tới sẽ bị bỏ đi khi promise của hàm xử lý kết thúc và request xong'),
             B('The key is locked until the connection closes, so other clients writing to <code>balance</code> get an error', 'Khoá đó bị khoá lại cho tới khi kết nối đóng, nên client khác ghi vào <code>balance</code> sẽ nhận về lỗi'),
             B('Redis leaks memory proportional to the number of abandoned watches and eventually refuses new ones', 'Redis rò bộ nhớ tỷ lệ với số phép canh bị bỏ rơi và cuối cùng sẽ từ chối nhận thêm phép canh mới'),
-            B('The watch survives on that connection, so an unrelated transaction on it later aborts mysteriously', 'Phép canh sống sót trên kết nối đó, nên một giao dịch chẳng liên quan chạy sau trên nó sẽ huỷ một cách khó hiểu'),
+            B('The watch survives on that connection, so a later unrelated transaction aborts mysteriously', 'Phép canh còn trên kết nối đó, nên một giao dịch không liên quan chạy sau sẽ huỷ khó hiểu'),
           ],
           correct: 3,
           explanation: EX(
@@ -526,7 +517,7 @@ export default {
           options: [
             B('Concatenation is not supported inside a script, and ARGV values are always numbers, never strings', 'Phép nối chuỗi không được hỗ trợ trong script, và giá trị ARGV luôn là số chứ không bao giờ là chuỗi'),
             B('The script cannot be cached by SHA, and it will be re-parsed on every call at real CPU cost', 'Script này không thể lưu đệm theo SHA, và nó sẽ bị phân tích lại mỗi lần gọi, tốn CPU thật sự'),
-            B('Cluster routes the script from its declared KEYS, and building the body from input is injection', 'Cluster định tuyến script theo các KEYS đã khai, và dựng thân script từ đầu vào là một lỗ hổng tiêm mã'),
+            B('Cluster routes the script from its declared KEYS, and building the body from input is injection', 'Cluster định tuyến theo các KEYS đã khai, và dựng thân script từ đầu vào là lỗ hổng tiêm mã'),
             B('<code>redis.call</code> may not be used on a key that was not written earlier in the same script', 'Không được dùng <code>redis.call</code> lên một khoá chưa được ghi ở phần trước của cùng script đó'),
           ],
           correct: 2,
@@ -553,7 +544,7 @@ export default {
           ),
           options: [
             B('Lua uses base-36 numerals, so <code>&quot;10&quot;</code> parses as 36 and the comparison is numeric after all', 'Lua dùng hệ cơ số 36, nên <code>&quot;10&quot;</code> đọc ra thành 36 và phép so sánh rốt cuộc vẫn là so sánh số'),
-            B('Everything crossing the boundary is a string, and every returned number is truncated to an integer', 'Mọi thứ đi qua ranh giới đều là chuỗi, và mọi con số trả về đều bị cắt cụt thành số nguyên'),
+            B('Everything crossing over is a string, and returned numbers are truncated to integers', 'Mọi thứ đi qua ranh giới là chuỗi, và mọi số trả về bị cắt cụt thành số nguyên'),
             B('<code>EVAL</code> with <code>0</code> keys runs in a restricted mode where numeric types are unavailable', '<code>EVAL</code> với <code>0</code> khoá chạy ở một chế độ hạn chế, trong đó các kiểu số không dùng được'),
             B('<code>tostring</code> switches the script to RESP3, which is the only protocol carrying real doubles', '<code>tostring</code> chuyển script sang RESP3, giao thức duy nhất chở được số thực đúng nghĩa'),
           ],
@@ -588,7 +579,7 @@ export default {
             ) + 'Điều đó hàm ý gì cho production, và cái gì gỡ được vấn đề?',
           ),
           options: [
-            B('The cache is in memory, so a restart or failover empties it — Functions persist in the RDB instead', 'Vùng đệm nằm trong bộ nhớ nên khởi động lại hay chuyển vai là mất sạch — Functions thì nằm trong RDB nên còn'),
+            B('The cache is in memory, so a restart or failover empties it — Functions persist in the RDB instead', 'Vùng đệm nằm trong bộ nhớ nên khởi động lại là mất — Functions thì nằm trong RDB nên còn'),
             B('The SHA is derived from the dataset, so it changes whenever any key changes — pin it with <code>SCRIPT LOAD</code> per call', 'SHA được suy ra từ dữ liệu nên nó đổi mỗi khi có khoá nào đổi — hãy ghim nó bằng <code>SCRIPT LOAD</code> mỗi lượt gọi'),
             B('<code>EVALSHA</code> is deprecated in Redis 7 and the replacement is <code>EVAL_RO</code> with a body', '<code>EVALSHA</code> đã bị bỏ trong Redis 7 và thứ thay thế là <code>EVAL_RO</code> kèm theo phần thân script'),
             B('Only scripts under 40 bytes are cached; longer ones must be re-sent, which is what happened here', 'Chỉ script dưới 40 byte được đệm; script dài hơn phải gửi lại, và đó là điều đã xảy ra ở đây'),
@@ -607,7 +598,7 @@ export default {
           ),
           options: [
             B('Raising the TTL to 60 seconds removes the problem, because no realistic pause exceeds a minute', 'Nâng TTL lên 60 giây là hết vấn đề, vì không có cú dừng thực tế nào vượt quá một phút'),
-            B('A TTL-based lock is a lease; get correctness from fencing tokens, unique constraints or idempotency', 'Khoá dựa trên TTL chỉ là một hợp đồng thuê; hãy lấy tính đúng đắn từ thẻ rào, ràng buộc duy nhất hoặc tính lũy đẳng'),
+            B('A TTL-based lock is a lease; get correctness from fencing tokens, unique constraints or idempotency', 'Khoá có TTL chỉ là hợp đồng thuê; tính đúng đắn đến từ thẻ rào, ràng buộc duy nhất hoặc luỹ đẳng'),
             B('Redlock across five independent masters closes this hole, which is what the algorithm was designed for', 'Redlock trên năm máy chính độc lập bịt được lỗ hổng này, đó chính là thứ thuật toán ấy được thiết kế để làm'),
             B('The pause is harmless because Redis refuses any command from a connection that was idle for that long', 'Cú dừng đó vô hại vì Redis từ chối mọi lệnh đến từ một kết nối đã rảnh lâu như thế'),
           ],
@@ -626,7 +617,7 @@ export default {
           ),
           options: [
             B('Only ordering: messages can arrive out of order across workers, but every job still runs exactly once', 'Chỉ sai thứ tự: thông điệp có thể tới không đúng thứ tự giữa các worker, nhưng mỗi việc vẫn chạy đúng một lần'),
-            B('Every worker runs every job, a deploying worker misses jobs permanently, and there is no ack or backlog', 'Mọi worker chạy mọi việc, worker đang deploy mất luôn việc, và không có xác nhận cũng không có tồn đọng'),
+            B('Every worker runs every job, a deploying worker misses jobs for good, and there is no ack', 'Mọi worker chạy mọi việc, worker đang deploy mất luôn việc, và không có xác nhận cũng không có tồn đọng'),
             B('Only capacity: Pub/Sub buffers up to 32 MB per subscriber, so it works until that buffer overflows', 'Chỉ là sức chứa: Pub/Sub đệm tới 32 MB cho mỗi bên đăng ký, nên nó chạy được cho tới khi bộ đệm ấy tràn'),
             B('Only durability: jobs are lost on a restart of Redis, but survive a restart of any single worker', 'Chỉ là độ bền: việc bị mất khi Redis khởi động lại, nhưng vẫn sống sót khi một worker bất kỳ khởi động lại'),
           ],
@@ -692,7 +683,7 @@ export default {
           ),
           options: [
             B('<code>"100-1"</code>, an error, <code>"100-2"</code>, an error — an explicit ID must exceed the top item', '<code>"100-1"</code>, một lỗi, <code>"100-2"</code>, một lỗi — ID tường minh phải lớn hơn mục trên cùng'),
-            B('<code>"100-1"</code>, <code>"100-2"</code>, <code>"100-3"</code>, <code>"99-9"</code> — Redis re-sorts the log on read', '<code>"100-1"</code>, <code>"100-2"</code>, <code>"100-3"</code>, <code>"99-9"</code> — Redis sắp xếp lại nhật ký lúc đọc'),
+            B('<code>"100-1"</code>, <code>"100-2"</code>, <code>"100-3"</code>, <code>"99-9"</code> — Redis re-sorts the whole log on each read', '<code>"100-1"</code>, <code>"100-2"</code>, <code>"100-3"</code>, <code>"99-9"</code> — Redis sắp xếp lại cả nhật ký mỗi lần đọc'),
             B('<code>"100-1"</code>, <code>"100-1"</code>, <code>"100-1"</code>, <code>"99-9"</code> — duplicate IDs simply overwrite', '<code>"100-1"</code>, <code>"100-1"</code>, <code>"100-1"</code>, <code>"99-9"</code> — ID trùng thì đơn giản là ghi đè'),
             B('An error on all four, because an explicit ID is only legal with <code>NOMKSTREAM</code>', 'Cả bốn dòng đều lỗi, vì ID tường minh chỉ hợp lệ khi đi kèm <code>NOMKSTREAM</code>'),
           ],
@@ -750,7 +741,7 @@ export default {
             B('<code>XDEL</code> moved the entries into the consumer group\'s pending list, which is counted separately', '<code>XDEL</code> đã chuyển các mục vào danh sách chờ xử lý của nhóm consumer, và chỗ đó được tính riêng'),
             B('The measurement is sampled; add <code>SAMPLES 0</code> and the memory will show the expected drop', 'Phép đo được lấy mẫu; thêm <code>SAMPLES 0</code> là bộ nhớ sẽ hiện đúng mức giảm như kỳ vọng'),
             B('Memory is freed asynchronously by the lazy-free thread; it drops a few seconds after the command', 'Bộ nhớ được luồng lazy-free giải phóng bất đồng bộ; nó sẽ tụt xuống vài giây sau khi lệnh chạy'),
-            B('<code>XDEL</code> tombstones an entry inside a packed node; bound the stream with <code>MAXLEN</code> or <code>MINID</code> on every <code>XADD</code>', '<code>XDEL</code> chỉ đánh dấu mộ cho mục nằm trong một nút đã đóng gói; hãy chặn trần bằng <code>MAXLEN</code> hoặc <code>MINID</code> ngay trên mỗi <code>XADD</code>'),
+            B('<code>XDEL</code> tombstones an entry inside a packed node; bound the stream with <code>MAXLEN</code> or <code>MINID</code>', '<code>XDEL</code> chỉ đánh dấu mộ cho mục trong nút đóng gói; hãy chặn trần bằng <code>MAXLEN</code> hoặc <code>MINID</code>'),
           ],
           correct: 3,
           explanation: EX(
@@ -764,15 +755,15 @@ export default {
             'Measured on Redis 7.4.9, on a stream of 100,000 entries with <code>stream-node-max-entries</code> at its default of 100:' + code(
               'XTRIM s MAXLEN ~ 1000        -> removed 10000, XLEN now 90000\n' +
               'XTRIM s MAXLEN ~ 1000        -> removed 10000, XLEN now 80000\n' +
-              '… five calls later                            XLEN now 48000\n' +
-              'XTRIM s MAXLEN 1000          -> removed 47000, XLEN now  1000',
-            ) + 'Why did the approximate form leave 48,000 entries?',
+              '… three more calls                            XLEN now 50000\n' +
+              'XTRIM s MAXLEN 1000          -> removed 49000, XLEN now  1000',
+            ) + 'Why did the approximate form leave 50,000 entries?',
             'Đo thật trên Redis 7.4.9, trên một stream 100.000 mục với <code>stream-node-max-entries</code> ở mặc định 100:' + code(
               'XTRIM s MAXLEN ~ 1000        -> xoá 10000, XLEN còn 90000\n' +
               'XTRIM s MAXLEN ~ 1000        -> xoá 10000, XLEN còn 80000\n' +
-              '… năm lượt sau                            XLEN còn 48000\n' +
-              'XTRIM s MAXLEN 1000          -> xoá 47000, XLEN còn  1000',
-            ) + 'Vì sao dạng xấp xỉ lại để lại 48.000 mục?',
+              '… ba lượt nữa                             XLEN còn 50000\n' +
+              'XTRIM s MAXLEN 1000          -> xoá 49000, XLEN còn  1000',
+            ) + 'Vì sao dạng xấp xỉ lại để lại 50.000 mục?',
           ),
           options: [
             B('The tilde makes <code>MAXLEN</code> a lower bound, so Redis keeps at least ten times the number you asked for', 'Dấu ngã biến <code>MAXLEN</code> thành cận DƯỚI, nên Redis giữ lại ít nhất gấp mười lần con số bạn xin'),
@@ -824,7 +815,7 @@ export default {
           ),
           options: [
             B('Enable AOF with <code>appendfsync always</code>, which lets the stream spill to disk and removes the RAM limit', 'Bật AOF với <code>appendfsync always</code>, cách đó cho stream tràn xuống đĩa và gỡ bỏ giới hạn RAM'),
-            B('Seven days is roughly 260 GB of RAM — keep a short retention in Redis and archive older entries elsewhere', 'Bảy ngày là khoảng 260 GB RAM — hãy giữ thời hạn ngắn trong Redis và lưu trữ các mục cũ ở nơi khác'),
+            B('Seven days is about 260 GB of RAM — keep a short window in Redis and archive the rest', 'Bảy ngày là khoảng 260 GB RAM — hãy giữ cửa sổ ngắn trong Redis, phần cũ lưu nơi khác'),
             B('Set <code>maxmemory-policy allkeys-lru</code> so Redis evicts the oldest stream entries automatically', 'Đặt <code>maxmemory-policy allkeys-lru</code> để Redis tự đẩy các mục stream cũ nhất ra ngoài'),
             B('Use <code>XDEL</code> on a nightly cron, which keeps the working set small enough to fit in a few gigabytes', 'Dùng <code>XDEL</code> trong một cron chạy đêm, cách đó giữ tập làm việc đủ nhỏ để vừa vài gigabyte'),
           ],

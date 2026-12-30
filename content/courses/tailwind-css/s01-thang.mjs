@@ -1991,7 +1991,7 @@ max-w-prose         0</div>
             points: 1,
           },
           {
-            question: '`text-blue-500` on white is readable but `text-yellow-500` on white is not. Both are step 500. Why?|||`text-blue-500` trên trắng đọc được nhưng `text-yellow-500` trên trắng thì không. Cả hai đều là bậc 500. Vì sao?',
+            question: '`text-blue-500` on white measures 3.68:1 while `text-yellow-500` measures only 1.92:1. Both are step 500. Why?|||`text-blue-500` trên nền trắng đo được 3,68:1 còn `text-yellow-500` chỉ 1,92:1. Cả hai đều là bậc 500. Vì sao?',
             options: [
               'Relative luminance weights the green channel at 0.7152 versus blue at 0.0722, so yellow (high red+green) is far brighter than blue at the same step — never generalise a step number across hues|||Độ chói tương đối gán trọng số 0,7152 cho kênh lục đối lập 0,0722 cho lam, nên vàng (đỏ+lục cao) SÁNG hơn lam rất nhiều ở cùng bậc — đừng bao giờ tổng quát một con số bậc qua các sắc',
               'Yellow is not a real Tailwind color family|||Vàng không phải một họ màu Tailwind thật',

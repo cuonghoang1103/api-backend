@@ -64,7 +64,7 @@ const memLayout = () => `<svg viewBox="0 0 1110 305" width="1110" height="305" f
   <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
   <rect x="10" y="6" width="1090" height="126" rx="12" fill="#f1f9f4" stroke="#2f7d4f" stroke-width="2.5"/>
   <text x="28" y="36" font-size="21" font-weight="800" fill="#1f6b40">listpack — one flat, contiguous byte block</text>
-  <text x="1080" y="36" text-anchor="end" font-size="17" font-weight="700" fill="#1f6b40">h1 (3 fields): 96 bytes</text>
+  <text x="1080" y="36" text-anchor="end" font-size="17" font-weight="700" fill="#1f6b40">h1 (3 fields): 64 bytes</text>
   <g font-family="Menlo,monospace" text-anchor="middle">
     <rect x="28" y="52" width="58" height="44" fill="#d8efe0" stroke="#2f7d4f" stroke-width="2"/><text x="57" y="80" font-size="16" fill="#1f6b40">len</text>
     <rect x="86" y="52" width="104" height="44" fill="#fff" stroke="#2f7d4f" stroke-width="2"/><text x="138" y="80" font-size="18" font-weight="700" fill="#262626">a</text>
@@ -84,7 +84,7 @@ const memLayout = () => `<svg viewBox="0 0 1110 305" width="1110" height="305" f
 
   <rect x="10" y="148" width="1090" height="150" rx="12" fill="#fdf0ee" stroke="#c0392b" stroke-width="2.5"/>
   <text x="28" y="178" font-size="21" font-weight="800" fill="#a52a1d">hashtable — real dict with pointers &amp; allocations</text>
-  <text x="1080" y="178" text-anchor="end" font-size="17" font-weight="700" fill="#a52a1d">h3 (100 B value): 200 bytes</text>
+  <text x="1080" y="178" text-anchor="end" font-size="17" font-weight="700" fill="#a52a1d">h3 (100 B value): 272 bytes</text>
   <g text-anchor="middle">
     <rect x="28" y="196" width="150" height="60" rx="8" fill="#fff" stroke="#c0392b" stroke-width="2"/>
     <text x="103" y="222" font-size="17" font-weight="700" font-family="Menlo,monospace" fill="#a52a1d">buckets[]</text>
@@ -121,12 +121,12 @@ const oneWayCliff = () => `<svg viewBox="0 0 1110 218" width="1110" height="218"
   </defs>
   <rect x="16" y="18" width="320" height="124" rx="12" fill="#f1f9f4" stroke="#2f7d4f" stroke-width="3"/>
   <text x="176" y="56" text-anchor="middle" font-size="25" font-weight="800" fill="#1f6b40">listpack</text>
-  <text x="176" y="88" text-anchor="middle" font-size="17" fill="#404040">≤ 128 fields</text>
+  <text x="176" y="88" text-anchor="middle" font-size="17" fill="#404040">≤ 512 fields</text>
   <text x="176" y="116" text-anchor="middle" font-size="17" fill="#404040">every field &amp; value ≤ 64 B</text>
 
   <rect x="372" y="12" width="366" height="58" rx="9" fill="#fff7ef" stroke="#e08a1e" stroke-width="2"/>
   <text x="555" y="36" text-anchor="middle" font-size="17" font-weight="800" fill="#b85a2b">Either threshold exceeded:</text>
-  <text x="555" y="60" text-anchor="middle" font-size="16" font-weight="700" font-family="Menlo,monospace" fill="#c0392b">&gt; 128 entries  OR  &gt; 64 bytes</text>
+  <text x="555" y="60" text-anchor="middle" font-size="16" font-weight="700" font-family="Menlo,monospace" fill="#c0392b">&gt; 512 entries  OR  &gt; 64 bytes</text>
   <line x1="344" y1="90" x2="756" y2="90" stroke="#c0392b" stroke-width="4" marker-end="url(#ar3)"/>
   <text x="555" y="118" text-anchor="middle" font-size="17" font-weight="700" fill="#c0392b">converts immediately (one-way)</text>
 
@@ -200,7 +200,7 @@ const bucketMap = () => `<svg viewBox="0 0 1110 202" width="1110" height="202" f
     <rect x="1004" y="72" width="76" height="66" rx="6" fill="#fff" stroke="#9fd0b2" stroke-width="2"/>
     <text x="1042" y="100" font-size="17" font-weight="700" fill="#262626">99</text><text x="1042" y="124" font-size="16" fill="#666">val</text>
   </g>
-  <text x="874" y="172" text-anchor="middle" font-size="16" font-weight="700" fill="#1f6b40">BUCKET = 100 leaves safe headroom under 128</text>
+  <text x="874" y="172" text-anchor="middle" font-size="16" font-weight="700" fill="#1f6b40">BUCKET = 100 leaves safe headroom under 512</text>
 </svg>`;
 
 /* SVG 6: RSS vs used_memory — hình dung độ phân mảnh (ratio 1.53). */
@@ -219,14 +219,14 @@ const fragDiagram = () => `<svg viewBox="0 0 1110 100" width="1110" height="100"
 const latencyZones = () => `<svg viewBox="0 0 1110 174" width="1110" height="174" font-family="Arial">
   <defs><marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b85a2b"/></marker></defs>
   <rect x="14" y="16" width="340" height="114" rx="12" fill="#f1f9f4" stroke="#2f7d4f" stroke-width="3"/>
-  <text x="184" y="52" text-anchor="middle" font-size="21" font-weight="800" fill="#1f6b40">≤ 128 (Default)</text>
+  <text x="184" y="52" text-anchor="middle" font-size="21" font-weight="800" fill="#1f6b40">≤ 512 (Default)</text>
   <text x="184" y="82" text-anchor="middle" font-size="17" fill="#404040">Cache-friendly linear scan</text>
   <text x="184" y="110" text-anchor="middle" font-size="17" font-weight="700" fill="#1f6b40">Fast + compact RAM ✓</text>
 
   <line x1="356" y1="73" x2="380" y2="73" stroke="#b85a2b" stroke-width="3" marker-end="url(#ar7)"/>
 
   <rect x="385" y="16" width="340" height="114" rx="12" fill="#fff7ef" stroke="#e08a1e" stroke-width="3"/>
-  <text x="555" y="52" text-anchor="middle" font-size="21" font-weight="800" fill="#b85a2b">256 – 512</text>
+  <text x="555" y="52" text-anchor="middle" font-size="21" font-weight="800" fill="#b85a2b">up to ~1,000</text>
   <text x="555" y="82" text-anchor="middle" font-size="17" fill="#404040">Defensible with short values</text>
   <text x="555" y="110" text-anchor="middle" font-size="17" font-weight="700" fill="#b85a2b">Benchmark latency first</text>
 
@@ -279,27 +279,27 @@ export const slides = lamDeck({ chuong: 'Chapter 5 — Hashes', bai: '5.2' }, [
   {
     t: 'Two encodings, two thresholds (live run)',
     body: `${runRedis(`redis-cli HSET h1 a 1 b 2 c 3 >/dev/null
-python3 -c "for i in range(200): print(f'HSET h2 f{i} {i}')" | redis-cli --pipe >/dev/null
+python3 -c "for i in range(600): print(f'HSET h2 f{i} {i}')" | redis-cli --pipe >/dev/null
 redis-cli HSET h3 big "$(python3 -c 'print("x"*100)')" >/dev/null
 for k in h1 h2 h3; do
   printf "%-4s %-10s %s\\n" "$k" "$(redis-cli OBJECT ENCODING $k)" "$(redis-cli MEMORY USAGE $k)"
 done
 redis-cli CONFIG GET hash-max-listpack-entries
-redis-cli CONFIG GET hash-max-listpack-value`, `h1   listpack   96
-h2   hashtable  15408
-h3   hashtable  200
+redis-cli CONFIG GET hash-max-listpack-value`, `h1   listpack   64
+h2   hashtable  41880
+h3   hashtable  272
 1) "hash-max-listpack-entries"
-2) "128"
+2) "512"
 1) "hash-max-listpack-value"
 2) "64"`, { hlOut: [1, 2, 3, 5, 7] })}
-    ${box('Spot the surprise in h3', `${c('h1')} (3 small fields) stays <b>listpack</b> (96 B). ${c('h2')} (200 &gt; 128) flips to <b>hashtable</b> (15,408 B). ${c('h3')} has <b>1 field</b>, yet still flips because its 100-byte value &gt; <b>64</b>.`, 'lam')}`,
+    ${box('Spot the surprise in h3', `${c('h1')} (3 small fields) stays <b>listpack</b> (64 B). ${c('h2')} (600 &gt; 512) flips to <b>hashtable</b> (41,880 B). ${c('h3')} has <b>1 field</b>, yet still flips because its 100-byte value &gt; <b>64</b>.`, 'lam')}`,
   },
 
   {
     t: 'Inside RAM: listpack vs hashtable',
     body: `${memLayout()}
     ${two(
-      box('listpack — the small case', 'Flat contiguous bytes: field, value, field, value with length prefixes. Linear scan over ≤ 128 entries inside one CPU-cache-friendly block is very fast.', 'xanh'),
+      box('listpack — the small case', 'Flat contiguous bytes: field, value, field, value with length prefixes. Linear scan over ≤ 512 entries inside one CPU-cache-friendly block is very fast.', 'xanh'),
       box('hashtable — the general case', `A full dict: bucket array, ${c('dictEntry')} per field, ${c('robj')} per value, SDS header per string. Fast O(1) lookup, but <b>60–100 bytes</b> overhead per field.`, 'do2')
     )}`,
   },
@@ -308,7 +308,7 @@ h3   hashtable  200
     t: 'Either threshold flips it — and it is one-way',
     body: `${oneWayCliff()}
     ${bang(['Property', 'listpack', 'hashtable'], [
-      ['When used', '≤ 128 fields AND every field/value ≤ 64 B', 'More than 128 fields OR any name/value &gt; 64 B'],
+      ['When used', '≤ 512 fields AND every field/value ≤ 64 B', 'More than 512 fields OR any name/value &gt; 64 B'],
       ['Lookup cost', 'O(N) linear scan (fast in 1 cache block)', 'True O(1) hash probe'],
       ['Per-field overhead', 'A few bytes (length prefix only)', '<b>~60–100 bytes</b> before your data'],
       ['Can it convert back?', 'N/A (starts as listpack)', '<span class="do">No — one-way</span> (like sets &amp; sorted sets)'],
@@ -353,7 +353,7 @@ const fieldFor = (id) => String(id % BUCKET);
 
 await redis.hSet(keyFor(id), fieldFor(id), value);
 const v = await redis.hGet(keyFor(id), fieldFor(id));`, { sm: true, hl: [2, 3, 4] }),
-      box('Pick 100, never 128', `Stay safely under ${c('hash-max-listpack-entries')} (128). <b>100 leaves headroom</b>; choosing 128 exactly is one bad assumption away from a silent hashtable conversion and a massive memory jump.`, ''),
+      box('Pick 100, never 512', `Stay safely under ${c('hash-max-listpack-entries')} (512). <b>100 leaves headroom</b>; choosing 512 exactly is one bad assumption away from a silent hashtable conversion and a massive memory jump.`, ''),
       'r64'
     )}`,
   },
@@ -361,7 +361,7 @@ const v = await redis.hGet(keyFor(id), fieldFor(id));`, { sm: true, hl: [2, 3, 4
   {
     t: 'Five trade-offs of hash bucketing',
     body: `${bang(['Constraint', 'What happens', 'Rule to follow'], [
-      ['Bucket size ≤ 128', '1 field over 128 flips silently to hashtable (~5× RAM jump)', 'Pick <b>100</b>, never derive bucket size from dynamic data'],
+      ['Bucket size ≤ 512', 'Field 513 flips it silently to hashtable (5,152 B → 37,008 B, ~7×)', 'Pick <b>100</b>, never derive bucket size from dynamic data'],
       ['Values ≤ 64 bytes', 'One 200-char URL converts the <b>entire</b> bucket', 'Do not use bucketing when values can be long'],
       ['Lookup speed', 'O(bucket) linear scan instead of O(1) hash probe', 'Still microseconds for 100 entries — usually worth it'],
       ['Per-object TTL', 'Whole bucket expired together before Redis 7.4', `Use ${c('HEXPIRE')} in Redis 7.4+ (Lesson 5.4)`],
@@ -432,7 +432,7 @@ mem_fragmentation_ratio:1.53`, { hlOut: [3, 6] })}
       <p style="font-size:19px;margin:8px 0 0">Every ${c('HGET')} becomes an <b>O(10,000) linear scan</b> on a single-threaded server — stalling every client (Lesson 1.1).</p>`,
       `<p style="font-size:20px;margin:0"><b>Fix the shape of your keys instead:</b></p>
       <ul style="font-size:19px;margin:6px 0 0;gap:5px">
-        <li>Keep <b>128</b> (or 256–512 only with short values)</li>
+        <li>Keep the default <b>512</b></li>
         <li><b>Bucket</b> tiny objects (100 per hash)</li>
         <li>Use <b>shorter field names</b> &amp; <b>integers</b> (Redis shares <span style="white-space:nowrap">0–9999</span>, Lesson 3.1)</li>
       </ul>`,
@@ -478,7 +478,7 @@ mem_fragmentation_ratio:1.53`, { hlOut: [3, 6] })}
       `Why did bucketing 1,000,000 objects (100 per hash) drop memory from <b>89.31M</b> to <b>26.44M</b>?`,
       `Why is setting ${c('hash-max-listpack-entries 10000')} a dangerous way to save RAM?`,
     ])}
-    ${box('Answers', `1) <b>128 fields</b> (${c('hash-max-listpack-entries')}) or any field/value over <b>64 bytes</b> (${c('hash-max-listpack-value')}); one-way — deleting fields never converts it back. 2) You pay ~90 B top-level key overhead 10,000 times instead of 1,000,000 times. 3) Every ${c('HGET')} becomes an O(10,000) linear scan that blocks Redis's single thread.`, 'xanh')}`,
+    ${box('Answers', `1) <b>512 fields</b> (${c('hash-max-listpack-entries')}) or any field/value over <b>64 bytes</b> (${c('hash-max-listpack-value')}); one-way — deleting fields never converts it back. 2) You pay ~90 B top-level key overhead 10,000 times instead of 1,000,000 times. 3) Every ${c('HGET')} becomes an O(10,000) linear scan that blocks Redis's single thread.`, 'xanh')}`,
   },
 
   {
@@ -486,7 +486,7 @@ mem_fragmentation_ratio:1.53`, { hlOut: [3, 6] })}
     body: `${bang(['Term', 'Meaning'], [
       [c('listpack'), 'Compact small-hash encoding: one flat byte block (~data size + a few bytes/entry).'],
       [c('hashtable'), 'General dict encoding: true O(1) lookup, 60–100 B overhead/field; one-way conversion.'],
-      [c('hash-max-listpack-entries'), 'Field-count threshold (<b>128</b>) above which a hash flips from listpack to hashtable.'],
+      [c('hash-max-listpack-entries'), 'Field-count threshold (<b>512</b>) above which a hash flips from listpack to hashtable.'],
       [c('hash-max-listpack-value'), 'Byte-length threshold (<b>64 bytes</b>); one long field name or value flips the entire hash.'],
       ['<b>Bucketing</b>', 'Grouping many small objects into fewer hashes so top-level key overhead is paid once per bucket (Instagram trick).'],
       [c('MEMORY USAGE'), `Reports a key’s byte cost; samples 5 nested values by default — exact only with ${c('SAMPLES 0')}.`],
@@ -499,9 +499,9 @@ mem_fragmentation_ratio:1.53`, { hlOut: [3, 6] })}
     to: true,
     giua: true,
     body: `<ul>
-      <li>A hash is a <b>listpack</b> until &gt; <b>128</b> fields <i>or</i> any field/value &gt; <b>64 bytes</b> — then it becomes a <b>hashtable</b> (60–100 B/field) <b>forever</b></li>
+      <li>A hash is a <b>listpack</b> until &gt; <b>512</b> fields <i>or</i> any field/value &gt; <b>64 bytes</b> — then it becomes a <b>hashtable</b> (60–100 B/field) <b>forever</b></li>
       <li><b>Bucketing</b> 1,000,000 objects into 10,000 hashes cut RAM from <b>89.31M → 26.44M</b> (3.4× less) by cutting top-level keys 100×</li>
-      <li>Keep buckets under <b>128</b> (use <b>100</b>) and values under <b>64 B</b>, or they silently convert and jump ~5× in RAM</li>
+      <li>Keep buckets under <b>512</b> (use <b>100</b>) and values under <b>64 B</b>, or they silently convert and jump ~7× in RAM</li>
       <li><b>Measure first</b>: ${c('--memkeys')} ranks by bytes, ${c('MEMORY USAGE')} is sampled without ${c('SAMPLES 0')}, and cranking thresholds trades RAM for latency</li>
     </ul>
     ${box('Practice & next', `Practice shrinking an instance on Code Lab — <b>cuongthai.com/code-lab/redis</b> · Coming up in Chapter 5: per-field expiration with ${c('HEXPIRE')} (Lesson 5.4).`, 'lam')}`,

@@ -1,0 +1,342 @@
+{
+  "trackSlug": "nextjs",
+  "moduleSlug": "nextjs-17-4-open-graph",
+  "lesson": {
+    "course": "nextjs",
+    "slug": "nextjs-17-4-open-graph"
+  },
+  "exercises": [
+    {
+      "title": "Open Graph 1: Why does the card show the wrong page?",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 25,
+      "points": 30,
+      "concepts": [
+        "Open Graph",
+        "metadataBase",
+        "shallow merge"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "nextjs",
+        "seo"
+      ],
+      "problemHtml": "<p>In lesson 17.4 a deep page set only its own <code>title</code>, and the shared card showed the layout's title, linked to the home page and pointed its picture at localhost. Reproduce Next's rules in <code>openGraphFor(layout, page)</code> so you can predict the card before you share a link.</p><ol>\n<li>If the page has an <code>openGraph</code> block, it <b>replaces the whole block</b> of the layout. Fields are not merged. If it has none, it inherits the layout's block. Neither has one: return <code>null</code>.</li>\n<li>In the chosen block, a missing <code>title</code> or <code>description</code> is filled from the page's own <code>title</code> / <code>description</code> (still missing: <code>null</code>).</li>\n<li><code>url</code> starting with <code>/</code>: put <code>layout.metadataBase</code> in front. Without metadataBase it stays relative.</li>\n<li><code>image</code> starting with <code>/</code>: put <code>layout.metadataBase</code> in front. Without metadataBase the build uses <code>http://localhost:3000</code>.</li>\n<li>Absolute values (<code>http://</code>, <code>https://</code>) stay unchanged. Missing <code>url</code> or <code>image</code> is <code>null</code>.</li></ol><p>To keep the exercise short, <code>image</code> is one string (Next uses <code>images</code>) and <code>metadataBase</code> has no slash at the end. The page always has a title.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ở bài 17.4, một trang sâu chỉ khai <code>title</code> của mình, còn thẻ chia sẻ lại hiện title của layout, dẫn về trang chủ và trỏ ảnh vào localhost. Viết lại luật của Next trong <code>openGraphFor(layout, page)</code> để đoán được thẻ trước khi chia sẻ link.</p><ol>\n<li>Trang có khối <code>openGraph</code> thì khối đó <b>thay cả khối</b> của layout, không trộn từng trường. Trang không có thì thừa hưởng khối của layout. Cả hai đều không có: trả <code>null</code>.</li>\n<li>Trong khối được chọn, thiếu <code>title</code> hoặc <code>description</code> thì lấy <code>title</code> / <code>description</code> của chính trang (vẫn thiếu: <code>null</code>).</li>\n<li><code>url</code> bắt đầu bằng <code>/</code>: ghép <code>layout.metadataBase</code> vào trước. Không có metadataBase thì để nguyên dạng tương đối.</li>\n<li><code>image</code> bắt đầu bằng <code>/</code>: ghép <code>layout.metadataBase</code> vào trước. Không có metadataBase thì bản build dùng <code>http://localhost:3000</code>.</li>\n<li>Giá trị tuyệt đối (<code>http://</code>, <code>https://</code>) giữ nguyên. Thiếu <code>url</code> hoặc <code>image</code> thì là <code>null</code>.</li></ol><p>Cho gọn đề, <code>image</code> là một chuỗi (Next dùng <code>images</code>) và <code>metadataBase</code> không có dấu gạch chéo cuối. Trang luôn có title.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": "layout: { metadataBase?, openGraph? }. page: { title, description?, openGraph? }.",
+      "outputSpec": "{ title, description, url, image } or null.|||{ title, description, url, image } hoặc null.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "openGraphFor({\"openGraph\":{\"title\":\"CT Lab\",\"description\":\"The lab site\",\"image\":\"/og-site.png\",\"url\":\"https://ctlab.example\"}}, {\"title\":\"Lesson 17.4\"})",
+          "output": "{\"title\":\"CT Lab\",\"description\":\"The lab site\",\"url\":\"https://ctlab.example\",\"image\":\"http://localhost:3000/og-site.png\"}",
+          "explanation": "The page has no openGraph block, so the card shows the layout title, not “Lesson 17.4”.|||Trang không có khối openGraph nên thẻ hiện title của layout, không phải \"Lesson 17.4\"."
+        }
+      ],
+      "hintsJson": [
+        "Choose one block first: page.openGraph || layout.openGraph. Never spread the two together.|||Chọn một khối trước: page.openGraph || layout.openGraph. Đừng trải hai khối vào nhau.",
+        "url and image use the same base but behave differently when it is missing.|||url và image dùng chung một gốc nhưng khác nhau khi thiếu gốc."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "// layout: { metadataBase?, openGraph? }   page: { title, description?, openGraph? }\n// openGraph: { title?, description?, url?, image? }\nfunction openGraphFor(layout, page) {\n  // Write your solution here\n  return { ...layout.openGraph, ...page.openGraph, title: page.title };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function openGraphFor(layout, page) {\n  // Khối openGraph của trang THAY CẢ khối của layout, không trộn từng trường\n  const og = page.openGraph || layout.openGraph;\n  if (!og) return null;\n  const goc = layout.metadataBase;\n  const tuyetDoi = (x) => /^https?:\\/\\//.test(x);\n  let url = og.url || null;\n  if (url && goc && !tuyetDoi(url)) url = goc + url;\n  let image = og.image || null;\n  if (image && !tuyetDoi(image)) image = (goc || 'http://localhost:3000') + image;\n  return { title: og.title || page.title, description: og.description || page.description || null, url, image };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Next merges metadata one level deep: title, description and openGraph are separate keys, and a nested object is replaced as a whole. That gives the two classic bugs: a shared openGraph.url in the root layout sends every card to the home page, and a page that writes its own openGraph silently loses the shared picture. The fix is metadataBase in the root layout, no url in the shared block, and a full block on each page that people share.</p>",
+      "solutionExplanationHtmlVi": "<p>Next chỉ trộn metadata ở một tầng: title, description và openGraph là các khoá riêng, còn object lồng bên trong bị thay cả khối. Từ đó có hai lỗi kinh điển: openGraph.url chung ở layout gốc dẫn mọi thẻ về trang chủ, và trang tự khai openGraph thì âm thầm mất ảnh dùng chung. Cách sửa: khai metadataBase ở layout gốc, không đặt url trong khối chung, và viết đủ khối cho những trang hay được chia sẻ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "No block on the page: the layout block is inherited whole",
+              "vi": "Trang không có khối: thừa hưởng cả khối của layout"
+            },
+            "goi": "openGraphFor({\"openGraph\":{\"title\":\"CT Lab\",\"description\":\"The lab site\",\"image\":\"/og-site.png\",\"url\":\"https://ctlab.example\"}}, {\"title\":\"Lesson 17.4\"})",
+            "mongDoi": {
+              "title": "CT Lab",
+              "description": "The lab site",
+              "url": "https://ctlab.example",
+              "image": "http://localhost:3000/og-site.png"
+            }
+          },
+          {
+            "moTa": {
+              "en": "A block on the page replaces the layout block: no picture",
+              "vi": "Khối của trang thay khối của layout: mất ảnh"
+            },
+            "goi": "openGraphFor({\"metadataBase\":\"https://ctlab.example\",\"openGraph\":{\"title\":\"CT Lab\",\"description\":\"The lab site\",\"image\":\"/og-site.png\"}}, {\"title\":\"Room A1\",\"description\":\"12 seats\",\"openGraph\":{\"url\":\"/rooms/a1\"}})",
+            "mongDoi": {
+              "title": "Room A1",
+              "description": "12 seats",
+              "url": "https://ctlab.example/rooms/a1",
+              "image": null
+            }
+          },
+          {
+            "moTa": {
+              "en": "Nobody sets openGraph",
+              "vi": "Không ai khai openGraph"
+            },
+            "goi": "openGraphFor({\"metadataBase\":\"https://ctlab.example\"}, {\"title\":\"Room A1\"})",
+            "mongDoi": null
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "openGraphFor({}, {\"title\":\"Room A1\",\"openGraph\":{\"url\":\"/rooms/a1\",\"image\":\"/a1.png\"}})",
+            "mongDoi": {
+              "title": "Room A1",
+              "description": null,
+              "url": "/rooms/a1",
+              "image": "http://localhost:3000/a1.png"
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "openGraphFor({\"metadataBase\":\"https://ctlab.example\",\"openGraph\":{\"title\":\"CT Lab\",\"description\":\"The lab site\",\"image\":\"/og-site.png\"}}, {\"title\":\"Room A1\",\"openGraph\":{\"title\":\"See you in A1\",\"image\":\"https://cdn.example/a1.png\",\"url\":\"https://ctlab.example/rooms/a1\"}})",
+            "mongDoi": {
+              "title": "See you in A1",
+              "description": null,
+              "url": "https://ctlab.example/rooms/a1",
+              "image": "https://cdn.example/a1.png"
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "openGraphFor({\"metadataBase\":\"https://ctlab.example\",\"openGraph\":{\"image\":\"/og-site.png\"}}, {\"title\":\"Room A1\",\"description\":\"12 seats\"})",
+            "mongDoi": {
+              "title": "Room A1",
+              "description": "12 seats",
+              "url": null,
+              "image": "https://ctlab.example/og-site.png"
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Merging with { ...layout.openGraph, ...page.openGraph }: you predict a picture that the real page does not have.|||Trộn bằng { ...layout.openGraph, ...page.openGraph }: bạn đoán có ảnh trong khi trang thật không có."
+        },
+        {
+          "loi": "Thinking the page title always wins: it only fills a gap in the chosen block.|||Nghĩ title của trang luôn thắng: nó chỉ lấp chỗ trống trong khối được chọn."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "Open Graph",
+          "vi": "chuẩn thẻ xem trước khi chia sẻ link"
+        },
+        {
+          "en": "shallow merge",
+          "vi": "trộn một tầng"
+        }
+      ]
+    },
+    {
+      "title": "Open Graph 2: Audit a page like the scraper does",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "Open Graph",
+        "HTML scraping",
+        "canonical"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "nextjs",
+        "seo"
+      ],
+      "problemHtml": "<p>The build prints one warning for a wrong picture and nothing at all for a wrong link. So teams check the real HTML before the first share. Write <code>auditCard(html, pageUrl)</code>: read the tags out of the HTML and return the problem codes, in this order (<code>[]</code> = ready to share):</p><ol>\n<li><code>NO_TITLE</code>: <code>og:title</code> is missing or empty.</li>\n<li>One of: <code>NO_IMAGE</code> (missing or empty), <code>IMAGE_NOT_ABSOLUTE</code> (does not start with <code>http://</code> or <code>https://</code>), <code>IMAGE_ON_LOCALHOST</code> (the host is <code>localhost</code> or <code>127.0.0.1</code>).</li>\n<li>If <code>og:url</code> exists, one of: <code>URL_NOT_ABSOLUTE</code>, <code>URL_IS_ANOTHER_PAGE</code> (differs from <code>pageUrl</code>).</li>\n<li><code>CANONICAL_IS_ANOTHER_PAGE</code>: <code>&lt;link rel=\"canonical\"&gt;</code> exists and its <code>href</code> differs from <code>pageUrl</code>.</li></ol><p>One slash at the end makes no difference when you compare addresses. Attributes come in any order and always use double quotes; decode <code>&amp;amp;</code> to <code>&amp;</code>. If a property appears twice, the first one counts.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bản build chỉ in một cảnh báo khi ảnh sai và không in gì khi link sai. Vì vậy các nhóm kiểm HTML thật trước lần chia sẻ đầu tiên. Viết <code>auditCard(html, pageUrl)</code>: đọc các thẻ trong HTML rồi trả về mã lỗi theo đúng thứ tự này (<code>[]</code> = chia sẻ được):</p><ol>\n<li><code>NO_TITLE</code>: thiếu <code>og:title</code> hoặc để rỗng.</li>\n<li>Một trong: <code>NO_IMAGE</code> (thiếu hoặc rỗng), <code>IMAGE_NOT_ABSOLUTE</code> (không bắt đầu bằng <code>http://</code> hay <code>https://</code>), <code>IMAGE_ON_LOCALHOST</code> (máy chủ là <code>localhost</code> hoặc <code>127.0.0.1</code>).</li>\n<li>Nếu có <code>og:url</code>, một trong: <code>URL_NOT_ABSOLUTE</code>, <code>URL_IS_ANOTHER_PAGE</code> (khác <code>pageUrl</code>).</li>\n<li><code>CANONICAL_IS_ANOTHER_PAGE</code>: có <code>&lt;link rel=\"canonical\"&gt;</code> và <code>href</code> của nó khác <code>pageUrl</code>.</li></ol><p>Khi so hai địa chỉ, một dấu gạch chéo ở cuối không tính là khác. Thuộc tính đứng theo thứ tự bất kỳ và luôn dùng nháy kép; giải mã <code>&amp;amp;</code> thành <code>&amp;</code>. Một property xuất hiện hai lần thì lấy lần đầu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": "html: the text of the page. pageUrl: the absolute address you will share.|||html: nội dung trang dạng chữ. pageUrl: địa chỉ tuyệt đối sắp chia sẻ.",
+      "outputSpec": "An array of codes in the fixed order.|||Mảng mã theo thứ tự cố định.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "auditCard(\"<title>Room A1</title><link rel=\\\"canonical\\\" href=\\\"https://ctlab.example/rooms/a1\\\"/><meta property=\\\"og:title\\\" content=\\\"Room A1\\\"/><meta property=\\\"og:url\\\" content=\\\"https://ctlab.example/rooms/a1\\\"/><meta property=\\\"og:image\\\" content=\\\"https://ctlab.example/a1.png\\\"/>\", \"https://ctlab.example/rooms/a1\")",
+          "output": "[]",
+          "explanation": "Every tag is present and points to this page.|||Đủ thẻ và thẻ nào cũng trỏ đúng trang này."
+        }
+      ],
+      "hintsJson": [
+        "Work in two steps: first cut out each <meta ...> tag, then read property and content from that one tag.|||Làm hai bước: cắt ra từng thẻ <meta ...> trước, rồi đọc property và content trong đúng thẻ đó.",
+        "Write one helper that compares two addresses after removing a final slash, and use it for og:url and for the canonical.|||Viết một hàm phụ so hai địa chỉ sau khi bỏ dấu / cuối, dùng cho cả og:url lẫn canonical."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function auditCard(html, pageUrl) {\n  // Write your solution here\n  const problems = [];\n  if (!html.includes('og:title')) problems.push('NO_TITLE');\n  if (!html.includes('og:image')) problems.push('NO_IMAGE');\n  return problems;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function auditCard(html, pageUrl) {\n  const giaiMa = (s) => s.replaceAll('&quot;', '\"').replaceAll('&amp;', '&');\n  const thuocTinh = (the, ten) => { const m = the.match(new RegExp('\\\\s' + ten + '=\"([^\"]*)\"')); return m ? giaiMa(m[1]) : null; };\n  const meta = {};\n  for (const the of html.match(/<meta\\s[^>]*>/g) || []) {\n    const ten = thuocTinh(the, 'property');\n    if (ten && !(ten in meta)) meta[ten] = thuocTinh(the, 'content') || '';\n  }\n  const lienKet = (html.match(/<link\\s[^>]*>/g) || []).find((the) => thuocTinh(the, 'rel') === 'canonical');\n  const canonical = lienKet ? thuocTinh(lienKet, 'href') : null;\n  const tuyetDoi = (x) => /^https?:\\/\\//.test(x);\n  const cungTrang = (a, b) => a.replace(/\\/$/, '') === b.replace(/\\/$/, '');\n  const loi = [];\n  if (!meta['og:title']) loi.push('NO_TITLE');\n  const anh = meta['og:image'];\n  if (!anh) loi.push('NO_IMAGE');\n  else if (!tuyetDoi(anh)) loi.push('IMAGE_NOT_ABSOLUTE');\n  else if (/^https?:\\/\\/(localhost|127\\.0\\.0\\.1)([:/]|$)/.test(anh)) loi.push('IMAGE_ON_LOCALHOST');\n  const url = meta['og:url'];\n  if (url && !tuyetDoi(url)) loi.push('URL_NOT_ABSOLUTE');\n  else if (url && !cungTrang(url, pageUrl)) loi.push('URL_IS_ANOTHER_PAGE');\n  if (canonical && !cungTrang(canonical, pageUrl)) loi.push('CANONICAL_IS_ANOTHER_PAGE');\n  return loi;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The scraper reads only these tags; it never sees your React code. Checking the HTML catches both kinds of mistake: a value you wrote wrong and a value inherited from a layout you forgot about. Run the same check with curl on the real address after each deploy, because platforms cache the first answer they get.</p>",
+      "solutionExplanationHtmlVi": "<p>Chương trình đọc thẻ chỉ đọc đúng các thẻ này, không bao giờ thấy mã React của bạn. Kiểm HTML bắt được cả hai loại lỗi: giá trị viết sai và giá trị thừa hưởng từ một layout bạn đã quên. Sau mỗi lần deploy hãy chạy phép kiểm này bằng curl trên địa chỉ thật, vì các nền tảng lưu lại câu trả lời đầu tiên chúng nhận được.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "A complete card",
+              "vi": "Thẻ đầy đủ"
+            },
+            "goi": "auditCard(\"<title>Room A1</title><link rel=\\\"canonical\\\" href=\\\"https://ctlab.example/rooms/a1\\\"/><meta property=\\\"og:title\\\" content=\\\"Room A1\\\"/><meta property=\\\"og:url\\\" content=\\\"https://ctlab.example/rooms/a1\\\"/><meta property=\\\"og:image\\\" content=\\\"https://ctlab.example/a1.png\\\"/>\", \"https://ctlab.example/rooms/a1\")",
+            "mongDoi": []
+          },
+          {
+            "moTa": {
+              "en": "The bug of lesson 17.4: everything comes from the layout",
+              "vi": "Lỗi ở bài 17.4: mọi thứ lấy từ layout"
+            },
+            "goi": "auditCard(\"<link rel=\\\"canonical\\\" href=\\\"https://ctlab.example\\\"/><meta property=\\\"og:title\\\" content=\\\"CT Lab\\\"/><meta property=\\\"og:url\\\" content=\\\"https://ctlab.example\\\"/><meta property=\\\"og:image\\\" content=\\\"http://localhost:3000/og-site.png\\\"/>\", \"https://ctlab.example/rooms/a1\")",
+            "mongDoi": [
+              "IMAGE_ON_LOCALHOST",
+              "URL_IS_ANOTHER_PAGE",
+              "CANONICAL_IS_ANOTHER_PAGE"
+            ]
+          },
+          {
+            "moTa": {
+              "en": "A page with no card at all",
+              "vi": "Trang không có thẻ nào"
+            },
+            "goi": "auditCard(\"<title>Room A1</title><meta name=\\\"description\\\" content=\\\"12 seats\\\"/>\", \"https://ctlab.example/rooms/a1\")",
+            "mongDoi": [
+              "NO_TITLE",
+              "NO_IMAGE"
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "auditCard(\"<meta content=\\\"Room A1\\\" property=\\\"og:title\\\"><meta content=\\\"https://cdn.example/localhost.png\\\" property=\\\"og:image\\\">\", \"https://ctlab.example/rooms/a1\")",
+            "mongDoi": [],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "auditCard(\"<meta property=\\\"og:title\\\" content=\\\"\\\"/><meta property=\\\"og:image\\\" content=\\\"/a1.png\\\"/><meta property=\\\"og:url\\\" content=\\\"/rooms/a1\\\"/>\", \"https://ctlab.example/rooms/a1\")",
+            "mongDoi": [
+              "NO_TITLE",
+              "IMAGE_NOT_ABSOLUTE",
+              "URL_NOT_ABSOLUTE"
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "auditCard(\"<title>Room A1</title><link rel=\\\"canonical\\\" href=\\\"https://ctlab.example/rooms/a1\\\"/><meta property=\\\"og:title\\\" content=\\\"Room A1\\\"/><meta property=\\\"og:url\\\" content=\\\"https://ctlab.example/rooms/a1\\\"/><meta property=\\\"og:image\\\" content=\\\"https://ctlab.example/a1.png\\\"/>\", \"https://ctlab.example/rooms/a1/\")",
+            "mongDoi": [],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "auditCard(\"<meta property=\\\"og:title\\\" content=\\\"Rooms\\\"/><meta property=\\\"og:image\\\" content=\\\"http://127.0.0.1/a.png\\\"/><meta property=\\\"og:url\\\" content=\\\"https://ctlab.example/rooms?floor=2&amp;sort=price\\\"/>\", \"https://ctlab.example/rooms?floor=2&sort=price\")",
+            "mongDoi": [
+              "IMAGE_ON_LOCALHOST"
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "auditCard(\"<link rel=\\\"icon\\\" href=\\\"/favicon.ico\\\"/><title>Room A1</title><link rel=\\\"canonical\\\" href=\\\"https://ctlab.example/rooms/a1\\\"/><meta property=\\\"og:title\\\" content=\\\"Room A1\\\"/><meta property=\\\"og:url\\\" content=\\\"https://ctlab.example/rooms/a1\\\"/><meta property=\\\"og:image\\\" content=\\\"https://ctlab.example/a1.png\\\"/><meta property=\\\"og:title\\\" content=\\\"\\\"/>\", \"https://ctlab.example/rooms/a1\")",
+            "mongDoi": [],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "auditCard(\"<title>Room A1</title><link rel=\\\"canonical\\\" href=\\\"https://ctlab.example/rooms/a1\\\"/><meta property=\\\"og:title\\\" content=\\\"Room A1\\\"/><meta property=\\\"og:url\\\" content=\\\"https://ctlab.example/rooms/a1\\\"/><meta property=\\\"og:image\\\" content=\\\"https://ctlab.example/a1.png\\\"/>\", \"https://ctlab.example/rooms/a2\")",
+            "mongDoi": [
+              "URL_IS_ANOTHER_PAGE",
+              "CANONICAL_IS_ANOTHER_PAGE"
+            ],
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A regex that needs property before content: valid HTML with the other order reports NO_TITLE.|||Biểu thức chính quy đòi property đứng trước content: HTML hợp lệ viết ngược lại bị báo NO_TITLE."
+        },
+        {
+          "loi": "Checking localhost anywhere in the address: https://cdn.example/localhost.png is a fine picture.|||Tìm chữ localhost ở bất kỳ đâu: https://cdn.example/localhost.png là ảnh bình thường."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "scraper",
+          "vi": "chương trình đọc thẻ trong trang"
+        },
+        {
+          "en": "absolute URL",
+          "vi": "địa chỉ đầy đủ có tên miền"
+        }
+      ]
+    }
+  ]
+}

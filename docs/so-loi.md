@@ -5,6 +5,174 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Khoá Redis, 11 bộ slide — Ảnh slide in số cũ và dạy MULTI thay cho Lua khi chuyển việc quá hạn (RD-SLIDE-V2)
+- **Triệu chứng:** Bài chữ đã sửa ngưỡng hash 512, số byte, HEXPIRE, WATCH và số slot, nhưng ảnh slide ngay trên bài vẫn in 128, mã trả về cũ, slot tính nhẩm; slide 4.4 còn dạy ZREM và RPUSH bằng MULTI, cách làm có thể chạy một việc hai lần.
+- **Nguyên nhân:** scripts/slides-src/rds-*.mjs gõ tay các con số, không ai chạy lại trên máy thật; ảnh nằm ở R2 nên sửa bài chữ không đụng tới.
+- **Cách sửa:** Sửa 11 tệp nguồn theo số đo trên redis-server 8.2.2 và 7.4, dựng 212 ảnh, thêm lên R2 dưới images/academy/RDS/v2 rồi trỏ VER trong content/courses/redis/_slides.mjs; ảnh cũ giữ nguyên.
+- **Ảnh hưởng:** Người học thấy ảnh và chữ nói hai con số khác nhau trong cùng một bài.
+- **Bài học:** Kiến thức của một bài nằm ở năm nơi: chữ, lời giảng dưới slide, ảnh slide, video, đề. Sửa một nơi thì soát đủ năm.
+
+### 30/12/2026 — Khoá Redis bài 7.2, 0.3, 4.1 — Video nói khoá hết hạn không huỷ giao dịch và ngưỡng 128 (RD-VIDEO-WATCH)
+- **Triệu chứng:** Video 7.2 ở giây 188 và 407 nói từ bản 6.0.9 khoá tự hết hạn không huỷ EXEC; chạy thử trên 8.2.2 thì khoá hết hạn sau WATCH làm EXEC trả nil. Video 0.3 (359, 631) và 4.1 (100) nói ngưỡng 128 trường.
+- **Nguyên nhân:** Lời giảng nói ngược thay đổi của bản 6.0.9: chính các bản TRƯỚC 6.0.9 mới bỏ qua khoá hết hạn, từ 6.0.9 thì EXEC bị huỷ.
+- **Cách sửa:** Thêm dòng "Đính chính video" vào ba bài, hạ dấu DONE của khoá xuống đỏ tới khi quay lại ba video.
+- **Ảnh hưởng:** Người học tin rằng không cần xử lý EXEC trả nil khi khoá có hạn.
+- **Bài học:** Kiến thức gắn với số phiên bản phải chạy lại trên máy thật, vì nói lộn "trước" với "từ" là đổi hẳn kết luận.
+
+### 30/12/2026 — Khoá Next.js Chương 17 — Code Lab không có bài nào về SEO dù khoá được gắn DONE xanh (NX-CL-SEO)
+- **Triệu chứng:** Bộ `nextjs` 160 đề không có đề nào về title, canonical, robots, sitemap hay Open Graph.
+- **Nguyên nhân:** Bộ đề chia theo module của AI sinh ban đầu, không theo chương của khoá; đếm tổng số đề thì vẫn thấy đủ.
+- **Cách sửa:** Soạn 5 đề ở content/codelab/nextjs (chấm bằng JavaScript), đối chiếu 1.200 ca ngẫu nhiên với bộ giải metadata của Next.js 16.5.3; thêm thư mục này vào bước nạp Code Lab của deploy.sh.
+- **Ảnh hưởng:** Người học xong Chương 17 không có chỗ tập phần hay hỏng nhất khi chia sẻ link.
+- **Bài học:** Xét Code Lab theo từng chương, đừng chỉ nhìn tổng số đề.
+
+### 30/12/2026 — Khoá Next.js đề FE-5, FE-1, PT2 — Ba câu nói sai điều gì qua được ranh giới Server/Client và `null` làm mảng phụ thuộc (NX-DE-BIEN)
+- **Triệu chứng:** Đề cuối khoá 5 câu 21 chấm "Map/Set không vượt được ranh giới Server sang Client" là đúng, trong khi bài 9.4 của chính khoá đo thấy Map và Set tới nơi nguyên vẹn; PT2 câu 9 nói Date không qua được; FE-1 câu 12 có hai đáp án đúng vì `useEffect(fn, null)` cũng chạy sau mọi render.
+- **Nguyên nhân:** content/exams/NEXTJS-FE5.mjs, NEXTJS-PT2.mjs, NEXTJS-FE.mjs soạn trước khi bài 9.4 được đo lại; phương án nhiễu `null` không ai chạy thử.
+- **Cách sửa:** Đổi đáp án thành thể hiện của class tự viết, ghi rõ Date, Map, Set, BigInt qua được; đổi phương án nhiễu thành `[null]`; `cookies()` ghi thêm `await`. Đã đối chiếu mã nguồn React (`deps === undefined ? null : deps`).
+- **Ảnh hưởng:** Người học trả lời đúng theo bài thì bị chấm sai.
+- **Bài học:** Khi một bài học được đo lại và sửa, phải tìm luôn các câu đề hỏi cùng ý; đề là bản sao thứ hai của kiến thức.
+
+### 30/12/2026 — Khoá Next.js đề PT2 câu 18, FE-3 câu 26 — Khuyên đẩy phần động vào component con để giữ trang tĩnh (NX-DE-SUSPENSE)
+- **Triệu chứng:** Lời giải nói muốn trang tĩnh thì đẩy lời đọc cookie hoặc searchParams vào "một component con động nhỏ"; bài 17.2 đo trên Next.js 16.4.6 thấy cả route vẫn động.
+- **Nguyên nhân:** content/exams/NEXTJS-PT2.mjs và NEXTJS-FE3.mjs giữ lời khuyên cũ; bốn lời giải khác còn ghi middleware "chạy ở biên" dù `proxy.ts` của bản 16 chạy trên Node.js.
+- **Cách sửa:** Sửa thành để một Client Component nhỏ tự lấy phần đó; bỏ chữ "ở biên" ở 4 lời giải và bảng thuật ngữ bài 15.3.
+- **Ảnh hưởng:** Người học làm theo thì trang vẫn chậm mà không hiểu vì sao.
+- **Bài học:** Lời khuyên về hiệu năng trong lời giải cũng phải có phép đo đi kèm như trong bài.
+
+### 30/12/2026 — Khoá Next.js bài 5.1 — Tóm tắt, thuật ngữ và quiz còn nói effect luôn chạy sau khi trình duyệt vẽ (NX-EFFECT-VE)
+- **Triệu chứng:** Phần thân bài đã đo thấy effect chạy trước khi vẽ và làm đứng khung hình 300 ms, nhưng phần tóm tắt, bảng thuật ngữ và đáp án quiz vẫn ghi "màn hình đã cập nhật".
+- **Nguyên nhân:** content/courses/nextjs/s05-effects.mjs chỉ được sửa ở thân bài, bỏ sót ba chỗ nhắc lại cùng ý.
+- **Cách sửa:** Đổi cả ba chỗ (hai ngôn ngữ) thành "sau khi React cập nhật DOM"; phần giảng theo slide ghi rõ câu bị đính chính là của bản bài cũ.
+- **Ảnh hưởng:** Người học đọc hai điều ngược nhau trong cùng một bài.
+- **Bài học:** Sửa một ý thì tìm đủ bốn nơi: thân bài, tóm tắt, thuật ngữ, quiz.
+
+### 30/12/2026 — Khoá Redis bài 5.2, 5.3, 5.4 — Ngưỡng 128 trường, số byte và mã trả về của HEXPIRE đều khác máy thật (RD-HASH-512)
+- **Triệu chứng:** Bài dạy hash đổi mã hoá khi quá 128 trường, JSON nhỏ hơn hash, `HEXPIRE … XX GT` chạy được, khoá thiếu thì văng lỗi, sự kiện `hexpired` mang tên trường; đề và video đo ra ngược lại.
+- **Nguyên nhân:** content/courses/redis/s05-hash.mjs viết theo trí nhớ (128 là ngưỡng của set và sorted set), khối kết quả gõ tay chứ không dán từ máy.
+- **Cách sửa:** Đo lại trên Redis 7.4 và 8.2.2: ngưỡng hash là 512, JSON 176 byte so với hash 160 byte, chỉ nhận một cờ, khoá thiếu trả -2, sự kiện mang tên khoá, số âm bị từ chối; sửa cả bài lẫn phần giảng theo slide.
+- **Ảnh hưởng:** Người học chia gáo theo ngưỡng sai, chép lệnh `XX GT` là lỗi cú pháp, bắt lỗi cho một trường hợp không bao giờ xảy ra.
+- **Bài học:** Khối "kết quả" trong bài phải dán từ lượt chạy thật, kèm phiên bản; số gõ tay luôn lộ ra khi có người chạy lại.
+
+### 30/12/2026 — Khoá Redis bài 4.4 — Khuyên gói ZREM và RPUSH trong MULTI để khỏi mất việc (RD-MULTI-ZREM)
+- **Triệu chứng:** Làm theo bài thì 200 việc với 20 worker sinh ra 3.801 lần đẩy, tức mỗi việc chạy gần 20 lần.
+- **Nguyên nhân:** content/courses/redis/s04-list-set-zset.mjs coi MULTI như Lua; trong giao dịch không đọc được kết quả `ZREM` nên không rẽ nhánh được.
+- **Cách sửa:** Bài và phần giảng slide chuyển sang script Lua: `ZREM` trả 1 thì mới `RPUSH`.
+- **Ảnh hưởng:** Hoá đơn hay thư bị gửi lặp hàng chục lần khi có nhiều worker.
+- **Bài học:** Cần "đọc kết quả rồi mới quyết định" thì phải là Lua hoặc WATCH; MULTI chỉ gom lệnh.
+
+### 30/12/2026 — Khoá Redis bài 7.2 — "Hết hạn tự nhiên không huỷ WATCH" đã lỗi thời (RD-WATCH-HETHAN)
+- **Triệu chứng:** Bài nói từ 6.0.9 khoá tự hết hạn không làm EXEC trả nil; đo trên 7.4 và 8.2 thì có.
+- **Nguyên nhân:** content/courses/redis/s07-nguyen-tu.mjs hiểu ngược ghi chú phát hành: ngoại lệ chỉ dành cho khoá đã hết hạn từ TRƯỚC lúc gọi WATCH.
+- **Cách sửa:** Sửa bài, phần giảng slide, và lời giải PT2 câu 17 nói rõ trước và sau 6.0.9.
+- **Ảnh hưởng:** Vòng lặp thử lại trên khoá TTL ngắn gặp nil mà không hiểu vì sao.
+- **Bài học:** Ghi chú phát hành phải thử lại bằng một kịch bản hai kết nối rồi mới viết vào bài.
+
+### 30/12/2026 — Khoá Redis bài 11.4 — Số ô băm trong ví dụ Cluster là số bịa (RD-KEYSLOT)
+- **Triệu chứng:** Bài in `KEYSLOT user:1042` = 9842, `session:abc` = 3009, `{u1042}` = 4011; tính CRC16 thật ra 10999, 14788, 15977.
+- **Nguyên nhân:** Khối kết quả ở content/courses/redis/s11-mo-rong.mjs gõ tay, trong khi KEYSLOT là hàm thuần ai cũng tính lại được.
+- **Cách sửa:** Thay bằng số thật, đổi nút sở hữu cho khớp dải ô, đổi khoá ví dụ cục bộ sang `session:a1` (ô 2407 ở nút đầu).
+- **Ảnh hưởng:** Người học chạy thử ra số khác, tưởng máy mình cấu hình sai.
+- **Bài học:** Giá trị tất định thì không có lý do gì để không tính thật.
+
+### 30/12/2026 — Khoá Redis bài 1.1, 4.1, 9.2, 10.2, 10.3 — Hành vi mặc định đổi từ Redis 7 mà bài chưa theo (RD-MACDINH-7)
+- **Triệu chứng:** `DEBUG SLEEP` và `CONFIG SET dir` bị từ chối khi làm theo bài; user ACL mẫu gọi `PING` báo NOPERM; `LINDEX` bị xếp vào lệnh gây nghẽn.
+- **Nguyên nhân:** Bài viết theo Redis 6: chưa có `enable-debug-command`, `enable-protected-configs`; ACL mẫu quên `+@connection`; độ phức tạp trên giấy bị đọc thành thời gian thật.
+- **Cách sửa:** Thêm ghi chú phiên bản, thêm `+@connection`, thay ví dụ nghẽn bằng `LREM`, `LPOS`, `LRANGE 0 -1` có số đo; quiz 10.2 viết lại đáp án.
+- **Ảnh hưởng:** Thí nghiệm đầu khoá hỏng ngay bước một; tài khoản ứng dụng chết vì thư viện khách gửi PING.
+- **Bài học:** Mỗi đời lớn của phần mềm phải chạy lại toàn bộ lệnh trong bài.
+
+### 30/12/2026 — Đề REDIS PT1, PT2, FE, PE — Bốn chỗ lời giải sai và ba câu trùng quiz (RD-DE)
+- **Triệu chứng:** PT1 câu 23 coi LINDEX trên 5 triệu phần tử là lệnh gây nghẽn; FE câu 4 đếm "Cường" là 7 byte; PT2 câu 28 cộng sai; PE câu 5 nói XAUTOCLAIM không trả về mục nào; PT2 câu 3, 8, 9 trùng quiz.
+- **Nguyên nhân:** content/exams/REDIS-*.mjs có câu suy từ lý thuyết thay vì đo, và không đối chiếu với quiz khi soạn.
+- **Cách sửa:** Đo lại trên redis-server 8.2.2 rồi sửa: `LREM` 425 ms so với LINDEX 33 µs; "Cường" 8 byte; thay ba câu trùng; giải lại 140/140 câu.
+- **Ảnh hưởng:** Thí sinh trả lời đúng theo máy thật mà bị chấm sai.
+- **Bài học:** Mọi con số trong đề phải có một lệnh sinh ra nó.
+
+### 30/12/2026 — Khoá Prisma ORM bài 2.1, 8.4, 9.5 — Danh sách bỏ trống lưu NULL, và extension theo khách thuê làm hỏng createMany (PR-LIST-NULL)
+- **Triệu chứng:** Bài 2.1 nói danh sách rỗng "không bao giờ là NULL", trong khi đề PT1 đo ra NULL; mã mẫu bài 8.4 gọi `createMany` là hỏng; bài 9.5 không nhắc `reltuples` bằng -1.
+- **Nguyên nhân:** Người soạn đề đo thật và chỉ ghi chỗ lệch vào chú thích đầu tệp đề; bài 8.4 trải (`...`) một mảng vào đối tượng nên `data` của `createMany` thành `{0:…,1:…}`.
+- **Cách sửa:** `s02-luoc-do.mjs` nói rõ cột không có NOT NULL và khuyên `@default([])`; `s08-he-kieu.mjs` rẽ nhánh `Array.isArray`; `s09-hieu-nang.mjs` thêm -1; chữ bị đổi tên nhầm (`waitMs`, `doc-roi-write`) ở s04 và s12 trả về đúng (commit cùng mục này).
+- **Ảnh hưởng:** Người học tin sai về dữ liệu nằm dưới cơ sở dữ liệu; chép mã 8.4 thì mọi lượt chèn hàng loạt bị từ chối.
+- **Bài học:** Đổi tên biến hàng loạt phải trừ phần chữ in ra; số đo mới của đề phải sửa ngược về bài trong cùng lần commit.
+
+### 30/12/2026 — Đề PRISMA-ORM-PE câu 1 — Khung cho sẵn không hợp lệ ngay khi chép vào lược đồ (PR-PE-KHUNG)
+- **Triệu chứng:** Đề bảo chép nguyên văn khung vào cuối `schema.prisma`, chép xong `prisma validate` báo P1012 trước khi viết chữ nào.
+- **Nguyên nhân:** content/exams/PRISMA-ORM-PE.mjs dùng chung một hàm khung với câu SQL nên chú thích bắt đầu bằng `--`; lược đồ Prisma chỉ nhận `//`.
+- **Cách sửa:** Thêm `starterPrisma` đổi dấu chú thích; chạy lại `prisma validate` trên khung thì qua (commit cùng mục này).
+- **Ảnh hưởng:** Thí sinh mất thời gian ngay câu đầu, dễ tưởng mình làm sai.
+- **Bài học:** Kiểm đề thực hành phải chạy cả khung cho sẵn, không chỉ lời giải mẫu.
+
+### 30/12/2026 — Web khoá Deploy VPS — chính sách khởi động lại nói sai ở bài 3.4 (DV-RESTART)
+- **Triệu chứng:** bài 3.4 nói `Restart=always` khởi động lại cả khi bạn cố tình `systemctl stop`, trái với bảng ngay phía trên; và nói `restart: unless-stopped` của Compose chính là `Restart=on-failure`.
+- **Nguyên nhân:** content/courses/deploy-vps/s03-trao.mjs, phần chú giải unit viết trước bảng chỉ thị nên không được đối chiếu lại.
+- **Cách sửa:** cả hai chính sách đều nằm yên sau `systemctl stop`; `always` khác ở chỗ kéo dậy cả khi thoát 0; `unless-stopped` tương ứng `always` (commit cùng mục này).
+- **Ảnh hưởng:** chọn sai chính sách, tưởng container thoát 0 sẽ nằm yên.
+- **Bài học:** một bài có cả bảng lẫn lời giải thích thì đọc hai chỗ cạnh nhau, chỗ nào vênh là có một bên sai.
+
+### 30/12/2026 — Web khoá Deploy VPS — ba chỗ bài chữ trái với số đo của chính bộ đề (DV-DE-DO)
+- **Triệu chứng:** bài 0.3 đổ lỗi ssh treo cho stdin; bài 4.3 nói `KEY = value` bị bỏ qua trong im lặng ở mọi bộ nạp không phải shell; bài 8.4 để người đọc tin ext4 mặc định luôn hết khối trước hết inode.
+- **Nguyên nhân:** content/courses/deploy-vps/s00-intro.mjs, s04-cau-hinh.mjs, s08-may-nho.mjs; người soạn đề đo ra khác và chỉ ghi vào chú thích đầu tệp đề, không sửa bài.
+- **Cách sửa:** 0.3 nói rõ stdout và stderr mới giữ ssh; 4.3 nói node --env-file và dotenv đọc được dòng ấy (chạy lại trên Node 22.23.3); 8.4 thêm lần đo hết inode trước (commit cùng mục này).
+- **Ảnh hưởng:** người học thêm `</dev/null` rồi vẫn thấy ssh treo.
+- **Bài học:** phát hiện khi ra đề phải quay về sửa bài, chú thích trong tệp đề thì người học không bao giờ thấy.
+
+### 30/12/2026 — Web khoá Tailwind — bài 10.4 in một bảng đo không có thật (TW-620)
+- **Triệu chứng:** bài 10.4, quiz Chương 10 và đề PT3 ghi "620 quy tắc .rich-content, 40 cái hoà được với tiện ích, 93,5% thắng"; bài 7.2 lại nói 620 là mọi selector ngoài layer, còn .rich-content chỉ khoảng 135 quy tắc.
+- **Nguyên nhân:** content/courses/tailwind-css/s10-chan-doan.mjs lấy nhầm con số 620 của Chương 7 rồi chia ra một phân bố không đo; regex in trong bài cũng không tính đúng độ đặc hiệu.
+- **Cách sửa:** đếm lại bằng postcss trên globals.css ngày 24/08/2026: 140 selector, 2 cái ở mức 0,1,0, 138 cái (98,6%) thắng; sửa bài, quiz, ôn thi và PT3 ở cả hai thứ tiếng (commit cùng mục này).
+- **Ảnh hưởng:** kết luận của bài vẫn đúng, nhưng người học đo lại sẽ ra số khác hẳn.
+- **Bài học:** hai bài cùng dùng một con số thì phải kiểm nó đang đếm cùng một thứ.
+
+### 30/12/2026 — Web khoá Tailwind — sáu chỗ video đã đính chính mà bài chữ chưa sửa (TW-VIDEO)
+- **Triệu chứng:** bài chữ nói quy tắc 0,2,1 trong @layer thua tiện ích, inline style có độ đặc hiệu 0,0,0, bảng Styles xếp theo thứ tự phát sinh, keyframes không dùng vẫn nằm trong gói, bóng tuỳ ý dùng năm lần tốn 2.500 byte, lưới chắn chuyển động "thật sự đầy đủ"; video của chính các bài ấy đo ra điều ngược lại.
+- **Nguyên nhân:** content/courses/tailwind-css/s05, s06, s07, s08, s09, s10, s11 viết từ tháng 8; video dựng tháng 11 đo lại và ghi chỗ sai vào lời giảng, không ai sửa ngược về bài.
+- **Cách sửa:** dò lời giảng trong content/lesson-transcripts tìm câu "bài web …", đối chiếu từng chỗ rồi sửa cả hai thứ tiếng; dựng lại phép thử keyframes trên 3.4.19 (commit cùng mục này).
+- **Ảnh hưởng:** người học nghe một đằng đọc một nẻo ở bảy chương.
+- **Bài học:** video đính chính điều gì thì phải sửa bài chữ cùng ngày; soát khoá thì dò lời giảng trước.
+
+### 30/12/2026 — Web khoá Nginx — bài 5.5 nói inactive chặn được tuổi của bản cũ (NG-INACTIVE)
+- **Triệu chứng:** bài viết tham số inactive của proxy_cache_path là "thứ duy nhất" giới hạn việc phát nội dung cũ, trong khi bài 5.1 nói đúng rằng mục đông khách không bao giờ bị nó gỡ.
+- **Nguyên nhân:** content/courses/nginx/s05-bo-dem-proxy.mjs hiểu inactive là tuổi của mục; tài liệu nginx.org định nghĩa là khoảng thời gian không ai truy cập, mỗi lượt trúng đặt lại đồng hồ.
+- **Cách sửa:** viết lại hai chỗ ở cả hai thứ tiếng, chỉ ra stale-if-error là cách đặt trần thật (commit cùng mục này).
+- **Ảnh hưởng:** người học tin đã có trần tuổi, trang đông khách có thể phát dữ liệu cũ vô hạn khi backend chết.
+- **Bài học:** hai bài cùng nói về một tham số thì phải đối chiếu câu chữ với nhau và với tài liệu gốc.
+
+### 30/12/2026 — Web khoá Nginx — bốn chỗ còn dạy theo bản trước 1.29 (NG-PHIEN-BAN)
+- **Triệu chứng:** bài 9.2 nói cookie dính chỉ có ở NGINX Plus, bài 3.2 và 9.4 nói proxy_http_version luôn mặc định 1.0, bài 9.5 nói chỉ nạp lại mới phân giải lại tên, bài 9.4 nói keepalive phải đứng sau các dòng server.
+- **Nguyên nhân:** content/courses/nginx/s03-reverse-proxy.mjs và s09-can-bang-tai.mjs đo trên 1.24.0 rồi viết như đúng với mọi bản; sticky vào bản mở từ 1.29.6, mặc định keepalive và HTTP/1.1 từ 1.29.7, server … resolve từ 1.27.3.
+- **Cách sửa:** ghi rõ mốc phiên bản ở cả hai thứ tiếng theo nginx.org/en/CHANGES, sửa câu keepalive thành "sau dòng chọn cách chia tải" (commit cùng mục này).
+- **Ảnh hưởng:** người dùng bản 1.30 thấy máy chạy khác bài, không ảnh hưởng dữ liệu.
+- **Bài học:** mặc định của phần mềm phải kèm số phiên bản, vì nó đổi được.
+
+### 30/12/2026 — Web khoá Nginx — www.*.com không phải lúc nào cũng bị từ chối (NG-SAO-GIUA)
+- **Triệu chứng:** bài 1.2 nói Nginx từ chối server_name có dấu sao ở giữa ngay lúc khởi động; cổng chỉ có một khối server thì nginx -t vẫn xanh.
+- **Nguyên nhân:** content/courses/nginx/s01-chon-server.mjs đo khi cổng có hai khối; một khối thì Nginx không dựng bảng tên nên không kiểm tên.
+- **Cách sửa:** thêm điều kiện "từ hai khối trở lên" ở cả hai thứ tiếng; bổ sung bài 8.4, 9.1, 9.3 theo các số đo đã ghi ở đầu tệp đề PT1 và PT3 (commit cùng mục này).
+- **Ảnh hưởng:** người học thấy nginx -t xanh rồi tin tên miền đã khớp.
+- **Bài học:** đề ghi "đo thật khác giáo trình" thì phải quay lại sửa giáo trình cùng ngày.
+
+### 30/12/2026 — Web khoá Tailwind — bài 5.1 dạy extend xoá trọn họ màu (TW-EXTEND)
+- **Triệu chứng:** bài và quiz nói thêm một sắc vào gray trong extend thì mười sắc kia biến mất; dựng thật thì chỉ bg-gray-500 đổi, bg-gray-700 còn nguyên. Đề PT2 câu 8 và video lại nói đúng, nên người học gặp hai câu trả lời ngược nhau.
+- **Nguyên nhân:** content/courses/tailwind-css/s05-cau-hinh.mjs suy ra "trộn sâu một tầng" mà không đo; Tailwind 3.4 trộn object lồng nhau tới tận cùng, chỉ khi thay cả họ bằng một chuỗi màu thì họ ấy mới mất.
+- **Cách sửa:** đo lại trên 3.4.19 rồi viết lại mục Bẫy, câu tóm, phần ôn và câu quiz ở cả hai thứ tiếng (commit cùng mục này).
+- **Ảnh hưởng:** người học chép lại cả mười một sắc không cần thiết và trả lời sai đề, không ảnh hưởng dữ liệu.
+- **Bài học:** khi đầu tệp đề ghi "giáo trình lệch với máy" thì phải sửa luôn giáo trình, đừng chỉ ra đề theo máy.
+
+### 30/12/2026 — Web khoá Tailwind — phần tương phản và chẩn đoán gọi ngược tên (TW-NGUOC)
+- **Triệu chứng:** bài 9.1 và đề PT3 gọi #6e6e6e là xám "đậm nhất còn đạt 4,5" trên nền sáng (đúng ra là sáng nhất), ghi 5,4 thay vì 5,10; bài 10.1 nói DevTools gạch ngang kẻ thắng; bài 8.4 nói glob hỏng không có cảnh báo nào.
+- **Nguyên nhân:** content/courses/tailwind-css/s09-tiep-can.mjs, s10-chan-doan.mjs, s08-kich-thuoc.mjs và content/exams/TAILWIND-CSS-PT3.mjs (câu 9, mô tả hàm xamGanNhat ở câu 32).
+- **Cách sửa:** sửa cả hai thứ tiếng; tính lại tỉ số theo công thức WCAG; chạy CLI 3.4.19 thấy có dòng warn "No utility classes were detected", mã thoát vẫn 0 (commit cùng mục này).
+- **Ảnh hưởng:** câu 32 của PT3 làm theo chữ thì ra #000000 và trượt, dù hiểu bài.
+- **Bài học:** hàm quét "gần ngưỡng nhất" thì phải thử hai đầu dải để biết đang gọi tên đầu nào.
+
+### 30/12/2026 — Web khoá Tailwind — ba câu đề có mã không chứng minh được đáp án (TW-DE)
+- **Triệu chứng:** PT3 câu 25 để className của người gọi nằm trong {...props} nên nó thay hẳn chuỗi của cva; câu 21 hỏi margin-top "kế thừa" dù margin không kế thừa; FE câu 20 và 25 nói sai về @apply và về p-huge không có trong mã nguồn.
+- **Nguyên nhân:** content/exams/TAILWIND-CSS-PT3.mjs và TAILWIND-CSS-FE.mjs, mã minh hoạ viết tay không chạy thử.
+- **Cách sửa:** viết lại đoạn mã của câu 25 và lời giải (p-8 phát sinh trước cả px-3 lẫn py-2), đổi câu 21 sang color, gộp bản FE đã sửa từ 26/12; giải lại độc lập 140 câu.
+- **Ảnh hưởng:** người làm đề có thể chọn đúng theo mã mà bị chấm sai.
+- **Bài học:** mã trong câu hỏi trắc nghiệm cũng phải dựng thật như mã trong câu lập trình.
+
 ### 30/12/2026 — Web khoá Spring Boot — bài 6.1 nói ddl-auto=validate kiểm cả nullable, unique, length (SB-VALIDATE)
 - **Triệu chứng:** bài viết @Column(nullable, unique, length) được dùng khi Hibernate kiểm schema. Chạy thật với cột cho phép null, có giá trị trùng, dài 80 thì ứng dụng vẫn khởi động.
 - **Nguyên nhân:** content/courses/spring-boot/s06-jpa.mjs gộp chung "sinh schema" và "kiểm schema"; Hibernate 7.4 chỉ kiểm bảng, cột, kiểu dữ liệu (đo trên H2 2.3.232).

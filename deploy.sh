@@ -628,11 +628,12 @@ chot_thoi_luong "sau khi gắn video"
 # ── Step 3.12a: Code Lab — bộ luyện theo môn/khoá (content/codelab/*-practice) ──
 # 28/10/2026. Mỗi thư mục: _track.json (tạo track + module còn thiếu, idempotent)
 # + *.json đề (--update: trùng tiêu đề ⇒ sửa tại chỗ, giữ tiến độ/lượt nộp người học).
+# content/codelab/nextjs (30/12/2026): module bổ sung cho track `nextjs` cũ, đề cũ trong CSDL giữ nguyên.
 # Phải nằm TRƯỚC `report_seed "IELTS seed"` (mốc cắt của deploy-nha.sh).
 info "Running Code Lab practice seed..."
 CODELAB_SEED_OUT=$($DC exec -T backend sh -c '
   rc=0
-  for d in content/codelab/*-practice; do
+  for d in content/codelab/*-practice content/codelab/nextjs; do
     [ -f "$d/_track.json" ] || continue
     echo "── $d"
     o=$(node scripts/codelab-create-track.mjs --file "$d/_track.json" --apply 2>&1) || rc=1

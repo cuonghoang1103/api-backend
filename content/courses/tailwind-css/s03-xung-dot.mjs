@@ -912,7 +912,7 @@ src/components/chat/claude/CuongMiniPanda.tsx</div>
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> Measure exposure rather than assuming it — this codebase composes classes dynamically 3,260 times and only 1,091 of those go through conflict resolution, so 66.5% of its dynamic composition is one competing utility away from failing silently, and the 62 components taking a <code>className</code> prop are where that matters most.</p>
+<p><strong>One sentence.</strong> Measure exposure rather than assuming it — this codebase composes classes dynamically 3,260 times and only 1,091 of those go through conflict resolution, so 66.5% of its dynamic composition is one competing utility away from failing silently, and the 141 files taking a <code>className</code> prop are where that matters most.</p>
 </div>
 
 <h3>🔬 Measured: concatenate vs merge, with this site's own packages</h3>
@@ -951,7 +951,7 @@ node -e "const {clsx}=require('clsx');console.log(clsx('px-4','px-8'))" <span cl
 </div>
 
 <h3>📌 Summary</h3>
-<ul><li>Measure exposure, do not assume it: this codebase composes classes dynamically 3,260 times, only 1,091 through <code>cn()</code>.</li><li>66.5% of dynamic composition bypasses conflict resolution — exposure, not 2,169 bugs.</li><li>The 62 components taking a <code>className</code> prop are where it matters most — merge there first.</li><li>The failure is invisible to tsc, lint and runtime, and intermittent by input — it only shows as a struck-through style.</li><li><code>clsx</code> alone is not enough; it concatenates — you need <code>twMerge</code> too, which is why <code>cn()</code> wraps both.</li></ul>
+<ul><li>Measure exposure, do not assume it: this codebase composes classes dynamically 3,260 times, only 1,091 through <code>cn()</code>.</li><li>66.5% of dynamic composition bypasses conflict resolution — exposure, not 2,169 bugs.</li><li>The 141 files taking a <code>className</code> prop are where it matters most — merge there first.</li><li>The failure is invisible to tsc, lint and runtime, and intermittent by input — it only shows as a struck-through style.</li><li><code>clsx</code> alone is not enough; it concatenates — you need <code>twMerge</code> too, which is why <code>cn()</code> wraps both.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">tailwind-merge — README</span><span class="lc-sub">github.com/dcastil/tailwind-merge — what it resolves, what it costs, and its explicit statement that <code>clsx</code> alone does not do this job.</span></span></div>

@@ -847,8 +847,8 @@ await client.connect();</code></pre>
 redis-cli -c -p 6379 CLUSTER INFO | head -4
 redis-cli -c -p 6379 CLUSTER SHARDS | paste - - | grep -E "slots|^id|role"
 redis-cli -c -p 6379 CLUSTER KEYSLOT user:1042
-redis-cli -c -p 6379 CLUSTER KEYSLOT session:abc
-redis-cli -c -p 6379 CLUSTER COUNTKEYSINSLOT 9842</code></pre>
+redis-cli -c -p 6379 CLUSTER KEYSLOT session:a1
+redis-cli -c -p 6379 CLUSTER COUNTKEYSINSLOT 10999</code></pre>
 <div class="out">[OK] All 16384 slots covered.
 cluster_enabled:1
 cluster_state:ok
@@ -860,11 +860,11 @@ slots	5461 10922
 role	master
 slots	10923 16383
 role	master
-(integer) 9842
-(integer) 3009
+(integer) 10999
+(integer) 2407
 (integer) 1841</div>
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">Every key maps to one of 16384 slots</span><span class="lz-t">CRC16(key) mod 16384</span><span class="lz-d">Deterministic, computable by the client without asking anyone, and unchanging: <code>user:1042</code> is always slot 9842. The number 16384 is arbitrary but fixed — it is large enough to spread evenly across hundreds of nodes and small enough that the slot bitmap fits in a cluster heartbeat.</span></div>
+  <div class="lz-step"><span class="lz-k">Every key maps to one of 16384 slots</span><span class="lz-t">CRC16(key) mod 16384</span><span class="lz-d">Deterministic, computable by the client without asking anyone, and unchanging: <code>user:1042</code> is always slot 10999. The number 16384 is arbitrary but fixed — it is large enough to spread evenly across hundreds of nodes and small enough that the slot bitmap fits in a cluster heartbeat.</span></div>
   <div class="lz-step"><span class="lz-k">Each node owns a range of slots</span><span class="lz-t">three nodes → roughly 5461 slots each</span><span class="lz-d">Ownership is what moves when you reshard, not the keys themselves conceptually — you migrate slots, and the keys in them come along. Adding a fourth node means taking about 4096 slots from the existing three.</span></div>
   <div class="lz-step"><span class="lz-k">Each shard has its own replicas and its own failover</span><span class="lz-t">--cluster-replicas 1</span><span class="lz-d">There is no Sentinel here: the nodes themselves detect failure and vote. A shard whose primary dies promotes its own replica, and the rest of the cluster carries on serving the slots it owns.</span></div>
   <div class="lz-step"><span class="lz-k">Three primaries is the practical minimum</span><span class="lz-t">because failure detection needs a majority</span><span class="lz-d">The primaries vote on whether a node is failed, so two primaries cannot form a majority when one of them is the suspect. Three primaries plus three replicas — six nodes — is the smallest cluster that survives a node loss.</span></div>
@@ -873,12 +873,12 @@ role	master
 <h3>MOVED, ASK, and why the client does the work</h3>
 <pre><code><span class="tok-comment"># Without -c: redis-cli does not follow redirects, so you see the mechanism</span>
 redis-cli -p 6379 GET user:1042
-redis-cli -p 6379 GET session:abc
+redis-cli -p 6379 GET session:a1
 <span class="tok-comment"># With -c: it follows the redirect and reports it</span>
 redis-cli -c -p 6379 GET user:1042</code></pre>
-<div class="out">(error) MOVED 9842 10.0.1.6:6379
+<div class="out">(error) MOVED 10999 10.0.1.7:6379
 "cached-value"
--&gt; Redirected to slot [9842] located at 10.0.1.6:6379
+-&gt; Redirected to slot [10999] located at 10.0.1.7:6379
 "cached-value"</div>
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>MOVED</code> means "permanently, go there"</span><span class="v">The node does not proxy your request — it tells you where the slot lives and expects you to reconnect. A client that receives <code>MOVED</code> should refresh its whole slot map, because one slot moving usually means several did.</span></div>
@@ -898,8 +898,8 @@ redis-cli -c -p 6379 MSET '{u1042}:profile' a '{u1042}:sessions' b
 redis-cli -c -p 6379 MGET '{u1042}:profile' '{u1042}:sessions'</code></pre>
 <div class="out">(error) CROSSSLOT Keys in request don't hash to the same slot
 (error) CROSSSLOT Keys in request don't hash to the same slot
-(integer) 4011
-(integer) 4011
+(integer) 15977
+(integer) 15977
 OK
 1) "a"
 2) "b"</div>
@@ -915,7 +915,7 @@ OK
 <pre><code>redis-cli --cluster check 10.0.1.5:6379 | tail -4
 redis-cli --cluster rebalance 10.0.1.5:6379 --cluster-use-empty-masters
 redis-cli --cluster call 10.0.1.5:6379 DBSIZE
-redis-cli -c -p 6379 CLUSTER COUNTKEYSINSLOT 9842</code></pre>
+redis-cli -c -p 6379 CLUSTER COUNTKEYSINSLOT 10999</code></pre>
 <div class="out">[OK] All nodes agree about slots configuration.
 &gt;&gt;&gt; Check for open slots...
 &gt;&gt;&gt; Check slots coverage...
@@ -972,8 +972,8 @@ Moving 4096 slots from 10.0.1.5:6379 to 10.0.1.11:6379
 redis-cli -c -p 6379 CLUSTER INFO | head -4
 redis-cli -c -p 6379 CLUSTER SHARDS | paste - - | grep -E "slots|^id|role"
 redis-cli -c -p 6379 CLUSTER KEYSLOT user:1042
-redis-cli -c -p 6379 CLUSTER KEYSLOT session:abc
-redis-cli -c -p 6379 CLUSTER COUNTKEYSINSLOT 9842</code></pre>
+redis-cli -c -p 6379 CLUSTER KEYSLOT session:a1
+redis-cli -c -p 6379 CLUSTER COUNTKEYSINSLOT 10999</code></pre>
 <div class="out">[OK] All 16384 slots covered.
 cluster_enabled:1
 cluster_state:ok
@@ -985,11 +985,11 @@ slots	5461 10922
 role	master
 slots	10923 16383
 role	master
-(integer) 9842
-(integer) 3009
+(integer) 10999
+(integer) 2407
 (integer) 1841</div>
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">Mọi khoá ánh xạ về một trong 16384 ô</span><span class="lz-t">CRC16(khoá) chia dư 16384</span><span class="lz-d">Tất định, thư viện khách tự tính được mà không cần hỏi ai, và không đổi: <code>user:1042</code> luôn là ô 9842. Con số 16384 là tuỳ chọn nhưng cố định — đủ lớn để trải đều trên hàng trăm nút và đủ nhỏ để bản đồ bit của các ô vừa trong một nhịp tim của cụm.</span></div>
+  <div class="lz-step"><span class="lz-k">Mọi khoá ánh xạ về một trong 16384 ô</span><span class="lz-t">CRC16(khoá) chia dư 16384</span><span class="lz-d">Tất định, thư viện khách tự tính được mà không cần hỏi ai, và không đổi: <code>user:1042</code> luôn là ô 10999. Con số 16384 là tuỳ chọn nhưng cố định — đủ lớn để trải đều trên hàng trăm nút và đủ nhỏ để bản đồ bit của các ô vừa trong một nhịp tim của cụm.</span></div>
   <div class="lz-step"><span class="lz-k">Mỗi nút sở hữu một dải ô</span><span class="lz-t">ba nút → mỗi nút khoảng 5461 ô</span><span class="lz-d">Thứ dịch chuyển khi bạn chia lại là quyền sở hữu, chứ không phải bản thân các khoá về mặt khái niệm — bạn di trú các ô, và các khoá nằm trong đó đi theo. Thêm nút thứ tư nghĩa là lấy khoảng 4096 ô từ ba nút đang có.</span></div>
   <div class="lz-step"><span class="lz-k">Mỗi mảnh có bản sao riêng và cơ chế chuyển đổi riêng</span><span class="lz-t">--cluster-replicas 1</span><span class="lz-d">Ở đây không có Sentinel: chính các nút phát hiện hỏng hóc và bỏ phiếu. Một mảnh có bản chính chết thì tự thăng cấp bản sao của nó, còn phần còn lại của cụm vẫn phục vụ những ô mà nó sở hữu.</span></div>
   <div class="lz-step"><span class="lz-k">Ba bản chính là mức tối thiểu thực tế</span><span class="lz-t">vì việc phát hiện hỏng hóc cần đa số</span><span class="lz-d">Các bản chính bỏ phiếu xem một nút có hỏng không, nên hai bản chính không lập nổi đa số khi một trong hai chính là kẻ bị nghi. Ba bản chính cộng ba bản sao — sáu nút — là cụm nhỏ nhất sống sót qua việc mất một nút.</span></div>
@@ -998,12 +998,12 @@ role	master
 <h3>MOVED, ASK, và vì sao thư viện khách phải làm phần việc đó</h3>
 <pre><code><span class="tok-comment"># Không có -c: redis-cli không đi theo chuyển hướng, nên bạn thấy được cơ chế</span>
 redis-cli -p 6379 GET user:1042
-redis-cli -p 6379 GET session:abc
+redis-cli -p 6379 GET session:a1
 <span class="tok-comment"># Có -c: nó đi theo chuyển hướng và báo lại</span>
 redis-cli -c -p 6379 GET user:1042</code></pre>
-<div class="out">(error) MOVED 9842 10.0.1.6:6379
+<div class="out">(error) MOVED 10999 10.0.1.7:6379
 "cached-value"
--&gt; Redirected to slot [9842] located at 10.0.1.6:6379
+-&gt; Redirected to slot [10999] located at 10.0.1.7:6379
 "cached-value"</div>
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>MOVED</code> nghĩa là "vĩnh viễn, hãy sang đó"</span><span class="v">Cái nút không làm proxy cho yêu cầu của bạn — nó nói cho bạn biết cái ô đó nằm ở đâu và trông đợi bạn tự nối lại. Một thư viện khách nhận <code>MOVED</code> nên làm mới cả bản đồ ô của nó, vì một ô dịch chuyển thường nghĩa là vài ô đã dịch chuyển.</span></div>
@@ -1023,8 +1023,8 @@ redis-cli -c -p 6379 MSET '{u1042}:profile' a '{u1042}:sessions' b
 redis-cli -c -p 6379 MGET '{u1042}:profile' '{u1042}:sessions'</code></pre>
 <div class="out">(error) CROSSSLOT Keys in request don't hash to the same slot
 (error) CROSSSLOT Keys in request don't hash to the same slot
-(integer) 4011
-(integer) 4011
+(integer) 15977
+(integer) 15977
 OK
 1) "a"
 2) "b"</div>
@@ -1040,7 +1040,7 @@ OK
 <pre><code>redis-cli --cluster check 10.0.1.5:6379 | tail -4
 redis-cli --cluster rebalance 10.0.1.5:6379 --cluster-use-empty-masters
 redis-cli --cluster call 10.0.1.5:6379 DBSIZE
-redis-cli -c -p 6379 CLUSTER COUNTKEYSINSLOT 9842</code></pre>
+redis-cli -c -p 6379 CLUSTER COUNTKEYSINSLOT 10999</code></pre>
 <div class="out">[OK] All nodes agree about slots configuration.
 &gt;&gt;&gt; Check for open slots...
 &gt;&gt;&gt; Check slots coverage...

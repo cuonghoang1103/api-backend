@@ -205,7 +205,7 @@ export default {
           ),
           options: [
             B('Both are errors: RESP has no way to encode "absent", so a missing key is reported as a failure', 'Cả hai đều là lỗi: RESP không có cách mã hoá "vắng mặt", nên khoá thiếu bị báo là một thất bại'),
-            B('A nil bulk string (a missing key) and an empty array (a set with no members, or no key)', 'Một bulk string nil (khoá không tồn tại) và một mảng rỗng (set không có thành viên, hoặc không có khoá)'),
+            B('A nil bulk string (a missing key) and an empty array (a set with no members, or no key)', 'Một bulk string nil (khoá không tồn tại) và một mảng rỗng (set không thành viên, không khoá)'),
             B('An integer of value minus one, and an array whose declared element count is being omitted', 'Một số nguyên có giá trị âm một, và một mảng mà số phần tử khai báo đang bị lược đi'),
             B('A bulk string of length one holding the character <code>-</code>, and a nil array of unknown size', 'Một bulk string dài một byte chứa ký tự <code>-</code>, và một mảng nil chưa rõ kích thước'),
           ],
@@ -230,7 +230,7 @@ export default {
           options: [
             B('Errors are not strings in RESP3, and WRONGTYPE is deprecated in favour of a numeric error code', 'Trong RESP3 lỗi không còn là chuỗi, và WRONGTYPE đã bị bỏ để thay bằng một mã lỗi dạng số'),
             B('Error messages are localised per client, and any comparison should be done on the key name instead', 'Thông điệp lỗi được dịch theo từng client, và phép so sánh lẽ ra phải làm trên tên khoá'),
-            B('Only the first word of an error is stable, and LOADING and READONLY should be retried, not thrown', 'Chỉ từ ĐẦU TIÊN của lỗi là ổn định, và LOADING với READONLY phải được thử lại chứ không phải ném ra'),
+            B('Only the first word of an error is stable, and LOADING and READONLY should be retried', 'Chỉ từ ĐẦU TIÊN của lỗi là ổn định, còn LOADING và READONLY thì phải thử lại'),
             B('The comparison should use <code>startsWith</code>, and every error Redis returns is safe to retry once', 'Phép so sánh nên dùng <code>startsWith</code>, và mọi lỗi Redis trả về đều an toàn để thử lại một lần'),
           ],
           correct: 2,
@@ -267,7 +267,7 @@ export default {
             B('The listener consumed the connection pool; raise the pool size above the number of subscriptions', 'Bộ lắng nghe đã ăn hết connection pool; hãy nâng kích thước pool lên cao hơn số lượng subscription'),
             B('SUBSCRIBE requires authentication to be repeated; call <code>AUTH</code> again after subscribing', 'SUBSCRIBE đòi phải xác thực lại; hãy gọi <code>AUTH</code> một lần nữa sau khi đăng ký kênh'),
             B('The server disabled string commands while a subscriber exists; set <code>protected-mode no</code>', 'Máy chủ tắt các lệnh chuỗi khi đang có subscriber; hãy đặt <code>protected-mode no</code>'),
-            B('On RESP2 a subscribed connection accepts only subscribe commands; use <code>redis.duplicate()</code>', 'Trên RESP2 một kết nối đã đăng ký chỉ nhận lệnh liên quan tới subscribe; hãy dùng <code>redis.duplicate()</code>'),
+            B('On RESP2 a subscribed connection accepts only subscribe commands; use <code>redis.duplicate()</code>', 'Trên RESP2 một kết nối đã đăng ký chỉ nhận lệnh subscribe; hãy dùng <code>redis.duplicate()</code>'),
           ],
           correct: 3,
           explanation: EX(
@@ -346,7 +346,7 @@ export default {
           ),
           options: [
             B('Replication was lagging by exactly one full expiry cycle, so the counter had not caught up yet', 'Nhân bản đang trễ đúng một chu kỳ hết hạn trọn vẹn, nên bộ đếm chưa kịp đuổi theo'),
-            B('A replica never expires keys itself: it hides them on read and waits for an explicit DEL', 'Replica không bao giờ tự hết hạn khoá: nó giấu chúng khi đọc và chờ một lệnh DEL tường minh'),
+            B('A replica never expires keys itself: it hides them on read and waits for an explicit DEL', 'Replica không tự hết hạn khoá: nó giấu chúng khi đọc và chờ lệnh DEL tường minh'),
             B('The replica had TTLs stripped during the initial sync, so none of its keys had an expiry at all', 'Replica bị gỡ hết TTL trong lần đồng bộ đầu tiên, nên chẳng khoá nào của nó có hạn cả'),
             B('<code>expired_keys</code> is only incremented by the active cycle, which is disabled on replicas', '<code>expired_keys</code> chỉ tăng nhờ chu kỳ chủ động, mà chu kỳ ấy bị tắt trên các replica'),
           ],
@@ -365,7 +365,7 @@ export default {
           options: [
             B('<code>while (keys.length) { … }</code> — stop as soon as a batch comes back with nothing in it', '<code>while (keys.length) { … }</code> — dừng ngay khi một lô trở về mà không có gì trong đó'),
             B('<code>for (let i = 0; i &lt; Math.ceil(dbsize / count); i++) { … }</code> — the cursor is an offset', '<code>for (let i = 0; i &lt; Math.ceil(dbsize / count); i++) { … }</code> — con trỏ chính là độ lệch'),
-            B('<code>do { … } while (cursor !== &#39;0&#39;)</code> — the cursor, kept as a string, is the only stop signal', '<code>do { … } while (cursor !== &#39;0&#39;)</code> — con trỏ, giữ dạng chuỗi, là tín hiệu dừng duy nhất'),
+            B('<code>do { … } while (cursor !== \'0\')</code> — the string cursor is the only stop signal', '<code>do { … } while (cursor !== \'0\')</code> — con trỏ dạng chuỗi là tín hiệu dừng duy nhất'),
             B('<code>while (cursor &lt; dbsize) { … }</code> — the cursor grows monotonically until it passes the key count', '<code>while (cursor &lt; dbsize) { … }</code> — con trỏ tăng đều cho tới khi vượt qua số lượng khoá'),
           ],
           correct: 2,
@@ -473,8 +473,8 @@ export default {
           ),
           options: [
             B('<code>a</code> was written first, so it accumulated references from the replication backlog buffer', '<code>a</code> được ghi trước nên nó gom thêm tham chiếu từ bộ đệm tồn đọng của nhân bản'),
-            B('42 fits in one byte while 10000 needs two, and only single-byte values are reference counted', '42 vừa một byte còn 10000 cần hai byte, và chỉ giá trị một byte mới được đếm tham chiếu'),
-            B('Redis preallocates the integers 0–9999 and shares them; the maximum refcount means never freed', 'Redis cấp phát sẵn các số nguyên 0–9999 và dùng chung; refcount cực đại nghĩa là không bao giờ giải phóng'),
+            B('42 fits in one byte while 10000 needs two, and only single-byte values are reference counted', '42 vừa một byte còn 10000 cần hai byte, và chỉ những giá trị một byte mới được Redis đếm tham chiếu'),
+            B('Redis preallocates the integers 0–9999 and shares them; that maximum refcount means never freed', 'Redis cấp phát sẵn số nguyên 0–9999 và dùng chung; refcount cực đại là không bao giờ huỷ'),
             B('<code>b</code> exceeds the 9999 limit of the int encoding, so it is stored as an <code>embstr</code> string', '<code>b</code> vượt giới hạn 9999 của mã hoá int nên nó được lưu thành một chuỗi <code>embstr</code>'),
           ],
           correct: 2,
@@ -529,7 +529,7 @@ export default {
           ),
           options: [
             B('<code>(integer) 5</code> and <code>(integer) 5</code> — the offset is ignored on a new key', '<code>(integer) 5</code> và <code>(integer) 5</code> — độ lệch bị bỏ qua khi khoá còn mới'),
-            B('<code>(integer) 15</code> and <code>(integer) 15</code> — the gap is zero-filled, and a user-supplied offset can allocate gigabytes', '<code>(integer) 15</code> và <code>(integer) 15</code> — khoảng trống được lấp bằng byte không, và một độ lệch do người dùng gửi lên có thể cấp phát hàng gigabyte'),
+            B('<code>(integer) 15</code> and <code>(integer) 15</code> — the gap is zero-filled; a huge offset eats memory', '<code>(integer) 15</code> và <code>(integer) 15</code> — khoảng trống lấp byte không; độ lệch lớn ngốn bộ nhớ'),
             B('<code>(error) ERR offset out of range</code> twice — a new key must be created with SET first', '<code>(error) ERR offset out of range</code> hai lần — khoá mới phải được tạo bằng SET trước đã'),
             B('<code>(integer) 15</code> and <code>(integer) 5</code> — STRLEN counts only the bytes you wrote', '<code>(integer) 15</code> và <code>(integer) 5</code> — STRLEN chỉ đếm những byte bạn thật sự ghi vào'),
           ],
@@ -563,7 +563,7 @@ export default {
             B('Ranges are exclusive of the upper bound without <code>BIT</code> and inclusive with it, hence the difference', 'Không có <code>BIT</code> thì dải loại trừ cận trên, có <code>BIT</code> thì bao gồm, nên mới lệch nhau'),
             B('The first form counts only bits that are byte-aligned, which excludes bit 500 but includes bit 3', 'Dạng đầu chỉ đếm các bit thẳng hàng byte, nên loại bit 500 ra nhưng vẫn tính bit 3'),
             B('<code>BIT</code> switches to a sampled estimate, so the smaller number is an approximation of the larger', '<code>BIT</code> chuyển sang ước lượng theo mẫu, nên con số nhỏ hơn là xấp xỉ của con số lớn hơn'),
-            B('A range without a unit counts BYTES 0–99, i.e. bits 0–799; <code>BIT</code> makes the range mean bits', 'Một dải không ghi đơn vị là đếm BYTE 0–99, tức bit 0–799; thêm <code>BIT</code> thì dải mới là bit'),
+            B('A range without a unit counts BYTES 0–99, i.e. bits 0–799; <code>BIT</code> makes the range mean bits', 'Dải không ghi đơn vị là đếm BYTE 0–99, tức bit 0–799; <code>BIT</code> mới cho dải theo bit'),
           ],
           correct: 3,
           explanation: EX(
@@ -613,7 +613,7 @@ export default {
           ),
           options: [
             B('The counter key expired mid-window, so the second hundred started from zero in the same bucket', 'Khoá bộ đếm hết hạn giữa cửa sổ, nên một trăm request sau bắt đầu lại từ không trong cùng một xô'),
-            B('100 land at the end of one fixed window and 100 at the start of the next — both are within their limit', '100 request rơi vào cuối một cửa sổ cố định và 100 vào đầu cửa sổ kế — cả hai đều nằm trong hạn mức'),
+            B('100 land at the end of one window and 100 at the start of the next, each within its limit', '100 request rơi vào cuối một cửa sổ và 100 vào đầu cửa sổ kế, cửa sổ nào cũng trong hạn mức'),
             B('<code>INCR</code> is not atomic across a key that is being created, so early increments were lost', '<code>INCR</code> không nguyên tử trên một khoá đang được tạo, nên vài lượt tăng đầu tiên bị mất'),
             B('The client opened two connections, and each connection gets its own counter in Redis', 'Client mở hai kết nối, và mỗi kết nối được cấp một bộ đếm riêng trong Redis'),
           ],
@@ -626,20 +626,17 @@ export default {
 
         // ── Chương 4 — List, Set, Sorted Set ────────────────────────────
         mcq({
-          prompt: B(
-            'A list holds five million elements. Which of these four commands is the one that stalls the whole server, and why?',
-            'Một list chứa năm triệu phần tử. Lệnh nào trong bốn lệnh sau làm treo cả máy chủ, và vì sao?',
-          ),
+          prompt: B('A list holds five million elements. Which of these four commands is the one that stalls every other client, and why?', 'Một list chứa năm triệu phần tử. Lệnh nào trong bốn lệnh sau làm mọi client khác phải đứng chờ, và vì sao?'),
           options: [
             B('<code>LLEN big</code> — the length is recomputed by walking every node of the quicklist', '<code>LLEN big</code> — độ dài được tính lại bằng cách đi hết mọi nút của quicklist'),
             B('<code>RPOP big</code> — popping from the tail requires traversing the list to reach the tail', '<code>RPOP big</code> — lấy ra từ đuôi thì phải đi dọc cả list mới tới được đuôi'),
             B('<code>LPUSH big x</code> — every push reallocates the list to keep the elements contiguous', '<code>LPUSH big x</code> — mỗi lần đẩy vào là list phải cấp phát lại để các phần tử nằm liền nhau'),
-            B('<code>LINDEX big 2500000</code> — anything not touching an end walks from the nearest end', '<code>LINDEX big 2500000</code> — thứ gì không chạm vào một đầu thì phải đi bộ từ đầu gần nhất'),
+            B('<code>LREM big 1 job:x</code> — it compares element by element until it meets the value', '<code>LREM big 1 job:x</code> — nó so từng phần tử một cho tới khi gặp đúng giá trị'),
           ],
           correct: 3,
           explanation: EX(
-            'A list is O(1) at both ends and O(N) everywhere else, so <code>LPUSH</code>, <code>RPUSH</code>, <code>LPOP</code>, <code>RPOP</code> and <code>LLEN</code> are all safe at any size and everything else is a latency risk on data you do not control. The same trap wears three other costumes: <code>LRANGE k 0 -1</code> and deep pagination (it is O(S+N), so page 500 walks ten thousand nodes to reach the window), <code>LREM</code> on a long list, and <code>LPOS</code> searching for a value near the far end. If you need "element number 40,000" or "is this in there", the list is the wrong structure — that is what a sorted set and a set are for.',
-            'Một list là O(1) ở hai đầu và O(N) ở mọi chỗ khác, nên <code>LPUSH</code>, <code>RPUSH</code>, <code>LPOP</code>, <code>RPOP</code> và <code>LLEN</code> đều an toàn ở mọi kích cỡ, còn lại đều là rủi ro độ trễ trên dữ liệu bạn không kiểm soát được kích thước. Cùng cái bẫy ấy còn khoác ba bộ áo khác: <code>LRANGE k 0 -1</code> và phân trang sâu (nó là O(S+N), nên trang 500 phải đi qua mười nghìn nút mới tới cửa sổ cần lấy), <code>LREM</code> trên một list dài, và <code>LPOS</code> tìm một giá trị nằm gần đầu xa. Nếu bạn cần "phần tử thứ 40.000" hay "cái này có trong đây không" thì list là cấu trúc sai — đó là việc của sorted set và set.',
+            'A list keeps its length in a counter and is O(1) at both ends, so <code>LLEN</code>, <code>LPUSH</code>, <code>RPUSH</code>, <code>LPOP</code> and <code>RPOP</code> are safe at any size. Searching by VALUE is the expensive part: measured on Redis 8.2 with five million short elements, <code>LREM</code> for a value at the far end took about 425 ms and <code>LPOS</code> about 288 ms, and every other client waits that long. <code>LRANGE big 0 -1</code> is just as bad because it returns everything. Reading by POSITION is officially O(N) too, but the quicklist jumps a whole node at a time, so <code>LINDEX big 2500000</code> took only about 33 microseconds on the same list. If you need "is this in there" or "remove this one", use a set or a sorted set.',
+            'Một list giữ độ dài trong một bộ đếm và là O(1) ở hai đầu, nên <code>LLEN</code>, <code>LPUSH</code>, <code>RPUSH</code>, <code>LPOP</code> và <code>RPOP</code> an toàn ở mọi kích cỡ. Tìm theo GIÁ TRỊ mới là phần đắt: đo trên Redis 8.2 với năm triệu phần tử ngắn, <code>LREM</code> một giá trị nằm ở đầu xa mất khoảng 425 mili giây và <code>LPOS</code> khoảng 288 mili giây, mọi client khác phải chờ chừng ấy. <code>LRANGE big 0 -1</code> cũng tệ như thế vì nó trả về tất cả. Đọc theo VỊ TRÍ trên giấy tờ cũng là O(N), nhưng quicklist nhảy mỗi lần cả một nút, nên <code>LINDEX big 2500000</code> trên cùng cái list chỉ mất khoảng 33 micro giây. Nếu bạn cần "cái này có trong đây không" hay "xoá đúng cái này" thì hãy dùng set hoặc sorted set.',
           ),
         }),
 
@@ -708,7 +705,7 @@ export default {
             B('A negative count means "remove them from the set", which is why members repeat as it wraps around', 'Số đếm âm nghĩa là "xoá chúng khỏi set", nên các thành viên lặp lại khi nó chạy vòng lại từ đầu'),
             B('A negative count reverses the iteration order and pads the result up to the requested length', 'Số đếm âm đảo ngược thứ tự duyệt và đệm thêm cho kết quả đủ độ dài đã yêu cầu'),
             B('The two forms are identical; the repetition is a quirk of the listpack encoding on tiny sets', 'Hai dạng đó là một; chuyện lặp lại chỉ là nét lạ của mã hoá listpack trên các set rất nhỏ'),
-            B('A negative count samples with replacement and always returns exactly that many; a positive count returns distinct members and may return fewer', 'Số đếm âm là lấy mẫu có hoàn lại và luôn trả về đúng chừng ấy; số đếm dương trả về các thành viên khác nhau và có thể trả về ít hơn'),
+            B('A negative count samples with replacement, always that many; a positive one gives distinct members', 'Số âm là lấy mẫu có hoàn lại, luôn đủ chừng ấy; số dương trả các thành viên khác nhau'),
           ],
           correct: 3,
           explanation: EX(
@@ -771,7 +768,7 @@ export default {
           options: [
             B('Scores are stored as 32-bit floats, so anything above about four billion is rounded to the nearest million', 'Điểm được lưu bằng float 32 bit, nên mọi giá trị trên khoảng bốn tỷ đều bị làm tròn tới triệu gần nhất'),
             B('<code>ZSCORE</code> truncates its reply to sixteen digits; the score stored internally is still exact', '<code>ZSCORE</code> cắt bớt phản hồi còn mười sáu chữ số; điểm lưu bên trong thì vẫn chính xác'),
-            B('Scores are IEEE-754 doubles, exact only to 2^53 — millisecond timestamps are safe, snowflake IDs are not', 'Điểm là số thực IEEE-754, chỉ chính xác tới 2^53 — dấu thời gian mili giây thì an toàn, ID kiểu snowflake thì không'),
+            B('Scores are IEEE-754 doubles, exact only to 2^53 — millisecond timestamps are safe, snowflake IDs are not', 'Điểm là số thực IEEE-754, chính xác tới 2^53 — dấu thời gian mili giây an toàn, ID snowflake thì không'),
             B('The member name <code>a</code> is too short, so Redis packs the score into the member slot and loses a bit', 'Tên thành viên <code>a</code> quá ngắn nên Redis nhét điểm vào ô thành viên và mất mất một bit'),
           ],
           correct: 2,

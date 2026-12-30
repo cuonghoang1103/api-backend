@@ -92,6 +92,18 @@ run 3: 5.205 ms
 <p><strong>One sentence.</strong> Building this repository's real CSS gives 371 KB raw and 45 KB gzipped from 3,664 rules in about 5.3 seconds — the rule count independently confirms the 3,683 utilities counted from source in Section 0, and the two size figures support opposite arguments, so quoting either alone is how the size debate stays unresolved.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Raw size</span><span class="v">The uncompressed byte count of the built CSS — 371 KB here, the figure critics quote.</span></div>
+  <div class="kv"><span class="k">Gzipped size</span><span class="v">The size actually transferred over the wire after compression — 45 KB here, the figure defenders quote.</span></div>
+  <div class="kv"><span class="k">Rule count</span><span class="v">The number of CSS rules in the output — 3,664, independently confirming the ~3,683 utilities counted from source.</span></div>
+  <div class="kv"><span class="k">Build time</span><span class="v">~5.3 s to compile the real stylesheet — a measured baseline, not a guess.</span></div>
+  <div class="kv"><span class="k">Measure, do not quote</span><span class="v">Build it yourself rather than repeat someone's number from a different project or version.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>Building the repo's real CSS: 371 KB raw, 45 KB gzipped, 3,664 rules, ~5.3 seconds.</li><li>The output rule count independently confirms the 3,683 utilities counted from source in Section 0.</li><li>Raw and gzipped support opposite arguments — quoting either alone is why the size debate never settles.</li><li>The honest baseline is the one you build yourself; the next lessons explain why gzip is the figure that matters.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Optimizing for production</span><span class="lc-sub">tailwindcss.com/docs/optimizing-for-production — the official guidance, including the point that the output compresses unusually well.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">web.dev — Render-blocking resources</span><span class="lc-sub">web.dev/render-blocking-resources — why CSS size matters for first paint in a way JavaScript size does not, which is the one argument for caring about 45 KB.</span></span></div>
@@ -172,6 +184,18 @@ run 3: 5.205 ms
 <p><strong>Một câu.</strong> Dựng CSS THẬT của kho này cho 371 KB thô và 45 KB sau gzip từ 3.664 quy tắc trong khoảng 5,3 giây — số quy tắc ĐỘC LẬP xác nhận 3.683 tiện ích đếm từ mã nguồn ở Mục 0, và hai con số kích thước chống lưng cho hai lập luận NGƯỢC nhau, nên trích một cái đơn lẻ chính là cách cuộc tranh cãi về kích thước KHÔNG BAO GIỜ ngã ngũ.</p>
 </div>
 
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Raw size (kích thước thô)</span><span class="v">Số byte chưa nén của CSS đã dựng — 371 KB ở đây, con số phe chỉ trích trích.</span></div>
+  <div class="kv"><span class="k">Gzipped size</span><span class="v">Kích thước thật sự truyền trên dây sau khi nén — 45 KB ở đây, con số phe bênh trích.</span></div>
+  <div class="kv"><span class="k">Rule count (số quy tắc)</span><span class="v">Số quy tắc CSS trong đầu ra — 3.664, độc lập xác nhận ~3.683 tiện ích đếm từ nguồn.</span></div>
+  <div class="kv"><span class="k">Build time (thời gian dựng)</span><span class="v">~5,3 giây để biên dịch bảng kiểu thật — một mốc ĐO ĐƯỢC, không phải đoán.</span></div>
+  <div class="kv"><span class="k">Đo, đừng trích</span><span class="v">Tự dựng ra chứ đừng lặp lại con số của ai đó từ dự án hay phiên bản khác.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Dựng CSS thật của kho: 371 KB thô, 45 KB sau gzip, 3.664 quy tắc, ~5,3 giây.</li><li>Số quy tắc đầu ra độc lập xác nhận 3.683 tiện ích đếm từ nguồn ở Mục 0.</li><li>Thô và gzip chống lưng hai lập luận ngược nhau — trích một cái đơn lẻ là lý do cuộc tranh cãi không ngã ngũ.</li><li>Mốc trung thực là cái bạn tự dựng; các bài sau giải thích vì sao gzip mới là con số đáng kể.</li></ul>
+
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Optimizing for production</span><span class="lc-sub">tailwindcss.com/docs/optimizing-for-production — hướng dẫn chính thức, gồm cả điểm rằng đầu ra nén TỐT BẤT THƯỜNG.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">web.dev — Render-blocking resources</span><span class="lc-sub">web.dev/render-blocking-resources — vì sao kích thước CSS quan trọng cho lần vẽ đầu theo cách kích thước JavaScript thì không, chính là lập luận DUY NHẤT để quan tâm tới 45 KB.</span></span></div>
@@ -250,6 +274,18 @@ globals.css       166.234 byte tho  ->  45.229 byte gzip
 <p><strong>One sentence.</strong> Utility CSS compresses at 8.52:1 against 3.68:1 for hand-written CSS and 4.10:1 for source code, because sorted repetitive rules are what gzip is best at — and this repo's own <code>globals.css</code>, at less than half the raw size, transfers slightly <em>heavier</em> than the entire Tailwind output.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Compression ratio</span><span class="v">Raw bytes divided by gzipped bytes — 8.52:1 for utility CSS, 3.68:1 for hand-written CSS, 4.10:1 for source code.</span></div>
+  <div class="kv"><span class="k">gzip</span><span class="v">The transfer compression every server and browser share; best at repetitive, sorted input.</span></div>
+  <div class="kv"><span class="k">Repetition / redundancy</span><span class="v">Why utility CSS compresses so well — thousands of near-identical rules give the compressor matches to reuse.</span></div>
+  <div class="kv"><span class="k">Transfer size</span><span class="v">What the ratio actually decides — the bytes on the wire, not the raw file size.</span></div>
+  <div class="kv"><span class="k"><code>globals.css</code></span><span class="v">The repo's hand-written CSS; under half the raw size yet transfers slightly heavier than all of Tailwind's output.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>Utility CSS compresses at 8.52:1 versus 3.68:1 for hand-written CSS and 4.10:1 for source code.</li><li>The reason is structural: sorted repetitive rules are exactly what gzip is best at.</li><li>So the raw-size objection collapses once you measure transfer size instead.</li><li>The repo's own <code>globals.css</code>, at less than half the raw size, transfers slightly heavier than the entire Tailwind output — raw size misleads.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 1951 — DEFLATE</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc1951 — the back-reference mechanism behind gzip, which explains why adjacency and repetition matter so much for the ratio.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Google — Brotli compression</span><span class="lc-sub">github.com/google/brotli — the successor, its CSS gains over gzip, and the pre-compression workflow for static assets.</span></span></div>
@@ -318,6 +354,18 @@ globals.css       166.234 byte tho  ->  45.229 byte gzip
 <div class="callout">
 <p><strong>Một câu.</strong> CSS tiện ích nén ở mức 8,52:1 đối chiếu 3,68:1 của CSS viết tay và 4,10:1 của mã nguồn, vì các quy tắc lặp lại ĐÃ SẮP là thứ gzip giỏi nhất — và chính <code>globals.css</code> của kho này, với chưa tới một nửa kích thước thô, truyền đi NẶNG HƠN một chút so với TOÀN BỘ đầu ra Tailwind.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Compression ratio (tỉ số nén)</span><span class="v">Byte thô chia byte sau gzip — 8,52:1 cho CSS tiện ích, 3,68:1 cho CSS viết tay, 4,10:1 cho mã nguồn.</span></div>
+  <div class="kv"><span class="k">gzip</span><span class="v">Nén truyền tải mà mọi server và trình duyệt đều có; giỏi nhất với đầu vào lặp lại, đã sắp.</span></div>
+  <div class="kv"><span class="k">Lặp lại / dư thừa</span><span class="v">Lý do CSS tiện ích nén cực tốt — hàng nghìn quy tắc gần giống nhau cho bộ nén chỗ để tham chiếu lại.</span></div>
+  <div class="kv"><span class="k">Transfer size (kích thước truyền)</span><span class="v">Cái mà tỉ số thật sự quyết định — byte trên dây, không phải kích thước file thô.</span></div>
+  <div class="kv"><span class="k"><code>globals.css</code></span><span class="v">CSS viết tay của kho; chưa tới một nửa kích thước thô mà truyền nặng hơn chút so với toàn bộ đầu ra Tailwind.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>CSS tiện ích nén 8,52:1 so với 3,68:1 của CSS viết tay và 4,10:1 của mã nguồn.</li><li>Lý do mang tính cấu trúc: quy tắc lặp lại đã sắp đúng là thứ gzip giỏi nhất.</li><li>Nên lời phản đối về kích thước thô sụp đổ một khi bạn đo kích thước truyền thay vì thô.</li><li>Chính <code>globals.css</code> của kho, chưa tới một nửa kích thước thô, truyền nặng hơn toàn bộ đầu ra Tailwind — kích thước thô đánh lừa.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 1951 — DEFLATE</span><span class="lc-sub">datatracker.ietf.org/doc/html/rfc1951 — cơ chế tham chiếu ngược đằng sau gzip, giải thích vì sao sự KỀ NHAU và LẶP LẠI quan trọng đến thế với tỉ số.</span></span></div>
@@ -412,7 +460,7 @@ byte tuy y          : 105.189 / 317.448  (33,1% so byte)
 <h3>What this does and does not license</h3>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">does NOT license removing shadows</span><span class="lz-lnote">40 KB raw is roughly 5 KB gzipped, on a page that ships fonts and images. Deleting a design feature to save 5 KB is a bad trade, and the measurement exists to let you decline it with a number</span></div>
-<div class="lz-layer"><span class="lz-lname">DOES license naming repeated arbitrary shadows</span><span class="lz-lnote">a four-layer shadow used five times as an arbitrary value is 2,500 unique bytes; as a config entry it is one rule plus five short class names. This is lesson 1.2's rule, and shadows are where it pays most</span></div>
+<div class="lz-layer"><span class="lz-lname">DOES license naming repeated arbitrary shadows</span><span class="lz-lnote">the same arbitrary shadow used five times is still ONE rule in the CSS. What multiplies is near-duplicates: five slightly different four-layer shadows are five rules, about 2,500 bytes, where one named entry would be a single rule. This is lesson 1.2's rule, and shadows are where it pays most</span></div>
 <div class="lz-layer"><span class="lz-lname">DOES tell you where to look first</span><span class="lz-lnote">if CSS ever is your largest payload, sort rules by length. The answer will be shadows and gradients, not the thousands of spacing utilities people assume are the problem</span></div>
 <div class="lz-layer"><span class="lz-lname">DOES retire "too many utilities"</span><span class="lz-lnote">2,993 non-shadow non-gradient rules average 65 bytes each and compress hardest. The count of utilities is not what makes a stylesheet large</span></div>
 </div>
@@ -424,6 +472,18 @@ byte tuy y          : 105.189 / 317.448  (33,1% so byte)
 <div class="callout">
 <p><strong>One sentence.</strong> Utilities are 96% of the payload and within them the cost is concentrated — gradients and shadows are 11.8% of rules but 28.4% of bytes at 2.4× the average weight, and arbitrary values take 33.1% of bytes because a one-off value has no siblings for the compressor to reference.</p>
 </div>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Payload share</span><span class="v">What fraction of the bytes a category takes — utilities are 96%, so anything else is noise.</span></div>
+  <div class="kv"><span class="k">Average rule weight</span><span class="v">Bytes per rule; the baseline against which heavy categories (2.4×) stand out.</span></div>
+  <div class="kv"><span class="k">Gradients &amp; shadows</span><span class="v">11.8% of rules but 28.4% of bytes — long property values make them 2.4× the average weight.</span></div>
+  <div class="kv"><span class="k">Arbitrary values</span><span class="v">One-off bracket values (<code>w-[37px]</code>); 33.1% of bytes because each is unique.</span></div>
+  <div class="kv"><span class="k">Compressor siblings</span><span class="v">Near-identical rules the compressor can reference; a one-off value has none, so it costs its full length.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>Utilities are 96% of the payload — the rest is not worth optimising.</li><li>Within utilities the cost is concentrated, not uniform: gradients and shadows are 11.8% of rules but 28.4% of bytes (2.4× average weight).</li><li>Arbitrary values take 33.1% of bytes because a one-off value has no siblings for gzip to reference.</li><li>So the levers that matter are reducing arbitrary values and reusing gradient/shadow definitions, not trimming the common utilities.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — box-shadow</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/box-shadow — the multi-shadow syntax that makes these the longest rules in the file, and the layering this repo's <code>premium-card</code> uses.</span></span></div>
@@ -508,7 +568,7 @@ byte tuy y          : 105.189 / 317.448  (33,1% so byte)
 <h3>Cái này CHO PHÉP và KHÔNG cho phép gì</h3>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">KHÔNG cho phép gỡ bóng</span><span class="lz-lnote">40 KB thô là khoảng 5 KB gzip, trên một trang giao cả font lẫn ảnh. Xoá một tính năng THIẾT KẾ để tiết kiệm 5 KB là một cuộc đánh đổi TỆ, và phép đo tồn tại để bạn TỪ CHỐI nó bằng một con số</span></div>
-<div class="lz-layer"><span class="lz-lname">CÓ cho phép ĐẶT TÊN các bóng tuỳ ý lặp lại</span><span class="lz-lnote">một cái bóng bốn tầng dùng năm lần dưới dạng giá trị tuỳ ý là 2.500 byte duy nhất; dưới dạng một mục config nó là MỘT quy tắc cộng năm tên lớp ngắn. Đây là luật của bài 1.2, và BÓNG là chỗ nó trả công nhiều nhất</span></div>
+<div class="lz-layer"><span class="lz-lname">CÓ cho phép ĐẶT TÊN các bóng tuỳ ý lặp lại</span><span class="lz-lnote">cùng một cái bóng tuỳ ý dùng năm lần vẫn chỉ là MỘT quy tắc trong CSS. Thứ nhân lên là các giá trị GẦN giống nhau: năm cái bóng bốn tầng lệch nhau chút ít là năm quy tắc, khoảng 2.500 byte, trong khi một mục có tên chỉ là một quy tắc. Đây là luật của bài 1.2, và BÓNG là chỗ nó trả công nhiều nhất</span></div>
 <div class="lz-layer"><span class="lz-lname">CÓ cho bạn biết nhìn ĐÂU trước</span><span class="lz-lnote">nếu CSS có bao giờ là tải trọng lớn nhất của bạn, hãy sắp quy tắc theo ĐỘ DÀI. Câu trả lời sẽ là bóng và gradient, KHÔNG phải hàng nghìn tiện ích khoảng cách mà người ta mặc định cho là vấn đề</span></div>
 <div class="lz-layer"><span class="lz-lname">CÓ cho "quá nhiều tiện ích" nghỉ hưu</span><span class="lz-lnote">2.993 quy tắc không-bóng không-gradient trung bình 65 byte mỗi cái và nén NẶNG NHẤT. SỐ LƯỢNG tiện ích KHÔNG phải thứ làm một bảng kiểu lớn</span></div>
 </div>
@@ -520,6 +580,18 @@ byte tuy y          : 105.189 / 317.448  (33,1% so byte)
 <div class="callout">
 <p><strong>Một câu.</strong> Tiện ích là 96% tải trọng và BÊN TRONG chúng cái giá TẬP TRUNG — gradient và bóng là 11,8% quy tắc nhưng 28,4% byte ở mức nặng gấp 2,4 lần trung bình, và giá trị tuỳ ý chiếm 33,1% byte vì một giá trị MỘT-LẦN không có anh em nào cho bộ nén tham chiếu.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Payload share (tỉ phần tải trọng)</span><span class="v">Một nhóm chiếm bao nhiêu phần byte — tiện ích là 96%, nên mọi thứ khác là nhiễu.</span></div>
+  <div class="kv"><span class="k">Average rule weight (độ nặng trung bình)</span><span class="v">Byte trên mỗi quy tắc; mốc để các nhóm nặng (2,4×) nổi lên.</span></div>
+  <div class="kv"><span class="k">Gradient &amp; bóng</span><span class="v">11,8% quy tắc nhưng 28,4% byte — giá trị thuộc tính dài làm chúng nặng gấp 2,4 lần trung bình.</span></div>
+  <div class="kv"><span class="k">Arbitrary values (giá trị tuỳ ý)</span><span class="v">Giá trị một-lần trong ngoặc (<code>w-[37px]</code>); 33,1% byte vì mỗi cái là duy nhất.</span></div>
+  <div class="kv"><span class="k">Compressor siblings (anh em cho bộ nén)</span><span class="v">Các quy tắc gần giống nhau mà bộ nén tham chiếu được; giá trị một-lần không có cái nào nên tốn trọn độ dài.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Tiện ích là 96% tải trọng — phần còn lại không đáng tối ưu.</li><li>Bên trong tiện ích cái giá tập trung chứ không đều: gradient và bóng là 11,8% quy tắc nhưng 28,4% byte (2,4× độ nặng trung bình).</li><li>Giá trị tuỳ ý chiếm 33,1% byte vì một giá trị một-lần không có anh em nào cho gzip tham chiếu.</li><li>Nên đòn bẩy đáng kể là giảm giá trị tuỳ ý và dùng lại định nghĩa gradient/bóng, không phải cắt tiện ích thông dụng.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — box-shadow</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/box-shadow — cú pháp nhiều-bóng làm những cái này thành quy tắc DÀI NHẤT trong file, và cách xếp tầng mà <code>premium-card</code> của kho này dùng.</span></span></div>
@@ -555,7 +627,7 @@ glob GO SAI            147 ms      10.379          0
 <p>Thirty-six times faster, because it did thirty-six times less. The 10,379 bytes are Preflight and nothing else — exactly the <code>@tailwind base</code> figure from lesson 8.3. Not one utility was generated.</p>
 
 <div class="callout warn">
-<p><strong>Why this is worse than an error.</strong> The build exits zero. There is no warning that the globs matched no files. In CI it passes. The deploy succeeds. The site ships with a stylesheet containing a browser reset and no styling at all — and the first person to notice is a user looking at an unstyled page. Meanwhile the build-time graph shows a dramatic improvement.</p>
+<p><strong>Why this is worse than an error.</strong> The build exits zero. Tailwind 3.4 does print one line, <code>warn - No utility classes were detected in your source files</code>, but a warning does not fail anything and it scrolls past in the CI log; Tailwind 4 prints nothing at all. In CI it passes. The deploy succeeds. The site ships with a stylesheet containing a browser reset and no styling at all — and the first person to notice is a user looking at an unstyled page. Meanwhile the build-time graph shows a dramatic improvement.</p>
 </div>
 
 <h3>The fingerprint</h3>
@@ -616,6 +688,18 @@ fi
 <p><strong>One sentence.</strong> A mistyped <code>content</code> path builds 36× faster and emits 10,379 bytes with zero rules — so the fingerprint of the most common Tailwind setup failure is a build that got dramatically <em>better</em> on the only metric anyone watches, which is why the check belongs on the artefact and the alert belongs on a size <em>floor</em>.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k"><code>content</code> path</span><span class="v">The glob in the config telling Tailwind which files to scan for class names; mistype it and nothing is found.</span></div>
+  <div class="kv"><span class="k">Broken glob</span><span class="v">A <code>content</code> pattern matching no files — the build still succeeds, just empty.</span></div>
+  <div class="kv"><span class="k">Zero-rule build</span><span class="v">The failure fingerprint: ~10,379 bytes (Preflight only), no utilities, 36× faster.</span></div>
+  <div class="kv"><span class="k">Size floor</span><span class="v">A minimum expected output size the CI alerts below — catches the empty build a speed/ceiling check never would.</span></div>
+  <div class="kv"><span class="k">Artefact check</span><span class="v">Validating the built file itself, not the build log — the only place the empty output is visible.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>A mistyped <code>content</code> path builds 36× faster and emits 10,379 bytes (Preflight only) with zero utility rules.</li><li>The most common Tailwind setup failure therefore looks like an improvement on the one metric people watch — speed.</li><li>A ceiling/speed check cannot catch it; the alert belongs on a size <em>floor</em>.</li><li>The check belongs on the artefact (the built CSS), not on the build log: the exit code is 0, and Tailwind 3.4 leaves only one <code>warn</code> line that nobody reads.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Detecting classes in source files</span><span class="lc-sub">tailwindcss.com/docs/detecting-classes-in-source-files — the glob semantics, and the explicit warning about scanning <code>node_modules</code> that this lesson could not put a number on.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">GitHub Actions — workflow commands</span><span class="lc-sub">docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions — the <code>::error::</code> annotation used in the CI guard, which surfaces the failure at the top of the run summary.</span></span></div>
@@ -641,7 +725,7 @@ glob GO SAI            147 ms      10.379          0
 <p>Nhanh gấp ba mươi sáu lần, vì nó LÀM ÍT hơn ba mươi sáu lần. 10.379 byte ấy là Preflight và KHÔNG GÌ KHÁC — đúng con số <code>@tailwind base</code> từ bài 8.3. KHÔNG một tiện ích nào được phát sinh.</p>
 
 <div class="callout warn">
-<p><strong>Vì sao chuyện này TỆ HƠN một lỗi.</strong> Bản dựng thoát KHÔNG. KHÔNG có cảnh báo nào rằng các glob khớp KHÔNG file nào. Ở CI nó QUA. Cú deploy THÀNH CÔNG. Trang web được giao với một bảng kiểu chứa một cú reset trình duyệt và KHÔNG kiểu dáng nào cả — và người ĐẦU TIÊN nhận ra là một NGƯỜI DÙNG nhìn vào một trang không có kiểu. Trong khi đó biểu đồ thời-gian-dựng cho thấy một cải thiện NGOẠN MỤC.</p>
+<p><strong>Vì sao chuyện này TỆ HƠN một lỗi.</strong> Bản dựng thoát với mã 0. Tailwind 3.4 có in đúng một dòng <code>warn - No utility classes were detected in your source files</code>, nhưng cảnh báo không làm hỏng gì cả và trôi qua trong log CI; Tailwind 4 thì không in gì. Ở CI nó QUA. Cú deploy THÀNH CÔNG. Trang web được giao với một bảng kiểu chứa một cú reset trình duyệt và KHÔNG kiểu dáng nào cả — và người ĐẦU TIÊN nhận ra là một NGƯỜI DÙNG nhìn vào một trang không có kiểu. Trong khi đó biểu đồ thời-gian-dựng cho thấy một cải thiện NGOẠN MỤC.</p>
 </div>
 
 <h3>Dấu vân tay</h3>
@@ -702,6 +786,18 @@ fi
 <p><strong>Một câu.</strong> Một đường dẫn <code>content</code> gõ sai dựng NHANH gấp 36 lần và phát sinh 10.379 byte với KHÔNG quy tắc nào — nên dấu vân tay của cú hỏng cấu hình Tailwind phổ biến nhất là một bản dựng TỐT LÊN ngoạn mục trên đúng cái chỉ số duy nhất ai cũng theo dõi, đó là lý do phép kiểm thuộc về TẠO TÁC và cảnh báo thuộc về một cái SÀN kích thước.</p>
 </div>
 
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Đường dẫn <code>content</code></span><span class="v">Glob trong config báo Tailwind quét file nào tìm tên lớp; gõ sai là không tìm thấy gì.</span></div>
+  <div class="kv"><span class="k">Broken glob (glob hỏng)</span><span class="v">Một mẫu <code>content</code> không khớp file nào — bản dựng vẫn thành công, chỉ rỗng.</span></div>
+  <div class="kv"><span class="k">Zero-rule build (dựng không quy tắc)</span><span class="v">Dấu vân tay của cú hỏng: ~10.379 byte (chỉ Preflight), không tiện ích, nhanh gấp 36 lần.</span></div>
+  <div class="kv"><span class="k">Size floor (sàn kích thước)</span><span class="v">Kích thước tối thiểu kỳ vọng mà CI cảnh báo khi tụt dưới — bắt được bản dựng rỗng mà kiểm tốc độ/trần không bao giờ bắt.</span></div>
+  <div class="kv"><span class="k">Artefact check (kiểm tạo tác)</span><span class="v">Kiểm chính file đã dựng, không phải log dựng — chỗ duy nhất đầu ra rỗng hiện ra.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Một đường dẫn <code>content</code> gõ sai dựng nhanh gấp 36 lần và phát sinh 10.379 byte (chỉ Preflight) với không quy tắc tiện ích nào.</li><li>Cú hỏng cấu hình Tailwind phổ biến nhất vì thế trông như một cải thiện trên đúng cái chỉ số người ta theo dõi — tốc độ.</li><li>Kiểm trần/tốc độ không bắt được nó; cảnh báo thuộc về một cái SÀN kích thước.</li><li>Phép kiểm thuộc về tạo tác (CSS đã dựng), không phải log dựng: mã thoát là 0, Tailwind 3.4 chỉ để lại một dòng <code>warn</code> mà không ai đọc.</li></ul>
+
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Detecting classes in source files</span><span class="lc-sub">tailwindcss.com/docs/detecting-classes-in-source-files — ngữ nghĩa glob, và lời cảnh báo tường minh về việc quét <code>node_modules</code> mà bài này KHÔNG đặt được con số lên.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">GitHub Actions — workflow commands</span><span class="lc-sub">docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions — ghi chú <code>::error::</code> dùng trong cái chốt CI, thứ đưa cú hỏng lên ĐẦU trang tóm tắt lần chạy.</span></span></div>
@@ -727,7 +823,7 @@ fi
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">compression</span><span class="lz-d">gzip takes 371 KB to 45 KB; brotli typically takes another 15-20% off a file this repetitive. One server config line. <strong>~326 KB saved.</strong></span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">immutable cache headers</span><span class="lz-d">Output is deterministic across deploys, so a returning visitor downloads <em>zero</em> bytes. One config line. <strong>45 KB → 0 on repeat visits.</strong></span></div>
-<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">name repeated arbitrary shadows</span><span class="lz-d">Lesson 8.3 found shadows are the longest rules and arbitrary values compress worst. A four-layer shadow used five times is ~2,500 unique bytes; named in config it is one rule. <strong>Low thousands of bytes, real effort.</strong></span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">name repeated arbitrary shadows</span><span class="lz-d">Lesson 8.3 found shadows are the longest rules and arbitrary values compress worst. Five near-identical four-layer shadows are five rules, ~2,500 bytes; settled on one named entry they are one rule. <strong>Low thousands of bytes, real effort.</strong></span></div>
 <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">everything else</span><span class="lz-d">Tightening globs, auditing unused config, pruning the nine dead animations from lesson 5.4. <strong>Hundreds of bytes, each with a diff to review.</strong></span></div>
 </div>
 
@@ -789,6 +885,19 @@ fi
 <p><strong>One sentence.</strong> Compression and cache headers are two config lines that capture 99% of the available win, which for a 45 KB stylesheet is where the work should stop — and the three optimisations that actively hurt are disabling Preflight for 6.5%, splitting shared utility CSS per route, and safelisting precautionarily.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Compression</span><span class="v">Serving the CSS gzipped/brotli — one config line, the bulk of the win.</span></div>
+  <div class="kv"><span class="k">Cache headers</span><span class="v">A long <code>Cache-Control</code> on the hashed stylesheet so repeat visits pay zero — the second config line.</span></div>
+  <div class="kv"><span class="k">Diminishing returns</span><span class="v">Once two lines capture 99%, further effort on a 45 KB file is not worth it — knowing where to stop.</span></div>
+  <div class="kv"><span class="k">Disabling Preflight</span><span class="v">Saves 6.5% but breaks the reset every component assumes — a net loss.</span></div>
+  <div class="kv"><span class="k">Per-route splitting</span><span class="v">Splitting shared utility CSS per page defeats caching, because the same utilities re-download per route.</span></div>
+  <div class="kv"><span class="k">Safelisting</span><span class="v">Forcing classes into the build precautionarily — adds unused bytes for no benefit.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>Two config lines — compression and cache headers — capture ~99% of the available win.</li><li>For a 45 KB stylesheet that is where the work should stop; the rest is diminishing returns.</li><li>Three optimisations actively hurt: disabling Preflight (6.5% for a broken reset), splitting shared utility CSS per route, and precautionary safelisting.</li><li>Knowing when to stop is itself the skill — effort past 99% is spent against the image, font and JS instead.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">web.dev — HTTP caching</span><span class="lc-sub">web.dev/http-cache — <code>immutable</code> and long max-age on content-hashed assets, which is what makes step 2 reduce repeat visits to zero bytes.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — safelisting classes</span><span class="lc-sub">tailwindcss.com/docs/detecting-classes-in-source-files#safelisting-classes — when it is genuinely needed, and the warning that it is not a general precaution.</span></span></div>
@@ -805,7 +914,7 @@ fi
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">NÉN</span><span class="lz-d">gzip đưa 371 KB xuống 45 KB; brotli thường lấy thêm 15-20% nữa trên một file lặp lại như thế này. MỘT dòng cấu hình máy chủ. <strong>~326 KB tiết kiệm.</strong></span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">header cache immutable</span><span class="lz-d">Đầu ra TẤT ĐỊNH qua các lần deploy, nên một khách quay lại tải về <em>KHÔNG</em> byte nào. MỘT dòng cấu hình. <strong>45 KB → 0 ở các lần thăm sau.</strong></span></div>
-<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">ĐẶT TÊN các bóng tuỳ ý bị lặp</span><span class="lz-d">Bài 8.3 tìm ra bóng là các quy tắc DÀI NHẤT và giá trị tuỳ ý nén KÉM NHẤT. Một cái bóng bốn tầng dùng năm lần là ~2.500 byte duy nhất; đặt tên trong config thì nó là MỘT quy tắc. <strong>Vài nghìn byte, công sức THẬT.</strong></span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">ĐẶT TÊN các bóng tuỳ ý bị lặp</span><span class="lz-d">Bài 8.3 tìm ra bóng là các quy tắc DÀI NHẤT và giá trị tuỳ ý nén KÉM NHẤT. Năm cái bóng bốn tầng gần giống nhau là năm quy tắc, ~2.500 byte; gom về một tên trong config thì còn MỘT quy tắc. <strong>Vài nghìn byte, công sức THẬT.</strong></span></div>
 <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">mọi thứ còn lại</span><span class="lz-d">Siết glob, soát config không dùng, tỉa chín hoạt ảnh chết từ bài 5.4. <strong>Hàng trăm byte, mỗi cái một diff phải review.</strong></span></div>
 </div>
 
@@ -866,6 +975,19 @@ fi
 <div class="callout">
 <p><strong>Một câu.</strong> Nén và header cache là HAI dòng cấu hình thu về 99% cái lợi có sẵn, và với một bảng kiểu 45 KB thì đó là chỗ công việc NÊN DỪNG — còn ba cú tối ưu THẬT SỰ gây hại là tắt Preflight để lấy 6,5%, chẻ CSS tiện ích dùng chung theo route, và safelist phòng xa.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Compression (nén)</span><span class="v">Phục vụ CSS dạng gzip/brotli — một dòng cấu hình, phần lớn cái lợi.</span></div>
+  <div class="kv"><span class="k">Cache headers</span><span class="v"><code>Cache-Control</code> dài trên bảng kiểu có băm để lượt quay lại trả 0 — dòng cấu hình thứ hai.</span></div>
+  <div class="kv"><span class="k">Diminishing returns (lợi ích giảm dần)</span><span class="v">Khi hai dòng thu về 99%, nỗ lực thêm trên file 45 KB không đáng — biết chỗ dừng.</span></div>
+  <div class="kv"><span class="k">Tắt Preflight</span><span class="v">Tiết 6,5% nhưng phá bộ reset mà mọi component dựa vào — lỗ ròng.</span></div>
+  <div class="kv"><span class="k">Per-route splitting (chẻ theo route)</span><span class="v">Chẻ CSS tiện ích dùng chung theo trang làm hỏng cache, vì cùng tiện ích phải tải lại mỗi route.</span></div>
+  <div class="kv"><span class="k">Safelisting</span><span class="v">Ép lớp vào bản dựng phòng xa — thêm byte không dùng mà không lợi gì.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Hai dòng cấu hình — nén và header cache — thu về ~99% cái lợi có sẵn.</li><li>Với bảng kiểu 45 KB thì đó là chỗ nên dừng; phần còn lại là lợi ích giảm dần.</li><li>Ba cú tối ưu thật sự gây hại: tắt Preflight (6,5% đổi lấy reset vỡ), chẻ CSS tiện ích dùng chung theo route, và safelist phòng xa.</li><li>Biết lúc dừng chính là kỹ năng — nỗ lực sau mốc 99% nên dồn cho ảnh, font và JS thay vì CSS.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">web.dev — HTTP caching</span><span class="lc-sub">web.dev/http-cache — <code>immutable</code> và max-age dài trên tài sản băm-theo-nội-dung, chính là thứ khiến bước 2 giảm các lần thăm sau xuống KHÔNG byte.</span></span></div>

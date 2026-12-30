@@ -27,7 +27,7 @@ export default {
 <h3>The tree</h3>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">Q1</span><span class="lz-t">Was the rule GENERATED?</span><span class="lz-d">If the class does not appear in the built CSS, no amount of specificity will help. Every question below assumes it exists — always check this first. Cause: broken content glob (8.4), dynamic class not extracted (0.1), off-scale value (1.2), missing variant (2.2).</span></div>
-<div class="lz-step"><span class="lz-k">Q2</span><span class="lz-t">Is another rule OVERRIDING it?</span><span class="lz-d">If yes, DevTools shows the winner struck through. Read the winner&#39;s selector — that names your competitor. Cause: another utility in the same string (3.2), a hand-written CSS rule (7.2), a parent&#39;s cascaded property.</span></div>
+<div class="lz-step"><span class="lz-k">Q2</span><span class="lz-t">Is another rule OVERRIDING it?</span><span class="lz-d">If yes, DevTools strikes through the LOSER, your declaration. The rule above it that is not struck through is the winner; its selector names your competitor. Cause: another utility in the same string (3.2), a hand-written CSS rule (7.2). A value inherited from a parent never overrides a rule on the element itself.</span></div>
 <div class="lz-step"><span class="lz-k">Q3</span><span class="lz-t">Do they have equal SPECIFICITY?</span><span class="lz-d">If the competitor has higher specificity, that&#39;s the answer — you need equal or higher, not <code>!important</code>. Cause: your utility <code>.p-4</code> (0,1,0) loses to <code>.card .body</code> (0,2,0). Fix: add a class-level selector, not a bang.</span></div>
 <div class="lz-step"><span class="lz-k">Q4</span><span class="lz-t">Same specificity — which appears LATER in the emitted CSS?</span><span class="lz-d">This is where Tailwind&#39;s ordering (Chapters 3 and 7) actually matters. The utility generated later wins. Reorder your source, or wrap in <code>@layer</code>, or use <code>tailwind-merge</code> — never <code>!important</code>.</span></div>
 </div>
@@ -56,7 +56,7 @@ export default {
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">10.2 — Q1 walkthrough</span><span class="lz-lnote">given a class the developer THINKS is applied, three checks to prove or disprove it. Uses the 91 dead-alpha classes and the 76 <code>bg-bg-elevated</code> uses</span></div>
 <div class="lz-layer"><span class="lz-lname">10.3 — Q2 walkthrough</span><span class="lz-lnote">DevTools&#39; overridden-rule strikethrough, computed style panel, and how to read what Tailwind actually emitted. Uses the mt-8 wins case (3.2)</span></div>
-<div class="lz-layer"><span class="lz-lname">10.4 — Q3 walkthrough</span><span class="lz-lnote">specificity beats source order beats <code>@layer</code> beats <code>!important</code>. Uses the 620 hand-written .rich-content rules (7.2) as a real dataset</span></div>
+<div class="lz-layer"><span class="lz-lname">10.4 — Q3 walkthrough</span><span class="lz-lnote">four levers in order of cost: reorder the source, <code>@layer</code>, higher specificity, and <code>!important</code> last. In the cascade itself <code>!important</code> is compared first, then specificity, then source order. Uses the hand-written .rich-content rules (7.2) as a real dataset</span></div>
 <div class="lz-layer"><span class="lz-lname">10.5 — dynamic classes and the AI trap</span><span class="lz-lnote">the 633 string-concat sites where twMerge does not run (Chapter 4). What AI code generators tend to output, and why that&#39;s the pattern with the most defects per line</span></div>
 <div class="lz-layer"><span class="lz-lname">10.6 — chapter quiz</span><span class="lz-lnote">eight questions, twelve minutes</span></div>
 </div>
@@ -68,6 +68,19 @@ export default {
 <div class="callout">
 <p><strong>One sentence.</strong> Every &quot;my class does not apply&quot; question has an answer in one of four places — the rule was never generated, another rule overrode it, the competitor had higher specificity, or the competitor came later in the emitted CSS — and none of those four is fixed by <code>!important</code>.</p>
 </div>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Decision tree</span><span class="v">The fixed four-question path (Q1→Q4) that replaces the "add <code>!important</code>" reflex.</span></div>
+  <div class="kv"><span class="k">Q1 — generated?</span><span class="v">Does the class appear in the built CSS at all? If not, specificity is irrelevant.</span></div>
+  <div class="kv"><span class="k">Q2 — overridden?</span><span class="v">Another rule is winning; DevTools strikes the loser through and names the winner.</span></div>
+  <div class="kv"><span class="k">Q3 — specificity</span><span class="v">The competitor outranks you (<code>0,2,0</code> beats <code>0,1,0</code>); you need equal or higher, not a bang.</span></div>
+  <div class="kv"><span class="k">Q4 — source order</span><span class="v">At equal specificity, the rule emitted LATER in the CSS wins.</span></div>
+  <div class="kv"><span class="k"><code>!important</code> reflex</span><span class="v">The shortcut that ends the bug and the learning both — it forces the next fix to route around it.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>Every "my class does not apply" has an answer in one of four places: not generated, overridden, lost on specificity, or lost on source order.</li><li>Always check Q1 first — no specificity fixes a rule Tailwind never emitted.</li><li>The tree exists so you never SKIP a question, not so you run all four every time.</li><li>None of the four is fixed by <code>!important</code>; reaching for it ends debugging early and compounds.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — CSS cascade</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/Cascade — the four questions in this lesson map directly to steps in the cascade algorithm.</span></span></div>
@@ -83,7 +96,7 @@ export default {
 <h3>Cây</h3>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">Q1</span><span class="lz-t">Quy tắc có được PHÁT SINH?</span><span class="lz-d">Nếu lớp KHÔNG có trong CSS đã dựng, không mức đặc hiệu nào cứu được. Mọi câu dưới GIẢ ĐỊNH nó tồn tại — luôn kiểm cái này trước. Nguyên nhân: glob content hỏng (8.4), lớp động không quét được (0.1), giá trị ngoài thang (1.2), thiếu biến thể (2.2).</span></div>
-<div class="lz-step"><span class="lz-k">Q2</span><span class="lz-t">Có quy tắc khác đang ĐÈ nó?</span><span class="lz-d">Nếu có, DevTools kẻ gạch lên kẻ thắng. Đọc selector của kẻ thắng — nó đặt tên cho đối thủ của bạn. Nguyên nhân: một utility khác cùng chuỗi (3.2), một quy tắc CSS viết tay (7.2), một thuộc tính cha kế thừa xuống.</span></div>
+<div class="lz-step"><span class="lz-k">Q2</span><span class="lz-t">Có quy tắc khác đang ĐÈ nó?</span><span class="lz-d">Nếu có, DevTools gạch ngang kẻ THUA, tức là khai báo của bạn. Quy tắc nằm phía trên mà không bị gạch là kẻ thắng, và selector của nó chỉ ra đối thủ. Nguyên nhân: một utility khác cùng chuỗi (3.2), một quy tắc CSS viết tay (7.2). Giá trị kế thừa từ thẻ cha không bao giờ đè được một quy tắc đặt ngay trên thẻ.</span></div>
 <div class="lz-step"><span class="lz-k">Q3</span><span class="lz-t">Chúng có cùng ĐỘ ĐẶC HIỆU?</span><span class="lz-d">Nếu đối thủ đặc hiệu hơn, đó là đáp án — bạn cần bằng HOẶC hơn, không phải <code>!important</code>. Nguyên nhân: utility <code>.p-4</code> (0,1,0) thua <code>.card .body</code> (0,2,0). Vá: thêm một tầng selector, không phải một dấu chấm than.</span></div>
 <div class="lz-step"><span class="lz-k">Q4</span><span class="lz-t">Cùng độ đặc hiệu — cái nào xuất hiện SAU trong CSS phát sinh?</span><span class="lz-d">Đây là chỗ thứ tự phát sinh của Tailwind (Chương 3 và 7) thật sự có tác dụng. Utility phát sinh SAU thắng. Sắp lại nguồn, bọc <code>@layer</code>, hoặc dùng <code>tailwind-merge</code> — KHÔNG <code>!important</code>.</span></div>
 </div>
@@ -112,7 +125,7 @@ export default {
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">10.2 — đi Q1</span><span class="lz-lnote">với một lớp mà lập trình viên NGHĨ là đã áp, ba phép kiểm để chứng minh có hoặc không. Dùng 91 lớp alpha chết và 76 lượt <code>bg-bg-elevated</code></span></div>
 <div class="lz-layer"><span class="lz-lname">10.3 — đi Q2</span><span class="lz-lnote">dòng gạch của DevTools cho quy tắc bị đè, bảng computed style, và cách đọc cái Tailwind đã thật sự phát ra. Dùng chỗ mt-8 thắng (3.2)</span></div>
-<div class="lz-layer"><span class="lz-lname">10.4 — đi Q3</span><span class="lz-lnote">độ đặc hiệu thắng thứ tự nguồn thắng <code>@layer</code> thắng <code>!important</code>. Dùng 620 quy tắc <code>.rich-content</code> viết tay (7.2) làm dữ liệu thật</span></div>
+<div class="lz-layer"><span class="lz-lname">10.4 — đi Q3</span><span class="lz-lnote">bốn đòn bẩy xếp theo cái giá: sắp lại nguồn, <code>@layer</code>, tăng độ đặc hiệu, và <code>!important</code> sau cùng. Còn trong cascade thì <code>!important</code> được so trước, rồi tới độ đặc hiệu, rồi mới tới thứ tự nguồn. Dùng các quy tắc <code>.rich-content</code> viết tay (7.2) làm dữ liệu thật</span></div>
 <div class="lz-layer"><span class="lz-lname">10.5 — lớp động và bẫy AI</span><span class="lz-lnote">633 chỗ nối chuỗi mà twMerge không chạy (Chương 4). Cái mà máy sinh mã AI hay ra, và vì sao đó là mẫu có nhiều khiếm khuyết trên mỗi dòng nhất</span></div>
 <div class="lz-layer"><span class="lz-lname">10.6 — kiểm tra chương</span><span class="lz-lnote">tám câu, mười hai phút</span></div>
 </div>
@@ -124,6 +137,19 @@ export default {
 <div class="callout">
 <p><strong>Một câu.</strong> Mọi câu hỏi &quot;lớp không ăn&quot; đều có đáp án ở một trong bốn chỗ — quy tắc chưa bao giờ được phát sinh, một quy tắc khác đè nó, đối thủ có độ đặc hiệu cao hơn, hoặc đối thủ đến SAU trong CSS phát ra — và KHÔNG cái nào trong bốn được vá bằng <code>!important</code>.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Decision tree</span><span class="v">Cây bốn câu hỏi cố định (Q1→Q4) thay cho phản xạ "thêm <code>!important</code>".</span></div>
+  <div class="kv"><span class="k">Q1 — generated?</span><span class="v">Lớp có trong CSS đã dựng không? Nếu không, độ đặc hiệu vô nghĩa.</span></div>
+  <div class="kv"><span class="k">Q2 — overridden?</span><span class="v">Một quy tắc khác đang thắng; DevTools kẻ gạch kẻ thua và nêu tên kẻ thắng.</span></div>
+  <div class="kv"><span class="k">Q3 — specificity</span><span class="v">Độ đặc hiệu — đối thủ vượt bạn (<code>0,2,0</code> thắng <code>0,1,0</code>); cần bằng hoặc hơn, không phải dấu bang.</span></div>
+  <div class="kv"><span class="k">Q4 — source order</span><span class="v">Thứ tự nguồn — khi cùng độ đặc hiệu, quy tắc phát sinh SAU trong CSS thắng.</span></div>
+  <div class="kv"><span class="k"><code>!important</code> reflex</span><span class="v">Lối tắt kết thúc cả bug lẫn việc học — nó buộc bản vá sau phải vòng qua chính nó.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Mọi "lớp không ăn" đều có đáp án ở một trong bốn chỗ: chưa phát sinh, bị đè, thua độ đặc hiệu, hoặc thua thứ tự nguồn.</li><li>Luôn kiểm Q1 trước — không độ đặc hiệu nào vá được quy tắc Tailwind chưa từng phát ra.</li><li>Cây để KHÔNG bỏ sót câu hỏi, không phải để chạy đủ bốn câu mỗi lần.</li><li>Không cái nào trong bốn được vá bằng <code>!important</code>; với tới nó là kết thúc debug sớm và càng tích luỹ nợ.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — CSS cascade</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/Cascade — bốn câu hỏi trong bài này ánh xạ trực tiếp vào các bước trong thuật toán cascade.</span></span></div>
@@ -225,6 +251,19 @@ color: rgb(138, 141, 145)     &lt;- MAU DAY, khong phai 70% alpha
 <p><strong>One sentence.</strong> Q1 is answered by three checks in order — <code>grep</code> the built CSS, generate a probe build with your own config, and read <code>getComputedStyle</code> in the browser — and when they all say NO, the class does not exist and no downstream question or <code>!important</code> can bring it into being.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Q1 = NO</span><span class="v">The class was never generated — a definite yes/no with no middle ground.</span></div>
+  <div class="kv"><span class="k"><code>grep</code> the built CSS</span><span class="v">Check 1: search <code>out.css</code> for the exact class; <code>0</code> hits means it does not exist.</span></div>
+  <div class="kv"><span class="k">Probe build</span><span class="v">Check 2: regenerate with YOUR config so a public checker's defaults cannot lie to you.</span></div>
+  <div class="kv"><span class="k"><code>getComputedStyle</code></span><span class="v">Check 3: read the value the browser actually applied — the base colour, not 70% alpha.</span></div>
+  <div class="kv"><span class="k">Off-scale / split class</span><span class="v">Two of the four Q1=NO causes: a value not on the scale, or a runtime-concatenated name.</span></div>
+  <div class="kv"><span class="k">Silent tooling</span><span class="v">TS/ESLint/Prettier see <code>className</code> as a plain string; only Tailwind knows, and it emits nothing.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>Q1 answers one question: is there a rule for this class in the built CSS, yes or no?</li><li>Three checks in order: <code>grep out.css</code>, a probe build with your own config, then <code>getComputedStyle</code> in the browser.</li><li>Four common causes of NO: broken content glob, runtime-split class name, off-scale value, modifier on an unsupported token.</li><li>When Q1 is NO the class does not exist — no downstream question and no <code>!important</code> can create it.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind — Detecting classes in source files</span><span class="lc-sub">tailwindcss.com/docs/detecting-classes-in-source-files — all four causes of Q1=NO are listed on this page, especially in the &quot;Dynamic class names&quot; part.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — getComputedStyle</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/Window/getComputedStyle — the final measurement; it cannot be wrong because it reads the style sheet the browser actually applied.</span></span></div>
@@ -314,6 +353,19 @@ color: rgb(138, 141, 145)     &lt;- MAU DAY, khong phai 70% alpha
 <p><strong>Một câu.</strong> Q1 trả lời bằng ba phép kiểm theo thứ tự — <code>grep</code> CSS đã dựng, sinh một bản thử với chính config của bạn, và đọc <code>getComputedStyle</code> trong trình duyệt — và khi cả ba đều nói KHÔNG, lớp KHÔNG tồn tại và không câu hỏi xuôi dòng nào hay <code>!important</code> nào tạo ra được nó.</p>
 </div>
 
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Q1 = NO</span><span class="v">Lớp chưa bao giờ được phát sinh — một Y/N dứt khoát, không có ở giữa.</span></div>
+  <div class="kv"><span class="k"><code>grep</code> CSS đã dựng</span><span class="v">Phép kiểm 1: tìm lớp chính xác trong <code>out.css</code>; <code>0</code> lượt nghĩa là nó không tồn tại.</span></div>
+  <div class="kv"><span class="k">Probe build</span><span class="v">Phép kiểm 2: dựng lại bằng config CỦA BẠN để mặc định của checker online không nói dối.</span></div>
+  <div class="kv"><span class="k"><code>getComputedStyle</code></span><span class="v">Phép kiểm 3: đọc giá trị trình duyệt thật sự áp — màu base, không phải 70% alpha.</span></div>
+  <div class="kv"><span class="k">Ngoài thang / chẻ ngang</span><span class="v">Hai trong bốn nguyên nhân Q1=NO: giá trị ngoài thang, hoặc tên lớp nối lúc chạy.</span></div>
+  <div class="kv"><span class="k">Tooling im lặng</span><span class="v">TS/ESLint/Prettier thấy <code>className</code> là chuỗi trần; chỉ Tailwind biết, và nó không phát ra gì.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Q1 trả lời một câu: CSS đã dựng có quy tắc cho lớp này không, có hay không?</li><li>Ba phép kiểm theo thứ tự: <code>grep out.css</code>, một probe build với chính config, rồi <code>getComputedStyle</code> trong trình duyệt.</li><li>Bốn nguyên nhân phổ biến của NO: glob content hỏng, tên lớp chẻ ngang lúc chạy, giá trị ngoài thang, bổ từ trên token không hỗ trợ.</li><li>Khi Q1 là NO thì lớp không tồn tại — không câu hỏi xuôi dòng nào hay <code>!important</code> nào tạo ra được nó.</li></ul>
+
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind — Detecting classes in source files</span><span class="lc-sub">tailwindcss.com/docs/detecting-classes-in-source-files — bốn nguyên nhân Q1=NO liệt kê nguyên trong trang này, đặc biệt phần &quot;Dynamic class names&quot;.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — getComputedStyle</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/API/Window/getComputedStyle — phép đo cuối, không thể sai vì nó đọc chính bảng kiểu trình duyệt đã áp.</span></span></div>
@@ -399,12 +451,25 @@ Thu tu PHAT SINH: mt-1 mt-10 mt-12 mt-16 mt-2 mt-20 mt-24 mt-3 mt-32 mt-4 mt-8
 <p>Because with 6,562 className strings carrying arbitrary values in this repo (the §C measurement), pulling up a browser for each would take a whole evening. Q2 exists so YOU can locate the break in your head <em>before</em> opening DevTools, so that when you do open it, it is to confirm rather than to search. The three kinds in the <code>lz-map</code> above are three hypotheses worth trying.</p>
 
 <div class="pitfall">
-<p><strong>Trap — reading the Computed panel instead of the Styles panel.</strong> The Computed panel gives you the <em>number</em> that applied; it does NOT tell you who applied it. You will see <code>margin-top: 2rem</code> and have no idea whether it came from <code>mt-8</code>, from an ordinary CSS rule, or from the default value itself. The Styles panel has strikethroughs; the Computed panel does not.</p>
+<p><strong>Trap — reading the Computed panel instead of the Styles panel.</strong> The Computed panel gives you the <em>number</em> that applied; collapsed, it does NOT tell you who applied it (Chromium lists the candidates only after you expand the row). You will see <code>margin-top: 2rem</code> and have no idea whether it came from <code>mt-8</code>, from an ordinary CSS rule, or from the default value itself. The Styles panel has strikethroughs; the Computed panel does not.</p>
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> When Q1 comes back YES (the rule exists) but the class still does not apply, DevTools&#39; Styles panel lists the winner at the TOP without a strikethrough and every loser below it struck through — and the losers' order is the generated CSS order, which explains why <code>mt-8</code> wins when reading the string with your eyes suggests <code>mt-32</code> should.</p>
+<p><strong>One sentence.</strong> When Q1 comes back YES (the rule exists) but the class still does not apply, DevTools&#39; Styles panel lists the winner at the TOP without a strikethrough and every loser below it struck through — and at equal specificity the panel lists rules in reverse of the generated order: the later a rule sits in the CSS, the higher it appears, which explains why <code>mt-8</code> is on top when reading the string with your eyes suggests <code>mt-32</code> should be.</p>
 </div>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Styles panel</span><span class="v">DevTools' per-element rule list; the winner sits at the top without a strikethrough.</span></div>
+  <div class="kv"><span class="k">Strikethrough</span><span class="v">The line through every overridden rule — the browser has already run the cascade for you.</span></div>
+  <div class="kv"><span class="k">Computed panel</span><span class="v">Shows the value that applied but NOT who applied it — no strikethroughs there.</span></div>
+  <div class="kv"><span class="k">String sort</span><span class="v">Tailwind orders utilities as text, so <code>mt-8</code> lands last and wins, not <code>mt-32</code>.</span></div>
+  <div class="kv"><span class="k">Three winners</span><span class="v">The override can be another utility, an ordinary CSS rule, or an inherited parent property.</span></div>
+  <div class="kv"><span class="k">Inherited property</span><span class="v">Nothing is struck through yet the value differs — <code>color</code>/<code>font-family</code> came from a parent.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>When Q1 is YES but the class still loses, the Styles panel names the winner at the top and strikes every loser through.</li><li>Read the Styles panel, not the Computed panel — only Styles shows who won.</li><li>At equal specificity the panel runs in reverse of the generated CSS: the rule emitted last sits on top, which is why <code>mt-8</code> beats <code>mt-32</code> despite the eye.</li><li>The winner is one of three kinds: another utility, an ordinary CSS rule, or an inherited property.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Chrome DevTools — CSS Overview and Styles pane</span><span class="lc-sub">developer.chrome.com/docs/devtools/css/reference — struck-through lines, the Cmd/Ctrl+Shift+C shortcut to pick an element, and the rule groups.</span></span></div>
@@ -481,12 +546,25 @@ Thu tu PHAT SINH: mt-1 mt-10 mt-12 mt-16 mt-2 mt-20 mt-24 mt-3 mt-32 mt-4 mt-8
 <p>Vì trong 6.562 chuỗi className có giá trị tuỳ ý ở kho này (bài §C phép đo), việc lôi ra một trình duyệt cho mỗi cái sẽ là một cả buổi tối. Q2 tồn tại để BẠN đoán được trong đầu chỗ hỏng ở đâu <em>trước</em> khi mở DevTools, sao cho khi mở là để xác nhận chứ không phải để tìm. Ba loại trong <code>lz-map</code> trên là ba giả thiết được đáng thử.</p>
 
 <div class="pitfall">
-<p><strong>Bẫy — đọc panel Computed thay vì panel Styles.</strong> Panel Computed cho bạn <em>số</em> đã áp; nó KHÔNG cho bạn biết ai đã áp nó. Bạn sẽ thấy <code>margin-top: 2rem</code> và không biết nó đến từ <code>mt-8</code>, hay từ một quy tắc CSS thường, hay từ chính giá trị mặc định. Panel Styles có dòng gạch; panel Computed không.</p>
+<p><strong>Bẫy — đọc panel Computed thay vì panel Styles.</strong> Panel Computed cho bạn <em>số</em> đã áp; khi còn gập, nó KHÔNG cho bạn biết ai đã áp nó (Chromium chỉ liệt kê các ứng viên khi bạn mở dòng ấy ra). Bạn sẽ thấy <code>margin-top: 2rem</code> và không biết nó đến từ <code>mt-8</code>, hay từ một quy tắc CSS thường, hay từ chính giá trị mặc định. Panel Styles có dòng gạch; panel Computed không.</p>
 </div>
 
 <div class="callout">
-<p><strong>Một câu.</strong> Khi Q1 trả về CÓ (rule tồn tại) nhưng lớp vẫn không áp, DevTools&#39; Styles panel liệt kê kẻ thắng ở TRÊN CÙNG mà không kẻ gạch và tất cả kẻ thua ở dưới với kẻ gạch — thứ tự các kẻ thua chính là thứ tự CSS phát sinh, giải thích được vì sao <code>mt-8</code> thắng khi bạn đọc chuỗi bằng mắt và nghĩ <code>mt-32</code> sẽ thắng.</p>
+<p><strong>Một câu.</strong> Khi Q1 trả về CÓ (rule tồn tại) nhưng lớp vẫn không áp, DevTools&#39; Styles panel liệt kê kẻ thắng ở TRÊN CÙNG mà không kẻ gạch và tất cả kẻ thua ở dưới với kẻ gạch — khi độ đặc hiệu bằng nhau, bảng xếp NGƯỢC thứ tự CSS phát sinh: quy tắc càng đứng sau trong CSS thì càng nằm cao, giải thích được vì sao <code>mt-8</code> ở trên cùng khi bạn đọc chuỗi bằng mắt và nghĩ <code>mt-32</code> sẽ thắng.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Styles panel</span><span class="v">Bảng quy tắc theo phần tử của DevTools; kẻ thắng ở trên cùng, không kẻ gạch.</span></div>
+  <div class="kv"><span class="k">Strikethrough</span><span class="v">Dòng gạch qua mọi quy tắc bị đè — trình duyệt đã chạy cascade thay bạn rồi.</span></div>
+  <div class="kv"><span class="k">Computed panel</span><span class="v">Cho giá trị đã áp nhưng KHÔNG cho biết ai áp — chỗ này không có dòng gạch.</span></div>
+  <div class="kv"><span class="k">String sort</span><span class="v">Tailwind sắp utility theo chuỗi, nên <code>mt-8</code> đứng cuối và thắng, không phải <code>mt-32</code>.</span></div>
+  <div class="kv"><span class="k">Ba kiểu kẻ thắng</span><span class="v">Kẻ đè có thể là một utility khác, một quy tắc CSS thường, hoặc thuộc tính cha kế thừa.</span></div>
+  <div class="kv"><span class="k">Thuộc tính kế thừa</span><span class="v">Không gì kẻ gạch mà giá trị vẫn khác — <code>color</code>/<code>font-family</code> đến từ cha.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Khi Q1 là CÓ nhưng lớp vẫn thua, Styles panel nêu tên kẻ thắng ở trên cùng và kẻ gạch mọi kẻ thua.</li><li>Đọc Styles panel, không phải Computed panel — chỉ Styles cho biết ai thắng.</li><li>Khi độ đặc hiệu bằng nhau, bảng xếp ngược thứ tự CSS phát sinh: quy tắc sinh sau cùng nằm trên cùng, nên <code>mt-8</code> thắng <code>mt-32</code> dù mắt nghĩ ngược lại.</li><li>Kẻ thắng là một trong ba kiểu: utility khác, quy tắc CSS thường, hoặc thuộc tính kế thừa.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Chrome DevTools — CSS Overview and Styles pane</span><span class="lc-sub">developer.chrome.com/docs/devtools/css/reference — dòng gạch, phím tắt Cmd/Ctrl+Shift+C để chọn phần tử, các nhóm rule.</span></span></div>
@@ -515,14 +593,14 @@ Thu tu PHAT SINH: mt-1 mt-10 mt-12 mt-16 mt-2 mt-20 mt-24 mt-3 mt-32 mt-4 mt-8
 .text-blue-500          { color: rgb(59,130,246); } specificity 0,1,0  &lt;- crossed
 </code></pre>
 
-<p>Read the two numbers in the &quot;Specificity&quot; column of DevTools (or count: <em>id, class-or-attribute, element</em>). Higher wins. Same-level ties fall through to Q4 (source order). This is not Tailwind rules — this is the CSS cascade algorithm that every rule participates in.</p>
+<p>Hover the selector in the Styles panel and DevTools shows its specificity in a small tooltip (or count: <em>id, class-or-attribute, element</em>). Higher wins. Same-level ties fall through to Q4 (source order). This is not Tailwind rules — this is the CSS cascade algorithm that every rule participates in.</p>
 
 <h3>Four ways to break the tie — ordered by cost</h3>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">REORDER the source (Q4)</span><span class="lz-d">Cost: nearly ZERO. Only applies when both sides have the SAME specificity. Example: two utilities in one string — let <code>cn()</code> resolve it. Another example: a single-class ordinary CSS rule losing to a utility because it was written BEFORE the Tailwind directives — move it below them.</span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">wrap <code>@layer</code> (Q4)</span><span class="lz-d">Cost: one line. Put the rule inside <code>@layer components</code> and Tailwind RELOCATES it between base and utilities (lesson 7.1). Use it only when you want utilities to <em>override</em> it — a component default that still allows an override, say.</span></div>
 <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">RAISE the specificity (Q3)</span><span class="lz-d">Cost: a longer selector. Applies when Q3 says the rival has HIGHER specificity. Example: <code>.card &gt; .card__body</code> overrides a single <code>.p-4</code> utility because 0,2,0 &gt; 0,1,0. Fix: restructure the HTML so no double class is needed, or accept that the utility simply is not specific enough.</span></div>
-<div class="lz-step"><span class="lz-k">4</span><span class="lz-t"><code>!important</code></span><span class="lz-d">Cost: every FUTURE utility on that same property now also has to be <code>!important</code>. Applies IF AND ONLY IF you do not control the rival selector (a third party, a UI library). In this repo the legitimate scope is so small that none of the 620 <code>.rich-content</code> rules needs it.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t"><code>!important</code></span><span class="lz-d">Cost: every FUTURE utility on that same property now also has to be <code>!important</code>. Applies IF AND ONLY IF you do not control the rival selector (a third party, a UI library). In this repo the legitimate scope is so small that none of the <code>.rich-content</code> rules needs it.</span></div>
 </div>
 
 <h3>Three real situations</h3>
@@ -537,32 +615,32 @@ Thu tu PHAT SINH: mt-1 mt-10 mt-12 mt-16 mt-2 mt-20 mt-24 mt-3 mt-32 mt-4 mt-8
 </div>
 <div class="lz-stage lz-badge">
 <span class="lz-node"><span class="lz-ntitle">Situation C</span><span class="lz-nsub">a library component with an inline style</span></span>
-<span class="lz-nbody">Q1 YES. Q2's winner is <code>element.style</code> (0,0,0, with the tie-breaker). Q3: every utility loses to an inline style. Fix: <strong>number 4</strong> — <code>!</code> Tailwind's prefix (<code>!mt-4</code>) — because you cannot edit that component's inline style. This is the ONLY legitimate case for <code>!important</code>.</span>
+<span class="lz-nbody">Q1 YES. Q2's winner is <code>element.style</code>. An inline style is not compared by specificity at all: the cascade settles it one step earlier, so it beats every selector, even an id. Fix: <strong>number 4</strong> — <code>!</code> Tailwind's prefix (<code>!mt-4</code>) — because you cannot edit that component's inline style. This is the ONLY legitimate case for <code>!important</code>.</span>
 </div>
 </div>
 
-<h3>Measured on 620 rules of <code>.rich-content</code></h3>
-<pre><code class="language-python"># chuyen tung quy tac thanh (do dac hieu, selector, dai)
-for m in re.finditer(r'\\.rich-content[^{}]*\\{', globals_css):
-    sel = m.group(0).rstrip('{').strip()
-    a = sel.count('#')
-    b = sel.count('.') + len(re.findall(r'\\[', sel)) + sel.count(':')
-    c = len(re.findall(r'\\b[a-z]+\\b', sel)) - sel.count('.') - sel.count('#')
-    ...
+<h3>Measured on every <code>.rich-content</code> selector</h3>
+<pre><code class="language-js">// tach selector bang postcss + postcss-selector-parser, dung regex la dem sai
+root.walkRules(rule => {
+  for (const sel of rule.selectors) {
+    if (!sel.includes('.rich-content')) continue
+    count[specificity(sel)]++        // id, class + attribute + pseudo-class, element
+  }
+})
 </code></pre>
 
-<div class="out">phan bo do dac hieu cua 620 quy tac .rich-content:
-  0,1,0 (chi mot lop)              :  40   &lt;- utility co the hoa
-  0,2,0 (hai lop hoac lop+attr)     :  87   &lt;- utility THUA vinh vien
-  0,1,1 (lop + phan tu)             : 128   &lt;- utility THUA vinh vien
-  0,2,1 (con chau + phan tu)        : 232   &lt;- utility THUA vinh vien
-  cao hon                           : 133
+<div class="out">phan bo do dac hieu cua 140 selector co .rich-content (postcss, globals.css ngay 24/08/2026):
+  0,1,0 (chi mot lop)               :   2   &lt;- utility co the hoa
+  0,1,1 va 0,1,2 (lop + phan tu)    :  35   &lt;- utility THUA vinh vien
+  0,2,0 (hai lop hoac lop+attr)     :  24   &lt;- utility THUA vinh vien
+  0,2,1 (con chau + phan tu)        :  23   &lt;- utility THUA vinh vien
+  cao hon                           :  56
 
-40 / 620 = 6,5% co the phi vi utility. 93,5% con lai la Q3 va Q4 khong voi toi.
+138 / 140 = 98,6% vuot do dac hieu cua mot utility.
 </div>
 
 <div class="callout">
-<p><strong>Why the 93.5% figure matters.</strong> It says that trying to &quot;override rich-content with a utility&quot; is a wrong model — not a Tailwind fault. The right way is to fix <code>.rich-content</code> or to use a DIFFERENT wrapper without <code>.rich-content</code>, rather than hammering each spot with <code>!important</code>.</p>
+<p><strong>Why the 98.6% figure matters.</strong> It says that trying to &quot;override rich-content with a utility&quot; is a wrong model — not a Tailwind fault. The right way is to fix <code>.rich-content</code> or to use a DIFFERENT wrapper without <code>.rich-content</code>, rather than hammering each spot with <code>!important</code>.</p>
 </div>
 
 <h3>The compact decision table</h3>
@@ -575,12 +653,25 @@ for m in re.finditer(r'\\.rich-content[^{}]*\\{', globals_css):
 </code></pre>
 
 <div class="pitfall">
-<p><strong>Trap — assuming <code>@layer</code> (lesson 7.1) &quot;settles every dispute&quot;.</strong> NO. It only helps when Q3 TIES. A <code>.rich-content .body</code> rule at specificity 0,2,1 wrapped in <code>@layer components</code> still loses to a <code>.text-red-500</code> at 0,1,0 if — and only if — the utility is generated later. <em>Specificity still decides before layers do.</em></p>
+<p><strong>Trap — assuming <code>@layer</code> (lesson 7.1) &quot;settles every dispute&quot;.</strong> NO. In Tailwind 3 it only helps when Q3 TIES. Measured: <code>.rich-content .body p</code> (0,2,1) wrapped in <code>@layer components</code> still BEATS <code>.text-red-500</code> (0,1,0), even though the utility is generated later, because Tailwind 3 strips the layer and specificity decides. In Tailwind 4 the answer flips: the layer is real, it is compared before specificity, and the utility wins.</p>
 </div>
 
 <div class="callout">
 <p><strong>One sentence.</strong> Q3 (specificity) and Q4 (source order) are considered in exactly that order, and the four ways to break a tie differ in cost by an order of magnitude — reordering the source is nearly free, <code>@layer</code> costs one line, raising specificity costs a longer selector, and <code>!important</code> costs you <em>every</em> future utility on that same property — so it is only worth it for third-party components you cannot edit.</p>
 </div>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Specificity (Q3)</span><span class="v">Counted as <em>id, class, element</em>; higher wins before source order is even considered.</span></div>
+  <div class="kv"><span class="k">Source order (Q4)</span><span class="v">The tie-breaker at EQUAL specificity — the later-emitted rule wins.</span></div>
+  <div class="kv"><span class="k">Reorder the source</span><span class="v">The cheapest fix (near-zero): let <code>cn()</code> resolve, or move a rule below the directives.</span></div>
+  <div class="kv"><span class="k"><code>@layer</code></span><span class="v">One line; relocates a rule between base and utilities — but only settles ties, never beats specificity.</span></div>
+  <div class="kv"><span class="k">Raise specificity</span><span class="v">A longer selector when the rival genuinely outranks you (Q3).</span></div>
+  <div class="kv"><span class="k"><code>!important</code> cost</span><span class="v">Every future utility on that property must also be <code>!important</code> — justified only for code you cannot edit.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>Q3 (specificity) is judged before Q4 (source order), and specificity always decides before layers do.</li><li>Four fixes, ordered by cost: reorder source (free), <code>@layer</code> (one line), raise specificity (longer selector), <code>!important</code> (very high).</li><li>In this repo 98.6% of the 140 <code>.rich-content</code> selectors out-specify a single-class utility — hammering them with utilities is the wrong model.</li><li><code>!important</code> is worth it only for third-party selectors (e.g. inline styles) you cannot change.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — CSS Specificity</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/Specificity — how to count <em>id, class, element</em>, and the tie-breaker table for comparing two selectors.</span></span></div>
@@ -600,14 +691,14 @@ for m in re.finditer(r'\\.rich-content[^{}]*\\{', globals_css):
 .text-blue-500          { color: rgb(59,130,246); } specificity 0,1,0  &lt;- crossed
 </code></pre>
 
-<p>Đọc hai con số trong cột &quot;Specificity&quot; của DevTools (hoặc đếm: <em>id, class-hoặc-attribute, element</em>). Cao hơn thắng. Hoà cùng cấp thì rơi xuống Q4 (thứ tự nguồn). Đây KHÔNG phải quy tắc của Tailwind — đây là thuật toán cascade của CSS mà mọi quy tắc đều tham gia.</p>
+<p>Rê chuột lên selector trong bảng Styles, DevTools hiện độ đặc hiệu trong một ô nhỏ (hoặc đếm: <em>id, class-hoặc-attribute, element</em>). Cao hơn thắng. Hoà cùng cấp thì rơi xuống Q4 (thứ tự nguồn). Đây KHÔNG phải quy tắc của Tailwind — đây là thuật toán cascade của CSS mà mọi quy tắc đều tham gia.</p>
 
 <h3>Bốn cách phá hoà — sắp theo chi phí</h3>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">SẮP LẠI nguồn (Q4)</span><span class="lz-d">Chi phí: gần bằng KHÔNG. Chỉ áp khi hai bên CÙNG độ đặc hiệu. Ví dụ: hai utility trong cùng chuỗi — cho <code>cn()</code> giải quyết. Ví dụ khác: một quy tắc CSS thường lớp-đơn thua utility vì viết TRƯỚC directives Tailwind — chuyển nó xuống dưới.</span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">wrap <code>@layer</code> (Q4)</span><span class="lz-d">Chi phí: một dòng. Đặt quy tắc trong <code>@layer components</code> và Tailwind DI DỜI nó vào giữa base và utilities (bài 7.1). Chỉ dùng khi bạn muốn utility <em>đè</em> nó — ví dụ default cho một component nhưng cho phép override.</span></div>
 <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">TĂNG độ đặc hiệu (Q3)</span><span class="lz-d">Chi phí: một selector dài hơn. Áp khi Q3 nói đối thủ có độ đặc hiệu CAO HƠN. Ví dụ: <code>.card &gt; .card__body</code> đè utility <code>.p-4</code> đơn vì 0,2,0 &gt; 0,1,0. Vá: đổi cấu trúc HTML để không cần double-class, hoặc chấp nhận rằng utility ĐANG không đủ đặc hiệu.</span></div>
-<div class="lz-step"><span class="lz-k">4</span><span class="lz-t"><code>!important</code></span><span class="lz-d">Chi phí: mọi utility TƯƠNG LAI trên cùng thuộc tính giờ cũng phải <code>!important</code>. Áp KHI VÀ CHỈ KHI: bạn không kiểm soát selector đối thủ (bên thứ ba, thư viện UI). Trong chính kho này, phạm vi hợp lệ nhỏ đến mức không có ví dụ nào trong 620 quy tắc <code>.rich-content</code> cần đến nó.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t"><code>!important</code></span><span class="lz-d">Chi phí: mọi utility TƯƠNG LAI trên cùng thuộc tính giờ cũng phải <code>!important</code>. Áp KHI VÀ CHỈ KHI: bạn không kiểm soát selector đối thủ (bên thứ ba, thư viện UI). Trong chính kho này, phạm vi hợp lệ nhỏ đến mức không có ví dụ nào trong các quy tắc <code>.rich-content</code> cần đến nó.</span></div>
 </div>
 
 <h3>Ba tình huống thật</h3>
@@ -622,32 +713,32 @@ for m in re.finditer(r'\\.rich-content[^{}]*\\{', globals_css):
 </div>
 <div class="lz-stage lz-badge">
 <span class="lz-node"><span class="lz-ntitle">Tình huống C</span><span class="lz-nsub">component thư viện với inline style</span></span>
-<span class="lz-nbody">Q1 CÓ. Q2 kẻ thắng là <code>element.style</code> (0,0,0,với tie-breaker). Q3 mọi utility đều thua inline style. Vá: <strong>số 4</strong> — <code>!</code> tiền tố của Tailwind (<code>!mt-4</code>) — vì bạn không sửa được inline style của component ấy. Đây là trường hợp DUY NHẤT hợp lệ cho <code>!important</code>.</span>
+<span class="lz-nbody">Q1 CÓ. Q2 kẻ thắng là <code>element.style</code>. Inline style không được so bằng độ đặc hiệu: cascade xử nó ở bậc trước đó, nên nó thắng mọi selector, kể cả id. Vá: <strong>số 4</strong> — <code>!</code> tiền tố của Tailwind (<code>!mt-4</code>) — vì bạn không sửa được inline style của component ấy. Đây là trường hợp DUY NHẤT hợp lệ cho <code>!important</code>.</span>
 </div>
 </div>
 
-<h3>Đo trên 620 quy tắc <code>.rich-content</code></h3>
-<pre><code class="language-python"># chuyen tung quy tac thanh (do dac hieu, selector, dai)
-for m in re.finditer(r'\\.rich-content[^{}]*\\{', globals_css):
-    sel = m.group(0).rstrip('{').strip()
-    a = sel.count('#')
-    b = sel.count('.') + len(re.findall(r'\\[', sel)) + sel.count(':')
-    c = len(re.findall(r'\\b[a-z]+\\b', sel)) - sel.count('.') - sel.count('#')
-    ...
+<h3>Đo trên mọi selector <code>.rich-content</code></h3>
+<pre><code class="language-js">// tach selector bang postcss + postcss-selector-parser, dung regex la dem sai
+root.walkRules(rule => {
+  for (const sel of rule.selectors) {
+    if (!sel.includes('.rich-content')) continue
+    count[specificity(sel)]++        // id, class + attribute + pseudo-class, element
+  }
+})
 </code></pre>
 
-<div class="out">phan bo do dac hieu cua 620 quy tac .rich-content:
-  0,1,0 (chi mot lop)              :  40   &lt;- utility co the hoa
-  0,2,0 (hai lop hoac lop+attr)     :  87   &lt;- utility THUA vinh vien
-  0,1,1 (lop + phan tu)             : 128   &lt;- utility THUA vinh vien
-  0,2,1 (con chau + phan tu)        : 232   &lt;- utility THUA vinh vien
-  cao hon                           : 133
+<div class="out">phan bo do dac hieu cua 140 selector co .rich-content (postcss, globals.css ngay 24/08/2026):
+  0,1,0 (chi mot lop)               :   2   &lt;- utility co the hoa
+  0,1,1 va 0,1,2 (lop + phan tu)    :  35   &lt;- utility THUA vinh vien
+  0,2,0 (hai lop hoac lop+attr)     :  24   &lt;- utility THUA vinh vien
+  0,2,1 (con chau + phan tu)        :  23   &lt;- utility THUA vinh vien
+  cao hon                           :  56
 
-40 / 620 = 6,5% co the phi vi utility. 93,5% con lai la Q3 va Q4 khong voi toi.
+138 / 140 = 98,6% vuot do dac hieu cua mot utility.
 </div>
 
 <div class="callout">
-<p><strong>Vì sao con số 93,5% quan trọng.</strong> Nó nói rằng cố &quot;ghi đè lên rich-content bằng utility&quot; là một mô hình sai — không phải một lỗi Tailwind. Cách đúng là sửa <code>.rich-content</code> hoặc dùng một wrapper KHÁC không có <code>.rich-content</code>, không phải đập từng chỗ một bằng <code>!important</code>.</p>
+<p><strong>Vì sao con số 98,6% quan trọng.</strong> Nó nói rằng cố &quot;ghi đè lên rich-content bằng utility&quot; là một mô hình sai — không phải một lỗi Tailwind. Cách đúng là sửa <code>.rich-content</code> hoặc dùng một wrapper KHÁC không có <code>.rich-content</code>, không phải đập từng chỗ một bằng <code>!important</code>.</p>
 </div>
 
 <h3>Bảng ra quyết định gọn</h3>
@@ -660,12 +751,25 @@ for m in re.finditer(r'\\.rich-content[^{}]*\\{', globals_css):
 </code></pre>
 
 <div class="pitfall">
-<p><strong>Bẫy — cho rằng <code>@layer</code> (bài 7.1) &quot;giải quyết mọi tranh chấp&quot;.</strong> KHÔNG. Nó chỉ giúp khi Q3 HOÀ. Một quy tắc <code>.rich-content .body</code> ở specificity 0,2,1 bọc vào <code>@layer components</code> vẫn thua một <code>.text-red-500</code> ở specificity 0,1,0 nếu — và chỉ nếu — utility phát sinh sau. <em>Đặc hiệu vẫn quyết định trước layer.</em></p>
+<p><strong>Bẫy — cho rằng <code>@layer</code> (bài 7.1) &quot;giải quyết mọi tranh chấp&quot;.</strong> KHÔNG. Ở Tailwind 3 nó chỉ giúp khi Q3 HOÀ. Đo thật: <code>.rich-content .body p</code> (0,2,1) bọc vào <code>@layer components</code> vẫn THẮNG <code>.text-red-500</code> (0,1,0), dù utility phát sinh sau, vì Tailwind 3 xoá chữ layer và độ đặc hiệu quyết định. Sang Tailwind 4 thì ngược lại: layer là thật, được so trước độ đặc hiệu, và utility thắng.</p>
 </div>
 
 <div class="callout">
 <p><strong>Một câu.</strong> Q3 (độ đặc hiệu) và Q4 (thứ tự nguồn) xét theo đúng thứ tự đó, và bốn cách phá hoà có chi phí khác nhau một bậc độ lớn — sắp lại nguồn thì gần miễn phí, <code>@layer</code> tốn một dòng, tăng độ đặc hiệu tốn một selector dài hơn, và <code>!important</code> tốn <em>mọi</em> utility tương lai trên cùng thuộc tính — nên nó chỉ xứng đáng cho các component bên thứ ba mà bạn không sửa được.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Specificity (Q3)</span><span class="v">Độ đặc hiệu — đếm theo <em>id, class, element</em>; cao hơn thắng trước khi xét thứ tự nguồn.</span></div>
+  <div class="kv"><span class="k">Source order (Q4)</span><span class="v">Thứ tự nguồn — tie-breaker khi độ đặc hiệu HOÀ: quy tắc phát sinh sau thắng.</span></div>
+  <div class="kv"><span class="k">Sắp lại nguồn</span><span class="v">Bản vá rẻ nhất (gần bằng không): để <code>cn()</code> giải quyết, hoặc chuyển quy tắc xuống dưới directives.</span></div>
+  <div class="kv"><span class="k"><code>@layer</code></span><span class="v">Một dòng; di dời quy tắc vào giữa base và utilities — nhưng chỉ phá HOÀ, không bao giờ thắng độ đặc hiệu.</span></div>
+  <div class="kv"><span class="k">Tăng độ đặc hiệu</span><span class="v">Một selector dài hơn khi đối thủ thật sự đặc hiệu hơn bạn (Q3).</span></div>
+  <div class="kv"><span class="k">Chi phí <code>!important</code></span><span class="v">Mọi utility tương lai trên thuộc tính đó cũng phải <code>!important</code> — chỉ đáng cho mã bạn không sửa được.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Q3 (độ đặc hiệu) xét trước Q4 (thứ tự nguồn), và độ đặc hiệu luôn quyết định trước layer.</li><li>Bốn cách vá, xếp theo chi phí: sắp lại nguồn (miễn phí), <code>@layer</code> (một dòng), tăng độ đặc hiệu (selector dài hơn), <code>!important</code> (rất cao).</li><li>Trong kho này 98,6% của 140 selector <code>.rich-content</code> vượt độ đặc hiệu một utility lớp-đơn — đập chúng bằng utility là mô hình sai.</li><li><code>!important</code> chỉ đáng cho selector bên thứ ba (ví dụ inline style) mà bạn không đổi được.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — CSS Specificity</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/Specificity — cách đếm <em>id, class, element</em>, và bảng tie-breaker khi so hai selector.</span></span></div>
@@ -779,7 +883,7 @@ const button = cva('...', { ... })
 <div class="out">Chuoi className co template literal (\${...}): 633
 Loi Q1 tiem tang (class-name chè ngang)      : 41   (co \${size}, \${color}...)
 Loi Q4 tiem tang (khong cn/twMerge quanh)    : 592  (76,3% - Chuong 4)
-cva() KHONG bọc cn()                         : 12   file
+cva()                                        : 0    (kho nay khong dung cva)
 </div>
 
 <div class="pitfall">
@@ -789,6 +893,19 @@ cva() KHONG bọc cn()                         : 12   file
 <div class="callout">
 <p><strong>One sentence.</strong> AI code generators produce three dangerous patterns — template concatenation splitting class names (a Q1 failure), variant objects that do not let consumers override properly (a Q4 failure), and <code>cva()</code> not wrapped in <code>cn()</code> (a Q4 failure for consumers) — all three are fixed in two lines with <code>cn()</code> plus a lookup table, and an ESLint rule catching these three at commit time is surer than any instruction in a system prompt.</p>
 </div>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Template concat</span><span class="v">Habit 1 — splitting a class name like <code>text-&lt;size&gt;</code> so Tailwind only ever sees <code>text-</code> (a Q1 fail).</span></div>
+  <div class="kv"><span class="k">Lookup table</span><span class="v">The fix for the split: map each value to a FULL class name so every name is scannable.</span></div>
+  <div class="kv"><span class="k"><code>cn()</code> / <code>twMerge</code></span><span class="v">Runs the merge Tailwind does not, so the right utility wins regardless of generation order.</span></div>
+  <div class="kv"><span class="k">Variant object</span><span class="v">Habit 2 — a styles map a consumer cannot override cleanly without <code>twMerge</code> (a Q4 fail).</span></div>
+  <div class="kv"><span class="k"><code>cva()</code></span><span class="v">Habit 3 — does NOT merge by default; must be wrapped in <code>cn()</code> or consumer overrides lose.</span></div>
+  <div class="kv"><span class="k">ESLint enforcement</span><span class="v">A commit-blocking rule — surer than a system-prompt instruction the model forgets by turn 3.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>76.3% of this repo's dynamic class strings bypass <code>twMerge</code> — the intersection of three AI-inherited habits.</li><li>Habit 1 splits class names (Q1 fail); habits 2 and 3 skip <code>twMerge</code> so consumer overrides lose (Q4 fail).</li><li>All three are fixed in two lines: <code>cn()</code> for merging plus a lookup table so full names are scannable.</li><li>An ESLint rule that blocks the commit is more reliable than any instruction in a system prompt.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">tailwind-merge</span><span class="lc-sub">github.com/dcastil/tailwind-merge — the library that does the job Tailwind does NOT: understanding how utilities relate (<code>p</code> overrides <code>px</code>, <code>my</code> overrides <code>mt/mb</code>).</span></span></div>
@@ -892,7 +1009,7 @@ const button = cva('...', { ... })
 <div class="out">Chuoi className co template literal (\${...}): 633
 Loi Q1 tiem tang (class-name chè ngang)      : 41   (co \${size}, \${color}...)
 Loi Q4 tiem tang (khong cn/twMerge quanh)    : 592  (76,3% - Chuong 4)
-cva() KHONG bọc cn()                         : 12   file
+cva()                                        : 0    (kho nay khong dung cva)
 </div>
 
 <div class="pitfall">
@@ -902,6 +1019,19 @@ cva() KHONG bọc cn()                         : 12   file
 <div class="callout">
 <p><strong>Một câu.</strong> Máy sinh mã AI ra ba pattern nguy hiểm — template concat làm class-name chẻ ngang (Q1 fail), variant object không cho consumer override đúng cách (Q4 fail), và <code>cva()</code> không bọc <code>cn()</code> (Q4 fail cho consumers) — cả ba đều vá trong hai dòng bằng <code>cn()</code> plus một bảng lookup, và ESLint rule bắt được ba pattern này ở commit-time chắc chắn hơn mọi lời hướng dẫn trong system prompt.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Template concat</span><span class="v">Thói quen 1 — chẻ tên lớp như <code>text-&lt;size&gt;</code> khiến Tailwind chỉ thấy <code>text-</code> (Q1 fail).</span></div>
+  <div class="kv"><span class="k">Lookup table</span><span class="v">Bản vá cho việc chẻ: ánh xạ mỗi giá trị sang tên lớp ĐẦY ĐỦ để mọi tên quét được.</span></div>
+  <div class="kv"><span class="k"><code>cn()</code> / <code>twMerge</code></span><span class="v">Chạy phép merge Tailwind không làm, để đúng utility thắng bất kể thứ tự phát sinh.</span></div>
+  <div class="kv"><span class="k">Variant object</span><span class="v">Thói quen 2 — bảng styles mà consumer không override sạch được nếu thiếu <code>twMerge</code> (Q4 fail).</span></div>
+  <div class="kv"><span class="k"><code>cva()</code></span><span class="v">Thói quen 3 — KHÔNG merge mặc định; phải bọc <code>cn()</code> kẻo override của consumer thua.</span></div>
+  <div class="kv"><span class="k">ESLint enforcement</span><span class="v">Một rule chặn commit — chắc hơn lời hướng dẫn trong system prompt mà model quên ở lượt 3.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>76,3% chuỗi lớp động của kho này bỏ qua <code>twMerge</code> — giao của ba thói quen AI thừa hưởng.</li><li>Thói quen 1 chẻ tên lớp (Q1 fail); thói quen 2 và 3 bỏ <code>twMerge</code> nên override của consumer thua (Q4 fail).</li><li>Cả ba đều vá trong hai dòng: <code>cn()</code> để merge cộng một lookup table để tên đầy đủ quét được.</li><li>Một ESLint rule chặn commit đáng tin hơn mọi lời hướng dẫn trong system prompt.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">tailwind-merge</span><span class="lc-sub">github.com/dcastil/tailwind-merge — thư viện làm việc Tailwind KHÔNG làm: hiểu quan hệ giữa các utility (<code>p</code> nuốt <code>px</code>, <code>my</code> nuốt <code>mt/mb</code>).</span></span></div>
@@ -927,7 +1057,7 @@ cva() KHONG bọc cn()                         : 12   file
 <div class="lz-layer"><span class="lz-lname">10.1 — the four-question tree</span><span class="lz-lnote">Q1 rule generated · Q2 who overrides it · Q3 specificity · Q4 source order. None of them is &quot;try !important&quot;</span></div>
 <div class="lz-layer"><span class="lz-lname">10.2 — Q1</span><span class="lz-lnote">three checks: grep out.css, generate a probe with your own config, read getComputedStyle. Four causes of Q1=NO</span></div>
 <div class="lz-layer"><span class="lz-lname">10.3 — Q2</span><span class="lz-lnote">The DevTools Styles panel strikes through every loser; the winner sits at the top. The Computed panel does NOT tell you who won</span></div>
-<div class="lz-layer"><span class="lz-lname">10.4 — Q3 and Q4</span><span class="lz-lnote">four ways to break a tie, ordered by cost: reorder the source, @layer, raise specificity, !important. 93.5% of the 620 .rich-content rules out-specify the utilities</span></div>
+<div class="lz-layer"><span class="lz-lname">10.4 — Q3 and Q4</span><span class="lz-lnote">four ways to break a tie, ordered by cost: reorder the source, @layer, raise specificity, !important. 98.6% of the 140 .rich-content selectors out-specify the utilities</span></div>
 <div class="lz-layer"><span class="lz-lname">10.5 — the AI trap</span><span class="lz-lnote">three patterns: template concatenation splitting class names, variant objects without cn(), cva() not wrapped in cn(). An ESLint rule blocking the commit is surer than prompt engineering</span></div>
 </div>
 </div>
@@ -939,7 +1069,7 @@ cva() KHONG bọc cn()                         : 12   file
 <div class="lz-layer"><span class="lz-lname">10.1 — cây bốn câu</span><span class="lz-lnote">Q1 rule generated · Q2 who overrides it · Q3 specificity · Q4 source order. Không câu nào là &quot;thử !important&quot;</span></div>
 <div class="lz-layer"><span class="lz-lname">10.2 — Q1</span><span class="lz-lnote">ba phép kiểm: grep out.css, sinh probe với chính config, đọc getComputedStyle. Bốn nguyên nhân Q1=NO</span></div>
 <div class="lz-layer"><span class="lz-lname">10.3 — Q2</span><span class="lz-lnote">DevTools Styles panel gạch mọi kẻ thua; kẻ thắng ở trên cùng. Panel Computed KHÔNG cho biết ai thắng</span></div>
-<div class="lz-layer"><span class="lz-lname">10.4 — Q3 và Q4</span><span class="lz-lnote">bốn cách phá hoà xếp theo chi phí: sắp lại nguồn, @layer, tăng specificity, !important. 93,5% của 620 rule .rich-content ở specificity vượt utility</span></div>
+<div class="lz-layer"><span class="lz-lname">10.4 — Q3 và Q4</span><span class="lz-lnote">bốn cách phá hoà xếp theo chi phí: sắp lại nguồn, @layer, tăng specificity, !important. 98,6% của 140 selector .rich-content vượt độ đặc hiệu của utility</span></div>
 <div class="lz-layer"><span class="lz-lname">10.5 — bẫy AI</span><span class="lz-lnote">ba pattern: template concat làm class-name chẻ ngang, variant object không cn(), cva() không bọc cn(). ESLint rule chặn commit chắc hơn prompt engineering</span></div>
 </div>
 </div>
@@ -981,9 +1111,9 @@ cva() KHONG bọc cn()                         : 12   file
             points: 1,
           },
           {
-            question: 'A rule in `@layer components` at specificity 0,2,1 is still overridden by a `.text-red-500` utility at 0,1,0. Why?|||Một quy tắc trong `@layer components` ở độ đặc hiệu 0,2,1 vẫn bị `.text-red-500` ở 0,1,0 đè. Vì sao?',
+            question: 'Tailwind 3: a colleague says a 0,2,1 rule inside `@layer components` is overridden by `.text-red-500` at 0,1,0. Is that right?|||Tailwind 3: một đồng nghiệp nói quy tắc 0,2,1 đặt trong `@layer components` bị `.text-red-500` ở 0,1,0 đè. Đúng không?',
             options: [
-              'It is NOT — `@layer` only decides ties on specificity. The 0,2,1 rule wins against the 0,1,0 utility regardless of which layer either sits in|||KHÔNG — `@layer` chỉ quyết định khi độ đặc hiệu HOÀ. Quy tắc 0,2,1 thắng utility 0,1,0 bất kể mỗi cái nằm ở layer nào',
+              'No — Tailwind 3 strips `@layer`, so specificity decides and 0,2,1 wins. Tailwind 4 keeps real layers, and there the utility wins|||Không — Tailwind 3 xoá `@layer` nên độ đặc hiệu quyết định, 0,2,1 thắng. Tailwind 4 giữ layer thật thì tiện ích mới thắng',
               'Because Tailwind strips @layer at build time so it does nothing|||Vì Tailwind xoá @layer lúc dựng nên nó không làm gì',
               'Because utilities always win against custom CSS|||Vì utility luôn thắng CSS tuỳ biến',
               'Because `text-red-500` is emitted after the layer block|||Vì `text-red-500` phát sinh sau khối layer',
@@ -992,12 +1122,12 @@ cva() KHONG bọc cn()                         : 12   file
             points: 1,
           },
           {
-            question: 'Of 620 hand-written `.rich-content` rules, how many can be tied by a single-class utility?|||Trong 620 quy tắc `.rich-content` viết tay, bao nhiêu cái có thể HOÀ với một utility lớp-đơn?',
+            question: 'Of the 140 hand-written `.rich-content` selectors, how many can be tied by a single-class utility?|||Trong 140 selector `.rich-content` viết tay, bao nhiêu cái có thể HOÀ với một utility lớp-đơn?',
             options: [
-              '40 out of 620 (6.5%). The other 580 use descendant or double-class selectors that outrank a 0,1,0 utility on specificity from anywhere — utility cannot reach them|||40 trên 620 (6,5%). 580 cái còn lại dùng selector con cháu hoặc hai-lớp vượt utility 0,1,0 về độ đặc hiệu ở bất cứ đâu — utility không tới được',
-              'All 620 — every rule can be tied by adding more utility classes|||Cả 620 — mọi quy tắc đều tie được bằng cách thêm utility',
+              'Two, the ones that style the wrapper itself. The other 138 add an element or a second class, so they outrank 0,1,0|||Hai cái, đều đặt kiểu cho chính khối bọc. 138 cái còn lại thêm phần tử hoặc lớp thứ hai nên vượt 0,1,0',
+              'All 140 — any rule can be tied by adding more utility classes to the same element|||Cả 140 — quy tắc nào cũng hoà được nếu thêm đủ nhiều lớp utility lên cùng một thẻ',
               'None — utility can never override hand-written CSS|||Không cái nào — utility không bao giờ đè được CSS viết tay',
-              '620 — that is what @layer is for|||620 — đó là chức năng của @layer',
+              'All 140 — wrapping them in @layer components lowers every one of them to 0,1,0|||Cả 140 — bọc chúng vào @layer components là hạ tất cả xuống còn 0,1,0',
             ],
             correctIndex: 0,
             points: 1,

@@ -125,18 +125,18 @@ primary sm      rgb(228, 230, 235)  on rgb(48, 48, 49)     14px  ratio=10,56 PAS
 
 <pre><code class="language-python">for v in range(256):
     h = '#%02x%02x%02x' % (v, v, v)
-    if ratio(h, bg) &gt;= 4.5: best = h    # darkest that still passes, on light bg
+    if ratio(h, bg) &gt;= 4.5: best = h    # lightest that still passes, on light bg
 </code></pre>
 
-<div class="out">darkest neutral grey reaching 4,5 on #f0f2f5 (light surface) -> #6e6e6e  (4,55)
-darkest neutral grey reaching 4,5 on #ffffff (light card)    -> #767676  (4,54)
-lightest neutral grey reaching 4,5 on #303031 (dark surface) -> #979797  (4,51)
+<div class="out">lightest neutral grey reaching 4,5 on #f0f2f5 (light surface) -> #6e6e6e  (4,55)
+lightest neutral grey reaching 4,5 on #ffffff (light card)    -> #767676  (4,54)
+darkest neutral grey reaching 4,5 on #303031 (dark surface) -> #979797  (4,51)
 
 current #8a8d91:  on #f0f2f5 = 2,97      on #303031 = 3,95
 </div>
 
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">light theme: <code>#8a8d91</code> → <code>#6e6e6e</code></span><span class="lz-d">Chosen against the <em>surface</em>, not the card, because surface is the harder background — the same value then scores 5.4 on white. One value covers both placements.</span></div>
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">light theme: <code>#8a8d91</code> → <code>#6e6e6e</code></span><span class="lz-d">Chosen against the <em>surface</em>, not the card, because surface is the harder background — the same value then scores 5.10 on white. One value covers both placements.</span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">dark theme: <code>#8a8d91</code> → <code>#979797</code></span><span class="lz-d">The token stops being theme-independent, which is the actual defect. Its lightness has to move in opposite directions for the two backgrounds; one hex cannot do both.</span></div>
 <div class="lz-step"><span class="lz-k">✓</span><span class="lz-t">2,537 call sites, zero touched</span><span class="lz-d">This is Chapter 6&#39;s mechanism collecting its dividend: because every one of those uses reads <code>var(--text-muted)</code>, two lines in <code>globals.css</code> fix all of them, and no <code>.tsx</code> file changes.</span></div>
 </div>
@@ -148,6 +148,18 @@ current #8a8d91:  on #f0f2f5 = 2,97      on #303031 = 3,95
 <div class="callout">
 <p><strong>One sentence.</strong> Of twelve real text-on-background combinations in this palette, nine pass AA and the three that fail are all <code>--text-muted</code> — the only text token holding the same hex in both themes — which is used 2,537 times, 1,169 of them at 12px or 14px, and is fixed by changing two lines rather than 2,537 call sites.</p>
 </div>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">WCAG AA</span><span class="v">The contrast standard: 4.5:1 for normal text, 3:1 for large text.</span></div>
+  <div class="kv"><span class="k">Contrast ratio</span><span class="v">The computed luminance ratio between text and its background, from 1:1 to 21:1.</span></div>
+  <div class="kv"><span class="k"><code>--text-muted</code></span><span class="v">The one text token holding the same hex in both themes — all three failing combinations use it.</span></div>
+  <div class="kv"><span class="k">Design token</span><span class="v">A named colour variable; fixing it changes every call site at once.</span></div>
+  <div class="kv"><span class="k">Call site vs token</span><span class="v">2,537 uses are all driven by two token declarations — so the fix is two lines, not 2,537 edits.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>Of twelve real text-on-background combinations, nine pass AA.</li><li>All three failures are <code>--text-muted</code> — the only text token sharing one hex across both themes.</li><li>It is used 2,537 times, 1,169 of those at 12px or 14px, where contrast matters most.</li><li>Because it is a token, the fix is two lines (the declarations), not 2,537 call sites — the payoff of centralising colour.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — Contrast (Minimum), 1.4.3</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/contrast-minimum — the 4.5 and 3.0 thresholds, the definition of &quot;large&quot; text, and exactly which text is exempt.</span></span></div>
@@ -259,18 +271,18 @@ primary sm      rgb(228, 230, 235)  tren rgb(48, 48, 49)     14px  ti so=10,56 D
 
 <pre><code class="language-python">for v in range(256):
     h = '#%02x%02x%02x' % (v, v, v)
-    if ratio(h, bg) &gt;= 4.5: best = h    # dam nhat ma van dat, tren nen sang
+    if ratio(h, bg) &gt;= 4.5: best = h    # sang nhat ma van dat, tren nen sang
 </code></pre>
 
-<div class="out">xam trung tinh DAM nhat dat 4,5 tren #f0f2f5 (surface sang) -> #6e6e6e  (4,55)
-xam trung tinh DAM nhat dat 4,5 tren #ffffff (card sang)    -> #767676  (4,54)
-xam trung tinh SANG nhat dat 4,5 tren #303031 (surface toi) -> #979797  (4,51)
+<div class="out">xam trung tinh SANG nhat dat 4,5 tren #f0f2f5 (surface sang) -> #6e6e6e  (4,55)
+xam trung tinh SANG nhat dat 4,5 tren #ffffff (card sang)    -> #767676  (4,54)
+xam trung tinh DAM nhat dat 4,5 tren #303031 (surface toi) -> #979797  (4,51)
 
 hien tai #8a8d91:  tren #f0f2f5 = 2,97      tren #303031 = 3,95
 </div>
 
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">theme sáng: <code>#8a8d91</code> → <code>#6e6e6e</code></span><span class="lz-d">Chọn theo nền <em>surface</em> chứ không theo card, vì surface là nền KHÓ hơn — cùng giá trị ấy khi đặt trên nền trắng cho 5,4. Một giá trị phủ cả hai chỗ.</span></div>
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">theme sáng: <code>#8a8d91</code> → <code>#6e6e6e</code></span><span class="lz-d">Chọn theo nền <em>surface</em> chứ không theo card, vì surface là nền KHÓ hơn — cùng giá trị ấy khi đặt trên nền trắng cho 5,10. Một giá trị phủ cả hai chỗ.</span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">theme tối: <code>#8a8d91</code> → <code>#979797</code></span><span class="lz-d">Token thôi độc-lập-với-theme, mà đó CHÍNH LÀ khiếm khuyết. Độ sáng của nó phải đi theo hai hướng NGƯỢC nhau cho hai nền; một mã hex không làm được cả hai.</span></div>
 <div class="lz-step"><span class="lz-k">✓</span><span class="lz-t">2.537 chỗ gọi, KHÔNG đụng cái nào</span><span class="lz-d">Đây là cơ chế của Chương 6 đang thu lãi: vì mọi lượt dùng đều đọc <code>var(--text-muted)</code>, hai dòng trong <code>globals.css</code> vá hết, và KHÔNG file <code>.tsx</code> nào phải đổi.</span></div>
 </div>
@@ -282,6 +294,18 @@ hien tai #8a8d91:  tren #f0f2f5 = 2,97      tren #303031 = 3,95
 <div class="callout">
 <p><strong>Một câu.</strong> Trong mười hai tổ hợp chữ-trên-nền thật của bảng màu này, chín cái đạt AA và ba cái trượt đều là <code>--text-muted</code> — token chữ DUY NHẤT giữ nguyên một mã hex ở cả hai theme — vốn được dùng 2.537 lần, trong đó 1.169 lần ở cỡ 12px hoặc 14px, và được vá bằng cách đổi HAI DÒNG chứ không phải 2.537 chỗ gọi.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">WCAG AA</span><span class="v">Chuẩn tương phản: 4,5:1 cho chữ thường, 3:1 cho chữ lớn.</span></div>
+  <div class="kv"><span class="k">Contrast ratio (tỉ số tương phản)</span><span class="v">Tỉ số độ chói tính được giữa chữ và nền, từ 1:1 tới 21:1.</span></div>
+  <div class="kv"><span class="k"><code>--text-muted</code></span><span class="v">Token chữ duy nhất giữ cùng mã hex ở cả hai theme — cả ba tổ hợp trượt đều dùng nó.</span></div>
+  <div class="kv"><span class="k">Design token</span><span class="v">Biến màu có tên; vá nó là đổi mọi chỗ gọi cùng lúc.</span></div>
+  <div class="kv"><span class="k">Call site vs token</span><span class="v">2.537 lượt dùng đều do hai dòng khai token điều khiển — nên cú vá là hai dòng, không phải 2.537 lần sửa.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Trong mười hai tổ hợp chữ-trên-nền thật, chín cái đạt AA.</li><li>Cả ba cái trượt đều là <code>--text-muted</code> — token chữ duy nhất dùng chung một mã hex ở cả hai theme.</li><li>Nó được dùng 2.537 lần, 1.169 trong số đó ở cỡ 12px hoặc 14px, nơi tương phản quan trọng nhất.</li><li>Vì là token, cú vá là hai dòng (các dòng khai), không phải 2.537 chỗ gọi — phần thưởng của việc tập trung màu.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — Contrast (Minimum), 1.4.3</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/contrast-minimum — ngưỡng 4,5 và 3,0, định nghĩa chữ &quot;lớn&quot;, và chính xác chữ nào được miễn trừ.</span></span></div>
@@ -372,7 +396,7 @@ hex duoc chan nhung khong con dung nua : 0
 </div>
 
 <div class="callout ok">
-<p><strong>The guard is still complete.</strong> Zero gaps and zero stale entries, sixteen days after it was written. The one guarded hex that is not below 1.5 is <code>#1c2f52</code> at 1.53 — just over the line, and harmless to include. This is what a maintained snapshot looks like, and it is worth stating plainly: <em>the audit went looking for a hole and did not find one.</em></p>
+<p><strong>The guard was complete when this was measured</strong> (24/08/2026): zero gaps and zero stale entries, sixteen days after it was written. Re-run three months later, in November 2026, the same script found fourteen unguarded dark hexes and four stale entries — a hand-kept list only covers what existed the day it was written, so the check has to be scheduled. The one guarded hex that is not below 1.5 is <code>#1c2f52</code> at 1.53 — just over the line, and harmless to include. This is what a maintained snapshot looks like, and it is worth stating plainly: <em>the audit went looking for a hole and did not find one.</em></p>
 </div>
 
 <h3>Where it can still leak</h3>
@@ -391,8 +415,20 @@ hex duoc chan nhung khong con dung nua : 0
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> A dark background from one file plus a theme-aware text token from another produced a 1.16 contrast ratio across 142 files, and the fix was not to edit those files but to re-declare the theme variables on the dark surfaces themselves — a self-enforcing rule that today still covers all 51 arbitrary dark hexes with zero gaps, leaking only where a variant prefix creates a class name the guard selector cannot match.</p>
+<p><strong>One sentence.</strong> A dark background from one file plus a theme-aware text token from another produced a 1.16 contrast ratio across 142 files, and the fix was not to edit those files but to re-declare the theme variables on the dark surfaces themselves — a rule that covered all 51 arbitrary dark hexes with zero gaps when it was measured in August 2026, leaking only where a variant prefix creates a class name the guard selector cannot match.</p>
 </div>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">1.16 contrast ratio</span><span class="v">Near-invisible text — a theme-aware token sitting on a hardcoded dark background that it did not expect.</span></div>
+  <div class="kv"><span class="k">Theme-aware token</span><span class="v">A variable whose value flips between light and dark themes; wrong when the surface is dark but the context is not.</span></div>
+  <div class="kv"><span class="k">Re-declaring variables</span><span class="v">The fix: set the theme variables again on the dark surface itself, so text picks the right value locally.</span></div>
+  <div class="kv"><span class="k">Self-enforcing rule</span><span class="v">A guard placed on the dark surface itself, so any text put there is fixed without touching it. New hexes still have to be added to its list: 51 of 51 in August 2026, 14 missing by November.</span></div>
+  <div class="kv"><span class="k">Guard selector leak</span><span class="v">The one gap: a variant prefix makes a class name the guard's selector cannot match.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>A dark background from one file plus a theme-aware text token from another gave a 1.16 contrast ratio across 142 files.</li><li>The fix was not editing 142 files but re-declaring the theme variables on the dark surfaces themselves.</li><li>That rule covered all 51 arbitrary dark hexes in August 2026; by November fourteen new ones were missing, so the audit has to run on a schedule.</li><li>It also leaks where a variant prefix creates a class name the guard selector cannot match.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — using CSS custom properties</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties — the inheritance behaviour that makes re-declaring on a container reach every descendant.</span></span></div>
@@ -492,8 +528,20 @@ hex duoc chan nhung khong con dung nua : 0
 </div>
 
 <div class="callout">
-<p><strong>Một câu.</strong> Một nền tối từ file này cộng một token chữ theo-theme từ file khác đã tạo ra tỉ số tương phản 1,16 trải khắp 142 file, và bản vá KHÔNG phải là sửa 142 file ấy mà là khai lại các biến theme ngay trên chính các bề mặt tối — một quy tắc tự thi hành mà hôm nay vẫn phủ đủ cả 51 mã hex tối tuỳ ý với KHÔNG chỗ hở, chỉ rò ở chỗ một tiền tố biến thể tạo ra tên lớp mà selector chắn không khớp nổi.</p>
+<p><strong>Một câu.</strong> Một nền tối từ file này cộng một token chữ theo-theme từ file khác đã tạo ra tỉ số tương phản 1,16 trải khắp 142 file, và bản vá KHÔNG phải là sửa 142 file ấy mà là khai lại các biến theme ngay trên chính các bề mặt tối — một quy tắc mà lúc đo tháng 8/2026 phủ đủ cả 51 mã hex tối tuỳ ý với KHÔNG chỗ hở, chỉ rò ở chỗ một tiền tố biến thể tạo ra tên lớp mà selector chắn không khớp nổi.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Tỉ số tương phản 1,16</span><span class="v">Chữ gần như vô hình — một token theo-theme nằm trên nền tối cứng mà nó không ngờ tới.</span></div>
+  <div class="kv"><span class="k">Theme-aware token (token theo-theme)</span><span class="v">Biến có giá trị lật giữa theme sáng và tối; sai khi bề mặt tối nhưng ngữ cảnh thì không.</span></div>
+  <div class="kv"><span class="k">Re-declaring variables (khai lại biến)</span><span class="v">Cú vá: đặt lại các biến theme ngay trên bề mặt tối, để chữ chọn đúng giá trị cục bộ.</span></div>
+  <div class="kv"><span class="k">Self-enforcing rule (quy tắc tự thi hành)</span><span class="v">Lưới chắn đặt ngay trên bề mặt tối, nên chữ nào nằm trên đó cũng được sửa mà không phải đụng tới. Mã màu mới thì vẫn phải thêm vào danh sách: tháng 8/2026 đủ 51 trên 51, tới tháng 11 thiếu 14.</span></div>
+  <div class="kv"><span class="k">Guard selector leak (rò qua selector chắn)</span><span class="v">Chỗ hở duy nhất: một tiền tố biến thể tạo tên lớp mà selector của lưới chắn không khớp nổi.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Một nền tối từ file này cộng token chữ theo-theme từ file khác cho tỉ số tương phản 1,16 trải khắp 142 file.</li><li>Cú vá không phải sửa 142 file mà là khai lại các biến theme ngay trên chính các bề mặt tối.</li><li>Quy tắc ấy phủ đủ 51 mã hex tối tuỳ ý vào tháng 8/2026; tới tháng 11 đã thiếu 14 mã mới, nên phép soát phải chạy định kỳ.</li><li>Nó còn rò ở chỗ một tiền tố biến thể tạo tên lớp mà selector chắn không khớp.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — dùng thuộc tính tuỳ biến CSS</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties — hành vi KẾ THỪA khiến việc khai lại trên vùng chứa với tới mọi con cháu.</span></span></div>
@@ -613,6 +661,19 @@ placeholder:text-text-muted/60     7  &lt;- variant placeholder: chay chuong 6
 <p><strong>One sentence.</strong> 0.28% of the static classes in this repo resolve to NOTHING, but that small number hides a concentrated structure: 81 uses are the alpha-on-a-bare- <code>var()</code> group Chapter 6 measured, 76 uses are a <code>bg-elevated</code> token that was never declared, 13 uses need an uninstalled plugin, 18 uses are off-scale values, and 25 uses are Tailwind syntax wrong by a single digit — each group a defect spread across many files with no signal to respond to.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Resolves to nothing</span><span class="v">A class name that is valid text but generates no CSS rule — silently does nothing at runtime.</span></div>
+  <div class="kv"><span class="k">Alpha-on-bare-<code>var()</code></span><span class="v">81 uses where an opacity modifier is applied to a plain <code>var()</code> colour Tailwind cannot split (measured in Chapter 6).</span></div>
+  <div class="kv"><span class="k">Undeclared token</span><span class="v">76 uses of <code>bg-elevated</code>, a token name that was never defined.</span></div>
+  <div class="kv"><span class="k">Uninstalled plugin</span><span class="v">13 uses needing a plugin that is not in the config, so the utility is never generated.</span></div>
+  <div class="kv"><span class="k">Off-scale / one-digit typo</span><span class="v">18 off-scale values and 25 syntax errors wrong by a single digit.</span></div>
+  <div class="kv"><span class="k">No signal</span><span class="v">None of these throw — a dead class is indistinguishable from a working one without an audit.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>Only 0.28% of static classes resolve to nothing — but the small number hides a concentrated structure.</li><li>Five groups: 81 alpha-on-bare-<code>var()</code>, 76 undeclared <code>bg-elevated</code>, 13 needing an uninstalled plugin, 18 off-scale, 25 one-digit syntax errors.</li><li>Each group is one defect spread across many files, not scattered noise.</li><li>None produce a runtime signal, so finding them needs an audit of the built output against the source — not the browser.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">eslint-plugin-tailwindcss</span><span class="lc-sub">github.com/francoismassart/eslint-plugin-tailwindcss — the rule <code>no-custom-classname</code> catches A/B/D/E in the IDE, along with a few other rules worth turning on, such as <code>classnames-order</code>.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind — Detecting classes in source files</span><span class="lc-sub">tailwindcss.com/docs/detecting-classes-in-source-files — the official page on when a class is NOT generated, including the split template-literal case measured in lesson 0.1.</span></span></div>
@@ -721,6 +782,19 @@ placeholder:text-text-muted/60     7  &lt;- variant placeholder: chay chuong 6
 <p><strong>Một câu.</strong> 0,28% các lớp tĩnh trong kho này phân giải thành KHÔNG GÌ, nhưng con số nhỏ ấy che một cấu trúc tập trung: 81 lượt là nhóm alpha trên <code>var()</code> mà Chương 6 đã đo, 76 lượt là một token <code>bg-elevated</code> chưa bao giờ khai, 13 lượt cần một plugin không cài, 18 lượt là giá trị ngoài thang, và 25 lượt là cú pháp Tailwind viết sai một chữ số — mỗi nhóm là một khiếm khuyết trải khắp nhiều file mà không có tín hiệu nào để đáp lại.</p>
 </div>
 
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Resolves to nothing (phân giải thành không gì)</span><span class="v">Tên lớp là văn bản hợp lệ nhưng không sinh quy tắc CSS nào — âm thầm không làm gì lúc chạy.</span></div>
+  <div class="kv"><span class="k">Alpha-on-bare-<code>var()</code></span><span class="v">81 lượt áp bộ chỉnh độ mờ lên một màu <code>var()</code> trần mà Tailwind không chẻ được (đo ở Chương 6).</span></div>
+  <div class="kv"><span class="k">Undeclared token (token chưa khai)</span><span class="v">76 lượt dùng <code>bg-elevated</code>, một tên token chưa bao giờ được định nghĩa.</span></div>
+  <div class="kv"><span class="k">Uninstalled plugin (plugin không cài)</span><span class="v">13 lượt cần một plugin không có trong config, nên tiện ích không bao giờ được sinh.</span></div>
+  <div class="kv"><span class="k">Off-scale / gõ sai một chữ số</span><span class="v">18 giá trị ngoài thang và 25 lỗi cú pháp sai đúng một chữ số.</span></div>
+  <div class="kv"><span class="k">No signal (không tín hiệu)</span><span class="v">Không cái nào ném lỗi — một lớp chết không phân biệt được với lớp chạy nếu không soát.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Chỉ 0,28% lớp tĩnh phân giải thành không gì — nhưng con số nhỏ che một cấu trúc tập trung.</li><li>Năm nhóm: 81 alpha-trên-<code>var()</code>-trần, 76 <code>bg-elevated</code> chưa khai, 13 cần plugin không cài, 18 ngoài thang, 25 lỗi cú pháp một chữ số.</li><li>Mỗi nhóm là một khiếm khuyết trải khắp nhiều file, không phải nhiễu rải rác.</li><li>Không cái nào cho tín hiệu lúc chạy, nên tìm chúng cần soát đầu ra đã dựng đối chiếu nguồn — không phải trình duyệt.</li></ul>
+
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">eslint-plugin-tailwindcss</span><span class="lc-sub">github.com/francoismassart/eslint-plugin-tailwindcss — rule <code>no-custom-classname</code> bắt A/B/D/E ở IDE, cùng vài rule khác đáng bật như <code>classnames-order</code>.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind — Detecting classes in source files</span><span class="lc-sub">tailwindcss.com/docs/detecting-classes-in-source-files — tài liệu chính thức về khi nào một lớp KHÔNG được phát sinh, kể cả trường hợp template literal chẻ chuỗi ngang mà bài 0.1 đã đo.</span></span></div>
@@ -818,6 +892,18 @@ focus-visible:    211 luot   (chi hien khi vao BANG BAN PHIM)
 <p><strong>One sentence.</strong> 86% of the places using <code>outline-none</code> in this repo do draw a replacement focus ring matching the palette, but the remaining 72 do not — and 58 of those 72 are <code>input</code>/<code>textarea</code>/<code>select</code>inputs, exactly where keyboard users NEED the focus ring most, and they can be patched with one shared <code>inputFocus</code> constant without touching anything else.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k"><code>outline-none</code></span><span class="v">The utility that removes the browser's default focus outline — fine only if you draw a replacement.</span></div>
+  <div class="kv"><span class="k">Focus ring</span><span class="v">The visible indicator showing which element has keyboard focus; the replacement <code>outline-none</code> must restore.</span></div>
+  <div class="kv"><span class="k">Keyboard focus</span><span class="v">Navigation without a mouse — depends entirely on a visible focus ring to know where you are.</span></div>
+  <div class="kv"><span class="k">Bare <code>outline-none</code></span><span class="v">The 72 places removing the outline with nothing put back — 58 of them on form inputs.</span></div>
+  <div class="kv"><span class="k"><code>inputFocus</code> constant</span><span class="v">One shared focus-ring string that patches the 58 inputs without touching anything else.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>86% of <code>outline-none</code> uses here do draw a replacement focus ring that matches the palette.</li><li>The remaining 72 remove the outline with nothing put back — invisible keyboard focus.</li><li>58 of those 72 are <code>input</code>/<code>textarea</code>/<code>select</code>, exactly where keyboard users need the ring most.</li><li>They are fixable with one shared <code>inputFocus</code> constant — a concentrated defect with a one-constant fix.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — 2.4.7 Focus Visible</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/focus-visible — everything focusable by keyboard must show a VISIBLE indicator. By the exact wording, the 72 places above fail.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — <code>:focus-visible</code></span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible — how it differs from <code>:focus</code>, and why the browser heuristic that skips the ring on a mouse click is the RIGHT behaviour.</span></span></div>
@@ -905,6 +991,18 @@ focus-visible:    211 luot   (chi hien khi vao BANG BAN PHIM)
 <p><strong>Một câu.</strong> 86% chỗ dùng <code>outline-none</code> trong kho này có vẽ lại một vòng focus khớp bảng màu, nhưng 72 chỗ còn lại không — và 58 trong 72 là các ô nhập <code>input</code>/<code>textarea</code>/<code>select</code>, đúng chỗ người dùng bàn phím CẦN thấy vòng focus nhất, có thể vá bằng một hằng <code>inputFocus</code> chung mà không đụng phần còn lại.</p>
 </div>
 
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k"><code>outline-none</code></span><span class="v">Tiện ích gỡ viền focus mặc định của trình duyệt — chỉ ổn nếu bạn vẽ lại một cái thay thế.</span></div>
+  <div class="kv"><span class="k">Focus ring (vòng focus)</span><span class="v">Chỉ báo nhìn thấy được cho biết phần tử nào đang có focus bàn phím; thứ <code>outline-none</code> phải đặt lại.</span></div>
+  <div class="kv"><span class="k">Keyboard focus (focus bàn phím)</span><span class="v">Điều hướng không chuột — phụ thuộc hoàn toàn vào vòng focus nhìn thấy được để biết đang ở đâu.</span></div>
+  <div class="kv"><span class="k"><code>outline-none</code> trơ</span><span class="v">72 chỗ gỡ viền mà không đặt lại gì — 58 trong đó trên ô nhập.</span></div>
+  <div class="kv"><span class="k">Hằng <code>inputFocus</code></span><span class="v">Một chuỗi vòng-focus dùng chung vá được 58 ô nhập mà không đụng phần còn lại.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>86% chỗ dùng <code>outline-none</code> ở đây có vẽ lại vòng focus khớp bảng màu.</li><li>72 chỗ còn lại gỡ viền mà không đặt lại gì — focus bàn phím vô hình.</li><li>58 trong 72 là <code>input</code>/<code>textarea</code>/<code>select</code>, đúng chỗ người dùng bàn phím cần vòng focus nhất.</li><li>Vá được bằng một hằng <code>inputFocus</code> chung — một khiếm khuyết tập trung với cú vá một-hằng.</li></ul>
+
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — 2.4.7 Focus Visible</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/focus-visible — mỗi thao tác focus được bằng bàn phím phải để lại một chỉ báo THẤY được. Tiêu chuẩn nói chính xác 72 chỗ trên là trượt.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — <code>:focus-visible</code></span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible — cách nó khác <code>:focus</code>, và vì sao heuristic của trình duyệt bỏ ring cho click chuột lại là hành vi ĐÚNG.</span></span></div>
@@ -916,14 +1014,14 @@ focus-visible:    211 luot   (chi hien khi vao BANG BAN PHIM)
 
     /* ─────────────────────────── 9.5 ─────────────────────────── */
     {
-      title: '9.5 — Motion: the guard actually is complete|||9.5 — Chuyển động: lưới chắn THẬT SỰ đầy đủ',
+      title: '9.5 — Motion: is the guard actually complete?|||9.5 — Chuyển động: lưới chắn có thật sự đầy đủ?',
       slug: 'tw-9-5-chuyen-dong',
       type: 'VIDEO',
       description: 'Chín khối `prefers-reduced-motion: reduce` trong globals.css chắn từng animation ambient một. Bài này đọc từng khối, đối chiếu với 675 lượt `animate-*` trong .tsx, và tìm ra cái duy nhất còn hở — trong Notes, nơi Chương 2 cho biết luật khác.',
       content: `
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.5</span>
-<h2>Motion: the guard actually is complete</h2>
+<h2>Motion: is the guard actually complete?</h2>
 <p class="lead">Reduced-motion respect is a WCAG requirement, and it is exactly the kind of thing an audit tool can only tell you is <em>probably</em> in place. This lesson closes it by matching every animation in this codebase against the CSS blocks that turn it off, and by naming the one gap that the check does not close.</p>
 
 <h3>The animations declared, and where they run</h3>
@@ -948,7 +1046,7 @@ focus-visible:    211 luot   (chi hien khi vao BANG BAN PHIM)
 <p>The first three — <code>animate-spin</code>, <code>animate-pulse</code>, <code>animate-ping</code> — are <em>infrastructure</em>. Users only see them while the machine is busy (a loading spinner, a pulsing dot while data is fetched). They are short, purposeful, and <em>NOT</em> on the list of things to suppress — stopping the spinner while the machine waits on the network is worse for someone with vestibular disorders, because they will assume the machine has frozen.</p>
 
 <h3>Ambient motion — what SHOULD be suppressed</h3>
-<p>The other seven animations (aurora-drift-slow/slower, shimmer-sweep, caret-blink, scroll-cue-pulse, reel-spin, projector-pulse) run for NO reason — they are decorative background detail. For those, WCAG 2.3.3 &quot;Animation from Interactions&quot; recommends the user be able to switch them off, and <code>@media (prefers-reduced-motion: reduce)</code> is the standard mechanism.</p>
+<p>The other seven animations (aurora-drift-slow/slower, shimmer-sweep, caret-blink, scroll-cue-pulse, reel-spin, projector-pulse) run for NO reason — they are decorative background detail. For those, WCAG 2.3.3 &quot;Animation from Interactions&quot; recommends the user be able to switch them off, and <code>@media (prefers-reduced-motion: reduce)</code> is the standard mechanism. That criterion is level AAA. Motion that starts by itself and runs for more than five seconds also falls under 2.2.2 &quot;Pause, Stop, Hide&quot;, which is level A.</p>
 
 <h3>Reading the 9 suppression blocks in globals.css</h3>
 <pre><code class="language-python"># dem theo KHOP NGOAC, khong theo dong (bai hoc tu bai 7.1)
@@ -1004,6 +1102,10 @@ for m in re.finditer(r'@media \\(prefers-reduced-motion: reduce\\)\\s*\\{', css)
 <p><strong>Trap — using <code>* { animation: none !important }</code> at the scope of <code>html</code>.</strong> It sounds like a solution of dubious appetite — suppress EVERYTHING. It would also suppress <code>animate-spin</code>, and the spinner would freeze while the machine waits on the network. Right for chat-studio, because chat-studio has NO spinner; wrong for the whole app.</p>
 </div>
 
+<div class="callout warn">
+<p><strong>Correction, November 2026: the guard is NOT complete.</strong> Everything above starts from the suppression blocks and compares them with the config. That proves the blocks cover what the config <em>declares</em>; it says nothing about CSS that never went through the config. Run the audit from the other end, listing every rule with an infinite animation and looking for the block that stops it, and 18 rules still in use have none: the music player, the chat panel and Notes. In Chromium with reduced motion switched on, those keep looping. Start from what is running, then look for what stops it.</p>
+</div>
+
 <h3>What about motion-driven libraries?</h3>
 <pre><code class="language-tsx">// framer-motion, dung o vai cho
 useReducedMotion()   // -&gt; true khi user co bat
@@ -1020,8 +1122,20 @@ grep -c 'framer-motion' src/**/*.tsx     : 34   (34 file dung, khong ai kiem tra
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> The seven ambient animations in <code>tailwind.config.ts</code> are all suppressed by <code>@media (prefers-reduced-motion: reduce)</code> blocks in globals.css — and my initial element-level measurement reporting &quot;NOT SUPPRESSED&quot; was wrong, because the repo suppresses CENTRALLY in CSS rather than scattering utilities through JSX; the real remaining gap is the 34 files using <code>framer-motion</code> where nobody calls <code>useReducedMotion</code>, plus the possibility that someone adds an animation inside Notes with no suppression block covering it automatically.</p>
+<p><strong>One sentence.</strong> The seven ambient animations <em>declared</em> in <code>tailwind.config.ts</code> are all suppressed by <code>@media (prefers-reduced-motion: reduce)</code> blocks in globals.css — and my initial element-level measurement reporting &quot;NOT SUPPRESSED&quot; was wrong, because the repo suppresses CENTRALLY in CSS rather than scattering utilities through JSX; what remains open is the infinite animations written straight in CSS with no block of their own (18 rules in November 2026) and the <code>framer-motion</code> loops that never ask <code>useReducedMotion</code>.</p>
 </div>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k"><code>prefers-reduced-motion</code></span><span class="v">The OS/browser signal that a user wants less animation; respected via a <code>@media (… reduce)</code> block.</span></div>
+  <div class="kv"><span class="k">Ambient animation</span><span class="v">Always-on decorative motion — the seven here are defined in <code>tailwind.config.ts</code>.</span></div>
+  <div class="kv"><span class="k">Central vs scattered suppression</span><span class="v">Suppressing in one CSS block versus per-element utilities in JSX — the repo does the former, which the first measurement missed.</span></div>
+  <div class="kv"><span class="k"><code>framer-motion</code></span><span class="v">A JS animation library CSS media queries do not reach — 34 files use it without calling <code>useReducedMotion</code>.</span></div>
+  <div class="kv"><span class="k"><code>useReducedMotion</code></span><span class="v">The hook that makes <code>framer-motion</code> honour the preference — the gap is that nobody calls it.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>The seven ambient animations in <code>tailwind.config.ts</code> are all suppressed by <code>@media (prefers-reduced-motion: reduce)</code> in globals.css.</li><li>My first element-level measurement reported "NOT SUPPRESSED" and was wrong — the repo suppresses centrally in CSS, not per-element in JSX.</li><li>The lesson: a measurement scoped to the wrong layer gives a confidently wrong answer.</li><li>The real gap: 18 infinite CSS animations with no suppression block (November 2026), plus <code>framer-motion</code> loops that never call <code>useReducedMotion</code>.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — 2.3.3 Animation from Interactions</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/animation-from-interactions — users must be able to turn off non-essential animation. The seven ambient animations of this repository fall under &quot;non-essential&quot;.</span></span></div>
@@ -1031,7 +1145,7 @@ grep -c 'framer-motion' src/**/*.tsx     : 34   (34 file dung, khong ai kiem tra
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.5</span>
-<h2>Chuyển động: lưới chắn THẬT SỰ đầy đủ</h2>
+<h2>Chuyển động: lưới chắn có thật sự đầy đủ?</h2>
 <p class="lead">Tôn trọng chuyển động giảm là một yêu cầu của WCAG, và nó thuộc đúng loại việc mà một công cụ soát chỉ có thể cho bạn biết là <em>có lẽ</em> đang có. Bài này khép nó lại bằng cách đối chiếu từng animation trong kho này với các khối CSS tắt chúng, và bằng cách gọi tên chỗ hở duy nhất mà phép kiểm KHÔNG khép được.</p>
 
 <h3>Các animation được khai, và chúng chạy ở đâu</h3>
@@ -1056,7 +1170,7 @@ grep -c 'framer-motion' src/**/*.tsx     : 34   (34 file dung, khong ai kiem tra
 <p>Ba dòng đầu — <code>animate-spin</code>, <code>animate-pulse</code>, <code>animate-ping</code> — là <em>hạ tầng</em>. Người dùng chỉ thấy chúng khi máy đang bận (spinner tải, chấm điểm nhấp nháy trong khi lấy dữ liệu). Chúng ngắn, có mục đích, và <em>không</em> nằm trong danh sách cần chặn — chặn spinner khi máy đang chờ mạng là tệ hơn cho người bị chóng mặt tiền đình, vì họ sẽ tưởng máy đã đơ.</p>
 
 <h3>Chuyển động NỀN — cái ĐÁNG chặn</h3>
-<p>Bảy animation còn lại (aurora-drift-slow/slower, shimmer-sweep, caret-blink, scroll-cue-pulse, reel-spin, projector-pulse) chạy KHÔNG có lý do — chúng là chi tiết nền thẩm mỹ. Với chúng, WCAG 2.3.3 &quot;Animation from Interactions&quot; khuyến nghị người dùng phải tắt được, và <code>@media (prefers-reduced-motion: reduce)</code> là cơ chế chuẩn.</p>
+<p>Bảy animation còn lại (aurora-drift-slow/slower, shimmer-sweep, caret-blink, scroll-cue-pulse, reel-spin, projector-pulse) chạy KHÔNG có lý do — chúng là chi tiết nền thẩm mỹ. Với chúng, WCAG 2.3.3 &quot;Animation from Interactions&quot; khuyến nghị người dùng phải tắt được, và <code>@media (prefers-reduced-motion: reduce)</code> là cơ chế chuẩn. Tiêu chí ấy ở mức AAA. Chuyển động tự chạy quá năm giây còn thuộc 2.2.2 &quot;Pause, Stop, Hide&quot;, mức A.</p>
 
 <h3>Đọc 9 khối chặn trong globals.css</h3>
 <pre><code class="language-python"># dem theo KHOP NGOAC, khong theo dong (bai hoc tu bai 7.1)
@@ -1112,6 +1226,10 @@ for m in re.finditer(r'@media \\(prefers-reduced-motion: reduce\\)\\s*\\{', css)
 <p><strong>Bẫy — dùng <code>* { animation: none !important }</code> ở phạm vi <code>html</code>.</strong> Nghe như một giải pháp cỡ trứng vịt lộn — chặn TẤT. Nó sẽ chặn cả <code>animate-spin</code>, và spinner sẽ đứng im khi máy chờ mạng. Đúng cho chat-studio vì chat-studio KHÔNG có spinner; sai cho toàn app.</p>
 </div>
 
+<div class="callout warn">
+<p><strong>Đính chính, tháng 11/2026: lưới chắn CHƯA đầy đủ.</strong> Mọi thứ ở trên đi từ các khối chặn rồi so với config. Cách đó chỉ chứng minh khối chặn phủ những gì config <em>khai</em>, không nói gì về CSS chưa từng đi qua config. Soát từ đầu bên kia, tức là liệt kê mọi quy tắc có hoạt ảnh vô hạn rồi tìm khối chặn nó, thì còn 18 quy tắc đang dùng mà không có khối nào: trình phát nhạc, khung chat và Notes. Bật giảm chuyển động trong Chromium, chúng vẫn lặp. Hãy bắt đầu từ cái đang chạy, rồi mới tìm cái chặn nó.</p>
+</div>
+
 <h3>Còn hàm dựa chuyển động?</h3>
 <pre><code class="language-tsx">// framer-motion, dung o vai cho
 useReducedMotion()   // -&gt; true khi user co bat
@@ -1128,8 +1246,20 @@ grep -c 'framer-motion' src/**/*.tsx     : 34   (34 file dung, khong ai kiem tra
 </div>
 
 <div class="callout">
-<p><strong>Một câu.</strong> Bảy animation ambient trong <code>tailwind.config.ts</code> đều được chặn bởi các khối <code>@media (prefers-reduced-motion: reduce)</code> trong globals.css — và một phép đo cấp-phần-tử của tôi ban đầu báo &quot;KHÔNG CHẶN&quot; đã sai vì kho chọn chặn TẬP TRUNG ở CSS chứ không rải utility trên JSX; chỗ hở thực sự còn lại là 34 file dùng <code>framer-motion</code> không ai gọi <code>useReducedMotion</code>, và một khả năng người ta có thể thêm animation vào Notes mà không có khối chặn nào tự động phủ.</p>
+<p><strong>Một câu.</strong> Bảy animation ambient trong <code>tailwind.config.ts</code> đều được chặn bởi các khối <code>@media (prefers-reduced-motion: reduce)</code> trong globals.css — và một phép đo cấp-phần-tử của tôi ban đầu báo &quot;KHÔNG CHẶN&quot; đã sai vì kho chọn chặn TẬP TRUNG ở CSS chứ không rải utility trên JSX; chỗ còn hở là các hoạt ảnh vô hạn viết thẳng trong CSS mà không có khối chặn riêng (18 quy tắc, đo tháng 11/2026) và các vòng lặp <code>framer-motion</code> không hỏi <code>useReducedMotion</code>.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k"><code>prefers-reduced-motion</code></span><span class="v">Tín hiệu từ HĐH/trình duyệt rằng người dùng muốn ít chuyển động; tôn trọng qua khối <code>@media (… reduce)</code>.</span></div>
+  <div class="kv"><span class="k">Ambient animation</span><span class="v">Chuyển động trang trí luôn-bật — bảy cái ở đây khai trong <code>tailwind.config.ts</code>.</span></div>
+  <div class="kv"><span class="k">Chặn tập trung vs rải rác</span><span class="v">Chặn ở một khối CSS so với utility từng phần tử trên JSX — kho dùng cách đầu, thứ phép đo ban đầu bỏ sót.</span></div>
+  <div class="kv"><span class="k"><code>framer-motion</code></span><span class="v">Thư viện animation JS mà media query CSS không với tới — 34 file dùng nó mà không gọi <code>useReducedMotion</code>.</span></div>
+  <div class="kv"><span class="k"><code>useReducedMotion</code></span><span class="v">Hook làm <code>framer-motion</code> tôn trọng tuỳ chọn — chỗ hở là không ai gọi nó.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Bảy animation ambient trong <code>tailwind.config.ts</code> đều bị chặn bởi <code>@media (prefers-reduced-motion: reduce)</code> trong globals.css.</li><li>Phép đo cấp-phần-tử ban đầu báo "KHÔNG CHẶN" và đã sai — kho chặn tập trung ở CSS, không từng phần tử trên JSX.</li><li>Bài học: một phép đo nhắm sai tầng cho một câu trả lời sai mà tự tin.</li><li>Chỗ hở thật: 18 hoạt ảnh CSS vô hạn không có khối chặn (tháng 11/2026), cộng các vòng lặp <code>framer-motion</code> không gọi <code>useReducedMotion</code>.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">WCAG 2.2 — 2.3.3 Animation from Interactions</span><span class="lc-sub">w3.org/WAI/WCAG22/Understanding/animation-from-interactions — người dùng phải tắt được animation phi thiết yếu. Bảy animation ambient của kho này rơi vào định nghĩa &quot;phi thiết yếu&quot;.</span></span></div>

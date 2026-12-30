@@ -157,8 +157,8 @@ export default {
               'Báo trung bình của cả bốn, vì loại một phép đo chỉ vì nó bất tiện là cách một phép đo hiệu năng biến thành quảng cáo',
             ),
             B(
-              'Report the range and note that a single timing is unreliable — the first run carried process startup and a cold filesystem cache, so the useful figure is the steady state across several runs',
-              'Báo khoảng giá trị và ghi rõ rằng một phép đo thời gian đơn lẻ là không đáng tin — lượt đầu gánh cả việc khởi động tiến trình và bộ đệm hệ thống file còn nguội, nên con số hữu ích là trạng thái ổn định qua vài lượt',
+              'Report the range: the first run carried process startup and a cold file cache, so the steady state over several runs is the figure',
+              'Báo khoảng giá trị: lượt đầu gánh việc khởi động và bộ đệm file còn nguội, nên lấy trạng thái ổn định qua vài lượt',
             ),
             B(
               'Discard the timing entirely: build duration is not a property of Tailwind, so it should never appear in a measurement at all',
@@ -223,8 +223,8 @@ export default {
               'Hai tỉ số là hệ quả của kích thước file: file văn bản nào to hơn cũng nén tốt hơn, nên phép so sánh này chẳng nói gì về hai lối viết CSS',
             ),
             B(
-              'Utility output compresses 2.3× better, because gzip replaces repeated byte sequences and sorted rules of identical shape are exactly what it is best at — so ranking two stylesheets by raw size can invert the ranking by transfer size',
-              'Đầu ra tiện ích nén tốt hơn 2,3 lần, vì gzip thay các đoạn byte lặp lại bằng tham chiếu ngược, mà những quy tắc cùng hình dạng nằm sát nhau theo thứ tự sắp chính là thứ nó giỏi nhất — nên xếp hạng hai bảng kiểu theo kích thước THÔ có thể ĐẢO NGƯỢC xếp hạng theo kích thước TRUYỀN',
+              'Utility output compresses 2.3× better because its sorted rules look alike — so ranking by raw size can invert the ranking by transfer size',
+              'Đầu ra tiện ích nén tốt hơn 2,3 lần vì các quy tắc đã sắp giống hệt nhau — nên xếp hạng theo cỡ thô có thể ngược với cỡ truyền',
             ),
             B(
               'The hand-written file is badly written: a 3.88:1 ratio means it contains almost no repetition and should be refactored to share more declarations',
@@ -267,8 +267,8 @@ export default {
               '2.993 quy tắc "other" mới là vấn đề, vì chúng chiếm 60,8% số byte — nên giảm số tiện ích đang dùng là thay đổi có đòn bẩy cao nhất',
             ),
             B(
-              'Gradients and shadows are 11.8% of the rules but 28.4% of the bytes — 2.4× heavier per rule — so any optimisation reasoned from RULE COUNTS targets the cheap majority and misses the expensive minority',
-              'Gradient và shadow chiếm 11,8% số quy tắc mà tới 28,4% số byte — nặng gấp 2,4 lần trung bình mỗi quy tắc — nên bất kỳ phép tối ưu nào suy từ SỐ QUY TẮC đều nhắm vào phần đa số rẻ tiền và bỏ sót phần thiểu số đắt đỏ',
+              'Gradients and shadows are 11.8% of the rules but 28.4% of the bytes, so optimising from rule counts misses the expensive minority',
+              'Gradient và shadow chiếm 11,8% số quy tắc mà tới 28,4% số byte, nên tối ưu theo số quy tắc sẽ bỏ sót phần đắt nhất',
             ),
             B(
               'The distribution is essentially uniform once you account for rule count, so there is no targeted optimisation available and only total volume matters',
@@ -305,8 +305,8 @@ export default {
               'Tailwind không sắp được giá trị tuỳ ý nên chúng bị nối vào cuối file, chỗ mà bộ nén đã dùng hết cửa sổ tham chiếu ngược của nó',
             ),
             B(
-              'A one-off value has no SIBLINGS for the compressor to reference, while a scale value sits in a family of near-identical rules — so the counting rule restated in bytes is that recurring values are nearly free and single-use values are not',
-              'Một giá trị dùng một lần thì không có ANH EM nào để bộ nén tham chiếu tới, còn một giá trị lấy từ thang thì nằm trong một họ quy tắc gần như giống hệt — nên luật ĐẾM phát biểu lại theo byte là: giá trị lặp lại gần như miễn phí, còn giá trị dùng một lần thì không',
+              'A one-off value has no near-identical siblings to compress against — in bytes, recurring values are nearly free and one-offs are not',
+              'Giá trị dùng một lần không có quy tắc anh em gần giống để nén theo — tính bằng byte, giá trị lặp lại gần như miễn phí',
             ),
           ],
           correct: 3,
@@ -323,8 +323,8 @@ export default {
           ),
           options: [
             B(
-              'Assert a FLOOR on the rule count — <code>grep -c "^\\." out.css</code> under 100 fails the build — and alert when the output SHRINKS, because a build that got dramatically faster and smaller is the fingerprint of the failure',
-              'Khẳng định một SÀN cho số quy tắc — <code>grep -c "^\\." out.css</code> dưới 100 là làm hỏng bản dựng — và cảnh báo khi đầu ra CO LẠI, vì một bản dựng đột nhiên nhanh hơn và nhỏ hơn hẳn chính là dấu vân tay của lỗi này',
+              'Assert a FLOOR on the rule count and alert when the output SHRINKS: a build suddenly faster and smaller is this fault\'s fingerprint',
+              'Đặt một SÀN cho số quy tắc và cảnh báo khi đầu ra CO LẠI: bản dựng đột nhiên nhanh và nhỏ hơn hẳn chính là dấu hiệu của lỗi này',
             ),
             B(
               'Assert a CEILING on gzipped size, since a broken glob is one of several causes of unexpected output size and a single threshold covers them all',
@@ -380,22 +380,22 @@ export default {
         mcq({
           prompt: B(
             'The failing <code>--text-muted</code> needs a replacement. Computed against the real backgrounds today, which choice is right and why?' + code(
-              'darkest neutral grey reaching 4.5:1 on #f0f2f5 (light surface) -> #6e6e6e (4.55)\n' +
-              'darkest neutral grey reaching 4.5:1 on #ffffff (light card)    -> #767676 (4.54)\n' +
+              'lightest neutral grey reaching 4.5:1 on #f0f2f5 (light surface) -> #6e6e6e (4.55)\n' +
+              'lightest neutral grey reaching 4.5:1 on #ffffff (light card)    -> #767676 (4.54)\n' +
               '\n' +
               '#6e6e6e on #ffffff -> 5.10        #767676 on #f0f2f5 -> 4.05',
             ),
             'Cái <code>--text-muted</code> đang trượt cần một giá trị thay thế. Tính trên đúng các nền thật hôm nay, lựa chọn nào đúng và vì sao?' + code(
-              'xám trung tính TỐI NHẤT còn đạt 4,5:1 trên #f0f2f5 (surface sáng) -> #6e6e6e (4,55)\n' +
-              'xám trung tính TỐI NHẤT còn đạt 4,5:1 trên #ffffff (card sáng)    -> #767676 (4,54)\n' +
+              'xám trung tính SÁNG NHẤT còn đạt 4,5:1 trên #f0f2f5 (surface sáng) -> #6e6e6e (4,55)\n' +
+              'xám trung tính SÁNG NHẤT còn đạt 4,5:1 trên #ffffff (card sáng)    -> #767676 (4,54)\n' +
               '\n' +
               '#6e6e6e trên #ffffff -> 5,10        #767676 trên #f0f2f5 -> 4,05',
             ),
           ),
           options: [
             B(
-              'Measure against the SURFACE and take <code>#6e6e6e</code>: the surface is the harder background, and that value then scores 5.10 on the card, so one hex covers both placements — while tuning against the card gives <code>#767676</code>, which drops to 4.05 on the surface and still fails',
-              'Đo theo SURFACE và lấy <code>#6e6e6e</code>: surface là nền khó hơn, và giá trị ấy khi lên card ăn 5,10, nên một mã hex phủ được cả hai chỗ đặt — còn chỉnh theo card thì ra <code>#767676</code>, tụt xuống 4,05 trên surface và vẫn trượt',
+              'Tune against the SURFACE and take <code>#6e6e6e</code>: it is the harder background, and the same hex still scores 5.10 on the card',
+              'Chỉnh theo SURFACE, lấy <code>#6e6e6e</code>: đó là nền khó hơn, và cùng mã hex ấy vẫn được 5,10 trên card',
             ),
             B(
               'Take the average of the two, <code>#727272</code>, which is the only value that treats both backgrounds fairly and therefore passes on both',
@@ -510,8 +510,8 @@ export default {
               'Nó thêm một phép kiểm lúc dựng rằng thẻ nào mang một trong bốn lớp đó cũng phải mang một tiện ích chữ tối, không thì làm hỏng bản dựng',
             ),
             B(
-              'It re-declares the theme variables ON the dark surfaces themselves, so inheritance carries a readable palette to every descendant — self-enforcing for future code, with zero blast radius on the dark theme where those values already applied',
-              'Nó khai lại các biến theme NGAY TRÊN chính những mặt nền tối, để phép kế thừa mang một bảng màu đọc được xuống mọi thẻ con — tự thực thi cho mã viết sau, và bán kính ảnh hưởng bằng KHÔNG ở theme tối nơi những giá trị ấy vốn đã áp',
+              'It re-declares the theme variables ON the dark surfaces, so every descendant inherits a readable palette, future code included',
+              'Nó khai lại biến theme NGAY TRÊN các mặt nền tối, nên mọi thẻ con thừa kế bảng màu đọc được, kể cả mã viết sau này',
             ),
             B(
               'It replaces the four hardcoded colours with theme-aware ones, so the regions stop being dark in the light theme and the contrast problem disappears',
@@ -566,16 +566,16 @@ export default {
           ),
           options: [
             B(
-              'The extraction pattern did not decode CSS numeric escapes: a comma is written <code>\\2c</code> plus a terminating space, so the harvested name never matched the token written in the source',
-              'Khuôn rút trích không giải mã chuỗi thoát số của CSS: một dấu phẩy được viết là <code>\\2c</code> kèm một dấu cách kết thúc, nên cái tên thu về không bao giờ khớp với token viết trong mã nguồn',
+              'The pattern did not decode CSS escapes: a comma is written <code>\\2c</code> plus a space, so harvested names never matched the source',
+              'Khuôn rút trích không giải mã chuỗi thoát CSS: dấu phẩy viết thành <code>\\2c</code> kèm dấu cách, nên tên thu về không khớp mã nguồn',
             ),
             B(
               'The audit read the source stylesheet rather than the built one, and arbitrary shadows only exist after the build',
               'Bản rà đọc bảng kiểu NGUỒN chứ không đọc bản đã dựng, mà bóng tuỳ ý thì chỉ tồn tại sau khi dựng',
             ),
             B(
-              'Arbitrary shadows really are dropped: Tailwind refuses values containing commas because they are ambiguous with the class separator',
-              'Bóng tuỳ ý bị bỏ thật: Tailwind từ chối giá trị có dấu phẩy vì chúng nhập nhằng với dấu ngăn cách giữa các lớp',
+              'Arbitrary shadows really are dropped: Tailwind refuses values containing commas because they are ambiguous with the class separator in the source',
+              'Bóng tuỳ ý bị bỏ thật: Tailwind từ chối giá trị có dấu phẩy, vì dấu phẩy dễ lẫn với dấu ngăn cách giữa các lớp trong mã nguồn',
             ),
             B(
               'The shadows were behind a variant prefix, and the audit only harvested unprefixed class names from the output',
@@ -596,8 +596,8 @@ export default {
           ),
           options: [
             B(
-              'No rule is generated at all, so those elements render fully TRANSPARENT instead of carrying a raised surface — and nothing errors, because <code>className</code> is typed <code>string</code> and only Tailwind knows what the string means',
-              'Không quy tắc nào được sinh cả, nên các thẻ ấy hiển thị HOÀN TOÀN TRONG SUỐT thay vì mang một mặt nổi — và không có lỗi nào, vì <code>className</code> được gán kiểu <code>string</code> và chỉ Tailwind mới biết cái chuỗi ấy nghĩa là gì',
+              'No rule is generated, so those elements are fully TRANSPARENT — and nothing errors, since <code>className</code> is just a string',
+              'Không quy tắc nào được sinh, nên các thẻ ấy TRONG SUỐT hoàn toàn — và không báo lỗi, vì <code>className</code> chỉ là một chuỗi',
             ),
             B(
               'The base class generates and only the opacity modifier is dropped, so the surfaces render at full opacity — the same failure as the <code>var()</code> alpha trap',
@@ -691,8 +691,8 @@ export default {
               'Không làm gì: con bọ vẫn được sửa theo cả hai đường, và câu nào trong bốn câu hỏi là CÓ chỉ là phân biệt hàn lâm một khi cái thẻ đã hiển thị đúng',
             ),
             B(
-              'It stops the current bug and prevents you from learning which question was YES — so the next bug in the same area repeats, and now the fix has to route AROUND an <code>!important</code>, which usually means adding another',
-              'Nó chặn con bọ hiện tại và ngăn bạn học được câu nào là CÓ — nên con bọ kế tiếp ở cùng khu vực lặp lại, và giờ phép sửa phải VÒNG QUA một <code>!important</code>, thường bằng cách thêm một cái nữa',
+              'It fixes this bug but hides which question was YES, so the next one repeats and must work AROUND an <code>!important</code>',
+              'Nó chặn con bọ này nhưng giấu mất câu nào là CÓ, nên con bọ sau lặp lại và phải VÒNG QUA một <code>!important</code>',
             ),
             B(
               'It makes the class unmergeable, because <code>tailwind-merge</code> refuses to resolve conflicts between two classes when either carries the important modifier',
@@ -721,8 +721,8 @@ export default {
               'Các công cụ ấy chỉ kiểm cú pháp, mà cái lớp thì đúng cú pháp — thất bại luôn nằm ở glob content, thứ không công cụ nào thấy được',
             ),
             B(
-              'It runs a DEFAULT Tailwind build without YOUR config, so a class that depends on a token you declared is reported wrong — and a wrong answer from it is very hard to tell apart from a right one',
-              'Nó chạy một bản dựng Tailwind MẶC ĐỊNH mà không có config CỦA BẠN, nên một cái lớp phụ thuộc vào token bạn tự khai sẽ bị báo sai — và một câu trả lời sai của nó rất khó phân biệt với một câu đúng',
+              'It runs a DEFAULT build without YOUR config, so its verdict says nothing reliable about tokens and paths of your project',
+              'Nó chạy một bản dựng MẶC ĐỊNH không có config CỦA BẠN, nên kết luận của nó không nói được gì chắc về dự án của bạn',
             ),
             B(
               'It runs a newer Tailwind version, so v4 syntax such as the <code>mt-4!</code> suffix validates while your v3 build rejects it',
@@ -765,8 +765,8 @@ export default {
               'Cả tám cái lớp hiển thị: hàng thứ hai dùng cú pháp tuỳ ý, thứ cần một mục safelist thì mới sinh ra',
             ),
             B(
-              'All four of the top row — the spacing scale has no 4.5, the opacity scale steps by 5 so there is no 12, durations stop at 1000, and <code>prose-invert</code> needs an uninstalled plugin — while all four below generate correctly',
-              'Cả bốn cái hàng trên — thang spacing không có 4.5, thang opacity nhảy bước 5 nên không có 12, thời lượng dừng ở 1000, và <code>prose-invert</code> cần một plugin chưa cài — còn cả bốn cái dưới thì sinh đúng',
+              'All four of the top row: none is on its default scale, and <code>prose-invert</code> needs a plugin that is not installed',
+              'Cả bốn cái hàng trên: ba cái không có trên thang mặc định, còn <code>prose-invert</code> cần plugin chưa cài',
             ),
           ],
           correct: 3,
@@ -778,13 +778,13 @@ export default {
 
         mcq({
           prompt: B(
-            'An element\'s computed <code>margin-top</code> is not what you expected, and the DevTools Styles panel strikes NOTHING through. What does that tell you?',
-            '<code>margin-top</code> tính ra của một thẻ không như bạn nghĩ, và bảng Styles của DevTools KHÔNG gạch ngang cái nào cả. Điều đó nói gì?',
+            'An element\'s computed <code>color</code> is not what you expected. In the DevTools Styles panel, no rule matching the element itself declares <code>color</code>, and nothing is struck through. What does that tell you?',
+            '<code>color</code> tính ra của một thẻ không như bạn nghĩ. Trong bảng Styles của DevTools, không quy tắc nào khớp chính thẻ ấy có khai <code>color</code>, và cũng không có gì bị gạch ngang. Điều đó nói gì?',
           ),
           options: [
             B(
-              'No rule is winning because none matched: the property is INHERITED from a parent, or it is the browser default, and the fix is to set it explicitly on the element',
-              'Không quy tắc nào thắng vì chẳng cái nào khớp: thuộc tính ấy được KẾ THỪA từ thẻ cha, hoặc là mặc định của trình duyệt, và cách sửa là đặt nó tường minh lên chính thẻ đó',
+              'No rule is setting it, because none matched: the value is INHERITED from a parent, so set it explicitly on the element itself',
+              'Không quy tắc nào đặt nó, vì chẳng cái nào khớp: giá trị được KẾ THỪA từ thẻ cha, nên hãy đặt nó tường minh lên chính thẻ đó',
             ),
             B(
               'Exactly one rule matched and won cleanly, so the value you see is the one you wrote and the surprise is in your expectation rather than in the cascade',
@@ -825,8 +825,8 @@ export default {
               'Theo bảng chữ cái của tên lớp, thứ trình duyệt chỉ dùng để HIỂN THỊ — thứ tự cascade thật là thứ tự viết và không hiện ở đâu cả',
             ),
             B(
-              'It is the order the rules appear in the GENERATED CSS, so the panel is showing you Tailwind\'s string sort directly — and the winner is simply the last of them, which is why reading the panel beats reasoning about it',
-              'Đó là thứ tự các quy tắc xuất hiện trong CSS ĐÃ PHÁT SINH, nên bảng ấy đang cho bạn xem thẳng phép sắp theo chuỗi của Tailwind — và kẻ thắng đơn giản là cái cuối cùng trong số đó, nên ĐỌC bảng nhanh hơn SUY LUẬN về bảng',
+              'It is the order of the rules in the GENERATED CSS, Tailwind\'s own string sort — and the winner is simply the last of them',
+              'Đó là thứ tự các quy tắc trong CSS ĐÃ PHÁT SINH, do Tailwind sắp theo chuỗi — và kẻ thắng đơn giản là cái cuối cùng',
             ),
             B(
               'It is descending by specificity, which is why the winner is at the top and the rest follow in decreasing weight',
@@ -876,19 +876,19 @@ export default {
 
         mcq({
           prompt: B(
-            'Specificity distribution of the 620 hand-written <code>.rich-content</code> rules. What does the shape license?' + code(
-              '0,1,0  (one class)                 40\n' +
-              '0,2,0  (two classes, or class+attr) 87\n' +
-              '0,1,1  (class + element)           128\n' +
-              '0,2,1  (descendant + element)      232\n' +
-              'higher                             133',
+            'Specificity distribution of the 140 hand-written <code>.rich-content</code> selectors. What does the shape license?' + code(
+              '0,1,0  (one class)                   2\n' +
+              '0,1,1 and 0,1,2 (class + elements)  35\n' +
+              '0,2,0  (two classes, or class+attr) 24\n' +
+              '0,2,1  (descendant + element)       23\n' +
+              'higher                              56',
             ),
-            'Phân bố độ đặc hiệu của 620 quy tắc <code>.rich-content</code> viết tay. Hình dạng ấy cho phép làm gì?' + code(
-              '0,1,0  (một lớp)                    40\n' +
-              '0,2,0  (hai lớp, hoặc lớp+thuộc tính) 87\n' +
-              '0,1,1  (lớp + phần tử)              128\n' +
-              '0,2,1  (con cháu + phần tử)         232\n' +
-              'cao hơn                             133',
+            'Phân bố độ đặc hiệu của 140 selector <code>.rich-content</code> viết tay. Hình dạng ấy cho phép làm gì?' + code(
+              '0,1,0  (một lớp)                       2\n' +
+              '0,1,1 và 0,1,2 (lớp + phần tử)        35\n' +
+              '0,2,0  (hai lớp, hoặc lớp+thuộc tính) 24\n' +
+              '0,2,1  (con cháu + phần tử)           23\n' +
+              'cao hơn                               56',
             ),
           ),
           options: [
@@ -897,22 +897,22 @@ export default {
               'Chưa cho phép gì: độ đặc hiệu nói ai thắng khi hoà, mà thế hoà chỉ tồn tại khi đã biết hai quy tắc cùng đặt một thuộc tính, điều bảng này không ghi lại',
             ),
             B(
-              'That the block should be wrapped in <code>@layer components</code>: 580 of the 620 out-specify a utility, and layering is what lowers a rule below the utilities band',
-              'Rằng cả khối nên được bọc trong <code>@layer components</code>: 580 trên 620 cái đặc hiệu hơn một tiện ích, và bọc layer là thứ hạ một quy tắc xuống dưới dải utilities',
+              'That the block should be wrapped in <code>@layer components</code>: 138 of the 140 out-specify a utility, and layering is what lowers a rule below the utilities band',
+              'Rằng cả khối nên được bọc trong <code>@layer components</code>: 138 trên 140 cái đặc hiệu hơn một tiện ích, và bọc layer là thứ hạ một quy tắc xuống dưới dải utilities',
             ),
             B(
-              'That only 40 rules — 6.5% — can ever be tied by a single-class utility, so "override this with a utility" is the wrong model for the other 93.5%, and the right move is to fix the rules or use a wrapper without <code>.rich-content</code>',
-              'Rằng chỉ 40 quy tắc — 6,5% — mới có thể bị một tiện ích một-lớp hoà, nên "ghi đè cái này bằng một tiện ích" là mô hình SAI với 93,5% còn lại, và nước đi đúng là sửa chính các quy tắc ấy hoặc dùng một khung bọc không có <code>.rich-content</code>',
+              'That a one-class utility can only ever tie 2 of them, 1.4% — for the rest, fix the rule itself or avoid <code>.rich-content</code>',
+              'Rằng một tiện ích một-lớp chỉ hoà được 2 cái, tức 1,4% — còn lại thì sửa chính quy tắc hoặc đừng bọc <code>.rich-content</code>',
             ),
             B(
-              'That the 133 rules above 0,2,1 are the problem and should be flattened, since anything beyond two classes is a code smell regardless of what it styles',
-              'Rằng 133 quy tắc trên mức 0,2,1 mới là vấn đề và nên được làm phẳng, vì bất cứ thứ gì quá hai lớp đều là mùi mã tệ bất kể nó tạo kiểu cho cái gì',
+              'That the 56 rules above 0,2,1 are the problem and should be flattened, since anything beyond two classes is a code smell regardless of what it styles',
+              'Rằng 56 quy tắc trên mức 0,2,1 mới là vấn đề và nên được làm phẳng, vì bất cứ thứ gì quá hai lớp đều là mùi mã tệ bất kể nó tạo kiểu cho cái gì',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'A utility is a single class at 0,1,0, so it can only ever TIE with the 40, and a tie is the only situation where source order or a layer decides anything. Against the other 580 the utility loses outright from anywhere in the file, which means reordering, layering and escalating are all beside the point. And the high specificity is not a defect here: <code>.rich-content</code> styles class-less HTML produced by the TipTap editor, so descendant selectors are the only way to reach those elements at all — Preflight stripped their heading sizes and list markers in the first place, and these 135-odd rules are what puts the styling back. The second option gets the mechanism backwards: layering does not change specificity, so wrapping a 0,2,1 rule in <code>@layer components</code> leaves it beating utilities exactly as before. The first option is a fair objection to a raw count in general, but the table is already scoped to the rules a utility might compete with, and the conclusion it supports is about which fix to reach for rather than about how many conflicts exist.',
-            'Một tiện ích là một lớp đơn ở mức 0,1,0, nên nó chỉ có thể HOÀ với 40 cái kia, mà thế hoà lại là tình huống DUY NHẤT để thứ tự nguồn hay một cái layer quyết định được điều gì. Trước 580 cái còn lại thì tiện ích thua dứt điểm từ bất kỳ đâu trong file, nghĩa là sắp lại, bọc layer và leo thang đều lạc đề. Và độ đặc hiệu cao ở đây không phải khiếm khuyết: <code>.rich-content</code> tạo kiểu cho HTML không lớp do trình soạn TipTap sinh ra, nên selector con cháu là cách DUY NHẤT với tới được những thẻ ấy — chính Preflight đã lột mất cỡ tiêu đề và dấu đầu dòng của chúng ngay từ đầu, và khoảng 135 quy tắc này là thứ trả kiểu dáng về. Phương án thứ hai hiểu ngược cơ chế: bọc layer không đổi độ đặc hiệu, nên gói một quy tắc 0,2,1 vào <code>@layer components</code> thì nó vẫn thắng tiện ích y như trước. Phương án đầu là một phản đối công bằng với một phép đếm thô nói chung, nhưng cái bảng này đã được bó vào đúng những quy tắc mà một tiện ích có thể tranh chấp, và kết luận nó chống đỡ là về việc NÊN VỚI TỚI cách sửa nào chứ không phải về việc có bao nhiêu xung đột.',
+            'A utility is a single class at 0,1,0, so it can only ever TIE with those 2, and a tie is the only situation where source order or a layer decides anything. Against the other 138 the utility loses outright from anywhere in the file, which means reordering, layering and escalating are all beside the point. And the high specificity is not a defect here: <code>.rich-content</code> styles class-less HTML produced by the TipTap editor, so descendant selectors are the only way to reach those elements at all — Preflight stripped their heading sizes and list markers in the first place, and these 135-odd rules are what puts the styling back. The second option gets the mechanism backwards: layering does not change specificity, so wrapping a 0,2,1 rule in <code>@layer components</code> leaves it beating utilities exactly as before. The first option is a fair objection to a raw count in general, but the table is already scoped to the rules a utility might compete with, and the conclusion it supports is about which fix to reach for rather than about how many conflicts exist.',
+            'Một tiện ích là một lớp đơn ở mức 0,1,0, nên nó chỉ có thể HOÀ với 2 cái kia, mà thế hoà lại là tình huống DUY NHẤT để thứ tự nguồn hay một cái layer quyết định được điều gì. Trước 138 cái còn lại thì tiện ích thua dứt điểm từ bất kỳ đâu trong file, nghĩa là sắp lại, bọc layer và leo thang đều lạc đề. Và độ đặc hiệu cao ở đây không phải khiếm khuyết: <code>.rich-content</code> tạo kiểu cho HTML không lớp do trình soạn TipTap sinh ra, nên selector con cháu là cách DUY NHẤT với tới được những thẻ ấy — chính Preflight đã lột mất cỡ tiêu đề và dấu đầu dòng của chúng ngay từ đầu, và khoảng 135 quy tắc này là thứ trả kiểu dáng về. Phương án thứ hai hiểu ngược cơ chế: bọc layer không đổi độ đặc hiệu, nên gói một quy tắc 0,2,1 vào <code>@layer components</code> thì nó vẫn thắng tiện ích y như trước. Phương án đầu là một phản đối công bằng với một phép đếm thô nói chung, nhưng cái bảng này đã được bó vào đúng những quy tắc mà một tiện ích có thể tranh chấp, và kết luận nó chống đỡ là về việc NÊN VỚI TỚI cách sửa nào chứ không phải về việc có bao nhiêu xung đột.',
           ),
         }),
 
@@ -923,20 +923,24 @@ export default {
               "  variants: { size: { sm: 'px-2 py-1', md: 'px-3 py-2' } },\n" +
               '});\n' +
               '\n' +
-              '<button className={button({ size })} {...props} />',
+              'function Button({ size, className, ...props }) {\n' +
+              '  return <button className={`${button({ size })} ${className}`} {...props} />;\n' +
+              '}',
             ),
             'Một component dựng chuỗi lớp của nó bằng <code>cva()</code> rồi áp thẳng. Người gọi truyền <code>className="p-8"</code> để ghi đè <code>px-3 py-2</code> của biến thể cỡ, và nó không ăn. Vì sao?' + code(
               "const button = cva('inline-flex items-center rounded-md', {\n" +
               "  variants: { size: { sm: 'px-2 py-1', md: 'px-3 py-2' } },\n" +
               '});\n' +
               '\n' +
-              '<button className={button({ size })} {...props} />',
+              'function Button({ size, className, ...props }) {\n' +
+              '  return <button className={`${button({ size })} ${className}`} {...props} />;\n' +
+              '}',
             ),
           ),
           options: [
             B(
-              'The caller\'s class never reaches the element at all: <code>cva()</code> returns a fixed string, and the spread cannot add to a <code>className</code> the component already set',
-              'Lớp của người gọi hoàn toàn không tới được cái thẻ: <code>cva()</code> trả về một chuỗi cố định, và phép trải không thêm được vào một <code>className</code> mà component đã đặt',
+              'The caller\'s class never reaches the element at all: <code>cva()</code> returns a fixed string, and the component therefore drops whatever <code>className</code> it is given',
+              'Lớp của người gọi hoàn toàn không tới được cái thẻ: <code>cva()</code> trả về một chuỗi cố định, nên component bỏ luôn mọi <code>className</code> được truyền vào',
             ),
             B(
               '<code>cva()</code> does NOT run <code>twMerge</code> by default — the call has to be <code>cn(button({ size }), className)</code>, and without it both classes are emitted and emit order picks the winner instead of the caller',
@@ -953,8 +957,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'The library\'s own documentation says it in the middle of a page that is easy to skim past: cva performs no Tailwind-specific merging. It SELECTS a string from the variant matrix; resolving conflicts inside that string is a separate job, and <code>twMerge</code> is what does it. Without the wrapper, both <code>px-3 py-2</code> and <code>p-8</code> reach the element and the winner is decided by emit order — <code>.p-8</code> is emitted before <code>.px-3</code>, so the horizontal padding stays at the component\'s value and only the vertical changes. That is worse than a clean failure, because it half-works and looks like a rendering glitch. Two things follow. The complete call is <code>cn(button({ size }), className)</code>: cva selects, twMerge resolves, and the caller\'s class is still last so it still wins. And this is one of three patterns AI code generators reproduce from public samples — alongside splitting class names across a template literal, which is a Q1 failure no merge can rescue, and variant objects applied without <code>cn()</code>. The durable fix is a lint rule at commit time, not an instruction in a system prompt that the model forgets by the third reply.',
-            'Tài liệu của chính thư viện nói điều đó ở giữa một trang rất dễ lướt qua: cva KHÔNG thực hiện phép hợp nhất riêng của Tailwind. Nó CHỌN một chuỗi từ ma trận biến thể; phân giải xung đột bên trong chuỗi ấy là việc khác, và <code>twMerge</code> mới là thứ làm việc đó. Thiếu lớp bọc thì cả <code>px-3 py-2</code> lẫn <code>p-8</code> đều tới cái thẻ và kẻ thắng do THỨ TỰ PHÁT SINH quyết — <code>.p-8</code> được sinh TRƯỚC <code>.px-3</code>, nên padding ngang giữ nguyên giá trị của component còn chỉ padding dọc đổi. Thế còn tệ hơn hỏng hẳn, vì nó chạy được một nửa và trông như một trục trặc hiển thị. Hai điều rút ra. Lời gọi đầy đủ là <code>cn(button({ size }), className)</code>: cva chọn, twMerge phân giải, và lớp của người gọi vẫn đứng sau nên vẫn thắng. Và đây là một trong ba khuôn mẫu mà các bộ sinh mã AI chép lại từ ví dụ công khai — cùng với việc chẻ tên lớp ngang một chuỗi mẫu, vốn là thất bại Q1 mà không phép hợp nhất nào cứu được, và những object biến thể áp mà không qua <code>cn()</code>. Cách sửa bền là một luật lint ở thời điểm commit, chứ không phải một câu dặn trong system prompt mà mô hình quên mất từ lượt trả lời thứ ba.',
+            'The library\'s own documentation says it in the middle of a page that is easy to skim past: cva performs no Tailwind-specific merging. It SELECTS a string from the variant matrix; resolving conflicts inside that string is a separate job, and <code>twMerge</code> is what does it. Without the wrapper, both <code>px-3 py-2</code> and <code>p-8</code> reach the element and the winner is decided by emit order — <code>.p-8</code> is emitted before both <code>.px-3</code> and <code>.py-2</code>, so the component\'s padding wins on both axes and the caller\'s class does nothing, with no error to explain it. A caller who passes <code>px-8</code> instead sees it work, because <code>.px-8</code> is emitted after <code>.px-3</code>, so the bug looks random. Two things follow. The complete call is <code>cn(button({ size }), className)</code>: cva selects, twMerge resolves, and the caller\'s class is still last so it still wins. And this is one of three patterns AI code generators reproduce from public samples — alongside splitting class names across a template literal, which is a Q1 failure no merge can rescue, and variant objects applied without <code>cn()</code>. The durable fix is a lint rule at commit time, not an instruction in a system prompt that the model forgets by the third reply.',
+            'Tài liệu của chính thư viện nói điều đó ở giữa một trang rất dễ lướt qua: cva KHÔNG thực hiện phép hợp nhất riêng của Tailwind. Nó CHỌN một chuỗi từ ma trận biến thể; phân giải xung đột bên trong chuỗi ấy là việc khác, và <code>twMerge</code> mới là thứ làm việc đó. Thiếu lớp bọc thì cả <code>px-3 py-2</code> lẫn <code>p-8</code> đều tới cái thẻ và kẻ thắng do THỨ TỰ PHÁT SINH quyết — <code>.p-8</code> được sinh TRƯỚC cả <code>.px-3</code> lẫn <code>.py-2</code>, nên padding của component thắng ở cả hai trục và lớp của người gọi không có tác dụng gì, cũng không có lỗi nào giải thích. Người gọi khác truyền <code>px-8</code> thì lại thấy chạy, vì <code>.px-8</code> được sinh sau <code>.px-3</code>, nên con bọ trông như ngẫu nhiên. Hai điều rút ra. Lời gọi đầy đủ là <code>cn(button({ size }), className)</code>: cva chọn, twMerge phân giải, và lớp của người gọi vẫn đứng sau nên vẫn thắng. Và đây là một trong ba khuôn mẫu mà các bộ sinh mã AI chép lại từ ví dụ công khai — cùng với việc chẻ tên lớp ngang một chuỗi mẫu, vốn là thất bại Q1 mà không phép hợp nhất nào cứu được, và những object biến thể áp mà không qua <code>cn()</code>. Cách sửa bền là một luật lint ở thời điểm commit, chứ không phải một câu dặn trong system prompt mà mô hình quên mất từ lượt trả lời thứ ba.',
           ),
         }),
 
@@ -1042,8 +1046,8 @@ export default {
               'Chú thích bị đếm như mã, mà file thì nhiều chú thích — luôn bỏ chú thích trước khi đo một tính chất cấu trúc',
             ),
             B(
-              'The distance between consecutive <code>@layer</code> markers was taken as each block\'s length, and the last one was assumed to run to the end of the file — measuring a nested structure means MATCHING BRACES, not counting lines',
-              'Khoảng cách giữa hai dấu <code>@layer</code> liên tiếp bị lấy làm độ dài mỗi khối, và khối cuối bị giả định là chạy tới hết file — đo một cấu trúc LỒNG NHAU nghĩa là KHỚP NGOẶC, không phải đếm dòng',
+              'The gap between <code>@layer</code> markers was taken as block length — measuring a nested structure means MATCHING BRACES',
+              'Khoảng cách giữa hai dấu <code>@layer</code> bị lấy làm độ dài khối — đo cấu trúc LỒNG NHAU phải KHỚP NGOẶC',
             ),
           ],
           correct: 3,
@@ -1078,8 +1082,8 @@ export default {
               'Biến thể ấy chỉ tồn tại trong vùng Notes, nên grep toàn kho trả 0 là đúng và con số cơ sở 786 mới là con số sai',
             ),
             B(
-              'The BASELINE did: escaped brackets inside a character class broke the class so it matched nothing, and a result of 0 against a known non-zero baseline is what exposed it immediately — a measurement returning zero deserves more suspicion than one returning a surprising number',
-              'ĐƯỜNG CƠ SỞ làm được: dấu ngoặc vuông thoát bên trong một lớp ký tự làm hỏng chính cái lớp ấy nên nó không khớp gì, và kết quả 0 đặt cạnh một đường cơ sở khác 0 đã biết là thứ phơi bày nó ngay lập tức — một phép đo trả về KHÔNG đáng nghi hơn một phép đo trả về con số bất ngờ',
+              'The BASELINE did: the bad character class matched nothing, and a 0 next to a known 786 exposes itself — distrust a zero first',
+              'ĐƯỜNG CƠ SỞ: lớp ký tự hỏng nên không khớp gì, và số 0 đứng cạnh 786 đã biết thì tự lộ ra — hãy nghi số KHÔNG trước tiên',
             ),
           ],
           correct: 3,
@@ -1108,8 +1112,8 @@ export default {
               'Chỉ THỨ TỰ là sai: hãy đo kích thước trước vì nó rẻ, rồi mới tới tương phản, và hai con số sẽ hội tụ về con số của kho này trong khoảng chênh gấp đôi',
             ),
             B(
-              'Both are column B — this repository\'s measurements, not Tailwind\'s properties — so importing either as a prediction is exactly the mistake the table exists to prevent; column A transfers, column B must be re-run, and column C is the checklist to consult when you are unsure',
-              'Cả hai đều thuộc cột B — số đo của riêng kho này chứ không phải tính chất của Tailwind — nên bê cái nào sang làm dự đoán chính là sai lầm mà cái bảng ấy sinh ra để ngăn; cột A chuyển được, cột B phải chạy lại, còn cột C là danh sách để tra khi bạn không chắc',
+              'Both are column B, this repository\'s measurements rather than Tailwind\'s properties, so neither predicts your project: re-run them on yours',
+              'Cả hai thuộc cột B, là số đo của riêng kho này chứ không phải tính chất của Tailwind, nên không dự đoán được dự án của bạn: phải đo lại',
             ),
           ],
           correct: 3,
@@ -1279,7 +1283,7 @@ export default {
             '<li><code>tiSo(a, b)</code> — <code>(L_lighter + 0.05) / (L_darker + 0.05)</code>, <b>rounded to two decimals</b>, and order-independent.</li>' +
             '<li><code>xepHang(r)</code> — <code>&quot;PASS&quot;</code> at 4.5 or more, <code>&quot;LARGE-ONLY&quot;</code> at 3 or more, else <code>&quot;FAIL&quot;</code>.</li>' +
             '<li><code>raSoat(chu, nen)</code> — every text token against every background of its OWN theme, as an array of <code>{ theme, chu, nen, hex, bg, tiSo, hang }</code>, ordered light before dark, then by token, then by background, following the insertion order of the two objects.</li>' +
-            '<li><code>xamGanNhat(bg, toiDan)</code> — scan all 256 neutral greys <code>#vvvvvv</code> and return the one closest to the 4.5 threshold: the DARKEST that still passes when <code>toiDan</code> is true, the LIGHTEST that still passes when it is false. Return <code>null</code> if none passes.</li>' +
+            '<li><code>xamGanNhat(bg, toiDan)</code> — scan all 256 neutral greys <code>#vvvvvv</code> and return the one closest to the 4.5 threshold: the LIGHTEST that still passes when <code>toiDan</code> is true (light background: scan from black up), the DARKEST that still passes when it is false (dark background: scan from white down). Return <code>null</code> if none passes.</li>' +
             '</ul>' +
             '<p>Keep the given data and the printing block exactly as they are, and do not <code>require</code> anything.</p>',
 
@@ -1290,7 +1294,7 @@ export default {
             '<li><code>tiSo(a, b)</code> — <code>(L_sáng + 0.05) / (L_tối + 0.05)</code>, <b>làm tròn hai chữ số thập phân</b>, và không phụ thuộc thứ tự hai đối số.</li>' +
             '<li><code>xepHang(r)</code> — <code>&quot;PASS&quot;</code> từ 4,5 trở lên, <code>&quot;LARGE-ONLY&quot;</code> từ 3 trở lên, còn lại <code>&quot;FAIL&quot;</code>.</li>' +
             '<li><code>raSoat(chu, nen)</code> — mọi token chữ đấu với mọi nền của CHÍNH theme nó, trả về mảng <code>{ theme, chu, nen, hex, bg, tiSo, hang }</code>, xếp light trước dark, rồi theo token, rồi theo nền, theo đúng thứ tự khai báo trong hai object.</li>' +
-            '<li><code>xamGanNhat(bg, toiDan)</code> — quét cả 256 màu xám trung tính <code>#vvvvvv</code> và trả về cái SÁT ngưỡng 4,5 nhất: cái TỐI NHẤT còn đạt khi <code>toiDan</code> là true, cái SÁNG NHẤT còn đạt khi nó là false. Trả <code>null</code> nếu không cái nào đạt.</li>' +
+            '<li><code>xamGanNhat(bg, toiDan)</code> — quét cả 256 màu xám trung tính <code>#vvvvvv</code> và trả về cái SÁT ngưỡng 4,5 nhất: cái SÁNG NHẤT còn đạt khi <code>toiDan</code> là true (nền sáng, quét từ đen lên), cái TỐI NHẤT còn đạt khi nó là false (nền tối, quét từ trắng xuống). Trả <code>null</code> nếu không cái nào đạt.</li>' +
             '</ul>' +
             '<p>Giữ nguyên phần dữ liệu cho sẵn và khối in kết quả, và không <code>require</code> thứ gì.</p>',
           ),

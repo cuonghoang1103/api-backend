@@ -669,7 +669,7 @@ export const config = { matcher: ['/dashboard/:path*', '/settings/:path*'] };</c
 <div class="callout ok"><ol>
 <li>Add a <code>middleware.ts</code> that redirects unauthenticated users away from a <code>/dashboard</code> route.</li>
 <li>Scope it with a <code>matcher</code> so it only runs on protected paths.</li>
-<li>Note what middleware should NOT do (heavy work, DB calls) since it runs on every matched request at the edge.</li>
+<li>Note what middleware should NOT do (heavy work, DB calls) since it runs on every matched request.</li>
 </ol>
 <p><strong>Done when:</strong> you can gate routes with middleware and scope it with a matcher.</p></div>
 
@@ -740,7 +740,7 @@ curl -si localhost:3000/dashboard -H 'Cookie: token=abc' | grep -iE '^HTTP|^loca
   <div class="kv"><span class="k">Middleware</span><span class="v">Code that runs before a request reaches a route.</span></div>
   <div class="kv"><span class="k">matcher</span><span class="v">Config that limits which paths middleware runs on.</span></div>
   <div class="kv"><span class="k">Redirect/rewrite</span><span class="v">Send the user elsewhere or serve a different path.</span></div>
-  <div class="kv"><span class="k">Edge runtime</span><span class="v">Middleware runs at the edge — keep it light and fast.</span></div>
+  <div class="kv"><span class="k">Runtime</span><span class="v">Edge by default up to Next.js 15, Node.js for <code>proxy.ts</code> in 16. Either way keep it light and fast.</span></div>
   <div class="kv"><span class="k">Route gate</span><span class="v">Block or allow a request based on auth.</span></div>
   <div class="kv"><span class="k">Not for heavy work</span><span class="v">No slow DB calls; do a quick token check only.</span></div>
 </div>
@@ -887,7 +887,7 @@ curl -si localhost:3000/dashboard -H 'Cookie: token=abc' | grep -iE '^HTTP|^loca
   <div class="kv"><span class="k">Middleware</span><span class="v">Mã chạy trước khi một request tới một route.</span></div>
   <div class="kv"><span class="k">matcher</span><span class="v">Cấu hình giới hạn middleware chạy trên path nào.</span></div>
   <div class="kv"><span class="k">Redirect/rewrite</span><span class="v">Gửi người dùng đi nơi khác hoặc phục vụ một path khác.</span></div>
-  <div class="kv"><span class="k">Edge runtime</span><span class="v">Middleware chạy ở edge — giữ nó nhẹ và nhanh.</span></div>
+  <div class="kv"><span class="k">Runtime</span><span class="v">Mặc định là Edge tới Next.js 15, là Node.js với <code>proxy.ts</code> của bản 16. Dù thế nào cũng giữ nó nhẹ và nhanh.</span></div>
   <div class="kv"><span class="k">Cổng route</span><span class="v">Chặn hoặc cho một request dựa trên auth.</span></div>
   <div class="kv"><span class="k">Không cho việc nặng</span><span class="v">Không gọi DB chậm; chỉ kiểm token nhanh.</span></div>
 </div>

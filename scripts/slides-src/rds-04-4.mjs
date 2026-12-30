@@ -172,7 +172,7 @@ const crashGap = () => `<svg viewBox="0 0 1110 192" width="1110" height="192" fo
   <text x="981" y="82" text-anchor="middle" font-size="20" font-weight="800" fill="#a52a1d">3 · RPUSH</text>
   <text x="981" y="110" text-anchor="middle" font-size="17" fill="#a52a1d">never executes</text>
 
-  <text x="555" y="182" text-anchor="middle" font-size="17" fill="#555">Fix: make step 2 and step 3 one atomic unit (MULTI/EXEC or a server-side Lua script).</text>
+  <text x="555" y="182" text-anchor="middle" font-size="17" fill="#555">Fix: a server-side Lua script that runs ZREM and pushes only when it returned 1.</text>
 </svg>`;
 
 /* SVG 5: Sliding 60-second window ruler (Slide 11). */
@@ -441,8 +441,8 @@ ${vsd(
 <p style="font-size:19px;margin:6px 0 0">${c('ZREM jobs:scheduled jobId')}<br><i>(worker crashes here)</i><br>${c('RPUSH queue:jobs jobId')}</p>
 <p style="font-size:19px;margin:6px 0 0">The job vanishes from both keys — nobody will ever run it.</p>`,
   `<p style="font-size:20px;margin:0"><b>One atomic handoff (Chapter 7):</b></p>
-<p style="font-size:19px;margin:6px 0 0">• Wrap ${c('ZREM')} + ${c('RPUSH')} in ${c('MULTI')} / ${c('EXEC')} (easiest, enough here), <b>or</b></p>
-<p style="font-size:19px;margin:6px 0 0">• Run a <b>Lua script</b> that pops and pushes in one server-side step.</p>`,
+<p style="font-size:19px;margin:6px 0 0">• Run a <b>Lua script</b>: ${c('ZREM')}, then ${c('RPUSH')} <b>only if it returned 1</b>.</p>
+<p style="font-size:19px;margin:6px 0 0">• ${c('MULTI')} is <b>not enough</b>: it cannot branch on the ${c('ZREM')} reply, so every worker pushes the same job.</p>`,
   '✗ Separate claim & push',
   '✓ Atomic handoff',
 )}`,
@@ -597,7 +597,7 @@ ${vsd(
     body: `
 ${bang(['Pattern', 'Score', 'Member', 'Key commands', 'Bound / hygiene'], [
   ['Leaderboard', 'points (+ tiebreak)', c('player:<id>'), `${c('ZREVRANK')}, ${c('ZRANGE REV')}`, `${c('ZREMRANGEBYRANK')} on write; TTL`],
-  ['Delayed jobs', 'runAtMs', c('<jobId>'), `${c('ZRANGE BYSCORE')}, ${c('ZREM')}`, `${c('ZREM')} on claim; ${c('MULTI')}/Lua push`],
+  ['Delayed jobs', 'runAtMs', c('<jobId>'), `${c('ZRANGE BYSCORE')}, ${c('ZREM')}`, `${c('ZREM')} on claim; Lua push`],
   ['Sliding window', 'nowMs', c('$NOW-<rand>'), `${c('ZREMRANGEBYSCORE')}, ${c('ZCARD')}`, `Sweep on write + ${c('EXPIRE')} (2×)`],
   ['Secondary index', 'price / created_at', c('<entityId>'), `${c('ZRANGE BYSCORE')}, ${c('ZCOUNT')}`, 'Same write path + rebuild (Ch 6)'],
   ['Autocomplete', '0 (all identical)', c('norm:Display'), `${c('ZRANGE BYLEX')}, ${c('ZLEXCOUNT')}`, 'Enforce score 0; normalise text'],
@@ -646,7 +646,7 @@ ${box('Solution', `
 </ol>
 ${box('Answers', `
 <div><b>1)</b> Skip list nodes store <b>span counts</b>; walking down the tower sums them in O(log N) instead of scanning every higher row in O(N).</div>
-<div style="margin-top:6px"><b>2)</b> ${c('ZREM')} is atomic so only one worker gets ${c('1')}; crashing before ${c('RPUSH')} drops the job forever — wrap both in ${c('MULTI')}/${c('EXEC')} or Lua.</div>
+<div style="margin-top:6px"><b>2)</b> ${c('ZREM')} is atomic so only one worker gets ${c('1')}; crashing before ${c('RPUSH')} drops the job forever — do both in one Lua script, pushing only on ${c('1')}.</div>
 <div style="margin-top:6px"><b>3)</b> The skip list sorts by ${c('(score, member)')}, so ${c('ZRANGEBYLEX')} silently returns plausible-looking wrong matches with no error or warning.</div>`, 'xanh')}`,
   },
 

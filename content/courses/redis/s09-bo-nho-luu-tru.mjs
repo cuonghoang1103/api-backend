@@ -366,12 +366,12 @@ redis-cli OBJECT FREQ cold</code></pre>
 2) "10"
 3) "lfu-decay-time"
 4) "1"
-(integer) 8
+(integer) 10
 (integer) 5</div>
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">The counter is logarithmic</span><span class="lz-t">8 bits, saturating around 255</span><span class="lz-d">200 accesses produced a frequency of 8, not 200. Each hit increments probabilistically, with the probability falling as the counter rises — so a key accessed a million times and one accessed ten thousand times end up close, which is exactly what you want for ranking.</span></div>
+  <div class="lz-step"><span class="lz-k">The counter is logarithmic</span><span class="lz-t">8 bits, saturating around 255</span><span class="lz-d">200 accesses produced a frequency of about 10, not 200 (it is random, so yours may read 8 to 12). Each hit increments probabilistically, with the probability falling as the counter rises — so a key accessed a million times and one accessed ten thousand times end up close, which is exactly what you want for ranking.</span></div>
   <div class="lz-step"><span class="lz-k">New keys start at 5</span><span class="lz-t">not 0</span><span class="lz-d">A deliberate grace period: a key that has just been created has not had a chance to prove itself, and starting at zero would evict every new key immediately. It decays back down if nothing touches it.</span></div>
-  <div class="lz-step"><span class="lz-k"><code>lfu-decay-time</code> forgets</span><span class="lz-t">1 minute per decrement, by default</span><span class="lz-d">Without decay, a key that was hot last Tuesday would stay protected forever. The counter halves-then-decrements over time, so yesterday's popularity fades and the ranking tracks the present.</span></div>
+  <div class="lz-step"><span class="lz-k"><code>lfu-decay-time</code> forgets</span><span class="lz-t">1 minute per decrement, by default</span><span class="lz-d">Without decay, a key that was hot last Tuesday would stay protected forever. The counter drops by one for each such period without an access, so yesterday's popularity fades and the ranking tracks the present.</span></div>
   <div class="lz-step"><span class="lz-k">Choose LFU when the tail is scanned</span><span class="lz-t">crawlers, batch jobs, one-off report URLs</span><span class="lz-d">LRU is fooled by a full-catalogue scan: it evicts your genuinely hot keys to make room for a million pages touched once. LFU is not, because those pages never build up a frequency. That is the case where switching is worth real money.</span></div>
 </div>
 
@@ -484,12 +484,12 @@ redis-cli OBJECT FREQ cold</code></pre>
 2) "10"
 3) "lfu-decay-time"
 4) "1"
-(integer) 8
+(integer) 10
 (integer) 5</div>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Bộ đếm là logarit</span><span class="lz-t">8 bit, bão hoà quanh 255</span><span class="lz-d">200 lượt truy cập tạo ra tần suất bằng 8, không phải 200. Mỗi lượt trúng tăng bộ đếm theo xác suất, với xác suất giảm dần khi bộ đếm lên cao — nên một khoá được truy cập một triệu lần và một khoá mười nghìn lần rốt cuộc nằm gần nhau, đúng là thứ bạn cần để xếp hạng.</span></div>
   <div class="lz-step"><span class="lz-k">Khoá mới bắt đầu ở 5</span><span class="lz-t">không phải 0</span><span class="lz-d">Một khoảng ân hạn có chủ ý: một khoá vừa được tạo thì chưa có cơ hội chứng tỏ mình, và bắt đầu từ 0 sẽ khiến mọi khoá mới bị đẩy đi ngay lập tức. Nó tự tụt xuống nếu chẳng có gì chạm tới.</span></div>
-  <div class="lz-step"><span class="lz-k"><code>lfu-decay-time</code> làm nhiệm vụ quên</span><span class="lz-t">mặc định 1 phút cho mỗi lần giảm</span><span class="lz-d">Không có phép quên thì một khoá từng nóng hồi thứ Ba tuần trước sẽ được che chở mãi mãi. Bộ đếm bị chia đôi rồi giảm dần theo thời gian, nên độ nổi tiếng của hôm qua phai đi và thứ hạng bám theo hiện tại.</span></div>
+  <div class="lz-step"><span class="lz-k"><code>lfu-decay-time</code> làm nhiệm vụ quên</span><span class="lz-t">mặc định 1 phút cho mỗi lần giảm</span><span class="lz-d">Không có phép quên thì một khoá từng nóng hồi thứ Ba tuần trước sẽ được che chở mãi mãi. Cứ mỗi khoảng như thế mà không ai đụng tới thì bộ đếm giảm một, nên độ nổi tiếng của hôm qua phai đi và thứ hạng bám theo hiện tại.</span></div>
   <div class="lz-step"><span class="lz-k">Chọn LFU khi cái đuôi bị quét</span><span class="lz-t">bot thu thập, việc chạy lô, URL báo cáo một lần</span><span class="lz-d">LRU bị đánh lừa bởi một lượt quét toàn danh mục: nó đẩy đi những khoá thật sự nóng của bạn để lấy chỗ cho một triệu trang chỉ được chạm một lần. LFU thì không, vì những trang đó không bao giờ tích được tần suất. Đó là trường hợp mà việc chuyển đổi đáng tiền thật.</span></div>
 </div>
 
@@ -938,8 +938,7 @@ appendonly.aof.manifest</div>
 </div>
 
 <h3>Startup: the cost you only notice during an incident</h3>
-<pre><code class="language-bash">redis-cli DEBUG SLEEP 0 &gt;/dev/null
-sudo systemctl restart redis-server
+<pre><code class="language-bash">sudo systemctl restart redis-server
 time redis-cli --no-raw PING
 redis-cli INFO persistence | grep -E "loading:|async_loading"
 grep -iE "DB loaded|Reading RDB|DB saved" /var/log/redis/redis-server.log | tail -3</code></pre>
@@ -1085,8 +1084,7 @@ appendonly.aof.manifest</div>
 </div>
 
 <h3>Khởi động: cái giá bạn chỉ để ý tới lúc có sự cố</h3>
-<pre><code class="language-bash">redis-cli DEBUG SLEEP 0 &gt;/dev/null
-sudo systemctl restart redis-server
+<pre><code class="language-bash">sudo systemctl restart redis-server
 time redis-cli --no-raw PING
 redis-cli INFO persistence | grep -E "loading:|async_loading"
 grep -iE "DB loaded|Reading RDB|DB saved" /var/log/redis/redis-server.log | tail -3</code></pre>

@@ -15,6 +15,7 @@ READY += ["pg.py", "stock.py", "check_lab4.py", "login.py", "check_lab5.py"]
 READY += ["check_lab6.py", "listen.py", "model.py", "check_lab7.py"]
 READY += ["shelf.py", "check_lab8.py"]
 READY += ["breaker.py", "tour.py", "check_lab9.py"]
+READY += ["serve.py", "gate.py"]
 
 
 def main() -> None:

@@ -1587,5 +1587,145 @@
    "$ uv run both.py\ndesk_good\n    green test_logout_shuts_the_door\n    green test_ten_at_once\n    green test_twice_in_a_row\ndesk_bad\n    red   test_logout_shuts_the_door\n    red   test_ten_at_once\n    green test_twice_in_a_row",
    "$ uv run both.py\ndesk_good\n    green test_logout_shuts_the_door\n    green test_ten_at_once\n    green test_twice_in_a_row\ndesk_bad\n    red   test_logout_shuts_the_door\n    red   test_ten_at_once\n    green test_twice_in_a_row"
   ]
+ },
+ "10-3-nghiem": {
+  "bam": "20171a3864f769",
+  "ra": [
+   "$ uv run take_off.py\nnothing set: stays on the ground\n    database_url | Field required\n    token_key | Field required\nthe key from the desk: stays on the ground\n    (whole) | Value error, this token_key is a practice key\ndocs left open: stays on the ground\n    (whole) | Value error, no open /docs in production\ncomplete: takes off, mode production, key **********",
+   "$ uv run take_off.py\nnothing set: stays on the ground\n    database_url | Field required\n    token_key | Field required\nthe key from the desk: stays on the ground\n    (whole) | Value error, this token_key is a practice key\ndocs left open: stays on the ground\n    (whole) | Value error, no open /docs in production\ncomplete: takes off, mode production, key **********"
+  ]
+ },
+ "10-3-tep": {
+  "bam": "957ad4087eeecd",
+  "ra": [
+   "$ uv run from_files.py\n********** 43 characters\nfile and variable: variable wins",
+   "$ uv run from_files.py\n********** 43 characters\nfile and variable: variable wins"
+  ]
+ },
+ "10-3-hai": {
+  "bam": "a20265b2314d6d",
+  "ra": [
+   "$ uv run close_the_door.py\n     live 200, ready 200\n1 s  the door of the database is closed\n     live 200, ready 503\n4 s  the door of the database is open\n     live 200, ready 200",
+   "$ uv run close_the_door.py\n     live 200, ready 200\n1 s  the door of the database is closed\n     live 200, ready 503\n4 s  the door of the database is open\n     live 200, ready 200"
+  ]
+ },
+ "10-3-lab": {
+  "bam": "ed371bce7e30b0",
+  "ra": [
+   "$ uv run try_it.py\n{'database': 'ok', 'redis': 'failed', 'messages': 'too slow'}\nunder one second: True\nten callers, asked 1\n{'database': 'ok'} asked 2",
+   "$ uv run try_it.py\n{'database': 'ok', 'redis': 'failed', 'messages': 'too slow'}\nunder one second: True\nten callers, asked 1\n{'database': 'ok'} asked 2"
+  ]
+ },
+ "10-4-ngoai": {
+  "bam": "913aea67d6f13a",
+  "ra": [
+   "$ uv run street.py\na parcel         {'code': 'SM-2001', 'status': 'delivered'}\n/health/ready    404\n2 MB             413\nticks            0.0, 0.3, 0.6, 0.9 s\nticks by hand    1.2, 1.2, 1.2, 1.2 s\nI lie, gate      {'address': '127.0.0.1', 'scheme': 'https'}\nI lie, kitchen   {'address': '203.0.113.9', 'scheme': 'http'}",
+   "$ uv run street.py\na parcel         {'code': 'SM-2001', 'status': 'delivered'}\n/health/ready    404\n2 MB             413\nticks            0.0, 0.3, 0.6, 0.9 s\nticks by hand    1.2, 1.2, 1.2, 1.2 s\nI lie, gate      {'address': '127.0.0.1', 'scheme': 'https'}\nI lie, kitchen   {'address': '203.0.113.9', 'scheme': 'http'}"
+  ]
+ },
+ "10-4-lab": {
+  "bam": "eec940b534c09d",
+  "ra": [
+   "$ uv run try_it.py\ngate:    []\nkitchen: ['health is open', 'big body let in', 'believes a lie']\nstreet:  ['nobody there']\nnobody there\nexit code 1",
+   "$ uv run try_it.py\ngate:    []\nkitchen: ['health is open', 'big body let in', 'believes a lie']\nstreet:  ['nobody there']\nnobody there\nexit code 1"
+  ]
+ },
+ "10-5-dong": {
+  "bam": "d1425f696e53ab",
+  "ra": [
+   "$ uv run crowd.py\n[200, 200, 200, 404]\ncall-from-hue-0815\n\n# ⟦in the first terminal|||ở cửa sổ thứ nhất⟧\n{\"time\": \"22:11:30\", \"level\": \"INFO\", \"what\": \"asked the price list\", \"request_id\": \"f34181ac0f5147c0\", \"parcel\": \"SM-2001\"}\n{\"time\": \"22:11:30\", \"level\": \"INFO\", \"what\": \"asked the price list\", \"request_id\": \"75763cf9a3644013\", \"parcel\": \"SM-2002\"}\n{\"time\": \"22:11:30\", \"level\": \"INFO\", \"what\": \"asked the price list\", \"request_id\": \"call-from-hue-0815\", \"parcel\": \"SM-2003\"}\n{\"time\": \"22:11:30\", \"level\": \"INFO\", \"what\": \"request\", \"request_id\": \"082dc578be4342ec\", \"method\": \"GET\", \"route\": \"(none)\", \"status\": 404, \"ms\": 0}\n{\"time\": \"22:11:30\", \"level\": \"INFO\", \"what\": \"request\", \"request_id\": \"f34181ac0f5147c0\", \"method\": \"GET\", \"route\": \"/v1/parcels/{code}/fee\", \"status\": 200, \"ms\": 52}\n{\"time\": \"22:11:30\", \"level\": \"INFO\", \"what\": \"request\", \"request_id\": \"75763cf9a3644013\", \"method\": \"GET\", \"route\": \"/v1/parcels/{code}/fee\", \"status\": 200, \"ms\": 52}\n{\"time\": \"22:11:30\", \"level\": \"WARNING\", \"what\": \"no zone for this parcel\", \"request_id\": \"call-from-hue-0815\", \"parcel\": \"SM-2003\"}\n{\"time\": \"22:11:30\", \"level\": \"INFO\", \"what\": \"request\", \"request_id\": \"call-from-hue-0815\", \"method\": \"GET\", \"route\": \"/v1/parcels/{code}/fee\", \"status\": 200, \"ms\": 52}",
+   "$ uv run crowd.py\n[200, 200, 200, 404]\ncall-from-hue-0815\n\n# ⟦in the first terminal|||ở cửa sổ thứ nhất⟧\n{\"time\": \"22:11:30\", \"level\": \"INFO\", \"what\": \"asked the price list\", \"request_id\": \"f34181ac0f5147c0\", \"parcel\": \"SM-2001\"}\n{\"time\": \"22:11:30\", \"level\": \"INFO\", \"what\": \"asked the price list\", \"request_id\": \"75763cf9a3644013\", \"parcel\": \"SM-2002\"}\n{\"time\": \"22:11:30\", \"level\": \"INFO\", \"what\": \"asked the price list\", \"request_id\": \"call-from-hue-0815\", \"parcel\": \"SM-2003\"}\n{\"time\": \"22:11:30\", \"level\": \"INFO\", \"what\": \"request\", \"request_id\": \"082dc578be4342ec\", \"method\": \"GET\", \"route\": \"(none)\", \"status\": 404, \"ms\": 0}\n{\"time\": \"22:11:30\", \"level\": \"INFO\", \"what\": \"request\", \"request_id\": \"f34181ac0f5147c0\", \"method\": \"GET\", \"route\": \"/v1/parcels/{code}/fee\", \"status\": 200, \"ms\": 52}\n{\"time\": \"22:11:30\", \"level\": \"INFO\", \"what\": \"request\", \"request_id\": \"75763cf9a3644013\", \"method\": \"GET\", \"route\": \"/v1/parcels/{code}/fee\", \"status\": 200, \"ms\": 52}\n{\"time\": \"22:11:30\", \"level\": \"WARNING\", \"what\": \"no zone for this parcel\", \"request_id\": \"call-from-hue-0815\", \"parcel\": \"SM-2003\"}\n{\"time\": \"22:11:30\", \"level\": \"INFO\", \"what\": \"request\", \"request_id\": \"call-from-hue-0815\", \"method\": \"GET\", \"route\": \"/v1/parcels/{code}/fee\", \"status\": 200, \"ms\": 52}"
+  ]
+ },
+ "10-5-so": {
+  "bam": "56325a6753e82e",
+  "ra": [
+   "$ uv run summary.py\nroute                  number  errors  average   p50    p95\n/v1/parcels/{code}       1385      0%      131    12   1909\n/v1/rounds                118     14%       62    62     83\n/v1/quote                 497      0%        5     5      6",
+   "$ uv run summary.py\nroute                  number  errors  average   p50    p95\n/v1/parcels/{code}       1385      0%      131    12   1909\n/v1/rounds                118     14%       62    62     83\n/v1/quote                 497      0%        5     5      6"
+  ]
+ },
+ "10-5-cay": {
+  "bam": "09219f42c098b9",
+  "ra": [
+   "$ uv run one_request.py\n  from     to\n   0.0    6.6  GET /v1/parcels\n   0.3    0.7    fastapi.dependencies\n   0.8    6.0    fastapi.endpoint\n   2.7    3.3      SELECT parcels\n   3.9    4.1      SELECT people\n   4.4    4.5      SELECT people\n   4.7    4.9      SELECT people\n   5.0    5.2      SELECT people\n   5.3    5.5      SELECT people\n   5.6    5.9      SELECT people\n   6.2    6.3    fastapi.serialization",
+   "$ uv run one_request.py\n  from     to\n   0.0    6.6  GET /v1/parcels\n   0.3    0.7    fastapi.dependencies\n   0.8    6.0    fastapi.endpoint\n   2.7    3.3      SELECT parcels\n   3.9    4.1      SELECT people\n   4.4    4.5      SELECT people\n   4.7    4.9      SELECT people\n   5.0    5.2      SELECT people\n   5.3    5.5      SELECT people\n   5.6    5.9      SELECT people\n   6.2    6.3    fastapi.serialization"
+  ]
+ },
+ "10-5-lab": {
+  "bam": "4f94985fe17ce6",
+  "ra": [
+   "$ uv run try_it.py\n['api: parcel delivered', 'api: job written', 'api: request', 'worker: provider does not answer']\n('/v1/quote', 0.5) None\n['worker'] []",
+   "$ uv run try_it.py\n['api: parcel delivered', 'api: job written', 'api: request', 'worker: provider does not answer']\n('/v1/quote', 0.5) None\n['worker'] []"
+  ]
+ },
+ "10-6-dem": {
+  "bam": "5c2685b3d8ac29",
+  "ra": [
+   "$ uv run switch.py\nstop, then start:              {'version 1': 295, 'turned away': 401, 'version 2': 278}\nworkers one by one:            {'version 1': 846, 'version 2': 1048}\ntwo versions, just stopped:    {'version 1': 728, 'version 2': 398, 'turned away': 2}\ntwo versions, goodbye first:   {'version 1': 721, 'version 2': 622}",
+   "$ uv run switch.py\nstop, then start:              {'version 1': 295, 'turned away': 401, 'version 2': 278}\nworkers one by one:            {'version 1': 846, 'version 2': 1048}\ntwo versions, just stopped:    {'version 1': 728, 'version 2': 398, 'turned away': 2}\ntwo versions, goodbye first:   {'version 1': 721, 'version 2': 622}"
+  ]
+ },
+ "10-6-khach": {
+  "bam": "ba36c3bba23d7c",
+  "ra": [
+   "$ uv run leave.py\n/v1/report                                    2 s  guest: \"all rows\"\n/v1/report  --timeout-graceful-shutdown 3     2 s  guest: \"all rows\"\n/v1/live                                      8 s  guest: RemoteProtocolError\n/v1/live    --timeout-graceful-shutdown 3     3 s  guest: RemoteProtocolError",
+   "$ uv run leave.py\n/v1/report                                    2 s  guest: \"all rows\"\n/v1/report  --timeout-graceful-shutdown 3     2 s  guest: \"all rows\"\n/v1/live                                      8 s  guest: RemoteProtocolError\n/v1/live    --timeout-graceful-shutdown 3     3 s  guest: RemoteProtocolError"
+  ]
+ },
+ "10-6-bang": {
+  "bam": "062ce8f453b06f",
+  "ra": [
+   "$ uv run three_states.py\ntable                         version 1  version 2\nbefore                        ok         500\nwider (both columns)          ok         ok\nnarrower (only the new one)   500        ok",
+   "$ uv run three_states.py\ntable                         version 1  version 2\nbefore                        ok         500\nwider (both columns)          ok         ok\nnarrower (only the new one)   500        ok"
+  ]
+ },
+ "10-6-lab": {
+  "bam": "d6b7d76c907400",
+  "ra": [
+   "$ uv run try_it.py\ngood_2 True\nnever_ready False\ndoes_not_start False\ngood_5 True\nanswers from: ['version 1', 'version 2', 'version 5']\nturned away: 0",
+   "$ uv run try_it.py\ngood_2 True\nnever_ready False\ndoes_not_start False\ngood_5 True\nanswers from: ['version 1', 'version 2', 'version 5']\nturned away: 0"
+  ]
+ },
+ "10-1-doi": {
+  "bam": "d094bc1ec224dc",
+  "ra": [
+   "$ uv run crew.py\n1 worker(s): 8 guests, 2.4 s, 1 cooks\n   one cook has dropped dead\n   of the next 100 guests, 100 were turned away\n4 worker(s): 8 guests, 0.9 s, 4 cooks\n   one cook has dropped dead\n   of the next 100 guests, 0 were turned away\n   cooks now: 4, new among them: 1",
+   "$ uv run crew.py\n1 worker(s): 8 guests, 2.4 s, 1 cooks\n   one cook has dropped dead\n   of the next 100 guests, 100 were turned away\n4 worker(s): 8 guests, 0.9 s, 4 cooks\n   one cook has dropped dead\n   of the next 100 guests, 0 were turned away\n   cooks now: 4, new among them: 1"
+  ]
+ },
+ "10-1-gu": {
+  "bam": "584fc8b66c6671",
+  "ra": [
+   "$ uv run cooks.py\n{200} gunicorn/asgi\n2 different processes",
+   "$ uv run cooks.py\n{200} gunicorn/asgi\n2 different processes"
+  ]
+ },
+ "10-1-lab": {
+  "bam": "de7ab4bfa54c94",
+  "ra": [
+   "$ uv run try_it.py\ngiving up on program 2\nnew starts: 3",
+   "$ uv run try_it.py\ngiving up on program 2\nnew starts: 3"
+  ]
+ },
+ "10-2-hop": {
+  "bam": "644133b58dcbde",
+  "ra": [
+   "$ uv run pack.py\nuv sync --all-groups 87 packages, 160 MB\nuv sync --no-dev     59 packages, 41 MB",
+   "$ uv run pack.py\nuv sync --all-groups 87 packages, 160 MB\nuv sync --no-dev     59 packages, 41 MB"
+  ]
+ },
+ "10-2-lop": {
+  "bam": "3eb89deecc50f3",
+  "ra": [
+   "$ uv run rebuild.py\nslow.Dockerfile\n  kept  FROM python:3.14-slim-trixie\n  kept  WORKDIR /app\n  AGAIN COPY . ./\n  AGAIN RUN uv sync --locked --no-dev\n  AGAIN CMD [\"uvicorn\", \"main:app\"]\nfast.Dockerfile\n  kept  FROM python:3.14-slim-trixie\n  kept  WORKDIR /app\n  kept  COPY pyproject.toml uv.lock ./\n  kept  RUN uv sync --locked --no-dev\n  AGAIN COPY . ./\n  AGAIN CMD [\"uvicorn\", \"main:app\"]",
+   "$ uv run rebuild.py\nslow.Dockerfile\n  kept  FROM python:3.14-slim-trixie\n  kept  WORKDIR /app\n  AGAIN COPY . ./\n  AGAIN RUN uv sync --locked --no-dev\n  AGAIN CMD [\"uvicorn\", \"main:app\"]\nfast.Dockerfile\n  kept  FROM python:3.14-slim-trixie\n  kept  WORKDIR /app\n  kept  COPY pyproject.toml uv.lock ./\n  kept  RUN uv sync --locked --no-dev\n  AGAIN COPY . ./\n  AGAIN CMD [\"uvicorn\", \"main:app\"]"
+  ]
+ },
+ "10-2-lab": {
+  "bam": "0471806babeecc",
+  "ra": [
+   "$ uv run try_it.py\n['no version', 'as root', 'through a shell', 'not locked', 'packages too late', 'secret inside']\n['secret inside']",
+   "$ uv run try_it.py\n['no version', 'as root', 'through a shell', 'not locked', 'packages too late', 'secret inside']\n['secret inside']"
+  ]
  }
 }

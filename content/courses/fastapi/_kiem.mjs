@@ -38,7 +38,7 @@ for (const f of fs.readdirSync(thu).filter((x) => /^s\d\d.*\.mjs$/.test(x))) {
   }
 }
 /** Lượt đỏ vì test chập chờn không được lưu làm kết quả mẫu. */
-for (const [id, k] of Object.entries(JSON.parse(fs.readFileSync(new URL('_ket-qua.json', thu), 'utf8')))) if (/the right version is not green yet/.test(JSON.stringify(k))) bao(id, 'kết quả mẫu là một lượt đỏ');
+for (const [id, k] of Object.entries(JSON.parse(fs.readFileSync(new URL('_ket-qua.json', thu), 'utf8')))) if (/the right version is not green yet|is taken; stop the other/.test(JSON.stringify(k))) bao(id, 'kết quả mẫu là một lượt đỏ hoặc trúng cổng bận');
 
 /** Khoá chưa có trên nhánh này: tìm bài ở nhánh đang chờ gộp. */
 const CHO_GOP = { 'ai-agents': 'noi-dung/khoa-agents-2412' };

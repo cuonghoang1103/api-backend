@@ -26,4 +26,7 @@ import S08E from './s08-loi-tep-e.mjs';
 import S09A from './s09-test.mjs';
 import S09B from './s09-test-b.mjs';
 import S09C from './s09-test-c.mjs';
-export default [S00, [...S01, ...S01B], S02, S03, [...S04A, ...S04B, ...S04C], [...S05A, ...S05B, ...S05C, ...S05D], [...S06A, ...S06B, ...S06C], [...S07A, ...S07B, ...S07C, ...S07D], [...S08A, ...S08B, ...S08C, ...S08D, ...S08E], [...S09A, ...S09B, ...S09C]];
+import S10A from './s10-dua-len.mjs';
+import S10B from './s10-dua-len-b.mjs';
+import S10C from './s10-dua-len-c.mjs';
+export default [S00, [...S01, ...S01B], S02, S03, [...S04A, ...S04B, ...S04C], [...S05A, ...S05B, ...S05C, ...S05D], [...S06A, ...S06B, ...S06C], [...S07A, ...S07B, ...S07C, ...S07D], [...S08A, ...S08B, ...S08C, ...S08D, ...S08E], [...S09A, ...S09B, ...S09C], [...S10A, ...S10B, ...S10C]];

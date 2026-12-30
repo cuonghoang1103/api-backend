@@ -20,3 +20,6 @@ db = [
 login = ["pwdlib[argon2]>=0.4.2", "pyjwt>=2.15.1"]
 jobs = ["apscheduler>=3.11.4,<4"]
 cache = ["redis>=8.2", "fakeredis>=2.42"]
+serve = [
+    "gunicorn>=27",
+]

@@ -1,3 +1,8 @@
+import G07_1 from './giang/twc-07-1.mjs';
+import G07_2 from './giang/twc-07-2.mjs';
+import G07_3 from './giang/twc-07-3.mjs';
+import G07_4 from './giang/twc-07-4.mjs';
+import G07_5 from './giang/twc-07-5.mjs';
 const REF = '?ref=%2Fcourses%2Ftailwind-css%2Flearn&reflabel=Tailwind%20CSS';
 /**
  * Tailwind CSS — Chương 7: @layer, và cơ chế THẬT.
@@ -20,6 +25,7 @@ export default {
       type: 'VIDEO',
       description: 'Dựng một file có `@layer components` và grep đầu ra: KHÔNG có một at-rule `@layer` nào. Tailwind 3 dùng nó như chỉ thị DI DỜI rồi vứt đi. Điều đó nghĩa là quy tắc không-layer của bạn thắng hay thua tuỳ VỊ TRÍ TRONG FILE — và tôi đã nói chuyện này KHÔNG chính xác ở Chương 3.',
       content: `
+${G07_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 7 · Lesson 7.1</span>
 <h2>Tailwind strips @layer, and what that changes</h2>
@@ -285,6 +291,7 @@ C. .unlayered dat trong @layer utilities, viet TRUOC
       type: 'VIDEO',
       description: 'Bài 7.1 nói cú vá mang tính VỊ TRÍ. Phân loại 620 selector cho thấy chỉ 139 cái là vậy — 358 cái là selector con cháu thắng tiện ích bằng ĐỘ ĐẶC HIỆU dù đặt ở đâu. Dời ba chỉ thị chỉ đổi được chưa tới một phần tư.',
       content: `
+${G07_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 7 · Lesson 7.2</span>
 <h2>Which of the 620 actually depend on position</h2>
@@ -474,6 +481,7 @@ C. .unlayered dat trong @layer utilities, viet TRUOC
       type: 'VIDEO',
       description: '`base` cho kiểu dáng phần tử trần, `components` cho lớp mà tiện ích PHẢI đè được, `utilities` cho tiện ích của riêng bạn. Kho này: 155 / 143 / 219 dòng. Một cây quyết định bốn nhánh cho mọi dòng CSS bạn sắp viết.',
       content: `
+${G07_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 7 · Lesson 7.3</span>
 <h2>The three bands, and what belongs in each</h2>
@@ -666,6 +674,7 @@ C. .unlayered dat trong @layer utilities, viet TRUOC
       type: 'VIDEO',
       description: '`@tailwind base` chèn hơn 400 dòng reset TRƯỚC bất cứ thứ gì bạn viết — nó gỡ cỡ chữ của `h1`, dấu đầu dòng của `ul`, và viền của `button`. Đo bằng CLI thật. Biết nó có ở đó giải thích một nửa số câu "sao thẻ này trông trần trụi thế".',
       content: `
+${G07_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 7 · Lesson 7.4</span>
 <h2>Preflight: the base styles you did not write</h2>
@@ -857,6 +866,7 @@ dong   565           .unlayered  &lt;- CSS khong-layer, DUNG CHO BAN VIET
       type: 'VIDEO',
       description: 'Cả chương này trả lời câu hỏi ấy bằng SỐ DÒNG. Bài này biến nó thành một quy trình bốn bước dùng được ở bất kỳ dự án nào — và chỉ ra chỗ DevTools nói cho bạn ít hơn file đầu ra.',
       content: `
+${G07_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 7 · Lesson 7.5</span>
 <h2>Reading a built stylesheet to answer "why did that win"</h2>

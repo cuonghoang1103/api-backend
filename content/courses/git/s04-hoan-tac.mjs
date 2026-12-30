@@ -163,7 +163,7 @@ ${gallery('git-04', [
 <h3>The one rule that predicts danger</h3>
 ${slide('git-04', 3, 'Which undo command touches which tree')}
 ${slide('git-04', 4, 'The whole chapter in one table')}
-<div class="callout danger"><strong>Git can recover anything it has seen. It cannot recover what it was never shown.</strong> A commit — even one you "deleted" — lives in the reflog for at least 30 days. An uncommitted edit that <code>reset --hard</code> or <code>restore</code> overwrote was never stored anywhere, and is as gone as if you had closed the editor without saving.</div>
+<div class="callout danger"><strong>Git can recover anything it has seen. It cannot recover what it was never shown.</strong> A commit — even one you "deleted" — lives in the reflog for at least 30 days with Git's default settings. An uncommitted edit that <code>reset --hard</code> or <code>restore</code> overwrote was never stored anywhere, and is as gone as if you had closed the editor without saving.</div>
 <p>So the safety of any undo command comes down to a single question: <em>does it destroy uncommitted content?</em> Only three do — <code>restore &lt;file&gt;</code>, <code>reset --hard</code>, and <code>checkout -- &lt;file&gt;</code> (the old spelling of the first). Everything else is a pointer move, and pointer moves are always reversible.</p>
 
 <h3>Choosing by what you actually want</h3>
@@ -250,7 +250,7 @@ bd06a69 style: thêm style.css</code></pre>
 <h3>Một luật duy nhất dự đoán được mức nguy hiểm</h3>
 ${slide('git-04', 3, 'Lệnh hoàn tác nào chạm cây nào')}
 ${slide('git-04', 4, 'Cả chương trong một bảng')}
-<div class="callout danger"><strong>Git cứu được mọi thứ nó đã nhìn thấy. Nó không cứu được thứ chưa bao giờ được cho xem.</strong> Một commit — kể cả cái bạn "đã xoá" — sống trong reflog ít nhất 30 ngày. Một sửa đổi chưa commit mà <code>reset --hard</code> hay <code>restore</code> ghi đè lên thì chưa từng được lưu ở đâu, và mất đúng như thể bạn đóng trình soạn thảo mà không lưu.</div>
+<div class="callout danger"><strong>Git cứu được mọi thứ nó đã nhìn thấy. Nó không cứu được thứ chưa bao giờ được cho xem.</strong> Một commit — kể cả cái bạn "đã xoá" — sống trong reflog ít nhất 30 ngày theo mặc định của Git. Một sửa đổi chưa commit mà <code>reset --hard</code> hay <code>restore</code> ghi đè lên thì chưa từng được lưu ở đâu, và mất đúng như thể bạn đóng trình soạn thảo mà không lưu.</div>
 <p>Vậy độ an toàn của mọi lệnh hoàn tác quy về một câu hỏi duy nhất: <em>nó có huỷ nội dung chưa commit không?</em> Chỉ ba lệnh làm thế — <code>restore &lt;file&gt;</code>, <code>reset --hard</code>, và <code>checkout -- &lt;file&gt;</code> (cách viết cũ của cái đầu). Còn lại đều là dời con trỏ, và dời con trỏ thì luôn đảo ngược được.</p>
 
 <h3>Chọn theo thứ bạn thật sự muốn</h3>
@@ -805,7 +805,7 @@ thật. Lùi lại ngay bây giờ; bản gộp theo lô đang được chuẩn 
 <div class="ml-en">
 <span class="eyebrow">Chapter 4 · Lesson 4.4</span>
 <h2>The undo button for the undo button</h2>
-<p class="lead">This is the lesson that removes fear from every other lesson. Git keeps a private journal of <strong>every position <code>HEAD</code> has held on your machine</strong> — every commit, checkout, merge, rebase and reset — for at least 30 days. Even commits that no branch points to are still in there, still reachable, still fully intact.</p>
+<p class="lead">This is the lesson that removes fear from every other lesson. Git keeps a private journal of <strong>every position <code>HEAD</code> has held on your machine</strong> — every commit, checkout, merge, rebase and reset — for at least 30 days by default. Even commits that no branch points to are still in there, still reachable, still fully intact.</p>
 
 <pre><code class="language-bash">git reflog</code></pre>
 <div class="out">e8b4d92 HEAD@{0}: reset: moving to HEAD~2
@@ -932,7 +932,7 @@ HEAD is now at 0e8a447 fix(auth): chặn email rỗng</code></pre>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.4</span>
 <h2>Nút hoàn tác cho chính nút hoàn tác</h2>
-<p class="lead">Đây là bài xoá bỏ nỗi sợ khỏi mọi bài khác. Git giữ một cuốn nhật ký riêng về <strong>mọi vị trí mà <code>HEAD</code> từng đứng trên máy bạn</strong> — mọi lần commit, checkout, merge, rebase và reset — trong ít nhất 30 ngày. Kể cả những commit không nhánh nào trỏ tới vẫn nằm trong đó, vẫn với tới được, vẫn nguyên vẹn hoàn toàn.</p>
+<p class="lead">Đây là bài xoá bỏ nỗi sợ khỏi mọi bài khác. Git giữ một cuốn nhật ký riêng về <strong>mọi vị trí mà <code>HEAD</code> từng đứng trên máy bạn</strong> — mọi lần commit, checkout, merge, rebase và reset — trong ít nhất 30 ngày theo mặc định. Kể cả những commit không nhánh nào trỏ tới vẫn nằm trong đó, vẫn với tới được, vẫn nguyên vẹn hoàn toàn.</p>
 
 <pre><code class="language-bash">git reflog</code></pre>
 <div class="out">e8b4d92 HEAD@{0}: reset: moving to HEAD~2

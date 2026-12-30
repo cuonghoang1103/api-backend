@@ -978,5 +978,117 @@
    "$ uv run check_lab5.py\n  5  logging in, and six ways of failing\n  5  nobody can tell from the time who has an account\n  5  forged tickets\n  5  a ticket never says more than the role\n  5  no door stands open\n  5  eight people, and what each of them sees\n  5  the fields: notes stay inside\n  5  a new parcel, by whom and for whom\n  5  giving a parcel to a driver\n  5  delivered, the money, the takings\n  5  slips: once, families, eight at once\n  5  a new password throws everybody else out\n  5  what counts is the role of today\n65 of 65 points",
    "$ uv run check_lab5.py\n  5  logging in, and six ways of failing\n  5  nobody can tell from the time who has an account\n  5  forged tickets\n  5  a ticket never says more than the role\n  5  no door stands open\n  5  eight people, and what each of them sees\n  5  the fields: notes stay inside\n  5  a new parcel, by whom and for whom\n  5  giving a parcel to a driver\n  5  delivered, the money, the takings\n  5  slips: once, families, eight at once\n  5  a new password throws everybody else out\n  5  what counts is the role of today\n65 of 65 points"
   ]
+ },
+ "6-3-dong-ho": {
+  "bam": "66317ccae7971c",
+  "ra": [
+   "$ uv run count.py\nworkers: 1, letters per ring: 1\nworkers: 3, letters per ring: 3",
+   "$ uv run count.py\nworkers: 1, letters per ring: 1\nworkers: 3, letters per ring: 3"
+  ]
+ },
+ "6-3-lenh": {
+  "bam": "eb1d22fedc56dd",
+  "ra": [
+   "$ uv run start.py\n$ uv run morning.py 2026-12-24\n2026-12-24: 7 letters\n$ uv run morning.py 2026-12-24\n2026-12-24: already done\n$ uv run thrice.py\n2026-12-25: 7 letters\n2026-12-25: already done\n2026-12-25: already done",
+   "$ uv run start.py\n$ uv run morning.py 2026-12-24\n2026-12-24: 7 letters\n$ uv run morning.py 2026-12-24\n2026-12-24: already done\n$ uv run thrice.py\n2026-12-25: 7 letters\n2026-12-25: already done\n2026-12-25: already done"
+  ]
+ },
+ "6-3-gio": {
+  "bam": "2b7f34b8ca5b6a",
+  "ra": [
+   "$ uv run zone.py\nin Hue 24.12. 06:00   on the server 23.12. 23:00\nin Hue 24.12. 07:00   on the server 24.12. 00:00",
+   "$ uv run zone.py\nin Hue 24.12. 06:00   on the server 23.12. 23:00\nin Hue 24.12. 07:00   on the server 24.12. 00:00"
+  ]
+ },
+ "6-3-lab": {
+  "bam": "4ef82aa4486826",
+  "ra": [
+   "$ uv run try_catch.py\n10 December: [10], jobs in the table: 1 | the very first time\n10 December: [], jobs in the table: 1 | again\n12 December: [11, 12], jobs in the table: 3 | one day was missing\n20 December: [18, 19, 20], jobs in the table: 6 | a week was missing\n23 December: no paper on 2026-12-22, jobs in the table: 7 | 21 works, 22 does not\n23 December: [22, 23], jobs in the table: 9 | the printer has paper again",
+   "$ uv run try_catch.py\n10 December: [10], jobs in the table: 1 | the very first time\n10 December: [], jobs in the table: 1 | again\n12 December: [11, 12], jobs in the table: 3 | one day was missing\n20 December: [18, 19, 20], jobs in the table: 6 | a week was missing\n23 December: no paper on 2026-12-22, jobs in the table: 7 | 21 works, 22 does not\n23 December: [22, 23], jobs in the table: 9 | the printer has paper again"
+  ]
+ },
+ "6-4-ngay-tho": {
+  "bam": "d580fb1ff4a26f",
+  "ra": [
+   "$ uv run naive.py\nstart 1: NoSuchAddress: nobody by that name\nstart 2: NoSuchAddress: nobody by that name\nstart 3: NoSuchAddress: nobody by that name\nstart 4: NoSuchAddress: nobody by that name\n1 lan done\n2 moved-away waiting\n3 minh waiting",
+   "$ uv run naive.py\nstart 1: NoSuchAddress: nobody by that name\nstart 2: NoSuchAddress: nobody by that name\nstart 3: NoSuchAddress: nobody by that name\nstart 4: NoSuchAddress: nobody by that name\n1 lan done\n2 moved-away waiting\n3 minh waiting"
+  ]
+ },
+ "6-4-dem": {
+  "bam": "89ce7270058f32",
+  "ra": [
+   "$ uv run night.py\n22:00  1 try 1: nobody by that name -> dead\n22:00  2 try 1: try again later -> waiting\n22:00  *** the worker has died ***\n22:00  4 try 1: try again later -> waiting\n22:00  5 try 1: sent -> done\n22:01  2 try 2: try again later -> waiting\n22:01  4 try 2: try again later -> waiting\n22:02  *** the worker has died ***\n22:03  2 try 3: sent -> done\n22:03  4 try 3: try again later -> waiting\n22:04  *** the worker has died ***\n22:06  *** the worker has died ***\n22:07  4 try 4: try again later -> waiting\n22:08  *** the worker has died ***\n22:10  3 dead: the worker died with it\n22:15  4 try 5: try again later -> dead",
+   "$ uv run night.py\n22:00  1 try 1: nobody by that name -> dead\n22:00  2 try 1: try again later -> waiting\n22:00  *** the worker has died ***\n22:00  4 try 1: try again later -> waiting\n22:00  5 try 1: sent -> done\n22:01  2 try 2: try again later -> waiting\n22:01  4 try 2: try again later -> waiting\n22:02  *** the worker has died ***\n22:03  2 try 3: sent -> done\n22:03  4 try 3: try again later -> waiting\n22:04  *** the worker has died ***\n22:06  *** the worker has died ***\n22:07  4 try 4: try again later -> waiting\n22:08  *** the worker has died ***\n22:10  3 dead: the worker died with it\n22:15  4 try 5: try again later -> dead"
+  ]
+ },
+ "6-4-khoe": {
+  "bam": "9e4bbe9c7f28a7",
+  "ra": [
+   "$ uv run health.py\ndead jobs: 3\nthe oldest has been waiting for 0:12:00",
+   "$ uv run health.py\ndead jobs: 3\nthe oldest has been waiting for 0:12:00"
+  ]
+ },
+ "6-4-lab": {
+  "bam": "d309485815776d",
+  "ra": [
+   "$ uv run try_better.py\nbusy, bug:    0:busy 1:KeyError 3:sent -> done\nplease wait:  0:busy 10:sent -> done\nnever:        0:busy 1:busy 3:busy 7:busy 15:busy -> dead\nagain:        True False False\nthen:         0:busy 1:sent -> done\nmoved:        0:moved -> dead\nonly today:   0:busy 1:busy 3:busy 7:too late -> dead",
+   "$ uv run try_better.py\nbusy, bug:    0:busy 1:KeyError 3:sent -> done\nplease wait:  0:busy 10:sent -> done\nnever:        0:busy 1:busy 3:busy 7:busy 15:busy -> dead\nagain:        True False False\nthen:         0:busy 1:sent -> done\nmoved:        0:moved -> dead\nonly today:   0:busy 1:busy 3:busy 7:too late -> dead"
+  ]
+ },
+ "6-5-cham": {
+  "bam": "40735d0b1b8a69",
+  "ra": [
+   "$ uv run check_lab6.py\n  5  two buttons, 404 and 409\n  5  pressed eight times, one event\n  5  status and event: both or neither\n  5  the message: four fields and a key\n  5  twenty events, each of them once\n  5  the partner stumbles: growing pauses, same key\n  5  what can never work is given up at once\n  5  five attempts, then dead, then again by hand\n  5  the partner asks for quiet\n  5  the partner says nothing at all\n  5  the worker dies in the middle of a call\n  5  two workers do not step on each other's toes\n  5  the big night: somebody pulls plugs\n       60 parcels, 73 calls, lost 0, doubled 0\n65 of 65 points",
+   "$ uv run check_lab6.py\n  5  two buttons, 404 and 409\n  5  pressed eight times, one event\n  5  status and event: both or neither\n  5  the message: four fields and a key\n  5  twenty events, each of them once\n  5  the partner stumbles: growing pauses, same key\n  5  what can never work is given up at once\n  5  five attempts, then dead, then again by hand\n  5  the partner asks for quiet\n  5  the partner says nothing at all\n  5  the worker dies in the middle of a call\n  5  two workers do not step on each other's toes\n  5  the big night: somebody pulls plugs\n       60 parcels, 73 calls, lost 0, doubled 0\n65 of 65 points"
+  ]
+ },
+ "6-1-giay": {
+  "bam": "ce724f19800347",
+  "ra": [
+   "$ uv run watch.py\n/now/SM-2052: 200 after 1.07 s, letters so far: 1\n/later/SM-2052: 200 after 0.00 s, letters so far: 0\na moment later: 2 letters in all",
+   "$ uv run watch.py\n/now/SM-2052: 200 after 1.07 s, letters so far: 1\n/later/SM-2052: 200 after 0.00 s, letters so far: 0\na moment later: 2 letters in all"
+  ]
+ },
+ "6-1-thu-tu": {
+  "bam": "dbe3f383a4825e",
+  "ra": [
+   "$ uv run order.py 2> errors.txt\n/usual 200 · open > route > first > second > CLOSE\n/early 200 · open > route > CLOSE > first > second",
+   "$ uv run order.py 2> errors.txt\n/usual 200 · open > route > first > second > CLOSE\n/early 200 · open > route > CLOSE > first > second"
+  ]
+ },
+ "6-1-dong": {
+  "bam": "ebe10f2e17e62d",
+  "ra": [
+   "$ uv run rush.py\nhello, before:  0.00 s\n80 deliveries:  0.04 s\nhello, after:   1.98 s",
+   "$ uv run rush.py\nhello, before:  0.00 s\n80 deliveries:  0.04 s\nhello, after:   1.98 s"
+  ]
+ },
+ "6-1-lab": {
+  "bam": "884d231ca2c0d0",
+  "ra": [
+   "$ uv run try_later.py\nok\ndone: ['letter, in the loop: False', 'message']\nERROR letter failed: ValueError\nERROR message failed: TimeoutError\naddress in the log: False",
+   "$ uv run try_later.py\nok\ndone: ['letter, in the loop: False', 'message']\nERROR letter failed: ValueError\nERROR message failed: TimeoutError\naddress in the log: False"
+  ]
+ },
+ "6-2-mat": {
+  "bam": "ea8535c3ac31e2",
+  "ra": [
+   "$ uv run crash.py\nstopped politely: 20 times 200, 20 letters\nstopped with a blow: 20 times 200, 11 letters",
+   "$ uv run crash.py\nstopped politely: 20 times 200, 20 letters\nstopped with a blow: 20 times 200, 11 letters"
+  ]
+ },
+ "6-2-bang": {
+  "bam": "c934bf9948d251",
+  "ra": [
+   "$ uv run crash.py\nboth killed: 20 times 200, 10 letters\nfour seconds after the restart: 20 letters, 20 different ones",
+   "$ uv run crash.py\nboth killed: 20 times 200, 10 letters\nfour seconds after the restart: 20 letters, 20 different ones"
+  ]
+ },
+ "6-2-lab": {
+  "bam": "2ad1a78b7fbc3f",
+  "ra": [
+   "$ uv run try_reports.py\n202 {'job': 1} /jobs/1\n202 {'job': 2} /jobs/2\n202 {'job': 1} /jobs/1\n422 {'detail': [{'type': 'literal_error', 'loc': ['body', 'depot'], 'msg': \"Input should be 'HN', 'HUE' or 'SG'\", 'input': 'DN', 'ctx': {'expected': \"'HN', 'HUE' or 'SG'\"}}]} None\nTrue {'state': 'waiting'}\ndone: True {'state': 'done', 'result': {'lost': 1, 'waiting': 2, 'on_truck': 12, 'returned': 1, 'delivered': 29}}\ndone: True done\ndone: False\n202 {'job': 3} /jobs/3\na new one now: True\n404",
+   "$ uv run try_reports.py\n202 {'job': 1} /jobs/1\n202 {'job': 2} /jobs/2\n202 {'job': 1} /jobs/1\n422 {'detail': [{'type': 'literal_error', 'loc': ['body', 'depot'], 'msg': \"Input should be 'HN', 'HUE' or 'SG'\", 'input': 'DN', 'ctx': {'expected': \"'HN', 'HUE' or 'SG'\"}}]} None\nTrue {'state': 'waiting'}\ndone: True {'state': 'done', 'result': {'lost': 1, 'waiting': 2, 'on_truck': 12, 'returned': 1, 'delivered': 29}}\ndone: True done\ndone: False\n202 {'job': 3} /jobs/3\na new one now: True\n404"
+  ]
  }
 }

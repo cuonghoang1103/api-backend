@@ -132,6 +132,11 @@ def chay_lenh(v):
         return sach("\n".join(ra))
     for lenh in v.get("truoc", []):
         subprocess.run(["bash", "-c", lenh], cwd=O, env=ENV, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, check=True, timeout=600)
+    if v.get("web"):   # trang web: mở trong Chromium thật, ghi lại những gì trang hiện
+        q = subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "_trinh-duyet.mjs")], input=json.dumps(v["web"]), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=120)
+        if q.returncode:
+            raise RuntimeError("trình duyệt: " + q.stderr[-1500:])
+        ra.append(q.stdout.rstrip("\n"))
     for lenh in v["lenh"]:
         m = re.fullmatch(r"(.*?) ⟨(\d+)⟩", lenh)
         lenh, giu = (m[1], int(m[2])) if m else (lenh, 0)

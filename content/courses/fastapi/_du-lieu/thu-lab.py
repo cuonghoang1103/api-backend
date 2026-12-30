@@ -21,9 +21,9 @@ def cham_mot(viec):
         for f in ("world", "label", "desk", "pg", "stock", CHAM): (t / f"{f}.py").write_text(mot((MA / f"{f}.py").read_text(encoding="utf-8")), encoding="utf-8")
         if tep:
             s = (t / tep).read_text(encoding="utf-8"); assert s.count(cu) >= 1, f"không thấy chỗ cài: {ten}"; (t / tep).write_text(s.replace(cu, moi, 1), encoding="utf-8")
-        if "TestClient" in (t / f"{CHAM}.py").read_text(encoding="utf-8"):   # bộ chấm tự nạp main.py, không cần máy chủ
+        if re.search("TestClient|Popen", (t / f"{CHAM}.py").read_text(encoding="utf-8")):   # bộ chấm tự nạp hay tự bật main.py
             r = [subprocess.run([sys.executable, CHAM + ".py"], cwd=t, env=os.environ | {"PYTHONDONTWRITEBYTECODE": "1"}, capture_output=True, text=True, timeout=300, errors="replace") for _ in range(1 if tep else 2)]
-            m = [re.search(r"(\d+) of (\d+)", x.stdout) for x in r]
+            m = [re.search(r"(\d+) of (\d+) points", x.stdout) for x in r]
             if (t / "tables.py").exists():   # Lab 4: mỗi lượt một cơ sở dữ liệu riêng trong PG_SERVER, xong thì bỏ
                 subprocess.run([sys.executable, "-c", "import pg; pg._command('postgres', f'DROP DATABASE IF EXISTS {pg.NAME} WITH (FORCE)')"], cwd=t, check=True)
             return viec, min(int(x[1]) - int(x[2]) for x in m) if all(m) else None, r[0].stdout + r[0].stderr[-500:]
@@ -38,7 +38,7 @@ def cham_mot(viec):
                 time.sleep(0.1)
             ra = subprocess.run([sys.executable, CHAM + ".py"], cwd=t, env=env, capture_output=True, text=True, timeout=200)
             hai = subprocess.run([sys.executable, CHAM + ".py"], cwd=t, env=env, capture_output=True, text=True, timeout=200) if not tep else ra
-            m = re.search(r"(\d+) of (\d+)", ra.stdout); m2 = re.search(r"(\d+) of (\d+)", hai.stdout)
+            m = re.search(r"(\d+) of (\d+) points", ra.stdout); m2 = re.search(r"(\d+) of (\d+) points", hai.stdout)
             return viec, min(int(m[1]) - int(m[2]), int(m2[1]) - int(m2[2])) if m and m2 else None, ra.stdout + ra.stderr[-500:]
         finally:
             may.terminate(); may.wait(10)

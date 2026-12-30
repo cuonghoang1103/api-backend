@@ -13,7 +13,8 @@ Ready for you: world.py (reads data/), ask.py (sends one request), many.py (send
 label.py and check_lab1.py (Lesson 1.7), check_lab2.py (Lesson 2.5),
 desk.py (Lesson 3.2), check_lab3.py (Lesson 3.5), pg.py (Lesson 4.1),
 stock.py (Lesson 4.2), check_lab4.py (Lesson 4.6), login.py (Lesson 5.1),
-check_lab5.py (Lesson 5.6).
+check_lab5.py (Lesson 5.6), check_lab6.py (Lesson 6.5), listen.py (Lesson 7.1),
+model.py (Lesson 7.3), check_lab7.py (Lesson 7.6).
 
 From Chapter 4 on you need a database. It comes as a package and stays in this folder:
 

@@ -11,4 +11,7 @@ import S05A from './s05-xac-thuc.mjs';
 import S05B from './s05-xac-thuc-b.mjs';
 import S05C from './s05-xac-thuc-c.mjs';
 import S05D from './s05-xac-thuc-d.mjs';
-export default [S00, [...S01, ...S01B], S02, S03, [...S04A, ...S04B, ...S04C], [...S05A, ...S05B, ...S05C, ...S05D]];
+import S06A from './s06-viec-nen.mjs';
+import S06B from './s06-viec-nen-b.mjs';
+import S06C from './s06-viec-nen-c.mjs';
+export default [S00, [...S01, ...S01B], S02, S03, [...S04A, ...S04B, ...S04C], [...S05A, ...S05B, ...S05C, ...S05D], [...S06A, ...S06B, ...S06C]];

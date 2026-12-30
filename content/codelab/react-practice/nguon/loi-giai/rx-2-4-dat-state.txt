@@ -1,0 +1,125 @@
+=== 1
+[vi]
+Núm đã lên "Mức 3" mà bảng loa vẫn "Loa 2", nên người chỉnh tưởng loa chưa nhận và vặn tiếp. State `level` ở `App` đổi đúng và đã truyền xuống `Dial`; riêng đoạn văn loa được gõ cứng số 2.
+
+Hai chỗ muốn hiện cùng một số thì cùng đọc **một** state, đặt ở cha chung của chúng. Sửa `<p>Loa 2</p>` thành `<p>Loa {level}</p>`.
+
+[code]
+
+**Chạy tay:** bấm núm, `Dial` gọi `onRaise`, `App` set 3 và vẽ lại; `Dial` nhận 3 qua props, đoạn văn đọc 3. Bấm nữa cả hai lên 4.
+
+**Sửa nhầm:** `Loa {level-1}` để khớp con số "2" đang thấy. Ban đầu nó hiện "Loa 1", và luôn chậm một nhịp so với núm. Cũng đừng tạo state thứ hai cho loa rồi set cùng lúc: hai bản sao sớm muộn cũng lệch khi có chỗ set một mà quên một.
+
+Đây gọi là **lifting state up** (đưa state lên cha): `Dial` không giữ số, chỉ nhận số và báo "tôi được bấm". Nhờ vậy thêm màn hình thứ ba chỉ là thêm một chỗ đọc.
+[en]
+The knob reads "Mức 3" while the speaker panel stays at "Loa 2", so the operator thinks the speaker missed it and keeps turning. The `level` state in `App` changes correctly and reaches `Dial`; only the speaker paragraph has a hardcoded 2.
+
+Two places that must show the same number should read **one** state, held in their common parent. Change `<p>Loa 2</p>` to `<p>Loa {level}</p>`.
+
+[code]
+
+**Trace it:** click the knob, `Dial` calls `onRaise`, `App` sets 3 and re-renders; `Dial` receives 3 as a prop and the paragraph reads 3. Again and both show 4.
+
+**Wrong fix:** `Loa {level-1}` to match the "2" you saw. It starts at "Loa 1" and always trails the knob. Do not add a second state for the speaker and set both either: two copies drift as soon as one place updates only one.
+
+This is **lifting state up**: `Dial` keeps no number; it receives one and reports "I was pressed". Adding a third display is then just one more reader.
+=== 2
+[vi]
+Câu 1: trong một lần bấm, `weight` là ảnh chụp 5 cho **cả hai** dòng. `setWeight(5 + 2)` xếp hàng số 7; `setTotal(weight * 2)` tính ngay 5 × 2 = 10. Sau khi vẽ lại: `7 và 10`.
+
+- "7 và 14" tưởng `setWeight` đổi biến ngay lập tức.
+- "7 và 12" tưởng tổng tăng theo cùng lượng 2.
+- "5 và 10": gộp cập nhật (batching) làm React vẽ một lần, không làm mất cập nhật.
+
+Cái sai ở đây là `total` được lưu riêng. Viết `const total = weight * 2` thì không bao giờ lệch.
+
+Câu 2 cho thấy cách ấy bằng số thường: `north` 2, `south` = 5 − 2 = 3, `moved` = 1. Mảng gồm `1`, `5 - 1 = 4`, và `south` cũ vẫn `3`. "1, 4, 4" tưởng `south` tự cập nhật theo; biến `const` đã tính xong thì giữ nguyên giá trị.
+
+Trong component điều này không gây hại, vì mỗi lần vẽ chạy lại từ đầu và `south` được tính mới.
+[en]
+Question 1: within one click, `weight` is the snapshot 5 for **both** lines. `setWeight(5 + 2)` queues 7; `setTotal(weight * 2)` computes 5 × 2 = 10 right away. After the re-render: `7 and 10`.
+
+- "7 and 14" assumes `setWeight` changes the variable immediately.
+- "7 and 12" assumes the total grows by the same 2.
+- "5 and 10": batching makes React render once; it does not discard updates.
+
+The real flaw is storing `total` separately. With `const total = weight * 2` it can never drift.
+
+Question 2 shows that with plain numbers: `north` 2, `south` = 5 − 2 = 3, `moved` = 1. The array holds `1`, `5 - 1 = 4`, and the old `south`, still `3`. "1, 4, 4" expects `south` to update itself; a computed `const` keeps its value.
+
+Inside a component this is harmless, because every render runs from the top and `south` is computed afresh.
+=== 3
+[vi]
+Ba xe tất cả, mà sau khi chuyển chỉ đếm được hai. `north` giảm còn `south` là `useState(1)` không có hàm set, nên mãi là 1.
+
+Đề cho một bất biến (điều luôn đúng): Bắc + Nam = 3. Biết một số là biết số kia, nên chỉ lưu `north` và tính `const south = 3 - north`. Hai nút chỉ cần chỉnh `north`: chuyển từ Bắc thì trừ, chuyển từ Nam thì cộng.
+
+[code]
+
+**Chạy tay:** đầu 2 và 1. "Chuyển Bắc": `north` 1, `south` 2. Bấm nữa: 0 và 3, nút Bắc khoá vì `!units`. Từ đầu bấm "Chuyển Nam": 3 và 0.
+
+**Sửa nhầm:** `const south = north`, hai trạm giống nhau, tổng 4 ngay từ đầu. Thêm `setSouth` rồi mỗi nút gọi hai lệnh thì chạy được, nhưng tổng đúng chỉ nhờ bạn nhớ viết đủ cả hai ở mọi nơi; phép kiểm đọc mã không cho `useState` thứ hai.
+
+Nếu về sau xe có thể vào bãi sửa (không ở Bắc cũng không ở Nam) thì bất biến hết đúng, và lúc đó mới cần lưu cả hai.
+[en]
+There are three vehicles in total, yet after a transfer only two can be counted. `north` goes down while `south` is a `useState(1)` with no setter, so it stays 1 forever.
+
+The task gives an invariant (something always true): north + south = 3. Knowing one gives the other, so store only `north` and compute `const south = 3 - north`. Both buttons adjust `north`: moving from north subtracts, moving from south adds.
+
+[code]
+
+**Trace it:** start 2 and 1. "Chuyển Bắc": `north` 1, `south` 2. Again: 0 and 3, the north button disabled by `!units`. From the start, "Chuyển Nam" gives 3 and 0.
+
+**Wrong fix:** `const south = north` makes both stations equal, total 4 from the first screen. Adding `setSouth` and calling two setters per button works, but the total is right only as long as you remember both everywhere; the source check forbids a second `useState`.
+
+If vehicles could later sit in a repair bay, neither north nor south, the invariant breaks, and only then do you need to store both.
+=== 4
+[vi]
+Bài này không sửa lỗi mà chuyển tiêu đề "Cảnh" sang component `Screen`. Câu hỏi cần trả lời trước: state ở đâu sau khi tách?
+
+`scene` được ba thứ dùng: nút "Tiếp" (qua `Cue`), màn hình, và nút "Từ đầu". Vậy nó ở lại `App`, cha chung. `Screen` chỉ nhận số qua prop và vẽ. Trong `App`, thay thẻ `h2` bằng `<Screen scene={scene} />`.
+
+[code]
+
+**Chạy tay:** "Cảnh 1". "Tiếp" hai lần: `App` đếm 3, `Screen` nhận 3. "Từ đầu" đặt 1, "Tiếp" ra 2.
+
+**Sửa nhầm:** `<Screen scene={1} />`. Trông đúng lúc mới mở, nhưng bấm "Tiếp" màn hình đứng yên dù state đã đổi. Phải bấm mới lộ. Một lỗi hay gặp khác: cho `Screen` tự giữ `useState(scene)`. `useState` chỉ đọc giá trị truyền vào ở **lần đầu**, nên màn hình cũng đứng yên.
+
+Sau khi tách, hãy chạy lại đúng những thao tác cũ: refactor tốt là người dùng không nhận ra gì.
+[en]
+This is not a bug fix: the "Cảnh" heading moves into a `Screen` component. The question to settle first: where does the state live after the split?
+
+Three things use `scene`: the "Tiếp" button (through `Cue`), the screen, and "Từ đầu". So it stays in `App`, their common parent. `Screen` only receives the number as a prop and draws it. In `App`, replace the `h2` with `<Screen scene={scene} />`.
+
+[code]
+
+**Trace it:** "Cảnh 1". "Tiếp" twice: `App` holds 3 and `Screen` receives 3. "Từ đầu" sets 1, and "Tiếp" gives 2.
+
+**Wrong fix:** `<Screen scene={1} />`. It looks right on load, but "Tiếp" leaves the screen frozen although state changes; only clicking reveals it. Another common one: letting `Screen` keep `useState(scene)`. `useState` reads its argument on the **first** render only, so the screen freezes too.
+
+After extracting, repeat the same actions as before: a good refactor is one the user cannot notice.
+=== 5
+[vi]
+Xe có ba ghế mà đặt được bốn khách. `full` đang là `false` cứng, nên không nút nào khoá. Phiếu việc đã chốt: ba ghế **tính chung** hai nhóm.
+
+Vì giới hạn chung, điều kiện phải cộng hai số: `adults + children >= 3`. Đây là giá trị suy ra, tính mỗi lần vẽ từ hai state có sẵn rồi đưa xuống cả hai `Group`.
+
+[code]
+
+**Chạy tay:** 1 lớn, 0 nhỏ, "Còn 2". "Thêm Nhỏ": 1 + 1 = 2, chưa đầy. "Thêm Nhỏ" nữa: 3, `full` đúng, cả hai nút khoá, "Còn 0".
+
+**Sửa nhầm:** `adults >= 3 || children >= 3`. Đó là ba ghế **cho mỗi nhóm**, xe chở được sáu người. Thử chỉ bấm một nút thì không phân biệt được lắm; ca kiểm thêm mỗi nhóm một khách rồi xem nút đã khoá chưa.
+
+Khi đề nói "tối đa N", hỏi lại "N của cái gì?" trước khi viết. Ngoài đời, khoá nút chỉ là tiện cho người dùng; máy chủ vẫn phải kiểm sức chứa, vì hai người có thể đặt ghế cuối cùng lúc.
+[en]
+The vehicle has three seats, yet four guests can be booked. `full` is hardcoded `false`, so no button ever disables. The ticket settles it: three seats **shared** by both groups.
+
+A shared limit means the condition adds the two counts: `adults + children >= 3`. It is a derived value, computed on each render from the two existing states and passed to both `Group`s.
+
+[code]
+
+**Trace it:** 1 adult, 0 children, "Còn 2". "Thêm Nhỏ": 1 + 1 = 2, not full. "Thêm Nhỏ" again: 3, `full` is true, both buttons disable, "Còn 0".
+
+**Wrong fix:** `adults >= 3 || children >= 3`. That is three seats **per group**, so the vehicle takes six. Pressing a single button hardly tells them apart; the check adds one guest to each group and looks at whether the button is disabled.
+
+When a requirement says "at most N", ask "N of what?" before coding. In real systems a disabled button is only a convenience: the server must check capacity, since two people can book the last seat at once.

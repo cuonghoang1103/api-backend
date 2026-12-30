@@ -1,0 +1,125 @@
+=== 1
+[vi]
+Nút "Còn trống" đã bật tắt đúng (nhìn `aria-pressed`), nhưng danh sách vẫn đủ hai phòng. Lý do: `const shown = rooms;` không hề hỏi tới `only`.
+
+Danh sách hiển thị là hàm của hai thứ: dữ liệu `rooms` và lựa chọn `only`. Tính nó ngay khi vẽ: bật thì `filter` phòng có `free`, tắt thì lấy nguyên `rooms`.
+
+[code]
+
+**Chạy tay:** `only` là `false`, hiện A, B. Bấm: `true`, lọc còn B. Bấm nữa: `false`, A, B trở lại đúng thứ tự.
+
+Vì sao trở lại được? Vì ta không hề xoá gì khỏi `rooms`; `filter` trả mảng mới.
+
+**Sửa nhầm:** `const shown = rooms.filter(r => r.free)`, không có điều kiện. Bấm một lần thì thấy đúng ngay, nhưng màn hình đầu đã thiếu phòng A và không cách nào lấy lại. Một cách khác cũng hay mắc: lưu `shown` vào state rồi ghi đè bằng kết quả lọc; khi tắt lọc bạn không còn danh sách đầy đủ để quay về.
+
+Quy tắc: lưu **lựa chọn** của người dùng, còn kết quả thì tính.
+[en]
+The "Còn trống" button toggles correctly (check `aria-pressed`), yet both rooms stay listed. The reason: `const shown = rooms;` never consults `only`.
+
+The visible list depends on two things: the `rooms` data and the `only` choice. Compute it while rendering: when on, `filter` the free rooms; when off, take `rooms` as is.
+
+[code]
+
+**Trace it:** `only` is `false`, A and B show. Click: `true`, only B. Click again: `false`, A and B return in order.
+
+They can return because nothing was removed from `rooms`; `filter` produces a new array.
+
+**Wrong fix:** `const shown = rooms.filter(r => r.free)` with no condition. One click looks right, but room A is missing from the first screen and can never come back. Another common version stores `shown` in state and overwrites it with the filtered result, leaving no full list to return to.
+
+The rule: store the user's **choice** and compute the result.
+=== 2
+[vi]
+Câu 1: sau `setTerm("A")`, component vẽ lại. `chosen` là state riêng, không ai gọi `setChosen`, nên vẫn `B`. `visible` chỉ còn `['A']`, và `find` tìm `B` trong đó không thấy, trả `undefined`. Đáp án: `B và undefined`.
+
+- "A và A" tưởng React tự chọn kết quả đầu.
+- "Cả hai undefined" tưởng lọc xoá luôn state.
+- "B và B" đúng nếu `detail` tìm trong danh sách **đầy đủ**. Đó là cách sửa khi muốn chi tiết không biến mất khi tìm.
+
+Câu 2: `normalize('NFD')` tách "ầ" thành "a" cộng các dấu rời, rồi `replace` xoá dấu rời. Nhưng "đ" là một chữ cái riêng, không phải "d" cộng dấu, nên còn nguyên. "Đầm Sen" thành "đam sen", không chứa "dam". Kết quả `0`. Chọn "1" là nghĩ "đ" đã thành "d".
+
+Với tiếng Việt, bỏ dấu luôn cần thêm `.replaceAll('đ','d')`, sau `toLowerCase()`. Nhớ thử đúng một từ có "đ".
+[en]
+Question 1: after `setTerm("A")` the component renders again. `chosen` is separate state and nobody calls `setChosen`, so it is still `B`. `visible` is now `['A']`, and `find` looking for `B` there returns `undefined`. Answer: `B and undefined`.
+
+- "A and A" assumes React selects the first result.
+- "Both undefined" assumes filtering erases state.
+- "B and B" would hold if `detail` searched the **full** list, which is the fix when the detail should survive a search.
+
+Question 2: `normalize('NFD')` splits "ầ" into "a" plus combining marks, and `replace` strips the marks. "đ" is a letter of its own, not "d" plus a mark, so it stays. "Đầm Sen" becomes "đam sen", which does not contain "dam". Result `0`. Choosing "1" assumes "đ" turned into "d".
+
+For Vietnamese, accent folding always needs `.replaceAll('đ','d')` after `toLowerCase()`. Test with a word containing "đ".
+=== 3
+[vi]
+Ghim "Đá", gõ "Mộc", xoá chữ: ghim mất. Thủ phạm nằm ngay trong `onChange`: ngoài `setTerm` còn có `setPin(null)`. Gõ tìm kiếm và ghim phòng là hai ý định khác nhau của người dùng; việc này không nên xoá việc kia.
+
+Góp ý quan trọng nhất là **b**: gõ phải giữ id đã ghim. Các phương án khác không chạm tới nguyên nhân: đổi nhãn (a) và chuyển state vào từng dòng (c, còn tệ hơn vì dòng bị lọc đi thì state của nó mất) hay tự chọn phòng đầu (d) đều không giữ được lựa chọn của khách.
+
+[code]
+
+**Chạy tay:** bấm "Đá": `pin` = 'B'. Gõ "Mộc": chỉ còn nút Mộc, tóm tắt vẫn "Đã ghim B" vì nó đọc `pin`, không đọc danh sách lọc. Xoá chữ: nút Đá trở lại, `aria-pressed` là `true`.
+
+**Sửa nhầm:** đổi thành `setPin(visible[0]?.id)`, tức mỗi lần gõ lại ghim hộ khách một phòng khác.
+
+Góp ý mã mẫu: "Gõ vào ô Tìm đang xoá ghim. Tái hiện: ghim Đá, gõ Mộc, xoá chữ, ghim đã mất. Nên bỏ `setPin(null)` khỏi `onChange`." Nêu được cách tái hiện thì tác giả sửa ngay.
+[en]
+Pin "Đá", type "Mộc", clear the box: the pin is gone. The culprit sits in `onChange`, which calls `setPin(null)` besides `setTerm`. Searching and pinning are two separate intentions; one should not erase the other.
+
+The most important comment is **b**: typing must keep the pinned id. The others miss the cause: renaming labels (a), moving state into each filtered row (c, worse, since a filtered-out row loses its state) or auto-selecting the first room (d) do not preserve the guest's choice.
+
+[code]
+
+**Trace it:** press "Đá": `pin` = 'B'. Type "Mộc": only the Mộc button remains, and the summary still says "Đã ghim B" because it reads `pin`, not the filtered list. Clear the box: the Đá button returns with `aria-pressed` `true`.
+
+**Wrong fix:** `setPin(visible[0]?.id)`, which pins a room on the guest's behalf at every keystroke.
+
+A sample review comment: "Typing in the search box clears the pin. Reproduce: pin Đá, type Mộc, clear it; the pin is gone. Remove `setPin(null)` from `onChange`." A reproduction lets the author fix it at once.
+=== 4
+[vi]
+Lỗi tải mà màn hình nói "Không có tuyến" thì khách tưởng tuyến không tồn tại. Mã khởi đầu nhảy thẳng tới câu hỏi "có kết quả không?" trước khi biết dữ liệu đã về chưa.
+
+Thứ tự hỏi: đang tải → lỗi → có kết quả → rỗng. "Rỗng" chỉ có nghĩa khi đã tải xong thành công.
+
+[code]
+
+**Chạy tay:** mở trang, "Đang tải". "Nhận": hiện hai tuyến. Gõ "x": không tuyến nào chứa, "Không có tuyến" trong `status`. Gõ "Đá" rồi bấm "Lỗi": dù còn chữ trong ô và danh sách lọc có một mục, vẫn chỉ hiện `alert` "Mất dữ liệu".
+
+**Sửa nhầm:** thêm nhánh tải mà quên nhánh lỗi; bấm "Lỗi" lại rơi xuống hiện danh sách như không có gì xảy ra. Ca ẩn bấm "Nhận", gõ, rồi mới bấm "Lỗi" đúng để bắt thứ tự này.
+
+Ô tìm luôn nằm ngoài chuỗi điều kiện, nên chữ khách đã gõ không mất khi trạng thái đổi. Khi thiết kế bất kỳ màn hình danh sách nào, vẽ đủ bốn trạng thái trước rồi mới viết mã.
+[en]
+If loading fails and the screen says "Không có tuyến", riders conclude the route does not exist. The starter jumps straight to "are there results?" before knowing whether data arrived.
+
+Ask in this order: loading → error → results → empty. "Empty" means something only after a successful load.
+
+[code]
+
+**Trace it:** open the page, "Đang tải". "Nhận": two routes. Type "x": nothing matches, "Không có tuyến" in `status`. Type "Đá" and press "Lỗi": although the box has text and the filtered list has an item, only the `alert` "Mất dữ liệu" shows.
+
+**Wrong fix:** adding the loading branch and forgetting the error one, so "Lỗi" falls through to the list as if nothing happened. The hidden check presses "Nhận", types, then presses "Lỗi" precisely to test this order.
+
+The search box stays outside the conditional chain, so typed text survives a status change. For any list screen, sketch all four states before writing code.
+=== 5
+[vi]
+Gõ "dam" mà không ra "Đầm Sen", vì mã so `name.includes(term)` từng ký tự: "ầ" khác "a", "Đ" khác "d". Hàm `fold` có sẵn biến chuỗi về dạng chữ thường, không dấu, "đ" thành "d".
+
+Điều kiện để tìm khớp là **cả hai vế** qua cùng một phép biến đổi: `fold(name).includes(fold(term))`. Chỉ dùng kết quả `fold` để so, còn thứ hiển thị vẫn là tên gốc và chữ khách gõ.
+
+[code]
+
+**Chạy tay** "dam": "Đầm Sen" → "dam sen" khớp; "Đầm Lớn" → "dam lon" khớp; "Bờ Đá" → "bo da" không. "Khớp 2". Gõ "BỜ": `fold` cho "bo", ra "Bờ Đá", ô vẫn ghi "BỜ".
+
+**Sửa nhầm:** chỉ `fold(name)`. Gõ "dam" thì chạy tốt, nhưng khách gõ đúng dấu "Đầm" hay viết hoa lại không ra gì, vì vế kia còn dấu. Luôn thử cả hai kiểu gõ.
+
+Đừng ghi `setTerm(fold(e.target.value))`: chữ trong ô tự mất dấu dưới tay người gõ, rất khó chịu. Ở hệ thống lớn, việc bỏ dấu khi tìm thường làm ở máy chủ hoặc cơ sở dữ liệu (PostgreSQL có `unaccent`).
+[en]
+Typing "dam" does not find "Đầm Sen" because `name.includes(term)` compares character by character: "ầ" is not "a", "Đ" is not "d". The provided `fold` turns a string into lowercase without accents, with "đ" as "d".
+
+For a match, **both sides** need the same transformation: `fold(name).includes(fold(term))`. Use folded strings only for comparing; display the original names and the typed text.
+
+[code]
+
+**Trace** "dam": "Đầm Sen" → "dam sen" matches; "Đầm Lớn" → "dam lon" matches; "Bờ Đá" → "bo da" does not. "Khớp 2". Type "BỜ": `fold` gives "bo", finding "Bờ Đá" while the box still reads "BỜ".
+
+**Wrong fix:** folding only the name. "dam" works, but typing the proper "Đầm" or capitals finds nothing, because that side keeps its accents. Always try both ways of typing.
+
+Do not write `setTerm(fold(e.target.value))`: accents would vanish under the user's fingers. In larger systems accent-insensitive search is usually done on the server or database (PostgreSQL has `unaccent`).

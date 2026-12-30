@@ -1,5 +1,6 @@
 import {explain} from './_giang.mjs';
 import {organize} from './_tach.mjs';
+import {thayLoiGiai} from './_loi-giai.mjs';
 import { doiDau } from '../../web-foundations-practice/nguon/_luoc-do.mjs';
 import { xaoCauHoi, loiGiaiTracNghiem } from '../../_chung/tracNghiem.mjs';
 
@@ -160,6 +161,7 @@ export function moduleOf(slug,minutes,levels,de) {
       for (const l of ['en','vi']) ex.moTa[l] += '<p>'+note[l]+'</p>';
     }
   }
+  thayLoiGiai(de,slug);
   const rank = {E:'EASY',M:'MEDIUM',H:'HARD'};
   return doiDau({slug,khoa:'react',baiHoc:slug,de:de.map((x,i)=>({
     ...x,phut:times[i],doKho:rank[levels[i]]

@@ -1,0 +1,41 @@
+=== 1
+[vi]
+Bài lớn thì đừng sửa lung tung: lần theo dữ liệu từ trên xuống. `shifts` (trong `Shifts.jsx`) → `App` → mỗi ca một `Shift` → mỗi phiếu một `Job`. `Summary` đọc cùng mảng đó. `App` đã nối sẵn; ba tệp còn lại đang hiện chữ cứng.
+
+**Shift:** tiêu đề dùng `jobs.length`; rỗng thì hiện câu "Chưa có phiếu" **thay** cho `ol`, không phải thêm vào. Key của `Job` là `job.id`.
+
+**Job:** hiện id, thiết bị, số phút; dấu Gấp chỉ khi `urgent`.
+
+**Summary:** không lưu con số nào, tính từ mảng mỗi lần vẽ. `reduce` cộng dồn số phiếu của từng ca; muốn đếm phiếu gấp thì cộng độ dài mảng đã `filter`.
+
+```
+const all = shifts.reduce((n, shift) => n + shift.jobs.length, 0);
+const urgent = shifts.reduce((n, shift) =>
+  n + shift.jobs.filter(job => job.urgent).length, 0);
+```
+
+**Chạy tay:** tổng đi 0 → 2 → 2 → 3. Gấp đi 0 → 1 → 1 → 1. Sáng ra "Sáng (2)", Chiều ra "(0)" kèm câu trống, Tối "(1)".
+
+**Lỗi hay mắc:** `key={job.device}`: hai quạt ca sáng trùng key, console cảnh báo. Đếm `shifts.length` thay cho số phiếu: tình cờ cũng ra 3 với dữ liệu này, nên hãy tự thêm một phiếu rồi nhìn lại tổng. Kiểm thêm "0 phút" của A1: số 0 phải hiện.
+
+Thói quen đáng giữ: thứ gì tính được từ dữ liệu đang có thì tính, đừng gõ tay hay lưu riêng.
+[en]
+With a bigger task, do not patch at random: follow the data downwards. `shifts` (in `Shifts.jsx`) → `App` → one `Shift` per shift → one `Job` per ticket. `Summary` reads the same array. `App` is already wired; the other three files show hardcoded text.
+
+**Shift:** the heading uses `jobs.length`; when empty, show "Chưa có phiếu" **instead of** the `ol`, not as well. The `Job` key is `job.id`.
+
+**Job:** show id, device and minutes; the urgent mark only when `urgent`.
+
+**Summary:** store no numbers, compute them from the array on each render. `reduce` adds up the tickets per shift; for urgent ones, add the lengths of the filtered arrays.
+
+```
+const all = shifts.reduce((n, shift) => n + shift.jobs.length, 0);
+const urgent = shifts.reduce((n, shift) =>
+  n + shift.jobs.filter(job => job.urgent).length, 0);
+```
+
+**Trace it:** the total goes 0 → 2 → 2 → 3. Urgent goes 0 → 1 → 1 → 1. Morning shows "Sáng (2)", afternoon "(0)" with the empty sentence, evening "(1)".
+
+**Common mistakes:** `key={job.device}`: the two morning fans share a key and the console warns. Counting `shifts.length` instead of tickets: it happens to give 3 on this data too, so add a ticket yourself and watch the total. Also check A1's "0 phút": the zero must show.
+
+A habit worth keeping: whatever can be computed from data you already have, compute it; do not type it in or store it separately.

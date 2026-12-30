@@ -1,0 +1,117 @@
+=== 1
+[vi]
+Bấm "Gọi" mà quầy vẫn "Yên". `App` đã truyền một hàm qua prop `onRing`; `Bell` nhận nó nhưng gắn `onClick={undefined}`, nên tín hiệu dừng ngay ở nút.
+
+`onClick` cần **một hàm** để React gọi sau này. `onRing` đã là hàm, đưa thẳng vào: `onClick={onRing}`. Con không cần biết hàm đó làm gì; nó chỉ báo "có người bấm", còn cha giữ state và quyết định.
+
+[code]
+
+**Chạy tay:** bấm nút, React gọi `onRing`, tức `() => setRing(true)` của cha; `App` vẽ lại, đoạn văn thành "Đã gọi".
+
+**Sửa nhầm** dễ mắc: `onClick={() => onRing}`. Đây là một hàm trả về `onRing` mà không gọi nó, giống đưa số điện thoại chứ không quay số. Không lỗi, không cảnh báo, chỉ là không có gì xảy ra. Viết `() => onRing()` thì đúng. Còn `onClick={onRing()}` lại gọi ngay lúc vẽ, và với hàm set state sẽ lặp vô tận.
+
+Ba dạng cần phân biệt bằng mắt: `onRing` (đưa hàm), `() => onRing()` (bọc để gọi sau), `onRing()` (gọi ngay).
+[en]
+Press "Gọi" and the desk still reads "Yên". `App` passes a function as `onRing`; `Bell` receives it but sets `onClick={undefined}`, so the signal stops at the button.
+
+`onClick` needs **a function** for React to call later. `onRing` already is one, so pass it directly: `onClick={onRing}`. The child need not know what it does; it only reports "someone clicked", while the parent owns the state and decides.
+
+[code]
+
+**Trace it:** click, React calls `onRing`, which is the parent's `() => setRing(true)`; `App` re-renders and the paragraph reads "Đã gọi".
+
+**An easy wrong fix:** `onClick={() => onRing}`. That function returns `onRing` without calling it, like handing over a phone number instead of dialling. No error, no warning, nothing happens. `() => onRing()` is correct. And `onClick={onRing()}` calls it during render, which loops forever when it sets state.
+
+Learn to tell three forms apart by eye: `onRing` (pass the function), `() => onRing()` (wrap to call later), `onRing()` (call now).
+=== 2
+[vi]
+Câu 1: bấm vào nút bên trong `section`. Sự kiện chạy trên nút trước, rồi **nổi bọt** (bubble) lên các phần tử cha. Hàm của nút ghi `desk`, sau đó hàm của section ghi `room`. Vậy `desk, room`.
+
+`preventDefault()` huỷ **hành động mặc định của trình duyệt** (gửi form, đi theo liên kết), không đụng tới việc nổi bọt. Muốn cha không nhận phải gọi `e.stopPropagation()`. Đó là chỗ sai của phương án "chỉ desk". "Không gì" nhầm huỷ hành động với huỷ sự kiện. "room, desk" đúng cho giai đoạn bắt (`onClickCapture`), không phải `onClick`.
+
+Câu 2: `map` tạo hai hàm, mỗi hàm nhớ `id` của riêng nó (closure); chưa hàm nào chạy. `buttons[1]` là hàm thứ hai, `id` = 4, nhật ký chỉ có `4`. "2, 4" tưởng rằng `map` đã chạy `run`; "2" đếm chỉ số từ 1.
+
+Người phỏng vấn thích hỏi đúng cặp `preventDefault` / `stopPropagation`: một cái nói với trình duyệt, một cái nói với các phần tử cha.
+[en]
+Question 1: you click the button inside the `section`. The event runs on the button first, then **bubbles** up to the parents. The button's handler logs `desk`, then the section's logs `room`. So: `desk, room`.
+
+`preventDefault()` cancels the **browser's default action** (submitting a form, following a link) and leaves bubbling alone. To keep the parent from receiving it you need `e.stopPropagation()`. That is what is wrong with "only desk". "Nothing" confuses cancelling the action with cancelling the event. "room, desk" describes the capture phase (`onClickCapture`), not `onClick`.
+
+Question 2: `map` creates two functions, each remembering its own `id` (a closure); none has run yet. `buttons[1]` is the second, `id` = 4, so the log holds only `4`. "2, 4" assumes `map` already ran `run`; "2" counts indexes from 1.
+
+Interviewers like the `preventDefault` / `stopPropagation` pair: one talks to the browser, the other to the parent elements.
+=== 3
+[vi]
+Trang trắng trước khi ai bấm gì. "Too many re-renders" nghĩa là trong lúc vẽ có thứ gọi set state. Tìm `set...` rồi xem ai gọi nó: `onPrint={print()}`.
+
+Cặp ngoặc làm `print` chạy **ngay khi vẽ**. Nó gọi `setCopies`, React vẽ lại, lại gặp `print()`, lại set, không dứt. Bỏ ngoặc: `onPrint={print}`, đưa hàm cho nút để nó gọi khi được bấm. Chỉ sửa một chỗ; `PrintButton` đã gắn đúng `onClick={onPrint}`.
+
+[code]
+
+**Chạy tay:** vẽ lần đầu không set gì, "Số bản 0". Bấm "In" hai lần: 1, 2. "Xóa số" về 0, bấm in lại ra 1.
+
+**Sửa nhầm:** `onPrint={() => print}`. Hết vòng lặp, trang hiện ra, trông như đã khỏi, nhưng bấm "In" không tăng vì hàm bọc chỉ trả về `print` mà không gọi. Đừng dừng ở lúc lỗi đỏ biến mất; bấm thử nút.
+
+Lỗi này còn xuất hiện ở dạng `onClick={setCopies(1)}`. Thấy "Too many re-renders", tìm ngay dấu ngoặc trong các prop bắt đầu bằng `on`, và lệnh set đặt thẳng trong thân component.
+[en]
+The page is blank before anyone clicks. "Too many re-renders" means something sets state during rendering. Find the `set...` calls and see who calls them: `onPrint={print()}`.
+
+The parentheses run `print` **while rendering**. It calls `setCopies`, React renders again, meets `print()` again, sets again, without end. Remove them: `onPrint={print}` hands the button a function to call when pressed. One change is enough; `PrintButton` already wires `onClick={onPrint}`.
+
+[code]
+
+**Trace it:** the first render sets nothing, "Số bản 0". Press "In" twice: 1, 2. "Xóa số" returns to 0, and printing again gives 1.
+
+**Wrong fix:** `onPrint={() => print}`. The loop is gone and the page appears, so it looks cured, but "In" never counts because the wrapper returns `print` without calling it. Do not stop when the red error disappears; press the button.
+
+The same bug appears as `onClick={setCopies(1)}`. On "Too many re-renders", look for parentheses in `on...` props and for setters placed directly in the component body.
+=== 4
+[vi]
+Bấm chuột vào "Chạy" được, còn đang gõ trong ô mà nhấn Escape thì không có gì. Phím gõ vào ô phát ra sự kiện trên **ô đó**, nên nơi phải nghe là `onKeyDown` của `input`.
+
+`e.key` cho biết phím nào: chuỗi `'Enter'`, `'Escape'`, hay chính ký tự như `'a'`. Ta chỉ phản ứng với hai tên, mọi phím khác bỏ qua bằng cách không làm gì. `role="status"` để trình đọc màn hình báo khi chữ đổi.
+
+[code]
+
+**Chạy tay:** ban đầu "Chờ". Nhấn `a`: không khớp điều kiện nào, vẫn "Chờ". Escape: "Đã hủy". Enter: "Đã chạy". Nút "Chạy" vẫn đi đường riêng.
+
+**Sửa nhầm:** đặt `setAction('Đã chạy')` không kèm điều kiện, thì gõ bất kỳ chữ nào cũng "chạy lệnh". Ca ẩn gõ phím `a` để bắt. Đừng quên thử một phím **không** thuộc danh sách.
+
+**Ngoài đời:** người gõ tiếng Việt, Nhật, Trung dùng Enter để chốt chữ đang ghép. Nếu Enter gửi lệnh ngay, câu bị gửi dở. Khi đó kiểm thêm `e.nativeEvent.isComposing`. Và nếu ô nằm trong `form`, Enter đã tự gửi form; dùng `onSubmit` thường gọn hơn nghe phím.
+[en]
+Clicking "Chạy" works, but pressing Escape while typing in the box does nothing. Keys typed into an input fire events on **that input**, so the listener belongs on its `onKeyDown`.
+
+`e.key` names the key: the strings `'Enter'`, `'Escape'`, or the character itself such as `'a'`. React to those two names and ignore everything else by doing nothing. `role="status"` lets screen readers announce the change.
+
+[code]
+
+**Trace it:** it starts at "Chờ". Press `a`: no branch matches, still "Chờ". Escape: "Đã hủy". Enter: "Đã chạy". The "Chạy" button keeps its own path.
+
+**Wrong fix:** calling `setAction('Đã chạy')` with no condition, so typing any letter "runs the command". The hidden check types `a` to catch it. Always try a key that is **not** on your list.
+
+**In real products,** people typing Vietnamese, Japanese or Chinese use Enter to confirm composed characters. If Enter submits at once, the text is sent half-written; check `e.nativeEvent.isComposing` too. And if the input sits in a `form`, Enter already submits it, so `onSubmit` is usually tidier than listening for keys.
+=== 5
+[vi]
+Bấm "Ghim" mà thẻ lại mở ra. Nút ghim nằm **trong** `article` có `onClick`, nên cú bấm chạy ở nút rồi nổi bọt lên thẻ. Một cú bấm, hai hàm chạy.
+
+Cần hai việc: trong hàm của "Ghim", gọi `e.stopPropagation()` để sự kiện dừng tại đây; và đảo trạng thái ghim bằng `setPinned(!pinned)` thay vì luôn đặt `true`. Nút "Đọc" không cần hàm riêng: cú bấm của nó nổi lên `article` và mở thẻ đúng một lần.
+
+[code]
+
+**Chạy tay:** bấm "Ghim": ghim thành `true`, sự kiện dừng, thẻ vẫn "Đã đóng". Bấm "Đọc": không có hàm trên nút, lên `article`, "Đang mở". Bấm "Ghim" lần nữa: bỏ ghim, thẻ vẫn mở.
+
+**Sửa nhầm:** `e.preventDefault()`. Nó huỷ hành động mặc định, mà nút `type="button"` chẳng có gì để huỷ; thẻ vẫn mở. Một lỗi khác là thêm `onClick` mở thẻ vào "Đọc": nổi bọt khiến thẻ đảo hai lần, nhìn như không phản ứng.
+
+**Phỏng vấn:** nói được đường đi của sự kiện và vì sao chặn ở nút ghim chứ không sửa ở thẻ. Nêu thêm rằng cả thẻ bấm được là thiết kế khó cho bàn phím (`article` không nhận focus); ở đây nút "Đọc" là lối vào cho người không dùng chuột.
+[en]
+Pressing "Ghim" also opens the card. The pin button sits **inside** an `article` with `onClick`, so the click runs on the button and then bubbles to the card. One click, two handlers.
+
+Two things are needed: in the "Ghim" handler call `e.stopPropagation()` so the event stops there, and toggle with `setPinned(!pinned)` instead of always setting `true`. "Đọc" needs no handler: its click bubbles to the `article` and opens the card exactly once.
+
+[code]
+
+**Trace it:** press "Ghim": pinned becomes `true`, the event stops, the card stays "Đã đóng". Press "Đọc": no handler on the button, it reaches the `article`, "Đang mở". Press "Ghim" again: unpinned, card still open.
+
+**Wrong fix:** `e.preventDefault()`. It cancels a default action, and a `type="button"` has none; the card still opens. Another mistake is adding an open handler to "Đọc": bubbling then toggles twice, which looks like no response.
+
+**In an interview,** describe the event's path and why you stop it at the pin button rather than patching the card. Add that a fully clickable card is awkward for keyboards (`article` cannot receive focus); here the "Đọc" button is the way in without a mouse.

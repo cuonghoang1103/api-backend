@@ -1,0 +1,35 @@
+import { moduleOf } from './_chung.mjs';
+import { exercise as ex, quiz, check } from './_mau.mjs';
+
+export default moduleOf(import.meta.url, '9.2 ForkJoinPool và lịch chạy', 'ForkJoinPool và lịch chạy', [
+  ex("r",
+    8,
+    "Lịch đã hủy~Cancelled reminders",
+    "Nhân viên đặt lịch hủy tin nhắc nhưng màn hình vẫn báo còn việc. Họ phải kiểm lại từng khách trước khi khóa sổ.~Staff cancel reminders but the dashboard still shows pending work. They have to check every customer before closing.",
+    "Bạn nhập số lịch từ 1 đến 8. Main đã đặt lịch cách một ngày. Hãy hủy từng lịch đang chờ và trả về số mục còn trong hàng ngay sau khi hủy.~Enter 1–8 reminders. Main schedules them one day ahead. Cancel every pending reminder and return the queue size immediately afterward.",
+    ["3","1","8"],
+    {"Timer":"thực hiện pending cho dữ liệu đã nhập~implements pending for the submitted data"},
+    {"Main.java":"import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Scanner in = new Scanner(System.in);\n        try (var pool = new java.util.concurrent.ScheduledThreadPoolExecutor(1)) {\n            for (int i = 0, n = in.nextInt(); i < n; i++) {\n                pool.schedule(() -> {}, 1, java.util.concurrent.TimeUnit.DAYS);\n            }\n            System.out.println(Timer.pending(pool));\n        }\n    }\n}","Timer.java":"final class Timer {\n    static int pending(java.util.concurrent.ScheduledThreadPoolExecutor pool) throws Exception {\n        //>> for (Runnable job : pool.getQueue()) { ⏎     ((java.util.concurrent.Future<?>) job).cancel(false); ⏎ } ⏎ return pool.getQueue().size();\n        pool.setRemoveOnCancelPolicy(true);\n        for (Runnable job : pool.getQueue()) {\n            ((java.util.concurrent.Future<?>) job).cancel(false);\n        }\n        return pool.getQueue().size();\n        //<<\n    }\n}"},
+    ["Timer","setRemoveOnCancelPolicy(true)","setRemoveOnCancelPolicy(false)"],
+    "Ba lịch đều bị hủy và được gỡ ngay, nên hàng còn 0 mục.~All three reminders are cancelled and removed, leaving zero entries.",
+    ["Xem kiểu thực của việc hẹn giờ.~Inspect the scheduled task type.","Phân biệt hủy với gỡ khỏi hàng.~Distinguish cancellation from removal.","Đặt chính sách trước khi hủy.~Configure removal before cancellation.","Sau lần hủy thứ ba, size trả 0.~The third cancellation leaves size at zero."],
+    "Chỉ hủy khiến cả ba mục vẫn nằm trong hàng.~Cancellation alone leaves all three entries queued.",
+    "Có thể gọi purge sau một đợt hủy nếu không muốn đổi chính sách.~Use purge after a batch if the policy must stay unchanged.",
+    "Hãy giữ lại thao tác hủy, vì chỉ xóa mục sẽ để Future chưa hoàn tất.~Keep cancellation because removal alone leaves an unfinished future."),
+
+  ex("c",
+    18,
+    "Khoảng chia bị chồng~Overlapping partitions",
+    "Báo cáo lô hàng đếm thừa trọng lượng ở điểm chia. Người vận chuyển thu thêm phí cho một kiện đã tính rồi.~A manifest double-counts a package at a split. The carrier charges twice for that weight.",
+    "Dòng đầu chứa số kiện từ 1 đến 32. Dòng sau chứa trọng lượng từng kiện. Hãy sửa sum để cộng khoảng từ lo đến trước hi, chia đôi khi có trên một kiện và dùng ForkJoinTask cho một nửa.~The first line gives 1–32 packages. The next lists their weights. Fix sum to cover lo inclusive through hi exclusive, splitting ranges longer than one and using ForkJoinTask for one half.",
+    ["4\n4 7 2 1","1\n9","5\n1 2 3 4 5"],
+    {"Bands":"thực hiện sum cho dữ liệu đã nhập~implements sum for the submitted data"},
+    {"Main.java":"import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Scanner in = new Scanner(System.in);\n        int[] values = new int[in.nextInt()];\n        for (int i = 0; i < values.length; i++) {\n            values[i] = in.nextInt();\n        }\n        try (var pool = new java.util.concurrent.ForkJoinPool(2)) {\n            System.out.println(pool.submit(() -> Bands.sum(values, 0, values.length)).join());\n        }\n    }\n}","Bands.java":"final class Bands {\n    static long sum(int[] values, int lo, int hi) throws Exception {\n        //>> if (hi - lo <= 1) return values[lo]; ⏎ int mid = (lo + hi) / 2; ⏎ var right = java.util.concurrent.ForkJoinTask.adapt(() -> sum(values, mid, hi)).fork(); ⏎ return sum(values, lo, mid) + right.join() + values[mid];\n        if (hi - lo <= 1) {\n            return values[lo];\n        }\n        int mid = (lo + hi) / 2;\n        var right = java.util.concurrent.ForkJoinTask.adapt(() -> sum(values, mid, hi)).fork();\n        long left = sum(values, lo, mid);\n        return left + right.join();\n        //<<\n    }\n}"},
+    ["Bands","left + right.join()","left + right.join() + values[mid]"],
+    "Bốn kiện nặng 4, 7, 2 và 1. Tổng là 14 vì mỗi kiện chỉ thuộc một nửa.~The four weights are 4, 7, 2 and 1. Each belongs to exactly one half, giving 14.",
+    ["Theo dấu khoảng 0 đến 4.~Trace the range from 0 to 4.","Kiểm xem chỉ số 2 đã thuộc nhánh nào.~Locate index 2 in the two branches.","Chờ nhánh phải rồi cộng hai tổng.~Join the right branch and add both subtotals.","left bằng 11 và right trả 3 ở lần ghép cuối.~The last merge has left equal to 11 and right returning 3."],
+    "Cộng lại values[mid] đếm trùng tại mỗi lần chia.~Adding values[mid] again duplicates it at every split.",
+    "Dùng vòng lặp cho lô nhỏ để tránh chi phí tạo việc.~Use a loop for small batches to avoid task overhead.",
+    "Main đã chạy trong pool riêng. Đừng tạo thêm pool khi đệ quy.~Main already uses a private pool. Do not create pools recursively.",
+    {probe:"output"}),
+]);

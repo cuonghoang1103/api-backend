@@ -16,7 +16,8 @@ public class Main {
 ${driver}
     }
 }`;
-  return exercise('a', 8, title, story, task, cases, {[name]:role}, {'Main.java':main,[name+'.java']:source}, [name,...wrong], reason, steps, trap, other, caution, options);
+  const kind = options.kind ?? 'a';
+  return exercise(kind, 8, title, story, task, cases, {[name]:role}, {'Main.java':main,[name+'.java']:source}, [name,...wrong], reason, steps, trap, other, caution, options);
 }
 export function quiz(title, context, body, wrong, sample, one, two, trap, alternative, members='') {
   return q(title, context, body, wrong, one+' / '+two, trap, alternative, {members,sample});

@@ -21,7 +21,7 @@ export default moduleOf(import.meta.url, '0.1 Đọc đặc tả và mã nguồn
     8,
     "Đối chiếu nhãn có thể thiếu~Nullable labels",
     "Dịch vụ nhập hai nhãn tùy chọn. Khi cả hai đều trống, phép đối chiếu hiện làm hỏng cả lô.~An importer compares optional labels. Two missing labels currently crash the batch.",
-    "Nhập hai từ, dấu - biểu thị null. Dùng hợp đồng Objects.equals để so nội dung kể cả null.~Enter two tokens, with - representing null. Compare contents including null using the Objects.equals contract.",
+    "Bạn nhập hai từ trên cùng một dòng. Dấu - thay cho giá trị null. Dùng hợp đồng Objects.equals để so nội dung kể cả null.~Enter two tokens, with - representing null. Compare contents including null using the Objects.equals contract.",
     ["- -","a a","- a","a -"],
     {"Equal":"so nhãn~compares labels"},
     {"Main.java":"import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Scanner in = new Scanner(System.in);\n        String a = in.next();\n        String b = in.next();\n        System.out.println(Equal.matches(a.equals(\"-\") ? null : a, b.equals(\"-\") ? null : b));\n    }\n}","Equal.java":"final class Equal {\n    static boolean matches(String a, String b) {\n        //>> return false;\n        if (a == b) return true;\n        if (a == null) return false;\n        return a.equals(b);\n        //<<\n    }\n}"},

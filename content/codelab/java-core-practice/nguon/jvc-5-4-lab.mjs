@@ -6,7 +6,7 @@ export default moduleOf(import.meta.url, '5.4 Lab · Nhật ký nhị phân', 'L
     85,
     "Nhật ký gói tin~Packet journal",
     "Nhóm vận hành lưu mã sự kiện trước khi chuyển dữ liệu. Một lần ghi bị ngắt để lại khung thiếu, khiến tiến trình đọc lại mất cả các sự kiện hợp lệ.~Operations stores event IDs before forwarding. An interrupted write leaves a partial frame that breaks replay of earlier records.",
-    "Bước 1 ghi mỗi số int thành bốn byte lớn trước. Bước 2 đọc lại tệp bằng FileChannel, dừng khi còn dưới bốn byte. Bước 3 in danh sách số và số byte dư. Nhập 0–50 số nguyên, sau đó dấu / và 0–3 byte dư từ 0 đến 255. Main tạo tệp trong thư mục chạy và dọn sau khi dùng.~First encode each int in four big-endian bytes. Replay with FileChannel, stopping with fewer than four bytes remaining. Print the list and trailing byte count. Enter 0–50 integers, slash and 0–3 trailing bytes from 0 to 255. Main creates and cleans up a file in the working directory.",
+    "Ở bước 1, bạn ghi mỗi số nguyên kiểu int thành bốn byte, bắt đầu từ byte cao nhất. Bước 2 đọc lại tệp bằng FileChannel, dừng khi còn dưới bốn byte. Bước 3 in danh sách số và số byte dư. Nhập 0–50 số nguyên, sau đó dấu / và 0–3 byte dư từ 0 đến 255. Main tạo tệp trong thư mục chạy và dọn sau khi dùng.~First encode each int in four big-endian bytes. Replay with FileChannel, stopping with fewer than four bytes remaining. Print the list and trailing byte count. Enter 0–50 integers, slash and 0–3 trailing bytes from 0 to 255. Main creates and cleans up a file in the working directory.",
     ["3 -2 / 1 2","/ 9","0 1 /","2147483647 -2147483648 / 0 1 2"],
     {"Journal":"ghi dữ liệu~writes data","Replay":"đọc khung~reads frames","Result":"lưu kết quả~holds results"},
     {

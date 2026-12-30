@@ -1,0 +1,32 @@
+import { moduleOf } from './_chung.mjs';
+import { exercise as ex, quiz, check } from './_mau.mjs';
+
+export default moduleOf(import.meta.url, '13.2 Collections và generics', 'Collections và generics', [
+  ex("r",
+    16,
+    "Thứ tự mã xuất hiện~First appearance order",
+    "Báo cáo nhóm mã theo số lần xuất hiện. Nhân viên đối chiếu theo sổ nhập nhưng các mã nhảy vị trí giữa những lần chạy.~A report groups IDs by frequency. Clerks reconcile against the intake ledger but IDs change position between runs.",
+    "Dòng đầu chứa số mã. Dòng sau liệt kê các mã. Hãy đếm số lần xuất hiện và giữ thứ tự gặp lần đầu. Main in từng mã và số lần.~Line one gives the number of IDs. Line two lists the IDs. Count occurrences and preserve first appearance order. Main prints each ID and count.",
+    ["4\nZ A Z B","0","3\nC B A"],
+    {"Index":"thực hiện count cho dữ liệu đã nhập~implements count for the submitted data"},
+    {"Main.java":"import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Scanner in = new Scanner(System.in);\n        var codes = new java.util.ArrayList<String>();\n        for (int i = 0, n = in.nextInt(); i < n; i++) {\n            codes.add(in.next());\n        }\n        Index.count(codes).forEach((id, count) -> System.out.println(id + \" \" + count));\n        if (codes.isEmpty()) {\n            System.out.println(\"EMPTY\");\n        }\n    }\n}","Index.java":"final class Index {\n    static java.util.Map<String,Integer> count(java.util.List<String> codes) throws Exception {\n        //>> var result = new java.util.TreeMap<String, Integer>(); ⏎ for (String code : codes) { ⏎     result.merge(code, 1, Integer::sum); ⏎ } ⏎ return result;\n        var result = new java.util.LinkedHashMap<String, Integer>();\n        for (String code : codes) {\n            result.merge(code, 1, Integer::sum);\n        }\n        return result;\n        //<<\n    }\n}"},
+    ["Index","new java.util.LinkedHashMap<String, Integer>()","new java.util.TreeMap<String, Integer>()"],
+    "Z xuất hiện hai lần trước A và B. A và B mỗi mã có một lượt.~Z appears twice and precedes A and B. A and B appear once each.",
+    ["Đọc thứ tự mà Main duyệt.~Inspect iteration order in Main.","Chọn bản đồ giữ thứ tự chèn.~Select an insertion-ordered map.","Cộng dồn mà không xóa khóa.~Accumulate without removing keys.","Lần gặp Z thứ hai đổi giá trị thành 2 nhưng giữ vị trí đầu.~The second Z changes its count to 2 without moving it."],
+    "TreeMap đưa A lên trước Z.~TreeMap puts A before Z.",
+    "Dùng TreeMap khi khách cần sắp theo bảng chữ cái.~Choose TreeMap when alphabetical reporting is required.",
+    "Với danh sách rỗng, Main tự in EMPTY.~Main prints EMPTY for an empty list."),
+  check("Kiểm khóa khi đổi nhãn~Testing keys after relabeling",
+    "Nhân viên đổi nhãn kiện hàng sau khi lưu. Hệ thống mất dấu kiện và cho phép đăng ký trùng mã.~Clerks relabel parcels after registration. The system loses track of a parcel and accepts duplicate IDs.",
+    "Bạn nhập mã kiện. Hãy kiểm rằng hai khóa cùng mã và khác nhãn bằng nhau, có cùng mã băm và cho phép tra trong HashSet sau khi đổi nhãn. Main in PASS cho bản đúng và FAIL cho từng bản lỗi.~Enter a parcel ID. Check that keys with equal IDs and different labels compare equal, share a hash and remain findable in a HashSet after relabeling. Main prints PASS for the correct implementation and FAIL for each fault.",
+    ["9","1","7"],
+    "Factory",
+    "Main.Key key(int id, String label)",
+    "    static class Key {\n        final int id;\n        String label;\n\n        Key(int id, String label) {\n            this.id = id;\n            this.label = label;\n        }\n\n        public boolean equals(Object obj) {\n            return obj instanceof Key other && id == other.id;\n        }\n\n        public int hashCode() {\n            return id;\n        }\n    }\n\n    static Key good(int id, String label) {\n        return new Key(id, label);\n    }\n\n    static Key first(int id, String label) {\n        return new Key(id, label) {\n            public int hashCode() {\n                return label.equals(\"A\") ? 1 : 2;\n            }\n        };\n    }\n\n    static Key second(int id, String label) {\n        return new Key(id, label) {\n            public boolean equals(Object obj) {\n                return this == obj;\n            }\n        };\n    }\n\n    static Key third(int id, String label) {\n        return new Key(id, label) {\n            public int hashCode() {\n                return this.label.length();\n            }\n        };\n    }",
+    "        var first = candidate.key(seed, \"A\");\n        var second = candidate.key(seed, \"B\");\n        var keys = new java.util.HashSet<Main.Key>();\n        keys.add(first);\n        if (!first.equals(second) || first.hashCode() != second.hashCode()) {\n            return false;\n        }\n        first.label = \"LONG\";\n        return keys.contains(first) && keys.contains(second);",
+    ["keys.contains(first) && keys.contains(second)","true"],
+    "Hai khóa mã 9 phải tra được như nhau. Đổi nhãn từ A thành LONG không được làm mất khóa.~Both keys for ID 9 must look up identically. Changing A to LONG must not lose the entry.",
+    ["Tạo hai đối tượng độc lập.~Create two separate objects.","Lưu một khóa và đổi nhãn sau khi lưu.~Insert a key and change its label afterward.","Kiểm bằng cả hai đối tượng.~Probe with both objects.","Bản dùng nhãn trong mã băm chuyển từ 1 sang 4.~The label-based hash changes from 1 to 4."],
+    "Nếu dừng sau khi so mã băm ban đầu, bộ kiểm bỏ sót bản đổi mã băm khi nhãn chuyển từ A sang LONG.~Stopping after the initial hash comparison misses the version whose hash changes when A becomes LONG.",
+    "Có thể thử thêm mã khác để phát hiện equals quá rộng.~Also test distinct IDs to detect overly broad equality.",
+    "Nhãn được phép đổi còn mã kiện cố định.~Labels can change but parcel IDs are fixed."),]);

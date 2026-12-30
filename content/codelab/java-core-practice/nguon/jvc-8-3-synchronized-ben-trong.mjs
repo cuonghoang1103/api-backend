@@ -1,0 +1,35 @@
+import { moduleOf } from './_chung.mjs';
+import { exercise as ex, quiz, check } from './_mau.mjs';
+
+export default moduleOf(import.meta.url, '8.3 Monitor và synchronized', 'Monitor và synchronized', [
+  ex("r",
+    8,
+    "Quyền giữ monitor~Monitor ownership",
+    "Bộ kiểm tra của nhóm vận hành báo giữ khóa cả khi luồng khác đang dùng đối tượng. Người trực không biết có thể gọi notify hay chưa.~A diagnostic tool reports ownership even when another thread owns the lock. Operators cannot tell whether notify is legal.",
+    "Bạn nhập 1 để gọi khi giữ khóa của đối tượng, 0 để gọi bên ngoài hoặc 2 để gọi khi giữ khóa của một đối tượng khác. Hãy trả cờ cho biết chính luồng hiện tại giữ khóa hay không.~Enter 1 to check inside the monitor, 0 outside or 2 while holding a different monitor. Report whether the current thread owns it.",
+    ["0","1","2"],
+    {"Guard":"thực hiện owns cho dữ liệu đã nhập~implements owns for the submitted data"},
+    {"Main.java":"import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Scanner in = new Scanner(System.in);\n        Object lock = new Object();\n        int mode = in.nextInt();\n        if (mode == 1) {\n            synchronized (lock) {\n                System.out.println(Guard.owns(lock));\n            }\n        } else if (mode == 2) {\n            synchronized (new Object()) {\n                System.out.println(Guard.owns(lock));\n            }\n        } else {\n            System.out.println(Guard.owns(lock));\n        }\n    }\n}","Guard.java":"final class Guard {\n    static boolean owns(Object lock) throws Exception {\n        //>> return lock != null;\n        return Thread.holdsLock(lock);\n        //<<\n    }\n}"},
+    ["Guard","Thread.holdsLock(lock)","lock != null"],
+    "Mã 0 gọi ngoài synchronized nên kết quả là false.~Code 0 calls outside synchronized, so the result is false.",
+    ["Xem phạm vi của synchronized.~Locate the synchronized block.","Kiểm đúng đối tượng được khóa.~Check the exact monitor.","Hỏi JVM về luồng hiện tại.~Ask the JVM about the current thread.","Với 0, owns là false dù lock tồn tại.~With 0, owns is false despite a non-null lock."],
+    "Chỉ kiểm null cho kết quả sai ở ca đầu.~A null check fails the first case.",
+    "Dùng ReentrantLock nếu cần truy vấn trạng thái của khóa tường minh.~Use ReentrantLock for explicit lock state.",
+    "Không tự lấy khóa trong hàm kiểm.~Do not acquire the lock in the check."),
+
+  ex("c",
+    18,
+    "Thông báo ngoài khóa~Notification outside a lock",
+    "Bộ gửi đang báo thức bộ nhận mà không giữ monitor. Người dùng thấy yêu cầu dừng ngay khi gửi.~A sender notifies a receiver without owning its monitor. Requests fail at dispatch.",
+    "Bạn nhập một số nguyên. Main đưa số vào slot qua send. Hãy cập nhật ô và gọi notifyAll khi giữ đúng monitor.~Enter an integer. Main sends it through slot. Update the slot and notify all while holding the correct monitor.",
+    ["7","0","-9"],
+    {"Mailbox":"thực hiện send cho dữ liệu đã nhập~implements send for the submitted data"},
+    {"Main.java":"import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Scanner in = new Scanner(System.in);\n        int[] slot = new int[1];\n        Object gate = new Object();\n        Mailbox.send(gate, slot, in.nextInt());\n        System.out.println(slot[0]);\n    }\n}","Mailbox.java":"final class Mailbox {\n    static void send(Object gate, int[] slot, int n) throws Exception {\n        //>> slot[0] = n; ⏎ gate.notifyAll();\n        synchronized (gate) {\n            slot[0] = n;\n            gate.notifyAll();\n        }\n        //<<\n    }\n}"},
+    ["Mailbox","synchronized (gate)","synchronized (slot)"],
+    "Số 7 được ghi và thông báo hoàn tất.~The value 7 is stored and notification succeeds.",
+    ["Tìm IllegalMonitorStateException trong dấu vết.~Locate IllegalMonitorStateException.","Xem đối tượng nhận notifyAll.~Identify the receiver of notifyAll.","Giữ monitor của chính đối tượng đó.~Own that object’s monitor.","Khi gate.notifyAll chạy, slot đã có 7.~At gate.notifyAll, slot contains 7."],
+    "Khóa slot vẫn làm notifyAll lỗi ở ca đầu.~Locking slot still fails on notification.",
+    "Dùng BlockingQueue nếu cần chuyển nhiều bản ghi.~Use BlockingQueue for multiple messages.",
+    "Hàm không cần chờ người nhận.~The sender need not wait for a consumer.",
+    {probe:'trace'}),
+]);

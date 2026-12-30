@@ -32,7 +32,7 @@ const java = (dest,input='',flags=[]) => run('java',['-Xmx96m','-Dfile.encoding=
 try {
   assert.match(ok(run('javac',['-version'])),/^javac 21\./);
   const lessons = [];
-  for(const name of fs.readdirSync(path.join(root,'content/courses',khoa)).filter(f=>/^s0[0-6]-/.test(f)).sort()){
+  for(const name of fs.readdirSync(path.join(root,'content/courses',khoa)).filter(f=>/^s(?:0\d|1[0-4])-/.test(f)).sort()){
     lessons.push(...(await import('../../../courses/'+khoa+'/'+name)).default.lessons.filter(l=>l.type!=='QUIZ'));
   }
   const mods=[];
@@ -92,7 +92,7 @@ try {
   fs.writeFileSync(path.join(dir,'../_track.json'),JSON.stringify({
     groupSlug:'cuongthai',slug:track,name:'Java Core chuyên sâu · JDK 21',language:'java',color:'#b07219',
     docsUrl:'https://docs.oracle.com/en/java/javase/21/docs/api/',status:'PUBLISHED',level:'ADVANCED',
-    description:'Luyện JVM, kiểu dữ liệu, chuỗi, hợp đồng đối tượng và Collections. Chọn đáp án trên web hoặc tải bài Java và chạy node cham.mjs với JDK 21. Mỗi bài lab có một dự án nhỏ.',modules:mods
+    description:'Luyện Java Core với JDK 21. Bạn có thể nộp lời giải trên web hoặc tải bài về và chạy node cham.mjs. Mỗi chương có một dự án nhỏ.',modules:mods
   },null,2)+'\n');
   delete process.env.PRO192_DUNG;
   console.log(ok(run(process.execPath,['scripts/codelab-xuat-de.mjs','--track',track],root)).trim().split('\n').at(-1));

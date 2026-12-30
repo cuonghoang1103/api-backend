@@ -21,7 +21,7 @@ export default moduleOf(import.meta.url, '1.3 Khung và vùng nhớ', 'Frames ·
     8,
     "Số khung đang mở~Active frames",
     "Nhóm gỡ lỗi cần tách độ sâu gọi hàm khỏi số phần tử đã xử lý. Một hàm đệ quy giữ cả các lần gọi chưa trả về.~A debugging team needs call depth rather than processed count. Recursive calls keep earlier invocations active.",
-    "Nhập n từ 0 đến 20. Đếm số khung của Frames.depth tại đáy đệ quy, tính cả lời gọi với 0.~Read n from 0 to 20. Count Frames.depth invocations at the deepest point, including the call with zero.",
+    "Bạn nhập một số nguyên n từ 0 đến 20 trên một dòng. Hãy đếm số lời gọi Frames.depth còn hoạt động khi hàm chạm trường hợp cơ sở. Bạn cần tính cả lời gọi với 0.~Read n from 0 to 20. Count Frames.depth invocations at the deepest point, including the call with zero.",
     ["3","0","1","20"],
     {"Frames":"đếm lần gọi lồng nhau~counts nested calls"},
     {"Main.java":"import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Scanner in = new Scanner(System.in);\n        System.out.println(Frames.depth(in.nextInt()));\n    }\n}","Frames.java":"final class Frames {\n    static int depth(int n) {\n        //>> return 0;\n        if (n == 0) return 1;\n        int child = depth(n - 1);\n        return child + 1;\n        //<<\n    }\n}"},
@@ -32,11 +32,11 @@ export default moduleOf(import.meta.url, '1.3 Khung và vùng nhớ', 'Frames ·
     "Dùng vòng lặp khi cần xử lý dữ liệu lớn.~Use a loop for large workloads.",
     "Chỉ tính khung của depth.~Count depth frames only."),
 
-  ex("a",
-    18,
+  ex("c",
+    16,
     "Chụp vùng nhớ dùng lại~Reusable buffer snapshot",
     "Bộ đọc gói tin dùng lại mảng sau khi chuyển dữ liệu cho bên xử lý. Nếu giữ mảng cũ thì tin vừa nhận bị ghi đè.~A packet reader reuses its buffer after dispatch. Keeping the old array overwrites the received message.",
-    "Nhập vị trí đầu, số ô và các số int. Đoạn hợp lệ. Trả mảng riêng chứa đoạn đó. Main xóa nguồn rồi in bản chụp.~Read start, count and int values. The range is valid. Return an independent array containing that range. Main clears the source before printing.",
+    "Bạn nhập vị trí đầu tính từ 0 và số ô cần giữ trên một dòng. Các số nguyên còn lại trên dòng tạo thành mảng nguồn. Đoạn cần giữ luôn nằm trong mảng. Trả mảng riêng chứa đoạn đó. Main xóa nguồn rồi in bản chụp.~Read start, count and int values. The range is valid. Return an independent array containing that range. Main clears the source before printing.",
     ["1 2 9 5 4","0 3 1 2 3","2 0 1 2","1 1 8 9"],
     {"Copies":"tách dữ liệu khỏi mảng nguồn~detaches buffer contents"},
     {"Main.java":"import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Scanner in = new Scanner(System.in);\n        int from = in.nextInt();\n        int size = in.nextInt();\n        var data = new java.util.ArrayList<Integer>();\n        while (in.hasNextInt()) data.add(in.nextInt());\n        int[] raw = data.stream().mapToInt(Integer::intValue).toArray();\n        int[] copy = Copies.snapshot(raw, from, size);\n        java.util.Arrays.fill(raw, 0);\n        System.out.println(java.util.Arrays.toString(copy));\n    }\n}","Copies.java":"final class Copies {\n    static int[] snapshot(int[] data, int from, int size) {\n        //>> return data;\n        int[] copy = new int[size];\n        System.arraycopy(data, from, copy, 0, size);\n        return copy;\n        //<<\n    }\n}"},
@@ -45,6 +45,6 @@ export default moduleOf(import.meta.url, '1.3 Khung và vùng nhớ', 'Frames ·
     ["Đọc nơi Main xóa nguồn.~Locate the source clearing in Main.","Cấp mảng đích đúng độ dài.~Allocate the exact destination length.","Chép từ from sang vị trí 0.~Copy from the source offset into position zero.","Khi raw bị xóa, copy vẫn giữ 5 và 4.~Clearing raw leaves 5 and 4 in copy."],
     "Chép từ 0 lấy nhầm 9 ở ca đầu.~Starting at zero copies 9 in case one.",
     "Arrays.copyOfRange gọn hơn khi có hai mốc.~Arrays.copyOfRange is concise with endpoint indices.",
-    "Đoạn rỗng hợp lệ.~Empty slices are valid."),
-
+    "Đoạn rỗng hợp lệ.~Empty slices are valid.",
+    {probe:"output"}),
 ]);

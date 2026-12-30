@@ -39,17 +39,17 @@ export default moduleOf(import.meta.url, '3.2 Bên trong HashMap', 'HashMap · B
     "Status",
     "phân biệt trạng thái~distinguishes statuses",
     "        var map = new java.util.HashMap<String, Integer>();\n        map.put(\"a\", null);\n        map.put(\"b\", 3);\n        System.out.println(Status.read(map, in.next()));",
-    "import java.util.Map;\n\nfinal class Status {\n    static String read(Map<String, Integer> map, String key) {\n        //>> return \"MISSING\";\n        if (!map.containsKey(key)) return \"MISSING\";\n        Integer value = map.get(key);\n        if (value == null) return \"WAIT\";\n        return value.toString();\n        //<<\n    }\n}",
+    "import java.util.Map;\n\nfinal class Status {\n    static String read(Map<String, Integer> map, String key) {\n        //>> Integer value = map.get(key); ⏎ return value == null ? \"MISSING\" : value.toString();\n        if (!map.containsKey(key)) return \"MISSING\";\n        Integer value = map.get(key);\n        if (value == null) return \"WAIT\";\n        return value.toString();\n        //<<\n    }\n}",
     ["!map.containsKey(key)","map.get(key) == null"],
     "a tồn tại nhưng chưa có số.~a exists without a number.",
     ["Đọc quy ước của bảng.~Read the map convention.","Tách trường hợp thiếu khóa.~Handle absent keys separately.","Chỉ đổi số thành chữ khi có giá trị.~Convert a number only when present.","Với a, value là null nhưng containsKey trả true.~For a, value is null but containsKey returns true."],
     "Dùng riêng get khiến a bị báo thiếu.~Using get alone reports a as absent.",
     "Dùng enum nếu được đổi kiểu dữ liệu.~Use an enum when the data model can change.",
-    "Phân biệt hoa thường.~Keys are case-sensitive."),
+    "Phân biệt hoa thường.~Keys are case-sensitive.", {kind:'r'}),
   lesson("a",
     20,
     "Chỉ mục nhãn tìm kiếm~Search tag index",
-    "Kho tài liệu cần chỉ mục từ nhãn tới mã. Hoàn thiện Index. Nhập ADD mã nhãn, DROP mã nhãn, FIND nhãn, COUNT. Mỗi cặp chỉ lưu một lần. FIND trả danh sách bất biến theo thứ tự thêm, COUNT đếm nhãn có dữ liệu. Xóa mục cuối phải bỏ cả nhãn. Main in kết quả truy vấn.~Build an Index from document tags to IDs. Enter ADD id tag, DROP id tag, FIND tag or COUNT. Store each pair once. FIND returns an immutable list in insertion order. COUNT counts nonempty tags. Remove a tag after its last ID disappears. Main prints query results.",
+    "Kho tài liệu cần chỉ mục từ nhãn tới mã. Hoàn thiện Index. Bạn nhập các lệnh trên một dòng, cách nhau bằng dấu cách. Sau ADD hoặc DROP, bạn ghi mã tài liệu rồi đến nhãn. Sau FIND, bạn ghi nhãn cần tìm. Lệnh COUNT không cần tham số. Mỗi cặp chỉ lưu một lần. FIND trả danh sách bất biến theo thứ tự thêm, COUNT đếm nhãn có dữ liệu. Xóa mục cuối phải bỏ cả nhãn. Main in kết quả truy vấn.~Build an Index from document tags to IDs. Enter ADD id tag, DROP id tag, FIND tag or COUNT. Store each pair once. FIND returns an immutable list in insertion order. COUNT counts nonempty tags. Remove a tag after its last ID disappears. Main prints query results.",
     ["ADD a x ADD b x ADD a x FIND x DROP a x FIND x","ADD c t DROP c t COUNT FIND t","DROP z x COUNT","ADD a t ADD b t DROP a t ADD a t FIND t"],
     {
 "Main.java":`import java.util.Scanner;
@@ -105,9 +105,9 @@ final class Index {
     "Nếu cần tra từ mã tới nhãn, thêm bảng ngược. Tìm nhanh hơn nhưng cập nhật phải giữ hai hướng nhất quán.~Add a reverse index for ID-to-tag queries. It speeds lookup but requires consistent updates in both directions.",
     {focus:'computeIfAbsent\nids.isEmpty'}),
   lesson("c",
-    27,
+    24,
     "Tìm khóa tốn quá nhiều phép so~Expensive key lookups",
-    "Kho phân vùng ghi nhận nhiều lần equals khi tra mã. Đọc kết quả đo của bản đầu với mã vùng giống nhau. Nhập n từ 1 tới 32 rồi n cặp vùng và số int. Main thêm khóa vào HashMap, tra lại bằng đối tượng mới, in số mục và số lần tìm thấy. Sửa hàm băm để xét cả hai trường. Main kiểm thêm hai khóa a/1 và a/2 có mã băm khác nhau. Không chấm số phép so.~A sharded store reports many equals calls for lookups. Inspect the initial measurement with a shared region. Read n from 1 to 32 and n region and int pairs. Main inserts into a HashMap, looks up fresh keys and prints size and hit count. Fix hashing to use both fields. Main also checks that a/1 and a/2 have distinct hashes. Comparison counts are diagnostic only.",
+    "Kho phân vùng ghi nhận nhiều lần equals khi tra mã. Đọc kết quả đo của bản đầu với mã vùng giống nhau. Bạn nhập một dòng bắt đầu bằng số khóa n từ 1 đến 32. Sau đó bạn ghi n cặp gồm tên vùng và số nguyên thuộc kiểu int. Main thêm khóa vào HashMap, tra lại bằng đối tượng mới, in số mục và số lần tìm thấy. Sửa hàm băm để xét cả hai trường. Main kiểm thêm hai khóa a/1 và a/2 có mã băm khác nhau. Số lần so sánh chỉ dùng để phân tích chi phí tra cứu.~A sharded store reports many equals calls for lookups. Inspect the initial measurement with a shared region. Read n from 1 to 32 and n region and int pairs. Main inserts into a HashMap, looks up fresh keys and prints size and hit count. Fix hashing to use both fields. Main also checks that a/1 and a/2 have distinct hashes. Comparison counts are diagnostic only.",
     ["6 a 1 a 2 a 3 a 4 a 5 a 6","2 a 1 b 1","3 a 2 a 2 a 8","1 x 0"],
     {
 "Main.java":`import java.util.HashMap;
@@ -164,7 +164,7 @@ record Key(String region, int id) {
     35,
     "Bộ nhớ đệm cho truy vấn~Query memoization",
     "Máy tìm kiếm lưu kết quả theo danh sách bộ lọc. Nhóm giao diện tái sử dụng danh sách cho truy vấn tiếp theo. Kết quả cũ biến mất dù người dùng nhập lại đúng bộ lọc.~A search engine caches results by filter list. The UI reuses the list for the next query. The old result disappears even when the user repeats the original filters.",
-    "Bước 1 lưu kết quả với List<String> không đổi. Bước 2 hỗ trợ danh sách bị sửa sau khi lưu. Nhập hai dòng bộ lọc cách nhau bằng dấu cách. Main lưu dòng đầu, xóa danh sách và nạp dòng hai. In kết quả tra dòng đầu và dòng hai. Thứ tự và số lần lặp đều có nghĩa.~First cache results for stable List<String> keys. Then support edits after insertion. Read two lines of space-separated filters. Main stores the first, clears the list and loads the second. Print lookups for the original and new filters. Order and duplicates matter.",
+    "Bước 1 lưu kết quả với List<String> không đổi. Bước 2 hỗ trợ danh sách bị sửa sau khi lưu. Bạn nhập hai dòng. Mỗi dòng chứa các từ của một bộ lọc, cách nhau bằng dấu cách. Main lưu dòng đầu, xóa danh sách và nạp dòng hai. In kết quả tra dòng đầu và dòng hai. Thứ tự và số lần lặp đều có nghĩa.~First cache results for stable List<String> keys. Then support edits after insertion. Read two lines of space-separated filters. Main stores the first, clears the list and loads the second. Print lookups for the original and new filters. Order and duplicates matter.",
     ["red blue\nblue red","a a\na a","x\ny","z z\nz"],
     {"Search":"lưu kết quả theo bộ lọc~stores results by filters"},
     {

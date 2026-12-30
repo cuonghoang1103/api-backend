@@ -1,0 +1,18 @@
+import { moduleOf } from './_chung.mjs';
+import { exercise as ex, quiz } from './_mau.mjs';
+
+export default moduleOf(import.meta.url, '11.3 Lab · Mẫu thiết kế', 'Lab · Mẫu thiết kế', [
+  ex("lab",
+    75,
+    "Tính phí theo kênh bán~Channel pricing",
+    "Cửa hàng mở thêm kênh bán sỉ. Nhân viên muốn thay cách tính phí mà vẫn dùng chung phần ghi nhận số lượt và bản chụp hóa đơn.~A shop adds a wholesale channel. Staff need a new pricing policy while retaining call tracking and invoice snapshots.",
+    "Dòng đầu cho kênh R hoặc W và số món. Dòng sau liệt kê giá nguyên không âm. Hãy chọn chính sách theo kênh. R cộng 2 mỗi món, W giảm 3 nhưng giá cuối không âm. Bọc chính sách để đếm số lượt. Lưu hóa đơn độc lập với giỏ. Main in tổng và số lượt sau khi xóa giỏ.~Line one gives channel R or W and item count. Line two lists nonnegative integer prices. Select the channel policy. R adds 2 per item, W subtracts 3 with a floor of zero. Wrap the policy to count calls. Keep the invoice independent of the cart. Main prints total and call count after clearing the cart.",
+    ["W 3\n1 5 7","R 2\n0 8","W 0"],
+    {"Policy":"chọn cách tính~selects pricing","Meter":"đếm lượt gọi~counts calls","Invoice":"lưu bản chụp~stores a snapshot"},
+    {"Main.java":"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Meter meter = new Meter(Policy.forChannel(in.next()));\n        List<Integer> cart = new ArrayList<>();\n        for (int i = 0, n = in.nextInt(); i < n; i++) {\n            cart.add(in.nextInt());\n        }\n        Invoice invoice = new Invoice(cart);\n        cart.clear();\n        System.out.println(invoice.total(meter) + \" \" + meter.calls);\n    }\n}","Policy.java":"interface Policy {\n    int charge(int price);\n\n    static Policy forChannel(String channel) {\n        //>> return price -> price;\n        return switch (channel) {\n            case \"R\" -> price -> price + 2;\n            case \"W\" -> price -> Math.max(0, price - 3);\n            default -> throw new IllegalArgumentException();\n        };\n        //<<\n    }\n}","Meter.java":"final class Meter implements Policy {\n    private final Policy base;\n    int calls;\n\n    Meter(Policy base) {\n        this.base = base;\n    }\n\n    public int charge(int price) {\n        //>> return base.charge(price);\n        calls++;\n        return base.charge(price);\n        //<<\n    }\n}","Invoice.java":"import java.util.List;\n\nrecord Invoice(List<Integer> prices) {\n    Invoice {\n        //>> // TODO\n        prices = List.copyOf(prices);\n        //<<\n    }\n\n    int total(Policy policy) {\n        int sum = 0;\n        for (int price : prices) {\n            sum += policy.charge(price);\n        }\n        return sum;\n    }\n}"},
+    ["Policy","Math.max(0, price - 3)","price - 3"],
+    "Kênh W tính ba món thành 0, 2 và 4. Tổng là 6 với 3 lượt gọi.~Channel W prices the items at 0, 2 and 4. The total is 6 with three calls.",
+    ["Chọn chính sách một lần cho cả giỏ.~Select one policy per cart.","Đếm tại chỗ chuyển lời gọi.~Count at delegation time.","Giữ bản chụp trước khi xóa giỏ.~Capture the snapshot before clearing.","Món giá 1 giảm về 0 nên tổng không âm.~The item priced at 1 drops to zero."],
+    "Trừ thẳng 3 làm món đầu có giá âm, tổng chỉ còn 4.~Subtracting 3 directly makes the first item negative and the total 4.",
+    "Dùng enum nếu số kênh cố định và muốn gắn hành vi vào từng hằng.~Use an enum for a fixed set of channels with per-constant behavior.",
+    "Không dùng biến đếm tĩnh vì các đơn cần tách biệt.~Avoid static counters because invoices are independent."),]);

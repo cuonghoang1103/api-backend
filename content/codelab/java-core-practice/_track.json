@@ -7,7 +7,7 @@
   "docsUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/",
   "status": "PUBLISHED",
   "level": "ADVANCED",
-  "description": "Luyện JVM, kiểu dữ liệu, chuỗi, hợp đồng đối tượng và Collections. Chọn đáp án trên web hoặc tải bài Java và chạy node cham.mjs với JDK 21. Mỗi bài lab có một dự án nhỏ.",
+  "description": "Luyện Java Core với JDK 21. Bạn có thể nộp lời giải trên web hoặc tải bài về và chạy node cham.mjs. Mỗi chương có một dự án nhỏ.",
   "modules": [
     {
       "slug": "jvc-0-8-bat-dau-tai-day",
@@ -188,6 +188,234 @@
       "name": "6.3 Lab · Thống kê theo nhóm",
       "level": "ADVANCED",
       "description": "Thống kê lượt giao hàng"
+    },
+    {
+      "slug": "jvc-7-1-tung-phien-ban",
+      "name": "7.1 Tính năng Java 21",
+      "level": "ADVANCED",
+      "description": "Thứ tự đảo ngược · Mục cuối của nhật ký · Bản ghi gần nhất"
+    },
+    {
+      "slug": "jvc-7-2-jpms-module",
+      "name": "7.2 Hệ thống module",
+      "level": "ADVANCED",
+      "description": "Tên module của lớp · Báo cáo phụ thuộc · Quyền đọc và quyền phản chiếu"
+    },
+    {
+      "slug": "jvc-7-3-nang-cap-java",
+      "name": "7.3 Nâng cấp mã Java",
+      "level": "ADVANCED",
+      "description": "Kiểu của danh sách mới · Danh sách sau nâng cấp · Kiểm tương thích của bộ lọc · Kiểm bản nâng cấp danh sách"
+    },
+    {
+      "slug": "jvc-7-4-lab",
+      "name": "7.4 Lab · Kiểm kê module",
+      "level": "ADVANCED",
+      "description": "Kiểm kê thư viện khi nâng cấp"
+    },
+    {
+      "slug": "jvc-8-1-thread-vong-doi",
+      "name": "8.1 Vòng đời luồng",
+      "level": "ADVANCED",
+      "description": "Trạng thái trước khi chạy · Kết quả về muộn · Tín hiệu dừng bị mất"
+    },
+    {
+      "slug": "jvc-8-2-jmm-happens-before",
+      "name": "8.2 Công bố dữ liệu",
+      "level": "ADVANCED",
+      "description": "Chốt báo sẵn sàng · Bản công bố bị sửa · Dữ liệu đến sau tín hiệu"
+    },
+    {
+      "slug": "jvc-8-3-synchronized-ben-trong",
+      "name": "8.3 Monitor và synchronized",
+      "level": "ADVANCED",
+      "description": "Quyền giữ monitor · Thông báo ngoài khóa"
+    },
+    {
+      "slug": "jvc-8-4-lock-aqs",
+      "name": "8.4 Khoá tường minh",
+      "level": "ADVANCED",
+      "description": "Độ sâu giữ khóa · Khóa còn giữ sau lỗi"
+    },
+    {
+      "slug": "jvc-8-5-atomic-cas",
+      "name": "8.5 Atomic và CAS",
+      "level": "ADVANCED",
+      "description": "Giữ hàng có điều kiện · Bộ kiểm cập nhật nguyên tử · Giữ điểm thưởng"
+    },
+    {
+      "slug": "jvc-8-6-lab",
+      "name": "8.6 Lab · Kho theo vùng",
+      "level": "ADVANCED",
+      "description": "Kho phân vùng"
+    },
+    {
+      "slug": "jvc-9-1-threadpoolexecutor",
+      "name": "9.1 ThreadPoolExecutor",
+      "level": "ADVANCED",
+      "description": "Hàng chờ của bộ chạy việc · Phản hồi khi hàng đầy"
+    },
+    {
+      "slug": "jvc-9-2-forkjoin-scheduled",
+      "name": "9.2 ForkJoinPool và lịch chạy",
+      "level": "ADVANCED",
+      "description": "Lịch đã hủy · Khoảng chia bị chồng"
+    },
+    {
+      "slug": "jvc-9-3-completablefuture",
+      "name": "9.3 CompletableFuture",
+      "level": "ADVANCED",
+      "description": "Mã đơn khi lỗi · Báo giá hai nguồn · Phục hồi sau lỗi"
+    },
+    {
+      "slug": "jvc-9-4-dong-bo-hoa",
+      "name": "9.4 Hàng đợi chặn",
+      "level": "ADVANCED",
+      "description": "Nhận việc ngay · Kiểm hạn mức lượt vào"
+    },
+    {
+      "slug": "jvc-9-5-threadlocal-scopedvalue",
+      "name": "9.5 ThreadLocal",
+      "level": "ADVANCED",
+      "description": "Người dùng của lượt trước · Lượt chạy lồng nhau"
+    },
+    {
+      "slug": "jvc-9-6-lab",
+      "name": "9.6 Lab · Tra cứu bất đồng bộ",
+      "level": "ADVANCED",
+      "description": "Một lượt tra cho nhiều khách"
+    },
+    {
+      "slug": "jvc-10-1-deadlock-livelock",
+      "name": "10.1 Thứ tự khóa",
+      "level": "ADVANCED",
+      "description": "Hai chiều chuyển kho · Lượt chuyển bị từ chối"
+    },
+    {
+      "slug": "jvc-10-2-virtual-thread-ben-trong",
+      "name": "10.2 Luồng ảo",
+      "level": "ADVANCED",
+      "description": "Đổi cách chạy tác vụ · Kết quả theo thứ tự gửi · Luồng tạo tác vụ"
+    },
+    {
+      "slug": "jvc-10-3-kiem-thu-dong-thoi",
+      "name": "10.3 Kiểm thử đồng thời",
+      "level": "ADVANCED",
+      "description": "Hai lượt đặt cùng mã"
+    },
+    {
+      "slug": "jvc-10-4-lab",
+      "name": "10.4 Lab · Điều phối luồng ảo",
+      "level": "ADVANCED",
+      "description": "Chuyển hàng giữa hai kho"
+    },
+    {
+      "slug": "jvc-11-1-pattern-khoi-tao",
+      "name": "11.1 Mẫu khởi tạo",
+      "level": "ADVANCED",
+      "description": "Bản chụp đơn hàng · Nhãn kiện hàng hai dòng · Bản chụp từ hàm tạo tĩnh"
+    },
+    {
+      "slug": "jvc-11-2-pattern-cau-truc-hanh-vi",
+      "name": "11.2 Mẫu hành vi",
+      "level": "ADVANCED",
+      "description": "Kiểm lớp bọc ghi nhận · Đăng ký khi đang phát tin"
+    },
+    {
+      "slug": "jvc-11-3-lab",
+      "name": "11.3 Lab · Mẫu thiết kế",
+      "level": "ADVANCED",
+      "description": "Tính phí theo kênh bán"
+    },
+    {
+      "slug": "jvc-12-1-do-hieu-nang-dung",
+      "name": "12.1 Phân vị độ trễ",
+      "level": "ADVANCED",
+      "description": "Khách chờ lâu nhất · Kiểm phân vị ở ranh giới"
+    },
+    {
+      "slug": "jvc-12-2-jfr-jmc",
+      "name": "12.2 JFR",
+      "level": "ADVANCED",
+      "description": "Trường trong sự kiện JFR"
+    },
+    {
+      "slug": "jvc-12-3-thread-dump-cpu",
+      "name": "12.3 Dấu vết luồng",
+      "level": "ADVANCED",
+      "description": "Điểm gọi trong dấu vết"
+    },
+    {
+      "slug": "jvc-12-4-heap-dump-ro-ri",
+      "name": "12.4 Giữ tham chiếu",
+      "level": "ADVANCED",
+      "description": "Phiên đã đóng còn giữ ảnh"
+    },
+    {
+      "slug": "jvc-12-5-toi-uu-thuong-gap",
+      "name": "12.5 Ghi log và cấp phát",
+      "level": "ADVANCED",
+      "description": "Chi phí tạo log · Lời gọi dựng thông báo"
+    },
+    {
+      "slug": "jvc-12-6-lab",
+      "name": "12.6 Lab · Báo cáo độ trễ",
+      "level": "ADVANCED",
+      "description": "Báo cáo chung hai máy"
+    },
+    {
+      "slug": "jvc-13-1-cau-hoi-fresher",
+      "name": "13.1 Câu hỏi nhập môn",
+      "level": "ADVANCED",
+      "description": "Mã đọc từ bàn phím · Hai chuỗi cùng nội dung"
+    },
+    {
+      "slug": "jvc-13-2-cau-hoi-junior",
+      "name": "13.2 Collections và generics",
+      "level": "ADVANCED",
+      "description": "Thứ tự mã xuất hiện · Kiểm khóa khi đổi nhãn"
+    },
+    {
+      "slug": "jvc-13-3-cau-hoi-3-4-nam",
+      "name": "13.3 Giới hạn tải",
+      "level": "ADVANCED",
+      "description": "Lượt tải khi kho lỗi · Bộ đếm từ chối"
+    },
+    {
+      "slug": "jvc-13-4-coding-dac-trung-java",
+      "name": "13.4 Lập trình trực tiếp",
+      "level": "ADVANCED",
+      "description": "Hạn mức theo nhịp"
+    },
+    {
+      "slug": "jvc-13-5-phong-van-thu",
+      "name": "13.5 Phỏng vấn thử",
+      "level": "ADVANCED",
+      "description": "Mẫu lặp đầu tiên"
+    },
+    {
+      "slug": "jvc-13-6-lab",
+      "name": "13.6 Lab · Hàng đợi hữu hạn",
+      "level": "ADVANCED",
+      "description": "Hàng đợi cho quầy giao nhận"
+    },
+    {
+      "slug": "jvc-14-1-ctcache-de-bai",
+      "name": "14.1 Đặc tả CTCache",
+      "level": "ADVANCED",
+      "description": "Hạn dùng còn lại · Tăng bộ đếm không tràn"
+    },
+    {
+      "slug": "jvc-14-2-ctcache-lam-mau",
+      "name": "14.2 Kiến trúc CTCache",
+      "level": "ADVANCED",
+      "description": "Giá trị trùng từ báo thiếu · Kho CTCache trong bộ nhớ · Lượt đọc và thứ tự loại mục"
+    },
+    {
+      "slug": "jvc-14-3-ctcache-bao-ve",
+      "name": "14.3 Bằng chứng kiểm thử",
+      "level": "ADVANCED",
+      "description": "Bằng chứng khi tăng bộ đếm"
     }
   ]
 }

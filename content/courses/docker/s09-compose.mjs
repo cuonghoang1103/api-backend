@@ -789,7 +789,7 @@ services:
 </a>
 
 <div class="pitfall"><strong>Pitfall:</strong> assuming <code>build:</code> uses the <code>Dockerfile</code> in the context directory when the project has several. It does — and that is the problem, because the one you meant may be <code>Dockerfile.backend</code>. Compose is explicit about this and any script that builds outside compose must be too: this project shipped a backend image built from the wrong Dockerfile, so a musl-based Alpine image received Prisma engines compiled for glibc. The build was green, the push was green, the swap was green, and the API returned 502 for seven minutes while the container restarted in a loop. The lesson generalises: whenever you build outside <code>docker compose build</code>, pass <code>-f</code> with the exact Dockerfile that compose would have used, and verify the resulting image actually starts before you promote it.</div>
-<p class="note-ct"><strong>Three things to remember.</strong> Most service keys are a <code>docker run</code> flag in YAML; the ones without a CLI equivalent — <code>depends_on</code>, <code>profiles</code>, <code>extends</code> — are what compose adds. Quote anything numeric, because YAML turns <code>22:22</code> into a number and <code>PORT: 3000</code> into an integer. And <code>docker compose config</code> shows the merged, interpolated file that compose will actually act on — run it whenever reality disagrees with the file you are reading.</p>
+<p class="note-ct"><strong>Three things to remember.</strong> Most service keys are a <code>docker run</code> flag in YAML; the ones without a CLI equivalent — <code>depends_on</code>, <code>profiles</code>, <code>extends</code> — are what compose adds. Quote anything that looks like a number, because YAML rewrites it: <code>1.10</code> arrives as <code>1.1</code> and <code>0755</code> as <code>493</code>. And <code>docker compose config</code> shows the merged, interpolated file that compose will actually act on — run it whenever reality disagrees with the file you are reading.</p>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.2</span>
@@ -1029,7 +1029,7 @@ services:
 </a>
 
 <div class="pitfall"><strong>Bẫy:</strong> mặc định rằng <code>build:</code> sẽ dùng cái <code>Dockerfile</code> nằm trong thư mục ngữ cảnh khi dự án có nhiều file. Nó dùng thật — và đó chính là vấn đề, vì cái bạn muốn có thể là <code>Dockerfile.backend</code>. Compose nói rõ chuyện này và mọi script dựng ảnh ngoài compose cũng phải nói rõ như vậy: chính dự án này từng đẩy lên một ảnh backend dựng từ nhầm Dockerfile, nên một cái ảnh Alpine nền musl nhận được engine Prisma biên dịch cho glibc. Dựng xanh, đẩy xanh, tráo xanh, rồi API trả 502 suốt bảy phút trong khi container restart thành vòng lặp. Bài học tổng quát ra: mỗi khi bạn dựng ngoài <code>docker compose build</code>, hãy truyền <code>-f</code> trỏ đúng cái Dockerfile mà compose sẽ dùng, và kiểm cái ảnh vừa dựng có khởi động được thật không trước khi đưa nó lên.</div>
-<p class="note-ct"><strong>Ba điều cần nhớ.</strong> Phần lớn khoá của dịch vụ là một cờ <code>docker run</code> viết bằng YAML; những cái không có tương đương ở CLI — <code>depends_on</code>, <code>profiles</code>, <code>extends</code> — mới là phần compose thêm vào. Hãy bọc nháy mọi thứ trông giống số, vì YAML biến <code>22:22</code> thành một con số và <code>PORT: 3000</code> thành số nguyên. Và <code>docker compose config</code> hiện ra cái file đã hợp nhất và nội suy mà compose thật sự sẽ hành động theo — hãy chạy nó mỗi khi thực tế không khớp với file bạn đang đọc.</p>
+<p class="note-ct"><strong>Ba điều cần nhớ.</strong> Phần lớn khoá của dịch vụ là một cờ <code>docker run</code> viết bằng YAML; những cái không có tương đương ở CLI — <code>depends_on</code>, <code>profiles</code>, <code>extends</code> — mới là phần compose thêm vào. Hãy bọc nháy mọi thứ trông giống số, vì YAML viết lại chúng: <code>1.10</code> tới nơi thành <code>1.1</code>, <code>0755</code> thành <code>493</code>. Và <code>docker compose config</code> hiện ra cái file đã hợp nhất và nội suy mà compose thật sự sẽ hành động theo — hãy chạy nó mỗi khi thực tế không khớp với file bạn đang đọc.</p>
 </div>
 <div class="ml-en">
 <h3>🔗 Connected lessons</h3>
@@ -1859,6 +1859,7 @@ LEVEL=1-run-e</div>
 <tr><td>4</td><td><code>env_file:</code></td></tr>
 <tr><td>5</td><td><code>ENV</code> in the image's Dockerfile</td></tr>
 </table>
+<p><strong>What if the same variable is in both?</strong> <code>environment</code> always wins over <code>env_file</code>, even when its value is empty, and even when the value in <code>env_file</code> comes from the shell. Measured on Compose v5.3.1: with <code>LEVEL=4-env_file</code> in the file and <code>LEVEL: ""</code> under <code>environment</code>, the container gets an empty string.</p>
 <div class="callout"><strong>The practical rule.</strong> Put defaults in the image (<code>ENV</code>), per-service settings in <code>environment</code> or <code>env_file</code>, anything that differs per machine as <code>&#36;{VAR}</code> fed from <code>.env</code>, and one-off experiments on the command line. When a value surprises you, <code>docker compose config</code> answers levels 2–4 and <code>docker compose exec api env</code> answers what the process really sees.</div>
 
 <h3>Profiles: services that are off unless asked for</h3>
@@ -2144,6 +2145,7 @@ LEVEL=1-run-e</div>
 <tr><td>4</td><td><code>env_file:</code></td></tr>
 <tr><td>5</td><td><code>ENV</code> trong Dockerfile của ảnh</td></tr>
 </table>
+<p><strong>Cùng một biến nằm ở cả hai chỗ thì sao?</strong> <code>environment</code> luôn thắng <code>env_file</code>, kể cả khi giá trị của nó rỗng, và kể cả khi giá trị trong <code>env_file</code> lấy từ shell. Đo trên Compose v5.3.1: <code>env_file</code> ghi <code>LEVEL=4-env_file</code>, còn <code>environment</code> ghi <code>LEVEL: ""</code>, container nhận chuỗi rỗng.</p>
 <div class="callout"><strong>Luật dùng hằng ngày.</strong> Giá trị mặc định để trong ảnh (<code>ENV</code>), cấu hình theo dịch vụ để trong <code>environment</code> hoặc <code>env_file</code>, thứ gì khác nhau giữa các máy thì viết <code>&#36;{VAR}</code> và nạp từ <code>.env</code>, còn thử nghiệm một lần thì gõ trên dòng lệnh. Khi một giá trị làm bạn bất ngờ, <code>docker compose config</code> trả lời tầng 2–4 và <code>docker compose exec api env</code> trả lời tiến trình thật sự thấy gì.</div>
 
 <h3>Profile: những dịch vụ tắt cho tới khi được gọi</h3>

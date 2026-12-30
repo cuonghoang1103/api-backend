@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
-set -eu
-cd "$(dirname "$0")"
-fail() { echo "CHƯA ĐẠT · $1"; exit 1; }
-
-[ "$(docker inspect dkp-c74a-print -f '{{.Config.User}} {{.HostConfig.Memory}} {{.HostConfig.ReadonlyRootfs}}')" = '1001 100663296 true' ] || fail 'Kiểm tra người dùng, RAM và gốc / Check user, RAM and root'
-[ "$(docker exec dkp-c74a-print stat -c %a /work)" = 1777 ] && docker inspect dkp-c74a-print -f '{{index .HostConfig.Tmpfs "/work"}}' | grep -qi 'size=16m' || fail 'Kiểm tra tmpfs / Check tmpfs'
-[ "$(docker exec dkp-c74a-print cat /work/job)" = ready ] || fail 'Thiếu /work/job / Missing job'
-[ "$(docker inspect dkp-c74a-print -f '{{index .Config.Labels "dkp.lab"}}')" = c74a ] || fail 'Kiểm tra nhãn print / Check print label'
+set -u
+fail() { echo "CHƯA ĐẠT · $1"; echo "Not yet  · $2"; exit 1; }
+xem() { docker container inspect "$1" --format "$2" 2>/dev/null; }
+chay=$(xem dkp-c74a-web '{{.State.Running}} {{.HostConfig.ReadonlyRootfs}}') || fail "Không thấy container dkp-c74a-web" "The container dkp-c74a-web is missing"
+[ "$chay" = 'true true' ] || fail "Cần container đang chạy và gốc chỉ đọc. Xem docker logs dkp-c74a-web" "It must run with a read-only root. Look at docker logs dkp-c74a-web"
+for cho in /var/cache/nginx /run; do
+  xem dkp-c74a-web "{{index .HostConfig.Tmpfs \"$cho\"}}" | grep -q 'size=' || fail "$cho chưa phải tmpfs có giới hạn size" "$cho is not a tmpfs with a size limit"
+done
+docker exec dkp-c74a-web wget -qO- http://127.0.0.1/ | grep '<title>' || fail "nginx chưa trả lời" "nginx does not answer yet"
+docker exec dkp-c74a-web touch /etc/nginx/x 2>&1 | grep 'Read-only' || fail "/etc/nginx vẫn ghi được" "/etc/nginx can still be written"
+[ "$(xem dkp-c74a-web '{{index .Config.Labels "dkp.lab"}}')" = c74a ] || fail "dkp-c74a-web thiếu nhãn dkp.lab=c74a" "dkp-c74a-web has no label dkp.lab=c74a"
 echo ĐẠT

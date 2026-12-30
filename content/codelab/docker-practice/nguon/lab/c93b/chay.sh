@@ -1,33 +1,29 @@
 #!/usr/bin/env bash
-set -eu
 source "$(dirname "$0")/../_chay.sh"
+{
+mkdir try && cd try
 cat > compose.yaml <<'YAML'
 name: dkp-c93b
 services:
-  load:
+  migrate:
     image: alpine:3.20
-    labels: {dkp.lab: c93b}
-    mem_limit: 64m
-    cpus: 0.5
-    command: ["sh", "-c", "echo bad-input; exit 1"]
+    labels: [dkp.lab=c93b]
+    command: ["sh", "-c", "echo 'column price does not exist'; exit 1"]
   api:
     image: alpine:3.20
-    labels: {dkp.lab: c93b}
-    mem_limit: 64m
-    cpus: 0.5
+    labels: [dkp.lab=c93b]
     command: ["sleep", "1d"]
     depends_on:
-      load:
-        condition: service_completed_successfully
+      migrate: { condition: service_completed_successfully }
 networks:
   default:
-    name: dkp-c93b-net
-    labels: {dkp.lab: c93b}
+    labels: [dkp.lab=c93b]
 YAML
+} >&2
 khoi loi
-chay 'docker compose -p dkp-c93b config | grep '\''condition:'\'''
-chay 'docker compose -p dkp-c93b up -d --pull never --no-build'
-chay 'docker compose -p dkp-c93b ps -a --format '\''{{.Service}} {{.State}} {{.ExitCode}}'\'''
-im 'docker rm -f dkp-c93b-load-1 dkp-c93b-api-1'
-im 'docker network rm dkp-c93b-net'
+chay 'docker compose up -d 2>&1 | tail -1'
+chay "docker compose ps -a --format 'table {{.Service}}\t{{.Status}}'"
+chay 'docker compose logs api | wc -l'
+im 'docker compose down -t 1'
+cd ..
 hoc

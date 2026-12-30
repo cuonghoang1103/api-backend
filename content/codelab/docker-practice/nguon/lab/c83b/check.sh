@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
-set -eu
-cd "$(dirname "$0")"
-fail() { echo "CHƯA ĐẠT · $1"; exit 1; }
-
-docker exec dkp-c83b-gate getent hosts dkp-c83b-job >/dev/null || fail 'Gate chưa thấy job / Gate cannot see job'
-docker exec dkp-c83b-job getent hosts dkp-c83b-store >/dev/null || fail 'Job chưa thấy store / Job cannot see store'
-[ "$(docker inspect dkp-c83b-store -f '{{len .NetworkSettings.Networks}}')" = 1 ] && ! docker exec dkp-c83b-gate getent hosts dkp-c83b-store >/dev/null || fail 'Kiểm tra cách ly / Check isolation'
-[ "$(docker inspect dkp-c83b-gate -f '{{len .NetworkSettings.Networks}}')" = 1 ] && [ "$(docker inspect dkp-c83b-job -f '{{len .NetworkSettings.Networks}}')" = 2 ] || fail 'Kiểm tra hai tầng / Check network membership'
-[ "$(docker inspect dkp-c83b-gate -f '{{index .Config.Labels "dkp.lab"}}')" = c83b ] || fail 'Kiểm tra nhãn gate / Check gate label'
-[ "$(docker inspect dkp-c83b-store -f '{{index .Config.Labels "dkp.lab"}}')" = c83b ] || fail 'Kiểm tra nhãn store / Check store label'
-[ "$(docker inspect dkp-c83b-job -f '{{index .Config.Labels "dkp.lab"}}')" = c83b ] || fail 'Kiểm tra nhãn job / Check job label'
+set -u
+fail() { echo "CHƯA ĐẠT · $1"; echo "Not yet  · $2"; exit 1; }
+xem() { docker container inspect "$1" --format "$2" 2>/dev/null; }
+mang=$(xem dkp-c83b-proxy '{{range $n, $x := .NetworkSettings.Networks}}{{$n}} {{end}}') || fail "Không thấy container dkp-c83b-proxy" "The container dkp-c83b-proxy is missing"
+[ "$mang" = 'dkp-c83b-inner dkp-c83b-web ' ] || fail "proxy phải ở cả hai mạng, đang ở: $mang" "The proxy must be in both networks, it is in: $mang"
+mang=$(xem dkp-c83b-api '{{range $n, $x := .NetworkSettings.Networks}}{{$n}} {{end}}')
+[ "$mang" = 'dkp-c83b-inner ' ] || fail "api chỉ được ở mạng trong, đang ở: $mang" "The api must stay inside, it is in: $mang"
+[ -z "$(docker port dkp-c83b-api)" ] || fail "api không được mở cổng ra máy" "The api must not publish a port"
+grep -q 'proxy_pass http://dkp-c83b-api' proxy.conf || fail "proxy.conf chưa trỏ tới dkp-c83b-api" "proxy.conf does not point to dkp-c83b-api yet"
+curl -s -m 5 http://127.0.0.1:28232 | grep '<title>Welcome to nginx' || fail "Cổng 28232 chưa trả về trang của api. Đã bật lại proxy chưa?" "Port 28232 does not show the page of the api. Did you restart the proxy?"
 echo ĐẠT

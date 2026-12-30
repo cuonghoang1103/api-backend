@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -eu
-cd "$(dirname "$0")"
-docker volume create --driver local --label dkp.lab=c72a --label team=books dkp-c72a-books
-docker volume ls --filter label=dkp.lab=c72a --filter label=team=books --filter driver=local --format '{{.Name}} {{.Driver}}' > shelf.txt
-cat shelf.txt
+docker volume create --label dkp.lab=c72a --label team=books dkp-c72a-receipts
+docker volume inspect dkp-c72a-receipts
+docker volume ls --filter label=dkp.lab=c72a --filter label=team=books --format '{{.Name}} {{.Driver}}' > books.txt
+cat books.txt

@@ -1,6 +1,6 @@
 # Docker thực hành: tiến độ và cách viết chương sau
 
-Chương 1–3 xong 109 đề song ngữ ở 15 bài. Đây là bản mẫu, chương sau làm y như vậy.
+Chương 1–3 có 109 đề song ngữ ở 15 bài. Đây là bản mẫu, chương sau làm y như vậy. Chương 7–9 có 105 đề ở 15 bài, làm theo mẫu đó.
 
 | Bài | Đọc | Dự đoán | Sắp | Máy | Sự cố | Phỏng vấn | Tổng |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -19,7 +19,25 @@ Chương 1–3 xong 109 đề song ngữ ở 15 bài. Đây là bản mẫu, ch�
 | 3.3 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
 | 3.4 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
 | 3.5 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
-| Tổng | 15 | 16 | 12 | 30 | 21 | 15 | 109 |
+| Cộng Chương 1–3 | 15 | 16 | 12 | 30 | 21 | 15 | 109 |
+| 7.1 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 7.2 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 7.3 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 7.4 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 7.5 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 8.1 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 8.2 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 8.3 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 8.4 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 8.5 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 9.1 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 9.2 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 9.3 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 9.4 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 9.5 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| Cộng Chương 7–9 | 15 | 15 | 15 | 30 | 15 | 15 | 105 |
+
+`_soat.mjs` tính tổng theo danh sách bài, nên ghép thêm chương không phải sửa con số nào. Riêng số đề Chương 1–3 đã duyệt thì được giữ cố định.
 
 ## Một bài gồm những gì
 
@@ -59,7 +77,7 @@ Mỗi bài là một tệp `nguon/bai/<chương><bài>.mjs`, khai trong `nguon/_
 | `terms` | tối đa 3 khoá trong `_tu.mjs`; từ chỉ được giải thích ở đề đầu tiên của bài dùng nó |
 | `show` | `'c11a#doc'` để lấy output thật, hoặc chuỗi lệnh khi đề hỏi dự đoán |
 | `options` | 4 lựa chọn, câu đúng viết đầu tiên, `_dung.mjs` tự xáo. Cặp là lời, chuỗi trơn là lệnh |
-| `steps` | order: chuỗi lệnh theo thứ tự đúng. manual: các việc cần làm, dạng cặp |
+| `steps` | order: theo thứ tự đúng, chuỗi trơn là lệnh, cặp [EN, VI] là sự kiện. manual: các việc cần làm, dạng cặp |
 | `lab`, `hide` | tên lab của bài máy. `hide:true` khi output tự kiểm làm lộ đáp án |
 | `after` | khối output thật cho xem trong lời giải |
 | `answer`, `hints`, `mistakes` | danh sách cặp |
@@ -77,7 +95,9 @@ Mỗi lab ở `nguon/lab/<tên>/`. Lab của bài máy có `setup.sh`, `check.sh
 - Tên bắt đầu bằng `dkp-<lab>`, nhãn `dkp.lab=<lab>`, cổng trong khoảng `127.0.0.1:28xxx`.
 - `bash nguon/_thu-docker.sh <lab>` chạy trên Docker thật và ghi nguyên văn vào `nguon/ra/`. Mã container, giờ, căn cột giữ như Docker in. Script từ chối ghi nếu lộ tên máy, người dùng, thư mục nhà hoặc IP nội bộ.
 - `bash nguon/_thu-docker.sh --so <cũ> <mới>` so hai lượt thu, chỉ lúc này mã và giờ mới được chuẩn hoá.
-- `nguon/lab/_docker.sh` đứng trước lệnh docker khi thu: thêm giới hạn RAM, CPU và chặn prune, pull, push, volume, network. Chương 4 trở đi cần volume, network hay build thì mở đúng lệnh đó, có kiểm tên.
+- `nguon/lab/_docker.sh` đứng trước lệnh docker khi thu: thêm giới hạn RAM, CPU và chặn prune, pull, push. Từ Chương 7, volume, network và compose dùng được, nhưng tên phải bắt đầu bằng `dkp-<lab>` và thứ tạo ra phải mang nhãn. Chương nào cần build thì mở đúng lệnh đó, cũng có kiểm tên.
+- Lab Compose: dịch vụ, volume và mạng `default` trong `compose.yaml` đều ghi `labels: [dkp.lab=<lab>]`, vì `cleanup.sh` tìm đồ để xoá theo nhãn. Tên dự án là `dkp-<lab>` hoặc bắt đầu bằng `dkp-<lab>-`.
+- Lab trước Chương 7 mà dùng `-v`, `--mount`, hay trước Chương 9 mà dùng Compose thì `_soat.mjs` báo lỗi.
 - Thêm ảnh mới thì đo cột CONTENT SIZE rồi khai trong `pullSize` của `_dung.mjs`.
 
 ## Kiểm trước khi giao

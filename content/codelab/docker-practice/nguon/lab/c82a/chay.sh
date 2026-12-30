@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
-set -eu
 source "$(dirname "$0")/../_chay.sh"
-docker image inspect alpine:3.20 >/dev/null
-docker run --label dkp.lab=c82a --name dkp-c82a-base -d nginx:1.27-alpine
-docker run --label dkp.lab=c82a --name dkp-c82a-wire -d -p 127.0.0.1:28201:9000 alpine:3.20 sleep 1d
+{
+docker run -d --name dkp-c82a-api nginx:1.27-alpine
+docker run -d --name dkp-c82a-swap -p 127.0.0.1:28201:8080 nginx:1.27-alpine
+sleep 1
+} >&2
 khoi doc
-chay 'docker inspect dkp-c82a-base -f '\''{{json .Config.ExposedPorts}}'\'''
-chay 'docker inspect dkp-c82a-base -f '\''{{json .HostConfig.PortBindings}}'\'''
+chay "docker image inspect nginx:1.27-alpine -f '{{json .Config.ExposedPorts}}'"
+chay "docker ps --filter name=dkp-c82a-api --format '{{.Names}} · {{.Ports}}'"
+chay 'docker port dkp-c82a-api | wc -l'
 khoi doan
-chay 'docker port dkp-c82a-wire'
-im 'docker rm -f dkp-c82a-base dkp-c82a-wire'
+chay 'docker port dkp-c82a-swap'
+chay 'curl -sS http://127.0.0.1:28201; echo "exit=$?"'
+chay 'docker exec dkp-c82a-swap netstat -lnt | grep -c ":80 "'
+im 'docker rm -f dkp-c82a-api dkp-c82a-swap'
 hoc

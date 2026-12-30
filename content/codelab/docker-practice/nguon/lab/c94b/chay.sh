@@ -1,29 +1,24 @@
 #!/usr/bin/env bash
-set -eu
 source "$(dirname "$0")/../_chay.sh"
+{
+mkdir try && cd try
 cat > compose.yaml <<'YAML'
 name: dkp-c94b
 services:
-  core:
+  app:
     image: alpine:3.20
-    labels: {dkp.lab: c94b}
-    mem_limit: 64m
-    cpus: 0.5
+    labels: [dkp.lab=c94b]
     command: ["sleep", "1d"]
-    depends_on: [mail]
-  mail:
+  backup:
     image: alpine:3.20
-    labels: {dkp.lab: c94b}
-    mem_limit: 64m
-    cpus: 0.5
-    command: ["sleep", "1d"]
-    profiles: [tools]
-networks:
-  default:
-    name: dkp-c94b-net
-    labels: {dkp.lab: c94b}
+    labels: [dkp.lab=c94b]
+    profiles: [night]
+    environment:
+      BACKUP_KEY: "${BACKUP_KEY:?set BACKUP_KEY in .env}"
 YAML
+} >&2
 khoi loi
-chay 'docker compose -p dkp-c94b config -q'
-chay 'echo "status=$?"'
+chay "grep -nE '^  [a-z]+:|profiles|BACKUP_KEY' compose.yaml"
+chay 'docker compose up -d app; echo "exit=$?"'
+cd ..
 hoc

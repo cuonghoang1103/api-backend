@@ -18,7 +18,7 @@ export const terms = {
   'PID 1': ['the first process in a container. When it ends, the container ends.', 'tiến trình đầu tiên trong container. Nó kết thúc thì container dừng.', 'process', 'tiến trình'],
   volume: ['storage that lives outside the container and survives its removal.', 'vùng lưu trữ nằm ngoài container, container bị xoá thì dữ liệu vẫn còn.'],
   'port mapping': ['the option -p, which connects a port of the machine with a port in the container.', 'tuỳ chọn -p, nối một cổng của máy với một cổng trong container.', 'port', 'cổng'],
-  loopback: ['the address 127.0.0.1, by which a machine or container reaches only itself.', 'địa chỉ 127.0.0.1, máy hoặc container dùng nó để gọi chính mình.', 'request', 'gọi'],
+  loopback: ['the address 127.0.0.1, by which a machine or container reaches only itself.', 'địa chỉ 127.0.0.1, máy hoặc container dùng nó để gọi chính mình.', '127\\.0\\.0\\.1', 'request', 'gọi'],
   stderr: ['the second output of a program, meant for errors. The first is stdout.', 'đường ra thứ hai của chương trình, dành cho lỗi. Đường thứ nhất là stdout.', 'error', 'lỗi'],
   shell: ['the program that reads the commands you type, such as sh or bash.', 'chương trình đọc lệnh bạn gõ, chẳng hạn sh hoặc bash.', 'sh', 'command', 'container'],
   UID: ['the number by which Linux knows a user. Root is 0.', 'con số mà Linux dùng để nhận ra người dùng. Root là số 0.', 'user', 'root'],

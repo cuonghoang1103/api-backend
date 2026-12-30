@@ -1,0 +1,25 @@
+### doc
+$ docker compose up -d 2>&1 | grep Started
+ Container dkp-c91a-web-1 Started 
+ Container dkp-c91a-report-1 Started 
+$ docker compose ps --format 'table {{.Service}}\t{{.Status}}'
+SERVICE   STATUS
+web       Up 1 second
+$ docker compose ps -a --format 'table {{.Service}}\t{{.Status}}'
+SERVICE   STATUS
+report    Exited (1) 1 second ago
+web       Up 1 second
+$ docker compose logs report
+report-1  | cat: can't open '/data/sales.csv': No such file or directory
+### doan
+$ docker ps -a --filter name=dkp-c91a --format '{{.Names}}'
+dkp-c91a-web-1
+dkp-c91a-report-1
+$ docker volume ls --filter name=dkp-c91a --format '{{.Name}}'
+dkp-c91a_menu
+$ docker network ls --filter name=dkp-c91a --format '{{.Name}}'
+dkp-c91a_default
+### kiem
+$ bash check.sh
+<title>Welcome to nginx!</title>
+ĐẠT

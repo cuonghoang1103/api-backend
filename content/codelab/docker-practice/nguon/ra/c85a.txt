@@ -1,0 +1,18 @@
+### doc
+$ docker exec dkp-c85a-desk curl -sS http://dkp-c85a-mial; echo "exit=$?"
+curl: (6) Could not resolve host: dkp-c85a-mial
+exit=6
+$ docker exec dkp-c85a-desk curl -sS -m 3 http://dkp-c85a-mail:8025; echo "exit=$?"
+curl: (7) Failed to connect to dkp-c85a-mail port 8025 after 0 ms: Could not connect to server
+exit=7
+### doan
+$ time docker exec dkp-c85a-desk curl -sS -m 3 "http://$ip"
+curl: (28) Connection timed out after 3002 milliseconds
+
+real	0m3.096s
+user	0m0.020s
+sys	0m0.016s
+### kiem
+$ bash check.sh
+http://dkp-c85a-api:8090 ready
+ĐẠT

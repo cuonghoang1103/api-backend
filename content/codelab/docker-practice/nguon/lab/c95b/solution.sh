@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 set -eu
-cd "$(dirname "$0")"
-docker compose -p dkp-c95b -f base.yaml -f prod.yaml config
-cat > prod.yaml <<'YAML'
+cat > compose.prod.yaml <<'YAML'
 services:
-  worker:
-    ports: !reset []
-    environment: !reset {}
+  api:
+    restart: unless-stopped
+    environment:
+      DEBUG_TOKEN: !reset null
+    volumes: !reset []
+    deploy:
+      resources:
+        limits:
+          memory: 64M
 YAML
-docker compose -p dkp-c95b -f base.yaml -f prod.yaml config > release.yaml
+docker compose -f compose.yaml -f compose.prod.yaml config
+docker compose -f compose.yaml -f compose.prod.yaml up -d
+docker inspect dkp-c95b-api-1 -f '{{len .Mounts}} {{.HostConfig.Memory}} {{.HostConfig.RestartPolicy.Name}}'

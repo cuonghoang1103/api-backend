@@ -1,15 +1,19 @@
 #!/usr/bin/env bash
-set -eu
 source "$(dirname "$0")/../_chay.sh"
-docker network create --label dkp.lab=c85a dkp-c85a-net
-docker run --label dkp.lab=c85a --name dkp-c85a-worker -d --network dkp-c85a-net alpine:3.20 sleep 1d
-docker run --label dkp.lab=c85a --name dkp-c85a-client -d --network dkp-c85a-net alpine:3.20 sleep 1d
+{
+docker network create --label dkp.lab=c85a dkp-c85a-lab
+docker network create --label dkp.lab=c85a dkp-c85a-far
+docker run -d --name dkp-c85a-mail --network dkp-c85a-lab nginx:1.27-alpine
+docker run -d --name dkp-c85a-desk --network dkp-c85a-lab nginx:1.27-alpine sleep 1d
+docker run -d --name dkp-c85a-bank --network dkp-c85a-far nginx:1.27-alpine
+ip=$(docker inspect dkp-c85a-bank -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}')
+sleep 1
+} >&2
 khoi doc
-chay 'docker exec dkp-c85a-worker netstat -lnt'
-chay 'docker exec dkp-c85a-client sh -c '\''getent hosts dkp-c85a-worker >/dev/null && echo resolved'\'''
-chay 'docker exec dkp-c85a-client sh -c '\''wget -qO- -T 3 http://dkp-c85a-worker:8123/ 2>/dev/null || echo failed'\'''
+chay 'docker exec dkp-c85a-desk curl -sS http://dkp-c85a-mial; echo "exit=$?"'
+chay 'docker exec dkp-c85a-desk curl -sS -m 3 http://dkp-c85a-mail:8025; echo "exit=$?"'
 khoi doan
-chay 'docker exec dkp-c85a-client sh -c '\''time nc -w 3 dkp-c85a-worker 8123 </dev/null 2>/dev/null; echo status=$?'\'''
-im 'docker rm -f dkp-c85a-worker dkp-c85a-client'
-im 'docker network rm dkp-c85a-net'
+chay 'time docker exec dkp-c85a-desk curl -sS -m 3 "http://$ip"'
+im 'docker rm -f dkp-c85a-mail dkp-c85a-desk dkp-c85a-bank'
+im 'docker network rm dkp-c85a-lab dkp-c85a-far'
 hoc

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -eu
-cd "$(dirname "$0")"
-docker run --label dkp.lab=c74a --name dkp-c74a-print -d --read-only --memory 96m --tmpfs /work:size=16m,mode=1777 -u 1001 alpine:3.20 sleep 1d
-docker exec dkp-c74a-print sh -c 'echo ready > /work/job'
-docker exec dkp-c74a-print touch /etc/job || true
+docker logs --tail 1 dkp-c74a-try
+docker run -d --name dkp-c74a-web --label dkp.lab=c74a --read-only \
+  --tmpfs /var/cache/nginx:size=16m --tmpfs /run:size=1m nginx:1.27-alpine
+docker exec dkp-c74a-web wget -qO- http://127.0.0.1/ | grep title
+docker exec dkp-c74a-web touch /etc/nginx/x || true

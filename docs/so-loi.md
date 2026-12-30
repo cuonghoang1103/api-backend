@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — Khoá Docker: bốn chỗ sai ở bài 7.2, 8.4, 9.2 và 9.4 (chưa cấp mã WEB)
+- **Triệu chứng:** 7.2 bảo đọc danh sách mà `docker volume prune` in ra trước khi xác nhận, nhưng lệnh chỉ in tên sau khi đã xoá. 8.4 nói host networking trên Mac không dùng được. 9.2 nói Compose biến `22:22` thành số. 9.4 không nói `environment` và `env_file` bên nào thắng.
+- **Nguyên nhân:** `content/courses/docker/s07-du-lieu.mjs`, `s08-mang.mjs`, `s09-compose.mjs`: viết theo hiểu biết cũ, phần đo ngay bên dưới nói khác mà không ai đối chiếu.
+- **Cách sửa (commit cùng mục này):** Xem trước bằng `docker volume ls --filter dangling=true`; ghi rõ công tắc của Docker Desktop từ 4.34; thay ví dụ bằng `1.10` thành `1.1` và `0755` thành `493`; thêm quy tắc `environment` luôn thắng. Sửa cả hai thứ tiếng.
+- **Ảnh hưởng:** Bốn bài đang trên web, đúng lại ở lượt lên web kế tiếp. Video chưa dựng lại.
+- **Bài học:** Soạn bài tập từ bài giảng thì chạy lại từng câu khẳng định của bài giảng, vì đó là lúc rẻ nhất để bắt lỗi.
+
 ### 30/12/2026 — Web — Bài Git giải nghĩa từ không có trong đề, ô dán kết quả trùng mã định danh (WEB-95)
 - Triệu chứng: đề Git 1.1 mở đầu bằng nghĩa của "Lease" dù bài nói về vùng chờ; bấm nhãn ô "Dán kết quả" thì con trỏ nhảy vào nút thẻ.
 - Nguyên nhân: `nguon/_tu.mjs` dò thuật ngữ bằng regex không có ranh giới từ ("release" chứa "lease", "ahead" chứa "HEAD"); `KhungDan.tsx` đặt `id="cl-kb-dan"` trùng id của nút thẻ trong `KiemBai.tsx`.

@@ -1,0 +1,20 @@
+### doc
+$ docker compose ps -a --format 'table {{.Service}}\t{{.Status}}' db api
+SERVICE   STATUS
+api       Exited (1) 6 seconds ago
+db        Up 6 seconds
+$ docker compose logs api
+api-1  | db refused
+$ docker compose exec db nc -w 2 127.0.0.1 5432
+welcome
+### doan
+$ docker compose ps --format 'table {{.Service}}\t{{.Status}}' cache
+SERVICE   STATUS
+cache     Up 2 seconds (health: starting)
+$ docker compose ps --format 'table {{.Service}}\t{{.Status}}' cache
+SERVICE   STATUS
+cache     Up 7 seconds (healthy)
+### kiem
+$ bash check.sh
+welcome
+ĐẠT

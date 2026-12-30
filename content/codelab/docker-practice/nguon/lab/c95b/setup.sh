@@ -1,31 +1,37 @@
 #!/usr/bin/env bash
 set -eu
-cd "$(dirname "$0")"
+# 1. Ảnh bài này cần, và tên chưa ai dùng / The image this lab needs, and free names
 anh=alpine:3.20
 docker image inspect "$anh" >/dev/null 2>&1 || {
-  echo "Thiếu ảnh hoặc Docker chưa bật / Missing image or Docker is off. Run: docker pull $anh"
+  echo "Chưa dựng được: máy bạn thiếu ảnh $anh, hoặc Docker chưa bật. Hãy chạy: docker pull $anh"
+  echo "Cannot start: the image $anh is missing, or Docker is not running. Run: docker pull $anh"
   exit 1
 }
-if [ -n "$(docker ps -aq --filter name=dkp-c95b)" ]; then echo "Tên dkp-c95b đã có người dùng / Name in use"; exit 1; fi
-if [ -n "$(docker network ls -q --filter name=dkp-c95b)" ]; then echo "Tên dkp-c95b đã có người dùng / Name in use"; exit 1; fi
-if [ -n "$(docker volume ls -q --filter name=dkp-c95b)" ]; then echo "Tên dkp-c95b đã có người dùng / Name in use"; exit 1; fi
-cat > base.yaml <<'YAML'
+if [ -n "$(docker ps -aq --filter name=dkp-c95b)$(docker volume ls -q --filter name=dkp-c95b)$(docker network ls -q --filter name=dkp-c95b)" ]; then
+  echo "Đã có thứ mang tên dkp-c95b từ lần trước. Hãy chạy: bash cleanup.sh --yes"
+  echo "Something named dkp-c95b is left from an earlier try. Run: bash cleanup.sh --yes"
+  exit 1
+fi
+# 2. Tệp nền dùng chung, còn vài thứ của lúc phát triển / The shared base file with leftovers of development
+cat > compose.yaml <<'YAML'
 name: dkp-c95b
+
 services:
-  worker:
+  api:
     image: alpine:3.20
-    labels: {dkp.lab: c95b}
-    mem_limit: 64m
-    cpus: 0.5
+    labels: [dkp.lab=c95b]
     command: ["sleep", "1d"]
-    ports: ["127.0.0.1:28504:8080"]
-    environment: {DEBUG: "yes"}
+    environment:
+      LOG_LEVEL: info
+      DEBUG_TOKEN: open-sesame
+    volumes:
+      - scratch:/scratch
+
+volumes:
+  scratch:
+    labels: [dkp.lab=c95b]
+
 networks:
   default:
-    name: dkp-c95b-net
-    labels: {dkp.lab: c95b}
-YAML
-cat > prod.yaml <<'YAML'
-services:
-  worker: {}
+    labels: [dkp.lab=c95b]
 YAML

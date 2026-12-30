@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
 set -eu
-cd "$(dirname "$0")"
-docker exec dkp-c85b-web netstat -lnt | grep ':8080 ' > before.txt
-docker exec dkp-c85b-call getent hosts dkp-c85b-web
-docker exec dkp-c85b-call nc -w 2 dkp-c85b-web 8080 </dev/null || true
-docker rm -f dkp-c85b-web
-docker run --label dkp.lab=c85b --name dkp-c85b-web -d --network dkp-c85b-net alpine:3.20 sh -c 'echo green > index.html; httpd -f -p 0.0.0.0:8080'
-for attempt in 1 2 3 4 5; do
-  if docker exec dkp-c85b-call wget -qO- -T 2 http://dkp-c85b-web:8080/ > page.txt; then break; fi
-  sleep 1
-done
+docker exec dkp-c85b-app curl -sS -m 3 http://dkp-c85b-api:8090 || true
+docker exec dkp-c85b-api curl -sS -m 3 http://127.0.0.1:8090
+docker exec dkp-c85b-api netstat -lnt
+cat > api.conf <<'CONF'
+server {
+  listen 8090;
+  location / {
+    return 200 "ready\n";
+  }
+}
+CONF
+docker restart -t 1 dkp-c85b-api
+sleep 1
+docker exec dkp-c85b-app curl -sS -m 3 http://dkp-c85b-api:8090
+curl -sS -m 3 http://127.0.0.1:28252

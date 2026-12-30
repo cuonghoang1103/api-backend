@@ -22,7 +22,6 @@ _ma=0
 case $DKP_LAB in
   c[789][1-5][ab])
     unset COMPOSE_FILE COMPOSE_PROFILES COMPOSE_PROJECT_NAME COMPOSE_ENV_FILES
-    export COMPOSE_DISABLE_ENV_FILE=1
     for type in network volume; do
       existing=$(docker "$type" ls -q --filter "name=dkp-$DKP_LAB") || exit 1
       if [ -n "$existing" ]; then echo "Đã có $type của $DKP_LAB" >&2; exit 1; fi

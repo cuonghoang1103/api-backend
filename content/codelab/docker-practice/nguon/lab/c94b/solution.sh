@@ -1,10 +1,25 @@
 #!/usr/bin/env bash
 set -eu
-cd "$(dirname "$0")"
-sed '/^  probe:/a\
+cat > compose.yaml <<'YAML'
+name: dkp-c94b
+
+services:
+  app:
+    image: alpine:3.20
+    labels: [dkp.lab=c94b]
+    command: ["sleep", "1d"]
+  inspector:
+    image: alpine:3.20
+    labels: [dkp.lab=c94b]
+    command: ["sleep", "1d"]
     profiles: [tools]
-' compose.yaml > next.yaml
-mv next.yaml compose.yaml
-docker compose -p dkp-c94b config --services > base.txt
-docker compose -p dkp-c94b --profile tools up -d --pull never --no-build
-docker compose -p dkp-c94b --profile tools ps
+
+networks:
+  default:
+    labels: [dkp.lab=c94b]
+YAML
+docker compose config --services
+docker compose --profile tools config --services
+docker compose --profile tools down -t 1
+docker compose up -d
+docker compose ps -a --format '{{.Service}}'

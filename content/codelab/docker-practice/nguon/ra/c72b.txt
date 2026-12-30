@@ -1,0 +1,12 @@
+### loi
+$ docker volume rm dkp-c72b-trial
+Error response from daemon: remove dkp-c72b-trial: volume is in use - [cc688da32fc18f46cb18a15b3d134857cc6eee73c584d5f94e0c4107f6bed237]
+$ docker ps --filter volume=dkp-c72b-trial
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker ps -a --filter volume=dkp-c72b-trial --format '{{.Names}} · {{.Status}}'
+dkp-c72b-import · Exited (0) Less than a second ago
+### kiem
+$ bash check.sh
+box1
+box2
+ĐẠT

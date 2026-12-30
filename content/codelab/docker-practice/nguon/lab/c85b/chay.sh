@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-set -eu
 source "$(dirname "$0")/../_chay.sh"
-docker network create --label dkp.lab=c85b dkp-c85b-left
-docker network create --label dkp.lab=c85b dkp-c85b-right
-docker run --label dkp.lab=c85b --name dkp-c85b-job -d --network dkp-c85b-left alpine:3.20 sleep 1d
-docker run --label dkp.lab=c85b --name dkp-c85b-queue -d --network dkp-c85b-right alpine:3.20 sleep 1d
+{
+docker network create --label dkp.lab=c85b dkp-c85b-lab
+docker run -d --name dkp-c85b-db --network dkp-c85b-lab alpine:3.20 sh -c 'echo "no space left for data"; exit 1'
+docker run -d --name dkp-c85b-till --network dkp-c85b-lab nginx:1.27-alpine sleep 1d
+sleep 1
+} >&2
 khoi loi
-chay 'docker exec dkp-c85b-job sh -c '\''getent hosts dkp-c85b-queue >/dev/null'\'''
-chay 'echo "status=$?"'
-chay 'docker inspect dkp-c85b-job dkp-c85b-queue -f '\''{{.Name}} {{.HostConfig.NetworkMode}}'\'''
-im 'docker rm -f dkp-c85b-job dkp-c85b-queue'
-im 'docker network rm dkp-c85b-left dkp-c85b-right'
+chay 'docker exec dkp-c85b-till curl -sS http://dkp-c85b-db:5432'
+chay "docker ps -a --filter name=dkp-c85b --format '{{.Names}} · {{.Networks}} · {{.Status}}'"
+chay 'docker logs dkp-c85b-db'
+im 'docker rm -f dkp-c85b-db dkp-c85b-till'
+im 'docker network rm dkp-c85b-lab'
 hoc

@@ -19,6 +19,19 @@ cp "$nguon"/* "$work/bai/"
 cd "$work/bai"
 [ -f setup.sh ] || rm -f cleanup.sh   # lab chỉ để thu output thì dọn bằng DON, DON_ANH
 _ma=0
+case $DKP_LAB in
+  c[789][1-5][ab])
+    unset COMPOSE_FILE COMPOSE_PROFILES COMPOSE_PROJECT_NAME COMPOSE_ENV_FILES
+    export COMPOSE_DISABLE_ENV_FILE=1
+    for type in network volume; do
+      existing=$(docker "$type" ls -q --filter "name=dkp-$DKP_LAB") || exit 1
+      if [ -n "$existing" ]; then echo "Đã có $type của $DKP_LAB" >&2; exit 1; fi
+    done
+    if [ -n "$(docker ps -aq --filter "name=dkp-$DKP_LAB")" ]; then
+      echo "Đã có container của $DKP_LAB" >&2
+      exit 1
+    fi ;;
+esac
 don() {
   _loi=$?
   trap - EXIT
@@ -31,6 +44,15 @@ don() {
   for anh in ${DON_ANH:-}; do
     if docker image inspect "$anh" >/dev/null 2>&1; then docker image rm "$anh" >&2 || _loi=1; fi
   done
+  case $DKP_LAB in
+    c[789][1-5][ab])
+      for type in network volume; do
+        if [ -n "$(docker "$type" ls -q --filter "label=dkp.lab=$DKP_LAB")" ]; then
+          echo "CÒN SÓT $type của $DKP_LAB" >&2
+          _loi=1
+        fi
+      done ;;
+  esac
   if [ -n "$(docker ps -aq --filter "label=dkp.lab=$DKP_LAB")$(docker images -q --filter "reference=dkp-$DKP_LAB*:*")" ]; then
     echo "CÒN SÓT container hoặc ảnh của $DKP_LAB" >&2; _loi=1
   fi

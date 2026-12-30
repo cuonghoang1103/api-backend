@@ -33,5 +33,17 @@ export const terms = {
   amd64: ['the name Docker uses for the common Intel and AMD processors. The other family is arm64, found in Macs with an M chip.', 'tên Docker gọi loại CPU Intel và AMD thông dụng. Họ còn lại là arm64, có trong máy Mac chip M.', 'processor', 'CPU', 'platform'],
   manifest: ['the document in a registry that lists the parts or variants of an image.', 'tài liệu trên kho ảnh, liệt kê các phần hoặc các bản của một ảnh.', 'list', 'danh sách'],
   shebang: ['the first line of a script, #! and the program that should read it.', 'dòng đầu của script, gồm #! và chương trình dùng để đọc nó.', 'script'],
+  'bind mount': ['a host file or folder attached to a path in a container.', 'tệp hoặc thư mục trên máy chủ được gắn vào một đường dẫn trong container.', 'folder','thư mục','file','tệp'],
+  tmpfs: ['a temporary file system in memory, cleared when the container stops.', 'hệ thống tệp tạm trong bộ nhớ, bị xoá khi container dừng.', 'RAM','memory','bộ nhớ'],
+  inode: ['the identity of a file on a Linux file system, separate from its name.', 'mã nhận diện tệp trên hệ thống tệp Linux, độc lập với tên tệp.'],
+  SELinux: ['a Linux security system that can restrict access by file labels.', 'cơ chế bảo vệ trên Linux có thể giới hạn truy cập theo nhãn tệp.'],
+  TTY: ['a terminal that can change output bytes when processing line breaks.', 'terminal có thể thay đổi byte đầu ra lúc xử lý xuống dòng.', 'terminal'],
+  bridge: ['a virtual switch that connects containers on one host.', 'cầu mạng ảo nối các container trên cùng máy chủ.', 'network','mạng'],
+  DNS: ['the system that looks up addresses by name.', 'hệ thống tra địa chỉ theo tên.', 'name','tên','resolver','phân giải'],
+  alias: ['an additional name used on a specific network.', 'tên gọi thêm trên một mạng cụ thể.'],
+  'host-gateway': ['a special value Docker replaces with an address for reaching the host.', 'giá trị đặc biệt mà Docker thay bằng địa chỉ để gọi tới máy chủ.'],
+  TCP: ['a transport protocol that sets up a connection before sending data.', 'giao thức thiết lập kết nối trước khi truyền dữ liệu.', 'port','cổng','listener','nghe'],
+  Compose: ['a tool that reads a YAML file to manage a group of services.', 'công cụ đọc tệp YAML để quản lý nhóm dịch vụ.'],
+  profile: ['a group of optional Compose services you can enable on request.', 'nhóm dịch vụ tuỳ chọn trong Compose, có thể bật khi cần.'],
 }
 export const definitions = (d, i) => d.terms.map(key => [key, terms[key][i]])

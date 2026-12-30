@@ -44,7 +44,7 @@ export default [
 { kind:'order', title:['Save the last words','Giữ lại những lời cuối'], terms:[],
   story:['The service `sync` prints far too much, and new limits for its log are already in the compose file. They only take effect in a new container, and its old log disappears together with the old one. Support still needs the last 50 lines for a customer.',
     'Dịch vụ `sync` in quá nhiều, và giới hạn log mới đã được ghi sẵn trong tệp compose. Giới hạn này chỉ có tác dụng ở container mới, còn log cũ thì mất theo container cũ. Bộ phận hỗ trợ vẫn cần 50 dòng cuối cho một khách hàng.'],
-  ask:['Put the commands in order. Secure the evidence first, then touch the service.','Xếp các lệnh. Giữ bằng chứng trước, rồi mới đụng tới dịch vụ.'],
+  ask:['Put the commands in order. Secure the evidence before you do anything else, then check the file, then touch the service.','Xếp các lệnh. Giữ bằng chứng trước mọi việc khác, rồi soát tệp, rồi mới đụng tới dịch vụ.'],
   steps:['docker logs --tail 50 desk-sync-1 > case-31.txt 2>&1','docker compose config -q','docker compose up -d sync',"docker inspect desk-sync-1 -f '{{json .HostConfig.LogConfig}}'"],
   answer:[['The log belongs to the container: when `up` replaces it, the old text is gone for good. So save first. `2>&1` matters, because many programs write their errors to the second output, and without it exactly these lines would be missing in the file.',
       'Log thuộc về container: `up` thay container thì chữ cũ mất hẳn. Vì vậy phải lưu trước. `2>&1` rất cần, vì nhiều chương trình ghi lỗi ra luồng thứ hai, thiếu nó thì trong tệp mất đúng những dòng đó.'],

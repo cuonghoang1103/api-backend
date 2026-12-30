@@ -1,8 +1,8 @@
 // 11.1 Chính sách restart
 export default [
 { kind:'read', title:['How often did it try','Nó đã thử mấy lần'], terms:['exit code'],
-  story:['A nightly job sends invoices and was started with `--restart on-failure:3`. In the morning it has stopped. Uyên writes to the customer how many times the job ran, so she needs the exact number.',
-    'Một việc chạy đêm lo gửi hoá đơn, được bật với `--restart on-failure:3`. Sáng ra thì nó đã dừng. Uyên phải viết cho khách biết việc này đã chạy mấy lần, nên cần con số chính xác.'],
+  story:['A nightly job sends invoices and was started with `--restart on-failure:3`. In the morning it has stopped, and nobody has touched it since. Uyên writes to the customer how many times the job ran, so she needs the exact number.',
+    'Một việc chạy đêm lo gửi hoá đơn, được bật với `--restart on-failure:3`. Sáng ra thì nó đã dừng, và từ đó chưa ai đụng vào. Uyên phải viết cho khách biết việc này đã chạy mấy lần, nên cần con số chính xác.'],
   show:'c111a#cap',
   ask:['How many times did the program run?','Chương trình đã chạy mấy lần?'],
   options:['4','3','7','1'],

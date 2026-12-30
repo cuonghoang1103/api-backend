@@ -42,7 +42,7 @@ export default [
 { kind:'order', title:['Change the table, then the api','Sửa bảng trước, thay api sau'], terms:[],
   story:['The library adds a column to its loans. The new image is on the server, the database is running, and the old api does not mind the extra column. The script stops at the first command that fails.',
     'Thư viện thêm một cột vào bảng mượn sách. Ảnh mới đã có trên máy chủ, cơ sở dữ liệu đang chạy, và api cũ không bị vướng gì bởi cột mới. Script dừng ngay ở lệnh đầu tiên bị hỏng.'],
-  ask:['Which order keeps the old api running until the new table is ready?','Xếp theo thứ tự nào để api cũ còn chạy tới khi bảng mới xong?'],
+  ask:['Check the file for typing errors before anything else. Which order then keeps the old api running until the new table is ready?','Việc đầu tiên là soát lỗi gõ trong tệp. Sau đó xếp thế nào để api cũ còn chạy tới khi bảng mới xong?'],
   steps:['docker compose config -q','docker compose run --rm --no-deps migrate','docker compose up -d --no-deps --wait api','curl -fsS http://127.0.0.1:28103/health'],
   answer:[['`config -q` costs nothing and finds a typing error before anything is touched. Then the migration runs alone. Only when it has returned 0 is the api replaced, and `--wait` holds the script until the healthcheck passes. The last line asks from outside, the way a visitor does.',
       '`config -q` chẳng tốn gì mà bắt được lỗi gõ trước khi đụng tới thứ gì. Sau đó migration chạy một mình. Nó trả về 0 thì api mới bị thay, và `--wait` giữ script lại tới khi healthcheck đạt. Dòng cuối hỏi từ bên ngoài, y như một người khách.'],

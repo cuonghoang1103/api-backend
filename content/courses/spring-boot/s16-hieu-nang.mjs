@@ -50,13 +50,13 @@ ${OUT161A}
 <ul>
   <li><strong>Throughput never moves</strong>: ~47–49 requests/second whether there are 10 or 100 users. That is simply 10 connections ÷ 0.2 s = 50 per second — the pool is the ceiling.</li>
   <li><strong>Only latency grows</strong>: p50 goes 207 → 405 → ~1,000 → ~2,000 ms. With 100 users and 50 served per second, each user waits about 100 ÷ 50 = 2 seconds. This is <strong>Little's law</strong> (users in the system = throughput × time in the system), and it lets you predict latency on paper before you run anything.</li>
-  <li>Hikari's own numbers during the 100-user run: <code>active 9–10, idle 0–1, pending 90</code> — 90 requests are standing in Hikari's queue. <code>hikaricp_connections_acquire_seconds</code> says the average wait for a connection was ~0.9 s and the worst over 5 s.</li>
+  <li>With 100 users and a pool of 10, about <strong>90 requests must be standing in Hikari's queue</strong> (100 − 10). The snapshot above missed it: it was taken before the load arrived, so it shows <code>active 0, pending 0</code>. One sample proves little; watch the numbers over time. <code>hikaricp_connections_acquire_seconds</code> says the average wait for a connection was ~0.9 s and the worst over 5 s.</li>
 </ul>
 
 <h3>3. How long should a request wait? 30 seconds is too long</h3>
 <p>With the default 30-second timeout no request fails — they just hang. A user staring at a spinner for 30 seconds presses F5, which creates a <em>new</em> request at the back of the same queue. Lesson 15.1 already set <code>connection-timeout=2000</code>; here is what that does under 100 users — and how badly LabFlow handled it at first:</p>
 <ul>
-  <li>About 10 % of requests fail after exactly 2 s with Hikari's message <code>Connection is not available, request timed out after 2000ms (total=10, active=10, idle=0, waiting=88)</code>. That one line tells you the pool size, how many are in use, and how many are waiting.</li>
+  <li>About 10 % of requests fail after exactly 2 s with Hikari's message <code>Connection is not available, request timed out after 2001ms (total=10, active=10, idle=0, waiting=87)</code>. That one line tells you the pool size, how many are in use, and how many are waiting.</li>
   <li>LabFlow's catch-all handler (Chapter 5) answered those with <strong>500 INTERNAL</strong> and logged a full stack trace each time: <strong>15,303 log lines</strong> in 15 seconds — the log disk fills up at the exact moment the server is busiest, and the alert says "bug" when the truth is "overloaded".</li>
 </ul>
 <p>A full pool is not a programming error. It is "come back in a second". So LabFlow gets one more handler:</p>
@@ -197,13 +197,13 @@ ${OUT161A}
 <ul>
   <li><strong>Thông lượng không nhúc nhích</strong>: khoảng 47–49 request/giây dù 10 hay 100 người. Đơn giản là 10 kết nối ÷ 0,2 giây = 50 mỗi giây — pool là cái trần.</li>
   <li><strong>Chỉ độ trễ tăng</strong>: p50 đi 207 → 405 → khoảng 1.000 → khoảng 2.000 ms. 100 người mà mỗi giây phục vụ 50, thì mỗi người chờ chừng 100 ÷ 50 = 2 giây. Đó là <strong>định luật Little</strong> (số người trong hệ thống = thông lượng × thời gian ở trong hệ thống), và nó cho bạn đoán độ trễ trên giấy trước khi chạy gì cả.</li>
-  <li>Số đo của chính Hikari trong lượt 100 người: <code>active 9–10, idle 0–1, pending 90</code> — 90 request đang đứng trong hàng đợi của Hikari. <code>hikaricp_connections_acquire_seconds</code> cho biết trung bình chờ khoảng 0,9 giây mới có kết nối, lâu nhất hơn 5 giây.</li>
+  <li>Với 100 người và pool 10, khoảng <strong>90 request phải đứng trong hàng đợi của Hikari</strong> (100 − 10). Lần chụp ở trên bị hụt: chụp trước khi tải kịp tới nên chỉ thấy <code>active 0, pending 0</code>. Một lần chụp không nói lên nhiều, hãy xem số đo theo thời gian. <code>hikaricp_connections_acquire_seconds</code> cho biết trung bình chờ khoảng 0,9 giây mới có kết nối, lâu nhất hơn 5 giây.</li>
 </ul>
 
 <h3>3. Request nên chờ bao lâu? 30 giây là quá lâu</h3>
 <p>Với timeout mặc định 30 giây, không request nào lỗi — chúng chỉ treo. Người dùng nhìn vòng xoay 30 giây sẽ bấm F5, tức là thêm một request <em>mới</em> vào cuối chính hàng đó. Bài 15.1 đã đặt <code>connection-timeout=2000</code>; đây là điều nó làm dưới 100 người dùng — và ban đầu LabFlow xử lý tệ thế nào:</p>
 <ul>
-  <li>Khoảng 10 % request hỏng sau đúng 2 giây với thông báo của Hikari <code>Connection is not available, request timed out after 2000ms (total=10, active=10, idle=0, waiting=88)</code>. Một dòng đó cho biết kích thước pool, số đang dùng, số đang chờ.</li>
+  <li>Khoảng 10 % request hỏng sau đúng 2 giây với thông báo của Hikari <code>Connection is not available, request timed out after 2001ms (total=10, active=10, idle=0, waiting=87)</code>. Một dòng đó cho biết kích thước pool, số đang dùng, số đang chờ.</li>
   <li>Handler bắt-tất-cả của LabFlow (Chương 5) trả các lỗi đó là <strong>500 INTERNAL</strong> và ghi cả stack trace mỗi lần: <strong>15.303 dòng log</strong> trong 15 giây — ổ log đầy đúng lúc server bận nhất, còn cảnh báo thì nói "có bug" trong khi sự thật là "quá tải".</li>
 </ul>
 <p>Pool đầy không phải lỗi lập trình. Nó là "một giây nữa quay lại nhé". Nên LabFlow có thêm một handler:</p>

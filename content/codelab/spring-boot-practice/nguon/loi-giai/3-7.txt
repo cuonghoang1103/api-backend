@@ -1,0 +1,118 @@
+=== 37-1
+[vi]
+Quầy giới hạn 14 ngày, ai đó ghi `counter.days=15`. Ứng dụng có chịu khởi động không? Đừng trả lời theo quy định, hãy đọc record: `@Min(1) int days`. Chỉ có cận dưới. 15 lớn hơn 1 nên qua, context lên bình thường.
+
+- **Có, lỗi bind**: đúng nếu có `@Max(14)`. Đây là đáp án theo ý định chứ không theo mã.
+- **Có, thiếu profile**: `Rules` không gắn điều kiện profile nào.
+- **Không, tự ép về 14**: Spring không bao giờ tự sửa giá trị; nó nhận đúng 15 hoặc báo lỗi.
+
+`@Validated` chỉ là công tắc: "hãy kiểm những ràng buộc đã khai". Nó không biết con số 14 nếu không ai viết ra. Muốn chặn từ lúc mở quầy, thêm `@Max(14)`.
+
+Câu hỏi hay cho mọi cấu hình: giá trị sai thì hỏng **lúc nào**? Hỏng lúc khởi động rẻ hơn nhiều so với hỏng khi khách đã mượn quá hạn.
+
+[en]
+The desk caps loans at 14 days and someone writes `counter.days=15`. Will the application start? Do not answer from the policy; read the record: `@Min(1) int days`. There is only a lower bound. 15 is above 1, so it passes and the context starts.
+
+- **Yes, binding fails** would be right with `@Max(14)`. It answers the intention, not the code.
+- **Yes, missing profile**: `Rules` has no profile condition.
+- **No, clamped to 14**: Spring never adjusts a value; it accepts 15 or reports an error.
+
+`@Validated` is only a switch meaning "check the declared constraints". It cannot know the number 14 unless someone writes it. To reject it at startup, add `@Max(14)`.
+
+A good question for any setting: **when** does a bad value fail? Failing at startup is far cheaper than failing after a customer has borrowed for too long.
+
+=== 37-2
+[vi]
+Hai việc dễ bị trộn vào nhau: **chọn** giá trị nào, rồi **kiểm** giá trị đã chọn. Nguồn sau đè nguồn trước (gốc, profile, dòng lệnh), nên duyệt ngược từ chỉ số 2, bỏ qua `-`, và dừng ở giá trị đầu tiên gặp được, dù nó đúng hay sai.
+[code]
+**Chạy tay** `7 3 15`: chỉ số 2 là `15`, không phải `-`; đọc được nhưng quá 14, tới `break`, trả `INVALID`. Với `7 - -`: bỏ hai dấu `-`, lấy `7`.
+
+`break` là chi tiết quan trọng. Nếu cứ duyệt tiếp tới khi gặp số hợp lệ, `7 3 15` cho `3`: người gõ nhầm trên dòng lệnh không hay biết, quầy chạy bằng một cấu hình khác với thứ họ tưởng.
+
+Một lỗi khác là viết `i >= 1`, bỏ quên giá trị gốc: `7 - -` thành `INVALID`. Chỉ đầu vào mà hai nguồn sau đều vắng mới lộ ra.
+
+Chuỗi không phải số, như `x`, vào `catch` và trả `INVALID` ngay.
+
+Spring Boot cũng theo nguyên tắc này: tham số dòng lệnh thắng tệp, và giá trị thắng mà sai thì lỗi bind, không âm thầm lấy giá trị cũ.
+
+[en]
+Two jobs that are easy to mix up: **choosing** a value, then **validating** the chosen one. Later sources override earlier ones (base, profile, command line), so walk backwards from index 2, skip `-`, and stop at the first value you meet, valid or not.
+[code]
+**Trace** `7 3 15`: index 2 is `15`, not `-`; it parses but exceeds 14, reaches `break` and returns `INVALID`. For `7 - -`: skip two dashes and take `7`.
+
+The `break` matters. If you keep searching until something is valid, `7 3 15` gives `3`: whoever mistyped the command line never finds out, and the desk runs with a setting different from what they think.
+
+Another slip is `i >= 1`, which forgets the base value: `7 - -` becomes `INVALID`. Only input where both later sources are missing exposes it.
+
+Text such as `x` lands in the `catch` and returns `INVALID` at once.
+
+Spring Boot follows the same principle: command line arguments beat files, and if the winning value is wrong, binding fails instead of quietly using an older one.
+
+=== 37-3
+[vi]
+Có hai phương thức, mỗi cái một điều kiện. Cách chắc nhất là thay `test` bằng đúng/sai rồi xét từng cái. Profile `test` đang bật: `@Profile("test")` đúng nên `local` được đăng ký; `@Profile("!test")` là phủ định, sai nên `remote` bị bỏ qua. Đáp án: chỉ `local`.
+
+- `remote`: đọc sót dấu `!`, hoặc nghĩ phương thức khai sau đè phương thức trước.
+- `local, remote`: tưởng profile chỉ *thêm* bean. Nó là điều kiện, có thể loại bean đi.
+- **Không có**: tưởng `!test` tắt luôn cả nhóm; mỗi `@Bean` được xét riêng.
+
+Cặp `test` / `!test` bảo đảm luôn có đúng một bộ gửi, dù bật profile nào hay không bật gì. Nếu viết `test` và `prod`, lúc không bật profile nào sẽ không có bộ gửi và ứng dụng lỗi khi tiêm. Đó là điều đáng kiểm khi đi làm: quên đặt `SPRING_PROFILES_ACTIVE` trên máy chủ thì chuyện gì xảy ra?
+
+[en]
+Two methods, each with its own condition. The safest way is to substitute true or false for `test` and evaluate each. Profile `test` is active: `@Profile("test")` holds, so `local` is registered; `@Profile("!test")` is its negation and fails, so `remote` is skipped. Answer: `local` only.
+
+- `remote` misses the `!`, or assumes the later method overrides the earlier one.
+- `local, remote` assumes profiles only *add* beans. A profile is a condition and can remove one.
+- **Neither** assumes `!test` switches off the whole group; each `@Bean` is judged separately.
+
+The pair `test` / `!test` guarantees exactly one sender whether or not any profile is set. With `test` and `prod` instead, running without a profile leaves no sender and injection fails. Worth checking at work: what happens if `SPRING_PROFILES_ACTIVE` is forgotten on the server?
+
+=== 37-4
+[vi]
+`upperBound` đặt `counter.days=15` và đòi context **phải lỗi lúc khởi động**. Bản đầu lại lên bình thường. `@Validated` đã có, `@Min(1)` đã có, thiếu đúng cận trên.
+
+Thêm `@Max(14)` cạnh `@Min(1)` trên `days`. Khi Spring gắn thuộc tính vào `Rules`, nó kiểm cả hai cận; vi phạm thì dừng khởi động với thông báo trỏ vào đúng thuộc tính.
+[code]
+**Chạy tay:** với `15`, bind `Rules` thất bại, `getStartupFailure()` khác `null`, test in nguyên nhân gốc. Với `14`, qua cả hai ràng buộc, `days()` trả 14.
+
+**Lỗi hay mắc:**
+- `@Max(13)`: vẫn chặn 15 nên trông đúng, nhưng 14 cũng bị chặn. Với bài toán có khoảng, luôn thử **đúng biên** (14) và **ngay ngoài biên** (15).
+- Ép giá trị về 14 trong code: không có lỗi khởi động, người gõ nhầm không biết.
+
+**Cách khác:** kiểm trong constructor của record cũng làm context lỗi, và cho bạn tự viết thông báo. Đổi lại, ràng buộc khai bằng annotation báo rõ tên thuộc tính, gom được nhiều lỗi một lần và người đọc nhìn record là thấy luật.
+
+[en]
+`upperBound` sets `counter.days=15` and demands that the context **fail at startup**. The starter comes up happily. `@Validated` is there, `@Min(1)` is there; only the upper bound is missing.
+
+Add `@Max(14)` next to `@Min(1)` on `days`. When Spring binds the property into `Rules` it checks both bounds, and a violation stops startup with a message pointing at that property.
+[code]
+**Trace:** with `15`, binding `Rules` fails, `getStartupFailure()` is not `null`, and the test prints the root cause. With `14`, both constraints pass and `days()` returns 14.
+
+**Common mistakes:**
+- `@Max(13)` still blocks 15, so it looks right, but it blocks 14 too. For a range, always try the **boundary** (14) and **just outside** it (15).
+- Clamping to 14 in code: no startup error, so the typo goes unnoticed.
+
+**Alternative:** a check in the record constructor also fails the context and lets you write your own message. Annotations, however, name the property, report several violations at once, and show the rule to anyone reading the record.
+
+=== 37-5
+[vi]
+Phiếu ghi "lấy cấu hình cuối". Cuối theo gì? Sau khi hỏi lại: theo **thứ tự kích hoạt profile**, và chỉ tính tệp thật sự khai giá trị. Kết quả cần là **tên nguồn**, để người trực biết mở tệp nào.
+
+Bắt đầu với `source = "base"`. Đọc từng `profile=giá trị`; giá trị khác `-` thì ghi đè tên nguồn.
+[code]
+**Chạy tay** `7 test=3 labs=-`: nguồn ban đầu `base`; `test=3` có giá trị, nguồn thành `test`; `labs=-` không khai, giữ nguyên. Ra `test`. Dòng `7` không có token nào, ra `base`.
+
+Lỗi hay gặp là lấy tên cuối cùng vô điều kiện, ra `labs`. Người trực mở tệp `labs`, không thấy gì để sửa. Dòng `7 test=3 labs=9` không lộ lỗi này vì tên cuối cũng đúng; cần một dấu `-` ở cuối. Bản đầu trả cứng `base`.
+
+Đi làm, đây là hành vi của profile trong Spring Boot: tệp của profile sau đè **từng khoá** tệp trước, khoá nào không khai thì giữ. Khi một giá trị "không chịu đổi", hỏi nó đến từ nguồn nào trước khi sửa.
+
+[en]
+The ticket says "take the last setting". Last by what? After asking: by **profile activation order**, counting only files that actually declare a value. The result must be the **source name**, so support knows which file to open.
+
+Start with `source = "base"`. Read each `profile=value`; a value other than `-` replaces the source name.
+[code]
+**Trace** `7 test=3 labs=-`: start at `base`; `test=3` has a value, so the source becomes `test`; `labs=-` declares nothing. Output `test`. The line `7` has no tokens, giving `base`.
+
+The usual mistake is taking the last name unconditionally, which yields `labs`. Support opens the `labs` file and finds nothing to change. `7 test=3 labs=9` does not expose it because the last name happens to be right; you need a trailing `-`. The starter always returns `base`.
+
+This mirrors Spring Boot profiles: a later profile file overrides earlier ones **key by key**, and undeclared keys stay. When a value refuses to change, ask which source it comes from before editing.

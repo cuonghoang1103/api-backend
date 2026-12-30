@@ -3,6 +3,27 @@ import { strict as assert } from 'node:assert';
 import { esc, pre } from '../../pro192-practice/nguon/_chung.mjs';
 import { hai, lap } from '../../java-core-practice/nguon/_chung.mjs';
 
+// Lời giải viết tay: loi-giai/*.txt, mỗi đề một khối "=== tag" gồm [vi] và [en].
+const giaiTay = new Map();
+const thuMuc = new URL('loi-giai/',import.meta.url);
+for (const file of fs.readdirSync(thuMuc).filter(f=>f.endsWith('.txt')).sort()) {
+  for (const block of fs.readFileSync(new URL(file,thuMuc),'utf8').split(/^=== /m).slice(1)) {
+    const match=block.match(/^(\S+)\n\[vi\]\n([\s\S]*?)\n\[en\]\n([\s\S]*)$/);
+    assert.ok(match,file+' '+block.slice(0,20));
+    const [,tag,vi,en]=match;
+    assert.ok(!giaiTay.has(tag),tag);
+    giaiTay.set(tag,{vi:vi.trim(),en:en.trim()});
+  }
+}
+const dam = s => esc(s).split(/(`[^`]+`)/).map((x,n)=>n%2 ? '<code>'+x.slice(1,-1)+'</code>' : x.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(\S[^*]*?)\*/g,'<em>$1</em>')).join('');
+// Đoạn cách nhau bằng dòng trống; dòng "- " là gạch đầu dòng; "[code]" là chỗ chèn mã đáp án.
+const dung = (text,code) => text.split(/^\[code\]$/m).map(part=>part.trim().split(/\n{2,}/).filter(Boolean).map(block=>{
+  const lines=block.split('\n');
+  const first=lines.findIndex(l=>l.startsWith('- '));
+  if(first<0) return '<p>'+dam(lines.join(' '))+'</p>';
+  return (first?'<p>'+dam(lines.slice(0,first).join(' '))+'</p>':'')+'<ul>'+lines.slice(first).map(l=>'<li>'+dam(l.slice(2))+'</li>').join('')+'</ul>';
+}).join('')).join(code);
+
 const samples=JSON.parse(fs.readFileSync(new URL('_mau-sql.json',import.meta.url)));
 const concepts=new Map(fs.readFileSync(new URL('_khai-niem.txt',import.meta.url),'utf8').trim().split('\n').map(line=>{
   const [key,text]=line.split('|');
@@ -102,6 +123,12 @@ export function teach(ex,s,key,i,slug,proof) {
   });
   const explanation=lap(l=>{
     const vi=l==='vi';
+    const tay=giaiTay.get(tag);
+    if(tay){
+      const ma=java?pre(s.body):sql?pre(s.query):manual?pre(sample):'';
+      assert.ok(!ma||/^\[code\]$/m.test(tay[l]),tag+' thiếu [code] '+l);
+      return dung(tay[l],ma);
+    }
     const work=vi?'Đi làm gặp ở đâu':'On the job';
     const evidence=java && proof?.wrongInput ? pre(s.wrong[0]+' → '+s.wrong[1])+pre(proof.wrongInput+'\n'+proof.wrongOutput.trimEnd()+' → '+proof.expected.trimEnd()):'';
     const program=java?pre(s.body):sql?pre(s.query):manual?pre(sample):'';

@@ -1,0 +1,30 @@
+=== m4-1
+[vi]
+Tệp cấu hình ghi `desk.days=2` mà test `policy` in `limit=7`. Con số 7 không nằm trong cấu hình, vậy nó ở trong mã: `return new Counter(clock, new Limits(7));`. Spring đã bind `limits` đúng, factory nhận vào rồi **bỏ đó** và tự tạo cái khác.
+
+Đó cũng là lý do `configured` đỏ: cơ sở đặt 9 ngày mà xin 8 vẫn bị ném `IllegalArgumentException`. Sửa factory thành `new Counter(clock, limits)` giải quyết cả hai.
+
+Test `invalid` là chuyện khác: `desk.days=0` vẫn khởi động được. Record có `@Validated` nhưng không có ràng buộc nào để kiểm. Thêm `@Min(1)` lên `days`.
+
+Sau hai sửa đổi:
+[code]
+**Chạy tay:** `days=2`, counter từ chối 3 ngày. `days=0`, bind thất bại, context không lên. `days=9`, xin 8 ngày hợp lệ.
+
+**Bẫy:** chỉ sửa factory thì hai test xanh và bạn dễ tưởng đã xong, nhưng cấu hình 0 vẫn lọt: quầy mở cửa và từ chối mọi người mượn.
+
+**Cách khác:** `@Value("${desk.days}")` gọn cho một giá trị, nhưng khi quy định có thêm vài trường thì một record `@ConfigurationProperties` gom luật và ràng buộc vào một chỗ. **Đi làm:** thấy cấu hình "không ăn", hãy lần theo đối tượng cấu hình xem nó có thật sự được truyền tới nơi dùng.
+
+[en]
+The setting says `desk.days=2`, yet `policy` prints `limit=7`. That 7 is not in the configuration, so it is in the code: `return new Counter(clock, new Limits(7));`. Spring bound `limits` correctly; the factory received it, **ignored it** and built its own.
+
+That is also why `configured` fails: a branch with 9 days asking for 8 still gets `IllegalArgumentException`. Passing `new Counter(clock, limits)` fixes both.
+
+`invalid` is a different matter: `desk.days=0` still starts. The record has `@Validated` but no constraint to check. Add `@Min(1)` to `days`.
+
+After both changes:
+[code]
+**Trace:** with `days=2` the counter rejects 3 days. With `days=0` binding fails and the context does not start. With `days=9`, asking for 8 is fine.
+
+**Trap:** fixing only the factory turns two tests green and feels finished, but zero still gets through: the desk opens and refuses every borrower.
+
+**Alternative:** `@Value("${desk.days}")` is compact for one value, but once the policy has several fields, a `@ConfigurationProperties` record keeps the rules and constraints together. **At work,** when a setting seems ignored, follow the configuration object and check that it actually reaches the place that uses it.

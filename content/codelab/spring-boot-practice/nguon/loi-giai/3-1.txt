@@ -1,0 +1,186 @@
+=== 31-4
+[vi]
+Quầy phụ chỉ in lúc cuối ca mà máy đã dựng từ lúc mở cửa. Nhìn log bản đầu: `printer created` rồi `ready=true`. Test `coldStart` hỏi `containsSingleton("printer")` **trước khi** ai gọi `getBean`, nên `true` nghĩa là Spring đã tự tạo máy trong lúc khởi động. Đó là mặc định của singleton.
+
+Đề yêu cầu hoãn việc tạo nhưng giữ scope. Thêm `@Lazy` cạnh `@Bean` làm đúng hai điều: chưa ai cần thì chưa tạo; tạo rồi thì cất lại dùng chung.
+[code]
+**Chạy tay:** mở context, không có dòng nào in ra, `ready=false`. Ở `samePrinter`, lần `getBean` đầu mới chạy constructor (in `printer created`), lần sau nhận lại đúng máy đó, `same=true`.
+
+**Sửa nhầm dễ gặp:** đổi sang `@Scope("prototype")`. `coldStart` xanh, vì prototype không nằm trong kho singleton. Nhưng `samePrinter` đỏ: mỗi lần hỏi là một máy mới. Bạn đã đổi *số lượng* trong khi chỉ cần đổi *thời điểm*.
+
+**Cái giá:** máy hỏng cấu hình giờ chỉ báo lỗi ở lần dùng đầu, tức cuối ca. Và nếu một singleton thường tiêm thẳng `Printer`, máy vẫn bị tạo lúc khởi động dù có `@Lazy` ở đây. Vì thế đừng bật lazy cho cả ứng dụng chỉ để khởi động nhanh hơn.
+
+[en]
+The side desk only prints at closing time, yet the printer is built when the doors open. The starter log shows `printer created` and then `ready=true`. `coldStart` asks `containsSingleton("printer")` **before** anyone calls `getBean`, so `true` means Spring created it on its own during startup. That is the default for singletons.
+
+You must delay creation and keep the scope. Adding `@Lazy` next to `@Bean` does exactly that: nothing is built until needed, and once built it is stored and shared.
+[code]
+**Trace:** the context starts, nothing is printed, `ready=false`. In `samePrinter`, the first `getBean` runs the constructor (printing `printer created`) and the second receives that same printer, so `same=true`.
+
+**A tempting wrong fix** is `@Scope("prototype")`. `coldStart` turns green, because prototypes are never in the singleton store. `samePrinter` turns red: every request builds a new printer. You changed *how many* when you only needed to change *when*.
+
+**The price:** a badly configured printer now fails on first use, at closing time. And if an ordinary singleton injects `Printer` directly, it is still created at startup despite `@Lazy` here. So do not switch the whole application to lazy just to start faster.
+
+=== 31-5
+[vi]
+Hình thoi `A:B A:C C:B` gặp B hai lần mà vẫn hợp lệ. `A:B B:A` cũng "gặp lại" một tên, nhưng thì hỏng. Khác nhau ở chỗ: lúc gặp lại, tên đó **đã xong** hay **còn đang chờ**?
+
+Vì vậy cần hai tập. `active` là những tên đang dở trên đường đi hiện tại; `done` là những tên đã duyệt trọn. Chạm vào `active` là vòng. Chạm vào `done` thì bỏ qua. Xong một tên, chuyển nó từ `active` sang `done`.
+[code]
+**Chạy tay** `A A:B B:A`: thêm A vào `active`, xuống B, thêm B. B cần A, mà A đang trong `active`, trả `CYCLE`. Với hình thoi: B duyệt xong từ nhánh A, nằm trong `done`; khi C hỏi B thì trả `false`, kết quả `OK`.
+
+Hai lỗi đáng nhớ:
+- Chỉ dùng một tập "đã gặp": hình thoi bị báo `CYCLE` oan. Viết `done` trả `true` cũng ra đúng lỗi đó.
+- Duyệt mọi cạnh của cả dòng thay vì đi từ gốc: `X A:B B:A` phải là `OK`, vì X không đi tới được vòng kia.
+
+Vòng tự trỏ `A A:A` cũng là `CYCLE`, không cần viết riêng.
+
+**Phỏng vấn:** "hai service tiêm constructor lẫn nhau thì sao?". Spring không dựng được cái nào trước và báo lỗi lúc khởi động. Cách chữa tốt là tách phần dùng chung ra bean thứ ba, hơn là che bằng `@Lazy`.
+
+[en]
+The diamond `A:B A:C C:B` meets B twice and is perfectly fine. `A:B B:A` also meets a name again, and it is broken. The difference: at that moment, is the name **finished** or **still waiting**?
+
+So you need two sets. `active` holds names in progress on the current path; `done` holds names fully explored. Hitting `active` is a cycle. Hitting `done` is skipped. When a name finishes, move it from `active` to `done`.
+[code]
+**Trace** `A A:B B:A`: add A to `active`, go to B, add B. B needs A, which is still active, so return `CYCLE`. In the diamond, B finishes under A and sits in `done`; when C asks for B the answer is `false`, giving `OK`.
+
+Two mistakes worth remembering:
+- A single "seen" set reports a false `CYCLE` on the diamond. Returning `true` for `done` does the same.
+- Checking every edge on the line instead of starting at the root: `X A:B B:A` must be `OK`, because X never reaches that loop.
+
+The self-loop `A A:A` is also `CYCLE`, with no special code.
+
+**Interview:** "what if two services inject each other through constructors?" Spring cannot build either first and fails at startup. A good fix moves the shared part into a third bean instead of hiding the loop with `@Lazy`.
+
+=== 32-1
+[vi]
+Lỗi dài, nhưng chỉ cần đọc đoạn cuối: `expected single matching bean but found 2: dry,wet`. Spring cần **một** `Label` cho tham số `source` và có **hai** ứng viên, nên nó dừng thay vì đoán.
+
+Cách đọc stack trace: đi xuống dòng `Caused by` dưới cùng, tìm tên exception (`NoUniqueBeanDefinitionException`) rồi tới danh sách tên bean.
+
+Các đáp án còn lại:
+- **Thiếu Label**: dễ chọn vì câu "No qualifying bean" đứng đầu. Đọc tiếp sẽ thấy `found 2`, không phải 0.
+- **Vòng phụ thuộc**: cũng làm context không lên, nhưng lỗi sẽ nói về `circular reference`, còn ở đây `dry` và `wet` không cần ai.
+- **Tên trùng**: hai bean tên `dry` và `wet`, khác nhau. Trùng ở đây là trùng **kiểu**.
+
+Vì sao trước khi thêm bàn khô thì chạy được? Lúc đó chỉ có một `Label`, không có gì phải chọn. Một bean mới có thể làm hỏng chỗ tiêm cũ, đó là tình huống rất thường gặp khi đi làm.
+
+[en]
+The error is long, but the end is enough: `expected single matching bean but found 2: dry,wet`. Spring needs **one** `Label` for the `source` parameter and has **two** candidates, so it stops instead of guessing.
+
+To read a stack trace, go to the lowest `Caused by`, find the exception name (`NoUniqueBeanDefinitionException`), then the list of bean names.
+
+The other options:
+- **Missing Label** is tempting because "No qualifying bean" comes first. Read on: `found 2`, not 0.
+- **Dependency cycle** also stops startup, but the message would mention a circular reference, and `dry` and `wet` need nothing.
+- **Duplicate name**: the beans are called `dry` and `wet`. What they share is the **type**.
+
+Why did it work before the dry desk was added? There was only one `Label`, so there was nothing to choose. A new bean can break an old injection point, which happens often at work.
+
+=== 32-2
+[vi]
+Thử dòng `wet dry* wet`: có người yêu cầu `wet`, còn `dry` mang dấu mặc định. Trả ai? `wet`. Mặc định chỉ để dùng khi **không ai nói rõ**. Spring cũng vậy: `@Qualifier` tại điểm tiêm thu hẹp ứng viên trước, `@Primary` chỉ phân xử khi còn nhiều.
+
+Nên thứ tự xét là:
+- Tên nào khớp yêu cầu thì trả ngay. Nhớ bỏ dấu `*` trước khi so.
+- Đang có yêu cầu mà không khớp, hoặc không có ứng viên: `NONE`.
+- Yêu cầu là `-`: trả mặc định; không có thì một ứng viên trả tên nó, nhiều thì `MANY`.
+[code]
+**Chạy tay** `- dry* wet`: không tên nào là `-`; ghi `preferred = dry`; trả `dry`. Dòng `dry dry*`: tên sau khi bỏ sao là `dry`, khớp, trả `dry`.
+
+Chính dòng thứ hai bắt một lỗi hay gặp: viết điều kiện "khớp tên **và không** có sao" thì máy mặc định không bao giờ được gọi bằng tên, kết quả `NONE`. Bản đầu thì quên trả `preferred`, nên `- dry* wet` ra `NONE`.
+
+Một chi tiết nữa: yêu cầu tên không tồn tại phải ra `NONE`, không được lặng lẽ lấy mặc định. In nhầm máy còn khó phát hiện hơn là báo lỗi.
+
+[en]
+Take `wet dry* wet`: someone asks for `wet`, while `dry` carries the default mark. Who wins? `wet`. A default is only for when **nobody says which one**. Spring works the same way: `@Qualifier` at the injection point narrows the candidates first, and `@Primary` only settles what is still ambiguous.
+
+So the order is:
+- Return a name that matches the request. Strip `*` before comparing.
+- A request that matched nothing, or no candidates at all: `NONE`.
+- A request of `-`: the default; otherwise the only candidate, or `MANY` if there are several.
+[code]
+**Trace** `- dry* wet`: no name equals `-`; remember `preferred = dry`; return `dry`. For `dry dry*`, the name without the star is `dry`, it matches, so return `dry`.
+
+That second line catches a common mistake: matching "same name **and no** star" means the default printer can never be asked for by name, giving `NONE`. The starter forgets to return `preferred`, so `- dry* wet` prints `NONE`.
+
+One more point: asking for a name that does not exist must give `NONE`, never a silent fall back to the default. Printing on the wrong machine is harder to notice than an error.
+
+=== 32-3
+[vi]
+Chỉ đổi tên tham số thành `wet` mà ứng dụng chạy. Tại sao tên biến lại có tác dụng?
+
+Khi có hai `Label` ngang nhau, Spring thử bước cuối: lấy **tên tham số** so với tên bean. `wet` trùng bean `wet` nên được chọn. Nhưng tên tham số chỉ còn trong file `.class` khi biên dịch với cờ `-parameters`. Maven parent của Spring Boot bật sẵn cờ này; một cấu hình build khác có thể không, và lỗi hai ứng viên quay lại dù mã y nguyên. Đổi tên thành `labelSource` cũng hỏng.
+
+Vì sao ba phương án kia sai:
+- **Thiếu constructor công khai**: đây là tiêm qua tham số phương thức `@Bean`, không có constructor nào liên quan.
+- **Thứ tự `@Bean`**: nghe như "cái sau thắng", nhưng đảo hai phương thức vẫn không giúp Spring chọn.
+- **Cần prototype**: scope quyết định tạo bao nhiêu đối tượng, không quyết định chọn bean nào.
+
+Chắc chắn hơn là `@Qualifier("wet")`: ý định nằm trong mã.
+
+[en]
+A colleague only renamed the parameter from `source` to `wet`, added no annotation, and the application started. Why would a variable name matter?
+
+With two equal `Label` beans, Spring makes one last attempt: it compares the **parameter name** with the bean names. `wet` matches bean `wet`, so it is chosen. But parameter names survive in the `.class` file only when compiled with `-parameters`. The Spring Boot Maven parent turns that on; another build setup may not, and the two-candidate error returns with identical code. Renaming `wet` to `labelSource` breaks it at once.
+
+Why the others are wrong:
+- **Missing public constructor**: this is injection into a `@Bean` method parameter; no constructor is involved.
+- **Bean order** sounds like "the last one wins", but swapping the methods would not help Spring choose.
+- **Prototype scope** decides how many objects are created, not which bean is picked.
+
+The solid choice is `@Qualifier("wet")`: the intent is written down, and renaming a variable changes nothing.
+
+=== 32-4
+[vi]
+Context không lên, `wetBench` đỏ từ trước khi chạy tới `assert`. Dòng `Caused by` cho đủ manh mối: tham số 0 của `label` tìm một `Label` và thấy `dry,wet`.
+
+Cả hai bean đều đúng là cần có: bàn khô vẫn dùng nhãn của nó. Vậy không xoá gì cả, chỉ **nói rõ tại chỗ cần dùng** là muốn bean nào: thêm `@Qualifier("wet")` vào tham số `source`. Sau khi sửa, test in ra:
+[code]
+**Chạy tay:** Spring lọc còn một ứng viên `wet`, gọi `label`, `source.text()` trả `WET`. `getBeansOfType(Label.class)` vẫn đếm được 2. `dryBench` không qua Spring (nó gọi thẳng `new Desk().dry()`) nên luôn trả `DRY`.
+
+**Sửa nhầm:** xoá `dry` cho hết mơ hồ. Nếu xoá cả phương thức, `DeskTest` còn gọi `dry()` nên không biên dịch được; nếu chỉ bỏ `@Bean`, phép đếm 2 bean trượt. Đằng nào bàn khô cũng mất nhãn.
+
+**Cách khác:** `@Primary` đặt trên `wet` cũng làm test xanh. Khác biệt là phạm vi: `@Primary` đổi mặc định cho **mọi** chỗ tiêm `Label`, còn `@Qualifier` chỉ đổi đúng chỗ này. Phỏng vấn hỏi "`@Primary` khác `@Qualifier` thế nào" là hỏi ý đó.
+
+[en]
+The context never starts, so `wetBench` fails before reaching any assertion. The `Caused by` line says enough: parameter 0 of `label` wants one `Label` and finds `dry,wet`.
+
+Both beans are needed, since the dry desk still uses its label. So delete nothing; just **say which bean you want where you use it**: add `@Qualifier("wet")` to the `source` parameter. After the fix the test prints:
+[code]
+**Trace:** Spring narrows the candidates to `wet`, calls `label`, and `source.text()` returns `WET`. `getBeansOfType(Label.class)` still counts 2. `dryBench` bypasses Spring (it calls `new Desk().dry()`), so it always gets `DRY`.
+
+**Wrong fix:** removing `dry` to end the ambiguity. If you delete the method, `DeskTest` still calls `dry()` and no longer compiles; if you only drop `@Bean`, the count of 2 fails. Either way the dry desk loses its label.
+
+**Alternative:** `@Primary` on `wet` also turns the tests green. The difference is reach: `@Primary` changes the default for **every** `Label` injection point, while `@Qualifier` changes only this one. That is what an interviewer means by "`@Primary` versus `@Qualifier`".
+
+=== 32-5
+[vi]
+Bộ lọc có số nhỏ chạy trước. Hai bộ cùng số thì sao? Đề trả lời: giữ nguyên thứ tự khai báo. Vậy chỉ được sắp theo **con số**, không động tới tên.
+
+Tách số ra bằng `split(":")`, đổi sang `int`, sắp bằng `comparingInt`. `Arrays.sort` trên mảng đối tượng là **stable sort**: hai phần tử bằng nhau không bị đổi chỗ. Sau đó mới cắt lấy tên.
+[code]
+**Chạy tay** `B:5 A:5 C:-2`: khoá là 5, 5, -2. C lên đầu; B và A bằng nhau nên B vẫn đứng trước. Ra `C,B,A`.
+
+Cùng dòng đó làm lộ hai lỗi:
+- `Arrays.sort(items)` không kèm comparator sắp theo chữ, ra `A,B,C`. Đây là bản đầu.
+- Thêm `thenComparing` theo chuỗi "cho chắc" thì ra `C,A,B`. Phá hoà theo tên nghe cẩn thận, nhưng đề không hề yêu cầu.
+
+Còn một bẫy chưa thấy trong mã này: nếu tự viết comparator `x - y`, hai số `2147483647` và `-1` sẽ tràn `int` và xếp ngược. `comparingInt` và `Integer.compare` tránh được.
+
+Spring dùng ý tưởng tương tự khi bạn tiêm `List<Filter>`: `@Order` số nhỏ đứng trước.
+
+[en]
+A filter with a smaller number runs first. What about two with the same number? The exercise says: keep declaration order. So sort by the **number only** and leave names alone.
+
+Extract the number with `split(":")`, parse it, and sort with `comparingInt`. `Arrays.sort` on an object array is a **stable sort**: equal elements never swap. Cut out the names afterwards.
+[code]
+**Trace** `B:5 A:5 C:-2`: the keys are 5, 5, -2. C moves to the front; B and A tie, so B stays ahead. The result is `C,B,A`.
+
+The same line exposes two mistakes:
+- `Arrays.sort(items)` without a comparator sorts the text, giving `A,B,C`. That is the starter.
+- Adding `thenComparing` on the string "to be safe" gives `C,A,B`. A name tie-breaker sounds careful, but nobody asked for it.
+
+A trap not visible here: a hand-written `x - y` comparator overflows for `2147483647` and `-1` and orders them backwards. `comparingInt` and `Integer.compare` avoid that.
+
+Spring follows a similar idea when you inject `List<Filter>`: a smaller `@Order` comes first.

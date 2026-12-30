@@ -1,0 +1,126 @@
+=== 35-1
+[vi]
+Cả `batch` lẫn `item` rốt cuộc đều chạy đoạn kiểm giao dịch, sao kết quả lại khác nhau? Vì giao dịch không do phương thức tự mở. Nó do **proxy**, lớp vỏ Spring bọc quanh bean, mở khi lời gọi đi *qua* vỏ.
+
+Gọi `batch()` từ ngoài: proxy thấy `batch` không có `@Transactional`, cho đi thẳng. Bên trong, `item()` là `this.item()`, không qua vỏ nữa, nên annotation trên `item` không được đọc: `false`. Gọi `item()` từ ngoài: qua proxy, mở giao dịch: `true`. Đáp án `false, true`.
+
+- `true, true`: đọc annotation trên `item` rồi cho rằng ai gọi cũng được.
+- `false, false`: tưởng cả lớp không có proxy, nhưng gọi thẳng `item` vẫn được bọc.
+- `true, false`: đảo ngược; `batch` không có gì để mở giao dịch.
+
+Đây là lỗi **self-invocation**, câu phỏng vấn Spring gần như kinh điển: `@Transactional`, `@Async`, `@Cacheable` đều dễ trượt kiểu này khi gọi nội bộ.
+
+[en]
+Both `batch` and `item` end up running the same transaction check, so why do they differ? Because the method does not open the transaction itself. The **proxy**, a wrapper Spring puts around the bean, opens it when a call passes *through* the wrapper.
+
+Calling `batch()` from outside: the proxy sees no `@Transactional` on `batch` and passes it through. Inside, `item()` means `this.item()`, which never touches the wrapper, so the annotation on `item` is not read: `false`. Calling `item()` from outside goes through the proxy and opens a transaction: `true`. Answer `false, true`.
+
+- `true, true` reads the annotation on `item` and assumes every caller gets it.
+- `false, false` assumes there is no proxy at all, but a direct `item` call is wrapped.
+- `true, false` is backwards; `batch` has nothing that opens a transaction.
+
+This is the **self-invocation** trap, a near-classic Spring interview question: `@Transactional`, `@Async` and `@Cacheable` can all be skipped this way.
+
+=== 35-2
+[vi]
+Mỗi dòng cho hai dữ kiện, và chúng trả lời hai câu hỏi theo thứ tự. **Có giao dịch không?** `self` nghĩa là gọi nội bộ, không qua proxy, nên `PLAIN`, khỏi cần biết kết quả. **Nếu có, kết thúc ra sao?** Chỉ `runtime` làm `ROLLBACK`; `ok` và `checked` đều `COMMIT`.
+[code]
+**Chạy tay** `self runtime`: trả `PLAIN` ở dòng đầu, dù có ném lỗi. `proxy checked`: là proxy, loại lỗi không phải `runtime`, nên `COMMIT`.
+
+Dòng `proxy checked` là chỗ nhiều người sai. Trực giác bảo "lỗi thì phải hoàn tác", nên họ viết `!p[1].equals("ok")`. Mặc định của Spring khác: chỉ `RuntimeException` và `Error` gây rollback, **checked exception** (lỗi buộc phải khai báo, như `IOException`) vẫn commit. Người trực tưởng phiếu chưa lưu, nhập lại, và có hai bản.
+
+Bản đầu trả `COMMIT` cho nhánh `self`. Không có giao dịch thì không có gì để commit: dữ liệu có thể đã ghi từng dòng theo cơ chế khác, và lỗi giữa chừng không kéo chúng lại.
+
+**Cách khác:** muốn checked exception cũng hoàn tác, khai `rollbackFor = IOException.class`. Chọn theo nghiệp vụ: giữ phần đã nhận, hay bỏ cả lô.
+
+[en]
+Each line gives two facts, and they answer two questions in order. **Is there a transaction?** `self` means an internal call that bypasses the proxy, so `PLAIN`, whatever happened next. **If so, how does it end?** Only `runtime` gives `ROLLBACK`; `ok` and `checked` both `COMMIT`.
+[code]
+**Trace** `self runtime`: returns `PLAIN` on the first line despite the exception. `proxy checked`: it is a proxy call, the failure is not `runtime`, so `COMMIT`.
+
+`proxy checked` is where many go wrong. Instinct says "an error must undo the work", leading to `!p[1].equals("ok")`. Spring's default differs: only `RuntimeException` and `Error` trigger rollback, while a **checked exception** (one you must declare, such as `IOException`) still commits. Staff think the loan was not saved, enter it again, and now there are two.
+
+The starter returns `COMMIT` for the `self` branch. With no transaction there is nothing to commit: rows may already have been written by other means, and a later failure will not pull them back.
+
+**Alternative:** if checked exceptions should roll back too, declare `rollbackFor = IOException.class`. Let the business decide: keep what was received, or drop the whole batch.
+
+=== 35-3
+[vi]
+Người gọi nhận được `IOException`. Vậy dữ liệu vừa ghi mất chưa? Đây là hai chuyện độc lập: lỗi **đi ra ngoài** thế nào, và giao dịch **kết thúc** thế nào.
+
+`IOException` là checked exception. Theo mặc định, proxy vẫn **commit** rồi ném tiếp lỗi cho người gọi. Dòng đã ghi còn nguyên.
+
+- **Rollback rồi ném lại**: đúng với `RuntimeException`, nên rất dễ áp chung cho mọi lỗi.
+- **Bỏ qua lỗi**: `@Transactional` không nuốt exception; muốn bỏ qua bạn phải tự `catch`.
+- **Tự thử lại**: không có sẵn; retry là việc của một cơ chế khác, và ghi lại mù quáng có thể tạo bản trùng.
+
+Muốn lỗi này hoàn tác, viết `@Transactional(rollbackFor = IOException.class)`. Đề có câu "chưa bị đánh dấu rollback-only" vì nếu bên trong đã đánh dấu (chẳng hạn một lời gọi giao dịch lồng đã thất bại) thì commit không còn thành công.
+
+**Phỏng vấn:** "mặc định `@Transactional` rollback với lỗi nào?". `RuntimeException` và `Error`.
+
+[en]
+The caller receives an `IOException`. Is the written data gone? These are two separate matters: how the error **leaves**, and how the transaction **ends**.
+
+`IOException` is a checked exception. By default the proxy still **commits** and then rethrows to the caller. The written row remains.
+
+- **Rollback and rethrow** is right for `RuntimeException`, so it is easy to apply it to every error.
+- **Suppress**: `@Transactional` does not swallow exceptions; you would have to `catch` yourself.
+- **Retry** is not built in; it belongs to another mechanism, and blindly writing again can duplicate data.
+
+To roll back on this error, write `@Transactional(rollbackFor = IOException.class)`. The question says "no rollback-only marker" because if something inside had already marked it (say a failed nested transactional call), the commit would no longer succeed.
+
+**Interview:** "which errors roll back by default?" `RuntimeException` and `Error`.
+
+=== 35-4
+[vi]
+`directItem` xanh nhưng `throughBatch` đỏ, dù cả hai đều tới `item()`. Khác nhau ở **cửa vào**. Gọi `batch()` thì proxy chỉ xét `batch`, mà `batch` không có `@Transactional`. Lời gọi `item()` bên trong là `this.item()`, đi thẳng trong đối tượng thật, nên annotation của nó vô tác dụng.
+
+Cách sửa: đặt `@Transactional` lên `batch`, đúng chỗ lời gọi từ ngoài đi qua, và giữ annotation trên `item` cho người gọi trực tiếp.
+[code]
+**Chạy tay:** `batch()` qua proxy, giao dịch mở, `item()` chạy bên trong giao dịch đó nên báo `true`. Gọi `item()` từ ngoài vẫn được proxy mở giao dịch riêng, `true`.
+
+**Sửa nhầm:** thêm thuộc tính hay annotation gì lên `item` cũng không đổi được đường gọi `this`, kể cả `REQUIRES_NEW`. Proxy không đứng giữa thì không có gì đọc nó.
+
+**Cách khác:** tách `item` sang một bean khác rồi tiêm vào, khi đó lời gọi đi qua proxy của bean kia. Hợp lý khi bạn thật sự muốn `item` có giao dịch riêng. `TransactionTemplate` thì mở giao dịch ngay trong mã, hợp khi chỉ cần bọc một đoạn ngắn.
+
+[en]
+`directItem` passes but `throughBatch` fails, although both reach `item()`. The difference is the **front door**. Calling `batch()`, the proxy looks only at `batch`, which has no `@Transactional`. The inner call is `this.item()`, going straight through the real object, so its annotation has no effect.
+
+The fix is to put `@Transactional` on `batch`, where the outside call actually passes, and keep the one on `item` for direct callers.
+[code]
+**Trace:** `batch()` goes through the proxy, a transaction opens, and `item()` runs inside it, reporting `true`. A direct `item()` call still gets its own transaction from the proxy: `true`.
+
+**Wrong fix:** no setting on `item` can change the `this` call path, not even `REQUIRES_NEW`. With no proxy in between, nothing reads it.
+
+**Alternatives:** move `item` into another bean and inject it, so the call passes through that bean's proxy. That makes sense when `item` really needs its own transaction. `TransactionTemplate` opens a transaction in code, handy when only a short section needs one.
+
+=== 35-5
+[vi]
+Một lô có vài tác vụ hỏng, lô có được chạy tiếp không, và đếm thế nào cho đúng? Đề muốn mỗi tác vụ là một giao dịch nhỏ: xong thì commit, ném `IllegalStateException` thì rollback, rồi làm việc kế tiếp.
+
+Đó chính là hình dạng của một proxy giao dịch: `try` bao quanh **một** lần `run()`. `commit++` đặt **sau** `run()`, nên chỉ được đếm khi không có lỗi.
+[code]
+**Chạy tay** `OK FAIL OK`: chạy xong, commit 1. `FAIL` ném lỗi, nhảy qua `commit++`, rollback 1. `OK` cuối, commit 2. Ra `2/1`.
+
+Hai lỗi mà dòng đó làm lộ:
+- `break` sau khi đếm rollback (hoặc đặt `try` ngoài vòng lặp): bỏ mất việc cuối, ra `1/1`.
+- Không chạy tác vụ `FAIL` mà vẫn đếm commit (bản đầu): ra `3/0`, báo cáo sạch trong khi có việc hỏng.
+
+Đặt `commit++` trước `run()` cũng sai: tác vụ hỏng bị tính cả hai bên. `FAIL FAIL OK` lộ rõ.
+
+Spring làm cùng khung này, khác ở chỗ nó nhờ transaction manager hoàn tác dữ liệu thật; ở đây ta chỉ đếm quyết định.
+
+[en]
+Some tasks in a batch fail. Should the batch continue, and how do you count correctly? Each task is a small transaction of its own: commit when it finishes, roll back when it throws `IllegalStateException`, then move on.
+
+That is the shape of a transactional proxy: a `try` around **one** `run()`. `commit++` sits **after** `run()`, so it counts only when nothing was thrown.
+[code]
+**Trace** `OK FAIL OK`: it finishes, commit 1. `FAIL` throws, skipping `commit++`, rollback 1. The last `OK` makes commit 2. Output `2/1`.
+
+Mistakes this line exposes:
+- `break` after counting a rollback (or a `try` around the whole loop) drops the last task: `1/1`.
+- Not running `FAIL` tasks but still counting a commit (the starter) gives `3/0`, a clean report while something broke.
+
+Putting `commit++` before `run()` is wrong too: a failed task counts on both sides. `FAIL FAIL OK` shows it.
+
+Spring uses the same frame, except that its transaction manager undoes real data; here we only count decisions.

@@ -1,0 +1,114 @@
+=== 36-1
+[vi]
+Lỗi ghi `found 2: loud,fallback`. Quầy đã mang chuông `loud` đến, vậy chuông mặc định đáng lẽ phải **tự rút lui**. Yêu cầu còn một vế: khi không có chuông riêng, mặc định vẫn phải có.
+
+`@ConditionalOnMissingBean` trên bean `fallback` nói đúng điều đó: chỉ tạo khi chưa ai cung cấp `Bell`. Nó hợp với auto-configuration vì được xét **sau** bean của người dùng.
+
+- `@ConditionalOnClass(Bell.class)`: hỏi "lớp `Bell` có trên classpath không?". Luôn có, nên `fallback` vẫn được tạo và lỗi còn nguyên.
+- `@Lazy`: chỉ hoãn việc tạo. Định nghĩa vẫn đăng ký, vẫn là hai ứng viên.
+- `@Order`: sắp thứ tự khi tiêm `List<Bell>`, không giúp chọn một bean cho tiêm đơn.
+
+`@Primary` (không có trong phương án) hết lỗi nhưng vẫn tạo cả hai chuông. Phỏng vấn hỏi "starter cho phép người dùng ghi đè bằng cách nào" là chờ đúng annotation đầu tiên.
+
+[en]
+The error says `found 2: loud,fallback`. The desk brought its own `loud` bell, so the default should **step aside**. There is a second half: with no custom bell, the default must still exist.
+
+`@ConditionalOnMissingBean` on `fallback` says exactly that: create it only if nobody supplied a `Bell`. It suits auto-configuration because it is evaluated **after** user beans.
+
+- `@ConditionalOnClass(Bell.class)` asks "is the `Bell` class on the classpath?". It always is, so `fallback` is still created.
+- `@Lazy` only delays creation. The definition is still registered, so there are still two candidates.
+- `@Order` sorts beans injected as `List<Bell>`; it does not choose one for a single injection.
+
+`@Primary` (not offered) would silence the error but still build both bells. When an interviewer asks how a starter lets users override a bean, the first annotation is the answer expected.
+
+=== 36-2
+[vi]
+Đây là câu hỏi "khi nào thư viện được phép chen bean của nó vào?". Cần đủ cả ba: lớp cần dùng **có mặt**, tính năng **được bật**, và người dùng **chưa** tự khai bean. Chỉ tổ hợp `1 1 0` cho `ADD`.
+
+Nối ba điều kiện bằng `&&`, điều thứ ba so với `"0"`.
+[code]
+**Chạy tay** `1 1 1`: hai vế đầu đúng, vế `p[2].equals("0")` sai, nên `SKIP`. Với `0 1 0`, vế đầu đã sai: bật tính năng cho một thư viện vắng mặt thì chỉ dẫn đến lỗi nạp lớp.
+
+Lỗi hay gặp là bỏ vế thứ ba: `1 1 1` thành `ADD`, tức đăng ký đè lên bean của người dùng. Ba dòng `1 1 0`, `0 1 0`, `1 0 0` đều không phát hiện được, chỉ `1 1 1` lộ ra. Đếm số bit bằng 1 cũng sai vì vị trí mỗi bit mang nghĩa khác nhau.
+
+Trong Spring Boot, ba vế này tương ứng `@ConditionalOnClass`, `@ConditionalOnProperty` và `@ConditionalOnMissingBean`. Khi một bean "tự nhiên không có", hãy chạy với `--debug` để đọc báo cáo điều kiện xem vế nào trượt.
+
+[en]
+The question is "when may a library add its own bean?". All three must hold: the class it needs is **present**, the feature is **enabled**, and the user has **not** declared a bean already. Only `1 1 0` gives `ADD`.
+
+Join the three conditions with `&&`, comparing the third with `"0"`.
+[code]
+**Trace** `1 1 1`: the first two hold, `p[2].equals("0")` does not, so `SKIP`. For `0 1 0` the first fails already: enabling a feature whose library is absent only leads to class loading errors.
+
+The common mistake is dropping the third condition: `1 1 1` becomes `ADD`, registering over the user's bean. The lines `1 1 0`, `0 1 0` and `1 0 0` cannot detect it; only `1 1 1` does. Counting ones is wrong too, because each position means something different.
+
+In Spring Boot these match `@ConditionalOnClass`, `@ConditionalOnProperty` and `@ConditionalOnMissingBean`. When a bean is mysteriously missing, run with `--debug` and read the condition report to see which one failed.
+
+=== 36-3
+[vi]
+Cấu hình nằm trong JAR, ngoài package của ứng dụng. Quét thành phần không tới đó, vậy Boot biết đến nó bằng cách nào? Bằng một **danh sách viết sẵn** trong JAR: `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`, mỗi dòng một tên lớp đầy đủ, ví dụ `lab.Desk`.
+
+- `spring.factories`: nghe đúng vì Boot 2 đời đầu khai auto-configuration ở đó. Từ Boot 3 danh sách chuyển sang tệp `.imports`.
+- `application.yml`: chứa **giá trị** cấu hình, không phải danh sách lớp.
+- `beans.xml`: cấu hình XML kiểu cũ, Boot không tự tìm nó để nạp auto-configuration.
+
+Câu hỏi phụ của đề: tên tệp đúng mà thiếu `lab.Desk` thì Boot không có ứng viên nào để xét điều kiện. Chạy `jar tf` để chắc tệp nằm đúng đường dẫn rồi mở ra đọc. Lưu ý phép thử đăng ký thẳng bằng `AutoConfigurations.of(Desk.class)` vẫn xanh dù JAR thiếu danh sách.
+
+[en]
+The configuration sits in a JAR, outside the application's package. Component scanning never reaches it, so how does Boot learn about it? From a **written list** inside the JAR: `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`, one qualified class name per line, such as `lab.Desk`.
+
+- `spring.factories` sounds right because early Boot 2 declared auto-configurations there. Since Boot 3 the list lives in the `.imports` file.
+- `application.yml` holds configuration **values**, not a list of classes.
+- `beans.xml` is old XML configuration; Boot does not look for it to load auto-configurations.
+
+The follow-up: with the right filename but no `lab.Desk`, Boot has no candidate whose conditions it could check. Use `jar tf` to confirm the path, then open the file. A test that registers `AutoConfigurations.of(Desk.class)` directly still passes even when the JAR lacks the list.
+
+=== 36-4
+[vi]
+Cài chuông riêng vào thì ứng dụng không mở được: `custom` in `[loud, fallback]` rồi ném `NoUniqueBeanDefinitionException`. Còn `defaultBell` xanh. Tức `fallback` làm đúng khi một mình, chỉ sai ở chỗ **không biết nhường**.
+
+Thêm `@ConditionalOnMissingBean(Bell.class)` lên phương thức `fallback`. Điều kiện hỏi theo **kiểu**: đã có bất kỳ `Bell` nào thì thôi.
+[code]
+**Chạy tay** với `custom`: bean `loud` của người dùng được đăng ký trước; đến `fallback`, Spring thấy đã có `Bell` nên bỏ qua. Danh sách còn `[loud]`, `ring()` trả `alert`. Với `defaultBell`: không có `Bell` nào, `fallback` được tạo, trả `quiet`.
+
+**Sửa nhầm:**
+- Xoá `fallback`: `custom` xanh, `defaultBell` đỏ.
+- `@ConditionalOnMissingBean(name = "fallback")`: nghe an toàn, nhưng `loud` mang tên khác nên chuông mặc định vẫn chen vào.
+
+**Đi làm:** đặt điều kiện này trên auto-configuration, không trên `@Configuration` thường được quét. Ở cấu hình thường, thứ tự đăng ký không được bảo đảm nên điều kiện có thể xét khi bean của bạn chưa vào.
+
+[en]
+Adding a custom bell stops the application: `custom` prints `[loud, fallback]` and throws `NoUniqueBeanDefinitionException`. `defaultBell` passes. So `fallback` is fine on its own; it just **does not know how to step aside**.
+
+Add `@ConditionalOnMissingBean(Bell.class)` to the `fallback` method. The condition asks by **type**: if any `Bell` exists, skip.
+[code]
+**Trace** `custom`: the user's `loud` bean is registered first; at `fallback`, Spring sees a `Bell` and skips it. The list is `[loud]` and `ring()` returns `alert`. In `defaultBell` there is no `Bell`, so `fallback` is created and returns `quiet`.
+
+**Wrong fixes:**
+- Deleting `fallback`: `custom` passes, `defaultBell` fails.
+- `@ConditionalOnMissingBean(name = "fallback")` sounds safe, but `loud` has another name, so the default still barges in.
+
+**At work,** use this condition on auto-configuration, not on an ordinary scanned `@Configuration`. There the registration order is not guaranteed, so the condition may be checked before your bean is there.
+
+=== 36-5
+[vi]
+Người trực không muốn sửa một lỗi, chạy lại, rồi mới biết còn lỗi nữa. Báo cáo phải gom **mọi** lý do. Ba bit độc lập nên cần ba câu `if` độc lập, mỗi câu thêm một mã vào danh sách.
+
+Chú ý chiều của từng bit: lớp và cờ trượt khi bằng `0`, còn bean riêng trượt khi bằng `1`.
+[code]
+**Chạy tay** `0 0 1`: bit đầu `0`, thêm `CLASS`; bit hai `0`, thêm `FLAG`; bit ba `1`, thêm `BEAN`. Ra `CLASS,FLAG,BEAN`. Với `1 1 0` danh sách rỗng, in `OK`.
+
+Lỗi hay mắc là `else if`. Khi lớp đã thiếu, nhánh `FLAG` không được xét, `0 0 1` ra `CLASS,BEAN`. Dòng chỉ có một lý do như `0 1 0` không bao giờ lộ lỗi này; phải dùng dòng có ít nhất hai lỗi cùng lúc. `return` ngay sau lỗi đầu tiên cũng cùng bệnh.
+
+Đi làm, khác biệt này là giữa một lần sửa và ba vòng deploy. Báo cáo điều kiện thật của Spring Boot (bật bằng `--debug`) có định dạng khác và không nhất thiết liệt kê hết mọi điều kiện sau khi một điều kiện đã trượt.
+
+[en]
+Nobody on call wants to fix one problem, rerun, and discover the next. The report must collect **every** reason. The three bits are independent, so use three independent `if` statements, each adding a code to the list.
+
+Watch the direction of each bit: class and flag fail on `0`, while the custom bean fails on `1`.
+[code]
+**Trace** `0 0 1`: first bit `0`, add `CLASS`; second `0`, add `FLAG`; third `1`, add `BEAN`. Output `CLASS,FLAG,BEAN`. For `1 1 0` the list is empty, printing `OK`.
+
+The usual mistake is `else if`. With the class missing, the `FLAG` branch is skipped and `0 0 1` gives `CLASS,BEAN`. A line with a single reason, such as `0 1 0`, never reveals it; you need at least two failures together. Returning after the first failure has the same disease.
+
+At work this is the difference between one fix and three deployments. Spring Boot's real condition report (enabled with `--debug`) looks different and does not necessarily list every condition after one has failed.

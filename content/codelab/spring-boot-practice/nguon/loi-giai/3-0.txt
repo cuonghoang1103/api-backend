@@ -1,0 +1,183 @@
+=== 30-1
+[vi]
+Số 8 đúng, hộp dây có thật, vậy lỗi ở đâu? Hãy so từng ký tự của địa chỉ. Máy quét gọi `/kits/8`, còn hàm `read` khai `@GetMapping("/kit/{id}")`, thiếu chữ `s`.
+
+Spring khớp đường dẫn **trước** rồi mới quan tâm đến số. Không mẫu nào khớp `/kits/8` nên `read` không hề được gọi, `reads` vẫn là 0 và máy quét nhận 404.
+
+Vì sao các đáp án kia nghe có lý?
+- `1 · 404`: dễ nghĩ "tra kho rồi không thấy nên 404". Nhưng kho chỉ được tra từ bên trong `read`, và `lookup` này không bao giờ trả 404.
+- `0 · 400`: 400 dành cho trường hợp đã tìm được hàm nhưng tham số không đổi kiểu được. Ở đây chưa tìm được hàm.
+- `1 · 200`: đó là kết quả sau khi sửa mapping thành `/kits/{id}`. Đổi 8 thành `xyz` thì bản đầu vẫn 404.
+
+[en]
+The number 8 is fine and the kit exists, so where is the fault? Compare the addresses character by character. The scanner calls `/kits/8`, while `read` declares `@GetMapping("/kit/{id}")`, without the `s`.
+
+Spring matches the path **before** it cares about the number. No pattern matches `/kits/8`, so `read` is never called, `reads` stays 0 and the scanner gets 404.
+
+Why do the other options look tempting?
+- `1 · 404`: it is easy to imagine "the stock was searched and nothing was found". But stock is only reached from inside `read`, and this `lookup` never produces a 404.
+- `0 · 400`: 400 is for a request that found its method but carried a value that could not be converted. Here no method was found.
+- `1 · 200`: that is the result after changing the mapping to `/kits/{id}`. Even with `xyz` the starter would answer 404.
+
+=== 30-2
+[vi]
+Câu hỏi thật sự ở đây là: "request đã đi sâu nhất tới đâu trước khi có chuyện?". Dấu `E` chỉ nói rằng có bộ xử lý lỗi vào cuộc, nó không phải một tầng nghiệp vụ. Vì vậy lấy ký tự cuối dòng là sai ngay ở `F C S R E`.
+
+Cách làm: tách dòng theo dấu cách, đi **ngược từ cuối**, gặp ký tự đầu tiên khác `E` thì trả về. Đi hết mà chỉ toàn `E` thì trả `NONE`.
+[code]
+**Chạy tay** với `F E E`: chỉ số 2 là `E`, bỏ qua; chỉ số 1 là `E`, bỏ qua; chỉ số 0 là `F`, trả `F`.
+
+Bản đầu viết `i > 0` nên không bao giờ xét phần tử số 0 và trả `NONE` cho chính dòng này. Lỗi lệch một đơn vị kiểu này chỉ lộ khi đáp án nằm ở đầu mảng. Lỗi thứ hai hay gặp là quên lọc `E`: `F C S R E` sẽ ra `E` thay vì `R`.
+
+Nếu log đến từng mẩu (streaming), bạn đọc xuôi và giữ một biến "tầng gần nhất". Đi làm, nhớ rằng `R` chỉ cho biết nên mở log tầng nào trước, chưa chứng minh repository gây lỗi.
+
+[en]
+The real question is "how deep did the request get before something went wrong?". An `E` only says that error handling stepped in; it is not a business layer. Taking the last marker therefore fails already on `F C S R E`.
+
+Split the line on spaces, walk **backwards from the end** and return the first marker that is not `E`. If you run out and saw only `E`, return `NONE`.
+[code]
+**Trace** `F E E` by hand: index 2 is `E`, skip; index 1 is `E`, skip; index 0 is `F`, return `F`.
+
+The starter loops while `i > 0`, so it never looks at element 0 and returns `NONE` for this very line. Off-by-one mistakes like this only show up when the answer sits at the start of the array. The other common slip is forgetting to skip `E`: `F C S R E` then yields `E` instead of `R`.
+
+If the log arrives piece by piece, read forwards and keep a "latest layer" variable. At work, remember that `R` only tells you which log to open first. It does not prove the repository caused the failure.
+
+=== 30-3
+[vi]
+Lần này đường dẫn đã đúng mà bộ đếm vẫn bằng 0. Vậy request dừng ở khoảng giữa "tìm được hàm" và "chạy thân hàm".
+
+Khoảng đó là lúc Spring chuẩn bị tham số. Đoạn `xyz` khớp mẫu `{id}` vì mẫu nhận bất kỳ chữ gì. Sau đó Spring phải đổi `"xyz"` thành `int` cho `@PathVariable int id`. Không đổi được nên nó trả **400 Bad Request** và `read` không chạy.
+
+Xét các phương án còn lại:
+- **Tìm handler**: nghe hợp lý vì "xyz đâu phải id". Nhưng tìm handler chỉ so đường dẫn; nếu hỏng ở đây bạn nhận 404.
+- **Đọc kho**: `lookup` tăng `reads` ở dòng đầu, nên nếu đã tới đó thì bộ đếm phải là 1.
+- **Ghi thân JSON**: bước này ở cuối, sau khi hàm trả về. Hàm chưa chạy thì chưa có gì để ghi.
+
+Nhớ cặp này: 404 là không có đường, 400 là có đường nhưng dữ liệu sai.
+
+[en]
+This time the path is right, yet the counter is still 0. So the request stopped somewhere between "a method was found" and "the method body ran".
+
+That gap is where Spring prepares arguments. The segment `xyz` matches `{id}`, because the pattern accepts any text. Spring then has to turn `"xyz"` into an `int` for `@PathVariable int id`. It cannot, so it answers **400 Bad Request** and `read` never runs.
+
+The other options:
+- **Handler lookup** sounds reasonable because "xyz is not an id". But lookup only compares paths; a failure there gives 404.
+- **Stock lookup**: `lookup` increments `reads` on its first line, so reaching it would leave the counter at 1.
+- **Writing the JSON body** comes last, after the method returns. A method that never ran has nothing to write.
+
+Remember the pair: 404 means no route, 400 means a route with bad data.
+
+=== 30-4
+[vi]
+Hai request khác hẳn nhau, `8` và `xyz`, lại cùng nhận 404. Khi hai đầu vào khác nhau hỏng giống hệt nhau, hãy tìm ở **phần chung** của chúng: đoạn chữ đứng trước id. Controller khai `/kit/{id}`, máy quét gọi `/kits/...`.
+
+Sửa một chữ cái, `/kit/{id}` thành `/kits/{id}`, và giữ nguyên mọi thứ khác. Giờ hai request đi được tới bước gắn tham số:
+- `/kits/8`: Spring đổi `"8"` thành số 8, gọi `read`, `lookup` tăng `reads` lên 1 và trả `K8`.
+- `/kits/xyz`: đổi sang `int` thất bại, Spring trả 400 trước khi vào hàm, `reads` vẫn 0.
+
+Đúng với hai dòng in ra sau khi sửa:
+[code]
+**Chỗ dễ sửa quá tay:** thấy `xyz` lạ, nhiều người viết `/kits/{id:\\d+}` để chỉ nhận chữ số. Lúc đó `xyz` không khớp đường nào và thành 404, trong khi hợp đồng đòi 400. Test `conversion` sẽ bắt lỗi này.
+
+**Đi làm:** đổi tên đường dẫn là đổi hợp đồng với mọi máy đang gọi. Nếu còn máy cũ gọi `/kit`, bạn có thể khai cả hai mẫu trong `@GetMapping` trong thời gian chuyển đổi, và giữ test cho cả hai.
+
+[en]
+Two quite different requests, `8` and `xyz`, both get 404. When different inputs fail in exactly the same way, look at what they **share**: the text before the id. The controller declares `/kit/{id}` and the scanner calls `/kits/...`.
+
+Change one letter, `/kit/{id}` to `/kits/{id}`, and leave everything else alone. Both requests now reach argument binding:
+- `/kits/8`: Spring turns `"8"` into the number 8, calls `read`, and `lookup` raises `reads` to 1 and returns `K8`.
+- `/kits/xyz`: conversion to `int` fails, Spring answers 400 before entering the method, and `reads` stays 0.
+
+That matches the two lines printed after the fix:
+[code]
+**A tempting over-fix:** because `xyz` looks odd, people write `/kits/{id:\\d+}` to accept digits only. Then `xyz` matches no route and becomes 404, while the contract asks for 400. The `conversion` test catches this.
+
+**At work,** renaming a path changes the contract with every caller. If old scanners still use `/kit`, you can list both patterns in `@GetMapping` during the transition and keep a test for each.
+
+=== 30-5
+[vi]
+Ba tín hiệu `route id found` tương ứng ba chặng mà request đi qua theo đúng thứ tự: tìm đường, chuẩn bị tham số, tra kho. Khi nhiều thứ cùng sai, câu trả lời là **chặng hỏng đầu tiên**, vì các chặng sau chưa bao giờ chạy.
+
+Nên mỗi kiểm tra là một lần `return` sớm: đường hỏng thì `ROUTE`; id không đọc được thành `int` dương thì `INPUT`; không tìm thấy thì `STORE`; còn lại `OK`.
+[code]
+**Chạy tay** `1 x 0`: route là 1 nên đi tiếp; `parseInt("x")` ném `NumberFormatException`, bắt được và trả `INPUT`. Số 0 cuối dòng không được xét. Nếu kiểm `found` trước, bạn sẽ trả `STORE` và người trực đi lục dữ liệu trong khi lỗi nằm ở đầu vào.
+
+Cái bẫy tinh hơn là số 0: `parseInt("0")` chạy bình thường, nên phải so riêng `<= 0`. Viết `< 0` thì dòng `1 0 1` ra `OK`. Còn `2147483648` vượt `int` một đơn vị, rơi vào `catch`.
+
+Spring thật cũng đi theo thứ tự này (404 trước, rồi 400, rồi mới tới dữ liệu). Quy tắc "id phải dương" thì không tự có, ứng dụng phải tự đặt.
+
+[en]
+The three signals `route id found` are three stages a request passes in order: routing, preparing arguments, searching the store. When several things are wrong, the answer is the **first stage that failed**, because the later ones never ran.
+
+So each check is an early `return`: a bad route gives `ROUTE`; an id that is not a positive `int` gives `INPUT`; a missing record gives `STORE`; otherwise `OK`.
+[code]
+**Trace** `1 x 0`: the route is 1, so continue; `parseInt("x")` throws `NumberFormatException`, which is caught and returns `INPUT`. The final 0 is never examined. If you checked `found` first you would answer `STORE`, and whoever is on call would search the data while the problem is in the input.
+
+The subtler trap is zero: `parseInt("0")` succeeds, so you need the separate `<= 0` test. With `< 0`, the line `1 0 1` prints `OK`. And `2147483648` is one past the `int` range, so it lands in the `catch`.
+
+Real Spring follows the same order (404 first, then 400, and only then your data). The rule that ids must be positive is not built in; the application has to state it.
+
+=== 31-1
+[vi]
+"Spring biết cách làm ra máy in" và "máy in đã tồn tại" là hai chuyện khác nhau. Lúc đọc lớp cấu hình, Spring ghi lại **bean definition** (bản mô tả: tên `printer`, tạo bằng phương thức nào). Việc gọi phương thức đó để có đối tượng là bước sau.
+
+Bình thường một singleton được tạo ngay khi context khởi động. `@Lazy` hoãn bước tạo đến khi có ai cần. Đề nói chưa bean nào cần `printer`, nên lúc context vừa sẵn sàng chỉ có định nghĩa.
+
+- **Đã có đối tượng**: đúng nếu bỏ `@Lazy`.
+- **Hai đối tượng**: chưa ai tra cả, và kể cả sau này tra theo kiểu lẫn theo tên, singleton vẫn chỉ tạo một.
+- **Không có định nghĩa**: dễ nhầm vì không thấy dòng in của constructor. Nhưng nếu không có định nghĩa thì `getBean` sẽ lỗi thay vì tạo máy.
+
+[en]
+"Spring knows how to make a printer" and "a printer exists" are different facts. While reading the configuration class, Spring records a **bean definition** (a description: the name `printer` and which method builds it). Calling that method to get an object is a later step.
+
+Normally a singleton is created as soon as the context starts. `@Lazy` postpones creation until somebody needs it. The question says no bean depends on `printer`, so right after refresh only the definition exists.
+
+- **Instance ready** would be true without `@Lazy`.
+- **Two instances**: nobody has looked it up yet, and even a later lookup by type and another by name share one singleton.
+- **No definition** is tempting because the constructor has printed nothing. But without a definition, `getBean` would fail instead of creating a printer.
+
+=== 31-2
+[vi]
+Muốn dựng A mà A cần B, bạn làm gì trước? Dựng B. Toàn bài chỉ là câu đó lặp lại: **con xong rồi mới đến cha**, và ai dựng rồi thì dùng lại.
+
+Đó là duyệt đồ thị theo chiều sâu. `visit(name)` gọi `visit` cho từng thứ nó cần, xong hết mới ghi tên mình vào `done`. `LinkedHashSet` vừa chặn trùng, vừa giữ thứ tự ghi.
+[code]
+**Chạy tay** `A A:B A:C C:B`: vào A, A cần B. B không cần gì, ghi `B`. Quay lại A, A cần C; C cần B, B đã có nên bỏ qua, ghi `C`. Cuối cùng ghi `A`. Kết quả `B,C,A`.
+
+Bản đầu chỉ ghi tên gốc nên in mỗi `A`. Một lỗi hay gặp khác là ghi gốc vào danh sách quá sớm, ngay sau đứa con đầu tiên: bạn được `B,A,C`, tức A "đã xong" khi C chưa tồn tại. Đầu vào có gốc mang từ hai con trở lên sẽ lộ lỗi này.
+
+Constructor injection của Spring cũng phải dựng theo đúng kiểu đó. Spring thật còn xét kiểu, qualifier và scope; mô hình này chỉ xét tên.
+
+[en]
+If A needs B, what do you build first? B. The whole exercise is that sentence repeated: **children finish before parents**, and anything already built is reused.
+
+That is a depth-first walk. `visit(name)` calls `visit` for everything the name needs, and only then adds itself to `done`. A `LinkedHashSet` blocks duplicates and keeps insertion order.
+[code]
+**Trace** `A A:B A:C C:B`: enter A, which needs B. B needs nothing, record `B`. Back in A, it needs C; C needs B, which is already there, so skip it and record `C`. Finally record `A`. The result is `B,C,A`.
+
+The starter records only the root, so it prints `A`. Another common mistake is recording the root too early, right after its first child: you get `B,A,C`, which claims A was finished while C did not exist yet. A root with two or more children exposes it.
+
+Spring's constructor injection has to build things in the same order. Real Spring also weighs types, qualifiers and scopes; this model looks at names only.
+
+=== 31-3
+[vi]
+Một màn hình xin theo kiểu `Printer`, màn hình kia xin theo tên `printer`. Hỏi hai cách khác nhau thì có được hai máy không? Đếm định nghĩa trước: cả lớp cấu hình chỉ có **một** phương thức `@Bean`.
+
+Không khai scope nghĩa là **singleton**: mỗi context giữ đúng một đối tượng cho một định nghĩa. Cả hai cách tra đều dẫn tới định nghĩa đó, nên `a == b` là `true`.
+
+- **Không, khác tên**: kiểu và tên chỉ là hai cách *tìm*, không phải hai bean. Tên của bean này chính là tên phương thức.
+- **Không, khác kiểu**: `getBean("printer")` trả về kiểu `Object`, nhìn ở chỗ gọi thì khác, nhưng đối tượng bên trong vẫn là `Printer` đó.
+- **Lỗi hai bean**: chỉ xảy ra khi có hai định nghĩa cùng kiểu `Printer`.
+
+Phỏng vấn hay hỏi tiếp: singleton của Spring là một đối tượng cho mỗi context, không phải cho cả JVM. Thêm context là thêm máy.
+
+[en]
+One screen asks by type `Printer`, the other by name `printer`. Can two ways of asking give two printers? Count definitions first: the configuration has only **one** `@Bean` method.
+
+With no scope declared, it is a **singleton**: each context keeps exactly one object per definition. Both lookups lead to that definition, so `a == b` is `true`.
+
+- **No, different names**: type and name are two ways of *finding* a bean, not two beans. This bean's name is simply the method name.
+- **No, different types**: `getBean("printer")` is typed `Object`, so the call site looks different, but the object inside is the same `Printer`.
+- **Two-bean error**: that needs two definitions of type `Printer`.
+
+A usual interview follow-up: a Spring singleton means one object per context, not one per JVM. Open a second context and you get a second printer.

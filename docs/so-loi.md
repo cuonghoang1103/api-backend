@@ -5,6 +5,27 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Web khoá Nginx — bài 5.5 nói inactive chặn được tuổi của bản cũ (NG-INACTIVE)
+- **Triệu chứng:** bài viết tham số inactive của proxy_cache_path là "thứ duy nhất" giới hạn việc phát nội dung cũ, trong khi bài 5.1 nói đúng rằng mục đông khách không bao giờ bị nó gỡ.
+- **Nguyên nhân:** content/courses/nginx/s05-bo-dem-proxy.mjs hiểu inactive là tuổi của mục; tài liệu nginx.org định nghĩa là khoảng thời gian không ai truy cập, mỗi lượt trúng đặt lại đồng hồ.
+- **Cách sửa:** viết lại hai chỗ ở cả hai thứ tiếng, chỉ ra stale-if-error là cách đặt trần thật (commit cùng mục này).
+- **Ảnh hưởng:** người học tin đã có trần tuổi, trang đông khách có thể phát dữ liệu cũ vô hạn khi backend chết.
+- **Bài học:** hai bài cùng nói về một tham số thì phải đối chiếu câu chữ với nhau và với tài liệu gốc.
+
+### 30/12/2026 — Web khoá Nginx — bốn chỗ còn dạy theo bản trước 1.29 (NG-PHIEN-BAN)
+- **Triệu chứng:** bài 9.2 nói cookie dính chỉ có ở NGINX Plus, bài 3.2 và 9.4 nói proxy_http_version luôn mặc định 1.0, bài 9.5 nói chỉ nạp lại mới phân giải lại tên, bài 9.4 nói keepalive phải đứng sau các dòng server.
+- **Nguyên nhân:** content/courses/nginx/s03-reverse-proxy.mjs và s09-can-bang-tai.mjs đo trên 1.24.0 rồi viết như đúng với mọi bản; sticky vào bản mở từ 1.29.6, mặc định keepalive và HTTP/1.1 từ 1.29.7, server … resolve từ 1.27.3.
+- **Cách sửa:** ghi rõ mốc phiên bản ở cả hai thứ tiếng theo nginx.org/en/CHANGES, sửa câu keepalive thành "sau dòng chọn cách chia tải" (commit cùng mục này).
+- **Ảnh hưởng:** người dùng bản 1.30 thấy máy chạy khác bài, không ảnh hưởng dữ liệu.
+- **Bài học:** mặc định của phần mềm phải kèm số phiên bản, vì nó đổi được.
+
+### 30/12/2026 — Web khoá Nginx — www.*.com không phải lúc nào cũng bị từ chối (NG-SAO-GIUA)
+- **Triệu chứng:** bài 1.2 nói Nginx từ chối server_name có dấu sao ở giữa ngay lúc khởi động; cổng chỉ có một khối server thì nginx -t vẫn xanh.
+- **Nguyên nhân:** content/courses/nginx/s01-chon-server.mjs đo khi cổng có hai khối; một khối thì Nginx không dựng bảng tên nên không kiểm tên.
+- **Cách sửa:** thêm điều kiện "từ hai khối trở lên" ở cả hai thứ tiếng; bổ sung bài 8.4, 9.1, 9.3 theo các số đo đã ghi ở đầu tệp đề PT1 và PT3 (commit cùng mục này).
+- **Ảnh hưởng:** người học thấy nginx -t xanh rồi tin tên miền đã khớp.
+- **Bài học:** đề ghi "đo thật khác giáo trình" thì phải quay lại sửa giáo trình cùng ngày.
+
 ### 30/12/2026 — Web khoá Tailwind — bài 5.1 dạy extend xoá trọn họ màu (TW-EXTEND)
 - **Triệu chứng:** bài và quiz nói thêm một sắc vào gray trong extend thì mười sắc kia biến mất; dựng thật thì chỉ bg-gray-500 đổi, bg-gray-700 còn nguyên. Đề PT2 câu 8 và video lại nói đúng, nên người học gặp hai câu trả lời ngược nhau.
 - **Nguyên nhân:** content/courses/tailwind-css/s05-cau-hinh.mjs suy ra "trộn sâu một tầng" mà không đo; Tailwind 3.4 trộn object lồng nhau tới tận cùng, chỉ khi thay cả họ bằng một chuỗi màu thì họ ấy mới mất.

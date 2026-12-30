@@ -1,0 +1,83 @@
+=== 1
+[vi]
+Đăng nhập xong luôn về trang chủ. `result` viết cứng `'/'`, đường dẫn người dùng muốn tới bị bỏ.
+
+Đề nói: có đích thì dùng đích, đích **trống** thì về `/`. Chuỗi trống `''` là falsy, nên `next || '/'` làm đúng cả hai.
+
+[code]
+
+**Chạy tay:** `next` = '' → "/". Gõ "/report" → "/report". Xoá hết → "/".
+
+**Sửa nhầm:** `next ?? '/'`. `??` chỉ thay `null` và `undefined`, còn `''` được giữ, màn hình trống trơn. Đây là trường hợp ngược với các bài lưu bản nháp: ở đó chuỗi rỗng là dữ liệu cần giữ, ở đây nó nghĩa là "không có". Chọn toán tử theo ý nghĩa của `''` trong bài, không theo thói quen.
+
+Khi đích lấy từ URL (`?next=...`), đừng chuyển hướng tới bất cứ chuỗi nào: chỉ nhận đường bắt đầu bằng một dấu `/` trong trang của mình, nếu không kẻ xấu gửi liên kết đăng nhập thật rồi dẫn nạn nhân sang trang giả.
+[en]
+After signing in you always land on the home page. `result` is hardcoded to `'/'`, so the requested path is dropped.
+
+The task says: use the destination if there is one; when it is **empty**, go to `/`. The empty string is falsy, so `next || '/'` handles both.
+
+[code]
+
+**Trace it:** `next` = '' → "/". Type "/report" → "/report". Clear it → "/".
+
+**Wrong fix:** `next ?? '/'`. `??` replaces only `null` and `undefined`, keeping `''`, so the line is blank. This is the reverse of the draft exercises: there an empty string was data to keep, here it means "none". Choose the operator by what `''` means in the problem, not by habit.
+
+When the destination comes from the URL (`?next=...`), do not redirect to just any string: accept only a path on your own site, starting with a single `/`; otherwise someone sends a genuine login link that leads the victim to a fake page.
+=== 2
+[vi]
+Câu 1: `shell` là phần khung cố định, `child` là trang đang xem. `concat` cho `['Menu','Kho']`, `join(' / ')` thành `Menu / Kho`.
+
+- "Menu" chỉ thấy khung, quên trang con.
+- "Trang chủ" tưởng đổi route thì quay về trang gốc.
+- "Kho" tưởng trang con thay cả màn hình.
+
+Trong React Router, khung là component của route cha và `<Outlet />` là chỗ trống cho route con. Đổi route con thì chỉ chỗ trống đổi.
+
+Câu 2: lịch sử `['/', '/login']`, `replace` ghi đè mục cuối thành `/orders`. `at(-2)` là mục ngay trước: `/`.
+
+- "/login" là kết quả nếu **thêm** `/orders` thay vì thay.
+- "/orders" là trang đang đứng.
+- "undefined" tưởng thay mục thì mất cả lịch sử.
+
+Vì vậy chuyển hướng sau đăng nhập dùng `replace`: bấm Quay lại không rơi vào màn đăng nhập.
+[en]
+Question 1: `shell` is the fixed frame, `child` the page being viewed. `concat` gives `['Menu','Kho']` and `join(' / ')` makes `Menu / Kho`.
+
+- "Menu" sees the frame and forgets the child page.
+- "Trang chủ" assumes changing route returns to the root page.
+- "Kho" assumes the child replaces the whole screen.
+
+In React Router the frame is the parent route's component and `<Outlet />` is the hole for the child route. Changing the child changes only the hole.
+
+Question 2: history `['/', '/login']`; `replace` overwrites the last entry with `/orders`. `at(-2)` is the one before: `/`.
+
+- "/login" is what **pushing** `/orders` would give.
+- "/orders" is where you are.
+- "undefined" assumes replacing wipes history.
+
+That is why the post-login redirect uses `replace`: Back does not drop you on the login screen.
+=== 3
+[vi]
+Đăng nhập xong thấy thanh đầu trang, phần thân trống. `Gate` cho qua và vẽ `Layout`, nhưng `Layout` đặt `{null}` ở chỗ lẽ ra là trang con.
+
+Route cha không tự biết vẽ route con ở đâu; bạn chỉ chỗ bằng `<Outlet />`. React Router đặt `element` của route đang khớp vào đó.
+
+[code]
+
+**Chạy tay** mở `/report` chưa đăng nhập: `Gate` chuyển sang `/login`, cất `'/report'` vào `state`. "Đăng nhập": `signed` true, `navigate('/report', replace)`. `Gate` vẽ `Layout`, `Outlet` vẽ "Báo cáo".
+
+**Sửa nhầm:** `{<h1>Báo cáo</h1>}` trong `Layout`. Test mở `/report` xanh, nhưng trang chủ cũng hiện "Báo cáo".
+
+`Gate` chỉ cất `pathname`, nên `?month=5` hay `#muc` bị rơi; cần giữ thì cất cả `location`. Và cổng ở trình duyệt chỉ che giao diện: dữ liệu báo cáo phải được máy chủ kiểm quyền, vì mã JavaScript người dùng sửa được.
+[en]
+After signing in the header appears but the body is empty. `Gate` lets you through and renders `Layout`, which puts `{null}` where the child page belongs.
+
+A parent route does not know where to draw its child; you mark the spot with `<Outlet />`. React Router places the matched child's `element` there.
+
+[code]
+
+**Trace** opening `/report` signed out: `Gate` redirects to `/login`, keeping `'/report'` in `state`. "Đăng nhập": `signed` true, `navigate('/report', replace)`. `Gate` renders `Layout`, `Outlet` renders "Báo cáo".
+
+**Wrong fix:** `{<h1>Báo cáo</h1>}` inside `Layout`. The `/report` test passes, but the home page shows "Báo cáo" too.
+
+`Gate` keeps only the `pathname`, so `?month=5` or a hash is lost; store the whole `location` if you need them. And a browser gate only hides the interface: the server must check permission for report data, since users can alter JavaScript.

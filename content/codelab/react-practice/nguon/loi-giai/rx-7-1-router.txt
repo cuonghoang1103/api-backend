@@ -1,0 +1,79 @@
+=== 1
+[vi]
+Hồ sơ "07" và "7" hiện cùng một nhãn. `Number("07")` là 7: đổi sang số thì số 0 đứng đầu biến mất, mà hai hồ sơ này khác nhau đúng ở số 0 đó.
+
+Mã hồ sơ trông giống số nhưng là **định danh**: không ai cộng trừ nó. Giữ nguyên là chuỗi: `"Hồ sơ " + id`.
+
+[code]
+
+**Chạy tay:** `id` = "07" → "Hồ sơ 07". Gõ "7" → "Hồ sơ 7". Gõ "12" → "Hồ sơ 12". Gõ "A-03" vẫn hiện đúng, còn mã cũ cho "NaN".
+
+**Sửa nhầm:** viết cứng "Hồ sơ 07". Đúng lúc mở trang, gõ gì cũng không đổi.
+
+Điều này quan trọng với router: mọi thứ lấy từ đường dẫn (`/files/07`) đến tay bạn đều là chuỗi. Số điện thoại, mã bưu chính, mã sinh viên cũng vậy. Chỉ đổi sang số khi thật sự cần tính toán.
+[en]
+Files "07" and "7" get the same label. `Number("07")` is 7: converting drops the leading zero, which is exactly what tells these two apart.
+
+A file code looks numeric but is an **identifier**; nobody does arithmetic on it. Keep it a string: `"Hồ sơ " + id`.
+
+[code]
+
+**Trace it:** `id` = "07" → "Hồ sơ 07". Type "7" → "Hồ sơ 7". "12" → "Hồ sơ 12". "A-03" still displays, where the old code gave "NaN".
+
+**Wrong fix:** hardcoding "Hồ sơ 07". Right on load, unmoved by typing.
+
+This matters for routing: everything taken from a path (`/files/07`) reaches you as a string. Phone numbers, postcodes and student ids are the same. Convert to a number only when you really need to calculate.
+=== 2
+[vi]
+Câu 1: `params.id` là chuỗi `'07'`. Một bên của `+` là chuỗi thì `+` **nối chữ**: `'07' + 1` thành `071`.
+
+- "08" tưởng cộng số mà giữ số 0.
+- "8" là kết quả nếu đã đổi bằng `Number` trước.
+- "71" tưởng số 0 đầu tự rụng rồi mới nối.
+
+Tham số route **luôn** là chuỗi, kể cả toàn chữ số. Muốn tính thì tự đổi, và kiểm `Number.isNaN` vì người dùng gõ gì vào địa chỉ cũng được.
+
+Câu 2: liên kết tương đối `edit` nối vào sau route đang khớp: `/files/07/edit`.
+
+- "/files/07" là trang đang đứng, không đi đâu.
+- "/files/edit" là cách thẻ `<a href>` thường xử lý địa chỉ không có dấu `/` cuối, thay đoạn cuối; `Link` của React Router tính theo cây route.
+- "/edit" chỉ đúng khi viết `to="/edit"`.
+[en]
+Question 1: `params.id` is the string `'07'`. When one side of `+` is a string, `+` **concatenates**: `'07' + 1` gives `071`.
+
+- "08" assumes numeric addition that keeps the zero.
+- "8" is what you would get after `Number`.
+- "71" assumes the zero drops first and then joins.
+
+Route parameters are **always** strings, digits or not. To calculate, convert yourself and check `Number.isNaN`, since users can type anything into the address.
+
+Question 2: the relative link `edit` is appended to the matched route: `/files/07/edit`.
+
+- "/files/07" is where you already are.
+- "/files/edit" is how a plain `<a href>` resolves against an address without a trailing slash, replacing the last segment; React Router's `Link` follows the route tree.
+- "/edit" happens only with `to="/edit"`.
+=== 3
+[vi]
+Địa chỉ đổi sang `/files/12` mà tiêu đề vẫn là phiếu 07. Route khớp đúng, nhưng `Detail` lấy `files[0]` và không hỏi địa chỉ.
+
+`useParams()` trả các phần động của route; `path="/files/:id"` cho `{id:'12'}`. Tìm hồ sơ bằng `find`. Không thấy thì `find` trả `undefined`, nên `record?.title ?? 'Không tìm thấy'` lo luôn mã lạ. So sánh `===` giữa hai **chuỗi**, không đổi sang số.
+
+[code]
+
+**Chạy tay:** `/` có hai liên kết. Bấm 12: `id` = '12' → "Biên bản". "Danh sách": về `/`. Mở thẳng `/files/99`: "Không tìm thấy", vẫn có đường về.
+
+**Sửa nhầm:** `files[1]`. Liên kết 12 trông đúng, còn 07 và 99 đều ra "Biên bản".
+
+Bài dùng `MemoryRouter` để chạy trong test, địa chỉ nằm trong bộ nhớ; ứng dụng thật trên trình duyệt dùng `BrowserRouter` hoặc `createBrowserRouter`, còn phần `useParams` giữ nguyên. Đề này chạy trên máy bạn: cài gói rồi chạy test trong tệp `App.test.jsx`.
+[en]
+The address changes to `/files/12` while the heading still shows record 07. The route matches, but `Detail` takes `files[0]` and never looks at the address.
+
+`useParams()` returns the dynamic parts of the route; `path="/files/:id"` gives `{id:'12'}`. Look the record up with `find`. A miss yields `undefined`, so `record?.title ?? 'Không tìm thấy'` covers unknown codes too. Compare two **strings** with `===`; no conversion.
+
+[code]
+
+**Trace it:** `/` has two links. Click 12: `id` = '12' → "Biên bản". "Danh sách": back to `/`. Open `/files/99` directly: "Không tìm thấy", with a way back.
+
+**Wrong fix:** `files[1]`. The 12 link looks right while 07 and 99 both show "Biên bản".
+
+The exercise uses `MemoryRouter` so tests can run, with the address held in memory; a real browser app uses `BrowserRouter` or `createBrowserRouter`, and `useParams` stays the same. This one runs on your machine: install the packages and run the tests in `App.test.jsx`.

@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Mi runs the ferry display. One visitor enters a colour instead of a number. Another device sends an update, so Mi wants to know which calls reach boat.</p><h4>Requirements</h4><ul><li>Leave the API in main.py intact. Return the three results in order as a list from predict().</li><li>Each group starts with a fresh app. Run the lines within a group in order.</li><li>Record the HTTP status of each call. A 200 means success. Other codes help Mi identify the failure.</li></ul><pre><code>1. client.get(\"/boats/7\").status_code\n\n2. client.get(\"/boats/blue\").status_code\n\n3. client.post(\"/boats/7\").status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /boats/7</code></td><td><code>200</code></td></tr><tr><td><code>GET /boats/blue</code></td><td><code>422</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Mi trực bến phà và phụ trách bảng điện tử. Có người nhập màu phà thay cho số hiệu, có máy lại gửi lệnh cập nhật khi chỉ cần xem. Mi muốn biết lần nào hàm boat thực sự được gọi.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API trong main.py. Điền ba kết quả theo thứ tự vào danh sách mà predict() trả về.</li><li>Mỗi nhóm bắt đầu với ứng dụng mới. Các dòng trong cùng nhóm chạy nối tiếp.</li><li>Ghi mã HTTP của từng lượt. Mã 200 báo thành công, các mã khác giúp Mi phân biệt lỗi.</li></ul><pre><code>1. client.get(\"/boats/7\").status_code\n\n2. client.get(\"/boats/blue\").status_code\n\n3. client.post(\"/boats/7\").status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /boats/7</code></td><td><code>200</code></td></tr><tr><td><code>GET /boats/blue</code></td><td><code>422</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Mi runs the ferry display. One visitor enters a colour instead of a number. Another device sends an update, so Mi wants to know which calls reach boat.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Run the lines within a group in order.</li><li>Record the HTTP status of each call. A 200 means success. Other codes help Mi identify the failure.</li></ul><pre><code>1. client.get(\"/boats/7\").status_code\n\n2. client.get(\"/boats/blue\").status_code\n\n3. client.post(\"/boats/7\").status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /boats/7</code></td><td><code>200</code></td></tr><tr><td><code>GET /boats/blue</code></td><td><code>422</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Mi trực bến phà và phụ trách bảng điện tử. Có người nhập màu phà thay cho số hiệu, có máy lại gửi lệnh cập nhật khi chỉ cần xem. Mi muốn biết lần nào hàm <code>boat</code> thực sự được gọi.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy chạy theo thứ tự và ghi kết quả của dòng cuối.</li><li>Ghi mã HTTP của từng lượt. Mã 200 báo thành công, các mã khác giúp Mi phân biệt lỗi.</li></ul><pre><code>1. client.get(\"/boats/7\").status_code\n\n2. client.get(\"/boats/blue\").status_code\n\n3. client.post(\"/boats/7\").status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /boats/7</code></td><td><code>200</code></td></tr><tr><td><code>GET /boats/blue</code></td><td><code>422</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,7 +31,7 @@
         }
       ],
       "hintsJson": [
-        "Check the method and path first, then the type of number.|||Bạn dò phương thức và đường dẫn trước, rồi mới xét kiểu của number.",
+        "Check the method and path first, then the type of `number`.|||Bạn dò phương thức và đường dẫn trước, rồi mới xét kiểu của `number`.",
         "Separate a routing error from a bad number.|||Bạn thử tách lỗi chọn đường khỏi lỗi đọc số."
       ],
       "starterCodeJson": [
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Linh runs an ice rink. Visitors need to know if it is open before they set out. The display needs a machine-readable answer and staff need a way to try it.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write rink() for GET /rink.</li><li>Return 200 with {\"open\":true}. The open field is a boolean.</li><li>Keep /docs and list GET /rink in OpenAPI.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /rink</code></td><td><code>200 · {\"open\":true}</code></td></tr><tr><td><code>GET /docs</code></td><td><code>200</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /rink</code> and expect 200 with <code>{\"open\":true}</code>.</p>",
-      "problemHtmlVi": "<p>Linh phụ trách sân băng và muốn khách biết cửa đang mở trước khi đi tới. Bảng điện tử cần một câu trả lời mà máy đọc được. Nhân viên trực ca cũng cần tự thử đường này trên trang tài liệu.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết rink() cho GET /rink.</li><li>Trả 200 với {\"open\":true}. Giá trị open là boolean, kiểu đúng sai.</li><li>Giữ /docs và để OpenAPI liệt kê GET /rink.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /rink</code></td><td><code>200 · {\"open\":true}</code></td></tr><tr><td><code>GET /docs</code></td><td><code>200</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /rink</code> và xem mã 200 cùng nội dung <code>{\"open\":true}</code>.</p>",
+      "problemHtml": "<p>Linh runs an ice rink. Visitors need to know if it is open before they set out. The display needs a machine-readable answer and staff need a way to try it.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named <code>app</code> in <code>main.py</code>.</li><li>Write <code>rink()</code> for GET /rink.</li><li>Return 200 with {\"open\":true}. The <code>open</code> field is a boolean.</li><li>Keep /docs and list GET /rink in OpenAPI.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /rink</code></td><td><code>200 · {\"open\":true}</code></td></tr><tr><td><code>GET /docs</code></td><td><code>200</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /rink</code> and expect 200 with <code>{\"open\":true}</code>.</p>",
+      "problemHtmlVi": "<p>Linh phụ trách sân băng và muốn khách biết cửa đang mở trước khi đi tới. Bảng điện tử cần một câu trả lời mà máy đọc được. Nhân viên trực ca cũng cần tự thử đường này trên trang tài liệu.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên <code>app</code> trong <code>main.py</code>.</li><li>Viết <code>rink()</code> cho GET /rink.</li><li>Trả 200 với {\"open\":true}. Giá trị <code>open</code> là boolean, kiểu đúng sai.</li><li>Giữ /docs và để OpenAPI liệt kê GET /rink.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /rink</code></td><td><code>200 · {\"open\":true}</code></td></tr><tr><td><code>GET /docs</code></td><td><code>200</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /rink</code> và xem mã 200 cùng nội dung <code>{\"open\":true}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -135,7 +135,7 @@
       ],
       "hintsJson": [
         "Look at how FastAPI connects an address to a Python function.|||Bạn nhìn vào cách FastAPI nối một địa chỉ với hàm Python.",
-        "Check the read method and the type of open.|||Bạn kiểm lại phương thức đọc và kiểu của giá trị open."
+        "Check the read method and the type of `open`.|||Bạn kiểm lại phương thức đọc và kiểu của giá trị `open`."
       ],
       "starterCodeJson": [
         {
@@ -152,7 +152,7 @@
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI registers rink for GET /rink when main.py loads. Each call returns a Python dictionary that FastAPI turns into JSON for the display.</p>\n<p>Quoted true is a string. A strict display may ignore it and keep showing the old state.</p>\n<p>Linh can try the new route in /docs. The OpenAPI description at /openapi.json should list the same GET operation.</p>",
-      "solutionExplanationHtmlVi": "<p>Khi nạp main.py, FastAPI đăng ký rink cho GET /rink. Mỗi lượt gọi trả từ điển Python, rồi FastAPI đổi nó thành JSON, dạng dữ liệu mà bảng điện tử đọc được.</p>\n<p>Nếu bạn gửi chữ true trong dấu nháy, bảng nhận chuỗi. Phần mềm kiểm kiểu nghiêm sẽ bỏ qua trạng thái và khách vẫn thấy thông tin cũ.</p>\n<p>Linh có thể mở /docs để thử đường vừa thêm. Bản mô tả OpenAPI ở /openapi.json cũng phải có thao tác GET đó.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi nạp main.py, FastAPI đăng ký rink cho GET /rink. Mỗi lượt gọi trả từ điển Python, rồi FastAPI đổi nó thành JSON, dạng dữ liệu mà bảng điện tử đọc được.</p>\n<p>Nếu bạn gửi chữ <code>\"true\"</code> trong dấu nháy, bảng nhận chuỗi. Phần mềm kiểm kiểu nghiêm sẽ bỏ qua trạng thái và khách vẫn thấy thông tin cũ.</p>\n<p>Linh có thể mở /docs để thử đường vừa thêm. Bản mô tả OpenAPI ở /openapi.json cũng phải có thao tác GET đó.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -207,7 +207,7 @@
           "loi": "You pick POST because the sign sends a request. It reads the state with GET.|||Bạn chọn POST vì bảng đang gửi yêu cầu. Bảng chỉ đọc trạng thái nên nó dùng GET."
         },
         {
-          "loi": "You treat the word true as a boolean. The client distinguishes strings from booleans.|||Bạn nghĩ chữ true và giá trị đúng giống nhau. Máy đọc phân biệt chuỗi với boolean."
+          "loi": "You treat the word <code>\"true\"</code> as a boolean. The client distinguishes strings from booleans.|||Bạn nghĩ chữ true và giá trị đúng giống nhau. Máy đọc phân biệt chuỗi với boolean."
         }
       ],
       "glossaryJson": []

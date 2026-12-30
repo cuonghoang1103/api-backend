@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Hoang builds a gardening assistant. New messages arrive during paging. He needs the right boundary.</p><h4>What you have</h4><p>messages holds increasing IDs, owners and text. before marks the page boundary.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Trace reversed order and filters in <code>GET /history/{owner}.</code> Record three ID lists.</li></ul><pre><code>client.get(\"/history/a\").json()\n\nclient.get(\"/history/a?before=3\").json()\n\nclient.get(\"/history/b?before=2\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/history/a\").json()</code></td><td><code>[3,1]</code></td></tr><tr><td><code>client.get(\"/history/a?before=3\").json()</code></td><td><code>[1]</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Hoàng làm trợ lý hỏi đáp cho đội làm vườn. Tin mới vừa đến khi khách xem trang cũ. Anh cần biết mốc nào dùng để lật trang.</p><h4>Đã có sẵn</h4><p>messages chứa mã tăng, chủ và nội dung. before là mã trước trang muốn xem.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo thứ tự đảo và điều kiện lọc của <code>GET /history/{owner}.</code> Ghi ba danh sách mã.</li></ul><pre><code>client.get(\"/history/a\").json()\n\nclient.get(\"/history/a?before=3\").json()\n\nclient.get(\"/history/b?before=2\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/history/a\").json()</code></td><td><code>[3,1]</code></td></tr><tr><td><code>client.get(\"/history/a?before=3\").json()</code></td><td><code>[1]</code></td></tr></tbody></table>",
+      "problemHtml": "<p>A gardening assistant receives a new message while a visitor browses history. The next page repeats an item. Hoang checks how an ID boundary changes the result.</p><h4>What you have</h4><p>Each entry contains an increasing ID, an owner and text. The history route reads newest first, defaults <code>before</code> to 100 and returns at most two IDs.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Filter by owner and compare IDs with the boundary. Record the list returned by each history request.</li></ul><pre><code>client.get(\"/history/a\").json()\n\nclient.get(\"/history/a?before=3\").json()\n\nclient.get(\"/history/b?before=2\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/history/a\").json()</code></td><td><code>[3,1]</code></td></tr><tr><td><code>client.get(\"/history/a?before=3\").json()</code></td><td><code>[1]</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Hoàng làm trợ lý cho đội làm vườn. Khi khách lật sang trang cũ, một tin mới vừa đến khiến màn hình lặp lại tin đã đọc. Anh muốn kiểm cách dùng mã tin làm mốc thay cho số trang.</p><h4>Đã có sẵn</h4><p><code>messages</code> lưu từng tin theo thứ tự gửi. Mỗi tin có mã tăng dần, tên người gửi và nội dung. Hàm <code>history</code> đọc từ cuối danh sách, dùng <code>before</code> mặc định 100 và lấy tối đa hai mã.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Đọc tên người gửi trong đường dẫn rồi chỉ giữ các tin của người đó có mã nhỏ hơn mốc. Ghi danh sách mã trả về từ mỗi lượt <code>GET /history/{owner}</code>.</li></ul><pre><code>client.get(\"/history/a\").json()\n\nclient.get(\"/history/a?before=3\").json()\n\nclient.get(\"/history/b?before=2\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/history/a\").json()</code></td><td><code>[3,1]</code></td></tr><tr><td><code>client.get(\"/history/a?before=3\").json()</code></td><td><code>[1]</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Who owns two messages?|||Chủ nào có hai tin?",
-        "Is the boundary repeated?|||Tin bằng mốc có được gửi lại không?"
+        "Who owns message 2?|||Tin số 2 thuộc về ai?",
+        "Is the boundary ID included?|||Hàm có giữ lại tin đúng bằng `before` không?"
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nmessages = [\n    (1, \"a\", \"hello\"),\n    (2, \"b\", \"private\"),\n    (3, \"a\", \"bye\"),\n]\n\n\n@app.get(\"/history/{owner}\")\ndef history(owner: str, before: int = 100):\n    return [\n        key for key, user, text in reversed(messages) if user == owner and key < before\n    ][:2]\n\n\ndef predict():\n    return [[3, 1], [1], []]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>a gets [3, 1] by default. Before 3 only [1] remains. b has no earlier message before 2.</p>\n<p>Offsets are simple. New messages can shift old pages.</p>\n<p>This uses a mock list. A database can index owner and ID for paging.</p>",
-      "solutionExplanationHtmlVi": "<p>a nhận [3, 1] khi không có mốc. Trước 3 chỉ còn [1]. b trước 2 không còn tin nào.</p>\n<p>Đếm vị trí để lật trang có vẻ đơn giản. Tin đến mới có thể đẩy trang cũ sang vị trí khác.</p>\n<p>Bài dùng danh sách giả. Cơ sở dữ liệu thật cần chỉ mục theo chủ và mã để đọc trang nhanh.</p>",
+      "solutionExplanationHtml": "<p>The reverse scan finds message 3 for <code>a</code>, skips message 2 from <code>b</code> and takes message 1. With a cutoff of three, the strict comparison excludes message 3 and leaves only <code>[1]</code>. The only message from <code>b</code> is number two, so the last call returns an empty list.</p>\n<p>Offsets make paging easy to express. A new entry shifts every older row, so the next page can repeat a message.</p>\n<p>This list is already ordered. A database query should filter by owner, sort by descending ID and use a suitable index to avoid scanning all history.</p>",
+      "solutionExplanationHtmlVi": "<p>Hàm duyệt ngược nên với người gửi <code>a</code>, nó gặp tin 3 trước, bỏ qua tin 2 của <code>b</code> rồi lấy tin 1. Khi đặt mốc 3, điều kiện nhỏ hơn loại chính tin 3, vì vậy chỉ còn <code>[1]</code>. Người gửi <code>b</code> chỉ có tin 2 nên hỏi trước mốc 2 sẽ nhận <code>[]</code>.</p>\n<p>Dùng vị trí dòng để lật trang dễ viết. Nhưng khi tin mới chen vào đầu, vị trí mọi tin cũ thay đổi và khách có thể thấy cùng một tin hai lần.</p>\n<p>Danh sách giả đã có thứ tự. Một bảng thật cần truy vấn theo chủ, sắp theo mã giảm dần và có chỉ mục phù hợp để không quét cả lịch sử.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You keep 2 because it lies between. It belongs to b.|||Bạn giữ mã 2 vì nó nằm giữa. Nó thuộc b."
+          "loi": "You keep ID 2 because it lies between the others. It belongs to B.|||Bạn giữ mã 2 vì nằm giữa hai tin. Chủ của tin đó là B."
         },
         {
-          "loi": "You use insertion order. The handler reads backward.|||Bạn trả tin theo thứ tự nhập. Hàm duyệt ngược."
+          "loi": "You follow insertion order. The handler reads backwards.|||Bạn đọc theo thứ tự nhập vì mã tăng dần. Hàm dùng <code>reversed</code> nên tin mới hơn đứng trước."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Bich builds a plant assistant. She needs a short-answer instruction and a visitor question. Mixing them hides who gave the instruction.</p><h4>What you have</h4><p>text is a question. The mock model takes messages <code>with</code> role and content.</p><h4>Requirements</h4><ul><li>Write <code>GET /prompt</code> for string text.</li><li>Return 200 <code>with</code> two messages in order. First use <code>{\"role\": \"system\", \"content\": \"brief\"}</code>, then role user <code>with</code> text as content.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /prompt?text=rose</code></td><td><code>200 · [{\"role\":\"system\",\"content\":\"brief\"},{\"role\":\"user\",\"content\":\"rose\"}]</code></td></tr><tr><td><code>GET /prompt?text=blue</code></td><td><code>200 · [{\"role\":\"system\",\"content\":\"brief\"},{\"role\":\"user\",\"content\":\"blue\"}]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /prompt?text=rose for 200 [{\"role\":\"system\",\"content\":\"brief\"},{\"role\":\"user\",\"content\":\"rose\"}].</p>",
-      "problemHtmlVi": "<p>Bích làm trợ lý chăm cây. Cô cần gửi hướng dẫn trả lời ngắn cùng câu hỏi của khách. Nếu trộn hai phần, hệ thống không biết ai đưa ra chỉ dẫn.</p><h4>Đã có sẵn</h4><p>text là câu hỏi. Mô hình giả nhận danh sách tin có role và content.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /prompt</code> nhận text dạng chuỗi.</li><li>Trả 200 với hai tin theo thứ tự. Tin đầu là <code>{\"role\": \"system\", \"content\": \"brief\"}</code>, tin sau có role là user và content bằng text.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /prompt?text=rose</code></td><td><code>200 · [{\"role\":\"system\",\"content\":\"brief\"},{\"role\":\"user\",\"content\":\"rose\"}]</code></td></tr><tr><td><code>GET /prompt?text=blue</code></td><td><code>200 · [{\"role\":\"system\",\"content\":\"brief\"},{\"role\":\"user\",\"content\":\"blue\"}]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /prompt?text=rose để thấy 200 [{\"role\":\"system\",\"content\":\"brief\"},{\"role\":\"user\",\"content\":\"rose\"}].</p>",
+      "problemHtml": "<p>Bich wants her plant assistant to reply briefly. A single text block mixes her instructions with the visitor's question. She needs a message list that keeps the roles clear.</p><h4>What you have</h4><p>The mock model reads a list of messages. Each message has a role and content, and the visitor supplies one string.</p><h4>Requirements</h4><ul><li>Implement <code>GET /prompt</code> for a string <code>text</code>.</li><li>Return 200 with two messages. Start with <code>{\"role\": \"system\", \"content\": \"brief\"}</code> and follow it with a <code>user</code> message containing the exact input.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /prompt?text=rose</code></td><td><code>200 · [{\"role\":\"system\",\"content\":\"brief\"},{\"role\":\"user\",\"content\":\"rose\"}]</code></td></tr><tr><td><code>GET /prompt?text=blue</code></td><td><code>200 · [{\"role\":\"system\",\"content\":\"brief\"},{\"role\":\"user\",\"content\":\"blue\"}]</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /prompt?text=rose</code> for <code>200 [{\"role\":\"system\",\"content\":\"brief\"},{\"role\":\"user\",\"content\":\"rose\"}]</code>.</p>",
+      "problemHtmlVi": "<p>Bích làm trợ lý chăm cây cho khách mới. Cô muốn câu trả lời ngắn, nhưng khi ghép lời dặn với câu hỏi thì hệ thống không còn biết phần nào do khách viết. Bích cần chuyển riêng từng tin theo đúng vai trò.</p><h4>Đã có sẵn</h4><p><code>text</code> chứa câu hỏi dạng chuỗi. Mô hình giả đọc từng đối tượng có <code>role</code> và <code>content</code>.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /prompt</code> nhận query <code>text</code> kiểu chuỗi.</li><li>Trả 200 với danh sách hai tin. Tin đầu là <code>{\"role\": \"system\", \"content\": \"brief\"}</code>, tin sau có <code>role</code> là <code>user</code> và <code>content</code> bằng nguyên văn <code>text</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /prompt?text=rose</code></td><td><code>200 · [{\"role\":\"system\",\"content\":\"brief\"},{\"role\":\"user\",\"content\":\"rose\"}]</code></td></tr><tr><td><code>GET /prompt?text=blue</code></td><td><code>200 · [{\"role\":\"system\",\"content\":\"brief\"},{\"role\":\"user\",\"content\":\"blue\"}]</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /prompt?text=rose</code> để thấy <code>200 [{\"role\":\"system\",\"content\":\"brief\"},{\"role\":\"user\",\"content\":\"rose\"}]</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Who sets the instruction?|||Ai quyết định lời dặn?",
-        "Keep the question in one data field.|||Giữ câu hỏi trong một trường dữ liệu."
+        "Who controls the instruction?|||Ai quyết định lời dặn trả lời ngắn?",
+        "What distinguishes the messages if the visitor also sends `brief`?|||Nếu khách gửi đúng chữ `brief`, hai tin khác nhau ở đâu?"
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/prompt\")\ndef prompt(text: str):\n    return [{\"role\": \"system\", \"content\": \"brief\"}, {\"role\": \"user\", \"content\": text}]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler creates a fixed system message. It puts rose in user content and returns both.</p>\n<p>Joining text is readable. The model loses the boundary between instruction and question.</p>\n<p>The lab builds a payload only. Real services filter history by session and limit tokens.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm tạo tin system cố định. Nó đặt rose vào content của tin user rồi trả cả hai.</p>\n<p>Nối thành một chuỗi giúp dễ đọc. Mô hình sẽ mất ranh giới giữa lời dặn và câu hỏi.</p>\n<p>Bài chỉ tạo gói dữ liệu. Dịch vụ thật cần lọc lịch sử theo phiên và giới hạn số token.</p>",
+      "solutionExplanationHtml": "<p>The handler creates the fixed instruction first. It puts <code>rose</code> into the second message as user content. The model receives two distinct roles.</p>\n<p>Concatenating the text makes a readable log entry. A multiline question can then blur the boundary between user text and instructions.</p>\n<p>The lab prepares a payload without calling a model. A real service must also select the correct history and enforce input limits.</p>",
+      "solutionExplanationHtmlVi": "<p>Hàm tạo tin hướng dẫn cố định rồi đặt câu hỏi vào trường <code>content</code> của tin thứ hai. Với <code>rose</code>, mô hình nhận lời dặn và câu hỏi ở hai vai riêng biệt.</p>\n<p>Nối hai phần giúp đọc nhanh trong nhật ký. Nhưng khi câu hỏi có nhiều dòng, phần gốc của khách có thể bị hiểu nhầm là lời dặn của hệ thống.</p>\n<p>Bài chỉ tạo gói dữ liệu. Ứng dụng thật còn cần chọn đúng lịch sử của phiên và giới hạn độ dài trước khi gửi cho mô hình.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You use user for both. The instruction needs system.|||Bạn đặt cả hai vai là user vì cùng gửi đi. Hướng dẫn cần vai system."
+          "loi": "You label both messages as user input. The first carries system instructions.|||Bạn gán cả hai vai là <code>user</code> vì cùng gửi đi. Tin đầu cần vai <code>system</code>."
         },
         {
-          "loi": "You split multiline text into messages. It remains one question.|||Bạn tách text thành nhiều tin vì có nhiều dòng. Đó vẫn là một câu hỏi."
+          "loi": "You split a multiline question. It belongs in one message.|||Bạn tách câu hỏi thành nhiều tin theo dòng. Khách chỉ gửi một nội dung."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Hung runs an animal rescue assistant. Two people ask at once in one room. Interleaved replies confuse readers.</p><h4>What you have</h4><p>busy contains room a. start checks rooms but does not mark new ones.</p><h4>Requirements</h4><ul><li>Fix <code>POST /start/{room}</code> to accept a free room and return 200 <code>with</code> <code>{\"started\": true}</code>.</li><li>Mark it busy immediately. Return 409 <code>with</code> <code>{\"detail\": \"busy\"}</code> for occupied rooms.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /start/b</code></td><td><code>200 · {\"started\":true}</code></td></tr><tr><td><code>POST /start/a</code></td><td><code>409 · {\"detail\":\"busy\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /start/b for 200 {\"started\":true}.</p>",
-      "problemHtmlVi": "<p>Hùng mở trợ lý cho nhóm cứu hộ thú nuôi. Hai người cùng đặt câu hỏi trong một phòng. Hai câu trả lời xen vào nhau khiến người đọc nhầm.</p><h4>Đã có sẵn</h4><p>busy chứa phòng a. start kiểm phòng nhưng chưa đánh dấu phòng mới.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>POST /start/{room}</code> để nhận phòng chuỗi chưa bận và trả 200 với <code>{\"started\": true}</code>.</li><li>Đánh dấu phòng ngay. Nếu đã bận, trả 409 với <code>{\"detail\": \"busy\"}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /start/b</code></td><td><code>200 · {\"started\":true}</code></td></tr><tr><td><code>POST /start/a</code></td><td><code>409 · {\"detail\":\"busy\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /start/b để thấy 200 {\"started\":true}.</p>",
+      "problemHtml": "<p>Two volunteers ask a rescue assistant for advice in one room. Their answers arrive interleaved. Hung needs to stop a second reply from starting before the first finishes.</p><h4>What you have</h4><p>The set <code>busy</code> starts with room <code>a</code>. The current route checks the original room name but stores its uppercase form.</p><h4>Requirements</h4><ul><li>Fix <code>POST /start/{room}</code> for a string room name. Add a free room to <code>busy</code> and return 200 with <code>{\"started\": true}</code>.</li><li>For an occupied room return 409 with <code>{\"detail\": \"busy\"}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /start/b</code></td><td><code>200 · {\"started\":true}</code></td></tr><tr><td><code>POST /start/a</code></td><td><code>409 · {\"detail\":\"busy\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>POST /start/b</code> for <code>200 {\"started\":true}</code>.</p>",
+      "problemHtmlVi": "<p>Hùng mở trợ lý cho nhóm cứu hộ thú nuôi. Hai tình nguyện viên gửi câu hỏi trong cùng phòng khi câu đầu còn đang trả lời. Các đoạn hướng dẫn xen vào nhau khiến người đọc làm theo nhầm trường hợp.</p><h4>Đã có sẵn</h4><p>Tập <code>busy</code> ban đầu chứa phòng <code>a</code>. <code>start</code> kiểm tên phòng viết thường nhưng lại thêm tên viết hoa vào tập.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>POST /start/{room}</code> nhận tên chuỗi. Nếu phòng còn trống, thêm vào <code>busy</code> và trả 200 với <code>{\"started\": true}</code>.</li><li>Nếu phòng đã bận, trả 409 với <code>{\"detail\": \"busy\"}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /start/b</code></td><td><code>200 · {\"started\":true}</code></td></tr><tr><td><code>POST /start/a</code></td><td><code>409 · {\"detail\":\"busy\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /start/b</code> để thấy <code>200 {\"started\":true}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,14 +237,14 @@
         }
       ],
       "hintsJson": [
-        "Where does the next call look?|||Lượt tiếp theo nhìn vào đâu?",
-        "Add the room before returning.|||Hãy ghi phòng vào tập trước khi trả."
+        "What should the next request see after accepting room `b`?|||Sau khi nhận phòng `b`, lượt sau phải thấy gì?",
+        "Check whether the set changes before the return.|||Hãy kiểm xem tập thay đổi trước khi trả về chưa."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nbusy = {\"a\"}\n\n\n@app.post(\"/start/{room}\")\ndef start(room: str):\n    if room in busy:\n        raise HTTPException(409, \"busy\")\n    pass\n    return {\"started\": True}\n"
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nbusy = {\"a\"}\n\n\n@app.post(\"/start/{room}\")\ndef start(room: str):\n    if room in busy:\n        raise HTTPException(409, \"busy\")\n    busy.add(room.upper())\n    return {\"started\": True}\n"
         }
       ],
       "solutionCodeJson": [
@@ -254,8 +254,8 @@
           "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nbusy = {\"a\"}\n\n\n@app.post(\"/start/{room}\")\ndef start(room: str):\n    if room in busy:\n        raise HTTPException(409, \"busy\")\n    busy.add(room)\n    return {\"started\": True}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>b is free, so the handler records b and returns 200. A repeat finds b and gets 409.</p>\n<p>A check looks sufficient because a is rejected. New rooms still accept two calls.</p>\n<p>The mock set covers one process. <code>PostgreSQL</code> can enforce uniqueness among active replies.</p>",
-      "solutionExplanationHtmlVi": "<p>b chưa bận nên hàm ghi b và trả 200. Lượt sau thấy b trong tập nên trả 409.</p>\n<p>Chỉ kiểm trạng thái có vẻ đủ vì a bị từ chối đúng. Phòng mới vẫn nhận hai lượt.</p>\n<p>Tập giả chỉ hoạt động trong một tiến trình. <code>PostgreSQL</code> có thể dùng chỉ mục duy nhất cho các dòng đang trả lời.</p>",
+      "solutionExplanationHtml": "<p>Room <code>b</code> is initially free, so the handler adds it and returns 200. A repeat finds it busy and gets 409. Room <code>a</code> is already occupied at startup.</p>\n<p>Checking membership alone works for the seeded room. A new room remains unmarked, allowing two replies to overlap.</p>\n<p>A set models one process. PostgreSQL can enforce one active reply per room with a partial unique index across workers.</p>",
+      "solutionExplanationHtmlVi": "<p>Phòng <code>b</code> chưa có trong tập nên hàm thêm nó và trả 200. Lần gọi lại thấy <code>b</code> đã bận nên dừng ở 409. Phòng <code>a</code> đã bận từ đầu nên cũng bị từ chối.</p>\n<p>Chỉ kiểm sự có mặt trong tập trông đúng khi thử phòng <code>a</code>. Bản cũ thêm <code>B</code> vào tập khi nhận phòng <code>b</code>. Lần gọi tiếp theo vẫn không tìm thấy <code>b</code> nên Hùng thấy hai câu trả lời chồng lên nhau.</p>\n<p>Tập này mô phỏng trạng thái một tiến trình. PostgreSQL có thể dùng chỉ mục duy nhất trên các lượt đang chạy để bảo vệ cùng quy tắc khi nhiều máy cùng ghi.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -307,10 +307,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You block every room when a is busy. b is available.|||Bạn chặn tất cả khi a bận. b vẫn có thể phục vụ."
+          "loi": "You block every room when the set is nonempty. Other rooms can still be free.|||Bạn chặn mọi phòng khi tập có phần tử. Phòng <code>b</code> vẫn có thể nhận khách."
         },
         {
-          "loi": "You remove b at 200. The work has just begun.|||Bạn xóa b khi trả 200. Công việc mới bắt đầu."
+          "loi": "You remove the room after confirmation. Generation has only just begun.|||Bạn xóa tên khi trả 200 vì tưởng đã xong. Lượt trả lời mới bắt đầu."
         }
       ],
       "glossaryJson": []

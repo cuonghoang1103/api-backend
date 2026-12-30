@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Hanh reviews a maintenance app. A draft route disappears from documentation. She wants to know if it still works.</p><h4>What you have</h4><p>draft sets <code>include_in_schema=False</code>. status uses the default.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Trace route registration and record the schema check and two HTTP codes.</li></ul><pre><code>'/draft' in client.get('/openapi.json').json()['paths']\n\nclient.get(\"/draft\").status_code\n\nclient.get(\"/status\").status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>'/draft' in client.get('/openapi.json').json()['paths']</code></td><td><code>false</code></td></tr><tr><td><code>client.get(\"/draft\").status_code</code></td><td><code>200</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Hạnh kiểm trang thử nghiệm của đội bảo trì. Đường nháp biến mất khỏi tài liệu. Cô muốn biết máy còn phục vụ nó không.</p><h4>Đã có sẵn</h4><p>draft đặt <code>include_in_schema=False</code>. status dùng mặc định.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo đăng ký route rồi ghi kết quả kiểm tài liệu và hai mã HTTP.</li></ul><pre><code>'/draft' in client.get('/openapi.json').json()['paths']\n\nclient.get(\"/draft\").status_code\n\nclient.get(\"/status\").status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>'/draft' in client.get('/openapi.json').json()['paths']</code></td><td><code>false</code></td></tr><tr><td><code>client.get(\"/draft\").status_code</code></td><td><code>200</code></td></tr></tbody></table>",
+      "problemHtml": "<p>The maintenance team removed a draft link from its documentation. A colleague still opens the draft using an old bookmark. Hanh checks whether the route itself is still registered.</p><h4>What you have</h4><p>The draft route opts out of the OpenAPI schema. The status route uses the default setting.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Inspect the documented paths and then the two direct requests. Record the membership result followed by two status codes.</li></ul><pre><code>'/draft' in client.get('/openapi.json').json()['paths']\n\nclient.get(\"/draft\").status_code\n\nclient.get(\"/status\").status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>'/draft' in client.get('/openapi.json').json()['paths']</code></td><td><code>false</code></td></tr><tr><td><code>client.get(\"/draft\").status_code</code></td><td><code>200</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Hạnh soát trang bảo trì trước khi mở cho khách. Đội đã ẩn đường thử khỏi tài liệu, nhưng một đồng nghiệp vẫn mở được bằng liên kết cũ. Hạnh muốn kiểm xem đường đó còn đăng ký trong ứng dụng không.</p><h4>Đã có sẵn</h4><p><code>draft</code> dùng <code>include_in_schema=False</code>. Đường <code>/status</code> giữ cấu hình mặc định.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Đọc danh sách đường trong tài liệu rồi lần theo hai lượt gọi trực tiếp. Ghi giá trị đúng sai của phép kiểm đầu và hai mã HTTP.</li></ul><pre><code>'/draft' in client.get('/openapi.json').json()['paths']\n\nclient.get(\"/draft\").status_code\n\nclient.get(\"/status\").status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>'/draft' in client.get('/openapi.json').json()['paths']</code></td><td><code>false</code></td></tr><tr><td><code>client.get(\"/draft\").status_code</code></td><td><code>200</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Are documentation and routing identical?|||Tài liệu và bảng đường dẫn có giống nhau không?",
-        "Is draft still registered?|||Hàm draft còn được đăng ký không?"
+        "Does the option control documentation or routing?|||Tùy chọn trên thay đổi tài liệu hay việc tìm đường?",
+        "Is the draft handler still decorated as a route?|||Hàm `draft` còn decorator đăng ký không?"
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/status\")\ndef status():\n    return {\"ok\": True}\n\n\n@app.get(\"/draft\", include_in_schema=False)\ndef draft():\n    return {\"ready\": False}\n\n\ndef predict():\n    return [False, 200, 200]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The schema omits draft so the first result is <code>false</code>. <code>GET /draft</code> still gets 200. <code>GET /status</code> also gets 200.</p>\n<p>Hiding docs looks like removal. Hanh can still get draft data.</p>\n<p>Production needs access checks on the actual route. Remove unused routes.</p>",
-      "solutionExplanationHtmlVi": "<p>Tài liệu không có draft nên lượt đầu cho <code>false</code>. <code>GET /draft</code> vẫn nhận 200. <code>GET /status</code> cũng nhận 200.</p>\n<p>Ẩn tài liệu có vẻ như đã đóng cửa. Hạnh vẫn có thể nhận dữ liệu nháp.</p>\n<p>Khi triển khai, nhóm phải kiểm quyền tại đường thật. Nếu không dùng nữa, hãy bỏ đăng ký route.</p>",
+      "solutionExplanationHtml": "<p>The schema omits <code>/draft</code>, so the first expression is false. A direct request still reaches the registered handler and gets 200. The status route also returns 200.</p>\n<p>Removing the link looks like removing the feature. Someone who kept the old URL can still view the draft.</p>\n<p>Remove obsolete routes from the app. For internal routes that remain, enforce permissions and test with an account that lacks them.</p>",
+      "solutionExplanationHtmlVi": "<p>Tài liệu bỏ qua <code>/draft</code> nên phép kiểm đầu trả <code>False</code>. Khi gọi trực tiếp, FastAPI vẫn tìm được <code>draft</code> và trả 200. Đường <code>/status</code> cũng trả 200.</p>\n<p>Ẩn khỏi tài liệu trông giống đóng cửa vì khách không còn thấy liên kết. Nhưng bất kỳ ai có đường dẫn cũ vẫn đọc được nội dung nháp.</p>\n<p>Nhóm nên bỏ đăng ký những đường không dùng nữa. Với đường nội bộ cần giữ, hãy kiểm quyền tại chính đường đó và thử bằng tài khoản không có quyền.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You choose 404 because docs omit it. The route still exists.|||Bạn chọn 404 vì không thấy trong docs. Route vẫn tồn tại."
+          "loi": "You choose 404 because the docs omit it. The route still exists.|||Bạn chọn 404 vì không thấy trong tài liệu. Đường vẫn tồn tại."
         },
         {
-          "loi": "You choose <code>true</code> for a decorator. The schema setting excludes it.|||Bạn chọn <code>true</code> vì có decorator. Tùy chọn schema loại đường này."
+          "loi": "You expect a schema entry because of the decorator. The option excludes it.|||Bạn chọn đúng ở lượt đầu vì thấy decorator. Tùy chọn đã loại đường khỏi tài liệu."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Dung maintains a salt meter. The screen shows internal details. Customers only need a number to report.</p><h4>What you have</h4><p>log starts empty. <code>JSONResponse</code> can set the status.</p><h4>Requirements</h4><ul><li>Write <code>GET /meter/{code}</code> <code>with</code> a string code.</li><li>Log fault, a space and code. Return 500 <code>with</code> only <code>{\"id\": 1}</code> for the first fault and increment per entry.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /meter/a</code></td><td><code>500 · {\"id\":1}</code></td></tr><tr><td><code>client.get('/meter/a')<br>GET /meter/b</code></td><td><code>500 · {\"id\":2}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /meter/a for 500 {\"id\":1}.</p>",
-      "problemHtmlVi": "<p>Dũng bảo trì máy đo nồng độ muối. Màn hình hiện cả thông báo kỹ thuật. Khách chỉ cần số để trình báo.</p><h4>Đã có sẵn</h4><p>log là danh sách lỗi trống. <code>JSONResponse</code> tạo phản hồi có mã tùy chọn.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /meter/{code}</code> nhận chuỗi.</li><li>Ghi fault nối dấu cách và code vào log. Trả 500 chỉ với <code>{\"id\": 1}</code> cho lỗi đầu, tăng theo số dòng.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /meter/a</code></td><td><code>500 · {\"id\":1}</code></td></tr><tr><td><code>client.get('/meter/a')<br>GET /meter/b</code></td><td><code>500 · {\"id\":2}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /meter/a để thấy 500 {\"id\":1}.</p>",
+      "problemHtml": "<p>A salinity meter shows technical details on a public screen. Customers need a short number to report over the phone. Dung wants that number to identify the corresponding log entry.</p><h4>What you have</h4><p>The log starts empty. A <code>JSONResponse</code> lets you choose the status and the public body.</p><h4>Requirements</h4><ul><li>Implement <code>GET /meter/{code}</code> for a string code.</li><li>Append <code>fault</code>, one space and the code to <code>log</code>. Return 500 with only <code>{\"id\": 1}</code> on the first failure and increment the ID per entry.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /meter/a</code></td><td><code>500 · {\"id\":1}</code></td></tr><tr><td><code>GET /meter/a</code><br><code>GET /meter/b</code></td><td><code>500 · {\"id\":2}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /meter/a</code> for <code>500 {\"id\":1}</code>.</p>",
+      "problemHtmlVi": "<p>Dũng bảo trì máy đo độ mặn ở trạm cấp nước. Màn hình hiện cả lời báo kỹ thuật, nhưng khách chỉ cần một số để đọc qua điện thoại. Dũng muốn tra đúng sự cố trong sổ mà không gửi chi tiết máy ra ngoài.</p><h4>Đã có sẵn</h4><p><code>log</code> là danh sách trống. <code>JSONResponse</code> cho phép đặt riêng mã HTTP và nội dung phản hồi.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /meter/{code}</code> nhận mã dạng chuỗi.</li><li>Thêm một dòng vào <code>log</code> gồm chữ <code>fault</code>, một dấu cách rồi đến mã thiết bị. Trả 500 với JSON chỉ có trường <code>id</code> bằng số dòng trong <code>log</code> sau khi thêm. Lỗi đầu tiên nhận <code>{\"id\": 1}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /meter/a</code></td><td><code>500 · {\"id\":1}</code></td></tr><tr><td><code>GET /meter/a</code><br><code>GET /meter/b</code></td><td><code>500 · {\"id\":2}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /meter/a</code> để thấy <code>500 {\"id\":1}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "What should customers see?|||Khách cần trường nào?",
-        "Count after logging.|||Đếm sau khi ghi sổ."
+        "What should the caller read to Dung?|||Khách cần đọc gì cho Dũng?",
+        "Count the entries after logging.|||Hãy đếm sau khi thêm dòng mới."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\nfrom fastapi.responses import JSONResponse\n\napp = FastAPI()\n\nlog = []\n\n\n@app.get(\"/meter/{code}\")\ndef meter(code: str):\n    log.append(\"fault \" + code)\n    return JSONResponse({\"id\": len(log)}, status_code=500)\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler logs fault a and counts one line. Customers get 500 and ID 1 for Dung.</p>\n<p>Sending details helps debugging. It also exposes internal data on a public screen.</p>\n<p>This uses mock line numbers. Real services should attach request IDs and restrict log access.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm ghi fault a rồi đếm một dòng. Khách nhận 500 kèm mã 1 để báo cho Dũng.</p>\n<p>Gửi lời lỗi giúp tìm nguyên nhân nhanh. Nhưng thông tin nội bộ sẽ hiện trên màn hình công cộng.</p>\n<p>Bài dùng số dòng giả. Máy thật nên gắn mã yêu cầu và giới hạn người đọc nhật ký.</p>",
+      "solutionExplanationHtml": "<p>For <code>a</code> the handler logs <code>fault a</code>. The list now has one item, so the public response carries ID 1 and status 500. A subsequent fault gets ID 2.</p>\n<p>The full error helps technicians during testing. On a public screen it reveals internal details that customers do not need.</p>\n<p>A list index works within one process. The station needs unique request IDs and restricted logs for reliable support across machines.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt <code>a</code> ghi <code>fault a</code> vào sổ. Độ dài lúc đó là 1 nên máy chỉ gửi số 1 cùng mã 500. Lượt <code>b</code> tiếp theo nhận số 2.</p>\n<p>Gửi nguyên lời lỗi giúp thợ tra nhanh khi thử máy. Nhưng màn hình công cộng sẽ lộ thông tin thiết bị mà khách không cần biết.</p>\n<p>Số dòng ở đây chỉ có nghĩa trong một tiến trình. Trạm thật cần mã yêu cầu duy nhất và nhật ký giới hạn người đọc để Dũng luôn tìm đúng lỗi.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You return the log because it exists. The screen needs one number.|||Bạn trả cả log vì có sẵn. Máy cần đúng một mã."
+          "loi": "You send the entire log. The customer needs one reference.|||Bạn gửi cả <code>log</code> vì sổ có sẵn. Khách chỉ cần số của lượt hiện tại."
         },
         {
-          "loi": "You count before logging. The first ID becomes zero.|||Bạn đếm trước khi ghi. Lỗi đầu sẽ mang mã 0."
+          "loi": "You count before appending. The first ticket becomes zero.|||Bạn đếm trước khi ghi vì muốn cấp số sớm. Lỗi đầu sẽ mang số 0."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Tuyet manages craft orders. Visitors can read the total. She needs the count kept internal.</p><h4>What you have</h4><p>staff represents verified permission. The handler ignores it.</p><h4>Requirements</h4><ul><li>Fix <code>GET /count</code> <code>with</code> required boolean staff.</li><li>Return 200 <code>with</code> <code>{\"count\": 4}</code> for staff and 403 <code>with</code> <code>{\"detail\": \"denied\"}</code> otherwise.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /count?staff=true</code></td><td><code>200 · {\"count\":4}</code></td></tr><tr><td><code>GET /count?staff=false</code></td><td><code>403 · {\"detail\":\"denied\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /count?staff=true for 200 {\"count\":4}.</p>",
-      "problemHtmlVi": "<p>Tuyết quản lý số đơn hàng thủ công. Trang khách cũng đọc được tổng số đơn. Cô muốn giữ số liệu trong nội bộ.</p><h4>Đã có sẵn</h4><p>staff mô phỏng quyền đã kiểm. Hàm đang bỏ qua cờ này.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /count</code> nhận staff boolean bắt buộc.</li><li>Trả 200 với <code>{\"count\": 4}</code> cho nhân viên, còn lại trả 403 với <code>{\"detail\": \"denied\"}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /count?staff=true</code></td><td><code>200 · {\"count\":4}</code></td></tr><tr><td><code>GET /count?staff=false</code></td><td><code>403 · {\"detail\":\"denied\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /count?staff=true để thấy 200 {\"count\":4}.</p>",
+      "problemHtml": "<p>A craft shop's order page reveals the day's total sales count. Tuyet wants that figure available only to staff. Hiding it on the screen would still leave it in the response.</p><h4>What you have</h4><p>The flag <code>staff</code> stands in for verified permission. The current handler returns four regardless of the flag.</p><h4>Requirements</h4><ul><li>Fix <code>GET /count</code> with required boolean query <code>staff</code>.</li><li>Return 200 with <code>{\"count\": 4}</code> for staff and 403 with <code>{\"detail\": \"denied\"}</code> otherwise. Let FastAPI return 422 when the flag is missing.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /count?staff=true</code></td><td><code>200 · {\"count\":4}</code></td></tr><tr><td><code>GET /count?staff=false</code></td><td><code>403 · {\"detail\":\"denied\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /count?staff=true</code> for <code>200 {\"count\":4}</code>.</p>",
+      "problemHtmlVi": "<p>Tuyết quản lý một xưởng thủ công. Khách tải trang đặt hàng và thấy cả tổng số đơn trong ngày. Cô cần giới hạn số liệu này cho nhân viên vì nó cho biết quy mô bán hàng của xưởng.</p><h4>Đã có sẵn</h4><p><code>staff</code> mô phỏng quyền đã kiểm. Hàm <code>count</code> hiện bỏ qua cờ này và trả tổng số 4 cho mọi người.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /count</code> nhận query <code>staff</code> kiểu boolean bắt buộc.</li><li>Trả 200 với <code>{\"count\": 4}</code> cho nhân viên và 403 với <code>{\"detail\": \"denied\"}</code> khi cờ sai. Thiếu cờ thì để FastAPI trả 422.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /count?staff=true</code></td><td><code>200 · {\"count\":4}</code></td></tr><tr><td><code>GET /count?staff=false</code></td><td><code>403 · {\"detail\":\"denied\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /count?staff=true</code> để thấy <code>200 {\"count\":4}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,8 +237,8 @@
         }
       ],
       "hintsJson": [
-        "Who may read?|||Ai được đọc?",
-        "Check the flag first.|||Hãy kiểm quyền nhân viên trước khi trả số liệu."
+        "Which line must come after the permission check?|||Hàm cần quyết định quyền trước dòng nào?",
+        "Distinguish a false value from a missing parameter.|||Hãy phân biệt cờ sai với việc thiếu hẳn tham số."
       ],
       "starterCodeJson": [
         {
@@ -254,8 +254,8 @@
           "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\n\n\n@app.get(\"/count\")\ndef count(staff: bool):\n    if not staff:\n        raise HTTPException(403, \"denied\")\n    return {\"count\": 4}\n"
         }
       ],
-      "solutionExplanationHtml": "<p><code>False</code> stops at 403. <code>True</code> returns a count of four.</p>\n<p>Hiding the number cleans up the page. The API reply still exposes it.</p>\n<p>The query flag is simulated. Real rights come from a session. Public order IDs should also avoid revealing totals.</p>",
-      "solutionExplanationHtmlVi": "<p>Với staff sai, hàm dừng ở 403. Với staff đúng, hàm trả tổng là 4.</p>\n<p>Bỏ số liệu khỏi giao diện giúp trang gọn. Khách vẫn có thể đọc phản hồi từ API.</p>\n<p>Cờ query chỉ là giả. Quyền thật phải lấy từ phiên, và mã đơn công khai cũng cần tránh tiết lộ số lượng.</p>",
+      "solutionExplanationHtml": "<p>FastAPI parses the flag. A visitor gets 403 before the count is returned. Staff get four, while a missing parameter fails validation before the handler runs.</p>\n<p>Hiding the display looks sufficient. The raw HTTP response would still carry the count to every visitor.</p>\n<p>The query flag is a stand-in. Real access depends on a verified session. Sequential public order IDs can also reveal sales volume.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI đọc <code>staff</code> trên URL và chuyển nó thành giá trị đúng sai trước khi gọi hàm. Khi <code>staff</code> là <code>false</code>, hàm dừng ở câu 403 trước khi gửi số liệu. Nhân viên nhận số 4, còn lượt thiếu cờ bị từ chối ngay lúc kiểm đầu vào.</p>\n<p>Ẩn con số trong giao diện có vẻ đủ vì khách không còn thấy nó. Tuyết vẫn gửi dữ liệu cho mọi người qua phản hồi HTTP.</p>\n<p>Cờ query chỉ dùng để mô phỏng. Quyền thật phải lấy từ phiên đã kiểm, và nhóm cũng nên tránh mã đơn tăng liên tiếp nếu số lượng đơn cần giữ kín.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -307,10 +307,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You use 401 for rejection. Identity is already known.|||Bạn trả 401 vì bị từ chối. Người dùng đã được xác thực."
+          "loi": "You use 401 for rejection. The caller is known but lacks permission.|||Bạn dùng 401 vì bị từ chối. Người dùng đã có danh tính nhưng thiếu quyền."
         },
         {
-          "loi": "You default staff to <code>true</code> for tests. A missing flag must give 422.|||Bạn mặc định staff đúng để dễ thử. Lượt thiếu cờ phải báo 422."
+          "loi": "You default to staff for testing. Missing input must give 422.|||Bạn mặc định <code>staff</code> đúng để dễ thử. Lượt thiếu cờ phải nhận 422."
         }
       ],
       "glossaryJson": []

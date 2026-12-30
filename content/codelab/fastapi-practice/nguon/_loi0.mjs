@@ -1,7 +1,7 @@
 export default `
 Bảng giờ phà
-Mi trực bến phà và phụ trách bảng điện tử. Có người nhập màu phà thay cho số hiệu, có máy lại gửi lệnh cập nhật khi chỉ cần xem. Mi muốn biết lần nào hàm boat thực sự được gọi.|Mi runs the ferry display. One visitor enters a colour instead of a number. Another device sends an update, so Mi wants to know which calls reach boat.
-Bạn dò phương thức và đường dẫn trước, rồi mới xét kiểu của number.|Check the method and path first, then the type of number.
+Mi trực bến phà và phụ trách bảng điện tử. Có người nhập màu phà thay cho số hiệu, có máy lại gửi lệnh cập nhật khi chỉ cần xem. Mi muốn biết lần nào hàm \`boat\` thực sự được gọi.|Mi runs the ferry display. One visitor enters a colour instead of a number. Another device sends an update, so Mi wants to know which calls reach boat.
+Bạn dò phương thức và đường dẫn trước, rồi mới xét kiểu của \`number\`.|Check the method and path first, then the type of \`number\`.
 Bạn thử tách lỗi chọn đường khỏi lỗi đọc số.|Separate a routing error from a bad number.
 GET với số 7 gọi boat và nhận 200. Chữ blue vẫn khớp đường nhưng không đổi được thành số nguyên nên nhận 422. POST gặp đường có thật nhưng sai phương thức nên nhận 405.|GET with 7 reaches boat and gets 200. Blue matches the path but fails integer parsing with 422. POST finds the path but gets 405 for the wrong method.
 Nếu Mi ghi nhận lượt tra bên trong boat, hai lần lỗi sẽ vắng mặt trong sổ. Đếm ở đó sẽ khiến bến tưởng chỉ có một máy gửi yêu cầu.|If Mi counts visits inside boat, both failures disappear from her log. The desk would think only one request arrived.
@@ -12,22 +12,22 @@ Bạn nghĩ POST cũng đọc được số 7. Đường này chỉ nhận GET.|
 Biển báo ở sân băng
 Linh phụ trách sân băng và muốn khách biết cửa đang mở trước khi đi tới. Bảng điện tử cần một câu trả lời mà máy đọc được. Nhân viên trực ca cũng cần tự thử đường này trên trang tài liệu.|Linh runs an ice rink. Visitors need to know if it is open before they set out. The display needs a machine-readable answer and staff need a way to try it.
 Bạn nhìn vào cách FastAPI nối một địa chỉ với hàm Python.|Look at how FastAPI connects an address to a Python function.
-Bạn kiểm lại phương thức đọc và kiểu của giá trị open.|Check the read method and the type of open.
+Bạn kiểm lại phương thức đọc và kiểu của giá trị \`open\`.|Check the read method and the type of \`open\`.
 Khi nạp main.py, FastAPI đăng ký rink cho GET /rink. Mỗi lượt gọi trả từ điển Python, rồi FastAPI đổi nó thành JSON, dạng dữ liệu mà bảng điện tử đọc được.|FastAPI registers rink for GET /rink when main.py loads. Each call returns a Python dictionary that FastAPI turns into JSON for the display.
-Nếu bạn gửi chữ true trong dấu nháy, bảng nhận chuỗi. Phần mềm kiểm kiểu nghiêm sẽ bỏ qua trạng thái và khách vẫn thấy thông tin cũ.|Quoted true is a string. A strict display may ignore it and keep showing the old state.
+Nếu bạn gửi chữ \`"true"\` trong dấu nháy, bảng nhận chuỗi. Phần mềm kiểm kiểu nghiêm sẽ bỏ qua trạng thái và khách vẫn thấy thông tin cũ.|Quoted true is a string. A strict display may ignore it and keep showing the old state.
 Linh có thể mở /docs để thử đường vừa thêm. Bản mô tả OpenAPI ở /openapi.json cũng phải có thao tác GET đó.|Linh can try the new route in /docs. The OpenAPI description at /openapi.json should list the same GET operation.
 Bạn chọn POST vì bảng đang gửi yêu cầu. Bảng chỉ đọc trạng thái nên nó dùng GET.|You pick POST because the sign sends a request. It reads the state with GET.
-Bạn nghĩ chữ true và giá trị đúng giống nhau. Máy đọc phân biệt chuỗi với boolean.|You treat the word true as a boolean. The client distinguishes strings from booleans.
+Bạn nghĩ chữ true và giá trị đúng giống nhau. Máy đọc phân biệt chuỗi với boolean.|You treat the word \`"true"\` as a boolean. The client distinguishes strings from booleans.
 
 Hóa đơn ở tiệm may
 Mai tính tiền nút áo theo chiếc. Máy tính tiền cũ gửi số lượng trên địa chỉ, máy mới gửi một tờ khai trong phần thân. Mai cần biết máy nào in được hóa đơn trước khi thay cả dàn máy.|Mai charges per button. The old till puts the count in the address and the new one sends a form in the body. Mai needs to know which till can print a bill.
-Bạn lần từ chữ ký hàm tới nơi FastAPI tìm buttons rồi mới tính tiền.|Trace the function signature to the source of buttons before doing the maths.
+Bạn lần từ chữ ký hàm tới nơi FastAPI tìm \`buttons\` rồi mới tính tiền.|Trace the function signature to the source of \`buttons\` before doing the maths.
 Bạn xem phần sau dấu hỏi và phần thân JSON có được đọc chung không.|Check whether FastAPI reads the query and JSON body together.
-Lượt đầu đổi chữ 4 thành số rồi nhân với 3, nên cost là 12. Lượt hai có chữ four nên nhận 422. Lượt cuối cũng nhận 422 vì thiếu buttons trong query, phần sau dấu hỏi.|The first call parses 4 and multiplies by 3, so cost is 12. The word four gives 422. The last call also gets 422 because buttons is missing from the query after the question mark.
-Nếu người viết máy mới chỉ đối chiếu tên trường, họ sẽ thấy buttons ở cả hai nơi. Khách vẫn phải chờ vì hàm tính tiền chưa được gọi.|The new till uses the right field name in the wrong place. The customer waits because the price function never runs.
+Lượt đầu đổi chữ 4 thành số rồi nhân với 3, nên \`cost\` là 12. Lượt hai có chữ four nên nhận 422. Lượt cuối cũng nhận 422 vì thiếu \`buttons\` trong query, phần sau dấu hỏi.|The first call parses 4 and multiplies by 3, so \`cost\` is 12. The word four gives 422. The last call also gets 422 because \`buttons\` is missing from the query after the question mark.
+Nếu người viết máy mới chỉ đối chiếu tên trường, họ sẽ thấy \`buttons\` ở cả hai nơi. Khách vẫn phải chờ vì hàm tính tiền chưa được gọi.|The new till uses the right field name in the wrong place. The customer waits because the price function never runs.
 Khi đổi cách gửi dữ liệu, bạn nên thử một hóa đơn thật từ mỗi đời máy. Trang /docs cho biết trường nào nằm ở đâu.|When changing the request format, try a bill from each till. The docs show where each field belongs.
 Bạn nhân chuỗi 4 với 3 nên đoán 444. FastAPI đã đổi kiểu trước phép nhân.|You expect 444 from repeating a string. FastAPI parses the number first.
-Bạn thấy POST nên tìm buttons trong JSON. Kiểu int đơn lẻ ở đây lấy từ query.|You look in JSON because this is POST. Here the plain integer comes from the query.
+Bạn thấy POST nên tìm \`buttons\` trong JSON. Kiểu int đơn lẻ ở đây lấy từ query.|You look in JSON because this is POST. Here the plain integer comes from the query.
 
 Sơn cho sân khấu
 Hậu phụ trách mua sơn cho đội dựng cảnh. Có hôm người đặt gõ chữ vào ô số lon, làm màn hình báo giá đứng lại. Hậu muốn biết ngay khi số lượng vượt sức chở của xe.|Hau buys paint for stage sets. A word in the quantity box once froze the price screen. He also needs to catch orders too large for the van.
@@ -81,7 +81,7 @@ Bạn dùng số 1 để biểu diễn bật. Bảng cần giá trị boolean tr
 
 Hai lần thêm tiền tố
 Hà dẫn khách đi xem tranh ở bảo tàng. Sau khi nhóm kỹ thuật tách bản đồ thành router riêng, mã trên vé dẫn tới trang 404. Hà cần tìm địa chỉ đang hoạt động để báo người in vé.|Ha guides visitors through a museum. After the map moved to its own router, the link on tickets gave 404. She needs the working address for the printer.
-Bạn lần từ include_router vào router rồi tới đường của layout.|Start at include_router, then follow the router to layout.
+Bạn lần từ \`include_router\` vào router rồi tới đường của layout.|Start at \`include_router\`, then follow the router to layout.
 Bạn đếm số lần tiền tố /art được ghép vào địa chỉ.|Count how many times the prefix /art is added.
 GET /map thiếu cả hai tiền tố nên nhận 404. GET /art/map vẫn thiếu một lần /art nên cũng nhận 404. GET /art/art/map khớp đủ và trả 200.|GET /map misses both prefixes and gets 404. GET /art/map still misses one and gets 404. GET /art/art/map matches and returns 200.
 Người tách mã tưởng hai chỗ khai tiền tố sẽ thay nhau. FastAPI ghép cả hai nên khách cầm vé cũ không mở được bản đồ.|The developer expected one prefix to replace the other. FastAPI joins both, so old tickets lead nowhere.

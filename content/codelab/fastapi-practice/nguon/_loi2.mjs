@@ -123,7 +123,7 @@ Ghi chú trống
 Cô Vân dạy nhạc và muốn xóa lời nhắc nghỉ giữa bài. Học trò gửi null nhưng lời nhắc vẫn hiện. Vân thử ba cách gửi để tìm nguyên nhân.|Van teaches music and wants to clear a rest reminder. Sending null leaves it visible. She tries three inputs.
 Bạn đọc giá trị mặc định rồi xét dữ liệu còn lại sau khi xuất model.|Read the default, then inspect the exported fields.
 Bạn phân biệt None với chuỗi rỗng.|Distinguish None from empty text.
-Lượt đầu thiếu note nên giữ rest. Lượt hai gửi null nhưng exclude_none bỏ trường đó nên vẫn giữ rest. Lượt ba gửi chuỗi rỗng và ghi đè thành công.|Omission keeps rest. Explicit null also keeps rest because exclude_none drops it. Empty text survives and replaces the note.
+Lượt đầu thiếu note nên giữ rest. Lượt hai gửi null nhưng \`exclude_none\` bỏ trường đó nên vẫn giữ rest. Lượt ba gửi chuỗi rỗng và ghi đè thành công.|Omission keeps rest. Explicit null also keeps rest because \`exclude_none\` drops it. Empty text survives and replaces the note.
 Nếu ứng dụng dùng null để xóa, học trò vẫn thấy lời nhắc cũ sau khi lưu.|If the app uses null to clear a note, students still see the old reminder.
 Bạn nên thống nhất với người viết giao diện ý nghĩa của từng cách gửi.|Agree with the screen team on the meaning of each input.
 Bạn nghĩ null luôn xóa. Bộ xuất bỏ qua None.|You expect null to clear the note. The export drops None.

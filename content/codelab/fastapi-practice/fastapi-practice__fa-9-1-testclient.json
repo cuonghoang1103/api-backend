@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Kien tests paint orders. Each test passes alone. Together they reveal old entries.</p><h4>What you have</h4><p>orders is shared within an app.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Trace each <code>POST</code> and record <code>GET /orders</code> <code>JSON</code>.</li></ul><pre><code>client.get(\"/orders\").json()\n\nclient.post('/order/red')\nclient.get(\"/orders\").json()\n\nclient.post('/order/red')\nclient.post('/order/blue')\nclient.get(\"/orders\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/orders\").json()</code></td><td><code>[]</code></td></tr><tr><td><code>client.post('/order/red')<br>client.get(\"/orders\").json()</code></td><td><code>[\"red\"]</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Kiên thử quầy đặt màu sơn. Hai lượt chạy riêng đều xanh. Khi thử liên tiếp, sổ có thêm màu cũ.</p><h4>Đã có sẵn</h4><p>orders được dùng chung trong ứng dụng.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo từng <code>POST</code> rồi ghi <code>JSON</code> từ <code>GET /orders</code>.</li></ul><pre><code>client.get(\"/orders\").json()\n\nclient.post('/order/red')\nclient.get(\"/orders\").json()\n\nclient.post('/order/red')\nclient.post('/order/blue')\nclient.get(\"/orders\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/orders\").json()</code></td><td><code>[]</code></td></tr><tr><td><code>client.post('/order/red')<br>client.get(\"/orders\").json()</code></td><td><code>[\"red\"]</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Kien tests a paint counter. Each test passes alone, yet the full suite shows a previous customer's order. He traces the lifetime of the order list.</p><h4>What you have</h4><p>The module creates <code>orders</code> once. The write route appends a color and the read route returns the list.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Follow the orders within each group. Record the color list from the final <code>GET /orders</code>.</li></ul><pre><code>client.get(\"/orders\").json()\n\nclient.post('/order/red')\nclient.get(\"/orders\").json()\n\nclient.post('/order/red')\nclient.post('/order/blue')\nclient.get(\"/orders\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/orders\").json()</code></td><td><code>[]</code></td></tr><tr><td><code>POST /order/red</code><br><code>client.get(\"/orders\").json()</code></td><td><code>[\"red\"]</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Kiên thử máy nhận đơn sơn. Mỗi ca chạy riêng đều đúng, nhưng khi chạy cả bộ, máy lại hiện đơn của khách trước. Anh cần biết khi nào danh sách được tạo lại.</p><h4>Đã có sẵn</h4><p><code>orders</code> nằm ngoài các hàm. <code>order</code> thêm màu vào sổ, còn <code>list_orders</code> trả toàn bộ danh sách.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Lần theo các lượt đặt hàng trong từng nhóm. Ghi danh sách màu từ lượt <code>GET /orders</code> cuối nhóm.</li></ul><pre><code>client.get(\"/orders\").json()\n\nclient.post('/order/red')\nclient.get(\"/orders\").json()\n\nclient.post('/order/red')\nclient.post('/order/blue')\nclient.get(\"/orders\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/orders\").json()</code></td><td><code>[]</code></td></tr><tr><td><code>POST /order/red</code><br><code>client.get(\"/orders\").json()</code></td><td><code>[\"red\"]</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "When is the list created?|||Sổ tạo lúc nào?",
-        "Do two calls share one list?|||Hai POST cùng nhóm có chung sổ không?"
+        "Does reading the register clear it?|||Lần đọc sổ có xóa dữ liệu không?",
+        "Do the last two writes share an app?|||Hai lượt đặt màu trong nhóm cuối chạy trên cùng ứng dụng hay hai ứng dụng?"
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\norders = []\n\n\n@app.post(\"/order/{item}\")\ndef order(item: str):\n    if item == \"none\":\n        raise HTTPException(409, \"empty\")\n    orders.append(item)\n    return {\"count\": len(orders)}\n\n\n@app.get(\"/orders\")\ndef list_orders():\n    return orders\n\n\ndef predict():\n    return [[], [\"red\"], [\"red\", \"blue\"]]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Group one gets []. Group two adds red and sees [\"red\"]. Group three adds both and sees [\"red\",\"blue\"].</p>\n<p>Expecting a fresh list per call hides old data. Later tests depend on earlier tests.</p>\n<p>A fixture can create a new app per test. Calls within one test share state.</p>",
-      "solutionExplanationHtmlVi": "<p>Nhóm đầu nhận []. Nhóm hai thêm red nên nhận [\"red\"]. Nhóm ba thêm red rồi blue nên thấy cả hai.</p>\n<p>Tưởng mỗi lượt có sổ mới khiến Kiên bỏ sót dữ liệu cũ. Test sau phụ thuộc test trước.</p>\n<p>Fixture có thể tạo ứng dụng mới cho từng test. Các lượt trong một test vẫn dùng chung trạng thái.</p>",
+      "solutionExplanationHtml": "<p>The empty register gives <code>[]</code>. The next group adds red and gets <code>[\"red\"]</code>. The last group posts red and then blue, so both appear in that order.</p>\n<p>A fresh function call can look like a fresh list. Tests based on that assumption can pass or fail depending on which ran first.</p>\n<p>A test fixture can build a fresh app for each test. Calls within one test should still share a register so that changes remain visible.</p>",
+      "solutionExplanationHtmlVi": "<p>Nhóm đầu chưa đặt gì nên trả <code>[]</code>. Nhóm hai thêm <code>red</code> nên có một màu. Nhóm cuối đặt <code>red</code> rồi <code>blue</code>, vì vậy cả hai màu xuất hiện theo thứ tự đó.</p>\n<p>Mỗi yêu cầu gọi lại hàm nên dễ tưởng danh sách cũng được tạo lại. Nếu viết test theo giả định ấy, Kiên sẽ thấy kết quả phụ thuộc vào thứ tự chạy.</p>\n<p>Nhóm có thể dùng fixture, tức đoạn chuẩn bị dữ liệu cho test, để tạo ứng dụng mới mỗi lần. Trong một test, các lượt gọi vẫn nên dùng cùng sổ để kiểm thay đổi.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You add all groups for a global variable. Each reloads the app.|||Bạn cộng cả ba nhóm vì thấy biến toàn cục. Mỗi nhóm nạp lại mã."
+          "loi": "You carry the global list across groups. Each group reloads the app.|||Bạn cộng cả ba nhóm vì thấy biến toàn cục. Mỗi nhóm nạp lại mã."
         },
         {
-          "loi": "You choose blue as the last order. append keeps red too.|||Bạn chọn blue vì đó là lượt cuối. append giữ cả red."
+          "loi": "You record the latest color only. Appending keeps previous entries.|||Bạn chỉ ghi màu cuối vì đó là lượt mới nhất. <code>append</code> giữ màu cũ."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Ha checks paint orders. A rejected order still enters the register. The courier prepares an unwanted can.</p><h4>What you have</h4><p>The API has <code>POST /order/none</code> and <code>GET /orders</code>. The test takes a <code>TestClient</code>.</p><h4>Requirements</h4><ul><li>Write check_order(client) to post /order/none and <code>assert</code> 409 <code>with</code> <code>{\"detail\": \"empty\"}</code>.</li><li>Check <code>GET /orders</code> returns []. Return <code>True</code> after all assertions pass.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>check_order(client)</code></td><td><code>true</code></td></tr><tr><td><code>def try_check():<br>    try: return check_order(client)<br>    except AssertionError: return False<br>orders.append('none')<br>try_check()</code></td><td><code>false</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /order/none for 409 with {\"detail\": \"empty\"}.</p>",
-      "problemHtmlVi": "<p>Hà kiểm máy nhận đơn sơn. Một đơn bị từ chối vẫn đi vào sổ. Người giao hàng chuẩn bị nhầm một thùng.</p><h4>Đã có sẵn</h4><p>API có <code>POST /order/none</code> và <code>GET /orders</code>. Hàm kiểm nhận <code>TestClient</code>.</p><h4>Yêu cầu</h4><ul><li>Viết check_order(client) gửi <code>POST /order/none</code> và kiểm 409 cùng <code>{\"detail\": \"empty\"}</code>.</li><li>Kiểm <code>GET /orders</code> trả []. Trả <code>True</code> khi mọi <code>assert</code> đạt.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>check_order(client)</code></td><td><code>true</code></td></tr><tr><td><code>def try_check():<br>    try: return check_order(client)<br>    except AssertionError: return False<br>orders.append('none')<br>try_check()</code></td><td><code>false</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /order/none để thấy 409 với {\"detail\": \"empty\"}.</p>",
+      "problemHtml": "<p>The paint desk rejects an order but the courier still prepares it. Ha finds that the API reports an error while writing the order to the register. She needs a test that checks both outcomes.</p><h4>What you have</h4><p>The app already accepts orders and lists them. Your function receives a <code>TestClient</code>. The correct version starts with an empty register.</p><h4>Requirements</h4><ul><li>Write <code>check_order(client)</code> to send <code>POST /order/none</code>. Assert status 409 and body <code>{\"detail\": \"empty\"}</code>.</li><li>Read <code>GET /orders</code> and assert that it returns <code>[]</code>. Return <code>True</code> only after all checks pass and let failures propagate.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>check_order(client)</code></td><td><code>true</code></td></tr><tr><td><code>def try_check():</code><br><code>    try: return check_order(client)</code><br><code>    except AssertionError: return False</code><br><code>orders.append('none')</code><br><code>try_check()</code></td><td><code>false</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /order/none for 409 with {\"detail\": \"empty\"}.</p>",
+      "problemHtmlVi": "<p>Hà kiểm máy nhận đơn sơn sau khi một khách báo đã hủy mà hàng vẫn được giao. Máy trả lỗi đúng nhưng sổ lại có thêm đơn bị từ chối. Hà muốn bộ test phát hiện cả hai phần của sự cố.</p><h4>Đã có sẵn</h4><p>API đã có <code>POST /order/{item}</code> và <code>GET /orders</code>. Máy chấm truyền một <code>TestClient</code> vào hàm kiểm, với sổ ban đầu trống trên bản đúng.</p><h4>Yêu cầu</h4><ul><li>Viết <code>check_order(client)</code> gửi <code>POST /order/none</code>. Dùng <code>assert</code> kiểm mã 409 và JSON <code>{\"detail\": \"empty\"}</code>.</li><li>Gọi <code>GET /orders</code> và kiểm JSON là <code>[]</code>. Trả <code>True</code> khi mọi phép kiểm đạt, để lỗi kiểm tra thoát ra khi trượt.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>check_order(client)</code></td><td><code>true</code></td></tr><tr><td><code>def try_check():</code><br><code>    try: return check_order(client)</code><br><code>    except AssertionError: return False</code><br><code>orders.append('none')</code><br><code>try_check()</code></td><td><code>false</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /order/none để thấy 409 với {\"detail\": \"empty\"}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,14 +134,14 @@
         }
       ],
       "hintsJson": [
-        "What follows a rejection?|||Sau lời từ chối cần kiểm gì?",
-        "Read the register through the client.|||Dùng client để đọc sổ."
+        "Which route does the courier use?|||Người giao hàng đọc dữ liệu từ đường nào?",
+        "Check the state after checking the refusal.|||Hãy kiểm cả hậu quả của lượt ghi sau khi đọc phản hồi lỗi."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "orders = []\n\n\n@app.post(\"/order/{item}\")\ndef order(item: str):\n    if item == \"none\":\n        raise HTTPException(409, \"empty\")\n    orders.append(item)\n    return {\"count\": len(orders)}\n\n\n@app.get(\"/orders\")\ndef list_orders():\n    return orders\n"
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\norders = []\n\n\n@app.post(\"/order/{item}\")\ndef order(item: str):\n    if item == \"none\":\n        raise HTTPException(409, \"empty\")\n    orders.append(item)\n    return {\"count\": len(orders)}\n\n\n@app.get(\"/orders\")\ndef list_orders():\n    return orders\n"
         }
       ],
       "solutionCodeJson": [
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\norders = []\n\n\n@app.post(\"/order/{item}\")\ndef order(item: str):\n    if item == \"none\":\n        raise HTTPException(409, \"empty\")\n    orders.append(item)\n    return {\"count\": len(orders)}\n\n\n@app.get(\"/orders\")\ndef list_orders():\n    return orders\n\n\ndef check_order(client):\n    reply = client.post(\"/order/none\")\n    assert reply.status_code == 409\n    assert reply.json() == {\"detail\": \"empty\"}\n    assert client.get(\"/orders\").json() == []\n    return True\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The test submits an order and checks status and <code>JSON</code>. It reads the register to confirm no order exists.</p>\n<p>Checking 409 alone is easy. An early write would still pass.</p>\n<p><code>TestClient</code> runs in memory. End-to-end tests can inspect the delivery queue too.</p>",
-      "solutionExplanationHtmlVi": "<p>Test gửi đơn rồi kiểm mã và <code>JSON</code>. Nó gọi đường đọc sổ để xác nhận chưa có đơn.</p>\n<p>Chỉ kiểm 409 dễ viết. Nếu máy ghi đơn trước khi báo lỗi, Hà vẫn thấy test xanh.</p>\n<p><code>TestClient</code> chạy trong bộ nhớ. Kiểm toàn hệ thống còn cần xem hàng giao việc có nhận nhầm đơn không.</p>",
+      "solutionExplanationHtml": "<p>The test sends <code>none</code> and checks the status and body. It then reads the register through the public API. A stray order makes the last assertion fail.</p>\n<p>Checking 409 alone confirms what the customer saw. An early write would still pass while the courier prepares an unwanted can.</p>\n<p>The grader changes replies or state to test your assertions. In production tests, Ha can also check the dispatch queue for an unwanted job.</p>",
+      "solutionExplanationHtmlVi": "<p>Test gửi mã <code>none</code> rồi so mã HTTP và JSON. Sau đó nó đọc sổ qua API và xác nhận danh sách vẫn trống. Nếu máy ghi nhầm đơn, phép kiểm cuối sẽ dừng hàm.</p>\n<p>Chỉ kiểm 409 trông đủ vì khách đã thấy lời từ chối. Nếu mã ghi đơn trước khi báo lỗi, test vẫn xanh trong lúc người giao hàng chuẩn bị nhầm thùng sơn.</p>\n<p>Ở đây máy chấm thay phản hồi hoặc dữ liệu để thử bộ kiểm. Khi làm thật, Hà còn có thể kiểm hàng đợi giao hàng để chắc đơn hỏng chưa được chuyển đi.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You check only empty. A wrong status can pass.|||Bạn chỉ kiểm chữ empty. Sai mã vẫn lọt qua."
+          "loi": "You check only <code>empty</code>. The wrong status could pass.|||Bạn chỉ tìm chữ <code>empty</code> vì nghĩ thế đủ. Mã sai vẫn lọt qua."
         },
         {
-          "loi": "You inspect orders directly. The public route may fail independently.|||Bạn đọc biến orders vì có sẵn. Đường đọc công khai có thể hỏng riêng."
+          "loi": "You inspect <code>orders</code> directly. The courier's read route can fail independently.|||Bạn đọc trực tiếp <code>orders</code> vì có sẵn. Đường đọc của người giao hàng cũng có thể hỏng."
         }
       ],
       "glossaryJson": []
@@ -224,38 +224,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Manh checks before locking up. The screen always says empty. The last order gets missed.</p><h4>What you have</h4><p>empty always returns <code>True</code>. orders holds accepted orders.</p><h4>Requirements</h4><ul><li>Fix <code>GET /empty</code> to return 200 <code>with</code> <code>{\"empty\": true}</code> for an empty register and <code>false</code> otherwise.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /empty</code></td><td><code>200 · {\"empty\":true}</code></td></tr><tr><td><code>client.post('/order/red')<br>GET /empty</code></td><td><code>200 · {\"empty\":false}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /empty for 200 {\"empty\":true}.</p>",
-      "problemHtmlVi": "<p>Mạnh kiểm sổ trước khi khóa quầy. Máy luôn báo hết đơn. Đơn cuối ngày bị bỏ quên.</p><h4>Đã có sẵn</h4><p>empty trả <code>True</code> cố định. orders chứa các đơn đã nhận.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /empty</code> để trả 200 với <code>{\"empty\": true}</code> khi sổ trống và <code>false</code> khi có đơn.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /empty</code></td><td><code>200 · {\"empty\":true}</code></td></tr><tr><td><code>client.post('/order/red')<br>GET /empty</code></td><td><code>200 · {\"empty\":false}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /empty để thấy 200 {\"empty\":true}.</p>",
+      "problemHtml": "<p>Manh closes the counter when the screen says there are no orders. Yesterday a can was left behind because the screen reported an empty register with one order left. He needs the flag to follow actual orders.</p><h4>What you have</h4><p>The list <code>orders</code> holds accepted colors. The code <code>none</code> is rejected. The current <code>empty</code> handler treats one order as an empty list. The field <code>pending</code> counts outstanding orders.</p><h4>Requirements</h4><ul><li>Fix <code>GET /empty</code> to return 200 with <code>{\"empty\": true, \"pending\": 0}</code> for an empty register. Otherwise set <code>empty</code> to <code>false</code> and put the order count in <code>pending</code>.</li><li>Keep the existing order routes.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /empty</code></td><td><code>200 · {\"empty\":true,\"pending\":0}</code></td></tr><tr><td><code>POST /order/red</code><br><code>GET /empty</code></td><td><code>200 · {\"empty\":false,\"pending\":1}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /empty</code> for <code>200 {\"empty\":true,\"pending\":0}</code>.</p>",
+      "problemHtmlVi": "<p>Mạnh đóng quầy khi màn hình báo đã hết đơn. Hôm qua một thùng sơn vẫn nằm chờ vì màn hình vẫn hiện sổ trống khi chỉ còn một đơn. Anh cần kiểm lại tình trạng sau mỗi lượt đặt.</p><h4>Đã có sẵn</h4><p><code>orders</code> chứa các màu đã nhận. <code>order</code> từ chối mã <code>none</code>, còn <code>empty</code> đang coi một đơn cũng là trống. Trường <code>pending</code> đếm số đơn còn chờ.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /empty</code> để trả 200 với <code>{\"empty\": true, \"pending\": 0}</code> khi sổ trống. Khi có đơn, trả <code>empty</code> là <code>false</code> và ghi số đơn vào <code>pending</code>.</li><li>Giữ các đường nhận và đọc đơn như cũ.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /empty</code></td><td><code>200 · {\"empty\":true,\"pending\":0}</code></td></tr><tr><td><code>POST /order/red</code><br><code>GET /empty</code></td><td><code>200 · {\"empty\":false,\"pending\":1}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /empty</code> để thấy <code>200 {\"empty\":true,\"pending\":0}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
           "input": "GET /empty",
-          "output": "[200, {'empty': True}]",
+          "output": "[200, {'empty': True, 'pending': 0}]",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "Which orders are saved?|||Đơn nào được ghi?",
-        "Inspect the current list.|||Hãy xét danh sách hiện tại."
+        "Does a rejected order change the register?|||Lượt bị từ chối có làm thay đổi sổ không?",
+        "Consider how Python treats an empty list in a condition.|||Hãy xét giá trị đúng sai của danh sách hiện tại."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\norders = []\n\n\n@app.post(\"/order/{item}\")\ndef order(item: str):\n    if item == \"none\":\n        raise HTTPException(409, \"empty\")\n    orders.append(item)\n    return {\"count\": len(orders)}\n\n\n@app.get(\"/orders\")\ndef list_orders():\n    return orders\n\n\n@app.get(\"/empty\")\ndef empty():\n    return {\"empty\": True}\n"
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\norders = []\n\n\n@app.post(\"/order/{item}\")\ndef order(item: str):\n    if item == \"none\":\n        raise HTTPException(409, \"empty\")\n    orders.append(item)\n    return {\"count\": len(orders)}\n\n\n@app.get(\"/orders\")\ndef list_orders():\n    return orders\n\n\n@app.get(\"/empty\")\ndef empty():\n    return {\"empty\": len(orders) <= 1, \"pending\": len(orders)}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\norders = []\n\n\n@app.post(\"/order/{item}\")\ndef order(item: str):\n    if item == \"none\":\n        raise HTTPException(409, \"empty\")\n    orders.append(item)\n    return {\"count\": len(orders)}\n\n\n@app.get(\"/orders\")\ndef list_orders():\n    return orders\n\n\n@app.get(\"/empty\")\ndef empty():\n    return {\"empty\": not orders}\n"
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\norders = []\n\n\n@app.post(\"/order/{item}\")\ndef order(item: str):\n    if item == \"none\":\n        raise HTTPException(409, \"empty\")\n    orders.append(item)\n    return {\"count\": len(orders)}\n\n\n@app.get(\"/orders\")\ndef list_orders():\n    return orders\n\n\n@app.get(\"/empty\")\ndef empty():\n    return {\"empty\": not orders, \"pending\": len(orders)}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Accepting red adds one order. empty sees an item and returns <code>false</code>.</p>\n<p><code>True</code> matches the first test. Manh would lock up <code>with</code> an order left.</p>\n<p>Test before and after writing. A single case cannot rule out a constant.</p>",
-      "solutionExplanationHtmlVi": "<p>Lượt nhận red thêm một đơn. empty thấy danh sách có phần tử nên trả <code>false</code>.</p>\n<p>Trả <code>True</code> khớp ca đầu. Mạnh sẽ khóa cửa khi còn đơn.</p>\n<p>Test nên thử trước và sau khi ghi. Một ca không phân biệt được giá trị cố định.</p>",
+      "solutionExplanationHtml": "<p>An accepted <code>red</code> order makes the list nonempty. The handler counts one order and returns <code>{\"empty\": false, \"pending\": 1}</code>. A rejected <code>none</code> leaves an empty register, so the flag stays true.</p>\n<p>The original check assumes the last order has already gone out. It works at zero and at two orders, so a test that skips the single-order case misses the error that makes Manh close early.</p>\n<p>A regression test should read before and after a successful write. A rejection case distinguishes a real order from an attempted one.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi khách đặt <code>red</code>, <code>order</code> thêm một phần tử. Hàm lấy độ dài danh sách làm <code>pending</code> và kiểm danh sách có trống không, nên trả <code>{\"empty\": false, \"pending\": 1}</code>. Nếu chỉ có lượt <code>none</code>, sổ vẫn trống và hàm trả đúng.</p>\n<p>Bản cũ dùng <code>&lt;= 1</code> vì người viết tưởng đơn cuối đã được giao khi quầy chuẩn bị đóng. Kiểm lúc mới mở và khi có hai đơn đều cho kết quả đúng. Chỉ khi còn đúng một đơn, màn hình mới báo trống khiến Mạnh đóng quầy quá sớm.</p>\n<p>Một ca hồi quy nên đọc trước và sau lượt ghi thành công. Thêm lượt bị từ chối giúp phân biệt đơn đã nhận với lần khách chỉ thử đặt.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -279,7 +279,7 @@
             },
             "goi": "reply(client.get(\"/empty\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
-            "mongDoi": "[200, {'empty': True}]"
+            "mongDoi": "[200, {'empty': True, 'pending': 0}]"
           },
           {
             "kiem": "goi",
@@ -289,7 +289,7 @@
             },
             "goi": "reply(client.get(\"/empty\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nclient.post('/order/red')",
-            "mongDoi": "[200, {'empty': False}]"
+            "mongDoi": "[200, {'empty': False, 'pending': 1}]"
           },
           {
             "kiem": "goi",
@@ -299,7 +299,17 @@
             },
             "goi": "reply(client.get(\"/empty\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nclient.post('/order/none')",
-            "mongDoi": "[200, {'empty': True}]"
+            "mongDoi": "[200, {'empty': True, 'pending': 0}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post('/order/red')\nclient.post('/order/blue')\nGET /empty",
+              "vi": "client.post('/order/red')\nclient.post('/order/blue')\nGET /empty"
+            },
+            "goi": "reply(client.get(\"/empty\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nclient.post('/order/red')\nclient.post('/order/blue')",
+            "mongDoi": "[200, {'empty': False, 'pending': 2}]"
           }
         ]
       },
@@ -307,10 +317,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You check the latest call. Previous orders remain.|||Bạn kiểm lần gọi gần nhất vì tưởng nó quyết định sổ. Đơn trước vẫn còn."
+          "loi": "You check the latest attempt. Earlier orders remain.|||Bạn xét lượt gần nhất vì nghĩ nó quyết định sổ. Đơn trước vẫn còn."
         },
         {
-          "loi": "You return a count. The terminal expects a boolean.|||Bạn trả số lượng vì dễ đếm. Máy cần boolean."
+          "loi": "You use the count for <code>empty</code> because Python treats zero as false. The screen needs a true flag at zero and the count in <code>pending</code>.|||Bạn dùng số đơn làm giá trị <code>empty</code> vì Python hiểu số 0 là sai. Màn hình cần cờ đúng khi số đơn bằng 0, còn số đếm nằm trong <code>pending</code>."
         }
       ],
       "glossaryJson": []

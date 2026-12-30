@@ -18,38 +18,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Bao counts scans in an orchard. The reader uses ten-second slots. He needs to locate the next boundary.</p><h4>What you have</h4><p>slot divides seconds by 10 using integer division.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Trace second and record the three <code>JSON</code> numbers from <code>GET /slot</code>.</li></ul><pre><code>client.get(\"/slot?second=8\").json()\n\nclient.get(\"/slot?second=9\").json()\n\nclient.get(\"/slot?second=10\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/slot?second=8\").json()</code></td><td><code>0</code></td></tr><tr><td><code>client.get(\"/slot?second=9\").json()</code></td><td><code>0</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Bảo đo lượt quét ở vườn trái cây. Máy chia thời gian thành ô mười giây. Anh muốn biết lượt nào bắt đầu ô mới.</p><h4>Đã có sẵn</h4><p>slot chia số giây cho 10 bằng phép chia nguyên.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo second rồi ghi ba số <code>JSON</code> từ <code>GET /slot</code>.</li></ul><pre><code>client.get(\"/slot?second=8\").json()\n\nclient.get(\"/slot?second=9\").json()\n\nclient.get(\"/slot?second=10\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/slot?second=8\").json()</code></td><td><code>0</code></td></tr><tr><td><code>client.get(\"/slot?second=9\").json()</code></td><td><code>0</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Bao's orchard scanner allows two scans per ten-second window. A visitor uses the last scan at second nine and can scan again at second ten. Bao wants to explain the one-second wait to the staff.</p><h4>What you have</h4><p>The route takes elapsed seconds in <code>second</code>. Each ten-second window starts at a multiple of ten. The field <code>reset_in</code> counts down to the next boundary.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>For each <code>GET /slot</code> call, calculate <code>window</code> first. Then work out the seconds to the next boundary and record both fields.</li></ul><pre><code>client.get(\"/slot?second=8\").json()\n\nclient.get(\"/slot?second=9\").json()\n\nclient.get(\"/slot?second=10\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/slot?second=8\").json()</code></td><td><code>{\"window\":0,\"reset_in\":2}</code></td></tr><tr><td><code>client.get(\"/slot?second=9\").json()</code></td><td><code>{\"window\":0,\"reset_in\":1}</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Bảo đặt máy quét ở vườn trái cây. Mỗi khách chỉ được quét hai lần trong một khoảng mười giây. Một khách vừa hết lượt ở giây thứ 9 mà sang giây thứ 10 đã quét được tiếp. Bảo cần giải thích cho nhân viên vì sao máy chỉ bắt khách đợi một giây.</p><h4>Đã có sẵn</h4><p><code>slot</code> nhận <code>second</code> tính từ lúc mở cửa. Máy chia thời gian thành từng khoảng 10 giây, bắt đầu từ giây 0. Trường <code>reset_in</code> cho biết còn bao nhiêu giây đến khoảng tiếp theo.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Với từng lượt <code>GET /slot</code>, tính số thứ tự <code>window</code> trước, rồi tính số giây đến mốc tiếp theo. Ghi cả hai trường trong JSON.</li></ul><pre><code>client.get(\"/slot?second=8\").json()\n\nclient.get(\"/slot?second=9\").json()\n\nclient.get(\"/slot?second=10\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/slot?second=8\").json()</code></td><td><code>{\"window\":0,\"reset_in\":2}</code></td></tr><tr><td><code>client.get(\"/slot?second=9\").json()</code></td><td><code>{\"window\":0,\"reset_in\":1}</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
           "input": "client.get(\"/slot?second=8\").json()",
-          "output": "0",
+          "output": "{'window': 0, 'reset_in': 2}",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "What does // discard?|||Dấu // bỏ phần nào?",
-        "Which slot contains 10?|||Mốc 10 thuộc ô nào?"
+        "Which seconds belong to the first window?|||Ô đầu bao gồm những giây nào?",
+        "Does `//` keep the quotient or remainder?|||Phép `//` giữ phần nguyên hay phần dư?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/slot\")\ndef slot(second: int):\n    return second // 10\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/slot\")\ndef slot(second: int):\n    window = second // 10\n    return {\"window\": window, \"reset_in\": (window + 1) * 10 - second}\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/slot\")\ndef slot(second: int):\n    return second // 10\n\n\ndef predict():\n    return [0, 0, 1]\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/slot\")\ndef slot(second: int):\n    window = second // 10\n    return {\"window\": window, \"reset_in\": (window + 1) * 10 - second}\n\n\ndef predict():\n    return [\n        {\"window\": 0, \"reset_in\": 2},\n        {\"window\": 0, \"reset_in\": 1},\n        {\"window\": 1, \"reset_in\": 10},\n    ]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Seconds 8 and 9 give 0. Second 10 divides evenly and gives 1.</p>\n<p>Rounding seems natural for time. It changes slots early and undercounts.</p>\n<p>Fixed windows allow bursts at edges. A token bucket spreads requests over time.</p>",
-      "solutionExplanationHtmlVi": "<p>Giây 8 và 9 cùng cho 0. Giây 10 chia hết cho 10 nên cho 1.</p>\n<p>Làm tròn nghe hợp lý khi đo thời gian. Máy lại chuyển ô sớm và đếm thiếu lượt.</p>\n<p>Cửa sổ cố định cho phép hai đợt sát mép. Xô token có thể trải đều lượt theo thời gian.</p>",
+      "solutionExplanationHtml": "<p>Integer division puts seconds eight and nine in window zero. The next boundary is ten, so the two waits are two seconds and one second. At ten the window changes to one and the next reset is at twenty, a full ten seconds away.</p>\n<p>Rounding to the nearest number would change windows halfway through. Visitors could scan again while the first window should still apply.</p>\n<p>Fixed windows still allow four scans around a boundary. A token bucket can refill gradually when the scanner needs smoother traffic.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở giây 8 và 9, phép chia nguyên cho 10 đều cho số thứ tự 0. Mốc tiếp theo là giây 10, nên hai lượt còn phải đợi lần lượt 2 và 1 giây. Khi đồng hồ sang giây 10, máy chuyển sang khoảng 1 và tính thời gian đến giây 20, tức còn 10 giây.</p>\n<p>Nếu làm tròn tới số gần nhất, máy sẽ đổi ô ngay giữa khoảng đầu. Bảo sẽ thấy khách được quét thêm khi lẽ ra còn phải đợi.</p>\n<p>Khách có thể quét hai lần ở giây 9 rồi thêm hai lần ở giây 10. Nếu muốn tránh bốn lượt dồn vào hai giây, đội của Bảo có thể cấp lại từng lượt sau mỗi năm giây.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -73,7 +73,7 @@
             },
             "goi": "[predict()[0], actual]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/slot?second=8\").json()",
-            "mongDoi": "[0, 0]"
+            "mongDoi": "[{'window': 0, 'reset_in': 2}, {'window': 0, 'reset_in': 2}]"
           },
           {
             "kiem": "goi",
@@ -83,7 +83,7 @@
             },
             "goi": "[predict()[1], actual]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/slot?second=9\").json()",
-            "mongDoi": "[0, 0]"
+            "mongDoi": "[{'window': 0, 'reset_in': 1}, {'window': 0, 'reset_in': 1}]"
           },
           {
             "kiem": "goi",
@@ -93,7 +93,7 @@
             },
             "goi": "[predict()[2], actual]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/slot?second=10\").json()",
-            "mongDoi": "[1, 1]"
+            "mongDoi": "[{'window': 1, 'reset_in': 10}, {'window': 1, 'reset_in': 10}]"
           }
         ]
       },
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You start at 1 for the first slot. Division starts at 0.|||Bạn đếm ô từ 1 vì có ô đầu. Phép chia bắt đầu ở 0."
+          "loi": "You start at 1 for the first slot. The quotient is zero at startup.|||Bạn đánh số từ 1 vì đây là ô đầu. Phép chia cho kết quả 0 ở giây đầu tiên."
         },
         {
-          "loi": "You use the remainder for the slot. It locates a point inside the slot.|||Bạn dùng phần dư để tìm ô. Phần dư chỉ vị trí trong ô."
+          "loi": "You expect zero seconds left at ten. The new window has already begun, so the next reset is ten seconds away.|||Bạn nghĩ đến đúng giây 10 thì <code>reset_in</code> bằng 0. Lúc đó máy đã sang khoảng mới nên còn 10 giây đến lần mở lượt tiếp theo."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Trang manages scans at an arcade. One card floods the reader. She needs a limit per visitor.</p><h4>What you have</h4><p>hits starts empty. second simulates seconds since opening.</p><h4>Requirements</h4><ul><li>Write <code>POST /scan/{user}</code> <code>with</code> nonnegative integer query second.</li><li>Allow two calls per user per ten-second slot from zero. Return 200 <code>with</code> <code>{\"left\": 1}</code> then <code>{\"left\": 0}</code>.</li><li>Further calls get 429 <code>with</code> <code>{\"detail\": \"wait\"}</code> and <code>Retry-After</code> in seconds to the next slot.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /scan/A?second=8</code></td><td><code>200 · {\"left\":1}</code></td></tr><tr><td><code>client.post(\"/scan/A?second=8\")<br>POST /scan/A?second=9</code></td><td><code>200 · {\"left\":0}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /scan/A?second=8 for 200 {\"left\":1}.</p>",
-      "problemHtmlVi": "<p>Trang cho khách quét thẻ vào khu trò chơi. Một thẻ gửi dồn làm máy chậm. Cô cần giới hạn riêng từng người.</p><h4>Đã có sẵn</h4><p>hits là từ điển trống. second mô phỏng số giây kể từ lúc mở cửa.</p><h4>Yêu cầu</h4><ul><li>Viết <code>POST /scan/{user}</code> nhận query second nguyên không âm.</li><li>Mỗi người được hai lượt trong từng ô 10 giây từ mốc 0. Trả 200 với <code>{\"left\": 1}</code> rồi <code>{\"left\": 0}</code>.</li><li>Từ lượt ba trả 429 với <code>{\"detail\": \"wait\"}</code> và header <code>Retry-After</code> bằng số giây tới ô kế.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /scan/A?second=8</code></td><td><code>200 · {\"left\":1}</code></td></tr><tr><td><code>client.post(\"/scan/A?second=8\")<br>POST /scan/A?second=9</code></td><td><code>200 · {\"left\":0}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /scan/A?second=8 để thấy 200 {\"left\":1}.</p>",
+      "problemHtml": "<p>An arcade terminal keeps retrying a scan, delaying everyone in line. Trang wants to limit each cardholder separately. The terminal also needs to know when a retry can succeed.</p><h4>What you have</h4><p>The dictionary <code>hits</code> starts empty. The query value <code>second</code> represents elapsed seconds and <code>user</code> identifies the cardholder.</p><h4>Requirements</h4><ul><li>Implement <code>POST /scan/{user}</code> with a string ID and nonnegative integer <code>second</code>.</li><li>Allow two scans per person in each ten-second window starting at zero. Return 200 with <code>{\"left\": 1}</code> then <code>{\"left\": 0}</code>.</li><li>Reject further scans in the window with 429 and <code>{\"detail\": \"wait\"}</code>. Set <code>Retry-After</code> to the seconds until the next window.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /scan/A?second=8</code></td><td><code>200 · {\"left\":1}</code></td></tr><tr><td><code>POST /scan/A?second=8</code><br><code>POST /scan/A?second=9</code></td><td><code>200 · {\"left\":0}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>POST /scan/A?second=8</code> for <code>200 {\"left\":1}</code>.</p>",
+      "problemHtmlVi": "<p>Trang phụ trách máy quét thẻ tại khu trò chơi. Một máy gửi lại liên tục khiến cả hàng phải đợi. Trang muốn giới hạn từng khách và báo chính xác lúc nào họ được thử lại.</p><h4>Đã có sẵn</h4><p><code>hits</code> là từ điển rỗng để đếm lượt. Query <code>second</code> giả lập số giây đã trôi qua, còn <code>user</code> là mã người quét.</p><h4>Yêu cầu</h4><ul><li>Viết <code>POST /scan/{user}</code> nhận mã chuỗi và <code>second</code> nguyên không âm.</li><li>Mỗi người được quét hai lần trong từng khoảng 10 giây, bắt đầu từ giây 0. Trả 200 với <code>{\"left\": 1}</code> rồi <code>{\"left\": 0}</code>.</li><li>Từ lượt ba trong cùng ô, trả 429 với <code>{\"detail\": \"wait\"}</code> và header <code>Retry-After</code> bằng số giây còn lại đến ô mới.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /scan/A?second=8</code></td><td><code>200 · {\"left\":1}</code></td></tr><tr><td><code>POST /scan/A?second=8</code><br><code>POST /scan/A?second=9</code></td><td><code>200 · {\"left\":0}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /scan/A?second=8</code> để thấy <code>200 {\"left\":1}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "What belongs in the counter key?|||Khóa đếm cần những gì?",
-        "Check the previous count before incrementing.|||Hãy xét số lượt cũ trước khi tăng."
+        "Which key should seconds 8 and 9 share?|||Hai lượt ở giây 8 và 9 có chung khóa nào?",
+        "Use the remainder after dividing by ten to find the next boundary.|||Hãy tính số giây còn lại từ phần dư của phép chia cho 10."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\nfrom fastapi.responses import JSONResponse\n\napp = FastAPI()\n\nhits = {}\n\n\n@app.post(\"/scan/{user}\")\ndef scan(user: str, second: int):\n    window = second // 10\n    key = (user, window)\n    count = hits.get(key, 0)\n    if count >= 2:\n        return JSONResponse(\n            {\"detail\": \"wait\"},\n            status_code=429,\n            headers={\"Retry-After\": str(10 - second % 10)},\n        )\n    hits[key] = count + 1\n    return {\"left\": 1 - count}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>A's third scan at 9 finds two earlier calls. It returns 429 and asks for one second.</p>\n<p>One shared count saves space. B would be blocked by A's activity.</p>\n<p>Three workers have separate dictionaries. A real gate needs a shared atomic counter.</p>",
-      "solutionExplanationHtmlVi": "<p>Lượt thứ ba của A lúc 9 thấy bộ đếm đã bằng 2. Hàm trả 429 và hẹn một giây nữa.</p>\n<p>Đếm chung tiết kiệm bộ nhớ. Nhưng B sẽ bị chặn vì A đã dùng hết lượt.</p>\n<p>Ba worker có ba từ điển riêng. Cổng thật cần bộ đếm chung với thao tác tăng nguyên tử.</p>",
+      "solutionExplanationHtml": "<p>At second 9 the third scan finds two hits for A in window zero. The handler returns 429 and a one-second delay. At second 10 a new key allows another scan.</p>\n<p>A single counter per window saves space. Once A uses both scans, B would be refused without having scanned at all.</p>\n<p>Three workers with private counters could admit six scans. A shared counter must check and increment atomically.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở giây 8 và 9, phép chia nguyên cho 10 đều cho 0 nên hai lượt đầu của A dùng chung khóa <code>(\"A\", 0)</code>. Lượt thứ ba ở giây 9 đọc được số 2 từ <code>hits</code>. Hàm trả 429 và đặt <code>Retry-After</code> bằng 1 vì còn một giây đến mốc 10. Sang giây 10, khóa mới chưa có lượt nào nên A được quét tiếp.</p>\n<p>Dùng mỗi số ô làm khóa giúp bảng nhỏ hơn. Nhưng khi A dùng hết hai lượt, B cũng bị chặn dù chưa quét lần nào.</p>\n<p>Mỗi worker có bộ nhớ riêng nên ba tiến trình có thể cho A sáu lượt. Nếu dùng Redis, nhóm cần kiểm hạn mức và tăng bộ đếm trong cùng một thao tác để hai máy không cùng cấp lượt cuối.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -234,10 +234,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You count by second because input uses seconds. Slots last ten seconds.|||Bạn đếm theo giây vì dữ liệu là giây. Mỗi ô kéo dài 10 giây."
+          "loi": "You count by second because that is the input. That allows two scans every second.|||Bạn đếm theo giây vì đó là đầu vào. Máy sẽ cho hai lượt mỗi giây."
         },
         {
-          "loi": "You return 10 for the full slot. Only the remainder matters.|||Bạn trả 10 vì cửa sổ dài 10. Khách chỉ cần đợi phần còn lại."
+          "loi": "You return ten for the window length. At second nine only one second remains.|||Bạn trả 10 vì ô dài mười giây. Khách ở giây 9 chỉ cần chờ một giây."
         }
       ],
       "glossaryJson": []
@@ -254,8 +254,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Thinh counts by sending terminal. One terminal claims another address. The desk charges the wrong visitor.</p><h4>What you have</h4><p>address simulates the immediate peer. Only relay is a trusted proxy.</p><h4>Requirements</h4><ul><li>Fix <code>GET /peer/{address}</code> to return 200 <code>with</code> <code>{\"key\": \"red\"}</code> for red.</li><li>Use <code>X-Forwarded-For</code> only for relay <code>with</code> a nonempty header.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /peer/red</code></td><td><code>200 · {\"key\":\"red\"}</code></td></tr><tr><td><code>reply(client.get(\"/peer/red\",headers={\"X-Forwarded-For\":\"blue\"}))</code></td><td><code>200 · {\"key\":\"red\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /peer/red for 200 {\"key\":\"red\"}.</p>",
-      "problemHtmlVi": "<p>Thịnh đếm lượt theo máy gửi. Một máy tự khai địa chỉ khác. Quầy tính nhầm lượt của khách bên cạnh.</p><h4>Đã có sẵn</h4><p>address giả lập địa chỉ bên nối trực tiếp. Chỉ relay là proxy tin cậy.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /peer/{address}</code> để trả 200 với <code>{\"key\": \"red\"}</code> cho red.</li><li>Chỉ dùng <code>X-Forwarded-For</code> khi address là relay và header có giá trị.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /peer/red</code></td><td><code>200 · {\"key\":\"red\"}</code></td></tr><tr><td><code>reply(client.get(\"/peer/red\",headers={\"X-Forwarded-For\":\"blue\"}))</code></td><td><code>200 · {\"key\":\"red\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /peer/red để thấy 200 {\"key\":\"red\"}.</p>",
+      "problemHtml": "<p>Thinh tracks scans by terminal. A terminal supplied another visitor's address and the desk charged that visitor's quota. Thinh needs to know which forwarded information to trust.</p><h4>What you have</h4><p>The path value <code>address</code> represents the immediate peer. Only <code>relay</code> is trusted. The current handler accepts <code>X-Forwarded-For</code> from everyone.</p><h4>Requirements</h4><ul><li>Fix <code>GET /peer/{address}</code> to return 200 with the address in <code>key</code>.</li><li>Use a nonempty forwarded header only from <code>relay</code>. A direct request from <code>red</code> gets <code>{\"key\": \"red\"}</code> even if it claims <code>blue</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /peer/red</code></td><td><code>200 · {\"key\":\"red\"}</code></td></tr><tr><td><code>reply(client.get(\"/peer/red\",headers={\"X-Forwarded-For\":\"blue\"}))</code></td><td><code>200 · {\"key\":\"red\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /peer/red</code> for <code>200 {\"key\":\"red\"}</code>.</p>",
+      "problemHtmlVi": "<p>Thịnh tính lượt quét theo máy gửi. Một máy khai địa chỉ của khách bên cạnh và quầy cộng nhầm lượt cho người đó. Anh cần phân biệt lời khai của máy khách với thông tin do cổng chuyển tiếp cung cấp.</p><h4>Đã có sẵn</h4><p><code>address</code> giả lập bên nối trực tiếp. Chỉ <code>relay</code> là proxy tin cậy. Hàm <code>peer</code> đang nhận <code>X-Forwarded-For</code> từ bất kỳ máy nào.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /peer/{address}</code> để trả 200 với trường <code>key</code> chứa địa chỉ dạng chuỗi.</li><li>Chỉ dùng header khi bên nối là <code>relay</code> và header có giá trị. Với <code>red</code>, trả <code>{\"key\": \"red\"}</code> dù máy khai <code>blue</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /peer/red</code></td><td><code>200 · {\"key\":\"red\"}</code></td></tr><tr><td><code>reply(client.get(\"/peer/red\",headers={\"X-Forwarded-For\":\"blue\"}))</code></td><td><code>200 · {\"key\":\"red\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /peer/red</code> để thấy <code>200 {\"key\":\"red\"}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -267,8 +267,8 @@
         }
       ],
       "hintsJson": [
-        "Who can send the header?|||Ai có thể gửi header?",
-        "Check the immediate peer first.|||Kiểm bên nối trực tiếp trước."
+        "Who made the immediate connection?|||Ai thực sự gửi yêu cầu tới máy chủ?",
+        "Check both the sender and the header value.|||Hãy xét cả nguồn gửi và giá trị header."
       ],
       "starterCodeJson": [
         {
@@ -284,8 +284,8 @@
           "code": "from fastapi import FastAPI, Header\n\napp = FastAPI()\n\n\n@app.get(\"/peer/{address}\")\ndef peer(address: str, x_forwarded_for: str | None = Header(None)):\n    if address == \"relay\" and x_forwarded_for:\n        return {\"key\": x_forwarded_for}\n    return {\"key\": address}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>For red the handler keeps red despite blue in the header. For relay it accepts blue from the proxy.</p>\n<p>The header identifies clients behind a proxy. Trusting everyone misattributes requests.</p>\n<p>The path is simulated input. Real servers use peer addresses and trusted proxy settings.</p>",
-      "solutionExplanationHtmlVi": "<p>Với red, hàm giữ red dù header ghi blue. Với relay, hàm dùng blue do proxy chuyển tới.</p>\n<p>Tin header giúp thấy khách sau proxy. Nếu tin mọi máy, Thịnh có thể tính nhầm người.</p>\n<p>Địa chỉ đường dẫn chỉ là dữ liệu giả. Máy thật lấy địa chỉ kết nối và cấu hình proxy được tin cậy.</p>",
+      "solutionExplanationHtml": "<p>A direct request from <code>red</code> fails the trust check and keeps <code>red</code>. The same header from <code>relay</code> yields <code>blue</code>. Without that header the proxy name remains the key.</p>\n<p>Forwarded addresses distinguish clients behind a proxy. Trusting a direct caller lets one visitor consume another's quota.</p>\n<p>This exercise models one address. Real services use the connection peer and a trusted proxy list, with rules for the chain of addresses supplied by the gateway.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi <code>red</code> gửi <code>blue</code>, điều kiện đầu sai nên hàm giữ <code>red</code>. Nếu chính <code>relay</code> chuyển thông tin ấy, hàm dùng <code>blue</code>. Khi proxy không gửi header, hàm trả tên proxy.</p>\n<p>Tin header giúp phân biệt khách phía sau cổng. Nếu tin cả máy nối trực tiếp, Thịnh có thể trừ lượt của người chưa tới quầy.</p>\n<p>Bài dùng tên giả và một địa chỉ duy nhất. Máy thật lấy địa chỉ từ kết nối, cấu hình proxy đáng tin và xử lý chuỗi địa chỉ theo cách cổng thực sự ghi.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -347,10 +347,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You always use address for safety. All clients behind relay share a key.|||Bạn luôn dùng address để tránh giả mạo. Mọi khách sau relay sẽ chung một khóa."
+          "loi": "You always use <code>address</code> for safety. Everyone behind the gateway shares a limit.|||Bạn luôn lấy <code>address</code> để tránh khai sai. Khách qua cùng cổng sẽ chung hạn mức."
         },
         {
-          "loi": "You trust the standard header name. Any client can send it.|||Bạn tin header vì tên chuẩn. Bất kỳ máy nào cũng có thể gửi nó."
+          "loi": "You trust the standard header name. Any client can send it.|||Bạn tin header vì tên đã chuẩn hóa. Bất kỳ máy khách nào cũng gửi được tên đó."
         }
       ],
       "glossaryJson": []

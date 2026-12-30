@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Tu tests a map reader. Before opening it reports unavailable. She wants to know when the test starts it.</p><h4>What you have</h4><p>lifespan sets ready on entry and clears it on exit.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Follow the <code>with</code> block and record three <code>GET /ready</code> values.</li></ul><pre><code>client.get(\"/ready\").json()\n\nwith TestClient(app) as opened:\n    seen = opened.get('/ready').json()\nseen\n\nwith TestClient(app): pass\nclient.get(\"/ready\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/ready\").json()</code></td><td><code>false</code></td></tr><tr><td><code>with TestClient(app) as opened:<br>    seen = opened.get('/ready').json()<br>seen</code></td><td><code>true</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Tú thử máy đọc bản đồ. Trước giờ mở cửa màn hình báo chưa sẵn sàng. Cô muốn biết lúc nào bộ thử bật máy.</p><h4>Đã có sẵn</h4><p>lifespan bật ready khi vào và tắt khi ra.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo khối <code>with</code> rồi ghi ba giá trị từ <code>GET /ready</code>.</li></ul><pre><code>client.get(\"/ready\").json()\n\nwith TestClient(app) as opened:\n    seen = opened.get('/ready').json()\nseen\n\nwith TestClient(app): pass\nclient.get(\"/ready\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/ready\").json()</code></td><td><code>false</code></td></tr><tr><td><code>with TestClient(app) as opened:<br>    seen = opened.get('/ready').json()<br>seen</code></td><td><code>true</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Tu creates a test client for a map kiosk and immediately sees a failed readiness check. She expected the startup code to have run. She compares three ways of using the client.</p><h4>What you have</h4><p>The lifespan handler sets the readiness flag on entry and clears it on exit. The route reads that flag directly.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Trace each group from client creation to the last expression. For the middle group record the value saved in <code>seen</code>.</li></ul><pre><code>client.get(\"/ready\").json()\n\nwith TestClient(app) as opened:\n    seen = opened.get('/ready').json()\nseen\n\nwith TestClient(app):\n    opened = app.state.ready\nclient.get(\"/ready\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/ready\").json()</code></td><td><code>false</code></td></tr><tr><td><code>with TestClient(app) as opened:</code><br><code>    seen = opened.get('/ready').json()</code><br><code>seen</code></td><td><code>true</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Tú thử máy đọc bản đồ trước giờ mở cửa. Trang kiểm tra báo chưa sẵn sàng dù cô vừa tạo một <code>TestClient</code>. Cô muốn biết lúc nào ứng dụng thực sự chạy phần khởi động.</p><h4>Đã có sẵn</h4><p>Hàm <code>lifespan</code> quản lý lúc mở và đóng ứng dụng. Nó bật <code>app.state.ready</code> trước <code>yield</code> và tắt cờ khi thoát khỏi khối. Hàm <code>ready</code> trả giá trị hiện tại của cờ này.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Theo từng nhóm từ lúc tạo client đến khi đọc kết quả. Ở nhóm giữa, hãy ghi giá trị đã lưu trong <code>seen</code>.</li></ul><pre><code>client.get(\"/ready\").json()\n\nwith TestClient(app) as opened:\n    seen = opened.get('/ready').json()\nseen\n\nwith TestClient(app):\n    opened = app.state.ready\nclient.get(\"/ready\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/ready\").json()</code></td><td><code>false</code></td></tr><tr><td><code>with TestClient(app) as opened:</code><br><code>    seen = opened.get('/ready').json()</code><br><code>seen</code></td><td><code>true</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Does a plain client run lifespan?|||client thường có chạy lifespan không?",
-        "Is seen read before or after exit?|||seen được đọc trước hay sau khi thoát khối?"
+        "Does constructing a client enter its context?|||Tạo client có giống với bước vào khối `with TestClient(app)` không?",
+        "When was the value of `seen` captured?|||Khi đọc `seen`, giá trị được lấy từ lúc nào?"
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from contextlib import asynccontextmanager\n\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n\n@asynccontextmanager\nasync def lifespan(app):\n    app.state.ready = True\n    yield\n    app.state.ready = False\n\n\napp = FastAPI(lifespan=lifespan)\napp.state.ready = False\n\n\n@app.get(\"/ready\")\ndef ready():\n    return app.state.ready\n\n\ndef predict():\n    return [False, True, False]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The first call gives <code>false</code>. Inside <code>with</code> the reader is ready, so seen is <code>true</code>. On exit it is <code>false</code> again.</p>\n<p>Creating <code>TestClient</code> seems enough. Tu would test before data loads.</p>\n<p><code>ASGITransport</code> also skips lifespan. Async tests must manage startup and shutdown separately.</p>",
-      "solutionExplanationHtmlVi": "<p>Lượt đầu trả <code>false</code>. Trong <code>with</code> máy bật nên seen là <code>true</code>. Ra khỏi khối thì ready lại là <code>false</code>.</p>\n<p>Tạo <code>TestClient</code> có vẻ đủ để mở máy. Tú sẽ thử lúc dữ liệu chưa nạp.</p>\n<p><code>ASGITransport</code> cũng không tự chạy lifespan. Test async cần quản lý bước mở và đóng riêng.</p>",
+      "solutionExplanationHtml": "<p>The plain client leaves the flag false. Inside the context, startup sets it to true and the second group saves that value. The final group exits before reading and gets false again.</p>\n<p>The ability to call a route makes construction look like startup. Tu could test the map reader before any map data loads.</p>\n<p>An async test using <code>ASGITransport</code> needs separate lifespan management. Checking state during and after the context can reveal a resource left open.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu dùng client thường nên cờ vẫn sai. Nhóm hai vào khối <code>with TestClient(app)</code>, ứng dụng bật cờ và lưu <code>True</code> vào <code>seen</code>. Nhóm ba đã ra khỏi khối trước lúc gọi nên nhận <code>False</code>.</p>\n<p>Tạo <code>TestClient</code> trông giống khởi động máy vì đã gọi được API. Nếu bỏ khối quản lý vòng đời, Tú có thể thử đường đọc khi bản đồ chưa được nạp.</p>\n<p>Với <code>AsyncClient</code> và <code>ASGITransport</code>, nhóm cũng cần quản lý lifespan riêng. Một phép kiểm trong lúc chạy và một phép kiểm sau khi đóng giúp phát hiện tài nguyên chưa được dọn.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -88,11 +88,11 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "with TestClient(app): pass\nclient.get(\"/ready\").json()",
-              "vi": "with TestClient(app): pass\nclient.get(\"/ready\").json()"
+              "en": "with TestClient(app):\n    opened = app.state.ready\nclient.get(\"/ready\").json()",
+              "vi": "with TestClient(app):\n    opened = app.state.ready\nclient.get(\"/ready\").json()"
             },
             "goi": "[predict()[2], actual]",
-            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nwith TestClient(app): pass\nactual = client.get(\"/ready\").json()",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nwith TestClient(app):\n    opened = app.state.ready\nactual = client.get(\"/ready\").json()",
             "mongDoi": "[False, False]"
           }
         ]
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You keep <code>true</code> because startup ran. The block exited.|||Bạn chọn <code>true</code> cho lượt cuối vì từng mở. Khối đã đóng."
+          "loi": "You keep the startup value for the last call. Shutdown has reset it.|||Bạn chọn đúng cho lượt cuối vì máy từng mở. Bước đóng đã đổi cờ."
         },
         {
-          "loi": "You choose <code>false</code> after shutdown. seen holds the earlier value.|||Bạn đọc seen sau khi tắt và chọn <code>false</code>. Biến giữ kết quả trước đó."
+          "loi": "You reread the flag after shutdown. The saved value still reflects the earlier call.|||Bạn đọc lại cờ thay vì <code>seen</code> vì khối đã đóng. Biến ấy giữ kết quả cũ."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Nghia assigns a telescope. Two stations can request it together. The losing station needs to reschedule.</p><h4>What you have</h4><p>remaining starts at 1. asyncio allows yielding control.</p><h4>Requirements</h4><ul><li>Write async <code>POST /claim</code>. Await asyncio.sleep(0), then check and decrement together.</li><li>Return 200 <code>with</code> <code>{\"left\": 0}</code> or 409 <code>with</code> <code>{\"detail\": \"gone\"}</code> when empty.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /claim</code></td><td><code>200 · {\"left\":0}</code></td></tr><tr><td><code>client.post('/claim')<br>POST /claim</code></td><td><code>409 · {\"detail\":\"gone\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /claim for 200 {\"left\":0}.</p>",
-      "problemHtmlVi": "<p>Nghĩa cấp kính thiên văn cho người quan sát. Hai trạm có thể đặt cùng lúc. Trạm thua cần biết ngay để đổi lịch.</p><h4>Đã có sẵn</h4><p>remaining là số kính còn lại, ban đầu bằng 1. asyncio cho phép tạm nhường lượt.</p><h4>Yêu cầu</h4><ul><li>Viết <code>POST /claim</code> bất đồng bộ. Chờ asyncio.sleep(0) rồi kiểm và trừ một kính liền nhau.</li><li>Trả 200 với <code>{\"left\": 0}</code> hoặc 409 với <code>{\"detail\": \"gone\"}</code> nếu hết.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /claim</code></td><td><code>200 · {\"left\":0}</code></td></tr><tr><td><code>client.post('/claim')<br>POST /claim</code></td><td><code>409 · {\"detail\":\"gone\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /claim để thấy 200 {\"left\":0}.</p>",
+      "problemHtml": "<p>Two observatories booked the same loan telescope last week. Both received confirmations and discovered the clash at pickup. Nghia needs a single successful booking even when both requests arrive together.</p><h4>What you have</h4><p>The counter <code>remaining</code> starts at one. The test client can run two requests together on one event loop using <code>client.together</code>.</p><h4>Requirements</h4><ul><li>Implement async <code>claim</code> at <code>POST /claim</code> with no body.</li><li>Await <code>asyncio.sleep(0)</code> before checking stock. If available, deduct one immediately and return 200 with <code>{\"left\": 0}</code>.</li><li>When empty leave the count at zero and return 409 with <code>{\"detail\": \"gone\"}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /claim</code></td><td><code>200 · {\"left\":0}</code></td></tr><tr><td><code>POST /claim</code><br><code>POST /claim</code></td><td><code>409 · {\"detail\":\"gone\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>POST /claim</code> for <code>200 {\"left\":0}</code>.</p>",
+      "problemHtmlVi": "<p>Câu lạc bộ thiên văn chỉ còn một kính cho mượn. Tuần trước hai trạm cùng đặt được chiếc kính ấy rồi mới phát hiện trùng lịch khi đến nhận. Nghĩa cần máy xác nhận cho đúng một trạm và báo hết ngay cho trạm còn lại.</p><h4>Đã có sẵn</h4><p><code>remaining</code> bắt đầu bằng 1. <code>asyncio</code> cho phép hàm nhường lượt để yêu cầu khác chạy. Bạn có thể dùng <code>client.together</code> để thử hai lượt cùng lúc trong một vòng lặp sự kiện.</p><h4>Yêu cầu</h4><ul><li>Viết hàm bất đồng bộ <code>claim</code> cho <code>POST /claim</code>, không nhận body.</li><li>Chờ <code>asyncio.sleep(0)</code> trước khi kiểm số kính. Nếu còn, trừ một ngay rồi trả 200 với <code>{\"left\": 0}</code>.</li><li>Nếu đã hết, giữ nguyên số 0 và trả 409 với <code>{\"detail\": \"gone\"}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /claim</code></td><td><code>200 · {\"left\":0}</code></td></tr><tr><td><code>POST /claim</code><br><code>POST /claim</code></td><td><code>409 · {\"detail\":\"gone\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /claim</code> để thấy <code>200 {\"left\":0}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Is there a wait between check and write?|||Có điểm chờ nào giữa kiểm và ghi?",
-        "Try two calls with client.together.|||Hãy thử hai yêu cầu bằng client.together."
+        "Where can the other request run?|||Lúc nào yêu cầu thứ hai có thể chạy xen vào?",
+        "Keep the check and decrement together without a wait.|||Hãy giữ bước kiểm và bước trừ liền nhau, không chờ ở giữa."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "import asyncio\n\nfrom fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nremaining = 1\n\n\n@app.post(\"/claim\")\nasync def claim():\n    global remaining\n    await asyncio.sleep(0)\n    if remaining == 0:\n        raise HTTPException(409, \"gone\")\n    remaining -= 1\n    return {\"left\": remaining}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Both calls yield and resume. The first takes the last item and the second gets 409.</p>\n<p>Reading before waiting looks convenient. Both stations may see 1 and book the same telescope.</p>\n<p><code>client.together</code> simulates one loop. Multiple workers need a shared transaction.</p>",
-      "solutionExplanationHtmlVi": "<p>Hai lượt nhường quyền rồi chạy tiếp. Lượt đầu trừ xuống 0, lượt sau thấy hết và trả 409.</p>\n<p>Đọc trước rồi chờ nghe tiện. Hai trạm có thể cùng thấy 1 và nhận cùng kính.</p>\n<p><code>client.together</code> mô phỏng một vòng lặp. Nhiều worker cần giao dịch chung để bảo vệ lượt cấp.</p>",
+      "solutionExplanationHtml": "<p>Both requests yield at <code>await asyncio.sleep(0)</code>. The first one to resume checks and decrements without yielding again. The second sees zero, so only one station gets 200 and the other gets 409.</p>\n<p>Checking early could save a wait on an empty shelf. With one telescope left, both requests could read one before either subtracts it and both would confirm a booking.</p>\n<p>This works on one event loop. Separate workers have separate copies of the counter. A real inventory service can check and decrement the shared row in one database statement.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai yêu cầu nhường lượt ở <code>await asyncio.sleep(0)</code> rồi lần lượt chạy tiếp. Từ lúc kiểm <code>remaining</code> đến lúc trừ không còn lệnh <code>await</code> nào. Vòng lặp sự kiện chỉ chuyển sang lượt kia khi hàm nhường quyền chạy, nên trạm đầu lấy kính và trạm sau thấy 0. Máy trả 200 cho trạm đầu và 409 cho trạm sau.</p>\n<p>Đọc số kính trước khi chờ có vẻ tiết kiệm công nếu kho đã hết. Khi còn một chiếc, cả hai trạm cùng đọc được 1 rồi mới nhường lượt, nên cả hai đều tin mình đã đặt được.</p>\n<p>Ở đây chỉ có một vòng lặp sự kiện. Nếu chạy nhiều worker, mỗi tiến trình giữ một bản <code>remaining</code> riêng. Kho thật cần kiểm và trừ trong một câu lệnh cơ sở dữ liệu dùng chung.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You reset to 1 for a new shift. The next call still gets a telescope.|||Bạn đặt lại 1 vì muốn mở ca mới. Lượt thứ hai vẫn đặt được."
+          "loi": "You reset the count inside the function. The next station sees the same telescope again.|||Bạn đặt lại <code>remaining</code> trong hàm vì mỗi lượt cần khởi tạo. Trạm sau sẽ thấy kính đã được cấp."
         },
         {
-          "loi": "You return 404 for no stock. The item exists but is assigned.|||Bạn trả 404 vì không còn kính. Kính tồn tại nhưng đã được cấp."
+          "loi": "You use 404 for no stock. The reservation route exists and expects 409.|||Bạn trả 404 vì không còn kính. Đường đặt vẫn tồn tại và hợp đồng dùng 409."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Thanh assigns a studio key. Sequential tests pass. Two simultaneous visitors both receive it.</p><h4>What you have</h4><p>claim checks remaining before yielding. It starts at 1.</p><h4>Requirements</h4><ul><li>Fix <code>POST /claim</code> so only one concurrent call gets 200 <code>with</code> <code>{\"left\": 0}</code>.</li><li>The other gets 409 <code>with</code> <code>{\"detail\": \"gone\"}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /claim</code></td><td><code>200 · {\"left\":0}</code></td></tr><tr><td><code>client.post('/claim')<br>POST /claim</code></td><td><code>409 · {\"detail\":\"gone\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /claim for 200 {\"left\":0}.</p>",
-      "problemHtmlVi": "<p>Thanh cấp chìa khóa cho phòng thu âm. Thử từng người đều đúng. Hai người đến cùng lúc lại cùng nhận chìa khóa.</p><h4>Đã có sẵn</h4><p>claim kiểm remaining trước khi nhường vòng lặp. Số ban đầu là 1.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>POST /claim</code> để hai lượt đồng thời chỉ có một lượt nhận 200 với <code>{\"left\": 0}</code>.</li><li>Lượt còn lại phải nhận 409 với <code>{\"detail\": \"gone\"}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /claim</code></td><td><code>200 · {\"left\":0}</code></td></tr><tr><td><code>client.post('/claim')<br>POST /claim</code></td><td><code>409 · {\"detail\":\"gone\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /claim để thấy 200 {\"left\":0}.</p>",
+      "problemHtml": "<p>Thanh assigns the only studio key. Sequential tests always pass, but two bands arriving together both get confirmation. He suspects a pause in the handler lets another request slip in.</p><h4>What you have</h4><p>The counter starts at one. The handler checks it before yielding control, then decrements it on success.</p><h4>Requirements</h4><ul><li>Fix <code>POST /claim</code> so just one simultaneous request receives 200 with <code>{\"left\": 0}</code>.</li><li>The other must get 409 with <code>{\"detail\": \"gone\"}</code>. Keep the yield point and the same behavior for sequential requests.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /claim</code></td><td><code>200 · {\"left\":0}</code></td></tr><tr><td><code>POST /claim</code><br><code>POST /claim</code></td><td><code>409 · {\"detail\":\"gone\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>POST /claim</code> for <code>200 {\"left\":0}</code>.</p>",
+      "problemHtmlVi": "<p>Thanh cấp chìa khóa phòng thu cho từng ban nhạc. Các lượt thử lần lượt đều đúng, nhưng khi hai nhóm đến cùng lúc, cả hai cùng nhận xác nhận. Anh nghi lỗi nằm ở chỗ hàm tạm dừng để nhường lượt.</p><h4>Đã có sẵn</h4><p><code>claim</code> kiểm <code>remaining</code> rồi mới gọi <code>asyncio.sleep(0)</code>. Ban đầu còn một chìa và mỗi lượt thành công trừ một.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>POST /claim</code> để hai lượt đồng thời chỉ có một lượt nhận 200 với <code>{\"left\": 0}</code>.</li><li>Lượt kia nhận 409 với <code>{\"detail\": \"gone\"}</code>. Giữ điểm nhường lượt và cả quy tắc này khi gọi lần lượt.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /claim</code></td><td><code>200 · {\"left\":0}</code></td></tr><tr><td><code>POST /claim</code><br><code>POST /claim</code></td><td><code>409 · {\"detail\":\"gone\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /claim</code> để thấy <code>200 {\"left\":0}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,8 +237,8 @@
         }
       ],
       "hintsJson": [
-        "When does the second call run?|||Lượt thứ hai chạy khi nào?",
-        "Move the wait before the check.|||Chuyển điểm chờ ra trước phép kiểm."
+        "What does the second request see while the first waits?|||Lượt thứ hai thấy số nào khi lượt đầu đang chờ?",
+        "Move the wait ahead of the decision.|||Hãy di chuyển điểm chờ tới trước bước quyết định."
       ],
       "starterCodeJson": [
         {
@@ -254,8 +254,8 @@
           "code": "import asyncio\n\nfrom fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nremaining = 1\n\n\n@app.post(\"/claim\")\nasync def claim():\n    global remaining\n    await asyncio.sleep(0)\n    if remaining == 0:\n        raise HTTPException(409, \"gone\")\n    remaining -= 1\n    return {\"left\": remaining}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>After yielding, the first checks and decrements without interruption. The next reads 0 and stops.</p>\n<p>Waiting before updating looks harmless. Both pass the check while waiting, causing duplicate allocation.</p>\n<p>Real <code>AsyncClient</code> tests can use gather. First confirm the test fails on broken code.</p>",
-      "solutionExplanationHtmlVi": "<p>Sau khi nhường lượt, yêu cầu đầu kiểm và trừ không ngắt quãng. Yêu cầu sau đọc 0 nên dừng.</p>\n<p>Chờ trước khi cập nhật có vẻ vô hại. Trong lúc chờ, cả hai đã qua phép kiểm và Thanh cấp trùng.</p>\n<p>Với <code>AsyncClient</code> thật, nhóm có thể dùng gather để chạy đồng thời. Ca thử cần từng trượt trên bản lỗi mới có giá trị.</p>",
+      "solutionExplanationHtml": "<p>The first request resumes, sees one key and immediately takes it. When the next request reaches the check it sees zero and returns 409 before subtracting.</p>\n<p>The old code checks early to reject an empty desk quickly. Both calls can pass that check before the first update, producing two confirmations for one key.</p>\n<p>The local client simulates one loop. An async test can use <code>gather</code> and run against the broken version first to confirm it actually exposes the race.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai yêu cầu cùng nhường lượt ở <code>await asyncio.sleep(0)</code>. Khi chạy tiếp, yêu cầu đầu thấy <code>remaining</code> bằng 1 và trừ ngay xuống 0, chưa nhường cho lượt kia. Yêu cầu sau chạy tới phép kiểm thì đã hết chìa nên nhận 409 trước khi trừ.</p>\n<p>Bản cũ kiểm sớm để từ chối nhanh nếu đã hết. Khi chỉ thử từng lượt, Thanh thấy đúng một khách nhận được chìa. Nhưng cả hai lượt có thể qua phép kiểm trước khi lượt nào cập nhật số lượng, nên Thanh nhận hai xác nhận cho một chìa.</p>\n<p><code>client.together</code> mô phỏng các lượt trên một vòng lặp. Với <code>AsyncClient</code>, nhóm có thể dùng <code>gather</code> và thử lại trên bản lỗi để chắc ca kiểm thật sự phát hiện tranh chấp.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -307,10 +307,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You skip the check because the loop is sequential. Later calls still subtract from zero.|||Bạn bỏ kiểm vì tưởng vòng lặp tuần tự. Lượt sau vẫn trừ số 0."
+          "loi": "You assume sequential execution makes the check unnecessary. The second call must still detect zero.|||Bạn bỏ điều kiện vì nghĩ vòng lặp chạy tuần tự. Lượt sau vẫn phải kiểm số 0."
         },
         {
-          "loi": "You test sequentially for simplicity. The race stays hidden.|||Bạn chỉ thử từng lượt vì dễ đọc. Lỗi tranh chấp không xuất hiện."
+          "loi": "You test sequentially because it is easier to follow. That is how this bug escaped.|||Bạn chỉ thử lần lượt vì dễ đọc kết quả. Đó là cách lỗi đã lọt qua lần trước."
         }
       ],
       "glossaryJson": []

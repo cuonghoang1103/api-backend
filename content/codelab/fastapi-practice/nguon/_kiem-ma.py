@@ -1,10 +1,10 @@
 """Check the Python shown to learners and names used in explanations."""
 import ast
 import json
-
-from pydantic import BaseModel
 import re
 import sys
+
+from pydantic import BaseModel
 
 
 def fields(node):
@@ -39,6 +39,24 @@ def check(exercise):
                             yield name.name
             if isinstance(node, ast.Attribute) and node.attr in {"scrypt", "pbkdf2_hmac"}:
                 yield ast.unparse(node)
+    # Examples and Python snippets may contain ordinary English words as literals.
+    text = exercise["text"]
+    prose = re.sub(r"<(?:table|pre)>.*?</(?:table|pre)>", "", text, flags=re.S)
+    for word in re.findall(r"(?:<code>|`)(with|for|from|the|to|of|an)(?:</code>|`)", prose):
+        yield f"prose marked as code: {word}"
+    for word in re.findall(r"(?:<code>|`)(true|false)(?:</code>|`) (?:positive|negative|claim|improvement|result|sense|alarm|promise)\b", prose):
+        yield f"prose marked as code: {word}"
+    prose = re.sub(r"`[^`]+`", "", prose)
+    plain = re.sub(r"<code>.*?</code>", "", prose, flags=re.S)
+    for word in re.findall(r"\b(?:remaining|[a-z]+_[a-z_]+)\b", plain):
+        if any(re.search(r"\b" + word + r"\b", source) for source in exercise["files"]):
+            yield f"unmarked identifier: {word}"
+    for word in re.findall(r"(?:hàm|biến|trường|cột|tập|khóa|function|variable|field|column|key) (remaining|active|title|lookup)\b", plain):
+        if any(re.search(r"\b" + word + r"\b", source) for source in exercise["files"]):
+            yield f"unmarked identifier: {word}"
+    for table in re.findall(r"<table>.*?</table>", text, re.S):
+        if re.search(r"</code>\s*<code>|\)(?:GET|POST|PATCH|DELETE|PUT) |(?:GET|POST|PATCH|DELETE|PUT) /[^ <]+client\.", table):
+            yield "joined requests"
     for code in re.findall(r"<code>(.*?)</code>", exercise["text"], re.S):
         for owner, field in re.findall(r"\b([A-Z]\w*)\.(\w+)", code):
             if owner in classes and field not in classes[owner]:

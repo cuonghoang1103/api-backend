@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Vy prints nursery cards. Records include a private purchase price. She checks what customers receive.</p><h4>What you have</h4><p>Card declares only label. card also returns cost internally.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Trace <code>response_model</code> and record <code>JSON</code>, cost lookup and field count for three <code>GET /card</code> calls.</li></ul><pre><code>client.get(\"/card\").json()\n\nclient.get('/card').json().get('cost')\n\nlen(client.get('/card').json())</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/card\").json()</code></td><td><code>{\"label\":\"lime\"}</code></td></tr><tr><td><code>client.get('/card').json().get('cost')</code></td><td><code>null</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Vy in thẻ cho vườn cây giống. Hồ sơ có giá mua riêng. Cô muốn xem máy có gửi giá cho khách không.</p><h4>Đã có sẵn</h4><p>Card chỉ khai báo label. card trả thêm cost bên trong hàm.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo <code>response_model</code> rồi ghi <code>JSON</code>, giá trị cost và số trường ở ba lượt <code>GET /card</code>.</li></ul><pre><code>client.get(\"/card\").json()\n\nclient.get('/card').json().get('cost')\n\nlen(client.get('/card').json())</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/card\").json()</code></td><td><code>{\"label\":\"lime\"}</code></td></tr><tr><td><code>client.get('/card').json().get('cost')</code></td><td><code>null</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Vy prints public labels for nursery plants. The function returns a purchase cost alongside the name. She checks whether that cost actually reaches a visitor.</p><h4>What you have</h4><p>The route declares <code>Card</code> as its response model. The model has one field, although the function returns an additional cost.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Trace the return value through response filtering. Record the body, the cost lookup and the number of fields.</li></ul><pre><code>client.get(\"/card\").json()\n\nclient.get('/card').json().get('cost')\n\nlen(client.get('/card').json())</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/card\").json()</code></td><td><code>{\"label\":\"lime\"}</code></td></tr><tr><td><code>client.get('/card').json().get('cost')</code></td><td><code>null</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Vy in thẻ cho vườn cây giống. Hồ sơ của mỗi cây có giá mua mà khách không được xem. Khi đọc mã, cô thấy hàm trả cả giá nên muốn kiểm xem dữ liệu nào thực sự tới màn hình.</p><h4>Đã có sẵn</h4><p><code>Card</code> chỉ khai báo <code>label</code>. Hàm <code>card</code> trả thêm <code>cost</code> nhưng đường dẫn có <code>response_model=Card</code>.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Theo dữ liệu từ dòng <code>return</code> tới phản hồi. Ghi lần lượt JSON, giá trị tra của <code>cost</code> và số trường trong JSON.</li></ul><pre><code>client.get(\"/card\").json()\n\nclient.get('/card').json().get('cost')\n\nlen(client.get('/card').json())</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/card\").json()</code></td><td><code>{\"label\":\"lime\"}</code></td></tr><tr><td><code>client.get('/card').json().get('cost')</code></td><td><code>null</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Which class does FastAPI use?|||FastAPI dùng lớp nào?",
-        "What does get return for a missing key?|||get trả gì khi thiếu khóa?"
+        "Which model filters the outgoing data?|||FastAPI dùng mẫu nào trước khi gửi dữ liệu?",
+        "What does `get` do when a field is absent?|||`get` làm gì khi trường không có mặt?"
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Card(BaseModel):\n    label: str\n\n\n@app.get(\"/card\", response_model=Card)\ndef card():\n    return {\"label\": \"lime\", \"cost\": 5}\n\n\ndef predict():\n    return [{\"label\": \"lime\"}, None, 1]\n"
         }
       ],
-      "solutionExplanationHtml": "<p><code>FastAPI</code> keeps only label through Card. The second call gets <code>None</code>. The last counts one field.</p>\n<p>Seeing cost in return suggests a price leak. Vy would misread the actual response.</p>\n<p>Response models filter output. A custom <code>JSONResponse</code> requires explicit selection.</p>",
-      "solutionExplanationHtmlVi": "<p><code>FastAPI</code> lọc dòng theo Card nên chỉ còn label. Lượt hai nhận <code>None</code>. Lượt ba đếm một trường.</p>\n<p>Đọc return thấy cost dễ nghĩ khách nhận giá. Vy sẽ đánh giá sai phản hồi thực tế.</p>\n<p>Mẫu phản hồi giúp kiểm đầu ra. Với <code>JSONResponse</code> tự dựng, nhóm cần chọn trường trước khi gửi.</p>",
+      "solutionExplanationHtml": "<p>The response model keeps only the label, giving <code>{\"label\": \"lime\"}</code>. The next lookup finds no cost and returns <code>None</code>. The last call counts one field.</p>\n<p>Calling the Python function directly shows both fields. That shortcut would lead Vy to report a leak the HTTP response does not contain.</p>\n<p>Test the HTTP boundary. If a developer returns a custom <code>JSONResponse</code>, FastAPI sends it directly without applying this model.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI giữ <code>label</code> nên lượt đầu nhận <code>{\"label\": \"lime\"}</code>. Lượt hai tìm <code>cost</code> trong JSON đã lọc và nhận <code>None</code>. Lượt cuối chỉ đếm được một trường.</p>\n<p>Nhìn dòng trả về dễ khiến Vy tưởng giá đã lộ. Nếu kiểm trực tiếp hàm Python, cô sẽ thấy dữ liệu nội bộ mà khách không nhận được.</p>\n<p>Đội nên kiểm cả phản hồi qua HTTP. Nếu đồng nghiệp thay từ điển bằng <code>JSONResponse</code> tự dựng, FastAPI sẽ chuyển nguyên phản hồi đó mà không lọc theo mẫu.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You count both original fields. <code>JSON</code> has one.|||Bạn đếm hai trường vì dữ liệu gốc có hai. <code>JSON</code> chỉ có một."
+          "loi": "You count both original fields. The public object has one.|||Bạn đếm hai trường vì hồ sơ gốc có hai. JSON công khai chỉ có một."
         },
         {
-          "loi": "You choose 5 for the price. The field is filtered out.|||Bạn chọn 5 vì đó là giá. Trường đã bị lọc."
+          "loi": "You record the purchase price. The lookup happens after filtering.|||Bạn ghi 5 vì đó là giá mua. Phép tra diễn ra sau bước lọc."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Sang accepts seed samples. An old form includes the purchase cost. She wants senders to correct it.</p><h4>What you have</h4><p><code>BaseModel</code> and <code>ConfigDict</code> define input models.</p><h4>Requirements</h4><ul><li>Write Entry and <code>POST /entry</code> accepting only a string label.</li><li>Return 200 <code>with</code> <code>{\"label\": \"tea\"}</code> for tea. Missing or extra fields get 422 <code>with</code> a detail error list.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /entry {\"label\":\"tea\"}</code></td><td><code>200 · {\"label\":\"tea\"}</code></td></tr><tr><td><code>client.post('/entry',json={'label':'tea','cost':3}).status_code</code></td><td><code>422</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /entry {\"label\":\"tea\"} for 200 {\"label\":\"tea\"}.</p>",
-      "problemHtmlVi": "<p>Sáng tiếp nhận mẫu hạt. Mẫu điện tử cũ gửi cả giá nhập. Cô muốn người gửi biết phải sửa biểu mẫu.</p><h4>Đã có sẵn</h4><p><code>BaseModel</code> và <code>ConfigDict</code> dùng để khai báo mẫu nhận.</p><h4>Yêu cầu</h4><ul><li>Viết Entry và <code>POST /entry</code> nhận duy nhất label dạng chuỗi.</li><li>Trả 200 với <code>{\"label\": \"tea\"}</code> cho tea. Thiếu hoặc thừa trường phải nhận 422 với danh sách lỗi detail.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /entry {\"label\":\"tea\"}</code></td><td><code>200 · {\"label\":\"tea\"}</code></td></tr><tr><td><code>client.post('/entry',json={'label':'tea','cost':3}).status_code</code></td><td><code>422</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /entry {\"label\":\"tea\"} để thấy 200 {\"label\":\"tea\"}.</p>",
+      "problemHtml": "<p>A grower submits a seed sample with a price field left over from an old form. Sang needs only the label. She wants the sender to learn that the form must be updated.</p><h4>What you have</h4><p>The starter imports Pydantic's model and configuration classes. The incoming seed name belongs in <code>label</code>.</p><h4>Requirements</h4><ul><li>Define <code>Entry</code> with one required string <code>label</code> and forbid extra fields.</li><li>Implement <code>POST /entry</code> for that JSON body. Return 200 with <code>{\"label\": \"tea\"}</code> for <code>tea</code>.</li><li>Let FastAPI return 422 with validation errors in <code>detail</code> for missing or extra fields.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /entry {\"label\":\"tea\"}</code></td><td><code>200 · {\"label\":\"tea\"}</code></td></tr><tr><td><code>client.post('/entry',json={'label':'tea','cost':3}).status_code</code></td><td><code>422</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>POST /entry {\"label\":\"tea\"}</code> for <code>200 {\"label\":\"tea\"}</code>.</p>",
+      "problemHtmlVi": "<p>Sáng tiếp nhận mẫu hạt giống từ các nhà vườn. Mẫu điện tử cũ vẫn gửi cả giá nhập, dù quầy chỉ cần tên hạt. Cô muốn báo lỗi để người gửi sửa biểu mẫu thay vì âm thầm bỏ qua dòng thừa.</p><h4>Đã có sẵn</h4><p>Bạn có <code>BaseModel</code> và <code>ConfigDict</code> để khai báo mẫu nhận dữ liệu. Tên hạt nằm trong trường <code>label</code>.</p><h4>Yêu cầu</h4><ul><li>Khai báo <code>Entry</code> chỉ nhận <code>label</code> dạng chuỗi bắt buộc và từ chối trường thừa.</li><li>Viết <code>POST /entry</code> nhận JSON theo mẫu đó. Trả 200 với <code>{\"label\": \"tea\"}</code> cho tên <code>tea</code>.</li><li>Nếu thiếu tên hoặc gửi thêm trường, để FastAPI trả 422 với danh sách lỗi trong <code>detail</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /entry {\"label\":\"tea\"}</code></td><td><code>200 · {\"label\":\"tea\"}</code></td></tr><tr><td><code>client.post('/entry',json={'label':'tea','cost':3}).status_code</code></td><td><code>422</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /entry {\"label\":\"tea\"}</code> để thấy <code>200 {\"label\":\"tea\"}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,14 +134,14 @@
         }
       ],
       "hintsJson": [
-        "How does Pydantic handle extras by default?|||Mặc định Pydantic xử lý trường thừa ra sao?",
-        "Set extra on the input model.|||Hãy đặt extra ở mẫu nhận."
+        "How does Pydantic handle extra fields by default?|||Pydantic mặc định làm gì với trường ngoài mẫu?",
+        "Configure extra fields on the input model.|||Hãy đặt quy tắc về trường thừa ở mẫu đầu vào."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, ConfigDict\n\napp = FastAPI()\n\n\nclass Entry(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    label: str\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, ConfigDict\n\napp = FastAPI()\n"
         }
       ],
       "solutionCodeJson": [
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, ConfigDict\n\napp = FastAPI()\n\n\nclass Entry(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    label: str\n\n\n@app.post(\"/entry\")\ndef entry(form: Entry):\n    return {\"label\": form.label}\n"
         }
       ],
-      "solutionExplanationHtml": "<p><code>FastAPI</code> validates <code>JSON</code> before entry runs. An extra cost field triggers 422.</p>\n<p>Ignoring extra fields keeps old clients working. Sang would miss the unwanted price field.</p>\n<p>Internal forms can include prices. Use a separate model for outside submissions.</p>",
-      "solutionExplanationHtmlVi": "<p><code>FastAPI</code> kiểm <code>JSON</code> trước khi gọi entry. Nếu có cost, mẫu từ chối và trả 422.</p>\n<p>Bỏ qua trường thừa giúp ứng dụng cũ chạy tiếp. Sáng sẽ không biết biểu mẫu vẫn gửi giá.</p>\n<p>Tờ khai nội bộ có thể chứa giá. Nhóm nên dùng mẫu riêng cho người gửi bên ngoài.</p>",
+      "solutionExplanationHtml": "<p>FastAPI validates the body and passes a valid <code>Entry</code> to the route. An unexpected cost fails validation first, so the client receives 422 before the handler runs.</p>\n<p>Ignoring unknown fields keeps old forms working. Sang would never learn that growers still submit unnecessary pricing data.</p>\n<p>Internal forms may need purchase prices. Separate input models prevent an internal change from silently granting external write access.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi nhận tên hợp lệ, FastAPI tạo <code>Entry</code> rồi gọi hàm để trả nhãn. Khi có thêm <code>cost</code>, mẫu từ chối ngay trong bước kiểm nên hàm không chạy và khách nhận 422.</p>\n<p>Bỏ qua trường lạ giúp ứng dụng cũ tiếp tục chạy. Nhưng Sáng sẽ không biết các nhà vườn vẫn đang gửi dữ liệu giá mà quầy không cần thu thập.</p>\n<p>Biểu mẫu nội bộ có thể cần giá mua. Nhóm nên dùng mẫu riêng cho khách để việc thêm trường nội bộ không vô tình mở rộng quyền ghi.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You default a familiar label. Missing labels must fail.|||Bạn để label có mặc định vì tên mẫu quen thuộc. Thiếu nhãn cần báo lỗi."
+          "loi": "You default to the sample label. Missing names must fail.|||Bạn đặt tên mặc định vì biết mẫu thử. Một phiếu thiếu tên cần bị từ chối."
         },
         {
-          "loi": "You filter output only. Extra input still reaches the handler.|||Bạn chỉ lọc phản hồi. Dữ liệu thừa vẫn lọt vào hàm."
+          "loi": "You filter only the reply. The unwanted input is still accepted.|||Bạn chỉ lọc phản hồi vì khách không cần giá. Trường thừa vẫn được chấp nhận ở đầu vào."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Vu builds a paper catalog. Downloads expose costs. He needs a stable public response even when columns change.</p><h4>What you have</h4><p>row stores name and cost. item builds a <code>JSONResponse</code> from the whole row.</p><h4>Requirements</h4><ul><li>Fix <code>GET /item</code> to return 200 <code>with</code> only <code>{\"name\": \"leaf\"}</code> for the original.</li><li>Always read the current name and exclude other fields.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /item</code></td><td><code>200 · {\"name\":\"leaf\"}</code></td></tr><tr><td><code>row['name']='bud'<br>GET /item</code></td><td><code>200 · {\"name\":\"bud\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /item for 200 {\"name\":\"leaf\"}.</p>",
-      "problemHtmlVi": "<p>Vũ làm trang xem mẫu giấy. Khách tải dữ liệu có cả giá vốn. Anh cần giới hạn phần công khai dù bảng thêm cột.</p><h4>Đã có sẵn</h4><p>row giữ tên và giá. item tạo <code>JSONResponse</code> từ cả dòng.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /item</code> trả 200 chỉ với <code>{\"name\": \"leaf\"}</code> cho mẫu gốc.</li><li>Luôn đọc tên hiện tại và bỏ mọi trường khác.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /item</code></td><td><code>200 · {\"name\":\"leaf\"}</code></td></tr><tr><td><code>row['name']='bud'<br>GET /item</code></td><td><code>200 · {\"name\":\"bud\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /item để thấy 200 {\"name\":\"leaf\"}.</p>",
+      "problemHtml": "<p>Vu's paper catalogue shows only names on screen. The downloaded JSON also contains wholesale prices. He needs the API itself to limit what leaves the service.</p><h4>What you have</h4><p>The record holds a name and price. The route passes the entire record to a custom JSON response.</p><h4>Requirements</h4><ul><li>Fix <code>GET /item</code> to return 200 with only <code>name</code>, initially <code>{\"name\": \"leaf\"}</code>.</li><li>Read the current name and exclude all other fields, including later additions.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /item</code></td><td><code>200 · {\"name\":\"leaf\"}</code></td></tr><tr><td><code>row['name']='bud'</code><br><code>GET /item</code></td><td><code>200 · {\"name\":\"bud\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /item</code> for <code>200 {\"name\":\"leaf\"}</code>.</p>",
+      "problemHtmlVi": "<p>Vũ làm danh mục mẫu giấy cho khách đặt in. Trang chỉ hiện tên nhưng tệp khách tải về chứa cả giá vốn. Anh cần giới hạn dữ liệu ngay tại nơi tạo phản hồi.</p><h4>Đã có sẵn</h4><p><code>row</code> có <code>name</code> và <code>price</code>. Hàm <code>item</code> đang đưa cả dòng vào <code>JSONResponse</code>.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /item</code> để trả 200 chỉ với trường <code>name</code>, ban đầu là <code>{\"name\": \"leaf\"}</code>.</li><li>Luôn đọc tên hiện tại và bỏ mọi trường khác kể cả khi dòng có thêm dữ liệu.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /item</code></td><td><code>200 · {\"name\":\"leaf\"}</code></td></tr><tr><td><code>row['name']='bud'</code><br><code>GET /item</code></td><td><code>200 · {\"name\":\"bud\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /item</code> để thấy <code>200 {\"name\":\"leaf\"}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,8 +237,8 @@
         }
       ],
       "hintsJson": [
-        "Which field may customers see?|||Khách được nhận trường nào?",
-        "Build a fresh object before sending.|||Tạo đối tượng mới trước khi gửi."
+        "Which field does a customer need?|||Khách cần trường nào để đặt in?",
+        "Build a fresh object before creating the response.|||Hãy tạo đối tượng mới trước khi gọi `JSONResponse`."
       ],
       "starterCodeJson": [
         {
@@ -254,8 +254,8 @@
           "code": "from fastapi import FastAPI\nfrom fastapi.responses import JSONResponse\n\napp = FastAPI()\nrow = {\"name\": \"leaf\", \"price\": 25}\n\n\n@app.get(\"/item\")\ndef item():\n    return JSONResponse({\"name\": row[\"name\"]})\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler reads name and builds a separate response. Cost and phone stay private.</p>\n<p>Returning the row saves code. New columns then reach customers.</p>\n<p>A custom response bypasses model filtering. Check the entire public <code>JSON</code> when adding private fields.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm đọc name từ row và tạo phản hồi riêng. Giá và số điện thoại không được gửi.</p>\n<p>Trả cả dòng giúp tiết kiệm mã. Khi thêm cột, khách nhận cả hồ sơ mới.</p>\n<p>Phản hồi tự dựng đi thẳng ra ngoài. Khi thêm trường riêng tư, hãy kiểm toàn bộ <code>JSON</code> công khai.</p>",
+      "solutionExplanationHtml": "<p>The handler builds a new object from <code>row[\"name\"]</code>. A rename to <code>bud</code> appears on the next read. Neither price nor a later phone field reaches the client.</p>\n<p>Sending the full row looks harmless when the page only displays a name. Anyone reading the raw response can still see the cost.</p>\n<p>Custom responses need explicit field selection. Comparing the whole public object catches private fields added after the test was written.</p>",
+      "solutionExplanationHtmlVi": "<p>Hàm lấy <code>row[\"name\"]</code> rồi tạo một đối tượng chỉ chứa tên. Nếu Vũ đổi tên thành <code>bud</code>, lượt sau trả tên mới. Giá và số điện thoại thêm sau đó vẫn ở trong sổ.</p>\n<p>Trả nguyên dòng tiết kiệm mã vì giao diện chỉ hiển thị tên. Nhưng người tải JSON vẫn đọc được toàn bộ giá vốn của cửa hàng.</p>\n<p>Với phản hồi tự dựng, nhóm cần lọc trường trước khi gửi. Một ca kiểm so toàn bộ JSON sẽ phát hiện cả cột riêng tư chưa có lúc viết test.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -307,10 +307,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You remove price alone. New fields still leak.|||Bạn chỉ bỏ price vì thấy giá lộ. Cột mới vẫn lọt qua."
+          "loi": "You remove price alone. Future fields can still leak.|||Bạn chỉ xóa <code>price</code> vì đó là trường đang lộ. Cột mới vẫn có thể lọt qua."
         },
         {
-          "loi": "You hard-code leaf for the sample. A changed name never appears.|||Bạn ghi cứng leaf vì mẫu đúng. Tên thay đổi sẽ không hiện."
+          "loi": "You hard-code the sample name. Later edits disappear.|||Bạn ghi cứng <code>leaf</code> vì mẫu đầu đúng. Khách sẽ không thấy tên đã đổi."
         }
       ],
       "glossaryJson": []

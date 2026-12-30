@@ -18,38 +18,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Tan tests an address finder. Sometimes connection waits dominate and sometimes SQL is slow. He needs to distinguish them.</p><h4>What you have</h4><p>pool and sql are simulated durations in milliseconds.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Trace <code>GET /wait</code> and record the three strings.</li></ul><pre><code>client.get(\"/wait?pool=8&amp;sql=1\").json()\n\nclient.get(\"/wait?pool=2&amp;sql=9\").json()\n\nclient.get(\"/wait?pool=4&amp;sql=4\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/wait?pool=8&amp;sql=1\").json()</code></td><td><code>\"pool\"</code></td></tr><tr><td><code>client.get(\"/wait?pool=2&amp;sql=9\").json()</code></td><td><code>\"sql\"</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Tân kiểm máy tìm địa chỉ giao hàng. Có lúc máy đợi kết nối lâu, có lúc câu SQL chậm. Anh cần phân biệt hai giai đoạn.</p><h4>Đã có sẵn</h4><p>pool và sql là thời gian giả tính bằng mili giây.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo điều kiện của <code>GET /wait</code> rồi ghi ba chuỗi.</li></ul><pre><code>client.get(\"/wait?pool=8&amp;sql=1\").json()\n\nclient.get(\"/wait?pool=2&amp;sql=9\").json()\n\nclient.get(\"/wait?pool=4&amp;sql=4\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/wait?pool=8&amp;sql=1\").json()</code></td><td><code>\"pool\"</code></td></tr><tr><td><code>client.get(\"/wait?pool=2&amp;sql=9\").json()</code></td><td><code>\"sql\"</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Two address lookups take about the same time, yet one spends most of that time waiting for a database connection. Tan wants to tell those cases apart. Otherwise he could spend a morning tuning a query that already runs quickly.</p><h4>What you have</h4><p>The handler <code>wait</code> takes two timings in milliseconds at <code>GET /wait</code>. The value <code>pool</code> measures the wait for a free connection. The value <code>sql</code> measures the query itself.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Record the whole JSON object for each call. Follow the comparison that chooses <code>slowest</code>, especially when the times match.</li></ul><pre><code>client.get(\"/wait?pool=8&amp;sql=1\").json()\n\nclient.get(\"/wait?pool=2&amp;sql=9\").json()\n\nclient.get(\"/wait?pool=4&amp;sql=4\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/wait?pool=8&amp;sql=1\").json()</code></td><td><code>{\"total\":9,\"slowest\":\"pool\"}</code></td></tr><tr><td><code>client.get(\"/wait?pool=2&amp;sql=9\").json()</code></td><td><code>{\"total\":11,\"slowest\":\"sql\"}</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Tân nhận được hai phản ánh về dịch vụ tra địa chỉ giao hàng. Cả hai khách đều đợi gần chục mili giây, nhưng một lượt bị kẹt trước khi cơ sở dữ liệu nhận được câu hỏi. Nếu chỉ nhìn tổng thời gian, Tân dễ mất cả buổi sửa câu SQL vốn chạy rất nhanh.</p><h4>Đã có sẵn</h4><p>Hàm <code>wait</code> ở <code>GET /wait</code> nhận hai thời gian tính bằng mili giây. <code>pool</code> là thời gian chờ lấy kết nối từ nhóm kết nối dùng chung, còn <code>sql</code> là thời gian chạy câu lệnh sau khi có kết nối.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Ghi cả JSON của từng lượt, gồm tổng thời gian <code>total</code> và tên bước chậm hơn trong <code>slowest</code>. Hãy đọc kỹ điều kiện khi hai bước bằng nhau.</li></ul><pre><code>client.get(\"/wait?pool=8&amp;sql=1\").json()\n\nclient.get(\"/wait?pool=2&amp;sql=9\").json()\n\nclient.get(\"/wait?pool=4&amp;sql=4\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/wait?pool=8&amp;sql=1\").json()</code></td><td><code>{\"total\":9,\"slowest\":\"pool\"}</code></td></tr><tr><td><code>client.get(\"/wait?pool=2&amp;sql=9\").json()</code></td><td><code>{\"total\":11,\"slowest\":\"sql\"}</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
           "input": "client.get(\"/wait?pool=8&sql=1\").json()",
-          "output": "'pool'",
+          "output": "{'total': 9, 'slowest': 'pool'}",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "Does greater than include ties?|||Dấu lớn hơn có tính bằng nhau không?",
-        "What does the function choose on ties?|||Hàm chọn gì khi bằng nhau?"
+        "Does the total include the wait before the query runs?|||Phép cộng có tính cả khoảng chờ trước khi chạy SQL không?",
+        "Which branch runs when both values are four?|||Với hai số 4, điều kiện `pool > sql` dẫn đến nhánh nào?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/wait\")\ndef wait(pool: int, sql: int):\n    return \"pool\" if pool > sql else \"sql\"\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/wait\")\ndef wait(pool: int, sql: int):\n    total = pool + sql\n    return {\"total\": total, \"slowest\": \"pool\" if pool > sql else \"sql\"}\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/wait\")\ndef wait(pool: int, sql: int):\n    return \"pool\" if pool > sql else \"sql\"\n\n\ndef predict():\n    return [\"pool\", \"sql\", \"sql\"]\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/wait\")\ndef wait(pool: int, sql: int):\n    total = pool + sql\n    return {\"total\": total, \"slowest\": \"pool\" if pool > sql else \"sql\"}\n\n\ndef predict():\n    return [\n        {\"total\": 9, \"slowest\": \"pool\"},\n        {\"total\": 11, \"slowest\": \"sql\"},\n        {\"total\": 8, \"slowest\": \"sql\"},\n    ]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The first has larger pool and gives pool. The second gives sql. The tie also gives sql.</p>\n<p>SQL seems likely because all requests use a table. Tan may edit a query when the wait is longer.</p>\n<p>This compares two intervals. Real diagnosis also needs connection hold time.</p>",
-      "solutionExplanationHtmlVi": "<p>Lượt đầu có pool lớn hơn nên trả pool. Lượt hai trả sql. Lượt ba bằng nhau nên cũng trả sql.</p>\n<p>Chọn SQL cho mọi lượt vì cùng đọc bảng có vẻ hợp lý. Tân sẽ sửa câu lệnh dù phần chờ mới dài.</p>\n<p>Đây là so sánh hai mốc. Máy thật cần đo cả thời gian giữ kết nối để tìm nguyên nhân chờ.</p>",
+      "solutionExplanationHtml": "<p>The first call adds 8 and 1 to get 9 and labels the wait <code>\"pool\"</code>. The second adds 2 and 9 to get 11 and picks <code>\"sql\"</code>. The last totals 8 and also picks <code>\"sql\"</code> because four is no greater than four.</p>\n<p>Query time seems like a useful measure of database work. It misses eight of the nine milliseconds the first caller actually waited.</p>\n<p>Tan can time connection checkout separately from query execution. If checkout slows down at peak hours, he can look for requests holding connections too long before enlarging the pool.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu chờ 8 rồi chạy 1 nên tổng là 9 và bước chậm hơn là <code>\"pool\"</code>. Lượt thứ hai chờ 2 rồi chạy 9 nên hàm trả tổng 11 và chọn <code>\"sql\"</code>. Lượt cuối có tổng 8, nhưng điều kiện so sánh lớn hơn sai khi hai số bằng nhau nên hàm vẫn chọn <code>\"sql\"</code>.</p>\n<p>Bạn có thể tính riêng thời gian chạy SQL vì chỉ lúc đó cơ sở dữ liệu mới làm việc. Khách đã đợi từ trước khi có kết nối, nên cách tính ấy làm mất tám phần chín độ trễ ở lượt đầu.</p>\n<p>Tân có thể đặt đồng hồ ngay trước lúc xin kết nối rồi dừng khi nhận được nó. Nếu khoảng chờ tăng vào giờ cao điểm, anh sẽ xem những yêu cầu nào đang giữ kết nối lâu trước khi đề nghị tăng kích thước pool.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -73,7 +73,7 @@
             },
             "goi": "[predict()[0], actual]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/wait?pool=8&sql=1\").json()",
-            "mongDoi": "['pool', 'pool']"
+            "mongDoi": "[{'total': 9, 'slowest': 'pool'}, {'total': 9, 'slowest': 'pool'}]"
           },
           {
             "kiem": "goi",
@@ -83,7 +83,7 @@
             },
             "goi": "[predict()[1], actual]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/wait?pool=2&sql=9\").json()",
-            "mongDoi": "['sql', 'sql']"
+            "mongDoi": "[{'total': 11, 'slowest': 'sql'}, {'total': 11, 'slowest': 'sql'}]"
           },
           {
             "kiem": "goi",
@@ -93,7 +93,7 @@
             },
             "goi": "[predict()[2], actual]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/wait?pool=4&sql=4\").json()",
-            "mongDoi": "['sql', 'sql']"
+            "mongDoi": "[{'total': 8, 'slowest': 'sql'}, {'total': 8, 'slowest': 'sql'}]"
           }
         ]
       },
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You add the durations. The handler picks a stage.|||Bạn cộng hai số vì đó là tổng. Hàm chọn tên giai đoạn."
+          "loi": "You pick <code>\"pool\"</code> in a tie because it appears first. The strict comparison selects it only for a longer wait.|||Bạn chọn <code>\"pool\"</code> khi hòa vì nó đứng trước trong biểu thức. Dấu <code>&gt;</code> chỉ chọn nhánh đó khi thời gian chờ lớn hơn hẳn."
         },
         {
-          "loi": "You pick pool on ties because it comes first. The condition is strict.|||Bạn chọn pool ở lượt hòa vì nó đứng trước. Điều kiện chỉ xét lớn hơn."
+          "loi": "You report 8 for the first call because it dominates. The total includes both parts.|||Bạn ghi 8 cho lượt đầu vì đó là phần lớn nhất. Trường <code>total</code> cộng cả hai phần."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Bao measures a terrain map. Each request has four stages. He wants to start <code>with</code> the slowest.</p><h4>What you have</h4><p>Four simulated timings cover pool wait, SQL, CPU and encoding.</p><h4>Requirements</h4><ul><li>Write <code>GET /slow</code> <code>with</code> nonnegative integers pool, sql, cpu and encode.</li><li>Return 200 <code>with</code> part naming the longest stage. Break ties by parameter order.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /slow?pool=3&amp;sql=9&amp;cpu=1&amp;encode=2</code></td><td><code>200 · {\"part\":\"sql\"}</code></td></tr><tr><td><code>GET /slow?pool=7&amp;sql=1&amp;cpu=5&amp;encode=2</code></td><td><code>200 · {\"part\":\"pool\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /slow?pool=3&amp;sql=9&amp;cpu=1&amp;encode=2 for 200 {\"part\":\"sql\"}.</p>",
-      "problemHtmlVi": "<p>Bảo đo màn hình bản đồ địa hình. Mỗi lượt có bốn giai đoạn. Anh muốn bắt đầu kiểm ở chỗ tốn thời gian nhất.</p><h4>Đã có sẵn</h4><p>Bốn số giả đo chờ kết nối, SQL, tính toán và mã hóa <code>JSON</code>.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /slow</code> nhận pool, sql, cpu, encode nguyên không âm.</li><li>Trả 200 với part là tên giai đoạn lâu nhất. Nếu hòa, ưu tiên theo thứ tự tham số.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /slow?pool=3&amp;sql=9&amp;cpu=1&amp;encode=2</code></td><td><code>200 · {\"part\":\"sql\"}</code></td></tr><tr><td><code>GET /slow?pool=7&amp;sql=1&amp;cpu=5&amp;encode=2</code></td><td><code>200 · {\"part\":\"pool\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /slow?pool=3&amp;sql=9&amp;cpu=1&amp;encode=2 để thấy 200 {\"part\":\"sql\"}.</p>",
+      "problemHtml": "<p>The ticket desk waits longer for a statement as the list of sales grows. Le sees fast queries in the logs, but the clerk still has to wait. She wants to identify the most expensive step in the request.</p><h4>What you have</h4><p>Four query parameters carry timings in milliseconds. They cover connection wait (<code>pool</code>), query execution (<code>sql</code>), calculation (<code>cpu</code>) and JSON encoding (<code>encode</code>).</p><h4>Requirements</h4><ul><li>Write <code>slow</code> for <code>GET /slow</code> and accept the four nonnegative integer timings in the order listed.</li><li>Return 200 with the name of the longest step in <code>part</code>. In a tie, use the first matching step in that order.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /slow?pool=3&amp;sql=9&amp;cpu=1&amp;encode=2</code></td><td><code>200 · {\"part\":\"sql\"}</code></td></tr><tr><td><code>GET /slow?pool=7&amp;sql=1&amp;cpu=5&amp;encode=2</code></td><td><code>200 · {\"part\":\"pool\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /slow?pool=3&amp;sql=9&amp;cpu=1&amp;encode=2</code> for <code>200 {\"part\":\"sql\"}</code>.</p>",
+      "problemHtmlVi": "<p>Lệ đo từng bước khi API in bảng kê cho quầy vé. Trước đây cô chỉ đo SQL, nên khi bảng kê dài hơn, cô vẫn thấy truy vấn nhanh dù nhân viên phải chờ. Lần này cô muốn biết bước nào tốn nhiều thời gian nhất để chọn đúng chỗ xem mã.</p><h4>Đã có sẵn</h4><p>Máy đo gửi bốn số nguyên tính bằng mili giây qua URL. <code>pool</code> đo thời gian chờ kết nối, <code>sql</code> đo thời gian truy vấn, <code>cpu</code> đo phần tính toán và <code>encode</code> đo lúc chuyển kết quả thành JSON.</p><h4>Yêu cầu</h4><ul><li>Viết <code>slow</code> cho <code>GET /slow</code>, nhận bốn số nguyên không âm <code>pool</code>, <code>sql</code>, <code>cpu</code> và <code>encode</code>.</li><li>Trả 200 với JSON có <code>part</code> là tên bước có thời gian lớn nhất. Nếu bằng nhau, chọn bước đứng trước theo thứ tự vừa nêu.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /slow?pool=3&amp;sql=9&amp;cpu=1&amp;encode=2</code></td><td><code>200 · {\"part\":\"sql\"}</code></td></tr><tr><td><code>GET /slow?pool=7&amp;sql=1&amp;cpu=5&amp;encode=2</code></td><td><code>200 · {\"part\":\"pool\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /slow?pool=3&amp;sql=9&amp;cpu=1&amp;encode=2</code> để thấy <code>200 {\"part\":\"sql\"}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Compare names or durations?|||Cần so tên hay thời gian?",
-        "Use max with a value lookup.|||Hãy dùng max với hàm lấy giá trị của mỗi khóa."
+        "How could you keep each label next to its timing?|||Cấu trúc nào giúp bạn giữ tên mỗi bước bên cạnh số đo của nó?",
+        "What does `max` see when it iterates over a dictionary? Its `key` argument lets you compare something else.|||Khi duyệt một từ điển, `max` nhận được tên hay số đo? Bạn có thể dùng tham số `key` để đổi cách so sánh."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/slow\")\ndef slow(pool: int, sql: int, cpu: int, encode: int):\n    times = {\"pool\": pool, \"sql\": sql, \"cpu\": cpu, \"encode\": encode}\n    return {\"part\": max(times, key=times.get)}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler pairs names <code>with</code> times. For 3, 9, 1, 2 it picks sql because 9 is largest.</p>\n<p>Taking max on names seems enough. Bao gets the alphabetically last key.</p>\n<p>This picks a place to investigate. A full pool may result from slow SQL holding connections.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm ghép tên với số đo. Với 3, 9, 1, 2 nó chọn sql vì 9 lớn nhất.</p>\n<p>Lấy max trên tên có vẻ đủ vì dùng từ điển. Bảo sẽ nhận tên đứng cuối theo chữ cái.</p>\n<p>Bài chỉ chọn nơi cần đo tiếp. Một pool đầy có thể do câu SQL giữ kết nối lâu.</p>",
+      "solutionExplanationHtml": "<p>The handler builds <code>times</code> in the requested order. For each label, <code>max</code> calls <code>times.get</code> to find the value to compare. With 3, 9, 1 and 2, the largest value belongs to <code>sql</code>, so that label goes into the response.</p>\n<p>Calling <code>max</code> on the dictionary alone still gives a plausible label. Python compares the labels alphabetically, so it can point Le at SQL even when encoding dominates.</p>\n<p>These four readings describe one request. Le could compare short and long statements to see whether encoding time grows with the number of rows.</p>",
+      "solutionExplanationHtmlVi": "<p>Hàm đặt bốn số vào từ điển <code>times</code> theo thứ tự đã cho. Khi <code>max</code> duyệt từng tên, <code>times.get</code> lấy số đo tương ứng để so sánh. Với 3, 9, 1 và 2, số lớn nhất là 9 nên hàm trả <code>{\"part\": \"sql\"}</code>.</p>\n<p>Nếu chỉ gọi <code>max</code> trên từ điển, bạn vẫn nhận được một tên hợp lệ nên khó nhận ra lỗi. Python so các tên theo thứ tự chữ cái và có thể chọn <code>sql</code> ngay cả khi khâu tạo JSON mới làm quầy chờ.</p>\n<p>Bốn số này đến từ một lượt đo mẫu. Khi làm thật, Lệ có thể so nhiều bảng kê ngắn và dài để xem thời gian tạo JSON có tăng theo số dòng hay không.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -214,10 +214,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You return 9 as the maximum. The desk needs sql.|||Bạn trả 9 vì đó là số lớn nhất. Quầy cần tên sql."
+          "loi": "You return 9 because it is the maximum. The desk needs the name of the step.|||Bạn trả số 9 vì đó là giá trị lớn nhất. Quầy cần tên bước để biết nên xem phần nào."
         },
         {
-          "loi": "You check only pool because it often fails. Other stages can dominate.|||Bạn chỉ xét pool vì hay gặp lỗi. Giai đoạn khác cũng có thể chậm."
+          "loi": "You pick <code>min</code> to find the quickest operation. That identifies the step taking the least time in this request.|||Bạn dùng <code>min</code> vì muốn tìm bước nhanh nhất để tối ưu. Bước nhanh nhất thường chiếm ít thời gian nhất trong lượt này."
         }
       ],
       "glossaryJson": []
@@ -234,38 +234,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Tuan adds workers to a map service. Concurrent work stays flat. He needs the limit from both resources.</p><h4>What you have</h4><p>Each call needs a worker and a shared pool slot. The handler counts workers alone.</p><h4>Requirements</h4><ul><li>Fix <code>GET /ceiling</code> for positive integer workers and pool.</li><li>Return 200 <code>with</code> capacity equal to the maximum simultaneous calls.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /ceiling?workers=8&amp;pool=3</code></td><td><code>200 · {\"capacity\":3}</code></td></tr><tr><td><code>GET /ceiling?workers=2&amp;pool=6</code></td><td><code>200 · {\"capacity\":2}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /ceiling?workers=8&amp;pool=3 for 200 {\"capacity\":3}.</p>",
-      "problemHtmlVi": "<p>Tuấn tăng worker cho máy lập bản đồ. Số lượt chạy đồng thời vẫn đứng yên. Anh cần tính giới hạn từ cả hai nguồn lực.</p><h4>Đã có sẵn</h4><p>Mỗi lượt cần một worker và một kết nối từ pool chung. Hàm đang chỉ đếm worker.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /ceiling</code> nhận workers và pool nguyên dương.</li><li>Trả 200 với capacity là số lượt tối đa chạy cùng lúc.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /ceiling?workers=8&amp;pool=3</code></td><td><code>200 · {\"capacity\":3}</code></td></tr><tr><td><code>GET /ceiling?workers=2&amp;pool=6</code></td><td><code>200 · {\"capacity\":2}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /ceiling?workers=8&amp;pool=3 để thấy 200 {\"capacity\":3}.</p>",
+      "problemHtml": "<p>Binh raises the photo service to eight workers, but only three database connections are available. Each job holds a connection throughout its run. The dashboard promises eight concurrent jobs, so the operator accepts more work than the service can handle.</p><h4>What you have</h4><p>The existing <code>ceiling</code> handler takes <code>workers</code> and <code>pool</code>. It assumes every worker can run a job and subtracts that capacity from the worker count to get the idle count.</p><h4>Requirements</h4><ul><li>Fix <code>GET /ceiling</code> for nonnegative integer query parameters <code>workers</code> and <code>pool</code>.</li><li>Return 200 with the maximum concurrent jobs in <code>capacity</code> and the unused workers at that load in <code>idle</code>. Each job needs one worker and one connection.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /ceiling?workers=8&amp;pool=3</code></td><td><code>200 · {\"capacity\":3,\"idle\":5}</code></td></tr><tr><td><code>GET /ceiling?workers=2&amp;pool=6</code></td><td><code>200 · {\"capacity\":2,\"idle\":0}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /ceiling?workers=8&amp;pool=3</code> for <code>200 {\"capacity\":3,\"idle\":5}</code>.</p>",
+      "problemHtmlVi": "<p>Bình tăng số worker xử lý ảnh thẻ từ ba lên tám. Mỗi worker cần giữ một kết nối cơ sở dữ liệu trong suốt lượt xử lý, nhưng nhóm chỉ có ba kết nối. Bảng điều khiển vẫn hứa chạy được tám lượt một lúc nên người trực cứ nhận thêm việc rồi thấy hàng chờ dài ra.</p><h4>Đã có sẵn</h4><p>Hàm <code>ceiling</code> nhận số worker trong <code>workers</code> và số kết nối trong <code>pool</code>. Bản hỏng lấy <code>workers</code> làm <code>capacity</code> rồi trừ con số ấy để tính số worker rảnh.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /ceiling</code> để nhận hai số nguyên không âm <code>workers</code> và <code>pool</code>.</li><li>Trả 200 với <code>capacity</code> bằng số lượt tối đa chạy đồng thời và <code>idle</code> bằng số worker còn rảnh khi chạy đủ mức đó. Mỗi lượt cần một worker và một kết nối.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /ceiling?workers=8&amp;pool=3</code></td><td><code>200 · {\"capacity\":3,\"idle\":5}</code></td></tr><tr><td><code>GET /ceiling?workers=2&amp;pool=6</code></td><td><code>200 · {\"capacity\":2,\"idle\":0}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /ceiling?workers=8&amp;pool=3</code> để thấy <code>200 {\"capacity\":3,\"idle\":5}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
           "input": "GET /ceiling?workers=8&pool=3",
-          "output": "[200, {'capacity': 3}]",
+          "output": "[200, {'capacity': 3, 'idle': 5}]",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "Which resource runs out first?|||Nguồn nào hết trước?",
-        "Use the smaller count.|||Hãy tìm nguồn lực có ít chỗ hơn."
+        "Which resource runs out first with two workers and six connections?|||Nếu chỉ có hai worker mà có sáu kết nối, cái gì hết trước?",
+        "Which count should you subtract capacity from to find idle workers?|||Khi đã biết số lượt chạy được, cần trừ nó khỏi số nào để đếm worker rảnh?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/ceiling\")\ndef ceiling(workers: int, pool: int):\n    return {\"capacity\": workers}\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/ceiling\")\ndef ceiling(workers: int, pool: int):\n    capacity = workers\n    return {\"capacity\": capacity, \"idle\": workers - capacity}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/ceiling\")\ndef ceiling(workers: int, pool: int):\n    return {\"capacity\": min(workers, pool)}\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/ceiling\")\ndef ceiling(workers: int, pool: int):\n    capacity = min(workers, pool)\n    return {\"capacity\": capacity, \"idle\": workers - capacity}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Eight workers have three connections. The handler returns 3 because three jobs fill the pool.</p>\n<p>Adding workers seems helpful. Tuan only creates more waiters.</p>\n<p>This models a shared pool. With per-process pools, recalculate total connections.</p>",
-      "solutionExplanationHtmlVi": "<p>Tám worker có ba kết nối. Hàm trả 3 vì ba lượt đã dùng hết pool.</p>\n<p>Thêm worker có vẻ giúp mọi đường. Tuấn sẽ chỉ tăng số người đợi kết nối.</p>\n<p>Đây là mô hình một pool chung. Khi mỗi tiến trình có pool riêng, nhóm phải tính lại tổng số kết nối.</p>",
+      "solutionExplanationHtml": "<p>With eight workers and three connections, the smaller count sets <code>capacity</code> to three. Subtracting that from eight leaves five idle workers. With two workers and six connections, both workers can run and none stay idle.</p>\n<p>Each worker handles one job, so counting workers sounds reasonable. Once three jobs hold all the connections, the other five have to wait. The operator would promise a turnaround the service cannot meet.</p>\n<p>This model assumes jobs hold connections throughout. If workers release connections after reading a photo, more workers may process images in parallel. Binh would need to measure again.</p>",
+      "solutionExplanationHtmlVi": "<p>Với tám worker và ba kết nối, hàm lấy số nhỏ hơn để tính <code>capacity</code> bằng 3. Ba lượt dùng hết ba kết nối, nên phép trừ cho <code>idle</code> bằng 5. Nếu chỉ có hai worker và sáu kết nối, cả hai worker đều bận và không còn ai rảnh.</p>\n<p>Đếm worker nghe hợp lý vì mỗi worker chỉ làm một việc. Nhưng khi ba kết nối đã bị giữ, năm worker còn lại chỉ có thể chờ. Người trực sẽ nhận thêm ảnh dựa trên một con số mà hệ thống không đạt được.</p>\n<p>Mô hình này giả định mỗi lượt giữ kết nối từ đầu đến cuối. Nếu ứng dụng trả kết nối ngay sau khi đọc ảnh rồi mới xử lý, Bình có thể cho nhiều worker làm ảnh cùng lúc hơn và cần đo lại.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -289,7 +289,7 @@
             },
             "goi": "reply(client.get(\"/ceiling?workers=8&pool=3\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
-            "mongDoi": "[200, {'capacity': 3}]"
+            "mongDoi": "[200, {'capacity': 3, 'idle': 5}]"
           },
           {
             "kiem": "goi",
@@ -299,7 +299,7 @@
             },
             "goi": "reply(client.get(\"/ceiling?workers=2&pool=6\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
-            "mongDoi": "[200, {'capacity': 2}]"
+            "mongDoi": "[200, {'capacity': 2, 'idle': 0}]"
           },
           {
             "kiem": "goi",
@@ -309,7 +309,7 @@
             },
             "goi": "reply(client.get(\"/ceiling?workers=4&pool=4\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
-            "mongDoi": "[200, {'capacity': 4}]"
+            "mongDoi": "[200, {'capacity': 4, 'idle': 0}]"
           }
         ]
       },
@@ -317,10 +317,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You add resources. Each job needs both.|||Bạn cộng hai số vì đều là tài nguyên. Mỗi việc cần cả hai."
+          "loi": "You take the larger count to use all resources. Every job needs both, so the smaller count sets the ceiling.|||Bạn lấy số lớn hơn vì muốn tận dụng hết tài nguyên. Mỗi lượt cần cả hai loại nên bên ít hơn quyết định giới hạn."
         },
         {
-          "loi": "You always choose pool size. Workers can be fewer.|||Bạn chọn pool cho mọi lượt. Worker có thể ít hơn."
+          "loi": "You subtract capacity from the pool to count spare connections. The dashboard asks for idle workers.|||Bạn lấy <code>pool</code> trừ <code>capacity</code> vì đang nghĩ đến kết nối trống. Trường <code>idle</code> đếm worker rảnh."
         }
       ],
       "glossaryJson": []

@@ -96,6 +96,6 @@ Bạn xem lúc nào đủ điều kiện giao việc cho máy in.|Find when it i
 FastAPI kiểm dạng mã rồi tra vé. Info chỉ trả mã và ghế. Print_pass kiểm hủy trước khi giao máy in cho luồng làm việc và trả nhãn.|FastAPI validates the code and looks up the pass. Info returns code and seat. Print_pass checks cancellation before sending work to a thread.
 Nếu in trước khi kiểm hủy, khách có thể cầm thẻ không còn hiệu lực. Gọi trực tiếp máy in còn khiến người khác chờ.|Printing before checking cancellation gives a passenger an invalid pass. A direct blocking call delays everyone else.
 Bạn nên kiểm cả tài liệu lỗi lẫn việc máy in có được gọi khi từ chối hay không.|Check the documented errors and whether rejected requests reach the printer.
-Bạn nghĩ vé đã hủy phải biến mất. Nhân viên vẫn cần tra ghế.|You hide cancelled passes. Staff still need the seat lookup.
+Bạn nghĩ vé đã hủy phải biến mất. Nhân viên vẫn cần tra ghế.|You hide cancelled passes. Staff still need to look up the seat through \`lookup\`.
 Bạn gọi máy in trong async vì hàm đã bất đồng bộ. Thiết bị vẫn chặn vòng lặp.|You call the printer inside async. The device still blocks the loop.
 `;

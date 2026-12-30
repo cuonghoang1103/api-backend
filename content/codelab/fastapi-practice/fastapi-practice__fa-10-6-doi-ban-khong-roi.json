@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Nga updates a group booking site. Staff fear failures during booking. She checks where new visitors go.</p><h4>What you have</h4><p>ready represents new-version health. old is still serving.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Follow the condition in <code>GET /target</code> and record three strings.</li></ul><pre><code>client.get(\"/target?ready=false\").json()\n\nclient.get(\"/target?ready=true\").json()\n\nclient.get(\"/target?ready=false\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/target?ready=false\").json()</code></td><td><code>\"old\"</code></td></tr><tr><td><code>client.get(\"/target?ready=true\").json()</code></td><td><code>\"new\"</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Nga thay bản chạy cho trang đăng ký đoàn du lịch. Nhân viên lo khách đang đặt phòng sẽ gặp lỗi. Cô kiểm đường chuyển khách mới.</p><h4>Đã có sẵn</h4><p>ready là kết quả kiểm bản mới. old vẫn đang phục vụ.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo điều kiện trong <code>GET /target</code> rồi ghi ba chuỗi.</li></ul><pre><code>client.get(\"/target?ready=false\").json()\n\nclient.get(\"/target?ready=true\").json()\n\nclient.get(\"/target?ready=false\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/target?ready=false\").json()</code></td><td><code>\"old\"</code></td></tr><tr><td><code>client.get(\"/target?ready=true\").json()</code></td><td><code>\"new\"</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Nga is deploying a booking update while a group is paying. Moving their unfinished request could lose the confirmation. She checks how the gateway handles new and existing work.</p><h4>What you have</h4><p>The flag <code>ready</code> describes the new version. The optional <code>existing</code> flag marks work already running on the old version.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Check the first branch in <code>target</code> before considering readiness. Record the selected version for each request.</li></ul><pre><code>client.get(\"/target?ready=false\").json()\n\nclient.get(\"/target?ready=true\").json()\n\nclient.get(\"/target?ready=true&amp;existing=true\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/target?ready=false\").json()</code></td><td><code>\"old\"</code></td></tr><tr><td><code>client.get(\"/target?ready=true\").json()</code></td><td><code>\"new\"</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Nga đổi phiên bản trang đặt phòng khi một đoàn khách đang thanh toán. Nếu chuyển cả lượt đang chạy sang máy mới, khách có thể mất xác nhận. Cô muốn kiểm cách cổng chọn phiên bản cho từng lượt.</p><h4>Đã có sẵn</h4><p><code>ready</code> cho biết bản mới đã sẵn sàng. <code>existing</code> đánh dấu yêu cầu đang chạy trên bản cũ, mặc định là sai.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Đọc điều kiện đầu tiên trong <code>target</code> rồi xét cờ sẵn sàng nếu cần. Ghi tên bản nhận từng yêu cầu.</li></ul><pre><code>client.get(\"/target?ready=false\").json()\n\nclient.get(\"/target?ready=true\").json()\n\nclient.get(\"/target?ready=true&amp;existing=true\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/target?ready=false\").json()</code></td><td><code>\"old\"</code></td></tr><tr><td><code>client.get(\"/target?ready=true\").json()</code></td><td><code>\"new\"</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,25 +31,25 @@
         }
       ],
       "hintsJson": [
-        "When does traffic move to new?|||Khi nào chuyển sang new?",
-        "Does the last call remember earlier ones?|||Lượt cuối có nhớ lượt trước không?"
+        "Does existing work reach the readiness check?|||Lượt đang chạy có cần xét `ready` nữa không?",
+        "What is the default for `existing`?|||Khi thiếu `existing`, hàm dùng giá trị nào?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/target\")\ndef target(ready: bool):\n    return \"new\" if ready else \"old\"\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/target\")\ndef target(ready: bool, existing: bool = False):\n    if existing:\n        return \"old\"\n    return \"new\" if ready else \"old\"\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/target\")\ndef target(ready: bool):\n    return \"new\" if ready else \"old\"\n\n\ndef predict():\n    return [\"old\", \"new\", \"old\"]\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/target\")\ndef target(ready: bool, existing: bool = False):\n    if existing:\n        return \"old\"\n    return \"new\" if ready else \"old\"\n\n\ndef predict():\n    return [\"old\", \"new\", \"old\"]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The first gives old. With ready <code>true</code> the second gives new. The last gives old again.</p>\n<p>Switching at startup seems fast. Clients can arrive before readiness.</p>\n<p>This flag selects new traffic only. A real gateway must preserve existing requests.</p>",
-      "solutionExplanationHtmlVi": "<p>Lượt đầu chọn old. Khi ready đúng, lượt hai chọn new. Lượt ba lại chọn old vì cờ sai.</p>\n<p>Chuyển ngay lúc khởi động có vẻ nhanh. Khách có thể tới khi bản mới chưa sẵn sàng.</p>\n<p>Cờ giả chỉ quyết định lượt mới. Cổng thật cần giữ các yêu cầu cũ đến khi hoàn tất.</p>",
+      "solutionExplanationHtml": "<p>The first request stays on <code>old</code> because the replacement is unready. The second new request goes to <code>new</code>. The last is already in progress and stays on <code>old</code> despite readiness.</p>\n<p>Moving everything at readiness looks quick. The group could lose the state held by its original server.</p>\n<p>The exercise models routing only. A real gateway stops sending fresh requests to the old version and lets existing work finish before shutdown.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu chưa có bản mới sẵn sàng nên chọn <code>old</code>. Lượt hai là yêu cầu mới và nhận <code>new</code>. Lượt cuối đã chạy trên bản cũ nên hàm trả <code>old</code> ngay dù bản mới sẵn sàng.</p>\n<p>Chuyển mọi lượt ngay khi bản mới khỏe có vẻ nhanh. Khách đang thanh toán sẽ mất trạng thái mà máy cũ giữ cho họ.</p>\n<p>Bài chỉ mô phỏng lựa chọn đích. Cổng thật cần ngừng gửi lượt mới tới bản cũ rồi đợi các lượt đang chạy kết thúc trước khi tắt máy.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -88,11 +88,11 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "client.get(\"/target?ready=false\").json()",
-              "vi": "client.get(\"/target?ready=false\").json()"
+              "en": "client.get(\"/target?ready=true&existing=true\").json()",
+              "vi": "client.get(\"/target?ready=true&existing=true\").json()"
             },
             "goi": "[predict()[2], actual]",
-            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/target?ready=false\").json()",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/target?ready=true&existing=true\").json()",
             "mongDoi": "['old', 'old']"
           }
         ]
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You keep new after switching once. The handler has no memory.|||Bạn chọn new mãi vì đã chuyển một lần. Hàm không giữ trạng thái."
+          "loi": "You choose the new version on readiness alone. The first branch has already returned.|||Bạn chọn <code>new</code> cho lượt cuối vì thấy cờ sẵn sàng. Nhánh đầu đã trả kết quả."
         },
         {
-          "loi": "You keep old when ready because it works. The gateway prefers new.|||Bạn chọn old khi ready đúng vì nó đang chạy. Cổng ưu tiên bản mới."
+          "loi": "You keep every request on the live old server. New traffic moves once the replacement is ready.|||Bạn giữ <code>old</code> cho mọi lượt vì máy còn chạy. Yêu cầu mới được chuyển khi bản mới sẵn sàng."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>An updates a radio service. One listener stays connected for hours. He wants to wait without keeping the old service forever.</p><h4>What you have</h4><p>active counts remaining connections. elapsed counts seconds since the service stopped admitting visitors.</p><h4>Requirements</h4><ul><li>Write <code>GET /stop</code> <code>with</code> nonnegative integer active and elapsed.</li><li>Return 200 <code>with</code> <code>{\"stop\": true}</code> when empty or after five seconds, otherwise <code>false</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /stop?active=2&amp;elapsed=4</code></td><td><code>200 · {\"stop\":false}</code></td></tr><tr><td><code>GET /stop?active=0&amp;elapsed=1</code></td><td><code>200 · {\"stop\":true}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /stop?active=2&amp;elapsed=4 for 200 {\"stop\":false}.</p>",
-      "problemHtmlVi": "<p>An thay máy trực kênh radio. Một người nghe giữ kết nối rất lâu. Anh muốn đợi khách rời nhưng không để bản cũ sống mãi.</p><h4>Đã có sẵn</h4><p>active là số kết nối còn lại. elapsed là số giây kể từ lúc ngừng nhận khách mới.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /stop</code> nhận active và elapsed nguyên không âm.</li><li>Trả 200 với <code>{\"stop\": true}</code> nếu không còn khách hoặc đã đủ 5 giây, còn lại trả <code>false</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /stop?active=2&amp;elapsed=4</code></td><td><code>200 · {\"stop\":false}</code></td></tr><tr><td><code>GET /stop?active=0&amp;elapsed=1</code></td><td><code>200 · {\"stop\":true}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /stop?active=2&amp;elapsed=4 để thấy 200 {\"stop\":false}.</p>",
+      "problemHtml": "<p>A listener keeps an online radio stream open all evening. The old server never shuts down after deployment. An needs a grace period that ends even if someone stays connected.</p><h4>What you have</h4><p>The count <code>active</code> tracks remaining connections. The clock <code>elapsed</code> starts when the old service stops taking new listeners.</p><h4>Requirements</h4><ul><li>Implement <code>GET /stop</code> with nonnegative integer query values <code>active</code> and <code>elapsed</code>.</li><li>Return 200 with <code>{\"stop\": true}</code> when empty or at five seconds and beyond. Otherwise return <code>{\"stop\": false}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /stop?active=2&amp;elapsed=4</code></td><td><code>200 · {\"stop\":false}</code></td></tr><tr><td><code>GET /stop?active=0&amp;elapsed=1</code></td><td><code>200 · {\"stop\":true}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /stop?active=2&amp;elapsed=4</code> for <code>200 {\"stop\":false}</code>.</p>",
+      "problemHtmlVi": "<p>An thay máy phát radio trực tuyến. Một người nghe mở kết nối suốt buổi tối nên bản cũ không bao giờ tắt. An muốn chờ khách rời nhưng vẫn có hạn chót để hoàn tất lần đổi máy.</p><h4>Đã có sẵn</h4><p><code>active</code> là số kết nối còn lại. <code>elapsed</code> đếm giây từ lúc máy ngừng nhận khách mới.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /stop</code> nhận hai tham số nguyên không âm trên URL là <code>active</code> và <code>elapsed</code>.</li><li>Trả 200 với <code>{\"stop\": true}</code> khi hết khách hoặc đã đủ 5 giây. Nếu chưa, trả <code>{\"stop\": false}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /stop?active=2&amp;elapsed=4</code></td><td><code>200 · {\"stop\":false}</code></td></tr><tr><td><code>GET /stop?active=0&amp;elapsed=1</code></td><td><code>200 · {\"stop\":true}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /stop?active=2&amp;elapsed=4</code> để thấy <code>200 {\"stop\":false}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "What if all clients leave early?|||Nếu hết khách sớm thì sao?",
-        "Does the deadline include second five?|||Hạn chờ có tính cả mốc 5 không?"
+        "What if the last listener leaves in the first second?|||Nếu khách cuối rời ở giây đầu thì sao?",
+        "Test the exact deadline with a listener still connected.|||Hãy xét riêng trường hợp vẫn còn khách ở giây thứ năm."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/stop\")\ndef stop(active: int, elapsed: int):\n    return {\"stop\": active == 0 or elapsed >= 5}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Two clients remain at second 4 so the handler returns <code>false</code>. At 5 it allows shutdown even <code>with</code> a client left.</p>\n<p>Waiting for all clients protects streams. An infinite stream keeps the old process alive.</p>\n<p>The lab only decides when to stop. Real services ask clients to reconnect and allow time for cleanup.</p>",
-      "solutionExplanationHtmlVi": "<p>Còn hai khách lúc 4 giây nên hàm trả <code>false</code>. Khi tới giây 5, nó báo dừng dù khách còn kết nối.</p>\n<p>Chờ hết mọi khách bảo vệ luồng. Một luồng vô hạn sẽ giữ máy cũ mãi.</p>\n<p>Bài chỉ tính quyết định dừng. Máy thật cần báo khách nối lại và cho tiến trình thời gian dọn dẹp.</p>",
+      "solutionExplanationHtml": "<p>Two listeners at second four satisfy neither condition. An empty room allows immediate shutdown. At second five the deadline takes effect even if a listener remains.</p>\n<p>Waiting for everyone protects the broadcast. A continuous stream could keep both versions alive all night and leave no room for another rollout.</p>\n<p>The flag only decides when to stop. A live service can invite reconnection and allow cleanup before a supervisor forces termination.</p>",
+      "solutionExplanationHtmlVi": "<p>Nếu còn hai khách ở giây thứ 4, cả điều kiện hết khách lẫn điều kiện hết hạn đều sai nên máy chờ tiếp. Nếu không còn khách, hàm cho dừng ngay. Khi tới giây 5, hạn chót cho phép dừng dù vẫn có người nghe.</p>\n<p>Đợi mọi khách rời giúp tránh cắt ngang bản tin. Với một luồng liên tục, An có thể phải giữ hai phiên bản cả đêm và hết chỗ cho lần triển khai sau.</p>\n<p>Cờ này chỉ báo quyết định. Máy thật có thể báo người nghe nối lại và dành thêm thời gian dọn tài nguyên trước khi trình quản lý buộc dừng.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You use and for safety. The last listener may never leave.|||Bạn dùng and để chắc chắn. Khách cuối có thể không rời."
+          "loi": "You require both conditions for safety. The last listener may never leave.|||Bạn dùng <code>and</code> để chắc cả hai điều kiện đúng. Người nghe cuối có thể không bao giờ rời."
         },
         {
-          "loi": "You count from startup. The deadline starts when admission stops.|||Bạn đếm từ khi ứng dụng mở. Hạn bắt đầu lúc ngừng nhận khách."
+          "loi": "You count from startup. The grace period starts when new traffic stops.|||Bạn đếm từ lúc máy mở. Hạn chỉ bắt đầu khi ngừng nhận khách."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Thu renames a route column. The old version still reads it after copying. Removing it early breaks dispatch.</p><h4>What you have</h4><p>old means an old version remains. copied means data moved. The handler checks copied alone.</p><h4>Requirements</h4><ul><li>Fix <code>GET /migration</code> for boolean old and copied.</li><li>Return 200 <code>with</code> <code>{\"drop\": true}</code> after copying and retiring old versions, otherwise <code>false</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /migration?old=true&amp;copied=true</code></td><td><code>200 · {\"drop\":false}</code></td></tr><tr><td><code>GET /migration?old=false&amp;copied=false</code></td><td><code>200 · {\"drop\":false}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /migration?old=true&amp;copied=true for 200 {\"drop\":false}.</p>",
-      "problemHtmlVi": "<p>Thu đổi cột tên tuyến trong sổ vận tải. Bản cũ vẫn đọc cột cũ sau khi sao chép. Nếu xóa sớm, xe không lấy được tuyến.</p><h4>Đã có sẵn</h4><p>old cho biết còn bản cũ. copied cho biết đã chuyển dữ liệu. Hàm chỉ xét copied.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /migration</code> nhận hai cờ boolean old và copied.</li><li>Trả 200 với <code>{\"drop\": true}</code> khi đã sao chép và hết bản cũ, còn lại trả <code>false</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /migration?old=true&amp;copied=true</code></td><td><code>200 · {\"drop\":false}</code></td></tr><tr><td><code>GET /migration?old=false&amp;copied=false</code></td><td><code>200 · {\"drop\":false}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /migration?old=true&amp;copied=true để thấy 200 {\"drop\":false}.</p>",
+      "problemHtml": "<p>Thu is renaming a route column. The data has been copied, but some servers still run the old software. Dropping the column now would leave drivers without schedules.</p><h4>What you have</h4><p>The flag <code>copied</code> records the data transfer. The flag <code>old</code> marks a running old version. The current check considers only the copy.</p><h4>Requirements</h4><ul><li>Fix <code>GET /migration</code> with boolean <code>old</code> and <code>copied</code>.</li><li>Return 200 with <code>{\"drop\": true}</code> only after the copy is complete and old versions are gone. Otherwise return <code>{\"drop\": false}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /migration?old=true&amp;copied=true</code></td><td><code>200 · {\"drop\":false}</code></td></tr><tr><td><code>GET /migration?old=false&amp;copied=false</code></td><td><code>200 · {\"drop\":false}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /migration?old=true&amp;copied=true</code> for <code>200 {\"drop\":false}</code>.</p>",
+      "problemHtmlVi": "<p>Thu đổi tên cột tuyến đường trong sổ vận tải. Dữ liệu đã sang cột mới nhưng một số máy chủ vẫn chạy phiên bản cũ. Nếu xóa cột ngay, tài xế sẽ không lấy được lịch chuyến.</p><h4>Đã có sẵn</h4><p><code>copied</code> cho biết đã chuyển dữ liệu. <code>old</code> cho biết còn bản cũ đang chạy. Hàm hiện chỉ xét kết quả sao chép.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /migration</code> nhận hai cờ boolean <code>old</code> và <code>copied</code>.</li><li>Trả 200 với <code>{\"drop\": true}</code> chỉ khi đã sao chép xong và không còn bản cũ. Các trường hợp còn lại trả <code>{\"drop\": false}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /migration?old=true&amp;copied=true</code></td><td><code>200 · {\"drop\":false}</code></td></tr><tr><td><code>GET /migration?old=false&amp;copied=false</code></td><td><code>200 · {\"drop\":false}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /migration?old=true&amp;copied=true</code> để thấy <code>200 {\"drop\":false}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,8 +237,8 @@
         }
       ],
       "hintsJson": [
-        "Which version still uses the column?|||Bản nào còn cần cột?",
-        "Check both data and running code.|||Kiểm cả dữ liệu và mã chạy."
+        "Which column does the old software still read?|||Bản cũ còn đọc cột nào?",
+        "Try each case where just one requirement holds.|||Hãy thử từng trường hợp chỉ có một điều kiện đạt."
       ],
       "starterCodeJson": [
         {
@@ -254,8 +254,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/migration\")\ndef migration(old: bool, copied: bool):\n    return {\"drop\": not old and copied}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>A copied row <code>with</code> old <code>true</code> still gives <code>false</code>. Once old is <code>false</code> the column can be removed.</p>\n<p>Complete new data suggests deletion is safe. Old clients lose their routes.</p>\n<p>These flags are simulated. Real teams also wait out the rollback window before dropping columns.</p>",
-      "solutionExplanationHtmlVi": "<p>Lượt đã sao chép nhưng old đúng vẫn trả <code>false</code>. Khi old sai, hàm mới cho phép bỏ cột.</p>\n<p>Thấy dữ liệu mới đầy đủ dễ tưởng có thể xóa. Xe dùng bản cũ sẽ mất tuyến.</p>\n<p>Đây là cờ giả. Nhóm thật cần đợi cả thời gian có thể quay về bản cũ trước khi thu hẹp bảng.</p>",
+      "solutionExplanationHtml": "<p>A completed copy still leaves the column in use while <code>old</code> is true. Retiring the old app before copying is also insufficient. Only the last call satisfies both requirements.</p>\n<p>A full replacement column looks like proof that migration is done. A request routed to an older server still triggers a query for the missing column. The driver sees an error instead of a schedule.</p>\n<p>These flags model deployment state. A production team also waits until it no longer needs the old version for rollback.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi dữ liệu đã chuyển nhưng <code>old</code> vẫn đúng, hàm từ chối bỏ cột. Nếu bản cũ đã dừng mà dữ liệu chưa đủ, kết quả cũng sai. Chỉ lượt cuối thỏa cả hai điều kiện.</p>\n<p>Kiểm riêng dữ liệu có vẻ đủ vì cột mới đã đầy. Nếu yêu cầu đến máy chủ chạy bản cũ, truy vấn vẫn đọc tên cột đã xóa. Tài xế sẽ gặp lỗi thay vì thấy lịch xe.</p>\n<p>Các cờ chỉ mô phỏng trạng thái triển khai. Nhóm thật còn cần đợi hết thời gian có thể quay về bản cũ trước khi xóa cấu trúc cũ.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -307,10 +307,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You check old alone after deployment. Data may still need copying.|||Bạn chỉ kiểm old vì đã đổi mã. Dữ liệu có thể chưa chuyển."
+          "loi": "You check only old workers. The copy may still be incomplete.|||Bạn chỉ xét <code>old</code> vì đã đổi mã. Dữ liệu vẫn có thể chưa chuyển hết."
         },
         {
-          "loi": "You use or to reduce waiting. One condition is insufficient.|||Bạn dùng or để giảm chờ. Một điều kiện chưa đủ."
+          "loi": "You use <code>or</code> to shorten the wait. Dropping the column requires both checks.|||Bạn dùng <code>or</code> để rút ngắn thời gian chờ. Một điều kiện chưa đủ để xóa."
         }
       ],
       "glossaryJson": []

@@ -18,38 +18,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Nhu receives recordings from contributors. Equal filenames need separate storage. She wants to predict the selected key.</p><h4>What you have</h4><p>The store assigns number. The client supplies name.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Trace <code>GET /key</code> and record three names.</li></ul><pre><code>client.get(\"/key?number=1&amp;name=pic\").json()\n\nclient.get(\"/key?number=2&amp;name=pic\").json()\n\nclient.get(\"/key?number=2&amp;name=other\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/key?number=1&amp;name=pic\").json()</code></td><td><code>\"file-1.dat\"</code></td></tr><tr><td><code>client.get(\"/key?number=2&amp;name=pic\").json()</code></td><td><code>\"file-2.dat\"</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Như nhận tệp ghi âm từ cộng tác viên. Hai tệp cùng tên cần được lưu riêng. Cô muốn biết máy chọn tên nào.</p><h4>Đã có sẵn</h4><p>number do kho cấp. name là tên do khách gửi.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo phép ghép chuỗi của <code>GET /key</code> rồi ghi ba tên.</li></ul><pre><code>client.get(\"/key?number=1&amp;name=pic\").json()\n\nclient.get(\"/key?number=2&amp;name=pic\").json()\n\nclient.get(\"/key?number=2&amp;name=other\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/key?number=1&amp;name=pic\").json()</code></td><td><code>\"file-1.dat\"</code></td></tr><tr><td><code>client.get(\"/key?number=2&amp;name=pic\").json()</code></td><td><code>\"file-2.dat\"</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Two contributors upload recordings with the same name. Nhu wants each person to recognize their file without letting one upload replace the other. She checks how the archive chooses a storage key and a display label.</p><h4>What you have</h4><p>The handler <code>key</code> receives the archive number in <code>number</code> and the original filename in <code>name</code>. A <code>PurePosixPath</code> reads slash-separated paths without opening files. Its <code>name</code> property gives the final component.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>For each <code>GET /key</code> call, record both the storage key and the display label. Check what changes when the input includes a folder.</li></ul><pre><code>client.get(\"/key?number=1&amp;name=pic\").json()\n\nclient.get(\"/key?number=2&amp;name=pic\").json()\n\nclient.get(\"/key?number=2&amp;name=folder/other\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/key?number=1&amp;name=pic\").json()</code></td><td><code>{\"key\":\"file-1.dat\",\"label\":\"pic\"}</code></td></tr><tr><td><code>client.get(\"/key?number=2&amp;name=pic\").json()</code></td><td><code>{\"key\":\"file-2.dat\",\"label\":\"pic\"}</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Hai cộng tác viên cùng gửi bản ghi âm tên <code>pic</code> cho Như. Cô muốn giữ tên ấy để họ nhận ra bản của mình, nhưng nếu kho dùng nó làm khóa thì bản sau sẽ ghi đè bản trước. Như kiểm cách ứng dụng tách tên hiển thị khỏi tên lưu trữ.</p><h4>Đã có sẵn</h4><p>Hàm <code>key</code> nhận mã <code>number</code> do kho cấp và tên gốc <code>name</code>. Lớp <code>PurePosixPath</code> đọc đường dẫn dùng dấu gạch chéo mà không mở tệp. Thuộc tính <code>name</code> của đường dẫn cho phần cuối.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Với từng lượt <code>GET /key</code>, ghi cả <code>key</code> dùng để lưu và <code>label</code> dùng để hiển thị. Xem phần nào thay đổi khi khách gửi kèm tên thư mục.</li></ul><pre><code>client.get(\"/key?number=1&amp;name=pic\").json()\n\nclient.get(\"/key?number=2&amp;name=pic\").json()\n\nclient.get(\"/key?number=2&amp;name=folder/other\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/key?number=1&amp;name=pic\").json()</code></td><td><code>{\"key\":\"file-1.dat\",\"label\":\"pic\"}</code></td></tr><tr><td><code>client.get(\"/key?number=2&amp;name=pic\").json()</code></td><td><code>{\"key\":\"file-2.dat\",\"label\":\"pic\"}</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
           "input": "client.get(\"/key?number=1&name=pic\").json()",
-          "output": "'file-1.dat'",
+          "output": "{'key': 'file-1.dat', 'label': 'pic'}",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "Is the original name used?|||Tên gốc có được dùng không?",
-        "Which ID repeats?|||Mã nào xuất hiện trong hai lượt gọi?"
+        "Which input distinguishes two recordings with the same name?|||Hai người gửi cùng tên thì giá trị nào phân biệt hai bản ghi?",
+        "Does the last component of `folder/other` include the slash?|||Phần cuối của `folder/other` còn chứa dấu gạch chéo không?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/key\")\ndef key(number: int, name: str):\n    return f\"file-{number}.dat\"\n\n\ndef predict():\n    return []\n"
+          "code": "from pathlib import PurePosixPath\n\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/key\")\ndef key(number: int, name: str):\n    return {\"key\": f\"file-{number}.dat\", \"label\": PurePosixPath(name).name}\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/key\")\ndef key(number: int, name: str):\n    return f\"file-{number}.dat\"\n\n\ndef predict():\n    return [\"file-1.dat\", \"file-2.dat\", \"file-2.dat\"]\n"
+          "code": "from pathlib import PurePosixPath\n\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/key\")\ndef key(number: int, name: str):\n    return {\"key\": f\"file-{number}.dat\", \"label\": PurePosixPath(name).name}\n\n\ndef predict():\n    return [\n        {\"key\": \"file-1.dat\", \"label\": \"pic\"},\n        {\"key\": \"file-2.dat\", \"label\": \"pic\"},\n        {\"key\": \"file-2.dat\", \"label\": \"other\"},\n    ]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>ID 1 gives file-1.dat. Both calls <code>with</code> 2 give file-2.dat. The original name has no effect.</p>\n<p>Original names help search. Nhu could overwrite an earlier file.</p>\n<p>This generates names only. A real store needs unique IDs and overwrite protection.</p>",
-      "solutionExplanationHtmlVi": "<p>Mã 1 cho file-1.dat. Hai lượt có mã 2 đều cho file-2.dat. Tên gốc không ảnh hưởng.</p>\n<p>Tin tên gốc dễ giúp tìm tệp. Như có thể ghi đè bản cũ khi trùng tên.</p>\n<p>Bài chỉ sinh tên. Kho thật cần cấp mã duy nhất và cấm ghi đè ngoài ý muốn.</p>",
+      "solutionExplanationHtml": "<p>The first call produces <code>file-1.dat</code> and the label <code>pic</code>. The second keeps that label but uses <code>file-2.dat</code>. The last call keeps number two, so only the label changes when <code>PurePosixPath</code> extracts <code>other</code>.</p>\n<p>An original filename is easy to recognize, so it looks like a good key. With two uploads named <code>pic</code>, the second could replace the first.</p>\n<p>The exercise passes the archive number in the URL. In production the server should allocate unique IDs and check write permission. The original name can remain a display label.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu có mã 1 nên kho đặt <code>file-1.dat</code>, còn nhãn là <code>pic</code>. Lượt thứ hai vẫn có nhãn ấy nhưng mã 2 tạo <code>file-2.dat</code>. Lượt cuối giữ mã 2 nên khóa vẫn như cũ, trong khi <code>PurePosixPath</code> bỏ phần thư mục để lấy nhãn <code>other</code>.</p>\n<p>Giữ tên gốc làm khóa có vẻ tiện vì người gửi dễ tìm lại tệp. Nhưng hai bản cùng tên sẽ trỏ tới một chỗ và người đến sau có thể làm mất bản ghi đầu tiên.</p>\n<p>Ở đây số do kho cấp được truyền qua URL để bạn đọc mã. Trong dịch vụ thật, máy chủ cần tự cấp số duy nhất và kiểm quyền ghi. Tên khách gửi chỉ dùng để hiển thị.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -73,7 +73,7 @@
             },
             "goi": "[predict()[0], actual]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/key?number=1&name=pic\").json()",
-            "mongDoi": "['file-1.dat', 'file-1.dat']"
+            "mongDoi": "[{'key': 'file-1.dat', 'label': 'pic'}, {'key': 'file-1.dat', 'label': 'pic'}]"
           },
           {
             "kiem": "goi",
@@ -83,17 +83,17 @@
             },
             "goi": "[predict()[1], actual]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/key?number=2&name=pic\").json()",
-            "mongDoi": "['file-2.dat', 'file-2.dat']"
+            "mongDoi": "[{'key': 'file-2.dat', 'label': 'pic'}, {'key': 'file-2.dat', 'label': 'pic'}]"
           },
           {
             "kiem": "goi",
             "moTa": {
-              "en": "client.get(\"/key?number=2&name=other\").json()",
-              "vi": "client.get(\"/key?number=2&name=other\").json()"
+              "en": "client.get(\"/key?number=2&name=folder/other\").json()",
+              "vi": "client.get(\"/key?number=2&name=folder/other\").json()"
             },
             "goi": "[predict()[2], actual]",
-            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/key?number=2&name=other\").json()",
-            "mongDoi": "['file-2.dat', 'file-2.dat']"
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/key?number=2&name=folder/other\").json()",
+            "mongDoi": "[{'key': 'file-2.dat', 'label': 'other'}, {'key': 'file-2.dat', 'label': 'other'}]"
           }
         ]
       },
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You keep pic because the client sent it. name is ignored.|||Bạn giữ pic vì khách gửi. Hàm bỏ qua name."
+          "loi": "You keep the folder in <code>label</code> because it came from the client. The handler keeps only the last component.|||Bạn giữ cả thư mục trong <code>label</code> vì đó là chuỗi khách gửi. Hàm chỉ lấy phần cuối đường dẫn."
         },
         {
-          "loi": "You use call order. The key comes from number.|||Bạn dùng số lượt gọi vì tên tăng dần. Mã lấy từ number."
+          "loi": "You count requests to generate new keys. The handler uses <code>number</code>, so the last two calls share a key.|||Bạn tăng mã theo lượt gọi vì muốn tránh trùng. Hàm lấy mã từ <code>number</code> nên hai lượt cuối dùng cùng khóa."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Kim imports guild news. Only two feeds are approved. Clients should choose a short name instead of an arbitrary address.</p><h4>What you have</h4><p>sources maps catalog and events to two internal IDs. No network call is made.</p><h4>Requirements</h4><ul><li>Write <code>GET /source/{name}</code> <code>with</code> a string name.</li><li>Return 200 <code>with</code> <code>{\"source\": \"feed-a\"}</code> for catalog and feed-b for events.</li><li>Other names get 404 <code>with</code> <code>{\"detail\": \"missing\"}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /source/catalog</code></td><td><code>200 · {\"source\":\"feed-a\"}</code></td></tr><tr><td><code>GET /source/events</code></td><td><code>200 · {\"source\":\"feed-b\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /source/catalog for 200 {\"source\":\"feed-a\"}.</p>",
-      "problemHtmlVi": "<p>Kim nhập tin từ các hội nghề. Quầy chỉ được đọc hai nguồn đã duyệt. Cô muốn khách chọn tên ngắn thay vì gửi địa chỉ tùy ý.</p><h4>Đã có sẵn</h4><p>sources ghép catalog và events với hai mã nội bộ. Máy không kết nối mạng.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /source/{name}</code> với tên chuỗi.</li><li>Trả 200 với <code>{\"source\": \"feed-a\"}</code> cho catalog và feed-b cho events.</li><li>Tên khác nhận 404 với <code>{\"detail\": \"missing\"}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /source/catalog</code></td><td><code>200 · {\"source\":\"feed-a\"}</code></td></tr><tr><td><code>GET /source/events</code></td><td><code>200 · {\"source\":\"feed-b\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /source/catalog để thấy 200 {\"source\":\"feed-a\"}.</p>",
+      "problemHtml": "<p>Kim imports guild news into an internal page. Only two sources have been approved. She wants visitors to choose a short label while the server retains control of the destination.</p><h4>What you have</h4><p>The mapping <code>sources</code> holds two approved feed IDs. This exercise performs a lookup without contacting a remote service.</p><h4>Requirements</h4><ul><li>Implement <code>GET /source/{name}</code> for a string label.</li><li>Return 200 with <code>{\"source\": \"feed-a\"}</code> for <code>catalog</code> and <code>{\"source\": \"feed-b\"}</code> for <code>events</code>.</li><li>Reject unknown names with 404 and <code>{\"detail\": \"missing\"}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /source/catalog</code></td><td><code>200 · {\"source\":\"feed-a\"}</code></td></tr><tr><td><code>GET /source/events</code></td><td><code>200 · {\"source\":\"feed-b\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /source/catalog</code> for <code>200 {\"source\":\"feed-a\"}</code>.</p>",
+      "problemHtmlVi": "<p>Kim nhập bản tin của các hội nghề vào trang nội bộ. Máy chủ chỉ được phép lấy tin từ hai nguồn đã duyệt. Nếu khách tự chọn địa chỉ, Kim không còn kiểm soát được nơi máy chủ kết nối.</p><h4>Đã có sẵn</h4><p><code>sources</code> ghép <code>catalog</code> và <code>events</code> với các mã nội bộ. Bài chỉ tra bảng và không kết nối mạng.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /source/{name}</code> nhận tên dạng chuỗi.</li><li>Trả 200 với <code>{\"source\": \"feed-a\"}</code> cho <code>catalog</code> và <code>{\"source\": \"feed-b\"}</code> cho <code>events</code>.</li><li>Nếu tên lạ, trả 404 với <code>{\"detail\": \"missing\"}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /source/catalog</code></td><td><code>200 · {\"source\":\"feed-a\"}</code></td></tr><tr><td><code>GET /source/events</code></td><td><code>200 · {\"source\":\"feed-b\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /source/catalog</code> để thấy <code>200 {\"source\":\"feed-a\"}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Who chooses the actual feed?|||Ai chọn nguồn thật?",
-        "Look up the name in sources.|||Hãy tra tên trong sources."
+        "Which part comes from the user and which from Kim?|||Giá trị nào do khách chọn và giá trị nào do Kim quyết định?",
+        "Check membership before reading the feed ID.|||Hãy kiểm sự có mặt của tên trước khi lấy mã."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nsources = {\"catalog\": \"feed-a\", \"events\": \"feed-b\"}\n\n\n@app.get(\"/source/{name}\")\ndef source(name: str):\n    if name not in sources:\n        raise HTTPException(404, \"missing\")\n    return {\"source\": sources[name]}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler finds catalog and returns feed-a. Unknown names are rejected before use.</p>\n<p>User addresses look flexible. Kim loses control of where the server connects.</p>\n<p>This is a mock lookup. Real services need fixed destinations and redirect checks.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm thấy catalog trong bảng và trả feed-a. Tên khác bị từ chối trước khi dùng.</p>\n<p>Cho khách tự nhập địa chỉ có vẻ linh hoạt. Kim mất quyền kiểm soát nơi máy chủ truy cập.</p>\n<p>Đây chỉ là ánh xạ giả. Dịch vụ thật cần cố định đích kết nối và kiểm cả chuyển hướng.</p>",
+      "solutionExplanationHtml": "<p>FastAPI reads the label from <code>/source/catalog</code>. The handler finds it in <code>sources</code> and returns 200 with the feed ID <code>feed-a</code>. An unknown label gets 404 without selecting a fallback destination.</p>\n<p>Letting visitors supply URLs makes new feeds easy to add. It also allows the server to contact unapproved destinations and expose private data.</p>\n<p>A real service maps each ID to a controlled destination. If redirects are allowed, validate the next destination before connecting.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi khách gọi <code>/source/catalog</code>, FastAPI lấy <code>catalog</code> làm tên cần tra. Hàm tìm thấy khóa này trong <code>sources</code> nên trả 200 với mã <code>feed-a</code>. Khi tên không có, hàm báo 404 ngay mà không chọn nguồn thay thế.</p>\n<p>Cho khách gửi địa chỉ trực tiếp giúp thêm nguồn nhanh. Nhưng dịch vụ có thể đi tới nơi chưa được duyệt và đưa dữ liệu nội bộ lên trang tin.</p>\n<p>Với dịch vụ thật, nhóm cần gắn từng mã với đích do mình kiểm soát. Nếu cho phép chuyển hướng, phải kiểm cả đích tiếp theo trước khi kết nối.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You return the checked name. The desk needs the internal ID.|||Bạn trả name vì đã xác nhận nó. Quầy cần mã nội bộ."
+          "loi": "You return the verified label. The importer expects the internal ID.|||Bạn trả <code>name</code> vì đã kiểm nó. Máy nhập tin cần mã nội bộ."
         },
         {
-          "loi": "You provide a default for unknown names. The desk must reject them.|||Bạn thêm nguồn mặc định cho tên lạ. Quầy phải từ chối lựa chọn lạ."
+          "loi": "You default an unknown name. The reader could receive the wrong feed.|||Bạn chọn mặc định cho tên lạ để khỏi báo lỗi. Người đọc có thể nhận nhầm nguồn."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Giang imports map images. The scanner sends names <code>with</code> directories. Staff cannot find the file where expected.</p><h4>What you have</h4><p>allowed checks only empty and dot names. <code>PurePosixPath</code> parses POSIX paths.</p><h4>Requirements</h4><ul><li>Fix <code>GET /allowed</code> for string name.</li><li>Return 200 <code>with</code> <code>{\"allowed\": true}</code> only if name equals its final component and is neither empty nor a dot name.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /allowed?name=abc.dat</code></td><td><code>200 · {\"allowed\":true}</code></td></tr><tr><td><code>GET /allowed?name=folder%2Fabc</code></td><td><code>200 · {\"allowed\":false}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /allowed?name=abc.dat for 200 {\"allowed\":true}.</p>",
-      "problemHtmlVi": "<p>Giang nhập ảnh bản đồ từ máy quét. Máy nhận cả tên kèm thư mục. Thợ không tìm thấy tệp ở nơi đã hẹn.</p><h4>Đã có sẵn</h4><p>allowed đang chỉ kiểm tên rỗng và dấu chấm. <code>PurePosixPath</code> đọc đường dẫn theo quy tắc POSIX.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /allowed</code> nhận name kiểu chuỗi.</li><li>Trả 200 với <code>{\"allowed\": true}</code> chỉ khi name đúng bằng phần tên cuối và khác chuỗi rỗng, dấu chấm, hai dấu chấm.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /allowed?name=abc.dat</code></td><td><code>200 · {\"allowed\":true}</code></td></tr><tr><td><code>GET /allowed?name=folder%2Fabc</code></td><td><code>200 · {\"allowed\":false}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /allowed?name=abc.dat để thấy 200 {\"allowed\":true}.</p>",
+      "problemHtml": "<p>A map scanner sends filenames that include folders. Staff cannot locate the resulting files in the agreed directory. Giang wants the intake check to reject such names.</p><h4>What you have</h4><p>The existing check rejects empty and dot names. <code>PurePosixPath</code> parses POSIX paths without reading the filesystem.</p><h4>Requirements</h4><ul><li>Fix <code>GET /allowed</code> for a string <code>name</code>.</li><li>Return 200 with <code>{\"allowed\": true}</code> only when the input equals its final path component and is neither empty nor a dot name. Otherwise return 200 with <code>{\"allowed\": false}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /allowed?name=abc.dat</code></td><td><code>200 · {\"allowed\":true}</code></td></tr><tr><td><code>GET /allowed?name=folder%2Fabc</code></td><td><code>200 · {\"allowed\":false}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /allowed?name=abc.dat</code> for <code>200 {\"allowed\":true}</code>.</p>",
+      "problemHtmlVi": "<p>Giang nhận bản đồ từ máy quét. Một máy gửi cả tên thư mục nên thợ không tìm thấy ảnh ở nơi đã hẹn. Cô muốn từ chối những tên đó trước khi chuyển sang bước lưu.</p><h4>Đã có sẵn</h4><p><code>allowed</code> đang loại chuỗi rỗng và hai tên đặc biệt. <code>PurePosixPath</code> phân tích đường dẫn theo quy tắc POSIX mà không đọc ổ đĩa.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /allowed</code> nhận query <code>name</code> dạng chuỗi.</li><li>Trả 200 với <code>{\"allowed\": true}</code> chỉ khi tên bằng phần cuối của đường dẫn và khác <code>\"\"</code>, <code>.</code>, <code>..</code>. Trong các trường hợp còn lại, trả 200 với <code>{\"allowed\": false}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /allowed?name=abc.dat</code></td><td><code>200 · {\"allowed\":true}</code></td></tr><tr><td><code>GET /allowed?name=folder%2Fabc</code></td><td><code>200 · {\"allowed\":false}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /allowed?name=abc.dat</code> để thấy <code>200 {\"allowed\":true}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,8 +237,8 @@
         }
       ],
       "hintsJson": [
-        "Where is the last component?|||Phần tên cuối nằm ở đâu?",
-        "Compare .name with the full string.|||So .name với cả chuỗi."
+        "What is the last component of `folder/abc`?|||Phần tên cuối của `folder/abc` là gì?",
+        "Compare the path's name property to the original input.|||Hãy so thuộc tính `name` của đường dẫn với chuỗi ban đầu."
       ],
       "starterCodeJson": [
         {
@@ -254,8 +254,8 @@
           "code": "from pathlib import PurePosixPath\n\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/allowed\")\ndef allowed(name: str):\n    return {\"allowed\": PurePosixPath(name).name == name and name not in (\"\", \".\", \"..\")}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>For folder/abc the last part is abc. The strings differ so the function returns <code>false</code>.</p>\n<p>Checking for empty names removes missing input. Giang still gets directories.</p>\n<p>This checks POSIX syntax only. Real storage should assign names and verify the actual destination, including links.</p>",
-      "solutionExplanationHtmlVi": "<p>Với folder/abc, phần cuối chỉ là abc. Hai chuỗi khác nhau nên hàm trả <code>false</code>.</p>\n<p>Chỉ kiểm tên rỗng giúp loại dữ liệu thiếu. Giang vẫn nhận cả đường dẫn có thư mục.</p>\n<p>Bài chỉ xét cú pháp POSIX. Kho thật nên cấp tên riêng và kiểm nơi tệp được ghi, kể cả liên kết.</p>",
+      "solutionExplanationHtml": "<p>FastAPI passes the full string <code>folder/abc</code> to the handler. The final component <code>abc</code> differs from <code>folder/abc</code>, so the handler returns false. A plain <code>abc.dat</code> passes both checks.</p>\n<p>Rejecting empty and dot names covers ordinary samples. It still lets a scanner send a directory along with a filename.</p>\n<p>This checks POSIX syntax alone. Real storage should assign its own names and verify the actual destination, including symbolic links.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi khách gửi <code>folder/abc</code>, FastAPI chuyển nguyên chuỗi đó cho hàm. <code>PurePosixPath</code> lấy phần cuối là <code>abc</code>, khác <code>folder/abc</code> nên hàm trả sai. Tên đơn <code>abc.dat</code> qua cả hai phép kiểm.</p>\n<p>Chỉ loại tên rỗng và dấu chấm trông đủ cho các mẫu thông thường. Khi máy quét gửi thêm thư mục, Giang vẫn nhận một tên nằm ngoài quy ước.</p>\n<p>Bài chỉ xét cách viết đường dẫn trên hệ thống dùng dấu gạch chéo như Linux. Kho thật nên cấp tên riêng và kiểm đích ghi thực tế, kể cả khi có liên kết trong thư mục.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -317,10 +317,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You keep the final component for convenience. The contract requires rejection.|||Bạn lấy phần cuối để sửa tên vì tiện. Hợp đồng yêu cầu từ chối."
+          "loi": "You silently keep the last component. The desk requires rejection.|||Bạn lấy phần cuối để sửa tên cho tiện. Quầy yêu cầu từ chối tên sai."
         },
         {
-          "loi": "You check extensions for images. Paths may have extensions too.|||Bạn chỉ kiểm có đuôi vì ảnh có đuôi. Đường dẫn cũng có thể có đuôi."
+          "loi": "You check the extension alone. A nested path can have the same suffix.|||Bạn chỉ kiểm đuôi tệp vì ảnh có đuôi. Đường dẫn nhiều tầng cũng có thể có đuôi."
         }
       ],
       "glossaryJson": []

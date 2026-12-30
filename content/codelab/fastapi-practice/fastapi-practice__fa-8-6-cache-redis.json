@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Nu prints chess club badges. The terminal caches names. She wants to count register lookups.</p><h4>What you have</h4><p>fetch logs the name. cache stores results by name.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Follow cache lookups and record each log.</li></ul><pre><code>client.get('/badge/A')\nlog\n\nclient.get('/badge/A')\nclient.get('/badge/A')\nlog\n\nclient.get('/badge/A')\nclient.get('/badge/B')\nlog</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get('/badge/A')<br>log</code></td><td><code>[\"A\"]</code></td></tr><tr><td><code>client.get('/badge/A')<br>client.get('/badge/A')<br>log</code></td><td><code>[\"A\"]</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Nụ in thẻ cho câu lạc bộ cờ. Máy lưu tạm tên chủ thẻ. Cô muốn đếm số lần phải hỏi sổ gốc.</p><h4>Đã có sẵn</h4><p>fetch ghi tên vào log. cache lưu kết quả theo tên.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo từng lần tra cache rồi ghi log.</li></ul><pre><code>client.get('/badge/A')\nlog\n\nclient.get('/badge/A')\nclient.get('/badge/A')\nlog\n\nclient.get('/badge/A')\nclient.get('/badge/B')\nlog</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get('/badge/A')<br>log</code></td><td><code>[\"A\"]</code></td></tr><tr><td><code>client.get('/badge/A')<br>client.get('/badge/A')<br>log</code></td><td><code>[\"A\"]</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Nu prints chess club badges. The terminal keeps a local copy after a lookup. She wants to see which visits still reach the register when two members share a terminal.</p><h4>What you have</h4><p>The function <code>fetch</code> records a name in <code>log</code> and returns its owner record. The route caches that result by name.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Follow the calls in each group and record its final <code>log</code>. Count register lookups separately from API requests.</li></ul><pre><code>client.get('/badge/A')\nlog\n\nclient.get('/badge/A')\nclient.get('/badge/A')\nlog\n\nclient.get('/badge/A')\nclient.get('/badge/B')\nlog</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /badge/A</code><br><code>log</code></td><td><code>[\"A\"]</code></td></tr><tr><td><code>GET /badge/A</code><br><code>GET /badge/A</code><br><code>log</code></td><td><code>[\"A\"]</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Nụ in thẻ cho câu lạc bộ cờ. Mỗi khi khách quay lại, quầy có thể tra bản lưu tạm thay vì mở sổ hội viên. Nụ muốn biết sổ gốc đã được mở bao nhiêu lần khi hai người dùng chung máy.</p><h4>Đã có sẵn</h4><p><code>fetch</code> ghi tên vào <code>log</code> rồi trả thông tin chủ thẻ. <code>badge</code> giữ kết quả theo tên trong <code>cache</code>.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Lần theo từng lượt gọi trong nhóm rồi ghi danh sách <code>log</code> cuối nhóm. Hãy phân biệt số lượt tra sổ với số lượt gọi API.</li></ul><pre><code>client.get('/badge/A')\nlog\n\nclient.get('/badge/A')\nclient.get('/badge/A')\nlog\n\nclient.get('/badge/A')\nclient.get('/badge/B')\nlog</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /badge/A</code><br><code>log</code></td><td><code>[\"A\"]</code></td></tr><tr><td><code>GET /badge/A</code><br><code>GET /badge/A</code><br><code>log</code></td><td><code>[\"A\"]</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Which call misses?|||Lượt nào thiếu dữ liệu?",
-        "Does a repeat call run fetch?|||Lượt lặp có chạy fetch không?"
+        "When does A first have a cached entry?|||Khóa của A có sẵn sau lượt nào?",
+        "Does the handler check the whole cache or just B's key?|||Khi B đến, hàm kiểm toàn bộ bảng hay chỉ một khóa?"
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\ncache = {}\nlog = []\n\n\ndef fetch(user):\n    log.append(user)\n    return {\"owner\": user}\n\n\n@app.get(\"/badge/{user}\")\ndef badge(user: str):\n    if user not in cache:\n        cache[user] = fetch(user)\n    return cache[user]\n\n\ndef predict():\n    return [[\"A\"], [\"A\"], [\"A\", \"B\"]]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The first logs A. Two reads of A still log only A. Adding B gives A and B.</p>\n<p>Counting requests seems right. Nu would overcount register reads.</p>\n<p>A shared cache can reduce lookups across servers. This dictionary belongs to one process.</p>",
-      "solutionExplanationHtmlVi": "<p>Lần đầu ghi A. Hai lần hỏi A vẫn chỉ ghi A. Khi hỏi thêm B thì sổ có A và B.</p>\n<p>Đếm số yêu cầu có vẻ đúng. Nụ sẽ tính thừa lượt tra sổ.</p>\n<p>Ở nhiều máy, một cache dùng chung có thể giảm lượt tra. Từ điển này chỉ sống trong một tiến trình.</p>",
+      "solutionExplanationHtml": "<p>The first group logs A. The next group asks twice but the second request uses the cached record, so only A appears. The final group needs a separate lookup for B and logs both names.</p>\n<p>Every visit returns a name, so request counts can look like lookup counts. Nu might buy another register terminal for work the cache already handles.</p>\n<p>This dictionary belongs to one worker. With a shared Redis cache, a second desk could reuse the first desk's lookup.</p>",
+      "solutionExplanationHtmlVi": "<p>Nhóm đầu tra A nên sổ có <code>[\"A\"]</code>. Nhóm hai gọi A hai lần nhưng lượt sau dùng bản lưu, nên sổ vẫn chỉ có A. Nhóm ba hỏi thêm B, một khóa mới, nên nhận <code>[\"A\", \"B\"]</code>.</p>\n<p>Đếm mọi lượt vào cửa có vẻ hợp lý vì mỗi lượt đều trả tên. Nụ sẽ tính thừa số lần tra sổ và có thể mua thêm máy không cần thiết.</p>\n<p>Từ điển này chỉ tồn tại trong một tiến trình. Nếu hai quầy dùng Redis chung, lượt đọc ở quầy thứ hai có thể dùng lại kết quả của quầy thứ nhất.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You carry over the global log. Each group starts fresh.|||Bạn cộng dồn log vì thấy biến toàn cục. Nhóm mới có sổ mới."
+          "loi": "You carry over global state. Each group starts a fresh log.|||Bạn cộng dồn vì <code>log</code> nằm ngoài hàm. Mỗi nhóm tạo lại sổ."
         },
         {
-          "loi": "You skip B because the cache is populated. B is still missing.|||Bạn bỏ B vì cache đã có dữ liệu. Khóa B vẫn thiếu."
+          "loi": "You skip B because the cache is populated. B's own key is missing.|||Bạn bỏ B vì bảng đã có dữ liệu. Khóa B vẫn chưa có."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Xuan quotes flowers by batch. The terminal still sees an old price. She needs to clear a single cached batch.</p><h4>What you have</h4><p>cache and log start empty. Each simulated lookup uses the new log length as price.</p><h4>Requirements</h4><ul><li>Write <code>GET /price/{code}</code> to cache by string code and log the code on a miss. Return 200 <code>with</code> <code>{\"value\": 1}</code> first.</li><li>Implement <code>DELETE /price/{code}</code> to clear that key and always return 200 <code>with</code> <code>{\"ok\": true}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /price/a</code></td><td><code>200 · {\"value\":1}</code></td></tr><tr><td><code>client.get('/price/a')<br>GET /price/a</code></td><td><code>200 · {\"value\":1}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /price/a for 200 {\"value\":1}.</p>",
-      "problemHtmlVi": "<p>Xuân báo giá hoa theo lô. Giá mới đã công bố nhưng máy vẫn đọc giá cũ. Cô cần xóa riêng bản lưu của lô vừa đổi.</p><h4>Đã có sẵn</h4><p>cache và log đang trống. Mỗi lần đọc nguồn giả, giá bằng số lượt ghi log.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /price/{code}</code> để lưu giá theo mã chuỗi, chỉ ghi mã vào log khi thiếu giá. Trả 200 với <code>{\"value\": 1}</code> ở lượt đầu.</li><li>Viết <code>DELETE /price/{code}</code> để xóa giá của mã đó và luôn trả 200 với <code>{\"ok\": true}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /price/a</code></td><td><code>200 · {\"value\":1}</code></td></tr><tr><td><code>client.get('/price/a')<br>GET /price/a</code></td><td><code>200 · {\"value\":1}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /price/a để thấy 200 {\"value\":1}.</p>",
+      "problemHtml": "<p>Xuan has updated the price of one flower batch. The point of sale keeps quoting the old value. She needs to clear just that entry without forcing every desk to look up prices again.</p><h4>What you have</h4><p>The cache and log start empty. A simulated lookup appends the batch code to <code>log</code> and uses the resulting length as the new price.</p><h4>Requirements</h4><ul><li>Implement <code>GET /price/{code}</code> for a string code. On a miss, perform the lookup and cache its value. The first call returns 200 with <code>{\"value\": 1}</code>.</li><li>Use <code>DELETE /price/{code}</code> to remove just that entry. Return 200 with <code>{\"ok\": true}</code> even if absent.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /price/a</code></td><td><code>200 · {\"value\":1}</code></td></tr><tr><td><code>GET /price/a</code><br><code>GET /price/a</code></td><td><code>200 · {\"value\":1}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /price/a</code> for <code>200 {\"value\":1}</code>.</p>",
+      "problemHtmlVi": "<p>Xuân báo giá hoa theo từng lô. Giá lô mới đã đổi nhưng máy bán hàng vẫn lấy con số cũ trong bộ nhớ tạm. Cô muốn làm mới đúng lô đó để các quầy khác tiếp tục bán hàng.</p><h4>Đã có sẵn</h4><p><code>cache</code> và <code>log</code> đang trống. Mỗi lần cần đọc nguồn giả, bạn ghi mã lô vào <code>log</code> và dùng độ dài mới của sổ làm giá.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /price/{code}</code> nhận mã chuỗi. Nếu chưa có giá, đọc nguồn như trên và lưu vào <code>cache</code>. Trả 200 với <code>{\"value\": 1}</code> ở lượt đầu.</li><li>Viết <code>DELETE /price/{code}</code> để xóa riêng giá đó và trả 200 với <code>{\"ok\": true}</code> kể cả khi khóa vắng.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /price/a</code></td><td><code>200 · {\"value\":1}</code></td></tr><tr><td><code>GET /price/a</code><br><code>GET /price/a</code></td><td><code>200 · {\"value\":1}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /price/a</code> để thấy <code>200 {\"value\":1}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "When is a lookup needed?|||Lúc nào cần đọc nguồn?",
-        "Should deleting an absent key fail?|||Xóa khóa vắng có nên báo lỗi không?"
+        "Which visit should add a log entry?|||Lượt đọc nào cần ghi sổ?",
+        "Look for a dictionary operation that tolerates missing keys.|||Hãy tìm cách xóa khóa mà không báo lỗi khi khóa vắng."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\ncache = {}\nlog = []\n\n\n@app.get(\"/price/{code}\")\ndef price(code: str):\n    if code not in cache:\n        log.append(code)\n        cache[code] = len(log)\n    return {\"value\": cache[code]}\n\n\n@app.delete(\"/price/{code}\")\ndef clear(code: str):\n    cache.pop(code, None)\n    return {\"ok\": True}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The first call stores 1 for a. After deletion a new lookup appends to log and returns 2.</p>\n<p>Clearing everything refreshes prices. Other desks then query the source together.</p>\n<p><code>Redis</code> can expire keys. A stale reader writing after deletion needs a version check.</p>",
-      "solutionExplanationHtmlVi": "<p>Lượt đầu lưu 1 cho a. Sau khi xóa, lượt đọc mới ghi thêm vào log và trả 2.</p>\n<p>Xóa cả bảng giúp dễ làm mới. Các quầy khác lại phải hỏi nguồn cùng lúc.</p>\n<p><code>Redis</code> có thể đặt hạn cho từng khóa. Nếu một lượt đọc cũ ghi lại sau khi xóa, nhóm cần kiểm phiên bản giá.</p>",
+      "solutionExplanationHtml": "<p>The first visit to <code>a</code> logs one entry and stores 1. The next visit reuses it. After deletion the next lookup adds a second entry and returns 2.</p>\n<p>Clearing the entire cache removes the stale price. It also sends every other desk back to the source at once.</p>\n<p>A slow reader can repopulate Redis with an old price after deletion. A versioned key keeps later readers away from that copy.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi quầy hỏi giá lô <code>a</code> lần đầu, hàm chưa tìm thấy mã trong <code>cache</code> nên ghi vào <code>log</code> và lưu giá 1. Lần sau đã có giá, hàm trả ngay mà không đọc nguồn. Khi Xuân xóa khóa <code>a</code>, lần đọc kế tiếp phải ghi dòng thứ hai nên quầy nhận giá 2.</p>\n<p>Xóa cả bảng dễ bảo đảm giá cũ biến mất. Nhưng khi hàng trăm lô cùng mất bản lưu, các quầy sẽ quay về hỏi nguồn cùng lúc.</p>\n<p>Với Redis, một lượt đọc đang chạy có thể ghi lại giá cũ sau khi Xuân xóa khóa. Nhóm có thể gắn phiên bản vào khóa để lần đọc mới không dùng nhầm bản đó.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -214,10 +214,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You clear log because it determines price. The cache remains.|||Bạn xóa log vì giá dựa vào nó. Giá cũ vẫn ở cache."
+          "loi": "You clear the log because it determines the price. The cached value survives.|||Bạn xóa <code>log</code> vì giá dựa vào nó. Bản cũ vẫn nằm trong <code>cache</code>."
         },
         {
-          "loi": "You use del directly for existing prices. Missing keys fail.|||Bạn dùng del trực tiếp vì thường có giá. Khóa vắng sẽ gây lỗi."
+          "loi": "You use <code>del</code> for an existing price. A repeat deletion would fail.|||Bạn dùng <code>del</code> vì thường có giá. Lượt xóa lại sẽ gặp khóa vắng."
         }
       ],
       "glossaryJson": []
@@ -234,8 +234,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Khoi prints festival badges. The first badge works but another group gets an error. Staff must restart the desk.</p><h4>What you have</h4><p>fetch returns the owner and logs it. badge checks only whether cache is empty.</p><h4>Requirements</h4><ul><li>Fix <code>GET /badge/{user}</code> to return 200 <code>with</code> <code>{\"owner\": \"B\"}</code> for B.</li><li>Call fetch only once per name in the process.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /badge/A</code></td><td><code>200 · {\"owner\":\"A\"}</code></td></tr><tr><td><code>client.get('/badge/A')<br>GET /badge/B</code></td><td><code>200 · {\"owner\":\"B\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /badge/A for 200 {\"owner\":\"A\"}.</p>",
-      "problemHtmlVi": "<p>Khôi in thẻ hội diễn. Máy nhớ thẻ đầu tiên rồi báo lỗi khi gặp đoàn khác. Khách mới phải đợi nhân viên khởi động lại.</p><h4>Đã có sẵn</h4><p>fetch trả chủ thẻ và ghi log. badge chỉ kiểm cache có trống không.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /badge/{user}</code> để trả 200 với <code>{\"owner\": \"B\"}</code> cho B.</li><li>Chỉ gọi fetch một lần cho mỗi tên trong cùng tiến trình.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /badge/A</code></td><td><code>200 · {\"owner\":\"A\"}</code></td></tr><tr><td><code>client.get('/badge/A')<br>GET /badge/B</code></td><td><code>200 · {\"owner\":\"B\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /badge/A để thấy 200 {\"owner\":\"A\"}.</p>",
+      "problemHtml": "<p>The first group gets festival badges quickly. The next group gets a lookup error. Khoi has to restart the terminal for every new group.</p><h4>What you have</h4><p>The function <code>fetch</code> logs the name and returns badge data. The route currently calls it only when the entire cache is empty.</p><h4>Requirements</h4><ul><li>Fix <code>GET /badge/{user}</code> to cache each string name separately. Return 200 with <code>{\"owner\": \"B\"}</code> even after A visits.</li><li>Call <code>fetch</code> once per name within the process.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /badge/A</code></td><td><code>200 · {\"owner\":\"A\"}</code></td></tr><tr><td><code>GET /badge/A</code><br><code>GET /badge/B</code></td><td><code>200 · {\"owner\":\"B\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /badge/A</code> for <code>200 {\"owner\":\"A\"}</code>.</p>",
+      "problemHtmlVi": "<p>Khôi in thẻ tại hội diễn. Máy nhận đoàn đầu tiên rất nhanh nhưng báo lỗi khi đoàn thứ hai tới. Mỗi lần đổi đoàn, nhân viên phải khởi động lại máy và cả hàng đứng chờ.</p><h4>Đã có sẵn</h4><p><code>fetch</code> ghi tên vào <code>log</code> rồi trả dữ liệu thẻ. <code>badge</code> chỉ gọi hàm này khi cả <code>cache</code> còn trống.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /badge/{user}</code> để mỗi tên chuỗi có mục riêng. Trả 200 với <code>{\"owner\": \"B\"}</code> cho B ngay cả khi A đã đến trước.</li><li>Chỉ gọi <code>fetch</code> một lần cho mỗi tên trong cùng tiến trình.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /badge/A</code></td><td><code>200 · {\"owner\":\"A\"}</code></td></tr><tr><td><code>GET /badge/A</code><br><code>GET /badge/B</code></td><td><code>200 · {\"owner\":\"B\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /badge/A</code> để thấy <code>200 {\"owner\":\"A\"}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -247,8 +247,8 @@
         }
       ],
       "hintsJson": [
-        "Is any cached data enough?|||Cache có dữ liệu đã đủ chưa?",
-        "Check the current visitor's key.|||Kiểm khóa của khách hiện tại."
+        "Which keys exist after A visits?|||Sau khi A tới, bảng có những khóa nào?",
+        "Check membership for the requested name before reading its value.|||Hãy kiểm sự có mặt của tên hiện tại trước khi đọc giá trị."
       ],
       "starterCodeJson": [
         {
@@ -264,8 +264,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\ncache = {}\nlog = []\n\n\ndef fetch(user):\n    log.append(user)\n    return {\"owner\": user}\n\n\n@app.get(\"/badge/{user}\")\ndef badge(user: str):\n    if user not in cache:\n        cache[user] = fetch(user)\n    return cache[user]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>A fills one cache entry. B has no entry, so the handler calls fetch and returns B.</p>\n<p>Checking for an empty cache works for A alone. B gets a lookup error because the value is missing.</p>\n<p>Private answers need both user and request in the key. If <code>Redis</code> fails, fall back to the source.</p>",
-      "solutionExplanationHtmlVi": "<p>A làm cache có một mục. B chưa có mục riêng nên hàm gọi fetch rồi trả B.</p>\n<p>Kiểm bảng trống có vẻ đủ khi chỉ thử A. B sẽ gặp lỗi tra khóa vì giá trị chưa được lưu.</p>\n<p>Khi lưu câu trả lời riêng, khóa cần chứa cả người dùng và nội dung yêu cầu. Nếu <code>Redis</code> ngừng, ứng dụng nên đọc nguồn trực tiếp.</p>",
+      "solutionExplanationHtml": "<p>A fills one cache entry. B's key is absent, so the route calls <code>fetch</code> and stores the result. A repeat visit finds that entry and adds nothing to the log.</p>\n<p>An empty-cache check works with a single visitor. The next name skips the lookup and causes a missing-key error.</p>\n<p>A cached assistant reply needs a key that includes both user and question. If the cache fails, the service can fall back to the original source.</p>",
+      "solutionExplanationHtmlVi": "<p>A làm bảng có một mục. Khi B đến, hàm thấy khóa B còn thiếu nên gọi <code>fetch</code> rồi lưu kết quả. B quay lại thì hàm lấy bản đã lưu mà không ghi thêm nhật ký.</p>\n<p>Kiểm bảng trống cho kết quả đúng nếu chỉ thử một khách. Khi nhận đoàn mới, máy bỏ qua bước lấy dữ liệu rồi tra khóa chưa có, khiến Khôi thấy lỗi máy chủ.</p>\n<p>Nếu lưu câu trả lời của trợ lý, khóa cần phân biệt cả người dùng lẫn câu hỏi. Khi kho tạm hỏng, dịch vụ có thể đọc nguồn trực tiếp để khách vẫn nhận được kết quả.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -317,10 +317,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You always call fetch for safety. The register gets every read.|||Bạn luôn gọi fetch để tránh lỗi. Sổ gốc lại chịu mọi lượt đọc."
+          "loi": "You always fetch to avoid misses. Every visit then hits the register.|||Bạn luôn gọi <code>fetch</code> để tránh thiếu dữ liệu. Quầy sẽ tra sổ ở mọi lượt."
         },
         {
-          "loi": "You share a key to save space. B could receive A's badge.|||Bạn dùng một khóa chung để tiết kiệm. B có thể nhận thẻ A."
+          "loi": "You share a key for identical badge layouts. B may receive A's name.|||Bạn dùng một khóa chung vì mẫu thẻ giống nhau. B có thể nhận tên A."
         }
       ],
       "glossaryJson": []

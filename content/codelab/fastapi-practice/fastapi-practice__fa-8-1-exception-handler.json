@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Tai staffs a nursery gate. It closes on Sundays. He needs to tell a closure from a wrong address.</p><h4>What you have</h4><p>The function enter raises Closed for sun. <code>FastAPI</code> registers the handler closed.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Follow routing, enter and the error handler. Record the three HTTP codes.</li></ul><pre><code>client.get(\"/gate/mon\").status_code\n\nclient.get(\"/gate/sun\").status_code\n\nclient.get(\"/other\").status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/gate/mon\").status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.get(\"/gate/sun\").status_code</code></td><td><code>409</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Tài trực cổng vườn ươm. Chủ nhật vườn nghỉ. Anh cần phân biệt ngày nghỉ với lỗi sai địa chỉ để hướng dẫn khách.</p><h4>Đã có sẵn</h4><p>Hàm enter ném Closed khi gặp sun. <code>FastAPI</code> đã đăng ký trình xử lý closed.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Lần theo đường dẫn, hàm enter rồi trình xử lý lỗi. Ghi ba mã HTTP.</li></ul><pre><code>client.get(\"/gate/mon\").status_code\n\nclient.get(\"/gate/sun\").status_code\n\nclient.get(\"/other\").status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/gate/mon\").status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.get(\"/gate/sun\").status_code</code></td><td><code>409</code></td></tr></tbody></table>",
+      "problemHtml": "<p>A visitor tries to book a nursery tour on Sunday and calls Tai at the gate. Did she use the wrong link, or is the nursery closed? Tai checks how the API tells those cases apart.</p><h4>What you have</h4><p>The route calls <code>enter</code> with the day. FastAPI has a handler named <code>closed</code> for the business exception <code>Closed</code>.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Check whether each request matches a route before tracing <code>enter</code>. Record the HTTP status from each call.</li></ul><pre><code>client.get(\"/gate/mon\").status_code\n\nclient.get(\"/gate/sun\").status_code\n\nclient.get(\"/other\").status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/gate/mon\").status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.get(\"/gate/sun\").status_code</code></td><td><code>409</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Tài trực cổng vườn ươm. Chủ nhật, khách thấy thông báo từ chối và hỏi anh liệu họ có gõ sai địa chỉ trang đặt lịch hay không. Tài mở mã để tìm xem hai trường hợp ấy có cùng mã lỗi không.</p><h4>Đã có sẵn</h4><p><code>gate</code> gọi <code>enter</code> với tên ngày. Nếu vườn nghỉ, <code>enter</code> ném ngoại lệ <code>Closed</code> và FastAPI chuyển nó cho hàm <code>closed</code> đã đăng ký.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Lần theo từng đường dẫn trước khi đọc điều kiện trong <code>enter</code>. Ghi mã HTTP mà mỗi lệnh lấy từ <code>status_code</code>.</li></ul><pre><code>client.get(\"/gate/mon\").status_code\n\nclient.get(\"/gate/sun\").status_code\n\nclient.get(\"/other\").status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/gate/mon\").status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.get(\"/gate/sun\").status_code</code></td><td><code>409</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Which day admits visitors?|||Ngày nào vào được?",
-        "Does a missing route call enter?|||Đường lạ có gọi enter không?"
+        "Which request never reaches `gate`?|||Đường dẫn nào không tới được `gate`?",
+        "Look at the exception type registered for `closed`.|||Hãy xem `closed` được đăng ký cho loại lỗi nào."
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\nfrom fastapi.responses import JSONResponse\n\napp = FastAPI()\n\n\nclass Closed(Exception):\n    pass\n\n\ndef enter(day):\n    if day == \"sun\":\n        raise Closed()\n    return {\"open\": True}\n\n\n@app.exception_handler(Closed)\nasync def closed(request, exc):\n    return JSONResponse({\"code\": \"rest\"}, status_code=409)\n\n\n@app.get(\"/gate/{day}\")\ndef gate(day: str):\n    return enter(day)\n\n\ndef predict():\n    return [200, 409, 404]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Monday returns data <code>with</code> 200. Sunday raises Closed and gets 409. The missing route gives 404 during routing.</p>\n<p>The exception may look like a crash. The scheduled closure gives a business error instead.</p>\n<p>A side gate can also raise Closed. Staff then edit the message in one place.</p>",
-      "solutionExplanationHtmlVi": "<p>Thứ hai trả 200 vì hàm trả dữ liệu. Chủ nhật ném Closed nên closed trả 409. Đường lạ nhận 404 ngay khi tìm đường.</p>\n<p>Thấy ngoại lệ, Tài dễ nghĩ máy hỏng. Ở đây vườn nghỉ theo lịch nên khách nhận mã nghiệp vụ.</p>\n<p>Vườn có thể dùng chung Closed cho cửa phụ. Nhân viên chỉ cần sửa thông báo tại một nơi.</p>",
+      "solutionExplanationHtml": "<p>Monday reaches the return statement and gets 200. Sunday raises <code>Closed</code>, so the registered handler sends 409. The last request matches no route and gets 404 before any of that code runs.</p>\n<p>An exception can look like a server failure. Telling the visitor to wait for a repair would waste her time when she could simply pick another day.</p>\n<p>A phone desk can reuse <code>enter</code>. Its software could turn the same exception into a spoken message without knowing anything about HTTP.</p>",
+      "solutionExplanationHtmlVi": "<p>Với <code>mon</code>, <code>enter</code> trả từ điển nên FastAPI gửi 200. Với <code>sun</code>, hàm ném <code>Closed</code> và <code>closed</code> tạo phản hồi 409. Đường <code>/other</code> không khớp nên FastAPI tự trả 404.</p>\n<p>Thấy chữ <code>raise</code>, bạn có thể nghĩ máy chủ hỏng. Nhưng nếu Tài báo lỗi 500 cho khách, họ sẽ chờ máy hoạt động lại thay vì chọn ngày khác.</p>\n<p>Nếu thêm quầy đặt lịch qua điện thoại, nhóm vẫn dùng lại được <code>enter</code>. Quầy có thể đọc lịch nghỉ cho khách mà không cần hiểu mã HTTP.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You choose 500 for raise. A handler catches it.|||Bạn chọn 500 vì thấy raise. Trình xử lý đã nhận lỗi này."
+          "loi": "You use 409 for a bad link because access failed. The handler only catches <code>Closed</code>.|||Bạn chọn 409 cho đường lạ vì cũng bị từ chối. Hàm <code>closed</code> chỉ xử lý <code>Closed</code>."
         },
         {
-          "loi": "You use 409 for every failure. The handler only covers Closed.|||Bạn chọn 409 cho mọi lỗi vì có closed. Hàm chỉ xử lý Closed."
+          "loi": "You record <code>rest</code> from the body. The command reads the status alone.|||Bạn ghi <code>rest</code> vì thấy nó trong phản hồi. Lệnh chỉ lấy mã HTTP."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Le schedules irrigation. Maintenance shuts the valves on Sunday. The timer needs to postpone instead of reporting a burst pipe.</p><h4>What you have</h4><p>The enter function returns an open state or raises Closed for sun.</p><h4>Requirements</h4><ul><li>Write <code>GET /water/{day}</code> <code>with</code> a string day and call enter.</li><li>Return 200 <code>with</code> <code>{\"open\": true}</code> when open.</li><li>Register a Closed handler returning 423 <code>with</code> <code>{\"code\": \"paused\", \"message\": \"wait\"}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /water/mon</code></td><td><code>200 · {\"open\":true}</code></td></tr><tr><td><code>GET /water/sun</code></td><td><code>423 · {\"code\":\"paused\",\"message\":\"wait\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /water/mon for 200 {\"open\":true}.</p>",
-      "problemHtmlVi": "<p>Lệ đặt giờ tưới cây. Chủ nhật đội bảo trì khóa van. Máy hẹn cần biết lúc nào phải hoãn thay vì báo vỡ ống.</p><h4>Đã có sẵn</h4><p>Hàm enter trả trạng thái mở hoặc ném Closed cho ngày sun.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /water/{day}</code> với ngày dạng chuỗi và gọi enter.</li><li>Trả 200 với <code>{\"open\": true}</code> khi mở.</li><li>Đăng ký trình xử lý Closed trả 423 với <code>{\"code\": \"paused\", \"message\": \"wait\"}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /water/mon</code></td><td><code>200 · {\"open\":true}</code></td></tr><tr><td><code>GET /water/sun</code></td><td><code>423 · {\"code\":\"paused\",\"message\":\"wait\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /water/mon để thấy 200 {\"open\":true}.</p>",
+      "problemHtml": "<p>Le's irrigation timer reports a broken pipe every Sunday. That is the day the crew closes the valves for maintenance. A separate reply would let the timer reschedule the watering.</p><h4>What you have</h4><p>The supplied <code>enter(day)</code> reports an open valve or raises <code>Closed</code> on <code>sun</code>. Use <code>JSONResponse</code> to set the status and body together.</p><h4>Requirements</h4><ul><li>Implement <code>water</code> at <code>GET /water/{day}</code>. Pass the string day to <code>enter</code>.</li><li>Return 200 with <code>{\"open\": true}</code> when open.</li><li>Register <code>rest</code> for <code>Closed</code> and send 423 with <code>{\"code\": \"paused\", \"message\": \"wait\"}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /water/mon</code></td><td><code>200 · {\"open\":true}</code></td></tr><tr><td><code>GET /water/sun</code></td><td><code>423 · {\"code\":\"paused\",\"message\":\"wait\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /water/mon</code> for <code>200 {\"open\":true}</code>.</p>",
+      "problemHtmlVi": "<p>Lệ đặt giờ tưới cho vườn rau. Chủ nhật đội bảo trì khóa van, nhưng máy hẹn lại báo hỏng đường ống. Lệ muốn máy nhận ra ngày nghỉ để chuyển lượt tưới sang hôm sau.</p><h4>Đã có sẵn</h4><p>Hàm <code>enter(day)</code> trả trạng thái mở hoặc ném <code>Closed</code> khi ngày là <code>sun</code>. Bạn đã có lớp <code>JSONResponse</code> để tạo phản hồi với mã HTTP riêng.</p><h4>Yêu cầu</h4><ul><li>Viết <code>water</code> cho <code>GET /water/{day}</code>, nhận ngày dạng chuỗi rồi gọi <code>enter</code>.</li><li>Khi mở, trả 200 với <code>{\"open\": true}</code>.</li><li>Đăng ký <code>rest</code> để xử lý <code>Closed</code> và trả 423 với <code>{\"code\": \"paused\", \"message\": \"wait\"}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /water/mon</code></td><td><code>200 · {\"open\":true}</code></td></tr><tr><td><code>GET /water/sun</code></td><td><code>423 · {\"code\":\"paused\",\"message\":\"wait\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /water/mon</code> để thấy <code>200 {\"open\":true}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Which part knows HTTP?|||Phần nào biết về HTTP?",
-        "Register a handler taking the request and exception.|||Hãy đăng ký hàm nhận request và ngoại lệ."
+        "Which function needs to know the caller uses HTTP?|||Hàm nào nên biết khách đang gọi qua HTTP?",
+        "Consider what FastAPI passes to an exception handler besides the exception.|||Hãy xem FastAPI đưa hai đối số nào vào hàm xử lý ngoại lệ."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\nfrom fastapi.responses import JSONResponse\n\napp = FastAPI()\n\n\nclass Closed(Exception):\n    pass\n\n\ndef enter(day):\n    if day == \"sun\":\n        raise Closed()\n    return {\"open\": True}\n\n\n@app.exception_handler(Closed)\nasync def rest(request, exc):\n    return JSONResponse({\"code\": \"paused\", \"message\": \"wait\"}, status_code=423)\n\n\n@app.get(\"/water/{day}\")\ndef water(day: str):\n    return enter(day)\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The sun call stops inside enter. <code>FastAPI</code> sends Closed to rest, which builds a 423 <code>JSONResponse</code>.</p>\n<p>A dictionary looks sufficient because <code>FastAPI</code> normally converts it. An exception handler needs a complete response <code>with</code> the status.</p>\n<p>Another valve can reuse paused. The timer still understands it if the message is translated.</p>",
-      "solutionExplanationHtmlVi": "<p>Lượt sun dừng ở enter. <code>FastAPI</code> chuyển Closed cho rest, nơi tạo <code>JSONResponse</code> với mã 423.</p>\n<p>Trả một từ điển có vẻ đủ vì <code>FastAPI</code> thường đổi nó thành <code>JSON</code>. Trình xử lý ngoại lệ cần một phản hồi hoàn chỉnh để máy hẹn đọc được mã.</p>\n<p>Khi thêm van khác, đội có thể dùng chung mã paused. Máy hẹn vẫn hiểu mã dù lời nhắn đổi sang tiếng khác.</p>",
+      "solutionExplanationHtml": "<p>For <code>sun</code>, the call to <code>enter</code> raises before <code>water</code> can return. FastAPI looks up <code>Closed</code> and sends the response built by <code>rest</code>, including its 423 status.</p>\n<p>A plain dictionary works in most routes. An exception handler must supply a response object, or the timer can still see a server error.</p>\n<p>A second site may need messages in another language. Keeping <code>paused</code> stable lets the timer act on the code even when the wording changes.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi nhận <code>sun</code>, <code>water</code> gọi <code>enter</code> và dừng ngay tại ngoại lệ. FastAPI tìm hàm <code>rest</code> theo lớp <code>Closed</code> rồi gửi nguyên phản hồi 423 mà hàm tạo ra.</p>\n<p>Trong endpoint, trả từ điển thường là đủ. Nếu làm vậy trong trình xử lý lỗi, FastAPI không có đối tượng phản hồi để gửi và máy hẹn vẫn báo sự cố.</p>\n<p>Khi thêm nhiều van, nhóm có thể giữ nguyên mã <code>paused</code> và dịch riêng lời nhắn. Máy hẹn dựa vào mã ổn định nên không cần cập nhật theo ngôn ngữ.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You put 423 inside enter because it detects closure. The core must also work outside HTTP.|||Bạn đổi enter để trả 423 vì nó phát hiện ngày nghỉ. Hàm nghiệp vụ cần dùng được ngoài HTTP."
+          "loi": "You catch everything to keep the timer running. Even a real motor fault would look like maintenance.|||Bạn bắt mọi ngoại lệ vì muốn máy luôn hẹn lại. Lỗi động cơ thật cũng sẽ bị báo là ngày nghỉ."
         },
         {
-          "loi": "You return 200 because you handled the error. The timer assumes the valve opened.|||Bạn trả 200 vì đã bắt lỗi. Máy hẹn sẽ tưởng van mở."
+          "loi": "You send 200 because the error was handled. The timer takes that as permission to water.|||Bạn trả 200 vì đã xử lý được lỗi. Máy hẹn sẽ coi van đang mở."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A pottery scale reports a motor error. The old reply exposes machine details. Phu wants a number he can look up instead.</p><h4>What you have</h4><p>The scale raises ValueError. The handler failed logs the message and numbers incidents from 1.</p><h4>Requirements</h4><ul><li>Fix <code>GET /scale/{item}</code> to return 500 <code>with</code> only <code>{\"ticket\": 1}</code> for the first error.</li><li>Increment the number per failure and keep the original message in log.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /scale/a</code></td><td><code>500 · {\"ticket\":1}</code></td></tr><tr><td><code>client.get('/scale/a')<br>GET /scale/b</code></td><td><code>500 · {\"ticket\":2}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /scale/a for 500 {\"ticket\":1}.</p>",
-      "problemHtmlVi": "<p>Cân ở xưởng gốm báo lỗi động cơ. Bản cũ gửi cả chi tiết máy cho khách. Phú chỉ muốn khách đọc số sự cố để anh tra sổ.</p><h4>Đã có sẵn</h4><p>scale ném ValueError. failed lưu thông báo vào log và đánh số từ 1.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /scale/{item}</code> để trả 500 chỉ với <code>{\"ticket\": 1}</code> ở lỗi đầu.</li><li>Tăng số theo từng lỗi và giữ nguyên thông báo trong log.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /scale/a</code></td><td><code>500 · {\"ticket\":1}</code></td></tr><tr><td><code>client.get('/scale/a')<br>GET /scale/b</code></td><td><code>500 · {\"ticket\":2}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /scale/a để thấy 500 {\"ticket\":1}.</p>",
+      "problemHtml": "<p>The pottery scale shows a long motor message when it fails. Customers read it out over the phone, but Phu still cannot locate their attempts. He wants a short reference that points to the right log entry.</p><h4>What you have</h4><p>The route raises <code>ValueError</code> with the item name. Its handler <code>failed</code> numbers the incident and logs it, then exposes the exception text in the reply.</p><h4>Requirements</h4><ul><li>Fix <code>GET /scale/{item}</code> to return 500 with only a <code>ticket</code> field. The first failure gets <code>{\"ticket\": 1}</code>.</li><li>Keep the original message in <code>log</code> once per failure. Number tickets in insertion order.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /scale/a</code></td><td><code>500 · {\"ticket\":1}</code></td></tr><tr><td><code>GET /scale/a</code><br><code>GET /scale/b</code></td><td><code>500 · {\"ticket\":2}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /scale/a</code> for <code>500 {\"ticket\":1}</code>.</p>",
+      "problemHtmlVi": "<p>Phú sửa cân ở xưởng gốm. Khách gọi đến đọc cả đoạn báo lỗi động cơ, nhưng Phú vẫn không biết đó là lượt cân nào. Anh cần một số ngắn để đối chiếu với nhật ký mà không để lộ thông tin thiết bị.</p><h4>Đã có sẵn</h4><p><code>scale</code> ném <code>ValueError</code> kèm tên món. Hàm <code>failed</code> đánh số và ghi lỗi vào <code>log</code>, nhưng đang gửi cả nội dung ngoại lệ cho khách.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /scale/{item}</code> để mỗi lỗi khi cân một món có tên <code>item</code> dạng chuỗi trả 500 chỉ với trường <code>ticket</code>. Lỗi đầu nhận <code>{\"ticket\": 1}</code>.</li><li>Giữ lời báo gốc trong <code>log</code>, mỗi lỗi một dòng. Số vé tăng theo thứ tự ghi.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /scale/a</code></td><td><code>500 · {\"ticket\":1}</code></td></tr><tr><td><code>GET /scale/a</code><br><code>GET /scale/b</code></td><td><code>500 · {\"ticket\":2}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /scale/a</code> để thấy <code>500 {\"ticket\":1}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,8 +237,8 @@
         }
       ],
       "hintsJson": [
-        "What does the customer need?|||Khách cần biết gì?",
-        "Separate the public response from the log entry.|||Hãy tách nội dung gửi khách khỏi nội dung ghi sổ."
+        "Where should Phu look for incident 1?|||Phú cần đọc dòng nào để tìm lỗi số 1?",
+        "Compare the two uses of `str(exc)`.|||Hãy so hai nơi dùng `str(exc)` trước khi sửa."
       ],
       "starterCodeJson": [
         {
@@ -254,8 +254,8 @@
           "code": "from fastapi import FastAPI, Request\nfrom fastapi.responses import JSONResponse\n\napp = FastAPI()\n\nlog = []\n\n\n@app.exception_handler(ValueError)\nasync def failed(request: Request, exc: ValueError):\n    number = len(log) + 1\n    log.append(str(exc))\n    return JSONResponse({\"ticket\": number}, status_code=500)\n\n\n@app.get(\"/scale/{item}\")\ndef scale(item: str):\n    raise ValueError(\"motor \" + item)\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Item a raises an error. The handler logs motor a and sends only 1, so Phu can find the first entry.</p>\n<p>Copying errors helps during testing. Customers then see details meant for technicians.</p>\n<p>Line numbers work in one process. Multiple servers need unique request IDs in shared logs.</p>",
-      "solutionExplanationHtmlVi": "<p>Mã a làm cân ném lỗi. failed ghi motor a rồi chỉ gửi số 1, nên Phú tra được dòng đầu.</p>\n<p>Chép lỗi ra ngoài giúp thử nhanh. Khách lại nhìn thấy thông tin thiết bị vốn chỉ dành cho thợ.</p>\n<p>Số dòng chỉ dùng được trong một tiến trình. Khi có nhiều máy, nhóm dùng mã yêu cầu duy nhất trong log chung.</p>",
+      "solutionExplanationHtml": "<p>The scale raises <code>motor a</code> for item <code>a</code>. The handler adds one to the current log length, records the message and returns ticket 1. The next call sees one entry and issues ticket 2.</p>\n<p>Echoing the exception makes local debugging convenient. At a public counter it exposes internal details without helping the customer fix the scale.</p>\n<p>Two workers could each issue ticket 1. In production a unique request ID in a shared log gives support a reliable lookup.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi có lượt cân món <code>a</code>, hàm <code>scale</code> ném <code>ValueError</code> với lời báo <code>motor a</code>. FastAPI chuyển ngoại lệ sang <code>failed</code>, nơi lấy độ dài sổ cộng một, ghi thông báo rồi trả vé 1. Lượt kế tiếp thấy sổ đã có một dòng nên cấp vé 2.</p>\n<p>Chép nguyên lỗi vào JSON giúp lập trình viên thử nhanh. Khi máy đặt ở quầy, khách sẽ thấy cả chi tiết kỹ thuật mà họ không thể dùng để sửa cân.</p>\n<p>Số dòng chỉ có nghĩa trong một tiến trình. Nếu hai máy cùng cấp vé 1, Phú cần mã yêu cầu duy nhất và một nơi tra cứu chung.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -307,10 +307,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You remove the log to hide errors. Phu loses the lookup.|||Bạn bỏ log để giấu lỗi. Phú sẽ không tra được số."
+          "loi": "You remove logging to protect details. The ticket then points nowhere.|||Bạn bỏ dòng ghi lỗi để giấu thông tin. Phú sẽ không tìm được sự cố từ số vé."
         },
         {
-          "loi": "You always return 1 for one error per call. The log grows across calls.|||Bạn luôn trả 1 vì mỗi lượt chỉ có một lỗi. Sổ tiếp tục tăng qua các lượt."
+          "loi": "You use 1 because a call has one failure. The log keeps earlier calls too.|||Bạn dùng số 1 vì mỗi lượt chỉ có một lỗi. Sổ giữ cả các lượt trước."
         }
       ],
       "glossaryJson": []

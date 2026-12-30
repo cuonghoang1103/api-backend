@@ -18,38 +18,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Lan adds workers to a weigh station. Database connections run low. He needs an upper bound.</p><h4>What you have</h4><p>Each worker can hold six connections.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Trace <code>GET /pool</code> and record its three <code>JSON</code> numbers.</li></ul><pre><code>client.get(\"/pool?workers=1\").json()\n\nclient.get(\"/pool?workers=3\").json()\n\nclient.get(\"/pool?workers=4\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/pool?workers=1\").json()</code></td><td><code>6</code></td></tr><tr><td><code>client.get(\"/pool?workers=3\").json()</code></td><td><code>18</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Lân tăng số tiến trình cho trạm cân. Cơ sở dữ liệu báo gần hết kết nối. Anh cần dự tính mức tối đa.</p><h4>Đã có sẵn</h4><p>Mỗi worker giữ tối đa sáu kết nối.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo phép tính của <code>GET /pool</code> rồi ghi ba số <code>JSON</code>.</li></ul><pre><code>client.get(\"/pool?workers=1\").json()\n\nclient.get(\"/pool?workers=3\").json()\n\nclient.get(\"/pool?workers=4\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/pool?workers=1\").json()</code></td><td><code>6</code></td></tr><tr><td><code>client.get(\"/pool?workers=3\").json()</code></td><td><code>18</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Lan adds workers to a weigh station to shorten the truck queue. With four workers the dispatch desk can no longer open its register. He checks whether the database has enough connections for both services.</p><h4>What you have</h4><p>Each worker owns a pool of four reusable connections and can open two more under load. The desk reserves two connections outside those pools. The default database limit is 20.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>For each <code>GET /pool</code> call, work out the peak and whether it fits the limit. Record both fields in the JSON object.</li></ul><pre><code>client.get(\"/pool?workers=1\").json()\n\nclient.get(\"/pool?workers=3\").json()\n\nclient.get(\"/pool?workers=4\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/pool?workers=1\").json()</code></td><td><code>{\"peak\":8,\"fits\":true}</code></td></tr><tr><td><code>client.get(\"/pool?workers=3\").json()</code></td><td><code>{\"peak\":20,\"fits\":true}</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Lân tăng số worker cho trạm cân để xe tải bớt phải đợi. Khi chạy bốn worker, cả quầy điều hành cũng không mở được sổ vì cơ sở dữ liệu đã hết kết nối. Lân muốn tính trước mức dùng cao nhất cho từng cấu hình.</p><h4>Đã có sẵn</h4><p>Mỗi worker là một tiến trình có pool riêng, tức nhóm kết nối dùng lại. Mỗi pool giữ 4 kết nối thường và có thể mở thêm 2. Trạm dành riêng 2 kết nối cho quầy, còn <code>limit</code> mặc định là 20.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Với từng lượt <code>GET /pool</code>, tính số kết nối tối đa <code>peak</code> rồi xem có nằm trong hạn mức <code>fits</code> không. Ghi cả đối tượng JSON.</li></ul><pre><code>client.get(\"/pool?workers=1\").json()\n\nclient.get(\"/pool?workers=3\").json()\n\nclient.get(\"/pool?workers=4\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/pool?workers=1\").json()</code></td><td><code>{\"peak\":8,\"fits\":true}</code></td></tr><tr><td><code>client.get(\"/pool?workers=3\").json()</code></td><td><code>{\"peak\":20,\"fits\":true}</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
           "input": "client.get(\"/pool?workers=1\").json()",
-          "output": "6",
+          "output": "{'peak': 8, 'fits': True}",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "Is the pool shared?|||Pool dùng chung không?",
-        "How much does each worker add?|||Mỗi worker thêm bao nhiêu?"
+        "Which costs scale with workers and which apply once?|||Phần nào tăng theo số worker và phần nào chỉ tính một lần?",
+        "What happens when the peak equals the limit?|||Hãy thử trường hợp tổng đúng bằng giới hạn."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/pool\")\ndef pool(workers: int):\n    return workers * 6\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/pool\")\ndef pool(workers: int, limit: int = 20):\n    per_worker = 4 + 2\n    reserved = 2\n    peak = workers * per_worker + reserved\n    return {\"peak\": peak, \"fits\": peak <= limit}\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/pool\")\ndef pool(workers: int):\n    return workers * 6\n\n\ndef predict():\n    return [6, 18, 24]\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/pool\")\ndef pool(workers: int, limit: int = 20):\n    per_worker = 4 + 2\n    reserved = 2\n    peak = workers * per_worker + reserved\n    return {\"peak\": peak, \"fits\": peak <= limit}\n\n\ndef predict():\n    return [\n        {\"peak\": 8, \"fits\": True},\n        {\"peak\": 20, \"fits\": True},\n        {\"peak\": 26, \"fits\": False},\n    ]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>One worker gives 6. Three give 18. Four give 24.</p>\n<p>Counting one pool looks right for one app. Lan would underallocate connections.</p>\n<p>This is a model. Real servers also have overflow connections and other processes.</p>",
-      "solutionExplanationHtmlVi": "<p>Một worker cho 6. Ba worker cho 18. Bốn worker cho 24.</p>\n<p>Chỉ đếm một pool có vẻ đúng vì cùng ứng dụng. Lân sẽ cấp thiếu kết nối.</p>\n<p>Đây là phép tính giả định. Máy thật còn có kết nối dự phòng và tiến trình khác.</p>",
+      "solutionExplanationHtml": "<p>The handler adds the four regular connections and two extra ones for each worker. One worker plus the desk needs eight. Three workers can use 18, so the desk brings the total to exactly 20 and the limit still holds. Four workers can use 24 before the desk gets its two, giving <code>{\"peak\": 26, \"fits\": false}</code>.</p>\n<p>All workers run the same code, which makes a shared pool sound plausible. Each process has its own memory and initializes its own pool. Budgeting for just six connections leaves the desk exposed.</p>\n<p>This is a ceiling for busy pools. With three workers on each of two hosts, the app alone could need 36 connections. During a rollout Lan must also count old workers finishing their requests.</p>",
+      "solutionExplanationHtmlVi": "<p>Hàm cộng 4 kết nối thường với 2 kết nối dự phòng để tính mức tối đa của một worker. Với một worker, thêm 2 kết nối của quầy là 8. Ba worker dùng tối đa 18, cộng phần của quầy vừa đúng 20 nên <code>fits</code> vẫn đúng. Bốn worker có thể dùng tới 24, nên sau khi cộng phần của quầy, hàm trả <code>{\"peak\": 26, \"fits\": false}</code>.</p>\n<p>Cả bốn tiến trình chạy cùng mã nên dễ tưởng chúng dùng chung một pool. Nhưng mỗi tiến trình có bộ nhớ riêng và tự tạo pool khi mở ứng dụng. Nếu Lân chỉ tính sáu kết nối, anh sẽ bỏ qua nguy cơ quầy bị khóa ngoài.</p>\n<p>Đây là mức tối đa khi tất cả pool đều bận. Nếu Lân chạy ba worker trên mỗi máy và có hai máy, riêng ứng dụng đã có thể cần 36 kết nối. Lúc đổi phiên bản, anh còn phải tính cả những worker cũ đang xử lý nốt yêu cầu.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -73,7 +73,7 @@
             },
             "goi": "[predict()[0], actual]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/pool?workers=1\").json()",
-            "mongDoi": "[6, 6]"
+            "mongDoi": "[{'peak': 8, 'fits': True}, {'peak': 8, 'fits': True}]"
           },
           {
             "kiem": "goi",
@@ -83,7 +83,7 @@
             },
             "goi": "[predict()[1], actual]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/pool?workers=3\").json()",
-            "mongDoi": "[18, 18]"
+            "mongDoi": "[{'peak': 20, 'fits': True}, {'peak': 20, 'fits': True}]"
           },
           {
             "kiem": "goi",
@@ -93,7 +93,7 @@
             },
             "goi": "[predict()[2], actual]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/pool?workers=4\").json()",
-            "mongDoi": "[24, 24]"
+            "mongDoi": "[{'peak': 26, 'fits': False}, {'peak': 26, 'fits': False}]"
           }
         ]
       },
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You count six once for shared code. Each process has its own pool.|||Bạn cộng 6 một lần vì dùng chung mã. Mỗi tiến trình có pool riêng."
+          "loi": "You omit overflow because it is rare. It matters most during a rush.|||Bạn bỏ hai kết nối mở thêm vì ngày thường ít dùng. Chúng có thể xuất hiện đúng lúc đông xe."
         },
         {
-          "loi": "You record workers from the URL. The question asks for connections.|||Bạn ghi số worker vì nó có trong URL. Đề hỏi số kết nối."
+          "loi": "You multiply the desk allowance too. It is reserved only once.|||Bạn nhân cả phần của quầy với số worker. Quầy chỉ giữ hai kết nối chung."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Hanh schedules a newspaper API. The development command reloads on changes. The night shift needs a stable worker count.</p><h4>What you have</h4><p>The app is main:app. The desk reads an argument list.</p><h4>Requirements</h4><ul><li>Write <code>GET /command</code> for positive integer workers.</li><li>Return 200 <code>with</code> <code>{\"args\": [\"uvicorn\", \"main:app\", \"--workers\", \"2\"]}</code> for two workers.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /command?workers=1</code></td><td><code>200 · {\"args\":[\"uvicorn\",\"main:app\",\"--workers\",\"1\"]}</code></td></tr><tr><td><code>GET /command?workers=2</code></td><td><code>200 · {\"args\":[\"uvicorn\",\"main:app\",\"--workers\",\"2\"]}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /command?workers=1 for 200 {\"args\":[\"uvicorn\",\"main:app\",\"--workers\",\"1\"]}.</p>",
-      "problemHtmlVi": "<p>Hạnh lập lịch chạy API cho máy in báo. Lệnh thử tự nạp lại khi mã đổi. Ca đêm cần lệnh chạy ổn định với số worker đã chọn.</p><h4>Đã có sẵn</h4><p>Ứng dụng nằm ở main:app. Quầy đọc danh sách đối số.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /command</code> nhận workers nguyên dương.</li><li>Trả 200 với <code>{\"args\": [\"uvicorn\", \"main:app\", \"--workers\", \"2\"]}</code> cho hai worker.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /command?workers=1</code></td><td><code>200 · {\"args\":[\"uvicorn\",\"main:app\",\"--workers\",\"1\"]}</code></td></tr><tr><td><code>GET /command?workers=2</code></td><td><code>200 · {\"args\":[\"uvicorn\",\"main:app\",\"--workers\",\"2\"]}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /command?workers=1 để thấy 200 {\"args\":[\"uvicorn\",\"main:app\",\"--workers\",\"1\"]}.</p>",
+      "problemHtml": "<p>A newspaper print service restarts whenever a developer saves a file. Hanh wants the night shift to use a stable Uvicorn command with a chosen worker count. The supervisor expects separate arguments.</p><h4>What you have</h4><p>The application is <code>main:app</code>. The supervisor takes a list of strings, one per argument.</p><h4>Requirements</h4><ul><li>Implement <code>GET /command</code> for a positive integer <code>workers</code>.</li><li>Return 200 with <code>args</code> listing <code>uvicorn</code>, <code>main:app</code>, <code>--workers</code> and the worker count as text, in that order.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /command?workers=1</code></td><td><code>200 · {\"args\":[\"uvicorn\",\"main:app\",\"--workers\",\"1\"]}</code></td></tr><tr><td><code>GET /command?workers=2</code></td><td><code>200 · {\"args\":[\"uvicorn\",\"main:app\",\"--workers\",\"2\"]}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /command?workers=1</code> for <code>200 {\"args\":[\"uvicorn\",\"main:app\",\"--workers\",\"1\"]}</code>.</p>",
+      "problemHtmlVi": "<p>Hạnh phụ trách máy in báo ca đêm. Bản chạy thử tự nạp lại khi tệp thay đổi, khiến lượt in đang chạy có thể bị gián đoạn. Cô muốn tạo danh sách đối số để bộ quản lý khởi động đúng số tiến trình.</p><h4>Đã có sẵn</h4><p>Ứng dụng nằm trong <code>main.py</code> và có tên <code>app</code>. Bộ quản lý đọc danh sách chuỗi, mỗi phần tử là một đối số.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /command</code> nhận query <code>workers</code> là số nguyên dương.</li><li>Trả 200 với trường <code>args</code> gồm <code>uvicorn</code>, <code>main:app</code>, <code>--workers</code> và số worker dạng chuỗi, theo đúng thứ tự.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /command?workers=1</code></td><td><code>200 · {\"args\":[\"uvicorn\",\"main:app\",\"--workers\",\"1\"]}</code></td></tr><tr><td><code>GET /command?workers=2</code></td><td><code>200 · {\"args\":[\"uvicorn\",\"main:app\",\"--workers\",\"2\"]}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /command?workers=1</code> để thấy <code>200 {\"args\":[\"uvicorn\",\"main:app\",\"--workers\",\"1\"]}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "What type is the final argument?|||Đối số cuối cần kiểu gì?",
-        "Keep arguments separate.|||Giữ từng đối số riêng."
+        "Does the supervisor expect one command string or separate arguments?|||Máy quản lý cần một dòng lệnh hay từng phần riêng?",
+        "Check the type of the final argument in the example.|||Hãy xem kiểu dữ liệu của phần tử cuối trong ví dụ."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/command\")\ndef command(workers: int):\n    return {\"args\": [\"uvicorn\", \"main:app\", \"--workers\", str(workers)]}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler converts 2 to text. The terminal reads four ordered arguments.</p>\n<p>Reload helps during editing. A live process could restart during a shift.</p>\n<p>The lab builds a list only. A process manager must replace failed workers in production.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm nhận 2 rồi chuyển thành chuỗi. Máy đọc bốn đối số theo thứ tự.</p>\n<p>Dùng reload tiện lúc sửa mã. Máy thật có thể khởi động lại giữa ca.</p>\n<p>Bài chỉ tạo danh sách. Khi chạy thật, trình quản lý tiến trình cần thay worker chết.</p>",
+      "solutionExplanationHtml": "<p>FastAPI parses the query as an integer. The handler converts it back to text in the fourth argument. The supervisor can pass the resulting list directly to Uvicorn.</p>\n<p>Reloading is handy when editing the service. During a print run, a file change could restart it while orders are arriving.</p>\n<p>This exercise builds arguments only. Hanh would check worker replacement and database capacity before increasing the count on a live machine.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI chuyển <code>workers=2</code> thành số nguyên. Hàm đổi số ấy lại thành chuỗi để tạo danh sách bốn phần tử. Bộ quản lý có thể chuyển nguyên danh sách cho chương trình chạy.</p>\n<p>Dùng <code>--reload</code> tiện khi đang sửa máy in. Trong ca đêm, một lần thay tệp có thể khởi động lại dịch vụ giữa lúc quầy đang nhận lệnh.</p>\n<p>Bài chỉ tạo đối số. Trên máy thật, Hạnh cần theo dõi tiến trình chết có được thay và kiểm tổng kết nối trước khi tăng số worker.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You join the command for a shell. The reader expects a list.|||Bạn nối thành chuỗi vì quen gõ lệnh. Máy đọc danh sách."
+          "loi": "You join everything as in a terminal. The supervisor needs separate arguments.|||Bạn ghép cả lệnh thành một chuỗi vì quen dùng terminal. Bộ quản lý cần từng đối số riêng."
         },
         {
-          "loi": "You use an integer for the count. Command arguments are strings.|||Bạn dùng số nguyên vì workers là số. Đối số lệnh là chuỗi."
+          "loi": "You keep the parsed integer. The last argument must be text.|||Bạn giữ số nguyên vì query đã được kiểm. Đối số cuối phải là chuỗi."
         }
       ],
       "glossaryJson": []
@@ -224,38 +224,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Thai runs a map service. One worker stops. The dashboard still shows full capacity so he delays support.</p><h4>What you have</h4><p>capacity receives total and stopped workers but reports the total.</p><h4>Requirements</h4><ul><li>Fix <code>GET /capacity</code> <code>with</code> integer workers and stopped, from zero to the total.</li><li>Return 200 <code>with</code> <code>{\"active\": 3}</code> for four workers <code>with</code> one stopped.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /capacity?workers=4&amp;stopped=1</code></td><td><code>200 · {\"active\":3}</code></td></tr><tr><td><code>GET /capacity?workers=2&amp;stopped=0</code></td><td><code>200 · {\"active\":2}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /capacity?workers=4&amp;stopped=1 for 200 {\"active\":3}.</p>",
-      "problemHtmlVi": "<p>Thái trực máy tạo bản đồ. Một tiến trình dừng đột ngột. Bảng vẫn báo đủ người xử lý nên anh chưa gọi hỗ trợ.</p><h4>Đã có sẵn</h4><p>capacity nhận số worker và số đã dừng nhưng trả nguyên tổng.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /capacity</code> với workers và stopped nguyên, từ 0 đến tổng số worker.</li><li>Trả 200 với <code>{\"active\": 3}</code> khi 4 worker có 1 đã dừng.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /capacity?workers=4&amp;stopped=1</code></td><td><code>200 · {\"active\":3}</code></td></tr><tr><td><code>GET /capacity?workers=2&amp;stopped=0</code></td><td><code>200 · {\"active\":2}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /capacity?workers=4&amp;stopped=1 để thấy 200 {\"active\":3}.</p>",
+      "problemHtml": "<p>A map renderer loses a worker during a survey. The dashboard still shows full capacity, so Thai leaves the workload in place. When another worker stops, the survey team has to wait.</p><h4>What you have</h4><p>The handler receives a configured count and a stopped count. Each live worker can handle three jobs and the team needs six slots. The old calculation uses the configured total.</p><h4>Requirements</h4><ul><li>Fix <code>GET /capacity</code> for nonnegative integers with <code>stopped</code> no greater than <code>workers</code>.</li><li>Return 200 with <code>active</code> counting live workers and <code>spare</code> giving capacity minus six. Keep negative values to show a shortage.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /capacity?workers=4&amp;stopped=1</code></td><td><code>200 · {\"active\":3,\"spare\":3}</code></td></tr><tr><td><code>GET /capacity?workers=2&amp;stopped=0</code></td><td><code>200 · {\"active\":2,\"spare\":0}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /capacity?workers=4&amp;stopped=1</code> for <code>200 {\"active\":3,\"spare\":3}</code>.</p>",
+      "problemHtmlVi": "<p>Thái trực hệ thống dựng bản đồ cho đội khảo sát. Một worker chết nhưng bảng vẫn hiện đủ công suất, nên anh chưa chuyển bớt việc sang máy khác. Đến khi hai worker cùng dừng, cả đội phải chờ bản đồ.</p><h4>Đã có sẵn</h4><p><code>capacity</code> nhận tổng số <code>workers</code> và số đã dừng <code>stopped</code>. Mỗi tiến trình còn hoạt động nhận được ba việc, còn đội cần sáu chỗ. Bản cũ dùng tổng số ban đầu.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /capacity</code> nhận hai số nguyên không âm, với <code>stopped</code> không vượt <code>workers</code>.</li><li>Trả 200 với <code>active</code> là số còn chạy và <code>spare</code> là số chỗ còn dư sau khi trừ sáu. Giữ số âm nếu đang thiếu chỗ.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /capacity?workers=4&amp;stopped=1</code></td><td><code>200 · {\"active\":3,\"spare\":3}</code></td></tr><tr><td><code>GET /capacity?workers=2&amp;stopped=0</code></td><td><code>200 · {\"active\":2,\"spare\":0}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /capacity?workers=4&amp;stopped=1</code> để thấy <code>200 {\"active\":3,\"spare\":3}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
           "input": "GET /capacity?workers=4&stopped=1",
-          "output": "[200, {'active': 3}]",
+          "output": "[200, {'active': 3, 'spare': 3}]",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "Which value is ignored?|||Trong hai tham số, giá trị nào đang bị bỏ qua?",
-        "Count remaining workers.|||Hãy đếm số còn hoạt động."
+        "Which count determines actual capacity?|||Con số nào quyết định số việc thực sự chạy được?",
+        "Derive live capacity before calculating the balance.|||Hãy tính số đang chạy trước khi tính số chỗ dư."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/capacity\")\ndef capacity(workers: int, stopped: int):\n    return {\"active\": workers}\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/capacity\")\ndef capacity(workers: int, stopped: int):\n    active = workers\n    return {\"active\": active, \"spare\": active * 3 - 6}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/capacity\")\ndef capacity(workers: int, stopped: int):\n    return {\"active\": workers - stopped}\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/capacity\")\ndef capacity(workers: int, stopped: int):\n    active = workers - stopped\n    return {\"active\": active, \"spare\": active * 3 - 6}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler receives 4 and 1. It subtracts the stopped worker and reports 3.</p>\n<p>Config counts seem reliable. Thai misses the loss.</p>\n<p>This is a simulated snapshot. Measure actual workers before and after replacement.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm nhận 4 và 1. Nó trừ một worker đã dừng và báo 3.</p>\n<p>Dùng số cấu hình có vẻ đáng tin. Thái sẽ không thấy lúc máy thiếu người xử lý.</p>\n<p>Đây là ảnh chụp giả lập. Khi triển khai, hãy đo số worker thực tế trước và sau khi được thay.</p>",
+      "solutionExplanationHtml": "<p>With one of four workers down, three remain. Their nine slots leave three spare after six jobs. If all three workers stop, the balance falls to minus six.</p>\n<p>A supervisor may replace a failed process, so the configured count looks reliable. During replacement the dashboard can still overstate capacity and admit too much work.</p>\n<p>Three jobs per worker is a model assumption. In production the team needs live process counts and measured throughput under load.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi một trong bốn worker dừng, hàm tính còn ba worker. Chín chỗ đủ cho sáu việc nên còn dư ba. Nếu cả ba worker đều dừng, bảng báo thiếu sáu chỗ.</p>\n<p>Dùng số cấu hình có vẻ hợp lý vì bộ quản lý sẽ thay worker chết. Trong khoảng chờ thay thế, Thái vẫn tưởng máy còn chỗ và tiếp tục nhận việc quá sức.</p>\n<p>Ba việc mỗi worker là giả định của bài. Khi đo thật, nhóm cần xem cả số tiến trình còn sống và tốc độ xử lý dưới tải thực tế.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -279,7 +279,7 @@
             },
             "goi": "reply(client.get(\"/capacity?workers=4&stopped=1\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
-            "mongDoi": "[200, {'active': 3}]"
+            "mongDoi": "[200, {'active': 3, 'spare': 3}]"
           },
           {
             "kiem": "goi",
@@ -289,7 +289,7 @@
             },
             "goi": "reply(client.get(\"/capacity?workers=2&stopped=0\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
-            "mongDoi": "[200, {'active': 2}]"
+            "mongDoi": "[200, {'active': 2, 'spare': 0}]"
           },
           {
             "kiem": "goi",
@@ -299,7 +299,7 @@
             },
             "goi": "reply(client.get(\"/capacity?workers=3&stopped=3\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
-            "mongDoi": "[200, {'active': 0}]"
+            "mongDoi": "[200, {'active': 0, 'spare': -6}]"
           }
         ]
       },
@@ -307,10 +307,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You return failures for an alert. The board asks for active workers.|||Bạn trả số đã dừng vì cần báo lỗi. Bảng hỏi số đang chạy."
+          "loi": "You fix only <code>active</code>. The balance also depends on that value.|||Bạn chỉ sửa <code>active</code> vì đó là số đang sai. <code>spare</code> cũng phải dựa trên số mới."
         },
         {
-          "loi": "You subtract one for an incident. Several workers may stop.|||Bạn luôn trừ một vì có sự cố. Nhiều worker có thể dừng."
+          "loi": "You clamp negative values to zero. Thai needs to see the shortage.|||Bạn ép số âm về 0 vì không thể có chỗ âm. Thái cần biết đang thiếu bao nhiêu."
         }
       ],
       "glossaryJson": []

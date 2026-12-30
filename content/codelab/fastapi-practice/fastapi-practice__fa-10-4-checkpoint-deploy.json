@@ -18,38 +18,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Quoc deploys a ferry timetable. Visitors only need the web gateway. He wants to inspect public ports.</p><h4>What you have</h4><p>ports records public ports. <code>None</code> means internal only.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Look up each service and record <code>GET /port/{service}</code> <code>JSON</code>.</li></ul><pre><code>client.get(\"/port/nginx\").json()\n\nclient.get(\"/port/api\").json()\n\nclient.get(\"/port/db\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/port/nginx\").json()</code></td><td><code>443</code></td></tr><tr><td><code>client.get(\"/port/api\").json()</code></td><td><code>null</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Quốc đưa trang xem lịch tàu lên máy chủ. Khách chỉ cần truy cập cổng web. Anh muốn kiểm các dịch vụ nào được mở ra ngoài.</p><h4>Đã có sẵn</h4><p>ports lưu cổng công khai, <code>None</code> nghĩa là chỉ dùng nội bộ.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Tra từng service rồi ghi <code>JSON</code> của <code>GET /port/{service}.</code></li></ul><pre><code>client.get(\"/port/nginx\").json()\n\nclient.get(\"/port/api\").json()\n\nclient.get(\"/port/db\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/port/nginx\").json()</code></td><td><code>443</code></td></tr><tr><td><code>client.get(\"/port/api\").json()</code></td><td><code>null</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Quoc sees three ports in the ferry timetable configuration. Before launch he needs to know which one is exposed to visitors. He also checks the links between services.</p><h4>What you have</h4><p>The table <code>ports</code> lists listening ports. The set <code>public</code> marks exposed services. The mapping <code>links</code> lists direct destinations.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Trace each service in <code>GET /port/{service}</code>. Record the public port and the list of direct targets.</li></ul><pre><code>client.get(\"/port/nginx\").json()\n\nclient.get(\"/port/api\").json()\n\nclient.get(\"/port/db\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/port/nginx\").json()</code></td><td><code>{\"public\":443,\"targets\":[\"api\"]}</code></td></tr><tr><td><code>client.get(\"/port/api\").json()</code></td><td><code>{\"public\":null,\"targets\":[\"db\"]}</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Quốc chuẩn bị mở trang lịch tàu cho khách. Anh thấy ba cổng trong cấu hình và lo rằng khách có thể truy cập thẳng cơ sở dữ liệu. Anh muốn biết cổng nào thực sự công khai và mỗi dịch vụ gọi sang đâu.</p><h4>Đã có sẵn</h4><p><code>ports</code> ghi cổng lắng nghe, <code>public</code> liệt kê dịch vụ mở ra ngoài, còn <code>links</code> ghi nơi mỗi dịch vụ gọi trực tiếp.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Lần theo từng tên trong <code>GET /port/{service}</code>. Ghi cả cổng công khai và danh sách đích trực tiếp mà hàm trả về.</li></ul><pre><code>client.get(\"/port/nginx\").json()\n\nclient.get(\"/port/api\").json()\n\nclient.get(\"/port/db\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/port/nginx\").json()</code></td><td><code>{\"public\":443,\"targets\":[\"api\"]}</code></td></tr><tr><td><code>client.get(\"/port/api\").json()</code></td><td><code>{\"public\":null,\"targets\":[\"db\"]}</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
           "input": "client.get(\"/port/nginx\").json()",
-          "output": "443",
+          "output": "{'public': 443, 'targets': ['api']}",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "Which entry has a number?|||Dòng nào có số?",
-        "What does None become in JSON?|||None thành gì trong JSON?"
+        "Does a listening port imply public access?|||Cổng lắng nghe có đồng nghĩa với cổng công khai không?",
+        "What is the fallback for a missing link?|||`links.get` dùng giá trị nào khi thiếu khóa?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nports = {\"nginx\": 443, \"api\": None, \"db\": None}\n\n\n@app.get(\"/port/{service}\")\ndef port(service: str):\n    return ports[service]\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nports = {\"nginx\": 443, \"api\": 8000, \"db\": 5432}\npublic = {\"nginx\"}\nlinks = {\"nginx\": [\"api\"], \"api\": [\"db\"]}\n\n\n@app.get(\"/port/{service}\")\ndef port(service: str):\n    return {\n        \"public\": ports[service] if service in public else None,\n        \"targets\": links.get(service, []),\n    }\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nports = {\"nginx\": 443, \"api\": None, \"db\": None}\n\n\n@app.get(\"/port/{service}\")\ndef port(service: str):\n    return ports[service]\n\n\ndef predict():\n    return [443, None, None]\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nports = {\"nginx\": 443, \"api\": 8000, \"db\": 5432}\npublic = {\"nginx\"}\nlinks = {\"nginx\": [\"api\"], \"api\": [\"db\"]}\n\n\n@app.get(\"/port/{service}\")\ndef port(service: str):\n    return {\n        \"public\": ports[service] if service in public else None,\n        \"targets\": links.get(service, []),\n    }\n\n\ndef predict():\n    return [\n        {\"public\": 443, \"targets\": [\"api\"]},\n        {\"public\": None, \"targets\": [\"db\"]},\n        {\"public\": None, \"targets\": []},\n    ]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>nginx gives 443. api gives <code>null</code>. db also gives <code>null</code>.</p>\n<p>Internal ports may look public. Quoc could report a closed port as open.</p>\n<p>This table models configuration. Real deployment needs an external check.</p>",
-      "solutionExplanationHtmlVi": "<p>nginx trả 443. api trả <code>null</code>. db cũng trả <code>null</code>.</p>\n<p>Nhìn cổng nội bộ dễ tưởng khách truy cập được. Quốc sẽ báo nhầm một cổng đang đóng.</p>\n<p>Bảng này chỉ mô phỏng cấu hình. Cần kiểm từ bên ngoài mạng khi triển khai thật.</p>",
+      "solutionExplanationHtml": "<p>The gateway exposes 443 and calls the API. The API has no public port but calls the database. The database has neither a public port nor any outgoing targets.</p>\n<p>Reading the port table alone makes every service look exposed. Quoc might publish 5432 unnecessarily even though the website needs only the gateway.</p>\n<p>The tables model the network. With Compose, inspect port publishing and test from outside the private network.</p>",
+      "solutionExplanationHtmlVi": "<p><code>nginx</code> có cổng công khai 443 và gọi <code>api</code>. <code>api</code> chỉ dùng nội bộ nên cổng là <code>null</code> nhưng vẫn gọi <code>db</code>. Cơ sở dữ liệu cũng có cổng <code>null</code> và không có đích tiếp theo.</p>\n<p>Nếu chỉ nhìn <code>ports</code>, Quốc sẽ tưởng cả ba dịch vụ đều nhận khách. Anh có thể mở thêm cổng 5432 dù trang chỉ cần gọi qua cổng web.</p>\n<p>Bảng này mô phỏng sơ đồ kết nối. Khi dùng Compose, nhóm cần kiểm cấu hình công bố cổng và thử từ bên ngoài mạng nội bộ.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -73,7 +73,7 @@
             },
             "goi": "[predict()[0], actual]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/port/nginx\").json()",
-            "mongDoi": "[443, 443]"
+            "mongDoi": "[{'public': 443, 'targets': ['api']}, {'public': 443, 'targets': ['api']}]"
           },
           {
             "kiem": "goi",
@@ -83,7 +83,7 @@
             },
             "goi": "[predict()[1], actual]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/port/api\").json()",
-            "mongDoi": "[None, None]"
+            "mongDoi": "[{'public': None, 'targets': ['db']}, {'public': None, 'targets': ['db']}]"
           },
           {
             "kiem": "goi",
@@ -93,7 +93,7 @@
             },
             "goi": "[predict()[2], actual]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/port/db\").json()",
-            "mongDoi": "[None, None]"
+            "mongDoi": "[{'public': None, 'targets': []}, {'public': None, 'targets': []}]"
           }
         ]
       },
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You choose 8000 for an API. The table records public ports only.|||Bạn chọn 8000 vì API hay dùng cổng ấy. Bảng chỉ ghi cổng công khai."
+          "loi": "You report 8000 because the API listens there. The response reports public access only.|||Bạn ghi 8000 vì API đang nghe ở đó. Hàm chỉ trả cổng công khai."
         },
         {
-          "loi": "You choose 0 for a closed port. <code>None</code> becomes <code>null</code>.|||Bạn chọn 0 vì db đóng. <code>None</code> được gửi thành <code>null</code>."
+          "loi": "You include the database because the gateway can reach it indirectly. Only direct targets count.|||Bạn đưa <code>db</code> vào đích của <code>nginx</code> vì có đường đi qua API. Hàm chỉ liệt kê đích trực tiếp."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Loc sends train updates through <code>Nginx</code>. The board gets batches of old news. He needs buffering disabled only for the feed.</p><h4>What you have</h4><p>path starts <code>with</code> a slash. The internal service api listens on 8000.</p><h4>Requirements</h4><ul><li>Write <code>GET /proxy</code> <code>with</code> string path.</li><li>Return 200 <code>with</code> upstream set to http://api:8000 plus path and boolean buffer <code>false</code> only for /events.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /proxy?path=/events</code></td><td><code>200 · {\"upstream\":\"http://api:8000/events\",\"buffer\":false}</code></td></tr><tr><td><code>GET /proxy?path=/info</code></td><td><code>200 · {\"upstream\":\"http://api:8000/info\",\"buffer\":true}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /proxy?path=/events for 200 {\"upstream\":\"http://api:8000/events\",\"buffer\":false}.</p>",
-      "problemHtmlVi": "<p>Lộc chuyển tin giờ tàu qua <code>Nginx</code>. Màn hình nhận dồn cả loạt tin cũ. Anh muốn tắt gom đệm riêng cho đường phát tin.</p><h4>Đã có sẵn</h4><p>path là đường dẫn bắt đầu bằng dấu gạch chéo. Máy nội bộ tên api dùng cổng 8000.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /proxy</code> nhận path kiểu chuỗi.</li><li>Trả 200 với upstream là http://api:8000 nối path và buffer kiểu boolean, chỉ sai cho /events.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /proxy?path=/events</code></td><td><code>200 · {\"upstream\":\"http://api:8000/events\",\"buffer\":false}</code></td></tr><tr><td><code>GET /proxy?path=/info</code></td><td><code>200 · {\"upstream\":\"http://api:8000/info\",\"buffer\":true}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /proxy?path=/events để thấy 200 {\"upstream\":\"http://api:8000/events\",\"buffer\":false}.</p>",
+      "problemHtml": "<p>The train service emits updates promptly, but station screens receive them in batches. Loc suspects buffering at the gateway. Only the event feed needs immediate forwarding.</p><h4>What you have</h4><p>The path begins with a slash. The internal service is called <code>api</code> and listens on port 8000.</p><h4>Requirements</h4><ul><li>Implement <code>GET /proxy</code> with a string <code>path</code>.</li><li>Return 200 with <code>upstream</code> equal to <code>http://api:8000</code> followed by the path. Set <code>buffer</code> false only for <code>/events</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /proxy?path=/events</code></td><td><code>200 · {\"upstream\":\"http://api:8000/events\",\"buffer\":false}</code></td></tr><tr><td><code>GET /proxy?path=/info</code></td><td><code>200 · {\"upstream\":\"http://api:8000/info\",\"buffer\":true}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /proxy?path=/events</code> for <code>200 {\"upstream\":\"http://api:8000/events\",\"buffer\":false}</code>.</p>",
+      "problemHtmlVi": "<p>Lộc chuyển tin giờ tàu qua Nginx. Trên máy chủ, mỗi thay đổi được phát ngay nhưng màn hình ngoài ga nhận dồn cả loạt tin cũ. Anh muốn tắt đệm đúng đường phát tin để các trang khác vẫn dùng cấu hình cũ.</p><h4>Đã có sẵn</h4><p><code>path</code> là đường dẫn bắt đầu bằng dấu gạch chéo. Dịch vụ nội bộ tên <code>api</code> lắng nghe ở cổng 8000.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /proxy</code> nhận query <code>path</code> dạng chuỗi.</li><li>Trả 200 với <code>upstream</code> là <code>http://api:8000</code> nối với đường dẫn. Đặt <code>buffer</code> sai riêng cho <code>/events</code> và đúng cho mọi đường khác.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /proxy?path=/events</code></td><td><code>200 · {\"upstream\":\"http://api:8000/events\",\"buffer\":false}</code></td></tr><tr><td><code>GET /proxy?path=/info</code></td><td><code>200 · {\"upstream\":\"http://api:8000/info\",\"buffer\":true}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /proxy?path=/events</code> để thấy <code>200 {\"upstream\":\"http://api:8000/events\",\"buffer\":false}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Which path must stream immediately?|||Đường nào cần chuyển dữ liệu ngay khi có?",
-        "Keep the leading slash.|||Hãy giữ nguyên dấu gạch chéo đầu."
+        "Which route must forward pieces immediately?|||Đường nào cần chuyển từng mẩu ngay khi nhận?",
+        "Keep the slash already present in `path`.|||Hãy giữ dấu gạch chéo có sẵn trong `path`."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/proxy\")\ndef proxy(path: str):\n    return {\"upstream\": \"http://api:8000\" + path, \"buffer\": path != \"/events\"}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>For /events the handler joins the internal address. It sets buffer <code>false</code> for immediate forwarding.</p>\n<p>Using 443 for HTTPS seems right. The gateway would contact the wrong internal port.</p>\n<p>This is a mock configuration. Real <code>Nginx</code> needs proxy_buffering off for streams and an external timing check.</p>",
-      "solutionExplanationHtmlVi": "<p>Với /events, hàm nối đúng địa chỉ nội bộ. Nó trả buffer sai để cổng gửi ngay.</p>\n<p>Dùng cổng 443 vì khách truy cập HTTPS có vẻ đúng. Máy sẽ hỏi nhầm cổng của dịch vụ sau proxy.</p>\n<p>Bài trả cấu hình giả. <code>Nginx</code> thật cần proxy_buffering off cho luồng và kiểm thời điểm nhận từ bên ngoài.</p>",
+      "solutionExplanationHtml": "<p>The event path produces a full internal URL with buffering disabled. A request for <code>/info</code> uses the same port but leaves buffering on.</p>\n<p>Port 443 fits the public HTTPS address. Using it on the internal hop could leave the display without any updates.</p>\n<p>The endpoint models the configuration. Loc would disable proxy buffering on the actual feed and check arrival times from a station display.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi nhận <code>/events</code>, hàm nối đường dẫn với địa chỉ của API để tạo <code>http://api:8000/events</code>. Nó đặt <code>buffer</code> thành <code>false</code> để cổng chuyển ngay từng mẩu tin thay vì chờ gom đủ dữ liệu. Khi nhận <code>/info</code>, địa chỉ vẫn dùng cổng 8000 nhưng cờ đệm bật lại.</p>\n<p>Cổng 443 có vẻ đúng vì khách truy cập bằng HTTPS. Đó là cổng phía ngoài, nên nếu dùng nó để gọi dịch vụ nội bộ, màn hình có thể mất tin hoàn toàn.</p>\n<p>Hàm chỉ trả thông tin để chọn cấu hình, còn việc chuyển tin do proxy đảm nhiệm. Với Nginx, Lộc cần đặt <code>proxy_buffering off</code> cho đường phát tin và đo thời điểm nhận ở chính màn hình ngoài ga.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You disable buffering everywhere. Ordinary routes keep it enabled.|||Bạn tắt đệm toàn bộ vì muốn nhanh. Đường thường vẫn cần bật."
+          "loi": "You disable buffering everywhere. Other routes retain their existing setting.|||Bạn tắt đệm toàn bộ để tăng tốc. Các đường thường vẫn cần cấu hình cũ."
         },
         {
-          "loi": "You omit the path because the host is known. The gateway calls the wrong route.|||Bạn bỏ path vì máy đã có địa chỉ. Cổng sẽ gọi sai đường."
+          "loi": "You return the host alone. The gateway loses the requested route.|||Bạn bỏ <code>path</code> vì đã có địa chỉ máy. Cổng sẽ gọi nhầm đường."
         }
       ],
       "glossaryJson": []
@@ -224,38 +224,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>My runs a route finder. The gateway admits customers when only the database starts. They see errors because the API is missing.</p><h4>What you have</h4><p>start takes two readiness flags and uses or.</p><h4>Requirements</h4><ul><li>Fix <code>GET /start</code> <code>with</code> boolean db and api.</li><li>Return 200 <code>with</code> <code>{\"ready\": true}</code> only when both are <code>true</code>, otherwise <code>false</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /start?db=true&amp;api=true</code></td><td><code>200 · {\"ready\":true}</code></td></tr><tr><td><code>GET /start?db=false&amp;api=true</code></td><td><code>200 · {\"ready\":false}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /start?db=true&amp;api=true for 200 {\"ready\":true}.</p>",
-      "problemHtmlVi": "<p>Mỹ chạy trang tra tuyến xe. Cổng nhận khách khi mới có cơ sở dữ liệu. Khách nhìn thấy lỗi vì API chưa lên.</p><h4>Đã có sẵn</h4><p>start nhận hai cờ sẵn sàng và đang dùng or.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /start</code> nhận db và api kiểu boolean.</li><li>Trả 200 với <code>{\"ready\": true}</code> chỉ khi cả hai đúng, còn lại trả <code>false</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /start?db=true&amp;api=true</code></td><td><code>200 · {\"ready\":true}</code></td></tr><tr><td><code>GET /start?db=false&amp;api=true</code></td><td><code>200 · {\"ready\":false}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /start?db=true&amp;api=true để thấy 200 {\"ready\":true}.</p>",
+      "problemHtml": "<p>A route finder fails its startup check after maintenance. The dashboard lists the database but misses the API outage. My needs to know every blocked service before calling the support team.</p><h4>What you have</h4><p>The handler receives two readiness flags. Its <code>elif</code> skips the second check whenever the database is down.</p><h4>Requirements</h4><ul><li>Fix <code>GET /start</code> for two required boolean flags.</li><li>Return 200 with every unavailable service in <code>blocked</code>, database first. Set <code>ready</code> true only for an empty list.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /start?db=true&amp;api=true</code></td><td><code>200 · {\"ready\":true,\"blocked\":[]}</code></td></tr><tr><td><code>GET /start?db=false&amp;api=true</code></td><td><code>200 · {\"ready\":false,\"blocked\":[\"db\"]}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /start?db=true&amp;api=true</code> for <code>200 {\"ready\":true,\"blocked\":[]}</code>.</p>",
+      "problemHtmlVi": "<p>Mỹ mở trang tra tuyến xe sau một lần bảo trì. Cổng báo chưa sẵn sàng nhưng chỉ nêu tên cơ sở dữ liệu, khiến cô bỏ sót API cũng chưa khởi động. Mỹ cần danh sách đầy đủ để gọi đúng người hỗ trợ.</p><h4>Đã có sẵn</h4><p><code>start</code> nhận hai cờ <code>db</code> và <code>api</code>. Khi cả hai sai, nhánh <code>elif</code> khiến hàm chỉ ghi tên dịch vụ đầu tiên.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /start</code> nhận hai cờ boolean bắt buộc.</li><li>Trả 200 với <code>blocked</code> liệt kê mọi dịch vụ chưa sẵn sàng theo thứ tự <code>db</code> rồi <code>api</code>. Đặt <code>ready</code> đúng khi danh sách trống.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /start?db=true&amp;api=true</code></td><td><code>200 · {\"ready\":true,\"blocked\":[]}</code></td></tr><tr><td><code>GET /start?db=false&amp;api=true</code></td><td><code>200 · {\"ready\":false,\"blocked\":[\"db\"]}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /start?db=true&amp;api=true</code> để thấy <code>200 {\"ready\":true,\"blocked\":[]}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
           "input": "GET /start?db=true&api=true",
-          "output": "[200, {'ready': True}]",
+          "output": "[200, {'ready': True, 'blocked': []}]",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "What if one service is missing?|||Thiếu một dịch vụ thì sao?",
-        "Check both conditions.|||Hãy xét cả hai điều kiện."
+        "Can both services be down together?|||Hai dịch vụ có thể cùng hỏng không?",
+        "When does Python evaluate the `elif` branch?|||Hãy đọc điều kiện để Python chạy nhánh `elif`."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/start\")\ndef start(db: bool, api: bool):\n    return {\"ready\": db or api}\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/start\")\ndef start(db: bool, api: bool):\n    blocked = []\n    if not db:\n        blocked.append(\"db\")\n    elif not api:\n        blocked.append(\"api\")\n    return {\"ready\": not blocked, \"blocked\": blocked}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/start\")\ndef start(db: bool, api: bool):\n    return {\"ready\": db and api}\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/start\")\ndef start(db: bool, api: bool):\n    blocked = []\n    if not db:\n        blocked.append(\"db\")\n    if not api:\n        blocked.append(\"api\")\n    return {\"ready\": not blocked, \"blocked\": blocked}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>With db <code>true</code> and api <code>false</code>, the handler reports <code>false</code>. Both must be <code>true</code> to admit visitors.</p>\n<p>Using or opens sooner. Customers then get errors on lookup.</p>\n<p>Compose can wait for health checks on startup. This model uses flags. Real checks must continue at runtime.</p>",
-      "solutionExplanationHtmlVi": "<p>Khi db đúng nhưng api sai, hàm báo <code>false</code>. Khi cả hai đúng, cổng mới nhận khách.</p>\n<p>Dùng or có vẻ giúp cổng mở sớm. Khách lại gặp lỗi ngay khi tìm tuyến.</p>\n<p>Compose có thể chờ healthcheck khi khởi động. Bài chỉ mô phỏng trạng thái, còn máy thật cần kiểm cả khi đang chạy.</p>",
+      "solutionExplanationHtml": "<p>With both flags false the handler adds <code>db</code>, checks again and adds <code>api</code>. The list is nonempty so readiness is false. Two working services leave an empty list and allow startup.</p>\n<p>An alternate branch works when only one service is down. With two failures My discovers the second only after fixing the first.</p>\n<p>The flags stand in for checks. Compose can wait for healthy services on startup, but a gateway needs ongoing readiness checks.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi cả hai cờ sai, hàm thêm <code>db</code> rồi kiểm tiếp và thêm <code>api</code>. Danh sách có hai mục nên <code>ready</code> sai. Nếu cả hai đã chạy, danh sách rỗng và cổng được phép mở.</p>\n<p>Dùng <code>elif</code> trông gọn khi mỗi lần thử chỉ có một lỗi. Lúc cả hai cùng hỏng, Mỹ sẽ sửa xong cơ sở dữ liệu rồi mới phát hiện còn phải chờ API.</p>\n<p>Các cờ là kết quả kiểm giả. Compose có thể chờ dịch vụ báo khỏe khi khởi động, còn cổng cần kiểm lại khi ứng dụng đang chạy.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -279,7 +279,7 @@
             },
             "goi": "reply(client.get(\"/start?db=true&api=true\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
-            "mongDoi": "[200, {'ready': True}]"
+            "mongDoi": "[200, {'ready': True, 'blocked': []}]"
           },
           {
             "kiem": "goi",
@@ -289,7 +289,7 @@
             },
             "goi": "reply(client.get(\"/start?db=false&api=true\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
-            "mongDoi": "[200, {'ready': False}]"
+            "mongDoi": "[200, {'ready': False, 'blocked': ['db']}]"
           },
           {
             "kiem": "goi",
@@ -299,7 +299,17 @@
             },
             "goi": "reply(client.get(\"/start?db=true&api=false\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
-            "mongDoi": "[200, {'ready': False}]"
+            "mongDoi": "[200, {'ready': False, 'blocked': ['api']}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "GET /start?db=false&api=false",
+              "vi": "GET /start?db=false&api=false"
+            },
+            "goi": "reply(client.get(\"/start?db=false&api=false\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[200, {'ready': False, 'blocked': ['db', 'api']}]"
           }
         ]
       },
@@ -307,10 +317,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You check only db because it starts first. The API may still be down.|||Bạn xét mỗi db vì khởi động trước. API vẫn có thể chưa chạy."
+          "loi": "You combine the checks into one flag. My needs the service names too.|||Bạn dùng một điều kiện chung để trả sai. Mỹ cần cả tên dịch vụ gặp lỗi."
         },
         {
-          "loi": "You use text <code>true</code> for a query. <code>FastAPI</code> has converted it to a boolean.|||Bạn dùng chuỗi <code>true</code> vì query là chữ. <code>FastAPI</code> đã đổi thành boolean."
+          "loi": "You list services that are running. The list is for blocked services.|||Bạn thêm tên khi cờ đúng vì dịch vụ đã có mặt. Danh sách chỉ dành cho dịch vụ chưa sẵn sàng."
         }
       ],
       "glossaryJson": []

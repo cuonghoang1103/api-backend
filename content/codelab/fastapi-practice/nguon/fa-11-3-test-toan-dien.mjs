@@ -30,36 +30,36 @@ def private(owner: str, viewer: str):
 `;
 export default lesson("fa-11-3-test-toan-dien", "11.3 — Testing the whole flow", [
   read("Bản trả lời giả|Mock reply", base, [number("/ask?text=a",{text:"answer:a"}),number("/ask?text=b",{text:"B"},mock),number("/ask?text=c",{text:"answer:c"},mock+"\napp.dependency_overrides.clear()")], `
-Uyên kiểm trợ lý tra cứu nhạc cụ. Bài thử cần kết quả cố định. Cô muốn biết lúc nào mô hình giả được dùng.|Uyen checks an instrument guide. Tests need predictable answers. She wants to trace the fake model.
-model trả hàm nối tiền tố answer:. Bản thay thế đổi chữ thành hoa.|model returns a function adding answer:. The replacement uppercases text.
-Theo từng lần thay model rồi ghi \`JSON\` từ \`GET /ask\`.|Trace model overrides and record \`GET /ask\` \`JSON\`.
-Hàm nào được gọi ở lượt hai?|Which function runs in the second call?
-clear tác động đến phần nào?|What does clear affect?
-a nhận answer:a. b đi qua bản thay thế nên nhận B. Sau clear, c nhận answer:c.|a gets answer:a. The replacement gives B for b. After clear, c gets answer:c.
-Gọi thẳng model có vẻ dễ kiểm. Uyên sẽ bỏ qua cách \`FastAPI\` cấp dependency.|Calling model directly seems easy. Uyen would miss \`FastAPI\` injection.
-Cả hai hàm chỉ giả lập. Test thật cần thêm lượt kiểm lỗi từ nhà cung cấp.|Both functions are simulated. Real tests should also cover provider failures.
-Bạn giữ tiền tố cho B vì cùng URL. Dependency đã đổi.|You keep the prefix for B. The dependency changed.
-Bạn trả chuỗi trần vì hàm tạo chữ. API bọc trong text.|You return raw text. The API wraps it in text.`),
-  exercise("Khôi phục sau thử|Restore after testing", test, cases, [["app.dependency_overrides.pop(model, None)","pass"],["text.upper()","text.lower()"],["app.dependency_overrides.pop(model, None)","del app.dependency_overrides[model]"]], `
-Khoa thử bộ tư vấn pha chế. Ca trước thay mô hình bằng hàm viết hoa. Ca sau lại nhận chữ hoa dù đã chuyển sang bản thường.|Khoa tests a beverage assistant. One test replaces the model \`with\` an uppercase function. Later tests still receive uppercase text.
-ask dùng model qua \`Depends\`. Hàm verify sẽ nhận \`TestClient\`.|ask uses model through \`Depends\`. verify will receive a \`TestClient\`.
-Viết verify(client) thay model bằng hàm viết hoa.~Kiểm \`GET /ask?text=tea\` trả 200 với \`{"text": "TEA"}\`.~Gỡ thay thế kể cả khi \`assert\` lỗi, rồi trả \`True\` nếu đạt.|Write verify(client) to override model \`with\` an uppercase function.~Assert \`GET /ask?text=tea\` gives 200 \`with\` \`{"text": "TEA"}\`.~Remove the override even on assertion failure and return \`True\` on success.
-Khối nào chạy khi test trượt?|Which block runs after a failed test?
-Hãy dùng finally để dọn dependency.|Use finally to remove the override.
-verify thay model rồi gọi API. Sau phép kiểm, \`finally\` gỡ bản giả để lượt sau nhận answer:a.|verify overrides model and calls the API. After the check, \`finally\` removes it so the next call gets answer:a.
-Gỡ ở cuối hàm trông đủ khi mọi test xanh. Một lỗi giữa chừng sẽ làm Khoa thấy cả dãy test sau sai.|Cleanup at the end works on success. A failure can corrupt later tests.
-Ở dự án lớn, fixture có thể quản lý việc thay thế. Bài này dùng hàm giả ngay tại chỗ.|A fixture can manage overrides in a larger project. This lab uses an inline fake.
-Bạn xóa tất cả vì chỉ có một model. Test khác có thể đang thay dịch vụ khác.|You clear everything for one model. Another service may also be overridden.
-Bạn gọi hàm thay thế ngay khi đăng ký. \`FastAPI\` cần hàm cấp dependency.|You call the replacement while registering it. \`FastAPI\` needs the provider.`, opts),
+Uyên thử trợ lý tra cứu nhạc cụ. Cô thay dịch vụ trả lời bằng hàm viết hoa để biết trước kết quả. Sau khi thử xong, cô muốn biết lời đáp tiếp theo có còn đi qua bản giả không.|Uyen tests a musical instrument guide. She substitutes an uppercase function to get a predictable reply. After cleanup she checks which provider serves the next question.
+\`model\` cấp hàm thêm tiền tố \`answer:\`. Bản thay thế trong \`app.dependency_overrides\` cấp hàm đổi nội dung thành chữ hoa.|The original provider adds \`answer:\`. The override supplies a function that converts the input to uppercase.
+Theo từng thay đổi trong bảng dependency, rồi ghi đối tượng JSON của mỗi lượt \`GET /ask\`.|Trace each dependency change and record the JSON object returned by each request.
+Lượt nào thực sự có bản thay thế?|Which request has an active override?
+Sau \`clear()\`, FastAPI tìm hàm ở đâu?|Where does FastAPI look after clearing overrides?
+Lượt đầu nhận \`{"text": "answer:a"}\`. Khi thay mô hình, \`b\` thành \`B\` nên lượt hai nhận \`{"text": "B"}\`. Sau khi dọn bảng, lượt cuối lại nhận \`{"text": "answer:c"}\`.|The original function produces \`answer:a\`. The second call uses the fake and returns uppercase \`B\` in the text field. Clearing the override restores the prefix for \`c\`.
+Gọi thẳng \`model\` giúp kiểm chuỗi nhanh. Nhưng Uyên sẽ bỏ qua bước cấp dependency và không phát hiện được đường dẫn đang dùng nhầm hàm.|Calling the provider directly makes a quick string check. It misses whether the route actually receives the intended callable.
+Cả hai hàm ở đây đều giả lập. Một bộ test thật còn cần kiểm lỗi từ nhà cung cấp và cách API phản hồi khi nguồn dừng giữa chừng.|Both providers are simulated. A real suite should cover provider failures and interrupted responses.
+Bạn giữ tiền tố ở lượt hai vì đường dẫn không đổi. Hàm được cấp đã đổi.|You keep the prefix on the same route. Its provider has changed.
+Bạn ghi chuỗi trần vì mô hình trả chữ. \`ask\` bọc chữ trong đối tượng.|You record raw text. The route wraps it in an object.`),
+  exercise("Khôi phục sau thử|Restore after testing", test, cases, [["app.dependency_overrides.pop(model, None)","app.dependency_overrides.pop(verify, None)"],["text.upper()","text.lower()"],["app.dependency_overrides.pop(model, None)","del app.dependency_overrides[model]"]], `
+Khoa thử trợ lý pha chế bằng một mô hình giả. Một phép kiểm giữa chừng bị lỗi và các ca tiếp theo đều nhận chữ hoa. Anh muốn dọn bản thay thế ngay cả khi test không chạy đến cuối.|A failed test leaves Khoa's beverage assistant using an uppercase fake. Later tests report unrelated failures. He needs cleanup that still runs when an assertion stops the test.
+\`ask\` lấy hàm trả lời qua \`Depends(model)\`. Hàm gốc thêm \`answer:\` vào nội dung. Bạn nhận một \`TestClient\` để gọi API trong hàm kiểm.|The route gets its reply function from \`model\`. The default adds \`answer:\`. The grader passes a client to your test.
+Viết \`verify(client)\` để thay \`model\` bằng dependency cấp hàm viết hoa.~Dùng \`assert\` kiểm \`GET /ask?text=tea\` trả 200 với \`{"text": "TEA"}\`.~Gỡ riêng bản thay thế đó ngay cả khi kiểm trượt. Để lỗi thoát ra và trả \`True\` khi đạt.|Write \`verify(client)\` to override \`model\` with a provider that returns an uppercase function.~Assert that \`GET /ask?text=tea\` gives 200 with \`{"text": "TEA"}\`.~Remove that override even on failure. Let assertion failures propagate and return \`True\` on success.
+Dòng nào vẫn chạy khi phép kiểm ném ngoại lệ?|Which cleanup code runs after an assertion raises?
+Hãy đặt việc gỡ dependency trong \`finally\`.|Use \`finally\` to remove the provider.
+Hàm đặt bản thay thế vào \`app.dependency_overrides\` dưới khóa \`model\`. Khi truy vấn \`tea\`, FastAPI dùng hàm viết hoa mà bản thay thế cung cấp. Nó kiểm kết quả chữ hoa và gỡ mục \`model\` trong \`finally\`. Lượt gọi tiếp theo nhận lại tiền tố ban đầu.|The test registers the fake and sends \`tea\`. It checks the uppercase reply and removes the override in \`finally\`. A later call receives the original prefix again.
+Gỡ ở cuối hàm có vẻ đủ khi mọi phép kiểm đạt. Nếu một phép kiểm trượt, Khoa sẽ mất thời gian tìm các lỗi phát sinh từ bản giả còn sót lại.|Cleanup at the end works on a passing run. An assertion failure can leave the fake active and send Khoa chasing unrelated errors.
+Ở dự án lớn, fixture có thể giữ và khôi phục cấu hình cũ của từng test. Nếu đã có bản thay thế trước đó, nhóm cần khôi phục nó thay vì xóa luôn.|A fixture can preserve each test's initial configuration. If a previous override existed, restore it rather than deleting it.
+Bạn xóa cả bảng vì chỉ thấy một mô hình. Test khác có thể đang thay dịch vụ khác.|You clear the whole table. Other services may also have overrides.
+Bạn gọi hàm thay thế lúc gán vì muốn lấy kết quả. FastAPI cần hàm cấp dependency.|You call the fake when registering it. FastAPI needs the provider itself.`, opts),
   fix("Phiên của ai|Whose session", check, [get("/private/a?viewer=a",{owner:"a"}),error("GET /private/a?viewer=b",404,"missing"),error("GET /private/b?viewer=a",404,"missing")], [["owner != viewer","False"],["404","403"],["owner != viewer","not owner == viewer"]], `
-Ngân kiểm lịch sử tư vấn sửa xe. Người dùng b nhìn thấy phiên của a. Khách có thể đọc thông tin của người khác.|Ngan checks repair advice history. User b can see a's session. Other customers' details could leak.
-viewer mô phỏng danh tính đã xác thực. private đang bỏ qua phép kiểm chủ.|viewer simulates a verified identity. private skips the ownership check.
-Sửa \`GET /private/{owner}\` nhận viewer chuỗi.~Trả 200 với \`{"owner": "a"}\` cho chủ a, còn người khác nhận 404 với \`{"detail": "missing"}\`.|Fix \`GET /private/{owner}\` \`with\` string viewer.~Return 200 \`with\` \`{"owner": "a"}\` for owner a and 404 \`with\` \`{"detail": "missing"}\` for others.
-Hai tên phải có quan hệ gì?|How must the names relate?
-Kiểm trước khi trả dữ liệu.|Check before returning data.
-Hàm so a với b và trả 404. Với a và a, nó trả tên chủ.|The handler compares a \`with\` b and returns 404. Matching a \`with\` a returns the owner.
-Kiểm đường dẫn đúng chưa đủ vì ai cũng có thể biết mã. Ngân sẽ gửi nhầm phiên.|A valid path alone is insufficient. Ngan could return someone else's session.
-Bài dùng query giả lập. Máy thật lấy danh tính từ phiên và kiểm quyền trên mỗi bản ghi.|The query is a simulation. Real servers derive identity from a session and check every record.
-Bạn chỉ kiểm viewer có chữ. Tên khác vẫn có chữ.|You check that viewer is nonempty. Other names also qualify.
-Bạn trả 403 để dễ hiểu. Hợp đồng giấu sự tồn tại bằng 404.|You use 403 for clarity. The contract hides existence \`with\` 404.`)
+Ngân kiểm lịch sử tư vấn sửa xe. Khi thử bằng tài khoản B, cô vẫn mở được phiên của A. Nếu lỗi này lên quầy, khách có thể xem thông tin liên hệ và lịch hẹn của người khác.|Ngan checks a repair assistant using two customer accounts. Account B can open A's session. That could expose private contact details and appointments.
+\`viewer\` giả lập danh tính đã xác thực. \`owner\` đến từ đường dẫn, còn hàm \`private\` hiện bỏ qua phép so sánh hai tên.|The path gives the owner and the query simulates a verified viewer. The current route skips the ownership check.
+Sửa \`GET /private/{owner}\` nhận query \`viewer\` dạng chuỗi.~Khi hai tên khớp, trả 200 với tên chủ như \`{"owner": "a"}\`. Nếu khác, trả 404 với \`{"detail": "missing"}\`.|Fix \`GET /private/{owner}\` with string query \`viewer\`.~For matching names return 200 with the owner, such as \`{"owner": "a"}\`. Otherwise return 404 with \`{"detail": "missing"}\`.
+Đường dẫn cho biết ai đang xem hay ai sở hữu dữ liệu?|Does the path identify the viewer or the owner?
+Hãy kiểm hai giá trị trước khi tạo JSON.|Check the two values before building the response.
+Khi B hỏi phiên A, hai tên khác nhau nên hàm báo 404 trước khi trả dữ liệu. Khi A đọc phiên của mình, phép kiểm qua và JSON chứa tên A.|A request from B for A's session fails the ownership check and receives 404. When A reads the same session, the names match and the response contains the owner.
+Kiểm mã phiên có hợp lệ chưa đủ vì khách có thể biết mã của người khác. Ngân sẽ vẫn gửi nhầm thông tin nếu không đối chiếu người đọc.|A valid session identifier alone proves little about access. Another person may know it and receive someone else's record.
+Ở bài này tên đến từ query để dễ thử. Máy thật lấy danh tính từ phiên đã kiểm và tra chủ sở hữu trong kho, không tin tên do khách tự khai.|The query is a test stand-in. A real service verifies the caller's session and reads ownership from storage rather than accepting a claimed identity.
+Bạn chỉ kiểm \`viewer\` có chữ vì muốn loại lượt ẩn danh. Người khác cũng có tên.|You accept any nonempty viewer. Other users have names too.
+Bạn dùng 403 để giải thích thiếu quyền. Hợp đồng dùng 404 để không xác nhận phiên tồn tại.|You use 403 for clarity. This contract conceals existence with 404.`)
 ]);

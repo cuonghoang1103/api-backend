@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Linh tests messages for carpenters. She replaces the sender in one test. The next needs the original.</p><h4>What you have</h4><p>sender returns a function. Both versions simulate sending.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Trace <code>dependency_overrides</code> and record each <code>GET /note/a</code> <code>JSON</code>.</li></ul><pre><code>client.get(\"/note/a\").json()\n\napp.dependency_overrides[sender] = lambda: lambda text: \"mock:\" + text\nclient.get(\"/note/a\").json()\n\napp.dependency_overrides[sender] = lambda: lambda text: \"mock:\" + text\napp.dependency_overrides.clear()\nclient.get(\"/note/a\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/note/a\").json()</code></td><td><code>{\"status\":\"sent:a\"}</code></td></tr><tr><td><code>app.dependency_overrides[sender] = lambda: lambda text: \"mock:\" + text<br>client.get(\"/note/a\").json()</code></td><td><code>{\"status\":\"mock:a\"}</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Linh thử gửi tin cho thợ mộc. Cô thay dịch vụ gửi trong một test. Lượt sau cần trở lại bản thật.</p><h4>Đã có sẵn</h4><p>sender trả hàm tạo chuỗi. Cả hai bản chỉ mô phỏng gửi tin.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo từng thay đổi của <code>dependency_overrides</code> rồi ghi <code>JSON</code> của <code>GET /note/a</code>.</li></ul><pre><code>client.get(\"/note/a\").json()\n\napp.dependency_overrides[sender] = lambda: lambda text: \"mock:\" + text\nclient.get(\"/note/a\").json()\n\napp.dependency_overrides[sender] = lambda: lambda text: \"mock:\" + text\napp.dependency_overrides.clear()\nclient.get(\"/note/a\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/note/a\").json()</code></td><td><code>{\"status\":\"sent:a\"}</code></td></tr><tr><td><code>app.dependency_overrides[sender] = lambda: lambda text: \"mock:\" + text<br>client.get(\"/note/a\").json()</code></td><td><code>{\"status\":\"mock:a\"}</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Linh tests workshop notifications without sending real messages. She substitutes a fake sender for one test. Before the next test starts, she wants to know whether the original is back.</p><h4>What you have</h4><p>The provider <code>sender</code> returns a function that adds <code>sent:</code>. A test override supplies one that adds <code>mock:</code> instead. Neither sends a message.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Trace the overrides before each <code>GET /note/a</code> and record the full JSON object.</li></ul><pre><code>client.get(\"/note/a\").json()\n\napp.dependency_overrides[sender] = lambda: lambda text: \"mock:\" + text\nclient.get(\"/note/a\").json()\n\napp.dependency_overrides[sender] = lambda: lambda text: \"mock:\" + text\napp.dependency_overrides.clear()\nclient.get(\"/note/a\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/note/a\").json()</code></td><td><code>{\"status\":\"sent:a\"}</code></td></tr><tr><td><code>app.dependency_overrides[sender] = lambda: lambda text: \"mock:\" + text</code><br><code>client.get(\"/note/a\").json()</code></td><td><code>{\"status\":\"mock:a\"}</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Linh thử trang gửi tin cho thợ mộc. Cô thay dịch vụ gửi bằng một hàm giả để tránh phát tin thật. Khi chuyển sang ca kiểm tiếp theo, cô muốn chắc rằng ứng dụng đã dùng lại hàm ban đầu.</p><h4>Đã có sẵn</h4><p><code>sender</code> cấp hàm nối tiền tố <code>sent:</code>. Bản thay thế trong <code>app.dependency_overrides</code> cấp hàm dùng <code>mock:</code>. Cả hai chỉ tạo chuỗi.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Đọc các dòng thay dependency trước mỗi lượt <code>GET /note/a</code>. Ghi đối tượng JSON mà khách nhận được.</li></ul><pre><code>client.get(\"/note/a\").json()\n\napp.dependency_overrides[sender] = lambda: lambda text: \"mock:\" + text\nclient.get(\"/note/a\").json()\n\napp.dependency_overrides[sender] = lambda: lambda text: \"mock:\" + text\napp.dependency_overrides.clear()\nclient.get(\"/note/a\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/note/a\").json()</code></td><td><code>{\"status\":\"sent:a\"}</code></td></tr><tr><td><code>app.dependency_overrides[sender] = lambda: lambda text: \"mock:\" + text</code><br><code>client.get(\"/note/a\").json()</code></td><td><code>{\"status\":\"mock:a\"}</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "What is the dictionary key?|||Khóa trong từ điển là gì?",
-        "What does clear remove?|||clear xóa điều gì?"
+        "Which callable does FastAPI look up?|||FastAPI tra hàm nào khi nhận yêu cầu?",
+        "Does the override for `sender` survive `clear()`?|||Sau `clear()`, khóa của `sender` còn không?"
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from typing import Annotated, Callable\n\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\n\ndef sender():\n    return lambda text: \"sent:\" + text\n\n\n@app.get(\"/note/{text}\")\ndef note(text: str, send: Annotated[Callable, Depends(sender)]):\n    return {\"status\": send(text)}\n\n\ndef predict():\n    return [{\"status\": \"sent:a\"}, {\"status\": \"mock:a\"}, {\"status\": \"sent:a\"}]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The first call gives sent:a. The replacement gives mock:a. After clear the original returns sent:a again.</p>\n<p>Replacing a global function looks quick. Forgetting restoration affects the next test.</p>\n<p>A real fixture clears overrides in <code>finally</code>. A failed test then leaves the next one clean.</p>",
-      "solutionExplanationHtmlVi": "<p>Lượt đầu cho sent:a. Bản thay thế cho mock:a. Sau clear, sender lại cho sent:a.</p>\n<p>Thay hàm toàn cục có vẻ nhanh. Linh dễ quên phục hồi và test tiếp theo dùng nhầm bản.</p>\n<p>Fixture thật nên dọn overrides trong <code>finally</code>. Lỗi giữa test cũng không làm hỏng lượt sau.</p>",
+      "solutionExplanationHtml": "<p>The first call gets <code>{\"status\": \"sent:a\"}</code>. The override changes the injected sender and the second call gets <code>{\"status\": \"mock:a\"}</code>. Clearing it restores the original response.</p>\n<p>Rebinding the variable looks like a shortcut. The route already holds the original callable, so a test could still contact the service it meant to avoid.</p>\n<p>A fixture can remove the override in <code>finally</code>. A failed assertion then leaves the next test with the original service.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu nhận <code>{\"status\": \"sent:a\"}</code>. Khi có bản thay thế, FastAPI gọi hàm mới nên lượt hai nhận <code>{\"status\": \"mock:a\"}</code>. Sau khi xóa bản thay thế, lượt cuối lại nhận <code>sent:a</code>.</p>\n<p>Gán lại tên <code>sender</code> có vẻ nhanh hơn. Nhưng đường dẫn đã giữ tham chiếu tới hàm cũ, nên Linh có thể vẫn gọi dịch vụ cần tránh.</p>\n<p>Nếu dùng fixture, nhóm có thể gỡ bản thay thế trong <code>finally</code>. Như vậy dù kiểm tra giữa chừng bị lỗi, ca sau vẫn nhận đúng dịch vụ.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You use a string key. <code>FastAPI</code> uses the function object.|||Bạn dùng tên chuỗi làm khóa. <code>FastAPI</code> dùng đối tượng hàm."
+          "loi": "You key the override by a name. FastAPI looks up the function object.|||Bạn dùng chuỗi tên làm khóa vì dễ đọc. FastAPI cần chính đối tượng hàm."
         },
         {
-          "loi": "You expect clear to remove the route. It only removes overrides.|||Bạn nghĩ clear xóa route. Nó chỉ xóa bản thay thế."
+          "loi": "You expect <code>clear</code> to delete routes. It only clears overrides.|||Bạn nghĩ <code>clear</code> xóa cả đường dẫn. Nó chỉ dọn các bản thay thế."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Dat tests timber pickup notices. Each real message costs money. He needs a record before enabling delivery.</p><h4>What you have</h4><p>note receives a sender function. log starts empty.</p><h4>Requirements</h4><ul><li>Override sender <code>with</code> a dependency returning a function that logs text and returns mock: plus text.</li><li>Keep <code>GET /note/{text}</code> returning 200 <code>with</code> <code>{\"status\": \"mock:a\"}</code> for a.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /note/a</code></td><td><code>200 · {\"status\":\"mock:a\"}</code></td></tr><tr><td><code>GET /note/b</code></td><td><code>200 · {\"status\":\"mock:b\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /note/a for 200 {\"status\":\"mock:a\"}.</p>",
-      "problemHtmlVi": "<p>Đạt thử báo giờ nhận gỗ. Mỗi tin gửi thật đều tốn tiền. Anh muốn ghi lại nội dung trước khi bật dịch vụ.</p><h4>Đã có sẵn</h4><p>note nhận hàm gửi qua sender. log là danh sách trống.</p><h4>Yêu cầu</h4><ul><li>Thay sender bằng dependency trả hàm ghi text vào log rồi trả mock: nối với text.</li><li>Giữ <code>GET /note/{text}</code> trả 200 với <code>{\"status\": \"mock:a\"}</code> cho a.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /note/a</code></td><td><code>200 · {\"status\":\"mock:a\"}</code></td></tr><tr><td><code>GET /note/b</code></td><td><code>200 · {\"status\":\"mock:b\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /note/a để thấy 200 {\"status\":\"mock:a\"}.</p>",
+      "problemHtml": "<p>A timber yard pays for each pickup notice. Dat wants to see the message the route would send without using the paid service. Replacing the whole route would hide message errors.</p><h4>What you have</h4><p>The existing route uses <code>Depends(sender)</code> to obtain a callable. Its default result begins with <code>sent:</code>. The log starts empty.</p><h4>Requirements</h4><ul><li>Register <code>replacement</code> as an override for <code>sender</code>.</li><li>The injected function must log <code>text</code> once and return <code>mock:</code> followed by that text.</li><li>Keep <code>GET /note/{text}</code> at 200 with <code>{\"status\": \"mock:a\"}</code> for <code>a</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /note/a</code></td><td><code>200 · {\"status\":\"mock:a\"}</code></td></tr><tr><td><code>GET /note/b</code></td><td><code>200 · {\"status\":\"mock:b\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /note/a</code> for <code>200 {\"status\":\"mock:a\"}</code>.</p>",
+      "problemHtmlVi": "<p>Đạt muốn thử tin báo giờ nhận gỗ trước khi bật dịch vụ trả phí. Anh cần biết nội dung thật mà đường dẫn gửi đi. Nếu thay cả API bằng bản giả, anh sẽ không phát hiện được lỗi ghép tin ở đó.</p><h4>Đã có sẵn</h4><p><code>note</code> nhận hàm gửi qua <code>Depends(sender)</code>. Hàm gốc trả chuỗi bắt đầu bằng <code>sent:</code> và <code>log</code> đang trống.</p><h4>Yêu cầu</h4><ul><li>Đăng ký <code>replacement</code> trong <code>app.dependency_overrides</code> để thay <code>sender</code>.</li><li>Hàm được cấp phải ghi <code>text</code> một lần vào <code>log</code> rồi trả <code>mock:</code> nối với nội dung đó.</li><li>Giữ <code>GET /note/{text}</code> trả 200 với <code>{\"status\": \"mock:a\"}</code> cho <code>a</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /note/a</code></td><td><code>200 · {\"status\":\"mock:a\"}</code></td></tr><tr><td><code>GET /note/b</code></td><td><code>200 · {\"status\":\"mock:b\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /note/a</code> để thấy <code>200 {\"status\":\"mock:a\"}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,14 +134,14 @@
         }
       ],
       "hintsJson": [
-        "What does sender return?|||sender trả gì?",
-        "Replace the provider without editing note.|||Hãy thay hàm cấp dịch vụ thay vì sửa note."
+        "Does `sender` return text or a function?|||`sender` trả nội dung hay trả một hàm?",
+        "Log inside the callable that receives the message.|||Hãy đặt bước ghi sổ trong hàm nhận tin nhắn."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from typing import Annotated, Callable\n\nfrom fastapi import Depends\n\n\ndef sender():\n    return lambda text: \"sent:\" + text\n\n\n@app.get(\"/note/{text}\")\ndef note(text: str, send: Annotated[Callable, Depends(sender)]):\n    return {\"status\": send(text)}\n\n\nlog = []\n"
+          "code": "from typing import Annotated, Callable\n\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\n\ndef sender():\n    return lambda text: \"sent:\" + text\n\n\n@app.get(\"/note/{text}\")\ndef note(text: str, send: Annotated[Callable, Depends(sender)]):\n    return {\"status\": send(text)}\n\n\nlog = []\n"
         }
       ],
       "solutionCodeJson": [
@@ -151,8 +151,8 @@
           "code": "from typing import Annotated, Callable\n\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\n\ndef sender():\n    return lambda text: \"sent:\" + text\n\n\n@app.get(\"/note/{text}\")\ndef note(text: str, send: Annotated[Callable, Depends(sender)]):\n    return {\"status\": send(text)}\n\n\nlog = []\n\n\ndef replacement():\n    def send(text):\n        log.append(text)\n        return \"mock:\" + text\n\n    return send\n\n\napp.dependency_overrides[sender] = replacement\n"
         }
       ],
-      "solutionExplanationHtml": "<p><code>FastAPI</code> calls replacement and injects send into note. send logs a and returns mock:a.</p>\n<p>Logging at registration looks convenient. Dat does not yet know the message.</p>\n<p>The fake records text only. Integration tests need an isolated real service.</p>",
-      "solutionExplanationHtmlVi": "<p><code>FastAPI</code> gọi replacement rồi đưa hàm send cho note. send ghi a và trả mock:a.</p>\n<p>Ghi trực tiếp lúc đăng ký có vẻ tiện. Đạt chưa biết nội dung từng lượt lúc đó.</p>\n<p>Bản giả chỉ ghi chữ. Test tích hợp cần kiểm cả dịch vụ thật ở môi trường riêng.</p>",
+      "solutionExplanationHtml": "<p>FastAPI calls the replacement provider for <code>/note/a</code>. The route passes <code>a</code> to its returned function. That function records the message and supplies <code>mock:a</code> for the response.</p>\n<p>Logging at registration seems convenient. There is no customer message yet, so the log cannot show what each request sent.</p>\n<p>A fake makes content checks free. Separate integration tests can cover provider rejection and slow responses.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi khách gọi <code>/note/a</code>, FastAPI chạy <code>replacement</code> để lấy hàm gửi. <code>note</code> gọi hàm đó với <code>a</code>, nên sổ thêm một dòng và JSON chứa <code>mock:a</code>.</p>\n<p>Ghi sổ ngay khi đăng ký bản giả có vẻ tiện. Lúc ấy Đạt chưa biết khách sẽ gửi gì, nên nhật ký không thể phản ánh từng lượt.</p>\n<p>Bản giả cho phép kiểm nội dung mà không tốn tiền. Đội vẫn nên thử riêng trường hợp nhà cung cấp từ chối tin hoặc trả lời quá chậm.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You call replacement during assignment. <code>FastAPI</code> needs the dependency itself.|||Bạn gọi replacement khi gán vì cần hàm. <code>FastAPI</code> cần chính dependency."
+          "loi": "You call the provider at registration. FastAPI would treat its result as the dependency.|||Bạn gọi <code>replacement()</code> khi gán vì muốn lấy hàm. FastAPI sẽ gọi giá trị đó như dependency."
         },
         {
-          "loi": "You replace note for convenience. That hides bugs in note.|||Bạn thay toàn bộ note để dễ thử. Lỗi ở note sẽ bị che."
+          "loi": "You change the route to call the fake directly. That bypasses dependency injection.|||Bạn sửa <code>note</code> để gọi bản giả. Test sẽ bỏ qua cách cấp hàm thật."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Nhan tests a receiving desk. Trial data remains after the test. The next shift sees a wrong count.</p><h4>What you have</h4><p>trial inserts a row and commits. <code>SQLite</code> keeps notes in memory.</p><h4>Requirements</h4><ul><li>Fix <code>POST /trial/{text}</code> to return 200 <code>with</code> <code>{\"count\": 1}</code> during the trial.</li><li>Roll back so <code>GET /count</code> returns 200 <code>with</code> 0 afterward.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /trial/a</code></td><td><code>200 · {\"count\":1}</code></td></tr><tr><td><code>client.post('/trial/a')<br>GET /count</code></td><td><code>200 · 0</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /trial/a for 200 {\"count\":1}.</p>",
-      "problemHtmlVi": "<p>Nhàn thử sổ nhận hàng. Dữ liệu thử còn lại sau khi đóng test. Ca sau báo sai số kiện.</p><h4>Đã có sẵn</h4><p>trial chèn một dòng rồi commit. <code>SQLite</code> lưu bảng notes trong RAM.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>POST /trial/{text}</code> để trả 200 với <code>{\"count\": 1}</code> trong lúc thử.</li><li>Sau đó hủy giao dịch để <code>GET /count</code> trả 200 với 0.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /trial/a</code></td><td><code>200 · {\"count\":1}</code></td></tr><tr><td><code>client.post('/trial/a')<br>GET /count</code></td><td><code>200 · 0</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /trial/a để thấy 200 {\"count\":1}.</p>",
+      "problemHtml": "<p>Nhan rehearses intake before opening. Each rehearsal leaves a parcel in the register that never arrived. She needs to see the trial count and then undo the write.</p><h4>What you have</h4><p>The in-memory SQLite table <code>notes</code> starts empty. The trial inserts and counts a row, then commits it. The count route reports what remains.</p><h4>Requirements</h4><ul><li>Fix <code>POST /trial/{text}</code> to count after inserting and roll back the transaction. Return 200 with <code>{\"count\": 1}</code> on an empty table.</li><li>After the trial, <code>GET /count</code> must return 200 with the number <code>0</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /trial/a</code></td><td><code>200 · {\"count\":1}</code></td></tr><tr><td><code>POST /trial/a</code><br><code>GET /count</code></td><td><code>200 · 0</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>POST /trial/a</code> for <code>200 {\"count\":1}</code>.</p>",
+      "problemHtmlVi": "<p>Nhàn thử nhập kiện hàng trước giờ mở cửa. Sau mỗi lần thử, sổ lại có thêm một kiện mà kho chưa nhận. Cô muốn xem số dòng trong giao dịch rồi hủy toàn bộ thay đổi của lượt thử.</p><h4>Đã có sẵn</h4><p>Bảng <code>notes</code> trống nằm trong SQLite. <code>trial</code> đang chèn, đếm rồi xác nhận giao dịch bằng <code>commit</code>. <code>count_notes</code> đọc số dòng còn lại.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>POST /trial/{text}</code> nhận chuỗi để đếm sau khi ghi rồi hủy giao dịch. Trả 200 với <code>{\"count\": 1}</code> khi thử trên bảng trống.</li><li>Sau lượt thử, <code>GET /count</code> phải trả 200 với số <code>0</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /trial/a</code></td><td><code>200 · {\"count\":1}</code></td></tr><tr><td><code>POST /trial/a</code><br><code>GET /count</code></td><td><code>200 · 0</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /trial/a</code> để thấy <code>200 {\"count\":1}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,8 +237,8 @@
         }
       ],
       "hintsJson": [
-        "When should you count?|||Lúc nào cần đếm?",
-        "Roll back instead of committing.|||Hãy hủy thay vì xác nhận giao dịch."
+        "Can a transaction read its own uncommitted row?|||Phiên đang ghi có thấy dòng chưa xác nhận không?",
+        "When should the rollback happen relative to the count?|||Nên hủy giao dịch trước hay sau khi lấy số đếm?"
       ],
       "starterCodeJson": [
         {
@@ -254,8 +254,8 @@
           "code": "import sqlite3\n\nfrom fastapi import FastAPI\n\napp = FastAPI()\nconnection = sqlite3.connect(\":memory:\", check_same_thread=False)\nconnection.execute(\"CREATE TABLE notes(value TEXT)\")\n\n\n@app.post(\"/trial/{text}\")\ndef trial(text: str):\n    connection.execute(\"INSERT INTO notes VALUES (?)\", (text,))\n    count = connection.execute(\"SELECT count(*) FROM notes\").fetchone()[0]\n    connection.rollback()\n    return {\"count\": count}\n\n\n@app.get(\"/count\")\ndef count_notes():\n    return connection.execute(\"SELECT count(*) FROM notes\").fetchone()[0]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler inserts a and counts 1. rollback removes this write so the next read gets 0.</p>\n<p>commit looks like normal cleanup. It preserves the trial row and inflates the next count.</p>\n<p>Real tests need a separate database. For <code>PostgreSQL</code> also check which connection writes.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm ghi a và đếm được 1. rollback hủy dòng vừa ghi nên lượt sau đọc 0.</p>\n<p>commit trông giống bước kết thúc đúng. Nó giữ lại dòng thử và Nhàn sẽ đếm trùng.</p>\n<p>Test thật cần cơ sở dữ liệu riêng. Với <code>PostgreSQL</code> hãy kiểm cả kết nối mà ứng dụng dùng để ghi.</p>",
+      "solutionExplanationHtml": "<p>The insert and count use one connection, so the trial sees its own row. Rolling back removes the row while the local count remains one. A later read finds an empty table.</p>\n<p>Committing looks like normal cleanup after a write. Here it makes the test parcel permanent and inflates the next count.</p>\n<p>Real tests need an isolated database. A rollback on the test connection cannot undo a commit made on another connection.</p>",
+      "solutionExplanationHtmlVi": "<p>Hàm chèn <code>a</code> rồi đếm ngay trên cùng kết nối nên thấy một dòng. <code>rollback</code> hủy dòng đó nhưng biến <code>count</code> vẫn giữ số 1. Lần đọc sau thấy bảng trống.</p>\n<p><code>commit</code> trông giống bước kết thúc cần có sau mọi lần ghi. Với dữ liệu thử, nó làm kiện giả tồn tại và ca sau của Nhàn sẽ đếm thừa.</p>\n<p>Test thật cần cơ sở dữ liệu riêng. Nếu ứng dụng tự mở kết nối khác và đã xác nhận giao dịch, thao tác hủy ở kết nối của test không dọn được dòng ấy.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -307,10 +307,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You roll back before counting. The result becomes 0.|||Bạn hủy trước khi đếm vì muốn dọn sớm. Kết quả sẽ là 0."
+          "loi": "You roll back before counting. The trial data disappears too soon.|||Bạn hủy trước khi đếm để dọn sớm. Thông tin thử sẽ biến mất trước lúc đọc."
         },
         {
-          "loi": "You drop the table because it is temporary. The next test needs it.|||Bạn xóa cả bảng vì chỉ có dữ liệu thử. Test sau cần bảng đó."
+          "loi": "You drop the test table. The next test still needs its schema.|||Bạn xóa cả bảng vì nó chỉ dùng để thử. Ca sau vẫn cần cấu trúc bảng."
         }
       ],
       "glossaryJson": []

@@ -210,7 +210,7 @@
       ],
       "hintsJson": [
         "Which function distinguishes completion from failure?|||Hàm nào đã phân biệt kết thúc tự nhiên với lỗi?",
-        "Pass fail through the relay to the source.|||Hãy chuyển giá trị fail tới nguồn qua bộ chuyển tiếp."
+        "Pass `fail` through the relay to the source.|||Hãy chuyển giá trị `fail` tới nguồn qua bộ chuyển tiếp."
       ],
       "starterCodeJson": [
         {

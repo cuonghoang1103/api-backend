@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Duy tests a walking club feed. He wants to stop after a preview. Waiting for the whole feed slows down each test.</p><h4>What you have</h4><p>feed yields a, b, c. <code>client.pieces</code> returns time and text for each piece.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Trace each read and count items in the requested list.</li></ul><pre><code>len(client.pieces(\"GET\", \"/feed\", leave_after=1))\n\nlen(client.pieces('GET','/feed'))\n\nlen(log)</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>len(client.pieces(\"GET\", \"/feed\", leave_after=1))</code></td><td><code>1</code></td></tr><tr><td><code>len(client.pieces('GET','/feed'))</code></td><td><code>3</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Duy thử bản tin của đội đi bộ. Anh muốn đọc một phần rồi dừng. Chờ cả bản tin sẽ làm chậm mỗi lần thử.</p><h4>Đã có sẵn</h4><p>feed phát a, b, c. <code>client.pieces</code> trả cặp thời gian và chữ cho từng mẩu.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo từng lần đọc, ghi số phần tử của danh sách được hỏi.</li></ul><pre><code>len(client.pieces(\"GET\", \"/feed\", leave_after=1))\n\nlen(client.pieces('GET','/feed'))\n\nlen(log)</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>len(client.pieces(\"GET\", \"/feed\", leave_after=1))</code></td><td><code>1</code></td></tr><tr><td><code>len(client.pieces('GET','/feed'))</code></td><td><code>3</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Duy wants a quick preview of a walking club feed. His old test waits for the whole response. He compares an early disconnect with a complete read.</p><h4>What you have</h4><p>The feed sends three letters one second apart. The test client reports time and text pairs. Closing the source adds <code>closed</code> to the log.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Check the <code>leave_after</code> argument. Record the length of the list passed to <code>len</code> in each group.</li></ul><pre><code>len(client.pieces(\"GET\", \"/feed\", leave_after=1))\n\nlen(client.pieces('GET','/feed'))\n\nlen(log)</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>len(client.pieces(\"GET\", \"/feed\", leave_after=1))</code></td><td><code>1</code></td></tr><tr><td><code>len(client.pieces('GET','/feed'))</code></td><td><code>3</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Duy thử bản tin giờ tập của đội đi bộ. Anh muốn xem chữ đầu rồi ngắt ngay, nhưng bản thử cũ đợi cả bản tin mới cho đọc. Anh cần biết máy nhận được bao nhiêu mẩu trong từng trường hợp.</p><h4>Đã có sẵn</h4><p><code>feed</code> phát ba chữ cách nhau một giây. <code>client.pieces</code> trả các cặp thời điểm và nội dung, còn <code>log</code> ghi <code>closed</code> khi nguồn đóng.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Đọc đối số <code>leave_after</code> rồi ghi độ dài của danh sách mà từng lệnh đưa cho <code>len</code>.</li></ul><pre><code>len(client.pieces(\"GET\", \"/feed\", leave_after=1))\n\nlen(client.pieces('GET','/feed'))\n\nlen(log)</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>len(client.pieces(\"GET\", \"/feed\", leave_after=1))</code></td><td><code>1</code></td></tr><tr><td><code>len(client.pieces('GET','/feed'))</code></td><td><code>3</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "What does leave_after count?|||leave_after đếm gì?",
-        "Does the last group open a stream?|||Nhóm cuối có mở luồng không?"
+        "Which call limits the number of pieces?|||Dòng nào giới hạn số mẩu nhận được?",
+        "Does the last command open a connection?|||Lệnh cuối có mở kết nối không?"
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "import asyncio\n\nfrom fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\n\nlog = []\n\n\nasync def feed():\n    try:\n        for word in (\"a\", \"b\", \"c\"):\n            yield word\n            await asyncio.sleep(1)\n    finally:\n        log.append(\"closed\")\n\n\n@app.get(\"/feed\")\ndef stream():\n    return StreamingResponse(feed())\n\n\ndef predict():\n    return [1, 3, 0]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The first stops after a for 1. The full read gets 3. The last opens no stream, so log has length 0.</p>\n<p>Counting the full text seems enough. Duy cannot tell whether the letters arrived separately.</p>\n<p><code>client.pieces</code> is simulated. Infinite streams need incremental reads and a timeout.</p>",
-      "solutionExplanationHtmlVi": "<p>Lượt đầu dừng sau a nên có 1. Lượt đủ nhận ba chữ nên có 3. Nhóm cuối chưa mở luồng nên log dài 0.</p>\n<p>Đếm ký tự của cả phản hồi có vẻ đủ. Duy sẽ không biết từng chữ đến riêng hay cùng lúc.</p>\n<p><code>client.pieces</code> là bộ giả. Với luồng vô hạn, hãy dùng công cụ đọc từng mẩu và có hạn chờ.</p>",
+      "solutionExplanationHtml": "<p>The first read stops after <code>a</code> and yields one piece. The second receives all three letters. The last group opens no stream, so its log length is zero.</p>\n<p>Counting characters in the full response looks equivalent. A buffered reply still contains three letters even though the listener waits longer.</p>\n<p>The simulated client observes individual sends. A real endless feed needs a timeout and an explicit close after the test has read enough.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu nhận <code>a</code> rồi ngắt nên độ dài là 1. Lượt hai đọc đủ ba chữ nên nhận 3. Nhóm cuối chỉ đếm <code>log</code> khi chưa gọi API, vì vậy nhận 0.</p>\n<p>Đếm chữ trong phản hồi cuối có vẻ tương đương với đếm mẩu. Nếu máy gom cả ba chữ lại, Duy vẫn đếm được ba nhưng người nghe phải chờ lâu hơn.</p>\n<p><code>client.pieces</code> là bộ giả quan sát từng lần phát. Với luồng thật không có điểm kết thúc, nhóm cần đặt hạn chờ và chủ động đóng kết nối sau khi đọc đủ.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You count closed as data. It only enters log.|||Bạn đếm closed như dữ liệu. Nó chỉ vào log."
+          "loi": "You count <code>closed</code> as a chunk. It only goes to the log.|||Bạn đếm <code>closed</code> như một mẩu vì thấy nó trong mã. Nó chỉ vào sổ."
         },
         {
-          "loi": "You add times because of sleep. The task counts pieces.|||Bạn cộng thời gian vì thấy sleep. Đề hỏi số mẩu."
+          "loi": "You add waiting times. The command asks for list length.|||Bạn cộng thời gian vì thấy <code>sleep</code>. Lệnh hỏi số phần tử."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Son tests a practice feed. A departing listener still occupies a slot. He wants evidence in the test.</p><h4>What you have</h4><p>feed logs closed on exit. <code>client.pieces</code> returns time and text pairs.</p><h4>Requirements</h4><ul><li>Write check(client) to open <code>GET /feed</code> and leave after one piece.</li><li>Return the first text and total log length, initially [\"a\", 1].</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>check(client)</code></td><td><code>[\"a\",1]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/feed\", leave_after=1)<br>check(client)</code></td><td><code>[\"a\",2]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /feed for 200 and abc.</p>",
-      "problemHtmlVi": "<p>Sơn kiểm bản tin thông báo giờ tập. Khi người nghe rời, máy vẫn giữ chỗ. Anh muốn ghi lại bằng chứng ngay trong ca thử.</p><h4>Đã có sẵn</h4><p>feed ghi closed khi đóng. <code>client.pieces</code> trả từng cặp thời gian và chữ.</p><h4>Yêu cầu</h4><ul><li>Viết check(client) mở <code>GET /feed</code> và rời sau một mẩu.</li><li>Trả danh sách chữ đầu và tổng số dòng trong log, ban đầu là [\"a\", 1].</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>check(client)</code></td><td><code>[\"a\",1]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/feed\", leave_after=1)<br>check(client)</code></td><td><code>[\"a\",2]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /feed để thấy 200 và abc.</p>",
+      "problemHtml": "<p>A visitor leaves a team feed after the first update but still occupies a slot. Son wants a test that reads one piece and checks cleanup before reporting its result.</p><h4>What you have</h4><p>The source writes <code>closed</code> to <code>log</code> on exit. Use <code>client.pieces(\"GET\", \"/feed\", leave_after=1)</code> to stop after one piece. It gives a list of time and text pairs, starting with the letter <code>a</code>.</p><h4>Requirements</h4><ul><li>Write <code>check(client)</code> to read <code>GET /feed</code> and disconnect after one piece.</li><li>Return the first text and the total log length after disconnecting. The first result should be <code>[\"a\", 1]</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>check(client)</code></td><td><code>[\"a\",1]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/feed\", leave_after=1)</code><br><code>check(client)</code></td><td><code>[\"a\",2]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /feed for 200 and abc.</p>",
+      "problemHtmlVi": "<p>Sơn kiểm bản tin giờ tập của đội bóng. Khách đóng trang sau tin đầu nhưng hệ thống vẫn tính họ đang nghe. Anh muốn một hàm thử vừa đọc chữ đầu vừa cho biết nguồn đã đóng hay chưa.</p><h4>Đã có sẵn</h4><p>Khi luồng đóng, <code>feed</code> ghi <code>closed</code> vào <code>log</code>. Với <code>client.pieces(\"GET\", \"/feed\", leave_after=1)</code>, máy thử ngắt sau mẩu đầu. Kết quả là danh sách các cặp gồm thời điểm nhận và chữ nhận được, bắt đầu bằng chữ <code>a</code>.</p><h4>Yêu cầu</h4><ul><li>Viết <code>check(client)</code> để đọc <code>GET /feed</code> và rời sau một mẩu.</li><li>Trả danh sách gồm chữ nhận được và tổng số dòng trong <code>log</code> sau khi ngắt. Lượt đầu phải cho <code>[\"a\", 1]</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>check(client)</code></td><td><code>[\"a\",1]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/feed\", leave_after=1)</code><br><code>check(client)</code></td><td><code>[\"a\",2]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /feed để thấy 200 và abc.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,14 +134,14 @@
         }
       ],
       "hintsJson": [
-        "Which element holds text?|||Phần tử nào chứa chữ?",
-        "Read log after leaving.|||Hãy đọc log sau khi rời."
+        "Which part of a pair holds the text?|||Trong mỗi cặp, chữ nằm ở vị trí nào?",
+        "Inspect the log after the read returns.|||Hãy đọc sổ sau khi lệnh nhận mẩu đã kết thúc."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "import asyncio\n\nfrom fastapi.responses import StreamingResponse\n\nlog = []\n\n\nasync def feed():\n    try:\n        for word in (\"a\", \"b\", \"c\"):\n            yield word\n            await asyncio.sleep(1)\n    finally:\n        log.append(\"closed\")\n\n\n@app.get(\"/feed\")\ndef stream():\n    return StreamingResponse(feed())\n"
+          "code": "import asyncio\n\nfrom fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\n\nlog = []\n\n\nasync def feed():\n    try:\n        for word in (\"a\", \"b\", \"c\"):\n            yield word\n            await asyncio.sleep(1)\n    finally:\n        log.append(\"closed\")\n\n\n@app.get(\"/feed\")\ndef stream():\n    return StreamingResponse(feed())\n"
         }
       ],
       "solutionCodeJson": [
@@ -151,8 +151,8 @@
           "code": "import asyncio\n\nfrom fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\n\nlog = []\n\n\nasync def feed():\n    try:\n        for word in (\"a\", \"b\", \"c\"):\n            yield word\n            await asyncio.sleep(1)\n    finally:\n        log.append(\"closed\")\n\n\n@app.get(\"/feed\")\ndef stream():\n    return StreamingResponse(feed())\n\n\ndef check(client):\n    pieces = client.pieces(\"GET\", \"/feed\", leave_after=1)\n    return [pieces[0][1], len(log)]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The test gets the first pair and disconnects. The generator logs closed and the function returns [\"a\", 1].</p>\n<p>Reading everything and taking the first letter seems equivalent. Son would miss early disconnect bugs.</p>\n<p>The fake exposes individual sends. Check whether the <code>HTTPX</code> transport buffers data in real tests.</p>",
-      "solutionExplanationHtmlVi": "<p>Test nhận cặp đầu rồi ngắt. Nguồn đóng và ghi closed nên hàm trả [\"a\", 1].</p>\n<p>Đọc hết rồi lấy chữ đầu có vẻ tương đương. Sơn sẽ bỏ qua lỗi chỉ xảy ra khi người nghe rời sớm.</p>\n<p>Bộ giả cho biết từng lần phát. Khi dùng <code>HTTPX</code> cần kiểm xem transport có gom dữ liệu trước không.</p>",
+      "solutionExplanationHtml": "<p>The test receives the first pair and closes the stream. Cleanup adds <code>closed</code>, so the function returns the text and a count of one. A previous visit would bring that count to two.</p>\n<p>Reading everything and taking the first letter passes on good code. It misses cleanup bugs that occur only on early disconnect.</p>\n<p>Some HTTPX transports buffer the entire response. A streaming test needs a client that can see the first piece while the source is still running.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi <code>check</code> gọi <code>client.pieces</code>, máy thử nhận cặp đầu tiên rồi đóng luồng. Khối <code>finally</code> ghi <code>closed</code>, nên <code>check</code> lấy chữ <code>a</code> và đếm được một dòng. Nếu sổ đã có một lượt trước đó, số đếm là 2.</p>\n<p>Đọc hết rồi lấy chữ đầu cho cùng kết quả trên bản đúng. Nhưng cách đó không phát hiện được lỗi chỉ xảy ra khi khách rời sớm.</p>\n<p>Với HTTPX, một số transport gom toàn bộ nội dung trước khi trả. Để kiểm thứ tự truyền, nhóm cần một client có thể nhận mẩu đầu khi nguồn vẫn đang chạy.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You clear log for a clean result. The test needs the existing total.|||Bạn xóa log để có kết quả sạch. Hàm cần tổng số dòng hiện có."
+          "loi": "You reset the log for a clean count. The function must preserve earlier entries.|||Bạn xóa sổ để mỗi lần đếm đều sạch. Hàm cần giữ các dòng cũ."
         },
         {
-          "loi": "You use the first zero. It is a timestamp.|||Bạn lấy giây đầu vì thấy số 0. Đó là thời điểm."
+          "loi": "You take the first item of the pair. That is the timestamp.|||Bạn lấy phần tử đầu của cặp vì thấy số 0. Đó là thời điểm nhận."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Hong runs a club feed. Early departures lack closing marks. She cannot count live connections.</p><h4>What you have</h4><p>feed sends three letters. Its <code>finally</code> block skips logging.</p><h4>Requirements</h4><ul><li>Fix <code>GET /feed</code> to keep the abc stream and log closed once per full or interrupted read.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/feed\", leave_after=1)<br>log</code></td><td><code>[\"closed\"]</code></td></tr><tr><td><code>client.get('/feed')<br>log</code></td><td><code>[\"closed\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /feed for 200 and abc.</p>",
-      "problemHtmlVi": "<p>Hồng vận hành kênh đọc tin cho câu lạc bộ. Khách rời sớm nhưng sổ vẫn thiếu dấu đóng. Cô không biết còn bao nhiêu kết nối.</p><h4>Đã có sẵn</h4><p>feed đã phát ba chữ. Khối <code>finally</code> đang bỏ qua việc ghi sổ.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /feed</code> để giữ luồng abc và ghi closed một lần vào log cho mỗi lượt đọc đủ hoặc dừng sớm.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/feed\", leave_after=1)<br>log</code></td><td><code>[\"closed\"]</code></td></tr><tr><td><code>client.get('/feed')<br>log</code></td><td><code>[\"closed\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /feed để thấy 200 và abc.</p>",
+      "problemHtml": "<p>Hong runs a club news channel. Early departures leave no closing record. She cannot tell how many connections remain before opening a second channel.</p><h4>What you have</h4><p>The source yields three letters in order. The cleanup block writes to a temporary list that goes away when the stream closes.</p><h4>Requirements</h4><ul><li>Fix <code>GET /feed</code> to keep status 200 and stream <code>a</code>, <code>b</code> and <code>c</code> separately.</li><li>Append <code>closed</code> to <code>log</code> once per read, including early exits.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/feed\", leave_after=1)</code><br><code>log</code></td><td><code>[\"closed\"]</code></td></tr><tr><td><code>GET /feed</code><br><code>log</code></td><td><code>[\"closed\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /feed for 200 and abc.</p>",
+      "problemHtmlVi": "<p>Hồng theo dõi số người đang nghe bản tin câu lạc bộ. Một số người rời sớm nhưng sổ không có dấu đóng. Cô không biết còn bao nhiêu kết nối để quyết định có mở thêm kênh hay không.</p><h4>Đã có sẵn</h4><p><code>feed</code> phát <code>a</code>, <code>b</code>, <code>c</code> theo thứ tự. Trong khối <code>finally</code>, bản cũ ghi <code>closed</code> vào một danh sách mới rồi bỏ danh sách ấy đi.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /feed</code> để vẫn trả 200 và truyền riêng từng chữ <code>a</code>, <code>b</code>, <code>c</code>.</li><li>Ghi <code>closed</code> đúng một lần vào <code>log</code> sau mỗi lượt đọc đủ hoặc ngắt sớm.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/feed\", leave_after=1)</code><br><code>log</code></td><td><code>[\"closed\"]</code></td></tr><tr><td><code>GET /feed</code><br><code>log</code></td><td><code>[\"closed\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /feed để thấy 200 và abc.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,14 +237,14 @@
         }
       ],
       "hintsJson": [
-        "Which block runs on closure?|||Khối nào chạy khi nguồn đóng?",
-        "Log closure in finally.|||Đặt dấu đóng trong finally."
+        "Does the loop finish when a listener leaves?|||Khi khách ngắt, vòng lặp có chạy hết không?",
+        "Use the existing cleanup block.|||Hãy dùng khối dọn dẹp đã có sẵn."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "import asyncio\n\nfrom fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\n\nlog = []\n\n\nasync def feed():\n    try:\n        for word in (\"a\", \"b\", \"c\"):\n            yield word\n            await asyncio.sleep(1)\n    finally:\n        pass\n\n\n@app.get(\"/feed\")\ndef stream():\n    return StreamingResponse(feed())\n"
+          "code": "import asyncio\n\nfrom fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\n\nlog = []\n\n\nasync def feed():\n    try:\n        for word in (\"a\", \"b\", \"c\"):\n            yield word\n            await asyncio.sleep(1)\n    finally:\n        events = []\n        events.append(\"closed\")\n\n\n@app.get(\"/feed\")\ndef stream():\n    return StreamingResponse(feed())\n"
         }
       ],
       "solutionCodeJson": [
@@ -254,8 +254,8 @@
           "code": "import asyncio\n\nfrom fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\n\nlog = []\n\n\nasync def feed():\n    try:\n        for word in (\"a\", \"b\", \"c\"):\n            yield word\n            await asyncio.sleep(1)\n    finally:\n        log.append(\"closed\")\n\n\n@app.get(\"/feed\")\ndef stream():\n    return StreamingResponse(feed())\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The listener gets a and leaves. The source runs <code>finally</code> and logs closed once.</p>\n<p>Logging after the loop works for full reads. Hong misses early departures.</p>\n<p>Real tests should include a lost connection. A stalled client may require a timeout.</p>",
-      "solutionExplanationHtmlVi": "<p>Người nghe nhận a rồi rời. Nguồn chạy <code>finally</code> nên sổ thêm closed đúng một lần.</p>\n<p>Đặt dấu sau vòng lặp có vẻ đủ khi đọc hết. Hồng sẽ bỏ sót người rời sớm.</p>\n<p>Máy thật cần đo cả lúc đường truyền đứt. Một kết nối bị treo có thể cần hạn chờ riêng.</p>",
+      "solutionExplanationHtml": "<p>The client leaves after <code>a</code>. Closing the generator runs <code>finally</code> and adds one entry. A complete read also runs the same block once.</p>\n<p>A statement after the loop works for a complete read. An early close can bypass it, leaving Hong with a phantom listener.</p>\n<p>The exercise simulates a deliberate close. Real tests should also drop a connection while the source is waiting and check timeout cleanup.</p>",
+      "solutionExplanationHtmlVi": "<p>Người nghe nhận <code>a</code> rồi rời. Máy thử đóng nguồn, khiến <code>finally</code> chạy và thêm <code>closed</code>. Khi đọc đủ ba chữ, nguồn cũng đi qua khối ấy một lần.</p>\n<p>Ghi sau vòng lặp có vẻ đủ nếu chỉ thử đọc hết. Khi người nghe rời sớm, mã có thể không tới dòng đó nên Hồng vẫn thấy một người đang nghe.</p>\n<p>Bài mô phỏng việc ngắt có chủ đích. Với kết nối thật, đội còn cần thử mất mạng khi nguồn đang chờ và đặt thời hạn để dọn phiên treo.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -307,10 +307,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You log before sending for certainty. The listener is still active.|||Bạn ghi trước khi phát để chắc chắn. Người nghe vẫn đang mở."
+          "loi": "You log early to guarantee an entry. The listener is still connected.|||Bạn ghi trước khi phát vì muốn chắc chắn có dấu. Khi đó khách vẫn đang nghe."
         },
         {
-          "loi": "You log after each letter. Each connection closes once.|||Bạn ghi sau mỗi chữ vì có ba lần phát. Mỗi kết nối chỉ đóng một lần."
+          "loi": "You log each chunk. One visit has only one end.|||Bạn ghi sau từng chữ vì mỗi chữ là một mẩu. Một lượt nghe chỉ kết thúc một lần."
         }
       ],
       "glossaryJson": []

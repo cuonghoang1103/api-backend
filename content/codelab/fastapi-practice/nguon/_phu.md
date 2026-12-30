@@ -68,34 +68,34 @@ Mỗi dòng ghi các ý theo thứ tự đề của bài. Các bài lab có mộ
 | 8.1 | Ngoại lệ nghiệp vụ, trình xử lý riêng, số tra cứu lỗi và log. |
 | 8.2 | Vòng vào và ra của middleware, từ chối bằng phản hồi, thêm header cho cả lượt lỗi. |
 | 8.3 | Origin và phản hồi bị trình duyệt giấu, danh sách cho phép, preflight có cookie. |
-| 8.4 | Cửa sổ cố định, giới hạn theo người và Retry-After, địa chỉ từ proxy tin cậy. |
+| 8.4 | Cửa sổ cố định và số giây đến lượt mới, giới hạn theo người và Retry-After, địa chỉ từ proxy tin cậy. |
 | 8.5 | Dấu đầu tệp, trần theo byte và ghi đủ mới lưu, tên do hệ thống cấp. |
 | 8.6 | Đếm lượt đọc nguồn, xóa cache theo khóa, cách ly dữ liệu theo người. |
 | 8.7 | Kiểm ảnh giả, xử lý lỗi lưu và báo mã sự cố. |
-| 9.1 | Trạng thái giữa các lượt, test hậu quả sau từ chối, kiểm sổ trống. |
+| 9.1 | Trạng thái giữa các lượt, test hậu quả sau từ chối, kiểm sổ trống và đếm đơn chờ. |
 | 9.2 | Lifespan, nhận chỗ cuối và điểm nhường trong test đồng thời. |
 | 9.3 | Thay dependency, bộ giả có nhật ký, rollback giao dịch thử. |
 | 9.4 | Đếm mẩu, ngắt luồng và kiểm dọn dẹp. |
 | 9.5 | Test kiểm đơn hợp lệ, đơn bị từ chối, trường thừa và trạng thái kho. |
-| 10.1 | Ngân sách kết nối, lệnh Uvicorn, số worker còn hoạt động. |
+| 10.1 | Ngân sách kết nối cho từng worker và quầy điều hành, lệnh Uvicorn, số chỗ còn dư khi worker dừng. |
 | 10.2 | Thứ tự lớp ảnh, đoạn Dockerfile khóa gói, lệnh chạy dạng danh sách. |
 | 10.3 | Mặc định nghiêm, kiểm cấu hình giả, live và ready. |
-| 10.4 | Cổng công khai, đệm trên proxy, thứ tự khởi động. |
+| 10.4 | Cổng công khai và đích trực tiếp, đệm trên proxy, danh sách dịch vụ chưa sẵn sàng. |
 | 10.5 | Mã yêu cầu, phân vị và lỗi theo log, tuổi việc cũ nhất. |
-| 10.6 | Chọn bản sẵn sàng, hạn chờ dừng, thời điểm bỏ cột cũ. |
+| 10.6 | Chọn bản cho yêu cầu mới và giữ lượt đang chạy trên bản cũ, hạn chờ dừng, thời điểm bỏ cột cũ. |
 | 11.1 | Lịch sử theo con trỏ, vai trò trong tin gửi mô hình, một lượt trả lời mỗi phòng. |
 | 11.2 | Nhịp lưu, lưu trước báo xong, dừng từng phiên, truyền lời dẫn và lưu phần đã nhận khi khách rời. |
 | 11.3 | Mô hình giả, khôi phục dependency, cách ly phiên. |
 | 11.4 | Tiền tố qua cổng, kiểm trước khi phát hành, số worker theo nơi lưu trạng thái. |
 | 12.1 | Lọc phản hồi, cấm trường thừa, chọn trường khi tự dựng JSONResponse. |
-| 12.2 | Gắn giá trị SQL, danh sách cột sắp xếp, ánh xạ tên cột. |
-| 12.3 | Tên tệp do kho cấp, nguồn theo danh sách cho phép, kiểm tên POSIX. |
+| 12.2 | Gắn giá trị SQL, danh sách cột sắp xếp, ánh xạ tên cột và tách giá trị lọc khỏi điều kiện SQL. |
+| 12.3 | Tách khóa lưu trữ khỏi tên hiển thị, nguồn theo danh sách cho phép, kiểm tên POSIX. |
 | 12.4 | Đường ẩn trong tài liệu, lỗi công khai và nhật ký, giới hạn số liệu nội bộ. |
 | 12.5 | Vá lỗi quyền sở hữu và kiểm hồi quy cả đọc lẫn sửa. |
 | 13.1 | Bỏ lượt khởi động, phân vị theo hạng, đếm lượt thất bại. |
 | 13.2 | Thời gian chờ pool và SQL, bốn giai đoạn, giới hạn nguồn lực. |
 | 13.3 | Trần nhận việc, 503 và Retry-After, giãn thời điểm thử lại. |
 | 13.4 | So trước và sau, kiểm tính đúng của kết quả trước khi công nhận tốc độ. |
-| 14.1 | Diễn giải tỷ lệ, số liệu đo được và giới hạn của bằng chứng. |
+| 14.1 | Diễn giải tỷ lệ và thời gian tiết kiệm, báo số lượt đo, kiểm tải tương đương và số lỗi trước khi kết luận. |
 
 Tất cả 32 bài có bài giảng đều có đề. Các bài quiz 8.8, 9.6, 10.7 và 14.2 đã có câu hỏi riêng trong khoá.

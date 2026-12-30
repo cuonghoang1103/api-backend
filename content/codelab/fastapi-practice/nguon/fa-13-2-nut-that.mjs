@@ -1,7 +1,8 @@
 import { lesson, read, exercise, fix, get, post, error, groups, number, status } from './_next.mjs';
 const wait = `@app.get("/wait")
 def wait(pool: int, sql: int):
-    return "pool" if pool > sql else "sql"
+    total = pool + sql
+    return {"total": total, "slowest": "pool" if pool > sql else "sql"}
 `;
 const measured = `@app.get("/slow")
 def slow(pool: int, sql: int, cpu: int, encode: int):
@@ -10,40 +11,41 @@ def slow(pool: int, sql: int, cpu: int, encode: int):
 `;
 const bounds = `@app.get("/ceiling")
 def ceiling(workers: int, pool: int):
-    return {"capacity": min(workers, pool)}
+    capacity = min(workers, pool)
+    return {"capacity": capacity, "idle": workers - capacity}
 `;
 export default lesson("fa-13-2-nut-that", "13.2 — Finding the bottleneck: pool, threads, SQL, JSON", [
-  read("Chờ hay chạy|Wait or execute", wait, [number("/wait?pool=8&sql=1","pool"),number("/wait?pool=2&sql=9","sql"),number("/wait?pool=4&sql=4","sql")], `
-Tân kiểm máy tìm địa chỉ giao hàng. Có lúc máy đợi kết nối lâu, có lúc câu SQL chậm. Anh cần phân biệt hai giai đoạn.|Tan tests an address finder. Sometimes connection waits dominate and sometimes SQL is slow. He needs to distinguish them.
-pool và sql là thời gian giả tính bằng mili giây.|pool and sql are simulated durations in milliseconds.
-Theo điều kiện của \`GET /wait\` rồi ghi ba chuỗi.|Trace \`GET /wait\` and record the three strings.
-Dấu lớn hơn có tính bằng nhau không?|Does greater than include ties?
-Hàm chọn gì khi bằng nhau?|What does the function choose on ties?
-Lượt đầu có pool lớn hơn nên trả pool. Lượt hai trả sql. Lượt ba bằng nhau nên cũng trả sql.|The first has larger pool and gives pool. The second gives sql. The tie also gives sql.
-Chọn SQL cho mọi lượt vì cùng đọc bảng có vẻ hợp lý. Tân sẽ sửa câu lệnh dù phần chờ mới dài.|SQL seems likely because all requests use a table. Tan may edit a query when the wait is longer.
-Đây là so sánh hai mốc. Máy thật cần đo cả thời gian giữ kết nối để tìm nguyên nhân chờ.|This compares two intervals. Real diagnosis also needs connection hold time.
-Bạn cộng hai số vì đó là tổng. Hàm chọn tên giai đoạn.|You add the durations. The handler picks a stage.
-Bạn chọn pool ở lượt hòa vì nó đứng trước. Điều kiện chỉ xét lớn hơn.|You pick pool on ties because it comes first. The condition is strict.`),
+  read("Chờ hay chạy|Wait or execute", wait, [number("/wait?pool=8&sql=1",{total:9,slowest:"pool"}),number("/wait?pool=2&sql=9",{total:11,slowest:"sql"}),number("/wait?pool=4&sql=4",{total:8,slowest:"sql"})], `
+Tân nhận được hai phản ánh về dịch vụ tra địa chỉ giao hàng. Cả hai khách đều đợi gần chục mili giây, nhưng một lượt bị kẹt trước khi cơ sở dữ liệu nhận được câu hỏi. Nếu chỉ nhìn tổng thời gian, Tân dễ mất cả buổi sửa câu SQL vốn chạy rất nhanh.|Two address lookups take about the same time, yet one spends most of that time waiting for a database connection. Tan wants to tell those cases apart. Otherwise he could spend a morning tuning a query that already runs quickly.
+Hàm \`wait\` ở \`GET /wait\` nhận hai thời gian tính bằng mili giây. \`pool\` là thời gian chờ lấy kết nối từ nhóm kết nối dùng chung, còn \`sql\` là thời gian chạy câu lệnh sau khi có kết nối.|The handler \`wait\` takes two timings in milliseconds at \`GET /wait\`. The value \`pool\` measures the wait for a free connection. The value \`sql\` measures the query itself.
+Ghi cả JSON của từng lượt, gồm tổng thời gian \`total\` và tên bước chậm hơn trong \`slowest\`. Hãy đọc kỹ điều kiện khi hai bước bằng nhau.|Record the whole JSON object for each call. Follow the comparison that chooses \`slowest\`, especially when the times match.
+Phép cộng có tính cả khoảng chờ trước khi chạy SQL không?|Does the total include the wait before the query runs?
+Với hai số 4, điều kiện \`pool > sql\` dẫn đến nhánh nào?|Which branch runs when both values are four?
+Lượt đầu chờ 8 rồi chạy 1 nên tổng là 9 và bước chậm hơn là \`"pool"\`. Lượt thứ hai chờ 2 rồi chạy 9 nên hàm trả tổng 11 và chọn \`"sql"\`. Lượt cuối có tổng 8, nhưng điều kiện so sánh lớn hơn sai khi hai số bằng nhau nên hàm vẫn chọn \`"sql"\`.|The first call adds 8 and 1 to get 9 and labels the wait \`"pool"\`. The second adds 2 and 9 to get 11 and picks \`"sql"\`. The last totals 8 and also picks \`"sql"\` because four is no greater than four.
+Bạn có thể tính riêng thời gian chạy SQL vì chỉ lúc đó cơ sở dữ liệu mới làm việc. Khách đã đợi từ trước khi có kết nối, nên cách tính ấy làm mất tám phần chín độ trễ ở lượt đầu.|Query time seems like a useful measure of database work. It misses eight of the nine milliseconds the first caller actually waited.
+Tân có thể đặt đồng hồ ngay trước lúc xin kết nối rồi dừng khi nhận được nó. Nếu khoảng chờ tăng vào giờ cao điểm, anh sẽ xem những yêu cầu nào đang giữ kết nối lâu trước khi đề nghị tăng kích thước pool.|Tan can time connection checkout separately from query execution. If checkout slows down at peak hours, he can look for requests holding connections too long before enlarging the pool.
+Bạn chọn \`"pool"\` khi hòa vì nó đứng trước trong biểu thức. Dấu \`>\` chỉ chọn nhánh đó khi thời gian chờ lớn hơn hẳn.|You pick \`"pool"\` in a tie because it appears first. The strict comparison selects it only for a longer wait.
+Bạn ghi 8 cho lượt đầu vì đó là phần lớn nhất. Trường \`total\` cộng cả hai phần.|You report 8 for the first call because it dominates. The total includes both parts.`),
   exercise("Bốn đồng hồ|Four timers", measured, [get("/slow?pool=3&sql=9&cpu=1&encode=2",{part:"sql"}),get("/slow?pool=7&sql=1&cpu=5&encode=2",{part:"pool"}),get("/slow?pool=1&sql=2&cpu=3&encode=8",{part:"encode"}),get("/slow?pool=2&sql=3&cpu=7&encode=1",{part:"cpu"})], [["key=times.get","key=str"],["max(times","min(times"],["max(times, key=times.get)","max(times, key=lambda name: times[name])"]], `
-Bảo đo màn hình bản đồ địa hình. Mỗi lượt có bốn giai đoạn. Anh muốn bắt đầu kiểm ở chỗ tốn thời gian nhất.|Bao measures a terrain map. Each request has four stages. He wants to start \`with\` the slowest.
-Bốn số giả đo chờ kết nối, SQL, tính toán và mã hóa \`JSON\`.|Four simulated timings cover pool wait, SQL, CPU and encoding.
-Viết \`GET /slow\` nhận pool, sql, cpu, encode nguyên không âm.~Trả 200 với part là tên giai đoạn lâu nhất. Nếu hòa, ưu tiên theo thứ tự tham số.|Write \`GET /slow\` \`with\` nonnegative integers pool, sql, cpu and encode.~Return 200 \`with\` part naming the longest stage. Break ties by parameter order.
-Cần so tên hay thời gian?|Compare names or durations?
-Hãy dùng max với hàm lấy giá trị của mỗi khóa.|Use max with a value lookup.
-Hàm ghép tên với số đo. Với 3, 9, 1, 2 nó chọn sql vì 9 lớn nhất.|The handler pairs names \`with\` times. For 3, 9, 1, 2 it picks sql because 9 is largest.
-Lấy max trên tên có vẻ đủ vì dùng từ điển. Bảo sẽ nhận tên đứng cuối theo chữ cái.|Taking max on names seems enough. Bao gets the alphabetically last key.
-Bài chỉ chọn nơi cần đo tiếp. Một pool đầy có thể do câu SQL giữ kết nối lâu.|This picks a place to investigate. A full pool may result from slow SQL holding connections.
-Bạn trả 9 vì đó là số lớn nhất. Quầy cần tên sql.|You return 9 as the maximum. The desk needs sql.
-Bạn chỉ xét pool vì hay gặp lỗi. Giai đoạn khác cũng có thể chậm.|You check only pool because it often fails. Other stages can dominate.`),
-  fix("Chỗ hẹp nhất|Tightest limit", bounds, [get("/ceiling?workers=8&pool=3",{capacity:3}),get("/ceiling?workers=2&pool=6",{capacity:2}),get("/ceiling?workers=4&pool=4",{capacity:4})], [["min(workers, pool)","workers"],["min(workers, pool)","max(workers, pool)"],["min(workers, pool)","min(pool, workers)"]], `
-Tuấn tăng worker cho máy lập bản đồ. Số lượt chạy đồng thời vẫn đứng yên. Anh cần tính giới hạn từ cả hai nguồn lực.|Tuan adds workers to a map service. Concurrent work stays flat. He needs the limit from both resources.
-Mỗi lượt cần một worker và một kết nối từ pool chung. Hàm đang chỉ đếm worker.|Each call needs a worker and a shared pool slot. The handler counts workers alone.
-Sửa \`GET /ceiling\` nhận workers và pool nguyên dương.~Trả 200 với capacity là số lượt tối đa chạy cùng lúc.|Fix \`GET /ceiling\` for positive integer workers and pool.~Return 200 \`with\` capacity equal to the maximum simultaneous calls.
-Nguồn nào hết trước?|Which resource runs out first?
-Hãy tìm nguồn lực có ít chỗ hơn.|Use the smaller count.
-Tám worker có ba kết nối. Hàm trả 3 vì ba lượt đã dùng hết pool.|Eight workers have three connections. The handler returns 3 because three jobs fill the pool.
-Thêm worker có vẻ giúp mọi đường. Tuấn sẽ chỉ tăng số người đợi kết nối.|Adding workers seems helpful. Tuan only creates more waiters.
-Đây là mô hình một pool chung. Khi mỗi tiến trình có pool riêng, nhóm phải tính lại tổng số kết nối.|This models a shared pool. With per-process pools, recalculate total connections.
-Bạn cộng hai số vì đều là tài nguyên. Mỗi việc cần cả hai.|You add resources. Each job needs both.
-Bạn chọn pool cho mọi lượt. Worker có thể ít hơn.|You always choose pool size. Workers can be fewer.`)
+Lệ đo từng bước khi API in bảng kê cho quầy vé. Trước đây cô chỉ đo SQL, nên khi bảng kê dài hơn, cô vẫn thấy truy vấn nhanh dù nhân viên phải chờ. Lần này cô muốn biết bước nào tốn nhiều thời gian nhất để chọn đúng chỗ xem mã.|The ticket desk waits longer for a statement as the list of sales grows. Le sees fast queries in the logs, but the clerk still has to wait. She wants to identify the most expensive step in the request.
+Máy đo gửi bốn số nguyên tính bằng mili giây qua URL. \`pool\` đo thời gian chờ kết nối, \`sql\` đo thời gian truy vấn, \`cpu\` đo phần tính toán và \`encode\` đo lúc chuyển kết quả thành JSON.|Four query parameters carry timings in milliseconds. They cover connection wait (\`pool\`), query execution (\`sql\`), calculation (\`cpu\`) and JSON encoding (\`encode\`).
+Viết \`slow\` cho \`GET /slow\`, nhận bốn số nguyên không âm \`pool\`, \`sql\`, \`cpu\` và \`encode\`.~Trả 200 với JSON có \`part\` là tên bước có thời gian lớn nhất. Nếu bằng nhau, chọn bước đứng trước theo thứ tự vừa nêu.|Write \`slow\` for \`GET /slow\` and accept the four nonnegative integer timings in the order listed.~Return 200 with the name of the longest step in \`part\`. In a tie, use the first matching step in that order.
+Cấu trúc nào giúp bạn giữ tên mỗi bước bên cạnh số đo của nó?|How could you keep each label next to its timing?
+Khi duyệt một từ điển, \`max\` nhận được tên hay số đo? Bạn có thể dùng tham số \`key\` để đổi cách so sánh.|What does \`max\` see when it iterates over a dictionary? Its \`key\` argument lets you compare something else.
+Hàm đặt bốn số vào từ điển \`times\` theo thứ tự đã cho. Khi \`max\` duyệt từng tên, \`times.get\` lấy số đo tương ứng để so sánh. Với 3, 9, 1 và 2, số lớn nhất là 9 nên hàm trả \`{"part": "sql"}\`.|The handler builds \`times\` in the requested order. For each label, \`max\` calls \`times.get\` to find the value to compare. With 3, 9, 1 and 2, the largest value belongs to \`sql\`, so that label goes into the response.
+Nếu chỉ gọi \`max\` trên từ điển, bạn vẫn nhận được một tên hợp lệ nên khó nhận ra lỗi. Python so các tên theo thứ tự chữ cái và có thể chọn \`sql\` ngay cả khi khâu tạo JSON mới làm quầy chờ.|Calling \`max\` on the dictionary alone still gives a plausible label. Python compares the labels alphabetically, so it can point Le at SQL even when encoding dominates.
+Bốn số này đến từ một lượt đo mẫu. Khi làm thật, Lệ có thể so nhiều bảng kê ngắn và dài để xem thời gian tạo JSON có tăng theo số dòng hay không.|These four readings describe one request. Le could compare short and long statements to see whether encoding time grows with the number of rows.
+Bạn trả số 9 vì đó là giá trị lớn nhất. Quầy cần tên bước để biết nên xem phần nào.|You return 9 because it is the maximum. The desk needs the name of the step.
+Bạn dùng \`min\` vì muốn tìm bước nhanh nhất để tối ưu. Bước nhanh nhất thường chiếm ít thời gian nhất trong lượt này.|You pick \`min\` to find the quickest operation. That identifies the step taking the least time in this request.`),
+  fix("Chỗ hẹp nhất|Tightest limit", bounds, [get("/ceiling?workers=8&pool=3",{capacity:3,idle:5}),get("/ceiling?workers=2&pool=6",{capacity:2,idle:0}),get("/ceiling?workers=4&pool=4",{capacity:4,idle:0})], [["min(workers, pool)","workers"],["min(workers, pool)","max(workers, pool)"],["min(workers, pool)","min(pool, workers)"]], `
+Bình tăng số worker xử lý ảnh thẻ từ ba lên tám. Mỗi worker cần giữ một kết nối cơ sở dữ liệu trong suốt lượt xử lý, nhưng nhóm chỉ có ba kết nối. Bảng điều khiển vẫn hứa chạy được tám lượt một lúc nên người trực cứ nhận thêm việc rồi thấy hàng chờ dài ra.|Binh raises the photo service to eight workers, but only three database connections are available. Each job holds a connection throughout its run. The dashboard promises eight concurrent jobs, so the operator accepts more work than the service can handle.
+Hàm \`ceiling\` nhận số worker trong \`workers\` và số kết nối trong \`pool\`. Bản hỏng lấy \`workers\` làm \`capacity\` rồi trừ con số ấy để tính số worker rảnh.|The existing \`ceiling\` handler takes \`workers\` and \`pool\`. It assumes every worker can run a job and subtracts that capacity from the worker count to get the idle count.
+Sửa \`GET /ceiling\` để nhận hai số nguyên không âm \`workers\` và \`pool\`.~Trả 200 với \`capacity\` bằng số lượt tối đa chạy đồng thời và \`idle\` bằng số worker còn rảnh khi chạy đủ mức đó. Mỗi lượt cần một worker và một kết nối.|Fix \`GET /ceiling\` for nonnegative integer query parameters \`workers\` and \`pool\`.~Return 200 with the maximum concurrent jobs in \`capacity\` and the unused workers at that load in \`idle\`. Each job needs one worker and one connection.
+Nếu chỉ có hai worker mà có sáu kết nối, cái gì hết trước?|Which resource runs out first with two workers and six connections?
+Khi đã biết số lượt chạy được, cần trừ nó khỏi số nào để đếm worker rảnh?|Which count should you subtract capacity from to find idle workers?
+Với tám worker và ba kết nối, hàm lấy số nhỏ hơn để tính \`capacity\` bằng 3. Ba lượt dùng hết ba kết nối, nên phép trừ cho \`idle\` bằng 5. Nếu chỉ có hai worker và sáu kết nối, cả hai worker đều bận và không còn ai rảnh.|With eight workers and three connections, the smaller count sets \`capacity\` to three. Subtracting that from eight leaves five idle workers. With two workers and six connections, both workers can run and none stay idle.
+Đếm worker nghe hợp lý vì mỗi worker chỉ làm một việc. Nhưng khi ba kết nối đã bị giữ, năm worker còn lại chỉ có thể chờ. Người trực sẽ nhận thêm ảnh dựa trên một con số mà hệ thống không đạt được.|Each worker handles one job, so counting workers sounds reasonable. Once three jobs hold all the connections, the other five have to wait. The operator would promise a turnaround the service cannot meet.
+Mô hình này giả định mỗi lượt giữ kết nối từ đầu đến cuối. Nếu ứng dụng trả kết nối ngay sau khi đọc ảnh rồi mới xử lý, Bình có thể cho nhiều worker làm ảnh cùng lúc hơn và cần đo lại.|This model assumes jobs hold connections throughout. If workers release connections after reading a photo, more workers may process images in parallel. Binh would need to measure again.
+Bạn lấy số lớn hơn vì muốn tận dụng hết tài nguyên. Mỗi lượt cần cả hai loại nên bên ít hơn quyết định giới hạn.|You take the larger count to use all resources. Every job needs both, so the smaller count sets the ceiling.
+Bạn lấy \`pool\` trừ \`capacity\` vì đang nghĩ đến kết nối trống. Trường \`idle\` đếm worker rảnh.|You subtract capacity from the pool to count spare connections. The dashboard asks for idle workers.`)
 ]);

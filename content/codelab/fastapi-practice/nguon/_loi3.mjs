@@ -113,7 +113,7 @@ Bản thu riêng
 Ca sĩ Thư mở bản thu của mình trong phòng thu. Khi đổi số trên địa chỉ, cô nghe được bản của người khác. Thư muốn phần mềm giữ kín cả việc bản thu đó có tồn tại hay không.|Thu opens her recording at a studio. Changing the number reveals another singer's work. The app must also hide whether that recording exists.
 Bạn theo danh tính đã nhận diện đến dòng dữ liệu tương ứng.|Follow the caller's identity to the stored row.
 Bạn so câu trả lời khi thiếu mã và khi sai chủ.|Compare missing and foreign records.
-User nhận diện thẻ trước. Track kiểm mã và chủ sở hữu rồi chỉ trả tên bài cho đúng người. Mã lạ và sai chủ đều nhận cùng 404.|User identifies the caller. Track checks the number and owner, then returns the title only to its owner. Missing and foreign records get the same 404.
+User nhận diện thẻ trước. Track kiểm mã và chủ sở hữu rồi chỉ trả tên bài cho đúng người. Mã lạ và sai chủ đều nhận cùng 404.|User identifies the caller. Track checks the number and owner, then returns the \`title\` only to its owner. Missing and foreign records get the same 404.
 Bản cũ chỉ kiểm mã có thật. Thư đổi địa chỉ là thấy tên bài chưa công bố của người khác.|The old handler only checks existence. A changed address reveals another singer's unreleased title.
 Bạn nên thử từng người với cả bản thu của mình và của người khác.|Test each user against both their own and someone else's recording.
 Bạn tin đăng nhập là đủ. Mỗi bản thu còn có chủ riêng.|You trust login alone. Each recording has an owner.
@@ -163,7 +163,7 @@ Quầy phục trang
 Hương nhận trả phục trang sau buổi diễn. Một nghệ sĩ có thể tra nhầm đồ của bạn diễn, còn nhân viên đôi khi bấm trả hai lần. Hương cần kiểm chủ sở hữu và trả phiên làm việc kể cả khi từ chối.|Huong handles costumes after a show. Performers may look up another person's item and staff may return one twice. She needs ownership checks and reliable cleanup.
 Bạn vẽ thứ tự nhận diện, mở phiên, tra đồ và cập nhật.|Map identification, session opening, lookup and update.
 Bạn xem hai đường có thể dùng chung phép kiểm chủ sở hữu ở đâu.|Find where both routes can share an ownership check.
-Person kiểm thẻ trước khi session mở phiên. Find dùng kho do store cấp để tra mã và chủ. View trả tên, còn give_back kiểm đã trả chưa. Cuối cùng phiên được đóng.|Person checks the card before session opens. Find checks the code and owner in the injected store. View returns the name and give_back checks the return flag. The session closes.
+Person kiểm thẻ trước khi session mở phiên. Find dùng kho do store cấp để tra mã và chủ. View trả tên, còn \`give_back\` kiểm đã trả chưa. Cuối cùng phiên được đóng.|Person checks the card before session opens. Find checks the code and owner in the injected store. View returns the name and \`give_back\` checks the return flag. The session closes.
 Nếu chỉ kiểm chủ khi xem, nghệ sĩ vẫn có thể trả nhầm đồ của người khác. Kho sẽ báo món đồ đã về dù nó còn ở sân khấu.|Checking ownership only on reads lets performers return another person's item. The inventory then shows a false return.
 Bạn nên thay kho trong bài kiểm để thử cả hai đường với cùng dữ liệu mới.|Override the store and test both routes with new records.
 Bạn chỉ kiểm mã có tồn tại. Món đồ còn phải đúng chủ.|You check existence alone. Ownership matters too.

@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Huong downloads attendance for a class. The file has a line even before anyone arrives. She wants to know whether it is data or a column name.</p><h4>What you have</h4><p><code>rows</code> yields lines of a CSV text file. <code>StreamingResponse</code> sends each piece as it is yielded. <code>client.pieces</code> records simulated time and text. In the test <code>t</code> is the time in seconds and <code>s</code> is the received string.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Read <code>n</code> for each <code>GET /csv</code> and trace each <code>yield</code>. Record pairs of seconds and text, keeping each newline <code>\\n</code>.</li></ul><pre><code>[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/csv?n=0\")]\n\n[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/csv?n=1\")]\n\n[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/csv\")]</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/csv?n=0\")</code></td><td><code>[[0,\"id\\n\"]]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/csv?n=1\")</code></td><td><code>[[0,\"id\\n\"],[1,\"0\\n\"]]</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Hương tải danh sách điểm danh cho lớp học. Dù chưa có ai đến, máy vẫn hiện một dòng trong tệp. Cô muốn biết dòng ấy là dữ liệu hay chỉ là tên cột.</p><h4>Đã có sẵn</h4><p><code>rows</code> phát từng dòng CSV, tức tệp văn bản chia thành các cột. <code>StreamingResponse</code> gửi từng mẩu khi hàm <code>yield</code>. <code>client.pieces</code> ghi thời điểm giả và nội dung từng mẩu. Trong lệnh thử, <code>t</code> là số giây và <code>s</code> là chuỗi vừa nhận.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Đọc <code>n</code> của từng <code>GET /csv</code> rồi lần theo mỗi lần <code>yield</code>. Ghi danh sách cặp <code>[giây, chuỗi]</code> và giữ ký tự xuống dòng <code>\\n</code>.</li></ul><pre><code>[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/csv?n=0\")]\n\n[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/csv?n=1\")]\n\n[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/csv\")]</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/csv?n=0\")</code></td><td><code>[[0,\"id\\n\"]]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/csv?n=1\")</code></td><td><code>[[0,\"id\\n\"],[1,\"0\\n\"]]</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Huong downloads attendance for a class. The file has a line even before anyone arrives. She wants to know whether it is data or a column name.</p><h4>What you have</h4><p><code>rows</code> yields lines of a CSV text file. <code>StreamingResponse</code> sends each piece as it is yielded. <code>client.pieces</code> records simulated time and text. In the test <code>t</code> is the time in seconds and <code>s</code> is the received string.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Read <code>n</code> for each <code>GET /csv</code> and trace each <code>yield</code>. Record pairs of seconds and text, keeping each newline <code>\\n</code>.</li></ul><pre><code>[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/csv?n=0\")]\n\n[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/csv?n=1\")]\n\n[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/csv\")]</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/csv?n=0\")</code></td><td><code>[[0,\"id\\n\"]]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/csv?n=1\")</code></td><td><code>[[0,\"id\\n\"],[1,\"0\\n\"]]</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Hương tải danh sách điểm danh cho lớp học. Dù chưa có ai đến, máy vẫn hiện một dòng trong tệp. Cô muốn biết dòng ấy là dữ liệu hay chỉ là tên cột.</p><h4>Đã có sẵn</h4><p><code>rows</code> phát từng dòng CSV, tức tệp văn bản chia thành các cột. <code>StreamingResponse</code> gửi từng mẩu khi hàm <code>yield</code>. <code>client.pieces</code> ghi thời điểm giả và nội dung từng mẩu. Trong lệnh thử, <code>t</code> là số giây và <code>s</code> là chuỗi vừa nhận.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Đọc <code>n</code> của từng <code>GET /csv</code> rồi lần theo mỗi lần <code>yield</code>. Ghi danh sách cặp <code>[giây, chuỗi]</code> và giữ ký tự xuống dòng <code>\\n</code>.</li></ul><pre><code>[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/csv?n=0\")]\n\n[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/csv?n=1\")]\n\n[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/csv\")]</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/csv?n=0\")</code></td><td><code>[[0,\"id\\n\"]]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/csv?n=1\")</code></td><td><code>[[0,\"id\\n\"],[1,\"0\\n\"]]</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -32,7 +32,7 @@
       ],
       "hintsJson": [
         "Is the first line inside the loop?|||Dòng đầu có nằm trong vòng lặp không?",
-        "How often does the loop run without n?|||Khi thiếu n, vòng lặp chạy bao nhiêu lần?"
+        "How often does the loop run without `n`?|||Khi thiếu `n`, vòng lặp chạy bao nhiêu lần?"
       ],
       "starterCodeJson": [
         {
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Which file parts does rows already produce?|||Hàm rows đã tạo những phần nào của tệp?",
-        "StreamingResponse can consume the generator directly.|||StreamingResponse có thể nhận trực tiếp nguồn tạo từng mẩu."
+        "Which file parts does `rows` already produce?|||Hàm `rows` đã tạo những phần nào của tệp?",
+        "`StreamingResponse` can consume the generator directly.|||`StreamingResponse` có thể nhận trực tiếp nguồn tạo từng mẩu."
       ],
       "starterCodeJson": [
         {
@@ -248,7 +248,7 @@
       ],
       "hintsJson": [
         "Where does the source handle cleanup?|||Nguồn đang giữ phần dọn dẹp ở đâu?",
-        "Let the response consume the generator that owns finally.|||Hãy để phản hồi đọc trực tiếp nguồn có finally."
+        "Let the response consume the generator that owns `finally`.|||Hãy để phản hồi đọc trực tiếp nguồn có `finally`."
       ],
       "starterCodeJson": [
         {
@@ -360,7 +360,7 @@
         }
       ],
       "hintsJson": [
-        "How many items does iter supply?|||Phản hồi đang nhận bao nhiêu phần tử từ iter?",
+        "How many items does `iter` supply?|||Phản hồi đang nhận bao nhiêu phần tử từ `iter`?",
         "Use the supplied source instead of the joined string.|||Hãy thử dùng nguồn có sẵn thay cho chuỗi đã nối."
       ],
       "starterCodeJson": [

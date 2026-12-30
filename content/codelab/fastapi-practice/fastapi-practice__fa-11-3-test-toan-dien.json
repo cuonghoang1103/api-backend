@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Uyen checks an instrument guide. Tests need predictable answers. She wants to trace the fake model.</p><h4>What you have</h4><p>model returns a function adding answer:. The replacement uppercases text.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Trace model overrides and record <code>GET /ask</code> <code>JSON</code>.</li></ul><pre><code>client.get(\"/ask?text=a\").json()\n\napp.dependency_overrides[model] = lambda: lambda text: text.upper()\nclient.get(\"/ask?text=b\").json()\n\napp.dependency_overrides[model] = lambda: lambda text: text.upper()\napp.dependency_overrides.clear()\nclient.get(\"/ask?text=c\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/ask?text=a\").json()</code></td><td><code>{\"text\":\"answer:a\"}</code></td></tr><tr><td><code>app.dependency_overrides[model] = lambda: lambda text: text.upper()<br>client.get(\"/ask?text=b\").json()</code></td><td><code>{\"text\":\"B\"}</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Uyên kiểm trợ lý tra cứu nhạc cụ. Bài thử cần kết quả cố định. Cô muốn biết lúc nào mô hình giả được dùng.</p><h4>Đã có sẵn</h4><p>model trả hàm nối tiền tố answer:. Bản thay thế đổi chữ thành hoa.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo từng lần thay model rồi ghi <code>JSON</code> từ <code>GET /ask</code>.</li></ul><pre><code>client.get(\"/ask?text=a\").json()\n\napp.dependency_overrides[model] = lambda: lambda text: text.upper()\nclient.get(\"/ask?text=b\").json()\n\napp.dependency_overrides[model] = lambda: lambda text: text.upper()\napp.dependency_overrides.clear()\nclient.get(\"/ask?text=c\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/ask?text=a\").json()</code></td><td><code>{\"text\":\"answer:a\"}</code></td></tr><tr><td><code>app.dependency_overrides[model] = lambda: lambda text: text.upper()<br>client.get(\"/ask?text=b\").json()</code></td><td><code>{\"text\":\"B\"}</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Uyen tests a musical instrument guide. She substitutes an uppercase function to get a predictable reply. After cleanup she checks which provider serves the next question.</p><h4>What you have</h4><p>The original provider adds <code>answer:</code>. The override supplies a function that converts the input to uppercase.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Trace each dependency change and record the JSON object returned by each request.</li></ul><pre><code>client.get(\"/ask?text=a\").json()\n\napp.dependency_overrides[model] = lambda: lambda text: text.upper()\nclient.get(\"/ask?text=b\").json()\n\napp.dependency_overrides[model] = lambda: lambda text: text.upper()\napp.dependency_overrides.clear()\nclient.get(\"/ask?text=c\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/ask?text=a\").json()</code></td><td><code>{\"text\":\"answer:a\"}</code></td></tr><tr><td><code>app.dependency_overrides[model] = lambda: lambda text: text.upper()</code><br><code>client.get(\"/ask?text=b\").json()</code></td><td><code>{\"text\":\"B\"}</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Uyên thử trợ lý tra cứu nhạc cụ. Cô thay dịch vụ trả lời bằng hàm viết hoa để biết trước kết quả. Sau khi thử xong, cô muốn biết lời đáp tiếp theo có còn đi qua bản giả không.</p><h4>Đã có sẵn</h4><p><code>model</code> cấp hàm thêm tiền tố <code>answer:</code>. Bản thay thế trong <code>app.dependency_overrides</code> cấp hàm đổi nội dung thành chữ hoa.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Theo từng thay đổi trong bảng dependency, rồi ghi đối tượng JSON của mỗi lượt <code>GET /ask</code>.</li></ul><pre><code>client.get(\"/ask?text=a\").json()\n\napp.dependency_overrides[model] = lambda: lambda text: text.upper()\nclient.get(\"/ask?text=b\").json()\n\napp.dependency_overrides[model] = lambda: lambda text: text.upper()\napp.dependency_overrides.clear()\nclient.get(\"/ask?text=c\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/ask?text=a\").json()</code></td><td><code>{\"text\":\"answer:a\"}</code></td></tr><tr><td><code>app.dependency_overrides[model] = lambda: lambda text: text.upper()</code><br><code>client.get(\"/ask?text=b\").json()</code></td><td><code>{\"text\":\"B\"}</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Which function runs in the second call?|||Hàm nào được gọi ở lượt hai?",
-        "What does clear affect?|||clear tác động đến phần nào?"
+        "Which request has an active override?|||Lượt nào thực sự có bản thay thế?",
+        "Where does FastAPI look after clearing overrides?|||Sau `clear()`, FastAPI tìm hàm ở đâu?"
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from typing import Annotated, Callable\n\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\n\ndef model():\n    return lambda text: \"answer:\" + text\n\n\n@app.get(\"/ask\")\ndef ask(text: str, reply: Annotated[Callable, Depends(model)]):\n    return {\"text\": reply(text)}\n\n\ndef predict():\n    return [{\"text\": \"answer:a\"}, {\"text\": \"B\"}, {\"text\": \"answer:c\"}]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>a gets answer:a. The replacement gives B for b. After clear, c gets answer:c.</p>\n<p>Calling model directly seems easy. Uyen would miss <code>FastAPI</code> injection.</p>\n<p>Both functions are simulated. Real tests should also cover provider failures.</p>",
-      "solutionExplanationHtmlVi": "<p>a nhận answer:a. b đi qua bản thay thế nên nhận B. Sau clear, c nhận answer:c.</p>\n<p>Gọi thẳng model có vẻ dễ kiểm. Uyên sẽ bỏ qua cách <code>FastAPI</code> cấp dependency.</p>\n<p>Cả hai hàm chỉ giả lập. Test thật cần thêm lượt kiểm lỗi từ nhà cung cấp.</p>",
+      "solutionExplanationHtml": "<p>The original function produces <code>answer:a</code>. The second call uses the fake and returns uppercase <code>B</code> in the text field. Clearing the override restores the prefix for <code>c</code>.</p>\n<p>Calling the provider directly makes a quick string check. It misses whether the route actually receives the intended callable.</p>\n<p>Both providers are simulated. A real suite should cover provider failures and interrupted responses.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu nhận <code>{\"text\": \"answer:a\"}</code>. Khi thay mô hình, <code>b</code> thành <code>B</code> nên lượt hai nhận <code>{\"text\": \"B\"}</code>. Sau khi dọn bảng, lượt cuối lại nhận <code>{\"text\": \"answer:c\"}</code>.</p>\n<p>Gọi thẳng <code>model</code> giúp kiểm chuỗi nhanh. Nhưng Uyên sẽ bỏ qua bước cấp dependency và không phát hiện được đường dẫn đang dùng nhầm hàm.</p>\n<p>Cả hai hàm ở đây đều giả lập. Một bộ test thật còn cần kiểm lỗi từ nhà cung cấp và cách API phản hồi khi nguồn dừng giữa chừng.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You keep the prefix for B. The dependency changed.|||Bạn giữ tiền tố cho B vì cùng URL. Dependency đã đổi."
+          "loi": "You keep the prefix on the same route. Its provider has changed.|||Bạn giữ tiền tố ở lượt hai vì đường dẫn không đổi. Hàm được cấp đã đổi."
         },
         {
-          "loi": "You return raw text. The API wraps it in text.|||Bạn trả chuỗi trần vì hàm tạo chữ. API bọc trong text."
+          "loi": "You record raw text. The route wraps it in an object.|||Bạn ghi chuỗi trần vì mô hình trả chữ. <code>ask</code> bọc chữ trong đối tượng."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Khoa tests a beverage assistant. One test replaces the model <code>with</code> an uppercase function. Later tests still receive uppercase text.</p><h4>What you have</h4><p>ask uses model through <code>Depends</code>. verify will receive a <code>TestClient</code>.</p><h4>Requirements</h4><ul><li>Write verify(client) to override model <code>with</code> an uppercase function.</li><li>Assert <code>GET /ask?text=tea</code> gives 200 <code>with</code> <code>{\"text\": \"TEA\"}</code>.</li><li>Remove the override even on assertion failure and return <code>True</code> on success.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>verify(client)</code></td><td><code>true</code></td></tr><tr><td><code>[verify(client),app.dependency_overrides]</code></td><td><code>[true,{}]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /ask?text=tea for 200 with {\"text\": \"answer:tea\"}.</p>",
-      "problemHtmlVi": "<p>Khoa thử bộ tư vấn pha chế. Ca trước thay mô hình bằng hàm viết hoa. Ca sau lại nhận chữ hoa dù đã chuyển sang bản thường.</p><h4>Đã có sẵn</h4><p>ask dùng model qua <code>Depends</code>. Hàm verify sẽ nhận <code>TestClient</code>.</p><h4>Yêu cầu</h4><ul><li>Viết verify(client) thay model bằng hàm viết hoa.</li><li>Kiểm <code>GET /ask?text=tea</code> trả 200 với <code>{\"text\": \"TEA\"}</code>.</li><li>Gỡ thay thế kể cả khi <code>assert</code> lỗi, rồi trả <code>True</code> nếu đạt.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>verify(client)</code></td><td><code>true</code></td></tr><tr><td><code>[verify(client),app.dependency_overrides]</code></td><td><code>[true,{}]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /ask?text=tea để thấy 200 với {\"text\": \"answer:tea\"}.</p>",
+      "problemHtml": "<p>A failed test leaves Khoa's beverage assistant using an uppercase fake. Later tests report unrelated failures. He needs cleanup that still runs when an assertion stops the test.</p><h4>What you have</h4><p>The route gets its reply function from <code>model</code>. The default adds <code>answer:</code>. The grader passes a client to your test.</p><h4>Requirements</h4><ul><li>Write <code>verify(client)</code> to override <code>model</code> with a provider that returns an uppercase function.</li><li>Assert that <code>GET /ask?text=tea</code> gives 200 with <code>{\"text\": \"TEA\"}</code>.</li><li>Remove that override even on failure. Let assertion failures propagate and return <code>True</code> on success.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>verify(client)</code></td><td><code>true</code></td></tr><tr><td><code>[verify(client),app.dependency_overrides]</code></td><td><code>[true,{}]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /ask?text=tea for 200 with {\"text\": \"answer:tea\"}.</p>",
+      "problemHtmlVi": "<p>Khoa thử trợ lý pha chế bằng một mô hình giả. Một phép kiểm giữa chừng bị lỗi và các ca tiếp theo đều nhận chữ hoa. Anh muốn dọn bản thay thế ngay cả khi test không chạy đến cuối.</p><h4>Đã có sẵn</h4><p><code>ask</code> lấy hàm trả lời qua <code>Depends(model)</code>. Hàm gốc thêm <code>answer:</code> vào nội dung. Bạn nhận một <code>TestClient</code> để gọi API trong hàm kiểm.</p><h4>Yêu cầu</h4><ul><li>Viết <code>verify(client)</code> để thay <code>model</code> bằng dependency cấp hàm viết hoa.</li><li>Dùng <code>assert</code> kiểm <code>GET /ask?text=tea</code> trả 200 với <code>{\"text\": \"TEA\"}</code>.</li><li>Gỡ riêng bản thay thế đó ngay cả khi kiểm trượt. Để lỗi thoát ra và trả <code>True</code> khi đạt.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>verify(client)</code></td><td><code>true</code></td></tr><tr><td><code>[verify(client),app.dependency_overrides]</code></td><td><code>[true,{}]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /ask?text=tea để thấy 200 với {\"text\": \"answer:tea\"}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,14 +134,14 @@
         }
       ],
       "hintsJson": [
-        "Which block runs after a failed test?|||Khối nào chạy khi test trượt?",
-        "Use finally to remove the override.|||Hãy dùng finally để dọn dependency."
+        "Which cleanup code runs after an assertion raises?|||Dòng nào vẫn chạy khi phép kiểm ném ngoại lệ?",
+        "Use `finally` to remove the provider.|||Hãy đặt việc gỡ dependency trong `finally`."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from typing import Annotated, Callable\n\nfrom fastapi import Depends\n\n\ndef model():\n    return lambda text: \"answer:\" + text\n\n\n@app.get(\"/ask\")\ndef ask(text: str, reply: Annotated[Callable, Depends(model)]):\n    return {\"text\": reply(text)}\n"
+          "code": "from typing import Annotated, Callable\n\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\n\ndef model():\n    return lambda text: \"answer:\" + text\n\n\n@app.get(\"/ask\")\ndef ask(text: str, reply: Annotated[Callable, Depends(model)]):\n    return {\"text\": reply(text)}\n"
         }
       ],
       "solutionCodeJson": [
@@ -151,8 +151,8 @@
           "code": "from typing import Annotated, Callable\n\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\n\ndef model():\n    return lambda text: \"answer:\" + text\n\n\n@app.get(\"/ask\")\ndef ask(text: str, reply: Annotated[Callable, Depends(model)]):\n    return {\"text\": reply(text)}\n\n\ndef verify(client):\n    app.dependency_overrides[model] = lambda: lambda text: text.upper()\n    try:\n        result = client.get(\"/ask?text=tea\")\n        assert result.status_code == 200\n        assert result.json() == {\"text\": \"TEA\"}\n    finally:\n        app.dependency_overrides.pop(model, None)\n    return True\n"
         }
       ],
-      "solutionExplanationHtml": "<p>verify overrides model and calls the API. After the check, <code>finally</code> removes it so the next call gets answer:a.</p>\n<p>Cleanup at the end works on success. A failure can corrupt later tests.</p>\n<p>A fixture can manage overrides in a larger project. This lab uses an inline fake.</p>",
-      "solutionExplanationHtmlVi": "<p>verify thay model rồi gọi API. Sau phép kiểm, <code>finally</code> gỡ bản giả để lượt sau nhận answer:a.</p>\n<p>Gỡ ở cuối hàm trông đủ khi mọi test xanh. Một lỗi giữa chừng sẽ làm Khoa thấy cả dãy test sau sai.</p>\n<p>Ở dự án lớn, fixture có thể quản lý việc thay thế. Bài này dùng hàm giả ngay tại chỗ.</p>",
+      "solutionExplanationHtml": "<p>The test registers the fake and sends <code>tea</code>. It checks the uppercase reply and removes the override in <code>finally</code>. A later call receives the original prefix again.</p>\n<p>Cleanup at the end works on a passing run. An assertion failure can leave the fake active and send Khoa chasing unrelated errors.</p>\n<p>A fixture can preserve each test's initial configuration. If a previous override existed, restore it rather than deleting it.</p>",
+      "solutionExplanationHtmlVi": "<p>Hàm đặt bản thay thế vào <code>app.dependency_overrides</code> dưới khóa <code>model</code>. Khi truy vấn <code>tea</code>, FastAPI dùng hàm viết hoa mà bản thay thế cung cấp. Nó kiểm kết quả chữ hoa và gỡ mục <code>model</code> trong <code>finally</code>. Lượt gọi tiếp theo nhận lại tiền tố ban đầu.</p>\n<p>Gỡ ở cuối hàm có vẻ đủ khi mọi phép kiểm đạt. Nếu một phép kiểm trượt, Khoa sẽ mất thời gian tìm các lỗi phát sinh từ bản giả còn sót lại.</p>\n<p>Ở dự án lớn, fixture có thể giữ và khôi phục cấu hình cũ của từng test. Nếu đã có bản thay thế trước đó, nhóm cần khôi phục nó thay vì xóa luôn.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You clear everything for one model. Another service may also be overridden.|||Bạn xóa tất cả vì chỉ có một model. Test khác có thể đang thay dịch vụ khác."
+          "loi": "You clear the whole table. Other services may also have overrides.|||Bạn xóa cả bảng vì chỉ thấy một mô hình. Test khác có thể đang thay dịch vụ khác."
         },
         {
-          "loi": "You call the replacement while registering it. <code>FastAPI</code> needs the provider.|||Bạn gọi hàm thay thế ngay khi đăng ký. <code>FastAPI</code> cần hàm cấp dependency."
+          "loi": "You call the fake when registering it. FastAPI needs the provider itself.|||Bạn gọi hàm thay thế lúc gán vì muốn lấy kết quả. FastAPI cần hàm cấp dependency."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Ngan checks repair advice history. User b can see a's session. Other customers' details could leak.</p><h4>What you have</h4><p>viewer simulates a verified identity. private skips the ownership check.</p><h4>Requirements</h4><ul><li>Fix <code>GET /private/{owner}</code> <code>with</code> string viewer.</li><li>Return 200 <code>with</code> <code>{\"owner\": \"a\"}</code> for owner a and 404 <code>with</code> <code>{\"detail\": \"missing\"}</code> for others.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /private/a?viewer=a</code></td><td><code>200 · {\"owner\":\"a\"}</code></td></tr><tr><td><code>GET /private/a?viewer=b</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /private/a?viewer=a for 200 {\"owner\":\"a\"}.</p>",
-      "problemHtmlVi": "<p>Ngân kiểm lịch sử tư vấn sửa xe. Người dùng b nhìn thấy phiên của a. Khách có thể đọc thông tin của người khác.</p><h4>Đã có sẵn</h4><p>viewer mô phỏng danh tính đã xác thực. private đang bỏ qua phép kiểm chủ.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /private/{owner}</code> nhận viewer chuỗi.</li><li>Trả 200 với <code>{\"owner\": \"a\"}</code> cho chủ a, còn người khác nhận 404 với <code>{\"detail\": \"missing\"}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /private/a?viewer=a</code></td><td><code>200 · {\"owner\":\"a\"}</code></td></tr><tr><td><code>GET /private/a?viewer=b</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /private/a?viewer=a để thấy 200 {\"owner\":\"a\"}.</p>",
+      "problemHtml": "<p>Ngan checks a repair assistant using two customer accounts. Account B can open A's session. That could expose private contact details and appointments.</p><h4>What you have</h4><p>The path gives the owner and the query simulates a verified viewer. The current route skips the ownership check.</p><h4>Requirements</h4><ul><li>Fix <code>GET /private/{owner}</code> with string query <code>viewer</code>.</li><li>For matching names return 200 with the owner, such as <code>{\"owner\": \"a\"}</code>. Otherwise return 404 with <code>{\"detail\": \"missing\"}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /private/a?viewer=a</code></td><td><code>200 · {\"owner\":\"a\"}</code></td></tr><tr><td><code>GET /private/a?viewer=b</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /private/a?viewer=a</code> for <code>200 {\"owner\":\"a\"}</code>.</p>",
+      "problemHtmlVi": "<p>Ngân kiểm lịch sử tư vấn sửa xe. Khi thử bằng tài khoản B, cô vẫn mở được phiên của A. Nếu lỗi này lên quầy, khách có thể xem thông tin liên hệ và lịch hẹn của người khác.</p><h4>Đã có sẵn</h4><p><code>viewer</code> giả lập danh tính đã xác thực. <code>owner</code> đến từ đường dẫn, còn hàm <code>private</code> hiện bỏ qua phép so sánh hai tên.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /private/{owner}</code> nhận query <code>viewer</code> dạng chuỗi.</li><li>Khi hai tên khớp, trả 200 với tên chủ như <code>{\"owner\": \"a\"}</code>. Nếu khác, trả 404 với <code>{\"detail\": \"missing\"}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /private/a?viewer=a</code></td><td><code>200 · {\"owner\":\"a\"}</code></td></tr><tr><td><code>GET /private/a?viewer=b</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /private/a?viewer=a</code> để thấy <code>200 {\"owner\":\"a\"}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,8 +237,8 @@
         }
       ],
       "hintsJson": [
-        "How must the names relate?|||Hai tên phải có quan hệ gì?",
-        "Check before returning data.|||Kiểm trước khi trả dữ liệu."
+        "Does the path identify the viewer or the owner?|||Đường dẫn cho biết ai đang xem hay ai sở hữu dữ liệu?",
+        "Check the two values before building the response.|||Hãy kiểm hai giá trị trước khi tạo JSON."
       ],
       "starterCodeJson": [
         {
@@ -254,8 +254,8 @@
           "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\n\n\n@app.get(\"/private/{owner}\")\ndef private(owner: str, viewer: str):\n    if owner != viewer:\n        raise HTTPException(404, \"missing\")\n    return {\"owner\": owner}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler compares a <code>with</code> b and returns 404. Matching a <code>with</code> a returns the owner.</p>\n<p>A valid path alone is insufficient. Ngan could return someone else's session.</p>\n<p>The query is a simulation. Real servers derive identity from a session and check every record.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm so a với b và trả 404. Với a và a, nó trả tên chủ.</p>\n<p>Kiểm đường dẫn đúng chưa đủ vì ai cũng có thể biết mã. Ngân sẽ gửi nhầm phiên.</p>\n<p>Bài dùng query giả lập. Máy thật lấy danh tính từ phiên và kiểm quyền trên mỗi bản ghi.</p>",
+      "solutionExplanationHtml": "<p>A request from B for A's session fails the ownership check and receives 404. When A reads the same session, the names match and the response contains the owner.</p>\n<p>A valid session identifier alone proves little about access. Another person may know it and receive someone else's record.</p>\n<p>The query is a test stand-in. A real service verifies the caller's session and reads ownership from storage rather than accepting a claimed identity.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi B hỏi phiên A, hai tên khác nhau nên hàm báo 404 trước khi trả dữ liệu. Khi A đọc phiên của mình, phép kiểm qua và JSON chứa tên A.</p>\n<p>Kiểm mã phiên có hợp lệ chưa đủ vì khách có thể biết mã của người khác. Ngân sẽ vẫn gửi nhầm thông tin nếu không đối chiếu người đọc.</p>\n<p>Ở bài này tên đến từ query để dễ thử. Máy thật lấy danh tính từ phiên đã kiểm và tra chủ sở hữu trong kho, không tin tên do khách tự khai.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -307,10 +307,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You check that viewer is nonempty. Other names also qualify.|||Bạn chỉ kiểm viewer có chữ. Tên khác vẫn có chữ."
+          "loi": "You accept any nonempty viewer. Other users have names too.|||Bạn chỉ kiểm <code>viewer</code> có chữ vì muốn loại lượt ẩn danh. Người khác cũng có tên."
         },
         {
-          "loi": "You use 403 for clarity. The contract hides existence <code>with</code> 404.|||Bạn trả 403 để dễ hiểu. Hợp đồng giấu sự tồn tại bằng 404."
+          "loi": "You use 403 for clarity. This contract conceals existence with 404.|||Bạn dùng 403 để giải thích thiếu quyền. Hợp đồng dùng 404 để không xác nhận phiên tồn tại."
         }
       ],
       "glossaryJson": []

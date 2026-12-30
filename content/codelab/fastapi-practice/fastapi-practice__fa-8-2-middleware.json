@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Lan tracks circus visitors. He adds a logger at the gate. He wants to count wrong turns too.</p><h4>What you have</h4><p>Middleware trace wraps each request. show adds a mark.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Follow <code>call_next</code> and record each log.</li></ul><pre><code>client.get('/show')\nlog\n\nclient.get('/missing')\nlog\n\nlog</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get('/show')<br>log</code></td><td><code>[\"in\",\"show\",\"out\"]</code></td></tr><tr><td><code>client.get('/missing')<br>log</code></td><td><code>[\"in\",\"out\"]</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Lân đo đường đi của khách trong rạp xiếc. Anh đặt bộ ghi ở cửa. Anh muốn biết người đi nhầm cửa có được đếm không.</p><h4>Đã có sẵn</h4><p>Middleware trace bọc mọi lượt gọi. show ghi thêm một dấu.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo <code>call_next</code> rồi ghi log sau mỗi nhóm.</li></ul><pre><code>client.get('/show')\nlog\n\nclient.get('/missing')\nlog\n\nlog</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get('/show')<br>log</code></td><td><code>[\"in\",\"show\",\"out\"]</code></td></tr><tr><td><code>client.get('/missing')<br>log</code></td><td><code>[\"in\",\"out\"]</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Lan counts visits to the circus schedule. A mistyped link gives a 404, yet the visit counter goes up. He wants to see which parts of the app handled that request.</p><h4>What you have</h4><p>The middleware <code>trace</code> logs both sides of <code>call_next</code>. Only the <code>/show</code> route adds the mark from <code>show</code>.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Follow each group through to the final read of <code>log</code>. Record the whole list, even when the group makes no request.</li></ul><pre><code>client.get('/show')\nlog\n\nclient.get('/missing')\nlog\n\nlog</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /show</code><br><code>log</code></td><td><code>[\"in\",\"show\",\"out\"]</code></td></tr><tr><td><code>GET /missing</code><br><code>log</code></td><td><code>[\"in\",\"out\"]</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Lân muốn đếm khách đến rạp xiếc qua trang xem lịch. Có người gõ sai địa chỉ và nhận 404, nhưng bộ đếm vẫn tăng. Anh đọc lại nhật ký để biết những lượt đó đã đi qua đâu.</p><h4>Đã có sẵn</h4><p><code>trace</code> là middleware, tức lớp chạy quanh yêu cầu. Nó ghi vào <code>log</code> trước và sau <code>call_next</code>. Riêng <code>show</code> ghi thêm dấu khi có người mở <code>/show</code>.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Đọc từng nhóm từ lúc gửi yêu cầu đến lúc xem <code>log</code>. Ghi cả danh sách theo thứ tự, kể cả khi không gọi API.</li></ul><pre><code>client.get('/show')\nlog\n\nclient.get('/missing')\nlog\n\nlog</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /show</code><br><code>log</code></td><td><code>[\"in\",\"show\",\"out\"]</code></td></tr><tr><td><code>GET /missing</code><br><code>log</code></td><td><code>[\"in\",\"out\"]</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Who writes in?|||Ai ghi in?",
-        "Does a missing route call show?|||Đường lạ có gọi show không?"
+        "What runs before routing?|||Hàm nào chạy trước khi FastAPI tìm đường dẫn?",
+        "What does `call_next` get for an unknown path?|||Khi không có đường phù hợp, `call_next` vẫn nhận được gì?"
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nlog = []\n\n\n@app.middleware(\"http\")\nasync def trace(request, call_next):\n    log.append(\"in\")\n    response = await call_next(request)\n    log.append(\"out\")\n    return response\n\n\n@app.get(\"/show\")\ndef show():\n    log.append(\"show\")\n    return log\n\n\ndef predict():\n    return [[\"in\", \"show\", \"out\"], [\"in\", \"out\"], []]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The first call logs in, show and out. A missing path logs in and out. No request leaves an empty log.</p>\n<p>The <code>JSON</code> looks sufficient because show returns a list. Lan misses the last mark.</p>\n<p>A team can add an outer meter. The last layer added enters first and exits last.</p>",
-      "solutionExplanationHtmlVi": "<p>Lượt show ghi in, show rồi out. Đường lạ chỉ ghi in và out. Nhóm cuối không gọi nên sổ trống.</p>\n<p>Đọc <code>JSON</code> có vẻ đủ vì show trả danh sách. Lân sẽ bỏ sót dấu cuối.</p>\n<p>Đội có thể thêm một lớp đếm ngoài cùng. Lớp thêm cuối sẽ vào trước và ra sau.</p>",
+      "solutionExplanationHtml": "<p>For the first call, <code>trace</code> writes <code>in</code>, the route writes <code>show</code> and the returning response triggers <code>out</code>. The missing route skips <code>show</code> but still logs both outer marks. The last group reads an untouched list.</p>\n<p>The response looks like the log because <code>show</code> returns that very list. Serialization happens before <code>out</code> is appended, so the body misses the last mark.</p>\n<p>The last middleware added wraps earlier layers. A timer added last can include time spent checking permissions.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu ghi <code>in</code> rồi gọi <code>show</code>, sau đó <code>trace</code> ghi <code>out</code>. Lượt thứ hai vẫn đi qua lớp ngoài nhưng không chạy <code>show</code> nên chỉ có <code>in</code> và <code>out</code>. Nhóm cuối không gọi gì nên sổ trống.</p>\n<p>Đọc phần thân trả về từ <code>show</code> có vẻ đủ vì hàm trả chính danh sách ấy. FastAPI đã tạo JSON trước lúc ghi <code>out</code>, nên Lân sẽ bỏ sót dấu cuối.</p>\n<p>Nếu thêm một lớp đếm bên ngoài, lớp đăng ký sau cùng sẽ chạy trước khi vào và sau cùng khi ra. Nhóm có thể dùng thứ tự này để đo cả thời gian kiểm quyền.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You skip out for 404. A response still returns.|||Bạn bỏ out khi gặp 404. Phản hồi vẫn đi ra."
+          "loi": "You omit <code>out</code> because 404 looks like a crash. It is still a response that passes back through <code>trace</code>.|||Bạn bỏ <code>out</code> vì tưởng 404 làm hàm dừng. Đây vẫn là một phản hồi đi ngược qua <code>trace</code>."
         },
         {
-          "loi": "You add the groups because log is shared. Each group starts fresh.|||Bạn cộng dồn vì log dùng chung. Mỗi nhóm bắt đầu mới."
+          "loi": "You carry over a global list. Each group starts a fresh app.|||Bạn cộng dồn vì <code>log</code> là biến toàn cục. Mỗi nhóm nạp lại ứng dụng."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Tu opens a climbing park. One entrance is under repair but visitors keep arriving. He needs to stop that route before ticketing.</p><h4>What you have</h4><p>The open route reports success. <code>JSONResponse</code> builds a direct reply.</p><h4>Requirements</h4><ul><li>Write HTTP <code>middleware</code> block.</li><li>Return 403 <code>with</code> <code>{\"closed\": true}</code> for <code>GET /closed</code>.</li><li>Forward other paths, preserving 200 for /open and 404 for unknown paths.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /open</code></td><td><code>200 · {\"open\":true}</code></td></tr><tr><td><code>GET /closed</code></td><td><code>403 · {\"closed\":true}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /open for 200 {\"open\":true}.</p>",
-      "problemHtmlVi": "<p>Tú mở khu leo núi. Một cửa đang sửa nhưng khách vẫn đến. Tú muốn chặn đường đó trước khi máy xử lý vé.</p><h4>Đã có sẵn</h4><p>Đường open báo mở. <code>JSONResponse</code> tạo phản hồi trực tiếp.</p><h4>Yêu cầu</h4><ul><li>Viết <code>middleware</code> HTTP block.</li><li>Với <code>GET /closed</code>, trả 403 cùng <code>{\"closed\": true}</code>.</li><li>Chuyển mọi đường khác đi tiếp, giữ 200 ở /open và 404 ở đường lạ.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /open</code></td><td><code>200 · {\"open\":true}</code></td></tr><tr><td><code>GET /closed</code></td><td><code>403 · {\"closed\":true}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /open để thấy 200 {\"open\":true}.</p>",
+      "problemHtml": "<p>One climbing entrance is closed for repairs, but people are still booking through an old link. Tu needs to stop those requests before they reach a route. The other entrance must stay open.</p><h4>What you have</h4><p>The route <code>opened</code> serves <code>/open</code>. A middleware can return a <code>JSONResponse</code> directly without running the next handler.</p><h4>Requirements</h4><ul><li>Register HTTP middleware <code>block</code> to inspect the path.</li><li>For <code>GET /closed</code> return 403 with <code>{\"closed\": true}</code> directly.</li><li>Forward other requests. Keep 200 with <code>{\"open\": true}</code> for <code>/open</code> and 404 for missing routes.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /open</code></td><td><code>200 · {\"open\":true}</code></td></tr><tr><td><code>GET /closed</code></td><td><code>403 · {\"closed\":true}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /open</code> for <code>200 {\"open\":true}</code>.</p>",
+      "problemHtmlVi": "<p>Tú điều hành khu leo núi có hai lối vào. Đội bảo trì đã rào một lối nhưng khách vẫn đặt được lượt qua đường dẫn cũ. Tú muốn chặn ngay từ cửa và giữ nguyên dịch vụ ở lối còn lại.</p><h4>Đã có sẵn</h4><p>Hàm <code>opened</code> phục vụ <code>/open</code>. Bạn có thể dùng <code>JSONResponse</code> để trả mã và nội dung trực tiếp từ middleware.</p><h4>Yêu cầu</h4><ul><li>Đăng ký middleware HTTP <code>block</code> để kiểm đường dẫn của yêu cầu.</li><li>Với <code>GET /closed</code>, trả 403 cùng <code>{\"closed\": true}</code> ngay tại middleware.</li><li>Chuyển các đường khác đi tiếp. Giữ <code>/open</code> trả 200 với <code>{\"open\": true}</code> và đường lạ trả 404.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /open</code></td><td><code>200 · {\"open\":true}</code></td></tr><tr><td><code>GET /closed</code></td><td><code>403 · {\"closed\":true}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /open</code> để thấy <code>200 {\"open\":true}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Where is the path?|||Đường dẫn nằm ở đâu?",
-        "Check request.url.path before call_next.|||Kiểm request.url.path trước call_next."
+        "Where does the request store its path?|||Đường dẫn nằm ở thuộc tính nào của yêu cầu?",
+        "Decide whether to call `call_next` before handing off the request.|||Hãy quyết định có gọi `call_next` hay không trước khi chuyển yêu cầu."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\nfrom fastapi.responses import JSONResponse\n\napp = FastAPI()\n\n\n@app.middleware(\"http\")\nasync def block(request, call_next):\n    if request.url.path == \"/closed\":\n        return JSONResponse({\"closed\": True}, status_code=403)\n    return await call_next(request)\n\n\n@app.get(\"/open\")\ndef opened():\n    return {\"open\": True}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The outer layer reads the path. For /closed it returns <code>JSONResponse</code> immediately.</p>\n<p>Raising <code>HTTPException</code> works in routes. Here the handler is inside the layer and visitors may get 500.</p>\n<p>Real gates check individual rights at the route. Middleware suits a full closure.</p>",
-      "solutionExplanationHtmlVi": "<p>Lớp ngoài đọc đường dẫn. Khi thấy /closed, nó trả <code>JSONResponse</code> ngay.</p>\n<p>Ném <code>HTTPException</code> quen thuộc trong endpoint. Ở lớp ngoài khách có thể nhận 500 vì trình xử lý nằm sâu hơn.</p>\n<p>Cửa thật cần kiểm quyền từng khách ở endpoint. Middleware hợp với việc đóng toàn bộ lối vào.</p>",
+      "solutionExplanationHtml": "<p>For <code>/closed</code> the middleware returns 403 immediately. For <code>/open</code> it awaits the next handler and passes back its reply. Unknown paths also continue to the router, which returns 404.</p>\n<p>Raising <code>HTTPException</code> is familiar from route handlers. This middleware sits outside that exception handler, so visitors may see a server error instead of a clear refusal.</p>\n<p>A whole entrance can be closed in middleware. Individual ticket permissions belong closer to the booking route, where a dependency can check each pass.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi thấy <code>request.url.path</code> là <code>/closed</code>, hàm tạo phản hồi 403 và kết thúc. Với <code>/open</code>, nó chờ <code>call_next</code> xử lý rồi trả kết quả của <code>opened</code>. Đường lạ cũng đi tiếp nên FastAPI tự trả 404.</p>\n<p>Trong hàm xử lý đường dẫn, bạn thường ném <code>HTTPException</code>. Middleware này nằm ngoài lớp bắt ngoại lệ đó nên khách có thể nhận 500 thay vì lời từ chối rõ ràng.</p>\n<p>Đóng cả lối vào là việc chung nên đặt ở middleware khá tiện. Khi mỗi khách có quyền khác nhau, đội của Tú có thể kiểm từng thẻ bằng dependency ngay tại đường bán vé.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You block all paths during repairs. The open entrance still works.|||Bạn chặn mọi đường vì đang sửa. Cửa open vẫn hoạt động."
+          "loi": "You block the whole site during repairs. The open entrance still needs bookings.|||Bạn chặn cả trang vì đang sửa một cửa. Khách đi lối mở vẫn cần đặt được lượt."
         },
         {
-          "loi": "You call next first to get a reply. The ticket may already be sold.|||Bạn gọi <code>call_next</code> trước vì cần phản hồi. Vé có thể đã bán."
+          "loi": "You call <code>call_next</code> first to get a response. By then the inner operation may already have run.|||Bạn gọi <code>call_next</code> trước để lấy phản hồi. Lúc ấy thao tác bên trong có thể đã thực hiện xong."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Hoai runs a ferry pass machine. Even errors carry the sales route label. Staff look up the wrong path.</p><h4>What you have</h4><p>stamp gets a response but hard-codes /pass in <code>X-Desk</code>.</p><h4>Requirements</h4><ul><li>Fix stamp to put the actual path in <code>X-Desk</code> on every response.</li><li>Keep <code>GET /pass</code> at 200 <code>with</code> <code>{\"ok\": true}</code> and unknown paths at 404.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get('/pass').headers.get('X-Desk')</code></td><td><code>\"/pass\"</code></td></tr><tr><td><code>client.get('/lost').headers.get('X-Desk')</code></td><td><code>\"/lost\"</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and call GET /pass to see X-Desk set to /pass.</p>",
-      "problemHtmlVi": "<p>Hoài quản lý máy cấp vé ở bến phà. Cả lượt lỗi cũng mang nhãn cửa bán vé. Nhân viên tra nhầm đường khi khách gọi tới.</p><h4>Đã có sẵn</h4><p>stamp đã nhận phản hồi nhưng ghi cố định /pass vào <code>X-Desk</code>.</p><h4>Yêu cầu</h4><ul><li>Sửa stamp để header <code>X-Desk</code> mang đường dẫn thật của mọi yêu cầu.</li><li>Giữ <code>GET /pass</code> trả 200 với <code>{\"ok\": true}</code> và đường lạ trả 404.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get('/pass').headers.get('X-Desk')</code></td><td><code>\"/pass\"</code></td></tr><tr><td><code>client.get('/lost').headers.get('X-Desk')</code></td><td><code>\"/lost\"</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi gọi GET /pass để thấy header X-Desk là /pass.</p>",
+      "problemHtml": "<p>A ferry customer reports a 404 labeled <code>/pass</code>. Hoai tries that route and gets a ticket without trouble. He suspects the label on the error is misleading.</p><h4>What you have</h4><p>The middleware <code>stamp</code> waits for a response and writes <code>X-Desk</code>. It currently uses the ticket route <code>/pass</code> for every request.</p><h4>Requirements</h4><ul><li>Fix <code>stamp</code> so <code>X-Desk</code> holds the actual path even on errors.</li><li>Keep <code>GET /pass</code> at 200 with <code>{\"ok\": true}</code>. The missing <code>/lost</code> route must still give 404.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get('/pass').headers.get('X-Desk')</code></td><td><code>\"/pass\"</code></td></tr><tr><td><code>client.get('/lost').headers.get('X-Desk')</code></td><td><code>\"/lost\"</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and call GET /pass to see X-Desk set to /pass.</p>",
+      "problemHtmlVi": "<p>Hoài nhận cuộc gọi từ khách dùng máy bán vé ở bến phà. Khách đọc nhãn <code>/pass</code> trên phản hồi 404, nhưng Hoài thử đường đó thì máy vẫn bán vé bình thường. Anh nghi nhãn đang ghi sai đường dẫn.</p><h4>Đã có sẵn</h4><p>Middleware <code>stamp</code> chờ phản hồi từ ứng dụng rồi gắn header <code>X-Desk</code>. Dòng gắn nhãn đang dùng cố định <code>/pass</code>, cũng là đường của hàm <code>issue</code>.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>stamp</code> để <code>X-Desk</code> chứa đường dẫn thực tế của từng yêu cầu, kể cả đường lạ.</li><li>Giữ <code>GET /pass</code> trả 200 với <code>{\"ok\": true}</code>. Lượt gọi <code>/lost</code> vẫn nhận 404.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get('/pass').headers.get('X-Desk')</code></td><td><code>\"/pass\"</code></td></tr><tr><td><code>client.get('/lost').headers.get('X-Desk')</code></td><td><code>\"/lost\"</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi gọi GET /pass để thấy header X-Desk là /pass.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,8 +237,8 @@
         }
       ],
       "hintsJson": [
-        "Which path gets mislabeled?|||Đường nào đang bị ghi sai?",
-        "Use the current request.|||Hãy lấy đường dẫn từ request của lượt hiện tại."
+        "What does the middleware still have when the response comes back?|||Khi hàm nhận phản hồi, nó còn giữ đối tượng nào từ lúc vào?",
+        "Read the path from `request.url` without the query string.|||Hãy đọc phần đường dẫn của `request.url`, bỏ qua query."
       ],
       "starterCodeJson": [
         {
@@ -254,8 +254,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.middleware(\"http\")\nasync def stamp(request, call_next):\n    response = await call_next(request)\n    response.headers[\"X-Desk\"] = request.url.path\n    return response\n\n\n@app.get(\"/pass\")\ndef issue():\n    return {\"ok\": True}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The /lost call passes through stamp and gets 404. The function adds /lost to its header.</p>\n<p>A constant works when testing sales alone. Hoai sees the success label on a failure.</p>\n<p>Full stream timing needs the final ASGI send. The body can still be running when <code>call_next</code> returns.</p>",
-      "solutionExplanationHtmlVi": "<p>Lượt /lost đi qua stamp và nhận 404. Hàm gắn /lost vào header trước khi trả cho máy.</p>\n<p>Ghi cố định có vẻ đúng khi chỉ thử cửa bán vé. Khi tra lỗi, Hoài lại thấy nhãn của lượt thành công.</p>\n<p>Đo thời gian cả luồng cần theo dõi lần gửi cuối ở tầng ASGI. Lúc <code>call_next</code> trả về, phần thân có thể vẫn đang chạy.</p>",
+      "solutionExplanationHtml": "<p>The router sends a 404 back to <code>stamp</code> for <code>/lost</code>. The middleware copies <code>request.url.path</code> into the header and returns the response. The same line labels successful ticket requests correctly.</p>\n<p>A constant passes every test of the ticket route alone. When a customer follows a broken link, Hoai investigates the wrong endpoint.</p>\n<p>The response headers are ready when <code>call_next</code> returns. Measuring a whole download requires watching the final ASGI body send, since the stream may still be running.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt <code>/lost</code> đi vào <code>stamp</code> rồi nhận phản hồi 404 từ bộ định tuyến. Hàm lấy <code>request.url.path</code> và gắn <code>/lost</code> vào header trước khi trả về. Với <code>/pass</code>, cùng dòng lệnh đó ghi đúng nhãn bán vé.</p>\n<p>Ghi cố định có vẻ hợp lý khi chỉ thử đường bán vé. Đến lúc khách gọi nhầm đường, Hoài sẽ tra một lượt thành công và bỏ qua lỗi thật.</p>\n<p>Đọc header lúc <code>call_next</code> trả về là đủ cho bài này. Nếu muốn đo thời gian tải cả tệp, đội cần theo dõi lần gửi thân cuối ở tầng ASGI vì dữ liệu có thể vẫn đang truyền.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -307,10 +307,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You change <code>JSON</code> to show the path. The desk reads a header.|||Bạn sửa <code>JSON</code> để thêm đường dẫn. Quầy đọc header."
+          "loi": "You put the path in JSON for visibility. The desk reads a header.|||Bạn thêm đường dẫn vào JSON vì khách cần đọc nó. Máy quầy đang tìm trong header."
         },
         {
-          "loi": "You tag only 200. Hoai also needs 404.|||Bạn chỉ gắn nhãn cho 200. Hoài cần cả lỗi 404."
+          "loi": "You label successful calls because they matched. Hoai needs the label most on a 404.|||Bạn chỉ gắn nhãn khi thấy 200 vì đường đã khớp. Hoài cần nhãn nhất khi gặp 404."
         }
       ],
       "glossaryJson": []

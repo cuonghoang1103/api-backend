@@ -73,7 +73,7 @@ with TestClient(app, raise_server_exceptions=False) as client:
     print(response.status_code, response.text)
 `;
 const local = (call, status) => {
-  return 'Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử '+call+' để thấy '+status+'.|Save main.py, run fastapi dev, open /docs and try '+call+' for '+status+'.';
+  return 'Trên máy mình, lưu `main.py`, chạy `fastapi dev`, mở `/docs` rồi thử `'+call+'` để thấy `'+status+'`.|Save `main.py`, run `fastapi dev`, open `/docs` and try `'+call+'` for `'+status+'`.';
 };
 const ask = call => {
   const [expr, expected, setup='', label] = call;
@@ -86,7 +86,8 @@ const ask = call => {
 // Mỗi bài khai báo mô tả, yêu cầu, hai gợi ý, ba đoạn giải thích và hai lỗi.
 export function task(ten, source, cases, changes, opts = {}) {
   const [name, en] = pair(ten);
-  const code = (source.includes('HTTPException') ? app : 'from fastapi import FastAPI\napp = FastAPI()\n') + source;
+  const imports = source.includes('HTTPException') ? app : 'from fastapi import FastAPI\napp = FastAPI()\n';
+  const code = imports + source;
   const read = !changes;
   const [story, ready, rules, first, second, flow, failure, advice, ...errors] = opts.prose ?? descriptions.get(name);
   const [viRules, enRules] = pair(rules).map(text => text.split('~'));
@@ -101,15 +102,15 @@ export function task(ten, source, cases, changes, opts = {}) {
   }
   if (checks.length < 3 || !alt || !bad2) throw Error(name);
   const answer = read ? code + '\n\ndef predict():\n    return ' + py(cases.map(c=>c[1])) + '\n' : code;
-  const start = read ? code + '\n\ndef predict():\n    return []\n' : opts.fix ? replace(code,bad1) : opts.start ?? code.split(/\n(?=@app\.)/)[0]+'\n';
+  const start = read ? code + '\n\ndef predict():\n    return []\n' : opts.fix ? replace(code,bad1) : opts.start ? imports + opts.start : code.split(/\n(?=@app\.)/)[0]+'\n';
   const values = cases.map(c=>c[1]);
   const distinct = [...new Map(values.map(v=>[json(v),v])).values()];
   const wrong = read ? distinct.slice(0,2).map(v=>values.map(()=>v)) : [bad1,bad2];
   if(wrong.length!==2) throw Error(name);
   const other = read ? code + '\n\ndef predict():\n    return list((' + cases.map(c=>py(c[1])).join(', ') + '))\n' : replace(answer,alt);
   const learn = read ? [
-    'Giữ nguyên API. Trong `predict()`, trả về danh sách ba kết quả theo thứ tự.|Keep the API intact. Return the three results in order from `predict()`.',
-    'Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.|Each group starts with a fresh app. Read the lines in order and use the last line’s result.',
+    'Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà `predict()` trả về.|Predict the result of each command below. Put the three results in the list returned by `predict()`.',
+    'Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.|Each group starts with a fresh app. Follow the lines in order and record the last result.',
     ...req,
   ] : req;
   const options = opts.groups;
@@ -129,7 +130,7 @@ export function task(ten, source, cases, changes, opts = {}) {
     viDu:[{input:checks[0][1][0],output:checks[0][2].mong}],
   });
   d.goiY = [first, second].map(text => {
-    const [vi, en] = pair(text.replaceAll('`', ''));
+    const [vi, en] = pair(text);
     return { vi, en };
   });
   d.the=['fastapi','python'];
@@ -157,8 +158,12 @@ export function task(ten, source, cases, changes, opts = {}) {
     const para = x=>'<p>'+md(pair(x)[i])+'</p>';
     const rows = (opts.examples ?? cases.slice(0, 2)).map(([expr,v,setup,label,example])=>{
       const sent = example ?? label ?? [setup, expr].filter(Boolean).join('\n');
+      const lines = sent.split('\n').map(line => {
+        const http = line.match(/^client\.(get|post|delete|patch|put)\((['"])([^'"]+)\2\)$/);
+        return http ? http[1].toUpperCase() + ' ' + http[3] : line;
+      });
       const received = Array.isArray(v)&&typeof v[0]==='number'&&v[0]>=100 ? v[0]+' · '+json(v[1]):json(v);
-      return '<tr><td><code>'+esc(sent).replaceAll('\n','<br>')+'</code></td><td><code>'+esc(received)+'</code></td></tr>';
+      return '<tr><td><code>'+lines.map(esc).join('</code><br><code>')+'</code></td><td><code>'+esc(received)+'</code></td></tr>';
     }).join('');
     const commands=read?'<pre><code>'+esc(checks.map(c=>c[1][0]).join('\n\n'))+'</code></pre>':'';
     const tail=read?'':para(opts.tryIt??local(sample, cases[0][1][0]+' '+json(cases[0][1][1])));

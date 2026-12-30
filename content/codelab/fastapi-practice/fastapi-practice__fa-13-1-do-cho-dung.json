@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>My measures a delivery planner. Its first lookup loads data. She needs the maximum after warmup.</p><h4>What you have</h4><p>times holds four durations in milliseconds. skip counts initial samples to omit.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Trace the times slice and record <code>GET /warm</code> numbers.</li></ul><pre><code>client.get(\"/warm?skip=0\").json()\n\nclient.get(\"/warm?skip=1\").json()\n\nclient.get(\"/warm?skip=2\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/warm?skip=0\").json()</code></td><td><code>90</code></td></tr><tr><td><code>client.get(\"/warm?skip=1\").json()</code></td><td><code>4</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Mỹ đo máy tìm tuyến giao hàng. Lượt đầu chậm vì máy nạp dữ liệu. Cô cần biết số lớn nhất sau khi bỏ lượt khởi động.</p><h4>Đã có sẵn</h4><p>times chứa bốn thời gian theo mili giây. skip là số lượt đầu bỏ qua.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo lát cắt times rồi ghi số từ <code>GET /warm</code>.</li></ul><pre><code>client.get(\"/warm?skip=0\").json()\n\nclient.get(\"/warm?skip=1\").json()\n\nclient.get(\"/warm?skip=2\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/warm?skip=0\").json()</code></td><td><code>90</code></td></tr><tr><td><code>client.get(\"/warm?skip=1\").json()</code></td><td><code>4</code></td></tr></tbody></table>",
+      "problemHtml": "<p>The first driver to look up a route after a restart has to wait for the map to load. My wants to know how long the next drivers might wait. She runs the same search four times and keeps the results in order.</p><h4>What you have</h4><p>The list <code>times</code> holds the four timings in milliseconds. The <code>skip</code> parameter on <code>GET /warm</code> tells <code>warm</code> how many early runs to leave out.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Each result is an integer. Work out which values are in <code>times[skip:]</code> before taking the maximum.</li></ul><pre><code>client.get(\"/warm?skip=0\").json()\n\nclient.get(\"/warm?skip=1\").json()\n\nclient.get(\"/warm?skip=2\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/warm?skip=0\").json()</code></td><td><code>90</code></td></tr><tr><td><code>client.get(\"/warm?skip=1\").json()</code></td><td><code>4</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Mỹ đo thời gian tìm tuyến giao hàng ngay sau khi khởi động máy. Lần đầu ứng dụng phải nạp bản đồ nên tài xế đợi lâu hơn hẳn. Cô muốn biết liệu những người tra tuyến tiếp theo có phải đợi lâu như vậy không.</p><h4>Đã có sẵn</h4><p>Danh sách <code>times</code> ghi bốn thời gian tính bằng mili giây. Khi gọi <code>GET /warm</code>, bạn truyền <code>skip</code> để cho <code>warm</code> biết cần bỏ qua bao nhiêu lượt đầu.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Mỗi kết quả là một số nguyên. Hãy đọc lát cắt <code>times[skip:]</code> trước khi tính giá trị lớn nhất.</li></ul><pre><code>client.get(\"/warm?skip=0\").json()\n\nclient.get(\"/warm?skip=1\").json()\n\nclient.get(\"/warm?skip=2\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/warm?skip=0\").json()</code></td><td><code>90</code></td></tr><tr><td><code>client.get(\"/warm?skip=1\").json()</code></td><td><code>4</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Where is the maximum?|||Giá trị lớn nhất ở vị trí nào?",
-        "What remains after skipping two?|||Bỏ hai lượt còn gì?"
+        "How far does a slice extend when there is nothing after the colon?|||Dấu hai chấm sau `skip` cho biết lát cắt kết thúc ở đâu?",
+        "Does the 90 ms run survive a skip of zero?|||Lượt đo 90 còn nằm trong danh sách khi `skip` bằng 0 không?"
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\ntimes = [90, 2, 3, 4]\n\n\n@app.get(\"/warm\")\ndef warm(skip: int):\n    return max(times[skip:])\n\n\ndef predict():\n    return [90, 4, 4]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The first call gives 90. Skipping one leaves 2, 3, 4 <code>with</code> maximum 4. Skipping two still gives 4.</p>\n<p>Including startup seems fair. My would report much slower steady operation.</p>\n<p>This uses sample timings. Record startup and steady performance separately.</p>",
-      "solutionExplanationHtmlVi": "<p>Lượt đầu lấy 90. Bỏ một lượt còn 2, 3, 4 nên lấy 4. Bỏ hai lượt vẫn có 4.</p>\n<p>Gộp lần khởi động vào phép đo thường có vẻ công bằng. Mỹ sẽ báo chậm hơn nhiều so với các lượt sau.</p>\n<p>Bài dùng số đo mẫu. Nhóm nên ghi riêng thời gian mở máy và thời gian vận hành ổn định.</p>",
+      "solutionExplanationHtml": "<p>The first slice starts at index zero, so <code>max</code> sees all four values and returns 90. The second starts at index one, leaving 2, 3 and 4. The final slice contains 3 and 4, so both of those calls return 4.</p>\n<p>It is tempting to dismiss 90 as an outlier. The first call explicitly keeps it, and it represents a delay a driver really experiences after each restart.</p>\n<p>In production, My can report cold starts separately from searches with a warm cache. If the service restarts often, she should also count how many drivers hit that first slow request.</p>",
+      "solutionExplanationHtmlVi": "<p>Với <code>skip=0</code>, hàm <code>max</code> xét cả bốn lượt nên trả 90. Khi bỏ một lượt, hàm chỉ xét 2, 3 và 4 nên trả 4. Bỏ thêm lượt thứ hai vẫn còn 3 và 4, vì vậy kết quả cuối cũng là 4.</p>\n<p>Mỹ dễ coi 90 là số bất thường rồi bỏ luôn khi đọc báo cáo. Nhưng ở lượt đầu, <code>skip</code> bằng 0 nên hàm giữ số đó. Nếu bỏ qua nó, cô sẽ bỏ sót đúng khoảng chờ mà tài xế đầu tiên gặp mỗi sáng.</p>\n<p>Khi đo dịch vụ thật, nhóm của Mỹ có thể ghi riêng thời gian khởi động và thời gian sau khi bản đồ đã nằm trong bộ nhớ. Nếu máy thường xuyên khởi động lại, nhóm còn cần biết bao nhiêu khách gặp lượt chậm đầu tiên.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You choose 3 after skipping two. The handler takes the maximum.|||Bạn chọn 3 vì bỏ hai lượt. Hàm lấy lớn nhất."
+          "loi": "You pick 3 because it is first after two skips. The maximum also considers the 4 that follows.|||Bạn lấy 3 vì đó là số đầu còn lại sau khi bỏ hai lượt. Hàm <code>max</code> vẫn xét cả số 4 phía sau."
         },
         {
-          "loi": "You always discard 90 as an outlier. skip=0 retains it.|||Bạn loại luôn 90 vì là ngoại lệ. Lượt skip=0 vẫn giữ nó."
+          "loi": "You read <code>skip=1</code> as keeping one sample. It drops one and keeps the rest.|||Bạn tưởng <code>skip=1</code> giữ lại đúng một số. Lát cắt này bỏ một số và giữ phần còn lại."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Ha measures a parking finder. Most replies are fast. The mean hides a few slow ones.</p><h4>What you have</h4><p>values contains comma-separated integers. ceil rounds up.</p><h4>Requirements</h4><ul><li>Write <code>GET /stats</code> for nonempty values.</li><li>Sort ascending and use rank ceil(n × p / 100) starting at one for each p.</li><li>Return 200 <code>with</code> <code>p50</code>, <code>p95</code> and <code>p99</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /stats?values=90,2,3,4</code></td><td><code>200 · {\"p50\":3,\"p95\":90,\"p99\":90}</code></td></tr><tr><td><code>GET /stats?values=9,1,5</code></td><td><code>200 · {\"p50\":5,\"p95\":9,\"p99\":9}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /stats?values=90,2,3,4 for 200 {\"p50\":3,\"p95\":90,\"p99\":90}.</p>",
-      "problemHtmlVi": "<p>Hà đo API tìm bến đỗ xe. Phần lớn khách nhận câu trả lời nhanh. Một vài lượt rất chậm bị số trung bình che mất.</p><h4>Đã có sẵn</h4><p>values chứa các số nguyên cách nhau bằng dấu phẩy. ceil làm tròn lên.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /stats</code> nhận values không rỗng.</li><li>Sắp số tăng dần. Với mỗi phần trăm p, lấy phần tử hạng ceil(n × p / 100) tính từ 1.</li><li>Trả 200 với ba trường <code>p50</code>, <code>p95</code>, <code>p99</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /stats?values=90,2,3,4</code></td><td><code>200 · {\"p50\":3,\"p95\":90,\"p99\":90}</code></td></tr><tr><td><code>GET /stats?values=9,1,5</code></td><td><code>200 · {\"p50\":5,\"p95\":9,\"p99\":9}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /stats?values=90,2,3,4 để thấy 200 {\"p50\":3,\"p95\":90,\"p99\":90}.</p>",
+      "problemHtml": "<p>Most drivers see parking options in time to turn into the lot. A few get the answer after they have already passed the entrance. Ha wants to see how much longer those drivers wait than a typical driver.</p><h4>What you have</h4><p>The starter imports <code>ceil</code> to round a number up. The timings arrive as text like <code>90,2,3,4</code> and represent milliseconds.</p><h4>Requirements</h4><ul><li>Write <code>stats</code> for <code>GET /stats</code>. The query parameter <code>values</code> contains one or more comma-separated integers.</li><li>Convert the values to integers and sort them from small to large. Multiply the count by each percentage, divide by 100 and round up to get the rank.</li><li>Return 200 with the values at the 50%, 95% and 99% ranks under <code>p50</code>, <code>p95</code> and <code>p99</code>. Start counting ranks at one.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /stats?values=90,2,3,4</code></td><td><code>200 · {\"p50\":3,\"p95\":90,\"p99\":90}</code></td></tr><tr><td><code>GET /stats?values=9,1,5</code></td><td><code>200 · {\"p50\":5,\"p95\":9,\"p99\":9}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /stats?values=90,2,3,4</code> for <code>200 {\"p50\":3,\"p95\":90,\"p99\":90}</code>.</p>",
+      "problemHtmlVi": "<p>Hà phụ trách API tìm chỗ đỗ xe. Điện thoại của khách thường hiện kết quả ngay, nhưng có người chờ lâu đến mức lái qua cả lối rẽ. Hà muốn biết các lượt chậm nhất kéo dài bao lâu vì con số trung bình che mất sự khác biệt đó.</p><h4>Đã có sẵn</h4><p>Ứng dụng đã có hàm <code>ceil</code> để làm tròn lên. Bạn sẽ nhận các thời gian tính bằng mili giây dưới dạng chuỗi, chẳng hạn <code>90,2,3,4</code>.</p><h4>Yêu cầu</h4><ul><li>Viết <code>stats</code> cho <code>GET /stats</code>, nhận tham số <code>values</code> gồm ít nhất một số nguyên, các số cách nhau bằng dấu phẩy.</li><li>Chuyển các số sang kiểu <code>int</code> rồi sắp tăng dần. Với mỗi mức phần trăm, tính hạng bằng cách nhân số lượt với mức đó, chia cho 100 rồi làm tròn lên.</li><li>Trả 200 với JSON gồm <code>p50</code>, <code>p95</code> và <code>p99</code>, lần lượt là số ở hạng tính được cho 50%, 95% và 99%. Hạng đầu tiên là 1.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /stats?values=90,2,3,4</code></td><td><code>200 · {\"p50\":3,\"p95\":90,\"p99\":90}</code></td></tr><tr><td><code>GET /stats?values=9,1,5</code></td><td><code>200 · {\"p50\":5,\"p95\":9,\"p99\":9}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /stats?values=90,2,3,4</code> để thấy <code>200 {\"p50\":3,\"p95\":90,\"p99\":90}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Which index is rank two?|||Hạng thứ hai có chỉ số nào?",
-        "Convert text to integers before sorting.|||Chuyển chuỗi thành số trước khi sắp."
+        "How many of four samples do you need to cover at least 95%?|||Trong bốn lượt, cần lấy bao nhiêu lượt để có ít nhất 95% số mẫu?",
+        "Which Python index holds the item ranked first?|||Hạng thứ nhất nằm ở chỉ số nào trong danh sách Python?"
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from math import ceil\n\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/stats\")\ndef stats(values: str):\n    samples = sorted(int(item) for item in values.split(\",\"))\n\n    def rank(percent):\n        return samples[ceil(len(samples) * percent / 100) - 1]\n\n    return {\"p50\": rank(50), \"p95\": rank(95), \"p99\": rank(99)}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The sorted values are 2, 3, 4, 90. Rank two gives 3 for <code>p50</code>. Both later ranks give 90.</p>\n<p>Sorting text seems enough for a query. Then 10 comes before 2 and the percentile is wrong.</p>\n<p>The lab uses the nearest rank rounded up. Real measurements need repeated runs and variation estimates.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm sắp 2, 3, 4, 90. Hạng 50% là 2 nên lấy 3. Hai hạng cuối đều lấy 90.</p>\n<p>Sắp chuỗi có vẻ đủ vì đầu vào là chữ. Số 10 sẽ đứng trước 2 và Hà báo sai phân vị.</p>\n<p>Bài dùng hạng gần nhất theo quy tắc làm tròn lên. Đo thật cần nhiều lượt và báo cả độ nhiễu giữa các lần chạy.</p>",
+      "solutionExplanationHtml": "<p>After splitting and sorting, the handler has 2, 3, 4 and 90. Half the observations fit within the first two positions, so <code>rank</code> returns 3 at index one. Both higher percentages round up to rank four and give 90.</p>\n<p>Sorting first and converting later seems harmless. Text order puts 10 before 2, so the report can give Ha the wrong cutoff for most drivers.</p>\n<p>Four samples let one slow lookup determine both upper percentiles. Ha needs more observations and a documented ranking rule to compare releases fairly.</p>",
+      "solutionExplanationHtmlVi": "<p>Hàm tách chuỗi rồi sắp các số thành 2, 3, 4 và 90. Với 50%, hạng là 2 nên <code>rank</code> lấy số 3 ở chỉ số 1. Hai mức 95% và 99% đều phải làm tròn lên hạng 4, vì vậy cả hai cho 90.</p>\n<p>Vì dữ liệu đến dưới dạng chữ, bạn có thể nghĩ cứ sắp trước rồi đổi kiểu sau cũng được. Khi có cả 10 và 2, cách ấy đặt 10 trước 2. Hà sẽ báo sai thời gian mà đa số tài xế phải chờ.</p>\n<p>Với bốn mẫu, chỉ một lượt chậm đã quyết định cả hai phân vị cao. Khi đo thật, Hà cần nhiều lượt hơn và phải ghi cách tính phân vị để đồng nghiệp so được kết quả giữa hai bản.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You use rank as the index. Python starts at 0.|||Bạn dùng vị trí hạng làm chỉ số. Danh sách Python bắt đầu ở 0."
+          "loi": "You use the rank as the index. At the last rank that puts you one past the end.|||Bạn dùng hạng làm chỉ số vì cả hai cùng chỉ vị trí. Đến hạng cuối, chỉ số đó đã vượt quá danh sách."
         },
         {
-          "loi": "You drop slow calls to clean data. Ha needs them measured.|||Bạn bỏ lượt chậm để làm sạch dữ liệu. Đó là phần Hà cần đo."
+          "loi": "You drop 90 to tidy the data. That is the delay Ha needs to see.|||Bạn bỏ lượt 90 để tránh số bất thường. Chính lượt đó cho biết có khách đợi lâu hơn hẳn."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Minh measures a hiring FAQ. The test counts only successful requests. The report hides failures.</p><h4>What you have</h4><p>rate receives successes and failures. total skips failures.</p><h4>Requirements</h4><ul><li>Fix <code>GET /rate</code> <code>with</code> nonnegative integer success and failed.</li><li>Return 200 <code>with</code> total across both and failed as the error count.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /rate?success=8&amp;failed=2</code></td><td><code>200 · {\"total\":10,\"failed\":2}</code></td></tr><tr><td><code>GET /rate?success=0&amp;failed=3</code></td><td><code>200 · {\"total\":3,\"failed\":3}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /rate?success=8&amp;failed=2 for 200 {\"total\":10,\"failed\":2}.</p>",
-      "problemHtmlVi": "<p>Minh đo máy trả lời câu hỏi tuyển dụng. Máy thử chỉ đếm lượt thành công. Báo cáo làm người đọc tưởng không có khách nào gặp lỗi.</p><h4>Đã có sẵn</h4><p>rate nhận số lượt thành công và thất bại. total đang bỏ qua lỗi.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /rate</code> nhận success và failed nguyên không âm.</li><li>Trả 200 với total là tổng cả hai và failed là số lỗi.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /rate?success=8&amp;failed=2</code></td><td><code>200 · {\"total\":10,\"failed\":2}</code></td></tr><tr><td><code>GET /rate?success=0&amp;failed=3</code></td><td><code>200 · {\"total\":3,\"failed\":3}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /rate?success=8&amp;failed=2 để thấy 200 {\"total\":10,\"failed\":2}.</p>",
+      "problemHtml": "<p>Three applicants send questions during a busy period and all three requests fail. Minh checks the load report and sees zero requests. He needs the report to count every attempt so the team can see the outage.</p><h4>What you have</h4><p>The test runner passes two counts to <code>rate</code>. The current handler uses <code>success</code> alone as its total even though it also receives <code>failed</code>.</p><h4>Requirements</h4><ul><li>Fix <code>GET /rate</code> for two nonnegative integer query parameters, <code>success</code> and <code>failed</code>.</li><li>Return 200 with the overall count in <code>total</code> and the original failure count in <code>failed</code>. Either input may be zero.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /rate?success=8&amp;failed=2</code></td><td><code>200 · {\"total\":10,\"failed\":2}</code></td></tr><tr><td><code>GET /rate?success=0&amp;failed=3</code></td><td><code>200 · {\"total\":3,\"failed\":3}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /rate?success=8&amp;failed=2</code> for <code>200 {\"total\":10,\"failed\":2}</code>.</p>",
+      "problemHtmlVi": "<p>Minh thử tải hệ thống trả lời câu hỏi tuyển dụng. Hôm máy chủ bận, ba người gửi câu hỏi mà cả ba đều gặp lỗi. Bảng báo cáo lại ghi rằng chưa có ai dùng hệ thống, khiến Minh mất dấu sự cố.</p><h4>Đã có sẵn</h4><p>Hàm <code>rate</code> nhận hai số đếm từ chương trình thử tải. <code>success</code> là số lượt thành công, <code>failed</code> là số lượt thất bại. Bản cũ lấy riêng <code>success</code> làm tổng.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /rate</code> để nhận hai số nguyên không âm <code>success</code> và <code>failed</code> trên URL.</li><li>Trả 200 với JSON có <code>total</code> bằng tổng số lượt và <code>failed</code> bằng số lượt thất bại ban đầu. Vẫn đếm đủ khi một trong hai số bằng 0.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /rate?success=8&amp;failed=2</code></td><td><code>200 · {\"total\":10,\"failed\":2}</code></td></tr><tr><td><code>GET /rate?success=0&amp;failed=3</code></td><td><code>200 · {\"total\":3,\"failed\":3}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /rate?success=8&amp;failed=2</code> để thấy <code>200 {\"total\":10,\"failed\":2}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,8 +237,8 @@
         }
       ],
       "hintsJson": [
-        "Is a failure still a request?|||Lỗi có phải một lượt gọi không?",
-        "Try all failures.|||Hãy thử khi mọi lượt đều lỗi."
+        "How many attempts were made if all three failed?|||Nếu cả ba lượt đều hỏng thì có bao nhiêu người đã gửi yêu cầu?",
+        "Which count should Minh divide by to find the failure rate?|||Từ hai số đếm đã có, Minh sẽ lấy số nào làm mẫu số khi tính tỷ lệ lỗi?"
       ],
       "starterCodeJson": [
         {
@@ -254,8 +254,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/rate\")\ndef rate(success: int, failed: int):\n    return {\"total\": success + failed, \"failed\": failed}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Eight successes and two failures give 10 total. The handler keeps failed at 2.</p>\n<p>Success counts show served users. Minh gets a wrong error rate if he uses them as the denominator.</p>\n<p>A closed load generator waits before retrying. A slow server can reduce incoming demand in that test.</p>",
-      "solutionExplanationHtmlVi": "<p>Tám lượt đúng và hai lỗi cho tổng 10. Hàm giữ riêng failed bằng 2.</p>\n<p>Chỉ đếm lượt đúng giúp tính số khách phục vụ. Minh sẽ đánh giá sai tỷ lệ lỗi nếu dùng số đó làm mẫu số.</p>\n<p>Máy phát tải kín chờ phản hồi rồi mới gửi tiếp. Khi máy chậm, phép đo đó có thể giảm cả lượng yêu cầu tới.</p>",
+      "solutionExplanationHtml": "<p>With eight successes and two failures, the handler adds the two counts and reports ten attempts. Keeping <code>failed</code> at two lets Minh see that two out of ten requests failed. The same addition works when every attempt fails.</p>\n<p>Counting only successes makes sense for delivered answers. Using that figure for traffic makes a complete outage look like an empty queue.</p>\n<p>Minh would also compare client timeouts with server logs. A request that fails at the gateway may never reach the app.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi nhận 8 lượt thành công và 2 lượt lỗi, hàm cộng hai nhóm để trả <code>total</code> bằng 10. Nó giữ <code>failed</code> bằng 2, nhờ vậy Minh tính được tỷ lệ lỗi là 2 trên 10. Nếu không có lượt nào thành công, phép cộng vẫn giữ đủ số lượt hỏng.</p>\n<p>Chỉ đếm lượt thành công có vẻ hợp lý khi tính số câu trả lời đã gửi. Nhưng nếu dùng số ấy cho mọi yêu cầu, đợt lỗi toàn bộ sẽ trông như lúc chẳng có khách nào đến.</p>\n<p>Ở dịch vụ thật, Minh còn đối chiếu số lần hết thời gian chờ phía khách với nhật ký máy chủ. Một yêu cầu có thể đã thất bại ở cổng vào trước khi tới được ứng dụng.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -307,10 +307,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You skip failures without timing data. They still count.|||Bạn bỏ mọi lỗi vì không có thời gian đo. Vẫn phải đếm lượt thất bại."
+          "loi": "You clear <code>failed</code> once it is included in the total. Minh still needs that count to calculate the rate.|||Bạn trả 0 cho <code>failed</code> vì đã cộng lỗi vào tổng. Minh vẫn cần số lỗi riêng để tính tỷ lệ."
         },
         {
-          "loi": "You divide for a rate. The task asks for counts.|||Bạn chia cho tổng vì muốn tỷ lệ. Đề yêu cầu số lượt."
+          "loi": "You treat <code>success</code> as the number sent. It counts only requests that worked.|||Bạn coi <code>success</code> là số yêu cầu gửi đi. Nó chỉ đếm những lượt đã thành công."
         }
       ],
       "glossaryJson": []

@@ -37,36 +37,36 @@ def issue():
 `;
 export default lesson("fa-8-2-middleware", "8.2 — Writing middleware", [
   read("Dấu chân|Footsteps", source, [["log",["in","show","out"],"client.get('/show')"],["log",["in","out"],"client.get('/missing')"],["log",[]]], `
-Lân đo đường đi của khách trong rạp xiếc. Anh đặt bộ ghi ở cửa. Anh muốn biết người đi nhầm cửa có được đếm không.|Lan tracks circus visitors. He adds a logger at the gate. He wants to count wrong turns too.
-Middleware trace bọc mọi lượt gọi. show ghi thêm một dấu.|Middleware trace wraps each request. show adds a mark.
-Theo \`call_next\` rồi ghi log sau mỗi nhóm.|Follow \`call_next\` and record each log.
-Ai ghi in?|Who writes in?
-Đường lạ có gọi show không?|Does a missing route call show?
-Lượt show ghi in, show rồi out. Đường lạ chỉ ghi in và out. Nhóm cuối không gọi nên sổ trống.|The first call logs in, show and out. A missing path logs in and out. No request leaves an empty log.
-Đọc \`JSON\` có vẻ đủ vì show trả danh sách. Lân sẽ bỏ sót dấu cuối.|The \`JSON\` looks sufficient because show returns a list. Lan misses the last mark.
-Đội có thể thêm một lớp đếm ngoài cùng. Lớp thêm cuối sẽ vào trước và ra sau.|A team can add an outer meter. The last layer added enters first and exits last.
-Bạn bỏ out khi gặp 404. Phản hồi vẫn đi ra.|You skip out for 404. A response still returns.
-Bạn cộng dồn vì log dùng chung. Mỗi nhóm bắt đầu mới.|You add the groups because log is shared. Each group starts fresh.`),
+Lân muốn đếm khách đến rạp xiếc qua trang xem lịch. Có người gõ sai địa chỉ và nhận 404, nhưng bộ đếm vẫn tăng. Anh đọc lại nhật ký để biết những lượt đó đã đi qua đâu.|Lan counts visits to the circus schedule. A mistyped link gives a 404, yet the visit counter goes up. He wants to see which parts of the app handled that request.
+\`trace\` là middleware, tức lớp chạy quanh yêu cầu. Nó ghi vào \`log\` trước và sau \`call_next\`. Riêng \`show\` ghi thêm dấu khi có người mở \`/show\`.|The middleware \`trace\` logs both sides of \`call_next\`. Only the \`/show\` route adds the mark from \`show\`.
+Đọc từng nhóm từ lúc gửi yêu cầu đến lúc xem \`log\`. Ghi cả danh sách theo thứ tự, kể cả khi không gọi API.|Follow each group through to the final read of \`log\`. Record the whole list, even when the group makes no request.
+Hàm nào chạy trước khi FastAPI tìm đường dẫn?|What runs before routing?
+Khi không có đường phù hợp, \`call_next\` vẫn nhận được gì?|What does \`call_next\` get for an unknown path?
+Lượt đầu ghi \`in\` rồi gọi \`show\`, sau đó \`trace\` ghi \`out\`. Lượt thứ hai vẫn đi qua lớp ngoài nhưng không chạy \`show\` nên chỉ có \`in\` và \`out\`. Nhóm cuối không gọi gì nên sổ trống.|For the first call, \`trace\` writes \`in\`, the route writes \`show\` and the returning response triggers \`out\`. The missing route skips \`show\` but still logs both outer marks. The last group reads an untouched list.
+Đọc phần thân trả về từ \`show\` có vẻ đủ vì hàm trả chính danh sách ấy. FastAPI đã tạo JSON trước lúc ghi \`out\`, nên Lân sẽ bỏ sót dấu cuối.|The response looks like the log because \`show\` returns that very list. Serialization happens before \`out\` is appended, so the body misses the last mark.
+Nếu thêm một lớp đếm bên ngoài, lớp đăng ký sau cùng sẽ chạy trước khi vào và sau cùng khi ra. Nhóm có thể dùng thứ tự này để đo cả thời gian kiểm quyền.|The last middleware added wraps earlier layers. A timer added last can include time spent checking permissions.
+Bạn bỏ \`out\` vì tưởng 404 làm hàm dừng. Đây vẫn là một phản hồi đi ngược qua \`trace\`.|You omit \`out\` because 404 looks like a crash. It is still a response that passes back through \`trace\`.
+Bạn cộng dồn vì \`log\` là biến toàn cục. Mỗi nhóm nạp lại ứng dụng.|You carry over a global list. Each group starts a fresh app.`),
   exercise("Cửa tạm khóa|Locked entrance", door, [get("/open",{open:true}),["GET /closed",[403,{closed:true}]],error("GET /x",404,"Not Found")], [["403","401"],["/closed","/open"],["return await call_next(request)","response = await call_next(request)\n    return response"]], `
-Tú mở khu leo núi. Một cửa đang sửa nhưng khách vẫn đến. Tú muốn chặn đường đó trước khi máy xử lý vé.|Tu opens a climbing park. One entrance is under repair but visitors keep arriving. He needs to stop that route before ticketing.
-Đường open báo mở. \`JSONResponse\` tạo phản hồi trực tiếp.|The open route reports success. \`JSONResponse\` builds a direct reply.
-Viết \`middleware\` HTTP block.~Với \`GET /closed\`, trả 403 cùng \`{"closed": true}\`.~Chuyển mọi đường khác đi tiếp, giữ 200 ở /open và 404 ở đường lạ.|Write HTTP \`middleware\` block.~Return 403 \`with\` \`{"closed": true}\` for \`GET /closed\`.~Forward other paths, preserving 200 for /open and 404 for unknown paths.
-Đường dẫn nằm ở đâu?|Where is the path?
-Kiểm request.url.path trước call_next.|Check request.url.path before call_next.
-Lớp ngoài đọc đường dẫn. Khi thấy /closed, nó trả \`JSONResponse\` ngay.|The outer layer reads the path. For /closed it returns \`JSONResponse\` immediately.
-Ném \`HTTPException\` quen thuộc trong endpoint. Ở lớp ngoài khách có thể nhận 500 vì trình xử lý nằm sâu hơn.|Raising \`HTTPException\` works in routes. Here the handler is inside the layer and visitors may get 500.
-Cửa thật cần kiểm quyền từng khách ở endpoint. Middleware hợp với việc đóng toàn bộ lối vào.|Real gates check individual rights at the route. Middleware suits a full closure.
-Bạn chặn mọi đường vì đang sửa. Cửa open vẫn hoạt động.|You block all paths during repairs. The open entrance still works.
-Bạn gọi \`call_next\` trước vì cần phản hồi. Vé có thể đã bán.|You call next first to get a reply. The ticket may already be sold.`),
+Tú điều hành khu leo núi có hai lối vào. Đội bảo trì đã rào một lối nhưng khách vẫn đặt được lượt qua đường dẫn cũ. Tú muốn chặn ngay từ cửa và giữ nguyên dịch vụ ở lối còn lại.|One climbing entrance is closed for repairs, but people are still booking through an old link. Tu needs to stop those requests before they reach a route. The other entrance must stay open.
+Hàm \`opened\` phục vụ \`/open\`. Bạn có thể dùng \`JSONResponse\` để trả mã và nội dung trực tiếp từ middleware.|The route \`opened\` serves \`/open\`. A middleware can return a \`JSONResponse\` directly without running the next handler.
+Đăng ký middleware HTTP \`block\` để kiểm đường dẫn của yêu cầu.~Với \`GET /closed\`, trả 403 cùng \`{"closed": true}\` ngay tại middleware.~Chuyển các đường khác đi tiếp. Giữ \`/open\` trả 200 với \`{"open": true}\` và đường lạ trả 404.|Register HTTP middleware \`block\` to inspect the path.~For \`GET /closed\` return 403 with \`{"closed": true}\` directly.~Forward other requests. Keep 200 with \`{"open": true}\` for \`/open\` and 404 for missing routes.
+Đường dẫn nằm ở thuộc tính nào của yêu cầu?|Where does the request store its path?
+Hãy quyết định có gọi \`call_next\` hay không trước khi chuyển yêu cầu.|Decide whether to call \`call_next\` before handing off the request.
+Khi thấy \`request.url.path\` là \`/closed\`, hàm tạo phản hồi 403 và kết thúc. Với \`/open\`, nó chờ \`call_next\` xử lý rồi trả kết quả của \`opened\`. Đường lạ cũng đi tiếp nên FastAPI tự trả 404.|For \`/closed\` the middleware returns 403 immediately. For \`/open\` it awaits the next handler and passes back its reply. Unknown paths also continue to the router, which returns 404.
+Trong hàm xử lý đường dẫn, bạn thường ném \`HTTPException\`. Middleware này nằm ngoài lớp bắt ngoại lệ đó nên khách có thể nhận 500 thay vì lời từ chối rõ ràng.|Raising \`HTTPException\` is familiar from route handlers. This middleware sits outside that exception handler, so visitors may see a server error instead of a clear refusal.
+Đóng cả lối vào là việc chung nên đặt ở middleware khá tiện. Khi mỗi khách có quyền khác nhau, đội của Tú có thể kiểm từng thẻ bằng dependency ngay tại đường bán vé.|A whole entrance can be closed in middleware. Individual ticket permissions belong closer to the booking route, where a dependency can check each pass.
+Bạn chặn cả trang vì đang sửa một cửa. Khách đi lối mở vẫn cần đặt được lượt.|You block the whole site during repairs. The open entrance still needs bookings.
+Bạn gọi \`call_next\` trước để lấy phản hồi. Lúc ấy thao tác bên trong có thể đã thực hiện xong.|You call \`call_next\` first to get a response. By then the inner operation may already have run.`),
   fix("Mã trên vé|Ticket header", stamp, [["client.get('/pass').headers.get('X-Desk')","/pass"],["client.get('/lost').headers.get('X-Desk')","/lost"],get("/pass",{ok:true})], [["request.url.path","'/pass'"],["X-Desk","X-Other"],["request.url.path","request.scope['path']"]], `
-Hoài quản lý máy cấp vé ở bến phà. Cả lượt lỗi cũng mang nhãn cửa bán vé. Nhân viên tra nhầm đường khi khách gọi tới.|Hoai runs a ferry pass machine. Even errors carry the sales route label. Staff look up the wrong path.
-stamp đã nhận phản hồi nhưng ghi cố định /pass vào \`X-Desk\`.|stamp gets a response but hard-codes /pass in \`X-Desk\`.
-Sửa stamp để header \`X-Desk\` mang đường dẫn thật của mọi yêu cầu.~Giữ \`GET /pass\` trả 200 với \`{"ok": true}\` và đường lạ trả 404.|Fix stamp to put the actual path in \`X-Desk\` on every response.~Keep \`GET /pass\` at 200 \`with\` \`{"ok": true}\` and unknown paths at 404.
-Đường nào đang bị ghi sai?|Which path gets mislabeled?
-Hãy lấy đường dẫn từ request của lượt hiện tại.|Use the current request.
-Lượt /lost đi qua stamp và nhận 404. Hàm gắn /lost vào header trước khi trả cho máy.|The /lost call passes through stamp and gets 404. The function adds /lost to its header.
-Ghi cố định có vẻ đúng khi chỉ thử cửa bán vé. Khi tra lỗi, Hoài lại thấy nhãn của lượt thành công.|A constant works when testing sales alone. Hoai sees the success label on a failure.
-Đo thời gian cả luồng cần theo dõi lần gửi cuối ở tầng ASGI. Lúc \`call_next\` trả về, phần thân có thể vẫn đang chạy.|Full stream timing needs the final ASGI send. The body can still be running when \`call_next\` returns.
-Bạn sửa \`JSON\` để thêm đường dẫn. Quầy đọc header.|You change \`JSON\` to show the path. The desk reads a header.
-Bạn chỉ gắn nhãn cho 200. Hoài cần cả lỗi 404.|You tag only 200. Hoai also needs 404.`, {sample:"GET /pass",tryIt:"Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi gọi GET /pass để thấy header X-Desk là /pass.|Save main.py, run fastapi dev, open /docs and call GET /pass to see X-Desk set to /pass."})
+Hoài nhận cuộc gọi từ khách dùng máy bán vé ở bến phà. Khách đọc nhãn \`/pass\` trên phản hồi 404, nhưng Hoài thử đường đó thì máy vẫn bán vé bình thường. Anh nghi nhãn đang ghi sai đường dẫn.|A ferry customer reports a 404 labeled \`/pass\`. Hoai tries that route and gets a ticket without trouble. He suspects the label on the error is misleading.
+Middleware \`stamp\` chờ phản hồi từ ứng dụng rồi gắn header \`X-Desk\`. Dòng gắn nhãn đang dùng cố định \`/pass\`, cũng là đường của hàm \`issue\`.|The middleware \`stamp\` waits for a response and writes \`X-Desk\`. It currently uses the ticket route \`/pass\` for every request.
+Sửa \`stamp\` để \`X-Desk\` chứa đường dẫn thực tế của từng yêu cầu, kể cả đường lạ.~Giữ \`GET /pass\` trả 200 với \`{"ok": true}\`. Lượt gọi \`/lost\` vẫn nhận 404.|Fix \`stamp\` so \`X-Desk\` holds the actual path even on errors.~Keep \`GET /pass\` at 200 with \`{"ok": true}\`. The missing \`/lost\` route must still give 404.
+Khi hàm nhận phản hồi, nó còn giữ đối tượng nào từ lúc vào?|What does the middleware still have when the response comes back?
+Hãy đọc phần đường dẫn của \`request.url\`, bỏ qua query.|Read the path from \`request.url\` without the query string.
+Lượt \`/lost\` đi vào \`stamp\` rồi nhận phản hồi 404 từ bộ định tuyến. Hàm lấy \`request.url.path\` và gắn \`/lost\` vào header trước khi trả về. Với \`/pass\`, cùng dòng lệnh đó ghi đúng nhãn bán vé.|The router sends a 404 back to \`stamp\` for \`/lost\`. The middleware copies \`request.url.path\` into the header and returns the response. The same line labels successful ticket requests correctly.
+Ghi cố định có vẻ hợp lý khi chỉ thử đường bán vé. Đến lúc khách gọi nhầm đường, Hoài sẽ tra một lượt thành công và bỏ qua lỗi thật.|A constant passes every test of the ticket route alone. When a customer follows a broken link, Hoai investigates the wrong endpoint.
+Đọc header lúc \`call_next\` trả về là đủ cho bài này. Nếu muốn đo thời gian tải cả tệp, đội cần theo dõi lần gửi thân cuối ở tầng ASGI vì dữ liệu có thể vẫn đang truyền.|The response headers are ready when \`call_next\` returns. Measuring a whole download requires watching the final ASGI body send, since the stream may still be running.
+Bạn thêm đường dẫn vào JSON vì khách cần đọc nó. Máy quầy đang tìm trong header.|You put the path in JSON for visibility. The desk reads a header.
+Bạn chỉ gắn nhãn khi thấy 200 vì đường đã khớp. Hoài cần nhãn nhất khi gặp 404.|You label successful calls because they matched. Hoai needs the label most on a 404.`, {sample:"GET /pass",tryIt:"Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi gọi GET /pass để thấy header X-Desk là /pass.|Save main.py, run fastapi dev, open /docs and call GET /pass to see X-Desk set to /pass."})
 ]);

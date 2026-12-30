@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Nhung places a helper behind a gateway. Requests <code>with</code> a prefix miss the route. She reviews how paths are joined.</p><h4>What you have</h4><p>prefix is the gateway path prefix.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Trace rstrip and record three strings from <code>GET /path</code>.</li></ul><pre><code>client.get(\"/path?prefix=/lab\").json()\n\nclient.get(\"/path?prefix=/lab/\").json()\n\nclient.get(\"/path?prefix=\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/path?prefix=/lab\").json()</code></td><td><code>\"/lab/chat\"</code></td></tr><tr><td><code>client.get(\"/path?prefix=/lab/\").json()</code></td><td><code>\"/lab/chat\"</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Nhung đặt trợ lý sau cổng nội bộ. Khi có tiền tố, trang báo không tìm thấy đường. Cô muốn đọc cách ghép địa chỉ.</p><h4>Đã có sẵn</h4><p>prefix là phần đường dẫn do cổng cấp.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo rstrip rồi ghi ba chuỗi từ <code>GET /path</code>.</li></ul><pre><code>client.get(\"/path?prefix=/lab\").json()\n\nclient.get(\"/path?prefix=/lab/\").json()\n\nclient.get(\"/path?prefix=\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/path?prefix=/lab\").json()</code></td><td><code>\"/lab/chat\"</code></td></tr><tr><td><code>client.get(\"/path?prefix=/lab/\").json()</code></td><td><code>\"/lab/chat\"</code></td></tr></tbody></table>",
+      "problemHtml": "<p>The assistant works at <code>/chat</code> in local tests. Behind a gateway some links lead to a 404. Nhung checks how a trailing slash affects the public path.</p><h4>What you have</h4><p>The prefix comes from the gateway. The function trims the end of that string before appending the chat route.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Follow each prefix through <code>rstrip</code> and record the returned string.</li></ul><pre><code>client.get(\"/path?prefix=/lab\").json()\n\nclient.get(\"/path?prefix=/lab/\").json()\n\nclient.get(\"/path?prefix=\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/path?prefix=/lab\").json()</code></td><td><code>\"/lab/chat\"</code></td></tr><tr><td><code>client.get(\"/path?prefix=/lab/\").json()</code></td><td><code>\"/lab/chat\"</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Nhung đặt trợ lý sau cổng nội bộ. Máy thử gọi được <code>/chat</code>, nhưng khi thêm tiền tố của cổng thì một số liên kết báo 404. Cô muốn xem hàm ghép đường dẫn xử lý dấu gạch cuối ra sao.</p><h4>Đã có sẵn</h4><p><code>prefix</code> là phần đường dẫn do cổng cấp. Hàm <code>path</code> xử lý phần cuối chuỗi rồi nối đường trò chuyện.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Theo từng giá trị <code>prefix</code> qua <code>rstrip</code> rồi ghi chuỗi trả về từ <code>GET /path</code>.</li></ul><pre><code>client.get(\"/path?prefix=/lab\").json()\n\nclient.get(\"/path?prefix=/lab/\").json()\n\nclient.get(\"/path?prefix=\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/path?prefix=/lab\").json()</code></td><td><code>\"/lab/chat\"</code></td></tr><tr><td><code>client.get(\"/path?prefix=/lab/\").json()</code></td><td><code>\"/lab/chat\"</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Which character is removed?|||Dấu nào bị bỏ?",
-        "What happens with an empty prefix?|||Chuỗi trống có thêm dấu gạch không?"
+        "Does the leading slash survive?|||Dấu gạch đầu chuỗi có bị xóa không?",
+        "What can be trimmed from an empty string?|||Chuỗi trống còn gì để bỏ?"
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/path\")\ndef path(prefix: str):\n    return prefix.rstrip(\"/\") + \"/chat\"\n\n\ndef predict():\n    return [\"/lab/chat\", \"/lab/chat\", \"/chat\"]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Both /lab and /lab/ give /lab/chat. An empty prefix gives /chat. Only trailing slashes are removed.</p>\n<p>Direct concatenation looks sufficient. Nhung may create a double slash.</p>\n<p>This is a path model. A real gateway must agree <code>with</code> the app's root_path.</p>",
-      "solutionExplanationHtmlVi": "<p>/lab và /lab/ đều cho /lab/chat. Chuỗi trống cho /chat. Hàm giữ dấu đầu và bỏ dấu cuối.</p>\n<p>Nối trực tiếp có vẻ đủ. Trang của Nhung có thể tạo hai dấu gạch liền nhau.</p>\n<p>Đây là phép ghép giả. Cổng thật phải thống nhất tiền tố với root_path của ứng dụng.</p>",
+      "solutionExplanationHtml": "<p>The first call appends the route to <code>/lab</code>. The second trims the final slash from <code>/lab/</code>, producing the same <code>/lab/chat</code>. An empty prefix gives just <code>/chat</code>.</p>\n<p>Direct concatenation works for a clean prefix. A trailing slash can then produce a double slash and a broken link.</p>\n<p>This is a string model. In production the gateway's prefix handling must agree with the application's <code>root_path</code>. Test links from outside the gateway.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu giữ <code>/lab</code> rồi nối <code>/chat</code>. Lượt hai bỏ dấu cuối của <code>/lab/</code> nên cũng trả <code>/lab/chat</code>. Với chuỗi trống, kết quả chỉ còn <code>/chat</code>.</p>\n<p>Nối trực tiếp chạy tốt khi tiền tố không có dấu cuối. Nếu cổng thêm dấu đó, Nhung sẽ tạo đường có hai dấu liền nhau và có thể nhận 404.</p>\n<p>Bài chỉ ghép chuỗi. Khi triển khai, nhóm cần thống nhất cách cổng bỏ tiền tố với <code>root_path</code> của ứng dụng và kiểm liên kết từ bên ngoài.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You use strip on both ends. The path becomes relative.|||Bạn xóa cả dấu đầu vì dùng strip. Đường sẽ thành tương đối."
+          "loi": "You trim both ends. The result can become a relative path.|||Bạn dùng <code>strip</code> để dọn cả hai đầu. Đường có thể thành tương đối."
         },
         {
-          "loi": "You append chat to every segment. The function appends once.|||Bạn thêm chat vào mọi phần. Hàm chỉ nối một lần."
+          "loi": "You add another separator. The route already starts with one.|||Bạn thêm dấu gạch riêng để phân cách. Phần <code>/chat</code> đã có dấu đầu."
         }
       ],
       "glossaryJson": []
@@ -121,21 +121,21 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Duy prepares a training assistant for release. Login and storage work. The gateway still buffers replies.</p><h4>What you have</h4><p>Three flags simulate stream, storage and login checks.</p><h4>Requirements</h4><ul><li>Write <code>GET /check</code> <code>with</code> boolean stream, db and auth.</li><li>Return 200 <code>with</code> <code>{\"ready\": true}</code> when all pass, <code>false</code> otherwise.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /check?stream=true&amp;db=true&amp;auth=true</code></td><td><code>200 · {\"ready\":true}</code></td></tr><tr><td><code>GET /check?stream=false&amp;db=true&amp;auth=true</code></td><td><code>200 · {\"ready\":false}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /check?stream=true&amp;db=true&amp;auth=true for 200 {\"ready\":true}.</p>",
-      "problemHtmlVi": "<p>Duy chuẩn bị đưa trợ lý học nghề ra ngoài. Đăng nhập và lưu tin đã chạy. Cổng vẫn gom câu trả lời khiến khách đợi lâu.</p><h4>Đã có sẵn</h4><p>Ba cờ mô phỏng kiểm luồng, kho và đăng nhập.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /check</code> với stream, db, auth kiểu boolean.</li><li>Trả 200 với <code>{\"ready\": true}</code> khi cả ba đúng và <code>false</code> trong các trường hợp còn lại.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /check?stream=true&amp;db=true&amp;auth=true</code></td><td><code>200 · {\"ready\":true}</code></td></tr><tr><td><code>GET /check?stream=false&amp;db=true&amp;auth=true</code></td><td><code>200 · {\"ready\":false}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /check?stream=true&amp;db=true&amp;auth=true để thấy 200 {\"ready\":true}.</p>",
+      "problemHtml": "<p>Duy is about to launch a training assistant. Login works and history is saved, but the gateway buffers the whole answer. He wants a checklist that points to each failed check.</p><h4>What you have</h4><p>The three flags represent streaming, storage and authentication checks. A true value means that check passed.</p><h4>Requirements</h4><ul><li>Implement <code>GET /check</code> for three boolean query values in the given order.</li><li>Return 200 with all failed check names in <code>failed</code>. Set <code>ready</code> true only when the list is empty.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /check?stream=true&amp;db=true&amp;auth=true</code></td><td><code>200 · {\"ready\":true,\"failed\":[]}</code></td></tr><tr><td><code>GET /check?stream=false&amp;db=true&amp;auth=true</code></td><td><code>200 · {\"ready\":false,\"failed\":[\"stream\"]}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /check?stream=true&amp;db=true&amp;auth=true</code> for <code>200 {\"ready\":true,\"failed\":[]}</code>.</p>",
+      "problemHtmlVi": "<p>Duy chuẩn bị phát hành trợ lý học nghề. Đăng nhập và lưu tin đã hoạt động nhưng cổng vẫn gom cả câu trả lời, khiến học viên chờ lâu. Duy cần biết chính xác bước nào chưa đạt trước khi cho khách dùng.</p><h4>Đã có sẵn</h4><p>Ba cờ giả lập kết quả kiểm luồng <code>stream</code>, kho <code>db</code> và đăng nhập <code>auth</code>. Cờ đúng nghĩa là đã qua bước kiểm.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /check</code> nhận ba giá trị đúng sai trên URL là <code>stream</code>, <code>db</code>, <code>auth</code>.</li><li>Trả 200 với <code>failed</code> liệt kê tên mọi bước chưa đạt theo thứ tự trên. Đặt <code>ready</code> đúng chỉ khi danh sách rỗng.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /check?stream=true&amp;db=true&amp;auth=true</code></td><td><code>200 · {\"ready\":true,\"failed\":[]}</code></td></tr><tr><td><code>GET /check?stream=false&amp;db=true&amp;auth=true</code></td><td><code>200 · {\"ready\":false,\"failed\":[\"stream\"]}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /check?stream=true&amp;db=true&amp;auth=true</code> để thấy <code>200 {\"ready\":true,\"failed\":[]}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
           "input": "GET /check?stream=true&db=true&auth=true",
-          "output": "[200, {'ready': True}]",
+          "output": "[200, {'ready': True, 'failed': []}]",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "Which checks can fail independently?|||Bước nào có thể hỏng riêng?",
-        "Require all flags to pass.|||Hãy yêu cầu mọi cờ đều đúng."
+        "How many entries should two failures produce?|||Nếu cả kho và đăng nhập hỏng thì cần báo mấy tên?",
+        "Use the failure list to decide readiness.|||Hãy dùng danh sách lỗi để quyết định trạng thái chung."
       ],
       "starterCodeJson": [
         {
@@ -148,11 +148,11 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/check\")\ndef check(stream: bool, db: bool, auth: bool):\n    return {\"ready\": stream and db and auth}\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/check\")\ndef check(stream: bool, db: bool, auth: bool):\n    checks = {\"stream\": stream, \"db\": db, \"auth\": auth}\n    failed = [name for name, passed in checks.items() if not passed]\n    return {\"ready\": not failed, \"failed\": failed}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Buffering makes stream <code>false</code>. Even <code>with</code> two passing checks, the handler reports unready.</p>\n<p>Login and storage may seem enough. Duy misses visible delay.</p>\n<p>Flags stand in for outcomes. A real rehearsal reads chunks through the gateway and checks history after reconnecting.</p>",
-      "solutionExplanationHtmlVi": "<p>Cổng gom dữ liệu nên stream sai. Dù hai cờ kia đúng, hàm vẫn báo chưa sẵn sàng.</p>\n<p>Chỉ thử đăng nhập và lưu tin có vẻ đủ. Duy sẽ bỏ qua độ trễ khách thấy trên trang.</p>\n<p>Cờ chỉ là kết quả giả. Diễn tập thật cần đọc từng mẩu qua đúng cổng và kiểm lịch sử sau khi nối lại.</p>",
+      "solutionExplanationHtml": "<p>A streaming failure leaves just <code>stream</code> in the list and makes readiness false. When all three flags pass, the empty list allows release.</p>\n<p>Login and storage can both pass while the user experience is still broken. Duy would miss the delay before the first word appears.</p>\n<p>The flags stand in for real tests. A release rehearsal should read individual pieces through the public gateway and reload history after disconnecting.</p>",
+      "solutionExplanationHtmlVi": "<p>Hàm xét từng cờ theo thứ tự và thêm tên bước vào <code>failed</code> nếu phép kiểm thất bại. Khi chỉ luồng hỏng, danh sách chứa <code>stream</code> nên hàm trả <code>{\"ready\": false, \"failed\": [\"stream\"]}</code>. Khi cả ba cờ đúng, không có tên nào được giữ nên ứng dụng sẵn sàng.</p>\n<p>Chỉ thử đăng nhập và lưu tin có vẻ đủ vì đều trả thành công. Duy sẽ không phát hiện việc khách phải chờ cả câu mới thấy chữ đầu tiên.</p>\n<p>Ở đây cờ thay cho phép kiểm thật. Nhóm cần đọc từng mẩu qua đúng cổng công khai và tải lại lịch sử sau khi ngắt để xác nhận dữ liệu còn đủ.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -176,7 +176,7 @@
             },
             "goi": "reply(client.get(\"/check?stream=true&db=true&auth=true\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
-            "mongDoi": "[200, {'ready': True}]"
+            "mongDoi": "[200, {'ready': True, 'failed': []}]"
           },
           {
             "kiem": "goi",
@@ -186,7 +186,7 @@
             },
             "goi": "reply(client.get(\"/check?stream=false&db=true&auth=true\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
-            "mongDoi": "[200, {'ready': False}]"
+            "mongDoi": "[200, {'ready': False, 'failed': ['stream']}]"
           },
           {
             "kiem": "goi",
@@ -196,7 +196,7 @@
             },
             "goi": "reply(client.get(\"/check?stream=true&db=false&auth=true\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
-            "mongDoi": "[200, {'ready': False}]"
+            "mongDoi": "[200, {'ready': False, 'failed': ['db']}]"
           },
           {
             "kiem": "goi",
@@ -206,7 +206,7 @@
             },
             "goi": "reply(client.get(\"/check?stream=true&db=true&auth=false\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
-            "mongDoi": "[200, {'ready': False}]"
+            "mongDoi": "[200, {'ready': False, 'failed': ['auth']}]"
           }
         ]
       },
@@ -214,10 +214,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You use or for any good signal. All three must pass.|||Bạn dùng or vì một thành công là tín hiệu tốt. Cả ba đều cần đạt."
+          "loi": "You stop on the first failure. Duy needs every name to assign repairs.|||Bạn dừng ngay khi gặp lỗi đầu vì đã biết chưa sẵn sàng. Duy cần đủ tên để phân công sửa."
         },
         {
-          "loi": "You skip stream because the API returns 200. Success alone does not prove streaming.|||Bạn bỏ stream vì API trả 200. Mã thành công chưa chứng minh có truyền dần."
+          "loi": "You ignore streaming after a 200. Status alone cannot prove incremental delivery.|||Bạn bỏ <code>stream</code> vì API trả 200. Mã đó chưa chứng minh dữ liệu đến từng mẩu."
         }
       ],
       "glossaryJson": []
@@ -234,38 +234,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Oanh adds workers to a design assistant. Stop requests reach another worker. Generation continues despite the button.</p><h4>What you have</h4><p>shared means state is shared. plan uses requested directly.</p><h4>Requirements</h4><ul><li>Fix <code>GET /plan</code> for boolean shared and positive integer requested.</li><li>Return 200 <code>with</code> workers equal to requested for shared state, otherwise 1.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /plan?shared=false&amp;requested=4</code></td><td><code>200 · {\"workers\":1}</code></td></tr><tr><td><code>GET /plan?shared=true&amp;requested=4</code></td><td><code>200 · {\"workers\":4}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /plan?shared=false&amp;requested=4 for 200 {\"workers\":1}.</p>",
-      "problemHtmlVi": "<p>Oanh tăng worker cho trợ lý đồ họa. Lượt dừng đi vào máy khác với lượt tạo ảnh. Khách bấm dừng mà công việc vẫn chạy.</p><h4>Đã có sẵn</h4><p>shared cho biết trạng thái đã dùng chung. plan đang lấy thẳng số requested.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /plan</code> nhận shared boolean và requested nguyên dương.</li><li>Trả 200 với workers bằng requested nếu dùng chung, ngược lại bằng 1.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /plan?shared=false&amp;requested=4</code></td><td><code>200 · {\"workers\":1}</code></td></tr><tr><td><code>GET /plan?shared=true&amp;requested=4</code></td><td><code>200 · {\"workers\":4}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /plan?shared=false&amp;requested=4 để thấy 200 {\"workers\":1}.</p>",
+      "problemHtml": "<p>Oanh scales a design assistant to four workers. A stop request lands on a different process and the image keeps rendering. She wants a deployment plan that accounts for where session state lives.</p><h4>What you have</h4><p>The requested worker count is <code>requested</code>. The flag <code>shared</code> represents shared state. The current plan grants the whole request and computes the remainder from that choice.</p><h4>Requirements</h4><ul><li>Fix <code>GET /plan</code> for boolean <code>shared</code> and positive integer <code>requested</code>.</li><li>Return 200 with the requested number of workers when state is shared and one otherwise. Put the unallocated count in <code>queued</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /plan?shared=false&amp;requested=4</code></td><td><code>200 · {\"workers\":1,\"queued\":3}</code></td></tr><tr><td><code>GET /plan?shared=true&amp;requested=4</code></td><td><code>200 · {\"workers\":4,\"queued\":0}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /plan?shared=false&amp;requested=4</code> for <code>200 {\"workers\":1,\"queued\":3}</code>.</p>",
+      "problemHtmlVi": "<p>Oanh tăng số worker cho trợ lý đồ họa. Khi khách bấm dừng, yêu cầu tới một máy khác với nơi đang tạo ảnh, nên công việc vẫn chạy. Oanh cần giới hạn số worker cho tới khi hệ thống biết chuyển lệnh tới đúng nơi.</p><h4>Đã có sẵn</h4><p><code>requested</code> là số worker mong muốn. <code>shared</code> cho biết các worker có cùng đọc được trạng thái phiên hay không. Bản cũ luôn chọn số mong muốn và tính phần còn chờ từ đó.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /plan</code> nhận <code>shared</code> kiểu boolean và <code>requested</code> nguyên dương.</li><li>Trả 200 với <code>workers</code> bằng <code>requested</code> khi các worker dùng chung trạng thái. Nếu mỗi worker giữ trạng thái riêng, chỉ cấp một worker. Trường <code>queued</code> là số worker chưa được cấp.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /plan?shared=false&amp;requested=4</code></td><td><code>200 · {\"workers\":1,\"queued\":3}</code></td></tr><tr><td><code>GET /plan?shared=true&amp;requested=4</code></td><td><code>200 · {\"workers\":4,\"queued\":0}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /plan?shared=false&amp;requested=4</code> để thấy <code>200 {\"workers\":1,\"queued\":3}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
           "input": "GET /plan?shared=false&requested=4",
-          "output": "[200, {'workers': 1}]",
+          "output": "[200, {'workers': 1, 'queued': 3}]",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "Can a different worker see the session?|||Máy khác có biết phiên đang chạy không?",
-        "Apply a limit when shared is false.|||Chọn giới hạn khi shared sai."
+        "Can another process find the running session?|||Máy khác có nhìn thấy phiên đang chạy không?",
+        "Calculate the remainder after choosing the actual count.|||Hãy tính số chưa cấp sau khi chọn số worker thực tế."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/plan\")\ndef plan(shared: bool, requested: int):\n    return {\"workers\": requested}\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/plan\")\ndef plan(shared: bool, requested: int):\n    workers = requested\n    return {\"workers\": workers, \"queued\": requested - workers}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/plan\")\ndef plan(shared: bool, requested: int):\n    return {\"workers\": requested if shared else 1}\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/plan\")\ndef plan(shared: bool, requested: int):\n    workers = requested if shared else 1\n    return {\"workers\": workers, \"queued\": requested - workers}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>With private state the handler selects one worker despite a request for four. Shared state permits four.</p>\n<p>More workers add capacity. Oanh cannot locate the task if each worker holds private state.</p>\n<p>This assumes one host. Scaling requires routing cancellations to the worker that owns the task.</p>",
-      "solutionExplanationHtmlVi": "<p>Khi trạng thái riêng, hàm chọn một worker dù yêu cầu bốn. Khi đã chia sẻ được, nó trả bốn.</p>\n<p>Tăng worker giúp chịu tải. Nhưng Oanh sẽ không tìm thấy tác vụ cần dừng nếu máy giữ phiên riêng.</p>\n<p>Bài giả định một máy chủ. Khi mở rộng thật, nhóm còn cần cơ chế chuyển lệnh dừng tới đúng tiến trình.</p>",
+      "solutionExplanationHtml": "<p>With private state the plan grants one of four workers and leaves three pending. Shared state permits all four and leaves none pending.</p>\n<p>Extra workers can take more requests. A cancellation that searches local memory alone can leave the customer paying for a canceled image.</p>\n<p>The flag models only part of the design. A real service needs a shared lookup and a way to send cancellation to the worker that owns the task.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi đội cần bốn worker mà mỗi máy chỉ biết các phiên của mình, hàm chọn một worker để mọi lệnh dừng đều đến đúng nơi. Nó lấy 4 trừ 1 và báo ba worker còn chờ. Khi trạng thái được chia sẻ, nó cấp cả bốn nên số chờ là 0.</p>\n<p>Tăng worker giúp nhận nhiều khách hơn. Nếu lệnh dừng chỉ tìm trong bộ nhớ cục bộ, khách vẫn bị tính phí cho ảnh đã yêu cầu hủy.</p>\n<p>Cờ này chỉ mô phỏng một phần kiến trúc. Nhóm thật cần cả nơi tra phiên chung và đường chuyển lệnh dừng tới tiến trình giữ tác vụ.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -289,7 +289,7 @@
             },
             "goi": "reply(client.get(\"/plan?shared=false&requested=4\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
-            "mongDoi": "[200, {'workers': 1}]"
+            "mongDoi": "[200, {'workers': 1, 'queued': 3}]"
           },
           {
             "kiem": "goi",
@@ -299,7 +299,7 @@
             },
             "goi": "reply(client.get(\"/plan?shared=true&requested=4\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
-            "mongDoi": "[200, {'workers': 4}]"
+            "mongDoi": "[200, {'workers': 4, 'queued': 0}]"
           },
           {
             "kiem": "goi",
@@ -309,7 +309,7 @@
             },
             "goi": "reply(client.get(\"/plan?shared=true&requested=2\"))",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
-            "mongDoi": "[200, {'workers': 2}]"
+            "mongDoi": "[200, {'workers': 2, 'queued': 0}]"
           }
         ]
       },
@@ -317,10 +317,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You always use one worker after a failure. Shared state permits scaling.|||Bạn luôn dùng một worker vì đã gặp lỗi. Trạng thái chung cho phép tăng số lượng."
+          "loi": "You always grant one after the outage. Shared state permits scaling.|||Bạn luôn trả một worker vì từng gặp lỗi. Khi dùng chung, kế hoạch cho phép tăng số lượng."
         },
         {
-          "loi": "You count hosts. The limit is on processes.|||Bạn đếm số máy thay vì worker. Bài giới hạn tiến trình."
+          "loi": "You report the whole request as pending. Subtract the granted workers.|||Bạn lấy <code>requested</code> làm số chờ vì đó là nhu cầu. Phải trừ số đã cấp."
         }
       ],
       "glossaryJson": []

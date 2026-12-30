@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Tu accepts animations for an ad board. Some gif files contain text. She checks how the detector works.</p><h4>What you have</h4><p>prefix simulates the first bytes as ASCII.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Trace startswith and record three <code>JSON</code> strings from <code>GET /kind</code>.</li></ul><pre><code>client.get(\"/kind?prefix=GIF89a\").json()\n\nclient.get(\"/kind?prefix=plain\").json()\n\nclient.get(\"/kind?prefix=gif8\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/kind?prefix=GIF89a\").json()</code></td><td><code>\"gif\"</code></td></tr><tr><td><code>client.get(\"/kind?prefix=plain\").json()</code></td><td><code>\"unknown\"</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Tú nhận ảnh động cho bảng quảng cáo. Có tệp mang đuôi gif nhưng chứa văn bản. Cô muốn xem bộ nhận dạng dựa vào đâu.</p><h4>Đã có sẵn</h4><p>prefix mô phỏng phần đầu tệp bằng chữ ASCII.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo startswith rồi ghi ba chuỗi <code>JSON</code> từ <code>GET /kind</code>.</li></ul><pre><code>client.get(\"/kind?prefix=GIF89a\").json()\n\nclient.get(\"/kind?prefix=plain\").json()\n\nclient.get(\"/kind?prefix=gif8\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/kind?prefix=GIF89a\").json()</code></td><td><code>\"gif\"</code></td></tr><tr><td><code>client.get(\"/kind?prefix=plain\").json()</code></td><td><code>\"unknown\"</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Tu receives animations for an advertising board. One file ends in GIF but displays plain text. She traces the first check before a file reaches the player.</p><h4>What you have</h4><p>The text in <code>prefix</code> stands in for the first bytes. The detector checks only for <code>GIF8</code>.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Compare each input with the prefix in <code>kind</code>. Record the JSON string returned by each call.</li></ul><pre><code>client.get(\"/kind?prefix=GIF89a\").json()\n\nclient.get(\"/kind?prefix=plain\").json()\n\nclient.get(\"/kind?prefix=gif8\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/kind?prefix=GIF89a\").json()</code></td><td><code>\"gif\"</code></td></tr><tr><td><code>client.get(\"/kind?prefix=plain\").json()</code></td><td><code>\"unknown\"</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Tú nhận ảnh động cho bảng quảng cáo. Một khách gửi tệp có đuôi GIF nhưng máy phát chỉ hiện chữ. Cô muốn biết bộ nhận dạng kiểm phần đầu tệp ra sao trước khi chuyển cho máy phát.</p><h4>Đã có sẵn</h4><p><code>prefix</code> mô phỏng các byte đầu dưới dạng chữ ASCII. Hàm <code>kind</code> chỉ kiểm tiền tố <code>GIF8</code>.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>So từng chuỗi với tiền tố trong <code>kind</code> và ghi chuỗi JSON của mỗi lượt <code>GET /kind</code>.</li></ul><pre><code>client.get(\"/kind?prefix=GIF89a\").json()\n\nclient.get(\"/kind?prefix=plain\").json()\n\nclient.get(\"/kind?prefix=gif8\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/kind?prefix=GIF89a\").json()</code></td><td><code>\"gif\"</code></td></tr><tr><td><code>client.get(\"/kind?prefix=plain\").json()</code></td><td><code>\"unknown\"</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Does the function see a filename?|||Hàm có đọc tên tệp không?",
-        "Does case matter?|||Chữ hoa có quan trọng không?"
+        "Does the function see a filename?|||Hàm có biết tên tệp không?",
+        "Does `startswith` distinguish case?|||`startswith` có phân biệt chữ hoa và chữ thường không?"
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/kind\")\ndef kind(prefix: str):\n    if prefix.startswith(\"GIF8\"):\n        return \"gif\"\n    return \"unknown\"\n\n\ndef predict():\n    return [\"gif\", \"unknown\", \"unknown\"]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>GIF89a starts correctly and returns gif. plain and gif8 give unknown.</p>\n<p>Trusting the extension seems easier. Tu's board could try to play text.</p>\n<p>Four characters are a simulation. Real services decode images and check expanded size.</p>",
-      "solutionExplanationHtmlVi": "<p>GIF89a có tiền tố đúng nên trả gif. plain và gif8 đều nhận unknown.</p>\n<p>Tin đuôi tệp trông dễ hơn. Bảng của Tú sẽ cố phát cả tệp văn bản.</p>\n<p>Bốn chữ chỉ là mô phỏng. Máy thật cần giải mã ảnh và kiểm kích thước sau giải nén.</p>",
+      "solutionExplanationHtml": "<p>The first four characters of <code>GIF89a</code> match, giving <code>gif</code>. Neither <code>plain</code> nor lowercase <code>gif8</code> matches, so both return <code>unknown</code>.</p>\n<p>Extensions usually look reliable on camera files. A renamed text file would send the player data it cannot decode.</p>\n<p>Four characters are a first check only. A real service decodes the image and limits its expanded size before display.</p>",
+      "solutionExplanationHtmlVi": "<p><code>GIF89a</code> bắt đầu đúng bốn chữ nên hàm trả <code>gif</code>. Chuỗi <code>plain</code> không khớp và <code>gif8</code> khác kiểu chữ, nên cả hai nhận <code>unknown</code>.</p>\n<p>Tin đuôi tệp có vẻ hợp lý vì máy ảnh thường đặt tên đúng. Khi khách đổi tên tệp văn bản, bảng của Tú sẽ cố phát nội dung không đọc được.</p>\n<p>Bốn chữ chỉ đủ sàng lọc sơ bộ. Máy thật còn cần giải mã ảnh và giới hạn kích thước sau giải nén trước khi đưa lên bảng.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You accept gif8 because it looks similar. Python checks case.|||Bạn chọn gif cho gif8 vì đọc giống nhau. Python phân biệt hoa thường."
+          "loi": "You accept lowercase because it sounds the same. Python compares characters exactly.|||Bạn chọn <code>gif</code> cho <code>gif8</code> vì đọc giống nhau. Python so từng ký tự."
         },
         {
-          "loi": "You require four exact letters. The function checks a prefix.|||Bạn đòi đúng bốn chữ vì thấy GIF8. Hàm chỉ xét đầu chuỗi."
+          "loi": "You require exactly four characters. A longer string can match too.|||Bạn đòi đúng bốn chữ vì thấy <code>GIF8</code>. Hàm vẫn nhận chuỗi dài hơn."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Tam stores audio transcripts. One large record filled the device. He wants uploads stopped at the limit.</p><h4>What you have</h4><p>Upload has name and a list of strings called chunks. files simulates storage.</p><h4>Requirements</h4><ul><li>Write <code>POST /store</code> for Upload.</li><li>Count UTF-8 bytes per chunk. Stop above four <code>with</code> 413 and <code>{\"detail\": \"large\"}</code> without writing.</li><li>Otherwise save the joined text by name in files and return 200 <code>with</code> <code>{\"size\": 4}</code> for four bytes.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /store {\"name\":\"a\",\"chunks\":[\"ab\",\"cd\"]}</code></td><td><code>200 · {\"size\":4}</code></td></tr><tr><td><code>POST /store {\"name\":\"a\",\"chunks\":[\"abc\",\"de\"]}</code></td><td><code>413 · {\"detail\":\"large\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /store {\"name\":\"a\",\"chunks\":[\"ab\",\"cd\"]} for 200 {\"size\":4}.</p>",
-      "problemHtmlVi": "<p>Tâm lưu ghi âm đã chuyển thành chữ. Một bản ghi dài lấp hết bộ nhớ thiết bị. Anh muốn dừng ngay khi bản mới vượt trần.</p><h4>Đã có sẵn</h4><p>Upload có name và chunks là danh sách chuỗi. files giả lập kho tệp.</p><h4>Yêu cầu</h4><ul><li>Viết <code>POST /store</code> nhận Upload.</li><li>Cộng số byte UTF-8 từng mẩu. Nếu vượt 4, dừng và trả 413 với <code>{\"detail\": \"large\"}</code> mà không ghi tệp.</li><li>Nếu đủ chỗ, lưu chuỗi nối vào files theo tên và trả 200 với <code>{\"size\": 4}</code> cho bốn byte.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /store {\"name\":\"a\",\"chunks\":[\"ab\",\"cd\"]}</code></td><td><code>200 · {\"size\":4}</code></td></tr><tr><td><code>POST /store {\"name\":\"a\",\"chunks\":[\"abc\",\"de\"]}</code></td><td><code>413 · {\"detail\":\"large\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /store {\"name\":\"a\",\"chunks\":[\"ab\",\"cd\"]} để thấy 200 {\"size\":4}.</p>",
+      "problemHtml": "<p>Tam stores transcripts on a field recorder. One long interview filled the device and the next recording could not be saved. He needs a limit on the combined size of incoming pieces.</p><h4>What you have</h4><p>The supplied <code>Upload</code> model holds a name and text chunks. The dictionary <code>files</code> represents storage for completed transcripts.</p><h4>Requirements</h4><ul><li>Implement <code>POST /store</code> for the <code>Upload</code> JSON body.</li><li>Count UTF-8 bytes as you go. Above four bytes return 413 with <code>{\"detail\": \"large\"}</code> without changing <code>files</code>.</li><li>Otherwise join the pieces without separators, save by name and return 200 with <code>{\"size\": 4}</code> for a four-byte transcript.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /store {\"name\":\"a\",\"chunks\":[\"ab\",\"cd\"]}</code></td><td><code>200 · {\"size\":4}</code></td></tr><tr><td><code>POST /store {\"name\":\"a\",\"chunks\":[\"abc\",\"de\"]}</code></td><td><code>413 · {\"detail\":\"large\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>POST /store {\"name\":\"a\",\"chunks\":[\"ab\",\"cd\"]}</code> for <code>200 {\"size\":4}</code>.</p>",
+      "problemHtmlVi": "<p>Tâm lưu bản chép lời trên máy ghi âm của đoàn khảo sát. Một bản quá dài từng chiếm hết chỗ khiến người sau không lưu được phỏng vấn. Anh muốn máy từ chối ngay khi tổng dữ liệu vượt mức cho phép.</p><h4>Đã có sẵn</h4><p><code>Upload</code> chứa tên <code>name</code> và danh sách chuỗi <code>chunks</code>. Từ điển <code>files</code> giả lập kho lưu bản hoàn chỉnh theo tên.</p><h4>Yêu cầu</h4><ul><li>Viết <code>store</code> cho <code>POST /store</code> nhận JSON theo <code>Upload</code>.</li><li>Cộng số byte UTF-8 của từng mẩu. Ngay khi vượt 4 byte, trả 413 với <code>{\"detail\": \"large\"}</code> và giữ nguyên <code>files</code>.</li><li>Nếu vừa đủ hoặc nhỏ hơn, nối nguyên văn các mẩu, lưu theo tên và trả 200 với <code>{\"size\": 4}</code> cho bản dài bốn byte.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /store {\"name\":\"a\",\"chunks\":[\"ab\",\"cd\"]}</code></td><td><code>200 · {\"size\":4}</code></td></tr><tr><td><code>POST /store {\"name\":\"a\",\"chunks\":[\"abc\",\"de\"]}</code></td><td><code>413 · {\"detail\":\"large\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /store {\"name\":\"a\",\"chunks\":[\"ab\",\"cd\"]}</code> để thấy <code>200 {\"size\":4}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Characters or bytes?|||Đếm chữ hay byte?",
-        "Check the limit inside the loop.|||Hãy kiểm trần trong vòng lặp."
+        "How many bytes does `é` take in UTF-8?|||Chữ `é` chiếm mấy byte khi mã hóa UTF-8?",
+        "Check the running total after each addition. Write only after all pieces pass.|||Hãy kiểm tổng sau mỗi lần cộng và chỉ ghi kho khi đã qua hết các mẩu."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Upload(BaseModel):\n    name: str\n    chunks: list[str]\n\n\nfiles = {}\n\n\n@app.post(\"/store\")\ndef store(form: Upload):\n    size = 0\n    for chunk in form.chunks:\n        size += len(chunk.encode())\n        if size > 4:\n            raise HTTPException(413, \"large\")\n    files[form.name] = \"\".join(form.chunks)\n    return {\"size\": size}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>ab adds two bytes. cd brings the total to four, so the handler saves abcd and returns 200.</p>\n<p>Character counts seem fine for ASCII. é takes two bytes and can exceed the limit.</p>\n<p>The lab already reads all <code>JSON</code>. A real server must limit incoming bytes and clean up partial files.</p>",
-      "solutionExplanationHtmlVi": "<p>Mẩu ab cộng hai byte. Mẩu cd đưa tổng lên bốn nên hàm lưu abcd và trả 200.</p>\n<p>Đếm ký tự hợp lý với chữ thường. Chữ é chiếm hai byte nên máy có thể nhận quá trần.</p>\n<p><code>JSON</code> đã được đọc hết trong bài. Máy thật cần giới hạn khi nhận thân và dọn tệp tạm nếu bị ngắt.</p>",
+      "solutionExplanationHtml": "<p>The first pair reaches four bytes exactly, so the handler saves <code>abcd</code>. The second pair reaches five bytes at the second chunk. The function returns 413 before touching storage.</p>\n<p>Counting characters works on ASCII samples. Accented text can occupy more bytes than expected and push a transcript over the limit.</p>\n<p>FastAPI has already read the JSON in this exercise. A real upload needs a limit during reception and cleanup of temporary files on disconnect.</p>",
+      "solutionExplanationHtmlVi": "<p>Mẩu <code>ab</code> đưa tổng lên 2, rồi <code>cd</code> đưa lên 4. Hàm lưu <code>abcd</code> vì đúng trần vẫn được phép. Với <code>abc</code> và <code>de</code>, tổng lên 5 nên hàm dừng trước khi ghi.</p>\n<p>Đếm ký tự cho đúng kết quả với chữ ASCII. Khi bản ghi có dấu, một chữ có thể chiếm nhiều byte khiến Tâm nhận tệp lớn hơn dự tính.</p>\n<p>Ở đây FastAPI đã đọc cả JSON trước khi gọi hàm. Với tệp lớn, nhóm phải đặt trần ngay khi nhận thân yêu cầu và dọn tệp tạm nếu kết nối đứt.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -214,10 +214,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You reject four at the limit. Four bytes are valid.|||Bạn từ chối đúng bốn vì đã chạm trần. Bốn byte vẫn hợp lệ."
+          "loi": "You reject exactly four bytes. Only larger inputs fail.|||Bạn từ chối đúng bốn byte vì đã chạm trần. Chỉ giá trị lớn hơn mới bị chặn."
         },
         {
-          "loi": "You write each chunk to save RAM. Failure leaves an incomplete file.|||Bạn ghi từng mẩu để tiết kiệm RAM. Lỗi sẽ để lại tệp dở."
+          "loi": "You write chunks as they arrive. A failed upload would leave a partial file.|||Bạn ghi từng mẩu để tiết kiệm bộ nhớ. Lượt lỗi sẽ để lại bản dở."
         }
       ],
       "glossaryJson": []
@@ -234,8 +234,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Diem stores tile photos. Two customers use the same filename. One image replaces the other.</p><h4>What you have</h4><p>name gets a store-assigned index and a client filename.</p><h4>Requirements</h4><ul><li>Fix <code>GET /name/{index}</code> <code>with</code> integer ID and string query original.</li><li>Return 200 <code>with</code> <code>{\"key\": \"photo-2.gif\"}</code> for ID 2, ignoring original.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /name/1?original=a.gif</code></td><td><code>200 · {\"key\":\"photo-1.gif\"}</code></td></tr><tr><td><code>GET /name/2?original=a.gif</code></td><td><code>200 · {\"key\":\"photo-2.gif\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /name/1?original=a.gif for 200 {\"key\":\"photo-1.gif\"}.</p>",
-      "problemHtmlVi": "<p>Diễm lưu ảnh các mẫu gạch. Hai khách đặt cùng tên tệp. Ảnh mới ghi đè mẫu cũ.</p><h4>Đã có sẵn</h4><p>name nhận index do kho cấp và original do khách gửi.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /name/{index}</code> nhận mã nguyên và query original dạng chuỗi.</li><li>Trả 200 với <code>{\"key\": \"photo-2.gif\"}</code> cho mã 2, bỏ qua original.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /name/1?original=a.gif</code></td><td><code>200 · {\"key\":\"photo-1.gif\"}</code></td></tr><tr><td><code>GET /name/2?original=a.gif</code></td><td><code>200 · {\"key\":\"photo-2.gif\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /name/1?original=a.gif để thấy 200 {\"key\":\"photo-1.gif\"}.</p>",
+      "problemHtml": "<p>Two cameras send Diem images named <code>a.gif</code>. The second overwrites the first customer's tile sample. The store already assigns each image a number that could keep them apart.</p><h4>What you have</h4><p>The handler receives a store-assigned <code>index</code> and a client filename in <code>original</code>. It currently returns the original name.</p><h4>Requirements</h4><ul><li>Fix <code>GET /name/{index}</code> with an integer ID and string query <code>original</code>.</li><li>Return 200 with a <code>key</code> of the form <code>photo-{index}.gif</code>. ID 2 gives <code>{\"key\": \"photo-2.gif\"}</code> regardless of the original name.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /name/1?original=a.gif</code></td><td><code>200 · {\"key\":\"photo-1.gif\"}</code></td></tr><tr><td><code>GET /name/2?original=a.gif</code></td><td><code>200 · {\"key\":\"photo-2.gif\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /name/1?original=a.gif</code> for <code>200 {\"key\":\"photo-1.gif\"}</code>.</p>",
+      "problemHtmlVi": "<p>Diễm chụp mẫu gạch cho hai khách cùng ngày. Cả hai máy ảnh đều đặt tên <code>a.gif</code> nên ảnh sau ghi đè ảnh trước. Diễm đã có mã riêng cho từng ảnh và muốn kho dùng mã đó để đặt tên.</p><h4>Đã có sẵn</h4><p><code>name</code> nhận <code>index</code> do kho cấp và <code>original</code> do khách gửi. Bản cũ trả thẳng tên gốc.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /name/{index}</code> nhận mã nguyên và query <code>original</code> dạng chuỗi.</li><li>Trả 200 với trường <code>key</code> theo mẫu <code>photo-{index}.gif</code>, chẳng hạn <code>{\"key\": \"photo-2.gif\"}</code> cho mã 2. Tên gốc không ảnh hưởng kết quả.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /name/1?original=a.gif</code></td><td><code>200 · {\"key\":\"photo-1.gif\"}</code></td></tr><tr><td><code>GET /name/2?original=a.gif</code></td><td><code>200 · {\"key\":\"photo-2.gif\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /name/1?original=a.gif</code> để thấy <code>200 {\"key\":\"photo-1.gif\"}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -247,8 +247,8 @@
         }
       ],
       "hintsJson": [
-        "Which name does the store control?|||Tên nào do kho kiểm soát?",
-        "Join index with fixed text.|||Hãy ghép index với phần cố định."
+        "Which value differs between the two images?|||Giá trị nào khác nhau giữa hai bức ảnh?",
+        "Place the ID between a fixed prefix and suffix.|||Hãy ghép mã vào giữa phần đầu và phần đuôi cố định."
       ],
       "starterCodeJson": [
         {
@@ -264,8 +264,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/name/{index}\")\ndef name(index: int, original: str):\n    return {\"key\": f\"photo-{index}.gif\"}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The store inserts ID 2 into a new name. The reply uses photo-2.gif even for a.gif.</p>\n<p>Client names look convenient. Matching names erase the first image.</p>\n<p>Storage can issue random keys and expiring upload URLs. This exercise only builds a name.</p>",
-      "solutionExplanationHtmlVi": "<p>Kho đưa mã 2 vào tên mới. Hàm trả photo-2.gif dù khách gửi a.gif.</p>\n<p>Giữ tên khách giúp dễ tìm ảnh. Nhưng hai ảnh cùng tên khiến mẫu đầu biến mất.</p>\n<p>Kho thật có thể cấp mã ngẫu nhiên và URL tải lên có hạn. Bài chỉ tạo tên, chưa cấp quyền ghi.</p>",
+      "solutionExplanationHtml": "<p>FastAPI parses the path ID as 2. The handler inserts it into the filename and returns <code>photo-2.gif</code>. The first customer gets a different key despite using the same original name.</p>\n<p>Original names are useful for display. Using one as the storage key lets the second upload erase the first.</p>\n<p>Production storage needs unique IDs. For direct uploads, a short-lived URL can authorize writes to just the assigned key.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI chuyển mã trên đường dẫn thành số 2. Hàm đưa số ấy vào chuỗi rồi trả <code>photo-2.gif</code>. Lượt có mã 1 nhận tên riêng dù cả hai khách cùng gửi <code>a.gif</code>.</p>\n<p>Giữ nguyên tên gốc giúp khách dễ tìm ảnh. Nhưng nếu dùng nó làm khóa lưu trữ, Diễm sẽ mất mẫu đầu khi có hai tên trùng nhau.</p>\n<p>Kho thật cần bảo đảm mã không bị cấp trùng. Nếu khách tải trực tiếp, dịch vụ có thể cấp URL có hạn chỉ cho phép ghi đúng khóa đã chọn.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -317,10 +317,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You keep the client suffix. The store requires gif.|||Bạn giữ đuôi do khách khai. Kho đã chọn gif."
+          "loi": "You keep the submitted suffix. The store requires <code>.gif</code>.|||Bạn giữ đuôi khách khai vì tên gốc có sẵn. Quy ước của kho luôn dùng <code>.gif</code>."
         },
         {
-          "loi": "You hard-code 1 for the first example. All photos share that name.|||Bạn dùng số 1 vì mẫu đầu đúng. Mọi ảnh sẽ dùng cùng tên."
+          "loi": "You hard-code the first ID. Later uploads collide again.|||Bạn cố định số 1 vì mẫu đầu chạy đúng. Lượt sau sẽ dùng lại cùng tên."
         }
       ],
       "glossaryJson": []

@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Huy moves a sample intake service to production. One setting is missing. He needs to know the selected mode.</p><h4>What you have</h4><p>settings simulates startup configuration.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Read settings before each <code>GET /mode</code> and record three <code>JSON</code> strings.</li></ul><pre><code>client.get(\"/mode\").json()\n\nsettings.clear()\nclient.get(\"/mode\").json()\n\nsettings['mode']='test'\nclient.get(\"/mode\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/mode\").json()</code></td><td><code>\"dev\"</code></td></tr><tr><td><code>settings.clear()<br>client.get(\"/mode\").json()</code></td><td><code>\"prod\"</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Huy chuyển máy nhận mẫu sang môi trường thật. Một bản cấu hình bị thiếu. Anh cần biết máy chọn chế độ nào.</p><h4>Đã có sẵn</h4><p>settings mô phỏng cấu hình nạp lúc mở máy.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Đọc settings trước từng <code>GET /mode</code> và ghi ba chuỗi <code>JSON</code>.</li></ul><pre><code>client.get(\"/mode\").json()\n\nsettings.clear()\nclient.get(\"/mode\").json()\n\nsettings['mode']='test'\nclient.get(\"/mode\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/mode\").json()</code></td><td><code>\"dev\"</code></td></tr><tr><td><code>settings.clear()<br>client.get(\"/mode\").json()</code></td><td><code>\"prod\"</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Huy is moving a sample intake kiosk into production. One installation has no mode setting. He checks whether missing configuration could leave test features open to customers.</p><h4>What you have</h4><p>The dictionary <code>settings</code> stands in for startup configuration. It begins with <code>mode</code> set to <code>dev</code>. The route looks up that key with a fallback.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Follow changes to <code>settings</code> and record the string returned by each request.</li></ul><pre><code>client.get(\"/mode\").json()\n\nsettings.clear()\nclient.get(\"/mode\").json()\n\nsettings['mode']='test'\nclient.get(\"/mode\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/mode\").json()</code></td><td><code>\"dev\"</code></td></tr><tr><td><code>settings.clear()</code><br><code>client.get(\"/mode\").json()</code></td><td><code>\"prod\"</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Huy chuyển máy nhận mẫu từ phòng thử sang quầy chính thức. Một máy thiếu dòng cấu hình chọn chế độ, nên anh lo nó sẽ bật chức năng thử nghiệm cho khách. Anh kiểm giá trị mặc định trước khi mở quầy.</p><h4>Đã có sẵn</h4><p><code>settings</code> mô phỏng cấu hình lúc khởi động, ban đầu có <code>mode</code> bằng <code>dev</code>. Hàm <code>mode</code> dùng <code>get</code> để đọc khóa đó.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Theo các thay đổi trong <code>settings</code> rồi ghi chuỗi trả về từ mỗi lượt <code>GET /mode</code>.</li></ul><pre><code>client.get(\"/mode\").json()\n\nsettings.clear()\nclient.get(\"/mode\").json()\n\nsettings['mode']='test'\nclient.get(\"/mode\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/mode\").json()</code></td><td><code>\"dev\"</code></td></tr><tr><td><code>settings.clear()</code><br><code>client.get(\"/mode\").json()</code></td><td><code>\"prod\"</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "What is the initial value?|||Giá trị đầu là gì?",
-        "When does get use its default?|||get dùng mặc định khi nào?"
+        "When does `get` use its second argument?|||Khi nào `get` dùng đối số thứ hai?",
+        "Is the key missing in the last group?|||Lượt cuối có còn thiếu khóa không?"
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nsettings = {\"mode\": \"dev\"}\n\n\n@app.get(\"/mode\")\ndef mode():\n    return settings.get(\"mode\", \"prod\")\n\n\ndef predict():\n    return [\"dev\", \"prod\", \"test\"]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Initially the result is dev. After clear it is prod. An explicit test value gives test.</p>\n<p>The sample suggests dev for every call. Huy would miss a production check.</p>\n<p>The dictionary models settings. Real startup should reject unknown modes.</p>",
-      "solutionExplanationHtmlVi": "<p>Ban đầu hàm đọc dev. Sau clear, hàm trả prod. Khi có giá trị test, hàm trả test.</p>\n<p>Chọn dev cho mọi lượt vì thấy dữ liệu mẫu dễ gây nhầm. Huy sẽ bỏ qua việc kiểm cấu hình thật.</p>\n<p>Từ điển chỉ mô phỏng nguồn cấu hình. Máy thật phải từ chối chế độ lạ khi khởi động.</p>",
+      "solutionExplanationHtml": "<p>The first lookup finds <code>dev</code>. Clearing the dictionary removes the key and activates the <code>prod</code> default. The last group explicitly sets <code>test</code>, which takes precedence.</p>\n<p>The sample value can make development mode look like the default. Huy would then test the wrong startup path for the kiosk with missing settings.</p>\n<p>A dictionary models the configuration source. Real startup should reject unknown values so a typo cannot silently change behavior.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu có sẵn <code>dev</code> nên hàm trả giá trị đó. Sau <code>clear()</code>, từ điển trống nên hàm chọn <code>prod</code>. Khi nhóm cuối gán <code>test</code>, giá trị mới lại được ưu tiên.</p>\n<p>Nhìn dữ liệu mẫu, Huy có thể nghĩ mọi máy thiếu cấu hình sẽ chọn <code>dev</code>. Nếu dựa vào phỏng đoán ấy, anh sẽ kiểm sai quy trình khởi động.</p>\n<p>Từ điển chỉ mô phỏng nguồn cấu hình. Khi triển khai, nhóm nên từ chối cả giá trị không nhận diện được để một lỗi gõ chữ không âm thầm đổi hành vi.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You think clear removes the app. It clears the dictionary.|||Bạn coi clear là xóa ứng dụng. Nó chỉ xóa dữ liệu."
+          "loi": "You think clearing settings removes the app. Only dictionary entries disappear.|||Bạn tưởng <code>clear()</code> xóa luôn ứng dụng. Nó chỉ xóa các mục trong từ điển."
         },
         {
-          "loi": "You expect prod always. Existing keys take priority.|||Bạn tưởng prod luôn thắng vì là mặc định. Khóa có sẵn được ưu tiên."
+          "loi": "You always choose the default. A present key wins.|||Bạn chọn <code>prod</code> cho mọi lượt vì đó là mặc định. Khóa có sẵn được ưu tiên."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Tu checks a kiosk before opening. Its test key is missing. The terminal must report the failure without displaying the key.</p><h4>What you have</h4><p>Two query values simulate configuration. Use only test values.</p><h4>Requirements</h4><ul><li>Write <code>GET /config</code> <code>with</code> mode default prod and key default empty.</li><li>For prod without key return 503 <code>with</code> <code>{\"detail\": \"missing\"}</code>.</li><li>Otherwise return 200 <code>with</code> mode and boolean configured indicating key presence.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /config?key=test</code></td><td><code>200 · {\"mode\":\"prod\",\"configured\":true}</code></td></tr><tr><td><code>GET /config</code></td><td><code>503 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /config?key=test for 200 {\"mode\":\"prod\",\"configured\":true}.</p>",
-      "problemHtmlVi": "<p>Tú kiểm máy tra cứu trước khi mở cửa. Bản cài thiếu khóa giả lập. Cô cần máy báo lỗi mà không in giá trị khóa.</p><h4>Đã có sẵn</h4><p>Hai query mô phỏng cấu hình. Chỉ dùng dữ liệu giả.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /config</code> với mode mặc định prod và key mặc định chuỗi rỗng.</li><li>Nếu prod thiếu key, trả 503 với <code>{\"detail\": \"missing\"}</code>.</li><li>Còn lại trả 200 với mode và configured kiểu boolean cho biết có key hay không.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /config?key=test</code></td><td><code>200 · {\"mode\":\"prod\",\"configured\":true}</code></td></tr><tr><td><code>GET /config</code></td><td><code>503 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /config?key=test để thấy 200 {\"mode\":\"prod\",\"configured\":true}.</p>",
+      "problemHtml": "<p>A new kiosk reports healthy despite a missing key. Tu wants to detect incomplete production settings without displaying the secret. She uses dummy values to rehearse the check.</p><h4>What you have</h4><p>The query fields represent mock settings. Use dummy text such as <code>test</code> because URLs can appear in logs.</p><h4>Requirements</h4><ul><li>Implement <code>GET /config</code> with string defaults <code>prod</code> for <code>mode</code> and empty text for <code>key</code>.</li><li>Return 503 with <code>{\"detail\": \"missing\"}</code> for production without a key.</li><li>Otherwise return 200 with the mode and a boolean <code>configured</code> indicating key presence. Omit the key itself.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /config?key=test</code></td><td><code>200 · {\"mode\":\"prod\",\"configured\":true}</code></td></tr><tr><td><code>GET /config</code></td><td><code>503 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /config?key=test</code> for <code>200 {\"mode\":\"prod\",\"configured\":true}</code>.</p>",
+      "problemHtmlVi": "<p>Tú nhận bàn giao máy tra cứu trước giờ mở cửa. Bản cài thiếu khóa nhưng trang trạng thái vẫn báo hoạt động. Cô cần phát hiện thiếu cấu hình mà không in giá trị bí mật lên màn hình.</p><h4>Đã có sẵn</h4><p>Hai tham số trên URL, <code>mode</code> và <code>key</code>, mô phỏng chế độ chạy và khóa truy cập. Chỉ dùng chuỗi thử như <code>test</code>, vì đường dẫn có thể xuất hiện trong nhật ký.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /config</code> nhận hai chuỗi, <code>mode</code> mặc định <code>prod</code> và <code>key</code> mặc định rỗng.</li><li>Nếu <code>prod</code> thiếu khóa, trả 503 với <code>{\"detail\": \"missing\"}</code>.</li><li>Các lượt khác trả 200 với <code>mode</code> và cờ <code>configured</code> cho biết khóa có giá trị hay không. Không gửi lại khóa.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /config?key=test</code></td><td><code>200 · {\"mode\":\"prod\",\"configured\":true}</code></td></tr><tr><td><code>GET /config</code></td><td><code>503 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /config?key=test</code> để thấy <code>200 {\"mode\":\"prod\",\"configured\":true}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Which rule applies when both are missing?|||Quy tắc nào áp dụng khi thiếu cả hai?",
-        "Return only key presence.|||Hãy chỉ trả trạng thái của key."
+        "Which mode applies when neither parameter is supplied?|||Lượt không có query sẽ dùng chế độ nào?",
+        "Check the refusal rule before building the public response.|||Hãy xét điều kiện từ chối trước khi tạo phản hồi công khai."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\n\n\n@app.get(\"/config\")\ndef config(mode: str = \"prod\", key: str = \"\"):\n    if mode == \"prod\" and not key:\n        raise HTTPException(503, \"missing\")\n    return {\"mode\": mode, \"configured\": bool(key)}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler receives test and defaults to prod. It returns configured <code>true</code> without exposing the value.</p>\n<p>Defaulting to dev makes startup easy. Tu could operate without a required setting.</p>\n<p>Queries are a simulation. Real keys come from environment or files at startup, away from URLs.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm nhận key giả test và chọn prod. Vì khóa có mặt, nó trả configured là <code>true</code> mà không gửi giá trị.</p>\n<p>Dùng dev mặc định giúp máy mở dễ hơn. Tú sẽ vận hành máy thiếu cấu hình bắt buộc.</p>\n<p>Query chỉ để mô phỏng. Khóa thật lấy từ biến môi trường hoặc tệp khi mở máy, tránh đưa vào URL.</p>",
+      "solutionExplanationHtml": "<p>The call with <code>key=test</code> defaults to production. The handler detects a key and reports its presence without returning it. With no parameters the production check fails and returns 503.</p>\n<p>A development default makes local testing easy. On the kiosk it could hide a missing production key until customers arrive.</p>\n<p>These query values are simulated. A real service reads secrets from its environment or a mounted file and stops before accepting requests if a required value is absent.</p>",
+      "solutionExplanationHtmlVi": "<p>Với <code>key=test</code>, FastAPI chọn chế độ mặc định và hàm thấy khóa có giá trị. Hàm trả <code>{\"mode\": \"prod\", \"configured\": true}</code> để Tú biết đã có khóa mà không thấy giá trị của nó. Nếu không gửi gì, điều kiện thiếu khóa ở <code>prod</code> dẫn tới 503.</p>\n<p>Mặc định <code>dev</code> giúp máy thử mở được ngay. Nếu mang lựa chọn đó lên quầy, Tú có thể đưa máy thiếu khóa vào hoạt động mà không thấy cảnh báo.</p>\n<p>Ở đây query chỉ là dữ liệu giả. Dịch vụ thật đọc khóa từ biến môi trường hoặc tệp lúc khởi động và dừng nếu thiếu, trước khi nhận yêu cầu.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You return key for checking. Clients need presence only.|||Bạn trả key để tiện kiểm. Khách chỉ cần biết có khóa."
+          "loi": "You echo the value to confirm entry. The desk needs only a presence flag.|||Bạn trả <code>key</code> để kiểm nhập đúng. Quầy chỉ cần biết khóa có mặt."
         },
         {
-          "loi": "You require key in all modes. Dev may omit it.|||Bạn bắt buộc key ở mọi chế độ. Bản dev được phép thiếu."
+          "loi": "You require a key in every mode. Development may omit it.|||Bạn bắt buộc khóa ở mọi chế độ vì muốn an toàn. Bản thử <code>dev</code> được phép thiếu."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Nhi runs bus ticketing. The database stops for three seconds. New customers reach a failing service.</p><h4>What you have</h4><p>db_ok simulates connectivity. ready always reports success.</p><h4>Requirements</h4><ul><li>Fix <code>GET /ready</code> to return 503 <code>with</code> <code>{\"detail\": \"wait\"}</code> when db_ok is <code>false</code> and 200 <code>with</code> <code>{\"ok\": true}</code> otherwise.</li><li>Keep <code>GET /live</code> at 200 <code>with</code> <code>{\"ok\": true}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /live</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>GET /ready</code></td><td><code>503 · {\"detail\":\"wait\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /live for 200 {\"ok\":true}.</p>",
-      "problemHtmlVi": "<p>Nhi trực hệ thống bán vé xe buýt. Cơ sở dữ liệu ngừng trong ba giây. Máy vẫn nhận khách mới rồi báo lỗi.</p><h4>Đã có sẵn</h4><p>db_ok giả lập kết nối. ready hiện luôn báo thành công.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /ready</code> để trả 503 với <code>{\"detail\": \"wait\"}</code> khi db_ok sai, còn lại trả 200 với <code>{\"ok\": true}</code>.</li><li>Giữ <code>GET /live</code> luôn trả 200 với <code>{\"ok\": true}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /live</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>GET /ready</code></td><td><code>503 · {\"detail\":\"wait\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /live để thấy 200 {\"ok\":true}.</p>",
+      "problemHtml": "<p>A bus ticket service loses its database for three seconds. The gateway keeps sending buyers to a desk that cannot serve them. Nhi needs to pause traffic without restarting a healthy process.</p><h4>What you have</h4><p>A flag represents database availability. The liveness route reports process health. The readiness route currently ignores that flag.</p><h4>Requirements</h4><ul><li>Fix <code>GET /ready</code> to return 503 with <code>{\"detail\": \"wait\"}</code> when the database flag is false and 200 with <code>{\"ok\": true}</code> otherwise.</li><li>Keep <code>GET /live</code> at 200 with <code>{\"ok\": true}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /live</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>GET /ready</code></td><td><code>503 · {\"detail\":\"wait\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /live</code> for <code>200 {\"ok\":true}</code>.</p>",
+      "problemHtmlVi": "<p>Nhi trực hệ thống bán vé xe buýt. Khi cơ sở dữ liệu ngừng ba giây, cổng vẫn chuyển khách tới máy không thể bán vé. Cô muốn tạm ngừng nhận khách mới mà không khởi động lại ứng dụng.</p><h4>Đã có sẵn</h4><p><code>db_ok</code> giả lập kết nối cơ sở dữ liệu. <code>live</code> báo tiến trình còn chạy, còn <code>ready</code> đang báo sẵn sàng bất kể kết nối.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /ready</code> để trả 503 với <code>{\"detail\": \"wait\"}</code> khi <code>db_ok</code> sai. Khi đúng, trả 200 với <code>{\"ok\": true}</code>.</li><li>Giữ <code>GET /live</code> luôn trả 200 với <code>{\"ok\": true}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /live</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>GET /ready</code></td><td><code>503 · {\"detail\":\"wait\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /live</code> để thấy <code>200 {\"ok\":true}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,8 +237,8 @@
         }
       ],
       "hintsJson": [
-        "Can a live server always sell tickets?|||Máy còn sống có nhất thiết bán được vé không?",
-        "Check db_ok on the right route.|||Hãy kiểm db_ok ở đúng đường."
+        "Can a responding process always sell a ticket?|||Máy còn trả lời được có nhất thiết bán được vé không?",
+        "Separate the supervisor's check from the gateway's check.|||Hãy phân biệt câu hỏi của bộ quản lý tiến trình với câu hỏi của cổng."
       ],
       "starterCodeJson": [
         {
@@ -254,8 +254,8 @@
           "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\ndb_ok = False\n\n\n@app.get(\"/live\")\ndef live():\n    return {\"ok\": True}\n\n\n@app.get(\"/ready\")\ndef ready():\n    if not db_ok:\n        raise HTTPException(503, \"wait\")\n    return {\"ok\": True}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>During a database outage live gives 200. ready sees <code>false</code> and returns 503 so the gateway stops routing traffic.</p>\n<p>One light for both seems simple. The old route accepts customers it cannot serve.</p>\n<p>The flag replaces a short query. Real probes need deadlines to avoid database congestion.</p>",
-      "solutionExplanationHtmlVi": "<p>Khi kho tắt, live vẫn trả 200. ready thấy db_ok sai và báo 503 để cổng dừng chuyển khách.</p>\n<p>Dùng một đèn cho cả hai có vẻ đơn giản. Bản cũ nhận khách dù chưa thể bán vé.</p>\n<p>Biến giả thay cho truy vấn ngắn. Máy thật cần giới hạn thời gian kiểm để tránh làm nghẽn cơ sở dữ liệu.</p>",
+      "solutionExplanationHtml": "<p>During the outage the process answers its liveness check. Readiness returns 503 so the gateway can stop sending traffic. When the flag recovers, readiness returns 200 again.</p>\n<p>One check seems easier to maintain. Failing liveness on a database outage can restart healthy workers and prolong the disruption.</p>\n<p>The flag stands in for a short query. Production probes need timeouts so health checks do not add to database congestion.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi kho mất kết nối, <code>live</code> vẫn trả 200 vì ứng dụng còn chạy. <code>ready</code> thấy cờ sai nên trả 503 để cổng tạm ngừng chuyển khách. Khi cờ bật lại, đường này trả 200.</p>\n<p>Dùng chung một phép kiểm trông đơn giản. Nếu cả hai đều báo lỗi khi kho tắt, bộ quản lý có thể khởi động lại hàng loạt máy đang khỏe và kéo dài sự cố.</p>\n<p>Ở đây <code>db_ok</code> thay cho một lần thử kết nối. Trên máy thật, nhóm của Nhi có thể đặt thời hạn cho truy vấn kiểm tra để cổng nhận được câu 503 kịp lúc khi cơ sở dữ liệu treo.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -307,10 +307,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You fail live on database errors. The app still handles liveness checks.|||Bạn tắt live vì kho hỏng. Máy vẫn phục vụ được yêu cầu kiểm sống."
+          "loi": "You report readiness whenever the process runs. Ticket sales may still fail.|||Bạn luôn báo sẵn sàng vì máy còn chạy. Khách vẫn không mua được vé."
         },
         {
-          "loi": "You return 200 <code>with</code> <code>false</code>. The gateway uses status codes.|||Bạn trả 200 với <code>false</code> vì dễ đọc. Cổng dùng mã HTTP."
+          "loi": "You return 200 with a false flag. The gateway uses the status code.|||Bạn trả 200 với cờ sai vì dễ đọc. Cổng dùng mã HTTP để quyết định."
         }
       ],
       "glossaryJson": []

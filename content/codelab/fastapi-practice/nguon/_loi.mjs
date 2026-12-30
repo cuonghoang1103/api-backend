@@ -54,7 +54,7 @@ function example(c, read, lang) {
     if (prefix) input = conditions[prefix] + '\n' + input;
   }
   if (call === '=client.get("/docs").status_code') return ['GET /docs', String(value)];
-  if (call === '=op["operationId"]') return ['GET /openapi.json · GET /wind', 'operationId = ' + json(value)];
+  if (call === '=op["operationId"]') return ['GET /openapi.json\nGET /wind', 'operationId = ' + json(value)];
   if (call === '=log') return ['GET /sky × 2', '200 × 2 · log = ' + json(value)];
   if (call.startsWith('together(')) input = 'GET /wait × 2';
   if (read) {
@@ -73,9 +73,9 @@ function example(c, read, lang) {
 function table(cases, read, lang) {
   const vi = lang === 1;
   const rows = [example(cases[0], read, lang)];
-  if (cases[0][0] === 'get("/buoy/4")') rows[1] = ['GET /buoy/2 + GET /buoy/3', '200 · {"buoy":2}, 200 · {"buoy":3} · 1 s'];
+  if (cases[0][0] === 'get("/buoy/4")') rows[1] = ['GET /buoy/2\nGET /buoy/3', '200 · {"buoy":2}, 200 · {"buoy":3} · 1 s'];
   if (cases[0][0] === 'get("/climate")') rows[1] = [vi ? 'Hai lượt GET /climate cùng lúc' : 'Two parallel GET /climate calls', '200 × 2 · {"air":4,"soil":6}'];
-  if (cases[0][0] === 'get("/scan/5")') rows[1] = ['GET /scan/1 + GET /scan/2', '200 · {"page":1}, 200 · {"page":2} · 2 s'];
+  if (cases[0][0] === 'get("/scan/5")') rows[1] = ['GET /scan/1\nGET /scan/2', '200 · {"page":1}, 200 · {"page":2} · 2 s'];
   if (cases[0][0] === 'get("/v1/passes/P01")') rows[1] = ['POST /v1/passes/P02/print', '409 · {"detail":"cancelled"}'];
   if (cases[0][0] === 'get("/shelves")') rows[1] = ['POST /move · X-Role: clerk · {"codes":["a","b","a"]}', '200 · {"moved":2,"hour":9}'];
   if (cases[0][0] === 'get("/v1/tools")') rows[1] = ['POST /v1/tools · {"kind":"harp"}', '201 · {"id":3,"kind":"harp"} · Location: /v1/tools/3'];
@@ -86,12 +86,12 @@ function table(cases, read, lang) {
     rows[1] = [vi ? 'POST /sales/0 (kho đang hỏng)' : 'POST /sales/0 (storage offline)', '503 · {"detail":"offline"}'];
   }
   if (cases[0][0] === 'get("/openapi.json")') {
-    rows[0] = ['GET /openapi.json · GET /bikes/{n}', 'operationId = "findBike"'];
-    rows[1] = ['GET /openapi.json · GET /bikes/{n}', vi ? 'Có khai 404? false' : 'Lists 404? false'];
+    rows[0] = ['GET /openapi.json\nGET /bikes/{n}', 'operationId = "findBike"'];
+    rows[1] = ['GET /openapi.json\nGET /bikes/{n}', vi ? 'Có khai 404? false' : 'Lists 404? false'];
   }
   const heading = vi ? 'Gọi thử' : 'Try it';
   const head = vi ? ['Lời gọi', 'Nhận về'] : ['Request', 'Result'];
-  const cells = row => '<tr>' + row.map(x => '<td><code>' + md(x).replaceAll('\n','<br>') + '</code></td>').join('') + '</tr>';
+  const cells = row => '<tr>' + row.map(x => '<td><code>' + md(x).replaceAll('\n','</code><br><code>') + '</code></td>').join('') + '</tr>';
   return '<h4>' + heading + '</h4><table><thead><tr><th>' + head.join('</th><th>') +
     '</th></tr></thead><tbody>' + rows.map(cells).join('') + '</tbody></table>';
 }
@@ -108,13 +108,13 @@ export function vietLai(de, s, read) {
     const vi = i === 1;
     const items = rules.get(s.ten[1])[i].split(' ~');
     const requirements = read ? [
-      vi ? 'Giữ nguyên API trong main.py. Điền ba kết quả theo thứ tự vào danh sách mà predict() trả về.' :
-        'Leave the API in main.py intact. Return the three results in order as a list from predict().',
-      vi ? 'Mỗi nhóm bắt đầu với ứng dụng mới. Các dòng trong cùng nhóm chạy nối tiếp.' :
+      vi ? 'Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà `predict()` trả về.' :
+        'Predict the result of each command below. Put the three results in the list returned by `predict()`.',
+      vi ? 'Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy chạy theo thứ tự và ghi kết quả của dòng cuối.' :
         'Each group starts with a fresh app. Run the lines within a group in order.',
       ...items,
     ] : items;
-    if (!read) requirements.unshift(vi ? 'Giữ ứng dụng FastAPI tên app trong main.py.' : 'Keep the FastAPI app named app in main.py.');
+    if (!read) requirements.unshift(vi ? 'Giữ ứng dụng FastAPI tên `app` trong `main.py`.' : 'Keep the FastAPI app named `app` in `main.py`.');
     const list = requirements.map(x => '<li>' + md(x) + '</li>').join('');
     const calls = read ? '<pre><code>' + de.tests.kiem.map((k,n) => (n+1) + '. ' + md(k.moTa[lang])).join('\n\n') + '</code></pre>' : '';
     const foot = read ? '' : '<p>' + original.at(-1)[lang] + '</p>';

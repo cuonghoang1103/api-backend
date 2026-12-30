@@ -93,7 +93,7 @@ Mục lục công khai
 Hạnh phụ trách kho tranh và chuẩn bị mở mục lục cho khách. Mỗi dòng trong kho có giá thẩm định mà chỉ nhân viên được xem. Hạnh muốn sau này thêm ghi chú riêng vẫn không lộ ra ngoài.|Hanh is opening an art catalogue to visitors. Staff records contain private valuations. Future notes must stay private too.
 Bạn so các trường trong kho với những gì khách được xem.|Compare the stored fields with the public ones.
 Bạn tìm cách khai kiểu cho từng phần tử của danh sách.|Declare the type of each list item.
-Catalogue trả danh sách gốc. FastAPI áp dụng model đầu ra cho từng dòng, giữ title và year rồi gửi mảng JSON theo thứ tự cũ.|Catalogue returns the original list. FastAPI filters each row through the response model and sends title and year in order.
+Catalogue trả danh sách gốc. FastAPI áp dụng model đầu ra cho từng dòng, giữ \`title\` và \`year\` rồi gửi mảng JSON theo thứ tự cũ.|Catalogue returns the original list. FastAPI filters each row through the response model and sends \`title\` and \`year\` in order.
 Nếu chỉ xóa value, trường owner thêm tháng sau sẽ lọt ra. Hạnh khó biết khách đã tải bao nhiêu bản sao.|Removing only value lets a later owner field leak. Hanh cannot tell how many copies visitors saved.
 Bạn nên kiểm bản mô tả OpenAPI cùng kết quả thực. Máy khách cần biết đây là một danh sách.|Check the OpenAPI description as well as the reply. The client needs to know it is a list.
 Bạn khai danh sách từ điển chung vì dữ liệu đã đúng dạng. Kiểu đó giữ cả giá riêng.|You declare a list of dictionaries. That keeps private prices too.
@@ -153,7 +153,7 @@ Một dạng báo lỗi
 Nhi hỗ trợ người dùng ứng dụng đọc sách. Nhật ký báo lỗi chứa cả chữ khách gõ nhầm vào ô mã sách. Nhi cần câu trả lời ngắn để màn hình xử lý được mọi lỗi.|Nhi supports a reading app. Error reports include text typed into the book ID box. She needs one short format for all failures.
 Bạn xem lỗi nào đến từ router và lỗi nào đến từ kiểm dữ liệu.|Separate routing errors from validation errors.
 Bạn kiểm phần nào của lỗi cũ cần giữ khi dựng câu trả lời mới.|Check what the new reply must preserve from the old one.
-Book trả tên cho mã 1. Lỗi HTTP đi qua bộ xử lý chung, còn lỗi kiểm dữ liệu chuyển thành 422 với chữ invalid. Cả hai dùng cùng kiểu nội dung.|Book returns the title for 1. The common handler formats HTTP errors. Validation failures become 422 with invalid in the same format.
+Book trả tên cho mã 1. Lỗi HTTP đi qua bộ xử lý chung, còn lỗi kiểm dữ liệu chuyển thành 422 với chữ invalid. Cả hai dùng cùng kiểu nội dung.|Book returns the \`title\` for 1. The common handler formats HTTP errors. Validation failures become 422 with invalid in the same format.
 Bản cũ chuyển cả lỗi thành chuỗi. Người dùng thấy lại dữ liệu riêng trong báo cáo gửi hỗ trợ.|The old handler prints the whole error. Private input appears in support reports.
 Bạn nên thử cả đường lạ và sai phương thức. Header Allow giúp máy khách biết cách gọi đúng.|Test an unknown path and a wrong method. Allow tells clients which methods work.
 Bạn nghĩ đổi lỗi thành chữ là an toàn. Chữ đó chứa cả đầu vào.|You assume error text is safe. It includes the input.

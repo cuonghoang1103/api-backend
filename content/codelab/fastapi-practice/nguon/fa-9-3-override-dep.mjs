@@ -38,36 +38,36 @@ def count_notes():
 `;
 export default lesson("fa-9-3-override-dep", "9.3 — Overriding dependencies in tests", [
   read("Người đóng thế|Stand-in", base, [number("/note/a",{status:"sent:a"}),number("/note/a",{status:"mock:a"},mock),number("/note/a",{status:"sent:a"},mock+"\napp.dependency_overrides.clear()")], `
-Linh thử gửi tin cho thợ mộc. Cô thay dịch vụ gửi trong một test. Lượt sau cần trở lại bản thật.|Linh tests messages for carpenters. She replaces the sender in one test. The next needs the original.
-sender trả hàm tạo chuỗi. Cả hai bản chỉ mô phỏng gửi tin.|sender returns a function. Both versions simulate sending.
-Theo từng thay đổi của \`dependency_overrides\` rồi ghi \`JSON\` của \`GET /note/a\`.|Trace \`dependency_overrides\` and record each \`GET /note/a\` \`JSON\`.
-Khóa trong từ điển là gì?|What is the dictionary key?
-clear xóa điều gì?|What does clear remove?
-Lượt đầu cho sent:a. Bản thay thế cho mock:a. Sau clear, sender lại cho sent:a.|The first call gives sent:a. The replacement gives mock:a. After clear the original returns sent:a again.
-Thay hàm toàn cục có vẻ nhanh. Linh dễ quên phục hồi và test tiếp theo dùng nhầm bản.|Replacing a global function looks quick. Forgetting restoration affects the next test.
-Fixture thật nên dọn overrides trong \`finally\`. Lỗi giữa test cũng không làm hỏng lượt sau.|A real fixture clears overrides in \`finally\`. A failed test then leaves the next one clean.
-Bạn dùng tên chuỗi làm khóa. \`FastAPI\` dùng đối tượng hàm.|You use a string key. \`FastAPI\` uses the function object.
-Bạn nghĩ clear xóa route. Nó chỉ xóa bản thay thế.|You expect clear to remove the route. It only removes overrides.`),
-  exercise("Sổ tin nhắn|Message recorder", fake, calls, [["= replacement","= sender"],["log.append(text)","pass"],["log.append(text)","log.extend([text])"]], `
-Đạt thử báo giờ nhận gỗ. Mỗi tin gửi thật đều tốn tiền. Anh muốn ghi lại nội dung trước khi bật dịch vụ.|Dat tests timber pickup notices. Each real message costs money. He needs a record before enabling delivery.
-note nhận hàm gửi qua sender. log là danh sách trống.|note receives a sender function. log starts empty.
-Thay sender bằng dependency trả hàm ghi text vào log rồi trả mock: nối với text.~Giữ \`GET /note/{text}\` trả 200 với \`{"status": "mock:a"}\` cho a.|Override sender \`with\` a dependency returning a function that logs text and returns mock: plus text.~Keep \`GET /note/{text}\` returning 200 \`with\` \`{"status": "mock:a"}\` for a.
-sender trả gì?|What does sender return?
-Hãy thay hàm cấp dịch vụ thay vì sửa note.|Replace the provider without editing note.
-\`FastAPI\` gọi replacement rồi đưa hàm send cho note. send ghi a và trả mock:a.|\`FastAPI\` calls replacement and injects send into note. send logs a and returns mock:a.
-Ghi trực tiếp lúc đăng ký có vẻ tiện. Đạt chưa biết nội dung từng lượt lúc đó.|Logging at registration looks convenient. Dat does not yet know the message.
-Bản giả chỉ ghi chữ. Test tích hợp cần kiểm cả dịch vụ thật ở môi trường riêng.|The fake records text only. Integration tests need an isolated real service.
-Bạn gọi replacement khi gán vì cần hàm. \`FastAPI\` cần chính dependency.|You call replacement during assignment. \`FastAPI\` needs the dependency itself.
-Bạn thay toàn bộ note để dễ thử. Lỗi ở note sẽ bị che.|You replace note for convenience. That hides bugs in note.`, {start:base+"log=[]\n"}),
+Linh thử trang gửi tin cho thợ mộc. Cô thay dịch vụ gửi bằng một hàm giả để tránh phát tin thật. Khi chuyển sang ca kiểm tiếp theo, cô muốn chắc rằng ứng dụng đã dùng lại hàm ban đầu.|Linh tests workshop notifications without sending real messages. She substitutes a fake sender for one test. Before the next test starts, she wants to know whether the original is back.
+\`sender\` cấp hàm nối tiền tố \`sent:\`. Bản thay thế trong \`app.dependency_overrides\` cấp hàm dùng \`mock:\`. Cả hai chỉ tạo chuỗi.|The provider \`sender\` returns a function that adds \`sent:\`. A test override supplies one that adds \`mock:\` instead. Neither sends a message.
+Đọc các dòng thay dependency trước mỗi lượt \`GET /note/a\`. Ghi đối tượng JSON mà khách nhận được.|Trace the overrides before each \`GET /note/a\` and record the full JSON object.
+FastAPI tra hàm nào khi nhận yêu cầu?|Which callable does FastAPI look up?
+Sau \`clear()\`, khóa của \`sender\` còn không?|Does the override for \`sender\` survive \`clear()\`?
+Lượt đầu nhận \`{"status": "sent:a"}\`. Khi có bản thay thế, FastAPI gọi hàm mới nên lượt hai nhận \`{"status": "mock:a"}\`. Sau khi xóa bản thay thế, lượt cuối lại nhận \`sent:a\`.|The first call gets \`{"status": "sent:a"}\`. The override changes the injected sender and the second call gets \`{"status": "mock:a"}\`. Clearing it restores the original response.
+Gán lại tên \`sender\` có vẻ nhanh hơn. Nhưng đường dẫn đã giữ tham chiếu tới hàm cũ, nên Linh có thể vẫn gọi dịch vụ cần tránh.|Rebinding the variable looks like a shortcut. The route already holds the original callable, so a test could still contact the service it meant to avoid.
+Nếu dùng fixture, nhóm có thể gỡ bản thay thế trong \`finally\`. Như vậy dù kiểm tra giữa chừng bị lỗi, ca sau vẫn nhận đúng dịch vụ.|A fixture can remove the override in \`finally\`. A failed assertion then leaves the next test with the original service.
+Bạn dùng chuỗi tên làm khóa vì dễ đọc. FastAPI cần chính đối tượng hàm.|You key the override by a name. FastAPI looks up the function object.
+Bạn nghĩ \`clear\` xóa cả đường dẫn. Nó chỉ dọn các bản thay thế.|You expect \`clear\` to delete routes. It only clears overrides.`),
+  exercise("Sổ tin nhắn|Message recorder", fake, calls, [["= replacement","= sender"],["log.append(text)","log.append(text.upper())"],["log.append(text)","log.extend([text])"]], `
+Đạt muốn thử tin báo giờ nhận gỗ trước khi bật dịch vụ trả phí. Anh cần biết nội dung thật mà đường dẫn gửi đi. Nếu thay cả API bằng bản giả, anh sẽ không phát hiện được lỗi ghép tin ở đó.|A timber yard pays for each pickup notice. Dat wants to see the message the route would send without using the paid service. Replacing the whole route would hide message errors.
+\`note\` nhận hàm gửi qua \`Depends(sender)\`. Hàm gốc trả chuỗi bắt đầu bằng \`sent:\` và \`log\` đang trống.|The existing route uses \`Depends(sender)\` to obtain a callable. Its default result begins with \`sent:\`. The log starts empty.
+Đăng ký \`replacement\` trong \`app.dependency_overrides\` để thay \`sender\`.~Hàm được cấp phải ghi \`text\` một lần vào \`log\` rồi trả \`mock:\` nối với nội dung đó.~Giữ \`GET /note/{text}\` trả 200 với \`{"status": "mock:a"}\` cho \`a\`.|Register \`replacement\` as an override for \`sender\`.~The injected function must log \`text\` once and return \`mock:\` followed by that text.~Keep \`GET /note/{text}\` at 200 with \`{"status": "mock:a"}\` for \`a\`.
+\`sender\` trả nội dung hay trả một hàm?|Does \`sender\` return text or a function?
+Hãy đặt bước ghi sổ trong hàm nhận tin nhắn.|Log inside the callable that receives the message.
+Khi khách gọi \`/note/a\`, FastAPI chạy \`replacement\` để lấy hàm gửi. \`note\` gọi hàm đó với \`a\`, nên sổ thêm một dòng và JSON chứa \`mock:a\`.|FastAPI calls the replacement provider for \`/note/a\`. The route passes \`a\` to its returned function. That function records the message and supplies \`mock:a\` for the response.
+Ghi sổ ngay khi đăng ký bản giả có vẻ tiện. Lúc ấy Đạt chưa biết khách sẽ gửi gì, nên nhật ký không thể phản ánh từng lượt.|Logging at registration seems convenient. There is no customer message yet, so the log cannot show what each request sent.
+Bản giả cho phép kiểm nội dung mà không tốn tiền. Đội vẫn nên thử riêng trường hợp nhà cung cấp từ chối tin hoặc trả lời quá chậm.|A fake makes content checks free. Separate integration tests can cover provider rejection and slow responses.
+Bạn gọi \`replacement()\` khi gán vì muốn lấy hàm. FastAPI sẽ gọi giá trị đó như dependency.|You call the provider at registration. FastAPI would treat its result as the dependency.
+Bạn sửa \`note\` để gọi bản giả. Test sẽ bỏ qua cách cấp hàm thật.|You change the route to call the fake directly. That bypasses dependency injection.`, {start:base+"log=[]\n"}),
   fix("Giao dịch thử|Trial transaction", db, [post("/trial/a",{count:1}),get("/count",0,"client.post('/trial/a')"),post("/trial/b",{count:1},"client.post('/trial/a')")], [["connection.rollback()","connection.commit()"],["return {\"count\": count}","return {\"count\": 0}"],["connection.rollback()","connection.execute('ROLLBACK')"]], `
-Nhàn thử sổ nhận hàng. Dữ liệu thử còn lại sau khi đóng test. Ca sau báo sai số kiện.|Nhan tests a receiving desk. Trial data remains after the test. The next shift sees a wrong count.
-trial chèn một dòng rồi commit. \`SQLite\` lưu bảng notes trong RAM.|trial inserts a row and commits. \`SQLite\` keeps notes in memory.
-Sửa \`POST /trial/{text}\` để trả 200 với \`{"count": 1}\` trong lúc thử.~Sau đó hủy giao dịch để \`GET /count\` trả 200 với 0.|Fix \`POST /trial/{text}\` to return 200 \`with\` \`{"count": 1}\` during the trial.~Roll back so \`GET /count\` returns 200 \`with\` 0 afterward.
-Lúc nào cần đếm?|When should you count?
-Hãy hủy thay vì xác nhận giao dịch.|Roll back instead of committing.
-Hàm ghi a và đếm được 1. rollback hủy dòng vừa ghi nên lượt sau đọc 0.|The handler inserts a and counts 1. rollback removes this write so the next read gets 0.
-commit trông giống bước kết thúc đúng. Nó giữ lại dòng thử và Nhàn sẽ đếm trùng.|commit looks like normal cleanup. It preserves the trial row and inflates the next count.
-Test thật cần cơ sở dữ liệu riêng. Với \`PostgreSQL\` hãy kiểm cả kết nối mà ứng dụng dùng để ghi.|Real tests need a separate database. For \`PostgreSQL\` also check which connection writes.
-Bạn hủy trước khi đếm vì muốn dọn sớm. Kết quả sẽ là 0.|You roll back before counting. The result becomes 0.
-Bạn xóa cả bảng vì chỉ có dữ liệu thử. Test sau cần bảng đó.|You drop the table because it is temporary. The next test needs it.`)
+Nhàn thử nhập kiện hàng trước giờ mở cửa. Sau mỗi lần thử, sổ lại có thêm một kiện mà kho chưa nhận. Cô muốn xem số dòng trong giao dịch rồi hủy toàn bộ thay đổi của lượt thử.|Nhan rehearses intake before opening. Each rehearsal leaves a parcel in the register that never arrived. She needs to see the trial count and then undo the write.
+Bảng \`notes\` trống nằm trong SQLite. \`trial\` đang chèn, đếm rồi xác nhận giao dịch bằng \`commit\`. \`count_notes\` đọc số dòng còn lại.|The in-memory SQLite table \`notes\` starts empty. The trial inserts and counts a row, then commits it. The count route reports what remains.
+Sửa \`POST /trial/{text}\` nhận chuỗi để đếm sau khi ghi rồi hủy giao dịch. Trả 200 với \`{"count": 1}\` khi thử trên bảng trống.~Sau lượt thử, \`GET /count\` phải trả 200 với số \`0\`.|Fix \`POST /trial/{text}\` to count after inserting and roll back the transaction. Return 200 with \`{"count": 1}\` on an empty table.~After the trial, \`GET /count\` must return 200 with the number \`0\`.
+Phiên đang ghi có thấy dòng chưa xác nhận không?|Can a transaction read its own uncommitted row?
+Nên hủy giao dịch trước hay sau khi lấy số đếm?|When should the rollback happen relative to the count?
+Hàm chèn \`a\` rồi đếm ngay trên cùng kết nối nên thấy một dòng. \`rollback\` hủy dòng đó nhưng biến \`count\` vẫn giữ số 1. Lần đọc sau thấy bảng trống.|The insert and count use one connection, so the trial sees its own row. Rolling back removes the row while the local count remains one. A later read finds an empty table.
+\`commit\` trông giống bước kết thúc cần có sau mọi lần ghi. Với dữ liệu thử, nó làm kiện giả tồn tại và ca sau của Nhàn sẽ đếm thừa.|Committing looks like normal cleanup after a write. Here it makes the test parcel permanent and inflates the next count.
+Test thật cần cơ sở dữ liệu riêng. Nếu ứng dụng tự mở kết nối khác và đã xác nhận giao dịch, thao tác hủy ở kết nối của test không dọn được dòng ấy.|Real tests need an isolated database. A rollback on the test connection cannot undo a commit made on another connection.
+Bạn hủy trước khi đếm để dọn sớm. Thông tin thử sẽ biến mất trước lúc đọc.|You roll back before counting. The trial data disappears too soon.
+Bạn xóa cả bảng vì nó chỉ dùng để thử. Ca sau vẫn cần cấu trúc bảng.|You drop the test table. The next test still needs its schema.`)
 ]);

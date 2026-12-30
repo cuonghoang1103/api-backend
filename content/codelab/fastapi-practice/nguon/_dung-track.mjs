@@ -32,7 +32,7 @@ const audit = spawnSync(process.env.CODELAB_PY ?? 'python3',
   { input: JSON.stringify(exercises), encoding: 'utf8' });
 if (audit.error) throw audit.error;
 if (audit.status !== 0) throw Error(audit.stderr);
-console.log('Kiểm tên trường và thư viện · ' + exercises.length + ' đề');
+console.log('Kiểm tên trường, thư viện, thẻ mã và bảng gọi thử · ' + exercises.length + ' đề');
 const track = {
   groupSlug: 'cuongthai', slug: 'fastapi-practice', name: 'FastAPI: bài luyện chấm thật',
   language: 'python', color: '#009688', docsUrl: 'https://fastapi.tiangolo.com', status: 'PUBLISHED', level: 'BEGINNER',

@@ -18,38 +18,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Linh records guide narration. Every word used to trigger a write. She is testing timed saves.</p><h4>What you have</h4><p>flush counts three-second intervals, excluding the final save.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Trace division in <code>GET /flush</code> and record save counts.</li></ul><pre><code>client.get(\"/flush?seconds=2\").json()\n\nclient.get(\"/flush?seconds=3\").json()\n\nclient.get(\"/flush?seconds=8\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/flush?seconds=2\").json()</code></td><td><code>0</code></td></tr><tr><td><code>client.get(\"/flush?seconds=3\").json()</code></td><td><code>1</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Linh ghi lời dẫn cho hướng dẫn viên. Mỗi chữ từng tạo một lượt ghi. Cô đang thử chuyển sang lưu theo thời gian.</p><h4>Đã có sẵn</h4><p>flush đếm các mốc ba giây đã qua, chưa tính lần lưu cuối.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo phép chia của <code>GET /flush</code> rồi ghi số lượt lưu.</li></ul><pre><code>client.get(\"/flush?seconds=2\").json()\n\nclient.get(\"/flush?seconds=3\").json()\n\nclient.get(\"/flush?seconds=8\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/flush?seconds=2\").json()</code></td><td><code>0</code></td></tr><tr><td><code>client.get(\"/flush?seconds=3\").json()</code></td><td><code>1</code></td></tr></tbody></table>",
+      "problemHtml": "<p>A guide service used to write every word to storage. When a tour group tried it together, the database slowed down. Linh checks which writes remain on a three-second schedule.</p><h4>What you have</h4><p>The route examines whole seconds from one through <code>seconds</code>. It lists periodic saves during playback, excluding the final write.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Trace the loop and the divisibility condition. Record the list of save times for each call.</li></ul><pre><code>client.get(\"/flush?seconds=2\").json()\n\nclient.get(\"/flush?seconds=3\").json()\n\nclient.get(\"/flush?seconds=8\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/flush?seconds=2\").json()</code></td><td><code>[]</code></td></tr><tr><td><code>client.get(\"/flush?seconds=3\").json()</code></td><td><code>[3]</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Linh ghi lời dẫn cho hướng dẫn viên. Mỗi chữ mới từng làm máy mở một giao dịch, khiến kho quá tải trong lúc cả đoàn dùng thử. Cô muốn xem lịch ghi nếu máy chỉ lưu định kỳ ba giây một lần.</p><h4>Đã có sẵn</h4><p><code>flush</code> xét từng giây từ 1 đến <code>seconds</code>. Hàm chỉ tính mốc định kỳ trong lúc phát, chưa tính lần lưu cuối.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Theo vòng lặp và điều kiện chia hết. Ghi danh sách các mốc lưu cho mỗi lượt <code>GET /flush</code>.</li></ul><pre><code>client.get(\"/flush?seconds=2\").json()\n\nclient.get(\"/flush?seconds=3\").json()\n\nclient.get(\"/flush?seconds=8\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/flush?seconds=2\").json()</code></td><td><code>[]</code></td></tr><tr><td><code>client.get(\"/flush?seconds=3\").json()</code></td><td><code>[3]</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
           "input": "client.get(\"/flush?seconds=2\").json()",
-          "output": "0",
+          "output": "[]",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "When is the first save?|||Mốc đầu ở đâu?",
-        "Does a remainder add a save?|||Phần dư có tạo thêm lượt không?"
+        "Does the range include the final second?|||Giây thứ ba có thuộc khoảng đang xét không?",
+        "List the positive multiples of three through second eight.|||Hãy liệt kê các bội số dương của ba đến hết giây 8."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/flush\")\ndef flush(seconds: int):\n    return seconds // 3\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/flush\")\ndef flush(seconds: int):\n    return [tick for tick in range(1, seconds + 1) if tick % 3 == 0]\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/flush\")\ndef flush(seconds: int):\n    return seconds // 3\n\n\ndef predict():\n    return [0, 1, 2]\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/flush\")\ndef flush(seconds: int):\n    return [tick for tick in range(1, seconds + 1) if tick % 3 == 0]\n\n\ndef predict():\n    return [[], [3], [3, 6]]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Second 2 has no save. Second 3 has one. Second 8 has passed two intervals.</p>\n<p>Counting the final fragment sounds natural. Linh overcounts while the source is still live.</p>\n<p>This counts intervals only. A live source must save remaining text on completion or disconnect.</p>",
-      "solutionExplanationHtmlVi": "<p>Giây 2 chưa có lượt nào. Giây 3 có một lượt. Giây 8 đã qua hai mốc.</p>\n<p>Đếm cả đoạn cuối nghe hợp lý. Linh sẽ tính thừa khi nguồn vẫn đang phát.</p>\n<p>Bài chỉ đếm mốc. Nguồn thật cần lưu phần còn lại khi kết thúc hoặc khi ngắt.</p>",
+      "solutionExplanationHtml": "<p>Two seconds yield no checkpoint. Three seconds include the endpoint, giving <code>[3]</code>. By second eight the schedule has reached <code>[3, 6]</code>.</p>\n<p>Rounding up accounts for unsaved text. It would also count a ninth-second write before that time arrives.</p>\n<p>The simulated schedule excludes shutdown. A live service needs a final write on completion or disconnect so the visitor can resume.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt hai giây chưa tới mốc nên trả <code>[]</code>. Lượt ba giây có <code>[3]</code> vì vòng lặp tính cả giây cuối. Đến giây 8, hai mốc đã qua là <code>[3, 6]</code>.</p>\n<p>Làm tròn lên có vẻ hợp lý vì vẫn còn nội dung chưa lưu. Nhưng Linh sẽ tính cả lượt ở giây 9 khi máy mới chạy được tám giây.</p>\n<p>Lịch giả không tính lần lưu khi nguồn đóng. Dịch vụ thật cần ghi phần còn lại lúc hoàn tất hoặc ngắt để khách có thể đọc lại.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -73,7 +73,7 @@
             },
             "goi": "[predict()[0], actual]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/flush?seconds=2\").json()",
-            "mongDoi": "[0, 0]"
+            "mongDoi": "[[], []]"
           },
           {
             "kiem": "goi",
@@ -83,7 +83,7 @@
             },
             "goi": "[predict()[1], actual]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/flush?seconds=3\").json()",
-            "mongDoi": "[1, 1]"
+            "mongDoi": "[[3], [3]]"
           },
           {
             "kiem": "goi",
@@ -93,7 +93,7 @@
             },
             "goi": "[predict()[2], actual]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/flush?seconds=8\").json()",
-            "mongDoi": "[2, 2]"
+            "mongDoi": "[[3, 6], [3, 6]]"
           }
         ]
       },
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You round up for remaining text. The next interval has not arrived.|||Bạn làm tròn lên vì còn chữ. Mốc kế chưa tới."
+          "loi": "You include zero because it is divisible by three. The loop starts at one.|||Bạn tính cả giây 0 vì chia hết cho ba. Vòng lặp bắt đầu từ 1."
         },
         {
-          "loi": "You count each second. Each interval lasts three seconds.|||Bạn đếm từng giây vì đầu vào là giây. Mỗi chu kỳ dài ba giây."
+          "loi": "You count the writes for capacity planning. The function returns their times.|||Bạn ghi số lượt thay vì mốc vì đang đo tải. Hàm trả từng thời điểm."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Tuan stores advice replies. A customer reloads after seeing completion. Missing text forces another question.</p><h4>What you have</h4><p>saved is a mock store by ID. log records saves and confirmations.</p><h4>Requirements</h4><ul><li>Write <code>POST /finish/{key}</code> <code>with</code> a string key and query text.</li><li>Save text by key in saved, then log save and done in order.</li><li>Return 200 <code>with</code> <code>{\"done\": true}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /finish/a?text=hi</code></td><td><code>200 · {\"done\":true}</code></td></tr><tr><td><code>client.post('/finish/a?text=hi')<br>[saved,log]</code></td><td><code>[{\"a\":\"hi\"},[\"save\",\"done\"]]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /finish/a?text=hi for 200 {\"done\":true}.</p>",
-      "problemHtmlVi": "<p>Tuấn ghi câu trả lời cho dịch vụ tư vấn cây trồng. Khách thấy báo xong rồi tải lại trang. Nội dung chưa lưu khiến khách phải hỏi lần nữa.</p><h4>Đã có sẵn</h4><p>saved là kho giả theo mã. log ghi thứ tự lưu và báo xong.</p><h4>Yêu cầu</h4><ul><li>Viết <code>POST /finish/{key}</code> nhận mã và query text kiểu chuỗi.</li><li>Lưu text vào saved theo key rồi ghi save và done theo thứ tự vào log.</li><li>Trả 200 với <code>{\"done\": true}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /finish/a?text=hi</code></td><td><code>200 · {\"done\":true}</code></td></tr><tr><td><code>client.post('/finish/a?text=hi')<br>[saved,log]</code></td><td><code>[{\"a\":\"hi\"},[\"save\",\"done\"]]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /finish/a?text=hi để thấy 200 {\"done\":true}.</p>",
+      "problemHtml": "<p>A customer reloads the plant advice page as soon as the answer finishes. The saved copy is still missing. Tuan needs a clear order for storing the text and announcing completion.</p><h4>What you have</h4><p>The dictionary <code>saved</code> represents storage by reply ID. The list <code>log</code> tracks writes and completion notices. Both start empty.</p><h4>Requirements</h4><ul><li>Implement <code>POST /finish/{key}</code> for a string key and query text.</li><li>Store the text in <code>saved[key]</code> and append <code>save</code> then <code>done</code> to <code>log</code>.</li><li>Return 200 with <code>{\"done\": true}</code> after both steps.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /finish/a?text=hi</code></td><td><code>200 · {\"done\":true}</code></td></tr><tr><td><code>POST /finish/a?text=hi</code><br><code>[saved,log]</code></td><td><code>[{\"a\":\"hi\"},[\"save\",\"done\"]]</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>POST /finish/a?text=hi</code> for <code>200 {\"done\":true}</code>.</p>",
+      "problemHtmlVi": "<p>Tuấn lưu câu trả lời cho dịch vụ tư vấn cây trồng. Khách vừa thấy thông báo hoàn thành đã tải lại trang, nhưng nội dung chưa kịp vào kho. Tuấn muốn lần đọc sau luôn thấy câu trả lời vừa được xác nhận.</p><h4>Đã có sẵn</h4><p><code>saved</code> mô phỏng kho theo mã câu trả lời. <code>log</code> ghi thứ tự hai bước lưu và báo xong. Cả hai bắt đầu trống.</p><h4>Yêu cầu</h4><ul><li>Viết <code>POST /finish/{key}</code> nhận mã chuỗi và query <code>text</code> kiểu chuỗi.</li><li>Ghi nội dung vào <code>saved[key]</code> rồi thêm <code>save</code> và <code>done</code> theo thứ tự vào <code>log</code>.</li><li>Sau hai bước, trả 200 với <code>{\"done\": true}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /finish/a?text=hi</code></td><td><code>200 · {\"done\":true}</code></td></tr><tr><td><code>POST /finish/a?text=hi</code><br><code>[saved,log]</code></td><td><code>[{\"a\":\"hi\"},[\"save\",\"done\"]]</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /finish/a?text=hi</code> để thấy <code>200 {\"done\":true}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "When can clients reload?|||Khi nào khách có thể tải lại?",
-        "Write data before the done marker.|||Hãy ghi dữ liệu trước dấu done."
+        "Which signal tells the client it can reload?|||Khách có thể tải lại ngay sau tín hiệu nào?",
+        "Distinguish the actual write from the log entry.|||Hãy tách thao tác ghi nội dung khỏi dòng ghi nhật ký."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nlog = []\nsaved = {}\n\n\n@app.post(\"/finish/{key}\")\ndef finish(key: str, text: str):\n    saved[key] = text\n    log.append(\"save\")\n    log.append(\"done\")\n    return {\"done\": True}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler stores hi under a. It logs save then done before confirming success.</p>\n<p>Confirming early makes the screen responsive. A reload can miss the reply.</p>\n<p>The fake store writes instantly. In a database, commit and release the connection before sending the last event.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm lưu hi dưới mã a. Nó ghi save rồi done trước khi báo thành công.</p>\n<p>Báo sớm làm màn hình phản hồi nhanh. Khách tải lại có thể chưa thấy nội dung.</p>\n<p>Kho giả ghi tức thì. Với cơ sở dữ liệu, hãy đợi commit và trả kết nối trước khi gửi sự kiện cuối.</p>",
+      "solutionExplanationHtml": "<p>For key <code>a</code> the handler stores <code>hi</code> first. It records the save and then completion before returning success. The saved text is already available for a reload.</p>\n<p>Early confirmation makes the interface feel quick. Slow or failed storage would leave the visitor with a confirmation and no history entry.</p>\n<p>The mock store updates instantly. A real service should wait for a successful commit and release the connection before sending completion.</p>",
+      "solutionExplanationHtmlVi": "<p>Với mã <code>a</code> và nội dung <code>hi</code>, hàm ghi vào kho trước. Nó đánh dấu <code>save</code> rồi <code>done</code> và trả xác nhận. Lúc này khách có thể đọc lại <code>hi</code> từ bản lưu.</p>\n<p>Báo xong trước giúp màn hình phản hồi nhanh. Nếu kho ghi chậm hoặc hỏng, khách sẽ thấy lời xác nhận cho một câu trả lời chưa có trong lịch sử.</p>\n<p>Kho giả cập nhật ngay. Với cơ sở dữ liệu, nhóm cần đợi <code>commit</code> thành công rồi trả kết nối trước khi gửi sự kiện hoàn tất.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You log processing alone. The reader uses saved.|||Bạn chỉ ghi log vì nó chứng minh đã xử lý. Khách đọc saved."
+          "loi": "You log a save without storing the text. History reads the store.|||Bạn chỉ ghi <code>log</code> vì đã có dấu lưu. Màn hình lịch sử đọc <code>saved</code>."
         },
         {
-          "loi": "You hard-code a for the sample. Other replies overwrite it.|||Bạn dùng mã cố định vì chỉ thử a. Tin khác sẽ ghi đè."
+          "loi": "You hard-code the first key. A later session overwrites it.|||Bạn dùng khóa cố định vì chỉ thử <code>a</code>. Phiên khác sẽ ghi đè câu trước."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Dan manages two assistant sessions. A presses stop but generation continues. Charges rise after departure.</p><h4>What you have</h4><p>active holds A and B. stop checks the name but leaves the set unchanged.</p><h4>Requirements</h4><ul><li>Fix <code>POST /stop/{owner}</code> to remove that string and return 200 <code>with</code> <code>{\"stopped\": true}</code>.</li><li>Inactive names get 404 <code>with</code> <code>{\"detail\": \"missing\"}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /stop/A</code></td><td><code>200 · {\"stopped\":true}</code></td></tr><tr><td><code>client.post('/stop/A')<br>POST /stop/A</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /stop/A for 200 {\"stopped\":true}.</p>",
-      "problemHtmlVi": "<p>Đan quản lý hai phiên hỏi đáp trên máy chung. Khách A bấm dừng mà máy vẫn tiếp tục tạo chữ. Hóa đơn tăng dù khách không còn nghe.</p><h4>Đã có sẵn</h4><p>active giữ A và B. stop kiểm tên nhưng chưa cập nhật tập.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>POST /stop/{owner}</code> để bỏ đúng tên chuỗi và trả 200 với <code>{\"stopped\": true}</code>.</li><li>Tên không còn hoạt động nhận 404 với <code>{\"detail\": \"missing\"}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /stop/A</code></td><td><code>200 · {\"stopped\":true}</code></td></tr><tr><td><code>client.post('/stop/A')<br>POST /stop/A</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /stop/A để thấy 200 {\"stopped\":true}.</p>",
+      "problemHtml": "<p>A visitor presses Stop, but the assistant keeps generating text and charging for it. Dan checks the active sessions and finds A still listed. The other visitor's session should continue.</p><h4>What you have</h4><p>The active set holds uppercase <code>A</code> and <code>B</code>. The handler checks the original name but tries to discard a lowercase version.</p><h4>Requirements</h4><ul><li>Fix <code>POST /stop/{owner}</code> for a string ID. Remove just that active ID and return 200 with <code>{\"stopped\": true}</code>.</li><li>Return 404 with <code>{\"detail\": \"missing\"}</code> for absent or stopped sessions. Leave other sessions intact.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /stop/A</code></td><td><code>200 · {\"stopped\":true}</code></td></tr><tr><td><code>POST /stop/A</code><br><code>POST /stop/A</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>POST /stop/A</code> for <code>200 {\"stopped\":true}</code>.</p>",
+      "problemHtmlVi": "<p>Đan quản lý hai phiên hỏi đáp trên máy chung. Khách A bấm dừng nhưng trợ lý vẫn tiếp tục tạo chữ và tính phí. Khi tra sổ, Đan thấy mã A vẫn nằm trong danh sách đang chạy.</p><h4>Đã có sẵn</h4><p><code>active</code> chứa <code>A</code> và <code>B</code>. Hàm <code>stop</code> kiểm tên đúng nhưng đổi sang chữ thường khi xóa, nên <code>discard</code> không tìm thấy mã.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>POST /stop/{owner}</code> nhận mã chuỗi. Xóa đúng mã đang hoạt động và trả 200 với <code>{\"stopped\": true}</code>.</li><li>Nếu mã vắng hoặc đã dừng, trả 404 với <code>{\"detail\": \"missing\"}</code>. Giữ các phiên khác.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /stop/A</code></td><td><code>200 · {\"stopped\":true}</code></td></tr><tr><td><code>POST /stop/A</code><br><code>POST /stop/A</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /stop/A</code> để thấy <code>200 {\"stopped\":true}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,14 +237,14 @@
         }
       ],
       "hintsJson": [
-        "What does the second stop see?|||Lượt dừng thứ hai thấy gì?",
-        "Remove only the selected entry.|||Hãy giữ nguyên mục của phiên còn lại."
+        "Does the deletion use the same name as the check?|||Tên được kiểm và tên được xóa có giống nhau không?",
+        "Compare the stored case with the result of `lower()`.|||Hãy so chữ hoa trong tập với giá trị sau `lower()`."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nactive = {\"A\", \"B\"}\n\n\n@app.post(\"/stop/{owner}\")\ndef stop(owner: str):\n    if owner not in active:\n        raise HTTPException(404, \"missing\")\n    pass\n    return {\"stopped\": True}\n"
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nactive = {\"A\", \"B\"}\n\n\n@app.post(\"/stop/{owner}\")\ndef stop(owner: str):\n    if owner not in active:\n        raise HTTPException(404, \"missing\")\n    active.discard(owner.lower())\n    return {\"stopped\": True}\n"
         }
       ],
       "solutionCodeJson": [
@@ -254,8 +254,8 @@
           "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nactive = {\"A\", \"B\"}\n\n\n@app.post(\"/stop/{owner}\")\ndef stop(owner: str):\n    if owner not in active:\n        raise HTTPException(404, \"missing\")\n    active.remove(owner)\n    return {\"stopped\": True}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>A is present so the handler removes A. A repeat gets 404 and B remains active.</p>\n<p>Confirmation looks enough because the screen stops. The server still holds A and keeps working.</p>\n<p>The set models active work. A real service must cancel the task, close the source and save partial output.</p>",
-      "solutionExplanationHtmlVi": "<p>A có trong tập nên hàm xóa A. Lượt dừng lại nhận 404 còn B vẫn hoạt động.</p>\n<p>Trả xác nhận có vẻ đủ vì màn hình đã dừng. Máy vẫn giữ A nên công việc tiếp tục.</p>\n<p>Tập này mô phỏng quyền chạy. Hệ thống thật phải hủy tác vụ, đóng nguồn và lưu phần đã nhận.</p>",
+      "solutionExplanationHtml": "<p>The handler finds <code>A</code> and removes that exact string. A repeated stop gets 404. B remains active and can be stopped separately.</p>\n<p>Lowercasing often helps normalize names. Here IDs are case-sensitive and <code>discard</code> silently ignores a miss, so the client gets a false confirmation.</p>\n<p>The set models session state only. A real stop also needs to cancel generation, close the provider stream and save the partial answer.</p>",
+      "solutionExplanationHtmlVi": "<p>Hàm kiểm <code>owner</code> trong tập <code>active</code>. Khi tìm thấy <code>A</code>, nó xóa chính chuỗi đó rồi mới xác nhận đã dừng. Lần bấm lại không còn thấy A nên trả 404. Phiên B vẫn nằm trong tập và có thể dừng riêng.</p>\n<p>Đổi hết tên sang chữ thường giúp những người nhập khác nhau vẫn tìm được cùng một tên. Ở đây mã phân biệt hoa thường và <code>discard</code> im lặng khi không tìm thấy, nên khách nhận xác nhận giả.</p>\n<p>Tập này chỉ mô phỏng trạng thái phiên. Dịch vụ thật còn phải báo tác vụ tạo chữ dừng, đóng nguồn và lưu nội dung đã phát.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -307,10 +307,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You clear the set for safety. B is also disconnected.|||Bạn xóa cả tập để chắc chắn. B cũng bị ngắt."
+          "loi": "You clear the entire set to stop A. B loses the session too.|||Bạn xóa cả tập để chắc A đã dừng. B cũng mất phiên."
         },
         {
-          "loi": "You return 200 on repeated clicks. The contract requires 404.|||Bạn trả 200 khi thiếu tên vì bấm lại. Hợp đồng yêu cầu 404."
+          "loi": "You accept a repeated click. The contract requires 404 for a missing ID.|||Bạn trả 200 khi mã vắng vì người dùng bấm lại. Hợp đồng yêu cầu 404."
         }
       ],
       "glossaryJson": []
@@ -327,8 +327,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Mai builds an audio guide for a light show. Visitors can leave mid-sentence and resume at another screen. Without a saved reply they lose their place.</p><h4>What you have</h4><p>words yields three words a second apart. saved simulates storage by key and log records writes. Each trial uses a new key.</p><h4>Requirements</h4><ul><li>Write <code>GET /reply/{key}</code> to return 200 and stream each word from words, then send done on completion.</li><li>After every two words save all received words joined by spaces in saved[key] and log checkpoint.</li><li>Save the full reply and log save before sending done. On early departure save any unsaved text and log partial only when needed.</li><li>Log close exactly once at the end.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>[text for _, text in client.pieces('GET','/reply/a')]</code></td><td><code>[\"sun\",\"rise\",\"now\",\"done\"]</code></td></tr><tr><td><code>client.get(\"/reply/a\")<br>[saved,log]</code></td><td><code>[{\"a\":\"sun rise now\"},[\"checkpoint\",\"save\",\"close\"]]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /reply/a for 200 with sunrisenowdone.</p>",
-      "problemHtmlVi": "<p>Mai làm trợ lý thuyết minh cho một triển lãm ánh sáng. Khách có thể đóng màn hình giữa câu rồi mở lại trên máy khác. Nếu phần đã nghe chưa được lưu, khách phải tìm lại điểm dừng.</p><h4>Đã có sẵn</h4><p>Hàm words phát ba chữ cách nhau một giây. saved giả lập kho theo mã và log ghi từng lần lưu. Mỗi lượt thử dùng một mã mới.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /reply/{key}</code> để trả 200 và phát riêng từng chữ từ words, rồi phát done khi hoàn tất.</li><li>Sau mỗi hai chữ, lưu toàn bộ phần đã nhận vào saved[key], nối bằng dấu cách, rồi ghi checkpoint vào log.</li><li>Lưu câu đầy đủ và ghi save trước khi phát done. Nếu khách rời sớm, chỉ lưu phần chưa lưu và ghi partial khi cần.</li><li>Ghi close đúng một lần khi kết thúc.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>[text for _, text in client.pieces('GET','/reply/a')]</code></td><td><code>[\"sun\",\"rise\",\"now\",\"done\"]</code></td></tr><tr><td><code>client.get(\"/reply/a\")<br>[saved,log]</code></td><td><code>[{\"a\":\"sun rise now\"},[\"checkpoint\",\"save\",\"close\"]]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi gọi GET /reply/a để thấy 200 với sunrisenowdone.</p>",
+      "problemHtml": "<p>Visitors to a light show switch screens halfway through a spoken guide. Mai finds that unfinished replies disappear from history. She wants to keep what was already sent without writing every word separately.</p><h4>What you have</h4><p>The generator <code>words</code> yields three words one second apart. The dictionary <code>saved</code> holds replies by key and <code>log</code> records writes. Each trial uses a fresh key.</p><h4>Requirements</h4><ul><li>Implement <code>GET /reply/{key}</code> returning 200 and streaming each word separately, followed by <code>done</code> on completion.</li><li>Every two words save the accumulated text with spaces in <code>saved[key]</code> and log <code>checkpoint</code>.</li><li>Save the complete text and log <code>save</code> before completion. On early exit write and log <code>partial</code> only if the stored text is behind.</li><li>Log <code>close</code> once on exit.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>[text for _, text in client.pieces('GET','/reply/a')]</code></td><td><code>[\"sun\",\"rise\",\"now\",\"done\"]</code></td></tr><tr><td><code>GET /reply/a</code><br><code>[saved,log]</code></td><td><code>[{\"a\":\"sun rise now\"},[\"checkpoint\",\"save\",\"close\"]]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /reply/a for 200 with sunrisenowdone.</p>",
+      "problemHtmlVi": "<p>Mai làm trợ lý thuyết minh cho triển lãm ánh sáng. Khách thường rời màn hình giữa câu rồi mở lại trên máy khác. Nếu nguồn chỉ lưu khi đã đọc xong, họ sẽ mất phần lời dẫn vừa nghe.</p><h4>Đã có sẵn</h4><p><code>words</code> phát ba chữ <code>sun</code>, <code>rise</code>, <code>now</code> cách nhau một giây. <code>saved</code> lưu theo mã và <code>log</code> ghi từng lần lưu. Mỗi lượt thử dùng mã mới.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /reply/{key}</code> trả 200 và phát từng chữ riêng, rồi phát <code>done</code> khi hoàn tất.</li><li>Sau mỗi hai chữ, lưu toàn bộ phần đã nhận vào <code>saved[key]</code>, nối bằng dấu cách, rồi ghi <code>checkpoint</code> vào <code>log</code>.</li><li>Lưu câu đầy đủ và ghi <code>save</code> trước khi báo xong. Nếu ngắt sớm, chỉ lưu lại khi nội dung đã nhận khác bản trong kho. Khi đó ghi <code>partial</code> vào <code>log</code>.</li><li>Ghi <code>close</code> đúng một lần khi kết thúc.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>[text for _, text in client.pieces('GET','/reply/a')]</code></td><td><code>[\"sun\",\"rise\",\"now\",\"done\"]</code></td></tr><tr><td><code>GET /reply/a</code><br><code>[saved,log]</code></td><td><code>[{\"a\":\"sun rise now\"},[\"checkpoint\",\"save\",\"close\"]]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi gọi GET /reply/a để thấy 200 với sunrisenowdone.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -340,8 +340,8 @@
         }
       ],
       "hintsJson": [
-        "What happens if the listener leaves after one word?|||Điều gì xảy ra nếu khách rời ngay sau chữ đầu?",
-        "Compare the current text to the stored copy in finally.|||Hãy so phần đang giữ với bản đã lưu trong finally."
+        "What is already stored if the visitor leaves after two words?|||Khách rời sau hai chữ thì bản lưu đã có gì?",
+        "Compare the accumulated text to storage in `finally`.|||Hãy so nội dung hiện tại với bản lưu trong `finally`."
       ],
       "starterCodeJson": [
         {
@@ -357,8 +357,8 @@
           "code": "import asyncio\n\nfrom fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\n\nsaved = {}\nlog = []\n\n\nasync def words():\n    for word in (\"sun\", \"rise\", \"now\"):\n        await asyncio.sleep(1)\n        yield word\n\n\nasync def relay(key):\n    parts = []\n    try:\n        async for word in words():\n            parts.append(word)\n            if len(parts) % 2 == 0:\n                saved[key] = \" \".join(parts)\n                log.append(\"checkpoint\")\n            yield word\n        saved[key] = \" \".join(parts)\n        log.append(\"save\")\n        yield \"done\"\n    finally:\n        if key not in saved or saved[key] != \" \".join(parts):\n            saved[key] = \" \".join(parts)\n            log.append(\"partial\")\n        log.append(\"close\")\n\n\n@app.get(\"/reply/{key}\")\ndef stream(key: str):\n    return StreamingResponse(relay(key))\n"
         }
       ],
-      "solutionExplanationHtml": "<p>After two words the handler stores sun rise and logs checkpoint. It sends the third word and saves the full text before done. If the listener leaves after one word, <code>finally</code> saves sun and logs close.</p>\n<p>Saving only at the end reduces writes. After a lost connection Mai cannot find the partial text.</p>\n<p>The lab uses two words for visibility. Real services often save by time and release each short transaction before waiting for the next word.</p>",
-      "solutionExplanationHtmlVi": "<p>Sau hai chữ, hàm lưu sun rise và ghi checkpoint. Chữ thứ ba được phát rồi bản đủ được lưu trước khi khách nhận done. Nếu khách rời sau chữ đầu, <code>finally</code> lưu sun và ghi close.</p>\n<p>Chỉ lưu cuối câu giúp giảm lượt ghi. Nhưng khi mất kết nối, Mai sẽ không tìm thấy phần đã đọc.</p>\n<p>Bài dùng hai chữ để dễ quan sát. Dịch vụ thật thường lưu theo thời gian, mở giao dịch ngắn cho mỗi lần lưu rồi trả kết nối trước khi đợi chữ tiếp theo.</p>",
+      "solutionExplanationHtml": "<p>The relay saves <code>sun rise</code> before sending the second word. At completion it writes the full sentence before <code>done</code>. Leaving after the first word triggers a partial save in cleanup. Leaving after the second needs no duplicate write.</p>\n<p>One final write minimizes storage traffic. A disconnection after the first word then leaves no history, forcing a visitor to start over.</p>\n<p>Two words make checkpoints easy to observe here. A real service can save on a timer and release its database connection before waiting for more output.</p>",
+      "solutionExplanationHtmlVi": "<p>Sau hai chữ, hàm <code>relay</code> lưu <code>sun rise</code> rồi phát chữ thứ hai. Khi nguồn kết thúc, hàm lưu cả câu trước tín hiệu <code>done</code>. Nếu khách rời sau chữ đầu, <code>finally</code> lưu <code>sun</code> và ghi dấu đóng. Rời sau chữ thứ hai thì không cần ghi lại.</p>\n<p>Chỉ lưu cuối câu giúp giảm số lần ghi. Nhưng nếu kết nối đứt ở chữ đầu, Mai sẽ không tìm thấy phần đã phát và khách phải nghe lại từ đầu.</p>\n<p>Bài dùng hai chữ làm mốc dễ quan sát. Với mô hình thật, nhóm có thể lưu theo thời gian và trả kết nối cơ sở dữ liệu trước khi chờ mẩu tiếp theo.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -430,10 +430,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You always log partial on disconnect. A fresh checkpoint would be duplicated.|||Bạn ghi partial sau mọi lần ngắt vì muốn an toàn. Nếu vừa lưu checkpoint thì sẽ ghi trùng."
+          "loi": "You always write a partial copy. That duplicates a fresh checkpoint.|||Bạn luôn ghi <code>partial</code> để chắc không mất chữ. Bản vừa lưu sẽ bị ghi trùng."
         },
         {
-          "loi": "You send done before saving for speed. A reload can happen before the write.|||Bạn phát done rồi mới lưu vì muốn báo nhanh. Khách có thể tải lại trước lúc dữ liệu được ghi."
+          "loi": "You send completion first. A reload can beat the write.|||Bạn phát <code>done</code> trước để khách thấy nhanh. Lượt tải lại có thể tới trước lần lưu."
         }
       ],
       "glossaryJson": []

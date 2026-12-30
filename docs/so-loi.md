@@ -5,6 +5,27 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Khoá Next.js đề FE-5, FE-1, PT2 — Ba câu nói sai điều gì qua được ranh giới Server/Client và `null` làm mảng phụ thuộc (NX-DE-BIEN)
+- **Triệu chứng:** Đề cuối khoá 5 câu 21 chấm "Map/Set không vượt được ranh giới Server sang Client" là đúng, trong khi bài 9.4 của chính khoá đo thấy Map và Set tới nơi nguyên vẹn; PT2 câu 9 nói Date không qua được; FE-1 câu 12 có hai đáp án đúng vì `useEffect(fn, null)` cũng chạy sau mọi render.
+- **Nguyên nhân:** content/exams/NEXTJS-FE5.mjs, NEXTJS-PT2.mjs, NEXTJS-FE.mjs soạn trước khi bài 9.4 được đo lại; phương án nhiễu `null` không ai chạy thử.
+- **Cách sửa:** Đổi đáp án thành thể hiện của class tự viết, ghi rõ Date, Map, Set, BigInt qua được; đổi phương án nhiễu thành `[null]`; `cookies()` ghi thêm `await`. Đã đối chiếu mã nguồn React (`deps === undefined ? null : deps`).
+- **Ảnh hưởng:** Người học trả lời đúng theo bài thì bị chấm sai.
+- **Bài học:** Khi một bài học được đo lại và sửa, phải tìm luôn các câu đề hỏi cùng ý; đề là bản sao thứ hai của kiến thức.
+
+### 30/12/2026 — Khoá Next.js đề PT2 câu 18, FE-3 câu 26 — Khuyên đẩy phần động vào component con để giữ trang tĩnh (NX-DE-SUSPENSE)
+- **Triệu chứng:** Lời giải nói muốn trang tĩnh thì đẩy lời đọc cookie hoặc searchParams vào "một component con động nhỏ"; bài 17.2 đo trên Next.js 16.4.6 thấy cả route vẫn động.
+- **Nguyên nhân:** content/exams/NEXTJS-PT2.mjs và NEXTJS-FE3.mjs giữ lời khuyên cũ; bốn lời giải khác còn ghi middleware "chạy ở biên" dù `proxy.ts` của bản 16 chạy trên Node.js.
+- **Cách sửa:** Sửa thành để một Client Component nhỏ tự lấy phần đó; bỏ chữ "ở biên" ở 4 lời giải và bảng thuật ngữ bài 15.3.
+- **Ảnh hưởng:** Người học làm theo thì trang vẫn chậm mà không hiểu vì sao.
+- **Bài học:** Lời khuyên về hiệu năng trong lời giải cũng phải có phép đo đi kèm như trong bài.
+
+### 30/12/2026 — Khoá Next.js bài 5.1 — Tóm tắt, thuật ngữ và quiz còn nói effect luôn chạy sau khi trình duyệt vẽ (NX-EFFECT-VE)
+- **Triệu chứng:** Phần thân bài đã đo thấy effect chạy trước khi vẽ và làm đứng khung hình 300 ms, nhưng phần tóm tắt, bảng thuật ngữ và đáp án quiz vẫn ghi "màn hình đã cập nhật".
+- **Nguyên nhân:** content/courses/nextjs/s05-effects.mjs chỉ được sửa ở thân bài, bỏ sót ba chỗ nhắc lại cùng ý.
+- **Cách sửa:** Đổi cả ba chỗ (hai ngôn ngữ) thành "sau khi React cập nhật DOM"; phần giảng theo slide ghi rõ câu bị đính chính là của bản bài cũ.
+- **Ảnh hưởng:** Người học đọc hai điều ngược nhau trong cùng một bài.
+- **Bài học:** Sửa một ý thì tìm đủ bốn nơi: thân bài, tóm tắt, thuật ngữ, quiz.
+
 ### 30/12/2026 — Khoá Redis bài 5.2, 5.3, 5.4 — Ngưỡng 128 trường, số byte và mã trả về của HEXPIRE đều khác máy thật (RD-HASH-512)
 - **Triệu chứng:** Bài dạy hash đổi mã hoá khi quá 128 trường, JSON nhỏ hơn hash, `HEXPIRE … XX GT` chạy được, khoá thiếu thì văng lỗi, sự kiện `hexpired` mang tên trường; đề và video đo ra ngược lại.
 - **Nguyên nhân:** content/courses/redis/s05-hash.mjs viết theo trí nhớ (128 là ngưỡng của set và sorted set), khối kết quả gõ tay chứ không dán từ máy.
@@ -22,7 +43,7 @@
 ### 30/12/2026 — Khoá Redis bài 7.2 — "Hết hạn tự nhiên không huỷ WATCH" đã lỗi thời (RD-WATCH-HETHAN)
 - **Triệu chứng:** Bài nói từ 6.0.9 khoá tự hết hạn không làm EXEC trả nil; đo trên 7.4 và 8.2 thì có.
 - **Nguyên nhân:** content/courses/redis/s07-nguyen-tu.mjs hiểu ngược ghi chú phát hành: ngoại lệ chỉ dành cho khoá đã hết hạn từ TRƯỚC lúc gọi WATCH.
-- **Cách sửa:** Sửa bài, phần giảng slide, và lời giải PT2 câu 24 nói rõ trước và sau 6.0.9.
+- **Cách sửa:** Sửa bài, phần giảng slide, và lời giải PT2 câu 17 nói rõ trước và sau 6.0.9.
 - **Ảnh hưởng:** Vòng lặp thử lại trên khoá TTL ngắn gặp nil mà không hiểu vì sao.
 - **Bài học:** Ghi chú phát hành phải thử lại bằng một kịch bản hai kết nối rồi mới viết vào bài.
 

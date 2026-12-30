@@ -63,7 +63,7 @@ export default {
             B('It throws because name is required', 'Nó báo lỗi vì name là bắt buộc'),
             B('&lt;p&gt;Hi, &lt;/p&gt; because name is undefined', '&lt;p&gt;Hi, &lt;/p&gt; vì name là undefined'),
             B('&lt;p&gt;Hi, name&lt;/p&gt; using the literal word', '&lt;p&gt;Hi, name&lt;/p&gt; dùng đúng chữ đó'),
-            B('&lt;p&gt;Hi, guest&lt;/p&gt; because the default applies', '&lt;p&gt;Hi, guest&lt;/p&gt; vì giá trị mặc định được áp'),
+            B('&lt;p&gt;Hi, guest&lt;/p&gt; from the default', '&lt;p&gt;Hi, guest&lt;/p&gt; do mặc định'),
           ],
           correct: 3,
           explanation: EX(
@@ -150,7 +150,7 @@ export default {
             B('Always force a full re-render anyway', 'Luôn ép render lại toàn bộ dù sao'),
             B('Silently discard the component state', 'Âm thầm bỏ state của component'),
             B('Throw an error about a duplicate value', 'Ném lỗi về giá trị trùng'),
-            B('Let React bail out of re-rendering that component', 'Cho React bỏ qua việc render lại component đó'),
+            B('Let React skip that re-render', 'Cho React bỏ qua lần render đó'),
           ],
           correct: 3,
           explanation: EX(
@@ -166,7 +166,7 @@ export default {
           ),
           options: [
             B('A ref on every single input element', 'Một ref trên từng phần tử input một'),
-            B('React state, which already holds each field value', 'State React, vốn đã giữ giá trị từng trường'),
+            B('React state, which already holds them', 'State React, vốn đã giữ sẵn chúng'),
             B('The URL query string of the current page', 'Chuỗi truy vấn URL của trang hiện tại'),
             B('The DOM directly via document.querySelector', 'DOM trực tiếp qua document.querySelector'),
           ],
@@ -220,7 +220,7 @@ export default {
             B('Increasing the debounce delay to ten seconds', 'Tăng độ trễ debounce lên mười giây'),
             B('Wrapping the fetch call in a try/catch block', 'Bọc lời fetch trong một khối try/catch'),
             B('Removing the dependency array from the effect', 'Bỏ mảng dependency khỏi effect'),
-            B('A cleanup that ignores or aborts the stale request', 'Một dọn dẹp bỏ qua hoặc huỷ request cũ'),
+            B('A cleanup that ignores the stale request', 'Một dọn dẹp bỏ qua request cũ'),
           ],
           correct: 3,
           explanation: EX(
@@ -253,7 +253,7 @@ export default {
           ),
           options: [
             B('It automatically persists the state to disk', 'Nó tự động lưu state xuống đĩa'),
-            B('Related transitions live in one pure, testable function', 'Các chuyển trạng thái liên quan gom vào một hàm thuần, dễ test'),
+            B('Related transitions sit in one function', 'Các chuyển trạng thái gom một hàm'),
             B('It makes the component render on the server', 'Nó làm component render trên server'),
             B('It removes the need for any event handlers', 'Nó loại bỏ nhu cầu về handler sự kiện'),
           ],
@@ -273,7 +273,7 @@ export default {
             B('It must be a globally unique value across the app', 'Nó phải duy nhất toàn cục trên cả ứng dụng'),
             B('It is only needed when the list never changes', 'Nó chỉ cần khi danh sách không bao giờ đổi'),
             B('It is rendered as a key attribute on the element', 'Nó được render thành thuộc tính key trên phần tử'),
-            B('It identifies items for reconciliation and is not in the DOM', 'Nó định danh phần tử cho reconciliation và không có trong DOM'),
+            B('It identifies items and is not in the DOM', 'Nó định danh phần tử, không có trong DOM'),
           ],
           correct: 3,
           explanation: EX(
@@ -287,7 +287,7 @@ export default {
             'Bọc một con trong <code>React.memo</code> chỉ hữu ích nếu…',
           ),
           options: [
-            B('Its props are referentially stable between renders', 'Prop của nó ổn định theo tham chiếu giữa các lần render'),
+            B('Its props keep the same reference', 'Prop của nó giữ nguyên tham chiếu'),
             B('It has no props passed from the parent at all', 'Nó hoàn toàn không có prop nào từ cha'),
             B('It contains at least one useEffect hook inside', 'Nó chứa ít nhất một hook useEffect bên trong'),
             B('The parent never re-renders under any condition', 'Cha không bao giờ render lại trong bất kỳ điều kiện nào'),
@@ -305,7 +305,7 @@ export default {
             'Điều nào mô tả đúng nhất một layout lồng trong App Router?',
           ),
           options: [
-            B('It wraps its child pages and persists across their navigations', 'Nó bọc các trang con và tồn tại qua các lần điều hướng của chúng'),
+            B('It wraps child pages and survives navigation', 'Nó bọc trang con và sống qua điều hướng'),
             B('It replaces the parent layout entirely on load', 'Nó thay hoàn toàn layout cha khi tải'),
             B('It re-mounts on every navigation between child pages', 'Nó remount ở mỗi lần điều hướng giữa các trang con'),
             B('It runs only in the browser after hydration', 'Nó chỉ chạy trong trình duyệt sau hydration'),
@@ -340,7 +340,7 @@ export default {
           ),
           options: [
             B('In a useEffect that toggles a global spinner', 'Trong một useEffect bật/tắt spinner toàn cục'),
-            B('In loading.tsx, which Next streams as a Suspense fallback', 'Trong loading.tsx, thứ Next stream làm màn dự phòng Suspense'),
+            B('In loading.tsx, as a Suspense fallback', 'Trong loading.tsx, làm màn dự phòng'),
             B('In error.tsx, which handles the loading phase', 'Trong error.tsx, thứ xử lý giai đoạn tải'),
             B('In next.config.js under the loading key', 'Trong next.config.js dưới khoá loading'),
           ],
@@ -374,7 +374,7 @@ export default {
             'Luật ranh giới nhỏ nhất cho Client Component nghĩa là bạn nên…',
           ),
           options: [
-            B('Mark only the interactive leaves as client, not the page', 'Chỉ đánh dấu các lá tương tác là client, không phải cả trang'),
+            B('Mark only interactive leaves as client', 'Chỉ đánh dấu các lá tương tác'),
             B('Mark the root layout as client for consistency', 'Đánh dấu root layout là client cho đồng nhất'),
             B('Never use Client Components anywhere in the app', 'Không bao giờ dùng Client Component ở đâu cả'),
             B('Mark every component as client to avoid confusion', 'Đánh dấu mọi component là client để tránh nhầm'),
@@ -391,7 +391,7 @@ export default {
             'Vì sao một Server Component có thể an toàn import một client cơ sở dữ liệu?',
           ),
           options: [
-            B('Its code runs on the server and never ships to the browser', 'Mã của nó chạy trên server và không bao giờ gửi xuống trình duyệt'),
+            B('Its code runs on the server only', 'Mã của nó chỉ chạy trên server'),
             B('Server Components cannot import anything at all', 'Server Component không import được gì cả'),
             B('React encrypts the database client in the bundle', 'React mã hoá client cơ sở dữ liệu trong bundle'),
             B('The database client works only in the browser', 'Client cơ sở dữ liệu chỉ chạy trong trình duyệt'),
@@ -411,7 +411,7 @@ export default {
           options: [
             B('A dynamic route reading cookies each time', 'Một route động đọc cookie mỗi lần'),
             B('Client-side rendering after the page loads', 'Render phía client sau khi trang tải'),
-            B('SSG plus revalidate (ISR) for occasional freshness', 'SSG cộng revalidate (ISR) cho tươi thi thoảng'),
+            B('SSG plus revalidate (ISR)', 'SSG cộng với revalidate (ISR)'),
             B('SSR with cache: no-store on every request', 'SSR với cache: no-store ở mọi request'),
           ],
           correct: 2,
@@ -427,7 +427,7 @@ export default {
           ),
           options: [
             B('NaN, because subtraction is undefined here', 'NaN, vì phép trừ ở đây không xác định'),
-            B('true, because ISO date strings compare correctly', 'true, vì chuỗi ngày ISO so sánh đúng'),
+            B('true, since ISO strings sort by date', 'true, vì chuỗi ISO so đúng thứ tự'),
             B('It throws because they are not Date objects', 'Nó báo lỗi vì chúng không phải object Date'),
             B('false, because string compare is random', 'false, vì so sánh chuỗi là ngẫu nhiên'),
           ],
@@ -446,7 +446,7 @@ export default {
             B('It has no effect on static versus dynamic', 'Nó không ảnh hưởng tĩnh so với động'),
             B('It keeps the route statically generated at build', 'Nó giữ route dựng tĩnh lúc build'),
             B('It converts the page into a Client Component', 'Nó biến trang thành một Client Component'),
-            B('It opts the route into dynamic rendering per request', 'Nó đưa route vào render động theo từng request'),
+            B('It makes the route render per request', 'Nó khiến route render theo request'),
           ],
           correct: 3,
           explanation: EX(
@@ -516,7 +516,7 @@ export default {
             B('Its body can safely run on the client too', 'Thân của nó chạy an toàn cả trên client'),
             B('Only your own form can ever invoke it', 'Chỉ form của bạn mới gọi được nó'),
             B('It cannot read cookies or the session', 'Nó không đọc được cookie hay phiên'),
-            B('It is a public endpoint, so validate inputs server-side', 'Nó là endpoint công khai, nên kiểm dữ liệu vào ở server'),
+            B('It is public, so validate on the server', 'Nó công khai, nên kiểm ở server'),
           ],
           correct: 3,
           explanation: EX(
@@ -532,7 +532,7 @@ export default {
           ),
           options: [
             B('It loads styles lazily from a remote CDN', 'Nó tải kiểu lười từ một CDN từ xa'),
-            B('The build emits only the classes actually found in your code', 'Bước build chỉ phát ra các class thật sự tìm thấy trong mã'),
+            B('The build emits only the classes it finds', 'Bước build chỉ phát ra class tìm thấy'),
             B('It moves all styling into inline attributes', 'Nó chuyển mọi kiểu vào thuộc tính inline'),
             B('It compresses the full stylesheet with gzip only', 'Nó chỉ nén toàn bộ stylesheet bằng gzip'),
           ],
@@ -566,7 +566,7 @@ export default {
             'Bạn có một giỏ hàng dùng chung giữa badge trên header và trang giỏ ở xa nhau trong cây. Dùng…',
           ),
           options: [
-            B('A client store (e.g. Zustand) both components read', 'Một client store (ví dụ Zustand) cả hai cùng đọc'),
+            B('A client store that both of them read', 'Một client store cả hai cùng đọc'),
             B('A separate useState copy in each component', 'Một bản useState riêng trong mỗi component'),
             B('A URL query string holding the whole cart', 'Một chuỗi truy vấn URL chứa cả giỏ hàng'),
             B('Prop-drilling the cart through every layer', 'Khoan giỏ hàng qua từng tầng bằng prop'),
@@ -584,7 +584,7 @@ export default {
           ),
           options: [
             B('A ref that stores the last response', 'Một ref lưu phản hồi cuối'),
-            B('TanStack Query, built for async server state', 'TanStack Query, sinh ra cho server state bất đồng bộ'),
+            B('TanStack Query, built for server state', 'TanStack Query, dành cho server state'),
             B('React Context re-rendering all consumers', 'React Context render lại mọi consumer'),
             B('A single global useState you update by hand', 'Một useState toàn cục bạn tự cập nhật tay'),
           ],
@@ -603,7 +603,7 @@ export default {
           options: [
             B('Readable by JavaScript for easy access', 'Đọc được bằng JavaScript cho dễ dùng'),
             B('Long-lived with no refresh to reduce work', 'Sống dài không refresh để bớt việc'),
-            B('HttpOnly, Secure, SameSite, with a short-lived token', 'HttpOnly, Secure, SameSite, kèm token sống ngắn'),
+            B('HttpOnly, Secure, SameSite, short-lived', 'HttpOnly, Secure, SameSite, sống ngắn'),
             B('Sent over HTTP so local dev is simpler', 'Gửi qua HTTP để dev cục bộ đơn giản hơn'),
           ],
           correct: 2,
@@ -625,8 +625,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Middleware runs on the edge before a matched route renders, so one file can check the session and redirect for the whole section — before any protected content renders. Per-page effects and client redirects flash protected UI; robots.txt only guides crawlers.',
-            'Middleware chạy ở biên trước khi một route khớp render, nên một file có thể kiểm phiên và chuyển hướng cho cả mảng — trước khi bất kỳ nội dung được bảo vệ nào render. Effect từng trang và chuyển hướng phía client làm nháy UI được bảo vệ; robots.txt chỉ hướng dẫn trình thu thập.',
+            'Middleware runs before a matched route renders, so one file can check the session and redirect for the whole section — before any protected content renders. Per-page effects and client redirects flash protected UI; robots.txt only guides crawlers.',
+            'Middleware chạy trước khi một route khớp render, nên một file có thể kiểm phiên và chuyển hướng cho cả mảng — trước khi bất kỳ nội dung được bảo vệ nào render. Effect từng trang và chuyển hướng phía client làm nháy UI được bảo vệ; robots.txt chỉ hướng dẫn trình thu thập.',
           ),
         }),
         // Ch16
@@ -639,7 +639,7 @@ export default {
             B('The database rejects any invalid input for you', 'Cơ sở dữ liệu tự từ chối mọi dữ liệu sai'),
             B('TypeScript enforces the rules at runtime anyway', 'TypeScript áp luật lúc chạy dù sao'),
             B('Server validation is faster than client validation', 'Kiểm ở server nhanh hơn kiểm ở client'),
-            B('The client can be bypassed; the server is the real gate', 'Client có thể bị đi vòng; server mới là cổng thật'),
+            B('The client can be bypassed; the server cannot', 'Client có thể bị đi vòng, server thì không'),
           ],
           correct: 3,
           explanation: EX(
@@ -655,7 +655,7 @@ export default {
           options: [
             B('The final CDN URL with the base prepended', 'URL CDN cuối cùng đã ghép base vào đầu'),
             B('A base64 string stored in the database', 'Một chuỗi base64 lưu trong cơ sở dữ liệu'),
-            B('A blob: object URL returned as-is by getMediaUrl', 'Một URL object blob: được getMediaUrl trả về nguyên vẹn'),
+            B('A blob: object URL, returned as-is', 'Một URL blob:, trả về nguyên vẹn'),
             B('A server-rendered image from the API', 'Một ảnh render trên server từ API'),
           ],
           correct: 2,
@@ -690,7 +690,7 @@ export default {
           options: [
             B('The route was statically generated at build', 'Route được dựng tĩnh lúc build'),
             B('The page used Tailwind for styling', 'Trang dùng Tailwind để tạo kiểu'),
-            B('OG tags were set on the client, not server-rendered', 'Thẻ OG được đặt ở client, không render trên server'),
+            B('OG tags were set on the client', 'Thẻ OG được đặt ở client'),
             B('The image was too small for the preview', 'Ảnh quá nhỏ cho bản xem trước'),
           ],
           correct: 2,
@@ -724,7 +724,7 @@ export default {
           ),
           options: [
             B('Loading every image eagerly at once', 'Tải mọi ảnh sốt sắng cùng lúc'),
-            B('Reserving space and serving optimized, lazy images', 'Giữ chỗ và phục vụ ảnh tối ưu, tải lười'),
+            B('Reserving space, serving lazy images', 'Giữ chỗ và phục vụ ảnh tải lười'),
             B('Rendering images as background CSS only', 'Chỉ render ảnh làm background CSS'),
             B('Disabling the browser image cache', 'Tắt cache ảnh của trình duyệt'),
           ],
@@ -743,7 +743,7 @@ export default {
           options: [
             B('The component&#x27;s private internal state', 'State nội bộ riêng tư của component'),
             B('The DOM ids assigned by the framework', 'Các id DOM do framework gán'),
-            B('Accessible roles and visible text, like a user', 'Vai trò accessible và văn bản hiển thị, như người dùng'),
+            B('Accessible roles and visible text', 'Vai trò và văn bản hiển thị'),
             B('The exact CSS class names in the markup', 'Đúng tên class CSS trong markup'),
           ],
           correct: 2,
@@ -761,7 +761,7 @@ export default {
             B('tsc validates runtime values in the database', 'tsc kiểm các giá trị lúc chạy trong cơ sở dữ liệu'),
             B('tsc always runs the code as part of checking', 'tsc luôn chạy mã như một phần của việc kiểm'),
             B('tsc guarantees every branch is exercised', 'tsc bảo đảm mọi nhánh đều được chạy qua'),
-            B('tsc checks types, not behaviour or excluded files', 'tsc kiểm kiểu, không kiểm hành vi hay file bị loại trừ'),
+            B('tsc checks types, not behaviour', 'tsc kiểm kiểu, không kiểm hành vi'),
           ],
           correct: 3,
           explanation: EX(
@@ -778,7 +778,7 @@ export default {
           options: [
             B('Clearing the CDN cache for the site', 'Xoá cache CDN của site'),
             B('Editing the value inside the database', 'Sửa giá trị bên trong cơ sở dữ liệu'),
-            B('A rebuild, since it is inlined at build time', 'Một lần build lại, vì nó được nội tuyến lúc build'),
+            B('A rebuild, as it is inlined at build', 'Một lần build lại, vì đã nội tuyến'),
             B('A container restart with the same image', 'Một lần restart container với cùng image'),
           ],
           correct: 2,
@@ -794,7 +794,7 @@ export default {
           ),
           options: [
             B('The deploy dropped the production database', 'Lần deploy đã xoá cơ sở dữ liệu production'),
-            B('Deploy ships code, not local data; content was not seeded on prod', 'Deploy đẩy mã, không đẩy dữ liệu local; nội dung chưa seed trên prod'),
+            B('Deploy ships code; content was not seeded', 'Deploy đẩy mã; nội dung chưa được seed'),
             B('Production simply lags one deploy behind always', 'Production đơn giản luôn trễ một lần deploy'),
             B('The production build silently failed halfway', 'Bản build production âm thầm thất bại giữa chừng'),
           ],
@@ -813,7 +813,7 @@ export default {
             B('Storing the key in the browser localStorage', 'Lưu key trong localStorage của trình duyệt'),
             B('Rotating the leaked public key more often', 'Xoay key công khai bị lộ thường xuyên hơn'),
             B('A NEXT_PUBLIC_ key the client sends directly', 'Một key NEXT_PUBLIC_ client gửi trực tiếp'),
-            B('A backend proxy route holding the key server-side', 'Một route proxy backend giữ key ở phía server'),
+            B('A backend proxy that holds the key', 'Một proxy backend giữ key ở server'),
           ],
           correct: 3,
           explanation: EX(
@@ -863,7 +863,7 @@ export default {
           ),
           options: [
             B('Run after every render regardless of the array', 'Chạy sau mọi render bất kể mảng'),
-            B('Leak the subscription, exposed as a double in StrictMode', 'Rò rỉ subscription, lộ ra thành đôi trong StrictMode'),
+            B('Leak the subscription on every unmount', 'Rò rỉ subscription khi bị gỡ'),
             B('Automatically clean up when the state changes', 'Tự dọn dẹp khi state đổi'),
             B('Never run because the array is empty', 'Không bao giờ chạy vì mảng rỗng'),
           ],
@@ -898,7 +898,7 @@ export default {
           options: [
             B('The count of script tags in the HTML', 'Số thẻ script trong HTML'),
             B('The size of the rendered HTML document', 'Kích thước tài liệu HTML đã render'),
-            B('The bytes of JavaScript sent on first load', 'Số byte JavaScript gửi ở lần tải đầu'),
+            B('The JavaScript bytes on first load', 'Số byte JS gửi ở lần tải đầu'),
             B('The number of files in the app folder', 'Số file trong thư mục app'),
           ],
           correct: 2,

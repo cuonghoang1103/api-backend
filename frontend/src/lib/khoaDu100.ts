@@ -78,6 +78,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'deploy-vps': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '88/88 bài giảng có video giọng mới · Code Lab 120 đề · quiz 16 chương · đề FE/PE/PT' },
   'prisma-orm': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '65/65 bài giảng có video giọng mới · Code Lab 160 đề · quiz 13 chương · đề FE/PE/PT' },
   'redis': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '65/65 bài giảng có video giọng mới · Code Lab 160 đề · quiz 13 chương · đề FE/PE/PT' },
+  'nextjs': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '123/123 bài có chữ, 103/103 video giọng mới, 103/103 slide, 20/20 chương có quiz, đủ PT1–3, 10 đề PE, 5 đề FE; Code Lab dùng bộ Next.js và React (chương 17 chỉ có bài phần render, chưa có bài SEO)' },
   // ── 🔴 Đủ video giọng mới + slide, còn bổ sung bài tập / đề (soát lại toàn bộ 23/12/2026 bằng kiem-done-khoa.mjs + kiểm bài chữ) ──
   'academic-skills-for-university-success': { mau: 'do', ngay: '23/12/2026', ghiChu: '30/30 bài giảng có video giọng mới' },
   'agile-teamwork': { mau: 'do', ngay: '23/12/2026', ghiChu: '71/71 bài giảng có video giọng mới (đề thi có giờ để sau)' },
@@ -96,7 +97,6 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'mathematics-for-engineering': { mau: 'do', ngay: '23/12/2026', ghiChu: '33/33 bài giảng có video giọng mới' },
   'mongodb': { mau: 'do', ngay: '23/12/2026', ghiChu: '66/66 bài giảng có video giọng mới' },
   'nestjs': { mau: 'do', ngay: '23/12/2026', ghiChu: '81/81 bài giảng có video giọng mới' },
-  'nextjs': { mau: 'do', ngay: '23/12/2026', ghiChu: '103/103 bài giảng có video giọng mới' },
   'nwc204-computer-networking': { mau: 'do', ngay: '23/12/2026', ghiChu: '47/47 bài giảng có video giọng mới' },
   'object-storage': { mau: 'do', ngay: '23/12/2026', ghiChu: '29/29 bài giảng có video giọng mới' },
   'observability-monitoring': { mau: 'do', ngay: '23/12/2026', ghiChu: '59/59 bài giảng có video giọng mới' },

@@ -5,6 +5,12 @@
  */
 import G02_3 from './giang/sysd-02-3.mjs';
 
+import G02_1 from './giang/sysd-02-1.mjs';
+import G02_2 from './giang/sysd-02-2.mjs';
+import G02_4 from './giang/sysd-02-4.mjs';
+import G02_5 from './giang/sysd-02-5.mjs';
+import G02_6 from './giang/sysd-02-6.mjs';
+
 export default {
   title: "Chapter 2 — From one server to a million users|||Chương 2 — Từ một máy chủ tới một triệu người dùng",
   description: "Mỗi bước nâng cấp: khi nào cần, làm gì, trả giá gì.",
@@ -16,6 +22,7 @@ export default {
       isFreePreview: true,
       description: "Phân tích kiến trúc một VPS của cuongthai.com bằng số liệu: ngân sách RAM/đĩa, giới hạn chịu tải, ma trận điểm hỏng đơn (SPOF) và dựng thật quy trình sao lưu – kiểm chứng phục hồi.",
       content: `
+${G02_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.1 · Stage 1 — Single-VPS Architecture</span>
 <h2>Stage 1: everything on one VPS — how far one machine really goes, where it breaks, and why backups come first</h2>
@@ -1102,6 +1109,7 @@ aws s3 cp "$OUT.age.sha256" "s3://labflow-backups-prod/pg/" --endpoint-url "$R2_
       isFreePreview: true,
       description: "Quyết định tách PostgreSQL (Managed hay tự vận hành bằng TCO & độ trễ mạng), đẩy ảnh/video lên R2 + CDN bằng số đo giảm tải origin, và tách hẳn máy build ảnh Docker khỏi VPS chạy production.",
       content: `
+${G02_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.2 · Stage 2 — Split DB, CDN &amp; Off-Box Build</span>
 <h2>Stage 2: split the database, add CDN and object storage — and keep builds off your production server</h2>
@@ -3344,6 +3352,7 @@ Ket luan: Dung 1 luot chay thanh cong; node treo tu phuc hoi; node tinh day muon
       isFreePreview: true,
       description: "Gỡ nút thắt cơ sở dữ liệu chính ở Giai đoạn 4 bằng cache nhiều tầng có số đo hit rate, bản sao đọc kèm định tuyến đọc-sau-ghi, hàng đợi san phẳng đỉnh tải và xử lý cái giá nhất quán cuối cùng.",
       content: `
+${G02_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.4 · Relieving the primary database</span>
 <h2>Stage 4: caching, read replicas and queues</h2>
@@ -4535,6 +4544,7 @@ Ket luan so lieu:
       isFreePreview: true,
       description: "Biết chính xác khi nào thật sự cần phân mảnh (sharding), cân bằng lại mảnh và tránh hot shard; so sánh Active-Passive với Active-Active bằng số đo; dùng kiến trúc cell để giới hạn vùng ảnh hưởng; và hiểu vì sao đa số sản phẩm không bao giờ nên bước lên Giai đoạn 5.",
       content: `
+${G02_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.5 · Breaking the single-primary &amp; single-region ceiling</span>
 <h2>Stage 5: sharding, multi-region and cells</h2>
@@ -5626,6 +5636,7 @@ node chay/sysd-2-5-shard-multiregion/03-kien-truc-cell-va-vung-anh-huong.mjs</co
       isFreePreview: true,
       description: "Tổng hợp toàn bộ Chương 2 qua bài lab thực chiến kiểm toán lộ trình 5 giai đoạn của StudySpot (1 VPS & PITR, TCO tách DB + R2/CDN, Stateless + Rolling Deploy + Cron Fencing, Multi-tier Cache + Replica LSN + 2-lane Queue/Outbox, Thang kiểm 5 cửa Sharding + Geo-Pinned + Cell) và hoàn thành Mốc dự án 2.",
       content: `
+${G02_6}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.6 · Lab &amp; Project Milestone 2</span>
 <h2>Lab 2 &amp; Milestone 2: Audit a 5-stage scaling roadmap from one VPS to one million users</h2>

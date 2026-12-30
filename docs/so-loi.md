@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — khoá Docker — bài 3.5 nói sai ảnh nào bị `prune -a` xoá (WEB-99)
+- **Triệu chứng:** phần tóm tắt và ô RECLAIMABLE ghi `-a` gỡ ảnh mà không container **đang chạy** nào dùng; bảng trong cùng bài lại nói đúng.
+- **Nguyên nhân:** `content/courses/docker/s03-anh-registry.mjs` gộp chung `docker image prune -a` với `docker system prune -a`.
+- **Cách sửa (commit cùng mục này):** hai thứ tiếng: `image prune -a` giữ ảnh của container đã dừng; `system prune -a` xoá container đã dừng trước nên ảnh cũng mất.
+- **Ảnh hưởng:** người học có thể đoán sai ảnh nào còn để quay lui.
+- **Bài học:** soạn đề thực hành chạy trên Docker thật là cách tốt để bắt câu sai trong bài giảng.
+
 ### 31/12/2026 — Web — khoá học — nhãn kết quả tràn ra ngoài khung ở mô phỏng "Xưởng luật" (WEB-98)
 - **Triệu chứng:** bài 10.2 khoá AI Coding, cột "Mười hai yêu cầu": nhãn "chạy luôn", "hỏi bạn" thò qua viền phải của khung.
 - **Nguyên nhân:** `frontend/src/components/dev-lab/RulesSim.tsx:43`, nút nằm trong dòng `flex` lại đặt `width: 100%`, cộng phần thụt đầu dòng của danh sách thì rộng hơn khung.

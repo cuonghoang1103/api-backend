@@ -5,6 +5,34 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Tám đề thi có đáp án đi theo vòng lặp A C B D
+- **Triệu chứng:** Đề FE của Observability lặp đúng chu kỳ bốn chữ ở 98% số câu; Prisma FE và Deploy VPS FE 93%, Tailwind PT1 92%, Nginx PT2 77%, Object Storage FE 67%, Socket.IO FE 59%, Deploy VPS PT2 54%. Người làm bài đoán được mà không cần đọc.
+- **Nguyên nhân:** Người soạn xếp đáp án cho đều bốn chữ rồi lặp lại một khuôn; `exam-check` chỉ đếm A/B/C/D có đều không, không đo chu kỳ. `shuffleOptions: false` nên thứ tự soạn chính là thứ tự hiện.
+- **Cách sửa:** Đổi chỗ phương án đúng với một phương án khác theo dãy giả ngẫu nhiên, sửa `correct`, sửa số phương án nhắc trong lời giải; so lại từng câu: chữ của phương án đúng không đổi, 340/340 câu.
+- **Ảnh hưởng:** Chỉ đổi thứ tự hiển thị. Lên web sau khi chạy nạp đề ở lượt deploy kế.
+- **Bài học:** Đều bốn chữ chưa đủ. Kiểm thêm tỉ lệ câu trùng với câu đứng trước nó p bước (p từ 1 tới 8), quá 45% là phải xếp lại.
+
+### 30/12/2026 — Object Storage 9.1 chỉ sai mã lỗi khi đồng hồ, region và header lệch
+- **Triệu chứng:** Bài bảo đồng hồ lệch và sai region đều ra 403 `SignatureDoesNotMatch`, thêm header lạ là hỏng chữ ký, và "S3 thì chờ 100 ms rồi thử lại". Học viên sẽ đi kiểm sai chỗ.
+- **Nguyên nhân:** `content/courses/object-storage/s09-chan-doan.mjs` viết theo trí nhớ, chưa đo từng ca; video bài này đã đo thật và nói khác bài chữ.
+- **Cách sửa:** Đồng hồ lệch ⇒ `RequestTimeTooSkewed`; sai region trên S3 ⇒ 400 `AuthorizationHeaderMalformed`; chỉ header nằm trong `X-Amz-SignedHeaders` mới được chữ ký bảo vệ; S3 nhất quán mạnh từ 12/2020. Sửa cả EN lẫn VI, bài thực hành, thuật ngữ, tóm tắt, cùng đề PT3 câu 19 và PE câu 5.
+- **Ảnh hưởng:** Bài 9.1 và hai đề. Video 9.1 vốn đã đúng.
+- **Bài học:** Bảng chẩn đoán phải lấy từ body lỗi thật của từng ca, không suy từ tên lỗi.
+
+### 30/12/2026 — Object Storage 8.3: mẫu tầng "large" không lấy được tệp lớn
+- **Triệu chứng:** Đoạn mã lấy mẫu chỉ lọc `size <= maxSize`, nên tầng `Infinity` rút từ cả bucket: đo trên 1.231 object, tệp lớn nhất được chọn chỉ 7,4 MB, không video nào được kiểm.
+- **Nguyên nhân:** `content/courses/object-storage/s08-migration.mjs` thiếu cận dưới của từng tầng; bài giảng video đã phát hiện nhưng bài chữ chưa sửa.
+- **Cách sửa:** Thêm `minSize` và lọc hai đầu; cùng lượt sửa giá quét HEAD phía R2 (1,50 $ chứ không 3,20 $), mặc định của Super Slurper là Overwrite, tên lựa chọn "Skip if exists".
+- **Ảnh hưởng:** Bài 8.1 và 8.3, bản EN và VI.
+- **Bài học:** Chia tầng thì in thử kích thước lớn nhất và nhỏ nhất của mỗi tầng trước khi tin phép lấy mẫu.
+
+### 30/12/2026 — Object Storage: con số 46 lần và bảng MediaFile còn sót ở vài bài
+- **Triệu chứng:** Bài 2.1 đã tính lại là khoảng 62 lần ($923 so với $14.85) nhưng bài 10.1, quiz và đề PT1 vẫn ghi 46; bài 0.2 bảo mở model `MediaFile` trong khi kho không có model đó, nên bài thực hành không làm được.
+- **Nguyên nhân:** Lượt sửa trước chỉ sửa bài gốc, không tìm chỗ nhắc lại ở bài ôn, quiz, thuật ngữ, đề thi.
+- **Cách sửa:** Thay bằng 62 lần kèm điều kiện, ghi rõ khi lượt ghi chiếm chủ đạo thì chỉ còn khoảng 1,15 lần; bài thực hành 0.2 chuyển sang `PendingUpload.r2Key`.
+- **Ảnh hưởng:** Bài 0.2, 10.1, đề PT1 và FE.
+- **Bài học:** Sửa một con số thì grep con số cũ trên cả khoá lẫn đề rồi mới coi là xong.
+
 ### 30/12/2026 — Observability: bài 3.2 nói listener giữ mãi id của request đăng ký nó
 - **Triệu chứng:** Người học tin `emitter.on()` đăng ký trong request A luôn log id A; quiz chấm đúng cho ý sai này. Bài còn nói request B log id A sau khi `await` promise đệm.
 - **Nguyên nhân:** Nhầm listener thường với callback bọc `AsyncLocalStorage.bind` và bộ hẹn giờ. Listener chạy đồng bộ trong ngữ cảnh bên PHÁT (`content/courses/observability-monitoring/s03-correlation.mjs`).

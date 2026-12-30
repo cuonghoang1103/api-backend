@@ -840,8 +840,8 @@ export default {
 
         mcq({
           prompt: B(
-            'The middleware accepts an inbound id when it is at most 64 characters. Measured against the OpenTelemetry W3C propagator (API 1.9.1), the validation regex the course gives for <code>traceparent</code> — ' + c('/^00-([0-9a-f]{32})-([0-9a-f]{16})-([0-9a-f]{2})$/') + ' — ACCEPTS an all-zero trace-id and an all-zero parent-id, while the propagator REJECTS both. What is the general lesson for an id that arrives from the internet?',
-            'Middleware nhận một id gửi tới khi nó dài không quá 64 ký tự. Đo thật với bộ truyền ngữ cảnh W3C của OpenTelemetry (API 1.9.1): đoạn regex kiểm <code>traceparent</code> mà giáo trình đưa ra — ' + c('/^00-([0-9a-f]{32})-([0-9a-f]{16})-([0-9a-f]{2})$/') + ' — NHẬN cả trace-id toàn số 0 lẫn parent-id toàn số 0, trong khi bộ truyền ngữ cảnh TỪ CHỐI cả hai. Bài học chung cho một cái id đến từ internet là gì?',
+            'The middleware accepts an inbound id when it is at most 64 characters. Measured against the OpenTelemetry W3C propagator (API 1.9.1), a validation regex commonly copied for <code>traceparent</code> — ' + c('/^00-([0-9a-f]{32})-([0-9a-f]{16})-([0-9a-f]{2})$/') + ' — ACCEPTS an all-zero trace-id and an all-zero parent-id, while the propagator REJECTS both. What is the general lesson for an id that arrives from the internet?',
+            'Middleware nhận một id gửi tới khi nó dài không quá 64 ký tự. Đo thật với bộ truyền ngữ cảnh W3C của OpenTelemetry (API 1.9.1): một đoạn regex kiểm <code>traceparent</code> hay được chép lại — ' + c('/^00-([0-9a-f]{32})-([0-9a-f]{16})-([0-9a-f]{2})$/') + ' — NHẬN cả trace-id toàn số 0 lẫn parent-id toàn số 0, trong khi bộ truyền ngữ cảnh TỪ CHỐI cả hai. Bài học chung cho một cái id đến từ internet là gì?',
           ),
           options: [
             B(

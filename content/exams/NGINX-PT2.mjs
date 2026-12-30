@@ -88,7 +88,7 @@ export default {
       questions: [
         /* ── Chương 4 — tệp tĩnh (8 câu) ────────────────────────────────── */
 
-        // q1 · đáp án 2
+        // q1 · đáp án 1
         mcq({
           prompt: B(
             'Five files served from one root, measured on nginx/1.27.5 with no <code>default_type</code> declared.' + code(
@@ -112,19 +112,19 @@ export default {
               'Nginx đọc mấy byte đầu của từng tệp rồi đánh hơi ra kiểu, và đó là lý do tệp nhị phân khác hai tệp văn bản',
             ),
             B(
-              'The filesystem stores a MIME type per file, and Nginx reports whatever the extended attribute says',
-              'Hệ tệp lưu một kiểu MIME cho mỗi tệp, và Nginx báo lại đúng cái mà thuộc tính mở rộng ghi',
-            ),
-            B(
               'The EXTENSION alone is looked up in <code>mime.types</code>; no extension and an unknown extension both fall to <code>default_type</code>, which defaults to <code>text/plain</code>',
               'CHỈ phần đuôi được tra trong <code>mime.types</code>; không có đuôi và đuôi lạ đều rơi về <code>default_type</code>, mà giá trị mặc định của nó là <code>text/plain</code>',
+            ),
+            B(
+              'The filesystem stores a MIME type per file, and Nginx reports whatever the extended attribute says',
+              'Hệ tệp lưu một kiểu MIME cho mỗi tệp, và Nginx báo lại đúng cái mà thuộc tính mở rộng ghi',
             ),
             B(
               'Nginx guesses from the file size: anything above a threshold is announced as binary and the rest as text',
               'Nginx đoán theo kích thước tệp: cái nào vượt ngưỡng thì khai là nhị phân, còn lại khai là văn bản',
             ),
           ],
-          correct: 2,
+          correct: 1,
           explanation: EX(
             'A plain lookup table, included from <code>nginx.conf</code>, and nothing else — no sniffing, no reading the file. <code>.bin</code> is in that table, which is why it came back binary; the last two rows are the fallback. And <code>text/plain</code> is the wrong fallback anywhere users can upload: a file with no extension containing HTML is announced as text, and a browser will happily render attacker markup on your origin. Two lines fix it — <code>default_type application/octet-stream;</code> so unknown types download rather than render, and <code>add_header X-Content-Type-Options "nosniff" always;</code> so the browser does not second-guess you.',
             'Một bảng tra thuần tuý, được include từ <code>nginx.conf</code>, và không có gì khác — không đánh hơi, không đọc nội dung tệp. <code>.bin</code> CÓ trong bảng đó nên nó ra kiểu nhị phân; hai dòng cuối mới là đường lui. Và <code>text/plain</code> là đường lui SAI ở bất cứ chỗ nào người dùng tải tệp lên được: một tệp không đuôi chứa HTML sẽ được khai là văn bản, rồi trình duyệt vui vẻ dựng cái đánh dấu của kẻ tấn công ngay trên gốc của bạn. Hai dòng vá được — <code>default_type application/octet-stream;</code> để kiểu lạ bị TẢI VỀ thay vì dựng ra, và <code>add_header X-Content-Type-Options "nosniff" always;</code> để trình duyệt không tự đoán lại.',
@@ -239,7 +239,7 @@ export default {
           ),
         }),
 
-        // q4 · đáp án 0
+        // q4 · đáp án 2
         mcq({
           prompt: B(
             'One location, two directives, measured on nginx/1.27.5.' + code(
@@ -267,23 +267,23 @@ export default {
           ),
           options: [
             B(
-              'Two separate <code>Cache-Control</code> headers went out because the two modules do not merge; drop <code>expires</code> and keep only <code>add_header</code>',
-              'Hai header <code>Cache-Control</code> riêng biệt cùng đi ra vì hai module không hợp nhất; hãy bỏ <code>expires</code> và chỉ giữ <code>add_header</code>',
+              'The <code>always</code> keyword caused Nginx to emit a duplicate <code>Cache-Control</code> line, and removing it leaves one merged header',
+              'Từ khoá <code>always</code> khiến Nginx phát trùng dòng <code>Cache-Control</code>, chỉ cần bỏ nó đi là còn đúng một header hợp nhất',
             ),
             B(
               'Nginx merged both values into one internal header and printed them on separate lines only because <code>curl -I</code> formats multi-token headers that way',
               'Nginx đã hợp nhất hai giá trị thành một header nội bộ rồi tách ra hai dòng chỉ vì <code>curl -I</code> hiển thị từng phần riêng lẻ như vậy',
             ),
             B(
-              'The <code>always</code> keyword caused Nginx to emit a duplicate <code>Cache-Control</code> line, and removing it leaves one merged header',
-              'Từ khoá <code>always</code> khiến Nginx phát trùng dòng <code>Cache-Control</code>, chỉ cần bỏ nó đi là còn đúng một header hợp nhất',
+              'Two separate <code>Cache-Control</code> headers went out because the two modules do not merge; drop <code>expires</code> and keep only <code>add_header</code>',
+              'Hai header <code>Cache-Control</code> riêng biệt cùng đi ra vì hai module không hợp nhất; hãy bỏ <code>expires</code> và chỉ giữ <code>add_header</code>',
             ),
             B(
               'This is the documented way to serve both an HTTP/1.0 and an HTTP/1.1 cache directive, and clients read the one matching their version',
               'Đây là cách chính thống để gửi cùng lúc một chỉ thị cache cho HTTP/1.0 và một cho HTTP/1.1, client đọc cái khớp với phiên bản của nó',
             ),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'Two modules, neither aware of the other: <code>expires</code> writes <code>Expires</code> plus its own <code>Cache-Control</code>, and <code>add_header</code> writes another. Clients pick one, and which one is not something you want to depend on. Use <code>expires</code> alone, or drop it and write the header yourself — never both. For hashed assets the second is correct, because <code>immutable</code> is what turns a 304 round trip into no request at all, and on a page with forty assets that is the difference you can feel. And HTML gets the opposite treatment: <code>no-cache</code>, so a visitor never keeps loading an old page that points at old asset URLs.',
             'Hai module, chẳng cái nào biết cái kia: <code>expires</code> ghi ra <code>Expires</code> cộng một <code>Cache-Control</code> của riêng nó, còn <code>add_header</code> ghi ra một cái nữa. Client tự chọn một, và bạn không nên phụ thuộc vào chuyện nó chọn cái nào. Hãy dùng MỘT MÌNH <code>expires</code>, hoặc bỏ nó đi và tự viết header — đừng bao giờ dùng cả hai. Với tài nguyên có băm tên thì cách thứ hai mới đúng, vì <code>immutable</code> là thứ biến một vòng đi-về 304 thành KHÔNG có request nào cả, và trên một trang có bốn mươi tài nguyên thì đó là khác biệt cảm nhận được. Còn HTML thì ngược lại hoàn toàn: <code>no-cache</code>, để khách không cứ nạp mãi một trang cũ trỏ vào những URL tài nguyên cũ.',
@@ -382,7 +382,7 @@ export default {
           ),
         }),
 
-        // q7 · đáp án 3
+        // q7 · đáp án 2
         mcq({
           prompt: B(
             'A deploy deletes a leaked document from disk and reports success, but the file keeps being served for another twenty seconds. <code>open_file_cache max=1000;</code> and <code>open_file_cache_valid 30s;</code> are set. What is happening?',
@@ -398,15 +398,15 @@ export default {
               '<code>open_file_cache</code> chép thẳng nội dung byte của tệp vào bộ nhớ dùng chung, nên worker vẫn phát mớ byte ấy tới khi mục cache hết hạn sau 30 giây',
             ),
             B(
-              'The worker holds a write lock on the file, forcing the kernel to defer <code>unlink</code> until the 30-second window ends',
-              'Worker đang giữ khoá ghi trên tệp tĩnh nên nhân hệ điều hành phải hoãn thao tác <code>unlink</code> lại cho tới khi hết cửa sổ 30 giây',
-            ),
-            B(
               '<code>open_file_cache</code> caches the open file descriptor and stat metadata; on Unix a descriptor stays readable after <code>unlink</code> until revalidated',
               '<code>open_file_cache</code> lưu descriptor đang mở và kết quả stat; trên Unix descriptor vẫn đọc được sau <code>unlink</code> cho tới khi mục được kiểm lại',
             ),
+            B(
+              'The worker holds a write lock on the file, forcing the kernel to defer <code>unlink</code> until the 30-second window ends',
+              'Worker đang giữ khoá ghi trên tệp tĩnh nên nhân hệ điều hành phải hoãn thao tác <code>unlink</code> lại cho tới khi hết cửa sổ 30 giây',
+            ),
           ],
-          correct: 3,
+          correct: 2,
           explanation: EX(
             'What it caches is the per-request bookkeeping, not the bytes: the descriptor, the stat result, and the fact that a path does or does not exist. The data itself still comes from the kernel page cache, which was already handling that. Where it pays is many requests for many small files — a page pulling forty assets does forty opens and forty stats per visitor without it, and syscalls are where a static server\'s time actually goes. The cost is exactly this staleness window, which is also why a deploy that replaces files can briefly serve the old ones. A reload replaces the workers and their caches with them, which is why the standard deploy script does one.',
             'Thứ nó cache là phần sổ sách của mỗi request, không phải mớ byte: cái descriptor, kết quả stat, và cái sự thật rằng một đường dẫn có tồn tại hay không. Bản thân dữ liệu vẫn tới từ page cache của nhân, thứ vốn đã lo việc đó rồi. Chỗ nó đáng tiền là khi có nhiều request tới nhiều tệp nhỏ — một trang kéo bốn mươi tài nguyên thì tốn bốn mươi lần mở và bốn mươi lần stat cho mỗi khách nếu không có nó, mà syscall mới là chỗ thời gian của một máy chủ tĩnh thật sự trôi vào. Cái giá đúng là cửa sổ cũ kỹ này, và nó cũng là lý do một lần deploy thay tệp có thể phục vụ bản cũ trong chốc lát. Một lệnh reload thay luôn đám worker cùng bộ nhớ đệm của chúng, và đó là lý do script deploy chuẩn luôn có một lệnh như vậy.',
@@ -489,7 +489,7 @@ export default {
           ),
         }),
 
-        // q10 · đáp án 2
+        // q10 · đáp án 3
         mcq({
           prompt: B(
             'Four upstream behaviours against one cached location, measured with an upstream that counts its own calls. <code>proxy_cache_valid 200 10s;</code> and nothing else.' + code(
@@ -519,22 +519,22 @@ export default {
               'Chỉ phương thức HTTP mới quyết định việc cache: Nginx lưu phản hồi GET và bỏ qua mọi phương thức khác, còn header như <code>Set-Cookie</code> không ảnh hưởng',
             ),
             B(
-              '<code>Set-Cookie</code> and <code>Cache-Control: private</code> block caching, <code>proxy_cache_valid</code> picks statuses when upstream sets no TTL, and only GET/HEAD cache',
-              '<code>Set-Cookie</code> và <code>Cache-Control: private</code> chặn lưu, <code>proxy_cache_valid</code> chọn mã khi upstream không khai thời hạn, và chỉ GET/HEAD được cache',
-            ),
-            B(
               'The 500 row proves Nginx can never cache 5xx error responses, and the <code>Set-Cookie</code> and <code>private</code> rows follow that same built-in rule',
               'Dòng 500 chứng minh Nginx không bao giờ cache được các mã lỗi 5xx, còn dòng <code>Set-Cookie</code> và <code>private</code> đều là hệ quả của luật đó',
             ),
+            B(
+              '<code>Set-Cookie</code> and <code>Cache-Control: private</code> block caching, <code>proxy_cache_valid</code> picks statuses when upstream sets no TTL, and only GET/HEAD cache',
+              '<code>Set-Cookie</code> và <code>Cache-Control: private</code> chặn lưu, <code>proxy_cache_valid</code> chọn mã khi upstream không khai thời hạn, và chỉ GET/HEAD được cache',
+            ),
           ],
-          correct: 2,
+          correct: 3,
           explanation: EX(
             'These defaults do a lot of quiet work: the <code>Set-Cookie</code> rule is why a login endpoint you forgot to exclude does not become a disaster, and <code>Cache-Control: private</code> is the mechanism your application SHOULD be using — one header on the responses that carry personal data. Notice the qualifier on <code>proxy_cache_valid</code>: it chooses cacheable statuses when the upstream sets no explicit lifetime (if upstream sends <code>Cache-Control: max-age</code> or <code>X-Accel-Expires</code>, other eligible statuses can be stored too). Caching errors briefly (<code>proxy_cache_valid 500 502 503 504 1s;</code>) is a real technique for shielding a struggling backend, but it has to be deliberate. HEAD reuses the cached GET entry, and note the POST row: the variable is not even set, so a log format printing <code>$upstream_cache_status</code> shows an empty field rather than a word — worth knowing before you write an awk over it.',
             'Những giá trị mặc định này làm rất nhiều việc trong im lặng: luật <code>Set-Cookie</code> chính là lý do một endpoint đăng nhập mà bạn quên loại trừ lại không thành thảm hoạ, còn <code>Cache-Control: private</code> mới là cơ chế mà ứng dụng của bạn NÊN dùng — một header trên những phản hồi mang dữ liệu cá nhân. Lưu ý điều kiện kèm theo của <code>proxy_cache_valid</code>: nó chọn các mã được lưu khi upstream không khai thời hạn rõ ràng (nếu upstream gửi <code>Cache-Control: max-age</code> hay <code>X-Accel-Expires</code> thì các mã hợp lệ khác vẫn có thể được cất). Cache lỗi trong thời gian ngắn (<code>proxy_cache_valid 500 502 503 504 1s;</code>) là một kỹ thuật thật để che chắn một backend đang đuối, nhưng phải làm có chủ ý. HEAD dùng lại chính mục đã cache của GET, còn ở dòng POST thì biến đó thậm chí không được đặt, nên một khuôn log in <code>$upstream_cache_status</code> sẽ hiện một ô RỖNG chứ không hiện chữ nào — đáng biết trước khi bạn viết awk lên nó.',
           ),
         }),
 
-        // q11 · đáp án 3
+        // q11 · đáp án 0
         mcq({
           prompt: B(
             'One URL, one cached location, three requests in a row. The upstream returns per-user content and sets no <code>Cache-Control</code>. Measured on nginx/1.27.5.' + code(
@@ -550,8 +550,8 @@ export default {
           ),
           options: [
             B(
-              'The token was part of the cache key, and rows 2 and 3 collided with row 1 because the hash of an absent token is the same as any other',
-              'Cái token có nằm trong khoá bộ đệm, và dòng 2 với dòng 3 đụng độ với dòng 1 vì băm của một token vắng mặt trùng với băm của mọi token khác',
+              '<code>Authorization</code> is neither in the default cache key nor a reason to skip caching, so the personal response was shared by all',
+              '<code>Authorization</code> không nằm trong khoá mặc định và cũng không chặn lưu, nên phản hồi đó bị cất rồi phát cho mọi người',
             ),
             B(
               'Nginx cached the response because the request was a GET, and a GET is by definition public regardless of what headers it carried',
@@ -562,18 +562,18 @@ export default {
               'Chỉ upstream có lỗi: nếu mã đúng thì đúng ba request đó đã cho ra ba cú MISS và ba thân phản hồi khác nhau',
             ),
             B(
-              '<code>Authorization</code> is neither in the default cache key nor a reason to skip caching, so the personal response was shared by all',
-              '<code>Authorization</code> không nằm trong khoá mặc định và cũng không chặn lưu, nên phản hồi đó bị cất rồi phát cho mọi người',
+              'The token was part of the cache key, and rows 2 and 3 collided with row 1 because the hash of an absent token is the same as any other',
+              'Cái token có nằm trong khoá bộ đệm, và dòng 2 với dòng 3 đụng độ với dòng 1 vì băm của một token vắng mặt trùng với băm của mọi token khác',
             ),
           ],
-          correct: 3,
+          correct: 0,
           explanation: EX(
             'Nothing errored, nothing was logged as unusual, and the application returned correct data every time it was asked — it just stopped being asked. The failure is a collaboration: the application omitted <code>Cache-Control: private</code>, and the proxy had no way to know the response was personal. Fix it on both sides. In the application, every response carrying user data gets <code>Cache-Control: private, no-store</code>. In Nginx, add a belt. And the general rule that covers all of it: Nginx caches a response when nothing told it not to — silence is consent, and by default the cache takes it. Which is also why you cache by ALLOW-list on specific public locations, never at server level with exclusions.',
             'Không có lỗi nào, không có gì được ghi log là bất thường, và ứng dụng trả về dữ liệu đúng mỗi lần nó được hỏi — chỉ là nó thôi không còn được hỏi nữa. Cú hỏng này là một sự HỢP TÁC: ứng dụng quên <code>Cache-Control: private</code>, còn proxy thì không có cách nào biết phản hồi ấy là riêng tư. Hãy vá cả hai phía. Ở ứng dụng, mọi phản hồi mang dữ liệu người dùng đều phải có <code>Cache-Control: private, no-store</code>. Ở Nginx, thêm một cái đai an toàn. Và luật chung phủ hết mọi thứ: Nginx cache một phản hồi khi KHÔNG có gì bảo nó đừng — im lặng là đồng ý, và mặc định thì bộ đệm nhận lấy sự đồng ý đó. Cũng vì thế mà bạn nên cache theo danh sách CHO PHÉP trên đúng những khối công khai, đừng bao giờ bật ở tầng server rồi đi loại trừ.',
           ),
         }),
 
-        // q12 · đáp án 0
+        // q12 · đáp án 3
         mcq({
           prompt: B(
             'The same URL after adding two directives, measured on nginx/1.27.5.' + code(
@@ -601,8 +601,8 @@ export default {
           ),
           options: [
             B(
-              '<code>proxy_no_cache</code> stops storing responses and <code>proxy_cache_bypass</code> stops serving cached ones; both are needed to isolate logged-in users',
-              '<code>proxy_no_cache</code> chặn việc lưu và <code>proxy_cache_bypass</code> chặn việc phát bản đã lưu; thiếu cái sau thì người đăng nhập vẫn nhận bản cũ',
+              'Neither directive has any effect once the upstream sends <code>Cache-Control: private</code>; both exist solely for legacy backends you cannot modify',
+              'Cả hai chỉ thị đều thừa khi ứng dụng đã gửi <code>Cache-Control: private</code>, và chúng chỉ tồn tại cho các backend cũ không sửa mã được',
             ),
             B(
               '<code>proxy_no_cache</code> applies only to GET requests while <code>proxy_cache_bypass</code> applies to HEAD, so both are needed for full coverage',
@@ -613,18 +613,18 @@ export default {
               '<code>proxy_cache_bypass</code> chỉ là tên gọi cũ của <code>proxy_no_cache</code> giữ lại cho cấu hình trước nginx 1.20, nên dùng riêng một cái cũng cho kết quả y hệt',
             ),
             B(
-              'Neither directive has any effect once the upstream sends <code>Cache-Control: private</code>; both exist solely for legacy backends you cannot modify',
-              'Cả hai chỉ thị đều thừa khi ứng dụng đã gửi <code>Cache-Control: private</code>, và chúng chỉ tồn tại cho các backend cũ không sửa mã được',
+              '<code>proxy_no_cache</code> stops storing responses and <code>proxy_cache_bypass</code> stops serving cached ones; both are needed to isolate logged-in users',
+              '<code>proxy_no_cache</code> chặn việc lưu và <code>proxy_cache_bypass</code> chặn việc phát bản đã lưu; thiếu cái sau thì người đăng nhập vẫn nhận bản cũ',
             ),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'With only <code>proxy_no_cache</code>, an authenticated user would still be served the cached anonymous copy stored in row 2; adding <code>proxy_cache_bypass</code> forces their request past the cache to the upstream. Row 4 is the proof that the pair does the right thing rather than simply disabling the cache: the anonymous copy stored in row 2 was still there and still served. Both directives fire when ANY argument is non-empty and not the string <code>"0"</code>, so listing several variables means "if any of these is set" — and a missing header is an empty string, which is why <code>$http_authorization</code> works directly with no comparison. One more measured surprise worth carrying: a client CANNOT bust this cache. A request with <code>Cache-Control: no-cache</code> or <code>Pragma: no-cache</code> still came back HIT, because Nginx ignores client cache directives by default. A user pressing hard-refresh does not reach your application, which is usually right and is worth knowing when someone insists they cleared their cache.',
             'Nếu chỉ đặt <code>proxy_no_cache</code>, người dùng đã đăng nhập vẫn nhận nhầm bản vô danh đang nằm sẵn từ dòng 2; thêm <code>proxy_cache_bypass</code> mới ép request của họ đi thẳng lên upstream. Dòng 4 là bằng chứng rằng cặp chỉ thị này làm ĐÚNG việc chứ không phải tắt béng bộ đệm đi: bản vô danh cất ở dòng 2 vẫn còn đó và vẫn được phát ra. Cả hai chỉ thị kích hoạt khi BẤT KỲ tham số nào khác rỗng và khác chuỗi <code>"0"</code>, nên liệt kê nhiều biến nghĩa là "nếu có bất kỳ cái nào được đặt" — và một header vắng mặt là chuỗi rỗng, đó là lý do <code>$http_authorization</code> dùng thẳng được, khỏi so sánh gì. Thêm một điều bất ngờ đã đo được đáng mang theo: client KHÔNG phá được bộ đệm này. Một request kèm <code>Cache-Control: no-cache</code> hay <code>Pragma: no-cache</code> vẫn trả về HIT, vì Nginx mặc định BỎ QUA các chỉ thị cache của client. Người dùng bấm tải lại thật mạnh cũng không chạm tới ứng dụng của bạn — chuyện đó thường là đúng, và đáng biết khi có ai một mực bảo họ đã xoá cache rồi.',
           ),
         }),
 
-        // q13 · đáp án 1
+        // q13 · đáp án 0
         mcq({
           prompt: B(
             'Four timings against one cached URL, checked once a second until the status changed. Measured on nginx/1.27.5.' + code(
@@ -652,12 +652,12 @@ export default {
           ),
           options: [
             B(
-              '<code>proxy_cache_valid</code> always wins, and rows B and D are the upstream shortening an already-expired entry',
-              '<code>proxy_cache_valid</code> luôn thắng, còn dòng B với D là upstream rút ngắn một mục vốn đã hết hạn',
-            ),
-            B(
               '<code>X-Accel-Expires</code>, then the upstream\'s <code>Cache-Control</code>/<code>Expires</code>, then <code>proxy_cache_valid</code> — and <code>proxy_ignore_headers</code> deletes whichever of those you name from the chain',
               '<code>X-Accel-Expires</code>, rồi tới <code>Cache-Control</code>/<code>Expires</code> của upstream, rồi mới tới <code>proxy_cache_valid</code> — và <code>proxy_ignore_headers</code> xoá khỏi chuỗi đúng cái mà bạn nêu tên',
+            ),
+            B(
+              '<code>proxy_cache_valid</code> always wins, and rows B and D are the upstream shortening an already-expired entry',
+              '<code>proxy_cache_valid</code> luôn thắng, còn dòng B với D là upstream rút ngắn một mục vốn đã hết hạn',
             ),
             B(
               'Whichever value is SMALLER wins, which is why row D expired at 2 seconds rather than at 600',
@@ -668,14 +668,14 @@ export default {
               'Header của upstream chỉ áp cho trình duyệt; Nginx luôn dùng <code>proxy_cache_valid</code>, còn dòng B với D khác nhau là do mã trạng thái',
             ),
           ],
-          correct: 1,
+          correct: 0,
           explanation: EX(
             'Row A is the default case: think of <code>proxy_cache_valid</code> as the fallback for backends that say nothing, not as "the setting". Row B is the right default — the service that produced the data knows how long it is good for. Row D shows the private channel from the application to Nginx: <code>X-Accel-Expires</code> takes seconds, or <code>@</code> for an absolute time, or <code>0</code> to refuse caching, and Nginx strips it so the browser never sees it. That is the cleanest way to say "shared cache yes, private cache no": send <code>X-Accel-Expires: 600</code> alongside <code>Cache-Control: no-cache</code> and each layer obeys the one meant for it.',
             'Dòng A là ca mặc định: hãy coi <code>proxy_cache_valid</code> là đường LUI dành cho những backend chẳng nói gì, chứ đừng coi nó là "cái thiết lập". Dòng B là mặc định ĐÚNG — cái dịch vụ sinh ra dữ liệu thì biết dữ liệu đó dùng được bao lâu. Dòng D cho thấy cái kênh riêng từ ứng dụng tới Nginx: <code>X-Accel-Expires</code> nhận số giây, hoặc <code>@</code> cho một mốc tuyệt đối, hoặc <code>0</code> để từ chối cache, và Nginx LỘT nó ra nên trình duyệt không bao giờ thấy. Đó là cách gọn nhất để nói "bộ đệm dùng chung thì có, bộ đệm riêng thì không": gửi <code>X-Accel-Expires: 600</code> kèm <code>Cache-Control: no-cache</code>, rồi mỗi tầng tuân theo đúng cái dành cho nó.',
           ),
         }),
 
-        // q14 · đáp án 2
+        // q14 · đáp án 0
         mcq({
           prompt: B(
             'The same directive from row C, pointed at an endpoint whose upstream sends <code>Cache-Control: private</code>. Measured on nginx/1.27.5.' + code(
@@ -703,30 +703,30 @@ export default {
           ),
           options: [
             B(
-              '<code>private</code> was never a caching directive for a proxy, so nothing was lost and the second row is the expected behaviour',
-              '<code>private</code> vốn chưa bao giờ là một chỉ thị cache dành cho proxy, nên chẳng mất gì và dòng thứ hai là hành vi đúng như trông đợi',
+              'It ignores the entire header — including <code>private</code>, <code>no-store</code>, and <code>no-cache</code> — stripping the safeguard against caching personal data',
+              'Nó bỏ qua cả header — gồm <code>private</code>, <code>no-store</code> và <code>no-cache</code> — nên gỡ luôn lớp chặn lưu phản hồi cá nhân',
             ),
             B(
               'The response would have been cached anyway: <code>proxy_ignore_headers</code> overrides only the numeric <code>max-age</code> lifetime, never whether a response is storable',
               'Phản hồi đó vốn đã bị cache rồi: <code>proxy_ignore_headers</code> chỉ đổi thời hạn số <code>max-age</code> chứ không bao giờ đổi quyền được lưu hay không',
             ),
             B(
-              'It ignores the entire header — including <code>private</code>, <code>no-store</code>, and <code>no-cache</code> — stripping the safeguard against caching personal data',
-              'Nó bỏ qua cả header — gồm <code>private</code>, <code>no-store</code> và <code>no-cache</code> — nên gỡ luôn lớp chặn lưu phản hồi cá nhân',
+              '<code>private</code> was never a caching directive for a proxy, so nothing was lost and the second row is the expected behaviour',
+              '<code>private</code> vốn chưa bao giờ là một chỉ thị cache dành cho proxy, nên chẳng mất gì và dòng thứ hai là hành vi đúng như trông đợi',
             ),
             B(
               'The measurement is an artefact of a short TTL; with <code>proxy_cache_valid 200 1h</code> the second request would have been a MISS again',
               'Phép đo này là hiện tượng phụ của TTL ngắn; với <code>proxy_cache_valid 200 1h</code> thì request thứ hai đã lại là MISS',
             ),
           ],
-          correct: 2,
+          correct: 0,
           explanation: EX(
             'This is the same leak as the <code>Authorization</code> one, arriving through a directive that looks like a tuning knob. If you must use it — a legacy backend that sends <code>no-cache</code> on everything and cannot be changed — put it on the SPECIFIC location that serves public content and never at <code>server</code> or <code>http</code> level, and pair it with <code>proxy_no_cache $http_authorization $cookie_phien;</code> so a credentialed request cannot be stored regardless. Listing <code>Set-Cookie</code> in <code>proxy_ignore_headers</code> deserves exactly the same care and for exactly the same reason.',
             'Đây vẫn là đúng cái rò rỉ của <code>Authorization</code>, nhưng đi vào qua một chỉ thị trông như một nút chỉnh tinh. Nếu buộc phải dùng — một backend cũ gửi <code>no-cache</code> lên mọi thứ và không sửa được — thì hãy đặt nó vào ĐÚNG cái location phục vụ nội dung công khai, đừng bao giờ đặt ở tầng <code>server</code> hay <code>http</code>, và kèm theo <code>proxy_no_cache $http_authorization $cookie_phien;</code> để một request có mang thông tin đăng nhập không thể bị cất trong mọi trường hợp. Đưa <code>Set-Cookie</code> vào <code>proxy_ignore_headers</code> cũng đòi đúng mức cẩn thận ấy, vì đúng cái lý do ấy.',
           ),
         }),
 
-        // q15 · đáp án 3
+        // q15 · đáp án 1
         mcq({
           prompt: B(
             'Twenty simultaneous requests to one uncached URL whose upstream takes a second, measured twice on nginx/1.27.5.' + code(
@@ -744,26 +744,26 @@ export default {
               'Nó không giảm tải thật cho backend: cả hai dòng đều gọi đủ hai mươi lượt lên upstream, chỉ khác tên nhãn trạng thái in ra',
             ),
             B(
-              'It buys a shorter TTL and costs nothing, which is why the lock should simply be on everywhere by default',
-              'Nó mua được một TTL ngắn hơn mà chẳng tốn gì, nên khoá đó cứ bật sẵn ở mọi nơi là xong',
+              'Only one request hits the backend instead of twenty, at the cost of extra wait time while followers poll for the cached entry',
+              'Backend chỉ nhận một truy vấn thay vì hai mươi, đổi lại các request chờ phải dò định kỳ nên có thể xong muộn hơn hẳn kẻ dẫn đầu',
             ),
             B(
               'It buys fresher responses at the cost of extra RAM, because each queued request buffers its own private copy while waiting on the lock',
               'Nó mua được dữ liệu tươi hơn với cái giá là tốn RAM, vì mỗi request xếp hàng đều phải tự đệm một bản sao phản hồi riêng trong lúc chờ',
             ),
             B(
-              'Only one request hits the backend instead of twenty, at the cost of extra wait time while followers poll for the cached entry',
-              'Backend chỉ nhận một truy vấn thay vì hai mươi, đổi lại các request chờ phải dò định kỳ nên có thể xong muộn hơn hẳn kẻ dẫn đầu',
+              'It buys a shorter TTL and costs nothing, which is why the lock should simply be on everywhere by default',
+              'Nó mua được một TTL ngắn hơn mà chẳng tốn gì, nên khoá đó cứ bật sẵn ở mọi nơi là xong',
             ),
           ],
-          correct: 3,
+          correct: 1,
           explanation: EX(
             'Without the lock, Nginx has no notion that twenty requests want the same thing: each one misses and each one opens an upstream connection. The stampede scales with traffic AND with how slow the endpoint is, so the endpoint you most wanted to cache is the one that suffers most without this — which is the wrong way round for a protection mechanism. With <code>proxy_cache_lock on;</code>, waiting followers poll periodically instead of being woken immediately when the leader finishes, and <code>proxy_cache_lock_timeout</code> bounds how long they wait before trying the upstream themselves. Three ways to blunt stampedes, in order of preference: serve stale while one request refreshes (<code>proxy_cache_use_stale updating</code> with <code>proxy_cache_background_update on</code>) so nobody waits at all; the lock when serving stale is genuinely wrong — a price, a stock level, a balance; and a longer TTL, which is the only option with no downside, because a stampede happens once per expiry.',
             'Không có khoá thì Nginx chẳng có khái niệm gì về chuyện hai mươi request cùng muốn một thứ: cái nào cũng trượt, cái nào cũng mở một kết nối lên upstream. Cơn giẫm đạp lớn lên theo lưu lượng VÀ theo mức chậm của endpoint, nên cái endpoint bạn muốn cache nhất lại là cái khổ nhất khi thiếu thứ này — ngược đời với một cơ chế bảo vệ. Khi bật <code>proxy_cache_lock on;</code>, các request chờ phải dò định kỳ chứ không được đánh thức ngay lúc kẻ dẫn đầu xong, còn <code>proxy_cache_lock_timeout</code> đặt trần thời gian chờ đó trước khi chúng tự gọi upstream. Ba cách làm cùn cơn giẫm đạp, theo thứ tự nên chọn: phục vụ bản CŨ trong lúc một request đi làm mới (<code>proxy_cache_use_stale updating</code> kèm <code>proxy_cache_background_update on</code>) để chẳng ai phải chờ; dùng khoá khi phục vụ bản cũ thật sự là sai — một cái giá tiền, một mức tồn kho, một số dư; và kéo dài TTL, lựa chọn duy nhất không có mặt trái, vì mỗi lần hết hạn mới có một cơn giẫm đạp.',
           ),
         }),
 
-        // q16 · đáp án 0
+        // q16 · đáp án 2
         mcq({
           prompt: B(
             'A team turns on <code>proxy_cache_use_stale error timeout updating http_502 http_503 http_504;</code> with <code>proxy_cache_background_update on;</code>. What must be added at the same time, and why?',
@@ -771,23 +771,23 @@ export default {
           ),
           options: [
             B(
-              'Alerting on <code>STALE</code> responses or upstream health, because a full backend outage now looks like 200s at the edge',
-              'Cảnh báo theo tỉ lệ <code>STALE</code> hoặc kiểm sức khoẻ upstream, vì backend chết hẳn giờ vẫn hiện ra thành 200 ở tầng rìa',
+              '<code>http_403</code> and <code>http_404</code> in the same list, so that a missing page also falls back to the last good copy',
+              'Thêm <code>http_403</code> và <code>http_404</code> vào cùng danh sách đó, để một trang không tìm thấy cũng lui về bản tốt gần nhất',
             ),
             B(
               'A longer <code>proxy_cache_valid</code> window, because Nginx refuses to serve stale copies for entries with TTLs under one minute',
               'Một mức <code>proxy_cache_valid</code> dài hơn, vì Nginx từ chối phát bản cũ cho những mục có thời hạn tươi dưới một phút',
             ),
             B(
-              '<code>http_403</code> and <code>http_404</code> in the same list, so that a missing page also falls back to the last good copy',
-              'Thêm <code>http_403</code> và <code>http_404</code> vào cùng danh sách đó, để một trang không tìm thấy cũng lui về bản tốt gần nhất',
+              'Alerting on <code>STALE</code> responses or upstream health, because a full backend outage now looks like 200s at the edge',
+              'Cảnh báo theo tỉ lệ <code>STALE</code> hoặc kiểm sức khoẻ upstream, vì backend chết hẳn giờ vẫn hiện ra thành 200 ở tầng rìa',
             ),
             B(
               'Nothing else: the directives are self-contained, and monitoring the edge 5xx rate remains enough to catch any backend outage',
               'Không cần thêm gì: hai chỉ thị này đã tự đủ, và cứ theo dõi tỉ lệ lỗi 5xx ở tầng rìa là vẫn đủ phát hiện mọi sự cố backend',
             ),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'The feature is right — a degraded site beats a broken one, and with the upstream killed outright this directive is the difference between a 200 carrying real content and a 502 for the same URL at the same instant. But it turns a LOUD failure into a silent one. Before: the backend dies, users see 502, someone is paged within a minute. After: users see slightly old pages, nothing alerts, and you find out hours later when the data is visibly wrong. Note also what it cannot do: a URL nobody had requested before is still a 502, because stale-serving covers your popular paths and is not a substitute for the backend being up. And <code>http_403</code>/<code>http_404</code> in that list is almost always wrong — those are ANSWERS, not failures.',
             'Tính năng này là đúng — một site suy giảm còn hơn một site hỏng, và với upstream bị giết hẳn thì chỉ thị này là khác biệt giữa một cú 200 mang nội dung thật và một cú 502, cho cùng URL ở cùng thời điểm. Nhưng nó biến một cú hỏng ỒN ÀO thành một cú hỏng im lặng. Trước: backend chết, người dùng thấy 502, có người bị gọi dậy trong một phút. Sau: người dùng thấy trang hơi cũ, chẳng cảnh báo nào kêu, và bạn biết chuyện sau mấy tiếng khi dữ liệu đã sai lộ liễu. Cũng để ý thứ nó KHÔNG làm được: một URL chưa ai từng gọi thì vẫn là 502, vì phục vụ bản cũ chỉ phủ những đường phổ biến chứ không thay thế được việc backend phải sống. Còn <code>http_403</code>/<code>http_404</code> nằm trong danh sách đó thì gần như luôn sai — chúng là CÂU TRẢ LỜI, không phải cú hỏng.',
@@ -796,7 +796,7 @@ export default {
 
         /* ── Chương 6 — TLS và HTTP/2 (7 câu) ───────────────────────────── */
 
-        // q17 · đáp án 1
+        // q17 · đáp án 2
         mcq({
           prompt: B(
             'A three-level chain (ROOT signs INTERMEDIATE signs the leaf) served two ways, measured on nginx/1.27.5 with OpenSSL 3.3.3.' + code(
@@ -826,26 +826,26 @@ export default {
               'Trình duyệt bỏ hẳn khâu kiểm chuỗi với một tên miền nó từng vào và ghim kết quả vào bộ đệm phiên TLS, nên chỉ lần vào ĐẦU TIÊN từ một hồ sơ trắng mới có thể hỏng',
             ),
             B(
-              'Browsers often cache seen intermediates or fetch a missing one over the network, while <code>curl</code>, Android apps, and gateways fail — clients only have the root, so your server must send the intermediate',
-              'Trình duyệt thường cache chứng chỉ trung gian từng gặp hoặc tự tải cái thiếu qua mạng, còn <code>curl</code>, app Android và cổng thanh toán đều hỏng — client chỉ có gốc, nên máy chủ phải gửi kèm trung gian',
-            ),
-            B(
               'A leaf certificate is self-sufficient once it carries a Subject Alternative Name; verify code 21 is a warning about the permissions on the private key file that <code>ssl_certificate_key</code> points at, not about the chain at all',
               'Chứng chỉ lá là tự đủ một khi nó mang Subject Alternative Name; mã kiểm chứng 21 là cảnh báo về quyền của tệp khoá riêng mà <code>ssl_certificate_key</code> trỏ tới, hoàn toàn không liên quan tới chuỗi',
+            ),
+            B(
+              'Browsers often cache seen intermediates or fetch a missing one over the network, while <code>curl</code>, Android apps, and gateways fail — clients only have the root, so your server must send the intermediate',
+              'Trình duyệt thường cache chứng chỉ trung gian từng gặp hoặc tự tải cái thiếu qua mạng, còn <code>curl</code>, app Android và cổng thanh toán đều hỏng — client chỉ có gốc, nên máy chủ phải gửi kèm trung gian',
             ),
             B(
               'The developer\'s machine trusts the intermediate directly, because an intermediate generated on that same machine lands in the system trust store next to the root, and that shortcut simply never exists on production hardware',
               'Máy của lập trình viên tin THẲNG chứng chỉ trung gian, vì một chứng chỉ trung gian sinh ra ngay trên máy đó thì nằm luôn trong kho tin cậy của hệ thống cạnh chứng chỉ gốc, và lối tắt ấy đơn giản là không tồn tại trên máy production',
             ),
           ],
-          correct: 1,
+          correct: 2,
           explanation: EX(
             'This is the single most common way to break TLS in a way that works on your laptop and fails for a large fraction of real clients — and the error says the certificate is untrusted, which sends everyone hunting for a problem with the certificate itself. The diagnosis is the measurement above: COUNT the certificates the server sends. One means the intermediate is missing; two or three means the chain is complete. <code>openssl s_client -connect host:443 -servername host &lt;/dev/null | grep -c "^ [0-9] s:"</code> answers it in one command, and it is worth running after every renewal rather than only the first time — <code>ssl_certificate</code> wants <code>fullchain.pem</code>, never <code>cert.pem</code>.',
             'Đây là cách phổ biến số một để làm hỏng TLS theo kiểu chạy ngon trên máy bạn và hỏng với một phần lớn client thật — mà thông báo lỗi lại nói chứng chỉ không đáng tin, khiến ai cũng đi lùng một vấn đề ở bản thân cái chứng chỉ. Cách chẩn chính là phép đo ở trên: ĐẾM số chứng chỉ máy chủ gửi ra. Một cái nghĩa là thiếu trung gian; hai hoặc ba cái nghĩa là chuỗi đầy đủ. <code>openssl s_client -connect host:443 -servername host &lt;/dev/null | grep -c "^ [0-9] s:"</code> trả lời trong một lệnh, và đáng chạy sau MỖI lần gia hạn chứ không chỉ lần đầu — <code>ssl_certificate</code> cần <code>fullchain.pem</code>, không bao giờ là <code>cert.pem</code>.',
           ),
         }),
 
-        // q18 · đáp án 2
+        // q18 · đáp án 3
         mcq({
           prompt: B(
             'You test a server hosting several sites by IP with <code>openssl s_client -connect 203.0.113.10:443</code> (no <code>-servername</code>) and get a certificate for a completely different hostname. What went wrong, and what actually decides where a certificate is valid?',
@@ -861,22 +861,22 @@ export default {
               'Chẳng có gì sai: một máy chủ chỉ trình một chứng chỉ cho mỗi địa chỉ IP, và Common Name của chứng chỉ đó là thứ trình duyệt đem ra so',
             ),
             B(
-              'Connecting by IP without <code>-servername</code> sends no SNI, returning the default block\'s cert; validity comes from SAN, not Common Name',
-              'Nối bằng IP thiếu <code>-servername</code> nên không gửi SNI và nhận chứng chỉ khối mặc định; hợp lệ dựa vào SAN, không phải Common Name',
-            ),
-            B(
               'The private key is shared between blocks, so any block can present any certificate; add a separate key per site to fix it',
               'Khoá riêng bị dùng chung giữa các khối nên khối nào cũng trình được chứng chỉ nào; thêm mỗi site một khoá riêng là xong',
             ),
+            B(
+              'Connecting by IP without <code>-servername</code> sends no SNI, returning the default block\'s cert; validity comes from SAN, not Common Name',
+              'Nối bằng IP thiếu <code>-servername</code> nên không gửi SNI và nhận chứng chỉ khối mặc định; hợp lệ dựa vào SAN, không phải Common Name',
+            ),
           ],
-          correct: 2,
+          correct: 3,
           explanation: EX(
             'The certificate comes from whichever server block matched, and matching needs a name — TLS is negotiated before any HTTP header exists, so SNI is the only thing that can carry it. Since OpenSSL 1.1.1, <code>s_client</code> automatically sends SNI when you pass a hostname to <code>-connect</code>, but when you connect by IP without <code>-servername</code> (or pass <code>-noservername</code>), no SNI goes out and Nginx falls back to the default server block. Always test with <code>-servername</code> for the hostname you mean, or you will misdiagnose a healthy server. Browsers stopped honoring the Common Name years ago: a certificate is valid for exactly the names in its SAN list, which is why a certificate for <code>vidu.com</code> that omits <code>www.vidu.com</code> breaks a www redirect. Read the list with <code>openssl x509 -noout -text | grep -A1 "Subject Alternative Name"</code>, and keep a daily cron printing days-remaining so expiry is a number you see rather than an alert from users.',
             'Chứng chỉ tới từ khối server nào khớp, mà muốn khớp thì phải có TÊN — TLS được thoả thuận TRƯỚC khi tồn tại bất kỳ header HTTP nào, nên SNI là thứ duy nhất mang được cái tên ấy. Từ OpenSSL 1.1.1, <code>s_client</code> tự gửi SNI nếu bạn truyền tên miền vào <code>-connect</code>, nhưng khi nối thẳng bằng địa chỉ IP mà không kèm <code>-servername</code> (hoặc dùng <code>-noservername</code>), sẽ không có SNI nào đi ra và Nginx trả về chứng chỉ của khối server mặc định. Hãy luôn truyền <code>-servername</code> đúng tên miền định kiểm, nếu không bạn sẽ kết luận sai về một máy chủ hoàn toàn khoẻ mạnh. Trình duyệt đã thôi tôn trọng Common Name từ nhiều năm trước: một chứng chỉ chỉ hợp lệ với đúng những tên trong danh sách SAN của nó, và đó là lý do một chứng chỉ cho <code>vidu.com</code> mà bỏ sót <code>www.vidu.com</code> sẽ làm hỏng cú chuyển hướng www. Đọc danh sách đó bằng <code>openssl x509 -noout -text | grep -A1 "Subject Alternative Name"</code>, và giữ một cron hằng ngày in ra số ngày còn lại để chuyện hết hạn là một CON SỐ bạn nhìn thấy chứ không phải một cảnh báo từ người dùng.',
           ),
         }),
 
-        // q19 · đáp án 3
+        // q19 · đáp án 1
         mcq({
           prompt: B(
             'Every cipher suite the local OpenSSL knows was offered one at a time to two server blocks, measured on nginx/1.27.5 with OpenSSL 3.3.3.' + code(
@@ -904,26 +904,26 @@ export default {
               'Chúng không được phần cứng tăng tốc, nên client nào chọn trúng sẽ làm mọi request trên kết nối đó chậm đi rõ rệt',
             ),
             B(
-              'They are only offered to TLS 1.3 clients, and TLS 1.3 has no way to express a preference between them',
-              'Chúng chỉ được chào cho client TLS 1.3, mà TLS 1.3 lại không có cách nào bày tỏ ưu tiên giữa chúng',
+              'No forward secrecy: they use static RSA key exchange, so a leaked server private key later lets anyone decrypt past recorded traffic',
+              'Không có forward secrecy: chúng dùng trao đổi khoá RSA tĩnh, nên nếu khoá riêng máy chủ lộ về sau thì mọi lưu lượng đã ghi đều giải mã được',
             ),
             B(
               'Their symmetric ciphers are broken by practical plaintext attacks, so any passive observer on the path can read live traffic in real time',
               'Bản thân thuật toán mã hoá đối xứng của chúng đã bị bẻ gãy, nên bất kỳ ai nghe lén trên đường truyền đều đọc được lưu lượng theo thời gian thực',
             ),
             B(
-              'No forward secrecy: they use static RSA key exchange, so a leaked server private key later lets anyone decrypt past recorded traffic',
-              'Không có forward secrecy: chúng dùng trao đổi khoá RSA tĩnh, nên nếu khoá riêng máy chủ lộ về sau thì mọi lưu lượng đã ghi đều giải mã được',
+              'They are only offered to TLS 1.3 clients, and TLS 1.3 has no way to express a preference between them',
+              'Chúng chỉ được chào cho client TLS 1.3, mà TLS 1.3 lại không có cách nào bày tỏ ưu tiên giữa chúng',
             ),
           ],
-          correct: 3,
+          correct: 1,
           explanation: EX(
             'A breach, a stolen backup or a seized disk turns yesterday\'s recorded traffic into plaintext. With ECDHE both sides derive the session key from ephemeral values that are discarded afterwards, so the private key only proves identity and losing it later exposes nothing already recorded — which is the whole reason the modern list contains nothing else. TLS 1.3 removed the choice entirely: all five of its suites are forward-secret and AEAD, so <code>ssl_ciphers</code> does not apply to 1.3 at all and the list you write only matters for the TLS 1.2 clients you still support. Keep <code>ChaCha20</code> in it and set <code>ssl_prefer_server_ciphers off</code>, so a phone without AES hardware can pick the algorithm that is several times faster for it. And never paste a list from an undated article: unknown suite names are silently not offered, so a config listing ten can be doing the work of three.',
             'Một vụ xâm nhập, một bản sao lưu bị lấy cắp hay một cái đĩa bị tịch thu sẽ biến lưu lượng ghi lại hôm qua thành bản rõ. Với ECDHE, hai bên cùng dẫn xuất khoá phiên từ những giá trị phù du rồi vứt đi, nên khoá riêng chỉ còn dùng để chứng minh danh tính và việc mất nó về sau không phơi ra thứ gì đã ghi — đó chính là lý do danh sách hiện đại không chứa gì khác. TLS 1.3 đã xoá bỏ hẳn cái lựa chọn này: cả năm bộ mã của nó đều forward-secret và AEAD, nên <code>ssl_ciphers</code> hoàn toàn không áp cho 1.3, và cái danh sách bạn viết chỉ còn ý nghĩa với đám client TLS 1.2 mà bạn vẫn hỗ trợ. Hãy giữ <code>ChaCha20</code> trong đó và đặt <code>ssl_prefer_server_ciphers off</code>, để một cái điện thoại không có phần cứng AES tự chọn được thuật toán nhanh gấp mấy lần với nó. Và đừng bao giờ dán một danh sách từ một bài viết không ghi ngày: tên bộ mã lạ bị âm thầm không chào ra, nên một cấu hình liệt kê mười cái có thể đang làm đúng việc của ba cái.',
           ),
         }),
 
-        // q20 · đáp án 0
+        // q20 · đáp án 2
         mcq({
           prompt: B(
             'Two measurements from the course, on the same machine and the same URL.' + code(
@@ -941,23 +941,23 @@ export default {
           ),
           options: [
             B(
-              'Connection reuse first — keepalive, HTTP/2, and session resumption — because a TLS handshake is paid per connection, not per request',
-              'Tái dùng kết nối trước — keepalive, HTTP/2 và nối lại phiên — vì cú bắt tay TLS tính theo kết nối chứ không tính theo từng request',
+              'Turn TLS off for static assets, since they carry no secrets and the handshake is pure overhead for them',
+              'Tắt TLS cho tài nguyên tĩnh, vì chúng không mang bí mật gì và cú bắt tay với chúng là chi phí thuần',
             ),
             B(
               'The <code>ssl_ciphers</code> list, because the 4.23 ms handshake dominates latency and switching to a lighter cipher cuts it directly',
               'Danh sách <code>ssl_ciphers</code>, vì 4,23 ms bắt tay là phần lớn nhất và chuyển sang bộ mã nhẹ hơn sẽ cắt giảm thẳng nó',
             ),
             B(
-              'Turn TLS off for static assets, since they carry no secrets and the handshake is pure overhead for them',
-              'Tắt TLS cho tài nguyên tĩnh, vì chúng không mang bí mật gì và cú bắt tay với chúng là chi phí thuần',
+              'Connection reuse first — keepalive, HTTP/2, and session resumption — because a TLS handshake is paid per connection, not per request',
+              'Tái dùng kết nối trước — keepalive, HTTP/2 và nối lại phiên — vì cú bắt tay TLS tính theo kết nối chứ không tính theo từng request',
             ),
             B(
               'Lower <code>keepalive_timeout</code> aggressively to free worker file descriptors, then re-test to see the savings from lower memory overhead',
               'Hạ thấp <code>keepalive_timeout</code> để giải phóng file descriptor cho worker, rồi đo lại hai dòng trên để hưởng phần tiết kiệm bộ nhớ',
             ),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'A 35× gap between reusing a connection and not, and nothing in <code>ssl_ciphers</code> is going to touch it. A page pulling forty assets over one connection pays for ONE handshake; over forty connections it pays forty times. So <code>keepalive_timeout 75s;</code> — the default — is doing more for your TLS costs than any cipher choice, and lowering it to save descriptors trades a cheap resource for an expensive one. Two more cheap levers in the same direction: <code>ssl_session_cache shared:SSL:10m;</code>, which defaults to NONE, so without it every reconnect is a full handshake; and an ECDSA certificate alongside the RSA one, since RSA signing at 2048 bits is the expensive part of the server\'s side. Log <code>$ssl_session_reused</code> to see whether resumption is actually working.',
             'Chênh lệch 35 lần giữa có tái dùng kết nối và không, và chẳng thứ gì trong <code>ssl_ciphers</code> chạm được vào đó. Một trang kéo bốn mươi tài nguyên qua MỘT kết nối chỉ trả tiền cho MỘT cú bắt tay; qua bốn mươi kết nối thì trả bốn mươi lần. Nên <code>keepalive_timeout 75s;</code> — đúng giá trị mặc định — đang làm nhiều cho chi phí TLS của bạn hơn mọi lựa chọn bộ mã, và hạ nó xuống để tiết kiệm file descriptor là đem một tài nguyên rẻ đi đổi lấy một tài nguyên đắt. Thêm hai cái cần gạt rẻ tiền cùng hướng: <code>ssl_session_cache shared:SSL:10m;</code>, thứ mặc định là KHÔNG CÓ, nên thiếu nó thì mỗi lần nối lại là một cú bắt tay đầy đủ; và một chứng chỉ ECDSA đặt cạnh cái RSA, vì ký RSA 2048 bit mới là phần đắt đỏ ở phía máy chủ. Hãy log <code>$ssl_session_reused</code> để xem việc nối lại phiên có thật sự chạy hay không.',
@@ -1001,7 +1001,7 @@ export default {
           ),
         }),
 
-        // q22 · đáp án 2
+        // q22 · đáp án 3
         mcq({
           prompt: B(
             'Someone benchmarks HTTP/2 on their laptop and reports these two numbers as evidence that it is not worth enabling.' + code(
@@ -1033,22 +1033,22 @@ export default {
               'Phép bấm giờ đầu có thể nhiễu, nhưng dòng thứ hai là bằng chứng trực tiếp rằng HPACK gần như không nén nổi cookie trên 1 KB qua 20 request',
             ),
             B(
-              'Neither test observes what HTTP/2 improves: loopback has no round-trip latency for multiplexing, and curl reports header sizes before HPACK',
-              'Cả hai số đều không đo đúng cơ chế: loopback không có độ trễ để ghép kênh phát huy, còn curl báo cỡ header trước khi HPACK nén',
-            ),
-            B(
               'The test needed more resources: at 500 files instead of 50 the same laptop would have shown the real difference',
               'Phép thử cần nhiều tài nguyên hơn: với 500 tệp thay vì 50 thì chính cái máy đó đã cho thấy khác biệt thật',
             ),
+            B(
+              'Neither test observes what HTTP/2 improves: loopback has no round-trip latency for multiplexing, and curl reports header sizes before HPACK',
+              'Cả hai số đều không đo đúng cơ chế: loopback không có độ trễ để ghép kênh phát huy, còn curl báo cỡ header trước khi HPACK nén',
+            ),
           ],
-          correct: 2,
+          correct: 3,
           explanation: EX(
             'Both measurements are correct and both are useless, for different reasons — and publishing the header row as "HPACK saved nothing" would have been a fabrication dressed as data. The general trap is worth carrying out of this chapter: a benchmark that cannot observe the mechanism will always report that the mechanism does not matter. Measure it where the conditions exist — a real client, a real network, DevTools throttled, a page with several dozen subresources — or accept the structural argument instead: one connection rather than six, and the previous question already measured what a handshake costs. The same reasoning applies in the other direction too, which is why the course kept a syscall count for <code>sendfile</code> and discarded the wall-clock number that showed nothing.',
             'Cả hai phép đo đều ĐÚNG và cả hai đều VÔ DỤNG, vì hai lý do khác nhau — và đem dòng header ra công bố thành "HPACK chẳng tiết kiệm được gì" thì đó là bịa đặt khoác áo dữ liệu. Cái bẫy tổng quát đáng mang ra khỏi chương này: một phép đo không quan sát được cơ chế thì sẽ LUÔN báo rằng cơ chế đó không quan trọng. Hãy đo ở nơi có đủ điều kiện — một client thật, một mạng thật, DevTools bóp băng thông, một trang có vài chục tài nguyên con — hoặc chấp nhận lý lẽ về cấu trúc: một kết nối thay vì sáu, và câu trước đã đo sẵn cái giá của một cú bắt tay. Lối suy luận ấy cũng đúng theo chiều ngược lại, và đó là lý do giáo trình giữ lại phép ĐẾM SYSCALL cho <code>sendfile</code> và vứt đi con số đồng hồ vốn chẳng thấy gì.',
           ),
         }),
 
-        // q23 · đáp án 0
+        // q23 · đáp án 3
         mcq({
           prompt: B(
             'HSTS measured on nginx/1.27.5 across three blocks.' + code(
@@ -1064,8 +1064,8 @@ export default {
           ),
           options: [
             B(
-              'Add <code>always</code> for errors, leave it off port 80 (HTTP ignores it), and start with a small <code>max-age</code> since it is hard to undo',
-              'Cần <code>always</code> cho cả trang lỗi, HTTP thuần cố ý bỏ qua nó, và nên mở đầu bằng <code>max-age</code> nhỏ vì khó rút lại khi đã lưu',
+              'It replaces the port-80 redirect entirely, so once it is set the plain-HTTP server block can be deleted',
+              'Nó thay thế hẳn cú chuyển hướng ở cổng 80, nên khi đã đặt rồi thì xoá luôn khối server HTTP thuần đi được',
             ),
             B(
               'It should also be sent on port 80 redirects, because the initial plain-HTTP request is the exact step an active attacker can intercept',
@@ -1076,11 +1076,11 @@ export default {
               'Nên đặt <code>max-age</code> hai năm kèm <code>preload</code> ngay từ ngày đầu, vì đặt giá trị ngắn hơn sẽ để hở cửa sổ cho đòn hạ cấp',
             ),
             B(
-              'It replaces the port-80 redirect entirely, so once it is set the plain-HTTP server block can be deleted',
-              'Nó thay thế hẳn cú chuyển hướng ở cổng 80, nên khi đã đặt rồi thì xoá luôn khối server HTTP thuần đi được',
+              'Add <code>always</code> for errors, leave it off port 80 (HTTP ignores it), and start with a small <code>max-age</code> since it is hard to undo',
+              'Cần <code>always</code> cho cả trang lỗi, HTTP thuần cố ý bỏ qua nó, và nên mở đầu bằng <code>max-age</code> nhỏ vì khó rút lại khi đã lưu',
             ),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'Each clause matters separately. Without <code>always</code>, a user whose FIRST request hits a 404 or a 502 never receives the header — and this is one of the cases where <code>always</code> is right, unlike <code>Cache-Control</code> where it caches your failures for a year. Being ignored over HTTP is deliberate: otherwise an attacker who can modify plain HTTP could inject HSTS for a domain they do not control and deny service to it. You CAN clear HSTS by serving <code>max-age=0</code> over a valid HTTPS connection, but only for clients that reconnect over working HTTPS — if TLS is broken they cannot receive it and are locked out until expiry, so run <code>max-age=300</code> for a week first. <code>includeSubDomains</code> covers every subdomain including the internal one on plain HTTP you forgot about, and <code>preload</code> ships your domain inside browsers with removal taking months — both are correct for a mature site and dangerous as a first step. And a redirect is still needed, because HSTS only removes the FIRST insecure request after a browser has seen the header once.',
             'Từng vế đều quan trọng riêng. Thiếu <code>always</code> thì một người dùng có request ĐẦU TIÊN rơi trúng 404 hay 502 sẽ không bao giờ nhận được header — và đây là một trong những ca mà <code>always</code> là ĐÚNG, khác hẳn <code>Cache-Control</code>, nơi nó đi cache cái hỏng của bạn suốt một năm. Việc bị bỏ qua trên HTTP là có chủ ý: nếu không, một kẻ sửa được HTTP thuần có thể chèn HSTS cho một tên miền họ không sở hữu và làm tên miền đó chết. Bạn CÓ THỂ gỡ HSTS bằng cách gửi <code>max-age=0</code> qua một kết nối HTTPS hợp lệ, nhưng chỉ tác dụng với những client quay lại được qua HTTPS còn sống — nếu TLS hỏng thì chúng không nhận được và bị khoá tới lúc hết hạn, nên hãy chạy <code>max-age=300</code> một tuần trước đã. <code>includeSubDomains</code> phủ mọi tên miền con kể cả cái nội bộ chạy HTTP thuần mà bạn quên mất, còn <code>preload</code> nhét tên miền của bạn vào bên trong trình duyệt và gỡ ra mất hàng tháng — cả hai đều đúng với một site đã chín và nguy hiểm khi làm bước đầu. Và cú chuyển hướng vẫn cần, vì HSTS chỉ gỡ được request KHÔNG an toàn ĐẦU TIÊN sau khi trình duyệt đã thấy header ít nhất một lần.',
@@ -1089,7 +1089,7 @@ export default {
 
         /* ── Chương 7 — giới hạn (7 câu) ────────────────────────────────── */
 
-        // q24 · đáp án 1
+        // q24 · đáp án 0
         mcq({
           prompt: B(
             'A rate limit with <code>rate=2r/s</code>, <code>burst=2 nodelay</code>, and <code>limit_req_status 429</code> keyed on the client address. Five different users arrive at once through the same corporate proxy, then an attacker hits a config that reads the forwarded header directly. Measured on nginx/1.27.5.' + code(
@@ -1109,12 +1109,12 @@ export default {
           ),
           options: [
             B(
-              'Row A shows a counter bug under shared NAT while row B behaves normally, so keying directly on the forwarded header fixes the issue',
-              'Dòng A là lỗi đếm nhầm sau NAT còn dòng B chạy đúng kỳ vọng, nên khoá thẳng theo header chuyển tiếp chính là cách khắc phục',
-            ),
-            B(
               'Both keys fail in opposite ways: the TCP peer lumps proxied users together, while a raw client header is forgeable — use <code>real_ip</code> instead',
               'Hai cách khoá hỏng ngược chiều nhau: địa chỉ TCP gộp chung mọi người sau proxy, còn header của client bị giả mạo được — cần dùng <code>real_ip</code>',
+            ),
+            B(
+              'Row A shows a counter bug under shared NAT while row B behaves normally, so keying directly on the forwarded header fixes the issue',
+              'Dòng A là lỗi đếm nhầm sau NAT còn dòng B chạy đúng kỳ vọng, nên khoá thẳng theo header chuyển tiếp chính là cách khắc phục',
             ),
             B(
               'Row B passed only because eight requests fit within the configured burst window; omitting <code>burst</code> would have rejected request two with 429',
@@ -1125,14 +1125,14 @@ export default {
               'Cả hai dòng là cùng một cú hỏng: vùng zone quá nhỏ nên các mục bị đẩy đi giữa các request và mọi lần tra đều trượt',
             ),
           ],
-          correct: 1,
+          correct: 0,
           explanation: EX(
             'Row A is the failure that looks like "our rate limit is too strict" and is actually the wrong key — every user of a corporate network, a mobile carrier NAT or your own CDN shares one bucket, and the busiest of them exhausts it for the rest. Row B is worse: the limit is not weakened, it is GONE, and the config still looks like it has one. <code>set_real_ip_from</code> with the addresses of proxies you actually operate, plus <code>real_ip_header X-Forwarded-For;</code>, makes <code>$remote_addr</code> the real client, so <code>$binary_remote_addr</code> is both correct and unforgeable and every limit keyed on it is too. Before trusting any limit, ask one question about its key — can the client change this value? If yes with no validation behind it, the limit is decorative. Build in that order: identity first, then the limits.',
             'Dòng A là cú hỏng trông như "giới hạn của bọn mình chặt quá" mà thật ra là SAI KHOÁ — mọi người dùng của một mạng công ty, một NAT nhà mạng di động hay chính CDN của bạn đều dùng chung một cái xô, và kẻ bận rộn nhất trong đám vét cạn nó cho phần còn lại. Dòng B còn tệ hơn: giới hạn không bị YẾU đi, nó BIẾN MẤT, mà cấu hình thì vẫn trông như đang có một cái. <code>set_real_ip_from</code> với đúng địa chỉ những proxy DO BẠN vận hành, cộng <code>real_ip_header X-Forwarded-For;</code>, biến <code>$remote_addr</code> thành client thật, nên <code>$binary_remote_addr</code> vừa đúng vừa không giả mạo được, và mọi giới hạn khoá theo nó cũng vậy. Trước khi tin bất kỳ giới hạn nào, hãy hỏi một câu về cái KHOÁ của nó — client có đổi được giá trị này không? Nếu có mà phía sau chẳng ai kiểm chứng thì giới hạn đó chỉ để trang trí. Hãy dựng theo đúng thứ tự: danh tính trước, giới hạn sau.',
           ),
         }),
 
-        // q25 · đáp án 2
+        // q25 · đáp án 0
         mcq({
           prompt: B(
             'The same zone at <code>rate=2r/s</code>, keyed on <code>$uri</code> instead. Two different paths, four rapid requests each. Measured on nginx/1.27.5.' + code(
@@ -1146,30 +1146,30 @@ export default {
           ),
           options: [
             B(
-              'Never — a key that ignores the client cannot limit anybody, so this configuration has no effect in production',
-              'Không bao giờ — một cái khoá bỏ qua client thì không giới hạn được ai, nên cấu hình này vô tác dụng trên production',
+              'When you are protecting a shared backend resource — like search or report generation — and want a global ceiling regardless of who calls it',
+              'Khi bạn bảo vệ một tài nguyên backend dùng chung — như tìm kiếm hay sinh báo cáo — và muốn đặt trần toàn cục bất kể ai gọi',
             ),
             B(
               'Whenever you want a per-user limit that survives a client changing IP address, since the path is stable across a user\'s session',
               'Bất cứ khi nào bạn muốn một giới hạn theo người dùng mà vẫn đứng vững khi client đổi địa chỉ IP, vì đường dẫn thì ổn định suốt phiên của một người',
             ),
             B(
-              'When you are protecting a shared backend resource — like search or report generation — and want a global ceiling regardless of who calls it',
-              'Khi bạn bảo vệ một tài nguyên backend dùng chung — như tìm kiếm hay sinh báo cáo — và muốn đặt trần toàn cục bất kể ai gọi',
+              'Never — a key that ignores the client cannot limit anybody, so this configuration has no effect in production',
+              'Không bao giờ — một cái khoá bỏ qua client thì không giới hạn được ai, nên cấu hình này vô tác dụng trên production',
             ),
             B(
               'Only on static files, because <code>$uri</code> is not defined for proxied requests and the zone would key everything to an empty string',
               'Chỉ với tệp tĩnh, vì <code>$uri</code> không được định nghĩa cho request đi qua proxy và vùng zone sẽ khoá tất cả vào một chuỗi rỗng',
             ),
           ],
-          correct: 2,
+          correct: 0,
           explanation: EX(
             'The two rows show the property: the two paths do not share a budget, so a ceiling on one cannot be exhausted by traffic to the other. That is what you want when the resource is global rather than per-user. Two more keys are worth knowing. For an authenticated API, <code>limit_req_zone $http_x_api_key ...</code> gives each customer their own quota regardless of where they connect from — but only if the key is validated somewhere, since an unvalidated header is the forged-key failure with a different header name. And an EMPTY key disables the limit for that request, which is the idiom for exempting traffic (<code>map $http_x_api_key $gioi_han { default $binary_remote_addr; "khoa-noi-bo" ""; }</code>) and also a way to accidentally exempt everyone if the variable is usually empty.',
             'Hai dòng đó cho thấy đúng cái tính chất cần: hai đường dẫn KHÔNG dùng chung ngân sách, nên một cái trần đặt cho đường này không thể bị lưu lượng của đường kia vét cạn. Đó chính là thứ bạn muốn khi tài nguyên là toàn cục chứ không thuộc về từng người. Còn hai cách khoá nữa đáng biết. Với một API có xác thực, <code>limit_req_zone $http_x_api_key ...</code> cho mỗi khách hàng một hạn mức riêng bất kể họ kết nối từ đâu — nhưng chỉ đúng nếu cái khoá ấy được kiểm chứng ở đâu đó, vì một header không kiểm chứng chính là cú hỏng "khoá giả mạo được" đội một cái tên header khác. Và một khoá RỖNG sẽ TẮT giới hạn cho request đó, đây là lối viết quen để miễn trừ lưu lượng (<code>map $http_x_api_key $gioi_han { default $binary_remote_addr; "khoa-noi-bo" ""; }</code>) và cũng là cách vô tình miễn trừ cho tất cả mọi người nếu cái biến ấy thường xuyên rỗng.',
           ),
         }),
 
-        // q26 · đáp án 3
+        // q26 · đáp án 1
         mcq({
           prompt: B(
             'Two probes against the same block, measured on nginx/1.27.5.' + code(
@@ -1207,26 +1207,26 @@ export default {
               'Hai mươi kết nối kia mở rải rác trong tám giây chứ không đồng thời, nên số kết nối song song không bao giờ vượt mức hai',
             ),
             B(
-              '<code>limit_conn</code> only counts connections that carry a request body, and a slowloris connection sends none',
-              '<code>limit_conn</code> chỉ đếm những kết nối có mang thân request, mà kết nối slowloris thì chẳng gửi thân nào',
+              '<code>limit_conn</code> only counts connections after headers finish arriving; slowloris never finishes, so only <code>client_header_timeout</code> catches it',
+              '<code>limit_conn</code> chỉ đếm kết nối đã nhận xong phần header; slowloris không bao giờ gửi xong nên chỉ <code>client_header_timeout</code> mới chặn được',
             ),
             B(
               'The shared-memory zone ran out of space and evicted earlier entries, causing Nginx to treat every new slowloris socket as the client\'s first connection',
               'Vùng bộ nhớ dùng chung bị đầy rồi tự đẩy các mục cũ ra ngoài, khiến bộ đếm coi mọi kết nối slowloris mới mở như là kết nối đầu tiên của client',
             ),
             B(
-              '<code>limit_conn</code> only counts connections after headers finish arriving; slowloris never finishes, so only <code>client_header_timeout</code> catches it',
-              '<code>limit_conn</code> chỉ đếm kết nối đã nhận xong phần header; slowloris không bao giờ gửi xong nên chỉ <code>client_header_timeout</code> mới chặn được',
+              '<code>limit_conn</code> only counts connections that carry a request body, and a slowloris connection sends none',
+              '<code>limit_conn</code> chỉ đếm những kết nối có mang thân request, mà kết nối slowloris thì chẳng gửi thân nào',
             ),
           ],
-          correct: 3,
+          correct: 1,
           explanation: EX(
             'So the directive people reach for to stop connection exhaustion is precisely the wrong one for the best-known connection-exhaustion attack. Four directives, four different resources, and no overlap between them — but they all get described as "protecting Nginx", so people set one and assume they are covered. <code>limit_req</code> counts FREQUENCY and does nothing about one slow request. <code>limit_conn</code> counts CONCURRENCY and does nothing about connections that never complete a request. <code>client_header_timeout</code>/<code>client_body_timeout</code>/<code>send_timeout</code> bound the DURATION OF INCOMPLETENESS and are the only slowloris defence. <code>client_max_body_size</code> bounds SIZE. Before trusting any limit, write down what resource it counts, then ask whether the thing you are worried about consumes that resource.',
             'Nên đúng cái chỉ thị mà người ta với tay lấy để chống cạn kiệt kết nối lại là cái SAI cho chính đòn cạn kiệt kết nối nổi tiếng nhất. Bốn chỉ thị, bốn tài nguyên khác nhau, và giữa chúng không có chỗ nào chồng lấn — nhưng cả bốn đều được mô tả là "bảo vệ Nginx", nên người ta đặt một cái rồi tưởng là đã được che. <code>limit_req</code> đếm TẦN SUẤT và không làm gì được một request chậm. <code>limit_conn</code> đếm ĐỒNG THỜI và không làm gì được những kết nối chẳng bao giờ hoàn tất một request. <code>client_header_timeout</code>/<code>client_body_timeout</code>/<code>send_timeout</code> chặn trần THỜI GIAN DANG DỞ và là lá chắn slowloris duy nhất. <code>client_max_body_size</code> chặn KÍCH THƯỚC. Trước khi tin bất kỳ giới hạn nào, hãy viết ra nó ĐẾM tài nguyên gì, rồi hỏi xem thứ bạn đang lo có tiêu thụ đúng tài nguyên ấy không.',
           ),
         }),
 
-        // q27 · đáp án 0
+        // q27 · đáp án 3
         mcq({
           prompt: B(
             'A 20 MB upload limit, probed two ways on nginx/1.27.5.' + code(
@@ -1248,8 +1248,8 @@ export default {
           ),
           options: [
             B(
-              'It always shields the backend from oversized bodies, but only saves bandwidth when a length is declared — chunked requests still spend transfer',
-              'Nó luôn chặn thân quá cỡ tới backend, nhưng chỉ tiết kiệm băng thông khi client khai độ dài — gửi kiểu chunked vẫn tiêu tốn đường truyền',
+              'It means <code>client_max_body_size</code> is measured after decompression, so a chunked body is counted twice and the byte figure is not comparable',
+              'Nó có nghĩa <code>client_max_body_size</code> được đo SAU khi giải nén, nên một thân chunked bị đếm hai lần và con số byte đó không đem so được',
             ),
             B(
               'Chunked uploads bypass <code>client_max_body_size</code> completely, so the upstream application must repeat the size check or oversized files will be saved',
@@ -1260,18 +1260,18 @@ export default {
               'Dòng thứ ba là lỗi của client: <code>curl</code> lẽ ra phải ngừng gửi ngay khi thấy mã 413, và một client đúng đắn thì không truyền gì cả',
             ),
             B(
-              'It means <code>client_max_body_size</code> is measured after decompression, so a chunked body is counted twice and the byte figure is not comparable',
-              'Nó có nghĩa <code>client_max_body_size</code> được đo SAU khi giải nén, nên một thân chunked bị đếm hai lần và con số byte đó không đem so được',
+              'It always shields the backend from oversized bodies, but only saves bandwidth when a length is declared — chunked requests still spend transfer',
+              'Nó luôn chặn thân quá cỡ tới backend, nhưng chỉ tiết kiệm băng thông khi client khai độ dài — gửi kiểu chunked vẫn tiêu tốn đường truyền',
             ),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'With a declared length Nginx compares it to the limit before accepting a single byte of body and the client\'s own upload is cancelled by the response. Without one there is nothing to compare, so it reads until the running total crosses the limit — and here that was essentially the whole 25 MB. If wasted transfer matters, the defence is upstream of Nginx: a CDN or a firewall rule, not this directive. Two more things about it. A 413 never reaches your application, so it never appears in your application\'s logs and your error tracking will not know it happened — log <code>$status</code> at the Nginx level and add <code>error_page 413 = @qua-lon;</code> returning JSON, because the default 413 is an HTML page a JSON client reports as a parsing error. And the default is 1 MB, which is right for an API receiving JSON and wrong for uploads, so loosen it on ONE location rather than at <code>http</code> level.',
             'Có khai độ dài thì Nginx đem so với giới hạn TRƯỚC khi nhận lấy một byte thân nào, và chính phản hồi ấy huỷ luôn lượt tải lên của client. Không khai thì chẳng có gì để so, nên nó cứ đọc cho tới khi tổng chạy vượt ngưỡng — mà ở đây gần như trọn vẹn 25 MB đã đi qua. Nếu chuyện đốt băng thông là quan trọng thì lá chắn nằm ở PHÍA TRƯỚC Nginx: một CDN hay một luật tường lửa, không phải chỉ thị này. Thêm hai điều nữa. Một cú 413 KHÔNG bao giờ tới được ứng dụng, nên nó không hiện trong log ứng dụng và hệ theo dõi lỗi của bạn sẽ không biết là nó đã xảy ra — hãy log <code>$status</code> ở tầng Nginx và thêm <code>error_page 413 = @qua-lon;</code> trả về JSON, vì trang 413 mặc định là HTML và một client JSON sẽ báo nó thành lỗi phân tích cú pháp. Và mặc định là 1 MB, đúng cho một API nhận JSON và sai cho việc tải tệp, nên hãy nới nó ở ĐÚNG MỘT location chứ đừng nới ở tầng <code>http</code>.',
           ),
         }),
 
-        // q28 · đáp án 1
+        // q28 · đáp án 2
         mcq({
           prompt: B(
             'A protection layer was assembled and every route probed. Four routes behaved as designed; this is the fifth. Measured on nginx/1.27.5.' + code(
@@ -1301,26 +1301,26 @@ export default {
               'Cờ <code>nodelay</code> ở khối <code>/api/</code> bị lan sang <code>/len/</code> qua cơ chế thừa hưởng chung; chỉ cần bỏ nó đi là hai khối hành xử độc lập',
             ),
             B(
-              'A zone is a shared budget: both locations drew from <code>dungchung</code>, so API traffic starved uploads — give each route its own zone',
-              'Một zone là ngân sách dùng chung: hai location cùng rút từ <code>dungchung</code> nên API vét cạn tuyến tải lên — hãy tách mỗi mục đích một zone',
-            ),
-            B(
               'The zone was undersized at 10m, so entries for the two paths collided in the hash; raising it to 64m separates them',
               'Vùng zone quá nhỏ ở mức 10m nên các mục của hai đường dẫn đụng độ trong bảng băm; nâng lên 64m là tách được chúng',
+            ),
+            B(
+              'A zone is a shared budget: both locations drew from <code>dungchung</code>, so API traffic starved uploads — give each route its own zone',
+              'Một zone là ngân sách dùng chung: hai location cùng rút từ <code>dungchung</code> nên API vét cạn tuyến tải lên — hãy tách mỗi mục đích một zone',
             ),
             B(
               'The upload used GET where the config expects POST, and <code>limit_req</code> applies a stricter budget to methods it does not recognise',
               'Lượt tải lên dùng GET trong khi cấu hình trông đợi POST, và <code>limit_req</code> áp một ngân sách chặt hơn cho những phương thức nó không nhận ra',
             ),
           ],
-          correct: 1,
+          correct: 2,
           explanation: EX(
             'In production this is a user whose upload fails because the page they were on made a lot of API requests — a bug report filed as "uploads are flaky" that will not reproduce when tested alone. The error log names it precisely: rejected "by zone dungchung" with an excess accumulated entirely by API calls. The general rule is that a zone is a shared budget, so two things should only share one when you actively WANT them to compete. This is also the argument for probing rather than reviewing: five probes found four correct behaviours and one wrong one, and the shared-zone bug was fully visible in the config file with nobody noticing it. Build in this order — identity (<code>real_ip</code>) first, then sizes and timeouts, then rate limits with numbers taken from your own access log, then probe every route including the failures.',
             'Trên production thì đây là một người dùng có lượt tải lên hỏng vì cái trang họ đang mở vừa bắn ra một mớ lời gọi API — một báo lỗi sẽ được ghi là "tải lên chập chờn" và sẽ không tái hiện được khi thử riêng. Error log gọi tên nó chính xác: bị từ chối "by zone dungchung" với phần vượt ngưỡng do lời gọi API tích lại toàn bộ. Luật chung là: một zone là một ngân sách dùng chung, nên hai thứ chỉ nên dùng chung một zone khi bạn CHỦ ĐỘNG muốn chúng cạnh tranh nhau. Đây cũng là lý lẽ cho việc ĐI DÒ thay vì ĐỌC RÀ: năm phép dò tìm ra bốn hành vi đúng và một hành vi sai, mà con lỗi zone dùng chung thì nằm sờ sờ trong tệp cấu hình chẳng ai để ý. Hãy dựng theo thứ tự này — danh tính (<code>real_ip</code>) trước, rồi kích thước và timeout, rồi giới hạn tần suất với những con số lấy từ chính access log của bạn, rồi dò MỌI tuyến kể cả các nhánh hỏng.',
           ),
         }),
 
-        // q29 · đáp án 2
+        // q29 · đáp án 3
         mcq({
           prompt: B(
             'Three Nginx instances sit behind a load balancer that spreads traffic evenly, with <code>real_ip</code> configured so each instance runs <code>limit_req_zone $binary_remote_addr ... rate=10r/s;</code> and <code>worker_processes 4;</code>. What rate can one client actually reach?',
@@ -1336,22 +1336,22 @@ export default {
               'Đúng 10 request mỗi giây toàn cụm, vì vùng bộ nhớ dùng chung tự động nhân bản bộ đếm qua lại giữa mọi máy Nginx trong cụm',
             ),
             B(
-              'Up to 30/s: workers on one instance share the zone, but each of the three instances enforces its own 10r/s limit independently',
-              'Tới 30 request mỗi giây: các worker cùng một máy dùng chung zone, nhưng mỗi máy trong ba máy tự áp bản 10r/s riêng',
-            ),
-            B(
               'Between 10 and 120, unpredictably, because Nginx synchronises zones opportunistically when instances are idle',
               'Nằm đâu đó giữa 10 và 120 một cách không đoán trước, vì Nginx đồng bộ các zone một cách cơ hội khi các máy rảnh',
             ),
+            B(
+              'Up to 30/s: workers on one instance share the zone, but each of the three instances enforces its own 10r/s limit independently',
+              'Tới 30 request mỗi giây: các worker cùng một máy dùng chung zone, nhưng mỗi máy trong ba máy tự áp bản 10r/s riêng',
+            ),
           ],
-          correct: 2,
+          correct: 3,
           explanation: EX(
             'The zone being shared BETWEEN WORKERS is what makes the limit a real limit at all — a per-worker counter with four workers would be four times looser than the number you wrote, and that is the same shared-memory mechanism as <code>ssl_session_cache</code> and the <code>proxy_cache</code> keys zone. But it stops at the process boundary of one machine: when load spreads evenly across three instances, a client can reach up to 30r/s, so either divide the configured rate by the number of instances or move the limit to a shared store that all three instances can see. If the limit exists to protect a shared backend, that multiplication matters and the arithmetic is yours to do. This is also the first of three things this whole layer does NOT do: it cannot stop a DISTRIBUTED attack, since ten thousand addresses each making one request per second are individually within every limit; it does not know what a request MEANS, so "five failed logins then lock the account" belongs in the application; and it does not protect what it does not see, so bind application servers to localhost and check with <code>ss -ltn</code> that nothing is listening on a public interface.',
             'Chuyện vùng zone được dùng chung GIỮA CÁC WORKER mới là thứ làm cho giới hạn này là một giới hạn thật — một bộ đếm riêng cho từng worker với bốn worker sẽ lỏng gấp bốn lần con số bạn viết ra, và đó cũng chính là cơ chế bộ nhớ dùng chung của <code>ssl_session_cache</code> và vùng khoá của <code>proxy_cache</code>. Nhưng nó dừng lại ở ranh giới tiến trình của MỘT máy: khi tải chia đều sang ba máy, một client có thể đạt tới 30r/s, nên hãy chia mức cấu hình cho số máy hoặc chuyển giới hạn sang một kho chung mà cả ba máy cùng nhìn thấy. Nếu giới hạn ấy sinh ra để bảo vệ một backend dùng chung thì phép nhân kia là quan trọng, và phần tính toán là việc của bạn. Đây cũng là điều đầu tiên trong ba điều mà cả lớp phòng thủ này KHÔNG làm được: nó không chặn nổi một đòn PHÂN TÁN, vì mười nghìn địa chỉ mỗi cái một request mỗi giây thì xét riêng lẻ đều nằm trong mọi giới hạn; nó không biết một request có NGHĨA gì, nên "sai năm lần mật khẩu thì khoá tài khoản" thuộc về ứng dụng; và nó không bảo vệ được thứ nó không nhìn thấy, nên hãy buộc các máy chủ ứng dụng vào localhost rồi kiểm bằng <code>ss -ltn</code> xem có gì đang nghe trên giao diện công khai không.',
           ),
         }),
 
-        // q30 · đáp án 3
+        // q30 · đáp án 2
         mcq({
           prompt: B(
             'Ten rapid sequential requests through three spellings of the same <code>rate=2r/s</code> on one shared <code>zone=z</code> (run back-to-back, so C started right after B while one slot of excess was still draining), measured on nginx/1.27.5 against a real content handler.' + code(
@@ -1377,15 +1377,15 @@ export default {
               'C tắt hẳn giới hạn cho năm request đầu tiên mà không tính vào xô, vì thế không nên dùng <code>nodelay</code> cho endpoint cần bảo vệ',
             ),
             B(
-              'A is the correct default because it enforces the rate exactly; the other two are convenience settings that weaken it',
-              'A là mặc định đúng vì nó áp đúng chính xác mức tần suất; hai cái kia là thiết lập cho tiện và làm yếu nó đi',
-            ),
-            B(
               'All three average 2r/s; they differ on excess — reject, delay, or serve now then reject — and default 503 is the wrong status',
               'Cả ba đều giữ trung bình 2r/s, chỉ khác cách xử lý phần vượt (từ chối, chờ, hay phát ngay rồi chặn), và mặc định 503 là mã sai',
             ),
+            B(
+              'A is the correct default because it enforces the rate exactly; the other two are convenience settings that weaken it',
+              'A là mặc định đúng vì nó áp đúng chính xác mức tần suất; hai cái kia là thiết lập cho tiện và làm yếu nó đi',
+            ),
           ],
-          correct: 3,
+          correct: 2,
           explanation: EX(
             'Row A refused nine of ten requests from one ordinary client — almost no real client arrives 500 ms apart, which is why that form rejects legitimate users and fits only where a second request within half a second is definitionally abuse, like a password-reset email. Note the bucket math too: from a completely empty bucket, <code>burst=5 nodelay</code> admits <code>1 + 5 = 6</code> instant requests (and 10 simultaneous requests on B would also cap at 6×200 and 4×503); C showed 5×200 here because it ran right after B on the same <code>zone=z</code> while one slot of excess had not drained yet, and B got 10×200 because requests arrived sequentially after each ~0.5s delay. <code>nodelay</code> is right for interactive traffic: a page firing six API calls on load should not have five of them queued. Queueing is right for expensive backends — a report, an image resize, an LLM call — because the client still gets its answer and the backend is never asked to do more than it can. And <code>503 Service Unavailable</code> means "the server is having trouble": monitoring counts it as an error, well-behaved clients back off as if you are down, and a CDN may treat it as an origin failure. What you meant is <code>429</code>. Set <code>limit_req_status 429;</code> and <code>limit_conn_status 429;</code>, and add <code>Retry-After</code> so a client can retry sensibly instead of immediately forever.',
             'Dòng A từ chối chín trên mười request từ MỘT client bình thường — gần như chẳng client thật nào tới cách nhau đúng 500 ms, và đó là lý do cách viết ấy đá nhầm người dùng hợp lệ, chỉ hợp ở những chỗ mà một request thứ hai trong nửa giây đã là lạm dụng theo định nghĩa, như gửi email đặt lại mật khẩu. Lưu ý thêm phép tính xô rò: khi xô hoàn toàn rỗng, <code>burst=5 nodelay</code> cho qua ngay <code>1 + 5 = 6</code> request (và 10 request ĐỒNG THỜI vào B cũng chỉ qua 6 và 4 bị 503); ở đây C ra 5 lần 200 là vì nó chạy nối tiếp ngay sau B trên cùng <code>zone=z</code> khi một suất nợ chưa kịp xả hết, còn B đạt cả 10 lần 200 vì các request gửi tuần tự sau mỗi lần bị trễ ~0,5 giây. <code>nodelay</code> đúng cho lưu lượng tương tác: một trang bắn sáu lời gọi API lúc nạp thì không nên có năm cái bị xếp hàng. Xếp hàng thì đúng cho backend đắt đỏ — một bản báo cáo, một lượt đổi cỡ ảnh, một lời gọi LLM — vì client vẫn nhận được câu trả lời và backend không bao giờ bị bắt làm quá sức. Còn <code>503 Service Unavailable</code> nghĩa là "máy chủ đang trục trặc": hệ giám sát đếm nó là LỖI, những client tử tế lùi lại như thể bạn đang chết, và một CDN có thể coi đó là gốc hỏng. Thứ bạn muốn nói là <code>429</code>. Hãy đặt <code>limit_req_status 429;</code> và <code>limit_conn_status 429;</code>, kèm <code>Retry-After</code> để client thử lại một cách có ý tứ thay vì thử lại tức khắc mãi mãi.',

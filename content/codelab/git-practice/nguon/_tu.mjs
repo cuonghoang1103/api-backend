@@ -1,4 +1,5 @@
 const terms = [
+ [/credential|trợ lý đăng nhập/i,'Credential helper · program that stores or supplies your login for Git','Trợ lý đăng nhập (credential helper) · chương trình lưu hoặc cung cấp thông tin đăng nhập cho Git'],
  [/lease/i,'Lease · expected remote tip before a rewrite','Điều kiện đẩy (lease) · mã đầu nhánh từ xa dự kiến trước khi viết lại'],
  [/worktree/i,'Worktree · a separate checkout sharing the repository','Thư mục làm việc (worktree) · bản mở riêng dùng chung kho'],
  [/gitlink/i,'Gitlink · entry pointing to a submodule commit','Liên kết Git (gitlink) · mục trỏ tới commit của kho con'],
@@ -37,7 +38,7 @@ const terms = [
  [/diff/i,'Diff · the difference between two versions','Diff · phần chênh lệch giữa hai bản']
 ]
 const lastTerms = [
- [/CRLF|\bLF\b/i,'CRLF and LF · Windows and Unix-style line endings','CRLF và LF · hai kiểu xuống dòng trên Windows và Unix'],
+ [/autocrlf|CRLF|\bLF\b/i,'CRLF and LF · Windows and Unix-style line endings','CRLF và LF · hai kiểu xuống dòng trên Windows và Unix'],
  [/includeIf/i,'includeIf · load another config file when a condition matches','includeIf · nạp tệp cấu hình khác khi điều kiện khớp'],
  [/--show-origin/i,'Origin · where a setting was read from','nguồn cấu hình (origin) · nơi Git đọc giá trị'],
  [/\.gitattributes/i,'Attributes · rules applied to matching paths','thuộc tính (attributes) · quy tắc cho đường dẫn khớp mẫu'],
@@ -48,8 +49,10 @@ const lastTerms = [
  [/\bZIP\b/i,'ZIP · an archive of files','ZIP · tệp nén chứa các tệp'],
  [/\bCI\b/i,'CI · automated checks on a change','tích hợp liên tục (CI) · kiểm tra tự động thay đổi']
 ]
+// Chỉ nhận trọn từ: "lease" không được bắt trong "release", "tip" trong "multiple", "HEAD" trong "ahead".
+const tronTu = (key,words) => new RegExp('(?<!\\p{L})(?:'+key.source+')(?:(?<=[^\\p{L}])|(?:s|es|d|ed|ing)?(?!\\p{L}))','iu').test(words)
 export function definitions(d,i,chapter) {
  const words=[d.title,d.story,d.ask,d.show,d.solve,...d.why].join(' ')
  const familiar = /^(Index|Tree|HEAD|Tip|Fast-forward|Backup branch|Remote|Diff|Pull request)\b/
- return (chapter>=14 ? [...lastTerms,...terms] : terms).filter(([key,en])=>key.test(words) && (chapter<7 || !familiar.test(en))).slice(0,3).map(row=>row[i+1])
+ return (chapter>=14 ? [...lastTerms,...terms] : terms).filter(([key,en])=>tronTu(key,words) && (chapter<7 || !familiar.test(en))).slice(0,3).map(row=>row[i+1])
 }

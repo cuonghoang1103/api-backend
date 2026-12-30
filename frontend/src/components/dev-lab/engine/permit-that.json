@@ -1,0 +1,36 @@
+{
+ "phienBan": "2.1.358",
+ "ngay": "2026-12-30",
+ "khongLuat": {
+  "doc/manual": "chay",
+  "doc/acceptEdits": "chay",
+  "docenv/manual": "chay",
+  "docenv/acceptEdits": "chay",
+  "gitdiff/manual": "chay",
+  "gitdiff/acceptEdits": "chay",
+  "sua/manual": "hoi",
+  "sua/acceptEdits": "chay",
+  "suatest/manual": "hoi",
+  "suatest/acceptEdits": "chay",
+  "script/manual": "hoi",
+  "script/acceptEdits": "hoi",
+  "test/manual": "hoi",
+  "test/acceptEdits": "hoi",
+  "mkdir/manual": "hoi",
+  "mkdir/acceptEdits": "chay",
+  "commit/manual": "hoi",
+  "commit/acceptEdits": "hoi",
+  "cai/manual": "hoi",
+  "cai/acceptEdits": "hoi",
+  "push/manual": "hoi",
+  "push/acceptEdits": "hoi"
+ },
+ "coLuatEnv": {
+  "docenv/manual": "chan",
+  "docenv/acceptEdits": "chan",
+  "cat/manual": "chan",
+  "cat/acceptEdits": "chan",
+  "doc/manual": "chay",
+  "doc/acceptEdits": "chay"
+ }
+}

@@ -20,6 +20,7 @@ import s06 from './ai-coding/s06-tool-mcp.mjs';
 import s07 from './ai-coding/s07-ngu-canh.mjs';
 import s08 from './ai-coding/s08-do-va-quy-trinh.mjs';
 import s09 from './ai-coding/s09-du-an-cuoi.mjs';
+import s10 from './ai-coding/s10-claude-code.mjs';
 
 /** Bài ĐÃ SOẠN (sNN.lessons, cùng slug) thay bài khung cùng slug; bài chưa soạn giữ khung. Tiêu đề/mô tả chương lấy từ khung (seeder neo chương bằng slug bài đầu). */
 const ghep = (sec, soan) => { const m = new Map(soan.lessons.map((l) => [l.slug, l])); for (const l of soan.lessons) if (!sec.lessons.some((x) => x.slug === l.slug)) throw new Error(`ai-coding: bài soạn ${l.slug} không có trong khung`); return { ...sec, lessons: sec.lessons.map((l) => m.get(l.slug) ?? l) }; };
@@ -89,6 +90,9 @@ const K = khung('ai', [
     ['do-danh-gia', 'Capstone: quality gates — review, tests, security, measurement', 'Dự án cuối: cổng chất lượng — review, test, bảo mật, đo', 'Review theo checklist · Test biên + test lỗi · Quét bí mật và gói lạ · Đo thời gian và số lần sửa'],
     ['tong-ket', 'Capstone: the PR, the handover, and telling the story in interviews', 'Dự án cuối: PR, bàn giao, và kể lại khi phỏng vấn', 'Mô tả PR tốt · Bàn giao cho người sau · Kể dự án theo STAR: AI làm gì, bạn quyết định gì · Câu hỏi phỏng vấn hay gặp'],
   ]],
+  ['Chapter 10 — Claude Code at work', 'Chương 10 — Claude Code như người đi làm', 'Đi sâu một công cụ, từng màn hình một: phiên đầu và cách trả lời câu hỏi quyền. Kiểm lần cuối 30/12/2026 với Claude Code 2.1.358.', [
+    ['phien-dau', 'Claude Code from zero: install, sign in, and stand guard', 'Claude Code từ đầu: cài, đăng nhập và đứng gác', 'Cài, đăng nhập, bốn màn hình đầu · Luật cấm đọc .env · Ba câu hỏi quyền gặp thật · Từ chối kèm lý do · Đọc diff rồi thử phá'],
+  ]],
 ]);
 
 export default {
@@ -108,5 +112,5 @@ export default {
     requirements: 'Biết lập trình cơ bản (JavaScript/TypeScript là tốt nhất), dùng được terminal và Git ở mức commit/push. Chưa cần biết gì về AI. Nên học trước khoá Git và Node.js.',
     documentsNote: 'Tài liệu chính: docs.claude.com (Claude Code) • docs.github.com/copilot • modelcontextprotocol.io • OWASP Top 10 for LLM Applications • github.com/gitleaks/gitleaks. Model, giá và giới hạn đổi nhanh — mỗi bài ghi mốc thời gian đã kiểm. Tài nguyên tra cứu: Từ điển lệnh AI & đồ nghề dev (/tu-dien-lenh/nhom/ai-dev) để tra nhanh cú pháp, ví dụ bấm là chép, output mẫu và lỗi hay gặp • Từ điển lệnh đầy đủ (/tu-dien-lenh) cho hơn 700 lệnh Linux, macOS, Windows, git, docker, cloud.',
   },
-  sections: [ghep(ghep(K[0], s00), s00b), ghep(K[1], s01), ghep(K[2], s02), ghep(K[3], s03), ghep(K[4], s04), ghep(K[5], s05), ghep(K[6], s06), ghep(K[7], s07), ghep(K[8], s08), ghep(K[9], s09), ...K.slice(10)],
+  sections: [ghep(ghep(K[0], s00), s00b), ghep(K[1], s01), ghep(K[2], s02), ghep(K[3], s03), ghep(K[4], s04), ghep(K[5], s05), ghep(K[6], s06), ghep(K[7], s07), ghep(K[8], s08), ghep(K[9], s09), ghep(K[10], s10), ...K.slice(11)],
 };

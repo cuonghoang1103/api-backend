@@ -76,6 +76,13 @@ export const DEV_LABS: Record<string, LabDef> = {
     presets: ['answer', 'approve', 'inject', 'limit'],
     load: () => import('./AgentSim'),
   },
+  permit: {
+    en: 'Yes or no? You guard the terminal', vi: 'Cho phép hay từ chối?', chapterEn: 'AI', chapterVi: 'AI',
+    descEn: 'A coding agent makes eight requests. You answer yes or no, change the permission mode, add one deny rule, and see what slipped past you. What asks was measured on Claude Code.',
+    descVi: 'Agent viết code đưa ra tám yêu cầu. Bạn cho hay không, đổi chế độ quyền, thêm một luật deny, rồi xem cái gì đã lọt qua mặt mình. Cái nào hỏi là đo thật trên Claude Code.',
+    presets: ['manual', 'edits', 'rule'],
+    load: () => import('./PermitSim'),
+  },
   rag: {
     en: 'Search first, then answer (RAG)', vi: 'Tìm trước, trả lời sau (RAG)', chapterEn: 'AI', chapterVi: 'AI',
     descEn: 'Documents are cut into pieces, scored, and only the best two reach the model. Change the cut, leave the old document in, and watch the answer change.',

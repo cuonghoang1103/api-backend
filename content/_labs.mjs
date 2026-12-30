@@ -97,6 +97,7 @@ export const DEV_SIMS = {
   ttl: ['expire', 'keep', 'stampede', 'lock', 'race'],
   mvcc: ['read', 'snapshot', 'lost', 'lock', 'deadlock'],
   agent: ['answer', 'approve', 'inject', 'limit'],
+  permit: ['manual', 'edits', 'rule'],
   rag: ['hit', 'cut', 'none', 'old'],
   enter: ['glob', 'typo', 'denied', 'quotes', 'pipe'],
   join: ['inner', 'left', 'fanout', 'group'],

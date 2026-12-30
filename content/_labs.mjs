@@ -98,6 +98,8 @@ export const DEV_SIMS = {
   mvcc: ['read', 'snapshot', 'lost', 'lock', 'deadlock'],
   agent: ['answer', 'approve', 'inject', 'limit'],
   permit: ['manual', 'edits', 'rule'],
+  rules: ['none', 'wide', 'good'],
+  decide: ['plan', 'memory'],
   rag: ['hit', 'cut', 'none', 'old'],
   enter: ['glob', 'typo', 'denied', 'quotes', 'pipe'],
   join: ['inner', 'left', 'fanout', 'group'],

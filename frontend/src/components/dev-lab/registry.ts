@@ -83,6 +83,20 @@ export const DEV_LABS: Record<string, LabDef> = {
     presets: ['manual', 'edits', 'rule'],
     load: () => import('./PermitSim'),
   },
+  rules: {
+    en: 'Rule workshop: allow, ask, deny', vi: 'Xưởng luật: allow, ask, deny', chapterEn: 'AI', chapterVi: 'AI',
+    descEn: 'Switch permission rules on and off and watch twelve requests of a coding agent run, ask, or be refused. Find the wide rule that lets a push slip through. Matches measurements on Claude Code.',
+    descVi: 'Bật tắt luật quyền và xem mười hai yêu cầu của agent viết code chạy luôn, hỏi, hay bị cấm. Tìm ra luật quá rộng đã để lọt một lần push. Khớp với số đo trên Claude Code.',
+    presets: ['none', 'wide', 'good'],
+    load: () => import('./RulesSim'),
+  },
+  decide: {
+    en: 'The agent did this. What would you do?', vi: 'Agent làm thế này. Bạn xử lý sao?', chapterEn: 'AI', chapterVi: 'AI',
+    descEn: 'Short situations taken from real sessions with coding agents. Choose what to do and see what it leads to.',
+    descVi: 'Những tình huống ngắn lấy từ các buổi làm việc thật với agent viết code. Chọn cách xử lý và xem nó dẫn tới đâu.',
+    presets: ['plan', 'memory'],
+    load: () => import('./DecideSim'),
+  },
   rag: {
     en: 'Search first, then answer (RAG)', vi: 'Tìm trước, trả lời sau (RAG)', chapterEn: 'AI', chapterVi: 'AI',
     descEn: 'Documents are cut into pieces, scored, and only the best two reach the model. Change the cut, leave the old document in, and watch the answer change.',

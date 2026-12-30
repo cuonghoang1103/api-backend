@@ -103,7 +103,7 @@ export function chay({ id, o: tm = id, tep = {}, co = [], truoc, lenh, go, chiMa
       const t = Object.entries(tep).map(([a, b]) => (gon(b).trim() ? tepHtml(a, tach(b).join(''), n) : `<p><code>${esc(a)}</code> (${n ? 'tệp trống' : 'empty file'})</p>`)).join('\n');
       return `${dongTm(n)}${t}${t ? '\n' : ''}${chiMa ? '' : kq(n)}${nhac(n)}`;
     },
-    thu: (n) => `${dongTm(n)}${Object.entries(tep).filter(([, b]) => /^#---$/m.test(b)).map(([a, b]) => `${/\.py$/.test(a) ? '' : `<p><code>${esc(a)}</code></p>\n`}<pre><code class="language-${LANG[a.split('.').pop()]}">${esc(chon(tach(b)[1], n).trim())}</code></pre>\n`).join('')}${kin ? `<details><summary>${n ? 'Kết quả (mở sau khi bạn đã ghi ra dự đoán của mình)' : 'The output (open it after you have written down your guess)'}</summary>\n${kq(n)}\n</details>` : kq(n)}${nhac(n)}`,
+    thu: (n) => `${dongTm(n)}${Object.entries(tep).filter(([, b]) => /^#---$/m.test(b)).map(([a, b], _, ds) => `${/\.py$/.test(a) && ds.length < 2 ? '' : `<p><code>${esc(a)}</code></p>\n`}<pre><code class="language-${LANG[a.split('.').pop()]}">${esc(chon(tach(b)[1], n).trim())}</code></pre>\n`).join('')}${kin ? `<details><summary>${n ? 'Kết quả (mở sau khi bạn đã ghi ra dự đoán của mình)' : 'The output (open it after you have written down your guess)'}</summary>\n${kq(n)}\n</details>` : kq(n)}${nhac(n)}`,
   };
 }
 /** Đề lab: kết quả phải ra, đóng sẵn để người học tự chạy trước. */

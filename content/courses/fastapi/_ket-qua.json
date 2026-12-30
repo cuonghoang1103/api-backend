@@ -1237,5 +1237,222 @@
    "$ uv run try_reader.py\nEvent(kind='step', data='đã tới Huế', id='7')\nEvent(kind='message', data='one\\n two', id='7')\nEvent(kind='message', data='last', id='8')\ncut into 1: True\ncut into 2: True\ncut into 3: True\ncut into 7: True\nat once: 1 | still waiting: 1\nby hand: ['note', 'done']\njson:    ['note']\nraw:     ['note']\nevent with a line break: refused",
    "$ uv run try_reader.py\nEvent(kind='step', data='đã tới Huế', id='7')\nEvent(kind='message', data='one\\n two', id='7')\nEvent(kind='message', data='last', id='8')\ncut into 1: True\ncut into 2: True\ncut into 3: True\ncut into 7: True\nat once: 1 | still waiting: 1\nby hand: ['note', 'done']\njson:    ['note']\nraw:     ['note']\nevent with a line break: refused"
   ]
+ },
+ "8-3-tuong": {
+  "bam": "87c00af9f9cde6",
+  "ra": [
+   "▸ open the page from its own house http://127.0.0.1:8000/\nread: 200 \"delivered\"\nwrite JSON: 200 \"noted: leave it with the neighbour\"\npress a button: 200 \"cancelled\"\ncrash: 500 Internal Server Error\ndone\n▸ open the same page as http://localhost:8000/\nread: TypeError: Failed to fetch\nwrite JSON: TypeError: Failed to fetch\npress a button: TypeError: Failed to fetch\ncrash: TypeError: Failed to fetch\ndone\n▸ the diary of the server, /diary\nPOST /notes from http://127.0.0.1:8000\nPOST /parcels/SM-2020/cancel from http://127.0.0.1:8000\nGET /parcels/SM-2001 from http://localhost:8000\nOPTIONS /notes from http://localhost:8000\nPOST /parcels/SM-2020/cancel from http://localhost:8000\nGET /boom from http://localhost:8000",
+   "▸ mở trang từ đúng nhà của nó http://127.0.0.1:8000/\nread: 200 \"delivered\"\nwrite JSON: 200 \"noted: leave it with the neighbour\"\npress a button: 200 \"cancelled\"\ncrash: 500 Internal Server Error\ndone\n▸ mở đúng trang đó, nhưng gõ http://localhost:8000/\nread: TypeError: Failed to fetch\nwrite JSON: TypeError: Failed to fetch\npress a button: TypeError: Failed to fetch\ncrash: TypeError: Failed to fetch\ndone\n▸ nhật ký của máy chủ, /diary\nPOST /notes from http://127.0.0.1:8000\nPOST /parcels/SM-2020/cancel from http://127.0.0.1:8000\nGET /parcels/SM-2001 from http://localhost:8000\nOPTIONS /notes from http://localhost:8000\nPOST /parcels/SM-2020/cancel from http://localhost:8000\nGET /boom from http://localhost:8000"
+  ]
+ },
+ "8-3-ban": {
+  "bam": "6621d72f227113",
+  "ra": [
+   "▸ open the same page as http://localhost:8000/\nread: 200 \"delivered\"\nwrite JSON: 200 \"noted: leave it with the neighbour\"\npress a button: 200 \"cancelled\"\ncrash: 500 {\"detail\":\"our fault\"}\ndone\n$ uv run sayings.py\nOPTIONS /notes from http://localhost:8000: 200\n    access-control-allow-methods = GET, POST\n    access-control-max-age = 600\n    access-control-allow-headers = Accept, Accept-Language, Content-Language, Content-Type, authorization\n    access-control-allow-origin = http://localhost:8000\nGET /boom from http://localhost:8000: 500\n    access-control-allow-origin = http://localhost:8000\nOPTIONS /notes from http://prizes.example: 400\n    access-control-allow-methods = GET, POST\n    access-control-max-age = 600\n    access-control-allow-headers = Accept, Accept-Language, Content-Language, Content-Type, authorization\nGET /boom from http://prizes.example: 500",
+   "▸ mở đúng trang đó, nhưng gõ http://localhost:8000/\nread: 200 \"delivered\"\nwrite JSON: 200 \"noted: leave it with the neighbour\"\npress a button: 200 \"cancelled\"\ncrash: 500 {\"detail\":\"our fault\"}\ndone\n$ uv run sayings.py\nOPTIONS /notes from http://localhost:8000: 200\n    access-control-allow-methods = GET, POST\n    access-control-max-age = 600\n    access-control-allow-headers = Accept, Accept-Language, Content-Language, Content-Type, authorization\n    access-control-allow-origin = http://localhost:8000\nGET /boom from http://localhost:8000: 500\n    access-control-allow-origin = http://localhost:8000\nOPTIONS /notes from http://prizes.example: 400\n    access-control-allow-methods = GET, POST\n    access-control-max-age = 600\n    access-control-allow-headers = Accept, Accept-Language, Content-Language, Content-Type, authorization\nGET /boom from http://prizes.example: 500"
+  ]
+ },
+ "8-3-sao": {
+  "bam": "264dcde5fe5868",
+  "ra": [
+   "▸ An logs in at http://127.0.0.1:8000/login\n\"welcome, An\"\n▸ then opens the foreign page http://localhost:8000/\nI have won: {\"name\":\"An\",\"address\":\"143 phố Cây Bàng\"}",
+   "▸ An đăng nhập ở http://127.0.0.1:8000/login\n\"welcome, An\"\n▸ rồi mở trang lạ http://localhost:8000/\nI have won: {\"name\":\"An\",\"address\":\"143 phố Cây Bàng\"}"
+  ]
+ },
+ "8-3-lab": {
+  "bam": "de6330d54ee790",
+  "ra": [
+   "$ uv run try_origins.py\n['https://tradon.example', 'http://localhost:5173'] []\nno: '*': must be like https://tradon.example\nno: 'https://*.tradon.example': name each page, no star\nno: 'https://tradon.example/': only scheme, name and port, no slash\nno: 'tradon.example': must be like https://tradon.example\nno: 'https://TraDon.example': browsers say it in small letters\nno: 'https://tradon.example:443': browsers leave out port 443\nno: 'http://tradon.example': https, except on your own machine\nno: 'ftp://tradon.example': must be like https://tradon.example\nhttps://tradon.example     /hello may read\nhttps://tradon.example     /busy  may read, come back in 7 s\nhttps://tradon.example     /boom  may read\nhttps://eviltradon.example /hello blocked\nhttps://eviltradon.example /busy  blocked\nhttps://eviltradon.example /boom  blocked",
+   "$ uv run try_origins.py\n['https://tradon.example', 'http://localhost:5173'] []\nno: '*': must be like https://tradon.example\nno: 'https://*.tradon.example': name each page, no star\nno: 'https://tradon.example/': only scheme, name and port, no slash\nno: 'tradon.example': must be like https://tradon.example\nno: 'https://TraDon.example': browsers say it in small letters\nno: 'https://tradon.example:443': browsers leave out port 443\nno: 'http://tradon.example': https, except on your own machine\nno: 'ftp://tradon.example': must be like https://tradon.example\nhttps://tradon.example     /hello may read\nhttps://tradon.example     /busy  may read, come back in 7 s\nhttps://tradon.example     /boom  may read\nhttps://eviltradon.example /hello blocked\nhttps://eviltradon.example /busy  blocked\nhttps://eviltradon.example /boom  blocked"
+  ]
+ },
+ "8-4-dem": {
+  "bam": "f948568af900ed",
+  "ra": [
+   "$ uv run impatient.py\n1 200 \n2 200 \n3 200 \n4 200 \n5 200 \n6 429 wait 10 s\n7 429 wait 10 s\nafter the break: 200",
+   "$ uv run impatient.py\n1 200 \n2 200 \n3 200 \n4 200 \n5 200 \n6 429 wait 10 s\n7 429 wait 10 s\nafter the break: 200"
+  ]
+ },
+ "8-4-mep": {
+  "bam": "3599d58bcbe999",
+  "ra": [
+   "$ uv run edge.py\nat             0.0   9.6   9.7   9.8   9.9  10.0  10.1  10.2  10.3  10.4\nWindow          ok    ok    ok    ok    ok    ok    ok    ok    ok    ok\nBucket          ok    ok    ok    ok    ok    ok   no    no    no    no ",
+   "$ uv run edge.py\nat             0.0   9.6   9.7   9.8   9.9  10.0  10.1  10.2  10.3  10.4\nWindow          ok    ok    ok    ok    ok    ok    ok    ok    ok    ok\nBucket          ok    ok    ok    ok    ok    ok   no    no    no    no "
+  ]
+ },
+ "8-4-tin": {
+  "bam": "4e09b07100bb98",
+  "ra": [
+   "$ uv run believe.py\n127.0.0.1  {'client': '10.0.0.1', 'naive': '9.9.9.9'}\n10.0.0.1   {'client': '203.0.113.7', 'naive': '9.9.9.9'}\n*          {'client': '9.9.9.9', 'naive': '9.9.9.9'}",
+   "$ uv run believe.py\n127.0.0.1  {'client': '10.0.0.1', 'naive': '9.9.9.9'}\n10.0.0.1   {'client': '203.0.113.7', 'naive': '9.9.9.9'}\n*          {'client': '9.9.9.9', 'naive': '9.9.9.9'}"
+  ]
+ },
+ "8-4-ba": {
+  "bam": "8f718571639cbd",
+  "ra": [
+   "$ uv run hits.py\nthe table hits is ready\n$ uv run crowd.py\n/memory {200: 15, 429: 85}\n/shared {200: 5, 429: 95}",
+   "$ uv run hits.py\nthe table hits is ready\n$ uv run crowd.py\n/memory {200: 15, 429: 85}\n/shared {200: 5, 429: 95}"
+  ]
+ },
+ "8-4-lab": {
+  "bam": "dc31d8b17158b1",
+  "ra": [
+   "$ uv run guess.py\n30 at once:   {'401': 5, '429 wait 60': 25}\nlooked at:    5 passwords\nAn, at home:  200\n50 logins:    {'200': 50}\na minute on:  ['401', '429 wait 60']\n30 names:     {'401': 20, '429 wait 6': 10}\n[0, 0, 0, 0, 0, 0, 10.0, 10.0] 4 pages\n[9.0, 0] for those in the book\n0 1 pages, the full ones are gone",
+   "$ uv run guess.py\n30 at once:   {'401': 5, '429 wait 60': 25}\nlooked at:    5 passwords\nAn, at home:  200\n50 logins:    {'200': 50}\na minute on:  ['401', '429 wait 60']\n30 names:     {'401': 20, '429 wait 6': 10}\n[0, 0, 0, 0, 0, 0, 10.0, 10.0] 4 pages\n[9.0, 0] for those in the book\n0 1 pages, the full ones are gone"
+  ]
+ },
+ "8-5-can": {
+  "bam": "1b88849b019643",
+  "ra": [
+   "$ uv run weigh.py\n/bytes   200  0.36 s  208 MB of memory\n/read    200  0.35 s  208 MB of memory\n/pieces  200  0.75 s    7 MB of memory\n/ceiling 413  0.09 s    6 MB of memory",
+   "$ uv run weigh.py\n/bytes   200  0.36 s  208 MB of memory\n/read    200  0.35 s  208 MB of memory\n/pieces  200  0.75 s    7 MB of memory\n/ceiling 413  0.09 s    6 MB of memory"
+  ]
+ },
+ "8-5-gac": {
+  "bam": "2cdeb1360f88f8",
+  "ra": [
+   "$ uv run stranger.py\n/form 401 0.27 s\n/stream 401 0.08 s",
+   "$ uv run stranger.py\n/form 401 0.27 s\n/stream 401 0.08 s"
+  ]
+ },
+ "8-5-loai": {
+  "bam": "98ef57cc097075",
+  "ra": [
+   "$ uv run three.py\nit says   ['door.png', 'image/png']\nit is     png\nour name  20 characters\nit says   ['../../main.py', 'text/x-python']\nit is     png\nour name  20 characters\nit says   ['door.jpg', 'image/jpeg']\nit is     None\nour name  None",
+   "$ uv run three.py\nit says   ['door.png', 'image/png']\nit is     png\nour name  20 characters\nit says   ['../../main.py', 'text/x-python']\nit is     png\nour name  20 characters\nit says   ['door.jpg', 'image/jpeg']\nit is     None\nour name  None"
+  ]
+ },
+ "8-5-du": {
+  "bam": "d3db8b72ed5142",
+  "ra": [
+   "$ uv run hills.py\nwe send    3072000 4b946083e472\nit has     3072000 4b946083e472\non the way ['1.scan', '2.part']\nline dead  ['1.scan']\ntoo large  413\nat the end ['1.scan']",
+   "$ uv run hills.py\nwe send    3072000 4b946083e472\nit has     3072000 4b946083e472\non the way ['1.scan', '2.part']\nline dead  ['1.scan']\ntoo large  413\nat the end ['1.scan']"
+  ]
+ },
+ "8-5-ve": {
+  "bam": "7b13c40deeaa99",
+  "ra": [
+   "$ uv run errand.py\ninto the store  201\napi looks       {'kind': 'jpeg', 'bytes': 3000003}\nanother name    403\na higher limit  403\n6 MB            413\n5 minutes later 403",
+   "$ uv run errand.py\ninto the store  201\napi looks       {'kind': 'jpeg', 'bytes': 3000003}\nanother name    403\na higher limit  403\n6 MB            413\n5 minutes later 403"
+  ]
+ },
+ "8-5-lab": {
+  "bam": "6881b6e41aa33f",
+  "ra": [
+   "$ uv run cheat.py\nthe ticket itself      let in, most 5000\nfields in other order  let in, most 5000\nthe last second        let in, most 5000\ntoo late               no: expired\nanother photo          no: signature\nlooking instead        no: signature\nanother key            no: signature\na year longer          no: signature\nforged and too late    no: signature\nmore megabytes         no: signature\nmoved digit            no: signature\nmost twice             no: form\nno signature           no: form\nempty signature        no: form\nArabic digits          no: form\nminus                  no: form\nsignature with é       no: form\nused twice: True False\nremembered after 1000 more: 10",
+   "$ uv run cheat.py\nthe ticket itself      let in, most 5000\nfields in other order  let in, most 5000\nthe last second        let in, most 5000\ntoo late               no: expired\nanother photo          no: signature\nlooking instead        no: signature\nanother key            no: signature\na year longer          no: signature\nforged and too late    no: signature\nmore megabytes         no: signature\nmoved digit            no: signature\nmost twice             no: form\nno signature           no: form\nempty signature        no: form\nArabic digits          no: form\nminus                  no: form\nsignature with é       no: form\nused twice: True False\nremembered after 1000 more: 10"
+  ]
+ },
+ "8-6-dung": {
+  "bam": "284e7a03f257d2",
+  "ra": [
+   "$ uv run look.py\nmiss 510.3 ms {'delivered': 12, 'on_truck': 3, 'returned': 4, 'waiting': 2}\nhit 0.3 ms {'delivered': 12, 'on_truck': 3, 'returned': 4, 'waiting': 2}\nhit 0.2 ms {'delivered': 12, 'on_truck': 3, 'returned': 4, 'waiting': 2}\nmiss 503.4 ms {'delivered': 29, 'lost': 1, 'on_truck': 12, 'returned': 1, 'waiting': 2}",
+   "$ uv run look.py\nmiss 510.3 ms {'delivered': 12, 'on_truck': 3, 'returned': 4, 'waiting': 2}\nhit 0.3 ms {'delivered': 12, 'on_truck': 3, 'returned': 4, 'waiting': 2}\nhit 0.2 ms {'delivered': 12, 'on_truck': 3, 'returned': 4, 'waiting': 2}\nmiss 503.4 ms {'delivered': 29, 'lost': 1, 'on_truck': 12, 'returned': 1, 'waiting': 2}"
+  ]
+ },
+ "8-6-dua": {
+  "bam": "ae3bb6c5ad98fb",
+  "ra": [
+   "$ uv run race.py\nthrown away:   really 8 note 7\nnew edition:   really 9 note None\nnext reader:   really 9 note 9",
+   "$ uv run race.py\nthrown away:   really 8 note 7\nnew edition:   really 9 note None\nnext reader:   really 9 note 9"
+  ]
+ },
+ "8-6-dam": {
+  "bam": "400ee6b305c155",
+  "ra": [
+   "$ uv run herd.py\nplain        50 times counted, answers {7}\nwith_pencil   1 times counted, answers {7}",
+   "$ uv run herd.py\nplain        50 times counted, answers {7}\nwith_pencil   1 times counted, answers {7}"
+  ]
+ },
+ "8-6-llm": {
+  "bam": "cd1ac9eb0a79e0",
+  "ra": [
+   "$ uv run answers.py\nAn reads: An, SM-2001 goes to 12 Lime Lane.\nBo reads: An, SM-2001 goes to 12 Lime Lane.\n-- careless: 4 questions, 2 paid for\nAn reads: An, SM-2001 goes to 12 Lime Lane.\nBo reads: Bo, SM-2052 goes to 7 Rose Road.\n-- exact: 4 questions, 3 paid for\nAn reads: An, SM-2001 goes to 12 Lime Lane.\nBo reads: Bo, SM-2052 goes to 7 Rose Road.\n-- tidy: 4 questions, 2 paid for",
+   "$ uv run answers.py\nAn reads: An, SM-2001 goes to 12 Lime Lane.\nBo reads: An, SM-2001 goes to 12 Lime Lane.\n-- careless: 4 questions, 2 paid for\nAn reads: An, SM-2001 goes to 12 Lime Lane.\nBo reads: Bo, SM-2052 goes to 7 Rose Road.\n-- exact: 4 questions, 3 paid for\nAn reads: An, SM-2001 goes to 12 Lime Lane.\nBo reads: Bo, SM-2052 goes to 7 Rose Road.\n-- tidy: 4 questions, 2 paid for"
+  ]
+ },
+ "8-6-lab": {
+  "bam": "98fa2e5a886a65",
+  "ra": [
+   "$ uv run try_it.py\nfifty at once      made 1, answers {'on_truck': 7}\nand afterwards     made 0, answers {'on_truck': 7}\nlasts 60 s, keys ['tradon:board']\nnoted: None        made 0, answers None\nnoted: 0           made 0, answers 0\nnoted: []          made 0, answers []\nnoted: False       made 0, answers False\nNone lasts 5 s\nmake fails         made 1, answers ValueError('database down')\nthe next one       made 1, answers 'fine'\nslow, 2.5 s        made 3, answers 'late'\nRedis is away      made 1, answers {'on_truck': 7}\ngoes meanwhile     made 1, answers 'made anyway'",
+   "$ uv run try_it.py\nfifty at once      made 1, answers {'on_truck': 7}\nand afterwards     made 0, answers {'on_truck': 7}\nlasts 60 s, keys ['tradon:board']\nnoted: None        made 0, answers None\nnoted: 0           made 0, answers 0\nnoted: []          made 0, answers []\nnoted: False       made 0, answers False\nNone lasts 5 s\nmake fails         made 1, answers ValueError('database down')\nthe next one       made 1, answers 'fine'\nslow, 2.5 s        made 3, answers 'late'\nRedis is away      made 1, answers {'on_truck': 7}\ngoes meanwhile     made 1, answers 'made anyway'"
+  ]
+ },
+ "8-7-cham": {
+  "bam": "19b598fe84abb7",
+  "ra": [
+   "$ uv run check_lab8.py\n  5  a photo goes up and comes back the same\n  5  eight times the same photo, at once\n  5  five are enough, even in a crowd\n  5  who are you, and is it yours\n  5  what it really is, and what it is called\n  5  two megabytes and not a byte more\n  5  a flood without an announced size\n  5  the line breaks in the middle\n  5  not too often\n  5  one form and one number for all refusals\n  5  thirty at once, and nobody's number is mixed up\n  5  your page may read it, a foreign one not\n  5  the disk breaks, and comes back\n65 of 65 points",
+   "$ uv run check_lab8.py\n  5  a photo goes up and comes back the same\n  5  eight times the same photo, at once\n  5  five are enough, even in a crowd\n  5  who are you, and is it yours\n  5  what it really is, and what it is called\n  5  two megabytes and not a byte more\n  5  a flood without an announced size\n  5  the line breaks in the middle\n  5  not too often\n  5  one form and one number for all refusals\n  5  thirty at once, and nobody's number is mixed up\n  5  your page may read it, a foreign one not\n  5  the disk breaks, and comes back\n65 of 65 points"
+  ]
+ },
+ "8-1-loi": {
+  "bam": "cd6deb2d36dcd0",
+  "ra": [
+   "$ uv run night.py\nrefused wrong_step | SM-2011 is delivered, cannot become delivered\nrefused wrong_step | SM-2001 is delivered, cannot become waiting\nrefused no_parcel | there is no parcel SM-9999",
+   "$ uv run night.py\nrefused wrong_step | SM-2011 is delivered, cannot become delivered\nrefused wrong_step | SM-2001 is delivered, cannot become waiting\nrefused no_parcel | there is no parcel SM-9999"
+  ]
+ },
+ "8-1-ban": {
+  "bam": "00812e76935ac8",
+  "ra": [
+   "$ uv run ask.py POST /parcels/SM-2001/status to=waiting\n409 Conflict\n{\n  \"title\": \"Conflict\",\n  \"status\": 409,\n  \"code\": \"wrong_step\",\n  \"detail\": \"SM-2001 is delivered, cannot become waiting\",\n  \"parcel\": \"SM-2001\",\n  \"now\": \"delivered\",\n  \"wanted\": \"waiting\"\n}\n$ uv run ask.py POST /parcels/SM-9999/status to=lost\n404 Not Found\n{\n  \"title\": \"Not Found\",\n  \"status\": 404,\n  \"code\": \"no_parcel\",\n  \"detail\": \"there is no parcel SM-9999\",\n  \"parcel\": \"SM-9999\"\n}\n$ uv run ask.py POST /parcels/SM-2018/status to=returned\n503 Service Unavailable\nretry-after: 3600\n{\n  \"title\": \"Service Unavailable\",\n  \"status\": 503,\n  \"code\": \"depot_full\",\n  \"detail\": \"depot HUE takes no more parcels today\"\n}\n$ uv run ask.py POST /parcels/SM-2014/status to=returned\n200 OK\n{\n  \"code\": \"SM-2014\",\n  \"status\": \"returned\"\n}",
+   "$ uv run ask.py POST /parcels/SM-2001/status to=waiting\n409 Conflict\n{\n  \"title\": \"Conflict\",\n  \"status\": 409,\n  \"code\": \"wrong_step\",\n  \"detail\": \"SM-2001 is delivered, cannot become waiting\",\n  \"parcel\": \"SM-2001\",\n  \"now\": \"delivered\",\n  \"wanted\": \"waiting\"\n}\n$ uv run ask.py POST /parcels/SM-9999/status to=lost\n404 Not Found\n{\n  \"title\": \"Not Found\",\n  \"status\": 404,\n  \"code\": \"no_parcel\",\n  \"detail\": \"there is no parcel SM-9999\",\n  \"parcel\": \"SM-9999\"\n}\n$ uv run ask.py POST /parcels/SM-2018/status to=returned\n503 Service Unavailable\nretry-after: 3600\n{\n  \"title\": \"Service Unavailable\",\n  \"status\": 503,\n  \"code\": \"depot_full\",\n  \"detail\": \"depot HUE takes no more parcels today\"\n}\n$ uv run ask.py POST /parcels/SM-2014/status to=returned\n200 OK\n{\n  \"code\": \"SM-2014\",\n  \"status\": \"returned\"\n}"
+  ]
+ },
+ "8-1-so": {
+  "bam": "21c62c01fd02e8",
+  "ra": [
+   "$ uv run phone.py\nHUE 200 4.15\nDN 500 {\"code\":\"internal\",\"detail\":\"our fault\",\"number\":\"0006bc\"}\nHN 200 4.42\nCT 500 {\"code\":\"internal\",\"detail\":\"our fault\",\"number\":\"682beb\"}\n\n“Hello, it says 682beb.” One moment …\n682beb at GET /depots/CT/average\nreturn round(sum(weights) / len(weights), 2)\nZeroDivisionError: division by zero",
+   "$ uv run phone.py\nHUE 200 4.15\nDN 500 {\"code\":\"internal\",\"detail\":\"our fault\",\"number\":\"0006bc\"}\nHN 200 4.42\nCT 500 {\"code\":\"internal\",\"detail\":\"our fault\",\"number\":\"682beb\"}\n\n“Hello, it says 682beb.” One moment …\n682beb at GET /depots/CT/average\nreturn round(sum(weights) / len(weights), 2)\nZeroDivisionError: division by zero"
+  ]
+ },
+ "8-1-gia": {
+  "bam": "0c7418b12871b6",
+  "ra": [
+   "$ uv run write.py\nWARNING no depot DN\nWARNING Q01 changed all prices\nWARNING no depot 'DN\\nWARNING Q01 changed all prices'",
+   "$ uv run write.py\nWARNING no depot DN\nWARNING Q01 changed all prices\nWARNING no depot 'DN\\nWARNING Q01 changed all prices'"
+  ]
+ },
+ "8-1-lab": {
+  "bam": "5772acc5781ee5",
+  "ra": [
+   "$ uv run knock.py\n409 vi wrong_step | SM-2001 đang delivered, không thể thành waiting\n409 en wrong_step | SM-2001 is delivered, cannot become waiting\n404 vi no_parcel | không có đơn SM-9999\n404 en no_parcel | there is no parcel SM-9999\n503 vi depot_full | depot_full\n422 vi bad_values | có giá trị không hợp lệ\n404 vi not_found | ở đây không có gì\n405 vi method_not_allowed | không làm cách đó\n500 vi internal | phía chúng tôi có trục trặc\n$ uv run missing.py\ndepot_full: no words in en\ndepot_full: no words in vi",
+   "$ uv run knock.py\n409 vi wrong_step | SM-2001 đang delivered, không thể thành waiting\n409 en wrong_step | SM-2001 is delivered, cannot become waiting\n404 vi no_parcel | không có đơn SM-9999\n404 en no_parcel | there is no parcel SM-9999\n503 vi depot_full | depot_full\n422 vi bad_values | có giá trị không hợp lệ\n404 vi not_found | ở đây không có gì\n405 vi method_not_allowed | không làm cách đó\n500 vi internal | phía chúng tôi có trục trặc\n$ uv run missing.py\ndepot_full: no words in en\ndepot_full: no words in vi"
+  ]
+ },
+ "8-2-thu-tu": {
+  "bam": "2bb5e6a0add0de",
+  "ra": [
+   "$ uv run ask.py /hello\n200 OK\n\"hello\"\n$ uv run ask.py /nothing-here\n404 Not Found\n{\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py /diary\n200 OK\n[\n  \"written last: in, /hello\",\n  \"written first: in\",\n  \"    the dependency\",\n  \"    the route\",\n  \"written first: out, 200\",\n  \"written last: out\",\n  \"written last: in, /nothing-here\",\n  \"written first: in\",\n  \"written first: out, 404\",\n  \"written last: out\",\n  \"written last: in, /diary\",\n  \"written first: in\"\n]",
+   "$ uv run ask.py /hello\n200 OK\n\"hello\"\n$ uv run ask.py /nothing-here\n404 Not Found\n{\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py /diary\n200 OK\n[\n  \"written last: in, /hello\",\n  \"written first: in\",\n  \"    the dependency\",\n  \"    the route\",\n  \"written first: out, 200\",\n  \"written last: out\",\n  \"written last: in, /nothing-here\",\n  \"written first: in\",\n  \"written first: out, 404\",\n  \"written last: out\",\n  \"written last: in, /diary\",\n  \"written first: in\"\n]"
+  ]
+ },
+ "8-2-nem": {
+  "bam": "d9c91557cdd599",
+  "ra": [
+   "$ uv run ask.py /raised\n500 Internal Server Error\nInternal Server Error\n$ uv run ask.py /returned\n503 Service Unavailable\nretry-after: 3600\n{\n  \"code\": \"closed\",\n  \"detail\": \"we are moving house until 6\"\n}",
+   "$ uv run ask.py /raised\n500 Internal Server Error\nInternal Server Error\n$ uv run ask.py /returned\n503 Service Unavailable\nretry-after: 3600\n{\n  \"code\": \"closed\",\n  \"detail\": \"we are moving house until 6\"\n}"
+  ]
+ },
+ "8-2-dong-ho": {
+  "bam": "838a4db9d18194",
+  "ra": [
+   "$ uv run many.py -n 1 /slow\n/slow                 1 requests    1.04 s  {200: 1}\n$ uv run ask.py /diary\n200 OK\n[\n  \"easy  /slow 0.0 s\",\n  \"exact /slow 1.0 s, 200, 80 bytes\"\n]",
+   "$ uv run many.py -n 1 /slow\n/slow                 1 requests    1.04 s  {200: 1}\n$ uv run ask.py /diary\n200 OK\n[\n  \"easy  /slow 0.0 s\",\n  \"exact /slow 1.0 s, 200, 80 bytes\"\n]"
+  ]
+ },
+ "8-2-khoa": {
+  "bam": "8c9e4b028c2daf",
+  "ra": [
+   "$ uv run ask.py /admin/prices\n403 Forbidden\n{\n  \"detail\": \"dispatchers only\"\n}\n$ uv run ask.py /v1/admin/prices\n200 OK\n{\n  \"what we pay the drivers\": 8000\n}",
+   "$ uv run ask.py /admin/prices\n403 Forbidden\n{\n  \"detail\": \"dispatchers only\"\n}\n$ uv run ask.py /v1/admin/prices\n200 OK\n{\n  \"what we pay the drivers\": 8000\n}"
+  ]
+ },
+ "8-2-lab": {
+  "bam": "db9f8fa65570e4",
+  "ra": [
+   "$ uv run walk.py\n200 /parcels/SM-2001 | number: kept\n{'code': 'SM-2001', 'seen as': 'phone-call-17'}\n404 /parcels/SM-9999 | number: 16 characters\n404 /nothing-here | number: 16 characters\n500 /boom | number: 0 characters\n200 /slow | number: 16 characters\n\nGET /parcels/{code} 200 44 | phone-call-17\nGET /parcels/{code} 404 27 | \nGET - 404 22 | \nGET /boom 500 0 | \nGET /slow 200 80 | over 0.9 s\nGET /slow 499 8 | ",
+   "$ uv run walk.py\n200 /parcels/SM-2001 | number: kept\n{'code': 'SM-2001', 'seen as': 'phone-call-17'}\n404 /parcels/SM-9999 | number: 16 characters\n404 /nothing-here | number: 16 characters\n500 /boom | number: 0 characters\n200 /slow | number: 16 characters\n\nGET /parcels/{code} 200 44 | phone-call-17\nGET /parcels/{code} 404 27 | \nGET - 404 22 | \nGET /boom 500 0 | \nGET /slow 200 80 | over 0.9 s\nGET /slow 499 8 | "
+  ]
  }
 }

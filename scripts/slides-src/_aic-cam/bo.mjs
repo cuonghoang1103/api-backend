@@ -13,3 +13,4 @@ export const tram = (D, { y = 380, sang = D.map((_, i) => i), r = 74, c = 38, x 
 export const TX = (n, i, x = 90, w = 1740) => x + (w / n) * (i + 0.5);
 // tramB — như tram nhưng mỗi trạm hiện dần ở bước i+1; d = [icon, chữ, màu, dấu?]
 export const tramB = (D, { y = 430, r = 105, c = 50, x = 90, w = 1740, buoc = (i) => i + 1 } = {}) => { const k = w / D.length, X = (i) => x + k * (i + 0.5); return D.map((d, i) => { const s = T(X(i), y + r + 74, d[1], { c, w: k - 16, d: 2, m: d[2], giua: true }); return b(buoc(i), `${i ? ten(X(i - 1) + r + 16, y, X(i) - r - 14, y, { m: d[2], day: 12 }) : ''}${tron(d[0], X(i), y, r, d[2])}${d[3] ? md(d[3], s) : s}`); }).join(''); };
+export * from './kien-truc.mjs';

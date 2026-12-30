@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — khoá học — nhãn kết quả tràn ra ngoài khung ở mô phỏng "Xưởng luật" (WEB-98)
+- **Triệu chứng:** bài 10.2 khoá AI Coding, cột "Mười hai yêu cầu": nhãn "chạy luôn", "hỏi bạn" thò qua viền phải của khung.
+- **Nguyên nhân:** `frontend/src/components/dev-lab/RulesSim.tsx:43`, nút nằm trong dòng `flex` lại đặt `width: 100%`, cộng phần thụt đầu dòng của danh sách thì rộng hơn khung.
+- **Cách sửa (commit cùng mục này):** bỏ `width: 100%`, dùng `flex: 1 1 auto` và `min-width: 0` để nút chỉ lấy phần còn lại.
+- **Ảnh hưởng:** chỉ là hình thức, bấm và kết quả vẫn đúng.
+- **Bài học:** phần tử con trong dòng `flex` thì dùng `flex`, đừng đặt rộng 100%; mở mô phỏng mới ở khổ 1280 px và nhìn viền phải.
+
 ### 31/12/2026 — Video — Giọng đọc "to" (lớn) thành "tu" khi đứng cạnh chữ có dấu (WEB-97)
 - Triệu chứng: "to cỡ nào", "phóng to thêm", "hàm to quá" bị đọc thành "tu cỡ nào", "phóng tu thêm", "hàm tu quá"; 142 câu ở 114 bài.
 - Nguyên nhân: luật đọc "to" kiểu tiếng Anh trong bộ đọc video (`giong/phienAmBai.ts`, ngoài kho này) dùng `\b`; JavaScript coi "cỡ" là chữ "c" tiếng Anh rồi hết từ, nên tưởng "to" nằm giữa hai từ Anh.

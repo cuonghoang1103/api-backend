@@ -7,15 +7,19 @@ real=${DKP_DOCKER:?} lab=${DKP_LAB:?}
 no() { echo "LỚP AN TOÀN TỪ CHỐI: $1" >&2; exit 97; }
 mine="dkp-$lab"
 new=false
-case $lab in c[789][1-5][ab]) new=true ;; esac
+later=false
+case $lab in
+  c[789][1-5][ab]) new=true ;;
+  c1[012][1-5][abcd]) new=true; later=true ;;
+esac
 named() {
   [[ $1 =~ ^[a-z0-9-]+$ ]] || no "tên $1"
   case $1 in "$mine"|"$mine"-*) ;; *) no "tên $1" ;; esac
 }
 owned() {
-  named "$2"
-  local field='{{index .Labels "dkp.lab"}}'
-  if [ "$1" = container ]; then field='{{index .Config.Labels "dkp.lab"}}'; fi
+  if [ "$1" = image ]; then [[ $2 =~ ^$mine:[a-z0-9]+$ ]] || no "tên ảnh $2"; else named "$2"; fi
+  local field='{{index .Config.Labels "dkp.lab"}}'
+  case $1 in volume|network) field='{{index .Labels "dkp.lab"}}' ;; esac
   [ "$("$real" "$1" inspect "$2" -f "$field")" = "$lab" ] || no "nhãn $2"
 }
 mount_ok() {
@@ -33,6 +37,8 @@ mount_ok() {
   esac
 }
 for a in "$@"; do
+  if $later && [ "$1" = build ] && [ "$a" = --network=none ]; then continue; fi
+  if $later && [[ $1 = run || $1 = create ]] && [ "$a" = --pull=never ]; then continue; fi
   case $a in
     prune|--privileged|--network=*|--net|--net=*|-v=*|--volume*|--mount=*|--pid*|*docker.sock*|swarm|login|push|pull|--publish*|-P|--cap-add*|--device*) no "$a" ;;
     --network|-v|--mount|--tmpfs) $new && [ "$1" = run ] || no "$a" ;;
@@ -46,7 +52,11 @@ case ${1:-} in
     seen=''
     for a in "$@"; do
       if $new; then
-        case $a in alpine:3.20|nginx:1.27-alpine) break ;; esac
+        case $a in
+          alpine:3.20|nginx:1.27-alpine) break ;;
+          node:22-alpine|redis:8-alpine|postgres:17-alpine) $later || no "$a"; break ;;
+          "$mine":*) $later || no "$a"; owned image "$a"; break ;;
+        esac
       fi
       if [ "$prev" = -p ]; then case $a in 127.0.0.1:28[0-9][0-9][0-9]:*|127.0.0.1::*) ;; *) no "cổng $a" ;; esac; fi
       if $new; then
@@ -65,7 +75,9 @@ case ${1:-} in
           -p) [[ $a =~ ^127\.0\.0\.1:28[0-9]{3}:[0-9]+(/udp)?$ ]] || no "$a" ;;
           --tmpfs) [[ $a =~ ^/[a-z]+:size=[0-9]+m(,mode=[0-7]+)?$ ]] || no "$a" ;;
         esac
-        case $a in -v?*|-p?*|--name=*|--label=*|--label-file*|--volumes-from*|--env-file*|--pull*|--add-host=*|--network-alias=*) no "$a" ;; esac
+        if [ "$a" != --pull=never ]; then
+          case $a in -v?*|-p?*|--name=*|--label=*|--label-file*|--volumes-from*|--env-file*|--pull*|--add-host=*|--network-alias=*) no "$a" ;; esac
+        fi
       fi
       prev=$a
     done
@@ -73,7 +85,10 @@ case ${1:-} in
       [ -n "$seen" ] || no 'thiếu --name'
       [ -z "$("$real" ps -aq --filter "name=^/$seen$")" ] || no "đã có $seen"
     fi
-    extra=(--pull=never --cpus 0.5 --label "dkp.lab=$lab")
+    extra=()
+    case " $* " in *' --pull=never '*) ;; *) extra+=(--pull=never) ;; esac
+    case " $* " in *" --label dkp.lab=$lab "*) ;; *) extra+=(--label "dkp.lab=$lab") ;; esac
+    case " $* " in *' --cpus '*) ;; *) extra+=(--cpus 0.5) ;; esac
     case " $* " in *' --memory '*) ;; *) extra+=(--memory 128m) ;; esac
     exec "$real" "$verb" "${extra[@]}" "$@" ;;
   ps|images)
@@ -101,7 +116,7 @@ case ${1:-} in
       *) no "$*" ;;
     esac ;;
   compose)
-    [[ $lab = c9[1-5][ab] && $2 = -p ]] || no "$*"
+    [[ ( $lab = c9[1-5][ab] && $2 = -p ) || ( $later = true && $2 = --project-name ) ]] || no "$*"
     project=$3
     named "$project"
     shift 3
@@ -116,6 +131,33 @@ case ${1:-} in
       files+=(-f "$2")
       shift 2
     done
+    if $later; then
+      [ "$project" = "$mine" ] && [ "${#files[@]}" = 0 ] || no "$*"
+      case $1 in
+        config|ps|logs) ;;
+        up) [[ $* =~ ^up\ -d\ --pull\ never\ --no-build(\ --(wait|force-recreate|no-deps)|\ [a-z]+)*$ ]] || no "$*" ;;
+        exec) [ "$2" = -T ] && [[ $3 =~ ^[a-z]+$ ]] || no "$*" ;;
+        run)
+          case "$*" in
+            "run --rm --no-deps --name $mine-upgrade migrate"|"run --rm --no-deps --name $mine-trial worker node /worker.js 3001"|"run --rm --no-deps --name $mine-restore restore"|"run --no-deps --name $mine-old old"|"run --no-deps --name $mine-fixed fixed") ;;
+            *) no "$*" ;;
+          esac ;;
+        *) no "$*" ;;
+      esac
+      [ -f compose.yaml ] && [ ! -L compose.yaml ] || no compose.yaml
+      if grep -Ei 'docker.sock|env_file|include:|extends:|privileged|network_mode|driver_opts' compose.yaml; then no compose.yaml; fi
+      "$real" compose -p "$mine" --profile '*' config --format json |
+        python3 "$(dirname "$0")/_compose.py" "$mine" || no "$*"
+      for type in network volume; do
+        for item in $("$real" "$type" ls --filter "name=$mine" --format '{{.Name}}'); do
+          owned "$type" "$item"
+        done
+      done
+      for item in $("$real" ps -a --filter "name=$mine" --format '{{.Names}}'); do
+        owned container "$item"
+      done
+      exec "$real" compose -p "$project" "$@"
+    fi
     case $1 in
       config) ;;
       ps|logs) [ "$project" = "$mine" ] || no "$project" ;;
@@ -152,35 +194,52 @@ for service in model["services"].values():
       *) no "$*" ;;
     esac
     exec "$real" compose -p "$project" "${files[@]}" "$@" ;;
-  rm|stop|kill|start|restart|update|rename|exec|cp|pause|unpause|commit|save|build)
+  build)
+    if $later; then
+      [[ $* =~ ^build\ --network=none\ --pull=false\ --label\ dkp.lab=$lab\ -t\ $mine:[a-z0-9]+(\ --(target|build-arg|progress)\ [a-zA-Z0-9_:/.=-]+)*\ \.$ ]] || no "$*"
+      if "$real" image inspect "$7" >/dev/null 2>&1; then owned image "$7"; fi
+      [ -f Dockerfile ] && [ ! -L Dockerfile ] || no Dockerfile
+      if grep -Ei 'docker.sock|--mount|^#.*syntax=|^ADD |^ONBUILD ' Dockerfile; then no Dockerfile; fi
+      while read -r verb base rest; do
+        if [ "$verb" = FROM ]; then
+          case $base in alpine:3.20|node:22-alpine|postgres:17-alpine|src|build) ;; *) no "$base" ;; esac
+        fi
+      done < Dockerfile
+    else
+      $new && no build
+      own "$@"
+    fi ;;
+  rm|stop|kill|start|restart|update|rename|exec|cp|pause|unpause|commit|save)
     own "$@"
     if $new; then
       case $1 in
         rm|restart|stop) for a in "${@:2}"; do [ "$a" = -f ] || owned container "$a"; done ;;
+        update) $later && [[ $* =~ ^update\ --restart\ (no|unless-stopped|on-failure:[1-5])\ [a-z0-9-]+$ ]] || no "$*"; owned container "$4" ;;
+        start|kill) $later && [ "$#" = 2 ] || no "$*"; owned container "$2" ;;
         exec) if [ "$2" = -i ] || [ "$2" = -t ]; then owned container "$3"; else owned container "$2"; fi ;;
         cp) [ "$2" = dummy ] && [ "$3" = "$mine-copy:/keys/token" ] || no "$*"
             owned container "${3%%:*}" ;;
         *) no "$*" ;;
       esac
     fi ;;
-  tag) own "${@: -1}" ;;
+  tag) ! $later || no tag; own "${@: -1}" ;;
   image)
     case ${2:-} in
-      rm) own "$@" ;;
+      rm) own "$@"; if $later; then [ "$#" = 3 ] || no "$*"; owned image "$3"; fi ;;
       inspect) ;;
       *) no "image ${2:-}" ;;
     esac ;;
   container)
     [ "${2:-}" = inspect ] || no "container ${2:-}"
     if $new; then named "$3"; fi ;;
+  events) $later && [[ $* = "events --since 1m --until 0s --filter container=$mine-batch --filter event=start --filter event=die --format "* ]] || no "$*"; owned container "$mine-batch" ;;
   inspect|history|logs|top|port|diff|wait|stats|version|load)
     if $new; then
       case $1 in
+        stats) $later && [ "$2" = --no-stream ] || no "$*"; owned container "$3" ;;
         inspect|logs|port|diff|wait)
           owned container "$2"
-          if [ "$1" = inspect ] && [ "$#" -gt 2 ] && [ "$3" != -f ]; then
-            owned container "$3"
-          fi ;;
+          if [ "$1" = inspect ] && [ "$#" -gt 2 ] && [ "$3" != -f ]; then owned container "$3"; fi ;;
         *) no "$*" ;;
       esac
     fi ;;

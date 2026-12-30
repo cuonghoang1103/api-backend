@@ -17,7 +17,7 @@ const h = (i, en, vi) => '<h4>' + (i ? vi : en) + '</h4>'
 export const script = (lab, name) => readFileSync(file('nguon/lab/' + lab + '/' + name + '.sh'), 'utf8')
 
 /** 'c11a#doc' ⇒ khối output thật trong nguon/ra/c11a.txt */
-export const isBlock = s => /^c\d\d[abc]?#[a-z]+$/.test(s ?? '')
+export const isBlock = s => /^c\d{2,3}[abcd]?#[a-z]+$/.test(s ?? '')
 export function block(ref) {
   const [lab, key] = ref.split('#')
   const record = readFileSync(file('nguon/ra/' + lab + '.txt'), 'utf8')
@@ -99,8 +99,8 @@ export function build(m, d) {
   const after = i => d.after ? para(i ? 'Chạy thật thì thấy:' : 'This is what a real run shows:') + pre(block(d.after)) : ''
   const meta = {
     tieuDe: m.number + ' · ' + title[0], ngonNgu: 'text', dangBai: 'practice',
-    doKho: { read: 'EASY', predict: 'EASY', order: 'MEDIUM', manual: 'MEDIUM', incident: 'HARD', interview: 'HARD' }[kind],
-    phut: { read: 4, predict: 5, order: 5, manual: 15, incident: 8, interview: 8 }[kind],
+    doKho: d.difficulty ?? { read: 'EASY', predict: 'EASY', order: 'MEDIUM', manual: 'MEDIUM', incident: 'HARD', interview: 'HARD' }[kind],
+    phut: d.phut ?? { read: 4, predict: 5, order: 5, manual: 15, incident: 8, interview: 8 }[kind],
     khaiNiem: [m.topic, title[0], 'Docker'], tienQuyet: ['Bash'], the: ['docker', kind, levels[kind]],
     goiY: d.hints.map(x => bi(...x)), loiHayGap: d.mistakes.map(x => bi(...x.map(md))), yeuCau: [], viDu: [{ input: '', output: '', explanation: '' }],
   }
@@ -160,7 +160,7 @@ if (process.argv[1] === import.meta.filename) {
   const track = {
     groupSlug: 'cuongthai', slug: 'docker-practice', name: 'Docker · Luyện tập', language: 'text', color: '#2496ED',
     status: 'PUBLISHED', capNhatMoTa: true, level: 'BEGINNER',
-    description: 'Chương 1–3 và 7–9. Theo dõi container, xác định bản ảnh, lưu và phục hồi dữ liệu, kiểm tra mạng và chạy nhiều dịch vụ với Docker Compose.',
+    description: 'Chương 1–3 và 7–12. Theo dõi container, quản lý ảnh, dữ liệu và mạng, dựng hệ thống bằng Compose, vận hành và chẩn đoán sự cố.',
     modules: lessons.map(m => ({ slug: m.slug, name: m.ten, level: 'BEGINNER', description: m.tasks.length + ' đề · ' + m.tasks.map(t => t.title[1]).join(' · ') })),
   }
   for (const m of lessons) writeFileSync(file('nguon/' + m.slug + '.mjs'),

@@ -7,7 +7,7 @@
   "status": "PUBLISHED",
   "capNhatMoTa": true,
   "level": "BEGINNER",
-  "description": "Chương 1–3 và 7–9. Theo dõi container, xác định bản ảnh, lưu và phục hồi dữ liệu, kiểm tra mạng và chạy nhiều dịch vụ với Docker Compose.",
+  "description": "Chương 1–3 và 7–12. Theo dõi container, quản lý ảnh, dữ liệu và mạng, dựng hệ thống bằng Compose, vận hành và chẩn đoán sự cố.",
   "modules": [
     {"slug":"dk-1-1-container-la-gi","name":"1.1 What a container is actually made of","level":"BEGINNER","description":"7 đề · Container gửi báo cáo biến mất · Hai container, một nhân Linux · Kiểm chứng giới hạn RAM · Chạy lại đúng container cũ · Thêm container web2 · Trên máy mình chạy được mà · Container khác gì máy ảo"},
     {"slug":"dk-1-2-tang-anh","name":"1.2 Images are stacks of layers","level":"BEGINNER","description":"7 đề · Dòng nào làm ảnh nặng · Ba container tốn bao nhiêu đĩa · Tìm hiểu một ảnh lạ · Đếm số tầng thật · Tự tạo thêm một tầng · Bình sửa được, An vẫn lỗi · Vì sao lần kéo sau nhanh"},
@@ -38,6 +38,21 @@
     {"slug":"dk-9-2-tra-cuu-dich-vu","name":"9.2 The service reference","level":"BEGINNER","description":"7 đề · Cổng bất ngờ · Mã bưu chính · Dựng đúng tệp · Chuỗi phiên bản · Ngân sách cho tác vụ · Lệnh bị lặp · Dịch vụ và tác vụ"},
     {"slug":"dk-9-3-thu-tu-khoi-dong","name":"9.3 depends_on, healthchecks, start order","level":"BEGINNER","description":"7 đề · Healthcheck đạt muộn · Healthcheck hỏng sớm · Dòng thời gian cơ sở dữ liệu · Healthcheck dựa vào tệp · Tác vụ nạp dữ liệu · API chưa được chạy · Sau khi khởi động"},
     {"slug":"dk-9-4-bien-profile","name":"9.4 Variables, .env, and profiles","level":"BEGINNER","description":"7 đề · Hai nguồn cho một biến · Biến có giá trị rỗng · Biến phát hành · Biến dành cho shell bên trong · Công cụ khi cần · Phụ thuộc bị ẩn · Bí mật và dọn dự án"},
-    {"slug":"dk-9-5-nhieu-file","name":"9.5 Multiple files: dev versus prod","level":"BEGINNER","description":"7 đề · Ghi đè trên máy cá nhân · Lệnh được thay · Duyệt cấu hình phát hành · Chỉ giữ một cổng · Gỡ cấu hình gỡ lỗi · Đổi thư mục dữ liệu · Dùng chung cấu hình"}
+    {"slug":"dk-9-5-nhieu-file","name":"9.5 Multiple files: dev versus prod","level":"BEGINNER","description":"7 đề · Ghi đè trên máy cá nhân · Lệnh được thay · Duyệt cấu hình phát hành · Chỉ giữ một cổng · Gỡ cấu hình gỡ lỗi · Đổi thư mục dữ liệu · Dùng chung cấu hình"},
+    {"slug":"dk-10-1-ban-ve","name":"10.1 The stack, drawn","level":"BEGINNER","description":"7 đề · Cửa vào của khách · Hai đường đi · Mở bán vé · Đường xem giá · Kho hàng nội bộ · Đơn mẫu ngày phát hành · Bản vẽ bàn giao"},
+    {"slug":"dk-10-2-tang-du-lieu","name":"10.2 The data tier: Postgres and Redis","level":"BEGINNER","description":"7 đề · Lời chào thứ hai · Ca nhập hàng thứ hai · Đổi mật khẩu quầy thu ngân · Kệ hàng qua lần thay máy · Hàng đợi có hạn mức · Bộ nhớ đệm từ chối ghi · Mục tiêu phục hồi"},
+    {"slug":"dk-10-3-api-migration","name":"10.3 The API, the worker, the migration","level":"BEGINNER","description":"8 đề · Ba vai trong một lần dựng · Cột còn thiếu · Trước lúc chuyển bản · Ba dịch vụ cùng bản phát hành · Kiểm sức khoẻ khi thiếu curl · Bản phát hành bị chặn · Truy vấn đầu tiên · Engine chạy trong ảnh cuối"},
+    {"slug":"dk-10-4-frontend","name":"10.4 The frontend: Next.js in a container","level":"BEGINNER","description":"7 đề · Địa chỉ khó đổi · Hai bên gọi · Gói phát hành gọn hơn · Gói JS cho trang mới · Địa chỉ nghe cho phép kiểm · Biểu tượng biến mất · Một ảnh cho hai trang"},
+    {"slug":"dk-10-5-nginx-lap-rap","name":"10.5 nginx in front, and the whole file","level":"BEGINNER","description":"3 đề · Tấm vé đi qua cả hệ thống · Proxy cho hai bên gọi · Chốt kiểm trước bàn giao"},
+    {"slug":"dk-11-1-restart","name":"11.1 Restart policies and surviving a reboot","level":"BEGINNER","description":"7 đề · Ngân sách thử lại · Sau bảo trì · Giờ nghỉ · Ba lần thử lại · Đồng hồ đang đo · Vòng lặp chậm dần · Thứ tự lúc mở máy"},
+    {"slug":"dk-11-2-han-muc-137","name":"11.2 Limits, and exit 137","level":"BEGINNER","description":"7 đề · Trần bộ nhớ · Một nhân bận · Ngân sách theo số đo · Lỗi trong giới hạn · Ngân sách CPU · Nạn nhân ở xa chỗ rò · Heap và phần dự phòng"},
+    {"slug":"dk-11-3-log","name":"11.3 Logs, rotation, and the disk that fills","level":"BEGINNER","description":"7 đề · Con số nhỏ · Bộ đệm đầy · Giữ lỗi cuối · Hai tệp log · Driver lưu cục bộ · Đĩa vẫn đầy · Chính sách giữ log"},
+    {"slug":"dk-11-4-cap-nhat-quay-lui","name":"11.4 Updates, CI/CD, and rollback","level":"BEGINNER","description":"7 đề · Chốt kiểm báo lỗi · Khoảng trống giữa hai bản · Bản phát hành đã kiểm · Đường về bản tốt · Hoàn tất hoá đơn · Hai nút phát hành · Một cột qua nhiều bản"},
+    {"slug":"dk-11-5-dia-giam-sat","name":"11.5 Disk, cleanup, and knowing before users do","level":"BEGINNER","description":"8 đề · Kho lưu trữ rời · Hạn chót dọn đĩa · Biên bản dọn đĩa · Bản sao được phép bỏ · Nhịp tim vắng mặt · Bảng theo dõi xanh · Con số lớn nhất · Lịch dọn cho máy dùng chung"},
+    {"slug":"dk-12-1-phuong-phap","name":"12.1 A method, before the cookbook","level":"BEGINNER","description":"7 đề · Lượt bật im lặng · Hai mã thoát · Bằng chứng trước khi sửa · Công cụ vắng mặt · Tiến trình đã dừng · Lỗi thư viện native · Bốn tầng chẩn đoán"},
+    {"slug":"dk-12-2-khong-khoi-dong","name":"12.2 It will not start","level":"BEGINNER","description":"8 đề · Tệp thiếu trình thông dịch · Dấu đô la nguyên dạng · Cổng vẫn bận · Script giao hàng · Thư mục trống · Bản phát hành vắng mặt · Tài khoản triển khai · Sai nền tảng"},
+    {"slug":"dk-12-3-khoi-dong-roi-chet","name":"12.3 It starts, then dies","level":"BEGINNER","description":"7 đề · Trang chạy nhưng đèn đỏ · Lần dừng ngắn · Bản thử dùng một lần · Tên dịch vụ thất lạc · Phép kiểm đáng tin · Kết nối bị từ chối · Thoát sạch sai lúc"},
+    {"slug":"dk-12-4-dung-hong","name":"12.4 The build fails, or only fails in CI","level":"BEGINNER","description":"8 đề · Dòng ở phía trên · Gốc dựng khác · Bên trong bản dựng lỗi · Chữ hoa chữ thường · Bảng giá bị loại · Máy dựng chưa có cache · Từ điển cũ trong bản dựng · Máy cá nhân dựng xanh"},
+    {"slug":"dk-12-5-ket-khoa","name":"12.5 What you know now","level":"BEGINNER","description":"4 đề · Trực ca, báo cáo biến mất · Trực ca, lại gặp 404 · Trực ca, sổ giao ca biến mất · Trực ca, lượt xuất cuối"}
   ]
 }

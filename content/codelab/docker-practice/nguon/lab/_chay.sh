@@ -13,6 +13,7 @@ export DKP_DOCKER
 work=$(mktemp -d "${TMPDIR:-/tmp}/dkp-$DKP_LAB.XXXXXXXX")
 mkdir "$work/bin" "$work/bai"
 cp "$nguon/../_docker.sh" "$work/bin/docker"
+cp "$nguon/../_compose.py" "$work/bin/_compose.py"
 chmod +x "$work/bin/docker"
 export PATH="$work/bin:$PATH"
 cp "$nguon"/* "$work/bai/"
@@ -20,9 +21,13 @@ cd "$work/bai"
 [ -f setup.sh ] || rm -f cleanup.sh   # lab chỉ để thu output thì dọn bằng DON, DON_ANH
 _ma=0
 case $DKP_LAB in
-  c[789][1-5][ab])
+  c[789][1-5][ab]|c1[012][1-5][abcd])
     unset COMPOSE_FILE COMPOSE_PROFILES COMPOSE_PROJECT_NAME COMPOSE_ENV_FILES
     export COMPOSE_DISABLE_ENV_FILE=1
+    if [[ $DKP_LAB = c1[012]* ]]; then
+      existing=$(docker images -q --filter "reference=dkp-$DKP_LAB*:*") || exit 1
+      [ -z "$existing" ] || exit 1
+    fi
     for type in network volume; do
       existing=$(docker "$type" ls -q --filter "name=dkp-$DKP_LAB") || exit 1
       if [ -n "$existing" ]; then echo "Đã có $type của $DKP_LAB" >&2; exit 1; fi
@@ -45,7 +50,7 @@ don() {
     if docker image inspect "$anh" >/dev/null 2>&1; then docker image rm "$anh" >&2 || _loi=1; fi
   done
   case $DKP_LAB in
-    c[789][1-5][ab])
+    c[789][1-5][ab]|c1[012][1-5][abcd])
       for type in network volume; do
         if [ -n "$(docker "$type" ls -q --filter "label=dkp.lab=$DKP_LAB")" ]; then
           echo "CÒN SÓT $type của $DKP_LAB" >&2

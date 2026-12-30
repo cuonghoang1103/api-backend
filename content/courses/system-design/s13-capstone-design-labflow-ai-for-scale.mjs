@@ -3,6 +3,11 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-system-design/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-28T09:45. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import G13_1 from './giang/sysd-13-1.mjs';
+import G13_2 from './giang/sysd-13-2.mjs';
+import G13_3 from './giang/sysd-13-3.mjs';
+import G13_4 from './giang/sysd-13-4.mjs';
+
 export default {
   title: "Chapter 13 — Capstone: design LabFlow AI for scale|||Chương 13 — Dự án cuối khoá: thiết kế LabFlow AI cho quy mô lớn",
   description: "Từ đồ án (Spring Boot + React + PostgreSQL + AIoT) lên hệ phục vụ nhiều trường, có design doc và một phần dựng thật.",
@@ -14,6 +19,7 @@ export default {
       isFreePreview: true,
       description: "Đề bài LabFlow AI cho 50 trường: tách ba loại tải, tính năm con số, đặt lời hứa SLO cho từng tính năng và so chi phí với trần ngân sách. Có câu hỏi dẫn, khung trống và thang chấm, không có đáp án sẵn.",
       content: `
+${G13_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 13 · Lesson 13.1 · Capstone: LabFlow AI at scale</span>
 <h2>Before you draw a single box for 50 universities, settle the numbers, the promises and the budget</h2>
@@ -491,6 +497,7 @@ look_again_when:                 <span class="tok-comment"># con số nào buộ
       isFreePreview: true,
       description: "Sáu quyết định kiến trúc bạn phải tự đưa ra cho LabFlow AI, mỗi quyết định gắn với một con số ở Bài 13.1. Có câu hỏi dẫn, ba câu chuyện để thử sơ đồ, gợi ý từng nấc và khung trống để điền.",
       content: `
+${G13_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 13 · Lesson 13.2 · Capstone: LabFlow AI at scale</span>
 <h2>From numbers to boxes: services, data, events and sensor intake</h2>
@@ -972,6 +979,7 @@ Con số đầu tiên ở 13.1 làm nó gãy: ...
       isFreePreview: true,
       description: "Dựng thật một lát cắt dọc (đặt phòng và nhận cảm biến) bằng Docker Compose theo thứ tự có bằng chứng từng bước, thử tải trung thực bằng k6, rồi so số đo với ước lượng để giữ, chỉnh hoặc thiết kế lại.",
       content: `
+${G13_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 13 · Lesson 13.3 · Capstone: LabFlow AI at scale</span>
 <h2>Build one thin slice for real, put load on it, and compare it with your estimate</h2>
@@ -1469,6 +1477,7 @@ export function sensors() {
       isFreePreview: true,
       description: "Gom design doc, ba ADR và số đo thành một bộ hồ sơ không tự mâu thuẫn, review với ba chiếc mũ, tập trả lời theo A-N-T-R và bảo vệ trung thực. Có thang chấm cuối khoá.",
       content: `
+${G13_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 13 · Lesson 13.4 · Capstone: LabFlow AI at scale</span>
 <h2>Put it into one package, let others attack it, then defend it</h2>

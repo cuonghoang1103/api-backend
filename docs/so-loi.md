@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Video — Giọng đọc "to" (lớn) thành "tu" khi đứng cạnh chữ có dấu (WEB-97)
+- Triệu chứng: "to cỡ nào", "phóng to thêm", "hàm to quá" bị đọc thành "tu cỡ nào", "phóng tu thêm", "hàm tu quá"; 142 câu ở 114 bài.
+- Nguyên nhân: luật đọc "to" kiểu tiếng Anh trong bộ đọc video (`giong/phienAmBai.ts`, ngoài kho này) dùng `\b`; JavaScript coi "cỡ" là chữ "c" tiếng Anh rồi hết từ, nên tưởng "to" nằm giữa hai từ Anh.
+- Cách sửa: thay `\b` bằng phép chặn mọi chữ cái Unicode ở hai bên, thử sáu câu mẫu cả Việt lẫn Anh; các bài dính được đọc và dựng lại dần.
+- Ảnh hưởng: vài câu nghe lạ tai trong video đã phát, chữ trên slide và phụ đề không sai.
+- Bài học: `\b` và `\w` của JavaScript không hiểu tiếng Việt, kể cả khi thêm cờ u; dò từ tiếng Việt phải dùng `\p{L}`.
+
 ### 31/12/2026 — Web — Bộ soát bài Java dò lại từ đầu ở mỗi dấu gán khi bài thiếu dấu chấm phẩy (WEB-96)
 - Triệu chứng: kiểm tra tự động trên GitHub đỏ ở "không có regex chậm hơn tuyến tính", còn máy Mac và bước kiểm trước khi đẩy vẫn xanh.
 - Nguyên nhân: `src/services/labRoom/soatJava.ts` tìm biểu thức sau `return` hoặc dấu gán bằng phép dò quét tới 2.000 ký tự cho từng dấu gán; máy GitHub chậm hơn nên vượt ngưỡng 50 ms, máy nhanh thì lọt.

@@ -13,6 +13,7 @@ export DKP_DOCKER
 work=$(mktemp -d "${TMPDIR:-/tmp}/dkp-$DKP_LAB.XXXXXXXX")
 mkdir "$work/bin" "$work/bai"
 cp "$nguon/../_docker.sh" "$work/bin/docker"
+cp "$nguon/../_compose.py" "$work/bin/_compose.py"
 chmod +x "$work/bin/docker"
 export PATH="$work/bin:$PATH"
 cp "$nguon"/* "$work/bai/"
@@ -20,7 +21,7 @@ cd "$work/bai"
 [ -f setup.sh ] || rm -f cleanup.sh   # lab chỉ để thu output thì dọn bằng DON, DON_ANH
 _ma=0
 case $DKP_LAB in
-  c[789][1-5][ab])
+  c[789][1-5][ab]|c1[012][1-5][abcd])
     unset COMPOSE_FILE COMPOSE_PROFILES COMPOSE_PROJECT_NAME COMPOSE_ENV_FILES
     for type in network volume; do
       existing=$(docker "$type" ls -q --filter "name=dkp-$DKP_LAB") || exit 1
@@ -44,7 +45,7 @@ don() {
     if docker image inspect "$anh" >/dev/null 2>&1; then docker image rm "$anh" >&2 || _loi=1; fi
   done
   case $DKP_LAB in
-    c[789][1-5][ab])
+    c[789][1-5][ab]|c1[012][1-5][abcd])
       for type in network volume; do
         if [ -n "$(docker "$type" ls -q --filter "label=dkp.lab=$DKP_LAB")" ]; then
           echo "CÒN SÓT $type của $DKP_LAB" >&2
@@ -53,7 +54,7 @@ don() {
       done ;;
   esac
   # Dựng lại cùng một tag thì bản cũ còn đó dưới dạng <none>, chỉ nhãn mới nhận ra được.
-  if [[ $DKP_LAB =~ ^c[456] ]]; then
+  if [[ $DKP_LAB =~ ^c([456]|1[012][1-5][abcd]$) ]]; then
     for ma in $(docker images -aq --no-trunc --filter "label=dkp.lab=$DKP_LAB" | sort -u); do docker image rm -f "$ma" >&2 || _loi=1; done
     [ -z "$(docker images -aq --filter "label=dkp.lab=$DKP_LAB")" ] || { echo "CÒN SÓT ảnh mang nhãn $DKP_LAB" >&2; _loi=1; }
   fi
@@ -67,7 +68,7 @@ don() {
 trap don EXIT
 trap 'exit 1' TERM INT
 if [ -n "$(docker ps -aq --filter "name=dkp-$DKP_LAB")" ]; then echo "Đã có container tên dkp-$DKP_LAB" >&2; DON=''; exit 1; fi
-if [[ $DKP_LAB =~ ^c[456] ]] && [ -n "$(docker images -q --filter "reference=dkp-$DKP_LAB:*")" ]; then
+if [[ $DKP_LAB =~ ^c([456]|1[012][1-5][abcd]$) ]] && [ -n "$(docker images -q --filter "reference=dkp-$DKP_LAB:*")" ]; then
   echo "Đã có ảnh tên dkp-$DKP_LAB" >&2
   trap - EXIT
   cd /

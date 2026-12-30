@@ -1,0 +1,6 @@
+### kiem
+$ bash check.sh
+v1  gate.sh refuses
+v2  gate.sh passes
+tickets  1
+ĐẠT

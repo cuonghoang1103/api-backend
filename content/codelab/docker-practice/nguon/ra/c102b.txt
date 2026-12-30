@@ -1,0 +1,18 @@
+### policy
+$ docker compose exec queue redis-cli set thumb:30001 new
+OOM command not allowed when used memory > 'maxmemory'.
+
+$ docker compose exec queue redis-cli config get maxmemory maxmemory-policy
+maxmemory
+33554432
+maxmemory-policy
+noeviction
+### lru
+$ docker compose exec queue redis-cli set thumb:30001 new
+OK
+$ docker compose exec queue redis-cli dbsize
+29790
+### kiem
+$ bash check.sh
+ticket-17
+ĐẠT

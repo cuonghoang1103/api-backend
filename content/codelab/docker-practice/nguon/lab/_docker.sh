@@ -8,7 +8,8 @@ no() { echo "LỚP AN TOÀN TỪ CHỐI: $1" >&2; exit 97; }
 mine="dkp-$lab"
 new=false
 dung=false   # Chương 4–6: được dựng ảnh, chỉ với tên dkp-<lab>:… và nhãn của lab
-case $lab in c[789][1-5][ab]) new=true ;; c[456][1-57][ab]) new=true dung=true ;; esac
+sau=false    # Chương 10–12: thêm ba ảnh Node, Postgres, Redis, gắn thư mục trong Compose và các lệnh vận hành
+case $lab in c[789][1-5][ab]) new=true ;; c[456][1-57][ab]) new=true dung=true ;; c1[012][1-5][abcd]) new=true dung=true sau=true ;; esac
 named() {
   [[ $1 =~ ^[a-z0-9_-]+$ ]] || no "tên $1"
   case $1 in "$mine"|"$mine"[-_]*) ;; *) no "tên $1" ;; esac
@@ -43,6 +44,7 @@ dockerfile_ok() { # chỉ dựng từ ảnh có sẵn đã khai, không kéo fro
     [[ ${2:-} != --* ]] || shift
     if [ "$2" = 'alpine:${ALPINE}' ]; then grep -qx 'ARG ALPINE=3.20' "$f" || no "$f"; continue; fi
     case $2 in alpine:3.20|nginx:1.27-alpine|node:22-alpine|scratch|"$mine":*) ;;
+      postgres:17-alpine) $sau || no "FROM $2" ;;
       *) [[ $stages == *" $2 "* ]] || no "FROM $2" ;; esac
     [ -z "${4:-}" ] || stages+="$4 "
   done < <(grep -iE '^FROM ' "$f")
@@ -79,7 +81,7 @@ case ${1:-} in
     seen=''
     for a in "$@"; do
       if $new; then
-        case $a in alpine:3.20|nginx:1.27-alpine) break ;; esac
+        case $a in alpine:3.20|nginx:1.27-alpine) break ;; node:22-alpine|postgres:17-alpine|redis:8-alpine) if $sau; then break; fi ;; esac
         if $dung; then case $a in "$mine":*) anh_cua_lab "$a"; anh=$a; break ;; esac; fi
       fi
       if [ "$prev" = -p ]; then case $a in 127.0.0.1:28[0-9][0-9][0-9]:*|127.0.0.1::*) ;; *) no "cổng $a" ;; esac; fi
@@ -123,7 +125,7 @@ case ${1:-} in
         -t) anh_cua_lab "$2"; case $2 in "$mine":*) the=$2 ;; *) no "tag $2" ;; esac; shift ;;
         --label) [ "$2" != "dkp.lab=$lab" ] || nhan=true; [[ $2 =~ ^[a-z.]+=[a-z0-9.-]+$ ]] || no "$2"; shift ;;
         -f) tep_ok "$2"; f=$2; shift ;;
-        --build-arg) [[ $2 =~ ^[A-Z_]+=[A-Za-z0-9.-]*$ && $2 != ALPINE=* ]] || no "$2"; shift ;;
+        --build-arg) [[ $2 =~ ^[A-Z_]+=[A-Za-z0-9.-]*$ && $2 != ALPINE=* ]] || { $sau && [[ $2 =~ ^[A-Z_]+=https://[a-z]+\.example$ ]]; } || no "$2"; shift ;;
         --target) [[ $2 =~ ^[a-z]+$ ]] || no "$2"; shift ;;
         --secret) [[ $2 =~ ^id=[a-z]+,src=([a-z.]+)$ ]] || no "$2"; tep_ok "${BASH_REMATCH[1]}"; shift ;;
         --cache-to) [[ $2 =~ ^type=local,dest=([a-z-]+)(,mode=(min|max))?$ ]] || no "$2"; tep_ok "${BASH_REMATCH[1]}"; shift ;;
@@ -165,7 +167,7 @@ case ${1:-} in
       *) no "$*" ;;
     esac ;;
   compose)
-    [[ $lab = c9[1-5][ab] ]] || no "$*"
+    [[ $lab = c9[1-5][ab] ]] || $sau || no "$*"
     shift
     if [ "$1" = ls ]; then
       [[ " $* " = *" name=$mine"* ]] || no "liệt kê phải lọc theo $mine"
@@ -185,11 +187,14 @@ case ${1:-} in
     case $1 in
       config) exec "$real" compose "${opts[@]}" "$@" ;;
       ps|logs|exec|up|down|run) ;;
+      stop|start|restart) $sau || no "compose $1" ;;
       *) no "compose $1" ;;
     esac
     # Mô hình không hợp lệ thì chính compose cũng dừng ở đây, chưa tạo gì.
     model=$("$real" compose --profile '*' "${opts[@]}" config --format json 2>/dev/null) || exec "$real" compose "${opts[@]}" config -q
-    printf '%s' "$model" | python3 -c '
+    if $sau; then
+      printf '%s' "$model" | python3 "$(dirname "$0")/_compose.py" "$mine" || no "$*"
+    else printf '%s' "$model" | python3 -c '
 import json, os, re, sys
 model, mine, lab = json.load(sys.stdin), sys.argv[1], os.environ["DKP_LAB"]
 def require(ok, what):
@@ -214,13 +219,14 @@ for key, service in model["services"].items():
     for port in service.get("ports", []):
         require(port.get("host_ip") == "127.0.0.1" and re.fullmatch(r"28\d{3}", port.get("published", "")), "cổng " + str(port))
 ' "$mine" || no "$*"
+    fi
     verb=$1; shift
     case $verb in
-      up) for a in "$@"; do case $a in -d|--wait|--force-recreate) ;; *) [[ $a =~ ^[a-z]+$ ]] || no "$a" ;; esac; done
+      up) for a in "$@"; do case $a in -d|--wait|--force-recreate) ;; --no-deps) $sau || no "$a" ;; *) [[ $a =~ ^[a-z]+$ ]] || no "$a" ;; esac; done
         [ "$1" = -d ] || no 'up phải có -d'
         set -- --pull never --no-build "$@" ;;
       down) for a in "$@"; do case $a in -v|--remove-orphans|-t|1) ;; *) no "$a" ;; esac; done ;;
-      run) for a in "$@"; do case $a in -*) case $a in --rm|-d|--no-deps) ;; *) no "$a" ;; esac ;; *) break ;; esac; done
+      run) for a in "$@"; do case $a in -*) case $a in --rm|-d|--no-deps) ;; -T) $sau || no "$a" ;; *) no "$a" ;; esac ;; *) break ;; esac; done
         set -- --pull never "$@" ;;
     esac
     exec "$real" compose "${opts[@]}" "$verb" "$@" ;;
@@ -229,6 +235,8 @@ for key, service in model["services"].items():
     if $new; then
       case $1 in
         rm|restart|stop|start) for a in "${@:2}"; do case $a in -f|-t|-v|-a|1) ;; *) owned container "$a" ;; esac; done ;;
+        kill) $sau && [ "$#" = 2 ] || no "$*"; owned container "$2" ;;
+        update) $sau && [[ $* =~ ^update\ --restart\ (no|unless-stopped|always|on-failure:[1-5])\ [a-z0-9-]+$ ]] || no "$*"; owned container "$4" ;;
         exec) if [ "$2" = -i ] || [ "$2" = -t ]; then owned container "$3"; else owned container "$2"; fi ;;
         cp) [ "$2" = dummy ] && [ "$3" = "$mine-copy:/keys/token" ] || no "$*"
             owned container "${3%%:*}" ;;
@@ -253,15 +261,20 @@ for key, service in model["services"].items():
     if $new; then
       case $1 in
         logs) owned container "${@: -1}" ;;
-        history) $dung || no history; case ${2:-} in "$mine":*|alpine:3.20|nginx:1.27-alpine) ;; *) no "history phải đặt tên ảnh ngay sau lệnh" ;; esac ;;
+        history) $dung || no history; case ${2:-} in "$mine":*|alpine:3.20|nginx:1.27-alpine|node:22-alpine) ;; *) no "history phải đặt tên ảnh ngay sau lệnh" ;; esac ;;
         inspect|port|diff|wait)
           owned container "$2"
           if [ "$1" = inspect ] && [ "$#" -gt 2 ] && [ "$3" != -f ]; then
             owned container "$3"
           fi ;;
+        stats) $sau && [ "$2" = --no-stream ] || no "$*"; owned container "${@: -1}" ;;
         *) no "$*" ;;
       esac
     fi ;;
+  events)
+    # Chỉ xem lại sự kiện đã qua của một container thuộc lab, không ngồi chờ.
+    $sau && [[ " $* " = *" --until "* && " $* " =~ \ --filter\ container=($mine-[a-z]+)\  ]] || no "$*"
+    owned container "${BASH_REMATCH[1]}" ;;
   *) no "${1:-}" ;;
 esac
 exec "$real" "$@"

@@ -1,0 +1,5 @@
+### kiem
+$ bash check.sh
+local 2m 3
+21:08:57 synced
+ĐẠT

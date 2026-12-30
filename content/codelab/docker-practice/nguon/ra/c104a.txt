@@ -1,0 +1,26 @@
+### bundle
+$ docker run --rm -e NEXT_PUBLIC_API_URL=https://new.example dkp-c104a:old sh -c 'echo $NEXT_PUBLIC_API_URL; cat .next/static/page.js'
+https://new.example
+fetch("https://old.example" + '/teas')
+### files
+$ ls shop shop/public
+shop:
+Dockerfile
+build.js
+page.js
+public
+server.js
+
+shop/public:
+mark.svg
+$ docker run --rm dkp-c104a:old ls -A /app /app/.next
+/app:
+.next
+server.js
+
+/app/.next:
+static
+### kiem
+$ bash check.sh
+fetch("https://new.example" + '/teas')
+ĐẠT

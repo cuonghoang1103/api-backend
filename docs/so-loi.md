@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — Khoá Docker: ba chỗ sai ở bài 11.2, 11.5 và 12.4 (WEB-103)
+- **Triệu chứng:** Bài 12.4 dạy lấy shell bằng `--target build` trong khi bước hỏng nằm ngay trong stage `build`, làm theo thì gặp lại đúng lỗi cũ. Bài 11.5 bảo `docker container prune --filter until=24h` xoá container đã dừng hơn một ngày. Bài 11.2 và 12.3 coi `OOMKilled=false` là chắc chắn không phải hết RAM.
+- **Nguyên nhân:** `content/courses/docker/s12-chan-doan.mjs`, `s11-production.mjs`: ví dụ `--target` ghép lại chứ không chạy thật; `until` tính theo giờ TẠO container, không phải giờ dừng; nhiều khả năng cờ OOMKilled tới trễ hơn lúc container biến mất.
+- **Cách sửa (commit cùng mục này):** Tách bước hỏng ra stage riêng rồi `--target src` (đã chạy thật: `build` thoát 1, `src` thoát 0). Ghi rõ `until` theo giờ tạo (lấy từ tài liệu Docker, không chạy `prune` trên máy dùng chung). Thêm số đo 4/30 lượt chạy ngắn ra 137 mà cờ là `false`. Sửa cả hai thứ tiếng.
+- **Ảnh hưởng:** Các bài đang trên web, đúng lại ở lượt lên web kế tiếp. Video và slide chưa dựng lại.
+- **Bài học:** Bộ lọc và cờ trạng thái phải tra đúng nghĩa trong tài liệu; ví dụ sửa lỗi thì phải thử trên một lỗi thật.
+
 ### 31/12/2026 — Web — Khoá Docker: các chỗ sai ở Chương 4, 5, 6 và tên máy thật lọt vào output (WEB-101)
 - **Triệu chứng:** Lệnh cache cho apk ở bài 5.3 có `--no-cache` nên kho luôn trống; `npm ci` với bind mount vào `/src` báo `EUSAGE`. Chương 4 bảo file xoá trong cùng một `RUN` vẫn nằm trong tầng. Chương 6 bảo người dùng thường không mở được cổng 80 trong container, và Alpine luôn phải biên dịch gói Python. Bài 1.1 và 8.4 in tên máy thật.
 - **Nguyên nhân:** `content/courses/docker/s04-dockerfile.mjs`, `s05-cache.mjs`, `s06-anh-nho-an-toan.mjs`: viết theo hiểu biết cũ, không chạy lại từng lệnh. `s01-mo-hinh.mjs`, `s08-mang.mjs`: dán nguyên output `hostname`.

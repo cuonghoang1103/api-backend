@@ -500,7 +500,7 @@ Mem:            5943        5601          88           2         254          61
 docker run --rm -m 128m --name greedy alpine:3.20 \\
   sh -c 'x=""; while :; do x="$x$(head -c 1M /dev/zero | tr "\\0" "a")"; done'; echo "exit=$?"</code></pre>
 <div class="out">exit=137</div>
-<div class="callout warn"><strong>Exit 137 is 128 + 9: the process was killed by SIGKILL.</strong> On a container with a memory limit that almost always means the cgroup OOM killer, but not always — a <code>docker kill</code> produces the same code. <code>docker inspect -f '{{ .State.OOMKilled }}'</code> is the field that tells you which, and it is worth checking before you go looking for a memory leak that is not there.</div>
+<div class="callout warn"><strong>Exit 137 is 128 + 9: the process was killed by SIGKILL.</strong> On a container with a memory limit that almost always means the cgroup OOM killer, but not always — a <code>docker kill</code> produces the same code. <code>docker inspect -f '{{ .State.OOMKilled }}'</code> is the field that tells you which, and it is worth checking before you go looking for a memory leak that is not there. <code>true</code> is proof. <code>false</code> is not quite: in 30 very short runs that all hit the limit, 4 showed 137 with <code>false</code>. Most likely the container was gone before Docker received the message. In that case read <code>dmesg</code> or run it once more.</div>
 
 <h3>Run it step by step: an OOM kill and its three pieces of evidence</h3>
 ${slide('dk-11', 9, 'Exit 137, the oom event and the dmesg line: three proofs of an OOM kill')}
@@ -701,7 +701,7 @@ Mem:            5943        5601          88           2         254          61
 docker run --rm -m 128m --name greedy alpine:3.20 \\
   sh -c 'x=""; while :; do x="$x$(head -c 1M /dev/zero | tr "\\0" "a")"; done'; echo "exit=$?"</code></pre>
 <div class="out">exit=137</div>
-<div class="callout warn"><strong>Mã 137 là 128 + 9: tiến trình bị giết bằng SIGKILL.</strong> Trên một container có hạn mức bộ nhớ thì hầu như luôn là do bộ giết OOM của cgroup, nhưng không phải luôn luôn — một lệnh <code>docker kill</code> cũng sinh ra đúng mã đó. <code>docker inspect -f '{{ .State.OOMKilled }}'</code> là trường nói cho bạn biết là cái nào, và đáng kiểm trước khi bạn đi tìm một chỗ rò bộ nhớ vốn không tồn tại.</div>
+<div class="callout warn"><strong>Mã 137 là 128 + 9: tiến trình bị giết bằng SIGKILL.</strong> Trên một container có hạn mức bộ nhớ thì hầu như luôn là do bộ giết OOM của cgroup, nhưng không phải luôn luôn — một lệnh <code>docker kill</code> cũng sinh ra đúng mã đó. <code>docker inspect -f '{{ .State.OOMKilled }}'</code> là trường nói cho bạn biết là cái nào, và đáng kiểm trước khi bạn đi tìm một chỗ rò bộ nhớ vốn không tồn tại. Thấy <code>true</code> thì chắc chắn. Thấy <code>false</code> thì chưa hẳn: trong 30 lượt chạy rất ngắn đều chạm trần, có 4 lượt ra 137 mà cờ vẫn <code>false</code>. Nhiều khả năng container đã biến mất trước khi Docker kịp nhận tin. Gặp vậy thì đọc <code>dmesg</code> hoặc chạy thêm một lượt.</div>
 
 <h3>Chạy thử từng bước: một cú OOM và ba bằng chứng của nó</h3>
 ${slide('dk-11', 9, 'Exit 137, sự kiện oom và dòng dmesg — ba bằng chứng của một cú OOM')}
@@ -2111,7 +2111,7 @@ Total:	580.9MB</div>
 <tr><th>Command</th><th>Removes</th><th>Keeps</th></tr>
 <tr><td><code>docker builder prune -f --filter until=168h</code></td><td>build cache older than 7 days</td><td>recent cache, all images, containers, volumes</td></tr>
 <tr><td><code>docker image prune -f</code></td><td>untagged (dangling) images</td><td>every tagged image, so your rollback tags stay</td></tr>
-<tr><td><code>docker container prune -f --filter until=24h</code></td><td>containers stopped for more than a day — and their logs</td><td>running containers</td></tr>
+<tr><td><code>docker container prune -f --filter until=24h</code></td><td>stopped containers that were <em>created</em> more than a day ago, and their logs. One that ran for a month and stopped a minute ago goes too</td><td>running containers, and stopped ones created within the last day</td></tr>
 <tr><td><code>docker volume prune -f</code></td><td>unused <em>anonymous</em> volumes</td><td>named volumes</td></tr>
 <tr><td><code>docker image prune -a</code> · <code>docker volume prune -a</code></td><td>every unused image · every unused volume</td><td>only what a container uses right now</td></tr>
 </table>
@@ -2329,7 +2329,7 @@ Total:	580.9MB</div>
 <tr><th>Lệnh</th><th>Xoá</th><th>Giữ</th></tr>
 <tr><td><code>docker builder prune -f --filter until=168h</code></td><td>cache dựng cũ hơn 7 ngày</td><td>cache gần đây, mọi ảnh, container, volume</td></tr>
 <tr><td><code>docker image prune -f</code></td><td>ảnh không tag (dangling)</td><td>mọi ảnh có tag, nên tag để quay lui vẫn còn</td></tr>
-<tr><td><code>docker container prune -f --filter until=24h</code></td><td>container đã dừng hơn một ngày — và log của chúng</td><td>container đang chạy</td></tr>
+<tr><td><code>docker container prune -f --filter until=24h</code></td><td>container đã dừng và được <em>tạo</em> từ hơn một ngày trước, kèm log của chúng. Cái chạy suốt một tháng rồi vừa dừng một phút trước cũng bị xoá</td><td>container đang chạy, và container đã dừng nhưng mới tạo trong vòng một ngày</td></tr>
 <tr><td><code>docker volume prune -f</code></td><td>volume <em>vô danh</em> không ai dùng</td><td>volume có tên</td></tr>
 <tr><td><code>docker image prune -a</code> · <code>docker volume prune -a</code></td><td>mọi ảnh không dùng · mọi volume không dùng</td><td>chỉ thứ container đang dùng lúc này</td></tr>
 </table>

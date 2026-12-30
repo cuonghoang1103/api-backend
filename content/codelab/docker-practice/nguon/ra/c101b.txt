@@ -1,0 +1,18 @@
+### seed
+$ docker compose config --services
+api
+seed
+$ docker compose logs seed
+seed-1  | wrote 1 demo order
+### demo
+$ docker compose config --services
+api
+$ docker compose --profile demo config --services
+api
+seed
+### kiem
+$ bash check.sh
+web -> api    ok
+api -> store  ok
+web -> store  blocked
+ĐẠT

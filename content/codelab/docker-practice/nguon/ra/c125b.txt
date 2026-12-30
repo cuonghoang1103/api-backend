@@ -1,0 +1,16 @@
+### symptom
+$ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:28126/
+200
+$ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:28126/api/story
+404
+### who
+$ curl -s http://127.0.0.1:28126/api/story | grep center
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.27.5</center>
+$ docker compose logs --no-log-prefix api | wc -l
+0
+### kiem
+$ bash check.sh
+/api/story: the river is falling
+gate.sh on a wrong address: exit code 1
+ĐẠT

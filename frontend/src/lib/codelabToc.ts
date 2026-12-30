@@ -62,6 +62,9 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 7() { return dich('Dữ liệu: volume, bind mount, tmpfs', 'Data: volumes, bind mounts, tmpfs'); },
     get 8() { return dich('Mạng', 'Networking'); },
     get 9() { return dich('Docker Compose', 'Docker Compose'); },
+    get 10() { return dich('Compose trong đời thật', 'Compose in real life'); },
+    get 11() { return dich('Chạy trên production', 'Running it in production'); },
+    get 12() { return dich('Chẩn đoán container', 'Diagnosing containers'); },
   },
   'git-practice': {
     get 1() { return dich('Mô hình: ảnh chụp, không phải bản khác biệt', 'The model: snapshots, not diffs'); },

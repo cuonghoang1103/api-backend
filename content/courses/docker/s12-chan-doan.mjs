@@ -1156,7 +1156,7 @@ docker stats --no-stream --format '{{.Name}} {{.MemUsage}}' | grep worker</code>
 blog-worker-1 0B / 256MiB</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">137 with <code>OOMKilled=true</code></span><span class="v">The container's own memory limit. Raise it, fix the leak, or tell the runtime about the limit (Lesson 11.2) — a Node process sizing its heap from host RAM will do this reliably.</span></div>
-  <div class="kv"><span class="k">137 with <code>OOMKilled=false</code></span><span class="v">Something else sent SIGKILL: <code>docker kill</code>, a stop that exceeded <code>stop_grace_period</code>, or an orchestrator. Check who else touches this host.</span></div>
+  <div class="kv"><span class="k">137 with <code>OOMKilled=false</code></span><span class="v">Something else sent SIGKILL: <code>docker kill</code>, a stop that exceeded <code>stop_grace_period</code>, or an orchestrator. Check who else touches this host. One exception: when a container dies within its first moments, the flag can miss a real memory kill (4 of 30 short runs in our test). Then <code>dmesg</code> decides.</span></div>
   <div class="kv"><span class="k">143 on a service</span><span class="v">A clean SIGTERM. If it keeps happening, something is stopping it deliberately — a deploy loop, a systemd unit fighting compose, or two deploys racing (Lesson 11.4).</span></div>
   <div class="kv"><span class="k">137 during a build</span><span class="v">The build ran out of memory, not the container. Reduce build parallelism; this project builds frontend and backend sequentially on the server for exactly this reason.</span></div>
   <div class="kv"><span class="k">Host-wide OOM</span><span class="v">Several unrelated containers die at once and <code>dmesg</code> names a process outside any of them. Some container without a limit exhausted the machine — put limits on everything.</span></div>
@@ -1391,7 +1391,7 @@ docker stats --no-stream --format '{{.Name}} {{.MemUsage}}' | grep worker</code>
 blog-worker-1 0B / 256MiB</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">137 kèm <code>OOMKilled=true</code></span><span class="v">Hạn mức bộ nhớ của chính container. Hãy nâng nó lên, chữa chỗ rò, hoặc nói cho bộ chạy biết về cái hạn mức (Bài 11.2) — một tiến trình Node tính heap từ RAM của máy chủ sẽ gây ra chuyện này rất đều đặn.</span></div>
-  <div class="kv"><span class="k">137 kèm <code>OOMKilled=false</code></span><span class="v">Thứ khác đã gửi SIGKILL: một lệnh <code>docker kill</code>, một lần dừng vượt quá <code>stop_grace_period</code>, hoặc một bộ điều phối. Hãy kiểm xem còn ai đụng vào cái máy chủ này.</span></div>
+  <div class="kv"><span class="k">137 kèm <code>OOMKilled=false</code></span><span class="v">Thứ khác đã gửi SIGKILL: một lệnh <code>docker kill</code>, một lần dừng vượt quá <code>stop_grace_period</code>, hoặc một bộ điều phối. Hãy kiểm xem còn ai đụng vào cái máy chủ này. Có một ngoại lệ: container vừa lên đã chết thì cờ này có thể bỏ sót một cú hết RAM thật (4 trong 30 lượt chạy ngắn khi khoá học thử). Khi đó hãy tin <code>dmesg</code>.</span></div>
   <div class="kv"><span class="k">143 trên một dịch vụ</span><span class="v">Một cú SIGTERM sạch. Nếu nó cứ lặp lại thì có thứ gì đó đang cố tình dừng nó — một vòng lặp deploy, một unit systemd đánh nhau với compose, hoặc hai lượt deploy đua nhau (Bài 11.4).</span></div>
   <div class="kv"><span class="k">137 giữa một lượt DỰNG</span><span class="v">Lượt dựng hết bộ nhớ, không phải container. Hãy giảm mức dựng song song; dự án này dựng frontend với backend tuần tự trên máy chủ đúng vì lý do đó.</span></div>
   <div class="kv"><span class="k">OOM ở mức toàn máy</span><span class="v">Nhiều container không liên quan chết cùng lúc và <code>dmesg</code> gọi tên một tiến trình nằm ngoài tất cả chúng. Một container nào đó không có hạn mức đã vét cạn cái máy — hãy đặt hạn mức cho mọi thứ.</span></div>
@@ -1567,8 +1567,9 @@ ERROR: failed to solve: process "/bin/sh -c npm run build" did not exit with cod
 <div class="callout ok"><strong>BuildKit output is dense but complete: read it bottom-up.</strong> The last line names the failing command, the block above it points at the exact Dockerfile line with two lines of context, and the block above <em>that</em> is the command's own output with elapsed-second prefixes. <code>[build 5/6]</code> tells you the stage and the step. That is everything you need without scrolling, once you know where to look.</div>
 <pre><code class="language-bash"><span class="tok-comment"># When the interleaved progress output hides things</span>
 docker build --progress=plain -f Dockerfile.backend -t api:test . 2&gt;&amp;1 | tail -20
-<span class="tok-comment"># Stop just before the failing stage and get a shell there</span>
-docker build --target build -t api:dbg -f Dockerfile.backend .
+<span class="tok-comment"># Get a shell just before the failing step. Here it sits inside the stage build, so split it:
+# call the upper part src and write FROM src AS build right above the failing RUN</span>
+docker build --target src -t api:dbg -f Dockerfile.backend .
 docker run --rm -it api:dbg sh -c 'ls -la; npx tsc --noEmit | head -3'</code></pre>
 <div class="out">#12 [build 5/6] RUN npm run build
 #12 0.412 &gt; blog@1.0.0 build
@@ -1577,7 +1578,7 @@ total 412
 drwxr-xr-x  12 root root  4096 Aug 22 14:52 .
 src/services/cv/llm/index.ts(42,18): error TS2551: Property 'keyForProvider' …</div>
 <p><code>--target</code> is the technique worth remembering. Build up to the stage <em>before</em> the failure, get a shell inside it, and run the failing command by hand — now you can list files, check environment variables, and iterate in seconds instead of rebuilding each time.</p>
-<div class="callout warn"><strong>Two things the neat example above does not show.</strong> First, the summary block under <code>&gt; [build 5/6]</code> keeps only the <em>last ten or so lines</em> of the failing command's output. When the command prints a long stack trace, the actual error line has already scrolled out of that block. Second, <code>--target</code> helps only when the failing step lives in a <em>later</em> stage than the one you target — <code>--target build</code> still runs every step of the <code>build</code> stage, including the one that fails. If the failing command is inside the stage you want a shell in, split it into its own stage first.</div>
+<div class="callout warn"><strong>Two things worth knowing about this example.</strong> First, the summary block under <code>&gt; [build 5/6]</code> keeps only the <em>last ten or so lines</em> of the failing command's output. When the command prints a long stack trace, the actual error line has already scrolled out of that block. Second, <code>--target</code> helps only when the failing step lives in a <em>later</em> stage than the one you target — <code>--target build</code> still runs every step of the <code>build</code> stage, including the one that fails. That is why the example splits the stage first. Without the split you get the same error again and no image at all.</div>
 <p>Both, measured on the course's Mac with a tiny Node project whose <code>src/index.js</code> does <code>require('./Auth.routes')</code> while the file on disk is <code>auth.routes.js</code>:</p>
 <pre><code class="language-bash">docker build -t build-demo:1 . 2&gt;&amp;1 | grep -E 'Cannot find|&gt;&gt;&gt;|^ERROR|code:'</code></pre>
 <div class="out">#10 0.240 Error: Cannot find module './Auth.routes'
@@ -1842,8 +1843,9 @@ ERROR: failed to solve: process "/bin/sh -c npm run build" did not exit with cod
 <div class="callout ok"><strong>Kết quả của BuildKit đặc nhưng đầy đủ: hãy đọc TỪ DƯỚI LÊN.</strong> Dòng cuối gọi tên câu lệnh hỏng, khối ngay trên nó chỉ vào đúng dòng trong Dockerfile kèm hai dòng ngữ cảnh, và khối trên nữa là kết quả của chính câu lệnh đó với tiền tố số giây đã trôi. Dòng <code>[build 5/6]</code> cho bạn biết tầng nào và bước nào. Chừng đó là tất cả những gì bạn cần mà không phải cuộn màn hình, một khi bạn biết nhìn vào đâu.</div>
 <pre><code class="language-bash"><span class="tok-comment"># Khi kết quả tiến trình đan xen che mất mọi thứ</span>
 docker build --progress=plain -f Dockerfile.backend -t api:test . 2&gt;&amp;1 | tail -20
-<span class="tok-comment"># Dừng ngay TRƯỚC cái tầng đang hỏng rồi lấy một cái shell ở đó</span>
-docker build --target build -t api:dbg -f Dockerfile.backend .
+<span class="tok-comment"># Lấy một cái shell ngay TRƯỚC bước hỏng. Ở đây bước đó nằm trong stage build nên phải tách ra:
+# đặt tên phần trên là src, rồi viết FROM src AS build ngay trên dòng RUN đang hỏng</span>
+docker build --target src -t api:dbg -f Dockerfile.backend .
 docker run --rm -it api:dbg sh -c 'ls -la; npx tsc --noEmit | head -3'</code></pre>
 <div class="out">#12 [build 5/6] RUN npm run build
 #12 0.412 &gt; blog@1.0.0 build
@@ -1852,7 +1854,7 @@ total 412
 drwxr-xr-x  12 root root  4096 Aug 22 14:52 .
 src/services/cv/llm/index.ts(42,18): error TS2551: Property 'keyForProvider' …</div>
 <p><code>--target</code> là kỹ thuật đáng nhớ. Hãy dựng lên tới cái tầng NGAY TRƯỚC chỗ hỏng, lấy một cái shell bên trong, rồi chạy câu lệnh hỏng bằng tay — giờ bạn liệt kê được file, kiểm được biến môi trường, và lặp trong vài giây thay vì dựng lại mỗi lần.</p>
-<div class="callout warn"><strong>Hai điều mà ví dụ gọn gàng ở trên không cho thấy.</strong> Thứ nhất, khối tóm tắt dưới <code>&gt; [build 5/6]</code> chỉ giữ khoảng <em>mười dòng CUỐI</em> output của câu lệnh hỏng. Khi câu lệnh in một stack trace dài, dòng lỗi thật đã trôi ra khỏi khối đó. Thứ hai, <code>--target</code> chỉ giúp khi bước hỏng nằm ở một stage <em>SAU</em> stage bạn nhắm tới — <code>--target build</code> vẫn chạy mọi bước của stage <code>build</code>, kể cả chính bước đang hỏng. Nếu câu lệnh hỏng nằm trong đúng stage bạn muốn có shell, hãy tách nó ra một stage riêng trước.</div>
+<div class="callout warn"><strong>Hai điều nên biết về ví dụ trên.</strong> Thứ nhất, khối tóm tắt dưới <code>&gt; [build 5/6]</code> chỉ giữ khoảng <em>mười dòng CUỐI</em> output của câu lệnh hỏng. Khi câu lệnh in một stack trace dài, dòng lỗi thật đã trôi ra khỏi khối đó. Thứ hai, <code>--target</code> chỉ giúp khi bước hỏng nằm ở một stage <em>SAU</em> stage bạn nhắm tới — <code>--target build</code> vẫn chạy mọi bước của stage <code>build</code>, kể cả chính bước đang hỏng. Vì vậy ví dụ trên tách stage ra trước. Không tách thì bạn chỉ nhận lại đúng lỗi cũ và không có ảnh nào.</div>
 <p>Cả hai, đo trên máy Mac của khoá học với một dự án Node nhỏ có <code>src/index.js</code> gọi <code>require('./Auth.routes')</code> trong khi file trên đĩa tên <code>auth.routes.js</code>:</p>
 <pre><code class="language-bash">docker build -t build-demo:1 . 2&gt;&amp;1 | grep -E 'Cannot find|&gt;&gt;&gt;|^ERROR|code:'</code></pre>
 <div class="out">#10 0.240 Error: Cannot find module './Auth.routes'

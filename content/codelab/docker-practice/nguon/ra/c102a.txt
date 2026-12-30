@@ -1,0 +1,25 @@
+### ready
+$ docker compose logs --no-log-prefix db | grep -E 'listening on|running /docker|ready to accept' | sed 's/.*LOG:/LOG:/'
+LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+LOG:  database system is ready to accept connections
+/usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/01.sql
+LOG:  listening on IPv4 address "0.0.0.0", port 5432
+LOG:  listening on IPv6 address "::", port 5432
+LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+LOG:  database system is ready to accept connections
+### again
+$ docker compose exec db ls /docker-entrypoint-initdb.d
+01.sql
+02.sql
+$ docker compose logs --no-log-prefix db | grep -E 'Skipping|running /docker'
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+$ docker compose exec db psql -U postgres -d stock -Atc 'SELECT count(*) FROM shelf'
+0
+### kiem
+$ bash check.sh
+ id 
+----
+ 42
+(1 row)
+
+ĐẠT

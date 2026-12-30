@@ -1,8 +1,8 @@
 // 2.4 Biến môi trường, lệnh chạy và người dùng
 export default [
 { kind:'read', title:['The quotes came along','Dấu nháy đi theo vào trong'], terms:['environment variable'],
-  story:['The app compares the variable MODE with the word demo and says that they are not equal. Trâm is sure that she wrote demo. She prints the file and then the value the container received.',
-    'Ứng dụng so biến MODE với chữ demo và bảo không bằng nhau. Trâm chắc chắn mình đã ghi demo. Bạn ấy in tệp ra, rồi in giá trị mà container nhận được.'],
+  story:['The app compares the variable MODE with the word demo and says that they are not equal. Trâm is sure that she wrote demo. She prints the file, starts the container with it, and prints the value the container received.',
+    'Ứng dụng so biến MODE với chữ demo và bảo không bằng nhau. Trâm chắc chắn mình đã ghi demo. Bạn ấy in tệp ra, chạy container với tệp đó, rồi in giá trị mà container nhận được.'],
   show:'c24a#doc',
   ask:['Why does the comparison fail?','Vì sao phép so sánh sai?'],
   options:[['The quotes in the file are part of the value','Dấu nháy trong tệp đã thành một phần của giá trị'],

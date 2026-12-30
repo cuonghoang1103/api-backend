@@ -94,5 +94,6 @@ npx tsx scripts/codelab-kiem-cham-trinh-duyet.mjs --track docker-practice
 
 `_soat.mjs` báo lỗi thì sửa đề, không nới luật. Bộ kiểm không biết câu nào sai kiến thức, nên còn hai việc phải làm bằng tay:
 
-- Che lời giải rồi giải lại từng đề chỉ từ lời đề.
+- Che lời giải rồi giải lại từng đề chỉ từ lời đề, tốt nhất là nhờ người khác giải. Hay thiếu nhất: tên container, tệp nằm ở đâu và từ đâu mà có, hai máy có cùng loại CPU không, kéo ảnh xong đã tạo lại container chưa.
+- Lời giải chỉ kết luận tới mức output cho thấy. Chưa chắc thì viết "nhiều khả năng" và nói cách kiểm tiếp.
 - Câu nào nói "Docker sẽ làm thế này" mà không có output thật bên cạnh thì chạy thử. Ở ba chương đầu, cách này bắt được một câu sai về cột IMAGE của `docker ps`.

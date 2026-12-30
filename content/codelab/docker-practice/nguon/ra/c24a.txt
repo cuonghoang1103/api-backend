@@ -1,6 +1,8 @@
 ### doc
 $ cat vars.txt
 MODE="demo"
+$ docker run -d --name dkp-c24a-app --env-file vars.txt alpine:3.20 sleep 1d
+bb43803d65a659badb6fd28458e46f28a89dc8bc0c6890fcc653489f1dd89fab
 $ docker exec dkp-c24a-app printenv MODE
 "demo"
 ### kiem

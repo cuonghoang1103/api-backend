@@ -65,6 +65,7 @@ export const PRACTICE_TRACK_BY_COURSE: Readonly<Record<string, string>> = Object
   // Courses (23/12/2026): linux-bash — đọc lệnh bằng mã (máy chấm 'js'), content/codelab/linux-bash-practice.
   'linux-bash': 'linux-bash-practice',
   git: 'git-practice',
+  docker: 'docker-practice',
   // Courses (24/12/2026): rag-vector-search — SQL trên PostgreSQL + pgvector (máy chấm 'sql-pgvector') và Python, content/codelab/rag-practice.
   'rag-vector-search': 'rag-practice',
   // Courses (24/12/2026): ai-agents — Python thuần (máy chấm 'py'), mô hình giả, content/codelab/agents-practice.
@@ -114,6 +115,7 @@ export const PRACTICE_CATALOG: readonly MucDanhMuc[] = Object.freeze([
   { loai: 'course', ten: 'Python', courseSlug: 'python', trackSlug: 'python-practice' },
   { loai: 'course', ten: 'Linux & Bash', courseSlug: 'linux-bash', trackSlug: 'linux-bash-practice' },
   { loai: 'course', ten: 'Git & GitHub', courseSlug: 'git', trackSlug: 'git-practice' },
+  { loai: 'course', ten: 'Docker', courseSlug: 'docker', trackSlug: 'docker-practice' },
   { loai: 'course', ten: 'RAG & Vector Search', courseSlug: 'rag-vector-search', trackSlug: 'rag-practice' },
   { loai: 'course', ten: 'AI Agents', courseSlug: 'ai-agents', trackSlug: 'agents-practice' },
   { loai: 'course', ten: 'Node.js', courseSlug: 'nodejs', trackSlug: 'nodejs-practice' },

@@ -30,6 +30,25 @@ const WF: ModuleToc[] = [
 ];
 
 describe('soChuongCuaModule', () => {
+  it('Docker nối bài học và nhóm theo ba chương', () => {
+    assert.equal(KHOA_CUA_TRACK['docker-practice'], 'docker');
+    const ml = dungMucLuc('docker-practice', [
+      mod(0, 'dk-1-1-container-la-gi', '1.1 What a container is actually made of'),
+      mod(1, 'dk-2-1-docker-run', '2.1 docker run'),
+      mod(2, 'dk-3-1-ten-anh', '3.1 Reading an image name'),
+    ]);
+    assert.deepEqual(ml.nhom.map(g => g.ten), [
+      'Chương 1 — Container & image: mô hình tư duy',
+      'Chương 2 — Chạy container',
+      'Chương 3 — Image & registry',
+    ]);
+    datNgonDich('en');
+    try {
+      assert.equal(tenChuong('docker-practice', 2), 'Chapter 2 — Running containers');
+    } finally {
+      datNgonDich('vi');
+    }
+  });
   it('Git ghép mốc dự án với chương theo số bài trong tên', () => {
     assert.equal(KHOA_CUA_TRACK['git-practice'], 'git');
     const ds = [

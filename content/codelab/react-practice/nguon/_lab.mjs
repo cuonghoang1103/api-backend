@@ -2,7 +2,7 @@ import {build} from './_chung.mjs';
 
 const pkg = JSON.stringify({
   name:'repair-intake',private:true,type:'module',scripts:{dev:'vite',build:'vite build',test:'node --test schema.test.js'},
-  dependencies:{react:'18.3.1','react-dom':'18.3.1','react-hook-form':'7.53.0',zod:'3.23.8','@hookform/resolvers':'3.9.0'},
+  dependencies:{react:'19.3.0','react-dom':'19.3.0','react-hook-form':'7.53.0',zod:'3.23.8','@hookform/resolvers':'3.9.0'},
   devDependencies:{vite:'5.4.21'}
 },null,2);
 const app = `import React from 'react';
@@ -68,7 +68,7 @@ export function lab() {
       'index.html':'Mount point.~Nơi gắn ứng dụng.'
     }},
     'The warehouse team wants to share one validation rule between the form and a later service. The current screen accepts a blank code and a fractional quantity.~Nhóm kho muốn dùng chung luật kiểm giữa form và dịch vụ sau này. Màn hình hiện nhận cả mã trống lẫn số hộp lẻ.',
-    ['Open the folder in VS Code. With Node 22, run npm install and npm run dev. Open the local URL printed by Vite.~Mở thư mục trong VS Code. Dùng Node 22, chạy npm install rồi npm run dev. Mở địa chỉ cục bộ Vite in ra.',
+    ['Open the folder in VS Code. With Node 22.22 or newer, run npm install and npm run dev. Open the local URL printed by Vite.~Mở thư mục trong VS Code. Dùng Node 22.22 trở lên, chạy npm install rồi npm run dev. Mở địa chỉ cục bộ Vite in ra.',
      'Connect the Zod schema with zodResolver. Use onTouched so the first error appears when focus leaves a field.~Nối schema Zod bằng zodResolver. Dùng onTouched để lỗi đầu tiên hiện khi người dùng rời ô.',
      'Trim the code and require three characters. Accept only decimal digits for a quantity from 1 through 8 without leading zeros. Submit the quantity as a number.~Bỏ khoảng trắng hai đầu mã và yêu cầu tối thiểu ba ký tự. Số hộp phải là số nguyên từ 1 đến 8, không có số 0 ở đầu. Khi gửi, chuyển số hộp thành kiểu số.',
      'Check that AB, 2.5 and 9 fail in their own fields. A valid save shows the cleaned code and count. Run npm test for both schema tests, then npm run build and check that Vite writes dist.~Thử AB, 2.5 và 9. Mỗi giá trị phải báo lỗi ở đúng ô. Khi lưu thành công, form hiện mã đã làm sạch và số hộp. Chạy npm test để kiểm hai ca schema rồi chạy npm run build và kiểm tra thư mục dist.'],

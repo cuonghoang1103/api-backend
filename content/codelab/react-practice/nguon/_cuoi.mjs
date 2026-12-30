@@ -6,14 +6,14 @@ const fix=(s,a,b)=>{
   if(!s.includes(a)||a===b) throw Error(a);
   return s.replace(a,()=>b);
 };
-const local = 'Use a fresh folder in VS Code with Node 22. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.~Bạn mở thư mục mới trong VS Code với Node 22. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.';
+const local = 'Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.~Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.';
 const pkg = (deps={},scripts={})=>JSON.stringify({
   name:'react-practice',private:true,type:'module',
   scripts:{test:'vitest run --environment jsdom',...scripts},
-  dependencies:{react:'19.1.1','react-dom':'19.1.1',...deps},
+  dependencies:{react:'19.3.0','react-dom':'19.3.0',...deps},
   devDependencies:{vitest:'3.2.4',jsdom:'26.1.0','@testing-library/react':'16.3.0','@testing-library/dom':'10.4.1','@testing-library/user-event':'14.6.1'}
 },null,2);
-export const router={'react-router':'7.9.4'};
+export const router={'react-router':'8.4.0'};
 export const imports=`import React from 'react';
 import {test, expect, afterEach} from 'vitest';
 import {render, screen, cleanup, act} from '@testing-library/react';

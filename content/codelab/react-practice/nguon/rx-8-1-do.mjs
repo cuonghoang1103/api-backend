@@ -15,7 +15,7 @@ export default mini('8-1-do','5 6 20','M',[
 "Count row events directly when the recorder distinguishes each component.~Bạn đếm trực tiếp sự kiện của dòng nếu bộ ghi phân biệt từng component."
 ],[
 "Read Profiler measurements~Đọc số liệu Profiler",
-"Locate the actualDuration field first. React 19.1.1 reports render time for the profiled subtree in a commit. These samples use fixed numbers.~Bạn xem actualDuration trước. React 19.1.1 báo thời gian render của cây con trong một lần commit. Hai mẫu dùng số cố định.",
+"Locate the actualDuration field first. React 19.3.0 reports render time for the profiled subtree in a commit. These samples use fixed numbers.~Bạn xem actualDuration trước. React 19.3.0 báo thời gian render của cây con trong một lần commit. Hai mẫu dùng số cố định.",
 ["const event={actualDuration:4,baseDuration:18};\nevent.actualDuration","Which value describes this render?~Số nào mô tả lượt render này?","4|18|22|14","The base estimate describes rendering without optimizations. The actual time reflects work performed this time.~Ước tính cơ sở mô tả lượt render khi chưa tối ưu. Thời gian thực phản ánh công việc lần này."],
 ["const phases=['mount','update','update'];\nphases.filter(x=>x==='update').length","How many update commits were recorded?~Có bao nhiêu lần commit cập nhật?","2|3|1|0","Mount is the first appearance. The following two callbacks correspond to separate updates.~Mount là lần xuất hiện đầu. Hai lần gọi sau ứng với hai lần cập nhật riêng."]
 ],[

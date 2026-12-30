@@ -12,7 +12,7 @@ export default lesson('7-1-router','5 6 18','M',[
 'Convert to a number only if the service defines a numeric key and treats the two spellings as equivalent.~Bạn chỉ đổi sang số khi dịch vụ quy định khóa số và coi hai cách viết là một.'
 ],[
 'Route parameters and relative links~Đọc tham số và liên kết tương đối',
-'Inspect the shape of params first. React Router 7.9.4 supplies string values for matched parameters. The two examples illustrate URL rules in JavaScript.~Bạn xem dạng của params trước. React Router 7.9.4 trả chuỗi cho tham số khớp. Hai đoạn JavaScript minh họa quy tắc của URL.',
+'Inspect the shape of params first. React Router 8.4.0 supplies string values for matched parameters. The two examples illustrate URL rules in JavaScript.~Bạn xem dạng của params trước. React Router 8.4.0 trả chuỗi cho tham số khớp. Hai đoạn JavaScript minh họa quy tắc của URL.',
 ["const params={id:'07'};\nparams.id+1",'What will a label using id + 1 show?~Nhãn dùng id + 1 hiện gì?','071|8|08|71','The plus operator joins text here. The string survives even when the parameter only contains digits.~Dấu cộng nối chữ vì id là chuỗi. Chuỗi vẫn giữ nguyên khi tham số chỉ gồm chữ số.'],
 ["const parent='/files/07';\nparent+'/edit'",'A child link points to edit under the current route. Which path should it open?~Liên kết con trỏ tới edit dưới route hiện tại. Khách sẽ tới đâu?','/files/07/edit|/edit|/files/edit|/files/07','A relative child link keeps the matched parent. A leading slash would instead start at the root.~Liên kết tương đối giữ đường dẫn cha đã khớp. Nếu thêm dấu gạch chéo đầu, đường dẫn bắt đầu từ gốc.']
 ],[

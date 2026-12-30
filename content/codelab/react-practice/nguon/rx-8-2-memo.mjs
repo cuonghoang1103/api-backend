@@ -13,7 +13,7 @@ export default create('8-2-memo','4 6 22','M',[
 "A fixed badge fails when the clerk switches to salt. Comparing fresh objects also fails on the initial category.~Nhãn cố định trượt khi nhân viên chuyển sang muối. So hai object mới cũng trượt ở nhóm đầu.",
 "Use a stable object reference if a child needs a group of related fields.~Bạn giữ tham chiếu object ổn định khi component con cần một nhóm trường liên quan.",
 "Memoized props and dependencies~So props và phụ thuộc khi dùng memo",
-"Look at the prop values before the component body. React 19.1.1 memo compares each prop with Object.is by default. These comparisons illustrate that rule.~Bạn xem giá trị props trước thân component. React 19.1.1 memo dùng Object.is cho từng prop theo mặc định. Hai phép so minh họa quy tắc đó.",
+"Look at the prop values before the component body. React 19.3.0 memo compares each prop with Object.is by default. These comparisons illustrate that rule.~Bạn xem giá trị props trước thân component. React 19.3.0 memo dùng Object.is cho từng prop theo mặc định. Hai phép so minh họa quy tắc đó.",
 ["const a={zone:1}, b={zone:1};\nObject.is(a,b)","Can memo reuse the child based on this prop?~Với prop này, memo có thể dùng lại kết quả con không?","false|true|1|undefined","The object references differ. Equal contents alone cannot satisfy the default comparison.~Hai tham chiếu khác nhau. Nội dung bằng nhau chưa đủ cho phép so mặc định."],
 ["const a='A',b='A';\nObject.is(a,b)","Do the dependency values match?~Hai giá trị phụ thuộc có khớp không?","true|false|A|null","The comparison returns true, so the dependency stays the same. A cached calculation can be reused.~Phép so trả true nên phụ thuộc giữ nguyên. React có thể dùng lại phép tính đã lưu."],
 "g",

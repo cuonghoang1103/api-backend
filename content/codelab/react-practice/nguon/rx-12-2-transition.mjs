@@ -13,7 +13,7 @@ export default create('12-2-transition','4 6 21','M',[
 "A constant status fails either the pending or the settled case.~Trạng thái cố định trượt lúc chờ hoặc lúc đã cập nhật.",
 "Use an explicit pending indicator when the user starts a transition with a button.~Bạn dùng chỉ báo chờ riêng khi khách bấm nút khởi động transition.",
 "Urgent input and deferred results~Đọc ô nhập tức thời và kết quả hoãn",
-"Inspect which state controls the field. React 19.1.1 transitions cannot control text inputs. These examples represent two snapshots.~Bạn xem state nào điều khiển ô nhập. Transition trong React 19.1.1 không điều khiển ô chữ. Hai ví dụ biểu diễn hai ảnh chụp.",
+"Inspect which state controls the field. React 19.3.0 transitions cannot control text inputs. These examples represent two snapshots.~Bạn xem state nào điều khiển ô nhập. Transition trong React 19.3.0 không điều khiển ô chữ. Hai ví dụ biểu diễn hai ảnh chụp.",
 ["const snap={input:'abc',deferred:'ab'};\nsnap.input","What should the text field display?~Ô chữ nên hiện gì?","abc|ab|a|empty","The field follows the latest keystroke. Only the expensive dependent view may lag behind.~Ô nhập theo phím vừa gõ. Chỉ phần hiển thị tốn công phụ thuộc nó có thể chậm hơn."],
 ["const snap={input:'abc',deferred:'abc'};\nsnap.input!==snap.deferred","Should the stale indicator remain?~Chỉ báo cũ còn hiện không?","false|true|abc|undefined","The two values now match. The stale indicator can disappear without a separate state update.~Hai giá trị đã khớp. Chỉ báo cũ có thể mất mà không cần cập nhật state khác."],
 "d",

@@ -13,7 +13,7 @@ export default create('12-3-actions','5 6 24','H',[
 "A constant label fails during the pending state or before submission.~Nhãn cố định trượt lúc chờ hoặc trước khi gửi.",
 "Disable the submit control as well when concurrent submissions are undesirable.~Bạn khóa thêm nút gửi nếu không muốn nhiều lượt gửi đồng thời.",
 "Action arguments and optimistic updates~Đọc đối số action và cập nhật lạc quan",
-"Inspect the action signature. React 19.1.1 useActionState supplies previous state before the submitted data. The examples illustrate the ordering and rollback.~Bạn xem chữ ký action. React 19.1.1 useActionState cấp state trước rồi đến dữ liệu gửi. Ví dụ minh họa thứ tự và hoàn tác.",
+"Inspect the action signature. React 19.3.0 useActionState supplies previous state before the submitted data. The examples illustrate the ordering and rollback.~Bạn xem chữ ký action. React 19.3.0 useActionState cấp state trước rồi đến dữ liệu gửi. Ví dụ minh họa thứ tự và hoàn tác.",
 ["const save=(previous,data)=>previous+data.amount;\nsave(2,{amount:3})","Which total does the action return?~Action trả tổng nào?","5|3|2|undefined","The previous count is two and the payload adds three. Swapping the arguments breaks the field read.~Số trước là 2 và dữ liệu thêm 3. Đảo đối số làm hỏng phép đọc trường."],
 ["const confirmed=4, optimistic=5;\nconst ok=false;\nok?optimistic:confirmed","Which count survives rejection?~Số nào còn sau khi bị từ chối?","4|5|0|1","The optimistic value is temporary. The confirmed value remains the source after the action fails.~Giá trị lạc quan chỉ tạm thời. Giá trị đã xác nhận vẫn là nguồn sau khi action thất bại."],
 "c",

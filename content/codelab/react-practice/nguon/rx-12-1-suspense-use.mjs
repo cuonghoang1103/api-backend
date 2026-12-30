@@ -13,7 +13,7 @@ export default create('12-1-suspense-use','5 6 23','M',[
 "A constant placeholder stays visible after the data arrives.~Khung chờ cố định vẫn hiện sau khi có dữ liệu.",
 "Use a Suspense boundary when a supported resource can suspend rendering.~Bạn dùng ranh giới Suspense khi tài nguyên hỗ trợ tạm dừng render.",
 "Promise identity and Suspense~Đọc danh tính promise và Suspense",
-"Inspect who creates the promise. React 19.1.1 use reads a promise and suspends while it is pending. These comparisons model the identity requirement.~Bạn xem nơi tạo promise. React 19.1.1 use đọc promise và tạm dừng khi đang chờ. Các phép so mô phỏng yêu cầu về danh tính.",
+"Inspect who creates the promise. React 19.3.0 use reads a promise and suspends while it is pending. These comparisons model the identity requirement.~Bạn xem nơi tạo promise. React 19.3.0 use đọc promise và tạm dừng khi đang chờ. Các phép so mô phỏng yêu cầu về danh tính.",
 ["const a=Promise.resolve(7),b=Promise.resolve(7);\na===b","Do equal results imply one promise?~Cùng kết quả có nghĩa là cùng promise không?","false|true|7|undefined","Each call creates a new object. Recreating a promise during a retry can make the component suspend again.~Mỗi lời gọi tạo object mới. Tạo promise lại khi render tiếp có thể khiến component chờ lần nữa."],
 ["const cache=new Map([['A',{}]]);\ncache.get('A')===cache.get('A')","Does the second read reuse the object?~Lần đọc thứ hai dùng lại object không?","true|false|A|0","The map returns the same reference for the same key. A stable resource lets React resume with the resolved result.~Map trả cùng tham chiếu cho cùng khóa. Tài nguyên ổn định giúp React tiếp tục với kết quả đã có."],
 "b",

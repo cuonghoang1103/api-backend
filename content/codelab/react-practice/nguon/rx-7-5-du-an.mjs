@@ -15,7 +15,7 @@ export default mini('7-5-du-an','5 7 25','H',[
 "For nested pages use the router’s match result to highlight the corresponding section.~Với trang lồng nhau, bạn dùng kết quả khớp của router để tô sáng mục tương ứng."
 ],[
 "Menu matching and fallback pages~Xét mục menu và trang dự phòng",
-"Check the exact match first. In React Router 7.9.4 NavLink can use end to require a complete path match. The snippets isolate the comparisons.~Bạn kiểm khớp toàn bộ trước. Trong React Router 7.9.4, NavLink có thể dùng end để yêu cầu khớp toàn bộ. Hai đoạn mẫu tách riêng phép so sánh.",
+"Check the exact match first. In React Router 8.4.0 NavLink can use end to require a complete path match. The snippets isolate the comparisons.~Bạn kiểm khớp toàn bộ trước. Trong React Router 8.4.0, NavLink có thể dùng end để yêu cầu khớp toàn bộ. Hai đoạn mẫu tách riêng phép so sánh.",
 ["const path='/staff/7';\npath==='/staff'","Is the list link active with end?~Liên kết danh sách có end còn sáng không?","false|true|7|staff","A detail path has one additional segment. Exact matching excludes the parent list link.~Đường dẫn chi tiết thêm một đoạn. Khớp chính xác loại liên kết danh sách cha."],
 ["const pages=['/','/help'];\npages.find(x=>x==='/old') ?? '404'","What does the fallback display?~Trang dự phòng hiện gì?","404|/|/old|undefined","The search misses both routes. The fallback supplies a useful page for a stale bookmark.~Phép tìm trượt cả hai route. Trang dự phòng giúp khách mở dấu trang cũ."]
 ],[

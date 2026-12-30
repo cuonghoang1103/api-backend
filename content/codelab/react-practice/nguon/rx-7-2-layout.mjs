@@ -12,7 +12,7 @@ export default mini('7-2-layout','4 6 24','H',[
 'For an address supplied by a visitor, validate it against known internal routes before navigating.~Khi khách tự nhập địa chỉ, bạn kiểm với danh sách route nội bộ trước khi chuyển trang.'
 ],[
 'Nested routes and history replacement~Đọc route con và lịch sử chuyển trang',
-'Check the parent layout for Outlet. React Router 7.9.4 renders the matched child there. These JavaScript examples model the visible regions and history.~Bạn xem layout cha có Outlet không. React Router 7.9.4 hiện route con khớp tại đó. Hai đoạn JavaScript mô phỏng vùng hiển thị và lịch sử.',
+'Check the parent layout for Outlet. React Router 8.4.0 renders the matched child there. These JavaScript examples model the visible regions and history.~Bạn xem layout cha có Outlet không. React Router 8.4.0 hiện route con khớp tại đó. Hai đoạn JavaScript mô phỏng vùng hiển thị và lịch sử.',
 ["const shell=['Menu'];\nconst child='Kho';\nshell.concat(child).join(' / ')",'What remains visible when the child changes?~Khi đổi trang con, người dùng thấy gì?','Menu / Kho|Kho|Menu|Trang chủ','The menu is outside the outlet and survives the change. Only the child region switches to Kho.~Menu nằm ngoài Outlet nên vẫn còn. Chỉ vùng con đổi sang Kho.'],
 ["const stack=['/', '/login'];\nstack[1]='/orders';\nstack.at(-2)",'After replace, where does Back lead?~Sau replace, nút Quay lại dẫn tới đâu?','/|/login|/orders|undefined','Replacing the current entry removes the login screen from this history. Pushing would leave it one step back.~Thay mục hiện tại loại màn hình đăng nhập khỏi lịch sử này. Nếu thêm mục mới thì Quay lại sẽ gặp trang đăng nhập.']
 ],[

@@ -13,7 +13,7 @@ export default create('8-3-lazy','5 5 18','M',[
 "A permanent loading label never yields to the report. The second check catches that.~Nhãn chờ cố định không nhường chỗ cho báo cáo. Ca thứ hai phát hiện lỗi đó.",
 "For a lazy module use a Suspense fallback around the part that can wait.~Với module tải lười, bạn đặt fallback của Suspense quanh phần có thể chờ.",
 "Dynamic imports and fallback regions~Đọc import động và vùng chờ",
-"Inspect the import site first. React 19.1.1 lazy calls its loader when the component first renders. The JavaScript examples model the request and visible regions.~Bạn xem chỗ import trước. React 19.1.1 lazy gọi hàm tải khi component render lần đầu. Hai ví dụ mô phỏng yêu cầu và vùng hiển thị.",
+"Inspect the import site first. React 19.3.0 lazy calls its loader when the component first renders. The JavaScript examples model the request and visible regions.~Bạn xem chỗ import trước. React 19.3.0 lazy gọi hàm tải khi component render lần đầu. Hai ví dụ mô phỏng yêu cầu và vùng hiển thị.",
 ["const open=false;\nopen ? 'load' : 'skip'","Does a closed lazy panel request its module?~Khung tải lười đang đóng có yêu cầu module không?","skip|load|both|error","The branch never renders the panel. Declaring the lazy component alone does not request the module.~Nhánh này chưa render khung. Chỉ khai báo component lazy chưa gửi yêu cầu."],
 ["const waiting=true;\n['Menu', waiting?'Chờ':'Bảng'].join(' ')","What remains outside the boundary?~Ngoài ranh giới còn thấy gì?","Menu Chờ|Chờ|Menu Bảng|Bảng","The menu is outside the waiting region. Only its sibling is replaced by the fallback.~Menu nằm ngoài vùng chờ. Fallback chỉ thay phần bên cạnh."],
 "e",

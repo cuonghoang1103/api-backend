@@ -13,7 +13,7 @@ export default create('11-3-strict-mode-ref','5 6 20','M',[
 "Counting setups alone fails when the first listener has been removed.~Chỉ đếm lượt đăng ký sẽ trượt khi bộ đầu đã gỡ.",
 "Use a Set of live callbacks to detect duplicate subscriptions in a fixture.~Bạn dùng Set chứa callback còn hoạt động để phát hiện đăng ký trùng trong dữ liệu thử.",
 "Strict Mode and ref writes~Đọc Strict Mode và thao tác ghi ref",
-"Inspect the cleanup between setups. React 19.1.1 StrictMode at the root adds a development-only effect cycle. The examples model its consequences.~Bạn xem bước dọn giữa hai lần đăng ký. React 19.1.1 StrictMode ở gốc thêm một chu kỳ effect khi phát triển. Ví dụ mô phỏng hệ quả.",
+"Inspect the cleanup between setups. React 19.3.0 StrictMode at the root adds a development-only effect cycle. The examples model its consequences.~Bạn xem bước dọn giữa hai lần đăng ký. React 19.3.0 StrictMode ở gốc thêm một chu kỳ effect khi phát triển. Ví dụ mô phỏng hệ quả.",
 ["const events=[1,-1,1];\nevents.reduce((a,b)=>a+b,0)","How many live listeners remain?~Còn bao nhiêu bộ lắng nghe?","1|2|3|0","Setup adds one, cleanup removes it and setup adds one again. The net count is one.~Đăng ký thêm 1, dọn bỏ 1 rồi đăng ký lại 1. Tổng còn 1."],
 ["const ref={current:0};\nconst label=ref.current;\nref.current++;\nlabel","Does the displayed snapshot change immediately?~Giá trị đã hiển thị đổi ngay không?","0|1|2|undefined","The label captured zero. A ref write alone does not schedule another render.~Nhãn đã giữ 0. Chỉ ghi ref không lên lịch render mới."],
 "b",

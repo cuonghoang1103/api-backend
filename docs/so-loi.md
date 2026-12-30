@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Web — 21 video đã sửa từ 26/12 mà bài học vẫn phát bản cũ (WEB-94)
+- Triệu chứng: 21 bài (CKA, Kubernetes, Java Core, AWS, React Native, tiếng Anh) phát bản video dựng trước 26/12.
+- Nguyên nhân: việc tự gắn video ghi vào `content/course-videos/*.mjs` ở cây chính, còn bản lên web lấy từ nhánh gộp theo ngày; bộ kiểm chỉ hỏi "bài có video chưa", không hỏi "có phải bản mới nhất không".
+- Cách sửa: đổi 21 địa chỉ sang bản mới, làm lại thời lượng và phụ đề (commit cùng mục này).
+- Ảnh hưởng: người học xem bản cũ thêm bốn ngày, tiến độ không đổi.
+- Bài học: trước mỗi đợt lên web so địa chỉ video của nhánh với bản mới nhất ở máy dựng, không chỉ đếm bài thiếu.
+
 ### 30/12/2026 — Web — Khoá Linux: script deploy bài 7.5 báo thành công khi build hỏng, bài 5.3 thiếu cách tìm next-server (WEB-93)
 - **Triệu chứng:** Theo bài 7.5, `docker build` lỗi mà script vẫn đi tiếp rồi in "đã deploy". Theo bài 5.3, `lsof -ti:3000` trả rỗng trong khi Next.js đang giữ cổng.
 - **Nguyên nhân:** `s07-viet-script-production.mjs`: `set -e` tắt bên trong `$( )` nên hàm `build_and_push` luôn tới `printf` cuối. `s05-tien-trinh-tin-hieu.mjs`: `lsof` 4.99.4 trên Ubuntu 26.04 bỏ qua tiến trình có tên bị cắt ngay sau dấu mở ngoặc.

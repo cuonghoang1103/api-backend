@@ -4374,7 +4374,7 @@
         {"t":998.08,"vi":"Bài sau: họp với khách, xin nhắc lại, xác nhận, không đồng ý lịch sự, và chốt việc."}
       ]
     },
-    "tak-6-3-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/06-standup-demo-hop/06-03-hop-84a4e7af.mp4","durationSec":1088.38,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c27adbcc4c5ff8d6","etag":"3db39f8050c3eb9dffa9e3d694bc4402","kichThuoc":247218821,"giay":1094,"goc":1797956298000,"noiDung":"67ff38e367b7fb63"},
+    "tak-6-3-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/06-standup-demo-hop/06-03-hop-f92bb671.mp4","durationSec":1088.38,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c27adbcc4c5ff8d6","etag":"815165b67effb2bdc0f62c16b34e4119","kichThuoc":247282126,"giay":1094,"goc":1798281458000,"noiDung":"308bbc179284b329"},
       "parts": [
         {"t":0,"den":179.73,"ten":"Họp tuần với khách LabFlow"},
         {"t":179.73,"den":307.28,"ten":"An đọc lại con số hai kiểu"},

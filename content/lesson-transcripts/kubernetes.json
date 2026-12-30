@@ -3509,7 +3509,7 @@
         {"t":1598.5,"vi":"Hẹn gặp bạn ở Chương 11: Dự án cuối khoá, đưa trọn vẹn ứng dụng đặt lịch lên Kubernetes."}
       ]
     },
-    "k8s-11-1-chuyen-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-01-chuyen-doi-9c7e2e0f.mp4","durationSec":1449.99,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a716884481b470d5","etag":"ad1f157c9ba96cc4bc0316b1fb819abb","kichThuoc":109298282,"giay":1455,"goc":1798018293531,"noiDung":"a070cc0626d211e3"},
+    "k8s-11-1-chuyen-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-01-chuyen-doi-794d1d47.mp4","durationSec":1449.99,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a716884481b470d5","etag":"16d8e4077f367e4a0077f1cda2eabb35","kichThuoc":109440706,"giay":1455,"goc":1798267289000,"noiDung":"b8f83041ad9ce2e7"},
       "parts": [
         {"t":0,"den":94.98,"ten":"Ôn chương trước · hôm nay · Chuyển nhà, không phải photo"},
         {"t":94.98,"den":187.37,"ten":"Năm bước dựng từ nền lên · Kiểm kê 37 khoá Compose"},

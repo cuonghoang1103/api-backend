@@ -166,7 +166,7 @@
         {"t":1249.55,"vi":"Bài sau, bài 0.2: mình cùng làm lab Mục 0 kiểm chứng trọn vẹn ba máy ảo và cụm kind cho Mốc dự án số 0."}
       ]
     },
-    "cka-0-2-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/00-vi-sao-quan-tri-cum/00-04-ho-so-san-sang-moc-0-ca0dc933.mp4","durationSec":1552.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8c7043e379d5e61b","etag":"41a63a822f9f5e712cfabbe54e575e83","kichThuoc":106389413,"giay":1558,"goc":1797474614731,"noiDung":"8d17392d564b3160"},
+    "cka-0-2-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/00-vi-sao-quan-tri-cum/00-04-ho-so-san-sang-moc-0-8e21c0c6.mp4","durationSec":1552.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8c7043e379d5e61b","etag":"21c5c13a571076731e07e6e9f8e4e8c0","kichThuoc":105191517,"giay":1558,"goc":1798274269000,"noiDung":"6bcd3fd45d12fc14"},
       "parts": [
         {"t":0,"den":105.65,"ten":"Ôn bài trước · hôm nay"},
         {"t":105.65,"den":234.3,"ten":"Sáu khái niệm gặp ngay ở bộ chấm"},
@@ -972,7 +972,7 @@
         {"t":1666.37,"vi":"Bài sau, bài 1.2: mở nắp kube-apiserver — đường đi một yêu cầu qua xác thực, phân quyền, admission và mười bảy cờ cốt lõi."}
       ]
     },
-    "cka-1-2-apiserver": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/01-control-plane-tu-ben-trong/01-02-apiserver-de140f3c.mp4","durationSec":1716.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4d4f115352870455","etag":"32280aadbdf83912d3bdaf71ed6ced06","kichThuoc":163444626,"giay":1722,"goc":1797471940936,"noiDung":"48e59b59eb1ddb13"},
+    "cka-1-2-apiserver": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/01-control-plane-tu-ben-trong/01-02-apiserver-a7da455e.mp4","durationSec":1716.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4d4f115352870455","etag":"71ef4321dd3779a83f7d456882a11ed2","kichThuoc":122767967,"giay":1722,"goc":1798276114000,"noiDung":"048ee475aef3bff5"},
       "parts": [
         {"t":0,"den":80.88,"ten":"Ôn bài trước · hôm nay · Quầy lễ tân duy nhất của cụm"},
         {"t":80.88,"den":179.74,"ten":"Đường đi một request: sáu chặng"},
@@ -1185,7 +1185,7 @@
         {"t":1708.69,"vi":"Hẹn gặp bạn ở Bài 1.3: etcd, sổ cái duy nhất của cụm Kubernetes."}
       ]
     },
-    "cka-1-3-etcd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/01-control-plane-tu-ben-trong/01-03-etcd-bf3baa75.mp4","durationSec":1895.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2befe3e9a7c1ad14","etag":"c66cf2feabe54f72f5ae8e789cf18c92","kichThuoc":175016873,"giay":1901,"goc":1797477505764,"noiDung":"736e375ca29edfcc"},
+    "cka-1-3-etcd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/01-control-plane-tu-ben-trong/01-03-etcd-20f201c2.mp4","durationSec":1895.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2befe3e9a7c1ad14","etag":"31c74ab605f36a482674ca1a35297923","kichThuoc":135025436,"giay":1901,"goc":1798275996000,"noiDung":"e3618bac0617cd45"},
       "parts": [
         {"t":0,"den":93.61,"ten":"Ôn bài trước · hôm nay · Hội đồng quá bán & bốn trụ cột"},
         {"t":93.61,"den":175.52,"ten":"Kho khoá–giá trị có phiên bản (MVCC)"},
@@ -1426,7 +1426,7 @@
         {"t":1884.92,"vi":"Hẹn gặp bạn ở Bài 1.4: scheduler và controller-manager, hai bộ phận đọc và ghi vào cuốn sổ cái này mỗi giây."}
       ]
     },
-    "cka-1-4-scheduler-controller": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/01-control-plane-tu-ben-trong/01-04-scheduler-controller-935fb453.mp4","durationSec":1588.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c379b6c9b634a37b","etag":"89a2f45e2b278cae50a32ea060f5d7af","kichThuoc":151053553,"giay":1594,"goc":1797497803155,"noiDung":"02fdadef09467a8a"},
+    "cka-1-4-scheduler-controller": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/01-control-plane-tu-ben-trong/01-04-scheduler-controller-19646b1b.mp4","durationSec":1588.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c379b6c9b634a37b","etag":"6f1e07fd0339afb6044c6583456a6768","kichThuoc":115646196,"giay":1594,"goc":1798274270564,"noiDung":"26bd405a53d7e7bb"},
       "parts": [
         {"t":0,"den":90.83,"ten":"Ôn bài trước · hôm nay"},
         {"t":90.83,"den":166.9,"ten":"kube-scheduler: lọc, chấm điểm & ghi nodeName"},
@@ -3351,7 +3351,7 @@
         {"t":1464.1,"vi":"Bài sau, Bài 10.7: Bài kiểm tra chương 10 để chốt trọn mảng gỡ lỗi cụm trước khi sang Chương 11."}
       ]
     },
-    "cka-11-1-addon-helm-kustomize": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/11-mo-rong-cum/11-01-addon-helm-kustomize-5426dfca.mp4","durationSec":1721.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"69ecdcfea0920a15","etag":"d50e0274f38dbd9d4c404f15fb67eb2d","kichThuoc":160178287,"giay":1726,"goc":1797831355500,"noiDung":"e6f244f726e9c226"},
+    "cka-11-1-addon-helm-kustomize": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/11-mo-rong-cum/11-01-addon-helm-kustomize-353aa1f4.mp4","durationSec":1721.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"69ecdcfea0920a15","etag":"5d76f88a3be09446473dc12f39c24ce3","kichThuoc":113903203,"giay":1726,"goc":1798281750000,"noiDung":"ac35d9e11e88922e"},
       "parts": [
         {"t":0,"den":102.5,"ten":"Ôn bài trước · hôm nay"},
         {"t":102.5,"den":198.25,"ten":"Bản đồ trách nhiệm năm tầng & bảy add-on"},
@@ -3963,7 +3963,7 @@
         {"t":1522.16,"vi":"Bài sau, bài 11.4: Lab chương mười một và hoàn thiện Mốc dự án mười một cho cụm LabFlow."}
       ]
     },
-    "cka-11-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/11-mo-rong-cum/11-04-lab-ho-so-mo-rong-6b052e3b.mp4","durationSec":1603.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4b8728fda9318ad2","etag":"d7c41c749147f0e3bf3bfbbddbf4232b","kichThuoc":116004293,"giay":1609,"goc":1797839610865,"noiDung":"8c5e7833ff961013"},
+    "cka-11-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/11-mo-rong-cum/11-04-lab-ho-so-mo-rong-d0b55607.mp4","durationSec":1603.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4b8728fda9318ad2","etag":"d58007d70a32d899f16012bb480f613f","kichThuoc":112000282,"giay":1609,"goc":1798282228000,"noiDung":"9427a92c0f91cedf"},
       "parts": [
         {"t":0,"den":106.55,"ten":"Ôn bài trước · hôm nay"},
         {"t":106.55,"den":269.69,"ten":"Lỗi sống ở chỗ nối · 4 bước làm · Bản đồ 15 phép kiểm chéo"},
@@ -9084,7 +9084,7 @@
         {"t":1487.98,"vi":"Bài sau, Bài 4.6: lab chương bốn và mốc dự án bốn, tự động hoá sao lưu etcd theo lịch và khôi phục thực chiến."}
       ]
     },
-    "cka-4-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/04-etcd/04-06-lab-etcd-moc-4-24c7e504.mp4","durationSec":1323.56,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9355bb63f7b41caa","etag":"7212ee3c005dff3af8d77c17c8894686","kichThuoc":94954091,"giay":1329,"goc":1797845531176,"noiDung":"d37bbcbc2d55d2b5"},
+    "cka-4-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/04-etcd/04-06-lab-etcd-moc-4-9c6b8d98.mp4","durationSec":1323.56,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9355bb63f7b41caa","etag":"34821ebff3eac62ba319fc95b11a4934","kichThuoc":112817691,"giay":1329,"goc":1798276174000,"noiDung":"5aa43bf57e41f9fc"},
       "parts": [
         {"t":0,"den":108.5,"ten":"Ôn chương 4 · hôm nay · Đề bài: ticket buổi diễn tập"},
         {"t":108.5,"den":218.45,"ten":"Hồ sơ 3 tệp & mái nhà 5 tầng · Chương trình 01: hồ sơ tốt"},
@@ -9690,7 +9690,7 @@
         {"t":1623.26,"vi":"Hẹn gặp bạn ở bài 5.3: cấp quyền cho một người dùng thật qua CSR."}
       ]
     },
-    "cka-5-3-nguoi-dung-csr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/05-pki-va-bao-mat-control-plane/05-03-nguoi-dung-csr-35457f84.mp4","durationSec":1496.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9eecada4b800a98e","etag":"9a78fe067c1952abb8159d6e3b044d41","kichThuoc":111419134,"giay":1502,"goc":1798078816000,"noiDung":"1e533403877ab645"},
+    "cka-5-3-nguoi-dung-csr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/05-pki-va-bao-mat-control-plane/05-03-nguoi-dung-csr-59a13ac1.mp4","durationSec":1496.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9eecada4b800a98e","etag":"fe4b13639dcde768502ada2fdbb85abb","kichThuoc":101077900,"giay":1502,"goc":1798274036000,"noiDung":"46a59560cd5b4457"},
       "parts": [
         {"t":0,"den":91.29,"ten":"Ôn bài trước · hôm nay · Bìa · ẩn dụ toà nhà"},
         {"t":91.29,"den":205.85,"ten":"Không có đối tượng User · Bản đồ sáu bước, hai bên"},
@@ -10082,7 +10082,7 @@
         {"t":1714.5,"vi":"Hẹn gặp bạn ở bài 5.5: audit log và mã hoá Secret trong etcd, hoàn thiện lớp bằng chứng cho toàn cụm."}
       ]
     },
-    "cka-5-5-audit-ma-hoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/05-pki-va-bao-mat-control-plane/05-05-audit-ma-hoa-72dd6b17.mp4","durationSec":1731.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"955d64c8042c68a8","etag":"e6778a0fd0d6e9235c53f03c22d9e63e","kichThuoc":175718416,"giay":1736,"goc":1797884876288,"noiDung":"f0f2054468361e9a"},
+    "cka-5-5-audit-ma-hoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/05-pki-va-bao-mat-control-plane/05-05-audit-ma-hoa-f096bd3e.mp4","durationSec":1731.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"955d64c8042c68a8","etag":"ca5d7f62eaca5bc59d858fed306952b0","kichThuoc":133373135,"giay":1736,"goc":1798276998000,"noiDung":"e66145456955a707"},
       "parts": [
         {"t":0,"den":107.58,"ten":"Ôn bài trước · hôm nay · Bìa · camera sổ khách và két sắt"},
         {"t":107.58,"den":185.64,"ten":"Bốn giai đoạn và bốn mức ghi audit"},
@@ -10668,7 +10668,7 @@
         {"t":1475.28,"vi":"Hẹn gặp bạn ở bài sau, bài 6.2: chọn và vận hành CNI với Calico, Cilium, Flannel và chế độ Cilium thay kube-proxy."}
       ]
     },
-    "cka-6-2-calico-cilium": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/06-mang-cua-cum/06-02-calico-cilium-9746815d.mp4","durationSec":1600.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ece223829db715c9","etag":"61670afd29ecb183026fab6e0d8f0db0","kichThuoc":155814553,"giay":1606,"goc":1797895303887,"noiDung":"3201449e2581fc79"},
+    "cka-6-2-calico-cilium": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/06-mang-cua-cum/06-02-calico-cilium-dea6a2ae.mp4","durationSec":1600.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ece223829db715c9","etag":"56999925c399b1d0d3c121777389de9c","kichThuoc":108694620,"giay":1606,"goc":1798275742898,"noiDung":"c514212125f90982"},
       "parts": [
         {"t":0,"den":99.95,"ten":"Ôn bài trước · hôm nay"},
         {"t":99.95,"den":244.35,"ten":"Ba CNI, bốn việc: định vị trước khi so sánh"},
@@ -12793,7 +12793,7 @@
         {"t":1346.16,"vi":"Hẹn gặp bạn ở bài sau, bài 7.7: kiểm tra chương bảy với tám câu hỏi tình huống về lập lịch."}
       ]
     },
-    "cka-8-1-resource-quota": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/08-tai-nguyen-han-muc/08-01-resource-quota-3dee6be2.mp4","durationSec":1519.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"567b00b4e4962e43","etag":"8e25bd40315c2624d31d327bb7c63cef","kichThuoc":146186405,"giay":1525,"goc":1797892190834,"noiDung":"4be9d289fab4be29"},
+    "cka-8-1-resource-quota": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/08-tai-nguyen-han-muc/08-01-resource-quota-22a3c644.mp4","durationSec":1519.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"567b00b4e4962e43","etag":"fb7a8bb2f32d799200a23c5d83697ca0","kichThuoc":105354941,"giay":1525,"goc":1798276533000,"noiDung":"0d5221e574663d74"},
       "parts": [
         {"t":0,"den":103.74,"ten":"Ôn bài trước · hôm nay"},
         {"t":103.74,"den":259.23,"ten":"Đường đi request: 6 trạm vào etcd"},
@@ -14590,7 +14590,7 @@
         {"t":1430.63,"vi":"Hẹn gặp bạn ở bài 9.4, lab chương chín, áp toàn bộ lưu trữ vào mốc dự án LabFlow."}
       ]
     },
-    "cka-9-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/09-luu-tru/09-04-lab-ho-so-luu-tru-4d156c40.mp4","durationSec":1423.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cbf41607afa35b71","etag":"8e029cf371dd517deaa6f65ee02a0bb6","kichThuoc":100765889,"giay":1428,"goc":1797936764738,"noiDung":"8a432ad7732ace13"},
+    "cka-9-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/09-luu-tru/09-04-lab-ho-so-luu-tru-d7c21815.mp4","durationSec":1423.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cbf41607afa35b71","etag":"1994543eb188f370ba97d1241f95ca2a","kichThuoc":96662048,"giay":1428,"goc":1798282454000,"noiDung":"4750b3a9ae424a19"},
       "parts": [
         {"t":0,"den":113.92,"ten":"Ôn bài trước · hôm nay · Đề bài LAB-9 và năm tệp hồ sơ"},
         {"t":113.92,"den":249.79,"ten":"Năm chính sách và năm cổng PVC"},

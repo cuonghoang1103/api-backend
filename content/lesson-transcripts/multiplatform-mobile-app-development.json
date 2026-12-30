@@ -6410,7 +6410,7 @@
         {"t":1346.36,"vi":"Học xong bài 1.6 rồi, bạn bấm liên kết Phòng thực hành dưới video để luyện tập, rồi sang bài 1.7 về StyleSheet và Flexbox nhé."}
       ]
     },
-    "mma301-d1-7-stylesheet-flexbox": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-07-stylesheet-flexbox-649dc52e.mp4","durationSec":1376.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e4c3cf96dfcc7cde","etag":"9dab35bbc32c5995ea86e143f7712dfa","kichThuoc":110231268,"giay":1381,"goc":1797994156000,"noiDung":"655e7baa14ad57dd"},
+    "mma301-d1-7-stylesheet-flexbox": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-07-stylesheet-flexbox-15d6d9c4.mp4","durationSec":1376.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e4c3cf96dfcc7cde","etag":"0d7c3f322040e303047ac3fc76125610","kichThuoc":110670368,"giay":1381,"goc":1798273980000,"noiDung":"ae1a2b1e17945519"},
       "parts": [
         {"t":0,"den":85.51,"ten":"Ôn nhanh · bản đồ bài 1.7"},
         {"t":85.51,"den":164.47,"ten":"7 khác biệt giữa CSS web và React Native"},
@@ -7820,7 +7820,7 @@
         {"t":1543.83,"vi":"Xong bài Context API rồi, bạn vào phòng thực hành ngay dưới video làm bài tập cho chắc tay, rồi sang bài 3.5 học Redux Toolkit nhé."}
       ]
     },
-    "mma301-d3-5-redux-toolkit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-05-redux-toolkit-296cff7f.mp4","durationSec":1417.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8433d3a6bd63825e","etag":"8a82912703ae46d20d924fc09741f03c","kichThuoc":117434799,"giay":1423,"goc":1797993958000,"noiDung":"b78a8b7c4e63d5dc"},
+    "mma301-d3-5-redux-toolkit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-05-redux-toolkit-99931a05.mp4","durationSec":1417.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8433d3a6bd63825e","etag":"4ac9f1bf37d24e938ce5bc9248b05754","kichThuoc":115321313,"giay":1423,"goc":1798272882513,"noiDung":"ac4a5772e4aa0db7"},
       "parts": [
         {"t":0,"den":102.7,"ten":"Ôn bài 3.4 · hôm nay · Vì sao cần Redux?"},
         {"t":102.7,"den":184.74,"ten":"Ẩn dụ két sắt & 5 khái niệm lõi"},

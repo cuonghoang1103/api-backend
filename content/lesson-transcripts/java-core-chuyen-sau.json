@@ -9012,7 +9012,7 @@
         {"t":1393.47,"vi":"Bạn bấm phần thực hành ngay dưới video làm đủ năm thí nghiệm chuẩn bị Mốc ba CTCache, rồi sang bài ba chấm tư mổ xẻ ConcurrentHashMap nhé."}
       ]
     },
-    "jvc-3-4-concurrenthashmap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/03-collections-from-the-inside/03-04-concurrenthashmap-d2080b98.mp4","durationSec":1756.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"904accffd28d9426","etag":"aedccc2499d004aaca79aec50fc9b3c8","kichThuoc":185741382,"giay":1762,"goc":1797558672977,"noiDung":"a890a676097700ad"},
+    "jvc-3-4-concurrenthashmap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/03-collections-from-the-inside/03-04-concurrenthashmap-f13c2e1b.mp4","durationSec":1756.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"904accffd28d9426","etag":"972b059f56f1a12c1f51df14debc70e0","kichThuoc":127778894,"giay":1762,"goc":1798281464000,"noiDung":"5189589afae899b3"},
       "parts": [
         {"t":0,"den":105.2,"ten":"Ôn nhanh 3.3 · hôm nay"},
         {"t":105.2,"den":251.87,"ten":"Tiến hoá khoá: một khoá, 16 segment, tới từng ngăn"},
@@ -13609,7 +13609,7 @@
         {"t":1642,"vi":"Bài tám chấm bốn tới, ta mở khoá ReentrantLock, Condition, ReadWriteLock, StampedLock và giải phẫu tận lõi AQS từ mã nguồn JDK."}
       ]
     },
-    "jvc-8-4-lock-aqs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/08-concurrency-1-threads-the-memory-model-a/08-04-lock-aqs-4631cbfb.mp4","durationSec":1927.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1ea7c11fc9bec783","etag":"0f6c3cbc1b6940fa8466ddb8bc161bfb","kichThuoc":219105419,"giay":1933,"goc":1797559791259,"noiDung":"9880c06c2ffd5309"},
+    "jvc-8-4-lock-aqs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/08-concurrency-1-threads-the-memory-model-a/08-04-lock-aqs-394f42a6.mp4","durationSec":1927.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1ea7c11fc9bec783","etag":"d70e247c9314ba30b689a0ef6cfc0d73","kichThuoc":154936230,"giay":1933,"goc":1798279964000,"noiDung":"6424eb3b7c1a70ec"},
       "parts": [
         {"t":0,"den":125.38,"ten":"Ôn nhanh · hôm nay · Cửa khách sạn hay quầy bốc số?"},
         {"t":125.38,"den":208.82,"ten":"Mã nguồn JDK 21: NonfairSync vs FairSync"},

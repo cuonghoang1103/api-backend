@@ -3850,7 +3850,7 @@
         {"t":1109.54,"vi":"Bài sau, 5.3, mình tái dùng chính API đã kiểm cho ứng dụng di động React Native, rồi thực chiến ở Lab Chương 5."}
       ]
     },
-    "wdp301-d5-3-client-react-native": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/05-tinh-nang-loi/05-03-client-react-native-67745da2.mp4","durationSec":1473.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4545cad4940f708c","etag":"ff887f8b78b6624f78c43f2bd398111c","kichThuoc":114762372,"giay":1479,"goc":1797994141000,"noiDung":"fdc4f49e933c7992"},
+    "wdp301-d5-3-client-react-native": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/05-tinh-nang-loi/05-03-client-react-native-846bb253.mp4","durationSec":1473.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4545cad4940f708c","etag":"b4d3a8676f6f3684a3280cf6e95deda5","kichThuoc":115261559,"giay":1479,"goc":1798276535000,"noiDung":"abd95aec3324ac8b"},
       "parts": [
         {"t":0,"den":141.08,"ten":"Ôn bài 5.2 · mở đầu 5.3"},
         {"t":141.08,"den":240.64,"ten":"Mô phỏng 3D: một cầu dao, gói shared"},

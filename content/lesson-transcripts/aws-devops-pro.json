@@ -7347,7 +7347,7 @@
         {"t":954.08,"vi":"Hẹn gặp bạn ở bài 7.5: tự động hoá xử lý sự cố bảo mật với EventBridge và Systems Manager."}
       ]
     },
-    "adp-7-5-kms-van-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/07-bao-mat-iam-kms/07-05-kms-van-hanh-827a5f19.mp4","durationSec":1090.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6b1d5ed837b93389","etag":"586250d7492cf975284dcbebf2361c9a","kichThuoc":76419799,"giay":1096,"goc":1797447284736,"noiDung":"7609ed98c9cfca7a"},
+    "adp-7-5-kms-van-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/07-bao-mat-iam-kms/07-05-kms-van-hanh-a4b3eb38.mp4","durationSec":1090.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6b1d5ed837b93389","etag":"4ca825386642910c66147aaff8d13781","kichThuoc":75357682,"giay":1096,"goc":1798276710816,"noiDung":"1dd46785e708995c"},
       "parts": [
         {"t":0,"den":84.74,"ten":"Ôn bài trước · hôm nay"},
         {"t":84.74,"den":185.64,"ten":"Bốn trụ cột của bài hôm nay"},
@@ -8068,7 +8068,7 @@
         {"t":1107.82,"vi":"Hẹn gặp bạn ở Bài 8.5 về quản trị chi phí và chiến lược gắn thẻ đa tài khoản."}
       ]
     },
-    "adp-8-5-chi-phi-tag": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/08-da-tai-khoan-va-quan-tri/08-05-chi-phi-tag-1f6fece6.mp4","durationSec":976.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"99c8ba75d8d1b706","etag":"d40d5ba36511aa5b412d20417dae3f82","kichThuoc":72737187,"giay":981,"goc":1797443748079,"noiDung":"93809bd3777e3427"},
+    "adp-8-5-chi-phi-tag": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/08-da-tai-khoan-va-quan-tri/08-05-chi-phi-tag-803e1503.mp4","durationSec":976.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"99c8ba75d8d1b706","etag":"fc8158fcd17b3f9bc71ee104ba387357","kichThuoc":68167529,"giay":981,"goc":1798277690000,"noiDung":"5245aa7f5bb382e9"},
       "parts": [
         {"t":0,"den":145.94,"ten":"Ôn bài trước · hôm nay"},
         {"t":145.94,"den":283.21,"ten":"Chuẩn hoá nhãn bằng Tag Policy"},

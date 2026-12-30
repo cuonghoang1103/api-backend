@@ -3,6 +3,12 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-system-design/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-06T19:38. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import G06_1 from './giang/sysd-06-1.mjs';
+import G06_2 from './giang/sysd-06-2.mjs';
+import G06_3 from './giang/sysd-06-3.mjs';
+import G06_4 from './giang/sysd-06-4.mjs';
+import G06_5 from './giang/sysd-06-5.mjs';
+
 export default {
   title: "Chapter 6 — Case study: news feed and notifications|||Chương 6 — Case study: news feed và thông báo",
   description: "Nếu đã học api-design Ch11.3: fan-out ở mức ý tưởng — ở đây là fan-out lai, xếp hạng và hệ thông báo đa kênh.",
@@ -14,6 +20,7 @@ export default {
       isFreePreview: true,
       description: "Thiết kế lược đồ CSDL quan hệ + đồ thị theo dõi + transactional outbox, định lượng phân phối đuôi dài và chọn ngưỡng fan-out lai cho bảng tin quy mô 10 triệu DAU (kèm xử lý người nổi tiếng triệu follower và chống rung lắc ngưỡng).",
       content: `
+${G06_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 6 · Lesson 6.1 · Case study: news feed and notifications</span>
 <h2>Data model and the fan-out decision: when to push, when to pull, and how to pick the hybrid threshold</h2>
@@ -1119,6 +1126,7 @@ node chay/sysd-6-1-mo-hinh-feed/03-mo-phong-hang-doi-nguoi-noi-tieng-va-hysteres
       isFreePreview: true,
       description: "Thiết kế lưu trữ timeline trên Redis Sorted Set ở quy mô lớn (listpack vs skiplist, bẫy float64 53-bit với Snowflake, Lua nguyên tử, volatile-lru), phân trang bằng cursor tổ hợp (thời gian + ID) ký HMAC xuyên ranh giới nóng–lạnh và phục hồi feed chống giẫm đạp cho người dùng ngủ.",
       content: `
+${G06_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 6 · Lesson 6.2 · Case study: news feed and notifications</span>
 <h2>Storing and paginating feeds at scale: Redis Sorted Sets, composite (time + ID) cursors, and dormant-user recovery</h2>
@@ -2060,6 +2068,7 @@ node chay/sysd-6-2-luu-feed/03-cursor-thoi-gian-id-va-backfill.mjs</code></pre>
       isFreePreview: true,
       description: "Thiết kế hệ thống xếp hạng bảng tin production: tín hiệu tương tác dương và âm, kiến trúc 2 tầng offline + online trong ngân sách 150 ms, phân trang bằng Session Snapshot và phòng thủ 5 lớp chống click farm, rage-bait.",
       content: `
+${G06_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 6 · Lesson 6.3 · Case study: news feed and notifications</span>
 <h2>Ranking feeds at scale: engagement signals, offline vs. online scoring, and stopping spam from hijacking the top</h2>
@@ -3203,6 +3212,7 @@ node chay/sysd-6-3-xep-hang/03-chong-spam-va-click-farm.mjs</code></pre>
       isFreePreview: true,
       description: "Thiết kế hệ thông báo đa kênh ở quy mô lớn với con số chi phí, lược đồ tuỳ chọn người dùng, khử trùng 3 lớp, gom lô, giờ yên lặng theo múi giờ IANA chống thundering herd và hàng đợi ưu tiên cô lập kênh.",
       content: `
+${G06_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 6 · Lesson 6.4 · Case study: news feed and notifications</span>
 <h2>Designing a multi-channel notification system: preferences, 3-layer deduplication, quiet hours, batching, and channel-isolated priority queues</h2>
@@ -4406,6 +4416,7 @@ node chay/sysd-6-4-thong-bao/03-hang-doi-uu-tien-va-co-lap-kenh.mjs</code></pre>
       isFreePreview: true,
       description: "Tổng hợp trọn vẹn Chương 6 qua bài lab kiểm toán hệ news feed và thông báo đa kênh DevPulse chạy thật trên Redis 8.2.2 và node:sqlite (Fan-out lai chữ U, Outbox/Idempotency, Hysteresis, MEMORY USAGE listpack/skiplist, bẫy float64 53-bit, Lua ZADD/trim/TTL, cursor HMAC nóng–lạnh, backfill người ngủ, xếp hạng 2 tầng, Wilson, Session Snapshot, chống click farm 5 lớp giữ sạch Wi-Fi NAT, gom lô, lease dedup, giờ yên lặng IANA + jitter và Bulkhead + Pool P0 riêng) cùng Mốc dự án 6.",
       content: `
+${G06_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 6 · Lesson 6.5 · Chapter 6 Lab &amp; Project Milestone 6</span>
 <h2>Lab 6 &amp; Milestone 6: Auditing a News Feed and Multi-Channel Notification System end to end — from Hybrid Fan-out and Redis ZSETs to 5-Layer Anti-Spam and Dedicated P0 Bulkheads</h2>

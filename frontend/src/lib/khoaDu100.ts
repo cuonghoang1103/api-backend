@@ -40,7 +40,7 @@
  * 30/12/2026 GỠ linux-bash (xanh): Chương 19, 21 và 22 còn 25 bài giảng chưa có video (19.1–19.7, 21.1–21.10, 22.1–22.8). Đủ video thì gắn lại xanh.
  * 30/12/2026 lên xanh sau khi giải lại đề và soát lời video: rag-vector-search, nginx, deploy-vps, prisma-orm, nextjs (đã có 5 đề Code Lab SEO cho Chương 17).
  * redis để đỏ: video 7.2 nói khoá hết hạn không huỷ giao dịch (sai), video 0.3 và 4.1 nói ngưỡng 128. Ảnh slide đã dựng lại bản v2. tailwind-css xanh từ 30/12 (đã đủ slide Chương 5–11).
- * 30/12/2026 (chiều) TRẢ LẠI xanh ba khoá vừa đủ video: linux-bash (134/134), software-requirements (132/132), front-end-web-development-with-react (45/45).
+ * 30/12/2026 (chiều) TRẢ LẠI xanh năm khoá vừa đủ video: linux-bash (134/134), software-requirements (132/132), front-end-web-development-with-react (45/45), spring-boot (127/127), introduction-to-databases (92/92).
  */
 export type MauDone = 'xanh' | 'do';
 
@@ -67,6 +67,8 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'nodejs': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '96/96 bài có video giọng mới · Code Lab 114 bài · quiz 18 chương · đề FE/PE/PT' },
   'server-side-development-nodejs-express-mongodb': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '38/38 bài có video giọng mới · SDN302 · Code Lab 35 bài · quiz 8 chương · 7 đề FE, 25 đề PE' },
   'software-testing': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '95/95 bài có video giọng mới · SWT301 · Code Lab 77 bài · quiz 19 · 25 đề FE, 32 đề PE' },
+  'spring-boot': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '127/127 bài giảng có video giọng mới · Code Lab 339 đề (Chương 3–14) · quiz 22 chương · đề FE/PE/PT' },
+  'introduction-to-databases': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '92/92 bài có video giọng mới · DBI202 · Code Lab 102 bài · quiz 16 · 32 đề FE, 11 đề PE' },
   'typescript': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '86/86 bài có video giọng mới · Code Lab 83 bài · quiz 17 chương · đề FE/PE/PT' },
   'web-foundations': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '92/92 bài có video giọng mới · Code Lab 67 bài · quiz 16 · đề FE/PE/PT' },
   'testing': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '68/68 bài có video giọng mới · Code Lab 60 bài · quiz 13 chương · đề FE/PE/PT' },

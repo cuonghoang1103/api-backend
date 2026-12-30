@@ -125,5 +125,10 @@ export default {
     'sb-14-2-scheduled': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-02-scheduled-c5370cdd.mp4' }, defaultVideoTrack: 'VI'},
     'sb-14-5-rabbitmq': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-05-rabbitmq-e8ef1fe2.mp4' }, defaultVideoTrack: 'VI'},
     'sb-2-5-virtual-threads': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/02-java-hien-dai-2/02-05-virtual-threads-55d2e882.mp4' }, defaultVideoTrack: 'VI'},
+    'sb-3-0-ban-do-request': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/03-loi-spring/03-00-ban-do-request-5ab414b9.mp4' }, defaultVideoTrack: 'VI' },
+    'sb-5-7-tai-anh-len': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/05-validation-loi/05-07-tai-anh-len-8f7f3ea7.mp4' }, defaultVideoTrack: 'VI' },
+    'sb-8-7-xoa-mem': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/08-flyway/08-07-xoa-mem-f3aa85c5.mp4' }, defaultVideoTrack: 'VI' },
+    'sb-14-8-gui-email': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-08-gui-email-27acda9a.mp4' }, defaultVideoTrack: 'VI' },
+    'sb-9-9-nhat-ky-thay-doi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/09-security-jwt/09-09-nhat-ky-thay-doi-ea26d04a.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

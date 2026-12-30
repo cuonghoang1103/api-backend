@@ -61,5 +61,6 @@ export default {
     'sec-5-4-header': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/05-csrf-cors-clickjacking/05-04-checklist-header-bao-mat-79c5c2e6.mp4' }, defaultVideoTrack: 'VI' },
     'sec-6-2-upload': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/06-phia-may-chu-va-dau-vao-nguy-hiem/06-02-tai-tep-len-an-toan-1ef2ea44.mp4' }, defaultVideoTrack: 'VI' },
     'sec-8-3-dependabot': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/08-chuoi-cung-ung-va-thu-vien-phu-thuoc/08-03-dependabot-renovate-va-sbom-dd46971f.mp4' }, defaultVideoTrack: 'VI' },
+    'sec-6-1-ssrf': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/06-ssrf-va-tai-file/06-01-ssrf-85566d4b.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

@@ -137,5 +137,6 @@ export default {
     'dbi202-fe32-sp26-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/13-chua-tron-de-fe/05-fe32-sp26-tron-9806529b.mp4' }, defaultVideoTrack: 'VI'},
     'dbi202-fe3-fa25-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/13-chua-tron-de-fe/09-fe3-fa25-tron-9c7ca800.mp4' }, defaultVideoTrack: 'VI'},
     'dbi202-cau-noi-di-lam': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-09-cau-noi-di-lam-tron-c9a5a3b4.mp4' }, defaultVideoTrack: 'VI'},
+    'dbi202-sang-postgresql-spring-boot': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-12-sang-postgresql-spring-boot-ba916701.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

@@ -876,19 +876,19 @@ export default {
 
         mcq({
           prompt: B(
-            'Specificity distribution of the 620 hand-written <code>.rich-content</code> rules. What does the shape license?' + code(
-              '0,1,0  (one class)                 40\n' +
-              '0,2,0  (two classes, or class+attr) 87\n' +
-              '0,1,1  (class + element)           128\n' +
-              '0,2,1  (descendant + element)      232\n' +
-              'higher                             133',
+            'Specificity distribution of the 140 hand-written <code>.rich-content</code> selectors. What does the shape license?' + code(
+              '0,1,0  (one class)                   2\n' +
+              '0,1,1 and 0,1,2 (class + elements)  35\n' +
+              '0,2,0  (two classes, or class+attr) 24\n' +
+              '0,2,1  (descendant + element)       23\n' +
+              'higher                              56',
             ),
-            'Phân bố độ đặc hiệu của 620 quy tắc <code>.rich-content</code> viết tay. Hình dạng ấy cho phép làm gì?' + code(
-              '0,1,0  (một lớp)                    40\n' +
-              '0,2,0  (hai lớp, hoặc lớp+thuộc tính) 87\n' +
-              '0,1,1  (lớp + phần tử)              128\n' +
-              '0,2,1  (con cháu + phần tử)         232\n' +
-              'cao hơn                             133',
+            'Phân bố độ đặc hiệu của 140 selector <code>.rich-content</code> viết tay. Hình dạng ấy cho phép làm gì?' + code(
+              '0,1,0  (một lớp)                       2\n' +
+              '0,1,1 và 0,1,2 (lớp + phần tử)        35\n' +
+              '0,2,0  (hai lớp, hoặc lớp+thuộc tính) 24\n' +
+              '0,2,1  (con cháu + phần tử)           23\n' +
+              'cao hơn                               56',
             ),
           ),
           options: [
@@ -897,22 +897,22 @@ export default {
               'Chưa cho phép gì: độ đặc hiệu nói ai thắng khi hoà, mà thế hoà chỉ tồn tại khi đã biết hai quy tắc cùng đặt một thuộc tính, điều bảng này không ghi lại',
             ),
             B(
-              'That the block should be wrapped in <code>@layer components</code>: 580 of the 620 out-specify a utility, and layering is what lowers a rule below the utilities band',
-              'Rằng cả khối nên được bọc trong <code>@layer components</code>: 580 trên 620 cái đặc hiệu hơn một tiện ích, và bọc layer là thứ hạ một quy tắc xuống dưới dải utilities',
+              'That the block should be wrapped in <code>@layer components</code>: 138 of the 140 out-specify a utility, and layering is what lowers a rule below the utilities band',
+              'Rằng cả khối nên được bọc trong <code>@layer components</code>: 138 trên 140 cái đặc hiệu hơn một tiện ích, và bọc layer là thứ hạ một quy tắc xuống dưới dải utilities',
             ),
             B(
-              'That a one-class utility can only ever tie 40 rules, 6.5% — for the rest, fix the rule itself or avoid <code>.rich-content</code>',
-              'Rằng một tiện ích một-lớp chỉ hoà được 40 quy tắc, tức 6,5% — còn lại thì sửa chính quy tắc hoặc đừng bọc <code>.rich-content</code>',
+              'That a one-class utility can only ever tie 2 of them, 1.4% — for the rest, fix the rule itself or avoid <code>.rich-content</code>',
+              'Rằng một tiện ích một-lớp chỉ hoà được 2 cái, tức 1,4% — còn lại thì sửa chính quy tắc hoặc đừng bọc <code>.rich-content</code>',
             ),
             B(
-              'That the 133 rules above 0,2,1 are the problem and should be flattened, since anything beyond two classes is a code smell regardless of what it styles',
-              'Rằng 133 quy tắc trên mức 0,2,1 mới là vấn đề và nên được làm phẳng, vì bất cứ thứ gì quá hai lớp đều là mùi mã tệ bất kể nó tạo kiểu cho cái gì',
+              'That the 56 rules above 0,2,1 are the problem and should be flattened, since anything beyond two classes is a code smell regardless of what it styles',
+              'Rằng 56 quy tắc trên mức 0,2,1 mới là vấn đề và nên được làm phẳng, vì bất cứ thứ gì quá hai lớp đều là mùi mã tệ bất kể nó tạo kiểu cho cái gì',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'A utility is a single class at 0,1,0, so it can only ever TIE with the 40, and a tie is the only situation where source order or a layer decides anything. Against the other 580 the utility loses outright from anywhere in the file, which means reordering, layering and escalating are all beside the point. And the high specificity is not a defect here: <code>.rich-content</code> styles class-less HTML produced by the TipTap editor, so descendant selectors are the only way to reach those elements at all — Preflight stripped their heading sizes and list markers in the first place, and these 135-odd rules are what puts the styling back. The second option gets the mechanism backwards: layering does not change specificity, so wrapping a 0,2,1 rule in <code>@layer components</code> leaves it beating utilities exactly as before. The first option is a fair objection to a raw count in general, but the table is already scoped to the rules a utility might compete with, and the conclusion it supports is about which fix to reach for rather than about how many conflicts exist.',
-            'Một tiện ích là một lớp đơn ở mức 0,1,0, nên nó chỉ có thể HOÀ với 40 cái kia, mà thế hoà lại là tình huống DUY NHẤT để thứ tự nguồn hay một cái layer quyết định được điều gì. Trước 580 cái còn lại thì tiện ích thua dứt điểm từ bất kỳ đâu trong file, nghĩa là sắp lại, bọc layer và leo thang đều lạc đề. Và độ đặc hiệu cao ở đây không phải khiếm khuyết: <code>.rich-content</code> tạo kiểu cho HTML không lớp do trình soạn TipTap sinh ra, nên selector con cháu là cách DUY NHẤT với tới được những thẻ ấy — chính Preflight đã lột mất cỡ tiêu đề và dấu đầu dòng của chúng ngay từ đầu, và khoảng 135 quy tắc này là thứ trả kiểu dáng về. Phương án thứ hai hiểu ngược cơ chế: bọc layer không đổi độ đặc hiệu, nên gói một quy tắc 0,2,1 vào <code>@layer components</code> thì nó vẫn thắng tiện ích y như trước. Phương án đầu là một phản đối công bằng với một phép đếm thô nói chung, nhưng cái bảng này đã được bó vào đúng những quy tắc mà một tiện ích có thể tranh chấp, và kết luận nó chống đỡ là về việc NÊN VỚI TỚI cách sửa nào chứ không phải về việc có bao nhiêu xung đột.',
+            'A utility is a single class at 0,1,0, so it can only ever TIE with those 2, and a tie is the only situation where source order or a layer decides anything. Against the other 138 the utility loses outright from anywhere in the file, which means reordering, layering and escalating are all beside the point. And the high specificity is not a defect here: <code>.rich-content</code> styles class-less HTML produced by the TipTap editor, so descendant selectors are the only way to reach those elements at all — Preflight stripped their heading sizes and list markers in the first place, and these 135-odd rules are what puts the styling back. The second option gets the mechanism backwards: layering does not change specificity, so wrapping a 0,2,1 rule in <code>@layer components</code> leaves it beating utilities exactly as before. The first option is a fair objection to a raw count in general, but the table is already scoped to the rules a utility might compete with, and the conclusion it supports is about which fix to reach for rather than about how many conflicts exist.',
+            'Một tiện ích là một lớp đơn ở mức 0,1,0, nên nó chỉ có thể HOÀ với 2 cái kia, mà thế hoà lại là tình huống DUY NHẤT để thứ tự nguồn hay một cái layer quyết định được điều gì. Trước 138 cái còn lại thì tiện ích thua dứt điểm từ bất kỳ đâu trong file, nghĩa là sắp lại, bọc layer và leo thang đều lạc đề. Và độ đặc hiệu cao ở đây không phải khiếm khuyết: <code>.rich-content</code> tạo kiểu cho HTML không lớp do trình soạn TipTap sinh ra, nên selector con cháu là cách DUY NHẤT với tới được những thẻ ấy — chính Preflight đã lột mất cỡ tiêu đề và dấu đầu dòng của chúng ngay từ đầu, và khoảng 135 quy tắc này là thứ trả kiểu dáng về. Phương án thứ hai hiểu ngược cơ chế: bọc layer không đổi độ đặc hiệu, nên gói một quy tắc 0,2,1 vào <code>@layer components</code> thì nó vẫn thắng tiện ích y như trước. Phương án đầu là một phản đối công bằng với một phép đếm thô nói chung, nhưng cái bảng này đã được bó vào đúng những quy tắc mà một tiện ích có thể tranh chấp, và kết luận nó chống đỡ là về việc NÊN VỚI TỚI cách sửa nào chứ không phải về việc có bao nhiêu xung đột.',
           ),
         }),
 

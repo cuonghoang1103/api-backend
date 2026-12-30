@@ -129,6 +129,18 @@ C. .unlayered dat trong @layer utilities, viet TRUOC
 <p><strong>One sentence.</strong> Tailwind 3's <code>@layer</code> is a build-time relocation instruction that is stripped from the output, so unlayered CSS keeps the position you gave it and wins or loses purely on source order — which is why this repository's ~630 unlayered rules beat every utility, and why the fix is positional rather than structural as I put it in Chapter 3.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">@layer (Tailwind 3)</span><span class="v">A build-time directive telling the generator which bucket a rule belongs in; stripped from the output, so <code>grep -c '@layer' out.css</code> returns 0.</span></div>
+  <div class="kv"><span class="k">Cascade layer (CSS)</span><span class="v">The real CSS feature of the same name — unlayered beats layered regardless of specificity. Applies to Tailwind 4 output, not 3.</span></div>
+  <div class="kv"><span class="k">Unlayered CSS</span><span class="v">A rule written outside any <code>@layer</code>; it stays exactly where you wrote it in the source.</span></div>
+  <div class="kv"><span class="k">Source order</span><span class="v">The tiebreaker the cascade uses when specificity is equal — the later rule wins.</span></div>
+  <div class="kv"><span class="k">@tailwind directives</span><span class="v">The three lines (<code>base</code>, <code>components</code>, <code>utilities</code>) that mark where generated CSS is emitted; here they are the first three lines of <code>globals.css</code>.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>Tailwind 3's <code>@layer</code> is a build-time relocation instruction, discarded after use — the output is flat CSS with no layers.</li><li>Unlayered CSS keeps its source position and wins or loses purely on source order, not on any layer relationship.</li><li>The repo's ~630 unlayered rules all sit after the three <code>@tailwind</code> directives, so they beat every utility by order.</li><li>The real fix is positional (move the directives) not structural — a distinction that turns an "unfixable" into a one-line change.</li><li>Tailwind 4 emits genuine <code>@layer</code>; <code>grep -c '@layer' out.css</code> tells you which set of rules governs your build.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Functions and directives: @layer</span><span class="lc-sub">tailwindcss.com/docs/functions-and-directives#layer — states that the directive tells Tailwind which bucket a rule belongs to. Read alongside the output and the "not the CSS feature" point becomes obvious.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — @layer (the CSS feature)</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/@layer — the real cascade-layer rules, including unlayered-beats-layered as verified in Chromium above. Applies to Tailwind 4, not 3.</span></span></div>
@@ -245,6 +257,18 @@ C. .unlayered dat trong @layer utilities, viet TRUOC
 <p><strong>Một câu.</strong> <code>@layer</code> của Tailwind 3 là một chỉ thị DI DỜI lúc dựng và bị XOÁ khỏi đầu ra, nên CSS không-layer GIỮ NGUYÊN vị trí bạn cho nó và thắng hay thua thuần tuý bằng THỨ TỰ NGUỒN — đó là lý do ~630 quy tắc không-layer của kho này thắng mọi tiện ích, và là lý do cú vá mang tính VỊ TRÍ chứ không phải cấu trúc như tôi đã nói ở Chương 3.</p>
 </div>
 
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">@layer (Tailwind 3)</span><span class="v">Chỉ thị lúc dựng báo cho trình sinh biết quy tắc thuộc giỏ nào; bị xoá khỏi đầu ra, nên <code>grep -c '@layer' out.css</code> trả về 0.</span></div>
+  <div class="kv"><span class="k">Cascade layer (CSS)</span><span class="v">Tính năng CSS thật trùng tên — không-layer thắng có-layer bất kể độ đặc hiệu. Áp cho đầu ra Tailwind 4, không phải 3.</span></div>
+  <div class="kv"><span class="k">Unlayered CSS</span><span class="v">Quy tắc viết ngoài mọi <code>@layer</code>; nằm đúng chỗ bạn viết trong nguồn.</span></div>
+  <div class="kv"><span class="k">Source order (thứ tự nguồn)</span><span class="v">Tiêu chí phân thắng khi độ đặc hiệu bằng nhau — quy tắc đứng sau thắng.</span></div>
+  <div class="kv"><span class="k">@tailwind directives</span><span class="v">Ba dòng (<code>base</code>, <code>components</code>, <code>utilities</code>) đánh dấu chỗ phát sinh CSS; ở đây là ba dòng đầu của <code>globals.css</code>.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li><code>@layer</code> của Tailwind 3 là chỉ thị DI DỜI lúc dựng, dùng xong thì vứt — đầu ra là CSS phẳng không có layer nào.</li><li>CSS không-layer giữ nguyên vị trí nguồn và thắng/thua thuần tuý bằng thứ tự nguồn, không bằng quan hệ layer.</li><li>~630 quy tắc không-layer của kho đều nằm sau ba chỉ thị <code>@tailwind</code>, nên thắng mọi tiện ích bằng thứ tự.</li><li>Cú vá đúng mang tính VỊ TRÍ (dời các chỉ thị) chứ không cấu trúc — khác biệt biến "không sửa được" thành một cú đổi một dòng.</li><li>Tailwind 4 phát sinh <code>@layer</code> thật; <code>grep -c '@layer' out.css</code> cho biết tập luật nào chi phối bản dựng của bạn.</li></ul>
+
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Functions and directives: @layer</span><span class="lc-sub">tailwindcss.com/docs/functions-and-directives#layer — nói rằng chỉ thị ấy cho Tailwind biết một quy tắc thuộc GIỎ nào. Đọc song song với đầu ra thì điểm "không phải tính năng CSS" hiện ra rõ ràng.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — @layer (tính năng CSS)</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/@layer — các luật cascade layer THẬT, gồm cả không-layer-thắng-có-layer như đã xác minh trong Chromium bên trên. Áp cho Tailwind 4, không phải 3.</span></span></div>
@@ -331,6 +355,19 @@ C. .unlayered dat trong @layer utilities, viet TRUOC
 <p><strong>One sentence.</strong> Of 620 unlayered selectors only 139 actually depend on source order — the other 450 beat utilities on specificity from anywhere — so the one-line directive move from lesson 7.1 would flip 22% of them, all currently working, which makes wrapping <em>new</em> CSS in <code>@layer components</code> the only change here that costs nothing.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Descendant selector</span><span class="v"><code>.a .b</code> / <code>.a &gt; .b</code> — scores <code>0,2,0</code> or more, so it beats a utility's <code>0,1,0</code> from anywhere (358 here).</span></div>
+  <div class="kv"><span class="k">Single-class selector</span><span class="v"><code>.a</code> at <code>0,1,0</code> — ties with a utility, so the cascade falls through to source order (the 139 that depend on position).</span></div>
+  <div class="kv"><span class="k">Pseudo-state selector</span><span class="v"><code>.a:hover</code>, <code>::after</code> at <code>0,2,0</code> — wins on specificity (92 here).</span></div>
+  <div class="kv"><span class="k">Specificity vs source order</span><span class="v">The cascade compares specificity first; source order only breaks a tie.</span></div>
+  <div class="kv"><span class="k"><code>.rich-content</code></span><span class="v">135 descendant rules styling class-less TipTap editor output — the legitimate case for descendant selectors.</span></div>
+  <div class="kv"><span class="k"><code>@layer components</code></span><span class="v">Wrapping new custom CSS here makes it position-independent and utility-overridable from the start.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>Classifying the 620 unlayered selectors splits them: 358 descendant + 92 pseudo-state (450) win on specificity from anywhere.</li><li>Only 139 single-class selectors depend on source order — those are the 22% the directive move from 7.1 would flip.</li><li>Flipping 139 currently-working rules at once, with no per-rule review, trades one clear problem for many unclear ones.</li><li>The 135 <code>.rich-content</code> descendant rules are the legitimate case — they style markup that cannot carry classes.</li><li>Wrapping <em>new</em> CSS in <code>@layer components</code> is the only change that costs nothing and stops the count growing.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Specificity</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Specificity — the three-number tuple and the order in which the cascade consults specificity versus source position.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Adding custom styles to a layer</span><span class="lc-sub">tailwindcss.com/docs/adding-custom-styles#adding-component-classes — the <code>@layer components</code> form that option 2 uses.</span></span></div>
@@ -408,6 +445,19 @@ C. .unlayered dat trong @layer utilities, viet TRUOC
 <p><strong>Một câu.</strong> Trong 620 selector không-layer chỉ 139 cái THẬT SỰ phụ thuộc thứ tự nguồn — 450 cái kia thắng tiện ích nhờ ĐỘ ĐẶC HIỆU từ bất cứ đâu — nên cú dời chỉ thị một-dòng ở bài 7.1 sẽ lật 22% số đó, tất cả đang chạy đúng, điều khiến việc bọc CSS <em>MỚI</em> trong <code>@layer components</code> là thay đổi DUY NHẤT ở đây không tốn gì.</p>
 </div>
 
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Descendant selector (con cháu)</span><span class="v"><code>.a .b</code> / <code>.a &gt; .b</code> — đạt <code>0,2,0</code> trở lên, thắng <code>0,1,0</code> của tiện ích từ bất cứ đâu (358 cái).</span></div>
+  <div class="kv"><span class="k">Single-class selector (lớp đơn)</span><span class="v"><code>.a</code> ở <code>0,1,0</code> — hoà với tiện ích, nên cascade rơi xuống thứ tự nguồn (139 cái phụ thuộc vị trí).</span></div>
+  <div class="kv"><span class="k">Pseudo-state selector (lớp giả)</span><span class="v"><code>.a:hover</code>, <code>::after</code> ở <code>0,2,0</code> — thắng nhờ độ đặc hiệu (92 cái).</span></div>
+  <div class="kv"><span class="k">Specificity vs source order</span><span class="v">Cascade so độ đặc hiệu trước; thứ tự nguồn chỉ phân thắng khi hoà.</span></div>
+  <div class="kv"><span class="k"><code>.rich-content</code></span><span class="v">135 quy tắc con cháu tạo kiểu cho đầu ra trình soạn TipTap không có lớp — ca chính đáng của selector con cháu.</span></div>
+  <div class="kv"><span class="k"><code>@layer components</code></span><span class="v">Bọc CSS tuỳ biến mới ở đây làm nó độc-lập-vị-trí và đè-được-bởi-tiện-ích ngay từ đầu.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Phân loại 620 selector không-layer: 358 con cháu + 92 lớp giả (450) thắng nhờ độ đặc hiệu từ bất cứ đâu.</li><li>Chỉ 139 selector lớp-đơn phụ thuộc thứ tự nguồn — đó là 22% mà cú dời chỉ thị ở 7.1 sẽ lật.</li><li>Lật 139 quy tắc đang chạy đúng cùng lúc, không review từng cái, là đổi một vấn đề rõ thành nhiều vấn đề mơ hồ.</li><li>135 quy tắc con cháu <code>.rich-content</code> là ca chính đáng — chúng tạo kiểu cho mã đánh dấu không mang được lớp.</li><li>Bọc CSS <em>MỚI</em> trong <code>@layer components</code> là thay đổi duy nhất không tốn gì và chặn con số khỏi lớn thêm.</li></ul>
+
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Specificity</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Specificity — bộ ba số và THỨ TỰ mà cascade tra độ đặc hiệu đối lập vị trí nguồn.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — thêm kiểu tuỳ biến vào một layer</span><span class="lc-sub">tailwindcss.com/docs/adding-custom-styles#adding-component-classes — dạng <code>@layer components</code> mà lựa chọn 2 dùng.</span></span></div>
@@ -476,7 +526,7 @@ C. .unlayered dat trong @layer utilities, viet TRUOC
 </div>
 
 <div class="callout warn">
-<p><strong>A correction worth making explicit.</strong> It is tempting to say "layering makes utilities able to override your CSS". It does not — <em>layering does not change specificity</em>. A <code>0,2,0</code> descendant selector inside <code>@layer components</code> still beats a <code>0,1,0</code> utility. Layers only decide the outcome when specificity ties. That is why lesson 7.2's classification mattered: it identified exactly the 139 rules where a tie exists.</p>
+<p><strong>A correction worth making explicit.</strong> It is tempting to say "layering makes utilities able to override your CSS". It does not — <em>layering does not change specificity</em>. A <code>0,2,0</code> descendant selector inside <code>@layer components</code> still beats a <code>0,1,0</code> utility. Layers only decide the outcome when specificity ties. That is why lesson 7.2's classification mattered: it identified exactly the 139 rules where a tie exists. <strong>This holds for Tailwind 3 only.</strong> Tailwind 4 emits real cascade layers, and the browser compares layers before specificity: in the same test the utility wins (30px instead of 24px in Chromium).</p>
 </div>
 
 <h3>What <code>base</code> is really for, and the trap in it</h3>
@@ -496,6 +546,18 @@ C. .unlayered dat trong @layer utilities, viet TRUOC
 <div class="callout">
 <p><strong>One sentence.</strong> The three bands encode who overrides whom — base for bare defaults, components for classes utilities should beat, utilities for your own single-purpose helpers — but layering only decides outcomes when specificity ties, so it is worth applying to the 139 single-class rules and irrelevant to the 450 that already win on specificity.</p>
 </div>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k"><code>base</code> band</span><span class="v">Bare element styles and <code>:root</code> variables, emitted first so everything can override them (155 lines here).</span></div>
+  <div class="kv"><span class="k"><code>components</code> band</span><span class="v">Named classes (<code>.card</code>, <code>.btn</code>) you want utilities to be able to beat, emitted between base and utilities (143 lines).</span></div>
+  <div class="kv"><span class="k"><code>utilities</code> band</span><span class="v">Your own single-purpose helpers (<code>.scrollbar-none</code>), emitted last so they beat component classes (219 lines).</span></div>
+  <div class="kv"><span class="k">Band ordering</span><span class="v">base → components → utilities is a statement of who overrides whom, not an arbitrary order.</span></div>
+  <div class="kv"><span class="k">Layering vs specificity</span><span class="v">Layering only decides the winner on a specificity tie; a <code>0,2,0</code> rule in <code>components</code> still beats a <code>0,1,0</code> utility. Tailwind 3 only: in Tailwind 4 the layer is compared first.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>The three bands encode override order: base for bare defaults, components for classes utilities should beat, utilities for your own helpers.</li><li>This repo splits them 155 / 143 / 219 lines; put a component class in <code>utilities</code> and you build the wall layers exist to prevent.</li><li>The decision tree: use a utility if one exists; else base for element defaults, components for named overridable things, utilities for rare single-purpose helpers.</li><li>Layering only changes outcomes when specificity ties — worth applying to the 139 single-class rules, irrelevant to the 450 that already win on specificity.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Adding custom styles</span><span class="lc-sub">tailwindcss.com/docs/adding-custom-styles — the three layers with worked examples of what belongs in each, including base styles versus component classes.</span></span></div>
@@ -555,7 +617,7 @@ C. .unlayered dat trong @layer utilities, viet TRUOC
 </div>
 
 <div class="callout warn">
-<p><strong>Một cú sửa đáng nói TƯỜNG MINH.</strong> Rất dễ nói "layer làm cho tiện ích đè được CSS của bạn". KHÔNG phải — <em>layer KHÔNG đổi độ đặc hiệu</em>. Một selector con cháu <code>0,2,0</code> bên trong <code>@layer components</code> VẪN thắng một tiện ích <code>0,1,0</code>. Layer CHỈ quyết định kết quả khi độ đặc hiệu HOÀ. Đó là lý do phép phân loại ở bài 7.2 quan trọng: nó xác định CHÍNH XÁC 139 quy tắc có tồn tại một cú hoà.</p>
+<p><strong>Một cú sửa đáng nói TƯỜNG MINH.</strong> Rất dễ nói "layer làm cho tiện ích đè được CSS của bạn". KHÔNG phải — <em>layer KHÔNG đổi độ đặc hiệu</em>. Một selector con cháu <code>0,2,0</code> bên trong <code>@layer components</code> VẪN thắng một tiện ích <code>0,1,0</code>. Layer CHỈ quyết định kết quả khi độ đặc hiệu HOÀ. Đó là lý do phép phân loại ở bài 7.2 quan trọng: nó xác định CHÍNH XÁC 139 quy tắc có tồn tại một cú hoà. <strong>Điều này chỉ đúng với Tailwind 3.</strong> Tailwind 4 phát sinh cascade layer thật, và trình duyệt so layer TRƯỚC độ đặc hiệu: cùng phép thử ấy thì tiện ích thắng (Chromium đo 30px thay vì 24px).</p>
 </div>
 
 <h3><code>base</code> THẬT SỰ để làm gì, và cái bẫy trong nó</h3>
@@ -575,6 +637,18 @@ C. .unlayered dat trong @layer utilities, viet TRUOC
 <div class="callout">
 <p><strong>Một câu.</strong> Ba dải mã hoá AI ĐÈ AI — base cho mặc định trần, components cho lớp mà tiện ích nên thắng, utilities cho các trợ giúp một-mục-đích của riêng bạn — nhưng layer CHỈ quyết định kết quả khi độ đặc hiệu HOÀ, nên nó đáng áp cho 139 quy tắc lớp-đơn và VÔ NGHĨA với 450 cái vốn đã thắng bằng độ đặc hiệu.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Dải <code>base</code></span><span class="v">Kiểu phần tử trần và biến <code>:root</code>, phát sinh đầu tiên để mọi thứ đè được (155 dòng ở đây).</span></div>
+  <div class="kv"><span class="k">Dải <code>components</code></span><span class="v">Lớp có tên (<code>.card</code>, <code>.btn</code>) mà bạn muốn tiện ích đè được, phát sinh giữa base và utilities (143 dòng).</span></div>
+  <div class="kv"><span class="k">Dải <code>utilities</code></span><span class="v">Trợ giúp một-mục-đích của riêng bạn (<code>.scrollbar-none</code>), phát sinh cuối nên thắng lớp component (219 dòng).</span></div>
+  <div class="kv"><span class="k">Band ordering (thứ tự dải)</span><span class="v">base → components → utilities là tuyên bố ai đè ai, không phải thứ tự tuỳ tiện.</span></div>
+  <div class="kv"><span class="k">Layer vs độ đặc hiệu</span><span class="v">Layer chỉ phân thắng khi độ đặc hiệu hoà; một quy tắc <code>0,2,0</code> trong <code>components</code> vẫn thắng tiện ích <code>0,1,0</code>. Chỉ đúng với Tailwind 3: ở Tailwind 4 layer được so trước.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Ba dải mã hoá thứ tự đè: base cho mặc định trần, components cho lớp mà tiện ích nên thắng, utilities cho trợ giúp của riêng bạn.</li><li>Kho này chia 155 / 143 / 219 dòng; đặt lớp component vào <code>utilities</code> là bạn dựng đúng bức tường mà layer sinh ra để tránh.</li><li>Cây quyết định: có tiện ích thì dùng; không thì base cho mặc định phần tử, components cho thứ có tên đè-được, utilities cho trợ giúp một-mục-đích hiếm.</li><li>Layer chỉ đổi kết quả khi độ đặc hiệu hoà — đáng áp cho 139 quy tắc lớp-đơn, vô nghĩa với 450 cái đã thắng bằng độ đặc hiệu.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Adding custom styles</span><span class="lc-sub">tailwindcss.com/docs/adding-custom-styles — ba layer với ví dụ đã giải về cái gì thuộc về đâu, gồm cả kiểu base đối lập lớp component.</span></span></div>
@@ -664,6 +738,18 @@ dong   565           .unlayered  &lt;- CSS khong-layer, DUNG CHO BAN VIET
 <p><strong>One sentence.</strong> <code>@tailwind base</code> injects 555 lines of Preflight (41 rules) before anything you write, stripping heading sizes, list markers and button appearance so that every visual property is one you asked for — which is exactly why HTML you do not control needs its styling restored, and why this repo has 135 scoped rules doing that.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Preflight</span><span class="v">Tailwind's base reset — 555 lines / 41 rules injected by <code>@tailwind base</code> before any of your CSS.</span></div>
+  <div class="kv"><span class="k"><code>@tailwind base</code></span><span class="v">The directive that emits Preflight into the base band.</span></div>
+  <div class="kv"><span class="k">Reset / normalize</span><span class="v">Stripping default heading sizes, list markers and button appearance so no visual property is unasked-for.</span></div>
+  <div class="kv"><span class="k">Scoped restore rules</span><span class="v">CSS that re-adds styling Preflight removed, for HTML you do not control — here the 135 <code>.rich-content</code> rules.</span></div>
+  <div class="kv"><span class="k">Unstyled-by-default</span><span class="v">The consequence of a reset: an element has no look until a class or rule gives it one.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li><code>@tailwind base</code> injects 555 lines of Preflight (41 rules) ahead of everything you write.</li><li>Preflight strips heading sizes, list markers and button appearance so every visual property is one you explicitly asked for.</li><li>HTML you do not control (editor output, markdown) loses its default look and must have styling restored.</li><li>This repo restores it with 135 scoped <code>.rich-content</code> rules — the price of a clean reset is re-styling what you cannot class.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Preflight</span><span class="lc-sub">tailwindcss.com/docs/preflight — the complete list of what it changes, with the reasoning for each removal. Short enough to read once and worth it.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">modern-normalize</span><span class="lc-sub">github.com/sindresorhus/modern-normalize — the reset Preflight builds on, which handles the cross-browser differences before Tailwind's own opinions are applied.</span></span></div>
@@ -742,6 +828,18 @@ dong   565           .unlayered  &lt;- CSS khong-layer, DUNG CHO BAN VIET
 <div class="callout">
 <p><strong>Một câu.</strong> <code>@tailwind base</code> chèn 555 dòng Preflight (41 quy tắc) TRƯỚC bất cứ thứ gì bạn viết, lột bỏ cỡ tiêu đề, dấu danh sách và diện mạo nút để MỌI thuộc tính thị giác đều là cái bạn yêu cầu — đó chính xác là lý do HTML bạn KHÔNG kiểm soát cần được ĐẶT LẠI kiểu dáng, và là lý do kho này có 135 quy tắc có-phạm-vi làm việc đó.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Preflight</span><span class="v">Bộ reset nền của Tailwind — 555 dòng / 41 quy tắc do <code>@tailwind base</code> chèn trước mọi CSS của bạn.</span></div>
+  <div class="kv"><span class="k"><code>@tailwind base</code></span><span class="v">Chỉ thị phát sinh Preflight vào dải base.</span></div>
+  <div class="kv"><span class="k">Reset / normalize</span><span class="v">Lột bỏ cỡ tiêu đề, dấu danh sách và diện mạo nút mặc định để không thuộc tính thị giác nào là thứ bạn không yêu cầu.</span></div>
+  <div class="kv"><span class="k">Scoped restore rules (quy tắc có-phạm-vi)</span><span class="v">CSS đặt lại kiểu mà Preflight gỡ, cho HTML bạn không kiểm soát — ở đây là 135 quy tắc <code>.rich-content</code>.</span></div>
+  <div class="kv"><span class="k">Unstyled-by-default</span><span class="v">Hệ quả của reset: phần tử không có diện mạo nào tới khi một lớp hoặc quy tắc cho nó.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li><code>@tailwind base</code> chèn 555 dòng Preflight (41 quy tắc) trước mọi thứ bạn viết.</li><li>Preflight lột bỏ cỡ tiêu đề, dấu danh sách và diện mạo nút để mọi thuộc tính thị giác đều là cái bạn yêu cầu rõ.</li><li>HTML bạn không kiểm soát (đầu ra trình soạn, markdown) mất diện mạo mặc định và phải được đặt lại kiểu.</li><li>Kho này đặt lại bằng 135 quy tắc <code>.rich-content</code> có-phạm-vi — cái giá của một reset sạch là phải tạo kiểu lại cho thứ bạn không gắn lớp được.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Preflight</span><span class="lc-sub">tailwindcss.com/docs/preflight — danh sách ĐẦY ĐỦ những gì nó đổi, kèm lý lẽ cho từng cú gỡ. Đủ ngắn để đọc một lần và đáng đọc.</span></span></div>
@@ -827,6 +925,18 @@ dong   565           .unlayered  &lt;- CSS khong-layer, DUNG CHO BAN VIET
 <p><strong>One sentence.</strong> Cascade questions are answerable mechanically — confirm the rule exists in the built CSS, list the competitors with line numbers, compare specificity, and only consult line numbers on a tie — and the built file answers "was this ever generated" and "how fragile is this ordering", which DevTools cannot.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Built stylesheet</span><span class="v">The compiled output CSS — the ground truth for what was actually generated, read with <code>grep</code> and line numbers.</span></div>
+  <div class="kv"><span class="k">"Why did that win"</span><span class="v">A cascade question answered by a fixed procedure, not by guessing.</span></div>
+  <div class="kv"><span class="k">Competitor rules</span><span class="v">Every rule matching the same element, listed with their line numbers to compare.</span></div>
+  <div class="kv"><span class="k">Specificity-then-order</span><span class="v">Compare specificity first; consult line numbers (source order) only when it ties.</span></div>
+  <div class="kv"><span class="k">DevTools limits</span><span class="v">The browser shows the winner but not "was this ever generated" or "how fragile is this ordering" — the built file does.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>Cascade questions are mechanical: confirm the rule exists in the built CSS, list competitors with line numbers, compare specificity, consult order only on a tie.</li><li>The built stylesheet answers "was this class ever generated" — a missing rule means a content-path or typo problem, not a cascade problem.</li><li>It also shows how fragile an ordering is — how close two competing line numbers sit.</li><li>DevTools shows the current winner but not those two questions, so reading the built file is a distinct and necessary skill.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Chrome DevTools — the Styles pane</span><span class="lc-sub">developer.chrome.com/docs/devtools/css — reading struck-through declarations and the computed tab, which is the faster path for everything except the three questions above.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Specificity calculation</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Specificity — counting the three-number tuple, which is step 3 done by hand.</span></span></div>
@@ -901,6 +1011,18 @@ dong   565           .unlayered  &lt;- CSS khong-layer, DUNG CHO BAN VIET
 <div class="callout">
 <p><strong>Một câu.</strong> Câu hỏi về cascade trả lời được một cách MÁY MÓC — xác nhận quy tắc CÓ trong CSS đã dựng, liệt kê các kẻ cạnh tranh kèm số dòng, so ĐỘ ĐẶC HIỆU, và CHỈ tra số dòng khi HOÀ — và file đã dựng trả lời được "cái này có từng được phát sinh không" và "thứ tự này mong manh cỡ nào", những thứ DevTools không làm được.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Built stylesheet (bảng kiểu đã dựng)</span><span class="v">CSS đầu ra đã biên dịch — sự thật nền tảng về cái gì thật sự được phát sinh, đọc bằng <code>grep</code> và số dòng.</span></div>
+  <div class="kv"><span class="k">"Vì sao cái kia thắng"</span><span class="v">Câu hỏi cascade trả lời bằng một quy trình cố định, không phải đoán.</span></div>
+  <div class="kv"><span class="k">Competitor rules (kẻ cạnh tranh)</span><span class="v">Mọi quy tắc khớp cùng phần tử, liệt kê kèm số dòng để so.</span></div>
+  <div class="kv"><span class="k">Specificity-then-order</span><span class="v">So độ đặc hiệu trước; chỉ tra số dòng (thứ tự nguồn) khi hoà.</span></div>
+  <div class="kv"><span class="k">Giới hạn DevTools</span><span class="v">Trình duyệt chỉ kẻ thắng chứ không nói "cái này có từng phát sinh không" hay "thứ tự mong manh cỡ nào" — file đã dựng thì nói được.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Câu hỏi cascade là máy móc: xác nhận quy tắc có trong CSS đã dựng, liệt kê kẻ cạnh tranh kèm số dòng, so độ đặc hiệu, chỉ tra thứ tự khi hoà.</li><li>File đã dựng trả lời "lớp này có từng được phát sinh không" — thiếu quy tắc nghĩa là lỗi content-path hay gõ sai, không phải lỗi cascade.</li><li>Nó cũng cho thấy một thứ tự mong manh cỡ nào — hai số dòng cạnh tranh gần nhau đến đâu.</li><li>DevTools chỉ kẻ thắng hiện tại chứ không hai câu hỏi ấy, nên đọc file đã dựng là một kỹ năng riêng và cần thiết.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Chrome DevTools — bảng Styles</span><span class="lc-sub">developer.chrome.com/docs/devtools/css — đọc các khai báo bị gạch ngang và tab computed, con đường NHANH HƠN cho mọi thứ trừ ba câu hỏi bên trên.</span></span></div>

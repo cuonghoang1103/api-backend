@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — ### 30/12/2026 — Web khoá Tailwind — bài 10.4 in một bảng đo không có thật (TW-620)
+- **Triệu chứng:** - **Triệu chứng:** bài 10.4, quiz Chương 10 và đề PT3 ghi "620 quy tắc .rich-content, 40 cái hoà được với tiện ích, 93,5% thắng"; bài 7.2 lại nói 620 là mọi selector ngoài layer, còn .rich-content chỉ khoảng 135 quy tắc.
+- **Nguyên nhân:** - **Nguyên nhân:** content/courses/tailwind-css/s10-chan-doan.mjs lấy nhầm con số 620 của Chương 7 rồi chia ra một phân bố không đo; regex in trong bài cũng không tính đúng độ đặc hiệu.
+- **Cách sửa:** - **Cách sửa:** đếm lại bằng postcss trên globals.css ngày 24/08/2026: 140 selector, 2 cái ở mức 0,1,0, 138 cái (98,6%) thắng; sửa bài, quiz, ôn thi và PT3 ở cả hai thứ tiếng (commit cùng mục này).
+- **Ảnh hưởng:** - **Ảnh hưởng:** kết luận của bài vẫn đúng, nhưng người học đo lại sẽ ra số khác hẳn.
+- **Bài học:** - **Bài học:** hai bài cùng dùng một con số thì phải kiểm nó đang đếm cùng một thứ.
+
+### 30/12/2026 — ### 30/12/2026 — Web khoá Tailwind — sáu chỗ video đã đính chính mà bài chữ chưa sửa (TW-VIDEO)
+- **Triệu chứng:** - **Triệu chứng:** bài chữ nói quy tắc 0,2,1 trong @layer thua tiện ích, inline style có độ đặc hiệu 0,0,0, bảng Styles xếp theo thứ tự phát sinh, keyframes không dùng vẫn nằm trong gói, bóng tuỳ ý dùng năm lần tốn 2.500 byte, lưới chắn chuyển động "thật sự đầy đủ"; video của chính các bài ấy đo ra điều ngược lại.
+- **Nguyên nhân:** - **Nguyên nhân:** content/courses/tailwind-css/s05, s06, s07, s08, s09, s10, s11 viết từ tháng 8; video dựng tháng 11 đo lại và ghi chỗ sai vào lời giảng, không ai sửa ngược về bài.
+- **Cách sửa:** - **Cách sửa:** dò lời giảng trong content/lesson-transcripts tìm câu "bài web …", đối chiếu từng chỗ rồi sửa cả hai thứ tiếng; dựng lại phép thử keyframes trên 3.4.19 (commit cùng mục này).
+- **Ảnh hưởng:** - **Ảnh hưởng:** người học nghe một đằng đọc một nẻo ở bảy chương.
+- **Bài học:** - **Bài học:** video đính chính điều gì thì phải sửa bài chữ cùng ngày; soát khoá thì dò lời giảng trước.
+
 ### 30/12/2026 — Web khoá Nginx — bài 5.5 nói inactive chặn được tuổi của bản cũ (NG-INACTIVE)
 - **Triệu chứng:** bài viết tham số inactive của proxy_cache_path là "thứ duy nhất" giới hạn việc phát nội dung cũ, trong khi bài 5.1 nói đúng rằng mục đông khách không bao giờ bị nó gỡ.
 - **Nguyên nhân:** content/courses/nginx/s05-bo-dem-proxy.mjs hiểu inactive là tuổi của mục; tài liệu nginx.org định nghĩa là khoảng thời gian không ai truy cập, mỗi lượt trúng đặt lại đồng hồ.

@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, HTTPException\n\nlog = []\n\ndef key():\n    log.append(\"open\")\n    yield 1\n    log.append(\"close\")\n\n@app.get(\"/film/{n}\")\ndef film(n: int, k=Depends(key)):\n    if n == 0:\n        raise HTTPException(404)\n    return k\n\n\ndef predict():\n    return []\n"
+          "code": "from typing import Annotated, Callable\n\nfrom fastapi import Depends, FastAPI, HTTPException\n\napp = FastAPI()\n\nlog = []\n\n\ndef key():\n    log.append(\"open\")\n    yield 1\n    log.append(\"close\")\n\n\n@app.get(\"/film/{n}\")\ndef film(n: int, k: Annotated[int, Depends(key)]):\n    if n == 0:\n        raise HTTPException(404)\n    return k\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, HTTPException\n\nlog = []\n\ndef key():\n    log.append(\"open\")\n    yield 1\n    log.append(\"close\")\n\n@app.get(\"/film/{n}\")\ndef film(n: int, k=Depends(key)):\n    if n == 0:\n        raise HTTPException(404)\n    return k\n\n\ndef predict():\n    return [['open', 'close'], ['open'], ['open', 'open', 'close']]\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI, HTTPException\n\napp = FastAPI()\n\nlog = []\n\n\ndef key():\n    log.append(\"open\")\n    yield 1\n    log.append(\"close\")\n\n\n@app.get(\"/film/{n}\")\ndef film(n: int, k: Annotated[int, Depends(key)]):\n    if n == 0:\n        raise HTTPException(404)\n    return k\n\n\ndef predict():\n    return [[\"open\", \"close\"], [\"open\"], [\"open\", \"open\", \"close\"]]\n"
         }
       ],
       "solutionExplanationHtml": "<p>Call 1 logs open then close. Call 0 logs only open because the error interrupts yield. Calling 0 then 1 logs open, open, close.</p>\n<p>Valid codes return every key. A typo can leave the next customer waiting.</p>\n<p>Try a failure followed by success in the same app.</p>",
@@ -141,14 +141,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, HTTPException\nlog = []\n"
+          "code": "from typing import Annotated, Callable\n\nfrom fastapi import Depends, FastAPI, HTTPException\n\napp = FastAPI()\nlog = []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, HTTPException\n\nlog = []\n\ndef borrow():\n    log.append(\"open\")\n    try:\n        yield True\n    finally:\n        log.append(\"close\")\n\n@app.get(\"/samples/{n}\")\ndef sample(n: int, scope=Depends(borrow)):\n    if n <= 0:\n        raise HTTPException(404, \"missing\")\n    return {\"sample\": n}\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI, HTTPException\n\napp = FastAPI()\n\nlog = []\n\n\ndef borrow():\n    log.append(\"open\")\n    try:\n        yield True\n    finally:\n        log.append(\"close\")\n\n\n@app.get(\"/samples/{n}\")\ndef sample(n: int, scope: Annotated[bool, Depends(borrow)]):\n    if n <= 0:\n        raise HTTPException(404, \"missing\")\n    return {\"sample\": n}\n"
         }
       ],
       "solutionExplanationHtml": "<p>Borrow logs open and yields to sample. On return or failure, finally logs close. The error still reaches FastAPI.</p>\n<p>Closing only on success leaves the microscope busy after a bad sample. The next worker cannot start.</p>\n<p>Count opens and closes after repeated failures.</p>",
@@ -254,14 +254,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, BackgroundTasks\nlog = []\n\ndef sent():\n    log.append(\"sent\")\n"
+          "code": "from typing import Annotated, Callable\n\nfrom fastapi import BackgroundTasks, Depends, FastAPI\n\napp = FastAPI()\nlog = []\n\n\ndef sent():\n    log.append(\"sent\")\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, BackgroundTasks\n\nlog = []\n\ndef sent():\n    log.append(\"sent\")\n\ndef register():\n    log.append(\"open\")\n    try:\n        yield\n    finally:\n        log.append(\"close\")\n\n@app.get(\"/entry\")\ndef entry(tasks: BackgroundTasks, book=Depends(register, scope=\"function\")):\n    log.append(\"visit\")\n    tasks.add_task(sent)\n    return {\"ok\": True}\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import BackgroundTasks, Depends, FastAPI\n\napp = FastAPI()\n\nlog = []\n\n\ndef sent():\n    log.append(\"sent\")\n\n\ndef register():\n    log.append(\"open\")\n    try:\n        yield\n    finally:\n        log.append(\"close\")\n\n\n@app.get(\"/entry\")\ndef entry(\n    tasks: BackgroundTasks, book: Annotated[None, Depends(register, scope=\"function\")]\n):\n    log.append(\"visit\")\n    tasks.add_task(sent)\n    return {\"ok\": True}\n"
         }
       ],
       "solutionExplanationHtml": "<p>Register logs open. Entry records visit and schedules background work. Function scope closes the book before sending. The task then logs sent.</p>\n<p>Default scope puts confirmation before cleanup. The last two log entries switch places.</p>\n<p>Use a real background task to distinguish returning from sending.</p>",
@@ -357,14 +357,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, HTTPException\n\nlog = []\nsales = []\n\ndef commit(n):\n    log.append(\"commit\")\n    if n == 0:\n        raise HTTPException(503, \"offline\")\n    sales.append(n)\n\ndef session():\n    log.append(\"open\")\n    try:\n        yield commit\n    finally:\n        log.append(\"close\")\n\n@app.post(\"/sales/{n}\")\ndef save(n: int, write=Depends(session)):\n    try:\n        write(n)\n    except HTTPException:\n        pass\n    return {\"saved\": n}\n"
+          "code": "from typing import Annotated, Callable\n\nfrom fastapi import Depends, FastAPI, HTTPException\n\napp = FastAPI()\n\nlog = []\nsales = []\n\n\ndef commit(n):\n    log.append(\"commit\")\n    if n == 0:\n        raise HTTPException(503, \"offline\")\n    sales.append(n)\n\n\ndef session():\n    log.append(\"open\")\n    try:\n        yield commit\n    finally:\n        log.append(\"close\")\n\n\n@app.post(\"/sales/{n}\")\ndef save(n: int, write: Annotated[Callable, Depends(session)]):\n    try:\n        write(n)\n    except HTTPException:\n        pass\n    return {\"saved\": n}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, HTTPException\n\nlog = []\nsales = []\n\ndef commit(n):\n    log.append(\"commit\")\n    if n == 0:\n        raise HTTPException(503, \"offline\")\n    sales.append(n)\n\ndef session():\n    log.append(\"open\")\n    try:\n        yield commit\n    finally:\n        log.append(\"close\")\n\n@app.post(\"/sales/{n}\")\ndef save(n: int, write=Depends(session)):\n    write(n)\n    return {\"saved\": n}\n"
+          "code": "from typing import Annotated, Callable\n\nfrom fastapi import Depends, FastAPI, HTTPException\n\napp = FastAPI()\n\nlog = []\nsales = []\n\n\ndef commit(n):\n    log.append(\"commit\")\n    if n == 0:\n        raise HTTPException(503, \"offline\")\n    sales.append(n)\n\n\ndef session():\n    log.append(\"open\")\n    try:\n        yield commit\n    finally:\n        log.append(\"close\")\n\n\n@app.post(\"/sales/{n}\")\ndef save(n: int, write: Annotated[Callable, Depends(session)]):\n    write(n)\n    return {\"saved\": n}\n"
         }
       ],
       "solutionExplanationHtml": "<p>Session logs open and hands the writer to save. Save calls it first. A failed write raises HTTPException and FastAPI sends 503. Finally logs close either way.</p>\n<p>The old code catches and drops the error. The next return still runs. The customer gets a receipt for a sale missing from the ledger.</p>\n<p>Some developers move the save after yield. With default request scope the 200 has already gone out. Ask whether a failed write here would reach the caller.</p>",

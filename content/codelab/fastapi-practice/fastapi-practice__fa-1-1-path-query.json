@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/seats/{seat}\")\ndef seat_info(seat: int, row: str | None):\n    return {\"seat\": seat, \"row\": row}\n\n@app.get(\"/seats/free\")\ndef free():\n    return [1, 2]\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/seats/{seat}\")\ndef seat_info(seat: int, row: str | None):\n    return {\"seat\": seat, \"row\": row}\n\n\n@app.get(\"/seats/free\")\ndef free():\n    return [1, 2]\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/seats/{seat}\")\ndef seat_info(seat: int, row: str | None):\n    return {\"seat\": seat, \"row\": row}\n\n@app.get(\"/seats/free\")\ndef free():\n    return [1, 2]\n\n\ndef predict():\n    return [422, 422, 200]\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/seats/{seat}\")\ndef seat_info(seat: int, row: str | None):\n    return {\"seat\": seat, \"row\": row}\n\n\n@app.get(\"/seats/free\")\ndef free():\n    return [1, 2]\n\n\ndef predict():\n    return [422, 422, 200]\n"
         }
       ],
       "solutionExplanationHtml": "<p>Free matches the seat route but fails parsing with 422. Seat 3 lacks row and gets 422. The last call has row, ignores roe and gets 200.</p>\n<p>Changing the seat type alone still leaves Lan without the list. The broad route takes the request first.</p>\n<p>Test a fixed path whenever you add it next to a route with a variable.</p>",
@@ -141,14 +141,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Path, Query\n"
+          "code": "from fastapi import FastAPI, Path, Query\n\napp = FastAPI()\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Path, Query\n\n@app.get(\"/lockers/{zone}\")\ndef keys(zone: int = Path(ge=1, le=4), count: int = Query(1, ge=1, le=6)):\n    return {\"zone\": zone, \"count\": count}\n"
+          "code": "from fastapi import FastAPI, Path, Query\n\napp = FastAPI()\n\n\n@app.get(\"/lockers/{zone}\")\ndef keys(zone: int = Path(ge=1, le=4), count: int = Query(1, ge=1, le=6)):\n    return {\"zone\": zone, \"count\": count}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI reads zone from the path and count from the query. It checks both ranges before calling keys. Missing count means one key.</p>\n<p>Without a zone limit the screen confirms a locker in a zone that does not exist.</p>\n<p>Try both numbers wrong at once so staff can fix both in one go.</p>",
@@ -264,14 +264,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom datetime import date\nfrom enum import StrEnum\nfrom fastapi import Path, Query\n\nclass Duty(StrEnum):\n    watch = \"watch\"\n    repair = \"repair\"\n"
+          "code": "from datetime import date\nfrom enum import StrEnum\nfrom typing import Annotated, Literal\n\nfrom fastapi import FastAPI, Path, Query\n\napp = FastAPI()\n\n\nclass Duty(StrEnum):\n    watch = \"watch\"\n    repair = \"repair\"\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom datetime import date\nfrom enum import StrEnum\nfrom fastapi import Path, Query\n\nclass Duty(StrEnum):\n    watch = \"watch\"\n    repair = \"repair\"\n\n@app.get(\"/posts/{code}\")\ndef report(day: date, code: str = Path(pattern=r\"^L[0-9]{2}$\"),\n           duty: list[Duty] = Query(default_factory=list), urgent: bool = False):\n    return {\"code\": code, \"day\": day, \"duty\": duty, \"urgent\": urgent}\n"
+          "code": "from datetime import date\nfrom enum import StrEnum\nfrom typing import Annotated\n\nfrom fastapi import FastAPI, Path, Query\n\napp = FastAPI()\n\n\nclass Duty(StrEnum):\n    watch = \"watch\"\n    repair = \"repair\"\n\n\n@app.get(\"/posts/{code}\")\ndef report(\n    day: date,\n    duty: Annotated[list[Duty], Query(default_factory=list)],\n    code: str = Path(pattern=r\"^L[0-9]{2}$\"),\n    urgent: bool = False,\n):\n    return {\"code\": code, \"day\": day, \"duty\": duty, \"urgent\": urgent}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI checks the code, parses the day and duties, and converts yes to true. It returns the date as text and keeps duty order.</p>\n<p>A single string can lose a duty. The next shift may think only repairs took place.</p>\n<p>Test an impossible date and a short code as well as a valid shift.</p>",
@@ -377,14 +377,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Query\nfrom pydantic import BaseModel, Field, ConfigDict\n\nclass Filter(BaseModel):\n    model_config = ConfigDict(extra=\"ignore\")\n    floor: int | None = Field(None, ge=1, le=3)\n\n@app.get(\"/shelf\")\ndef shelf(filters: Filter = Query()):\n    return {\"floor\": filters.floor}\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import FastAPI, Query\nfrom pydantic import BaseModel, ConfigDict, Field\n\napp = FastAPI()\n\n\nclass Filter(BaseModel):\n    model_config = ConfigDict(extra=\"ignore\")\n    floor: int | None = Field(None, ge=1, le=3)\n\n\n@app.get(\"/shelf\")\ndef shelf(filters: Annotated[Filter, Query()]):\n    return {\"floor\": filters.floor}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Query\nfrom pydantic import BaseModel, Field, ConfigDict\n\nclass Filter(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    floor: int | None = Field(None, ge=1, le=3)\n\n@app.get(\"/shelf\")\ndef shelf(filters: Filter = Query()):\n    return {\"floor\": filters.floor}\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import FastAPI, Query\nfrom pydantic import BaseModel, ConfigDict, Field\n\napp = FastAPI()\n\n\nclass Filter(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    floor: int | None = Field(None, ge=1, le=3)\n\n\n@app.get(\"/shelf\")\ndef shelf(filters: Annotated[Filter, Query()]):\n    return {\"floor\": filters.floor}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI passes query keys to Filter. It allows an omitted floor but rejects unknown names. Shelf runs only on valid input.</p>\n<p>The old code ignores flor and gives Lien an unfiltered result. A spelling error becomes a stock error.</p>\n<p>Ask clients before tightening accepted keys. Older apps may send extra parameters.</p>",

@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nclass Weight(BaseModel):\n    grams: int\n    note: str | None\n\n@app.post(\"/weight\")\ndef weigh(form: Weight):\n    return form\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Weight(BaseModel):\n    grams: int\n    note: str | None\n\n\n@app.post(\"/weight\")\ndef weigh(form: Weight):\n    return form\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nclass Weight(BaseModel):\n    grams: int\n    note: str | None\n\n@app.post(\"/weight\")\ndef weigh(form: Weight):\n    return form\n\n\ndef predict():\n    return [200, 422, 200]\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Weight(BaseModel):\n    grams: int\n    note: str | None\n\n\n@app.post(\"/weight\")\ndef weigh(form: Weight):\n    return form\n\n\ndef predict():\n    return [200, 422, 200]\n"
         }
       ],
       "solutionExplanationHtml": "<p>The first call turns True into 1 and accepts null, giving 200. Missing note gives 422. The last parses 2 and accepts empty text, giving 200.</p>\n<p>A boolean can quietly become one gram in Nam's records.</p>\n<p>Ask which types the scale sends before allowing conversion.</p>",
@@ -141,14 +141,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel, HttpUrl, StrictInt, Field\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, Field, HttpUrl, StrictInt\n\napp = FastAPI()\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel, HttpUrl, StrictInt, Field\n\nclass Invite(BaseModel):\n    url: HttpUrl\n    copies: StrictInt = Field(ge=1, le=4)\n\n@app.post(\"/invite\")\ndef invite(form: Invite):\n    return {\"copies\": form.copies}\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, Field, HttpUrl, StrictInt\n\napp = FastAPI()\n\n\nclass Invite(BaseModel):\n    url: HttpUrl\n    copies: StrictInt = Field(ge=1, le=4)\n\n\n@app.post(\"/invite\")\ndef invite(form: Invite):\n    return {\"copies\": form.copies}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI checks the URL and count in the model. Invite returns the count when both pass.</p>\n<p>Plain int can turn true into one copy. A checkbox could trigger an unwanted print.</p>\n<p>A valid link may still be offline. This check only covers its form.</p>",
@@ -254,14 +254,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom uuid import UUID\nfrom pydantic import BaseModel, AwareDatetime\n"
+          "code": "from uuid import UUID\n\nfrom fastapi import FastAPI\nfrom pydantic import AwareDatetime, BaseModel\n\napp = FastAPI()\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom uuid import UUID\nfrom pydantic import BaseModel, AwareDatetime\n\nclass Observation(BaseModel):\n    id: UUID\n    seen: AwareDatetime\n\n@app.post(\"/observations\")\ndef record(form: Observation):\n    return {\"id\": form.id, \"offsetMinutes\": int(form.seen.utcoffset().total_seconds() / 60)}\n"
+          "code": "from uuid import UUID\n\nfrom fastapi import FastAPI\nfrom pydantic import AwareDatetime, BaseModel\n\napp = FastAPI()\n\n\nclass Observation(BaseModel):\n    id: UUID\n    seen: AwareDatetime\n\n\n@app.post(\"/observations\")\ndef record(form: Observation):\n    return {\n        \"id\": form.id,\n        \"offsetMinutes\": int(form.seen.utcoffset().total_seconds() / 60),\n    }\n"
         }
       ],
       "solutionExplanationHtml": "<p>The model parses a UUID and a zoned time. Record converts the signed offset to minutes and returns a hyphenated ID.</p>\n<p>Using seconds within a day turns negative offsets positive. Ha would align readings at the wrong hour.</p>\n<p>Test a half-hour offset to catch whole-hour rounding.</p>",
@@ -357,14 +357,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom typing import Literal\nfrom fastapi import Body\nfrom pydantic import BaseModel, Field\n\nclass Ticket(BaseModel):\n    by: Literal[\"ticket\"]\n    number: int = Field(gt=0)\n\nclass Name(BaseModel):\n    by: Literal[\"name\"]\n    name: str = Field(min_length=1)\n\n@app.post(\"/pickup\")\ndef pickup(form: Ticket | Name = Body()):\n    return {\"by\": form.by}\n"
+          "code": "from typing import Annotated, Literal\n\nfrom fastapi import Body, FastAPI\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\n\nclass Ticket(BaseModel):\n    by: Literal[\"ticket\"]\n    number: int = Field(gt=0)\n\n\nclass Name(BaseModel):\n    by: Literal[\"name\"]\n    name: str = Field(min_length=1)\n\n\n@app.post(\"/pickup\")\ndef pickup(form: Annotated[Ticket | Name, Body()]):\n    return {\"by\": form.by}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom typing import Literal\nfrom fastapi import Body\nfrom pydantic import BaseModel, Field\n\nclass Ticket(BaseModel):\n    by: Literal[\"ticket\"]\n    number: int = Field(gt=0)\n\nclass Name(BaseModel):\n    by: Literal[\"name\"]\n    name: str = Field(min_length=1)\n\n@app.post(\"/pickup\")\ndef pickup(form: Ticket | Name = Body(discriminator=\"by\")):\n    return {\"by\": form.by}\n"
+          "code": "from typing import Annotated, Literal\n\nfrom fastapi import Body, FastAPI\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\n\nclass Ticket(BaseModel):\n    by: Literal[\"ticket\"]\n    number: int = Field(gt=0)\n\n\nclass Name(BaseModel):\n    by: Literal[\"name\"]\n    name: str = Field(min_length=1)\n\n\n@app.post(\"/pickup\")\ndef pickup(form: Annotated[Ticket | Name, Body(discriminator=\"by\")]):\n    return {\"by\": form.by}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI reads by to select one model from the union of possible forms. Pickup returns the tag after validation.</p>\n<p>The old union tries both forms. A zero ticket number also produces an irrelevant name error.</p>\n<p>Test unknown tags and missing fields within each branch.</p>",

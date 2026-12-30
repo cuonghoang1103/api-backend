@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nclass Edit(BaseModel):\n    note: str | None = None\n\n@app.patch(\"/lesson\")\ndef edit(form: Edit):\n    return {\"note\": \"rest\"} | form.model_dump(exclude_none=True)\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Edit(BaseModel):\n    note: str | None = None\n\n\n@app.patch(\"/lesson\")\ndef edit(form: Edit):\n    return {\"note\": \"rest\"} | form.model_dump(exclude_none=True)\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nclass Edit(BaseModel):\n    note: str | None = None\n\n@app.patch(\"/lesson\")\ndef edit(form: Edit):\n    return {\"note\": \"rest\"} | form.model_dump(exclude_none=True)\n\n\ndef predict():\n    return [{'note': 'rest'}, {'note': 'rest'}, {'note': ''}]\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Edit(BaseModel):\n    note: str | None = None\n\n\n@app.patch(\"/lesson\")\ndef edit(form: Edit):\n    return {\"note\": \"rest\"} | form.model_dump(exclude_none=True)\n\n\ndef predict():\n    return [{\"note\": \"rest\"}, {\"note\": \"rest\"}, {\"note\": \"\"}]\n"
         }
       ],
       "solutionExplanationHtml": "<p>Omission keeps rest. Explicit null also keeps rest because exclude_none drops it. Empty text survives and replaces the note.</p>\n<p>If the app uses null to clear a note, students still see the old reminder.</p>\n<p>Agree with the screen team on the meaning of each input.</p>",
@@ -141,14 +141,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom decimal import Decimal\nfrom pydantic import BaseModel, Field, computed_field\n"
+          "code": "from decimal import Decimal\n\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, Field, computed_field\n\napp = FastAPI()\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom decimal import Decimal\nfrom pydantic import BaseModel, Field, computed_field\n\nclass Receipt(BaseModel):\n    unit_price: Decimal = Field(gt=0, alias=\"unitPrice\")\n    count: int = Field(gt=0)\n\n    @computed_field\n    @property\n    def total(self) -> Decimal:\n        return self.unit_price * self.count\n\n@app.post(\"/receipt\")\ndef receipt(form: Receipt):\n    return form.model_dump(mode=\"json\", by_alias=True)\n"
+          "code": "from decimal import Decimal\n\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, Field, computed_field\n\napp = FastAPI()\n\n\nclass Receipt(BaseModel):\n    unit_price: Decimal = Field(gt=0, alias=\"unitPrice\")\n    count: int = Field(gt=0)\n\n    @computed_field\n    @property\n    def total(self) -> Decimal:\n        return self.unit_price * self.count\n\n\n@app.post(\"/receipt\")\ndef receipt(form: Receipt):\n    return form.model_dump(mode=\"json\", by_alias=True)\n"
         }
       ],
       "solutionExplanationHtml": "<p>The model parses exact Decimal values. A computed field multiplies price by count. JSON mode keeps money as text and uses unitPrice.</p>\n<p>Python-mode output can become a number during encoding. The printer loses trailing zeros.</p>\n<p>Try 1.20 to see the difference between value and formatting.</p>",
@@ -244,14 +244,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Path\nfrom pydantic import BaseModel, Field\n\nclass Reel(BaseModel):\n    reel_id: str = Field(serialization_alias=\"reelId\")\n    archived: bool = True\n"
+          "code": "from fastapi import FastAPI, Path\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\n\nclass Reel(BaseModel):\n    reel_id: str = Field(serialization_alias=\"reelId\")\n    archived: bool = True\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Path\nfrom pydantic import BaseModel, Field\n\nclass Reel(BaseModel):\n    reel_id: str = Field(serialization_alias=\"reelId\")\n    archived: bool = True\n\n@app.get(\"/reels/{n}\")\ndef reel(n: int = Path(gt=0)):\n    return Reel(reel_id=str(n))\n"
+          "code": "from fastapi import FastAPI, Path\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\n\nclass Reel(BaseModel):\n    reel_id: str = Field(serialization_alias=\"reelId\")\n    archived: bool = True\n\n\n@app.get(\"/reels/{n}\")\ndef reel(n: int = Path(gt=0)):\n    return Reel(reel_id=str(n))\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI checks that n is positive. Reel converts it to text and returns reelId with archived.</p>\n<p>Passing through float can merge large IDs. Nhung may retrieve the wrong reel.</p>\n<p>Try an ID beyond JavaScript's safe integer range.</p>",
@@ -347,14 +347,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nvisit = {\"note\": \"early\", \"room\": \"B\"}\n\nclass Edit(BaseModel):\n    note: str | None = None\n    room: str | None = None\n\n@app.patch(\"/visit\")\ndef change(form: Edit):\n    visit.update(form.model_dump())\n    return visit\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nvisit = {\"note\": \"early\", \"room\": \"B\"}\n\n\nclass Edit(BaseModel):\n    note: str | None = None\n    room: str | None = None\n\n\n@app.patch(\"/visit\")\ndef change(form: Edit):\n    visit.update(form.model_dump())\n    return visit\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nvisit = {\"note\": \"early\", \"room\": \"B\"}\n\nclass Edit(BaseModel):\n    note: str | None = None\n    room: str | None = None\n\n@app.patch(\"/visit\")\ndef change(form: Edit):\n    visit.update(form.model_dump(exclude_unset=True))\n    return visit\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nvisit = {\"note\": \"early\", \"room\": \"B\"}\n\n\nclass Edit(BaseModel):\n    note: str | None = None\n    room: str | None = None\n\n\n@app.patch(\"/visit\")\ndef change(form: Edit):\n    visit.update(form.model_dump(exclude_unset=True))\n    return visit\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI validates both fields. Change merges only supplied keys. Null clears, empty text stays and omitted fields survive.</p>\n<p>The old dump includes default None and overwrites the room. The patient loses directions.</p>\n<p>Read the visit after consecutive edits to check persistence.</p>",

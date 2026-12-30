@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import HTTPException\n\n@app.get(\"/bikes/{n}\", operation_id=\"findBike\")\ndef bike(n: int):\n    if n != 1:\n        raise HTTPException(404)\n    return {\"id\": n}\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\n\n\n@app.get(\"/bikes/{n}\", operation_id=\"findBike\")\ndef bike(n: int):\n    if n != 1:\n        raise HTTPException(404)\n    return {\"id\": n}\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import HTTPException\n\n@app.get(\"/bikes/{n}\", operation_id=\"findBike\")\ndef bike(n: int):\n    if n != 1:\n        raise HTTPException(404)\n    return {\"id\": n}\n\n\ndef predict():\n    return ['findBike', False, True]\n"
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\n\n\n@app.get(\"/bikes/{n}\", operation_id=\"findBike\")\ndef bike(n: int):\n    if n != 1:\n        raise HTTPException(404)\n    return {\"id\": n}\n\n\ndef predict():\n    return [\"findBike\", False, True]\n"
         }
       ],
       "solutionExplanationHtml": "<p>The first lookup gives findBike. The 404 check is False because it is undeclared. The 422 check is True because n needs validation.</p>\n<p>Testing only existing bikes misses the case where a customer selects a missing one.</p>\n<p>Review the schema whenever you add a refusal.</p>",
@@ -148,7 +148,7 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/wind\", operation_id=\"readWind\", tags=[\"weather\"], summary=\"Wind speed\")\ndef wind():\n    return {\"speed\": 8}\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/wind\", operation_id=\"readWind\", tags=[\"weather\"], summary=\"Wind speed\")\ndef wind():\n    return {\"speed\": 8}\n"
         }
       ],
       "solutionExplanationHtml": "<p>Wind returns speed 8. FastAPI puts the ID, tag and summary in OpenAPI for the client.</p>\n<p>An automatic ID may change after a rename. An's app can then fail to build.</p>\n<p>Compare schemas before and after internal renames.</p>",
@@ -254,14 +254,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\ndef reading(n):\n    return n * 7\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\ndef reading(n):\n    return n * 7\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\ndef reading(n):\n    return n * 7\n\n@app.get(\"/v1/meters/{n}\")\ndef old(n: int):\n    return {\"kwh\": reading(n)}\n\n@app.get(\"/v2/meters/{n}\")\ndef new(n: int):\n    return {\"reading\": {\"kwh\": reading(n)}}\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\ndef reading(n):\n    return n * 7\n\n\n@app.get(\"/v1/meters/{n}\")\ndef old(n: int):\n    return {\"kwh\": reading(n)}\n\n\n@app.get(\"/v2/meters/{n}\")\ndef new(n: int):\n    return {\"reading\": {\"kwh\": reading(n)}}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI selects the path and validates n. Both handlers use reading. V1 returns kwh directly, while v2 nests it.</p>\n<p>Changing v1 leaves old displays blank even when the measurement is correct.</p>\n<p>Retest both versions with the same ID after changing the calculation.</p>",
@@ -367,14 +367,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import HTTPException\n\n@app.get(\"/charts/{code}\")\ndef chart(code: str) -> dict[str, str]:\n    if code != \"A\":\n        raise HTTPException(404, \"missing\")\n    return {\"name\": \"Bay\"}\n"
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\n\n\n@app.get(\"/charts/{code}\")\ndef chart(code: str) -> dict[str, str]:\n    if code != \"A\":\n        raise HTTPException(404, \"missing\")\n    return {\"name\": \"Bay\"}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import HTTPException\n\n@app.get(\"/charts/{code}\", responses={404: {\"description\": \"No chart\"}})\ndef chart(code: str) -> dict[str, str]:\n    if code != \"A\":\n        raise HTTPException(404, \"missing\")\n    return {\"name\": \"Bay\"}\n"
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\n\n\n@app.get(\"/charts/{code}\", responses={404: {\"description\": \"No chart\"}})\ndef chart(code: str) -> dict[str, str]:\n    if code != \"A\":\n        raise HTTPException(404, \"missing\")\n    return {\"name\": \"Bay\"}\n"
         }
       ],
       "solutionExplanationHtml": "<p>Chart returns the bay name for A and raises for other codes. FastAPI describes 200 from the return type and 404 from the extra declaration.</p>\n<p>The old code raises correctly but the generated client lacks that branch. The crew sees a generic error.</p>\n<p>Keep a real failure test beside the schema check.</p>",

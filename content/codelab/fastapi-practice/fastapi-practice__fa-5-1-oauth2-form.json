@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>An tests the tea counter login. She needs to know what the screen shows for unknown users and bad passwords.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from predict().</li><li>Each group starts fresh. Calls in the same group run in order.</li><li>Trace the comparison and record each HTTP status.</li></ul><pre><code>client.post(\"/login\", json={'user': 'An', 'password': 'tea'}).status_code\n\nclient.post(\"/login\", json={'user': 'An', 'password': 'x'}).status_code\n\nclient.post(\"/login\", json={'user': 'B', 'password': 'nothing'}).status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.post(\"/login\", json={'user': 'An', 'password': 'tea'}).status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.post(\"/login\", json={'user': 'An', 'password': 'x'}).status_code</code></td><td><code>401</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>An thử màn hình đăng nhập của quầy trà. Chị muốn biết máy trả gì khi tài khoản hoặc mật khẩu sai.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong predict() trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm bắt đầu với app mới. Các lượt trong cùng nhóm nối tiếp nhau.</li><li>Lần theo phép so sánh và ghi mã HTTP từng lượt.</li></ul><pre><code>client.post(\"/login\", json={'user': 'An', 'password': 'tea'}).status_code\n\nclient.post(\"/login\", json={'user': 'An', 'password': 'x'}).status_code\n\nclient.post(\"/login\", json={'user': 'B', 'password': 'nothing'}).status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.post(\"/login\", json={'user': 'An', 'password': 'tea'}).status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.post(\"/login\", json={'user': 'An', 'password': 'x'}).status_code</code></td><td><code>401</code></td></tr></tbody></table>",
+      "problemHtml": "<p>An tests a new terminal at the pickup desk. She mistypes the password once and the username another time. She wants to know if the screen reveals which was wrong.</p><h4>What you have</h4><p><code>Login</code> takes <code>user</code> and <code>password</code>. Only An is in <code>users</code> with the hash of <code>tea</code>. <code>dummy</code> is a fallback hash for <code>nothing</code>.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Trace <code>known</code>, the comparison and the rejection condition. Record the HTTP status for each <code>POST /login</code>.</li></ul><pre><code>client.post(\"/login\", json={'user': 'An', 'password': 'tea'}).status_code\n\nclient.post(\"/login\", json={'user': 'An', 'password': 'x'}).status_code\n\nclient.post(\"/login\", json={'user': 'B', 'password': 'nothing'}).status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.post(\"/login\", json={'user': 'An', 'password': 'tea'}).status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.post(\"/login\", json={'user': 'An', 'password': 'x'}).status_code</code></td><td><code>401</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>An trực quầy nhận hàng và thử đăng nhập trên máy mới. Một lần chị gõ sai mật khẩu, lần khác chị nhập nhầm tên người dùng. Chị muốn biết hai lỗi đó có hiện khác nhau trên màn hình không.</p><h4>Đã có sẵn</h4><p><code>Login</code> nhận tên <code>user</code> và mật khẩu <code>password</code>. <code>users</code> chỉ có An với bản băm của <code>tea</code>. <code>dummy</code> là bản băm dự phòng của <code>nothing</code>.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo dõi giá trị <code>known</code>, kết quả so sánh rồi điều kiện từ chối. Ghi mã HTTP của từng <code>POST /login</code>.</li></ul><pre><code>client.post(\"/login\", json={'user': 'An', 'password': 'tea'}).status_code\n\nclient.post(\"/login\", json={'user': 'An', 'password': 'x'}).status_code\n\nclient.post(\"/login\", json={'user': 'B', 'password': 'nothing'}).status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.post(\"/login\", json={'user': 'An', 'password': 'tea'}).status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.post(\"/login\", json={'user': 'An', 'password': 'x'}).status_code</code></td><td><code>401</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,25 +31,25 @@
         }
       ],
       "hintsJson": [
-        "What is an unknown user compared with?|||Tài khoản lạ được so với gì?",
-        "What blocks a match with the dummy record?|||Điều kiện nào vẫn chặn mật khẩu trùng mẫu giả?"
+        "Which hash does B's password meet?|||Mật khẩu của B được so với bản nào?",
+        "Is matching the fallback enough to get in?|||Khớp bản dự phòng đã đủ qua cửa chưa?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport hashlib,hmac,secrets\nfrom pydantic import BaseModel\nclass Login(BaseModel):\n    user:str\n    password:str\ndef digest(value):\n    return hashlib.scrypt(value.encode(),salt=b\"sample\",n=1024,r=8,p=1)\nusers={\"An\":digest(\"tea\")}\ndummy=digest(\"nothing\")\nlog=[]\n@app.post(\"/login\")\ndef login(form:Login):\n    known=users.get(form.user,dummy)\n    ok=hmac.compare_digest(digest(form.password),known)\n    if not ok or form.user not in users:\n        raise HTTPException(401,\"invalid\")\n    log.append(form.user)\n    return {\"ok\":True}\n\n\ndef predict():\n    return []\n"
+          "code": "import hashlib\nimport hmac\nimport secrets\n\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Login(BaseModel):\n    user: str\n    password: str\n\n\ndef digest(value):\n    return hashlib.scrypt(value.encode(), salt=b\"sample\", n=1024, r=8, p=1)\n\n\nusers = {\n    \"An\": digest(\"tea\"),\n}\ndummy = digest(\"nothing\")\nlog = []\n\n\n@app.post(\"/login\")\ndef login(form: Login):\n    known = users.get(form.user, dummy)\n    ok = hmac.compare_digest(digest(form.password), known)\n    if not ok or form.user not in users:\n        raise HTTPException(401, \"invalid\")\n    log.append(form.user)\n    return {\"ok\": True}\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport hashlib,hmac,secrets\nfrom pydantic import BaseModel\nclass Login(BaseModel):\n    user:str\n    password:str\ndef digest(value):\n    return hashlib.scrypt(value.encode(),salt=b\"sample\",n=1024,r=8,p=1)\nusers={\"An\":digest(\"tea\")}\ndummy=digest(\"nothing\")\nlog=[]\n@app.post(\"/login\")\ndef login(form:Login):\n    known=users.get(form.user,dummy)\n    ok=hmac.compare_digest(digest(form.password),known)\n    if not ok or form.user not in users:\n        raise HTTPException(401,\"invalid\")\n    log.append(form.user)\n    return {\"ok\":True}\n\n\ndef predict():\n    return [200, 401, 401]\n"
+          "code": "import hashlib\nimport hmac\n\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Login(BaseModel):\n    user: str\n    password: str\n\n\ndef digest(value):\n    return hashlib.scrypt(value.encode(), salt=b\"sample\", n=1024, r=8, p=1)\n\n\nusers = {\n    \"An\": digest(\"tea\"),\n}\ndummy = digest(\"nothing\")\nlog = []\n\n\n@app.post(\"/login\")\ndef login(form: Login):\n    known = users.get(form.user, dummy)\n    ok = hmac.compare_digest(digest(form.password), known)\n    if not ok or form.user not in users:\n        raise HTTPException(401, \"invalid\")\n    log.append(form.user)\n    return {\"ok\": True}\n\n\ndef predict():\n    return [200, 401, 401]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>An gets 200. A bad password and unknown user both get 401 even when the dummy matches.</p>\n<p>You expect 404 for unknown users. The desk keeps both failures alike. You trust the comparison alone. The dummy is not an account.</p>\n<p>A dummy record keeps hashing work similar. The lab uses in-memory fixtures. In production use pwdlib with Argon2id for passwords and PyJWT for signed JWTs.</p>",
-      "solutionExplanationHtmlVi": "<p>An nhập đúng thì nhận 200. Mật khẩu sai và tài khoản lạ đều nhận 401 dù lần cuối khớp mẫu giả.</p>\n<p>Nếu bạn đoán tài khoản lạ nhận 404, Quầy trả cùng lỗi để giữ kín danh sách. Bạn chỉ nhìn kết quả so sánh. Bản giả không phải tài khoản.</p>\n<p>Mẫu giả giúp hai nhánh cùng làm phép băm. Bài dùng thẻ giả trong bộ nhớ. Khi triển khai, dùng pwdlib với Argon2id cho mật khẩu và PyJWT cho JWT có chữ ký.</p>",
+      "solutionExplanationHtml": "<p>An sends <code>tea</code>, matching the stored hash for 200. With <code>x</code> the comparison fails and she gets 401. B sends <code>nothing</code> and matches the fallback but is absent from <code>users</code>, so B also gets 401.</p>\n<p>The comparison seems sufficient for known accounts. Without the username check, B could enter with the fallback password.</p>\n<p>A real desk should use the same message and password work for both failures. Measure account lookup time too, as the query itself can reveal differences.</p>",
+      "solutionExplanationHtmlVi": "<p>An gửi <code>tea</code> nên hai bản băm khớp và hàm trả 200. Với <code>x</code>, phép so sánh sai nên An nhận 401. B gửi <code>nothing</code> thì khớp bản dự phòng, nhưng tên B vắng trong <code>users</code> nên vẫn nhận 401.</p>\n<p>Người viết dễ tin kết quả so sánh vì nó đúng với mọi tài khoản đã biết. Nếu bỏ bước kiểm tên, người dùng B sẽ vào được bằng mật khẩu của bản dự phòng.</p>\n<p>Ở quầy thật, cả hai lỗi nên có cùng thông báo và cùng lượng công việc kiểm mật khẩu. Nhóm còn cần đo thời gian tra tài khoản vì truy vấn cũng có thể làm lộ khác biệt.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You expect 404 for unknown users. The desk keeps both failures alike.|||Bạn đoán tài khoản lạ nhận 404. Quầy trả cùng lỗi để giữ kín danh sách."
+          "loi": "You choose 404 for missing B. The handler uses 401 for both failures.|||Bạn chọn 404 vì B không có trong bảng. Hàm dùng chung 401 cho hai lỗi."
         },
         {
-          "loi": "You trust the comparison alone. The dummy is not an account.|||Bạn chỉ nhìn kết quả so sánh. Bản giả không phải tài khoản."
+          "loi": "You expect every attempt in <code>log</code> because it is in the handler. Failed attempts stop before that line.|||Bạn cho rằng <code>log</code> ghi mọi lượt vì nó nằm trong hàm. Lượt lỗi đã dừng trước dòng ghi."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Loi stores entry passes. He needs to compare fingerprints without keeping raw passes.</p><h4>Requirements</h4><ul><li>POST /check reads {user,password}, using password as a test pass. Return 200 {ok:true} for An's pass or 401 detail invalid.</li><li>Compare SHA-256 fingerprints with compare_digest.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /check {\"user\":\"An\",\"password\":\"tea\"}</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>POST /check {\"user\":\"An\",\"password\":\"x\"}</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /check {\"user\":\"An\",\"password\":\"tea\"} for 200 {\"ok\":true}.</p>",
-      "problemHtmlVi": "<p>Lợi lưu vé ra vào kho. Anh cần kiểm được vé mà không để lộ bản gốc trong bảng.</p><h4>Yêu cầu</h4><ul><li>POST /check nhận JSON {user,password}, dùng password làm vé thử. Trả 200 {ok:true} nếu khớp vé của An, ngược lại 401 detail invalid.</li><li>So dấu SHA-256 bằng compare_digest.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /check {\"user\":\"An\",\"password\":\"tea\"}</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>POST /check {\"user\":\"An\",\"password\":\"x\"}</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /check {\"user\":\"An\",\"password\":\"tea\"} để thấy 200 {\"ok\":true}.</p>",
+      "problemHtml": "<p>Linh checks electronic passes at a cinema. The terminal stores a fingerprint instead of the secret code. A mix-up could let two people in on one pass.</p><h4>What you have</h4><p><code>Login</code> has string fields <code>user</code> and <code>password</code>. Here <code>password</code> carries a test pass code. <code>tickets</code> stores the SHA-256 fingerprint of <code>tea</code> for An. <code>digest</code> is for a different login task.</p><h4>Requirements</h4><ul><li>Write <code>check</code> for <code>POST /check</code> with JSON like <code>{\"user\": \"An\", \"password\": \"tea\"}</code>.</li><li>Compute the SHA-256 bytes of the submitted code and compare with that person's fingerprint using <code>hmac.compare_digest</code>.</li><li>Return 200 with <code>{\"ok\": true}</code> on a match. For a wrong code or unknown name return 401 with <code>{\"detail\": \"invalid\"}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /check {\"user\":\"An\",\"password\":\"tea\"}</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>POST /check {\"user\":\"An\",\"password\":\"x\"}</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /check {\"user\":\"An\",\"password\":\"tea\"} for 200 {\"ok\":true}.</p>",
+      "problemHtmlVi": "<p>Linh kiểm vé điện tử ở cửa phòng chiếu. Máy chỉ lưu dấu vân tay của mã vé để khỏi giữ nguyên mã bí mật. Nếu máy dùng nhầm dấu của người khác, một vé có thể mở cửa cho hai người.</p><h4>Đã có sẵn</h4><p><code>Login</code> cho sẵn hai trường chuỗi <code>user</code> và <code>password</code>. Trong bài này <code>password</code> mang mã vé giả. <code>tickets</code> giữ dấu SHA-256 của <code>tea</code> cho An, còn <code>digest</code> phục vụ bài đăng nhập khác.</p><h4>Yêu cầu</h4><ul><li>Viết <code>check</code> cho <code>POST /check</code> nhận JSON dạng <code>{\"user\": \"An\", \"password\": \"tea\"}</code>.</li><li>Tính dấu SHA-256 dạng bytes của mã gửi lên và dùng <code>hmac.compare_digest</code> để so với dấu của đúng người.</li><li>Nếu khớp, trả 200 với <code>{\"ok\": true}</code>. Nếu sai mã hoặc không có tên, trả 401 với <code>{\"detail\": \"invalid\"}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /check {\"user\":\"An\",\"password\":\"tea\"}</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>POST /check {\"user\":\"An\",\"password\":\"x\"}</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /check {\"user\":\"An\",\"password\":\"tea\"} để thấy 200 {\"ok\":true}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,25 +134,25 @@
         }
       ],
       "hintsJson": [
-        "How does a pass differ from its fingerprint?|||Vé và dấu vé khác nhau thế nào?",
-        "Compare bytes in the same format.|||Hãy so hai chuỗi byte cùng dạng."
+        "Does the table hold text or bytes?|||Dấu trong bảng là chuỗi chữ hay bytes?",
+        "Look up the fingerprint by name before comparing values of the same type.|||Hãy lấy dấu theo tên trước khi so hai giá trị cùng kiểu."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport hashlib,hmac,secrets\nfrom pydantic import BaseModel\nclass Login(BaseModel):\n    user:str\n    password:str\ndef digest(value):\n    return hashlib.scrypt(value.encode(),salt=b\"sample\",n=1024,r=8,p=1)\nusers={\"An\":digest(\"tea\")}\ndummy=digest(\"nothing\")\nlog=[]\ntickets={\"An\":hashlib.sha256(b\"tea\").digest()}\n"
+          "code": "import hashlib\nimport hmac\nimport secrets\n\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Login(BaseModel):\n    user: str\n    password: str\n\n\ndef digest(value):\n    return hashlib.scrypt(value.encode(), salt=b\"sample\", n=1024, r=8, p=1)\n\n\nusers = {\n    \"An\": digest(\"tea\"),\n}\ndummy = digest(\"nothing\")\nlog = []\ntickets = {\"An\": hashlib.sha256(b\"tea\").digest()}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport hashlib,hmac,secrets\nfrom pydantic import BaseModel\nclass Login(BaseModel):\n    user:str\n    password:str\ndef digest(value):\n    return hashlib.scrypt(value.encode(),salt=b\"sample\",n=1024,r=8,p=1)\nusers={\"An\":digest(\"tea\")}\ndummy=digest(\"nothing\")\nlog=[]\ntickets={\"An\":hashlib.sha256(b\"tea\").digest()}\n@app.post(\"/check\")\ndef check(form:Login):\n    fingerprint=hashlib.sha256(form.password.encode()).digest()\n    if not hmac.compare_digest(fingerprint,tickets.get(form.user,b\"\")):\n        raise HTTPException(401,\"invalid\")\n    return {\"ok\":True}\n"
+          "code": "import hashlib\nimport hmac\n\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Login(BaseModel):\n    user: str\n    password: str\n\n\ndef digest(value):\n    return hashlib.scrypt(value.encode(), salt=b\"sample\", n=1024, r=8, p=1)\n\n\nusers = {\n    \"An\": digest(\"tea\"),\n}\ndummy = digest(\"nothing\")\nlog = []\ntickets = {\"An\": hashlib.sha256(b\"tea\").digest()}\n\n\n@app.post(\"/check\")\ndef check(form: Login):\n    fingerprint = hashlib.sha256(form.password.encode()).digest()\n    if not hmac.compare_digest(fingerprint, tickets.get(form.user, b\"\")):\n        raise HTTPException(401, \"invalid\")\n    return {\"ok\": True}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler hashes the pass and compares fingerprints. Unknown and wrong passes give the same error.</p>\n<p>You always use An's pass. Loi admits the wrong user. You hash a constant. Bad passes still work.</p>\n<p>Random tokens have high entropy. Passwords need slow hashing. The lab uses in-memory fixtures. In production use pwdlib with Argon2id for passwords and PyJWT for signed JWTs.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm băm vé rồi so dấu với bản lưu. Vé lạ nhận cùng lỗi như vé sai.</p>\n<p>Nếu bạn lấy cố định vé của An, Lợi sẽ nhận nhầm người dùng. Bạn băm mẫu cố định. Vé sai vẫn qua.</p>\n<p>Vé ngẫu nhiên có độ khó đoán cao. Mật khẩu cần hàm băm chậm. Bài dùng thẻ giả trong bộ nhớ. Khi triển khai, dùng pwdlib với Argon2id cho mật khẩu và PyJWT cho JWT có chữ ký.</p>",
+      "solutionExplanationHtml": "<p>The terminal encodes <code>tea</code> as bytes and computes SHA-256. <code>compare_digest</code> compares it with An's fingerprint without stopping at the first mismatch. B has no stored fingerprint and gets 401 for the same code.</p>\n<p>Hard-coding An looks fine with only one sample. Yet B could show the same code and get a green light without a pass.</p>\n<p>Real passes need long random codes, for example from <code>secrets.token_urlsafe</code>. Human passwords need a dedicated hash such as Argon2id via <code>pwdlib</code> because plain SHA-256 is too fast.</p>",
+      "solutionExplanationHtmlVi": "<p>Máy mã hóa chuỗi <code>tea</code> thành bytes rồi tính SHA-256. <code>compare_digest</code> so dấu đó với dấu của An mà không dừng ngay ở byte sai đầu tiên. Nếu B đưa cùng mã, bảng không có dấu cho B nên hàm trả 401.</p>\n<p>Cố định tên An có vẻ hợp lý khi chỉ có một vé mẫu. Nhưng khi B đưa mã ấy, máy cũng bật đèn xanh dù B chưa được cấp vé.</p>\n<p>Vé thật cần mã ngẫu nhiên đủ dài, chẳng hạn từ <code>secrets.token_urlsafe</code>. Mật khẩu do con người chọn cần hàm băm chuyên dụng như Argon2id qua <code>pwdlib</code> vì SHA-256 đơn lẻ quá nhanh.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -214,10 +214,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You always use An's pass. Loi admits the wrong user.|||Bạn lấy cố định vé của An. Lợi sẽ nhận nhầm người dùng."
+          "loi": "You use <code>hexdigest</code> for readability. The table holds bytes from <code>digest</code>, so the types differ.|||Bạn dùng <code>hexdigest</code> vì giá trị dễ đọc. Bảng chứa bytes từ <code>digest</code> nên hai kiểu không khớp."
         },
         {
-          "loi": "You hash a constant. Bad passes still work.|||Bạn băm mẫu cố định. Vé sai vẫn qua."
+          "loi": "You use <code>==</code> because both hashes have equal length. <code>compare_digest</code> reduces timing leaks about the mismatch position.|||Bạn dùng <code>==</code> vì hai dấu dài bằng nhau. <code>compare_digest</code> hạn chế việc lộ vị trí sai qua thời gian so sánh."
         }
       ],
       "glossaryJson": []
@@ -234,8 +234,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Men takes over a tea warehouse. Login must not reveal which accounts exist.</p><h4>Requirements</h4><ul><li>POST /login reads {user,password}. Use digest and compare_digest even for unknown users.</li><li>Return 200 {ok:true} and log the name on success. All failures get 401 detail invalid.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /login {\"user\":\"An\",\"password\":\"tea\"}</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>POST /login {\"user\":\"An\",\"password\":\"x\"}</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /login {\"user\":\"An\",\"password\":\"tea\"} for 200 {\"ok\":true}.</p>",
-      "problemHtmlVi": "<p>Mến nhận bàn giao kho trà. Chị cần kiểm mật khẩu mà vẫn giữ kín tài khoản nào có thật.</p><h4>Yêu cầu</h4><ul><li>POST /login nhận JSON {user,password}. Dùng digest và compare_digest, kể cả khi người dùng lạ.</li><li>Thành công trả 200 {ok:true} và ghi tên vào log. Các lỗi đều trả 401 detail invalid.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /login {\"user\":\"An\",\"password\":\"tea\"}</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>POST /login {\"user\":\"An\",\"password\":\"x\"}</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /login {\"user\":\"An\",\"password\":\"tea\"} để thấy 200 {\"ok\":true}.</p>",
+      "problemHtml": "<p>Men grants new staff access to a tea store. She wants unknown names and wrong passwords to look alike. Different replies could reveal who works there.</p><h4>What you have</h4><p><code>digest</code> uses <code>scrypt</code> to make a hash, a byte string for checking a password without storing it. <code>users</code> has An with test password <code>tea</code>. <code>dummy</code> comes from <code>nothing</code> and <code>log</code> starts empty.</p><h4>Requirements</h4><ul><li>Write <code>login</code> for <code>POST /login</code> with JSON strings <code>user</code> and <code>password</code>.</li><li>Always hash the password and call <code>hmac.compare_digest</code> once, using <code>dummy</code> for an unknown name.</li><li>Only for a known account with a correct password, log the name once and return 200 with <code>{\"ok\": true}</code>.</li><li>Reject all other attempts with 401 and <code>{\"detail\": \"invalid\"}</code>. Keep secrets out of the log.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /login {\"user\":\"An\",\"password\":\"tea\"}</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>POST /login {\"user\":\"An\",\"password\":\"x\"}</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /login {\"user\":\"An\",\"password\":\"tea\"} for 200 {\"ok\":true}.</p>",
+      "problemHtmlVi": "<p>Mến cấp quyền vào kho cho nhân viên mới. Chị muốn máy từ chối tên lạ giống hệt khi nhập sai mật khẩu. Nếu hai phản hồi khác nhau, người ngoài có thể biết ai đang làm ở kho.</p><h4>Đã có sẵn</h4><p><code>digest</code> dùng <code>scrypt</code> để tạo bản băm, tức chuỗi byte dùng để kiểm mật khẩu mà không giữ bản gốc. <code>users</code> có An với mật khẩu thử <code>tea</code>, còn <code>dummy</code> là bản dự phòng từ <code>nothing</code>. <code>log</code> bắt đầu rỗng.</p><h4>Yêu cầu</h4><ul><li>Viết <code>login</code> cho <code>POST /login</code> với hai chuỗi JSON <code>user</code> và <code>password</code>.</li><li>Luôn băm mật khẩu và gọi <code>hmac.compare_digest</code> một lần, dùng <code>dummy</code> nếu thiếu tên.</li><li>Chỉ khi tài khoản tồn tại và mật khẩu đúng, ghi tên vào <code>log</code> một lần và trả 200 với <code>{\"ok\": true}</code>.</li><li>Mọi lần từ chối đều trả 401 với <code>{\"detail\": \"invalid\"}</code> và không ghi bí mật.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /login {\"user\":\"An\",\"password\":\"tea\"}</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>POST /login {\"user\":\"An\",\"password\":\"x\"}</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /login {\"user\":\"An\",\"password\":\"tea\"} để thấy 200 {\"ok\":true}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -247,25 +247,25 @@
         }
       ],
       "hintsJson": [
-        "Does an unknown account go through hashing?|||Tài khoản thiếu có đi qua phép băm không?",
-        "Check both the match and the account.|||Kiểm cả phép so lẫn sự tồn tại."
+        "Which attempt needs the fallback hash?|||Lượt nào cần dùng bản băm dự phòng?",
+        "Separate the password comparison from the account existence check.|||Hãy tách việc so mật khẩu khỏi việc xác nhận tài khoản tồn tại."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport hashlib,hmac,secrets\nfrom pydantic import BaseModel\nclass Login(BaseModel):\n    user:str\n    password:str\ndef digest(value):\n    return hashlib.scrypt(value.encode(),salt=b\"sample\",n=1024,r=8,p=1)\nusers={\"An\":digest(\"tea\")}\ndummy=digest(\"nothing\")\nlog=[]\n"
+          "code": "import hashlib\nimport hmac\nimport secrets\n\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Login(BaseModel):\n    user: str\n    password: str\n\n\ndef digest(value):\n    return hashlib.scrypt(value.encode(), salt=b\"sample\", n=1024, r=8, p=1)\n\n\nusers = {\n    \"An\": digest(\"tea\"),\n}\ndummy = digest(\"nothing\")\nlog = []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport hashlib,hmac,secrets\nfrom pydantic import BaseModel\nclass Login(BaseModel):\n    user:str\n    password:str\ndef digest(value):\n    return hashlib.scrypt(value.encode(),salt=b\"sample\",n=1024,r=8,p=1)\nusers={\"An\":digest(\"tea\")}\ndummy=digest(\"nothing\")\nlog=[]\n@app.post(\"/login\")\ndef login(form:Login):\n    known=users.get(form.user,dummy)\n    ok=hmac.compare_digest(digest(form.password),known)\n    if not ok or form.user not in users:\n        raise HTTPException(401,\"invalid\")\n    log.append(form.user)\n    return {\"ok\":True}\n"
+          "code": "import hashlib\nimport hmac\n\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Login(BaseModel):\n    user: str\n    password: str\n\n\ndef digest(value):\n    return hashlib.scrypt(value.encode(), salt=b\"sample\", n=1024, r=8, p=1)\n\n\nusers = {\n    \"An\": digest(\"tea\"),\n}\ndummy = digest(\"nothing\")\nlog = []\n\n\n@app.post(\"/login\")\ndef login(form: Login):\n    known = users.get(form.user, dummy)\n    ok = hmac.compare_digest(digest(form.password), known)\n    if not ok or form.user not in users:\n        raise HTTPException(401, \"invalid\")\n    log.append(form.user)\n    return {\"ok\": True}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Digest uses slow scrypt hashing. The handler compares digests and checks membership before logging.</p>\n<p>You trust a dummy match. Men could admit a stranger. You log passwords for debugging. The log exposes secrets.</p>\n<p>This fixture uses low cost. Real accounts need individual salts and suitable parameters. The lab uses in-memory fixtures. In production use pwdlib with Argon2id for passwords and PyJWT for signed JWTs.</p>",
-      "solutionExplanationHtmlVi": "<p>Digest dùng scrypt để băm chậm. Hàm so dấu rồi kiểm tài khoản trước khi ghi tên.</p>\n<p>Nếu bạn tin mẫu giả khớp là đủ, Mến có thể nhận người lạ. Bạn ghi mật khẩu để dò lỗi. Nhật ký sẽ chứa bí mật.</p>\n<p>Mẫu dùng tham số nhỏ để chạy nhanh. Hệ thống thật cần salt riêng và cấu hình băm phù hợp. Bài dùng thẻ giả trong bộ nhớ. Khi triển khai, dùng pwdlib với Argon2id cho mật khẩu và PyJWT cho JWT có chữ ký.</p>",
+      "solutionExplanationHtml": "<p>The handler looks up An's hash or the fallback and compares it to a fresh hash. For An and <code>tea</code> both checks pass and the log gets An. B gets 401 even with <code>nothing</code> because no account exists.</p>\n<p>Rejecting an absent name first saves a hash. An outsider may then notice a much faster reply for unknown names despite identical messages.</p>\n<p>The lab shares a <code>salt</code> for easy testing. With <code>pwdlib</code> and Argon2id each password gets its own salt and the stored hash includes verification settings.</p>",
+      "solutionExplanationHtmlVi": "<p>Hàm lấy bản băm của An hoặc bản dự phòng rồi so với bản vừa tính. Với <code>tea</code> và An, cả hai điều kiện đều đúng nên nhật ký thêm An. Với B, dù <code>nothing</code> khớp, hàm vẫn trả 401 vì thiếu tài khoản.</p>\n<p>Từ chối ngay khi thiếu tên tiết kiệm một phép băm. Nhưng người ngoài có thể thấy máy phản hồi nhanh hơn hẳn khi tên lạ, dù thông báo vẫn giống nhau.</p>\n<p>Bài dùng cùng một <code>salt</code>, tức dữ liệu thêm vào trước khi băm, để dễ thử. Với <code>pwdlib</code> và Argon2id, mỗi mật khẩu có salt riêng và bản lưu chứa cả thông số kiểm tra.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -337,10 +337,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You trust a dummy match. Men could admit a stranger.|||Bạn tin mẫu giả khớp là đủ. Mến có thể nhận người lạ."
+          "loi": "You trust the comparison because the fallback should fail. B can submit <code>nothing</code>.|||Bạn chỉ kiểm kết quả so sánh vì nghĩ bản dự phòng luôn sai. B có thể gửi đúng <code>nothing</code>."
         },
         {
-          "loi": "You log passwords for debugging. The log exposes secrets.|||Bạn ghi mật khẩu để dò lỗi. Nhật ký sẽ chứa bí mật."
+          "loi": "You log the password to spot typing mistakes. Anyone reading the log can learn An's secret.|||Bạn ghi mật khẩu để tìm lỗi gõ phím. Người đọc nhật ký sẽ biết bí mật của An."
         }
       ],
       "glossaryJson": []
@@ -357,8 +357,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Tu runs a night ticket desk. She wants to stop repeated login attempts at the third try.</p><h4>Requirements</h4><ul><li>POST /login reads {user,password}. After two consecutive failures per name return 429 detail slow.</li><li>Failures get 401 detail invalid. Success returns 200 {ok:true} and resets the count.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /login {\"user\":\"An\",\"password\":\"tea\"}</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>POST /login {\"user\":\"An\",\"password\":\"x\"}</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /login {\"user\":\"An\",\"password\":\"tea\"} for 200 {\"ok\":true}.</p>",
-      "problemHtmlVi": "<p>Tú trực quầy vé đêm. Máy cho phép thử mật khẩu liên tục nên chị cần chặn lượt thứ ba.</p><h4>Yêu cầu</h4><ul><li>POST /login nhận {user,password}, mỗi tên tối đa hai lần sai liên tiếp. Lượt sau nhận 429 detail slow.</li><li>Sai trả 401 detail invalid, đúng trả 200 {ok:true} và xóa bộ đếm.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /login {\"user\":\"An\",\"password\":\"tea\"}</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>POST /login {\"user\":\"An\",\"password\":\"x\"}</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /login {\"user\":\"An\",\"password\":\"tea\"} để thấy 200 {\"ok\":true}.</p>",
+      "problemHtml": "<p>Tu sees repeated login failures at the night desk. The rule allows two consecutive failures before blocking. The terminal accepts a third attempt, leaving Tu to check each one.</p><h4>What you have</h4><p><code>login</code> checks An's password against the hash for <code>tea</code>. <code>attempts</code> counts by name and <code>log</code> records successes. The limit allows one extra try.</p><h4>Requirements</h4><ul><li>Fix <code>POST /login</code> with JSON strings <code>user</code> and <code>password</code>.</li><li>For each name, count the first two failures and return 401 with <code>{\"detail\": \"invalid\"}</code>, including unknown names.</li><li>After two failures reject all later attempts for that name with 429 and <code>{\"detail\": \"slow\"}</code>.</li><li>A success before blocking clears the count, logs the name and returns 200 with <code>{\"ok\": true}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /login {\"user\":\"An\",\"password\":\"tea\"}</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>POST /login {\"user\":\"An\",\"password\":\"x\"}</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /login {\"user\":\"An\",\"password\":\"tea\"} for 200 {\"ok\":true}.</p>",
+      "problemHtmlVi": "<p>Tú trực quầy khi máy bán vé liên tục gửi sai mật khẩu. Quy định cho phép hai lần sai liên tiếp trước khi tạm chặn. Máy vẫn nhận lượt thứ ba nên Tú phải ngồi kiểm từng lượt.</p><h4>Đã có sẵn</h4><p><code>login</code> đã băm và so mật khẩu của An với bản lưu cho <code>tea</code>. <code>attempts</code> đếm theo tên và <code>log</code> ghi lượt đúng. Điều kiện chặn đang cho phép thừa một lượt.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>POST /login</code> nhận JSON có <code>user</code> và <code>password</code> kiểu chuỗi.</li><li>Với mỗi tên, hai lượt sai đầu trả 401 với <code>{\"detail\": \"invalid\"}</code> và tăng bộ đếm, kể cả tên lạ.</li><li>Khi đã sai hai lần, từ chối mọi lượt sau của tên đó với 429 và <code>{\"detail\": \"slow\"}</code>.</li><li>Lượt đúng trước khi bị chặn phải xóa bộ đếm, ghi tên vào <code>log</code> và trả 200 với <code>{\"ok\": true}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /login {\"user\":\"An\",\"password\":\"tea\"}</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>POST /login {\"user\":\"An\",\"password\":\"x\"}</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /login {\"user\":\"An\",\"password\":\"tea\"} để thấy 200 {\"ok\":true}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -370,25 +370,25 @@
         }
       ],
       "hintsJson": [
-        "Where are failures counted?|||Đếm lần thất bại ở đâu?",
-        "Check before the third hash.|||Kiểm trước khi băm lần thứ ba."
+        "What is the count before the third attempt?|||Trước lần thử thứ ba bộ đếm đang bằng bao nhiêu?",
+        "Check the limit before comparing passwords.|||Hãy kiểm ngưỡng trước khi so mật khẩu."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport hashlib,hmac,secrets\nfrom pydantic import BaseModel\nclass Login(BaseModel):\n    user:str\n    password:str\ndef digest(value):\n    return hashlib.scrypt(value.encode(),salt=b\"sample\",n=1024,r=8,p=1)\nusers={\"An\":digest(\"tea\")}\ndummy=digest(\"nothing\")\nlog=[]\nattempts={}\n@app.post(\"/login\")\ndef login(form:Login):\n    if attempts.get(form.user,0)>2:raise HTTPException(429,\"slow\")\n    known=users.get(form.user,dummy)\n    ok=hmac.compare_digest(digest(form.password),known)\n    if not ok or form.user not in users:\n        attempts[form.user]=attempts.get(form.user,0)+1\n        raise HTTPException(401,\"invalid\")\n    attempts.pop(form.user,None)\n    log.append(form.user)\n    return {\"ok\":True}\n"
+          "code": "import hashlib\nimport hmac\nimport secrets\n\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Login(BaseModel):\n    user: str\n    password: str\n\n\ndef digest(value):\n    return hashlib.scrypt(value.encode(), salt=b\"sample\", n=1024, r=8, p=1)\n\n\nusers = {\n    \"An\": digest(\"tea\"),\n}\ndummy = digest(\"nothing\")\nlog = []\nattempts = {}\n\n\n@app.post(\"/login\")\ndef login(form: Login):\n    if attempts.get(form.user, 0) > 2:\n        raise HTTPException(429, \"slow\")\n    known = users.get(form.user, dummy)\n    ok = hmac.compare_digest(digest(form.password), known)\n    if not ok or form.user not in users:\n        attempts[form.user] = attempts.get(form.user, 0) + 1\n        raise HTTPException(401, \"invalid\")\n    attempts.pop(form.user, None)\n    log.append(form.user)\n    return {\"ok\": True}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport hashlib,hmac,secrets\nfrom pydantic import BaseModel\nclass Login(BaseModel):\n    user:str\n    password:str\ndef digest(value):\n    return hashlib.scrypt(value.encode(),salt=b\"sample\",n=1024,r=8,p=1)\nusers={\"An\":digest(\"tea\")}\ndummy=digest(\"nothing\")\nlog=[]\nattempts={}\n@app.post(\"/login\")\ndef login(form:Login):\n    if attempts.get(form.user,0)>=2:raise HTTPException(429,\"slow\")\n    known=users.get(form.user,dummy)\n    ok=hmac.compare_digest(digest(form.password),known)\n    if not ok or form.user not in users:\n        attempts[form.user]=attempts.get(form.user,0)+1\n        raise HTTPException(401,\"invalid\")\n    attempts.pop(form.user,None)\n    log.append(form.user)\n    return {\"ok\":True}\n"
+          "code": "import hashlib\nimport hmac\n\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Login(BaseModel):\n    user: str\n    password: str\n\n\ndef digest(value):\n    return hashlib.scrypt(value.encode(), salt=b\"sample\", n=1024, r=8, p=1)\n\n\nusers = {\n    \"An\": digest(\"tea\"),\n}\ndummy = digest(\"nothing\")\nlog = []\nattempts = {}\n\n\n@app.post(\"/login\")\ndef login(form: Login):\n    if attempts.get(form.user, 0) >= 2:\n        raise HTTPException(429, \"slow\")\n    known = users.get(form.user, dummy)\n    ok = hmac.compare_digest(digest(form.password), known)\n    if not ok or form.user not in users:\n        attempts[form.user] = attempts.get(form.user, 0) + 1\n        raise HTTPException(401, \"invalid\")\n    attempts.pop(form.user, None)\n    log.append(form.user)\n    return {\"ok\": True}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler checks failures before hashing. Success resets the count.</p>\n<p>You wait until more than two failures. Tu still accepts the third try. You reset on failure. The limit never works.</p>\n<p>A real service needs an expiry and shared counters. The lab uses in-memory fixtures. In production use pwdlib with Argon2id for passwords and PyJWT for signed JWTs.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm kiểm số lần sai rồi mới băm. Nếu đúng, nó đưa bộ đếm về 0.</p>\n<p>Nếu bạn đợi vượt hai lần mới chặn, Tú vẫn nhận lượt thứ ba. Bạn xóa bộ đếm khi sai. Giới hạn mất tác dụng.</p>\n<p>Dịch vụ thật cần thời hạn khóa và bộ đếm dùng chung. Bài dùng thẻ giả trong bộ nhớ. Khi triển khai, dùng pwdlib với Argon2id cho mật khẩu và PyJWT cho JWT có chữ ký.</p>",
+      "solutionExplanationHtml": "<p>Two failures take An's count from 0 to 2. The third call sees 2 and returns 429 before hashing. A correct second attempt would clear the count and return 200.</p>\n<p>The author uses greater than to block after two failures. The current attempt has yet to be counted, so Tu sees a third try go through.</p>\n<p>Real terminals can share an expiring counter. An could retry after a minute and switching terminals would keep the failure count.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai lần nhập sai đưa bộ đếm của An từ 0 lên 2. Khi yêu cầu thứ ba đến, hàm nhìn thấy 2 và trả 429 trước khi băm. Nếu lần thứ hai đã đúng, hàm xóa bộ đếm và trả 200.</p>\n<p>Người viết dùng dấu lớn hơn vì nghĩ chặn khi vượt quá hai lần. Nhưng lúc kiểm, lượt mới chưa được tính nên Tú thấy máy vẫn cho thử lần thứ ba.</p>\n<p>Ở quầy thật, nhóm có thể dùng bộ đếm chung có thời hạn trên nhiều máy. Như vậy An có thể thử lại sau một phút và đổi máy cũng không làm mất số lần sai.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -460,10 +460,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You wait until more than two failures. Tu still accepts the third try.|||Bạn đợi vượt hai lần mới chặn. Tú vẫn nhận lượt thứ ba."
+          "loi": "You reset after each request to start fresh. Consecutive failures will never reach the limit.|||Bạn xóa bộ đếm sau mọi lượt vì muốn bắt đầu lại. Các lỗi liên tiếp sẽ không bao giờ đủ ngưỡng."
         },
         {
-          "loi": "You reset on failure. The limit never works.|||Bạn xóa bộ đếm khi sai. Giới hạn mất tác dụng."
+          "loi": "You use one counter for the desk. An's failures will block the next visitor too.|||Bạn dùng một số chung vì chỉ có một quầy. Lỗi của An sẽ khóa cả người đến sau."
         }
       ],
       "glossaryJson": []

@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Header, Depends, HTTPException\n\ndef person(x_pass: str | None = Header(None)):\n    if x_pass not in (\"A\", \"B\"):\n        raise HTTPException(401)\n    return x_pass\n\n@app.get(\"/mix\")\ndef mix(who=Depends(person)):\n    if who != \"B\":\n        raise HTTPException(403)\n    return {\"ready\": True}\n\n\ndef predict():\n    return []\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\n\n\ndef person(x_pass: str | None = Header(None)):\n    if x_pass not in (\"A\", \"B\"):\n        raise HTTPException(401)\n    return x_pass\n\n\n@app.get(\"/mix\")\ndef mix(who: Annotated[str, Depends(person)]):\n    if who != \"B\":\n        raise HTTPException(403)\n    return {\"ready\": True}\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Header, Depends, HTTPException\n\ndef person(x_pass: str | None = Header(None)):\n    if x_pass not in (\"A\", \"B\"):\n        raise HTTPException(401)\n    return x_pass\n\n@app.get(\"/mix\")\ndef mix(who=Depends(person)):\n    if who != \"B\":\n        raise HTTPException(403)\n    return {\"ready\": True}\n\n\ndef predict():\n    return [401, 403, 200]\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\n\n\ndef person(x_pass: str | None = Header(None)):\n    if x_pass not in (\"A\", \"B\"):\n        raise HTTPException(401)\n    return x_pass\n\n\n@app.get(\"/mix\")\ndef mix(who: Annotated[str, Depends(person)]):\n    if who != \"B\":\n        raise HTTPException(403)\n    return {\"ready\": True}\n\n\ndef predict():\n    return [401, 403, 200]\n"
         }
       ],
       "solutionExplanationHtml": "<p>No pass stops at person with 401. A passes identification but mix gives 403. B passes both and gets 200.</p>\n<p>If every error means a missing pass, A holders will keep swiping without gaining access.</p>\n<p>Test unknown, denied and allowed users on each private route.</p>",
@@ -141,14 +141,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, Header, HTTPException\ncards = {\"A\": \"Hoa\", \"B\": \"Kim\"}\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\ncards = {\"A\": \"Hoa\", \"B\": \"Kim\"}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, Header, HTTPException\n\ncards = {\"A\": \"Hoa\", \"B\": \"Kim\"}\n\ndef person(x_card: str | None = Header(None)):\n    if x_card not in cards:\n        raise HTTPException(401, \"unknown\")\n    return cards[x_card]\n\n@app.get(\"/me\")\ndef me(name=Depends(person)):\n    return {\"name\": name}\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\n\ncards = {\"A\": \"Hoa\", \"B\": \"Kim\"}\n\n\ndef person(x_card: str | None = Header(None)):\n    if x_card not in cards:\n        raise HTTPException(401, \"unknown\")\n    return cards[x_card]\n\n\n@app.get(\"/me\")\ndef me(name: Annotated[str, Depends(person)]):\n    return {\"name\": name}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI reads X-Card from the header. Person looks up the card and supplies the name through Depends. Unknown identities stop at 401.</p>\n<p>A required header produces 422 when the reader fails. The screen expects 401 to ask for another swipe.</p>\n<p>These are sample cards. A real system must verify the credential before trusting the name.</p>",
@@ -264,14 +264,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, Header, HTTPException\n\ndef role(x_badge: str | None = Header(None)):\n    if x_badge not in (\"chef\", \"helper\"):\n        raise HTTPException(401, \"unknown\")\n    return x_badge\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\n\n\ndef role(x_badge: str | None = Header(None)):\n    if x_badge not in (\"chef\", \"helper\"):\n        raise HTTPException(401, \"unknown\")\n    return x_badge\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, Header, HTTPException\n\ndef role(x_badge: str | None = Header(None)):\n    if x_badge not in (\"chef\", \"helper\"):\n        raise HTTPException(401, \"unknown\")\n    return x_badge\n\ndef allow(*roles):\n    def check(who=Depends(role)):\n        if who not in roles:\n            raise HTTPException(403, \"denied\")\n        return who\n    return check\n\n@app.get(\"/roster\")\ndef view(who=Depends(allow(\"chef\", \"helper\"))):\n    return {\"role\": who}\n\n@app.post(\"/roster\")\ndef publish(who=Depends(allow(\"chef\"))):\n    return {\"role\": who}\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\n\n\ndef role(x_badge: str | None = Header(None)):\n    if x_badge not in (\"chef\", \"helper\"):\n        raise HTTPException(401, \"unknown\")\n    return x_badge\n\n\ndef allow(*roles):\n    def check(who: Annotated[str, Depends(role)]):\n        if who not in roles:\n            raise HTTPException(403, \"denied\")\n        return who\n\n    return check\n\n\n@app.get(\"/roster\")\ndef view(who: Annotated[str, Depends(allow(\"chef\", \"helper\"))]):\n    return {\"role\": who}\n\n\n@app.post(\"/roster\")\ndef publish(who: Annotated[str, Depends(allow(\"chef\"))]):\n    return {\"role\": who}\n"
         }
       ],
       "solutionExplanationHtml": "<p>Allow builds a check for each set of roles. Role identifies the caller, then the check compares the role with the allowed set. Success returns the role.</p>\n<p>Using the same list for both operations lets helpers publish an unapproved schedule. The whole shift gets the wrong notice.</p>\n<p>Try the same badge on both GET and POST.</p>",
@@ -387,14 +387,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, Header, HTTPException\n\ntracks = {1: (\"A\", \"Rain\"), 2: (\"B\", \"Wind\")}\n\ndef user(x_user: str | None = Header(None)):\n    if x_user not in (\"A\", \"B\"):\n        raise HTTPException(401, \"unknown\")\n    return x_user\n\n@app.get(\"/tracks/{n}\")\ndef track(n: int, who=Depends(user)):\n    if n not in tracks:\n        raise HTTPException(404, \"missing\")\n    return {\"title\": tracks[n][1]}\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\n\ntracks = {1: (\"A\", \"Rain\"), 2: (\"B\", \"Wind\")}\n\n\ndef user(x_user: str | None = Header(None)):\n    if x_user not in (\"A\", \"B\"):\n        raise HTTPException(401, \"unknown\")\n    return x_user\n\n\n@app.get(\"/tracks/{n}\")\ndef track(n: int, who: Annotated[str, Depends(user)]):\n    if n not in tracks:\n        raise HTTPException(404, \"missing\")\n    return {\"title\": tracks[n][1]}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, Header, HTTPException\n\ntracks = {1: (\"A\", \"Rain\"), 2: (\"B\", \"Wind\")}\n\ndef user(x_user: str | None = Header(None)):\n    if x_user not in (\"A\", \"B\"):\n        raise HTTPException(401, \"unknown\")\n    return x_user\n\n@app.get(\"/tracks/{n}\")\ndef track(n: int, who=Depends(user)):\n    if n not in tracks or tracks[n][0] != who:\n        raise HTTPException(404, \"missing\")\n    return {\"title\": tracks[n][1]}\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\n\ntracks = {1: (\"A\", \"Rain\"), 2: (\"B\", \"Wind\")}\n\n\ndef user(x_user: str | None = Header(None)):\n    if x_user not in (\"A\", \"B\"):\n        raise HTTPException(401, \"unknown\")\n    return x_user\n\n\n@app.get(\"/tracks/{n}\")\ndef track(n: int, who: Annotated[str, Depends(user)]):\n    if n not in tracks or tracks[n][0] != who:\n        raise HTTPException(404, \"missing\")\n    return {\"title\": tracks[n][1]}\n"
         }
       ],
       "solutionExplanationHtml": "<p>User identifies the caller. Track checks the number and owner, then returns the title only to its owner. Missing and foreign records get the same 404.</p>\n<p>The old handler only checks existence. A changed address reveals another singer's unreleased title.</p>\n<p>Test each user against both their own and someone else's recording.</p>",

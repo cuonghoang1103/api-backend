@@ -4,7 +4,7 @@ export default modun('fa-1-3-response-model', '1.3 Response models', [
 
   read('The rehearsal list|||Danh sách tập dượt',
     'A choir shares its list with the audience. Predict the actual JSON for each lookup, or the status for the last one.|||Dàn hợp xướng công bố danh sách cho khán giả. Đoán JSON thực tế của hai lần tra đầu và mã HTTP của lần cuối.',
-    app + `from pydantic import BaseModel
+    app + `from pydantic import BaseModel, Field
 
 class Singer(BaseModel):
     name: str
@@ -23,7 +23,7 @@ def cast(n: int):
   write('The public catalogue|||Mục lục công khai',
     'The archive keeps a private valuation alongside each artwork. Visitors need only its title and year.|||Kho lưu trữ giữ giá thẩm định riêng của mỗi tác phẩm. Khách chỉ cần tên và năm sáng tác.',
     'Use a response model in `catalogue()` for `GET /art`. Return 200 with the supplied rows in order, each with only `title` and integer `year`.|||Dùng model đầu ra trong `catalogue()` cho `GET /art`. Trả 200 với danh sách có sẵn theo thứ tự, mỗi dòng chỉ có `title` và số nguyên `year`.',
-    app + `from pydantic import BaseModel
+    app + `from pydantic import BaseModel, Field
 
 rows = [{"title": "Sea", "year": 1990, "value": 90},
         {"title": "Hill", "year": 2001, "value": 80}]
@@ -43,12 +43,12 @@ def catalogue():
     ['@app.get("/art", response_model=list[Art])\ndef catalogue():','@app.get("/art")\ndef catalogue() -> list[Art]:'],
     'Declare a list of public objects.|||Khai báo danh sách các đối tượng được công khai.',
     'An allowlist keeps new private fields out of future replies.|||Danh sách trường được phép giúp giữ kín cả những trường nội bộ thêm sau này.',
-    {dau:app+'from pydantic import BaseModel\nrows = [{"title":"Sea","year":1990,"value":90},{"title":"Hill","year":2001,"value":80}]\n'}),
+    {dau:app+'from pydantic import BaseModel, Field\nrows = [{"title":"Sea","year":1990,"value":90},{"title":"Hill","year":2001,"value":80}]\n'}),
   write('The nursery board|||Bảng cây giống',
     'A nursery displays one page of plants at a time. The buyer needs the total to know when to stop.|||Vườn ươm hiển thị cây giống theo từng trang. Người mua cần tổng số cây để biết khi nào hết danh sách.',
     'Write `page` at `GET /plants`. Integer queries `offset` from 0 (default 0) and `limit` from 1 to 3 (default 2) get 422 if invalid. Use a response model. Return 200 `{"total":3,"items":[…]}`. Slice in order, exposing only `name` and `unitPrice` from price.|||Viết `page` ở `GET /plants`. Truy vấn số nguyên `offset` từ 0 (mặc định 0), `limit` từ 1 đến 3 (mặc định 2), sai nhận 422. Dùng model đầu ra. Trả 200 `{"total":3,"items":[…]}`. Cắt theo thứ tự, chỉ hiện `name` và `unitPrice` lấy từ price.',
     app + `from fastapi import Query
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, Field
 
 plants = [{"name": "Rose", "price": 9, "cost": 3},
           {"name": "Mint", "price": 4, "cost": 1},
@@ -73,11 +73,11 @@ def page(offset: int = Query(0, ge=0), limit: int = Query(2, ge=1, le=3)):
     ['plants[offset:offset + limit]','plants[offset:][:limit]'],
     'Use a model inside a page model.|||Đặt model cây trong model trang.',
     'The page contains a full count and a slice. A serialization alias changes only the outgoing name.|||Trang chứa tổng số và một lát danh sách. Bí danh khi xuất chỉ đổi tên ở đầu ra.',
-    {kho:'MEDIUM',dau:app+'from fastapi import Query\nfrom pydantic import BaseModel, Field\nplants = [{"name":"Rose","price":9,"cost":3},{"name":"Mint","price":4,"cost":1},{"name":"Fern","price":7,"cost":2}]\n'}),
+    {kho:'MEDIUM',dau:app+'from fastapi import Query\nfrom pydantic import BaseModel, Field, Field\nplants = [{"name":"Rose","price":9,"cost":3},{"name":"Mint","price":4,"cost":1},{"name":"Fern","price":7,"cost":2}]\n'}),
   write('The missing score|||Điểm bị thiếu',
     'The school display gets a server error for an unmarked test. The public record should show a null score.|||Bảng điểm báo lỗi máy chủ khi gặp bài chưa chấm. Bản công khai cần hiện điểm null.',
     'Repair `score` at `GET /scores/{n}`. For integer n, return 200 with only `{"score":…}`. Use the saved score or null when missing. Bad n gets 422.|||Sửa `score` ở `GET /scores/{n}`. Với n nguyên, trả 200 chỉ gồm `{"score":…}`. Dùng điểm đã lưu, thiếu thì trả null. Sai kiểu n nhận 422.',
-    app + `from pydantic import BaseModel
+    app + `from pydantic import BaseModel, Field
 
 class Result(BaseModel):
     score: int | None = None
@@ -88,7 +88,7 @@ def score(n: int):
 `,
     [['get("/scores/2")',200,{score:null}],['get("/scores/1")',200,{score:0}],['get("/scores/a")',422,['path.n']]],
     [['A nullable field may still be required.|||Trường nhận null vẫn có thể bắt buộc phải có mặt.','int | None = None','int | None'],['Do not expose the note.|||Giữ kín nhận xét.','response_model=Result','response_model=dict']],
-    ['score: int | None = None','score: int | None = __import__("pydantic").Field(default=None)'],
+    ['score: int | None = None','score: int | None = Field(default=None)'],
     'Give the output field a default.|||Đặt mặc định cho trường đầu ra.',
     'The missing field takes the default. Zero is a real score and must survive.|||Trường thiếu nhận giá trị mặc định. Điểm 0 là điểm thật nên phải giữ nguyên.',{fix:true}),
 ]);

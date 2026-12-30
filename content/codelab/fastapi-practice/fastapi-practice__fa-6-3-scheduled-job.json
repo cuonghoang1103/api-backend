@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Loan runs three reminder processes. Each has its own timer, so customers get duplicate mail.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from predict().</li><li>Each group starts fresh. Calls in the same group run in order.</li><li>Record the count after each group.</li></ul><pre><code>client.post('/tick/1').json()\n\nclient.post('/tick/2').json()\n\nclient.post('/tick/3').json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.post('/tick/1').json()</code></td><td><code>1</code></td></tr><tr><td><code>client.post('/tick/2').json()</code></td><td><code>2</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Loan chạy ba bản ứng dụng nhắc lịch. Mỗi bản có đồng hồ riêng nên khách nhận nhiều thư.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong predict() trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm bắt đầu với app mới. Các lượt trong cùng nhóm nối tiếp nhau.</li><li>Đọc số thư sau từng nhóm gọi.</li></ul><pre><code>client.post('/tick/1').json()\n\nclient.post('/tick/2').json()\n\nclient.post('/tick/3').json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.post('/tick/1').json()</code></td><td><code>1</code></td></tr><tr><td><code>client.post('/tick/2').json()</code></td><td><code>2</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Lam schedules a reminder for 8 a.m. The team adds workers to speed up the site. Customers get repeated emails the next morning and Lam wants to know why.</p><h4>What you have</h4><p><code>fire</code> simulates one scheduled time with <code>workers</code> processes. Each appends <code>mail</code> to <code>log</code>. The set <code>runs</code> and helper <code>tick</code> are present but unused by <code>fire</code>.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Read the worker count from the path, count loop iterations and record the JSON number for each <code>POST /tick/{workers}</code>.</li></ul><pre><code>client.post('/tick/1').json()\n\nclient.post('/tick/2').json()\n\nclient.post('/tick/3').json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.post('/tick/1').json()</code></td><td><code>1</code></td></tr><tr><td><code>client.post('/tick/2').json()</code></td><td><code>2</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Lâm hẹn gửi thư nhắc việc lúc 8 giờ sáng. Đội kỹ thuật tăng số tiến trình để trang mở nhanh hơn. Sáng hôm sau khách nhận nhiều thư giống hệt nhau và Lâm muốn tìm nguyên nhân.</p><h4>Đã có sẵn</h4><p><code>fire</code> mô phỏng một lần đến giờ hẹn với <code>workers</code> tiến trình. Mỗi tiến trình ghi <code>mail</code> vào <code>log</code>. Tập <code>runs</code> và hàm <code>tick</code> có sẵn nhưng <code>fire</code> không dùng.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Đọc số tiến trình từ đường dẫn, đếm lượt lặp rồi ghi số JSON trả về cho từng <code>POST /tick/{workers}</code>.</li></ul><pre><code>client.post('/tick/1').json()\n\nclient.post('/tick/2').json()\n\nclient.post('/tick/3').json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.post('/tick/1').json()</code></td><td><code>1</code></td></tr><tr><td><code>client.post('/tick/2').json()</code></td><td><code>2</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,25 +31,25 @@
         }
       ],
       "hintsJson": [
-        "Which runs share a key?|||Lần chạy nào có cùng khóa?",
-        "Separate due time from completion.|||Tách lúc đến hạn khỏi việc đã làm."
+        "How many entries does one iteration add?|||Mỗi vòng lặp ghi mấy dòng?",
+        "Does anything check whether the mail was sent already?|||Có bước nào kiểm thư đã gửi chưa?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio\nimport lab_clock as caller\nruns=set()\nlog=[]\nasync def tick(seconds):\n    await asyncio.sleep(seconds)\n    return int(caller.now())\n@app.post(\"/tick/{workers}\")\ndef fire(workers:int):\n    for _ in range(workers):log.append(\"mail\")\n    return len(log)\n\n\ndef predict():\n    return []\n"
+          "code": "import asyncio\n\nimport lab_clock as caller\nfrom fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nruns = set()\nlog = []\n\n\nasync def tick(seconds):\n    await asyncio.sleep(seconds)\n    return int(caller.now())\n\n\n@app.post(\"/tick/{workers}\")\ndef fire(workers: int):\n    for _ in range(workers):\n        log.append(\"mail\")\n    return len(log)\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio\nimport lab_clock as caller\nruns=set()\nlog=[]\nasync def tick(seconds):\n    await asyncio.sleep(seconds)\n    return int(caller.now())\n@app.post(\"/tick/{workers}\")\ndef fire(workers:int):\n    for _ in range(workers):log.append(\"mail\")\n    return len(log)\n\n\ndef predict():\n    return [1, 2, 3]\n"
+          "code": "import asyncio\n\nimport lab_clock as caller\nfrom fastapi import FastAPI\n\napp = FastAPI()\nruns = set()\nlog = []\n\n\nasync def tick(seconds):\n    await asyncio.sleep(seconds)\n    return int(caller.now())\n\n\n@app.post(\"/tick/{workers}\")\ndef fire(workers: int):\n    for _ in range(workers):\n        log.append(\"mail\")\n    return len(log)\n\n\ndef predict():\n    return [1, 2, 3]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>One worker writes one mail. Two and three workers write two and three.</p>\n<p>You assume one shared timer. Loan gets duplicates. You add across groups. Each group starts fresh.</p>\n<p>Multiple workers need a shared unique record. The simulated clock advances on waits. In production, test process restarts too.</p>",
-      "solutionExplanationHtmlVi": "<p>Một tiến trình ghi một thư. Hai và ba tiến trình ghi lần lượt hai và ba thư.</p>\n<p>Nếu bạn tưởng có một đồng hồ chung, Loan nhận thư lặp. Bạn cộng dồn mọi nhóm. Mỗi nhóm bắt đầu lại.</p>\n<p>Nhiều tiến trình cần một dấu chung trong bảng có khóa duy nhất. Đồng hồ giả chỉ tiến khi có việc chờ. Khi triển khai, hãy kiểm cả việc khởi động lại tiến trình.</p>",
+      "solutionExplanationHtml": "<p>With one worker <code>fire</code> logs once and returns 1. Two workers give two entries and return 2. Three workers give 3.</p>\n<p>Lam expects one email because the schedule has one entry. When each worker runs its own schedule, customers get one copy per worker.</p>\n<p>A real system can use a dedicated scheduler. A daily job ID still helps prevent duplicate delivery after restart.</p>",
+      "solutionExplanationHtmlVi": "<p>Với một tiến trình, <code>fire</code> thêm một dòng và trả 1. Với hai tiến trình, nó thêm hai dòng và trả 2. Nhóm cuối có ba tiến trình nên nhận 3.</p>\n<p>Lâm nghĩ một giờ hẹn sẽ sinh đúng một thư vì lịch chỉ có một dòng. Khi mỗi tiến trình tự chạy lịch, khách nhận một bản cho mỗi tiến trình.</p>\n<p>Hệ thống thật có thể giao lịch cho một tiến trình chuyên trách. Nếu tiến trình ấy khởi động lại, mã công việc theo ngày vẫn giúp ngăn gửi trùng.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -102,10 +102,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You assume one shared timer. Loan gets duplicates.|||Bạn tưởng có một đồng hồ chung. Loan nhận thư lặp."
+          "loi": "You choose 1 each time because <code>runs</code> is a set. <code>fire</code> never uses it.|||Bạn chọn 1 cho cả ba vì thấy <code>runs</code> là tập hợp. <code>fire</code> chưa dùng tập đó."
         },
         {
-          "loi": "You add across groups. Each group starts fresh.|||Bạn cộng dồn mọi nhóm. Mỗi nhóm bắt đầu lại."
+          "loi": "You add up to 6 because the log looks shared. Each group has a fresh log.|||Bạn cộng thành 6 vì các lượt dùng chung <code>log</code>. Mỗi nhóm có nhật ký mới."
         }
       ],
       "glossaryJson": []
@@ -122,8 +122,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Tam sends daily reminders. Retrying must not send another message.</p><h4>Requirements</h4><ul><li>POST /run/{day} takes an integer day. Log it once per day and return 200 {count} for total messages.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /run/1</code></td><td><code>200 · {\"count\":1}</code></td></tr><tr><td><code>client.post(\"/run/1\")<br>POST /run/1</code></td><td><code>200 · {\"count\":1}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /run/1 for 200 {\"count\":1}.</p>",
-      "problemHtmlVi": "<p>Tâm nhắc lịch giao hàng theo ngày. Chị muốn chạy lại lệnh mà khách không nhận thêm thư.</p><h4>Yêu cầu</h4><ul><li>POST /run/{day} nhận ngày nguyên. Ghi day vào log một lần mỗi ngày và trả 200 {count} tổng số thư.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /run/1</code></td><td><code>200 · {\"count\":1}</code></td></tr><tr><td><code>client.post(\"/run/1\")<br>POST /run/1</code></td><td><code>200 · {\"count\":1}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /run/1 để thấy 200 {\"count\":1}.</p>",
+      "problemHtml": "<p>Tuyet sends daily return reminders. The scheduler sometimes retries the same day after a connection loss. Borrowers complain about two emails for one deadline.</p><h4>What you have</h4><p><code>runs</code> is a set of processed day IDs and <code>log</code> records each send. Both start empty. The scheduler supplies an integer day.</p><h4>Requirements</h4><ul><li>Write <code>run</code> for <code>POST /run/{day}</code> to add the day to <code>log</code> and <code>runs</code> only on its first call.</li><li>Return 200 with the total processed days such as <code>{\"count\": 1}</code>. Repeating a day must preserve the count.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /run/1</code></td><td><code>200 · {\"count\":1}</code></td></tr><tr><td><code>client.post(\"/run/1\")<br>POST /run/1</code></td><td><code>200 · {\"count\":1}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /run/1 for 200 {\"count\":1}.</p>",
+      "problemHtmlVi": "<p>Tuyết gửi lời nhắc trả sách mỗi sáng. Đôi khi bộ hẹn giờ gọi lại cùng ngày sau khi mất kết nối. Người mượn phàn nàn vì nhận hai thư cho một hạn trả.</p><h4>Đã có sẵn</h4><p><code>runs</code> là tập mã ngày đã xử lý và <code>log</code> ghi từng lần gửi. Cả hai đều trống. Ngày trong bài là số nguyên do bộ hẹn giờ đưa vào.</p><h4>Yêu cầu</h4><ul><li>Viết <code>run</code> cho <code>POST /run/{day}</code> để ghi mã ngày vào <code>log</code> và <code>runs</code> chỉ ở lần đầu của ngày đó.</li><li>Trả 200 với tổng số ngày đã xử lý như <code>{\"count\": 1}</code>. Lượt gọi lại cùng ngày phải giữ nguyên số đếm.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /run/1</code></td><td><code>200 · {\"count\":1}</code></td></tr><tr><td><code>client.post(\"/run/1\")<br>POST /run/1</code></td><td><code>200 · {\"count\":1}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /run/1 để thấy 200 {\"count\":1}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -135,25 +135,25 @@
         }
       ],
       "hintsJson": [
-        "Which runs share a key?|||Lần chạy nào có cùng khóa?",
-        "Separate due time from completion.|||Tách lúc đến hạn khỏi việc đã làm."
+        "How can you recognize a processed day?|||Làm sao nhận ra một ngày đã gửi rồi?",
+        "Check runs before appending to the log.|||Hãy kiểm runs trước khi ghi vào nhật ký."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio\nimport lab_clock as caller\nruns=set()\nlog=[]\nasync def tick(seconds):\n    await asyncio.sleep(seconds)\n    return int(caller.now())\n"
+          "code": "import asyncio\n\nimport lab_clock as caller\nfrom fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nruns = set()\nlog = []\n\n\nasync def tick(seconds):\n    await asyncio.sleep(seconds)\n    return int(caller.now())\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio\nimport lab_clock as caller\nruns=set()\nlog=[]\nasync def tick(seconds):\n    await asyncio.sleep(seconds)\n    return int(caller.now())\n@app.post(\"/run/{day}\")\ndef run(day:int):\n    if day not in runs:\n        runs.add(day)\n        log.append(day)\n    return {\"count\":len(log)}\n"
+          "code": "import asyncio\n\nimport lab_clock as caller\nfrom fastapi import FastAPI\n\napp = FastAPI()\nruns = set()\nlog = []\n\n\nasync def tick(seconds):\n    await asyncio.sleep(seconds)\n    return int(caller.now())\n\n\n@app.post(\"/run/{day}\")\ndef run(day: int):\n    if day not in runs:\n        runs.add(day)\n        log.append(day)\n    return {\"count\": len(log)}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler checks the day before writing. Repeats keep the count unchanged.</p>\n<p>You log every run. Tam sends duplicates. You forget the marker. Later calls cannot tell.</p>\n<p>Multiple workers need a shared unique record. The simulated clock advances on waits. In production, test process restarts too.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm xem dấu ngày trước khi ghi. Lần chạy lại giữ nguyên số thư.</p>\n<p>Nếu bạn ghi mỗi lần chạy vì tưởng lịch chỉ reo một lần, Tâm gửi trùng. Bạn quên lưu dấu. Lượt sau không biết đã gửi.</p>\n<p>Nhiều tiến trình cần một dấu chung trong bảng có khóa duy nhất. Đồng hồ giả chỉ tiến khi có việc chờ. Khi triển khai, hãy kiểm cả việc khởi động lại tiến trình.</p>",
+      "solutionExplanationHtml": "<p>Day 1 is absent, so the handler marks it and logs 1. A retry finds it and skips both steps. Day 2 brings the count to 2.</p>\n<p>A set looks like automatic deduplication. If every call appends to <code>log</code>, two messages go out even though <code>runs</code> has one item.</p>\n<p>With several servers, store day keys together. A unique pair of day and borrower ID allows one reminder per person.</p>",
+      "solutionExplanationHtmlVi": "<p>Ngày 1 chưa có trong tập nên hàm đánh dấu và ghi 1 vào sổ. Lần gọi lại thấy ngày 1 đã có nên bỏ qua cả hai bước. Khi ngày 2 tới, số đếm tăng lên 2.</p>\n<p>Dùng tập hợp có vẻ tự động loại việc trùng. Nhưng nếu luôn thêm vào <code>log</code>, thư vẫn gửi hai lần dù <code>runs</code> chỉ có một phần tử.</p>\n<p>Với nhiều máy, Tuyết cần lưu khóa ngày ở nơi chung. Một ràng buộc duy nhất theo ngày và mã người mượn cho phép mỗi người nhận đúng lượt của mình.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -206,10 +206,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You log every run. Tam sends duplicates.|||Bạn ghi mỗi lần chạy vì tưởng lịch chỉ reo một lần. Tâm gửi trùng."
+          "loi": "You check whether <code>log</code> is empty for the first send. That skips day 2 too.|||Bạn kiểm <code>log</code> có rỗng vì chỉ muốn gửi lần đầu. Cách đó bỏ qua cả ngày 2."
         },
         {
-          "loi": "You forget the marker. Later calls cannot tell.|||Bạn quên lưu dấu. Lượt sau không biết đã gửi."
+          "loi": "You clear <code>runs</code> to save memory. A scheduler retry then sends duplicates.|||Bạn xóa <code>runs</code> sau mỗi lượt để tiết kiệm bộ nhớ. Bộ hẹn giờ sẽ gửi trùng khi thử lại."
         }
       ],
       "glossaryJson": []
@@ -226,8 +226,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Dan schedules stage lights. The manager needs to know if the lights are on after a delay.</p><h4>Requirements</h4><ul><li>GET /light?wait=3 waits a nonnegative integer number of simulated seconds. Return 200 {on} true from second 3 after startup.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /light?wait=2</code></td><td><code>200 · {\"on\":false}</code></td></tr><tr><td><code>GET /light?wait=3</code></td><td><code>200 · {\"on\":true}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /light?wait=2 for 200 {\"on\":false}.</p>",
-      "problemHtmlVi": "<p>Dân hẹn bật đèn sân khấu. Người quản lý muốn biết đèn đã sáng chưa sau một khoảng chờ.</p><h4>Yêu cầu</h4><ul><li>GET /light?wait=3 chờ wait giây nguyên không âm trên đồng hồ giả. Trả 200 {on} true từ giây thứ 3 tính từ lúc nạp app.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /light?wait=2</code></td><td><code>200 · {\"on\":false}</code></td></tr><tr><td><code>GET /light?wait=3</code></td><td><code>200 · {\"on\":true}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /light?wait=2 để thấy 200 {\"on\":false}.</p>",
+      "problemHtml": "<p>Dan sets the opening stage lights. They must turn on three seconds after startup. Restarting the countdown on each check could leave the actor in darkness.</p><h4>What you have</h4><p><code>start</code> records startup time. <code>tick(seconds)</code> waits on a simulated clock and returns the new time. Calls within one group share <code>start</code>.</p><h4>Requirements</h4><ul><li>Write async <code>light</code> for <code>GET /light</code> with a nonnegative integer query <code>wait</code> in seconds.</li><li>Await <code>tick(wait)</code> and measure from <code>start</code>. Return 200 with <code>{\"on\": true}</code> from second three, otherwise <code>{\"on\": false}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /light?wait=2</code></td><td><code>200 · {\"on\":false}</code></td></tr><tr><td><code>GET /light?wait=3</code></td><td><code>200 · {\"on\":true}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /light?wait=2 for 200 {\"on\":false}.</p>",
+      "problemHtmlVi": "<p>Dân chỉnh đèn sân khấu cho tiết mục mở màn. Đèn phải bật đúng ba giây sau khi hệ thống khởi động. Nếu mỗi lần kiểm lại đếm từ đầu, diễn viên có thể bước ra trong bóng tối.</p><h4>Đã có sẵn</h4><p><code>start</code> ghi giờ khởi động. Hàm <code>tick(seconds)</code> chờ trên đồng hồ giả và trả giờ sau khi chờ. Các lần gọi trong cùng nhóm dùng chung mốc <code>start</code>.</p><h4>Yêu cầu</h4><ul><li>Viết hàm bất đồng bộ <code>light</code> cho <code>GET /light</code> nhận query <code>wait</code> là số giây nguyên không âm.</li><li>Chờ <code>tick(wait)</code> rồi tính thời gian từ <code>start</code>. Trả 200 với <code>{\"on\": true}</code> từ giây thứ ba, trước đó trả <code>{\"on\": false}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /light?wait=2</code></td><td><code>200 · {\"on\":false}</code></td></tr><tr><td><code>GET /light?wait=3</code></td><td><code>200 · {\"on\":true}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /light?wait=2 để thấy 200 {\"on\":false}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -239,25 +239,25 @@
         }
       ],
       "hintsJson": [
-        "Where is the start time?|||Mốc bắt đầu đặt ở đâu?",
-        "Keep the original start time.|||Đừng đặt lại giờ khi có lượt mới."
+        "Where does waiting 2 and then 1 leave the clock?|||Hai lần chờ 2 rồi 1 đưa đồng hồ tới đâu?",
+        "Compare elapsed time after tick finishes.|||Hãy so thời gian đã qua sau khi tick hoàn tất."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio\nimport lab_clock as caller\nruns=set()\nlog=[]\nasync def tick(seconds):\n    await asyncio.sleep(seconds)\n    return int(caller.now())\nstart=caller.now()\n"
+          "code": "import asyncio\n\nimport lab_clock as caller\nfrom fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nruns = set()\nlog = []\n\n\nasync def tick(seconds):\n    await asyncio.sleep(seconds)\n    return int(caller.now())\n\n\nstart = caller.now()\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio\nimport lab_clock as caller\nruns=set()\nlog=[]\nasync def tick(seconds):\n    await asyncio.sleep(seconds)\n    return int(caller.now())\nstart=caller.now()\n@app.get(\"/light\")\nasync def light(wait:int):\n    await tick(wait)\n    return {\"on\":caller.now()-start>=3}\n"
+          "code": "import asyncio\n\nimport lab_clock as caller\nfrom fastapi import FastAPI\n\napp = FastAPI()\nruns = set()\nlog = []\n\n\nasync def tick(seconds):\n    await asyncio.sleep(seconds)\n    return int(caller.now())\n\n\nstart = caller.now()\n\n\n@app.get(\"/light\")\nasync def light(wait: int):\n    await tick(wait)\n    return {\"on\": caller.now() - start >= 3}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Tick advances simulated time. The handler compares elapsed time since startup to the switch point.</p>\n<p>You exclude the boundary. Dan sees darkness at the deadline. You count only the latest wait. Consecutive calls fail.</p>\n<p>Multiple workers need a shared unique record. The simulated clock advances on waits. In production, test process restarts too.</p>",
-      "solutionExplanationHtmlVi": "<p>Tick làm đồng hồ giả tiến lên. Hàm so tổng thời gian từ lúc nạp với mốc bật đèn.</p>\n<p>Nếu bạn dùng dấu lớn hơn, Dân thấy đèn tắt đúng giờ bật. Bạn chỉ nhìn lượt chờ cuối. Hai lượt liên tiếp bị tính sai.</p>\n<p>Nhiều tiến trình cần một dấu chung trong bảng có khóa duy nhất. Đồng hồ giả chỉ tiến khi có việc chờ. Khi triển khai, hãy kiểm cả việc khởi động lại tiến trình.</p>",
+      "solutionExplanationHtml": "<p>Waiting two seconds leaves a difference of 2 from <code>start</code>. The light stays off. Another second brings it to 3 and the handler returns <code>{\"on\": true}</code>.</p>\n<p>Comparing <code>wait</code> with 3 works in a single test. If Dan checks every second, the light stays off because each call waits only one second.</p>\n<p>Real elapsed-time checks often use a monotonic clock. It avoids early or late cues when the system clock changes.</p>",
+      "solutionExplanationHtmlVi": "<p>Lần đầu chờ hai giây nên hiệu giữa giờ hiện tại và <code>start</code> là 2. Đèn vẫn tắt. Lần sau chờ thêm một giây, hiệu thành 3 nên hàm trả <code>{\"on\": true}</code>.</p>\n<p>So riêng <code>wait</code> với 3 có vẻ đúng khi chỉ thử một lượt. Nếu Dân kiểm liên tiếp mỗi giây, đèn sẽ luôn tắt vì mỗi lượt riêng chỉ chờ một giây.</p>\n<p>Đo khoảng thời gian trên máy thật thường dùng đồng hồ đơn điệu như <code>monotonic</code>. Nó tránh việc chỉnh giờ hệ thống làm đèn bật sớm hoặc muộn.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -310,10 +310,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You exclude the boundary. Dan sees darkness at the deadline.|||Bạn dùng dấu lớn hơn. Dân thấy đèn tắt đúng giờ bật."
+          "loi": "You use greater than because you expect a delay past 3. The light must switch at 3.|||Bạn dùng dấu lớn hơn vì nghĩ phải qua giây 3. Đèn phải bật ngay ở mốc 3."
         },
         {
-          "loi": "You count only the latest wait. Consecutive calls fail.|||Bạn chỉ nhìn lượt chờ cuối. Hai lượt liên tiếp bị tính sai."
+          "loi": "You read the time before waiting to save a step. The response then shows the old state.|||Bạn đọc giờ trước khi chờ để tiết kiệm bước. Câu trả lời sẽ phản ánh trạng thái cũ."
         }
       ],
       "glossaryJson": []
@@ -330,8 +330,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Hung reruns fee collection after maintenance. Duplicate dates must not add rows.</p><h4>Requirements</h4><ul><li>POST /run/{day} records each integer day once. Return 200 {count} for all recorded days.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /run/1</code></td><td><code>200 · {\"count\":1}</code></td></tr><tr><td><code>client.post(\"/run/1\")<br>POST /run/1</code></td><td><code>200 · {\"count\":1}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /run/1 for 200 {\"count\":1}.</p>",
-      "problemHtmlVi": "<p>Hùng chạy lại lịch thu phí sau giờ bảo trì. Hai lượt trùng ngày không được tạo thêm dòng.</p><h4>Yêu cầu</h4><ul><li>POST /run/{day} ghi ngày vào log đúng một lần. Trả 200 {count} tổng số ngày đã ghi.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /run/1</code></td><td><code>200 · {\"count\":1}</code></td></tr><tr><td><code>client.post(\"/run/1\")<br>POST /run/1</code></td><td><code>200 · {\"count\":1}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /run/1 để thấy 200 {\"count\":1}.</p>",
+      "problemHtml": "<p>After a terminal recovers, Huy reruns daily reports. Day one already has a report but the terminal adds another. Staff count both and double the sales total.</p><h4>What you have</h4><p><code>runs</code> holds processed days and <code>log</code> records each report. <code>run</code> writes to both. The condition <code>if True</code> creates a report on every call.</p><h4>Requirements</h4><ul><li>Fix <code>POST /run/{day}</code> with an integer day so each day enters <code>log</code> and <code>runs</code> only once.</li><li>Return 200 with the processed count such as <code>{\"count\": 2}</code> for two different days. Running 1 twice then 2 must leave <code>log</code> as <code>[1, 2]</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /run/1</code></td><td><code>200 · {\"count\":1}</code></td></tr><tr><td><code>client.post(\"/run/1\")<br>POST /run/1</code></td><td><code>200 · {\"count\":1}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /run/1 for 200 {\"count\":1}.</p>",
+      "problemHtmlVi": "<p>Khi máy thu ngân hoạt động trở lại, Huy chạy bù báo cáo từng ngày. Ngày đầu đã có báo cáo nhưng máy vẫn tạo thêm một bản. Người đối soát cộng cả hai nên doanh số bị tăng gấp đôi.</p><h4>Đã có sẵn</h4><p><code>runs</code> chứa các ngày đã chạy và <code>log</code> lưu từng lần lập báo cáo. <code>run</code> đã ghi vào cả hai nhưng điều kiện <code>if True</code> khiến mỗi lượt đều ghi thêm báo cáo.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>POST /run/{day}</code> nhận mã ngày nguyên để mỗi ngày chỉ ghi một lần vào <code>log</code> và <code>runs</code>.</li><li>Trả 200 với tổng số ngày đã xử lý như <code>{\"count\": 2}</code> sau hai ngày khác nhau. Nếu chạy ngày 1 hai lần rồi ngày 2, <code>log</code> phải là <code>[1, 2]</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /run/1</code></td><td><code>200 · {\"count\":1}</code></td></tr><tr><td><code>client.post(\"/run/1\")<br>POST /run/1</code></td><td><code>200 · {\"count\":1}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /run/1 để thấy 200 {\"count\":1}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -343,25 +343,25 @@
         }
       ],
       "hintsJson": [
-        "Which runs share a key?|||Lần chạy nào có cùng khóa?",
-        "Separate due time from completion.|||Tách lúc đến hạn khỏi việc đã làm."
+        "What should a rerun compare its day against?|||Lần chạy bù cần so ngày với dữ liệu nào?",
+        "Put both writes under the same condition.|||Hãy đặt cả hai bước ghi dưới cùng điều kiện."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio\nimport lab_clock as caller\nruns=set()\nlog=[]\nasync def tick(seconds):\n    await asyncio.sleep(seconds)\n    return int(caller.now())\n@app.post(\"/run/{day}\")\ndef run(day:int):\n    if True:\n        runs.add(day)\n        log.append(day)\n    return {\"count\":len(log)}\n"
+          "code": "import asyncio\n\nimport lab_clock as caller\nfrom fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nruns = set()\nlog = []\n\n\nasync def tick(seconds):\n    await asyncio.sleep(seconds)\n    return int(caller.now())\n\n\n@app.post(\"/run/{day}\")\ndef run(day: int):\n    if True:\n        runs.add(day)\n        log.append(day)\n    return {\"count\": len(log)}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio\nimport lab_clock as caller\nruns=set()\nlog=[]\nasync def tick(seconds):\n    await asyncio.sleep(seconds)\n    return int(caller.now())\n@app.post(\"/run/{day}\")\ndef run(day:int):\n    if day not in runs:\n        runs.add(day)\n        log.append(day)\n    return {\"count\":len(log)}\n"
+          "code": "import asyncio\n\nimport lab_clock as caller\nfrom fastapi import FastAPI\n\napp = FastAPI()\nruns = set()\nlog = []\n\n\nasync def tick(seconds):\n    await asyncio.sleep(seconds)\n    return int(caller.now())\n\n\n@app.post(\"/run/{day}\")\ndef run(day: int):\n    if day not in runs:\n        runs.add(day)\n        log.append(day)\n    return {\"count\": len(log)}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>An existing day skips the write. A different day still runs.</p>\n<p>You rerun everything. Hung charges twice. You clear markers. Old dates run again.</p>\n<p>Multiple workers need a shared unique record. The simulated clock advances on waits. In production, test process restarts too.</p>",
-      "solutionExplanationHtmlVi": "<p>Khi ngày đã có, hàm bỏ qua bước ghi. Ngày khác vẫn được xử lý.</p>\n<p>Nếu bạn chạy lại toàn bộ vì sợ bỏ sót, Hùng thu phí hai lần. Bạn xóa dấu mỗi lượt. Ngày cũ lại được ghi.</p>\n<p>Nhiều tiến trình cần một dấu chung trong bảng có khóa duy nhất. Đồng hồ giả chỉ tiến khi có việc chờ. Khi triển khai, hãy kiểm cả việc khởi động lại tiến trình.</p>",
+      "solutionExplanationHtml": "<p>Day 1 is missing so <code>run</code> adds it to the set and logs a report. The rerun finds 1 and leaves the log intact. Day 2 adds one entry and the handler returns 2.</p>\n<p>The author expects the set to handle duplicates because <code>add</code> ignores repeats. The log still grows and Huy gets a second report.</p>\n<p>If the worker dies after marking the day but before saving the report, a catch-up can skip it. Save the report and completion flag together.</p>",
+      "solutionExplanationHtmlVi": "<p>Ngày 1 chưa có nên <code>run</code> thêm vào tập và ghi báo cáo. Lần chạy bù thấy 1 trong tập nên giữ nguyên sổ. Ngày 2 thêm một dòng mới và hàm trả tổng là 2.</p>\n<p>Người viết nghĩ tập hợp sẽ tự xử lý trùng vì <code>add</code> không tạo bản sao. Nhưng lệnh ghi nhật ký vẫn chạy và Huy nhận báo cáo thứ hai.</p>\n<p>Nếu máy chết sau khi đánh dấu ngày mà trước lúc lưu báo cáo, lượt chạy bù có thể bỏ sót ngày đó. Hãy lưu báo cáo và dấu hoàn tất trong cùng giao dịch.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -424,10 +424,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You rerun everything. Hung charges twice.|||Bạn chạy lại toàn bộ vì sợ bỏ sót. Hùng thu phí hai lần."
+          "loi": "You return <code>len(runs)</code> to fix the count. The log still duplicates unless you prevent the write.|||Bạn trả <code>len(runs)</code> để số đếm đúng. Sổ vẫn có hai dòng nếu chưa ngăn lệnh ghi."
         },
         {
-          "loi": "You clear markers. Old dates run again.|||Bạn xóa dấu mỗi lượt. Ngày cũ lại được ghi."
+          "loi": "You remember only the latest day because schedules usually run in order. A late retry can still duplicate an older report.|||Bạn chỉ nhớ ngày gần nhất vì lịch thường chạy tuần tự. Chạy bù ngày cũ vẫn có thể ghi trùng."
         }
       ],
       "glossaryJson": []

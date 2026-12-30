@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends\n\ndef scale():\n    return 8\n\n@app.get(\"/weight\")\ndef weight(n=Depends(scale)):\n    return {\"kg\": n}\n\n\ndef predict():\n    return []\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\n\ndef scale():\n    return 8\n\n\n@app.get(\"/weight\")\ndef weight(n: Annotated[int, Depends(scale)]):\n    return {\"kg\": n}\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends\n\ndef scale():\n    return 8\n\n@app.get(\"/weight\")\ndef weight(n=Depends(scale)):\n    return {\"kg\": n}\n\n\ndef predict():\n    return [8, 3, 8]\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\n\ndef scale():\n    return 8\n\n\n@app.get(\"/weight\")\ndef weight(n: Annotated[int, Depends(scale)]):\n    return {\"kg\": n}\n\n\ndef predict():\n    return [8, 3, 8]\n"
         }
       ],
       "solutionExplanationHtml": "<p>The first call reads 8. The override gives 3 on the second. Clearing it before the last call restores 8.</p>\n<p>A leftover override can make the next test report a faulty scale.</p>\n<p>Clean up overrides even when a test fails.</p>",
@@ -141,14 +141,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, Header, HTTPException\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, Header, HTTPException\n\nclass Limit:\n    def __init__(self, maximum):\n        self.maximum = maximum\n        self.used = {}\n\n    def __call__(self, x_card: str = Header()):\n        used = self.used.get(x_card, 0)\n        if used >= self.maximum:\n            raise HTTPException(429, \"full\")\n        self.used[x_card] = used + 1\n        return self.maximum - used - 1\n\ngate = Limit(2)\n\n@app.post(\"/enter\")\ndef enter(left=Depends(gate)):\n    return {\"left\": left}\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\n\n\nclass Limit:\n    def __init__(self, maximum):\n        self.maximum = maximum\n        self.used = {}\n\n    def __call__(self, x_card: str = Header()):\n        used = self.used.get(x_card, 0)\n        if used >= self.maximum:\n            raise HTTPException(429, \"full\")\n        self.used[x_card] = used + 1\n        return self.maximum - used - 1\n\n\ngate = Limit(2)\n\n\n@app.post(\"/enter\")\ndef enter(left: Annotated[int, Depends(gate)]):\n    return {\"left\": left}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI calls gate like a function. It reads the card, checks usage and increments its own count. The third attempt gets 429.</p>\n<p>A shared counter can block a second visitor before their first entry.</p>\n<p>In-memory counters belong to one process. Several servers need shared storage.</p>",
@@ -274,14 +274,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from contextlib import asynccontextmanager\nfrom fastapi import FastAPI\nlog = []\n"
+          "code": "from contextlib import asynccontextmanager\n\nfrom fastapi import FastAPI\n\nlog = []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from contextlib import asynccontextmanager\nfrom fastapi import FastAPI\n\nlog = []\n\n@asynccontextmanager\nasync def life(app):\n    log.append(\"open\")\n    try:\n        yield\n    finally:\n        log.append(\"close\")\n\napp = FastAPI(lifespan=life)\n\n@app.get(\"/sky\")\ndef view():\n    log.append(\"view\")\n    return {\"ready\": True}\n"
+          "code": "from contextlib import asynccontextmanager\n\nfrom fastapi import FastAPI\n\nlog = []\n\n\n@asynccontextmanager\nasync def life(app):\n    log.append(\"open\")\n    try:\n        yield\n    finally:\n        log.append(\"close\")\n\n\napp = FastAPI(lifespan=life)\n\n\n@app.get(\"/sky\")\ndef view():\n    log.append(\"view\")\n    return {\"ready\": True}\n"
         }
       ],
       "solutionExplanationHtml": "<p>Lifespan covers the serving period. Startup logs open, each view logs a visit and shutdown logs close.</p>\n<p>Opening per request would cycle the telescope between visitors.</p>\n<p>Use the TestClient context to exercise startup and shutdown.</p>",
@@ -387,14 +387,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends\n\ndef clock():\n    return 12\n\n@app.get(\"/pool\")\ndef pool(hour=clock()):\n    return {\"open\": hour < 18}\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\n\ndef clock():\n    return 12\n\n\n@app.get(\"/pool\")\ndef pool(hour=clock()):\n    return {\"open\": hour < 18}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends\n\ndef clock():\n    return 12\n\n@app.get(\"/pool\")\ndef pool(hour=Depends(clock)):\n    return {\"open\": hour < 18}\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\n\ndef clock():\n    return 12\n\n\n@app.get(\"/pool\")\ndef pool(hour: Annotated[int, Depends(clock)]):\n    return {\"open\": hour < 18}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI resolves clock through Depends. Pool compares the supplied hour with 18. A test can replace the clock.</p>\n<p>The old default calls clock at definition time and keeps noon. Changing the fake clock has no effect.</p>\n<p>Test just before and exactly at closing time.</p>",

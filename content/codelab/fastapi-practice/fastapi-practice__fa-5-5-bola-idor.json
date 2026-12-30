@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Ngan reviews private notes. She needs to distinguish an unknown user from a non-owner.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from predict().</li><li>Each group starts fresh. Calls in the same group run in order.</li><li>Trace ownership and record status.</li></ul><pre><code>client.get(\"/notes/1?who=A\").status_code\n\nclient.get(\"/notes/2?who=A\").status_code\n\nclient.get(\"/notes/1?who=X\").status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/notes/1?who=A\").status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.get(\"/notes/2?who=A\").status_code</code></td><td><code>404</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Ngân xem sổ cá nhân của tổ. Cô cần phân biệt người chưa biết và người không sở hữu dòng dữ liệu.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong predict() trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm bắt đầu với app mới. Các lượt trong cùng nhóm nối tiếp nhau.</li><li>Dò chủ từng dòng rồi ghi mã HTTP.</li></ul><pre><code>client.get(\"/notes/1?who=A\").status_code\n\nclient.get(\"/notes/2?who=A\").status_code\n\nclient.get(\"/notes/1?who=X\").status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/notes/1?who=A\").status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.get(\"/notes/2?who=A\").status_code</code></td><td><code>404</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Mai supports an electronic notebook. A reports that note 2 vanished even though B can still read it. Mai needs to know what status a request for another person's note gets.</p><h4>What you have</h4><p><code>rows</code> holds note 1 for A and note 2 for B. <code>find</code> checks <code>who</code> and then the owner of each note. Here <code>who</code> stands for an authenticated identity.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Follow <code>note</code> into <code>find</code> and check the caller before the note. Record the status of each <code>GET /notes/{note_id}</code>.</li></ul><pre><code>client.get(\"/notes/1?who=A\").status_code\n\nclient.get(\"/notes/2?who=A\").status_code\n\nclient.get(\"/notes/1?who=X\").status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/notes/1?who=A\").status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.get(\"/notes/2?who=A\").status_code</code></td><td><code>404</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Mai hỗ trợ khách dùng sổ tay điện tử. A báo rằng ghi chú số 2 biến mất dù đồng nghiệp B vẫn đọc được. Mai cần biết máy trả mã nào khi khách hỏi nhầm sổ của người khác.</p><h4>Đã có sẵn</h4><p><code>rows</code> chứa ghi chú 1 của A và 2 của B. <code>find</code> kiểm tên <code>who</code> rồi kiểm chủ từng ghi chú. Trong bài, <code>who</code> giả lập danh tính đã xác thực.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo <code>note</code> vào <code>find</code> và xét người gọi trước khi tra ghi chú. Ghi mã HTTP của ba lượt <code>GET /notes/{note_id}</code>.</li></ul><pre><code>client.get(\"/notes/1?who=A\").status_code\n\nclient.get(\"/notes/2?who=A\").status_code\n\nclient.get(\"/notes/1?who=X\").status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/notes/1?who=A\").status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.get(\"/notes/2?who=A\").status_code</code></td><td><code>404</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,25 +31,25 @@
         }
       ],
       "hintsJson": [
-        "Which right belongs to each row?|||Quyền nào gắn với từng dòng?",
-        "Try two IDs for the same caller.|||Thử cùng một người với hai mã."
+        "Who owns row 2?|||Ai sở hữu dòng số 2?",
+        "Does the handler reach the ownership check for X?|||Với X, hàm có đi tới bước kiểm chủ không?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom pydantic import BaseModel,ConfigDict\nrows={1:{\"owner\":\"A\",\"title\":\"Sun\",\"private\":\"note\"},2:{\"owner\":\"B\",\"title\":\"Rain\",\"private\":\"other\"}}\ndef find(n,who):\n    if who not in (\"A\",\"B\"):raise HTTPException(401,\"unknown\")\n    if n not in rows or rows[n][\"owner\"]!=who:raise HTTPException(404,\"missing\")\n    return rows[n]\n@app.get(\"/notes/{n}\")\ndef note(n:int,who:str):\n    return {\"title\":find(n,who)[\"title\"]}\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel, ConfigDict\n\napp = FastAPI()\nrows = {\n    1: {\"owner\": \"A\", \"title\": \"Sun\", \"private\": \"note\"},\n    2: {\"owner\": \"B\", \"title\": \"Rain\", \"private\": \"other\"},\n}\n\n\ndef find(note_id, who):\n    if who not in (\"A\", \"B\"):\n        raise HTTPException(401, \"unknown\")\n    if note_id not in rows or rows[note_id][\"owner\"] != who:\n        raise HTTPException(404, \"missing\")\n    return rows[note_id]\n\n\n@app.get(\"/notes/{note_id}\")\ndef note(note_id: int, who: str):\n    return {\"title\": find(note_id, who)[\"title\"]}\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom pydantic import BaseModel,ConfigDict\nrows={1:{\"owner\":\"A\",\"title\":\"Sun\",\"private\":\"note\"},2:{\"owner\":\"B\",\"title\":\"Rain\",\"private\":\"other\"}}\ndef find(n,who):\n    if who not in (\"A\",\"B\"):raise HTTPException(401,\"unknown\")\n    if n not in rows or rows[n][\"owner\"]!=who:raise HTTPException(404,\"missing\")\n    return rows[n]\n@app.get(\"/notes/{n}\")\ndef note(n:int,who:str):\n    return {\"title\":find(n,who)[\"title\"]}\n\n\ndef predict():\n    return [200, 404, 401]\n"
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nrows = {\n    1: {\"owner\": \"A\", \"title\": \"Sun\", \"private\": \"note\"},\n    2: {\"owner\": \"B\", \"title\": \"Rain\", \"private\": \"other\"},\n}\n\n\ndef find(note_id, who):\n    if who not in (\"A\", \"B\"):\n        raise HTTPException(401, \"unknown\")\n    if note_id not in rows or rows[note_id][\"owner\"] != who:\n        raise HTTPException(404, \"missing\")\n    return rows[note_id]\n\n\n@app.get(\"/notes/{note_id}\")\ndef note(note_id: int, who: str):\n    return {\"title\": find(note_id, who)[\"title\"]}\n\n\ndef predict():\n    return [200, 404, 401]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>A gets 200 for row 1. Row 2 belongs to B and gives 404. X gets 401.</p>\n<p>You assume login is enough. Ngan checks each row. You choose 403 for a foreign row. That reveals its existence.</p>\n<p>Here who is a fixture identity. Real services must use verified credentials. The lab uses in-memory fixtures. In production use pwdlib with Argon2id for passwords and PyJWT for signed JWTs.</p>",
-      "solutionExplanationHtmlVi": "<p>A xem dòng 1 nhận 200. Dòng 2 thuộc B nên nhận 404, còn X nhận 401.</p>\n<p>Nếu bạn nghĩ đăng nhập là đủ, Ngân còn kiểm từng dòng. Bạn chọn 403 vì sai chủ. Điều đó tiết lộ dòng có thật.</p>\n<p>Trong bài, who là danh tính giả đã cấp. Hệ thống thật phải lấy danh tính từ thông tin xác thực đã kiểm. Bài dùng thẻ giả trong bộ nhớ. Khi triển khai, dùng pwdlib với Argon2id cho mật khẩu và PyJWT cho JWT có chữ ký.</p>",
+      "solutionExplanationHtml": "<p>A reads their own note 1 and gets 200. Note 2 belongs to B, so <code>find</code> gives A a 404. X gets 401 before the handler looks up note 1.</p>\n<p>A 403 could explain that A lacks permission. It would also tell A that B's private note 2 exists, which this desk wants to hide.</p>\n<p>A real app takes identity from a verified session. A caller-supplied <code>who</code> cannot establish who holds the device.</p>",
+      "solutionExplanationHtmlVi": "<p>A đọc dòng 1 của mình nên nhận 200. Với dòng 2, A đã được nhận diện nhưng chủ là B, nên <code>find</code> trả 404. X chưa được nhận diện nên nhận 401 trước khi tra dòng 1.</p>\n<p>Người viết có thể muốn báo 403 để giải thích rằng A thiếu quyền. Nhưng điều đó cho A biết sổ riêng của B có ghi chú số 2, trong khi quầy muốn giấu cả sự tồn tại ấy.</p>\n<p>Ở ứng dụng thật, máy chủ lấy danh tính từ phiên đã kiểm. Nếu tin chuỗi <code>who</code> do khách tự nhập, máy không thể biết ai đang cầm thiết bị.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You assume login is enough. Ngan checks each row.|||Bạn nghĩ đăng nhập là đủ. Ngân còn kiểm từng dòng."
+          "loi": "You choose 200 because row 2 exists. <code>find</code> also checks ownership.|||Bạn chọn 200 vì dòng 2 có trong bảng. <code>find</code> còn xét chủ sở hữu."
         },
         {
-          "loi": "You choose 403 for a foreign row. That reveals its existence.|||Bạn chọn 403 vì sai chủ. Điều đó tiết lộ dòng có thật."
+          "loi": "You pick 404 because X has no notebook. Identity comes first and gives 401.|||Bạn chọn 404 cho X vì X không có sổ. Hàm kiểm danh tính trước và trả 401."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Quang stores meeting notes. Staff need only their own titles.</p><h4>Requirements</h4><ul><li>GET /notes/{n}?who=A returns 200 with only {title}. Unknown users get 401 detail unknown. Missing and foreign rows get 404 detail missing.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /notes/1?who=A</code></td><td><code>200 · {\"title\":\"Sun\"}</code></td></tr><tr><td><code>GET /notes/2?who=A</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /notes/1?who=A for 200 {\"title\":\"Sun\"}.</p>",
-      "problemHtmlVi": "<p>Quang lưu ghi chú họp của từng người. Nhân viên chỉ cần xem tiêu đề của mình.</p><h4>Yêu cầu</h4><ul><li>GET /notes/{n}?who=A trả 200 chỉ có {title}. Người lạ nhận 401 detail unknown, mã thiếu và sai chủ nhận 404 detail missing.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /notes/1?who=A</code></td><td><code>200 · {\"title\":\"Sun\"}</code></td></tr><tr><td><code>GET /notes/2?who=A</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /notes/1?who=A để thấy 200 {\"title\":\"Sun\"}.</p>",
+      "problemHtml": "<p>Hai builds a meeting note search screen. Some notes carry private remarks. Sending full records would expose those remarks in the downloaded data.</p><h4>What you have</h4><p><code>rows</code> has A's Sun as note 1 and B's Rain as note 2. Both have <code>private</code>. <code>find</code> checks the simulated identity <code>who</code> and ownership before returning the full row.</p><h4>Requirements</h4><ul><li>Write <code>note</code> for <code>GET /notes/{note_id}</code> with an integer ID and query string <code>who</code>.</li><li>Use <code>find</code> and return only the title, for example 200 with <code>{\"title\": \"Sun\"}</code>.</li><li>Unknown users get 401 with <code>{\"detail\": \"unknown\"}</code>. Missing or other people's notes get 404 with <code>{\"detail\": \"missing\"}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /notes/1?who=A</code></td><td><code>200 · {\"title\":\"Sun\"}</code></td></tr><tr><td><code>GET /notes/2?who=A</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /notes/1?who=A for 200 {\"title\":\"Sun\"}.</p>",
+      "problemHtmlVi": "<p>Hải làm màn hình tìm biên bản họp cho từng tổ. Một số ghi chú có phần riêng dành cho người ghi. Nếu gửi cả hồ sơ lên màn hình tìm kiếm, nội dung ấy sẽ hiện trong dữ liệu tải về.</p><h4>Đã có sẵn</h4><p><code>rows</code> có dòng 1 của A tên Sun và dòng 2 của B tên Rain. Mỗi dòng còn có <code>private</code>. <code>find</code> kiểm danh tính giả lập <code>who</code> và chủ sở hữu rồi trả cả dòng.</p><h4>Yêu cầu</h4><ul><li>Viết <code>note</code> cho <code>GET /notes/{note_id}</code> với mã nguyên và query <code>who</code> kiểu chuỗi.</li><li>Dùng <code>find</code> rồi chỉ trả tiêu đề, chẳng hạn 200 với <code>{\"title\": \"Sun\"}</code>.</li><li>Tên lạ nhận 401 với <code>{\"detail\": \"unknown\"}</code>. Ghi chú thiếu hoặc thuộc người khác nhận 404 với <code>{\"detail\": \"missing\"}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /notes/1?who=A</code></td><td><code>200 · {\"title\":\"Sun\"}</code></td></tr><tr><td><code>GET /notes/2?who=A</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /notes/1?who=A để thấy 200 {\"title\":\"Sun\"}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,25 +134,25 @@
         }
       ],
       "hintsJson": [
-        "Which right belongs to each row?|||Quyền nào gắn với từng dòng?",
-        "Try two IDs for the same caller.|||Thử cùng một người với hai mã."
+        "What access does the lookup already check?|||Hàm tra đã kiểm quyền ở cấp nào?",
+        "Select the allowed field from the returned row.|||Hãy chọn trường được phép từ dòng vừa tra."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom pydantic import BaseModel,ConfigDict\nrows={1:{\"owner\":\"A\",\"title\":\"Sun\",\"private\":\"note\"},2:{\"owner\":\"B\",\"title\":\"Rain\",\"private\":\"other\"}}\ndef find(n,who):\n    if who not in (\"A\",\"B\"):raise HTTPException(401,\"unknown\")\n    if n not in rows or rows[n][\"owner\"]!=who:raise HTTPException(404,\"missing\")\n    return rows[n]\n"
+          "code": "from fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel, ConfigDict\n\napp = FastAPI()\nrows = {\n    1: {\"owner\": \"A\", \"title\": \"Sun\", \"private\": \"note\"},\n    2: {\"owner\": \"B\", \"title\": \"Rain\", \"private\": \"other\"},\n}\n\n\ndef find(note_id, who):\n    if who not in (\"A\", \"B\"):\n        raise HTTPException(401, \"unknown\")\n    if note_id not in rows or rows[note_id][\"owner\"] != who:\n        raise HTTPException(404, \"missing\")\n    return rows[note_id]\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom pydantic import BaseModel,ConfigDict\nrows={1:{\"owner\":\"A\",\"title\":\"Sun\",\"private\":\"note\"},2:{\"owner\":\"B\",\"title\":\"Rain\",\"private\":\"other\"}}\ndef find(n,who):\n    if who not in (\"A\",\"B\"):raise HTTPException(401,\"unknown\")\n    if n not in rows or rows[n][\"owner\"]!=who:raise HTTPException(404,\"missing\")\n    return rows[n]\n@app.get(\"/notes/{n}\")\ndef note(n:int,who:str):\n    return {\"title\":find(n,who)[\"title\"]}\n"
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nrows = {\n    1: {\"owner\": \"A\", \"title\": \"Sun\", \"private\": \"note\"},\n    2: {\"owner\": \"B\", \"title\": \"Rain\", \"private\": \"other\"},\n}\n\n\ndef find(note_id, who):\n    if who not in (\"A\", \"B\"):\n        raise HTTPException(401, \"unknown\")\n    if note_id not in rows or rows[note_id][\"owner\"] != who:\n        raise HTTPException(404, \"missing\")\n    return rows[note_id]\n\n\n@app.get(\"/notes/{note_id}\")\ndef note(note_id: int, who: str):\n    return {\"title\": find(note_id, who)[\"title\"]}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler checks identity and ownership first. Only the title leaves.</p>\n<p>You trust all staff. Quang leaks private notes. You return the row for convenience. Private goes with it.</p>\n<p>Here who is a fixture identity. Real services must use verified credentials. The lab uses in-memory fixtures. In production use pwdlib with Argon2id for passwords and PyJWT for signed JWTs.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm kiểm danh tính và chủ trước khi chọn trường. Chỉ tiêu đề ra ngoài.</p>\n<p>Nếu bạn tin mọi nhân viên đều xem được, Quang sẽ lộ ghi chú riêng. Bạn trả cả dòng để tiện. Trường private cũng đi theo.</p>\n<p>Trong bài, who là danh tính giả đã cấp. Hệ thống thật phải lấy danh tính từ thông tin xác thực đã kiểm. Bài dùng thẻ giả trong bộ nhớ. Khi triển khai, dùng pwdlib với Argon2id cho mật khẩu và PyJWT cho JWT có chữ ký.</p>",
+      "solutionExplanationHtml": "<p>When A asks for note 1, <code>find</code> confirms ownership and returns the Sun row. <code>note</code> selects only <code>title</code> for JSON. For note 2, <code>find</code> stops at 404 before the title is read.</p>\n<p>A direct <code>rows</code> lookup looks simple because the ID is unique. Without checking the owner, A can see B's meeting title.</p>\n<p>A real query can filter by both ID and owner. Selecting only the title also keeps private content out of the API layer.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi A hỏi ghi chú 1, <code>find</code> xác nhận A là chủ rồi trả dòng Sun. <code>note</code> lấy riêng <code>title</code> cho JSON. Nếu A hỏi dòng 2, <code>find</code> dừng ở 404 trước khi đọc tiêu đề.</p>\n<p>Đọc thẳng <code>rows</code> có vẻ gọn vì mã đã là khóa duy nhất. Nhưng A sẽ thấy tiêu đề cuộc họp của B nếu hàm bỏ bước kiểm chủ.</p>\n<p>Với cơ sở dữ liệu thật, Hải có thể lọc theo cả mã và chủ trong câu SQL. Chỉ chọn cột tiêu đề cũng giúp nội dung riêng khỏi đi qua tầng API.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -214,10 +214,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You trust all staff. Quang leaks private notes.|||Bạn tin mọi nhân viên đều xem được. Quang sẽ lộ ghi chú riêng."
+          "loi": "You return the whole row because the owner passed the check. This screen gets only the title.|||Bạn trả cả dòng vì chủ đã được phép đọc. Màn hình này chỉ được nhận tiêu đề."
         },
         {
-          "loi": "You return the row for convenience. Private goes with it.|||Bạn trả cả dòng để tiện. Trường private cũng đi theo."
+          "loi": "You use 403 for another person's note. <code>find</code> deliberately uses the same 404 as for an absent row.|||Bạn báo 403 cho sổ người khác vì thiếu quyền. <code>find</code> cố ý dùng cùng 404 như dòng vắng."
         }
       ],
       "glossaryJson": []
@@ -234,8 +234,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Yen edits photo titles. A request adds an owner field absent from the form.</p><h4>Requirements</h4><ul><li>PATCH /notes/{n}?who=A accepts only string {title}. Return 200 with new {title}. Extras get 422.</li><li>Keep 401 detail unknown and 404 detail missing for missing or foreign records.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>PATCH /notes/1?who=A {\"title\":\"New\"}</code></td><td><code>200 · {\"title\":\"New\"}</code></td></tr><tr><td><code>client.patch('/notes/1?who=A',json={'title':'new','owner':'B'}).status_code</code></td><td><code>422</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try PATCH /notes/1?who=A {\"title\":\"New\"} for 200 {\"title\":\"New\"}.</p>",
-      "problemHtmlVi": "<p>Yến chỉnh tiêu đề ảnh trong kho lưu trữ. Người dùng gửi thêm trường chủ sở hữu mà biểu mẫu không hề có.</p><h4>Yêu cầu</h4><ul><li>PATCH /notes/{n}?who=A chỉ nhận JSON {title} dạng chữ. Trả 200 {title} mới, trường thừa nhận 422.</li><li>Giữ 401 detail unknown và 404 detail missing khi thiếu hoặc sai chủ.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>PATCH /notes/1?who=A {\"title\":\"New\"}</code></td><td><code>200 · {\"title\":\"New\"}</code></td></tr><tr><td><code>client.patch('/notes/1?who=A',json={'title':'new','owner':'B'}).status_code</code></td><td><code>422</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử PATCH /notes/1?who=A {\"title\":\"New\"} để thấy 200 {\"title\":\"New\"}.</p>",
+      "problemHtml": "<p>Lan fixes a typo in a meeting title. An old client sends the owner along with the new title. Accepting everything could lock Lan out of her own note.</p><h4>What you have</h4><p><code>rows</code> holds A's Sun and B's Rain with <code>owner</code>, <code>title</code> and <code>private</code>. <code>find</code> checks identity and ownership. <code>Form</code> accepts only <code>title</code> and forbids extra fields.</p><h4>Requirements</h4><ul><li>Write <code>change</code> for <code>PATCH /notes/{note_id}</code> with an integer ID, string query <code>who</code> and a <code>Form</code> body.</li><li>Update only the title of the checked row. Return 200 with <code>{\"title\": \"New\"}</code> after renaming it to New.</li><li>Let FastAPI return 422 with a <code>detail</code> error list for extra fields like <code>owner</code>. Unknown users get 401 with <code>{\"detail\": \"unknown\"}</code> and missing or foreign rows get 404 with <code>{\"detail\": \"missing\"}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>PATCH /notes/1?who=A {\"title\":\"New\"}</code></td><td><code>200 · {\"title\":\"New\"}</code></td></tr><tr><td><code>client.patch('/notes/1?who=A',json={'title':'new','owner':'B'}).status_code</code></td><td><code>422</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try PATCH /notes/1?who=A {\"title\":\"New\"} for 200 {\"title\":\"New\"}.</p>",
+      "problemHtmlVi": "<p>Lan sửa lỗi chính tả trên tên biên bản. Một bản ứng dụng cũ gửi cả tên người giữ sổ cùng tiêu đề mới. Nếu máy nhận hết dữ liệu, Lan có thể mất quyền vào chính ghi chú vừa sửa.</p><h4>Đã có sẵn</h4><p><code>rows</code> chứa Sun của A và Rain của B, mỗi dòng có <code>owner</code>, <code>title</code> và <code>private</code>. <code>find</code> kiểm người gọi và chủ. <code>Form</code> chỉ nhận <code>title</code> và cấm trường thừa.</p><h4>Yêu cầu</h4><ul><li>Viết <code>change</code> cho <code>PATCH /notes/{note_id}</code> với mã nguyên, query <code>who</code> kiểu chuỗi và body <code>Form</code>.</li><li>Chỉ cập nhật tiêu đề trong dòng đã kiểm quyền. Trả 200 với <code>{\"title\": \"New\"}</code> khi đổi sang New.</li><li>Nếu gửi thêm trường như <code>owner</code>, để FastAPI trả 422 với danh sách lỗi trong <code>detail</code>. Tên lạ nhận 401 với <code>{\"detail\": \"unknown\"}</code>, còn dòng thiếu hoặc khác chủ nhận 404 với <code>{\"detail\": \"missing\"}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>PATCH /notes/1?who=A {\"title\":\"New\"}</code></td><td><code>200 · {\"title\":\"New\"}</code></td></tr><tr><td><code>client.patch('/notes/1?who=A',json={'title':'new','owner':'B'}).status_code</code></td><td><code>422</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử PATCH /notes/1?who=A {\"title\":\"New\"} để thấy 200 {\"title\":\"New\"}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -247,25 +247,25 @@
         }
       ],
       "hintsJson": [
-        "Which right belongs to each row?|||Quyền nào gắn với từng dòng?",
-        "Try two IDs for the same caller.|||Thử cùng một người với hai mã."
+        "Which body field may enter the register?|||Trường nào được phép đi từ body vào sổ?",
+        "Use Form in the signature for validation before writing.|||Hãy dùng Form ngay trong chữ ký hàm để kiểm trước khi ghi."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom pydantic import BaseModel,ConfigDict\nrows={1:{\"owner\":\"A\",\"title\":\"Sun\",\"private\":\"note\"},2:{\"owner\":\"B\",\"title\":\"Rain\",\"private\":\"other\"}}\ndef find(n,who):\n    if who not in (\"A\",\"B\"):raise HTTPException(401,\"unknown\")\n    if n not in rows or rows[n][\"owner\"]!=who:raise HTTPException(404,\"missing\")\n    return rows[n]\nclass Form(BaseModel):\n    model_config=ConfigDict(extra=\"forbid\")\n    title:str\n"
+          "code": "from fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel, ConfigDict\n\napp = FastAPI()\nrows = {\n    1: {\"owner\": \"A\", \"title\": \"Sun\", \"private\": \"note\"},\n    2: {\"owner\": \"B\", \"title\": \"Rain\", \"private\": \"other\"},\n}\n\n\ndef find(note_id, who):\n    if who not in (\"A\", \"B\"):\n        raise HTTPException(401, \"unknown\")\n    if note_id not in rows or rows[note_id][\"owner\"] != who:\n        raise HTTPException(404, \"missing\")\n    return rows[note_id]\n\n\nclass Form(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    title: str\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom pydantic import BaseModel,ConfigDict\nrows={1:{\"owner\":\"A\",\"title\":\"Sun\",\"private\":\"note\"},2:{\"owner\":\"B\",\"title\":\"Rain\",\"private\":\"other\"}}\ndef find(n,who):\n    if who not in (\"A\",\"B\"):raise HTTPException(401,\"unknown\")\n    if n not in rows or rows[n][\"owner\"]!=who:raise HTTPException(404,\"missing\")\n    return rows[n]\nclass Form(BaseModel):\n    model_config=ConfigDict(extra=\"forbid\")\n    title:str\n@app.patch(\"/notes/{n}\")\ndef change(n:int,who:str,form:Form):\n    row=find(n,who)\n    row.update(form.model_dump())\n    return {\"title\":row[\"title\"]}\n"
+          "code": "from fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel, ConfigDict\n\napp = FastAPI()\nrows = {\n    1: {\"owner\": \"A\", \"title\": \"Sun\", \"private\": \"note\"},\n    2: {\"owner\": \"B\", \"title\": \"Rain\", \"private\": \"other\"},\n}\n\n\ndef find(note_id, who):\n    if who not in (\"A\", \"B\"):\n        raise HTTPException(401, \"unknown\")\n    if note_id not in rows or rows[note_id][\"owner\"] != who:\n        raise HTTPException(404, \"missing\")\n    return rows[note_id]\n\n\nclass Form(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    title: str\n\n\n@app.patch(\"/notes/{note_id}\")\ndef change(note_id: int, who: str, form: Form):\n    row = find(note_id, who)\n    row.update(form.model_dump())\n    return {\"title\": row[\"title\"]}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The model validates fields before editing. Find supplies only the owner's row.</p>\n<p>You ignore unknown keys. Yen misses malformed requests. You check only reads. Others can still write.</p>\n<p>Here who is a fixture identity. Real services must use verified credentials. The lab uses in-memory fixtures. In production use pwdlib with Argon2id for passwords and PyJWT for signed JWTs.</p>",
-      "solutionExplanationHtmlVi": "<p>Model kiểm tên trường trước khi hàm sửa. Find chỉ đưa dòng của đúng chủ vào bước cập nhật.</p>\n<p>Nếu bạn bỏ qua trường lạ vì nó không được dùng, Yến không phát hiện yêu cầu sai. Bạn chỉ kiểm lúc đọc. Người khác vẫn sửa được.</p>\n<p>Trong bài, who là danh tính giả đã cấp. Hệ thống thật phải lấy danh tính từ thông tin xác thực đã kiểm. Bài dùng thẻ giả trong bộ nhớ. Khi triển khai, dùng pwdlib với Argon2id cho mật khẩu và PyJWT cho JWT có chữ ký.</p>",
+      "solutionExplanationHtml": "<p>FastAPI checks the body before calling <code>change</code>. For New, the handler finds A's row, updates the validated field and returns the title. Adding <code>owner</code> gives 422 before any edit.</p>\n<p>Updating from a raw dictionary looks handy for many fields. A client that includes <code>owner</code> could silently transfer Lan's note.</p>\n<p>Review writable fields whenever the input model changes. Adding <code>private</code> to this model could allow a title edit to change private remarks.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI kiểm body trước khi gọi <code>change</code>. Với tiêu đề New, hàm dùng <code>find</code> lấy dòng của A rồi cập nhật trường đã kiểm và trả tên mới. Nếu body có <code>owner</code>, FastAPI trả 422 trước khi dòng bị sửa.</p>\n<p>Nhận từ điển tự do rồi cập nhật cả dòng rất tiện khi có nhiều trường. Khi ứng dụng gửi kèm <code>owner</code>, Lan có thể chuyển sổ sang người khác mà không biết.</p>\n<p>Khi nhóm thêm trường mới vào mẫu nhập, hãy kiểm lại các trường có thể ghi. Nếu thêm <code>private</code> vào cùng mẫu, một thao tác đổi tiêu đề có thể sửa luôn nội dung riêng.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -327,10 +327,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You ignore unknown keys. Yen misses malformed requests.|||Bạn bỏ qua trường lạ vì nó không được dùng. Yến không phát hiện yêu cầu sai."
+          "loi": "You let Pydantic ignore extras for safety. The old client needs 422 to learn the payload is wrong.|||Bạn để Pydantic bỏ qua trường thừa vì nghĩ vậy đủ an toàn. Máy cũ cần thấy 422 để biết dữ liệu sai."
         },
         {
-          "loi": "You check only reads. Others can still write.|||Bạn chỉ kiểm lúc đọc. Người khác vẫn sửa được."
+          "loi": "You trust a name in the body because it looks like the owner. Access depends on the caller and stored row.|||Bạn kiểm tên trong body vì nó trông như chủ sổ. Quyền phải dựa vào người gọi và dòng đang lưu."
         }
       ],
       "glossaryJson": []
@@ -347,8 +347,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Tan publishes a record. A new screen shows an internal note, so the server must filter it.</p><h4>Requirements</h4><ul><li>Fix GET /notes/{n}?who=A to return only {title} with 200. Unknown users get 401 detail unknown. Missing and foreign rows get 404 detail missing.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /notes/1?who=A</code></td><td><code>200 · {\"title\":\"Sun\"}</code></td></tr><tr><td><code>GET /notes/2?who=A</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /notes/1?who=A for 200 {\"title\":\"Sun\"}.</p>",
-      "problemHtmlVi": "<p>Tân đưa bản ghi cho khách xem. Màn hình mới lộ ghi chú nội bộ nên anh cần lọc dữ liệu ngay ở máy chủ.</p><h4>Yêu cầu</h4><ul><li>Sửa GET /notes/{n}?who=A để trả 200 chỉ có {title}. Người lạ nhận 401 detail unknown, mã thiếu hoặc sai chủ nhận 404 detail missing.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /notes/1?who=A</code></td><td><code>200 · {\"title\":\"Sun\"}</code></td></tr><tr><td><code>GET /notes/2?who=A</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /notes/1?who=A để thấy 200 {\"title\":\"Sun\"}.</p>",
+      "problemHtml": "<p>Phuong inspects what a search page downloads. The screen shows only titles but the response includes private notes. A future phone field could leak as well.</p><h4>What you have</h4><p><code>find</code> checks <code>who</code> and the note owner. Note 1 is A's Sun and note 2 is B's Rain. <code>note</code> returns the whole row including <code>owner</code> and <code>private</code>.</p><h4>Requirements</h4><ul><li>Fix <code>GET /notes/{note_id}</code> with an integer ID and string query <code>who</code> to return 200 with only <code>{\"title\": \"Sun\"}</code> for A's note 1.</li><li>Keep 401 with <code>{\"detail\": \"unknown\"}</code> for unknown people and 404 with <code>{\"detail\": \"missing\"}</code> for missing or foreign notes.</li><li>Return only the title even when new fields appear.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /notes/1?who=A</code></td><td><code>200 · {\"title\":\"Sun\"}</code></td></tr><tr><td><code>GET /notes/2?who=A</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /notes/1?who=A for 200 {\"title\":\"Sun\"}.</p>",
+      "problemHtmlVi": "<p>Phương xem thử dữ liệu mà máy tìm kiếm tải về. Giao diện chỉ hiện tiêu đề, nhưng câu trả lời còn chứa ghi chú riêng của người viết. Nếu nhóm thêm số điện thoại vào hồ sơ, khách cũng có thể đọc được số ấy.</p><h4>Đã có sẵn</h4><p><code>find</code> đã kiểm <code>who</code> và chủ ghi chú. Dòng 1 là Sun của A, dòng 2 là Rain của B. <code>note</code> đang trả nguyên dòng có cả <code>owner</code> và <code>private</code>.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /notes/{note_id}</code> với mã nguyên và query <code>who</code> dạng chuỗi để trả 200 với duy nhất <code>{\"title\": \"Sun\"}</code> cho dòng 1 của A.</li><li>Giữ 401 với <code>{\"detail\": \"unknown\"}</code> cho tên lạ và 404 với <code>{\"detail\": \"missing\"}</code> cho ghi chú vắng hoặc khác chủ.</li><li>Nếu dòng có thêm trường mới, vẫn chỉ trả tiêu đề.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /notes/1?who=A</code></td><td><code>200 · {\"title\":\"Sun\"}</code></td></tr><tr><td><code>GET /notes/2?who=A</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /notes/1?who=A để thấy 200 {\"title\":\"Sun\"}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -360,25 +360,25 @@
         }
       ],
       "hintsJson": [
-        "Which right belongs to each row?|||Quyền nào gắn với từng dòng?",
-        "Try two IDs for the same caller.|||Thử cùng một người với hai mã."
+        "Which fields currently leave note?|||Những trường nào đang ra khỏi hàm note?",
+        "Build a new object from the one allowed field.|||Hãy tạo đối tượng mới từ trường duy nhất được phép."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom pydantic import BaseModel,ConfigDict\nrows={1:{\"owner\":\"A\",\"title\":\"Sun\",\"private\":\"note\"},2:{\"owner\":\"B\",\"title\":\"Rain\",\"private\":\"other\"}}\ndef find(n,who):\n    if who not in (\"A\",\"B\"):raise HTTPException(401,\"unknown\")\n    if n not in rows or rows[n][\"owner\"]!=who:raise HTTPException(404,\"missing\")\n    return rows[n]\n@app.get(\"/notes/{n}\")\ndef note(n:int,who:str):\n    return find(n,who)\n"
+          "code": "from fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel, ConfigDict\n\napp = FastAPI()\nrows = {\n    1: {\"owner\": \"A\", \"title\": \"Sun\", \"private\": \"note\"},\n    2: {\"owner\": \"B\", \"title\": \"Rain\", \"private\": \"other\"},\n}\n\n\ndef find(note_id, who):\n    if who not in (\"A\", \"B\"):\n        raise HTTPException(401, \"unknown\")\n    if note_id not in rows or rows[note_id][\"owner\"] != who:\n        raise HTTPException(404, \"missing\")\n    return rows[note_id]\n\n\n@app.get(\"/notes/{note_id}\")\ndef note(note_id: int, who: str):\n    return find(note_id, who)\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom pydantic import BaseModel,ConfigDict\nrows={1:{\"owner\":\"A\",\"title\":\"Sun\",\"private\":\"note\"},2:{\"owner\":\"B\",\"title\":\"Rain\",\"private\":\"other\"}}\ndef find(n,who):\n    if who not in (\"A\",\"B\"):raise HTTPException(401,\"unknown\")\n    if n not in rows or rows[n][\"owner\"]!=who:raise HTTPException(404,\"missing\")\n    return rows[n]\n@app.get(\"/notes/{n}\")\ndef note(n:int,who:str):\n    return {\"title\":find(n,who)[\"title\"]}\n"
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nrows = {\n    1: {\"owner\": \"A\", \"title\": \"Sun\", \"private\": \"note\"},\n    2: {\"owner\": \"B\", \"title\": \"Rain\", \"private\": \"other\"},\n}\n\n\ndef find(note_id, who):\n    if who not in (\"A\", \"B\"):\n        raise HTTPException(401, \"unknown\")\n    if note_id not in rows or rows[note_id][\"owner\"] != who:\n        raise HTTPException(404, \"missing\")\n    return rows[note_id]\n\n\n@app.get(\"/notes/{note_id}\")\ndef note(note_id: int, who: str):\n    return {\"title\": find(note_id, who)[\"title\"]}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler gets an authorized row. It builds the reply from the allowed field.</p>\n<p>You rely on the screen. The network reply still exposes notes. You drop ownership checks. Other titles still leak.</p>\n<p>Here who is a fixture identity. Real services must use verified credentials. The lab uses in-memory fixtures. In production use pwdlib with Argon2id for passwords and PyJWT for signed JWTs.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm tra dòng đã kiểm quyền. Nó dựng câu trả lời từ trường được phép thay vì gửi toàn bộ bản ghi.</p>\n<p>Nếu bạn gửi bản ghi vì màn hình sẽ tự lọc, Khách vẫn thấy ghi chú trong dữ liệu mạng. Bạn bỏ kiểm chủ khi lọc trường. Tên của người khác vẫn bị lộ.</p>\n<p>Trong bài, who là danh tính giả đã cấp. Hệ thống thật phải lấy danh tính từ thông tin xác thực đã kiểm. Bài dùng thẻ giả trong bộ nhớ. Khi triển khai, dùng pwdlib với Argon2id cho mật khẩu và PyJWT cho JWT có chữ ký.</p>",
+      "solutionExplanationHtml": "<p>A requests note 1 and <code>find</code> returns the checked row. <code>note</code> builds a new object from the title Sun. Even if the original gains <code>phone</code>, the response still contains only <code>title</code>.</p>\n<p>Returning the row looks safe because ownership is checked. The search page needs only the title, yet anyone inspecting its response can read the private part.</p>\n<p>A team can define a separate response model for search. A full JSON comparison catches new fields such as a phone number.</p>",
+      "solutionExplanationHtmlVi": "<p>A hỏi ghi chú 1 và <code>find</code> trả dòng đã kiểm. <code>note</code> lấy tiêu đề Sun để tạo một đối tượng mới. Dù dòng gốc có thêm <code>phone</code>, câu trả lời vẫn chỉ có <code>title</code>.</p>\n<p>Trả nguyên dòng có vẻ an toàn vì đã xác minh chủ. Nhưng màn hình tìm kiếm chỉ cần tiêu đề, nên bất kỳ ai xem dữ liệu tải về đều đọc được phần riêng.</p>\n<p>Một nhóm có thể tạo mẫu phản hồi riêng cho màn hình tìm kiếm. Khi thêm cột điện thoại, ca kiểm so khớp toàn bộ JSON sẽ phát hiện trường nào lọt ra.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -450,10 +450,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You rely on the screen. The network reply still exposes notes.|||Bạn gửi bản ghi vì màn hình sẽ tự lọc. Khách vẫn thấy ghi chú trong dữ liệu mạng."
+          "loi": "You remove <code>private</code> because that is the visible leak. This still sends <code>owner</code> and every new field.|||Bạn xóa <code>private</code> vì đó là trường đang lộ. Cách này vẫn gửi <code>owner</code> và mọi trường mới."
         },
         {
-          "loi": "You drop ownership checks. Other titles still leak.|||Bạn bỏ kiểm chủ khi lọc trường. Tên của người khác vẫn bị lộ."
+          "loi": "You edit the row in <code>rows</code> to remove extras. That destroys data in the notebook.|||Bạn sửa trực tiếp dòng trong <code>rows</code> để bỏ dữ liệu thừa. Thao tác ấy làm mất thông tin trong sổ."
         }
       ],
       "glossaryJson": []

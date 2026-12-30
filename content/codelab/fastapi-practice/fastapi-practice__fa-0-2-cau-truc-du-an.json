@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import APIRouter\n\nrooms = APIRouter(prefix=\"/art\")\n\n@rooms.get(\"/map\")\ndef layout():\n    return {\"floor\": 2}\n\napp.include_router(rooms, prefix=\"/art\")\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import APIRouter, FastAPI\n\napp = FastAPI()\n\nrooms = APIRouter(prefix=\"/art\")\n\n\n@rooms.get(\"/map\")\ndef layout():\n    return {\"floor\": 2}\n\n\napp.include_router(rooms, prefix=\"/art\")\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import APIRouter\n\nrooms = APIRouter(prefix=\"/art\")\n\n@rooms.get(\"/map\")\ndef layout():\n    return {\"floor\": 2}\n\napp.include_router(rooms, prefix=\"/art\")\n\n\ndef predict():\n    return [404, 404, 200]\n"
+          "code": "from fastapi import APIRouter, FastAPI\n\napp = FastAPI()\n\nrooms = APIRouter(prefix=\"/art\")\n\n\n@rooms.get(\"/map\")\ndef layout():\n    return {\"floor\": 2}\n\n\napp.include_router(rooms, prefix=\"/art\")\n\n\ndef predict():\n    return [404, 404, 200]\n"
         }
       ],
       "solutionExplanationHtml": "<p>GET /map misses both prefixes and gets 404. GET /art/map still misses one and gets 404. GET /art/art/map matches and returns 200.</p>\n<p>The developer expected one prefix to replace the other. FastAPI joins both, so old tickets lead nowhere.</p>\n<p>Before printing new tickets, ask if the old link can stay. OpenAPI paths show the final address.</p>",
@@ -141,14 +141,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import APIRouter\n\nrouter = APIRouter(prefix=\"/bread\", tags=[\"menu\"])\n"
+          "code": "from fastapi import APIRouter, FastAPI\n\napp = FastAPI()\n\nrouter = APIRouter(prefix=\"/bread\", tags=[\"menu\"])\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import APIRouter\n\nrouter = APIRouter(prefix=\"/bread\", tags=[\"menu\"])\n\n@router.get(\"/daily\")\ndef daily():\n    return {\"loaves\": 12}\n\napp.include_router(router)\n"
+          "code": "from fastapi import APIRouter, FastAPI\n\napp = FastAPI()\n\nrouter = APIRouter(prefix=\"/bread\", tags=[\"menu\"])\n\n\n@router.get(\"/daily\")\ndef daily():\n    return {\"loaves\": 12}\n\n\napp.include_router(router)\n"
         }
       ],
       "solutionExplanationHtml": "<p>APIRouter groups routes under /bread. Once attached, GET /bread/daily calls daily and returns 12 loaves. The menu tag groups it in the docs.</p>\n<p>A router on its own loads fine but the tablet gets 404. Dung sees no count even though daily exists.</p>\n<p>Check both the path and tag in OpenAPI. A new tag changes the docs grouping, while a new prefix breaks old links.</p>",
@@ -244,14 +244,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom stock import available\nfrom fees import cost\n"
+          "code": "from fastapi import FastAPI\nfrom fees import cost\nfrom stock import available\n\napp = FastAPI()\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom stock import available\nfrom fees import cost\n\n@app.get(\"/canoes\")\ndef quote(hours: int):\n    return {\"available\": available, \"price\": cost(hours)}\n"
+          "code": "from fastapi import FastAPI\nfrom fees import cost\nfrom stock import available\n\napp = FastAPI()\n\n\n@app.get(\"/canoes\")\ndef quote(hours: int):\n    return {\"available\": available, \"price\": cost(hours)}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI reads the integer hours from the query. Quote reads available, calls cost with those hours and returns both values. Two hours cost 50.</p>\n<p>A fixed call with 2 quotes 50 even for five hours. An would have to explain the difference at the dock.</p>\n<p>Keep the price rule in one place. A rate change in fees.py should reach every route.</p>",
@@ -349,14 +349,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "import os\nfrom fastapi import FastAPI\n\nenabled = bool(os.getenv(\"WOOD_DOCS\"))\napp = FastAPI(docs_url=\"/docs\" if enabled else None)\n\n@app.get(\"/saw\")\ndef state():\n    return {\"ready\": True}\n"
+          "code": "import os\n\nfrom fastapi import FastAPI\n\nenabled = bool(os.getenv(\"WOOD_DOCS\"))\napp = FastAPI(docs_url=\"/docs\" if enabled else None)\n\n\n@app.get(\"/saw\")\ndef state():\n    return {\"ready\": True}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "import os\nfrom fastapi import FastAPI\n\nenabled = os.getenv(\"WOOD_DOCS\") == \"1\"\napp = FastAPI(docs_url=\"/docs\" if enabled else None)\n\n@app.get(\"/saw\")\ndef state():\n    return {\"ready\": True}\n"
+          "code": "import os\n\nfrom fastapi import FastAPI\n\nenabled = os.getenv(\"WOOD_DOCS\") == \"1\"\napp = FastAPI(docs_url=\"/docs\" if enabled else None)\n\n\n@app.get(\"/saw\")\ndef state():\n    return {\"ready\": True}\n"
         }
       ],
       "solutionExplanationHtml": "<p>At import, the app reads WOOD_DOCS and decides whether to create /docs. Only the string 1 enables it. The saw status stays available.</p>\n<p>The old code converts the string to a boolean. The string 0 is nonempty, so Python treats it as true and leaves the page open.</p>\n<p>After changing a startup setting, reload the app and check both paths. Disabling docs affects the guide itself.</p>",

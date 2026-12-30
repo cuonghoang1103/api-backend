@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import khoa from '../../../courses/fastapi.mjs';
+import { check } from './_ruff.mjs';
 
 const day = new URL('./', import.meta.url);
 const mods = [];
@@ -16,6 +17,7 @@ for (const slug of thuTu) {
 }
 for (const m of mods) if (!thuTu.includes(m.slug)) throw new Error('Bài ngoài phạm vi ' + m.slug);
 mods.sort((a, b) => thuTu.indexOf(a.slug) - thuTu.indexOf(b.slug));
+check(mods);
 const track = {
   groupSlug: 'cuongthai', slug: 'fastapi-practice', name: 'FastAPI: bài luyện chấm thật',
   language: 'python', color: '#009688', docsUrl: 'https://fastapi.tiangolo.com', status: 'PUBLISHED', level: 'BEGINNER',

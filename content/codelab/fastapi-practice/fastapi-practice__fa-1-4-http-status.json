@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import HTTPException\n\n@app.get(\"/gates/{n}\")\ndef gate(n: int):\n    if n == 1:\n        return HTTPException(404, \"missing\")\n    if n == 2:\n        raise HTTPException(409, \"blocked\")\n    return {\"open\": False}, 403\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\n\n\n@app.get(\"/gates/{n}\")\ndef gate(n: int):\n    if n == 1:\n        return HTTPException(404, \"missing\")\n    if n == 2:\n        raise HTTPException(409, \"blocked\")\n    return {\"open\": False}, 403\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import HTTPException\n\n@app.get(\"/gates/{n}\")\ndef gate(n: int):\n    if n == 1:\n        return HTTPException(404, \"missing\")\n    if n == 2:\n        raise HTTPException(409, \"blocked\")\n    return {\"open\": False}, 403\n\n\ndef predict():\n    return [200, 409, 200]\n"
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\n\n\n@app.get(\"/gates/{n}\")\ndef gate(n: int):\n    if n == 1:\n        return HTTPException(404, \"missing\")\n    if n == 2:\n        raise HTTPException(409, \"blocked\")\n    return {\"open\": False}, 403\n\n\ndef predict():\n    return [200, 409, 200]\n"
         }
       ],
       "solutionExplanationHtml": "<p>Gate 1 returns an error object with 200. Gate 2 raises 409. Gate 3 returns a pair as JSON with 200.</p>\n<p>The scanner reads only the status. A 200 can signal entry even when the data says blocked.</p>\n<p>Check the HTTP status separately when moving code from another framework.</p>",
@@ -141,14 +141,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Response\n"
+          "code": "from fastapi import FastAPI, Response\n\napp = FastAPI()\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Response\n\n@app.post(\"/lockers/{n}\", status_code=201)\ndef create(n: int, response: Response):\n    response.headers[\"Location\"] = f\"/lockers/{n}\"\n    return {\"id\": n}\n"
+          "code": "from fastapi import FastAPI, Response\n\napp = FastAPI()\n\n\n@app.post(\"/lockers/{n}\", status_code=201)\ndef create(n: int, response: Response):\n    response.headers[\"Location\"] = f\"/lockers/{n}\"\n    return {\"id\": n}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI reads n from the path. Create sets the Location header and sends 201 with the ID.</p>\n<p>A generic Location sends guests to the whole list. They cannot find their locker.</p>\n<p>Try printing two labels to catch a fixed address.</p>",
@@ -244,14 +244,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import HTTPException, Response\n\nslots = {\"A\": False, \"B\": True}\n"
+          "code": "from fastapi import FastAPI, HTTPException, Response\n\napp = FastAPI()\n\nslots = {\"A\": False, \"B\": True}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import HTTPException, Response\n\nslots = {\"A\": False, \"B\": True}\n\n@app.delete(\"/slots/{code}\", status_code=204)\ndef cancel(code: str):\n    if code not in slots:\n        raise HTTPException(404, \"missing\")\n    if slots[code]:\n        raise HTTPException(409, \"started\")\n    del slots[code]\n    return Response(status_code=204)\n"
+          "code": "from fastapi import FastAPI, HTTPException, Response\n\napp = FastAPI()\n\nslots = {\"A\": False, \"B\": True}\n\n\n@app.delete(\"/slots/{code}\", status_code=204)\ndef cancel(code: str):\n    if code not in slots:\n        raise HTTPException(404, \"missing\")\n    if slots[code]:\n        raise HTTPException(409, \"started\")\n    del slots[code]\n    return Response(status_code=204)\n"
         }
       ],
       "solutionExplanationHtml": "<p>Cancel checks existence and state. Active slots get 409 and missing ones get 404. A successful deletion returns empty 204.</p>\n<p>Reporting success without deleting leaves the room booked. New guests cannot reserve it.</p>\n<p>Repeat the cancellation on the same app. The next request must see the change.</p>",
@@ -357,14 +357,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import HTTPException\nfrom fastapi.exceptions import RequestValidationError\nfrom fastapi.responses import JSONResponse\nfrom starlette.exceptions import HTTPException as WebError\n\n@app.exception_handler(WebError)\nasync def error(request, exc):\n    return JSONResponse({\"status\": exc.status_code, \"detail\": exc.detail},\n                        status_code=exc.status_code, headers=exc.headers,\n                        media_type=\"application/problem+json\")\n\n@app.exception_handler(RequestValidationError)\nasync def invalid(request, exc):\n    return await error(request, WebError(422, str(exc)))\n\n@app.get(\"/books/{n}\")\ndef book(n: int):\n    if n != 1:\n        raise HTTPException(404, \"missing\")\n    return {\"title\": \"Rain\"}\n"
+          "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.exceptions import RequestValidationError\nfrom fastapi.responses import JSONResponse\nfrom starlette.exceptions import HTTPException as WebError\n\napp = FastAPI()\n\n\n@app.exception_handler(WebError)\nasync def error(request, exc):\n    return JSONResponse(\n        {\"status\": exc.status_code, \"detail\": exc.detail},\n        status_code=exc.status_code,\n        headers=exc.headers,\n        media_type=\"application/problem+json\",\n    )\n\n\n@app.exception_handler(RequestValidationError)\nasync def invalid(request, exc):\n    return await error(request, WebError(422, str(exc)))\n\n\n@app.get(\"/books/{n}\")\ndef book(n: int):\n    if n != 1:\n        raise HTTPException(404, \"missing\")\n    return {\"title\": \"Rain\"}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import HTTPException\nfrom fastapi.exceptions import RequestValidationError\nfrom fastapi.responses import JSONResponse\nfrom starlette.exceptions import HTTPException as WebError\n\n@app.exception_handler(WebError)\nasync def error(request, exc):\n    return JSONResponse({\"status\": exc.status_code, \"detail\": exc.detail},\n                        status_code=exc.status_code, headers=exc.headers,\n                        media_type=\"application/problem+json\")\n\n@app.exception_handler(RequestValidationError)\nasync def invalid(request, exc):\n    return await error(request, WebError(422, \"invalid\"))\n\n@app.get(\"/books/{n}\")\ndef book(n: int):\n    if n != 1:\n        raise HTTPException(404, \"missing\")\n    return {\"title\": \"Rain\"}\n"
+          "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.exceptions import RequestValidationError\nfrom fastapi.responses import JSONResponse\nfrom starlette.exceptions import HTTPException as WebError\n\napp = FastAPI()\n\n\n@app.exception_handler(WebError)\nasync def error(request, exc):\n    return JSONResponse(\n        {\"status\": exc.status_code, \"detail\": exc.detail},\n        status_code=exc.status_code,\n        headers=exc.headers,\n        media_type=\"application/problem+json\",\n    )\n\n\n@app.exception_handler(RequestValidationError)\nasync def invalid(request, exc):\n    return await error(request, WebError(422, \"invalid\"))\n\n\n@app.get(\"/books/{n}\")\ndef book(n: int):\n    if n != 1:\n        raise HTTPException(404, \"missing\")\n    return {\"title\": \"Rain\"}\n"
         }
       ],
       "solutionExplanationHtml": "<p>Book returns the title for 1. The common handler formats HTTP errors. Validation failures become 422 with invalid in the same format.</p>\n<p>The old handler prints the whole error. Private input appears in support reports.</p>\n<p>Test an unknown path and a wrong method. Allow tells clients which methods work.</p>",

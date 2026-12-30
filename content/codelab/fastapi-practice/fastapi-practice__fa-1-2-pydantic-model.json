@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nclass Order(BaseModel):\n    stems: int\n\n@app.post(\"/order\")\ndef order(form: Order):\n    return {\"stems\": form.stems}\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Order(BaseModel):\n    stems: int\n\n\n@app.post(\"/order\")\ndef order(form: Order):\n    return {\"stems\": form.stems}\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nclass Order(BaseModel):\n    stems: int\n\n@app.post(\"/order\")\ndef order(form: Order):\n    return {\"stems\": form.stems}\n\n\ndef predict():\n    return [200, 422, 422]\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Order(BaseModel):\n    stems: int\n\n\n@app.post(\"/order\")\ndef order(form: Order):\n    return {\"stems\": form.stems}\n\n\ndef predict():\n    return [200, 422, 422]\n"
         }
       ],
       "solutionExplanationHtml": "<p>The first call parses 5 and ignores color, giving 200. The fraction would lose precision, so it gets 422. Plain text in the third call also gets 422.</p>\n<p>Looking at the screen alone hides the wrong header. The order fails even though the text looks like JSON.</p>\n<p>Keep a sample request with headers and body when changing clients.</p>",
@@ -141,14 +141,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel, Field, ConfigDict\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, ConfigDict, Field\n\napp = FastAPI()\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel, Field, ConfigDict\n\nclass Order(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    seats: int = Field(ge=1, le=5)\n\n@app.post(\"/quote\")\ndef quote(form: Order):\n    return {\"total\": form.seats * 20}\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, ConfigDict, Field\n\napp = FastAPI()\n\n\nclass Order(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    seats: int = Field(ge=1, le=5)\n\n\n@app.post(\"/quote\")\ndef quote(form: Order):\n    return {\"total\": form.seats * 20}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI reads JSON into a Pydantic model that checks the input. Quote multiplies the valid seat count by 20.</p>\n<p>Silently ignoring total can make buyers think their price was accepted. The desk needs a clear refusal.</p>\n<p>Test both seat limits and an order with a client-supplied total.</p>",
@@ -264,14 +264,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel, ConfigDict, Field\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, ConfigDict, Field\n\napp = FastAPI()\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel, ConfigDict, Field\n\nclass Strict(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n\nclass Contact(Strict):\n    name: str = Field(min_length=1)\n\nclass Part(Strict):\n    count: int = Field(gt=0)\n\nclass Job(Strict):\n    contact: Contact\n    parts: list[Part] = Field(min_length=1, max_length=4)\n\n@app.post(\"/repairs\")\ndef repair(form: Job):\n    return {\"name\": form.contact.name, \"units\": sum(p.count for p in form.parts)}\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, ConfigDict, Field\n\napp = FastAPI()\n\n\nclass Strict(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n\n\nclass Contact(Strict):\n    name: str = Field(min_length=1)\n\n\nclass Part(Strict):\n    count: int = Field(gt=0)\n\n\nclass Job(Strict):\n    contact: Contact\n    parts: list[Part] = Field(min_length=1, max_length=4)\n\n\n@app.post(\"/repairs\")\ndef repair(form: Job):\n    return {\"name\": form.contact.name, \"units\": sum(p.count for p in form.parts)}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI checks contact and each entry in parts. Repair adds the counts and returns the name and total.</p>\n<p>Counting rows gives two items for two tyres and three spokes. Quan would collect too few parts.</p>\n<p>Read the list index in each error. Zero points to the first part.</p>",
@@ -377,14 +377,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nclass Change(BaseModel):\n    label: str\n\n@app.patch(\"/bells/{room}\")\ndef rename(room: int, change: str, ring: bool = False):\n    return {\"room\": room, \"label\": change.label, \"ring\": ring}\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Change(BaseModel):\n    label: str\n\n\n@app.patch(\"/bells/{room}\")\ndef rename(room: int, change: str, ring: bool = False):\n    return {\"room\": room, \"label\": change.label, \"ring\": ring}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nclass Change(BaseModel):\n    label: str\n\n@app.patch(\"/bells/{room}\")\ndef rename(room: int, change: Change, ring: bool = False):\n    return {\"room\": room, \"label\": change.label, \"ring\": ring}\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Change(BaseModel):\n    label: str\n\n\n@app.patch(\"/bells/{room}\")\ndef rename(room: int, change: Change, ring: bool = False):\n    return {\"room\": room, \"label\": change.label, \"ring\": ring}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI reads room from the path, ring from the query and the label from the body model. Rename returns all three after validation.</p>\n<p>The old string parameter sends FastAPI looking in the query. Man gets a refusal despite sending the right JSON.</p>\n<p>Test with ring omitted. A simple rename should keep the bell quiet.</p>",

@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nimport os\nfrom functools import lru_cache\n\n@lru_cache\ndef size():\n    return int(os.getenv(\"FILM_SIZE\", \"5\"))\n\n@app.get(\"/size\")\ndef page():\n    return {\"size\": size()}\n\n\ndef predict():\n    return []\n"
+          "code": "import os\nfrom functools import lru_cache\n\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n\n@lru_cache\ndef size():\n    return int(os.getenv(\"FILM_SIZE\", \"5\"))\n\n\n@app.get(\"/size\")\ndef page():\n    return {\"size\": size()}\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nimport os\nfrom functools import lru_cache\n\n@lru_cache\ndef size():\n    return int(os.getenv(\"FILM_SIZE\", \"5\"))\n\n@app.get(\"/size\")\ndef page():\n    return {\"size\": size()}\n\n\ndef predict():\n    return [5, 8, 5]\n"
+          "code": "import os\nfrom functools import lru_cache\n\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n\n@lru_cache\ndef size():\n    return int(os.getenv(\"FILM_SIZE\", \"5\"))\n\n\n@app.get(\"/size\")\ndef page():\n    return {\"size\": size()}\n\n\ndef predict():\n    return [5, 8, 5]\n"
         }
       ],
       "solutionExplanationHtml": "<p>The first group uses 5. The second sets 8 before the first read. The last group already cached 5 and returns it again.</p>\n<p>Changing the setting after the first visitor leaves the old size in place without an error.</p>\n<p>Document when a restart is needed for a setting change.</p>",
@@ -141,14 +141,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nimport os\nfrom pydantic import BaseModel, Field\n"
+          "code": "import os\n\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nimport os\nfrom pydantic import BaseModel, Field\n\nclass Settings(BaseModel):\n    maximum: int = Field(ge=1, le=10)\n\nsettings = Settings(maximum=os.getenv(\"CLAY_MAX\", \"4\"))\n\n@app.get(\"/limit\")\ndef limit():\n    return {\"max\": settings.maximum}\n"
+          "code": "import os\n\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\n\nclass Settings(BaseModel):\n    maximum: int = Field(ge=1, le=10)\n\n\nsettings = Settings(maximum=os.getenv(\"CLAY_MAX\", \"4\"))\n\n\n@app.get(\"/limit\")\ndef limit():\n    return {\"max\": settings.maximum}\n"
         }
       ],
       "solutionExplanationHtml": "<p>At import the model reads CLAY_MAX or uses 4. Invalid input stops loading. Limit returns the verified value.</p>\n<p>Validating inside the route lets staff start a shift with bad settings. The first lookup then fails.</p>\n<p>The lab uses BaseModel and os. Try loading with both missing and invalid settings.</p>",
@@ -257,14 +257,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nimport os\nfrom pydantic import BaseModel, Field\nlocal = {\"rows\": 7}\n"
+          "code": "import os\n\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\nlocal = {\"rows\": 7}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nimport os\nfrom pydantic import BaseModel, Field\n\nlocal = {\"rows\": 7}\n\nclass Settings(BaseModel):\n    rows: int = Field(ge=1, le=20)\n\ndef load(override=None):\n    value = os.getenv(\"SHOW_ROWS\", local.get(\"rows\", 5))\n    return Settings(rows=override if override is not None else value)\n\n@app.get(\"/rows\")\ndef page():\n    return load()\n"
+          "code": "import os\n\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\nlocal = {\"rows\": 7}\n\n\nclass Settings(BaseModel):\n    rows: int = Field(ge=1, le=20)\n\n\ndef load(override=None):\n    value = os.getenv(\"SHOW_ROWS\", local.get(\"rows\", 5))\n    return Settings(rows=override if override is not None else value)\n\n\n@app.get(\"/rows\")\ndef page():\n    return load()\n"
         }
       ],
       "solutionExplanationHtml": "<p>Load checks the default, local settings, environment and override. The model validates the winning value. Page returns the row count.</p>\n<p>If local settings win, the till shows seven rows even after Cuc sets nine.</p>\n<p>Use the supplied local dictionary for this exercise. Keep real config files out of the test.</p>",
@@ -386,14 +386,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel, SecretStr\n\nclass Settings(BaseModel):\n    key: str\n\nsettings = Settings(key=\"demo-key\")\n\n@app.get(\"/desk\")\ndef desk():\n    return {\"ready\": bool(settings.key.get_secret_value())}\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, SecretStr\n\napp = FastAPI()\n\n\nclass Settings(BaseModel):\n    key: str\n\n\nsettings = Settings(key=\"demo-key\")\n\n\n@app.get(\"/desk\")\ndef desk():\n    return {\"ready\": bool(settings.key.get_secret_value())}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel, SecretStr\n\nclass Settings(BaseModel):\n    key: SecretStr\n\nsettings = Settings(key=\"demo-key\")\n\n@app.get(\"/desk\")\ndef desk():\n    return {\"ready\": bool(settings.key.get_secret_value())}\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, SecretStr\n\napp = FastAPI()\n\n\nclass Settings(BaseModel):\n    key: SecretStr\n\n\nsettings = Settings(key=\"demo-key\")\n\n\n@app.get(\"/desk\")\ndef desk():\n    return {\"ready\": bool(settings.key.get_secret_value())}\n"
         }
       ],
       "solutionExplanationHtml": "<p>Settings keeps the key in SecretStr, which masks its display. Desk checks the original value for emptiness and returns only ready.</p>\n<p>The old string appears in repr. Log readers can see the key even when the screen hides it.</p>\n<p>Inspect validation failures too. They may contain raw input.</p>",

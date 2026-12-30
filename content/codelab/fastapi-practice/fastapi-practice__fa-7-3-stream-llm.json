@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Man tests a model that emits words. She compares first output with completion.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from predict().</li><li>Each group starts fresh. Calls in the same group run in order.</li><li>Trace model and record chunk counts.</li></ul><pre><code>len(client.pieces('GET','/words',leave_after=1))\n\nlen(client.pieces('GET','/words',leave_after=2))\n\nlen(client.pieces('GET','/words',leave_after=3))</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>len(client.pieces('GET','/words',leave_after=1))</code></td><td><code>1</code></td></tr><tr><td><code>len(client.pieces('GET','/words',leave_after=2))</code></td><td><code>2</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Mẫn thử mô hình giả đọc từng chữ. Chị cần so tốc độ hiện chữ với lúc hoàn tất.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong predict() trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm bắt đầu với app mới. Các lượt trong cùng nhóm nối tiếp nhau.</li><li>Theo model rồi ghi số mẩu nhận được ở từng lần nghe.</li></ul><pre><code>len(client.pieces('GET','/words',leave_after=1))\n\nlen(client.pieces('GET','/words',leave_after=2))\n\nlen(client.pieces('GET','/words',leave_after=3))</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>len(client.pieces('GET','/words',leave_after=1))</code></td><td><code>1</code></td></tr><tr><td><code>len(client.pieces('GET','/words',leave_after=2))</code></td><td><code>2</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Van tests a vocabulary hint reader. Students can stop once they have enough words. She wants to count what reaches the screen when they leave early.</p><h4>What you have</h4><p><code>model</code> yields <code>one</code>, <code>two</code> and <code>three</code> one per second. <code>relay</code> forwards each word and <code>aclosing</code> closes the source on exit. <code>log</code> also records <code>stop</code> at closure.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Read <code>model</code> and follow <code>relay</code> to <code>client.pieces</code>. Record the number of pieces received from <code>GET /words</code> at each <code>leave_after</code> limit.</li></ul><pre><code>len(client.pieces('GET','/words',leave_after=1))\n\nlen(client.pieces('GET','/words',leave_after=2))\n\nlen(client.pieces('GET','/words',leave_after=3))</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>len(client.pieces('GET','/words',leave_after=1))</code></td><td><code>1</code></td></tr><tr><td><code>len(client.pieces('GET','/words',leave_after=2))</code></td><td><code>2</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Vân thử máy đọc gợi ý cho lớp ngoại ngữ. Học viên có thể dừng ngay khi nhận đủ chữ để trả lời. Cô cần biết màn hình nhận bao nhiêu mẩu khi người học rời sớm.</p><h4>Đã có sẵn</h4><p><code>model</code> phát <code>one</code>, <code>two</code>, <code>three</code> mỗi giây một chữ. <code>relay</code> chuyển từng chữ và <code>aclosing</code> đóng nguồn khi rời khối. <code>log</code> còn ghi <code>stop</code> khi nguồn đóng.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Đọc <code>model</code> rồi theo <code>relay</code> tới <code>client.pieces</code>. Ghi độ dài danh sách mẩu nhận từ <code>GET /words</code> ở mỗi mốc <code>leave_after</code>.</li></ul><pre><code>len(client.pieces('GET','/words',leave_after=1))\n\nlen(client.pieces('GET','/words',leave_after=2))\n\nlen(client.pieces('GET','/words',leave_after=3))</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>len(client.pieces('GET','/words',leave_after=1))</code></td><td><code>1</code></td></tr><tr><td><code>len(client.pieces('GET','/words',leave_after=2))</code></td><td><code>2</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,25 +31,25 @@
         }
       ],
       "hintsJson": [
-        "When does the first word leave?|||Chữ đầu đi lúc nào?",
-        "Who closes the source on disconnect?|||Ai đóng nguồn khi khách rời đi?"
+        "Is stop sent or just logged?|||stop được gửi đi hay chỉ ghi vào sổ?",
+        "After which piece does the listener leave each time?|||Sau mẩu thứ mấy người nghe rời ở mỗi lượt?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\nfrom contextlib import aclosing\nasync def model():\n    try:\n        for word in [\"one\",\"two\",\"three\"]:\n            await asyncio.sleep(1)\n            log.append(word)\n            yield word\n    finally:log.append(\"stop\")\nasync def relay():\n    async with aclosing(model()) as source:\n        async for word in source:\n            yield word\n@app.get(\"/words\")\ndef words():\n    return StreamingResponse(relay())\n\n\ndef predict():\n    return []\n"
+          "code": "import asyncio\nimport json\nfrom contextlib import aclosing\n\nfrom fastapi import FastAPI, HTTPException\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\nasync def model():\n    try:\n        for word in [\"one\", \"two\", \"three\"]:\n            await asyncio.sleep(1)\n            log.append(word)\n            yield word\n    finally:\n        log.append(\"stop\")\n\n\nasync def relay():\n    async with aclosing(model()) as source:\n        async for word in source:\n            yield word\n\n\n@app.get(\"/words\")\ndef words():\n    return StreamingResponse(relay())\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\nfrom contextlib import aclosing\nasync def model():\n    try:\n        for word in [\"one\",\"two\",\"three\"]:\n            await asyncio.sleep(1)\n            log.append(word)\n            yield word\n    finally:log.append(\"stop\")\nasync def relay():\n    async with aclosing(model()) as source:\n        async for word in source:\n            yield word\n@app.get(\"/words\")\ndef words():\n    return StreamingResponse(relay())\n\n\ndef predict():\n    return [1, 2, 3]\n"
+          "code": "import asyncio\nfrom contextlib import aclosing\n\nfrom fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\nasync def model():\n    try:\n        for word in [\"one\", \"two\", \"three\"]:\n            await asyncio.sleep(1)\n            log.append(word)\n            yield word\n    finally:\n        log.append(\"stop\")\n\n\nasync def relay():\n    async with aclosing(model()) as source:\n        async for word in source:\n            yield word\n\n\n@app.get(\"/words\")\ndef words():\n    return StreamingResponse(relay())\n\n\ndef predict():\n    return [1, 2, 3]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Stopping after one chunk gives one word. Two chunks give two words and the last call gets all three.</p>\n<p>You expect the full answer first. Man gets the first word earlier. You count stop as output. It belongs to the log.</p>\n<p>Each generated word costs resources. Count source output after disconnect. The grader reads chunks on a simulated clock. Check the real proxy for buffering in deployment.</p>",
-      "solutionExplanationHtmlVi": "<p>Ngắt sau mẩu đầu thì nhận một chữ. Ngắt sau hai mẩu nhận hai chữ, còn lượt cuối nhận cả ba.</p>\n<p>Nếu bạn tưởng nguồn phát hết rồi mới gửi, Mẫn nhận được chữ đầu sớm hơn. Bạn đếm cả stop. Đây chỉ là nhật ký.</p>\n<p>Mỗi lượt sinh chữ đều tốn tài nguyên. Kiểm số chữ nguồn đã tạo sau khi ngắt. Máy chấm nhận từng mẩu trên đồng hồ giả. Khi triển khai, hãy đo lại qua proxy vì nó có thể gom dữ liệu.</p>",
+      "solutionExplanationHtml": "<p>The first read stops after <code>one</code> for a length of 1. The second also gets <code>two</code> for 2 pieces. The last gets <code>three</code> as well for 3. <code>stop</code> stays in the log.</p>\n<p>Counting <code>stop</code> looks reasonable because it appears on closure. Students never receive it, so the screen would report an extra hint.</p>\n<p>A real model can send half a word or several words per chunk. Measure chunks separately from words shown to students.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu nhận <code>one</code> rồi dừng nên độ dài là 1. Lượt hai nhận thêm <code>two</code> nên có 2 mẩu. Lượt ba nhận cả <code>three</code> nên có 3, còn <code>stop</code> chỉ nằm trong nhật ký.</p>\n<p>Đếm cả dòng <code>stop</code> có vẻ đúng vì nó xuất hiện khi đóng nguồn. Nhưng người học không nhận chữ đó, nên màn hình sẽ báo thừa một gợi ý.</p>\n<p>Khi dùng mô hình thật, một mẩu có thể chứa nửa chữ hoặc nhiều chữ. Đội sản phẩm cần đo riêng số mẩu truyền và số chữ người học nhìn thấy.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You expect the full answer first. Man gets the first word earlier.|||Bạn tưởng nguồn phát hết rồi mới gửi. Mẫn nhận được chữ đầu sớm hơn."
+          "loi": "You choose 3 each time because the source has three words. The listener can leave early.|||Bạn chọn 3 cho mọi lượt vì nguồn có ba chữ. Người nghe có thể dừng trước khi nguồn phát hết."
         },
         {
-          "loi": "You count stop as output. It belongs to the log.|||Bạn đếm cả stop. Đây chỉ là nhật ký."
+          "loi": "You count twice because two functions yield. <code>relay</code> only forwards each received word.|||Bạn đếm hai lần vì thấy hai lệnh <code>yield</code>. <code>relay</code> chỉ chuyển tiếp chữ đã nhận."
         }
       ],
       "glossaryJson": []
@@ -121,38 +121,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Hoa builds a caption display. Each word should appear when generated.</p><h4>Requirements</h4><ul><li>GET /words returns 200 and forwards each model word as it arrives, one second apart.</li><li>Stop the source on disconnect.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/words\")]</code></td><td><code>[[1,\"one\"],[2,\"two\"],[3,\"three\"]]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/words\",leave_after=1)]</code></td><td><code>[\"one\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /words for 200 and one, two and three.</p>",
-      "problemHtmlVi": "<p>Hòa làm màn hình phụ đề cho buổi diễn. Chị muốn chữ hiện ngay khi nguồn phát ra.</p><h4>Yêu cầu</h4><ul><li>GET /words trả 200, chuyển từng chữ từ model ngay khi có. Mỗi chữ cách một giây.</li><li>Dừng nguồn khi khách ngắt.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/words\")]</code></td><td><code>[[1,\"one\"],[2,\"two\"],[3,\"three\"]]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/words\",leave_after=1)]</code></td><td><code>[\"one\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /words để thấy 200 và ba chữ one, two, three.</p>",
+      "problemHtml": "<p>Hanh builds an automatic hint screen. Learners should see the first word after one second and be able to stop. Continuing after they leave wastes resources.</p><h4>What you have</h4><p><code>model</code> yields <code>one</code>, <code>two</code> and <code>three</code> at seconds 1, 2 and 3 and logs each word. On closure it logs <code>stop</code>. <code>relay</code> already forwards words inside <code>aclosing</code>.</p><h4>Requirements</h4><ul><li>Write <code>words</code> for <code>GET /words</code> to return 200 and stream each word from <code>relay</code> immediately without extra characters or delays.</li><li>If the listener leaves after the first word, send only <code>one</code> and leave <code>log</code> as <code>[\"one\", \"stop\"]</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/words\")</code></td><td><code>[[1,\"one\"],[2,\"two\"],[3,\"three\"]]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/words\",leave_after=1)</code></td><td><code>[\"one\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /words for 200 and one, two and three.</p>",
+      "problemHtmlVi": "<p>Hạnh làm màn hình gợi ý tự động cho người học. Cô muốn người học thấy chữ đầu sau một giây và có thể dừng ngay. Nếu nguồn vẫn chạy sau khi người học rời, hệ thống tiếp tục tốn tài nguyên.</p><h4>Đã có sẵn</h4><p><code>model</code> phát <code>one</code>, <code>two</code>, <code>three</code> ở giây 1, 2, 3 và ghi từng chữ vào <code>log</code>. Khi đóng, nó ghi <code>stop</code>. <code>relay</code> đã chuyển từng chữ qua khối <code>aclosing</code>.</p><h4>Yêu cầu</h4><ul><li>Viết <code>words</code> cho <code>GET /words</code> trả 200 và phát từng chữ từ <code>relay</code> ngay khi có, không thêm ký tự hay thời gian chờ.</li><li>Khi người nghe rời sau chữ đầu, chỉ gửi <code>one</code> và để <code>log</code> thành <code>[\"one\", \"stop\"]</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/words\")</code></td><td><code>[[1,\"one\"],[2,\"two\"],[3,\"three\"]]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/words\",leave_after=1)</code></td><td><code>[\"one\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /words để thấy 200 và ba chữ one, two, three.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/words\")]",
+          "input": "[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/words\")]",
           "output": "[[1, 'one'], [2, 'two'], [3, 'three']]",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "When does the first word leave?|||Chữ đầu đi lúc nào?",
-        "Who closes the source on disconnect?|||Ai đóng nguồn khi khách rời đi?"
+        "Which generator already closes model?|||Nguồn nào đã biết cách đóng model?",
+        "Pass that generator directly to StreamingResponse.|||Hãy truyền nguồn ấy trực tiếp vào StreamingResponse."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\nfrom contextlib import aclosing\nasync def model():\n    try:\n        for word in [\"one\",\"two\",\"three\"]:\n            await asyncio.sleep(1)\n            log.append(word)\n            yield word\n    finally:log.append(\"stop\")\nasync def relay():\n    async with aclosing(model()) as source:\n        async for word in source:\n            yield word\n"
+          "code": "import asyncio\nimport json\nfrom contextlib import aclosing\n\nfrom fastapi import FastAPI, HTTPException\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\nasync def model():\n    try:\n        for word in [\"one\", \"two\", \"three\"]:\n            await asyncio.sleep(1)\n            log.append(word)\n            yield word\n    finally:\n        log.append(\"stop\")\n\n\nasync def relay():\n    async with aclosing(model()) as source:\n        async for word in source:\n            yield word\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\nfrom contextlib import aclosing\nasync def model():\n    try:\n        for word in [\"one\",\"two\",\"three\"]:\n            await asyncio.sleep(1)\n            log.append(word)\n            yield word\n    finally:log.append(\"stop\")\nasync def relay():\n    async with aclosing(model()) as source:\n        async for word in source:\n            yield word\n@app.get(\"/words\")\ndef words():\n    return StreamingResponse(relay())\n"
+          "code": "import asyncio\nfrom contextlib import aclosing\n\nfrom fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\nasync def model():\n    try:\n        for word in [\"one\", \"two\", \"three\"]:\n            await asyncio.sleep(1)\n            log.append(word)\n            yield word\n    finally:\n        log.append(\"stop\")\n\n\nasync def relay():\n    async with aclosing(model()) as source:\n        async for word in source:\n            yield word\n\n\n@app.get(\"/words\")\ndef words():\n    return StreamingResponse(relay())\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Relay awaits and forwards each word. The aclosing context closes the source on disconnect.</p>\n<p>You uppercase the words. Hoa gets changed captions. You add another wait. The display falls behind.</p>\n<p>Each generated word costs resources. Count source output after disconnect. The grader reads chunks on a simulated clock. Check the real proxy for buffering in deployment.</p>",
-      "solutionExplanationHtmlVi": "<p>Relay chờ nguồn trả từng chữ rồi chuyển tiếp. Khách ngắt thì khối aclosing đóng nguồn.</p>\n<p>Nếu bạn đổi chữ hoa để nổi bật, Hòa nhận sai nội dung. Bạn chờ lần nữa trước mỗi chữ. Màn hình trễ dần.</p>\n<p>Mỗi lượt sinh chữ đều tốn tài nguyên. Kiểm số chữ nguồn đã tạo sau khi ngắt. Máy chấm nhận từng mẩu trên đồng hồ giả. Khi triển khai, hãy đo lại qua proxy vì nó có thể gom dữ liệu.</p>",
+      "solutionExplanationHtml": "<p><code>words</code> gives FastAPI the <code>relay</code> stream. After a second <code>model</code> yields <code>one</code> and <code>relay</code> forwards it. When the listener leaves, <code>aclosing</code> closes the source and <code>finally</code> logs <code>stop</code>.</p>\n<p>Waiting for all three words makes sentence assembly easy. Learners wait until second 3 and leaving early saves no generation work.</p>\n<p>Closing a local generator may be insufficient with an external model. Check that its connection also closes so generation charges stop.</p>",
+      "solutionExplanationHtmlVi": "<p><code>words</code> trả nguồn <code>relay</code> cho FastAPI. Sau một giây, <code>model</code> sinh <code>one</code> và <code>relay</code> phát ngay. Khi người nghe rời, <code>aclosing</code> đóng nguồn và khối <code>finally</code> ghi <code>stop</code>.</p>\n<p>Chờ đủ ba chữ rồi mới gửi giúp dễ ghép thành một câu. Nhưng người học phải đợi tới giây 3 và việc dừng sớm không còn tiết kiệm được lượt sinh chữ.</p>\n<p>Với dịch vụ sinh chữ bên ngoài, đóng nguồn cục bộ có thể chưa đủ. Nhóm cần kiểm tra kết nối tới dịch vụ cũng đóng để nó ngừng tính phí theo dữ liệu sinh ra.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -171,20 +171,20 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/words\")]",
-              "vi": "[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/words\")]"
+              "en": "[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/words\")]",
+              "vi": "[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/words\")]"
             },
-            "goi": "[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/words\")]",
+            "goi": "[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/words\")]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "[[1, 'one'], [2, 'two'], [3, 'three']]"
           },
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[x[1] for x in client.pieces(\"GET\",\"/words\",leave_after=1)]",
-              "vi": "[x[1] for x in client.pieces(\"GET\",\"/words\",leave_after=1)]"
+              "en": "[text for _, text in client.pieces(\"GET\",\"/words\",leave_after=1)]",
+              "vi": "[text for _, text in client.pieces(\"GET\",\"/words\",leave_after=1)]"
             },
-            "goi": "[x[1] for x in client.pieces(\"GET\",\"/words\",leave_after=1)]",
+            "goi": "[text for _, text in client.pieces(\"GET\",\"/words\",leave_after=1)]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "['one']"
           },
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You uppercase the words. Hoa gets changed captions.|||Bạn đổi chữ hoa để nổi bật. Hòa nhận sai nội dung."
+          "loi": "You add spaces for readability. The contract requires each original piece.|||Bạn thêm dấu cách vì ba chữ cần dễ đọc. Hợp đồng yêu cầu giữ nguyên từng mẩu."
         },
         {
-          "loi": "You add another wait. The display falls behind.|||Bạn chờ lần nữa trước mỗi chữ. Màn hình trễ dần."
+          "loi": "You pass the function expecting the response to call it. The response needs an iterable.|||Bạn tạo <code>relay</code> nhưng không gọi nó vì tưởng phản hồi tự gọi hàm. Phản hồi cần đối tượng có thể duyệt."
         }
       ],
       "glossaryJson": []
@@ -224,38 +224,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Ky receives captions from an unreliable source. A separate error event should mark incomplete text.</p><h4>Requirements</h4><ul><li>GET /live returns 200 text/event-stream. Send data: hello then event: error and data: offline on ValueError. End every frame with a blank line.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/live\")]</code></td><td><code>[\"data: hello\\n\\n\",\"event: error\\ndata: offline\\n\\n\"]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/live\",leave_after=1)]</code></td><td><code>[\"data: hello\\n\\n\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /live for 200 and hello followed by error.</p>",
-      "problemHtmlVi": "<p>Kỳ nhận phụ đề từ một nguồn hay đứt giữa câu. Anh cần báo lỗi bằng một sự kiện riêng để người xem biết câu chưa hết.</p><h4>Yêu cầu</h4><ul><li>GET /live trả 200 text/event-stream. Gửi data: hello rồi event: error và data: offline khi nguồn ném ValueError. Kết thúc mỗi mẩu bằng dòng trống.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/live\")]</code></td><td><code>[\"data: hello\\n\\n\",\"event: error\\ndata: offline\\n\\n\"]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/live\",leave_after=1)]</code></td><td><code>[\"data: hello\\n\\n\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /live để thấy 200 và sự kiện hello rồi error.</p>",
+      "problemHtml": "<p>Tung builds a pickup guide. Its source says hello then loses the connection before giving directions. A false completion message could leave visitors at the wrong desk.</p><h4>What you have</h4><p><code>source</code> yields <code>hello</code> then raises <code>ValueError</code>. <code>relay</code> already formats the greeting and handles the failure with an <code>error</code> event. SSE sends one-way text messages.</p><h4>Requirements</h4><ul><li>Write <code>live</code> for <code>GET /live</code> to return 200 with type <code>text/event-stream</code> and stream <code>relay</code> directly.</li><li>Keep <code>data: hello\\n\\n</code> followed by <code>event: error\\ndata: offline\\n\\n</code>. Send only the first piece if the listener leaves after the greeting.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/live\")</code></td><td><code>[\"data: hello\\n\\n\",\"event: error\\ndata: offline\\n\\n\"]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/live\",leave_after=1)</code></td><td><code>[\"data: hello\\n\\n\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /live for 200 and hello followed by error.</p>",
+      "problemHtmlVi": "<p>Tùng làm màn hình hướng dẫn khách tự lấy hàng. Nguồn phát lời chào rồi mất kết nối giữa lúc đọc chỉ dẫn. Nếu màn hình vẫn báo hoàn thành, khách sẽ đứng đợi ở sai quầy.</p><h4>Đã có sẵn</h4><p><code>source</code> phát <code>hello</code> rồi ném <code>ValueError</code>. <code>relay</code> đã chuyển lời chào thành dòng SSE và xử lý lỗi bằng sự kiện <code>error</code>. SSE truyền tin một chiều bằng văn bản.</p><h4>Yêu cầu</h4><ul><li>Viết <code>live</code> cho <code>GET /live</code> để trả 200 với kiểu <code>text/event-stream</code> và truyền trực tiếp <code>relay</code>.</li><li>Giữ hai mẩu <code>data: hello\\n\\n</code> rồi <code>event: error\\ndata: offline\\n\\n</code>. Nếu người nghe rời sau lời chào, chỉ phát mẩu đầu.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/live\")</code></td><td><code>[\"data: hello\\n\\n\",\"event: error\\ndata: offline\\n\\n\"]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/live\",leave_after=1)</code></td><td><code>[\"data: hello\\n\\n\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /live để thấy 200 và sự kiện hello rồi error.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "[x[1] for x in client.pieces(\"GET\",\"/live\")]",
+          "input": "[text for _, text in client.pieces(\"GET\",\"/live\")]",
           "output": "['data: hello\\n\\n', 'event: error\\ndata: offline\\n\\n']",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "When does the first word leave?|||Chữ đầu đi lúc nào?",
-        "Who closes the source on disconnect?|||Ai đóng nguồn khi khách rời đi?"
+        "What has already gone out by the time of failure?|||Khi lỗi xảy ra, máy đã gửi phần nào của phản hồi?",
+        "Let relay report failure as an event on the open stream.|||Hãy để relay chuyển lỗi thành một sự kiện trên luồng đang mở."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\nasync def source():\n    yield \"hello\"\n    raise ValueError(\"offline\")\nasync def relay():\n    try:\n        async for word in source():yield f\"data: {word}\\n\\n\"\n    except ValueError:yield \"event: error\\ndata: offline\\n\\n\"\n"
+          "code": "import asyncio\nimport json\n\nfrom fastapi import FastAPI, HTTPException\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\nasync def source():\n    yield \"hello\"\n    raise ValueError(\"offline\")\n\n\nasync def relay():\n    try:\n        async for word in source():\n            yield f\"data: {word}\\n\\n\"\n    except ValueError:\n        yield \"event: error\\ndata: offline\\n\\n\"\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\nasync def source():\n    yield \"hello\"\n    raise ValueError(\"offline\")\nasync def relay():\n    try:\n        async for word in source():yield f\"data: {word}\\n\\n\"\n    except ValueError:yield \"event: error\\ndata: offline\\n\\n\"\n@app.get(\"/live\")\ndef live():return StreamingResponse(relay(),media_type=\"text/event-stream\")\n"
+          "code": "from fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\nasync def source():\n    yield \"hello\"\n    raise ValueError(\"offline\")\n\n\nasync def relay():\n    try:\n        async for word in source():\n            yield f\"data: {word}\\n\\n\"\n    except ValueError:\n        yield \"event: error\\ndata: offline\\n\\n\"\n\n\n@app.get(\"/live\")\ndef live():\n    return StreamingResponse(relay(), media_type=\"text/event-stream\")\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The first chunk leaves with 200. On failure relay emits an error event and ends.</p>\n<p>You hide the error. Ky thinks the sentence is complete. You send done. Viewers miss the interruption.</p>\n<p>Each generated word costs resources. Count source output after disconnect. The grader reads chunks on a simulated clock. Check the real proxy for buffering in deployment.</p>",
-      "solutionExplanationHtmlVi": "<p>Phần đầu đã đi với mã 200. Khi nguồn lỗi, relay gửi một sự kiện báo lỗi rồi kết thúc.</p>\n<p>Nếu bạn bỏ qua lỗi để tránh làm hỏng màn hình, Kỳ tưởng câu đã đủ. Bạn báo done vì nguồn đã dừng. Người xem không biết câu bị cắt.</p>\n<p>Mỗi lượt sinh chữ đều tốn tài nguyên. Kiểm số chữ nguồn đã tạo sau khi ngắt. Máy chấm nhận từng mẩu trên đồng hồ giả. Khi triển khai, hãy đo lại qua proxy vì nó có thể gom dữ liệu.</p>",
+      "solutionExplanationHtml": "<p><code>live</code> starts a 200 response and <code>relay</code> sends <code>hello</code>. The next read raises <code>ValueError</code>, so <code>relay</code> sends an <code>error</code> event with <code>offline</code>. The browser gets the failure on the existing stream.</p>\n<p>Wrapping response creation in <code>try</code> seems natural. The error occurs later during iteration, so the stream can break without an explanation.</p>\n<p>Before sending headers a real app can return 503 for an unavailable service. After the greeting it must report through the stream because the HTTP status is already sent.</p>",
+      "solutionExplanationHtmlVi": "<p><code>live</code> mở phản hồi 200 rồi <code>relay</code> nhận <code>hello</code> và phát dữ liệu. Lần đọc tiếp theo gặp <code>ValueError</code>, nên <code>relay</code> phát sự kiện <code>error</code> với dữ liệu <code>offline</code>. Trình duyệt nhận lỗi trong luồng đã mở.</p>\n<p>Bọc lệnh tạo phản hồi trong <code>try</code> nghe hợp lý vì đó là nơi gọi nguồn. Lỗi chỉ xuất hiện khi máy duyệt nguồn sau đó, nên khách có thể thấy luồng đứt mà không có lời giải thích.</p>\n<p>Trước khi gửi header, ứng dụng thật có thể trả 503 nếu dịch vụ đang hỏng. Sau lời chào, máy cần báo bằng giao thức đang dùng vì mã HTTP đã đi rồi.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -274,20 +274,20 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[x[1] for x in client.pieces(\"GET\",\"/live\")]",
-              "vi": "[x[1] for x in client.pieces(\"GET\",\"/live\")]"
+              "en": "[text for _, text in client.pieces(\"GET\",\"/live\")]",
+              "vi": "[text for _, text in client.pieces(\"GET\",\"/live\")]"
             },
-            "goi": "[x[1] for x in client.pieces(\"GET\",\"/live\")]",
+            "goi": "[text for _, text in client.pieces(\"GET\",\"/live\")]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "['data: hello\\n\\n', 'event: error\\ndata: offline\\n\\n']"
           },
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[x[1] for x in client.pieces(\"GET\",\"/live\",leave_after=1)]",
-              "vi": "[x[1] for x in client.pieces(\"GET\",\"/live\",leave_after=1)]"
+              "en": "[text for _, text in client.pieces(\"GET\",\"/live\",leave_after=1)]",
+              "vi": "[text for _, text in client.pieces(\"GET\",\"/live\",leave_after=1)]"
             },
-            "goi": "[x[1] for x in client.pieces(\"GET\",\"/live\",leave_after=1)]",
+            "goi": "[text for _, text in client.pieces(\"GET\",\"/live\",leave_after=1)]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "['data: hello\\n\\n']"
           },
@@ -307,10 +307,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You hide the error. Ky thinks the sentence is complete.|||Bạn bỏ qua lỗi để tránh làm hỏng màn hình. Kỳ tưởng câu đã đủ."
+          "loi": "You send <code>done</code> to mark the end. Visitors may think the instructions are complete.|||Bạn gửi <code>done</code> để báo luồng đã hết. Khách sẽ hiểu nhầm rằng chỉ dẫn đã đủ."
         },
         {
-          "loi": "You send done. Viewers miss the interruption.|||Bạn báo done vì nguồn đã dừng. Người xem không biết câu bị cắt."
+          "loi": "You pass <code>source</code> because it produces words. It neither formats SSE nor catches the error.|||Bạn truyền <code>source</code> vì đó là nơi phát chữ. Nguồn này chưa đóng gói SSE và chưa bắt lỗi."
         }
       ],
       "glossaryJson": []
@@ -327,38 +327,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Chau streams a waiting-room display. The source keeps working after the viewer leaves.</p><h4>Requirements</h4><ul><li>Fix GET /words to return 200 and send one word per second. Stop the model and retain the stop log on disconnect.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/words\")]</code></td><td><code>[[1,\"one\"],[2,\"two\"],[3,\"three\"]]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/words\",leave_after=1)]</code></td><td><code>[\"one\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /words for 200 and one, two and three.</p>",
-      "problemHtmlVi": "<p>Châu phát chữ lên bảng chờ. Người xem ngắt sau chữ đầu nhưng nguồn tiếp tục sinh chữ.</p><h4>Yêu cầu</h4><ul><li>Sửa GET /words trả 200 và phát một chữ mỗi giây. Khi khách ngắt, dừng model và giữ nhật ký stop.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/words\")]</code></td><td><code>[[1,\"one\"],[2,\"two\"],[3,\"three\"]]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/words\",leave_after=1)]</code></td><td><code>[\"one\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /words để thấy 200 và ba chữ one, two, three.</p>",
+      "problemHtml": "<p>Hien runs an audiobook preview. A visitor closes the page after the first word but the server still generates the rest. Each preview delays other listeners.</p><h4>What you have</h4><p><code>model</code> generates three words one second apart and logs each. <code>relay</code> collects the full list before sending. <code>aclosing</code> closes the source on leaving <code>async with</code>, even on disconnect.</p><h4>Requirements</h4><ul><li>Fix <code>relay</code> so <code>GET /words</code> returns 200 and sends <code>one</code>, <code>two</code> and <code>three</code> unchanged at seconds 1, 2 and 3.</li><li>Close the source when the listener leaves. After one piece send only <code>one</code> and log <code>[\"one\", \"stop\"]</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/words\")</code></td><td><code>[[1,\"one\"],[2,\"two\"],[3,\"three\"]]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/words\",leave_after=1)</code></td><td><code>[\"one\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /words for 200 and one, two and three.</p>",
+      "problemHtmlVi": "<p>Hiền làm phòng nghe thử cho sách nói. Khách đóng trang ngay sau chữ đầu nhưng máy vẫn tạo hết đoạn. Mỗi lần thử như vậy làm các khách khác chờ lâu hơn.</p><h4>Đã có sẵn</h4><p><code>model</code> tạo ba chữ cách nhau một giây và ghi từng chữ vào <code>log</code>. <code>relay</code> đang gom hết chữ vào danh sách trước khi phát. <code>aclosing</code> giúp đóng nguồn khi rời khối <code>async with</code>, kể cả lúc khách ngắt kết nối.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>relay</code> để <code>GET /words</code> trả 200 và gửi nguyên các chữ <code>one</code>, <code>two</code>, <code>three</code> ở giây 1, 2, 3.</li><li>Đóng nguồn khi người nghe rời. Sau khi họ rời ở mẩu đầu, chỉ gửi <code>one</code> và ghi <code>[\"one\", \"stop\"]</code> vào <code>log</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/words\")</code></td><td><code>[[1,\"one\"],[2,\"two\"],[3,\"three\"]]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/words\",leave_after=1)</code></td><td><code>[\"one\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /words để thấy 200 và ba chữ one, two, three.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/words\")]",
+          "input": "[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/words\")]",
           "output": "[[1, 'one'], [2, 'two'], [3, 'three']]",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "When does the first word leave?|||Chữ đầu đi lúc nào?",
-        "Who closes the source on disconnect?|||Ai đóng nguồn khi khách rời đi?"
+        "Which line waits for all three words?|||Dòng nào buộc máy đợi đủ ba chữ trước khi phát?",
+        "Yield inside the async loop that reads the source.|||Hãy phát ngay bên trong vòng lặp bất đồng bộ đang đọc nguồn."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\nfrom contextlib import aclosing\nasync def model():\n    try:\n        for word in [\"one\",\"two\",\"three\"]:\n            await asyncio.sleep(1)\n            log.append(word)\n            yield word\n    finally:log.append(\"stop\")\nasync def relay():\n    async with aclosing(model()) as source:\n        words=[word async for word in source]\n        for word in words:yield word\n@app.get(\"/words\")\ndef words():\n    return StreamingResponse(relay())\n"
+          "code": "import asyncio\nimport json\nfrom contextlib import aclosing\n\nfrom fastapi import FastAPI, HTTPException\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\nasync def model():\n    try:\n        for word in [\"one\", \"two\", \"three\"]:\n            await asyncio.sleep(1)\n            log.append(word)\n            yield word\n    finally:\n        log.append(\"stop\")\n\n\nasync def relay():\n    async with aclosing(model()) as source:\n        words = [word async for word in source]\n        for word in words:\n            yield word\n\n\n@app.get(\"/words\")\ndef words():\n    return StreamingResponse(relay())\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\nfrom contextlib import aclosing\nasync def model():\n    try:\n        for word in [\"one\",\"two\",\"three\"]:\n            await asyncio.sleep(1)\n            log.append(word)\n            yield word\n    finally:log.append(\"stop\")\nasync def relay():\n    async with aclosing(model()) as source:\n        async for word in source:\n            yield word\n@app.get(\"/words\")\ndef words():\n    return StreamingResponse(relay())\n"
+          "code": "import asyncio\nfrom contextlib import aclosing\n\nfrom fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\nasync def model():\n    try:\n        for word in [\"one\", \"two\", \"three\"]:\n            await asyncio.sleep(1)\n            log.append(word)\n            yield word\n    finally:\n        log.append(\"stop\")\n\n\nasync def relay():\n    async with aclosing(model()) as source:\n        async for word in source:\n            yield word\n\n\n@app.get(\"/words\")\ndef words():\n    return StreamingResponse(relay())\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Relay yields each word. Closing the source prevents more work after the listener leaves.</p>\n<p>You buffer the full answer. Chau pays for all words after one is read. You add punctuation. The payload must remain exact.</p>\n<p>Each generated word costs resources. Count source output after disconnect. The grader reads chunks on a simulated clock. Check the real proxy for buffering in deployment.</p>",
-      "solutionExplanationHtmlVi": "<p>Relay nhường từng chữ cho người nghe. Khi người nghe rời đi, việc đóng nguồn ngăn phát thêm chữ.</p>\n<p>Nếu bạn gom mọi chữ rồi mới phát, Châu đã trả tiền cho cả câu khi khách chỉ đọc một chữ. Bạn thêm dấu chấm than cho rõ. Nội dung phải giữ nguyên.</p>\n<p>Mỗi lượt sinh chữ đều tốn tài nguyên. Kiểm số chữ nguồn đã tạo sau khi ngắt. Máy chấm nhận từng mẩu trên đồng hồ giả. Khi triển khai, hãy đo lại qua proxy vì nó có thể gom dữ liệu.</p>",
+      "solutionExplanationHtml": "<p><code>relay</code> takes the first word from <code>model</code> at second 1 and sends it immediately. When the visitor leaves, <code>aclosing</code> closes the generator. <code>model</code> runs <code>finally</code> and logs <code>stop</code> before another word is produced.</p>\n<p>A temporary list makes the final loop simple. By the first visible word, all three seconds of work are done and other rooms have waited.</p>\n<p>Hien can measure time to first output and words generated after departure. Those figures show delay and wasted work.</p>",
+      "solutionExplanationHtmlVi": "<p><code>relay</code> lấy chữ đầu từ <code>model</code> ở giây 1 rồi phát ngay. Khi khách rời, khối <code>aclosing</code> đóng bộ sinh dữ liệu. <code>model</code> chạy <code>finally</code> và ghi <code>stop</code> trước khi tạo chữ tiếp theo.</p>\n<p>Danh sách tạm trông tiện vì sau đó chỉ cần vòng lặp thường. Nhưng đến lúc khách thấy chữ đầu, nguồn đã làm đủ ba giây và phòng nghe khác vẫn phải đợi.</p>\n<p>Khi đo hiệu năng, Hiền có thể ghi thời gian tạo mẩu đầu và số chữ tạo sau lúc khách rời. Hai số đó cho thấy cả độ trễ lẫn việc thừa.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -377,20 +377,20 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/words\")]",
-              "vi": "[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/words\")]"
+              "en": "[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/words\")]",
+              "vi": "[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/words\")]"
             },
-            "goi": "[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/words\")]",
+            "goi": "[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/words\")]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "[[1, 'one'], [2, 'two'], [3, 'three']]"
           },
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[x[1] for x in client.pieces(\"GET\",\"/words\",leave_after=1)]",
-              "vi": "[x[1] for x in client.pieces(\"GET\",\"/words\",leave_after=1)]"
+              "en": "[text for _, text in client.pieces(\"GET\",\"/words\",leave_after=1)]",
+              "vi": "[text for _, text in client.pieces(\"GET\",\"/words\",leave_after=1)]"
             },
-            "goi": "[x[1] for x in client.pieces(\"GET\",\"/words\",leave_after=1)]",
+            "goi": "[text for _, text in client.pieces(\"GET\",\"/words\",leave_after=1)]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "['one']"
           },
@@ -410,10 +410,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You buffer the full answer. Chau pays for all words after one is read.|||Bạn gom mọi chữ rồi mới phát. Châu đã trả tiền cho cả câu khi khách chỉ đọc một chữ."
+          "loi": "You drop <code>aclosing</code> because the source has <code>finally</code>. The inner generator still needs closing when the relay stops.|||Bạn bỏ <code>aclosing</code> vì nguồn đã có <code>finally</code>. Nguồn bên trong vẫn cần được đóng khi bộ chuyển tiếp dừng."
         },
         {
-          "loi": "You add punctuation. The payload must remain exact.|||Bạn thêm dấu chấm than cho rõ. Nội dung phải giữ nguyên."
+          "loi": "You add waits in <code>relay</code> for a steady pace. <code>model</code> already waits one second per word.|||Bạn thêm thời gian chờ trong <code>relay</code> vì muốn phát đều. <code>model</code> đã chờ một giây giữa các chữ."
         }
       ],
       "glossaryJson": []

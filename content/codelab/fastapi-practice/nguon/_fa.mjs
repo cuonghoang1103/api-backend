@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { ham } from '../../python-practice/nguon/_py.mjs';
 import { vietLai } from './_loi.mjs';
+import { format } from './_ruff.mjs';
 
 // Giữ nguyên bản máy chấm nhúng trong các đề đã xuất của Chương 0–3.
 const caller = fs.readFileSync(new URL('./caller.py', import.meta.url), 'utf8').split('\n# WebSocket')[0]
@@ -61,12 +62,12 @@ function dungDe(s) {
   if (s.sai.length < 2 || !s.dung.length || !s.ca.some(c => c[2]?.mong !== undefined)) {
     throw new Error(s.ten[0] + ': thiếu bài mẫu hoặc kết quả độc lập');
   }
-  const file = code => ({ 'main.py': code });
+  const file = code => ({ 'main.py': format(code) });
   const de = ham({
     ...s, tepChinh: 'main.py', can: ['fastapi', ...s.goi ?? []],
     tepDe: { 'caller.py': caller, 'probe.py': probe, ...s.tep },
-    dau: file(s.dau), giai: file(s.giai),
-    sai: s.sai.map(([ten, code]) => [ten, file(thay(s.giai, code))]),
+    dau: { "main.py": format(s.dau, true) }, giai: file(s.giai),
+    sai: s.sai.map(([ten, code]) => [ten, { "main.py": thay(s.giai, code) }]),
     dung: s.dung.map((code, i) => ['cách ' + (i + 2), file(thay(s.giai, code))]),
   });
   de.the = ['fastapi', 'python'];

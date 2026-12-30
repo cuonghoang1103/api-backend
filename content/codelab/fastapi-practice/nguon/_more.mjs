@@ -2,6 +2,22 @@ import fs from 'node:fs';
 import { ham } from '../../python-practice/nguon/_py.mjs';
 import { md, esc } from '../../../courses/python/_chung.mjs';
 import { modun } from './_fa.mjs';
+import { format } from './_ruff.mjs';
+
+import van4 from './_van4.mjs';
+import van4b from './_van4b.mjs';
+import van5 from './_van5.mjs';
+import van5b from './_van5b.mjs';
+import van6 from './_van6.mjs';
+import van7 from './_van7.mjs';
+import van7b from './_van7b.mjs';
+
+const descriptions = new Map();
+for (const block of [van4, van4b, van5, van5b, van6, van7, van7b].join('\n').trim().split(/\n\s*\n/)) {
+  const [title, ...lines] = block.split('\n');
+  if (lines.length !== 10 || descriptions.has(title)) throw Error(title);
+  descriptions.set(title, lines);
+}
 
 const caller = fs.readFileSync(new URL('./caller.py', import.meta.url), 'utf8');
 export const app = 'from fastapi import FastAPI, HTTPException\napp = FastAPI()\n';
@@ -47,7 +63,7 @@ const replace = (code, change) => {
   if (!code.includes(old) || old === value) throw Error('Sai mẫu ' + old);
   return code.replace(old, value);
 };
-const file = code => ({'main.py':code});
+const file = (code, starter) => ({ 'main.py': format(code, starter) });
 const run = call => `from fastapi.testclient import TestClient
 from main import app
 
@@ -59,22 +75,30 @@ with TestClient(app, raise_server_exceptions=False) as client:
 const local = (call, status) => {
   return 'Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử '+call+' để thấy '+status+'.|Save main.py, run fastapi dev, open /docs and try '+call+' for '+status+'.';
 };
-const ask = (call, i) => {
+const ask = call => {
   const [expr, expected, setup='', label] = call;
   const request = action(expr);
-  const title = label ?? [setup,expr].filter(Boolean).join('\n');
+  const title = label ?? [setup, expr].filter(Boolean).join('\n');
   const before = [prep,setup].filter(Boolean).join('\n');
   return [request,[title,title],{truoc:before,mong:py(expected)}];
 };
 
 // Mỗi bài khai báo mô tả, yêu cầu, hai gợi ý, ba đoạn giải thích và hai lỗi.
-export function task(ten, story, req, code, cases, changes, hints, prose, opts={}) {
+export function task(ten, source, cases, changes, opts = {}) {
   const [name, en] = pair(ten);
-  const read = opts.read;
-  const [first,second] = hints;
-  const [flow,failure,advice] = prose;
-  const [bad1,bad2,alt] = changes;
+  const code = app + source;
+  const read = !changes;
+  const [story, ready, rules, first, second, flow, failure, advice, ...errors] = descriptions.get(name);
+  const [viRules, enRules] = pair(rules).map(text => text.split('~'));
+  if (viRules.length !== enRules.length) throw Error(name);
+  const req = viRules.map((rule, i) => rule + '|' + enRules[i]);
+  const [bad1,bad2,alt] = changes ?? [1, 2, 3];
   const checks = cases.map(ask);
+  if (opts.setup) {
+    for (const check of checks) {
+      check[2].truoc = check[2].truoc.replace(prep, prep + '\n' + opts.setup);
+    }
+  }
   if (checks.length < 3 || !alt || !bad2) throw Error(name);
   const answer = read ? code + '\n\ndef predict():\n    return ' + py(cases.map(c=>c[1])) + '\n' : code;
   const start = read ? code + '\n\ndef predict():\n    return []\n' : opts.fix ? replace(code,bad1) : opts.start ?? code.split(/\n(?=@app\.)/)[0]+'\n';
@@ -83,21 +107,29 @@ export function task(ten, story, req, code, cases, changes, hints, prose, opts={
   const wrong = read ? distinct.slice(0,2).map(v=>values.map(()=>v)) : [bad1,bad2];
   if(wrong.length!==2) throw Error(name);
   const other = read ? code + '\n\ndef predict():\n    return list((' + cases.map(c=>py(c[1])).join(', ') + '))\n' : replace(answer,alt);
-  const learn = read ? ['Giữ nguyên API. Trong predict() trả về danh sách ba kết quả theo thứ tự.|Keep the API intact. Return the three results in order from predict().','Mỗi nhóm bắt đầu với app mới. Các lượt trong cùng nhóm nối tiếp nhau.|Each group starts fresh. Calls in the same group run in order.',...req] : req;
+  const learn = read ? [
+    'Giữ nguyên API. Trong `predict()`, trả về danh sách ba kết quả theo thứ tự.|Keep the API intact. Return the three results in order from `predict()`.',
+    'Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.|Each group starts with a fresh app. Read the lines in order and use the last line’s result.',
+    ...req,
+  ] : req;
   const options = opts.groups;
   const help = code.includes('import lab_clock') ? {'lab_clock.py':clock,...opts.files} : opts.files ?? {};
   const sample = opts.sample ?? cases[0][0];
   const match = method(sample);
   const call = match ? match[1].toLowerCase()+'('+json(match[2])+(match[3]?', json='+py(JSON.parse(match[3])):'')+')' : 'get("/docs")';
   const d = ham({
-    ten:[en,name], mo:['',''], yeu:[], gt:['',''], goiY:[first,second].map(x=>pair(x).reverse()),
-    loi:prose.slice(3).map(x=>pair(x).reverse()), kho:options?'HARD':read?'EASY':'MEDIUM',
+    ten:[en,name], mo:['',''], yeu:[], gt:['',''], goiY:[first, second].map(x=>pair(x).reverse()),
+    loi:errors.map(x=>pair(x).reverse()), kho:options?'HARD':read?'EASY':'MEDIUM',
     phut:options?45:read?7:18, tepChinh:'main.py', can:opts.db?['fastapi','sqlalchemy']:['fastapi'],
     tepDe:{'caller.py':caller,'probe.py':probe,...help,'try_api.py':opts.localCode??run(call)},
-    dau:file(start),giai:file(answer),ca:checks,
-    sai:wrong.map((c,i)=>['lỗi '+(i+1),file(read?code+'\n\ndef predict():\n    return '+py(c)+'\n':replace(code,c))]),
+    dau:file(start,true),giai:file(answer),ca:checks,
+    sai:wrong.map((c,i)=>['lỗi '+(i+1),{ "main.py": read?code+'\n\ndef predict():\n    return '+py(c)+'\n':replace(code,c) }]),
     dung:[['cách khác',file(other)]],
     viDu:[{input:checks[0][1][0],output:checks[0][2].mong}],
+  });
+  d.goiY = [first, second].map(text => {
+    const [vi, en] = pair(text.replaceAll('`', ''));
+    return { vi, en };
   });
   d.the=['fastapi','python'];
   if (read) {
@@ -122,14 +154,14 @@ export function task(ten, story, req, code, cases, changes, hints, prose, opts={
   for (const [i,lang] of ['vi','en'].entries()) {
     const vi=i===0;
     const para = x=>'<p>'+md(pair(x)[i])+'</p>';
-    const rows = cases.slice(0,2).map(([expr,v,setup,label])=>{
-      const sent=label??[setup,expr].filter(Boolean).join('\n');
-      const received=Array.isArray(v)&&typeof v[0]==='number'&&v[0]>=100 ? v[0]+' · '+json(v[1]):json(v);
+    const rows = (opts.examples ?? cases.slice(0, 2)).map(([expr,v,setup,label,example])=>{
+      const sent = example ?? label ?? [setup, expr].filter(Boolean).join('\n');
+      const received = Array.isArray(v)&&typeof v[0]==='number'&&v[0]>=100 ? v[0]+' · '+json(v[1]):json(v);
       return '<tr><td><code>'+esc(sent).replaceAll('\n','<br>')+'</code></td><td><code>'+esc(received)+'</code></td></tr>';
     }).join('');
     const commands=read?'<pre><code>'+esc(checks.map(c=>c[1][0]).join('\n\n'))+'</code></pre>':'';
     const tail=read?'':para(opts.tryIt??local(sample, cases[0][1][0]+' '+json(cases[0][1][1])));
-    d.moTa[lang]=para(story)+'<h4>'+(vi?'Yêu cầu':'Requirements')+'</h4><ul>'+learn.map(x=>'<li>'+md(pair(x)[i])+'</li>').join('')+
+    d.moTa[lang]=para(story)+'<h4>'+(vi?'Đã có sẵn':'What you have')+'</h4>'+para(ready)+'<h4>'+(vi?'Yêu cầu':'Requirements')+'</h4><ul>'+learn.map(x=>'<li>'+md(pair(x)[i])+'</li>').join('')+
       '</ul>'+commands+'<h4>'+(vi?'Gọi thử':'Try it')+'</h4><table><thead><tr><th>'+(vi?'Lời gọi':'Request')+'</th><th>'+(vi?'Nhận về':'Result')+
       '</th></tr></thead><tbody>'+rows+'</tbody></table>'+tail;
     d.giaiThich[lang]=[flow,failure,advice].map(para).join('\n');
@@ -137,6 +169,4 @@ export function task(ten, story, req, code, cases, changes, hints, prose, opts={
   return d;
 }
 
-export const read = (ten,story,req,code,cases,hints,prose,opts={}) =>
-  task(ten,story,req,code,cases,[1,2,3],hints,prose,{...opts,read:true});
 export const lesson = (slug,ten,de) => modun(slug,ten,de);

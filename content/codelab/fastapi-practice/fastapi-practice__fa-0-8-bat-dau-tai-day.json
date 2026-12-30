@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/boats/{number}\")\ndef boat(number: int):\n    return {\"boat\": number}\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/boats/{number}\")\ndef boat(number: int):\n    return {\"boat\": number}\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/boats/{number}\")\ndef boat(number: int):\n    return {\"boat\": number}\n\n\ndef predict():\n    return [200, 422, 405]\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/boats/{number}\")\ndef boat(number: int):\n    return {\"boat\": number}\n\n\ndef predict():\n    return [200, 422, 405]\n"
         }
       ],
       "solutionExplanationHtml": "<p>GET with 7 reaches boat and gets 200. Blue matches the path but fails integer parsing with 422. POST finds the path but gets 405 for the wrong method.</p>\n<p>If Mi counts visits inside boat, both failures disappear from her log. The desk would think only one request arrived.</p>\n<p>Ask for both the method and the address when a bug comes in. The path alone cannot tell you what the device sent.</p>",
@@ -148,7 +148,7 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/rink\")\ndef rink():\n    return {\"open\": True}\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/rink\")\ndef rink():\n    return {\"open\": True}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI registers rink for GET /rink when main.py loads. Each call returns a Python dictionary that FastAPI turns into JSON for the display.</p>\n<p>Quoted true is a string. A strict display may ignore it and keep showing the old state.</p>\n<p>Linh can try the new route in /docs. The OpenAPI description at /openapi.json should list the same GET operation.</p>",

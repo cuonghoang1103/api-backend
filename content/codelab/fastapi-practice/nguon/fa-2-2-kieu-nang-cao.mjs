@@ -64,6 +64,7 @@ def record(form: Observation):
     'A theatre pickup app reports both ticket and name errors when the customer chose only one method. Fix the union.|||Ứng dụng nhận vé báo lỗi cả mã vé lẫn tên dù khách chỉ chọn một cách. Sửa kiểu hợp.',
     'Keep `pickup` for `POST /pickup`. Use a discriminated union on `by`. Accept `{"by":"ticket","number":…}` with positive integer number or `{"by":"name","name":…}` with nonempty name. Return 200 `{"by":…}`. Bad data gets 422 for the selected branch only.|||Giữ `pickup` ở `POST /pickup`. Dùng union có nhãn `by`. Nhận `{"by":"ticket","number":…}` với số nguyên dương hoặc `{"by":"name","name":…}` với tên khác rỗng. Trả 200 `{"by":…}`. Sai nhận 422 chỉ cho nhánh được chọn.',
     app + `from typing import Literal
+from typing import Annotated
 from fastapi import Body
 from pydantic import BaseModel, Field
 
@@ -76,7 +77,7 @@ class Name(BaseModel):
     name: str = Field(min_length=1)
 
 @app.post("/pickup")
-def pickup(form: Ticket | Name = Body(discriminator="by")):
+def pickup(form: Annotated[Ticket | Name, Body(discriminator="by")]):
     return {"by": form.by}
 `,
     [['post("/pickup", json={"by":"name","name":"Ha"})',200,{by:'name'}],['post("/pickup", json={"by":"ticket","number":2})',200,{by:'ticket'}],

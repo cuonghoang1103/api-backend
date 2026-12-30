@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nimport asyncio\nimport time\n\n@app.get(\"/wait\")\nasync def wait():\n    await asyncio.sleep(2)\n    return \"ok\"\n\n@app.get(\"/block\")\nasync def block():\n    time.sleep(2)\n    return \"ok\"\n\n\ndef predict():\n    return []\n"
+          "code": "import asyncio\nimport time\n\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/wait\")\nasync def wait():\n    await asyncio.sleep(2)\n    return \"ok\"\n\n\n@app.get(\"/block\")\nasync def block():\n    time.sleep(2)\n    return \"ok\"\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nimport asyncio\nimport time\n\n@app.get(\"/wait\")\nasync def wait():\n    await asyncio.sleep(2)\n    return \"ok\"\n\n@app.get(\"/block\")\nasync def block():\n    time.sleep(2)\n    return \"ok\"\n\n\ndef predict():\n    return [2, 2, 4]\n"
+          "code": "import asyncio\nimport time\n\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/wait\")\nasync def wait():\n    await asyncio.sleep(2)\n    return \"ok\"\n\n\n@app.get(\"/block\")\nasync def block():\n    time.sleep(2)\n    return \"ok\"\n\n\ndef predict():\n    return [2, 2, 4]\n"
         }
       ],
       "solutionExplanationHtml": "<p>One wait takes 2 seconds. Two waits overlap and still take 2. Two blocking calls run in sequence and take 4.</p>\n<p>One request makes both versions look alike. Under load the blocking call holds up the station.</p>\n<p>Time a quick route while the sensor is busy to see the effect on others.</p>",
@@ -141,14 +141,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nimport asyncio\n"
+          "code": "import asyncio\n\nfrom fastapi import FastAPI\n\napp = FastAPI()\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nimport asyncio\n\n@app.get(\"/buoy/{n}\")\nasync def sample(n: int):\n    await asyncio.sleep(1)\n    return {\"buoy\": n}\n"
+          "code": "import asyncio\n\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/buoy/{n}\")\nasync def sample(n: int):\n    await asyncio.sleep(1)\n    return {\"buoy\": n}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI checks the buoy number and calls sample. The loop handles other requests during the wait. Each boat gets its own number after one second.</p>\n<p>Calling sleep alone returns too early. Hai would think the reading is ready.</p>\n<p>Check timing and content. A correct number can arrive too early.</p>",
@@ -244,14 +244,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nimport asyncio\n\nasync def read(n):\n    await asyncio.sleep(n)\n    return n * 2\n"
+          "code": "import asyncio\n\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n\nasync def read(n):\n    await asyncio.sleep(n)\n    return n * 2\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nimport asyncio\n\nasync def read(n):\n    await asyncio.sleep(n)\n    return n * 2\n\n@app.get(\"/climate\")\nasync def report():\n    air, soil = await asyncio.gather(read(2), read(3))\n    return {\"air\": air, \"soil\": soil}\n"
+          "code": "import asyncio\n\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n\nasync def read(n):\n    await asyncio.sleep(n)\n    return n * 2\n\n\n@app.get(\"/climate\")\nasync def report():\n    air, soil = await asyncio.gather(read(2), read(3))\n    return {\"air\": air, \"soil\": soil}\n"
         }
       ],
       "solutionExplanationHtml": "<p>Report starts both readings together. Air gives 4 after two seconds and soil gives 6 after three. The handler labels both results.</p>\n<p>Waiting for the first before starting the second costs five seconds. The soil sensor could have started earlier.</p>\n<p>Try different completion orders. Each reading must keep its label.</p>",
@@ -347,14 +347,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nimport device\nfrom fastapi.concurrency import run_in_threadpool\n\n@app.get(\"/scan/{n}\")\nasync def scan(n: int):\n    page = device.scan(n)\n    return {\"page\": page}\n"
+          "code": "import device\nfrom fastapi import FastAPI\nfrom fastapi.concurrency import run_in_threadpool\n\napp = FastAPI()\n\n\n@app.get(\"/scan/{n}\")\nasync def scan(n: int):\n    page = device.scan(n)\n    return {\"page\": page}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nimport device\nfrom fastapi.concurrency import run_in_threadpool\n\n@app.get(\"/scan/{n}\")\nasync def scan(n: int):\n    page = await run_in_threadpool(device.scan, n)\n    return {\"page\": page}\n"
+          "code": "import device\nfrom fastapi import FastAPI\nfrom fastapi.concurrency import run_in_threadpool\n\napp = FastAPI()\n\n\n@app.get(\"/scan/{n}\")\nasync def scan(n: int):\n    page = await run_in_threadpool(device.scan, n)\n    return {\"page\": page}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI parses the page and calls scan. A worker waits for the device and returns the page. The loop remains available.</p>\n<p>The old async handler calls the scanner directly. Even guests checking the queue have to wait.</p>\n<p>Try two calls together. The simulated clock checks waiting behaviour. Measure real hardware at the booth.</p>",

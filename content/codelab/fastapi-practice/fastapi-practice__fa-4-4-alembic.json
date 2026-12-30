@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Mai reviews a schema change. Names vanished from the badges after it ran.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from predict().</li><li>Each group starts fresh. Calls in the same group run in order.</li><li>Trace each statement and record names before and after migration.</li></ul><pre><code>client.get('/names').json()\n\nclient.post('/upgrade')\nclient.get('/names').json()\n\nwith engine.begin() as c: c.execute(text(\"INSERT INTO badges VALUES (3,'An')\"))\nclient.post('/upgrade')\nclient.get('/names').json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get('/names').json()</code></td><td><code>[\"Mai\",\"Lan\"]</code></td></tr><tr><td><code>client.post('/upgrade')<br>client.get('/names').json()</code></td><td><code>[null,null]</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Mai xem tệp đổi cấu trúc bảng thẻ. Sau lần nâng cấp, tên trên thẻ biến mất.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong predict() trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm bắt đầu với app mới. Các lượt trong cùng nhóm nối tiếp nhau.</li><li>Đọc từng lệnh rồi ghi danh sách tên trước và sau khi đổi bảng.</li></ul><pre><code>client.get('/names').json()\n\nclient.post('/upgrade')\nclient.get('/names').json()\n\nwith engine.begin() as c: c.execute(text(\"INSERT INTO badges VALUES (3,'An')\"))\nclient.post('/upgrade')\nclient.get('/names').json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get('/names').json()</code></td><td><code>[\"Mai\",\"Lan\"]</code></td></tr><tr><td><code>client.post('/upgrade')<br>client.get('/names').json()</code></td><td><code>[null,null]</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Mai tests a badge upgrade on a copy. She meant to rename a column but the printer produces blank cards. She needs to locate the step that loses names.</p><h4>What you have</h4><p><code>badges</code> has <code>id</code> and <code>old</code> with Mai and Lan. <code>upgrade</code> runs two schema changes. <code>names</code> reads the second column in ID order.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Read the two statements in <code>POST /upgrade</code> in order and record each JSON list from <code>GET /names</code>. The last group adds An before upgrading.</li></ul><pre><code>client.get('/names').json()\n\nclient.post('/upgrade')\nclient.get('/names').json()\n\nwith engine.begin() as connection: connection.execute(text(\"INSERT INTO badges VALUES (3,'An')\"))\nclient.post('/upgrade')\nclient.get('/names').json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get('/names').json()</code></td><td><code>[\"Mai\",\"Lan\"]</code></td></tr><tr><td><code>client.post('/upgrade')<br>client.get('/names').json()</code></td><td><code>[null,null]</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Mai thử bản nâng cấp sổ thẻ trên một bản sao. Chị chỉ định đổi tên cột, nhưng sau khi chạy thì máy in ra thẻ trắng. Chị cần xác định bước nào làm mất tên hội viên.</p><h4>Đã có sẵn</h4><p><code>badges</code> có <code>id</code> và <code>old</code>, với hai tên Mai và Lan. <code>upgrade</code> chạy hai lệnh đổi cấu trúc bảng. <code>names</code> đọc giá trị cột thứ hai theo mã.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Đọc hai lệnh trong <code>POST /upgrade</code> theo thứ tự rồi ghi danh sách JSON của từng <code>GET /names</code>. Chú ý nhóm cuối thêm An trước khi nâng cấp.</li></ul><pre><code>client.get('/names').json()\n\nclient.post('/upgrade')\nclient.get('/names').json()\n\nwith engine.begin() as connection: connection.execute(text(\"INSERT INTO badges VALUES (3,'An')\"))\nclient.post('/upgrade')\nclient.get('/names').json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get('/names').json()</code></td><td><code>[\"Mai\",\"Lan\"]</code></td></tr><tr><td><code>client.post('/upgrade')<br>client.get('/names').json()</code></td><td><code>[null,null]</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,25 +31,25 @@
         }
       ],
       "hintsJson": [
-        "Which statement removes data?|||Câu nào loại bỏ dữ liệu?",
-        "Where would old names come from?|||Cột mới lấy tên cũ từ đâu?"
+        "Which statement removes existing values?|||Dòng nào xóa dữ liệu đang có?",
+        "What default does the new column have?|||Cột mới có giá trị mặc định nào?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})\nwith engine.begin() as conn:\n    conn.execute(text(\"CREATE TABLE badges(id INTEGER PRIMARY KEY, old TEXT)\"))\n    conn.execute(text(\"INSERT INTO badges VALUES (1,'Mai'),(2,'Lan')\"))\n@app.post(\"/upgrade\")\ndef upgrade():\n    with engine.begin() as c:\n        c.execute(text(\"ALTER TABLE badges DROP COLUMN old\"))\n        c.execute(text(\"ALTER TABLE badges ADD COLUMN name TEXT\"))\n@app.get(\"/names\")\ndef names():\n    with engine.connect() as c:\n        return [list(row)[1] for row in c.execute(text(\"SELECT * FROM badges ORDER BY id\"))]\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI, HTTPException\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE badges(id INTEGER PRIMARY KEY, old TEXT)\"))\n    connection.execute(\n        text(\"\"\"INSERT INTO badges VALUES\n    (1, 'Mai'),\n    (2, 'Lan')\"\"\")\n    )\n\n\n@app.post(\"/upgrade\")\ndef upgrade():\n    with engine.begin() as connection:\n        connection.execute(text(\"ALTER TABLE badges DROP COLUMN old\"))\n        connection.execute(text(\"ALTER TABLE badges ADD COLUMN name TEXT\"))\n\n\n@app.get(\"/names\")\ndef names():\n    with engine.connect() as connection:\n        return [\n            list(row)[1]\n            for row in connection.execute(text(\"SELECT * FROM badges ORDER BY id\"))\n        ]\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})\nwith engine.begin() as conn:\n    conn.execute(text(\"CREATE TABLE badges(id INTEGER PRIMARY KEY, old TEXT)\"))\n    conn.execute(text(\"INSERT INTO badges VALUES (1,'Mai'),(2,'Lan')\"))\n@app.post(\"/upgrade\")\ndef upgrade():\n    with engine.begin() as c:\n        c.execute(text(\"ALTER TABLE badges DROP COLUMN old\"))\n        c.execute(text(\"ALTER TABLE badges ADD COLUMN name TEXT\"))\n@app.get(\"/names\")\ndef names():\n    with engine.connect() as c:\n        return [list(row)[1] for row in c.execute(text(\"SELECT * FROM badges ORDER BY id\"))]\n\n\ndef predict():\n    return [['Mai', 'Lan'], [None, None], [None, None, None]]\n"
+          "code": "from fastapi import FastAPI\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE badges(id INTEGER PRIMARY KEY, old TEXT)\"))\n    connection.execute(\n        text(\"\"\"INSERT INTO badges VALUES\n    (1, 'Mai'),\n    (2, 'Lan')\"\"\")\n    )\n\n\n@app.post(\"/upgrade\")\ndef upgrade():\n    with engine.begin() as connection:\n        connection.execute(text(\"ALTER TABLE badges DROP COLUMN old\"))\n        connection.execute(text(\"ALTER TABLE badges ADD COLUMN name TEXT\"))\n\n\n@app.get(\"/names\")\ndef names():\n    with engine.connect() as connection:\n        return [\n            list(row)[1]\n            for row in connection.execute(text(\"SELECT * FROM badges ORDER BY id\"))\n        ]\n\n\ndef predict():\n    return [[\"Mai\", \"Lan\"], [None, None], [None, None, None]]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Initially Mai and Lan are present. DROP erases both and ADD leaves nulls. Adding An first leaves three nulls.</p>\n<p>You treat drop and add as a rename. Mai gets blank cards. You expect names to move. Nothing copies them.</p>\n<p>Compare data before and after migration. This lab uses SQLite and sync SQLAlchemy. PostgreSQL supports row locks and concurrent writers, while SQLite serializes writes.</p>",
-      "solutionExplanationHtmlVi": "<p>Ban đầu có Mai và Lan. DROP xóa cả hai tên, ADD để lại hai ô null. Thêm An trước khi chạy cũng chỉ còn ba ô null.</p>\n<p>Nếu bạn tưởng đổi tên là bỏ rồi thêm, Mai nhận thẻ trắng. Bạn nghĩ tên tự chuyển. Không có bước chép nào.</p>\n<p>Đối chiếu dữ liệu trước và sau mỗi migration. Bài này dùng SQLite và SQLAlchemy đồng bộ. PostgreSQL có khóa dòng và nhiều phiên ghi đồng thời, còn SQLite tuần tự hóa việc ghi.</p>",
+      "solutionExplanationHtml": "<p>The first read shows Mai and Lan. <code>DROP COLUMN old</code> removes both names and <code>ADD COLUMN name</code> creates two <code>null</code> values. The last group adds An before the drop and gets three nulls.</p>\n<p>The same type and position make an automatic transfer seem likely. The card count stays right but the printer has no names.</p>\n<p>When reviewing a schema migration, compare actual values before and after on a copy. A row count alone misses Mai's loss.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu đọc được Mai và Lan. <code>DROP COLUMN old</code> xóa cả hai tên, sau đó <code>ADD COLUMN name</code> tạo cột mới với hai giá trị <code>null</code>. Nhóm cuối thêm An trước khi xóa nên nhận ba giá trị <code>null</code>.</p>\n<p>Hai cột cùng kiểu và cùng vị trí nên dễ tưởng dữ liệu sẽ tự chuyển sang. Số thẻ vẫn đúng nhưng máy in chẳng còn tên để in.</p>\n<p>Khi duyệt migration, tức bản đổi cấu trúc bảng, hãy so cả dữ liệu trước và sau trên bản sao. Nếu chỉ kiểm số dòng, lỗi của Mai sẽ lọt qua.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -89,11 +89,11 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "with engine.begin() as c: c.execute(text(\"INSERT INTO badges VALUES (3,'An')\"))\nclient.post('/upgrade')\nclient.get('/names').json()",
-              "vi": "with engine.begin() as c: c.execute(text(\"INSERT INTO badges VALUES (3,'An')\"))\nclient.post('/upgrade')\nclient.get('/names').json()"
+              "en": "with engine.begin() as connection: connection.execute(text(\"INSERT INTO badges VALUES (3,'An')\"))\nclient.post('/upgrade')\nclient.get('/names').json()",
+              "vi": "with engine.begin() as connection: connection.execute(text(\"INSERT INTO badges VALUES (3,'An')\"))\nclient.post('/upgrade')\nclient.get('/names').json()"
             },
             "goi": "[predict()[2], actual]",
-            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nwith engine.begin() as c: c.execute(text(\"INSERT INTO badges VALUES (3,'An')\"))\nclient.post('/upgrade')\nactual = client.get('/names').json()",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nwith engine.begin() as connection: connection.execute(text(\"INSERT INTO badges VALUES (3,'An')\"))\nclient.post('/upgrade')\nactual = client.get('/names').json()",
             "mongDoi": "[[None, None, None], [None, None, None]]"
           }
         ]
@@ -102,10 +102,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You treat drop and add as a rename. Mai gets blank cards.|||Bạn tưởng đổi tên là bỏ rồi thêm. Mai nhận thẻ trắng."
+          "loi": "You expect <code>DROP COLUMN</code> to remove the cards. The IDs survive.|||Bạn nghĩ <code>DROP COLUMN</code> xóa cả thẻ vì có chữ <code>DROP</code>. Các mã thẻ vẫn còn."
         },
         {
-          "loi": "You expect names to move. Nothing copies them.|||Bạn nghĩ tên tự chuyển. Không có bước chép nào."
+          "loi": "You choose empty strings because the cards are blank. SQL returns <code>NULL</code>, represented by JSON <code>null</code>.|||Bạn điền chuỗi rỗng vì máy in ra giấy trắng. SQL trả <code>NULL</code> và JSON biểu diễn nó bằng <code>null</code>."
         }
       ],
       "glossaryJson": []
@@ -122,8 +122,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Thao wants clearer column names. Issued cards must retain their names.</p><h4>Requirements</h4><ul><li>POST /upgrade renames old to name, returning 200 null.</li><li>GET /names returns 200 with names in ID order.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /names</code></td><td><code>200 · [\"Mai\",\"Lan\"]</code></td></tr><tr><td><code>client.post('/upgrade')<br>GET /names</code></td><td><code>200 · [\"Mai\",\"Lan\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /names for 200 [\"Mai\",\"Lan\"].</p>",
-      "problemHtmlVi": "<p>Thảo đổi tên cột cho dễ đọc. Những thẻ đã phát phải giữ nguyên tên.</p><h4>Yêu cầu</h4><ul><li>POST /upgrade đổi old thành name, trả 200 null.</li><li>GET /names trả 200 với tên theo id.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /names</code></td><td><code>200 · [\"Mai\",\"Lan\"]</code></td></tr><tr><td><code>client.post('/upgrade')<br>GET /names</code></td><td><code>200 · [\"Mai\",\"Lan\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /names để thấy 200 [\"Mai\",\"Lan\"].</p>",
+      "problemHtml": "<p>Thao changes the club's badge software. The new version reads <code>name</code> but the register uses <code>old</code>. A bad change would force members to give their names again.</p><h4>What you have</h4><p>The table <code>badges</code> holds Mai as ID 1 and Lan as ID 2. The column <code>old</code> stores their names. <code>engine</code> connects to SQLite.</p><h4>Requirements</h4><ul><li>Write <code>upgrade</code> for <code>POST /upgrade</code> to rename <code>old</code> to <code>name</code>, preserve all values and return 200 with <code>null</code> on success.</li><li>Write <code>names</code> for <code>GET /names</code> to return 200 with names in ascending ID order before and after the change.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /names</code></td><td><code>200 · [\"Mai\",\"Lan\"]</code></td></tr><tr><td><code>client.post('/upgrade')<br>GET /names</code></td><td><code>200 · [\"Mai\",\"Lan\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /names for 200 [\"Mai\",\"Lan\"].</p>",
+      "problemHtmlVi": "<p>Thảo đổi phần mềm in thẻ của câu lạc bộ. Phần mềm mới đọc cột <code>name</code> nhưng sổ cũ dùng <code>old</code>. Nếu đổi sai, hội viên phải khai tên lại khi đến quầy.</p><h4>Đã có sẵn</h4><p>Bảng <code>badges</code> có hai dòng, mã 1 là Mai và mã 2 là Lan. Cột <code>old</code> lưu tên. <code>engine</code> đã kết nối với SQLite.</p><h4>Yêu cầu</h4><ul><li>Viết <code>upgrade</code> cho <code>POST /upgrade</code> để đổi tên <code>old</code> thành <code>name</code>, giữ mọi giá trị và trả 200 với <code>null</code> khi thành công.</li><li>Viết <code>names</code> cho <code>GET /names</code> để trả 200 với danh sách tên theo mã tăng dần cả trước lẫn sau khi đổi.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /names</code></td><td><code>200 · [\"Mai\",\"Lan\"]</code></td></tr><tr><td><code>client.post('/upgrade')<br>GET /names</code></td><td><code>200 · [\"Mai\",\"Lan\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /names để thấy 200 [\"Mai\",\"Lan\"].</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -135,25 +135,25 @@
         }
       ],
       "hintsJson": [
-        "Keep the data in place.|||Hãy giữ dữ liệu tại chỗ.",
-        "SQLite supports renaming.|||SQLite có lệnh đổi tên riêng."
+        "Which statement renames the existing column?|||Lệnh nào đổi tên ngay trên cột đang có?",
+        "Does the column position change?|||Vị trí của cột tên có đổi không?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})\nwith engine.begin() as conn:\n    conn.execute(text(\"CREATE TABLE badges(id INTEGER PRIMARY KEY, old TEXT)\"))\n    conn.execute(text(\"INSERT INTO badges VALUES (1,'Mai'),(2,'Lan')\"))\n"
+          "code": "from fastapi import FastAPI, HTTPException\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE badges(id INTEGER PRIMARY KEY, old TEXT)\"))\n    connection.execute(\n        text(\"\"\"INSERT INTO badges VALUES\n    (1, 'Mai'),\n    (2, 'Lan')\"\"\")\n    )\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})\nwith engine.begin() as conn:\n    conn.execute(text(\"CREATE TABLE badges(id INTEGER PRIMARY KEY, old TEXT)\"))\n    conn.execute(text(\"INSERT INTO badges VALUES (1,'Mai'),(2,'Lan')\"))\n@app.post(\"/upgrade\")\ndef upgrade():\n    with engine.begin() as c:\n        c.execute(text(\"ALTER TABLE badges RENAME COLUMN old TO name\"))\n@app.get(\"/names\")\ndef names():\n    with engine.connect() as c:\n        return [list(row)[1] for row in c.execute(text(\"SELECT * FROM badges ORDER BY id\"))]\n"
+          "code": "from fastapi import FastAPI\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE badges(id INTEGER PRIMARY KEY, old TEXT)\"))\n    connection.execute(\n        text(\"\"\"INSERT INTO badges VALUES\n    (1, 'Mai'),\n    (2, 'Lan')\"\"\")\n    )\n\n\n@app.post(\"/upgrade\")\ndef upgrade():\n    with engine.begin() as connection:\n        connection.execute(text(\"ALTER TABLE badges RENAME COLUMN old TO name\"))\n\n\n@app.get(\"/names\")\ndef names():\n    with engine.connect() as connection:\n        return [\n            list(row)[1]\n            for row in connection.execute(text(\"SELECT * FROM badges ORDER BY id\"))\n        ]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The migration renames the column. The next read sees the same data.</p>\n<p>You drop the old field. Thao loses customer names. You reverse the order. The list needs ID order.</p>\n<p>Plan a transition for overlapping versions. This lab uses SQLite and sync SQLAlchemy. PostgreSQL supports row locks and concurrent writers, while SQLite serializes writes.</p>",
-      "solutionExplanationHtmlVi": "<p>Migration đổi tên cột. Lượt đọc sau thấy cùng dữ liệu dưới tên mới.</p>\n<p>Nếu bạn xóa cột vì thấy tên cũ thừa, Thảo mất tên khách. Bạn đảo thứ tự vì chỉ thử một dòng. Danh sách cần theo id.</p>\n<p>Khi hai bản ứng dụng chạy cùng lúc, cần có bước chuyển tiếp. Bài này dùng SQLite và SQLAlchemy đồng bộ. PostgreSQL có khóa dòng và nhiều phiên ghi đồng thời, còn SQLite tuần tự hóa việc ghi.</p>",
+      "solutionExplanationHtml": "<p><code>upgrade</code> uses <code>ALTER TABLE</code> to rename the column in place. <code>names</code> reads rows by ID and takes the second column, so Mai and Lan keep their order.</p>\n<p>A new column seems natural for a new name. Dropping the old one before copying leaves Thao with two blank badges.</p>\n<p>Column positions work here because the schema is small and known. In a real system a new column between ID and name could put phone numbers on badges.</p>",
+      "solutionExplanationHtmlVi": "<p><code>upgrade</code> dùng <code>ALTER TABLE</code> để đổi tên cột tại chỗ. <code>names</code> đọc dòng theo mã rồi lấy cột thứ hai, nên Mai và Lan vẫn xuất hiện theo thứ tự cũ.</p>\n<p>Tạo cột mới nghe hợp lý vì phần mềm cần tên mới. Nếu xóa cột cũ trước khi chuyển dữ liệu, Thảo sẽ nhận hai thẻ trắng.</p>\n<p>Đọc theo vị trí chỉ tiện khi biết cấu trúc nhỏ này. Trong hệ thống thật, thêm một cột giữa mã và tên có thể khiến máy in số điện thoại lên thẻ.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -193,11 +193,11 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "with engine.begin() as c: c.execute(text(\"INSERT INTO badges VALUES (3,'An')\"))\nclient.post('/upgrade')\nGET /names",
-              "vi": "with engine.begin() as c: c.execute(text(\"INSERT INTO badges VALUES (3,'An')\"))\nclient.post('/upgrade')\nGET /names"
+              "en": "with engine.begin() as connection: connection.execute(text(\"INSERT INTO badges VALUES (3,'An')\"))\nclient.post('/upgrade')\nGET /names",
+              "vi": "with engine.begin() as connection: connection.execute(text(\"INSERT INTO badges VALUES (3,'An')\"))\nclient.post('/upgrade')\nGET /names"
             },
             "goi": "reply(client.get(\"/names\"))",
-            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nwith engine.begin() as c: c.execute(text(\"INSERT INTO badges VALUES (3,'An')\"))\nclient.post('/upgrade')",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nwith engine.begin() as connection: connection.execute(text(\"INSERT INTO badges VALUES (3,'An')\"))\nclient.post('/upgrade')",
             "mongDoi": "[200, ['Mai', 'Lan', 'An']]"
           },
           {
@@ -216,10 +216,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You drop the old field. Thao loses customer names.|||Bạn xóa cột vì thấy tên cũ thừa. Thảo mất tên khách."
+          "loi": "You select only <code>name</code> because it is the target. SQLite has no such column before the change.|||Bạn chỉ chọn <code>name</code> vì đó là tên đích. Trước khi đổi, SQLite chưa có cột ấy."
         },
         {
-          "loi": "You reverse the order. The list needs ID order.|||Bạn đảo thứ tự vì chỉ thử một dòng. Danh sách cần theo id."
+          "loi": "You hard-code Mai and Lan because you know the sample. The desk can add a member before upgrading.|||Bạn ghi cứng Mai và Lan vì đã biết dữ liệu. Quầy có thể thêm hội viên trước khi chạy nâng cấp."
         }
       ],
       "glossaryJson": []
@@ -236,8 +236,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Van adds groups to old cards. Each needs a group before staff choose one.</p><h4>Requirements</h4><ul><li>POST /group adds non-null team defaulting to guest. Return 200 with teams in ID order.</li><li>GET /teams reads saved groups.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /group</code></td><td><code>200 · [\"guest\",\"guest\"]</code></td></tr><tr><td><code>client.post('/group')<br>with engine.begin() as c: c.execute(text(\"INSERT INTO badges(id,old) VALUES (3,'Ly')\"))<br>GET /teams</code></td><td><code>200 · [\"guest\",\"guest\",\"guest\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /group for 200 [\"guest\",\"guest\"].</p>",
-      "problemHtmlVi": "<p>Vân bổ sung nhóm cho thẻ cũ. Mỗi thẻ cần có nhóm kể cả khi chưa chọn.</p><h4>Yêu cầu</h4><ul><li>POST /group thêm team không nhận null, mặc định guest. Trả 200 với các nhóm theo id.</li><li>GET /teams đọc nhóm đã lưu.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /group</code></td><td><code>200 · [\"guest\",\"guest\"]</code></td></tr><tr><td><code>client.post('/group')<br>with engine.begin() as c: c.execute(text(\"INSERT INTO badges(id,old) VALUES (3,'Ly')\"))<br>GET /teams</code></td><td><code>200 · [\"guest\",\"guest\",\"guest\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /group để thấy 200 [\"guest\",\"guest\"].</p>",
+      "problemHtml": "<p>Van groups members for club activities. People without a group still need guest access. Missing values on old cards would mean sorting each person by hand.</p><h4>What you have</h4><p><code>badges</code> holds <code>id</code> and the names Mai and Lan in <code>old</code>. There is no <code>team</code> column yet. The SQLite <code>engine</code> is ready.</p><h4>Requirements</h4><ul><li>Write <code>group</code> for <code>POST /group</code> to add a required text column <code>team</code> with default <code>guest</code>.</li><li>Return 200 with groups in ascending ID order. Implement <code>GET /teams</code> to read the same list after the upgrade.</li><li>New cards omitting <code>team</code> must also get <code>guest</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /group</code></td><td><code>200 · [\"guest\",\"guest\"]</code></td></tr><tr><td><code>client.post('/group')<br>with engine.begin() as connection: connection.execute(text(\"INSERT INTO badges(id,old) VALUES (3,'Ly')\"))<br>GET /teams</code></td><td><code>200 · [\"guest\",\"guest\",\"guest\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /group for 200 [\"guest\",\"guest\"].</p>",
+      "problemHtmlVi": "<p>Vân chia hội viên thành các nhóm để phân lịch sinh hoạt. Những người chưa chọn nhóm vẫn cần được vào cửa với tư cách khách. Nếu thẻ cũ thiếu nhóm, nhân viên sẽ phải xếp lại từng người.</p><h4>Đã có sẵn</h4><p><code>badges</code> có mã <code>id</code> và tên <code>old</code> của Mai, Lan. Bảng chưa có cột <code>team</code>. Bài dùng SQLite với <code>engine</code> đã mở.</p><h4>Yêu cầu</h4><ul><li>Viết <code>group</code> cho <code>POST /group</code> để thêm cột văn bản <code>team</code> bắt buộc có giá trị, mặc định là <code>guest</code>.</li><li>Trả 200 với danh sách nhóm theo mã tăng dần. Viết <code>GET /teams</code> để đọc cùng danh sách sau nâng cấp.</li><li>Thẻ mới bỏ qua <code>team</code> cũng phải nhận <code>guest</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /group</code></td><td><code>200 · [\"guest\",\"guest\"]</code></td></tr><tr><td><code>client.post('/group')<br>with engine.begin() as connection: connection.execute(text(\"INSERT INTO badges(id,old) VALUES (3,'Ly')\"))<br>GET /teams</code></td><td><code>200 · [\"guest\",\"guest\",\"guest\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /group để thấy 200 [\"guest\",\"guest\"].</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -249,25 +249,25 @@
         }
       ],
       "hintsJson": [
-        "What do old rows need?|||Dòng cũ cần giá trị gì?",
-        "Insert a row without a team.|||Thử thêm dòng mới không ghi nhóm."
+        "What value works for both old and new cards?|||Giá trị nào áp dụng được cho cả thẻ cũ và thẻ mới?",
+        "Look at how SQL combines NOT NULL with DEFAULT.|||Hãy xem cách SQL kết hợp NOT NULL với DEFAULT."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})\nwith engine.begin() as conn:\n    conn.execute(text(\"CREATE TABLE badges(id INTEGER PRIMARY KEY, old TEXT)\"))\n    conn.execute(text(\"INSERT INTO badges VALUES (1,'Mai'),(2,'Lan')\"))\n"
+          "code": "from fastapi import FastAPI, HTTPException\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE badges(id INTEGER PRIMARY KEY, old TEXT)\"))\n    connection.execute(\n        text(\"\"\"INSERT INTO badges VALUES\n    (1, 'Mai'),\n    (2, 'Lan')\"\"\")\n    )\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})\nwith engine.begin() as conn:\n    conn.execute(text(\"CREATE TABLE badges(id INTEGER PRIMARY KEY, old TEXT)\"))\n    conn.execute(text(\"INSERT INTO badges VALUES (1,'Mai'),(2,'Lan')\"))\n@app.get(\"/teams\")\ndef teams():\n    with engine.connect() as c:\n        return list(c.scalars(text(\"SELECT team FROM badges ORDER BY id\")))\n@app.post(\"/group\")\ndef group():\n    with engine.begin() as c:\n        c.execute(text(\"ALTER TABLE badges ADD COLUMN team TEXT NOT NULL DEFAULT 'guest'\"))\n    return teams()\n"
+          "code": "from fastapi import FastAPI\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE badges(id INTEGER PRIMARY KEY, old TEXT)\"))\n    connection.execute(\n        text(\"\"\"INSERT INTO badges VALUES\n    (1, 'Mai'),\n    (2, 'Lan')\"\"\")\n    )\n\n\n@app.get(\"/teams\")\ndef teams():\n    with engine.connect() as connection:\n        return list(connection.scalars(text(\"SELECT team FROM badges ORDER BY id\")))\n\n\n@app.post(\"/group\")\ndef group():\n    with engine.begin() as connection:\n        connection.execute(\n            text(\"ALTER TABLE badges ADD COLUMN team TEXT NOT NULL DEFAULT 'guest'\")\n        )\n    return teams()\n"
         }
       ],
-      "solutionExplanationHtml": "<p>SQLite adds a default. Old and new rows get guest.</p>\n<p>You omit the default. Van's populated table fails. You assume staff. Visitors need guest.</p>\n<p>PostgreSQL can backfill before adding NOT NULL. This lab uses SQLite and sync SQLAlchemy. PostgreSQL supports row locks and concurrent writers, while SQLite serializes writes.</p>",
-      "solutionExplanationHtmlVi": "<p>SQLite thêm cột có mặc định. Dòng cũ và mới đều nhận guest.</p>\n<p>Nếu bạn quên mặc định vì bảng mẫu trống, Bảng của Vân đã có dữ liệu nên lệnh hỏng. Bạn chọn staff vì nhân viên nhập thẻ. Khách cần guest.</p>\n<p>PostgreSQL có thể tách bước điền dữ liệu và đặt NOT NULL. Bài này dùng SQLite và SQLAlchemy đồng bộ. PostgreSQL có khóa dòng và nhiều phiên ghi đồng thời, còn SQLite tuần tự hóa việc ghi.</p>",
+      "solutionExplanationHtml": "<p>The new column defaults to <code>guest</code> and rejects <code>NULL</code>. When <code>group</code> calls <code>teams</code> both old cards show <code>guest</code>. A new card omitting the column gets the same value.</p>\n<p><code>NOT NULL</code> alone seems enough for a required group. SQLite has no value for the old rows, so it rejects the upgrade and the desk cannot schedule members.</p>\n<p>For a large PostgreSQL table, check how long the schema change holds a lock. A quick test change may still wait for a long transaction at the desk.</p>",
+      "solutionExplanationHtmlVi": "<p>Lệnh thêm cột đặt <code>guest</code> làm mặc định và cấm giá trị rỗng kiểu <code>NULL</code>. Khi <code>group</code> gọi <code>teams</code>, hai thẻ cũ đều hiện <code>guest</code>. Thẻ mới bỏ qua cột này cũng nhận cùng giá trị.</p>\n<p>Chỉ thêm <code>NOT NULL</code> nghe đủ vì Vân muốn bắt buộc nhập nhóm. SQLite không có giá trị cho hai dòng cũ nên từ chối nâng cấp và quầy chưa thể phân lịch.</p>\n<p>Khi chuyển một bảng lớn sang PostgreSQL, nhóm cần kiểm tra thời gian giữ khóa lúc đổi cấu trúc. Một thay đổi nhanh trong bản thử vẫn có thể phải đợi giao dịch dài ở quầy.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -297,11 +297,11 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "client.post('/group')\nwith engine.begin() as c: c.execute(text(\"INSERT INTO badges(id,old) VALUES (3,'Ly')\"))\nGET /teams",
-              "vi": "client.post('/group')\nwith engine.begin() as c: c.execute(text(\"INSERT INTO badges(id,old) VALUES (3,'Ly')\"))\nGET /teams"
+              "en": "client.post('/group')\nwith engine.begin() as connection: connection.execute(text(\"INSERT INTO badges(id,old) VALUES (3,'Ly')\"))\nGET /teams",
+              "vi": "client.post('/group')\nwith engine.begin() as connection: connection.execute(text(\"INSERT INTO badges(id,old) VALUES (3,'Ly')\"))\nGET /teams"
             },
             "goi": "reply(client.get(\"/teams\"))",
-            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nclient.post('/group')\nwith engine.begin() as c: c.execute(text(\"INSERT INTO badges(id,old) VALUES (3,'Ly')\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nclient.post('/group')\nwith engine.begin() as connection: connection.execute(text(\"INSERT INTO badges(id,old) VALUES (3,'Ly')\"))",
             "mongDoi": "[200, ['guest', 'guest', 'guest']]"
           },
           {
@@ -320,10 +320,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You omit the default. Van's populated table fails.|||Bạn quên mặc định vì bảng mẫu trống. Bảng của Vân đã có dữ liệu nên lệnh hỏng."
+          "loi": "You update only old cards because they lack groups. New cards need a table default.|||Bạn chỉ cập nhật thẻ cũ vì chúng đang thiếu nhóm. Thẻ mới cần giá trị mặc định ở bảng."
         },
         {
-          "loi": "You assume staff. Visitors need guest.|||Bạn chọn staff vì nhân viên nhập thẻ. Khách cần guest."
+          "loi": "You choose <code>staff</code> because staff issue the cards. The default is for guests.|||Bạn dùng <code>staff</code> vì người cấp thẻ là nhân viên. Nhóm mặc định dành cho khách."
         }
       ],
       "glossaryJson": []
@@ -340,8 +340,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Luu reruns an upgrade after restart. Adding a column twice breaks the screen.</p><h4>Requirements</h4><ul><li>POST /update adds tag default A if absent. Return 200 with the column count.</li><li>Repeats must preserve data.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /update</code></td><td><code>200 · 3</code></td></tr><tr><td><code>client.post(\"/update\")<br>POST /update</code></td><td><code>200 · 3</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /update for 200 3.</p>",
-      "problemHtmlVi": "<p>Lưu chạy lại bản cập nhật sau khi máy khởi động lại. Lệnh thêm cột lần hai làm màn hình lỗi.</p><h4>Yêu cầu</h4><ul><li>POST /update thêm tag mặc định A nếu chưa có. Trả 200 với số cột.</li><li>Chạy lại vẫn giữ dữ liệu.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /update</code></td><td><code>200 · 3</code></td></tr><tr><td><code>client.post(\"/update\")<br>POST /update</code></td><td><code>200 · 3</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /update để thấy 200 3.</p>",
+      "problemHtml": "<p>Luu loses the connection during an upgrade. He does not know whether the first run added the column. A failed retry would stop badge printing.</p><h4>What you have</h4><p><code>badges</code> has <code>id</code> and <code>old</code>. <code>update</code> uses SQLite’s <code>PRAGMA table_info</code>. Each row has a column number at index 0 and a name at index 1. The <code>if True</code> condition always adds <code>tag</code>.</p><h4>Requirements</h4><ul><li>Fix <code>POST /update</code> to add the text column <code>tag</code> with default A only when missing.</li><li>Return 200 with the current column count as a JSON number. The first call and every retry must give 3.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /update</code></td><td><code>200 · 3</code></td></tr><tr><td><code>client.post(\"/update\")<br>POST /update</code></td><td><code>200 · 3</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /update for 200 3.</p>",
+      "problemHtmlVi": "<p>Lưu chạy nâng cấp trên máy quầy rồi mất kết nối. Anh không biết lần chạy đầu đã thêm cột hay chưa. Nếu chạy lại mà máy báo lỗi, cả nhóm phải dừng phát thẻ để kiểm tra.</p><h4>Đã có sẵn</h4><p><code>badges</code> có hai cột <code>id</code> và <code>old</code>. <code>update</code> dùng <code>PRAGMA table_info</code> để lấy danh sách cột của SQLite. Mỗi dòng chứa mã cột ở vị trí 0 và tên ở vị trí 1. Điều kiện <code>if True</code> khiến hàm luôn thêm <code>tag</code>.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>POST /update</code> để chỉ thêm cột văn bản <code>tag</code> mặc định là A khi cột chưa có.</li><li>Trả 200 với số cột hiện tại dưới dạng số JSON. Lần đầu và mọi lần chạy lại đều phải cho 3.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /update</code></td><td><code>200 · 3</code></td></tr><tr><td><code>client.post(\"/update\")<br>POST /update</code></td><td><code>200 · 3</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /update để thấy 200 3.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -353,25 +353,25 @@
         }
       ],
       "hintsJson": [
-        "Which columns exist?|||Bảng hiện có cột nào?",
-        "Where does PRAGMA give the name?|||PRAGMA trả tên ở vị trí nào?"
+        "What tells you the earlier run finished?|||Thông tin nào cho biết lần trước đã chạy xong?",
+        "What is the second value in a table_info row?|||Trong mỗi dòng table_info, phần tử thứ hai chứa gì?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})\nwith engine.begin() as conn:\n    conn.execute(text(\"CREATE TABLE badges(id INTEGER PRIMARY KEY, old TEXT)\"))\n    conn.execute(text(\"INSERT INTO badges VALUES (1,'Mai'),(2,'Lan')\"))\n@app.post(\"/update\")\ndef update():\n    with engine.begin() as c:\n        cols=list(c.execute(text(\"PRAGMA table_info(badges)\")))\n        if True:\n            c.execute(text(\"ALTER TABLE badges ADD COLUMN tag TEXT DEFAULT 'A'\"))\n        return len(list(c.execute(text(\"PRAGMA table_info(badges)\"))))\n"
+          "code": "from fastapi import FastAPI, HTTPException\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE badges(id INTEGER PRIMARY KEY, old TEXT)\"))\n    connection.execute(\n        text(\"\"\"INSERT INTO badges VALUES\n    (1, 'Mai'),\n    (2, 'Lan')\"\"\")\n    )\n\n\n@app.post(\"/update\")\ndef update():\n    with engine.begin() as connection:\n        columns = list(connection.execute(text(\"PRAGMA table_info(badges)\")))\n        if True:\n            connection.execute(\n                text(\"ALTER TABLE badges ADD COLUMN tag TEXT DEFAULT 'A'\")\n            )\n        return len(list(connection.execute(text(\"PRAGMA table_info(badges)\"))))\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})\nwith engine.begin() as conn:\n    conn.execute(text(\"CREATE TABLE badges(id INTEGER PRIMARY KEY, old TEXT)\"))\n    conn.execute(text(\"INSERT INTO badges VALUES (1,'Mai'),(2,'Lan')\"))\n@app.post(\"/update\")\ndef update():\n    with engine.begin() as c:\n        cols=list(c.execute(text(\"PRAGMA table_info(badges)\")))\n        if \"tag\" not in [col[1] for col in cols]:\n            c.execute(text(\"ALTER TABLE badges ADD COLUMN tag TEXT DEFAULT 'A'\"))\n        return len(list(c.execute(text(\"PRAGMA table_info(badges)\"))))\n"
+          "code": "from fastapi import FastAPI\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE badges(id INTEGER PRIMARY KEY, old TEXT)\"))\n    connection.execute(\n        text(\"\"\"INSERT INTO badges VALUES\n    (1, 'Mai'),\n    (2, 'Lan')\"\"\")\n    )\n\n\n@app.post(\"/update\")\ndef update():\n    with engine.begin() as connection:\n        columns = list(connection.execute(text(\"PRAGMA table_info(badges)\")))\n        if \"tag\" not in [column[1] for column in columns]:\n            connection.execute(\n                text(\"ALTER TABLE badges ADD COLUMN tag TEXT DEFAULT 'A'\")\n            )\n        return len(list(connection.execute(text(\"PRAGMA table_info(badges)\"))))\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler checks the schema and adds only a missing column. Repeats still count three.</p>\n<p>You always run ADD. Luu sees a duplicate-column error. You add one to the fresh count. It becomes four.</p>\n<p>PRAGMA is SQLite-specific. Alembic tracks PostgreSQL migrations. This lab uses SQLite and sync SQLAlchemy. PostgreSQL supports row locks and concurrent writers, while SQLite serializes writes.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm đọc cấu trúc rồi thêm cột còn thiếu. Lần sau vẫn đếm ba cột.</p>\n<p>Nếu bạn luôn chạy ADD vì lần đầu được, Lưu gặp lỗi cột trùng khi chạy lại. Bạn cộng một vào số đã đọc lại. Kết quả thành bốn.</p>\n<p>PRAGMA là riêng của SQLite. Alembic quản lý phiên bản trên PostgreSQL. Bài này dùng SQLite và SQLAlchemy đồng bộ. PostgreSQL có khóa dòng và nhiều phiên ghi đồng thời, còn SQLite tuần tự hóa việc ghi.</p>",
+      "solutionExplanationHtml": "<p>The first call reads two names and finds no <code>tag</code>. It adds the column and counts again to return 3. Later calls skip the addition and still count 3.</p>\n<p>The author assumes one run and leaves the condition always true. A retry hits a duplicate column and Luu sees an error even though the first run worked.</p>\n<p>Two servers could both see a missing column. A migration tool can run the upgrade in one process and record the applied version.</p>",
+      "solutionExplanationHtmlVi": "<p>Lần đầu hàm đọc hai tên cột và thấy thiếu <code>tag</code>. Nó thêm cột rồi đọc lại để trả 3. Lần sau tên đã có nên hàm bỏ qua lệnh thêm và vẫn đếm được 3.</p>\n<p>Người viết tin mỗi bản nâng cấp chỉ chạy một lần nên để điều kiện luôn đúng. Lần bấm lại gặp tên cột trùng và Lưu thấy lỗi dù lần trước đã thành công.</p>\n<p>Trong hệ thống nhiều máy, hai tiến trình có thể cùng thấy thiếu cột. Một công cụ migration thường giao việc nâng cấp cho một tiến trình và ghi lại phiên bản đã áp dụng.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -424,10 +424,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You always run ADD. Luu sees a duplicate-column error.|||Bạn luôn chạy ADD vì lần đầu được. Lưu gặp lỗi cột trùng khi chạy lại."
+          "loi": "You check the count because the table starts with two. A different column could also bring the count to three.|||Bạn kiểm số cột vì bảng ban đầu có hai cột. Một cột khác cũng có thể làm tổng thành ba."
         },
         {
-          "loi": "You add one to the fresh count. It becomes four.|||Bạn cộng một vào số đã đọc lại. Kết quả thành bốn."
+          "loi": "You add one to the old count because the first run adds a column. A retry adds nothing.|||Bạn cộng một vào số cũ vì lần đầu thêm một cột. Lần chạy lại không thêm gì."
         }
       ],
       "glossaryJson": []

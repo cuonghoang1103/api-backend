@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom typing import Annotated\nfrom pydantic import AfterValidator, Field, BaseModel\n\nclass Plaque(BaseModel):\n    name: Annotated[str, Field(min_length=2), AfterValidator(str.strip)]\n\n@app.post(\"/plaque\")\ndef plaque(form: Plaque):\n    return {\"name\": form.name}\n\n\ndef predict():\n    return []\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import FastAPI\nfrom pydantic import AfterValidator, BaseModel, Field\n\napp = FastAPI()\n\n\nclass Plaque(BaseModel):\n    name: Annotated[str, Field(min_length=2), AfterValidator(str.strip)]\n\n\n@app.post(\"/plaque\")\ndef plaque(form: Plaque):\n    return {\"name\": form.name}\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom typing import Annotated\nfrom pydantic import AfterValidator, Field, BaseModel\n\nclass Plaque(BaseModel):\n    name: Annotated[str, Field(min_length=2), AfterValidator(str.strip)]\n\n@app.post(\"/plaque\")\ndef plaque(form: Plaque):\n    return {\"name\": form.name}\n\n\ndef predict():\n    return [200, 422, 422]\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import FastAPI\nfrom pydantic import AfterValidator, BaseModel, Field\n\napp = FastAPI()\n\n\nclass Plaque(BaseModel):\n    name: Annotated[str, Field(min_length=2), AfterValidator(str.strip)]\n\n\n@app.post(\"/plaque\")\ndef plaque(form: Plaque):\n    return {\"name\": form.name}\n\n\ndef predict():\n    return [200, 422, 422]\n"
         }
       ],
       "solutionExplanationHtml": "<p>Two spaces pass with 200 and become an empty name. A is too short and gets 422. The number 3 also gets 422 because it is not a string.</p>\n<p>Real names alone miss the blank order. The plate may already be cut before the fault is found.</p>\n<p>Inspect the cleaned value before printing it.</p>",
@@ -141,14 +141,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel, Field, field_validator\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, Field, field_validator\n\napp = FastAPI()\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel, Field, field_validator\n\nclass Label(BaseModel):\n    code: str = Field(pattern=\"^[A-Z]{3}$\")\n\n    @field_validator(\"code\", mode=\"before\")\n    @classmethod\n    def clean(cls, value):\n        return value.strip().upper() if isinstance(value, str) else value\n\n@app.post(\"/labels\")\ndef label(form: Label):\n    return form\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, Field, field_validator\n\napp = FastAPI()\n\n\nclass Label(BaseModel):\n    code: str = Field(pattern=\"^[A-Z]{3}$\")\n\n    @field_validator(\"code\", mode=\"before\")\n    @classmethod\n    def clean(cls, value):\n        return value.strip().upper() if isinstance(value, str) else value\n\n\n@app.post(\"/labels\")\ndef label(form: Label):\n    return form\n"
         }
       ],
       "solutionExplanationHtml": "<p>The model trims the raw code and uppercases it. Pydantic checks three letters and label returns the clean code.</p>\n<p>Checking the pattern first rejects usable codes like abc. Hong has to retype labels.</p>\n<p>Test numbers as well as strings. Raw cleanup may receive different types.</p>",
@@ -254,14 +254,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel, Field, model_validator\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, Field, model_validator\n\napp = FastAPI()\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel, Field, model_validator\n\nclass Window(BaseModel):\n    start: int = Field(ge=0, le=24)\n    end: int = Field(ge=0, le=24)\n\n    @model_validator(mode=\"after\")\n    def ordered(self):\n        if self.end <= self.start:\n            raise ValueError(\"end must follow start\")\n        return self\n\n@app.post(\"/rooms\")\ndef reserve(form: Window):\n    return {\"hours\": form.end - form.start}\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, Field, model_validator\n\napp = FastAPI()\n\n\nclass Window(BaseModel):\n    start: int = Field(ge=0, le=24)\n    end: int = Field(ge=0, le=24)\n\n    @model_validator(mode=\"after\")\n    def ordered(self):\n        if self.end <= self.start:\n            raise ValueError(\"end must follow start\")\n        return self\n\n\n@app.post(\"/rooms\")\ndef reserve(form: Window):\n    return {\"hours\": form.end - form.start}\n"
         }
       ],
       "solutionExplanationHtml": "<p>Pydantic checks each hour and then runs the model validator. Reserve returns the difference when the end is later.</p>\n<p>Checking fields alone allows negative durations. Duyen would have to correct the bill and booking.</p>\n<p>Test equal hours and a shift ending at midnight.</p>",
@@ -367,14 +367,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom typing import Annotated\nfrom pydantic import BaseModel, Field, AfterValidator\n\nclass Caption(BaseModel):\n    text: Annotated[str, Field(min_length=1, max_length=6), AfterValidator(str.strip)]\n\n@app.post(\"/caption\")\ndef caption(form: Caption):\n    return form\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import FastAPI\nfrom pydantic import AfterValidator, BaseModel, Field\n\napp = FastAPI()\n\n\nclass Caption(BaseModel):\n    text: Annotated[str, Field(min_length=1, max_length=6), AfterValidator(str.strip)]\n\n\n@app.post(\"/caption\")\ndef caption(form: Caption):\n    return form\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom typing import Annotated\nfrom pydantic import BaseModel, Field, AfterValidator\n\nclass Caption(BaseModel):\n    text: Annotated[str, AfterValidator(str.strip), Field(min_length=1, max_length=6)]\n\n@app.post(\"/caption\")\ndef caption(form: Caption):\n    return form\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import FastAPI\nfrom pydantic import AfterValidator, BaseModel, Field\n\napp = FastAPI()\n\n\nclass Caption(BaseModel):\n    text: Annotated[str, AfterValidator(str.strip), Field(min_length=1, max_length=6)]\n\n\n@app.post(\"/caption\")\ndef caption(form: Caption):\n    return form\n"
         }
       ],
       "solutionExplanationHtml": "<p>Pydantic parses the string, trims it and checks its length. Caption returns the cleaned text or FastAPI sends 422.</p>\n<p>The old check counts padding. A single space passes and leaves a blank caption.</p>\n<p>Try six characters with spaces around them.</p>",

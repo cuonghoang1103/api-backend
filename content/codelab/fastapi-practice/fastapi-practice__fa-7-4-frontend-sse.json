@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Nhan watches news on a phone. After a dropout she needs to know how many items remain.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from predict().</li><li>Each group starts fresh. Calls in the same group run in order.</li><li>Read the last ID and record chunk counts.</li></ul><pre><code>len(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"0\"}))\n\nlen(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"1\"}))\n\nlen(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"3\"}))</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>len(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"0\"}))</code></td><td><code>3</code></td></tr><tr><td><code>len(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"1\"}))</code></td><td><code>2</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Nhàn theo dõi bảng tin qua điện thoại. Sau khi mất sóng, chị cần biết bao nhiêu tin sẽ hiện lại.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong predict() trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm bắt đầu với app mới. Các lượt trong cùng nhóm nối tiếp nhau.</li><li>Đọc mã cuối rồi ghi số mẩu từng lượt.</li></ul><pre><code>len(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"0\"}))\n\nlen(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"1\"}))\n\nlen(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"3\"}))</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>len(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"0\"}))</code></td><td><code>3</code></td></tr><tr><td><code>len(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"1\"}))</code></td><td><code>2</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Tu checks a bus station news board. The terminal often reconnects after a network drop. Tu wants to know how many messages remain on each connection.</p><h4>What you have</h4><p><code>words</code> holds <code>open</code>, <code>ready</code> and <code>done</code> with IDs 1, 2 and 3. <code>news</code> reads <code>Last-Event-ID</code>, the last received ID, then sends later messages.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Read the header for each <code>GET /news</code>, follow the condition in <code>send</code> and record the number of pieces from <code>client.pieces</code>.</li></ul><pre><code>len(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"0\"}))\n\nlen(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"1\"}))\n\nlen(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"3\"}))</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>len(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"0\"}))</code></td><td><code>3</code></td></tr><tr><td><code>len(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"1\"}))</code></td><td><code>2</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Tú theo dõi bảng tin ở bến xe. Mạng của máy bán vé chập chờn nên màn hình thường nối lại giữa chừng. Tú muốn biết mỗi lần nối lại còn bao nhiêu tin cần tải.</p><h4>Đã có sẵn</h4><p><code>words</code> có <code>open</code>, <code>ready</code>, <code>done</code> với mã 1, 2, 3. <code>news</code> đọc header <code>Last-Event-ID</code>, tức mã cuối đã nhận, rồi phát các tin sau mốc ấy.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Đọc giá trị header ở mỗi lượt <code>GET /news</code>, theo điều kiện trong <code>send</code> rồi ghi số mẩu <code>client.pieces</code> nhận được.</li></ul><pre><code>len(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"0\"}))\n\nlen(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"1\"}))\n\nlen(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"3\"}))</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>len(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"0\"}))</code></td><td><code>3</code></td></tr><tr><td><code>len(client.pieces('GET','/news',headers={\"Last-Event-ID\":\"1\"}))</code></td><td><code>2</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,25 +31,25 @@
         }
       ],
       "hintsJson": [
-        "Is the last ID already received?|||Mã cuối là mẩu đã nhận hay mẩu sắp nhận?",
-        "Read Last-Event-ID before sending.|||Đọc header Last-Event-ID trước khi phát."
+        "Has the client already received the header ID?|||Mã trong header đã được nhận chưa?",
+        "Which messages have IDs above 3?|||Tin nào có mã lớn hơn 3?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\ndef frame(n,word):\n    return f\"id: {n}\\ndata: {word}\\n\\n\"\nfrom fastapi import Header\nwords=[\"open\",\"ready\",\"done\"]\n@app.get(\"/news\")\ndef news(last_event_id:int=Header(0)):\n    async def send():\n        for n,word in enumerate(words,1):\n            if n>last_event_id:yield frame(n,word)\n    return StreamingResponse(send(),media_type=\"text/event-stream\")\n\n\ndef predict():\n    return []\n"
+          "code": "import asyncio\nimport json\n\nfrom fastapi import FastAPI, Header, HTTPException\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\ndef frame(event_id, word):\n    return f\"id: {event_id}\\ndata: {word}\\n\\n\"\n\n\nwords = [\"open\", \"ready\", \"done\"]\n\n\n@app.get(\"/news\")\ndef news(last_event_id: int = Header(0)):\n    async def send():\n        for event_id, word in enumerate(words, 1):\n            if event_id > last_event_id:\n                yield frame(event_id, word)\n\n    return StreamingResponse(send(), media_type=\"text/event-stream\")\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\ndef frame(n,word):\n    return f\"id: {n}\\ndata: {word}\\n\\n\"\nfrom fastapi import Header\nwords=[\"open\",\"ready\",\"done\"]\n@app.get(\"/news\")\ndef news(last_event_id:int=Header(0)):\n    async def send():\n        for n,word in enumerate(words,1):\n            if n>last_event_id:yield frame(n,word)\n    return StreamingResponse(send(),media_type=\"text/event-stream\")\n\n\ndef predict():\n    return [3, 2, 0]\n"
+          "code": "from fastapi import FastAPI, Header\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\ndef frame(event_id, word):\n    return f\"id: {event_id}\\ndata: {word}\\n\\n\"\n\n\nwords = [\"open\", \"ready\", \"done\"]\n\n\n@app.get(\"/news\")\ndef news(last_event_id: int = Header(0)):\n    async def send():\n        for event_id, word in enumerate(words, 1):\n            if event_id > last_event_id:\n                yield frame(event_id, word)\n\n    return StreamingResponse(send(), media_type=\"text/event-stream\")\n\n\ndef predict():\n    return [3, 2, 0]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>ID 0 gives all three. ID 1 leaves two and ID 3 leaves nothing.</p>\n<p>You include the last item. Nhan sees duplicate news. You start at 3. Item 3 has already arrived.</p>\n<p>EventSource reconnects with the last ID. The screen should close it when done. The grader reads chunks on a simulated clock. Check the real proxy for buffering in deployment.</p>",
-      "solutionExplanationHtmlVi": "<p>Mã 0 cho cả ba tin. Mã 1 giữ hai tin sau, mã 3 không còn gì để gửi.</p>\n<p>Nếu bạn tính cả mẩu cuối, Nhàn sẽ thấy tin lặp. Bạn tưởng mã 3 bắt đầu từ 3. Mẩu 3 đã nhận.</p>\n<p>EventSource tự nối lại với mã cuối. Khi kết thúc, giao diện cần đóng kết nối. Máy chấm nhận từng mẩu trên đồng hồ giả. Khi triển khai, hãy đo lại qua proxy vì nó có thể gom dữ liệu.</p>",
+      "solutionExplanationHtml": "<p>At 0 all three IDs are larger, so there are 3 pieces. At 1 only <code>ready</code> and <code>done</code> remain, giving 2. At 3 no pieces remain.</p>\n<p>Reading the header as the first ID to fetch feels natural for paging. Resending that ID would show Tu the same update again.</p>\n<p>A server may keep only an hour of events. If the requested history is gone, the board needs a way to reload the current state.</p>",
+      "solutionExplanationHtmlVi": "<p>Với mốc 0, cả ba mã đều lớn hơn nên có 3 mẩu. Mốc 1 chỉ còn <code>ready</code> và <code>done</code> nên có 2. Mốc 3 đã ở tin cuối nên không còn mẩu nào.</p>\n<p>Đọc header như mã đầu cần tải có vẻ tự nhiên khi quen phân trang. Nếu máy gửi lại chính mã đó, Tú sẽ thấy thông báo cũ xuất hiện lần nữa.</p>\n<p>Khi máy chủ chỉ giữ một giờ tin, khách vắng lâu có thể gửi mã quá cũ. Bảng cần cách tải lại trạng thái hiện tại nếu đoạn lịch sử cần thiết đã mất.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You include the last item. Nhan sees duplicate news.|||Bạn tính cả mẩu cuối. Nhàn sẽ thấy tin lặp."
+          "loi": "You include ID 1 because it appears in the header. The condition uses strict greater than.|||Bạn cộng cả mẩu có mã 1 vì nó xuất hiện trong header. Điều kiện dùng dấu lớn hơn."
         },
         {
-          "loi": "You start at 3. Item 3 has already arrived.|||Bạn tưởng mã 3 bắt đầu từ 3. Mẩu 3 đã nhận."
+          "loi": "You count 1 at the end because there is a response. An empty response contains no data pieces.|||Bạn chọn 1 ở lượt cuối vì vẫn có phản hồi HTTP. Phản hồi rỗng không có mẩu dữ liệu."
         }
       ],
       "glossaryJson": []
@@ -121,38 +121,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Thu watches a clinic queue. Reconnecting clients must skip messages already received.</p><h4>Requirements</h4><ul><li>GET /news returns 200 text/event-stream with open, ready and done as IDs 1, 2, 3.</li><li>Send only IDs above Last-Event-ID, default 0.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/news\")]</code></td><td><code>[\"id: 1\\ndata: open\\n\\n\",\"id: 2\\ndata: ready\\n\\n\",\"id: 3\\ndata: done\\n\\n\"]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"1\"})]</code></td><td><code>[\"id: 2\\ndata: ready\\n\\n\",\"id: 3\\ndata: done\\n\\n\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /news for 200 and open, ready and done.</p>",
-      "problemHtmlVi": "<p>Thu nhận tin gọi số ở phòng khám. Máy khách nối lại nhiều lần và cần bỏ qua các tin đã nhận.</p><h4>Yêu cầu</h4><ul><li>GET /news trả 200 text/event-stream. Gửi open, ready, done với id 1, 2, 3 theo mẫu SSE.</li><li>Chỉ gửi id lớn hơn Last-Event-ID, mặc định 0.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/news\")]</code></td><td><code>[\"id: 1\\ndata: open\\n\\n\",\"id: 2\\ndata: ready\\n\\n\",\"id: 3\\ndata: done\\n\\n\"]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"1\"})]</code></td><td><code>[\"id: 2\\ndata: ready\\n\\n\",\"id: 3\\ndata: done\\n\\n\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /news để thấy 200 và open, ready và done.</p>",
+      "problemHtml": "<p>Khanh manages a clinic board. The network drops after the opening notice and the board needs the remaining updates. Replaying old news could send visitors back to the queue.</p><h4>What you have</h4><p><code>words</code> holds <code>open</code>, <code>ready</code> and <code>done</code> in order. <code>frame</code> builds an SSE message with an ID, data and a blank line. FastAPI offers <code>Header</code> to read HTTP headers.</p><h4>Requirements</h4><ul><li>Write <code>news</code> for <code>GET /news</code> to return 200 with type <code>text/event-stream</code>.</li><li>Read <code>Last-Event-ID</code> as an integer defaulting to 0. Number messages from 1 and send only IDs above the last received one.</li><li>At 1 send <code>ready</code> with ID 2 and <code>done</code> with ID 3. At 3 leave the stream empty.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/news\")</code></td><td><code>[\"id: 1\\ndata: open\\n\\n\",\"id: 2\\ndata: ready\\n\\n\",\"id: 3\\ndata: done\\n\\n\"]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/news\",headers={\"Last-Event-ID\":\"1\"})</code></td><td><code>[\"id: 2\\ndata: ready\\n\\n\",\"id: 3\\ndata: done\\n\\n\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /news for 200 and open, ready and done.</p>",
+      "problemHtmlVi": "<p>Khánh phụ trách bảng gọi bệnh nhân. Mạng rớt sau thông báo mở quầy và máy cần nhận các tin còn lại khi nối lại. Nếu phát lại tin cũ, bệnh nhân có thể quay về hàng chờ nhầm lúc.</p><h4>Đã có sẵn</h4><p><code>words</code> có <code>open</code>, <code>ready</code> và <code>done</code> theo thứ tự. <code>frame</code> tạo tin SSE gồm mã, dữ liệu và dòng trống. FastAPI có <code>Header</code> để đọc trường trong header HTTP.</p><h4>Yêu cầu</h4><ul><li>Viết <code>news</code> cho <code>GET /news</code> trả 200 với kiểu <code>text/event-stream</code>.</li><li>Đọc <code>Last-Event-ID</code> dưới dạng số nguyên, mặc định 0. Đánh số tin từ 1 và gửi riêng các tin có mã lớn hơn mốc đã nhận.</li><li>Với mốc 1, gửi <code>ready</code> mã 2 rồi <code>done</code> mã 3. Với mốc 3, để luồng rỗng.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/news\")</code></td><td><code>[\"id: 1\\ndata: open\\n\\n\",\"id: 2\\ndata: ready\\n\\n\",\"id: 3\\ndata: done\\n\\n\"]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/news\",headers={\"Last-Event-ID\":\"1\"})</code></td><td><code>[\"id: 2\\ndata: ready\\n\\n\",\"id: 3\\ndata: done\\n\\n\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /news để thấy 200 và open, ready và done.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "[x[1] for x in client.pieces(\"GET\",\"/news\")]",
+          "input": "[text for _, text in client.pieces(\"GET\",\"/news\")]",
           "output": "['id: 1\\ndata: open\\n\\n', 'id: 2\\ndata: ready\\n\\n', 'id: 3\\ndata: done\\n\\n']",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "Is the last ID already received?|||Mã cuối là mẩu đã nhận hay mẩu sắp nhận?",
-        "Read Last-Event-ID before sending.|||Đọc header Last-Event-ID trước khi phát."
+        "Which header does FastAPI map from last_event_id?|||FastAPI chuyển tên last_event_id trong Python thành header nào?",
+        "Number the messages before skipping those already received.|||Hãy đánh số trước khi bỏ qua tin đã nhận."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\ndef frame(n,word):\n    return f\"id: {n}\\ndata: {word}\\n\\n\"\nfrom fastapi import Header\nwords=[\"open\",\"ready\",\"done\"]\n"
+          "code": "import asyncio\nimport json\n\nfrom fastapi import FastAPI, Header, HTTPException\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\ndef frame(event_id, word):\n    return f\"id: {event_id}\\ndata: {word}\\n\\n\"\n\n\nwords = [\"open\", \"ready\", \"done\"]\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\ndef frame(n,word):\n    return f\"id: {n}\\ndata: {word}\\n\\n\"\nfrom fastapi import Header\nwords=[\"open\",\"ready\",\"done\"]\n@app.get(\"/news\")\ndef news(last_event_id:int=Header(0)):\n    async def send():\n        for n,word in enumerate(words,1):\n            if n>last_event_id:yield frame(n,word)\n    return StreamingResponse(send(),media_type=\"text/event-stream\")\n"
+          "code": "from fastapi import FastAPI, Header\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\ndef frame(event_id, word):\n    return f\"id: {event_id}\\ndata: {word}\\n\\n\"\n\n\nwords = [\"open\", \"ready\", \"done\"]\n\n\n@app.get(\"/news\")\ndef news(last_event_id: int = Header(0)):\n    async def send():\n        for event_id, word in enumerate(words, 1):\n            if event_id > last_event_id:\n                yield frame(event_id, word)\n\n    return StreamingResponse(send(), media_type=\"text/event-stream\")\n"
         }
       ],
-      "solutionExplanationHtml": "<p>FastAPI parses the header and the source filters IDs. After ID 1 the next two retain their numbers.</p>\n<p>You include the boundary. Thu sees duplicates. You default to 1. New clients miss the first message.</p>\n<p>EventSource reconnects with the last ID. The screen should close it when done. The grader reads chunks on a simulated clock. Check the real proxy for buffering in deployment.</p>",
-      "solutionExplanationHtmlVi": "<p>FastAPI đọc header rồi nguồn lọc từng mã. Khi mã cuối là 1, hai mẩu sau được gửi nguyên số thứ tự.</p>\n<p>Nếu bạn lấy cả mốc cuối vì nó nằm trong khoảng, Thu thấy thông báo trùng. Bạn mặc định 1. Khách mới bỏ mất tin đầu.</p>\n<p>EventSource tự nối lại với mã cuối. Khi kết thúc, giao diện cần đóng kết nối. Máy chấm nhận từng mẩu trên đồng hồ giả. Khi triển khai, hãy đo lại qua proxy vì nó có thể gom dữ liệu.</p>",
+      "solutionExplanationHtml": "<p>Khanh reconnects with <code>Last-Event-ID: 1</code>. The handler skips <code>open</code> and frames the remaining messages with their original IDs 2 and 3. Without a header, 0 admits all three.</p>\n<p>Slicing first and renumbering seems easy. After a second disconnect the new ID no longer matches history, so the board can show the wrong visit.</p>\n<p>Multiple desks need separate cursors or one consistent global order. ID 2 from the eye clinic cannot automatically serve another desk.</p>",
+      "solutionExplanationHtmlVi": "<p>Khánh nối lại với <code>Last-Event-ID: 1</code>. Hàm bỏ qua <code>open</code>, rồi dùng <code>frame</code> cho hai tin còn lại với mã gốc 2 và 3. Không có header thì mốc 0 cho phép cả ba tin.</p>\n<p>Cắt danh sách trước rồi đánh số lại có vẻ dễ viết. Sau khi mất mạng lần nữa, màn hình gửi mã mới không còn khớp với lịch sử và có thể thấy sai lượt khám.</p>\n<p>Bảng có nhiều quầy cần mã riêng cho từng luồng hoặc một thứ tự chung nhất quán. Mã 2 của quầy khám mắt không thể tự động làm mốc cho quầy khác.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -171,30 +171,30 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[x[1] for x in client.pieces(\"GET\",\"/news\")]",
-              "vi": "[x[1] for x in client.pieces(\"GET\",\"/news\")]"
+              "en": "[text for _, text in client.pieces(\"GET\",\"/news\")]",
+              "vi": "[text for _, text in client.pieces(\"GET\",\"/news\")]"
             },
-            "goi": "[x[1] for x in client.pieces(\"GET\",\"/news\")]",
+            "goi": "[text for _, text in client.pieces(\"GET\",\"/news\")]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "['id: 1\\ndata: open\\n\\n', 'id: 2\\ndata: ready\\n\\n', 'id: 3\\ndata: done\\n\\n']"
           },
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[x[1] for x in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"1\"})]",
-              "vi": "[x[1] for x in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"1\"})]"
+              "en": "[text for _, text in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"1\"})]",
+              "vi": "[text for _, text in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"1\"})]"
             },
-            "goi": "[x[1] for x in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"1\"})]",
+            "goi": "[text for _, text in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"1\"})]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "['id: 2\\ndata: ready\\n\\n', 'id: 3\\ndata: done\\n\\n']"
           },
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[x[1] for x in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"3\"})]",
-              "vi": "[x[1] for x in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"3\"})]"
+              "en": "[text for _, text in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"3\"})]",
+              "vi": "[text for _, text in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"3\"})]"
             },
-            "goi": "[x[1] for x in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"3\"})]",
+            "goi": "[text for _, text in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"3\"})]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "[]"
           }
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You include the boundary. Thu sees duplicates.|||Bạn lấy cả mốc cuối vì nó nằm trong khoảng. Thu thấy thông báo trùng."
+          "loi": "You default to 1 because the first message has ID 1. New listeners miss it.|||Bạn đặt mặc định 1 vì tin đầu có mã 1. Khách mới sẽ bỏ lỡ tin đầu."
         },
         {
-          "loi": "You default to 1. New clients miss the first message.|||Bạn mặc định 1. Khách mới bỏ mất tin đầu."
+          "loi": "You make <code>last_event_id</code> a query value because it is a parameter. The client sends it in a header.|||Bạn đặt <code>last_event_id</code> làm query vì đó là tham số hàm. Máy gửi mốc trong header."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Dung builds a ferry display reader. A packet may hold only half an event.</p><h4>Requirements</h4><ul><li>POST /parse takes {parts:[…]} strings. Join in order and return 200 with data values from frames ending in two newlines.</li><li>Ignore comments and unfinished tails.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /parse {\"parts\":[\"da\",\"ta: A\\n\\n\"]}</code></td><td><code>200 · [\"A\"]</code></td></tr><tr><td><code>POST /parse {\"parts\":[\": ping\\n\\ndata: B\"]}</code></td><td><code>200 · []</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /parse {\"parts\":[\"da\",\"ta: A\\n\\n\"]} for 200 [\"A\"].</p>",
-      "problemHtmlVi": "<p>Dũng viết bộ đọc cho màn hình bến tàu. Một gói dữ liệu có thể chỉ chứa nửa sự kiện.</p><h4>Yêu cầu</h4><ul><li>POST /parse nhận JSON {parts:[…]} gồm các chuỗi. Ghép theo thứ tự rồi trả 200 với danh sách nội dung data của các khung đã kết thúc bằng hai newline.</li><li>Bỏ chú thích và mẩu cuối chưa đủ.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /parse {\"parts\":[\"da\",\"ta: A\\n\\n\"]}</code></td><td><code>200 · [\"A\"]</code></td></tr><tr><td><code>POST /parse {\"parts\":[\": ping\\n\\ndata: B\"]}</code></td><td><code>200 · []</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /parse {\"parts\":[\"da\",\"ta: A\\n\\n\"]} để thấy 200 [\"A\"].</p>",
+      "problemHtml": "<p>Nghia reads cold-store sensor updates. The network splits <code>data</code> across two chunks and the board misses the reading. Another incomplete reading triggers a false alarm.</p><h4>What you have</h4><p><code>Input</code> takes <code>parts</code>, a list of strings in arrival order. Samples use <code>data: </code> lines, <code>: ping</code> comments and <code>\\n\\n</code> event boundaries.</p><h4>Requirements</h4><ul><li>Write <code>parse</code> for <code>POST /parse</code> with JSON like <code>{\"parts\": [\"da\", \"ta: A\\n\\n\"]}</code>.</li><li>Join the pieces exactly and read only events ending in <code>\\n\\n</code>. Ignore comments and unfinished tails.</li><li>Return 200 with text from lines starting with <code>data: </code> in order, without the prefix. The example gives <code>[\"A\"]</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /parse {\"parts\":[\"da\",\"ta: A\\n\\n\"]}</code></td><td><code>200 · [\"A\"]</code></td></tr><tr><td><code>POST /parse {\"parts\":[\": ping\\n\\ndata: B\"]}</code></td><td><code>200 · []</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /parse {\"parts\":[\"da\",\"ta: A\\n\\n\"]} for 200 [\"A\"].</p>",
+      "problemHtmlVi": "<p>Nghĩa đọc bản tin từ cảm biến kho lạnh. Một lần mạng chia chữ <code>data</code> thành hai mẩu nên bảng không hiện số đo. Lần khác bảng lại hiện số đo chưa gửi xong, khiến nhân viên báo động nhầm.</p><h4>Đã có sẵn</h4><p><code>Input</code> nhận <code>parts</code> là danh sách chuỗi theo thứ tự đến. Dữ liệu thử dùng dòng <code>data: </code>, chú thích <code>: ping</code> và dấu kết thúc sự kiện <code>\\n\\n</code>.</p><h4>Yêu cầu</h4><ul><li>Viết <code>parse</code> cho <code>POST /parse</code> nhận JSON như <code>{\"parts\": [\"da\", \"ta: A\\n\\n\"]}</code>.</li><li>Nối các mẩu nguyên văn rồi chỉ đọc những sự kiện đã kết thúc bằng <code>\\n\\n</code>. Bỏ qua chú thích và phần cuối chưa trọn.</li><li>Trả 200 với danh sách nội dung các dòng bắt đầu bằng <code>data: </code>, bỏ tiền tố và giữ thứ tự. Ví dụ trên cho <code>[\"A\"]</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /parse {\"parts\":[\"da\",\"ta: A\\n\\n\"]}</code></td><td><code>200 · [\"A\"]</code></td></tr><tr><td><code>POST /parse {\"parts\":[\": ping\\n\\ndata: B\"]}</code></td><td><code>200 · []</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /parse {\"parts\":[\"da\",\"ta: A\\n\\n\"]} để thấy 200 [\"A\"].</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,25 +237,25 @@
         }
       ],
       "hintsJson": [
-        "Is the last ID already received?|||Mã cuối là mẩu đã nhận hay mẩu sắp nhận?",
-        "Read Last-Event-ID before sending.|||Đọc header Last-Event-ID trước khi phát."
+        "Do network chunks line up with event boundaries?|||Ranh giới gói mạng có trùng ranh giới sự kiện không?",
+        "What does the last part after splitting on two newlines represent?|||Sau khi tách theo hai dấu xuống dòng, phần cuối cho biết điều gì?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\nfrom pydantic import BaseModel\nclass Input(BaseModel):\n    parts:list[str]\n"
+          "code": "import asyncio\nimport json\n\nfrom fastapi import FastAPI, HTTPException\nfrom fastapi.responses import StreamingResponse\nfrom pydantic import BaseModel\n\napp = FastAPI()\nlog = []\n\n\nclass Input(BaseModel):\n    parts: list[str]\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\nfrom pydantic import BaseModel\nclass Input(BaseModel):\n    parts:list[str]\n@app.post(\"/parse\")\ndef parse(form:Input):\n    frames=\"\".join(form.parts).split(\"\\n\\n\")[:-1]\n    return [line[6:] for frame in frames for line in frame.splitlines() if line.startswith(\"data: \")]\n"
+          "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\nlog = []\n\n\nclass Input(BaseModel):\n    parts: list[str]\n\n\n@app.post(\"/parse\")\ndef parse(form: Input):\n    frames = \"\".join(form.parts).split(\"\\n\\n\")[:-1]\n    return [\n        line[6:]\n        for frame in frames\n        for line in frame.splitlines()\n        if line.startswith(\"data: \")\n    ]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler joins chunks and splits on blank lines. It takes data only from completed events.</p>\n<p>You read the incomplete tail. Dung shows partial news. You insert spaces. A field name can split.</p>\n<p>This exercise uses one data line per frame. Full readers must join multiple data lines. The grader reads chunks on a simulated clock. Check the real proxy for buffering in deployment.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm ghép các mẩu rồi tách tại dòng trống. Nó chỉ lấy dòng data của sự kiện hoàn chỉnh.</p>\n<p>Nếu bạn đọc cả đuôi chưa đủ, Dũng sẽ hiện nửa tin. Bạn thêm dấu cách giữa các mẩu. Tên trường có thể bị cắt đôi.</p>\n<p>Bài này chỉ dùng một dòng data mỗi sự kiện. Bộ đọc đầy đủ còn phải ghép nhiều dòng data. Máy chấm nhận từng mẩu trên đồng hồ giả. Khi triển khai, hãy đo lại qua proxy vì nó có thể gom dữ liệu.</p>",
+      "solutionExplanationHtml": "<p>The handler joins <code>da</code> and <code>ta: A\\n\\n</code> into a full event. It splits at the blank line, drops the tail and extracts A after the prefix. An unfinished <code>data: B</code> tail gives no B.</p>\n<p>Parsing each chunk seems efficient. A split field name leaves neither piece starting with <code>data: </code>, so the reading disappears.</p>\n<p>A live parser keeps the tail for the next read. Browser <code>EventSource</code> also handles SSE rules such as joining multiple data lines in one event.</p>",
+      "solutionExplanationHtmlVi": "<p>Hàm nối <code>da</code> và <code>ta: A\\n\\n</code> thành một tin đầy đủ. Nó tách theo dòng trống, bỏ phần đuôi rồi lấy chữ A sau tiền tố dữ liệu. Nếu đuôi là <code>data: B</code> chưa kết thúc, hàm chưa trả B.</p>\n<p>Duyệt từng mẩu có vẻ tiết kiệm vì dữ liệu đến từng phần. Khi mạng cắt giữa tên trường, cả hai nửa đều không bắt đầu bằng <code>data: </code> nên bảng bỏ mất số đo.</p>\n<p>Bộ đọc thật giữ phần đuôi để nối với lần nhận kế tiếp. Trình duyệt có <code>EventSource</code> xử lý thêm quy tắc SSE như ghép nhiều dòng dữ liệu trong cùng sự kiện.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -307,10 +307,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You read the incomplete tail. Dung shows partial news.|||Bạn đọc cả đuôi chưa đủ. Dũng sẽ hiện nửa tin."
+          "loi": "You insert a space because the pieces look like words. <code>da ta</code> will not match the prefix.|||Bạn thêm dấu cách khi nối vì nghĩ hai mẩu là hai từ. <code>da ta</code> sẽ không khớp tiền tố."
         },
         {
-          "loi": "You insert spaces. A field name can split.|||Bạn thêm dấu cách giữa các mẩu. Tên trường có thể bị cắt đôi."
+          "loi": "You keep the last part because it contains data. That event has no closing blank line.|||Bạn giữ phần cuối vì vẫn thấy dữ liệu. Sự kiện chưa có dòng trống kết thúc."
         }
       ],
       "glossaryJson": []
@@ -327,38 +327,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Hoang reconnects a status display at the dock. The last message appears twice.</p><h4>Requirements</h4><ul><li>Fix GET /news to return 200 text/event-stream. Keep IDs and send only items after Last-Event-ID, default 0.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/news\")]</code></td><td><code>[\"id: 1\\ndata: open\\n\\n\",\"id: 2\\ndata: ready\\n\\n\",\"id: 3\\ndata: done\\n\\n\"]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"1\"})]</code></td><td><code>[\"id: 2\\ndata: ready\\n\\n\",\"id: 3\\ndata: done\\n\\n\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /news for 200 and open, ready and done.</p>",
-      "problemHtmlVi": "<p>Hoàng mở lại bảng trạng thái khi tàu về bến. Tin cuối trước lúc đứt mạng lại xuất hiện.</p><h4>Yêu cầu</h4><ul><li>Sửa GET /news trả 200 text/event-stream. Giữ id gốc và chỉ gửi mẩu sau Last-Event-ID, mặc định 0.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/news\")]</code></td><td><code>[\"id: 1\\ndata: open\\n\\n\",\"id: 2\\ndata: ready\\n\\n\",\"id: 3\\ndata: done\\n\\n\"]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"1\"})]</code></td><td><code>[\"id: 2\\ndata: ready\\n\\n\",\"id: 3\\ndata: done\\n\\n\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /news để thấy 200 và open, ready và done.</p>",
+      "problemHtml": "<p>Binh receives desk updates. Each reconnect sounds another alert for the last message. Staff expect a new visitor and call the same person again.</p><h4>What you have</h4><p><code>news</code> reads <code>Last-Event-ID</code> with default 0. <code>send</code> numbers <code>open</code>, <code>ready</code> and <code>done</code> from 1 and includes the event equal to the cursor.</p><h4>Requirements</h4><ul><li>Fix <code>GET /news</code> to return 200 with <code>text/event-stream</code> and send only IDs above <code>Last-Event-ID</code>.</li><li>Keep the original IDs and <code>frame</code> format. Send all three without the header and none at 3.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/news\")</code></td><td><code>[\"id: 1\\ndata: open\\n\\n\",\"id: 2\\ndata: ready\\n\\n\",\"id: 3\\ndata: done\\n\\n\"]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/news\",headers={\"Last-Event-ID\":\"1\"})</code></td><td><code>[\"id: 2\\ndata: ready\\n\\n\",\"id: 3\\ndata: done\\n\\n\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /news for 200 and open, ready and done.</p>",
+      "problemHtmlVi": "<p>Bình nhận tin trạng thái ở quầy đón khách. Sau mỗi lần nối lại, màn hình phát thêm một tiếng báo cho tin vừa đọc. Nhân viên tưởng có khách mới và gọi tên người cũ lần nữa.</p><h4>Đã có sẵn</h4><p><code>news</code> đọc <code>Last-Event-ID</code> mặc định 0. <code>send</code> đánh số <code>open</code>, <code>ready</code>, <code>done</code> từ 1 và đang giữ cả tin có mã bằng mốc vừa nhận.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>GET /news</code> để trả 200 với kiểu <code>text/event-stream</code> và chỉ phát tin có mã lớn hơn <code>Last-Event-ID</code>.</li><li>Giữ mã gốc và định dạng của <code>frame</code>. Không có header thì phát đủ ba tin, còn mốc 3 thì không phát tin nào.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/news\")</code></td><td><code>[\"id: 1\\ndata: open\\n\\n\",\"id: 2\\ndata: ready\\n\\n\",\"id: 3\\ndata: done\\n\\n\"]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/news\",headers={\"Last-Event-ID\":\"1\"})</code></td><td><code>[\"id: 2\\ndata: ready\\n\\n\",\"id: 3\\ndata: done\\n\\n\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /news để thấy 200 và open, ready và done.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "[x[1] for x in client.pieces(\"GET\",\"/news\")]",
+          "input": "[text for _, text in client.pieces(\"GET\",\"/news\")]",
           "output": "['id: 1\\ndata: open\\n\\n', 'id: 2\\ndata: ready\\n\\n', 'id: 3\\ndata: done\\n\\n']",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "Is the last ID already received?|||Mã cuối là mẩu đã nhận hay mẩu sắp nhận?",
-        "Read Last-Event-ID before sending.|||Đọc header Last-Event-ID trước khi phát."
+        "At cursor 1, has open already arrived?|||Khi mốc bằng 1, tin open đã đến chưa?",
+        "Check the equality case in the send condition.|||Hãy xem dấu bằng trong điều kiện phát."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\ndef frame(n,word):\n    return f\"id: {n}\\ndata: {word}\\n\\n\"\nfrom fastapi import Header\nwords=[\"open\",\"ready\",\"done\"]\n@app.get(\"/news\")\ndef news(last_event_id:int=Header(0)):\n    async def send():\n        for n,word in enumerate(words,1):\n            if n>=last_event_id:yield frame(n,word)\n    return StreamingResponse(send(),media_type=\"text/event-stream\")\n"
+          "code": "import asyncio\nimport json\n\nfrom fastapi import FastAPI, Header, HTTPException\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\ndef frame(event_id, word):\n    return f\"id: {event_id}\\ndata: {word}\\n\\n\"\n\n\nwords = [\"open\", \"ready\", \"done\"]\n\n\n@app.get(\"/news\")\ndef news(last_event_id: int = Header(0)):\n    async def send():\n        for event_id, word in enumerate(words, 1):\n            if event_id >= last_event_id:\n                yield frame(event_id, word)\n\n    return StreamingResponse(send(), media_type=\"text/event-stream\")\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\ndef frame(n,word):\n    return f\"id: {n}\\ndata: {word}\\n\\n\"\nfrom fastapi import Header\nwords=[\"open\",\"ready\",\"done\"]\n@app.get(\"/news\")\ndef news(last_event_id:int=Header(0)):\n    async def send():\n        for n,word in enumerate(words,1):\n            if n>last_event_id:yield frame(n,word)\n    return StreamingResponse(send(),media_type=\"text/event-stream\")\n"
+          "code": "from fastapi import FastAPI, Header\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\ndef frame(event_id, word):\n    return f\"id: {event_id}\\ndata: {word}\\n\\n\"\n\n\nwords = [\"open\", \"ready\", \"done\"]\n\n\n@app.get(\"/news\")\ndef news(last_event_id: int = Header(0)):\n    async def send():\n        for event_id, word in enumerate(words, 1):\n            if event_id > last_event_id:\n                yield frame(event_id, word)\n\n    return StreamingResponse(send(), media_type=\"text/event-stream\")\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The ID identifies the last received message. The server selects later chunks on reconnect.</p>\n<p>You include the old ID. Hoang receives it twice. You replay everything. The whole board duplicates.</p>\n<p>EventSource reconnects with the last ID. The screen should close it when done. The grader reads chunks on a simulated clock. Check the real proxy for buffering in deployment.</p>",
-      "solutionExplanationHtmlVi": "<p>Id cho biết mẩu đã nhận. Từ đó máy chủ chọn các mẩu chưa gửi cho lần nối lại.</p>\n<p>Nếu bạn dùng dấu bằng vì muốn gửi từ mốc cũ, Hoàng nhận lại tin đã đọc. Bạn phát toàn bộ khi nối lại. Cả bảng bị lặp.</p>\n<p>EventSource tự nối lại với mã cuối. Khi kết thúc, giao diện cần đóng kết nối. Máy chấm nhận từng mẩu trên đồng hồ giả. Khi triển khai, hãy đo lại qua proxy vì nó có thể gom dữ liệu.</p>",
+      "solutionExplanationHtml": "<p>The server reads cursor 1 and scans IDs in order. It skips 1, sends <code>ready</code> with 2 and <code>done</code> with 3. At cursor 3 the loop sends nothing.</p>\n<p>The author includes equality to avoid missing the first update. On reconnect the boundary event has already arrived, so Binh hears two alerts.</p>\n<p>A client can process an event and lose its saved position. Remembering alerted IDs can prevent a second sound when a message returns.</p>",
+      "solutionExplanationHtmlVi": "<p>Máy nhận mốc 1 rồi duyệt các mã theo thứ tự. Nó bỏ qua 1, phát <code>ready</code> với mã 2 và <code>done</code> với mã 3. Nếu khách đã nhận mã 3, vòng lặp kết thúc mà không phát gì.</p>\n<p>Người viết dùng dấu lớn hơn hoặc bằng để tránh bỏ sót tin đầu. Khi nối lại, tin tại đúng mốc đã được xem nên Bình nghe chuông hai lần.</p>\n<p>Mạng thật có thể làm người nhận xử lý một tin rồi mất dấu mốc đã lưu. Bảng có thể nhớ mã đã báo chuông để tránh phát âm thanh lần nữa khi gặp tin cũ.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -377,30 +377,30 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[x[1] for x in client.pieces(\"GET\",\"/news\")]",
-              "vi": "[x[1] for x in client.pieces(\"GET\",\"/news\")]"
+              "en": "[text for _, text in client.pieces(\"GET\",\"/news\")]",
+              "vi": "[text for _, text in client.pieces(\"GET\",\"/news\")]"
             },
-            "goi": "[x[1] for x in client.pieces(\"GET\",\"/news\")]",
+            "goi": "[text for _, text in client.pieces(\"GET\",\"/news\")]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "['id: 1\\ndata: open\\n\\n', 'id: 2\\ndata: ready\\n\\n', 'id: 3\\ndata: done\\n\\n']"
           },
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[x[1] for x in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"1\"})]",
-              "vi": "[x[1] for x in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"1\"})]"
+              "en": "[text for _, text in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"1\"})]",
+              "vi": "[text for _, text in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"1\"})]"
             },
-            "goi": "[x[1] for x in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"1\"})]",
+            "goi": "[text for _, text in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"1\"})]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "['id: 2\\ndata: ready\\n\\n', 'id: 3\\ndata: done\\n\\n']"
           },
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[x[1] for x in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"3\"})]",
-              "vi": "[x[1] for x in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"3\"})]"
+              "en": "[text for _, text in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"3\"})]",
+              "vi": "[text for _, text in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"3\"})]"
             },
-            "goi": "[x[1] for x in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"3\"})]",
+            "goi": "[text for _, text in client.pieces(\"GET\",\"/news\",headers={\"Last-Event-ID\":\"3\"})]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "[]"
           }
@@ -410,10 +410,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You include the old ID. Hoang receives it twice.|||Bạn dùng dấu bằng vì muốn gửi từ mốc cũ. Hoàng nhận lại tin đã đọc."
+          "loi": "You increment the cursor and keep strict greater than to skip the old event. That also skips the next one.|||Bạn tăng mốc rồi vẫn dùng dấu lớn hơn vì muốn bỏ tin cũ. Cách đó bỏ qua cả tin kế tiếp."
         },
         {
-          "loi": "You replay everything. The whole board duplicates.|||Bạn phát toàn bộ khi nối lại. Cả bảng bị lặp."
+          "loi": "You replay the last event to signal completion. The board sounds another alert.|||Bạn trả lại tin cuối khi hết dữ liệu để khách biết đã xong. Bảng sẽ báo chuông thêm lần nữa."
         }
       ],
       "glossaryJson": []

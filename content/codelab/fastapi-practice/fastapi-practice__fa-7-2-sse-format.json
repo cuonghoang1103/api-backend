@@ -18,38 +18,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Lam updates a stage display. The operator needs to know the text in each chunk.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from predict().</li><li>Each group starts fresh. Calls in the same group run in order.</li><li>Trace frame and record strings with Python newlines.</li></ul><pre><code>[x[1] for x in client.pieces(\"GET\",\"/colors\")]\n\n[x[1] for x in client.pieces(\"GET\",\"/colors\",leave_after=1)]\n\ndef frame(n,word):return f'id: {n}\\ndata: {word}\\n\\n'\norig=events\nasync def events():yield frame(1,'red')\n[x[1] for x in client.pieces(\"GET\",\"/colors\")]</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/colors\")]</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\",\"id: 2\\ndata: blue\\n\\n\"]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/colors\",leave_after=1)]</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\"]</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Lâm cập nhật bảng màu sân khấu. Người điều khiển cần biết mỗi mẩu chứa gì trước khi thay giao diện.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong predict() trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm bắt đầu với app mới. Các lượt trong cùng nhóm nối tiếp nhau.</li><li>Đọc frame rồi ghi danh sách chuỗi nhận được. Dùng ký hiệu xuống dòng của Python.</li></ul><pre><code>[x[1] for x in client.pieces(\"GET\",\"/colors\")]\n\n[x[1] for x in client.pieces(\"GET\",\"/colors\",leave_after=1)]\n\ndef frame(n,word):return f'id: {n}\\ndata: {word}\\n\\n'\norig=events\nasync def events():yield frame(1,'red')\n[x[1] for x in client.pieces(\"GET\",\"/colors\")]</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/colors\")]</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\",\"id: 2\\ndata: blue\\n\\n\"]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/colors\",leave_after=1)]</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\"]</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Minh checks a paint shop status board. It sends two colors, but a worker closes the screen as soon as red appears. Minh needs to see exactly what the test client received.</p><h4>What you have</h4><p><code>frame</code> builds an SSE event with an ID, data and a final blank line. <code>events</code> sends red then blue. The last group replaces it with a red-only source.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Read <code>frame</code>, trace each <code>yield</code> and check <code>leave_after</code>. Record the strings from <code>client.pieces</code> for <code>GET /colors</code>, including every <code>\\n</code>.</li></ul><pre><code>[text for _, text in client.pieces(\"GET\",\"/colors\")]\n\n[text for _, text in client.pieces(\"GET\",\"/colors\",leave_after=1)]\n\ndef frame(event_id,word):return f'id: {event_id}\\ndata: {word}\\n\\n'\norig=events\nasync def events():yield frame(1,'red')\n[text for _, text in client.pieces(\"GET\",\"/colors\")]</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/colors\")</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\",\"id: 2\\ndata: blue\\n\\n\"]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/colors\",leave_after=1)</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\"]</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Minh kiểm bảng báo trạng thái ở xưởng sơn. Máy phát hai màu liên tiếp nhưng người đứng cạnh tắt màn hình ngay khi thấy đỏ. Minh cần biết máy thử đã nhận được những mẩu nào.</p><h4>Đã có sẵn</h4><p><code>frame</code> tạo một sự kiện SSE, tức tin một chiều từ máy chủ, có <code>id:</code>, <code>data:</code> và dòng trống cuối. <code>events</code> phát đỏ rồi xanh. Nhóm cuối thay nguồn bằng bản chỉ phát đỏ.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Đọc <code>frame</code> rồi lần theo từng <code>yield</code> và mốc <code>leave_after</code>. Ghi danh sách chuỗi mà <code>client.pieces</code> nhận từ <code>GET /colors</code>, giữ đủ <code>\\n</code>.</li></ul><pre><code>[text for _, text in client.pieces(\"GET\",\"/colors\")]\n\n[text for _, text in client.pieces(\"GET\",\"/colors\",leave_after=1)]\n\ndef frame(event_id,word):return f'id: {event_id}\\ndata: {word}\\n\\n'\norig=events\nasync def events():yield frame(1,'red')\n[text for _, text in client.pieces(\"GET\",\"/colors\")]</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/colors\")</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\",\"id: 2\\ndata: blue\\n\\n\"]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/colors\",leave_after=1)</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\"]</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "[x[1] for x in client.pieces(\"GET\",\"/colors\")]",
+          "input": "[text for _, text in client.pieces(\"GET\",\"/colors\")]",
           "output": "['id: 1\\ndata: red\\n\\n', 'id: 2\\ndata: blue\\n\\n']",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "What does a blank line mean?|||Dòng trống có ý nghĩa gì?",
-        "Separate payload and control lines.|||Tách dữ liệu và thông tin điều khiển."
+        "Which ID does enumerate give first?|||Lần đầu enumerate cấp mã nào?",
+        "Which source runs in the last group?|||Ở nhóm cuối, nguồn nào thực sự chạy?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\ndef frame(n,word):\n    return f\"id: {n}\\ndata: {word}\\n\\n\"\nasync def events():\n    for n,word in enumerate([\"red\",\"blue\"],1):\n        yield frame(n,word)\n@app.get(\"/colors\")\ndef colors():\n    return StreamingResponse(events(),media_type=\"text/event-stream\")\n\n\ndef predict():\n    return []\n"
+          "code": "import asyncio\nimport json\n\nfrom fastapi import FastAPI, HTTPException\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\ndef frame(event_id, word):\n    return f\"id: {event_id}\\ndata: {word}\\n\\n\"\n\n\nasync def events():\n    for event_id, word in enumerate([\"red\", \"blue\"], 1):\n        yield frame(event_id, word)\n\n\n@app.get(\"/colors\")\ndef colors():\n    return StreamingResponse(events(), media_type=\"text/event-stream\")\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\ndef frame(n,word):\n    return f\"id: {n}\\ndata: {word}\\n\\n\"\nasync def events():\n    for n,word in enumerate([\"red\",\"blue\"],1):\n        yield frame(n,word)\n@app.get(\"/colors\")\ndef colors():\n    return StreamingResponse(events(),media_type=\"text/event-stream\")\n\n\ndef predict():\n    return [['id: 1\\ndata: red\\n\\n', 'id: 2\\ndata: blue\\n\\n'], ['id: 1\\ndata: red\\n\\n'], ['id: 1\\ndata: red\\n\\n']]\n"
+          "code": "from fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\ndef frame(event_id, word):\n    return f\"id: {event_id}\\ndata: {word}\\n\\n\"\n\n\nasync def events():\n    for event_id, word in enumerate([\"red\", \"blue\"], 1):\n        yield frame(event_id, word)\n\n\n@app.get(\"/colors\")\ndef colors():\n    return StreamingResponse(events(), media_type=\"text/event-stream\")\n\n\ndef predict():\n    return [\n        [\"id: 1\\ndata: red\\n\\n\", \"id: 2\\ndata: blue\\n\\n\"],\n        [\"id: 1\\ndata: red\\n\\n\"],\n        [\"id: 1\\ndata: red\\n\\n\"],\n    ]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The first call receives red and blue with IDs 1 and 2. The second disconnects after red and the last source emits only red.</p>\n<p>You omit the blank line. Lam's board cannot dispatch the event. You join both chunks. The question asks for separate strings.</p>\n<p>SSE uses UTF-8 text. Each event ends with a blank line. The grader reads chunks on a simulated clock. Check the real proxy for buffering in deployment.</p>",
-      "solutionExplanationHtmlVi": "<p>Lượt đầu nhận red và blue với mã 1 và 2. Lượt hai ngắt sau red, lượt cuối nguồn chỉ phát red.</p>\n<p>Nếu bạn bỏ dòng trống khi chép, Bảng của Lâm chưa nhận sự kiện hoàn chỉnh. Bạn ghép hai mẩu thành một. Bài hỏi từng mẩu riêng.</p>\n<p>SSE là văn bản UTF-8. Mỗi sự kiện cần dòng trống kết thúc. Máy chấm nhận từng mẩu trên đồng hồ giả. Khi triển khai, hãy đo lại qua proxy vì nó có thể gom dữ liệu.</p>",
+      "solutionExplanationHtml": "<p>The full read gets <code>id: 1\\ndata: red\\n\\n</code> then <code>id: 2\\ndata: blue\\n\\n</code>. Leaving after one gives only the first string. The last group also gets only that string because the replacement sends red alone.</p>\n<p>Recording only color names seems right because that is what the board shows. The test reads wire data and would miss both IDs and boundaries.</p>\n<p>A browser's <code>EventSource</code> separates the data from the event ID. When debugging reconnection, Minh should inspect the last received ID too.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đủ nhận <code>id: 1\\ndata: red\\n\\n</code> rồi <code>id: 2\\ndata: blue\\n\\n</code>. Lượt dừng sau một mẩu chỉ nhận chuỗi đầu. Nhóm cuối cũng nhận chuỗi đầu vì nguồn thay thế chỉ phát đỏ.</p>\n<p>Chỉ ghi tên màu có vẻ đúng vì bảng chỉ hiện màu. Nhưng máy thử đọc dữ liệu trên đường truyền nên sẽ báo thiếu cả mã lẫn dấu kết thúc.</p>\n<p>Trong trình duyệt, <code>EventSource</code> tách phần dữ liệu ra khỏi mã sự kiện. Khi kiểm lỗi nối lại, Minh nên xem cả mã cuối mà trình duyệt nhận được.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -68,31 +68,31 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[x[1] for x in client.pieces(\"GET\",\"/colors\")]",
-              "vi": "[x[1] for x in client.pieces(\"GET\",\"/colors\")]"
+              "en": "[text for _, text in client.pieces(\"GET\",\"/colors\")]",
+              "vi": "[text for _, text in client.pieces(\"GET\",\"/colors\")]"
             },
             "goi": "[predict()[0], actual]",
-            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = [x[1] for x in client.pieces(\"GET\",\"/colors\")]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = [text for _, text in client.pieces(\"GET\",\"/colors\")]",
             "mongDoi": "[['id: 1\\ndata: red\\n\\n', 'id: 2\\ndata: blue\\n\\n'], ['id: 1\\ndata: red\\n\\n', 'id: 2\\ndata: blue\\n\\n']]"
           },
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[x[1] for x in client.pieces(\"GET\",\"/colors\",leave_after=1)]",
-              "vi": "[x[1] for x in client.pieces(\"GET\",\"/colors\",leave_after=1)]"
+              "en": "[text for _, text in client.pieces(\"GET\",\"/colors\",leave_after=1)]",
+              "vi": "[text for _, text in client.pieces(\"GET\",\"/colors\",leave_after=1)]"
             },
             "goi": "[predict()[1], actual]",
-            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = [x[1] for x in client.pieces(\"GET\",\"/colors\",leave_after=1)]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = [text for _, text in client.pieces(\"GET\",\"/colors\",leave_after=1)]",
             "mongDoi": "[['id: 1\\ndata: red\\n\\n'], ['id: 1\\ndata: red\\n\\n']]"
           },
           {
             "kiem": "goi",
             "moTa": {
-              "en": "def frame(n,word):return f'id: {n}\\ndata: {word}\\n\\n'\norig=events\nasync def events():yield frame(1,'red')\n[x[1] for x in client.pieces(\"GET\",\"/colors\")]",
-              "vi": "def frame(n,word):return f'id: {n}\\ndata: {word}\\n\\n'\norig=events\nasync def events():yield frame(1,'red')\n[x[1] for x in client.pieces(\"GET\",\"/colors\")]"
+              "en": "def frame(event_id,word):return f'id: {event_id}\\ndata: {word}\\n\\n'\norig=events\nasync def events():yield frame(1,'red')\n[text for _, text in client.pieces(\"GET\",\"/colors\")]",
+              "vi": "def frame(event_id,word):return f'id: {event_id}\\ndata: {word}\\n\\n'\norig=events\nasync def events():yield frame(1,'red')\n[text for _, text in client.pieces(\"GET\",\"/colors\")]"
             },
             "goi": "[predict()[2], actual]",
-            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\ndef frame(n,word):return f'id: {n}\\ndata: {word}\\n\\n'\norig=events\nasync def events():yield frame(1,'red')\nactual = [x[1] for x in client.pieces(\"GET\",\"/colors\")]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\ndef frame(event_id,word):return f'id: {event_id}\\ndata: {word}\\n\\n'\norig=events\nasync def events():yield frame(1,'red')\nactual = [text for _, text in client.pieces(\"GET\",\"/colors\")]",
             "mongDoi": "[['id: 1\\ndata: red\\n\\n'], ['id: 1\\ndata: red\\n\\n']]"
           }
         ]
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You omit the blank line. Lam's board cannot dispatch the event.|||Bạn bỏ dòng trống khi chép. Bảng của Lâm chưa nhận sự kiện hoàn chỉnh."
+          "loi": "You start at 0 because that is Python's default. The loop sets 1.|||Bạn đánh số từ 0 vì đó là mặc định Python. Vòng lặp đã chọn mốc 1."
         },
         {
-          "loi": "You join both chunks. The question asks for separate strings.|||Bạn ghép hai mẩu thành một. Bài hỏi từng mẩu riêng."
+          "loi": "You omit a <code>\\n</code> because there is one blank line. Two newlines end the data line and the blank line.|||Bạn bỏ một <code>\\n</code> vì chỉ thấy một dòng trống. Cần hai dấu xuống dòng để kết thúc phần dữ liệu và dòng trống."
         }
       ],
       "glossaryJson": []
@@ -121,38 +121,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Thu controls stage lights. The display needs ordered colours and the last ID.</p><h4>Requirements</h4><ul><li>GET /colors returns 200 text/event-stream. Send id: 1 then data: red and a blank line, then id: 2 and data: blue likewise.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/colors\")]</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\",\"id: 2\\ndata: blue\\n\\n\"]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/colors\",leave_after=1)]</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /colors for 200 and two events red and blue.</p>",
-      "problemHtmlVi": "<p>Thư điều khiển đèn biểu diễn. Màn hình cần đọc hai màu theo thứ tự và nhớ mã cuối.</p><h4>Yêu cầu</h4><ul><li>GET /colors trả 200 text/event-stream. Gửi hai sự kiện, mỗi mẩu gồm id: 1 rồi data: red và dòng trống, tiếp theo id: 2 và data: blue.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/colors\")]</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\",\"id: 2\\ndata: blue\\n\\n\"]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/colors\",leave_after=1)]</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /colors để thấy 200 và hai sự kiện red và blue.</p>",
+      "problemHtml": "<p>Nga controls a two-lane signal board. It must show each color change in order. Without event IDs staff cannot tell which message arrived before a disconnect.</p><h4>What you have</h4><p><code>frame</code> builds one-way SSE messages separated by blank lines. <code>events</code> already sends <code>red</code> with ID 1 and <code>blue</code> with ID 2.</p><h4>Requirements</h4><ul><li>Write <code>colors</code> for <code>GET /colors</code> to return 200 with type <code>text/event-stream</code>.</li><li>Stream both pieces from <code>events</code> directly. Each must have <code>id:</code>, <code>data:</code> and two trailing newlines.</li><li>If the listener leaves after one piece, send only red.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/colors\")</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\",\"id: 2\\ndata: blue\\n\\n\"]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/colors\",leave_after=1)</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /colors for 200 and two events red and blue.</p>",
+      "problemHtmlVi": "<p>Nga điều khiển bảng báo cho hai làn xe. Khi màu thay đổi, màn hình phải hiện từng lượt theo đúng thứ tự. Nếu thiếu mã sự kiện, nhân viên không biết bảng vừa nhận tin nào trước lúc ngắt mạng.</p><h4>Đã có sẵn</h4><p><code>frame</code> ghép mã với màu theo định dạng SSE, tức dòng tin một chiều có dòng trống phân cách. <code>events</code> đã phát <code>red</code> với mã 1 và <code>blue</code> với mã 2.</p><h4>Yêu cầu</h4><ul><li>Viết <code>colors</code> cho <code>GET /colors</code> để trả 200 với kiểu <code>text/event-stream</code>.</li><li>Truyền trực tiếp hai mẩu từ <code>events</code>, mỗi mẩu có <code>id:</code>, <code>data:</code> và hai dấu xuống dòng cuối.</li><li>Nếu người nghe rời sau mẩu đầu, chỉ gửi tin đỏ.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/colors\")</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\",\"id: 2\\ndata: blue\\n\\n\"]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/colors\",leave_after=1)</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /colors để thấy 200 và hai sự kiện red và blue.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "[x[1] for x in client.pieces(\"GET\",\"/colors\")]",
+          "input": "[text for _, text in client.pieces(\"GET\",\"/colors\")]",
           "output": "['id: 1\\ndata: red\\n\\n', 'id: 2\\ndata: blue\\n\\n']",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "What does a blank line mean?|||Dòng trống có ý nghĩa gì?",
-        "Separate payload and control lines.|||Tách dữ liệu và thông tin điều khiển."
+        "Which function already formats the colors?|||Hàm nào đã đóng gói màu đúng định dạng?",
+        "Choose the media type browsers expect for SSE.|||Hãy chọn kiểu nội dung mà trình duyệt dùng để nhận SSE."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\ndef frame(n,word):\n    return f\"id: {n}\\ndata: {word}\\n\\n\"\nasync def events():\n    for n,word in enumerate([\"red\",\"blue\"],1):\n        yield frame(n,word)\n"
+          "code": "import asyncio\nimport json\n\nfrom fastapi import FastAPI, HTTPException\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\ndef frame(event_id, word):\n    return f\"id: {event_id}\\ndata: {word}\\n\\n\"\n\n\nasync def events():\n    for event_id, word in enumerate([\"red\", \"blue\"], 1):\n        yield frame(event_id, word)\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\ndef frame(n,word):\n    return f\"id: {n}\\ndata: {word}\\n\\n\"\nasync def events():\n    for n,word in enumerate([\"red\",\"blue\"],1):\n        yield frame(n,word)\n@app.get(\"/colors\")\ndef colors():\n    return StreamingResponse(events(),media_type=\"text/event-stream\")\n"
+          "code": "from fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\ndef frame(event_id, word):\n    return f\"id: {event_id}\\ndata: {word}\\n\\n\"\n\n\nasync def events():\n    for event_id, word in enumerate([\"red\", \"blue\"], 1):\n        yield frame(event_id, word)\n\n\n@app.get(\"/colors\")\ndef colors():\n    return StreamingResponse(events(), media_type=\"text/event-stream\")\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Frame builds two lines and a blank one. StreamingResponse sends each as SSE.</p>\n<p>You use value. Thu's display only reads data. You reuse ID 1. The client loses its position.</p>\n<p>SSE uses UTF-8 text. Each event ends with a blank line. The grader reads chunks on a simulated clock. Check the real proxy for buffering in deployment.</p>",
-      "solutionExplanationHtmlVi": "<p>Frame tạo hai dòng và một dòng trống. StreamingResponse gửi từng khung với kiểu SSE.</p>\n<p>Nếu bạn ghi value vì dễ hiểu, Màn hình của Thư chỉ đọc data. Bạn giữ mã 1 cho cả hai. Máy không biết đã nhận màu nào.</p>\n<p>SSE là văn bản UTF-8. Mỗi sự kiện cần dòng trống kết thúc. Máy chấm nhận từng mẩu trên đồng hồ giả. Khi triển khai, hãy đo lại qua proxy vì nó có thể gom dữ liệu.</p>",
+      "solutionExplanationHtml": "<p>The handler passes <code>events()</code> to <code>StreamingResponse</code> with the SSE type. Red with ID 1 comes first and blue with ID 2 follows. Each blank line lets the reader handle one color.</p>\n<p>A JSON list is easy to read by hand. The SSE board expects individual events and cannot use the list as two color changes.</p>\n<p>To resume after a disconnect, keep event IDs in order. Restarting at 1 on each connection makes it hard to identify seen events.</p>",
+      "solutionExplanationHtmlVi": "<p>Hàm đưa <code>events()</code> cho <code>StreamingResponse</code> với kiểu SSE. Tin đỏ có mã 1 được gửi trước và tin xanh có mã 2 theo sau. Dòng trống sau mỗi tin cho phép bên đọc xử lý từng màu.</p>\n<p>Trả danh sách JSON dễ đọc khi thử bằng tay. Nhưng bảng nghe SSE đang chờ từng sự kiện, nên nó không xử lý danh sách ấy như hai lần đổi màu.</p>\n<p>Nếu bảng cần nối lại sau mất mạng, máy chủ cần nhớ các mã theo thứ tự phát. Đánh số lại từ 1 sau mỗi lần nối sẽ khiến bảng khó xác định tin nào đã xem.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -171,20 +171,20 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[x[1] for x in client.pieces(\"GET\",\"/colors\")]",
-              "vi": "[x[1] for x in client.pieces(\"GET\",\"/colors\")]"
+              "en": "[text for _, text in client.pieces(\"GET\",\"/colors\")]",
+              "vi": "[text for _, text in client.pieces(\"GET\",\"/colors\")]"
             },
-            "goi": "[x[1] for x in client.pieces(\"GET\",\"/colors\")]",
+            "goi": "[text for _, text in client.pieces(\"GET\",\"/colors\")]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "['id: 1\\ndata: red\\n\\n', 'id: 2\\ndata: blue\\n\\n']"
           },
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[x[1] for x in client.pieces(\"GET\",\"/colors\",leave_after=1)]",
-              "vi": "[x[1] for x in client.pieces(\"GET\",\"/colors\",leave_after=1)]"
+              "en": "[text for _, text in client.pieces(\"GET\",\"/colors\",leave_after=1)]",
+              "vi": "[text for _, text in client.pieces(\"GET\",\"/colors\",leave_after=1)]"
             },
-            "goi": "[x[1] for x in client.pieces(\"GET\",\"/colors\",leave_after=1)]",
+            "goi": "[text for _, text in client.pieces(\"GET\",\"/colors\",leave_after=1)]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "['id: 1\\ndata: red\\n\\n']"
           },
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You use value. Thu's display only reads data.|||Bạn ghi value vì dễ hiểu. Màn hình của Thư chỉ đọc data."
+          "loi": "You use <code>text/plain</code> because colors are text. The browser expects the SSE type.|||Bạn đặt <code>text/plain</code> vì màu là chữ. Trình duyệt cần kiểu SSE để đọc sự kiện."
         },
         {
-          "loi": "You reuse ID 1. The client loses its position.|||Bạn giữ mã 1 cho cả hai. Máy không biết đã nhận màu nào."
+          "loi": "You call <code>frame</code> again to add IDs. <code>events</code> already provides both ID and data.|||Bạn gọi <code>frame</code> thêm lần nữa vì muốn gắn mã. <code>events</code> đã tạo đủ cả mã và dữ liệu."
         }
       ],
       "glossaryJson": []
@@ -224,38 +224,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Huy runs a dispatch desk. Quiet periods need a keepalive every two seconds.</p><h4>Requirements</h4><ul><li>GET /pulse returns 200 text/event-stream. Send two ': ping' comments with blank lines at 2 and 4 seconds, then data: done and a blank line immediately.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/pulse\")]</code></td><td><code>[[2,\": ping\\n\\n\"],[4,\": ping\\n\\n\"],[4,\"data: done\\n\\n\"]]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/pulse\",leave_after=1)]</code></td><td><code>[\": ping\\n\\n\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /pulse for 200 and two heartbeats and done.</p>",
-      "problemHtmlVi": "<p>Huy trực tổng đài. Khi chưa có tin, thiết bị cần tín hiệu giữ kết nối sau mỗi hai giây.</p><h4>Yêu cầu</h4><ul><li>GET /pulse trả 200 text/event-stream. Gửi hai mẩu chú thích ': ping' và dòng trống lúc 2 và 4 giây, rồi data: done và dòng trống ngay.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/pulse\")]</code></td><td><code>[[2,\": ping\\n\\n\"],[4,\": ping\\n\\n\"],[4,\"data: done\\n\\n\"]]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/pulse\",leave_after=1)]</code></td><td><code>[\": ping\\n\\n\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /pulse để thấy 200 và hai nhịp và done.</p>",
+      "problemHtml": "<p>Quynh watches a dryer dashboard. The connection often drops during quiet periods before a batch finishes. She needs keep-alive signals that do not appear as extra messages.</p><h4>What you have</h4><p><code>pulse</code> sends comment lines <code>: ping</code> at seconds 2 and 4, then <code>data: done</code> immediately at second 4. Each piece ends in <code>\\n\\n</code>.</p><h4>Requirements</h4><ul><li>Write <code>feed</code> for <code>GET /pulse</code> to return 200 with SSE type <code>text/event-stream</code>.</li><li>Stream each piece from <code>pulse</code> on time. Both heartbeats must be comments and <code>done</code> must be data.</li><li>Stop if the listener leaves after the first heartbeat.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/pulse\")</code></td><td><code>[[2,\": ping\\n\\n\"],[4,\": ping\\n\\n\"],[4,\"data: done\\n\\n\"]]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/pulse\",leave_after=1)</code></td><td><code>[\": ping\\n\\n\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /pulse for 200 and two heartbeats and done.</p>",
+      "problemHtmlVi": "<p>Quỳnh mở bảng theo dõi máy sấy. Trong lúc máy im lặng, đường truyền thường bị ngắt trước khi mẻ hàng xong. Cô cần tín hiệu giữ kết nối mà bảng không hiện thêm hai thông báo giả.</p><h4>Đã có sẵn</h4><p><code>pulse</code> tạo hai dòng chú thích <code>: ping</code> ở giây 2 và 4 rồi phát <code>data: done</code> ngay ở giây 4. Mỗi mẩu kết thúc bằng <code>\\n\\n</code>.</p><h4>Yêu cầu</h4><ul><li>Viết <code>feed</code> cho <code>GET /pulse</code> trả 200 với kiểu SSE <code>text/event-stream</code>.</li><li>Truyền từng mẩu từ <code>pulse</code> theo đúng thời điểm. Hai nhịp giữ kết nối phải là chú thích, còn <code>done</code> là dữ liệu.</li><li>Nếu người nghe rời sau nhịp đầu, dừng ở đó.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/pulse\")</code></td><td><code>[[2,\": ping\\n\\n\"],[4,\": ping\\n\\n\"],[4,\"data: done\\n\\n\"]]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/pulse\",leave_after=1)</code></td><td><code>[\": ping\\n\\n\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /pulse để thấy 200 và hai nhịp và done.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/pulse\")]",
+          "input": "[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/pulse\")]",
           "output": "[[2, ': ping\\n\\n'], [4, ': ping\\n\\n'], [4, 'data: done\\n\\n']]",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "What does a blank line mean?|||Dòng trống có ý nghĩa gì?",
-        "Separate payload and control lines.|||Tách dữ liệu và thông tin điều khiển."
+        "How does SSE distinguish comments from data?|||SSE phân biệt chú thích và dữ liệu bằng ký tự nào?",
+        "Let the generator control timing without extra waits in feed.|||Hãy để nguồn quyết định thời điểm phát thay vì chờ thêm trong feed."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\nasync def pulse():\n    for _ in range(2):\n        await asyncio.sleep(2)\n        yield \": ping\\n\\n\"\n    yield \"data: done\\n\\n\"\n"
+          "code": "import asyncio\nimport json\n\nfrom fastapi import FastAPI, HTTPException\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\nasync def pulse():\n    for _ in range(2):\n        await asyncio.sleep(2)\n        yield \": ping\\n\\n\"\n    yield \"data: done\\n\\n\"\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\nasync def pulse():\n    for _ in range(2):\n        await asyncio.sleep(2)\n        yield \": ping\\n\\n\"\n    yield \"data: done\\n\\n\"\n@app.get(\"/pulse\")\ndef feed():\n    return StreamingResponse(pulse(),media_type=\"text/event-stream\")\n"
+          "code": "import asyncio\n\nfrom fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\nasync def pulse():\n    for _ in range(2):\n        await asyncio.sleep(2)\n        yield \": ping\\n\\n\"\n    yield \"data: done\\n\\n\"\n\n\n@app.get(\"/pulse\")\ndef feed():\n    return StreamingResponse(pulse(), media_type=\"text/event-stream\")\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Colon comments keep the connection active. Only the last chunk carries data.</p>\n<p>You shorten the delay. Huy gets the wrong interval. You send ping as data. The screen shows a false message.</p>\n<p>SSE uses UTF-8 text. Each event ends with a blank line. The grader reads chunks on a simulated clock. Check the real proxy for buffering in deployment.</p>",
-      "solutionExplanationHtmlVi": "<p>Dòng bắt đầu bằng dấu hai chấm giữ đường dây hoạt động. Chỉ mẩu cuối chứa dữ liệu cho giao diện.</p>\n<p>Nếu bạn giảm thời gian chờ vì thử nhanh, Huy nhận nhịp sai. Bạn gửi ping như dữ liệu. Màn hình hiện tin giả.</p>\n<p>SSE là văn bản UTF-8. Mỗi sự kiện cần dòng trống kết thúc. Máy chấm nhận từng mẩu trên đồng hồ giả. Khi triển khai, hãy đo lại qua proxy vì nó có thể gom dữ liệu.</p>",
+      "solutionExplanationHtml": "<p><code>feed</code> returns a response backed by <code>pulse</code>. The source waits two seconds for each heartbeat and sends <code>done</code> immediately after the second. The board handles only <code>done</code> as data.</p>\n<p><code>data: ping</code> looks like a valid message and is easy to see. The board would show two false updates before completion.</p>\n<p>Quynh needs to know the proxy's idle timeout. Heartbeats must arrive sooner and actually pass through the proxy.</p>",
+      "solutionExplanationHtmlVi": "<p><code>feed</code> trả phản hồi có nguồn <code>pulse</code>. Nguồn chờ hai giây cho mỗi nhịp rồi gửi <code>done</code> ngay sau nhịp thứ hai. Bảng chỉ xử lý <code>done</code> như một tin dữ liệu.</p>\n<p>Dùng <code>data: ping</code> trông giống một tin hợp lệ nên dễ kiểm trên màn hình. Nhưng bảng sẽ hiện hai lần báo sai trước khi mẻ hàng xong.</p>\n<p>Khi có máy chuyển tiếp, Quỳnh cần biết nó ngắt kết nối sau bao lâu không nhận dữ liệu. Nhịp giữ kết nối phải đến sớm hơn mốc đó và thực sự đi qua máy chuyển tiếp.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -274,20 +274,20 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/pulse\")]",
-              "vi": "[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/pulse\")]"
+              "en": "[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/pulse\")]",
+              "vi": "[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/pulse\")]"
             },
-            "goi": "[[int(t) if t.is_integer() else t,s] for t,s in client.pieces(\"GET\",\"/pulse\")]",
+            "goi": "[[int(t) if t.is_integer() else t, s] for t, s in client.pieces(\"GET\",\"/pulse\")]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "[[2, ': ping\\n\\n'], [4, ': ping\\n\\n'], [4, 'data: done\\n\\n']]"
           },
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[x[1] for x in client.pieces(\"GET\",\"/pulse\",leave_after=1)]",
-              "vi": "[x[1] for x in client.pieces(\"GET\",\"/pulse\",leave_after=1)]"
+              "en": "[text for _, text in client.pieces(\"GET\",\"/pulse\",leave_after=1)]",
+              "vi": "[text for _, text in client.pieces(\"GET\",\"/pulse\",leave_after=1)]"
             },
-            "goi": "[x[1] for x in client.pieces(\"GET\",\"/pulse\",leave_after=1)]",
+            "goi": "[text for _, text in client.pieces(\"GET\",\"/pulse\",leave_after=1)]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "[': ping\\n\\n']"
           },
@@ -307,10 +307,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You shorten the delay. Huy gets the wrong interval.|||Bạn giảm thời gian chờ vì thử nhanh. Huy nhận nhịp sai."
+          "loi": "You add a third wait assuming equal spacing. <code>done</code> arrives with the last heartbeat.|||Bạn thêm lần chờ thứ ba vì mỗi mẩu cách nhau hai giây. <code>done</code> phải đến cùng giây với nhịp cuối."
         },
         {
-          "loi": "You send ping as data. The screen shows a false message.|||Bạn gửi ping như dữ liệu. Màn hình hiện tin giả."
+          "loi": "You omit the colon because <code>ping</code> is plain text. SSE uses it to mark a comment.|||Bạn bỏ dấu hai chấm vì <code>ping</code> chỉ là chữ. SSE dùng dấu đó để nhận biết chú thích."
         }
       ],
       "glossaryJson": []
@@ -327,38 +327,38 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Nhan watches hall lights. The words arrive but the screen never updates because the event boundary is missing.</p><h4>Requirements</h4><ul><li>Fix GET /colors to return 200 text/event-stream with the two shown id and data frames. End each with a blank line.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/colors\")]</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\",\"id: 2\\ndata: blue\\n\\n\"]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/colors\",leave_after=1)]</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /colors for 200 and red and blue.</p>",
-      "problemHtmlVi": "<p>Nhân theo dõi màu đèn ở hội trường. Máy nhận đủ chữ mà không cập nhật vì thiếu dấu kết sự kiện.</p><h4>Yêu cầu</h4><ul><li>Sửa GET /colors trả 200 text/event-stream với hai mẩu id và data như mẫu. Mỗi mẩu kết thúc bằng dòng trống.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/colors\")]</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\",\"id: 2\\ndata: blue\\n\\n\"]</code></td></tr><tr><td><code>[x[1] for x in client.pieces(\"GET\",\"/colors\",leave_after=1)]</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /colors để thấy 200 và red và blue.</p>",
+      "problemHtml": "<p>Duc monitors greenhouse lights. The server sends red and blue but the screen shows one message or none. He sees both data lines in the log and wonders why the browser waits.</p><h4>What you have</h4><p><code>events</code> calls <code>frame</code> with IDs 1 and 2. <code>colors</code> already uses an SSE <code>StreamingResponse</code>. <code>frame</code> adds just one newline after the data.</p><h4>Requirements</h4><ul><li>Fix <code>frame</code> to emit an <code>id:</code> line, a <code>data:</code> line and a blank line. The first event must be <code>id: 1\\ndata: red\\n\\n</code>.</li><li>Keep <code>GET /colors</code> returning 200 with <code>text/event-stream</code> and separate red and blue messages in order.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/colors\")</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\",\"id: 2\\ndata: blue\\n\\n\"]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/colors\",leave_after=1)</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /colors for 200 and red and blue.</p>",
+      "problemHtmlVi": "<p>Đức theo dõi hai đèn báo trong nhà kính. Máy chủ gửi cả đỏ và xanh nhưng màn hình chỉ nhận một tin hoặc đứng yên. Anh thấy hai dòng dữ liệu trong bản ghi và muốn biết vì sao trình duyệt vẫn chờ.</p><h4>Đã có sẵn</h4><p><code>events</code> gọi <code>frame</code> cho hai màu với mã 1 và 2. <code>colors</code> đã dùng <code>StreamingResponse</code> kiểu SSE. <code>frame</code> chỉ thêm một dấu xuống dòng sau dữ liệu.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>frame</code> để mỗi tin có dòng <code>id:</code>, dòng <code>data:</code> rồi một dòng trống. Tin đầu phải là <code>id: 1\\ndata: red\\n\\n</code>.</li><li>Giữ <code>GET /colors</code> trả 200 với kiểu <code>text/event-stream</code>, phát riêng hai tin đỏ và xanh theo thứ tự.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.pieces(\"GET\", \"/colors\")</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\",\"id: 2\\ndata: blue\\n\\n\"]</code></td></tr><tr><td><code>client.pieces(\"GET\", \"/colors\",leave_after=1)</code></td><td><code>[\"id: 1\\ndata: red\\n\\n\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /colors để thấy 200 và red và blue.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "[x[1] for x in client.pieces(\"GET\",\"/colors\")]",
+          "input": "[text for _, text in client.pieces(\"GET\",\"/colors\")]",
           "output": "['id: 1\\ndata: red\\n\\n', 'id: 2\\ndata: blue\\n\\n']",
           "explanation": null
         }
       ],
       "hintsJson": [
-        "What does a blank line mean?|||Dòng trống có ý nghĩa gì?",
-        "Separate payload and control lines.|||Tách dữ liệu và thông tin điều khiển."
+        "Which line ends with one newline?|||Một dấu xuống dòng kết thúc dòng nào?",
+        "Count the newline that ends the blank line after data too.|||Hãy đếm cả dấu kết thúc dòng trống sau data."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\ndef frame(n,word):\n    return f\"id: {n}\\ndata: {word}\\n\"\nasync def events():\n    for n,word in enumerate([\"red\",\"blue\"],1):\n        yield frame(n,word)\n@app.get(\"/colors\")\ndef colors():\n    return StreamingResponse(events(),media_type=\"text/event-stream\")\n"
+          "code": "import asyncio\nimport json\n\nfrom fastapi import FastAPI, HTTPException\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\ndef frame(event_id, word):\n    return f\"id: {event_id}\\ndata: {word}\\n\"\n\n\nasync def events():\n    for event_id, word in enumerate([\"red\", \"blue\"], 1):\n        yield frame(event_id, word)\n\n\n@app.get(\"/colors\")\ndef colors():\n    return StreamingResponse(events(), media_type=\"text/event-stream\")\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport asyncio,json\nfrom fastapi.responses import StreamingResponse\nlog=[]\ndef frame(n,word):\n    return f\"id: {n}\\ndata: {word}\\n\\n\"\nasync def events():\n    for n,word in enumerate([\"red\",\"blue\"],1):\n        yield frame(n,word)\n@app.get(\"/colors\")\ndef colors():\n    return StreamingResponse(events(),media_type=\"text/event-stream\")\n"
+          "code": "from fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\nlog = []\n\n\ndef frame(event_id, word):\n    return f\"id: {event_id}\\ndata: {word}\\n\\n\"\n\n\nasync def events():\n    for event_id, word in enumerate([\"red\", \"blue\"], 1):\n        yield frame(event_id, word)\n\n\n@app.get(\"/colors\")\ndef colors():\n    return StreamingResponse(events(), media_type=\"text/event-stream\")\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The client accumulates lines and dispatches at a blank line. Each colour gets a separate frame.</p>\n<p>You use one newline. Nhan sees no new colour. You send plain text. The browser expects SSE.</p>\n<p>SSE uses UTF-8 text. Each event ends with a blank line. The grader reads chunks on a simulated clock. Check the real proxy for buffering in deployment.</p>",
-      "solutionExplanationHtmlVi": "<p>Máy nhận tích lũy các dòng rồi phát sự kiện khi gặp dòng rỗng. Mỗi màu có một khung riêng.</p>\n<p>Nếu bạn kết thúc bằng một dấu xuống dòng, Nhân không thấy màu mới. Bạn trả chữ thuần vì nội dung giống nhau. Trình duyệt cần kiểu SSE.</p>\n<p>SSE là văn bản UTF-8. Mỗi sự kiện cần dòng trống kết thúc. Máy chấm nhận từng mẩu trên đồng hồ giả. Khi triển khai, hãy đo lại qua proxy vì nó có thể gom dữ liệu.</p>",
+      "solutionExplanationHtml": "<p><code>frame</code> writes ID 1 and the red data. Two newlines finish the data line and the blank line, so the browser dispatches the event. Blue is handled separately.</p>\n<p>The author expects every <code>yield</code> to end an event. The browser sees a text stream, so without a blank line Duc may see no color before it ends.</p>\n<p>A team can count events with a real <code>EventSource</code>. Checking only that both colors appear in the text misses the boundary bug.</p>",
+      "solutionExplanationHtmlVi": "<p><code>frame</code> viết mã 1 rồi dữ liệu đỏ. Hai dấu xuống dòng kết thúc dòng dữ liệu và dòng trống, nên trình duyệt phát sự kiện ngay. Mẩu xanh được xử lý riêng theo cùng cách.</p>\n<p>Người viết nghĩ mỗi lần <code>yield</code> tự đánh dấu hết tin. Trình duyệt chỉ thấy luồng chữ, nên thiếu dòng trống thì Đức có thể không thấy màu nào trước khi luồng kết thúc.</p>\n<p>Để kiểm lỗi này, nhóm có thể dùng <code>EventSource</code> thật và đếm sự kiện. Một ca chỉ so chuỗi có chứa cả hai màu sẽ bỏ sót lỗi phân cách.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -377,20 +377,20 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[x[1] for x in client.pieces(\"GET\",\"/colors\")]",
-              "vi": "[x[1] for x in client.pieces(\"GET\",\"/colors\")]"
+              "en": "[text for _, text in client.pieces(\"GET\",\"/colors\")]",
+              "vi": "[text for _, text in client.pieces(\"GET\",\"/colors\")]"
             },
-            "goi": "[x[1] for x in client.pieces(\"GET\",\"/colors\")]",
+            "goi": "[text for _, text in client.pieces(\"GET\",\"/colors\")]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "['id: 1\\ndata: red\\n\\n', 'id: 2\\ndata: blue\\n\\n']"
           },
           {
             "kiem": "goi",
             "moTa": {
-              "en": "[x[1] for x in client.pieces(\"GET\",\"/colors\",leave_after=1)]",
-              "vi": "[x[1] for x in client.pieces(\"GET\",\"/colors\",leave_after=1)]"
+              "en": "[text for _, text in client.pieces(\"GET\",\"/colors\",leave_after=1)]",
+              "vi": "[text for _, text in client.pieces(\"GET\",\"/colors\",leave_after=1)]"
             },
-            "goi": "[x[1] for x in client.pieces(\"GET\",\"/colors\",leave_after=1)]",
+            "goi": "[text for _, text in client.pieces(\"GET\",\"/colors\",leave_after=1)]",
             "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
             "mongDoi": "['id: 1\\ndata: red\\n\\n']"
           },
@@ -410,10 +410,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You use one newline. Nhan sees no new colour.|||Bạn kết thúc bằng một dấu xuống dòng. Nhân không thấy màu mới."
+          "loi": "You add a blank line after <code>id</code> to separate fields. The ID and data belong to one event.|||Bạn thêm dòng trống sau <code>id</code> vì đó là chỗ đổi trường. Mã và dữ liệu phải nằm trong cùng tin."
         },
         {
-          "loi": "You send plain text. The browser expects SSE.|||Bạn trả chữ thuần vì nội dung giống nhau. Trình duyệt cần kiểu SSE."
+          "loi": "You change the media type because the board has no updates. It is already correct and the missing part is the terminator.|||Bạn sửa kiểu nội dung vì màn hình không nhận tin. Kiểu đã đúng, phần thiếu nằm ở cuối mỗi mẩu."
         }
       ],
       "glossaryJson": []

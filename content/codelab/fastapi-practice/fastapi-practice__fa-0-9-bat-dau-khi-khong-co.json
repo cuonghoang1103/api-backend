@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.post(\"/bill\")\ndef bill(buttons: int):\n    return {\"cost\": buttons * 3}\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.post(\"/bill\")\ndef bill(buttons: int):\n    return {\"cost\": buttons * 3}\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.post(\"/bill\")\ndef bill(buttons: int):\n    return {\"cost\": buttons * 3}\n\n\ndef predict():\n    return [12, 422, 422]\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.post(\"/bill\")\ndef bill(buttons: int):\n    return {\"cost\": buttons * 3}\n\n\ndef predict():\n    return [12, 422, 422]\n"
         }
       ],
       "solutionExplanationHtml": "<p>The first call parses 4 and multiplies by 3, so cost is 12. The word four gives 422. The last call also gets 422 because buttons is missing from the query after the question mark.</p>\n<p>The new till uses the right field name in the wrong place. The customer waits because the price function never runs.</p>\n<p>When changing the request format, try a bill from each till. The docs show where each field belongs.</p>",
@@ -141,14 +141,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Query\n"
+          "code": "from fastapi import FastAPI, Query\n\napp = FastAPI()\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Query\n\n@app.get(\"/paint\")\ndef price(cans: int = Query(ge=1, le=8)):\n    return {\"total\": 15 * cans}\n"
+          "code": "from fastapi import FastAPI, Query\n\napp = FastAPI()\n\n\n@app.get(\"/paint\")\ndef price(cans: int = Query(ge=1, le=8)):\n    return {\"total\": 15 * cans}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI reads cans from the query after the question mark. It checks the integer and its bounds before calling price. Two cans at 15 each cost 30.</p>\n<p>Checking only the type lets negative numbers through. Hau would see a negative bill for an impossible order.</p>\n<p>Try eight cans and then nine. These calls show whether a full van is wrongly rejected.</p>",

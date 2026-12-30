@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Nga records bakery sales. Each sale needs a warehouse notice even when the sender is offline.</p><h4>Requirements</h4><ul><li>GET /state returns 200 {sales,outbox} with sorted IDs.</li><li>POST /sale/{n} writes integer n to both tables in one transaction. Return 200 {id:n} or 409 detail duplicate.</li><li>If write_notice(n) raises ValueError roll back both and return 503 detail offline.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /state</code></td><td><code>200 · {\"sales\":[],\"outbox\":[]}</code></td></tr><tr><td><code>client.post(\"/sale/3\")<br>GET /state</code></td><td><code>200 · {\"sales\":[3],\"outbox\":[3]}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /state for 200 {\"sales\":[],\"outbox\":[]}.</p>",
-      "problemHtmlVi": "<p>Nga ghi lượt bán ở quầy bánh. Mỗi lượt phải tạo một thông báo cho kho, kể cả khi máy gửi thư chưa chạy.</p><h4>Yêu cầu</h4><ul><li>GET /state trả 200 {sales,outbox} là hai danh sách mã tăng dần.</li><li>POST /sale/{n} ghi mã nguyên vào cả hai bảng trong một giao dịch. Trả 200 {id:n}, trùng nhận 409 detail duplicate.</li><li>Nếu write_notice(n) ném ValueError, hủy cả hai ghi và trả 503 detail offline.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /state</code></td><td><code>200 · {\"sales\":[],\"outbox\":[]}</code></td></tr><tr><td><code>client.post(\"/sale/3\")<br>GET /state</code></td><td><code>200 · {\"sales\":[3],\"outbox\":[3]}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /state để thấy 200 {\"sales\":[],\"outbox\":[]}.</p>",
+      "problemHtml": "<p>Oanh sells show tickets. Each sale needs a notice for the gate list. When notice storage fails, a paying visitor can be missing at the door.</p><h4>What you have</h4><p><code>db</code> has empty SQLite tables <code>sales</code> and <code>outbox</code> keyed by sale ID. <code>write_notice</code> inserts an outgoing notice into <code>outbox</code>. <code>ids</code> returns IDs in ascending order.</p><h4>Requirements</h4><ul><li>Write <code>GET /state</code> to return 200 with two sorted ID lists, initially <code>{\"sales\": [], \"outbox\": []}</code>.</li><li>Write <code>POST /sale/{sale_id}</code> with an integer ID. Insert the sale and call <code>write_notice</code> in one transaction. Return 200 with <code>{\"id\": 3}</code> for ID 3.</li><li>Return 409 with <code>{\"detail\": \"duplicate\"}</code> for duplicates. If <code>write_notice</code> raises <code>ValueError</code> return 503 with <code>{\"detail\": \"offline\"}</code>.</li><li>Leave both tables unchanged on either error.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /state</code></td><td><code>200 · {\"sales\":[],\"outbox\":[]}</code></td></tr><tr><td><code>client.post(\"/sale/3\")<br>GET /state</code></td><td><code>200 · {\"sales\":[3],\"outbox\":[3]}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /state for 200 {\"sales\":[],\"outbox\":[]}.</p>",
+      "problemHtmlVi": "<p>Oanh bán vé cho một buổi diễn. Mỗi lượt bán cần tạo một thông báo để bộ phận soát vé cập nhật danh sách. Hôm máy ghi thông báo hỏng, khách đã trả tiền nhưng tên không có ở cửa.</p><h4>Đã có sẵn</h4><p><code>db</code> có hai bảng SQLite trống, <code>sales</code> và <code>outbox</code>, mỗi bảng dùng mã bán làm khóa chính. <code>write_notice</code> thêm một dòng vào hộp thư đi <code>outbox</code>. <code>ids</code> lấy các mã theo thứ tự tăng.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /state</code> để trả 200 với hai danh sách mã theo thứ tự tăng, ban đầu là <code>{\"sales\": [], \"outbox\": []}</code>.</li><li>Viết <code>POST /sale/{sale_id}</code> nhận mã nguyên. Ghi lượt bán rồi gọi <code>write_notice</code> trong cùng giao dịch và trả 200 với <code>{\"id\": 3}</code> cho mã 3.</li><li>Nếu trùng mã, trả 409 với <code>{\"detail\": \"duplicate\"}</code>. Nếu <code>write_notice</code> ném <code>ValueError</code>, trả 503 với <code>{\"detail\": \"offline\"}</code>.</li><li>Ở cả hai lỗi, giữ nguyên cả hai bảng.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /state</code></td><td><code>200 · {\"sales\":[],\"outbox\":[]}</code></td></tr><tr><td><code>client.post(\"/sale/3\")<br>GET /state</code></td><td><code>200 · {\"sales\":[3],\"outbox\":[3]}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /state để thấy 200 {\"sales\":[],\"outbox\":[]}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,25 +31,25 @@
         }
       ],
       "hintsJson": [
-        "Which changes must succeed together?|||Hai thay đổi nào phải thành công cùng nhau?",
-        "How does the receiver detect duplicates after a lost reply?|||Nếu mất câu trả lời thì bên nhận biết tin trùng thế nào?"
+        "What happens if the second write fails after the first commits?|||Điều gì xảy ra nếu lệnh thứ hai hỏng sau khi lệnh đầu đã lưu?",
+        "Let the exception leave the transaction before converting it to an HTTP error.|||Hãy để ngoại lệ thoát khỏi khối giao dịch trước khi đổi thành lỗi HTTP."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "import sqlite3\ndb=sqlite3.connect(\":memory:\",check_same_thread=False)\ndb.execute(\"CREATE TABLE sales(id INTEGER PRIMARY KEY)\")\ndb.execute(\"CREATE TABLE outbox(id INTEGER PRIMARY KEY)\")\ndb.commit()\ndef write_notice(n):\n    db.execute(\"INSERT INTO outbox VALUES (?)\",(n,))\ndef ids(table):\n    return [r[0] for r in db.execute(\"SELECT id FROM \"+table+\" ORDER BY id\")]\n"
+          "code": "import sqlite3\n\nfrom fastapi import FastAPI, HTTPException\n\napp = FastAPI()\ndb = sqlite3.connect(\":memory:\", check_same_thread=False)\ndb.execute(\"CREATE TABLE sales(id INTEGER PRIMARY KEY)\")\ndb.execute(\"CREATE TABLE outbox(id INTEGER PRIMARY KEY)\")\ndb.commit()\n\n\ndef write_notice(sale_id):\n    db.execute(\"INSERT INTO outbox VALUES (?)\", (sale_id,))\n\n\ndef ids(table):\n    return [row[0] for row in db.execute(\"SELECT id FROM \" + table + \" ORDER BY id\")]\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport sqlite3\ndb=sqlite3.connect(\":memory:\",check_same_thread=False)\ndb.execute(\"CREATE TABLE sales(id INTEGER PRIMARY KEY)\")\ndb.execute(\"CREATE TABLE outbox(id INTEGER PRIMARY KEY)\")\ndb.commit()\ndef write_notice(n):\n    db.execute(\"INSERT INTO outbox VALUES (?)\",(n,))\ndef ids(table):\n    return [r[0] for r in db.execute(\"SELECT id FROM \"+table+\" ORDER BY id\")]\n@app.get(\"/state\")\ndef state():\n    return {\"sales\":ids(\"sales\"),\"outbox\":ids(\"outbox\")}\n@app.post(\"/sale/{n}\")\ndef sale(n:int):\n    try:\n        with db:\n            db.execute(\"INSERT INTO sales VALUES (?)\",(n,))\n            write_notice(n)\n    except sqlite3.IntegrityError:raise HTTPException(409,\"duplicate\")\n    except ValueError:raise HTTPException(503,\"offline\")\n    return {\"id\":n}\n"
+          "code": "import sqlite3\n\nfrom fastapi import FastAPI, HTTPException\n\napp = FastAPI()\ndb = sqlite3.connect(\":memory:\", check_same_thread=False)\ndb.execute(\"CREATE TABLE sales(id INTEGER PRIMARY KEY)\")\ndb.execute(\"CREATE TABLE outbox(id INTEGER PRIMARY KEY)\")\ndb.commit()\n\n\ndef write_notice(sale_id):\n    db.execute(\"INSERT INTO outbox VALUES (?)\", (sale_id,))\n\n\ndef ids(table):\n    return [row[0] for row in db.execute(\"SELECT id FROM \" + table + \" ORDER BY id\")]\n\n\n@app.get(\"/state\")\ndef state():\n    return {\"sales\": ids(\"sales\"), \"outbox\": ids(\"outbox\")}\n\n\n@app.post(\"/sale/{sale_id}\")\ndef sale(sale_id: int):\n    try:\n        with db:\n            db.execute(\"INSERT INTO sales VALUES (?)\", (sale_id,))\n            write_notice(sale_id)\n    except sqlite3.IntegrityError as exc:\n        raise HTTPException(409, \"duplicate\") from exc\n    except ValueError as exc:\n        raise HTTPException(503, \"offline\") from exc\n    return {\"id\": sale_id}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler inserts a sale and pending message together. SQLite rolls both back on failure.</p>\n<p>You write only the sale. Nga cannot notify stock staff. You commit halfway. The warehouse misses a failed notice.</p>\n<p>An outbox stores messages with business data. The receiver must persist deduplication keys. The simulated clock advances on waits. In production, test process restarts too.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm mở giao dịch và thêm lượt bán cùng tin chờ. Nếu ghi tin hỏng, SQLite hủy cả hai thay đổi.</p>\n<p>Nếu bạn chỉ ghi lượt bán, Nga sẽ không báo được kho. Bạn commit giữa hai bước. Kho mất tin khi bước sau lỗi.</p>\n<p>Hộp thư đi giữ tin cạnh dữ liệu nghiệp vụ. Khóa chống lặp cần được lưu ở bên nhận. Đồng hồ giả chỉ tiến khi có việc chờ. Khi triển khai, hãy kiểm cả việc khởi động lại tiến trình.</p>",
+      "solutionExplanationHtml": "<p>For ID 3, <code>sale</code> inserts the sale and calls <code>write_notice</code>. The <code>with db</code> block commits both on success. If the notice fails, it rolls back the sale and the handler sends 503, leaving both tables empty.</p>\n<p>Saving the sale first seems to protect revenue during an outage. A crash between writes leaves a visitor with a ticket the gate knows nothing about.</p>\n<p>The outbox stores work to send. A separate worker can read committed rows and retry a lost connection using the sale ID to avoid duplicate processing.</p>",
+      "solutionExplanationHtmlVi": "<p>Với mã 3, <code>sale</code> thêm dòng bán rồi gọi <code>write_notice</code>. Khối <code>with db</code> xác nhận cả hai khi kết thúc bình thường. Nếu thông báo lỗi, khối hủy lượt bán và hàm trả 503 nên hai bảng vẫn trống.</p>\n<p>Lưu lượt bán trước có vẻ bảo vệ doanh thu khi máy gửi tin hỏng. Nhưng nếu tiến trình dừng giữa hai lần ghi, khách có vé mà cổng không hề biết.</p>\n<p>Hộp thư đi chỉ lưu việc cần gửi. Một tiến trình khác có thể đọc các dòng đã xác nhận và gửi lại khi mất kết nối, dùng mã bán để tránh xử lý trùng.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -123,22 +123,22 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "def write_notice(n):raise ValueError()\nPOST /sale/3",
-              "vi": "def write_notice(n):raise ValueError()\nPOST /sale/3"
+              "en": "def write_notice(sale_id):raise ValueError()\nPOST /sale/3",
+              "vi": "def write_notice(sale_id):raise ValueError()\nPOST /sale/3"
             },
             "goi": "reply(client.post(\"/sale/3\"))",
-            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\ndef write_notice(n):raise ValueError()",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\ndef write_notice(sale_id):raise ValueError()",
             "mongDoi": "[503, {'detail': 'offline'}]",
             "nhom": "f2"
           },
           {
             "kiem": "goi",
             "moTa": {
-              "en": "def write_notice(n):raise ValueError()\nclient.post(\"/sale/3\")\nGET /state",
-              "vi": "def write_notice(n):raise ValueError()\nclient.post(\"/sale/3\")\nGET /state"
+              "en": "def write_notice(sale_id):raise ValueError()\nclient.post(\"/sale/3\")\nGET /state",
+              "vi": "def write_notice(sale_id):raise ValueError()\nclient.post(\"/sale/3\")\nGET /state"
             },
             "goi": "reply(client.get(\"/state\"))",
-            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\ndef write_notice(n):raise ValueError()\nclient.post(\"/sale/3\")",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\ndef write_notice(sale_id):raise ValueError()\nclient.post(\"/sale/3\")",
             "mongDoi": "[200, {'sales': [], 'outbox': []}]",
             "nhom": "f2"
           }
@@ -165,10 +165,10 @@
       "kind": "lab",
       "mistakesJson": [
         {
-          "loi": "You write only the sale. Nga cannot notify stock staff.|||Bạn chỉ ghi lượt bán. Nga sẽ không báo được kho."
+          "loi": "You catch inside <code>with db</code> and return 503 immediately. The block can exit normally and commit just the sale.|||Bạn bắt lỗi bên trong <code>with db</code> rồi trả 503 vì muốn báo ngay. Khối có thể kết thúc bình thường và lưu riêng lượt bán."
         },
         {
-          "loi": "You commit halfway. The warehouse misses a failed notice.|||Bạn commit giữa hai bước. Kho mất tin khi bước sau lỗi."
+          "loi": "You write only to <code>sales</code> expecting the gate to read it. The gate waits for a notice in <code>outbox</code>.|||Bạn chỉ ghi vào <code>sales</code> vì tưởng máy soát vé tự đọc được. Cổng đang chờ thông báo trong <code>outbox</code>."
         }
       ],
       "glossaryJson": []
@@ -185,8 +185,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Khang sends messages to a ticket office. A lost acknowledgement requires a retry without issuing another ticket.</p><h4>Requirements</h4><ul><li>GET /state returns 200 {pending,received} with sorted IDs.</li><li>POST /work sends the smallest pending ID with deliver(n). Remove only after acknowledgement. Return 200 {id,done} or {id:null,done:false} when empty.</li><li>Record each ID once. ID 1 loses its first acknowledgement and succeeds on retry.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /state</code></td><td><code>200 · {\"pending\":[1,2],\"received\":[]}</code></td></tr><tr><td><code>client.post(\"/work\")<br>GET /state</code></td><td><code>200 · {\"pending\":[1,2],\"received\":[1]}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /state for 200 {\"pending\":[1,2],\"received\":[]}.</p>",
-      "problemHtmlVi": "<p>Khang chuyển tin cho quầy vé bên cạnh. Có lần quầy đã nhận nhưng câu xác nhận bị mất, nên Khang phải gửi lại mà không tạo vé thứ hai.</p><h4>Yêu cầu</h4><ul><li>GET /state trả 200 {pending,received} với mã chờ và mã đã nhận tăng dần.</li><li>POST /work lấy mã chờ nhỏ nhất. Gọi deliver(n), chỉ bỏ mã khỏi hàng khi xác nhận. Trả 200 {id,done}, hết việc trả {id:null,done:false}.</li><li>Bên nhận chỉ ghi mỗi mã một lần. Lần đầu mã 1 mất xác nhận, lần sau thành công.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /state</code></td><td><code>200 · {\"pending\":[1,2],\"received\":[]}</code></td></tr><tr><td><code>client.post(\"/work\")<br>GET /state</code></td><td><code>200 · {\"pending\":[1,2],\"received\":[1]}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /state để thấy 200 {\"pending\":[1,2],\"received\":[]}.</p>",
+      "problemHtml": "<p>Sang sends messages from the ticket desk to the gate. The gate receives message 1 but its acknowledgment is lost. Recording the retry again would double-count a visitor.</p><h4>What you have</h4><p><code>pending</code> holds 1 and 2 in send order. <code>received</code> records arrivals. <code>deliver</code> records each ID once and returns false on the first try for 1 because <code>lost</code> contains 1.</p><h4>Requirements</h4><ul><li>Write <code>GET /state</code> to return 200 with both lists, initially <code>{\"pending\": [1, 2], \"received\": []}</code>.</li><li>Write <code>POST /work</code> without a body. Call <code>deliver</code> for the first ID and remove it only after acknowledgment.</li><li>Return 200 with the ID and result such as <code>{\"id\": 1, \"done\": false}</code> on the first call. A retry gives <code>{\"id\": 1, \"done\": true}</code> with only one recorded arrival.</li><li>When empty return 200 with <code>{\"id\": null, \"done\": false}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /state</code></td><td><code>200 · {\"pending\":[1,2],\"received\":[]}</code></td></tr><tr><td><code>client.post(\"/work\")<br>GET /state</code></td><td><code>200 · {\"pending\":[1,2],\"received\":[1]}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /state for 200 {\"pending\":[1,2],\"received\":[]}.</p>",
+      "problemHtmlVi": "<p>Sang chuyển bản tin từ phòng vé tới cổng. Cổng đã nhận tin số 1 nhưng phản hồi xác nhận bị mất. Nếu gửi lại mà cổng ghi thêm một lần, nhân viên sẽ đếm trùng khách.</p><h4>Đã có sẵn</h4><p><code>pending</code> có hai mã 1 và 2 theo thứ tự gửi. <code>received</code> ghi mã đã tới cổng. <code>deliver</code> chỉ ghi mỗi mã một lần và trả sai ở lượt đầu của mã 1 vì <code>lost</code> chứa 1.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /state</code> để trả 200 với hai danh sách hiện tại, ban đầu là <code>{\"pending\": [1, 2], \"received\": []}</code>.</li><li>Viết <code>POST /work</code> không nhận body. Mỗi lượt gọi <code>deliver</code> cho mã đầu hàng và chỉ bỏ mã đó sau khi nhận xác nhận.</li><li>Trả 200 với mã và kết quả như <code>{\"id\": 1, \"done\": false}</code> ở lượt đầu. Khi thử lại mã 1, trả <code>{\"id\": 1, \"done\": true}</code> và giữ một bản ghi nhận duy nhất.</li><li>Khi hết việc, trả 200 với <code>{\"id\": null, \"done\": false}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /state</code></td><td><code>200 · {\"pending\":[1,2],\"received\":[]}</code></td></tr><tr><td><code>client.post(\"/work\")<br>GET /state</code></td><td><code>200 · {\"pending\":[1,2],\"received\":[1]}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /state để thấy 200 {\"pending\":[1,2],\"received\":[]}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -198,25 +198,25 @@
         }
       ],
       "hintsJson": [
-        "Which changes must succeed together?|||Hai thay đổi nào phải thành công cùng nhau?",
-        "How does the receiver detect duplicates after a lost reply?|||Nếu mất câu trả lời thì bên nhận biết tin trùng thế nào?"
+        "What does each side know after the first call?|||Bên gửi và bên nhận biết những gì sau lượt đầu?",
+        "Let deliver decide when to remove the job.|||Hãy để kết quả deliver quyết định lúc bỏ việc khỏi hàng."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "pending=[1,2]\nreceived=[]\nlost={1}\ndef deliver(n):\n    if n not in received:received.append(n)\n    if n in lost:\n        lost.remove(n)\n        return False\n    return True\n"
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\npending = [1, 2]\nreceived = []\nlost = {1}\n\n\ndef deliver(message_id):\n    if message_id not in received:\n        received.append(message_id)\n    if message_id in lost:\n        lost.remove(message_id)\n        return False\n    return True\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\npending=[1,2]\nreceived=[]\nlost={1}\ndef deliver(n):\n    if n not in received:received.append(n)\n    if n in lost:\n        lost.remove(n)\n        return False\n    return True\n@app.get(\"/state\")\ndef state():\n    return {\"pending\":pending,\"received\":received}\n@app.post(\"/work\")\ndef work():\n    if not pending:return {\"id\":None,\"done\":False}\n    n=pending[0]\n    ok=deliver(n)\n    if ok:pending.pop(0)\n    return {\"id\":n,\"done\":ok}\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\npending = [1, 2]\nreceived = []\nlost = {1}\n\n\ndef deliver(message_id):\n    if message_id not in received:\n        received.append(message_id)\n    if message_id in lost:\n        lost.remove(message_id)\n        return False\n    return True\n\n\n@app.get(\"/state\")\ndef state():\n    return {\"pending\": pending, \"received\": received}\n\n\n@app.post(\"/work\")\ndef work():\n    if not pending:\n        return {\"id\": None, \"done\": False}\n    message_id = pending[0]\n    ok = deliver(message_id)\n    if ok:\n        pending.pop(0)\n    return {\"id\": message_id, \"done\": ok}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The receiver records ID 1 but loses its acknowledgement. The retry skips duplicate work and clears the pending item.</p>\n<p>You remove work before acknowledgement. Khang cannot retry. You record every delivery. The office issues two tickets.</p>\n<p>An outbox stores messages with business data. The receiver must persist deduplication keys. The simulated clock advances on waits. In production, test process restarts too.</p>",
-      "solutionExplanationHtmlVi": "<p>Lần đầu bên nhận ghi mã 1 nhưng chưa xác nhận. Lượt sau dùng lại mã đó, bỏ qua ghi trùng rồi xóa việc đã xong.</p>\n<p>Nếu bạn xóa việc trước khi có xác nhận, Khang không thể gửi lại. Bạn ghi mọi lần nhận. Quầy phát hai vé.</p>\n<p>Hộp thư đi giữ tin cạnh dữ liệu nghiệp vụ. Khóa chống lặp cần được lưu ở bên nhận. Đồng hồ giả chỉ tiến khi có việc chờ. Khi triển khai, hãy kiểm cả việc khởi động lại tiến trình.</p>",
+      "solutionExplanationHtml": "<p>The gate logs 1 but <code>deliver</code> returns false, leaving both IDs pending. Next it sees 1 already recorded, skips the duplicate and acknowledges it. The handler removes 1 so the next call can send 2.</p>\n<p>Removing a job at send time seems fine because the first one arrived. If the connection fails before delivery, Sang loses the retry and the gate misses a visitor.</p>\n<p>A real gate can use a unique message ID to process repeats once. Record the ID and adjust the visitor count in one transaction to survive a crash.</p>",
+      "solutionExplanationHtmlVi": "<p>Lần đầu cổng ghi 1 nhưng <code>deliver</code> trả sai nên hàng chờ giữ cả hai mã. Lần sau cổng thấy 1 đã có, bỏ qua bước ghi lặp và xác nhận. Hàm mới bỏ 1 khỏi hàng, để lượt tiếp theo gửi 2.</p>\n<p>Bỏ việc ngay khi gửi có vẻ hợp lý vì cổng đã nhận lần đầu. Nhưng nếu đường truyền đứt trước lúc tin đến, Sang sẽ mất cơ hội gửi lại và cổng bỏ sót khách.</p>\n<p>Cổng thật có thể dùng khóa duy nhất theo mã bản tin để nhận lặp mà chỉ xử lý một lần. Bản ghi nhận và thay đổi số khách cần cùng giao dịch để chịu được lúc máy chết.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -343,10 +343,10 @@
       "kind": "lab",
       "mistakesJson": [
         {
-          "loi": "You remove work before acknowledgement. Khang cannot retry.|||Bạn xóa việc trước khi có xác nhận. Khang không thể gửi lại."
+          "loi": "You assume <code>false</code> means no arrival. The message can arrive while the acknowledgment is lost.|||Bạn coi <code>false</code> là tin chưa đến vì không có xác nhận. Tin có thể tới rồi mà phản hồi bị mất."
         },
         {
-          "loi": "You record every delivery. The office issues two tickets.|||Bạn ghi mọi lần nhận. Quầy phát hai vé."
+          "loi": "You clear the whole queue on the first acknowledgment. ID 2 has yet to go out.|||Bạn xóa cả hàng khi nhận xác nhận đầu tiên. Mã 2 chưa được gửi."
         }
       ],
       "glossaryJson": []

@@ -4,7 +4,8 @@ export default modun('fa-3-2-db-session-dep', '3.2 Session lifetime', [
 
   read('An unreturned key|||Chìa khóa chưa trả',
     'A photo lab lends a key for each request. Predict the log after a success, a refusal and two requests.|||Phòng rửa ảnh cho mượn chìa khóa mỗi lượt. Đoán nhật ký sau một lượt thành công, một lượt từ chối và hai lượt liên tiếp.',
-    app + `from fastapi import Depends, HTTPException
+    app + `from typing import Annotated, Callable
+from fastapi import Depends, HTTPException
 
 log = []
 
@@ -14,7 +15,7 @@ def key():
     log.append("close")
 
 @app.get("/film/{n}")
-def film(n: int, k=Depends(key)):
+def film(n: int, k: Annotated[int, Depends(key)]):
     if n == 0:
         raise HTTPException(404)
     return k
@@ -28,7 +29,8 @@ def film(n: int, k=Depends(key)):
   write('A shared microscope|||Kính hiển vi dùng chung',
     'A lab has one microscope. The next worker must be able to borrow it even after a bad sample.|||Phòng thí nghiệm chỉ có một kính hiển vi. Sau mẫu hỏng, người tiếp theo vẫn phải mượn được kính.',
     'Write `borrow()` as a yield dependency for `sample` at `GET /samples/{n}`. Append open on entry and close on every exit to log. Positive integer n gives 200 `{"sample":n}`, other integers get 404 `{"detail":"missing"}`. Bad types get 422.|||Viết dependency `borrow()` dùng yield cho `sample` ở `GET /samples/{n}`. Ghi open vào log khi vào và close mỗi khi ra. Số nguyên dương n trả 200 `{"sample":n}`, số nguyên khác nhận 404 `{"detail":"missing"}`. Sai kiểu nhận 422.',
-    app + `from fastapi import Depends, HTTPException
+    app + `from typing import Annotated, Callable
+from fastapi import Depends, HTTPException
 
 log = []
 
@@ -40,7 +42,7 @@ def borrow():
         log.append("close")
 
 @app.get("/samples/{n}")
-def sample(n: int, scope=Depends(borrow)):
+def sample(n: int, scope: Annotated[bool, Depends(borrow)]):
     if n <= 0:
         raise HTTPException(404, "missing")
     return {"sample": n}
@@ -54,11 +56,12 @@ def sample(n: int, scope=Depends(borrow)):
     ['def borrow():','async def borrow():'],
     'Put cleanup inside finally.|||Đặt phần dọn dẹp trong finally.',
     'FastAPI resumes the dependency on exit. Finally runs even when the route raises.|||FastAPI cho dependency chạy tiếp khi thoát. Finally vẫn chạy khi đường ném lỗi.',
-    {dau:app+'from fastapi import Depends, HTTPException\nlog = []\n'}),
+    {dau:app+'from typing import Annotated, Callable\nfrom fastapi import Depends, HTTPException\nlog = []\n'}),
   write('The closing bell|||Chuông đóng cửa',
     'A gallery wants the register closed before the reply leaves. A background task records when the reply has gone.|||Phòng tranh muốn đóng sổ trước khi gửi câu trả lời. Tác vụ nền ghi lại lúc câu trả lời đã đi.',
     'Use `register()` with yield and function scope in `entry` at `GET /entry`. Return 200 `{"ok":true}` and log open, visit, close, sent in that order. Use the supplied background recorder.|||Dùng `register()` với yield và phạm vi function trong `entry` ở `GET /entry`. Trả 200 `{"ok":true}` và ghi open, visit, close, sent theo thứ tự. Dùng hàm ghi nền có sẵn.',
-    app + `from fastapi import Depends, BackgroundTasks
+    app + `from typing import Annotated, Callable
+from fastapi import Depends, BackgroundTasks
 
 log = []
 
@@ -73,7 +76,7 @@ def register():
         log.append("close")
 
 @app.get("/entry")
-def entry(tasks: BackgroundTasks, book=Depends(register, scope="function")):
+def entry(tasks: BackgroundTasks, book: Annotated[None, Depends(register, scope="function")]):
     log.append("visit")
     tasks.add_task(sent)
     return {"ok": True}
@@ -85,11 +88,12 @@ def entry(tasks: BackgroundTasks, book=Depends(register, scope="function")):
     ['def register():','async def register():'],
     'Set scope on Depends.|||Đặt scope trên Depends.',
     'Function scope closes before sending the reply. A background task runs after the reply.|||Phạm vi function đóng trước khi gửi câu trả lời. Tác vụ nền chạy sau khi gửi.',
-    {dau:app+'from fastapi import Depends, BackgroundTasks\nlog = []\n\ndef sent():\n    log.append("sent")\n',kho:'MEDIUM'}),
+    {dau:app+'from typing import Annotated, Callable\nfrom fastapi import Depends, BackgroundTasks\nlog = []\n\ndef sent():\n    log.append("sent")\n',kho:'MEDIUM'}),
   write('A false receipt|||Biên nhận sai',
     'A cash desk sends a receipt before the save can fail. Fix the order and always release the session.|||Quầy thu tiền gửi biên nhận trước khi biết lưu có thành công hay không. Sửa thứ tự và luôn trả phiên.',
     'Keep `session` as a yield dependency for `save` at `POST /sales/{n}`. Call `commit(n)` before success. Return 200 `{"saved":n}` or 503 `{"detail":"offline"}` if commit fails. Log open, commit, close exactly once per integer request.|||Giữ `session` làm dependency dùng yield cho `save` ở `POST /sales/{n}`. Gọi `commit(n)` trước khi báo thành công. Trả 200 `{"saved":n}` hoặc 503 `{"detail":"offline"}` nếu lưu thất bại. Ghi open, commit, close đúng một lần mỗi yêu cầu có n nguyên.',
-    app + `from fastapi import Depends, HTTPException
+    app + `from typing import Annotated, Callable
+from fastapi import Depends, HTTPException
 
 log = []
 sales = []
@@ -108,7 +112,7 @@ def session():
         log.append("close")
 
 @app.post("/sales/{n}")
-def save(n: int, write=Depends(session)):
+def save(n: int, write: Annotated[Callable, Depends(session)]):
     write(n)
     return {"saved": n}
 `,

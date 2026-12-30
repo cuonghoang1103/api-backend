@@ -4,7 +4,8 @@ export default modun('fa-3-3-auth-dep', '3.3 Access checks', [
 
   read('The studio pass|||Thẻ vào phòng thu',
     'The studio checks identity before role. Predict the status for three visitors.|||Phòng thu kiểm danh tính trước vai trò. Đoán mã HTTP của ba người đến.',
-    app + `from fastapi import Header, Depends, HTTPException
+    app + `from typing import Annotated
+from fastapi import Header, Depends, HTTPException
 
 def person(x_pass: str | None = Header(None)):
     if x_pass not in ("A", "B"):
@@ -12,7 +13,7 @@ def person(x_pass: str | None = Header(None)):
     return x_pass
 
 @app.get("/mix")
-def mix(who=Depends(person)):
+def mix(who: Annotated[str, Depends(person)]):
     if who != "B":
         raise HTTPException(403)
     return {"ready": True}
@@ -24,7 +25,8 @@ def mix(who=Depends(person)):
   write('A staff badge|||Thẻ nhân viên',
     'A library desk shows the name on a staff badge. A made-up badge must get the same reply as a missing one.|||Quầy thư viện hiện tên trên thẻ nhân viên. Thẻ bịa và thẻ thiếu phải nhận cùng câu trả lời.',
     'Use `person` with Depends in `me` at `GET /me`. Read `X-Card`. A maps to Hoa, B to Kim. Return 200 `{"name":…}` or 401 `{"detail":"unknown"}`.|||Dùng `person` qua Depends trong `me` ở `GET /me`. Đọc `X-Card`. A là Hoa, B là Kim. Trả 200 `{"name":…}` hoặc 401 `{"detail":"unknown"}`.',
-    app + `from fastapi import Depends, Header, HTTPException
+    app + `from typing import Annotated
+from fastapi import Depends, Header, HTTPException
 
 cards = {"A": "Hoa", "B": "Kim"}
 
@@ -34,7 +36,7 @@ def person(x_card: str | None = Header(None)):
     return cards[x_card]
 
 @app.get("/me")
-def me(name=Depends(person)):
+def me(name: Annotated[str, Depends(person)]):
     return {"name": name}
 `,
     [['get("/me", headers={"X-Card":"A"})',200,{name:'Hoa'}],['get("/me", headers={"X-Card":"B"})',200,{name:'Kim'}],
@@ -44,11 +46,12 @@ def me(name=Depends(person)):
     ['return cards[x_card]','return cards.get(x_card)'],
     'Let a missing header reach the dependency.|||Cho phép header thiếu đi vào dependency.',
     'A header is enough for this exercise. In a real service the identity must come from a verified credential.|||Bài này dùng thẻ giả qua header. Dịch vụ thật cần xác minh thông tin xác thực trước khi tin danh tính.',
-    {dau:app+'from fastapi import Depends, Header, HTTPException\ncards = {"A": "Hoa", "B": "Kim"}\n',thu:'send `GET /me` with `X-Card: A` for 200 `{"name":"Hoa"}`.|||gửi `GET /me` với `X-Card: A` để thấy 200 `{"name":"Hoa"}`.'}),
+    {dau:app+'from typing import Annotated\nfrom fastapi import Depends, Header, HTTPException\ncards = {"A": "Hoa", "B": "Kim"}\n',thu:'send `GET /me` with `X-Card: A` for 200 `{"name":"Hoa"}`.|||gửi `GET /me` với `X-Card: A` để thấy 200 `{"name":"Hoa"}`.'}),
   write('The kitchen roster|||Lịch trực bếp',
     'A kitchen assistant can read the roster. Only the chef may publish it.|||Phụ bếp được xem lịch trực. Chỉ bếp trưởng được công bố lịch.',
     'Write `allow(*roles)` returning a dependency that uses `role`. Protect `view` at `GET /roster` for both roles and `publish` at `POST /roster` for chef only. Return 200 `{"role":…}`, 401 `{"detail":"unknown"}` for an unknown badge, 403 `{"detail":"denied"}` for a wrong role.|||Viết `allow(*roles)` trả về dependency dùng `role`. Bảo vệ `view` ở `GET /roster` cho cả hai vai, `publish` ở `POST /roster` chỉ cho chef. Trả 200 `{"role":…}`, thẻ lạ nhận 401 `{"detail":"unknown"}`, sai vai nhận 403 `{"detail":"denied"}`.',
-    app + `from fastapi import Depends, Header, HTTPException
+    app + `from typing import Annotated
+from fastapi import Depends, Header, HTTPException
 
 def role(x_badge: str | None = Header(None)):
     if x_badge not in ("chef", "helper"):
@@ -56,18 +59,18 @@ def role(x_badge: str | None = Header(None)):
     return x_badge
 
 def allow(*roles):
-    def check(who=Depends(role)):
+    def check(who: Annotated[str, Depends(role)]):
         if who not in roles:
             raise HTTPException(403, "denied")
         return who
     return check
 
 @app.get("/roster")
-def view(who=Depends(allow("chef", "helper"))):
+def view(who: Annotated[str, Depends(allow("chef", "helper"))]):
     return {"role": who}
 
 @app.post("/roster")
-def publish(who=Depends(allow("chef"))):
+def publish(who: Annotated[str, Depends(allow("chef"))]):
     return {"role": who}
 `,
     [['get("/roster", headers={"X-Badge":"helper"})',200,{role:'helper'}],['post("/roster", headers={"X-Badge":"chef"})',200,{role:'chef'}],
@@ -77,12 +80,13 @@ def publish(who=Depends(allow("chef"))):
     ['if who not in roles:', 'if not any(who == r for r in roles):'],
     'Return the inner check function.|||Trả về hàm kiểm bên trong.',
     'Calling allow configures a check once. FastAPI calls the returned function for each request.|||Gọi allow để cấu hình phép kiểm một lần. FastAPI gọi hàm được trả về cho từng yêu cầu.',
-    {kho:'MEDIUM',dau:app+'from fastapi import Depends, Header, HTTPException\n\ndef role(x_badge: str | None = Header(None)):\n    if x_badge not in ("chef", "helper"):\n        raise HTTPException(401, "unknown")\n    return x_badge\n',
+    {kho:'MEDIUM',dau:app+'from typing import Annotated\nfrom fastapi import Depends, Header, HTTPException\n\ndef role(x_badge: str | None = Header(None)):\n    if x_badge not in ("chef", "helper"):\n        raise HTTPException(401, "unknown")\n    return x_badge\n',
      thu:'send `GET /roster` with `X-Badge: helper` for 200 `{"role":"helper"}`.|||gửi `GET /roster` với `X-Badge: helper` để thấy 200 `{"role":"helper"}`.'}),
   write('A private recording|||Bản thu riêng',
     'A singer can read another singer’s recording by changing the number. Fix the ownership check.|||Ca sĩ đổi số trên đường dẫn là xem được bản thu của người khác. Sửa phép kiểm chủ sở hữu.',
     'Keep `track` at `GET /tracks/{n}`. Read `X-User`. Only A and B are known. Unknown users get 401 `{"detail":"unknown"}`. Missing and foreign tracks both get 404 `{"detail":"missing"}`. Owners get 200 `{"title":…}`. Bad n gets 422 for known users.|||Giữ `track` ở `GET /tracks/{n}`. Đọc `X-User`. Chỉ A và B là người đã biết. Người lạ nhận 401 `{"detail":"unknown"}`. Bản thu thiếu hoặc của người khác đều nhận 404 `{"detail":"missing"}`. Chủ bản thu nhận 200 `{"title":…}`. Sai kiểu n nhận 422 với người đã biết.',
-    app + `from fastapi import Depends, Header, HTTPException
+    app + `from typing import Annotated
+from fastapi import Depends, Header, HTTPException
 
 tracks = {1: ("A", "Rain"), 2: ("B", "Wind")}
 
@@ -92,7 +96,7 @@ def user(x_user: str | None = Header(None)):
     return x_user
 
 @app.get("/tracks/{n}")
-def track(n: int, who=Depends(user)):
+def track(n: int, who: Annotated[str, Depends(user)]):
     if n not in tracks or tracks[n][0] != who:
         raise HTTPException(404, "missing")
     return {"title": tracks[n][1]}

@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Lan tests a book entry. She needs to know what survives a closed session.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from predict().</li><li>Each group starts fresh. Calls in the same group run in order.</li><li>Trace commit and record the count.</li></ul><pre><code>client.get('/count').json()\n\nclient.post('/trial')\nclient.get('/count').json()\n\nclient.post('/trial?save=true')\nclient.get('/count').json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get('/count').json()</code></td><td><code>3</code></td></tr><tr><td><code>client.post('/trial')<br>client.get('/count').json()</code></td><td><code>3</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Lan thử nhập sách trước khi mở quầy. Chị muốn biết dòng nào còn lại khi đóng phiên.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong predict() trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm bắt đầu với app mới. Các lượt trong cùng nhóm nối tiếp nhau.</li><li>Theo dấu commit rồi ghi số sách sau mỗi nhóm.</li></ul><pre><code>client.get('/count').json()\n\nclient.post('/trial')\nclient.get('/count').json()\n\nclient.post('/trial?save=true')\nclient.get('/count').json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get('/count').json()</code></td><td><code>3</code></td></tr><tr><td><code>client.post('/trial')<br>client.get('/count').json()</code></td><td><code>3</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Lan tests a book import before opening the library. The insert runs but the total stays the same. She needs to know when the book actually joins the catalog.</p><h4>What you have</h4><p>The table <code>books</code> holds Sun, Rain and Sea. <code>trial</code> tries to insert Sky as ID 4. <code>count</code> opens a separate session to count books.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Read the default for <code>save</code>, follow the session through closing and record each JSON number from <code>GET /count</code>.</li></ul><pre><code>client.get('/count').json()\n\nclient.post('/trial')\nclient.get('/count').json()\n\nclient.post('/trial?save=true')\nclient.get('/count').json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get('/count').json()</code></td><td><code>3</code></td></tr><tr><td><code>client.post('/trial')<br>client.get('/count').json()</code></td><td><code>3</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Lan thử nhập sách trước khi mở cửa thư viện. Chị thấy câu lệnh thêm sách đã chạy, nhưng số lượng trên màn hình vẫn như cũ. Chị cần biết khi nào cuốn sách thực sự vào danh mục.</p><h4>Đã có sẵn</h4><p>Bảng <code>books</code> có ba cuốn Sun, Rain và Sea. <code>trial</code> thử chèn Sky với mã 4, còn <code>count</code> mở phiên riêng để đếm sách.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Hãy đọc giá trị mặc định của <code>save</code>, theo dõi lúc đóng phiên rồi ghi số trong JSON của mỗi lượt <code>GET /count</code>.</li></ul><pre><code>client.get('/count').json()\n\nclient.post('/trial')\nclient.get('/count').json()\n\nclient.post('/trial?save=true')\nclient.get('/count').json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get('/count').json()</code></td><td><code>3</code></td></tr><tr><td><code>client.post('/trial')<br>client.get('/count').json()</code></td><td><code>3</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,25 +31,25 @@
         }
       ],
       "hintsJson": [
-        "When does the session close?|||Lúc nào phiên đóng?",
-        "Which call commits?|||Lần nào có commit?"
+        "Which call runs commit?|||Lượt nào gọi commit?",
+        "What happens to an uncommitted transaction at close?|||Khi phiên đóng, giao dịch chưa xác nhận sẽ ra sao?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})\nwith engine.begin() as conn:\n    conn.execute(text(\"CREATE TABLE books(id INTEGER PRIMARY KEY,title TEXT)\"))\n    conn.execute(text(\"INSERT INTO books VALUES (1,'Sun'),(2,'Rain'),(3,'Sea')\"))\n@app.post(\"/trial\")\ndef trial(save:bool=False):\n    with Session(engine) as s:\n        s.execute(text(\"INSERT INTO books VALUES (4,'Sky')\"))\n        if save:s.commit()\n@app.get(\"/count\")\ndef count():\n    with Session(engine) as s:return s.scalar(text(\"SELECT count(*) FROM books\"))\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI, HTTPException\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE books(id INTEGER PRIMARY KEY, title TEXT)\"))\n    connection.execute(\n        text(\"\"\"INSERT INTO books VALUES\n    (1, 'Sun'),\n    (2, 'Rain'),\n    (3, 'Sea')\"\"\")\n    )\n\n\n@app.post(\"/trial\")\ndef trial(save: bool = False):\n    with Session(engine) as session:\n        session.execute(text(\"INSERT INTO books VALUES (4,'Sky')\"))\n        if save:\n            session.commit()\n\n\n@app.get(\"/count\")\ndef count():\n    with Session(engine) as session:\n        return session.scalar(text(\"SELECT count(*) FROM books\"))\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})\nwith engine.begin() as conn:\n    conn.execute(text(\"CREATE TABLE books(id INTEGER PRIMARY KEY,title TEXT)\"))\n    conn.execute(text(\"INSERT INTO books VALUES (1,'Sun'),(2,'Rain'),(3,'Sea')\"))\n@app.post(\"/trial\")\ndef trial(save:bool=False):\n    with Session(engine) as s:\n        s.execute(text(\"INSERT INTO books VALUES (4,'Sky')\"))\n        if save:s.commit()\n@app.get(\"/count\")\ndef count():\n    with Session(engine) as s:return s.scalar(text(\"SELECT count(*) FROM books\"))\n\n\ndef predict():\n    return [3, 3, 4]\n"
+          "code": "from fastapi import FastAPI\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE books(id INTEGER PRIMARY KEY, title TEXT)\"))\n    connection.execute(\n        text(\"\"\"INSERT INTO books VALUES\n    (1, 'Sun'),\n    (2, 'Rain'),\n    (3, 'Sea')\"\"\")\n    )\n\n\n@app.post(\"/trial\")\ndef trial(save: bool = False):\n    with Session(engine) as session:\n        session.execute(text(\"INSERT INTO books VALUES (4,'Sky')\"))\n        if save:\n            session.commit()\n\n\n@app.get(\"/count\")\ndef count():\n    with Session(engine) as session:\n        return session.scalar(text(\"SELECT count(*) FROM books\"))\n\n\ndef predict():\n    return [3, 3, 4]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The first count is 3. The trial rolls back to 3 and the committed insert gives 4.</p>\n<p>You expect execute to save. Lan loses the trial entry. You count uncommitted rows. A new session sees saved data.</p>\n<p>Read from a fresh session after writing. This lab uses SQLite and sync SQLAlchemy. PostgreSQL supports row locks and concurrent writers, while SQLite serializes writes.</p>",
-      "solutionExplanationHtmlVi": "<p>Lượt đầu đếm 3. Lượt thử không lưu vẫn còn 3, còn lần có commit tăng lên 4.</p>\n<p>Nếu bạn tưởng execute đã lưu, Lan mở lại sẽ mất sách thử. Bạn tính cả dòng chưa lưu. Phiên mới chỉ thấy dữ liệu đã ghi.</p>\n<p>Thử đọc bằng phiên mới sau khi ghi. Bài này dùng SQLite và SQLAlchemy đồng bộ. PostgreSQL có khóa dòng và nhiều phiên ghi đồng thời, còn SQLite tuần tự hóa việc ghi.</p>",
+      "solutionExplanationHtml": "<p>The first count is 3. The default trial inserts Sky but closes without <code>commit</code>, so the second count is 3. With <code>save=true</code> the transaction commits and the count is 4.</p>\n<p>A successful <code>execute</code> can look like a save. If the screen confirms it then, the librarian will look for a book whose insert was rolled back.</p>\n<p>For a box of books, <code>Session.begin()</code> can commit the batch on a clean exit. A duplicate ID can roll back the whole batch.</p>",
+      "solutionExplanationHtmlVi": "<p>Lần đầu <code>count</code> thấy 3 cuốn. Lần thử mặc định chèn Sky nhưng đóng phiên mà chưa <code>commit</code>, nên lần đếm sau vẫn là 3. Với <code>save=true</code>, giao dịch được xác nhận và kết quả là 4.</p>\n<p>Lệnh <code>execute</code> chạy thành công khiến Lan tưởng sách đã vào sổ. Nếu màn hình báo đã lưu ngay lúc đó, thủ thư sẽ đi tìm một cuốn sách đã bị hủy ghi.</p>\n<p>Khi nhập cả thùng sách, nhóm có thể dùng <code>Session.begin()</code> để xác nhận cả lô khi khối kết thúc tốt. Nếu một mã bị trùng, cả lô có thể được hủy cùng nhau.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -102,10 +102,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You expect execute to save. Lan loses the trial entry.|||Bạn tưởng execute đã lưu. Lan mở lại sẽ mất sách thử."
+          "loi": "You expect every <code>with</code> to save because <code>engine.begin()</code> does. Here <code>with Session(engine)</code> only guarantees cleanup.|||Bạn nghĩ ra khỏi <code>with</code> luôn lưu vì từng dùng <code>engine.begin()</code>. Ở đây <code>with Session(engine)</code> chỉ đảm bảo đóng phiên."
         },
         {
-          "loi": "You count uncommitted rows. A new session sees saved data.|||Bạn tính cả dòng chưa lưu. Phiên mới chỉ thấy dữ liệu đã ghi."
+          "loi": "You add one for every trial because both use <code>INSERT</code>. Only the last trial commits.|||Bạn đếm thêm một cuốn cho mỗi lần thử vì đều có <code>INSERT</code>. Chỉ lượt cuối có <code>commit</code>."
         }
       ],
       "glossaryJson": []
@@ -122,8 +122,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Han issues reading cards. Each lookup needs the correct title.</p><h4>Requirements</h4><ul><li>GET /read/{n} takes integer n. Return 200 {title} or 404 detail missing.</li><li>Use a session per request.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /read/2</code></td><td><code>200 · {\"title\":\"Rain\"}</code></td></tr><tr><td><code>GET /read/3</code></td><td><code>200 · {\"title\":\"Sea\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /read/2 for 200 {\"title\":\"Rain\"}.</p>",
-      "problemHtmlVi": "<p>Hân cấp thẻ đọc theo số. Cô cần tên sách cho mỗi lượt tra.</p><h4>Yêu cầu</h4><ul><li>GET /read/{n} nhận n nguyên. Trả 200 {title} hoặc 404 detail missing.</li><li>Dùng Session cho từng lượt.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /read/2</code></td><td><code>200 · {\"title\":\"Rain\"}</code></td></tr><tr><td><code>GET /read/3</code></td><td><code>200 · {\"title\":\"Sea\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /read/2 để thấy 200 {\"title\":\"Rain\"}.</p>",
+      "problemHtml": "<p>Han makes reading room cards. Each card carries a book ID for a title lookup. A visitor needs to know when a book has moved away.</p><h4>What you have</h4><p>The table <code>books</code> pairs <code>id</code> with <code>title</code>. IDs 1, 2 and 3 mean Sun, Rain and Sea. The <code>engine</code> and <code>Session</code> are ready.</p><h4>Requirements</h4><ul><li>Write <code>read</code> for <code>GET /read/{book_id}</code> with an integer ID.</li><li>Open and close a session per call. For ID 2 return 200 with <code>{\"title\": \"Rain\"}</code>.</li><li>For an unknown ID return 404 with <code>{\"detail\": \"missing\"}</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /read/2</code></td><td><code>200 · {\"title\":\"Rain\"}</code></td></tr><tr><td><code>GET /read/3</code></td><td><code>200 · {\"title\":\"Sea\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /read/2 for 200 {\"title\":\"Rain\"}.</p>",
+      "problemHtmlVi": "<p>Hân làm thẻ chỉ đường cho khách trong phòng đọc. Mỗi thẻ có một mã sách để máy tra tên. Khi một cuốn đã chuyển đi, khách cần biết mã cũ không còn dùng được.</p><h4>Đã có sẵn</h4><p>Bảng <code>books</code> ghép <code>id</code> với <code>title</code>. Các mã 1, 2, 3 lần lượt là Sun, Rain, Sea. Bạn đã có <code>engine</code> và lớp <code>Session</code>.</p><h4>Yêu cầu</h4><ul><li>Viết <code>read</code> cho <code>GET /read/{book_id}</code> với mã sách nguyên.</li><li>Mỗi lượt mở một phiên đọc riêng rồi đóng phiên. Với mã 2, trả 200 cùng <code>{\"title\": \"Rain\"}</code>.</li><li>Với mã không có trong bảng, trả 404 cùng <code>{\"detail\": \"missing\"}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /read/2</code></td><td><code>200 · {\"title\":\"Rain\"}</code></td></tr><tr><td><code>GET /read/3</code></td><td><code>200 · {\"title\":\"Sea\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /read/2 để thấy 200 {\"title\":\"Rain\"}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -135,25 +135,25 @@
         }
       ],
       "hintsJson": [
-        "How long does the session live?|||Phiên sống bao lâu?",
-        "Read a scalar value.|||Hãy đọc một giá trị thay vì cả dòng."
+        "Do you need a row or a single column?|||Bạn cần lấy cả dòng hay chỉ một cột?",
+        "Can the with block close the session before you check the title?|||Khối with có thể đóng phiên trước khi bạn kiểm tra tên không?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})\nwith engine.begin() as conn:\n    conn.execute(text(\"CREATE TABLE books(id INTEGER PRIMARY KEY,title TEXT)\"))\n    conn.execute(text(\"INSERT INTO books VALUES (1,'Sun'),(2,'Rain'),(3,'Sea')\"))\n"
+          "code": "from fastapi import FastAPI, HTTPException\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE books(id INTEGER PRIMARY KEY, title TEXT)\"))\n    connection.execute(\n        text(\"\"\"INSERT INTO books VALUES\n    (1, 'Sun'),\n    (2, 'Rain'),\n    (3, 'Sea')\"\"\")\n    )\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})\nwith engine.begin() as conn:\n    conn.execute(text(\"CREATE TABLE books(id INTEGER PRIMARY KEY,title TEXT)\"))\n    conn.execute(text(\"INSERT INTO books VALUES (1,'Sun'),(2,'Rain'),(3,'Sea')\"))\n@app.get(\"/read/{n}\")\ndef read(n:int):\n    with Session(engine) as s:\n        item=s.scalar(text(\"SELECT title FROM books WHERE id=:n\"),{\"n\":n})\n    if item is None:raise HTTPException(404,\"missing\")\n    return {\"title\":item}\n"
+          "code": "from fastapi import FastAPI, HTTPException\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE books(id INTEGER PRIMARY KEY, title TEXT)\"))\n    connection.execute(\n        text(\"\"\"INSERT INTO books VALUES\n    (1, 'Sun'),\n    (2, 'Rain'),\n    (3, 'Sea')\"\"\")\n    )\n\n\n@app.get(\"/read/{book_id}\")\ndef read(book_id: int):\n    with Session(engine) as session:\n        title = session.scalar(\n            text(\"SELECT title FROM books WHERE id=:book_id\"), {\"book_id\": book_id}\n        )\n    if title is None:\n        raise HTTPException(404, \"missing\")\n    return {\"title\": title}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The session finds a title and closes. A missing row gives 404.</p>\n<p>You hard-code a sample ID. Han issues the wrong card. You check only the input. A valid ID may be absent.</p>\n<p>Avoid sharing a Session across requests. This lab uses SQLite and sync SQLAlchemy. PostgreSQL supports row locks and concurrent writers, while SQLite serializes writes.</p>",
-      "solutionExplanationHtmlVi": "<p>Session lấy tên theo mã rồi đóng. Nếu không tìm thấy, hàm ném lỗi 404.</p>\n<p>Nếu bạn cố định mã vì thử một cuốn, Hân sẽ cấp nhầm thẻ. Bạn chỉ kiểm số đầu vào. Mã đúng kiểu vẫn có thể thiếu.</p>\n<p>Đừng giữ Session chung giữa các yêu cầu. Bài này dùng SQLite và SQLAlchemy đồng bộ. PostgreSQL có khóa dòng và nhiều phiên ghi đồng thời, còn SQLite tuần tự hóa việc ghi.</p>",
+      "solutionExplanationHtml": "<p>The handler binds ID 2 in a query for <code>title</code>. <code>scalar</code> reads Rain, which is safe to return after closing the session. ID 5 gives <code>None</code> and a 404.</p>\n<p>Sharing a session looks cheap for a single title. Two terminals can interfere with each other's transactions and visitors may see random errors.</p>\n<p>A dependency can supply a session for both title and shelf lookups. Both steps share it within one request and the next visitor gets a fresh session.</p>",
+      "solutionExplanationHtmlVi": "<p>Hàm nhận mã 2 và truyền nó cho câu chọn <code>title</code>. <code>scalar</code> lấy chuỗi Rain nên hàm có thể trả chuỗi ấy trong JSON sau khi đóng phiên. Với mã 5, kết quả là <code>None</code> và hàm báo 404.</p>\n<p>Dùng một phiên chung có vẻ tiết kiệm khi chỉ đọc một chữ. Khi hai máy cùng tra, một lượt có thể đóng giao dịch mà lượt kia đang dùng, khiến khách gặp lỗi ngẫu nhiên.</p>\n<p>Ở thư viện lớn, một dependency có thể cấp phiên cho cả lượt tra sách và tra vị trí kệ. Hai bước ấy dùng cùng phiên trong một yêu cầu, còn yêu cầu sau có phiên riêng.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -206,10 +206,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You hard-code a sample ID. Han issues the wrong card.|||Bạn cố định mã vì thử một cuốn. Hân sẽ cấp nhầm thẻ."
+          "loi": "You call <code>first()</code> because you need only one row. You still have to extract its title.|||Bạn gọi <code>first()</code> vì chỉ cần một dòng. Kết quả là một dòng dữ liệu, nên bạn còn phải lấy cột tên."
         },
         {
-          "loi": "You check only the input. A valid ID may be absent.|||Bạn chỉ kiểm số đầu vào. Mã đúng kiểu vẫn có thể thiếu."
+          "loi": "You return <code>null</code> for an absent title. The terminal uses 404 to show the right message.|||Bạn trả <code>null</code> vì mã không có tên. Máy tra cần mã 404 để hiện thông báo đúng."
         }
       ],
       "glossaryJson": []
@@ -226,8 +226,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Ly browses books on a phone. Deleting a row should not shift her next page.</p><h4>Requirements</h4><ul><li>GET /books takes integer after defaulting to 0. Return 200 with up to two IDs greater than after in ascending order.</li><li>Use the last ID as cursor rather than skipping rows.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /books</code></td><td><code>200 · [1,2]</code></td></tr><tr><td><code>with engine.begin() as c: c.execute(text(\"DELETE FROM books WHERE id=1\"))<br>GET /books?after=2</code></td><td><code>200 · [3]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /books for 200 [1,2].</p>",
-      "problemHtmlVi": "<p>Lý xem kho sách trên điện thoại. Khi một cuốn bị xóa, cô vẫn cần đọc tiếp đúng chỗ.</p><h4>Yêu cầu</h4><ul><li>GET /books nhận after nguyên mặc định 0. Trả 200 với tối đa hai mã lớn hơn after theo thứ tự tăng.</li><li>Dùng mã cuối làm con trỏ, không đếm dòng đã bỏ qua.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /books</code></td><td><code>200 · [1,2]</code></td></tr><tr><td><code>with engine.begin() as c: c.execute(text(\"DELETE FROM books WHERE id=1\"))<br>GET /books?after=2</code></td><td><code>200 · [3]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /books để thấy 200 [1,2].</p>",
+      "problemHtml": "<p>Ly checks books on a small screen with room for two IDs. A colleague deletes book 1 while she reads page one. Skipping two rows now would miss book 3.</p><h4>What you have</h4><p>The table <code>books</code> contains IDs 1, 2 and 3. Each is a unique primary key. A <code>Session</code> can read them through <code>engine</code>.</p><h4>Requirements</h4><ul><li>Write <code>books</code> for <code>GET /books</code> with integer query parameter <code>after</code> defaulting to 0.</li><li>Use <code>after</code> as the cursor, the last ID seen. Return 200 with up to two larger IDs in ascending order.</li><li>Return 200 with <code>[]</code> at the end.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /books</code></td><td><code>200 · [1,2]</code></td></tr><tr><td><code>with engine.begin() as connection: connection.execute(text(\"DELETE FROM books WHERE id=1\"))<br>GET /books?after=2</code></td><td><code>200 · [3]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /books for 200 [1,2].</p>",
+      "problemHtmlVi": "<p>Lý kiểm kê sách trên màn hình nhỏ, mỗi trang chỉ đủ hai mã. Trong lúc chị xem trang đầu, đồng nghiệp xóa cuốn số 1. Nếu máy bỏ qua hai dòng đầu như cũ, Lý sẽ bỏ sót cuốn số 3.</p><h4>Đã có sẵn</h4><p>Bảng <code>books</code> có ba mã 1, 2, 3. Mỗi mã là một khóa chính duy nhất. Bạn có thể dùng <code>Session</code> để đọc các mã qua <code>engine</code>.</p><h4>Yêu cầu</h4><ul><li>Viết <code>books</code> cho <code>GET /books</code> với tham số query <code>after</code> kiểu số nguyên, mặc định bằng 0.</li><li>Dùng <code>after</code> làm con trỏ, tức mã cuối đã xem. Trả 200 với tối đa hai mã lớn hơn nó theo thứ tự tăng.</li><li>Khi hết sách, trả 200 với <code>[]</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /books</code></td><td><code>200 · [1,2]</code></td></tr><tr><td><code>with engine.begin() as connection: connection.execute(text(\"DELETE FROM books WHERE id=1\"))<br>GET /books?after=2</code></td><td><code>200 · [3]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /books để thấy 200 [1,2].</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -239,25 +239,25 @@
         }
       ],
       "hintsJson": [
-        "Which row does the cursor name?|||Con trỏ trỏ vào dòng nào?",
-        "Has that row already been sent?|||Dòng đó đã được gửi chưa?"
+        "Which ID does Ly still remember after the deletion?|||Sau khi xóa mã 1, Lý còn nhớ mã nào?",
+        "Filter by ID before limiting the rows.|||Hãy đặt điều kiện theo mã trước khi giới hạn số dòng."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})\nwith engine.begin() as conn:\n    conn.execute(text(\"CREATE TABLE books(id INTEGER PRIMARY KEY,title TEXT)\"))\n    conn.execute(text(\"INSERT INTO books VALUES (1,'Sun'),(2,'Rain'),(3,'Sea')\"))\n"
+          "code": "from fastapi import FastAPI, HTTPException\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE books(id INTEGER PRIMARY KEY, title TEXT)\"))\n    connection.execute(\n        text(\"\"\"INSERT INTO books VALUES\n    (1, 'Sun'),\n    (2, 'Rain'),\n    (3, 'Sea')\"\"\")\n    )\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})\nwith engine.begin() as conn:\n    conn.execute(text(\"CREATE TABLE books(id INTEGER PRIMARY KEY,title TEXT)\"))\n    conn.execute(text(\"INSERT INTO books VALUES (1,'Sun'),(2,'Rain'),(3,'Sea')\"))\n@app.get(\"/books\")\ndef books(after:int=0):\n    with Session(engine) as s:\n        return list(s.scalars(text(\"SELECT id FROM books WHERE id>:a ORDER BY id LIMIT 2\"),{\"a\":after}))\n"
+          "code": "from fastapi import FastAPI\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE books(id INTEGER PRIMARY KEY, title TEXT)\"))\n    connection.execute(\n        text(\"\"\"INSERT INTO books VALUES\n    (1, 'Sun'),\n    (2, 'Rain'),\n    (3, 'Sea')\"\"\")\n    )\n\n\n@app.get(\"/books\")\ndef books(after: int = 0):\n    with Session(engine) as session:\n        return list(\n            session.scalars(\n                text(\"SELECT id FROM books WHERE id>:after ORDER BY id LIMIT 2\"),\n                {\"after\": after},\n            )\n        )\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The query filters, orders and limits rows. The last ID stays meaningful after a deletion.</p>\n<p>You include the cursor itself. Ly sees duplicates. You fetch all rows. The screen needs two.</p>\n<p>Choose a unique stable sort key. This lab uses SQLite and sync SQLAlchemy. PostgreSQL supports row locks and concurrent writers, while SQLite serializes writes.</p>",
-      "solutionExplanationHtmlVi": "<p>Câu SELECT lọc trước rồi sắp xếp và lấy hai dòng. Mã cuối giữ vị trí dù dòng trước bị xóa.</p>\n<p>Nếu bạn lấy cả mã cuối vì dùng dấu bằng, Lý thấy sách lặp lại. Bạn bỏ giới hạn để lấy đủ kho. Màn hình chỉ cần hai dòng.</p>\n<p>Chọn khóa sắp xếp duy nhất và ổn định. Bài này dùng SQLite và SQLAlchemy đồng bộ. PostgreSQL có khóa dòng và nhiều phiên ghi đồng thời, còn SQLite tuần tự hóa việc ghi.</p>",
+      "solutionExplanationHtml": "<p>The first call picks the smallest two IDs above 0, namely 1 and 2. With <code>after=2</code> the query looks only above 2. Even after deleting ID 1, it returns <code>[3]</code>.</p>\n<p><code>OFFSET 2</code> makes sense while the table is still. After the deletion it skips both remaining IDs, 2 and 3, and Ly thinks she is done.</p>\n<p>Two books can share an arrival date. For date ordering, use both date and ID in the cursor to tell them apart.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu lấy hai mã nhỏ nhất lớn hơn 0, tức 1 và 2. Lý gửi <code>after=2</code> nên câu SQL chỉ tìm mã lớn hơn 2. Dù mã 1 đã bị xóa, máy vẫn trả <code>[3]</code>.</p>\n<p>Dùng <code>OFFSET 2</code> rất dễ hiểu khi bảng đứng yên. Sau lần xóa, hai dòng còn lại là 2 và 3, nên bỏ qua cả hai làm Lý tưởng đã kiểm xong.</p>\n<p>Nếu danh mục xếp theo ngày nhập, hai cuốn có thể cùng ngày. Khi đó nhóm cần dùng cả ngày và mã làm con trỏ để phân biệt hai cuốn.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -287,11 +287,11 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "with engine.begin() as c: c.execute(text(\"DELETE FROM books WHERE id=1\"))\nGET /books?after=2",
-              "vi": "with engine.begin() as c: c.execute(text(\"DELETE FROM books WHERE id=1\"))\nGET /books?after=2"
+              "en": "with engine.begin() as connection: connection.execute(text(\"DELETE FROM books WHERE id=1\"))\nGET /books?after=2",
+              "vi": "with engine.begin() as connection: connection.execute(text(\"DELETE FROM books WHERE id=1\"))\nGET /books?after=2"
             },
             "goi": "reply(client.get(\"/books?after=2\"))",
-            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nwith engine.begin() as c: c.execute(text(\"DELETE FROM books WHERE id=1\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nwith engine.begin() as connection: connection.execute(text(\"DELETE FROM books WHERE id=1\"))",
             "mongDoi": "[200, [3]]"
           },
           {
@@ -310,10 +310,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You include the cursor itself. Ly sees duplicates.|||Bạn lấy cả mã cuối vì dùng dấu bằng. Lý thấy sách lặp lại."
+          "loi": "You use <code>&gt;=</code> to keep the previous boundary. The last book appears again.|||Bạn dùng dấu <code>&gt;=</code> để giữ mốc trang trước. Cuốn cuối trang cũ sẽ xuất hiện lần nữa."
         },
         {
-          "loi": "You fetch all rows. The screen needs two.|||Bạn bỏ giới hạn để lấy đủ kho. Màn hình chỉ cần hai dòng."
+          "loi": "You take any two rows because IDs increase. Without <code>ORDER BY</code>, 3 could come before 2.|||Bạn lấy hai dòng bất kỳ vì mã vốn tăng dần. Thiếu <code>ORDER BY</code> thì mã 3 có thể đến trước mã 2."
         }
       ],
       "glossaryJson": []
@@ -330,8 +330,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Vinh enters books. The screen confirms a save but the next lookup misses it.</p><h4>Requirements</h4><ul><li>POST /books/{n} inserts integer n with title New. Return 200 {id} or 409 detail duplicate.</li><li>GET /total returns 200 and the row count.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /books/4</code></td><td><code>200 · {\"id\":4}</code></td></tr><tr><td><code>client.post(\"/books/4\")<br>GET /total</code></td><td><code>200 · 4</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /books/4 for 200 {\"id\":4}.</p>",
-      "problemHtmlVi": "<p>Vinh nhập sách mới qua quầy. Màn hình báo đã thêm nhưng lượt tra tiếp theo không thấy sách.</p><h4>Yêu cầu</h4><ul><li>POST /books/{n} thêm mã nguyên với tên New. Trả 200 {id} hoặc 409 detail duplicate.</li><li>GET /total trả 200 với số dòng.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /books/4</code></td><td><code>200 · {\"id\":4}</code></td></tr><tr><td><code>client.post(\"/books/4\")<br>GET /total</code></td><td><code>200 · 4</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /books/4 để thấy 200 {\"id\":4}.</p>",
+      "problemHtml": "<p>Vinh adds books at a loan desk. A coworker already used ID 1, so his insert fails. A generic error leaves him unsure whether to retry or change the ID.</p><h4>What you have</h4><p><code>books</code> already has IDs 1 through 3. <code>add</code> inserts the title New and <code>total</code> counts saved rows. In <code>add</code> the commit has been replaced by <code>pass</code>.</p><h4>Requirements</h4><ul><li>Fix <code>POST /books/{book_id}</code> to save a new integer ID with title New and return 200 with <code>{\"id\": 4}</code> for ID 4.</li><li>On a duplicate, call <code>rollback</code> and return 409 with <code>{\"detail\": \"duplicate\"}</code>.</li><li>Keep <code>GET /total</code> returning 200 with the saved count even after a failed insert.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /books/4</code></td><td><code>200 · {\"id\":4}</code></td></tr><tr><td><code>client.post(\"/books/4\")<br>GET /total</code></td><td><code>200 · 4</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /books/4 for 200 {\"id\":4}.</p>",
+      "problemHtmlVi": "<p>Vinh nhập thêm sách cho quầy mượn. Một đồng nghiệp vừa dùng mã 1 nên lần nhập của anh bị từ chối. Quầy hiện lỗi chung khiến Vinh không biết có nên đổi mã hay nhập lại.</p><h4>Đã có sẵn</h4><p><code>books</code> đã có ba dòng với mã 1 đến 3. <code>add</code> chèn tên New và <code>total</code> đếm các dòng đã lưu. Trong <code>add</code>, người viết đã thay lệnh xác nhận giao dịch bằng <code>pass</code>.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>POST /books/{book_id}</code> để lưu mã nguyên mới với tên New và trả 200 với <code>{\"id\": 4}</code> cho mã 4.</li><li>Nếu trùng mã, gọi <code>rollback</code> và trả 409 với <code>{\"detail\": \"duplicate\"}</code>.</li><li>Giữ <code>GET /total</code> trả 200 với số sách đã lưu, kể cả sau lượt nhập hỏng.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /books/4</code></td><td><code>200 · {\"id\":4}</code></td></tr><tr><td><code>client.post(\"/books/4\")<br>GET /total</code></td><td><code>200 · 4</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /books/4 để thấy 200 {\"id\":4}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -343,25 +343,25 @@
         }
       ],
       "hintsJson": [
-        "Which session reads next?|||Lần tra sau dùng phiên nào?",
-        "What happens to an uncommitted transaction?|||Điều gì xảy ra khi đóng giao dịch chưa commit?"
+        "Which statements can fail while saving?|||Lệnh nào có thể báo lỗi khi ghi dữ liệu?",
+        "Check the SQLAlchemy exception for a duplicate primary key.|||Hãy xem lỗi do khóa chính trùng thuộc lớp nào trong SQLAlchemy."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})\nwith engine.begin() as conn:\n    conn.execute(text(\"CREATE TABLE books(id INTEGER PRIMARY KEY,title TEXT)\"))\n    conn.execute(text(\"INSERT INTO books VALUES (1,'Sun'),(2,'Rain'),(3,'Sea')\"))\nfrom sqlalchemy.exc import IntegrityError\n@app.post(\"/books/{n}\")\ndef add(n:int):\n    with Session(engine) as s:\n        try:\n            s.execute(text(\"INSERT INTO books VALUES (:n,'New')\"),{\"n\":n})\n            pass\n        except IntegrityError:\n            s.rollback()\n            raise HTTPException(409,\"duplicate\")\n    return {\"id\":n}\n@app.get(\"/total\")\ndef total():\n    with Session(engine) as s:return s.scalar(text(\"SELECT count(*) FROM books\"))\n"
+          "code": "from fastapi import FastAPI, HTTPException\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.exc import IntegrityError\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE books(id INTEGER PRIMARY KEY, title TEXT)\"))\n    connection.execute(\n        text(\"\"\"INSERT INTO books VALUES\n    (1, 'Sun'),\n    (2, 'Rain'),\n    (3, 'Sea')\"\"\")\n    )\n\n\n@app.post(\"/books/{book_id}\")\ndef add(book_id: int):\n    with Session(engine) as session:\n        try:\n            session.execute(\n                text(\"INSERT INTO books VALUES (:book_id,'New')\"), {\"book_id\": book_id}\n            )\n            pass\n        except IntegrityError as exc:\n            session.rollback()\n            raise HTTPException(409, \"duplicate\") from exc\n    return {\"id\": book_id}\n\n\n@app.get(\"/total\")\ndef total():\n    with Session(engine) as session:\n        return session.scalar(text(\"SELECT count(*) FROM books\"))\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False})\nwith engine.begin() as conn:\n    conn.execute(text(\"CREATE TABLE books(id INTEGER PRIMARY KEY,title TEXT)\"))\n    conn.execute(text(\"INSERT INTO books VALUES (1,'Sun'),(2,'Rain'),(3,'Sea')\"))\nfrom sqlalchemy.exc import IntegrityError\n@app.post(\"/books/{n}\")\ndef add(n:int):\n    with Session(engine) as s:\n        try:\n            s.execute(text(\"INSERT INTO books VALUES (:n,'New')\"),{\"n\":n})\n            s.commit()\n        except IntegrityError:\n            s.rollback()\n            raise HTTPException(409,\"duplicate\")\n    return {\"id\":n}\n@app.get(\"/total\")\ndef total():\n    with Session(engine) as s:return s.scalar(text(\"SELECT count(*) FROM books\"))\n"
+          "code": "from fastapi import FastAPI, HTTPException\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.exc import IntegrityError\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# TestClient thật chạy def ở luồng khác. Bài dùng chung một kết nối RAM.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE books(id INTEGER PRIMARY KEY, title TEXT)\"))\n    connection.execute(\n        text(\"\"\"INSERT INTO books VALUES\n    (1, 'Sun'),\n    (2, 'Rain'),\n    (3, 'Sea')\"\"\")\n    )\n\n\n@app.post(\"/books/{book_id}\")\ndef add(book_id: int):\n    with Session(engine) as session:\n        try:\n            session.execute(\n                text(\"INSERT INTO books VALUES (:book_id,'New')\"), {\"book_id\": book_id}\n            )\n            session.commit()\n        except IntegrityError as exc:\n            session.rollback()\n            raise HTTPException(409, \"duplicate\") from exc\n    return {\"id\": book_id}\n\n\n@app.get(\"/total\")\ndef total():\n    with Session(engine) as session:\n        return session.scalar(text(\"SELECT count(*) FROM books\"))\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler commits before success. A duplicate triggers rollback and a 409.</p>\n<p>You expect close to save. Vinh gets a false receipt. You return 500 on duplicates. The desk needs a conflict.</p>\n<p>Use def with a synchronous driver to keep the loop free. This lab uses SQLite and sync SQLAlchemy. PostgreSQL supports row locks and concurrent writers, while SQLite serializes writes.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm ghi và commit trước khi báo thành công. Lỗi trùng mã dẫn tới rollback rồi trả 409.</p>\n<p>Nếu bạn nghĩ đóng phiên sẽ lưu, Vinh nhận biên nhận sai. Bạn trả 500 khi trùng. Quầy cần nhận diện xung đột.</p>\n<p>Với driver đồng bộ, dùng def để tránh giữ vòng lặp. Bài này dùng SQLite và SQLAlchemy đồng bộ. PostgreSQL có khóa dòng và nhiều phiên ghi đồng thời, còn SQLite tuần tự hóa việc ghi.</p>",
+      "solutionExplanationHtml": "<p>For ID 4 the session inserts New and commits, so the count becomes 4. The table rejects ID 1. The handler rolls back and returns 409, leaving the original 3 books.</p>\n<p>The author expects <code>with Session(engine)</code> to save automatically and skips <code>commit</code>. ID 4 gets 200, but closing the session rolls the insert back. Vinh still sees just three books.</p>\n<p>In PostgreSQL, a failed statement can leave the transaction unusable until rollback. Roll back before looking up the ID again in the same session.</p>",
+      "solutionExplanationHtmlVi": "<p>Với mã 4, phiên chèn New rồi <code>commit</code>, nên lượt đếm sau thấy 4 dòng. Với mã 1, bảng từ chối lệnh chèn. Hàm hủy giao dịch và trả 409, nên sổ ban đầu vẫn có 3 cuốn.</p>\n<p>Người viết tưởng <code>with Session(engine)</code> sẽ tự lưu khi kết thúc nên bỏ <code>commit</code>. Máy vẫn trả 200 cho mã 4, nhưng phiên đóng và hủy lượt ghi. Vinh kiểm lại sổ thì vẫn chỉ thấy ba cuốn.</p>\n<p>Với PostgreSQL, một câu SQL lỗi có thể khiến giao dịch từ chối mọi lệnh tiếp theo cho tới khi hủy. Nếu muốn tra lại mã trong phiên ấy, hãy gọi <code>rollback</code> trước.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -424,10 +424,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You expect close to save. Vinh gets a false receipt.|||Bạn nghĩ đóng phiên sẽ lưu. Vinh nhận biên nhận sai."
+          "loi": "You wrap only <code>commit</code> because you expect errors at save time. <code>execute</code> can report a duplicate immediately.|||Bạn chỉ bọc <code>commit</code> vì nghĩ lỗi chỉ xảy ra khi lưu. Lệnh <code>execute</code> cũng có thể báo trùng ngay."
         },
         {
-          "loi": "You return 500 on duplicates. The desk needs a conflict.|||Bạn trả 500 khi trùng. Quầy cần nhận diện xung đột."
+          "loi": "You reuse the session after catching the error. Catching a Python exception does not roll back the transaction.|||Bạn trả 409 rồi tiếp tục dùng phiên vì đã bắt lỗi. Bắt ngoại lệ Python chưa hủy giao dịch."
         }
       ],
       "glossaryJson": []

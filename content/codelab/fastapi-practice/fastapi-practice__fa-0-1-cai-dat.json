@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/pool\")\ndef pool():\n    return {\"lanes\": 6}\n\n\ndef predict():\n    return []\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/pool\")\ndef pool():\n    return {\"lanes\": 6}\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/pool\")\ndef pool():\n    return {\"lanes\": 6}\n\n\ndef predict():\n    return [200, 405, 200]\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/pool\")\ndef pool():\n    return {\"lanes\": 6}\n\n\ndef predict():\n    return [200, 405, 200]\n"
         }
       ],
       "solutionExplanationHtml": "<p>GET /pool reaches pool and gets 200. PUT finds the path but has no handler, so it gets 405. GET /docs gets 200 because FastAPI adds that page.</p>\n<p>Checking the address alone makes the tablet look correct. Staff still cannot change the lane count because no write operation exists.</p>\n<p>For a 405, check the Allow header. It lists the methods the server accepts.</p>",
@@ -148,7 +148,7 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/kiln\")\ndef temperature():\n    return {\"degrees\": 850}\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/kiln\")\ndef temperature():\n    return {\"degrees\": 850}\n"
         }
       ],
       "solutionExplanationHtml": "<p>The server loads app from main.py. GET /kiln calls temperature, and FastAPI turns the dictionary into JSON with a degrees field.</p>\n<p>Quoted 850 may look right on screen but break a temperature comparison. Tu needs an integer to test the alarm.</p>\n<p>Label the reading as a sample at handover. The operator needs to know when the display starts using the real sensor.</p>",
@@ -251,7 +251,7 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/ping\")\ndef ping():\n    return {\"ok\": True}\n\n\n@app.get(\"/channels/{number}\")\ndef channel(number: int):\n    return {\"number\": number}\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/ping\")\ndef ping():\n    return {\"ok\": True}\n\n\n@app.get(\"/channels/{number}\")\ndef channel(number: int):\n    return {\"number\": number}\n"
         }
       ],
       "solutionExplanationHtml": "<p>GET /ping calls ping. For a channel, FastAPI parses the final path segment as an integer and passes it to channel. Bad text gets 422.</p>\n<p>A fixed answer of 4 makes Ngoc think the channel never changed. Trying channel 19 exposes the fault.</p>\n<p>Test the health check and the channel lookup separately. A working ping does not prove the lookup works.</p>",
@@ -357,14 +357,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/fan\")\ndef start():\n    return {\"running\": True}\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/fan\")\ndef start():\n    return {\"running\": True}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.post(\"/fan\")\ndef start():\n    return {\"running\": True}\n"
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.post(\"/fan\")\ndef start():\n    return {\"running\": True}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI matches POST /fan and calls start. The 200 reply contains running. A GET on the same path receives 405.</p>\n<p>The old route only accepts GET, so pressing the switch never reaches the function. Changing the reply cannot fix it.</p>\n<p>Check the operation in /openapi.json after the fix. A client built from older docs may still send GET.</p>",

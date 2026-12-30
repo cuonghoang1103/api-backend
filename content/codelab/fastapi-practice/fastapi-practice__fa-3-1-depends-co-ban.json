@@ -38,14 +38,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends\nfrom itertools import count\n\nnumbers = count(1)\n\ndef stamp():\n    return next(numbers)\n\n@app.get(\"/same\")\ndef same(a=Depends(stamp), b=Depends(stamp)):\n    return [a, b]\n\n@app.get(\"/new\")\ndef new(a=Depends(stamp), b=Depends(stamp, use_cache=False)):\n    return [a, b]\n\n\ndef predict():\n    return []\n"
+          "code": "from itertools import count\nfrom typing import Annotated\n\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\nnumbers = count(1)\n\n\ndef stamp():\n    return next(numbers)\n\n\n@app.get(\"/same\")\ndef same(a: Annotated[int, Depends(stamp)], b: Annotated[int, Depends(stamp)]):\n    return [a, b]\n\n\n@app.get(\"/new\")\ndef new(\n    a: Annotated[int, Depends(stamp)],\n    b: Annotated[int, Depends(stamp, use_cache=False)],\n):\n    return [a, b]\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends\nfrom itertools import count\n\nnumbers = count(1)\n\ndef stamp():\n    return next(numbers)\n\n@app.get(\"/same\")\ndef same(a=Depends(stamp), b=Depends(stamp)):\n    return [a, b]\n\n@app.get(\"/new\")\ndef new(a=Depends(stamp), b=Depends(stamp, use_cache=False)):\n    return [a, b]\n\n\ndef predict():\n    return [[1, 1], [1, 2], [2, 2]]\n"
+          "code": "from itertools import count\nfrom typing import Annotated\n\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\nnumbers = count(1)\n\n\ndef stamp():\n    return next(numbers)\n\n\n@app.get(\"/same\")\ndef same(a: Annotated[int, Depends(stamp)], b: Annotated[int, Depends(stamp)]):\n    return [a, b]\n\n\n@app.get(\"/new\")\ndef new(\n    a: Annotated[int, Depends(stamp)],\n    b: Annotated[int, Depends(stamp, use_cache=False)],\n):\n    return [a, b]\n\n\ndef predict():\n    return [[1, 1], [1, 2], [2, 2]]\n"
         }
       ],
       "solutionExplanationHtml": "<p>Same returns two ones by sharing a result. New returns 1 then 2 by calling again. The last group already called same, so it gets two twos.</p>\n<p>Assuming independent stamps makes Nga overcount checks.</p>\n<p>Check cache scope before sharing results across handlers.</p>",
@@ -141,14 +141,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, HTTPException\nstock = {\"A\": {\"size\": 20, \"cost\": 9}, \"B\": {\"size\": 30, \"cost\": 15}}\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI, HTTPException\n\napp = FastAPI()\nstock = {\"A\": {\"size\": 20, \"cost\": 9}, \"B\": {\"size\": 30, \"cost\": 15}}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, HTTPException\n\nstock = {\"A\": {\"size\": 20, \"cost\": 9}, \"B\": {\"size\": 30, \"cost\": 15}}\n\ndef find(code: str):\n    if code not in stock:\n        raise HTTPException(404, \"missing\")\n    return stock[code]\n\n@app.get(\"/frames/{code}\")\ndef size(row=Depends(find)):\n    return {\"size\": row[\"size\"]}\n\n@app.get(\"/frames/{code}/cost\")\ndef cost(row=Depends(find)):\n    return {\"cost\": row[\"cost\"]}\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI, HTTPException\n\napp = FastAPI()\n\nstock = {\"A\": {\"size\": 20, \"cost\": 9}, \"B\": {\"size\": 30, \"cost\": 15}}\n\n\ndef find(code: str):\n    if code not in stock:\n        raise HTTPException(404, \"missing\")\n    return stock[code]\n\n\n@app.get(\"/frames/{code}\")\ndef size(row: Annotated[dict, Depends(find)]):\n    return {\"size\": row[\"size\"]}\n\n\n@app.get(\"/frames/{code}/cost\")\ndef cost(row: Annotated[dict, Depends(find)]):\n    return {\"cost\": row[\"cost\"]}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI passes the path code to find through Depends. Missing codes stop with 404. A matching row reaches size or cost.</p>\n<p>Calling find at registration leaves it without a code. The app may fail to start for both screens.</p>\n<p>Override find in a test to confirm both routes use it.</p>",
@@ -264,14 +264,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends\nfrom itertools import count\nnumbers = count(1)\n\ndef batch():\n    return next(numbers)\n"
+          "code": "from itertools import count\nfrom typing import Annotated\n\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\nnumbers = count(1)\n\n\ndef batch():\n    return next(numbers)\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends\nfrom itertools import count\n\nnumbers = count(1)\n\ndef batch():\n    return next(numbers)\n\ndef oven(n=Depends(batch)):\n    return n\n\ndef box(n=Depends(batch)):\n    return n\n\n@app.get(\"/ticket\")\ndef ticket(a=Depends(oven), b=Depends(box)):\n    return {\"oven\": a, \"box\": b}\n"
+          "code": "from itertools import count\nfrom typing import Annotated\n\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\nnumbers = count(1)\n\n\ndef batch():\n    return next(numbers)\n\n\ndef oven(n: Annotated[int, Depends(batch)]):\n    return n\n\n\ndef box(n: Annotated[int, Depends(batch)]):\n    return n\n\n\n@app.get(\"/ticket\")\ndef ticket(a: Annotated[int, Depends(oven)], b: Annotated[int, Depends(box)]):\n    return {\"oven\": a, \"box\": b}\n"
         }
       ],
       "solutionExplanationHtml": "<p>FastAPI resolves the dependencies for oven and box. Both request batch, so the counter advances once. Ticket gets matching numbers.</p>\n<p>A direct batch call gives the box a different number. Staff cannot trace the batch reliably.</p>\n<p>Try consecutive tickets to confirm sharing ends with each request.</p>",
@@ -367,14 +367,14 @@
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import APIRouter, Depends, Header, HTTPException\n\ndef check(x_badge: str | None = Header(None)):\n    if x_badge != \"blue\":\n        raise HTTPException(401, \"badge\")\n\nstaff = APIRouter(prefix=\"/staff\")\n\n@staff.get(\"/tools\")\ndef tools():\n    return {\"count\": 4}\n\n@staff.get(\"/parts\")\ndef parts():\n    return {\"count\": 9}\n\napp.include_router(staff)\n"
+          "code": "from typing import Annotated\n\nfrom fastapi import APIRouter, Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\n\n\ndef check(x_badge: str | None = Header(None)):\n    if x_badge != \"blue\":\n        raise HTTPException(401, \"badge\")\n\n\nstaff = APIRouter(prefix=\"/staff\")\n\n\n@staff.get(\"/tools\")\ndef tools():\n    return {\"count\": 4}\n\n\n@staff.get(\"/parts\")\ndef parts():\n    return {\"count\": 9}\n\n\napp.include_router(staff)\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import APIRouter, Depends, Header, HTTPException\n\ndef check(x_badge: str | None = Header(None)):\n    if x_badge != \"blue\":\n        raise HTTPException(401, \"badge\")\n\nstaff = APIRouter(prefix=\"/staff\", dependencies=[Depends(check)])\n\n@staff.get(\"/tools\")\ndef tools():\n    return {\"count\": 4}\n\n@staff.get(\"/parts\")\ndef parts():\n    return {\"count\": 9}\n\napp.include_router(staff)\n"
+          "code": "from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\n\n\ndef check(x_badge: str | None = Header(None)):\n    if x_badge != \"blue\":\n        raise HTTPException(401, \"badge\")\n\n\nstaff = APIRouter(prefix=\"/staff\", dependencies=[Depends(check)])\n\n\n@staff.get(\"/tools\")\ndef tools():\n    return {\"count\": 4}\n\n\n@staff.get(\"/parts\")\ndef parts():\n    return {\"count\": 9}\n\n\napp.include_router(staff)\n"
         }
       ],
       "solutionExplanationHtml": "<p>The router runs the badge dependency before tools or parts. The header carries the badge. Bad cards stop with 401 and /docs stays outside.</p>\n<p>The old router has no shared check. Protecting only one route leaves the other open.</p>\n<p>The colour is a training example. Verify identity before trusting a header in production.</p>",

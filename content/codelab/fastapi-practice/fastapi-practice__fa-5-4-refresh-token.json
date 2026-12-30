@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Hue signs out of a shared device. She wants to know which passes remain valid.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from predict().</li><li>Each group starts fresh. Calls in the same group run in order.</li><li>Trace active after each call and record status.</li></ul><pre><code>client.get(\"/me/a\").status_code\n\nclient.post(\"/logout/a\")\nclient.get(\"/me/a\").status_code\n\nclient.post(\"/logout/a\")\nclient.get(\"/me/b\").status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/me/a\").status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.post(\"/logout/a\")<br>client.get(\"/me/a\").status_code</code></td><td><code>401</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Huệ đăng xuất máy dùng chung. Chị cần biết vé nào vẫn mở được hồ sơ.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong predict() trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm bắt đầu với app mới. Các lượt trong cùng nhóm nối tiếp nhau.</li><li>Đọc trạng thái active sau mỗi lượt rồi ghi mã HTTP.</li></ul><pre><code>client.get(\"/me/a\").status_code\n\nclient.post(\"/logout/a\")\nclient.get(\"/me/a\").status_code\n\nclient.post(\"/logout/a\")\nclient.get(\"/me/b\").status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/me/a\").status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.post(\"/logout/a\")<br>client.get(\"/me/a\").status_code</code></td><td><code>401</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Hoa shares a desk terminal with the next shift. He signs out and wants to know whether the old screen can still read his name. He also needs to check a coworker's session.</p><h4>What you have</h4><p><code>active</code> maps a to A and b to B. <code>get_owner</code> accepts only keys in the table. <code>logout</code> deletes the checked key.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Follow <code>POST /logout/a</code> where present and record the status of the final <code>GET /me/{key}</code> in each group.</li></ul><pre><code>client.get(\"/me/a\").status_code\n\nclient.post(\"/logout/a\")\nclient.get(\"/me/a\").status_code\n\nclient.post(\"/logout/a\")\nclient.get(\"/me/b\").status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/me/a\").status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.post(\"/logout/a\")<br>client.get(\"/me/a\").status_code</code></td><td><code>401</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Hòa dùng chung máy quầy với nhân viên ca sau. Anh đăng xuất rồi muốn chắc rằng màn hình cũ không còn đọc được tên mình. Anh cũng cần biết phiên của đồng nghiệp trên máy khác có bị ảnh hưởng không.</p><h4>Đã có sẵn</h4><p><code>active</code> ghép mã a với A và b với B. <code>get_owner</code> chỉ nhận mã còn trong bảng. <code>logout</code> xóa mã vừa kiểm.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Hãy lần theo <code>POST /logout/a</code> nếu có, rồi ghi mã HTTP của lượt <code>GET /me/{key}</code> cuối mỗi nhóm.</li></ul><pre><code>client.get(\"/me/a\").status_code\n\nclient.post(\"/logout/a\")\nclient.get(\"/me/a\").status_code\n\nclient.post(\"/logout/a\")\nclient.get(\"/me/b\").status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/me/a\").status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.post(\"/logout/a\")<br>client.get(\"/me/a\").status_code</code></td><td><code>401</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,25 +31,25 @@
         }
       ],
       "hintsJson": [
-        "Trace the old pass through each exchange.|||Theo dấu vé cũ qua từng lần đổi.",
-        "Read state again after refusal.|||Hãy đọc lại trạng thái sau lần từ chối."
+        "Which key does the delete use?|||Lệnh xóa dùng khóa nào?",
+        "What remains after deleting a?|||Sau khi xóa a, bảng còn mục nào?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport secrets\nactive={\"a\":\"A\",\"b\":\"B\"}\ndef get_owner(key):\n    if key not in active:raise HTTPException(401,\"invalid\")\n    return active[key]\n@app.get(\"/me/{key}\")\ndef me(key:str):\n    return {\"user\":get_owner(key)}\n@app.post(\"/logout/{key}\")\ndef logout(key:str):\n    get_owner(key)\n    del active[key]\n    return {\"closed\":True}\n\n\ndef predict():\n    return []\n"
+          "code": "import secrets\n\nfrom fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nactive = {\n    \"a\": \"A\",\n    \"b\": \"B\",\n}\n\n\ndef get_owner(key):\n    if key not in active:\n        raise HTTPException(401, \"invalid\")\n    return active[key]\n\n\n@app.get(\"/me/{key}\")\ndef me(key: str):\n    return {\"user\": get_owner(key)}\n\n\n@app.post(\"/logout/{key}\")\ndef logout(key: str):\n    get_owner(key)\n    del active[key]\n    return {\"closed\": True}\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport secrets\nactive={\"a\":\"A\",\"b\":\"B\"}\ndef get_owner(key):\n    if key not in active:raise HTTPException(401,\"invalid\")\n    return active[key]\n@app.get(\"/me/{key}\")\ndef me(key:str):\n    return {\"user\":get_owner(key)}\n@app.post(\"/logout/{key}\")\ndef logout(key:str):\n    get_owner(key)\n    del active[key]\n    return {\"closed\":True}\n\n\ndef predict():\n    return [200, 401, 200]\n"
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nactive = {\n    \"a\": \"A\",\n    \"b\": \"B\",\n}\n\n\ndef get_owner(key):\n    if key not in active:\n        raise HTTPException(401, \"invalid\")\n    return active[key]\n\n\n@app.get(\"/me/{key}\")\ndef me(key: str):\n    return {\"user\": get_owner(key)}\n\n\n@app.post(\"/logout/{key}\")\ndef logout(key: str):\n    get_owner(key)\n    del active[key]\n    return {\"closed\": True}\n\n\ndef predict():\n    return [200, 401, 200]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>A starts with 200. Logout makes A fail with 401 while B still gets 200.</p>\n<p>You expect a screen change only. Hue's pass is removed from storage. You expect all passes to vanish. B stays valid.</p>\n<p>A refresh pass is single-use. Keep it separate from short-lived access tokens in production. The lab uses in-memory fixtures. In production use pwdlib with Argon2id for passwords and PyJWT for signed JWTs.</p>",
-      "solutionExplanationHtmlVi": "<p>A còn hoạt động nên nhận 200. Sau logout, A nhận 401 nhưng B vẫn nhận 200.</p>\n<p>Nếu bạn tưởng đăng xuất chỉ đổi màn hình, Huệ đã xóa vé trong kho. Bạn xóa mọi vé vì dùng chung máy. B vẫn hoạt động.</p>\n<p>Vé làm mới chỉ dùng một lần. Hãy tách nó khỏi vé truy cập ngắn hạn khi triển khai. Bài dùng thẻ giả trong bộ nhớ. Khi triển khai, dùng pwdlib với Argon2id cho mật khẩu và PyJWT cho JWT có chữ ký.</p>",
+      "solutionExplanationHtml": "<p>In group one a is active and <code>me</code> gives 200. Group two removes a first, so looking it up gives 401. The last group also removes a but looks up b, so B gets 200.</p>\n<p>Clearing the screen alone makes Hoa think the session is closed. Another tab holding a could still read his name if the server kept it.</p>\n<p>Real servers need shared session state. A logout on one server must also invalidate a on another.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở nhóm đầu, a còn hiệu lực nên <code>me</code> trả 200. Nhóm thứ hai xóa a trước, nên lần tra a nhận 401. Nhóm cuối cũng xóa a nhưng tra b, vì vậy B vẫn nhận 200.</p>\n<p>Nếu chỉ xóa mã trên màn hình, Hòa sẽ thấy trang đăng nhập và tưởng phiên đã đóng. Một tab còn giữ mã a vẫn có thể đọc tên anh nếu máy chủ chưa xóa mã.</p>\n<p>Hai máy chủ thật cần chia sẻ trạng thái phiên. Nếu quầy đăng xuất trên máy thứ nhất nhưng lượt đọc tới máy thứ hai, cả hai vẫn phải nhận ra a đã bị thu hồi.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You expect a screen change only. Hue's pass is removed from storage.|||Bạn tưởng đăng xuất chỉ đổi màn hình. Huệ đã xóa vé trong kho."
+          "loi": "You choose 401 for b because the desk signed out. Only a was removed.|||Bạn chọn 401 cho b vì quầy đã đăng xuất. Lệnh chỉ xóa a."
         },
         {
-          "loi": "You expect all passes to vanish. B stays valid.|||Bạn xóa mọi vé vì dùng chung máy. B vẫn hoạt động."
+          "loi": "You choose 404 for missing a. <code>get_owner</code> treats it as invalid authentication.|||Bạn chọn 404 vì a không còn trong bảng. <code>get_owner</code> coi đó là mã xác thực không hợp lệ."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Tung works at a bike desk. One logout should leave his colleague signed in.</p><h4>Requirements</h4><ul><li>POST /logout/{key} removes one pass. Return 200 {closed:true} or 401 detail invalid.</li><li>GET /me/{key} gives 200 {user} or 401 detail invalid.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /logout/a</code></td><td><code>200 · {\"closed\":true}</code></td></tr><tr><td><code>client.post(\"/logout/a\")<br>GET /me/a</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /logout/a for 200 {\"closed\":true}.</p>",
-      "problemHtmlVi": "<p>Tùng làm việc tại quầy xe. Anh muốn đăng xuất một thẻ mà đồng nghiệp vẫn tra được hồ sơ.</p><h4>Yêu cầu</h4><ul><li>POST /logout/{key} xóa đúng thẻ, trả 200 {closed:true} hoặc 401 detail invalid.</li><li>GET /me/{key} trả 200 {user} nếu còn vé, nếu không trả 401 detail invalid.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /logout/a</code></td><td><code>200 · {\"closed\":true}</code></td></tr><tr><td><code>client.post(\"/logout/a\")<br>GET /me/a</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /logout/a để thấy 200 {\"closed\":true}.</p>",
+      "problemHtml": "<p>Thu manages a waiting room terminal. After sign-out an old tab still shows the visitor's name on reload. Thu needs to close the right session before the next visitor.</p><h4>What you have</h4><p><code>active</code> holds a for A and b for B. <code>get_owner</code> returns the owner for a live key or raises 401 with <code>{\"detail\": \"invalid\"}</code>.</p><h4>Requirements</h4><ul><li>Write <code>GET /me/{key}</code> with a string key and return 200 with the owner such as <code>{\"user\": \"B\"}</code>.</li><li>Write <code>POST /logout/{key}</code> to remove that key and return 200 with <code>{\"closed\": true}</code>.</li><li>Both routes return 401 with <code>{\"detail\": \"invalid\"}</code> for unknown or closed keys. Other sessions must still work.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /logout/a</code></td><td><code>200 · {\"closed\":true}</code></td></tr><tr><td><code>client.post(\"/logout/a\")<br>GET /me/a</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /logout/a for 200 {\"closed\":true}.</p>",
+      "problemHtmlVi": "<p>Thư phụ trách máy tra cứu ở phòng chờ. Khách bấm đăng xuất nhưng một tab cũ vẫn hiện tên khách khi tải lại. Thư cần đóng đúng phiên để người kế tiếp không xem được thông tin cũ.</p><h4>Đã có sẵn</h4><p><code>active</code> có a của A và b của B. <code>get_owner</code> trả tên nếu mã còn hiệu lực, nếu không thì báo 401 với <code>{\"detail\": \"invalid\"}</code>.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /me/{key}</code> nhận mã chuỗi và trả 200 với tên như <code>{\"user\": \"B\"}</code>.</li><li>Viết <code>POST /logout/{key}</code> để xóa đúng mã đang dùng và trả 200 với <code>{\"closed\": true}</code>.</li><li>Cả hai đường trả 401 với <code>{\"detail\": \"invalid\"}</code> nếu mã lạ hoặc đã đóng. Các phiên khác vẫn dùng được.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /logout/a</code></td><td><code>200 · {\"closed\":true}</code></td></tr><tr><td><code>client.post(\"/logout/a\")<br>GET /me/a</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /logout/a để thấy 200 {\"closed\":true}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,25 +134,25 @@
         }
       ],
       "hintsJson": [
-        "Trace the old pass through each exchange.|||Theo dấu vé cũ qua từng lần đổi.",
-        "Read state again after refusal.|||Hãy đọc lại trạng thái sau lần từ chối."
+        "Which data does a later read use?|||Lượt đọc sau đăng xuất dựa vào dữ liệu nào?",
+        "Validate the key before deleting it from active.|||Hãy kiểm mã trước khi xóa khỏi active."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport secrets\nactive={\"a\":\"A\",\"b\":\"B\"}\ndef get_owner(key):\n    if key not in active:raise HTTPException(401,\"invalid\")\n    return active[key]\n"
+          "code": "import secrets\n\nfrom fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nactive = {\n    \"a\": \"A\",\n    \"b\": \"B\",\n}\n\n\ndef get_owner(key):\n    if key not in active:\n        raise HTTPException(401, \"invalid\")\n    return active[key]\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport secrets\nactive={\"a\":\"A\",\"b\":\"B\"}\ndef get_owner(key):\n    if key not in active:raise HTTPException(401,\"invalid\")\n    return active[key]\n@app.get(\"/me/{key}\")\ndef me(key:str):\n    return {\"user\":get_owner(key)}\n@app.post(\"/logout/{key}\")\ndef logout(key:str):\n    get_owner(key)\n    del active[key]\n    return {\"closed\":True}\n"
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nactive = {\n    \"a\": \"A\",\n    \"b\": \"B\",\n}\n\n\ndef get_owner(key):\n    if key not in active:\n        raise HTTPException(401, \"invalid\")\n    return active[key]\n\n\n@app.get(\"/me/{key}\")\ndef me(key: str):\n    return {\"user\": get_owner(key)}\n\n\n@app.post(\"/logout/{key}\")\ndef logout(key: str):\n    get_owner(key)\n    del active[key]\n    return {\"closed\": True}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler verifies and deletes one pass. Later reads still find other passes.</p>\n<p>You clear the table. Tung's colleague loses access. You only report closed. The pass still works.</p>\n<p>A refresh pass is single-use. Keep it separate from short-lived access tokens in production. The lab uses in-memory fixtures. In production use pwdlib with Argon2id for passwords and PyJWT for signed JWTs.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm xác nhận vé rồi xóa nó. Lần tra sau chỉ còn những vé khác.</p>\n<p>Nếu bạn xóa cả bảng cho gọn, Đồng nghiệp của Tùng cũng bị ngắt. Bạn chỉ trả closed. Vé vẫn dùng được.</p>\n<p>Vé làm mới chỉ dùng một lần. Hãy tách nó khỏi vé truy cập ngắn hạn khi triển khai. Bài dùng thẻ giả trong bộ nhớ. Khi triển khai, dùng pwdlib với Argon2id cho mật khẩu và PyJWT cho JWT có chữ ký.</p>",
+      "solutionExplanationHtml": "<p><code>logout</code> checks a via <code>get_owner</code>, removes it and confirms closure. The old tab now gets 401 from the same lookup. Key b remains and B can still read the name.</p>\n<p>Returning <code>closed</code> alone looks fine because the screen returns to login. Another tab still has the key and the server still accepts it.</p>\n<p>The URL key is for this exercise. A real terminal can use a secure cookie and clear it at logout to keep keys out of URL logs.</p>",
+      "solutionExplanationHtmlVi": "<p><code>logout</code> tra a qua <code>get_owner</code> rồi xóa khóa đó và báo đã đóng. Khi tab cũ tra lại, cùng hàm tra báo 401. Mã b còn nguyên nên B vẫn đọc được tên.</p>\n<p>Chỉ trả <code>closed</code> có vẻ hợp lý vì giao diện tự quay về màn hình đăng nhập. Tab khác vẫn còn mã và máy chủ tiếp tục chấp nhận nó.</p>\n<p>Mã phiên trong đường dẫn chỉ dùng cho bài thử này. Khi làm máy quầy thật, nhóm có thể dùng cookie bảo mật và xóa nó khi đóng phiên để tránh lộ mã trong nhật ký URL.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -214,10 +214,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You clear the table. Tung's colleague loses access.|||Bạn xóa cả bảng cho gọn. Đồng nghiệp của Tùng cũng bị ngắt."
+          "loi": "You clear <code>active</code> to wipe the terminal. That also signs out B.|||Bạn gọi <code>active.clear()</code> vì muốn dọn sạch máy. Lệnh đó đăng xuất cả B."
         },
         {
-          "loi": "You only report closed. The pass still works.|||Bạn chỉ trả closed. Vé vẫn dùng được."
+          "loi": "You delete immediately because the terminal supplied the key. Unknown keys cause a dictionary error instead of 401.|||Bạn xóa ngay vì mã do màn hình gửi. Mã lạ sẽ gây lỗi từ điển thay vì 401."
         }
       ],
       "glossaryJson": []
@@ -234,8 +234,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Oanh handles bike rentals. Each renewal must replace the old pass.</p><h4>Requirements</h4><ul><li>POST /refresh/{key} exchanges a pass once for 200 with random {token}. Used or unknown passes get 401 detail invalid.</li><li>GET /me/{key} returns 200 {user} for active passes or 401 detail invalid.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /me/a</code></td><td><code>200 · {\"user\":\"A\"}</code></td></tr><tr><td><code>new=client.post(\"/refresh/a\").json()[\"token\"]<br>GET /me/a</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /me/a for 200 {\"user\":\"A\"}.</p>",
-      "problemHtmlVi": "<p>Oanh phục vụ khách thuê xe. Mỗi lần gia hạn phải đổi phiếu mới và hủy phiếu đã dùng.</p><h4>Yêu cầu</h4><ul><li>POST /refresh/{key} đổi vé một lần, trả 200 {token} mới ngẫu nhiên. Vé cũ hoặc lạ nhận 401 detail invalid.</li><li>GET /me/{key} trả 200 {user} cho vé còn hiệu lực, còn lại 401 detail invalid.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /me/a</code></td><td><code>200 · {\"user\":\"A\"}</code></td></tr><tr><td><code>new=client.post(\"/refresh/a\").json()[\"token\"]<br>GET /me/a</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /me/a để thấy 200 {\"user\":\"A\"}.</p>",
+      "problemHtml": "<p>Vy runs a sports equipment desk. Every renewal must replace the pass so the old one stops working. If both work, the desk could hand equipment to someone with the old copy.</p><h4>What you have</h4><p><code>active</code> holds a for A and b for B. <code>get_owner</code> resolves a live key or raises 401. The <code>secrets</code> library can generate a new key.</p><h4>Requirements</h4><ul><li>Write <code>GET /me/{key}</code> to return 200 with the owner such as <code>{\"user\": \"A\"}</code>.</li><li>Write <code>POST /refresh/{key}</code> to exchange a live key for a fresh random one for the same owner. Return 200 with <code>{\"token\": \"new key\"}</code> and invalidate the old one immediately.</li><li>Both routes take string keys. Return 401 with <code>{\"detail\": \"invalid\"}</code> for an invalid or used key. Create <code>used</code> to remember each exchanged key's owner. On reuse revoke that owner's live keys. B's pass must still work.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /me/a</code></td><td><code>200 · {\"user\":\"A\"}</code></td></tr><tr><td><code>new=client.post(\"/refresh/a\").json()[\"token\"]<br>GET /me/a</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /me/a for 200 {\"user\":\"A\"}.</p>",
+      "problemHtmlVi": "<p>Vy quản lý máy mượn đồ ở sân thể thao. Mỗi lần gia hạn, máy phải đổi phiếu để bản cũ không dùng tiếp được. Nếu hai phiếu cùng còn hiệu lực, quầy có thể giao đồ cho người cầm bản cũ.</p><h4>Đã có sẵn</h4><p><code>active</code> có a của A và b của B. <code>get_owner</code> tra mã đang dùng hoặc báo 401. Bạn có thư viện <code>secrets</code> để tạo mã mới.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /me/{key}</code> để trả 200 với tên chủ phiếu như <code>{\"user\": \"A\"}</code>.</li><li>Viết <code>POST /refresh/{key}</code> để đổi mã còn hiệu lực lấy mã ngẫu nhiên mới của cùng chủ. Trả 200 với <code>{\"token\": \"mã mới\"}</code> và hủy ngay mã cũ.</li><li>Cả hai đường dùng mã chuỗi. Nếu mã không hợp lệ hoặc đã dùng, trả 401 với <code>{\"detail\": \"invalid\"}</code>. Tạo thêm <code>used</code> để nhớ chủ của mã đã đổi. Nếu mã cũ quay lại, thu hồi các mã còn hiệu lực của chủ đó. Phiếu của B vẫn phải hoạt động.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /me/a</code></td><td><code>200 · {\"user\":\"A\"}</code></td></tr><tr><td><code>new=client.post(\"/refresh/a\").json()[\"token\"]<br>GET /me/a</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /me/a để thấy 200 {\"user\":\"A\"}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -247,25 +247,25 @@
         }
       ],
       "hintsJson": [
-        "Trace the old pass through each exchange.|||Theo dấu vé cũ qua từng lần đổi.",
-        "Read state again after refusal.|||Hãy đọc lại trạng thái sau lần từ chối."
+        "Which codes remain in active after the exchange?|||Sau khi đổi, mã nào còn trong active?",
+        "Keep the owner before removing the old key.|||Hãy giữ tên chủ trước khi xóa mã cũ."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport secrets\nactive={\"a\":\"A\",\"b\":\"B\"}\ndef get_owner(key):\n    if key not in active:raise HTTPException(401,\"invalid\")\n    return active[key]\n"
+          "code": "import secrets\n\nfrom fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nactive = {\n    \"a\": \"A\",\n    \"b\": \"B\",\n}\n\n\ndef get_owner(key):\n    if key not in active:\n        raise HTTPException(401, \"invalid\")\n    return active[key]\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport secrets\nactive={\"a\":\"A\",\"b\":\"B\"}\ndef get_owner(key):\n    if key not in active:raise HTTPException(401,\"invalid\")\n    return active[key]\n@app.get(\"/me/{key}\")\ndef me(key:str):\n    return {\"user\":get_owner(key)}\nused={}\n@app.post(\"/refresh/{key}\")\ndef refresh(key:str):\n    if key in used:\n        owner=used[key]\n        for token in list(active):\n            if active[token]==owner:del active[token]\n        raise HTTPException(401,\"invalid\")\n    owner=get_owner(key)\n    used[key]=owner\n    del active[key]\n    new=secrets.token_hex(16)\n    active[new]=owner\n    return {\"token\":new}\n"
+          "code": "import secrets\n\nfrom fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nactive = {\n    \"a\": \"A\",\n    \"b\": \"B\",\n}\n\n\ndef get_owner(key):\n    if key not in active:\n        raise HTTPException(401, \"invalid\")\n    return active[key]\n\n\n@app.get(\"/me/{key}\")\ndef me(key: str):\n    return {\"user\": get_owner(key)}\n\n\nused = {}\n\n\n@app.post(\"/refresh/{key}\")\ndef refresh(key: str):\n    if key in used:\n        owner = used[key]\n        for token in list(active):\n            if active[token] == owner:\n                del active[token]\n        raise HTTPException(401, \"invalid\")\n    owner = get_owner(key)\n    used[key] = owner\n    del active[key]\n    new_key = secrets.token_hex(16)\n    active[new_key] = owner\n    return {\"token\": new_key}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler marks the old pass used. It issues a new code to the same holder and deletes the old one.</p>\n<p>You retain the old pass. Oanh has two active passes. You change ownership. The visitor sees another profile.</p>\n<p>A refresh pass is single-use. Keep it separate from short-lived access tokens in production. The lab uses in-memory fixtures. In production use pwdlib with Argon2id for passwords and PyJWT for signed JWTs.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm lấy chủ vé rồi đánh dấu đã dùng. Nó cấp mã mới cho cùng người và xóa mã cũ.</p>\n<p>Nếu bạn giữ vé cũ để tiện quay lại, Oanh sẽ có hai phiếu đang mở. Bạn đổi chủ khi cấp mới. Khách sẽ thấy hồ sơ khác.</p>\n<p>Vé làm mới chỉ dùng một lần. Hãy tách nó khỏi vé truy cập ngắn hạn khi triển khai. Bài dùng thẻ giả trong bộ nhớ. Khi triển khai, dùng pwdlib với Argon2id cho mật khẩu và PyJWT cho JWT có chữ ký.</p>",
+      "solutionExplanationHtml": "<p>Exchanging a finds A, saves the owner in <code>used</code> and removes a from the active table. The handler generates a new key with <code>secrets</code> and assigns it to A. <code>me</code> now accepts A's new key and still accepts b.</p>\n<p>Adding a new key seems enough because the terminal replaces its copy. The old key remains in <code>active</code> and can still borrow equipment.</p>\n<p>In a real system, refresh token rotation should issue and revoke in one transaction. If two devices exchange at once, only one should get a successor.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đổi a lấy tên A, lưu chủ cũ trong <code>used</code> rồi xóa a khỏi bảng đang dùng. Hàm tạo mã mới bằng <code>secrets</code> và gắn nó với A. Từ đó <code>me</code> chỉ nhận mã mới của A, còn b vẫn hoạt động.</p>\n<p>Chỉ thêm mã mới có vẻ đủ vì máy mượn đồ đã thay phiếu trên màn hình. Bản cũ vẫn nằm trong <code>active</code> nên người cầm nó có thể tiếp tục mượn đồ.</p>\n<p>Trong hệ thống thật, thao tác xoay refresh token cần ghi và hủy trong cùng giao dịch. Nếu hai máy đổi đồng thời, chỉ một máy được cấp mã kế tiếp.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -337,10 +337,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You retain the old pass. Oanh has two active passes.|||Bạn giữ vé cũ để tiện quay lại. Oanh sẽ có hai phiếu đang mở."
+          "loi": "You reuse a because ownership stays the same. The old key must stop working.|||Bạn dùng lại a vì tên chủ không đổi. Mã cũ phải hết hiệu lực ngay."
         },
         {
-          "loi": "You change ownership. The visitor sees another profile.|||Bạn đổi chủ khi cấp mới. Khách sẽ thấy hồ sơ khác."
+          "loi": "You return the new key before updating the table. The next lookup fails.|||Bạn trả mã mới trước khi cập nhật bảng vì máy đã có mã. Lượt tra tiếp theo sẽ bị từ chối."
         }
       ],
       "glossaryJson": []
@@ -357,8 +357,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Trang manages gym passes. Reuse must invalidate that holder's remaining passes.</p><h4>Requirements</h4><ul><li>POST /refresh/{key} rotates once and returns 200 {token}. Reuse revokes all passes for that holder and returns 401 detail invalid.</li><li>GET /me/{key} returns 200 {user} for active passes or 401 detail invalid.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /me/a</code></td><td><code>200 · {\"user\":\"A\"}</code></td></tr><tr><td><code>new=client.post(\"/refresh/a\").json()[\"token\"]<br>GET /me/a</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /me/a for 200 {\"user\":\"A\"}.</p>",
-      "problemHtmlVi": "<p>Trang quản lý thẻ tập. Khi một phiếu đã dùng xuất hiện lại, chị cần khóa các phiếu còn lại của cùng khách.</p><h4>Yêu cầu</h4><ul><li>POST /refresh/{key} đổi vé một lần và trả 200 {token} mới. Nếu dùng lại, thu hồi mọi vé của chủ cũ rồi trả 401 detail invalid.</li><li>GET /me/{key} trả 200 {user} cho mã còn hiệu lực, mã lạ hoặc đã hủy nhận 401 detail invalid.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /me/a</code></td><td><code>200 · {\"user\":\"A\"}</code></td></tr><tr><td><code>new=client.post(\"/refresh/a\").json()[\"token\"]<br>GET /me/a</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /me/a để thấy 200 {\"user\":\"A\"}.</p>",
+      "problemHtml": "<p>Quang sees A's old pass again after a renewal. He suspects a copied key and wants to revoke A's new pass too. Rejecting only the old copy leaves the suspect session open.</p><h4>What you have</h4><p><code>active</code> holds live keys and <code>used</code> maps old keys to owners. <code>refresh</code> finds the owner of a reused key but skips every pass in the loop. Initially a belongs to A and b to B.</p><h4>Requirements</h4><ul><li>Fix <code>POST /refresh/{key}</code> to return 200 with <code>{\"token\": \"new key\"}</code> on the first exchange and invalidate the old key.</li><li>On reuse revoke all live keys for that owner and return 401 with <code>{\"detail\": \"invalid\"}</code>. Unknown keys get 401 without affecting anyone.</li><li>Keep <code>GET /me/{key}</code> returning 200 with <code>{\"user\": \"B\"}</code> for b and 401 with <code>{\"detail\": \"invalid\"}</code> for revoked keys.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /me/a</code></td><td><code>200 · {\"user\":\"A\"}</code></td></tr><tr><td><code>new=client.post(\"/refresh/a\").json()[\"token\"]<br>GET /me/a</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try GET /me/a for 200 {\"user\":\"A\"}.</p>",
+      "problemHtmlVi": "<p>Quang thấy một phiếu cũ của A được gửi lại sau khi đã đổi. Anh nghi có người giữ bản sao và muốn khóa cả phiếu mới của A. Nếu chỉ báo lỗi cho bản cũ, phiên đang nghi ngờ vẫn mở.</p><h4>Đã có sẵn</h4><p><code>active</code> lưu mã đang dùng và <code>used</code> ghi chủ của mã đã đổi. <code>refresh</code> đã tìm đúng chủ khi thấy mã cũ nhưng vòng lặp đang bỏ qua từng phiếu. Ban đầu a thuộc A và b thuộc B.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>POST /refresh/{key}</code> để lần đổi đầu trả 200 với <code>{\"token\": \"mã mới\"}</code> và vô hiệu hóa mã cũ.</li><li>Khi dùng lại mã đã đổi, thu hồi mọi mã đang dùng của cùng chủ rồi trả 401 với <code>{\"detail\": \"invalid\"}</code>. Mã lạ cũng nhận 401 nhưng không ảnh hưởng ai.</li><li>Giữ <code>GET /me/{key}</code> trả 200 với <code>{\"user\": \"B\"}</code> cho b và trả 401 với <code>{\"detail\": \"invalid\"}</code> cho mã đã thu hồi.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /me/a</code></td><td><code>200 · {\"user\":\"A\"}</code></td></tr><tr><td><code>new=client.post(\"/refresh/a\").json()[\"token\"]<br>GET /me/a</code></td><td><code>401 · {\"detail\":\"invalid\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử GET /me/a để thấy 200 {\"user\":\"A\"}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -370,25 +370,25 @@
         }
       ],
       "hintsJson": [
-        "Trace the old pass through each exchange.|||Theo dấu vé cũ qua từng lần đổi.",
-        "Read state again after refusal.|||Hãy đọc lại trạng thái sau lần từ chối."
+        "Where is a's owner recorded after renewal?|||Tên chủ của a còn ở đâu sau khi đổi?",
+        "Iterate over a copy of the keys to remove selected ones.|||Hãy duyệt bản sao danh sách khóa để xóa có chọn lọc."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport secrets\nactive={\"a\":\"A\",\"b\":\"B\"}\ndef get_owner(key):\n    if key not in active:raise HTTPException(401,\"invalid\")\n    return active[key]\n@app.get(\"/me/{key}\")\ndef me(key:str):\n    return {\"user\":get_owner(key)}\nused={}\n@app.post(\"/refresh/{key}\")\ndef refresh(key:str):\n    if key in used:\n        owner=used[key]\n        for token in list(active):\n            pass\n        raise HTTPException(401,\"invalid\")\n    owner=get_owner(key)\n    used[key]=owner\n    del active[key]\n    new=secrets.token_hex(16)\n    active[new]=owner\n    return {\"token\":new}\n"
+          "code": "import secrets\n\nfrom fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nactive = {\n    \"a\": \"A\",\n    \"b\": \"B\",\n}\n\n\ndef get_owner(key):\n    if key not in active:\n        raise HTTPException(401, \"invalid\")\n    return active[key]\n\n\n@app.get(\"/me/{key}\")\ndef me(key: str):\n    return {\"user\": get_owner(key)}\n\n\nused = {}\n\n\n@app.post(\"/refresh/{key}\")\ndef refresh(key: str):\n    if key in used:\n        owner = used[key]\n        for token in list(active):\n            pass\n        raise HTTPException(401, \"invalid\")\n    owner = get_owner(key)\n    used[key] = owner\n    del active[key]\n    new_key = secrets.token_hex(16)\n    active[new_key] = owner\n    return {\"token\": new_key}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nimport secrets\nactive={\"a\":\"A\",\"b\":\"B\"}\ndef get_owner(key):\n    if key not in active:raise HTTPException(401,\"invalid\")\n    return active[key]\n@app.get(\"/me/{key}\")\ndef me(key:str):\n    return {\"user\":get_owner(key)}\nused={}\n@app.post(\"/refresh/{key}\")\ndef refresh(key:str):\n    if key in used:\n        owner=used[key]\n        for token in list(active):\n            if active[token]==owner:del active[token]\n        raise HTTPException(401,\"invalid\")\n    owner=get_owner(key)\n    used[key]=owner\n    del active[key]\n    new=secrets.token_hex(16)\n    active[new]=owner\n    return {\"token\":new}\n"
+          "code": "import secrets\n\nfrom fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nactive = {\n    \"a\": \"A\",\n    \"b\": \"B\",\n}\n\n\ndef get_owner(key):\n    if key not in active:\n        raise HTTPException(401, \"invalid\")\n    return active[key]\n\n\n@app.get(\"/me/{key}\")\ndef me(key: str):\n    return {\"user\": get_owner(key)}\n\n\nused = {}\n\n\n@app.post(\"/refresh/{key}\")\ndef refresh(key: str):\n    if key in used:\n        owner = used[key]\n        for token in list(active):\n            if active[token] == owner:\n                del active[token]\n        raise HTTPException(401, \"invalid\")\n    owner = get_owner(key)\n    used[key] = owner\n    del active[key]\n    new_key = secrets.token_hex(16)\n    active[new_key] = owner\n    return {\"token\": new_key}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler remembers spent passes. A repeat clears the owner's active passes before raising.</p>\n<p>You reject only the replay. Trang's new pass remains active. You revoke every pass. Unrelated users lose access.</p>\n<p>A refresh pass is single-use. Keep it separate from short-lived access tokens in production. The lab uses in-memory fixtures. In production use pwdlib with Argon2id for passwords and PyJWT for signed JWTs.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm giữ dấu vết phiếu đã dùng. Khi phiếu quay lại, nó xóa các vé cùng chủ trước khi ném lỗi.</p>\n<p>Nếu bạn chỉ từ chối lượt lặp, Trang vẫn thấy phiếu mới hoạt động. Bạn khóa cả bảng. Khách khác cũng bị đăng xuất.</p>\n<p>Vé làm mới chỉ dùng một lần. Hãy tách nó khỏi vé truy cập ngắn hạn khi triển khai. Bài dùng thẻ giả trong bộ nhớ. Khi triển khai, dùng pwdlib với Argon2id cho mật khẩu và PyJWT cho JWT có chữ ký.</p>",
+      "solutionExplanationHtml": "<p>The first exchange moves a into <code>used</code> and creates A's new pass. On reuse it finds A, removes A's live codes and returns 401. B still uses b because the loop skips other owners.</p>\n<p>The old branch already returns 401, so it looks complete. Its loop only runs <code>pass</code>, leaving the new key active despite Quang's decision.</p>\n<p>A multi-device system can revoke a single chain of session keys. This exercise revokes by owner, so A must sign in again everywhere.</p>",
+      "solutionExplanationHtmlVi": "<p>Lần đầu <code>refresh</code> chuyển a sang <code>used</code> rồi tạo phiếu mới cho A. Khi a quay lại, hàm tra ra A, xóa mọi mã của A khỏi <code>active</code> rồi trả 401. B vẫn dùng được b vì vòng lặp bỏ qua chủ khác.</p>\n<p>Nhánh cũ đã trả 401 nên dễ tưởng lỗi đã được xử lý. Vòng lặp chỉ chạy <code>pass</code>, vì vậy mã mới vẫn mở cửa dù Quang muốn khóa phiên.</p>\n<p>Hệ thống có nhiều thiết bị có thể thu hồi theo chuỗi phiếu của một phiên. Bài này khóa cả chủ, nên A sẽ phải đăng nhập lại trên mọi thiết bị.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -480,10 +480,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You reject only the replay. Trang's new pass remains active.|||Bạn chỉ từ chối lượt lặp. Trang vẫn thấy phiếu mới hoạt động."
+          "loi": "You remove a again because it was detected. The live key has a different name.|||Bạn xóa a lần nữa vì nó vừa bị phát hiện. Mã còn nguy hiểm nằm trong <code>active</code> dưới tên khác."
         },
         {
-          "loi": "You revoke every pass. Unrelated users lose access.|||Bạn khóa cả bảng. Khách khác cũng bị đăng xuất."
+          "loi": "You clear the whole table to be safe. B loses an unrelated session.|||Bạn xóa cả bảng cho chắc. B sẽ mất phiên dù không liên quan."
         }
       ],
       "glossaryJson": []

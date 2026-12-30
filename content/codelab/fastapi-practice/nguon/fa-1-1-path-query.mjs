@@ -38,6 +38,7 @@ def keys(zone: int = Path(ge=1, le=4), count: int = Query(1, ge=1, le=6)):
     'Write `report` for `GET /posts/{code}`. Code is L plus two digits. Require query `day` as a date YYYY-MM-DD. Accept repeated `duty` values watch or repair, default empty list. Query `urgent` is boolean, default false. Return 200 with these four fields, 422 for invalid input.|||Viết `report` cho `GET /posts/{code}`. Mã gồm L và hai chữ số. Truy vấn bắt buộc có ngày `day` dạng YYYY-MM-DD. Cho phép lặp `duty` với giá trị watch hoặc repair, mặc định danh sách rỗng. `urgent` là kiểu đúng sai, mặc định false. Trả 200 với bốn trường đó, sai nhận 422.',
     app + `from datetime import date
 from enum import StrEnum
+from typing import Annotated, Literal
 from fastapi import Path, Query
 
 class Duty(StrEnum):
@@ -45,8 +46,8 @@ class Duty(StrEnum):
     repair = "repair"
 
 @app.get("/posts/{code}")
-def report(day: date, code: str = Path(pattern=r"^L[0-9]{2}$"),
-           duty: list[Duty] = Query(default_factory=list), urgent: bool = False):
+def report(day: date, duty: Annotated[list[Duty], Query(default_factory=list)],
+           code: str = Path(pattern=r"^L[0-9]{2}$"), urgent: bool = False):
     return {"code": code, "day": day, "duty": duty, "urgent": urgent}
 `,
     [['get("/posts/L03?day=2026-04-02")',200,{code:'L03',day:'2026-04-02',duty:[],urgent:false}],
@@ -54,13 +55,14 @@ def report(day: date, code: str = Path(pattern=r"^L[0-9]{2}$"),
      ['get("/posts/L4?day=bad&duty=other&urgent=maybe")',422,['path.code','query.day','query.duty.0','query.urgent']],
      ['get("/posts/L07")',422,['query.day']]],
     [['A list needs Query.|||Danh sách trong truy vấn cần Query.','Query(default_factory=list)','[]'],['Limit the duty names.|||Giới hạn tên nhiệm vụ.','list[Duty]','list[str]']],
-    ['list[Duty]', 'list[__import__("typing").Literal["watch", "repair"]]'],
+    ['list[Duty]', 'list[Literal["watch", "repair"]]'],
     'Declare the list as a query parameter.|||Khai báo danh sách là tham số truy vấn.',
     'Query keeps repeated values in order. The date and boolean are converted before the handler runs.|||Query giữ thứ tự các giá trị lặp. Ngày và giá trị đúng sai được đổi kiểu trước khi vào hàm.',{kho:'MEDIUM',phut:18}),
   write('An empty shelf|||Kệ sách trống',
     'A volunteer types `flor` instead of `floor` and gets every book. Make the search reject unknown query keys.|||Tình nguyện viên gõ `flor` thay vì `floor` và nhận cả kho sách. Sửa để bộ lọc từ chối tên truy vấn lạ.',
     'Keep `shelf` for `GET /shelf`. The sole query `floor` is an optional integer from 1 to 3. Return 200 `{"floor":null}` when omitted or the supplied number. Reject unknown keys and invalid values with 422.|||Giữ `shelf` cho `GET /shelf`. Truy vấn chỉ có `floor`, số nguyên từ 1 đến 3, được bỏ qua. Trả 200 `{"floor":null}` nếu thiếu, có thì trả số đã gửi. Tên lạ hoặc giá trị sai nhận 422.',
-    app + `from fastapi import Query
+    app + `from typing import Annotated
+from fastapi import Query
 from pydantic import BaseModel, Field, ConfigDict
 
 class Filter(BaseModel):
@@ -68,7 +70,7 @@ class Filter(BaseModel):
     floor: int | None = Field(None, ge=1, le=3)
 
 @app.get("/shelf")
-def shelf(filters: Filter = Query()):
+def shelf(filters: Annotated[Filter, Query()]):
     return {"floor": filters.floor}
 `,
     [['get("/shelf")',200,{floor:null}],['get("/shelf?floor=2")',200,{floor:2}],['get("/shelf?flor=2")',422,['query.flor']],['get("/shelf?floor=4")',422,['query.floor']]],

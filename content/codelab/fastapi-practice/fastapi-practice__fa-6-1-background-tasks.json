@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Man schedules reminders after signup. Her test still waits two seconds for background work.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from predict().</li><li>Each group starts fresh. Calls in the same group run in order.</li><li>Follow log order and simulated elapsed time.</li></ul><pre><code>client.get(\"/log\").json()\n\nclient.post(\"/send/A\")\nclient.get(\"/log\").json()\n\nclient.post(\"/send/A\")\nclient.post(\"/send/B\")\nclient.get(\"/log\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/log\").json()</code></td><td><code>[]</code></td></tr><tr><td><code>client.post(\"/send/A\")<br>client.get(\"/log\").json()</code></td><td><code>[\"A\"]</code></td></tr></tbody></table>",
-      "problemHtmlVi": "<p>Mận gửi lời hẹn sau khi nhận đăng ký. Chị thấy bài kiểm chờ đủ hai giây dù thư chạy nền.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong predict() trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm bắt đầu với app mới. Các lượt trong cùng nhóm nối tiếp nhau.</li><li>Dò thứ tự ghi log và thời gian giả trôi qua.</li></ul><pre><code>client.get(\"/log\").json()\n\nclient.post(\"/send/A\")\nclient.get(\"/log\").json()\n\nclient.post(\"/send/A\")\nclient.post(\"/send/B\")\nclient.get(\"/log\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/log\").json()</code></td><td><code>[]</code></td></tr><tr><td><code>client.post(\"/send/A\")<br>client.get(\"/log\").json()</code></td><td><code>[\"A\"]</code></td></tr></tbody></table>",
+      "problemHtml": "<p>Lien schedules appointment emails at reception. The page accepts a request at once and the mail log updates later. She wonders why TestClient already sees the name on the next read.</p><h4>What you have</h4><p><code>schedule</code> registers <code>send</code> with <code>BackgroundTasks</code> for work after the response. <code>send</code> waits two simulated seconds and logs the name. <code>entries</code> reads the list.</p><h4>Requirements</h4><ul><li>Keep the API intact. Return the three results in order from <code>predict()</code>.</li><li>Each group starts with a fresh app. Read the lines in order and use the last line’s result.</li><li>Follow each <code>POST /send/{name}</code> until TestClient finishes the background work. Record the JSON list from each <code>GET /log</code>.</li></ul><pre><code>client.get(\"/log\").json()\n\nclient.post(\"/send/A\")\nclient.get(\"/log\").json()\n\nclient.post(\"/send/A\")\nclient.post(\"/send/B\")\nclient.get(\"/log\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/log\").json()</code></td><td><code>[]</code></td></tr><tr><td><code>client.post(\"/send/A\")<br>client.get(\"/log\").json()</code></td><td><code>[\"A\"]</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Liên gửi thư hẹn khám từ máy lễ tân. Trang báo đã nhận ngay, còn nhật ký gửi thư cập nhật sau đó. Chị muốn biết vì sao khi thử bằng TestClient, tên khách đã có trong sổ ngay ở lượt đọc tiếp theo.</p><h4>Đã có sẵn</h4><p><code>schedule</code> đăng ký <code>send</code> bằng <code>BackgroundTasks</code>, tức việc chạy sau khi gửi phản hồi. <code>send</code> đợi hai giây giả rồi ghi tên vào <code>log</code>. <code>entries</code> đọc danh sách này.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách ba kết quả theo thứ tự.</li><li>Mỗi nhóm lệnh bắt đầu với ứng dụng mới. Trong một nhóm, hãy chạy các lệnh từ trên xuống và lấy kết quả của dòng cuối.</li><li>Theo từng lượt <code>POST /send/{name}</code> đến khi TestClient chạy xong việc nền. Ghi danh sách JSON của mỗi <code>GET /log</code>.</li></ul><pre><code>client.get(\"/log\").json()\n\nclient.post(\"/send/A\")\nclient.get(\"/log\").json()\n\nclient.post(\"/send/A\")\nclient.post(\"/send/B\")\nclient.get(\"/log\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/log\").json()</code></td><td><code>[]</code></td></tr><tr><td><code>client.post(\"/send/A\")<br>client.get(\"/log\").json()</code></td><td><code>[\"A\"]</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,25 +31,25 @@
         }
       ],
       "hintsJson": [
-        "When has the reply left?|||Lúc nào câu trả lời đã đi?",
-        "Background work follows the response body.|||Tác vụ nền chạy sau khi gửi thân."
+        "When does the name enter log?|||Lúc nào tên được thêm vào log?",
+        "What does TestClient wait for before the test calls GET /log?|||Sau khi gửi phản hồi, TestClient còn đợi việc nào trước khi đoạn kiểm gọi GET /log?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom fastapi import BackgroundTasks\nimport asyncio\nlog=[]\nasync def send(name):\n    await asyncio.sleep(2)\n    log.append(name)\n@app.post(\"/send/{name}\",status_code=202)\ndef schedule(name:str,tasks:BackgroundTasks):\n    tasks.add_task(send,name)\n    return {\"queued\":name}\n@app.get(\"/log\")\ndef entries():return log\n\n\ndef predict():\n    return []\n"
+          "code": "import asyncio\n\nfrom fastapi import BackgroundTasks, FastAPI, HTTPException\n\napp = FastAPI()\nlog = []\n\n\nasync def send(name):\n    await asyncio.sleep(2)\n    log.append(name)\n\n\n@app.post(\"/send/{name}\", status_code=202)\ndef schedule(name: str, tasks: BackgroundTasks):\n    tasks.add_task(send, name)\n    return {\"queued\": name}\n\n\n@app.get(\"/log\")\ndef entries():\n    return log\n\n\ndef predict():\n    return []\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom fastapi import BackgroundTasks\nimport asyncio\nlog=[]\nasync def send(name):\n    await asyncio.sleep(2)\n    log.append(name)\n@app.post(\"/send/{name}\",status_code=202)\ndef schedule(name:str,tasks:BackgroundTasks):\n    tasks.add_task(send,name)\n    return {\"queued\":name}\n@app.get(\"/log\")\ndef entries():return log\n\n\ndef predict():\n    return [[], ['A'], ['A', 'B']]\n"
+          "code": "import asyncio\n\nfrom fastapi import BackgroundTasks, FastAPI\n\napp = FastAPI()\nlog = []\n\n\nasync def send(name):\n    await asyncio.sleep(2)\n    log.append(name)\n\n\n@app.post(\"/send/{name}\", status_code=202)\ndef schedule(name: str, tasks: BackgroundTasks):\n    tasks.add_task(send, name)\n    return {\"queued\": name}\n\n\n@app.get(\"/log\")\ndef entries():\n    return log\n\n\ndef predict():\n    return [[], [\"A\"], [\"A\", \"B\"]]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The first log is empty. One signup records A and two record A then B because TestClient waits for background work.</p>\n<p>You expect an empty log after the call. Man sees completed work. You expect each call to clear the log. Entries remain.</p>\n<p>Use BackgroundTasks for work that can be lost on a crash. The simulated clock advances on waits. In production, test process restarts too.</p>",
-      "solutionExplanationHtmlVi": "<p>Lượt đầu chưa gửi nên log rỗng. Lượt sau có A, còn hai lần đăng ký cho A rồi B vì TestClient chờ cả tác vụ nền.</p>\n<p>Nếu bạn cho rằng log trống khi client trả về, Mận thấy tác vụ đã xong. Bạn tưởng lượt sau xóa lượt trước. Danh sách vẫn còn.</p>\n<p>Dùng BackgroundTasks cho việc có thể mất khi tiến trình chết. Đồng hồ giả chỉ tiến khi có việc chờ. Khi triển khai, hãy kiểm cả việc khởi động lại tiến trình.</p>",
+      "solutionExplanationHtml": "<p>The first group sends nothing and gets <code>[]</code>. The next sends A and TestClient waits for the task, so the read shows <code>[\"A\"]</code>. The last sends A then B and gets <code>[\"A\", \"B\"]</code>.</p>\n<p>Seeing the name in a test suggests the visitor waits for email. A real client may receive 202 before the log updates and open it too early.</p>\n<p>Save an important appointment job before acknowledging it. A process that stops after 202 can lose work held only in memory.</p>",
+      "solutionExplanationHtmlVi": "<p>Nhóm đầu chưa gửi gì nên nhận <code>[]</code>. Nhóm sau gửi A và TestClient đợi cả việc nền, nên lượt đọc thấy <code>[\"A\"]</code>. Nhóm cuối gửi A rồi B, vì vậy sổ có <code>[\"A\", \"B\"]</code>.</p>\n<p>Thấy tên ngay trong ca thử dễ khiến Liên nghĩ khách cũng phải đợi thư gửi xong. Trên mạng, khách có thể nhận 202 trước khi tên được ghi và mở sổ quá sớm.</p>\n<p>Một thư hẹn quan trọng cần được lưu bền trước khi báo nhận. Nếu tiến trình dừng sau câu 202, công việc chỉ nằm trong bộ nhớ có thể mất.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You expect an empty log after the call. Man sees completed work.|||Bạn cho rằng log trống khi client trả về. Mận thấy tác vụ đã xong."
+          "loi": "You choose an empty list because work follows the response. TestClient waits for the app to finish.|||Bạn ghi danh sách rỗng vì việc nền diễn ra sau phản hồi. TestClient đợi cả ứng dụng kết thúc."
         },
         {
-          "loi": "You expect each call to clear the log. Entries remain.|||Bạn tưởng lượt sau xóa lượt trước. Danh sách vẫn còn."
+          "loi": "You carry over A because the log is shared. Each group starts a fresh app.|||Bạn cộng thêm A từ nhóm trước vì sổ dùng chung. Máy chấm tạo lại ứng dụng cho mỗi nhóm."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Nghia runs a laundry. He needs to answer before sending a reminder.</p><h4>Requirements</h4><ul><li>POST /send/{name} returns 202 {queued:name}.</li><li>Use BackgroundTasks to call send once after the response.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>[reply(client.post('/send/An')),log]</code></td><td><code>[[202,{\"queued\":\"An\"}],[\"An\"]]</code></td></tr><tr><td><code>[reply(client.post('/send/Ly')),log]</code></td><td><code>[[202,{\"queued\":\"Ly\"}],[\"Ly\"]]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /send/An for 202 and queued An.</p>",
-      "problemHtmlVi": "<p>Nghĩa nhận đồ giặt. Anh cần trả lời khách trước khi gửi lời nhắc lấy đồ.</p><h4>Yêu cầu</h4><ul><li>POST /send/{name} nhận tên và trả 202 {queued:name}.</li><li>Dùng BackgroundTasks gọi send đúng một lần sau câu trả lời.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>[reply(client.post('/send/An')),log]</code></td><td><code>[[202,{\"queued\":\"An\"}],[\"An\"]]</code></td></tr><tr><td><code>[reply(client.post('/send/Ly')),log]</code></td><td><code>[[202,{\"queued\":\"Ly\"}],[\"Ly\"]]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /send/An để thấy 202 và queued là An.</p>",
+      "problemHtml": "<p>An collects an altered outfit. The clerk must wait for a reminder to send before serving the next customer. At rush hour the line reaches the door.</p><h4>What you have</h4><p><code>send(name)</code> waits two simulated seconds and adds the name to <code>log</code>. FastAPI provides <code>BackgroundTasks</code> for work after the response.</p><h4>Requirements</h4><ul><li>Write <code>schedule</code> for <code>POST /send/{name}</code> with a string name.</li><li>Schedule one <code>send</code> for that name. Send 202 with <code>{\"queued\": \"An\"}</code> for An before the task starts.</li><li>After two simulated seconds, <code>log</code> must contain the name once.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /send/An</code></td><td><code>202 · {\"queued\":\"An\"}</code></td></tr><tr><td><code>POST /send/Ly</code></td><td><code>202 · {\"queued\":\"Ly\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /send/An for 202 and queued An.</p>",
+      "problemHtmlVi": "<p>An nhận đồ sửa xong tại tiệm may. Chị thu ngân phải chờ máy gửi lời nhắc mới tiếp được khách kế tiếp. Đến giờ tan tầm, hàng người chờ kéo dài ra cửa.</p><h4>Đã có sẵn</h4><p><code>send(name)</code> đợi hai giây trên đồng hồ giả rồi thêm tên vào <code>log</code>. FastAPI có <code>BackgroundTasks</code> để đăng ký việc chạy sau phản hồi.</p><h4>Yêu cầu</h4><ul><li>Viết <code>schedule</code> cho <code>POST /send/{name}</code> nhận tên dạng chuỗi.</li><li>Đăng ký đúng một lượt <code>send</code> với tên nhận được. Gửi ngay 202 với <code>{\"queued\": \"An\"}</code> cho An trước khi việc nền bắt đầu.</li><li>Sau hai giây giả, <code>log</code> phải có tên ấy một lần.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /send/An</code></td><td><code>202 · {\"queued\":\"An\"}</code></td></tr><tr><td><code>POST /send/Ly</code></td><td><code>202 · {\"queued\":\"Ly\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /send/An để thấy 202 và queued là An.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,25 +134,25 @@
         }
       ],
       "hintsJson": [
-        "When has the reply left?|||Lúc nào câu trả lời đã đi?",
-        "Background work follows the response body.|||Tác vụ nền chạy sau khi gửi thân."
+        "Does the desk confirm acceptance or completion?|||Quầy cần xác nhận đã nhận việc hay đã gửi xong?",
+        "Pass the function and its argument separately to add_task.|||Hãy truyền hàm và đối số riêng cho add_task."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom fastapi import BackgroundTasks\nimport asyncio\nlog=[]\nasync def send(name):\n    await asyncio.sleep(2)\n    log.append(name)\n"
+          "code": "import asyncio\n\nfrom fastapi import BackgroundTasks, FastAPI, HTTPException\n\napp = FastAPI()\nlog = []\n\n\nasync def send(name):\n    await asyncio.sleep(2)\n    log.append(name)\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom fastapi import BackgroundTasks\nimport asyncio\nlog=[]\nasync def send(name):\n    await asyncio.sleep(2)\n    log.append(name)\n@app.post(\"/send/{name}\",status_code=202)\ndef schedule(name:str,tasks:BackgroundTasks):\n    tasks.add_task(send,name)\n    return {\"queued\":name}\n"
+          "code": "import asyncio\n\nfrom fastapi import BackgroundTasks, FastAPI\n\napp = FastAPI()\nlog = []\n\n\nasync def send(name):\n    await asyncio.sleep(2)\n    log.append(name)\n\n\n@app.post(\"/send/{name}\", status_code=202)\ndef schedule(name: str, tasks: BackgroundTasks):\n    tasks.add_task(send, name)\n    return {\"queued\": name}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The handler queues work and returns 202. After the body FastAPI runs send and records the name.</p>\n<p>You only return queued. Nghia sends no reminder. You copy the sample name. The wrong customer gets the mail.</p>\n<p>Use BackgroundTasks for work that can be lost on a crash. The simulated clock advances on waits. In production, test process restarts too.</p>",
-      "solutionExplanationHtmlVi": "<p>Hàm xếp việc và trả 202. Sau khi gửi thân, FastAPI chạy send và ghi tên khách.</p>\n<p>Nếu bạn chỉ trả queued, Nghĩa sẽ không gửi lời nhắc nào. Bạn chép tên mẫu. Người khác nhận nhầm thư.</p>\n<p>Dùng BackgroundTasks cho việc có thể mất khi tiến trình chết. Đồng hồ giả chỉ tiến khi có việc chờ. Khi triển khai, hãy kiểm cả việc khởi động lại tiến trình.</p>",
+      "solutionExplanationHtml": "<p>FastAPI supplies <code>tasks</code> to <code>schedule</code>. The handler schedules <code>send</code> with An and returns 202 at second 0. After sending the response, FastAPI runs <code>send</code> and logs An at second 2.</p>\n<p>Awaiting <code>send</code> seems reliable because the entry exists before confirmation. It still costs the desk two seconds and holds up the queue.</p>\n<p>A slow service can extend delivery time. Measure when the client gets 202 and when the task ends to locate delays.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI đưa <code>tasks</code> vào <code>schedule</code>. Hàm đăng ký <code>send</code> cùng tên An rồi trả 202 ngay ở giây 0. Sau khi gửi phản hồi, FastAPI chạy <code>send</code> và nhật ký nhận An ở giây 2.</p>\n<p>Chờ <code>send</code> trong hàm có vẻ chắc chắn vì tên đã vào sổ trước khi báo nhận. Nhưng quầy vẫn phải đợi đủ hai giây và khách sau vẫn đứng chờ.</p>\n<p>Trên máy thật, thời gian gửi tin có thể tăng khi dịch vụ chậm. Hãy đo riêng lúc khách nhận 202 và lúc việc nền kết thúc để thấy chỗ nghẽn.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -214,10 +214,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You only return queued. Nghia sends no reminder.|||Bạn chỉ trả queued. Nghĩa sẽ không gửi lời nhắc nào."
+          "loi": "You pass <code>send(name)</code> to target the right person. <code>add_task</code> needs the function to call later.|||Bạn truyền <code>send(name)</code> vì muốn gọi đúng người. <code>add_task</code> cần hàm để gọi sau."
         },
         {
-          "loi": "You copy the sample name. The wrong customer gets the mail.|||Bạn chép tên mẫu. Người khác nhận nhầm thư."
+          "loi": "You return 200 for acceptance. The desk expects 202 to show pending work.|||Bạn trả 200 vì đã nhận yêu cầu. Quầy dùng 202 để hiểu công việc còn chờ."
         }
       ],
       "glossaryJson": []
@@ -234,8 +234,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Linh admits clinic visitors. The name must be logged before the print job.</p><h4>Requirements</h4><ul><li>POST /visit/{name} returns 200 {accepted:true}.</li><li>Schedule send(name) then send('print') as background tasks.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /visit/A</code></td><td><code>200 · {\"accepted\":true}</code></td></tr><tr><td><code>client.post(\"/visit/A\")<br>log</code></td><td><code>[\"A\",\"print\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /visit/A for 200 {\"accepted\":true}.</p>",
-      "problemHtmlVi": "<p>Linh nhận khách vào phòng khám. Chị cần ghi tên rồi mới ghi việc in phiếu, theo đúng thứ tự.</p><h4>Yêu cầu</h4><ul><li>POST /visit/{name} trả 200 {accepted:true}.</li><li>Đăng ký hai tác vụ nền send(name), send('print') theo thứ tự.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /visit/A</code></td><td><code>200 · {\"accepted\":true}</code></td></tr><tr><td><code>client.post(\"/visit/A\")<br>log</code></td><td><code>[\"A\",\"print\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /visit/A để thấy 200 {\"accepted\":true}.</p>",
+      "problemHtml": "<p>Loc checks visitors into an exhibition. The desk must log each name and then print a guide slip. Printing first leaves the guide without a name.</p><h4>What you have</h4><p><code>send</code> waits two simulated seconds and logs its argument. FastAPI supplies <code>BackgroundTasks</code> to schedule work after the response. Logging <code>print</code> stands for printing a slip.</p><h4>Requirements</h4><ul><li>Write <code>visit</code> for <code>POST /visit/{name}</code> with a string name and return 200 with <code>{\"accepted\": true}</code>.</li><li>After the response use <code>BackgroundTasks</code> to run <code>send</code> for the name and then for <code>print</code>, once each.</li><li>For B the log must be <code>[\"B\", \"print\"]</code> after four simulated seconds in total.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /visit/A</code></td><td><code>200 · {\"accepted\":true}</code></td></tr><tr><td><code>client.post(\"/visit/A\")<br>log</code></td><td><code>[\"A\",\"print\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /visit/A for 200 {\"accepted\":true}.</p>",
+      "problemHtmlVi": "<p>Lộc nhận khách ở khu triển lãm. Sau khi khách vào, quầy cần ghi tên rồi in phiếu cho hướng dẫn viên. Nếu phiếu in trước khi tên có trong sổ, hướng dẫn viên không biết đón ai.</p><h4>Đã có sẵn</h4><p><code>send</code> đợi hai giây giả rồi ghi đối số vào <code>log</code>. FastAPI cấp <code>BackgroundTasks</code> để xếp việc chạy sau khi gửi phản hồi. Trong bài, ghi chuỗi <code>print</code> tượng trưng cho việc in phiếu.</p><h4>Yêu cầu</h4><ul><li>Viết <code>visit</code> cho <code>POST /visit/{name}</code> với tên kiểu chuỗi và trả 200 cùng <code>{\"accepted\": true}</code>.</li><li>Sau phản hồi, dùng <code>BackgroundTasks</code> chạy <code>send</code> với tên rồi với <code>print</code>, mỗi việc một lần.</li><li>Với B, nhật ký phải là <code>[\"B\", \"print\"]</code> sau tổng cộng bốn giây giả.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /visit/A</code></td><td><code>200 · {\"accepted\":true}</code></td></tr><tr><td><code>client.post(\"/visit/A\")<br>log</code></td><td><code>[\"A\",\"print\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /visit/A để thấy 200 {\"accepted\":true}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -247,25 +247,25 @@
         }
       ],
       "hintsJson": [
-        "When has the reply left?|||Lúc nào câu trả lời đã đi?",
-        "Background work follows the response body.|||Tác vụ nền chạy sau khi gửi thân."
+        "Should the two tasks run together?|||Hai việc có cần chạy cùng lúc không?",
+        "Registration order controls execution here.|||Thứ tự đăng ký quyết định thứ tự thực hiện ở đây."
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom fastapi import BackgroundTasks\nimport asyncio\nlog=[]\nasync def send(name):\n    await asyncio.sleep(2)\n    log.append(name)\n"
+          "code": "import asyncio\n\nfrom fastapi import BackgroundTasks, FastAPI, HTTPException\n\napp = FastAPI()\nlog = []\n\n\nasync def send(name):\n    await asyncio.sleep(2)\n    log.append(name)\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom fastapi import BackgroundTasks\nimport asyncio\nlog=[]\nasync def send(name):\n    await asyncio.sleep(2)\n    log.append(name)\n@app.post(\"/visit/{name}\")\ndef visit(name:str,tasks:BackgroundTasks):\n    tasks.add_task(send,name)\n    tasks.add_task(send,\"print\")\n    return {\"accepted\":True}\n"
+          "code": "import asyncio\n\nfrom fastapi import BackgroundTasks, FastAPI\n\napp = FastAPI()\nlog = []\n\n\nasync def send(name):\n    await asyncio.sleep(2)\n    log.append(name)\n\n\n@app.post(\"/visit/{name}\")\ndef visit(name: str, tasks: BackgroundTasks):\n    tasks.add_task(send, name)\n    tasks.add_task(send, \"print\")\n    return {\"accepted\": True}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>FastAPI sends confirmation and then runs tasks in order. Each takes two simulated seconds.</p>\n<p>You omit the name. Linh cannot match the slip. You skip printing. The visitor has no slip.</p>\n<p>Use BackgroundTasks for work that can be lost on a crash. The simulated clock advances on waits. In production, test process restarts too.</p>",
-      "solutionExplanationHtmlVi": "<p>FastAPI gửi xác nhận rồi chạy lần lượt hai tác vụ. Mỗi việc mất hai giây giả lập.</p>\n<p>Nếu bạn bỏ bước ghi tên vì chỉ quan tâm phiếu, Linh không biết phiếu của ai. Bạn bỏ việc in vì đã xác nhận. Khách không có phiếu.</p>\n<p>Dùng BackgroundTasks cho việc có thể mất khi tiến trình chết. Đồng hồ giả chỉ tiến khi có việc chờ. Khi triển khai, hãy kiểm cả việc khởi động lại tiến trình.</p>",
+      "solutionExplanationHtml": "<p><code>visit</code> queues both tasks in order and confirms. After the response, <code>send</code> logs B at second 2 and <code>print</code> at second 4. Each starts after the previous one finishes.</p>\n<p>Running both at once looks two seconds faster. If printing finishes before the name is saved, the guide still gets a blank slip.</p>\n<p>This order applies within one response. With two visitors at once each slip needs a visit ID to match the right name.</p>",
+      "solutionExplanationHtmlVi": "<p><code>visit</code> xếp hai việc theo thứ tự rồi trả xác nhận. Sau phản hồi, <code>send</code> ghi B ở giây 2 và lượt kế ghi <code>print</code> ở giây 4. Mỗi lượt chỉ bắt đầu khi lượt trước đã xong.</p>\n<p>Chạy đồng thời có vẻ tiết kiệm hai giây. Nếu máy in xong trước khi tên được lưu, hướng dẫn viên vẫn nhận phiếu thiếu tên.</p>\n<p>Thứ tự này chỉ áp dụng cho các việc của một phản hồi. Khi hai khách tới cùng lúc, phiếu thật cần mang mã lượt vào cửa để ghép đúng tên.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -317,10 +317,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You omit the name. Linh cannot match the slip.|||Bạn bỏ bước ghi tên vì chỉ quan tâm phiếu. Linh không biết phiếu của ai."
+          "loi": "You queue printing first because it is slow. It then runs before the name is logged.|||Bạn đăng ký in trước vì máy in chậm. Nó sẽ chạy trước cả bước ghi tên."
         },
         {
-          "loi": "You skip printing. The visitor has no slip.|||Bạn bỏ việc in vì đã xác nhận. Khách không có phiếu."
+          "loi": "You log the name assuming <code>send</code> also prints. Printing needs a second call.|||Bạn chỉ ghi tên vì nghĩ <code>send</code> tự in. Việc in cần lượt gọi thứ hai."
         }
       ],
       "glossaryJson": []
@@ -337,8 +337,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Vu sends a message and logs it. A failed send also loses the log entry.</p><h4>Requirements</h4><ul><li>POST /notify/{name} returns 200 {accepted:true}.</li><li>Run deliver then log done in the background. On ValueError log failed before done.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /notify/ok</code></td><td><code>200 · {\"accepted\":true}</code></td></tr><tr><td><code>client.post(\"/notify/bad\")<br>log</code></td><td><code>[\"failed\",\"done\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /notify/ok for 200 {\"accepted\":true}.</p>",
-      "problemHtmlVi": "<p>Vũ gửi tin cho khách rồi ghi sổ. Khi gửi hỏng, sổ cũng thiếu dòng nên anh cần tách lỗi.</p><h4>Yêu cầu</h4><ul><li>POST /notify/{name} trả 200 {accepted:true}.</li><li>Chạy deliver rồi ghi done trong nền. Nếu deliver ném ValueError, ghi failed trước done.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /notify/ok</code></td><td><code>200 · {\"accepted\":true}</code></td></tr><tr><td><code>client.post(\"/notify/bad\")<br>log</code></td><td><code>[\"failed\",\"done\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /notify/ok để thấy 200 {\"accepted\":true}.</p>",
+      "problemHtml": "<p>Hue sends dispatch notices. When messaging fails the desk still accepts the request but the log has no closing entry. The next shift cannot tell if the job ran.</p><h4>What you have</h4><p><code>deliver</code> logs the name or raises <code>ValueError</code> for <code>bad</code>. <code>safe</code> catches it and logs <code>failed</code>. <code>notify</code> schedules <code>deliver</code> directly before logging <code>done</code>.</p><h4>Requirements</h4><ul><li>Fix <code>POST /notify/{name}</code> to return 200 with <code>{\"accepted\": true}</code> and then run two tasks.</li><li>On success log the name and then <code>done</code>. On failure log <code>failed</code> and then <code>done</code>, each once.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /notify/ok</code></td><td><code>200 · {\"accepted\":true}</code></td></tr><tr><td><code>client.post(\"/notify/bad\")<br>log</code></td><td><code>[\"failed\",\"done\"]</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and try POST /notify/ok for 200 {\"accepted\":true}.</p>",
+      "problemHtmlVi": "<p>Huệ gửi thông báo khi đơn hàng rời kho. Hôm dịch vụ gửi tin hỏng, quầy vẫn báo đã nhận nhưng sổ thiếu dòng kết thúc. Nhân viên ca sau không biết lượt đó đã chạy hay còn chờ.</p><h4>Đã có sẵn</h4><p><code>deliver</code> ghi tên hoặc ném <code>ValueError</code> với tên <code>bad</code>. <code>safe</code> bắt lỗi này và ghi <code>failed</code>. <code>notify</code> đang xếp <code>deliver</code> trực tiếp trước việc ghi <code>done</code>.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>POST /notify/{name}</code> để trả 200 với <code>{\"accepted\": true}</code> rồi chạy hai việc nền.</li><li>Khi gửi được, ghi tên rồi <code>done</code>. Khi gửi hỏng, ghi <code>failed</code> rồi <code>done</code>, mỗi dòng đúng một lần.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /notify/ok</code></td><td><code>200 · {\"accepted\":true}</code></td></tr><tr><td><code>client.post(\"/notify/bad\")<br>log</code></td><td><code>[\"failed\",\"done\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /notify/ok để thấy 200 {\"accepted\":true}.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -350,25 +350,25 @@
         }
       ],
       "hintsJson": [
-        "When has the reply left?|||Lúc nào câu trả lời đã đi?",
-        "Background work follows the response body.|||Tác vụ nền chạy sau khi gửi thân."
+        "Which task lets the exception escape?|||Ngoại lệ thoát ra ở việc nào?",
+        "Which helper handles the error so the next task can run?|||Hàm nào đã xử lý lỗi để việc sau vẫn chạy?"
       ],
       "starterCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom fastapi import BackgroundTasks\nimport asyncio\nlog=[]\nasync def send(name):\n    await asyncio.sleep(2)\n    log.append(name)\ndef deliver(name):\n    if name==\"bad\":raise ValueError(\"offline\")\n    log.append(name)\ndef safe(name):\n    try:deliver(name)\n    except ValueError:log.append(\"failed\")\n@app.post(\"/notify/{name}\")\ndef notify(name:str,tasks:BackgroundTasks):\n    tasks.add_task(deliver,name)\n    tasks.add_task(log.append,\"done\")\n    return {\"accepted\":True}\n"
+          "code": "import asyncio\n\nfrom fastapi import BackgroundTasks, FastAPI, HTTPException\n\napp = FastAPI()\nlog = []\n\n\nasync def send(name):\n    await asyncio.sleep(2)\n    log.append(name)\n\n\ndef deliver(name):\n    if name == \"bad\":\n        raise ValueError(\"offline\")\n    log.append(name)\n\n\ndef safe(name):\n    try:\n        deliver(name)\n    except ValueError:\n        log.append(\"failed\")\n\n\n@app.post(\"/notify/{name}\")\ndef notify(name: str, tasks: BackgroundTasks):\n    tasks.add_task(deliver, name)\n    tasks.add_task(log.append, \"done\")\n    return {\"accepted\": True}\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "main.py",
           "language": "python",
-          "code": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\nfrom fastapi import BackgroundTasks\nimport asyncio\nlog=[]\nasync def send(name):\n    await asyncio.sleep(2)\n    log.append(name)\ndef deliver(name):\n    if name==\"bad\":raise ValueError(\"offline\")\n    log.append(name)\ndef safe(name):\n    try:deliver(name)\n    except ValueError:log.append(\"failed\")\n@app.post(\"/notify/{name}\")\ndef notify(name:str,tasks:BackgroundTasks):\n    tasks.add_task(safe,name)\n    tasks.add_task(log.append,\"done\")\n    return {\"accepted\":True}\n"
+          "code": "import asyncio\n\nfrom fastapi import BackgroundTasks, FastAPI\n\napp = FastAPI()\nlog = []\n\n\nasync def send(name):\n    await asyncio.sleep(2)\n    log.append(name)\n\n\ndef deliver(name):\n    if name == \"bad\":\n        raise ValueError(\"offline\")\n    log.append(name)\n\n\ndef safe(name):\n    try:\n        deliver(name)\n    except ValueError:\n        log.append(\"failed\")\n\n\n@app.post(\"/notify/{name}\")\ndef notify(name: str, tasks: BackgroundTasks):\n    tasks.add_task(safe, name)\n    tasks.add_task(log.append, \"done\")\n    return {\"accepted\": True}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The first task catches failure and logs failed. The next task can still log done.</p>\n<p>You let the error escape. Vu loses the done record. You silence the error. Staff never learn about the failure.</p>\n<p>Use BackgroundTasks for work that can be lost on a crash. The simulated clock advances on waits. In production, test process restarts too.</p>",
-      "solutionExplanationHtmlVi": "<p>Tác vụ đầu bắt lỗi gửi và ghi failed. Tác vụ sau vẫn ghi done vì lỗi đã được xử lý.</p>\n<p>Nếu bạn để lỗi thoát khỏi tác vụ, Vũ mất cả dòng done. Bạn bỏ qua lỗi vì khách đã nhận 200. Nhân viên không biết thư hỏng.</p>\n<p>Dùng BackgroundTasks cho việc có thể mất khi tiến trình chết. Đồng hồ giả chỉ tiến khi có việc chờ. Khi triển khai, hãy kiểm cả việc khởi động lại tiến trình.</p>",
+      "solutionExplanationHtml": "<p>For <code>bad</code>, <code>notify</code> confirms and FastAPI runs <code>safe</code>. It calls <code>deliver</code>, catches <code>ValueError</code> and logs <code>failed</code>. It finishes normally so the next task logs <code>done</code>.</p>\n<p>The author calls <code>deliver</code> directly because valid names work. When delivery fails, the exception stops later tasks and Hue sees no closing entry.</p>\n<p>A real log should include the order ID and outcome. A lone <code>done</code> could make staff think the customer received the notice.</p>",
+      "solutionExplanationHtmlVi": "<p>Với <code>bad</code>, <code>notify</code> trả xác nhận rồi FastAPI chạy <code>safe</code>. Hàm này gọi <code>deliver</code>, bắt <code>ValueError</code> và ghi <code>failed</code>. Vì nó kết thúc bình thường, việc sau ghi được <code>done</code>.</p>\n<p>Người viết gọi thẳng <code>deliver</code> vì hàm đã gửi được tên hợp lệ. Khi dịch vụ hỏng, ngoại lệ dừng chuỗi việc sau phản hồi nên Huệ không thấy dòng kết thúc.</p>\n<p>Quầy thật nên ghi cả mã đơn và kết quả để nhân viên phân biệt đã xử lý với đã gửi thành công. Một dòng <code>done</code> đứng riêng dễ khiến họ tưởng khách đã nhận tin.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -420,10 +420,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "You let the error escape. Vu loses the done record.|||Bạn để lỗi thoát khỏi tác vụ. Vũ mất cả dòng done."
+          "loi": "You catch errors around <code>add_task</code> because it registers the work. The failure happens later during execution.|||Bạn bắt lỗi quanh <code>add_task</code> vì đó là chỗ đăng ký. Lỗi chỉ xuất hiện khi việc chạy sau đó."
         },
         {
-          "loi": "You silence the error. Staff never learn about the failure.|||Bạn bỏ qua lỗi vì khách đã nhận 200. Nhân viên không biết thư hỏng."
+          "loi": "You skip <code>failed</code> because there is <code>done</code>. Staff lose the failed delivery record.|||Bạn bỏ <code>failed</code> vì đã có <code>done</code>. Nhân viên sẽ mất dấu lượt gửi hỏng."
         }
       ],
       "glossaryJson": []

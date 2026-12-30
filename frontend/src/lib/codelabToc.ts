@@ -35,6 +35,7 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
   'mad101-practice': 'discrete-mathematics',
   'pro192-practice': 'object-oriented-programming',
   'java-core-practice': 'java-core-chuyen-sau',
+  'spring-boot-practice': 'spring-boot',
   'csd201-practice': 'data-structures-and-algorithms',
   'python-practice': 'python',
   'linux-bash-practice': 'linux-bash',
@@ -48,6 +49,12 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
  * `GET /courses/web-foundations` nặng ~300 KB chỉ để lấy 15 dòng tên. Thiếu tên ⇒ "Chương N".
  */
 export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>>>> = Object.freeze({
+  'spring-boot-practice': {
+    get 3() { return dich('Lõi Spring, nhìn từ bên trong', 'Spring core, from the inside'); },
+    get 4() { return dich('REST controller', 'REST controllers'); },
+    get 5() { return dich('Validate dữ liệu và xử lý lỗi', 'Validation and error handling'); },
+    6: 'Spring Data JPA + PostgreSQL',
+  },
   'java-core-practice': {
     get 0() { return dich('Học Java Core chuyên sâu thế nào', 'How to learn Java Core in depth'); },
     get 1() { return dich('JVM từ bên trong', 'The JVM from the inside'); },

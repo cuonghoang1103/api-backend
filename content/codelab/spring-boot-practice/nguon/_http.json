@@ -1,0 +1,10 @@
+{
+  "46": [
+    "curl -i -H 'Content-Type: application/json' -d '{\"device\":\"Mic\",\"days\":2}' http://127.0.0.1:8090/loans\nHTTP/1.1 201 \nLocation: /loans/1\nContent-Type: application/json\nTransfer-Encoding: chunked\n\n{\"id\":1,\"device\":\"Mic\",\"days\":2}",
+    "curl -i http://127.0.0.1:8090/loans/1\nHTTP/1.1 200 \nContent-Type: application/json\nTransfer-Encoding: chunked\n\n{\"id\":1,\"device\":\"Mic\",\"days\":2}"
+  ],
+  "55": [
+    "curl -i -H 'Content-Type: application/json' -d '{\"device\":\"\",\"days\":0}' http://127.0.0.1:8090/loans\nHTTP/1.1 400 \nContent-Type: application/problem+json\nTransfer-Encoding: chunked\nConnection: close\n\n{\"detail\":\"Invalid loan\",\"instance\":\"/loans\",\"status\":400,\"title\":\"Bad Request\",\"errors\":{\"days\":\"Min\",\"device\":\"NotBlank\"}}",
+    "curl -i http://127.0.0.1:8090/loans/1\nHTTP/1.1 404 \nContent-Length: 0"
+  ]
+}

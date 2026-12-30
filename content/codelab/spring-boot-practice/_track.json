@@ -1,0 +1,199 @@
+{
+  "groupSlug": "cuongthai",
+  "slug": "spring-boot-practice",
+  "name": "Spring Boot · Quầy mượn thiết bị",
+  "language": "java",
+  "color": "#438b26",
+  "docsUrl": "https://docs.spring.io/spring-boot/",
+  "status": "DRAFT",
+  "level": "INTERMEDIATE",
+  "description": "Chương 3–6 · Spring Boot 4.1.2, JDK 21. Luyện Java và PostgreSQL trên web, chạy dự án Maven trên máy. Kiến thức Java hiện đại ở bộ Java Core chuyên sâu.",
+  "modules": [
+    {
+      "slug": "sb-3-0-ban-do-request",
+      "name": "3.0 Bản đồ: một request đi qua những đâu",
+      "level": "INTERMEDIATE",
+      "description": "Thẻ ở cửa kho · Dấu cuối hành trình · Trước khi truy vấn · Đường dẫn của máy quét · Điểm dừng đầu tiên"
+    },
+    {
+      "slug": "sb-3-1-ioc-container",
+      "name": "3.1 IoC container và bean",
+      "level": "INTERMEDIATE",
+      "description": "Máy in chờ lệnh · Phiếu lắp ráp · Hai lần tra cứu · Khởi động quầy phụ · Vòng trong sơ đồ"
+    },
+    {
+      "slug": "sb-3-2-dependency-injection",
+      "name": "3.2 Dependency injection: qua constructor hay qua field",
+      "level": "INTERMEDIATE",
+      "description": "Hai nhãn bàn · Bàn ưu tiên · Tên tham số khi đổi IDE · Nhãn cho bàn ướt · Thứ tự máy in"
+    },
+    {
+      "slug": "sb-3-3-stereotype",
+      "name": "3.3 Annotation phân loại, @Configuration và @Bean",
+      "level": "INTERMEDIATE",
+      "description": "Sổ chung · Vùng quét kho · Đồng hồ từ thư viện · Dòng ghi bị mất · Sổ từng quầy"
+    },
+    {
+      "slug": "sb-3-4-bean-lifecycle",
+      "name": "3.4 Vòng đời bean và scope",
+      "level": "INTERMEDIATE",
+      "description": "Mực trên phiếu cũ · Bàn giao khi đóng cửa · Lần gọi cuối · Mỗi lần một phiếu · Kiểm bộ đếm"
+    },
+    {
+      "slug": "sb-3-5-proxy-aop",
+      "name": "3.5 Proxy và AOP: @Transactional thật sự chạy thế nào",
+      "level": "INTERMEDIATE",
+      "description": "Hai lối vào · Vết gọi lồng · Lỗi sau khi ghi · Ranh giới lô · Proxy thu nhỏ"
+    },
+    {
+      "slug": "sb-3-6-auto-configuration",
+      "name": "3.6 Auto-configuration từ bên trong",
+      "level": "INTERMEDIATE",
+      "description": "Chuông thứ hai · Công tắc mở rộng · Danh sách cấu hình · Chuông dự phòng · Báo cáo điều kiện"
+    },
+    {
+      "slug": "sb-3-7-profile-config",
+      "name": "3.7 Profile và cấu hình có kiểu",
+      "level": "INTERMEDIATE",
+      "description": "Ngày thứ mười lăm · Ba nguồn cấu hình · Quầy thử nghiệm · Giới hạn lúc mở quầy · Tệp theo ca trực"
+    },
+    {
+      "slug": "sb-3-8-lab-3",
+      "name": "3.8 Lab chương 3 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Lịch trả ở quầy thiết bị"
+    },
+    {
+      "slug": "sb-moc-4",
+      "name": "3.9 Mốc dự án 4 Để Spring nối dây: tầng, tiêm phụ thuộc và luật trong cấu hình",
+      "level": "INTERMEDIATE",
+      "description": "Quy định từng cơ sở"
+    },
+    {
+      "slug": "sb-4-1-restcontroller",
+      "name": "4.1 @RestController và request mapping",
+      "level": "INTERMEDIATE",
+      "description": "Địa chỉ đặc biệt · Đường dẫn trên máy đọc · Bản mới nhất · Mã hộp trên màn hình · Nút kiểm tuyến"
+    },
+    {
+      "slug": "sb-4-2-dto",
+      "name": "4.2 DTO: vì sao không trả thẳng entity",
+      "level": "INTERMEDIATE",
+      "description": "Tủ nội bộ · Tem công khai · Biên giới dữ liệu · Bảng tóm tắt kho · Phiếu đổi tên"
+    },
+    {
+      "slug": "sb-4-3-requestbody",
+      "name": "4.3 @RequestBody, Jackson 3 và content negotiation",
+      "level": "INTERMEDIATE",
+      "description": "Lô nhãn thiếu số lượng · Giờ nhận hàng · Đơn in qua JSON · Gói JSON cho máy in · Đàm phán bản in"
+    },
+    {
+      "slug": "sb-4-4-dispatcher-servlet",
+      "name": "4.4 Đường đi của request: DispatcherServlet, filter và interceptor",
+      "level": "INTERMEDIATE",
+      "description": "Dấu vết sau phản hồi · Mã theo dõi sạch · Header của quầy · Lần cuối chạm kho · Dọn mã theo luồng"
+    },
+    {
+      "slug": "sb-4-5-thiet-ke-rest",
+      "name": "4.5 Thiết kế REST: mã trạng thái, phân trang, idempotency",
+      "level": "INTERMEDIATE",
+      "description": "Phiếu đã xóa · Trang cuối danh mục · Mã xóa thẻ · Tiếp trang theo nhãn · Gửi lại khi mất mạng"
+    },
+    {
+      "slug": "sb-4-6-lab-4",
+      "name": "4.6 Lab chương 4 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Đường dẫn trên biên nhận"
+    },
+    {
+      "slug": "sb-moc-5",
+      "name": "4.7 Mốc dự án 5 REST API cho tài nguyên chính",
+      "level": "INTERMEDIATE",
+      "description": "Lượt thứ hai trong ca"
+    },
+    {
+      "slug": "sb-5-1-bean-validation",
+      "name": "5.1 Jakarta Bean Validation",
+      "level": "INTERMEDIATE",
+      "description": "Nhãn trong gói · Mã dán trên hộp · Kiểm bên trong kiện · Phiếu từ nguồn cũ · Biên của số ngày"
+    },
+    {
+      "slug": "sb-5-2-exception-handler-spring",
+      "name": "5.2 Xử lý lỗi tập trung với ProblemDetail",
+      "level": "INTERMEDIATE",
+      "description": "Địa chỉ trong lỗi · Chọn nơi bắt lỗi · Biên nhận không tồn tại · Tần suất lỗi theo loại · Một phản hồi cho cả form"
+    },
+    {
+      "slug": "sb-5-3-custom-validator",
+      "name": "5.3 Validator tuỳ biến và liên trường",
+      "level": "INTERMEDIATE",
+      "description": "Ca trực lúc tám giờ · Hai ca liền nhau · Khoảng rỗng · Va chạm lịch bảo dưỡng · Mã kiểm kê"
+    },
+    {
+      "slug": "sb-5-4-validation-group",
+      "name": "5.4 Tạo mới vs cập nhật: group hay tách DTO",
+      "level": "INTERMEDIATE",
+      "description": "Mẫu tạo mới · Ghi chú ba trạng thái · Hai nhóm trên một form · Ghi chú trong bản vá · Luật sửa nhãn"
+    },
+    {
+      "slug": "sb-5-5-lab-5",
+      "name": "5.5 Lab chương 5 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Phiếu sai tại quầy"
+    },
+    {
+      "slug": "sb-moc-6",
+      "name": "5.6 Mốc dự án 6 Từ chối dữ liệu xấu một cách lịch sự: validation và một định dạng lỗi",
+      "level": "INTERMEDIATE",
+      "description": "Hai ô cùng báo lỗi"
+    },
+    {
+      "slug": "sb-5-7-tai-anh-len",
+      "name": "5.7 Tải ảnh lên: giới hạn dung lượng, kiểm loại thật, tên tệp an toàn",
+      "level": "INTERMEDIATE",
+      "description": "Loại ảnh khai báo · Tên tệp của khách · Tám byte đầu · Ảnh quá hạn · Kích thước từ header"
+    },
+    {
+      "slug": "sb-6-1-entity-repository",
+      "name": "6.1 Entity và repository",
+      "level": "INTERMEDIATE",
+      "description": "Tên trong truy vấn · Chọn đường lưu · Chọn đúng tên · Mã trên nhãn kho · Phiếu mượn có chủ"
+    },
+    {
+      "slug": "sb-6-2-persistence-context",
+      "name": "6.2 Persistence context: trạng thái entity và dirty checking",
+      "level": "INTERMEDIATE",
+      "description": "Tên sau khi rời context · Bản chụp lúc flush · Đổi tên trong giao dịch · Chốt lượt trả · Đối chiếu bản cũ"
+    },
+    {
+      "slug": "sb-6-3-quan-he-jpa",
+      "name": "6.3 Quan hệ: @ManyToOne, @OneToMany, @ManyToMany",
+      "level": "INTERMEDIATE",
+      "description": "Ba thiết bị trong một danh sách · Vòng lặp truy vấn · Ngân sách cho danh sách · Phiếu kèm thiết bị · Thiết bị còn rảnh"
+    },
+    {
+      "slug": "sb-6-4-jpql-query",
+      "name": "6.4 Truy vấn: JPQL, @Query, projection và phân trang",
+      "level": "INTERMEDIATE",
+      "description": "Dấu phần trăm · Một dòng dự phòng · Trang đầu của máy quét · Báo cáo ngày mượn · Chỉ mục cho quầy"
+    },
+    {
+      "slug": "sb-6-5-transaction",
+      "name": "6.5 Giao dịch với @Transactional",
+      "level": "INTERMEDIATE",
+      "description": "Dòng còn lại · Nhật ký lô nhập · Lô nhập có lỗi đọc · Nhận thiết bị một lần · Một phiếu đang mở"
+    },
+    {
+      "slug": "sb-6-6-lab-6",
+      "name": "6.6 Lab chương 6 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Một lượt cho một thiết bị"
+    },
+    {
+      "slug": "sb-moc-7",
+      "name": "6.7 Mốc dự án 7 Dữ liệu thật: entity JPA, quan hệ và giao dịch trên PostgreSQL",
+      "level": "INTERMEDIATE",
+      "description": "Biên giao dịch của quầy"
+    }
+  ]
+}

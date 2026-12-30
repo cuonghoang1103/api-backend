@@ -1,0 +1,577 @@
+{
+  "sb-30-2": {
+    "bam": "7ef7733dfed159ed",
+    "ra": [
+      "R\n",
+      "F\n",
+      "NONE\n",
+      "C\nF\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 1,
+    "wrongInput": "F C S R E\n",
+    "wrongOutput": "E\n",
+    "expected": "R\n"
+  },
+  "sb-30-5": {
+    "bam": "998167320d18ae9f",
+    "ra": [
+      "INPUT\n",
+      "ROUTE\n",
+      "STORE\nOK\n",
+      "INPUT\nINPUT\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 4,
+    "wrongInput": "1 2147483648 1\n1 0 1\n",
+    "wrongOutput": "INPUT\nOK\n",
+    "expected": "INPUT\nINPUT\n"
+  },
+  "sb-31-2": {
+    "bam": "130522cf4e67c430",
+    "ra": [
+      "B,C,A\n",
+      "X\n",
+      "B,A\n",
+      "D,C,B,A\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "A A:B A:C C:B\n",
+    "wrongOutput": "B,A,C\n",
+    "expected": "B,C,A\n"
+  },
+  "sb-31-5": {
+    "bam": "4c6e13b5e065d3a3",
+    "ra": [
+      "CYCLE\n",
+      "OK\n",
+      "OK\n",
+      "CYCLE\nCYCLE\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "A A:B A:C C:B\n",
+    "wrongOutput": "CYCLE\n",
+    "expected": "OK\n"
+  },
+  "sb-32-2": {
+    "bam": "9b9d5c41f368a1dd",
+    "ra": [
+      "wet\n",
+      "MANY\n",
+      "dry\ndry\n",
+      "NONE\nNONE\n"
+    ],
+    "starterFailed": 3,
+    "wrongFailed": 3,
+    "wrongInput": "- dry* wet\ndry dry*\n",
+    "wrongOutput": "dry\nNONE\n",
+    "expected": "dry\ndry\n"
+  },
+  "sb-32-5": {
+    "bam": "16cee3ee3aceb3c3",
+    "ra": [
+      "C,B,A\n",
+      "X\n",
+      "B,A\n",
+      "Z,A\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "B:5 A:5 C:-2\n",
+    "wrongOutput": "C,A,B\n",
+    "expected": "C,B,A\n"
+  },
+  "sb-33-2": {
+    "bam": "ade7aea3fde643a4",
+    "ra": [
+      "lab.api.Read\n",
+      "NONE\n",
+      "a.b.C,a.D\n",
+      "q.X\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "lab.api lab.api.Read lab.apix.Read\n",
+    "wrongOutput": "lab.api.Read,lab.apix.Read\n",
+    "expected": "lab.api.Read\n"
+  },
+  "sb-33-5": {
+    "bam": "dfbc19a46f880c70",
+    "ra": [
+      "1,2,1\n",
+      "1,2\n",
+      "1,1\n",
+      "1,2,3\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "A:x B:x A:x\n",
+    "wrongOutput": "1,1,1\n",
+    "expected": "1,2,1\n"
+  },
+  "sb-34-2": {
+    "bam": "7b45a479d9337bc4",
+    "ra": [
+      "C,A\n",
+      "NONE\n",
+      "B,A\n",
+      "Y\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "A:S B:P C:S\n",
+    "wrongOutput": "C,B,A\n",
+    "expected": "C,A\n"
+  },
+  "sb-34-5": {
+    "bam": "a7c9d4f331199482",
+    "ra": [
+      "FAIL\n",
+      "PASS\n",
+      "FAIL\n",
+      "PASS\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "reuse A B\n",
+    "wrongOutput": "PASS\n",
+    "expected": "FAIL\n"
+  },
+  "sb-35-2": {
+    "bam": "876a08e61c20e972",
+    "ra": [
+      "PLAIN\n",
+      "COMMIT\n",
+      "ROLLBACK\n",
+      "COMMIT\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "proxy checked\n",
+    "wrongOutput": "ROLLBACK\n",
+    "expected": "COMMIT\n"
+  },
+  "sb-35-5": {
+    "bam": "fb72b6086b21670a",
+    "ra": [
+      "2/1\n",
+      "0/1\n",
+      "2/0\n",
+      "1/2\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "OK FAIL OK\n",
+    "wrongOutput": "1/1\n",
+    "expected": "2/1\n"
+  },
+  "sb-36-2": {
+    "bam": "020850a63dd6e631",
+    "ra": [
+      "SKIP\n",
+      "ADD\n",
+      "SKIP\n",
+      "SKIP\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 1,
+    "wrongInput": "1 1 1\n",
+    "wrongOutput": "ADD\n",
+    "expected": "SKIP\n"
+  },
+  "sb-36-5": {
+    "bam": "c6132f098343e7ff",
+    "ra": [
+      "CLASS,FLAG,BEAN\n",
+      "OK\n",
+      "CLASS,BEAN\n",
+      "FLAG\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "0 0 1\n",
+    "wrongOutput": "CLASS,BEAN\n",
+    "expected": "CLASS,FLAG,BEAN\n"
+  },
+  "sb-37-2": {
+    "bam": "0a66c2ef0d2c7db8",
+    "ra": [
+      "INVALID\n",
+      "7\n",
+      "INVALID\n",
+      "1\nINVALID\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 2,
+    "wrongInput": "7 - -\n",
+    "wrongOutput": "INVALID\n",
+    "expected": "7\n"
+  },
+  "sb-37-5": {
+    "bam": "cf0e7eb4a60eba8e",
+    "ra": [
+      "test\n",
+      "base\n",
+      "labs\n",
+      "base\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "7 test=3 labs=-\n",
+    "wrongOutput": "labs\n",
+    "expected": "test\n"
+  },
+  "sb-41-2": {
+    "bam": "e835bcf379f3e9d3",
+    "ra": [
+      "404\n",
+      "404\n",
+      "400\n200\n405\n",
+      "400\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "observed": "Exception in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat Task.solve(Task.java:9)\n\tat Main.main(Main.java:8)",
+    "wrongInput": "GET /items/5/\n",
+    "wrongOutput": "200\n",
+    "expected": "404\n"
+  },
+  "sb-41-5": {
+    "bam": "486126554fe29701",
+    "ra": [
+      "FAIL\n",
+      "PASS\n",
+      "FAIL\n",
+      "PASS\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 3,
+    "wrongInput": "/boxes/2=400 /boxes/2=200 /boxes/latest=200\n",
+    "wrongOutput": "PASS\n",
+    "expected": "FAIL\n"
+  },
+  "sb-42-2": {
+    "bam": "db16e2a5d5aa4944",
+    "ra": [
+      "7:mic:3\n",
+      "8:lens:0\n",
+      "1:i:12\n",
+      "0:m2:9\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "7 MIC B1 3\n",
+    "wrongOutput": "7:mic:B1\n",
+    "expected": "7:mic:3\n"
+  },
+  "sb-42-5": {
+    "bam": "65eff52501bbca27",
+    "ra": [
+      "REJECT\n",
+      "New\n",
+      "Mic\n",
+      "REJECT\nREJECT\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 1,
+    "wrongInput": "Mic label=New locker=B2\n",
+    "wrongOutput": "New\n",
+    "expected": "REJECT\n"
+  },
+  "sb-43-2": {
+    "bam": "e52bf1c8b3746e3f",
+    "ra": [
+      "2030-01-01T01:00:00Z\n",
+      "2029-12-31T17:30:00Z\n",
+      "2030-01-01T08:00:00Z\n",
+      "2030-01-01T12:00:00Z\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "2030-01-01T08:00:00+07:00\n",
+    "wrongOutput": "2030-01-01T08:00:00Z\n",
+    "expected": "2030-01-01T01:00:00Z\n"
+  },
+  "sb-43-5": {
+    "bam": "88aad0ca3b04cf08",
+    "ra": [
+      "415\n",
+      "200\n",
+      "406\n",
+      "200\n415\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "json *\n",
+    "wrongOutput": "406\n",
+    "expected": "200\n"
+  },
+  "sb-44-2": {
+    "bam": "09e05788cafdac5b",
+    "ra": [
+      "A_7-2\n",
+      "NEW\n",
+      "NEW\n",
+      "NEW\nA\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 3,
+    "wrongInput": "123456789012345678901234567890123\n",
+    "wrongOutput": "123456789012345678901234567890123\n",
+    "expected": "NEW\n"
+  },
+  "sb-44-5": {
+    "bam": "b4c7be516b82547f",
+    "ra": [
+      "0\n",
+      "0\n",
+      "0\n",
+      "0\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "A:fail B:ok\n",
+    "wrongOutput": "1\n",
+    "expected": "0\n"
+  },
+  "sb-45-2": {
+    "bam": "8e1f8c7ab0f148cf",
+    "ra": [
+      "10:2:false\n",
+      "0:10:false\n",
+      "15:0:false\nINVALID\n",
+      "107374182300:0:false\nINVALID\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "3 5 12\n",
+    "wrongOutput": "15:0:false\n",
+    "expected": "10:2:false\n"
+  },
+  "sb-45-5": {
+    "bam": "c94519850270146f",
+    "ra": [
+      "1,1,409,2\n",
+      "1,2\n",
+      "1,409,1\n",
+      "1,1\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "x:A x:A x:B y:A\n",
+    "wrongOutput": "1,1,1,2\n",
+    "expected": "1,1,409,2\n"
+  },
+  "sb-51-2": {
+    "bam": "0e72fc9cdbb83b7a",
+    "ra": [
+      "BLANK\n",
+      "OK\n",
+      "MISSING\nBLANK\n",
+      "LONG\n"
+    ],
+    "starterFailed": 4,
+    "wrongFailed": 1,
+    "wrongInput": "​\n",
+    "wrongOutput": "OK\n",
+    "expected": "BLANK\n"
+  },
+  "sb-51-5": {
+    "bam": "c05e92dccc8d3bc3",
+    "ra": [
+      "PARTIAL\n",
+      "PASS\n",
+      "PARTIAL\n",
+      "FAIL\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 3,
+    "wrongInput": "1:ACCEPT 1:ACCEPT 1:ACCEPT 1:ACCEPT\n",
+    "wrongOutput": "PASS\n",
+    "expected": "PARTIAL\n"
+  },
+  "sb-52-2": {
+    "bam": "046be34f2ecbffc5",
+    "ra": [
+      "Runtime\n",
+      "Bad\n",
+      "NONE\n",
+      "X\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "Missing Runtime Exception / Exception Runtime\n",
+    "wrongOutput": "Exception\n",
+    "expected": "Runtime\n"
+  },
+  "sb-52-5": {
+    "bam": "4996c6cb675ae9a3",
+    "ra": [
+      "days=Max+Min,name=Blank\n",
+      "a=X\n",
+      "a=B,z=A\n",
+      "x=Y+Z\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "days:Min name:Blank days:Max\n",
+    "wrongOutput": "days=Max,name=Blank\n",
+    "expected": "days=Max+Min,name=Blank\n"
+  },
+  "sb-53-2": {
+    "bam": "743a9d74f0c6cf4b",
+    "ra": [
+      "FREE\n",
+      "BUSY\n",
+      "INVALID\n",
+      "INVALID\nFREE\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "8 10 10 12\n",
+    "wrongOutput": "BUSY\n",
+    "expected": "FREE\n"
+  },
+  "sb-53-5": {
+    "bam": "ebf6df99acf8a92d",
+    "ra": [
+      "OK\n",
+      "CHECK\n",
+      "FORMAT\n",
+      "OK\nFORMAT\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "7894\n",
+    "wrongOutput": "CHECK\n",
+    "expected": "OK\n"
+  },
+  "sb-54-2": {
+    "bam": "06574cf3b0f8b5af",
+    "ra": [
+      "-\n",
+      "blue\n",
+      "new\n",
+      "next\n"
+    ],
+    "starterFailed": 3,
+    "wrongFailed": 1,
+    "wrongInput": "blue CLEAR\n",
+    "wrongOutput": "blue\n",
+    "expected": "-\n"
+  },
+  "sb-54-5": {
+    "bam": "8b0ffea4a0a124dc",
+    "ra": [
+      "OK\n",
+      "NAME\n",
+      "NAME\n",
+      "OK\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "PATCH -\n",
+    "wrongOutput": "NAME\n",
+    "expected": "OK\n"
+  },
+  "sb-57-2": {
+    "bam": "c9a6eaf27df9b7bd",
+    "ra": [
+      "image-7.png\n",
+      "image-2.png\n",
+      "image-8.png\n",
+      "image-9.png\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "7 ../../x.png\n",
+    "wrongOutput": "image-7-../../x.png\n",
+    "expected": "image-7.png\n"
+  },
+  "sb-57-5": {
+    "bam": "8a05c28a92a41b8e",
+    "ra": [
+      "REJECT\n",
+      "OK\n",
+      "REJECT\n",
+      "REJECT\nREJECT\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "65536 65536\n",
+    "wrongOutput": "OK\n",
+    "expected": "REJECT\n"
+  },
+  "sb-61-2": {
+    "bam": "886f160c6ff1811f",
+    "ra": [
+      "PERSIST\n",
+      "MERGE\n",
+      "PERSIST\n",
+      "MERGE\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "7 -\n",
+    "wrongOutput": "MERGE\n",
+    "expected": "PERSIST\n"
+  },
+  "sb-62-2": {
+    "bam": "d434a039b61a1dc7",
+    "ra": [
+      "B\n",
+      "A\n",
+      "A\n",
+      "B\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "A set:B flush set:C detach flush\n",
+    "wrongOutput": "C\n",
+    "expected": "B\n"
+  },
+  "sb-63-2": {
+    "bam": "ef1439783b4c3a34",
+    "ra": [
+      "3\n",
+      "1\n",
+      "1\n",
+      "4\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "LAZY 3 3 - 4\n",
+    "wrongOutput": "4\n",
+    "expected": "3\n"
+  },
+  "sb-64-2": {
+    "bam": "c4b16f19c0c253e4",
+    "ra": [
+      "8,9:true\n",
+      "8,9:false\n",
+      ":false\n",
+      "8:true\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "2 8 9\n",
+    "wrongOutput": "8,9:true\n",
+    "expected": "8,9:false\n"
+  },
+  "sb-65-2": {
+    "bam": "adf35931f7b4a75f",
+    "ra": [
+      "A,B\n",
+      "NONE\n",
+      "A,B\n",
+      "NONE\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "EACH A B ! C\n",
+    "wrongOutput": "NONE\n",
+    "expected": "A,B\n"
+  }
+}

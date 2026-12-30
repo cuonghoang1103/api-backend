@@ -1,0 +1,949 @@
+{
+  "30": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "conversion",
+        "matched"
+      ],
+      "trace": [
+        "OBS 404 ",
+        "OBS 404 "
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "OBS 200 K8",
+        "OBS 400 "
+      ]
+    }
+  },
+  "31": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "coldStart"
+      ],
+      "trace": [
+        "OBS printer created",
+        "OBS printer created",
+        "OBS ready=true",
+        "OBS same=true"
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "OBS printer created",
+        "OBS ready=false",
+        "OBS same=true"
+      ]
+    }
+  },
+  "32": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "wetBench"
+      ],
+      "trace": [
+        "Caused by: org.springframework.beans.factory.NoUniqueBeanDefinitionException: No qualifying bean of type 'lab.Label' available: expected single matching bean but found 2: dry,wet",
+        "org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'label' defined in lab.Desk: Unsatisfied dependency expressed through method 'label' parameter 0: No qualifying bean of type 'lab.Label' available: expected single matching bean but found 2: dry,wet"
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "OBS WET"
+      ]
+    }
+  },
+  "33": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "sharedLedger"
+      ],
+      "trace": [
+        "OBS []"
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "OBS [lens]"
+      ]
+    }
+  },
+  "34": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "secondSlip"
+      ],
+      "trace": [
+        "OBS AB"
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "OBS B"
+      ]
+    }
+  },
+  "35": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "throughBatch"
+      ],
+      "trace": [
+        "OBS batch=false",
+        "OBS item=true"
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "OBS batch=true",
+        "OBS item=true"
+      ]
+    }
+  },
+  "36": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "custom"
+      ],
+      "trace": [
+        "OBS [loud, fallback]",
+        "org.springframework.beans.factory.NoUniqueBeanDefinitionException: No qualifying bean of type 'lab.Bell' available: expected single matching bean but found 2: loud,fallback"
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "OBS [loud]"
+      ]
+    }
+  },
+  "37": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "upperBound"
+      ],
+      "trace": [
+        "OBS days=14"
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "OBS Binding validation errors on counter",
+        "OBS days=14"
+      ]
+    }
+  },
+  "38": {
+    "start": {
+      "count": 3,
+      "failed": [
+        "calendar",
+        "shorterPolicy"
+      ],
+      "trace": [
+        "OBS 2030-02-22"
+      ]
+    },
+    "solved": {
+      "count": 3,
+      "failed": [],
+      "trace": [
+        "OBS 2030-03-01"
+      ]
+    }
+  },
+  "41": {
+    "start": {
+      "count": 3,
+      "failed": [
+        "literal"
+      ],
+      "trace": [
+        "OBS 200 B2",
+        "OBS 400 ",
+        "OBS 405 "
+      ]
+    },
+    "solved": {
+      "count": 3,
+      "failed": [],
+      "trace": [
+        "OBS 200 B2",
+        "OBS 200 B7",
+        "OBS 405 "
+      ]
+    }
+  },
+  "42": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "publicView"
+      ],
+      "trace": [
+        "OBS 200 {\"id\":7,\"label\":\"Mic\",\"locker\":\"B1\"}"
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "OBS 200 {\"id\":7,\"label\":\"Mic\"}"
+      ]
+    }
+  },
+  "43": {
+    "start": {
+      "count": 3,
+      "failed": [
+        "json"
+      ],
+      "trace": [
+        "OBS 400 ",
+        "OBS 400 ",
+        "OBS 415 "
+      ]
+    },
+    "solved": {
+      "count": 3,
+      "failed": [],
+      "trace": [
+        "OBS 200 {\"label\":\"Mic\",\"copies\":2}",
+        "OBS 400 ",
+        "OBS 415 "
+      ]
+    }
+  },
+  "44": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "traced"
+      ],
+      "trace": [
+        "OBS 200 ok",
+        "OBS 404 ",
+        "OBS X-Trace=null"
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "OBS 200 ok",
+        "OBS 404 ",
+        "OBS X-Trace=t7"
+      ]
+    }
+  },
+  "45": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "remove"
+      ],
+      "trace": [
+        "OBS 200 ",
+        "OBS 400 "
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "OBS 204 ",
+        "OBS 400 "
+      ]
+    }
+  },
+  "46": {
+    "start": {
+      "count": 4,
+      "failed": [
+        "location",
+        "missing"
+      ],
+      "trace": [
+        "OBS 200 ",
+        "OBS 200 \"2030-03-01\"",
+        "OBS 200 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 200 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS Location=null"
+      ]
+    },
+    "solved": {
+      "count": 4,
+      "failed": [],
+      "trace": [
+        "OBS 200 \"2030-03-01\"",
+        "OBS 200 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 201 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 404 ",
+        "OBS Location=/loans/1"
+      ]
+    }
+  },
+  "51": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "nested"
+      ],
+      "trace": [
+        "OBS 200 ok",
+        "OBS 200 ok"
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "OBS 200 ok",
+        "OBS 400 "
+      ]
+    }
+  },
+  "52": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "details"
+      ],
+      "trace": [
+        "OBS 200 A",
+        "OBS 400 {\"detail\":\"missing label\",\"instance\":\"/labels/2\",\"status\":400,\"title\":\"Bad Request\"}"
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "OBS 200 A",
+        "OBS 404 {\"detail\":\"missing label\",\"instance\":\"/labels/2\",\"status\":404,\"title\":\"Not Found\"}"
+      ]
+    }
+  },
+  "53": {
+    "start": {
+      "count": 3,
+      "failed": [
+        "empty"
+      ],
+      "trace": [
+        "OBS 200 ok",
+        "OBS 200 ok",
+        "OBS 400 "
+      ]
+    },
+    "solved": {
+      "count": 3,
+      "failed": [],
+      "trace": [
+        "OBS 200 ok",
+        "OBS 400 ",
+        "OBS 400 "
+      ]
+    }
+  },
+  "54": {
+    "start": {
+      "count": 3,
+      "failed": [
+        "zero"
+      ],
+      "trace": [
+        "OBS 200 ok",
+        "OBS 200 ok",
+        "OBS 400 "
+      ]
+    },
+    "solved": {
+      "count": 3,
+      "failed": [],
+      "trace": [
+        "OBS 200 ok",
+        "OBS 400 ",
+        "OBS 400 "
+      ]
+    }
+  },
+  "55": {
+    "start": {
+      "count": 6,
+      "failed": [
+        "fields",
+        "limit"
+      ],
+      "trace": [
+        "OBS 200 \"2030-03-01\"",
+        "OBS 200 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 201 {\"id\":1,\"device\":\"\",\"days\":0}",
+        "OBS 201 {\"id\":1,\"device\":\"Mic\",\"days\":15}",
+        "OBS 201 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 404 ",
+        "OBS Location=/loans/1"
+      ]
+    },
+    "solved": {
+      "count": 6,
+      "failed": [],
+      "trace": [
+        "OBS 200 \"2030-03-01\"",
+        "OBS 200 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 201 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 400 {\"detail\":\"Invalid loan\",\"instance\":\"/loans\",\"status\":400,\"title\":\"Bad Request\",\"errors\":{\"days\":\"Max\"}}",
+        "OBS 400 {\"detail\":\"Invalid loan\",\"instance\":\"/loans\",\"status\":400,\"title\":\"Bad Request\",\"errors\":{\"days\":\"Min\",\"device\":\"NotBlank\"}}",
+        "OBS 404 ",
+        "OBS Location=/loans/1"
+      ]
+    }
+  },
+  "57": {
+    "start": {
+      "count": 3,
+      "failed": [
+        "forged",
+        "signature"
+      ],
+      "trace": [
+        "OBS 200 png-header",
+        "OBS 413 ",
+        "OBS 415 "
+      ]
+    },
+    "solved": {
+      "count": 3,
+      "failed": [],
+      "trace": [
+        "OBS 200 png-header",
+        "OBS 413 ",
+        "OBS 415 "
+      ]
+    }
+  },
+  "61": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "exact"
+      ],
+      "trace": [
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.label like ? escape '\\'",
+        "OBS matches=2"
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.label=?",
+        "OBS matches=1"
+      ]
+    }
+  },
+  "62": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "stored"
+      ],
+      "trace": [
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?",
+        "Hibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?",
+        "Hibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?",
+        "OBS Mic"
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?",
+        "Hibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?",
+        "Hibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?",
+        "Hibernate: update device set label=? where id=?",
+        "OBS Mic2"
+      ]
+    }
+  },
+  "63": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "queryBudget"
+      ],
+      "trace": [
+        "Hibernate: alter table if exists loan add constraint FK4i8v8uwqtq50x4v32anjn6xeq foreign key (device_id) references device",
+        "Hibernate: alter table if exists loan add constraint FK4i8v8uwqtq50x4v32anjn6xeq foreign key (device_id) references device",
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: create table loan (device_id bigint not null, id bigint generated by default as identity, primary key (id))",
+        "Hibernate: create table loan (device_id bigint not null, id bigint generated by default as identity, primary key (id))",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into loan (device_id,id) values (?,default)",
+        "Hibernate: insert into loan (device_id,id) values (?,default)",
+        "Hibernate: insert into loan (device_id,id) values (?,default)",
+        "Hibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?",
+        "Hibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?",
+        "Hibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?",
+        "Hibernate: select l1_0.id,l1_0.device_id from loan l1_0 order by l1_0.id",
+        "Hibernate: select l1_0.id,l1_0.device_id from loan l1_0 order by l1_0.id",
+        "OBS [Mic, Lens, Tripod] statements=4"
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "Hibernate: alter table if exists loan add constraint FK4i8v8uwqtq50x4v32anjn6xeq foreign key (device_id) references device",
+        "Hibernate: alter table if exists loan add constraint FK4i8v8uwqtq50x4v32anjn6xeq foreign key (device_id) references device",
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: create table loan (device_id bigint not null, id bigint generated by default as identity, primary key (id))",
+        "Hibernate: create table loan (device_id bigint not null, id bigint generated by default as identity, primary key (id))",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into loan (device_id,id) values (?,default)",
+        "Hibernate: insert into loan (device_id,id) values (?,default)",
+        "Hibernate: insert into loan (device_id,id) values (?,default)",
+        "Hibernate: select l1_0.id,l1_0.device_id,d1_0.id,d1_0.label from loan l1_0 join device d1_0 on d1_0.id=l1_0.device_id order by l1_0.id",
+        "Hibernate: select l1_0.id,l1_0.device_id,d1_0.id,d1_0.label from loan l1_0 join device d1_0 on d1_0.id=l1_0.device_id order by l1_0.id",
+        "OBS [Mic, Lens, Tripod] statements=1"
+      ]
+    }
+  },
+  "64": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "prefix"
+      ],
+      "trace": [
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: select d1_0.label from device d1_0 where d1_0.label=? order by d1_0.label,d1_0.id fetch first ? rows only",
+        "Hibernate: select d1_0.label from device d1_0 where d1_0.label=? order by d1_0.label,d1_0.id fetch first ? rows only",
+        "OBS [] next=false"
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: select d1_0.label from device d1_0 where d1_0.label like ? escape '' order by d1_0.label,d1_0.id fetch first ? rows only",
+        "Hibernate: select d1_0.label from device d1_0 where d1_0.label like ? escape '' order by d1_0.label,d1_0.id fetch first ? rows only",
+        "OBS [Mic1] next=true"
+      ]
+    }
+  },
+  "65": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "partial"
+      ],
+      "trace": [
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: select count(*) from device d1_0",
+        "Hibernate: select count(*) from device d1_0",
+        "OBS remaining=1"
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: create table device (id bigint generated by default as identity, label varchar(255), primary key (id))",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: insert into device (label,id) values (?,default)",
+        "Hibernate: select count(*) from device d1_0",
+        "Hibernate: select count(*) from device d1_0",
+        "OBS remaining=0"
+      ]
+    }
+  },
+  "66": {
+    "start": {
+      "count": 3,
+      "failed": [
+        "duplicate",
+        "issued"
+      ],
+      "trace": [
+        "Hibernate: alter table if exists loan add constraint FK7grevw71ka2x57bshqi9kb9bl foreign key (device_code) references device",
+        "Hibernate: alter table if exists loan add constraint FK7grevw71ka2x57bshqi9kb9bl foreign key (device_code) references device",
+        "Hibernate: alter table if exists loan add constraint FK7grevw71ka2x57bshqi9kb9bl foreign key (device_code) references device",
+        "Hibernate: create table device (available boolean not null, code varchar(255) not null, primary key (code))",
+        "Hibernate: create table device (available boolean not null, code varchar(255) not null, primary key (code))",
+        "Hibernate: create table device (available boolean not null, code varchar(255) not null, primary key (code))",
+        "Hibernate: create table loan (days integer not null, id bigint generated by default as identity, device_code varchar(255) not null, primary key (id))",
+        "Hibernate: create table loan (days integer not null, id bigint generated by default as identity, device_code varchar(255) not null, primary key (id))",
+        "Hibernate: create table loan (days integer not null, id bigint generated by default as identity, device_code varchar(255) not null, primary key (id))",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: insert into device (available,code) values (?,?)",
+        "Hibernate: insert into device (available,code) values (?,?)",
+        "Hibernate: insert into loan (days,device_code,id) values (?,?,default)",
+        "Hibernate: insert into loan (days,device_code,id) values (?,?,default)",
+        "Hibernate: insert into loan (days,device_code,id) values (?,?,default)",
+        "Hibernate: select count(*) from loan l1_0",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select l1_0.id,l1_0.days,l1_0.device_code from loan l1_0 where l1_0.id=?",
+        "OBS 200 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 201 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 201 {\"id\":2,\"device\":\"Mic\",\"days\":2}",
+        "OBS 400 {\"detail\":\"Invalid loan\",\"instance\":\"/loans\",\"status\":400,\"title\":\"Bad Request\",\"errors\":{\"days\":\"Min\"}}"
+      ]
+    },
+    "solved": {
+      "count": 3,
+      "failed": [],
+      "trace": [
+        "Hibernate: alter table if exists loan add constraint FK7grevw71ka2x57bshqi9kb9bl foreign key (device_code) references device",
+        "Hibernate: alter table if exists loan add constraint FK7grevw71ka2x57bshqi9kb9bl foreign key (device_code) references device",
+        "Hibernate: alter table if exists loan add constraint FK7grevw71ka2x57bshqi9kb9bl foreign key (device_code) references device",
+        "Hibernate: create table device (available boolean not null, code varchar(255) not null, primary key (code))",
+        "Hibernate: create table device (available boolean not null, code varchar(255) not null, primary key (code))",
+        "Hibernate: create table device (available boolean not null, code varchar(255) not null, primary key (code))",
+        "Hibernate: create table loan (days integer not null, id bigint generated by default as identity, device_code varchar(255) not null, primary key (id))",
+        "Hibernate: create table loan (days integer not null, id bigint generated by default as identity, device_code varchar(255) not null, primary key (id))",
+        "Hibernate: create table loan (days integer not null, id bigint generated by default as identity, device_code varchar(255) not null, primary key (id))",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: insert into device (available,code) values (?,?)",
+        "Hibernate: insert into device (available,code) values (?,?)",
+        "Hibernate: insert into loan (days,device_code,id) values (?,?,default)",
+        "Hibernate: insert into loan (days,device_code,id) values (?,?,default)",
+        "Hibernate: select count(*) from loan l1_0",
+        "Hibernate: select count(*) from loan l1_0",
+        "Hibernate: select count(*) from loan l1_0",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select l1_0.id,l1_0.days,l1_0.device_code from loan l1_0 where l1_0.id=?",
+        "Hibernate: update device set available=? where code=?",
+        "Hibernate: update device set available=? where code=?",
+        "OBS 200 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 201 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 400 {\"detail\":\"Invalid loan\",\"instance\":\"/loans\",\"status\":400,\"title\":\"Bad Request\",\"errors\":{\"days\":\"Min\"}}",
+        "OBS 409 {\"detail\":\"busy\",\"instance\":\"/loans\",\"status\":409,\"title\":\"Conflict\"}"
+      ]
+    }
+  },
+  "m4": {
+    "start": {
+      "count": 3,
+      "failed": [
+        "configured",
+        "invalid",
+        "policy"
+      ],
+      "trace": [
+        "Caused by: java.lang.IllegalArgumentException: days",
+        "OBS limit=7"
+      ]
+    },
+    "solved": {
+      "count": 3,
+      "failed": [],
+      "trace": [
+        "OBS limit=2"
+      ]
+    }
+  },
+  "m5": {
+    "start": {
+      "count": 5,
+      "failed": [
+        "fetch",
+        "second"
+      ],
+      "trace": [
+        "OBS 200 \"2030-03-01\"",
+        "OBS 201 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 201 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 404 ",
+        "OBS 404 ",
+        "OBS Location=/loans/1"
+      ]
+    },
+    "solved": {
+      "count": 5,
+      "failed": [],
+      "trace": [
+        "OBS 200 \"2030-03-01\"",
+        "OBS 200 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 201 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 201 {\"id\":2,\"device\":\"Mic\",\"days\":2}",
+        "OBS 404 ",
+        "OBS Location=/loans/1"
+      ]
+    }
+  },
+  "m6": {
+    "start": {
+      "count": 6,
+      "failed": [
+        "fields"
+      ],
+      "trace": [
+        "Caused by: com.jayway.jsonpath.PathNotFoundException: No results for path: $['errors']['days']",
+        "OBS 200 \"2030-03-01\"",
+        "OBS 200 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 201 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 400 {\"detail\":\"Invalid loan\",\"instance\":\"/loans\",\"status\":400,\"title\":\"Bad Request\",\"errors\":{\"days\":\"Max\"}}",
+        "OBS 400 {\"detail\":\"Invalid loan\",\"instance\":\"/loans\",\"status\":400,\"title\":\"Bad Request\",\"errors\":{\"device\":\"NotBlank\"}}",
+        "OBS 404 ",
+        "OBS Location=/loans/1"
+      ]
+    },
+    "solved": {
+      "count": 6,
+      "failed": [],
+      "trace": [
+        "OBS 200 \"2030-03-01\"",
+        "OBS 200 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 201 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 400 {\"detail\":\"Invalid loan\",\"instance\":\"/loans\",\"status\":400,\"title\":\"Bad Request\",\"errors\":{\"days\":\"Max\"}}",
+        "OBS 400 {\"detail\":\"Invalid loan\",\"instance\":\"/loans\",\"status\":400,\"title\":\"Bad Request\",\"errors\":{\"days\":\"Min\",\"device\":\"NotBlank\"}}",
+        "OBS 404 ",
+        "OBS Location=/loans/1"
+      ]
+    }
+  },
+  "m7": {
+    "start": {
+      "count": 3,
+      "failed": [
+        "duplicate",
+        "issued"
+      ],
+      "trace": [
+        "Hibernate: alter table if exists loan add constraint FK7grevw71ka2x57bshqi9kb9bl foreign key (device_code) references device",
+        "Hibernate: alter table if exists loan add constraint FK7grevw71ka2x57bshqi9kb9bl foreign key (device_code) references device",
+        "Hibernate: alter table if exists loan add constraint FK7grevw71ka2x57bshqi9kb9bl foreign key (device_code) references device",
+        "Hibernate: create table device (available boolean not null, code varchar(255) not null, primary key (code))",
+        "Hibernate: create table device (available boolean not null, code varchar(255) not null, primary key (code))",
+        "Hibernate: create table device (available boolean not null, code varchar(255) not null, primary key (code))",
+        "Hibernate: create table loan (days integer not null, id bigint generated by default as identity, device_code varchar(255) not null, primary key (id))",
+        "Hibernate: create table loan (days integer not null, id bigint generated by default as identity, device_code varchar(255) not null, primary key (id))",
+        "Hibernate: create table loan (days integer not null, id bigint generated by default as identity, device_code varchar(255) not null, primary key (id))",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: insert into device (available,code) values (?,?)",
+        "Hibernate: insert into device (available,code) values (?,?)",
+        "Hibernate: insert into loan (days,device_code,id) values (?,?,default)",
+        "Hibernate: insert into loan (days,device_code,id) values (?,?,default)",
+        "Hibernate: insert into loan (days,device_code,id) values (?,?,default)",
+        "Hibernate: select count(*) from loan l1_0",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select l1_0.id,l1_0.days,l1_0.device_code from loan l1_0 where l1_0.id=?",
+        "Hibernate: select null,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select null,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select null,d1_0.available from device d1_0 where d1_0.code=?",
+        "OBS 200 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 201 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 201 {\"id\":2,\"device\":\"Mic\",\"days\":2}",
+        "OBS 400 {\"detail\":\"Invalid loan\",\"instance\":\"/loans\",\"status\":400,\"title\":\"Bad Request\",\"errors\":{\"days\":\"Min\"}}"
+      ]
+    },
+    "solved": {
+      "count": 3,
+      "failed": [],
+      "trace": [
+        "Hibernate: alter table if exists loan add constraint FK7grevw71ka2x57bshqi9kb9bl foreign key (device_code) references device",
+        "Hibernate: alter table if exists loan add constraint FK7grevw71ka2x57bshqi9kb9bl foreign key (device_code) references device",
+        "Hibernate: alter table if exists loan add constraint FK7grevw71ka2x57bshqi9kb9bl foreign key (device_code) references device",
+        "Hibernate: create table device (available boolean not null, code varchar(255) not null, primary key (code))",
+        "Hibernate: create table device (available boolean not null, code varchar(255) not null, primary key (code))",
+        "Hibernate: create table device (available boolean not null, code varchar(255) not null, primary key (code))",
+        "Hibernate: create table loan (days integer not null, id bigint generated by default as identity, device_code varchar(255) not null, primary key (id))",
+        "Hibernate: create table loan (days integer not null, id bigint generated by default as identity, device_code varchar(255) not null, primary key (id))",
+        "Hibernate: create table loan (days integer not null, id bigint generated by default as identity, device_code varchar(255) not null, primary key (id))",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists device cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: drop table if exists loan cascade ",
+        "Hibernate: insert into device (available,code) values (?,?)",
+        "Hibernate: insert into device (available,code) values (?,?)",
+        "Hibernate: insert into loan (days,device_code,id) values (?,?,default)",
+        "Hibernate: insert into loan (days,device_code,id) values (?,?,default)",
+        "Hibernate: select count(*) from loan l1_0",
+        "Hibernate: select count(*) from loan l1_0",
+        "Hibernate: select count(*) from loan l1_0",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select d1_0.code,d1_0.available from device d1_0 where d1_0.code=?",
+        "Hibernate: select l1_0.id,l1_0.days,l1_0.device_code from loan l1_0 where l1_0.id=?",
+        "Hibernate: update device set available=? where code=?",
+        "Hibernate: update device set available=? where code=?",
+        "OBS 200 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 201 {\"id\":1,\"device\":\"Mic\",\"days\":2}",
+        "OBS 400 {\"detail\":\"Invalid loan\",\"instance\":\"/loans\",\"status\":400,\"title\":\"Bad Request\",\"errors\":{\"days\":\"Min\"}}",
+        "OBS 409 {\"detail\":\"busy\",\"instance\":\"/loans\",\"status\":409,\"title\":\"Conflict\"}"
+      ]
+    }
+  }
+}

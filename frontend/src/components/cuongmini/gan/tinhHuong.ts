@@ -26,6 +26,13 @@ export const TINH_HUONG = {
   'codelab.loi': { so: 93, dongTac: 'loiDo', toiDa: 6600, nghi: 20_000, hang: 3, tieng: true, lon: 'sai' },
   'codelab.do': { so: 35, dongTac: 'batBo', toiDa: 5800, nghi: 20_000, hang: 3, tieng: true, lon: 'sai' },
   'codelab.keLoi': { so: 96, dongTac: 'vitCaoSu', toiDa: 13_000, nghi: 120_000, hang: 3, tieng: true, lon: 'sai3' },
+  // Học cùng ở Code Lab (30/12/2026): chào theo dạng bài, hồi hộp lúc nộp, đón tệp và ảnh, so kết quả dán vào. Dòng chỉ chỗ là `keo` (components/code-lab/kiemBai/banHoc.ts).
+  'codelab.mo': { so: 14, dongTac: 'chao', toiDa: 3000, nghi: 3 * 60_000, hang: 2, tieng: true, lon: 'moBai' },
+  'codelab.hoiHop': { so: 91, dongTac: 'lo', hang: 2 },
+  'codelab.nhanTep': { so: 89, dongTac: 'toMo', toiDa: 4200, hang: 3, tieng: true },
+  'codelab.nhanAnh': { so: 89, dongTac: 'chupAnh', toiDa: 5400, hang: 3, tieng: true },
+  'codelab.khopMau': { so: 92, dongTac: 'dung', toiDa: 1900, hang: 3, tieng: true, lon: 'dung' },
+  'codelab.lechMau': { so: 35, dongTac: 'toMo', toiDa: 4200, nghi: 12_000, hang: 3, tieng: true, lon: 'sai' },
   // Bài học
   'bai.dung': { so: 17, dongTac: 'dung', toiDa: 1900, hang: 3, tieng: true, lon: 'dung' },
   'bai.dung3': { so: 18, dongTac: 'coVu', toiDa: 3800, hang: 3, tieng: true, lon: 'dung3' },

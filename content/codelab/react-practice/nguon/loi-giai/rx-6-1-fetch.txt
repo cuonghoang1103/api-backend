@@ -1,0 +1,127 @@
+=== 1
+[vi]
+Bấm "404" mà vẫn "Thành công". `const ok = true` không xem mã nào cả.
+
+`Response` của trình duyệt đã có sẵn thuộc tính `ok`: `true` khi mã nằm trong khoảng 200 đến 299. Bài tạo một `Response` giả với mã đang chọn để hỏi nó.
+
+[code]
+
+**Chạy tay:** 200 → `ok` true, "Thành công". Bấm 404: `ok` false, "Lỗi". Bấm 204 ("thành công, không có nội dung"): `ok` true.
+
+**Sửa nhầm:** `status === 200`. Hai nút đầu vẫn đúng, nút 204 báo "Lỗi". Thành công là **cả một dải mã**; 201 (đã tạo) và 204 đều gặp thường xuyên ở API thật.
+
+Điều dễ bất ngờ nhất với người mới: `fetch` **không** ném lỗi khi máy chủ trả 404 hay 500. Promise chỉ bị từ chối khi không nhận được phản hồi (mất mạng, CORS chặn, bị huỷ). Vì vậy sau mỗi `fetch` phải tự kiểm `response.ok`; bài "bến trống" phía sau là hậu quả khi quên.
+[en]
+Pressing "404" still says "Thành công". `const ok = true` looks at no status at all.
+
+The browser's `Response` already has an `ok` property: `true` for codes 200 through 299. The exercise builds a fake `Response` with the chosen status and asks it.
+
+[code]
+
+**Trace it:** 200 → `ok` true, "Thành công". Press 404: `ok` false, "Lỗi". Press 204 ("success, no content"): `ok` true.
+
+**Wrong fix:** `status === 200`. The first two buttons still work; 204 shows "Lỗi". Success is **a whole range**; 201 (created) and 204 are common in real APIs.
+
+What surprises newcomers most: `fetch` does **not** throw when the server answers 404 or 500. The promise rejects only when no response arrives (network down, blocked by CORS, aborted). So check `response.ok` after every `fetch`; the "empty station" exercise later shows what happens when you forget.
+=== 2
+[vi]
+Câu 1: `new Response('{}', {status:404})` là một phản hồi hoàn chỉnh, có thân, chỉ là mã lỗi. `ok` chỉ đúng với 200–299 nên `false`, `status` là `404`.
+
+- "true 404" tưởng có thân là thành công.
+- "true 200", "false 200" tưởng mã mặc định 200 thắng cấu hình truyền vào.
+
+Câu 2: mỗi `AbortController` có một `signal` riêng. `a.abort()` chỉ lật `a.signal.aborted`, `b` không liên quan: `true, false`.
+
+- "true, true" tưởng `abort` là công tắc chung.
+- "false, false" tưởng huỷ chỉ có hiệu lực khi đang có `fetch` chạy.
+- "false, true" nhầm bộ điều khiển.
+
+Ứng dụng khi gọi API: mỗi lượt tải tạo một controller mới. Một controller đã `abort` thì ở trạng thái huỷ mãi; dùng lại nó cho lượt sau, `fetch` bị từ chối ngay lập tức.
+[en]
+Question 1: `new Response('{}', {status:404})` is a complete response with a body, just with an error code. `ok` is true only for 200–299, so `false`, and `status` is `404`.
+
+- "true 404" assumes a body means success.
+- "true 200", "false 200" assume the default 200 beats the value passed in.
+
+Question 2: every `AbortController` has its own `signal`. `a.abort()` flips only `a.signal.aborted`; `b` is unrelated: `true, false`.
+
+- "true, true" treats `abort` as a global switch.
+- "false, false" assumes aborting works only while a `fetch` is running.
+- "false, true" picks the wrong controller.
+
+When calling APIs, create a new controller per load. An aborted controller stays aborted forever; reusing it for the next request makes that `fetch` reject immediately.
+=== 3
+[vi]
+Bến "Giữa" trả 503 mà màn hình hiện "Chưa có tên", như thể bến trống, và không có nút thử lại. `readStand` đọc thẳng `response.json()`. Thân lỗi vẫn là JSON hợp lệ, chỉ không có `name`, nên mã tưởng đã tải xong.
+
+Chặn ở cửa: `if (!response.ok) throw`. Lỗi ném ra đi vào `.catch`, đặt `stage:'error'`, và `Panel` vẽ cảnh báo cùng nút "Thử lại".
+
+[code]
+
+**Chạy tay** bến C: lượt 1 trả 503 → ném → "Không tải được". "Thử lại": `attempt` tăng, effect chạy lại, lần này 200 → "Bến giữa". Bến D: 200 nhưng không tên → "Chưa có tên", đó mới là rỗng thật.
+
+**Sửa nhầm:** chỉ chặn `status === 404`. 503, 500, 401 vẫn lọt.
+
+Bốn trạng thái của một màn hình tải dữ liệu là đang tải, lỗi, rỗng, có dữ liệu; gộp hai trạng thái nào người dùng cũng bị đánh lừa. Trên Network tab, nhìn cột Status trước khi đọc mã: ở đây con số 503 chỉ thẳng ra chỗ thiếu.
+[en]
+Station "Giữa" answers 503, yet the screen shows "Chưa có tên", as if the station were empty, with no retry. `readStand` goes straight to `response.json()`. The error body is valid JSON, just without `name`, so the code believes loading succeeded.
+
+Stop it at the door: `if (!response.ok) throw`. The error goes to `.catch`, which sets `stage:'error'`, and `Panel` draws the alert and "Thử lại".
+
+[code]
+
+**Trace** station C: first request 503 → throw → "Không tải được". "Thử lại": `attempt` increases, the effect reruns, now 200 → "Bến giữa". Station D: 200 with no name → "Chưa có tên", which is genuinely empty.
+
+**Wrong fix:** blocking only `status === 404`. 503, 500 and 401 get through.
+
+A data screen has four states: loading, error, empty, data; merge any two and the user is misled. In the Network tab read the Status column before reading code: here 503 points straight at the gap.
+=== 4
+[vi]
+Bấm "Thử lại", không có yêu cầu mới nào. `retry` làm `attempt` tăng và component vẽ lại, nhưng effect chỉ phụ thuộc `[id]`. Vẫn bến đó nên React bỏ qua.
+
+`attempt` tồn tại chính để nói "làm lại lần nữa", vậy nó phải nằm trong phụ thuộc: `[id, attempt]`. Effect không cần đọc `attempt`; chỉ cần giá trị đổi là chạy lại.
+
+[code]
+
+**Chạy tay:** chọn C: `[C,0]` → 503. "Thử lại": `[C,1]`, hàm dọn huỷ lượt cũ, "Đang tải", gọi lại, "Bến giữa". Đổi sang B: `[B,1]`, cũng chạy.
+
+**Sửa nhầm:** `[attempt]`. Thử lại được, nhưng bấm sang bến khác không tải gì. Phải thử cả hai hành động.
+
+`useReducer(n => n+1, 0)` là cách gọn để có một "nút chạy lại". Luật `exhaustive-deps` của ESLint có thể không báo thiếu `attempt` vì thân effect không đọc nó, nên đây là chỗ bạn phải tự nghĩ. Gọi thẳng `load()` trong `onClick` cũng được, nhưng khi đó phải tự quản việc huỷ.
+[en]
+Pressing "Thử lại" sends nothing. `retry` raises `attempt` and the component renders, but the effect depends only on `[id]`. Same station, so React skips it.
+
+`attempt` exists precisely to say "once more", so it belongs in the dependencies: `[id, attempt]`. The effect need not read `attempt`; a changed value is enough to rerun.
+
+[code]
+
+**Trace it:** choose C: `[C,0]` → 503. "Thử lại": `[C,1]`, cleanup aborts the old request, "Đang tải", call again, "Bến giữa". Switch to B: `[B,1]`, runs too.
+
+**Wrong fix:** `[attempt]`. Retry works, but choosing another station loads nothing. Test both actions.
+
+`useReducer(n => n+1, 0)` is a compact "run again" switch. ESLint's `exhaustive-deps` may not flag the missing `attempt` since the body never reads it, so this is one you must reason out. Calling `load()` directly in `onClick` also works, but then you manage cancellation yourself.
+=== 5
+[vi]
+Bấm "Tây" khi bến Đông đang tải: thấy "Bến phía tây", rồi một lúc sau tên bến Đông đè lên. Phản hồi đến theo tốc độ mạng, không theo thứ tự gửi (**race condition**).
+
+Effect đã gọi `controller.abort()` khi đổi bến, nhưng máy giả vẫn trả phản hồi muộn. Nên mỗi nhánh phải tự hỏi: lượt của mình còn hợp lệ không? `if (!signal.aborted)` trước cả hai `setResult`. `signal` thuộc riêng lần chạy effect đó.
+
+[code]
+
+**Chạy tay:** lượt A bắt đầu. "Tây": hàm dọn huỷ tín hiệu A, lượt B bắt đầu. B về: tín hiệu B còn sống → hiện. A về muộn: tín hiệu A đã huỷ → bỏ.
+
+**Sửa nhầm:** đảo thành `if (signal.aborted)`: chỉ lượt đã huỷ mới được ghi. Che mỗi nhánh thành công thì một lỗi muộn của A vẫn đè cảnh báo lên dữ liệu của B.
+
+Với `fetch` thật, `abort` làm promise bị từ chối bằng `AbortError`, tức đi vào `.catch`; không kiểm ở đó thì mỗi lần đổi bến lại nháy "Không tải được". TanStack Query lo việc này bằng cách tách dữ liệu theo khoá.
+[en]
+Press "Tây" while station Đông is loading: "Bến phía tây" appears, then a moment later the east name overwrites it. Responses arrive at network speed, not in send order (a **race condition**).
+
+The effect already calls `controller.abort()` on change, but the fake still delivers late responses. So each branch must ask whether its run is still valid: `if (!signal.aborted)` before both `setResult` calls. `signal` belongs to that run of the effect.
+
+[code]
+
+**Trace it:** run A starts. "Tây": cleanup aborts A's signal, run B starts. B arrives: its signal is alive → shown. A arrives late: aborted → ignored.
+
+**Wrong fix:** inverting to `if (signal.aborted)`, so only cancelled runs may write. Guarding only success lets a late error from A paint an alert over B's data.
+
+With real `fetch`, `abort` rejects the promise with `AbortError`, which lands in `.catch`; without the check there, every switch would flash "Không tải được". TanStack Query handles this by keeping data per key.

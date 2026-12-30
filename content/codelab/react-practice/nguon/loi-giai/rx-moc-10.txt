@@ -1,0 +1,43 @@
+=== 1
+[vi]
+Phần đọc nháp và các ô nhập đã viết sẵn. Việc còn lại nằm trong `App`, ba chỗ.
+
+**Đổi ngày** phải xoá giờ, vì mỗi ngày có giờ riêng: `update({day, time:''})`. Nhờ vậy `valid` (giờ thuộc `slots[day]`) khoá nút "Tiếp".
+
+**Xung đột 409** giữ tên và ngày, về bước 2, xoá giờ đã hết, bật cảnh báo.
+
+**Thành công** đặt `done`; effect thấy `done` thì xoá nháp thay vì ghi.
+
+```
+if(done) localStorage.removeItem(key);
+else localStorage.setItem(key,JSON.stringify(draft));
+```
+
+[code]
+
+**Chạy tay:** gõ "Mai", chọn 09:00, đổi Thứ Ba: giờ trống. Tải lại: đọc nháp `booking:A`, vẫn bước 2, Thứ Ba. 14:00, "Tiếp", "Đặt": "Đã đặt", nháp mất. Nháp hỏng `{`: `read` trả mẫu trống.
+
+**Lỗi hay mắc:** xoá `'booking'` thay vì `key`, nên nháp thật còn nguyên và lần sau khách thấy lại lượt đã đặt. Hoặc chỉ `return` khi `done`: cũng để lại nháp.
+
+`read` chạy một lần lúc gắn. Nếu `account` đổi mà component không được dựng lại, nháp người trước sẽ ghi sang khoá người sau; nơi dùng nên viết `<App key={account}>`. Đừng lưu dữ liệu nhạy cảm vào `localStorage`, và máy chủ vẫn phải tự kiểm tên, giờ. Đề chạy trên máy bạn.
+[en]
+Draft reading and the form fields are already written. What remains is in `App`, three places.
+
+**Changing day** must clear the time, since each day has its own slots: `update({day, time:''})`. Then `valid` (time belongs to `slots[day]`) locks "Tiếp".
+
+**A 409 conflict** keeps name and day, returns to step 2, clears the taken time and raises the alert.
+
+**Success** sets `done`; the effect then removes the draft instead of writing it.
+
+```
+if(done) localStorage.removeItem(key);
+else localStorage.setItem(key,JSON.stringify(draft));
+```
+
+[code]
+
+**Trace it:** type "Mai", pick 09:00, switch to Thứ Ba: time empty. Reload: reads `booking:A`, still step 2, Thứ Ba. 14:00, "Tiếp", "Đặt": "Đã đặt", draft gone. A broken draft `{`: `read` returns blank.
+
+**Common mistake:** removing `'booking'` instead of `key`, so the real draft stays and the customer later sees the booking again. Or merely returning when `done`, which also leaves it.
+
+`read` runs once at mount. If `account` changed without remounting, one person's draft would be written under another's key; callers should write `<App key={account}>`. Keep sensitive data out of `localStorage`, and the server must still validate name and time. This runs on your machine.

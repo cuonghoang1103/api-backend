@@ -1,0 +1,121 @@
+=== 1
+[vi]
+Thêm bản in mà tổng vẫn "Tổng 8". `copies` tăng đúng, còn `cost` được gán cứng 8. Tổng tiền không phải thông tin mới: biết số bản là biết tiền.
+
+Tính ngay trong lúc vẽ: `const cost = copies * 4;`. Không cần state, càng không cần `useEffect` để "cập nhật tổng khi số bản đổi".
+
+[code]
+
+**Chạy tay:** 2 bản → 8. Bấm: `copies` 3, component chạy lại, `cost` 12. Bấm nữa: 16.
+
+**Sửa nhầm:** `copies + 4`. Với 2 bản ra 6, lộ ngay; nhưng ai chỉ thử từ một trạng thái mà hai công thức tình cờ trùng nhau sẽ lọt. Thử ít nhất hai giá trị khác nhau.
+
+Cách vòng vèo hay gặp ở người mới: `const [cost,setCost]` cộng một effect gọi `setCost(copies*4)`. Nó vẽ hai lần mỗi cú bấm, có một khoảnh khắc số bản mới đi với tổng cũ, và thêm một thứ có thể quên. Câu hỏi để tự kiểm: "nếu bỏ effect này và tính thẳng, có mất gì không?"
+[en]
+Adding copies leaves "Tổng 8". `copies` goes up correctly while `cost` is hardcoded to 8. The total is not new information: knowing the copies gives the price.
+
+Compute it while rendering: `const cost = copies * 4;`. No state, and certainly no `useEffect` to "update the total when copies change".
+
+[code]
+
+**Trace it:** 2 copies → 8. Click: `copies` 3, the component runs again, `cost` 12. Again: 16.
+
+**Wrong fix:** `copies + 4`. With 2 copies it gives 6 and shows at once; but testing only a state where two formulas happen to agree lets such bugs through. Try at least two different values.
+
+A detour beginners often take: `const [cost,setCost]` plus an effect calling `setCost(copies*4)`. It renders twice per click, briefly shows new copies with the old total, and adds something to forget. Ask: "if I delete this effect and just compute, do I lose anything?"
+=== 2
+[vi]
+Câu 1: `previous` được tính khi `copies` còn là 2, nên giữ 8 mãi. Đổi `copies` thành 3 không sửa lại nó. Phép nhân sau đọc giá trị mới: 12. Kết quả `8, 12`.
+
+- "8, 8" tưởng cả hai cùng dùng số cũ.
+- "12, 12" tưởng `previous` tự cập nhật.
+- "4, 3" đọc đơn giá và số bản chứ không đọc tổng.
+
+Câu 2: chỉ lời gọi `print(preview[1])` ghi vào `sent`. `preview[1]` là phần tử thứ hai, `B`. Việc tạo mảng xem trước không in gì. "A" đếm chỉ số từ 1; "A, B, C" coi xem trước là in.
+
+Hai câu này là hai ý của bài: thứ **tính được** thì tính lại mỗi lần cần, đừng cất bản cũ; còn **hành động** như in chỉ xảy ra khi có người yêu cầu, nên đặt nó trong hàm xử lý sự kiện, không đặt trong effect chạy theo dữ liệu.
+[en]
+Question 1: `previous` is computed while `copies` is 2, so it keeps 8. Changing `copies` to 3 does not rewrite it. The later multiplication reads the new value: 12. Result `8, 12`.
+
+- "8, 8" assumes both use the old count.
+- "12, 12" assumes `previous` updates itself.
+- "4, 3" reads the price and count rather than totals.
+
+Question 2: only the call `print(preview[1])` writes to `sent`. `preview[1]` is the second item, `B`. Building the preview array prints nothing. "A" counts from 1; "A, B, C" treats previewing as printing.
+
+These are the lesson's two ideas: whatever can be **computed** is recomputed when needed instead of kept as a stale copy; an **action** such as printing happens only when someone asks, so it belongs in an event handler, not in an effect that follows data.
+=== 3
+[vi]
+Ghi chú của đơn A hiện trên đơn B. State `note` nằm trong `Editor`, và với React, `Editor` ở đơn B **vẫn là Editor cũ**: cùng loại, cùng chỗ, cùng `key="order"`. Đổi prop `job` chỉ đổi tiêu đề.
+
+`key` là thứ nói "đây là một thực thể khác". Đặt `key={job}`: khi đơn đổi, React bỏ `Editor` cũ và dựng cái mới, state bắt đầu lại từ `''`.
+
+[code]
+
+**Chạy tay:** gõ "Mờ" trên A. "Đổi đơn": key từ "A" sang "B", `Editor` mới, ô trống, "Trống", tiêu đề B. Đổi về A: cũng trống, vì bản cũ đã bị bỏ.
+
+**Sửa nhầm:** `key={job.length}`. "A" và "B" đều dài 1, key không đổi, ghi chú vẫn đi theo. Key phải khác nhau đúng khi bạn muốn state mới.
+
+Cách dùng effect (`useEffect(() => setNote(''), [job])`) cũng xoá được, nhưng có một lần vẽ đơn B còn chữ của A. Nếu đề muốn **nhớ** ghi chú từng đơn thì không dùng key, mà đưa ghi chú lên cha, lưu theo mã đơn.
+[en]
+Order A's note shows up on order B. `note` lives in `Editor`, and to React the `Editor` for B is **still the same one**: same type, same place, same `key="order"`. Changing the `job` prop only changes the heading.
+
+A `key` is what says "this is a different thing". Set `key={job}`: when the order changes React discards the old `Editor` and builds a new one, with state starting from `''`.
+
+[code]
+
+**Trace it:** type "Mờ" on A. "Đổi đơn": the key goes from "A" to "B", a new `Editor`, empty box, "Trống", heading B. Back to A: empty too, since the old instance was discarded.
+
+**Wrong fix:** `key={job.length}`. "A" and "B" both have length 1, so the key never changes and the note follows. A key must differ exactly when you want fresh state.
+
+An effect (`useEffect(() => setNote(''), [job])`) also clears it but renders B once with A's text. If the task wanted each order to **keep** its note, you would lift notes to the parent, stored by order id, instead of using a key.
+=== 4
+[vi]
+Bấm "In" không có gì xảy ra: nút đang gắn `onClick={undefined}`. Hàm `print` đã viết sẵn, chỉ chưa ai gọi.
+
+Câu hỏi đáng nghĩ: nên ghi nhật ký ở đâu? Đề nói "những lần họ **chủ động** yêu cầu". Đó là một sự kiện của người dùng, nên nó thuộc về `onClick`. Nếu viết effect theo dõi `page`, chỉ cần **xem** trang là đã ghi, còn in cùng trang hai lần thì effect không chạy lại.
+
+[code]
+
+**Chạy tay:** "Xem trang" sang B, chưa in: "Chưa in". "In": `['B']`. "In" nữa: `['B','B']`, hiện "B, B". Chuyển trang: nhật ký không đổi.
+
+**Sửa nhầm:** `setPrinted([page])` ghi đè, mỗi lần chỉ còn một mục. Ca thử in một lần không thấy; phải in hai lần. `print` dùng `old => [...old, page]` để nối.
+
+Quy tắc dễ nhớ: việc xảy ra **vì người dùng làm gì** thì đặt trong hàm xử lý; việc xảy ra **vì component đang hiển thị** mới đặt trong effect. Lẫn hai thứ này là nguồn của lỗi "gửi email hai lần".
+[en]
+Pressing "In" does nothing: the button has `onClick={undefined}`. The `print` function is written; nobody calls it.
+
+The question worth thinking about: where should logging happen? The task says "the times they **actively** ask". That is a user event, so it belongs in `onClick`. An effect watching `page` would log merely **viewing** a page, and printing the same page twice would not rerun it.
+
+[code]
+
+**Trace it:** "Xem trang" moves to B with nothing printed: "Chưa in". "In": `['B']`. Again: `['B','B']`, shown as "B, B". Changing page leaves the log alone.
+
+**Wrong fix:** `setPrinted([page])` overwrites, keeping one entry. Printing once does not reveal it; print twice. `print` uses `old => [...old, page]` to append.
+
+The rule: what happens **because the user did something** goes in a handler; what happens **because the component is on screen** goes in an effect. Mixing them is where "the email was sent twice" comes from.
+=== 5
+[vi]
+Đổi giấy mà số bản vẫn là số cũ, khách thấy giá của đơn trước nhân lên. `quantity` là state trong `Quote`, và `key="paper"` không đổi nên React giữ nguyên `Quote` cùng state của nó.
+
+Mỗi loại giấy là một báo giá mới, vậy cho key đi theo loại giấy: `key={paper.name}`. Tổng tiền `quantity * paper.price` vẫn tính khi vẽ, không lưu.
+
+[code]
+
+**Chạy tay:** "Mờ", "1 bản · 4". "Thêm": "2 bản · 8". "Đổi giấy": key "Mờ" → "Bóng", `Quote` mới, "1 bản · 6". Đổi lại Mờ: "1 bản · 4".
+
+**Sửa nhầm:** `key={paper.name.length > 0}`. Biểu thức luôn `true`, key không bao giờ đổi. Một key phải **phân biệt** được các trường hợp.
+
+**Khi nào không nên dùng key:** đổi key là bỏ toàn bộ state bên trong, cả vị trí cuộn và focus. Nếu báo giá còn ô ghi chú khách muốn giữ, chỉ nên đặt lại `quantity` trong hàm bấm "Đổi giấy", sau khi đưa nó lên `App`. Chọn key khi muốn **mọi thứ** làm lại từ đầu.
+[en]
+Changing paper keeps the old quantity, so the customer sees the previous order multiplied. `quantity` is state inside `Quote`, and `key="paper"` never changes, so React keeps the same `Quote` and its state.
+
+Each paper is a new quote, so let the key follow the paper: `key={paper.name}`. The total `quantity * paper.price` is still computed while rendering.
+
+[code]
+
+**Trace it:** "Mờ", "1 bản · 4". "Thêm": "2 bản · 8". "Đổi giấy": key "Mờ" → "Bóng", a new `Quote`, "1 bản · 6". Switch back: "1 bản · 4".
+
+**Wrong fix:** `key={paper.name.length > 0}`. The expression is always `true`, so the key never changes. A key has to **tell cases apart**.
+
+**When not to use a key:** changing it throws away all inner state, scroll position and focus included. If the quote also had a note the customer wants to keep, lift `quantity` into `App` and reset only that in the "Đổi giấy" handler. Use a key when **everything** should start over.

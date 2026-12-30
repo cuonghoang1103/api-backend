@@ -1,0 +1,293 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-moc-3",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-moc-3"
+  },
+  "exercises": [
+    {
+      "title": "Creating and editing a repair ticket",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 48,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Mini project",
+        "project"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "project",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Creating and editing a repair ticket</b> · Mini project</p><h4>Situation</h4>\n<p>The repair desk needs a form to create a ticket and edit the last saved copy. A clerk must be able to recover the accepted data after a rejected edit. The service contract requires clean Vietnamese text and a short ticket code.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> Page entry point.</p>\n<p><code>src/components/Validate.jsx</code> The Validate component, part of the screen.</p>\n<p><code>src/components/Field.jsx</code> The Field component, part of the screen.</p>\n\n<h4>What to do</h4>\n<ol><li><b>Stage 1</b> · Keep the two labelled fields. Validate after the first submit and on each subsequent edit using the supplied rules.</li><li><b>Stage 2</b> · Show each error beside its field and link it through aria-describedby. Reject invalid saves without losing the last successful result.</li><li><b>Stage 3</b> · On success show trimmed code, spaced dot and trimmed NFC device name. Nạp lại restores this saved copy and hides errors.</li></ol>\n<h4>Example action and result</h4>\n<p>Enter Quạt and F02, then submit. The result is F02 · Quạt.</p>\n<h4>Notes</h4>\n<p>The local validator represents the service contract. Names need 2 to 40 units and codes need one uppercase ASCII letter followed by two digits.</p>",
+      "problemHtmlVi": "<p><b>Tạo và sửa phiếu sửa chữa</b> · Dự án nhỏ</p><h4>Tình huống</h4>\n<p>Quầy sửa chữa cần form tạo phiếu và sửa bản lưu gần nhất. Nhân viên phải khôi phục được dữ liệu đã nhận sau một lần sửa sai. Hợp đồng dịch vụ yêu cầu chữ Việt chuẩn hóa và mã phiếu ngắn.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Điểm vào của trang.</p>\n<p><code>src/components/Validate.jsx</code> Component Validate, một phần của giao diện.</p>\n<p><code>src/components/Field.jsx</code> Component Field, một phần của giao diện.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li><b>Chặng 1</b> · Giữ hai ô có nhãn. Kiểm sau lần gửi đầu và mỗi lần sửa sau bằng luật có sẵn.</li><li><b>Chặng 2</b> · Hiện mỗi lỗi cạnh ô và nối qua aria-describedby. Từ chối lưu sai mà giữ kết quả thành công gần nhất.</li><li><b>Chặng 3</b> · Khi thành công hiện mã đã cắt, dấu chấm giữa có cách và tên thiết bị đã cắt, chuẩn hóa NFC. Nạp lại khôi phục bản lưu và ẩn lỗi.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên nhập “Quạt” và mã F02 rồi bấm “Lưu”. Màn hình hiện “F02 · Quạt”.</p>\n<h4>Lưu ý</h4>\n<p>Hàm kiểm cục bộ biểu diễn hợp đồng dịch vụ. Tên cần 2 đến 40 đơn vị và mã cần một chữ hoa ASCII theo sau bởi hai số.</p>",
+      "inputSpec": "Enter Quạt and F02, then submit.|||Nhân viên nhập “Quạt” và mã F02 rồi bấm “Lưu”.",
+      "outputSpec": "The result is F02 · Quạt.|||Màn hình hiện “F02 · Quạt”.",
+      "constraints": "The local validator represents the service contract. Names need 2 to 40 units and codes need one uppercase ASCII letter followed by two digits.|||Hàm kiểm cục bộ biểu diễn hợp đồng dịch vụ. Tên cần 2 đến 40 đơn vị và mã cần một chữ hoa ASCII theo sau bởi hai số.",
+      "examplesJson": [
+        {
+          "input": "Enter Quạt and F02, then submit.|||Nhân viên nhập “Quạt” và mã F02 rồi bấm “Lưu”.",
+          "output": "The result is F02 · Quạt.|||Màn hình hiện “F02 · Quạt”.",
+          "explanation": "Read the validator output. It contains cleaned data and two independent errors. The attempted flag controls when the messages become visible.|||Đọc đầu ra hàm kiểm. Nó chứa dữ liệu sạch và hai lỗi độc lập. Cờ đã thử điều khiển lúc thông báo hiện."
+        }
+      ],
+      "hintsJson": [
+        "Draw the two records on paper. Draft represents current typing, and saved is the last accepted copy that must survive later errors.|||Vẽ hai bản ghi lên giấy. Draft biểu diễn chữ đang gõ, còn saved là bản nhận gần nhất phải tồn tại qua lỗi sau.",
+        "Trace each input through change. The input name selects a property and the spread preserves the other field when a clerk edits one.|||Theo dõi từng ô qua change. Name chọn thuộc tính và dấu trải giữ trường còn lại khi nhân viên sửa một ô."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nimport { blank, validate } from './components/Validate';\nimport { Field } from './components/Field';\n\nexport default function App() {\n  const [draft,setDraft] = useState(blank);\n  const [tried,setTried] = useState(false);\n  const [saved,setSaved] = useState(null);\n  const result = validate(draft);\n  function change(e) {\n    const {name,value} = e.target;\n    setDraft(old => ({...old,[name]:value}));\n  }\n  function save(e) {\n    e.preventDefault();\n    setTried(true);\n    setSaved(draft);\n  }\n  return <main>\n    <h1>Tiếp nhận</h1>\n    <form onSubmit={save}>\n      <Field name=\"device\" label=\"Thiết bị\" value={draft.device}\n        onChange={change} error={false} />\n      <Field name=\"code\" label=\"Mã phiếu\" value={draft.code}\n        onChange={change} error={false} />\n      <button>Lưu</button>\n    </form>\n    <button disabled={!saved} onClick={() => {\n      setDraft(blank);\n      setTried(false);\n    }}>Nạp lại</button>\n    <output>{saved ? saved.code+' · '+saved.device : 'Chưa lưu'}</output>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Validate.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nconst blank = {device:'',code:''};\n\nfunction validate(draft) {\n  const device = draft.device.trim().normalize('NFC');\n  const code = draft.code.trim();\n  return {\n    device,code,\n    deviceError:device.length < 2 || device.length > 40 ? 'Tên từ 2 đến 40' : '',\n    codeError:/^[A-Z][0-9]{2}$/.test(code) ? '' : 'Mã gồm một chữ hoa và hai số'\n  };\n}\n\nexport { blank, validate };\n"
+        },
+        {
+          "name": "src/components/Field.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Field({name,label,value,error,onChange}) {\n  return <div>\n    <label>{label}<input name={name} value={value} onChange={onChange}\n      aria-invalid={!!error} aria-describedby={error ? name+'-error' : undefined} /></label>\n    {error && <p id={name+'-error'} role=\"alert\">{error}</p>}\n  </div>;\n}\n\nexport { Field };\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nimport { blank, validate } from './components/Validate';\nimport { Field } from './components/Field';\n\nexport default function App() {\n  const [draft,setDraft] = useState(blank);\n  const [tried,setTried] = useState(false);\n  const [saved,setSaved] = useState(null);\n  const result = validate(draft);\n  function change(e) {\n    const {name,value} = e.target;\n    setDraft(old => ({...old,[name]:value}));\n  }\n  function save(e) {\n    e.preventDefault();\n    setTried(true);\n    if (result.codeError || result.deviceError) return;\n    setSaved({code:result.code,device:result.device});\n  }\n  return <main>\n    <h1>Tiếp nhận</h1>\n    <form onSubmit={save}>\n      <Field name=\"device\" label=\"Thiết bị\" value={draft.device}\n        onChange={change} error={tried && result.deviceError} />\n      <Field name=\"code\" label=\"Mã phiếu\" value={draft.code}\n        onChange={change} error={tried && result.codeError} />\n      <button>Lưu</button>\n    </form>\n    <button disabled={!saved} onClick={() => {\n      setDraft(saved);\n      setTried(false);\n    }}>Nạp lại</button>\n    <output>{saved ? saved.code+' · '+saved.device : 'Chưa lưu'}</output>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Validate.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nconst blank = {device:'',code:''};\n\nfunction validate(draft) {\n  const device = draft.device.trim().normalize('NFC');\n  const code = draft.code.trim();\n  return {\n    device,code,\n    deviceError:device.length < 2 || device.length > 40 ? 'Tên từ 2 đến 40' : '',\n    codeError:/^[A-Z][0-9]{2}$/.test(code) ? '' : 'Mã gồm một chữ hoa và hai số'\n  };\n}\n\nexport { blank, validate };\n"
+        },
+        {
+          "name": "src/components/Field.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Field({name,label,value,error,onChange}) {\n  return <div>\n    <label>{label}<input name={name} value={value} onChange={onChange}\n      aria-invalid={!!error} aria-describedby={error ? name+'-error' : undefined} /></label>\n    {error && <p id={name+'-error'} role=\"alert\">{error}</p>}\n  </div>;\n}\n\nexport { Field };\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Split by data first. There are three states: <code>draft</code> (what is being typed), <code>tried</code> (whether a submit happened), <code>saved</code> (the last accepted record). Errors are <b>not</b> state: <code>validate(draft)</code> is recomputed on every render and shown only when <code>tried</code>.</p><p>The rules already live in <code>Validate.jsx</code>, which returns both cleaned values and errors; do not write a second set. <code>change</code> uses <code>[name]</code> so one handler serves both fields. <code>Field</code> already links its error through <code>aria-describedby</code>; <code>App</code> only passes the right <code>error</code>.</p><pre><code>setTried(true);\nif (result.codeError || result.deviceError) return;\nsetSaved({code:result.code,device:result.device});</code></pre><pre><code>  function save(e) {\n    e.preventDefault();\n    setTried(true);\n    if (result.codeError || result.deviceError) return;\n    setSaved({code:result.code,device:result.device});\n  }</code></pre><p><b>Trace it:</b> on load no alerts. Submit empty: two alerts. Enter \"Quạt\" and \"F02\", submit: \"F02 · Quạt\". Change the code to \"x\" and submit: the error shows, the old result stays. \"Nạp lại\": <code>draft</code> = <code>saved</code>, <code>tried</code> = <code>false</code>, fields return to the accepted record and alerts clear.</p><p><b>Common mistakes:</b> <code>setSaved(draft)</code> stores spaces and unnormalised text. Reloading without <code>setTried(false)</code> can leave errors showing. Clearing <code>saved</code> on a failed submit destroys exactly what the clerk needs to restore.</p><p>Three questions fit every form: what is being typed, has a submit been tried, what was accepted. Keep them separate and create, edit and undo all become easy.</p>",
+      "solutionExplanationHtmlVi": "<p>Chia theo dữ liệu trước. Có ba state: <code>draft</code> (chữ đang gõ), <code>tried</code> (đã gửi lần nào chưa), <code>saved</code> (bản nhận thành công gần nhất). Lỗi <b>không</b> phải state: <code>validate(draft)</code> tính lại mỗi lần vẽ, và chỉ hiện khi <code>tried</code>.</p><p>Luật nằm sẵn trong <code>Validate.jsx</code> và trả về cả giá trị đã làm sạch lẫn lỗi; đừng viết luật thứ hai. <code>change</code> dùng <code>[name]</code> để một hàm phục vụ hai ô. <code>Field</code> đã nối lỗi với ô qua <code>aria-describedby</code>; <code>App</code> chỉ cần đưa đúng <code>error</code>.</p><pre><code>setTried(true);\nif (result.codeError || result.deviceError) return;\nsetSaved({code:result.code,device:result.device});</code></pre><pre><code>  function save(e) {\n    e.preventDefault();\n    setTried(true);\n    if (result.codeError || result.deviceError) return;\n    setSaved({code:result.code,device:result.device});\n  }</code></pre><p><b>Chạy tay:</b> mở form, không alert. Gửi trống: hai alert. Nhập \"Quạt\" và \"F02\", gửi: \"F02 · Quạt\". Sửa mã thành \"x\" rồi gửi: lỗi hiện, kết quả cũ còn nguyên. \"Nạp lại\": <code>draft</code> = <code>saved</code>, <code>tried</code> = <code>false</code>, ô về bản đã nhận và hết alert.</p><p><b>Lỗi hay mắc:</b> <code>setSaved(draft)</code> lưu cả dấu cách và chữ chưa chuẩn hoá. Nạp lại mà quên <code>setTried(false)</code> thì lỗi có thể còn hiện. Xoá <code>saved</code> khi gửi sai là mất đúng thứ nhân viên cần khôi phục.</p><p>Ba câu hỏi nên trả lời cho mọi form: đang gõ gì, đã thử gửi chưa, đã nhận gì. Trả lời tách bạch thì tạo mới, sửa và hoàn tác đều dễ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "so-luong",
+            "selector": "[role=\"alert\"]",
+            "giaTri": 0,
+            "truoc": [],
+            "moTa": {
+              "en": "Count [role=\"alert\"] 0",
+              "vi": "Số lượng [role=\"alert\"] 0"
+            }
+          },
+          {
+            "kiem": "so-luong",
+            "selector": "[role=\"alert\"]",
+            "giaTri": 2,
+            "truoc": [
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              }
+            ],
+            "moTa": {
+              "en": "Submit form → Count [role=\"alert\"] 2",
+              "vi": "Gửi form → Số lượng [role=\"alert\"] 2"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh",
+            "selector": "input[name=\"device\"]",
+            "thuocTinh": "aria-describedby",
+            "giaTri": "device-error",
+            "truoc": [
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              }
+            ],
+            "moTa": {
+              "en": "Submit form → Attribute input[name=\"device\"] aria-describedby device-error",
+              "vi": "Gửi form → Thuộc tính input[name=\"device\"] aria-describedby device-error"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "F02 · Quạt",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Quạt"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "F02",
+                "thu": 1
+              },
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              }
+            ],
+            "moTa": {
+              "en": "Type Quạt input → Type F02 input #2 → Submit form → Text output F02 · Quạt",
+              "vi": "Gõ Quạt input → Gõ F02 input #2 → Gửi form → Chữ output F02 · Quạt"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "F02 · Quạt",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Quạt"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "F02",
+                "thu": 1
+              },
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "x",
+                "thu": 1
+              },
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type Quạt input → Type F02 input #2 → Submit form → Type x input #2 → Submit form → Text output F02 · Quạt",
+              "vi": "Gõ Quạt input → Gõ F02 input #2 → Gửi form → Gõ x input #2 → Gửi form → Chữ output F02 · Quạt"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input[name=\"device\"]",
+            "thuocTinh": "value",
+            "giaTri": "Quạt",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": " Quạt "
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": " F02 ",
+                "thu": 1
+              },
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "x"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type  Quạt  input → Type  F02  input #2 → Submit form → Type x input → Click button #2 → Property input[name=\"device\"] value Quạt",
+              "vi": "Gõ  Quạt  input → Gõ  F02  input #2 → Gửi form → Gõ x input → Bấm button #2 → Thuộc tính input[name=\"device\"] value Quạt"
+            }
+          },
+          {
+            "kiem": "so-luong",
+            "selector": "[role=\"alert\"]",
+            "giaTri": 0,
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Quạt"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "F02",
+                "thu": 1
+              },
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "x"
+              },
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type Quạt input → Type F02 input #2 → Submit form → Type x input → Submit form → Click button #2 → Count [role=\"alert\"] 0",
+              "vi": "Gõ Quạt input → Gõ F02 input #2 → Gửi form → Gõ x input → Gửi form → Bấm button #2 → Số lượng [role=\"alert\"] 0"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "Saving the raw draft after validation leaves spaces in the stored fields. The hidden restore check reads the exact input value and catches them.|||Lưu nháp thô sau kiểm để lại khoảng trắng trong trường đã lưu. Ca kiểm ẩn nạp lại đọc đúng giá trị ô và bắt lỗi này."
+        },
+        {
+          "loi": "Guard the save before replacing the accepted copy. On success store the normalized fields, so restoring the saved copy also restores canonical text. Reloading a ticket should restore its saved values even when the user has made several invalid edits.|||Chặn lưu trước khi thay bản đã nhận. Khi thành công lưu trường đã chuẩn hóa để nạp lại cũng khôi phục chữ chuẩn. Sau nhiều lần sửa sai, nút “Nạp lại” vẫn phải khôi phục đúng bản đã lưu."
+        }
+      ]
+    }
+  ]
+}

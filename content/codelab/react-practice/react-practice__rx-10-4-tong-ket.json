@@ -1,0 +1,327 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-10-4-tong-ket",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-10-4-tong-ket"
+  },
+  "exercises": [
+    {
+      "title": "Show whether a build qualifies for release",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Show whether a build qualifies for release</b> · Warm-up</p><h4>Situation</h4>\n<p>The team reviews a build with failing tests. The release card still says ready.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show Sẵn sàng only when no tests fail.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Đọc báo cáo once. The paragraph changes from Sẵn sàng to Dừng.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Báo bản dựng đủ điều kiện phát hành</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Nhóm xem bản dựng có test trượt. Thẻ phát hành vẫn báo sẵn sàng.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Chỉ hiện “Sẵn sàng” khi không có test trượt.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Đọc báo cáo” một lần. Dòng chữ đổi từ Sẵn sàng sang Dừng.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user clicks Đọc báo cáo once.|||Người dùng bấm “Đọc báo cáo” một lần.",
+      "outputSpec": "The paragraph changes from Sẵn sàng to Dừng.|||Dòng chữ đổi từ Sẵn sàng sang Dừng.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Đọc báo cáo once.|||Người dùng bấm “Đọc báo cáo” một lần.",
+          "output": "The paragraph changes from Sẵn sàng to Dừng.|||Dòng chữ đổi từ Sẵn sàng sang Dừng.",
+          "explanation": "On the first render failures is 0. JavaScript evaluates the expression and React puts Sẵn sàng in the paragraph. Clicking Đọc báo cáo asks React to store 2.|||Lần render đầu, failures bằng 0. JavaScript tính biểu thức rồi React đưa Sẵn sàng vào đoạn văn. Khi người dùng bấm “Đọc báo cáo”, hàm xử lý yêu cầu React lưu 2."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Sẵn sàng' is what the paragraph reads, so check whether changing failures can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Sẵn sàng', nên hãy xem đổi failures có ảnh hưởng tới biểu thức ấy không.",
+        "A successful compilation does not exercise the booking workflow. The gate needs an explicit test result.|||Biên dịch thành công chưa kiểm luồng đặt lịch. Điều kiện phát hành cần kết quả test rõ ràng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [failures, setValue] = React.useState(0);\n  const result = 'Sẵn sàng';\n  return <main>\n    <button onClick={() => setValue(2)}>Đọc báo cáo</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [failures, setValue] = React.useState(0);\n  const result = failures===0?'Sẵn sàng':'Dừng';\n  return <main>\n    <button onClick={() => setValue(2)}>Đọc báo cáo</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two tests fail and the card still says \"Sẵn sàng\". <code>result</code> is hardcoded and <code>failures</code> is never read.</p><p>The release condition is no failing test: <code>failures === 0</code>.</p><pre><code>export default function App() {\n  const [failures, setValue] = React.useState(0);\n  const result = failures===0?'Sẵn sàng':'Dừng';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(2)}&gt;Đọc báo cáo&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> 0 → \"Sẵn sàng\". \"Đọc báo cáo\": 2 → \"Dừng\".</p><p><b>Wrong fix:</b> hardcoding \"Dừng\". A clean build is blocked too, and a gate that is always shut gets bypassed.</p><p>Ask the reverse question before trusting green: if tests <b>did not run</b>, <code>failures</code> is also 0. A real release gate needs the number of tests run as well, and treats \"no report\" as blocking. The third exercise of this lesson does exactly that. Here the task considers failures only, so one comparison suffices; <code>===</code> keeps a string \"0\" read from a file from passing as the number 0.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai test trượt mà thẻ vẫn \"Sẵn sàng\". <code>result</code> viết cứng, số <code>failures</code> không được đọc.</p><p>Điều kiện phát hành là không có test trượt: <code>failures === 0</code>.</p><pre><code>export default function App() {\n  const [failures, setValue] = React.useState(0);\n  const result = failures===0?'Sẵn sàng':'Dừng';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(2)}&gt;Đọc báo cáo&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> 0 → \"Sẵn sàng\". \"Đọc báo cáo\": 2 → \"Dừng\".</p><p><b>Sửa nhầm:</b> viết cứng \"Dừng\". Bản dựng sạch cũng bị chặn; một cổng luôn đóng thì người ta sẽ tìm cách đi vòng.</p><p>Đặt câu hỏi ngược trước khi tin màu xanh: nếu test <b>không chạy</b>, <code>failures</code> cũng bằng 0. Cổng phát hành thật cần biết cả số test đã chạy, và coi \"không có báo cáo\" là chặn. Bài thứ ba của mục làm đúng chuyện đó. Ở đây đề chỉ xét số trượt nên một phép so là đủ; <code>===</code> giữ cho chuỗi \"0\" đọc từ tệp không lẫn với số 0.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Sẵn sàng",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Sẵn sàng",
+              "vi": "Chữ p Sẵn sàng"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Đọc báo cáo",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Đọc báo cáo",
+              "vi": "Chữ button Đọc báo cáo"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Dừng",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Dừng",
+              "vi": "Bấm button → Chữ p Dừng"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed ready badge lies when the second report contains failures.|||Nhãn sẵn sàng cố định báo sai khi báo cáo thứ hai có lỗi."
+        },
+        {
+          "loi": "When React calls App again, it reads 2 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Dừng.|||Khi React gọi lại App, hàm đọc 2 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Dừng."
+        }
+      ]
+    },
+    {
+      "title": "Read the release checklist",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Read the release checklist</b> · Code reading</p><h4>Situation</h4>\n<p>The team reviews a build with failing tests. The release card still says ready.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>All three required checks pass. The gate permits release.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Đọc danh sách kiểm phát hành</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Nhóm xem bản dựng có test trượt. Thẻ phát hành vẫn báo sẵn sàng.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Cả ba mục bắt buộc đều đạt. Điều kiện cho phép phát hành.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "All three required checks pass.|||Cả ba mục bắt buộc đều đạt.",
+      "outputSpec": "The gate permits release.|||Điều kiện cho phép phát hành.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "All three required checks pass.|||Cả ba mục bắt buộc đều đạt.",
+          "output": "The gate permits release.|||Điều kiện cho phép phát hành.",
+          "explanation": "Every returns true for an empty array. A release gate also needs to confirm that expected checks ran.|||Every trả true với mảng rỗng. Điều kiện phát hành còn cần xác nhận đã chạy đủ phép kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Inspect which checks are mandatory. A green build alone says little about keyboard interaction or a missing route.|||Bạn xem mục kiểm bắt buộc. Build xanh chưa cho biết thao tác bàn phím hay route bị thiếu.",
+        "The middle failure blocks release. The rule requires every mandatory check to pass.|||Lỗi ở giữa chặn phát hành. Quy tắc yêu cầu mọi mục bắt buộc đều đạt."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 d false / false\nq2 c true / true\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>every(Boolean)</code> requires <b>every</b> item to be truthy. The middle one is <code>false</code>, so the result is <code>false</code>.</p><ul><li>\"2\" counts passing items.</li><li>\"3\" is the array length.</li><li>\"true\" assumes a majority is enough.</li></ul><p>Question 2: on an empty array <code>every</code> returns <code>true</code>: no item violates the rule.</p><ul><li>\"false\" is what intuition expects and is wrong.</li><li>\"0\", \"null\" are not what <code>every</code> returns.</li></ul><p>The second is the trap to remember: an empty checklist, because nothing ran or the report failed to load, opens the gate. Do not phrase the rule as \"everything in the report passed\". Phrase it as \"every <b>required</b> item has a passing result\": walk the list of requirements and look each up in the report.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>every(Boolean)</code> đòi <b>mọi</b> phần tử truthy. Phần tử giữa là <code>false</code> nên kết quả <code>false</code>.</p><ul><li>\"2\" đếm số mục đạt.</li><li>\"3\" là độ dài mảng.</li><li>\"true\" tưởng đa số đạt là được.</li></ul><p>Câu 2: với mảng rỗng, <code>every</code> trả <code>true</code>: không có phần tử nào vi phạm.</p><ul><li>\"false\" là điều trực giác mong đợi nhưng không đúng.</li><li>\"0\", \"null\" không phải kiểu <code>every</code> trả ra.</li></ul><p>Câu hai là cái bẫy đáng nhớ: danh sách kiểm rỗng, vì chưa mục nào chạy hay báo cáo không nạp được, lại mở cổng phát hành. Đừng viết luật theo \"những gì có trong báo cáo đều đạt\". Viết theo \"mọi mục <b>bắt buộc</b> đều có kết quả đạt\", tức duyệt danh sách yêu cầu rồi tra trong báo cáo.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const checks=[true,false,true];\nchecks.every(Boolean)</code></pre><p>Can the release proceed? / Có thể phát hành chưa?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "3 / 3"
+              },
+              {
+                "ma": "b",
+                "noiDung": "2 / 2"
+              },
+              {
+                "ma": "c",
+                "noiDung": "true / true"
+              },
+              {
+                "ma": "d",
+                "noiDung": "false / false"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The middle failure blocks release. The rule requires every mandatory check to pass. / Lỗi ở giữa chặn phát hành. Quy tắc yêu cầu mọi mục bắt buộc đều đạt.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const checked=[];\nchecked.every(Boolean)</code></pre><p>What happens if no check ran? / Nếu chưa chạy mục nào, phép tính cho gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "0 / 0"
+              },
+              {
+                "ma": "b",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "c",
+                "noiDung": "true / true"
+              },
+              {
+                "ma": "d",
+                "noiDung": "null / null"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Every returns true for an empty array. A release gate also needs to confirm that expected checks ran. / Every trả true với mảng rỗng. Điều kiện phát hành còn cần xác nhận đã chạy đủ phép kiểm.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed ready badge lies when the second report contains failures.|||Nhãn sẵn sàng cố định báo sai khi báo cáo thứ hai có lỗi."
+        },
+        {
+          "loi": "Change the first input to check your prediction. All three required checks pass. The gate permits release. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Cả ba mục bắt buộc đều đạt. Điều kiện cho phép phát hành. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Block a release when a required check is missing",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "requirements"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "requirements",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Block a release when a required check is missing</b> · Local lab</p><h4>Situation</h4>\n<p>A release manager asks for a summary. Asked about skipped suites, the manager says missing evidence must block the build.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Require build, booking and keyboard checks.</li><li>List missing and failed checks in the supplied order.</li></ol>\n<h4>Example action and result</h4>\n<p>The report only contains a successful build. The page lists booking and keyboard as blocking checks.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Chặn phát hành khi thiếu phép kiểm bắt buộc</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Quản lý cần bảng tổng kết. Khi được hỏi về bộ kiểm bị bỏ qua, quản lý yêu cầu chặn nếu thiếu kết quả.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Yêu cầu kết quả build, đặt lịch và bàn phím.</li><li>Liệt kê mục thiếu và trượt theo thứ tự đã cho.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Báo cáo chỉ có build thành công. Trang liệt kê booking và keyboard là mục đang chặn.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The report only contains a successful build.|||Báo cáo chỉ có build thành công.",
+      "outputSpec": "The page lists booking and keyboard as blocking checks.|||Trang liệt kê booking và keyboard là mục đang chặn.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The report only contains a successful build.|||Báo cáo chỉ có build thành công.",
+          "output": "The page lists booking and keyboard as blocking checks.|||Trang liệt kê booking và keyboard là mục đang chặn.",
+          "explanation": "The required array has all three names. Checking each against the report yields undefined for both missing results.|||Mảng bắt buộc chứa đủ ba tên. Đối chiếu với báo cáo cho undefined ở hai kết quả thiếu."
+        }
+      ],
+      "hintsJson": [
+        "Start with the array used for filtering. It decides whether a missing report can ever be examined.|||Bạn xem mảng dùng để lọc trước. Nó quyết định chương trình có xét được kết quả bị thiếu không.",
+        "The first report has only a build key. Iterating its keys sees a single success and silently omits the other two checks.|||Báo cáo đầu chỉ có khóa build. Duyệt khóa chỉ thấy một mục đạt và bỏ qua hai mục kia."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst required=['build','booking','keyboard'];\nexport default function App({report}){\n  const blocked=Object.keys(report).filter(key=>!report[key]);\n  return <p role=\"status\">{blocked.join(', ') || 'Sẵn sàng'}</p>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest.each([\n  [{build:true},'booking, keyboard'],\n  [{build:true,booking:false,keyboard:true},'booking'],\n  [{build:true,booking:true,keyboard:true},'Sẵn sàng']\n])('report %#',(report,label)=>{\n  render(<App report={report} />);\n  expect(screen.getByRole('status').textContent).toBe(label);\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst required=['build','booking','keyboard'];\nexport default function App({report}){\n  const blocked=required.filter(key=>report[key]!==true);\n  return <p role=\"status\">{blocked.join(', ') || 'Sẵn sàng'}</p>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest.each([\n  [{build:true},'booking, keyboard'],\n  [{build:true,booking:false,keyboard:true},'booking'],\n  [{build:true,booking:true,keyboard:true},'Sẵn sàng']\n])('report %#',(report,label)=>{\n  render(<App report={report} />);\n  expect(screen.getByRole('status').textContent).toBe(label);\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The report holds only <code>build: true</code> and the page says \"Sẵn sàng\". The code walks <code>Object.keys(report)</code>, looking only at entries that are <b>present</b>. Booking and keyboard never ran, have no key, so nobody asks.</p><p>Reverse the walk: go through the required list and keep whatever is not exactly <code>true</code>. <code>report[key] !== true</code> catches both missing (<code>undefined</code>) and failed (<code>false</code>), and <code>filter</code> keeps the declared order.</p><pre><code>import React from 'react';\nconst required=['build','booking','keyboard'];\nexport default function App({report}){\n  const blocked=required.filter(key=&gt;report[key]!==true);\n  return &lt;p role=\"status\"&gt;{blocked.join(', ') || 'Sẵn sàng'}&lt;/p&gt;;\n}\n</code></pre><p><b>Trace it:</b> <code>{build:true}</code> → \"booking, keyboard\". With <code>booking:false</code> → \"booking\". All three <code>true</code> → empty list, <code>join</code> gives <code>''</code>, <code>||</code> shows \"Sẵn sàng\".</p><p><b>Wrong fix:</b> <code>report[key] === false</code>. It catches failures only; skipped items slip through, the very case the manager fears.</p><p>Strict comparison with <code>true</code> also rejects a string <code>\"passed\"</code> or a <code>1</code> sent by another tool. The rule for any safety gate: what is not proven passing counts as not passed. This runs on your machine.</p>",
+      "solutionExplanationHtmlVi": "<p>Báo cáo chỉ có <code>build: true</code> mà trang nói \"Sẵn sàng\". Mã duyệt <code>Object.keys(report)</code>, tức chỉ xét những mục <b>có mặt</b>. Đặt lịch và bàn phím không chạy thì không có khoá, nên không ai hỏi tới.</p><p>Lật hướng duyệt: đi qua danh sách bắt buộc, giữ mục nào không đúng bằng <code>true</code>. <code>report[key] !== true</code> bắt cả thiếu (<code>undefined</code>) lẫn trượt (<code>false</code>), và <code>filter</code> giữ thứ tự đã khai.</p><pre><code>import React from 'react';\nconst required=['build','booking','keyboard'];\nexport default function App({report}){\n  const blocked=required.filter(key=&gt;report[key]!==true);\n  return &lt;p role=\"status\"&gt;{blocked.join(', ') || 'Sẵn sàng'}&lt;/p&gt;;\n}\n</code></pre><p><b>Chạy tay:</b> <code>{build:true}</code> → \"booking, keyboard\". Có <code>booking:false</code> → \"booking\". Đủ ba <code>true</code> → danh sách rỗng, <code>join</code> cho <code>''</code>, <code>||</code> hiện \"Sẵn sàng\".</p><p><b>Sửa nhầm:</b> <code>report[key] === false</code>. Chỉ bắt mục trượt; mục bị bỏ qua lại lọt, đúng tình huống quản lý lo.</p><p>So với <code>true</code> chặt chẽ cũng chặn chuỗi <code>\"passed\"</code> hay <code>1</code> từ công cụ khác gửi vào. Nguyên tắc cho mọi cổng an toàn: không chứng minh được là đạt thì coi là chưa đạt. Đề chạy trên máy bạn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Testing only false misses undefined. The partial report catches this bug.|||Chỉ kiểm false bỏ qua undefined. Báo cáo thiếu phát hiện lỗi này."
+        },
+        {
+          "loi": "Keep every name whose value differs from true. The empty blocker list then means all three checks ran successfully.|||Bạn giữ mọi tên có giá trị khác true. Lúc đó danh sách chặn rỗng nghĩa là cả ba mục đã đạt."
+        }
+      ]
+    }
+  ]
+}

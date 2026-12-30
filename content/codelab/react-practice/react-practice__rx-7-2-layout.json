@@ -1,0 +1,337 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-7-2-layout",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-7-2-layout"
+  },
+  "exercises": [
+    {
+      "title": "Choose the next page after sign-in",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Choose the next page after sign-in</b> · Warm-up</p><h4>Situation</h4>\n<p>A clerk opens a saved report link. Signing in always takes her to the home page.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Display the requested path or / for a blank path.</li></ol>\n<h4>Example action and result</h4>\n<p>The user enters /report in Đích. The paragraph changes from / to /report.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Chọn trang sau khi đăng nhập</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Nhân viên mở liên kết báo cáo đã lưu. Đăng nhập xong cô luôn về trang chủ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện đường dẫn cần đến hoặc / khi đường dẫn trống.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng nhập /report vào ô “Đích”. Dòng chữ đổi từ / sang /report.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user enters /report in Đích.|||Người dùng nhập /report vào ô “Đích”.",
+      "outputSpec": "The paragraph changes from / to /report.|||Dòng chữ đổi từ / sang /report.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user enters /report in Đích.|||Người dùng nhập /report vào ô “Đích”.",
+          "output": "The paragraph changes from / to /report.|||Dòng chữ đổi từ / sang /report.",
+          "explanation": "Start with next set to \"\". The first calculation gives /. When the user edits Đích, onChange reads the new text.|||Ban đầu next bằng \"\" nên phép tính đầu cho /. Khi người dùng sửa ô “Đích”, onChange đọc chữ mới."
+        }
+      ],
+      "hintsJson": [
+        "Check next before choosing a fallback. The sign-in page receives an empty string on a direct visit.|||Bạn xem next trước khi chọn giá trị dự phòng. Trang đăng nhập nhận chuỗi rỗng khi khách mở trực tiếp.",
+        "Here the application provides the path itself. A blank string means there is no previous destination to restore.|||Ở đây ứng dụng tự cấp đường dẫn. Chuỗi rỗng nghĩa là khách chưa có đích trước đó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [next, setValue] = React.useState(\"\");\n  const result = '/';\n  return <main>\n    <label>Đích<input value={next} onChange={e=>setValue(e.target.value)} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [next, setValue] = React.useState(\"\");\n  const result = next || '/';\n  return <main>\n    <label>Đích<input value={next} onChange={e=>setValue(e.target.value)} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>After signing in you always land on the home page. <code>result</code> is hardcoded to <code>'/'</code>, so the requested path is dropped.</p><p>The task says: use the destination if there is one; when it is <b>empty</b>, go to <code>/</code>. The empty string is falsy, so <code>next || '/'</code> handles both.</p><pre><code>export default function App() {\n  const [next, setValue] = React.useState(\"\");\n  const result = next || '/';\n  return &lt;main&gt;\n    &lt;label&gt;Đích&lt;input value={next} onChange={e=&gt;setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> <code>next</code> = '' → \"/\". Type \"/report\" → \"/report\". Clear it → \"/\".</p><p><b>Wrong fix:</b> <code>next ?? '/'</code>. <code>??</code> replaces only <code>null</code> and <code>undefined</code>, keeping <code>''</code>, so the line is blank. This is the reverse of the draft exercises: there an empty string was data to keep, here it means \"none\". Choose the operator by what <code>''</code> means in the problem, not by habit.</p><p>When the destination comes from the URL (<code>?next=...</code>), do not redirect to just any string: accept only a path on your own site, starting with a single <code>/</code>; otherwise someone sends a genuine login link that leads the victim to a fake page.</p>",
+      "solutionExplanationHtmlVi": "<p>Đăng nhập xong luôn về trang chủ. <code>result</code> viết cứng <code>'/'</code>, đường dẫn người dùng muốn tới bị bỏ.</p><p>Đề nói: có đích thì dùng đích, đích <b>trống</b> thì về <code>/</code>. Chuỗi trống <code>''</code> là falsy, nên <code>next || '/'</code> làm đúng cả hai.</p><pre><code>export default function App() {\n  const [next, setValue] = React.useState(\"\");\n  const result = next || '/';\n  return &lt;main&gt;\n    &lt;label&gt;Đích&lt;input value={next} onChange={e=&gt;setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> <code>next</code> = '' → \"/\". Gõ \"/report\" → \"/report\". Xoá hết → \"/\".</p><p><b>Sửa nhầm:</b> <code>next ?? '/'</code>. <code>??</code> chỉ thay <code>null</code> và <code>undefined</code>, còn <code>''</code> được giữ, màn hình trống trơn. Đây là trường hợp ngược với các bài lưu bản nháp: ở đó chuỗi rỗng là dữ liệu cần giữ, ở đây nó nghĩa là \"không có\". Chọn toán tử theo ý nghĩa của <code>''</code> trong bài, không theo thói quen.</p><p>Khi đích lấy từ URL (<code>?next=...</code>), đừng chuyển hướng tới bất cứ chuỗi nào: chỉ nhận đường bắt đầu bằng một dấu <code>/</code> trong trang của mình, nếu không kẻ xấu gửi liên kết đăng nhập thật rồi dẫn nạn nhân sang trang giả.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "/",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p /",
+              "vi": "Chữ p /"
+            }
+          },
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "/report",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "/report"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type /report input → Text p /report",
+              "vi": "Gõ /report input → Chữ p /report"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The nullish operator keeps an empty string, so the initial paragraph stays blank. A fixed home path fails after the click.|||Toán tử ?? giữ chuỗi rỗng nên đoạn đầu trống. Đường dẫn cố định trượt sau khi bấm."
+        },
+        {
+          "loi": "When React calls App again, it reads \"/report\" from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives /report.|||Khi React gọi lại App, hàm đọc \"/report\" từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho /report."
+        }
+      ]
+    },
+    {
+      "title": "Nested routes and history replacement",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Nested routes and history replacement</b> · Code reading</p><h4>Situation</h4>\n<p>A clerk opens a saved report link. Signing in always takes her to the home page.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The menu remains outside a child route for Sổ. Both Menu and Sổ are visible.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Đọc route con và lịch sử chuyển trang</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Nhân viên mở liên kết báo cáo đã lưu. Đăng nhập xong cô luôn về trang chủ.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Menu nằm ngoài route con “Sổ”. Cả “Menu” và “Sổ” cùng hiện.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "The menu remains outside a child route for Sổ.|||Menu nằm ngoài route con “Sổ”.",
+      "outputSpec": "Both Menu and Sổ are visible.|||Cả “Menu” và “Sổ” cùng hiện.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "The menu remains outside a child route for Sổ.|||Menu nằm ngoài route con “Sổ”.",
+          "output": "Both Menu and Sổ are visible.|||Cả “Menu” và “Sổ” cùng hiện.",
+          "explanation": "Replacing the current entry removes the login screen from this history. Pushing would leave it one step back.|||Thay mục hiện tại loại màn hình đăng nhập khỏi lịch sử này. Nếu thêm mục mới thì Quay lại sẽ gặp trang đăng nhập."
+        }
+      ],
+      "hintsJson": [
+        "Check the parent layout for Outlet. React Router 8.4.0 renders the matched child there. These JavaScript examples model the visible regions and history.|||Bạn xem layout cha có Outlet không. React Router 8.4.0 hiện route con khớp tại đó. Hai đoạn JavaScript mô phỏng vùng hiển thị và lịch sử.",
+        "The menu is outside the outlet and survives the change. Only the child region switches to Kho.|||Menu nằm ngoài Outlet nên vẫn còn. Chỉ vùng con đổi sang Kho."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 c Menu / Kho / Menu / Kho\nq2 a / / /\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>shell</code> is the fixed frame, <code>child</code> the page being viewed. <code>concat</code> gives <code>['Menu','Kho']</code> and <code>join(' / ')</code> makes <code>Menu / Kho</code>.</p><ul><li>\"Menu\" sees the frame and forgets the child page.</li><li>\"Trang chủ\" assumes changing route returns to the root page.</li><li>\"Kho\" assumes the child replaces the whole screen.</li></ul><p>In React Router the frame is the parent route's component and <code>&lt;Outlet /&gt;</code> is the hole for the child route. Changing the child changes only the hole.</p><p>Question 2: history <code>['/', '/login']</code>; <code>replace</code> overwrites the last entry with <code>/orders</code>. <code>at(-2)</code> is the one before: <code>/</code>.</p><ul><li>\"/login\" is what <b>pushing</b> <code>/orders</code> would give.</li><li>\"/orders\" is where you are.</li><li>\"undefined\" assumes replacing wipes history.</li></ul><p>That is why the post-login redirect uses <code>replace</code>: Back does not drop you on the login screen.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>shell</code> là phần khung cố định, <code>child</code> là trang đang xem. <code>concat</code> cho <code>['Menu','Kho']</code>, <code>join(' / ')</code> thành <code>Menu / Kho</code>.</p><ul><li>\"Menu\" chỉ thấy khung, quên trang con.</li><li>\"Trang chủ\" tưởng đổi route thì quay về trang gốc.</li><li>\"Kho\" tưởng trang con thay cả màn hình.</li></ul><p>Trong React Router, khung là component của route cha và <code>&lt;Outlet /&gt;</code> là chỗ trống cho route con. Đổi route con thì chỉ chỗ trống đổi.</p><p>Câu 2: lịch sử <code>['/', '/login']</code>, <code>replace</code> ghi đè mục cuối thành <code>/orders</code>. <code>at(-2)</code> là mục ngay trước: <code>/</code>.</p><ul><li>\"/login\" là kết quả nếu <b>thêm</b> <code>/orders</code> thay vì thay.</li><li>\"/orders\" là trang đang đứng.</li><li>\"undefined\" tưởng thay mục thì mất cả lịch sử.</li></ul><p>Vì vậy chuyển hướng sau đăng nhập dùng <code>replace</code>: bấm Quay lại không rơi vào màn đăng nhập.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const shell=['Menu'];\nconst child='Kho';\nshell.concat(child).join(' / ')</code></pre><p>What remains visible when the child changes? / Khi đổi trang con, người dùng thấy gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Menu / Menu"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Trang chủ / Trang chủ"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Menu / Kho / Menu / Kho"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Kho / Kho"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The menu is outside the outlet and survives the change. Only the child region switches to Kho. / Menu nằm ngoài Outlet nên vẫn còn. Chỉ vùng con đổi sang Kho.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const stack=['/', '/login'];\nstack[1]='/orders';\nstack.at(-2)</code></pre><p>After replace, where does Back lead? / Sau replace, nút Quay lại dẫn tới đâu?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "/ / /"
+              },
+              {
+                "ma": "b",
+                "noiDung": "/login / /login"
+              },
+              {
+                "ma": "c",
+                "noiDung": "undefined / undefined"
+              },
+              {
+                "ma": "d",
+                "noiDung": "/orders / /orders"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Replacing the current entry removes the login screen from this history. Pushing would leave it one step back. / Thay mục hiện tại loại màn hình đăng nhập khỏi lịch sử này. Nếu thêm mục mới thì Quay lại sẽ gặp trang đăng nhập.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The nullish operator keeps an empty string, so the initial paragraph stays blank. A fixed home path fails after the click.|||Toán tử ?? giữ chuỗi rỗng nên đoạn đầu trống. Đường dẫn cố định trượt sau khi bấm."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The menu remains outside a child route for Sổ. Both Menu and Sổ are visible. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Menu nằm ngoài route con “Sổ”. Cả “Menu” và “Sổ” cùng hiện. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Nested report disappears after login",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 24,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Local lab",
+        "debugging"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "debugging",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Nested report disappears after login</b> · Local lab</p><h4>Situation</h4>\n<p>The team sees a navigation bar after signing in. The report itself is blank even with a valid session.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/components/Layout.jsx</code> Renders the controls and messages.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Show the nested report inside the shared layout.</li><li>Keep the login gate and the original destination on direct visits.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk opens /report and signs in. The header and Báo cáo are both visible.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Báo cáo con biến mất sau đăng nhập</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Nhóm thấy thanh điều hướng sau khi đăng nhập. Nội dung báo cáo vẫn trống dù phiên hợp lệ.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/components/Layout.jsx</code> Hiện nút bấm và thông báo.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện báo cáo con trong layout chung.</li><li>Giữ cổng đăng nhập và đích ban đầu khi mở trực tiếp.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên mở /report rồi đăng nhập. Thanh đầu trang và chữ “Báo cáo” cùng xuất hiện.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The clerk opens /report and signs in.|||Nhân viên mở /report rồi đăng nhập.",
+      "outputSpec": "The header and Báo cáo are both visible.|||Thanh đầu trang và chữ “Báo cáo” cùng xuất hiện.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The clerk opens /report and signs in.|||Nhân viên mở /report rồi đăng nhập.",
+          "output": "The header and Báo cáo are both visible.|||Thanh đầu trang và chữ “Báo cáo” cùng xuất hiện.",
+          "explanation": "Now Gate accepts the session. React renders Layout, but a header alone gives the router no place to insert the child. That explains why a direct visit with a session also fails.|||Lúc này Gate chấp nhận phiên. React render Layout nhưng chỉ có thanh đầu trang thì router thiếu chỗ chèn trang con. Vì vậy mở thẳng với phiên hợp lệ cũng lỗi."
+        }
+      ],
+      "hintsJson": [
+        "Start at Layout because the header proves that the parent matched. Check the place where the child is supposed to appear.|||Bạn xem Layout trước vì thanh đầu trang chứng tỏ route cha đã khớp. Hãy tìm chỗ cần hiện trang con.",
+        "Initially the session is false. Gate sends the clerk to /login and stores /report in location.state. The login handler sets the session and returns to that path.|||Ban đầu phiên là false. Gate chuyển khách tới /login rồi lưu /report trong location.state. Hàm đăng nhập bật phiên và quay lại đường dẫn đó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"react-router\": \"8.4.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {MemoryRouter, Route, Routes, Navigate, Outlet, useLocation, useNavigate} from 'react-router';\nimport {Layout} from './components/Layout.jsx';\n\nfunction Gate({signed}) {\n  const here=useLocation();\n  return signed ? <Layout /> : <Navigate to=\"/login\" state={here.pathname} replace />;\n}\n\nfunction Login({signIn}) {\n  const target=useLocation().state ?? '/';\n  const navigate=useNavigate();\n  function submit() {\n    signIn();\n    navigate(target,{replace:true});\n  }\n  return <button onClick={submit}>Đăng nhập</button>;\n}\n\nexport default function App({path='/report',session=false}) {\n  const [signed,setSigned]=React.useState(session);\n  return <MemoryRouter initialEntries={[path]}>\n    <Routes>\n      <Route path=\"/login\" element={<Login signIn={()=>setSigned(true)} />} />\n      <Route element={<Gate signed={signed} />}>\n        <Route index element={<h1>Trang chủ</h1>} />\n        <Route path=\"/report\" element={<h1>Báo cáo</h1>} />\n      </Route>\n    </Routes>\n  </MemoryRouter>;\n}\n"
+        },
+        {
+          "name": "src/components/Layout.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Outlet,Link} from 'react-router';\n\nexport function Layout() {\n  return <>\n    <header><Link to=\"/\">Bàn trực</Link></header>\n    <main>{null}</main>\n  </>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('direct request',async()=>{\n  render(<App />);\n  expect(screen.queryByText('Báo cáo')).toBeNull();\n  await user().click(await screen.findByRole('button',{name:'Đăng nhập'}));\n  expect(await screen.findByText('Báo cáo')).toBeTruthy();\n  expect(screen.getByRole('banner')).toBeTruthy();\n});\ntest('index',()=>{\n  render(<App path=\"/\" session />);\n  expect(screen.getByText('Trang chủ')).toBeTruthy();\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"react-router\": \"8.4.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {MemoryRouter, Route, Routes, Navigate, Outlet, useLocation, useNavigate} from 'react-router';\nimport {Layout} from './components/Layout.jsx';\n\nfunction Gate({signed}) {\n  const here=useLocation();\n  return signed ? <Layout /> : <Navigate to=\"/login\" state={here.pathname} replace />;\n}\n\nfunction Login({signIn}) {\n  const target=useLocation().state ?? '/';\n  const navigate=useNavigate();\n  function submit() {\n    signIn();\n    navigate(target,{replace:true});\n  }\n  return <button onClick={submit}>Đăng nhập</button>;\n}\n\nexport default function App({path='/report',session=false}) {\n  const [signed,setSigned]=React.useState(session);\n  return <MemoryRouter initialEntries={[path]}>\n    <Routes>\n      <Route path=\"/login\" element={<Login signIn={()=>setSigned(true)} />} />\n      <Route element={<Gate signed={signed} />}>\n        <Route index element={<h1>Trang chủ</h1>} />\n        <Route path=\"/report\" element={<h1>Báo cáo</h1>} />\n      </Route>\n    </Routes>\n  </MemoryRouter>;\n}\n"
+        },
+        {
+          "name": "src/components/Layout.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Outlet,Link} from 'react-router';\n\nexport function Layout() {\n  return <>\n    <header><Link to=\"/\">Bàn trực</Link></header>\n    <main>{<Outlet />}</main>\n  </>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('direct request',async()=>{\n  render(<App />);\n  expect(screen.queryByText('Báo cáo')).toBeNull();\n  await user().click(await screen.findByRole('button',{name:'Đăng nhập'}));\n  expect(await screen.findByText('Báo cáo')).toBeTruthy();\n  expect(screen.getByRole('banner')).toBeTruthy();\n});\ntest('index',()=>{\n  render(<App path=\"/\" session />);\n  expect(screen.getByText('Trang chủ')).toBeTruthy();\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>After signing in the header appears but the body is empty. <code>Gate</code> lets you through and renders <code>Layout</code>, which puts <code>{null}</code> where the child page belongs.</p><p>A parent route does not know where to draw its child; you mark the spot with <code>&lt;Outlet /&gt;</code>. React Router places the matched child's <code>element</code> there.</p><pre><code>import React from 'react';\nimport {Outlet,Link} from 'react-router';\n\nexport function Layout() {\n  return &lt;&gt;\n    &lt;header&gt;&lt;Link to=\"/\"&gt;Bàn trực&lt;/Link&gt;&lt;/header&gt;\n    &lt;main&gt;{&lt;Outlet /&gt;}&lt;/main&gt;\n  &lt;/&gt;;\n}</code></pre><p><b>Trace</b> opening <code>/report</code> signed out: <code>Gate</code> redirects to <code>/login</code>, keeping <code>'/report'</code> in <code>state</code>. \"Đăng nhập\": <code>signed</code> true, <code>navigate('/report', replace)</code>. <code>Gate</code> renders <code>Layout</code>, <code>Outlet</code> renders \"Báo cáo\".</p><p><b>Wrong fix:</b> <code>{&lt;h1&gt;Báo cáo&lt;/h1&gt;}</code> inside <code>Layout</code>. The <code>/report</code> test passes, but the home page shows \"Báo cáo\" too.</p><p><code>Gate</code> keeps only the <code>pathname</code>, so <code>?month=5</code> or a hash is lost; store the whole <code>location</code> if you need them. And a browser gate only hides the interface: the server must check permission for report data, since users can alter JavaScript.</p>",
+      "solutionExplanationHtmlVi": "<p>Đăng nhập xong thấy thanh đầu trang, phần thân trống. <code>Gate</code> cho qua và vẽ <code>Layout</code>, nhưng <code>Layout</code> đặt <code>{null}</code> ở chỗ lẽ ra là trang con.</p><p>Route cha không tự biết vẽ route con ở đâu; bạn chỉ chỗ bằng <code>&lt;Outlet /&gt;</code>. React Router đặt <code>element</code> của route đang khớp vào đó.</p><pre><code>import React from 'react';\nimport {Outlet,Link} from 'react-router';\n\nexport function Layout() {\n  return &lt;&gt;\n    &lt;header&gt;&lt;Link to=\"/\"&gt;Bàn trực&lt;/Link&gt;&lt;/header&gt;\n    &lt;main&gt;{&lt;Outlet /&gt;}&lt;/main&gt;\n  &lt;/&gt;;\n}</code></pre><p><b>Chạy tay</b> mở <code>/report</code> chưa đăng nhập: <code>Gate</code> chuyển sang <code>/login</code>, cất <code>'/report'</code> vào <code>state</code>. \"Đăng nhập\": <code>signed</code> true, <code>navigate('/report', replace)</code>. <code>Gate</code> vẽ <code>Layout</code>, <code>Outlet</code> vẽ \"Báo cáo\".</p><p><b>Sửa nhầm:</b> <code>{&lt;h1&gt;Báo cáo&lt;/h1&gt;}</code> trong <code>Layout</code>. Test mở <code>/report</code> xanh, nhưng trang chủ cũng hiện \"Báo cáo\".</p><p><code>Gate</code> chỉ cất <code>pathname</code>, nên <code>?month=5</code> hay <code>#muc</code> bị rơi; cần giữ thì cất cả <code>location</code>. Và cổng ở trình duyệt chỉ che giao diện: dữ liệu báo cáo phải được máy chủ kiểm quyền, vì mã JavaScript người dùng sửa được.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Hardcoding Report in Layout passes a single visit but the home page would also display the report. The home check catches this.|||Gắn Report cố định qua được một lượt mở nhưng trang chủ cũng hiện báo cáo. Ca kiểm trang chủ bắt được lỗi này."
+        },
+        {
+          "loi": "Use Outlet under the header. The matched child now renders inside the parent without duplicating the navigation bar.|||Bạn đặt Outlet dưới thanh đầu trang. Route con khớp sẽ hiện trong cha mà không cần chép lại thanh điều hướng."
+        }
+      ]
+    }
+  ]
+}

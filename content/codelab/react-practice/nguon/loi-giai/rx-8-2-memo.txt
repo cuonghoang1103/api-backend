@@ -1,0 +1,79 @@
+=== 1
+[vi]
+Vẫn nhóm "Gạo" mà nhãn báo "Đổi". `result` viết cứng, không so gì.
+
+So **giá trị** của nhóm: `category === 'Gạo'`. Chuỗi trong JavaScript so theo nội dung, hai chuỗi "Gạo" luôn bằng nhau.
+
+[code]
+
+**Chạy tay:** mở: "Gạo" → "Giữ". Gõ "Muối" → "Đổi". Gõ lại "Gạo" → "Giữ".
+
+**Sửa nhầm:** viết cứng "Giữ", đúng cho tới khi gõ nhóm khác.
+
+Chỗ đáng nhớ nằm ở tình huống đề bài: nếu bộ lọc là **object** `{category:'Gạo'}`, hai object cùng nội dung vẫn khác nhau theo `===`, vì so tham chiếu. Đó là lý do nhãn "Đổi" sai trong ứng dụng thật, và cũng là lý do `React.memo` vẽ lại khi cha truyền object mới. Cách gọn nhất thường là truyền thẳng giá trị nguyên thuỷ (`category`) thay vì gói trong object. Lưu ý thêm: "gạo" viết thường hay có dấu cách thừa bị tính là nhóm khác.
+[en]
+Same group "Gạo", yet the label says "Đổi". `result` is hardcoded and compares nothing.
+
+Compare the group's **value**: `category === 'Gạo'`. JavaScript strings compare by content, so two "Gạo" strings are always equal.
+
+[code]
+
+**Trace it:** load: "Gạo" → "Giữ". Type "Muối" → "Đổi". Type "Gạo" again → "Giữ".
+
+**Wrong fix:** hardcoding "Giữ", right until another group is typed.
+
+The point to remember sits in the scenario: if the filter were an **object** `{category:'Gạo'}`, two objects with equal content would still differ under `===`, which compares references. That is why a real app shows a false "Đổi", and why `React.memo` re-renders when a parent passes a new object. The simplest cure is often to pass the primitive (`category`) instead of wrapping it. Also note that lowercase "gạo" or a stray space counts as a different group.
+=== 2
+[vi]
+Câu 1: `a` và `b` được tạo bằng hai cặp `{}` riêng, là hai object. `Object.is` so tham chiếu: `false`. `React.memo` mặc định so từng prop đúng theo cách này, nên với prop này nó **phải** render con lại.
+
+- "true" so nội dung.
+- "1" lấy giá trị trường `zone`.
+- "undefined" không có gì trả ra.
+
+Câu 2: `a` và `b` là hai chuỗi "A". Chuỗi là giá trị nguyên thuỷ, so theo nội dung: `true`. Đặt chúng trong mảng phụ thuộc thì React coi là không đổi và dùng lại kết quả cũ của `useMemo`.
+
+- "false" áp quy tắc của object cho chuỗi.
+- "A" trả giá trị thay vì kết quả so.
+- "null" không liên quan.
+
+Rút ra: memo chỉ có tác dụng khi prop **giữ nguyên danh tính**. Một object, mảng hay hàm viết thẳng trong JSX của cha là mới ở mỗi lần vẽ và làm memo vô ích.
+[en]
+Question 1: `a` and `b` come from two separate `{}`, two objects. `Object.is` compares references: `false`. `React.memo` compares each prop this way by default, so for this prop it **must** re-render the child.
+
+- "true" compares contents.
+- "1" takes the `zone` value.
+- "undefined": nothing returns it.
+
+Question 2: `a` and `b` are two "A" strings. Strings are primitives compared by content: `true`. As dependencies, React treats them as unchanged and reuses the earlier `useMemo` result.
+
+- "false" applies the object rule to strings.
+- "A" returns the value instead of the comparison.
+- "null" is unrelated.
+
+The takeaway: memoisation works only when props **keep their identity**. An object, array or function written inline in the parent's JSX is new on every render and defeats it.
+=== 3
+[vi]
+`Row` đã bọc `React.memo` mà mở trợ giúp vẫn render lại. `onSave` được viết `()=>save(category)` ngay trong `App`: mỗi lần `App` vẽ là một hàm mới, memo thấy prop đổi.
+
+`useCallback` giữ lại cùng một hàm cho tới khi phụ thuộc đổi. Hàm đọc `save` và `category`, nên khai cả hai.
+
+[code]
+
+**Chạy tay:** gắn: 1 lượt. "Trợ giúp": `onSave` y cũ, `record` cũng cùng hàm từ test, `Row` bỏ qua. "Đổi": `category` "Muối", hàm mới, `Row` render. "Lưu": `save('Muối')`.
+
+**Sửa nhầm:** mảng rỗng `[]`. Số lượt render còn đẹp hơn, nhưng hàm mắc kẹt ở "Gạo" và **lưu sai dữ liệu**. Nhanh mà sai tệ hơn chậm.
+
+Memo chỉ đáng khi render con thật sự tốn hoặc đã đo thấy chậm; với một nút thì không. Lưu ý `record` cũng là prop: nếu cha tạo hàm này mới mỗi lần, `useCallback` cho `onSave` một mình vẫn không đủ. React Compiler có thể làm việc này tự động ở dự án đã bật nó.
+[en]
+`Row` is wrapped in `React.memo`, yet opening help re-renders it. `onSave` is written `()=>save(category)` inside `App`: a new function on each `App` render, so memo sees a changed prop.
+
+`useCallback` keeps the same function until a dependency changes. The function reads `save` and `category`, so declare both.
+
+[code]
+
+**Trace it:** mount: 1 render. "Trợ giúp": `onSave` unchanged, `record` is the same function from the test, `Row` skips. "Đổi": `category` "Muối", new function, `Row` renders. "Lưu": `save('Muối')`.
+
+**Wrong fix:** an empty array `[]`. The render count looks even better, but the function is stuck on "Gạo" and **saves the wrong data**. Fast and wrong is worse than slow.
+
+Memoisation is worth it only when the child is expensive or measured to be slow; a single button is not. Note that `record` is a prop too: if the parent recreated it each time, `useCallback` on `onSave` alone would not be enough. React Compiler can do this automatically where it is enabled.

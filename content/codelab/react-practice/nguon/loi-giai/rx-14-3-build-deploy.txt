@@ -1,0 +1,85 @@
+=== 1
+[vi]
+Gói phình lên 220 KB mà báo cáo vẫn "Đạt". `result` viết cứng, không so với ngưỡng nào.
+
+"Đến hết 200" nghĩa là 200 vẫn đạt: `kb <= 200 ? 'Đạt' : 'Vượt'`.
+
+[code]
+
+**Chạy tay:** 180 → "Đạt". 200 → "Đạt". 220 → "Vượt".
+
+**Sửa nhầm:** viết cứng "Vượt": bản dựng nhỏ cũng bị chặn. Còn dùng `<` thay `<=` thì đúng 200 bị loại; hãy tự thử số ở ranh giới.
+
+Ngân sách dung lượng chỉ có giá trị khi máy kiểm tự **làm đỏ** bản dựng, không phải in một dòng chữ để người đọc. Cũng phải chốt đang đo gì: byte thô hay đã nén, tính một tệp hay tổng, KB (1000) hay KiB (1024). Đổi cách đo giữa hai lần thì con số không so được. Bài thứ ba đo tổng byte thô của các tệp JavaScript, ngưỡng `240*1024`, vì React 19 dựng xong đã khoảng 218 KiB.
+[en]
+The bundle grew to 220 KB and the report still says "Đạt". `result` is hardcoded and compared with no limit.
+
+"Up to and including 200" means 200 passes: `kb <= 200 ? 'Đạt' : 'Vượt'`.
+
+[code]
+
+**Trace it:** 180 → "Đạt". 200 → "Đạt". 220 → "Vượt".
+
+**Wrong fix:** hardcoding "Vượt": small builds are blocked too. And `<` instead of `<=` rejects exactly 200; try the boundary value yourself.
+
+A size budget is worth something only when a check **fails** the build by itself, not when it prints a line for someone to read. Also fix what you measure: raw or compressed bytes, one file or the total, KB (1000) or KiB (1024). Change the method between two runs and the numbers cannot be compared. The third exercise measures total raw bytes of the JavaScript files against `240*1024`, because a React 19 build is already about 218 KiB.
+=== 2
+[vi]
+Câu 1: `dev` false nên chọn `'real'`.
+
+- "mock" đọc ngược điều kiện.
+- "both" tưởng toán tử ba ngôi chạy cả hai nhánh.
+- "none" tưởng false thì không làm gì; nhánh sau dấu `:` vẫn chạy.
+
+Câu 2: 204800 / 1024 = **200** KiB.
+
+- "204.8" chia cho 1000: đó là KB.
+- "20" lệch một chữ số, "204800" vẫn là byte.
+
+Hai việc của bản phát hành. Vite thay `import.meta.env.DEV` bằng hằng `false` lúc build, nên trình đóng gói thấy nhánh không bao giờ chạy và bỏ nó, kèm cả `import()` bên trong. Điều đó chỉ xảy ra với import **động** nằm trong nhánh; `import` tĩnh ở đầu tệp luôn vào gói. Còn khi đặt ngưỡng, ghi rõ đơn vị: lẫn KB với KiB là lệch khoảng 2,4%.
+[en]
+Question 1: `dev` is false, so `'real'`.
+
+- "mock" reads the condition backwards.
+- "both" assumes a ternary runs both branches.
+- "none" assumes false does nothing; the branch after `:` still runs.
+
+Question 2: 204800 / 1024 = **200** KiB.
+
+- "204.8" divides by 1000: that is KB.
+- "20" is off by a digit, "204800" is still bytes.
+
+Two release matters. Vite replaces `import.meta.env.DEV` with the constant `false` at build time, so the bundler sees a branch that never runs and drops it, together with the `import()` inside. That only happens for a **dynamic** import inside the branch; a static `import` at the top of a file always ships. And when setting a limit, state the unit: confusing KB with KiB is about a 2.4% difference.
+=== 3
+[vi]
+Chuỗi `MOCK_WORKER_ACTIVE` nằm trong bản production. `import './mock.js'` là import tĩnh: trình đóng gói buộc phải đưa vào, dù có dùng hay không.
+
+Đổi sang import động trong nhánh chỉ có ở chế độ phát triển:
+
+```
+if(import.meta.env.DEV) import('./mock.js');
+```
+
+[code]
+
+**Chạy tay:** `npm test` chạy `vite build` trước. `DEV` thành `false`, nhánh bị cắt, không có tệp nào chứa mock. Test đọc mọi `.js` trong `dist/assets`: không thấy dấu hiệu, tổng không quá 204800 byte. Còn `vite` dev thì `DEV` true, mock được tải.
+
+**Sửa nhầm:** `import.meta.env.PROD`: đảo ngược, production tải mock còn lúc phát triển thì không.
+
+`import()` không được chờ, nên `render` chạy trước khi mock nạp xong; bản giả chặn mạng thật thì phải `await` rồi mới render. Test đọc `dist` cũ nếu bạn chạy thẳng `vitest` mà quên build. Ngưỡng đo byte chưa nén, chỉ tính JavaScript. Đề chạy trên máy bạn.
+[en]
+The string `MOCK_WORKER_ACTIVE` is in the production build. `import './mock.js'` is a static import: the bundler must include it, used or not.
+
+Switch to a dynamic import inside a development-only branch:
+
+```
+if(import.meta.env.DEV) import('./mock.js');
+```
+
+[code]
+
+**Trace it:** `npm test` runs `vite build` first. `DEV` becomes `false`, the branch is cut and no file contains the mock. The test reads every `.js` in `dist/assets`: no marker, total at most 204800 bytes. Under the `vite` dev server `DEV` is true and the mock loads.
+
+**Wrong fix:** `import.meta.env.PROD`: reversed, production loads the mock and development does not.
+
+The `import()` is not awaited, so `render` runs before the mock finishes loading; a mock that intercepts network calls must be awaited before rendering. Running `vitest` alone without building reads a stale `dist`. The limit measures uncompressed bytes of JavaScript only. This runs on your machine.

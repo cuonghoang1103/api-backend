@@ -1,0 +1,77 @@
+=== 1
+[vi]
+Đang sửa lịch B2 mà tiêu đề ghi "Sửa A1". Lễ tân nhìn tiêu đề để biết mình sửa lịch nào, nên sai ở đây là sửa nhầm lịch.
+
+`'Sửa ' + booking`, tính từ state mỗi lần vẽ.
+
+[code]
+
+**Chạy tay:** "A1" → "Sửa A1". Gõ "B2" → "Sửa B2".
+
+**Sửa nhầm:** in riêng `booking`. Mất chữ "Sửa", người đọc không biết đây là màn xem hay màn sửa.
+
+Trong ô này, mỗi phím gõ đổi `booking`, tiêu đề đổi theo từng chữ: "Sửa ", "Sửa B", "Sửa B2". Ở dự án thật, mã hẹn thường chọn từ danh sách, không gõ tay. Và tiêu đề đúng chưa đủ: hai bài sau cho thấy ghi chú đang gõ vẫn có thể thuộc lịch cũ nếu trình sửa không được dựng lại khi mã đổi.
+[en]
+Booking B2 is being edited while the heading says "Sửa A1". The receptionist reads the heading to know which booking is open, so an error here means editing the wrong one.
+
+`'Sửa ' + booking`, computed from state on each render.
+
+[code]
+
+**Trace it:** "A1" → "Sửa A1". Type "B2" → "Sửa B2".
+
+**Wrong fix:** showing just `booking`. The word "Sửa" is gone and the reader cannot tell a view screen from an edit screen.
+
+In this box every keystroke changes `booking` and the heading follows: "Sửa ", "Sửa B", "Sửa B2". In a real project the code is usually picked from a list, not typed. And a correct heading is not enough: the next two exercises show that a half-written note can still belong to the old booking if the editor is not rebuilt when the code changes.
+=== 2
+[vi]
+Câu 1: `old.id` là `'A'`, `id` mới là `'B'`, so sai nên chọn `'Trống'`.
+
+- "Gấp" là ghi chú của lịch A, đúng thứ không được mang theo.
+- "A", "B" trả mã thay vì nội dung trình sửa.
+
+Câu 2: `keys[0]` và `keys[1]` đều là `'A'`, `===` cho `true`.
+
+- "false" tưởng mỗi lượt render là một key mới.
+- "A" trả giá trị thay vì kết quả so.
+- "undefined" không có gì tạo ra.
+
+Đặt cạnh nhau: key đổi khi **lịch** đổi thì ghi chú làm lại, key giữ nguyên khi chỉ mở trợ giúp thì ghi chú còn. Đó chính là tiêu chí chọn key: nó phải đổi đúng khi danh tính của thứ đang sửa đổi, và không đổi vì những chuyện khác trên màn hình.
+[en]
+Question 1: `old.id` is `'A'` and the new `id` is `'B'`, so the comparison fails and `'Trống'` is chosen.
+
+- "Gấp" is booking A's note, exactly what must not carry over.
+- "A", "B" return a code instead of the editor's content.
+
+Question 2: `keys[0]` and `keys[1]` are both `'A'`, so `===` gives `true`.
+
+- "false" assumes each render makes a new key.
+- "A" returns the value instead of the comparison.
+- "undefined" comes from nowhere.
+
+Side by side: the key changes when the **booking** changes, so the note restarts; it stays when only help opens, so the note remains. That is the test for choosing a key: it changes exactly when the identity of the thing being edited changes, and not for anything else on screen.
+=== 3
+[vi]
+Gõ "Gấp" cho A, bấm "Đổi": nhãn thành B mà chữ vẫn là "Gấp". Với React đó vẫn là cùng một `Editor`, chỉ đổi prop `id`, nên `note` còn nguyên.
+
+Đặt `key={id}` lên `Editor`. Đổi lịch thì trình sửa cũ bị gỡ, cái mới bắt đầu rỗng. `help` nằm ở `App`, ngoài `Editor`, nên không bị ảnh hưởng.
+
+[code]
+
+**Chạy tay:** gõ "Gấp". "Giúp": `help` true, key vẫn "A", chữ còn. "Đổi": key "B", ô trống; dòng trợ giúp vẫn hiện.
+
+**Sửa nhầm:** `key={String(help)}`. Ngược hẳn: mở trợ giúp làm mất ghi chú, còn đổi lịch thì không đặt lại.
+
+Gắn `key={id}` lên `<main>` cũng xoá được nháp nhưng dựng lại cả trang; `help` ở `App` vẫn còn, song mọi state con khác mất theo. Đặt key sát thứ cần làm mới. Nháp của A bị bỏ hẳn; muốn giữ từng lịch thì lưu ở `App` theo mã. Đề chạy trên máy bạn.
+[en]
+Type "Gấp" for A and press "Đổi": the label becomes B and the text is still "Gấp". To React it is the same `Editor` with a new `id` prop, so `note` survives.
+
+Put `key={id}` on `Editor`. Changing booking removes the old editor and a new empty one starts. `help` lives in `App`, outside `Editor`, and is unaffected.
+
+[code]
+
+**Trace it:** type "Gấp". "Giúp": `help` true, key still "A", text kept. "Đổi": key "B", box empty; the help line stays.
+
+**Wrong fix:** `key={String(help)}`. Exactly backwards: opening help wipes the note, and changing booking resets nothing.
+
+`key={id}` on `<main>` would also clear the draft but rebuild the whole page; `help` in `App` survives, yet all other child state goes. Put the key close to what must restart. A's draft is discarded for good; to keep one per booking, store drafts in `App` by code. This runs on your machine.

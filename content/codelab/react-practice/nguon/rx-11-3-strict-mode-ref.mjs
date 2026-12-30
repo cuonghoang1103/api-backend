@@ -1,0 +1,33 @@
+import {create} from './_bo.mjs';
+
+export default create('11-3-strict-mode-ref','5 6 20','M',[
+"Count active subscriptions~Đếm số đăng ký đang hoạt động",
+"A developer counts every setup as active. The diagnostic panel overstates the number of listeners.~Lập trình viên tính mọi lần đăng ký là đang hoạt động. Bảng chẩn đoán đếm thừa bộ lắng nghe.",
+"removed",
+[0,1],
+"2-removed",
+"2",
+"removed",
+"There are two subscriptions at first and Dọn removes one. Show how many are still active.~Lúc đầu có 2 lượt đăng ký, nút “Dọn” gỡ một lượt. Hiện số lượt còn đang hoạt động.",
+"A cleanup removes a listener added earlier. The useful measurement is the number still attached when the page is ready.~Hàm dọn gỡ bộ lắng nghe đã thêm. Số cần đo là số còn gắn khi trang sẵn sàng.",
+"Counting setups alone fails when the first listener has been removed.~Chỉ đếm lượt đăng ký sẽ trượt khi bộ đầu đã gỡ.",
+"Use a Set of live callbacks to detect duplicate subscriptions in a fixture.~Bạn dùng Set chứa callback còn hoạt động để phát hiện đăng ký trùng trong dữ liệu thử.",
+"Strict Mode and ref writes~Đọc Strict Mode và thao tác ghi ref",
+"Inspect the cleanup between setups. React 19.3.0 StrictMode at the root adds a development-only effect cycle. The examples model its consequences.~Bạn xem bước dọn giữa hai lần đăng ký. React 19.3.0 StrictMode ở gốc thêm một chu kỳ effect khi phát triển. Ví dụ mô phỏng hệ quả.",
+["const events=[1,-1,1];\nevents.reduce((a,b)=>a+b,0)","How many live listeners remain?~Còn bao nhiêu bộ lắng nghe?","1|2|3|0","Setup adds one, cleanup removes it and setup adds one again. The net count is one.~Đăng ký thêm 1, dọn bỏ 1 rồi đăng ký lại 1. Tổng còn 1."],
+["const ref={current:0};\nconst label=ref.current;\nref.current++;\nlabel","Does the displayed snapshot change immediately?~Giá trị đã hiển thị đổi ngay không?","0|1|2|undefined","The label captured zero. A ref write alone does not schedule another render.~Nhãn đã giữ 0. Chỉ ghi ref không lên lịch render mới."],
+"b",
+"A notification arrives twice under Strict Mode~Thông báo đến hai lần khi bật Strict Mode",
+"The developer receives two notifications per event in development. A listener also survives closing the panel.~Lập trình viên nhận hai thông báo cho mỗi sự kiện khi phát triển. Đóng bảng vẫn còn bộ lắng nghe.",
+["Unsubscribe the exact listener on cleanup.~Gỡ đúng bộ lắng nghe khi dọn.","Keep one listener after mounting and zero after unmounting.~Giữ một bộ sau khi gắn và không còn bộ nào sau khi gỡ."],
+["The panel mounts and a message arrives.~Bảng được gắn rồi có tin đến.","The counter increases once.~Bộ đếm tăng một lần."],
+"Inspect the function returned by useEffect. The subscription itself works, so the missing operation is likely at cleanup.~Bạn xem hàm useEffect trả về. Đăng ký vẫn hoạt động nên thao tác thiếu có thể nằm lúc dọn.",
+"The first setup adds receive. Strict Mode immediately runs cleanup and repeats setup during development. A missing cleanup leaves two different functions.~Lần đầu thêm receive. Strict Mode chạy dọn ngay rồi đăng ký lại khi phát triển. Thiếu hàm dọn sẽ để lại hai hàm khác nhau.",
+"One event now queues two increments. The functional updater uses both values, exposing the duplicate subscription.~Một sự kiện đưa hai lần tăng vào hàng đợi. Hàm cập nhật dùng cả hai giá trị nên lộ đăng ký trùng.",
+"Return a closure that removes the same function. The last cleanup also runs when the panel closes.~Bạn trả hàm gỡ đúng tham chiếu đã đăng ký. Lần dọn cuối cũng chạy khi đóng bảng.",
+"A new anonymous function cannot remove the registered callback. The test checks the size after unmounting.~Hàm vô danh mới không gỡ được callback cũ. Test kiểm kích thước sau khi tháo.",
+"Use a subscription API that returns an unsubscribe function when the source already provides one.~Bạn dùng hàm hủy đăng ký do nguồn cấp nếu API có sẵn.",
+"import React from 'react';\nexport default function App({listeners}){\n  const [count,set]=React.useState(0);\n  React.useEffect(()=>{\n    const receive=()=>set(n=>n+1);\n    listeners.add(receive);\n    return ()=>listeners.delete(receive);\n  },[listeners]);\n  return <p role=\"status\">{count}</p>;\n}",
+"test('one live callback',()=>{\n  const listeners=new Set();\n  const view=render(<React.StrictMode><App listeners={listeners} /></React.StrictMode>);\n  expect(listeners.size).toBe(1);\n  act(()=>listeners.forEach(fn=>fn()));\n  expect(screen.getByRole('status').textContent).toBe('1');\n  view.unmount();\n  expect(listeners.size).toBe(0);\n});",
+["return ()=>listeners.delete(receive);","// no cleanup","return ()=>listeners.delete(()=>receive());"]
+]);

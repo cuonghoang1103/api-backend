@@ -1,0 +1,37 @@
+=== 1
+[vi]
+Bản phát hành lỗi **xác nhận cả giờ máy chủ đã từ chối**, mà bộ test vẫn xanh: chưa ca nào đi vào đường bị từ chối.
+
+Dịch vụ mẫu từ chối `09:00` (mã 409, xung đột) và nhận `11:00`. Vậy test đi đúng câu chuyện: chọn 09:00, đặt, kiểm cảnh báo **và** kiểm chưa có xác nhận; chọn 11:00, đặt, kiểm xác nhận **và** cảnh báo đã mất.
+
+```
+await u.click(button('09:00'));
+await u.click(button('Đặt'));
+expect(screen.queryByRole('heading')).toBeNull();
+```
+
+[code]
+
+**Chạy tay** bản đúng: chưa chọn thì "Đặt" khoá. 09:00: "Hết giờ", không tiêu đề. 11:00: `choose` đặt lại `status` 0 nên cảnh báo mất, "Đặt": "Đã đặt 11:00". Bản lỗi: ngay lượt 09:00 ra "Đã đặt 09:00", `getByRole('alert')` ném lỗi.
+
+**Lỗi hay mắc:** chỉ thử giờ còn trống. Đó là đường mà bản lỗi cư xử **giống hệt** bản đúng.
+
+Khẳng định sự vắng mặt quan trọng ngang khẳng định sự có mặt: lỗi ở đây là một thứ hiện ra khi không được phép. Test này bám vào chữ và vai trò trên màn hình, không đụng `status` bên trong, nên sống được qua refactor. Đề chạy trên máy bạn.
+[en]
+The faulty release **confirms even a slot the server refused**, and the tests stay green: no case takes the refused path.
+
+The sample service rejects `09:00` (409, conflict) and accepts `11:00`. So the test follows that story: pick 09:00, book, check the alert **and** that there is no confirmation; pick 11:00, book, check the confirmation **and** that the alert is gone.
+
+```
+await u.click(button('09:00'));
+await u.click(button('Đặt'));
+expect(screen.queryByRole('heading')).toBeNull();
+```
+
+[code]
+
+**Trace** the correct build: "Đặt" is disabled before choosing. 09:00: "Hết giờ", no heading. 11:00: `choose` resets `status` to 0 so the alert goes; "Đặt": "Đã đặt 11:00". Broken build: at 09:00 it shows "Đã đặt 09:00" and `getByRole('alert')` throws.
+
+**Common mistake:** testing only an available slot. On that path the broken build behaves **exactly** like the correct one.
+
+Asserting absence matters as much as asserting presence: the bug here is something appearing when it must not. The test relies on on-screen text and roles, never the internal `status`, so it survives refactoring. This runs on your machine.

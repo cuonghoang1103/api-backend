@@ -1,0 +1,337 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-9-1-testing-library",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-9-1-testing-library"
+  },
+  "exercises": [
+    {
+      "title": "Name a delete button by item",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Name a delete button by item</b> · Warm-up</p><h4>Situation</h4>\n<p>A tester finds two identical delete buttons. The test removes the wrong product.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show Xóa followed by the current item name.</li></ol>\n<h4>Example action and result</h4>\n<p>The user enters Mứt in Mặt hàng. The paragraph changes from Xóa Trà to Xóa Mứt.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Đặt tên nút xóa theo mặt hàng</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Người kiểm thử thấy hai nút xóa giống nhau. Test xóa sai sản phẩm.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện “Xóa” rồi đến tên mặt hàng hiện tại.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng nhập Mứt vào ô “Mặt hàng”. Dòng chữ đổi từ Xóa Trà sang Xóa Mứt.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user enters Mứt in Mặt hàng.|||Người dùng nhập Mứt vào ô “Mặt hàng”.",
+      "outputSpec": "The paragraph changes from Xóa Trà to Xóa Mứt.|||Dòng chữ đổi từ Xóa Trà sang Xóa Mứt.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user enters Mứt in Mặt hàng.|||Người dùng nhập Mứt vào ô “Mặt hàng”.",
+          "output": "The paragraph changes from Xóa Trà to Xóa Mứt.|||Dòng chữ đổi từ Xóa Trà sang Xóa Mứt.",
+          "explanation": "Start with item set to \"Trà\". The first calculation gives Xóa Trà. When the user edits Mặt hàng, onChange reads the new text.|||Ban đầu item bằng \"Trà\" nên phép tính đầu cho Xóa Trà. Khi người dùng sửa ô “Mặt hàng”, onChange đọc chữ mới."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Xóa' is what the paragraph reads, so check whether changing item can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Xóa', nên hãy xem đổi item có ảnh hưởng tới biểu thức ấy không.",
+        "A role tells the tester what the control does. The item name identifies which product the action applies to.|||Vai trò cho biết loại thao tác. Tên sản phẩm xác định thao tác áp dụng cho mặt hàng nào."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [item, setValue] = React.useState(\"Trà\");\n  const result = 'Xóa';\n  return <main>\n    <label>Mặt hàng<input value={item} onChange={e=>setValue(e.target.value)} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [item, setValue] = React.useState(\"Trà\");\n  const result = 'Xóa '+item;\n  return <main>\n    <label>Mặt hàng<input value={item} onChange={e=>setValue(e.target.value)} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two buttons are both named \"Xóa\", and the test clicks the wrong item's. <code>result</code> has only the verb.</p><p>A button name must say <b>what</b> gets deleted: <code>'Xóa ' + item</code>. The space lives in the first string.</p><pre><code>export default function App() {\n  const [item, setValue] = React.useState(\"Trà\");\n  const result = 'Xóa '+item;\n  return &lt;main&gt;\n    &lt;label&gt;Mặt hàng&lt;input value={item} onChange={e=&gt;setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> <code>item</code> = \"Trà\" → \"Xóa Trà\". Type \"Mứt\" → \"Xóa Mứt\".</p><p><b>Wrong fix:</b> hardcoding \"Xóa Trà\". Every row shares a name again, just a longer one.</p><p>Why this belongs to testing: Testing Library finds elements the way people do, by role and name (<code>getByRole('button', {name: 'Xóa Mứt'})</code>). When a test cannot tell two buttons apart, neither can a screen-reader user. Fixing the name solves both, better than adding <code>data-testid</code> so the test can cope. If the design shows only \"Xóa\", give the full name with <code>aria-label</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai nút cùng tên \"Xóa\", test bấm trúng nút của món khác. <code>result</code> chỉ có động từ.</p><p>Tên nút phải nói <b>xoá cái gì</b>: <code>'Xóa ' + item</code>. Dấu cách nằm trong chuỗi đầu.</p><pre><code>export default function App() {\n  const [item, setValue] = React.useState(\"Trà\");\n  const result = 'Xóa '+item;\n  return &lt;main&gt;\n    &lt;label&gt;Mặt hàng&lt;input value={item} onChange={e=&gt;setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> <code>item</code> = \"Trà\" → \"Xóa Trà\". Gõ \"Mứt\" → \"Xóa Mứt\".</p><p><b>Sửa nhầm:</b> viết cứng \"Xóa Trà\". Mọi dòng lại cùng một tên như cũ, chỉ dài hơn.</p><p>Vì sao chuyện này thuộc bài kiểm thử: Testing Library tìm phần tử theo cách người dùng tìm, bằng vai trò và tên (<code>getByRole('button', {name: 'Xóa Mứt'})</code>). Khi test không phân biệt được hai nút thì người dùng trình đọc màn hình cũng không. Sửa tên nút giải quyết cả hai, tốt hơn là gắn <code>data-testid</code> để test tự xoay xở. Nếu thiết kế chỉ muốn hiện chữ \"Xóa\", đặt tên đầy đủ bằng <code>aria-label</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Xóa Trà",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Xóa Trà",
+              "vi": "Chữ p Xóa Trà"
+            }
+          },
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Xóa Mứt",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Mứt"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type Mứt input → Text p Xóa Mứt",
+              "vi": "Gõ Mứt input → Chữ p Xóa Mứt"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A constant label works on the first row and fails when another product is selected.|||Nhãn cố định đúng ở dòng đầu nhưng sai khi chọn sản phẩm khác."
+        },
+        {
+          "loi": "When React calls App again, it reads \"Mứt\" from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Xóa Mứt.|||Khi React gọi lại App, hàm đọc \"Mứt\" từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Xóa Mứt."
+        }
+      ]
+    },
+    {
+      "title": "Find one control by role and name",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Find one control by role and name</b> · Code reading</p><h4>Situation</h4>\n<p>A tester finds two identical delete buttons. The test removes the wrong product.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>Search for the exact button name Xóa Trà. One button matches.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Tìm một nút theo vai trò và tên</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Người kiểm thử thấy hai nút xóa giống nhau. Test xóa sai sản phẩm.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Bạn tìm đúng tên nút “Xóa Trà”. Một nút khớp.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "Search for the exact button name Xóa Trà.|||Bạn tìm đúng tên nút “Xóa Trà”.",
+      "outputSpec": "One button matches.|||Một nút khớp.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "Search for the exact button name Xóa Trà.|||Bạn tìm đúng tên nút “Xóa Trà”.",
+          "output": "One button matches.|||Một nút khớp.",
+          "explanation": "The complete name selects the intended item regardless of its position in the list.|||Tên đầy đủ chọn đúng mặt hàng dù vị trí trong danh sách thay đổi."
+        }
+      ],
+      "hintsJson": [
+        "Check how many elements match first. Testing Library React 16.3.0 getByRole needs exactly one match. These arrays illustrate the candidate sets.|||Bạn đếm số phần tử khớp trước. Testing Library React 16.3.0 cần đúng một kết quả với getByRole. Hai mảng minh họa tập ứng viên.",
+        "Both names start with the same verb. A single-element query would throw on these matches.|||Cả hai tên cùng bắt đầu bằng động từ ấy. Truy vấn một phần tử sẽ báo lỗi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 b 2 / 2\nq2 c Xóa Mứt / Xóa Mứt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: both strings start with \"Xóa\", <code>filter</code> keeps both, <code>length</code> is 2.</p><ul><li>\"1\" assumes a query takes the first automatically.</li><li>\"0\" assumes the whole string must match, but <code>startsWith</code> checks the beginning.</li><li>\"3\": there are not that many items.</li></ul><p>Question 2: <code>find</code> with <code>===</code> returns the matching string: <code>Xóa Mứt</code>.</p><ul><li>\"Xóa Trà\" picks by position.</li><li>\"Xóa\" thinks <code>find</code> returns the common part.</li><li>\"undefined\" is the result of no match; there is one.</li></ul><p>In Testing Library <code>getByRole</code> demands <b>exactly one</b> element: two matches throw, none throws. Do not cure it with <code>getAllByRole(...)[1]</code>, since reordering the list makes the test delete the wrong item yet still run. Query by the full name, or narrow to the row with <code>within</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: cả hai chuỗi đều bắt đầu bằng \"Xóa\", <code>filter</code> giữ cả hai, <code>length</code> là 2.</p><ul><li>\"1\" tưởng truy vấn tự lấy phần tử đầu.</li><li>\"0\" tưởng phải khớp nguyên chuỗi, nhưng <code>startsWith</code> chỉ xét phần đầu.</li><li>\"3\" không đủ phần tử để có.</li></ul><p>Câu 2: <code>find</code> với phép so <code>===</code> trả đúng chuỗi khớp: <code>Xóa Mứt</code>.</p><ul><li>\"Xóa Trà\" lấy theo vị trí đầu.</li><li>\"Xóa\" nghĩ <code>find</code> trả phần chung.</li><li>\"undefined\" là kết quả khi không khớp, ở đây có khớp.</li></ul><p>Trong Testing Library, <code>getByRole</code> đòi <b>đúng một</b> phần tử: khớp hai là ném lỗi, khớp không cũng ném. Đừng chữa bằng <code>getAllByRole(...)[1]</code>, vì đổi thứ tự danh sách là test xoá nhầm mà vẫn chạy. Tìm bằng tên đầy đủ, hoặc thu hẹp vào dòng bằng <code>within</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const buttons=['Xóa Trà','Xóa Mứt'];\nbuttons.filter(x=&gt;x.startsWith('Xóa')).length</code></pre><p>How many matches does a broad name produce? / Tên tìm quá rộng khớp mấy nút?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "0 / 0"
+              },
+              {
+                "ma": "b",
+                "noiDung": "2 / 2"
+              },
+              {
+                "ma": "c",
+                "noiDung": "3 / 3"
+              },
+              {
+                "ma": "d",
+                "noiDung": "1 / 1"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Both names start with the same verb. A single-element query would throw on these matches. / Cả hai tên cùng bắt đầu bằng động từ ấy. Truy vấn một phần tử sẽ báo lỗi.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const names=['Xóa Trà','Xóa Mứt'];\nnames.find(x=&gt;x==='Xóa Mứt')</code></pre><p>Which name identifies the second action? / Tên nào xác định thao tác thứ hai?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "undefined / undefined"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Xóa / Xóa"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Xóa Mứt / Xóa Mứt"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Xóa Trà / Xóa Trà"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The complete name selects the intended item regardless of its position in the list. / Tên đầy đủ chọn đúng mặt hàng dù vị trí trong danh sách thay đổi.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A constant label works on the first row and fails when another product is selected.|||Nhãn cố định đúng ở dòng đầu nhưng sai khi chọn sản phẩm khác."
+        },
+        {
+          "loi": "Change the first input to check your prediction. Search for the exact button name Xóa Trà. One button matches. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Bạn tìm đúng tên nút “Xóa Trà”. Một nút khớp. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Write a test that detects deletion of the wrong row",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Write a test that detects deletion of the wrong row</b> · Local lab</p><h4>Situation</h4>\n<p>A reviewer sees a green test despite a deletion bug. The test only checks how many rows remain.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n<p><code>check.mjs</code> Runs the normal and deliberately faulty versions.</p>\n\n<h4>What to do</h4>\n<ol><li>Write the most important review comment in one sentence before editing. Point to the failing behavior and give a case the author can reproduce.</li><li>Click Xóa Mứt using role and name.</li><li>Verify that Trà remains and Mứt disappears. Run npm run check to reject the mutant.</li></ol>\n<h4>Example action and result</h4>\n<p>The buyer removes Mứt. Only Trà remains.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Viết test bắt lỗi xóa nhầm dòng</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Người duyệt thấy test xanh dù có lỗi xóa. Test chỉ kiểm số dòng còn lại.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n<p><code>check.mjs</code> Chạy bản đúng và bản cố ý cài lỗi.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Trước khi sửa, bạn viết một câu góp ý quan trọng nhất. Chỉ ra hành vi sai rồi nêu ca tác giả có thể tái hiện.</li><li>Bấm “Xóa Mứt” theo vai trò và tên.</li><li>Kiểm “Trà” còn và “Mứt” biến mất. Chạy npm run check để phát hiện bản cài lỗi.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách xóa “Mứt”. Chỉ còn “Trà”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The buyer removes Mứt.|||Khách xóa “Mứt”.",
+      "outputSpec": "Only Trà remains.|||Chỉ còn “Trà”.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The buyer removes Mứt.|||Khách xóa “Mứt”.",
+          "output": "Only Trà remains.|||Chỉ còn “Trà”.",
+          "explanation": "After the click the correct list contains Trà. The wrong one contains Mứt. Inspect both names so a deletion and replacement also fail.|||Sau cú bấm danh sách đúng còn Trà. Bản sai còn Mứt. Bạn kiểm cả hai tên để bắt trường hợp xóa rồi thay món."
+        }
+      ],
+      "hintsJson": [
+        "Look at the assertion after the click. Both implementations remove one item so the count cannot distinguish them.|||Bạn xem điều kiện kiểm sau cú bấm. Cả hai bản đều xóa một món nên số lượng không phân biệt được.",
+        "The first render gives each button a distinct name. The targeted click asks for Mứt. The faulty implementation removes the first item instead.|||Lần render đầu mỗi nút có tên riêng. Cú bấm yêu cầu xóa Mứt. Bản lỗi lại xóa món đầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node check.mjs\",\n    \"test:normal\": \"vitest run --environment jsdom\",\n    \"check\": \"node check.mjs\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [items,set]=React.useState(['Trà','Mứt']);\n  function remove(item){\n    set(items.filter(x=>x!==(process.env.MUTANT ? items[0] : item)));\n  }\n  return <ul>{items.map(item=><li key={item}>\n    <button onClick={()=>remove(item)}>Xóa {item}</button>\n  </li>)}</ul>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('remove only jam',async()=>{\n  render(<App />);\n  await user().click(button('Xóa Mứt'));\n  expect(screen.getAllByRole('button')).toHaveLength(1);\n});\n"
+        },
+        {
+          "name": "check.mjs",
+          "language": "javascript",
+          "code": "import {spawnSync} from 'node:child_process';\nimport {strict as assert} from 'node:assert';\n\nfunction run(mutant){\n  const result=spawnSync(process.execPath,\n    ['node_modules/vitest/vitest.mjs','run','--environment','jsdom'],\n    {env:{...process.env,MUTANT:mutant},encoding:'utf8'});\n  if(result.error) throw result.error;\n  console.log(result.stdout);\n  console.error(result.stderr);\n  return result;\n}\nassert.equal(run('').status,0,'Expected the original to pass');\nconst mutant=run('1');\nassert.equal(mutant.status,1,'Expected the test to reject the mutant');\nassert.match(mutant.stderr+mutant.stdout,/AssertionError|TestingLibraryElementError/);\nconsole.log('Original passed and mutant failed');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node check.mjs\",\n    \"test:normal\": \"vitest run --environment jsdom\",\n    \"check\": \"node check.mjs\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [items,set]=React.useState(['Trà','Mứt']);\n  function remove(item){\n    set(items.filter(x=>x!==(process.env.MUTANT ? items[0] : item)));\n  }\n  return <ul>{items.map(item=><li key={item}>\n    <button onClick={()=>remove(item)}>Xóa {item}</button>\n  </li>)}</ul>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('remove only jam',async()=>{\n  render(<App />);\n  await user().click(button('Xóa Mứt'));\n  expect(button('Xóa Trà')).toBeTruthy();\n  expect(screen.queryByRole('button',{name:'Xóa Mứt'})).toBeNull();\n});\n"
+        },
+        {
+          "name": "check.mjs",
+          "language": "javascript",
+          "code": "import {spawnSync} from 'node:child_process';\nimport {strict as assert} from 'node:assert';\n\nfunction run(mutant){\n  const result=spawnSync(process.execPath,\n    ['node_modules/vitest/vitest.mjs','run','--environment','jsdom'],\n    {env:{...process.env,MUTANT:mutant},encoding:'utf8'});\n  if(result.error) throw result.error;\n  console.log(result.stdout);\n  console.error(result.stderr);\n  return result;\n}\nassert.equal(run('').status,0,'Expected the original to pass');\nconst mutant=run('1');\nassert.equal(mutant.status,1,'Expected the test to reject the mutant');\nassert.match(mutant.stderr+mutant.stdout,/AssertionError|TestingLibraryElementError/);\nconsole.log('Original passed and mutant failed');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The test only counts one remaining button. The broken build (<code>MUTANT</code>) always removes the <b>first</b> item: delete \"Mứt\" and \"Trà\" goes, one button is left, the test stays green.</p><p>A good test states <b>what remains and what is gone</b>. Click by name, then check both sides. Click \"Mứt\", the second item: clicking \"Trà\" would behave correctly even when broken.</p><pre><code>import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name =&gt; screen.getByRole('button', {name});\nconst user = () =&gt; userEvent.setup();\ntest('remove only jam',async()=&gt;{\n  render(&lt;App /&gt;);\n  await user().click(button('Xóa Mứt'));\n  expect(button('Xóa Trà')).toBeTruthy();\n  expect(screen.queryByRole('button',{name:'Xóa Mứt'})).toBeNull();\n});\n</code></pre><p><b>Trace</b> the correct build: click \"Xóa Mứt\" → \"Xóa Trà\" remains, \"Xóa Mứt\" gone. Broken build: \"Trà\" vanishes, <code>getByRole</code> throws, the test goes red. Exactly what we want.</p><p><b>Wrong fix:</b> asserting there is no \"Xóa Bánh\". That is always true, even if delete does nothing.</p><p><code>queryByRole</code> returns <code>null</code> when nothing matches, so use it to assert absence; <code>getByRole</code> throws. In a review comment name the behaviour (\"deleting Mứt removes Trà and the test stays green\"), not just \"weak test\". This runs on your machine with <code>npm run check</code>, which runs both builds.</p><p><b>Review comment</b> · The count assertion passes even against the mutant. The second run must fail for the test to be useful.</p>",
+      "solutionExplanationHtmlVi": "<p>Test chỉ đếm còn một nút. Bản lỗi (<code>MUTANT</code>) luôn xoá món <b>đầu tiên</b>, bấm xoá \"Mứt\" thì \"Trà\" mất, vẫn còn một nút và test vẫn xanh.</p><p>Một test tốt phải nói rõ <b>cái gì còn, cái gì mất</b>. Bấm theo tên, rồi kiểm cả hai phía. Chọn bấm \"Mứt\", món thứ hai: bấm \"Trà\" thì bản lỗi cũng làm đúng.</p><pre><code>import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name =&gt; screen.getByRole('button', {name});\nconst user = () =&gt; userEvent.setup();\ntest('remove only jam',async()=&gt;{\n  render(&lt;App /&gt;);\n  await user().click(button('Xóa Mứt'));\n  expect(button('Xóa Trà')).toBeTruthy();\n  expect(screen.queryByRole('button',{name:'Xóa Mứt'})).toBeNull();\n});\n</code></pre><p><b>Chạy tay</b> bản đúng: bấm \"Xóa Mứt\" → còn \"Xóa Trà\", không còn \"Xóa Mứt\". Bản lỗi: \"Trà\" biến mất, <code>getByRole</code> ném lỗi, test đỏ. Đúng điều ta cần.</p><p><b>Sửa nhầm:</b> kiểm không có \"Xóa Bánh\". Điều đó luôn đúng, kể cả khi nút xoá không làm gì.</p><p><code>queryByRole</code> trả <code>null</code> khi không thấy nên dùng để khẳng định vắng mặt; <code>getByRole</code> thì ném lỗi. Câu góp ý khi soát: nêu hành vi (\"xoá Mứt mà Trà mất, test vẫn xanh\"), không chỉ \"test yếu\". Đề chạy trên máy bạn bằng <code>npm run check</code>, lệnh chạy cả bản đúng lẫn bản lỗi.</p><p><b>Góp ý mẫu</b> · Kiểm số lượng vẫn qua trên bản cài lỗi. Lượt chạy thứ hai phải trượt thì test mới có ích.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The count assertion passes even against the mutant. The second run must fail for the test to be useful.|||Kiểm số lượng vẫn qua trên bản cài lỗi. Lượt chạy thứ hai phải trượt thì test mới có ích."
+        },
+        {
+          "loi": "Await the user action before querying the new screen. Use queryByRole for the absent button because getByRole would throw.|||Bạn đợi thao tác xong rồi tìm trên màn hình mới. Dùng queryByRole cho nút đã mất vì getByRole sẽ ném lỗi."
+        }
+      ]
+    }
+  ]
+}

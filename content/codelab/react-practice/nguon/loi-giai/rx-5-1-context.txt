@@ -1,0 +1,137 @@
+=== 1
+[vi]
+Màn hình ghi "Chưa chọn" trong khi `App` đã cấp "Kho". Provider ở trên đúng rồi; `Badge` không hề hỏi nó, chỉ gán cứng một chuỗi trùng với giá trị mặc định.
+
+`React.useContext(Desk)` đi ngược lên cây, tìm `Desk.Provider` gần nhất và trả `value` của nó. `Badge` không cần nhận prop nào.
+
+[code]
+
+**Chạy tay:** `App` cấp "Kho" → `Badge` gọi `useContext` → gặp provider ngay phía trên → `<p>Kho</p>`.
+
+**Sửa nhầm:** đọc `Desk.displayName`. Đó là nhãn để DevTools hiển thị, không phải giá trị đang được cấp; đoạn văn sẽ trống. Gõ cứng `'Kho'` thì màn hình đúng nhưng đổi `value` ở `App` sẽ không có tác dụng.
+
+Chuỗi `'Chưa chọn'` trong `createContext` chỉ xuất hiện khi **không có** provider nào bên trên. Context đáng dùng khi nhiều component ở sâu cùng cần một giá trị; chỉ truyền qua một tầng như ở đây thì prop vẫn rõ hơn.
+[en]
+The screen says "Chưa chọn" although `App` provides "Kho". The provider is fine; `Badge` never asks it, it just hardcodes a string equal to the default.
+
+`React.useContext(Desk)` walks up the tree, finds the nearest `Desk.Provider` and returns its `value`. `Badge` needs no prop.
+
+[code]
+
+**Trace it:** `App` provides "Kho" → `Badge` calls `useContext` → the provider is right above → `<p>Kho</p>`.
+
+**Wrong fix:** reading `Desk.displayName`. That is a label for DevTools, not the provided value; the paragraph would be empty. Hardcoding `'Kho'` looks right but changing `value` in `App` then does nothing.
+
+The `'Chưa chọn'` in `createContext` appears only when there is **no** provider above. Context pays off when many deep components need one value; for a single level like this, a prop is clearer.
+=== 2
+[vi]
+Câu 1: mảng `stack` mô phỏng các provider lồng nhau, ngoài trước trong sau. `at(-1)` là phần tử cuối, tức lớp trong cùng, gần component đọc nhất: `Sân`.
+
+- "Kho" chọn lớp ngoài cùng.
+- "Kho, Sân" tưởng các giá trị được gộp lại; context không gộp, lớp gần che hẳn lớp xa.
+- "Trống" tưởng hai lớp xung đột nhau.
+
+Câu 2: `read(false, '')` là "không có provider", trả `Mặc định`. `read(true, '')` là "có provider, cấp chuỗi rỗng", trả `''`. Kết quả `["Mặc định",""]`.
+
+- `["","Mặc định"]` đảo hai trường hợp.
+- `["",""]` quên mất giá trị mặc định.
+- Hai lần "Mặc định" là nhầm chuỗi rỗng với "không có gì".
+
+Điểm cần nhớ: React xét **có provider hay không**, không xét giá trị đẹp hay xấu. Kể cả `value={undefined}` cũng được trả nguyên, không lùi về mặc định.
+[en]
+Question 1: the `stack` array models nested providers, outer first. `at(-1)` is the last item, the innermost layer closest to the reading component: `Sân`.
+
+- "Kho" picks the outermost layer.
+- "Kho, Sân" assumes values merge; context never merges, the nearer layer hides the farther one.
+- "Trống" assumes the two layers conflict.
+
+Question 2: `read(false, '')` means "no provider" and returns `Mặc định`. `read(true, '')` means "a provider giving an empty string" and returns `''`. Result `["Mặc định",""]`.
+
+- `["","Mặc định"]` swaps the cases.
+- `["",""]` forgets the default.
+- Two defaults mistakes an empty string for "nothing".
+
+The point: React checks **whether a provider exists**, not whether its value looks useful. Even `value={undefined}` is returned as is, without falling back to the default.
+=== 3
+[vi]
+Bảng con vẫn ghi "Kho". Cả hai `Badge` đang nằm dưới cùng một provider, nên đọc cùng một giá trị; không có gì riêng cho bảng con để đổi.
+
+Muốn một nhánh có giá trị khác, bọc nhánh đó bằng **provider thứ hai** cùng context. `useContext` lấy provider gần nhất, nên `Badge` trong `section` nghe lớp trong, `Badge` trong `header` vẫn nghe lớp ngoài. Giá trị lớp trong đổi được nên lấy từ state `yard`.
+
+[code]
+
+**Chạy tay:** đầu: header "Kho", section "Sân". "Đổi": `yard` = "Cổng", provider trong cấp giá trị mới, chỉ bảng con đổi.
+
+**Sửa nhầm:** `value="Sân"` cố định. Lúc mở trang trông đúng, nhưng bấm "Đổi" không có gì xảy ra. Ngược lại, đưa `yard` lên provider ngoài thì tiêu đề trên cùng đổi theo, trái yêu cầu.
+
+Một `Badge` dùng cho hai nơi mà không sửa dòng nào: nó không biết mình đang ở đâu, chỉ hỏi lớp gần nhất. Đó cũng là cách chủ đề sáng/tối cho riêng một vùng trang được làm.
+[en]
+The child board still says "Kho". Both badges sit under the same provider, so they read the same value; there is nothing of its own for the child board to change.
+
+To give a subtree a different value, wrap it in a **second provider** of the same context. `useContext` takes the nearest one, so the `Badge` in `section` hears the inner layer while the one in `header` still hears the outer. The inner value changes, so it comes from the `yard` state.
+
+[code]
+
+**Trace it:** first: header "Kho", section "Sân". "Đổi": `yard` = "Cổng", the inner provider supplies it, only the child board changes.
+
+**Wrong fix:** a fixed `value="Sân"`. It looks right on load, yet "Đổi" does nothing. Putting `yard` on the outer provider instead changes the top heading too, against the task.
+
+One `Badge` serves both places without any edit: it does not know where it is, it just asks the nearest layer. The same technique gives one area of a page its own light or dark theme.
+=== 4
+[vi]
+Ngoài mọi provider, `useContext(Desk)` trả giá trị mặc định là `null`, và `<p>{null}</p>` là ô trống. Cần một chữ thay thế, nhưng chỉ khi **thật sự thiếu**, không được đụng tới chuỗi rỗng do người dùng cố ý cấp.
+
+`??` làm đúng việc đó: chỉ thay `null` và `undefined`. Đặt quy tắc trong `useDesk` thì mọi nơi gọi đều nhận cùng cách xử lý.
+
+```
+return location ?? 'Chưa cấp';
+```
+
+[code]
+
+**Chạy tay** ba dòng: không provider → `null` → "Chưa cấp". Provider "Sân" → "Sân". Provider `""` → giữ `""`, dòng trống.
+
+**Sửa nhầm:** `location || 'Chưa cấp'`. Hai dòng đầu vẫn đúng, dòng thứ ba hiện "Chưa cấp" vì `''` là falsy. Chỉ ca chuỗi rỗng phân biệt được.
+
+Trong dự án thật, khi thiếu provider là **lỗi lập trình** (ví dụ context đăng nhập), hook thường `throw new Error('useDesk phải nằm trong DeskProvider')` để lộ ngay, thay vì hiện chữ thay thế. Ở đây thiếu địa điểm là tình huống hợp lệ nên trả chữ.
+[en]
+Outside every provider, `useContext(Desk)` returns the default `null`, and `<p>{null}</p>` is blank. A substitute is needed, but only when the value is **really missing**, never for an empty string someone deliberately provided.
+
+`??` does exactly that: it replaces only `null` and `undefined`. Putting the rule in `useDesk` gives every caller the same behaviour.
+
+```
+return location ?? 'Chưa cấp';
+```
+
+[code]
+
+**Trace** the three rows: no provider → `null` → "Chưa cấp". Provider "Sân" → "Sân". Provider `""` → kept, a blank row.
+
+**Wrong fix:** `location || 'Chưa cấp'`. The first two rows are still right; the third shows "Chưa cấp" because `''` is falsy. Only the empty-string case tells them apart.
+
+In real projects, when a missing provider is a **programming error** (an auth context, say), the hook usually does `throw new Error('useDesk must be inside DeskProvider')` to surface it at once. Here a missing location is a legitimate case, so it returns text.
+=== 5
+[vi]
+Đổi quầy là ghi chú bay mất. Trong JSX có `<Editor key={desk} />`: mỗi lần `desk` đổi, key đổi, React bỏ `Editor` cũ và dựng cái mới với `note = ''`.
+
+Ghi chú là của cả ca, không thuộc quầy nào. Vậy đừng gắn danh tính của `Editor` vào quầy: bỏ `key`. Quầy đang chọn đi xuống `Status` qua context, còn `Editor` không đọc context nên không liên quan.
+
+[code]
+
+**Chạy tay:** gõ "Đã kiểm". "Đổi quầy": `desk` = "B", `Status` hiện "Quầy B". `Editor` vẫn cùng loại, cùng vị trí, không key → giữ state, ô còn nguyên chữ.
+
+**Sửa nhầm:** `key={desk==="A"}`. Vẫn đổi giữa `true` và `false` mỗi lần bấm, ghi chú vẫn mất.
+
+Bài này là mặt trái của bài "ghi chú riêng từng đơn" ở mục trước: `key` đổi khi bạn **muốn** state làm lại, giữ nguyên khi muốn state sống tiếp. Trước khi đặt key, hãy hỏi: dữ liệu này thuộc về ai?
+[en]
+Switching desks wipes the note. The JSX has `<Editor key={desk} />`: whenever `desk` changes the key changes, so React drops the old `Editor` and builds a new one with `note = ''`.
+
+The note belongs to the whole shift, not to a desk. So do not tie the `Editor`'s identity to the desk: remove the `key`. The chosen desk reaches `Status` through context, and `Editor` does not read it.
+
+[code]
+
+**Trace it:** type "Đã kiểm". "Đổi quầy": `desk` = "B", `Status` shows "Quầy B". `Editor` keeps the same type and position with no key → state kept, text intact.
+
+**Wrong fix:** `key={desk==="A"}`. It still flips between `true` and `false` on every press and the note is still lost.
+
+This is the mirror image of "a separate note per order" earlier: change the `key` when you **want** state to restart, keep it when state should live on. Before adding a key, ask whose data this is.

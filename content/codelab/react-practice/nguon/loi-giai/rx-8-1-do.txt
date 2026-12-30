@@ -1,0 +1,79 @@
+=== 1
+[vi]
+Ghi được 201 dòng, báo cáo nói 201, mà một dòng trong đó là tiêu đề cột. `result` lấy nguyên `lines`.
+
+Số dòng dữ liệu là `lines - 1`. Phép này tính khi vẽ từ `lines`, nên không cần state riêng cho kết quả.
+
+[code]
+
+**Chạy tay:** 201 → "200". Gõ 6 → "5". Gõ 1 (chỉ có tiêu đề) → "0".
+
+**Sửa nhầm:** viết cứng 200. Khớp đúng mẫu đầu tiên, nhập 6 vẫn báo 200.
+
+Ô nhập trả chuỗi, nên mã bọc `Number(...)` trước khi cất. Xoá trắng ô thì `Number('')` là 0 và dòng chữ hiện "-1"; ứng dụng thật nên chặn bằng `Math.max(0, lines - 1)`. Bài học cho việc đo: trước khi so hai bản ghi hiệu năng, thống nhất xem đang đếm cái gì. Lệch một dòng thì vô hại, nhưng so một lượt có tiêu đề với một lượt không là so hai thứ khác nhau.
+[en]
+201 rows were recorded and the report says 201, but one of them is the column header. `result` takes `lines` as is.
+
+The number of data rows is `lines - 1`. It is computed from `lines` while rendering, so the result needs no state of its own.
+
+[code]
+
+**Trace it:** 201 → "200". Type 6 → "5". Type 1 (header only) → "0".
+
+**Wrong fix:** hardcoding 200. It matches the first sample and still says 200 after you enter 6.
+
+The input returns a string, hence `Number(...)` before storing. Clearing the box gives `Number('')`, which is 0, and the line shows "-1"; a real app would use `Math.max(0, lines - 1)`. The lesson for measuring: before comparing two performance recordings, agree on what you count. One row is harmless, but comparing a run with headers against one without compares different things.
+=== 2
+[vi]
+Câu 1: `actualDuration` là thời gian React thật sự tốn để render cây con **trong lượt này**. `baseDuration` là ước lượng nếu render lại tất cả mà không được bỏ qua gì. Câu hỏi hỏi lượt này: `4`.
+
+- "18" là ước lượng, không phải lượt đang xét.
+- "22" cộng hai số đo cùng một thứ theo hai cách.
+- "14" là phần chênh, gợi ý memo đang tiết kiệm bao nhiêu, không phải thời gian đã tốn.
+
+Câu 2: `filter` giữ các phần tử bằng `'update'`: 2.
+
+- "3" đếm cả `mount`.
+- "1" tưởng hai lần cập nhật gộp làm một.
+- "0" tưởng `filter` bỏ chúng đi thay vì giữ lại.
+
+Dùng thật: `actual` thấp hơn `base` nhiều nghĩa là React đang bỏ qua được phần lớn cây. Hai số gần nhau ở lượt `update` thì đáng xem vì sao mọi thứ cùng render lại. Đo trên bản dành cho profiling, không kết luận từ bản phát triển.
+[en]
+Question 1: `actualDuration` is the time React really spent rendering the subtree **in this commit**. `baseDuration` estimates rendering everything with nothing skipped. The question asks about this render: `4`.
+
+- "18" is the estimate, not this render.
+- "22" adds two numbers measuring the same thing two ways.
+- "14" is the difference, a hint of what memoisation saves, not time spent.
+
+Question 2: `filter` keeps the items equal to `'update'`: 2.
+
+- "3" counts `mount` too.
+- "1" assumes the two updates merge.
+- "0" assumes `filter` removes them instead of keeping them.
+
+In practice, `actual` far below `base` means React is skipping most of the tree. When they are close on an `update`, find out why everything re-renders. Measure on a profiling build, and draw no conclusions from development timings.
+=== 3
+[vi]
+Mở trợ giúp, nhật ký thêm một lượt dù danh sách không đổi. `React.Profiler` báo mỗi khi **bất kỳ thứ gì bên trong nó** được commit, và `Toolbar` đang nằm trong.
+
+Đưa `<Toolbar />` ra ngoài, để `Profiler` chỉ bọc `<Rows />`. State của `Toolbar` và của `Rows` vốn độc lập.
+
+[code]
+
+**Chạy tay:** gắn lần đầu: `mount`. "Trợ giúp": chỉ `Toolbar` đổi, ngoài vùng đo, không ghi. "Lọc": `Rows` đổi: `update`. Nhật ký `['mount','update']`.
+
+**Sửa nhầm:** `onRender={()=>record('rows','mount')}`. Ghi đè tên pha, nên lần cập nhật cũng mang nhãn `mount`. Đừng tự bịa dữ liệu đo; chuyển nguyên tham số React đưa cho.
+
+Muốn đo đúng một phần thì đặt ranh giới sát phần đó, nếu không số đo gộp cả hàng xóm. `Profiler` bị tắt trong bản production thường; cần số ở môi trường thật thì phải dựng bản profiling. Đề chạy trên máy bạn bằng test trong `App.test.jsx`.
+[en]
+Opening help adds a commit to the log although the list did not change. `React.Profiler` reports whenever **anything inside it** commits, and `Toolbar` is inside.
+
+Move `<Toolbar />` out so that `Profiler` wraps only `<Rows />`. Their states are independent anyway.
+
+[code]
+
+**Trace it:** first mount: `mount`. "Trợ giúp": only `Toolbar` changes, outside the measured area, nothing logged. "Lọc": `Rows` changes: `update`. Log `['mount','update']`.
+
+**Wrong fix:** `onRender={()=>record('rows','mount')}`. It overwrites the phase, so updates are labelled `mount` too. Do not invent measurement data; pass on the arguments React gives you.
+
+To measure one part, place the boundary tightly around it, or the numbers include its neighbours. `Profiler` is disabled in ordinary production builds; for real-environment numbers you need a profiling build. This exercise runs on your machine with the test in `App.test.jsx`.

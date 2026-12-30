@@ -1,0 +1,327 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-8-1-do",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-8-1-do"
+  },
+  "exercises": [
+    {
+      "title": "Count the rows in a render sample",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Count the rows in a render sample</b> · Warm-up</p><h4>Situation</h4>\n<p>A developer compares two recordings. The summary includes the header in the row count.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Subtract one header from the recorded line count.</li></ol>\n<h4>Example action and result</h4>\n<p>The user enters 6 in Số dòng. The paragraph changes from 200 to 5.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Đếm số dòng trong mẫu render</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Lập trình viên so hai bản ghi. Báo cáo đếm cả tiêu đề vào số dòng.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Trừ một dòng tiêu đề khỏi số dòng đã ghi.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng nhập 6 vào ô “Số dòng”. Dòng chữ đổi từ 200 sang 5.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user enters 6 in Số dòng.|||Người dùng nhập 6 vào ô “Số dòng”.",
+      "outputSpec": "The paragraph changes from 200 to 5.|||Dòng chữ đổi từ 200 sang 5.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user enters 6 in Số dòng.|||Người dùng nhập 6 vào ô “Số dòng”.",
+          "output": "The paragraph changes from 200 to 5.|||Dòng chữ đổi từ 200 sang 5.",
+          "explanation": "Start with lines set to 201. The first calculation gives 200. When the user edits Số dòng, onChange reads the new text and converts it to a number.|||Ban đầu lines bằng 201 nên phép tính đầu cho 200. Khi người dùng sửa ô “Số dòng”, onChange đọc chữ mới rồi đổi sang số."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the calculation just below useState. React will run it again when lines changes, so it is the right place to look for a stale label.|||Bạn xem phép tính ngay dưới useState. React chạy lại phép tính khi lines đổi, nên đây là chỗ cần xem nếu nhãn vẫn giữ giá trị cũ.",
+        "The summary counts visible rows. A header still takes work but belongs in a different measurement.|||Báo cáo đếm dòng dữ liệu. Tiêu đề cũng tốn công render nhưng thuộc phép đo khác."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [lines, setValue] = React.useState(201);\n  const result = lines;\n  return <main>\n    <label>Số dòng<input value={lines} onChange={e=>setValue(Number(e.target.value))} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [lines, setValue] = React.useState(201);\n  const result = lines - 1;\n  return <main>\n    <label>Số dòng<input value={lines} onChange={e=>setValue(Number(e.target.value))} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>201 rows were recorded and the report says 201, but one of them is the column header. <code>result</code> takes <code>lines</code> as is.</p><p>The number of data rows is <code>lines - 1</code>. It is computed from <code>lines</code> while rendering, so the result needs no state of its own.</p><pre><code>export default function App() {\n  const [lines, setValue] = React.useState(201);\n  const result = lines - 1;\n  return &lt;main&gt;\n    &lt;label&gt;Số dòng&lt;input value={lines} onChange={e=&gt;setValue(Number(e.target.value))} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> 201 → \"200\". Type 6 → \"5\". Type 1 (header only) → \"0\".</p><p><b>Wrong fix:</b> hardcoding 200. It matches the first sample and still says 200 after you enter 6.</p><p>The input returns a string, hence <code>Number(...)</code> before storing. Clearing the box gives <code>Number('')</code>, which is 0, and the line shows \"-1\"; a real app would use <code>Math.max(0, lines - 1)</code>. The lesson for measuring: before comparing two performance recordings, agree on what you count. One row is harmless, but comparing a run with headers against one without compares different things.</p>",
+      "solutionExplanationHtmlVi": "<p>Ghi được 201 dòng, báo cáo nói 201, mà một dòng trong đó là tiêu đề cột. <code>result</code> lấy nguyên <code>lines</code>.</p><p>Số dòng dữ liệu là <code>lines - 1</code>. Phép này tính khi vẽ từ <code>lines</code>, nên không cần state riêng cho kết quả.</p><pre><code>export default function App() {\n  const [lines, setValue] = React.useState(201);\n  const result = lines - 1;\n  return &lt;main&gt;\n    &lt;label&gt;Số dòng&lt;input value={lines} onChange={e=&gt;setValue(Number(e.target.value))} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> 201 → \"200\". Gõ 6 → \"5\". Gõ 1 (chỉ có tiêu đề) → \"0\".</p><p><b>Sửa nhầm:</b> viết cứng 200. Khớp đúng mẫu đầu tiên, nhập 6 vẫn báo 200.</p><p>Ô nhập trả chuỗi, nên mã bọc <code>Number(...)</code> trước khi cất. Xoá trắng ô thì <code>Number('')</code> là 0 và dòng chữ hiện \"-1\"; ứng dụng thật nên chặn bằng <code>Math.max(0, lines - 1)</code>. Bài học cho việc đo: trước khi so hai bản ghi hiệu năng, thống nhất xem đang đếm cái gì. Lệch một dòng thì vô hại, nhưng so một lượt có tiêu đề với một lượt không là so hai thứ khác nhau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "200",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p 200",
+              "vi": "Chữ p 200"
+            }
+          },
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "5",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "6"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type 6 input → Text p 5",
+              "vi": "Gõ 6 input → Chữ p 5"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The fixed 200 passes the first sample and misses the shorter list.|||Số 200 qua mẫu đầu nhưng trượt danh sách ngắn."
+        },
+        {
+          "loi": "When React calls App again, it reads 6 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives 5.|||Khi React gọi lại App, hàm đọc 6 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho 5."
+        }
+      ]
+    },
+    {
+      "title": "Read Profiler measurements",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Read Profiler measurements</b> · Code reading</p><h4>Situation</h4>\n<p>A developer compares two recordings. The summary includes the header in the row count.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>A sample has actualDuration 2 and baseDuration 9. The current render took 2 units.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Đọc số liệu Profiler</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Lập trình viên so hai bản ghi. Báo cáo đếm cả tiêu đề vào số dòng.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Mẫu có actualDuration 2 và baseDuration 9. Lượt render hiện tại mất 2 đơn vị.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "A sample has actualDuration 2 and baseDuration 9.|||Mẫu có actualDuration 2 và baseDuration 9.",
+      "outputSpec": "The current render took 2 units.|||Lượt render hiện tại mất 2 đơn vị.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "A sample has actualDuration 2 and baseDuration 9.|||Mẫu có actualDuration 2 và baseDuration 9.",
+          "output": "The current render took 2 units.|||Lượt render hiện tại mất 2 đơn vị.",
+          "explanation": "Mount is the first appearance. The following two callbacks correspond to separate updates.|||Mount là lần xuất hiện đầu. Hai lần gọi sau ứng với hai lần cập nhật riêng."
+        }
+      ],
+      "hintsJson": [
+        "Locate the actualDuration field first. React 19.3.0 reports render time for the profiled subtree in a commit. These samples use fixed numbers.|||Bạn xem actualDuration trước. React 19.3.0 báo thời gian render của cây con trong một lần commit. Hai mẫu dùng số cố định.",
+        "The base estimate describes rendering without optimizations. The actual time reflects work performed this time.|||Ước tính cơ sở mô tả lượt render khi chưa tối ưu. Thời gian thực phản ánh công việc lần này."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 d 4 / 4\nq2 a 2 / 2\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>actualDuration</code> is the time React really spent rendering the subtree <b>in this commit</b>. <code>baseDuration</code> estimates rendering everything with nothing skipped. The question asks about this render: <code>4</code>.</p><ul><li>\"18\" is the estimate, not this render.</li><li>\"22\" adds two numbers measuring the same thing two ways.</li><li>\"14\" is the difference, a hint of what memoisation saves, not time spent.</li></ul><p>Question 2: <code>filter</code> keeps the items equal to <code>'update'</code>: 2.</p><ul><li>\"3\" counts <code>mount</code> too.</li><li>\"1\" assumes the two updates merge.</li><li>\"0\" assumes <code>filter</code> removes them instead of keeping them.</li></ul><p>In practice, <code>actual</code> far below <code>base</code> means React is skipping most of the tree. When they are close on an <code>update</code>, find out why everything re-renders. Measure on a profiling build, and draw no conclusions from development timings.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>actualDuration</code> là thời gian React thật sự tốn để render cây con <b>trong lượt này</b>. <code>baseDuration</code> là ước lượng nếu render lại tất cả mà không được bỏ qua gì. Câu hỏi hỏi lượt này: <code>4</code>.</p><ul><li>\"18\" là ước lượng, không phải lượt đang xét.</li><li>\"22\" cộng hai số đo cùng một thứ theo hai cách.</li><li>\"14\" là phần chênh, gợi ý memo đang tiết kiệm bao nhiêu, không phải thời gian đã tốn.</li></ul><p>Câu 2: <code>filter</code> giữ các phần tử bằng <code>'update'</code>: 2.</p><ul><li>\"3\" đếm cả <code>mount</code>.</li><li>\"1\" tưởng hai lần cập nhật gộp làm một.</li><li>\"0\" tưởng <code>filter</code> bỏ chúng đi thay vì giữ lại.</li></ul><p>Dùng thật: <code>actual</code> thấp hơn <code>base</code> nhiều nghĩa là React đang bỏ qua được phần lớn cây. Hai số gần nhau ở lượt <code>update</code> thì đáng xem vì sao mọi thứ cùng render lại. Đo trên bản dành cho profiling, không kết luận từ bản phát triển.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const event={actualDuration:4,baseDuration:18};\nevent.actualDuration</code></pre><p>Which value describes this render? / Số nào mô tả lượt render này?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "22 / 22"
+              },
+              {
+                "ma": "b",
+                "noiDung": "18 / 18"
+              },
+              {
+                "ma": "c",
+                "noiDung": "14 / 14"
+              },
+              {
+                "ma": "d",
+                "noiDung": "4 / 4"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The base estimate describes rendering without optimizations. The actual time reflects work performed this time. / Ước tính cơ sở mô tả lượt render khi chưa tối ưu. Thời gian thực phản ánh công việc lần này.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const phases=['mount','update','update'];\nphases.filter(x=&gt;x==='update').length</code></pre><p>How many update commits were recorded? / Có bao nhiêu lần commit cập nhật?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "2 / 2"
+              },
+              {
+                "ma": "b",
+                "noiDung": "1 / 1"
+              },
+              {
+                "ma": "c",
+                "noiDung": "0 / 0"
+              },
+              {
+                "ma": "d",
+                "noiDung": "3 / 3"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Mount is the first appearance. The following two callbacks correspond to separate updates. / Mount là lần xuất hiện đầu. Hai lần gọi sau ứng với hai lần cập nhật riêng.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The fixed 200 passes the first sample and misses the shorter list.|||Số 200 qua mẫu đầu nhưng trượt danh sách ngắn."
+        },
+        {
+          "loi": "Change the first input to check your prediction. A sample has actualDuration 2 and baseDuration 9. The current render took 2 units. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Mẫu có actualDuration 2 và baseDuration 9. Lượt render hiện tại mất 2 đơn vị. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Count list commits separately from the toolbar",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Count list commits separately from the toolbar</b> · Local lab</p><h4>Situation</h4>\n<p>A developer clicks the toolbar and sees an extra list commit. The recorder surrounds the entire page.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Profile only the list subtree.</li><li>Record its mount and one update when the filter changes.</li></ol>\n<h4>Example action and result</h4>\n<p>The user opens Help and filters the list. The log contains mount and update.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Đếm lượt commit danh sách riêng với thanh công cụ</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Lập trình viên bấm thanh công cụ và thấy thêm lượt commit danh sách. Bộ ghi đang bao cả trang.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Chỉ đo cây con danh sách.</li><li>Ghi lượt gắn đầu và một lượt cập nhật khi đổi bộ lọc.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng mở trợ giúp rồi lọc danh sách. Nhật ký có mount và update.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The user opens Help and filters the list.|||Người dùng mở trợ giúp rồi lọc danh sách.",
+      "outputSpec": "The log contains mount and update.|||Nhật ký có mount và update.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The user opens Help and filters the list.|||Người dùng mở trợ giúp rồi lọc danh sách.",
+          "output": "The log contains mount and update.|||Nhật ký có mount và update.",
+          "explanation": "Now the filter changes the rows from two to one. This update belongs to the list and the recorder should retain it.|||Khi lọc, số dòng giảm từ hai còn một. Cập nhật này thuộc danh sách nên bộ ghi cần giữ lại."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the children of Profiler. Its boundary determines which commits call the recorder.|||Bạn xem con của Profiler. Ranh giới này quyết định lượt commit nào gọi bộ ghi.",
+        "On mount the list contains two names. The toolbar has its own state, so opening help changes only that child. The surrounding profiler still sees the commit.|||Lúc gắn có hai tên. Thanh công cụ có state riêng nên mở trợ giúp chỉ đổi component đó. Profiler bao ngoài vẫn thấy lượt commit."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Toolbar(){\n  const [show,set]=React.useState(false);\n  return <button onClick={()=>set(!show)}>{show?'Đóng':'Trợ giúp'}</button>;\n}\nfunction Rows(){\n  const [only,set]=React.useState(false);\n  return <section>\n    <button onClick={()=>set(!only)}>Lọc</button>\n    <p>An</p>\n    {!only && <p>Hà</p>}\n  </section>;\n}\nexport default function App({record}){\n  return <main>\n    <React.Profiler id=\"rows\" onRender={record}>\n      <Toolbar />\n      <Rows />\n    </React.Profiler>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('record list work',async()=>{\n  const phases=[];\n  render(<App record={(_,phase)=>phases.push(phase)} />);\n  const u=user();\n  await u.click(button('Trợ giúp'));\n  expect(phases).toEqual(['mount']);\n  await u.click(button('Lọc'));\n  expect(phases).toEqual(['mount','update']);\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Toolbar(){\n  const [show,set]=React.useState(false);\n  return <button onClick={()=>set(!show)}>{show?'Đóng':'Trợ giúp'}</button>;\n}\nfunction Rows(){\n  const [only,set]=React.useState(false);\n  return <section>\n    <button onClick={()=>set(!only)}>Lọc</button>\n    <p>An</p>\n    {!only && <p>Hà</p>}\n  </section>;\n}\nexport default function App({record}){\n  return <main>\n    <Toolbar />\n    <React.Profiler id=\"rows\" onRender={record}>\n      <Rows />\n    </React.Profiler>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('record list work',async()=>{\n  const phases=[];\n  render(<App record={(_,phase)=>phases.push(phase)} />);\n  const u=user();\n  await u.click(button('Trợ giúp'));\n  expect(phases).toEqual(['mount']);\n  await u.click(button('Lọc'));\n  expect(phases).toEqual(['mount','update']);\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Opening help adds a commit to the log although the list did not change. <code>React.Profiler</code> reports whenever <b>anything inside it</b> commits, and <code>Toolbar</code> is inside.</p><p>Move <code>&lt;Toolbar /&gt;</code> out so that <code>Profiler</code> wraps only <code>&lt;Rows /&gt;</code>. Their states are independent anyway.</p><pre><code>import React from 'react';\nfunction Toolbar(){\n  const [show,set]=React.useState(false);\n  return &lt;button onClick={()=&gt;set(!show)}&gt;{show?'Đóng':'Trợ giúp'}&lt;/button&gt;;\n}\nfunction Rows(){\n  const [only,set]=React.useState(false);\n  return &lt;section&gt;\n    &lt;button onClick={()=&gt;set(!only)}&gt;Lọc&lt;/button&gt;\n    &lt;p&gt;An&lt;/p&gt;\n    {!only &amp;&amp; &lt;p&gt;Hà&lt;/p&gt;}\n  &lt;/section&gt;;\n}\nexport default function App({record}){\n  return &lt;main&gt;\n    &lt;Toolbar /&gt;\n    &lt;React.Profiler id=\"rows\" onRender={record}&gt;\n      &lt;Rows /&gt;\n    &lt;/React.Profiler&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p><b>Trace it:</b> first mount: <code>mount</code>. \"Trợ giúp\": only <code>Toolbar</code> changes, outside the measured area, nothing logged. \"Lọc\": <code>Rows</code> changes: <code>update</code>. Log <code>['mount','update']</code>.</p><p><b>Wrong fix:</b> <code>onRender={()=&gt;record('rows','mount')}</code>. It overwrites the phase, so updates are labelled <code>mount</code> too. Do not invent measurement data; pass on the arguments React gives you.</p><p>To measure one part, place the boundary tightly around it, or the numbers include its neighbours. <code>Profiler</code> is disabled in ordinary production builds; for real-environment numbers you need a profiling build. This exercise runs on your machine with the test in <code>App.test.jsx</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Mở trợ giúp, nhật ký thêm một lượt dù danh sách không đổi. <code>React.Profiler</code> báo mỗi khi <b>bất kỳ thứ gì bên trong nó</b> được commit, và <code>Toolbar</code> đang nằm trong.</p><p>Đưa <code>&lt;Toolbar /&gt;</code> ra ngoài, để <code>Profiler</code> chỉ bọc <code>&lt;Rows /&gt;</code>. State của <code>Toolbar</code> và của <code>Rows</code> vốn độc lập.</p><pre><code>import React from 'react';\nfunction Toolbar(){\n  const [show,set]=React.useState(false);\n  return &lt;button onClick={()=&gt;set(!show)}&gt;{show?'Đóng':'Trợ giúp'}&lt;/button&gt;;\n}\nfunction Rows(){\n  const [only,set]=React.useState(false);\n  return &lt;section&gt;\n    &lt;button onClick={()=&gt;set(!only)}&gt;Lọc&lt;/button&gt;\n    &lt;p&gt;An&lt;/p&gt;\n    {!only &amp;&amp; &lt;p&gt;Hà&lt;/p&gt;}\n  &lt;/section&gt;;\n}\nexport default function App({record}){\n  return &lt;main&gt;\n    &lt;Toolbar /&gt;\n    &lt;React.Profiler id=\"rows\" onRender={record}&gt;\n      &lt;Rows /&gt;\n    &lt;/React.Profiler&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p><b>Chạy tay:</b> gắn lần đầu: <code>mount</code>. \"Trợ giúp\": chỉ <code>Toolbar</code> đổi, ngoài vùng đo, không ghi. \"Lọc\": <code>Rows</code> đổi: <code>update</code>. Nhật ký <code>['mount','update']</code>.</p><p><b>Sửa nhầm:</b> <code>onRender={()=&gt;record('rows','mount')}</code>. Ghi đè tên pha, nên lần cập nhật cũng mang nhãn <code>mount</code>. Đừng tự bịa dữ liệu đo; chuyển nguyên tham số React đưa cho.</p><p>Muốn đo đúng một phần thì đặt ranh giới sát phần đó, nếu không số đo gộp cả hàng xóm. <code>Profiler</code> bị tắt trong bản production thường; cần số ở môi trường thật thì phải dựng bản profiling. Đề chạy trên máy bạn bằng test trong <code>App.test.jsx</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Skipping every update hides the filter action. The second assertion checks its phase separately.|||Bỏ mọi cập nhật làm mất thao tác lọc. Dòng kiểm thứ hai xét riêng pha này."
+        },
+        {
+          "loi": "Place the toolbar beside the boundary. Keep the filter inside the measured subtree so the change remains observable.|||Bạn đặt thanh công cụ ngoài ranh giới. Giữ bộ lọc trong cây được đo để thấy thay đổi."
+        }
+      ]
+    }
+  ]
+}

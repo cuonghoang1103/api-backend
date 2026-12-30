@@ -1,0 +1,682 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-2-4-dat-state",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-2-4-dat-state"
+  },
+  "exercises": [
+    {
+      "title": "A dial and a speaker display disagree",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A dial and a speaker display disagree</b> · Warm-up</p><h4>Situation</h4>\n<p>A sound operator raises a dial. The speaker display stays at its starting level, so the operator keeps turning it.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep one level in App. Dial and the speaker paragraph must show the same number.</li><li>Each click on the dial raises both displays by one.</li></ol>\n<h4>Example action and result</h4>\n<p>Click Mức 2. The result is Mức 3, Loa 3.</p>\n<h4>Notes</h4>\n<p>Keep the sample calls. Edit only the named component and use the exact visible text.</p>",
+      "problemHtmlVi": "<p><b>Núm chỉnh và bảng loa hiện số khác nhau</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Người chỉnh âm tăng núm. Bảng loa giữ mức đầu nên họ tiếp tục vặn.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ một level trong App. Dial và đoạn văn loa phải hiện cùng số.</li><li>Mỗi cú bấm núm tăng cả hai màn hình một đơn vị.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người chỉnh âm bấm “Mức 2”. Nút đổi thành “Mức 3” và bảng loa hiện “Loa 3”.</p>\n<h4>Lưu ý</h4>\n<p>Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.</p>",
+      "inputSpec": "Click Mức 2.|||Người chỉnh âm bấm “Mức 2”.",
+      "outputSpec": "The result is Mức 3, Loa 3.|||Nút đổi thành “Mức 3” và bảng loa hiện “Loa 3”.",
+      "constraints": "Keep the sample calls. Edit only the named component and use the exact visible text.|||Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.",
+      "examplesJson": [
+        {
+          "input": "Click Mức 2.|||Người chỉnh âm bấm “Mức 2”.",
+          "output": "The result is Mức 3, Loa 3.|||Nút đổi thành “Mức 3” và bảng loa hiện “Loa 3”.",
+          "explanation": "Inspect the second reader. The literal two happens to match the starting level but cannot follow later requests from the dial.|||Xem nơi đọc thứ hai. Số hai viết cố định tình cờ khớp mức đầu nhưng không theo được yêu cầu sau của núm."
+        }
+      ],
+      "hintsJson": [
+        "Look for the common parent of the two displays. App already owns the level and passes it down to the dial through a prop.|||Tìm cha chung của hai màn hình. App đã giữ mức âm và truyền nó xuống núm qua prop.",
+        "Read the button callback. It asks App to add one to the previous value, so the dial does not need its own independent counter.|||Đọc hàm nút. Nó yêu cầu App cộng một vào giá trị trước nên núm không cần bộ đếm độc lập."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nfunction Dial({level,onRaise}) {\n  return <button onClick={onRaise}>Mức {level}</button>;\n}\nexport default function App() {\n  const [level,setLevel] = useState(2);\n  return <main><Dial level={level} onRaise={() => setLevel(n => n+1)} /><p>Loa 2</p></main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nfunction Dial({level,onRaise}) {\n  return <button onClick={onRaise}>Mức {level}</button>;\n}\nexport default function App() {\n  const [level,setLevel] = useState(2);\n  return <main><Dial level={level} onRaise={() => setLevel(n => n+1)} /><p>Loa {level}</p></main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The knob reads \"Mức 3\" while the speaker panel stays at \"Loa 2\", so the operator thinks the speaker missed it and keeps turning. The <code>level</code> state in <code>App</code> changes correctly and reaches <code>Dial</code>; only the speaker paragraph has a hardcoded 2.</p><p>Two places that must show the same number should read <b>one</b> state, held in their common parent. Change <code>&lt;p&gt;Loa 2&lt;/p&gt;</code> to <code>&lt;p&gt;Loa {level}&lt;/p&gt;</code>.</p><pre><code>export default function App() {\n  const [level,setLevel] = useState(2);\n  return &lt;main&gt;&lt;Dial level={level} onRaise={() =&gt; setLevel(n =&gt; n+1)} /&gt;&lt;p&gt;Loa {level}&lt;/p&gt;&lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> click the knob, <code>Dial</code> calls <code>onRaise</code>, <code>App</code> sets 3 and re-renders; <code>Dial</code> receives 3 as a prop and the paragraph reads 3. Again and both show 4.</p><p><b>Wrong fix:</b> <code>Loa {level-1}</code> to match the \"2\" you saw. It starts at \"Loa 1\" and always trails the knob. Do not add a second state for the speaker and set both either: two copies drift as soon as one place updates only one.</p><p>This is <b>lifting state up</b>: <code>Dial</code> keeps no number; it receives one and reports \"I was pressed\". Adding a third display is then just one more reader.</p>",
+      "solutionExplanationHtmlVi": "<p>Núm đã lên \"Mức 3\" mà bảng loa vẫn \"Loa 2\", nên người chỉnh tưởng loa chưa nhận và vặn tiếp. State <code>level</code> ở <code>App</code> đổi đúng và đã truyền xuống <code>Dial</code>; riêng đoạn văn loa được gõ cứng số 2.</p><p>Hai chỗ muốn hiện cùng một số thì cùng đọc <b>một</b> state, đặt ở cha chung của chúng. Sửa <code>&lt;p&gt;Loa 2&lt;/p&gt;</code> thành <code>&lt;p&gt;Loa {level}&lt;/p&gt;</code>.</p><pre><code>export default function App() {\n  const [level,setLevel] = useState(2);\n  return &lt;main&gt;&lt;Dial level={level} onRaise={() =&gt; setLevel(n =&gt; n+1)} /&gt;&lt;p&gt;Loa {level}&lt;/p&gt;&lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> bấm núm, <code>Dial</code> gọi <code>onRaise</code>, <code>App</code> set 3 và vẽ lại; <code>Dial</code> nhận 3 qua props, đoạn văn đọc 3. Bấm nữa cả hai lên 4.</p><p><b>Sửa nhầm:</b> <code>Loa {level-1}</code> để khớp con số \"2\" đang thấy. Ban đầu nó hiện \"Loa 1\", và luôn chậm một nhịp so với núm. Cũng đừng tạo state thứ hai cho loa rồi set cùng lúc: hai bản sao sớm muộn cũng lệch khi có chỗ set một mà quên một.</p><p>Đây gọi là <b>lifting state up</b> (đưa state lên cha): <code>Dial</code> không giữ số, chỉ nhận số và báo \"tôi được bấm\". Nhờ vậy thêm màn hình thứ ba chỉ là thêm một chỗ đọc.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Mức 3",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text button Mức 3",
+              "vi": "Bấm button → Chữ button Mức 3"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Loa 2",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Loa 2",
+              "vi": "Chữ p Loa 2"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Loa 4",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Text p Loa 4",
+              "vi": "Bấm button → Bấm button → Chữ p Loa 4"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Subtracting one gives the previous reading. The hidden check after two clicks expects Loa 4 and catches the lagging speaker label.|||Trừ một cho số đọc trước. Ca kiểm ẩn sau hai cú bấm mong đợi Loa 4 và bắt nhãn loa bị chậm."
+        },
+        {
+          "loi": "Render both labels from the same level. Each change produces a fresh pair of labels from the same snapshot of the parent. Only the numbers change. The two numbers agree because both displays receive their value from the same render of App.|||Vẽ hai nhãn từ cùng level. Mỗi lần đổi cho một cặp nhãn mới từ cùng ảnh chụp của cha. Chỉ các con số thay đổi. Hai số khớp nhau vì cả núm chỉnh và bảng loa đều lấy giá trị từ cùng lần render của App."
+        }
+      ]
+    },
+    {
+      "title": "Weight and total after one click",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Weight and total after one click</b> · Code reading</p><h4>Situation</h4>\n<p>A shipping reviewer sees a quote for two equal boxes. The total printed after a weight change is smaller than expected.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Use the answer panel for both questions.</p>\n\n<h4>What to do</h4>\n<ol><li>Read each snippet and select one answer for each question.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the starting pair. The result is 5, 10.</p>\n<h4>Notes</h4>\n<p>The two snippets run independently.</p>",
+      "problemHtmlVi": "<p><b>Trọng lượng và tổng sau một lần bấm</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Người duyệt vận chuyển xem báo giá cho hai hộp bằng nhau. Tổng in sau lần đổi trọng lượng thấp hơn dự kiến.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Chọn đáp án cho cả hai câu trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đọc từng đoạn mã và chọn một đáp án cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Trước khi thêm hàng, nhân viên thấy trọng lượng 5 và tổng 10. Kết quả hiển thị là 5, 10.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã chạy độc lập.</p>",
+      "inputSpec": "Read the starting pair.|||Trước khi thêm hàng, nhân viên thấy trọng lượng 5 và tổng 10.",
+      "outputSpec": "The result is 5, 10.|||Kết quả hiển thị là 5, 10.",
+      "constraints": "The two snippets run independently.|||Hai đoạn mã chạy độc lập.",
+      "examplesJson": [
+        {
+          "input": "Read the starting pair.|||Trước khi thêm hàng, nhân viên thấy trọng lượng 5 và tổng 10.",
+          "output": "The result is 5, 10.|||Kết quả hiển thị là 5, 10.",
+          "explanation": "The next expression reads the same snapshot. It doubles five, so the requested total stays ten even though the first request is pending.|||Biểu thức sau đọc cùng ảnh chụp. Nó nhân đôi năm nên tổng yêu cầu vẫn là mười dù lệnh đầu đang chờ."
+        }
+      ],
+      "hintsJson": [
+        "Find the two independent state variables. The second one repeats a quantity that can be calculated directly from the first one.|||Tìm hai biến state độc lập. Biến thứ hai lặp lại một đại lượng tính trực tiếp từ biến đầu.",
+        "Follow the first expression using the starting weight of five. It requests a new weight of seven for the next render.|||Theo biểu thức đầu với trọng lượng ban đầu là năm. Nó yêu cầu trọng lượng mới bằng bảy cho lần render tiếp theo."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Questions\n1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 c 7 and 10 / 7 và 10\nq2 b 1, 4, 3 / 1, 4, 3\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: within one click, <code>weight</code> is the snapshot 5 for <b>both</b> lines. <code>setWeight(5 + 2)</code> queues 7; <code>setTotal(weight * 2)</code> computes 5 × 2 = 10 right away. After the re-render: <code>7 and 10</code>.</p><ul><li>\"7 and 14\" assumes <code>setWeight</code> changes the variable immediately.</li><li>\"7 and 12\" assumes the total grows by the same 2.</li><li>\"5 and 10\": batching makes React render once; it does not discard updates.</li></ul><p>The real flaw is storing <code>total</code> separately. With <code>const total = weight * 2</code> it can never drift.</p><p>Question 2 shows that with plain numbers: <code>north</code> 2, <code>south</code> = 5 − 2 = 3, <code>moved</code> = 1. The array holds <code>1</code>, <code>5 - 1 = 4</code>, and the old <code>south</code>, still <code>3</code>. \"1, 4, 4\" expects <code>south</code> to update itself; a computed <code>const</code> keeps its value.</p><p>Inside a component this is harmless, because every render runs from the top and <code>south</code> is computed afresh.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: trong một lần bấm, <code>weight</code> là ảnh chụp 5 cho <b>cả hai</b> dòng. <code>setWeight(5 + 2)</code> xếp hàng số 7; <code>setTotal(weight * 2)</code> tính ngay 5 × 2 = 10. Sau khi vẽ lại: <code>7 và 10</code>.</p><ul><li>\"7 và 14\" tưởng <code>setWeight</code> đổi biến ngay lập tức.</li><li>\"7 và 12\" tưởng tổng tăng theo cùng lượng 2.</li><li>\"5 và 10\": gộp cập nhật (batching) làm React vẽ một lần, không làm mất cập nhật.</li></ul><p>Cái sai ở đây là <code>total</code> được lưu riêng. Viết <code>const total = weight * 2</code> thì không bao giờ lệch.</p><p>Câu 2 cho thấy cách ấy bằng số thường: <code>north</code> 2, <code>south</code> = 5 − 2 = 3, <code>moved</code> = 1. Mảng gồm <code>1</code>, <code>5 - 1 = 4</code>, và <code>south</code> cũ vẫn <code>3</code>. \"1, 4, 4\" tưởng <code>south</code> tự cập nhật theo; biến <code>const</code> đã tính xong thì giữ nguyên giá trị.</p><p>Trong component điều này không gây hại, vì mỗi lần vẽ chạy lại từ đầu và <code>south</code> được tính mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>\nconst [weight, setWeight] = useState(5);\nconst [total, setTotal] = useState(10);\nfunction add() {\n  setWeight(weight + 2);\n  setTotal(weight * 2);\n}</code></pre><p>What are weight and total after clicking once? / weight và total bằng bao nhiêu sau một cú bấm?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "7 and 14 because the first setter runs immediately / 7 và 14 vì hàm đặt đầu chạy ngay"
+              },
+              {
+                "ma": "b",
+                "noiDung": "7 and 12 because both values gain two / 7 và 12 vì cả hai cùng tăng hai"
+              },
+              {
+                "ma": "c",
+                "noiDung": "7 and 10 / 7 và 10"
+              },
+              {
+                "ma": "d",
+                "noiDung": "5 and 10 because React batches both updates / 5 và 10 vì React gom hai cập nhật"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The next expression reads the same snapshot. It doubles five, so the requested total stays ten even though the first request is pending. / Biểu thức sau đọc cùng ảnh chụp. Nó nhân đôi năm nên tổng yêu cầu vẫn là mười dù lệnh đầu đang chờ.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const north = 2;\nconst south = 5 - north;\nconst moved = north - 1;\n[moved, 5 - moved, south].join(', ')</code></pre><p>What are the new counts and the earlier south value? / Hai số lượng mới và giá trị south cũ là gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "1, 4, 4 / 1, 4, 4"
+              },
+              {
+                "ma": "b",
+                "noiDung": "1, 4, 3 / 1, 4, 3"
+              },
+              {
+                "ma": "c",
+                "noiDung": "1, 3, 3 / 1, 3, 3"
+              },
+              {
+                "ma": "d",
+                "noiDung": "2, 3, 3 / 2, 3, 3"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>South was calculated before the transfer. The new south count uses the new north value, while the earlier constant remains three. / Hàm tính số xe phía Nam trước khi chuyển. Sau lượt chuyển, phép trừ mới dùng số xe phía Bắc mới. Biến south ban đầu vẫn bằng 3.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choosing fourteen describes the intended quote. The hidden preview checks what the code actually displays and exposes the stale total.|||Chọn mười bốn là mô tả báo giá mong muốn. Ca kiểm ẩn đối chiếu điều mã thực sự hiện và phát hiện tổng cũ."
+        },
+        {
+          "loi": "React applies the two requests together. The quote now combines the new weight with a total that describes the old weight. The displayed numbers now disagree with the rule.|||React áp dụng hai yêu cầu cùng nhau. Báo giá giờ ghép trọng lượng mới với tổng mô tả trọng lượng cũ."
+        }
+      ]
+    },
+    {
+      "title": "Vehicle counts drift after a transfer",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Investigation",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Vehicle counts drift after a transfer</b> · Investigation</p><h4>Situation</h4>\n<p>A dispatcher moves a vehicle from Bắc to Nam. Bắc loses a vehicle but Nam still shows one, and the dispatcher cannot account for all three.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Each button moves one vehicle out of its named station to the other. Start at Bắc 2 and Nam 1.</li><li>Keep a total of three and disable departures from an empty station. Store only north.</li></ol>\n<h4>Example action and result</h4>\n<p>Click Chuyển Bắc once. The result is Bắc 1, Nam 2.</p>\n<h4>Notes</h4>\n<p>Keep the Station component and both buttons. There are no vehicles outside these stations.</p>",
+      "problemHtmlVi": "<p><b>Số xe hai trạm lệch sau khi chuyển</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Điều phối viên chuyển xe từ Bắc sang Nam. Bắc mất một xe nhưng Nam vẫn hiện một nên không đối soát được cả ba.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Mỗi nút chuyển một xe từ trạm được nêu sang trạm kia. Bắt đầu Bắc 2 và Nam 1.</li><li>Giữ tổng ba và khóa chiều đi từ trạm rỗng. Chỉ lưu north.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Điều phối viên bấm “Chuyển Bắc” một lần. Bảng ghi “Bắc 1” và “Nam 2”.</p>\n<h4>Lưu ý</h4>\n<p>Giữ component Station và hai nút. Không có xe ngoài hai trạm.</p>",
+      "inputSpec": "Click Chuyển Bắc once.|||Điều phối viên bấm “Chuyển Bắc” một lần.",
+      "outputSpec": "The result is Bắc 1, Nam 2.|||Bảng ghi “Bắc 1” và “Nam 2”.",
+      "constraints": "Keep the Station component and both buttons. There are no vehicles outside these stations.|||Giữ component Station và hai nút. Không có xe ngoài hai trạm.",
+      "examplesJson": [
+        {
+          "input": "Click Chuyển Bắc once.|||Điều phối viên bấm “Chuyển Bắc” một lần.",
+          "output": "The result is Bắc 1, Nam 2.|||Bảng ghi “Bắc 1” và “Nam 2”.",
+          "explanation": "Derive south from the fixed total. When north drops to one the other station gets two automatically on the next render.|||Tính số xe phía Nam từ tổng số xe của hai trạm. Khi north giảm còn một, trạm kia tự nhận hai ở lần render sau."
+        }
+      ],
+      "hintsJson": [
+        "Write the conservation rule. A vehicle that leaves one station always arrives at the other, so the combined fleet stays at three.|||Viết quy tắc bảo toàn. Xe rời một trạm luôn đến trạm kia nên tổng đội xe giữ ở ba.",
+        "Inspect the handlers in App. Both write north, whereas the old south state never changes after its initial value of one.|||Xem hàm xử lý trong App. Cả hai ghi north còn state south cũ không đổi sau giá trị đầu bằng một."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\n\nfunction Station({name,units,onMove}) {\n  return <section aria-label={name}>\n    <p>{name} {units}</p>\n    <button disabled={!units} onClick={onMove}>Chuyển {name}</button>\n  </section>;\n}\nexport default function App() {\n  const [north,setNorth] = useState(2);\n  const [south] = useState(1);\n  return <main>\n    <Station name=\"Bắc\" units={north} onMove={() => setNorth(north-1)} />\n    <Station name=\"Nam\" units={south} onMove={() => setNorth(north+1)} />\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\n\nfunction Station({name,units,onMove}) {\n  return <section aria-label={name}>\n    <p>{name} {units}</p>\n    <button disabled={!units} onClick={onMove}>Chuyển {name}</button>\n  </section>;\n}\nexport default function App() {\n  const [north,setNorth] = useState(2);\n  const south = 3 - north;\n  return <main>\n    <Station name=\"Bắc\" units={north} onMove={() => setNorth(north-1)} />\n    <Station name=\"Nam\" units={south} onMove={() => setNorth(north+1)} />\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>There are three vehicles in total, yet after a transfer only two can be counted. <code>north</code> goes down while <code>south</code> is a <code>useState(1)</code> with no setter, so it stays 1 forever.</p><p>The task gives an invariant (something always true): north + south = 3. Knowing one gives the other, so store only <code>north</code> and compute <code>const south = 3 - north</code>. Both buttons adjust <code>north</code>: moving from north subtracts, moving from south adds.</p><pre><code>export default function App() {\n  const [north,setNorth] = useState(2);\n  const south = 3 - north;\n  return &lt;main&gt;\n    &lt;Station name=\"Bắc\" units={north} onMove={() =&gt; setNorth(north-1)} /&gt;\n    &lt;Station name=\"Nam\" units={south} onMove={() =&gt; setNorth(north+1)} /&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> start 2 and 1. \"Chuyển Bắc\": <code>north</code> 1, <code>south</code> 2. Again: 0 and 3, the north button disabled by <code>!units</code>. From the start, \"Chuyển Nam\" gives 3 and 0.</p><p><b>Wrong fix:</b> <code>const south = north</code> makes both stations equal, total 4 from the first screen. Adding <code>setSouth</code> and calling two setters per button works, but the total is right only as long as you remember both everywhere; the source check forbids a second <code>useState</code>.</p><p>If vehicles could later sit in a repair bay, neither north nor south, the invariant breaks, and only then do you need to store both.</p>",
+      "solutionExplanationHtmlVi": "<p>Ba xe tất cả, mà sau khi chuyển chỉ đếm được hai. <code>north</code> giảm còn <code>south</code> là <code>useState(1)</code> không có hàm set, nên mãi là 1.</p><p>Đề cho một bất biến (điều luôn đúng): Bắc + Nam = 3. Biết một số là biết số kia, nên chỉ lưu <code>north</code> và tính <code>const south = 3 - north</code>. Hai nút chỉ cần chỉnh <code>north</code>: chuyển từ Bắc thì trừ, chuyển từ Nam thì cộng.</p><pre><code>export default function App() {\n  const [north,setNorth] = useState(2);\n  const south = 3 - north;\n  return &lt;main&gt;\n    &lt;Station name=\"Bắc\" units={north} onMove={() =&gt; setNorth(north-1)} /&gt;\n    &lt;Station name=\"Nam\" units={south} onMove={() =&gt; setNorth(north+1)} /&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> đầu 2 và 1. \"Chuyển Bắc\": <code>north</code> 1, <code>south</code> 2. Bấm nữa: 0 và 3, nút Bắc khoá vì <code>!units</code>. Từ đầu bấm \"Chuyển Nam\": 3 và 0.</p><p><b>Sửa nhầm:</b> <code>const south = north</code>, hai trạm giống nhau, tổng 4 ngay từ đầu. Thêm <code>setSouth</code> rồi mỗi nút gọi hai lệnh thì chạy được, nhưng tổng đúng chỉ nhờ bạn nhớ viết đủ cả hai ở mọi nơi; phép kiểm đọc mã không cho <code>useState</code> thứ hai.</p><p>Nếu về sau xe có thể vào bãi sửa (không ở Bắc cũng không ở Nam) thì bất biến hết đúng, và lúc đó mới cần lưu cả hai.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "section p",
+            "mongDoi": [
+              "Bắc 1",
+              "Nam 2"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Order section p Bắc 1 / Nam 2",
+              "vi": "Bấm button → Thứ tự section p Bắc 1 / Nam 2"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "section:first-child button",
+            "thuocTinh": "disabled",
+            "giaTri": true,
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button → Property section:first-child button disabled true",
+              "vi": "Bấm button → Bấm button → Thuộc tính section:first-child button disabled true"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "section p",
+            "mongDoi": [
+              "Bắc 3",
+              "Nam 0"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Order section p Bắc 3 / Nam 0",
+              "vi": "Bấm button #2 → Thứ tự section p Bắc 3 / Nam 0"
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "khop": "useState\\s*\\([\\s\\S]*useState\\s*\\(",
+            "phuDinh": true,
+            "tep": "src/App.jsx",
+            "truoc": [],
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Mirroring north makes the total vary with each click. The hidden departure from Nam expects three in Bắc and zero in Nam.|||Nếu lấy north làm số xe phía Nam thì tổng đổi theo cú bấm. Ca kiểm ẩn đi từ Nam mong đợi Bắc ba và Nam không."
+        },
+        {
+          "loi": "Check an empty station. A second departure from Bắc leaves zero, so Station disables its button and Nam can still send vehicles back. The vehicle count at one station determines how many vehicles must be waiting at the other station.|||Kiểm trạm rỗng. Lần đi thứ hai từ Bắc còn không nên Station khóa nút và Nam vẫn có thể chuyển xe về. Khi biết số xe trạm Bắc và tổng số xe, điều phối viên có thể tính chính xác số xe đang chờ ở trạm Nam."
+        }
+      ]
+    },
+    {
+      "title": "Extracting the rehearsal scene display",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Refactoring",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Extracting the rehearsal scene display</b> · Refactoring</p><h4>Situation</h4>\n<p>A stage manager wants to move the scene display to a separate screen. The controls must still advance and restart the rehearsal.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Render Screen using its scene prop. Keep Cue and the restart button as siblings of Screen.</li><li>Start at Cảnh 1. Tiếp adds one and Từ đầu restores one.</li></ol>\n<h4>Example action and result</h4>\n<p>Click Tiếp twice. The heading reads Cảnh 3.</p>\n<h4>Notes</h4>\n<p>Keep state in App. Screen must only read props, and Cue must call the supplied handler.</p>",
+      "problemHtmlVi": "<p><b>Tách màn hình hiển thị cảnh tập</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Quản lý sân khấu muốn chuyển hiển thị cảnh sang màn hình riêng. Nút điều khiển vẫn phải chuyển cảnh và bắt đầu lại.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Vẽ Screen bằng prop scene. Giữ Cue và nút bắt đầu lại ngang hàng với Screen.</li><li>Bắt đầu Cảnh 1. Tiếp cộng một và Từ đầu khôi phục một.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người điều khiển bấm “Tiếp” hai lần. Tiêu đề chuyển từ “Cảnh 1” sang “Cảnh 3”.</p>\n<h4>Lưu ý</h4>\n<p>Giữ state ở App. Screen chỉ đọc props và Cue phải gọi hàm được truyền.</p>",
+      "inputSpec": "Click Tiếp twice.|||Người điều khiển bấm “Tiếp” hai lần.",
+      "outputSpec": "The heading reads Cảnh 3.|||Tiêu đề chuyển từ “Cảnh 1” sang “Cảnh 3”.",
+      "constraints": "Keep state in App. Screen must only read props, and Cue must call the supplied handler.|||Giữ state ở App. Screen chỉ đọc props và Cue phải gọi hàm được truyền.",
+      "examplesJson": [
+        {
+          "input": "Click Tiếp twice.|||Người điều khiển bấm “Tiếp” hai lần.",
+          "output": "The heading reads Cảnh 3.|||Tiêu đề chuyển từ “Cảnh 1” sang “Cảnh 3”.",
+          "explanation": "Replace the inline heading with the component and pass the current value. This keeps presentation separate from the rehearsal controls.|||Thay tiêu đề tại chỗ bằng component và truyền giá trị hiện tại. Như vậy phần trình bày tách khỏi nút điều khiển tập."
+        }
+      ],
+      "hintsJson": [
+        "Identify the two commands that write the scene number. They both need to affect the same display, which makes App the common owner.|||Xác định hai lệnh ghi số cảnh. Cả hai cần tác động cùng màn hình nên App là chủ chung.",
+        "Check the existing Screen contract. Its heading already has the desired format and reads the numeric scene prop directly.|||Kiểm hợp đồng Screen sẵn có. Tiêu đề đã có đúng định dạng và đọc trực tiếp prop scene dạng số."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\n\nfunction Cue({onNext}) {\n  return <button onClick={onNext}>Tiếp</button>;\n}\nfunction Screen({scene}) {\n  return <h2>Cảnh {scene}</h2>;\n}\nexport default function App() {\n  const [scene,setScene] = useState(1);\n  return <main>\n    <Cue onNext={() => setScene(n => n+1)} />\n    <h2>Cảnh {scene}</h2>\n    <button onClick={() => setScene(1)}>Từ đầu</button>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\n\nfunction Cue({onNext}) {\n  return <button onClick={onNext}>Tiếp</button>;\n}\nfunction Screen({scene}) {\n  return <h2>Cảnh {scene}</h2>;\n}\nexport default function App() {\n  const [scene,setScene] = useState(1);\n  return <main>\n    <Cue onNext={() => setScene(n => n+1)} />\n    <Screen scene={scene} />\n    <button onClick={() => setScene(1)}>Từ đầu</button>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>This is not a bug fix: the \"Cảnh\" heading moves into a <code>Screen</code> component. The question to settle first: where does the state live after the split?</p><p>Three things use <code>scene</code>: the \"Tiếp\" button (through <code>Cue</code>), the screen, and \"Từ đầu\". So it stays in <code>App</code>, their common parent. <code>Screen</code> only receives the number as a prop and draws it. In <code>App</code>, replace the <code>h2</code> with <code>&lt;Screen scene={scene} /&gt;</code>.</p><pre><code>export default function App() {\n  const [scene,setScene] = useState(1);\n  return &lt;main&gt;\n    &lt;Cue onNext={() =&gt; setScene(n =&gt; n+1)} /&gt;\n    &lt;Screen scene={scene} /&gt;\n    &lt;button onClick={() =&gt; setScene(1)}&gt;Từ đầu&lt;/button&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> \"Cảnh 1\". \"Tiếp\" twice: <code>App</code> holds 3 and <code>Screen</code> receives 3. \"Từ đầu\" sets 1, and \"Tiếp\" gives 2.</p><p><b>Wrong fix:</b> <code>&lt;Screen scene={1} /&gt;</code>. It looks right on load, but \"Tiếp\" leaves the screen frozen although state changes; only clicking reveals it. Another common one: letting <code>Screen</code> keep <code>useState(scene)</code>. <code>useState</code> reads its argument on the <b>first</b> render only, so the screen freezes too.</p><p>After extracting, repeat the same actions as before: a good refactor is one the user cannot notice.</p>",
+      "solutionExplanationHtmlVi": "<p>Bài này không sửa lỗi mà chuyển tiêu đề \"Cảnh\" sang component <code>Screen</code>. Câu hỏi cần trả lời trước: state ở đâu sau khi tách?</p><p><code>scene</code> được ba thứ dùng: nút \"Tiếp\" (qua <code>Cue</code>), màn hình, và nút \"Từ đầu\". Vậy nó ở lại <code>App</code>, cha chung. <code>Screen</code> chỉ nhận số qua prop và vẽ. Trong <code>App</code>, thay thẻ <code>h2</code> bằng <code>&lt;Screen scene={scene} /&gt;</code>.</p><pre><code>export default function App() {\n  const [scene,setScene] = useState(1);\n  return &lt;main&gt;\n    &lt;Cue onNext={() =&gt; setScene(n =&gt; n+1)} /&gt;\n    &lt;Screen scene={scene} /&gt;\n    &lt;button onClick={() =&gt; setScene(1)}&gt;Từ đầu&lt;/button&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> \"Cảnh 1\". \"Tiếp\" hai lần: <code>App</code> đếm 3, <code>Screen</code> nhận 3. \"Từ đầu\" đặt 1, \"Tiếp\" ra 2.</p><p><b>Sửa nhầm:</b> <code>&lt;Screen scene={1} /&gt;</code>. Trông đúng lúc mới mở, nhưng bấm \"Tiếp\" màn hình đứng yên dù state đã đổi. Phải bấm mới lộ. Một lỗi hay gặp khác: cho <code>Screen</code> tự giữ <code>useState(scene)</code>. <code>useState</code> chỉ đọc giá trị truyền vào ở <b>lần đầu</b>, nên màn hình cũng đứng yên.</p><p>Sau khi tách, hãy chạy lại đúng những thao tác cũ: refactor tốt là người dùng không nhận ra gì.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "ma-nguon",
+            "khop": "<Screen\\s+scene=\\{scene\\}",
+            "phuDinh": false,
+            "tep": "src/App.jsx",
+            "truoc": [],
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "h2",
+            "giaTri": "Cảnh 3",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button → Text h2 Cảnh 3",
+              "vi": "Bấm button → Bấm button → Chữ h2 Cảnh 3"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "h2",
+            "giaTri": "Cảnh 2",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Click button #2 → Click button → Text h2 Cảnh 2",
+              "vi": "Bấm button → Bấm button → Bấm button #2 → Bấm button → Chữ h2 Cảnh 2"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Passing the initial number always displays Cảnh 1. The hidden check after a reset and another advance catches the fixed prop.|||Truyền số ban đầu luôn hiện Cảnh 1. Ca kiểm ẩn sau đặt lại rồi chuyển tiếp bắt prop cố định."
+        },
+        {
+          "loi": "Trace two increments, a reset and one more increment. Screen should receive two, three, one and two on the successive renders. The controls never need to read the heading back. The heading should still respond when a stage manager starts again halfway through the rehearsal.|||Khi người điều khiển bấm Tiếp hai lần, bấm Từ đầu rồi bấm Tiếp, Screen lần lượt nhận các số 2, 3, 1 và 2. Khi quản lý bắt đầu lại giữa buổi tập, tiêu đề phải trở về cảnh đầu tiên."
+        }
+      ]
+    },
+    {
+      "title": "A shared seat limit for two passenger groups",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Ticket",
+        "requirements"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "requirements",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A shared seat limit for two passenger groups</b> · Ticket</p><h4>Situation</h4>\n<p>A guide asks for a capacity limit on a shuttle. The current controls can reserve more seats than the shuttle contains.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> Page entry point.</p>\n<p><code>src/components/Workspace.jsx</code> The Workspace component, part of the screen.</p>\n<p><code>src/components/Frame.jsx</code> The Frame component, part of the screen.</p>\n<p><code>src/components/Instructions.jsx</code> The Instructions component, part of the screen.</p>\n<p><code>src/lib/notice.js</code> Shift instructions.</p>\n<p><b>Three seats per group or per vehicle?</b><br>Three across both groups together.</p>\n<h4>What to do</h4>\n<ol><li>Keep both group counts. Show remaining seats in Còn and disable both add buttons when full.</li><li>Start with one adult and no children. Each click adds one passenger to its own group.</li></ol>\n<h4>Example action and result</h4>\n<p>Click Thêm Nhỏ twice. The result is Lớn 1, Nhỏ 2, Còn 0.</p>\n<h4>Notes</h4>\n<p>Keep the existing groups and use the shared capacity of three seats.</p>",
+      "problemHtmlVi": "<p><b>Giới hạn ghế chung cho hai nhóm khách</b> · Phiếu việc</p><h4>Tình huống</h4>\n<p>Hướng dẫn viên muốn giới hạn sức chứa xe. Nút hiện tại có thể đặt quá số ghế.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Điểm vào của trang.</p>\n<p><code>src/components/Workspace.jsx</code> Component Workspace, một phần của giao diện.</p>\n<p><code>src/components/Frame.jsx</code> Component Frame, một phần của giao diện.</p>\n<p><code>src/components/Instructions.jsx</code> Component Instructions, một phần của giao diện.</p>\n<p><code>src/lib/notice.js</code> Nội dung hướng dẫn của ca trực.</p>\n<p><b>Ba ghế mỗi nhóm hay mỗi xe?</b><br>Ba ghế tính chung cả hai nhóm.</p>\n<h4>Việc cần làm</h4>\n<ol><li>Giữ số của hai nhóm. Hiện ghế còn trong Còn và khóa hai nút thêm khi đầy.</li><li>Bắt đầu một người lớn và không trẻ. Mỗi cú bấm thêm một khách vào đúng nhóm.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Hướng dẫn viên bấm “Thêm Nhỏ” hai lần. Bảng báo một người lớn, hai trẻ em và không còn chỗ.</p>\n<h4>Lưu ý</h4>\n<p>Giữ các nhóm có sẵn và dùng sức chứa chung ba ghế.</p>",
+      "inputSpec": "Click Thêm Nhỏ twice.|||Hướng dẫn viên bấm “Thêm Nhỏ” hai lần.",
+      "outputSpec": "The result is Lớn 1, Nhỏ 2, Còn 0.|||Bảng báo một người lớn, hai trẻ em và không còn chỗ.",
+      "constraints": "Keep the existing groups and use the shared capacity of three seats.|||Giữ các nhóm có sẵn và dùng sức chứa chung ba ghế.",
+      "examplesJson": [
+        {
+          "input": "Click Thêm Nhỏ twice.|||Hướng dẫn viên bấm “Thêm Nhỏ” hai lần.",
+          "output": "The result is Lớn 1, Nhỏ 2, Còn 0.|||Bảng báo một người lớn, hai trẻ em và không còn chỗ.",
+          "explanation": "Compare the sum with the seat limit. One adult and two children fill all three seats even though neither group reaches three alone.|||So tổng với giới hạn ghế. Một người lớn và hai trẻ lấp đủ ba ghế dù riêng từng nhóm chưa tới ba."
+        }
+      ],
+      "hintsJson": [
+        "Ask whether the limit belongs to a group or the entire vehicle. The answer makes both counters relevant to each add button.|||Hỏi giới hạn thuộc nhóm hay cả xe. Câu trả lời khiến cả hai số đếm đều liên quan tới từng nút thêm.",
+        "Find the common owner. App already knows both counts and can compute the total before sending a flag down to each group.|||Tìm chủ chung. App đã biết hai số đếm và tính được tổng trước khi truyền cờ xuống từng nhóm."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Workspace } from './components/Workspace';\nimport { Frame } from './components/Frame';\nimport { notice } from './lib/notice';\n\nexport default function App() {\n  return (\n    <Frame notice={notice}>\n      <Workspace />\n    </Frame>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Workspace.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nfunction Group({name,count,onJoin,full}) {\n  return <section aria-label={name}>\n    <p>{name} {count}</p>\n    <button disabled={full} onClick={onJoin}>Thêm {name}</button>\n  </section>;\n}\nexport function Workspace() {\n  const [adults,setAdults] = useState(1);\n  const [children,setChildren] = useState(0);\n  const full = false;\n  return <main>\n    <h2>Chi tiết</h2>\n    <Group name=\"Lớn\" count={adults} onJoin={() => setAdults(adults+1)} full={full} />\n    <Group name=\"Nhỏ\" count={children} onJoin={() => setChildren(children+1)} full={full} />\n    <p>Còn {3-adults-children}</p>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Frame.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Instructions } from './Instructions';\nexport function Frame({ notice, children }) {\n  return (\n    <>\n      <header id=\"start\">\n        <h1>{notice.header}</h1>\n        <span>{notice.summary}</span>\n        <a href=\"#work\">Đến nội dung</a>\n      </header>\n      <div id=\"work\" role=\"region\" aria-label={notice.area}>\n        {children}\n      </div>\n      <Instructions text={notice.help} area={notice.area} />\n      <footer aria-label=\"Thông tin cuối trang\">\n        <small>{notice.footer}</small>\n        <span>{notice.header}</span>\n      </footer>\n    </>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Instructions.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function Instructions({text, area}) {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <span>{area}</span>\n      <span>{text}</span>\n      <a href=\"#start\">Về đầu trang</a>\n    </aside>\n  );\n}\n"
+        },
+        {
+          "name": "src/lib/notice.js",
+          "language": "javascript",
+          "code": "export const notice = {\n  header: 'Điều phối',\n  summary: 'Xe nhỏ',\n  area: 'Đặt chỗ',\n  help: 'Kiểm tra chỗ trống',\n  footer: 'Hết lượt'\n};\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Workspace } from './components/Workspace';\nimport { Frame } from './components/Frame';\nimport { notice } from './lib/notice';\n\nexport default function App() {\n  return (\n    <Frame notice={notice}>\n      <Workspace />\n    </Frame>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Workspace.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nfunction Group({name,count,onJoin,full}) {\n  return <section aria-label={name}>\n    <p>{name} {count}</p>\n    <button disabled={full} onClick={onJoin}>Thêm {name}</button>\n  </section>;\n}\nexport function Workspace() {\n  const [adults,setAdults] = useState(1);\n  const [children,setChildren] = useState(0);\n  const full = adults + children >= 3;\n  return <main>\n    <h2>Chi tiết</h2>\n    <Group name=\"Lớn\" count={adults} onJoin={() => setAdults(adults+1)} full={full} />\n    <Group name=\"Nhỏ\" count={children} onJoin={() => setChildren(children+1)} full={full} />\n    <p>Còn {3-adults-children}</p>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Frame.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Instructions } from './Instructions';\nexport function Frame({ notice, children }) {\n  return (\n    <>\n      <header id=\"start\">\n        <h1>{notice.header}</h1>\n        <span>{notice.summary}</span>\n        <a href=\"#work\">Đến nội dung</a>\n      </header>\n      <div id=\"work\" role=\"region\" aria-label={notice.area}>\n        {children}\n      </div>\n      <Instructions text={notice.help} area={notice.area} />\n      <footer aria-label=\"Thông tin cuối trang\">\n        <small>{notice.footer}</small>\n        <span>{notice.header}</span>\n      </footer>\n    </>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Instructions.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function Instructions({text, area}) {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <span>{area}</span>\n      <span>{text}</span>\n      <a href=\"#start\">Về đầu trang</a>\n    </aside>\n  );\n}\n"
+        },
+        {
+          "name": "src/lib/notice.js",
+          "language": "javascript",
+          "code": "export const notice = {\n  header: 'Điều phối',\n  summary: 'Xe nhỏ',\n  area: 'Đặt chỗ',\n  help: 'Kiểm tra chỗ trống',\n  footer: 'Hết lượt'\n};\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The vehicle has three seats, yet four guests can be booked. <code>full</code> is hardcoded <code>false</code>, so no button ever disables. The ticket settles it: three seats <b>shared</b> by both groups.</p><p>A shared limit means the condition adds the two counts: <code>adults + children &gt;= 3</code>. It is a derived value, computed on each render from the two existing states and passed to both <code>Group</code>s.</p><pre><code>export default function App() {\n  const [adults,setAdults] = useState(1);\n  const [children,setChildren] = useState(0);\n  const full = adults + children &gt;= 3;\n  return &lt;main&gt;\n    &lt;Group name=\"Lớn\" count={adults} onJoin={() =&gt; setAdults(adults+1)} full={full} /&gt;\n    &lt;Group name=\"Nhỏ\" count={children} onJoin={() =&gt; setChildren(children+1)} full={full} /&gt;\n    &lt;p&gt;Còn {3-adults-children}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> 1 adult, 0 children, \"Còn 2\". \"Thêm Nhỏ\": 1 + 1 = 2, not full. \"Thêm Nhỏ\" again: 3, <code>full</code> is true, both buttons disable, \"Còn 0\".</p><p><b>Wrong fix:</b> <code>adults &gt;= 3 || children &gt;= 3</code>. That is three seats <b>per group</b>, so the vehicle takes six. Pressing a single button hardly tells them apart; the check adds one guest to each group and looks at whether the button is disabled.</p><p>When a requirement says \"at most N\", ask \"N of what?\" before coding. In real systems a disabled button is only a convenience: the server must check capacity, since two people can book the last seat at once.</p><h4>Change summary</h4><p>Added a shared capacity check.<br>Kept the adult and child counts separate.<br>Disabled both controls when full.<br>Verified one adult and two children fill the vehicle.</p>",
+      "solutionExplanationHtmlVi": "<p>Xe có ba ghế mà đặt được bốn khách. <code>full</code> đang là <code>false</code> cứng, nên không nút nào khoá. Phiếu việc đã chốt: ba ghế <b>tính chung</b> hai nhóm.</p><p>Vì giới hạn chung, điều kiện phải cộng hai số: <code>adults + children &gt;= 3</code>. Đây là giá trị suy ra, tính mỗi lần vẽ từ hai state có sẵn rồi đưa xuống cả hai <code>Group</code>.</p><pre><code>export default function App() {\n  const [adults,setAdults] = useState(1);\n  const [children,setChildren] = useState(0);\n  const full = adults + children &gt;= 3;\n  return &lt;main&gt;\n    &lt;Group name=\"Lớn\" count={adults} onJoin={() =&gt; setAdults(adults+1)} full={full} /&gt;\n    &lt;Group name=\"Nhỏ\" count={children} onJoin={() =&gt; setChildren(children+1)} full={full} /&gt;\n    &lt;p&gt;Còn {3-adults-children}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> 1 lớn, 0 nhỏ, \"Còn 2\". \"Thêm Nhỏ\": 1 + 1 = 2, chưa đầy. \"Thêm Nhỏ\" nữa: 3, <code>full</code> đúng, cả hai nút khoá, \"Còn 0\".</p><p><b>Sửa nhầm:</b> <code>adults &gt;= 3 || children &gt;= 3</code>. Đó là ba ghế <b>cho mỗi nhóm</b>, xe chở được sáu người. Thử chỉ bấm một nút thì không phân biệt được lắm; ca kiểm thêm mỗi nhóm một khách rồi xem nút đã khoá chưa.</p><p>Khi đề nói \"tối đa N\", hỏi lại \"N của cái gì?\" trước khi viết. Ngoài đời, khoá nút chỉ là tiện cho người dùng; máy chủ vẫn phải kiểm sức chứa, vì hai người có thể đặt ghế cuối cùng lúc.</p><h4>Mô tả thay đổi</h4><p>Thêm kiểm sức chứa chung.<br>Giữ số người lớn và trẻ riêng.<br>Khóa cả hai nút khi đầy.<br>Xác nhận một người lớn và hai trẻ lấp đầy xe.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "main > p",
+            "giaTri": "Còn 2",
+            "truoc": [],
+            "moTa": {
+              "en": "Text main > p Còn 2",
+              "vi": "Chữ main > p Còn 2"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "main > p",
+            "giaTri": "Còn 0",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Click button #2 → Text main > p Còn 0",
+              "vi": "Bấm button #2 → Bấm button #2 → Chữ main > p Còn 0"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "button",
+            "thuocTinh": "disabled",
+            "giaTri": true,
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #2 → Property button disabled true",
+              "vi": "Bấm button → Bấm button #2 → Thuộc tính button disabled true"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking each group separately leaves both buttons enabled for a mixed group. The hidden mixed booking check catches that limit error.|||Kiểm từng nhóm riêng để cả hai nút hoạt động khi nhóm hỗn hợp đầy. Ca kiểm ẩn đặt hỗn hợp bắt lỗi giới hạn này."
+        },
+        {
+          "loi": "Check both buttons after filling the last seat. The shared flag disables them together, and the remaining count is still calculated from the groups. One spare seat belongs to the entire vehicle, so either group may use it.|||Kiểm hai nút sau khi lấp ghế cuối. Cờ chung khóa cả hai, còn số ghế trống vẫn tính từ hai nhóm. Ghế cuối cùng thuộc về cả xe nên hành khách ở nhóm nào cũng có thể sử dụng."
+        }
+      ]
+    }
+  ]
+}

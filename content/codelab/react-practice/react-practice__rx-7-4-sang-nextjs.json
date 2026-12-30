@@ -1,0 +1,357 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-7-4-sang-nextjs",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-7-4-sang-nextjs"
+  },
+  "exercises": [
+    {
+      "title": "Build a product link from its slug",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Build a product link from its slug</b> · Warm-up</p><h4>Situation</h4>\n<p>A catalog uses a short name in each URL. Both product cards currently open the catalog root.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show the path /items/ followed by the slug.</li></ol>\n<h4>Example action and result</h4>\n<p>The user enters giay in Tên ngắn. The paragraph changes from /items/muc to /items/giay.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Tạo liên kết sản phẩm theo slug</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Danh mục dùng tên ngắn trong URL. Cả hai thẻ hiện mở trang gốc.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện đường dẫn /items/ nối với slug.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng nhập giay vào ô “Tên ngắn”. Dòng chữ đổi từ /items/muc sang /items/giay.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user enters giay in Tên ngắn.|||Người dùng nhập giay vào ô “Tên ngắn”.",
+      "outputSpec": "The paragraph changes from /items/muc to /items/giay.|||Dòng chữ đổi từ /items/muc sang /items/giay.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user enters giay in Tên ngắn.|||Người dùng nhập giay vào ô “Tên ngắn”.",
+          "output": "The paragraph changes from /items/muc to /items/giay.|||Dòng chữ đổi từ /items/muc sang /items/giay.",
+          "explanation": "Start with slug set to \"muc\". The first calculation gives /items/muc. When the user edits Tên ngắn, onChange reads the new text.|||Ban đầu slug bằng \"muc\" nên phép tính đầu cho /items/muc. Khi người dùng sửa ô “Tên ngắn”, onChange đọc chữ mới."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the suffix of the path because that is what distinguishes products.|||Bạn xem phần cuối đường dẫn vì nó phân biệt sản phẩm.",
+        "The slug is a URL segment chosen by the catalog. Both provided strings are already safe to insert in that segment.|||Slug là đoạn URL do danh mục chọn. Hai chuỗi đã cho đều dùng được trong đoạn đó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [slug, setValue] = React.useState(\"muc\");\n  const result = '/items';\n  return <main>\n    <label>Tên ngắn<input value={slug} onChange={e=>setValue(e.target.value)} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [slug, setValue] = React.useState(\"muc\");\n  const result = '/items/'+slug;\n  return <main>\n    <label>Tên ngắn<input value={slug} onChange={e=>setValue(e.target.value)} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Both cards open the root <code>/items</code> page: the part that tells products apart, the <b>slug</b> (short name in the address), is never appended.</p><p>Join <code>'/items/' + slug</code>. The trailing <code>/</code> in the first string is the piece most often lost.</p><pre><code>export default function App() {\n  const [slug, setValue] = React.useState(\"muc\");\n  const result = '/items/'+slug;\n  return &lt;main&gt;\n    &lt;label&gt;Tên ngắn&lt;input value={slug} onChange={e=&gt;setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> <code>slug</code> = \"muc\" → \"/items/muc\". Type \"giay\" → \"/items/giay\". Empty → \"/items/\", worth noticing: a real app should not build a link without a slug.</p><p><b>Wrong fix:</b> hardcoding \"/items/muc\". Right for the first value, never changes. And <code>'/items' + slug</code> gives \"/itemsmuc\".</p><p>A slug containing spaces or <code>?</code> needs <code>encodeURIComponent(slug)</code>; usually slugs are cleaned when the product is created. In Next.js this string goes into <code>&lt;Link href=...&gt;</code>, and the folder <code>app/items/[slug]</code> receives it.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai thẻ cùng mở trang gốc <code>/items</code>: phần phân biệt sản phẩm này với sản phẩm kia, <b>slug</b> (tên ngắn trong địa chỉ), không được nối vào.</p><p>Ghép <code>'/items/' + slug</code>. Dấu <code>/</code> cuối trong chuỗi trước là chỗ hay rơi nhất.</p><pre><code>export default function App() {\n  const [slug, setValue] = React.useState(\"muc\");\n  const result = '/items/'+slug;\n  return &lt;main&gt;\n    &lt;label&gt;Tên ngắn&lt;input value={slug} onChange={e=&gt;setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> <code>slug</code> = \"muc\" → \"/items/muc\". Gõ \"giay\" → \"/items/giay\". Xoá trống → \"/items/\", đáng để ý: ứng dụng thật nên không tạo liên kết khi chưa có slug.</p><p><b>Sửa nhầm:</b> viết cứng \"/items/muc\". Đúng với giá trị đầu, gõ gì cũng không đổi. Còn <code>'/items' + slug</code> cho \"/itemsmuc\".</p><p>Slug có dấu cách hay dấu <code>?</code> cần <code>encodeURIComponent(slug)</code>; thường thì slug được làm sạch từ lúc tạo sản phẩm. Trong Next.js, chuỗi này đưa vào <code>&lt;Link href=...&gt;</code>, và thư mục <code>app/items/[slug]</code> là nơi nhận nó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "/items/muc",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p /items/muc",
+              "vi": "Chữ p /items/muc"
+            }
+          },
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "/items/giay",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "giay"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type giay input → Text p /items/giay",
+              "vi": "Gõ giay input → Chữ p /items/giay"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The fixed suffix passes the first visit but sends the second shopper to the wrong item.|||Hậu tố cố định qua lượt đầu nhưng đưa khách thứ hai đến sai sản phẩm."
+        },
+        {
+          "loi": "When React calls App again, it reads \"giay\" from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives /items/giay.|||Khi React gọi lại App, hàm đọc \"giay\" từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho /items/giay."
+        }
+      ]
+    },
+    {
+      "title": "Next.js page segments and client boundaries",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Next.js page segments and client boundaries</b> · Code reading</p><h4>Situation</h4>\n<p>A catalog uses a short name in each URL. Both product cards currently open the catalog root.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The folder is app/news/[slug]/page.jsx and slug is tet. The URL is /news/tet.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Đọc đoạn đường dẫn và ranh giới phía khách trong Next.js</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Danh mục dùng tên ngắn trong URL. Cả hai thẻ hiện mở trang gốc.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Thư mục là app/news/[slug]/page.jsx và slug là tet. URL là /news/tet.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "The folder is app/news/[slug]/page.jsx and slug is tet.|||Thư mục là app/news/[slug]/page.jsx và slug là tet.",
+      "outputSpec": "The URL is /news/tet.|||URL là /news/tet.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "The folder is app/news/[slug]/page.jsx and slug is tet.|||Thư mục là app/news/[slug]/page.jsx và slug là tet.",
+          "output": "The URL is /news/tet.|||URL là /news/tet.",
+          "explanation": "The filter uses state and click handlers. A server page can render a client child with serializable props.|||Bộ lọc dùng state và sự kiện bấm. Trang phía máy chủ có thể render con phía khách với props tuần tự hóa được."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the directory names in App Router first. Next.js 15 uses brackets for dynamic segments. The examples model the resulting paths and module placement.|||Bạn xem tên thư mục App Router trước. Next.js 15 dùng ngoặc vuông cho đoạn động. Hai ví dụ mô phỏng đường dẫn và vị trí module.",
+        "The app directory and page filename are conventions. Only the middle folders contribute URL segments.|||Thư mục app và tên tệp page là quy ước. Chỉ thư mục ở giữa góp đoạn URL."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 d items/muc / items/muc\nq2 c client / client\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>slice(1,-1)</code> drops the first (<code>app</code>) and last (<code>page.jsx</code>), leaving <code>['items','[slug]']</code>; joining and replacing <code>[slug]</code> gives <code>items/muc</code>.</p><ul><li>\"items/[slug]\" forgets to substitute.</li><li>\"app/items/muc\" treats the <code>app</code> folder as a URL segment.</li><li>\"items/muc/page\" assumes the file name <code>page</code> enters the URL.</li></ul><p>That is the App Router convention: folders make path segments, square brackets a dynamic segment, and <code>page.jsx</code> only marks that the segment has a page.</p><p>Question 2: <code>files.Filter</code> is <code>'client'</code>. The filter has state and <code>onClick</code>, which only work in the browser.</p><ul><li>\"server\" takes <code>Page</code>'s value.</li><li>\"static\" is not in the object.</li><li>\"both\" assumes one file can run interactively in both places.</li></ul><p>The page stays on the server and renders <code>Filter</code> as a child; only the clickable part ships JavaScript.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>slice(1,-1)</code> bỏ phần tử đầu (<code>app</code>) và cuối (<code>page.jsx</code>), còn <code>['items','[slug]']</code>; nối lại và thay <code>[slug]</code> được <code>items/muc</code>.</p><ul><li>\"items/[slug]\" quên thay giá trị.</li><li>\"app/items/muc\" tưởng thư mục <code>app</code> là một đoạn địa chỉ.</li><li>\"items/muc/page\" tưởng tên tệp <code>page</code> cũng vào URL.</li></ul><p>Đó đúng là quy ước App Router: thư mục tạo đoạn đường dẫn, ngoặc vuông là đoạn động, <code>page.jsx</code> chỉ đánh dấu \"đoạn này có trang\".</p><p>Câu 2: <code>files.Filter</code> là <code>'client'</code>. Bộ lọc có state và <code>onClick</code>, hai thứ chỉ chạy được ở trình duyệt.</p><ul><li>\"server\" lấy giá trị của <code>Page</code>.</li><li>\"static\" không có trong object.</li><li>\"both\" tưởng một tệp tự chạy được cả hai nơi với tương tác.</li></ul><p>Trang vẫn ở phía máy chủ và render <code>Filter</code> như con; chỉ phần cần bấm mới gửi mã JavaScript xuống.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const segments=['app','items','[slug]','page.jsx'];\nsegments.slice(1,-1).join('/').replace('[slug]','muc')</code></pre><p>Which path below the root matches slug muc? / Đường dẫn nào dưới gốc khớp slug muc?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "items/[slug] / items/[slug]"
+              },
+              {
+                "ma": "b",
+                "noiDung": "app/items/muc / app/items/muc"
+              },
+              {
+                "ma": "c",
+                "noiDung": "items/muc/page / items/muc/page"
+              },
+              {
+                "ma": "d",
+                "noiDung": "items/muc / items/muc"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The app directory and page filename are conventions. Only the middle folders contribute URL segments. / Thư mục app và tên tệp page là quy ước. Chỉ thư mục ở giữa góp đoạn URL.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const files={Page:'server',Filter:'client'};\nfiles.Filter</code></pre><p>Which side owns the interactive filter? / Bộ lọc tương tác thuộc phía nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "server / server"
+              },
+              {
+                "ma": "b",
+                "noiDung": "static / static"
+              },
+              {
+                "ma": "c",
+                "noiDung": "client / client"
+              },
+              {
+                "ma": "d",
+                "noiDung": "both / both"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The filter uses state and click handlers. A server page can render a client child with serializable props. / Bộ lọc dùng state và sự kiện bấm. Trang phía máy chủ có thể render con phía khách với props tuần tự hóa được.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The fixed suffix passes the first visit but sends the second shopper to the wrong item.|||Hậu tố cố định qua lượt đầu nhưng đưa khách thứ hai đến sai sản phẩm."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The folder is app/news/[slug]/page.jsx and slug is tet. The URL is /news/tet. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Thư mục là app/news/[slug]/page.jsx và slug là tet. URL là /news/tet. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Move a filter into a Next.js client component",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 21,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Move a filter into a Next.js client component</b> · Local lab</p><h4>Situation</h4>\n<p>The migration team moved a catalog to App Router. The build rejects a hook in the server page.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>app/layout.jsx</code> Supplies the rules or test data used by the screen.</p>\n<p><code>app/items/[slug]/page.jsx</code> Supplies the rules or test data used by the screen.</p>\n<p><code>app/items/[slug]/Filter.jsx</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the page on the server and put the client directive in Filter.</li><li>Toggle the stock label twice without losing the product title.</li></ol>\n<h4>Example action and result</h4>\n<p>The buyer clicks Lọc twice. The label returns to Tất cả.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Tách bộ lọc thành component phía khách trong Next.js</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Nhóm chuyển danh mục sang App Router. Bước build báo lỗi hook trong trang phía máy chủ.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>app/layout.jsx</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>app/items/[slug]/page.jsx</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>app/items/[slug]/Filter.jsx</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ trang phía máy chủ và đặt chỉ thị phía khách trong Filter.</li><li>Đổi nhãn tồn kho hai lần mà vẫn giữ tên sản phẩm.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách bấm “Lọc” hai lần. Nhãn trở về “Tất cả”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The buyer clicks Lọc twice.|||Khách bấm “Lọc” hai lần.",
+      "outputSpec": "The label returns to Tất cả.|||Nhãn trở về “Tất cả”.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The buyer clicks Lọc twice.|||Khách bấm “Lọc” hai lần.",
+          "output": "The label returns to Tất cả.|||Nhãn trở về “Tất cả”.",
+          "explanation": "Filter initializes only to false. A click changes it to true and React renders Còn hàng. The next click flips the same state back to false.|||Filter đặt only ban đầu là false. Cú bấm đổi sang true và React hiện “Còn hàng”. Cú bấm tiếp theo đổi lại false."
+        }
+      ],
+      "hintsJson": [
+        "Look at the first statement of Filter. Next.js determines the module boundary before React runs the component.|||Bạn xem câu lệnh đầu của Filter. Next.js xác định ranh giới module trước khi React chạy component.",
+        "Page awaits the route parameters and sends the slug as text. The title can be generated on the server because it needs no browser interaction.|||Page đợi tham số đường dẫn rồi gửi slug dạng chữ. Máy chủ tạo được tiêu đề vì phần đó không cần tương tác trình duyệt."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom && next build\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"next\": \"15.5.9\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport Filter from '../app/items/[slug]/Filter.jsx';\n\nexport default function App() {\n  return <Filter slug=\"muc\" />;\n}\n"
+        },
+        {
+          "name": "app/layout.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function Layout({children}) {\n  return <html lang=\"vi\"><body>{children}</body></html>;\n}\n"
+        },
+        {
+          "name": "app/items/[slug]/page.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport Filter from './Filter.jsx';\n\nexport default async function Page({params}) {\n  const {slug}=await params;\n  return <Filter slug={slug} />;\n}\n"
+        },
+        {
+          "name": "app/items/[slug]/Filter.jsx",
+          "language": "jsx",
+          "code": "// client directive\nimport React from 'react';\n\nexport default function Filter({slug}) {\n  const [only,setOnly]=React.useState(false);\n  return <main>\n    <h1>{slug}</h1>\n    <button onClick={()=>setOnly(x=>!x)}>Lọc</button>\n    <p>{only?'Còn hàng':'Tất cả'}</p>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {readFileSync} from 'node:fs';\ntest('switch twice',async()=>{\n  render(<App />);\n  const u=user();\n  await u.click(button('Lọc'));\n  expect(screen.getByText('Còn hàng')).toBeTruthy();\n  await u.click(button('Lọc'));\n  expect(screen.getByText('Tất cả')).toBeTruthy();\n  expect(screen.getByRole('heading').textContent).toBe('muc');\n});\ntest('Filter is a client module',()=>{\n  const source=readFileSync('app/items/[slug]/Filter.jsx','utf8').trimStart();\n  expect(/^(['\"])use client\\1/.test(source)).toBe(true);\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom && next build\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"next\": \"15.5.9\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport Filter from '../app/items/[slug]/Filter.jsx';\n\nexport default function App() {\n  return <Filter slug=\"muc\" />;\n}\n"
+        },
+        {
+          "name": "app/layout.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function Layout({children}) {\n  return <html lang=\"vi\"><body>{children}</body></html>;\n}\n"
+        },
+        {
+          "name": "app/items/[slug]/page.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport Filter from './Filter.jsx';\n\nexport default async function Page({params}) {\n  const {slug}=await params;\n  return <Filter slug={slug} />;\n}\n"
+        },
+        {
+          "name": "app/items/[slug]/Filter.jsx",
+          "language": "jsx",
+          "code": "'use client';\nimport React from 'react';\n\nexport default function Filter({slug}) {\n  const [only,setOnly]=React.useState(false);\n  return <main>\n    <h1>{slug}</h1>\n    <button onClick={()=>setOnly(x=>!x)}>Lọc</button>\n    <p>{only?'Còn hàng':'Tất cả'}</p>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {readFileSync} from 'node:fs';\ntest('switch twice',async()=>{\n  render(<App />);\n  const u=user();\n  await u.click(button('Lọc'));\n  expect(screen.getByText('Còn hàng')).toBeTruthy();\n  await u.click(button('Lọc'));\n  expect(screen.getByText('Tất cả')).toBeTruthy();\n  expect(screen.getByRole('heading').textContent).toBe('muc');\n});\ntest('Filter is a client module',()=>{\n  const source=readFileSync('app/items/[slug]/Filter.jsx','utf8').trimStart();\n  expect(/^(['\"])use client\\1/.test(source)).toBe(true);\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The build rejects a hook in a Server Component. In the App Router every file runs <b>on the server</b> by default, where there is no state and no click events. <code>Filter.jsx</code> calls <code>useState</code> with only a comment where the directive belongs.</p><p>Put <code>'use client';</code> on the first line of <code>Filter.jsx</code>. <code>page.jsx</code> stays: it awaits <code>params</code> (a promise in this Next.js version) and passes <code>slug</code>, a string, down.</p><pre><code>'use client';\nimport React from 'react';\n\nexport default function Filter({slug}) {\n  const [only,setOnly]=React.useState(false);\n  return &lt;main&gt;\n    &lt;h1&gt;{slug}&lt;/h1&gt;\n    &lt;button onClick={()=&gt;setOnly(x=&gt;!x)}&gt;Lọc&lt;/button&gt;\n    &lt;p&gt;{only?'Còn hàng':'Tất cả'}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> the server renders the page with <code>slug=\"muc\"</code>; the browser loads <code>Filter</code>. \"Lọc\": <code>only</code> true, \"Còn hàng\". Again: \"Tất cả\", heading unchanged.</p><p><b>Wrong fix:</b> <code>'use server'</code>. It sounds symmetrical but means something else: it marks <b>server functions</b> callable from the client; it does not make a component client-side.</p><p>Keep <code>'use client'</code> as deep as possible. On <code>page.jsx</code> it would also silence the error, but the whole page and its dependencies ship to the browser and <code>async</code> stops working. The exercise test runs in Vitest, so it does <b>not</b> catch a missing directive; only <code>next build</code> does.</p>",
+      "solutionExplanationHtmlVi": "<p>Build báo lỗi dùng hook trong Server Component. Trong App Router, mọi tệp mặc định chạy <b>ở máy chủ</b>, nơi không có state hay sự kiện bấm. <code>Filter.jsx</code> gọi <code>useState</code> mà chỉ có dòng chú thích ở chỗ chỉ thị.</p><p>Đặt <code>'use client';</code> ở dòng đầu <code>Filter.jsx</code>. <code>page.jsx</code> giữ nguyên: nó <code>await params</code> (ở bản Next.js này <code>params</code> là promise) và truyền <code>slug</code>, một chuỗi, xuống.</p><pre><code>'use client';\nimport React from 'react';\n\nexport default function Filter({slug}) {\n  const [only,setOnly]=React.useState(false);\n  return &lt;main&gt;\n    &lt;h1&gt;{slug}&lt;/h1&gt;\n    &lt;button onClick={()=&gt;setOnly(x=&gt;!x)}&gt;Lọc&lt;/button&gt;\n    &lt;p&gt;{only?'Còn hàng':'Tất cả'}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> máy chủ render trang với <code>slug=\"muc\"</code>; trình duyệt nạp <code>Filter</code>. \"Lọc\": <code>only</code> true, \"Còn hàng\". Lần nữa: \"Tất cả\", tiêu đề không đổi.</p><p><b>Sửa nhầm:</b> <code>'use server'</code>. Tên nghe đối xứng nhưng nghĩa khác hẳn: nó đánh dấu <b>hàm máy chủ</b> gọi được từ phía khách, không biến component thành phía khách.</p><p>Đặt <code>'use client'</code> càng sâu càng tốt. Gắn lên <code>page.jsx</code> cũng hết lỗi, nhưng cả trang cùng mã phụ thuộc bị gửi xuống và <code>async</code> không còn dùng được. Test trong bài chạy bằng Vitest nên <b>không</b> bắt được việc thiếu chỉ thị; phải chạy <code>next build</code> mới thấy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Moving the directive to Page would make the async page a client component. The build catches that even if the button works in isolation.|||Chuyển chỉ thị sang Page biến trang bất đồng bộ thành component phía khách. Build phát hiện lỗi dù nút hoạt động khi thử riêng."
+        },
+        {
+          "loi": "Mark the interactive module with use client before imports. Run the build to exercise the actual Next.js boundary. The unit test alone only checks the interactive behavior.|||Bạn đặt use client trước import ở module tương tác. Chạy build để kiểm ranh giới thật của Next.js. Test đơn vị chỉ kiểm hành vi tương tác."
+        }
+      ]
+    }
+  ]
+}

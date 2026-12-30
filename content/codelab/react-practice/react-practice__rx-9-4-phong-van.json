@@ -1,0 +1,337 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-9-4-phong-van",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-9-4-phong-van"
+  },
+  "exercises": [
+    {
+      "title": "Show the correct branch count",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Show the correct branch count</b> · Warm-up</p><h4>Situation</h4>\n<p>A reviewer mistakes executed lines for covered decisions. The summary hides an untested outcome.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show tested branches out of the two branches, written like 1/2.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Kiểm thêm once. The paragraph changes from 1/2 to 2/2.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Hiện số nhánh đã kiểm</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Người duyệt nhầm số dòng chạy với số nhánh đã kiểm. Báo cáo che mất một trường hợp chưa thử.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện số nhánh đã kiểm trên tổng hai nhánh, viết dạng “1/2”.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Kiểm thêm” một lần. Dòng chữ đổi từ 1/2 sang 2/2.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user clicks Kiểm thêm once.|||Người dùng bấm “Kiểm thêm” một lần.",
+      "outputSpec": "The paragraph changes from 1/2 to 2/2.|||Dòng chữ đổi từ 1/2 sang 2/2.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Kiểm thêm once.|||Người dùng bấm “Kiểm thêm” một lần.",
+          "output": "The paragraph changes from 1/2 to 2/2.|||Dòng chữ đổi từ 1/2 sang 2/2.",
+          "explanation": "On the first render covered is 1. JavaScript evaluates the expression and React puts 1/2 in the paragraph. Clicking Kiểm thêm asks React to store 2.|||Lần render đầu, covered bằng 1. JavaScript tính biểu thức rồi React đưa 1/2 vào đoạn văn. Khi người dùng bấm “Kiểm thêm”, hàm xử lý yêu cầu React lưu 2."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression '2/2' is what the paragraph reads, so check whether changing covered can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức '2/2', nên hãy xem đổi covered có ảnh hưởng tới biểu thức ấy không.",
+        "The condition can be true or false. Both outcomes matter even when the expression fits on one line.|||Điều kiện có thể đúng hoặc sai. Cả hai kết quả đều quan trọng dù biểu thức chỉ nằm trên một dòng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [covered, setValue] = React.useState(1);\n  const result = '2/2';\n  return <main>\n    <button onClick={() => setValue(2)}>Kiểm thêm</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [covered, setValue] = React.useState(1);\n  const result = covered + '/2';\n  return <main>\n    <button onClick={() => setValue(2)}>Kiểm thêm</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Only one case has been tried, yet the report reads \"2/2\". <code>result</code> is hardcoded and never reads <code>covered</code>.</p><p>Join the number run with the number of branches: <code>covered + '/2'</code>. A number plus a string gives a string.</p><pre><code>export default function App() {\n  const [covered, setValue] = React.useState(1);\n  const result = covered + '/2';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(2)}&gt;Kiểm thêm&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> <code>covered</code> = 1 → \"1/2\". \"Kiểm thêm\" → 2 → \"2/2\".</p><p><b>Wrong fix:</b> <code>covered + '/1'</code>. It reads \"1/1\", as if everything were covered: a wrong denominator is how a report fools itself.</p><p>Keep two measures apart. <b>Line</b> coverage asks which lines ran; <b>branch</b> coverage asks whether each fork was taken both ways. One line <code>a ? b : c</code> run once is 100% of lines but half the branches. And even 2/2 only says the code ran, not that the test asserted the right thing.</p>",
+      "solutionExplanationHtmlVi": "<p>Mới thử một trường hợp mà báo cáo đã ghi \"2/2\". <code>result</code> viết cứng, không đọc <code>covered</code>.</p><p>Ghép số đã chạy với tổng số nhánh: <code>covered + '/2'</code>. Số cộng với chuỗi thành chuỗi.</p><pre><code>export default function App() {\n  const [covered, setValue] = React.useState(1);\n  const result = covered + '/2';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(2)}&gt;Kiểm thêm&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> <code>covered</code> = 1 → \"1/2\". \"Kiểm thêm\" → 2 → \"2/2\".</p><p><b>Sửa nhầm:</b> <code>covered + '/1'</code>. Ra \"1/1\", trông như đã phủ hết: sai mẫu số là cách báo cáo tự đánh lừa.</p><p>Phân biệt hai thước đo hay bị lẫn. Độ phủ <b>dòng</b> hỏi dòng nào đã chạy; độ phủ <b>nhánh</b> hỏi mỗi ngã rẽ đã đi cả hai phía chưa. Một dòng <code>a ? b : c</code> chạy một lần là phủ 100% dòng nhưng mới một nửa nhánh. Và ngay cả 2/2 cũng chỉ nói mã đã được chạy, không nói test có khẳng định đúng điều gì.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "1/2",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p 1/2",
+              "vi": "Chữ p 1/2"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Kiểm thêm",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Kiểm thêm",
+              "vi": "Chữ button Kiểm thêm"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "2/2",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p 2/2",
+              "vi": "Bấm button → Chữ p 2/2"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed total hides the missing outcome in the first sample.|||Tổng cố định che mất trường hợp thiếu trong mẫu đầu."
+        },
+        {
+          "loi": "When React calls App again, it reads 2 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives 2/2.|||Khi React gọi lại App, hàm đọc 2 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho 2/2."
+        }
+      ]
+    },
+    {
+      "title": "Branch coverage and boundary inputs",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Branch coverage and boundary inputs</b> · Code reading</p><h4>Situation</h4>\n<p>A reviewer mistakes executed lines for covered decisions. The summary hides an untested outcome.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The list contains 1 and 2. The threshold is greater than 2. No value meets that condition.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Độ phủ nhánh và dữ liệu biên</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Người duyệt nhầm số dòng chạy với số nhánh đã kiểm. Báo cáo che mất một trường hợp chưa thử.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Danh sách chứa 1 và 2. Ngưỡng là lớn hơn 2. Không giá trị nào đạt điều kiện.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "The list contains 1 and 2. The threshold is greater than 2.|||Danh sách chứa 1 và 2. Ngưỡng là lớn hơn 2.",
+      "outputSpec": "No value meets that condition.|||Không giá trị nào đạt điều kiện.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "The list contains 1 and 2. The threshold is greater than 2.|||Danh sách chứa 1 và 2. Ngưỡng là lớn hơn 2.",
+          "output": "No value meets that condition.|||Không giá trị nào đạt điều kiện.",
+          "explanation": "The strict comparison excludes two. A test at exactly two detects the changed operator.|||Phép so nghiêm ngặt loại 2. Test đúng tại 2 phát hiện toán tử bị đổi."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the comparison operator before counting cases. A strict limit and an inclusive limit disagree only at the boundary.|||Bạn xem toán tử so sánh trước khi đếm ca. Hai giới hạn có và không tính điểm biên chỉ khác tại chính điểm ấy.",
+        "Only three exceeds two. The test executes both branches without exercising equality.|||Chỉ 3 vượt 2. Test chạy cả hai nhánh nhưng chưa thử trường hợp bằng nhau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 c 1 / 1\nq2 c false/true / false/true\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>filter(n =&gt; n &gt; 2)</code> on <code>[1,3]</code> keeps only 3, so <code>length</code> is 1.</p><ul><li>\"0\" assumes none qualifies.</li><li>\"2\" counts 1, which takes the other branch.</li><li>\"3\" is an item's value, not the count.</li></ul><p>These two values exercise both branches, so branch coverage would be green.</p><p>Question 2: at <code>n = 2</code>, <code>2 &gt; 2</code> is false and <code>2 &gt;= 2</code> true, giving <code>false/true</code>.</p><ul><li>\"true/true\", \"false/false\" assume the operators agree at the boundary.</li><li>\"true/false\" reverses them.</li></ul><p>That is the point: data 1 and 3 give <b>the same result</b> under <code>&gt;</code> and <code>&gt;=</code>. Full branch coverage still misses someone swapping the operator. Only the value equal to the threshold tells them apart. Testing a threshold, take three numbers: just below, exactly, just above.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>filter(n =&gt; n &gt; 2)</code> trên <code>[1,3]</code> giữ mỗi số 3, <code>length</code> là 1.</p><ul><li>\"0\" tưởng không số nào đạt.</li><li>\"2\" đếm cả số 1, vốn đi nhánh kia.</li><li>\"3\" là giá trị của phần tử, không phải số lượng.</li></ul><p>Hai giá trị này đã đi qua cả hai nhánh, báo cáo phủ nhánh sẽ xanh.</p><p>Câu 2: tại <code>n = 2</code>, <code>2 &gt; 2</code> sai, <code>2 &gt;= 2</code> đúng, nối thành <code>false/true</code>.</p><ul><li>\"true/true\", \"false/false\" tưởng hai toán tử cư xử giống nhau ở biên.</li><li>\"true/false\" đảo thứ tự.</li></ul><p>Đây là điểm chính: dữ liệu 1 và 3 cho <b>cùng kết quả</b> với cả <code>&gt;</code> lẫn <code>&gt;=</code>. Phủ 100% nhánh mà vẫn không phát hiện được ai đó đổi toán tử. Chỉ giá trị đúng bằng ngưỡng mới phân biệt. Viết test cho một ngưỡng, hãy lấy ba số: ngay dưới, đúng bằng, ngay trên.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const values=[1,3];\nvalues.filter(n=&gt;n&gt;2).length</code></pre><p>How many values reach the large branch? / Có bao nhiêu giá trị vào nhánh lớn?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "0 / 0"
+              },
+              {
+                "ma": "b",
+                "noiDung": "2 / 2"
+              },
+              {
+                "ma": "c",
+                "noiDung": "1 / 1"
+              },
+              {
+                "ma": "d",
+                "noiDung": "3 / 3"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Only three exceeds two. The test executes both branches without exercising equality. / Chỉ 3 vượt 2. Test chạy cả hai nhánh nhưng chưa thử trường hợp bằng nhau.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const n=2;\n[n&gt;2,n&gt;=2].join('/')</code></pre><p>Do both policies accept the boundary? / Hai quy tắc có cùng nhận điểm biên không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "true/true / true/true"
+              },
+              {
+                "ma": "b",
+                "noiDung": "false/false / false/false"
+              },
+              {
+                "ma": "c",
+                "noiDung": "false/true / false/true"
+              },
+              {
+                "ma": "d",
+                "noiDung": "true/false / true/false"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The strict comparison excludes two. A test at exactly two detects the changed operator. / Phép so nghiêm ngặt loại 2. Test đúng tại 2 phát hiện toán tử bị đổi.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed total hides the missing outcome in the first sample.|||Tổng cố định che mất trường hợp thiếu trong mẫu đầu."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The list contains 1 and 2. The threshold is greater than 2. No value meets that condition. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Danh sách chứa 1 và 2. Ngưỡng là lớn hơn 2. Không giá trị nào đạt điều kiện. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Catch an off-by-one discount with a boundary test",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 17,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "interview"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "interview",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Catch an off-by-one discount with a boundary test</b> · Local lab</p><h4>Situation</h4>\n<p>A store grants a discount at ten units. Existing tests pass after a change to the comparison operator.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n<p><code>check.mjs</code> Runs the normal and deliberately faulty versions.</p>\n\n<h4>What to do</h4>\n<ol><li>Add a customer case at exactly ten units.</li><li>Keep both surrounding cases and run npm run check.</li></ol>\n<h4>Example action and result</h4>\n<p>The shopper orders ten units. The page announces Giảm giá.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Viết test bắt lỗi giảm giá ở điểm biên</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Cửa hàng giảm giá từ 10 món. Test cũ vẫn qua sau khi toán tử so sánh đổi.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n<p><code>check.mjs</code> Chạy bản đúng và bản cố ý cài lỗi.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Thêm ca khách mua đúng 10 món.</li><li>Giữ hai ca xung quanh rồi chạy npm run check.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách đặt 10 món. Trang báo “Giảm giá”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The shopper orders ten units.|||Khách đặt 10 món.",
+      "outputSpec": "The page announces Giảm giá.|||Trang báo “Giảm giá”.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The shopper orders ten units.|||Khách đặt 10 món.",
+          "output": "The page announces Giảm giá.|||Trang báo “Giảm giá”.",
+          "explanation": "At ten the correct comparison is true. The mutant uses a strict comparison and renders the regular price.|||Ở 10 phép so đúng cho true. Bản cài lỗi dùng so nghiêm ngặt rồi hiện giá thường."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the two operators in App first. The test should expose the difference through visible text.|||Bạn xem hai toán tử trong App trước. Test cần chỉ ra khác biệt qua chữ trên màn hình.",
+        "At nine both comparisons reject the discount. At eleven both accept it, so the two existing tests cannot tell the versions apart.|||Ở 9 cả hai phép so từ chối giảm. Ở 11 cả hai chấp nhận nên hai test cũ không phân biệt được hai bản."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node check.mjs\",\n    \"test:normal\": \"vitest run --environment jsdom\",\n    \"check\": \"node check.mjs\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App({units}){\n  const discount=process.env.MUTANT ? units>10 : units>=10;\n  return <p role=\"status\">{discount?'Giảm giá':'Giá thường'}</p>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest.each([[9,'Giá thường'],[8,'Giá thường'],[11,'Giảm giá']])('order %i',(units,label)=>{\n  render(<App units={units} />);\n  expect(screen.getByRole('status').textContent).toBe(label);\n});\n"
+        },
+        {
+          "name": "check.mjs",
+          "language": "javascript",
+          "code": "import {spawnSync} from 'node:child_process';\nimport {strict as assert} from 'node:assert';\n\nfunction run(mutant){\n  const result=spawnSync(process.execPath,\n    ['node_modules/vitest/vitest.mjs','run','--environment','jsdom'],\n    {env:{...process.env,MUTANT:mutant},encoding:'utf8'});\n  if(result.error) throw result.error;\n  console.log(result.stdout);\n  console.error(result.stderr);\n  return result;\n}\nassert.equal(run('').status,0,'Expected the original to pass');\nconst mutant=run('1');\nassert.equal(mutant.status,1,'Expected the test to reject the mutant');\nassert.match(mutant.stderr+mutant.stdout,/AssertionError|TestingLibraryElementError/);\nconsole.log('Original passed and mutant failed');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node check.mjs\",\n    \"test:normal\": \"vitest run --environment jsdom\",\n    \"check\": \"node check.mjs\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App({units}){\n  const discount=process.env.MUTANT ? units>10 : units>=10;\n  return <p role=\"status\">{discount?'Giảm giá':'Giá thường'}</p>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest.each([[9,'Giá thường'],[10,'Giảm giá'],[11,'Giảm giá']])('order %i',(units,label)=>{\n  render(<App units={units} />);\n  expect(screen.getByRole('status').textContent).toBe(label);\n});\n"
+        },
+        {
+          "name": "check.mjs",
+          "language": "javascript",
+          "code": "import {spawnSync} from 'node:child_process';\nimport {strict as assert} from 'node:assert';\n\nfunction run(mutant){\n  const result=spawnSync(process.execPath,\n    ['node_modules/vitest/vitest.mjs','run','--environment','jsdom'],\n    {env:{...process.env,MUTANT:mutant},encoding:'utf8'});\n  if(result.error) throw result.error;\n  console.log(result.stdout);\n  console.error(result.stderr);\n  return result;\n}\nassert.equal(run('').status,0,'Expected the original to pass');\nconst mutant=run('1');\nassert.equal(mutant.status,1,'Expected the test to reject the mutant');\nassert.match(mutant.stderr+mutant.stdout,/AssertionError|TestingLibraryElementError/);\nconsole.log('Original passed and mutant failed');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The shop discounts <b>from</b> 10 items, meaning <code>units &gt;= 10</code>. The old test tries 8, 9, 11: change it to <code>&gt; 10</code> and all three give the same results. The number 10 is missing.</p><p><code>test.each</code> runs one test body for every data row. Pick three rows around the boundary: 9 regular, 10 discounted, 11 discounted.</p><pre><code>import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name =&gt; screen.getByRole('button', {name});\nconst user = () =&gt; userEvent.setup();\ntest.each([[9,'Giá thường'],[10,'Giảm giá'],[11,'Giảm giá']])('order %i',(units,label)=&gt;{\n  render(&lt;App units={units} /&gt;);\n  expect(screen.getByRole('status').textContent).toBe(label);\n});\n</code></pre><p><b>Trace</b> the correct build: 9 → regular, 10 → discount, 11 → discount: green. With the operator changed, row 10 gives \"Giá thường\", red, and the name <code>order 10</code> points at the spot.</p><p><b>Wrong fix:</b> using 12 instead. It still jumps over the boundary and the broken build passes. More \"ordinary\" numbers do not strengthen a test.</p><p>Before trusting a test, break the code slightly and see it go red; the exercise's <code>npm run check</code> does that. The result is read through <code>getByRole('status')</code>, what the user sees, so renaming internal variables does not break it. This runs on your machine.</p>",
+      "solutionExplanationHtmlVi": "<p>Cửa hàng giảm giá <b>từ</b> 10 món, tức <code>units &gt;= 10</code>. Test cũ thử 8, 9, 11: nếu ai đó đổi thành <code>&gt; 10</code>, cả ba vẫn cho kết quả y nguyên. Thiếu đúng con số 10.</p><p><code>test.each</code> chạy cùng một thân test cho từng dòng dữ liệu. Chọn ba dòng quanh biên: 9 giá thường, 10 giảm, 11 giảm.</p><pre><code>import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name =&gt; screen.getByRole('button', {name});\nconst user = () =&gt; userEvent.setup();\ntest.each([[9,'Giá thường'],[10,'Giảm giá'],[11,'Giảm giá']])('order %i',(units,label)=&gt;{\n  render(&lt;App units={units} /&gt;);\n  expect(screen.getByRole('status').textContent).toBe(label);\n});\n</code></pre><p><b>Chạy tay</b> bản đúng: 9 → thường, 10 → giảm, 11 → giảm: xanh. Bản đổi toán tử: dòng 10 ra \"Giá thường\", đỏ, tên test <code>order 10</code> chỉ luôn chỗ sai.</p><p><b>Sửa nhầm:</b> thay bằng 12. Vẫn nhảy qua biên, bản lỗi qua hết. Thêm nhiều số \"bình thường\" không làm test mạnh hơn.</p><p>Trước khi tin một test, làm hỏng mã một chút và xem nó có đỏ không; <code>npm run check</code> trong đề làm đúng việc đó. Kết quả được đọc qua <code>getByRole('status')</code>, tức qua thứ người dùng thấy, nên đổi tên biến bên trong không làm vỡ test. Đề chạy trên máy bạn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding twelve still lets the mutant pass. The check script rejects a suite that passes both runs.|||Thêm 12 vẫn để bản lỗi qua. Script kiểm từ chối bộ test qua cả hai lượt."
+        },
+        {
+          "loi": "Add the boundary row to the table. Each case renders the same screen with a different count and checks the status text.|||Bạn thêm dòng biên vào bảng. Mỗi ca render cùng màn hình với số khác rồi kiểm chữ trạng thái."
+        }
+      ]
+    }
+  ]
+}

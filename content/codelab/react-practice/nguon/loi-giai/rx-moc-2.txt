@@ -1,0 +1,37 @@
+=== 1
+[vi]
+Trước khi gõ, quyết định **lưu gì**. Người dùng thay đổi ba thứ: chữ tìm (`term`), bật "Chờ sửa" (`waiting`), và phiếu nào đã xong (`done`). Danh sách hiện ra và con số "Hoàn tất" đều tính được từ ba thứ đó, nên không lưu.
+
+`done` là mảng **id**, vì hai quạt cùng tên và chỉ id phân biệt được. Đảo trạng thái một id: có thì lọc ra, chưa có thì thêm, luôn trả mảng mới.
+
+```
+setDone(old => old.includes(id) ? old.filter(x => x !== id) : [...old,id]);
+```
+
+Điều kiện lọc là hai luật nối bằng `&&`: tên chứa chữ tìm, và (không bật chờ sửa **hoặc** phiếu chưa xong).
+
+[code]
+
+**Chạy tay:** đánh dấu A1: `done` = ['A1'], "Hoàn tất 1/3". Gõ "Quạt": còn A1, A3. Bật "Chờ sửa": A1 bị ẩn, còn A3. Số vẫn 1/3 vì đọc `done.length`, không đọc `visible`.
+
+**Lỗi hay mắc:** `setDone([id])` chỉ nhớ phiếu bấm sau cùng; đánh dấu hai phiếu mới lộ. Đếm xong trên `visible` thì lọc một cái là tổng tụt. Quên trường hợp rỗng thì màn hình trắng: hiện "Không có phiếu" với `role="status"`.
+
+Giữ `key={job.id}` để React không lẫn hai nút của hai quạt. Làm theo chặng và thử sau mỗi chặng: đánh dấu trước, lọc sau.
+[en]
+Before typing, decide **what to store**. The user changes three things: the search text (`term`), the "Chờ sửa" switch (`waiting`), and which tickets are finished (`done`). The visible list and the "Hoàn tất" number can be computed from those, so they are not stored.
+
+`done` is an array of **ids**, because two fans share a name and only the id separates them. To toggle one: filter it out if present, add it if not, always returning a new array.
+
+```
+setDone(old => old.includes(id) ? old.filter(x => x !== id) : [...old,id]);
+```
+
+The filter is two rules joined with `&&`: the device contains the text, and (waiting is off **or** the ticket is unfinished).
+
+[code]
+
+**Trace it:** mark A1: `done` = ['A1'], "Hoàn tất 1/3". Type "Quạt": A1 and A3 remain. Turn on "Chờ sửa": A1 hides, A3 stays. The count is still 1/3 because it reads `done.length`, not `visible`.
+
+**Common mistakes:** `setDone([id])` remembers only the last ticket pressed; mark two to see it. Counting over `visible` makes the total drop when filtering. Forgetting the empty case leaves a blank screen: show "Không có phiếu" with `role="status"`.
+
+Keep `key={job.id}` so React does not mix up the two fan buttons. Work stage by stage and test after each: marking first, filtering second.

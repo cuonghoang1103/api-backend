@@ -1,0 +1,127 @@
+=== 1
+[vi]
+Sang bến B mà khoá vẫn là `stands`. `keyFor` nhận `id` nhưng không đưa vào kết quả, nên mọi bến chung một ngăn trong bộ nhớ đệm và B thấy dữ liệu của A.
+
+**Query key** (khoá truy vấn) là tên của một mẩu dữ liệu. Mọi thứ làm câu trả lời khác đi đều phải có trong tên: `['stands', id]`.
+
+[code]
+
+**Chạy tay:** `id` = 'A' → `['stands','A']`, `join('/')` cho "stands/A". "Bến B": "stands/B".
+
+**Sửa nhầm:** `['stands','A']`. Lúc mở trang đúng y hệt, bấm sang B không đổi. Tham số đã nhận mà không dùng là dấu hiệu cần dừng lại xem.
+
+Coi khoá giống mảng phụ thuộc của effect: `queryFn` đọc gì (mã bến, trang, bộ lọc) thì khoá phải có cái đó. Xếp từ rộng tới hẹp (`stands`, rồi mã) để sau này làm mới cả nhóm bằng tiền tố `['stands']`.
+[en]
+On station B the key is still `stands`. `keyFor` receives `id` but leaves it out, so every station shares one cache slot and B sees A's data.
+
+A **query key** names one piece of data. Everything that changes the answer must be in the name: `['stands', id]`.
+
+[code]
+
+**Trace it:** `id` = 'A' → `['stands','A']`, `join('/')` gives "stands/A". "Bến B": "stands/B".
+
+**Wrong fix:** `['stands','A']`. Identical on load, unchanged after switching to B. A parameter that is received and unused is a signal to stop and look.
+
+Treat the key like an effect's dependency array: whatever `queryFn` reads (station id, page, filters) goes in the key. Order it from broad to narrow (`stands`, then the id) so a whole group can later be refreshed with the prefix `['stands']`.
+=== 2
+[vi]
+Câu 1: `key('1')` là `['stands','1']`, `key(1)` là `['stands',1]`. `===` giữa chuỗi và số là `false`. TanStack Query cũng coi đó là hai khoá khác nhau.
+
+- "true" tưởng JavaScript tự đổi kiểu như `==`.
+- "1" trả giá trị thay vì kết quả so sánh.
+- "null" không có gì tạo ra.
+
+Câu 2: tuổi dữ liệu là `45 - 10 = 35`. `35 < 40` đúng, nên còn mới: `true`.
+
+- "false" so `now` (45) với ngưỡng, quên trừ thời điểm lưu.
+- "40", "35" đưa ra một con số trong khi biểu thức là phép so sánh.
+
+Liên hệ: mã lấy từ URL (`useParams`) luôn là chuỗi, mã từ JSON thường là số. Nếu không đổi về một kiểu, bạn có hai bản đệm của cùng một bến, sửa bản này bản kia vẫn cũ. `staleTime` chỉ quyết định khi nào nên hỏi lại máy chủ, không xoá dữ liệu đang hiện.
+[en]
+Question 1: `key('1')` is `['stands','1']`, `key(1)` is `['stands',1]`. `===` between a string and a number is `false`. TanStack Query also treats them as different keys.
+
+- "true" assumes type conversion as with `==`.
+- "1" returns a value instead of the comparison.
+- "null" comes from nowhere.
+
+Question 2: the data's age is `45 - 10 = 35`. `35 < 40` holds, so it is fresh: `true`.
+
+- "false" compares `now` (45) with the threshold, forgetting to subtract the save time.
+- "40", "35" give a number where the expression is a comparison.
+
+In practice ids from a URL (`useParams`) are strings while ids from JSON are often numbers. Without converting to one type you get two cache entries for one station. `staleTime` only decides when to ask the server again; it does not erase what is shown.
+=== 3
+[vi]
+Nhận dữ liệu trang 1, sang trang 2 vẫn thấy "A 1". Khoá chỉ gồm khu: `['stands', zone]`. Với bộ nhớ đệm, trang 1 và 2 là **một**.
+
+Đưa cả `page` vào khoá. Mỗi cặp khu, trang có ngăn riêng; `cache[key]` chưa có gì thì hiện "Chưa có".
+
+[code]
+
+**Chạy tay:** A1, "Nhận": `cache['["stands","A",1]'] = 'A 1'`. "Đổi trang": khoá mới, "Chưa có". Đổi lại: "A 1" còn đó, không cần nhận lại.
+
+**Sửa nhầm:** `['stands', page]`, bỏ khu. Sửa được lỗi trang nhưng đổi sang khu B lại thấy dữ liệu khu A. Khoá thiếu **bất kỳ** biến nào cũng trộn dữ liệu.
+
+`JSON.stringify` biến mảng thành chuỗi để dùng làm tên thuộc tính; TanStack Query tự làm việc băm khoá nên bạn đưa thẳng mảng. Khi dùng thật, nhảy trang sẽ thấy trạng thái đang tải; tuỳ chọn `placeholderData: keepPreviousData` giữ trang cũ trên màn hình, nhưng nên làm mờ để người dùng biết đó chưa phải trang mới.
+[en]
+Load page 1, go to page 2, and "A 1" is still shown. The key holds only the zone: `['stands', zone]`. To the cache pages 1 and 2 are **the same**.
+
+Put `page` in the key too. Each zone/page pair gets its own slot; an empty `cache[key]` shows "Chưa có".
+
+[code]
+
+**Trace it:** A1, "Nhận": `cache['["stands","A",1]'] = 'A 1'`. "Đổi trang": new key, "Chưa có". Switch back: "A 1" is still there, no reload needed.
+
+**Wrong fix:** `['stands', page]`, dropping the zone. The page bug goes, but zone B now shows zone A's data. A key missing **any** variable mixes data.
+
+`JSON.stringify` turns the array into a string usable as a property name; TanStack Query hashes keys itself, so you pass the array. In a real app a page change shows a loading state; `placeholderData: keepPreviousData` keeps the old page visible, ideally dimmed so users know it is not the new one.
+=== 4
+[vi]
+Tuổi bằng đúng 10 thì phải là "Cũ". Đề định nghĩa: còn mới khi tuổi **nhỏ hơn** 10. Mã đầu so `now < limit`: so đồng hồ với ngưỡng, không hề trừ thời điểm lưu.
+
+Tính tuổi rồi mới so: `now - saved < limit`.
+
+[code]
+
+**Chạy tay:** `now`=10, `saved`=10: tuổi 0, "Mới". (Mã cũ so `10 < 10`, báo "Cũ" ngay khi mở.) "Qua 5": tuổi 5, "Mới". "Qua 5": tuổi 10, `10 < 10` sai, "Cũ". "Làm mới": `saved`=20, tuổi 0.
+
+**Sửa nhầm:** `<=`. Chỉ khác đúng tại tuổi bằng 10, nên ca thử tuổi 5 hay 15 không bắt được. Với mọi ngưỡng, hãy thử chính giá trị đó.
+
+So **khoảng thời gian** với ngưỡng, không so **thời điểm** với ngưỡng: đây là lỗi kinh điển của mã hết hạn phiên, bộ đệm, mã OTP. TanStack Query có `staleTime` mặc định bằng 0, tức dữ liệu bị coi là cũ ngay khi về.
+[en]
+An age of exactly 10 must read "Cũ". The task defines fresh as age **below** 10. The starter compares `now < limit`: the clock against the threshold, never subtracting the save time.
+
+Compute the age, then compare: `now - saved < limit`.
+
+[code]
+
+**Trace it:** `now`=10, `saved`=10: age 0, "Mới". (The old code compared `10 < 10` and said "Cũ" on load.) "Qua 5": age 5, "Mới". Again: age 10, `10 < 10` false, "Cũ". "Làm mới": `saved`=20, age 0.
+
+**Wrong fix:** `<=`. It differs only at age 10, so tests at 5 or 15 miss it. For any threshold, test that exact value.
+
+Compare a **duration** with the limit, not a **point in time**: the classic bug in session expiry, caches and one-time codes. TanStack Query's default `staleTime` is 0, so data counts as stale as soon as it arrives.
+=== 5
+[vi]
+Đã có "Bến A", bấm "Làm mới" lại báo "Đang tải" như lần đầu. Mã chỉ hỏi `pending`. Nhưng "đang hỏi máy chủ" có hai tình huống khác nhau: chưa có gì để xem, và đang có dữ liệu cũ.
+
+Lồng thêm một câu hỏi: có `data` chưa? Có thì "Đang cập nhật", chưa thì "Đang tải". Tiêu đề vẫn đọc `data`, và "Làm mới" không xoá nó.
+
+[code]
+
+**Chạy tay:** mở: pending, không data → "Đang tải". "Nhận": "Bến A", "Nghỉ". "Làm mới": pending, có data → "Đang cập nhật", tiêu đề giữ nguyên. "Dừng": "Nghỉ".
+
+**Sửa nhầm:** `data ? 'Nghỉ' : 'Đang tải'`. Không còn nhìn `pending`, nên làm mới mà báo đang nghỉ.
+
+TanStack Query 5 tách đúng hai ý này: `isPending` là chưa có dữ liệu, `isFetching` là đang có yêu cầu chạy. Lấy `isFetching` để che cả trang bằng vòng xoay là nguyên nhân màn hình chớp mỗi lần người dùng quay lại cửa sổ.
+[en]
+"Bến A" is loaded, and "Làm mới" says "Đang tải" as if for the first time. The code asks only `pending`. But "talking to the server" covers two situations: nothing to show yet, and showing older data.
+
+Add a second question: is there `data`? Yes: "Đang cập nhật"; no: "Đang tải". The heading still reads `data`, and "Làm mới" does not clear it.
+
+[code]
+
+**Trace it:** load: pending, no data → "Đang tải". "Nhận": "Bến A", "Nghỉ". "Làm mới": pending with data → "Đang cập nhật", heading kept. "Dừng": "Nghỉ".
+
+**Wrong fix:** `data ? 'Nghỉ' : 'Đang tải'`. It no longer looks at `pending`, so a refresh reads as idle.
+
+TanStack Query 5 separates exactly these: `isPending` means no data yet, `isFetching` means a request is running. Using `isFetching` to cover the whole page with a spinner is why some screens flash every time the user returns to the window.

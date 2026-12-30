@@ -1,0 +1,33 @@
+import {create} from './_bo.mjs';
+
+export default create('12-2-transition','4 6 21','M',[
+"Show when results trail the search input~Báo khi kết quả chưa theo kịp ô tìm",
+"A buyer types a new query. The previous results still look current.~Khách gõ từ khóa mới. Kết quả cũ vẫn trông như mới.",
+"shown",
+["Ca","Cam"],
+"shown==='Cam'?'Mới':'Đang cập nhật'",
+"'Mới'",
+"'Đang cập nhật'",
+"The Kết quả box stands for the term the shown results belong to, Ca at first. Show Đang cập nhật while it is not exactly Cam, then show Mới.~Ô “Kết quả” đóng vai từ khoá mà danh sách đang hiện theo, lúc đầu là Ca. Khi ô chưa đúng “Cam”, hiện “Đang cập nhật”. Khi đã đúng, hiện “Mới”.",
+"This preview fixes the input at Cam. The local exercise compares a live input with its deferred value.~Bản xem trước cố định đầu vào là Cam. Bài trên máy so ô nhập hiện tại với giá trị được hoãn.",
+"A constant status fails either the pending or the settled case.~Trạng thái cố định trượt lúc chờ hoặc lúc đã cập nhật.",
+"Use an explicit pending indicator when the user starts a transition with a button.~Bạn dùng chỉ báo chờ riêng khi khách bấm nút khởi động transition.",
+"Urgent input and deferred results~Đọc ô nhập tức thời và kết quả hoãn",
+"Inspect which state controls the field. React 19.3.0 transitions cannot control text inputs. These examples represent two snapshots.~Bạn xem state nào điều khiển ô nhập. Transition trong React 19.3.0 không điều khiển ô chữ. Hai ví dụ biểu diễn hai ảnh chụp.",
+["const snap={input:'abc',deferred:'ab'};\nsnap.input","What should the text field display?~Ô chữ nên hiện gì?","abc|ab|a|empty","The field follows the latest keystroke. Only the expensive dependent view may lag behind.~Ô nhập theo phím vừa gõ. Chỉ phần hiển thị tốn công phụ thuộc nó có thể chậm hơn."],
+["const snap={input:'abc',deferred:'abc'};\nsnap.input!==snap.deferred","Should the stale indicator remain?~Chỉ báo cũ còn hiện không?","false|true|abc|undefined","The two values now match. The stale indicator can disappear without a separate state update.~Hai giá trị đã khớp. Chỉ báo cũ có thể mất mà không cần cập nhật state khác."],
+"d",
+"Defer the result list without delaying typing~Hoãn danh sách kết quả mà vẫn gõ ngay",
+"A buyer types into a product filter. The developer placed the field itself behind a deferred value.~Khách gõ vào bộ lọc. Lập trình viên gắn cả ô nhập với giá trị được hoãn.",
+["Bind the field to the immediate query.~Gắn ô nhập với từ khóa tức thời.","Filter the list using the deferred query and mark stale results.~Lọc bằng từ khóa hoãn và đánh dấu kết quả cũ."],
+["The buyer types Cam.~Khách gõ “Cam”.","The field keeps the typed text and the list settles on Cam.~Ô giữ chữ đã gõ và danh sách cuối cùng còn “Cam”."],
+"Check the value prop on input first. A delayed value can make the browser restore old text during typing.~Bạn xem prop value của input trước. Giá trị chậm có thể khiến trình duyệt khôi phục chữ cũ khi đang gõ.",
+"Initially query and deferred are empty. Typing C changes query immediately. React can render the field with C while keeping the list at the previous value.~Ban đầu query và deferred đều rỗng. Gõ C đổi query ngay. React có thể hiện C trong ô khi danh sách vẫn dùng giá trị cũ.",
+"A background render tries the newer list. Further typing can interrupt it, so the test checks the settled list instead of requiring a particular delay.~Lượt render nền thử danh sách mới. Gõ tiếp có thể ngắt lượt này nên test kiểm danh sách cuối thay vì đòi độ trễ cụ thể.",
+"Use query for the input and deferred for the list. Compare the two to mark stale results without a timer.~Bạn dùng query cho ô nhập và deferred cho danh sách. So hai giá trị để báo kết quả cũ mà không dùng đồng hồ.",
+"Using query for both passes the final screen check but fails the wiring check in the source.~Dùng query cho cả hai qua kiểm màn hình cuối nhưng trượt kiểm nối dữ liệu trong mã.",
+"Use transition for a nonurgent state update that the event handler initiates directly.~Bạn dùng transition cho cập nhật không khẩn do hàm sự kiện trực tiếp khởi động.",
+"import React from 'react';\nconst items=['Cam','Táo','Mận'];\nexport default function App(){\n  const [query,set]=React.useState('');\n  const deferred=React.useDeferredValue(query);\n  const rows=items.filter(x=>x.includes(deferred));\n  return <main>\n    <label>Tìm<input value={query} onChange={e=>set(e.target.value)} /></label>\n    <p role=\"status\">{query===deferred?'Mới':'Đang cập nhật'}</p>\n    <ul>{rows.map(x=><li key={x}>{x}</li>)}</ul>\n  </main>;\n}",
+"import {readFileSync} from 'node:fs';\ntest('filter',async()=>{\n  render(<App />);\n  await user().type(screen.getByLabelText('Tìm'),'Cam');\n  expect(screen.getByLabelText('Tìm').value).toBe('Cam');\n  expect(screen.getByRole('listitem').textContent).toBe('Cam');\n});\ntest('wiring',()=>{\n  const src=readFileSync('src/App.jsx','utf8');\n  expect(src).toContain('value={query}');\n  expect(src).toContain('includes(deferred)');\n});",
+["includes(deferred)","includes(query)","includes(\"\")"]
+]);

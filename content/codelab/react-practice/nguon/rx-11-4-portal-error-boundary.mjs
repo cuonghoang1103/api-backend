@@ -1,0 +1,33 @@
+import {create} from './_bo.mjs';
+
+export default create('11-4-portal-error-boundary','4 6 20','M',[
+"Choose a dialog title for recovery~Chọn tiêu đề hộp thoại khôi phục",
+"A user sees the normal title after a panel crashes. The retry action has no context.~Người dùng thấy tiêu đề thường khi bảng lỗi. Nút thử lại thiếu thông tin.",
+"failed",
+[false,true],
+"failed?'Lỗi bảng':'Chi tiết'",
+"'Chi tiết'",
+"'Lỗi bảng'",
+"Show the error title only after a failure.~Chỉ hiện tiêu đề lỗi sau khi có lỗi.",
+"The dialog title tells a reader which state the panel is in. The error flag changes after the failed render is handled.~Tiêu đề hộp thoại cho biết trạng thái bảng. Cờ lỗi đổi sau khi xử lý lượt render hỏng.",
+"Always displaying the error title misleads the user before a failure.~Luôn hiện tiêu đề lỗi khiến khách hiểu sai trước khi có lỗi.",
+"Use a distinct fallback screen if there are several recovery actions.~Bạn dùng màn hình dự phòng riêng nếu có nhiều thao tác khôi phục.",
+"Portal events and boundary scope~Đọc sự kiện portal và phạm vi bắt lỗi",
+"Inspect the React tree first. A portal changes DOM placement but retains React ancestry. These arrays represent two parent chains.~Bạn xem cây React trước. Portal đổi vị trí DOM nhưng giữ cây cha React. Hai mảng biểu diễn hai chuỗi cha.",
+["const react=['Dialog','Panel','App'];\nreact[1]","Which parent can receive the click?~Cha nào có thể nhận sự kiện bấm?","Panel|body|Dialog|document","React events follow the component tree. A parent handler can receive a portal click even outside its DOM element.~Sự kiện React theo cây component. Hàm cha có thể nhận cú bấm portal dù nút nằm ngoài phần tử DOM của cha."],
+["const tree=['Shell','Boundary','Chart'];\ntree.slice(0,1).join()","Which region survives a child render error?~Vùng nào còn khi con render lỗi?","Shell|Chart|none|body","The boundary replaces its failing subtree. The outer shell remains available to the user.~Ranh giới thay cây con bị lỗi. Khung ngoài vẫn dùng được."],
+"b",
+"A portal click also closes its parent panel~Cú bấm trong portal đóng luôn bảng cha",
+"The operator confirms a dialog. The entire parent panel closes before the operator can read the confirmation.~Nhân viên xác nhận trong hộp thoại. Cả bảng cha đóng trước khi người dùng đọc được xác nhận.",
+["Keep the panel open when confirming in the portal.~Giữ bảng mở khi xác nhận trong portal.","Still allow the outer close button to dismiss the panel.~Vẫn cho nút đóng bên ngoài tắt bảng."],
+["The operator clicks Xác nhận.~Nhân viên bấm “Xác nhận”.","The panel shows Đã nhận and remains open.~Bảng hiện “Đã nhận” và vẫn mở."],
+"Inspect the parent click handler first. The portal button is outside its DOM node but still inside the React tree.~Bạn xem hàm bấm ở cha trước. Nút portal nằm ngoài nút DOM của cha nhưng vẫn ở trong cây React.",
+"The portal renders under document.body. Confirming changes the message and the same event bubbles to the enclosing section.~Portal hiện dưới document.body. Xác nhận đổi thông báo rồi cùng sự kiện lan lên section bao ngoài.",
+"React processes both updates together. The parent sets open to false, so the confirmation disappears with its panel.~React xử lý hai cập nhật cùng lúc. Cha đặt open thành false nên xác nhận biến mất cùng bảng.",
+"Stop propagation inside the confirmation handler before setting the message. The close button can still bubble normally.~Bạn chặn lan truyền trong hàm xác nhận trước khi đặt thông báo. Nút đóng vẫn lan truyền bình thường.",
+"Removing the parent handler makes the confirmation work but breaks the close button.~Bỏ hàm cha giúp xác nhận hoạt động nhưng làm hỏng nút đóng.",
+"Attach the close handler only to a dedicated button when the surrounding region need not be clickable.~Bạn chỉ gắn hàm đóng vào nút riêng khi vùng bao quanh không cần nhận bấm.",
+"import React from 'react';\nimport {createPortal} from 'react-dom';\nexport default function App(){\n  const [open,set]=React.useState(true);\n  const [message,say]=React.useState('Chờ');\n  function confirm(e){\n    e.stopPropagation();\n    say('Đã nhận');\n  }\n  if(!open) return <p>Đã đóng</p>;\n  return <section onClick={()=>set(false)}>\n    <button>Đóng</button>\n    <p>{message}</p>\n    {createPortal(<button onClick={confirm}>Xác nhận</button>,document.body)}\n  </section>;\n}",
+"test('confirm then close',async()=>{\n  const u=user();\n  render(<App />);\n  await u.click(button('Xác nhận'));\n  expect(screen.getByText('Đã nhận')).toBeTruthy();\n  await u.click(button('Đóng'));\n  expect(screen.getByText('Đã đóng')).toBeTruthy();\n});",
+["e.stopPropagation();","// allow bubbling","e.preventDefault();"]
+]);

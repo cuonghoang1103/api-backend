@@ -1,0 +1,75 @@
+=== 1
+[vi]
+Cuộn 65 pixel mà vẫn báo dòng 0. `result` viết cứng.
+
+Mỗi dòng cao 20, chỉ số từ 0: dòng đầu đang thấy là số dòng **đã trôi qua hẳn**, `Math.floor(offset / 20)`.
+
+[code]
+
+**Chạy tay:** 0 → 0. 65: 65/20 = 3,25 → **3**. Dòng 3 chiếm pixel 60 đến 80, mới trôi 5, còn thấy một phần.
+
+**Sửa nhầm:** `Math.ceil` cho 4 và bỏ mất dòng đang hiện dở, đúng lỗi trong tình huống: người dùng thấy một khoảng trắng ở mép trên.
+
+Đây là phép tính lõi của danh sách ảo (virtualization): chỉ vẽ các dòng rơi vào khung nhìn, suy ra từ `scrollTop`. Nó đúng khi mọi dòng cao **bằng nhau**. Dòng cao thấp khác nhau thì phải đo và cộng dồn, lúc đó nên dùng thư viện thay vì tự viết. Ở ranh giới đúng 60, `floor` cho 3, chính xác là dòng nằm ở mép.
+[en]
+Scrolled 65 pixels and it still reports row 0. `result` is hardcoded.
+
+Rows are 20 tall and indexed from 0: the first visible row is the number of rows **completely gone**, `Math.floor(offset / 20)`.
+
+[code]
+
+**Trace it:** 0 → 0. 65: 65/20 = 3.25 → **3**. Row 3 covers pixels 60 to 80; only 5 have passed, so part of it shows.
+
+**Wrong fix:** `Math.ceil` gives 4 and drops the half-visible row, the very bug described: a blank strip at the top edge.
+
+This is the core computation of virtualization: draw only rows falling in the viewport, derived from `scrollTop`. It holds when all rows have **equal** height. With varying heights you must measure and accumulate, and then a library beats writing it yourself. At exactly 60, `floor` gives 3, precisely the row at the edge.
+=== 2
+[vi]
+Câu 1: cửa sổ tính từ `start` và dừng **trước** `end`: 7 − 3 = 4 dòng, chỉ số 3, 4, 5, 6.
+
+- "5" tính cả dòng 7.
+- "3", "7" lấy một đầu thay vì độ dài.
+
+Câu 2: `1 − 3 = −2`, `Math.max(0, −2)` cho 0.
+
+- "-2" quên kẹp.
+- "1" bỏ phần đệm, "3" lấy số đệm làm điểm đầu.
+
+Cả hai là chỗ hay lệch một. Nửa mở (lấy đầu, bỏ cuối) khớp với `slice(start, end)` nên độ dài đúng bằng hiệu. Phần đệm (overscan) vẽ thêm vài dòng ngoài khung để cuộn nhanh không lộ khoảng trắng. Không kẹp về 0 thì `slice(-2, ...)` đếm ngược từ **cuối** mảng và trả dữ liệu sai hẳn, thường là mảng rỗng, mà không báo lỗi gì.
+[en]
+Question 1: the window starts at `start` and stops **before** `end`: 7 − 3 = 4 rows, indexes 3, 4, 5, 6.
+
+- "5" includes row 7.
+- "3", "7" take one end instead of the length.
+
+Question 2: `1 − 3 = −2`, and `Math.max(0, −2)` gives 0.
+
+- "-2" forgets the clamp.
+- "1" drops the padding, "3" uses the padding as the start.
+
+Both are classic off-by-one spots. A half-open range (start included, end excluded) matches `slice(start, end)`, so the length is exactly the difference. Overscan draws a few extra rows outside the viewport so fast scrolling shows no gaps. Without clamping to 0, `slice(-2, ...)` counts from the **end** of the array and returns the wrong data, often an empty array, with no error.
+=== 3
+[vi]
+Năm nghìn kiện được gắn hết vào DOM. `windowAt` trả nguyên `rows`, bất kể đang cuộn tới đâu.
+
+Khung đã lo phần còn lại: khung ngoài cao 100, lớp trong cao `5000 * 20` để thanh cuộn đúng chiều dài, mỗi dòng đặt tuyệt đối tại `(id-1)*20`. Chỉ cần chọn đúng dòng: chỉ số đầu `floor(top/20)`, lấy **6** dòng (5 lọt khung, thêm một cho phần ló ra).
+
+[code]
+
+**Chạy tay:** `top` 0: dòng 1–6. 65: `first` 3, dòng 4–9. 99900 (cuộn hết): `first` 4995, còn dòng 4996–5000.
+
+**Sửa nhầm:** `rows.slice(0,6)`. Mở thì đúng, cuộn xuống chỉ thấy khoảng trắng.
+
+Không có đệm nên cuộn rất nhanh có thể chớp trắng. Đánh đổi của danh sách ảo: `Ctrl+F` không thấy dòng chưa gắn, trình đọc chỉ biết 6 mục (cân nhắc `aria-setsize`), state riêng trong dòng mất khi cuộn khỏi. jsdom không đo bố cục, nên vẫn phải cuộn thử trên trình duyệt. Đề chạy trên máy bạn.
+[en]
+Five thousand parcels are all mounted in the DOM. `windowAt` returns the whole `rows` wherever you have scrolled.
+
+The frame handles the rest: an outer box 100 tall, an inner layer `5000 * 20` tall so the scrollbar has the right length, each row placed absolutely at `(id-1)*20`. You only choose the rows: first index `floor(top/20)`, take **6** (5 fit, plus one for the part peeking in).
+
+[code]
+
+**Trace it:** `top` 0: rows 1–6. 65: `first` 3, rows 4–9. 99900 (bottom): `first` 4995, leaving rows 4996–5000.
+
+**Wrong fix:** `rows.slice(0,6)`. Right on load, blank once you scroll.
+
+With no overscan, very fast scrolling may flash white. The trade-off of virtualization: `Ctrl+F` misses unmounted rows, screen readers see only 6 items (consider `aria-setsize`), and state inside a row is lost when it scrolls away. jsdom does no layout, so still scroll it in a real browser. This runs on your machine.

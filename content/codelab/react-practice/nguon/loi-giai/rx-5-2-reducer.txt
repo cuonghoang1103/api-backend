@@ -1,0 +1,137 @@
+=== 1
+[vi]
+Bấm nút mà vẫn "Nhận 0". Nút gửi `{type:'save'}`, còn reducer chỉ biết `'accept'`; loại lạ thì nó trả nguyên `n`. State không đổi nên React không có gì để vẽ lại, và cũng không báo lỗi.
+
+Sửa phía gửi cho đúng tên hành động. Với `useReducer`, component chỉ **nói chuyện gì xảy ra** (`send({type:'accept'})`); cách đổi số nằm trọn trong reducer.
+
+[code]
+
+**Chạy tay:** `n` = 0. Bấm: React gọi `reducer(0, {type:'accept'})` → 1, "Nhận 1". Bấm nữa: `reducer(1, ...)` → 2.
+
+**Sửa nhầm:** `'accepted'`. Lại là một chữ reducer không biết, và lại im lặng. Loại lỗi này khó thấy vì không có dòng đỏ nào.
+
+Muốn lỗi hiện ra: cho nhánh mặc định `throw`, hoặc dùng TypeScript khai `type Action = {type:'accept'}`, gõ sai là báo ngay khi viết. Cho một bộ đếm đơn thì `useState` là đủ; `useReducer` đáng khi có nhiều loại thay đổi trên cùng một state.
+[en]
+Pressing keeps "Nhận 0". The button sends `{type:'save'}` while the reducer only knows `'accept'`; for an unknown type it returns `n` unchanged. No state change, nothing to re-render, and no error.
+
+Fix the sender to use the right action name. With `useReducer` the component only **says what happened** (`send({type:'accept'})`); how the number changes lives in the reducer.
+
+[code]
+
+**Trace it:** `n` = 0. Press: React calls `reducer(0, {type:'accept'})` → 1, "Nhận 1". Again: `reducer(1, ...)` → 2.
+
+**Wrong fix:** `'accepted'`. Another word the reducer does not know, silent again. This kind of bug hides because nothing turns red.
+
+To make it visible, have the default branch `throw`, or type `type Action = {type:'accept'}` in TypeScript so a typo fails while you write. For a single counter `useState` is enough; `useReducer` earns its place when one state has several kinds of change.
+=== 2
+[vi]
+Câu 1: `reduce` bắt đầu từ 3 và đi qua ba hành động: `add` → 4, `skip` → trả nguyên 4, `add` → 5.
+
+- "4" chỉ tính một lần `add`.
+- "6" tính cả `skip` là tăng.
+- "3" tưởng một hành động lạ làm hỏng cả chuỗi.
+
+Câu 2: `{...old, n:3}` tạo object **mới**, chép trường cũ rồi ghi đè `n`. `old.n` vẫn 2, `next.n` là 3, hai tham chiếu khác nhau: `2, 3, false`.
+
+- "3, 3, true" tưởng dấu trải sửa luôn object cũ.
+- "2, 3, true" đúng giá trị nhưng tưởng vẫn là một object.
+- "2, 2, false" quên phần ghi đè.
+
+Hai câu ghép lại là hai luật của reducer: hành động không nhận ra thì trả state cũ; có đổi thì trả **object mới**. Sửa thẳng `state.n = 3` rồi trả `state` thì React so thấy cùng tham chiếu và không vẽ lại.
+[en]
+Question 1: `reduce` starts at 3 and walks three actions: `add` → 4, `skip` → 4 unchanged, `add` → 5.
+
+- "4" counts only one `add`.
+- "6" counts `skip` as an increment.
+- "3" assumes an unknown action spoils the chain.
+
+Question 2: `{...old, n:3}` creates a **new** object, copying the old fields then overriding `n`. `old.n` stays 2, `next.n` is 3, and the references differ: `2, 3, false`.
+
+- "3, 3, true" assumes spread edits the old object.
+- "2, 3, true" has the values but thinks it is one object.
+- "2, 2, false" forgets the override.
+
+Together these are the two reducer rules: return the old state for an unrecognised action; when something changes, return a **new object**. Writing `state.n = 3` and returning `state` gives React the same reference, and it does not re-render.
+=== 3
+[vi]
+Bấm "Tiếp" ba lần là tới "Bước 4", trang không tồn tại. Nhánh `next` cộng 1 vô điều kiện. Nhánh `back` đã chặn đáy bằng `Math.max(1, …)`, chỉ thiếu trần.
+
+Chặn ngay trong reducer: `Math.min(3, state+1)`. Mọi hành động đều đi qua đó, nên không cần lo nút nào, phím tắt nào gọi nó.
+
+[code]
+
+**Chạy tay:** 1 → 2 → 3 → `min(3, 4)` = 3. "Lùi": 2. "Làm lại": 1, "Lùi" nữa: `max(1, 0)` = 1.
+
+**Sửa nhầm:** `Math.min(2, …)`. Hai cú bấm đầu có vẻ ổn nhưng không bao giờ tới bước 3. Thử đúng tại biên: đi tới bước cuối, rồi bấm thêm một lần.
+
+Chỉ tắt nút "Tiếp" ở bước 3 (`disabled`) là nên làm để người dùng hiểu, nhưng chưa đủ làm luật: nếu sau này có chỗ khác gửi `next`, giới hạn vẫn phải giữ. Số 3 ngoài đời nên lấy từ độ dài danh sách bước, để thêm bước không phải sửa hai nơi.
+[en]
+Three presses of "Tiếp" reach "Bước 4", a page that does not exist. The `next` branch adds 1 unconditionally. `back` already guards the floor with `Math.max(1, …)`; only the ceiling is missing.
+
+Guard it inside the reducer: `Math.min(3, state+1)`. Every action passes through there, whichever button or shortcut sends it.
+
+[code]
+
+**Trace it:** 1 → 2 → 3 → `min(3, 4)` = 3. "Lùi": 2. "Làm lại": 1, "Lùi" again: `max(1, 0)` = 1.
+
+**Wrong fix:** `Math.min(2, …)`. The first press looks fine but step 3 is unreachable. Test at the boundary: get to the last step, then press once more.
+
+Also disabling "Tiếp" at step 3 helps the user understand, but it is not enough as the rule: if something else sends `next` later, the limit must still hold. In a real app take the 3 from the length of the step list, so adding a step needs one change only.
+=== 4
+[vi]
+Gõ E9, sang bước 2, bấm "Làm lại" thì mã về K1. Nhánh `reset` trả một object viết sẵn `{id:'K1', step:1}`, tức "trở về như lúc mới mở trang". Đề chỉ muốn làm lại **các bước**.
+
+Chép state hiện tại rồi ghi đè đúng phần cần đặt lại: `{...state, step:1}`. Nhánh `next` và `edit` cũng theo mẫu đó.
+
+[code]
+
+**Chạy tay:** `{K1,1}`. Gõ "E9": `{E9,1}`. "Tiếp": `{E9,2}`. "Làm lại": `{E9,1}`, hiện "E9 · 1".
+
+**Sửa nhầm:** `return {step:1}`. Trả object thiếu `id` không báo lỗi gì ngay: state mới **thay hẳn** state cũ, không tự gộp. Ô nhập mất `value` và React cảnh báo chuyển từ controlled sang uncontrolled.
+
+Đây là khác biệt với `this.setState` của class component, vốn tự gộp. Với `useReducer` và `useState`, bạn trả gì thì state đúng bằng thế. Khi đặt tên hành động, hãy nói rõ phạm vi (`resetSteps` và `resetAll`) để người sau không đoán.
+[en]
+Type E9, go to step 2, press "Làm lại" and the id falls back to K1. The `reset` branch returns a written-out `{id:'K1', step:1}`, meaning "as when the page opened". The task only wants to restart the **steps**.
+
+Copy the current state and override only what resets: `{...state, step:1}`. The `next` and `edit` branches follow the same pattern.
+
+[code]
+
+**Trace it:** `{K1,1}`. Type "E9": `{E9,1}`. "Tiếp": `{E9,2}`. "Làm lại": `{E9,1}`, showing "E9 · 1".
+
+**Wrong fix:** `return {step:1}`. An object without `id` raises no error immediately: the new state **replaces** the old one, nothing is merged. The input loses its `value` and React warns about switching from controlled to uncontrolled.
+
+This differs from a class component's `this.setState`, which merges. With `useReducer` and `useState`, state is exactly what you return. Name actions by their scope (`resetSteps` versus `resetAll`) so the next reader need not guess.
+=== 5
+[vi]
+Chưa bấm "Kiểm" mà "Duyệt" vẫn ra "Đã duyệt". Nhánh `approve` chỉ nhìn hành động, không nhìn đang ở trạng thái nào.
+
+Reducer có cả hai, nên đây là chỗ đặt luật chuyển trạng thái: chỉ duyệt khi `stage === 'Đã kiểm'`. Điều kiện không đạt thì rơi xuống `return stage`, không có gì xảy ra. `reopen` luôn đưa về "Mới", vì vậy phải kiểm lại từ đầu.
+
+```
+if(action.type==='approve' && stage==='Đã kiểm') return 'Đã duyệt';
+```
+
+[code]
+
+**Chạy tay:** "Mới" + Duyệt → "Mới". Kiểm → "Đã kiểm". Duyệt → "Đã duyệt". Mở lại → "Mới". Duyệt → vẫn "Mới".
+
+**Sửa nhầm:** `stage !== 'Đã duyệt'`, vẫn cho "Mới" được duyệt. Liệt kê điều được phép (`===`) an toàn hơn liệt kê điều cấm: thêm trạng thái mới sau này, nó mặc định không được duyệt.
+
+Đây là máy trạng thái thu nhỏ. Ngoài đời, máy chủ cũng phải kiểm cùng luật: reducer chỉ bảo vệ màn hình, không ngăn được ai gọi thẳng API.
+[en]
+"Duyệt" yields "Đã duyệt" without ever pressing "Kiểm". The `approve` branch looks at the action only, not at the current state.
+
+A reducer has both, so this is where transition rules belong: approve only when `stage === 'Đã kiểm'`. Otherwise control falls to `return stage` and nothing happens. `reopen` always returns to "Mới", so checking starts over.
+
+```
+if(action.type==='approve' && stage==='Đã kiểm') return 'Đã duyệt';
+```
+
+[code]
+
+**Trace it:** "Mới" + approve → "Mới". Check → "Đã kiểm". Approve → "Đã duyệt". Reopen → "Mới". Approve → still "Mới".
+
+**Wrong fix:** `stage !== 'Đã duyệt'`, which still lets "Mới" be approved. Listing what is allowed (`===`) is safer than listing what is forbidden: a state added later is not approvable by default.
+
+This is a tiny state machine. In a real system the server must enforce the same rule: a reducer guards the screen only and cannot stop a direct API call.

@@ -1,0 +1,75 @@
+=== 1
+[vi]
+Đã bấm "Tăng" mà nhãn vẫn "Lượt 1". State đổi thật, React cũng gọi lại component, nhưng JSX lần nào cũng nhận chuỗi y hệt.
+
+Dựng chuỗi từ state: `'Lượt ' + count`.
+
+[code]
+
+**Chạy tay:** lượt vẽ đầu: `count` 1, "Lượt 1". Bấm: `setValue(2)`, React gọi `App` lần nữa, `count` 2, "Lượt 2". So hai cây, chỉ chữ trong `<p>` khác nên chỉ chữ đó được ghi vào DOM.
+
+**Sửa nhầm:** `count + 1`. Ra số 2 ngay lúc mở và mất chữ "Lượt".
+
+Đây là cách nghĩ nền của chương: mỗi lượt render là một **ảnh chụp** tính từ state lúc đó. Màn hình không đổi có hai khả năng rất khác nhau: component không chạy lại (state không đổi), hoặc nó chạy lại và cho ra đúng thứ cũ. Trước khi sửa, đặt `console.log` trong thân component để biết mình đang ở trường hợp nào.
+[en]
+"Tăng" was pressed, yet the label says "Lượt 1". State really changed and React called the component again, but the JSX received the same string every time.
+
+Build the string from state: `'Lượt ' + count`.
+
+[code]
+
+**Trace it:** first render: `count` 1, "Lượt 1". Press: `setValue(2)`, React calls `App` again, `count` 2, "Lượt 2". Comparing the trees, only the text in `<p>` differs, so only that is written to the DOM.
+
+**Wrong fix:** `count + 1`. It shows 2 on load and loses the word "Lượt".
+
+This is the chapter's basic picture: each render is a **snapshot** computed from the state at that moment. A screen that does not change has two very different causes: the component did not rerun (state unchanged), or it reran and produced the same output. Before fixing, put a `console.log` in the component body to learn which you have.
+=== 2
+[vi]
+Câu 1: `before` và `after` cùng là "Còn 3". `!==` là `false`: nút chữ không cần ghi.
+
+- "true" tưởng render lại là ghi lại DOM.
+- "3", "0" lấy con số trong chuỗi thay vì kết quả so.
+
+Câu 2: `'input'` khác `'textarea'`, `===` là `false`. React không biến một loại thẻ thành loại khác: nó gỡ nút cũ, tạo nút mới.
+
+- "input", "textarea" trả tên thẻ.
+- "true" tưởng hai ô nhập thì thay thế được cho nhau.
+
+Hai câu là hai luật của bước so sánh. **Render** là gọi component để tính ra cây mới; **commit** là ghi phần khác biệt vào DOM. Cùng loại, cùng vị trí thì giữ nút và chỉ sửa chỗ đổi; khác loại thì thay cả nút, và mọi thứ trình duyệt giữ trong đó, như chữ đang gõ hay tiêu điểm, mất theo.
+[en]
+Question 1: `before` and `after` are both "Còn 3". `!==` is `false`: the text node needs no write.
+
+- "true" assumes re-rendering rewrites the DOM.
+- "3", "0" take the number inside the string instead of the comparison.
+
+Question 2: `'input'` differs from `'textarea'`, so `===` is `false`. React does not turn one element type into another: it removes the old node and creates a new one.
+
+- "input", "textarea" return tag names.
+- "true" assumes two text fields are interchangeable.
+
+These are two rules of reconciliation. **Render** means calling components to compute a new tree; **commit** means writing the differences to the DOM. Same type in the same position keeps the node and edits what changed; a different type replaces the node, and everything the browser held in it, such as typed text or focus, goes too.
+=== 3
+[vi]
+Gõ "A7", bấm "Đổi", ô trống trơn. Không ai xoá chữ cả: thẻ bọc ngoài đổi từ `section` sang `article`. Loại phần tử ở gốc đổi nên React bỏ cả cây con, gồm ô nhập không điều khiển đang giữ chữ trong DOM.
+
+Giữ một loại thẻ cố định. Chỉ tiêu đề cần đổi theo `large`.
+
+[code]
+
+**Chạy tay:** gõ "A7". "Đổi": `large` true, gốc vẫn `section`, React so từng con: `h1` đổi chữ, `label` và `input` giữ nguyên nút. Ô còn "A7".
+
+**Sửa nhầm:** `large ? 'main' : 'div'`. Đổi tên hai thẻ nhưng vẫn là hai loại khác nhau.
+
+Test kiểm `toBe(field)`, tức **cùng một nút DOM**, chặt hơn chỉ so giá trị. Nếu thật sự cần hai cách trình bày, đổi `className` thay vì đổi thẻ, hoặc đưa chữ vào state ở trên để nó sống qua việc dựng lại. Viết `const Wrapper = ...` là được vì tên viết hoa cho phép dùng biến làm thẻ. Đề chạy trên máy bạn.
+[en]
+Type "A7", press "Đổi", the box is empty. Nobody cleared it: the outer tag changed from `section` to `article`. A different element type at the root makes React discard the whole subtree, including the uncontrolled input holding the text in the DOM.
+
+Keep one fixed tag. Only the heading needs to follow `large`.
+
+[code]
+
+**Trace it:** type "A7". "Đổi": `large` true, the root is still `section`, React compares children: `h1` changes text, `label` and `input` keep their nodes. The box still has "A7".
+
+**Wrong fix:** `large ? 'main' : 'div'`. Two different tag names are still two different types.
+
+The test asserts `toBe(field)`, meaning the **same DOM node**, stricter than comparing values. If you truly need two presentations, change the `className` rather than the tag, or lift the text into state above so it survives a rebuild. `const Wrapper = ...` works because a capitalised variable can be used as a tag. This runs on your machine.

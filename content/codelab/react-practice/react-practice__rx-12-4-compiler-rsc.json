@@ -1,0 +1,327 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-12-4-compiler-rsc",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-12-4-compiler-rsc"
+  },
+  "exercises": [
+    {
+      "title": "Compute a price without mutating props",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Compute a price without mutating props</b> · Warm-up</p><h4>Situation</h4>\n<p>A calculator adds a service fee twice after a refresh. The original price should remain available.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Display the original price plus five.</li></ol>\n<h4>Example action and result</h4>\n<p>The user enters 40 in Giá. The paragraph changes from 25 to 45.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Tính giá mà không sửa props</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Máy tính cộng phí hai lần sau khi làm mới. Giá gốc cần được giữ lại.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện giá gốc cộng 5.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng nhập 40 vào ô “Giá”. Dòng chữ đổi từ 25 sang 45.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user enters 40 in Giá.|||Người dùng nhập 40 vào ô “Giá”.",
+      "outputSpec": "The paragraph changes from 25 to 45.|||Dòng chữ đổi từ 25 sang 45.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user enters 40 in Giá.|||Người dùng nhập 40 vào ô “Giá”.",
+          "output": "The paragraph changes from 25 to 45.|||Dòng chữ đổi từ 25 sang 45.",
+          "explanation": "Start with price set to 20. The first calculation gives 25. When the user edits Giá, onChange reads the new text and converts it to a number.|||Ban đầu price bằng 20 nên phép tính đầu cho 25. Khi người dùng sửa ô “Giá”, onChange đọc chữ mới rồi đổi sang số."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression price is what the paragraph reads, so check whether changing price can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức price, nên hãy xem đổi price có ảnh hưởng tới biểu thức ấy không.",
+        "The calculation depends only on its input. A pure render can repeat it without accumulating a second fee.|||Phép tính chỉ phụ thuộc đầu vào. Render thuần có thể lặp lại mà không cộng thêm lần nữa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [price, setValue] = React.useState(20);\n  const result = price;\n  return <main>\n    <label>Giá<input value={price} onChange={e=>setValue(Number(e.target.value))} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [price, setValue] = React.useState(20);\n  const result = price+5;\n  return <main>\n    <label>Giá<input value={price} onChange={e=>setValue(Number(e.target.value))} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The price is 20 and the screen says 20: the fee of 5 was never added. <code>result</code> merely copies <code>price</code>.</p><p>Add the fee <b>when computing what to show</b>, without writing it back into state: <code>price + 5</code>.</p><pre><code>export default function App() {\n  const [price, setValue] = React.useState(20);\n  const result = price+5;\n  return &lt;main&gt;\n    &lt;label&gt;Giá&lt;input value={price} onChange={e=&gt;setValue(Number(e.target.value))} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> 20 → \"25\". Type 40: <code>price</code> 40 → \"45\". However often it re-renders, it stays 45.</p><p><b>Wrong fix:</b> hardcoding 25. Right on load, wrong once the price changes.</p><p>The \"fee added twice\" in the situation happens when someone stores the fee-inclusive price over the base price and a refresh adds it again: 20, 25, 30. Keep the source data untouched and derive the rest, and the computation gives one answer however often it runs. That is also what React expects of every component: same input, same output, nothing outside modified. The React Compiler relies on that assumption to memoize for you.</p>",
+      "solutionExplanationHtmlVi": "<p>Giá 20 mà màn hình cũng ghi 20: phí 5 chưa được cộng. <code>result</code> chỉ chép lại <code>price</code>.</p><p>Cộng phí <b>khi tính để hiển thị</b>, không ghi ngược vào state: <code>price + 5</code>.</p><pre><code>export default function App() {\n  const [price, setValue] = React.useState(20);\n  const result = price+5;\n  return &lt;main&gt;\n    &lt;label&gt;Giá&lt;input value={price} onChange={e=&gt;setValue(Number(e.target.value))} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> 20 → \"25\". Gõ 40: <code>price</code> 40 → \"45\". Vẽ lại bao nhiêu lần cũng 45.</p><p><b>Sửa nhầm:</b> viết cứng 25. Đúng lúc mở, đổi giá là sai.</p><p>Lỗi \"cộng phí hai lần\" trong tình huống xảy ra khi ai đó cất giá đã cộng phí đè lên giá gốc, rồi lần làm mới lại cộng tiếp: 20, 25, 30. Giữ nguyên dữ liệu gốc và suy ra phần còn lại thì phép tính chạy mấy lần cũng ra một kết quả. Đó cũng là điều React mong ở mọi component: cùng đầu vào, cùng đầu ra, không sửa gì bên ngoài. React Compiler dựa vào giả định ấy để tự ghi nhớ kết quả.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "25",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p 25",
+              "vi": "Chữ p 25"
+            }
+          },
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "45",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "40"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type 40 input → Text p 45",
+              "vi": "Gõ 40 input → Chữ p 45"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The fixed total passes for twenty but misses the second price.|||Tổng cố định đúng với 20 nhưng sai khi đổi giá."
+        },
+        {
+          "loi": "When React calls App again, it reads 40 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives 45.|||Khi React gọi lại App, hàm đọc 40 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho 45."
+        }
+      ]
+    },
+    {
+      "title": "Compiler purity and server data",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Compiler purity and server data</b> · Code reading</p><h4>Situation</h4>\n<p>A calculator adds a service fee twice after a refresh. The original price should remain available.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The input array is [9,4] and the code sorts a copy. The original still begins with 9.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Đọc tính thuần của Compiler và dữ liệu máy chủ</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Máy tính cộng phí hai lần sau khi làm mới. Giá gốc cần được giữ lại.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Mảng đầu là [9,4] và mã sắp xếp bản sao. Mảng gốc vẫn bắt đầu bằng 9.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "The input array is [9,4] and the code sorts a copy.|||Mảng đầu là [9,4] và mã sắp xếp bản sao.",
+      "outputSpec": "The original still begins with 9.|||Mảng gốc vẫn bắt đầu bằng 9.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "The input array is [9,4] and the code sorts a copy.|||Mảng đầu là [9,4] và mã sắp xếp bản sao.",
+          "output": "The original still begins with 9.|||Mảng gốc vẫn bắt đầu bằng 9.",
+          "explanation": "Only the selected field is included. A server component can narrow the data passed to a client child.|||Chỉ trường đã chọn được gửi. Component máy chủ có thể giới hạn dữ liệu truyền xuống con phía khách."
+        }
+      ],
+      "hintsJson": [
+        "Look for writes to shared inputs. React Compiler 1.0 relies on the rules of React. These snippets illustrate purity and the shape of a client payload.|||Bạn tìm phép ghi vào đầu vào dùng chung. React Compiler 1.0 dựa vào quy tắc React. Hai đoạn minh họa tính thuần và dạng dữ liệu gửi phía khách.",
+        "Sorting the copy leaves the input unchanged. Sorting the prop directly would affect other readers.|||Sắp xếp bản sao giữ nguyên đầu vào. Sắp xếp prop trực tiếp ảnh hưởng nơi đọc khác."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 b 2 / 2\nq2 a title / title\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>[...items]</code> makes a new array and <code>sort</code> reorders only that. <code>items[0]</code> is still 2.</p><ul><li>\"1\" is the first item of the <b>sorted copy</b>.</li><li>\"0\", \"undefined\" assume the original was emptied.</li></ul><p>Question 2: <code>props</code> is built from one field, so <code>Object.keys</code> gives <code>title</code>.</p><ul><li>\"internal\", \"title,internal\" assume the whole record travels.</li><li>\"none\" assumes nothing is sent.</li></ul><p>Two habits tied to two technologies. The Compiler assumes you do not mutate props or state; an in-place <code>sort</code> breaks that and memoized results go wrong. With Server Components, whatever is passed to a client component goes over the network and the user can read it. Pick the fields needed instead of handing over a whole database record.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>[...items]</code> chép ra mảng mới, <code>sort</code> chỉ đảo bản đó. <code>items[0]</code> vẫn là 2.</p><ul><li>\"1\" là phần tử đầu của <b>bản đã sắp</b>.</li><li>\"0\", \"undefined\" tưởng mảng gốc bị làm rỗng.</li></ul><p>Câu 2: <code>props</code> dựng từ đúng một trường, nên <code>Object.keys</code> cho <code>title</code>.</p><ul><li>\"internal\", \"title,internal\" tưởng cả bản ghi đi theo.</li><li>\"none\" tưởng không có gì được gửi.</li></ul><p>Hai thói quen gắn với hai công nghệ. Compiler giả định bạn không sửa props và state; <code>sort</code> tại chỗ phá giả định đó và kết quả ghi nhớ sẽ lệch. Còn với Server Component, mọi thứ truyền sang component phía khách được gửi qua mạng, người dùng đọc được. Chọn từng trường cần thiết thay vì đưa nguyên bản ghi cơ sở dữ liệu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const items=[2,1];\n[...items].sort();\nitems[0]</code></pre><p>What remains first in the original array? / Phần tử đầu mảng gốc còn là gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "0 / 0"
+              },
+              {
+                "ma": "b",
+                "noiDung": "2 / 2"
+              },
+              {
+                "ma": "c",
+                "noiDung": "undefined / undefined"
+              },
+              {
+                "ma": "d",
+                "noiDung": "1 / 1"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Sorting the copy leaves the input unchanged. Sorting the prop directly would affect other readers. / Sắp xếp bản sao giữ nguyên đầu vào. Sắp xếp prop trực tiếp ảnh hưởng nơi đọc khác.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const record={title:'Kho',internal:8};\nconst props={title:record.title};\nObject.keys(props).join()</code></pre><p>Which field reaches the client? / Trường nào đến phía khách?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "title / title"
+              },
+              {
+                "ma": "b",
+                "noiDung": "none / none"
+              },
+              {
+                "ma": "c",
+                "noiDung": "internal / internal"
+              },
+              {
+                "ma": "d",
+                "noiDung": "title,internal / title,internal"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Only the selected field is included. A server component can narrow the data passed to a client child. / Chỉ trường đã chọn được gửi. Component máy chủ có thể giới hạn dữ liệu truyền xuống con phía khách.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The fixed total passes for twenty but misses the second price.|||Tổng cố định đúng với 20 nhưng sai khi đổi giá."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The input array is [9,4] and the code sorts a copy. The original still begins with 9. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Mảng đầu là [9,4] và mã sắp xếp bản sao. Mảng gốc vẫn bắt đầu bằng 9. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Remove a prop mutation before enabling React Compiler",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 22,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Remove a prop mutation before enabling React Compiler</b> · Local lab</p><h4>Situation</h4>\n<p>A reviewer finds that rendering the price list changes the order in the parent. The team is preparing a compiler build.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Write the most important review comment in one sentence before editing. Point to the failing behavior and give a case the author can reproduce.</li><li>Sort a copy in numeric order.</li><li>Keep the input array unchanged and run the compiler smoke test.</li></ol>\n<h4>Example action and result</h4>\n<p>The caller passes 12, 3 and 8. The list shows 3, 8, 12 while the caller retains its order.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Bỏ sửa prop trước khi bật React Compiler</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Người duyệt thấy render bảng giá làm đổi thứ tự ở cha. Nhóm chuẩn bị bật trình biên dịch.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Trước khi sửa, bạn viết một câu góp ý quan trọng nhất. Chỉ ra hành vi sai rồi nêu ca tác giả có thể tái hiện.</li><li>Sắp xếp bản sao theo thứ tự số.</li><li>Giữ nguyên mảng đầu vào rồi chạy kiểm thử Compiler.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Bên gọi truyền 12, 3 và 8. Danh sách hiện 3, 8, 12 còn bên gọi giữ thứ tự cũ.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The caller passes 12, 3 and 8.|||Bên gọi truyền 12, 3 và 8.",
+      "outputSpec": "The list shows 3, 8, 12 while the caller retains its order.|||Danh sách hiện 3, 8, 12 còn bên gọi giữ thứ tự cũ.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The caller passes 12, 3 and 8.|||Bên gọi truyền 12, 3 và 8.",
+          "output": "The list shows 3, 8, 12 while the caller retains its order.|||Danh sách hiện 3, 8, 12 còn bên gọi giữ thứ tự cũ.",
+          "explanation": "Copy the array and compare numbers. The next render can repeat the calculation without affecting the original order.|||Bạn chép mảng rồi so số. Lượt render sau có thể lặp lại phép tính mà không ảnh hưởng thứ tự gốc."
+        }
+      ],
+      "hintsJson": [
+        "Check the receiver of sort first. The method changes the array it receives, which here belongs to the caller.|||Bạn xem đối tượng gọi sort trước. Hàm sửa chính mảng nhận vào, ở đây mảng thuộc về bên gọi.",
+        "The initial render receives 12, 3 and 8. Sorting in place changes the parent data before React commits anything to the DOM.|||Lượt đầu nhận 12, 3 và 8. Sắp xếp tại chỗ đổi dữ liệu cha trước khi React cập nhật DOM."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"@babel/core\": \"7.28.5\",\n    \"babel-plugin-react-compiler\": \"1.0.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App({prices}){\n  const sorted=prices.sort((a,b)=>a-b);\n  return <ul>{sorted.map((price,i)=><li key={i}>{price}</li>)}</ul>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {transformFileSync} from '@babel/core';\nimport compiler from 'babel-plugin-react-compiler';\ntest('numeric order without mutation',()=>{\n  const prices=[12,3,8];\n  render(<App prices={prices} />);\n  expect(screen.getAllByRole('listitem').map(x=>x.textContent)).toEqual(['3','8','12']);\n  expect(prices).toEqual([12,3,8]);\n});\ntest('compiler pass',()=>{\n  const result=transformFileSync('src/App.jsx',{\n    parserOpts:{plugins:['jsx']},plugins:[compiler]\n  });\n  expect(result.code).toContain('react/compiler-runtime');\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"@babel/core\": \"7.28.5\",\n    \"babel-plugin-react-compiler\": \"1.0.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App({prices}){\n  const sorted=[...prices].sort((a,b)=>a-b);\n  return <ul>{sorted.map((price,i)=><li key={i}>{price}</li>)}</ul>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {transformFileSync} from '@babel/core';\nimport compiler from 'babel-plugin-react-compiler';\ntest('numeric order without mutation',()=>{\n  const prices=[12,3,8];\n  render(<App prices={prices} />);\n  expect(screen.getAllByRole('listitem').map(x=>x.textContent)).toEqual(['3','8','12']);\n  expect(prices).toEqual([12,3,8]);\n});\ntest('compiler pass',()=>{\n  const result=transformFileSync('src/App.jsx',{\n    parserOpts:{plugins:['jsx']},plugins:[compiler]\n  });\n  expect(result.code).toContain('react/compiler-runtime');\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The list shows the right order but the parent's array got reordered too. <code>prices.sort</code> sorts the prop itself <b>in place</b>.</p><p>Copy first, then sort. Keep the comparator <code>(a,b)=&gt;a-b</code>, since default <code>sort</code> compares as strings.</p><pre><code>const sorted=[...prices].sort((a,b)=&gt;a-b);</code></pre><pre><code>import React from 'react';\nexport default function App({prices}){\n  const sorted=[...prices].sort((a,b)=&gt;a-b);\n  return &lt;ul&gt;{sorted.map((price,i)=&gt;&lt;li key={i}&gt;{price}&lt;/li&gt;)}&lt;/ul&gt;;\n}\n</code></pre><p><b>Trace it:</b> in <code>[12,3,8]</code>. The copy becomes <code>[3,8,12]</code>, three rows shown; <code>prices</code> is still <code>[12,3,8]</code>.</p><p><b>Wrong fix:</b> <code>[...prices].sort()</code>. No mutation any more, but the order is 12, 3, 8 alphabetically, since \"1\" precedes \"3\".</p><p>The \"compiler pass\" test only checks that the plugin compiles the file and inserts <code>react/compiler-runtime</code>; it does <b>not</b> prove the code leaves props alone. The order test does that. Do not treat the Compiler as a purity referee: use the hooks lint rules too. <code>key={i}</code> is tolerable because rows hold no state. This runs on your machine.</p><p><b>Review comment</b> · Sorting without a comparator puts 12 before 3. The visible order test catches that mistake.</p>",
+      "solutionExplanationHtmlVi": "<p>Danh sách hiện đúng thứ tự nhưng mảng của cha cũng bị đảo. <code>prices.sort</code> sắp <b>tại chỗ</b> chính prop được truyền vào.</p><p>Chép trước rồi sắp. Giữ hàm so <code>(a,b)=&gt;a-b</code> vì <code>sort</code> mặc định so theo chuỗi.</p><pre><code>const sorted=[...prices].sort((a,b)=&gt;a-b);</code></pre><pre><code>import React from 'react';\nexport default function App({prices}){\n  const sorted=[...prices].sort((a,b)=&gt;a-b);\n  return &lt;ul&gt;{sorted.map((price,i)=&gt;&lt;li key={i}&gt;{price}&lt;/li&gt;)}&lt;/ul&gt;;\n}\n</code></pre><p><b>Chạy tay:</b> vào <code>[12,3,8]</code>. Bản chép thành <code>[3,8,12]</code>, hiện ba dòng; <code>prices</code> vẫn <code>[12,3,8]</code>.</p><p><b>Sửa nhầm:</b> <code>[...prices].sort()</code>. Không sửa đầu vào nữa nhưng ra 12, 3, 8 theo chữ cái, vì \"1\" đứng trước \"3\".</p><p>Ca \"compiler pass\" chỉ kiểm rằng plugin biên dịch được và chèn <code>react/compiler-runtime</code>; nó <b>không</b> chứng minh mã không sửa prop. Phần đó do ca thứ tự lo. Đừng coi Compiler là trọng tài tính thuần: dùng thêm quy tắc lint của hooks. <code>key={i}</code> tạm ổn vì dòng không có state riêng. Đề chạy trên máy bạn.</p><p><b>Góp ý mẫu</b> · Sắp xếp thiếu hàm so đưa 12 trước 3. Ca kiểm thứ tự hiển thị bắt lỗi đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Sorting without a comparator puts 12 before 3. The visible order test catches that mistake.|||Sắp xếp thiếu hàm so đưa 12 trước 3. Ca kiểm thứ tự hiển thị bắt lỗi đó."
+        },
+        {
+          "loi": "The smoke test compiles this module with the Babel plugin. The behavior test independently checks the input and visible rows.|||Ca kiểm nhanh biên dịch module bằng plugin Babel. Ca hành vi kiểm riêng đầu vào và các dòng hiện ra."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+=== 1
+[vi]
+Đổi sang "Quầy B" mà đọc tab vẫn ra "Quầy A". Effect có chạy, nhưng chỉ một lần: mảng phụ thuộc `[]` nghĩa là "không có gì để theo dõi".
+
+Effect này dùng `desk` để viết `document.title`, một thứ nằm ngoài React. Giá trị nào effect đọc từ component thì phải có trong mảng phụ thuộc: `[desk]`. Khi `desk` đổi, React chạy lại effect sau lần vẽ.
+
+[code]
+
+**Chạy tay:** mở trang, effect đặt "Quầy A". Bấm nút: `desk` thành "B", vẽ lại, React thấy phụ thuộc khác nên chạy effect, tab "Quầy B". "Đọc tab" hiện đúng.
+
+**Sửa nhầm:** `[setDesk]`. Trông như "theo dõi desk", nhưng hàm set không bao giờ đổi giữa các lần vẽ, nên chẳng khác `[]`. Phải đổi quầy **rồi** đọc mới lộ.
+
+Đừng đoán mảng phụ thuộc theo ý "tôi muốn chạy lúc nào". Liệt kê đúng những gì effect đọc; luật `react-hooks/exhaustive-deps` của ESLint bắt được lỗi này ngay khi gõ.
+[en]
+Switch to "Quầy B" and reading the tab still gives "Quầy A". The effect does run, but only once: a dependency array `[]` means "nothing to watch".
+
+This effect uses `desk` to write `document.title`, something outside React. Every component value an effect reads belongs in its dependencies: `[desk]`. When `desk` changes, React runs the effect again after rendering.
+
+[code]
+
+**Trace it:** on load the effect sets "Quầy A". Press the button: `desk` becomes "B", re-render, React sees a different dependency and runs the effect, tab "Quầy B". "Đọc tab" shows it.
+
+**Wrong fix:** `[setDesk]`. It looks like watching the desk, but a setter never changes between renders, so it equals `[]`. Only switching desks **then** reading exposes it.
+
+Do not choose dependencies by "when I want it to run". List what the effect reads; ESLint's `react-hooks/exhaustive-deps` rule catches this as you type.
+=== 2
+[vi]
+Câu 1: đây là mô hình "effect chỉ chạy lại khi phụ thuộc đổi". Lần A đầu: chưa có `previous`, ghi `on A`. Lần A thứ hai: trùng, `continue`, không làm gì. Lần B: khác, **gỡ cái cũ trước** (`off A`) rồi đăng ký cái mới (`on B`). Kết quả `on A, off A, on B`.
+
+- "on A, on A, on B" tưởng mỗi lần vẽ đều chạy effect.
+- "off A, on B" bỏ mất lần đăng ký đầu.
+- "on A, on B, off A" sai thứ tự: nếu đăng ký B trước khi gỡ A thì có lúc cả hai cùng nghe.
+
+Câu 2: `a` và `b` là hai object tạo riêng. `Object.is` so **tham chiếu** nên `false`, dù nội dung giống. `a.room` và `b.room` là số, so **giá trị**, `true`. Đáp án `false, true`.
+
+Hệ quả khi viết effect: phụ thuộc vào một object tạo mới mỗi lần vẽ thì effect chạy mỗi lần vẽ. Phụ thuộc vào `options.room` thay vì cả `options` thì không.
+[en]
+Question 1 models "an effect reruns only when its dependency changes". First A: no `previous`, log `on A`. Second A: same, `continue`, nothing. B: different, **remove the old one first** (`off A`), then subscribe the new (`on B`). Result `on A, off A, on B`.
+
+- "on A, on A, on B" assumes effects run on every render.
+- "off A, on B" loses the first subscription.
+- "on A, on B, off A" has the wrong order: subscribing B before removing A leaves both listening for a moment.
+
+Question 2: `a` and `b` are separately created objects. `Object.is` compares **references**, so `false` despite equal contents. `a.room` and `b.room` are numbers compared by **value**, `true`. Answer `false, true`.
+
+The consequence for effects: depend on an object built on every render and the effect runs on every render. Depending on `options.room` instead of `options` does not.
+=== 3
+[vi]
+Đang ở phòng B, bấm "Báo" một cái mà nhật ký thêm cả A lẫn B. Nghĩa là bộ nghe của phòng A **vẫn còn đó**. Mỗi lần `room` đổi, effect chạy lại và gắn thêm một bộ nghe, mà không ai gỡ cái trước.
+
+Effect mở thứ gì thì trả về hàm đóng thứ đó. React gọi hàm dọn trước lần chạy kế tiếp và khi component rời màn hình. Phải gỡ đúng **chính hàm** đã gắn, nên đặt tên `record` và dùng nó ở cả hai lệnh.
+
+[code]
+
+**Chạy tay:** vào A: gắn `record(A)`. "Đổi phòng": gỡ `record(A)`, gắn `record(B)`. "Báo": chỉ B. Quay về A, "Báo": thêm A. Nhật ký "A, B, A" vẫn giữ các mục cũ.
+
+**Sửa nhầm:** `removeEventListener('ping', () => record())`. Đó là một hàm **mới**, chưa từng được gắn, nên không gỡ được gì và cũng không báo lỗi. Phải đổi phòng ít nhất một lần rồi báo mới thấy.
+
+Mẫu này lặp lại khắp nơi: `setInterval` đi với `clearInterval`, mở socket đi với đóng socket. Viết dòng mở xong thì viết ngay dòng đóng.
+[en]
+In room B, one press of "Báo" adds both A and B to the log. So room A's listener is **still there**. Each time `room` changes the effect runs again and adds a listener, and nobody removes the previous one.
+
+Whatever an effect opens, it returns a function that closes. React calls that cleanup before the next run and when the component leaves the screen. You must remove **the very function** you added, so name it `record` and use it in both calls.
+
+[code]
+
+**Trace it:** in A: add `record(A)`. "Đổi phòng": remove `record(A)`, add `record(B)`. "Báo": only B. Back to A, "Báo": adds A. The log "A, B, A" keeps earlier entries.
+
+**Wrong fix:** `removeEventListener('ping', () => record())`. That is a **new** function which was never added, so it removes nothing and raises no error. You need at least one room change, then a ping, to see it.
+
+The pattern is everywhere: `setInterval` with `clearInterval`, opening a socket with closing it. Write the closing line right after the opening one.
+=== 4
+[vi]
+Đã "tạm dừng" mà bấm "Nhịp" số vẫn tăng. `active` đổi thật và effect có chạy lại (nó nằm trong phụ thuộc), nhưng thân effect không hỏi tới `active`: lần nào cũng gắn bộ nghe.
+
+Khi không hoạt động thì đừng đăng ký gì: `if (!active) return;`. Trước lần chạy mới, React đã gọi hàm dọn của lần trước, nên bộ nghe cũ được gỡ. Số đếm là state của `Counter`, component không bị gỡ khỏi màn hình nên số còn nguyên.
+
+[code]
+
+**Chạy tay:** đang chạy, "Nhịp" → 1. "Đổi chế độ": gỡ bộ nghe, effect mới thoát sớm. "Nhịp": không ai nghe, vẫn 1. Đổi lại: gắn mới. "Nhịp" → 2.
+
+**Sửa nhầm:** `if (active) return;`, đảo ngược: đang chạy thì không đếm, tạm dừng lại đếm. Một cách sai khác: viết `{active && <Counter />}`, dừng được nhưng số về 0 khi bật lại vì component bị dựng mới.
+
+Cập nhật `setTicks(n => n+1)` dạng hàm giúp effect không phải phụ thuộc vào `ticks`; nếu không, bộ nghe bị gỡ và gắn lại sau mỗi nhịp.
+[en]
+"Paused", yet "Nhịp" still raises the number. `active` really changes and the effect does rerun (it is a dependency), but the body never asks about `active`: it always adds the listener.
+
+When inactive, subscribe to nothing: `if (!active) return;`. Before the new run React has already called the previous cleanup, so the old listener is gone. The count is `Counter`'s state, and the component stays mounted, so the number is kept.
+
+[code]
+
+**Trace it:** running, "Nhịp" → 1. "Đổi chế độ": listener removed, the new effect exits early. "Nhịp": no one listens, still 1. Switch back: added again. "Nhịp" → 2.
+
+**Wrong fix:** `if (active) return;`, inverted: it ignores pulses while running and counts while paused. Another wrong route: `{active && <Counter />}` stops counting but restarts from 0, since the component is rebuilt.
+
+The function form `setTicks(n => n+1)` keeps `ticks` out of the dependencies; otherwise the listener would be removed and re-added after every pulse.
+=== 5
+[vi]
+Kênh phía đông "Đã nối", bấm "Đổi kênh", tên đổi sang phía tây mà chữ "Đã nối" vẫn còn. Người trực tưởng kênh mới sẵn sàng. Trạng thái kết nối thuộc về **một kênh cụ thể**, nên kênh đổi thì nó phải về đầu.
+
+Lời giải đặt `setStatus('Đang chờ')` trong effect phụ thuộc `[channel]`. Cùng lúc, vai trò của đoạn thông báo được chọn theo trạng thái: mất kết nối là `alert`, còn lại là `status`.
+
+[code]
+
+**Chạy tay:** "Đang chờ". "Kết nối": "Đã nối". "Đổi kênh": tiêu đề "Bến phía tây", effect chạy, "Đang chờ". "Ngắt": "Mất kết nối" trong `alert`.
+
+**Sửa nhầm:** đặt `'Đã nối'` trong effect, tức tuyên bố thành công mỗi khi đổi kênh mà chưa ai kết nối.
+
+**Cách tốt hơn khi đi làm:** effect này chỉ để đặt lại state, nên vẫn có một khoảnh khắc vẽ tên mới kèm trạng thái cũ. Đặt lại ngay trong hàm bấm "Đổi kênh" (`setChannel` và `setStatus` cùng lúc), hoặc đưa trạng thái vào component con có `key={channel}`, thì không có khoảnh khắc đó. Effect dành cho việc đồng bộ với bên ngoài, như mở và đóng kết nối thật.
+[en]
+The eastern channel says "Đã nối"; press "Đổi kênh", the name switches to the western one and "Đã nối" stays. The operator thinks the new channel is ready. A connection status belongs to **one particular channel**, so it must reset when the channel changes.
+
+This solution calls `setStatus('Đang chờ')` in an effect that depends on `[channel]`. The message's role follows the status: a lost connection is `alert`, the rest `status`.
+
+[code]
+
+**Trace it:** "Đang chờ". "Kết nối": "Đã nối". "Đổi kênh": heading "Bến phía tây", the effect runs, "Đang chờ". "Ngắt": "Mất kết nối" in an `alert`.
+
+**Wrong fix:** setting `'Đã nối'` in the effect, declaring success on every channel change although nobody connected.
+
+**A better way at work:** this effect only resets state, so there is still one render showing the new name with the old status. Resetting in the "Đổi kênh" handler (`setChannel` and `setStatus` together), or moving status into a child with `key={channel}`, avoids that. Effects are for synchronising with the outside, such as opening and closing a real connection.

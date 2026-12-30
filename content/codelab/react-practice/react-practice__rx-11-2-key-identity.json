@@ -1,0 +1,337 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-11-2-key-identity",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-11-2-key-identity"
+  },
+  "exercises": [
+    {
+      "title": "Show the current record identifier",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Show the current record identifier</b> · Warm-up</p><h4>Situation</h4>\n<p>A clerk selects a second record. The note still shows the original record number.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Display the exact identifier after Mã.</li></ol>\n<h4>Example action and result</h4>\n<p>The user enters B3 in Mã hồ sơ. The paragraph changes from Mã A7 to Mã B3.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Hiện mã hồ sơ đang mở</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Nhân viên chọn hồ sơ thứ hai. Ghi chú vẫn mang số hồ sơ cũ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện chính xác mã sau chữ “Mã”.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng nhập B3 vào ô “Mã hồ sơ”. Dòng chữ đổi từ Mã A7 sang Mã B3.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user enters B3 in Mã hồ sơ.|||Người dùng nhập B3 vào ô “Mã hồ sơ”.",
+      "outputSpec": "The paragraph changes from Mã A7 to Mã B3.|||Dòng chữ đổi từ Mã A7 sang Mã B3.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user enters B3 in Mã hồ sơ.|||Người dùng nhập B3 vào ô “Mã hồ sơ”.",
+          "output": "The paragraph changes from Mã A7 to Mã B3.|||Dòng chữ đổi từ Mã A7 sang Mã B3.",
+          "explanation": "Start with id set to \"A7\". The first calculation gives Mã A7. When the user edits Mã hồ sơ, onChange reads the new text.|||Ban đầu id bằng \"A7\" nên phép tính đầu cho Mã A7. Khi người dùng sửa ô “Mã hồ sơ”, onChange đọc chữ mới."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Mã A7' is what the paragraph reads, so check whether changing id can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Mã A7', nên hãy xem đổi id có ảnh hưởng tới biểu thức ấy không.",
+        "The selected identifier belongs to the parent. The child needs it explicitly when displaying the record name.|||Mã đã chọn thuộc về cha. Con cần nhận mã rõ ràng để hiện tên hồ sơ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [id, setValue] = React.useState(\"A7\");\n  const result = 'Mã A7';\n  return <main>\n    <label>Mã hồ sơ<input value={id} onChange={e=>setValue(e.target.value)} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [id, setValue] = React.useState(\"A7\");\n  const result = 'Mã '+id;\n  return <main>\n    <label>Mã hồ sơ<input value={id} onChange={e=>setValue(e.target.value)} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Record B3 is open but the label says \"Mã A7\". The line is hardcoded and <code>id</code> is unused.</p><p><code>'Mã ' + id</code> keeps the code exactly as entered, letters and leading zeros included.</p><pre><code>export default function App() {\n  const [id, setValue] = React.useState(\"A7\");\n  const result = 'Mã '+id;\n  return &lt;main&gt;\n    &lt;label&gt;Mã hồ sơ&lt;input value={id} onChange={e=&gt;setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> \"A7\" → \"Mã A7\". Type \"B3\" → \"Mã B3\".</p><p><b>Wrong fix:</b> printing just <code>id</code>. The code is right but the \"Mã\" label is gone, and the check compares the whole line.</p><p>A record code is not only for display. It says <b>which record this is</b>, and in the next two exercises it becomes a <code>key</code>. When the screen shows the right code while something else (a half-typed note) still belongs to the previous record, users write to the wrong record, far worse than a wrong label. State does not follow the code by itself; you must tell React that two codes are two different things.</p>",
+      "solutionExplanationHtmlVi": "<p>Mở hồ sơ B3 mà nhãn vẫn \"Mã A7\". Dòng chữ viết cứng, <code>id</code> không được dùng.</p><p><code>'Mã ' + id</code> giữ nguyên mã người dùng nhập, kể cả chữ và số 0 đứng đầu.</p><pre><code>export default function App() {\n  const [id, setValue] = React.useState(\"A7\");\n  const result = 'Mã '+id;\n  return &lt;main&gt;\n    &lt;label&gt;Mã hồ sơ&lt;input value={id} onChange={e=&gt;setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> \"A7\" → \"Mã A7\". Gõ \"B3\" → \"Mã B3\".</p><p><b>Sửa nhầm:</b> in riêng <code>id</code>. Mã đúng nhưng mất nhãn \"Mã\", và ca chấm so cả dòng.</p><p>Mã hồ sơ không chỉ để hiện. Nó là thứ xác định <b>đây là bản ghi nào</b>, và ở hai bài sau nó làm <code>key</code>. Khi màn hình hiện mã đúng mà phần khác (ghi chú đang gõ) còn của hồ sơ cũ, người dùng sẽ ghi nhầm hồ sơ, lỗi tệ hơn nhiều so với nhãn sai. Đó là vì state không tự đi theo mã; phải nói cho React biết hai mã là hai thực thể.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Mã A7",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Mã A7",
+              "vi": "Chữ p Mã A7"
+            }
+          },
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Mã B3",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "B3"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type B3 input → Text p Mã B3",
+              "vi": "Gõ B3 input → Chữ p Mã B3"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A constant ID passes the first check and fails on selection changes.|||Mã cố định qua ca đầu và trượt khi đổi lựa chọn."
+        },
+        {
+          "loi": "When React calls App again, it reads \"B3\" from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Mã B3.|||Khi React gọi lại App, hàm đọc \"B3\" từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Mã B3."
+        }
+      ]
+    },
+    {
+      "title": "State identity when a key changes",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>State identity when a key changes</b> · Code reading</p><h4>Situation</h4>\n<p>A clerk selects a second record. The note still shows the original record number.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>An editor keeps key A on both renders. Its draft remains available.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Đọc danh tính state khi key đổi</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Nhân viên chọn hồ sơ thứ hai. Ghi chú vẫn mang số hồ sơ cũ.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Trình sửa giữ key A qua hai lượt render. Bản nháp vẫn còn.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "An editor keeps key A on both renders.|||Trình sửa giữ key A qua hai lượt render.",
+      "outputSpec": "Its draft remains available.|||Bản nháp vẫn còn.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "An editor keeps key A on both renders.|||Trình sửa giữ key A qua hai lượt render.",
+          "output": "Its draft remains available.|||Bản nháp vẫn còn.",
+          "explanation": "The index stays zero but its record changes. A key based on position would associate the old state with B.|||Chỉ số vẫn là 0 nhưng hồ sơ đổi. Key theo vị trí sẽ gắn state cũ vào B."
+        }
+      ],
+      "hintsJson": [
+        "Check type, position and key together. React preserves state when it matches the same component across renders. These examples isolate the key comparison.|||Bạn xét loại, vị trí và key cùng nhau. React giữ state khi nhận ra cùng component qua các lần render. Ví dụ tách riêng phép so key.",
+        "Different keys identify different editors. The new editor starts with its initial state.|||Key khác nhau chỉ hai trình sửa khác nhau. Trình sửa mới bắt đầu với state đầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 c reset / reset\nq2 c B / B\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>'A' === 'B'</code> is false, so <code>'reset'</code>. To React, an editor with a different <code>key</code> is a different thing and its state starts over.</p><ul><li>\"keep\" is for an unchanged key.</li><li>\"A\", \"B\" return a key instead of what happens to the draft.</li></ul><p>Question 2: <code>reverse</code> flips the array in place to <code>['B','A']</code>, so index 0 is <code>B</code>.</p><ul><li>\"A\" assumes position 0 keeps its item.</li><li>\"0\" is the index, not the item.</li><li>\"undefined\" assumes reversing empties the array.</li></ul><p>Together they make the classic bug. With the index as <code>key</code>, after reversing, key 0 is still 0, so React concludes \"same row as before\" and keeps A's state for B's data. A key must follow the <b>data</b>. Note also that <code>reverse</code> mutates the array; in React copy first: <code>[...rows].reverse()</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>'A' === 'B'</code> sai nên chọn <code>'reset'</code>. Với React: trình sửa có <code>key</code> khác là một thực thể khác, state dựng lại từ đầu.</p><ul><li>\"keep\" là khi key không đổi.</li><li>\"A\", \"B\" trả key thay vì điều xảy ra với bản nháp.</li></ul><p>Câu 2: <code>reverse</code> đảo mảng tại chỗ thành <code>['B','A']</code>, phần tử 0 là <code>B</code>.</p><ul><li>\"A\" tưởng vị trí 0 giữ nguyên mục.</li><li>\"0\" là chỉ số, không phải mục.</li><li>\"undefined\" tưởng đảo làm rỗng mảng.</li></ul><p>Ghép hai câu lại ra lỗi kinh điển. Dùng chỉ số làm <code>key</code> thì sau khi đảo, key 0 vẫn là 0, React kết luận \"vẫn là dòng cũ\" và giữ state của A cho dữ liệu của B. Key phải đi theo <b>dữ liệu</b>. Cũng lưu ý <code>reverse</code> sửa mảng gốc; trong React hãy chép trước: <code>[...rows].reverse()</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const prev='A',next='B';\nprev===next?'keep':'reset'</code></pre><p>What happens to the old draft? / Bản nháp cũ ra sao?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "B / B"
+              },
+              {
+                "ma": "b",
+                "noiDung": "keep / keep"
+              },
+              {
+                "ma": "c",
+                "noiDung": "reset / reset"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A / A"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Different keys identify different editors. The new editor starts with its initial state. / Key khác nhau chỉ hai trình sửa khác nhau. Trình sửa mới bắt đầu với state đầu.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const rows=['A','B'];\nrows.reverse()[0]</code></pre><p>After reversal, which item occupies index zero? / Sau đảo thứ tự, mục nào nằm ở vị trí 0?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "0 / 0"
+              },
+              {
+                "ma": "b",
+                "noiDung": "undefined / undefined"
+              },
+              {
+                "ma": "c",
+                "noiDung": "B / B"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A / A"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The index stays zero but its record changes. A key based on position would associate the old state with B. / Chỉ số vẫn là 0 nhưng hồ sơ đổi. Key theo vị trí sẽ gắn state cũ vào B.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A constant ID passes the first check and fails on selection changes.|||Mã cố định qua ca đầu và trượt khi đổi lựa chọn."
+        },
+        {
+          "loi": "Change the first input to check your prediction. An editor keeps key A on both renders. Its draft remains available. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Trình sửa giữ key A qua hai lượt render. Bản nháp vẫn còn. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Notes move to another parcel after sorting",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 17,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "debugging"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "debugging",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Notes move to another parcel after sorting</b> · Local lab</p><h4>Situation</h4>\n<p>The warehouse clerk writes a note on A. Sorting moves the note to B.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/components/Row.jsx</code> Renders the controls and messages.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep each draft attached to its parcel identifier.</li><li>Allow repeated sorting without clearing the draft.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk types Mở on A and reverses the list. A keeps Mở and B remains empty.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Ghi chú chuyển sang kiện khác sau khi sắp xếp</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Nhân viên kho viết ghi chú cho A. Sắp xếp làm ghi chú chuyển sang B.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/components/Row.jsx</code> Hiện nút bấm và thông báo.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ mỗi nháp theo mã kiện.</li><li>Cho sắp xếp nhiều lần mà vẫn giữ nháp.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên gõ “Mở” cho A rồi đảo danh sách. A giữ “Mở” và B vẫn trống.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The clerk types Mở on A and reverses the list.|||Nhân viên gõ “Mở” cho A rồi đảo danh sách.",
+      "outputSpec": "A keeps Mở and B remains empty.|||A giữ “Mở” và B vẫn trống.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The clerk types Mở on A and reverses the list.|||Nhân viên gõ “Mở” cho A rồi đảo danh sách.",
+          "output": "A keeps Mở and B remains empty.|||A giữ “Mở” và B vẫn trống.",
+          "explanation": "React can match the old A row at its new position if both renders use the same parcel ID.|||React có thể nhận ra dòng A ở vị trí mới nếu cả hai lượt dùng cùng mã kiện."
+        }
+      ],
+      "hintsJson": [
+        "Start with the key on Row. It determines which earlier instance receives the new props.|||Bạn xem key trên Row trước. Nó quyết định phiên bản cũ nào nhận props mới.",
+        "Initially the first row owns the text Mở. After reversal, the first position receives B. An index key keeps the draft in that position.|||Ban đầu dòng đầu giữ chữ “Mở”. Sau khi đảo, vị trí đầu nhận B. Key theo chỉ số giữ nháp tại vị trí ấy."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Row} from './components/Row.jsx';\n\nexport default function App(){\n  const [ids,set]=React.useState(['A','B']);\n  return <main>\n    <button onClick={()=>set(old=>[...old].reverse())}>Đảo</button>\n    {ids.map((id,i)=><Row key={i} id={id} />)}\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Row.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Row({id}){\n  const [note,set]=React.useState('');\n  return <label>{id}<input value={note} onChange={e=>set(e.target.value)} /></label>;\n}\n\nexport {Row};\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('draft follows A',async()=>{\n  render(<App />);\n  const u=user();\n  await u.type(screen.getByLabelText('A'),'Mở');\n  for(const first of ['B','A']){\n    await u.click(button('Đảo'));\n    expect(screen.getAllByRole('textbox')[0]).toBe(screen.getByLabelText(first));\n    expect(screen.getByLabelText('A').value).toBe('Mở');\n    expect(screen.getByLabelText('B').value).toBe('');\n  }\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Row} from './components/Row.jsx';\n\nexport default function App(){\n  const [ids,set]=React.useState(['A','B']);\n  return <main>\n    <button onClick={()=>set(old=>[...old].reverse())}>Đảo</button>\n    {ids.map((id,i)=><Row key={id} id={id} />)}\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Row.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Row({id}){\n  const [note,set]=React.useState('');\n  return <label>{id}<input value={note} onChange={e=>set(e.target.value)} /></label>;\n}\n\nexport {Row};\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('draft follows A',async()=>{\n  render(<App />);\n  const u=user();\n  await u.type(screen.getByLabelText('A'),'Mở');\n  for(const first of ['B','A']){\n    await u.click(button('Đảo'));\n    expect(screen.getAllByRole('textbox')[0]).toBe(screen.getByLabelText(first));\n    expect(screen.getByLabelText('A').value).toBe('Mở');\n    expect(screen.getByLabelText('B').value).toBe('');\n  }\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Write \"Mở\" for A, reverse, and the text sits beside B. <code>key={i}</code> ties state to position: the first row keeps key 0 although it is now B, so the label changes while the input keeps its text.</p><p>Use the parcel code: <code>key={id}</code>. React sees key A move down and moves the node and its state with it.</p><pre><code>{ids.map(id =&gt; &lt;Row key={id} id={id} /&gt;)}</code></pre><pre><code>import React from 'react';\nimport {Row} from './components/Row.jsx';\n\nexport default function App(){\n  const [ids,set]=React.useState(['A','B']);\n  return &lt;main&gt;\n    &lt;button onClick={()=&gt;set(old=&gt;[...old].reverse())}&gt;Đảo&lt;/button&gt;\n    {ids.map((id,i)=&gt;&lt;Row key={id} id={id} /&gt;)}\n  &lt;/main&gt;;\n}\n</code></pre><p><b>Trace it:</b> type \"Mở\" into A. \"Đảo\": order B, A; the row keyed A carries \"Mở\", B empty. \"Đảo\" again: A on top, still \"Mở\".</p><p><b>Wrong fix:</b> <code>key={id+i}</code>. It looks \"more unique\", but after reversing, key A0 becomes A1: React treats it as a new row and <b>loses</b> the draft. A key must both distinguish and stay stable across renders.</p><p>An index key is tolerable only for lists that are never reordered, inserted into or deleted from; that is hard to foresee, so use ids from the data. Never <code>Math.random()</code>. This runs on your machine.</p>",
+      "solutionExplanationHtmlVi": "<p>Ghi \"Mở\" cho A, đảo, chữ nằm cạnh B. <code>key={i}</code> gắn state theo vị trí: dòng ở chỗ đầu vẫn mang key 0 dù giờ nó là B, nên nhãn đổi còn ô nhập giữ nguyên chữ.</p><p>Dùng mã kiện: <code>key={id}</code>. React thấy key A chuyển xuống dưới thì dời cả nút lẫn state theo.</p><pre><code>{ids.map(id =&gt; &lt;Row key={id} id={id} /&gt;)}</code></pre><pre><code>import React from 'react';\nimport {Row} from './components/Row.jsx';\n\nexport default function App(){\n  const [ids,set]=React.useState(['A','B']);\n  return &lt;main&gt;\n    &lt;button onClick={()=&gt;set(old=&gt;[...old].reverse())}&gt;Đảo&lt;/button&gt;\n    {ids.map((id,i)=&gt;&lt;Row key={id} id={id} /&gt;)}\n  &lt;/main&gt;;\n}\n</code></pre><p><b>Chạy tay:</b> gõ \"Mở\" vào A. \"Đảo\": thứ tự B, A; dòng key A mang theo \"Mở\", B trống. \"Đảo\" lại: A lên đầu, vẫn \"Mở\".</p><p><b>Sửa nhầm:</b> <code>key={id+i}</code>. Trông \"độc nhất hơn\", nhưng đảo xong key A0 thành A1: React coi là dòng mới và <b>mất</b> nháp. Key phải vừa phân biệt, vừa ổn định qua các lượt vẽ.</p><p>Chỉ số làm key chấp nhận được khi danh sách không bao giờ đổi thứ tự, chèn hay xoá; đoán trước điều đó khó, nên cứ dùng id từ dữ liệu. Đừng dùng <code>Math.random()</code>. Đề chạy trên máy bạn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fresh key on each sort clears the note. The test checks the typed value after two reversals.|||Key mới mỗi lần sắp xếp làm mất ghi chú. Test kiểm chữ sau hai lần đảo."
+        },
+        {
+          "loi": "Use the ID as key and pass it separately as a prop. React consumes key before it calls Row.|||Bạn dùng mã làm key rồi truyền riêng làm prop. React dùng key trước khi gọi Row."
+        }
+      ]
+    }
+  ]
+}

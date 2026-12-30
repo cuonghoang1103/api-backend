@@ -24,6 +24,7 @@ export type CapDoToc = 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
 /** Track luyện tập ↔ khoá học — NGƯỢC của `PRACTICE_TRACK_BY_COURSE` (src/services/codeLab.practice.ts). */
 export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
   'web-foundations-practice': 'web-foundations',
+  'react-practice': 'react',
   'fer202-practice': 'front-end-web-development-with-react',
   'swt301-practice': 'software-testing',
   'swr302-practice': 'software-requirements',
@@ -71,6 +72,22 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 12() { return dich('Hiệu năng và chẩn đoán production', 'Performance and production diagnostics'); },
     get 13() { return dich('Phỏng vấn Java Core', 'Java Core interviews'); },
     get 14() { return dich('Dự án cuối khoá: CTCache', 'Capstone project: CTCache'); },
+  },
+  'react-practice': {
+    get 1() { return dich('Component và props', 'Components and props'); },
+    get 2() { return dich('State và sự kiện', 'State and events'); },
+    get 3() { return dich('Form', 'Forms'); },
+    get 4() { return dich('Effect', 'Effects'); },
+    get 5() { return dich('Chia sẻ state', 'Sharing state'); },
+    get 6() { return dich('Lấy dữ liệu', 'Data fetching'); },
+    get 7() { return dich('Định tuyến và cấu trúc', 'Routing and structure'); },
+    get 8() { return dich('Hiệu năng và khả năng tiếp cận', 'Performance and accessibility'); },
+    get 9() { return dich('Test React', 'Testing React'); },
+    get 10() { return dich('Dự án giữa khoá: giao diện đặt lịch', 'Mid-course project: the booking UI'); },
+    get 11() { return dich('React bên trong', 'React under the hood'); },
+    get 12() { return dich('React 19 & concurrent', 'React 19 and concurrent rendering'); },
+    get 13() { return dich('Mẫu thiết kế & kiến trúc', 'Design patterns and architecture'); },
+    get 14() { return dich('Lên production', 'Going to production'); },
   },
   'web-foundations-practice': {
     get 0() { return dich('Giới thiệu, nền tảng & cài đặt', 'Introduction, foundations & setup'); },

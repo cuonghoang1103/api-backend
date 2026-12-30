@@ -1,0 +1,108 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-bao-ve-du-an",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-bao-ve-du-an"
+  },
+  "exercises": [
+    {
+      "title": "Defend the final project with reproducible evidence",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 35,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Local lab",
+        "project"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "project",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Defend the final project with reproducible evidence</b> · Local lab</p><h4>Situation</h4>\n<p>A review panel asks how the project handles a failed booking and an unauthorized visit. The student needs evidence that another developer can reproduce.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/lib/evidence.js</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li><b>Stage 1</b> · Use the sample screen as a defense checklist. Replace its evidence with commands and observations from your own project.</li><li><b>Stage 2</b> · Reproduce an access restriction, a booking conflict and keyboard navigation. Explain one trade-off for each.</li><li><b>Stage 3</b> · Make each evidence item accessible from the keyboard. Run npm test to check the presentation component.</li><li><b>Stage 4</b> · Present your project in three minutes and demonstrate one failure followed by recovery. Assess the evidence yourself.</li></ol>\n<h4>Example action and result</h4>\n<p>The reviewer asks to reproduce a conflict without a live server. The student runs a local check and explains the observed recovery.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Bảo vệ dự án cuối khóa bằng bằng chứng có thể chạy lại</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Hội đồng hỏi dự án xử lý đặt lịch lỗi và truy cập thiếu quyền ra sao. Học viên cần bằng chứng mà lập trình viên khác có thể chạy lại.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/lib/evidence.js</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li><b>Chặng 1</b> · Dùng màn hình mẫu làm danh sách bảo vệ. Thay bằng chứng bằng lệnh và kết quả từ dự án của bạn.</li><li><b>Chặng 2</b> · Tái hiện kiểm quyền, xung đột lịch và điều hướng bàn phím. Giải thích một đánh đổi cho từng mục.</li><li><b>Chặng 3</b> · Cho mở từng mục bằng bàn phím. Chạy npm test để kiểm component trình bày.</li><li><b>Chặng 4</b> · Trình bày dự án trong ba phút và minh họa một lỗi rồi khôi phục. Bạn tự đánh giá bằng chứng.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người duyệt yêu cầu tái hiện xung đột mà không cần máy chủ thật. Học viên chạy phép kiểm cục bộ và giải thích cách khôi phục quan sát được.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The reviewer asks to reproduce a conflict without a live server.|||Người duyệt yêu cầu tái hiện xung đột mà không cần máy chủ thật.",
+      "outputSpec": "The student runs a local check and explains the observed recovery.|||Học viên chạy phép kiểm cục bộ và giải thích cách khôi phục quan sát được.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The reviewer asks to reproduce a conflict without a live server.|||Người duyệt yêu cầu tái hiện xung đột mà không cần máy chủ thật.",
+          "output": "The student runs a local check and explains the observed recovery.|||Học viên chạy phép kiểm cục bộ và giải thích cách khôi phục quan sát được.",
+          "explanation": "For a conflict, point to the exact test command and show the first rejected slot. Explain why the UI keeps the name while clearing the time.|||Với xung đột, bạn chỉ lệnh test cụ thể rồi cho xem giờ đầu bị từ chối. Giải thích vì sao giao diện giữ tên nhưng xóa giờ."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the evidence records first. Each needs an action another developer can replay and an observation that can be independently checked.|||Bạn xem các mục bằng chứng trước. Mỗi mục cần thao tác người khác lặp lại được và kết quả có thể kiểm độc lập.",
+        "The initial screen lists three topics. When a reviewer opens one, the corresponding explanation should appear without hiding the others.|||Màn hình đầu liệt kê ba chủ đề. Khi người duyệt mở một mục, lời giải thích tương ứng hiện mà không che các mục khác."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {items} from './lib/evidence.js';\nexport default function App(){\n  return <main>\n    <h1>Bảo vệ dự án</h1>\n    {items.map(item=><details key={item.title}>\n      <span>{item.title}</span>\n      <p>{item.action}</p>\n      <p>{item.result}</p>\n      <p>{item.tradeoff}</p>\n    </details>)}\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/lib/evidence.js",
+          "language": "javascript",
+          "code": "export const items=[\n  {title:'Quyền',action:'npm test -- -t guest',result:'Khách gặp trang đăng nhập',tradeoff:'Máy chủ kiểm quyền cho từng yêu cầu'},\n  {title:'Xung đột',action:'npm test -- -t conflict',result:'Giữ tên, xóa giờ cũ',tradeoff:'Khách phải chọn lại giờ'},\n  {title:'Bàn phím',action:'Nhấn Tab rồi Enter',result:'Mở bảng trợ giúp',tradeoff:'Dùng nút HTML thay biểu tượng trần'}\n];\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {items} from './lib/evidence.js';\ntest('walk through the evidence',async()=>{\n  render(<App />);\n  const u=user();\n  expect(items).toHaveLength(3);\n  for(const item of items){\n    const summary=screen.getByText(item.title);\n    expect(summary.tagName).toBe('SUMMARY');\n    expect(summary.getAttribute('tabindex')).not.toBe('-1');\n    await u.click(summary);\n    expect(summary.parentElement.open).toBe(true);\n    for(const field of ['action','result','tradeoff']){\n      expect(item[field].trim().length).toBeGreaterThan(5);\n      expect(screen.getByText(item[field])).toBeTruthy();\n    }\n  }\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {items} from './lib/evidence.js';\nexport default function App(){\n  return <main>\n    <h1>Bảo vệ dự án</h1>\n    {items.map(item=><details key={item.title}>\n      <summary>{item.title}</summary>\n      <p>{item.action}</p>\n      <p>{item.result}</p>\n      <p>{item.tradeoff}</p>\n    </details>)}\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/lib/evidence.js",
+          "language": "javascript",
+          "code": "export const items=[\n  {title:'Quyền',action:'npm test -- -t guest',result:'Khách gặp trang đăng nhập',tradeoff:'Máy chủ kiểm quyền cho từng yêu cầu'},\n  {title:'Xung đột',action:'npm test -- -t conflict',result:'Giữ tên, xóa giờ cũ',tradeoff:'Khách phải chọn lại giờ'},\n  {title:'Bàn phím',action:'Nhấn Tab rồi Enter',result:'Mở bảng trợ giúp',tradeoff:'Dùng nút HTML thay biểu tượng trần'}\n];\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {items} from './lib/evidence.js';\ntest('walk through the evidence',async()=>{\n  render(<App />);\n  const u=user();\n  expect(items).toHaveLength(3);\n  for(const item of items){\n    const summary=screen.getByText(item.title);\n    expect(summary.tagName).toBe('SUMMARY');\n    expect(summary.getAttribute('tabindex')).not.toBe('-1');\n    await u.click(summary);\n    expect(summary.parentElement.open).toBe(true);\n    for(const field of ['action','result','tradeoff']){\n      expect(item[field].trim().length).toBeGreaterThan(5);\n      expect(screen.getByText(item[field])).toBeTruthy();\n    }\n  }\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The defence list has three items but the reviewer sees only titles: each is a <code>&lt;span&gt;</code>, cannot be opened or tabbed to, and the evidence stays in the data file.</p><p><code>&lt;details&gt;</code> with <code>&lt;summary&gt;</code> is HTML's built-in disclosure: the browser makes <code>summary</code> focusable, Enter or Space opens it, and no state is needed. Put all three parts inside: action, result, trade-off.</p><pre><code>import React from 'react';\nimport {items} from './lib/evidence.js';\nexport default function App(){\n  return &lt;main&gt;\n    &lt;h1&gt;Bảo vệ dự án&lt;/h1&gt;\n    {items.map(item=&gt;&lt;details key={item.title}&gt;\n      &lt;summary&gt;{item.title}&lt;/summary&gt;\n      &lt;p&gt;{item.action}&lt;/p&gt;\n      &lt;p&gt;{item.result}&lt;/p&gt;\n      &lt;p&gt;{item.tradeoff}&lt;/p&gt;\n    &lt;/details&gt;)}\n  &lt;/main&gt;;\n}\n</code></pre><p><b>Trace it:</b> Tab: focus on \"Quyền\". Enter: it opens showing the command, \"Khách gặp trang đăng nhập\" and the trade-off. Tab moves on to \"Xung đột\".</p><p><b>Common mistake:</b> <code>tabIndex={-1}</code> on <code>summary</code> removes it from the tab order; keyboard users cannot open it.</p><p>This screen only <b>presents</b>. The commands and results in <code>evidence.js</code> are samples: a green test does not prove your project checks permissions or handles conflicts. Replace them with commands you ran and the real results, then rehearse three minutes: the problem, one reproducible failure, the recovery, what you traded away and what is still missing. Admitting the gap is more credible than hiding it. This runs on your machine.</p>",
+      "solutionExplanationHtmlVi": "<p>Danh sách bảo vệ có ba mục nhưng người duyệt chỉ thấy tên: mỗi mục là một <code>&lt;span&gt;</code>, không mở được, không Tab tới được, bằng chứng nằm lại trong tệp dữ liệu.</p><p><code>&lt;details&gt;</code> kèm <code>&lt;summary&gt;</code> là khối đóng mở có sẵn của HTML: trình duyệt cho <code>summary</code> nhận tiêu điểm, Enter hay Space mở ra, không cần state nào. Bên trong đặt đủ ba phần: thao tác, kết quả, đánh đổi.</p><pre><code>import React from 'react';\nimport {items} from './lib/evidence.js';\nexport default function App(){\n  return &lt;main&gt;\n    &lt;h1&gt;Bảo vệ dự án&lt;/h1&gt;\n    {items.map(item=&gt;&lt;details key={item.title}&gt;\n      &lt;summary&gt;{item.title}&lt;/summary&gt;\n      &lt;p&gt;{item.action}&lt;/p&gt;\n      &lt;p&gt;{item.result}&lt;/p&gt;\n      &lt;p&gt;{item.tradeoff}&lt;/p&gt;\n    &lt;/details&gt;)}\n  &lt;/main&gt;;\n}\n</code></pre><p><b>Chạy tay:</b> Tab: tiêu điểm vào \"Quyền\". Enter: mở, thấy lệnh, \"Khách gặp trang đăng nhập\" và đánh đổi. Tab tiếp sang \"Xung đột\".</p><p><b>Lỗi hay mắc:</b> <code>tabIndex={-1}</code> trên <code>summary</code> rút nó khỏi thứ tự Tab; người dùng bàn phím không mở được.</p><p>Màn hình này chỉ <b>trình bày</b>. Lệnh và kết quả trong <code>evidence.js</code> là mẫu: test xanh không chứng minh dự án của bạn kiểm quyền hay xử lý xung đột. Thay bằng lệnh đã tự chạy và kết quả thật, rồi tập nói ba phút: vấn đề, một lỗi tái hiện được, cách khôi phục, điều bạn đã đánh đổi và còn chưa làm. Nói thẳng phần chưa làm đáng tin hơn là giấu. Đề chạy trên máy bạn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "A screenshot alone cannot establish the sequence of actions. The supplied suite checks the presentation and leaves the project evidence for human review.|||Chỉ ảnh chụp không chứng minh được chuỗi thao tác. Bộ kiểm có sẵn kiểm phần trình bày và dành bằng chứng dự án cho người duyệt."
+        },
+        {
+          "loi": "For access control, distinguish the screen guard from server enforcement. For keyboard navigation, demonstrate a focus sequence and identify an alternative design.|||Với kiểm quyền, bạn phân biệt cổng giao diện và kiểm máy chủ. Với bàn phím, bạn minh họa chuỗi tiêu điểm rồi nêu một thiết kế khác."
+        }
+      ]
+    }
+  ]
+}

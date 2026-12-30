@@ -1,0 +1,77 @@
+=== 1
+[vi]
+Hai test trượt mà thẻ vẫn "Sẵn sàng". `result` viết cứng, số `failures` không được đọc.
+
+Điều kiện phát hành là không có test trượt: `failures === 0`.
+
+[code]
+
+**Chạy tay:** 0 → "Sẵn sàng". "Đọc báo cáo": 2 → "Dừng".
+
+**Sửa nhầm:** viết cứng "Dừng". Bản dựng sạch cũng bị chặn; một cổng luôn đóng thì người ta sẽ tìm cách đi vòng.
+
+Đặt câu hỏi ngược trước khi tin màu xanh: nếu test **không chạy**, `failures` cũng bằng 0. Cổng phát hành thật cần biết cả số test đã chạy, và coi "không có báo cáo" là chặn. Bài thứ ba của mục làm đúng chuyện đó. Ở đây đề chỉ xét số trượt nên một phép so là đủ; `===` giữ cho chuỗi "0" đọc từ tệp không lẫn với số 0.
+[en]
+Two tests fail and the card still says "Sẵn sàng". `result` is hardcoded and `failures` is never read.
+
+The release condition is no failing test: `failures === 0`.
+
+[code]
+
+**Trace it:** 0 → "Sẵn sàng". "Đọc báo cáo": 2 → "Dừng".
+
+**Wrong fix:** hardcoding "Dừng". A clean build is blocked too, and a gate that is always shut gets bypassed.
+
+Ask the reverse question before trusting green: if tests **did not run**, `failures` is also 0. A real release gate needs the number of tests run as well, and treats "no report" as blocking. The third exercise of this lesson does exactly that. Here the task considers failures only, so one comparison suffices; `===` keeps a string "0" read from a file from passing as the number 0.
+=== 2
+[vi]
+Câu 1: `every(Boolean)` đòi **mọi** phần tử truthy. Phần tử giữa là `false` nên kết quả `false`.
+
+- "2" đếm số mục đạt.
+- "3" là độ dài mảng.
+- "true" tưởng đa số đạt là được.
+
+Câu 2: với mảng rỗng, `every` trả `true`: không có phần tử nào vi phạm.
+
+- "false" là điều trực giác mong đợi nhưng không đúng.
+- "0", "null" không phải kiểu `every` trả ra.
+
+Câu hai là cái bẫy đáng nhớ: danh sách kiểm rỗng, vì chưa mục nào chạy hay báo cáo không nạp được, lại mở cổng phát hành. Đừng viết luật theo "những gì có trong báo cáo đều đạt". Viết theo "mọi mục **bắt buộc** đều có kết quả đạt", tức duyệt danh sách yêu cầu rồi tra trong báo cáo.
+[en]
+Question 1: `every(Boolean)` requires **every** item to be truthy. The middle one is `false`, so the result is `false`.
+
+- "2" counts passing items.
+- "3" is the array length.
+- "true" assumes a majority is enough.
+
+Question 2: on an empty array `every` returns `true`: no item violates the rule.
+
+- "false" is what intuition expects and is wrong.
+- "0", "null" are not what `every` returns.
+
+The second is the trap to remember: an empty checklist, because nothing ran or the report failed to load, opens the gate. Do not phrase the rule as "everything in the report passed". Phrase it as "every **required** item has a passing result": walk the list of requirements and look each up in the report.
+=== 3
+[vi]
+Báo cáo chỉ có `build: true` mà trang nói "Sẵn sàng". Mã duyệt `Object.keys(report)`, tức chỉ xét những mục **có mặt**. Đặt lịch và bàn phím không chạy thì không có khoá, nên không ai hỏi tới.
+
+Lật hướng duyệt: đi qua danh sách bắt buộc, giữ mục nào không đúng bằng `true`. `report[key] !== true` bắt cả thiếu (`undefined`) lẫn trượt (`false`), và `filter` giữ thứ tự đã khai.
+
+[code]
+
+**Chạy tay:** `{build:true}` → "booking, keyboard". Có `booking:false` → "booking". Đủ ba `true` → danh sách rỗng, `join` cho `''`, `||` hiện "Sẵn sàng".
+
+**Sửa nhầm:** `report[key] === false`. Chỉ bắt mục trượt; mục bị bỏ qua lại lọt, đúng tình huống quản lý lo.
+
+So với `true` chặt chẽ cũng chặn chuỗi `"passed"` hay `1` từ công cụ khác gửi vào. Nguyên tắc cho mọi cổng an toàn: không chứng minh được là đạt thì coi là chưa đạt. Đề chạy trên máy bạn.
+[en]
+The report holds only `build: true` and the page says "Sẵn sàng". The code walks `Object.keys(report)`, looking only at entries that are **present**. Booking and keyboard never ran, have no key, so nobody asks.
+
+Reverse the walk: go through the required list and keep whatever is not exactly `true`. `report[key] !== true` catches both missing (`undefined`) and failed (`false`), and `filter` keeps the declared order.
+
+[code]
+
+**Trace it:** `{build:true}` → "booking, keyboard". With `booking:false` → "booking". All three `true` → empty list, `join` gives `''`, `||` shows "Sẵn sàng".
+
+**Wrong fix:** `report[key] === false`. It catches failures only; skipped items slip through, the very case the manager fears.
+
+Strict comparison with `true` also rejects a string `"passed"` or a `1` sent by another tool. The rule for any safety gate: what is not proven passing counts as not passed. This runs on your machine.

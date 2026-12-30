@@ -1,0 +1,33 @@
+import {create} from './_bo.mjs';
+
+export default create('10-4-tong-ket','4 5 15','M',[
+"Show whether a build qualifies for release~Báo bản dựng đủ điều kiện phát hành",
+"The team reviews a build with failing tests. The release card still says ready.~Nhóm xem bản dựng có test trượt. Thẻ phát hành vẫn báo sẵn sàng.",
+"failures",
+[0,2],
+"failures===0?'Sẵn sàng':'Dừng'",
+"'Sẵn sàng'",
+"'Dừng'",
+"Show Sẵn sàng only when no tests fail.~Chỉ hiện “Sẵn sàng” khi không có test trượt.",
+"A successful compilation does not exercise the booking workflow. The gate needs an explicit test result.~Biên dịch thành công chưa kiểm luồng đặt lịch. Điều kiện phát hành cần kết quả test rõ ràng.",
+"A fixed ready badge lies when the second report contains failures.~Nhãn sẵn sàng cố định báo sai khi báo cáo thứ hai có lỗi.",
+"Check for skipped tests too if a required suite can be disabled.~Bạn kiểm thêm test bị bỏ qua nếu bộ kiểm bắt buộc có thể bị tắt.",
+"Read the release checklist~Đọc danh sách kiểm phát hành",
+"Inspect which checks are mandatory. A green build alone says little about keyboard interaction or a missing route.~Bạn xem mục kiểm bắt buộc. Build xanh chưa cho biết thao tác bàn phím hay route bị thiếu.",
+["const checks=[true,false,true];\nchecks.every(Boolean)","Can the release proceed?~Có thể phát hành chưa?","false|true|2|3","The middle failure blocks release. The rule requires every mandatory check to pass.~Lỗi ở giữa chặn phát hành. Quy tắc yêu cầu mọi mục bắt buộc đều đạt."],
+["const checked=[];\nchecked.every(Boolean)","What happens if no check ran?~Nếu chưa chạy mục nào, phép tính cho gì?","true|false|0|null","Every returns true for an empty array. A release gate also needs to confirm that expected checks ran.~Every trả true với mảng rỗng. Điều kiện phát hành còn cần xác nhận đã chạy đủ phép kiểm."],
+"f",
+"Block a release when a required check is missing~Chặn phát hành khi thiếu phép kiểm bắt buộc",
+"A release manager asks for a summary. Asked about skipped suites, the manager says missing evidence must block the build.~Quản lý cần bảng tổng kết. Khi được hỏi về bộ kiểm bị bỏ qua, quản lý yêu cầu chặn nếu thiếu kết quả.",
+["Require build, booking and keyboard checks.~Yêu cầu kết quả build, đặt lịch và bàn phím.","List missing and failed checks in the supplied order.~Liệt kê mục thiếu và trượt theo thứ tự đã cho."],
+["The report only contains a successful build.~Báo cáo chỉ có build thành công.","The page lists booking and keyboard as blocking checks.~Trang liệt kê booking và keyboard là mục đang chặn."],
+"Start with the array used for filtering. It decides whether a missing report can ever be examined.~Bạn xem mảng dùng để lọc trước. Nó quyết định chương trình có xét được kết quả bị thiếu không.",
+"The first report has only a build key. Iterating its keys sees a single success and silently omits the other two checks.~Báo cáo đầu chỉ có khóa build. Duyệt khóa chỉ thấy một mục đạt và bỏ qua hai mục kia.",
+"The required array has all three names. Checking each against the report yields undefined for both missing results.~Mảng bắt buộc chứa đủ ba tên. Đối chiếu với báo cáo cho undefined ở hai kết quả thiếu.",
+"Keep every name whose value differs from true. The empty blocker list then means all three checks ran successfully.~Bạn giữ mọi tên có giá trị khác true. Lúc đó danh sách chặn rỗng nghĩa là cả ba mục đã đạt.",
+"Testing only false misses undefined. The partial report catches this bug.~Chỉ kiểm false bỏ qua undefined. Báo cáo thiếu phát hiện lỗi này.",
+"Use a typed report when another service can supply malformed values. Validate that report at the boundary before passing it into App.~Bạn dùng báo cáo có kiểu khi dịch vụ khác có thể gửi giá trị sai. Hãy kiểm dữ liệu đó trước khi truyền vào App.",
+"import React from 'react';\nconst required=['build','booking','keyboard'];\nexport default function App({report}){\n  const blocked=required.filter(key=>report[key]!==true);\n  return <p role=\"status\">{blocked.join(', ') || 'Sẵn sàng'}</p>;\n}",
+"test.each([\n  [{build:true},'booking, keyboard'],\n  [{build:true,booking:false,keyboard:true},'booking'],\n  [{build:true,booking:true,keyboard:true},'Sẵn sàng']\n])('report %#',(report,label)=>{\n  render(<App report={report} />);\n  expect(screen.getByRole('status').textContent).toBe(label);\n});",
+["required.filter(key=>report[key]!==true)","Object.keys(report).filter(key=>!report[key])","required.filter(key=>report[key]===false)"]
+]);

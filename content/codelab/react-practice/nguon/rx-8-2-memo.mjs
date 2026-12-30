@@ -1,0 +1,33 @@
+import {create} from './_bo.mjs';
+
+export default create('8-2-memo','4 6 22','M',[
+"Compare a filter by value~So bộ lọc theo giá trị",
+"A catalog compares two filter objects. The badge claims the same category changed.~Danh mục so hai object lọc. Nhãn báo đổi dù vẫn cùng nhóm.",
+"category",
+["Gạo","Muối"],
+"category === 'Gạo' ? 'Giữ' : 'Đổi'",
+"'Đổi'",
+"'Giữ'",
+"Show Giữ for the initial category and Đổi for any other category.~Hiện “Giữ” cho nhóm ban đầu và “Đổi” cho nhóm khác.",
+"A primitive string compares by its contents. An object literal gets a new reference even if it holds the same string.~Chuỗi so theo nội dung. Object tạo mới có tham chiếu khác dù chứa cùng chuỗi.",
+"A fixed badge fails when the clerk switches to salt. Comparing fresh objects also fails on the initial category.~Nhãn cố định trượt khi nhân viên chuyển sang muối. So hai object mới cũng trượt ở nhóm đầu.",
+"Use a stable object reference if a child needs a group of related fields.~Bạn giữ tham chiếu object ổn định khi component con cần một nhóm trường liên quan.",
+"Memoized props and dependencies~So props và phụ thuộc khi dùng memo",
+"Look at the prop values before the component body. React 19.3.0 memo compares each prop with Object.is by default. These comparisons illustrate that rule.~Bạn xem giá trị props trước thân component. React 19.3.0 memo dùng Object.is cho từng prop theo mặc định. Hai phép so minh họa quy tắc đó.",
+["const a={zone:1}, b={zone:1};\nObject.is(a,b)","Can memo reuse the child based on this prop?~Với prop này, memo có thể dùng lại kết quả con không?","false|true|1|undefined","The object references differ. Equal contents alone cannot satisfy the default comparison.~Hai tham chiếu khác nhau. Nội dung bằng nhau chưa đủ cho phép so mặc định."],
+["const a='A',b='A';\nObject.is(a,b)","Do the dependency values match?~Hai giá trị phụ thuộc có khớp không?","true|false|A|null","The comparison returns true, so the dependency stays the same. A cached calculation can be reused.~Phép so trả true nên phụ thuộc giữ nguyên. React có thể dùng lại phép tính đã lưu."],
+"g",
+"A memoized row still renders on every click~Dòng dùng memo vẫn render mỗi lần bấm",
+"A colleague added memo to a row. The counter still increases when the operator opens help.~Đồng nghiệp thêm memo cho một dòng. Bộ đếm vẫn tăng khi nhân viên mở trợ giúp.",
+["Keep the row stable when help opens.~Giữ dòng ổn định khi mở trợ giúp.","Save the latest category after a change.~Lưu nhóm mới nhất sau khi đổi."],
+["The operator opens Help and saves the category.~Nhân viên mở trợ giúp rồi lưu nhóm.","Only one row render occurs before the save.~Chỉ có một lần render dòng trước khi lưu."],
+"Inspect onSave at the Row call site. A new callback is a new prop even when the body looks identical.~Bạn xem onSave tại chỗ gọi Row. Callback mới là prop mới dù thân hàm trông giống nhau.",
+"The first render captures Gạo. Opening help changes local state and creates a fresh function, so memo sees a different prop.~Lần đầu hàm giữ Gạo. Mở trợ giúp đổi state cục bộ và tạo hàm mới nên memo thấy prop khác.",
+"Changing category to Muối must invalidate the callback. Otherwise the save still sends Gạo to the caller.~Đổi sang Muối phải tạo lại callback. Nếu không, nút lưu vẫn gửi Gạo cho bên gọi.",
+"Use useCallback with both captured values. React can reuse the function while those values stay equal.~Bạn dùng useCallback với cả hai giá trị hàm dùng. React có thể dùng lại hàm khi chúng giữ nguyên.",
+"An empty dependency list passes the render count but fails the save after a category change.~Mảng phụ thuộc rỗng qua kiểm số lượt render nhưng trượt khi lưu sau lúc đổi nhóm.",
+"For a cheap child, remove memo and measure the interaction again before keeping extra complexity.~Với component con ít tốn công, bạn thử bỏ memo rồi đo lại trước khi giữ mã phức tạp hơn.",
+"import React from 'react';\nconst Row=React.memo(function Row({onSave,record}){\n  record();\n  return <button onClick={onSave}>Lưu</button>;\n});\nexport default function App({save,record}){\n  const [category,set]=React.useState('Gạo');\n  const [help,toggle]=React.useState(false);\n  const onSave=React.useCallback(()=>save(category),[save,category]);\n  return <main>\n    <button onClick={()=>toggle(!help)}>Trợ giúp</button>\n    {help && <p>Chọn nhóm</p>}\n    <button onClick={()=>set('Muối')}>Đổi</button>\n    <Row onSave={onSave} record={record} />\n  </main>;\n}",
+"test('stable until category changes',async()=>{\n  const log=[],saved=[];\n  render(<App save={x=>saved.push(x)} record={()=>log.push(1)} />);\n  const u=user();\n  await u.click(button('Trợ giúp'));\n  expect(log).toHaveLength(1);\n  await u.click(button('Đổi'));\n  await u.click(button('Lưu'));\n  expect(saved).toEqual(['Muối']);\n});",
+["React.useCallback(()=>save(category),[save,category])","()=>save(category)","React.useCallback(()=>save(category),[])"]
+]);

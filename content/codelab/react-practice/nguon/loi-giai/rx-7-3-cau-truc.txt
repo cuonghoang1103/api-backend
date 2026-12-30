@@ -1,0 +1,83 @@
+=== 1
+[vi]
+Lời chào đọc "4" thay vì "An". `profile` là object có hai trường; mã đang lấy `id`, số dùng trong hệ thống, không dành cho người đọc.
+
+Lấy `profile.name`. Kết quả tính ngay khi vẽ nên đổi hồ sơ là chữ đổi theo.
+
+[code]
+
+**Chạy tay:** `{id:4, name:'An'}` → "An". "Hồ sơ tiếp": `{id:8, name:'Mây'}` → "Mây".
+
+**Sửa nhầm:** viết cứng `"An"`. Trông đúng cho tới khi bấm nút.
+
+Trong ứng dụng lớn, "hiển thị một người dùng thế nào" nên nằm ở một hàm thuộc tính năng hồ sơ (ví dụ `displayName(profile)`), để quy tắc như "không có tên thì hiện email" chỉ sửa một chỗ. Đó là ý của mục này: mỗi mảng việc giữ luật của nó và đưa ra ít thứ ra ngoài. Với một dòng như ở đây thì chưa cần tách.
+[en]
+The greeting reads "4" instead of "An". `profile` is an object with two fields; the code takes `id`, a system number not meant for people.
+
+Take `profile.name`. It is computed while rendering, so changing profile changes the text.
+
+[code]
+
+**Trace it:** `{id:4, name:'An'}` → "An". "Hồ sơ tiếp": `{id:8, name:'Mây'}` → "Mây".
+
+**Wrong fix:** hardcoding `"An"`. Looks right until you press the button.
+
+In a larger app, "how to display a person" belongs in one function owned by the profile feature (say `displayName(profile)`), so a rule like "show the email when there is no name" changes in one place. That is this lesson's idea: each area keeps its own rules and exposes little. For a single line like this, no split is needed yet.
+=== 2
+[vi]
+Câu 1: đi từng bước. `imports.page` là `'orders'`. `imports['orders']` là `'shared'`. `imports['shared']` là `'page'`. Ba lần tra đưa về `page`, tức nơi xuất phát.
+
+- "shared" dừng ở lần hai.
+- "orders" dừng ở lần một.
+- "undefined" tưởng không còn gì sau `shared`.
+
+Đó là một **vòng phụ thuộc**: `shared` mà gọi ngược lên trang thì không còn "dùng chung" nữa. Hậu quả có thể là một biến chưa được khởi tạo lúc nạp.
+
+Câu 2: `api` chỉ có khoá `Card`. `Object.hasOwn(api,'format')` là `false`.
+
+- "true" tưởng hàm có trong tệp là dùng được.
+- "format" trả tên thay vì kết quả kiểm.
+- "1" là giá trị của `Card`.
+
+Tệp `index.js` của một tính năng đóng vai `api`: xuất gì thì bên ngoài nên dùng nấy. Công cụ không tự ngăn import đường sâu; muốn cấm thật cần luật lint.
+[en]
+Question 1: step by step. `imports.page` is `'orders'`. `imports['orders']` is `'shared'`. `imports['shared']` is `'page'`. Three lookups lead back to `page`, the start.
+
+- "shared" stops at the second.
+- "orders" stops at the first.
+- "undefined" assumes nothing follows `shared`.
+
+That is a **dependency cycle**: a `shared` module calling back up into a page is no longer shared. The consequence can be a variable not yet initialised at load time.
+
+Question 2: `api` has only the key `Card`. `Object.hasOwn(api,'format')` is `false`.
+
+- "true" assumes anything in the file is usable.
+- "format" returns the name instead of the check.
+- "1" is the value of `Card`.
+
+A feature's `index.js` plays the role of `api`: outsiders should use what it exports. Tools do not block deep imports by themselves; a lint rule is needed to enforce it.
+=== 3
+[vi]
+`format.js` của tính năng đơn hàng import `prefix` từ `App.jsx`, tức từ trang đầu. Mà `App` lại dùng `Order`, `Order` dùng `format`: vòng khép kín. Trang thứ hai muốn dùng thẻ sẽ phải kéo theo cả trang đầu.
+
+Hằng số dùng chung thuộc về `shared.js`, nơi không import tính năng hay trang nào. Đổi đúng một dòng import.
+
+[code]
+
+**Chạy tay:** `App` → `orders/index` → `Order` → `format` → `shared`. Mũi tên chỉ đi một chiều. `<App />` hiện "Đơn 12", `id={7}` hiện "Đơn 7".
+
+**Sửa nhầm:** chép `const prefix='Đơn'` vào `format.js`. Hết vòng, nhưng giờ có hai chỗ giữ cùng một chữ; đổi `shared.js` thì thẻ không đổi. Test vì vậy đòi có `../shared.js`.
+
+Chiều phụ thuộc nên nhớ: trang → tính năng → phần dùng chung, không đi ngược. Khi thấy một tệp tính năng import từ `App` hay từ thư mục trang, đó là dấu hiệu thứ được import đang nằm sai chỗ.
+[en]
+The order feature's `format.js` imports `prefix` from `App.jsx`, the first page. Yet `App` uses `Order`, which uses `format`: a closed loop. A second page wanting the card would drag the first page along.
+
+Shared constants belong in `shared.js`, which imports no feature or page. Change one import line.
+
+[code]
+
+**Trace it:** `App` → `orders/index` → `Order` → `format` → `shared`. Arrows point one way only. `<App />` shows "Đơn 12", `id={7}` shows "Đơn 7".
+
+**Wrong fix:** copying `const prefix='Đơn'` into `format.js`. The cycle goes, but two places now hold the same word; editing `shared.js` leaves the card unchanged. Hence the test requires `../shared.js`.
+
+Remember the direction: page → feature → shared, never back. When a feature file imports from `App` or a page folder, the imported thing is in the wrong place.

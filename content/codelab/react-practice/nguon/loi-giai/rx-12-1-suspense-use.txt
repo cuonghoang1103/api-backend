@@ -1,0 +1,77 @@
+=== 1
+[vi]
+Báo cáo chưa về mà người đọc không thấy lời nhắc nào: `name` đang là `null`, và dòng chữ in thẳng giá trị đó.
+
+`name ?? 'Đợi'` dùng lời chờ khi giá trị là `null` hoặc `undefined`, còn lại giữ nguyên tên.
+
+[code]
+
+**Chạy tay:** `null` → "Đợi". "Nhận dữ liệu": "Tổng hợp" → "Tổng hợp".
+
+**Sửa nhầm:** viết cứng "Đợi". Dữ liệu về rồi mà khung chờ không bao giờ đi.
+
+`??` khác `||`: chuỗi rỗng là một tên hợp lệ (dù lạ) thì `??` giữ lại, `||` lại coi là chưa có. Bài này tự quản trạng thái chờ bằng một biến. Cách của hai bài sau là giao việc đó cho `Suspense`: component đọc dữ liệu cứ viết như thể đã có, còn khung chờ khai một lần ở phía trên, nhờ vậy không phải rải kiểm tra `null` khắp nơi.
+[en]
+The report has not arrived and the reader gets no cue: `name` is `null` and the line prints that value directly.
+
+`name ?? 'Đợi'` uses the waiting text when the value is `null` or `undefined`, and keeps the name otherwise.
+
+[code]
+
+**Trace it:** `null` → "Đợi". "Nhận dữ liệu": "Tổng hợp" → "Tổng hợp".
+
+**Wrong fix:** hardcoding "Đợi". The data arrives and the placeholder never leaves.
+
+`??` differs from `||`: if an empty string were a valid (if odd) name, `??` keeps it while `||` treats it as missing. This exercise manages waiting with a variable of its own. The next two hand that job to `Suspense`: the component reading data is written as if it already had it, and the placeholder is declared once above, so `null` checks are not scattered everywhere.
+=== 2
+[vi]
+Câu 1: hai lần `Promise.resolve(7)` tạo **hai** object. `===` so tham chiếu, không so kết quả bên trong: `false`.
+
+- "true" so theo giá trị 7.
+- "7" trả kết quả của promise thay vì phép so.
+- "undefined" không có gì tạo ra.
+
+Câu 2: `Map` trả lại đúng object đã cất dưới khoá `'A'`, hai lần `get` là cùng tham chiếu: `true`.
+
+- "false" tưởng mỗi lần `get` chép một bản.
+- "A" là khoá, "0" không liên quan.
+
+Đây là điều kiện để dùng `use`. React nhận ra "đang chờ cái này" bằng **danh tính** của promise. Nếu component tạo promise mới mỗi lần vẽ, lần vẽ sau lại gặp một thứ chưa xong và quay về khung chờ, có thể mãi mãi. Vì thế promise phải tạo ngoài lượt render hoặc lấy từ cache theo khoá.
+[en]
+Question 1: two calls to `Promise.resolve(7)` create **two** objects. `===` compares references, not the results inside: `false`.
+
+- "true" compares by the value 7.
+- "7" returns the promise's result instead of the comparison.
+- "undefined" comes from nowhere.
+
+Question 2: `Map` hands back the very object stored under `'A'`, so two `get` calls give one reference: `true`.
+
+- "false" assumes each `get` copies it.
+- "A" is the key, "0" is unrelated.
+
+This is the condition for using `use`. React recognises "what I am waiting for" by the promise's **identity**. A component that creates a new promise on each render meets another unfinished one next time and falls back to the placeholder again, possibly forever. So create the promise outside render, or take it from a cache by key.
+=== 3
+[vi]
+Tiêu đề hiện `[object Promise]`: `String(resource)` in chính cái promise, không chờ kết quả.
+
+`use(resource)` đọc kết quả. Chưa xong thì component **tạm dừng** và `Suspense` phía trên hiện "Đợi"; xong thì React vẽ lại và `use` trả chuỗi.
+
+[code]
+
+**Chạy tay:** promise còn treo: thấy "Đợi" và "Menu". `resolve('Tháng 5')`: tiêu đề "Tháng 5" thay "Đợi".
+
+**Sửa nhầm:** `use(resource).toUpperCase()`. Đọc đúng nhưng đổi chữ thành "THÁNG 5"; muốn chữ hoa thì dùng CSS, đừng sửa dữ liệu.
+
+"Menu" nằm **ngoài** `Suspense` nên không biến mất khi chờ: đặt ranh giới quanh đúng phần phụ thuộc dữ liệu. Promise do bên gọi truyền vào, ổn định giữa các lượt; đừng tạo nó trong `Report`. Promise bị từ chối thì `Suspense` không lo, cần error boundary. `use` gọi được trong điều kiện, khác các hook. Đề chạy trên máy bạn.
+[en]
+The heading shows `[object Promise]`: `String(resource)` prints the promise itself without waiting.
+
+`use(resource)` reads the result. While pending, the component **suspends** and the `Suspense` above shows "Đợi"; once settled, React renders again and `use` returns the string.
+
+[code]
+
+**Trace it:** promise pending: "Đợi" and "Menu" are visible. `resolve('Tháng 5')`: the heading "Tháng 5" replaces "Đợi".
+
+**Wrong fix:** `use(resource).toUpperCase()`. It reads correctly but turns the text into "THÁNG 5"; for capitals use CSS and leave the data alone.
+
+"Menu" sits **outside** `Suspense`, so it stays during the wait: put the boundary around only what depends on the data. The promise comes from the caller and is stable across renders; do not create it inside `Report`. A rejected promise is not `Suspense`'s job: that needs an error boundary. Unlike hooks, `use` may be called conditionally. This runs on your machine.

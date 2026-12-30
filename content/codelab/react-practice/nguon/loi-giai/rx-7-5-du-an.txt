@@ -1,0 +1,87 @@
+=== 1
+[vi]
+Sang `/staff` mà dòng chữ vẫn "Trang chủ". `result` viết cứng, không nhìn `path`.
+
+Chọn theo đúng giá trị: `path === '/' ? 'Trang chủ' : 'Nhân sự'`. Nhãn đang mở luôn suy từ đường dẫn, không cần một state "mục đang chọn" riêng.
+
+[code]
+
+**Chạy tay:** `path` = "/" → "Trang chủ". "Nhân sự": `path` = "/staff" → "Nhân sự".
+
+**Sửa nhầm:** `path ? 'Nhân sự' : 'Trang chủ'`. "/" là chuỗi khác rỗng nên truthy, mở trang đã ghi "Nhân sự". Kiểm "có đường dẫn không" khác với kiểm "đang ở đường dẫn nào".
+
+Với hai trang thì một phép so là đủ; thêm trang thứ ba, nhánh "còn lại" sẽ gọi nó là "Nhân sự". Ngoài đời, `NavLink` của React Router tự gắn `aria-current="page"` và lớp CSS cho liên kết khớp, nên người dùng trình đọc màn hình cũng biết mình đang ở đâu.
+[en]
+On `/staff` the line still says "Trang chủ". `result` is hardcoded and never looks at `path`.
+
+Choose by the exact value: `path === '/' ? 'Trang chủ' : 'Nhân sự'`. The active label is always derived from the path; no separate "selected item" state.
+
+[code]
+
+**Trace it:** `path` = "/" → "Trang chủ". "Nhân sự": `path` = "/staff" → "Nhân sự".
+
+**Wrong fix:** `path ? 'Nhân sự' : 'Trang chủ'`. "/" is a non-empty string, hence truthy, so the page opens saying "Nhân sự". Asking whether there is a path differs from asking which path it is.
+
+With two pages one comparison is enough; add a third and the "else" branch calls it "Nhân sự". In practice React Router's `NavLink` adds `aria-current="page"` and a CSS class to the matching link, so screen-reader users also know where they are.
+=== 2
+[vi]
+Câu 1: `'/staff/7' === '/staff'` so hai chuỗi trọn vẹn, `false`. Đây là ý của thuộc tính `end` trên `NavLink`: chỉ sáng khi khớp tới **cuối** đường dẫn.
+
+- "true" là hành vi khi **không** có `end`: liên kết cha sáng cả ở trang con.
+- "7" lấy mã hồ sơ.
+- "staff" lấy một đoạn đường dẫn thay vì kết quả so.
+
+Câu 2: `find` không thấy `'/old'` trong `['/','/help']`, trả `undefined`; `??` thay bằng `'404'`.
+
+- "undefined" quên toán tử dự phòng.
+- "/old" tưởng `find` trả thứ đang tìm.
+- "/" tưởng không thấy thì lấy phần tử đầu.
+
+Trong React Router, trang dự phòng là `<Route path="*">`. Khách mở dấu trang cũ cần một trang nói rõ và có đường quay về, không phải màn hình trắng.
+[en]
+Question 1: `'/staff/7' === '/staff'` compares whole strings: `false`. This is what `end` on a `NavLink` means: active only when the match reaches the **end** of the path.
+
+- "true" is the behaviour **without** `end`: the parent link stays lit on child pages.
+- "7" takes the record id.
+- "staff" takes a path segment instead of the comparison.
+
+Question 2: `find` does not locate `'/old'` in `['/','/help']` and returns `undefined`; `??` substitutes `'404'`.
+
+- "undefined" forgets the fallback.
+- "/old" assumes `find` returns what you searched for.
+- "/" assumes a miss yields the first item.
+
+In React Router the fallback page is `<Route path="*">`. Someone opening an old bookmark needs a page that says so and offers a way back, not a blank screen.
+=== 3
+[vi]
+Yêu cầu có hai nửa: thêm trang hồ sơ, và chỉ người đã đăng nhập được xem. Nửa sau quyết định **đặt route ở đâu**.
+
+`Gate` là route không có `path`, chỉ có `element`. Mọi route lồng bên trong đều đi qua nó: đã đăng nhập thì `<Outlet />` vẽ trang, chưa thì "Đăng nhập". Đặt `/staff/:id` cạnh `/staff` là được che sẵn. `Detail` đọc mã bằng `useParams`.
+
+```
+<Route path="/staff/:id" element={<Detail />} />
+```
+
+[code]
+
+**Chạy tay:** đã đăng nhập, `/staff`, bấm "Mở hồ sơ": "Hồ sơ 8". Khách mở `/staff/8`: "Đăng nhập", không có tiêu đề nào. `/help` và `/old` không qua `Gate`.
+
+**Sửa nhầm:** đặt route mới ngoài `Gate`. Người đăng nhập thấy mọi thứ đúng, chỉ có phép thử với **khách** mở thẳng địa chỉ mới lộ hồ sơ.
+
+Với mỗi trang được bảo vệ, hãy thử bằng tài khoản không có quyền và gõ thẳng URL; giấu liên kết không phải là bảo vệ. Máy chủ vẫn phải kiểm quyền khi trả dữ liệu.
+[en]
+The request has two halves: add the profile page, and let only signed-in people see it. The second decides **where the route goes**.
+
+`Gate` is a route with no `path`, only an `element`. Every route nested inside passes through it: signed in, `<Outlet />` draws the page; otherwise "Đăng nhập". Place `/staff/:id` beside `/staff` and it is covered. `Detail` reads the id with `useParams`.
+
+```
+<Route path="/staff/:id" element={<Detail />} />
+```
+
+[code]
+
+**Trace it:** signed in on `/staff`, click "Mở hồ sơ": "Hồ sơ 8". A guest opening `/staff/8`: "Đăng nhập", no heading. `/help` and `/old` bypass `Gate`.
+
+**Wrong fix:** putting the new route outside `Gate`. Signed-in users see everything right; only a **guest** opening the address directly exposes the record.
+
+For every protected page, test with an account lacking rights and type the URL directly; hiding a link is not protection. The server must still check permission when returning data.

@@ -1,0 +1,75 @@
+=== 1
+[vi]
+Khách chọn 14:30 mà tóm tắt vẫn "Giờ 09:00". Cả dòng được viết cứng, `slot` có đổi cũng không ai đọc.
+
+Ghép nhãn với state: `'Giờ ' + slot`.
+
+[code]
+
+**Chạy tay:** mở: "Giờ 09:00". Gõ "14:30": `slot` đổi, component vẽ lại, "Giờ 14:30".
+
+**Sửa nhầm:** chỉ in `slot`. Giờ đúng nhưng mất chữ "Giờ", người đọc chỉ thấy một con số trơ trọi và ca chấm so cả dòng.
+
+Khi bắt đầu dự án cuối khoá, đây là quy tắc đầu tiên nên chốt trên giấy: tóm tắt **suy ra** từ lựa chọn, không giữ bản sao riêng. Hỏi với từng dòng trên màn hình xác nhận: nó đến từ state nào? Dòng nào không trả lời được là dòng đang viết cứng. Thêm nữa, chuỗi giờ không kèm múi giờ; đặt lịch thật cần quyết định giờ đó là giờ của ai.
+[en]
+The customer picks 14:30 and the summary still says "Giờ 09:00". The whole line is hardcoded, so nobody reads `slot`.
+
+Join the label with the state: `'Giờ ' + slot`.
+
+[code]
+
+**Trace it:** load: "Giờ 09:00". Type "14:30": `slot` changes, the component renders, "Giờ 14:30".
+
+**Wrong fix:** printing just `slot`. The time is right, the word "Giờ" is gone, the reader sees a bare figure, and the check compares the whole line.
+
+Starting a capstone, this is the first rule to settle on paper: a summary is **derived** from the choice, not kept as a copy. For each line on the confirmation screen ask which state it comes from; a line with no answer is hardcoded. Also, a time string carries no time zone; real booking must decide whose clock it means.
+=== 2
+[vi]
+Câu 1: `label` không cất giá trị lúc được tạo; nó đọc `state.slot` **lúc được gọi**. Trước khi gọi, trường đã đổi thành `14:30`.
+
+- "09:00" là kết quả nếu đã chép ra một biến riêng trước.
+- "both", "undefined" không nhánh nào tạo ra.
+
+Câu 2: `times['T3']` là `['14:30']`, không chứa `09:00`, nên `false`.
+
+- "T3" trả khoá, "09:00" trả lựa chọn, trong khi câu hỏi là có hợp lệ không.
+- "true" tưởng giờ đã chọn vẫn dùng được cho ngày mới.
+
+Hai ý cho thiết kế đặt lịch. Đọc thẳng từ một nguồn thì tóm tắt không bao giờ lệch (trong React, nguồn đó là state, đổi bằng hàm set chứ không sửa tại chỗ như mô hình này). Và lựa chọn **phụ thuộc** ngày: đổi ngày phải kiểm lại hoặc xoá giờ, nếu không người ta gửi đi một giờ không tồn tại.
+[en]
+Question 1: `label` stores nothing when created; it reads `state.slot` **when called**. By then the field is `14:30`.
+
+- "09:00" is what you would get after copying it into a variable.
+- "both", "undefined" come from no branch.
+
+Question 2: `times['T3']` is `['14:30']`, which lacks `09:00`, so `false`.
+
+- "T3" returns the key and "09:00" the choice, while the question asks validity.
+- "true" assumes a chosen time still works on a new day.
+
+Two ideas for booking design. Reading from one source means the summary never drifts (in React that source is state, changed with a setter, not mutated as in this model). And the choice **depends** on the day: change the day and you must recheck or clear the time, or someone submits a slot that does not exist.
+=== 3
+[vi]
+Chọn 14:30, ô radio đổi mà thẻ xác nhận vẫn 09:00. `Picker` đã nhận `slot` từ `App`; `Summary` thì được truyền chuỗi cứng.
+
+Hai component anh em cần cùng một dữ liệu thì dữ liệu nằm ở **cha chung** và đi xuống bằng props (nâng state lên). Phần nâng đã làm xong một nửa; việc còn lại là `slot={slot}`.
+
+[code]
+
+**Chạy tay:** `slot` = 09:00, radio 09:00 đánh dấu, "Giờ 09:00". Chọn 14:30: `choose` đặt state ở `App`, cả hai con vẽ lại: khớp. Chọn lại 09:00: khớp.
+
+**Sửa nhầm:** `slot="14:30"`. Chọn 14:30 trông đúng; chọn về 09:00 mới lộ. Test đi cả hai chiều vì thế.
+
+Đừng cho `Summary` một `useState` riêng rồi đồng bộ bằng effect: hai nguồn sẽ có lúc lệch. Ngoài chuyện cùng `name="time"` để trình duyệt hiểu là một nhóm, `fieldset` và `legend` cho trình đọc biết hai ô này là "Giờ". Đề chạy trên máy bạn.
+[en]
+Choose 14:30: the radio changes, the confirmation card stays 09:00. `Picker` already gets `slot` from `App`; `Summary` is given a fixed string.
+
+When sibling components need the same data, it lives in their **common parent** and flows down as props (lifting state up). The lifting is half done; what remains is `slot={slot}`.
+
+[code]
+
+**Trace it:** `slot` = 09:00, that radio checked, "Giờ 09:00". Choose 14:30: `choose` sets state in `App`, both children render: they match. Back to 09:00: match.
+
+**Wrong fix:** `slot="14:30"`. Choosing 14:30 looks right; only choosing 09:00 again exposes it, hence the test goes both ways.
+
+Do not give `Summary` its own `useState` synced by an effect: two sources will drift. Beyond the shared `name="time"` that makes one group for the browser, `fieldset` and `legend` tell screen readers these radios are "Giờ". This runs on your machine.

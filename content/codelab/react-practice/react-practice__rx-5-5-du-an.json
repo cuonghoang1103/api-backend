@@ -1,0 +1,658 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-5-5-du-an",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-5-5-du-an"
+  },
+  "exercises": [
+    {
+      "title": "Displaying the current reservation step",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Displaying the current reservation step</b> · Warm-up</p><h4>Situation</h4>\n<p>A coordinator advances a reservation. The progress header always shows the first step.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show the current step followed by / 4. The existing button advances to a maximum of four.</li></ol>\n<h4>Example action and result</h4>\n<p>The coordinator presses Tiếp once. The heading reads Bước 2 / 4.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Hiển thị bước đặt chỗ hiện tại</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Điều phối viên chuyển bước đặt chỗ. Tiêu đề tiến độ luôn ghi bước đầu.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Tiêu đề phải ghi bước hiện tại rồi đến “/ 4”. Nút có sẵn chỉ cho phép chuyển tới bước 4.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Điều phối viên bấm “Tiếp” một lần. Tiêu đề hiện “Bước 2 / 4”.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The coordinator presses Tiếp once.|||Điều phối viên bấm “Tiếp” một lần.",
+      "outputSpec": "The heading reads Bước 2 / 4.|||Tiêu đề hiện “Bước 2 / 4”.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The coordinator presses Tiếp once.|||Điều phối viên bấm “Tiếp” một lần.",
+          "output": "The heading reads Bước 2 / 4.|||Tiêu đề hiện “Bước 2 / 4”.",
+          "explanation": "The upper bound belongs in the existing handler. At the final step another click requests the same value and leaves the label unchanged.|||Điều kiện giới hạn đã có trong hàm xử lý. Khi tới bước cuối, lần bấm tiếp theo yêu cầu cùng giá trị nên nhãn giữ nguyên."
+        }
+      ],
+      "hintsJson": [
+        "Locate the number controlled by the button. The initial state is one and the click calculates the next number without changing the total number of steps.|||Bạn tìm số do nút điều khiển. State bắt đầu từ 1. Cú bấm tính số mới mà không đổi tổng số bước.",
+        "Read step directly in the heading. React will evaluate the expression again after the click requests an update to this state value.|||Bạn đọc step ngay trong tiêu đề. React sẽ tính biểu thức lại sau khi cú bấm yêu cầu cập nhật state."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [step,set]=React.useState(1);\n  return <main>\n    <h2>Bước 1 / 4</h2>\n    <button onClick={()=>set(Math.min(4,step+1))}>Tiếp</button>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [step,set]=React.useState(1);\n  return <main>\n    <h2>Bước {step} / 4</h2>\n    <button onClick={()=>set(Math.min(4,step+1))}>Tiếp</button>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Pressing \"Tiếp\" leaves \"Bước 1 / 4\". The <code>step</code> state does increase; the JSX has a typed-in 1, so nobody reads it.</p><p>Put <code>{step}</code> where the number is. The 4 is the total number of steps and never changes, so it stays as text.</p><pre><code>export default function App(){\n  const [step,set]=React.useState(1);\n  return &lt;main&gt;\n    &lt;h2&gt;Bước {step} / 4&lt;/h2&gt;\n    &lt;button onClick={()=&gt;set(Math.min(4,step+1))}&gt;Tiếp&lt;/button&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> <code>step</code> = 1, \"Bước 1 / 4\". Press: <code>min(4, 2)</code> = 2, \"Bước 2 / 4\". Three more: 3, 4, then <code>min(4, 5)</code> = 4.</p><p><b>Wrong fix:</b> <code>{step+1}</code>. It shows 3 after one press and already 2 on load. The screen should print the state as is; if you are adding while displaying, check whether the state counts from 0 or 1.</p><p><code>Math.min</code> already holds the ceiling in the handler. Once the flow gains \"back\" and \"confirm\" buttons, gathering those rules in one reducer, as the next exercises do, is easier to check than spreading them over buttons.</p>",
+      "solutionExplanationHtmlVi": "<p>Bấm \"Tiếp\" mà tiêu đề vẫn \"Bước 1 / 4\". State <code>step</code> tăng đúng; trong JSX số 1 được gõ cứng nên không ai đọc state.</p><p>Đặt <code>{step}</code> vào chỗ con số. Số 4 là tổng số bước, không đổi, nên để nguyên chữ.</p><pre><code>export default function App(){\n  const [step,set]=React.useState(1);\n  return &lt;main&gt;\n    &lt;h2&gt;Bước {step} / 4&lt;/h2&gt;\n    &lt;button onClick={()=&gt;set(Math.min(4,step+1))}&gt;Tiếp&lt;/button&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> <code>step</code> = 1, \"Bước 1 / 4\". Bấm: <code>min(4, 2)</code> = 2, vẽ lại \"Bước 2 / 4\". Bấm thêm ba lần: 3, 4, rồi <code>min(4, 5)</code> = 4.</p><p><b>Sửa nhầm:</b> <code>{step+1}</code>. Sau một lần bấm hiện 3, mở trang đã hiện 2. Màn hình nên in đúng state; nếu thấy mình cộng trừ lúc hiển thị thì kiểm lại xem state đang đếm từ 0 hay từ 1.</p><p><code>Math.min</code> đã giữ trần sẵn trong hàm bấm. Khi quy trình có thêm nút \"Lùi\", \"Xác nhận\", gom các luật đó vào một reducer như những bài sau sẽ dễ kiểm hơn là rải trong từng nút.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "h2",
+            "giaTri": "Bước 1 / 4",
+            "truoc": [],
+            "moTa": {
+              "en": "Text h2 Bước 1 / 4",
+              "vi": "Chữ h2 Bước 1 / 4"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "h2",
+            "giaTri": "Bước 2 / 4",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text h2 Bước 2 / 4",
+              "vi": "Bấm button → Chữ h2 Bước 2 / 4"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "h2",
+            "giaTri": "Bước 4 / 4",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Click button → Click button → Text h2 Bước 4 / 4",
+              "vi": "Bấm button → Bấm button → Bấm button → Bấm button → Chữ h2 Bước 4 / 4"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding one in the heading anticipates the next screen. The hidden final click would show five steps out of four.|||Nếu cộng một trong tiêu đề, màn hình sẽ báo trước bước kế tiếp. Ca ẩn ở bước cuối sẽ hiện bước 5 trên 4."
+        },
+        {
+          "loi": "The first number must always match the screen the clerk is currently viewing, including the final confirmation page.|||Số đầu phải luôn khớp màn hình đang mở, kể cả trang xác nhận cuối."
+        }
+      ]
+    },
+    {
+      "title": "Changing a station during a reservation",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Changing a station during a reservation</b> · Code reading</p><h4>Situation</h4>\n<p>A pickup desk is designing a four-step reservation. Staff must preserve a valid selection when moving back and discard it when changing locations.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The reviewer changes the input in a separate test. A new draft with no slot displays an empty time.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Đổi trạm trong lúc đặt chỗ</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Quầy nhận hàng thiết kế quy trình đặt chỗ bốn bước. Nhân viên cần giữ lựa chọn khi quay lại và bỏ lựa chọn cũ khi đổi địa điểm.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người duyệt thay đầu vào trong một phép thử riêng. Nháp mới chưa chọn giờ sẽ hiện ô giờ trống.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+      "outputSpec": "A new draft with no slot displays an empty time.|||Nháp mới chưa chọn giờ sẽ hiện ô giờ trống.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+          "output": "A new draft with no slot displays an empty time.|||Nháp mới chưa chọn giờ sẽ hiện ô giờ trống.",
+          "explanation": "The first condition fails because the current step is two. The confirmation must wait for a valid time selection.|||Điều kiện đầu sai vì người dùng đang ở bước 2. Họ phải chọn giờ hợp lệ rồi mới xác nhận."
+        }
+      ],
+      "hintsJson": [
+        "Consider which fields depend on the station. A time selected for A cannot be assumed to remain available after a switch to B, even if the two stations display similar schedules.|||Bạn xác định trường nào phụ thuộc trạm. Khung giờ của A chưa chắc còn trống ở B dù hai trạm có lịch giống nhau.",
+        "The spread carries the old time into the new object. Only the station is explicitly replaced.|||Dấu trải đưa giờ cũ sang object mới. Phép gán chỉ thay trạm."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 c B 8h / B 8h\nq2 a false / false\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>{...old, station:'B'}</code> copies both <code>station</code> and <code>slot</code>, then replaces only <code>station</code>. The <code>8h</code> slot travels to the new station: <code>B 8h</code>.</p><ul><li>\"B undefined\" assumes changing station drops the slot by itself.</li><li>\"A 8h\" assumes the override does nothing.</li><li>\"A undefined\" is wrong twice.</li></ul><p>That is the bug: 8h belongs to station A's timetable and B may not offer it. Dropping it means writing <code>slot:''</code> at the same time.</p><p>Question 2: <code>step === 3</code> is <code>false</code> at step 2, <code>&amp;&amp;</code> stops there and yields <code>false</code>; <code>String</code> turns it into \"false\".</p><ul><li>\"true\" ignores the condition.</li><li>\"2\" assumes the expression returns the step.</li><li>\"undefined\" assumes a missing slot gives no value.</li></ul><p>Remember: when one field <b>depends</b> on another (slot on station, district on province), changing the parent must clear the child.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>{...old, station:'B'}</code> chép cả <code>station</code> lẫn <code>slot</code>, rồi chỉ thay <code>station</code>. Giờ <code>8h</code> đi theo sang trạm mới: <code>B 8h</code>.</p><ul><li>\"B undefined\" tưởng đổi trạm thì giờ tự mất.</li><li>\"A 8h\" tưởng phần ghi đè không có tác dụng.</li><li>\"A undefined\" sai cả hai.</li></ul><p>Đây chính là lỗi: giờ 8h thuộc lịch của trạm A, có thể trạm B không có. Muốn bỏ thì phải viết <code>slot:''</code> cùng lúc.</p><p>Câu 2: <code>step === 3</code> là <code>false</code> vì đang ở bước 2, <code>&amp;&amp;</code> dừng ngay và cho <code>false</code>; <code>String</code> biến thành chữ \"false\".</p><ul><li>\"true\" bỏ qua điều kiện.</li><li>\"2\" tưởng biểu thức trả số bước.</li><li>\"undefined\" tưởng thiếu giờ thì không có giá trị.</li></ul><p>Ghi nhớ: khi một trường <b>phụ thuộc</b> trường khác (giờ theo trạm, huyện theo tỉnh), đổi trường cha thì phải xoá trường con.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const old={station:'A',slot:'8h'};\nconst next={...old,station:'B'};\nnext.station+' '+next.slot</code></pre><p>Which pair reaches the review screen? / Màn hình duyệt nhận cặp giá trị nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "A undefined / A undefined"
+              },
+              {
+                "ma": "b",
+                "noiDung": "B undefined / B undefined"
+              },
+              {
+                "ma": "c",
+                "noiDung": "B 8h / B 8h"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A 8h / A 8h"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The spread carries the old time into the new object. Only the station is explicitly replaced. / Dấu trải đưa giờ cũ sang object mới. Phép gán chỉ thay trạm.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const state={step:2,slot:''};\nString(state.step===3 &amp;&amp; Boolean(state.slot))</code></pre><p>Can the user confirm now? / Lúc này người dùng đã xác nhận được chưa?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "b",
+                "noiDung": "undefined / undefined"
+              },
+              {
+                "ma": "c",
+                "noiDung": "2 / 2"
+              },
+              {
+                "ma": "d",
+                "noiDung": "true / true"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The first condition fails because the current step is two. The confirmation must wait for a valid time selection. / Điều kiện đầu sai vì người dùng đang ở bước 2. Họ phải chọn giờ hợp lệ rồi mới xác nhận.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The confirmation rule cannot repair an invalid station and time pair on its own. Resetting the old slot when changing stations keeps the next review accurate.|||Quy tắc xác nhận không tự sửa được cặp trạm và giờ sai. Nếu bỏ giờ cũ ngay khi đổi trạm, màn hình duyệt sau sẽ chính xác."
+        },
+        {
+          "loi": "A new draft with no slot displays an empty time.|||Nháp mới chưa chọn giờ sẽ hiện ô giờ trống."
+        }
+      ]
+    },
+    {
+      "title": "A time slot belongs to the previous station",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Investigation",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A time slot belongs to the previous station</b> · Investigation</p><h4>Situation</h4>\n<p>A clerk selects a time at Bắc and switches to Nam. The review still displays the time from the first station.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>On a station choice clear any old slot and return to step two. Keep the new station name and other actions.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk selects Bắc, 9h and Nam. The heading reads Bước 2 · Nam · Chưa đặt.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Khung giờ vẫn thuộc trạm cũ</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Nhân viên chọn giờ ở Bắc rồi chuyển sang Nam. Bản xem trước vẫn hiện giờ của trạm đầu.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Khi chọn trạm, chương trình phải bỏ giờ cũ và trở về bước 2. Giữ tên trạm mới và các thao tác khác.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên chọn Bắc, 9h rồi Nam. Dòng tóm tắt ghi “Bước 2 · Nam · Chưa đặt”.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The clerk selects Bắc, 9h and Nam.|||Nhân viên chọn Bắc, 9h rồi Nam.",
+      "outputSpec": "The heading reads Bước 2 · Nam · Chưa đặt.|||Dòng tóm tắt ghi “Bước 2 · Nam · Chưa đặt”.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The clerk selects Bắc, 9h and Nam.|||Nhân viên chọn Bắc, 9h rồi Nam.",
+          "output": "The heading reads Bước 2 · Nam · Chưa đặt.|||Dòng tóm tắt ghi “Bước 2 · Nam · Chưa đặt”.",
+          "explanation": "The slot button now becomes active. A fresh choice moves to review with the new station and the new time visible together.|||Nút chọn giờ hoạt động trở lại. Khi nhân viên chọn giờ mới, màn hình duyệt hiện trạm mới cùng giờ vừa chọn."
+        }
+      ],
+      "hintsJson": [
+        "Follow the choose action. It contains the destination station, while the old record also contains a slot that belongs to the earlier selection.|||Bạn theo dõi hành động choose. Nó chứa trạm đích, còn bản ghi cũ chứa giờ của lựa chọn trước.",
+        "Return a record containing the new station and a blank slot. The step field sends the clerk back to the time selection screen.|||Bạn trả bản ghi có trạm mới và giờ rỗng. Trường step đưa nhân viên về màn hình chọn giờ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction reducer(state,action) {\n  if(action.type==='choose') return {...state,station:action.value,step:2};\n  if(action.type==='slot') return {...state,slot:action.value,step:3};\n  if(action.type==='confirm' && state.step===3) return {...state,step:4};\n  if(action.type==='back') return {...state,step:Math.max(1,state.step-1)};\n  return state;\n}\nexport default function App() {\n  const [s,send]=React.useReducer(reducer,{station:'',slot:'',step:1});\n  return <main>\n    <p>Bước {s.step} · {s.station || 'Chưa chọn'} · {s.slot || 'Chưa đặt'}</p>\n    <button onClick={()=>send({type:'choose',value:'Bắc'})}>Bắc</button>\n    <button onClick={()=>send({type:'choose',value:'Nam'})}>Nam</button>\n    <button disabled={s.step!==2} onClick={()=>send({type:'slot',value:'9h'})}>9h</button>\n    <button onClick={()=>send({type:'confirm'})}>Xác nhận</button>\n    <button onClick={()=>send({type:'back'})}>Lùi</button>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction reducer(state,action) {\n  if(action.type==='choose') return {station:action.value,slot:'',step:2};\n  if(action.type==='slot') return {...state,slot:action.value,step:3};\n  if(action.type==='confirm' && state.step===3) return {...state,step:4};\n  if(action.type==='back') return {...state,step:Math.max(1,state.step-1)};\n  return state;\n}\nexport default function App() {\n  const [s,send]=React.useReducer(reducer,{station:'',slot:'',step:1});\n  return <main>\n    <p>Bước {s.step} · {s.station || 'Chưa chọn'} · {s.slot || 'Chưa đặt'}</p>\n    <button onClick={()=>send({type:'choose',value:'Bắc'})}>Bắc</button>\n    <button onClick={()=>send({type:'choose',value:'Nam'})}>Nam</button>\n    <button disabled={s.step!==2} onClick={()=>send({type:'slot',value:'9h'})}>9h</button>\n    <button onClick={()=>send({type:'confirm'})}>Xác nhận</button>\n    <button onClick={()=>send({type:'back'})}>Lùi</button>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Pick Bắc, 9h, switch to Nam, and the summary still says 9h. The <code>choose</code> branch spreads <code>...state</code> and replaces the station, so the old <code>slot</code> is copied.</p><p>The slot belongs to the station. Changing station starts a new slot choice, so return an object stating all three fields: new station, <code>slot:''</code>, <code>step:2</code>.</p><pre><code>if(action.type==='choose') return {station:action.value,slot:'',step:2};</code></pre><pre><code>function reducer(state,action) {\n  if(action.type==='choose') return {station:action.value,slot:'',step:2};\n  if(action.type==='slot') return {...state,slot:action.value,step:3};\n  if(action.type==='confirm' &amp;&amp; state.step===3) return {...state,step:4};\n  if(action.type==='back') return {...state,step:Math.max(1,state.step-1)};\n  return state;\n}</code></pre><p><b>Trace it:</b> Bắc: <code>{Bắc,'',2}</code>. 9h: <code>{Bắc,9h,3}</code>. Nam: <code>{Nam,'',2}</code>, \"Bước 2 · Nam · Chưa đặt\". The 9h button is enabled again at step 2.</p><p><b>Wrong fix:</b> clearing the slot but keeping <code>station:state.station</code>: pressing Nam stays at Bắc. Read the returned object and ask of each field: from the action, kept, or reset?</p><p>Since the reducer is the single place a station changes, the \"clear the slot\" rule cannot be forgotten by a third button. Put it in each <code>onClick</code> and sooner or later one will miss it.</p>",
+      "solutionExplanationHtmlVi": "<p>Đã chọn Bắc, 9h, đổi sang Nam mà tóm tắt vẫn ghi 9h. Nhánh <code>choose</code> viết <code>...state</code> rồi thay trạm, nên <code>slot</code> cũ được chép nguyên.</p><p>Giờ thuộc về trạm. Đổi trạm là bắt đầu lượt chọn giờ mới, nên trả một object nêu rõ cả ba trường: trạm mới, <code>slot:''</code>, <code>step:2</code>.</p><pre><code>if(action.type==='choose') return {station:action.value,slot:'',step:2};</code></pre><pre><code>function reducer(state,action) {\n  if(action.type==='choose') return {station:action.value,slot:'',step:2};\n  if(action.type==='slot') return {...state,slot:action.value,step:3};\n  if(action.type==='confirm' &amp;&amp; state.step===3) return {...state,step:4};\n  if(action.type==='back') return {...state,step:Math.max(1,state.step-1)};\n  return state;\n}</code></pre><p><b>Chạy tay:</b> Bắc: <code>{Bắc,'',2}</code>. 9h: <code>{Bắc,9h,3}</code>. Nam: <code>{Nam,'',2}</code>, \"Bước 2 · Nam · Chưa đặt\". Nút 9h bật lại vì đang ở bước 2.</p><p><b>Sửa nhầm:</b> xoá giờ nhưng giữ <code>station:state.station</code>: bấm Nam mà vẫn là Bắc. Đọc lại object trả về và hỏi từng trường: lấy từ hành động, giữ cũ, hay đặt lại?</p><p>Vì reducer chỉ có một chỗ đổi trạm, luật \"xoá giờ\" không thể bị quên ở nút thứ ba. Nếu đặt nó trong từng <code>onClick</code>, sớm muộn một nút sẽ thiếu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Bước 2 · Bắc · Chưa đặt",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p Bước 2 · Bắc · Chưa đặt",
+              "vi": "Bấm button → Chữ p Bước 2 · Bắc · Chưa đặt"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Bước 3 · Bắc · 9h",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button #3 → Text p Bước 3 · Bắc · 9h",
+              "vi": "Bấm button → Bấm button #3 → Chữ p Bước 3 · Bắc · 9h"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Bước 2 · Nam · Chưa đặt",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #3 → Click button #2 → Text p Bước 2 · Nam · Chưa đặt",
+              "vi": "Bấm button → Bấm button #3 → Bấm button #2 → Chữ p Bước 2 · Nam · Chưa đặt"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Copying the previous station instead of the action value loses the new choice. The hidden switch test checks both the cleared time and the new station.|||Nếu lấy trạm cũ thay cho giá trị hành động, chương trình mất lựa chọn mới. Ca ẩn kiểm cả giờ đã xóa và tên trạm mới."
+        },
+        {
+          "loi": "The slot must be empty whenever a station is chosen, even if a time was previously selected on the review screen.|||Mỗi lần chọn trạm, giờ phải rỗng dù nhân viên đã chọn giờ trên màn hình duyệt."
+        }
+      ]
+    },
+    {
+      "title": "Guarding the confirmation step",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Refactoring",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Guarding the confirmation step</b> · Refactoring</p><h4>Situation</h4>\n<p>A staff member presses confirmation before selecting a time. The interface moves straight to completion without a valid reservation.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Only step three may advance to step four on confirmation. Keep the existing station and slot in the summary.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk selects Bắc and immediately confirms. The form stays at step two.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Chặn xác nhận sai bước</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Nhân viên bấm xác nhận trước khi chọn giờ. Giao diện chuyển thẳng tới hoàn tất dù chưa đặt được chỗ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Chỉ bước 3 được chuyển sang bước 4 khi xác nhận. Dòng tóm tắt phải giữ trạm và giờ hiện tại.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên chọn Bắc rồi xác nhận ngay. Form vẫn ở bước 2.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The clerk selects Bắc and immediately confirms.|||Nhân viên chọn Bắc rồi xác nhận ngay.",
+      "outputSpec": "The form stays at step two.|||Form vẫn ở bước 2.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The clerk selects Bắc and immediately confirms.|||Nhân viên chọn Bắc rồi xác nhận ngay.",
+          "output": "The form stays at step two.|||Form vẫn ở bước 2.",
+          "explanation": "The final branch returns the existing state for an invalid action. After selecting the time, the same confirm action can now complete the reservation.|||Nhánh cuối trả về state hiện tại khi hành động sai. Sau khi chọn giờ, cùng hành động xác nhận có thể hoàn thành việc đặt chỗ."
+        }
+      ],
+      "hintsJson": [
+        "Locate the confirmation dispatch in the page. The button always sends the action, so the reducer must decide whether it can change the flow.|||Bạn tìm nơi phát hành động xác nhận. Nút luôn gửi hành động nên reducer phải quyết định có cho chuyển bước hay không.",
+        "The current step is part of the previous state. Checking it in the reducer prevents an early confirmation from overwriting a valid in-progress selection.|||Bạn kiểm số bước trong state trước. Điều kiện trong reducer giúp tránh xác nhận sớm và giữ nguyên lựa chọn đang thực hiện."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction reducer(state,action) {\n  if(action.type==='choose') return {station:action.value,slot:'',step:2};\n  if(action.type==='slot') return {...state,slot:action.value,step:3};\n  if(action.type==='confirm') return {...state,step:4};\n  if(action.type==='back') return {...state,step:Math.max(1,state.step-1)};\n  return state;\n}\nexport default function App() {\n  const [s,send]=React.useReducer(reducer,{station:'',slot:'',step:1});\n  return <main>\n    <p>Bước {s.step} · {s.station || 'Chưa chọn'} · {s.slot || 'Chưa đặt'}</p>\n    <button onClick={()=>send({type:'choose',value:'Bắc'})}>Bắc</button>\n    <button onClick={()=>send({type:'choose',value:'Nam'})}>Nam</button>\n    <button disabled={s.step!==2} onClick={()=>send({type:'slot',value:'9h'})}>9h</button>\n    <button onClick={()=>send({type:'confirm'})}>Xác nhận</button>\n    <button onClick={()=>send({type:'back'})}>Lùi</button>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction reducer(state,action) {\n  if(action.type==='choose') return {station:action.value,slot:'',step:2};\n  if(action.type==='slot') return {...state,slot:action.value,step:3};\n  if(action.type==='confirm' && state.step===3) return {...state,step:4};\n  if(action.type==='back') return {...state,step:Math.max(1,state.step-1)};\n  return state;\n}\nexport default function App() {\n  const [s,send]=React.useReducer(reducer,{station:'',slot:'',step:1});\n  return <main>\n    <p>Bước {s.step} · {s.station || 'Chưa chọn'} · {s.slot || 'Chưa đặt'}</p>\n    <button onClick={()=>send({type:'choose',value:'Bắc'})}>Bắc</button>\n    <button onClick={()=>send({type:'choose',value:'Nam'})}>Nam</button>\n    <button disabled={s.step!==2} onClick={()=>send({type:'slot',value:'9h'})}>9h</button>\n    <button onClick={()=>send({type:'confirm'})}>Xác nhận</button>\n    <button onClick={()=>send({type:'back'})}>Lùi</button>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>\"Xác nhận\" with nothing chosen jumps to step 4. The <code>confirm</code> branch has no condition.</p><p>Allow it only from step 3, which means station and slot exist. Otherwise control reaches <code>return state</code> and the screen stays. <code>...state</code> keeps the other fields.</p><pre><code>function reducer(state,action) {\n  if(action.type==='choose') return {station:action.value,slot:'',step:2};\n  if(action.type==='slot') return {...state,slot:action.value,step:3};\n  if(action.type==='confirm' &amp;&amp; state.step===3) return {...state,step:4};\n  if(action.type==='back') return {...state,step:Math.max(1,state.step-1)};\n  return state;\n}</code></pre><p><b>Trace it:</b> step 1, confirm: nothing. Bắc: step 2, confirm: nothing. 9h: step 3, confirm: step 4, \"Bước 4 · Bắc · 9h\".</p><p><b>Wrong fix:</b> <code>&amp;&amp; state.station</code>. It blocks the fresh page, but at step 2 a station exists, so confirming works without a slot. Choose the condition matching the guarantee you need: step 3 is reachable only after picking a slot.</p><p>A button that silently refuses confuses people. In a real app add <code>disabled={s.step!==3}</code>, as the 9h button already does; the reducer keeps the rule and the button only explains it on screen.</p>",
+      "solutionExplanationHtmlVi": "<p>Bấm \"Xác nhận\" khi chưa chọn gì mà nhảy thẳng bước 4. Nhánh <code>confirm</code> không có điều kiện nào.</p><p>Chỉ cho đi từ bước 3, tức đã có trạm và giờ. Không đạt thì rơi xuống <code>return state</code>, màn hình đứng yên. Các trường khác được giữ nhờ <code>...state</code>.</p><pre><code>function reducer(state,action) {\n  if(action.type==='choose') return {station:action.value,slot:'',step:2};\n  if(action.type==='slot') return {...state,slot:action.value,step:3};\n  if(action.type==='confirm' &amp;&amp; state.step===3) return {...state,step:4};\n  if(action.type==='back') return {...state,step:Math.max(1,state.step-1)};\n  return state;\n}</code></pre><p><b>Chạy tay:</b> bước 1, xác nhận: không đổi. Bắc: bước 2, xác nhận: không đổi. 9h: bước 3, xác nhận: bước 4, \"Bước 4 · Bắc · 9h\".</p><p><b>Sửa nhầm:</b> <code>&amp;&amp; state.station</code>. Chặn được lúc mới mở nhưng ở bước 2 đã có trạm nên vẫn xác nhận được dù chưa có giờ. Chọn điều kiện đúng với điều cần bảo đảm: ở đây bước 3 chỉ tới được sau khi chọn giờ.</p><p>Nút bị từ chối mà im lặng làm người dùng bối rối. Ngoài đời nên thêm <code>disabled={s.step!==3}</code> như nút 9h đã làm; reducer vẫn giữ luật, nút chỉ là phần giải thích trên giao diện.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Bước 1 · Chưa chọn · Chưa đặt",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 3
+              }
+            ],
+            "moTa": {
+              "en": "Click button #4 → Text p Bước 1 · Chưa chọn · Chưa đặt",
+              "vi": "Bấm button #4 → Chữ p Bước 1 · Chưa chọn · Chưa đặt"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Bước 4 · Bắc · 9h",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 3
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button #3 → Click button #4 → Text p Bước 4 · Bắc · 9h",
+              "vi": "Bấm button → Bấm button #3 → Bấm button #4 → Chữ p Bước 4 · Bắc · 9h"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Bước 2 · Bắc · Chưa đặt",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 3
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #4 → Text p Bước 2 · Bắc · Chưa đặt",
+              "vi": "Bấm button → Bấm button #4 → Chữ p Bước 2 · Bắc · Chưa đặt"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking only the station allows a premature jump from step two. The hidden station-only case exposes that incomplete guard.|||Nếu chỉ kiểm trạm, người dùng có thể nhảy từ bước 2 tới cuối. Ca ẩn chỉ chọn trạm phát hiện điều kiện thiếu."
+        },
+        {
+          "loi": "Only the review stage provides the combination of a chosen station and a time slot ready for confirmation in this workflow.|||Trong quy trình này, chỉ bước duyệt mới có đủ trạm và giờ để nhân viên xác nhận."
+        }
+      ]
+    },
+    {
+      "title": "Sharing a filter without saving a reservation",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 26,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Screen design",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Sharing a filter without saving a reservation</b> · Screen design</p><h4>Situation</h4>\n<p>A traveler sends a route filter to a colleague. The link also includes a tentative reservation that should stay private.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Share only the selected zone as a URL query. Keep the tentative time visible in the local summary.</li><li>Generate a fresh link on each share click.</li></ol>\n<h4>Example action and result</h4>\n<p>The traveler chooses Nam, 9h and shares. The link reads ?zone=Nam.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Chia sẻ bộ lọc mà không lưu lượt đặt</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Khách gửi bộ lọc tuyến cho đồng nghiệp. Liên kết lại chứa giờ đặt tạm mà khách muốn giữ riêng.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Liên kết chỉ được chứa khu vực đã chọn. Dòng tóm tắt cục bộ vẫn phải hiện giờ đặt tạm.</li><li>Mỗi lần bấm “Chia sẻ”, ứng dụng phải tạo lại liên kết.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách chọn Nam, 9h rồi bấm “Chia sẻ”. Liên kết ghi “?zone=Nam”.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The traveler chooses Nam, 9h and shares.|||Khách chọn Nam, 9h rồi bấm “Chia sẻ”.",
+      "outputSpec": "The link reads ?zone=Nam.|||Liên kết ghi “?zone=Nam”.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The traveler chooses Nam, 9h and shares.|||Khách chọn Nam, 9h rồi bấm “Chia sẻ”.",
+          "output": "The link reads ?zone=Nam.|||Liên kết ghi “?zone=Nam”.",
+          "explanation": "The page still reads slot directly for the local summary. Sharing does not reset or move that value into the address shown to the recipient.|||Trang vẫn đọc slot để hiện tóm tắt cục bộ. Thao tác chia sẻ không xóa giờ và cũng không đưa nó vào địa chỉ gửi cho người nhận."
+        }
+      ],
+      "hintsJson": [
+        "Separate the shared filter from the booking draft. The user wants another person to see the same district but make an independent choice of time.|||Bạn tách bộ lọc chia sẻ khỏi bản nháp đặt chỗ. Người nhận cần thấy cùng khu vực nhưng có thể tự chọn giờ.",
+        "The helper receives a single zone and encodes it using URLSearchParams. Passing the time as the argument would assign a time to the district key.|||Hàm hỗ trợ nhận một khu rồi mã hóa bằng URLSearchParams. Nếu truyền giờ, chương trình sẽ ghi giờ vào khóa khu vực."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction filterLink(zone){\n  const query=new URLSearchParams();\n  query.set('zone',zone);\n  return '?'+query.toString();\n}\nexport default function App(){\n  const [zone,setZone]=React.useState('Bắc');\n  const [slot,setSlot]=React.useState('');\n  const [link,setLink]=React.useState('');\n  return <main>\n    <button onClick={()=>setZone('Nam')}>Nam</button>\n    <button onClick={()=>setSlot('9h')}>9h</button>\n    <button onClick={()=>setLink(filterLink(slot))}>Chia sẻ</button>\n    <p>{zone} · {slot || 'Chưa đặt'}</p>\n    <output>{link}</output>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction filterLink(zone){\n  const query=new URLSearchParams();\n  query.set('zone',zone);\n  return '?'+query.toString();\n}\nexport default function App(){\n  const [zone,setZone]=React.useState('Bắc');\n  const [slot,setSlot]=React.useState('');\n  const [link,setLink]=React.useState('');\n  return <main>\n    <button onClick={()=>setZone('Nam')}>Nam</button>\n    <button onClick={()=>setSlot('9h')}>9h</button>\n    <button onClick={()=>setLink(filterLink(zone))}>Chia sẻ</button>\n    <p>{zone} · {slot || 'Chưa đặt'}</p>\n    <output>{link}</output>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The shared link comes out as <code>?zone=9h</code>, or empty-valued: the handler passes <code>slot</code> to <code>filterLink</code>, which stores it as <code>zone</code>.</p><p>Pass <code>zone</code>. <code>filterLink</code> alone decides what a link holds: it creates an <b>empty</b> <code>URLSearchParams</code> and sets only the area, so nothing else can ride along.</p><pre><code>export default function App(){\n  const [zone,setZone]=React.useState('Bắc');\n  const [slot,setSlot]=React.useState('');\n  const [link,setLink]=React.useState('');\n  return &lt;main&gt;\n    &lt;button onClick={()=&gt;setZone('Nam')}&gt;Nam&lt;/button&gt;\n    &lt;button onClick={()=&gt;setSlot('9h')}&gt;9h&lt;/button&gt;\n    &lt;button onClick={()=&gt;setLink(filterLink(zone))}&gt;Chia sẻ&lt;/button&gt;\n    &lt;p&gt;{zone} · {slot || 'Chưa đặt'}&lt;/p&gt;\n    &lt;output&gt;{link}&lt;/output&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> \"Nam\", \"9h\": local line \"Nam · 9h\". \"Chia sẻ\": <code>?zone=Nam</code>. Change the area without sharing and the link stays old, since it is built on click.</p><p><b>Wrong fix:</b> <code>filterLink(zone)+'&amp;slot='+slot</code>. Right area, but it exposes the tentative slot to the recipient. Whatever enters a URL ends up in browser history, server logs and forwarded messages.</p><p>Start from an empty string and <b>add what is allowed</b>; do not copy all state and delete the private parts, which leaks as soon as someone adds a field. <code>URLSearchParams</code> also encodes accented letters, so a real string may contain <code>%C4%...</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Liên kết chia sẻ ra <code>?zone=9h</code>, hoặc rỗng giá trị: hàm bấm đưa <code>slot</code> vào <code>filterLink</code> trong khi hàm này đặt nó làm <code>zone</code>.</p><p>Truyền <code>zone</code>. <code>filterLink</code> tự quyết định liên kết chứa gì: nó tạo <code>URLSearchParams</code> <b>rỗng</b> và chỉ <code>set</code> khu vực, nên không thứ gì khác lọt theo.</p><pre><code>export default function App(){\n  const [zone,setZone]=React.useState('Bắc');\n  const [slot,setSlot]=React.useState('');\n  const [link,setLink]=React.useState('');\n  return &lt;main&gt;\n    &lt;button onClick={()=&gt;setZone('Nam')}&gt;Nam&lt;/button&gt;\n    &lt;button onClick={()=&gt;setSlot('9h')}&gt;9h&lt;/button&gt;\n    &lt;button onClick={()=&gt;setLink(filterLink(zone))}&gt;Chia sẻ&lt;/button&gt;\n    &lt;p&gt;{zone} · {slot || 'Chưa đặt'}&lt;/p&gt;\n    &lt;output&gt;{link}&lt;/output&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> \"Nam\", \"9h\": dòng cục bộ \"Nam · 9h\". \"Chia sẻ\": <code>?zone=Nam</code>. Đổi khu rồi không bấm chia sẻ thì liên kết vẫn cũ, vì nó được tạo lúc bấm.</p><p><b>Sửa nhầm:</b> <code>filterLink(zone)+'&amp;slot='+slot</code>. Đúng khu nhưng làm lộ giờ đặt tạm cho người nhận. Cái gì đã vào URL thì nằm trong lịch sử trình duyệt, log máy chủ và tin nhắn chuyển tiếp.</p><p>Nguyên tắc: bắt đầu từ chuỗi rỗng rồi <b>thêm thứ được phép</b>, đừng chép cả state rồi xoá thứ riêng tư. Cách sau sẽ rò ngay khi ai đó thêm trường mới. <code>URLSearchParams</code> còn mã hoá chữ có dấu, nên chuỗi thật có thể chứa <code>%C4%...</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "?zone=Nam",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button #3 → Text output ?zone=Nam",
+              "vi": "Bấm button → Bấm button #3 → Chữ output ?zone=Nam"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Nam · 9h",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button #2 → Text p Nam · 9h",
+              "vi": "Bấm button → Bấm button #2 → Chữ p Nam · 9h"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "?zone=Nam",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #2 → Click button #3 → Text output ?zone=Nam",
+              "vi": "Bấm button → Bấm button #2 → Bấm button #3 → Chữ output ?zone=Nam"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Appending a slot parameter leaks the draft. The hidden exact link check expects only the encoded district after a time selection.|||Nếu nối thêm tham số giờ, liên kết sẽ lộ bản nháp. Ca ẩn kiểm nguyên chuỗi sau khi chọn giờ và chỉ chấp nhận khu vực."
+        },
+        {
+          "loi": "The link is a snapshot taken when the visitor presses the share button. It should contain only the current filter at that moment.|||Liên kết ghi lại lựa chọn tại thời điểm khách bấm nút. Nó chỉ chứa giá trị bộ lọc ở thời điểm đó."
+        }
+      ]
+    }
+  ]
+}

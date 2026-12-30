@@ -1,0 +1,77 @@
+=== 1
+[vi]
+Bảng đã hỏng mà tiêu đề vẫn "Chi tiết", người dùng không hiểu sao lại có nút thử lại. `result` viết cứng.
+
+Chọn theo cờ: `failed ? 'Lỗi bảng' : 'Chi tiết'`.
+
+[code]
+
+**Chạy tay:** `failed` false → "Chi tiết". "Báo lỗi": true → "Lỗi bảng".
+
+**Sửa nhầm:** viết cứng "Lỗi bảng". Mở trang đã báo lỗi khi chưa có gì hỏng.
+
+Trong bài, lỗi được bật bằng nút. Lỗi thật xảy ra **khi render** thì không có cờ nào tự bật: cần một error boundary, component lớp có `getDerivedStateFromError`, đặt cờ đó giúp bạn và vẽ giao diện thay thế. Giao diện ấy nên đúng như ý bài này: nói rõ phần nào lỗi và làm gì tiếp, chứ không giữ nguyên tiêu đề cũ. Bài cuối chương làm trọn việc đó.
+[en]
+The panel is broken but the heading still says "Chi tiết", so the user cannot see why a retry button exists. `result` is hardcoded.
+
+Choose by the flag: `failed ? 'Lỗi bảng' : 'Chi tiết'`.
+
+[code]
+
+**Trace it:** `failed` false → "Chi tiết". "Báo lỗi": true → "Lỗi bảng".
+
+**Wrong fix:** hardcoding "Lỗi bảng". The page reports an error before anything has failed.
+
+Here a button raises the flag. A real error thrown **during render** raises no flag by itself: you need an error boundary, a class component with `getDerivedStateFromError`, which sets it and draws replacement UI. That UI should follow this exercise's idea: say which part failed and what to do next, not keep the old heading. The last exercise of the chapter does the whole thing.
+=== 2
+[vi]
+Câu 1: mảng `react` liệt kê từ trong ra ngoài theo **cây component**; phần tử 1, `Panel`, là cha của `Dialog`.
+
+- "Dialog" là chính nó, không phải cha.
+- "document", "body" là chỗ nút **DOM** nằm khi portal, nhưng sự kiện React không đi theo DOM.
+
+Câu 2: `slice(0,1)` giữ phần tử đầu: `Shell`.
+
+- "Chart" là chỗ vừa lỗi.
+- "body" lấy theo cấu trúc trang, không theo cây React.
+- "none" là khi không có ranh giới: React gỡ cả cây.
+
+Hai câu cùng nói một điều: quan hệ cha con trong React quyết định cả đường đi của sự kiện lẫn phạm vi của error boundary. Portal chỉ đổi **nơi vẽ**, không đổi cha. Ranh giới đặt giữa `Shell` và `Chart` thì lỗi của `Chart` chỉ thay phần dưới ranh giới, khung và điều hướng còn nguyên.
+[en]
+Question 1: the `react` array lists the **component tree** from inside out; item 1, `Panel`, is `Dialog`'s parent.
+
+- "Dialog" is itself, not a parent.
+- "document", "body" are where the **DOM** node sits with a portal, but React events do not follow the DOM.
+
+Question 2: `slice(0,1)` keeps the first item: `Shell`.
+
+- "Chart" is what failed.
+- "body" follows page structure, not the React tree.
+- "none" is what happens without a boundary: React removes the whole tree.
+
+Both say the same thing: React's parent-child relations decide how events travel and what an error boundary covers. A portal changes only **where** something is drawn, not its parent. With a boundary between `Shell` and `Chart`, a `Chart` error replaces only what is below it; frame and navigation stay.
+=== 3
+[vi]
+Bấm "Xác nhận" là cả bảng đóng. Nút được `createPortal` đưa ra `body`, nhìn DOM thì nằm ngoài `section`. Nhưng React cho sự kiện nổi theo **cây component**, nên `onClick` của `section` vẫn chạy và `set(false)`.
+
+Chặn tại nút: `e.stopPropagation()` trước khi làm việc của mình.
+
+[code]
+
+**Chạy tay:** "Xác nhận": `confirm` chặn lan, `message` "Đã nhận", bảng mở. "Đóng": nút này không tự có `onClick`, cú bấm nổi lên `section` → "Đã đóng".
+
+**Sửa nhầm:** `preventDefault()`. Nó huỷ hành vi mặc định của trình duyệt (gửi form, đi theo liên kết), không dừng nổi bọt.
+
+Lưu ý thiết kế: vì `onClick` nằm trên cả `section`, bấm vào dòng chữ cũng đóng bảng. Đề giữ nguyên thế để luyện nổi bọt; trong mã thật, gắn việc đóng thẳng vào nút "Đóng" thì không phải chặn ở đâu cả. Đề chạy trên máy bạn.
+[en]
+Press "Xác nhận" and the whole panel closes. `createPortal` moves the button to `body`, so in the DOM it is outside `section`. But React bubbles events through the **component tree**, so `section`'s `onClick` still runs and calls `set(false)`.
+
+Stop it at the button: `e.stopPropagation()` before doing its own work.
+
+[code]
+
+**Trace it:** "Xác nhận": `confirm` stops propagation, `message` "Đã nhận", panel open. "Đóng": this button has no `onClick` of its own, the click bubbles to `section` → "Đã đóng".
+
+**Wrong fix:** `preventDefault()`. It cancels the browser's default behaviour (submitting, following a link), not bubbling.
+
+A design note: since `onClick` is on the whole `section`, clicking the text also closes the panel. The exercise keeps it to practise bubbling; in real code put the closing handler on the "Đóng" button and nothing needs stopping. This runs on your machine.

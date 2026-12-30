@@ -1,0 +1,357 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-14-3-build-deploy",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-14-3-build-deploy"
+  },
+  "exercises": [
+    {
+      "title": "Check the bundle budget",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Check the bundle budget</b> · Warm-up</p><h4>Situation</h4>\n<p>A build report labels an oversized bundle as acceptable. The team misses a regression.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Accept sizes up to and including 200 KB.</li></ol>\n<h4>Example action and result</h4>\n<p>The user enters 220 in Dung lượng. The paragraph changes from Đạt to Vượt.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Kiểm ngân sách dung lượng bản dựng</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Báo cáo ghi gói quá lớn vẫn đạt. Nhóm bỏ sót lỗi tăng dung lượng.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Chấp nhận dung lượng đến hết 200 KB.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng nhập 220 vào ô “Dung lượng”. Dòng chữ đổi từ Đạt sang Vượt.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user enters 220 in Dung lượng.|||Người dùng nhập 220 vào ô “Dung lượng”.",
+      "outputSpec": "The paragraph changes from Đạt to Vượt.|||Dòng chữ đổi từ Đạt sang Vượt.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user enters 220 in Dung lượng.|||Người dùng nhập 220 vào ô “Dung lượng”.",
+          "output": "The paragraph changes from Đạt to Vượt.|||Dòng chữ đổi từ Đạt sang Vượt.",
+          "explanation": "Start with kb set to 180. The first calculation gives Đạt. When the user edits Dung lượng, onChange reads the new text and converts it to a number.|||Ban đầu kb bằng 180 nên phép tính đầu cho Đạt. Khi người dùng sửa ô “Dung lượng”, onChange đọc chữ mới rồi đổi sang số."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Đạt' is what the paragraph reads, so check whether changing kb can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Đạt', nên hãy xem đổi kb có ảnh hưởng tới biểu thức ấy không.",
+        "The budget applies to the measured size. Keep both the measurement and threshold in the same unit.|||Ngân sách áp dụng cho số đã đo. Bạn giữ số đo và ngưỡng cùng đơn vị."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [kb, setValue] = React.useState(180);\n  const result = 'Đạt';\n  return <main>\n    <label>Dung lượng<input value={kb} onChange={e=>setValue(Number(e.target.value))} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [kb, setValue] = React.useState(180);\n  const result = kb<=200?'Đạt':'Vượt';\n  return <main>\n    <label>Dung lượng<input value={kb} onChange={e=>setValue(Number(e.target.value))} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The bundle grew to 220 KB and the report still says \"Đạt\". <code>result</code> is hardcoded and compared with no limit.</p><p>\"Up to and including 200\" means 200 passes: <code>kb &lt;= 200 ? 'Đạt' : 'Vượt'</code>.</p><pre><code>export default function App() {\n  const [kb, setValue] = React.useState(180);\n  const result = kb&lt;=200?'Đạt':'Vượt';\n  return &lt;main&gt;\n    &lt;label&gt;Dung lượng&lt;input value={kb} onChange={e=&gt;setValue(Number(e.target.value))} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> 180 → \"Đạt\". 200 → \"Đạt\". 220 → \"Vượt\".</p><p><b>Wrong fix:</b> hardcoding \"Vượt\": small builds are blocked too. And <code>&lt;</code> instead of <code>&lt;=</code> rejects exactly 200; try the boundary value yourself.</p><p>A size budget is worth something only when a check <b>fails</b> the build by itself, not when it prints a line for someone to read. Also fix what you measure: raw or compressed bytes, one file or the total, KB (1000) or KiB (1024). Change the method between two runs and the numbers cannot be compared. The third exercise measures total raw bytes of the JavaScript files against <code>240*1024</code>, because a React 19 build is already about 218 KiB.</p>",
+      "solutionExplanationHtmlVi": "<p>Gói phình lên 220 KB mà báo cáo vẫn \"Đạt\". <code>result</code> viết cứng, không so với ngưỡng nào.</p><p>\"Đến hết 200\" nghĩa là 200 vẫn đạt: <code>kb &lt;= 200 ? 'Đạt' : 'Vượt'</code>.</p><pre><code>export default function App() {\n  const [kb, setValue] = React.useState(180);\n  const result = kb&lt;=200?'Đạt':'Vượt';\n  return &lt;main&gt;\n    &lt;label&gt;Dung lượng&lt;input value={kb} onChange={e=&gt;setValue(Number(e.target.value))} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> 180 → \"Đạt\". 200 → \"Đạt\". 220 → \"Vượt\".</p><p><b>Sửa nhầm:</b> viết cứng \"Vượt\": bản dựng nhỏ cũng bị chặn. Còn dùng <code>&lt;</code> thay <code>&lt;=</code> thì đúng 200 bị loại; hãy tự thử số ở ranh giới.</p><p>Ngân sách dung lượng chỉ có giá trị khi máy kiểm tự <b>làm đỏ</b> bản dựng, không phải in một dòng chữ để người đọc. Cũng phải chốt đang đo gì: byte thô hay đã nén, tính một tệp hay tổng, KB (1000) hay KiB (1024). Đổi cách đo giữa hai lần thì con số không so được. Bài thứ ba đo tổng byte thô của các tệp JavaScript, ngưỡng <code>240*1024</code>, vì React 19 dựng xong đã khoảng 218 KiB.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đạt",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Đạt",
+              "vi": "Chữ p Đạt"
+            }
+          },
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Vượt",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "220"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type 220 input → Text p Vượt",
+              "vi": "Gõ 220 input → Chữ p Vượt"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed success badge fails the oversized report.|||Nhãn đạt cố định trượt báo cáo quá lớn."
+        },
+        {
+          "loi": "When React calls App again, it reads 220 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Vượt.|||Khi React gọi lại App, hàm đọc 220 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Vượt."
+        }
+      ]
+    },
+    {
+      "title": "Production flags and bundle budgets",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Production flags and bundle budgets</b> · Code reading</p><h4>Situation</h4>\n<p>A build report labels an oversized bundle as acceptable. The team misses a regression.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>Development mode is true. The mock branch runs.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Đọc cờ production và ngân sách gói</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Báo cáo ghi gói quá lớn vẫn đạt. Nhóm bỏ sót lỗi tăng dung lượng.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Chế độ phát triển là true. Nhánh dữ liệu giả chạy.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "Development mode is true.|||Chế độ phát triển là true.",
+      "outputSpec": "The mock branch runs.|||Nhánh dữ liệu giả chạy.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "Development mode is true.|||Chế độ phát triển là true.",
+          "output": "The mock branch runs.|||Nhánh dữ liệu giả chạy.",
+          "explanation": "A KiB contains 1024 bytes. Comparing raw bytes with a KiB budget would flag the wrong threshold.|||Một KiB gồm 1024 byte. So byte thô với ngân sách KiB sẽ dùng nhầm ngưỡng."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the build mode first. A production bundle should not start development mocks. These fixtures show a flag and a byte budget.|||Bạn xem chế độ dựng trước. Bản production không nên khởi động dữ liệu giả phát triển. Hai mẫu minh họa cờ và ngân sách byte.",
+        "The development branch is disabled. A dynamic import inside that branch can be omitted from the production bundle.|||Nhánh phát triển tắt. Import động trong nhánh ấy có thể được loại khỏi gói production."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 d real / real\nq2 b 200 / 200\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>dev</code> is false, so <code>'real'</code>.</p><ul><li>\"mock\" reads the condition backwards.</li><li>\"both\" assumes a ternary runs both branches.</li><li>\"none\" assumes false does nothing; the branch after <code>:</code> still runs.</li></ul><p>Question 2: 204800 / 1024 = <b>200</b> KiB.</p><ul><li>\"204.8\" divides by 1000: that is KB.</li><li>\"20\" is off by a digit, \"204800\" is still bytes.</li></ul><p>Two release matters. Vite replaces <code>import.meta.env.DEV</code> with the constant <code>false</code> at build time, so the bundler sees a branch that never runs and drops it, together with the <code>import()</code> inside. That only happens for a <b>dynamic</b> import inside the branch; a static <code>import</code> at the top of a file always ships. And when setting a limit, state the unit: confusing KB with KiB is about a 2.4% difference.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>dev</code> false nên chọn <code>'real'</code>.</p><ul><li>\"mock\" đọc ngược điều kiện.</li><li>\"both\" tưởng toán tử ba ngôi chạy cả hai nhánh.</li><li>\"none\" tưởng false thì không làm gì; nhánh sau dấu <code>:</code> vẫn chạy.</li></ul><p>Câu 2: 204800 / 1024 = <b>200</b> KiB.</p><ul><li>\"204.8\" chia cho 1000: đó là KB.</li><li>\"20\" lệch một chữ số, \"204800\" vẫn là byte.</li></ul><p>Hai việc của bản phát hành. Vite thay <code>import.meta.env.DEV</code> bằng hằng <code>false</code> lúc build, nên trình đóng gói thấy nhánh không bao giờ chạy và bỏ nó, kèm cả <code>import()</code> bên trong. Điều đó chỉ xảy ra với import <b>động</b> nằm trong nhánh; <code>import</code> tĩnh ở đầu tệp luôn vào gói. Còn khi đặt ngưỡng, ghi rõ đơn vị: lẫn KB với KiB là lệch khoảng 2,4%.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const dev=false;\ndev?'mock':'real'</code></pre><p>Which implementation starts in production? / Production khởi động bản nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "both / both"
+              },
+              {
+                "ma": "b",
+                "noiDung": "none / none"
+              },
+              {
+                "ma": "c",
+                "noiDung": "mock / mock"
+              },
+              {
+                "ma": "d",
+                "noiDung": "real / real"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The development branch is disabled. A dynamic import inside that branch can be omitted from the production bundle. / Nhánh phát triển tắt. Import động trong nhánh ấy có thể được loại khỏi gói production.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const bytes=204800;\nbytes/1024</code></pre><p>How many KiB does the file occupy? / Tệp chiếm bao nhiêu KiB?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "20 / 20"
+              },
+              {
+                "ma": "b",
+                "noiDung": "200 / 200"
+              },
+              {
+                "ma": "c",
+                "noiDung": "204.8 / 204.8"
+              },
+              {
+                "ma": "d",
+                "noiDung": "204800 / 204800"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>A KiB contains 1024 bytes. Comparing raw bytes with a KiB budget would flag the wrong threshold. / Một KiB gồm 1024 byte. So byte thô với ngân sách KiB sẽ dùng nhầm ngưỡng.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed success badge fails the oversized report.|||Nhãn đạt cố định trượt báo cáo quá lớn."
+        },
+        {
+          "loi": "Change the first input to check your prediction. Development mode is true. The mock branch runs. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Chế độ phát triển là true. Nhánh dữ liệu giả chạy. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Exclude development mocks from a Vite build",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 19,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Exclude development mocks from a Vite build</b> · Local lab</p><h4>Situation</h4>\n<p>The release team finds a mock worker marker in the production output. The entry file imports the mock unconditionally.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>index.html</code> The HTML page that loads the app.</p>\n<p><code>src/main.jsx</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/mock.js</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Write the most important review comment in one sentence before editing. Point to the failing behavior and give a case the author can reproduce.</li><li>Load the local mock only in Vite development mode.</li><li>Run the build check for the marker and the 240 KiB budget. React DOM alone takes most of it.</li></ol>\n<h4>Example action and result</h4>\n<p>The team runs npm test. The build check finds no mock marker and stays within budget.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Loại dữ liệu giả khỏi bản dựng Vite</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Nhóm phát hành thấy dấu hiệu worker giả trong bản dựng production. Tệp đầu vào import bản giả vô điều kiện.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>index.html</code> Trang HTML nạp mã của ứng dụng.</p>\n<p><code>src/main.jsx</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/mock.js</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Trước khi sửa, bạn viết một câu góp ý quan trọng nhất. Chỉ ra hành vi sai rồi nêu ca tác giả có thể tái hiện.</li><li>Chỉ tải bản giả cục bộ ở chế độ phát triển Vite.</li><li>Chạy kiểm bản dựng để dò dấu hiệu và ngưỡng 240 KiB. Riêng React DOM đã chiếm phần lớn.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhóm chạy npm test. Bộ kiểm không thấy dấu hiệu giả và dung lượng trong giới hạn.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The team runs npm test.|||Nhóm chạy npm test.",
+      "outputSpec": "The build check finds no mock marker and stays within budget.|||Bộ kiểm không thấy dấu hiệu giả và dung lượng trong giới hạn.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The team runs npm test.|||Nhóm chạy npm test.",
+          "output": "The build check finds no mock marker and stays within budget.|||Bộ kiểm không thấy dấu hiệu giả và dung lượng trong giới hạn.",
+          "explanation": "The local mock records a distinctive marker. The build check reads every emitted JavaScript file, including any separate chunks.|||Bản giả cục bộ ghi dấu hiệu riêng. Bộ kiểm đọc mọi tệp JavaScript được xuất, kể cả gói tách riêng."
+        }
+      ],
+      "hintsJson": [
+        "Start with the import in main.jsx. A top-level side effect can execute before the application checks its mode.|||Bạn xem import trong main.jsx trước. Tác dụng phụ ở đầu tệp có thể chạy trước khi ứng dụng kiểm chế độ.",
+        "Vite replaces import.meta.env.DEV during the build. The production value is false, so a guarded dynamic import can be removed.|||Vite thay import.meta.env.DEV khi dựng. Giá trị production là false nên import động có điều kiện có thể được loại bỏ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vite build && vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"vite\": \"6.3.5\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  return <h1>Kho</h1>;\n}\n"
+        },
+        {
+          "name": "index.html",
+          "language": "html",
+          "code": "<!doctype html><html lang=\"vi\"><title>Kho</title><div id=\"root\"></div><script type=\"module\" src=\"/src/main.jsx\"></script></html>\n"
+        },
+        {
+          "name": "src/main.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {createRoot} from 'react-dom/client';\nimport App from './App.jsx';\nimport './mock.js';\ncreateRoot(document.getElementById('root')).render(<App />);\n"
+        },
+        {
+          "name": "src/mock.js",
+          "language": "javascript",
+          "code": "window.mode='MOCK_WORKER_ACTIVE';\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {readFileSync,readdirSync} from 'node:fs';\ntest('production assets',()=>{\n  const files=readdirSync('dist/assets').filter(x=>x.endsWith('.js'));\n  const chunks=files.map(x=>readFileSync('dist/assets/'+x));\n  expect(chunks.length).toBeGreaterThan(0);\n  expect(chunks.map(x=>x.toString()).join('')).not.toContain('MOCK_WORKER_ACTIVE');\n  expect(chunks.reduce((n,x)=>n+x.length,0)).toBeLessThanOrEqual(240*1024);\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vite build && vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"vite\": \"6.3.5\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  return <h1>Kho</h1>;\n}\n"
+        },
+        {
+          "name": "index.html",
+          "language": "html",
+          "code": "<!doctype html><html lang=\"vi\"><title>Kho</title><div id=\"root\"></div><script type=\"module\" src=\"/src/main.jsx\"></script></html>\n"
+        },
+        {
+          "name": "src/main.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {createRoot} from 'react-dom/client';\nimport App from './App.jsx';\nif(import.meta.env.DEV) import('./mock.js');\ncreateRoot(document.getElementById('root')).render(<App />);\n"
+        },
+        {
+          "name": "src/mock.js",
+          "language": "javascript",
+          "code": "window.mode='MOCK_WORKER_ACTIVE';\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {readFileSync,readdirSync} from 'node:fs';\ntest('production assets',()=>{\n  const files=readdirSync('dist/assets').filter(x=>x.endsWith('.js'));\n  const chunks=files.map(x=>readFileSync('dist/assets/'+x));\n  expect(chunks.length).toBeGreaterThan(0);\n  expect(chunks.map(x=>x.toString()).join('')).not.toContain('MOCK_WORKER_ACTIVE');\n  expect(chunks.reduce((n,x)=>n+x.length,0)).toBeLessThanOrEqual(240*1024);\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The string <code>MOCK_WORKER_ACTIVE</code> is in the production build. <code>import './mock.js'</code> is a static import: the bundler must include it, used or not.</p><p>Switch to a dynamic import inside a development-only branch:</p><pre><code>if(import.meta.env.DEV) import('./mock.js');</code></pre><pre><code>import React from 'react';\nimport {createRoot} from 'react-dom/client';\nimport App from './App.jsx';\nif(import.meta.env.DEV) import('./mock.js');\ncreateRoot(document.getElementById('root')).render(&lt;App /&gt;);</code></pre><p><b>Trace it:</b> <code>npm test</code> runs <code>vite build</code> first. <code>DEV</code> becomes <code>false</code>, the branch is cut and no file contains the mock. The test reads every <code>.js</code> in <code>dist/assets</code>: no marker, total at most 204800 bytes. Under the <code>vite</code> dev server <code>DEV</code> is true and the mock loads.</p><p><b>Wrong fix:</b> <code>import.meta.env.PROD</code>: reversed, production loads the mock and development does not.</p><p>The <code>import()</code> is not awaited, so <code>render</code> runs before the mock finishes loading; a mock that intercepts network calls must be awaited before rendering. Running <code>vitest</code> alone without building reads a stale <code>dist</code>. The limit measures uncompressed bytes of JavaScript only. This runs on your machine.</p><p><b>Review comment</b> · Guarding only a render call leaves the unconditional mock import in the bundle. The marker check catches this.</p>",
+      "solutionExplanationHtmlVi": "<p>Chuỗi <code>MOCK_WORKER_ACTIVE</code> nằm trong bản production. <code>import './mock.js'</code> là import tĩnh: trình đóng gói buộc phải đưa vào, dù có dùng hay không.</p><p>Đổi sang import động trong nhánh chỉ có ở chế độ phát triển:</p><pre><code>if(import.meta.env.DEV) import('./mock.js');</code></pre><pre><code>import React from 'react';\nimport {createRoot} from 'react-dom/client';\nimport App from './App.jsx';\nif(import.meta.env.DEV) import('./mock.js');\ncreateRoot(document.getElementById('root')).render(&lt;App /&gt;);</code></pre><p><b>Chạy tay:</b> <code>npm test</code> chạy <code>vite build</code> trước. <code>DEV</code> thành <code>false</code>, nhánh bị cắt, không có tệp nào chứa mock. Test đọc mọi <code>.js</code> trong <code>dist/assets</code>: không thấy dấu hiệu, tổng không quá 204800 byte. Còn <code>vite</code> dev thì <code>DEV</code> true, mock được tải.</p><p><b>Sửa nhầm:</b> <code>import.meta.env.PROD</code>: đảo ngược, production tải mock còn lúc phát triển thì không.</p><p><code>import()</code> không được chờ, nên <code>render</code> chạy trước khi mock nạp xong; bản giả chặn mạng thật thì phải <code>await</code> rồi mới render. Test đọc <code>dist</code> cũ nếu bạn chạy thẳng <code>vitest</code> mà quên build. Ngưỡng đo byte chưa nén, chỉ tính JavaScript. Đề chạy trên máy bạn.</p><p><b>Góp ý mẫu</b> · Chỉ đặt điều kiện cho render vẫn để import giả trong gói. Kiểm dấu hiệu phát hiện lỗi này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Guarding only a render call leaves the unconditional mock import in the bundle. The marker check catches this.|||Chỉ đặt điều kiện cho render vẫn để import giả trong gói. Kiểm dấu hiệu phát hiện lỗi này."
+        },
+        {
+          "loi": "Guard the import and keep the ordinary render outside the branch. The test also sums the uncompressed JavaScript byte counts.|||Bạn đặt điều kiện cho import và giữ render thường ngoài nhánh. Test cộng thêm số byte JavaScript chưa nén."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+=== 1
+[vi]
+Người khác vừa đặt mất giờ, khách lại đọc "Lỗi" như thể mạng hỏng. `result` không phân biệt mã phản hồi.
+
+Mã **409 Conflict** nghĩa là yêu cầu hợp lệ nhưng đụng với trạng thái hiện tại của máy chủ: giờ đã có người giữ. Đó là lỗi khách tự xử lý được, nên có câu riêng.
+
+[code]
+
+**Chạy tay:** `status` 500 → "Lỗi". "Nhận phản hồi": 409 → "Giờ đã hết".
+
+**Sửa nhầm:** luôn hiện "Giờ đã hết". Máy chủ sập mà bảo khách chọn giờ khác, họ sẽ thử hết giờ này tới giờ khác vô ích.
+
+Thông báo tốt trả lời "tôi làm gì tiếp": 409 thì chọn giờ khác, 500 thì thử lại sau, 401 thì đăng nhập lại. Phân nhánh theo **mã**, đừng theo câu chữ máy chủ gửi về vì câu chữ đổi được. Trong `fetch`, nhớ rằng 409 không làm promise bị từ chối; phải tự đọc `response.status`.
+[en]
+Someone else took the slot, and the customer reads "Lỗi" as if the network had failed. `result` does not distinguish response codes.
+
+**409 Conflict** means the request was valid but clashes with the server's current state: the slot is taken. The customer can act on that, so it deserves its own message.
+
+[code]
+
+**Trace it:** `status` 500 → "Lỗi". "Nhận phản hồi": 409 → "Giờ đã hết".
+
+**Wrong fix:** always showing "Giờ đã hết". With the server down you tell the customer to choose another time, and they try slot after slot for nothing.
+
+A good message answers "what do I do next": on 409 pick another time, on 500 try later, on 401 sign in again. Branch on the **code**, not on the server's wording, which can change. With `fetch`, remember that 409 does not reject the promise; read `response.status` yourself.
+=== 2
+[vi]
+Câu 1: `filter(t => t !== '9')` giữ những giờ khác 9, còn `['11']`; `join()` thành `11`.
+
+- "9" đọc điều kiện ngược.
+- "9,11" tưởng `filter` không bỏ gì.
+- "none" tưởng cả danh sách bị xoá.
+
+Câu 2: `['11'].includes('9')` là `false`.
+
+- "true" tưởng lựa chọn đã bấm thì còn hiệu lực.
+- "9", "11" trả giá trị thay vì đúng sai.
+
+Đó là hai bước phải làm sau một lần 409: làm mới danh sách giờ **và** xét lại lựa chọn đang giữ. Chỉ làm bước một, màn hình không còn nút 9 giờ nhưng state vẫn nhớ '9', nút "Đặt" vẫn sáng và gửi đi một giờ đã biết là hết. Dữ liệu từ máy chủ đổi thì mọi state tham chiếu tới nó đều đáng kiểm lại.
+[en]
+Question 1: `filter(t => t !== '9')` keeps times other than 9, leaving `['11']`; `join()` gives `11`.
+
+- "9" reads the condition backwards.
+- "9,11" assumes `filter` removes nothing.
+- "none" assumes the whole list is cleared.
+
+Question 2: `['11'].includes('9')` is `false`.
+
+- "true" assumes a clicked choice stays valid.
+- "9", "11" return values instead of a boolean.
+
+These are the two steps after a 409: refresh the list of times **and** re-examine the held choice. Do only the first and the 9 o'clock button disappears while state still remembers '9', "Đặt" stays enabled and sends a slot known to be gone. When server data changes, every state referring to it needs checking.
+=== 3
+[vi]
+Sau 409, giờ 09:00 vẫn nằm đó, vẫn được chọn; bấm "Đặt" nữa lại gửi đúng giờ đã hết. Nhánh lỗi mới chỉ có chú thích.
+
+Ba việc, theo thứ tự nào cũng được vì cùng một đợt: bỏ giờ khỏi danh sách, xoá lựa chọn, nói cho khách biết. Xoá lựa chọn làm `disabled={!slot}` khoá nút ngay.
+
+```
+set(old=>old.filter(x=>x!==slot));
+select('');
+say('Giờ đã hết');
+```
+
+[code]
+
+**Chạy tay:** chọn 09:00, "Đặt": 409 → nút 09:00 mất, "Đặt" khoá. Chọn 11:00, "Đặt": 200 → "Đã đặt".
+
+**Lỗi hay mắc:** lọc giờ mà quên `select('')`: nút 09:00 biến mất nhưng "Đặt" vẫn bấm được với giá trị cũ. Hoặc báo "Đã đặt" ở cả hai nhánh.
+
+`slot` trong hàm lọc là giá trị của lượt bấm này nên `select('')` sau đó không làm hỏng phép lọc. Trong bài `book` trả ngay; gọi mạng thật thì thêm trạng thái đang gửi, khoá nút, và hỏi lại máy chủ danh sách giờ thay vì chỉ tự lọc. Đề chạy trên máy bạn.
+[en]
+After a 409 the 09:00 slot is still listed and still selected; pressing "Đặt" again sends the slot that is gone. The error branch holds only a comment.
+
+Three things, in any order since they batch together: remove the slot, clear the selection, tell the customer. Clearing the selection makes `disabled={!slot}` lock the button at once.
+
+```
+set(old=>old.filter(x=>x!==slot));
+select('');
+say('Giờ đã hết');
+```
+
+[code]
+
+**Trace it:** pick 09:00, "Đặt": 409 → the 09:00 button goes, "Đặt" locks. Pick 11:00, "Đặt": 200 → "Đã đặt".
+
+**Common mistake:** filtering but forgetting `select('')`: the button disappears while "Đặt" still works with the old value. Or showing "Đã đặt" in both branches.
+
+`slot` inside the filter is this click's value, so the later `select('')` does not disturb it. Here `book` returns at once; with a real network add a sending state, lock the button, and refetch the slots rather than only filtering locally. This runs on your machine.

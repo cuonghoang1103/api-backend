@@ -1,0 +1,41 @@
+=== 1
+[vi]
+Ba chặng nằm ở ba tệp; đi từng cái.
+
+**Bộ lọc.** Trong `App`, khi lọc gấp thì `query.set('urgent','1')`, không thì chuỗi rỗng và hiện "Tất cả". `Queue` nhận `urgent` và lọc: `!urgent || t.urgent` (không lọc thì lấy hết).
+
+**Phiếu đang duyệt.** `s` và `dispatch` đi qua `Desk.Provider`. Lựa chọn nằm trong reducer, không nằm trong `Queue`, nên dòng bị ẩn không làm mất nó.
+
+**Luật duyệt.** `select` trả `stage:'Mới'`; `approve` chỉ khi `'Đã kiểm'`.
+
+```
+if(action.type==='approve' && s.stage==='Đã kiểm'){
+```
+
+[code]
+
+**Chạy tay:** chọn B2, "Kiểm": "B2 · Đã kiểm". "Đổi bộ lọc": danh sách còn A1, bảng duyệt vẫn B2. Chọn A1: "A1 · Mới". "Duyệt" ngay: không đổi.
+
+**Lỗi hay mắc:** đặt `urgent=0` (chuỗi truy vấn sai dù danh sách đúng); đưa bộ lọc vào chung reducer rồi `select` vô tình xoá nó; xoá lựa chọn khi phiếu bị lọc.
+
+Hai state tách nhau vì chúng đổi vì lý do khác nhau: bộ lọc là cách **xem**, phiếu duyệt là **công việc đang làm**. `value={{s,dispatch}}` tạo object mới mỗi lần `App` vẽ; bảng nhỏ thế này không sao, lớn hơn thì cân nhắc `useMemo`.
+[en]
+The three stages live in three files; take them one at a time.
+
+**Filter.** In `App`, when filtering urgent, `query.set('urgent','1')`; otherwise the string is empty and shows "Tất cả". `Queue` receives `urgent` and filters with `!urgent || t.urgent` (no filter keeps everything).
+
+**Ticket under review.** `s` and `dispatch` travel through `Desk.Provider`. The selection lives in the reducer, not in `Queue`, so hiding its row does not lose it.
+
+**Approval rule.** `select` returns `stage:'Mới'`; `approve` only from `'Đã kiểm'`.
+
+```
+if(action.type==='approve' && s.stage==='Đã kiểm'){
+```
+
+[code]
+
+**Trace it:** select B2, "Kiểm": "B2 · Đã kiểm". "Đổi bộ lọc": the list shows A1 only, the panel stays on B2. Select A1: "A1 · Mới". "Duyệt" at once: unchanged.
+
+**Common mistakes:** setting `urgent=0` (wrong query string although the list is right); putting the filter in the same reducer so `select` wipes it; clearing the selection when its ticket is filtered out.
+
+The two states are separate because they change for different reasons: the filter is a way of **viewing**, the review is **work in progress**. `value={{s,dispatch}}` creates a new object on each `App` render; fine at this size, consider `useMemo` when larger.

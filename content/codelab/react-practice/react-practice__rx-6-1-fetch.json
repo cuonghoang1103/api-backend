@@ -1,0 +1,914 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-6-1-fetch",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-6-1-fetch"
+  },
+  "exercises": [
+    {
+      "title": "Recognizing the HTTP success range",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Recognizing the HTTP success range</b> · Warm-up</p><h4>Situation</h4>\n<p>A developer checks status codes before fetching station data. A missing endpoint appears to be successful.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Classify each supplied HTTP status using Response.ok. Show Thành công or Lỗi in the paragraph.</li></ol>\n<h4>Example action and result</h4>\n<p>The reviewer selects 404. The paragraph reports Lỗi.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Nhận biết mã HTTP thành công</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Lập trình viên kiểm mã trạng thái trước khi tải dữ liệu bến. Một địa chỉ không tồn tại lại được báo thành công.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn dùng Response.ok để phân loại mã HTTP mẫu. Đoạn văn phải ghi “Thành công” hoặc “Lỗi”.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người duyệt bấm “404”. Đoạn văn báo “Lỗi”.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The reviewer selects 404.|||Người duyệt bấm “404”.",
+      "outputSpec": "The paragraph reports Lỗi.|||Đoạn văn báo “Lỗi”.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The reviewer selects 404.|||Người duyệt bấm “404”.",
+          "output": "The paragraph reports Lỗi.|||Đoạn văn báo “Lỗi”.",
+          "explanation": "Read the initial 200 result and compare it with 404. The first is successful and the second reports the requested resource was missing.|||Bạn so kết quả lúc mở trang với mã 404. Mã đầu báo thành công còn mã sau báo không tìm thấy tài nguyên."
+        }
+      ],
+      "hintsJson": [
+        "Look at the assignment to ok first. The buttons update the numeric status correctly, so the likely error is in the classification. Each render constructs a local response without a network request.|||Bạn xem phép gán cho ok trước. Hai nút đã cập nhật mã trạng thái đúng nên lỗi nhiều khả năng nằm ở phép phân loại. Mỗi lần render tạo phản hồi cục bộ mà không gửi yêu cầu qua mạng.",
+        "Use the browser property that classifies HTTP status codes from 200 through 299. The paragraph can then read the resulting boolean directly.|||Bạn dùng thuộc tính trình duyệt để phân loại mã từ 200 đến 299. Đoạn văn có thể đọc trực tiếp giá trị đúng sai nhận được."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [status,setStatus]=React.useState(200);\n  const ok = true;\n  return <main>\n    <button onClick={()=>setStatus(404)}>404</button>\n    <button onClick={()=>setStatus(204)}>204</button>\n    <p>{ok?'Thành công':'Lỗi'}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [status,setStatus]=React.useState(200);\n  const ok = new Response(null,{status}).ok;\n  return <main>\n    <button onClick={()=>setStatus(404)}>404</button>\n    <button onClick={()=>setStatus(204)}>204</button>\n    <p>{ok?'Thành công':'Lỗi'}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Pressing \"404\" still says \"Thành công\". <code>const ok = true</code> looks at no status at all.</p><p>The browser's <code>Response</code> already has an <code>ok</code> property: <code>true</code> for codes 200 through 299. The exercise builds a fake <code>Response</code> with the chosen status and asks it.</p><pre><code>export default function App(){\n  const [status,setStatus]=React.useState(200);\n  const ok = new Response(null,{status}).ok;\n  return &lt;main&gt;\n    &lt;button onClick={()=&gt;setStatus(404)}&gt;404&lt;/button&gt;\n    &lt;button onClick={()=&gt;setStatus(204)}&gt;204&lt;/button&gt;\n    &lt;p&gt;{ok?'Thành công':'Lỗi'}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> 200 → <code>ok</code> true, \"Thành công\". Press 404: <code>ok</code> false, \"Lỗi\". Press 204 (\"success, no content\"): <code>ok</code> true.</p><p><b>Wrong fix:</b> <code>status === 200</code>. The first two buttons still work; 204 shows \"Lỗi\". Success is <b>a whole range</b>; 201 (created) and 204 are common in real APIs.</p><p>What surprises newcomers most: <code>fetch</code> does <b>not</b> throw when the server answers 404 or 500. The promise rejects only when no response arrives (network down, blocked by CORS, aborted). So check <code>response.ok</code> after every <code>fetch</code>; the \"empty station\" exercise later shows what happens when you forget.</p>",
+      "solutionExplanationHtmlVi": "<p>Bấm \"404\" mà vẫn \"Thành công\". <code>const ok = true</code> không xem mã nào cả.</p><p><code>Response</code> của trình duyệt đã có sẵn thuộc tính <code>ok</code>: <code>true</code> khi mã nằm trong khoảng 200 đến 299. Bài tạo một <code>Response</code> giả với mã đang chọn để hỏi nó.</p><pre><code>export default function App(){\n  const [status,setStatus]=React.useState(200);\n  const ok = new Response(null,{status}).ok;\n  return &lt;main&gt;\n    &lt;button onClick={()=&gt;setStatus(404)}&gt;404&lt;/button&gt;\n    &lt;button onClick={()=&gt;setStatus(204)}&gt;204&lt;/button&gt;\n    &lt;p&gt;{ok?'Thành công':'Lỗi'}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> 200 → <code>ok</code> true, \"Thành công\". Bấm 404: <code>ok</code> false, \"Lỗi\". Bấm 204 (\"thành công, không có nội dung\"): <code>ok</code> true.</p><p><b>Sửa nhầm:</b> <code>status === 200</code>. Hai nút đầu vẫn đúng, nút 204 báo \"Lỗi\". Thành công là <b>cả một dải mã</b>; 201 (đã tạo) và 204 đều gặp thường xuyên ở API thật.</p><p>Điều dễ bất ngờ nhất với người mới: <code>fetch</code> <b>không</b> ném lỗi khi máy chủ trả 404 hay 500. Promise chỉ bị từ chối khi không nhận được phản hồi (mất mạng, CORS chặn, bị huỷ). Vì vậy sau mỗi <code>fetch</code> phải tự kiểm <code>response.ok</code>; bài \"bến trống\" phía sau là hậu quả khi quên.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Thành công",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Thành công",
+              "vi": "Chữ p Thành công"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Lỗi",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p Lỗi",
+              "vi": "Bấm button → Chữ p Lỗi"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Thành công",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Text p Thành công",
+              "vi": "Bấm button #2 → Chữ p Thành công"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking only for 200 fails the hidden 204 case because that response is successful despite having no content.|||Nếu chỉ nhận 200, ca ẩn kiểm 204 sẽ trượt vì phản hồi này thành công dù không có nội dung."
+        },
+        {
+          "loi": "An HTTP success status can contain an empty body. A status of 204 still belongs to the successful range for this preview.|||Phản hồi thành công có thể có phần thân rỗng. Mã 204 vẫn thuộc nhóm thành công trong bản xem trước."
+        }
+      ]
+    },
+    {
+      "title": "HTTP errors and late responses",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>HTTP errors and late responses</b> · Code reading</p><h4>Situation</h4>\n<p>A dispatcher reads arrivals from a Spring Boot endpoint. Responses can arrive in a different order from the requests.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The reviewer changes the input in a separate test. A response with status 200 has ok set to true.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Lỗi HTTP và phản hồi đến muộn</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Điều phối viên đọc dữ liệu từ Spring Boot. Phản hồi có thể đến khác thứ tự gửi.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người duyệt thay đầu vào trong một phép thử riêng. Với mã 200, thuộc tính ok có giá trị true.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+      "outputSpec": "A response with status 200 has ok set to true.|||Với mã 200, thuộc tính ok có giá trị true.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+          "output": "A response with status 200 has ok set to true.|||Với mã 200, thuộc tính ok có giá trị true.",
+          "explanation": "Cancelling one controller changes only its signal. A replacement request needs a new controller.|||Hủy một bộ điều khiển chỉ đổi tín hiệu của nó. Yêu cầu tiếp theo cần bộ điều khiển mới."
+        }
+      ],
+      "hintsJson": [
+        "A request can complete with an HTTP response even when its status indicates failure. A separate cancellation signal belongs to a specific request rather than the whole screen.|||Một yêu cầu có thể nhận phản hồi HTTP dù mã trạng thái báo lỗi. Tín hiệu hủy riêng thuộc về một yêu cầu cụ thể, không áp dụng cho cả màn hình.",
+        "A completed HTTP response can carry a failure status. The ok property is false for a 404 response.|||Máy chủ có thể trả phản hồi HTTP lỗi dù kết nối đã hoàn tất. Thuộc tính ok của phản hồi 404 là false."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 a false 404 / false 404\nq2 c true, false / true, false\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>new Response('{}', {status:404})</code> is a complete response with a body, just with an error code. <code>ok</code> is true only for 200–299, so <code>false</code>, and <code>status</code> is <code>404</code>.</p><ul><li>\"true 404\" assumes a body means success.</li><li>\"true 200\", \"false 200\" assume the default 200 beats the value passed in.</li></ul><p>Question 2: every <code>AbortController</code> has its own <code>signal</code>. <code>a.abort()</code> flips only <code>a.signal.aborted</code>; <code>b</code> is unrelated: <code>true, false</code>.</p><ul><li>\"true, true\" treats <code>abort</code> as a global switch.</li><li>\"false, false\" assumes aborting works only while a <code>fetch</code> is running.</li><li>\"false, true\" picks the wrong controller.</li></ul><p>When calling APIs, create a new controller per load. An aborted controller stays aborted forever; reusing it for the next request makes that <code>fetch</code> reject immediately.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>new Response('{}', {status:404})</code> là một phản hồi hoàn chỉnh, có thân, chỉ là mã lỗi. <code>ok</code> chỉ đúng với 200–299 nên <code>false</code>, <code>status</code> là <code>404</code>.</p><ul><li>\"true 404\" tưởng có thân là thành công.</li><li>\"true 200\", \"false 200\" tưởng mã mặc định 200 thắng cấu hình truyền vào.</li></ul><p>Câu 2: mỗi <code>AbortController</code> có một <code>signal</code> riêng. <code>a.abort()</code> chỉ lật <code>a.signal.aborted</code>, <code>b</code> không liên quan: <code>true, false</code>.</p><ul><li>\"true, true\" tưởng <code>abort</code> là công tắc chung.</li><li>\"false, false\" tưởng huỷ chỉ có hiệu lực khi đang có <code>fetch</code> chạy.</li><li>\"false, true\" nhầm bộ điều khiển.</li></ul><p>Ứng dụng khi gọi API: mỗi lượt tải tạo một controller mới. Một controller đã <code>abort</code> thì ở trạng thái huỷ mãi; dùng lại nó cho lượt sau, <code>fetch</code> bị từ chối ngay lập tức.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const r=new Response('{}',{status:404});\nString(r.ok)+' '+r.status</code></pre><p>What does the response report? / Đối tượng phản hồi báo gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "false 404 / false 404"
+              },
+              {
+                "ma": "b",
+                "noiDung": "true 404 / true 404"
+              },
+              {
+                "ma": "c",
+                "noiDung": "true 200 / true 200"
+              },
+              {
+                "ma": "d",
+                "noiDung": "false 200 / false 200"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>A completed HTTP response can carry a failure status. The ok property is false for a 404 response. / Máy chủ có thể trả phản hồi HTTP lỗi dù kết nối đã hoàn tất. Thuộc tính ok của phản hồi 404 là false.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const a=new AbortController();\nconst b=new AbortController();\na.abort();\n[a.signal.aborted,b.signal.aborted].join(', ')</code></pre><p>Which signals are cancelled? / Tín hiệu nào đã bị hủy?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "false, true / false, true"
+              },
+              {
+                "ma": "b",
+                "noiDung": "false, false / false, false"
+              },
+              {
+                "ma": "c",
+                "noiDung": "true, false / true, false"
+              },
+              {
+                "ma": "d",
+                "noiDung": "true, true / true, true"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Cancelling one controller changes only its signal. A replacement request needs a new controller. / Hủy một bộ điều khiển chỉ đổi tín hiệu của nó. Yêu cầu tiếp theo cần bộ điều khiển mới.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "An HTTP failure and a cancelled request have different consequences. A failure might require an error message, whereas a superseded request should leave the new station alone. The result belongs to its own request.|||Lỗi HTTP và yêu cầu đã hủy có hậu quả khác nhau. Khi lỗi, ứng dụng có thể cần báo cho người dùng. Yêu cầu cũ không được làm đổi bến mới."
+        },
+        {
+          "loi": "A response with status 200 has ok set to true.|||Với mã 200, thuộc tính ok có giá trị true."
+        }
+      ]
+    },
+    {
+      "title": "A 503 response appears as an empty station",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Bug report",
+        "debugging"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "debugging",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A 503 response appears as an empty station</b> · Bug report</p><h4>Situation</h4>\n<p>The dispatcher reports “I see an empty result and no retry button.” The network panel reports 503 for the middle station. The old client still parses the error body.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> Page entry point.</p>\n<p><code>src/components/Loader.jsx</code> The Loader component, part of the screen.</p>\n<p><code>src/components/Panel.jsx</code> The Panel component, part of the screen.</p>\n<p><code>src/components/Client.jsx</code> The Client component, part of the screen.</p>\n\n<h4>What to do</h4>\n<ol><li>Reject unsuccessful responses before reading JSON. Keep loading, failure, retry and empty states distinct.</li><li>Switching stations must cancel the previous request.</li></ol>\n<h4>Example action and result</h4>\n<p>The dispatcher selects Giữa and retries. The page eventually shows Bến giữa.</p>\n<h4>Notes</h4>\n<p>Use the supplied mock responses. A and B have different delays. C returns 503 once, then succeeds. D is empty. Keep the AbortSignal guard because the mock delivers late responses even after cancellation.</p>",
+      "problemHtmlVi": "<p><b>Phản hồi 503 bị hiểu nhầm là bến trống</b> · Báo lỗi</p><h4>Tình huống</h4>\n<p>Điều phối viên báo “Tôi thấy kết quả trống và không có nút thử lại”. Bảng Network ghi mã 503 ở bến giữa. Mã cũ vẫn đọc phần thân báo lỗi.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Điểm vào của trang.</p>\n<p><code>src/components/Loader.jsx</code> Component Loader, một phần của giao diện.</p>\n<p><code>src/components/Panel.jsx</code> Component Panel, một phần của giao diện.</p>\n<p><code>src/components/Client.jsx</code> Component Client, một phần của giao diện.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chặn phản hồi lỗi trước khi đọc JSON. Giao diện phải phân biệt đang tải, lỗi, thử lại và dữ liệu rỗng.</li><li>Khi đổi bến, chương trình phải hủy yêu cầu cũ.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Điều phối viên chọn “Giữa” rồi bấm “Thử lại”. Sau lần thử lại, màn hình hiện “Bến giữa”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn dùng phản hồi giả có sẵn. A và B có độ trễ khác nhau. C trả 503 lần đầu rồi thành công. D trả dữ liệu trống. Hãy giữ kiểm tra AbortSignal vì máy giả vẫn trả phản hồi muộn sau khi hủy.</p>",
+      "inputSpec": "The dispatcher selects Giữa and retries.|||Điều phối viên chọn “Giữa” rồi bấm “Thử lại”.",
+      "outputSpec": "The page eventually shows Bến giữa.|||Sau lần thử lại, màn hình hiện “Bến giữa”.",
+      "constraints": "Use the supplied mock responses. A and B have different delays. C returns 503 once, then succeeds. D is empty. Keep the AbortSignal guard because the mock delivers late responses even after cancellation.|||Bạn dùng phản hồi giả có sẵn. A và B có độ trễ khác nhau. C trả 503 lần đầu rồi thành công. D trả dữ liệu trống. Hãy giữ kiểm tra AbortSignal vì máy giả vẫn trả phản hồi muộn sau khi hủy.",
+      "examplesJson": [
+        {
+          "input": "The dispatcher selects Giữa and retries.|||Điều phối viên chọn “Giữa” rồi bấm “Thử lại”.",
+          "output": "The page eventually shows Bến giữa.|||Sau lần thử lại, màn hình hiện “Bến giữa”.",
+          "explanation": "Retry increments the attempt counter, causing a fresh request. The next response supplies a station name, while a successful empty response still uses its own message.|||Nút thử lại tăng số lượt, khiến chương trình gửi yêu cầu mới. Phản hồi sau có tên bến, còn phản hồi thành công nhưng rỗng vẫn có thông báo riêng."
+        }
+      ],
+      "hintsJson": [
+        "Locate the first place where the HTTP response is available. The loader currently reads the JSON body even when the server returns a failure code.|||Bạn tìm nơi đầu tiên nhận phản hồi HTTP. Hàm tải hiện đọc JSON ngay cả khi máy chủ trả mã lỗi.",
+        "Check the response status before parsing. Throwing inside the asynchronous function rejects the returned promise and lets the existing catch handler report failure.|||Bạn kiểm trạng thái trước khi đọc dữ liệu. Nếu ném lỗi trong hàm bất đồng bộ, promise bị từ chối và catch hiện có sẽ báo lỗi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useStand } from './components/Loader';\nimport { Panel } from './components/Panel';\n\nexport default function App() {\n  const [id,setId] = React.useState('A');\n  const {result,retry} = useStand(id);\n  return <main>\n    <header>\n      <h1>Bến {id}</h1>\n      <p>Tra cứu thông tin bến</p>\n    </header>\n    <button onClick={()=>setId('B')}>Tây</button>\n    <button onClick={()=>setId('C')}>Giữa</button>\n    <button onClick={()=>setId('D')}>Trống</button>\n    <article aria-label=\"Chi tiết bến\">\n      <Panel result={result} retry={retry} />\n    </article>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Loader.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { readStand } from './Client';\n\nfunction useStand(id) {\n  const [attempt,retry] = React.useReducer(n=>n+1,0);\n  const [result,setResult] = React.useState({stage:'loading'});\n  React.useEffect(()=>{\n    const controller = new AbortController();\n    const {signal} = controller;\n    setResult({stage:'loading'});\n    readStand(id,signal).then(data=>{\n      if (!signal.aborted) setResult({stage:'ready',name:data.name});\n    }).catch(()=>{\n      if (!signal.aborted) setResult({stage:'error'});\n    });\n    return ()=>controller.abort();\n  },[id,attempt]);\n  return {result,retry};\n}\n\nexport { useStand };\n"
+        },
+        {
+          "name": "src/components/Panel.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Panel({result,retry}) {\n  if (result.stage==='loading') return <p role=\"status\">Đang tải</p>;\n  if (result.stage==='error') return <section>\n    <p role=\"alert\">Không tải được</p>\n    <button onClick={retry}>Thử lại</button>\n  </section>;\n  return <p role=\"status\">{result.name || 'Chưa có tên'}</p>;\n}\n\nexport { Panel };\n"
+        },
+        {
+          "name": "src/components/Client.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nasync function readStand(id,signal) {\n  const url = '/api/stands/'+id;\n  const response = await fetch(url,{signal});\n\n  return response.json();\n}\n\nexport { readStand };\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useStand } from './components/Loader';\nimport { Panel } from './components/Panel';\n\nexport default function App() {\n  const [id,setId] = React.useState('A');\n  const {result,retry} = useStand(id);\n  return <main>\n    <header>\n      <h1>Bến {id}</h1>\n      <p>Tra cứu thông tin bến</p>\n    </header>\n    <button onClick={()=>setId('B')}>Tây</button>\n    <button onClick={()=>setId('C')}>Giữa</button>\n    <button onClick={()=>setId('D')}>Trống</button>\n    <article aria-label=\"Chi tiết bến\">\n      <Panel result={result} retry={retry} />\n    </article>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Loader.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { readStand } from './Client';\n\nfunction useStand(id) {\n  const [attempt,retry] = React.useReducer(n=>n+1,0);\n  const [result,setResult] = React.useState({stage:'loading'});\n  React.useEffect(()=>{\n    const controller = new AbortController();\n    const {signal} = controller;\n    setResult({stage:'loading'});\n    readStand(id,signal).then(data=>{\n      if (!signal.aborted) setResult({stage:'ready',name:data.name});\n    }).catch(()=>{\n      if (!signal.aborted) setResult({stage:'error'});\n    });\n    return ()=>controller.abort();\n  },[id,attempt]);\n  return {result,retry};\n}\n\nexport { useStand };\n"
+        },
+        {
+          "name": "src/components/Panel.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Panel({result,retry}) {\n  if (result.stage==='loading') return <p role=\"status\">Đang tải</p>;\n  if (result.stage==='error') return <section>\n    <p role=\"alert\">Không tải được</p>\n    <button onClick={retry}>Thử lại</button>\n  </section>;\n  return <p role=\"status\">{result.name || 'Chưa có tên'}</p>;\n}\n\nexport { Panel };\n"
+        },
+        {
+          "name": "src/components/Client.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nasync function readStand(id,signal) {\n  const url = '/api/stands/'+id;\n  const response = await fetch(url,{signal});\n  if (!response.ok) throw new Error('Không tải được');\n  return response.json();\n}\n\nexport { readStand };\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Station \"Giữa\" answers 503, yet the screen shows \"Chưa có tên\", as if the station were empty, with no retry. <code>readStand</code> goes straight to <code>response.json()</code>. The error body is valid JSON, just without <code>name</code>, so the code believes loading succeeded.</p><p>Stop it at the door: <code>if (!response.ok) throw</code>. The error goes to <code>.catch</code>, which sets <code>stage:'error'</code>, and <code>Panel</code> draws the alert and \"Thử lại\".</p><pre><code>export async function readStand(id,signal) {\n  const url = '/api/stands/'+id;\n  const response = await fetch(url,{signal});\n  if (!response.ok) throw new Error('Không tải được');\n  return response.json();\n}</code></pre><p><b>Trace</b> station C: first request 503 → throw → \"Không tải được\". \"Thử lại\": <code>attempt</code> increases, the effect reruns, now 200 → \"Bến giữa\". Station D: 200 with no name → \"Chưa có tên\", which is genuinely empty.</p><p><b>Wrong fix:</b> blocking only <code>status === 404</code>. 503, 500 and 401 get through.</p><p>A data screen has four states: loading, error, empty, data; merge any two and the user is misled. In the Network tab read the Status column before reading code: here 503 points straight at the gap.</p>",
+      "solutionExplanationHtmlVi": "<p>Bến \"Giữa\" trả 503 mà màn hình hiện \"Chưa có tên\", như thể bến trống, và không có nút thử lại. <code>readStand</code> đọc thẳng <code>response.json()</code>. Thân lỗi vẫn là JSON hợp lệ, chỉ không có <code>name</code>, nên mã tưởng đã tải xong.</p><p>Chặn ở cửa: <code>if (!response.ok) throw</code>. Lỗi ném ra đi vào <code>.catch</code>, đặt <code>stage:'error'</code>, và <code>Panel</code> vẽ cảnh báo cùng nút \"Thử lại\".</p><pre><code>export async function readStand(id,signal) {\n  const url = '/api/stands/'+id;\n  const response = await fetch(url,{signal});\n  if (!response.ok) throw new Error('Không tải được');\n  return response.json();\n}</code></pre><p><b>Chạy tay</b> bến C: lượt 1 trả 503 → ném → \"Không tải được\". \"Thử lại\": <code>attempt</code> tăng, effect chạy lại, lần này 200 → \"Bến giữa\". Bến D: 200 nhưng không tên → \"Chưa có tên\", đó mới là rỗng thật.</p><p><b>Sửa nhầm:</b> chỉ chặn <code>status === 404</code>. 503, 500, 401 vẫn lọt.</p><p>Bốn trạng thái của một màn hình tải dữ liệu là đang tải, lỗi, rỗng, có dữ liệu; gộp hai trạng thái nào người dùng cũng bị đánh lừa. Trên Network tab, nhìn cột Status trước khi đọc mã: ở đây con số 503 chỉ thẳng ra chỗ thiếu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Đang tải",
+            "truoc": [],
+            "moTa": {
+              "en": "Text [role=\"status\"] Đang tải",
+              "vi": "Chữ [role=\"status\"] Đang tải"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Bến phía tây",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text [role=\"status\"] Bến phía tây",
+              "vi": "Bấm button → Chữ [role=\"status\"] Bến phía tây"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"alert\"]",
+            "giaTri": "Không tải được",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Text [role=\"alert\"] Không tải được",
+              "vi": "Bấm button #2 → Chữ [role=\"alert\"] Không tải được"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Bến giữa",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "section button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Click section button → Text [role=\"status\"] Bến giữa",
+              "vi": "Bấm button #2 → Bấm section button → Chữ [role=\"status\"] Bến giữa"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Chưa có tên",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #3 → Text [role=\"status\"] Chưa có tên",
+              "vi": "Bấm button #3 → Chữ [role=\"status\"] Chưa có tên"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Bến phía tây",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "cho",
+                "ms": 220
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Wait for mock response → Text [role=\"status\"] Bến phía tây",
+              "vi": "Bấm button → Chờ phản hồi giả → Chữ [role=\"status\"] Bến phía tây"
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "khop": "controller\\.abort\\s*\\(",
+            "phuDinh": false,
+            "tep": "src/components/Loader.jsx",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          }
+        ],
+        "fetchGia": {
+          "/api/stands/A": {
+            "json": {
+              "name": "Bến phía đông"
+            },
+            "treMs": 180
+          },
+          "/api/stands/B": {
+            "json": {
+              "name": "Bến phía tây"
+            },
+            "treMs": 5
+          },
+          "/api/stands/C": [
+            {
+              "status": 503,
+              "json": {
+                "error": "offline"
+              }
+            },
+            {
+              "json": {
+                "name": "Bến giữa"
+              }
+            }
+          ],
+          "/api/stands/D": {
+            "json": {
+              "name": ""
+            }
+          }
+        }
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking only for 404 misses the 503 fixture. The retry check cannot find a button because the failed response appears as an empty station.|||Nếu chỉ kiểm 404, chương trình bỏ sót 503. Ca thử lại không tìm được nút vì lỗi bị hiểu thành bến trống."
+        },
+        {
+          "loi": "The rejection must reach the error branch before an error object can be interpreted as a successful station record with no name.|||Lỗi cần đi vào nhánh báo lỗi trước khi chương trình hiểu nhầm object báo lỗi thành bản ghi bến không có tên."
+        }
+      ]
+    },
+    {
+      "title": "Retrying the same request after a failure",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 19,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Refactoring",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Retrying the same request after a failure</b> · Refactoring</p><h4>Situation</h4>\n<p>A support engineer clicks Retry after a failed request. The counter changes, but the client sends no new request for the same station.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Run the effect on station changes and retries. Preserve cancellation and all status messages.</li></ol>\n<h4>Example action and result</h4>\n<p>The engineer opens the middle station and presses Retry. The name appears after the second request.</p>\n<h4>Notes</h4>\n<p>Use the supplied mock responses. A and B have different delays. C returns 503 once, then succeeds. D is empty. Keep the AbortSignal guard because the mock delivers late responses even after cancellation.</p>",
+      "problemHtmlVi": "<p><b>Thử lại cùng yêu cầu sau lỗi</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Nhân viên hỗ trợ bấm thử lại sau lỗi. Bộ đếm tăng nhưng ứng dụng không gửi yêu cầu mới cho cùng bến.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Effect phải chạy khi đổi bến hoặc thử lại. Giữ cơ chế hủy và các thông báo trạng thái.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên mở bến giữa rồi bấm “Thử lại”. Tên bến hiện sau yêu cầu thứ hai.</p>\n<h4>Lưu ý</h4>\n<p>Bạn dùng phản hồi giả có sẵn. A và B có độ trễ khác nhau. C trả 503 lần đầu rồi thành công. D trả dữ liệu trống. Hãy giữ kiểm tra AbortSignal vì máy giả vẫn trả phản hồi muộn sau khi hủy.</p>",
+      "inputSpec": "The engineer opens the middle station and presses Retry.|||Nhân viên mở bến giữa rồi bấm “Thử lại”.",
+      "outputSpec": "The name appears after the second request.|||Tên bến hiện sau yêu cầu thứ hai.",
+      "constraints": "Use the supplied mock responses. A and B have different delays. C returns 503 once, then succeeds. D is empty. Keep the AbortSignal guard because the mock delivers late responses even after cancellation.|||Bạn dùng phản hồi giả có sẵn. A và B có độ trễ khác nhau. C trả 503 lần đầu rồi thành công. D trả dữ liệu trống. Hãy giữ kiểm tra AbortSignal vì máy giả vẫn trả phản hồi muộn sau khi hủy.",
+      "examplesJson": [
+        {
+          "input": "The engineer opens the middle station and presses Retry.|||Nhân viên mở bến giữa rồi bấm “Thử lại”.",
+          "output": "The name appears after the second request.|||Tên bến hiện sau yêu cầu thứ hai.",
+          "explanation": "On each new setup the previous cleanup cancels its controller. Retry uses a fresh signal and waits for the next simulated response from the same endpoint.|||Khi thiết lập lượt mới, React chạy hàm dọn dẹp để hủy bộ điều khiển trước. Lần thử lại dùng tín hiệu mới và chờ phản hồi kế tiếp từ cùng địa chỉ."
+        }
+      ],
+      "hintsJson": [
+        "Read the retry callback returned by the hook. It increments an attempt number, which changes even when the selected station remains the same.|||Bạn đọc hàm thử lại do hook trả về. Hàm tăng số lượt, một giá trị thay đổi kể cả khi bến đang chọn vẫn như trước.",
+        "Include both the station identifier and the attempt in the dependency array. React can now detect either reason for a new request.|||Bạn đưa cả mã bến và số lượt vào mảng phụ thuộc. React có thể phát hiện cả hai lý do cần gửi yêu cầu mới."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport async function readStand(id,signal) {\n  const url = '/api/stands/'+id;\n  const response = await fetch(url,{signal});\n  if (!response.ok) throw new Error('Không tải được');\n  return response.json();\n}\n\nexport function useStand(id) {\n  const [attempt,retry] = React.useReducer(n=>n+1,0);\n  const [result,setResult] = React.useState({stage:'loading'});\n  React.useEffect(()=>{\n    const controller = new AbortController();\n    const {signal} = controller;\n    setResult({stage:'loading'});\n    readStand(id,signal).then(data=>{\n      if (!signal.aborted) setResult({stage:'ready',name:data.name});\n    }).catch(()=>{\n      if (!signal.aborted) setResult({stage:'error'});\n    });\n    return ()=>controller.abort();\n  },[id]);\n  return {result,retry};\n}\n\nexport function Panel({result,retry}) {\n  if (result.stage==='loading') return <p role=\"status\">Đang tải</p>;\n  if (result.stage==='error') return <section>\n    <p role=\"alert\">Không tải được</p>\n    <button onClick={retry}>Thử lại</button>\n  </section>;\n  return <p role=\"status\">{result.name || 'Chưa có tên'}</p>;\n}\n\nexport default function App() {\n  const [id,setId] = React.useState('A');\n  const {result,retry} = useStand(id);\n  return <main>\n    <header>\n      <h1>Bến {id}</h1>\n      <p>Tra cứu thông tin bến</p>\n    </header>\n    <button onClick={()=>setId('B')}>Tây</button>\n    <button onClick={()=>setId('C')}>Giữa</button>\n    <button onClick={()=>setId('D')}>Trống</button>\n    <article aria-label=\"Chi tiết bến\">\n      <Panel result={result} retry={retry} />\n    </article>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport async function readStand(id,signal) {\n  const url = '/api/stands/'+id;\n  const response = await fetch(url,{signal});\n  if (!response.ok) throw new Error('Không tải được');\n  return response.json();\n}\n\nexport function useStand(id) {\n  const [attempt,retry] = React.useReducer(n=>n+1,0);\n  const [result,setResult] = React.useState({stage:'loading'});\n  React.useEffect(()=>{\n    const controller = new AbortController();\n    const {signal} = controller;\n    setResult({stage:'loading'});\n    readStand(id,signal).then(data=>{\n      if (!signal.aborted) setResult({stage:'ready',name:data.name});\n    }).catch(()=>{\n      if (!signal.aborted) setResult({stage:'error'});\n    });\n    return ()=>controller.abort();\n  },[id,attempt]);\n  return {result,retry};\n}\n\nexport function Panel({result,retry}) {\n  if (result.stage==='loading') return <p role=\"status\">Đang tải</p>;\n  if (result.stage==='error') return <section>\n    <p role=\"alert\">Không tải được</p>\n    <button onClick={retry}>Thử lại</button>\n  </section>;\n  return <p role=\"status\">{result.name || 'Chưa có tên'}</p>;\n}\n\nexport default function App() {\n  const [id,setId] = React.useState('A');\n  const {result,retry} = useStand(id);\n  return <main>\n    <header>\n      <h1>Bến {id}</h1>\n      <p>Tra cứu thông tin bến</p>\n    </header>\n    <button onClick={()=>setId('B')}>Tây</button>\n    <button onClick={()=>setId('C')}>Giữa</button>\n    <button onClick={()=>setId('D')}>Trống</button>\n    <article aria-label=\"Chi tiết bến\">\n      <Panel result={result} retry={retry} />\n    </article>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Pressing \"Thử lại\" sends nothing. <code>retry</code> raises <code>attempt</code> and the component renders, but the effect depends only on <code>[id]</code>. Same station, so React skips it.</p><p><code>attempt</code> exists precisely to say \"once more\", so it belongs in the dependencies: <code>[id, attempt]</code>. The effect need not read <code>attempt</code>; a changed value is enough to rerun.</p><pre><code>  React.useEffect(()=&gt;{\n    const controller = new AbortController();\n    const {signal} = controller;\n    setResult({stage:'loading'});\n    readStand(id,signal).then(data=&gt;{\n      if (!signal.aborted) setResult({stage:'ready',name:data.name});\n    }).catch(()=&gt;{\n      if (!signal.aborted) setResult({stage:'error'});\n    });\n    return ()=&gt;controller.abort();\n  },[id,attempt]);</code></pre><p><b>Trace it:</b> choose C: <code>[C,0]</code> → 503. \"Thử lại\": <code>[C,1]</code>, cleanup aborts the old request, \"Đang tải\", call again, \"Bến giữa\". Switch to B: <code>[B,1]</code>, runs too.</p><p><b>Wrong fix:</b> <code>[attempt]</code>. Retry works, but choosing another station loads nothing. Test both actions.</p><p><code>useReducer(n =&gt; n+1, 0)</code> is a compact \"run again\" switch. ESLint's <code>exhaustive-deps</code> may not flag the missing <code>attempt</code> since the body never reads it, so this is one you must reason out. Calling <code>load()</code> directly in <code>onClick</code> also works, but then you manage cancellation yourself.</p>",
+      "solutionExplanationHtmlVi": "<p>Bấm \"Thử lại\", không có yêu cầu mới nào. <code>retry</code> làm <code>attempt</code> tăng và component vẽ lại, nhưng effect chỉ phụ thuộc <code>[id]</code>. Vẫn bến đó nên React bỏ qua.</p><p><code>attempt</code> tồn tại chính để nói \"làm lại lần nữa\", vậy nó phải nằm trong phụ thuộc: <code>[id, attempt]</code>. Effect không cần đọc <code>attempt</code>; chỉ cần giá trị đổi là chạy lại.</p><pre><code>  React.useEffect(()=&gt;{\n    const controller = new AbortController();\n    const {signal} = controller;\n    setResult({stage:'loading'});\n    readStand(id,signal).then(data=&gt;{\n      if (!signal.aborted) setResult({stage:'ready',name:data.name});\n    }).catch(()=&gt;{\n      if (!signal.aborted) setResult({stage:'error'});\n    });\n    return ()=&gt;controller.abort();\n  },[id,attempt]);</code></pre><p><b>Chạy tay:</b> chọn C: <code>[C,0]</code> → 503. \"Thử lại\": <code>[C,1]</code>, hàm dọn huỷ lượt cũ, \"Đang tải\", gọi lại, \"Bến giữa\". Đổi sang B: <code>[B,1]</code>, cũng chạy.</p><p><b>Sửa nhầm:</b> <code>[attempt]</code>. Thử lại được, nhưng bấm sang bến khác không tải gì. Phải thử cả hai hành động.</p><p><code>useReducer(n =&gt; n+1, 0)</code> là cách gọn để có một \"nút chạy lại\". Luật <code>exhaustive-deps</code> của ESLint có thể không báo thiếu <code>attempt</code> vì thân effect không đọc nó, nên đây là chỗ bạn phải tự nghĩ. Gọi thẳng <code>load()</code> trong <code>onClick</code> cũng được, nhưng khi đó phải tự quản việc huỷ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Đang tải",
+            "truoc": [],
+            "moTa": {
+              "en": "Text [role=\"status\"] Đang tải",
+              "vi": "Chữ [role=\"status\"] Đang tải"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Bến phía tây",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text [role=\"status\"] Bến phía tây",
+              "vi": "Bấm button → Chữ [role=\"status\"] Bến phía tây"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"alert\"]",
+            "giaTri": "Không tải được",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Text [role=\"alert\"] Không tải được",
+              "vi": "Bấm button #2 → Chữ [role=\"alert\"] Không tải được"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Bến giữa",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "section button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Click section button → Text [role=\"status\"] Bến giữa",
+              "vi": "Bấm button #2 → Bấm section button → Chữ [role=\"status\"] Bến giữa"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Chưa có tên",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #3 → Text [role=\"status\"] Chưa có tên",
+              "vi": "Bấm button #3 → Chữ [role=\"status\"] Chưa có tên"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Bến phía tây",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "cho",
+                "ms": 220
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Wait for mock response → Text [role=\"status\"] Bến phía tây",
+              "vi": "Bấm button → Chờ phản hồi giả → Chữ [role=\"status\"] Bến phía tây"
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "khop": "controller\\.abort\\s*\\(",
+            "phuDinh": false,
+            "tep": "src/App.jsx",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          }
+        ],
+        "fetchGia": {
+          "/api/stands/A": {
+            "json": {
+              "name": "Bến phía đông"
+            },
+            "treMs": 180
+          },
+          "/api/stands/B": {
+            "json": {
+              "name": "Bến phía tây"
+            },
+            "treMs": 5
+          },
+          "/api/stands/C": [
+            {
+              "status": 503,
+              "json": {
+                "error": "offline"
+              }
+            },
+            {
+              "json": {
+                "name": "Bến giữa"
+              }
+            }
+          ],
+          "/api/stands/D": {
+            "json": {
+              "name": ""
+            }
+          }
+        }
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Watching only attempt ignores changes of station. The hidden west station check catches the stale result even though retries can still run.|||Nếu chỉ theo dõi số lượt, chương trình bỏ qua lần đổi bến. Ca ẩn chuyển sang bến Tây phát hiện kết quả cũ dù nút thử lại vẫn hoạt động."
+        },
+        {
+          "loi": "Both changes should trigger a fresh setup. Ordinary state changes such as receiving the response should leave the current request alone.|||Cả đổi bến và thử lại đều cần khởi động lượt tải mới. Việc nhận kết quả chỉ cập nhật màn hình, không tự gửi thêm yêu cầu."
+        }
+      ]
+    },
+    {
+      "title": "Discarding a slow response after switching stations",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 28,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Screen design",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Discarding a slow response after switching stations</b> · Screen design</p><h4>Situation</h4>\n<p>A dispatcher moves quickly from east to west. The slow east request arrives last and overwrites the western name.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the most recent station visible. Reject stale successes and failures after cancellation.</li><li>Keep AbortController cleanup and the retry button.</li></ol>\n<h4>Example action and result</h4>\n<p>The dispatcher switches to Tây while A is loading. The name remains Bến phía tây after both responses arrive.</p>\n<h4>Notes</h4>\n<p>Use the supplied mock responses. A and B have different delays. C returns 503 once, then succeeds. D is empty. Keep the AbortSignal guard because the mock delivers late responses even after cancellation.</p>",
+      "problemHtmlVi": "<p><b>Bỏ phản hồi chậm khi đổi bến</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Điều phối viên chuyển nhanh từ bến Đông sang bến Tây. Phản hồi bến Đông đến cuối rồi ghi đè tên bến Tây.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Màn hình phải giữ bến mới nhất. Sau khi hủy, chương trình phải bỏ cả kết quả thành công lẫn lỗi của lượt cũ.</li><li>Giữ hàm dọn dẹp dùng AbortController và nút thử lại.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Điều phối viên bấm “Tây” khi A đang tải. Sau cả hai phản hồi, màn hình vẫn ghi “Bến phía tây”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn dùng phản hồi giả có sẵn. A và B có độ trễ khác nhau. C trả 503 lần đầu rồi thành công. D trả dữ liệu trống. Hãy giữ kiểm tra AbortSignal vì máy giả vẫn trả phản hồi muộn sau khi hủy.</p>",
+      "inputSpec": "The dispatcher switches to Tây while A is loading.|||Điều phối viên bấm “Tây” khi A đang tải.",
+      "outputSpec": "The name remains Bến phía tây after both responses arrive.|||Sau cả hai phản hồi, màn hình vẫn ghi “Bến phía tây”.",
+      "constraints": "Use the supplied mock responses. A and B have different delays. C returns 503 once, then succeeds. D is empty. Keep the AbortSignal guard because the mock delivers late responses even after cancellation.|||Bạn dùng phản hồi giả có sẵn. A và B có độ trễ khác nhau. C trả 503 lần đầu rồi thành công. D trả dữ liệu trống. Hãy giữ kiểm tra AbortSignal vì máy giả vẫn trả phản hồi muộn sau khi hủy.",
+      "examplesJson": [
+        {
+          "input": "The dispatcher switches to Tây while A is loading.|||Điều phối viên bấm “Tây” khi A đang tải.",
+          "output": "The name remains Bến phía tây after both responses arrive.|||Sau cả hai phản hồi, màn hình vẫn ghi “Bến phía tây”.",
+          "explanation": "The active signal remains valid and allows the current station to appear. A later retry creates its own signal instead of reusing the cancelled controller.|||Tín hiệu mới còn hiệu lực nên chương trình hiện đúng bến. Khi thử lại, chương trình tạo tín hiệu riêng thay vì dùng lại bộ điều khiển đã hủy."
+        }
+      ],
+      "hintsJson": [
+        "Trace the two requests separately. The eastern request starts first and its mock response is intentionally delayed, while the western request finishes almost immediately.|||Bạn theo dõi riêng hai yêu cầu. Bến Đông nhận yêu cầu trước nhưng phản hồi giả bị trì hoãn. Bến Tây trả dữ liệu gần như ngay lập tức.",
+        "The mock still resolves the old promise. Inspect the captured signal before writing either success or failure so that an obsolete callback cannot replace the current result.|||Phản hồi giả vẫn hoàn tất promise cũ. Bạn kiểm tín hiệu mà hàm đã giữ trước khi ghi kết quả hoặc lỗi để lượt cũ không thể thay dữ liệu mới."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport async function readStand(id,signal) {\n  const url = '/api/stands/'+id;\n  const response = await fetch(url,{signal});\n  if (!response.ok) throw new Error('Không tải được');\n  return response.json();\n}\n\nexport function useStand(id) {\n  const [attempt,retry] = React.useReducer(n=>n+1,0);\n  const [result,setResult] = React.useState({stage:'loading'});\n  React.useEffect(()=>{\n    const controller = new AbortController();\n    const {signal} = controller;\n    setResult({stage:'loading'});\n    readStand(id,signal).then(data=>{\n      setResult({stage:'ready',name:data.name});\n    }).catch(()=>{\n      setResult({stage:'error'});\n    });\n    return ()=>controller.abort();\n  },[id,attempt]);\n  return {result,retry};\n}\n\nexport function Panel({result,retry}) {\n  if (result.stage==='loading') return <p role=\"status\">Đang tải</p>;\n  if (result.stage==='error') return <section>\n    <p role=\"alert\">Không tải được</p>\n    <button onClick={retry}>Thử lại</button>\n  </section>;\n  return <p role=\"status\">{result.name || 'Chưa có tên'}</p>;\n}\n\nexport default function App() {\n  const [id,setId] = React.useState('A');\n  const {result,retry} = useStand(id);\n  return <main>\n    <header>\n      <h1>Bến {id}</h1>\n      <p>Tra cứu thông tin bến</p>\n    </header>\n    <button onClick={()=>setId('B')}>Tây</button>\n    <button onClick={()=>setId('C')}>Giữa</button>\n    <button onClick={()=>setId('D')}>Trống</button>\n    <article aria-label=\"Chi tiết bến\">\n      <Panel result={result} retry={retry} />\n    </article>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport async function readStand(id,signal) {\n  const url = '/api/stands/'+id;\n  const response = await fetch(url,{signal});\n  if (!response.ok) throw new Error('Không tải được');\n  return response.json();\n}\n\nexport function useStand(id) {\n  const [attempt,retry] = React.useReducer(n=>n+1,0);\n  const [result,setResult] = React.useState({stage:'loading'});\n  React.useEffect(()=>{\n    const controller = new AbortController();\n    const {signal} = controller;\n    setResult({stage:'loading'});\n    readStand(id,signal).then(data=>{\n      if (!signal.aborted) setResult({stage:'ready',name:data.name});\n    }).catch(()=>{\n      if (!signal.aborted) setResult({stage:'error'});\n    });\n    return ()=>controller.abort();\n  },[id,attempt]);\n  return {result,retry};\n}\n\nexport function Panel({result,retry}) {\n  if (result.stage==='loading') return <p role=\"status\">Đang tải</p>;\n  if (result.stage==='error') return <section>\n    <p role=\"alert\">Không tải được</p>\n    <button onClick={retry}>Thử lại</button>\n  </section>;\n  return <p role=\"status\">{result.name || 'Chưa có tên'}</p>;\n}\n\nexport default function App() {\n  const [id,setId] = React.useState('A');\n  const {result,retry} = useStand(id);\n  return <main>\n    <header>\n      <h1>Bến {id}</h1>\n      <p>Tra cứu thông tin bến</p>\n    </header>\n    <button onClick={()=>setId('B')}>Tây</button>\n    <button onClick={()=>setId('C')}>Giữa</button>\n    <button onClick={()=>setId('D')}>Trống</button>\n    <article aria-label=\"Chi tiết bến\">\n      <Panel result={result} retry={retry} />\n    </article>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Press \"Tây\" while station Đông is loading: \"Bến phía tây\" appears, then a moment later the east name overwrites it. Responses arrive at network speed, not in send order (a <b>race condition</b>).</p><p>The effect already calls <code>controller.abort()</code> on change, but the fake still delivers late responses. So each branch must ask whether its run is still valid: <code>if (!signal.aborted)</code> before both <code>setResult</code> calls. <code>signal</code> belongs to that run of the effect.</p><pre><code>  React.useEffect(()=&gt;{\n    const controller = new AbortController();\n    const {signal} = controller;\n    setResult({stage:'loading'});\n    readStand(id,signal).then(data=&gt;{\n      if (!signal.aborted) setResult({stage:'ready',name:data.name});\n    }).catch(()=&gt;{\n      if (!signal.aborted) setResult({stage:'error'});\n    });\n    return ()=&gt;controller.abort();\n  },[id,attempt]);</code></pre><p><b>Trace it:</b> run A starts. \"Tây\": cleanup aborts A's signal, run B starts. B arrives: its signal is alive → shown. A arrives late: aborted → ignored.</p><p><b>Wrong fix:</b> inverting to <code>if (signal.aborted)</code>, so only cancelled runs may write. Guarding only success lets a late error from A paint an alert over B's data.</p><p>With real <code>fetch</code>, <code>abort</code> rejects the promise with <code>AbortError</code>, which lands in <code>.catch</code>; without the check there, every switch would flash \"Không tải được\". TanStack Query handles this by keeping data per key.</p>",
+      "solutionExplanationHtmlVi": "<p>Bấm \"Tây\" khi bến Đông đang tải: thấy \"Bến phía tây\", rồi một lúc sau tên bến Đông đè lên. Phản hồi đến theo tốc độ mạng, không theo thứ tự gửi (<b>race condition</b>).</p><p>Effect đã gọi <code>controller.abort()</code> khi đổi bến, nhưng máy giả vẫn trả phản hồi muộn. Nên mỗi nhánh phải tự hỏi: lượt của mình còn hợp lệ không? <code>if (!signal.aborted)</code> trước cả hai <code>setResult</code>. <code>signal</code> thuộc riêng lần chạy effect đó.</p><pre><code>  React.useEffect(()=&gt;{\n    const controller = new AbortController();\n    const {signal} = controller;\n    setResult({stage:'loading'});\n    readStand(id,signal).then(data=&gt;{\n      if (!signal.aborted) setResult({stage:'ready',name:data.name});\n    }).catch(()=&gt;{\n      if (!signal.aborted) setResult({stage:'error'});\n    });\n    return ()=&gt;controller.abort();\n  },[id,attempt]);</code></pre><p><b>Chạy tay:</b> lượt A bắt đầu. \"Tây\": hàm dọn huỷ tín hiệu A, lượt B bắt đầu. B về: tín hiệu B còn sống → hiện. A về muộn: tín hiệu A đã huỷ → bỏ.</p><p><b>Sửa nhầm:</b> đảo thành <code>if (signal.aborted)</code>: chỉ lượt đã huỷ mới được ghi. Che mỗi nhánh thành công thì một lỗi muộn của A vẫn đè cảnh báo lên dữ liệu của B.</p><p>Với <code>fetch</code> thật, <code>abort</code> làm promise bị từ chối bằng <code>AbortError</code>, tức đi vào <code>.catch</code>; không kiểm ở đó thì mỗi lần đổi bến lại nháy \"Không tải được\". TanStack Query lo việc này bằng cách tách dữ liệu theo khoá.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Đang tải",
+            "truoc": [],
+            "moTa": {
+              "en": "Text [role=\"status\"] Đang tải",
+              "vi": "Chữ [role=\"status\"] Đang tải"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Bến phía tây",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text [role=\"status\"] Bến phía tây",
+              "vi": "Bấm button → Chữ [role=\"status\"] Bến phía tây"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"alert\"]",
+            "giaTri": "Không tải được",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Text [role=\"alert\"] Không tải được",
+              "vi": "Bấm button #2 → Chữ [role=\"alert\"] Không tải được"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Bến giữa",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "section button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Click section button → Text [role=\"status\"] Bến giữa",
+              "vi": "Bấm button #2 → Bấm section button → Chữ [role=\"status\"] Bến giữa"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Chưa có tên",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #3 → Text [role=\"status\"] Chưa có tên",
+              "vi": "Bấm button #3 → Chữ [role=\"status\"] Chưa có tên"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Bến phía tây",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "cho",
+                "ms": 220
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Wait for mock response → Text [role=\"status\"] Bến phía tây",
+              "vi": "Bấm button → Chờ phản hồi giả → Chữ [role=\"status\"] Bến phía tây"
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "khop": "controller\\.abort\\s*\\(",
+            "phuDinh": false,
+            "tep": "src/App.jsx",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          }
+        ],
+        "fetchGia": {
+          "/api/stands/A": {
+            "json": {
+              "name": "Bến phía đông"
+            },
+            "treMs": 180
+          },
+          "/api/stands/B": {
+            "json": {
+              "name": "Bến phía tây"
+            },
+            "treMs": 5
+          },
+          "/api/stands/C": [
+            {
+              "status": 503,
+              "json": {
+                "error": "offline"
+              }
+            },
+            {
+              "json": {
+                "name": "Bến giữa"
+              }
+            }
+          ],
+          "/api/stands/D": {
+            "json": {
+              "name": ""
+            }
+          }
+        }
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking for an aborted signal in the wrong direction discards the current response. The hidden check waits until the old response has also arrived.|||Nếu đảo điều kiện, chương trình bỏ phản hồi hiện tại. Ca ẩn chờ cả phản hồi cũ đến rồi mới kiểm tên bến."
+        },
+        {
+          "loi": "The controller belongs to a single setup. Changing stations runs the old cleanup, which marks that specific signal as aborted.|||Mỗi lần thiết lập có bộ điều khiển riêng. Khi đổi bến, React chạy hàm dọn dẹp cũ để đánh dấu tín hiệu tương ứng đã bị hủy."
+        }
+      ]
+    }
+  ]
+}

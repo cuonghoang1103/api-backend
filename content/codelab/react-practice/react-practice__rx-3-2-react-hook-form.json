@@ -1,0 +1,831 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-3-2-react-hook-form",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-3-2-react-hook-form"
+  },
+  "exercises": [
+    {
+      "title": "Validating a crate code with spaces",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Validating a crate code with spaces</b> · Warm-up</p><h4>Situation</h4>\n<p>A technician pastes codes with spaces around them. The validation rule counts those spaces and accepts a one letter code.</p>\n<h4>Existing code</h4>\n<p><code>src/code.js</code> The string rule to edit.</p>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n<p>In a project with Zod, the equivalent chain is <code>z.string().trim().min(2)</code>. A schema is a set of input rules. This editor supplies the plain function instead.</p>\n<h4>What to do</h4>\n<ol><li>In parseCode remove outer whitespace before checking the length. Preserve internal spaces.</li><li>Show the cleaned code if it has at least two characters, otherwise Mã quá ngắn.</li></ol>\n<h4>Example action and result</h4>\n<p>Type “ A ” with a space on each side. The result is Mã quá ngắn.</p>\n<h4>Notes</h4>\n<p>Keep the sample calls. Edit only the named component and use the exact visible text.</p><p>The web editor uses a local JavaScript function here. For React Hook Form and Zod, use the VS Code lab in this lesson.</p>",
+      "problemHtmlVi": "<p><b>Kiểm mã thùng có khoảng trắng ở hai đầu</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Kỹ thuật viên dán mã có dấu cách hai đầu. Quy tắc kiểm đếm cả dấu cách và nhận mã một chữ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/code.js</code> Quy tắc chuỗi cần sửa.</p>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n<p>Trong dự án có Zod, chuỗi tương đương là <code>z.string().trim().min(2)</code>. Schema là tập quy tắc đầu vào. Trình soạn thảo này cung cấp hàm thường thay thế.</p>\n<h4>Việc cần làm</h4>\n<ol><li>Trong parseCode bỏ khoảng trắng hai đầu trước khi kiểm độ dài. Giữ khoảng trắng bên trong.</li><li>Hiện mã sạch nếu có ít nhất hai ký tự, ngược lại hiện Mã quá ngắn.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Kỹ thuật viên gõ chữ A với một dấu cách ở mỗi đầu. Màn hình báo “Mã quá ngắn”.</p>\n<h4>Lưu ý</h4>\n<p>Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.</p><p>Bài trên web dùng hàm JavaScript tự viết. Bài thực hành trong VS Code ở cuối mục này dùng React Hook Form và Zod.</p>",
+      "inputSpec": "Type “ A ” with a space on each side.|||Kỹ thuật viên gõ chữ A với một dấu cách ở mỗi đầu.",
+      "outputSpec": "The result is Mã quá ngắn.|||Màn hình báo “Mã quá ngắn”.",
+      "constraints": "Keep the sample calls. Edit only the named component and use the exact visible text.|||Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.",
+      "examplesJson": [
+        {
+          "input": "Type “ A ” with a space on each side.|||Kỹ thuật viên gõ chữ A với một dấu cách ở mỗi đầu.",
+          "output": "The result is Mã quá ngắn.|||Màn hình báo “Mã quá ngắn”.",
+          "explanation": "Trim the outside of the string. The new string becomes the input for both the length condition and the successful result.|||Bỏ khoảng trắng ngoài chuỗi. Chuỗi mới trở thành đầu vào cho cả điều kiện độ dài và kết quả thành công."
+        }
+      ],
+      "hintsJson": [
+        "Trace the string from the input to parseCode. The function already owns the validation rule and can keep the cleanup beside it.|||Theo dõi chuỗi từ ô đến parseCode. Hàm đã giữ quy tắc kiểm và có thể đặt bước làm sạch bên cạnh.",
+        "Read the raw length of the example. It includes two spaces, so checking length first would accept a code with one useful character.|||Đọc độ dài thô của ví dụ. Nó gồm hai dấu cách nên kiểm độ dài trước sẽ nhận mã chỉ có một ký tự hữu ích."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/code.js",
+          "language": "javascript",
+          "code": "export function parseCode(raw) {\n  const code = raw;\n  return code.length >= 2 ? code : 'Mã quá ngắn';\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nimport {parseCode} from './code';\nexport default function App() {\n  const [result,setResult] = useState('Chờ');\n  return <main>\n    <input aria-label=\"Mã\" onChange={e => setResult(parseCode(e.target.value))} />\n    <p>{result}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/code.js",
+          "language": "javascript",
+          "code": "export function parseCode(raw) {\n  const code = raw.trim();\n  return code.length >= 2 ? code : 'Mã quá ngắn';\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nimport {parseCode} from './code';\nexport default function App() {\n  const [result,setResult] = useState('Chờ');\n  return <main>\n    <input aria-label=\"Mã\" onChange={e => setResult(parseCode(e.target.value))} />\n    <p>{result}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Typing \" A \" (an A with a space on each side) is accepted because the rule counts the spaces: length 3. Users do not consider those spaces part of the code.</p><p>Order decides: <b>clean first, validate second</b>. <code>trim()</code> removes only leading and trailing whitespace and keeps inner spaces. Then check the length and return the cleaned string.</p><pre><code>export function parseCode(raw) {\n  const code = raw.trim();\n  return code.length &gt;= 2 ? code : 'Mã quá ngắn';\n}</code></pre><p><b>Trace it:</b> \" A \" → \"A\", length 1, \"Mã quá ngắn\". \" AB \" → \"AB\", passes. \" A B \" → \"A B\", length 3, passes and keeps the inner space.</p><p><b>Wrong fix:</b> <code>raw.replaceAll(\" \", \"\")</code>. The first two examples work, but \"A B\" becomes \"AB\": the code is silently turned into another code. You need a test string with a space <b>in the middle</b>.</p><p>With Zod the same idea is <code>z.string().trim().min(2)</code>, and putting <code>trim</code> before <code>min</code> matters just as it does here. The web checker has no Zod, so we write a plain function; the VS Code lab of this lesson uses the real library.</p>",
+      "solutionExplanationHtmlVi": "<p>Gõ \" A \" (chữ A có dấu cách hai bên) mà được nhận, vì quy tắc đếm cả dấu cách: độ dài 3. Người dùng không coi dấu cách là một phần của mã.</p><p>Thứ tự quyết định: <b>làm sạch trước, kiểm sau</b>. <code>trim()</code> chỉ bỏ khoảng trắng ở hai đầu, giữ khoảng trắng giữa. Sau đó mới hỏi độ dài, và trả về chính chuỗi đã sạch.</p><pre><code>export function parseCode(raw) {\n  const code = raw.trim();\n  return code.length &gt;= 2 ? code : 'Mã quá ngắn';\n}</code></pre><p><b>Chạy tay:</b> \" A \" → \"A\", dài 1, \"Mã quá ngắn\". \" AB \" → \"AB\", đạt. \" A B \" → \"A B\", dài 3, đạt và giữ dấu cách giữa.</p><p><b>Sửa nhầm:</b> <code>raw.replaceAll(\" \", \"\")</code>. Hai ví dụ đầu đúng, nhưng \"A B\" thành \"AB\": mã bị sửa thành một mã khác mà không ai báo. Cần thử một chuỗi có khoảng trắng <b>ở giữa</b>.</p><p>Trong dự án dùng Zod, cùng ý này viết <code>z.string().trim().min(2)</code>, và thứ tự <code>trim</code> trước <code>min</code> cũng quan trọng y như ở đây. Trình chấm web không có Zod nên ta viết hàm thường; bài VS Code của mục này dùng thư viện thật.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Mã quá ngắn",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": " A "
+              }
+            ],
+            "moTa": {
+              "en": "Type  A  input → Text p Mã quá ngắn",
+              "vi": "Gõ  A  input → Chữ p Mã quá ngắn"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "AB",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": " AB "
+              }
+            ],
+            "moTa": {
+              "en": "Type  AB  input → Text p AB",
+              "vi": "Gõ  AB  input → Chữ p AB"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "A B",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": " A B "
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type  A B  input → Text p A B",
+              "vi": "Gõ  A B  input → Chữ p A B"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Removing every space also joins separate code parts. The hidden check expects A B with its internal separator and rejects AB.|||Bỏ mọi dấu cách cũng nối hai phần mã. Ca kiểm ẩn mong đợi A B có dấu phân cách bên trong và từ chối AB."
+        },
+        {
+          "loi": "Leave the original input untouched. The operator can still see and edit the text, while the preview uses the cleaned value. A single space between two letters remains part of the valid code when the clerk saves it.|||Giữ ô gốc. Nhân viên vẫn thấy và sửa chữ, còn bản xem trước dùng giá trị sạch. Nếu người dùng gõ hai chữ cách nhau bằng một dấu cách, quy tắc kiểm vẫn giữ nguyên dấu cách giữa hai chữ."
+        }
+      ]
+    },
+    {
+      "title": "Validation after the first blur",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Validation after the first blur</b> · Code reading</p><h4>Situation</h4>\n<p>A colleague models a React Hook Form field in plain JavaScript. The team wants to know when the first error appears and when it clears.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Use the answer panel for both questions.</p>\n\n<h4>What to do</h4>\n<ol><li>Read each snippet and select one answer for each question.</li></ol>\n<h4>Example action and result</h4>\n<p>Type AB without leaving the field. The result is No error yet.</p>\n<h4>Notes</h4>\n<p>The two snippets run independently.</p>",
+      "problemHtmlVi": "<p><b>Kiểm dữ liệu sau lần rời ô đầu</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Đồng nghiệp mô phỏng một ô React Hook Form bằng JavaScript. Nhóm muốn biết lúc lỗi đầu hiện và lúc nó hết.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Chọn đáp án cho cả hai câu trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đọc từng đoạn mã và chọn một đáp án cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khi người dùng gõ AB nhưng chưa rời ô, form chưa báo lỗi. Kết quả hiển thị là Chưa có lỗi.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã chạy độc lập.</p>",
+      "inputSpec": "Type AB without leaving the field.|||Khi người dùng gõ AB nhưng chưa rời ô, form chưa báo lỗi.",
+      "outputSpec": "The result is No error yet.|||Kết quả hiển thị là Chưa có lỗi.",
+      "constraints": "The two snippets run independently.|||Hai đoạn mã chạy độc lập.",
+      "examplesJson": [
+        {
+          "input": "Type AB without leaving the field.|||Khi người dùng gõ AB nhưng chưa rời ô, form chưa báo lỗi.",
+          "output": "The result is No error yet.|||Kết quả hiển thị là Chưa có lỗi.",
+          "explanation": "AB has two characters. The first blur triggers validation and the minimum length of three fails at that point.|||AB có hai ký tự. Lần rời ô đầu kích hoạt kiểm và giới hạn tối thiểu ba ký tự trượt lúc đó."
+        }
+      ],
+      "hintsJson": [
+        "Read mode before reading the rule. React Hook Form 7.53.0 uses onTouched to wait for the first blur, meaning the first time focus leaves.|||Đọc mode trước luật. React Hook Form 7.53.0 dùng onTouched để đợi blur đầu, tức lần đầu tiêu điểm rời ô.",
+        "In this model the touched flag becomes true at the first blur. The check function reads it each time the user edits the value.|||Trong mô hình này, biến touched chuyển thành true khi người dùng rời ô lần đầu. Hàm check đọc biến này mỗi lần người dùng sửa giá trị."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Questions\n1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 c false, true, false / false, true, false\nq2 b B C / B C\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>This model imitates \"validate after leaving the field\" (<code>onTouched</code>). <code>check</code> returns <code>true</code> (an error) only when <b>both</b> hold: the field was touched <b>and</b> it is shorter than 3.</p><p>Question 1: at first <code>touched</code> is <code>false</code>, so even the short \"AB\" gives <code>false</code>. After blur <code>touched</code> is <code>true</code>: \"AB\" gives <code>true</code>, \"ABC\" gives <code>false</code>. Log: <code>false, true, false</code>.</p><ul><li>\"false, true, true\" assumes a shown error never clears.</li><li>\"true, true, false\" validates from the start, ignoring <code>touched</code>.</li><li>\"false, false, false\" treats \"AB\" as long enough.</li></ul><p>Question 2: <code>trim</code> first: \"A\", \"B C\", \"\". Keeping length ≥ 2 leaves only <code>B C</code>, length 3 since the inner space counts. \"BC\" assumes <code>trim</code> removes every space; \"A, B C\" would follow from counting before trimming.</p><p>Why wait for blur? Turning red with \"too short\" at the first letter scolds users before they have finished.</p>",
+      "solutionExplanationHtmlVi": "<p>Mô hình này bắt chước chế độ \"chỉ kiểm sau khi rời ô\" (<code>onTouched</code>). <code>check</code> trả <code>true</code> (có lỗi) khi <b>cả hai</b>: đã chạm ô <b>và</b> ngắn hơn 3 ký tự.</p><p>Câu 1: lúc đầu <code>touched</code> là <code>false</code>, nên dù \"AB\" ngắn vẫn <code>false</code>. Sau blur, <code>touched</code> là <code>true</code>: \"AB\" cho <code>true</code>, \"ABC\" cho <code>false</code>. Nhật ký <code>false, true, false</code>.</p><ul><li>\"false, true, true\" nghĩ rằng lỗi đã hiện thì không tự hết.</li><li>\"true, true, false\" kiểm ngay từ đầu, bỏ qua <code>touched</code>.</li><li>\"false, false, false\" coi \"AB\" đủ dài.</li></ul><p>Câu 2: <code>trim</code> trước: \"A\", \"B C\", \"\". Lọc độ dài ≥ 2 chỉ còn <code>B C</code>, dài 3 vì dấu cách giữa vẫn tính. \"BC\" nghĩ <code>trim</code> xoá mọi dấu cách; \"A, B C\" đúng nếu đếm trước khi cắt.</p><p>Vì sao người ta chờ rời ô mới báo lỗi? Đang gõ chữ đầu mà đã đỏ \"quá ngắn\" là mắng người dùng khi họ chưa làm xong.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>\nfunction run(){\n  let touched = false;\n  const check = value =&gt; touched &amp;&amp; value.length &lt; 3;\n  const log = [check('AB')];\n  touched = true; // blur\n  log.push(check('AB'), check('ABC'));\n  return log;\n}\nrun().join(', ')</code></pre><p>What does the log contain before blur, after blur and after the correction? / Nhật ký ghi gì trước khi rời ô, sau khi rời ô và sau khi sửa?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "false, true, true / false, true, true"
+              },
+              {
+                "ma": "b",
+                "noiDung": "true, true, false / true, true, false"
+              },
+              {
+                "ma": "c",
+                "noiDung": "false, true, false / false, true, false"
+              },
+              {
+                "ma": "d",
+                "noiDung": "false, false, false / false, false, false"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>AB has two characters. The first blur triggers validation and the minimum length of three fails at that point. / AB có hai ký tự. Lần rời ô đầu kích hoạt kiểm và giới hạn tối thiểu ba ký tự trượt lúc đó.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const values = [' A ', ' B C ', '  '];\nvalues.map(s =&gt; s.trim()).filter(s =&gt; s.length &gt;= 2).join(', ')</code></pre><p>Zod 3.23.8 applies trim before min in z.string().trim().min(2). Which input passes in this JavaScript model? / Zod 3.23.8 chạy trim trước min trong z.string().trim().min(2). Trong đoạn JavaScript mô phỏng, chuỗi nào đạt?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "BC / BC"
+              },
+              {
+                "ma": "b",
+                "noiDung": "B C / B C"
+              },
+              {
+                "ma": "c",
+                "noiDung": "A, B C / A, B C"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A / A"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>With Zod 3.23.8 the order of the checks matters. The first and last values shrink below the minimum. The middle space survives, so the middle entry has three characters. / Trong Zod 3.23.8, thứ tự kiểm rất quan trọng. Giá trị thứ nhất và cuối đều ngắn hơn mức tối thiểu sau khi cắt. Dấu cách giữa hai chữ vẫn còn nên mục ở giữa có ba ký tự.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Expecting an error on the first keystroke confuses onTouched with onChange. The hidden answer check distinguishes the two sequences.|||Đợi lỗi ngay phím đầu là nhầm onTouched với onChange. Ca kiểm ẩn đáp án phân biệt hai chuỗi thao tác."
+        },
+        {
+          "loi": "After that first blur the field validates on changes. ABC has three characters and the length error clears as the user edits. The user can stay in the field.|||Sau lần rời ô đầu, ô kiểm khi thay đổi. ABC có ba ký tự và lỗi độ dài hết lúc người dùng sửa."
+        }
+      ]
+    },
+    {
+      "title": "Preview and save disagree on code length",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Code review",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Preview and save disagree on code length</b> · Code review</p><h4>Situation</h4>\n<p>A colleague added a shorter check to save. The preview rejects a batch code but the button accepts it. The operator receives conflicting instructions.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n<p><code>src/review.js</code> The first comment to send.</p>\n<p>Preview and save disagree on code length</p><ul><li><b>a</b> Show every validation error only after submission.</li><li><b>b</b> Rename the button to make it easier to find.</li><li><b>c</b> Keep the validation but save the original string.</li><li><b>d</b> Save the validated result, including its cleaned value.</li></ul>\n<h4>What to do</h4>\n<ol><li>First enter the letter of the most important comment in review.js. Then fix App.jsx.</li><li>Keep validate as the only rule. Show its error or Hợp lệ while typing.</li><li>Lưu accepts only valid codes and displays the cleaned result. An invalid attempt preserves the previous saved code.</li></ol>\n<h4>Example action and result</h4>\n<p>Type AB and click Lưu. The result is Tối thiểu 3, Chưa lưu.</p>\n<h4>Notes</h4>\n<p>Use the supplied local validator in place of an external schema library. Keep raw input unchanged.</p><p>The web editor uses a local JavaScript function here. For React Hook Form and Zod, use the VS Code lab in this lesson.</p>",
+      "problemHtmlVi": "<p><b>Xem trước và lưu dùng hai giới hạn độ dài</b> · Góp ý mã</p><h4>Tình huống</h4>\n<p>Đồng nghiệp thêm luật ngắn hơn vào save. Bản xem trước từ chối mã lô nhưng nút lưu lại nhận. Nhân viên nhận hướng dẫn mâu thuẫn.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n<p><code>src/review.js</code> Góp ý cần gửi đầu tiên.</p>\n<p>Xem trước và lưu dùng hai giới hạn độ dài</p><ul><li><b>a</b> Chỉ hiện mọi lỗi sau khi gửi.</li><li><b>b</b> Đổi tên nút để dễ tìm hơn.</li><li><b>c</b> Giữ kiểm nhưng lưu chuỗi gốc.</li><li><b>d</b> Lưu kết quả đã kiểm cùng giá trị sạch.</li></ul>\n<h4>Việc cần làm</h4>\n<ol><li>Trước hết điền chữ cái của góp ý quan trọng nhất vào review.js. Sau đó sửa App.jsx.</li><li>Giữ validate là luật duy nhất. Hiện lỗi của nó hoặc Hợp lệ khi gõ.</li><li>Lưu chỉ nhận mã hợp lệ và hiện kết quả đã làm sạch. Lần thử sai giữ mã đã lưu trước.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên gõ AB rồi bấm “Lưu”. Form báo “Tối thiểu 3” và kết quả vẫn ghi “Chưa lưu”.</p>\n<h4>Lưu ý</h4>\n<p>Dùng hàm kiểm cục bộ có sẵn thay thư viện lược đồ ngoài. Giữ đầu vào thô.</p><p>Bài trên web dùng hàm JavaScript tự viết. Bài thực hành trong VS Code ở cuối mục này dùng React Hook Form và Zod.</p>",
+      "inputSpec": "Type AB and click Lưu.|||Nhân viên gõ AB rồi bấm “Lưu”.",
+      "outputSpec": "The result is Tối thiểu 3, Chưa lưu.|||Form báo “Tối thiểu 3” và kết quả vẫn ghi “Chưa lưu”.",
+      "constraints": "Use the supplied local validator in place of an external schema library. Keep raw input unchanged.|||Dùng hàm kiểm cục bộ có sẵn thay thư viện lược đồ ngoài. Giữ đầu vào thô.",
+      "examplesJson": [
+        {
+          "input": "Type AB and click Lưu.|||Nhân viên gõ AB rồi bấm “Lưu”.",
+          "output": "The result is Tối thiểu 3, Chưa lưu.|||Form báo “Tối thiểu 3” và kết quả vẫn ghi “Chưa lưu”.",
+          "explanation": "Use that same result in the save handler. If an error exists, skipping the setter leaves the last accepted code in place.|||Dùng cùng kết quả đó trong hàm lưu. Nếu có lỗi, bỏ qua hàm đặt sẽ giữ mã đã nhận lần trước."
+        }
+      ],
+      "hintsJson": [
+        "Compare the two boundaries. The status message uses validate, but the old save handler uses a shorter raw length requirement.|||So hai nơi. Thông báo trạng thái dùng validate nhưng hàm lưu cũ dùng mức độ dài thô ngắn hơn.",
+        "Read the shape of the validation result. Its error field describes the rule failure and value holds the trimmed output.|||Đọc cấu trúc kết quả kiểm. Trường error mô tả lỗi quy tắc còn value giữ đầu ra đã bỏ khoảng trắng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\n\nfunction validate(raw) {\n  const value = raw.trim();\n  return {value,error:value.length < 3 ? 'Tối thiểu 3' : ''};\n}\nexport default function App() {\n  const [raw,setRaw] = useState('');\n  const [saved,setSaved] = useState('Chưa lưu');\n  const result = validate(raw);\n  function save() {\n    if (raw.length >= 2) setSaved(raw);\n  }\n  return <main>\n    <input aria-label=\"Mã lô\" value={raw} onChange={e => setRaw(e.target.value)} />\n    <p role=\"status\">{result.error || 'Hợp lệ'}</p>\n    <button onClick={save}>Lưu</button>\n    <output>{saved}</output>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/review.js",
+          "language": "javascript",
+          "code": "export const feedback = '';\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\n\nfunction validate(raw) {\n  const value = raw.trim();\n  return {value,error:value.length < 3 ? 'Tối thiểu 3' : ''};\n}\nexport default function App() {\n  const [raw,setRaw] = useState('');\n  const [saved,setSaved] = useState('Chưa lưu');\n  const result = validate(raw);\n  function save() {\n    if (!result.error) setSaved(result.value);\n  }\n  return <main>\n    <input aria-label=\"Mã lô\" value={raw} onChange={e => setRaw(e.target.value)} />\n    <p role=\"status\">{result.error || 'Hợp lệ'}</p>\n    <button onClick={save}>Lưu</button>\n    <output>{saved}</output>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/review.js",
+          "language": "javascript",
+          "code": "export const feedback = 'd';\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The preview says \"Tối thiểu 3\" yet \"Lưu\" accepts \"AB\". Two rules live side by side: <code>validate</code> (≥ 3 after trimming) and a separate condition in <code>save</code> (<code>raw.length &gt;= 2</code>). One rule kept in two places eventually drifts.</p><p>The most important comment is <b>d</b>: save based on the <b>validation result</b> and store the cleaned value. Showing errors only on submit (a) or renaming the button (b) does not align the rules; storing the raw string (c) puts stray spaces into the data.</p><pre><code>  function save() {\n    if (!result.error) setSaved(result.value);\n  }</code></pre><p><b>Trace it:</b> \" ABC \": <code>result</code> is <code>{value:'ABC', error:''}</code>, \"ABC\" is saved and the box keeps \" ABC \". Type \"A\" and save: there is an <code>error</code>, nothing happens, the output stays \"ABC\".</p><p><b>Wrong fix:</b> <code>if (!result.error) setSaved(raw)</code>. One rule now, but the stored value keeps its spaces and a later search for \"ABC\" misses it.</p><p>Sample comment: \"<code>save</code> checks <code>raw.length &gt;= 2</code>, which differs from <code>validate</code>. Type AB and save: the form shows an error but still saves. Use <code>result.error</code> and store <code>result.value</code>.\"</p>",
+      "solutionExplanationHtmlVi": "<p>Bản xem trước báo \"Tối thiểu 3\" mà bấm \"Lưu\" vẫn nhận \"AB\". Có hai luật sống song song: <code>validate</code> (≥ 3 sau khi cắt) và một điều kiện viết riêng trong <code>save</code> (<code>raw.length &gt;= 2</code>). Hai nơi giữ một luật thì sớm muộn cũng lệch.</p><p>Góp ý quan trọng nhất là <b>d</b>: lưu dựa trên <b>kết quả đã kiểm</b> và lưu giá trị đã làm sạch. Đợi gửi mới hiện lỗi (a) hay đổi tên nút (b) không làm hai luật khớp nhau; lưu chuỗi gốc (c) đưa dấu cách thừa vào dữ liệu.</p><pre><code>  function save() {\n    if (!result.error) setSaved(result.value);\n  }</code></pre><p><b>Chạy tay:</b> \" ABC \": <code>result</code> là <code>{value:'ABC', error:''}</code>, lưu \"ABC\", ô vẫn giữ \" ABC \". Gõ \"A\" rồi \"Lưu\": có <code>error</code>, không làm gì, output vẫn \"ABC\".</p><p><b>Sửa nhầm:</b> <code>if (!result.error) setSaved(raw)</code>. Luật đã thống nhất nhưng thứ lưu lại còn dấu cách, sau này tìm \"ABC\" không thấy.</p><p>Góp ý mẫu: \"<code>save</code> đang kiểm <code>raw.length &gt;= 2</code>, khác <code>validate</code>. Gõ AB rồi Lưu: form báo lỗi nhưng vẫn lưu. Nên dùng <code>result.error</code> và lưu <code>result.value</code>.\"</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "ma-nguon",
+            "khop": "feedback\\s*=\\s*['\"]d['\"]",
+            "phuDinh": false,
+            "tep": "src/review.js",
+            "truoc": [],
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Tối thiểu 3",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "AB"
+              }
+            ],
+            "moTa": {
+              "en": "Type AB input → Text [role=\"status\"] Tối thiểu 3",
+              "vi": "Gõ AB input → Chữ [role=\"status\"] Tối thiểu 3"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "Chưa lưu",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "AB"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Type AB input → Click button → Text output Chưa lưu",
+              "vi": "Gõ AB input → Bấm button → Chữ output Chưa lưu"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "output",
+            "thuocTinh": "value",
+            "giaTri": "ABC",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": " ABC "
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "A"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type  ABC  input → Click button → Type A input → Click button → Property output value ABC",
+              "vi": "Gõ  ABC  input → Bấm button → Gõ A input → Bấm button → Thuộc tính output value ABC"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input",
+            "thuocTinh": "value",
+            "giaTri": " ABC ",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": " ABC "
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type  ABC  input → Click button → Property input value  ABC ",
+              "vi": "Gõ  ABC  input → Bấm button → Thuộc tính input value  ABC "
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Saving raw text after checking the error leaks outer spaces. The hidden check compares the saved label with the exact trimmed code.|||Lưu chữ thô sau khi kiểm lỗi làm lọt dấu cách ngoài. Ca kiểm ẩn so nhãn đã lưu với đúng mã được cắt."
+        },
+        {
+          "loi": "On success save the cleaned value. The input can still display spaces while the stored code is ready for a later request. The saved code should match the preview rule even when a user pastes text with spaces.|||Khi thành công lưu giá trị sạch. Ô vẫn có thể hiện dấu cách trong khi mã lưu đã sẵn sàng cho yêu cầu sau. Khi nhân viên dán mã có dấu cách ở hai đầu, bản xem trước và thao tác lưu phải dùng cùng quy tắc kiểm."
+        }
+      ]
+    },
+    {
+      "title": "Validation errors before submission",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 10,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Investigation",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Validation errors before submission</b> · Investigation</p><h4>Situation</h4>\n<p>A user sees a red error on a fresh form. After pressing Kiểm and correcting the field, the error should disappear immediately.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show Sẵn sàng before the first submission. After submission show Thiếu mã for empty or whitespace-only text.</li><li>After the first attempt, update the message on each edit. Keep the form on the page.</li></ol>\n<h4>Example action and result</h4>\n<p>Submit an empty field, then type K. The result is Thiếu mã, then Sẵn sàng.</p>\n<h4>Notes</h4>\n<p>Use the existing attempted flag and errorFor. This is a local model of submit followed by change validation.</p><p>The web editor uses a local JavaScript function here. For React Hook Form and Zod, use the VS Code lab in this lesson.</p>",
+      "problemHtmlVi": "<p><b>Lỗi kiểm dữ liệu hiện trước khi gửi</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Người dùng thấy lỗi đỏ trên form mới. Sau khi bấm Kiểm rồi sửa ô, lỗi phải hết ngay.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện Sẵn sàng trước lần gửi đầu. Sau gửi hiện Thiếu mã cho chữ rỗng hoặc chỉ có khoảng trắng.</li><li>Sau lần thử đầu, cập nhật thông báo mỗi lần sửa. Giữ form trên trang.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên gửi form trống và thấy “Thiếu mã”. Khi họ gõ K, thông báo đổi thành “Sẵn sàng”.</p>\n<h4>Lưu ý</h4>\n<p>Dùng cờ attempted và errorFor sẵn có. Đây là mô hình cục bộ của kiểm khi gửi rồi khi đổi.</p><p>Bài trên web dùng hàm JavaScript tự viết. Bài thực hành trong VS Code ở cuối mục này dùng React Hook Form và Zod.</p>",
+      "inputSpec": "Submit an empty field, then type K.|||Nhân viên gửi form trống và thấy “Thiếu mã”.",
+      "outputSpec": "The result is Thiếu mã, then Sẵn sàng.|||Khi họ gõ K, thông báo đổi thành “Sẵn sàng”.",
+      "constraints": "Use the existing attempted flag and errorFor. This is a local model of submit followed by change validation.|||Dùng cờ attempted và errorFor sẵn có. Đây là mô hình cục bộ của kiểm khi gửi rồi khi đổi.",
+      "examplesJson": [
+        {
+          "input": "Submit an empty field, then type K.|||Nhân viên gửi form trống và thấy “Thiếu mã”.",
+          "output": "The result is Thiếu mã, then Sẵn sàng.|||Khi họ gõ K, thông báo đổi thành “Sẵn sàng”.",
+          "explanation": "Use that flag to gate the computed error. Before submission the expression returns an empty message even when the field has no text.|||Dùng cờ để quyết định hiện lỗi tính được. Trước khi gửi, biểu thức trả thông báo rỗng dù ô chưa có chữ."
+        }
+      ],
+      "hintsJson": [
+        "Distinguish whether a rule fails from whether the user should see it. An empty initial field fails the rule before any interaction.|||Phân biệt luật có trượt với lúc người dùng cần thấy lỗi. Ô đầu rỗng trượt luật trước mọi tương tác.",
+        "Find the event that changes attempted. Submitting the form sets it to true and prevents the browser from reloading the page.|||Tìm sự kiện đổi attempted. Gửi form đặt nó thành true và chặn trình duyệt tải lại trang."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nconst errorFor = value => value.trim() ? '' : 'Thiếu mã';\nexport default function App() {\n  const [value,setValue] = useState('');\n  const [attempted,setAttempted] = useState(false);\n  const error = errorFor(value);\n  return <form onSubmit={e => {e.preventDefault(); setAttempted(true)}}>\n    <label>Mã<input value={value} onChange={e => setValue(e.target.value)} /></label>\n    <button>Kiểm</button>\n    <p>{error || 'Sẵn sàng'}</p>\n  </form>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nconst errorFor = value => value.trim() ? '' : 'Thiếu mã';\nexport default function App() {\n  const [value,setValue] = useState('');\n  const [attempted,setAttempted] = useState(false);\n  const error = attempted ? errorFor(value) : '';\n  return <form onSubmit={e => {e.preventDefault(); setAttempted(true)}}>\n    <label>Mã<input value={value} onChange={e => setValue(e.target.value)} /></label>\n    <button>Kiểm</button>\n    <p>{error || 'Sẵn sàng'}</p>\n  </form>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The form opens already showing \"Thiếu mã\" although the user has done nothing: <code>error</code> is computed straight from the empty <code>value</code>. The task wants silence until the first submit, then feedback on every edit.</p><p><code>onSubmit</code> already sets the <code>attempted</code> flag; just use it: <code>attempted ? errorFor(value) : ''</code>. The error is not stored in state; it is recomputed from the current <code>value</code> on each render, so an edit updates it at once.</p><pre><code>export default function App() {\n  const [value,setValue] = useState('');\n  const [attempted,setAttempted] = useState(false);\n  const error = attempted ? errorFor(value) : '';\n  return &lt;form onSubmit={e =&gt; {e.preventDefault(); setAttempted(true)}}&gt;\n    &lt;label&gt;Mã&lt;input value={value} onChange={e =&gt; setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;button&gt;Kiểm&lt;/button&gt;\n    &lt;p&gt;{error || 'Sẵn sàng'}&lt;/p&gt;\n  &lt;/form&gt;;\n}</code></pre><p><b>Trace it:</b> on load nothing was submitted, \"Sẵn sàng\". Submit empty: <code>attempted</code> becomes <code>true</code>, \"Thiếu mã\". Type K: <code>errorFor('K')</code> is empty, \"Sẵn sàng\". Replace with spaces only: <code>trim</code> yields empty and the error returns.</p><p><b>Wrong fix:</b> <code>attempted ? 'Thiếu mã' : ''</code>. Right after an empty submit, but still red after typing a code. Only submitting <b>then editing</b> reveals it.</p><p>This is React Hook Form's familiar default: validate on submit, then on change. <code>preventDefault</code> stops the page reload.</p>",
+      "solutionExplanationHtmlVi": "<p>Form vừa mở đã đỏ \"Thiếu mã\", dù người dùng chưa làm gì. <code>error</code> đang được tính thẳng từ <code>value</code> rỗng. Đề muốn: im lặng tới lần gửi đầu, sau đó báo lỗi theo từng lần sửa.</p><p>Cờ <code>attempted</code> đã được bật trong <code>onSubmit</code>; chỉ cần dùng nó: <code>attempted ? errorFor(value) : ''</code>. Lỗi không lưu vào state, nó được tính lại mỗi lần vẽ từ <code>value</code> hiện tại, nên sửa là đổi ngay.</p><pre><code>export default function App() {\n  const [value,setValue] = useState('');\n  const [attempted,setAttempted] = useState(false);\n  const error = attempted ? errorFor(value) : '';\n  return &lt;form onSubmit={e =&gt; {e.preventDefault(); setAttempted(true)}}&gt;\n    &lt;label&gt;Mã&lt;input value={value} onChange={e =&gt; setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;button&gt;Kiểm&lt;/button&gt;\n    &lt;p&gt;{error || 'Sẵn sàng'}&lt;/p&gt;\n  &lt;/form&gt;;\n}</code></pre><p><b>Chạy tay:</b> mở: chưa gửi, \"Sẵn sàng\". Gửi trống: <code>attempted</code> thành <code>true</code>, \"Thiếu mã\". Gõ K: <code>errorFor('K')</code> rỗng, \"Sẵn sàng\". Xoá thành toàn dấu cách: <code>trim</code> cho rỗng, lỗi hiện lại.</p><p><b>Sửa nhầm:</b> <code>attempted ? 'Thiếu mã' : ''</code>. Đúng lúc vừa gửi trống, nhưng gõ mã rồi vẫn đỏ. Phải gửi <b>rồi sửa</b> mới lộ.</p><p>Đây là hành vi mặc định quen thuộc của React Hook Form: kiểm khi gửi, sau đó kiểm khi đổi. <code>preventDefault</code> giữ trang không tải lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Sẵn sàng",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Sẵn sàng",
+              "vi": "Chữ p Sẵn sàng"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Thiếu mã",
+            "truoc": [
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              }
+            ],
+            "moTa": {
+              "en": "Submit form → Text p Thiếu mã",
+              "vi": "Gửi form → Chữ p Thiếu mã"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Sẵn sàng",
+            "truoc": [
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "K"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Submit form → Type K input → Text p Sẵn sàng",
+              "vi": "Gửi form → Gõ K input → Chữ p Sẵn sàng"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Thiếu mã",
+            "truoc": [
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "K"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": " "
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Submit form → Type K input → Type   input → Text p Thiếu mã",
+              "vi": "Gửi form → Gõ K input → Gõ   input → Chữ p Thiếu mã"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed error after submission ignores the correction. The hidden typing check expects Sẵn sàng when the user enters K.|||Lỗi cố định sau gửi bỏ qua lần sửa. Ca kiểm ẩn gõ chữ mong đợi Sẵn sàng khi người dùng nhập K."
+        },
+        {
+          "loi": "After submission, keep checking the latest value on every render. A correction clears the error, and deleting the code brings it back. The initial message describes the form before an attempt. After submission the current input determines what the user sees.|||Sau gửi, tiếp tục kiểm giá trị mới nhất mỗi lần render. Sửa đúng làm hết lỗi, xóa mã khiến lỗi trở lại. Trước khi gửi, form chỉ báo đã sẵn sàng. Sau đó mỗi lần sửa ô đều có thể làm thông báo thay đổi."
+        }
+      ]
+    },
+    {
+      "title": "Parsing quantities with strict input rules",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 16,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Interview",
+        "interview"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "interview",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Parsing quantities with strict input rules</b> · Interview</p><h4>Situation</h4>\n<p>An interviewer asks you to convert typed quantities for a packing slip. A customer then enters scientific notation that the service rejects.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>First convert input to a number and show Số hộp followed by the quantity from 1 to 8. Otherwise show Sai số.</li><li>Then permit only ASCII digits after trimming. Accept leading zeros and reject fractions and exponential notation.</li></ol>\n<h4>Example action and result</h4>\n<p>Type 03. The result is Số hộp 3.</p>\n<h4>Notes</h4>\n<p>Keep the raw input editable. Validate the string before converting it.</p><p>The web editor uses a local JavaScript function here. For React Hook Form and Zod, use the VS Code lab in this lesson.</p>",
+      "problemHtmlVi": "<p><b>Đọc số lượng theo quy tắc nhập chặt</b> · Phỏng vấn</p><h4>Tình huống</h4>\n<p>Người phỏng vấn yêu cầu đổi số lượng gõ vào phiếu đóng hàng. Sau đó khách nhập dạng khoa học mà dịch vụ từ chối.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bước một đổi đầu vào thành số và hiện Số hộp kèm số lượng từ 1 đến 8. Ngoài khoảng hiện Sai số.</li><li>Bước hai chỉ cho chữ số ASCII sau khi bỏ khoảng trắng hai đầu. Nhận số không đầu, từ chối phân số và ký pháp số mũ.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên gõ 03. Bản xem trước hiện “Số hộp 3”.</p>\n<h4>Lưu ý</h4>\n<p>Giữ đầu vào thô để sửa. Kiểm chuỗi trước khi đổi số.</p><p>Bài trên web dùng hàm JavaScript tự viết. Bài thực hành trong VS Code ở cuối mục này dùng React Hook Form và Zod.</p>",
+      "inputSpec": "Type 03.|||Nhân viên gõ 03.",
+      "outputSpec": "The result is Số hộp 3.|||Bản xem trước hiện “Số hộp 3”.",
+      "constraints": "Keep the raw input editable. Validate the string before converting it.|||Giữ đầu vào thô để sửa. Kiểm chuỗi trước khi đổi số.",
+      "examplesJson": [
+        {
+          "input": "Type 03.|||Nhân viên gõ 03.",
+          "output": "The result is Số hộp 3.|||Bản xem trước hiện “Số hộp 3”.",
+          "explanation": "Convert only a matching string. Leading zeros disappear in the numeric output and the existing bounds reject zero and nine.|||Chỉ đổi chuỗi khớp. Số không đầu biến mất ở đầu ra số và giới hạn sẵn có từ chối không và chín."
+        }
+      ],
+      "hintsJson": [
+        "Separate the input format from the output range. The first requirement covers quantity while the second restricts how users may write it.|||Tách định dạng đầu vào khỏi khoảng đầu ra. Yêu cầu đầu xét số lượng còn yêu cầu sau giới hạn cách viết.",
+        "Trim the text before checking its shape. The pattern requires at least one ASCII digit and covers the entire remaining string.|||Bỏ khoảng trắng trước khi kiểm hình dạng. Mẫu mong đợi ít nhất một chữ số ASCII và bao cả chuỗi còn lại."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\n\nfunction parseUnits(raw) {\n  const value = raw.trim();\n  if (!value) return 'Sai số';\n  const units = Number(value);\n  return units >= 1 && units <= 8 ? 'Số hộp '+units : 'Sai số';\n}\nexport default function App() {\n  const [raw,setRaw] = useState('');\n  return <main>\n    <input aria-label=\"Số hộp\" value={raw} onChange={e => setRaw(e.target.value)} />\n    <p>{parseUnits(raw)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\n\nfunction parseUnits(raw) {\n  const value = raw.trim();\n  if (!/^[0-9]+$/.test(value)) return 'Sai số';\n  const units = Number(value);\n  return units >= 1 && units <= 8 ? 'Số hộp '+units : 'Sai số';\n}\nexport default function App() {\n  const [raw,setRaw] = useState('');\n  return <main>\n    <input aria-label=\"Số hộp\" value={raw} onChange={e => setRaw(e.target.value)} />\n    <p>{parseUnits(raw)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>\"3e0\" is accepted as 3 boxes. <code>Number</code> understands many notations: exponents, <code>0x10</code>, and the empty string as 0. The new requirement is narrower: <b>digits only</b>. So check the <b>string</b> before converting.</p><p><code>/^[0-9]+$/</code> means digits only from start to end, at least one. Only then call <code>Number</code>, then check the 1–8 range. Two different rules, two steps.</p><pre><code>function parseUnits(raw) {\n  const value = raw.trim();\n  if (!/^[0-9]+$/.test(value)) return 'Sai số';\n  const units = Number(value);\n  return units &gt;= 1 &amp;&amp; units &lt;= 8 ? 'Số hộp '+units : 'Sai số';\n}</code></pre><p><b>Trace it:</b> \"03\" matches and becomes 3, \"Số hộp 3\". \"9\" matches but is out of range, \"Sai số\". \"3e0\", \"2.5\", \"-1\", \"\" do not match, \"Sai số\".</p><p><b>Wrong fix:</b> testing <code>Number.isNaN(Number(value))</code>. \"3e0\" is not NaN, so it slips through, and so does \"2.5\". What exposes it are notations valid in JavaScript but not in the business rule.</p><p><b>In an interview,</b> ask which formats are accepted, explain why the raw text stays in state (typing passes through unfinished values), and say the server must validate again. <code>type=\"number\"</code> is no substitute: it still lets people type <code>e</code>.</p><h4>Sample answer</h4><p>I would ask the service team what a valid quantity looks like before converting the input. The first rule is a range, and I can check that after converting the string. The second rule changes the problem because different strings can represent the same number. I would trim the outer spaces and test the entire text for digits before conversion. That lets a clerk type leading zeros while keeping exponent notation out. I would keep the original text in the field and preview the numeric result separately. I would test zero, both limits and a fraction, then compare two spellings of three to show why the extra validation matters.</p><ol><li>Why reject an empty string? Number would turn it into zero.</li><li>Why keep raw text? Editing needs intermediate values.</li><li>Where else to validate? Repeat the contract on the server.</li></ol>",
+      "solutionExplanationHtmlVi": "<p>\"3e0\" được nhận thành 3 hộp. <code>Number</code> hiểu nhiều cách viết: ký pháp mũ, <code>0x10</code>, chuỗi rỗng thành 0. Yêu cầu mới hẹp hơn: chỉ <b>chữ số</b>. Muốn vậy phải kiểm <b>chuỗi</b> trước khi đổi thành số.</p><p><code>/^[0-9]+$/</code> nghĩa là từ đầu tới cuối chỉ gồm chữ số, ít nhất một. Qua được mới <code>Number</code>, rồi mới kiểm khoảng 1–8. Hai luật khác loại, viết thành hai bước.</p><pre><code>function parseUnits(raw) {\n  const value = raw.trim();\n  if (!/^[0-9]+$/.test(value)) return 'Sai số';\n  const units = Number(value);\n  return units &gt;= 1 &amp;&amp; units &lt;= 8 ? 'Số hộp '+units : 'Sai số';\n}</code></pre><p><b>Chạy tay:</b> \"03\" khớp mẫu, thành 3, \"Số hộp 3\". \"9\" khớp mẫu nhưng ngoài khoảng, \"Sai số\". \"3e0\", \"2.5\", \"-1\", \"\" không khớp, \"Sai số\".</p><p><b>Sửa nhầm:</b> kiểm <code>Number.isNaN(Number(value))</code>. \"3e0\" không phải NaN nên vẫn lọt; \"2.5\" cũng thế. Đầu vào làm lộ là những cách viết hợp lệ với JavaScript mà không hợp lệ với nghiệp vụ.</p><p><b>Phỏng vấn:</b> hỏi trước định dạng được chấp nhận, rồi nói vì sao giữ chữ gốc trong state (đang gõ có giá trị dở dang), và rằng máy chủ vẫn phải kiểm lại. <code>type=\"number\"</code> không thay được việc này: nó vẫn cho gõ <code>e</code>.</p><h4>Trả lời mẫu</h4><p>Em sẽ hỏi nhóm dịch vụ số lượng hợp lệ được viết thế nào trước khi đổi đầu vào. Quy tắc đầu là giới hạn khoảng, có thể kiểm sau khi đổi chuỗi. Quy tắc sau thay đổi bài toán vì nhiều chuỗi biểu diễn cùng một số. Em bỏ khoảng trắng ngoài và kiểm toàn bộ chữ chỉ gồm chữ số trước khi chuyển đổi. Như vậy nhân viên vẫn gõ được số không đầu, còn dạng số mũ bị loại. </p><ol><li>Vì sao từ chối chuỗi rỗng? Number sẽ đổi thành không.</li><li>Vì sao giữ chữ thô? Khi sửa cần giá trị trung gian.</li><li>Kiểm ở đâu nữa? Kiểm lại hợp đồng trên máy chủ.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Số hộp 3",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "03"
+              }
+            ],
+            "moTa": {
+              "en": "Type 03 input → Text p Số hộp 3",
+              "vi": "Gõ 03 input → Chữ p Số hộp 3"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Sai số",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "9"
+              }
+            ],
+            "moTa": {
+              "en": "Type 9 input → Text p Sai số",
+              "vi": "Gõ 9 input → Chữ p Sai số"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Sai số",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "3e0"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type 3e0 input → Text p Sai số",
+              "vi": "Gõ 3e0 input → Chữ p Sai số"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Sai số",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "2.5"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type 2.5 input → Text p Sai số",
+              "vi": "Gõ 2.5 input → Chữ p Sai số"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Testing only for NaN accepts 3e0. The hidden scientific notation check expects Sai số and catches this gap.|||Chỉ kiểm NaN nhận 3e0. Ca kiểm ẩn ký pháp khoa học mong đợi Sai số và phát hiện lỗ hổng."
+        },
+        {
+          "loi": "Compare 03 with 3e0. Both convert to three, but only the first represents the accepted decimal format for the packing service. A clerk can correct a partially typed number without losing the original string in the field.|||So 03 với 3e0. Cả hai đổi thành ba nhưng chỉ dạng đầu đúng định dạng thập phân dịch vụ nhận. Nhân viên có thể sửa số nhập dở vì ô vẫn giữ nguyên chuỗi ban đầu."
+        }
+      ]
+    },
+    {
+      "title": "VS Code: validating a packing form with React Hook Form and Zod",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 32,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Local lab",
+        "project"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "project",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>VS Code: validating a packing form with React Hook Form and Zod</b> · Local lab</p><h4>Situation</h4>\n<p>The warehouse team wants to share one validation rule between the form and a later service. The current screen accepts a blank code and a fractional quantity.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> Form and entry point.</p>\n<p><code>src/schema.js</code> Input rules.</p>\n<p><code>schema.test.js</code> Checks the schema independently of the browser.</p>\n<p><code>package.json</code> Pinned packages and commands.</p>\n<p><code>index.html</code> Mount point.</p>\n\n<h4>What to do</h4>\n<ol><li>Open the folder in VS Code. With Node 22.22 or newer, run npm install and npm run dev. Open the local URL printed by Vite.</li><li>Connect the Zod schema with zodResolver. Use onTouched so the first error appears when focus leaves a field.</li><li>Trim the code and require three characters. Accept only decimal digits for a quantity from 1 through 8 without leading zeros. Submit the quantity as a number.</li><li>Check that AB, 2.5 and 9 fail in their own fields. A valid save shows the cleaned code and count. Run npm test for both schema tests, then npm run build and check that Vite writes dist.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk enters “ K10 ” and 3 and presses Lưu. The output reads K10 · 3.</p>\n<h4>Notes</h4>\n<p>This is a manual local lab. The web grader does not provide these packages.</p>",
+      "problemHtmlVi": "<p><b>Kiểm form đóng gói bằng React Hook Form và Zod trong VS Code</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Nhóm kho muốn dùng chung luật kiểm giữa form và dịch vụ sau này. Màn hình hiện nhận cả mã trống lẫn số hộp lẻ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Form và điểm vào.</p>\n<p><code>src/schema.js</code> Quy tắc đầu vào.</p>\n<p><code>schema.test.js</code> Kiểm schema riêng với trình duyệt.</p>\n<p><code>package.json</code> Phiên bản gói và lệnh chạy.</p>\n<p><code>index.html</code> Nơi gắn ứng dụng.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Mở thư mục trong VS Code. Dùng Node 22.22 trở lên, chạy npm install rồi npm run dev. Mở địa chỉ cục bộ Vite in ra.</li><li>Nối schema Zod bằng zodResolver. Dùng onTouched để lỗi đầu tiên hiện khi người dùng rời ô.</li><li>Bỏ khoảng trắng hai đầu mã và yêu cầu tối thiểu ba ký tự. Số hộp phải là số nguyên từ 1 đến 8, không có số 0 ở đầu. Khi gửi, chuyển số hộp thành kiểu số.</li><li>Thử AB, 2.5 và 9. Mỗi giá trị phải báo lỗi ở đúng ô. Khi lưu thành công, form hiện mã đã làm sạch và số hộp. Chạy npm test để kiểm hai ca schema rồi chạy npm run build và kiểm tra thư mục dist.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên nhập “ K10 ” và số 3 rồi bấm Lưu. Dòng kết quả hiện K10 · 3.</p>\n<h4>Lưu ý</h4>\n<p>Bài này tự kiểm trên máy. Máy chấm web không có các gói cần dùng.</p>",
+      "inputSpec": "The clerk enters “ K10 ” and 3 and presses Lưu.|||Nhân viên nhập “ K10 ” và số 3 rồi bấm Lưu.",
+      "outputSpec": "The output reads K10 · 3.|||Dòng kết quả hiện K10 · 3.",
+      "constraints": "This is a manual local lab. The web grader does not provide these packages.|||Bài này tự kiểm trên máy. Máy chấm web không có các gói cần dùng.",
+      "examplesJson": [
+        {
+          "input": "The clerk enters “ K10 ” and 3 and presses Lưu.|||Nhân viên nhập “ K10 ” và số 3 rồi bấm Lưu.",
+          "output": "The output reads K10 · 3.|||Dòng kết quả hiện K10 · 3.",
+          "explanation": "For amount, check the original spelling before converting to a number. A decimal point fails the pattern, while nine reaches the numeric maximum check.|||Với số hộp, hãy kiểm cách viết trước khi đổi sang số. Dấu chấm thập phân khiến chuỗi trượt mẫu, còn số 9 đi tới bước kiểm giới hạn trên."
+        }
+      ],
+      "hintsJson": [
+        "Follow the input names back to register. The field names must match the schema keys because the resolver reports errors under those names.|||Theo dõi tên từng ô trong register. Tên ô phải khớp với khóa trong schema vì bộ nối dùng tên đó để trả lỗi cho đúng trường.",
+        "Start with the code rule. The length test needs the trimmed string, so a padded two-letter label must still fail when focus moves away.|||Xét quy tắc mã kiện trước. Phép kiểm độ dài cần chuỗi đã cắt. Khi nhân viên rời ô, mã chỉ có hai chữ vẫn phải báo lỗi dù họ thêm khoảng trắng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {createRoot} from 'react-dom/client';\nimport {useForm} from 'react-hook-form';\nimport {zodResolver} from '@hookform/resolvers/zod';\nimport {schema} from './schema';\n\nfunction App() {\n  const [saved, setSaved] = React.useState('');\n  const {register, handleSubmit, formState:{errors}} = useForm({\n\n    mode: 'onSubmit',\n    defaultValues: {code:'', amount:''}\n  });\n  return (\n    <form onSubmit={handleSubmit(data => setSaved(data.code+' · '+data.amount))}>\n      <label>Mã kiện<input {...register('code')} /></label>\n      {errors.code && <p role=\"alert\">{errors.code.message}</p>}\n      <label>Số hộp<input {...register('amount')} /></label>\n      {errors.amount && <p role=\"alert\">{errors.amount.message}</p>}\n      <button>Lưu</button>\n      <output>{saved || 'Chưa lưu'}</output>\n    </form>\n  );\n}\n\ncreateRoot(document.getElementById('root')).render(<App />);\n"
+        },
+        {
+          "name": "src/schema.js",
+          "language": "javascript",
+          "code": "import {z} from 'zod';\nexport const schema = z.object({code:z.string(),amount:z.string()});\n"
+        },
+        {
+          "name": "schema.test.js",
+          "language": "javascript",
+          "code": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {schema} from './src/schema.js';\n\ntest('clean values',()=>{\n  assert.deepEqual(schema.parse({code:' K10 ',amount:'3'}),{code:'K10',amount:3});\n});\ntest('reject padding and invalid counts',()=>{\n  for(const code of [' AB ','  ']){\n    assert.equal(schema.safeParse({code,amount:'1'}).success,false);\n  }\n  for(const amount of ['0','02','2.5','9','']){\n    assert.equal(schema.safeParse({code:'K10',amount}).success,false);\n  }\n});\n"
+        },
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"repair-intake\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"test\": \"node --test schema.test.js\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"react-hook-form\": \"7.53.0\",\n    \"zod\": \"3.23.8\",\n    \"@hookform/resolvers\": \"3.9.0\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"5.4.21\"\n  }\n}\n"
+        },
+        {
+          "name": "index.html",
+          "language": "html",
+          "code": "<!doctype html><html lang=\"vi\"><meta charset=\"utf-8\"><title>Nhập hàng</title><div id=\"root\"></div><script type=\"module\" src=\"/src/App.jsx\"></script></html>\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {createRoot} from 'react-dom/client';\nimport {useForm} from 'react-hook-form';\nimport {zodResolver} from '@hookform/resolvers/zod';\nimport {schema} from './schema';\n\nfunction App() {\n  const [saved, setSaved] = React.useState('');\n  const {register, handleSubmit, formState:{errors}} = useForm({\n    resolver: zodResolver(schema),\n    mode: 'onTouched',\n    defaultValues: {code:'', amount:''}\n  });\n  return (\n    <form onSubmit={handleSubmit(data => setSaved(data.code+' · '+data.amount))}>\n      <label>Mã kiện<input {...register('code')} /></label>\n      {errors.code && <p role=\"alert\">{errors.code.message}</p>}\n      <label>Số hộp<input {...register('amount')} /></label>\n      {errors.amount && <p role=\"alert\">{errors.amount.message}</p>}\n      <button>Lưu</button>\n      <output>{saved || 'Chưa lưu'}</output>\n    </form>\n  );\n}\n\ncreateRoot(document.getElementById('root')).render(<App />);\n"
+        },
+        {
+          "name": "src/schema.js",
+          "language": "javascript",
+          "code": "import {z} from 'zod';\n\nexport const schema = z.object({\n  code: z.string().trim().min(3, 'Mã cần 3 ký tự'),\n  amount: z.string().trim().regex(/^[1-9][0-9]*$/, 'Nhập số hộp nguyên dương')\n    .transform(Number).pipe(z.number().max(8, 'Tối đa 8 hộp'))\n});\n"
+        },
+        {
+          "name": "schema.test.js",
+          "language": "javascript",
+          "code": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {schema} from './src/schema.js';\n\ntest('clean values',()=>{\n  assert.deepEqual(schema.parse({code:' K10 ',amount:'3'}),{code:'K10',amount:3});\n});\ntest('reject padding and invalid counts',()=>{\n  for(const code of [' AB ','  ']){\n    assert.equal(schema.safeParse({code,amount:'1'}).success,false);\n  }\n  for(const amount of ['0','02','2.5','9','']){\n    assert.equal(schema.safeParse({code:'K10',amount}).success,false);\n  }\n});\n"
+        },
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"repair-intake\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"test\": \"node --test schema.test.js\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"react-hook-form\": \"7.53.0\",\n    \"zod\": \"3.23.8\",\n    \"@hookform/resolvers\": \"3.9.0\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"5.4.21\"\n  }\n}\n"
+        },
+        {
+          "name": "index.html",
+          "language": "html",
+          "code": "<!doctype html><html lang=\"vi\"><meta charset=\"utf-8\"><title>Nhập hàng</title><div id=\"root\"></div><script type=\"module\" src=\"/src/App.jsx\"></script></html>\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Follow the data: inputs → <code>register</code> → on submit <code>zodResolver</code> runs <code>schema</code> → on success <code>handleSubmit</code> hands you the <b>transformed</b> data, otherwise <code>errors</code> holds a message per field.</p><p>In <code>schema.js</code>: <code>code</code> trims before <code>min(3)</code>. <code>amount</code> arrives as a string; check it with <code>^[1-9][0-9]*$</code> (rejecting \"0\", \"02\", \"2.5\" and empty), <code>transform(Number)</code>, then <code>pipe</code> into a number schema for the upper limit of 8. In <code>App.jsx</code> you only add <code>resolver</code> and change <code>mode</code> to <code>'onTouched'</code>.</p><pre><code>resolver: zodResolver(schema),\nmode: 'onTouched',</code></pre><p><b>Trace it:</b> \" K10 \" and \"3\" → <code>{code:'K10', amount:3}</code>, screen \"K10 · 3\". \"AB\" reports under the code field; \"9\" reports \"Tối đa 8 hộp\" under the count.</p><p><b>Common mistakes:</b> <code>z.string().min(3)</code> without <code>trim</code> lets \" AB \" (4 characters) through. <code>z.coerce.number()</code> accepts \"02\". Forgetting <code>resolver</code> submits anything with no error.</p><p>Check both ways: <code>npm test</code> for the schema, then use the form to see errors appear when you leave a field. Keeping the schema in its own file lets the server reuse the same rules.</p>",
+      "solutionExplanationHtmlVi": "<p>Làm theo đúng đường đi của dữ liệu: ô nhập → <code>register</code> → khi gửi, <code>zodResolver</code> chạy <code>schema</code> → đạt thì <code>handleSubmit</code> đưa dữ liệu <b>đã biến đổi</b> cho bạn, không đạt thì <code>errors</code> có thông báo cho từng ô.</p><p>Trong <code>schema.js</code>: <code>code</code> cắt khoảng trắng rồi mới <code>min(3)</code>. <code>amount</code> đi vào là chuỗi; kiểm bằng regex <code>^[1-9][0-9]*$</code> (loại \"0\", \"02\", \"2.5\", rỗng), <code>transform(Number)</code>, rồi <code>pipe</code> sang schema số để chặn trên 8. Trong <code>App.jsx</code> chỉ cần thêm <code>resolver</code> và đổi <code>mode</code> sang <code>'onTouched'</code>.</p><pre><code>resolver: zodResolver(schema),\nmode: 'onTouched',</code></pre><p><b>Chạy tay:</b> \" K10 \" và \"3\" → <code>{code:'K10', amount:3}</code>, màn hình \"K10 · 3\". \"AB\" báo dưới ô mã; \"9\" báo \"Tối đa 8 hộp\" dưới ô số.</p><p><b>Hay mắc:</b> <code>z.string().min(3)</code> không <code>trim</code> thì \" AB \" (4 ký tự) lọt. Dùng <code>z.coerce.number()</code> cho số hộp thì \"02\" được nhận. Quên <code>resolver</code> thì form gửi mọi thứ mà không lỗi.</p><p>Kiểm cả hai: <code>npm test</code> cho schema, rồi thao tác tay để xem lỗi hiện đúng lúc rời ô. Tách schema ra tệp riêng để máy chủ dùng lại được cùng luật.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "Checking length before trimming accepts a padded AB. Try that input and press Tab to reproduce this mistake before checking the successful case.|||Nếu kiểm độ dài trước khi cắt, form sẽ nhận mã AB có dấu cách ở hai đầu. Hãy thử mã này rồi nhấn Tab để phát hiện lỗi trước khi thử trường hợp thành công."
+        },
+        {
+          "loi": "Connect the resolver to handleSubmit. A valid submission passes transformed data to the callback. An invalid attempt leaves the last result intact.|||Nối bộ kiểm với handleSubmit. Khi dữ liệu hợp lệ, hàm lưu nhận giá trị đã chuyển đổi. Nếu lần gửi sau sai, kết quả cũ vẫn còn trên màn hình."
+        }
+      ]
+    }
+  ]
+}

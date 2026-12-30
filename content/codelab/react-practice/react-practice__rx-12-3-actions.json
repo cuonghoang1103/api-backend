@@ -1,0 +1,337 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-12-3-actions",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-12-3-actions"
+  },
+  "exercises": [
+    {
+      "title": "Display a pending save label",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Display a pending save label</b> · Warm-up</p><h4>Situation</h4>\n<p>A clerk submits a note twice. The button label gives no indication that the first save is pending.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show the pending label only while the action runs.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Gửi once. The paragraph changes from Lưu to Đang lưu.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Hiện trạng thái chờ lưu</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Nhân viên gửi ghi chú hai lần. Nút không báo lượt đầu đang chờ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Chỉ hiện nhãn chờ khi thao tác đang chạy.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Gửi” một lần. Dòng chữ đổi từ Lưu sang Đang lưu.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user clicks Gửi once.|||Người dùng bấm “Gửi” một lần.",
+      "outputSpec": "The paragraph changes from Lưu to Đang lưu.|||Dòng chữ đổi từ Lưu sang Đang lưu.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Gửi once.|||Người dùng bấm “Gửi” một lần.",
+          "output": "The paragraph changes from Lưu to Đang lưu.|||Dòng chữ đổi từ Lưu sang Đang lưu.",
+          "explanation": "On the first render pending is false. JavaScript evaluates the expression and React puts Lưu in the paragraph. Clicking Gửi asks React to store true.|||Lần render đầu, pending bằng false. JavaScript tính biểu thức rồi React đưa Lưu vào đoạn văn. Khi người dùng bấm “Gửi”, hàm xử lý yêu cầu React lưu true."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Lưu' is what the paragraph reads, so check whether changing pending can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Lưu', nên hãy xem đổi pending có ảnh hưởng tới biểu thức ấy không.",
+        "This is a plain React 18 label preview. The local exercise uses React 19 form actions to supply the pending state.|||Đây là bản xem nhãn React 18. Bài trên máy dùng action biểu mẫu React 19 để cấp trạng thái chờ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [pending, setValue] = React.useState(false);\n  const result = 'Lưu';\n  return <main>\n    <button onClick={() => setValue(true)}>Gửi</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [pending, setValue] = React.useState(false);\n  const result = pending?'Đang lưu':'Lưu';\n  return <main>\n    <button onClick={() => setValue(true)}>Gửi</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>\"Gửi\" has been pressed and the text still says \"Lưu\", so people press again. The line never reads <code>pending</code>.</p><p>Choose the label by the flag: <code>pending ? 'Đang lưu' : 'Lưu'</code>.</p><pre><code>export default function App() {\n  const [pending, setValue] = React.useState(false);\n  const result = pending?'Đang lưu':'Lưu';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(true)}&gt;Gửi&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> <code>pending</code> false → \"Lưu\". \"Gửi\": true → \"Đang lưu\".</p><p><b>Wrong fix:</b> hardcoding \"Đang lưu\". It claims to be saving before anything is pressed.</p><p>Here the flag is set by hand and never cleared, because no operation runs. A real one must clear it on <b>failure</b> too, or the button sticks at \"Đang lưu\"; managing it with <code>useState</code> makes the error path easy to forget. React 19 form actions give you <code>pending</code> for free, tracking the call's lifetime, and the third exercise uses it. The label is only half: the button must also be <code>disabled</code> to block a duplicate send.</p>",
+      "solutionExplanationHtmlVi": "<p>Đã bấm \"Gửi\" mà chữ vẫn \"Lưu\", nên người ta bấm lần nữa. Dòng chữ không đọc <code>pending</code>.</p><p>Chọn nhãn theo cờ: <code>pending ? 'Đang lưu' : 'Lưu'</code>.</p><pre><code>export default function App() {\n  const [pending, setValue] = React.useState(false);\n  const result = pending?'Đang lưu':'Lưu';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(true)}&gt;Gửi&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> <code>pending</code> false → \"Lưu\". \"Gửi\": true → \"Đang lưu\".</p><p><b>Sửa nhầm:</b> viết cứng \"Đang lưu\". Chưa bấm gì đã báo đang lưu.</p><p>Trong bài, cờ bật bằng tay và không bao giờ tắt vì chẳng có thao tác nào chạy. Thao tác thật phải tắt cờ cả khi <b>thất bại</b>, nếu không nút kẹt ở \"Đang lưu\" mãi; tự quản bằng <code>useState</code> thì dễ quên nhánh lỗi. Form action của React 19 cho bạn <code>pending</code> sẵn, đúng theo vòng đời của lời gọi, bài thứ ba dùng nó. Nhãn chờ mới là một nửa: nút còn phải <code>disabled</code> thì lượt gửi trùng mới bị chặn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Lưu",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Lưu",
+              "vi": "Chữ p Lưu"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Gửi",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Gửi",
+              "vi": "Chữ button Gửi"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đang lưu",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Đang lưu",
+              "vi": "Bấm button → Chữ p Đang lưu"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A constant label fails during the pending state or before submission.|||Nhãn cố định trượt lúc chờ hoặc trước khi gửi."
+        },
+        {
+          "loi": "When React calls App again, it reads true from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Đang lưu.|||Khi React gọi lại App, hàm đọc true từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Đang lưu."
+        }
+      ]
+    },
+    {
+      "title": "Action arguments and optimistic updates",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Action arguments and optimistic updates</b> · Code reading</p><h4>Situation</h4>\n<p>A clerk submits a note twice. The button label gives no indication that the first save is pending.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>An action starts from 1 and adds 2. The new count is 3.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Đọc đối số action và cập nhật lạc quan</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Nhân viên gửi ghi chú hai lần. Nút không báo lượt đầu đang chờ.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Action bắt đầu ở 1 rồi cộng 2. Số mới là 3.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "An action starts from 1 and adds 2.|||Action bắt đầu ở 1 rồi cộng 2.",
+      "outputSpec": "The new count is 3.|||Số mới là 3.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "An action starts from 1 and adds 2.|||Action bắt đầu ở 1 rồi cộng 2.",
+          "output": "The new count is 3.|||Số mới là 3.",
+          "explanation": "The optimistic value is temporary. The confirmed value remains the source after the action fails.|||Giá trị lạc quan chỉ tạm thời. Giá trị đã xác nhận vẫn là nguồn sau khi action thất bại."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the action signature. React 19.3.0 useActionState supplies previous state before the submitted data. The examples illustrate the ordering and rollback.|||Bạn xem chữ ký action. React 19.3.0 useActionState cấp state trước rồi đến dữ liệu gửi. Ví dụ minh họa thứ tự và hoàn tác.",
+        "The previous count is two and the payload adds three. Swapping the arguments breaks the field read.|||Số trước là 2 và dữ liệu thêm 3. Đảo đối số làm hỏng phép đọc trường."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 a 5 / 5\nq2 c 4 / 4\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>save(2, {amount: 3})</code> returns <code>2 + 3 = 5</code>. This is the shape <code>useActionState</code> expects: the <b>previous</b> result first, the submitted data second.</p><ul><li>\"3\" forgets the old total.</li><li>\"2\" drops the new data.</li><li>\"undefined\" is what you get with swapped arguments or no return.</li></ul><p>Question 2: <code>ok</code> is false, so <code>confirmed</code>, 4, remains.</p><ul><li>\"5\" assumes the optimistic number became real.</li><li>\"0\", \"1\" come from no branch.</li></ul><p>An optimistic update shows the expected result while waiting. It is safe only when the displayed number is <b>derived</b> from the confirmed one plus what is pending: on failure the pending part is dropped and the old value returns by itself. <code>useOptimistic</code> works that way. Still tell the user it failed; do not let the number silently step back.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>save(2, {amount: 3})</code> trả <code>2 + 3 = 5</code>. Đúng khuôn của <code>useActionState</code>: đối số đầu là kết quả <b>trước</b>, đối số sau là dữ liệu gửi.</p><ul><li>\"3\" quên cộng số cũ.</li><li>\"2\" bỏ dữ liệu mới.</li><li>\"undefined\" là khi đảo đối số hoặc quên trả về.</li></ul><p>Câu 2: <code>ok</code> false nên còn <code>confirmed</code>, 4.</p><ul><li>\"5\" tưởng số lạc quan đã thành thật.</li><li>\"0\", \"1\" không có nhánh nào trả ra.</li></ul><p>Cập nhật lạc quan là hiện trước kết quả mong đợi trong lúc chờ. Nó chỉ an toàn khi số hiện ra được <b>suy ra</b> từ số đã xác nhận cộng phần đang chờ: thao tác thất bại thì phần chờ bỏ đi, số cũ tự trở lại. <code>useOptimistic</code> làm đúng vậy. Vẫn phải báo lỗi cho người dùng, không để con số lặng lẽ lùi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const save=(previous,data)=&gt;previous+data.amount;\nsave(2,{amount:3})</code></pre><p>Which total does the action return? / Action trả tổng nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "5 / 5"
+              },
+              {
+                "ma": "b",
+                "noiDung": "3 / 3"
+              },
+              {
+                "ma": "c",
+                "noiDung": "2 / 2"
+              },
+              {
+                "ma": "d",
+                "noiDung": "undefined / undefined"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The previous count is two and the payload adds three. Swapping the arguments breaks the field read. / Số trước là 2 và dữ liệu thêm 3. Đảo đối số làm hỏng phép đọc trường.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const confirmed=4, optimistic=5;\nconst ok=false;\nok?optimistic:confirmed</code></pre><p>Which count survives rejection? / Số nào còn sau khi bị từ chối?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "5 / 5"
+              },
+              {
+                "ma": "b",
+                "noiDung": "0 / 0"
+              },
+              {
+                "ma": "c",
+                "noiDung": "4 / 4"
+              },
+              {
+                "ma": "d",
+                "noiDung": "1 / 1"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The optimistic value is temporary. The confirmed value remains the source after the action fails. / Giá trị lạc quan chỉ tạm thời. Giá trị đã xác nhận vẫn là nguồn sau khi action thất bại.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A constant label fails during the pending state or before submission.|||Nhãn cố định trượt lúc chờ hoặc trước khi gửi."
+        },
+        {
+          "loi": "Change the first input to check your prediction. An action starts from 1 and adds 2. The new count is 3. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Action bắt đầu ở 1 rồi cộng 2. Số mới là 3. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Keep the form button disabled while saving",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 24,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Local lab",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Keep the form button disabled while saving</b> · Local lab</p><h4>Situation</h4>\n<p>A form uses useFormStatus but its button stays active. Two rapid submissions can create duplicate notes.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/components/Submit.jsx</code> Renders the controls and messages.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Read pending from a child of the form.</li><li>Show the submitted name after the promise resolves and unlock the button.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk enters Mai and submits. The button shows Đang lưu until the confirmation appears.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Khóa nút gửi trong lúc lưu</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Form dùng useFormStatus nhưng nút vẫn hoạt động. Hai lượt gửi nhanh có thể tạo ghi chú trùng.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/components/Submit.jsx</code> Hiện nút bấm và thông báo.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đọc pending từ component con của form.</li><li>Hiện tên đã gửi khi promise hoàn tất rồi mở nút.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên nhập Mai rồi gửi. Nút hiện “Đang lưu” đến lúc có xác nhận.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The clerk enters Mai and submits.|||Nhân viên nhập Mai rồi gửi.",
+      "outputSpec": "The button shows Đang lưu until the confirmation appears.|||Nút hiện “Đang lưu” đến lúc có xác nhận.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The clerk enters Mai and submits.|||Nhân viên nhập Mai rồi gửi.",
+          "output": "The button shows Đang lưu until the confirmation appears.|||Nút hiện “Đang lưu” đến lúc có xác nhận.",
+          "explanation": "While save waits, React renders the child with pending true. Once the promise resolves, the returned name becomes the action state.|||Khi save chờ, React render con với pending true. Promise hoàn tất thì tên trả về trở thành state action."
+        }
+      ],
+      "hintsJson": [
+        "Look at where useFormStatus runs. It reads the nearest parent form, so a call in the component that creates the form cannot see that form.|||Bạn xem nơi gọi useFormStatus. Hook đọc form cha gần nhất nên lời gọi ở component tạo form không thấy chính form ấy.",
+        "The initial action state is an empty string. On submit the action receives it before the FormData object containing Mai.|||State action ban đầu là chuỗi rỗng. Khi gửi, action nhận chuỗi này trước object FormData chứa Mai."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React,{useActionState} from 'react';\nimport {Submit} from './components/Submit.jsx';\n\nexport default function App({save}){\n  const [name,action]=useActionState(async(previous,data)=>{\n    const value=data.get('name');\n    await save(value);\n    return value;\n  },'');\n  return <form action={action}>\n    <label>Tên<input name=\"name\" /></label>\n    <button>Lưu</button>\n    <p role=\"status\">{name}</p>\n  </form>;\n}\n"
+        },
+        {
+          "name": "src/components/Submit.jsx",
+          "language": "jsx",
+          "code": "import React,{useActionState} from 'react';\nimport {useFormStatus} from 'react-dom';\nfunction Submit(){\n  const {pending}=useFormStatus();\n  return <button disabled={pending}>{pending?'Đang lưu':'Lưu'}</button>;\n}\n\nexport {Submit};\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('pending status',async()=>{\n  let finish;\n  const save=()=>new Promise(resolve=>{finish=resolve;});\n  render(<App save={save} />);\n  const u=user();\n  await u.type(screen.getByLabelText('Tên'),'Mai');\n  await u.click(button('Lưu'));\n  expect(button('Đang lưu').disabled).toBe(true);\n  await act(async()=>finish());\n  expect(screen.getByRole('status').textContent).toBe('Mai');\n  expect(button('Lưu').disabled).toBe(false);\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React,{useActionState} from 'react';\nimport {Submit} from './components/Submit.jsx';\n\nexport default function App({save}){\n  const [name,action]=useActionState(async(previous,data)=>{\n    const value=data.get('name');\n    await save(value);\n    return value;\n  },'');\n  return <form action={action}>\n    <label>Tên<input name=\"name\" /></label>\n    <Submit />\n    <p role=\"status\">{name}</p>\n  </form>;\n}\n"
+        },
+        {
+          "name": "src/components/Submit.jsx",
+          "language": "jsx",
+          "code": "import React,{useActionState} from 'react';\nimport {useFormStatus} from 'react-dom';\nfunction Submit(){\n  const {pending}=useFormStatus();\n  return <button disabled={pending}>{pending?'Đang lưu':'Lưu'}</button>;\n}\n\nexport {Submit};\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('pending status',async()=>{\n  let finish;\n  const save=()=>new Promise(resolve=>{finish=resolve;});\n  render(<App save={save} />);\n  const u=user();\n  await u.type(screen.getByLabelText('Tên'),'Mai');\n  await u.click(button('Lưu'));\n  expect(button('Đang lưu').disabled).toBe(true);\n  await act(async()=>finish());\n  expect(screen.getByRole('status').textContent).toBe('Mai');\n  expect(button('Lưu').disabled).toBe(false);\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The button stays clickable while saving. The form draws a bare <code>&lt;button&gt;Lưu&lt;/button&gt;</code>; the <code>Submit</code> component that knows how to read submission state is unused.</p><p><code>useFormStatus</code> sees only the <b>parent</b> form of the component calling it. So whatever reads <code>pending</code> must be a child inside <code>&lt;form&gt;</code>; calling it in <code>App</code> would always give <code>false</code>.</p><pre><code>import React,{useActionState} from 'react';\nimport {Submit} from './components/Submit.jsx';\n\nexport default function App({save}){\n  const [name,action]=useActionState(async(previous,data)=&gt;{\n    const value=data.get('name');\n    await save(value);\n    return value;\n  },'');\n  return &lt;form action={action}&gt;\n    &lt;label&gt;Tên&lt;input name=\"name\" /&gt;&lt;/label&gt;\n    &lt;Submit /&gt;\n    &lt;p role=\"status\"&gt;{name}&lt;/p&gt;\n  &lt;/form&gt;;\n}\n</code></pre><p><b>Trace it:</b> type \"Mai\", press \"Lưu\": the action runs, <code>await save</code> hangs, <code>pending</code> true: \"Đang lưu\", disabled. <code>finish()</code>: the action returns \"Mai\", the status shows it, the button unlocks.</p><p><b>Wrong fix:</b> <code>&lt;button disabled&gt;</code>. Locked forever; nothing can be sent.</p><p>React clears the uncontrolled input after a successful action; the name stays visible because it was returned into state. If <code>save</code> throws, catch it inside the action and return a message, or the error reaches an error boundary. Disabling the button does not replace duplicate protection on the server. This runs on your machine.</p>",
+      "solutionExplanationHtmlVi": "<p>Đang lưu mà nút vẫn bấm được. Form vẽ thẳng <code>&lt;button&gt;Lưu&lt;/button&gt;</code>; component <code>Submit</code> biết đọc trạng thái gửi thì không được dùng.</p><p><code>useFormStatus</code> chỉ thấy form <b>cha</b> của component gọi nó. Vì thế phần đọc <code>pending</code> phải là component con nằm trong <code>&lt;form&gt;</code>; gọi ngay trong <code>App</code> sẽ luôn nhận <code>false</code>.</p><pre><code>import React,{useActionState} from 'react';\nimport {Submit} from './components/Submit.jsx';\n\nexport default function App({save}){\n  const [name,action]=useActionState(async(previous,data)=&gt;{\n    const value=data.get('name');\n    await save(value);\n    return value;\n  },'');\n  return &lt;form action={action}&gt;\n    &lt;label&gt;Tên&lt;input name=\"name\" /&gt;&lt;/label&gt;\n    &lt;Submit /&gt;\n    &lt;p role=\"status\"&gt;{name}&lt;/p&gt;\n  &lt;/form&gt;;\n}\n</code></pre><p><b>Chạy tay:</b> gõ \"Mai\", bấm \"Lưu\": action chạy, <code>await save</code> treo, <code>pending</code> true: nút \"Đang lưu\", khoá. <code>finish()</code>: action trả \"Mai\", dòng trạng thái hiện, nút mở.</p><p><b>Sửa nhầm:</b> <code>&lt;button disabled&gt;</code>. Khoá vĩnh viễn, không gửi được lượt nào.</p><p>Ô nhập không điều khiển sẽ được React xoá trắng sau khi action thành công; tên vẫn thấy vì đã trả ra state. <code>save</code> ném lỗi thì cần <code>try/catch</code> trong action để trả thông báo, không thì lỗi đi lên error boundary. Khoá nút không thay được việc máy chủ chống trùng. Đề chạy trên máy bạn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Calling the hook outside the form keeps pending false. The test pauses the save to expose that mistake.|||Gọi hook ngoài form giữ pending ở false. Test giữ thao tác lưu để phát hiện lỗi đó."
+        },
+        {
+          "loi": "Render Submit inside the form. Its own hook reads the current status and controls both the label and disabled property.|||Bạn render Submit bên trong form. Hook của nút đọc trạng thái hiện tại rồi điều khiển cả nhãn lẫn thuộc tính disabled."
+        }
+      ]
+    }
+  ]
+}

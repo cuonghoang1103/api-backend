@@ -1,0 +1,79 @@
+=== 1
+[vi]
+Bấm xong mà dòng chữ vẫn mời "Tắt tiếng". `result` viết cứng, không đọc `muted`.
+
+Chữ cần nói **việc sẽ xảy ra nếu bấm tiếp**: đang có tiếng thì "Tắt tiếng", đã tắt thì "Bật tiếng".
+
+[code]
+
+**Chạy tay:** `muted` false → "Tắt tiếng". Bấm → true → "Bật tiếng".
+
+**Sửa nhầm:** đảo hai nhánh, mở trang đã mời bật thứ đang bật sẵn.
+
+Hai điều nên biết khi áp dụng thật. Trong bài, chữ thay đổi nằm ở đoạn văn, còn tên nút giữ nguyên "Tắt tiếng" và nút chỉ đặt `true`; người dùng trình đọc màn hình nghe **tên nút**, nên ở sản phẩm thật hãy đổi chính chữ trong nút và cho nó bật tắt hai chiều. Cách khác: giữ tên cố định "Tắt tiếng" và thêm `aria-pressed={muted}`. Chọn một trong hai; vừa đổi tên vừa đổi `aria-pressed` làm người nghe rối.
+[en]
+After pressing, the line still offers "Tắt tiếng". `result` is hardcoded and never reads `muted`.
+
+The text should name **what pressing next would do**: with sound on, "Tắt tiếng" (mute); once muted, "Bật tiếng".
+
+[code]
+
+**Trace it:** `muted` false → "Tắt tiếng". Press → true → "Bật tiếng".
+
+**Wrong fix:** swapping the branches, so on load it offers to turn on sound already playing.
+
+Two things to know for real use. Here the changing text is a paragraph while the button keeps the name "Tắt tiếng" and only sets `true`; screen-reader users hear the **button's name**, so in a product change the button's own text and make it toggle both ways. The alternative: keep a fixed name "Tắt tiếng" and add `aria-pressed={muted}`. Pick one; changing the name and `aria-pressed` together confuses listeners.
+=== 2
+[vi]
+Câu 1: `control.text` là `'Lưu'`. Với nút HTML, **tên trợ năng** (thứ trình đọc xướng lên) lấy từ chữ bên trong.
+
+- "button" là **vai trò**, được đọc kèm: "Lưu, nút". Nó nói phần tử làm được gì, không nói nó là nút nào.
+- "text" là tên thuộc tính trong object mô phỏng.
+- "none" tưởng phải khai `aria-label` mới có tên.
+
+Câu 2: mảng có `' '` nên `includes` trả `true`. Nút HTML thật kích hoạt bằng cả Enter lẫn phím cách.
+
+- "Enter" tên một phím, không phải kết quả đúng sai.
+- "false" tưởng phím cách chỉ để cuộn trang; điều đó đúng khi tiêu điểm không ở trên nút.
+- "Tab" là phím di chuyển tiêu điểm.
+
+Vì vậy dùng `<button>` thay cho `<div onClick>`: vai trò, tiêu điểm và hai phím đều có sẵn, không phải viết lại.
+[en]
+Question 1: `control.text` is `'Lưu'`. For an HTML button the **accessible name** (what a screen reader announces) comes from its text.
+
+- "button" is the **role**, announced alongside: "Lưu, button". It says what the element does, not which one it is.
+- "text" is the property name in this model object.
+- "none" assumes a name needs `aria-label`.
+
+Question 2: the array contains `' '`, so `includes` returns `true`. A real HTML button activates with both Enter and Space.
+
+- "Enter" is a key name, not a true/false result.
+- "false" assumes Space only scrolls the page, which is true when focus is not on a button.
+- "Tab" moves focus.
+
+Hence use `<button>` rather than `<div onClick>`: role, focus and both keys come built in.
+=== 3
+[vi]
+Nhấn Tab, tiêu điểm không bao giờ tới "Giúp". `<div onClick>` chỉ nghe chuột: không nhận tiêu điểm, không phản ứng với Enter hay phím cách, không được đọc là nút.
+
+Đổi sang `<button type="button">`. Thêm `aria-expanded={open}` để trình đọc biết bảng đang mở hay đóng. `type="button"` quan trọng vì nút nằm trong `form`.
+
+[code]
+
+**Chạy tay:** Tab: tiêu điểm ở "Giúp". Phím cách: mở, `aria-expanded="true"`, hiện gợi ý. Enter: đóng. `submit` chưa từng được gọi.
+
+**Sửa nhầm:** bỏ `type="button"`. Nút trong form mặc định là `submit`: mở trợ giúp là **gửi đơn**. Nhìn bằng mắt thấy bảng mở bình thường nên rất dễ lọt.
+
+Gắn thêm `tabIndex` và `onKeyDown` cho `div` cũng làm được, nhưng bạn phải tự lo mọi thứ nút thật có sẵn. Hãy tự thử mọi màn hình bằng cách rút chuột ra: tới được không, thấy đang đứng đâu không, bấm được không. Đề chạy trên máy bạn.
+[en]
+Press Tab and focus never reaches "Giúp". `<div onClick>` listens to the mouse only: not focusable, deaf to Enter and Space, not announced as a button.
+
+Switch to `<button type="button">`. Add `aria-expanded={open}` so a screen reader knows whether the panel is open. `type="button"` matters because the button is inside a `form`.
+
+[code]
+
+**Trace it:** Tab: focus on "Giúp". Space: opens, `aria-expanded="true"`, hint shown. Enter: closes. `submit` was never called.
+
+**Wrong fix:** omitting `type="button"`. A button in a form defaults to `submit`: opening help **sends the form**. Visually the panel opens fine, so it slips through easily.
+
+Adding `tabIndex` and `onKeyDown` to the `div` could work, but you would rebuild everything a real button gives. Try every screen with the mouse unplugged: can you reach it, see where you are, activate it? This one runs on your machine.

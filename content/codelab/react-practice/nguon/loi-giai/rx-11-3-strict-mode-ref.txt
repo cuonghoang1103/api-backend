@@ -1,0 +1,85 @@
+=== 1
+[vi]
+Đã dọn một đăng ký mà bảng vẫn đếm 2. `result` là số cứng, không trừ phần đã gỡ.
+
+Số đang hoạt động bằng số đã đăng ký trừ số đã dọn: `2 - removed`.
+
+[code]
+
+**Chạy tay:** `removed` 0 → "2". "Dọn": 1 → "1". Bấm nữa vẫn 1, vì `setValue(1)` đặt đúng 1 chứ không cộng thêm.
+
+**Sửa nhầm:** in `removed`. Đó là số đã gỡ, ngược với câu hỏi, và mở trang hiện 0.
+
+Con số "đã từng đăng ký" và "đang đăng ký" khác nhau đúng bằng số lần dọn. Đây là thứ cần nhìn khi gặp Strict Mode: ở chế độ phát triển, React gắn effect, gỡ, rồi gắn lại. Đếm số lần **gắn** sẽ thấy 2 và tưởng rò rỉ; đếm số còn **sống** mới biết có rò hay không. Có đủ hàm dọn thì còn 1.
+[en]
+One subscription was cleaned up and the panel still counts 2. `result` is a fixed number that ignores what was removed.
+
+Live subscriptions equal registrations minus cleanups: `2 - removed`.
+
+[code]
+
+**Trace it:** `removed` 0 → "2". "Dọn": 1 → "1". Pressing again stays 1, since `setValue(1)` sets 1 rather than adding.
+
+**Wrong fix:** showing `removed`. That is the number removed, the opposite question, and it reads 0 on load.
+
+"Ever registered" and "currently registered" differ by exactly the number of cleanups. This is what to watch under Strict Mode: in development React mounts an effect, cleans it up, then mounts it again. Counting **setups** shows 2 and looks like a leak; counting what is still **alive** tells you whether there is one. With proper cleanup it is 1.
+=== 2
+[vi]
+Câu 1: cộng dồn `1 + (-1) + 1` từ 0 được `1`. Đó là chuỗi Strict Mode tạo ra: gắn, dọn, gắn lại.
+
+- "2" đếm hai lần gắn mà quên lần dọn.
+- "3" đếm số sự kiện.
+- "0" tưởng lần dọn là cuối cùng.
+
+Câu 2: `label` chép **giá trị** 0 ra trước khi `ref.current` tăng. Số là kiểu nguyên thuỷ nên `label` không đi theo: `0`.
+
+- "1" tưởng `label` trỏ sống vào ref.
+- "2", "undefined" không có gì tạo ra.
+
+Trong React, sửa `ref.current` không lên lịch vẽ lại, nên màn hình giữ số cũ cho tới khi có lý do khác làm component chạy. Cái gì người dùng cần thấy thì đặt trong state; ref dành cho thứ cần nhớ mà không ảnh hưởng giao diện, như mã hẹn giờ hay nút DOM. Và đừng ghi ref trong thân component khi đang render.
+[en]
+Question 1: summing `1 + (-1) + 1` from 0 gives `1`. That is the Strict Mode sequence: mount, clean, mount again.
+
+- "2" counts two mounts and forgets the cleanup.
+- "3" counts events.
+- "0" assumes the cleanup was last.
+
+Question 2: `label` copied the **value** 0 before `ref.current` increased. A number is a primitive, so `label` does not follow: `0`.
+
+- "1" assumes `label` points live into the ref.
+- "2", "undefined" come from nowhere.
+
+In React, changing `ref.current` schedules no render, so the screen keeps the old number until something else reruns the component. What the user must see goes in state; refs are for things to remember that do not affect the interface, such as timer ids or DOM nodes. And do not write a ref in the component body during render.
+=== 3
+[vi]
+Mỗi tin đếm hai lần, đóng bảng rồi bộ lắng nghe vẫn còn. Effect `add` mà không `delete`. Strict Mode chạy gắn, dọn, gắn: không có hàm dọn thì thành hai bộ.
+
+Trả về hàm gỡ **đúng hàm đã thêm**, giữ nó trong biến `receive`.
+
+```
+return ()=>listeners.delete(receive);
+```
+
+[code]
+
+**Chạy tay:** gắn: `add(receive1)`. Strict Mode dọn: `delete(receive1)`. Gắn lại: `add(receive2)`, size 1. Phát tin: đếm 1. Gỡ bảng: dọn, size 0.
+
+**Sửa nhầm:** `delete(()=>receive())`. Một hàm mới không nằm trong `Set`, `delete` trả `false` và im lặng.
+
+Strict Mode không phải lỗi cần tắt; nó đang chỉ ra rằng effect này sẽ rò khi người dùng mở, đóng bảng vài lần trên bản thật. `n => n + 1` để bộ lắng nghe không cần đọc `count` và không phải đăng ký lại. Đề chạy trên máy bạn.
+[en]
+Each message counts twice, and after closing the panel listeners remain. The effect calls `add` with no `delete`. Strict Mode runs mount, clean, mount: without a cleanup that leaves two.
+
+Return a function removing **the very function added**, kept in `receive`.
+
+```
+return ()=>listeners.delete(receive);
+```
+
+[code]
+
+**Trace it:** mount: `add(receive1)`. Strict Mode cleanup: `delete(receive1)`. Mount again: `add(receive2)`, size 1. A message counts 1. Unmount: cleanup, size 0.
+
+**Wrong fix:** `delete(()=>receive())`. A new function is not in the `Set`; `delete` returns `false` in silence.
+
+Strict Mode is not a bug to switch off; it shows this effect would leak when a real user opens and closes the panel a few times. `n => n + 1` lets the listener avoid reading `count` and resubscribing. This runs on your machine.

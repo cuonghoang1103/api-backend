@@ -1,0 +1,121 @@
+=== 1
+[vi]
+Nhãn in ra chỉ có "K", "L", "M", nên người cân không biết thùng nào rỗng. Dữ liệu `items` đã có `kg`; dòng `<li>` chỉ chưa đọc tới.
+
+`map` biến mỗi phần tử của mảng thành một `li`, giữ nguyên thứ tự. Trong `li` ghép `{item.id} · {item.kg} kg`. Chữ nằm ngoài ngoặc nhọn được in nguyên, kể cả dấu cách quanh dấu chấm giữa.
+
+[code]
+
+**Chạy tay:** ba kiện cho ba dòng: "K · 0 kg", "L · 2 kg", "M · 2 kg". Kiện K nặng 0 vẫn phải hiện số 0.
+
+**Sửa nhầm:** `{item.kg || 1}` để "phòng thiếu số". Kiện 0 kg biến thành 1 kg, vì 0 là falsy. Hai ca kiểm nhìn thấy vẫn xanh (đếm ba dòng, đọc dòng thứ hai), chỉ ca ẩn đọc cả danh sách mới thấy.
+
+`key={item.id}` đã đúng, đừng đổi: L và M cùng nặng 2 kg nên cân nặng không thể làm định danh. `key` không hiện ra màn hình, nó là tên để React nhận ra từng dòng giữa hai lần vẽ.
+[en]
+The labels print only "K", "L", "M", so the person weighing cannot tell which crate is empty. The `items` data already has `kg`; the `<li>` just never reads it.
+
+`map` turns each array item into one `li`, keeping the order. Inside it write `{item.id} · {item.kg} kg`. Text outside the braces is printed as is, including the spaces around the middle dot.
+
+[code]
+
+**Trace it:** three parcels give three lines: "K · 0 kg", "L · 2 kg", "M · 2 kg". Parcel K weighs 0 and must still show the 0.
+
+**Wrong fix:** `{item.kg || 1}` "in case the number is missing". The 0 kg parcel becomes 1 kg because 0 is falsy. The two visible checks still pass (they count three lines and read the second); only the hidden check reading the whole list notices.
+
+`key={item.id}` is already right, leave it: L and M both weigh 2 kg, so weight cannot identify a row. A `key` never appears on screen; it is how React recognises each row between renders.
+=== 2
+[vi]
+Câu 1: mảng gốc có A (id 7) rồi B (id 9). `filter` giữ lại `id > 7`, chỉ còn B. Điểm cần để ý: `index` trong `map` đếm vị trí **trong mảng đang map**, tức `shown`, nên B đứng ở 0 dù ban đầu đứng thứ hai. Còn `href` ghép từ `tab.id`, vẫn là `#9`. Đáp án `0 và #9`.
+
+- "1 và #9" lấy vị trí ở mảng cũ.
+- "9 và #9" đúng nếu viết `key={tab.id}`; React không tự đi tìm `id`.
+- "0 và #7" nhầm rằng phần tử đầu được giữ lại.
+
+Câu 2: chèn `{id: 7}` lên đầu. Các `id` đi theo dòng, còn vị trí thì đánh lại từ đầu: `7:0 4:1 8:2`. "7:0 4:0 8:1" cho rằng hai dòng cũ giữ số cũ.
+
+Ghép hai câu lại là lý do không dùng index làm `key` khi danh sách lọc, chèn hay sắp xếp: cùng một key lúc này chỉ sang dòng khác, React tưởng là dòng cũ và giữ lại state hay chữ đang gõ của nó. Dùng `id` thì key đi theo dữ liệu.
+[en]
+Question 1: the source array has A (id 7) then B (id 9). `filter` keeps `id > 7`, leaving only B. The point to notice: `index` in `map` counts positions **in the array being mapped**, which is `shown`, so B is at 0 although it was second originally. The `href` comes from `tab.id`, still `#9`. Answer: `0 and #9`.
+
+- "1 and #9" uses the position in the old array.
+- "9 and #9" would hold for `key={tab.id}`; React does not go looking for an `id` on its own.
+- "0 and #7" assumes the first item survived the filter.
+
+Question 2: `{id: 7}` is inserted at the front. Ids travel with their rows while positions are renumbered: `7:0 4:1 8:2`. "7:0 4:0 8:1" assumes the old rows keep their old numbers.
+
+Together they explain why an index is a poor `key` for lists that filter, insert or sort: the same key now points at a different row, React treats it as the old one and keeps its state or typed text. An `id` key travels with the data.
+=== 3
+[vi]
+Cảnh báo nói rõ: hai con cùng key "Bến Tây". Tìm chỗ đặt key trong `Board.jsx` (không phải `Call.jsx`): `key={trip.dock}`. Bến là nơi tàu đậu, nhiều chuyến chung một bến là chuyện bình thường, nên nó không định danh được một chuyến.
+
+Trong dữ liệu (`Schedule.jsx`), `id` là thứ duy nhất: A1, A2, C7. Đổi đúng một biểu thức.
+
+[code]
+
+**Chạy tay:** ba key A1, A2, C7 khác nhau, hết cảnh báo; tiêu đề, số ô và dấu Gấp vẫn theo thứ tự cũ.
+
+**Sửa nhầm:** lấy trường khác "trông khác nhau" như `trip.cargo`. A2 và C7 cùng chở "Gỗ", cảnh báo quay lại. Ghép `dock + cargo` thì hôm nay không trùng, mai có hai chuyến gỗ cùng bến là trùng. `Math.random()` còn tệ hơn: mỗi lần vẽ một key mới, React huỷ hết dòng cũ và dựng lại.
+
+Vì sao màn hình "trông vẫn đúng" mà vẫn phải sửa? Key trùng khiến React không phân biệt được hai dòng khi danh sách đổi, có thể nhân đôi hoặc bỏ sót dòng. Bản production không in cảnh báo, nên bài này kiểm bằng cách đọc mã tìm `key={trip.id}` trên `Call`.
+[en]
+The warning says it plainly: two children share the key "Bến Tây". Find where the key is set, in `Board.jsx` (not `Call.jsx`): `key={trip.dock}`. A dock is where a boat ties up; several trips sharing one is normal, so it cannot identify a trip.
+
+In the data (`Schedule.jsx`) only `id` is unique: A1, A2, C7. Change that one expression.
+
+[code]
+
+**Trace it:** keys A1, A2, C7 are distinct, the warning is gone, and headings, bay numbers and the urgent mark keep their order.
+
+**Wrong fix:** picking another field that "looks different", such as `trip.cargo`. A2 and C7 both carry "Gỗ", so the warning returns. `dock + cargo` is unique today and collides the day two timber trips use one dock. `Math.random()` is worse: a new key on every render makes React destroy and rebuild every row.
+
+Why fix it when the screen "looks right"? With duplicate keys React cannot tell the rows apart when the list changes and may duplicate or drop one. Production builds print no warning, so this exercise checks the source for `key={trip.id}` on `Call`.
+=== 4
+[vi]
+Ca "Trưa" đọc lỗi nhưng màn hình nói "Chưa gọi", khách tưởng không còn ai và đi về. Lý do: mã chỉ hỏi `calls.length === 0`. Khi đang tải hay bị lỗi, mảng cũng rỗng. Độ dài mảng không nói được **vì sao** rỗng; `status` mới nói được.
+
+Vì vậy phải hỏi `status` trước, độ dài sau. Chuỗi toán tử ba ngôi đọc từ trên xuống: đang tải? lỗi? đã sẵn sàng mà rỗng? còn lại là có dữ liệu.
+
+[code]
+
+**Chạy tay** bốn ca: Sáng dừng ở nhánh đầu, hiện "Đang tải" với `role="status"`. Trưa dừng ở nhánh hai, "Lỗi đọc" với `role="alert"`. Chiều qua hai nhánh, mảng rỗng, "Chưa gọi". Tối ra danh sách một liên kết.
+
+**Sửa nhầm:** gộp `status !== 'ready' || calls.length === 0` rồi hiện "Chưa gọi". Ngắn, nhưng gộp đúng ba tình huống mà khách cần phân biệt.
+
+`status` và `alert` còn giúp trình đọc màn hình: chúng được thiết kế cho thông báo trạng thái và thông báo khẩn. Ở bài này dữ liệu cố định; khi nối API thật, bạn vẫn dùng đúng thứ tự bốn nhánh ấy, và đây là thứ người phỏng vấn muốn nghe khi hỏi "màn hình danh sách có những trạng thái nào?".
+[en]
+The noon shift failed to load, yet the screen says "Chưa gọi" (no one called), so a visitor assumes the queue is empty and leaves. The cause: the code only asks `calls.length === 0`. While loading or after an error the array is empty too. Its length cannot say **why** it is empty; `status` can.
+
+So ask about `status` first and length second. The chain of ternaries reads top to bottom: loading? error? ready but empty? otherwise there is data.
+
+[code]
+
+**Trace** the four shifts: morning stops at the first branch, "Đang tải" with `role="status"`. Noon stops at the second, "Lỗi đọc" with `role="alert"`. Afternoon passes both with an empty array, "Chưa gọi". Evening renders a list with one link.
+
+**Wrong fix:** merging `status !== 'ready' || calls.length === 0` into "Chưa gọi". Shorter, but it merges exactly the three situations visitors must tell apart.
+
+`status` and `alert` also help screen readers, being the roles for status and urgent messages. The data here is fixed; with a real API you keep the same four branches in the same order, which is what an interviewer wants to hear when asking which states a list screen has.
+=== 5
+[vi]
+Ghi chú biến mất khi `revision` đổi, dù bản ghi T2 vẫn là T2. Chữ người dùng gõ vào ô này không nằm trong `records`; trình duyệt giữ nó trong chính phần tử `input`. Phần tử bị bỏ đi thì chữ đi theo.
+
+Cái gì khiến React bỏ nó? `key={item.title + revision}`. React so key cũ và mới để quyết định "đây có phải dòng cũ không". "Đá1" khác "Đá2", nên nó coi là dòng khác: huỷ `li` cũ, dựng `li` mới với ô trống.
+
+[code]
+
+**Chạy tay** lần làm mới: key trước là `T2`, sau vẫn `T2`, React giữ nguyên `li` và ô nhập, chỉ cập nhật phần chữ nếu tiêu đề đổi.
+
+**Sửa nhầm:** `key={item.title}`. Hết phụ thuộc `revision`, nhưng ai đó sửa "Đá" thành "Đá xanh" là chữ đang gõ lại mất, và hai bản ghi cùng tên sẽ trùng key.
+
+Trang mẫu không có nút làm mới nên ca kiểm hành vi chỉ gõ được vào ô; lỗi thật được bắt bằng cách đọc mã. Gặp báo cáo kiểu "tự nhiên form bị xoá trắng", hãy nhìn các `key` phía trên ô nhập trước khi nghi ngờ state.
+[en]
+The note vanishes when `revision` changes, although record T2 is still T2. What the user typed is not in `records`; the browser holds it inside the `input` element. Discard the element and the text goes with it.
+
+What makes React discard it? `key={item.title + revision}`. React compares old and new keys to decide whether this is the same row. "Đá1" differs from "Đá2", so it destroys the old `li` and builds a new one with an empty input.
+
+[code]
+
+**Trace** a refresh: the key was `T2` and is still `T2`, so React keeps the `li` and its input and only updates the text if the title changed.
+
+**Wrong fix:** `key={item.title}`. The `revision` dependency is gone, but renaming "Đá" loses the typed text again, and two records with the same name would collide.
+
+The sample page has no refresh button, so the behaviour check can only type into the box; the real bug is caught by reading the source. When someone reports a form that "clears itself", inspect the `key`s above the input before suspecting state.

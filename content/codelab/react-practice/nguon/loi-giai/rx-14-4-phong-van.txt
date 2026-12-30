@@ -1,0 +1,83 @@
+=== 1
+[vi]
+Lưu hỏng mà màn hình khuyên "Đóng": làm theo là mất bản nháp. Nhãn viết cứng như thể lần nào cũng thành công.
+
+Chỉ mời đóng khi đã chắc dữ liệu an toàn: `saved ? 'Đóng' : 'Thử lại'`.
+
+[code]
+
+**Chạy tay:** `saved` false → "Thử lại". "Xác nhận" (đóng vai lưu thành công): true → "Đóng".
+
+**Sửa nhầm:** viết cứng "Thử lại". Lưu xong vẫn bắt thử lại, dễ sinh bản ghi trùng.
+
+Khi phỏng vấn hỏi "lưu lỗi thì giao diện làm gì", một câu trả lời đủ gồm: giữ nguyên chữ người dùng đã nhập, nói rõ là chưa lưu, cho thử lại, và không tự đóng form. Bài chỉ luyện nhãn theo một cờ; trong app thật còn trạng thái thứ ba "đang lưu", lúc đó cả hai hành động đều nên khoá để không bấm chồng.
+[en]
+Saving failed and the screen suggests "Đóng": follow it and the draft is gone. The label is hardcoded as if every save succeeds.
+
+Offer to close only once the data is safe: `saved ? 'Đóng' : 'Thử lại'`.
+
+[code]
+
+**Trace it:** `saved` false → "Thử lại". "Xác nhận" (standing in for a successful save): true → "Đóng".
+
+**Wrong fix:** hardcoding "Thử lại". After a successful save you are still told to retry, which invites duplicate records.
+
+When an interview asks "what does the UI do if saving fails", a full answer is: keep what the user typed, say clearly it is not saved, offer retry, and do not close the form on your own. The exercise only practises a label driven by one flag; a real app has a third state, "saving", during which both actions should be disabled to prevent overlapping presses.
+=== 2
+[vi]
+Câu 1: `latest` là 2, lượt vừa về là 1: `false`, không được cập nhật.
+
+- "true" tưởng cứ về là hiển thị.
+- "1", "2" trả số thứ tự thay vì phép so.
+
+Câu 2: lọc các phần tử bằng 3 được `[3]`, dài 1.
+
+- "3" là số mới nhất hoặc độ dài mảng gốc.
+- "2" đếm những lượt cũ, "0" tưởng không lượt nào khớp.
+
+Cách nói khi được hỏi: phản hồi mạng về **không theo thứ tự gửi**, nên cấp mỗi lượt một số tăng dần và chỉ nhận lượt mang số mới nhất. So theo số lượt chắc hơn so theo mã hồ sơ: mở A, sang B, quay lại A thì có hai lượt cùng mã A, và lượt A đầu mang dữ liệu cũ vẫn lọt nếu chỉ so mã.
+[en]
+Question 1: `latest` is 2 and the arriving one is 1: `false`, it may not update.
+
+- "true" assumes whatever arrives is shown.
+- "1", "2" return ticket numbers instead of the comparison.
+
+Question 2: filtering for 3 gives `[3]`, length 1.
+
+- "3" is the latest number or the original length.
+- "2" counts the older ones, "0" assumes none match.
+
+How to say it when asked: network replies arrive **out of sending order**, so give each request an increasing number and accept only the newest. Comparing ticket numbers is safer than comparing record ids: open A, then B, then A again and there are two requests with id A, and the first A with old data slips through if you compare ids only.
+=== 3
+[vi]
+Mở A rồi B; A về muộn và đè lên B. `set(result)` chạy bất kể lượt nào.
+
+Không huỷ được yêu cầu thì **bỏ qua** kết quả cũ. `useRef` đếm lượt: mỗi lần `load` lấy vé `++latest.current`, sau `await` chỉ ghi khi vé còn mới nhất. Áp cho cả nhánh lỗi.
+
+```
+if(ticket===latest.current) set(result);
+```
+
+[code]
+
+**Chạy tay:** A vé 1, B vé 2. B về "Mới": 2 = 2, hiện. A về "Cũ": 1 ≠ 2, bỏ. Trường hợp A rồi A: vẫn hai vé khác nhau.
+
+**Sửa nhầm:** `ticket <= latest.current`. Vé cũ nào cũng nhỏ hơn hoặc bằng, nên chẳng chặn gì.
+
+Dùng ref chứ không dùng state vì số vé cần đọc được giá trị **hiện tại** sau `await`; state trong closure là ảnh chụp cũ, và số này cũng không cần hiện ra. Khi phỏng vấn, nói thêm: nếu huỷ được thì dùng `AbortController` để đỡ tốn mạng, nhưng vẫn giữ phép kiểm. Đề chạy trên máy bạn.
+[en]
+Open A then B; A arrives late and overwrites B. `set(result)` runs whichever request it was.
+
+When requests cannot be cancelled, **ignore** old results. A `useRef` counts them: each `load` takes ticket `++latest.current`, and after `await` writes only if the ticket is still the newest. Apply it to the error branch too.
+
+```
+if(ticket===latest.current) set(result);
+```
+
+[code]
+
+**Trace it:** A is ticket 1, B ticket 2. B returns "Mới": 2 = 2, shown. A returns "Cũ": 1 ≠ 2, dropped. A then A still gives two different tickets.
+
+**Wrong fix:** `ticket <= latest.current`. Every old ticket is smaller or equal, so nothing is blocked.
+
+A ref rather than state, because the number must be read at its **current** value after `await`; state in a closure is an old snapshot, and this number never needs displaying. In an interview add: if you can cancel, use `AbortController` to save bandwidth, but keep the check. This runs on your machine.

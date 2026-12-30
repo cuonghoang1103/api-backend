@@ -1,0 +1,121 @@
+=== 1
+[vi]
+Màn hình có chữ "Nhà kho" nhưng dưới nó trống trơn, dù hàm `Entrance` vẫn nằm trong tệp và có đủ hai dòng chữ. Vậy nội dung không mất, chỉ là React chưa bao giờ chạy hàm đó.
+
+Nhìn chỗ gọi: `<entrance />`, chữ e thường. JSX phân biệt hai loại thẻ bằng chữ cái đầu. Viết thường nghĩa là thẻ của trình duyệt như `div`, `h1`; React tạo luôn một phần tử tên `entrance`, rỗng. Viết hoa nghĩa là "hãy tìm biến JavaScript tên này", và React gọi nó như một component (hàm trả về giao diện).
+
+[code]
+
+**Chạy tay:** React chạy `App`, gặp `h1`, rồi gặp `<Entrance />`, gọi `Entrance()`, nhận khối `aside` và đặt ngay sau tiêu đề. Ca kiểm tìm thấy `aside h2` là "Ca đêm" và `aside p` là "Cổng phía đông".
+
+**Sửa nhầm hay gặp:** viết `{Entrance}`. Đó là đưa bản thân cái hàm vào làm nội dung, chưa gọi nó, nên React không hiện gì và báo cảnh báo trong console. Đoạn chỉ cổng vẫn vắng.
+
+Gặp "component viết xong mà không hiện, cũng không có lỗi đỏ", hãy soi chữ cái đầu của tên trước tiên.
+[en]
+The screen shows "Nhà kho" with nothing under it, yet `Entrance` is still in the file with both lines of text. So the content is not lost; React simply never ran that function.
+
+Look at the call site: `<entrance />`, lowercase. JSX tells two kinds of tags apart by the first letter. Lowercase means a browser element such as `div` or `h1`, so React creates an empty element literally named `entrance`. Uppercase means "look up the JavaScript variable with this name", and React calls it as a component (a function that returns UI).
+
+[code]
+
+**Trace it:** React runs `App`, renders the `h1`, reaches `<Entrance />`, calls `Entrance()`, gets the `aside` and places it after the heading. The checks find "Ca đêm" in `aside h2` and "Cổng phía đông" in `aside p`.
+
+**A tempting wrong fix:** writing `{Entrance}`. That hands React the function itself without calling it, so nothing appears and the console warns. The gate paragraph is still missing.
+
+When a component is written but does not show and there is no red error, check the capital letter first.
+=== 2
+[vi]
+Câu 1: hai lần gọi, một biến `stamp` nằm **ngoài** hàm. Biến đó sinh ra một lần khi tệp được nạp và sống mãi, nên lần gọi sau thấy kết quả của lần trước. Gọi lần một: `stamp` lên 1, thẻ `b` giữ số 1. Gọi lần hai: lên 2, thẻ mới giữ số 2. Thẻ đầu vẫn là 1, vì nó đã chép **giá trị** lúc được tạo, không giữ dây nối tới biến.
+
+- "1 và 1" đúng nếu `stamp` khai báo bên trong `Slip`.
+- "2 và 2" nghĩ rằng phần tử luôn đọc lại biến, điều không xảy ra.
+- "0 và 1" nhầm thứ tự: phép cộng chạy trước `return`.
+
+Câu 2: `let n = 0` trong `slip` che `n` bên ngoài. Mỗi lần gọi có một `n` mới, `++n` trả về 1. Biến ngoài không ai đụng tới, vẫn là 10. Kết quả `1, 1, 10`. Phương án "1, 2, 10" quên rằng biến cục bộ được tạo lại mỗi lần.
+
+Bài học cho React: component sửa biến bên ngoài thì kết quả phụ thuộc vào việc nó được gọi mấy lần. Mà số lần gọi là do React quyết định (chế độ phát triển có thể gọi hai lần), nên component phải cho cùng kết quả với cùng đầu vào.
+[en]
+Question 1: two calls, one `stamp` variable declared **outside** the function. It is created once when the file loads and stays alive, so the second call sees what the first did. First call: `stamp` becomes 1 and the `b` element holds 1. Second call: it becomes 2 and a new element holds 2. The first element still shows 1, because it copied the **value** when it was created; it has no live link to the variable.
+
+- "1 and 1" would be right if `stamp` were declared inside `Slip`.
+- "2 and 2" assumes an element re-reads the variable, which never happens.
+- "0 and 1" gets the order wrong: the addition runs before `return`.
+
+Question 2: `let n = 0` inside `slip` shadows the outer `n`. Every call gets a fresh `n`, so `++n` returns 1. Nobody touches the outer variable, so it is still 10. Result: `1, 1, 10`. "1, 2, 10" forgets that a local variable is recreated each time.
+
+The React lesson: a component that modifies an outside variable gives results that depend on how many times it is called. React decides that number (development mode may call twice), so a component should return the same output for the same input.
+=== 3
+[vi]
+Vì sao biên tập viên sửa một chỗ mà chỗ kia vẫn cũ? Vì "Ra sân" đang được gõ tay hai lần trong `App`, bằng thẻ `p`. Trong khi tệp `Exit.jsx` đã có sẵn đúng thứ cần: một liên kết tới `#yard`.
+
+Việc phải làm là thay hai đoạn chữ chép tay bằng hai lần gọi `<Exit />`. Component được viết một lần, đặt ở bao nhiêu chỗ cũng được; sửa chữ trong `Exit` thì mọi chỗ đổi theo. `import { Exit }` có ngoặc nhọn vì đây là named export (xuất theo tên).
+
+[code]
+
+**Chạy tay:** section "Phòng tập" gọi `Exit`, nhận thẻ `a`; section "Phòng vẽ" gọi lần nữa, nhận một thẻ `a` khác. Trang có hai liên kết, đúng với phép đếm `section a[href="#yard"]` bằng 2.
+
+**Sửa nhầm:** đổi mỗi `p` thành `<a href="#yard">Ra sân</a>` ngay trong `App`. Trên màn hình giống hệt, bấm được, hai phép kiểm nhìn thấy đều xanh. Nhưng chữ vẫn nằm ở hai nơi, đúng cái lỗi ta đang sửa; phép kiểm ẩn đọc mã để tìm hai lần `<Exit />` sẽ trượt.
+
+Đừng vội tách mọi thứ giống nhau. Chỉ gộp khi hai chỗ phải **luôn đổi cùng nhau**. Nếu mai này phòng vẽ có lối ra riêng, đó là lúc truyền prop hoặc tách lại.
+[en]
+Why did the editor fix one sign and leave the other stale? Because "Ra sân" is typed by hand twice in `App`, as `p` elements. Meanwhile `Exit.jsx` already has what is needed: a link to `#yard`.
+
+So replace both copies with `<Exit />`. A component is written once and placed as often as you like; change the text inside `Exit` and every place follows. The braces in `import { Exit }` are there because it is a named export.
+
+[code]
+
+**Trace it:** the first section calls `Exit` and gets an `a`; the second calls it again and gets another `a`. The page has two links, matching the count of `section a[href="#yard"]`.
+
+**Wrong fix:** turning each `p` into `<a href="#yard">Ra sân</a>` inside `App`. It looks and behaves identically, and the visible checks pass. But the text still lives in two places, which is the very bug; the hidden check reads the source for two `<Exit />` uses and fails.
+
+Do not extract everything that merely looks alike. Merge when two places must **always change together**. If the art room later gets its own exit, that is the moment to add a prop or split again.
+=== 4
+[vi]
+Khách bấm Tab, tiêu điểm (focus) nhảy qua dòng hướng dẫn như thể nó không tồn tại. Mở mã ra thì rõ: dòng đó là `<span>`. `span` chỉ là chữ; dù có tô xanh gạch chân, trình duyệt vẫn không coi nó là thứ bấm được.
+
+Thẻ `<a>` có `href` thì được sẵn mọi thứ: nhận focus bằng Tab, Enter để đi tới, trình đọc màn hình đọc là "liên kết". `href="#guide"` nghĩa là nhảy tới phần tử có `id="guide"` trong cùng trang, tức tiêu đề "Hướng dẫn".
+
+[code]
+
+**Chạy tay:** Tab tới liên kết, nhấn Enter, trang cuộn tới `h2 id="guide"`. Chữ liên kết đầy đủ "Xem hướng dẫn sử dụng phòng đọc phía đông", nên nghe riêng nó vẫn hiểu sẽ đi đâu.
+
+**Sửa nhầm:** viết `href="#"`. Tab vẫn tới, ba ca kiểm về chữ vẫn xanh, nhưng Enter chỉ đưa về đầu trang. Phép kiểm ẩn đọc đúng giá trị `href` để bắt chỗ này. Cũng đừng giữ `span` rồi gắn `onClick`: bạn sẽ phải tự làm lại focus và phím Enter.
+
+Quy tắc dùng khi đi làm: đi tới một nơi thì dùng liên kết, làm một việc (lưu, mở hộp thoại) thì dùng `button`.
+[en]
+The visitor presses Tab and focus skips the guide line as if it were not there. The code shows why: it is a `<span>`. A `span` is just text; even styled blue and underlined, the browser does not treat it as something you can activate.
+
+An `<a>` with `href` gives you everything for free: it receives focus with Tab, follows on Enter, and screen readers announce it as a link. `href="#guide"` jumps to the element with `id="guide"` on the same page, here the "Hướng dẫn" heading.
+
+[code]
+
+**Trace it:** Tab to the link, press Enter, the page scrolls to `h2 id="guide"`. The link text is complete, so it still makes sense when read on its own.
+
+**Wrong fix:** `href="#"`. Tab works and the three text checks pass, but Enter only returns to the top. The hidden check reads the exact `href` value to catch this. Keeping the `span` and adding `onClick` is no better: you would have to rebuild focus and keyboard behaviour yourself.
+
+The working rule: going somewhere is a link; doing something (saving, opening a dialog) is a `button`.
+=== 5
+[vi]
+Khu kho có đủ "Ca tối" và "Trả chìa khóa", khu sân chỉ có tiêu đề "Sân". So hai `section` trong `Workspace.jsx` là thấy: một bên có `<Shift />`, một bên không. (Tên tệp nhiều, nhưng `Frame` và `Instructions` không liên quan; lần theo chữ bị thiếu thì tới đúng chỗ.)
+
+Trước khi thêm, phiếu việc đã trả lời câu quan trọng: sân dùng **cùng** hướng dẫn. Vậy gọi lại đúng component `Shift`, không chép nội dung.
+
+[code]
+
+**Chạy tay:** section "Kho" gọi `Shift` ra một `footer`; section "Sân" gọi thêm một `footer` nữa. `main section footer` đếm được 2, và hai đoạn văn trong đó đều là "Trả chìa khóa".
+
+**Sửa nhầm:** gõ tay `<footer><h2>Ca tối</h2></footer>` dưới "Sân". Số footer đủ 2, nhưng thiếu lời nhắc trả chìa khóa, đúng thứ quản lý cần nhất. Một lỗi khác là chuyển `<Shift />` từ kho sang sân: sân có, kho mất.
+
+Khi mô tả thay đổi cho người duyệt, chỉ cần: thêm thông báo dưới Sân bằng `Shift` sẵn có, khu Kho giữ nguyên, đã đối chiếu cả hai khu. Đặt `footer` trong từng `section` còn đúng nghĩa: đó là phần cuối của riêng khu ấy, không phải của cả trang.
+[en]
+The warehouse section has "Ca tối" and "Trả chìa khóa"; the yard only has its "Sân" heading. Compare the two `section`s in `Workspace.jsx`: one contains `<Shift />`, the other does not. (There are several files, but `Frame` and `Instructions` are unrelated; follow the missing text to the right spot.)
+
+The ticket already answers the key question: the yard uses the **same** instruction. So call the existing `Shift` again instead of copying its content.
+
+[code]
+
+**Trace it:** the warehouse section calls `Shift` and gets a `footer`; the yard calls it again and gets another. `main section footer` counts 2, and both paragraphs read "Trả chìa khóa".
+
+**Wrong fix:** typing `<footer><h2>Ca tối</h2></footer>` under "Sân". The footer count is 2, but the reminder to return the keys, the thing the manager needs most, is gone. Another mistake is moving `<Shift />` from the warehouse to the yard: one gains it, the other loses it.
+
+For the reviewer it is enough to say: added the notice under Sân by reusing `Shift`, warehouse unchanged, both sections checked. A `footer` inside each `section` is also semantically right: it closes that section, not the whole page.

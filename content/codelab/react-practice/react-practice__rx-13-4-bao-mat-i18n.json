@@ -1,0 +1,327 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-13-4-bao-mat-i18n",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-13-4-bao-mat-i18n"
+  },
+  "exercises": [
+    {
+      "title": "Display a localized quantity",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Display a localized quantity</b> · Warm-up</p><h4>Situation</h4>\n<p>A Vietnamese inventory page displays a foreign number format. The clerk misreads thousands.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Format each amount for vi-VN.</li></ol>\n<h4>Example action and result</h4>\n<p>The user enters 23000 in Số lượng. The paragraph changes from 1.234 to 23.000.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Hiện số lượng theo ngôn ngữ</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Trang kho tiếng Việt hiện số theo định dạng khác. Nhân viên đọc nhầm hàng nghìn.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Định dạng từng số theo vi-VN.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng nhập 23000 vào ô “Số lượng”. Dòng chữ đổi từ 1.234 sang 23.000.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user enters 23000 in Số lượng.|||Người dùng nhập 23000 vào ô “Số lượng”.",
+      "outputSpec": "The paragraph changes from 1.234 to 23.000.|||Dòng chữ đổi từ 1.234 sang 23.000.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user enters 23000 in Số lượng.|||Người dùng nhập 23000 vào ô “Số lượng”.",
+          "output": "The paragraph changes from 1.234 to 23.000.|||Dòng chữ đổi từ 1.234 sang 23.000.",
+          "explanation": "Start with amount set to 1234. The first calculation gives 1.234. When the user edits Số lượng, onChange reads the new text and converts it to a number.|||Ban đầu amount bằng 1234 nên phép tính đầu cho 1.234. Khi người dùng sửa ô “Số lượng”, onChange đọc chữ mới rồi đổi sang số."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression amount is what the paragraph reads, so check whether changing amount can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức amount, nên hãy xem đổi amount có ảnh hưởng tới biểu thức ấy không.",
+        "Intl uses the locale to decide separator characters. The stored quantity remains numeric for other operations.|||Intl dùng ngôn ngữ để chọn dấu phân cách. Số lưu vẫn là kiểu số cho thao tác khác."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [amount, setValue] = React.useState(1234);\n  const result = amount;\n  return <main>\n    <label>Số lượng<input value={amount} onChange={e=>setValue(Number(e.target.value))} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [amount, setValue] = React.useState(1234);\n  const result = new Intl.NumberFormat('vi-VN').format(amount);\n  return <main>\n    <label>Số lượng<input value={amount} onChange={e=>setValue(Number(e.target.value))} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>23,000 parcels show as \"23000\", and counting zeros by eye invites mistakes. <code>result</code> prints the raw number.</p><p><code>Intl.NumberFormat('vi-VN').format(amount)</code> groups thousands with a dot, as Vietnamese readers expect.</p><pre><code>export default function App() {\n  const [amount, setValue] = React.useState(1234);\n  const result = new Intl.NumberFormat('vi-VN').format(amount);\n  return &lt;main&gt;\n    &lt;label&gt;Số lượng&lt;input value={amount} onChange={e=&gt;setValue(Number(e.target.value))} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> 1234 → \"1.234\". Type 23000 → \"23.000\".</p><p><b>Wrong fix:</b> hardcoding \"1.234\". Right on load, wrong for every other number.</p><p>Format only at <b>display</b> time; state keeps the number. Store the string \"1.234\" and compute with it, and <code>Number('1.234')</code> gives 1.234: off by a thousand with no warning. Do not insert separators with a regular expression; negatives and decimals expose it, and <code>Intl</code> can switch by language. State the locale, or the output depends on the viewer's machine. The input still shows the raw number, which is acceptable while typing.</p>",
+      "solutionExplanationHtmlVi": "<p>23 000 kiện hiện là \"23000\", đếm số 0 bằng mắt rất dễ nhầm. <code>result</code> in thẳng con số.</p><p><code>Intl.NumberFormat('vi-VN').format(amount)</code> tách hàng nghìn bằng dấu chấm, đúng thói quen người Việt.</p><pre><code>export default function App() {\n  const [amount, setValue] = React.useState(1234);\n  const result = new Intl.NumberFormat('vi-VN').format(amount);\n  return &lt;main&gt;\n    &lt;label&gt;Số lượng&lt;input value={amount} onChange={e=&gt;setValue(Number(e.target.value))} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> 1234 → \"1.234\". Gõ 23000 → \"23.000\".</p><p><b>Sửa nhầm:</b> viết cứng \"1.234\". Đúng lúc mở, sai với mọi số khác.</p><p>Chỉ định dạng ở bước <b>hiển thị</b>; state giữ số. Cất chuỗi \"1.234\" rồi đem tính, <code>Number('1.234')</code> ra 1,234: sai một nghìn lần mà không báo gì. Đừng tự chèn dấu bằng biểu thức chính quy, số âm và số lẻ sẽ lộ lỗi; <code>Intl</code> còn đổi theo ngôn ngữ được. Nên ghi rõ locale, không thì kết quả tuỳ máy người xem. Ô nhập ở đây vẫn hiện số thô, điều đó chấp nhận được khi đang gõ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "1.234",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p 1.234",
+              "vi": "Chữ p 1.234"
+            }
+          },
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "23.000",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "23000"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type 23000 input → Text p 23.000",
+              "vi": "Gõ 23000 input → Chữ p 23.000"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The example string fails on the second amount. The raw value omits the grouping separator.|||Chuỗi mẫu trượt ở số thứ hai. Giá trị thô thiếu dấu tách nhóm."
+        },
+        {
+          "loi": "When React calls App again, it reads 23000 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives 23.000.|||Khi React gọi lại App, hàm đọc 23000 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho 23.000."
+        }
+      ]
+    },
+    {
+      "title": "Plain text and localized numbers",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Plain text and localized numbers</b> · Code reading</p><h4>Situation</h4>\n<p>A Vietnamese inventory page displays a foreign number format. The clerk misreads thousands.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The note is the plain string Kho. It contains three characters.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Đọc chữ thường và số theo ngôn ngữ</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Trang kho tiếng Việt hiện số theo định dạng khác. Nhân viên đọc nhầm hàng nghìn.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Ghi chú là chuỗi thường “Kho”. Chuỗi dài ba ký tự.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "The note is the plain string Kho.|||Ghi chú là chuỗi thường “Kho”.",
+      "outputSpec": "It contains three characters.|||Chuỗi dài ba ký tự.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "The note is the plain string Kho.|||Ghi chú là chuỗi thường “Kho”.",
+          "output": "It contains three characters.|||Chuỗi dài ba ký tự.",
+          "explanation": "The English locale uses a comma here. The same value can be formatted differently for Vietnamese.|||Ngôn ngữ Anh dùng dấu phẩy ở đây. Tiếng Việt có thể định dạng cùng số theo cách khác."
+        }
+      ],
+      "hintsJson": [
+        "Inspect where the content enters the DOM. React renders string children as text. The examples illustrate the text value and the formatted number.|||Bạn xem nội dung vào DOM ở đâu. React hiện chuỗi con dưới dạng chữ. Ví dụ minh họa giá trị chữ và số đã định dạng.",
+        "The tags are part of the string. Rendering it as a text child preserves the angle brackets for the reader.|||Thẻ nằm trong chuỗi. Render như chữ con giữ nguyên dấu ngoặc nhọn cho người đọc."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 a 10 / 10\nq2 c 1,234 / 1,234\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: in <code>&lt;b&gt;Kho&lt;/b&gt;</code>, <code>&lt;b&gt;</code> is 3 characters, <code>Kho</code> 3 and <code>&lt;/b&gt;</code> 4: <b>10</b>.</p><ul><li>\"3\" counts the text after the browser interprets tags, but this is just a string.</li><li>\"7\", \"11\" miss or add a character.</li></ul><p>Question 2: <code>en-US</code> groups thousands with a comma: <code>1,234</code>.</p><ul><li>\"1.234\" is the <code>vi-VN</code> style.</li><li>\"12.34\" is a different number, \"1234\" is unformatted.</li></ul><p>One point on safety, one on language. Put the string in <code>{note}</code> and React shows those ten characters on screen without making them tags, so by default you are protected from injection. Only <code>dangerouslySetInnerHTML</code> tells the browser to read the string as HTML, and then filtering is your job. And one number is written differently per language, so never parse a formatted string back.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: chuỗi <code>&lt;b&gt;Kho&lt;/b&gt;</code> có <code>&lt;b&gt;</code> 3 ký tự, <code>Kho</code> 3, <code>&lt;/b&gt;</code> 4: tổng <b>10</b>.</p><ul><li>\"3\" đếm chữ sau khi trình duyệt hiểu thẻ, nhưng đây chỉ là chuỗi.</li><li>\"7\", \"11\" đếm thiếu hoặc thừa dấu.</li></ul><p>Câu 2: <code>en-US</code> tách nghìn bằng dấu phẩy: <code>1,234</code>.</p><ul><li>\"1.234\" là kiểu <code>vi-VN</code>.</li><li>\"12.34\" là số khác, \"1234\" là chưa định dạng.</li></ul><p>Hai ý an toàn và ngôn ngữ. Đặt chuỗi vào <code>{note}</code> thì React in đúng mười ký tự đó ra màn hình, không biến thành thẻ, nên mặc định bạn được bảo vệ khỏi chèn mã. Chỉ <code>dangerouslySetInnerHTML</code> mới bảo trình duyệt đọc chuỗi như HTML, và lúc đó bạn chịu trách nhiệm lọc. Còn cùng một số viết khác nhau theo ngôn ngữ, nên đừng phân tích ngược chuỗi đã định dạng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const note='&lt;b&gt;Kho&lt;/b&gt;';\nnote.length</code></pre><p>How many characters are in the original string? / Chuỗi gốc có bao nhiêu ký tự?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "10 / 10"
+              },
+              {
+                "ma": "b",
+                "noiDung": "3 / 3"
+              },
+              {
+                "ma": "c",
+                "noiDung": "7 / 7"
+              },
+              {
+                "ma": "d",
+                "noiDung": "11 / 11"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The tags are part of the string. Rendering it as a text child preserves the angle brackets for the reader. / Thẻ nằm trong chuỗi. Render như chữ con giữ nguyên dấu ngoặc nhọn cho người đọc.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>new Intl.NumberFormat('en-US').format(1234)</code></pre><p>Which grouping appears in English? / Tiếng Anh dùng cách tách nhóm nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "1234 / 1234"
+              },
+              {
+                "ma": "b",
+                "noiDung": "12.34 / 12.34"
+              },
+              {
+                "ma": "c",
+                "noiDung": "1,234 / 1,234"
+              },
+              {
+                "ma": "d",
+                "noiDung": "1.234 / 1.234"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The English locale uses a comma here. The same value can be formatted differently for Vietnamese. / Ngôn ngữ Anh dùng dấu phẩy ở đây. Tiếng Việt có thể định dạng cùng số theo cách khác.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The example string fails on the second amount. The raw value omits the grouping separator.|||Chuỗi mẫu trượt ở số thứ hai. Giá trị thô thiếu dấu tách nhóm."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The note is the plain string Kho. It contains three characters. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Ghi chú là chuỗi thường “Kho”. Chuỗi dài ba ký tự. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Keep safe formatting in a translated note",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Keep safe formatting in a translated note</b> · Local lab</p><h4>Situation</h4>\n<p>A reviewer finds raw HTML in a translated note. Removing every tag would also remove approved emphasis.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Write the most important review comment in one sentence before editing. Point to the failing behavior and give a case the author can reproduce.</li><li>Allow only b and em with no attributes via DOMPurify.</li><li>Show the numeric total using the supplied locale.</li></ol>\n<h4>Example action and result</h4>\n<p>The note contains bold text and an image. The bold text survives and the image is absent.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Giữ định dạng an toàn trong ghi chú đa ngôn ngữ</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Người duyệt thấy HTML thô trong ghi chú dịch. Xóa hết thẻ cũng làm mất phần nhấn mạnh được phép.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Trước khi sửa, bạn viết một câu góp ý quan trọng nhất. Chỉ ra hành vi sai rồi nêu ca tác giả có thể tái hiện.</li><li>Dùng DOMPurify chỉ cho b và em, không cho thuộc tính.</li><li>Hiện tổng số theo ngôn ngữ được cấp.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Ghi chú chứa chữ đậm và ảnh. Chữ đậm còn và ảnh biến mất.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The note contains bold text and an image.|||Ghi chú chứa chữ đậm và ảnh.",
+      "outputSpec": "The bold text survives and the image is absent.|||Chữ đậm còn và ảnh biến mất.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The note contains bold text and an image.|||Ghi chú chứa chữ đậm và ảnh.",
+          "output": "The bold text survives and the image is absent.|||Chữ đậm còn và ảnh biến mất.",
+          "explanation": "Sanitize with an explicit allowlist before building the HTML object. The resulting markup preserves only the two approved tags and their text.|||Bạn làm sạch bằng danh sách cho phép rõ ràng trước khi tạo object HTML. Kết quả chỉ giữ hai thẻ đã duyệt và chữ bên trong."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the value passed to dangerouslySetInnerHTML. This API asks the browser to parse markup instead of displaying plain text.|||Bạn xem giá trị truyền vào dangerouslySetInnerHTML. API yêu cầu trình duyệt phân tích markup thay vì hiện chữ thường.",
+        "The input can contain permitted emphasis next to an unwanted image. A plain string child would display tags literally, which fails the formatting contract.|||Đầu vào có thể chứa chữ nhấn mạnh cạnh ảnh không mong muốn. Chuỗi con thường hiện nguyên thẻ nên trượt yêu cầu định dạng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"dompurify\": \"3.3.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport DOMPurify from 'dompurify';\nexport default function App({note,locale}){\n  const safe=note;\n  return <main>\n    <article dangerouslySetInnerHTML={{__html:safe}} />\n    <p>{new Intl.NumberFormat(locale).format(1234)}</p>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest.each([['vi-VN','1.234'],['en-US','1,234']])('note %s',(locale,amount)=>{\n  render(<App locale={locale} note='<b title=\"x\">Hàng</b><img alt=\"Ảnh\" src=\"x\">' />);\n  expect(screen.getByText('Hàng').tagName).toBe('B');\n  expect(screen.getByText('Hàng').hasAttribute('title')).toBe(false);\n  expect(screen.queryByRole('img')).toBeNull();\n  expect(screen.getByText(amount)).toBeTruthy();\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"dompurify\": \"3.3.1\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport DOMPurify from 'dompurify';\nexport default function App({note,locale}){\n  const safe=DOMPurify.sanitize(note,{ALLOWED_TAGS:['b','em'],ALLOWED_ATTR:[]});\n  return <main>\n    <article dangerouslySetInnerHTML={{__html:safe}} />\n    <p>{new Intl.NumberFormat(locale).format(1234)}</p>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest.each([['vi-VN','1.234'],['en-US','1,234']])('note %s',(locale,amount)=>{\n  render(<App locale={locale} note='<b title=\"x\">Hàng</b><img alt=\"Ảnh\" src=\"x\">' />);\n  expect(screen.getByText('Hàng').tagName).toBe('B');\n  expect(screen.getByText('Hàng').hasAttribute('title')).toBe(false);\n  expect(screen.queryByRole('img')).toBeNull();\n  expect(screen.getByText(amount)).toBeTruthy();\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The note goes straight into <code>dangerouslySetInnerHTML</code> with <code>safe = note</code>. Images, <code>onerror</code> attributes, anything reaches the page.</p><p>Do not strip every tag, since <code>b</code> and <code>em</code> are allowed. Use DOMPurify with an <b>allowlist</b>:</p><pre><code>DOMPurify.sanitize(note,{ALLOWED_TAGS:['b','em'],ALLOWED_ATTR:[]})</code></pre><pre><code>import React from 'react';\nimport DOMPurify from 'dompurify';\nexport default function App({note,locale}){\n  const safe=DOMPurify.sanitize(note,{ALLOWED_TAGS:['b','em'],ALLOWED_ATTR:[]});\n  return &lt;main&gt;\n    &lt;article dangerouslySetInnerHTML={{__html:safe}} /&gt;\n    &lt;p&gt;{new Intl.NumberFormat(locale).format(1234)}&lt;/p&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p><b>Trace it:</b> in <code>&lt;b title=\"x\"&gt;Hàng&lt;/b&gt;&lt;img ...&gt;</code>. <code>b</code> kept, <code>title</code> removed, <code>img</code> removed. On screen: bold \"Hàng\" and \"1.234\" (or \"1,234\" for <code>en-US</code>).</p><p><b>Wrong fix:</b> plain <code>sanitize(note)</code>. It blocks script execution but keeps images and <code>title</code>; an external image can track readers.</p><p>In review, give a concrete reproduction: the note <code>&lt;img src=x onerror=alert(1)&gt;</code> inserted raw would run code. Sanitize right where you insert, and do not edit the string afterwards. This runs on your machine.</p><p><b>Review comment</b> · Default sanitizer settings can still preserve images. The test examines both the allowed emphasis and the forbidden image.</p>",
+      "solutionExplanationHtmlVi": "<p>Ghi chú đi thẳng vào <code>dangerouslySetInnerHTML</code> với <code>safe = note</code>. Ảnh, thuộc tính <code>onerror</code>, gì cũng vào trang.</p><p>Không xoá hết thẻ vì <code>b</code>, <code>em</code> được phép. Dùng DOMPurify với <b>danh sách cho phép</b>:</p><pre><code>DOMPurify.sanitize(note,{ALLOWED_TAGS:['b','em'],ALLOWED_ATTR:[]})</code></pre><pre><code>import React from 'react';\nimport DOMPurify from 'dompurify';\nexport default function App({note,locale}){\n  const safe=DOMPurify.sanitize(note,{ALLOWED_TAGS:['b','em'],ALLOWED_ATTR:[]});\n  return &lt;main&gt;\n    &lt;article dangerouslySetInnerHTML={{__html:safe}} /&gt;\n    &lt;p&gt;{new Intl.NumberFormat(locale).format(1234)}&lt;/p&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p><b>Chạy tay:</b> vào <code>&lt;b title=\"x\"&gt;Hàng&lt;/b&gt;&lt;img ...&gt;</code>. <code>b</code> giữ, <code>title</code> bỏ, <code>img</code> bỏ. Màn hình: \"Hàng\" đậm và \"1.234\" (hoặc \"1,234\" với <code>en-US</code>).</p><p><b>Sửa nhầm:</b> <code>sanitize(note)</code> mặc định. Nó chặn mã chạy nhưng vẫn giữ ảnh và <code>title</code>; ảnh ngoài có thể dùng để theo dõi người đọc.</p><p>Khi review, nêu ca tái hiện cụ thể: ghi chú <code>&lt;img src=x onerror=alert(1)&gt;</code> chèn thô sẽ chạy mã. Lọc ngay sát chỗ chèn, và đừng sửa chuỗi sau khi lọc. Đề chạy trên máy bạn.</p><p><b>Góp ý mẫu</b> · Thiết lập mặc định vẫn có thể giữ ảnh. Test xét cả chữ nhấn được phép và ảnh bị cấm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Default sanitizer settings can still preserve images. The test examines both the allowed emphasis and the forbidden image.|||Thiết lập mặc định vẫn có thể giữ ảnh. Test xét cả chữ nhấn được phép và ảnh bị cấm."
+        },
+        {
+          "loi": "The amount is separate from markup. Format the same numeric input for each locale at render time.|||Số tiền tách khỏi markup. Bạn định dạng cùng đầu vào số theo từng ngôn ngữ khi render."
+        }
+      ]
+    }
+  ]
+}

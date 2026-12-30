@@ -1,0 +1,327 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-7-5-du-an",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-7-5-du-an"
+  },
+  "exercises": [
+    {
+      "title": "Choose the active navigation item",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Choose the active navigation item</b> · Warm-up</p><h4>Situation</h4>\n<p>The receptionist changes screens. Both links still look selected.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show Trang chủ at / and Nhân sự at /staff.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Nhân sự once. The paragraph changes from Trang chủ to Nhân sự.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Chọn mục điều hướng đang mở</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Lễ tân đổi màn hình. Cả hai liên kết vẫn như đang được chọn.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện “Trang chủ” ở / và “Nhân sự” ở /staff.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Nhân sự” một lần. Dòng chữ đổi từ Trang chủ sang Nhân sự.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user clicks Nhân sự once.|||Người dùng bấm “Nhân sự” một lần.",
+      "outputSpec": "The paragraph changes from Trang chủ to Nhân sự.|||Dòng chữ đổi từ Trang chủ sang Nhân sự.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Nhân sự once.|||Người dùng bấm “Nhân sự” một lần.",
+          "output": "The paragraph changes from Trang chủ to Nhân sự.|||Dòng chữ đổi từ Trang chủ sang Nhân sự.",
+          "explanation": "On the first render path is \"/\". JavaScript evaluates the expression and React puts Trang chủ in the paragraph. Clicking Nhân sự asks React to store \"/staff\".|||Lần render đầu, path bằng \"/\". JavaScript tính biểu thức rồi React đưa Trang chủ vào đoạn văn. Khi người dùng bấm “Nhân sự”, hàm xử lý yêu cầu React lưu \"/staff\"."
+        }
+      ],
+      "hintsJson": [
+        "Check the expression assigned to result first. Its input is path, the only value the button changes in this component.|||Bạn xem biểu thức gán cho result trước. Đầu vào là path, giá trị duy nhất mà nút bấm thay đổi trong component.",
+        "Both paths are nonempty. Only one matches the exact root, which is the condition the home label needs.|||Cả hai đường dẫn đều có chữ. Chỉ một đường dẫn khớp đúng gốc, điều kiện để hiện nhãn trang chủ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [path, setValue] = React.useState(\"/\");\n  const result = 'Trang chủ';\n  return <main>\n    <button onClick={() => setValue(\"/staff\")}>Nhân sự</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [path, setValue] = React.useState(\"/\");\n  const result = path === '/' ? 'Trang chủ' : 'Nhân sự';\n  return <main>\n    <button onClick={() => setValue(\"/staff\")}>Nhân sự</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>On <code>/staff</code> the line still says \"Trang chủ\". <code>result</code> is hardcoded and never looks at <code>path</code>.</p><p>Choose by the exact value: <code>path === '/' ? 'Trang chủ' : 'Nhân sự'</code>. The active label is always derived from the path; no separate \"selected item\" state.</p><pre><code>export default function App() {\n  const [path, setValue] = React.useState(\"/\");\n  const result = path === '/' ? 'Trang chủ' : 'Nhân sự';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(\"/staff\")}&gt;Nhân sự&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> <code>path</code> = \"/\" → \"Trang chủ\". \"Nhân sự\": <code>path</code> = \"/staff\" → \"Nhân sự\".</p><p><b>Wrong fix:</b> <code>path ? 'Nhân sự' : 'Trang chủ'</code>. \"/\" is a non-empty string, hence truthy, so the page opens saying \"Nhân sự\". Asking whether there is a path differs from asking which path it is.</p><p>With two pages one comparison is enough; add a third and the \"else\" branch calls it \"Nhân sự\". In practice React Router's <code>NavLink</code> adds <code>aria-current=\"page\"</code> and a CSS class to the matching link, so screen-reader users also know where they are.</p>",
+      "solutionExplanationHtmlVi": "<p>Sang <code>/staff</code> mà dòng chữ vẫn \"Trang chủ\". <code>result</code> viết cứng, không nhìn <code>path</code>.</p><p>Chọn theo đúng giá trị: <code>path === '/' ? 'Trang chủ' : 'Nhân sự'</code>. Nhãn đang mở luôn suy từ đường dẫn, không cần một state \"mục đang chọn\" riêng.</p><pre><code>export default function App() {\n  const [path, setValue] = React.useState(\"/\");\n  const result = path === '/' ? 'Trang chủ' : 'Nhân sự';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(\"/staff\")}&gt;Nhân sự&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> <code>path</code> = \"/\" → \"Trang chủ\". \"Nhân sự\": <code>path</code> = \"/staff\" → \"Nhân sự\".</p><p><b>Sửa nhầm:</b> <code>path ? 'Nhân sự' : 'Trang chủ'</code>. \"/\" là chuỗi khác rỗng nên truthy, mở trang đã ghi \"Nhân sự\". Kiểm \"có đường dẫn không\" khác với kiểm \"đang ở đường dẫn nào\".</p><p>Với hai trang thì một phép so là đủ; thêm trang thứ ba, nhánh \"còn lại\" sẽ gọi nó là \"Nhân sự\". Ngoài đời, <code>NavLink</code> của React Router tự gắn <code>aria-current=\"page\"</code> và lớp CSS cho liên kết khớp, nên người dùng trình đọc màn hình cũng biết mình đang ở đâu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Trang chủ",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Trang chủ",
+              "vi": "Chữ p Trang chủ"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Nhân sự",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Nhân sự",
+              "vi": "Chữ button Nhân sự"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Nhân sự",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Nhân sự",
+              "vi": "Bấm button → Chữ p Nhân sự"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Testing truthiness treats the slash as true. The first check catches this before the clerk navigates.|||Kiểm có chữ coi dấu gạch chéo là true. Ca đầu bắt lỗi trước khi lễ tân chuyển trang."
+        },
+        {
+          "loi": "When React calls App again, it reads \"/staff\" from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Nhân sự.|||Khi React gọi lại App, hàm đọc \"/staff\" từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Nhân sự."
+        }
+      ]
+    },
+    {
+      "title": "Menu matching and fallback pages",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 7,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Menu matching and fallback pages</b> · Code reading</p><h4>Situation</h4>\n<p>The receptionist changes screens. Both links still look selected.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The exact link /staff is opened directly. The staff link is active.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Xét mục menu và trang dự phòng</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Lễ tân đổi màn hình. Cả hai liên kết vẫn như đang được chọn.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách mở đúng liên kết /staff. Liên kết nhân sự đang được chọn.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "The exact link /staff is opened directly.|||Khách mở đúng liên kết /staff.",
+      "outputSpec": "The staff link is active.|||Liên kết nhân sự đang được chọn.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "The exact link /staff is opened directly.|||Khách mở đúng liên kết /staff.",
+          "output": "The staff link is active.|||Liên kết nhân sự đang được chọn.",
+          "explanation": "The search misses both routes. The fallback supplies a useful page for a stale bookmark.|||Phép tìm trượt cả hai route. Trang dự phòng giúp khách mở dấu trang cũ."
+        }
+      ],
+      "hintsJson": [
+        "Check the exact match first. In React Router 8.4.0 NavLink can use end to require a complete path match. The snippets isolate the comparisons.|||Bạn kiểm khớp toàn bộ trước. Trong React Router 8.4.0, NavLink có thể dùng end để yêu cầu khớp toàn bộ. Hai đoạn mẫu tách riêng phép so sánh.",
+        "A detail path has one additional segment. Exact matching excludes the parent list link.|||Đường dẫn chi tiết thêm một đoạn. Khớp chính xác loại liên kết danh sách cha."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 a false / false\nq2 c 404 / 404\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>'/staff/7' === '/staff'</code> compares whole strings: <code>false</code>. This is what <code>end</code> on a <code>NavLink</code> means: active only when the match reaches the <b>end</b> of the path.</p><ul><li>\"true\" is the behaviour <b>without</b> <code>end</code>: the parent link stays lit on child pages.</li><li>\"7\" takes the record id.</li><li>\"staff\" takes a path segment instead of the comparison.</li></ul><p>Question 2: <code>find</code> does not locate <code>'/old'</code> in <code>['/','/help']</code> and returns <code>undefined</code>; <code>??</code> substitutes <code>'404'</code>.</p><ul><li>\"undefined\" forgets the fallback.</li><li>\"/old\" assumes <code>find</code> returns what you searched for.</li><li>\"/\" assumes a miss yields the first item.</li></ul><p>In React Router the fallback page is <code>&lt;Route path=\"*\"&gt;</code>. Someone opening an old bookmark needs a page that says so and offers a way back, not a blank screen.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>'/staff/7' === '/staff'</code> so hai chuỗi trọn vẹn, <code>false</code>. Đây là ý của thuộc tính <code>end</code> trên <code>NavLink</code>: chỉ sáng khi khớp tới <b>cuối</b> đường dẫn.</p><ul><li>\"true\" là hành vi khi <b>không</b> có <code>end</code>: liên kết cha sáng cả ở trang con.</li><li>\"7\" lấy mã hồ sơ.</li><li>\"staff\" lấy một đoạn đường dẫn thay vì kết quả so.</li></ul><p>Câu 2: <code>find</code> không thấy <code>'/old'</code> trong <code>['/','/help']</code>, trả <code>undefined</code>; <code>??</code> thay bằng <code>'404'</code>.</p><ul><li>\"undefined\" quên toán tử dự phòng.</li><li>\"/old\" tưởng <code>find</code> trả thứ đang tìm.</li><li>\"/\" tưởng không thấy thì lấy phần tử đầu.</li></ul><p>Trong React Router, trang dự phòng là <code>&lt;Route path=\"*\"&gt;</code>. Khách mở dấu trang cũ cần một trang nói rõ và có đường quay về, không phải màn hình trắng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const path='/staff/7';\npath==='/staff'</code></pre><p>Is the list link active with end? / Liên kết danh sách có end còn sáng không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "b",
+                "noiDung": "true / true"
+              },
+              {
+                "ma": "c",
+                "noiDung": "7 / 7"
+              },
+              {
+                "ma": "d",
+                "noiDung": "staff / staff"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>A detail path has one additional segment. Exact matching excludes the parent list link. / Đường dẫn chi tiết thêm một đoạn. Khớp chính xác loại liên kết danh sách cha.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const pages=['/','/help'];\npages.find(x=&gt;x==='/old') ?? '404'</code></pre><p>What does the fallback display? / Trang dự phòng hiện gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "undefined / undefined"
+              },
+              {
+                "ma": "b",
+                "noiDung": "/old / /old"
+              },
+              {
+                "ma": "c",
+                "noiDung": "404 / 404"
+              },
+              {
+                "ma": "d",
+                "noiDung": "/ / /"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The search misses both routes. The fallback supplies a useful page for a stale bookmark. / Phép tìm trượt cả hai route. Trang dự phòng giúp khách mở dấu trang cũ.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Testing truthiness treats the slash as true. The first check catches this before the clerk navigates.|||Kiểm có chữ coi dấu gạch chéo là true. Ca đầu bắt lỗi trước khi lễ tân chuyển trang."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The exact link /staff is opened directly. The staff link is active. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Khách mở đúng liên kết /staff. Liên kết nhân sự đang được chọn. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Add a seventh route for staff details",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 25,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Local lab",
+        "requirements"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "requirements",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Add a seventh route for staff details</b> · Local lab</p><h4>Situation</h4>\n<p>The desk wants staff detail links. Asked whether guests can open them, the lead says only signed-in staff may view details.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Add /staff/:id inside the guarded layout.</li><li>Keep the public help and missing page accessible.</li></ol>\n<h4>Example action and result</h4>\n<p>A guest opens /staff/8. The guest sees Đăng nhập. A signed-in reader sees Hồ sơ 8.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Thêm route thứ bảy cho hồ sơ nhân sự</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Bàn tiếp tân cần liên kết hồ sơ. Khi được hỏi khách có được mở không, trưởng nhóm trả lời chỉ nhân viên đã đăng nhập được xem.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Thêm /staff/:id trong layout có kiểm đăng nhập.</li><li>Giữ trang trợ giúp và trang báo thiếu cho mọi người.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách mở /staff/8. Khách thấy “Đăng nhập”. Người đã đăng nhập thấy “Hồ sơ 8”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "A guest opens /staff/8.|||Khách mở /staff/8.",
+      "outputSpec": "The guest sees Đăng nhập. A signed-in reader sees Hồ sơ 8.|||Khách thấy “Đăng nhập”. Người đã đăng nhập thấy “Hồ sơ 8”.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "A guest opens /staff/8.|||Khách mở /staff/8.",
+          "output": "The guest sees Đăng nhập. A signed-in reader sees Hồ sơ 8.|||Khách thấy “Đăng nhập”. Người đã đăng nhập thấy “Hồ sơ 8”.",
+          "explanation": "When the session is false, Gate returns a login prompt before any protected child renders. With a valid session it returns Outlet, which displays the selected child.|||Khi phiên là false, Gate trả lời nhắc đăng nhập trước khi render trang con. Khi phiên hợp lệ, Gate trả Outlet để hiện trang đã chọn."
+        }
+      ],
+      "hintsJson": [
+        "Start at the route tree. Its parent determines whether the detail screen inherits the gate.|||Bạn xem cây route trước. Route cha quyết định hồ sơ có thừa hưởng cổng đăng nhập không.",
+        "The staff list already sends the reader to /staff/8. The router falls through to the wildcard because the detail path is missing.|||Danh sách nhân sự đã đưa người đọc đến /staff/8. Router rơi vào route đại diện vì thiếu đường dẫn chi tiết."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"react-router\": \"8.4.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {MemoryRouter,Routes,Route,Outlet,Link,useParams} from 'react-router';\n\nfunction Detail() {\n  const {id}=useParams();\n  return <h1>Hồ sơ {id}</h1>;\n}\nfunction Staff(){\n  return <Link to=\"/staff/8\">Mở hồ sơ</Link>;\n}\nfunction Gate({signed}){\n  return signed ? <Outlet /> : <p>Đăng nhập</p>;\n}\nexport default function App({signed=false,path='/'}) {\n  return <MemoryRouter initialEntries={[path]}>\n    <header><Link to=\"/\">Bàn trực</Link></header>\n    <Routes>\n      <Route path=\"/\" element={<p>Trang chủ</p>} />\n      <Route path=\"/help\" element={<p>Trợ giúp</p>} />\n      <Route path=\"/news\" element={<p>Tin</p>} />\n      <Route element={<Gate signed={signed} />}>\n        <Route path=\"/staff\" element={<Staff />} />\n        {null}\n        <Route path=\"/orders\" element={<p>Đơn hàng</p>} />\n        <Route path=\"/reports\" element={<p>Báo cáo</p>} />\n      </Route>\n      <Route path=\"*\" element={<p>Không tìm thấy</p>} />\n    </Routes>\n  </MemoryRouter>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('follow link',async()=>{\n  render(<App signed path=\"/staff\" />);\n  await user().click(screen.getByRole('link',{name:'Mở hồ sơ'}));\n  expect(screen.getByRole('heading').textContent).toBe('Hồ sơ 8');\n});\ntest.each([['/staff/8','Đăng nhập'],['/help','Trợ giúp'],['/old','Không tìm thấy']])('guest %s',(path,label)=>{\n  render(<App path={path} />);\n  expect(screen.getByText(label)).toBeTruthy();\n  expect(screen.queryByRole('heading')).toBeNull();\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"react-router\": \"8.4.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {MemoryRouter,Routes,Route,Outlet,Link,useParams} from 'react-router';\n\nfunction Detail() {\n  const {id}=useParams();\n  return <h1>Hồ sơ {id}</h1>;\n}\nfunction Staff(){\n  return <Link to=\"/staff/8\">Mở hồ sơ</Link>;\n}\nfunction Gate({signed}){\n  return signed ? <Outlet /> : <p>Đăng nhập</p>;\n}\nexport default function App({signed=false,path='/'}) {\n  return <MemoryRouter initialEntries={[path]}>\n    <header><Link to=\"/\">Bàn trực</Link></header>\n    <Routes>\n      <Route path=\"/\" element={<p>Trang chủ</p>} />\n      <Route path=\"/help\" element={<p>Trợ giúp</p>} />\n      <Route path=\"/news\" element={<p>Tin</p>} />\n      <Route element={<Gate signed={signed} />}>\n        <Route path=\"/staff\" element={<Staff />} />\n        <Route path=\"/staff/:id\" element={<Detail />} />\n        <Route path=\"/orders\" element={<p>Đơn hàng</p>} />\n        <Route path=\"/reports\" element={<p>Báo cáo</p>} />\n      </Route>\n      <Route path=\"*\" element={<p>Không tìm thấy</p>} />\n    </Routes>\n  </MemoryRouter>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('follow link',async()=>{\n  render(<App signed path=\"/staff\" />);\n  await user().click(screen.getByRole('link',{name:'Mở hồ sơ'}));\n  expect(screen.getByRole('heading').textContent).toBe('Hồ sơ 8');\n});\ntest.each([['/staff/8','Đăng nhập'],['/help','Trợ giúp'],['/old','Không tìm thấy']])('guest %s',(path,label)=>{\n  render(<App path={path} />);\n  expect(screen.getByText(label)).toBeTruthy();\n  expect(screen.queryByRole('heading')).toBeNull();\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The request has two halves: add the profile page, and let only signed-in people see it. The second decides <b>where the route goes</b>.</p><p><code>Gate</code> is a route with no <code>path</code>, only an <code>element</code>. Every route nested inside passes through it: signed in, <code>&lt;Outlet /&gt;</code> draws the page; otherwise \"Đăng nhập\". Place <code>/staff/:id</code> beside <code>/staff</code> and it is covered. <code>Detail</code> reads the id with <code>useParams</code>.</p><pre><code>&lt;Route path=\"/staff/:id\" element={&lt;Detail /&gt;} /&gt;</code></pre><pre><code>import React from 'react';\nimport {MemoryRouter,Routes,Route,Outlet,Link,useParams} from 'react-router';\n\nfunction Detail() {\n  const {id}=useParams();\n  return &lt;h1&gt;Hồ sơ {id}&lt;/h1&gt;;\n}\nfunction Staff(){\n  return &lt;Link to=\"/staff/8\"&gt;Mở hồ sơ&lt;/Link&gt;;\n}\nfunction Gate({signed}){\n  return signed ? &lt;Outlet /&gt; : &lt;p&gt;Đăng nhập&lt;/p&gt;;\n}\nexport default function App({signed=false,path='/'}) {\n  return &lt;MemoryRouter initialEntries={[path]}&gt;\n    &lt;header&gt;&lt;Link to=\"/\"&gt;Bàn trực&lt;/Link&gt;&lt;/header&gt;\n    &lt;Routes&gt;\n      &lt;Route path=\"/\" element={&lt;p&gt;Trang chủ&lt;/p&gt;} /&gt;\n      &lt;Route path=\"/help\" element={&lt;p&gt;Trợ giúp&lt;/p&gt;} /&gt;\n      &lt;Route path=\"/news\" element={&lt;p&gt;Tin&lt;/p&gt;} /&gt;\n      &lt;Route element={&lt;Gate signed={signed} /&gt;}&gt;\n        &lt;Route path=\"/staff\" element={&lt;Staff /&gt;} /&gt;\n        &lt;Route path=\"/staff/:id\" element={&lt;Detail /&gt;} /&gt;\n        &lt;Route path=\"/orders\" element={&lt;p&gt;Đơn hàng&lt;/p&gt;} /&gt;\n        &lt;Route path=\"/reports\" element={&lt;p&gt;Báo cáo&lt;/p&gt;} /&gt;\n      &lt;/Route&gt;\n      &lt;Route path=\"*\" element={&lt;p&gt;Không tìm thấy&lt;/p&gt;} /&gt;\n    &lt;/Routes&gt;\n  &lt;/MemoryRouter&gt;;\n}\n</code></pre><p><b>Trace it:</b> signed in on <code>/staff</code>, click \"Mở hồ sơ\": \"Hồ sơ 8\". A guest opening <code>/staff/8</code>: \"Đăng nhập\", no heading. <code>/help</code> and <code>/old</code> bypass <code>Gate</code>.</p><p><b>Wrong fix:</b> putting the new route outside <code>Gate</code>. Signed-in users see everything right; only a <b>guest</b> opening the address directly exposes the record.</p><p>For every protected page, test with an account lacking rights and type the URL directly; hiding a link is not protection. The server must still check permission when returning data.</p>",
+      "solutionExplanationHtmlVi": "<p>Yêu cầu có hai nửa: thêm trang hồ sơ, và chỉ người đã đăng nhập được xem. Nửa sau quyết định <b>đặt route ở đâu</b>.</p><p><code>Gate</code> là route không có <code>path</code>, chỉ có <code>element</code>. Mọi route lồng bên trong đều đi qua nó: đã đăng nhập thì <code>&lt;Outlet /&gt;</code> vẽ trang, chưa thì \"Đăng nhập\". Đặt <code>/staff/:id</code> cạnh <code>/staff</code> là được che sẵn. <code>Detail</code> đọc mã bằng <code>useParams</code>.</p><pre><code>&lt;Route path=\"/staff/:id\" element={&lt;Detail /&gt;} /&gt;</code></pre><pre><code>import React from 'react';\nimport {MemoryRouter,Routes,Route,Outlet,Link,useParams} from 'react-router';\n\nfunction Detail() {\n  const {id}=useParams();\n  return &lt;h1&gt;Hồ sơ {id}&lt;/h1&gt;;\n}\nfunction Staff(){\n  return &lt;Link to=\"/staff/8\"&gt;Mở hồ sơ&lt;/Link&gt;;\n}\nfunction Gate({signed}){\n  return signed ? &lt;Outlet /&gt; : &lt;p&gt;Đăng nhập&lt;/p&gt;;\n}\nexport default function App({signed=false,path='/'}) {\n  return &lt;MemoryRouter initialEntries={[path]}&gt;\n    &lt;header&gt;&lt;Link to=\"/\"&gt;Bàn trực&lt;/Link&gt;&lt;/header&gt;\n    &lt;Routes&gt;\n      &lt;Route path=\"/\" element={&lt;p&gt;Trang chủ&lt;/p&gt;} /&gt;\n      &lt;Route path=\"/help\" element={&lt;p&gt;Trợ giúp&lt;/p&gt;} /&gt;\n      &lt;Route path=\"/news\" element={&lt;p&gt;Tin&lt;/p&gt;} /&gt;\n      &lt;Route element={&lt;Gate signed={signed} /&gt;}&gt;\n        &lt;Route path=\"/staff\" element={&lt;Staff /&gt;} /&gt;\n        &lt;Route path=\"/staff/:id\" element={&lt;Detail /&gt;} /&gt;\n        &lt;Route path=\"/orders\" element={&lt;p&gt;Đơn hàng&lt;/p&gt;} /&gt;\n        &lt;Route path=\"/reports\" element={&lt;p&gt;Báo cáo&lt;/p&gt;} /&gt;\n      &lt;/Route&gt;\n      &lt;Route path=\"*\" element={&lt;p&gt;Không tìm thấy&lt;/p&gt;} /&gt;\n    &lt;/Routes&gt;\n  &lt;/MemoryRouter&gt;;\n}\n</code></pre><p><b>Chạy tay:</b> đã đăng nhập, <code>/staff</code>, bấm \"Mở hồ sơ\": \"Hồ sơ 8\". Khách mở <code>/staff/8</code>: \"Đăng nhập\", không có tiêu đề nào. <code>/help</code> và <code>/old</code> không qua <code>Gate</code>.</p><p><b>Sửa nhầm:</b> đặt route mới ngoài <code>Gate</code>. Người đăng nhập thấy mọi thứ đúng, chỉ có phép thử với <b>khách</b> mở thẳng địa chỉ mới lộ hồ sơ.</p><p>Với mỗi trang được bảo vệ, hãy thử bằng tài khoản không có quyền và gõ thẳng URL; giấu liên kết không phải là bảo vệ. Máy chủ vẫn phải kiểm quyền khi trả dữ liệu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A public sibling passes the signed-in case but exposes the record to a guest. The guest test explicitly checks that no heading leaks.|||Route công khai qua ca đã đăng nhập nhưng lộ hồ sơ cho khách. Ca khách kiểm cụ thể rằng tiêu đề không xuất hiện."
+        },
+        {
+          "loi": "Place the new route beside the list. Detail reads the matched id as text and can use it without copying the current selection into state.|||Bạn đặt route mới cạnh danh sách. Detail đọc id dạng chuỗi và dùng trực tiếp mà không chép lựa chọn vào state."
+        }
+      ]
+    }
+  ]
+}

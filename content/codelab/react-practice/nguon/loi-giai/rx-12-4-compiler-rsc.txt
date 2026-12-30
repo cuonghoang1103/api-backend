@@ -1,0 +1,83 @@
+=== 1
+[vi]
+Giá 20 mà màn hình cũng ghi 20: phí 5 chưa được cộng. `result` chỉ chép lại `price`.
+
+Cộng phí **khi tính để hiển thị**, không ghi ngược vào state: `price + 5`.
+
+[code]
+
+**Chạy tay:** 20 → "25". Gõ 40: `price` 40 → "45". Vẽ lại bao nhiêu lần cũng 45.
+
+**Sửa nhầm:** viết cứng 25. Đúng lúc mở, đổi giá là sai.
+
+Lỗi "cộng phí hai lần" trong tình huống xảy ra khi ai đó cất giá đã cộng phí đè lên giá gốc, rồi lần làm mới lại cộng tiếp: 20, 25, 30. Giữ nguyên dữ liệu gốc và suy ra phần còn lại thì phép tính chạy mấy lần cũng ra một kết quả. Đó cũng là điều React mong ở mọi component: cùng đầu vào, cùng đầu ra, không sửa gì bên ngoài. React Compiler dựa vào giả định ấy để tự ghi nhớ kết quả.
+[en]
+The price is 20 and the screen says 20: the fee of 5 was never added. `result` merely copies `price`.
+
+Add the fee **when computing what to show**, without writing it back into state: `price + 5`.
+
+[code]
+
+**Trace it:** 20 → "25". Type 40: `price` 40 → "45". However often it re-renders, it stays 45.
+
+**Wrong fix:** hardcoding 25. Right on load, wrong once the price changes.
+
+The "fee added twice" in the situation happens when someone stores the fee-inclusive price over the base price and a refresh adds it again: 20, 25, 30. Keep the source data untouched and derive the rest, and the computation gives one answer however often it runs. That is also what React expects of every component: same input, same output, nothing outside modified. The React Compiler relies on that assumption to memoize for you.
+=== 2
+[vi]
+Câu 1: `[...items]` chép ra mảng mới, `sort` chỉ đảo bản đó. `items[0]` vẫn là 2.
+
+- "1" là phần tử đầu của **bản đã sắp**.
+- "0", "undefined" tưởng mảng gốc bị làm rỗng.
+
+Câu 2: `props` dựng từ đúng một trường, nên `Object.keys` cho `title`.
+
+- "internal", "title,internal" tưởng cả bản ghi đi theo.
+- "none" tưởng không có gì được gửi.
+
+Hai thói quen gắn với hai công nghệ. Compiler giả định bạn không sửa props và state; `sort` tại chỗ phá giả định đó và kết quả ghi nhớ sẽ lệch. Còn với Server Component, mọi thứ truyền sang component phía khách được gửi qua mạng, người dùng đọc được. Chọn từng trường cần thiết thay vì đưa nguyên bản ghi cơ sở dữ liệu.
+[en]
+Question 1: `[...items]` makes a new array and `sort` reorders only that. `items[0]` is still 2.
+
+- "1" is the first item of the **sorted copy**.
+- "0", "undefined" assume the original was emptied.
+
+Question 2: `props` is built from one field, so `Object.keys` gives `title`.
+
+- "internal", "title,internal" assume the whole record travels.
+- "none" assumes nothing is sent.
+
+Two habits tied to two technologies. The Compiler assumes you do not mutate props or state; an in-place `sort` breaks that and memoized results go wrong. With Server Components, whatever is passed to a client component goes over the network and the user can read it. Pick the fields needed instead of handing over a whole database record.
+=== 3
+[vi]
+Danh sách hiện đúng thứ tự nhưng mảng của cha cũng bị đảo. `prices.sort` sắp **tại chỗ** chính prop được truyền vào.
+
+Chép trước rồi sắp. Giữ hàm so `(a,b)=>a-b` vì `sort` mặc định so theo chuỗi.
+
+```
+const sorted=[...prices].sort((a,b)=>a-b);
+```
+
+[code]
+
+**Chạy tay:** vào `[12,3,8]`. Bản chép thành `[3,8,12]`, hiện ba dòng; `prices` vẫn `[12,3,8]`.
+
+**Sửa nhầm:** `[...prices].sort()`. Không sửa đầu vào nữa nhưng ra 12, 3, 8 theo chữ cái, vì "1" đứng trước "3".
+
+Ca "compiler pass" chỉ kiểm rằng plugin biên dịch được và chèn `react/compiler-runtime`; nó **không** chứng minh mã không sửa prop. Phần đó do ca thứ tự lo. Đừng coi Compiler là trọng tài tính thuần: dùng thêm quy tắc lint của hooks. `key={i}` tạm ổn vì dòng không có state riêng. Đề chạy trên máy bạn.
+[en]
+The list shows the right order but the parent's array got reordered too. `prices.sort` sorts the prop itself **in place**.
+
+Copy first, then sort. Keep the comparator `(a,b)=>a-b`, since default `sort` compares as strings.
+
+```
+const sorted=[...prices].sort((a,b)=>a-b);
+```
+
+[code]
+
+**Trace it:** in `[12,3,8]`. The copy becomes `[3,8,12]`, three rows shown; `prices` is still `[12,3,8]`.
+
+**Wrong fix:** `[...prices].sort()`. No mutation any more, but the order is 12, 3, 8 alphabetically, since "1" precedes "3".
+
+The "compiler pass" test only checks that the plugin compiles the file and inserts `react/compiler-runtime`; it does **not** prove the code leaves props alone. The order test does that. Do not treat the Compiler as a purity referee: use the hooks lint rules too. `key={i}` is tolerable because rows hold no state. This runs on your machine.

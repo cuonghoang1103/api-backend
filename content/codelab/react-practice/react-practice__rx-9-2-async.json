@@ -1,0 +1,337 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-9-2-async",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-9-2-async"
+  },
+  "exercises": [
+    {
+      "title": "Show an alert after a failed lookup",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Show an alert after a failed lookup</b> · Warm-up</p><h4>Situation</h4>\n<p>The desk receives a failed lookup. It still shows a waiting label.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show Đợi while pending and Lỗi after failure.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Nhận phản hồi once. The paragraph changes from Đợi to Lỗi.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Hiện cảnh báo khi tra cứu lỗi</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Bàn tiếp nhận gặp lỗi tra cứu. Màn hình vẫn báo đang chờ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện “Đợi” khi chờ và “Lỗi” khi thất bại.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Nhận phản hồi” một lần. Dòng chữ đổi từ Đợi sang Lỗi.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user clicks Nhận phản hồi once.|||Người dùng bấm “Nhận phản hồi” một lần.",
+      "outputSpec": "The paragraph changes from Đợi to Lỗi.|||Dòng chữ đổi từ Đợi sang Lỗi.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Nhận phản hồi once.|||Người dùng bấm “Nhận phản hồi” một lần.",
+          "output": "The paragraph changes from Đợi to Lỗi.|||Dòng chữ đổi từ Đợi sang Lỗi.",
+          "explanation": "On the first render status is \"pending\". JavaScript evaluates the expression and React puts Đợi in the paragraph. Clicking Nhận phản hồi asks React to store \"error\".|||Lần render đầu, status bằng \"pending\". JavaScript tính biểu thức rồi React đưa Đợi vào đoạn văn. Khi người dùng bấm “Nhận phản hồi”, hàm xử lý yêu cầu React lưu \"error\"."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Đợi' is what the paragraph reads, so check whether changing status can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Đợi', nên hãy xem đổi status có ảnh hưởng tới biểu thức ấy không.",
+        "A failed response ends the wait even though no result arrived. The status captures this distinction.|||Yêu cầu lỗi đã kết thúc dù chưa có kết quả. Trạng thái giúp phân biệt hai lúc này."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [status, setValue] = React.useState(\"pending\");\n  const result = 'Đợi';\n  return <main>\n    <button onClick={() => setValue(\"error\")}>Nhận phản hồi</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [status, setValue] = React.useState(\"pending\");\n  const result = status==='error'?'Lỗi':'Đợi';\n  return <main>\n    <button onClick={() => setValue(\"error\")}>Nhận phản hồi</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The lookup has failed while the screen still says \"Đợi\". <code>result</code> is hardcoded and ignores <code>status</code>.</p><p>Pick the text from the status: <code>status === 'error' ? 'Lỗi' : 'Đợi'</code>.</p><pre><code>export default function App() {\n  const [status, setValue] = React.useState(\"pending\");\n  const result = status==='error'?'Lỗi':'Đợi';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(\"error\")}&gt;Nhận phản hồi&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> \"pending\" → \"Đợi\". \"Nhận phản hồi\" → \"error\" → \"Lỗi\".</p><p><b>Wrong fix:</b> hardcoding \"Lỗi\". The page reports failure before anything is sent.</p><p>This ternary lumps every non-error state into \"Đợi\". Fine with two states; add \"success\" and it says \"Đợi\" forever, the very bug being fixed. From three states up, write each branch explicitly. In tests, this late-arriving state is what you await with <code>await screen.findByText('Lỗi')</code>, not by sleeping a few hundred milliseconds. A real error message should carry <code>role=\"alert\"</code> so it is announced at once.</p>",
+      "solutionExplanationHtmlVi": "<p>Tra cứu đã hỏng mà màn hình vẫn \"Đợi\". <code>result</code> viết cứng, không nhìn <code>status</code>.</p><p>Chọn chữ theo trạng thái: <code>status === 'error' ? 'Lỗi' : 'Đợi'</code>.</p><pre><code>export default function App() {\n  const [status, setValue] = React.useState(\"pending\");\n  const result = status==='error'?'Lỗi':'Đợi';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(\"error\")}&gt;Nhận phản hồi&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> \"pending\" → \"Đợi\". \"Nhận phản hồi\" → \"error\" → \"Lỗi\".</p><p><b>Sửa nhầm:</b> viết cứng \"Lỗi\". Mở trang đã báo hỏng khi chưa gửi gì.</p><p>Toán tử ba ngôi này gom mọi trạng thái không phải lỗi vào \"Đợi\". Với hai trạng thái thì ổn; thêm \"thành công\" là nó vẫn nói \"Đợi\" mãi, đúng loại lỗi bài đang sửa. Khi có từ ba trạng thái, viết từng nhánh rõ ràng. Với test, trạng thái \"đến muộn\" này là thứ bạn chờ bằng <code>await screen.findByText('Lỗi')</code>, không phải bằng cách ngủ vài trăm mili giây. Thông báo lỗi thật nên có <code>role=\"alert\"</code> để được đọc lên ngay.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đợi",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Đợi",
+              "vi": "Chữ p Đợi"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Nhận phản hồi",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Nhận phản hồi",
+              "vi": "Chữ button Nhận phản hồi"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Lỗi",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Lỗi",
+              "vi": "Bấm button → Chữ p Lỗi"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The constant waiting label fails after the simulated response.|||Nhãn chờ cố định trượt sau phản hồi mô phỏng."
+        },
+        {
+          "loi": "When React calls App again, it reads \"error\" from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Lỗi.|||Khi React gọi lại App, hàm đọc \"error\" từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Lỗi."
+        }
+      ]
+    },
+    {
+      "title": "Choose a query for delayed text",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Choose a query for delayed text</b> · Code reading</p><h4>Situation</h4>\n<p>The desk receives a failed lookup. It still shows a waiting label.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The heading is present in the initial view. An immediate query finds it.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Chọn truy vấn cho nội dung đến muộn</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Bàn tiếp nhận gặp lỗi tra cứu. Màn hình vẫn báo đang chờ.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Tiêu đề đã có ở màn hình đầu. Truy vấn ngay tìm thấy tiêu đề.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "The heading is present in the initial view.|||Tiêu đề đã có ở màn hình đầu.",
+      "outputSpec": "An immediate query finds it.|||Truy vấn ngay tìm thấy tiêu đề.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "The heading is present in the initial view.|||Tiêu đề đã có ở màn hình đầu.",
+          "output": "An immediate query finds it.|||Truy vấn ngay tìm thấy tiêu đề.",
+          "explanation": "The second snapshot contains the requested text. Wait for the observable change rather than sleeping for a fixed duration.|||Ảnh thứ hai có chữ cần tìm. Bạn đợi thay đổi quan sát được thay vì ngủ một khoảng cố định."
+        }
+      ],
+      "hintsJson": [
+        "Look at when the heading first exists. Testing Library React 16.3.0 findByRole waits for a match, while getByRole checks now. These samples model the snapshots.|||Bạn xem lúc tiêu đề xuất hiện. Testing Library React 16.3.0 findByRole đợi kết quả còn getByRole kiểm ngay. Hai mẫu mô phỏng từng thời điểm.",
+        "The first snapshot has only the pending message. An immediate required query throws.|||Ảnh đầu chỉ có lời nhắc chờ. Truy vấn bắt buộc có kết quả sẽ ném lỗi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 a false / false\nq2 c Xong / Xong\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: right now the array holds only \"Đợi\", so <code>includes('Xong')</code> is <code>false</code>. Like <code>getByText('Xong')</code> straight after a click: the text is not there yet and it throws.</p><ul><li>\"true\" assumes queries wait by themselves.</li><li>\"Đợi\", \"Xong\" return strings where the call returns a boolean.</li></ul><p>Question 2: the array now holds two snapshots and <code>find</code> locates <code>Xong</code>.</p><ul><li>\"Đợi\" takes the first snapshot.</li><li>\"undefined\" is for never finding it.</li><li>\"false\" is the kind of result <code>includes</code> gives, not <code>find</code>.</li></ul><p>Know the three query families: <code>getBy</code> looks now and errors if absent; <code>queryBy</code> looks now and returns <code>null</code>, for asserting absence; <code>findBy</code> returns a promise and <b>waits</b> until it appears or times out (1 second by default). For content arriving after async work use <code>await findBy...</code>. Fixed sleeps are both slow and flaky.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: lúc này mảng chỉ có \"Đợi\", <code>includes('Xong')</code> là <code>false</code>. Giống <code>getByText('Xong')</code> chạy ngay sau khi bấm: chữ chưa có, nó ném lỗi.</p><ul><li>\"true\" tưởng truy vấn tự đợi.</li><li>\"Đợi\", \"Xong\" trả chuỗi trong khi phép gọi trả đúng sai.</li></ul><p>Câu 2: mảng giờ có hai ảnh chụp, <code>find</code> thấy <code>Xong</code>.</p><ul><li>\"Đợi\" lấy ảnh đầu.</li><li>\"undefined\" là khi không bao giờ thấy.</li><li>\"false\" là kiểu kết quả của <code>includes</code>, không phải <code>find</code>.</li></ul><p>Ba họ truy vấn cần thuộc: <code>getBy</code> lấy ngay, không có là lỗi; <code>queryBy</code> lấy ngay, không có là <code>null</code>, dùng để khẳng định vắng mặt; <code>findBy</code> trả promise, <b>đợi</b> tới khi xuất hiện hoặc hết hạn (mặc định 1 giây). Nội dung đến sau thao tác bất đồng bộ thì dùng <code>await findBy...</code>. Ngủ một khoảng cố định vừa chậm vừa chập chờn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const first=['Đợi'];\nfirst.includes('Xong')</code></pre><p>Can a synchronous query see Xong now? / Truy vấn đồng bộ thấy “Xong” ngay không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "b",
+                "noiDung": "true / true"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Đợi / Đợi"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Xong / Xong"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The first snapshot has only the pending message. An immediate required query throws. / Ảnh đầu chỉ có lời nhắc chờ. Truy vấn bắt buộc có kết quả sẽ ném lỗi.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const states=['Đợi','Xong'];\nstates.find(x=&gt;x==='Xong')</code></pre><p>What does a waiting query eventually match? / Truy vấn chờ sẽ tìm thấy gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "undefined / undefined"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Đợi / Đợi"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Xong / Xong"
+              },
+              {
+                "ma": "d",
+                "noiDung": "false / false"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The second snapshot contains the requested text. Wait for the observable change rather than sleeping for a fixed duration. / Ảnh thứ hai có chữ cần tìm. Bạn đợi thay đổi quan sát được thay vì ngủ một khoảng cố định.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The constant waiting label fails after the simulated response.|||Nhãn chờ cố định trượt sau phản hồi mô phỏng."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The heading is present in the initial view. An immediate query finds it. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Tiêu đề đã có ở màn hình đầu. Truy vấn ngay tìm thấy tiêu đề. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Test a failed request and a successful retry",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 21,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Local lab",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Test a failed request and a successful retry</b> · Local lab</p><h4>Situation</h4>\n<p>The support team sees a retry button but it sometimes does nothing. The existing test stops at the first alert.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n<p><code>check.mjs</code> Runs the normal and deliberately faulty versions.</p>\n\n<h4>What to do</h4>\n<ol><li>Write the most important review comment in one sentence before editing. Point to the failing behavior and give a case the author can reproduce.</li><li>Wait for the alert, then click Thử lại.</li><li>Check the new heading and run npm run check against the faulty version.</li></ol>\n<h4>Example action and result</h4>\n<p>The first call rejects and the next resolves. The reader sees Đã nhận instead of the alert.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Viết test yêu cầu lỗi rồi thử lại thành công</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Nhóm hỗ trợ thấy nút thử lại nhưng đôi lúc bấm không có tác dụng. Test cũ dừng ở cảnh báo đầu.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n<p><code>check.mjs</code> Chạy bản đúng và bản cố ý cài lỗi.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Trước khi sửa, bạn viết một câu góp ý quan trọng nhất. Chỉ ra hành vi sai rồi nêu ca tác giả có thể tái hiện.</li><li>Đợi cảnh báo rồi bấm “Thử lại”.</li><li>Kiểm tiêu đề mới rồi chạy npm run check với bản cài lỗi.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Lần gọi đầu bị từ chối và lần kế tiếp thành công. Người đọc thấy “Đã nhận” thay cho cảnh báo.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The first call rejects and the next resolves.|||Lần gọi đầu bị từ chối và lần kế tiếp thành công.",
+      "outputSpec": "The reader sees Đã nhận instead of the alert.|||Người đọc thấy “Đã nhận” thay cho cảnh báo.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The first call rejects and the next resolves.|||Lần gọi đầu bị từ chối và lần kế tiếp thành công.",
+          "output": "The reader sees Đã nhận instead of the alert.|||Người đọc thấy “Đã nhận” thay cho cảnh báo.",
+          "explanation": "The second call resolves to Đã nhận. Waiting for a heading makes the test sensitive to a retry that never updates the view.|||Lần gọi hai trả “Đã nhận”. Đợi tiêu đề giúp test phát hiện lượt thử lại không cập nhật màn hình."
+        }
+      ],
+      "hintsJson": [
+        "Start with the promise in load. It determines when the alert can replace the initial button.|||Bạn xem promise trong load trước. Nó quyết định lúc cảnh báo thay nút ban đầu.",
+        "The first click sets pending. The rejected promise then changes the screen to error and exposes the retry button.|||Cú bấm đầu đặt pending. Promise bị từ chối đổi màn hình sang lỗi và hiện nút thử lại."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node check.mjs\",\n    \"test:normal\": \"vitest run --environment jsdom\",\n    \"check\": \"node check.mjs\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App({request}){\n  const [state,set]=React.useState('idle');\n  async function load(){\n    set('pending');\n    try{set(await request());}catch{set('error');}\n  }\n  if(state==='pending') return <p>Đợi</p>;\n  if(state==='error') return <>\n    <p role=\"alert\">Lỗi</p>\n    <button onClick={process.env.MUTANT?undefined:load}>Thử lại</button>\n  </>;\n  if(state==='idle') return <button onClick={load}>Tải</button>;\n  return <h1>{state}</h1>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('retry',async()=>{\n  let calls=0;\n  const request=async()=>{\n    if(++calls===1) throw Error('offline');\n    return 'Đã nhận';\n  };\n  render(<App request={request} />);\n  const u=user();\n  await u.click(button('Tải'));\n  expect(await screen.findByRole('alert')).toBeTruthy();\n  // add retry assertions\n});\n"
+        },
+        {
+          "name": "check.mjs",
+          "language": "javascript",
+          "code": "import {spawnSync} from 'node:child_process';\nimport {strict as assert} from 'node:assert';\n\nfunction run(mutant){\n  const result=spawnSync(process.execPath,\n    ['node_modules/vitest/vitest.mjs','run','--environment','jsdom'],\n    {env:{...process.env,MUTANT:mutant},encoding:'utf8'});\n  if(result.error) throw result.error;\n  console.log(result.stdout);\n  console.error(result.stderr);\n  return result;\n}\nassert.equal(run('').status,0,'Expected the original to pass');\nconst mutant=run('1');\nassert.equal(mutant.status,1,'Expected the test to reject the mutant');\nassert.match(mutant.stderr+mutant.stdout,/AssertionError|TestingLibraryElementError/);\nconsole.log('Original passed and mutant failed');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node check.mjs\",\n    \"test:normal\": \"vitest run --environment jsdom\",\n    \"check\": \"node check.mjs\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App({request}){\n  const [state,set]=React.useState('idle');\n  async function load(){\n    set('pending');\n    try{set(await request());}catch{set('error');}\n  }\n  if(state==='pending') return <p>Đợi</p>;\n  if(state==='error') return <>\n    <p role=\"alert\">Lỗi</p>\n    <button onClick={process.env.MUTANT?undefined:load}>Thử lại</button>\n  </>;\n  if(state==='idle') return <button onClick={load}>Tải</button>;\n  return <h1>{state}</h1>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('retry',async()=>{\n  let calls=0;\n  const request=async()=>{\n    if(++calls===1) throw Error('offline');\n    return 'Đã nhận';\n  };\n  render(<App request={request} />);\n  const u=user();\n  await u.click(button('Tải'));\n  expect(await screen.findByRole('alert')).toBeTruthy();\n  await u.click(button('Thử lại'));\n  expect((await screen.findByRole('heading')).textContent).toBe('Đã nhận');\n  expect(screen.queryByRole('alert')).toBeNull();\n});\n"
+        },
+        {
+          "name": "check.mjs",
+          "language": "javascript",
+          "code": "import {spawnSync} from 'node:child_process';\nimport {strict as assert} from 'node:assert';\n\nfunction run(mutant){\n  const result=spawnSync(process.execPath,\n    ['node_modules/vitest/vitest.mjs','run','--environment','jsdom'],\n    {env:{...process.env,MUTANT:mutant},encoding:'utf8'});\n  if(result.error) throw result.error;\n  console.log(result.stdout);\n  console.error(result.stderr);\n  return result;\n}\nassert.equal(run('').status,0,'Expected the original to pass');\nconst mutant=run('1');\nassert.equal(mutant.status,1,'Expected the test to reject the mutant');\nassert.match(mutant.stderr+mutant.stdout,/AssertionError|TestingLibraryElementError/);\nconsole.log('Original passed and mutant failed');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The old test stops at the first alert, so a \"Thử lại\" button with no handler goes unnoticed. To catch it you must <b>go on through that button</b>.</p><p>You need a fake <code>request</code> that behaves differently per call: throw first, return data next. Then: click \"Tải\", await the alert, click \"Thử lại\", await the heading, check the alert is gone.</p><pre><code>import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name =&gt; screen.getByRole('button', {name});\nconst user = () =&gt; userEvent.setup();\ntest('retry',async()=&gt;{\n  let calls=0;\n  const request=async()=&gt;{\n    if(++calls===1) throw Error('offline');\n    return 'Đã nhận';\n  };\n  render(&lt;App request={request} /&gt;);\n  const u=user();\n  await u.click(button('Tải'));\n  expect(await screen.findByRole('alert')).toBeTruthy();\n  await u.click(button('Thử lại'));\n  expect((await screen.findByRole('heading')).textContent).toBe('Đã nhận');\n  expect(screen.queryByRole('alert')).toBeNull();\n});\n</code></pre><p><b>Trace</b> the correct build: <code>calls</code>=1 throws → \"Lỗi\". Retry: <code>calls</code>=2 → <code>&lt;h1&gt;Đã nhận&lt;/h1&gt;</code>. Broken build: the button has no <code>onClick</code>, the alert stays, <code>findByRole('heading')</code> times out, the test goes red.</p><p><b>Wrong fix:</b> leaving the part after the click without assertions. A test with no <code>expect</code> on the outcome passes any build.</p><p><code>findBy</code> replaces fixed sleeps: it continues as soon as the element appears. Counting calls inside the fake keeps the test self-contained, with no network. To be stricter, assert <code>calls</code> is 2 so the button does not send twice. Run it on your machine with <code>npm run check</code>.</p><p><b>Review comment</b> · The first alert alone passes even with a disconnected retry handler. The mutant run exposes this gap.</p>",
+      "solutionExplanationHtmlVi": "<p>Test cũ dừng ở cảnh báo đầu tiên, nên nút \"Thử lại\" mất hàm xử lý cũng không ai biết. Muốn bắt lỗi phải <b>đi tiếp qua nút đó</b>.</p><p>Cần một <code>request</code> giả cư xử khác nhau theo lần gọi: lần đầu ném lỗi, lần sau trả dữ liệu. Sau đó: bấm \"Tải\", đợi cảnh báo, bấm \"Thử lại\", đợi tiêu đề, kiểm cảnh báo đã mất.</p><pre><code>import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name =&gt; screen.getByRole('button', {name});\nconst user = () =&gt; userEvent.setup();\ntest('retry',async()=&gt;{\n  let calls=0;\n  const request=async()=&gt;{\n    if(++calls===1) throw Error('offline');\n    return 'Đã nhận';\n  };\n  render(&lt;App request={request} /&gt;);\n  const u=user();\n  await u.click(button('Tải'));\n  expect(await screen.findByRole('alert')).toBeTruthy();\n  await u.click(button('Thử lại'));\n  expect((await screen.findByRole('heading')).textContent).toBe('Đã nhận');\n  expect(screen.queryByRole('alert')).toBeNull();\n});\n</code></pre><p><b>Chạy tay</b> bản đúng: <code>calls</code>=1 ném → \"Lỗi\". Thử lại: <code>calls</code>=2 → <code>&lt;h1&gt;Đã nhận&lt;/h1&gt;</code>. Bản lỗi: nút không có <code>onClick</code>, màn hình đứng ở cảnh báo, <code>findByRole('heading')</code> hết giờ, test đỏ.</p><p><b>Sửa nhầm:</b> để trống phần khẳng định sau khi bấm. Test không có <code>expect</code> cho kết quả thì bản nào cũng xanh.</p><p><code>findBy</code> thay cho việc ngủ cố định: xong sớm thì đi tiếp ngay. Đếm lượt gọi trong chính hàm giả giúp test tự đủ, không phụ thuộc mạng. Muốn chặt hơn, kiểm <code>calls</code> bằng 2 để chắc nút không gửi hai lần. Đề chạy trên máy bạn bằng <code>npm run check</code>.</p><p><b>Góp ý mẫu</b> · Chỉ kiểm cảnh báo đầu vẫn qua dù nút thử lại mất hàm xử lý. Lượt chạy bản cài lỗi phát hiện thiếu sót này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The first alert alone passes even with a disconnected retry handler. The mutant run exposes this gap.|||Chỉ kiểm cảnh báo đầu vẫn qua dù nút thử lại mất hàm xử lý. Lượt chạy bản cài lỗi phát hiện thiếu sót này."
+        },
+        {
+          "loi": "Await both clicks and use findByRole at the two asynchronous boundaries. Check that the old alert is gone afterward.|||Bạn đợi cả hai cú bấm và dùng findByRole tại hai điểm bất đồng bộ. Sau đó kiểm cảnh báo cũ đã mất."
+        }
+      ]
+    }
+  ]
+}

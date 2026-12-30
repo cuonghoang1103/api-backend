@@ -1,0 +1,777 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-2-5-man-hinh-bac-si",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-2-5-man-hinh-bac-si"
+  },
+  "exercises": [
+    {
+      "title": "Filtering available rooms",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Filtering available rooms</b> · Warm-up</p><h4>Situation</h4>\n<p>A visitor wants to hide occupied practice rooms. The button changes appearance but the list stays the same.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n<p><code>src/rooms.js</code> Room data.</p>\n\n<h4>What to do</h4>\n<ol><li>Start with A and B. When Còn trống is pressed, show only free rooms.</li><li>Press again to restore both rooms and the original order.</li></ol>\n<h4>Example action and result</h4>\n<p>Click Còn trống once. The result is B.</p>\n<h4>Notes</h4>\n<p>Keep the sample calls. Edit only the named component and use the exact visible text.</p>",
+      "problemHtmlVi": "<p><b>Lọc phòng còn trống</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Khách muốn ẩn phòng tập đang bận. Nút đổi trạng thái nhưng danh sách giữ nguyên.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n<p><code>src/rooms.js</code> Dữ liệu phòng.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bắt đầu với A và B. Khi Còn trống bật, chỉ hiện phòng trống.</li><li>Bấm lại để khôi phục hai phòng theo thứ tự cũ.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách bấm “Còn trống” một lần. Danh sách chỉ còn phòng B.</p>\n<h4>Lưu ý</h4>\n<p>Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.</p>",
+      "inputSpec": "Click Còn trống once.|||Khách bấm “Còn trống” một lần.",
+      "outputSpec": "The result is B.|||Danh sách chỉ còn phòng B.",
+      "constraints": "Keep the sample calls. Edit only the named component and use the exact visible text.|||Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.",
+      "examplesJson": [
+        {
+          "input": "Click Còn trống once.|||Khách bấm “Còn trống” một lần.",
+          "output": "The result is B.|||Danh sách chỉ còn phòng B.",
+          "explanation": "Base the visible rows on that flag. When it is true, filter keeps records whose free property is true in the original order.|||Dựa vào cờ đó để chọn dòng. Khi nó đúng, filter giữ bản ghi có free đúng theo thứ tự ban đầu."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the source data before touching the list. A is occupied and B is free, so only B should survive the active filter.|||Xem dữ liệu nguồn trước khi sửa danh sách. A bận và B trống nên chỉ B qua bộ lọc bật.",
+        "Read the button state. The existing handler already changes only, and the pressed attribute tells the user which mode is selected.|||Đọc trạng thái nút. Hàm sẵn có đã đổi only và thuộc tính pressed báo chế độ được chọn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { rooms } from './rooms';\nexport default function Rooms() {\n  const [only,setOnly] = React.useState(false);\n  const shown = rooms;\n  return <>\n    <button aria-pressed={only} onClick={() => setOnly(!only)}>Còn trống</button>\n    <ul>{shown.map(r => <li key={r.id}>{r.id}</li>)}</ul>\n  </>;\n}\n"
+        },
+        {
+          "name": "src/rooms.js",
+          "language": "javascript",
+          "code": "export const rooms = [{id:'A',free:false},{id:'B',free:true}];\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { rooms } from './rooms';\nexport default function Rooms() {\n  const [only,setOnly] = React.useState(false);\n  const shown = only ? rooms.filter(r => r.free) : rooms;\n  return <>\n    <button aria-pressed={only} onClick={() => setOnly(!only)}>Còn trống</button>\n    <ul>{shown.map(r => <li key={r.id}>{r.id}</li>)}</ul>\n  </>;\n}\n"
+        },
+        {
+          "name": "src/rooms.js",
+          "language": "javascript",
+          "code": "export const rooms = [{id:'A',free:false},{id:'B',free:true}];\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The \"Còn trống\" button toggles correctly (check <code>aria-pressed</code>), yet both rooms stay listed. The reason: <code>const shown = rooms;</code> never consults <code>only</code>.</p><p>The visible list depends on two things: the <code>rooms</code> data and the <code>only</code> choice. Compute it while rendering: when on, <code>filter</code> the free rooms; when off, take <code>rooms</code> as is.</p><pre><code>export default function Rooms() {\n  const [only,setOnly] = React.useState(false);\n  const shown = only ? rooms.filter(r =&gt; r.free) : rooms;\n  return &lt;&gt;\n    &lt;button aria-pressed={only} onClick={() =&gt; setOnly(!only)}&gt;Còn trống&lt;/button&gt;\n    &lt;ul&gt;{shown.map(r =&gt; &lt;li key={r.id}&gt;{r.id}&lt;/li&gt;)}&lt;/ul&gt;\n  &lt;/&gt;;\n}</code></pre><p><b>Trace it:</b> <code>only</code> is <code>false</code>, A and B show. Click: <code>true</code>, only B. Click again: <code>false</code>, A and B return in order.</p><p>They can return because nothing was removed from <code>rooms</code>; <code>filter</code> produces a new array.</p><p><b>Wrong fix:</b> <code>const shown = rooms.filter(r =&gt; r.free)</code> with no condition. One click looks right, but room A is missing from the first screen and can never come back. Another common version stores <code>shown</code> in state and overwrites it with the filtered result, leaving no full list to return to.</p><p>The rule: store the user's <b>choice</b> and compute the result.</p>",
+      "solutionExplanationHtmlVi": "<p>Nút \"Còn trống\" đã bật tắt đúng (nhìn <code>aria-pressed</code>), nhưng danh sách vẫn đủ hai phòng. Lý do: <code>const shown = rooms;</code> không hề hỏi tới <code>only</code>.</p><p>Danh sách hiển thị là hàm của hai thứ: dữ liệu <code>rooms</code> và lựa chọn <code>only</code>. Tính nó ngay khi vẽ: bật thì <code>filter</code> phòng có <code>free</code>, tắt thì lấy nguyên <code>rooms</code>.</p><pre><code>export default function Rooms() {\n  const [only,setOnly] = React.useState(false);\n  const shown = only ? rooms.filter(r =&gt; r.free) : rooms;\n  return &lt;&gt;\n    &lt;button aria-pressed={only} onClick={() =&gt; setOnly(!only)}&gt;Còn trống&lt;/button&gt;\n    &lt;ul&gt;{shown.map(r =&gt; &lt;li key={r.id}&gt;{r.id}&lt;/li&gt;)}&lt;/ul&gt;\n  &lt;/&gt;;\n}</code></pre><p><b>Chạy tay:</b> <code>only</code> là <code>false</code>, hiện A, B. Bấm: <code>true</code>, lọc còn B. Bấm nữa: <code>false</code>, A, B trở lại đúng thứ tự.</p><p>Vì sao trở lại được? Vì ta không hề xoá gì khỏi <code>rooms</code>; <code>filter</code> trả mảng mới.</p><p><b>Sửa nhầm:</b> <code>const shown = rooms.filter(r =&gt; r.free)</code>, không có điều kiện. Bấm một lần thì thấy đúng ngay, nhưng màn hình đầu đã thiếu phòng A và không cách nào lấy lại. Một cách khác cũng hay mắc: lưu <code>shown</code> vào state rồi ghi đè bằng kết quả lọc; khi tắt lọc bạn không còn danh sách đầy đủ để quay về.</p><p>Quy tắc: lưu <b>lựa chọn</b> của người dùng, còn kết quả thì tính.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li",
+            "mongDoi": [
+              "A",
+              "B"
+            ],
+            "truoc": [],
+            "moTa": {
+              "en": "Order li A / B",
+              "vi": "Thứ tự li A / B"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li",
+            "mongDoi": [
+              "B"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Order li B",
+              "vi": "Bấm button → Thứ tự li B"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li",
+            "mongDoi": [
+              "A",
+              "B"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Order li A / B",
+              "vi": "Bấm button → Bấm button → Thứ tự li A / B"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Filtering unconditionally makes the first click look correct. The hidden second click expects both room names and reveals the missing branch.|||Luôn lọc làm cú bấm đầu trông đúng. Ca kiểm ẩn lần bấm hai cần đủ tên phòng và phát hiện nhánh thiếu."
+        },
+        {
+          "loi": "When the flag becomes false again, use the full array. Neither the button nor the list has to recover deleted records. Both original objects remain available for later searches. The first click changes the filter without deleting any room from the original data.|||Khi cờ trở lại sai, dùng cả mảng. Nút và danh sách đều không phải phục hồi bản ghi đã xóa. Hai phòng vẫn có sẵn để tìm lại. Khi khách bật bộ lọc, phòng A chỉ tạm biến mất. Phòng này vẫn nằm trong dữ liệu gốc để hiện lại khi khách tắt lọc."
+        }
+      ]
+    },
+    {
+      "title": "Selected details after a search",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Selected details after a search</b> · Code reading</p><h4>Situation</h4>\n<p>A reviewer notices that details disappear during a search. The team wants to know whether the selection itself was cleared.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Use the answer panel for both questions.</p>\n\n<h4>What to do</h4>\n<ol><li>Read each snippet and select one answer for each question.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the detail with an empty term. The result is B.</p>\n<h4>Notes</h4>\n<p>The two snippets run independently.</p>",
+      "problemHtmlVi": "<p><b>Chi tiết đã chọn sau khi tìm kiếm</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Người duyệt thấy chi tiết biến mất khi tìm. Nhóm muốn biết lựa chọn đã bị xóa chưa.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Chọn đáp án cho cả hai câu trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đọc từng đoạn mã và chọn một đáp án cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khi ô tìm kiếm còn trống, khách thấy chi tiết của phòng B. Kết quả hiển thị là B.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã chạy độc lập.</p>",
+      "inputSpec": "Read the detail with an empty term.|||Khi ô tìm kiếm còn trống, khách thấy chi tiết của phòng B.",
+      "outputSpec": "The result is B.|||Kết quả hiển thị là B.",
+      "constraints": "The two snippets run independently.|||Hai đoạn mã chạy độc lập.",
+      "examplesJson": [
+        {
+          "input": "Read the detail with an empty term.|||Khi ô tìm kiếm còn trống, khách thấy chi tiết của phòng B.",
+          "output": "The result is B.|||Kết quả hiển thị là B.",
+          "explanation": "Follow the find call through its receiver. It searches the visible array for B rather than the original set of identifiers.|||Theo lệnh find qua mảng nhận lời gọi. Nó tìm B trong mảng đang hiện thay vì tập định danh gốc."
+        }
+      ],
+      "hintsJson": [
+        "Locate the two independent state values. The search handler writes term alone, leaving the selected identifier in chosen untouched.|||Tìm hai giá trị state độc lập. Hàm tìm chỉ ghi term, giữ nguyên định danh đã chọn trong chosen.",
+        "Build the filtered array for the new term. The string A includes itself and B does not, so only A remains visible.|||Dựng mảng đã lọc với từ mới. Chuỗi A chứa chính nó còn B không chứa A nên chỉ A còn hiện."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Questions\n1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 b B and undefined / B và undefined\nq2 b 0 / 0\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: after <code>setTerm(\"A\")</code> the component renders again. <code>chosen</code> is separate state and nobody calls <code>setChosen</code>, so it is still <code>B</code>. <code>visible</code> is now <code>['A']</code>, and <code>find</code> looking for <code>B</code> there returns <code>undefined</code>. Answer: <code>B and undefined</code>.</p><ul><li>\"A and A\" assumes React selects the first result.</li><li>\"Both undefined\" assumes filtering erases state.</li><li>\"B and B\" would hold if <code>detail</code> searched the <b>full</b> list, which is the fix when the detail should survive a search.</li></ul><p>Question 2: <code>normalize('NFD')</code> splits \"ầ\" into \"a\" plus combining marks, and <code>replace</code> strips the marks. \"đ\" is a letter of its own, not \"d\" plus a mark, so it stays. \"Đầm Sen\" becomes \"đam sen\", which does not contain \"dam\". Result <code>0</code>. Choosing \"1\" assumes \"đ\" turned into \"d\".</p><p>For Vietnamese, accent folding always needs <code>.replaceAll('đ','d')</code> after <code>toLowerCase()</code>. Test with a word containing \"đ\".</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: sau <code>setTerm(\"A\")</code>, component vẽ lại. <code>chosen</code> là state riêng, không ai gọi <code>setChosen</code>, nên vẫn <code>B</code>. <code>visible</code> chỉ còn <code>['A']</code>, và <code>find</code> tìm <code>B</code> trong đó không thấy, trả <code>undefined</code>. Đáp án: <code>B và undefined</code>.</p><ul><li>\"A và A\" tưởng React tự chọn kết quả đầu.</li><li>\"Cả hai undefined\" tưởng lọc xoá luôn state.</li><li>\"B và B\" đúng nếu <code>detail</code> tìm trong danh sách <b>đầy đủ</b>. Đó là cách sửa khi muốn chi tiết không biến mất khi tìm.</li></ul><p>Câu 2: <code>normalize('NFD')</code> tách \"ầ\" thành \"a\" cộng các dấu rời, rồi <code>replace</code> xoá dấu rời. Nhưng \"đ\" là một chữ cái riêng, không phải \"d\" cộng dấu, nên còn nguyên. \"Đầm Sen\" thành \"đam sen\", không chứa \"dam\". Kết quả <code>0</code>. Chọn \"1\" là nghĩ \"đ\" đã thành \"d\".</p><p>Với tiếng Việt, bỏ dấu luôn cần thêm <code>.replaceAll('đ','d')</code>, sau <code>toLowerCase()</code>. Nhớ thử đúng một từ có \"đ\".</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>\nconst [chosen, setChosen] = useState('B');\nconst [term, setTerm] = useState('');\nconst visible = ['A', 'B'].filter(id =&gt; id.includes(term));\nconst detail = visible.find(id =&gt; id === chosen);</code></pre><p>After setTerm(\"A\") and a render, what are chosen and detail? / Sau setTerm(\"A\") và một lần render, chosen và detail là gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "A and A because the first match becomes selected / A và A vì kết quả đầu được chọn"
+              },
+              {
+                "ma": "b",
+                "noiDung": "B and undefined / B và undefined"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Both undefined because filtering clears state / Cả hai undefined vì lọc xóa state"
+              },
+              {
+                "ma": "d",
+                "noiDung": "B and B because selection ignores search / B và B vì lựa chọn bỏ qua tìm kiếm"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Follow the find call through its receiver. It searches the visible array for B rather than the original set of identifiers. / Theo lệnh find qua mảng nhận lời gọi. Nó tìm B trong mảng đang hiện thay vì tập định danh gốc.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const names = ['Bến Đá','Đầm Sen'];\nconst fold = s =&gt; s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');\nnames.filter(name =&gt; fold(name).includes('dam')).length.toString()</code></pre><p>How many names match dam? / Có bao nhiêu tên khớp với dam?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "2 / 2"
+              },
+              {
+                "ma": "b",
+                "noiDung": "0 / 0"
+              },
+              {
+                "ma": "c",
+                "noiDung": "3 / 3"
+              },
+              {
+                "ma": "d",
+                "noiDung": "1 / 1"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Removing combining marks leaves đ intact. The search uses d, so it misses the name that starts with đ. / Bỏ dấu tổ hợp vẫn giữ chữ đ. Từ tìm dùng d nên bỏ sót tên bắt đầu bằng đ. Đây là lý do cần kiểm riêng hai chữ này.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choosing B twice ignores where find runs. The hidden preview checks the selection and visible detail together and catches the wrong second value.|||Chọn B hai lần bỏ qua nơi find chạy. Ca kiểm ẩn so lựa chọn cùng chi tiết đang hiện và bắt giá trị thứ hai sai."
+        },
+        {
+          "loi": "No item meets the condition, so find returns undefined. Clearing the term would make the same selected identifier visible again. No additional selection action is needed.|||Không mục nào thỏa điều kiện nên find trả undefined. Xóa từ tìm sẽ làm định danh đã chọn hiện lại."
+        }
+      ]
+    },
+    {
+      "title": "Search clears a pinned room",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Code review",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Search clears a pinned room</b> · Code review</p><h4>Situation</h4>\n<p>A colleague added a pin reset to the search handler. A visitor pins Đá, searches for Mộc and clears the search. The pin disappears and the visitor must start over.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n<p><code>src/review.js</code> The first comment to send.</p>\n<p>Search clears a pinned room</p><ul><li><b>a</b> Change button labels to room ids.</li><li><b>b</b> Typing must preserve the pinned id.</li><li><b>c</b> Move pin state into each filtered row.</li><li><b>d</b> Select the first visible room after each edit.</li></ul>\n<h4>What to do</h4>\n<ol><li>First enter the letter of the most important comment in review.js. Then fix App.jsx.</li><li>Keep one pinned id across searches. Clicking the same room again removes the pin.</li><li>Show the pinned id or trống in the summary. Filter names by exact substring and keep pressed states accurate.</li></ol>\n<h4>Example action and result</h4>\n<p>Pin Đá, then type Mộc. The result is Đã ghim B, Mộc.</p>\n<h4>Notes</h4>\n<p>Keep the search input and the named room buttons. A hidden room can still be pinned.</p>",
+      "problemHtmlVi": "<p><b>Tìm kiếm làm mất phòng đã ghim</b> · Góp ý mã</p><h4>Tình huống</h4>\n<p>Đồng nghiệp thêm lệnh xóa ghim vào hàm tìm. Khách ghim Đá, tìm Mộc rồi xóa từ tìm. Ghim biến mất và khách phải làm lại.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n<p><code>src/review.js</code> Góp ý cần gửi đầu tiên.</p>\n<p>Tìm kiếm làm mất phòng đã ghim</p><ul><li><b>a</b> Đổi nhãn nút thành id phòng.</li><li><b>b</b> Gõ phải giữ id đã ghim.</li><li><b>c</b> Chuyển state ghim vào từng dòng đã lọc.</li><li><b>d</b> Chọn phòng đầu đang hiện sau mỗi lần sửa.</li></ul>\n<h4>Việc cần làm</h4>\n<ol><li>Trước hết điền chữ cái của góp ý quan trọng nhất vào review.js. Sau đó sửa App.jsx.</li><li>Giữ một id ghim qua các lần tìm. Bấm lại cùng phòng để bỏ ghim.</li><li>Hiện id ghim hoặc trống trong tóm tắt. Lọc tên theo chuỗi con chính xác và giữ trạng thái nhấn đúng.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách ghim Đá rồi gõ Mộc. Danh sách chỉ hiện Mộc nhưng dòng tóm tắt vẫn ghi “Đã ghim B”.</p>\n<h4>Lưu ý</h4>\n<p>Giữ ô tìm và các nút theo tên phòng. Phòng bị ẩn vẫn có thể được ghim.</p>",
+      "inputSpec": "Pin Đá, then type Mộc.|||Khách ghim Đá rồi gõ Mộc.",
+      "outputSpec": "The result is Đã ghim B, Mộc.|||Danh sách chỉ hiện Mộc nhưng dòng tóm tắt vẫn ghi “Đã ghim B”.",
+      "constraints": "Keep the search input and the named room buttons. A hidden room can still be pinned.|||Giữ ô tìm và các nút theo tên phòng. Phòng bị ẩn vẫn có thể được ghim.",
+      "examplesJson": [
+        {
+          "input": "Pin Đá, then type Mộc.|||Khách ghim Đá rồi gõ Mộc.",
+          "output": "The result is Đã ghim B, Mộc.|||Danh sách chỉ hiện Mộc nhưng dòng tóm tắt vẫn ghi “Đã ghim B”.",
+          "explanation": "Let the input own only the search change. The pin remains in App, above the buttons that may disappear during filtering.|||Để ô nhập chỉ đổi từ tìm. Ghim còn trong App, ở trên các nút có thể biến mất khi lọc."
+        }
+      ],
+      "hintsJson": [
+        "Trace the two writes made by typing. Changing the search term is expected, but clearing the pinned identifier deletes a separate user choice.|||Theo dõi hai lần ghi khi gõ. Đổi từ tìm là đúng, còn xóa định danh ghim làm mất lựa chọn riêng của người dùng.",
+        "The list is derived from the term and can temporarily omit Đá. That omission says nothing about the visitor’s preference for B.|||Danh sách suy từ từ tìm và có thể tạm thiếu Đá. Việc vắng mặt không nói gì về sở thích B của khách."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nconst rooms = [{id:'A',name:'Mộc'},{id:'B',name:'Đá'}];\n\nexport default function App() {\n  const [term,setTerm] = useState('');\n  const [pin,setPin] = useState(null);\n  const visible = rooms.filter(r => r.name.includes(term));\n  return <main>\n    <input aria-label=\"Tìm\" value={term} onChange={e => {setTerm(e.target.value); setPin(null)}} />\n    <p>Đã ghim {pin || 'trống'}</p>\n    {visible.map(r => <button key={r.id} aria-label={'Ghim '+r.name}\n      aria-pressed={pin === r.id} onClick={() => setPin(pin === r.id ? null : r.id)}>\n      {r.name}\n    </button>)}\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/review.js",
+          "language": "javascript",
+          "code": "export const feedback = '';\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nconst rooms = [{id:'A',name:'Mộc'},{id:'B',name:'Đá'}];\n\nexport default function App() {\n  const [term,setTerm] = useState('');\n  const [pin,setPin] = useState(null);\n  const visible = rooms.filter(r => r.name.includes(term));\n  return <main>\n    <input aria-label=\"Tìm\" value={term} onChange={e => setTerm(e.target.value)} />\n    <p>Đã ghim {pin || 'trống'}</p>\n    {visible.map(r => <button key={r.id} aria-label={'Ghim '+r.name}\n      aria-pressed={pin === r.id} onClick={() => setPin(pin === r.id ? null : r.id)}>\n      {r.name}\n    </button>)}\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/review.js",
+          "language": "javascript",
+          "code": "export const feedback = 'b';\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Pin \"Đá\", type \"Mộc\", clear the box: the pin is gone. The culprit sits in <code>onChange</code>, which calls <code>setPin(null)</code> besides <code>setTerm</code>. Searching and pinning are two separate intentions; one should not erase the other.</p><p>The most important comment is <b>b</b>: typing must keep the pinned id. The others miss the cause: renaming labels (a), moving state into each filtered row (c, worse, since a filtered-out row loses its state) or auto-selecting the first room (d) do not preserve the guest's choice.</p><pre><code>export default function App() {\n  const [term,setTerm] = useState('');\n  const [pin,setPin] = useState(null);\n  const visible = rooms.filter(r =&gt; r.name.includes(term));\n  return &lt;main&gt;\n    &lt;input aria-label=\"Tìm\" value={term} onChange={e =&gt; setTerm(e.target.value)} /&gt;\n    &lt;p&gt;Đã ghim {pin || 'trống'}&lt;/p&gt;\n    {visible.map(r =&gt; &lt;button key={r.id} aria-label={'Ghim '+r.name}\n      aria-pressed={pin === r.id} onClick={() =&gt; setPin(pin === r.id ? null : r.id)}&gt;\n      {r.name}\n    &lt;/button&gt;)}\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> press \"Đá\": <code>pin</code> = 'B'. Type \"Mộc\": only the Mộc button remains, and the summary still says \"Đã ghim B\" because it reads <code>pin</code>, not the filtered list. Clear the box: the Đá button returns with <code>aria-pressed</code> <code>true</code>.</p><p><b>Wrong fix:</b> <code>setPin(visible[0]?.id)</code>, which pins a room on the guest's behalf at every keystroke.</p><p>A sample review comment: \"Typing in the search box clears the pin. Reproduce: pin Đá, type Mộc, clear it; the pin is gone. Remove <code>setPin(null)</code> from <code>onChange</code>.\" A reproduction lets the author fix it at once.</p>",
+      "solutionExplanationHtmlVi": "<p>Ghim \"Đá\", gõ \"Mộc\", xoá chữ: ghim mất. Thủ phạm nằm ngay trong <code>onChange</code>: ngoài <code>setTerm</code> còn có <code>setPin(null)</code>. Gõ tìm kiếm và ghim phòng là hai ý định khác nhau của người dùng; việc này không nên xoá việc kia.</p><p>Góp ý quan trọng nhất là <b>b</b>: gõ phải giữ id đã ghim. Các phương án khác không chạm tới nguyên nhân: đổi nhãn (a) và chuyển state vào từng dòng (c, còn tệ hơn vì dòng bị lọc đi thì state của nó mất) hay tự chọn phòng đầu (d) đều không giữ được lựa chọn của khách.</p><pre><code>export default function App() {\n  const [term,setTerm] = useState('');\n  const [pin,setPin] = useState(null);\n  const visible = rooms.filter(r =&gt; r.name.includes(term));\n  return &lt;main&gt;\n    &lt;input aria-label=\"Tìm\" value={term} onChange={e =&gt; setTerm(e.target.value)} /&gt;\n    &lt;p&gt;Đã ghim {pin || 'trống'}&lt;/p&gt;\n    {visible.map(r =&gt; &lt;button key={r.id} aria-label={'Ghim '+r.name}\n      aria-pressed={pin === r.id} onClick={() =&gt; setPin(pin === r.id ? null : r.id)}&gt;\n      {r.name}\n    &lt;/button&gt;)}\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> bấm \"Đá\": <code>pin</code> = 'B'. Gõ \"Mộc\": chỉ còn nút Mộc, tóm tắt vẫn \"Đã ghim B\" vì nó đọc <code>pin</code>, không đọc danh sách lọc. Xoá chữ: nút Đá trở lại, <code>aria-pressed</code> là <code>true</code>.</p><p><b>Sửa nhầm:</b> đổi thành <code>setPin(visible[0]?.id)</code>, tức mỗi lần gõ lại ghim hộ khách một phòng khác.</p><p>Góp ý mã mẫu: \"Gõ vào ô Tìm đang xoá ghim. Tái hiện: ghim Đá, gõ Mộc, xoá chữ, ghim đã mất. Nên bỏ <code>setPin(null)</code> khỏi <code>onChange</code>.\" Nêu được cách tái hiện thì tác giả sửa ngay.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "ma-nguon",
+            "khop": "feedback\\s*=\\s*['\"]b['\"]",
+            "phuDinh": false,
+            "tep": "src/review.js",
+            "truoc": [],
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đã ghim B",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Text p Đã ghim B",
+              "vi": "Bấm button #2 → Chữ p Đã ghim B"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "button",
+            "mongDoi": [
+              "Mộc"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Mộc"
+              }
+            ],
+            "moTa": {
+              "en": "Type Mộc input → Order button Mộc",
+              "vi": "Gõ Mộc input → Thứ tự button Mộc"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh",
+            "selector": "button[aria-label=\"Ghim Đá\"]",
+            "thuocTinh": "aria-pressed",
+            "giaTri": "true",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Mộc"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": ""
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Type Mộc input → Type input → Attribute button[aria-label=\"Ghim Đá\"] aria-pressed true",
+              "vi": "Bấm button #2 → Gõ Mộc input → Gõ input → Thuộc tính button[aria-label=\"Ghim Đá\"] aria-pressed true"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đã ghim trống",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Text p Đã ghim trống",
+              "vi": "Bấm button → Bấm button → Chữ p Đã ghim trống"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Selecting the first visible result on input overwrites B with A. The hidden clear search check then finds Đá unpressed.|||Chọn kết quả đầu khi gõ ghi đè B thành A. Ca kiểm ẩn xóa từ tìm sẽ thấy Đá chưa được nhấn."
+        },
+        {
+          "loi": "When the term becomes empty, the B button returns. Its pressed state follows the stored identifier and another click clears it. The summary then reports an empty pin. A hidden pin remains meaningful because a search changes visibility rather than the underlying room selection.|||Khi từ tìm rỗng, nút B trở lại. Trạng thái nhấn theo định danh đã lưu và cú bấm nữa xóa ghim. Nếu khách tìm phòng khác, họ vẫn cần nhận ra phòng đã ghim khi xóa từ tìm kiếm."
+        }
+      ]
+    },
+    {
+      "title": "Route search during loading and failure",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 17,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Screen design",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Route search during loading and failure</b> · Screen design</p><h4>Situation</h4>\n<p>A route planner wants to preview a search screen before the service is ready. Riders must tell a failed load apart from an empty search.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Start with Đang tải in a status region. Lỗi replaces results with Mất dữ liệu in an alert region.</li><li>Nhận shows the matching routes in full. Filter by a case-sensitive substring and show Không có tuyến in status when empty.</li></ol>\n<h4>Example action and result</h4>\n<p>Click Nhận and type Đá. The result is Bến Đá.</p>\n<h4>Notes</h4>\n<p>Keep the Tìm tuyến label and keyboard-accessible buttons. Use the two controls to simulate a response.</p>",
+      "problemHtmlVi": "<p><b>Tìm tuyến khi đang tải và khi lỗi</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Người lập tuyến muốn xem trước màn hình tìm khi dịch vụ chưa xong. Khách phải phân biệt lỗi tải với tìm không có kết quả.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bắt đầu với Đang tải trong vùng status. Lỗi thay kết quả bằng Mất dữ liệu trong vùng alert.</li><li>Nhận hiện đầy đủ tuyến khớp. Lọc chuỗi con phân biệt hoa thường và hiện Không có tuyến trong status khi rỗng.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách bấm “Nhận” rồi gõ “Đá”. Danh sách chỉ hiện “Bến Đá”.</p>\n<h4>Lưu ý</h4>\n<p>Giữ nhãn Tìm tuyến và các nút dùng được bằng bàn phím. Dùng hai nút mô phỏng phản hồi.</p>",
+      "inputSpec": "Click Nhận and type Đá.|||Khách bấm “Nhận” rồi gõ “Đá”.",
+      "outputSpec": "The result is Bến Đá.|||Danh sách chỉ hiện “Bến Đá”.",
+      "constraints": "Keep the Tìm tuyến label and keyboard-accessible buttons. Use the two controls to simulate a response.|||Giữ nhãn Tìm tuyến và các nút dùng được bằng bàn phím. Dùng hai nút mô phỏng phản hồi.",
+      "examplesJson": [
+        {
+          "input": "Click Nhận and type Đá.|||Khách bấm “Nhận” rồi gõ “Đá”.",
+          "output": "The result is Bến Đá.|||Danh sách chỉ hiện “Bến Đá”.",
+          "explanation": "An error takes priority over the search result. The alert replaces the list and makes the problem visible to assistive technology.|||Lỗi ưu tiên hơn kết quả tìm. Alert thay danh sách và báo vấn đề cho công nghệ hỗ trợ."
+        }
+      ],
+      "hintsJson": [
+        "Identify the two independent inputs. A response state describes the service and a search term describes what the rider wants to see.|||Xác định hai đầu vào độc lập. Trạng thái phản hồi mô tả dịch vụ, từ tìm mô tả điều khách muốn xem.",
+        "Start with the loading state even though sample routes already exist. The visible message should represent what the service has delivered.|||Bắt đầu với đang tải dù đã có tuyến mẫu. Chữ hiển thị phải phản ánh dữ liệu dịch vụ đã chuyển."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nconst routes = ['Bến Đá','Vòng qua cầu gỗ phía đông và nhà ga cũ'];\nexport default function App() {\n  const [status,setStatus] = useState('loading');\n  const [term,setTerm] = useState('');\n  const shown = routes.filter(name => name.includes(term));\n  return <main>\n    <button onClick={() => setStatus('ready')}>Nhận</button>\n    <button onClick={() => setStatus('error')}>Lỗi</button>\n    <input aria-label=\"Tìm tuyến\" value={term} onChange={e => setTerm(e.target.value)} />\n    {shown.length ? <ul>{shown.map(name => <li key={name}>{name}</li>)}</ul>\n      : <p role=\"status\">Không có tuyến</p>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nconst routes = ['Bến Đá','Vòng qua cầu gỗ phía đông và nhà ga cũ'];\nexport default function App() {\n  const [status,setStatus] = useState('loading');\n  const [term,setTerm] = useState('');\n  const shown = routes.filter(name => name.includes(term));\n  return <main>\n    <button onClick={() => setStatus('ready')}>Nhận</button>\n    <button onClick={() => setStatus('error')}>Lỗi</button>\n    <input aria-label=\"Tìm tuyến\" value={term} onChange={e => setTerm(e.target.value)} />\n    {status === 'loading' ? <p role=\"status\">Đang tải</p>\n      : status === 'error' ? <p role=\"alert\">Mất dữ liệu</p>\n      : shown.length ? <ul>{shown.map(name => <li key={name}>{name}</li>)}</ul>\n      : <p role=\"status\">Không có tuyến</p>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>If loading fails and the screen says \"Không có tuyến\", riders conclude the route does not exist. The starter jumps straight to \"are there results?\" before knowing whether data arrived.</p><p>Ask in this order: loading → error → results → empty. \"Empty\" means something only after a successful load.</p><pre><code>export default function App() {\n  const [status,setStatus] = useState('loading');\n  const [term,setTerm] = useState('');\n  const shown = routes.filter(name =&gt; name.includes(term));\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setStatus('ready')}&gt;Nhận&lt;/button&gt;\n    &lt;button onClick={() =&gt; setStatus('error')}&gt;Lỗi&lt;/button&gt;\n    &lt;input aria-label=\"Tìm tuyến\" value={term} onChange={e =&gt; setTerm(e.target.value)} /&gt;\n    {status === 'loading' ? &lt;p role=\"status\"&gt;Đang tải&lt;/p&gt;\n      : status === 'error' ? &lt;p role=\"alert\"&gt;Mất dữ liệu&lt;/p&gt;\n      : shown.length ? &lt;ul&gt;{shown.map(name =&gt; &lt;li key={name}&gt;{name}&lt;/li&gt;)}&lt;/ul&gt;\n      : &lt;p role=\"status\"&gt;Không có tuyến&lt;/p&gt;}\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> open the page, \"Đang tải\". \"Nhận\": two routes. Type \"x\": nothing matches, \"Không có tuyến\" in <code>status</code>. Type \"Đá\" and press \"Lỗi\": although the box has text and the filtered list has an item, only the <code>alert</code> \"Mất dữ liệu\" shows.</p><p><b>Wrong fix:</b> adding the loading branch and forgetting the error one, so \"Lỗi\" falls through to the list as if nothing happened. The hidden check presses \"Nhận\", types, then presses \"Lỗi\" precisely to test this order.</p><p>The search box stays outside the conditional chain, so typed text survives a status change. For any list screen, sketch all four states before writing code.</p>",
+      "solutionExplanationHtmlVi": "<p>Lỗi tải mà màn hình nói \"Không có tuyến\" thì khách tưởng tuyến không tồn tại. Mã khởi đầu nhảy thẳng tới câu hỏi \"có kết quả không?\" trước khi biết dữ liệu đã về chưa.</p><p>Thứ tự hỏi: đang tải → lỗi → có kết quả → rỗng. \"Rỗng\" chỉ có nghĩa khi đã tải xong thành công.</p><pre><code>export default function App() {\n  const [status,setStatus] = useState('loading');\n  const [term,setTerm] = useState('');\n  const shown = routes.filter(name =&gt; name.includes(term));\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setStatus('ready')}&gt;Nhận&lt;/button&gt;\n    &lt;button onClick={() =&gt; setStatus('error')}&gt;Lỗi&lt;/button&gt;\n    &lt;input aria-label=\"Tìm tuyến\" value={term} onChange={e =&gt; setTerm(e.target.value)} /&gt;\n    {status === 'loading' ? &lt;p role=\"status\"&gt;Đang tải&lt;/p&gt;\n      : status === 'error' ? &lt;p role=\"alert\"&gt;Mất dữ liệu&lt;/p&gt;\n      : shown.length ? &lt;ul&gt;{shown.map(name =&gt; &lt;li key={name}&gt;{name}&lt;/li&gt;)}&lt;/ul&gt;\n      : &lt;p role=\"status\"&gt;Không có tuyến&lt;/p&gt;}\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> mở trang, \"Đang tải\". \"Nhận\": hiện hai tuyến. Gõ \"x\": không tuyến nào chứa, \"Không có tuyến\" trong <code>status</code>. Gõ \"Đá\" rồi bấm \"Lỗi\": dù còn chữ trong ô và danh sách lọc có một mục, vẫn chỉ hiện <code>alert</code> \"Mất dữ liệu\".</p><p><b>Sửa nhầm:</b> thêm nhánh tải mà quên nhánh lỗi; bấm \"Lỗi\" lại rơi xuống hiện danh sách như không có gì xảy ra. Ca ẩn bấm \"Nhận\", gõ, rồi mới bấm \"Lỗi\" đúng để bắt thứ tự này.</p><p>Ô tìm luôn nằm ngoài chuỗi điều kiện, nên chữ khách đã gõ không mất khi trạng thái đổi. Khi thiết kế bất kỳ màn hình danh sách nào, vẽ đủ bốn trạng thái trước rồi mới viết mã.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Đang tải",
+            "truoc": [],
+            "moTa": {
+              "en": "Text [role=\"status\"] Đang tải",
+              "vi": "Chữ [role=\"status\"] Đang tải"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li",
+            "mongDoi": [
+              "Bến Đá",
+              "Vòng qua cầu gỗ phía đông và nhà ga cũ"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Order li Bến Đá / Vòng qua cầu gỗ phía đông và nhà ga cũ",
+              "vi": "Bấm button → Thứ tự li Bến Đá / Vòng qua cầu gỗ phía đông và nhà ga cũ"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Không có tuyến",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "x"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Type x input → Text [role=\"status\"] Không có tuyến",
+              "vi": "Bấm button → Gõ x input → Chữ [role=\"status\"] Không có tuyến"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"alert\"]",
+            "giaTri": "Mất dữ liệu",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Đá"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Type Đá input → Click button #2 → Text [role=\"alert\"] Mất dữ liệu",
+              "vi": "Bấm button → Gõ Đá input → Bấm button #2 → Chữ [role=\"alert\"] Mất dữ liệu"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking loading alone still shows stale routes on failure. The hidden error after a search expects an alert and catches the missing branch.|||Chỉ kiểm đang tải vẫn hiện tuyến cũ khi lỗi. Ca kiểm ẩn lỗi sau tìm mong đợi alert và phát hiện nhánh thiếu."
+        },
+        {
+          "loi": "Only a ready response can show the filtered list or the empty message. Keep the original route string intact for long names. The input still accepts edits. The two simulated replies let a tester inspect each state without waiting for a server.|||Chỉ phản hồi sẵn sàng mới hiện danh sách lọc hoặc báo trống. Giữ chuỗi tuyến nguyên vẹn cho tên dài. Ô tìm vẫn nhận chữ mới. Người thử có thể dùng hai nút phản hồi để xem từng trạng thái mà không phải chờ máy chủ."
+        }
+      ]
+    },
+    {
+      "title": "Accent-insensitive stop search",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 20,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Ticket",
+        "requirements"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "requirements",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Accent-insensitive stop search</b> · Ticket</p><h4>Situation</h4>\n<p>A bus rider cannot find Đầm Sen on a keyboard without Vietnamese accents. The team wants more forgiving search while preserving official names.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> Page entry point.</p>\n<p><code>src/components/Workspace.jsx</code> The Workspace component, part of the screen.</p>\n<p><code>src/components/Frame.jsx</code> The Frame component, part of the screen.</p>\n<p><code>src/components/Instructions.jsx</code> The Instructions component, part of the screen.</p>\n<p><code>src/lib/notice.js</code> Shift instructions.</p>\n<p><b>Should the results also lose their accents?</b><br>No. Keep the spelling and the typed query.</p>\n<h4>What to do</h4>\n<ol><li>Use fold on both sides of the substring comparison. Keep the visible input and names unchanged.</li><li>Show Khớp and the number of matching stops in original order. An empty query shows all.</li></ol>\n<h4>Example action and result</h4>\n<p>Type dam. The result is Khớp 2, Đầm Sen, Đầm Lớn.</p>\n<h4>Notes</h4>\n<p>The supplied fold function removes accent marks and maps đ to d. Use it only for comparisons.</p>",
+      "problemHtmlVi": "<p><b>Tìm điểm dừng không phân biệt dấu</b> · Phiếu việc</p><h4>Tình huống</h4>\n<p>Khách xe buýt không tìm được Đầm Sen trên bàn phím thiếu dấu tiếng Việt. Nhóm muốn tìm linh hoạt hơn và giữ tên chính thức.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Điểm vào của trang.</p>\n<p><code>src/components/Workspace.jsx</code> Component Workspace, một phần của giao diện.</p>\n<p><code>src/components/Frame.jsx</code> Component Frame, một phần của giao diện.</p>\n<p><code>src/components/Instructions.jsx</code> Component Instructions, một phần của giao diện.</p>\n<p><code>src/lib/notice.js</code> Nội dung hướng dẫn của ca trực.</p>\n<p><b>Kết quả có bỏ dấu luôn không?</b><br>Không. Giữ chính tả và chữ đã gõ.</p>\n<h4>Việc cần làm</h4>\n<ol><li>Dùng fold ở hai phía phép so chuỗi con. Giữ chữ trong ô và tên hiển thị nguyên vẹn.</li><li>Hiện Khớp và số điểm phù hợp theo thứ tự gốc. Từ tìm rỗng hiện tất cả.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách gõ dam. Màn hình báo “Khớp 2” và liệt kê “Đầm Sen”, “Đầm Lớn”.</p>\n<h4>Lưu ý</h4>\n<p>Hàm fold có sẵn bỏ dấu và đổi đ thành d. Chỉ dùng nó để so sánh.</p>",
+      "inputSpec": "Type dam.|||Khách gõ dam.",
+      "outputSpec": "The result is Khớp 2, Đầm Sen, Đầm Lớn.|||Màn hình báo “Khớp 2” và liệt kê “Đầm Sen”, “Đầm Lớn”.",
+      "constraints": "The supplied fold function removes accent marks and maps đ to d. Use it only for comparisons.|||Hàm fold có sẵn bỏ dấu và đổi đ thành d. Chỉ dùng nó để so sánh.",
+      "examplesJson": [
+        {
+          "input": "Type dam.|||Khách gõ dam.",
+          "output": "The result is Khớp 2, Đầm Sen, Đầm Lớn.|||Màn hình báo “Khớp 2” và liệt kê “Đầm Sen”, “Đầm Lớn”.",
+          "explanation": "Apply the same transformation to the name and the query. A rider typing uppercase accented text now gets the same matches as dam.|||Áp dụng cùng phép biến đổi cho tên và từ tìm. Khách gõ chữ hoa có dấu giờ nhận kết quả như dam."
+        }
+      ],
+      "hintsJson": [
+        "Look at the original failure. The unaccented query contains d, while the official stop begins with Đ and contains a marked vowel.|||Xem lỗi ban đầu. Từ tìm không dấu chứa d, còn điểm dừng chính thức bắt đầu bằng Đ và có nguyên âm mang dấu.",
+        "Read the helper contract. It converts case, separates marks and removes them, then handles the special Vietnamese letter đ.|||Đọc hợp đồng hàm hỗ trợ. Nó đổi kiểu chữ, tách và bỏ dấu rồi xử lý riêng chữ đ tiếng Việt."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Workspace } from './components/Workspace';\nimport { Frame } from './components/Frame';\nimport { notice } from './lib/notice';\n\nexport default function App() {\n  return (\n    <Frame notice={notice}>\n      <Workspace />\n    </Frame>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Workspace.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nconst stops = ['Đầm Sen','Đầm Lớn','Bờ Đá'];\nfunction fold(s) {\n  return s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replaceAll('đ','d');\n}\nexport function Workspace() {\n  const [term,setTerm] = useState('');\n  const shown = stops.filter(name => name.includes(term));\n  return <main>\n    <h2>Chi tiết</h2>\n    <input aria-label=\"Điểm dừng\" value={term} onChange={e => setTerm(e.target.value)} />\n    <p>Khớp {shown.length}</p>\n    <ul>{shown.map(name => <li key={name}>{name}</li>)}</ul>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Frame.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Instructions } from './Instructions';\nexport function Frame({ notice, children }) {\n  return (\n    <>\n      <header id=\"start\">\n        <h1>{notice.header}</h1>\n        <span>{notice.summary}</span>\n        <a href=\"#work\">Đến nội dung</a>\n      </header>\n      <div id=\"work\" role=\"region\" aria-label={notice.area}>\n        {children}\n      </div>\n      <Instructions text={notice.help} area={notice.area} />\n      <footer aria-label=\"Thông tin cuối trang\">\n        <small>{notice.footer}</small>\n        <span>{notice.header}</span>\n      </footer>\n    </>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Instructions.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function Instructions({text, area}) {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <span>{area}</span>\n      <span>{text}</span>\n      <a href=\"#start\">Về đầu trang</a>\n    </aside>\n  );\n}\n"
+        },
+        {
+          "name": "src/lib/notice.js",
+          "language": "javascript",
+          "code": "export const notice = {\n  header: 'Bến xe',\n  summary: 'Tuyến nội bộ',\n  area: 'Tra cứu',\n  help: 'Gõ tên điểm dừng',\n  footer: 'Kết quả trong ngày'\n};\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Workspace } from './components/Workspace';\nimport { Frame } from './components/Frame';\nimport { notice } from './lib/notice';\n\nexport default function App() {\n  return (\n    <Frame notice={notice}>\n      <Workspace />\n    </Frame>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Workspace.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nconst stops = ['Đầm Sen','Đầm Lớn','Bờ Đá'];\nfunction fold(s) {\n  return s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replaceAll('đ','d');\n}\nexport function Workspace() {\n  const [term,setTerm] = useState('');\n  const shown = stops.filter(name => fold(name).includes(fold(term)));\n  return <main>\n    <h2>Chi tiết</h2>\n    <input aria-label=\"Điểm dừng\" value={term} onChange={e => setTerm(e.target.value)} />\n    <p>Khớp {shown.length}</p>\n    <ul>{shown.map(name => <li key={name}>{name}</li>)}</ul>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Frame.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Instructions } from './Instructions';\nexport function Frame({ notice, children }) {\n  return (\n    <>\n      <header id=\"start\">\n        <h1>{notice.header}</h1>\n        <span>{notice.summary}</span>\n        <a href=\"#work\">Đến nội dung</a>\n      </header>\n      <div id=\"work\" role=\"region\" aria-label={notice.area}>\n        {children}\n      </div>\n      <Instructions text={notice.help} area={notice.area} />\n      <footer aria-label=\"Thông tin cuối trang\">\n        <small>{notice.footer}</small>\n        <span>{notice.header}</span>\n      </footer>\n    </>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Instructions.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function Instructions({text, area}) {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <span>{area}</span>\n      <span>{text}</span>\n      <a href=\"#start\">Về đầu trang</a>\n    </aside>\n  );\n}\n"
+        },
+        {
+          "name": "src/lib/notice.js",
+          "language": "javascript",
+          "code": "export const notice = {\n  header: 'Bến xe',\n  summary: 'Tuyến nội bộ',\n  area: 'Tra cứu',\n  help: 'Gõ tên điểm dừng',\n  footer: 'Kết quả trong ngày'\n};\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Typing \"dam\" does not find \"Đầm Sen\" because <code>name.includes(term)</code> compares character by character: \"ầ\" is not \"a\", \"Đ\" is not \"d\". The provided <code>fold</code> turns a string into lowercase without accents, with \"đ\" as \"d\".</p><p>For a match, <b>both sides</b> need the same transformation: <code>fold(name).includes(fold(term))</code>. Use folded strings only for comparing; display the original names and the typed text.</p><pre><code>export default function App() {\n  const [term,setTerm] = useState('');\n  const shown = stops.filter(name =&gt; fold(name).includes(fold(term)));\n  return &lt;main&gt;\n    &lt;input aria-label=\"Điểm dừng\" value={term} onChange={e =&gt; setTerm(e.target.value)} /&gt;\n    &lt;p&gt;Khớp {shown.length}&lt;/p&gt;\n    &lt;ul&gt;{shown.map(name =&gt; &lt;li key={name}&gt;{name}&lt;/li&gt;)}&lt;/ul&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace</b> \"dam\": \"Đầm Sen\" → \"dam sen\" matches; \"Đầm Lớn\" → \"dam lon\" matches; \"Bờ Đá\" → \"bo da\" does not. \"Khớp 2\". Type \"BỜ\": <code>fold</code> gives \"bo\", finding \"Bờ Đá\" while the box still reads \"BỜ\".</p><p><b>Wrong fix:</b> folding only the name. \"dam\" works, but typing the proper \"Đầm\" or capitals finds nothing, because that side keeps its accents. Always try both ways of typing.</p><p>Do not write <code>setTerm(fold(e.target.value))</code>: accents would vanish under the user's fingers. In larger systems accent-insensitive search is usually done on the server or database (PostgreSQL has <code>unaccent</code>).</p><h4>Change summary</h4><p>Changed the comparison on both sides.<br>Preserved the original stop labels.<br>Kept the count tied to the results.<br>Checked lowercase and uppercase searches.</p>",
+      "solutionExplanationHtmlVi": "<p>Gõ \"dam\" mà không ra \"Đầm Sen\", vì mã so <code>name.includes(term)</code> từng ký tự: \"ầ\" khác \"a\", \"Đ\" khác \"d\". Hàm <code>fold</code> có sẵn biến chuỗi về dạng chữ thường, không dấu, \"đ\" thành \"d\".</p><p>Điều kiện để tìm khớp là <b>cả hai vế</b> qua cùng một phép biến đổi: <code>fold(name).includes(fold(term))</code>. Chỉ dùng kết quả <code>fold</code> để so, còn thứ hiển thị vẫn là tên gốc và chữ khách gõ.</p><pre><code>export default function App() {\n  const [term,setTerm] = useState('');\n  const shown = stops.filter(name =&gt; fold(name).includes(fold(term)));\n  return &lt;main&gt;\n    &lt;input aria-label=\"Điểm dừng\" value={term} onChange={e =&gt; setTerm(e.target.value)} /&gt;\n    &lt;p&gt;Khớp {shown.length}&lt;/p&gt;\n    &lt;ul&gt;{shown.map(name =&gt; &lt;li key={name}&gt;{name}&lt;/li&gt;)}&lt;/ul&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay</b> \"dam\": \"Đầm Sen\" → \"dam sen\" khớp; \"Đầm Lớn\" → \"dam lon\" khớp; \"Bờ Đá\" → \"bo da\" không. \"Khớp 2\". Gõ \"BỜ\": <code>fold</code> cho \"bo\", ra \"Bờ Đá\", ô vẫn ghi \"BỜ\".</p><p><b>Sửa nhầm:</b> chỉ <code>fold(name)</code>. Gõ \"dam\" thì chạy tốt, nhưng khách gõ đúng dấu \"Đầm\" hay viết hoa lại không ra gì, vì vế kia còn dấu. Luôn thử cả hai kiểu gõ.</p><p>Đừng ghi <code>setTerm(fold(e.target.value))</code>: chữ trong ô tự mất dấu dưới tay người gõ, rất khó chịu. Ở hệ thống lớn, việc bỏ dấu khi tìm thường làm ở máy chủ hoặc cơ sở dữ liệu (PostgreSQL có <code>unaccent</code>).</p><h4>Mô tả thay đổi</h4><p>Đổi phép so ở cả hai phía.<br>Giữ nhãn điểm dừng gốc.<br>Giữ số đếm theo kết quả.<br>Kiểm tìm chữ thường và hoa.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "#work p",
+            "giaTri": "Khớp 2",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "dam"
+              }
+            ],
+            "moTa": {
+              "en": "Type dam input → Text p Khớp 2",
+              "vi": "Gõ dam input → Chữ p Khớp 2"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li",
+            "mongDoi": [
+              "Đầm Sen",
+              "Đầm Lớn"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "dam"
+              }
+            ],
+            "moTa": {
+              "en": "Type dam input → Order li Đầm Sen / Đầm Lớn",
+              "vi": "Gõ dam input → Thứ tự li Đầm Sen / Đầm Lớn"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li",
+            "mongDoi": [
+              "Bờ Đá"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "BỜ"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type BỜ input → Order li Bờ Đá",
+              "vi": "Gõ BỜ input → Thứ tự li Bờ Đá"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input",
+            "thuocTinh": "value",
+            "giaTri": "BỜ",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "BỜ"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type BỜ input → Property input value BỜ",
+              "vi": "Gõ BỜ input → Thuộc tính input value BỜ"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Folding names alone passes the lowercase sample. The hidden uppercase query finds nothing unless the search term is folded too.|||Chỉ xử lý tên qua mẫu chữ thường. Từ tìm hoa ẩn không tìm được gì nếu thiếu xử lý từ tìm."
+        },
+        {
+          "loi": "Keep the original strings in the resulting array. The count and list therefore agree while the official spellings stay visible. The original names stay available for the list and the search field keeps the typed query.|||Giữ chuỗi gốc trong mảng kết quả. Số lượng và danh sách vì vậy khớp nhau, chính tả chính thức vẫn hiện. Danh sách dùng tên gốc và ô tìm giữ chữ người dùng đã gõ."
+        }
+      ]
+    }
+  ]
+}

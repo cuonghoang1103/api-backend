@@ -1,0 +1,129 @@
+=== 1
+[vi]
+Dịch vụ sập mà khách đọc "Chưa có dữ liệu". Đoạn văn là chuỗi cố định, không hỏi tới `error`.
+
+"Rỗng" nghĩa là đã hỏi được và câu trả lời là không có gì. "Lỗi" nghĩa là **chưa biết** có gì hay không. Hai câu dẫn người dùng tới hai hành động khác nhau: bỏ đi, hay thử lại. Toán tử ba ngôi chọn theo cờ.
+
+[code]
+
+**Chạy tay:** `error` false → "Chưa có dữ liệu". "Đổi": true → "Lỗi". "Đổi" nữa: quay về.
+
+**Sửa nhầm:** đảo hai nhánh. Mở trang đã báo lỗi. Với biểu thức ba ngôi, đọc to "nếu lỗi thì ..., không thì ..." là bắt được.
+
+Ngoài đời, câu "Lỗi" trơ trọi chưa giúp ai: nên nói điều gì không làm được và đưa nút thử lại, như các bài sau. Đừng in thẳng thông báo kỹ thuật của máy chủ ra cho khách.
+[en]
+The service is down and the customer reads "Chưa có dữ liệu". The paragraph is a fixed string that never asks about `error`.
+
+"Empty" means we asked and the answer is nothing. "Error" means we **do not know** whether there is anything. They lead users to different actions: leave, or try again. A ternary picks by the flag.
+
+[code]
+
+**Trace it:** `error` false → "Chưa có dữ liệu". "Đổi": true → "Lỗi". "Đổi" again: back.
+
+**Wrong fix:** swapping the branches, so the page reports an error on load. Reading a ternary aloud as "if error then ..., otherwise ..." catches it.
+
+In a real product a bare "Lỗi" helps nobody: say what could not be done and offer a retry, as later exercises do. Do not print the server's technical message straight to customers.
+=== 2
+[vi]
+Câu 1: điều kiện là `status >= 500 && n < 2`, cả hai phải đúng. `(404,0)`: 404 nhỏ hơn 500, `false`. `(503,1)`: đúng cả hai, `true`. `(503,2)`: `2 < 2` sai, `false`. Kết quả `false, true, false`.
+
+- "true, true, false" tưởng 404 cũng nên thử lại.
+- "false, true, true" đọc `n < 2` thành `n <= 2`.
+- "false, false, true" tưởng chỉ thử lại sau nhiều lần lỗi.
+
+Câu 2: `error ? 'Lỗi' : ...` xét lỗi trước; đã đúng thì không nhìn tới `rows` nữa: `Lỗi`.
+
+- "Rỗng" xét mảng trước.
+- "Có dữ liệu" bỏ qua việc mảng trống.
+- "undefined" không xảy ra vì mọi nhánh đều trả chuỗi.
+
+Cùng một ý: 404 sẽ không tự khỏi nên thử lại vô ích; 503 thường là tạm thời. Và khi tải lỗi, mảng rỗng chỉ là giá trị ban đầu, không phải câu trả lời của máy chủ.
+[en]
+Question 1: the rule is `status >= 500 && n < 2`, both required. `(404,0)`: below 500, `false`. `(503,1)`: both true, `true`. `(503,2)`: `2 < 2` fails, `false`. Result `false, true, false`.
+
+- "true, true, false" assumes 404 should be retried.
+- "false, true, true" reads `n < 2` as `n <= 2`.
+- "false, false, true" assumes retrying starts only after many failures.
+
+Question 2: `error ? 'Lỗi' : ...` tests the error first; once true, `rows` is never examined: `Lỗi`.
+
+- "Rỗng" looks at the array first.
+- "Có dữ liệu" ignores that the array is empty.
+- "undefined" cannot happen, since every branch returns a string.
+
+The shared idea: a 404 will not fix itself, so retrying is useless; a 503 is usually temporary. And after a failed load an empty array is just the initial value, not the server's answer.
+=== 3
+[vi]
+Cảnh báo hiện đúng, nút "Thử lại" bấm không phản ứng. `<button>Thử lại</button>` không có `onClick`; hàm `retry` đã được truyền tới `Panel` mà chưa ai dùng.
+
+Gắn `onClick={retry}`. `retry` là hàm `dispatch` của `useReducer(n => n+1, 0)`: gọi nó thì `attempt` tăng, effect chạy lại, `stage` về `loading` (cảnh báo và nút biến mất), rồi có kết quả mới.
+
+[code]
+
+**Chạy tay** bến C: 503 → cảnh báo. Bấm: "Đang tải" → 200 → "Bến giữa", không còn nút.
+
+**Sửa nhầm:** `onClick={() => retry}`. Hàm mũi tên **trả ra** `retry` mà không gọi nó. Không lỗi, không cảnh báo, không gì xảy ra. Đúng là `onClick={retry}` hoặc `onClick={() => retry()}`.
+
+Sự kiện bấm sẽ được truyền cho `retry`, nhưng reducer ở đây bỏ qua tham số nên vô hại. Với hàm có tham số thật (ví dụ `load(id)`), truyền thẳng như vậy sẽ đưa cả object sự kiện vào `id`.
+[en]
+The alert is right, but "Thử lại" does nothing. `<button>Thử lại</button>` has no `onClick`; `retry` already reaches `Panel` and is unused.
+
+Add `onClick={retry}`. `retry` is the dispatch of `useReducer(n => n+1, 0)`: calling it raises `attempt`, the effect reruns, `stage` returns to `loading` (alert and button disappear), then a new result arrives.
+
+[code]
+
+**Trace** station C: 503 → alert. Press: "Đang tải" → 200 → "Bến giữa", no button.
+
+**Wrong fix:** `onClick={() => retry}`. The arrow **returns** `retry` without calling it. No error, no warning, nothing happens. Correct forms are `onClick={retry}` or `onClick={() => retry()}`.
+
+The click event is passed to `retry`; this reducer ignores its argument, so it is harmless. With a function that takes a real parameter (say `load(id)`), passing it directly would feed the event object in as `id`.
+=== 4
+[vi]
+Đang xem "Bến A", lượt làm mới hỏng, tên bến biến mất. `report` làm hai việc: bật `failed` và xoá `name`. Việc thứ hai không ai yêu cầu.
+
+Lỗi và dữ liệu là **hai thông tin độc lập**. Chỉ bật cờ lỗi; lời cảnh báo tự chọn theo việc còn tên hay không: có thì "Dữ liệu cũ", không thì "Không tải được".
+
+[code]
+
+**Chạy tay:** "Nhận": "Bến A". "Lỗi": tiêu đề giữ, cảnh báo "Dữ liệu cũ". Tải lại trang rồi bấm "Lỗi" ngay: "Không tải được". "Nhận": cảnh báo mất vì `setFailed(false)`.
+
+**Sửa nhầm:** `setFailed(Boolean(name))`. Lượt tải đầu thất bại thì không có cảnh báo nào, người dùng nhìn "Chưa có" mãi.
+
+TanStack Query cư xử giống vậy: làm mới lỗi thì `data` cũ vẫn còn, đồng thời `isError` bật. Vì thế đừng viết `if (isError) return <Loi />` ở đầu component, nó vứt mất dữ liệu đang dùng được. Đã hiện dữ liệu cũ thì phải nói rõ là cũ.
+[en]
+While viewing "Bến A" a refresh fails and the name vanishes. `report` does two things: raises `failed` and clears `name`. Nobody asked for the second.
+
+The error and the data are **independent facts**. Only raise the flag; the warning picks its wording from whether a name remains: "Dữ liệu cũ" if so, "Không tải được" otherwise.
+
+[code]
+
+**Trace it:** "Nhận": "Bến A". "Lỗi": heading kept, warning "Dữ liệu cũ". Reload and press "Lỗi" at once: "Không tải được". "Nhận": warning gone thanks to `setFailed(false)`.
+
+**Wrong fix:** `setFailed(Boolean(name))`. A failed first load shows no warning and the user stares at "Chưa có".
+
+TanStack Query behaves alike: after a failed refresh the old `data` remains while `isError` is set. So do not put `if (isError) return <Error />` at the top of a component; it discards usable data. And when you show old data, say that it is old.
+=== 5
+[vi]
+Tài nguyên không tồn tại (404) mà nút "Thử lại" vẫn sáng. `canRetry` nhận `status` nhưng chỉ xét số lượt.
+
+Cần hai điều kiện: lỗi thuộc phía máy chủ (`status >= 500`, có thể tự khỏi) **và** chưa hết lượt (`attempt < 2`). Nút đọc `disabled={!allowed}`.
+
+[code]
+
+**Chạy tay** với 503: lượt 0 được, bấm → 1 được, bấm → 2: "Dừng · 2", nút khoá. Chọn 404 lúc mới mở: "Dừng · 0". Quay về 503 sau hai lượt: vẫn dừng, vì bộ đếm không đặt lại.
+
+**Sửa nhầm:** chỉ `status >= 500`. 404 bị chặn đúng nhưng 503 thì thử mãi, dồn thêm tải vào máy chủ đang yếu. Cả hai vế đều có việc của nó.
+
+Trong TanStack Query, đây là tuỳ chọn `retry: (failureCount, error) => ...`; mặc định ở trình duyệt nó thử lại 3 lần kể cả 404, nên nhiều dự án tự viết luật này. Thử lại thật nên giãn dần thời gian, và chỉ tự động với thao tác đọc; gửi lại một lệnh ghi có thể tạo hai đơn.
+[en]
+The resource does not exist (404), yet "Thử lại" stays enabled. `canRetry` receives `status` and looks only at the count.
+
+Two conditions are needed: the fault is on the server side (`status >= 500`, may heal) **and** attempts remain (`attempt < 2`). The button reads `disabled={!allowed}`.
+
+[code]
+
+**Trace** with 503: attempt 0 allowed, press → 1 allowed, press → 2: "Dừng · 2", locked. Choose 404 on a fresh page: "Dừng · 0". Back to 503 after two tries: still stopped, since the counter never resets.
+
+**Wrong fix:** only `status >= 500`. 404 is blocked, but 503 retries forever, piling load on a struggling server. Each half has its job.
+
+In TanStack Query this is the option `retry: (failureCount, error) => ...`; in the browser it retries 3 times by default, 404 included, so many projects write this rule. Real retries should back off, and be automatic only for reads; resending a write may create two orders.

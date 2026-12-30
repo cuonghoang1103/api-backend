@@ -1,0 +1,77 @@
+=== 1
+[vi]
+Đã bấm "Gửi" mà chữ vẫn "Lưu", nên người ta bấm lần nữa. Dòng chữ không đọc `pending`.
+
+Chọn nhãn theo cờ: `pending ? 'Đang lưu' : 'Lưu'`.
+
+[code]
+
+**Chạy tay:** `pending` false → "Lưu". "Gửi": true → "Đang lưu".
+
+**Sửa nhầm:** viết cứng "Đang lưu". Chưa bấm gì đã báo đang lưu.
+
+Trong bài, cờ bật bằng tay và không bao giờ tắt vì chẳng có thao tác nào chạy. Thao tác thật phải tắt cờ cả khi **thất bại**, nếu không nút kẹt ở "Đang lưu" mãi; tự quản bằng `useState` thì dễ quên nhánh lỗi. Form action của React 19 cho bạn `pending` sẵn, đúng theo vòng đời của lời gọi, bài thứ ba dùng nó. Nhãn chờ mới là một nửa: nút còn phải `disabled` thì lượt gửi trùng mới bị chặn.
+[en]
+"Gửi" has been pressed and the text still says "Lưu", so people press again. The line never reads `pending`.
+
+Choose the label by the flag: `pending ? 'Đang lưu' : 'Lưu'`.
+
+[code]
+
+**Trace it:** `pending` false → "Lưu". "Gửi": true → "Đang lưu".
+
+**Wrong fix:** hardcoding "Đang lưu". It claims to be saving before anything is pressed.
+
+Here the flag is set by hand and never cleared, because no operation runs. A real one must clear it on **failure** too, or the button sticks at "Đang lưu"; managing it with `useState` makes the error path easy to forget. React 19 form actions give you `pending` for free, tracking the call's lifetime, and the third exercise uses it. The label is only half: the button must also be `disabled` to block a duplicate send.
+=== 2
+[vi]
+Câu 1: `save(2, {amount: 3})` trả `2 + 3 = 5`. Đúng khuôn của `useActionState`: đối số đầu là kết quả **trước**, đối số sau là dữ liệu gửi.
+
+- "3" quên cộng số cũ.
+- "2" bỏ dữ liệu mới.
+- "undefined" là khi đảo đối số hoặc quên trả về.
+
+Câu 2: `ok` false nên còn `confirmed`, 4.
+
+- "5" tưởng số lạc quan đã thành thật.
+- "0", "1" không có nhánh nào trả ra.
+
+Cập nhật lạc quan là hiện trước kết quả mong đợi trong lúc chờ. Nó chỉ an toàn khi số hiện ra được **suy ra** từ số đã xác nhận cộng phần đang chờ: thao tác thất bại thì phần chờ bỏ đi, số cũ tự trở lại. `useOptimistic` làm đúng vậy. Vẫn phải báo lỗi cho người dùng, không để con số lặng lẽ lùi.
+[en]
+Question 1: `save(2, {amount: 3})` returns `2 + 3 = 5`. This is the shape `useActionState` expects: the **previous** result first, the submitted data second.
+
+- "3" forgets the old total.
+- "2" drops the new data.
+- "undefined" is what you get with swapped arguments or no return.
+
+Question 2: `ok` is false, so `confirmed`, 4, remains.
+
+- "5" assumes the optimistic number became real.
+- "0", "1" come from no branch.
+
+An optimistic update shows the expected result while waiting. It is safe only when the displayed number is **derived** from the confirmed one plus what is pending: on failure the pending part is dropped and the old value returns by itself. `useOptimistic` works that way. Still tell the user it failed; do not let the number silently step back.
+=== 3
+[vi]
+Đang lưu mà nút vẫn bấm được. Form vẽ thẳng `<button>Lưu</button>`; component `Submit` biết đọc trạng thái gửi thì không được dùng.
+
+`useFormStatus` chỉ thấy form **cha** của component gọi nó. Vì thế phần đọc `pending` phải là component con nằm trong `<form>`; gọi ngay trong `App` sẽ luôn nhận `false`.
+
+[code]
+
+**Chạy tay:** gõ "Mai", bấm "Lưu": action chạy, `await save` treo, `pending` true: nút "Đang lưu", khoá. `finish()`: action trả "Mai", dòng trạng thái hiện, nút mở.
+
+**Sửa nhầm:** `<button disabled>`. Khoá vĩnh viễn, không gửi được lượt nào.
+
+Ô nhập không điều khiển sẽ được React xoá trắng sau khi action thành công; tên vẫn thấy vì đã trả ra state. `save` ném lỗi thì cần `try/catch` trong action để trả thông báo, không thì lỗi đi lên error boundary. Khoá nút không thay được việc máy chủ chống trùng. Đề chạy trên máy bạn.
+[en]
+The button stays clickable while saving. The form draws a bare `<button>Lưu</button>`; the `Submit` component that knows how to read submission state is unused.
+
+`useFormStatus` sees only the **parent** form of the component calling it. So whatever reads `pending` must be a child inside `<form>`; calling it in `App` would always give `false`.
+
+[code]
+
+**Trace it:** type "Mai", press "Lưu": the action runs, `await save` hangs, `pending` true: "Đang lưu", disabled. `finish()`: the action returns "Mai", the status shows it, the button unlocks.
+
+**Wrong fix:** `<button disabled>`. Locked forever; nothing can be sent.
+
+React clears the uncontrolled input after a successful action; the name stays visible because it was returned into state. If `save` throws, catch it inside the action and return a message, or the error reaches an error boundary. Disabling the button does not replace duplicate protection on the server. This runs on your machine.

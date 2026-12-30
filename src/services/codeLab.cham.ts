@@ -69,6 +69,12 @@ export const STATIC_GRADE_KINDS: ReadonlySet<string> = new Set(['choice', 'order
  */
 export const LOAI_CO_MAY_CHAM: string[] = [...BROWSER_GRADE_KINDS];
 
+/**
+ * `code_submissions.mode` của dòng "đã đối chiếu kết quả" (30/12/2026): người học tự dán kết quả console của bài thủ công và nó
+ * khớp mẫu. KHÔNG phải lượt nộp: không tính đạt, không tính đã giải, mọi chỗ đếm lượt nộp phải loại nó ra.
+ */
+export const MODE_DOI_CHIEU = 'doi-chieu';
+
 export const EXERCISE_KINDS = ['practice', 'lab', 'deep-lab', 'pe', 'project'] as const;
 export type ExerciseKind = (typeof EXERCISE_KINDS)[number];
 

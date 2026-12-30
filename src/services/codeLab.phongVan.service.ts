@@ -8,6 +8,7 @@
  */
 import { Prisma } from '@prisma/client';
 import { prisma } from '../config/database.js';
+import { MODE_DOI_CHIEU } from './codeLab.cham.js';
 import { PHONG_VAN_TRACKS, batDauLich, chonBaiNgay, ngayVN, tiLeDat, tinhChuoi, type ChuoiNgay } from './codeLab.phongVan.js';
 
 export interface PvDe {
@@ -80,7 +81,7 @@ export async function getPhongVan(opts: { userId: number | null; admin?: boolean
 
   // Tỉ lệ đạt: một lượt groupBy cho mọi đề (chỉ lượt NỘP — "Chạy thử" không ghi hàng).
   const agg = ids.length
-    ? await prisma.codeSubmission.groupBy({ by: ['exerciseId', 'accepted'], where: { exerciseId: { in: ids } }, _count: { _all: true } })
+    ? await prisma.codeSubmission.groupBy({ by: ['exerciseId', 'accepted'], where: { exerciseId: { in: ids }, mode: { not: MODE_DOI_CHIEU } }, _count: { _all: true } })
     : [];
   const dem = new Map<number, { dat: number; tong: number }>();
   for (const r of agg) {
@@ -131,14 +132,14 @@ async function cuaToi(userId: number, trackIds: number[], ids: number[], homNay:
       where: { userId, exerciseId: { in: ids } },
       select: { exerciseId: true, status: true, solvedAt: true },
     }),
-    prisma.codeSubmission.groupBy({ by: ['exerciseId'], where: { userId, exerciseId: { in: ids } }, _count: { _all: true } }),
+    prisma.codeSubmission.groupBy({ by: ['exerciseId'], where: { userId, exerciseId: { in: ids }, mode: { not: MODE_DOI_CHIEU } }, _count: { _all: true } }),
     // created_at là timestamp KHÔNG múi giờ lưu giờ UTC (Prisma) ⇒ +7 giờ = giờ VN.
     prisma.$queryRaw<Array<{ d: string; nop: bigint; dat: bigint }>>(Prisma.sql`
       SELECT to_char(s.created_at + interval '7 hours', 'YYYY-MM-DD') AS d,
              COUNT(*)::bigint AS nop,
              COUNT(*) FILTER (WHERE s.accepted)::bigint AS dat
       FROM code_submissions s JOIN code_exercises e ON e.id = s.exercise_id
-      WHERE s.user_id = ${userId} AND e.track_id IN (${Prisma.join(trackIds)})
+      WHERE s.user_id = ${userId} AND s.mode <> ${MODE_DOI_CHIEU} AND e.track_id IN (${Prisma.join(trackIds)})
         AND s.created_at + interval '7 hours' >= ${tuNgay}::date
       GROUP BY 1
     `),

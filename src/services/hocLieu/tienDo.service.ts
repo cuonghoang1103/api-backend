@@ -8,6 +8,7 @@
  *   - Giờ học: worklog CT Work + thời lượng việc học đã nộp + việc cá nhân đã xong (theo tuần, giờ VN).
  * Chấm điểm/khuyên ở `tienDo.ts` (thuần, có test). Mọi truy vấn lọc `userId` = người hỏi — không bao giờ đọc người khác.
  */
+import { MODE_DOI_CHIEU } from '../codeLab.cham.js';
 import { prisma } from '../../config/database.js';
 import { config } from '../../config/env.js';
 import { BAI_TINH_TIEN_DO } from '../course/baiKhongTinh.js';
@@ -47,7 +48,7 @@ export async function tinhTienDo(userId: number, bayGio = new Date()): Promise<T
       take: 5000,
     }),
     prisma.codeSubmission.findMany({
-      where: { userId, createdAt: { gte: new Date(bayGio.getTime() - 14 * NGAY) } },
+      where: { userId, mode: { not: MODE_DOI_CHIEU }, createdAt: { gte: new Date(bayGio.getTime() - 14 * NGAY) } },
       select: { accepted: true, createdAt: true, mode: true, exercise: { select: { track: { select: { slug: true, name: true } } } } },
       take: 3000,
     }),

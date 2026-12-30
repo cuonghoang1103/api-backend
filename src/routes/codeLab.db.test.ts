@@ -432,4 +432,23 @@ describe('Code Lab đợt 1 (HTTP + DB thật)', { skip: !RUN ? 'không có CSDL
     assert.equal((await call(admin, '/bulk-import', 'POST', { defaultModuleId: mod.id, exercises: [tay] })).status, 400);
     assert.equal(await soDe(), 1);
   });
+
+  it('đã đối chiếu kết quả: một dòng mỗi bài, không thành đã giải, không lẫn vào lượt nộp; bài có máy chấm thì từ chối', async () => {
+    const mod = await mkModule(ids.pubTrack, `${tag}-doi-chieu`);
+    const ex = await mkEx(mod.id, ids.pubTrack); await prisma.codeExercise.update({ where: { id: ex.id }, data: { gradeKind: 'manual', testsJson: { loai: 'manual' } } });
+    const u = await mkUser('doichieu', false); const P = `/exercises/${ex.id}/doi-chieu`;
+    assert.equal((await call(null, P)).status, 401); assert.equal((await call(null, P, 'PUT', { dat: 1, tong: 1 })).status, 401); assert.equal((await call(u, P)).data, null);
+    assert.equal((await call(u, P, 'PUT', { dat: 1, tong: 2 })).data.dat, 1); const r = await call(u, P, 'PUT', { dat: 2, tong: 2 }); assert.deepEqual([r.status, r.data.dat, r.data.tong], [200, 2, 2]);
+    const hang = await prisma.codeSubmission.findMany({ where: { userId: u.id, exerciseId: ex.id } }); assert.deepEqual(hang.map((h) => [h.mode, h.accepted, h.passed]), [['doi-chieu', false, 2]]);
+    assert.equal(await prisma.codeProgress.count({ where: { userId: u.id, exerciseId: ex.id } }), 0); assert.deepEqual((await call(u, `/exercises/${ex.id}/submissions`)).data, []); assert.deepEqual([(await call(u, P)).data.dat, (await call(user, P)).data], [2, null]);
+    for (const b of [{ dat: 3, tong: 2 }, { dat: -1, tong: 2 }, { dat: 1.5, tong: 2 }, { dat: 0, tong: 0 }, { dat: 1, tong: 1e9 }, {}]) assert.equal((await call(u, P, 'PUT', b)).status, 400, JSON.stringify(b));
+    await prisma.codeExercise.update({ where: { id: ex.id }, data: { gradeKind: 'js', testsJson: { loai: 'js', kiem: [{ goi: 'f()', mongDoi: 1 }] } } }); assert.equal((await call(u, P, 'PUT', { dat: 1, tong: 1 })).status, 400);
+    assert.equal((await call(u, `/exercises/${ids.draftTrackExId}/doi-chieu`, 'PUT', { dat: 1, tong: 1 })).status, 404);
+  });
+
+  it('đọc ảnh console: khách bị chặn; tệp đội lốt ảnh và ảnh quá lớn bị từ chối trước khi gọi model', async () => {
+    const gui = async (u: U | null, b: Buffer) => { const f = new FormData(); f.append('anh', new Blob([new Uint8Array(b)], { type: 'image/png' }), 'a.png'); const r = await fetch(`${base}/api/v1/code-lab/doc-anh-console`, { method: 'POST', headers: u ? { Authorization: `Bearer ${u.token}` } : {}, body: f }); return [r.status, ((await r.json()) as { code?: string }).code]; };
+    assert.equal((await gui(null, Buffer.from('x')))[0], 401); assert.deepEqual(await gui(user, Buffer.from('<svg/>')), [400, 'CODELAB_ANH_SAI_LOAI']); assert.deepEqual(await gui(user, Buffer.alloc(5 * 1024 * 1024 + 9)), [413, 'CODELAB_ANH_QUA_LON']);
+    assert.equal(await prisma.interviewLLMCallLog.count({ where: { userId: user.id } }), 0);
+  });
 });

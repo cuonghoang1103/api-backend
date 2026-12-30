@@ -85,7 +85,7 @@ export const ds = [
     lyDo: [
       ['In cd "../../Bao cao", the first .. reaches api and the second reaches its parent. The quotes keep Bao cao together as one name.', 'Trong cd "../../Bao cao", .. đầu tiên lên api, .. thứ hai lên thư mục cha của api. Nháy kép giữ Bao cao thành một tên.'],
       ['cd "../Bao cao" goes up only once and looks inside api.', 'cd "../Bao cao" chỉ lên một cấp rồi tìm bên trong api.'],
-      ['cd ../../Bao cao splits the path into ../../Bao and cao at the space.', 'cd ../../Bao cao tách đường dẫn thành ../../Bao và cao ở dấu cách.'],
+      ['cd ../../Bao cao splits the path into ../../Bao and cao at the space. Bash on Linux then says too many arguments. The older Bash on macOS says No such file or directory. Same cause, two messages.', 'cd ../../Bao cao tách đường dẫn thành ../../Bao và cao ở dấu cách. Bash trên Linux báo too many arguments. Bash đời cũ có sẵn trên macOS báo No such file or directory. Cùng một nguyên nhân, hai câu báo lỗi.'],
       ['cd "./Bao cao" keeps the name intact but looks inside src. The dot means the current folder.', 'cd "./Bao cao" giữ nguyên tên nhưng lại tìm bên trong src. Dấu chấm chỉ thư mục hiện tại.'],
     ],
   },

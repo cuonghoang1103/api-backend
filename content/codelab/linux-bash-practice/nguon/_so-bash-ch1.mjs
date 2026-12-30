@@ -32,7 +32,9 @@ function soBash(de, thuMuc) {
     if (kq.error) throw kq.error;
     if (loi) {
       assert.ok(kq.status > 0, lenh + '\n' + kq.stderr);
-      const thongBao = lenh === 'cd start' ? /Not a directory/ : /No such file or directory/;
+      const thongBao = lenh === 'cd start' ? /Not a directory/
+        : lenh === 'cd ../../Bao cao' ? /No such file or directory|too many arguments/ // macOS Bash 3.2 | Linux Bash 4.4+
+          : /No such file or directory/;
       assert.match(kq.stderr, thongBao, lenh);
     } else {
       assert.equal(kq.status, 0, lenh + '\n' + kq.stderr);

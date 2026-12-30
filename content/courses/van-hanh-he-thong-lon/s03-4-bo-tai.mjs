@@ -1,4 +1,4 @@
-import { bai } from './s03-bai.mjs';
+import { bai, code, source } from './s03-bai.mjs';
 
 export default bai({
   slug: 'vhl-3-4-bo-tai',
@@ -14,6 +14,11 @@ core_on_time 18 core_late 0 core_503 12
 lean 503 4 peak_wait 0 extra_done 0
 core_on_time 26 core_late 0 core_503 4
 `,
+  real: { file: 'dong-thoi.mjs', output: `
+cap 20 peak 20 503 0 active 0
+cap 4 peak 4 503 16 active 0
+`,
+  },
   en: `
 <p class="lead">The booking page shows a spinning circle. A student has been waiting long enough to walk across the hall and ask the technician to put her name down by hand. On the engineer's screen every request is still running. There are no errors yet. When the browser finally gives up, a long list of successful writes appears in the log.</p>
 <p>That afternoon the technician has to reconcile the handwritten list with bookings made after people thought they had failed. In this lesson you'll measure how often a service finishes in time to be useful, choose a limit for one machine and decide which work to drop first. You'll also see why answering quickly with an error can be a poor outcome if you refuse the wrong people.</p>
@@ -51,6 +56,15 @@ core_on_time 26 core_late 0 core_503 4
 <p>In the lean run, six core jobs start at tick zero. At tick one all six are still running, leaving four slots. Two new requests get refused. At tick two the first six finish and the pattern starts again. Over five ticks the machine finishes 6 + 4 + 6 + 4 + 6 = 26 core requests in time. The other four get a quick refusal. Seventy optional jobs were never submitted, so they appear in neither the completion count nor the 503 count.</p>
 <p>Notice how much the answer depends on the definition of success. If you computed latency only for admitted work, every core response in the last three runs would look good. The five, seven, eighteen and twenty-six successes all need the same denominator of thirty.</p>
 
+<h3>Putting it into a real system</h3>
+<p>For this test the work waits behind a barrier until all twenty calls arrive. That gives us a repeatable overlap. In a live handler you would replace the barrier with the actual work and keep the check and the release in place.</p>
+<p>Save the whole block as one file and run it with Node 22 or later. The helper opens an ephemeral port on 127.0.0.1, sends requests and closes the server in a finally block. The output below matched on three runs here with Node 26.8.1.</p>
+<!-- real -->
+<p>With four slots the peak falls from twenty to four. Sixteen clients get 503 and the final count returns to zero. Try throwing an error inside the work and check that the slot still comes back. In production handle the error before returning from the request handler.</p>
+<p>The following Spring Boot configuration for Resilience4j is a reference example and was not run here.</p>
+${code('yaml',source('suc-may.yml'))}
+<p>Attach the named Bulkhead and RateLimiter to the booking method through the Spring proxy. The first allows four simultaneous calls, the second allows ten starts per second-long refresh period. Zero wait means immediate refusal. Map exhaustion to a response appropriate to the scope. Run a burst against one instance and check both the active count and the rate of starts. These limits are local to the instance.</p>
+<p>Envoy also has an experimental adaptive concurrency filter that adjusts the limit using latency measurements. Its overload manager can react to resource pressure. Test the fixed limit first so that you have a baseline for comparison.</p>
 <h3>Common mistakes in the first rollout</h3>
 <p>Someone sets the limit at the number of database connections, assuming every request needs one. A report may take several connections in parallel. Another route may spend most of its time waiting for an external service. Start with a measured limit per class of work, then watch actual resource use at the busiest stage. Include the connection pool's own waiting time in the trace.</p>
 <p>Another team sees a low average response time after enabling early refusal. Fast 503s now dominate the average. Keep separate latency distributions for successful work and refusals, and track the fraction of all attempts that got a useful response before the deadline. The <a href="/courses/observability-monitoring/learn?lessonSlug=obs-4-2-trung-binh-noi-doi">Observability lesson on averages</a> has a worked example of this kind of measurement trap.</p>
@@ -76,7 +90,7 @@ core_on_time 26 core_late 0 core_503 4
 <details><summary>Answer</summary><p>A has used little capacity and has no side effect. B already changed state. C needs reconciliation before another attempt.</p></details>
 <p>3. Why does priority leave twelve core requests refused? A. Their deadlines are shorter than service time. B. The queue is unlimited. C. Earlier jobs still occupy slots.</p>
 <details><summary>Answer</summary><p>C follows from the two- and four-tick durations. A is false because two ticks fit within four. B describes the wait policy.</p></details>
-<p>4. What should stay active in a reduced page? A. The attendance chart. B. The booking confirmation check. C. The large photo.</p>
+<p>4. What should stay active in a reduced page? A. The attendance chart. B. Confirmations. C. The large photo.</p>
 <details><summary>Answer</summary><p>B protects the promise to the student. A and C are useful extras that can be omitted in this example.</p></details>
 
 <h3>Interview practice</h3>
@@ -123,6 +137,15 @@ core_on_time 26 core_late 0 core_503 4
 <p>Ở lần bỏ việc phụ, giây 0 có sáu việc lõi bắt đầu. Giây 1 cả sáu vẫn đang chạy, chỉ còn bốn chỗ nên hai lượt mới bị từ chối. Giây 2 sáu việc đầu xong, cứ thế lặp lại. Qua năm vòng, máy hoàn thành kịp 6 + 4 + 6 + 4 + 6 = 26 lượt. Bốn lượt kia được trả lời từ chối ngay. Bảy mươi lượt phụ chưa từng gửi nên không xuất hiện trong số đã làm hay số 503.</p>
 <p>Nếu chỉ tính độ trễ của phần được nhận, cả ba cách cuối đều có vẻ phục vụ việc lõi rất tốt. Muốn biết người dùng được lợi bao nhiêu, bạn phải đặt năm, bảy, mười tám và hai mươi sáu lượt thành công trên cùng mẫu số ba mươi.</p>
 
+<h3>Đưa vào hệ thống thật</h3>
+<p>Trong phép thử, công việc đợi đến khi đủ hai mươi yêu cầu cùng tới. Nhờ vậy ta tái hiện được lúc các lượt chồng nhau. Trong dịch vụ thật, thay phần đợi bằng việc cần làm, giữ bước kiểm tra và trả chỗ.</p>
+<p>Lưu nguyên khối mã vào một tệp, chạy bằng Node 22 trở lên. Hàm dùng chung mở cổng tạm trên 127.0.0.1, gửi yêu cầu rồi đóng máy chủ trong finally. Mình chạy ba lần với Node 26.8.1 đều ra kết quả dưới đây.</p>
+<!-- real -->
+<p>Với bốn chỗ, đỉnh giảm từ hai mươi xuống bốn. Mười sáu người nhận 503, cuối cùng số việc đang chạy về không. Hãy thử gây lỗi trong phần xử lý và xem chỗ có được trả không. Khi chạy thật, nhớ xử lý lỗi trước khi thoát hàm nhận yêu cầu.</p>
+<p>Đoạn Spring Boot dùng Resilience4j dưới đây là cấu hình tham khảo, chưa chạy ở đây.</p>
+${code('yaml',source('suc-may.yml'))}
+<p>Gắn Bulkhead và RateLimiter cùng tên vào phương thức đặt phòng qua proxy của Spring. Cái đầu cho chạy đồng thời bốn lượt, cái sau cho bắt đầu mười lượt mỗi chu kỳ một giây. Đợi bằng không nghĩa là từ chối ngay. Chọn mã trả về theo phạm vi bị quá tải. Gửi một đợt vào một máy rồi kiểm số đang chạy và nhịp bắt đầu. Giới hạn này tính riêng từng máy.</p>
+<p>Envoy còn có bộ lọc tự chỉnh giới hạn đồng thời theo độ trễ (adaptive concurrency filter), tài liệu ghi là thử nghiệm. Bộ quản lý quá tải (overload manager) có thể phản ứng khi tài nguyên căng. Hãy đo với giới hạn cố định trước để có mốc so sánh.</p>
 <h3>Lỗi hay gặp khi đưa lên hệ thống thật</h3>
 <p>Có người đặt trần bằng số kết nối cơ sở dữ liệu vì nghĩ mỗi yêu cầu dùng một kết nối. Một báo cáo có thể dùng nhiều kết nối cùng lúc. Đường khác lại dành phần lớn thời gian đợi dịch vụ ngoài. Hãy thử giới hạn theo từng loại việc, theo dõi mức dùng tài nguyên ở khâu bận nhất và tính cả thời gian đợi lấy kết nối.</p>
 <p>Có đội thấy độ trễ trung bình giảm nên nghĩ hệ thống đã khoẻ. Hoá ra các lượt 503 trả nhanh chiếm phần lớn. Bạn tách phân bố độ trễ của lượt thành công và lượt từ chối, rồi đếm tỉ lệ được trả lời hữu ích đúng hạn trên tổng lượt đến. <a href="/courses/observability-monitoring/learn?lessonSlug=obs-4-2-trung-binh-noi-doi">Observability 4.2</a> có phép đo riêng về chuyện số trung bình đánh lừa người xem.</p>
@@ -148,7 +171,7 @@ core_on_time 26 core_late 0 core_503 4
 <details><summary>Đáp án</summary><p>A chưa gây thay đổi và mới dùng ít tài nguyên. B đã đổi trạng thái. C cần đối soát trước khi thử tiếp.</p></details>
 <p>3. Vì sao ưu tiên rồi vẫn có mười hai lượt lõi bị từ chối? A. Hạn ngắn hơn thời gian làm. B. Hàng đợi vô hạn. C. Việc trước vẫn chiếm chỗ.</p>
 <details><summary>Đáp án</summary><p>C đúng vì việc kéo dài hai hoặc bốn vòng. A sai vì hai vòng vẫn kịp hạn bốn vòng. B mô tả cách xếp hàng ban đầu.</p></details>
-<p>4. Trang rút gọn cần giữ phần nào? A. Biểu đồ tham dự. B. Kiểm tra xác nhận đặt phòng. C. Ảnh lớn.</p>
+<p>4. Trang rút gọn cần giữ phần nào? A. Biểu đồ số người tham dự. B. Xác nhận đặt phòng. C. Ảnh lớn.</p>
 <details><summary>Đáp án</summary><p>B giúp bảo đảm lời hứa với sinh viên. A và C là phần phụ có thể bỏ trong ví dụ này.</p></details>
 
 <h3>Trong buổi phỏng vấn</h3>

@@ -3,5 +3,6 @@ import c0 from './s00-what-running-a-big-system-really-means.mjs';
 import c1 from './s01-slis-slos-and-error-budgets-in-daily-ope.mjs';
 import c2 from './s02-capacity-planning-and-cost.mjs';
 import c3 from './s03-surviving-the-peak.mjs';
-const DA = { 0: c0, 1: c1, 2: c2, 3: c3 };
+import c4 from './s04-safe-change.mjs';
+const DA = { 0: c0, 1: c1, 2: c2, 3: c3, 4: c4 };
 export function daSoan(sections) { return sections.map((s, i) => DA[i] ?? s); }

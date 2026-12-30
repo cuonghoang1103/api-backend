@@ -1,4 +1,4 @@
-import { bai } from './s03-bai.mjs';
+import { bai, code, source } from './s03-bai.mjs';
 
 export default bai({
   slug: 'vhl-3-3-hang-doi-dem',
@@ -32,6 +32,11 @@ sec 7 pending 4 sold 56
 sold 60 excess 0 peak 24 busy 50 empty 10 repeat 20
 last_notice_sec 8 longest_wait 2
 `,
+  real: { file: 'giu-cho.mjs', output: `
+guarded false held 12 left -7 retry 200
+guarded true held 5 left 0 retry 200
+`,
+  },
   en: `
 <p class="lead">On Monday morning a technician prints the attendance sheet for a workshop with sixty seats. There are seventy-two names. The booking service sent every student a confirmation, and the worker that sent those messages has a clean log. The technician asks which twelve students should stay home. Nobody on the engineering team wants to answer that question.</p>
 <p>You'll build a small model of the booking desk and find the decision that lets it promise too many seats. Then you'll work out how much work the desk can safely accept, how to keep track of a reservation across a crash and what to tell someone who is still waiting.</p>
@@ -70,6 +75,16 @@ last_notice_sec 8 longest_wait 2
 <p>In the protected run, the first batch fills the tray with 24 forms. Eight go through, leaving sixteen. The next two batches can each add eight more. By the end of second 2, the desk has accepted 24 + 8 + 8 = 40 jobs. Of the ninety first arrivals, fifty hit the queue limit. At second 6, twenty seats remain. Twenty of the new arrivals get a hold and ten hear that the workshop is full.</p>
 <p>The last notice goes out at second 8 instead of second 14. The longest wait drops from nine ticks to two. The twenty repeats in the summary refer to calls for requests already accepted. In another run, a repeat of a refused call can count as another refusal. These counters measure calls, and the <code>sold</code> count measures distinct people.</p>
 
+<h3>Putting it into a real system</h3>
+<p>Here the five seats belong to a single process. Twelve people submit together. The check, decrement and record happen without yielding to another callback. Ask for the winning hold again after the stock reaches zero.</p>
+<p>Save the whole block as one file and run it with Node 22 or later. The helper opens an ephemeral port on 127.0.0.1, sends requests and closes the server in a finally block. The output below matched on three runs here with Node 26.8.1.</p>
+<!-- real -->
+<p>The first run goes seven seats below zero. The protected run stops at five and the repeated request still gets 200. This order of checks matters. If you check stock first, the person who got the last seat can hear “sold out” on retry.</p>
+<p>For several processes, put the decision where they share state. In this Lua script the first key holds the free count and the second identifies the request. On a Redis cluster both keys must belong to the same slot. I tested with one seat, asking for A, A and B. The replies were 1, 2 and 0, and the remaining count was zero.</p>
+${code('lua', source('giu-cho.lua'))}
+<p>This is the admission step only. Give the hold a deadline and release it through a separate atomic transition that returns the seat exactly once. Expiring the key alone would lose the seat.</p>
+<p>In PostgreSQL, bind the stock row ID and requested quantity in that order. The condition and subtraction happen in one statement. On a test row with one seat, my first call returned zero remaining and the second returned no row. Keep the request record in the same transaction and check the number of returned rows before confirming.</p>
+${code('sql', source('giu-cho.sql'))}
 <h3>Common mistakes after the first successful test</h3>
 <p>A worker writes the booking and crashes before acknowledging the message. The queue offers the job again. If the new worker simply sends another confirmation, the student may think there are two bookings. Look up the final state by request reference, make the write safe to repeat and keep a separate record of notification delivery. You'll study the consumer side in <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Kafka 4.2</a>.</p>
 <p>Another team treats an email failure as a booking failure and gives the seat away. A student can now have a valid receipt and no seat. The status page should read the booking record. Retry the notification independently and give support a way to find the decision using the receipt.</p>
@@ -89,14 +104,14 @@ last_notice_sec 8 longest_wait 2
 <p><strong>LabFlow.</strong> Choose a room and produce a short test plan for two requests competing for its last place. Include a restart between recording the reservation and notifying the student. Use the status page, the durable record and the count of live holds as evidence.</p>
 
 <h3>Test your decisions</h3>
-<p>1. There are 57 bookings and two live holds for sixty seats. How many more holds can you grant? A. Three. B. One. C. Two.</p>
-<details><summary>Answer</summary><p>B leaves the total at sixty. A ignores the existing holds. C takes the number already held as the number free.</p></details>
-<p>2. A 202 receipt arrives. What can the student conclude? A. The seat is confirmed. B. The email went out. C. The request was accepted for processing.</p>
+<p>1. There are 57 bookings and two live holds for sixty seats. How many more holds can you grant? A. One. B. Three. C. Two.</p>
+<details><summary>Answer</summary><p>A leaves the total at sixty. B ignores the existing holds. C takes the number already held as the number free.</p></details>
+<p>2. A 202 receipt arrives. What can the student conclude? A. The booking is fully confirmed. B. The email went out. C. Processing is pending.</p>
 <details><summary>Answer</summary><p>C describes the response. A needs the final booking decision. B depends on a separate delivery step.</p></details>
-<p>3. The queue grows by 22 jobs each second. Which action slows the growth? A. Reduce admissions. B. Raise the queue limit. C. Extend the email timeout.</p>
-<details><summary>Answer</summary><p>A reduces the arrival rate. B allows a longer line at the same growth rate. C can keep a worker occupied for longer.</p></details>
-<p>4. A worker crashes after committing a booking. What should its replacement do first? A. Release the seat. B. Check the recorded decision. C. Create a new booking.</p>
-<details><summary>Answer</summary><p>B lets the worker resume safely. A could free a confirmed seat. C risks charging or booking twice.</p></details>
+<p>3. The queue grows by 22 jobs each second. Which action slows the growth? A. Raise the queue limit. B. Reduce admissions. C. Extend the email timeout.</p>
+<details><summary>Answer</summary><p>B reduces the arrival rate. A allows a longer line at the same growth rate. C can keep a worker occupied for longer.</p></details>
+<p>4. A worker crashes after committing a booking. What should its replacement do first? A. Release the seat. B. Create a new booking. C. Check the recorded decision.</p>
+<details><summary>Answer</summary><p>C lets the worker resume safely. A could free a confirmed seat. B risks charging or booking twice.</p></details>
 
 <h3>Interview questions</h3>
 <p><strong>“Does using a queue prevent overselling?”</strong></p>
@@ -143,6 +158,16 @@ last_notice_sec 8 longest_wait 2
 <p>Lần có bảo vệ, nhóm đầu lấp đầy khay với 24 đơn. Làm xong tám đơn còn mười sáu. Hai nhóm sau mỗi nhóm thêm được tám. Hết giây 2 đã nhận 24 + 8 + 8 = 40 đơn. Trong chín mươi người đầu, năm mươi người gặp giới hạn hàng đợi. Đến giây 6 còn hai mươi chỗ. Hai mươi người mới được giữ chỗ, mười người nghe báo hết chỗ.</p>
 <p>Thông báo cuối đi ở giây 8 thay vì giây 14. Thời gian đợi dài nhất giảm từ chín vòng xuống hai. Hai mươi lượt trùng trong bảng là lượt gửi lại của người đã được nhận. Nếu người bị từ chối gửi lại, hệ thống có thể đếm thêm một lần từ chối. Các cột ấy đếm lượt gọi, còn <code>sold</code> đếm người riêng biệt.</p>
 
+<h3>Đưa vào hệ thống thật</h3>
+<p>Ở đây năm ghế thuộc một tiến trình. Mười hai người gửi cùng lúc. Từ lúc kiểm tra tới lúc trừ và ghi chỗ, mã không nhường lượt cho hàm khác. Khi hết ghế, người đã được giữ chỗ thử gửi lại.</p>
+<p>Lưu nguyên khối mã vào một tệp, chạy bằng Node 22 trở lên. Hàm dùng chung mở cổng tạm trên 127.0.0.1, gửi yêu cầu rồi đóng máy chủ trong finally. Mình chạy ba lần với Node 26.8.1 đều ra kết quả dưới đây.</p>
+<!-- real -->
+<p>Lần đầu âm bảy ghế. Lần có kiểm tra dừng ở năm và lượt gửi lại vẫn nhận 200. Thứ tự kiểm tra quan trọng lắm. Nếu xem tồn kho trước, người vừa lấy ghế cuối có thể nghe báo hết chỗ khi hỏi lại.</p>
+<p>Nhiều tiến trình thì đưa quyết định về nơi dùng chung dữ liệu. Trong Lua, khoá đầu giữ số còn trống, khoá thứ hai nhận diện yêu cầu. Với Redis Cluster, hai khoá phải cùng ô phân vùng (slot). Mình thử trên Redis với một ghế, lần lượt hỏi A, A rồi B. Kết quả là 1, 2 và 0, số còn lại bằng không.</p>
+${code('lua', source('giu-cho.lua'))}
+<p>Đây mới là bước nhận. Bạn cần đặt hạn giữ và có thao tác nguyên tử riêng để trả ghế đúng một lần. Chỉ cho khoá hết hạn thì ghế sẽ mất luôn.</p>
+<p>Với PostgreSQL, truyền mã dòng tồn kho rồi tới số lượng cần lấy. Cùng một lệnh vừa kiểm tra vừa trừ. Mình thử với một ghế, lần đầu trả về số còn lại là 0, lần sau không trả dòng nào. Ghi mã yêu cầu trong cùng giao dịch và kiểm số dòng trả về trước khi xác nhận.</p>
+${code('sql', source('giu-cho.sql'))}
 <h3>Lỗi hay gặp sau lần thử thành công đầu tiên</h3>
 <p>Worker ghi xong lượt đặt rồi chết trước khi báo cho hàng đợi biết đã làm xong. Hàng đợi giao lại đơn ấy. Nếu worker mới gửi thêm thư xác nhận, sinh viên có thể tưởng mình đặt hai lần. Hãy tra trạng thái cuối theo mã yêu cầu, bảo đảm ghi lại vẫn chỉ có một lượt đặt và theo dõi việc gửi thông báo riêng. Bạn sẽ học kỹ phần nhận việc ở <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Kafka 4.2</a>.</p>
 <p>Có đội thấy gửi thư lỗi thì nghĩ đặt phòng thất bại, đem ghế bán cho người khác. Vậy là sinh viên có biên nhận hợp lệ mà mất ghế. Trang tra cứu cần đọc bản ghi đặt phòng. Bạn thử gửi lại thư riêng và cho bên hỗ trợ cách tìm kết quả theo mã biên nhận.</p>
@@ -162,14 +187,14 @@ last_notice_sec 8 longest_wait 2
 <p><strong>Áp vào LabFlow.</strong> Chọn một phòng, viết kế hoạch thử hai yêu cầu tranh ghế cuối. Có một lần khởi động lại giữa lúc ghi lượt giữ và lúc báo cho sinh viên. Gợi ý là lấy bằng chứng từ trang trạng thái, bản ghi bền vững và số lượt giữ còn hiệu lực.</p>
 
 <h3>Tự kiểm tra</h3>
-<p>1. Phòng sáu mươi ghế đã xác nhận 57 và đang giữ hai. Còn cấp thêm được bao nhiêu lượt giữ? A. Ba. B. Một. C. Hai.</p>
-<details><summary>Đáp án</summary><p>B đưa tổng lên đúng sáu mươi. A bỏ qua lượt đang giữ. C lấy số đang giữ làm số còn trống.</p></details>
-<p>2. Nhận biên nhận 202, sinh viên biết điều gì? A. Đã chắc chắn có ghế. B. Thư đã gửi. C. Yêu cầu đã được tiếp nhận để xử lý.</p>
+<p>1. Phòng sáu mươi ghế đã xác nhận 57 và đang giữ hai. Còn cấp thêm được bao nhiêu lượt giữ? A. Một. B. Ba. C. Hai.</p>
+<details><summary>Đáp án</summary><p>A đưa tổng lên đúng sáu mươi. B bỏ qua lượt đang giữ. C lấy số đang giữ làm số còn trống.</p></details>
+<p>2. Nhận biên nhận 202, sinh viên biết điều gì? A. Đã có xác nhận đặt ghế thành công. B. Thư đã gửi. C. Đã nhận để xử lý.</p>
 <details><summary>Đáp án</summary><p>C đúng với ý nghĩa của phản hồi. A cần quyết định cuối cùng. B còn phụ thuộc bước gửi thư riêng.</p></details>
-<p>3. Hàng tăng 22 đơn mỗi giây. Làm gì để hàng tăng chậm lại? A. Giảm lượt nhận mới. B. Nới trần hàng đợi. C. Tăng giờ chờ gửi thư.</p>
-<details><summary>Đáp án</summary><p>A giảm tốc độ việc tới. B cho hàng dài thêm với tốc độ cũ. C có thể giữ worker bận lâu hơn.</p></details>
-<p>4. Worker chết sau khi ghi đơn. Worker thay thế nên làm gì trước? A. Trả ghế. B. Tra quyết định đã ghi. C. Tạo đơn mới.</p>
-<details><summary>Đáp án</summary><p>B giúp tiếp tục đúng việc. A có thể trả nhầm ghế đã xác nhận. C có nguy cơ đặt hoặc thu tiền hai lần.</p></details>
+<p>3. Hàng tăng 22 đơn mỗi giây. Làm gì để hàng tăng chậm lại? A. Nới trần hàng đợi. B. Giảm lượt nhận mới. C. Tăng giờ chờ gửi thư.</p>
+<details><summary>Đáp án</summary><p>B giảm tốc độ việc tới. A cho hàng dài thêm với tốc độ cũ. C có thể giữ worker bận lâu hơn.</p></details>
+<p>4. Worker chết sau khi ghi đơn. Worker thay thế nên làm gì trước? A. Trả ghế. B. Tạo đơn mới. C. Tra quyết định đã ghi.</p>
+<details><summary>Đáp án</summary><p>C giúp tiếp tục đúng việc. A có thể trả nhầm ghế đã xác nhận. B có nguy cơ đặt hoặc thu tiền hai lần.</p></details>
 
 <h3>Hai câu lúc phỏng vấn</h3>
 <p><strong>“Dùng hàng đợi có tránh được bán quá số ghế không?”</strong></p>

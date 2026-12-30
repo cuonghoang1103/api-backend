@@ -39,6 +39,14 @@ sec demand nodes cold served refused
 7 576 8 0 576 0
 peak 657 served 4843 refused 0 cold 20
 `,
+  real: { file: 'san-sang.mjs', output: `
+before 503
+started 503
+MISS
+HIT
+admit 200
+`,
+  },
   en: `
 <p class="lead">The registration rehearsal went well on Friday. On Monday the first students get a busy message at 08:00. Four additional machines are starting up, just as the plan says. Someone changed the opening time from 08:15 to 08:00 and the scheduled job is still using the original timetable. By the time the machines are ready, most of the students who needed them have left.</p>
 <p>For the next opening you'll own a plan that another engineer can run. You'll turn a forecast into a rehearsal, decide when to start machines and warm the cache, practise a decision to slow admissions and write a short report showing how far the actual peak was from the forecast.</p>
@@ -85,6 +93,12 @@ date → rehearsal → freeze → ready + warm → admit slowly → reconcile
 <p>Use one shared channel for decisions and keep a second way to reach the operator. The <strong>war room</strong> is where the team shares the current situation and agrees on action. The full incident procedure belongs in <a href="/courses/incident-response/learn?lessonSlug=ir-5-2-phong-chien">Incident Response 5.2</a>. For this rehearsal, practise a single exchange. The booking engineer reports the oldest job's age, the decision maker orders a lower admission rate and the operator confirms the new rate and time.</p>
 <p>Before opening, ask for a clear answer on ready capacity, current inventory and the ability to slow entry. Agree on the action if any check fails. If a seat count is inconsistent, hold the opening while the team reconciles it. If only the optional chart is slow, the owner can disable it and repeat the booking check.</p>
 
+<h3>Putting it into a real system</h3>
+<p>Make the opening check prove something the student needs. In this example the timetable must be ready and the public room card must be warm. The test starts the service, reads the card twice and checks its version before giving the go-ahead.</p>
+<p>Save the whole block as one file and run it with Node 22 or later. The helper opens an ephemeral port on 127.0.0.1, sends requests and closes the server in a finally block. The output below matched on three runs here with Node 26.8.1.</p>
+<!-- real -->
+<p>Both the initial check and the check after startup return 503. The first fetch fills the cache, the second finds the copy, and the next readiness check returns 200. The flags are local test fixtures. In practice check each serving location and use a sample of the pages that matter most. A single warm card cannot certify the whole site.</p>
+<p>Write the opening time beside the result. If the date changes, rerun the check near the new time. Keep an independent test of booking and stock alongside it. A warm read path tells you very little about the first write.</p>
 <h3>Common mistakes after the crowd leaves</h3>
 <p>Someone sees new arrivals fall and immediately removes the extra machines. The workers are still clearing the line, and the next group of students is checking results. Keep capacity until the backlog and status traffic have returned to agreed levels. Then remove it in steps and check the service after each step.</p>
 <p>Another team compares an hourly forecast with the busiest second. Put forecast and actual on the same time scale and use the same definitions. Record how many requests were refused before reaching the origin. A quiet origin could mean the waiting room worked well, or that nobody was allowed inside.</p>
@@ -105,12 +119,12 @@ date → rehearsal → freeze → ready + warm → admit slowly → reconcile
 <h3>Check the plan</h3>
 <p>1. What time should you count back from for timetable capacity? A. The first public link. B. The last booking deadline. C. The end of the freeze.</p>
 <details><summary>Answer</summary><p>A is when browsing can begin. B and C come after the demand has already arrived.</p></details>
-<p>2. Why did eight ready machines still refuse 178 requests? A. They were still starting. B. Cold fetches used the budget. C. The queue expired.</p>
-<details><summary>Answer</summary><p>B accounts for the extra work. A contradicts readiness. C cannot occur because the model has no queue.</p></details>
-<p>3. What should stop an opening? A. A missing optional chart. B. A different photo. C. Unexplained inventory inconsistency.</p>
-<details><summary>Answer</summary><p>C threatens the booking promise. A and B can be handled separately if they leave the core journey intact.</p></details>
-<p>4. Which comparison is fair? A. Hourly average against peak second. B. Forecast and observed arrivals per second. C. Successful writes against all page reads.</p>
-<details><summary>Answer</summary><p>B compares like quantities. A mixes windows. C mixes operations and outcomes.</p></details>
+<p>2. Why did eight ready machines still refuse 178 requests? A. They were still starting. B. The queue expired. C. Cold fetches.</p>
+<details><summary>Answer</summary><p>C accounts for the extra work. A contradicts readiness. B cannot occur because the model has no queue.</p></details>
+<p>3. What should stop an opening? A. A missing optional chart. B. A stock mismatch. C. A different photo.</p>
+<details><summary>Answer</summary><p>B threatens the booking promise. A and C can be handled separately if they leave the core journey intact.</p></details>
+<p>4. Which comparison is fair? A. Forecast and observed arrivals per second. B. Hourly average against peak second. C. Successful writes against all page reads.</p>
+<details><summary>Answer</summary><p>A compares like quantities. B mixes windows. C mixes operations and outcomes.</p></details>
 
 <h3>Interview practice</h3>
 <p><strong>“How would you know that the rehearsal was worth doing?”</strong></p>
@@ -166,6 +180,12 @@ chốt giờ → diễn tập → đóng băng → máy sẵn sàng → mở t�
 <p>Dùng một kênh chung để ghi quyết định và có cách thứ hai để gọi người trực. Phòng chiến sự (war room) là nơi cả đội cùng nắm tình hình và thống nhất hành động. Quy trình đầy đủ đã có ở <a href="/courses/incident-response/learn?lessonSlug=ir-5-2-phong-chien">Incident Response 5.2</a>. Trong lần diễn tập này, hãy tập một cuộc trao đổi. Người lo đặt phòng báo tuổi đơn cũ nhất, người có quyền quyết định yêu cầu giảm lượt vào, người trực xác nhận tốc độ mới và giờ đổi.</p>
 <p>Trước khi mở, hỏi rõ số máy sẵn sàng, số ghế hiện có và khả năng giảm lượt vào. Thống nhất cách xử lý nếu một mục không đạt. Nếu số ghế lệch chưa rõ lý do, hoãn mở để đối soát. Nếu chỉ biểu đồ phụ chậm, người phụ trách có thể tắt rồi thử đặt phòng lại.</p>
 
+<h3>Đưa vào hệ thống thật</h3>
+<p>Để kiểm trước giờ mở, bạn thử đúng việc sinh viên sắp làm. Trong ví dụ này, trang lịch phải sẵn sàng và mô tả phòng công khai đã được làm nóng. Mã khởi động dịch vụ, đọc hai lần và kiểm phiên bản trước khi cho mở.</p>
+<p>Lưu nguyên khối mã vào một tệp, chạy bằng Node 22 trở lên. Hàm dùng chung mở cổng tạm trên 127.0.0.1, gửi yêu cầu rồi đóng máy chủ trong finally. Mình chạy ba lần với Node 26.8.1 đều ra kết quả dưới đây.</p>
+<!-- real -->
+<p>Lần đầu và lần ngay sau khi khởi động đều trả 503. Lượt đọc đầu điền bộ đệm, lượt thứ hai lấy được bản lưu, lần kiểm tiếp theo trả 200. Hai biến trong mã chỉ đại diện cho trạng thái thử. Ngoài đời, hãy kiểm từng điểm phục vụ với một nhóm trang quan trọng. Một phòng đã nóng chưa đủ để kết luận cả trang sẵn sàng.</p>
+<p>Ghi giờ mở cạnh kết quả. Nếu đổi lịch, chạy lại phép kiểm gần giờ mới. Thử riêng việc đặt và kiểm tồn kho. Đường đọc đã nóng vẫn cho biết rất ít về lệnh ghi đầu tiên.</p>
 <h3>Lỗi hay gặp sau lúc hết đông</h3>
 <p>Thấy lượt mới giảm, có người tắt ngay máy bổ sung. Worker vẫn đang xử lý hàng đợi và nhóm sinh viên tiếp theo đang tra kết quả. Giữ máy tới khi lượng việc tồn và lượt tra về mức đã thống nhất. Sau đó giảm từng bước, kiểm tra sau mỗi bước.</p>
 <p>Có đội so dự báo trung bình giờ với giây đông nhất. Hãy dùng cùng khoảng đo và cách đếm. Ghi cả lượt bị từ chối trước khi tới máy gốc. Máy gốc yên ắng có thể do phòng chờ làm tốt, cũng có thể vì chẳng ai được vào.</p>
@@ -186,12 +206,12 @@ chốt giờ → diễn tập → đóng băng → máy sẵn sàng → mở t�
 <h3>Tự kiểm tra</h3>
 <p>1. Nên đếm ngược từ mốc nào để chuẩn bị máy phục vụ lịch? A. Lúc công bố đường dẫn. B. Hạn đặt cuối. C. Lúc hết đóng băng.</p>
 <details><summary>Đáp án</summary><p>A là lúc người xem có thể bắt đầu vào. B và C đều tới sau khi tải đã xuất hiện.</p></details>
-<p>2. Vì sao đủ tám máy vẫn từ chối 178 lượt? A. Máy còn khởi động. B. Lấy dữ liệu chưa có tốn sức. C. Hàng đợi hết hạn.</p>
-<details><summary>Đáp án</summary><p>B giải thích phần việc tăng thêm. A trái với việc máy đã sẵn sàng. C không xảy ra vì mô hình không có hàng đợi.</p></details>
-<p>3. Khi nào nên hoãn mở? A. Thiếu biểu đồ phụ. B. Ảnh phòng khác trước. C. Số ghế lệch chưa rõ lý do.</p>
-<details><summary>Đáp án</summary><p>C đe doạ cam kết đặt chỗ. A và B có thể xử lý riêng nếu hành trình chính vẫn hoạt động đúng.</p></details>
-<p>4. So sánh nào hợp lý? A. Trung bình giờ với giây đông nhất. B. Dự báo và lượt đến quan sát theo giây. C. Lượt ghi thành công với mọi lượt đọc trang.</p>
-<details><summary>Đáp án</summary><p>B dùng cùng đại lượng. A trộn khoảng đo. C trộn hai thao tác và kết quả khác nhau.</p></details>
+<p>2. Vì sao đủ tám máy vẫn từ chối 178 lượt? A. Các máy vẫn đang khởi động. B. Hàng đợi hết hạn. C. Bộ đệm còn lạnh.</p>
+<details><summary>Đáp án</summary><p>C giải thích phần việc tăng thêm. A trái với việc máy đã sẵn sàng. B không xảy ra vì mô hình không có hàng đợi.</p></details>
+<p>3. Khi nào nên hoãn mở? A. Thiếu biểu đồ phụ. B. Số ghế lệch. C. Ảnh phòng khác trước.</p>
+<details><summary>Đáp án</summary><p>B đe doạ cam kết đặt chỗ. A và C có thể xử lý riêng nếu hành trình chính vẫn hoạt động đúng.</p></details>
+<p>4. So sánh nào hợp lý? A. Dự báo và lượt đến quan sát theo giây. B. Trung bình giờ với giây đông nhất. C. Lượt ghi thành công với mọi lượt đọc trang.</p>
+<details><summary>Đáp án</summary><p>A dùng cùng đại lượng. B trộn khoảng đo. C trộn hai thao tác và kết quả khác nhau.</p></details>
 
 <h3>Trong buổi phỏng vấn</h3>
 <p><strong>“Làm sao biết buổi diễn tập đáng công?”</strong></p>

@@ -1,4 +1,4 @@
-import { bai } from './s03-bai.mjs';
+import { bai, code, source } from './s03-bai.mjs';
 
 export default bai({
   slug: 'vhl-3-2-chan-cua',
@@ -20,6 +20,11 @@ merged 2400 still_waiting 0
 ip allowed 20 keys 1
 account allowed 40 keys 40
 `,
+  real: { file: 'gioi-han.mjs', output: `
+account false writes 1 429 39
+account true writes 10 429 30
+`,
+  },
   en: `
 <p class="lead">At 7:55, five minutes before room booking opens, a lecturer puts the registration link on the projector. Everyone in the hall follows it. The first twenty students see the timetable. The rest get a message saying they're making too many requests. Downstairs, the engineer who set the limit can see a single address making hundreds of calls.</p>
 <p>By the end of this lesson you'll be able to trace a page through four caches, decide which calls deserve a limit of their own, and work out how quickly a waiting room can let people in. You'll also see a case where a queue makes the server do more work and still earns its place.</p>
@@ -57,6 +62,15 @@ account allowed 40 keys 40
 <p>Now compare the two runs with caching. The gate merges 2,400 duplicate entries. It also spreads the twelve room lookups across ten seconds, so the API gets 120 calls. In this model, everyone reads the public card and the gate makes that part more expensive. Its benefit is that the number of people who can move on to a write in any given second is bounded. The script makes no writes. To test the booking service itself, you need the next experiment.</p>
 <p>The last two rows count accepted calls. The IP rule allows twenty calls under one key. The account rule allows forty under forty keys. The order in this example gives the first few people three calls each under the IP rule, so twenty accepted calls represent just seven people.</p>
 
+<h3>Putting it into a real system</h3>
+<p>To reproduce the hall problem, give ten students four attempts each over the same loopback address. The set represents a single short window. The path labels a test student. In production the key comes from the authenticated account.</p>
+<p>Save the whole block as one file and run it with Node 22 or later. The helper opens an ephemeral port on 127.0.0.1, sends requests and closes the server in a finally block. The output below matched on three runs here with Node 26.8.1.</p>
+<!-- real -->
+<p>Only one write gets through under the shared address. With a separate allowance for each student, ten get through and thirty receive 429. The test ends before any reset. For a running service you need expiry and a shared counter if traffic crosses machines.</p>
+<p>The following nginx configuration is a reference example and was not run here.</p>
+${code('nginx', source('cua.conf'))}
+<p>Put the zone definitions in <code>http</code> and the locations in an existing server with a trusted client address and an upstream named <code>app</code>. The first zone counts requests, the second tracks concurrent connections. The burst allows a short rush. By default <code>limit_req</code> rejects with 503. Here both per-client limits return 429. Reserve 503 for the service running out of capacity.</p>
+<p>Only public cards use this cache. The lock lets one request fill a missing entry, and an updating entry can serve a stale copy while another request refreshes it. Check the configuration with <code>nginx -t</code>, then compare upstream calls for one public card and response codes for a burst of bookings. Check that a private response never appears as a shared hit.</p>
 <h3>Common mistakes</h3>
 <p>Someone sees a 99% hit rate and decides the origin is safe. At 100,000 requests per second, the remaining one percent is still 1,000 requests per second. If the missed responses are all expensive searches, even that small fraction may exhaust the service. Break down misses by route and look at the busiest second.</p>
 <p>Another team sends everybody in the waiting room to the application for a position update every second. With 30,000 people waiting, that is 30,000 calls a second before anyone gets in. Serve the waiting page and common progress information at the edge. Keep a person's own ticket private and spread the checks over time.</p>
@@ -76,13 +90,13 @@ account allowed 40 keys 40
 <p><strong>LabFlow.</strong> Draw the route for a room photo, a timetable and a student's own booking. For each, specify where you would allow a copy and how old it may be. Use two test accounts on the same network and include a check for accidental sharing.</p>
 
 <h3>Four decisions to check</h3>
-<p>1. Which response is safe to share across accounts? A. A versioned public photo. B. A private booking list. C. A personalised queue position.</p>
-<details><summary>Answer</summary><p>A is identical for every reader. B reveals personal bookings and C belongs to a particular ticket.</p></details>
-<p>2. A service has room for 90 more writes per second. Each entrant makes three immediately. What initial rate fits? A. 90. B. 30. C. 270.</p>
-<details><summary>Answer</summary><p>B gives 30 × 3 = 90 writes. A would send 270 writes. C multiplies the allowance by the cost instead of dividing it.</p></details>
-<p>3. Why did the gated run make 120 API calls? A. The CDN stopped working. B. Redis lost all its keys. C. The card expired between rounds.</p>
-<details><summary>Answer</summary><p>C explains twelve calls in each of ten rounds. A would raise the file count. B would raise SQL reads, which stayed at twelve.</p></details>
-<p>4. Many accounts share one IP. Which change gives each a chance to submit? A. Limit verified accounts separately. B. Lower the shared limit. C. Count all actions together.</p>
+<p>1. Which response is safe to share across accounts? A. A personalised queue position. B. A private booking list. C. A versioned public photo.</p>
+<details><summary>Answer</summary><p>C is identical for every reader. B reveals personal bookings and A belongs to a particular ticket.</p></details>
+<p>2. A service has room for 90 more writes per second. Each entrant makes three immediately. What initial rate fits? A. 30. B. 90. C. 270.</p>
+<details><summary>Answer</summary><p>A gives 30 × 3 = 90 writes. B would send 270 writes. C multiplies the allowance by the cost instead of dividing it.</p></details>
+<p>3. Why did the gated run make 120 API calls? A. The CDN stopped working. B. The card expired between rounds. C. Redis lost all its keys.</p>
+<details><summary>Answer</summary><p>B explains twelve calls in each of ten rounds. A would raise the file count. C would raise SQL reads, which stayed at twelve.</p></details>
+<p>4. Many accounts share one IP. Which change gives each a chance to submit? A. Limit each account. B. Lower the shared limit. C. Count all actions together.</p>
 <details><summary>Answer</summary><p>A gives each account an allowance. B makes the shared bottleneck tighter. C lets a status check consume the opportunity to submit.</p></details>
 
 <h3>Interview practice</h3>
@@ -129,6 +143,15 @@ account allowed 40 keys 40
 <p>So hai lần có bộ đệm. Phòng chờ gộp được 2.400 lượt xin vào trùng. Nó cũng rải việc hỏi mười hai phòng ra suốt mười giây, thành ra API nhận 120 lượt. Việc đọc tốn công hơn, đổi lại mỗi giây tối đa 120 người có thể đi tiếp tới bước ghi. Sang bài sau bạn mới thử đặt chỗ.</p>
 <p>Hai dòng cuối đếm số yêu cầu được qua. Giới hạn theo IP cho qua hai mươi lượt chung một khoá. Giới hạn theo tài khoản cho qua bốn mươi lượt với bốn mươi khoá. Trong ví dụ này, mấy người đầu gửi liền ba lượt, thành ra hai mươi lượt qua được theo luật IP chỉ thuộc về bảy người.</p>
 
+<h3>Đưa vào hệ thống thật</h3>
+<p>Để dựng lại chuyện ở hội trường, cho mười bạn mỗi người gửi bốn lượt qua cùng địa chỉ cục bộ. Tập hợp trong mã đại diện cho một khoảng đo ngắn. Đường dẫn chỉ dùng để đánh dấu sinh viên thử. Khi chạy thật, lấy khoá từ tài khoản đã xác thực.</p>
+<p>Lưu nguyên khối mã vào một tệp, chạy bằng Node 22 trở lên. Hàm dùng chung mở cổng tạm trên 127.0.0.1, gửi yêu cầu rồi đóng máy chủ trong finally. Mình chạy ba lần với Node 26.8.1 đều ra kết quả dưới đây.</p>
+<!-- real -->
+<p>Dùng chung địa chỉ thì chỉ một lượt ghi qua được. Chia riêng theo sinh viên, mười lượt qua và ba mươi lượt nhận 429. Bài thử kết thúc trước khi đặt lại bộ đếm. Hệ thống chạy liên tục cần hạn dùng và bộ đếm chung nếu có nhiều máy.</p>
+<p>Đoạn nginx dưới đây là cấu hình tham khảo, chưa chạy ở đây.</p>
+${code('nginx', source('cua.conf'))}
+<p>Đặt khai báo vùng trong <code>http</code>, các khối <code>location</code> trong máy chủ đã xác định đúng địa chỉ khách và có dịch vụ phía sau tên <code>app</code>. Vùng đầu đếm lượt, vùng sau đếm kết nối đồng thời. Phần <code>burst</code> cho phép dồn thêm một ít. Mặc định <code>limit_req</code> trả 503 khi từ chối. Ở đây cả hai giới hạn riêng từng khách đều trả 429. Khi cả máy quá tải, dùng 503.</p>
+<p>Chỉ lưu mô tả công khai. Khoá cho một lượt đi lấy bản còn thiếu. Nếu đang cập nhật, tầng này có thể trả bản cũ trong lúc lượt khác lấy bản mới. Kiểm bằng <code>nginx -t</code>, rồi so số lần gọi phía sau cho cùng một phòng và mã trả về lúc đặt dồn. Kiểm tra cả việc dữ liệu riêng có lọt vào bộ đệm chung không.</p>
 <h3>Lỗi hay gặp</h3>
 <p>Thấy tỉ lệ trúng bộ đệm 99%, có người kết luận máy gốc an toàn. Nếu mỗi giây có 100.000 lượt, một phần trăm còn lại vẫn là 1.000 lượt mỗi giây. Chỉ cần các lượt trượt đều là tìm kiếm tốn sức thì máy vẫn có thể đuối. Bạn xem riêng từng đường và tìm giây bận nhất.</p>
 <p>Có đội cho mọi người đang xếp hàng hỏi vị trí mỗi giây một lần, vì nghĩ đó chỉ là một phép đếm. Với 30.000 người chờ, ứng dụng đã nhận 30.000 lượt mỗi giây dù chưa cho ai vào. Bạn đưa trang chờ và thông tin tiến độ chung ra biên, giữ vé riêng của từng người kín đáo và rải thời điểm kiểm tra.</p>
@@ -148,13 +171,13 @@ account allowed 40 keys 40
 <p><strong>Áp vào LabFlow.</strong> Vẽ đường đi của ảnh phòng, lịch học và lượt đặt riêng của một sinh viên. Ghi rõ nơi được giữ bản sao và tuổi tối đa của từng phần. Gợi ý là dùng hai tài khoản thử trên cùng mạng để kiểm tra chuyện trả nhầm dữ liệu.</p>
 
 <h3>Tự kiểm tra</h3>
-<p>1. Nội dung nào có thể dùng chung cho các tài khoản? A. Ảnh công khai có tên theo phiên bản. B. Danh sách phòng đã đặt riêng. C. Vị trí của một người trong hàng.</p>
-<details><summary>Đáp án</summary><p>A giống nhau cho mọi người xem. B lộ lịch riêng, còn C gắn với một vé cụ thể.</p></details>
-<p>2. Dịch vụ còn sức cho 90 lệnh ghi một giây. Mỗi người vào ghi ngay ba lần. Tốc độ nào vừa đủ? A. 90. B. 30. C. 270 người mỗi giây.</p>
-<details><summary>Đáp án</summary><p>B cho 30 × 3 = 90 lệnh. A tạo 270 lệnh. C lấy sức máy nhân với số lệnh mỗi người trong khi phải chia.</p></details>
-<p>3. Vì sao lần có phòng chờ lại có 120 lượt tới API? A. CDN hỏng. B. Redis mất hết khoá. C. Bản mô tả hết hạn giữa các vòng.</p>
-<details><summary>Đáp án</summary><p>C giải thích mười hai lượt trong từng vòng, kéo dài mười vòng. A sẽ làm tăng lượt lấy tệp. B sẽ làm tăng lượt đọc SQL, mà số này vẫn là mười hai.</p></details>
-<p>4. Nhiều tài khoản dùng chung IP. Cách nào cho mỗi người một cơ hội gửi? A. Giới hạn riêng từng tài khoản đã xác thực. B. Hạ trần chung. C. Gộp mọi hành động vào một phần.</p>
+<p>1. Nội dung nào có thể dùng chung cho các tài khoản? A. Vị trí của một người trong hàng. B. Danh sách phòng đã đặt riêng. C. Ảnh công khai có tên theo phiên bản.</p>
+<details><summary>Đáp án</summary><p>C giống nhau cho mọi người xem. B lộ lịch riêng, còn A gắn với một vé cụ thể.</p></details>
+<p>2. Dịch vụ còn sức cho 90 lệnh ghi một giây. Mỗi người vào ghi ngay ba lần. Tốc độ nào vừa đủ? A. 30. B. 90. C. 270 người mỗi giây.</p>
+<details><summary>Đáp án</summary><p>A cho 30 × 3 = 90 lệnh. B tạo 270 lệnh. C lấy sức máy nhân với số lệnh mỗi người trong khi phải chia.</p></details>
+<p>3. Vì sao lần có phòng chờ lại có 120 lượt tới API? A. CDN hỏng. B. Bản mô tả hết hạn giữa các vòng. C. Redis mất hết khoá.</p>
+<details><summary>Đáp án</summary><p>B giải thích mười hai lượt trong từng vòng, kéo dài mười vòng. A sẽ làm tăng lượt lấy tệp. C sẽ làm tăng lượt đọc SQL, mà số này vẫn là mười hai.</p></details>
+<p>4. Nhiều tài khoản dùng chung IP. Cách nào cho mỗi người một cơ hội gửi? A. Tách theo tài khoản. B. Hạ trần chung cho cả mạng. C. Gộp mọi hành động vào một phần.</p>
 <details><summary>Đáp án</summary><p>A cấp lượt riêng cho từng tài khoản. B làm chỗ nghẽn chung hẹp hơn. C khiến một lượt tra trạng thái có thể lấy mất cơ hội gửi yêu cầu.</p></details>
 
 <h3>Trong buổi phỏng vấn</h3>

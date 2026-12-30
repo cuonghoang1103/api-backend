@@ -1,0 +1,12 @@
+resilience4j:
+  bulkhead:
+    instances:
+      booking:
+        maxConcurrentCalls: 4
+        maxWaitDuration: 0ms
+  ratelimiter:
+    instances:
+      booking:
+        limitForPeriod: 10
+        limitRefreshPeriod: 1s
+        timeoutDuration: 0ms

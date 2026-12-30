@@ -36,6 +36,11 @@ spread sec first refresh retry bot served
 7 0 0 249 300 549
 attempts 21903 later_peak 2563 people_done 9876 unserved 124
 `,
+  real: { file: 'dat-trung.mjs', output: `
+{ dedupe: false, attempts: 12, distinct: 12, writes: 13 }
+{ dedupe: true, attempts: 12, distinct: 1, writes: 2 }
+`,
+  },
   en: `
 <p class="lead">At midnight a shop opens a sale on a batch of headphones. By 00:01 the engineer on duty has a message from customer support. A buyer has two order numbers and no confirmation email. On another screen the request rate is still climbing, even though the campaign team has stopped sending notifications. How many more customers are coming in?</p>
 <p>I'd want to see a single buyer's history before asking for another server. In this lesson you'll work out how much of a peak the service creates for itself, tell a browser refresh from a library retry when the evidence allows it, and test a change against the number of customers who actually get an answer.</p>
@@ -64,7 +69,7 @@ attempts 21903 later_peak 2563 people_done 9876 unserved 124
 <p>For one route, divide attempts by distinct operations in the same cohort. Say the 10,000 purchases made 26,000 calls. The <strong>amplification factor</strong> is 2.6, so repeats account for 16,000 calls. If you divide by the number of orders that eventually succeeded, a failed cohort looks much worse even when the retry policy is identical. Keep both figures, and tell support how many people still need an answer.</p>
 
 <h3>A sale worth studying</h3>
-<p>In November 2022, the Ticketmaster sale for Taylor Swift's Eras Tour ran into trouble, and the planned general public sale was cancelled. For an operator, the distinction between people eligible to buy and requests arriving at the service matters a great deal. Even a list of eligible buyers tells you little about how often each browser will ask for an update. When you read the company's account, check what its counts refer to before using them to plan another sale. The exercise below uses invented traffic. For the event itself, see <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-12-5-discord-ticketmaster">Lesson 12.5</a>.</p>
+<p>In November 2022, Ticketmaster opened sales for Taylor Swift's Eras Tour. More than 3.5 million people had registered for Verified Fan. The presale opened on November 15, 2022, and more than two million tickets sold that day. A Liberty Media executive said the site had been prepared for 1.5 million verified fans but received 14 million visits. On November 17, Ticketmaster cancelled the general sale because demand on the system was too high and too few tickets remained. For an operator, the distinction between people eligible to buy and requests arriving at the service matters a great deal. Even a list of eligible buyers tells you little about how often each browser will ask for an update. When you read the company's account, check what its counts refer to before using them to plan another sale. The exercise below uses invented traffic. For the event itself, see <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-12-5-discord-ticketmaster">Lesson 12.5</a>.</p>
 
 <h3>Try three policies on the same crowd</h3>
 <p>Save the Python 3 script as <code>giai-phau-dinh.py</code>. A tick represents one second. Each round starts with the arrivals for that second and a fresh batch of 300 automated requests. The server shuffles the batch and serves up to 2,000. Everyone else gets a refusal immediately. There is no waiting inside the server, and the simulator knows which requests are automated because it created them.</p>
@@ -74,6 +79,12 @@ attempts 21903 later_peak 2563 people_done 9876 unserved 124
 <p>Spreading the repeats takes that later peak down to 2,563. Across eight seconds, subtract the 2,400 automated calls from each total. People made 31,496 attempts in the storm and 19,503 with jitter. The saving is 11,993 calls. Look at the last column before you celebrate. At the cutoff, 124 people in the spread run are still waiting for another attempt. The storm completed all 10,000. A business with a firm deadline might prefer a different delay.</p>
 <p>In all three cases the first second is just as crowded. The model has a fixed service rate and gives a refusal for free. A real machine can spend enough time rejecting work to slow down the calls it accepts. The next lesson deals with keeping that first wave away from the application.</p>
 
+<h3>Putting it into a real system</h3>
+<p>There's a narrow window in the order handler between the first lookup and the first write. If you wait for the database before putting anything in the map, every request arriving in that window can start its own write. Try storing the promise of the result as soon as you start work.</p>
+<p>Save the whole block as one file and run it with Node 22 or later. The helper opens an ephemeral port on 127.0.0.1, sends requests and closes the server in a finally block. The output below matched on three runs here with Node 26.8.1.</p>
+<!-- real -->
+<p>The twelve callers share K. The last call uses L to check that a new purchase can still go through. With deduplication there are two writes, one per purchase. The count of distinct replies for K falls from twelve to one. The test uses a single basket and one account, so there is no ambiguity about what K means.</p>
+<p>In a fleet I'd put a unique constraint on the account and operation key, store a digest of the basket and commit the order with the result. A second process needs to find that same record. Check the case where the first process dies after committing and before replying. If the next call returns a different order number, the test fails even when both responses are successful.</p>
 <h3>Common mistakes when changing the client</h3>
 <p>A team sees timeouts and doubles the timeout on every hop, hoping the database will catch up. Users now wait longer while the service holds more connections. If a caller has 600 ms left and a downstream call takes 400 ms, a second full attempt cannot fit. Pass down the remaining deadline, leave time for the reply, and cancel work that can safely be abandoned.</p>
 <p>Another easy mistake is to give the app and gateway independent retry rules. Pick one owner for each operation and give it a <strong>retry budget</strong>. For example, allow 50 extra attempts per 1,000 first calls in a window. When the allowance runs out, show a useful status and tell the user when to check again. Test this policy with older app releases too. They may still retry immediately.</p>
@@ -97,10 +108,10 @@ attempts 21903 later_peak 2563 people_done 9876 unserved 124
 <details><summary>Answer</summary><p>B follows from the timeout. A requires evidence from the database. C is a business outcome that the clock cannot tell you.</p></details>
 <p>2. Two layers each make up to three total attempts. What is the maximum number of calls at the bottom? A. Three. B. Six. C. Nine.</p>
 <details><summary>Answer</summary><p>C accounts for three calls within each of three outer attempts. A ignores a layer. B adds the two limits even though the work is nested.</p></details>
-<p>3. Which change in the lab reduces the opening burst? A. Jitter after refusal. B. Neither retry policy. C. Giving up after a refusal.</p>
-<details><summary>Answer</summary><p>B fits the model. A and C operate after the first requests have already arrived.</p></details>
-<p>4. A browser sends a new request ID. What identifies a repeated purchase? A. The same account and operation key. B. The IP address alone. C. The same HTTP status.</p>
-<details><summary>Answer</summary><p>A ties the calls to one intention when the payload also matches. B can cover many buyers. C describes a response shared by unrelated operations.</p></details>
+<p>3. Which change in the lab reduces the opening burst? A. None of them. B. Jitter after refusal. C. Giving up after a refusal.</p>
+<details><summary>Answer</summary><p>A fits the model. B and C operate after the first requests have already arrived.</p></details>
+<p>4. A browser sends a new request ID. What identifies a repeated purchase? A. The IP address alone. B. The same account and operation key. C. The same HTTP status.</p>
+<details><summary>Answer</summary><p>B ties the calls to one intention when the payload also matches. A can cover many buyers. C describes a response shared by unrelated operations.</p></details>
 
 <h3>At an interview</h3>
 <p><strong>“Would you disable retries during a sale?”</strong></p>
@@ -137,7 +148,7 @@ attempts 21903 later_peak 2563 people_done 9876 unserved 124
 <p>Chia số lượt gọi cho số thao tác riêng biệt của cùng nhóm người trên một đường API. Giả sử mười nghìn lần mua sinh ra 26.000 lượt gọi. <strong>Hệ số khuếch đại</strong> (amplification factor) bằng 2,6, tức có thêm 16.000 lượt. Dùng số đơn thành công làm mẫu số sẽ khiến đợt nhiều lỗi trông tệ hơn dù chính sách thử lại giống hệt. Hãy đếm riêng số người còn chờ.</p>
 
 <h3>Đọc lại chuyện bán vé tháng 11/2022</h3>
-<p>Đợt bán vé tour Eras của Taylor Swift qua Ticketmaster gặp trục trặc, đợt mở bán rộng rãi dự kiến sau đó bị huỷ. Khi đọc thông báo của hãng, bạn thử hỏi họ đếm người đủ điều kiện mua hay đếm lượt truy cập. Có danh sách người mua rồi, bạn vẫn chưa biết mỗi trình duyệt sẽ hỏi lại bao nhiêu lần. Thí nghiệm dưới đây dùng số giả định. Bạn sẽ trở lại vụ bán vé ở <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-12-5-discord-ticketmaster">Bài 12.5</a>.</p>
+<p>Tháng 11/2022, Ticketmaster mở bán vé tour Eras của Taylor Swift. Hơn 3,5 triệu người đăng ký trước chương trình Verified Fan. Ngày 15/11/2022, đợt bán trước mở cửa và hơn hai triệu vé được bán ngay trong ngày. Lãnh đạo Liberty Media cho biết trang được chuẩn bị cho 1,5 triệu người hâm mộ đã xác minh nhưng có tới 14 triệu lượt vào. Ngày 17/11, Ticketmaster huỷ đợt bán rộng rãi vì nhu cầu lên hệ thống quá cao và vé còn lại không đủ. Khi đọc thông báo của hãng, bạn thử hỏi họ đếm người đủ điều kiện mua hay đếm lượt truy cập. Có danh sách người mua rồi, bạn vẫn chưa biết mỗi trình duyệt sẽ hỏi lại bao nhiêu lần. Thí nghiệm dưới đây dùng số giả định. Bạn sẽ trở lại vụ bán vé ở <a href="/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-12-5-discord-ticketmaster">Bài 12.5</a>.</p>
 
 <h3>Thử ba cách trên cùng một đám đông</h3>
 <p>Lưu mã thành <code>giai-phau-dinh.py</code> rồi chạy bằng Python 3. Mỗi vòng ứng với một giây. Đầu vòng có các lượt đến trong giây đó cùng 300 yêu cầu tự động mới. Máy chủ xáo trộn danh sách rồi phục vụ tối đa 2.000 lượt, số còn lại bị từ chối ngay. Ta biết lượt nào là bot vì đã tự tạo chúng.</p>
@@ -147,6 +158,12 @@ attempts 21903 later_peak 2563 people_done 9876 unserved 124
 <p>Khi rải ra, đỉnh ấy xuống còn 2.563. Lấy tổng của từng cách trừ 2.400 lượt tự động trong tám giây, ta được 31.496 lượt của người mua khi có bão và 19.503 lượt khi rải. Giảm được 11.993 lượt gọi. Bạn nhìn thêm số cuối. Hết giờ đo vẫn còn 124 người chờ thử lại, trong khi cách gọi dồn đã phục vụ đủ mười nghìn người. Nếu cửa hàng chốt đơn đúng giờ, bạn sẽ phải cân nhắc chọn khoảng chờ khác.</p>
 <p>Giây đầu đông như nhau ở cả ba lần. Mô hình coi sức máy cố định và việc từ chối chẳng tốn gì. Ngoài đời, chỉ riêng việc trả lời từ chối cũng có thể làm chậm những yêu cầu đã nhận. Bài sau mình sẽ cùng bạn xử lý ngay từ đợt đầu ấy.</p>
 
+<h3>Đưa vào hệ thống thật</h3>
+<p>Giữa lúc tra đơn và lúc ghi có một khoảng rất dễ bị bỏ sót. Nếu đợi cơ sở dữ liệu trả lời mới thêm vào bảng tra, mọi yêu cầu tới trong khoảng đó đều có thể tự tạo đơn. Thử lưu ngay lời hứa trả kết quả (promise) khi bắt đầu làm.</p>
+<p>Lưu nguyên khối mã vào một tệp, chạy bằng Node 22 trở lên. Hàm dùng chung mở cổng tạm trên 127.0.0.1, gửi yêu cầu rồi đóng máy chủ trong finally. Mình chạy ba lần với Node 26.8.1 đều ra kết quả dưới đây.</p>
+<!-- real -->
+<p>Mười hai lượt dùng chung K. Lượt cuối dùng L để kiểm tra khách vẫn mua thêm được. Bật chống trùng thì chỉ có hai lần ghi, mỗi lần mua một đơn. Với K, số kết quả khác nhau giảm từ mười hai xuống một. Bài thử cố định tài khoản và giỏ hàng nên biết rõ K chỉ việc gì.</p>
+<p>Khi có nhiều máy, tôi sẽ đặt ràng buộc duy nhất trên cặp tài khoản và khoá thao tác, lưu dấu vết nội dung giỏ và ghi kết quả cùng giao dịch tạo đơn. Thử cho máy đầu chết sau khi ghi nhưng trước lúc trả lời. Máy thứ hai phải trả đúng mã đơn cũ, dù cả hai lần đều có thể báo thành công.</p>
 <h3>Lỗi hay gặp khi sửa ứng dụng</h3>
 <p>Thấy hết giờ chờ, cả đội tăng gấp đôi timeout ở mọi tầng vì nghĩ cơ sở dữ liệu sẽ kịp làm xong. Kết quả là khách phải đợi lâu hơn, máy chủ cũng giữ thêm kết nối. Nếu bên gọi chỉ còn 600 mili giây mà một lần hỏi phía sau mất 400 mili giây, bạn đâu còn đủ giờ cho lần thứ hai. Hãy truyền hạn chót xuống dưới, chừa giờ trả lời và huỷ việc có thể dừng an toàn.</p>
 <p>Một lỗi khác là để ứng dụng và cổng API tự đặt luật thử lại riêng. Chọn một nơi chịu trách nhiệm cho mỗi thao tác và cấp <strong>ngân sách thử lại</strong> (retry budget). Chẳng hạn, cứ 1.000 lượt đầu trong một khoảng đo thì cho phép thêm 50 lượt. Hết phần đó, ứng dụng báo trạng thái đang biết và hẹn lúc kiểm tra tiếp. Nhớ thử cả bản ứng dụng cũ vì nhiều người vẫn dùng bản gọi lại ngay.</p>
@@ -170,10 +187,10 @@ attempts 21903 later_peak 2563 people_done 9876 unserved 124
 <details><summary>Đáp án</summary><p>B đúng theo nghĩa của timeout. Muốn kết luận A phải có bằng chứng từ cơ sở dữ liệu. C là kết quả nghiệp vụ, đồng hồ đếm giờ không cho biết được.</p></details>
 <p>2. Hai tầng đều cho phép tối đa ba lượt tính cả lần đầu. Tầng dưới cùng có thể nhận bao nhiêu lượt? A. Ba. B. Sáu. C. Chín.</p>
 <details><summary>Đáp án</summary><p>C đúng vì mỗi lượt ngoài sinh tối đa ba lượt trong. A bỏ qua một tầng. B cộng hai giới hạn trong khi các lượt gọi lồng nhau.</p></details>
-<p>3. Cách nào trong lab giảm đỉnh lúc mở bán? A. Rải giờ sau khi bị từ chối. B. Cả hai cách thử lại đều không giảm được. C. Bỏ cuộc ngay khi bị từ chối.</p>
-<details><summary>Đáp án</summary><p>B đúng với mô hình này. Cả A lẫn C chỉ có tác dụng sau khi lượt đầu đã tới.</p></details>
-<p>4. Trình duyệt gửi mã yêu cầu mới. Dựa vào đâu để nhận ra cùng một lần mua? A. Cùng tài khoản và khoá thao tác. B. Chỉ dựa vào IP. C. Cùng mã HTTP.</p>
-<details><summary>Đáp án</summary><p>A gắn hai lượt với một ý định mua nếu nội dung cũng khớp. B có thể gom nhầm nhiều người. C chỉ cho biết kết quả mà những thao tác độc lập cũng có thể nhận được.</p></details>
+<p>3. Cách nào trong lab giảm đỉnh lúc mở bán? A. Không cách nào. B. Rải giờ sau khi bị từ chối. C. Bỏ cuộc ngay khi bị từ chối.</p>
+<details><summary>Đáp án</summary><p>A đúng với mô hình này. Cả B lẫn C chỉ có tác dụng sau khi lượt đầu đã tới.</p></details>
+<p>4. Trình duyệt gửi mã yêu cầu mới. Dựa vào đâu để nhận ra cùng một lần mua? A. Chỉ dựa vào IP. B. Cùng tài khoản và khoá thao tác. C. Cùng mã HTTP.</p>
+<details><summary>Đáp án</summary><p>B gắn hai lượt với một ý định mua nếu nội dung cũng khớp. A có thể gom nhầm nhiều người. C chỉ cho biết kết quả mà những thao tác độc lập cũng có thể nhận được.</p></details>
 
 <h3>Khi đi phỏng vấn</h3>
 <p><strong>“Em có tắt hết thử lại trong ngày mở bán không?”</strong></p>

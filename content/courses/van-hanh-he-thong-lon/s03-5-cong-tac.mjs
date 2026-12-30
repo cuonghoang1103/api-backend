@@ -48,6 +48,12 @@ guarded delays [5, 2, 1, None]
 11 on 0 calls 0
 after_command 500 quiet_from 7 versions [2, 2, 2, 1]
 `,
+  real: { file: 'tat-goi-y.mjs', output: `
+before 10 10
+stale 409
+after 20 10 revision 2
+`,
+  },
   en: `
 <p class="lead">At 10:04 a shop's recommendation service starts taking two seconds to answer. The checkout page waits for it to suggest an accessory before it shows the payment button. The engineer on duty switches recommendations off. A colleague in another city sends a screenshot of the same slow page. The dashboard says the switch is off. Which screen do you believe?</p>
 <p>By the end of this lesson you can trace the order from the person who gave it to the last machine that acted on it. You'll test what happens when one machine misses the update, decide how long to trust an old value, and write down who can turn the feature back on.</p>
@@ -86,6 +92,12 @@ after_command 500 quiet_from 7 versions [2, 2, 2, 1]
 <p>In the guarded run the disconnected machine stops at second 4. The slowest connected machine applies revision 2 at second 7. From the command at second 2, that's a delay of five seconds. The count after the command is 200 + 150 + 50 + 50 + 50 = 500 calls. The last machine still reports revision 1 in the simulation. Its permission expired, so it starts no more calls.</p>
 <p>In a real network you might lose the report from that machine too. Check the receiving service's count of incoming calls and compare it with the expected set of senders. A silent dashboard can mean you have lost visibility. Before declaring success, check that a real checkout still works.</p>
 
+<h3>Putting it into a real system</h3>
+<p>Here the checkout route counts pages and the work behind the panel separately. The test driver sends ten visits, switches the feature off and delivers an older command. Keep this control route on a private management interface with authenticated operators in a real service.</p>
+<p>Save the whole block as one file and run it with Node 22 or later. The helper opens an ephemeral port on 127.0.0.1, sends requests and closes the server in a finally block. The output below matched on three runs here with Node 26.8.1.</p>
+<!-- real -->
+<p>The revision check rejects the old command with 409. All twenty pages still return the payment button text. The query count stays at ten after the switch. If you move the check to the rendering step after the query, the page will look right while the counter keeps climbing.</p>
+<p>To test a deployment, send one visit to each instance after the change and compare the revision with the count of calls at the recommendation service. Keep old clients in the test set. An old app that still calls a separate endpoint can give you a very different result.</p>
 <h3>Common mistakes with a switch that works</h3>
 <p>A team adds a flag for an experiment and leaves it in place after the winner has been chosen. Months later somebody changes the default and brings back a branch nobody has tested since the experiment. Put an owner, a review date and a planned removal condition on each temporary flag. Remove the old branch, its setting and the tests that only exist for that branch once the rollout is complete.</p>
 <p>A permanent emergency switch needs a different kind of upkeep. Exercise both positions before each major sale. If the fallback page stopped working after a redesign, you want to discover that before the only person who knows the old code goes on leave.</p>
@@ -106,14 +118,14 @@ after_command 500 quiet_from 7 versions [2, 2, 2, 1]
 <p><strong>LabFlow.</strong> Choose one optional feature and write a short operating card for its switch. Include the owner, safe default, evidence that the work has stopped and conditions for restoring it. Try the card with a second person who has only read access.</p>
 
 <h3>Check your judgement</h3>
-<p>1. A machine shows revision 1 but has stopped making calls. What explains this in the lab? A. Its lease expired. B. All machines read revision 2. C. Its process restarted.</p>
-<details><summary>Answer</summary><p>A matches the guarded run. B conflicts with the reported version. C is outside the model.</p></details>
-<p>2. The operator wants to restore the old setting after revision 42. Which revision should carry it? A. 41. B. 42 again. C. 43.</p>
-<details><summary>Answer</summary><p>C gives the restoration a clear place in the sequence. A looks stale. B makes two different decisions indistinguishable.</p></details>
-<p>3. The switch is off and database queries keep coming. What should you check first? A. Change the button colour. B. Trace producers and workers. C. Delete the audit history.</p>
-<details><summary>Answer</summary><p>B identifies the code still creating work. A changes presentation only. C destroys evidence without changing the workload.</p></details>
-<p>4. Which time measures propagation? A. Submission to last application. B. Last application to last completion. C. Time since the last release.</p>
-<details><summary>Answer</summary><p>A measures distribution and application of the change. B measures remaining work after application. C describes release history.</p></details>
+<p>1. A machine shows revision 1 but has stopped making calls. What explains this in the lab? A. Its process restarted. B. All machines read revision 2. C. Its lease expired.</p>
+<details><summary>Answer</summary><p>C matches the guarded run. B conflicts with the reported version. A is outside the model.</p></details>
+<p>2. The operator wants to restore the old setting after revision 42. Which revision should carry it? A. 41. B. 43. C. 42 again.</p>
+<details><summary>Answer</summary><p>B gives the restoration a clear place in the sequence. A looks stale. C makes two different decisions indistinguishable.</p></details>
+<p>3. The switch is off and database queries keep coming. What should you check first? A. Trace the callers. B. Change the button colour. C. Delete the audit history.</p>
+<details><summary>Answer</summary><p>A identifies the code still creating work. B changes presentation only. C destroys evidence without changing the workload.</p></details>
+<p>4. Which time measures propagation? A. Time since the last release. B. Last application to last completion. C. Submission to last application.</p>
+<details><summary>Answer</summary><p>C measures distribution and application of the change. B measures remaining work after application. A describes release history.</p></details>
 
 <h3>At the interview</h3>
 <p><strong>“How fast can your team turn something off?”</strong></p>
@@ -160,6 +172,12 @@ after_command 500 quiet_from 7 versions [2, 2, 2, 1]
 <p>Ở lần có bảo vệ, máy mất liên lạc dừng ở giây 4. Máy chậm nhất còn kết nối áp dụng bản 2 ở giây 7. Tính từ lúc ra lệnh ở giây 2, mất năm giây. Số lượt sau lệnh là 200 + 150 + 50 + 50 + 50 = 500. Trong mô phỏng, máy mất liên lạc vẫn giữ bản 1. Quyền đã hết hạn nên nó không gọi thêm.</p>
 <p>Ngoài đời bạn có thể mất luôn báo cáo từ máy đó. Hãy xem phía nhận có bao nhiêu lượt gọi tới, đối chiếu với danh sách máy đáng lẽ phải báo về. Màn hình im ắng có khi do mất đường theo dõi. Trước khi báo đã ổn, hãy thử thanh toán một lần.</p>
 
+<h3>Đưa vào hệ thống thật</h3>
+<p>Đường thanh toán đếm riêng số trang và số việc phía sau khung gợi ý. Mã thử gửi mười lượt xem, tắt tính năng rồi chuyển tới một lệnh cũ. Khi chạy thật, đặt đường điều khiển trên giao diện quản trị riêng và xác thực người thao tác.</p>
+<p>Lưu nguyên khối mã vào một tệp, chạy bằng Node 22 trở lên. Hàm dùng chung mở cổng tạm trên 127.0.0.1, gửi yêu cầu rồi đóng máy chủ trong finally. Mình chạy ba lần với Node 26.8.1 đều ra kết quả dưới đây.</p>
+<!-- real -->
+<p>Bước kiểm phiên bản từ chối lệnh cũ bằng mã 409. Cả hai mươi trang vẫn trả chữ trên nút thanh toán. Số truy vấn giữ nguyên ở mười sau lúc tắt. Nếu dời bước kiểm cờ xuống chỗ vẽ giao diện sau truy vấn, trang trông vẫn đúng mà bộ đếm cứ tăng.</p>
+<p>Để thử khi triển khai, gửi một lượt tới từng máy sau khi đổi, đối chiếu phiên bản với số lượt gọi bên dịch vụ gợi ý. Nhớ thử ứng dụng cũ. Bản còn gọi đường riêng có thể cho kết quả khác hẳn.</p>
 <h3>Lỗi hay gặp với công tắc chạy tốt</h3>
 <p>Đội làm sản phẩm thêm cờ để thử hai giao diện rồi để nguyên sau khi chọn xong. Vài tháng sau có người đổi giá trị mặc định, nhánh cũ từ lâu chẳng ai thử lại bỗng chạy trở lại. Mỗi cờ tạm cần người phụ trách, ngày xem lại và điều kiện gỡ. Khi đã triển khai xong, bạn gỡ nhánh cũ, cấu hình và những phép kiểm chỉ dành cho nhánh ấy.</p>
 <p>Công tắc khẩn cấp dùng lâu dài thì cần chăm theo cách khác. Trước mỗi đợt bán lớn, thử cả lúc bật lẫn lúc tắt. Nếu trang dự phòng hỏng sau lần đổi giao diện, bạn muốn biết chuyện ấy trước lúc người duy nhất hiểu mã cũ đi nghỉ.</p>
@@ -180,14 +198,14 @@ after_command 500 quiet_from 7 versions [2, 2, 2, 1]
 <p><strong>Áp vào LabFlow.</strong> Chọn một tính năng phụ, viết tờ hướng dẫn vận hành công tắc. Ghi người phụ trách, mặc định an toàn, bằng chứng đã dừng và điều kiện bật lại. Gợi ý là nhờ người thứ hai chỉ có quyền xem thử làm theo.</p>
 
 <h3>Tự kiểm tra</h3>
-<p>1. Máy vẫn giữ bản 1 nhưng đã ngừng gọi. Trong lab, điều gì giải thích được? A. Quyền đã hết hạn. B. Mọi máy đều đọc bản 2. C. Tiến trình khởi động lại.</p>
-<details><summary>Đáp án</summary><p>A khớp lần có bảo vệ. B trái với số phiên bản cuối. C không có trong mô hình.</p></details>
-<p>2. Sau bản 42, người trực muốn khôi phục thiết lập cũ. Nên dùng bản nào? A. 41. B. Dùng lại 42. C. 43.</p>
-<details><summary>Đáp án</summary><p>C ghi rõ thứ tự quyết định. A trông như bản tới muộn. B khiến hai quyết định khác nhau có cùng số.</p></details>
-<p>3. Cờ đã tắt mà truy vấn vẫn tới. Nên kiểm tra gì trước? A. Đổi màu nút. B. Lần theo bên tạo việc và worker. C. Xoá nhật ký kiểm toán.</p>
-<details><summary>Đáp án</summary><p>B tìm được nơi còn tạo việc. A chỉ đổi cách hiển thị. C làm mất bằng chứng mà tải vẫn vậy.</p></details>
-<p>4. Khoảng nào đo thời gian lan lệnh? A. Từ lúc gửi tới lúc máy cuối áp dụng. B. Từ lúc máy cuối áp dụng tới khi việc cuối xong. C. Từ lần phát hành gần nhất.</p>
-<details><summary>Đáp án</summary><p>A đo việc chuyển và áp dụng lệnh. B đo phần công việc còn lại. C cho biết lịch phát hành.</p></details>
+<p>1. Máy vẫn giữ bản 1 nhưng đã ngừng gọi. Trong lab, điều gì giải thích được? A. Tiến trình khởi động lại. B. Mọi máy đều đọc bản 2. C. Quyền đã hết hạn.</p>
+<details><summary>Đáp án</summary><p>C khớp lần có bảo vệ. B trái với số phiên bản cuối. A không có trong mô hình.</p></details>
+<p>2. Sau bản 42, người trực muốn khôi phục thiết lập cũ. Nên dùng bản nào? A. 41. B. 43. C. Dùng lại 42.</p>
+<details><summary>Đáp án</summary><p>B ghi rõ thứ tự quyết định. A trông như bản tới muộn. C khiến hai quyết định khác nhau có cùng số.</p></details>
+<p>3. Cờ đã tắt mà truy vấn vẫn tới. Nên kiểm tra gì trước? A. Tìm nơi còn gọi. B. Đổi màu nút. C. Xoá nhật ký kiểm toán.</p>
+<details><summary>Đáp án</summary><p>A tìm được nơi còn tạo việc. B chỉ đổi cách hiển thị. C làm mất bằng chứng mà tải vẫn vậy.</p></details>
+<p>4. Khoảng nào đo thời gian lan lệnh? A. Từ lần phát hành gần nhất. B. Từ lúc máy cuối áp dụng tới khi việc cuối xong. C. Từ lúc gửi tới lúc máy cuối áp dụng.</p>
+<details><summary>Đáp án</summary><p>C đo việc chuyển và áp dụng lệnh. B đo phần công việc còn lại. A cho biết lịch phát hành.</p></details>
 
 <h3>Trong buổi phỏng vấn</h3>
 <p><strong>“Đội em tắt một tính năng mất bao lâu?”</strong></p>

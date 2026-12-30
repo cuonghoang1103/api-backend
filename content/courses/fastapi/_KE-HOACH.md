@@ -95,7 +95,7 @@ FastAPI ra hơn 30 bản số giữa trong năm 2026: ghim phiên bản trong `u
 
 | Câu hỏi | Kết quả |
 |---|---|
-| PostgreSQL thật mà không cần Docker? | Được trên máy này. Gói `pixeltable-pgserver` 0.7.2 mang sẵn PostgreSQL 16.15, khởi động 2,7 s, tải 21 tới 30 MB. Có bản cho Mac, Linux, Windows (x64, ARM); **Windows và Linux chưa chạy thử** |
+| PostgreSQL thật mà không cần Docker? | Được trên máy này. Gói `pixeltable-pgserver` 0.7.2 mang sẵn PostgreSQL 16 và 18; `pg.py` chọn bản 18 (đo bằng `SELECT version()`: 18.6), khởi động 2,7 s, tải 21 tới 30 MB. Có bản cho Mac, Linux, Windows (x64, ARM); **Windows và Linux chưa chạy thử** (30/12/2026: máy Ubuntu định thử không có uv lẫn pip) |
 | `async def` mà bên trong chờ kiểu cũ thì sao? | 100 yêu cầu cùng lúc, mỗi cái chờ 0,1 s: 10,79 s. Viết `def`: 0,33 s. `await` đúng cách: 0,13 s. Một lần đo, một tiến trình |
 | Quên `finally` sau `yield` | gặp `HTTPException` là phần đóng không chạy |
 | `max_body_size` | gửi quá trần: 413 |
@@ -134,7 +134,7 @@ Phân vân đã gặp: LLM Apps 9.1 đang dạy `StreamingResponse` khá sâu. C
 
 ## 10. Chỗ chưa chắc
 
-1. `pixeltable-pgserver` do một công ty nhỏ giữ. Nếu nó ngừng thì đường lùi là PostgreSQL cài thẳng, hoặc Docker. Bản 16.15, không phải 18 như khoá PostgreSQL: chỉ dùng thứ chạy giống nhau ở cả hai.
+1. `pixeltable-pgserver` do một công ty nhỏ giữ. Nếu nó ngừng thì đường lùi là PostgreSQL cài thẳng, hoặc Docker. Bài 4.1 đã chỉ đường lùi đó (biến `PG_SERVER`). Mặc định của gói là bản 16, nên `pg.py` phải ghi rõ `postgres_version=18`.
 2. Không ép được "mỗi lần chạy ra cùng con số" cho bài đo giờ: bài ghi khoảng và tỉ lệ, phép tự chấm so tỉ lệ với biên rộng.
 3. Windows chưa kiểm được: Uvicorn nhiều worker, `uvloop` và gói PostgreSQL là ba chỗ dễ khác.
 4. FastAPI đổi nhanh; bài viết hôm nay có thể lệch sau vài tháng. Có tệp kiểm chạy lại toàn bộ khối khi nâng phiên bản.

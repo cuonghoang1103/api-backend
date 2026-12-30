@@ -1,0 +1,121 @@
+=== 1
+[vi]
+Gõ vào ô mà chữ không đổi: ô có `value={title}` nhưng kèm `readOnly`. Một ô **controlled** (được kiểm soát) luôn hiện đúng giá trị trong state. Muốn chữ đổi thì mỗi lần gõ phải ghi giá trị mới vào state, qua `onChange`.
+
+Bỏ `readOnly`, thêm `onChange={e => setTitle(e.target.value)}`. Tiêu đề đọc cùng `title` nên đổi theo ngay. Khi chuỗi rỗng, `title || 'Chưa đặt'` cho dòng thay thế, còn state vẫn là `''`.
+
+[code]
+
+**Chạy tay:** mở trang, ô và tiêu đề là "Kho". Gõ "Kệ gỗ": state nhận đúng chuỗi trong ô, `h2` đổi theo. Xoá hết: state `''`, ô rỗng, tiêu đề "Chưa đặt".
+
+**Sửa nhầm:** `setTitle(e.target.value || "Kho")`. Nhìn như "không cho bỏ trống", nhưng người dùng xoá hết để gõ tên khác thì chữ "Kho" tự bật lại, rất bực. Chỉ thấy khi thử **xoá trắng** ô.
+
+Phân biệt: chữ thay thế để hiển thị đặt ở chỗ hiển thị; giá trị trong ô phải đúng thứ người dùng đang gõ.
+[en]
+Typing does nothing: the input has `value={title}` together with `readOnly`. A **controlled** input always shows exactly what is in state. For the text to change, each keystroke must write the new value into state through `onChange`.
+
+Remove `readOnly` and add `onChange={e => setTitle(e.target.value)}`. The heading reads the same `title`, so it follows at once. For an empty string, `title || 'Chưa đặt'` provides the fallback while state stays `''`.
+
+[code]
+
+**Trace it:** on load, box and heading say "Kho". Type "Kệ gỗ": state receives the box's string and the `h2` follows. Clear it: state `''`, empty box, heading "Chưa đặt".
+
+**Wrong fix:** `setTitle(e.target.value || "Kho")`. It looks like "do not allow empty", but someone clearing the box to type a new name sees "Kho" jump back. You only notice by **emptying** the field.
+
+Keep them apart: fallback text belongs where you display; the input value must be exactly what the user is typing.
+=== 2
+[vi]
+Câu 1: ô dùng `defaultValue`, tức ô **uncontrolled** (tự giữ giá trị trong DOM). `defaultValue` chỉ được dùng lúc ô được tạo. Người dùng gõ thành B, rồi component vẽ lại với `initial="C"`: cùng loại, cùng key nên React giữ nguyên phần tử cũ, và chữ đang hiện vẫn là `B`.
+
+- "C" đúng với `value={initial}` (ô controlled).
+- "Rỗng": ô không bị gỡ ra.
+- "A": A đã bị chính người dùng sửa; mặc định không "thắng lại".
+
+Muốn nạp mặc định mới thì đổi `key`, React dựng ô mới (và bỏ bản đang sửa, nên cân nhắc).
+
+Câu 2: `value` là chuỗi `'on'`, chuỗi khác rỗng nên `Boolean` cho `true`; `checked` là `false`. Kết quả `true, false`. Đây đúng là bẫy của ô đánh dấu: `value` của nó thường là `'on'` **kể cả khi chưa chọn**. Muốn biết có chọn hay không, đọc `e.target.checked`, đừng đọc `value`.
+[en]
+Question 1: the input uses `defaultValue`, so it is **uncontrolled** (the DOM keeps its value). `defaultValue` is used only when the input is created. The user types B, then the component renders with `initial="C"`: same type and key, so React keeps the element and the visible text is still `B`.
+
+- "C" would be right with `value={initial}` (controlled).
+- "Empty": the input is not removed.
+- "A": the user already replaced A; the default does not take over again.
+
+To load a new default, change the `key` so React builds a new input (discarding the edit, so think first).
+
+Question 2: `value` is the string `'on'`, non-empty so `Boolean` gives `true`; `checked` is `false`. Result `true, false`. This is the checkbox trap: its `value` is usually `'on'` **even when unchecked**. To know whether it is ticked read `e.target.checked`, not `value`.
+=== 3
+[vi]
+Cảnh báo đọc thành lời: ô đang uncontrolled bỗng thành controlled. Lần vẽ đầu nó nhận `value={undefined}`, React coi như không có `value`. Gõ chữ đầu, `value` thành chuỗi, ô đổi "chế độ" giữa đời, và đó là điều React cảnh báo.
+
+Lần theo `value`: `Note` ← `note` ← `useState()` trong `Workspace`. Không truyền gì thì state là `undefined`. Khởi tạo bằng chuỗi rỗng: `useState('')`.
+
+[code]
+
+**Chạy tay:** ô rỗng, bản xem trước `'' || 'Chưa ghi'`. Gõ "Trầy nhẹ": cả ô và đoạn văn hiện chữ đó. "Xóa": set `''`, trở về đúng trạng thái đầu, không cảnh báo.
+
+**Sửa nhầm:** `useState('Chưa ghi')`. Hết cảnh báo, nhưng câu thay thế nằm **trong ô**, người dùng phải xoá nó trước khi gõ, và nó có thể được gửi đi như ghi chú thật. Chữ gợi ý thuộc về bản xem trước (hoặc `placeholder`), không thuộc state.
+
+Với ô controlled, luôn khởi tạo đúng kiểu: chuỗi `''`, ô đánh dấu `false`. Dữ liệu từ API có `null` thì viết `value={x ?? ''}`.
+[en]
+Read the warning literally: an uncontrolled input became controlled. On the first render it received `value={undefined}`, which React treats as no `value`. After the first keystroke `value` is a string, so the input changed mode mid-life, and React complains.
+
+Follow `value` back: `Note` ← `note` ← `useState()` in `Workspace`. With no argument the state is `undefined`. Start with an empty string: `useState('')`.
+
+[code]
+
+**Trace it:** empty box, preview `'' || 'Chưa ghi'`. Type "Trầy nhẹ": box and paragraph show it. "Xóa" sets `''`, returning to the initial state with no warning.
+
+**Wrong fix:** `useState('Chưa ghi')`. The warning goes, but the placeholder now sits **inside the box**: users must delete it before typing, and it may be submitted as a real note. Hint text belongs in the preview (or `placeholder`), not in state.
+
+Initialise controlled inputs with the right type: `''` for text, `false` for a checkbox. For API data that may be `null`, write `value={x ?? ''}`.
+=== 4
+[vi]
+Đánh dấu "Niêm phong" mà mã biến thành `true`, hoặc dấu cứ bật mãi: một hàm chung đang lấy sai thuộc tính. Ô chữ mang thông tin ở `value`, ô đánh dấu mang ở `checked`. Mã khởi đầu lấy `checked` cho cả hai.
+
+`e.target.type` cho biết đang là ô nào: `checkbox` thì lấy `checked`, còn lại lấy `value`. `[name]` trong ngoặc vuông là **khoá tính toán**: `name="code"` thì ghi vào `code`, `name="sealed"` thì ghi vào `sealed`. `...old` giữ trường kia.
+
+[code]
+
+**Chạy tay:** đầu `{code:'', sealed:false}`. Gõ "G8": `code` là "G8". Đánh dấu: `sealed: true`, "G8 · Kín". Bỏ dấu: "G8 · Mở".
+
+**Sửa nhầm:** lấy `value` cho cả hai. `value` của ô đánh dấu luôn là `'on'`, một chuỗi truthy, nên bấm mấy lần cũng "Kín". Thử **bỏ dấu** mới lộ. Còn quên `...old` thì gõ mã làm mất dấu niêm phong.
+
+Một hàm chung đáng dùng khi các ô cùng quy tắc "ghi thẳng vào draft". Ô nào cần xử lý riêng (số, ngày) thì tách hàm, đừng nhồi thêm nhiều `if`.
+[en]
+Ticking "Niêm phong" turns the code into `true`, or the seal stays stuck on: the shared handler reads the wrong property. A text box carries its information in `value`, a checkbox in `checked`. The starter takes `checked` for both.
+
+`e.target.type` says which it is: take `checked` for a `checkbox`, otherwise `value`. `[name]` in brackets is a **computed key**: `name="code"` writes into `code`, `name="sealed"` into `sealed`. `...old` keeps the other field.
+
+[code]
+
+**Trace it:** start `{code:'', sealed:false}`. Type "G8": `code` is "G8". Tick: `sealed: true`, "G8 · Kín". Untick: "G8 · Mở".
+
+**Wrong fix:** taking `value` for both. A checkbox's `value` is always `'on'`, a truthy string, so it reads "Kín" however often you click. Only **unticking** exposes it. Forgetting `...old` makes typing the code drop the seal.
+
+A shared handler pays off when fields follow one rule, "write straight into the draft". Fields needing special treatment (numbers, dates) deserve their own function rather than more `if`s.
+=== 5
+[vi]
+Bấm "Nhận" xong, con trỏ nằm ở nút. Máy quét gõ như bàn phím, nên mã kế tiếp rơi vào nút và mất. Sau khi nhận phải **đưa focus về ô**.
+
+Đặt focus là ra lệnh cho phần tử DOM thật, không phải đổi dữ liệu hiển thị, nên dùng **ref**: `useRef(null)`, gắn `ref={input}` vào ô, rồi gọi `input.current?.focus()` ở cuối `accept`. Chữ hiển thị (`code`, `last`) vẫn là state.
+
+[code]
+
+**Chạy tay:** gõ B7, bấm "Nhận": `code` không rỗng nên `last` = "B7", ô xoá, focus về ô. Bấm "Nhận" khi trống: `if (code)` bỏ qua, "B7" còn nguyên, focus vẫn về ô.
+
+**Sửa nhầm:** đặt lệnh focus bên trong `if`, thì quét rỗng để con trỏ lại ở nút. Đặt `setLast(code)` ngoài `if` thì lần bấm trống xoá mã cuối, đúng tình huống ca kiểm bấm "Nhận" hai lần.
+
+Ngoài đời, bọc ô và nút trong `form` thì phím Enter mà máy quét gửi sau mã sẽ tự nhận kiện, không cần với tay tới chuột.
+[en]
+After pressing "Nhận" the cursor sits on the button. A scanner types like a keyboard, so the next code lands on the button and is lost. After accepting, **return focus to the input**.
+
+Focusing is a command to the real DOM element, not a change of displayed data, so use a **ref**: `useRef(null)`, attach `ref={input}`, then call `input.current?.focus()` at the end of `accept`. The displayed text (`code`, `last`) stays in state.
+
+[code]
+
+**Trace it:** type B7, press "Nhận": `code` is non-empty so `last` = "B7", the box clears, focus returns. Press again while empty: `if (code)` skips, "B7" stays, focus still returns.
+
+**Wrong fix:** putting the focus call inside the `if`, so an empty scan leaves the cursor on the button. Putting `setLast(code)` outside the `if` makes an empty press erase the last code, which the check tests by pressing "Nhận" twice.
+
+In practice, wrapping the input and button in a `form` lets the Enter a scanner sends after each code accept the parcel without touching the mouse.

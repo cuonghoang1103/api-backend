@@ -1,0 +1,41 @@
+=== 1
+[vi]
+Ba yêu cầu, ba chỗ, làm lần lượt.
+
+**Nhớ nháp theo phiếu.** Một object `draft` dạng `{A1: '...', B2: '...'}`. Khi gõ, chép object cũ và ghi vào khoá của phiếu đang mở: `[code]: value`. Đổi phiếu chỉ đổi `code`, không đụng `draft`.
+
+**Sống qua tải lại.** `useDraft` đọc khoá `repairs` một lần khi khởi tạo (`JSON.parse`), và một effect phụ thuộc `[draft]` ghi lại bằng `JSON.stringify`.
+
+**Tiêu đề tab.** Effect riêng, phụ thuộc `[code]`, có hàm dọn trả tiêu đề cũ. `Summary` hiện `note.length`, tính khi vẽ.
+
+```
+setDraft(old=>({...old,[code]:value}));
+```
+
+[code]
+
+**Chạy tay:** gõ "Vỡ" ở A1: "A1 · 2 ký tự". Sang B2: `draft.B2` chưa có, `?? ''` cho ô trống. Gõ "Mờ", quay A1: còn "Vỡ". Tải lại: đọc từ kho, ô A1 vẫn "Vỡ". "Đọc tab" ở B2: "Phiếu B2".
+
+**Lỗi hay mắc:** ghi cứng `A1:` hoặc `B2:`, gõ ở phiếu này lại đổi phiếu kia. Effect tiêu đề để `[]` thì tab đứng ở phiếu đầu. Dùng `|| ''` ở đây vô hại, nhưng quen dùng `??` thì không phải nghĩ.
+
+Ngoài đời, `JSON.parse` dữ liệu trong kho nên bọc `try`: chuỗi hỏng sẽ làm cả trang trắng ngay lúc khởi tạo state.
+[en]
+Three requirements, three places, one at a time.
+
+**Keep a draft per ticket.** One `draft` object, `{A1: '...', B2: '...'}`. On typing, copy the old object and write under the open ticket's key: `[code]: value`. Switching tickets changes only `code`, not `draft`.
+
+**Survive reload.** `useDraft` reads the `repairs` key once at initialisation (`JSON.parse`), and an effect depending on `[draft]` writes it back with `JSON.stringify`.
+
+**Tab title.** A separate effect depending on `[code]`, with a cleanup restoring the previous title. `Summary` shows `note.length`, computed while rendering.
+
+```
+setDraft(old=>({...old,[code]:value}));
+```
+
+[code]
+
+**Trace it:** type "Vỡ" on A1: "A1 · 2 ký tự". Switch to B2: `draft.B2` is missing, `?? ''` gives an empty box. Type "Mờ", return to A1: "Vỡ" is still there. Reload: read from storage, A1 still "Vỡ". "Đọc tab" on B2: "Phiếu B2".
+
+**Common mistakes:** hardcoding `A1:` or `B2:`, so typing on one ticket changes the other. A title effect with `[]` leaves the tab on the first ticket.
+
+In real apps wrap the `JSON.parse` of stored data in `try`: a corrupt string would blank the whole page while state is initialising.

@@ -1,0 +1,37 @@
+=== 1
+[vi]
+Chia theo dữ liệu trước. Có ba state: `draft` (chữ đang gõ), `tried` (đã gửi lần nào chưa), `saved` (bản nhận thành công gần nhất). Lỗi **không** phải state: `validate(draft)` tính lại mỗi lần vẽ, và chỉ hiện khi `tried`.
+
+Luật nằm sẵn trong `Validate.jsx` và trả về cả giá trị đã làm sạch lẫn lỗi; đừng viết luật thứ hai. `change` dùng `[name]` để một hàm phục vụ hai ô. `Field` đã nối lỗi với ô qua `aria-describedby`; `App` chỉ cần đưa đúng `error`.
+
+```
+setTried(true);
+if (result.codeError || result.deviceError) return;
+setSaved({code:result.code,device:result.device});
+```
+
+[code]
+
+**Chạy tay:** mở form, không alert. Gửi trống: hai alert. Nhập "Quạt" và "F02", gửi: "F02 · Quạt". Sửa mã thành "x" rồi gửi: lỗi hiện, kết quả cũ còn nguyên. "Nạp lại": `draft` = `saved`, `tried` = `false`, ô về bản đã nhận và hết alert.
+
+**Lỗi hay mắc:** `setSaved(draft)` lưu cả dấu cách và chữ chưa chuẩn hoá. Nạp lại mà quên `setTried(false)` thì lỗi có thể còn hiện. Xoá `saved` khi gửi sai là mất đúng thứ nhân viên cần khôi phục.
+
+Ba câu hỏi nên trả lời cho mọi form: đang gõ gì, đã thử gửi chưa, đã nhận gì. Trả lời tách bạch thì tạo mới, sửa và hoàn tác đều dễ.
+[en]
+Split by data first. There are three states: `draft` (what is being typed), `tried` (whether a submit happened), `saved` (the last accepted record). Errors are **not** state: `validate(draft)` is recomputed on every render and shown only when `tried`.
+
+The rules already live in `Validate.jsx`, which returns both cleaned values and errors; do not write a second set. `change` uses `[name]` so one handler serves both fields. `Field` already links its error through `aria-describedby`; `App` only passes the right `error`.
+
+```
+setTried(true);
+if (result.codeError || result.deviceError) return;
+setSaved({code:result.code,device:result.device});
+```
+
+[code]
+
+**Trace it:** on load no alerts. Submit empty: two alerts. Enter "Quạt" and "F02", submit: "F02 · Quạt". Change the code to "x" and submit: the error shows, the old result stays. "Nạp lại": `draft` = `saved`, `tried` = `false`, fields return to the accepted record and alerts clear.
+
+**Common mistakes:** `setSaved(draft)` stores spaces and unnormalised text. Reloading without `setTried(false)` can leave errors showing. Clearing `saved` on a failed submit destroys exactly what the clerk needs to restore.
+
+Three questions fit every form: what is being typed, has a submit been tried, what was accepted. Keep them separate and create, edit and undo all become easy.

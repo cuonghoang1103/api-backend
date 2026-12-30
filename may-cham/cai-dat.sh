@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 MAY="${MAY:-linux-nha}"
 
 ssh "$MAY" 'mkdir -p ~/ct-cham/app ~/ct-cham/o ~/.config/systemd/user'
-scp -q may-cham/server.mjs may-cham/hop.mjs may-cham/thu-that.mjs frontend/src/components/code-lab/cham/daNgon.mjs "$MAY":ct-cham/app/
+scp -q may-cham/server.mjs may-cham/hop.mjs may-cham/vaoRa.mjs may-cham/luat.mjs may-cham/thu-that.mjs frontend/src/components/code-lab/cham/daNgon.mjs "$MAY":ct-cham/app/
 scp -q may-cham/ct-cham-java.service "$MAY":.config/systemd/user/ct-cham-java.service
 
 # khoá HMAC: tạo MỘT lần trên máy nhà, không bao giờ in ra

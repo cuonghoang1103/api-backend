@@ -43,6 +43,7 @@ function khungBoKiem(tj: unknown): Tho | null {
     soKiem: typeof tj.soKiem === 'number' ? tj.soKiem : mang(tj.kiem).length,
     ...(Array.isArray(tj.thangDiem) ? { thangDiem: tj.thangDiem.map((t) => chon(t, ['ma', 'ten', 'diem'])) } : {}),
     ...(tj.chayTaiMay ? { chayTaiMay: true } : {}),
+    ...(tj.javaVao ? { javaVao: true } : {}),
   };
 }
 

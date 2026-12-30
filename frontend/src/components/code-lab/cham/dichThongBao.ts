@@ -141,6 +141,20 @@ const BANG: ReadonlyArray<readonly [RegExp, string]> = [
   [/Máy chấm Java đang bận — thử lại sau ít phút\./g, 'The Java grader is busy. Try again in a few minutes.'],
   [/Máy chấm Java lỗi: /g, 'Java grader error: '],
   [/Hôm nay bạn đã chấm Java (\S+) lượt — mai chấm tiếp nhé \(JavaScript\/Python vẫn chấm trong trình duyệt\)\./g, 'You have used all $1 Java runs for today. Come back tomorrow (JavaScript and Python still run in your browser).'],
+  // Java nhiều tệp, so chữ in ra (src/services/codeLab.mayChu.ts, 30/12/2026)
+  [/Chưa chấm được bài này: máy chấm Java đang chạy bản cũ, chưa biết chấm bài nhiều tệp\. Đây không phải lỗi bài của bạn\. Bạn chạy trên máy rồi dán kết quả vào khung Kiểm bài để so nhé\./g, 'This one cannot be graded yet: the Java grader is an older version that does not know multi-file problems. Nothing is wrong with your code. Run it on your machine and paste the output into the check panel to compare.'],
+  [/Máy chấm Java trả lời thiếu, chưa chấm được\. Bạn thử lại nhé\./g, 'The Java grader sent an incomplete reply, so nothing was graded. Please try again.'],
+  [/Quá giờ: chương trình chưa chịu dừng\. Hay gặp nhất là vòng lặp vô tận, hoặc menu không đọc tới lựa chọn thoát\./g, 'Timed out: the program never stopped. Usually an endless loop, or a menu that never reads the exit choice.'],
+  [/In ra quá nhiều \(trên 2 MB\): thường là vòng lặp vô tận vì hết dữ liệu nhập mà vẫn hỏi lại\./g, 'Printed too much (over 2 MB): usually an endless loop that keeps asking after the input has run out.'],
+  [/Dùng quá bộ nhớ cho phép\./g, 'Used more memory than allowed.'],
+  [/Chưa chạy, vì hai ca trước đã quá giờ\./g, 'Not run, because two earlier cases timed out.'],
+  [/Chương trình dừng vì lỗi:/g, 'The program stopped with an error:'],
+  [/^Tại: /g, 'At: '],
+  [/^không rõ$/g, 'unknown'],
+  [/Thiếu code Java \(các tệp \.java trong src\/\)\./g, 'Java code is missing (the .java files in src/).'],
+  [/Quá nhiều tệp \(tối đa (\S+)\)\./g, 'Too many files (at most $1).'],
+  [/Tên tệp ("[^"]*") không dùng được\. Tệp bài làm phải nằm trong src\/ và có đuôi \.java\./g, 'The file name $1 cannot be used. Your files must be in src/ and end in .java.'],
+  [/Có hai tệp cùng tên ("[^"]*")\./g, 'Two files have the same name $1.'],
   [/quá giờ/g, 'timed out'],
   [/(^|[^\p{L}])lỗi: /gu, '$1error: '],
 ];
@@ -150,7 +164,7 @@ const MAU = [...BANG].sort((a, b) => b[0].source.length - a[0].source.length);
 
 const CO_DAU = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i;
 /** Mở đầu bằng những chữ này thì chắc chắn là lời của máy chấm, phần còn lại có thể là chữ trong bài của người học. */
-const LOI_MAY = /^(ném |lỗi |Lỗi |Đã diệt|Còn sống|Test của bạn|Không nạp|Không tìm thấy|không ném lỗi|thiếu |module |Máy chấm |khung )/;
+const LOI_MAY = /^(ném |lỗi |Lỗi |Đã diệt|Còn sống|Test của bạn|Không nạp|Không tìm thấy|không ném lỗi|thiếu |module |Máy chấm |khung |Chương trình dừng vì lỗi|Tại: )/;
 
 /**
  * Đang dùng tiếng Việt ⇒ trả nguyên câu. "Nhận được" có khi là DỮ LIỆU của bài (chữ trên trang, dòng in ra) chứ không phải lời máy

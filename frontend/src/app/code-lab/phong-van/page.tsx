@@ -36,7 +36,7 @@ const MOI_TRANG = 50;
 const duongDe = (p: Pick<PvDe, 'trackSlug' | 'slug'>) => `/code-lab/${p.trackSlug}/${p.slug}?${thamSoVe('/code-lab/phong-van', dich('Luyện phỏng vấn', 'Interview practice'))}`;
 const TEN_BO: Record<string, { ten: string; phu: string }> = {
   'dsa-interview-practice': { get ten() { return dich('Phỏng vấn DSA', 'DSA interview'); }, get phu() { return dich('JavaScript · chấm tự động', 'JavaScript · auto-graded'); } },
-  'csd201-practice': { ten: 'CSD201', get phu() { return dich('Java · tự chấm trên máy', 'Java · grade it on your machine'); } },
+  'csd201-practice': { ten: 'CSD201', get phu() { return dich('Java · nhiều tệp, so chữ in ra', 'Java · several files, compares the output'); } },
 };
 const KHOA_SX: KhoaSapXep[] = ['thuTu', 'ten', 'doKho', 'tiLe', 'phut'];
 

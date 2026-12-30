@@ -1,13 +1,14 @@
 {
   "groupSlug": "fptu",
   "slug": "pro192-practice",
-  "name": "PRO192 — Luyện tập Java OOP (chạy & tự chấm trên máy)",
+  "name": "PRO192 — Luyện tập Java OOP (web chấm, hoặc chạy trên máy)",
   "language": "java",
   "color": "#b07219",
   "docsUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/",
   "status": "PUBLISHED",
   "level": "BEGINNER",
-  "description": "Bộ luyện môn PRO192 (Object-Oriented Programming, Java) theo từng bài học: chương trình nhập/xuất kiểu đề PE, lớp và đối tượng, đóng gói, kế thừa, đa hình, abstract/interface, ngoại lệ, mảng đối tượng, Collections, đọc/ghi tệp, Lab CT Library từng chương, LAB211 thực chiến và ⭐ Chuyên sâu (generics, lambda, stream, Java 17–21, hợp đồng đối tượng, SOLID, đa luồng). Website KHÔNG chấm: mỗi đề tải về một thư mục (code khởi đầu + máy chấm cham.mjs + ca mẫu), bạn làm trên máy với JDK của mình rồi chạy \"node cham.mjs\" — nó biên dịch bằng javac, chạy nhiều ca (có ca ẩn), so output từng dòng có diff, soi cấu trúc lớp bằng reflection (đề OOP) và luật review LAB211 (đề LAB211) rồi cho điểm; đạt hết thì bấm \"Tự đánh dấu đã giải\".",
+  "capNhatMoTa": true,
+  "description": "Bộ luyện môn PRO192 (Object-Oriented Programming, Java) theo từng bài học: chương trình nhập/xuất kiểu đề PE, lớp và đối tượng, đóng gói, kế thừa, đa hình, abstract/interface, ngoại lệ, mảng đối tượng, Collections, đọc/ghi tệp, Lab CT Library từng chương, LAB211 thực chiến và ⭐ Chuyên sâu (generics, lambda, stream, Java 17–21, hợp đồng đối tượng, SOLID, đa luồng). Bấm Nộp là máy chấm của web chấm 138 trên 155 đề: biên dịch, gõ từng ca vào bàn phím (có ca ẩn), so chữ in ra từng dòng, soi cấu trúc lớp (đề OOP) và luật review LAB211 (đề LAB211). 17 đề còn lại tự chạy trên máy: tải thư mục về, làm với JDK của mình rồi chạy \"node cham.mjs\", đạt hết thì bấm \"Tự đánh dấu đã giải\". Đề nào cũng tải về làm trên máy được.",
   "modules": [
     {
       "slug": "pro192-1-1-tu-duy-oo",

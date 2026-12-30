@@ -60,7 +60,7 @@ import { TraLoiTinh } from '@/components/code-lab/TraLoiTinh';
 import { KhungAnToan } from '@/components/code-lab/KhungAnToan';
 import { chayJs } from '@/components/code-lab/chayJs';
 import {
-  chamBai, chamDuoc, chapNhan, moTruocTs, moTruocPython, dungPython, theoDoiPython, type TrangThaiPython, coDaNgon, tinhDiem, LOAI_MAY_CHU, LOAI_TINH, TEN_LOAI,
+  chamBai, chamDuoc, chapNhan, moTruocTs, moTruocPython, dungPython, theoDoiPython, type TrangThaiPython, coDaNgon, laJavaVaoRa, tinhDiem, LOAI_MAY_CHU, LOAI_TINH, TEN_LOAI,
   type KetQuaKiem, type NgonLam, type TestsJson,
 } from '@/components/code-lab/cham';
 import { bienDichReact, dungTrangDom, dungTrangReact } from '@/components/code-lab/cham/chamKhung';
@@ -69,6 +69,7 @@ import { TEN_NGON, laTepCua, ngonCuaLuot, tepCuaLuot, filesSauKhiNap, seMatBanNh
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import { useDich } from '@/lib/useDich';
 import { dichThongBao } from '@/components/code-lab/cham/dichThongBao';
+import { loiMayCham } from '@/components/code-lab/cham/loiMayCham';
 import { chuMayChu, dich, ngonDich, vung } from '@/lib/dich';
 import { KiemBai } from '@/components/code-lab/kiemBai/KiemBai';
 import type { NapVaoKhung } from '@/components/code-lab/kiemBai/KhungMo';
@@ -246,9 +247,10 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
   // ─── loại chấm ───
   const tj = ex?.testsJson ?? null;
   const loai = ex?.gradeKind ?? tj?.loai ?? null;
-  const coMayCham = !!tj && chamDuoc(loai) && (tj.soKiem ?? (tj.kiem?.length ?? 0)) > 0;
+  /* Java nhiều tệp, so chữ in ra (30/12/2026): PRO192, CSD201… chấm ở máy chấm máy chủ */ const laJava = loai === 'java' && laJavaVaoRa(tj);
+  const coMayCham = !!tj && (chamDuoc(loai) || laJava) && (tj.soKiem ?? (tj.kiem?.length ?? 0)) > 0;
   const laTinh = !!loai && LOAI_TINH.has(loai);
-  const choMayChu = !!loai && LOAI_MAY_CHU.has(loai);
+  const choMayChu = !!loai && LOAI_MAY_CHU.has(loai) && !laJava;
   // ─── đề đa ngôn ngữ (07/12/2026): JS + Python chấm trong trình duyệt, Java ở máy chấm máy nhà ───
   const ngonMayChu = sanSang ? null : (ex as DeCongKhai | null)?.ngonLam;
   const ngonCo = useMemo<NgonLam[]>(() => {
@@ -319,7 +321,7 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
   const chamJava = useCallback(async (cheDo: 'chay' | 'nop') => {
     if (!ex || !tj || cham.dang) return;
     setPane('code');
-    if (!isAuthed) { setCham({ ...CHAM_RONG, loi: dich('Đăng nhập để chấm Java — code Java chạy trên máy chấm máy chủ (JavaScript/Python chấm ngay trong trình duyệt).', 'Log in to grade Java: Java code runs on the grading server (JavaScript and Python are graded right in your browser).') }); return; }
+    if (!isAuthed) { setCham({ ...CHAM_RONG, loi: laJava ? dich('Đăng nhập để chấm bài này. Chưa đăng nhập thì bạn vẫn chạy trên máy rồi dán kết quả vào khung Kiểm bài để so được.', 'Log in to have this graded. Without an account you can still run it on your machine and paste the output into the check panel to compare.') : dich('Đăng nhập để chấm Java — code Java chạy trên máy chấm máy chủ (JavaScript/Python chấm ngay trong trình duyệt).', 'Log in to grade Java: Java code runs on the grading server (JavaScript and Python are graded right in your browser).') }); return; }
     setCham({ ...CHAM_RONG, dang: cheDo });
     const t0 = performance.now();
     try {
@@ -338,10 +340,10 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
         setLuotNop((ds) => (ds ? [d.luu!.submission, ...ds] : ds));
       }
     } catch (e) {
-      const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      setCham({ ...CHAM_RONG, loi: chuMayChu(msg && dichThongBao(msg)) || (msg ? dich(msg, 'The grading server could not run this. Please try again in a moment.') : e instanceof Error ? e.message : String(e)) });
+      const tra = (e as { response?: { data?: { message?: string; code?: string } } })?.response?.data; const msg = tra?.message;
+      setCham({ ...CHAM_RONG, mayTat: !tra || !!loiMayCham(tra.code), loi: loiMayCham(tra?.code, laJava) || chuMayChu(msg && dichThongBao(msg)) || (msg ? dich(msg, 'The grading server could not run this. Please try again in a moment.') : e instanceof Error ? e.message : String(e)) });
     }
-  }, [ex, tj, cham.dang, isAuthed, files]);
+  }, [ex, tj, cham.dang, isAuthed, files, laJava]);
 
   /** Đếm kiểm đã chấm xong để hiện "12/37" trong lúc chờ (onTung của máy chấm). */
   const demTienDo = useCallback(() => {
@@ -350,7 +352,7 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
 
   const chayThu = useCallback(async () => {
     if (!ex || !tj || cham.dang || laTinh) return; // trắc nghiệm/bảng: chỉ có Nộp
-    if (ngonDung === 'java') { void chamJava('chay'); return; }
+    if (ngonDung === 'java' || laJava) { void chamJava('chay'); return; }
     const tongMau = Array.isArray(tj.kiem) ? tj.kiem.length : 0;
     setCham({ ...CHAM_RONG, dang: 'chay', tienDo: { xong: 0, tong: tongMau } });
     setPane('code');
@@ -360,14 +362,14 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
     } catch (e) {
       setCham({ ...CHAM_RONG, loi: e instanceof Error ? e.message : String(e) });
     }
-  }, [ex, tj, tepMap, cham.dang, laTinh, ngonDung, chamJava, demTienDo]);
+  }, [ex, tj, tepMap, cham.dang, laTinh, laJava, ngonDung, chamJava, demTienDo]);
 
   // Vừa mở tệp: đợi mã mới vào khung soạn (và lượt chấm cũ xong) rồi mới chạy kiểm mẫu.
   useEffect(() => { if (!choChay || cham.dang) return; setChoChay(false); void chayThu(); }, [choChay, cham.dang, chayThu]);
 
   const nop = useCallback(async () => {
     if (!ex || !tj || cham.dang) return;
-    if (ngonDung === 'java') { void chamJava('nop'); return; }
+    if (ngonDung === 'java' || laJava) { void chamJava('nop'); return; }
     setCham({ ...CHAM_RONG, dang: 'nop' });
     setPane('code');
     const t0 = performance.now();
@@ -404,7 +406,8 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
       const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
       setCham({ ...CHAM_RONG, loi: chuMayChu(msg && dichThongBao(msg)) || (msg ? dich(msg, 'The grading server could not run this. Please try again in a moment.') : e instanceof Error ? e.message : String(e)) });
     }
-  }, [ex, tj, tepMap, traLoi, files, isAuthed, laTinh, cham.dang, ngonDung, chamJava, demTienDo]);
+  }, [ex, tj, tepMap, traLoi, files, isAuthed, laTinh, laJava, cham.dang, ngonDung, chamJava, demTienDo]);
+  /* máy chấm Java nằm ở máy nhà, có lúc tắt: khi đó mở lại đường tự chạy, dán kết quả để so, tự đánh dấu */ const mayTat = laJava && !!cham.mayTat;
 
   const moXemTruoc = useCallback(async () => {
     if (!ex || !tj) return;
@@ -480,7 +483,7 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
   const coThanhKiem = coMayCham && !laTinh;
   // Khung kiểm thử thấp khi chưa chạy (đủ thấy vài kiểm mẫu), cao hơn khi có kết quả — editor nhường chỗ.
   const tpH = coThanhKiem ? (cham.ketQua || cham.dang || cham.loi ? 360 : 196) : 0;
-  const rightChrome = 150 + tpH + (runOut != null ? 178 : 0) + (choMayChu ? 40 : 0) + (ngonDung !== 'javascript' ? 64 : 0) + (laTinh ? 0 : 84);
+  const rightChrome = 150 + tpH + (runOut != null ? 178 : 0) + (choMayChu ? 40 : 0) + (ngonDung !== 'javascript' || laJava ? 64 : 0) + (laTinh ? 0 : 84);
   const editorHeight = inDesk ? 440 : isWide && wsH ? Math.min(1400, Math.max(200, wsH - rightChrome)) : 340;
 
   const save = async (markSolved = false) => {
@@ -892,6 +895,11 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
                     {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} <span className="max-sm:hidden">{dichChu('Lưu', 'Save')}</span>
                   </button>
                 )}
+                {mayTat && (
+                  <button type="button" onClick={() => save(true)} disabled={saving} className="cl-btn cl-btn-solve" title={dichChu('Máy chấm đang tắt: bạn tự xác nhận đã làm xong', 'The grader is off: you confirm that you have finished it')}>
+                    <CheckCircle2 size={15} /> {dichChu('Tự đánh dấu đã giải', 'Mark as solved')}
+                  </button>
+                )}
                 <span className="cl-kbd-hint">{laTinh ? dichChu('⌘/Ctrl + Enter: nộp', '⌘/Ctrl + Enter: submit') : dichChu('⌘/Ctrl + Enter: chạy · + Shift: nộp', '⌘/Ctrl + Enter: run · + Shift: submit')}</span>
               </>
             ) : (
@@ -911,6 +919,9 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
 
           {choMayChu && (
             <p className="cl-note-server">{dichChu('⚙ Bài', '⚙ Graded by')} {TEN_LOAI[loai ?? ''] ?? loai}: <b>{dichChu('máy chấm máy chủ — sắp có', 'the grading server — coming soon')}</b>{dichChu('. Tạm thời chạy trên máy của bạn rồi tự đánh dấu.', '. For now, run it on your own machine and mark it as solved yourself.')}</p>
+          )}
+          {laJava && (
+            <p className="cl-note-server">{dichChu('Máy chấm biên dịch các tệp trong', 'The grader compiles the files in')} <code>src/</code>{dichChu(', gõ từng ca vào bàn phím rồi so chữ in ra. Lớp kiểm trong', ', types each case at the keyboard and compares what you print. It always uses its own copy of')} <code>cham/</code> {dichChu('luôn lấy bản của đề, sửa cũng không đổi kết quả.', ', so editing that folder changes nothing.')}</p>
           )}
           {ngonDung === 'java' && (
             <p className="cl-note-server">☕ <b>Java 21</b> {dichChu('— chấm trên', '— graded on')} <b>{dichChu('máy chấm máy chủ', 'the grading server')}</b> {dichChu('(hộp cát không mạng, chỉ đọc): viết trong', '(sandbox, no network, read-only): write inside')} <code>class Solution</code>{dichChu(', giữ đúng chữ ký;', ' and keep the signature;')} <code>ListNode</code>/<code>TreeNode</code> {dichChu('có sẵn. Mỗi kiểm tối đa 4 giây (không tính biên dịch). Một lượt mất khoảng 1–3 giây; máy chấm bận/tắt thì báo ngay — JavaScript/Python vẫn chấm trong trình duyệt.', 'are already imported. Each test gets 4 seconds at most (compiling not included). A run takes about 1–3 seconds. If the server is busy or down you are told right away; JavaScript and Python still run in your browser.')}</p>
@@ -979,7 +990,7 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
             </Link>
           )}
 
-          {sanSang && !laTinh && <KiemBai key={ex.id} ex={ex} lang={lang} coMayCham={coMayCham} isAuthed={isAuthed} runOut={chayConsole && runOut !== dich('Đang chạy…', 'Running…') ? runOut : null} nap={napTep} />}
+          {sanSang && !laTinh && <KiemBai key={ex.id} ex={ex} lang={lang} coMayCham={coMayCham && !mayTat} isAuthed={isAuthed} runOut={chayConsole && runOut !== dich('Đang chạy…', 'Running…') ? runOut : null} nap={napTep} />}
 
           {sanSang && coThanhKiem && <TestPanel tj={tj} st={cham} videoHref={video} ngon={ngonDung} tenThamSo={tenThamSo} />}
           {laTinh && (cham.ketQua || cham.loi || cham.dang) && <TestPanel tj={tj} st={cham} videoHref={video} chiKetQua />}

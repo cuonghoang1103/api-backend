@@ -23,7 +23,7 @@ import {
   type KetQuaKiem,
 } from './codeLab.cham.js';
 import { normalizeCodeBlocks, upsertProgress } from './codeLab.service.js';
-import { chamJavaMayNha, coDaNgon, tinhLuotNgay } from './codeLab.mayChu.js';
+import { chamJavaMayNha, chamJavaVaoRa, coDaNgon, laJavaVaoRa, tinhLuotNgay } from './codeLab.mayChu.js';
 
 const DE_SELECT = {
   id: true,
@@ -31,6 +31,7 @@ const DE_SELECT = {
   testsJson: true,
   gradeKind: true,
   language: true,
+  starterCodeJson: true, // máy chấm Java lấy lớp kiểm (cham/) từ bản của đề
   track: { select: { status: true } },
 } satisfies Prisma.CodeExerciseSelect;
 
@@ -123,13 +124,16 @@ export async function chamMayChu(userId: number, exerciseId: number, input: { co
   const blocks = normalizeCodeBlocks(input.code, 'java');
   if (JSON.stringify(blocks).length > TRAN_CODE_BYTES) throw new BadRequestError('Bài làm quá lớn (tối đa ~400 KB).');
   tinhLuotNgay(userId);
-  const r = await chamJavaMayNha(ex.testsJson, blocks, cheDo);
+  const vaoRa = laJavaVaoRa(ex.testsJson);
+  const r = vaoRa ? await chamJavaVaoRa(ex.testsJson, ex.starterCodeJson, blocks, cheDo) : await chamJavaMayNha(ex.testsJson, blocks, cheDo);
   const tinh = r.ketQua;
   const diemChay = tinhDiem(ex.testsJson, tinh);
   if (cheDo === 'chay') {
     return { cheDo, bienDich: r.bienDich, ketQua: tinh, diem: diemChay, ms: r.ms, luu: null };
   }
-  const luu = await ghiLuot(userId, ex, 'java', tinh, blocks as unknown as Prisma.InputJsonValue, input.code, r.ms);
+  // so chữ in ra: lưu gọn, chữ mẫu đã có trong đề
+  const deLuu = vaoRa ? tinh.map(({ mong: _mong, thay, ...k }) => ({ ...k, ...(thay ? { thay: thay.slice(0, 1000) } : {}) })) : tinh;
+  const luu = await ghiLuot(userId, ex, 'java', deLuu, blocks as unknown as Prisma.InputJsonValue, input.code, r.ms);
   return { cheDo, bienDich: r.bienDich, ketQua: tinh, diem: luu.diem, ms: r.ms, luu };
 }
 

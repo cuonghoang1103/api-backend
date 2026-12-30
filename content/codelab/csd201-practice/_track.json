@@ -1,13 +1,14 @@
 {
   "groupSlug": "fptu",
   "slug": "csd201-practice",
-  "name": "CSD201 — Luyện tập Cấu trúc dữ liệu & Giải thuật bằng Java (chạy & tự chấm trên máy)",
+  "name": "CSD201 — Luyện tập Cấu trúc dữ liệu & Giải thuật bằng Java (web chấm, hoặc chạy trên máy)",
   "language": "java",
   "color": "#2f6f9f",
   "docsUrl": "https://docs.oracle.com/javase/8/docs/api/",
   "status": "PUBLISHED",
   "level": "INTERMEDIATE",
-  "description": "Bộ luyện môn CSD201 (Data Structures and Algorithms, Java) theo từng bài học: độ phức tạp, mảng động, danh sách liên kết đơn/vòng/kép, ngăn xếp, hàng đợi, hàng đợi ưu tiên, đệ quy, cây nhị phân, BST, AVL, heap, đồ thị (BFS, DFS, Dijkstra, cây khung nhỏ nhất, Euler), sắp xếp, băm, xử lý văn bản (KMP, Huffman, LZW, RLE), ⭐ thuật toán phỏng vấn và đề PE đúng khuôn trường (MyList/BSTree/Graph đọc data.txt, ghi f1.txt…). Website KHÔNG chấm: mỗi đề tải về một thư mục (code khởi đầu + máy chấm cham.mjs + ca mẫu), bạn làm trên máy với JDK của mình rồi chạy \"node cham.mjs\" — nó biên dịch bằng javac --release 8, chạy nhiều ca (có ca ẩn), so output từng dòng có diff, đi theo đúng các liên kết head/next/prev/left/right của cấu trúc bạn dựng (reflection), đo độ phức tạp trên input lớn có hạn giờ rồi cho điểm; đạt hết thì bấm \"Tự đánh dấu đã giải\".",
+  "capNhatMoTa": true,
+  "description": "Bộ luyện môn CSD201 (Data Structures and Algorithms, Java) theo từng bài học: độ phức tạp, mảng động, danh sách liên kết đơn/vòng/kép, ngăn xếp, hàng đợi, hàng đợi ưu tiên, đệ quy, cây nhị phân, BST, AVL, heap, đồ thị (BFS, DFS, Dijkstra, cây khung nhỏ nhất, Euler), sắp xếp, băm, xử lý văn bản (KMP, Huffman, LZW, RLE), ⭐ thuật toán phỏng vấn và đề PE đúng khuôn trường (MyList/BSTree/Graph đọc data.txt, ghi f1.txt…). Bấm Nộp là máy chấm của web chấm cả 236 đề: biên dịch bằng javac --release 8, gõ từng ca vào bàn phím (có ca ẩn), so chữ in ra từng dòng, đi theo đúng các liên kết head/next/prev/left/right của cấu trúc bạn dựng, thử input lớn có hạn giờ. Muốn làm trên máy thì tải thư mục về, dùng JDK của mình và chạy \"node cham.mjs\".",
   "modules": [
     {
       "slug": "csd201-big-o",

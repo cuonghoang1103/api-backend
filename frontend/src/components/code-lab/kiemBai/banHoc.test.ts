@@ -28,4 +28,10 @@ describe('CuongMini học cùng ở Code Lab', () => {
   });
   it('kiểm chỉ báo đạt hay không (web, đột biến) thì nhắc đọc mô tả, không nói bừa về return', () => { const r = keoCham(C({ ketQua: [K({})] }))!; assert.match(r[0], /mô tả/); assert.doesNotMatch(r[0], /return/); });
   it('chỉ trượt kiểm ẩn thì gợi thử giá trị rỗng, biên; đạt hết hay chưa chấm thì không nói', () => { assert.match(keoCham(C({ ketQua: [K({ dat: true }), K({ i: 5, an: true })] }))![0], /[Kk]iểm ẩn/); assert.equal(keoCham(C({ ketQua: [K({ dat: true })] })), null); assert.equal(keoCham(C({})), null); assert.equal(keoCham(C({ ketQua: [K({ boQua: 'x' })] })), null); });
+  it('Java so chữ in ra: nói đúng loại lỗi, không khuyên "return", không lộ chữ mẫu', () => {
+    assert.equal(dangBai(E({}), 'java'), 'inRa'); const J = (o: object) => keoCham(C({ ketQua: [K({ mong: 'BIMAT\n', ...o })] }), true)!;
+    for (const [o, vi] of [[{ thay: '', loi: 'Quá giờ: chương trình chưa chịu dừng.' }, /không dừng/], [{ thay: 'x', loi: 'Chương trình dừng vì lỗi:\nException in thread "main" java.lang.ArithmeticException: / by zero' }, /ArithmeticException/], [{ mong: undefined, thay: undefined, loi: 'Tại: Main.java:3' }, /luật/], [{ thay: '' }, /chưa in ra gì/]] as [object, RegExp][]) {
+      const r = J(o); assert.match(r[0], vi, JSON.stringify(o)); assert.doesNotMatch(r.join(' '), /return|BIMAT/); assert.ok(r[1]);
+    }
+  });
 });

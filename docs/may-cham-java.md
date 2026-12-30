@@ -27,6 +27,50 @@ trình duyệt ──POST /api/v1/code-lab/exercises/:id/cham-may-chu──► b
   tải URL ⇒ treo tới quá giờ/ghi /in, /etc ⇒ Read-only/shell: uid nobody, wget unreachable/bom luồng ⇒ pids/2 GB ⇒ OOM/
   System.exit/tiến trình nền bị dọn/ListNode/TreeNode/kiểm hiệu năng gọi nhiều lần), 3 song song qua hàng đợi, chữ ký sai ⇒ 401.
 
+## 1b. Kiểu thứ hai: nhiều tệp, đọc bàn phím, so chữ in ra (`java-vao-ra`, 30/12/2026)
+
+Cho đề dựng theo khuôn `cham.mjs` của PRO192, CSD201. Kiểu gọi hàm (`ngon: 'java'`) giữ nguyên từng dòng.
+
+- Mã: `may-cham/vaoRa.mjs` (chấm), `may-cham/luat.mjs` (luật mã nguồn, chép y `cham.mjs`, `luat.test.mjs` chạy song song hai bên),
+  `src/services/codeLab.mayChu.ts › chamJavaVaoRa`, `frontend/src/components/code-lab/cham/loiMayCham.ts` (câu báo khi chưa chấm được).
+- Đề: `testsJson = { loai: 'java', javaVao: { main, release?, chung? }, kiem: [{ kiem: 'chay', nhap, mongDoi, an?, tep? } | { kiem: 'luat', luat }] }`,
+  `gradeKind = 'java'`. Kiểm ẩn, tệp dữ liệu dùng chung và nội dung luật không bao giờ ra khỏi máy chủ.
+- So như `cham.mjs`: bỏ khoảng trắng cuối dòng và dòng trống cuối, còn lại đúng từng chữ.
+- Cách ly: cùng hộp cát ở mục 1. Mỗi ca một JVM (heap 384 MB, 8 giây), cả bài tối đa 55 giây, quá giờ hai ca thì dừng. Chữ in ra
+  tối đa 2 MB. Yêu cầu chỉ nhận `src/**.java` và `cham/**.java`, tên là chữ, số, gạch dưới, sâu tối đa 7 tầng, không `..`; tối đa 80 tệp,
+  100 KB một tệp, 200 KB cả bài. Lớp kiểm trong `cham/` lấy từ đề, bản người học sửa bị bỏ. Chữ mong đợi không vào container.
+- Giới hạn đã biết: bài làm chạy cùng người dùng `nobody` với tệp `.class` vừa dịch nên nó tự sửa được lớp của chính nó giữa hai ca.
+  Chỉ ảnh hưởng kết quả của chính người nộp, không đọc được đáp án.
+- Đề nào giữ tự chạy: `content/codelab/<bộ>/_thu-cong.json` (`{ "<id đề>": "lý do" }`). Bộ có tệp này thì `codelab-xuat-de.mjs` tự gắn phần chấm máy.
+- Kiểm thật bằng Java trên máy: `node scripts/kiem-java-vao-ra.mjs --bo <tên bộ hoặc đường dẫn>[,…] [--ghi] [--song 2]`: lời giải mẫu chạy hai
+  lần đều đạt và in ra giống nhau, code khởi đầu phải trượt. Số đo 30/12: PRO192 138 trên 155 đề, CSD201 236 trên 236, 1.106 ca (613 ẩn), 322 luật.
+- Thử trong hộp cát ở máy nhà bằng bản riêng (30/12, đã xoá): 56 yêu cầu đúng mong đợi, mỗi bài 1,0–3,4 s; vòng lặp vô tận, in vô tận, ăn hết
+  bộ nhớ, bom luồng, mở mạng, ghi ra ngoài đều bị chặn. Kiểu gọi hàm 22/22 như cũ. Bản riêng chạy bằng `CT_CHAM_TEN`, `CT_CHAM_GOC`,
+  `CT_CHAM_CONG`, `CT_CHAM_KHOA`, `CT_CHAM_SO_KHE=1`, `CT_CHAM_KHONG_TAI=1` (không kéo ảnh) nên không đụng container đang phục vụ.
+
+### Phát hành (CHƯA làm, chờ duyệt)
+
+Làm máy chấm trước, web sau.
+
+1. Giữ bản cũ: `ssh linux-nha 'cp -a ~/ct-cham/app ~/ct-cham/app.truoc-3012'`.
+2. `bash may-cham/cai-dat.sh` từ Mac, ở đúng commit sẽ deploy. Máy chấm dựng lại hai container, Java ngưng chấm khoảng 16–30 giây.
+3. `ssh linux-nha 'curl -s 127.0.0.1:8110/suc-khoe'` phải có `"ok":true` và `"kieu":["java","java-vao-ra"]`. Rồi `cd ~/ct-cham/app && node thu-that.mjs thu-ca.json`, 22/22.
+4. Deploy web như thường lệ. Không có migration, không có biến môi trường mới, không sửa nginx. Bước seed nội dung đổi 374 đề sang `gradeKind = 'java'` và ghi đè tên, mô tả hai bộ (cờ `capNhatMoTa` trong `_track.json`).
+5. Vào một đề PRO192 và một đề CSD201: Chạy thử, Nộp code khởi đầu (trượt), dán lời giải rồi Nộp (đạt).
+
+| Web | Máy chấm | Đề DSA (gọi hàm) | Đề PRO192, CSD201 |
+|---|---|---|---|
+| cũ | mới | như cũ | như cũ, tự chạy |
+| mới | cũ | như cũ | báo "Chưa chấm được… máy chấm đang chạy bản cũ", không lưu lượt nộp, không báo sai; hiện lại khung dán kết quả và nút tự đánh dấu |
+| mới | tắt | "đang tắt" | như dòng trên, câu báo là "đang tắt" |
+| mới | mới | như cũ | chấm |
+
+### Lùi
+
+- Chỉ máy chấm: `ssh linux-nha 'cd ~/ct-cham && rm -rf app && mv app.truoc-3012 app && systemctl --user restart ct-cham-java'`. Web tự báo "chưa chấm được", đề DSA không ảnh hưởng.
+- Cả web: `git revert` commit này rồi deploy, bước seed đưa 374 đề về `manual`. Lượt nộp đã lưu và bài đã giải vẫn còn nguyên.
+- Một đề chấm oan: thêm id và lý do vào `_thu-cong.json`, chạy `node scripts/codelab-xuat-de.mjs --track <bộ>`, sửa số trong `_track.json`, deploy.
+
 ## 2. KẾ HOẠCH thay đổi — CẦN DUYỆT (chưa làm gì trên VPS)
 
 ### 2.1 Đường hầm (máy nhà) — chọn MỘT

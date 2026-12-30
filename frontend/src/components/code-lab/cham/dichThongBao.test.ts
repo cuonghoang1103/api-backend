@@ -51,3 +51,12 @@ test('không đụng vào dữ liệu của bài: chữ trên trang, chuỗi tro
   assert.equal(dichThongBao('Lỗi SQL (dòng 1): x\n— SQL error (line 1): x'), 'SQL error (line 1): x');
   assert.equal(dichThongBao('Không tìm thấy tệp "./Thẻ" (import từ src/App.js)'), 'File "./Thẻ" was not found (imported from src/App.js)');
 });
+
+test('MỌI câu báo của máy chấm Java (backend) có bản tiếng Anh', () => {
+  const cau = cauTrong(readFileSync(path.join(DAY, '../../../../../src/services/codeLab.mayChu.ts'), 'utf8'));
+  assert.ok(cau.length > 15, `rút được ${cau.length} câu`);
+  datNgonDich('en');
+  assert.deepEqual(cau.filter((s) => VN.test(dichThongBao(s))).map((s) => `${s} ⇒ ${dichThongBao(s)}`), []);
+  assert.equal(dichThongBao('Tên tệp "../Bài.java" không dùng được. Tệp bài làm phải nằm trong src/ và có đuôi .java.'), 'The file name "../Bài.java" cannot be used. Your files must be in src/ and end in .java.');
+  assert.equal(dichThongBao('Chương trình dừng vì lỗi:\nException in thread "main" X: Số dư âm'), 'The program stopped with an error:\nException in thread "main" X: Số dư âm');
+});

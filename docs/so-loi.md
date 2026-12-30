@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Web Code Lab — Máy chấm Java tắt thì trang báo "Internal Server Error" (MAYCHAMTAT3012)
+- **Triệu chứng:** máy chấm Java ở máy nhà tắt, bận hoặc đang khởi động lại, người học bấm Nộp thấy "Internal Server Error" (hoặc câu chung chung) thay vì "Máy chấm Java đang tắt".
+- **Nguyên nhân:** `src/services/codeLab.mayChu.ts` ném lỗi 502, 503 kèm câu tiếng Việt, nhưng `src/middleware/errorHandler.ts` thay mọi câu của lỗi 5xx bằng câu chung để không lộ lỗi nội bộ. Test cũ gọi thẳng hàm nên không thấy.
+- **Cách sửa:** (commit cùng mục này) giữ nguyên `errorHandler`; trang bài chọn câu theo `code` (`frontend/src/components/code-lab/cham/loiMayCham.ts`), có hai thứ tiếng, test đọc mọi mã trong `codeLab.mayChu.ts`.
+- **Ảnh hưởng:** mọi đề chấm Java trên web từ 07/12/2026. Kết quả chấm không sai, chỉ sai câu báo.
+- **Bài học:** câu của lỗi 5xx không tới được trình duyệt, chỉ `code` tới được. Lỗi nào người dùng cần đọc thì phải thử qua HTTP thật, không chỉ gọi hàm.
+
 ### 30/12/2026 — Web Code Lab — Hai CuongMini cùng lúc, con to đè bảng so, cười bay tim lúc bài sai, tô khác nhau nửa chữ (LOITRONGKHUNG3012)
 - **Triệu chứng:** vừa so xong, robot to và bong bóng đứng trên bảng so, nói lại y dòng đỏ đã có; bài sai mà mắt cười, ngực có tim; "false" với "true" chỉ tô "fals" với "tru"; lúc đạt có hai con, pháo giấy bay qua chữ "Accepted".
 - **Nguyên nhân:** mọi kết quả đi qua `baoTinhHuong` kiểu nhảy ra to, bài đạt còn gọi thêm `baoHoc('xong')`. Kho động tác "sai" có `votCuoi`, `aiUi`. `khacNhauTrongDong` cắt theo ký tự. Khung vẽ pháo giấy rộng 2,7 lần robot.

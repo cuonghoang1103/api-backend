@@ -74,6 +74,19 @@ const choice = {
   ],
 };
 
+describe("loại 'java': nhiều tệp, so chữ in ra (30/12/2026)", () => {
+  const java = {
+    loai: 'java', chayTaiMay: { lenh: 'node cham.mjs' }, javaVao: { main: 'Main', chung: { f1: { 'data.txt': 'BI_MAT_TEP' } } },
+    kiem: [{ kiem: 'chay', moTa: 'a', nhap: '1', mongDoi: 'x' }, { kiem: 'chay', moTa: 'b', an: true, nhap: 'BI_MAT_NHAP', mongDoi: 'BI_MAT_RA' }, { kiem: 'luat', moTa: 'c', luat: { re: 'BI_MAT_LUAT' } }],
+  };
+  it('kiểm ẩn, tệp dữ liệu và mẫu luật không rời máy chủ, kể cả khi trang xin bộ kiểm đủ', () => {
+    for (const r of [testsCongKhai(java, 5)!, testsDayDu(java, 5)!]) {
+      assert.ok(!JSON.stringify(r).includes('BI_MAT'), JSON.stringify(r));
+      assert.deepEqual((r.kiem as Array<{ i: number }>).map((k) => k.i), [0, 2]); assert.equal(r.soKiem, 3); assert.equal(r.soAn, 1); assert.deepEqual(r.javaVao, { main: 'Main' });
+    }
+  });
+});
+
 describe('choice / order / table', () => {
   it('công khai KHÔNG mang đáp án, chỉ băm', () => {
     const c = testsCongKhai(choice, 9)!;

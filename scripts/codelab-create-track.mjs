@@ -49,6 +49,11 @@ if (!group) { console.error(`group "${def.groupSlug}" not found`); process.exit(
 let track = await prisma.codeTrack.findUnique({ where: { slug: tSlug } });
 if (track) {
   console.log(`  = track exists (id ${track.id}, status ${track.status})`);
+  // Track đã có thì tên và mô tả trong CSDL thắng (admin có thể đã sửa tay). Tệp khai `capNhatMoTa: true` mới ghi đè, vd khi bộ đề đổi cách chấm (30/12/2026).
+  if (def.capNhatMoTa === true && def.description && (def.description !== track.description || def.name !== track.name)) {
+    console.log('  ~ cập nhật tên, mô tả track');
+    if (APPLY) await prisma.codeTrack.update({ where: { id: track.id }, data: { name: def.name, description: def.description } });
+  }
 } else {
   const maxOrder = await prisma.codeTrack.aggregate({ where: { groupId: group.id }, _max: { sortOrder: true } });
   const sortOrder = (maxOrder._max.sortOrder ?? -1) + 1;

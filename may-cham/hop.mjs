@@ -20,7 +20,12 @@ import path from 'node:path';
 
 export const ANH = process.env.CT_CHAM_ANH || 'eclipse-temurin:21-jdk-alpine';
 const GOC = process.env.CT_CHAM_GOC || path.join(process.env.HOME || '/tmp', 'ct-cham');
-const NHAN = 'ct-cham=java';
+/** Tên + nhãn container. Bản THỬ chạy cạnh bản thật phải đặt tên khác, vì lúc khởi động dịch vụ dọn mọi container mang nhãn của mình. */
+const TEN = /^[a-z][a-z0-9-]{2,40}$/.test(process.env.CT_CHAM_TEN || '') ? process.env.CT_CHAM_TEN : 'ct-cham-java';
+const NHAN = TEN === 'ct-cham-java' ? 'ct-cham=java' : `ct-cham=${TEN}`;
+
+/** Cờ JVM của kiểu so chữ in ra: chữ UTF-8 và kiểu số như máy chấm người học chạy ở nhà (cham.mjs). */
+export const CO_JAVA = ['-XX:-UsePerfData', '-XX:+UseSerialGC', '-Xms64m', '-Xmx384m', '-Xss16m', '-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US'];
 
 /** Chạy một lệnh, gom stdout/stderr (có trần), giết khi quá giờ. ⇒ { ma, out, err, quaGio, ms } */
 export function chay(lenh, args, { timeoutMs = 60000, tranOut = 4 * 1024 * 1024, stdin = null } = {}) {
@@ -40,7 +45,7 @@ export function chay(lenh, args, { timeoutMs = 60000, tranOut = 4 * 1024 * 1024,
 class Khe {
   constructor(so) {
     this.so = so;
-    this.ten = `ct-cham-java-${so}`;
+    this.ten = `${TEN}-${so}`;
     this.thuMuc = path.join(GOC, 'o', String(so));
     this.trangThai = 'tat'; // tat | khoi-dong | san | ban | hong
     this.daChay = 0;
@@ -74,7 +79,28 @@ class Khe {
     for (const [ten, noiDung] of Object.entries(tep)) fs.writeFileSync(path.join(this.thuMuc, ten), noiDung, { mode: 0o644 });
   }
 
-  exec(args, opts) { return chay('docker', ['exec', '-u', '65534:65534', this.ten, ...args], opts); }
+  exec(args, opts) { return chay('docker', ['exec', ...(opts?.stdin != null ? ['-i'] : []), '-u', '65534:65534', this.ten, ...args], opts); }
+
+  // ─── kiểu "nhiều tệp, đọc bàn phím, so chữ in ra" (vaoRa.mjs, 30/12/2026) ───
+  /** Ghi cây tệp vào /in/<con>. Tên đã được vaoRa.mjs kiểm; ở đây chặn thêm lần nữa mọi đường dẫn ra ngoài thư mục của khe. */
+  ghiCay(con, tep) {
+    const goc = path.join(this.thuMuc, con); fs.rmSync(goc, { force: true, recursive: true }); fs.mkdirSync(goc, { recursive: true, mode: 0o755 });
+    for (const [ten, noiDung] of Object.entries(tep)) { const p = path.resolve(goc, ten); if (!p.startsWith(goc + path.sep)) throw new Error('đường dẫn ra ngoài'); fs.mkdirSync(path.dirname(p), { recursive: true, mode: 0o755 }); fs.writeFileSync(p, noiDung, { mode: 0o644 }); }
+  }
+
+  bienDich({ tep, release }) {
+    this.ghi({}); this.ghiCay('ma', tep);
+    // -proc:none: không chạy bộ xử lý annotation nào lúc biên dịch
+    return this.exec(['sh', '-c', 'mkdir -p /tmp/r && cd /in/ma && exec timeout -s KILL 40 javac "$@"', 'javac', '-J-XX:-UsePerfData', '-J-XX:TieredStopAtLevel=1', '-J-Xmx256m',
+      ...(release ? ['--release', String(release), '-Xlint:-options'] : []), '-proc:none', '-encoding', 'UTF-8', '-nowarn', '-Xmaxerrs', '20', '-d', '/tmp/r', ...Object.keys(tep)], { timeoutMs: 60000 });
+  }
+
+  /** Một ca: giết tiến trình ca trước để lại, thư mục làm việc mới, chữ gõ vào qua stdin. */
+  chayCa({ main, vao, tep, giay }) {
+    this.ghiCay('tep', tep);
+    return this.exec(['sh', '-c', 'kill -9 -1 2>/dev/null; rm -rf /tmp/w && mkdir /tmp/w && cp -r /in/tep/. /tmp/w && cd /tmp/w && exec timeout -s KILL "$@"', 'java', String(giay), 'java', ...CO_JAVA, '-cp', '/tmp/r', main],
+      { stdin: vao, timeoutMs: (giay + 15) * 1000, tranOut: 2 * 1024 * 1024 });
+  }
 
   /** Dọn sau mỗi bài: giết mọi tiến trình (trừ tini + chính lệnh này), xoá /tmp; kiểm container còn sống. */
   async don() {
@@ -93,7 +119,7 @@ export class Ho {
   }
 
   async batDau(log = console.log) {
-    await chay('docker', ['pull', '-q', ANH], { timeoutMs: 600000 });
+    if (process.env.CT_CHAM_KHONG_TAI !== '1') await chay('docker', ['pull', '-q', ANH], { timeoutMs: 600000 });
     // dọn container mồ côi của lần chạy trước
     const ds = await chay('docker', ['ps', '-aq', '--filter', `label=${NHAN}`]);
     const ids = ds.out.split(/\s+/).filter(Boolean);

@@ -21,33 +21,48 @@ let nguon;
 const slugify = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd')
   .toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 
-function songNgu(s) {
-  if (!s) return null;
-  const [en, vi] = typeof s === 'string' ? s.split('|||') : [s.en, s.vi];
-  const gocVi = vi || en;
-  const banEn = vi ? en : dich[gocVi];
-  if (!banEn?.trim() || !gocVi?.trim() || banEn === gocVi || /[À-ỹđĐ]/u.test(banEn)) return null;
-  return bi(banEn, gocVi);
+function songNgu(vi, en = dich[vi]) {
+  if (!en?.trim() || !vi?.trim() || en === vi || /[À-ỹđĐ]/u.test(en)) return null;
+  return bi(en, vi);
 }
 
-function doKho(d, i, n) {
-  const muc = { de: 'EASY', vua: 'MEDIUM', kho: 'HARD', easy: 'EASY', medium: 'MEDIUM', hard: 'HARD' };
-  const ten = slugify(String(d.DO_KHO ?? d.KHO ?? d.MUC ?? d.doKho ?? ''));
-  return muc[ten] ?? ['EASY', 'MEDIUM', 'HARD'][Math.floor(i * 3 / n)];
+function chu(s) {
+  return esc(s).replace(/\x60([^\x60\n]+)\x60/g, '<code>$1</code>')
+    .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replaceAll('\n', '<br>');
+}
+
+// Giữ dữ liệu mẫu và yêu cầu. Những dòng làm sẵn một bước được đưa vào gợi ý.
+function deTap(d, lang, text) {
+  if (d.TEN_EN.includes('globstar')) {
+    return text.replace(/ \((?:ví dụ|for example,) \x60ls src\/.*?\x60\)/, '');
+  }
+  if (d.TEN_EN === 'Verify CLI tool readiness on your machine') {
+    const buoc = lang === 'vi' ? '2. Dòng 2: kiểm tra grep. Ghi ok grep nếu có hoặc MISSING grep nếu thiếu.' :
+      '2. Line 2: check grep. Write ok grep if available or MISSING grep if missing.';
+    return text.replace(/^2\.[\s\S]*?(?=^3\.)/m, buoc + '\n');
+  }
+  return text;
+}
+
+function khoiDe(s) {
+  return s.split(/\x60{3}[^\n]*\n([\s\S]*?)\n[ \t]*\x60{3}/g).map((phan, i) => {
+    if (i % 2) return pre(phan);
+    const html = chu(phan.trim());
+    return html.trim() ? '<p>' + html + '</p>' : '';
+  }).join('');
 }
 
 function chuanHoa(d, i, ds, loai, lesson) {
-  const thuTu = i + 1;
-  const kho = doKho(d, i, ds.length);
   const nhan = lesson.slug.match(/^lnx-(\d+)-(\d+)/)?.slice(1).join('.') ?? lesson.slug;
-  const tieuDe = 'Linux ' + nhan + ' ' + (loai === 'cau' ? 'Predict the output' : 'Terminal lab') + ' ' + thuTu;
-  const gt = songNgu(d.GIAI_THICH ?? d.GIAI ?? d.GT ?? d.giaiThich ?? d.giai);
-  const chung = { tieuDe, doKho: kho, phut: loai === 'cau' ? 2 : 5, the, tienQuyet: [lesson.slug] };
-  if (loai === 'cau') return { d, loai, chung, gt, du: !!gt };
-  const de = songNgu(d.DE ?? d.DE_BAI ?? d.YEU_CAU ?? d.de);
-  const goi = d.GOI_Y ?? d.GOI_Y1 ?? d.goiY ?? d.GOI;
-  const goiY = [goi, d.GOI_Y2].flat().filter(Boolean).map(songNgu);
-  return { d, loai, chung, gt, de, goiY, du: !!de && !!gt && goiY.length > 0 && goiY.every(Boolean) };
+  const ten = loai === 'cau' ? 'Predict the output ' + (i + 1) : d.TEN_EN.replaceAll('\x60', '');
+  const tieuDe = 'Linux ' + nhan + ' ' + ten;
+  const doKho = d.KHO ?? (ds.length === 4 ? ['EASY', 'EASY', 'MEDIUM', 'HARD'][i] : ['EASY', 'MEDIUM'][i]);
+  const gt = songNgu(d.GIAI_THICH);
+  const chung = { tieuDe, doKho, phut: loai === 'cau' ? 2 : { EASY: 5, MEDIUM: 8, HARD: 12 }[doKho], the, tienQuyet: [lesson.slug] };
+  if (loai === 'cau') return { d, loai, chung, gt, du: !!gt && !!songNgu(d.HOI_VI, d.HOI_EN) };
+  const de = songNgu(d.DE_VI, d.DE_EN);
+  const goiY = [d.GOI_Y1, d.GOI_Y2].map((h) => songNgu(h));
+  return { d, loai, chung, gt, de, goiY, du: !!de && !!gt && goiY.every(Boolean) };
 }
 
 export function docNguon() {
@@ -81,12 +96,12 @@ function tracNghiem({ d, chung, gt }) {
     opts.push(s ? pre(s) : '<i>No output / Không có đầu ra</i>');
   }
   if (opts.length < 2) throw new Error(chung.tieuDe + ': không đủ phương án khác nhau');
-  const cau = q('q1', ['What does this command print?' + pre(d.LENH), 'Lệnh này in ra gì?'],
-    opts, [esc(gt.en), esc(gt.vi)]);
+  const cau = q('q1', [chu(d.HOI_EN.replace('What does the following commands', 'What do the following commands')), chu(d.HOI_VI)],
+    opts, [chu(gt.en), chu(gt.vi)]);
   const de = tinh({
     ...chung,
-    moTa: bi('<p>Trace the command in Bash. Choose the output that matches every line, including spaces and blank lines.</p>' + pre(d.LENH),
-      '<p>Đọc lệnh Bash và chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p>' + pre(d.LENH)),
+    moTa: bi('<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p>' + pre(d.LENH),
+      '<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p>' + pre(d.LENH)),
     cauHoi: [cau],
     goiY: [
       bi('Read the command from left to right and track the arguments passed to each program.', 'Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.'),
@@ -98,10 +113,12 @@ function tracNghiem({ d, chung, gt }) {
     ],
   });
   // tinh() rút gọn khoảng trắng trong answers.md, nên lấy nguyên kết quả đã xáo.
+  de.moTa.en = de.moTa.en.split('<p><i>')[0];
+  de.moTa.vi = de.moTa.vi.split('<p><i>')[0];
   const { dapAn, luaChon } = de.tests.cauHoi[0];
   const dung = luaChon.find((o) => o.ma === dapAn[0]);
   de.loiGiai['answers.md'] = dung.ma + ')\n' + d.DUNG + '\n\n' + gt.en + '\n\n' + gt.vi;
-  de.giaiThich = bi(dung.noiDung + '<p>' + esc(gt.en) + '</p>', dung.noiDung + '<p>' + esc(gt.vi) + '</p>');
+  de.giaiThich = bi(dung.noiDung + '<p>' + chu(gt.en) + '</p>', dung.noiDung + '<p>' + chu(gt.vi) + '</p>');
   return { ...de, the };
 }
 
@@ -110,24 +127,24 @@ function terminal({ d, chung, gt, de, goiY }) {
   if (![CHUAN_BI, KIEM, LOI_GIAI, SAI].every((s) => typeof s === 'string') || !KIEM.trim() || !LOI_GIAI.trim()) {
     throw new Error(chung.tieuDe + ': thiếu lệnh');
   }
-  const id = slugify(chung.tieuDe);
+  const id = slugify(chung.tieuDe).slice(0, 45);
   const chuanBi = [
     'if ct_lab=$(mktemp -d "${TMPDIR:-/tmp}/' + id + '.XXXXXXXX") && cd -- "$ct_lab"; then',
     '  ct_lab=$(pwd -P)',
     CHUAN_BI,
+    '  printf "Lab: %s\\n" "$ct_lab"',
     'else',
     "  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'",
     'fi',
   ].join('\n');
   const ma = Buffer.from(KIEM).toString('base64');
   const kiem = [
-    'if [ -z "${ct_lab:-}" ] || [ "$(pwd -P)" != "$ct_lab" ]; then',
+    'if [ -z "${ct_lab:-}" ] || [ ! -d "$ct_lab" ] || [[ $ct_lab != */' + id + '.???????? ]]; then',
     "  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'",
-    "elif ct_check=$(printf '%s' '" + ma + "' | base64 -d) && bash -c \"$ct_check\"; then",
+    "elif ct_check=$(printf '%s' '" + ma + "' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then",
     "  printf '%s\\n' 'ĐẠT'",
     'else',
     '  ct_status=$?',
-    "  printf '%s\\n' '" + (de.en + ' / ' + de.vi).replaceAll("'", "'\\''") + "'",
     "  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"",
     'fi',
   ].join('\n');
@@ -139,24 +156,30 @@ function terminal({ d, chung, gt, de, goiY }) {
       'Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.';
     const k = vi ? 'Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.' :
       'Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.';
-    return '<p>' + esc(de[lang]) + ' ' + nen + '</p><p>' + chuan + '</p>' + pre(chuanBi) + '<p>' + k + '</p>' + pre(kiem);
+    const batDau = vi ? 'Mở terminal mới, gõ bash rồi nhấn Enter.' : 'Open a new terminal, type bash and press Enter.';
+    const lam = vi ? 'Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.' :
+      'Type your own commands at the prompt in the printed directory. Paths in the task start there.';
+    const them = CHUAN_BI.includes('python3 -c') ? (vi ? 'Cần có python3 để tạo dữ liệu mẫu.' : 'The setup requires python3 to create the sample files.') : '';
+    return '<p>' + batDau + ' ' + nen + ' ' + them + '</p><h4>' + (vi ? 'Chuẩn bị' : 'Setup') + '</h4><p>' + chuan + '</p>' + pre(chuanBi) +
+      '<h4>' + (vi ? 'Tự làm' : 'Your task') + '</h4><p>' + lam + '</p>' + khoiDe(deTap(d, lang, de[lang])) +
+      '<h4>' + (vi ? 'Kiểm tra' : 'Check') + '</h4><p>' + k + '</p>' + pre(kiem);
   };
   return {
     ...chung,
     ngonNgu: 'text',
     moTa: bi(noiDung('en'), noiDung('vi')),
-    yeuCau: [bi('Run the check in the directory created by the setup block.', 'Chạy khối kiểm trong thư mục do khối chuẩn bị tạo.')],
+    yeuCau: [bi('Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.', 'Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.')],
     tests: { loai: 'manual' },
     viDu: [{ input: bi('Run the check after completing the task.', 'Chạy khối kiểm sau khi làm bài.'), output: 'ĐẠT',
       explanation: bi('Look at the last line of the terminal output.', 'Xem dòng cuối trong terminal.') }],
-    goiY: [...goiY, bi('Use pwd to confirm where you are working.', 'Dùng pwd để kiểm tra thư mục đang đứng.')],
+    goiY,
     loiHayGap: [
       bi('Running the check in a different terminal session.', 'Chạy khối kiểm ở cửa sổ terminal khác.'),
       bi('Pasting the setup again before checking creates a fresh directory.', 'Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới.'),
     ],
     khoiDau: { 'setup.sh': chuanBi, 'check.sh': kiem },
     loiGiai: { 'solution.sh': LOI_GIAI },
-    giaiThich: bi('<p>' + esc(gt.en) + '</p>' + pre(LOI_GIAI), '<p>' + esc(gt.vi) + '</p>' + pre(LOI_GIAI)),
+    giaiThich: bi('<p>' + chu(gt.en) + '</p>' + pre(LOI_GIAI.replace(/^#.*\n/gm, '')), '<p>' + chu(gt.vi) + '</p>' + pre(LOI_GIAI)),
   };
 }
 
@@ -191,12 +214,14 @@ function baoCao(ds) {
     const sinh = nhom.filter((b) => b.du).length;
     console.log('Chương ' + chuong + ': ' + de.length + ' đề, đã dịch ' + du + ', thiếu ' +
       (de.length - du) + ', đủ ' + sinh + '/' + nhom.length + ' module');
-    for (const b of nhom.filter((b) => !b.du)) {
+    for (const b of nhom.filter((b) => !b.du && chuong <= 3)) {
       const thieu = b.danhSach.filter((e) => !e.du).map((e) => e.chung.tieuDe);
       console.log('  Bỏ qua ' + b.lesson.slug + ': ' + thieu.join(', '));
     }
   }
-  console.log(ds.length + '/103 bài học, ' + tong.length + '/925 đề, đã dịch ' + tong.filter((e) => e.du).length);
+  const daDich = tong.filter((e) => e.du).length;
+  console.log(ds.length + ' bài học, ' + tong.length + ' đề, đã dịch ' + daDich + ', còn thiếu ' + (tong.length - daDich));
+  console.log('Chờ nguồn: lnx-4-2, lnx-8-3, lnx-9-3, lnx-22-7.');
 }
 
 async function sinh() {
@@ -224,10 +249,10 @@ async function sinh() {
       ghi.push([tep, noiDung]);
     }
     const meta = muc.get(slug);
-    const level = m.de.some((d) => d.doKho !== 'EASY') ? 'INTERMEDIATE' : 'BEGINNER';
+    const level = lesson.chuong <= 3 ? 'BEGINNER' : 'INTERMEDIATE';
     muc.set(slug, {
       slug, name: meta?.name ?? m.ten, level: meta?.level ?? level,
-      description: 'Luyện: ' + m.de.map((d) => d.tieuDe.en ?? d.tieuDe).join(' · '),
+      description: 'Luyện: ' + lesson.title.split('|||').at(-1) + ' · ' + m.de.length + ' đề',
     });
   }
   kiemTen(modules);
@@ -241,8 +266,7 @@ async function sinh() {
     const r = spawnSync(process.execPath, [xuat, '--track', track.slug], { stdio: 'inherit' });
     if (r.status !== 0) throw new Error('Xuất JSON thất bại.');
   }
-  if (ds.length !== 103 || ds.flatMap((b) => b.danhSach).length !== 925 ||
-      ds.some((b) => b.lesson.chuong <= 3 && !b.du)) process.exitCode = 1;
+  if (ds.some((b) => b.lesson.chuong <= 3 && !b.du)) process.exitCode = 1;
 }
 
 if (process.argv[1] === import.meta.filename) {

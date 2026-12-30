@@ -88,4 +88,7 @@ export const ds = [
   },
 ];
 
-export default chuong('lnx-1-1-dau-nhac-ba-lenh', 'The prompt and three commands', ds);
+const moduleCu = chuong('lnx-1-1-dau-nhac-ba-lenh', 'The prompt and three commands', ds);
+
+import { themLuyen } from "./_tu-luyen.mjs";
+export default themLuyen("lnx-1-1-dau-nhac-ba-lenh", moduleCu);

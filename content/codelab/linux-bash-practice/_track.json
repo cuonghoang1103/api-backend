@@ -7,31 +7,127 @@
   "docsUrl": "https://man7.org/linux/man-pages/man1/bash.1.html",
   "status": "PUBLISHED",
   "level": "BEGINNER",
-  "description": "Bộ luyện đi kèm khoá Linux & Bash. Chương 1 luyện đọc dấu nhắc, chọn lệnh, lần theo đường dẫn, tìm file trong cây thư mục và đọc kết quả kiểm tra file. Chương 18 luyện viết hàm nhỏ để tách lệnh, tách từ, tìm file sẽ bị ghi, xếp mức nguy hiểm và soi thay đổi ngoài yêu cầu.",
+  "description": "Luyện theo từng bài của khoá Linux & Bash. Đoán kết quả lệnh qua câu hỏi trắc nghiệm, tự làm trong terminal thật và chạy lệnh kiểm tra ngay trên máy. Chương 18 còn có bài viết hàm để đọc lệnh và nhận diện thao tác nguy hiểm.",
   "modules": [
+    {
+      "slug": "lnx-0-5-bat-dau-tai-day",
+      "name": "Start here (1/2) — What Linux and the shell are, where they came from, why they matter",
+      "level": "BEGINNER",
+      "description": "Luyện: Bắt đầu tại đây (1/2) — Linux và shell là gì, ra đời thế nào, vì sao quan trọng với bạn · 10 đề"
+    },
+    {
+      "slug": "lnx-0-6-bat-dau-khi-khong-co",
+      "name": "Start here (2/2) — Life without it: real disasters, and how to learn without giving up",
+      "level": "BEGINNER",
+      "description": "Luyện: Bắt đầu tại đây (2/2) — Khi không biết nó: những sự cố thật, và cách học để không bỏ cuộc · 10 đề"
+    },
+    {
+      "slug": "lnx-0-1-gioi-thieu-lo-trinh",
+      "name": "0.1 — Who this course is for & the full roadmap",
+      "level": "BEGINNER",
+      "description": "Luyện: 0.1 — Khoá này cho ai & lộ trình toàn khoá · 10 đề"
+    },
+    {
+      "slug": "lnx-0-2-kernel-shell-terminal",
+      "name": "0.2 — Kernel, shell, terminal: three things people confuse",
+      "level": "BEGINNER",
+      "description": "Luyện: 0.2 — Kernel, shell, terminal: ba thứ người ta hay lẫn · 10 đề"
+    },
+    {
+      "slug": "lnx-0-3-cai-dat",
+      "name": "0.3 — Getting a real Linux shell on any machine",
+      "level": "BEGINNER",
+      "description": "Luyện: 0.3 — Có một shell Linux thật trên mọi loại máy · 10 đề"
+    },
+    {
+      "slug": "lnx-0-4-cach-hoc",
+      "name": "0.4 — Survival commands & how to study this course",
+      "level": "BEGINNER",
+      "description": "Luyện: 0.4 — Bộ lệnh sinh tồn & cách học khoá này · 10 đề"
+    },
     {
       "slug": "lnx-1-1-dau-nhac-ba-lenh",
       "name": "1.1 The prompt and three commands",
       "level": "BEGINNER",
-      "description": "Luyện: Which terminal is the lab? · The missing draft · A silent change of folder · Check the source and return"
+      "description": "Luyện: 1.1 — Dấu nhắc, và ba lệnh đầu tiên của bạn · 14 đề"
     },
     {
       "slug": "lnx-1-2-duong-dan",
       "name": "1.2 Absolute and relative paths",
       "level": "BEGINNER",
-      "description": "Luyện: The same name in two folders · A tilde in a message · Two jobs for one path · A report folder two levels up"
+      "description": "Luyện: 1.2 — Đường dẫn: tuyệt đối, tương đối, và các lối tắt · 14 đề"
     },
     {
       "slug": "lnx-1-3-cay-thu-muc",
       "name": "1.3 The filesystem hierarchy",
       "level": "BEGINNER",
-      "description": "Luyện: The port after a restart · A log and a database · The next boot · Two copies of a command"
+      "description": "Luyện: 1.3 — Cây thư mục: mỗi thư mục gốc để làm gì · 14 đề"
     },
     {
       "slug": "lnx-1-4-nhin-ky-mot-file",
       "name": "1.4 Looking closely at a file",
       "level": "BEGINNER",
-      "description": "Luyện: The mark after the name · A report with a misleading suffix · Which log takes the most space? · The newest log next to the prompt"
+      "description": "Luyện: 1.4 — Nhìn cho kỹ: ls -l, file, stat · 14 đề"
+    },
+    {
+      "slug": "lnx-2-1-tao-chep-chuyen-xoa",
+      "name": "2.1 — Create, copy, move, delete — safely",
+      "level": "BEGINNER",
+      "description": "Luyện: 2.1 — Tạo, chép, chuyển, xoá — một cách an toàn · 10 đề"
+    },
+    {
+      "slug": "lnx-2-2-glob-ky-tu-dai-dien",
+      "name": "2.2 — Globs: the shell expands, the command never sees the star",
+      "level": "BEGINNER",
+      "description": "Luyện: 2.2 — Glob: shell khai triển, lệnh không bao giờ thấy dấu sao · 10 đề"
+    },
+    {
+      "slug": "lnx-2-3-find",
+      "name": "2.3 — find: a real search engine for your filesystem",
+      "level": "BEGINNER",
+      "description": "Luyện: 2.3 — find: một cỗ máy tìm kiếm thật sự cho hệ thống file · 10 đề"
+    },
+    {
+      "slug": "lnx-2-4-lien-ket-va-nen",
+      "name": "2.4 — Links and archives: inodes, symlinks, and tar without looking it up",
+      "level": "BEGINNER",
+      "description": "Luyện: 2.4 — Liên kết và kho nén: inode, symlink, và tar mà không phải tra lại · 10 đề"
+    },
+    {
+      "slug": "lnx-3-1-dong-chuan-chuyen-huong",
+      "name": "3.1 — Three streams, and every way to redirect them",
+      "level": "BEGINNER",
+      "description": "Luyện: 3.1 — Ba dòng chuẩn, và mọi cách chuyển hướng chúng · 10 đề"
+    },
+    {
+      "slug": "lnx-3-2-ong-dan",
+      "name": "3.2 — Pipes: two programs, running at the same time",
+      "level": "BEGINNER",
+      "description": "Luyện: 3.2 — Ống dẫn: hai chương trình, chạy cùng một lúc · 10 đề"
+    },
+    {
+      "slug": "lnx-3-3-grep-regex",
+      "name": "3.3 — grep, and just enough regular expression",
+      "level": "BEGINNER",
+      "description": "Luyện: 3.3 — grep, và vừa đủ biểu thức chính quy · 10 đề"
+    },
+    {
+      "slug": "lnx-3-4-bo-cong-cu-nho",
+      "name": "3.4 — The small tools: cut, sort, uniq, tr, wc and friends",
+      "level": "BEGINNER",
+      "description": "Luyện: 3.4 — Bộ công cụ nhỏ: cut, sort, uniq, tr, wc và họ hàng · 10 đề"
+    },
+    {
+      "slug": "lnx-3-5-sed",
+      "name": "3.5 — sed: editing a stream you never open",
+      "level": "BEGINNER",
+      "description": "Luyện: 3.5 — sed: sửa một dòng dữ liệu mà bạn không hề mở ra · 10 đề"
+    },
+    {
+      "slug": "lnx-3-6-awk",
+      "name": "3.6 — awk: a whole language in one line",
+      "level": "BEGINNER",
+      "description": "Luyện: 3.6 — awk: cả một ngôn ngữ gói trong một dòng · 10 đề"
     },
     {
       "slug": "lnx-18-3-mo-mot-lenh-dai",

@@ -1,0 +1,776 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-3-5-sed",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-3-5-sed"
+  },
+  "exercises": [
+    {
+      "title": "Linux 3.5 Predict the output 1",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-5-sed"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'go go go\\n' | sed 's/go/run/'\nprintf 'go go go\\n' | sed 's/go/run/2'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'go go go\\n' | sed 's/go/run/'\nprintf 'go go go\\n' | sed 's/go/run/2'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 3.5 Predict the output 1\n\nAnswer in the answer panel (no code needed).\n\n1. What do these two sed commands print?Hai lệnh sed dưới đây in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nrun go go\ngo run go\n\nThe default substitution replaces the first occurrence. The numeric flag 2 targets the second occurrence only.\n\nKhông có cờ `g`, lệnh `s/go/run/` chỉ thay lần khớp đầu tiên trên mỗi dòng (`run go go`). Cờ số `2` ở cuối `s/go/run/2` chỉ thay duy nhất lần khớp thứ 2 trên mỗi dòng (`go run go`), chứ không phải thay 2 lần hay thay ở dòng 2.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>run go go\ngo run go</pre><p>The default substitution replaces the first occurrence. The numeric flag 2 targets the second occurrence only.</p>",
+      "solutionExplanationHtmlVi": "<pre>run go go\ngo run go</pre><p>Không có cờ <code>g</code>, lệnh <code>s/go/run/</code> chỉ thay lần khớp đầu tiên trên mỗi dòng (<code>run go go</code>). Cờ số <code>2</code> ở cuối <code>s/go/run/2</code> chỉ thay duy nhất lần khớp thứ 2 trên mỗi dòng (<code>go run go</code>), chứ không phải thay 2 lần hay thay ở dòng 2.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What do these two <code>sed</code> commands print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hai lệnh <code>sed</code> dưới đây in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>run run run\nrun run go</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>run go go\ngo run run</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>run go go\ngo go go</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>run go go\ngo run go</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The default substitution replaces the first occurrence. The numeric flag 2 targets the second occurrence only.</p><p><i>VI: Không có cờ <code>g</code>, lệnh <code>s/go/run/</code> chỉ thay lần khớp đầu tiên trên mỗi dòng (<code>run go go</code>). Cờ số <code>2</code> ở cuối <code>s/go/run/2</code> chỉ thay duy nhất lần khớp thứ 2 trên mỗi dòng (<code>go run go</code>), chứ không phải thay 2 lần hay thay ở dòng 2.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 3.5 Rewrite asset URLs with sed",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-5-sed"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-rewrite-asset-urls-with-sed.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &gt; urls.conf &lt;&lt;'EOF'\nlogo http://old.lab.vn/static/logo.png\nbanner http://old.lab.vn/static/hero.jpg http://old.lab.vn/static/hero-2x.jpg\nicon http://old.lab.vn/static/fav.ico\ngallery http://old.lab.vn/static/a.png http://old.lab.vn/static/b.png\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The web server moved its static images to a new domain. The current directory contains <code>urls.conf</code>, where some lines have two old URLs on the same line.<br><br>Use <code>sed</code> to replace <b>every</b> <code>http://old.lab.vn/static</code> with <code>https://cdn.lab.vn/assets</code> and write the result to a new file <code>urls-moi.conf</code> (leave <code>urls.conf</code> unchanged).<br><br>Example first line of <code>urls-moi.conf</code>:</p><pre>logo https://cdn.lab.vn/assets/logo.png</pre><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-rewrite-asset-urls-with-sed.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIHVybHMtbW9pLmNvbmYgXTsgdGhlbgogIGVjaG8gIkNoxrBhIHRo4bqleSB04buHcCB1cmxzLW1vaS5jb25mLiIKICBleGl0IDEKZmkKaWYgISBkaWZmIC0gdXJscy5jb25mID4vZGV2L251bGwgMj4mMSA8PCdFT0YnCmxvZ28gaHR0cDovL29sZC5sYWIudm4vc3RhdGljL2xvZ28ucG5nCmJhbm5lciBodHRwOi8vb2xkLmxhYi52bi9zdGF0aWMvaGVyby5qcGcgaHR0cDovL29sZC5sYWIudm4vc3RhdGljL2hlcm8tMnguanBnCmljb24gaHR0cDovL29sZC5sYWIudm4vc3RhdGljL2Zhdi5pY28KZ2FsbGVyeSBodHRwOi8vb2xkLmxhYi52bi9zdGF0aWMvYS5wbmcgaHR0cDovL29sZC5sYWIudm4vc3RhdGljL2IucG5nCkVPRgp0aGVuCiAgZWNobyAiVOG7h3AgZ+G7kWMgdXJscy5jb25mIMSRw6MgYuG7iyBz4butYTsgaMOjeSBnaeG7ryBuZ3V5w6puIHThu4dwIGfhu5FjLiIKICBleGl0IDEKZmkKaWYgZ3JlcCAtcSAnaHR0cDovL29sZC5sYWIudm4vc3RhdGljJyB1cmxzLW1vaS5jb25mOyB0aGVuCiAgZWNobyAiVHJvbmcgdXJscy1tb2kuY29uZiB24bqrbiBjw7JuIMSRxrDhu51uZyBk4bqrbiBjxakgY2jGsGEgdGhheSBo4bq/dCAoa2nhu4NtIHRyYSBj4budIHRoYXkgdG/DoG4gZMOybmcpLiIKICBleGl0IDEKZmkKaWYgISBkaWZmIC0gdXJscy1tb2kuY29uZiA+L2Rldi9udWxsIDI+JjEgPDwnRU9GJwpsb2dvIGh0dHBzOi8vY2RuLmxhYi52bi9hc3NldHMvbG9nby5wbmcKYmFubmVyIGh0dHBzOi8vY2RuLmxhYi52bi9hc3NldHMvaGVyby5qcGcgaHR0cHM6Ly9jZG4ubGFiLnZuL2Fzc2V0cy9oZXJvLTJ4LmpwZwppY29uIGh0dHBzOi8vY2RuLmxhYi52bi9hc3NldHMvZmF2LmljbwpnYWxsZXJ5IGh0dHBzOi8vY2RuLmxhYi52bi9hc3NldHMvYS5wbmcgaHR0cHM6Ly9jZG4ubGFiLnZuL2Fzc2V0cy9iLnBuZwpFT0YKdGhlbgogIGVjaG8gIk7hu5lpIGR1bmcgdXJscy1tb2kuY29uZiBjaMawYSBraOG7m3AgxJHhu4tuaCBk4bqhbmcgecOqdSBj4bqndS4iCiAgZXhpdCAxCmZpCmV4aXQgMA==' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-rewrite-asset-urls-with-sed.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &gt; urls.conf &lt;&lt;'EOF'\nlogo http://old.lab.vn/static/logo.png\nbanner http://old.lab.vn/static/hero.jpg http://old.lab.vn/static/hero-2x.jpg\nicon http://old.lab.vn/static/fav.ico\ngallery http://old.lab.vn/static/a.png http://old.lab.vn/static/b.png\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ web vừa chuyển ảnh tĩnh sang tên miền mới. Trong thư mục hiện tại có sẵn tệp <code>urls.conf</code>, trong đó một số dòng chứa hai đường dẫn cũ trên cùng một dòng.<br><br>Hãy dùng <code>sed</code> đổi <b>tất cả</b> <code>http://old.lab.vn/static</code> thành <code>https://cdn.lab.vn/assets</code> và ghi kết quả ra tệp mới <code>urls-moi.conf</code> (không sửa tệp gốc <code>urls.conf</code>).<br><br>Ví dụ dòng đầu tiên trong <code>urls-moi.conf</code>:</p><pre>logo https://cdn.lab.vn/assets/logo.png</pre><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-rewrite-asset-urls-with-sed.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIHVybHMtbW9pLmNvbmYgXTsgdGhlbgogIGVjaG8gIkNoxrBhIHRo4bqleSB04buHcCB1cmxzLW1vaS5jb25mLiIKICBleGl0IDEKZmkKaWYgISBkaWZmIC0gdXJscy5jb25mID4vZGV2L251bGwgMj4mMSA8PCdFT0YnCmxvZ28gaHR0cDovL29sZC5sYWIudm4vc3RhdGljL2xvZ28ucG5nCmJhbm5lciBodHRwOi8vb2xkLmxhYi52bi9zdGF0aWMvaGVyby5qcGcgaHR0cDovL29sZC5sYWIudm4vc3RhdGljL2hlcm8tMnguanBnCmljb24gaHR0cDovL29sZC5sYWIudm4vc3RhdGljL2Zhdi5pY28KZ2FsbGVyeSBodHRwOi8vb2xkLmxhYi52bi9zdGF0aWMvYS5wbmcgaHR0cDovL29sZC5sYWIudm4vc3RhdGljL2IucG5nCkVPRgp0aGVuCiAgZWNobyAiVOG7h3AgZ+G7kWMgdXJscy5jb25mIMSRw6MgYuG7iyBz4butYTsgaMOjeSBnaeG7ryBuZ3V5w6puIHThu4dwIGfhu5FjLiIKICBleGl0IDEKZmkKaWYgZ3JlcCAtcSAnaHR0cDovL29sZC5sYWIudm4vc3RhdGljJyB1cmxzLW1vaS5jb25mOyB0aGVuCiAgZWNobyAiVHJvbmcgdXJscy1tb2kuY29uZiB24bqrbiBjw7JuIMSRxrDhu51uZyBk4bqrbiBjxakgY2jGsGEgdGhheSBo4bq/dCAoa2nhu4NtIHRyYSBj4budIHRoYXkgdG/DoG4gZMOybmcpLiIKICBleGl0IDEKZmkKaWYgISBkaWZmIC0gdXJscy1tb2kuY29uZiA+L2Rldi9udWxsIDI+JjEgPDwnRU9GJwpsb2dvIGh0dHBzOi8vY2RuLmxhYi52bi9hc3NldHMvbG9nby5wbmcKYmFubmVyIGh0dHBzOi8vY2RuLmxhYi52bi9hc3NldHMvaGVyby5qcGcgaHR0cHM6Ly9jZG4ubGFiLnZuL2Fzc2V0cy9oZXJvLTJ4LmpwZwppY29uIGh0dHBzOi8vY2RuLmxhYi52bi9hc3NldHMvZmF2LmljbwpnYWxsZXJ5IGh0dHBzOi8vY2RuLmxhYi52bi9hc3NldHMvYS5wbmcgaHR0cHM6Ly9jZG4ubGFiLnZuL2Fzc2V0cy9iLnBuZwpFT0YKdGhlbgogIGVjaG8gIk7hu5lpIGR1bmcgdXJscy1tb2kuY29uZiBjaMawYSBraOG7m3AgxJHhu4tuaCBk4bqhbmcgecOqdSBj4bqndS4iCiAgZXhpdCAxCmZpCmV4aXQgMA==' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use a delimiter such as a vertical bar or hash for URLs containing slashes.|||Khi chuỗi có chứa dấu gạch chéo `/`, hãy đổi dấu phân cách (delimiter) của lệnh `s` sang `|` hoặc `#` cho dễ đọc và tránh lỗi.",
+        "Add the global flag and redirect to urls-moi.conf.|||Mặc định `sed` chỉ thay lần khớp đầu tiên trên mỗi dòng. Thêm cờ `g` ở cuối lệnh thay thế và dùng `> urls-moi.conf` để ghi kết quả ra tệp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-rewrite-asset-urls-with-sed.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > urls.conf <<'EOF'\nlogo http://old.lab.vn/static/logo.png\nbanner http://old.lab.vn/static/hero.jpg http://old.lab.vn/static/hero-2x.jpg\nicon http://old.lab.vn/static/fav.ico\ngallery http://old.lab.vn/static/a.png http://old.lab.vn/static/b.png\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-rewrite-asset-urls-with-sed.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIHVybHMtbW9pLmNvbmYgXTsgdGhlbgogIGVjaG8gIkNoxrBhIHRo4bqleSB04buHcCB1cmxzLW1vaS5jb25mLiIKICBleGl0IDEKZmkKaWYgISBkaWZmIC0gdXJscy5jb25mID4vZGV2L251bGwgMj4mMSA8PCdFT0YnCmxvZ28gaHR0cDovL29sZC5sYWIudm4vc3RhdGljL2xvZ28ucG5nCmJhbm5lciBodHRwOi8vb2xkLmxhYi52bi9zdGF0aWMvaGVyby5qcGcgaHR0cDovL29sZC5sYWIudm4vc3RhdGljL2hlcm8tMnguanBnCmljb24gaHR0cDovL29sZC5sYWIudm4vc3RhdGljL2Zhdi5pY28KZ2FsbGVyeSBodHRwOi8vb2xkLmxhYi52bi9zdGF0aWMvYS5wbmcgaHR0cDovL29sZC5sYWIudm4vc3RhdGljL2IucG5nCkVPRgp0aGVuCiAgZWNobyAiVOG7h3AgZ+G7kWMgdXJscy5jb25mIMSRw6MgYuG7iyBz4butYTsgaMOjeSBnaeG7ryBuZ3V5w6puIHThu4dwIGfhu5FjLiIKICBleGl0IDEKZmkKaWYgZ3JlcCAtcSAnaHR0cDovL29sZC5sYWIudm4vc3RhdGljJyB1cmxzLW1vaS5jb25mOyB0aGVuCiAgZWNobyAiVHJvbmcgdXJscy1tb2kuY29uZiB24bqrbiBjw7JuIMSRxrDhu51uZyBk4bqrbiBjxakgY2jGsGEgdGhheSBo4bq/dCAoa2nhu4NtIHRyYSBj4budIHRoYXkgdG/DoG4gZMOybmcpLiIKICBleGl0IDEKZmkKaWYgISBkaWZmIC0gdXJscy1tb2kuY29uZiA+L2Rldi9udWxsIDI+JjEgPDwnRU9GJwpsb2dvIGh0dHBzOi8vY2RuLmxhYi52bi9hc3NldHMvbG9nby5wbmcKYmFubmVyIGh0dHBzOi8vY2RuLmxhYi52bi9hc3NldHMvaGVyby5qcGcgaHR0cHM6Ly9jZG4ubGFiLnZuL2Fzc2V0cy9oZXJvLTJ4LmpwZwppY29uIGh0dHBzOi8vY2RuLmxhYi52bi9hc3NldHMvZmF2LmljbwpnYWxsZXJ5IGh0dHBzOi8vY2RuLmxhYi52bi9hc3NldHMvYS5wbmcgaHR0cHM6Ly9jZG4ubGFiLnZuL2Fzc2V0cy9iLnBuZwpFT0YKdGhlbgogIGVjaG8gIk7hu5lpIGR1bmcgdXJscy1tb2kuY29uZiBjaMawYSBraOG7m3AgxJHhu4tuaCBk4bqhbmcgecOqdSBj4bqndS4iCiAgZXhpdCAxCmZpCmV4aXQgMA==' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng | làm dấu phân cách để khỏi thoát /, kèm cờ g để thay mọi lần khớp trên mỗi dòng\nsed 's|http://old.lab.vn/static|https://cdn.lab.vn/assets|g' urls.conf > urls-moi.conf\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The character after s sets the delimiter. A vertical bar avoids escaping slashes. Without g, the second URL on each affected line would remain unchanged.</p><pre>sed 's|http://old.lab.vn/static|https://cdn.lab.vn/assets|g' urls.conf &gt; urls-moi.conf</pre>",
+      "solutionExplanationHtmlVi": "<p>Ký tự đứng ngay sau <code>s</code> là dấu phân cách (delimiter), nên dùng <code>|</code> giúp viết URL chứa <code>/</code> rõ ràng hơn nhiều so với phải thoát <code>\\/</code>. Cờ <code>g</code> bắt buộc phải có để thay mọi lần khớp trên cùng một dòng; nếu thiếu <code>g</code>, đường dẫn thứ hai trên dòng <code>banner</code> và <code>gallery</code> sẽ giữ nguyên giá trị cũ.</p><pre># Dùng | làm dấu phân cách để khỏi thoát /, kèm cờ g để thay mọi lần khớp trên mỗi dòng\nsed 's|http://old.lab.vn/static|https://cdn.lab.vn/assets|g' urls.conf &gt; urls-moi.conf</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.5 Predict the output 2",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-5-sed"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'a\\nb\\nc\\n' | sed '2p'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'a\\nb\\nc\\n' | sed '2p'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 3.5 Predict the output 2\n\nAnswer in the answer panel (no code needed).\n\n1. What does this command print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\na\nb\nb\nc\n\nsed prints each line automatically. The explicit 2p prints the second line once more.\n\nMặc định `sed` luôn tự in từng dòng ra đầu ra chuẩn. Khi gọi `2p` mà không có cờ `-n`, dòng 2 được lệnh `p` in một lần rồi lại được `sed` tự in thêm lần nữa, nên kết quả là `a`, `b`, `b`, `c`. Muốn chỉ in dòng 2 phải viết `sed -n '2p'`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>a\nb\nb\nc</pre><p>sed prints each line automatically. The explicit 2p prints the second line once more.</p>",
+      "solutionExplanationHtmlVi": "<pre>a\nb\nb\nc</pre><p>Mặc định <code>sed</code> luôn tự in từng dòng ra đầu ra chuẩn. Khi gọi <code>2p</code> mà không có cờ <code>-n</code>, dòng 2 được lệnh <code>p</code> in một lần rồi lại được <code>sed</code> tự in thêm lần nữa, nên kết quả là <code>a</code>, <code>b</code>, <code>b</code>, <code>c</code>. Muốn chỉ in dòng 2 phải viết <code>sed -n '2p'</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>a\nb\nb\nc</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>b</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>b\nb</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>a\nb</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>sed prints each line automatically. The explicit 2p prints the second line once more.</p><p><i>VI: Mặc định <code>sed</code> luôn tự in từng dòng ra đầu ra chuẩn. Khi gọi <code>2p</code> mà không có cờ <code>-n</code>, dòng 2 được lệnh <code>p</code> in một lần rồi lại được <code>sed</code> tự in thêm lần nữa, nên kết quả là <code>a</code>, <code>b</code>, <code>b</code>, <code>c</code>. Muốn chỉ in dòng 2 phải viết <code>sed -n '2p'</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 3.5 Strip comments and blank lines",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-5-sed"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-strip-comments-and-blank-lines.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '%s\\n' \\\n  '# Cau hinh LabFlow' \\\n  '' \\\n  'APP_ENV=production' \\\n  '  # Cong mac dinh cua API' \\\n  'APP_PORT=8080' \\\n  '   ' \\\n  'LOG_LEVEL=info' \\\n  '    # Thu muc luu tru' \\\n  'DATA_DIR=/var/lib/labflow' \\\n  '' &gt; app.conf\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the LabFlow group project, <code>app.conf</code> mixes configuration settings with <code>#</code> comments (including indented ones) and blank lines (including whitespace-only lines).<br><br>Use <code>sed</code> to remove all comment lines and blank lines, keeping only the active settings in <code>active.conf</code> (leave <code>app.conf</code> unchanged).<br><br>Example first 2 lines of <code>active.conf</code>:</p><pre>APP_ENV=production\nAPP_PORT=8080</pre><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-strip-comments-and-blank-lines.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIGFjdGl2ZS5jb25mIF07IHRoZW4KICBlY2hvICJDaMawYSB0aOG6pXkgdOG7h3AgYWN0aXZlLmNvbmYuIgogIGV4aXQgMQpmaQppZiBbICIkKHdjIC1sIDwgYXBwLmNvbmYgfCB0ciAtZCAnICcpIiAhPSAiMTAiIF0gfHwgISBncmVwIC1xICdeIyBDYXUgaGluaCBMYWJGbG93JCcgYXBwLmNvbmY7IHRoZW4KICBlY2hvICJU4buHcCBn4buRYyBhcHAuY29uZiDEkcOjIGLhu4sgc+G7rWE7IGjDo3kgZ2nhu68gbmd1ecOqbiB04buHcCBn4buRYy4iCiAgZXhpdCAxCmZpCmlmIGdyZXAgLXEgJyMnIGFjdGl2ZS5jb25mOyB0aGVuCiAgZWNobyAiVHJvbmcgYWN0aXZlLmNvbmYgduG6q24gY8OybiBkw7JuZyBjaMO6IHRow61jaCAoY2jDuiDDvSBjw6FjIGTDsm5nIGPDsyBraG/huqNuZyB0cuG6r25nIHRyxrDhu5tjIGThuqV1ICMpLiIKICBleGl0IDEKZmkKaWYgZ3JlcCAtcSAnXltbOnNwYWNlOl1dKiQnIGFjdGl2ZS5jb25mOyB0aGVuCiAgZWNobyAiVHJvbmcgYWN0aXZlLmNvbmYgduG6q24gY8OybiBkw7JuZyB0cuG7kW5nIGhv4bq3YyBkw7JuZyBjaOG7iSBjaOG7qWEga2hv4bqjbmcgdHLhuq9uZy4iCiAgZXhpdCAxCmZpCmlmICEgZGlmZiAtIGFjdGl2ZS5jb25mID4vZGV2L251bGwgMj4mMSA8PCdFT0YnCkFQUF9FTlY9cHJvZHVjdGlvbgpBUFBfUE9SVD04MDgwCkxPR19MRVZFTD1pbmZvCkRBVEFfRElSPS92YXIvbGliL2xhYmZsb3cKRU9GCnRoZW4KICBlY2hvICJO4buZaSBkdW5nIGFjdGl2ZS5jb25mIGNoxrBhIGto4bubcCBjw6FjIGTDsm5nIGPhuqV1IGjDrG5oIGPDsyBoaeG7h3UgbOG7sWMuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-strip-comments-and-blank-lines.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '%s\\n' \\\n  '# Cau hinh LabFlow' \\\n  '' \\\n  'APP_ENV=production' \\\n  '  # Cong mac dinh cua API' \\\n  'APP_PORT=8080' \\\n  '   ' \\\n  'LOG_LEVEL=info' \\\n  '    # Thu muc luu tru' \\\n  'DATA_DIR=/var/lib/labflow' \\\n  '' &gt; app.conf\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong đồ án nhóm LabFlow, tệp <code>app.conf</code> có lẫn nhiều dòng chú thích <code>#</code> (gồm cả những dòng có khoảng trắng thụt đầu dòng trước <code>#</code>) và nhiều dòng trống (gồm cả dòng chỉ chứa dấu cách).<br><br>Hãy dùng <code>sed</code> xoá hết các dòng chú thích và dòng trống đó, chỉ giữ lại những dòng cấu hình thực sự đang có hiệu lực và ghi vào tệp <code>active.conf</code> (không sửa <code>app.conf</code>).<br><br>Ví dụ 2 dòng đầu trong <code>active.conf</code>:</p><pre>APP_ENV=production\nAPP_PORT=8080</pre><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-strip-comments-and-blank-lines.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIGFjdGl2ZS5jb25mIF07IHRoZW4KICBlY2hvICJDaMawYSB0aOG6pXkgdOG7h3AgYWN0aXZlLmNvbmYuIgogIGV4aXQgMQpmaQppZiBbICIkKHdjIC1sIDwgYXBwLmNvbmYgfCB0ciAtZCAnICcpIiAhPSAiMTAiIF0gfHwgISBncmVwIC1xICdeIyBDYXUgaGluaCBMYWJGbG93JCcgYXBwLmNvbmY7IHRoZW4KICBlY2hvICJU4buHcCBn4buRYyBhcHAuY29uZiDEkcOjIGLhu4sgc+G7rWE7IGjDo3kgZ2nhu68gbmd1ecOqbiB04buHcCBn4buRYy4iCiAgZXhpdCAxCmZpCmlmIGdyZXAgLXEgJyMnIGFjdGl2ZS5jb25mOyB0aGVuCiAgZWNobyAiVHJvbmcgYWN0aXZlLmNvbmYgduG6q24gY8OybiBkw7JuZyBjaMO6IHRow61jaCAoY2jDuiDDvSBjw6FjIGTDsm5nIGPDsyBraG/huqNuZyB0cuG6r25nIHRyxrDhu5tjIGThuqV1ICMpLiIKICBleGl0IDEKZmkKaWYgZ3JlcCAtcSAnXltbOnNwYWNlOl1dKiQnIGFjdGl2ZS5jb25mOyB0aGVuCiAgZWNobyAiVHJvbmcgYWN0aXZlLmNvbmYgduG6q24gY8OybiBkw7JuZyB0cuG7kW5nIGhv4bq3YyBkw7JuZyBjaOG7iSBjaOG7qWEga2hv4bqjbmcgdHLhuq9uZy4iCiAgZXhpdCAxCmZpCmlmICEgZGlmZiAtIGFjdGl2ZS5jb25mID4vZGV2L251bGwgMj4mMSA8PCdFT0YnCkFQUF9FTlY9cHJvZHVjdGlvbgpBUFBfUE9SVD04MDgwCkxPR19MRVZFTD1pbmZvCkRBVEFfRElSPS92YXIvbGliL2xhYmZsb3cKRU9GCnRoZW4KICBlY2hvICJO4buZaSBkdW5nIGFjdGl2ZS5jb25mIGNoxrBhIGto4bubcCBjw6FjIGTDsm5nIGPhuqV1IGjDrG5oIGPDsyBoaeG7h3UgbOG7sWMuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use the sed delete command with two addresses separated by a semicolon.|||Lệnh `d` của `sed` dùng để xoá dòng khớp địa chỉ (address). Bạn có thể ghép hai lệnh trong cùng một chuỗi cách nhau bằng dấu `;`.",
+        "Use the POSIX whitespace class for indentation and whitespace-only lines.|||Để chạy giống nhau trên cả Mac và Linux, dùng `[[:space:]]*` thay cho `\\s*` khi khớp khoảng trắng đầu dòng hoặc dòng chỉ chứa khoảng trắng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-strip-comments-and-blank-lines.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '%s\\n' \\\n  '# Cau hinh LabFlow' \\\n  '' \\\n  'APP_ENV=production' \\\n  '  # Cong mac dinh cua API' \\\n  'APP_PORT=8080' \\\n  '   ' \\\n  'LOG_LEVEL=info' \\\n  '    # Thu muc luu tru' \\\n  'DATA_DIR=/var/lib/labflow' \\\n  '' > app.conf\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-strip-comments-and-blank-lines.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIGFjdGl2ZS5jb25mIF07IHRoZW4KICBlY2hvICJDaMawYSB0aOG6pXkgdOG7h3AgYWN0aXZlLmNvbmYuIgogIGV4aXQgMQpmaQppZiBbICIkKHdjIC1sIDwgYXBwLmNvbmYgfCB0ciAtZCAnICcpIiAhPSAiMTAiIF0gfHwgISBncmVwIC1xICdeIyBDYXUgaGluaCBMYWJGbG93JCcgYXBwLmNvbmY7IHRoZW4KICBlY2hvICJU4buHcCBn4buRYyBhcHAuY29uZiDEkcOjIGLhu4sgc+G7rWE7IGjDo3kgZ2nhu68gbmd1ecOqbiB04buHcCBn4buRYy4iCiAgZXhpdCAxCmZpCmlmIGdyZXAgLXEgJyMnIGFjdGl2ZS5jb25mOyB0aGVuCiAgZWNobyAiVHJvbmcgYWN0aXZlLmNvbmYgduG6q24gY8OybiBkw7JuZyBjaMO6IHRow61jaCAoY2jDuiDDvSBjw6FjIGTDsm5nIGPDsyBraG/huqNuZyB0cuG6r25nIHRyxrDhu5tjIGThuqV1ICMpLiIKICBleGl0IDEKZmkKaWYgZ3JlcCAtcSAnXltbOnNwYWNlOl1dKiQnIGFjdGl2ZS5jb25mOyB0aGVuCiAgZWNobyAiVHJvbmcgYWN0aXZlLmNvbmYgduG6q24gY8OybiBkw7JuZyB0cuG7kW5nIGhv4bq3YyBkw7JuZyBjaOG7iSBjaOG7qWEga2hv4bqjbmcgdHLhuq9uZy4iCiAgZXhpdCAxCmZpCmlmICEgZGlmZiAtIGFjdGl2ZS5jb25mID4vZGV2L251bGwgMj4mMSA8PCdFT0YnCkFQUF9FTlY9cHJvZHVjdGlvbgpBUFBfUE9SVD04MDgwCkxPR19MRVZFTD1pbmZvCkRBVEFfRElSPS92YXIvbGliL2xhYmZsb3cKRU9GCnRoZW4KICBlY2hvICJO4buZaSBkdW5nIGFjdGl2ZS5jb25mIGNoxrBhIGto4bubcCBjw6FjIGTDsm5nIGPhuqV1IGjDrG5oIGPDsyBoaeG7h3UgbOG7sWMuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Xoá dòng chú thích (kể cả thụt đầu dòng) và dòng trống bằng lớp POSIX [[:space:]]\nsed '/^[[:space:]]*#/d; /^[[:space:]]*$/d' app.conf > active.conf\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The two anchored patterns match indented comments and empty or whitespace-only lines. The POSIX class works with both BSD and GNU sed.</p><pre>sed '/^[[:space:]]*#/d; /^[[:space:]]*$/d' app.conf &gt; active.conf</pre>",
+      "solutionExplanationHtmlVi": "<p>Hai địa chỉ <code>/^[[:space:]]*#/</code> và <code>/^[[:space:]]*$/</code> kết hợp lệnh <code>d</code> loại bỏ sạch cả chú thích thụt đầu dòng lẫn dòng chỉ có dấu cách. Dùng lớp ký tự POSIX <code>[[:space:]]</code> thay vì <code>\\s</code> giúp lệnh chạy giống hệt nhau trên cả BSD <code>sed</code> (macOS) và GNU <code>sed</code> (Linux).</p><pre># Xoá dòng chú thích (kể cả thụt đầu dòng) và dòng trống bằng lớp POSIX [[:space:]]\nsed '/^[[:space:]]*#/d; /^[[:space:]]*$/d' app.conf &gt; active.conf</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.5 Predict the output 3",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-5-sed"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'id=42\\n' | sed 's/42/99&amp;0/'\nprintf 'id=42\\n' | sed 's/42/99\\&amp;0/'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'id=42\\n' | sed 's/42/99&amp;0/'\nprintf 'id=42\\n' | sed 's/42/99\\&amp;0/'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 3.5 Predict the output 3\n\nAnswer in the answer panel (no code needed).\n\n1. What do these two commands print? Watch the & in the replacement.Hai lệnh sau in ra gì? Chú ý ký tự & trong phần thay thế.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nid=99420\nid=99&0\n\nAn unescaped & stands for the entire match, 42. Escaping it inserts a literal ampersand instead.\n\nTrong phần thay thế của `sed`, `&` đại diện cho đúng đoạn văn bản vừa khớp (`42`, chứ không phải cả dòng `id=42`), nên `99&0` trở thành `99420`. Khi thoát bằng `\\&`, `sed` chèn ký tự `&` nguyên văn thành `99&0`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>id=99420\nid=99&amp;0</pre><p>An unescaped &amp; stands for the entire match, 42. Escaping it inserts a literal ampersand instead.</p>",
+      "solutionExplanationHtmlVi": "<pre>id=99420\nid=99&amp;0</pre><p>Trong phần thay thế của <code>sed</code>, <code>&amp;</code> đại diện cho đúng đoạn văn bản vừa khớp (<code>42</code>, chứ không phải cả dòng <code>id=42</code>), nên <code>99&amp;0</code> trở thành <code>99420</code>. Khi thoát bằng <code>\\&amp;</code>, <code>sed</code> chèn ký tự <code>&amp;</code> nguyên văn thành <code>99&amp;0</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What do these two commands print? Watch the <code>&amp;</code> in the replacement.</p><p style=\"opacity:.75;font-size:.92em\"><i>Hai lệnh sau in ra gì? Chú ý ký tự <code>&amp;</code> trong phần thay thế.</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>id=99id=420\nid=99&amp;0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>id=99&amp;0\nid=99\\&amp;0</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>id=99&amp;0\nid=99420</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>id=99420\nid=99&amp;0</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>An unescaped &amp; stands for the entire match, 42. Escaping it inserts a literal ampersand instead.</p><p><i>VI: Trong phần thay thế của <code>sed</code>, <code>&amp;</code> đại diện cho đúng đoạn văn bản vừa khớp (<code>42</code>, chứ không phải cả dòng <code>id=42</code>), nên <code>99&amp;0</code> trở thành <code>99420</code>. Khi thoát bằng <code>\\&amp;</code>, <code>sed</code> chèn ký tự <code>&amp;</code> nguyên văn thành <code>99&amp;0</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 3.5 Extract a line range and reformat dates",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-5-sed"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-extract-a-line-range-and-reformat-da.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &gt; orders.log &lt;&lt;'EOF'\n2026-08-01 ORD-1001 paid 120000\n2026-08-02 ORD-1002 paid 250000\n2026-08-03 ORD-1003 cancel 90000\n2026-08-04 ORD-1004 paid 310000\n2026-08-05 ORD-1005 paid 175000\n2026-08-06 ORD-1006 paid 420000\n2026-08-07 ORD-1007 refund 80000\n2026-08-08 ORD-1008 paid 510000\n2026-08-09 ORD-1009 paid 230000\n2026-08-10 ORD-1010 cancel 150000\n2026-08-11 ORD-1011 paid 640000\n2026-08-12 ORD-1012 paid 190000\n2026-08-13 ORD-1013 paid 280000\n2026-08-14 ORD-1014 paid 330000\n2026-08-15 ORD-1015 refund 95000\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order log <code>orders.log</code> has 15 lines, each starting with a date in <code>YYYY-MM-DD</code> format.<br><br>Extract only <b>lines 6 through 11</b> of <code>orders.log</code> (6 lines), reformat the leading date to <code>DD/MM/YYYY</code>, and write the result to <code>ket-qua.txt</code> (leave <code>orders.log</code> unchanged).<br><br>Example first line of <code>ket-qua.txt</code>:</p><pre>06/08/2026 ORD-1006 paid 420000</pre><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-extract-a-line-range-and-reformat-da.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIGtldC1xdWEudHh0IF07IHRoZW4KICBlY2hvICJDaMawYSB0aOG6pXkgdOG7h3Aga2V0LXF1YS50eHQuIgogIGV4aXQgMQpmaQppZiBbICIkKHdjIC1sIDwgb3JkZXJzLmxvZyB8IHRyIC1kICcgJykiICE9ICIxNSIgXSB8fCAhIGdyZXAgLXEgJ14yMDI2LTA4LTA2IE9SRC0xMDA2JyBvcmRlcnMubG9nOyB0aGVuCiAgZWNobyAiVOG7h3AgZ+G7kWMgb3JkZXJzLmxvZyDEkcOjIGLhu4sgc+G7rWE7IGjDo3kgZ2nhu68gbmd1ecOqbiB04buHcCBn4buRYy4iCiAgZXhpdCAxCmZpCmxpbmVzPSQod2MgLWwgPCBrZXQtcXVhLnR4dCB8IHRyIC1kICcgJykKaWYgWyAiJGxpbmVzIiAhPSAiNiIgXTsgdGhlbgogIGVjaG8gImtldC1xdWEudHh0IHBo4bqjaSBjw7MgxJHDum5nIDYgZMOybmcgKHThu6sgZMOybmcgNiDEkeG6v24gZMOybmcgMTEpLCBoaeG7h24gY8OzICRsaW5lcyBkw7JuZy4iCiAgZXhpdCAxCmZpCmlmIGdyZXAgLXFFICdeWzAtOV17NH0tWzAtOV17Mn0tWzAtOV17Mn0nIGtldC1xdWEudHh0OyB0aGVuCiAgZWNobyAiTmfDoHkgdHJvbmcga2V0LXF1YS50eHQgduG6q24gY8OybiDhu58gxJHhu4tuaCBk4bqhbmcgWVlZWS1NTS1ERC4iCiAgZXhpdCAxCmZpCmlmICEgZGlmZiAtIGtldC1xdWEudHh0ID4vZGV2L251bGwgMj4mMSA8PCdFT0YnCjA2LzA4LzIwMjYgT1JELTEwMDYgcGFpZCA0MjAwMDAKMDcvMDgvMjAyNiBPUkQtMTAwNyByZWZ1bmQgODAwMDAKMDgvMDgvMjAyNiBPUkQtMTAwOCBwYWlkIDUxMDAwMAowOS8wOC8yMDI2IE9SRC0xMDA5IHBhaWQgMjMwMDAwCjEwLzA4LzIwMjYgT1JELTEwMTAgY2FuY2VsIDE1MDAwMAoxMS8wOC8yMDI2IE9SRC0xMDExIHBhaWQgNjQwMDAwCkVPRgp0aGVuCiAgZWNobyAiTuG7mWkgZHVuZyBrZXQtcXVhLnR4dCBjaMawYSBraOG7m3Aga2hv4bqjbmcgZMOybmcgaG/hurdjIHRo4bupIHThu7EgbmfDoHkvdGjDoW5nL27Eg20uIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-extract-a-line-range-and-reformat-da.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &gt; orders.log &lt;&lt;'EOF'\n2026-08-01 ORD-1001 paid 120000\n2026-08-02 ORD-1002 paid 250000\n2026-08-03 ORD-1003 cancel 90000\n2026-08-04 ORD-1004 paid 310000\n2026-08-05 ORD-1005 paid 175000\n2026-08-06 ORD-1006 paid 420000\n2026-08-07 ORD-1007 refund 80000\n2026-08-08 ORD-1008 paid 510000\n2026-08-09 ORD-1009 paid 230000\n2026-08-10 ORD-1010 cancel 150000\n2026-08-11 ORD-1011 paid 640000\n2026-08-12 ORD-1012 paid 190000\n2026-08-13 ORD-1013 paid 280000\n2026-08-14 ORD-1014 paid 330000\n2026-08-15 ORD-1015 refund 95000\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Tệp log đơn hàng <code>orders.log</code> có 15 dòng, mỗi dòng bắt đầu bằng ngày theo dạng <code>YYYY-MM-DD</code>.<br><br>Hãy chỉ rút <b>từ dòng 6 đến dòng 11</b> của <code>orders.log</code> (6 dòng), đồng thời đổi ngày đầu dòng sang dạng <code>DD/MM/YYYY</code>, rồi ghi kết quả vào <code>ket-qua.txt</code> (không sửa <code>orders.log</code>).<br><br>Ví dụ dòng đầu tiên trong <code>ket-qua.txt</code>:</p><pre>06/08/2026 ORD-1006 paid 420000</pre><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-extract-a-line-range-and-reformat-da.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIGtldC1xdWEudHh0IF07IHRoZW4KICBlY2hvICJDaMawYSB0aOG6pXkgdOG7h3Aga2V0LXF1YS50eHQuIgogIGV4aXQgMQpmaQppZiBbICIkKHdjIC1sIDwgb3JkZXJzLmxvZyB8IHRyIC1kICcgJykiICE9ICIxNSIgXSB8fCAhIGdyZXAgLXEgJ14yMDI2LTA4LTA2IE9SRC0xMDA2JyBvcmRlcnMubG9nOyB0aGVuCiAgZWNobyAiVOG7h3AgZ+G7kWMgb3JkZXJzLmxvZyDEkcOjIGLhu4sgc+G7rWE7IGjDo3kgZ2nhu68gbmd1ecOqbiB04buHcCBn4buRYy4iCiAgZXhpdCAxCmZpCmxpbmVzPSQod2MgLWwgPCBrZXQtcXVhLnR4dCB8IHRyIC1kICcgJykKaWYgWyAiJGxpbmVzIiAhPSAiNiIgXTsgdGhlbgogIGVjaG8gImtldC1xdWEudHh0IHBo4bqjaSBjw7MgxJHDum5nIDYgZMOybmcgKHThu6sgZMOybmcgNiDEkeG6v24gZMOybmcgMTEpLCBoaeG7h24gY8OzICRsaW5lcyBkw7JuZy4iCiAgZXhpdCAxCmZpCmlmIGdyZXAgLXFFICdeWzAtOV17NH0tWzAtOV17Mn0tWzAtOV17Mn0nIGtldC1xdWEudHh0OyB0aGVuCiAgZWNobyAiTmfDoHkgdHJvbmcga2V0LXF1YS50eHQgduG6q24gY8OybiDhu58gxJHhu4tuaCBk4bqhbmcgWVlZWS1NTS1ERC4iCiAgZXhpdCAxCmZpCmlmICEgZGlmZiAtIGtldC1xdWEudHh0ID4vZGV2L251bGwgMj4mMSA8PCdFT0YnCjA2LzA4LzIwMjYgT1JELTEwMDYgcGFpZCA0MjAwMDAKMDcvMDgvMjAyNiBPUkQtMTAwNyByZWZ1bmQgODAwMDAKMDgvMDgvMjAyNiBPUkQtMTAwOCBwYWlkIDUxMDAwMAowOS8wOC8yMDI2IE9SRC0xMDA5IHBhaWQgMjMwMDAwCjEwLzA4LzIwMjYgT1JELTEwMTAgY2FuY2VsIDE1MDAwMAoxMS8wOC8yMDI2IE9SRC0xMDExIHBhaWQgNjQwMDAwCkVPRgp0aGVuCiAgZWNobyAiTuG7mWkgZHVuZyBrZXQtcXVhLnR4dCBjaMawYSBraOG7m3Aga2hv4bqjbmcgZMOybmcgaG/hurdjIHRo4bupIHThu7EgbmfDoHkvdGjDoW5nL27Eg20uIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use -n with 6,11p and optionally stop after line 11.|||Dùng `-n` kết hợp địa chỉ khoảng dòng `6,11p` (và thêm `;11q` để dừng đọc sớm) để lấy đúng 6 dòng cần thiết.",
+        "Capture the year, month and day with sed -E and reorder the groups as \\3/\\2/\\1.|||Dùng `sed -E` với 3 nhóm bắt giữ (capture group) `([0-9]{4})-([0-9]{2})-([0-9]{2})` rồi sắp xếp lại thành `\\3/\\2/\\1` (nhớ dùng `|` làm dấu phân cách cho gọn)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-extract-a-line-range-and-reformat-da.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > orders.log <<'EOF'\n2026-08-01 ORD-1001 paid 120000\n2026-08-02 ORD-1002 paid 250000\n2026-08-03 ORD-1003 cancel 90000\n2026-08-04 ORD-1004 paid 310000\n2026-08-05 ORD-1005 paid 175000\n2026-08-06 ORD-1006 paid 420000\n2026-08-07 ORD-1007 refund 80000\n2026-08-08 ORD-1008 paid 510000\n2026-08-09 ORD-1009 paid 230000\n2026-08-10 ORD-1010 cancel 150000\n2026-08-11 ORD-1011 paid 640000\n2026-08-12 ORD-1012 paid 190000\n2026-08-13 ORD-1013 paid 280000\n2026-08-14 ORD-1014 paid 330000\n2026-08-15 ORD-1015 refund 95000\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-extract-a-line-range-and-reformat-da.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIGtldC1xdWEudHh0IF07IHRoZW4KICBlY2hvICJDaMawYSB0aOG6pXkgdOG7h3Aga2V0LXF1YS50eHQuIgogIGV4aXQgMQpmaQppZiBbICIkKHdjIC1sIDwgb3JkZXJzLmxvZyB8IHRyIC1kICcgJykiICE9ICIxNSIgXSB8fCAhIGdyZXAgLXEgJ14yMDI2LTA4LTA2IE9SRC0xMDA2JyBvcmRlcnMubG9nOyB0aGVuCiAgZWNobyAiVOG7h3AgZ+G7kWMgb3JkZXJzLmxvZyDEkcOjIGLhu4sgc+G7rWE7IGjDo3kgZ2nhu68gbmd1ecOqbiB04buHcCBn4buRYy4iCiAgZXhpdCAxCmZpCmxpbmVzPSQod2MgLWwgPCBrZXQtcXVhLnR4dCB8IHRyIC1kICcgJykKaWYgWyAiJGxpbmVzIiAhPSAiNiIgXTsgdGhlbgogIGVjaG8gImtldC1xdWEudHh0IHBo4bqjaSBjw7MgxJHDum5nIDYgZMOybmcgKHThu6sgZMOybmcgNiDEkeG6v24gZMOybmcgMTEpLCBoaeG7h24gY8OzICRsaW5lcyBkw7JuZy4iCiAgZXhpdCAxCmZpCmlmIGdyZXAgLXFFICdeWzAtOV17NH0tWzAtOV17Mn0tWzAtOV17Mn0nIGtldC1xdWEudHh0OyB0aGVuCiAgZWNobyAiTmfDoHkgdHJvbmcga2V0LXF1YS50eHQgduG6q24gY8OybiDhu58gxJHhu4tuaCBk4bqhbmcgWVlZWS1NTS1ERC4iCiAgZXhpdCAxCmZpCmlmICEgZGlmZiAtIGtldC1xdWEudHh0ID4vZGV2L251bGwgMj4mMSA8PCdFT0YnCjA2LzA4LzIwMjYgT1JELTEwMDYgcGFpZCA0MjAwMDAKMDcvMDgvMjAyNiBPUkQtMTAwNyByZWZ1bmQgODAwMDAKMDgvMDgvMjAyNiBPUkQtMTAwOCBwYWlkIDUxMDAwMAowOS8wOC8yMDI2IE9SRC0xMDA5IHBhaWQgMjMwMDAwCjEwLzA4LzIwMjYgT1JELTEwMTAgY2FuY2VsIDE1MDAwMAoxMS8wOC8yMDI2IE9SRC0xMDExIHBhaWQgNjQwMDAwCkVPRgp0aGVuCiAgZWNobyAiTuG7mWkgZHVuZyBrZXQtcXVhLnR4dCBjaMawYSBraOG7m3Aga2hv4bqjbmcgZMOybmcgaG/hurdjIHRo4bupIHThu7EgbmfDoHkvdGjDoW5nL27Eg20uIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Rút dòng 6 đến 11 và dừng đọc ngay bằng q, sau đó đổi định dạng ngày bằng nhóm bắt giữ\nsed -n '6,11p;11q' orders.log | sed -E 's|^([0-9]{4})-([0-9]{2})-([0-9]{2})|\\3/\\2/\\1|' > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The -n option suppresses automatic output, avoiding duplicate lines. Extended expressions simplify grouping and repetition. The quit command avoids reading the rest of the file.</p><pre>sed -n '6,11p;11q' orders.log | sed -E 's|^([0-9]{4})-([0-9]{2})-([0-9]{2})|\\3/\\2/\\1|' &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Mặc định <code>sed</code> tự in mọi dòng sau khi xử lý, nên dùng <code>p</code> mà quên <code>-n</code> sẽ in cả tệp lẫn nhân đôi các dòng khớp. Cờ <code>-E</code> bật biểu thức chính quy mở rộng (ERE) để viết <code>(...)</code> và <code>{4}</code> mà không cần dấu <code>\\</code>, còn <code>;11q</code> giúp <code>sed</code> dừng đọc ngay sau dòng 11 thay vì đọc tiếp tới cuối tệp.</p><pre># Rút dòng 6 đến 11 và dừng đọc ngay bằng q, sau đó đổi định dạng ngày bằng nhóm bắt giữ\nsed -n '6,11p;11q' orders.log | sed -E 's|^([0-9]{4})-([0-9]{2})-([0-9]{2})|\\3/\\2/\\1|' &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.5 Edit inside a section and skip comments",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-5-sed"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-edit-inside-a-section-and-skip-comme.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &gt; services.ini &lt;&lt;'EOF'\n[auth]\nhost = 10.0.0.1\ntimeout = 10\n# debug = true\ndebug = true\n\n[database]\nhost = 10.0.0.2\n# timeout = 10\ntimeout = 10\ndebug = true\n\n[cache]\nhost = 10.0.0.3\ntimeout = 10\n# debug = true\ndebug = true\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the LabFlow project, <code>services.ini</code> configures three sections: <code>[auth]</code>, <code>[database]</code>, and <code>[cache]</code>. Create <code>services-prod.ini</code> from <code>services.ini</code> (leave the original file unchanged) with two rules:<br><br>1. <b>Only inside <code>[database]</code></b> (between <code>[database]</code> and <code>[cache]</code>), change the active <code>timeout = 10</code> line to <code>timeout = 30</code>. Do not modify <code>timeout = 10</code> in <code>[auth]</code> or <code>[cache]</code>, and do not touch the commented <code># timeout = 10</code> line.<br>2. Across the whole file, only on lines <b>not</b> starting with <code>#</code>, change <code>debug = true</code> to <code>debug = false</code>.</p><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-edit-inside-a-section-and-skip-comme.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIHNlcnZpY2VzLXByb2QuaW5pIF07IHRoZW4KICBlY2hvICJDaMawYSB0aOG6pXkgdOG7h3Agc2VydmljZXMtcHJvZC5pbmkuIgogIGV4aXQgMQpmaQppZiAhIGRpZmYgLSBzZXJ2aWNlcy5pbmkgPi9kZXYvbnVsbCAyPiYxIDw8J0VPRicKW2F1dGhdCmhvc3QgPSAxMC4wLjAuMQp0aW1lb3V0ID0gMTAKIyBkZWJ1ZyA9IHRydWUKZGVidWcgPSB0cnVlCgpbZGF0YWJhc2VdCmhvc3QgPSAxMC4wLjAuMgojIHRpbWVvdXQgPSAxMAp0aW1lb3V0ID0gMTAKZGVidWcgPSB0cnVlCgpbY2FjaGVdCmhvc3QgPSAxMC4wLjAuMwp0aW1lb3V0ID0gMTAKIyBkZWJ1ZyA9IHRydWUKZGVidWcgPSB0cnVlCkVPRgp0aGVuCiAgZWNobyAiVOG7h3AgZ+G7kWMgc2VydmljZXMuaW5pIMSRw6MgYuG7iyBz4butYTsgaMOjeSBnaeG7ryBuZ3V5w6puIHThu4dwIGfhu5FjLiIKICBleGl0IDEKZmkKaWYgZ3JlcCAtcSAnXiMgLip0aW1lb3V0ID0gMzAnIHNlcnZpY2VzLXByb2QuaW5pIHx8IGdyZXAgLXEgJ14jIC4qZGVidWcgPSBmYWxzZScgc2VydmljZXMtcHJvZC5pbmk7IHRoZW4KICBlY2hvICJDw7MgZMOybmcgY2jDuiB0aMOtY2ggYuG6r3QgxJHhuqd1IGLhurFuZyAjIMSRw6MgYuG7iyBz4butYSBuaOG6p20gdHJvbmcgc2VydmljZXMtcHJvZC5pbmkuIgogIGV4aXQgMQpmaQppZiAhIGRpZmYgLSBzZXJ2aWNlcy1wcm9kLmluaSA+L2Rldi9udWxsIDI+JjEgPDwnRU9GJwpbYXV0aF0KaG9zdCA9IDEwLjAuMC4xCnRpbWVvdXQgPSAxMAojIGRlYnVnID0gdHJ1ZQpkZWJ1ZyA9IGZhbHNlCgpbZGF0YWJhc2VdCmhvc3QgPSAxMC4wLjAuMgojIHRpbWVvdXQgPSAxMAp0aW1lb3V0ID0gMzAKZGVidWcgPSBmYWxzZQoKW2NhY2hlXQpob3N0ID0gMTAuMC4wLjMKdGltZW91dCA9IDEwCiMgZGVidWcgPSB0cnVlCmRlYnVnID0gZmFsc2UKRU9GCnRoZW4KICBlY2hvICJO4buZaSBkdW5nIHNlcnZpY2VzLXByb2QuaW5pIGNoxrBhIMSRw7puZyBwaOG6oW0gdmkgc+G7rWEgKGtp4buDbSB0cmEgbeG7pWMgW2RhdGFiYXNlXSB2w6AgY8OhYyBkw7JuZyBkZWJ1ZykuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-edit-inside-a-section-and-skip-comme.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &gt; services.ini &lt;&lt;'EOF'\n[auth]\nhost = 10.0.0.1\ntimeout = 10\n# debug = true\ndebug = true\n\n[database]\nhost = 10.0.0.2\n# timeout = 10\ntimeout = 10\ndebug = true\n\n[cache]\nhost = 10.0.0.3\ntimeout = 10\n# debug = true\ndebug = true\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong đồ án nhóm LabFlow, tệp <code>services.ini</code> cấu hình ba dịch vụ <code>[auth]</code>, <code>[database]</code> và <code>[cache]</code>. Trước khi triển khai, bạn cần tạo bản cấu hình production <code>services-prod.ini</code> từ <code>services.ini</code> (giữ nguyên tệp gốc) với hai yêu cầu:<br><br>1. <b>Chỉ bên trong mục <code>[database]</code></b> (giữa <code>[database]</code> và <code>[cache]</code>), đổi dòng cấu hình <code>timeout = 10</code> thành <code>timeout = 30</code>. Không đụng <code>timeout = 10</code> ở <code>[auth]</code>, <code>[cache]</code> và không sửa dòng chú thích <code># timeout = 10</code>.<br>2. Trên toàn bộ tệp, chỉ ở những dòng <b>không</b> bắt đầu bằng <code>#</code>, đổi <code>debug = true</code> thành <code>debug = false</code>.</p><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-edit-inside-a-section-and-skip-comme.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIHNlcnZpY2VzLXByb2QuaW5pIF07IHRoZW4KICBlY2hvICJDaMawYSB0aOG6pXkgdOG7h3Agc2VydmljZXMtcHJvZC5pbmkuIgogIGV4aXQgMQpmaQppZiAhIGRpZmYgLSBzZXJ2aWNlcy5pbmkgPi9kZXYvbnVsbCAyPiYxIDw8J0VPRicKW2F1dGhdCmhvc3QgPSAxMC4wLjAuMQp0aW1lb3V0ID0gMTAKIyBkZWJ1ZyA9IHRydWUKZGVidWcgPSB0cnVlCgpbZGF0YWJhc2VdCmhvc3QgPSAxMC4wLjAuMgojIHRpbWVvdXQgPSAxMAp0aW1lb3V0ID0gMTAKZGVidWcgPSB0cnVlCgpbY2FjaGVdCmhvc3QgPSAxMC4wLjAuMwp0aW1lb3V0ID0gMTAKIyBkZWJ1ZyA9IHRydWUKZGVidWcgPSB0cnVlCkVPRgp0aGVuCiAgZWNobyAiVOG7h3AgZ+G7kWMgc2VydmljZXMuaW5pIMSRw6MgYuG7iyBz4butYTsgaMOjeSBnaeG7ryBuZ3V5w6puIHThu4dwIGfhu5FjLiIKICBleGl0IDEKZmkKaWYgZ3JlcCAtcSAnXiMgLip0aW1lb3V0ID0gMzAnIHNlcnZpY2VzLXByb2QuaW5pIHx8IGdyZXAgLXEgJ14jIC4qZGVidWcgPSBmYWxzZScgc2VydmljZXMtcHJvZC5pbmk7IHRoZW4KICBlY2hvICJDw7MgZMOybmcgY2jDuiB0aMOtY2ggYuG6r3QgxJHhuqd1IGLhurFuZyAjIMSRw6MgYuG7iyBz4butYSBuaOG6p20gdHJvbmcgc2VydmljZXMtcHJvZC5pbmkuIgogIGV4aXQgMQpmaQppZiAhIGRpZmYgLSBzZXJ2aWNlcy1wcm9kLmluaSA+L2Rldi9udWxsIDI+JjEgPDwnRU9GJwpbYXV0aF0KaG9zdCA9IDEwLjAuMC4xCnRpbWVvdXQgPSAxMAojIGRlYnVnID0gdHJ1ZQpkZWJ1ZyA9IGZhbHNlCgpbZGF0YWJhc2VdCmhvc3QgPSAxMC4wLjAuMgojIHRpbWVvdXQgPSAxMAp0aW1lb3V0ID0gMzAKZGVidWcgPSBmYWxzZQoKW2NhY2hlXQpob3N0ID0gMTAuMC4wLjMKdGltZW91dCA9IDEwCiMgZGVidWcgPSB0cnVlCmRlYnVnID0gZmFsc2UKRU9GCnRoZW4KICBlY2hvICJO4buZaSBkdW5nIHNlcnZpY2VzLXByb2QuaW5pIGNoxrBhIMSRw7puZyBwaOG6oW0gdmkgc+G7rWEgKGtp4buDbSB0cmEgbeG7pWMgW2RhdGFiYXNlXSB2w6AgY8OhYyBkw7JuZyBkZWJ1ZykuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Limit the timeout replacement to the range from the database header through the cache header.|||Dùng địa chỉ khoảng giữa hai dấu mốc `/^\\[database\\]/,/^\\[cache\\]/` để giới hạn lệnh thay `timeout`, và neo đầu dòng `^timeout = 10$` để bỏ qua dòng `# timeout = 10`.",
+        "Use /^#/! before the debug replacement to skip comments.|||Dùng địa chỉ đảo (inverted address) `/^#/!` trước lệnh `s/debug = true/debug = false/` để chỉ tác động lên các dòng không phải chú thích."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-edit-inside-a-section-and-skip-comme.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > services.ini <<'EOF'\n[auth]\nhost = 10.0.0.1\ntimeout = 10\n# debug = true\ndebug = true\n\n[database]\nhost = 10.0.0.2\n# timeout = 10\ntimeout = 10\ndebug = true\n\n[cache]\nhost = 10.0.0.3\ntimeout = 10\n# debug = true\ndebug = true\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-edit-inside-a-section-and-skip-comme.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIHNlcnZpY2VzLXByb2QuaW5pIF07IHRoZW4KICBlY2hvICJDaMawYSB0aOG6pXkgdOG7h3Agc2VydmljZXMtcHJvZC5pbmkuIgogIGV4aXQgMQpmaQppZiAhIGRpZmYgLSBzZXJ2aWNlcy5pbmkgPi9kZXYvbnVsbCAyPiYxIDw8J0VPRicKW2F1dGhdCmhvc3QgPSAxMC4wLjAuMQp0aW1lb3V0ID0gMTAKIyBkZWJ1ZyA9IHRydWUKZGVidWcgPSB0cnVlCgpbZGF0YWJhc2VdCmhvc3QgPSAxMC4wLjAuMgojIHRpbWVvdXQgPSAxMAp0aW1lb3V0ID0gMTAKZGVidWcgPSB0cnVlCgpbY2FjaGVdCmhvc3QgPSAxMC4wLjAuMwp0aW1lb3V0ID0gMTAKIyBkZWJ1ZyA9IHRydWUKZGVidWcgPSB0cnVlCkVPRgp0aGVuCiAgZWNobyAiVOG7h3AgZ+G7kWMgc2VydmljZXMuaW5pIMSRw6MgYuG7iyBz4butYTsgaMOjeSBnaeG7ryBuZ3V5w6puIHThu4dwIGfhu5FjLiIKICBleGl0IDEKZmkKaWYgZ3JlcCAtcSAnXiMgLip0aW1lb3V0ID0gMzAnIHNlcnZpY2VzLXByb2QuaW5pIHx8IGdyZXAgLXEgJ14jIC4qZGVidWcgPSBmYWxzZScgc2VydmljZXMtcHJvZC5pbmk7IHRoZW4KICBlY2hvICJDw7MgZMOybmcgY2jDuiB0aMOtY2ggYuG6r3QgxJHhuqd1IGLhurFuZyAjIMSRw6MgYuG7iyBz4butYSBuaOG6p20gdHJvbmcgc2VydmljZXMtcHJvZC5pbmkuIgogIGV4aXQgMQpmaQppZiAhIGRpZmYgLSBzZXJ2aWNlcy1wcm9kLmluaSA+L2Rldi9udWxsIDI+JjEgPDwnRU9GJwpbYXV0aF0KaG9zdCA9IDEwLjAuMC4xCnRpbWVvdXQgPSAxMAojIGRlYnVnID0gdHJ1ZQpkZWJ1ZyA9IGZhbHNlCgpbZGF0YWJhc2VdCmhvc3QgPSAxMC4wLjAuMgojIHRpbWVvdXQgPSAxMAp0aW1lb3V0ID0gMzAKZGVidWcgPSBmYWxzZQoKW2NhY2hlXQpob3N0ID0gMTAuMC4wLjMKdGltZW91dCA9IDEwCiMgZGVidWcgPSB0cnVlCmRlYnVnID0gZmFsc2UKRU9GCnRoZW4KICBlY2hvICJO4buZaSBkdW5nIHNlcnZpY2VzLXByb2QuaW5pIGNoxrBhIMSRw7puZyBwaOG6oW0gdmkgc+G7rWEgKGtp4buDbSB0cmEgbeG7pWMgW2RhdGFiYXNlXSB2w6AgY8OhYyBkw7JuZyBkZWJ1ZykuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Giới hạn sửa timeout trong khoảng [database]..[cache] (neo ^ để tránh dòng #), rồi dùng ! để bỏ qua dòng # khi tắt debug\nsed '/^\\[database\\]/,/^\\[cache\\]/s/^timeout = 10$/timeout = 30/' services.ini \\\n  | sed '/^#/!s/debug = true/debug = false/' > services-prod.ini\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Escape square brackets in section names because they have regex meaning. The address range limits substitutions, and the inverted comment address protects commented settings.</p><pre>sed '/^\\[database\\]/,/^\\[cache\\]/s/^timeout = 10$/timeout = 30/' services.ini \\\n  | sed '/^#/!s/debug = true/debug = false/' &gt; services-prod.ini</pre>",
+      "solutionExplanationHtmlVi": "<p>Địa chỉ khoảng <code>/^\\[database\\]/,/^\\[cache\\]/</code> giới hạn lệnh <code>s</code> chỉ chạy trong mục <code>[database]</code> (cần thoát <code>\\[</code> và <code>\\]</code> vì ngoặc vuông có nghĩa đặc biệt trong regex). Địa chỉ đảo <code>/^#/!</code> áp dụng lệnh lên mọi dòng không bắt đầu bằng <code>#</code>, tránh đụng vào các dòng chú thích.</p><pre># Giới hạn sửa timeout trong khoảng [database]..[cache] (neo ^ để tránh dòng #), rồi dùng ! để bỏ qua dòng # khi tắt debug\nsed '/^\\[database\\]/,/^\\[cache\\]/s/^timeout = 10$/timeout = 30/' services.ini \\\n  | sed '/^#/!s/debug = true/debug = false/' &gt; services-prod.ini</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.5 Reuse matches with & and escape literal \\&",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-5-sed"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-reuse-matches-with-and-escape-litera.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &gt; links.txt &lt;&lt;'EOF'\nimg_101 /photos/2026/01.jpg?size=raw\nimg_205 /photos/2026/02.jpg?size=raw\nimg_318 /photos/2026/03.jpg?size=raw\nimg_409 /photos/2026/04.jpg?size=raw\nimg_512 /photos/2026/05.jpg?size=raw\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The image directory has a list file <code>links.txt</code>, where each line contains an image ID and a raw download URL (<code>size=raw</code>).<br><br>Use <code>sed</code> to create <code>links-moi.txt</code> (leave <code>links.txt</code> unchanged) with two changes on every line:<br><br>1. Wrap the leading image ID (such as <code>img_101</code>) in square brackets like <code>[img_101]</code>.<br>2. Replace <code>size=raw</code> with <code>size=thumb&amp;fmt=webp</code>.<br><br>Example first line of <code>links-moi.txt</code>:</p><pre>[img_101] /photos/2026/01.jpg?size=thumb&amp;fmt=webp</pre><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-reuse-matches-with-and-escape-litera.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIGxpbmtzLW1vaS50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIHRo4bqleSB04buHcCBsaW5rcy1tb2kudHh0LiIKICBleGl0IDEKZmkKaWYgISBkaWZmIC0gbGlua3MudHh0ID4vZGV2L251bGwgMj4mMSA8PCdFT0YnCmltZ18xMDEgL3Bob3Rvcy8yMDI2LzAxLmpwZz9zaXplPXJhdwppbWdfMjA1IC9waG90b3MvMjAyNi8wMi5qcGc/c2l6ZT1yYXcKaW1nXzMxOCAvcGhvdG9zLzIwMjYvMDMuanBnP3NpemU9cmF3CmltZ180MDkgL3Bob3Rvcy8yMDI2LzA0LmpwZz9zaXplPXJhdwppbWdfNTEyIC9waG90b3MvMjAyNi8wNS5qcGc/c2l6ZT1yYXcKRU9GCnRoZW4KICBlY2hvICJU4buHcCBn4buRYyBsaW5rcy50eHQgxJHDoyBi4buLIHPhu61hOyBow6N5IGdp4buvIG5ndXnDqm4gdOG7h3AgZ+G7kWMuIgogIGV4aXQgMQpmaQppZiBncmVwIC1xICdzaXplPXJhdycgbGlua3MtbW9pLnR4dDsgdGhlbgogIGVjaG8gIlRyb25nIGxpbmtzLW1vaS50eHQgduG6q24gY8OybiB4deG6pXQgaGnhu4duIHNpemU9cmF3IChow6N5IGtp4buDbSB0cmEgY8OhY2ggdGhvw6F0IGvDvSB04buxICYgdHJvbmcgcGjhuqduIHRoYXkgdGjhur8pLiIKICBleGl0IDEKZmkKaWYgISBkaWZmIC0gbGlua3MtbW9pLnR4dCA+L2Rldi9udWxsIDI+JjEgPDwnRU9GJwpbaW1nXzEwMV0gL3Bob3Rvcy8yMDI2LzAxLmpwZz9zaXplPXRodW1iJmZtdD13ZWJwCltpbWdfMjA1XSAvcGhvdG9zLzIwMjYvMDIuanBnP3NpemU9dGh1bWImZm10PXdlYnAKW2ltZ18zMThdIC9waG90b3MvMjAyNi8wMy5qcGc/c2l6ZT10aHVtYiZmbXQ9d2VicApbaW1nXzQwOV0gL3Bob3Rvcy8yMDI2LzA0LmpwZz9zaXplPXRodW1iJmZtdD13ZWJwCltpbWdfNTEyXSAvcGhvdG9zLzIwMjYvMDUuanBnP3NpemU9dGh1bWImZm10PXdlYnAKRU9GCnRoZW4KICBlY2hvICJO4buZaSBkdW5nIGxpbmtzLW1vaS50eHQgY2jGsGEgxJHDum5nIMSR4buLbmggZOG6oW5nIHnDqnUgY+G6p3UuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-reuse-matches-with-and-escape-litera.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &gt; links.txt &lt;&lt;'EOF'\nimg_101 /photos/2026/01.jpg?size=raw\nimg_205 /photos/2026/02.jpg?size=raw\nimg_318 /photos/2026/03.jpg?size=raw\nimg_409 /photos/2026/04.jpg?size=raw\nimg_512 /photos/2026/05.jpg?size=raw\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục ảnh có tệp danh sách <code>links.txt</code>, mỗi dòng gồm mã ảnh và đường dẫn tải ảnh gốc (<code>size=raw</code>).<br><br>Hãy dùng <code>sed</code> tạo tệp <code>links-moi.txt</code> (không sửa <code>links.txt</code>) với hai biến đổi trên từng dòng:<br><br>1. Bọc mã ảnh ở đầu dòng (dạng <code>img_101</code>) vào cặp ngoặc vuông thành <code>[img_101]</code>.<br>2. Đổi <code>size=raw</code> thành <code>size=thumb&amp;fmt=webp</code>.<br><br>Ví dụ dòng đầu tiên trong <code>links-moi.txt</code>:</p><pre>[img_101] /photos/2026/01.jpg?size=thumb&amp;fmt=webp</pre><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-reuse-matches-with-and-escape-litera.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIGxpbmtzLW1vaS50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIHRo4bqleSB04buHcCBsaW5rcy1tb2kudHh0LiIKICBleGl0IDEKZmkKaWYgISBkaWZmIC0gbGlua3MudHh0ID4vZGV2L251bGwgMj4mMSA8PCdFT0YnCmltZ18xMDEgL3Bob3Rvcy8yMDI2LzAxLmpwZz9zaXplPXJhdwppbWdfMjA1IC9waG90b3MvMjAyNi8wMi5qcGc/c2l6ZT1yYXcKaW1nXzMxOCAvcGhvdG9zLzIwMjYvMDMuanBnP3NpemU9cmF3CmltZ180MDkgL3Bob3Rvcy8yMDI2LzA0LmpwZz9zaXplPXJhdwppbWdfNTEyIC9waG90b3MvMjAyNi8wNS5qcGc/c2l6ZT1yYXcKRU9GCnRoZW4KICBlY2hvICJU4buHcCBn4buRYyBsaW5rcy50eHQgxJHDoyBi4buLIHPhu61hOyBow6N5IGdp4buvIG5ndXnDqm4gdOG7h3AgZ+G7kWMuIgogIGV4aXQgMQpmaQppZiBncmVwIC1xICdzaXplPXJhdycgbGlua3MtbW9pLnR4dDsgdGhlbgogIGVjaG8gIlRyb25nIGxpbmtzLW1vaS50eHQgduG6q24gY8OybiB4deG6pXQgaGnhu4duIHNpemU9cmF3IChow6N5IGtp4buDbSB0cmEgY8OhY2ggdGhvw6F0IGvDvSB04buxICYgdHJvbmcgcGjhuqduIHRoYXkgdGjhur8pLiIKICBleGl0IDEKZmkKaWYgISBkaWZmIC0gbGlua3MtbW9pLnR4dCA+L2Rldi9udWxsIDI+JjEgPDwnRU9GJwpbaW1nXzEwMV0gL3Bob3Rvcy8yMDI2LzAxLmpwZz9zaXplPXRodW1iJmZtdD13ZWJwCltpbWdfMjA1XSAvcGhvdG9zLzIwMjYvMDIuanBnP3NpemU9dGh1bWImZm10PXdlYnAKW2ltZ18zMThdIC9waG90b3MvMjAyNi8wMy5qcGc/c2l6ZT10aHVtYiZmbXQ9d2VicApbaW1nXzQwOV0gL3Bob3Rvcy8yMDI2LzA0LmpwZz9zaXplPXRodW1iJmZtdD13ZWJwCltpbWdfNTEyXSAvcGhvdG9zLzIwMjYvMDUuanBnP3NpemU9dGh1bWImZm10PXdlYnAKRU9GCnRoZW4KICBlY2hvICJO4buZaSBkdW5nIGxpbmtzLW1vaS50eHQgY2jGsGEgxJHDum5nIMSR4buLbmggZOG6oW5nIHnDqnUgY+G6p3UuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use [&] in the replacement to wrap the whole match.|||Trong phần thay thế của `sed`, ký tự `&` đại diện cho toàn bộ đoạn vừa khớp, nên bạn có thể viết `[&]` để bọc mã ảnh mà không cần nhóm bắt giữ.",
+        "Escape a literal ampersand in a query string with \\&.|||Cũng vì `&` mang nghĩa đặc biệt, muốn chèn dấu `&` nguyên văn vào chuỗi truy vấn URL thì phải thoát thành `\\&`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-reuse-matches-with-and-escape-litera.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > links.txt <<'EOF'\nimg_101 /photos/2026/01.jpg?size=raw\nimg_205 /photos/2026/02.jpg?size=raw\nimg_318 /photos/2026/03.jpg?size=raw\nimg_409 /photos/2026/04.jpg?size=raw\nimg_512 /photos/2026/05.jpg?size=raw\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-reuse-matches-with-and-escape-litera.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIGxpbmtzLW1vaS50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIHRo4bqleSB04buHcCBsaW5rcy1tb2kudHh0LiIKICBleGl0IDEKZmkKaWYgISBkaWZmIC0gbGlua3MudHh0ID4vZGV2L251bGwgMj4mMSA8PCdFT0YnCmltZ18xMDEgL3Bob3Rvcy8yMDI2LzAxLmpwZz9zaXplPXJhdwppbWdfMjA1IC9waG90b3MvMjAyNi8wMi5qcGc/c2l6ZT1yYXcKaW1nXzMxOCAvcGhvdG9zLzIwMjYvMDMuanBnP3NpemU9cmF3CmltZ180MDkgL3Bob3Rvcy8yMDI2LzA0LmpwZz9zaXplPXJhdwppbWdfNTEyIC9waG90b3MvMjAyNi8wNS5qcGc/c2l6ZT1yYXcKRU9GCnRoZW4KICBlY2hvICJU4buHcCBn4buRYyBsaW5rcy50eHQgxJHDoyBi4buLIHPhu61hOyBow6N5IGdp4buvIG5ndXnDqm4gdOG7h3AgZ+G7kWMuIgogIGV4aXQgMQpmaQppZiBncmVwIC1xICdzaXplPXJhdycgbGlua3MtbW9pLnR4dDsgdGhlbgogIGVjaG8gIlRyb25nIGxpbmtzLW1vaS50eHQgduG6q24gY8OybiB4deG6pXQgaGnhu4duIHNpemU9cmF3IChow6N5IGtp4buDbSB0cmEgY8OhY2ggdGhvw6F0IGvDvSB04buxICYgdHJvbmcgcGjhuqduIHRoYXkgdGjhur8pLiIKICBleGl0IDEKZmkKaWYgISBkaWZmIC0gbGlua3MtbW9pLnR4dCA+L2Rldi9udWxsIDI+JjEgPDwnRU9GJwpbaW1nXzEwMV0gL3Bob3Rvcy8yMDI2LzAxLmpwZz9zaXplPXRodW1iJmZtdD13ZWJwCltpbWdfMjA1XSAvcGhvdG9zLzIwMjYvMDIuanBnP3NpemU9dGh1bWImZm10PXdlYnAKW2ltZ18zMThdIC9waG90b3MvMjAyNi8wMy5qcGc/c2l6ZT10aHVtYiZmbXQ9d2VicApbaW1nXzQwOV0gL3Bob3Rvcy8yMDI2LzA0LmpwZz9zaXplPXRodW1iJmZtdD13ZWJwCltpbWdfNTEyXSAvcGhvdG9zLzIwMjYvMDUuanBnP3NpemU9dGh1bWImZm10PXdlYnAKRU9GCnRoZW4KICBlY2hvICJO4buZaSBkdW5nIGxpbmtzLW1vaS50eHQgY2jGsGEgxJHDum5nIMSR4buLbmggZOG6oW5nIHnDqnUgY+G6p3UuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng & để bọc mã đầu dòng vào [...], và thoát \\& để chèn dấu & nguyên văn vào URL\nsed -E 's/^img_[0-9]+/[&]/; s/size=raw/size=thumb\\&fmt=webp/' links.txt > links-moi.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An unescaped ampersand inserts the matched text. Forgetting the escape in the new query can silently insert size=raw between the new parameters.</p><pre>sed -E 's/^img_[0-9]+/[&amp;]/; s/size=raw/size=thumb\\&amp;fmt=webp/' links.txt &gt; links-moi.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong phần thay thế, <code>&amp;</code> được thay bằng toàn bộ đoạn văn bản vừa khớp — rất tiện cho <code>[&amp;]</code>, nhưng sẽ trở thành lỗi kín khi chuỗi mới có chứa dấu <code>&amp;</code> nguyên văn (như query string URL). Quên thoát <code>\\&amp;</code> làm <code>size=raw</code> biến thành <code>size=thumbsize=rawfmt=webp</code> mà <code>sed</code> không hề báo lỗi.</p><pre># Dùng &amp; để bọc mã đầu dòng vào [...], và thoát \\&amp; để chèn dấu &amp; nguyên văn vào URL\nsed -E 's/^img_[0-9]+/[&amp;]/; s/size=raw/size=thumb\\&amp;fmt=webp/' links.txt &gt; links-moi.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.5 Predict the output 4",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-5-sed"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'aaab\\n' | sed 's/a+/X/'\nprintf 'aaab\\n' | sed -E 's/a+/X/'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'aaab\\n' | sed 's/a+/X/'\nprintf 'aaab\\n' | sed -E 's/a+/X/'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 3.5 Predict the output 4\n\nAnswer in the answer panel (no code needed).\n\n1. The two commands differ only by -E. What do they print?Hai lệnh sau khác nhau mỗi cờ -E. Chúng in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\naaab\nXb\n\nBasic sed treats + as a literal character here. With -E it matches one or more a characters, replacing the whole run with X.\n\nKhi không có `-E`, `sed` dùng BRE nên dấu `+` chỉ là ký tự `+` bình thường; chuỗi `aaab` không chứa `a+` nên giữ nguyên `aaab`. Khi có `-E` (ERE), `a+` khớp một hoặc nhiều chữ `a` liên tiếp (`aaa`) và thay cả cụm bằng một chữ `X`, cho ra `Xb`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>aaab\nXb</pre><p>Basic sed treats + as a literal character here. With -E it matches one or more a characters, replacing the whole run with X.</p>",
+      "solutionExplanationHtmlVi": "<pre>aaab\nXb</pre><p>Khi không có <code>-E</code>, <code>sed</code> dùng BRE nên dấu <code>+</code> chỉ là ký tự <code>+</code> bình thường; chuỗi <code>aaab</code> không chứa <code>a+</code> nên giữ nguyên <code>aaab</code>. Khi có <code>-E</code> (ERE), <code>a+</code> khớp một hoặc nhiều chữ <code>a</code> liên tiếp (<code>aaa</code>) và thay cả cụm bằng một chữ <code>X</code>, cho ra <code>Xb</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The two commands differ only by <code>-E</code>. What do they print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hai lệnh sau khác nhau mỗi cờ <code>-E</code>. Chúng in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>aaab\nXXXb</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>aaab\nXb</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>Xaab\nXb</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>Xb\nXb</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Basic sed treats + as a literal character here. With -E it matches one or more a characters, replacing the whole run with X.</p><p><i>VI: Khi không có <code>-E</code>, <code>sed</code> dùng BRE nên dấu <code>+</code> chỉ là ký tự <code>+</code> bình thường; chuỗi <code>aaab</code> không chứa <code>a+</code> nên giữ nguyên <code>aaab</code>. Khi có <code>-E</code> (ERE), <code>a+</code> khớp một hoặc nhiều chữ <code>a</code> liên tiếp (<code>aaa</code>) và thay cả cụm bằng một chữ <code>X</code>, cho ra <code>Xb</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 3.5 Rehearse safe SSH config hardening",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-5-sed"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-rehearse-safe-ssh-config-hardening.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &gt; sshd.conf &lt;&lt;'EOF'\n# Cau hinh SSH may chu LabFlow\nPort 22\n\n# Tat dang nhap root khi len production\nPermitRootLogin yes\n#PasswordAuthentication no\nPasswordAuthentication yes\nX11Forwarding yes\nUsePAM yes\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Before hardening SSH on the LabFlow web server, rehearse the change on a local copy <code>sshd.conf</code> in three steps:<br><br>1. <b>Dry run</b>: use <code>sed -n</code> with the <code>p</code> flag on the original <code>sshd.conf</code> to print <b>only the lines that would change</b> when switching <code>PermitRootLogin yes</code> and <code>PasswordAuthentication yes</code> to <code>no</code> (do not touch <code>#</code> comments, <code>X11Forwarding</code>, or <code>UsePAM</code>). Save that output to <code>dry-run.txt</code> (2 lines).<br>2. <b>Back up and update <code>sshd.conf</code></b>:<br>   - Keep the untouched original content in <code>sshd.conf.bak</code>.<br>   - Update <code>sshd.conf</code>: change <code>PermitRootLogin yes</code> to <code>PermitRootLogin no</code>, change <code>PasswordAuthentication yes</code> to <code>PasswordAuthentication no</code> (leaving <code>#PasswordAuthentication no</code> intact), and append <code>MaxAuthTries 3</code> right after <code>Port 22</code>.<br>3. <b>Export active config</b>: strip all <code>#</code> comment lines and blank lines from the updated <code>sshd.conf</code> and save the result to <code>effective.conf</code> (6 lines).<br><br>Example <code>dry-run.txt</code>:</p><pre>PermitRootLogin no\nPasswordAuthentication no</pre><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-rehearse-safe-ssh-config-hardening.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'Zm9yIGYgaW4gZHJ5LXJ1bi50eHQgc3NoZC5jb25mLmJhayBzc2hkLmNvbmYgZWZmZWN0aXZlLmNvbmY7IGRvCiAgaWYgWyAhIC1mICIkZiIgXTsgdGhlbgogICAgZWNobyAiQ2jGsGEgdGjhuqV5IHThu4dwICRmLiIKICAgIGV4aXQgMQogIGZpCmRvbmUKaWYgISBkaWZmIC0gZHJ5LXJ1bi50eHQgPi9kZXYvbnVsbCAyPiYxIDw8J0VPRicKUGVybWl0Um9vdExvZ2luIG5vClBhc3N3b3JkQXV0aGVudGljYXRpb24gbm8KRU9GCnRoZW4KICBlY2hvICJU4buHcCBkcnktcnVuLnR4dCBwaOG6o2kgY2jhu6lhIMSRw7puZyAyIGTDsm5nIHRoYXkgxJHhu5VpIGPhu6dhIFBlcm1pdFJvb3RMb2dpbiB2w6AgUGFzc3dvcmRBdXRoZW50aWNhdGlvbi4iCiAgZXhpdCAxCmZpCmlmICEgZGlmZiAtIHNzaGQuY29uZi5iYWsgPi9kZXYvbnVsbCAyPiYxIDw8J0VPRicKIyBDYXUgaGluaCBTU0ggbWF5IGNodSBMYWJGbG93ClBvcnQgMjIKCiMgVGF0IGRhbmcgbmhhcCByb290IGtoaSBsZW4gcHJvZHVjdGlvbgpQZXJtaXRSb290TG9naW4geWVzCiNQYXNzd29yZEF1dGhlbnRpY2F0aW9uIG5vClBhc3N3b3JkQXV0aGVudGljYXRpb24geWVzClgxMUZvcndhcmRpbmcgeWVzClVzZVBBTSB5ZXMKRU9GCnRoZW4KICBlY2hvICJU4buHcCBzYW8gbMawdSBzc2hkLmNvbmYuYmFrIGtow7RuZyBraOG7m3AgYuG6o24gZ+G7kWMgYmFuIMSR4bqndSBj4bunYSBzc2hkLmNvbmYuIgogIGV4aXQgMQpmaQppZiAhIGdyZXAgLXEgJ15NYXhBdXRoVHJpZXMgMyQnIHNzaGQuY29uZjsgdGhlbgogIGVjaG8gIlRyb25nIHNzaGQuY29uZiBjaMawYSBjw7MgZMOybmcgTWF4QXV0aFRyaWVzIDMuIgogIGV4aXQgMQpmaQppZiAhIGRpZmYgLSBzc2hkLmNvbmYgPi9kZXYvbnVsbCAyPiYxIDw8J0VPRicKIyBDYXUgaGluaCBTU0ggbWF5IGNodSBMYWJGbG93ClBvcnQgMjIKTWF4QXV0aFRyaWVzIDMKCiMgVGF0IGRhbmcgbmhhcCByb290IGtoaSBsZW4gcHJvZHVjdGlvbgpQZXJtaXRSb290TG9naW4gbm8KI1Bhc3N3b3JkQXV0aGVudGljYXRpb24gbm8KUGFzc3dvcmRBdXRoZW50aWNhdGlvbiBubwpYMTFGb3J3YXJkaW5nIHllcwpVc2VQQU0geWVzCkVPRgp0aGVuCiAgZWNobyAiTuG7mWkgZHVuZyBzc2hkLmNvbmYgc2F1IGtoaSBz4butYSBjaMawYSBraOG7m3AgecOqdSBj4bqndSAoa2nhu4NtIHRyYSB24buLIHRyw60gTWF4QXV0aFRyaWVzIDMgdsOgIGPDoWMgZMOybmcga2jDtG5nIMSRxrDhu6NjIHPhu61hKS4iCiAgZXhpdCAxCmZpCmlmICEgZGlmZiAtIGVmZmVjdGl2ZS5jb25mID4vZGV2L251bGwgMj4mMSA8PCdFT0YnClBvcnQgMjIKTWF4QXV0aFRyaWVzIDMKUGVybWl0Um9vdExvZ2luIG5vClBhc3N3b3JkQXV0aGVudGljYXRpb24gbm8KWDExRm9yd2FyZGluZyB5ZXMKVXNlUEFNIHllcwpFT0YKdGhlbgogIGVjaG8gIlThu4dwIGVmZmVjdGl2ZS5jb25mIGNoxrBhIGto4bubcCA2IGTDsm5nIGPhuqV1IGjDrG5oIMSRYW5nIGPDsyBoaeG7h3UgbOG7sWMuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-rehearse-safe-ssh-config-hardening.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &gt; sshd.conf &lt;&lt;'EOF'\n# Cau hinh SSH may chu LabFlow\nPort 22\n\n# Tat dang nhap root khi len production\nPermitRootLogin yes\n#PasswordAuthentication no\nPasswordAuthentication yes\nX11Forwarding yes\nUsePAM yes\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trước khi siết bảo mật SSH trên máy chủ web của nhóm LabFlow, bạn cần diễn tập trên bản sao <code>sshd.conf</code> trong thư mục hiện tại theo đúng quy trình 3 bước:<br><br>1. <b>Chạy thử (dry run)</b>: dùng <code>sed -n</code> kết hợp cờ <code>p</code> trên <code>sshd.conf</code> gốc để in ra <b>chỉ những dòng sẽ đổi</b> khi chuyển <code>PermitRootLogin yes</code> và <code>PasswordAuthentication yes</code> sang <code>no</code> (không đụng dòng chú thích <code>#</code>, không đổi <code>X11Forwarding</code> hay <code>UsePAM</code>). Lưu kết quả chạy thử vào <code>dry-run.txt</code> (đúng 2 dòng).<br>2. <b>Sao lưu và cập nhật <code>sshd.conf</code></b>:<br>   - Giữ nguyên bản gốc ban đầu trong <code>sshd.conf.bak</code>.<br>   - Cập nhật <code>sshd.conf</code>: đổi <code>PermitRootLogin yes</code> thành <code>PermitRootLogin no</code>, đổi <code>PasswordAuthentication yes</code> thành <code>PasswordAuthentication no</code> (giữ nguyên <code>#PasswordAuthentication no</code>), và chèn thêm dòng <code>MaxAuthTries 3</code> ngay sau dòng <code>Port 22</code>.<br>3. <b>Lọc cấu hình có hiệu lực</b>: từ <code>sshd.conf</code> sau khi sửa, bỏ mọi dòng chú thích (<code>#</code>) và dòng trống, lưu kết quả vào <code>effective.conf</code> (gồm 6 dòng).<br><br>Ví dụ nội dung <code>dry-run.txt</code>:</p><pre>PermitRootLogin no\nPasswordAuthentication no</pre><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-rehearse-safe-ssh-config-hardening.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'Zm9yIGYgaW4gZHJ5LXJ1bi50eHQgc3NoZC5jb25mLmJhayBzc2hkLmNvbmYgZWZmZWN0aXZlLmNvbmY7IGRvCiAgaWYgWyAhIC1mICIkZiIgXTsgdGhlbgogICAgZWNobyAiQ2jGsGEgdGjhuqV5IHThu4dwICRmLiIKICAgIGV4aXQgMQogIGZpCmRvbmUKaWYgISBkaWZmIC0gZHJ5LXJ1bi50eHQgPi9kZXYvbnVsbCAyPiYxIDw8J0VPRicKUGVybWl0Um9vdExvZ2luIG5vClBhc3N3b3JkQXV0aGVudGljYXRpb24gbm8KRU9GCnRoZW4KICBlY2hvICJU4buHcCBkcnktcnVuLnR4dCBwaOG6o2kgY2jhu6lhIMSRw7puZyAyIGTDsm5nIHRoYXkgxJHhu5VpIGPhu6dhIFBlcm1pdFJvb3RMb2dpbiB2w6AgUGFzc3dvcmRBdXRoZW50aWNhdGlvbi4iCiAgZXhpdCAxCmZpCmlmICEgZGlmZiAtIHNzaGQuY29uZi5iYWsgPi9kZXYvbnVsbCAyPiYxIDw8J0VPRicKIyBDYXUgaGluaCBTU0ggbWF5IGNodSBMYWJGbG93ClBvcnQgMjIKCiMgVGF0IGRhbmcgbmhhcCByb290IGtoaSBsZW4gcHJvZHVjdGlvbgpQZXJtaXRSb290TG9naW4geWVzCiNQYXNzd29yZEF1dGhlbnRpY2F0aW9uIG5vClBhc3N3b3JkQXV0aGVudGljYXRpb24geWVzClgxMUZvcndhcmRpbmcgeWVzClVzZVBBTSB5ZXMKRU9GCnRoZW4KICBlY2hvICJU4buHcCBzYW8gbMawdSBzc2hkLmNvbmYuYmFrIGtow7RuZyBraOG7m3AgYuG6o24gZ+G7kWMgYmFuIMSR4bqndSBj4bunYSBzc2hkLmNvbmYuIgogIGV4aXQgMQpmaQppZiAhIGdyZXAgLXEgJ15NYXhBdXRoVHJpZXMgMyQnIHNzaGQuY29uZjsgdGhlbgogIGVjaG8gIlRyb25nIHNzaGQuY29uZiBjaMawYSBjw7MgZMOybmcgTWF4QXV0aFRyaWVzIDMuIgogIGV4aXQgMQpmaQppZiAhIGRpZmYgLSBzc2hkLmNvbmYgPi9kZXYvbnVsbCAyPiYxIDw8J0VPRicKIyBDYXUgaGluaCBTU0ggbWF5IGNodSBMYWJGbG93ClBvcnQgMjIKTWF4QXV0aFRyaWVzIDMKCiMgVGF0IGRhbmcgbmhhcCByb290IGtoaSBsZW4gcHJvZHVjdGlvbgpQZXJtaXRSb290TG9naW4gbm8KI1Bhc3N3b3JkQXV0aGVudGljYXRpb24gbm8KUGFzc3dvcmRBdXRoZW50aWNhdGlvbiBubwpYMTFGb3J3YXJkaW5nIHllcwpVc2VQQU0geWVzCkVPRgp0aGVuCiAgZWNobyAiTuG7mWkgZHVuZyBzc2hkLmNvbmYgc2F1IGtoaSBz4butYSBjaMawYSBraOG7m3AgecOqdSBj4bqndSAoa2nhu4NtIHRyYSB24buLIHRyw60gTWF4QXV0aFRyaWVzIDMgdsOgIGPDoWMgZMOybmcga2jDtG5nIMSRxrDhu6NjIHPhu61hKS4iCiAgZXhpdCAxCmZpCmlmICEgZGlmZiAtIGVmZmVjdGl2ZS5jb25mID4vZGV2L251bGwgMj4mMSA8PCdFT0YnClBvcnQgMjIKTWF4QXV0aFRyaWVzIDMKUGVybWl0Um9vdExvZ2luIG5vClBhc3N3b3JkQXV0aGVudGljYXRpb24gbm8KWDExRm9yd2FyZGluZyB5ZXMKVXNlUEFNIHllcwpFT0YKdGhlbgogIGVjaG8gIlThu4dwIGVmZmVjdGl2ZS5jb25mIGNoxrBhIGto4bubcCA2IGTDsm5nIGPhuqV1IGjDrG5oIMSRYW5nIGPDsyBoaeG7h3UgbOG7sWMuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Preview the anchored PermitRootLogin and PasswordAuthentication substitutions with sed -n -E and the p flag.|||Ở bước 1, dùng `sed -n -E 's/^(PermitRootLogin|PasswordAuthentication) yes$/\\1 no/p' sshd.conf > dry-run.txt` để neo đầu dòng `^`, tránh khớp dòng chú thích `#`.",
+        "Back up sshd.conf first. Put an actual newline after the append command's backslash.|||Ở bước 2, nhớ sao lưu `sshd.conf.bak` trước khi sửa; lệnh chèn sau dòng khớp `a\\` chạy được trên cả Mac và Linux khi bạn xuống dòng thật ngay sau dấu `\\`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-35-rehearse-safe-ssh-config-hardening.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > sshd.conf <<'EOF'\n# Cau hinh SSH may chu LabFlow\nPort 22\n\n# Tat dang nhap root khi len production\nPermitRootLogin yes\n#PasswordAuthentication no\nPasswordAuthentication yes\nX11Forwarding yes\nUsePAM yes\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-35-rehearse-safe-ssh-config-hardening.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'Zm9yIGYgaW4gZHJ5LXJ1bi50eHQgc3NoZC5jb25mLmJhayBzc2hkLmNvbmYgZWZmZWN0aXZlLmNvbmY7IGRvCiAgaWYgWyAhIC1mICIkZiIgXTsgdGhlbgogICAgZWNobyAiQ2jGsGEgdGjhuqV5IHThu4dwICRmLiIKICAgIGV4aXQgMQogIGZpCmRvbmUKaWYgISBkaWZmIC0gZHJ5LXJ1bi50eHQgPi9kZXYvbnVsbCAyPiYxIDw8J0VPRicKUGVybWl0Um9vdExvZ2luIG5vClBhc3N3b3JkQXV0aGVudGljYXRpb24gbm8KRU9GCnRoZW4KICBlY2hvICJU4buHcCBkcnktcnVuLnR4dCBwaOG6o2kgY2jhu6lhIMSRw7puZyAyIGTDsm5nIHRoYXkgxJHhu5VpIGPhu6dhIFBlcm1pdFJvb3RMb2dpbiB2w6AgUGFzc3dvcmRBdXRoZW50aWNhdGlvbi4iCiAgZXhpdCAxCmZpCmlmICEgZGlmZiAtIHNzaGQuY29uZi5iYWsgPi9kZXYvbnVsbCAyPiYxIDw8J0VPRicKIyBDYXUgaGluaCBTU0ggbWF5IGNodSBMYWJGbG93ClBvcnQgMjIKCiMgVGF0IGRhbmcgbmhhcCByb290IGtoaSBsZW4gcHJvZHVjdGlvbgpQZXJtaXRSb290TG9naW4geWVzCiNQYXNzd29yZEF1dGhlbnRpY2F0aW9uIG5vClBhc3N3b3JkQXV0aGVudGljYXRpb24geWVzClgxMUZvcndhcmRpbmcgeWVzClVzZVBBTSB5ZXMKRU9GCnRoZW4KICBlY2hvICJU4buHcCBzYW8gbMawdSBzc2hkLmNvbmYuYmFrIGtow7RuZyBraOG7m3AgYuG6o24gZ+G7kWMgYmFuIMSR4bqndSBj4bunYSBzc2hkLmNvbmYuIgogIGV4aXQgMQpmaQppZiAhIGdyZXAgLXEgJ15NYXhBdXRoVHJpZXMgMyQnIHNzaGQuY29uZjsgdGhlbgogIGVjaG8gIlRyb25nIHNzaGQuY29uZiBjaMawYSBjw7MgZMOybmcgTWF4QXV0aFRyaWVzIDMuIgogIGV4aXQgMQpmaQppZiAhIGRpZmYgLSBzc2hkLmNvbmYgPi9kZXYvbnVsbCAyPiYxIDw8J0VPRicKIyBDYXUgaGluaCBTU0ggbWF5IGNodSBMYWJGbG93ClBvcnQgMjIKTWF4QXV0aFRyaWVzIDMKCiMgVGF0IGRhbmcgbmhhcCByb290IGtoaSBsZW4gcHJvZHVjdGlvbgpQZXJtaXRSb290TG9naW4gbm8KI1Bhc3N3b3JkQXV0aGVudGljYXRpb24gbm8KUGFzc3dvcmRBdXRoZW50aWNhdGlvbiBubwpYMTFGb3J3YXJkaW5nIHllcwpVc2VQQU0geWVzCkVPRgp0aGVuCiAgZWNobyAiTuG7mWkgZHVuZyBzc2hkLmNvbmYgc2F1IGtoaSBz4butYSBjaMawYSBraOG7m3AgecOqdSBj4bqndSAoa2nhu4NtIHRyYSB24buLIHRyw60gTWF4QXV0aFRyaWVzIDMgdsOgIGPDoWMgZMOybmcga2jDtG5nIMSRxrDhu6NjIHPhu61hKS4iCiAgZXhpdCAxCmZpCmlmICEgZGlmZiAtIGVmZmVjdGl2ZS5jb25mID4vZGV2L251bGwgMj4mMSA8PCdFT0YnClBvcnQgMjIKTWF4QXV0aFRyaWVzIDMKUGVybWl0Um9vdExvZ2luIG5vClBhc3N3b3JkQXV0aGVudGljYXRpb24gbm8KWDExRm9yd2FyZGluZyB5ZXMKVXNlUEFNIHllcwpFT0YKdGhlbgogIGVjaG8gIlThu4dwIGVmZmVjdGl2ZS5jb25mIGNoxrBhIGto4bubcCA2IGTDsm5nIGPhuqV1IGjDrG5oIMSRYW5nIGPDsyBoaeG7h3UgbOG7sWMuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bước 1: Chạy thử (dry run), chỉ in ra 2 dòng sẽ thay đổi\nsed -n -E 's/^(PermitRootLogin|PasswordAuthentication) yes$/\\1 no/p' sshd.conf > dry-run.txt\n\n# Bước 2: Lưu bản gốc rồi cập nhật qua tệp tạm + mv để chạy giống nhau trên Mac và Linux\ncp sshd.conf sshd.conf.bak\nsed -E -e 's/^(PermitRootLogin|PasswordAuthentication) yes$/\\1 no/' -e '/^Port 22$/a\\\nMaxAuthTries 3' sshd.conf > sshd.conf.tmp && mv sshd.conf.tmp sshd.conf\n\n# Bước 3: Lọc bỏ chú thích và dòng trống để xuất cấu hình đang có hiệu lực\nsed '/^[[:space:]]*#/d; /^[[:space:]]*$/d' sshd.conf > effective.conf\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A dry run reveals overly broad replacements that could change unrelated settings. Anchoring protects comments. Backups and portable append syntax make the edit safer.</p><pre>sed -n -E 's/^(PermitRootLogin|PasswordAuthentication) yes$/\\1 no/p' sshd.conf &gt; dry-run.txt\n\ncp sshd.conf sshd.conf.bak\nsed -E -e 's/^(PermitRootLogin|PasswordAuthentication) yes$/\\1 no/' -e '/^Port 22$/a\\\nMaxAuthTries 3' sshd.conf &gt; sshd.conf.tmp &amp;&amp; mv sshd.conf.tmp sshd.conf\n\nsed '/^[[:space:]]*#/d; /^[[:space:]]*$/d' sshd.conf &gt; effective.conf</pre>",
+      "solutionExplanationHtmlVi": "<p>Chạy thử với <code>sed -n '...p'</code> giúp phát hiện ngay nếu mẫu quá rộng (như <code>s/yes/no/</code> làm hỏng cả <code>X11Forwarding</code> và <code>UsePAM</code>). Neo <code>^</code> đảm bảo dòng chú thích <code>#PasswordAuthentication</code> không bị đụng tới, còn sao lưu trước khi sửa và xuống dòng thật sau <code>a\\</code> giúp quy trình vừa an toàn vừa chạy giống hệt nhau trên cả macOS và Linux.</p><pre># Bước 1: Chạy thử (dry run), chỉ in ra 2 dòng sẽ thay đổi\nsed -n -E 's/^(PermitRootLogin|PasswordAuthentication) yes$/\\1 no/p' sshd.conf &gt; dry-run.txt\n\n# Bước 2: Lưu bản gốc rồi cập nhật qua tệp tạm + mv để chạy giống nhau trên Mac và Linux\ncp sshd.conf sshd.conf.bak\nsed -E -e 's/^(PermitRootLogin|PasswordAuthentication) yes$/\\1 no/' -e '/^Port 22$/a\\\nMaxAuthTries 3' sshd.conf &gt; sshd.conf.tmp &amp;&amp; mv sshd.conf.tmp sshd.conf\n\n# Bước 3: Lọc bỏ chú thích và dòng trống để xuất cấu hình đang có hiệu lực\nsed '/^[[:space:]]*#/d; /^[[:space:]]*$/d' sshd.conf &gt; effective.conf</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

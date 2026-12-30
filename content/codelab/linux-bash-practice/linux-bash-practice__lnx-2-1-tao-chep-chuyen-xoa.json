@@ -1,0 +1,776 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-2-1-tao-chep-chuyen-xoa",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-2-1-tao-chep-chuyen-xoa"
+  },
+  "exercises": [
+    {
+      "title": "Linux 2.1 Predict the output 1",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-2-1-tao-chep-chuyen-xoa"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p src/api &amp;&amp; touch src/app.txt\ncp -r src dst\ncp -r src dst\nls -1 dst</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p src/api &amp;&amp; touch src/app.txt\ncp -r src dst\ncp -r src dst\nls -1 dst</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 2.1 Predict the output 1\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet runs cp -r src dst twice in a row and then lists dst. What will it print?Đoạn lệnh sau chạy cp -r src dst hai lần liên tiếp rồi liệt kê dst. Màn hình sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\napi\napp.txt\nsrc\n\nThe first copy creates dst with the contents of src. The second sees an existing directory and places a new src inside it.\n\nLần chạy đầu tiên, `dst` chưa tồn tại nên `cp -r src dst` tạo `dst` là bản sao của `src` (chứa `api` và `app.txt`). Lần chạy thứ hai, `dst` đã tồn tại và là thư mục nên cùng một lệnh đó lại chép cả thư mục `src` vào bên trong `dst`, sinh thêm `dst/src`. Vì vậy `ls -1 dst` liệt kê cả ba mục: `api`, `app.txt`, `src`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>api\napp.txt\nsrc</pre><p>The first copy creates dst with the contents of src. The second sees an existing directory and places a new src inside it.</p>",
+      "solutionExplanationHtmlVi": "<pre>api\napp.txt\nsrc</pre><p>Lần chạy đầu tiên, <code>dst</code> chưa tồn tại nên <code>cp -r src dst</code> tạo <code>dst</code> là bản sao của <code>src</code> (chứa <code>api</code> và <code>app.txt</code>). Lần chạy thứ hai, <code>dst</code> đã tồn tại và là thư mục nên cùng một lệnh đó lại chép cả thư mục <code>src</code> vào bên trong <code>dst</code>, sinh thêm <code>dst/src</code>. Vì vậy <code>ls -1 dst</code> liệt kê cả ba mục: <code>api</code>, <code>app.txt</code>, <code>src</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet runs <code>cp -r src dst</code> twice in a row and then lists <code>dst</code>. What will it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau chạy <code>cp -r src dst</code> hai lần liên tiếp rồi liệt kê <code>dst</code>. Màn hình sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>api\napp.txt\nsrc</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>api\napp.txt</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>api\napp.txt\nsrc/api\nsrc/app.txt</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>src</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The first copy creates dst with the contents of src. The second sees an existing directory and places a new src inside it.</p><p><i>VI: Lần chạy đầu tiên, <code>dst</code> chưa tồn tại nên <code>cp -r src dst</code> tạo <code>dst</code> là bản sao của <code>src</code> (chứa <code>api</code> và <code>app.txt</code>). Lần chạy thứ hai, <code>dst</code> đã tồn tại và là thư mục nên cùng một lệnh đó lại chép cả thư mục <code>src</code> vào bên trong <code>dst</code>, sinh thêm <code>dst/src</code>. Vì vậy <code>ls -1 dst</code> liệt kê cả ba mục: <code>api</code>, <code>app.txt</code>, <code>src</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 2.1 Create directory tree and empty files for LabFlow",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-2-1-tao-chep-chuyen-xoa"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-create-directory-tree-and-empty-file.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p labflow/logs\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> project team is setting up its workspace. The directory <code>labflow/logs</code> already exists in the current folder.<br><br>Create the missing structure below:<br>- Three source directories: <code>labflow/src/api</code>, <code>labflow/src/web</code>, <code>labflow/src/shared</code><br>- Nested log directory: <code>labflow/logs/2026/09</code><br>- Two empty files: <code>labflow/README.md</code> and <code>labflow/src/api/.keep</code><br><br>Tip: use the flag that creates parent directories as needed so the command does not fail even though <code>labflow/logs</code> already exists.</p><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-create-directory-tree-and-empty-file.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKZm9yIGQgaW4gbGFiZmxvdy9zcmMvYXBpIGxhYmZsb3cvc3JjL3dlYiBsYWJmbG93L3NyYy9zaGFyZWQgbGFiZmxvdy9sb2dzLzIwMjYvMDk7IGRvCiAgaWYgWyAhIC1kICIkZCIgXTsgdGhlbgogICAgZWNobyAiVGhp4bq/dSB0aMawIG3hu6VjICRkLiIKICAgIGVycj0xCiAgZmkKZG9uZQpmb3IgZiBpbiBsYWJmbG93L1JFQURNRS5tZCBsYWJmbG93L3NyYy9hcGkvLmtlZXA7IGRvCiAgaWYgWyAhIC1mICIkZiIgXTsgdGhlbgogICAgZWNobyAiVGhp4bq/dSB04buHcCAkZi4iCiAgICBlcnI9MQogIGVsaWYgWyAtcyAiJGYiIF07IHRoZW4KICAgIGVjaG8gIlThu4dwICRmIHBo4bqjaSBsw6AgdOG7h3AgcuG7l25nIG5oxrBuZyBoaeG7h24gxJFhbmcgY8OzIG7hu5lpIGR1bmcuIgogICAgZXJyPTEKICBmaQpkb25lCmV4aXQgJGVycg==' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-create-directory-tree-and-empty-file.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p labflow/logs\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án <b>LabFlow</b> vừa chuẩn bị thư mục làm việc. Trong thư mục hiện tại đã có sẵn <code>labflow/logs</code>.<br><br>Hãy tạo cấu trúc còn thiếu sau:<br>- Ba thư mục mã nguồn: <code>labflow/src/api</code>, <code>labflow/src/web</code>, <code>labflow/src/shared</code><br>- Thư mục nhật ký lồng nhau: <code>labflow/logs/2026/09</code><br>- Hai tệp rỗng: <code>labflow/README.md</code> và <code>labflow/src/api/.keep</code><br><br>Gợi ý nhỏ: dùng cờ tạo luôn thư mục cha (parent directory) để lệnh không báo lỗi dù <code>labflow/logs</code> đã tồn tại sẵn.</p><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-create-directory-tree-and-empty-file.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKZm9yIGQgaW4gbGFiZmxvdy9zcmMvYXBpIGxhYmZsb3cvc3JjL3dlYiBsYWJmbG93L3NyYy9zaGFyZWQgbGFiZmxvdy9sb2dzLzIwMjYvMDk7IGRvCiAgaWYgWyAhIC1kICIkZCIgXTsgdGhlbgogICAgZWNobyAiVGhp4bq/dSB0aMawIG3hu6VjICRkLiIKICAgIGVycj0xCiAgZmkKZG9uZQpmb3IgZiBpbiBsYWJmbG93L1JFQURNRS5tZCBsYWJmbG93L3NyYy9hcGkvLmtlZXA7IGRvCiAgaWYgWyAhIC1mICIkZiIgXTsgdGhlbgogICAgZWNobyAiVGhp4bq/dSB04buHcCAkZi4iCiAgICBlcnI9MQogIGVsaWYgWyAtcyAiJGYiIF07IHRoZW4KICAgIGVjaG8gIlThu4dwICRmIHBo4bqjaSBsw6AgdOG7h3AgcuG7l25nIG5oxrBuZyBoaeG7h24gxJFhbmcgY8OzIG7hu5lpIGR1bmcuIgogICAgZXJyPTEKICBmaQpkb25lCmV4aXQgJGVycg==' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use mkdir -p with {api,web,shared} and no spaces after commas.|||Dùng `mkdir -p` để tạo cả đường dẫn lồng nhau và bỏ qua lỗi nếu thư mục cha đã có sẵn. Bạn có thể gom `api`, `web`, `shared` bằng ngoặc nhọn `{api,web,shared}` (không có dấu cách sau dấu phẩy).",
+        "Create labflow/README.md and labflow/src/api/.keep with touch.|||Sau khi tạo xong thư mục, dùng `touch` để tạo đồng thời `labflow/README.md` và `labflow/src/api/.keep`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-create-directory-tree-and-empty-file.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p labflow/logs\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-create-directory-tree-and-empty-file.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKZm9yIGQgaW4gbGFiZmxvdy9zcmMvYXBpIGxhYmZsb3cvc3JjL3dlYiBsYWJmbG93L3NyYy9zaGFyZWQgbGFiZmxvdy9sb2dzLzIwMjYvMDk7IGRvCiAgaWYgWyAhIC1kICIkZCIgXTsgdGhlbgogICAgZWNobyAiVGhp4bq/dSB0aMawIG3hu6VjICRkLiIKICAgIGVycj0xCiAgZmkKZG9uZQpmb3IgZiBpbiBsYWJmbG93L1JFQURNRS5tZCBsYWJmbG93L3NyYy9hcGkvLmtlZXA7IGRvCiAgaWYgWyAhIC1mICIkZiIgXTsgdGhlbgogICAgZWNobyAiVGhp4bq/dSB04buHcCAkZi4iCiAgICBlcnI9MQogIGVsaWYgWyAtcyAiJGYiIF07IHRoZW4KICAgIGVjaG8gIlThu4dwICRmIHBo4bqjaSBsw6AgdOG7h3AgcuG7l25nIG5oxrBuZyBoaeG7h24gxJFhbmcgY8OzIG7hu5lpIGR1bmcuIgogICAgZXJyPTEKICBmaQpkb25lCmV4aXQgJGVycg==' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo đồng thời các thư mục lồng nhau; -p giúp không lỗi dù labflow/logs đã tồn tại\nmkdir -p labflow/src/{api,web,shared} labflow/logs/2026/09\n# Tạo hai tệp rỗng\ntouch labflow/README.md labflow/src/api/.keep\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The -p flag creates missing parents and tolerates existing directories. Brace expansion generates three paths. Spaces break the expression into separate words.</p><pre>mkdir -p labflow/src/{api,web,shared} labflow/logs/2026/09\ntouch labflow/README.md labflow/src/api/.keep</pre>",
+      "solutionExplanationHtmlVi": "<p><code>mkdir -p</code> tạo luôn các thư mục cha còn thiếu (<code>src</code>, <code>2026</code>) và chạy êm không báo lỗi khi <code>labflow/logs</code> đã có sẵn (tính bất biến — idempotent). Cú pháp ngoặc nhọn <code>{api,web,shared}</code> (brace expansion) tạo ba thư mục một lượt nhưng <b>không được có dấu cách</b> sau dấu phẩy, nếu không shell sẽ coi đó là ba tên riêng biệt chứa dấu <code>{</code>, <code>,</code>, <code>}</code>. Cuối cùng <code>touch</code> tạo tệp rỗng, kể cả tệp ẩn bắt đầu bằng dấu chấm như <code>.keep</code>.</p><pre># Tạo đồng thời các thư mục lồng nhau; -p giúp không lỗi dù labflow/logs đã tồn tại\nmkdir -p labflow/src/{api,web,shared} labflow/logs/2026/09\n# Tạo hai tệp rỗng\ntouch labflow/README.md labflow/src/api/.keep</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 2.1 Predict the output 2",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-2-1-tao-chep-chuyen-xoa"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir d\necho \"v1\" &gt; d/app.yml\necho \"v2\" &gt; d/app.yml.new\nmv d/app.yml.new d/app.yml\ncat d/app.yml\nls -1 d</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir d\necho \"v1\" &gt; d/app.yml\necho \"v2\" &gt; d/app.yml.new\nmv d/app.yml.new d/app.yml\ncat d/app.yml\nls -1 d</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 2.1 Predict the output 2\n\nAnswer in the answer panel (no code needed).\n\n1. This snippet moves a file onto a destination name that already exists. What does it print?Đoạn lệnh sau di chuyển tệp sang một tên đã tồn tại. Kết quả in ra màn hình là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nv2\napp.yml\n\nmv replaces app.yml with the new file. The old name app.yml.new disappears and the surviving file contains v2.\n\n`mv` không hỏi trước khi ghi đè: `mv d/app.yml.new d/app.yml` thay thế ngay nội dung `v1` bằng `v2` và bỏ tên cũ `app.yml.new`. Vì vậy `cat d/app.yml` in `v2` và trong `d` chỉ còn duy nhất tệp `app.yml`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>v2\napp.yml</pre><p>mv replaces app.yml with the new file. The old name app.yml.new disappears and the surviving file contains v2.</p>",
+      "solutionExplanationHtmlVi": "<pre>v2\napp.yml</pre><p><code>mv</code> không hỏi trước khi ghi đè: <code>mv d/app.yml.new d/app.yml</code> thay thế ngay nội dung <code>v1</code> bằng <code>v2</code> và bỏ tên cũ <code>app.yml.new</code>. Vì vậy <code>cat d/app.yml</code> in <code>v2</code> và trong <code>d</code> chỉ còn duy nhất tệp <code>app.yml</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>This snippet moves a file onto a destination name that already exists. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau di chuyển tệp sang một tên đã tồn tại. Kết quả in ra màn hình là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>v1\napp.yml\napp.yml.new</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>v2\napp.yml\napp.yml.new</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>v1\nv2\napp.yml</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>v2\napp.yml</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>mv replaces app.yml with the new file. The old name app.yml.new disappears and the surviving file contains v2.</p><p><i>VI: <code>mv</code> không hỏi trước khi ghi đè: <code>mv d/app.yml.new d/app.yml</code> thay thế ngay nội dung <code>v1</code> bằng <code>v2</code> và bỏ tên cũ <code>app.yml.new</code>. Vì vậy <code>cat d/app.yml</code> in <code>v2</code> và trong <code>d</code> chỉ còn duy nhất tệp <code>app.yml</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 2.1 Extract the head and tail of an order log",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-2-1-tao-chep-chuyen-xoa"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-extract-the-head-and-tail-of-an-orde.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &lt;&lt;'EOF' &gt; don-hang.log\n2026-09-28 08:00 ORD-001 PAID\n2026-09-28 08:01 ORD-002 PAID\n2026-09-28 08:02 ORD-003 CANCEL\n2026-09-28 08:03 ORD-004 PAID\n2026-09-28 08:04 ORD-005 PAID\n2026-09-28 08:05 ORD-006 PENDING\n2026-09-28 08:06 ORD-007 PAID\n2026-09-28 08:07 ORD-008 PAID\n2026-09-28 08:08 ORD-009 REFUND\n2026-09-28 08:09 ORD-010 PAID\n2026-09-28 08:10 ORD-011 PAID\n2026-09-28 08:11 ORD-012 PAID\n2026-09-28 08:12 ORD-013 PENDING\n2026-09-28 08:13 ORD-014 PAID\n2026-09-28 08:14 ORD-015 CANCEL\n2026-09-28 08:15 ORD-016 PAID\n2026-09-28 08:16 ORD-017 PAID\n2026-09-28 08:17 ORD-018 PAID\n2026-09-28 08:18 ORD-019 PENDING\n2026-09-28 08:20 ORD-020 PAID\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains <code>don-hang.log</code> with 20 chronological order log lines.<br><br>Use quick file-reading commands to:<br>1. Extract the <b>first 5 lines</b> of <code>don-hang.log</code> and save them to <code>dau.txt</code>.<br>2. Extract the <b>last 5 lines</b> of <code>don-hang.log</code> and save them to <code>cuoi.txt</code>.<br><br>Reminder on saving output to a file: append <code>&gt; dau.txt</code> to the end of the first command and <code>&gt; cuoi.txt</code> to the end of the second command.</p><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-extract-the-head-and-tail-of-an-orde.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1mIGRhdS50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCBkYXUudHh0LiIKICBlcnI9MQplbHNlCiAgbj0kKHdjIC1sIDwgZGF1LnR4dCB8IHRyIC1kICcgJykKICBpZiBbICIkbiIgLW5lIDUgXTsgdGhlbgogICAgZWNobyAiVOG7h3AgZGF1LnR4dCBwaOG6o2kgY8OzIMSRw7puZyA1IGTDsm5nIChoaeG7h24gY8OzICRuIGTDsm5nKS4iCiAgICBlcnI9MQogIGVsaWYgISBweXRob24zIC1jICdpbXBvcnQgc3lzOyBhPW9wZW4oc3lzLmFyZ3ZbMV0pLnJlYWQoKTsgYj0iIi5qb2luKG9wZW4oc3lzLmFyZ3ZbMl0pLnJlYWRsaW5lcygpWzo1XSk7IHN5cy5leGl0KDAgaWYgYT09YiBlbHNlIDEpJyBkYXUudHh0IGRvbi1oYW5nLmxvZzsgdGhlbgogICAgZWNobyAiTuG7mWkgZHVuZyB04buHcCBkYXUudHh0IGtow7RuZyBraOG7m3AgduG7m2kgNSBkw7JuZyDEkeG6p3UgY+G7p2EgZG9uLWhhbmcubG9nLiIKICAgIGVycj0xCiAgZmkKZmkKaWYgWyAhIC1mIGN1b2kudHh0IF07IHRoZW4KICBlY2hvICJDaMawYSBjw7MgdOG7h3AgY3VvaS50eHQuIgogIGVycj0xCmVsc2UKICBuPSQod2MgLWwgPCBjdW9pLnR4dCB8IHRyIC1kICcgJykKICBpZiBbICIkbiIgLW5lIDUgXTsgdGhlbgogICAgZWNobyAiVOG7h3AgY3VvaS50eHQgcGjhuqNpIGPDsyDEkcO6bmcgNSBkw7JuZyAoaGnhu4duIGPDsyAkbiBkw7JuZykuIgogICAgZXJyPTEKICBlbGlmICEgcHl0aG9uMyAtYyAnaW1wb3J0IHN5czsgYT1vcGVuKHN5cy5hcmd2WzFdKS5yZWFkKCk7IGI9IiIuam9pbihvcGVuKHN5cy5hcmd2WzJdKS5yZWFkbGluZXMoKVstNTpdKTsgc3lzLmV4aXQoMCBpZiBhPT1iIGVsc2UgMSknIGN1b2kudHh0IGRvbi1oYW5nLmxvZzsgdGhlbgogICAgZWNobyAiTuG7mWkgZHVuZyB04buHcCBjdW9pLnR4dCBraMO0bmcga2jhu5twIHbhu5tpIDUgZMOybmcgY3Xhu5FpIGPhu6dhIGRvbi1oYW5nLmxvZy4iCiAgICBlcnI9MQogIGZpCmZpCmV4aXQgJGVycg==' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-extract-the-head-and-tail-of-an-orde.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &lt;&lt;'EOF' &gt; don-hang.log\n2026-09-28 08:00 ORD-001 PAID\n2026-09-28 08:01 ORD-002 PAID\n2026-09-28 08:02 ORD-003 CANCEL\n2026-09-28 08:03 ORD-004 PAID\n2026-09-28 08:04 ORD-005 PAID\n2026-09-28 08:05 ORD-006 PENDING\n2026-09-28 08:06 ORD-007 PAID\n2026-09-28 08:07 ORD-008 PAID\n2026-09-28 08:08 ORD-009 REFUND\n2026-09-28 08:09 ORD-010 PAID\n2026-09-28 08:10 ORD-011 PAID\n2026-09-28 08:11 ORD-012 PAID\n2026-09-28 08:12 ORD-013 PENDING\n2026-09-28 08:13 ORD-014 PAID\n2026-09-28 08:14 ORD-015 CANCEL\n2026-09-28 08:15 ORD-016 PAID\n2026-09-28 08:16 ORD-017 PAID\n2026-09-28 08:17 ORD-018 PAID\n2026-09-28 08:18 ORD-019 PENDING\n2026-09-28 08:20 ORD-020 PAID\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục hiện tại có tệp <code>don-hang.log</code> ghi lại 20 dòng nhật ký đơn hàng (order log) theo thứ tự thời gian.<br><br>Hãy dùng lệnh đọc nhanh tệp để:<br>1. Lấy đúng <b>5 dòng đầu tiên</b> của <code>don-hang.log</code> và ghi vào tệp <code>dau.txt</code>.<br>2. Lấy đúng <b>5 dòng cuối cùng</b> của <code>don-hang.log</code> và ghi vào tệp <code>cuoi.txt</code>.<br><br>Nhắc lại cách ghi kết quả vào tệp: thêm <code>&gt; dau.txt</code> vào cuối lệnh đầu tiên và <code>&gt; cuoi.txt</code> vào cuối lệnh thứ hai.</p><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-extract-the-head-and-tail-of-an-orde.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1mIGRhdS50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCBkYXUudHh0LiIKICBlcnI9MQplbHNlCiAgbj0kKHdjIC1sIDwgZGF1LnR4dCB8IHRyIC1kICcgJykKICBpZiBbICIkbiIgLW5lIDUgXTsgdGhlbgogICAgZWNobyAiVOG7h3AgZGF1LnR4dCBwaOG6o2kgY8OzIMSRw7puZyA1IGTDsm5nIChoaeG7h24gY8OzICRuIGTDsm5nKS4iCiAgICBlcnI9MQogIGVsaWYgISBweXRob24zIC1jICdpbXBvcnQgc3lzOyBhPW9wZW4oc3lzLmFyZ3ZbMV0pLnJlYWQoKTsgYj0iIi5qb2luKG9wZW4oc3lzLmFyZ3ZbMl0pLnJlYWRsaW5lcygpWzo1XSk7IHN5cy5leGl0KDAgaWYgYT09YiBlbHNlIDEpJyBkYXUudHh0IGRvbi1oYW5nLmxvZzsgdGhlbgogICAgZWNobyAiTuG7mWkgZHVuZyB04buHcCBkYXUudHh0IGtow7RuZyBraOG7m3AgduG7m2kgNSBkw7JuZyDEkeG6p3UgY+G7p2EgZG9uLWhhbmcubG9nLiIKICAgIGVycj0xCiAgZmkKZmkKaWYgWyAhIC1mIGN1b2kudHh0IF07IHRoZW4KICBlY2hvICJDaMawYSBjw7MgdOG7h3AgY3VvaS50eHQuIgogIGVycj0xCmVsc2UKICBuPSQod2MgLWwgPCBjdW9pLnR4dCB8IHRyIC1kICcgJykKICBpZiBbICIkbiIgLW5lIDUgXTsgdGhlbgogICAgZWNobyAiVOG7h3AgY3VvaS50eHQgcGjhuqNpIGPDsyDEkcO6bmcgNSBkw7JuZyAoaGnhu4duIGPDsyAkbiBkw7JuZykuIgogICAgZXJyPTEKICBlbGlmICEgcHl0aG9uMyAtYyAnaW1wb3J0IHN5czsgYT1vcGVuKHN5cy5hcmd2WzFdKS5yZWFkKCk7IGI9IiIuam9pbihvcGVuKHN5cy5hcmd2WzJdKS5yZWFkbGluZXMoKVstNTpdKTsgc3lzLmV4aXQoMCBpZiBhPT1iIGVsc2UgMSknIGN1b2kudHh0IGRvbi1oYW5nLmxvZzsgdGhlbgogICAgZWNobyAiTuG7mWkgZHVuZyB04buHcCBjdW9pLnR4dCBraMO0bmcga2jhu5twIHbhu5tpIDUgZMOybmcgY3Xhu5FpIGPhu6dhIGRvbi1oYW5nLmxvZy4iCiAgICBlcnI9MQogIGZpCmZpCmV4aXQgJGVycg==' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use head -n 5 and tail -n 5 for the two ends.|||Dùng `head -n 5` để lấy 5 dòng đầu và `tail -n 5` để lấy 5 dòng cuối của tệp.",
+        "Redirect the first result to dau.txt and the second to cuoi.txt.|||Ghép thêm `> dau.txt` hoặc `> cuoi.txt` ở cuối mỗi lệnh, ví dụ `head -n 5 don-hang.log > dau.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-extract-the-head-and-tail-of-an-orde.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > don-hang.log\n2026-09-28 08:00 ORD-001 PAID\n2026-09-28 08:01 ORD-002 PAID\n2026-09-28 08:02 ORD-003 CANCEL\n2026-09-28 08:03 ORD-004 PAID\n2026-09-28 08:04 ORD-005 PAID\n2026-09-28 08:05 ORD-006 PENDING\n2026-09-28 08:06 ORD-007 PAID\n2026-09-28 08:07 ORD-008 PAID\n2026-09-28 08:08 ORD-009 REFUND\n2026-09-28 08:09 ORD-010 PAID\n2026-09-28 08:10 ORD-011 PAID\n2026-09-28 08:11 ORD-012 PAID\n2026-09-28 08:12 ORD-013 PENDING\n2026-09-28 08:13 ORD-014 PAID\n2026-09-28 08:14 ORD-015 CANCEL\n2026-09-28 08:15 ORD-016 PAID\n2026-09-28 08:16 ORD-017 PAID\n2026-09-28 08:17 ORD-018 PAID\n2026-09-28 08:18 ORD-019 PENDING\n2026-09-28 08:20 ORD-020 PAID\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-extract-the-head-and-tail-of-an-orde.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1mIGRhdS50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCBkYXUudHh0LiIKICBlcnI9MQplbHNlCiAgbj0kKHdjIC1sIDwgZGF1LnR4dCB8IHRyIC1kICcgJykKICBpZiBbICIkbiIgLW5lIDUgXTsgdGhlbgogICAgZWNobyAiVOG7h3AgZGF1LnR4dCBwaOG6o2kgY8OzIMSRw7puZyA1IGTDsm5nIChoaeG7h24gY8OzICRuIGTDsm5nKS4iCiAgICBlcnI9MQogIGVsaWYgISBweXRob24zIC1jICdpbXBvcnQgc3lzOyBhPW9wZW4oc3lzLmFyZ3ZbMV0pLnJlYWQoKTsgYj0iIi5qb2luKG9wZW4oc3lzLmFyZ3ZbMl0pLnJlYWRsaW5lcygpWzo1XSk7IHN5cy5leGl0KDAgaWYgYT09YiBlbHNlIDEpJyBkYXUudHh0IGRvbi1oYW5nLmxvZzsgdGhlbgogICAgZWNobyAiTuG7mWkgZHVuZyB04buHcCBkYXUudHh0IGtow7RuZyBraOG7m3AgduG7m2kgNSBkw7JuZyDEkeG6p3UgY+G7p2EgZG9uLWhhbmcubG9nLiIKICAgIGVycj0xCiAgZmkKZmkKaWYgWyAhIC1mIGN1b2kudHh0IF07IHRoZW4KICBlY2hvICJDaMawYSBjw7MgdOG7h3AgY3VvaS50eHQuIgogIGVycj0xCmVsc2UKICBuPSQod2MgLWwgPCBjdW9pLnR4dCB8IHRyIC1kICcgJykKICBpZiBbICIkbiIgLW5lIDUgXTsgdGhlbgogICAgZWNobyAiVOG7h3AgY3VvaS50eHQgcGjhuqNpIGPDsyDEkcO6bmcgNSBkw7JuZyAoaGnhu4duIGPDsyAkbiBkw7JuZykuIgogICAgZXJyPTEKICBlbGlmICEgcHl0aG9uMyAtYyAnaW1wb3J0IHN5czsgYT1vcGVuKHN5cy5hcmd2WzFdKS5yZWFkKCk7IGI9IiIuam9pbihvcGVuKHN5cy5hcmd2WzJdKS5yZWFkbGluZXMoKVstNTpdKTsgc3lzLmV4aXQoMCBpZiBhPT1iIGVsc2UgMSknIGN1b2kudHh0IGRvbi1oYW5nLmxvZzsgdGhlbgogICAgZWNobyAiTuG7mWkgZHVuZyB04buHcCBjdW9pLnR4dCBraMO0bmcga2jhu5twIHbhu5tpIDUgZMOybmcgY3Xhu5FpIGPhu6dhIGRvbi1oYW5nLmxvZy4iCiAgICBlcnI9MQogIGZpCmZpCmV4aXQgJGVycg==' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lấy 5 dòng đầu và ghi vào dau.txt\nhead -n 5 don-hang.log > dau.txt\n# Lấy 5 dòng cuối và ghi vào cuoi.txt\ntail -n 5 don-hang.log > cuoi.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Both commands default to ten lines. The explicit count selects five lines from each end without printing the entire log.</p><pre>head -n 5 don-hang.log &gt; dau.txt\ntail -n 5 don-hang.log &gt; cuoi.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>head</code> và <code>tail</code> mặc định in 10 dòng nếu không chỉ định số lượng. Truyền <code>-n 5</code> (hoặc viết tắt <code>-5</code>) giúp lấy đúng 5 dòng đầu và 5 dòng cuối trên cả macOS lẫn Linux mà không phải đổ toàn bộ tệp ra màn hình như <code>cat</code>.</p><pre># Lấy 5 dòng đầu và ghi vào dau.txt\nhead -n 5 don-hang.log &gt; dau.txt\n# Lấy 5 dòng cuối và ghi vào cuoi.txt\ntail -n 5 don-hang.log &gt; cuoi.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 2.1 Predict the output 3",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-2-1-tao-chep-chuyen-xoa"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p s dst\ntouch s/.env s/app.yml\ncp -a s/* dst/\nls -1A dst</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p s dst\ntouch s/.env s/app.yml\ncp -a s/* dst/\nls -1A dst</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 2.1 Predict the output 3\n\nAnswer in the answer panel (no code needed).\n\n1. Directory s contains a hidden file .env and a regular file app.yml. After running cp -a s/* dst/, what does ls -1A dst print?Thư mục s có một tệp ẩn .env và một tệp thường app.yml. Sau khi chạy cp -a s/* dst/, lệnh ls -1A dst in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\napp.yml\n\nThe shell expands * without matching leading dots. Only app.yml is copied, even though -A would show hidden files in dst.\n\nKý tự đại diện `*` mặc định không khớp với tệp ẩn bắt đầu bằng dấu chấm, nên `s/*` chỉ mở rộng thành `s/app.yml` và bỏ sót `.env`. Lệnh `ls -1A` hiện cả tệp ẩn nhưng bỏ qua `.` và `..`, nên kết quả chỉ có một dòng `app.yml`. Muốn chép cả tệp ẩn, cần viết `cp -a s/. dst/`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>app.yml</pre><p>The shell expands * without matching leading dots. Only app.yml is copied, even though -A would show hidden files in dst.</p>",
+      "solutionExplanationHtmlVi": "<pre>app.yml</pre><p>Ký tự đại diện <code>*</code> mặc định không khớp với tệp ẩn bắt đầu bằng dấu chấm, nên <code>s/*</code> chỉ mở rộng thành <code>s/app.yml</code> và bỏ sót <code>.env</code>. Lệnh <code>ls -1A</code> hiện cả tệp ẩn nhưng bỏ qua <code>.</code> và <code>..</code>, nên kết quả chỉ có một dòng <code>app.yml</code>. Muốn chép cả tệp ẩn, cần viết <code>cp -a s/. dst/</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Directory <code>s</code> contains a hidden file <code>.env</code> and a regular file <code>app.yml</code>. After running <code>cp -a s/* dst/</code>, what does <code>ls -1A dst</code> print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Thư mục <code>s</code> có một tệp ẩn <code>.env</code> và một tệp thường <code>app.yml</code>. Sau khi chạy <code>cp -a s/* dst/</code>, lệnh <code>ls -1A dst</code> in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>s</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>app.yml</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>.env\napp.yml</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>.\n..\napp.yml</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The shell expands * without matching leading dots. Only app.yml is copied, even though -A would show hidden files in dst.</p><p><i>VI: Ký tự đại diện <code>*</code> mặc định không khớp với tệp ẩn bắt đầu bằng dấu chấm, nên <code>s/*</code> chỉ mở rộng thành <code>s/app.yml</code> và bỏ sót <code>.env</code>. Lệnh <code>ls -1A</code> hiện cả tệp ẩn nhưng bỏ qua <code>.</code> và <code>..</code>, nên kết quả chỉ có một dòng <code>app.yml</code>. Muốn chép cả tệp ẩn, cần viết <code>cp -a s/. dst/</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 2.1 Archive-copy directory contents without nesting",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-2-1-tao-chep-chuyen-xoa"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-archive-copy-directory-contents-with.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p cau-hinh/ssl ban-sao\nprintf 'server_name labflow.local;\\n' &gt; cau-hinh/nginx.conf\nprintf 'port: 8080\\n' &gt; cau-hinh/app.yml\nprintf 'DB_PASS=secret123\\n' &gt; cau-hinh/.env\nprintf 'CERT-DATA\\n' &gt; cau-hinh/ssl/cert.pem\nchmod 600 cau-hinh/.env\ntouch -t 202509010900 cau-hinh/nginx.conf cau-hinh/app.yml cau-hinh/.env cau-hinh/ssl/cert.pem\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The web server has a <code>cau-hinh/</code> config directory containing <code>nginx.conf</code>, <code>app.yml</code>, a hidden <code>.env</code> file (mode <code>600</code>), and a subdirectory <code>ssl/cert.pem</code>. All files carry old modification times (mtime) from a previous deployment. An empty destination directory <code>ban-sao/</code> already exists in the current directory.<br><br>Copy all <b>contents inside</b> <code>cau-hinh/</code> (including the hidden <code>.env</code> file and <code>ssl/</code> subdirectory) <b>directly into</b> <code>ban-sao/</code> so that:<br>- The resulting paths are <code>ban-sao/nginx.conf</code>, <code>ban-sao/.env</code>, <code>ban-sao/ssl/cert.pem</code>, etc. (do NOT create a nested <code>ban-sao/cau-hinh/</code> folder).<br>- Original modification times (mtime) and file permissions are preserved.<br>- The original <code>cau-hinh/</code> directory remains untouched.</p><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-archive-copy-directory-contents-with.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1mIGNhdS1oaW5oL25naW54LmNvbmYgXSB8fCBbICEgLWYgY2F1LWhpbmgvLmVudiBdOyB0aGVuCiAgZWNobyAiVGjGsCBt4bulYyBn4buRYyBjYXUtaGluaCBi4buLIHRoaeG6v3UgdOG7h3A7IGPhuqduIHNhbyBjaMOpcCBjaOG7qSBraMO0bmcgZGkgY2h1eeG7g24uIgogIGVycj0xCmZpCmlmIFsgLWUgYmFuLXNhby9jYXUtaGluaCBdOyB0aGVuCiAgZWNobyAixJDDoyB04bqhbyBuaOG6p20gdGjGsCBt4bulYyBs4buTbmcgYmFuLXNhby9jYXUtaGluaDsgY+G6p24gY2jDqXAgdHLhu7FjIHRp4bq/cCBu4buZaSBkdW5nIHbDoG8gYmFuLXNhby8uIgogIGVycj0xCmZpCmZvciBmIGluIG5naW54LmNvbmYgYXBwLnltbCAuZW52IHNzbC9jZXJ0LnBlbTsgZG8KICBpZiBbICEgLWYgImJhbi1zYW8vJGYiIF07IHRoZW4KICAgIGVjaG8gIlRoaeG6v3UgdOG7h3AgYmFuLXNhby8kZi4iCiAgICBlcnI9MQogIGVsaWYgISBjbXAgLXMgImNhdS1oaW5oLyRmIiAiYmFuLXNhby8kZiI7IHRoZW4KICAgIGVjaG8gIk7hu5lpIGR1bmcgdOG7h3AgYmFuLXNhby8kZiBraMO0bmcga2jhu5twIGLhuqNuIGfhu5FjLiIKICAgIGVycj0xCiAgZWxpZiAhIHB5dGhvbjMgLWMgJ2ltcG9ydCBvcywgc3lzOyBzeXMuZXhpdCgwIGlmIGludChvcy5wYXRoLmdldG10aW1lKHN5cy5hcmd2WzFdKSkgPT0gaW50KG9zLnBhdGguZ2V0bXRpbWUoc3lzLmFyZ3ZbMl0pKSBlbHNlIDEpJyAiY2F1LWhpbmgvJGYiICJiYW4tc2FvLyRmIjsgdGhlbgogICAgZWNobyAiVOG7h3AgYmFuLXNhby8kZiBraMO0bmcgZ2nhu68gbmd1ecOqbiB0aOG7nWkgZ2lhbiBz4butYSDEkeG7lWkgKG10aW1lKSBj4bunYSBi4bqjbiBn4buRYy4iCiAgICBlcnI9MQogIGZpCmRvbmUKaWYgWyAtZiBiYW4tc2FvLy5lbnYgXTsgdGhlbgogIGlmICEgcHl0aG9uMyAtYyAnaW1wb3J0IG9zLCBzeXM7IHN5cy5leGl0KDAgaWYgKG9zLnN0YXQoc3lzLmFyZ3ZbMV0pLnN0X21vZGUgJiAwbzc3NykgPT0gMG82MDAgZWxzZSAxKScgYmFuLXNhby8uZW52OyB0aGVuCiAgICBlY2hvICJU4buHcCBiYW4tc2FvLy5lbnYga2jDtG5nIGdp4buvIG5ndXnDqm4gcXV54buBbiA2MDAgY+G7p2EgYuG6o24gZ+G7kWMuIgogICAgZXJyPTEKICBmaQpmaQpleGl0ICRlcnI=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-archive-copy-directory-contents-with.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p cau-hinh/ssl ban-sao\nprintf 'server_name labflow.local;\\n' &gt; cau-hinh/nginx.conf\nprintf 'port: 8080\\n' &gt; cau-hinh/app.yml\nprintf 'DB_PASS=secret123\\n' &gt; cau-hinh/.env\nprintf 'CERT-DATA\\n' &gt; cau-hinh/ssl/cert.pem\nchmod 600 cau-hinh/.env\ntouch -t 202509010900 cau-hinh/nginx.conf cau-hinh/app.yml cau-hinh/.env cau-hinh/ssl/cert.pem\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ web có thư mục cấu hình <code>cau-hinh/</code> chứa <code>nginx.conf</code>, <code>app.yml</code>, tệp ẩn <code>.env</code> (có quyền <code>600</code>) và thư mục con <code>ssl/cert.pem</code>. Tất cả đều mang thời gian sửa đổi (mtime) cũ từ bản triển khai trước. Trong thư mục hiện tại cũng đã tạo sẵn một thư mục đích rỗng tên là <code>ban-sao/</code>.<br><br>Hãy sao chép toàn bộ <b>nội dung bên trong</b> <code>cau-hinh/</code> (gồm cả tệp ẩn <code>.env</code> và thư mục con <code>ssl/</code>) vào <b>trực tiếp bên trong</b> <code>ban-sao/</code>, sao cho:<br>- Đường dẫn kết quả là <code>ban-sao/nginx.conf</code>, <code>ban-sao/.env</code>, <code>ban-sao/ssl/cert.pem</code>... (KHÔNG tạo thư mục lồng <code>ban-sao/cau-hinh/</code>).<br>- Giữ nguyên thời gian sửa đổi (mtime) và quyền tệp của bản gốc.<br>- Giữ nguyên thư mục <code>cau-hinh/</code> ban đầu.</p><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-archive-copy-directory-contents-with.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1mIGNhdS1oaW5oL25naW54LmNvbmYgXSB8fCBbICEgLWYgY2F1LWhpbmgvLmVudiBdOyB0aGVuCiAgZWNobyAiVGjGsCBt4bulYyBn4buRYyBjYXUtaGluaCBi4buLIHRoaeG6v3UgdOG7h3A7IGPhuqduIHNhbyBjaMOpcCBjaOG7qSBraMO0bmcgZGkgY2h1eeG7g24uIgogIGVycj0xCmZpCmlmIFsgLWUgYmFuLXNhby9jYXUtaGluaCBdOyB0aGVuCiAgZWNobyAixJDDoyB04bqhbyBuaOG6p20gdGjGsCBt4bulYyBs4buTbmcgYmFuLXNhby9jYXUtaGluaDsgY+G6p24gY2jDqXAgdHLhu7FjIHRp4bq/cCBu4buZaSBkdW5nIHbDoG8gYmFuLXNhby8uIgogIGVycj0xCmZpCmZvciBmIGluIG5naW54LmNvbmYgYXBwLnltbCAuZW52IHNzbC9jZXJ0LnBlbTsgZG8KICBpZiBbICEgLWYgImJhbi1zYW8vJGYiIF07IHRoZW4KICAgIGVjaG8gIlRoaeG6v3UgdOG7h3AgYmFuLXNhby8kZi4iCiAgICBlcnI9MQogIGVsaWYgISBjbXAgLXMgImNhdS1oaW5oLyRmIiAiYmFuLXNhby8kZiI7IHRoZW4KICAgIGVjaG8gIk7hu5lpIGR1bmcgdOG7h3AgYmFuLXNhby8kZiBraMO0bmcga2jhu5twIGLhuqNuIGfhu5FjLiIKICAgIGVycj0xCiAgZWxpZiAhIHB5dGhvbjMgLWMgJ2ltcG9ydCBvcywgc3lzOyBzeXMuZXhpdCgwIGlmIGludChvcy5wYXRoLmdldG10aW1lKHN5cy5hcmd2WzFdKSkgPT0gaW50KG9zLnBhdGguZ2V0bXRpbWUoc3lzLmFyZ3ZbMl0pKSBlbHNlIDEpJyAiY2F1LWhpbmgvJGYiICJiYW4tc2FvLyRmIjsgdGhlbgogICAgZWNobyAiVOG7h3AgYmFuLXNhby8kZiBraMO0bmcgZ2nhu68gbmd1ecOqbiB0aOG7nWkgZ2lhbiBz4butYSDEkeG7lWkgKG10aW1lKSBj4bunYSBi4bqjbiBn4buRYy4iCiAgICBlcnI9MQogIGZpCmRvbmUKaWYgWyAtZiBiYW4tc2FvLy5lbnYgXTsgdGhlbgogIGlmICEgcHl0aG9uMyAtYyAnaW1wb3J0IG9zLCBzeXM7IHN5cy5leGl0KDAgaWYgKG9zLnN0YXQoc3lzLmFyZ3ZbMV0pLnN0X21vZGUgJiAwbzc3NykgPT0gMG82MDAgZWxzZSAxKScgYmFuLXNhby8uZW52OyB0aGVuCiAgICBlY2hvICJU4buHcCBiYW4tc2FvLy5lbnYga2jDtG5nIGdp4buvIG5ndXnDqm4gcXV54buBbiA2MDAgY+G7p2EgYuG6o24gZ+G7kWMuIgogICAgZXJyPTEKICBmaQpmaQpleGl0ICRlcnI=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Choose archive mode -a to preserve timestamps.|||Đừng dùng `cp -r` cho bản sao lưu vì nó gán lại thời gian hiện tại cho các tệp mới chép; hãy dùng chế độ lưu trữ (archive mode) `-a`.",
+        "Use cau-hinh/. as the source for the existing ban-sao directory.|||Vì `ban-sao/` đã tồn tại sẵn và cần chép cả tệp ẩn `.env` theo cách chạy giống nhau trên cả Mac lẫn Linux, hãy viết nguồn dưới dạng `cau-hinh/.`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-archive-copy-directory-contents-with.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p cau-hinh/ssl ban-sao\nprintf 'server_name labflow.local;\\n' > cau-hinh/nginx.conf\nprintf 'port: 8080\\n' > cau-hinh/app.yml\nprintf 'DB_PASS=secret123\\n' > cau-hinh/.env\nprintf 'CERT-DATA\\n' > cau-hinh/ssl/cert.pem\nchmod 600 cau-hinh/.env\ntouch -t 202509010900 cau-hinh/nginx.conf cau-hinh/app.yml cau-hinh/.env cau-hinh/ssl/cert.pem\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-archive-copy-directory-contents-with.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1mIGNhdS1oaW5oL25naW54LmNvbmYgXSB8fCBbICEgLWYgY2F1LWhpbmgvLmVudiBdOyB0aGVuCiAgZWNobyAiVGjGsCBt4bulYyBn4buRYyBjYXUtaGluaCBi4buLIHRoaeG6v3UgdOG7h3A7IGPhuqduIHNhbyBjaMOpcCBjaOG7qSBraMO0bmcgZGkgY2h1eeG7g24uIgogIGVycj0xCmZpCmlmIFsgLWUgYmFuLXNhby9jYXUtaGluaCBdOyB0aGVuCiAgZWNobyAixJDDoyB04bqhbyBuaOG6p20gdGjGsCBt4bulYyBs4buTbmcgYmFuLXNhby9jYXUtaGluaDsgY+G6p24gY2jDqXAgdHLhu7FjIHRp4bq/cCBu4buZaSBkdW5nIHbDoG8gYmFuLXNhby8uIgogIGVycj0xCmZpCmZvciBmIGluIG5naW54LmNvbmYgYXBwLnltbCAuZW52IHNzbC9jZXJ0LnBlbTsgZG8KICBpZiBbICEgLWYgImJhbi1zYW8vJGYiIF07IHRoZW4KICAgIGVjaG8gIlRoaeG6v3UgdOG7h3AgYmFuLXNhby8kZi4iCiAgICBlcnI9MQogIGVsaWYgISBjbXAgLXMgImNhdS1oaW5oLyRmIiAiYmFuLXNhby8kZiI7IHRoZW4KICAgIGVjaG8gIk7hu5lpIGR1bmcgdOG7h3AgYmFuLXNhby8kZiBraMO0bmcga2jhu5twIGLhuqNuIGfhu5FjLiIKICAgIGVycj0xCiAgZWxpZiAhIHB5dGhvbjMgLWMgJ2ltcG9ydCBvcywgc3lzOyBzeXMuZXhpdCgwIGlmIGludChvcy5wYXRoLmdldG10aW1lKHN5cy5hcmd2WzFdKSkgPT0gaW50KG9zLnBhdGguZ2V0bXRpbWUoc3lzLmFyZ3ZbMl0pKSBlbHNlIDEpJyAiY2F1LWhpbmgvJGYiICJiYW4tc2FvLyRmIjsgdGhlbgogICAgZWNobyAiVOG7h3AgYmFuLXNhby8kZiBraMO0bmcgZ2nhu68gbmd1ecOqbiB0aOG7nWkgZ2lhbiBz4butYSDEkeG7lWkgKG10aW1lKSBj4bunYSBi4bqjbiBn4buRYy4iCiAgICBlcnI9MQogIGZpCmRvbmUKaWYgWyAtZiBiYW4tc2FvLy5lbnYgXTsgdGhlbgogIGlmICEgcHl0aG9uMyAtYyAnaW1wb3J0IG9zLCBzeXM7IHN5cy5leGl0KDAgaWYgKG9zLnN0YXQoc3lzLmFyZ3ZbMV0pLnN0X21vZGUgJiAwbzc3NykgPT0gMG82MDAgZWxzZSAxKScgYmFuLXNhby8uZW52OyB0aGVuCiAgICBlY2hvICJU4buHcCBiYW4tc2FvLy5lbnYga2jDtG5nIGdp4buvIG5ndXnDqm4gcXV54buBbiA2MDAgY+G7p2EgYuG6o24gZ+G7kWMuIgogICAgZXJyPTEKICBmaQpmaQpleGl0ICRlcnI=' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# -a giữ nguyên thời gian sửa đổi, quyền và thư mục con; /. chép phần ruột (kể cả tệp ẩn) đồng nhất trên cả Mac và Linux\ncp -a cau-hinh/. ban-sao/\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>cp -a preserves permissions and modification times. The dot form copies contents including .env and avoids platform differences in trailing slash behavior.</p><pre>cp -a cau-hinh/. ban-sao/</pre>",
+      "solutionExplanationHtmlVi": "<p><code>cp -a</code> (archive mode) vừa sao chép đệ quy vừa giữ nguyên thời gian sửa đổi và quyền tệp (như quyền <code>600</code> của <code>.env</code>), khác với <code>cp -r</code> vốn đóng dấu thời gian hiện tại lên bản sao. Dùng <code>cau-hinh/.</code> thay cho <code>cau-hinh/*</code> (bỏ sót tệp ẩn <code>.env</code>) và thay cho <code>cau-hinh/</code> (khác hành vi giữa macOS BSD và Linux GNU) giúp lệnh chạy y hệt trên mọi máy.</p><pre># -a giữ nguyên thời gian sửa đổi, quyền và thư mục con; /. chép phần ruột (kể cả tệp ẩn) đồng nhất trên cả Mac và Linux\ncp -a cau-hinh/. ban-sao/</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 2.1 Rename and move photos without clobbering existing files",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-2-1-tao-chep-chuyen-xoa"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-rename-and-move-photos-without-clobb.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p moi-chup thu-vien\nprintf 'BAN-DA-CHINH-001\\n' &gt; thu-vien/img_001.jpg\nprintf 'BAN-DA-CHINH-002\\n' &gt; thu-vien/img_002.jpg\nprintf 'BAN-GOC-001\\n' &gt; moi-chup/img_001.jpg\nprintf 'BAN-GOC-002\\n' &gt; moi-chup/img_002.jpg\nprintf 'ANH-MOI-003\\n' &gt; moi-chup/img_003.jpg\nprintf 'ANH-NHOM\\n' &gt; moi-chup/khong-ten.jpg\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The event photo workspace has two directories:<br>- <code>thu-vien/</code> already holds two edited photos: <code>img_001.jpg</code> and <code>img_002.jpg</code>.<br>- <code>moi-chup/</code> holds <code>img_001.jpg</code>, <code>img_002.jpg</code> (duplicate names), <code>img_003.jpg</code>, and <code>khong-ten.jpg</code>.<br><br>Complete two tasks:<br>1. Rename <code>moi-chup/khong-ten.jpg</code> to <code>anh-nhom.jpg</code>.<br>2. Move photos from <code>moi-chup/</code> into <code>thu-vien/</code> <b>without overwriting</b> any existing file in <code>thu-vien/</code>. The two duplicate-named photos (<code>img_001.jpg</code> and <code>img_002.jpg</code>) must stay in <code>moi-chup/</code>, while <code>img_003.jpg</code> and <code>anh-nhom.jpg</code> end up in <code>thu-vien/</code>.<br><br>Note: on newer Linux systems (GNU coreutils 9.4+), <code>mv -n</code> may print a message saying it is not replacing existing files — this is expected and confirms the safety flag worked.</p><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-rename-and-move-photos-without-clobb.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1mIHRodS12aWVuL2ltZ18wMDEuanBnIF0gfHwgWyAiJChjYXQgdGh1LXZpZW4vaW1nXzAwMS5qcGcpIiAhPSAiQkFOLURBLUNISU5ILTAwMSIgXTsgdGhlbgogIGVjaG8gIlThu4dwIHRodS12aWVuL2ltZ18wMDEuanBnIMSRw6MgYuG7iyBnaGkgxJHDqCBob+G6t2MgYuG7iyBt4bqldC4iCiAgZXJyPTEKZmkKaWYgWyAhIC1mIHRodS12aWVuL2ltZ18wMDIuanBnIF0gfHwgWyAiJChjYXQgdGh1LXZpZW4vaW1nXzAwMi5qcGcpIiAhPSAiQkFOLURBLUNISU5ILTAwMiIgXTsgdGhlbgogIGVjaG8gIlThu4dwIHRodS12aWVuL2ltZ18wMDIuanBnIMSRw6MgYuG7iyBnaGkgxJHDqCBob+G6t2MgYuG7iyBt4bqldC4iCiAgZXJyPTEKZmkKaWYgWyAhIC1mIHRodS12aWVuL2ltZ18wMDMuanBnIF0gfHwgWyAiJChjYXQgdGh1LXZpZW4vaW1nXzAwMy5qcGcpIiAhPSAiQU5ILU1PSS0wMDMiIF07IHRoZW4KICBlY2hvICJDaMawYSBkaSBjaHV54buDbiBpbWdfMDAzLmpwZyB2w6BvIHRodS12aWVuLy4iCiAgZXJyPTEKZmkKaWYgWyAhIC1mIHRodS12aWVuL2FuaC1uaG9tLmpwZyBdIHx8IFsgIiQoY2F0IHRodS12aWVuL2FuaC1uaG9tLmpwZykiICE9ICJBTkgtTkhPTSIgXTsgdGhlbgogIGVjaG8gIkNoxrBhIMSR4buVaSB0w6puIGtob25nLXRlbi5qcGcgdGjDoG5oIGFuaC1uaG9tLmpwZyB2w6AgZGkgY2h1eeG7g24gdsOgbyB0aHUtdmllbi8uIgogIGVycj0xCmZpCmlmIFsgLWUgbW9pLWNodXAva2hvbmctdGVuLmpwZyBdIHx8IFsgLWUgbW9pLWNodXAvaW1nXzAwMy5qcGcgXSB8fCBbIC1lIG1vaS1jaHVwL2FuaC1uaG9tLmpwZyBdOyB0aGVuCiAgZWNobyAiQ8OhYyDhuqNuaCBj4bqnbiBkaSBjaHV54buDbiB24bqrbiBjw7JuIHPDs3QgdHJvbmcgbW9pLWNodXAvOyBow6N5IGTDuW5nIG12IGNo4bupIGtow7RuZyBkw7luZyBjcC4iCiAgZXJyPTEKZmkKaWYgWyAhIC1mIG1vaS1jaHVwL2ltZ18wMDEuanBnIF0gfHwgWyAhIC1mIG1vaS1jaHVwL2ltZ18wMDIuanBnIF07IHRoZW4KICBlY2hvICJIYWkg4bqjbmggdHLDuW5nIHTDqm4gcGjhuqNpIMSRxrDhu6NjIGdp4buvIGzhuqFpIHRyb25nIG1vaS1jaHVwLy4iCiAgZXJyPTEKZmkKZXhpdCAkZXJy' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-rename-and-move-photos-without-clobb.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p moi-chup thu-vien\nprintf 'BAN-DA-CHINH-001\\n' &gt; thu-vien/img_001.jpg\nprintf 'BAN-DA-CHINH-002\\n' &gt; thu-vien/img_002.jpg\nprintf 'BAN-GOC-001\\n' &gt; moi-chup/img_001.jpg\nprintf 'BAN-GOC-002\\n' &gt; moi-chup/img_002.jpg\nprintf 'ANH-MOI-003\\n' &gt; moi-chup/img_003.jpg\nprintf 'ANH-NHOM\\n' &gt; moi-chup/khong-ten.jpg\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục ảnh sự kiện có hai thư mục:<br>- <code>thu-vien/</code> đã chứa sẵn hai ảnh chỉnh sửa xong là <code>img_001.jpg</code> và <code>img_002.jpg</code>.<br>- <code>moi-chup/</code> chứa <code>img_001.jpg</code>, <code>img_002.jpg</code> (bản gốc bị trùng tên), <code>img_003.jpg</code> và <code>khong-ten.jpg</code>.<br><br>Hãy thực hiện hai việc:<br>1. Đổi tên <code>moi-chup/khong-ten.jpg</code> thành <code>anh-nhom.jpg</code>.<br>2. Di chuyển các ảnh từ <code>moi-chup/</code> sang <code>thu-vien/</code> sao cho <b>không ghi đè</b> bất kỳ tệp nào đã có sẵn trong <code>thu-vien/</code>. Hai ảnh bị trùng tên (<code>img_001.jpg</code> và <code>img_002.jpg</code>) phải ở lại trong <code>moi-chup/</code>, còn <code>img_003.jpg</code> và <code>anh-nhom.jpg</code> nằm trong <code>thu-vien/</code>.<br><br>Lưu ý: trên Linux bản mới (GNU coreutils 9.4+), <code>mv -n</code> có thể in thông báo không ghi đè tệp trùng — điều đó là bình thường và chứng tỏ cờ an toàn đã hoạt động.</p><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-rename-and-move-photos-without-clobb.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1mIHRodS12aWVuL2ltZ18wMDEuanBnIF0gfHwgWyAiJChjYXQgdGh1LXZpZW4vaW1nXzAwMS5qcGcpIiAhPSAiQkFOLURBLUNISU5ILTAwMSIgXTsgdGhlbgogIGVjaG8gIlThu4dwIHRodS12aWVuL2ltZ18wMDEuanBnIMSRw6MgYuG7iyBnaGkgxJHDqCBob+G6t2MgYuG7iyBt4bqldC4iCiAgZXJyPTEKZmkKaWYgWyAhIC1mIHRodS12aWVuL2ltZ18wMDIuanBnIF0gfHwgWyAiJChjYXQgdGh1LXZpZW4vaW1nXzAwMi5qcGcpIiAhPSAiQkFOLURBLUNISU5ILTAwMiIgXTsgdGhlbgogIGVjaG8gIlThu4dwIHRodS12aWVuL2ltZ18wMDIuanBnIMSRw6MgYuG7iyBnaGkgxJHDqCBob+G6t2MgYuG7iyBt4bqldC4iCiAgZXJyPTEKZmkKaWYgWyAhIC1mIHRodS12aWVuL2ltZ18wMDMuanBnIF0gfHwgWyAiJChjYXQgdGh1LXZpZW4vaW1nXzAwMy5qcGcpIiAhPSAiQU5ILU1PSS0wMDMiIF07IHRoZW4KICBlY2hvICJDaMawYSBkaSBjaHV54buDbiBpbWdfMDAzLmpwZyB2w6BvIHRodS12aWVuLy4iCiAgZXJyPTEKZmkKaWYgWyAhIC1mIHRodS12aWVuL2FuaC1uaG9tLmpwZyBdIHx8IFsgIiQoY2F0IHRodS12aWVuL2FuaC1uaG9tLmpwZykiICE9ICJBTkgtTkhPTSIgXTsgdGhlbgogIGVjaG8gIkNoxrBhIMSR4buVaSB0w6puIGtob25nLXRlbi5qcGcgdGjDoG5oIGFuaC1uaG9tLmpwZyB2w6AgZGkgY2h1eeG7g24gdsOgbyB0aHUtdmllbi8uIgogIGVycj0xCmZpCmlmIFsgLWUgbW9pLWNodXAva2hvbmctdGVuLmpwZyBdIHx8IFsgLWUgbW9pLWNodXAvaW1nXzAwMy5qcGcgXSB8fCBbIC1lIG1vaS1jaHVwL2FuaC1uaG9tLmpwZyBdOyB0aGVuCiAgZWNobyAiQ8OhYyDhuqNuaCBj4bqnbiBkaSBjaHV54buDbiB24bqrbiBjw7JuIHPDs3QgdHJvbmcgbW9pLWNodXAvOyBow6N5IGTDuW5nIG12IGNo4bupIGtow7RuZyBkw7luZyBjcC4iCiAgZXJyPTEKZmkKaWYgWyAhIC1mIG1vaS1jaHVwL2ltZ18wMDEuanBnIF0gfHwgWyAhIC1mIG1vaS1jaHVwL2ltZ18wMDIuanBnIF07IHRoZW4KICBlY2hvICJIYWkg4bqjbmggdHLDuW5nIHTDqm4gcGjhuqNpIMSRxrDhu6NjIGdp4buvIGzhuqFpIHRyb25nIG1vaS1jaHVwLy4iCiAgZXJyPTEKZmkKZXhpdCAkZXJy' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use mv for both renaming and moving. Rename khong-ten.jpg to anh-nhom.jpg first.|||Đổi tên và di chuyển đều dùng chung một lệnh `mv`. Bạn có thể đổi tên `moi-chup/khong-ten.jpg` thành `moi-chup/anh-nhom.jpg` trước.",
+        "Add -n when moving photos to thu-vien to protect existing files.|||Khi di chuyển nhiều tệp sang `thu-vien/`, thêm cờ `-n` vào `mv` để bỏ qua các tệp đã tồn tại ở đích thay vì âm thầm ghi đè."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-rename-and-move-photos-without-clobb.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p moi-chup thu-vien\nprintf 'BAN-DA-CHINH-001\\n' > thu-vien/img_001.jpg\nprintf 'BAN-DA-CHINH-002\\n' > thu-vien/img_002.jpg\nprintf 'BAN-GOC-001\\n' > moi-chup/img_001.jpg\nprintf 'BAN-GOC-002\\n' > moi-chup/img_002.jpg\nprintf 'ANH-MOI-003\\n' > moi-chup/img_003.jpg\nprintf 'ANH-NHOM\\n' > moi-chup/khong-ten.jpg\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-rename-and-move-photos-without-clobb.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1mIHRodS12aWVuL2ltZ18wMDEuanBnIF0gfHwgWyAiJChjYXQgdGh1LXZpZW4vaW1nXzAwMS5qcGcpIiAhPSAiQkFOLURBLUNISU5ILTAwMSIgXTsgdGhlbgogIGVjaG8gIlThu4dwIHRodS12aWVuL2ltZ18wMDEuanBnIMSRw6MgYuG7iyBnaGkgxJHDqCBob+G6t2MgYuG7iyBt4bqldC4iCiAgZXJyPTEKZmkKaWYgWyAhIC1mIHRodS12aWVuL2ltZ18wMDIuanBnIF0gfHwgWyAiJChjYXQgdGh1LXZpZW4vaW1nXzAwMi5qcGcpIiAhPSAiQkFOLURBLUNISU5ILTAwMiIgXTsgdGhlbgogIGVjaG8gIlThu4dwIHRodS12aWVuL2ltZ18wMDIuanBnIMSRw6MgYuG7iyBnaGkgxJHDqCBob+G6t2MgYuG7iyBt4bqldC4iCiAgZXJyPTEKZmkKaWYgWyAhIC1mIHRodS12aWVuL2ltZ18wMDMuanBnIF0gfHwgWyAiJChjYXQgdGh1LXZpZW4vaW1nXzAwMy5qcGcpIiAhPSAiQU5ILU1PSS0wMDMiIF07IHRoZW4KICBlY2hvICJDaMawYSBkaSBjaHV54buDbiBpbWdfMDAzLmpwZyB2w6BvIHRodS12aWVuLy4iCiAgZXJyPTEKZmkKaWYgWyAhIC1mIHRodS12aWVuL2FuaC1uaG9tLmpwZyBdIHx8IFsgIiQoY2F0IHRodS12aWVuL2FuaC1uaG9tLmpwZykiICE9ICJBTkgtTkhPTSIgXTsgdGhlbgogIGVjaG8gIkNoxrBhIMSR4buVaSB0w6puIGtob25nLXRlbi5qcGcgdGjDoG5oIGFuaC1uaG9tLmpwZyB2w6AgZGkgY2h1eeG7g24gdsOgbyB0aHUtdmllbi8uIgogIGVycj0xCmZpCmlmIFsgLWUgbW9pLWNodXAva2hvbmctdGVuLmpwZyBdIHx8IFsgLWUgbW9pLWNodXAvaW1nXzAwMy5qcGcgXSB8fCBbIC1lIG1vaS1jaHVwL2FuaC1uaG9tLmpwZyBdOyB0aGVuCiAgZWNobyAiQ8OhYyDhuqNuaCBj4bqnbiBkaSBjaHV54buDbiB24bqrbiBjw7JuIHPDs3QgdHJvbmcgbW9pLWNodXAvOyBow6N5IGTDuW5nIG12IGNo4bupIGtow7RuZyBkw7luZyBjcC4iCiAgZXJyPTEKZmkKaWYgWyAhIC1mIG1vaS1jaHVwL2ltZ18wMDEuanBnIF0gfHwgWyAhIC1mIG1vaS1jaHVwL2ltZ18wMDIuanBnIF07IHRoZW4KICBlY2hvICJIYWkg4bqjbmggdHLDuW5nIHTDqm4gcGjhuqNpIMSRxrDhu6NjIGdp4buvIGzhuqFpIHRyb25nIG1vaS1jaHVwLy4iCiAgZXJyPTEKZmkKZXhpdCAkZXJy' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đổi tên ảnh trước\nmv moi-chup/khong-ten.jpg moi-chup/anh-nhom.jpg\n# Di chuyển sang thư viện với -n để không ghi đè ảnh đã chỉnh sửa (|| true vì GNU coreutils 9.4 trả mã 1 khi bỏ qua tệp trùng)\nmv -n moi-chup/*.jpg thu-vien/ || true\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The default move can overwrite a destination. The no-clobber flag skips conflicts. Its exit status varies between macOS and Ubuntu, so verify the resulting files.</p><pre>mv moi-chup/khong-ten.jpg moi-chup/anh-nhom.jpg\nmv -n moi-chup/*.jpg thu-vien/ || true</pre>",
+      "solutionExplanationHtmlVi": "<p>Mặc định <code>mv</code> ghi đè tệp đích ngay lập tức mà không hỏi, rất dễ làm mất dữ liệu khi trùng tên. Thêm cờ <code>-n</code> (no-clobber) buộc <code>mv</code> giữ nguyên các tệp đã tồn tại ở đích và chỉ chuyển những tệp chưa trùng tên. Lưu ý thêm: trên macOS <code>mv -n</code> bỏ qua và trả mã thoát <code>0</code>, còn trên Ubuntu 24.04 (coreutils 9.4) nó trả mã thoát <code>1</code> — nên khi viết script sau này đừng phụ thuộc vào mã thoát của <code>mv -n</code>.</p><pre># Đổi tên ảnh trước\nmv moi-chup/khong-ten.jpg moi-chup/anh-nhom.jpg\n# Di chuyển sang thư viện với -n để không ghi đè ảnh đã chỉnh sửa (|| true vì GNU coreutils 9.4 trả mã 1 khi bỏ qua tệp trùng)\nmv -n moi-chup/*.jpg thu-vien/ || true</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 2.1 Clean up a project directory with safety nets",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-2-1-tao-chep-chuyen-xoa"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-clean-up-a-project-directory-with-sa.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p cache-rong tai-lieu logs thu-nghiem-cu\nprintf 'LabFlow API spec v1\\n' &gt; tai-lieu/spec.md\nprintf 'tmp1\\n' &gt; logs/debug-1.tmp\nprintf 'tmp2\\n' &gt; logs/debug-2.tmp\nprintf 'tmp3\\n' &gt; logs/debug-3.tmp\nprintf '2026-09-28 server started\\n' &gt; logs/app.log\nprintf 'y tuong cu can xem lai\\n' &gt; thu-nghiem-cu/draft.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> project directory has several items to tidy up:<br>- <code>cache-rong/</code>: an empty directory to remove.<br>- <code>tai-lieu/</code>: contains <code>spec.md</code> — <b>keep intact</b>.<br>- <code>logs/</code>: contains temporary files <code>debug-1.tmp</code>, <code>debug-2.tmp</code>, <code>debug-3.tmp</code> and the main log <code>app.log</code>.<br>- <code>thu-nghiem-cu/</code>: contains <code>draft.txt</code>, and you are not sure whether it will be needed later.<br><br>Clean up safely following these three rules:<br>1. Remove the empty directory <code>cache-rong</code> using the command that only removes empty directories as a safety net.<br>2. Delete all <code>.tmp</code> files inside <code>logs/</code> (practice running <code>ls logs/*.tmp</code> first to verify), keeping <code>logs/app.log</code> untouched.<br>3. Do not delete <code>thu-nghiem-cu</code> with <code>rm</code>: create a holding directory <code>.trash</code> inside the current folder and move <code>thu-nghiem-cu</code> into <code>.trash/</code> (so <code>.trash/thu-nghiem-cu/draft.txt</code> exists).</p><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-clean-up-a-project-directory-with-sa.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAtZSBjYWNoZS1yb25nIF07IHRoZW4KICBlY2hvICJUaMawIG3hu6VjIHLhu5duZyBjYWNoZS1yb25nIHbhuqtuIGNoxrBhIMSRxrDhu6NjIHhvw6EuIgogIGVycj0xCmZpCmlmIFsgISAtZiB0YWktbGlldS9zcGVjLm1kIF0gfHwgWyAiJChjYXQgdGFpLWxpZXUvc3BlYy5tZCkiICE9ICJMYWJGbG93IEFQSSBzcGVjIHYxIiBdOyB0aGVuCiAgZWNobyAiVOG7h3AgdGFpLWxpZXUvc3BlYy5tZCDEkcOjIGLhu4sgeG/DoSBob+G6t2Mgc+G7rWE7IGPhuqduIGdp4buvIG5ndXnDqm4uIgogIGVycj0xCmZpCmlmIFsgISAtZiBsb2dzL2FwcC5sb2cgXSB8fCBbICIkKGNhdCBsb2dzL2FwcC5sb2cpIiAhPSAiMjAyNi0wOS0yOCBzZXJ2ZXIgc3RhcnRlZCIgXTsgdGhlbgogIGVjaG8gIlThu4dwIGxvZ3MvYXBwLmxvZyDEkcOjIGLhu4sgeG/DoSBob+G6t2Mgc+G7rWE7IGNo4buJIMSRxrDhu6NjIHhvw6EgY8OhYyB04buHcCAudG1wLiIKICBlcnI9MQpmaQpmb3IgZiBpbiBsb2dzL2RlYnVnLTEudG1wIGxvZ3MvZGVidWctMi50bXAgbG9ncy9kZWJ1Zy0zLnRtcDsgZG8KICBpZiBbIC1lICIkZiIgXTsgdGhlbgogICAgZWNobyAiVuG6q24gY8OybiB04buHcCB04bqhbSAkZiB0cm9uZyBsb2dzLy4iCiAgICBlcnI9MQogIGZpCmRvbmUKaWYgWyAtZSB0aHUtbmdoaWVtLWN1IF07IHRoZW4KICBlY2hvICJUaMawIG3hu6VjIHRodS1uZ2hpZW0tY3UgduG6q24gY8OybiDhu58gduG7iyB0csOtIGPFqTsgY+G6p24gY2h1eeG7g24gdsOgbyAudHJhc2gvLiIKICBlcnI9MQpmaQppZiBbICEgLWYgLnRyYXNoL3RodS1uZ2hpZW0tY3UvZHJhZnQudHh0IF0gfHwgWyAiJChjYXQgLnRyYXNoL3RodS1uZ2hpZW0tY3UvZHJhZnQudHh0KSIgIT0gInkgdHVvbmcgY3UgY2FuIHhlbSBsYWkiIF07IHRoZW4KICBlY2hvICJLaMO0bmcgdMOsbSB0aOG6pXkgLnRyYXNoL3RodS1uZ2hpZW0tY3UvZHJhZnQudHh0IG5ndXnDqm4gduG6uW4gdHJvbmcga2h1IHbhu7FjIHThuqFtIGdp4buvLiIKICBlcnI9MQpmaQpleGl0ICRlcnI=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-clean-up-a-project-directory-with-sa.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p cache-rong tai-lieu logs thu-nghiem-cu\nprintf 'LabFlow API spec v1\\n' &gt; tai-lieu/spec.md\nprintf 'tmp1\\n' &gt; logs/debug-1.tmp\nprintf 'tmp2\\n' &gt; logs/debug-2.tmp\nprintf 'tmp3\\n' &gt; logs/debug-3.tmp\nprintf '2026-09-28 server started\\n' &gt; logs/app.log\nprintf 'y tuong cu can xem lai\\n' &gt; thu-nghiem-cu/draft.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục dự án <b>LabFlow</b> đang có một số thư mục và tệp cần dọn gọn:<br>- <code>cache-rong/</code>: thư mục rỗng cần xoá.<br>- <code>tai-lieu/</code>: thư mục chứa <code>spec.md</code> — <b>giữ nguyên</b>.<br>- <code>logs/</code>: chứa các tệp tạm <code>debug-1.tmp</code>, <code>debug-2.tmp</code>, <code>debug-3.tmp</code> và tệp nhật ký chính <code>app.log</code>.<br>- <code>thu-nghiem-cu/</code>: chứa <code>draft.txt</code>, chưa chắc có còn cần dùng lại hay không.<br><br>Hãy dọn dẹp an toàn theo đúng ba yêu cầu sau:<br>1. Xoá thư mục rỗng <code>cache-rong</code> (dùng lệnh chỉ cho phép xoá thư mục rỗng để tự bảo vệ).<br>2. Xoá toàn bộ tệp <code>.tmp</code> bên trong <code>logs/</code> (tập thói quen chạy <code>ls logs/*.tmp</code> kiểm tra trước khi xoá), giữ nguyên <code>logs/app.log</code>.<br>3. Không xoá hẳn <code>thu-nghiem-cu</code> bằng <code>rm</code>: hãy tạo thư mục tạm giữ <code>.trash</code> ngay trong thư mục hiện tại rồi chuyển <code>thu-nghiem-cu</code> vào bên trong <code>.trash/</code> (kết quả có <code>.trash/thu-nghiem-cu/draft.txt</code>).</p><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-clean-up-a-project-directory-with-sa.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAtZSBjYWNoZS1yb25nIF07IHRoZW4KICBlY2hvICJUaMawIG3hu6VjIHLhu5duZyBjYWNoZS1yb25nIHbhuqtuIGNoxrBhIMSRxrDhu6NjIHhvw6EuIgogIGVycj0xCmZpCmlmIFsgISAtZiB0YWktbGlldS9zcGVjLm1kIF0gfHwgWyAiJChjYXQgdGFpLWxpZXUvc3BlYy5tZCkiICE9ICJMYWJGbG93IEFQSSBzcGVjIHYxIiBdOyB0aGVuCiAgZWNobyAiVOG7h3AgdGFpLWxpZXUvc3BlYy5tZCDEkcOjIGLhu4sgeG/DoSBob+G6t2Mgc+G7rWE7IGPhuqduIGdp4buvIG5ndXnDqm4uIgogIGVycj0xCmZpCmlmIFsgISAtZiBsb2dzL2FwcC5sb2cgXSB8fCBbICIkKGNhdCBsb2dzL2FwcC5sb2cpIiAhPSAiMjAyNi0wOS0yOCBzZXJ2ZXIgc3RhcnRlZCIgXTsgdGhlbgogIGVjaG8gIlThu4dwIGxvZ3MvYXBwLmxvZyDEkcOjIGLhu4sgeG/DoSBob+G6t2Mgc+G7rWE7IGNo4buJIMSRxrDhu6NjIHhvw6EgY8OhYyB04buHcCAudG1wLiIKICBlcnI9MQpmaQpmb3IgZiBpbiBsb2dzL2RlYnVnLTEudG1wIGxvZ3MvZGVidWctMi50bXAgbG9ncy9kZWJ1Zy0zLnRtcDsgZG8KICBpZiBbIC1lICIkZiIgXTsgdGhlbgogICAgZWNobyAiVuG6q24gY8OybiB04buHcCB04bqhbSAkZiB0cm9uZyBsb2dzLy4iCiAgICBlcnI9MQogIGZpCmRvbmUKaWYgWyAtZSB0aHUtbmdoaWVtLWN1IF07IHRoZW4KICBlY2hvICJUaMawIG3hu6VjIHRodS1uZ2hpZW0tY3UgduG6q24gY8OybiDhu58gduG7iyB0csOtIGPFqTsgY+G6p24gY2h1eeG7g24gdsOgbyAudHJhc2gvLiIKICBlcnI9MQpmaQppZiBbICEgLWYgLnRyYXNoL3RodS1uZ2hpZW0tY3UvZHJhZnQudHh0IF0gfHwgWyAiJChjYXQgLnRyYXNoL3RodS1uZ2hpZW0tY3UvZHJhZnQudHh0KSIgIT0gInkgdHVvbmcgY3UgY2FuIHhlbSBsYWkiIF07IHRoZW4KICBlY2hvICJLaMO0bmcgdMOsbSB0aOG6pXkgLnRyYXNoL3RodS1uZ2hpZW0tY3UvZHJhZnQudHh0IG5ndXnDqm4gduG6uW4gdHJvbmcga2h1IHbhu7FjIHThuqFtIGdp4buvLiIKICBlcnI9MQpmaQpleGl0ICRlcnI=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use rmdir on cache-rong and preview logs/*.tmp with ls before removing them.|||Dùng `rmdir` để xoá thư mục rỗng `cache-rong`, và chạy `ls logs/*.tmp` trước rồi mới chạy `rm logs/*.tmp`.",
+        "Create .trash with mkdir -p and move thu-nghiem-cu into it.|||Tạo khu vực tạm giữ bằng `mkdir -p .trash`, sau đó dùng `mv thu-nghiem-cu .trash/` để cất cả thư mục vào đó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-clean-up-a-project-directory-with-sa.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p cache-rong tai-lieu logs thu-nghiem-cu\nprintf 'LabFlow API spec v1\\n' > tai-lieu/spec.md\nprintf 'tmp1\\n' > logs/debug-1.tmp\nprintf 'tmp2\\n' > logs/debug-2.tmp\nprintf 'tmp3\\n' > logs/debug-3.tmp\nprintf '2026-09-28 server started\\n' > logs/app.log\nprintf 'y tuong cu can xem lai\\n' > thu-nghiem-cu/draft.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-clean-up-a-project-directory-with-sa.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAtZSBjYWNoZS1yb25nIF07IHRoZW4KICBlY2hvICJUaMawIG3hu6VjIHLhu5duZyBjYWNoZS1yb25nIHbhuqtuIGNoxrBhIMSRxrDhu6NjIHhvw6EuIgogIGVycj0xCmZpCmlmIFsgISAtZiB0YWktbGlldS9zcGVjLm1kIF0gfHwgWyAiJChjYXQgdGFpLWxpZXUvc3BlYy5tZCkiICE9ICJMYWJGbG93IEFQSSBzcGVjIHYxIiBdOyB0aGVuCiAgZWNobyAiVOG7h3AgdGFpLWxpZXUvc3BlYy5tZCDEkcOjIGLhu4sgeG/DoSBob+G6t2Mgc+G7rWE7IGPhuqduIGdp4buvIG5ndXnDqm4uIgogIGVycj0xCmZpCmlmIFsgISAtZiBsb2dzL2FwcC5sb2cgXSB8fCBbICIkKGNhdCBsb2dzL2FwcC5sb2cpIiAhPSAiMjAyNi0wOS0yOCBzZXJ2ZXIgc3RhcnRlZCIgXTsgdGhlbgogIGVjaG8gIlThu4dwIGxvZ3MvYXBwLmxvZyDEkcOjIGLhu4sgeG/DoSBob+G6t2Mgc+G7rWE7IGNo4buJIMSRxrDhu6NjIHhvw6EgY8OhYyB04buHcCAudG1wLiIKICBlcnI9MQpmaQpmb3IgZiBpbiBsb2dzL2RlYnVnLTEudG1wIGxvZ3MvZGVidWctMi50bXAgbG9ncy9kZWJ1Zy0zLnRtcDsgZG8KICBpZiBbIC1lICIkZiIgXTsgdGhlbgogICAgZWNobyAiVuG6q24gY8OybiB04buHcCB04bqhbSAkZiB0cm9uZyBsb2dzLy4iCiAgICBlcnI9MQogIGZpCmRvbmUKaWYgWyAtZSB0aHUtbmdoaWVtLWN1IF07IHRoZW4KICBlY2hvICJUaMawIG3hu6VjIHRodS1uZ2hpZW0tY3UgduG6q24gY8OybiDhu58gduG7iyB0csOtIGPFqTsgY+G6p24gY2h1eeG7g24gdsOgbyAudHJhc2gvLiIKICBlcnI9MQpmaQppZiBbICEgLWYgLnRyYXNoL3RodS1uZ2hpZW0tY3UvZHJhZnQudHh0IF0gfHwgWyAiJChjYXQgLnRyYXNoL3RodS1uZ2hpZW0tY3UvZHJhZnQudHh0KSIgIT0gInkgdHVvbmcgY3UgY2FuIHhlbSBsYWkiIF07IHRoZW4KICBlY2hvICJLaMO0bmcgdMOsbSB0aOG6pXkgLnRyYXNoL3RodS1uZ2hpZW0tY3UvZHJhZnQudHh0IG5ndXnDqm4gduG6uW4gdHJvbmcga2h1IHbhu7FjIHThuqFtIGdp4buvLiIKICBlcnI9MQpmaQpleGl0ICRlcnI=' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng rmdir vì nó từ chối xoá nếu thư mục còn tệp bên trong\nrmdir cache-rong\n# Xoá các tệp .tmp sau khi đã kiểm tra danh sách bằng ls logs/*.tmp\nrm logs/*.tmp\n# Cất thư mục chưa chắc chắn vào khu vực tạm giữ thay vì rm -rf\nmkdir -p .trash\nmv thu-nghiem-cu .trash/\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>rm removes names immediately. Restrict deletion to empty directories or a previewed pattern. Moving uncertain files to .trash allows recovery.</p><pre>rmdir cache-rong\nrm logs/*.tmp\nmkdir -p .trash\nmv thu-nghiem-cu .trash/</pre>",
+      "solutionExplanationHtmlVi": "<p><code>rm</code> gỡ bỏ liên kết (unlink) ngay lập tức và không có thùng rác để hoàn tác. Ba thói quen an toàn giúp tránh mất dữ liệu là: dùng <code>rmdir</code> khi chỉ muốn xoá thư mục rỗng, chạy <code>ls</code> đúng mẫu ký tự đại diện (<code>logs/*.tmp</code>) trước khi chạy <code>rm</code>, và chuyển những thư mục chưa chắc chắn vào một khu vực tạm giữ (<code>.trash/</code>) bằng <code>mv</code> thay vì vội chạy <code>rm -rf</code>.</p><pre># Dùng rmdir vì nó từ chối xoá nếu thư mục còn tệp bên trong\nrmdir cache-rong\n# Xoá các tệp .tmp sau khi đã kiểm tra danh sách bằng ls logs/*.tmp\nrm logs/*.tmp\n# Cất thư mục chưa chắc chắn vào khu vực tạm giữ thay vì rm -rf\nmkdir -p .trash\nmv thu-nghiem-cu .trash/</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 2.1 Predict the output 4",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-2-1-tao-chep-chuyen-xoa"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir d\nprintf 'L1\\nL2\\nL3\\nL4\\nL5\\n' &gt; d/a.log\nhead -n 2 d/a.log &gt; d/out.txt\ntail -n 2 d/a.log &gt;&gt; d/out.txt\ncat d/out.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir d\nprintf 'L1\\nL2\\nL3\\nL4\\nL5\\n' &gt; d/a.log\nhead -n 2 d/a.log &gt; d/out.txt\ntail -n 2 d/a.log &gt;&gt; d/out.txt\ncat d/out.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 2.1 Predict the output 4\n\nAnswer in the answer panel (no code needed).\n\n1. This snippet extracts lines from a.log using head and tail, then prints out.txt. What is the output?Đoạn lệnh sau trích dòng từ tệp a.log bằng head và tail rồi in out.txt. Kết quả là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nL1\nL2\nL4\nL5\n\nhead writes the first two lines. tail appends the last two, leaving out the middle line L3.\n\n`head -n 2` ghi 2 dòng đầu (`L1`, `L2`) vào `d/out.txt` bằng `>`. Tiếp theo, `tail -n 2` lấy 2 dòng cuối theo đúng thứ tự từ trên xuống (`L4`, `L5`) và nối thêm vào cuối `d/out.txt` bằng `>>` (không ghi đè). Do đó `cat d/out.txt` in ra bốn dòng `L1`, `L2`, `L4`, `L5`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>L1\nL2\nL4\nL5</pre><p>head writes the first two lines. tail appends the last two, leaving out the middle line L3.</p>",
+      "solutionExplanationHtmlVi": "<pre>L1\nL2\nL4\nL5</pre><p><code>head -n 2</code> ghi 2 dòng đầu (<code>L1</code>, <code>L2</code>) vào <code>d/out.txt</code> bằng <code>&gt;</code>. Tiếp theo, <code>tail -n 2</code> lấy 2 dòng cuối theo đúng thứ tự từ trên xuống (<code>L4</code>, <code>L5</code>) và nối thêm vào cuối <code>d/out.txt</code> bằng <code>&gt;&gt;</code> (không ghi đè). Do đó <code>cat d/out.txt</code> in ra bốn dòng <code>L1</code>, <code>L2</code>, <code>L4</code>, <code>L5</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>This snippet extracts lines from <code>a.log</code> using <code>head</code> and <code>tail</code>, then prints <code>out.txt</code>. What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau trích dòng từ tệp <code>a.log</code> bằng <code>head</code> và <code>tail</code> rồi in <code>out.txt</code>. Kết quả là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>L4\nL5</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>L1\nL2\nL2\nL3\nL4\nL5</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>L1\nL2\nL5\nL4</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>L1\nL2\nL4\nL5</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>head writes the first two lines. tail appends the last two, leaving out the middle line L3.</p><p><i>VI: <code>head -n 2</code> ghi 2 dòng đầu (<code>L1</code>, <code>L2</code>) vào <code>d/out.txt</code> bằng <code>&gt;</code>. Tiếp theo, <code>tail -n 2</code> lấy 2 dòng cuối theo đúng thứ tự từ trên xuống (<code>L4</code>, <code>L5</code>) và nối thêm vào cuối <code>d/out.txt</code> bằng <code>&gt;&gt;</code> (không ghi đè). Do đó <code>cat d/out.txt</code> in ra bốn dòng <code>L1</code>, <code>L2</code>, <code>L4</code>, <code>L5</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 2.1 Update order service configuration safely",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-2-1-tao-chep-chuyen-xoa"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-update-order-service-configuration-s.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p live-config/routes release/old-scripts release/empty-cache logs\nprintf 'version: 1\\nport: 3000\\n' &gt; live-config/app.yml\nprintf 'timeout: 30\\n' &gt; live-config/default.yml\nprintf 'API_KEY=prod-999\\n' &gt; live-config/.secrets\nprintf 'GET /orders\\n' &gt; live-config/routes/orders.conf\nchmod 600 live-config/.secrets\ntouch -t 202509010900 live-config/app.yml live-config/default.yml live-config/.secrets live-config/routes/orders.conf\n\nprintf 'version: 2\\nport: 3000\\n' &gt; release/app.yml\nprintf 'timeout: 5\\n' &gt; release/default.yml\nprintf 'temp build artifact\\n' &gt; release/build.tmp\nprintf '#!/bin/sh\\necho old\\n' &gt; release/old-scripts/legacy.sh\n\ncat &lt;&lt;'EOF' &gt; logs/orders.log\n2026-09-28 08:01 ORD-101 OK\n2026-09-28 08:02 ORD-102 OK\n2026-09-28 08:03 ORD-103 OK\n2026-09-28 08:04 ORD-104 RETRY\n2026-09-28 08:05 ORD-105 OK\n2026-09-28 08:06 ORD-106 OK\n2026-09-28 08:07 ORD-107 FAIL\n2026-09-28 08:08 ORD-108 OK\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You are about to update the configuration for the order service on a web server. The current directory contains:<br>- <code>live-config/</code>: active config (<code>app.yml</code> old <code>version: 1</code>, <code>default.yml</code> with <code>timeout: 30</code>, hidden <code>.secrets</code> with mode <code>600</code>, and <code>routes/orders.conf</code>), all with old modification times.<br>- <code>release/</code>: new release containing <code>app.yml</code> (<code>version: 2</code>), <code>default.yml</code> (template <code>timeout: 5</code>), junk file <code>build.tmp</code>, legacy folder <code>old-scripts/legacy.sh</code>, and empty folder <code>empty-cache/</code>.<br>- <code>logs/orders.log</code>: log of the 8 most recent orders.<br><br>Run a sequence of commands to complete all 5 steps in order:<br>1. Create the backup directory <code>backups/2026-09</code> and the holding directory <code>quarantine</code>.<br>2. <b>Before updating</b>, back up all contents of <code>live-config/</code> (including hidden <code>.secrets</code> and <code>routes/</code>) directly into <code>backups/2026-09/</code> (no nested <code>backups/2026-09/live-config/</code>), preserving modification times (mtime) and permissions.<br>3. Copy <code>release/app.yml</code> to replace <code>live-config/app.yml</code>, and copy <code>release/default.yml</code> into <code>live-config/</code> with the <b>no-overwrite</b> flag (<code>-n</code>) so the active <code>live-config/default.yml</code> is preserved.<br>4. Clean up <code>release/</code>: remove <code>release/build.tmp</code>, move <code>release/old-scripts</code> into <code>quarantine/</code> instead of deleting it, and remove the empty directory <code>release/empty-cache</code>.<br>5. Extract the <b>last 3 lines</b> of <code>logs/orders.log</code> and save them to <code>last-orders.txt</code> (reminder: append <code>&gt; last-orders.txt</code> to the command to write the output to the file).</p><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-update-order-service-configuration-s.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAtZSBiYWNrdXBzLzIwMjYtMDkvbGl2ZS1jb25maWcgXTsgdGhlbgogIGVjaG8gIsSQw6MgdOG6oW8gbmjhuqdtIHRoxrAgbeG7pWMgbOG7k25nIGJhY2t1cHMvMjAyNi0wOS9saXZlLWNvbmZpZzsgY+G6p24gc2FvIGzGsHUgdHLhu7FjIHRp4bq/cCBu4buZaSBkdW5nIHbDoG8gYmFja3Vwcy8yMDI2LTA5Ly4iCiAgZXJyPTEKZmkKZm9yIGYgaW4gYXBwLnltbCBkZWZhdWx0LnltbCAuc2VjcmV0cyByb3V0ZXMvb3JkZXJzLmNvbmY7IGRvCiAgaWYgWyAhIC1mICJiYWNrdXBzLzIwMjYtMDkvJGYiIF07IHRoZW4KICAgIGVjaG8gIlRoaeG6v3UgdOG7h3Agc2FvIGzGsHUgYmFja3Vwcy8yMDI2LTA5LyRmLiIKICAgIGVycj0xCiAgZmkKZG9uZQppZiBbIC1mIGJhY2t1cHMvMjAyNi0wOS9hcHAueW1sIF07IHRoZW4KICBpZiAhIGdyZXAgLXEgJ152ZXJzaW9uOiAxJCcgYmFja3Vwcy8yMDI2LTA5L2FwcC55bWw7IHRoZW4KICAgIGVjaG8gIkLhuqNuIHNhbyBsxrB1IGJhY2t1cHMvMjAyNi0wOS9hcHAueW1sIHBo4bqjaSBjaOG7qWEgcGhpw6puIGLhuqNuIGPFqSAoY+G6p24gc2FvIGzGsHUgdHLGsOG7m2Mga2hpIGPhuq1wIG5o4bqtdCkuIgogICAgZXJyPTEKICBmaQogIGlmIFsgLWYgbGl2ZS1jb25maWcvLnNlY3JldHMgXSAmJiAhIHB5dGhvbjMgLWMgJ2ltcG9ydCBvcywgc3lzOyBzeXMuZXhpdCgwIGlmIGludChvcy5wYXRoLmdldG10aW1lKHN5cy5hcmd2WzFdKSkgPT0gaW50KG9zLnBhdGguZ2V0bXRpbWUoc3lzLmFyZ3ZbMl0pKSBlbHNlIDEpJyBiYWNrdXBzLzIwMjYtMDkvYXBwLnltbCBsaXZlLWNvbmZpZy8uc2VjcmV0czsgdGhlbgogICAgZWNobyAiQuG6o24gc2FvIGzGsHUgYmFja3Vwcy8yMDI2LTA5L2FwcC55bWwga2jDtG5nIGdp4buvIG5ndXnDqm4gdGjhu51pIGdpYW4gc+G7rWEgxJHhu5VpIChtdGltZSkgZ+G7kWMuIgogICAgZXJyPTEKICBmaQpmaQppZiBbIC1mIGJhY2t1cHMvMjAyNi0wOS8uc2VjcmV0cyBdOyB0aGVuCiAgaWYgISBweXRob24zIC1jICdpbXBvcnQgb3MsIHN5czsgc3lzLmV4aXQoMCBpZiAob3Muc3RhdChzeXMuYXJndlsxXSkuc3RfbW9kZSAmIDBvNzc3KSA9PSAwbzYwMCBlbHNlIDEpJyBiYWNrdXBzLzIwMjYtMDkvLnNlY3JldHM7IHRoZW4KICAgIGVjaG8gIkLhuqNuIHNhbyBsxrB1IGJhY2t1cHMvMjAyNi0wOS8uc2VjcmV0cyBraMO0bmcgZ2nhu68gbmd1ecOqbiBxdXnhu4FuIDYwMC4iCiAgICBlcnI9MQogIGZpCmZpCmlmIFsgISAtZiBsaXZlLWNvbmZpZy9hcHAueW1sIF0gfHwgISBncmVwIC1xICdedmVyc2lvbjogMiQnIGxpdmUtY29uZmlnL2FwcC55bWw7IHRoZW4KICBlY2hvICJU4buHcCBsaXZlLWNvbmZpZy9hcHAueW1sIGNoxrBhIMSRxrDhu6NjIGPhuq1wIG5o4bqtdCBsw6puIHBoacOqbiBi4bqjbiBt4bubaSB04burIHJlbGVhc2UvLiIKICBlcnI9MQpmaQppZiBbICEgLWYgbGl2ZS1jb25maWcvZGVmYXVsdC55bWwgXSB8fCAhIGdyZXAgLXEgJ150aW1lb3V0OiAzMCQnIGxpdmUtY29uZmlnL2RlZmF1bHQueW1sOyB0aGVuCiAgZWNobyAiVOG7h3AgbGl2ZS1jb25maWcvZGVmYXVsdC55bWwgxJHDoyBi4buLIGdoaSDEkcOoIGhv4bq3YyBt4bqldDsgY+G6p24gZ2nhu68gbmd1ecOqbiBi4bqjbiBjxakuIgogIGVycj0xCmZpCmlmIFsgLWUgcmVsZWFzZS9idWlsZC50bXAgXTsgdGhlbgogIGVjaG8gIlThu4dwIHLDoWMgcmVsZWFzZS9idWlsZC50bXAgduG6q24gY2jGsGEgxJHGsOG7o2MgeG/DoS4iCiAgZXJyPTEKZmkKaWYgWyAtZSByZWxlYXNlL2VtcHR5LWNhY2hlIF07IHRoZW4KICBlY2hvICJUaMawIG3hu6VjIHLhu5duZyByZWxlYXNlL2VtcHR5LWNhY2hlIHbhuqtuIGNoxrBhIMSRxrDhu6NjIHhvw6EuIgogIGVycj0xCmZpCmlmIFsgLWUgcmVsZWFzZS9vbGQtc2NyaXB0cyBdIHx8IFsgISAtZiBxdWFyYW50aW5lL29sZC1zY3JpcHRzL2xlZ2FjeS5zaCBdOyB0aGVuCiAgZWNobyAiVGjGsCBt4bulYyByZWxlYXNlL29sZC1zY3JpcHRzIHBo4bqjaSDEkcaw4bujYyBjaHV54buDbiBuZ3V5w6puIHbhurluIHbDoG8gcXVhcmFudGluZS8uIgogIGVycj0xCmZpCmlmIFsgISAtZiBsYXN0LW9yZGVycy50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCBsYXN0LW9yZGVycy50eHQuIgogIGVycj0xCmVsaWYgISBweXRob24zIC1jICdpbXBvcnQgc3lzOyBhPW9wZW4oc3lzLmFyZ3ZbMV0pLnJlYWQoKTsgYj0iIi5qb2luKG9wZW4oc3lzLmFyZ3ZbMl0pLnJlYWRsaW5lcygpWy0zOl0pOyBzeXMuZXhpdCgwIGlmIGE9PWIgZWxzZSAxKScgbGFzdC1vcmRlcnMudHh0IGxvZ3Mvb3JkZXJzLmxvZzsgdGhlbgogIGVjaG8gIk7hu5lpIGR1bmcgbGFzdC1vcmRlcnMudHh0IGtow7RuZyBraOG7m3AgMyBkw7JuZyBjdeG7kWkgY+G7p2EgbG9ncy9vcmRlcnMubG9nLiIKICBlcnI9MQpmaQpleGl0ICRlcnI=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-update-order-service-configuration-s.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p live-config/routes release/old-scripts release/empty-cache logs\nprintf 'version: 1\\nport: 3000\\n' &gt; live-config/app.yml\nprintf 'timeout: 30\\n' &gt; live-config/default.yml\nprintf 'API_KEY=prod-999\\n' &gt; live-config/.secrets\nprintf 'GET /orders\\n' &gt; live-config/routes/orders.conf\nchmod 600 live-config/.secrets\ntouch -t 202509010900 live-config/app.yml live-config/default.yml live-config/.secrets live-config/routes/orders.conf\n\nprintf 'version: 2\\nport: 3000\\n' &gt; release/app.yml\nprintf 'timeout: 5\\n' &gt; release/default.yml\nprintf 'temp build artifact\\n' &gt; release/build.tmp\nprintf '#!/bin/sh\\necho old\\n' &gt; release/old-scripts/legacy.sh\n\ncat &lt;&lt;'EOF' &gt; logs/orders.log\n2026-09-28 08:01 ORD-101 OK\n2026-09-28 08:02 ORD-102 OK\n2026-09-28 08:03 ORD-103 OK\n2026-09-28 08:04 ORD-104 RETRY\n2026-09-28 08:05 ORD-105 OK\n2026-09-28 08:06 ORD-106 OK\n2026-09-28 08:07 ORD-107 FAIL\n2026-09-28 08:08 ORD-108 OK\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn chuẩn bị cập nhật cấu hình cho dịch vụ đặt hàng trên máy chủ web. Trong thư mục hiện tại có:<br>- <code>live-config/</code>: cấu hình đang chạy (<code>app.yml</code> bản cũ <code>version: 1</code>, <code>default.yml</code> chứa <code>timeout: 30</code>, tệp ẩn <code>.secrets</code> quyền <code>600</code>, và <code>routes/orders.conf</code>), tất cả mang thời gian sửa đổi cũ.<br>- <code>release/</code>: bản phát hành mới gồm <code>app.yml</code> (<code>version: 2</code>), <code>default.yml</code> (mẫu mặc định <code>timeout: 5</code>), tệp rác <code>build.tmp</code>, thư mục cũ <code>old-scripts/legacy.sh</code>, và thư mục rỗng <code>empty-cache/</code>.<br>- <code>logs/orders.log</code>: nhật ký 8 đơn hàng gần nhất.<br><br>Hãy gõ chuỗi lệnh thực hiện trọn vẹn 5 bước sau theo đúng thứ tự:<br>1. Tạo thư mục sao lưu <code>backups/2026-09</code> và thư mục tạm giữ <code>quarantine</code>.<br>2. <b>Trước khi cập nhật</b>, sao lưu toàn bộ phần ruột của <code>live-config/</code> (kể cả tệp ẩn <code>.secrets</code> và <code>routes/</code>) trực tiếp vào <code>backups/2026-09/</code> (không tạo lồng <code>backups/2026-09/live-config/</code>), giữ nguyên thời gian sửa đổi (mtime) và quyền tệp.<br>3. Chép <code>release/app.yml</code> đè sang <code>live-config/app.yml</code>, đồng thời chép <code>release/default.yml</code> sang <code>live-config/</code> với cờ <b>không ghi đè</b> (<code>-n</code>) để giữ nguyên <code>live-config/default.yml</code> đang chạy.<br>4. Dọn dẹp <code>release/</code>: xoá tệp <code>release/build.tmp</code>, chuyển <code>release/old-scripts</code> vào <code>quarantine/</code> thay vì xoá hẳn, và xoá thư mục rỗng <code>release/empty-cache</code>.<br>5. Trích <b>3 dòng cuối cùng</b> của <code>logs/orders.log</code> và ghi vào tệp <code>last-orders.txt</code> (nhắc lại: thêm <code>&gt; last-orders.txt</code> vào cuối lệnh để ghi kết quả vào tệp).</p><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-update-order-service-configuration-s.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAtZSBiYWNrdXBzLzIwMjYtMDkvbGl2ZS1jb25maWcgXTsgdGhlbgogIGVjaG8gIsSQw6MgdOG6oW8gbmjhuqdtIHRoxrAgbeG7pWMgbOG7k25nIGJhY2t1cHMvMjAyNi0wOS9saXZlLWNvbmZpZzsgY+G6p24gc2FvIGzGsHUgdHLhu7FjIHRp4bq/cCBu4buZaSBkdW5nIHbDoG8gYmFja3Vwcy8yMDI2LTA5Ly4iCiAgZXJyPTEKZmkKZm9yIGYgaW4gYXBwLnltbCBkZWZhdWx0LnltbCAuc2VjcmV0cyByb3V0ZXMvb3JkZXJzLmNvbmY7IGRvCiAgaWYgWyAhIC1mICJiYWNrdXBzLzIwMjYtMDkvJGYiIF07IHRoZW4KICAgIGVjaG8gIlRoaeG6v3UgdOG7h3Agc2FvIGzGsHUgYmFja3Vwcy8yMDI2LTA5LyRmLiIKICAgIGVycj0xCiAgZmkKZG9uZQppZiBbIC1mIGJhY2t1cHMvMjAyNi0wOS9hcHAueW1sIF07IHRoZW4KICBpZiAhIGdyZXAgLXEgJ152ZXJzaW9uOiAxJCcgYmFja3Vwcy8yMDI2LTA5L2FwcC55bWw7IHRoZW4KICAgIGVjaG8gIkLhuqNuIHNhbyBsxrB1IGJhY2t1cHMvMjAyNi0wOS9hcHAueW1sIHBo4bqjaSBjaOG7qWEgcGhpw6puIGLhuqNuIGPFqSAoY+G6p24gc2FvIGzGsHUgdHLGsOG7m2Mga2hpIGPhuq1wIG5o4bqtdCkuIgogICAgZXJyPTEKICBmaQogIGlmIFsgLWYgbGl2ZS1jb25maWcvLnNlY3JldHMgXSAmJiAhIHB5dGhvbjMgLWMgJ2ltcG9ydCBvcywgc3lzOyBzeXMuZXhpdCgwIGlmIGludChvcy5wYXRoLmdldG10aW1lKHN5cy5hcmd2WzFdKSkgPT0gaW50KG9zLnBhdGguZ2V0bXRpbWUoc3lzLmFyZ3ZbMl0pKSBlbHNlIDEpJyBiYWNrdXBzLzIwMjYtMDkvYXBwLnltbCBsaXZlLWNvbmZpZy8uc2VjcmV0czsgdGhlbgogICAgZWNobyAiQuG6o24gc2FvIGzGsHUgYmFja3Vwcy8yMDI2LTA5L2FwcC55bWwga2jDtG5nIGdp4buvIG5ndXnDqm4gdGjhu51pIGdpYW4gc+G7rWEgxJHhu5VpIChtdGltZSkgZ+G7kWMuIgogICAgZXJyPTEKICBmaQpmaQppZiBbIC1mIGJhY2t1cHMvMjAyNi0wOS8uc2VjcmV0cyBdOyB0aGVuCiAgaWYgISBweXRob24zIC1jICdpbXBvcnQgb3MsIHN5czsgc3lzLmV4aXQoMCBpZiAob3Muc3RhdChzeXMuYXJndlsxXSkuc3RfbW9kZSAmIDBvNzc3KSA9PSAwbzYwMCBlbHNlIDEpJyBiYWNrdXBzLzIwMjYtMDkvLnNlY3JldHM7IHRoZW4KICAgIGVjaG8gIkLhuqNuIHNhbyBsxrB1IGJhY2t1cHMvMjAyNi0wOS8uc2VjcmV0cyBraMO0bmcgZ2nhu68gbmd1ecOqbiBxdXnhu4FuIDYwMC4iCiAgICBlcnI9MQogIGZpCmZpCmlmIFsgISAtZiBsaXZlLWNvbmZpZy9hcHAueW1sIF0gfHwgISBncmVwIC1xICdedmVyc2lvbjogMiQnIGxpdmUtY29uZmlnL2FwcC55bWw7IHRoZW4KICBlY2hvICJU4buHcCBsaXZlLWNvbmZpZy9hcHAueW1sIGNoxrBhIMSRxrDhu6NjIGPhuq1wIG5o4bqtdCBsw6puIHBoacOqbiBi4bqjbiBt4bubaSB04burIHJlbGVhc2UvLiIKICBlcnI9MQpmaQppZiBbICEgLWYgbGl2ZS1jb25maWcvZGVmYXVsdC55bWwgXSB8fCAhIGdyZXAgLXEgJ150aW1lb3V0OiAzMCQnIGxpdmUtY29uZmlnL2RlZmF1bHQueW1sOyB0aGVuCiAgZWNobyAiVOG7h3AgbGl2ZS1jb25maWcvZGVmYXVsdC55bWwgxJHDoyBi4buLIGdoaSDEkcOoIGhv4bq3YyBt4bqldDsgY+G6p24gZ2nhu68gbmd1ecOqbiBi4bqjbiBjxakuIgogIGVycj0xCmZpCmlmIFsgLWUgcmVsZWFzZS9idWlsZC50bXAgXTsgdGhlbgogIGVjaG8gIlThu4dwIHLDoWMgcmVsZWFzZS9idWlsZC50bXAgduG6q24gY2jGsGEgxJHGsOG7o2MgeG/DoS4iCiAgZXJyPTEKZmkKaWYgWyAtZSByZWxlYXNlL2VtcHR5LWNhY2hlIF07IHRoZW4KICBlY2hvICJUaMawIG3hu6VjIHLhu5duZyByZWxlYXNlL2VtcHR5LWNhY2hlIHbhuqtuIGNoxrBhIMSRxrDhu6NjIHhvw6EuIgogIGVycj0xCmZpCmlmIFsgLWUgcmVsZWFzZS9vbGQtc2NyaXB0cyBdIHx8IFsgISAtZiBxdWFyYW50aW5lL29sZC1zY3JpcHRzL2xlZ2FjeS5zaCBdOyB0aGVuCiAgZWNobyAiVGjGsCBt4bulYyByZWxlYXNlL29sZC1zY3JpcHRzIHBo4bqjaSDEkcaw4bujYyBjaHV54buDbiBuZ3V5w6puIHbhurluIHbDoG8gcXVhcmFudGluZS8uIgogIGVycj0xCmZpCmlmIFsgISAtZiBsYXN0LW9yZGVycy50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCBsYXN0LW9yZGVycy50eHQuIgogIGVycj0xCmVsaWYgISBweXRob24zIC1jICdpbXBvcnQgc3lzOyBhPW9wZW4oc3lzLmFyZ3ZbMV0pLnJlYWQoKTsgYj0iIi5qb2luKG9wZW4oc3lzLmFyZ3ZbMl0pLnJlYWRsaW5lcygpWy0zOl0pOyBzeXMuZXhpdCgwIGlmIGE9PWIgZWxzZSAxKScgbGFzdC1vcmRlcnMudHh0IGxvZ3Mvb3JkZXJzLmxvZzsgdGhlbgogIGVjaG8gIk7hu5lpIGR1bmcgbGFzdC1vcmRlcnMudHh0IGtow7RuZyBraOG7m3AgMyBkw7JuZyBjdeG7kWkgY+G7p2EgbG9ncy9vcmRlcnMubG9nLiIKICBlcnI9MQpmaQpleGl0ICRlcnI=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Back up live-config/. with cp -a before updating app.yml. Use cp -n for default.yml.|||Thực hiện sao lưu trước bằng `cp -a live-config/. backups/2026-09/` rồi mới cập nhật `live-config/app.yml` và chạy `cp -n release/default.yml live-config/`.",
+        "Remove build.tmp, move old-scripts into quarantine, remove empty-cache with rmdir and save the final three order lines.|||Với bước dọn dẹp và báo cáo: dùng `rm release/build.tmp`, `mv release/old-scripts quarantine/`, `rmdir release/empty-cache`, và `tail -n 3 logs/orders.log > last-orders.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-21-update-order-service-configuration-s.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p live-config/routes release/old-scripts release/empty-cache logs\nprintf 'version: 1\\nport: 3000\\n' > live-config/app.yml\nprintf 'timeout: 30\\n' > live-config/default.yml\nprintf 'API_KEY=prod-999\\n' > live-config/.secrets\nprintf 'GET /orders\\n' > live-config/routes/orders.conf\nchmod 600 live-config/.secrets\ntouch -t 202509010900 live-config/app.yml live-config/default.yml live-config/.secrets live-config/routes/orders.conf\n\nprintf 'version: 2\\nport: 3000\\n' > release/app.yml\nprintf 'timeout: 5\\n' > release/default.yml\nprintf 'temp build artifact\\n' > release/build.tmp\nprintf '#!/bin/sh\\necho old\\n' > release/old-scripts/legacy.sh\n\ncat <<'EOF' > logs/orders.log\n2026-09-28 08:01 ORD-101 OK\n2026-09-28 08:02 ORD-102 OK\n2026-09-28 08:03 ORD-103 OK\n2026-09-28 08:04 ORD-104 RETRY\n2026-09-28 08:05 ORD-105 OK\n2026-09-28 08:06 ORD-106 OK\n2026-09-28 08:07 ORD-107 FAIL\n2026-09-28 08:08 ORD-108 OK\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-21-update-order-service-configuration-s.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAtZSBiYWNrdXBzLzIwMjYtMDkvbGl2ZS1jb25maWcgXTsgdGhlbgogIGVjaG8gIsSQw6MgdOG6oW8gbmjhuqdtIHRoxrAgbeG7pWMgbOG7k25nIGJhY2t1cHMvMjAyNi0wOS9saXZlLWNvbmZpZzsgY+G6p24gc2FvIGzGsHUgdHLhu7FjIHRp4bq/cCBu4buZaSBkdW5nIHbDoG8gYmFja3Vwcy8yMDI2LTA5Ly4iCiAgZXJyPTEKZmkKZm9yIGYgaW4gYXBwLnltbCBkZWZhdWx0LnltbCAuc2VjcmV0cyByb3V0ZXMvb3JkZXJzLmNvbmY7IGRvCiAgaWYgWyAhIC1mICJiYWNrdXBzLzIwMjYtMDkvJGYiIF07IHRoZW4KICAgIGVjaG8gIlRoaeG6v3UgdOG7h3Agc2FvIGzGsHUgYmFja3Vwcy8yMDI2LTA5LyRmLiIKICAgIGVycj0xCiAgZmkKZG9uZQppZiBbIC1mIGJhY2t1cHMvMjAyNi0wOS9hcHAueW1sIF07IHRoZW4KICBpZiAhIGdyZXAgLXEgJ152ZXJzaW9uOiAxJCcgYmFja3Vwcy8yMDI2LTA5L2FwcC55bWw7IHRoZW4KICAgIGVjaG8gIkLhuqNuIHNhbyBsxrB1IGJhY2t1cHMvMjAyNi0wOS9hcHAueW1sIHBo4bqjaSBjaOG7qWEgcGhpw6puIGLhuqNuIGPFqSAoY+G6p24gc2FvIGzGsHUgdHLGsOG7m2Mga2hpIGPhuq1wIG5o4bqtdCkuIgogICAgZXJyPTEKICBmaQogIGlmIFsgLWYgbGl2ZS1jb25maWcvLnNlY3JldHMgXSAmJiAhIHB5dGhvbjMgLWMgJ2ltcG9ydCBvcywgc3lzOyBzeXMuZXhpdCgwIGlmIGludChvcy5wYXRoLmdldG10aW1lKHN5cy5hcmd2WzFdKSkgPT0gaW50KG9zLnBhdGguZ2V0bXRpbWUoc3lzLmFyZ3ZbMl0pKSBlbHNlIDEpJyBiYWNrdXBzLzIwMjYtMDkvYXBwLnltbCBsaXZlLWNvbmZpZy8uc2VjcmV0czsgdGhlbgogICAgZWNobyAiQuG6o24gc2FvIGzGsHUgYmFja3Vwcy8yMDI2LTA5L2FwcC55bWwga2jDtG5nIGdp4buvIG5ndXnDqm4gdGjhu51pIGdpYW4gc+G7rWEgxJHhu5VpIChtdGltZSkgZ+G7kWMuIgogICAgZXJyPTEKICBmaQpmaQppZiBbIC1mIGJhY2t1cHMvMjAyNi0wOS8uc2VjcmV0cyBdOyB0aGVuCiAgaWYgISBweXRob24zIC1jICdpbXBvcnQgb3MsIHN5czsgc3lzLmV4aXQoMCBpZiAob3Muc3RhdChzeXMuYXJndlsxXSkuc3RfbW9kZSAmIDBvNzc3KSA9PSAwbzYwMCBlbHNlIDEpJyBiYWNrdXBzLzIwMjYtMDkvLnNlY3JldHM7IHRoZW4KICAgIGVjaG8gIkLhuqNuIHNhbyBsxrB1IGJhY2t1cHMvMjAyNi0wOS8uc2VjcmV0cyBraMO0bmcgZ2nhu68gbmd1ecOqbiBxdXnhu4FuIDYwMC4iCiAgICBlcnI9MQogIGZpCmZpCmlmIFsgISAtZiBsaXZlLWNvbmZpZy9hcHAueW1sIF0gfHwgISBncmVwIC1xICdedmVyc2lvbjogMiQnIGxpdmUtY29uZmlnL2FwcC55bWw7IHRoZW4KICBlY2hvICJU4buHcCBsaXZlLWNvbmZpZy9hcHAueW1sIGNoxrBhIMSRxrDhu6NjIGPhuq1wIG5o4bqtdCBsw6puIHBoacOqbiBi4bqjbiBt4bubaSB04burIHJlbGVhc2UvLiIKICBlcnI9MQpmaQppZiBbICEgLWYgbGl2ZS1jb25maWcvZGVmYXVsdC55bWwgXSB8fCAhIGdyZXAgLXEgJ150aW1lb3V0OiAzMCQnIGxpdmUtY29uZmlnL2RlZmF1bHQueW1sOyB0aGVuCiAgZWNobyAiVOG7h3AgbGl2ZS1jb25maWcvZGVmYXVsdC55bWwgxJHDoyBi4buLIGdoaSDEkcOoIGhv4bq3YyBt4bqldDsgY+G6p24gZ2nhu68gbmd1ecOqbiBi4bqjbiBjxakuIgogIGVycj0xCmZpCmlmIFsgLWUgcmVsZWFzZS9idWlsZC50bXAgXTsgdGhlbgogIGVjaG8gIlThu4dwIHLDoWMgcmVsZWFzZS9idWlsZC50bXAgduG6q24gY2jGsGEgxJHGsOG7o2MgeG/DoS4iCiAgZXJyPTEKZmkKaWYgWyAtZSByZWxlYXNlL2VtcHR5LWNhY2hlIF07IHRoZW4KICBlY2hvICJUaMawIG3hu6VjIHLhu5duZyByZWxlYXNlL2VtcHR5LWNhY2hlIHbhuqtuIGNoxrBhIMSRxrDhu6NjIHhvw6EuIgogIGVycj0xCmZpCmlmIFsgLWUgcmVsZWFzZS9vbGQtc2NyaXB0cyBdIHx8IFsgISAtZiBxdWFyYW50aW5lL29sZC1zY3JpcHRzL2xlZ2FjeS5zaCBdOyB0aGVuCiAgZWNobyAiVGjGsCBt4bulYyByZWxlYXNlL29sZC1zY3JpcHRzIHBo4bqjaSDEkcaw4bujYyBjaHV54buDbiBuZ3V5w6puIHbhurluIHbDoG8gcXVhcmFudGluZS8uIgogIGVycj0xCmZpCmlmIFsgISAtZiBsYXN0LW9yZGVycy50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCBsYXN0LW9yZGVycy50eHQuIgogIGVycj0xCmVsaWYgISBweXRob24zIC1jICdpbXBvcnQgc3lzOyBhPW9wZW4oc3lzLmFyZ3ZbMV0pLnJlYWQoKTsgYj0iIi5qb2luKG9wZW4oc3lzLmFyZ3ZbMl0pLnJlYWRsaW5lcygpWy0zOl0pOyBzeXMuZXhpdCgwIGlmIGE9PWIgZWxzZSAxKScgbGFzdC1vcmRlcnMudHh0IGxvZ3Mvb3JkZXJzLmxvZzsgdGhlbgogIGVjaG8gIk7hu5lpIGR1bmcgbGFzdC1vcmRlcnMudHh0IGtow7RuZyBraOG7m3AgMyBkw7JuZyBjdeG7kWkgY+G7p2EgbG9ncy9vcmRlcnMubG9nLiIKICBlcnI9MQpmaQpleGl0ICRlcnI=' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# 1. Tạo sẵn thư mục sao lưu và khu vực tạm giữ\nmkdir -p backups/2026-09 quarantine\n# 2. Sao lưu nguyên trạng (giữ mtime, quyền, tệp ẩn) trước khi thay đổi live-config\ncp -a live-config/. backups/2026-09/\n# 3. Cập nhật app.yml mới và tránh ghi đè default.yml đang chạy\ncp release/app.yml live-config/app.yml\ncp -n release/default.yml live-config/\n# 4. Dọn dẹp thư mục release theo cách an toàn\nrm release/build.tmp\nmv release/old-scripts quarantine/\nrmdir release/empty-cache\n# 5. Lấy 3 dòng log mới nhất làm báo cáo\ntail -n 3 logs/orders.log > last-orders.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Create paths first. Archive copying includes hidden files without nesting. Protect existing defaults, quarantine uncertain scripts and use tail to verify activity.</p><pre>mkdir -p backups/2026-09 quarantine\ncp -a live-config/. backups/2026-09/\ncp release/app.yml live-config/app.yml\ncp -n release/default.yml live-config/\nrm release/build.tmp\nmv release/old-scripts quarantine/\nrmdir release/empty-cache\ntail -n 3 logs/orders.log &gt; last-orders.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Quy trình triển khai an toàn kết hợp trọn bộ năm lệnh trọng tâm: <code>mkdir -p</code> dựng sẵn đường dẫn, <code>cp -a src/. dst/</code> sao lưu nguyên trạng cả tệp ẩn mà không tạo thư mục lồng trên cả Mac lẫn Linux, <code>cp -n</code> ngăn ghi đè cấu hình mẫu đã tồn tại, <code>rm</code>/<code>rmdir</code>/<code>mv</code> dọn dẹp có chừng mực (tạm cất thứ chưa chắc chắn vào <code>quarantine/</code>), và <code>tail -n 3</code> kiểm tra các dòng log mới nhất.</p><pre># 1. Tạo sẵn thư mục sao lưu và khu vực tạm giữ\nmkdir -p backups/2026-09 quarantine\n# 2. Sao lưu nguyên trạng (giữ mtime, quyền, tệp ẩn) trước khi thay đổi live-config\ncp -a live-config/. backups/2026-09/\n# 3. Cập nhật app.yml mới và tránh ghi đè default.yml đang chạy\ncp release/app.yml live-config/app.yml\ncp -n release/default.yml live-config/\n# 4. Dọn dẹp thư mục release theo cách an toàn\nrm release/build.tmp\nmv release/old-scripts quarantine/\nrmdir release/empty-cache\n# 5. Lấy 3 dòng log mới nhất làm báo cáo\ntail -n 3 logs/orders.log &gt; last-orders.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

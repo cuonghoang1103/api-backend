@@ -1,0 +1,776 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-0-1-gioi-thieu-lo-trinh",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-0-1-gioi-thieu-lo-trinh"
+  },
+  "exercises": [
+    {
+      "title": "Linux 0.1 Predict the output 1",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-0-1-gioi-thieu-lo-trinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>f=\"Anh 1.PNG\"\nprintf \"%s\\n\" $f\necho \"---\"\nprintf \"%s\\n\" \"$f\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>f=\"Anh 1.PNG\"\nprintf \"%s\\n\" $f\necho \"---\"\nprintf \"%s\\n\" \"$f\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 0.1 Predict the output 1\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nAnh\n1.PNG\n---\nAnh 1.PNG\n\nUnquoted $f splits into Anh and 1.PNG, so printf prints two lines. Double quotes preserve one argument and disappear before printf runs.\n\nKhi viết `$f` không có dấu nháy kép, shell tách giá trị theo dấu cách thành hai tham số riêng (`Anh` và `1.PNG`), nên `printf \"%s\\n\"` in thành hai dòng. Khi bọc trong dấu nháy kép `\"$f\"`, shell vẫn thay biến nhưng giữ nguyên chuỗi làm một tham số duy nhất (`Anh 1.PNG`) và không in dấu nháy kép ra màn hình.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>Anh\n1.PNG\n---\nAnh 1.PNG</pre><p>Unquoted $f splits into Anh and 1.PNG, so printf prints two lines. Double quotes preserve one argument and disappear before printf runs.</p>",
+      "solutionExplanationHtmlVi": "<pre>Anh\n1.PNG\n---\nAnh 1.PNG</pre><p>Khi viết <code>$f</code> không có dấu nháy kép, shell tách giá trị theo dấu cách thành hai tham số riêng (<code>Anh</code> và <code>1.PNG</code>), nên <code>printf \"%s\\n\"</code> in thành hai dòng. Khi bọc trong dấu nháy kép <code>\"$f\"</code>, shell vẫn thay biến nhưng giữ nguyên chuỗi làm một tham số duy nhất (<code>Anh 1.PNG</code>) và không in dấu nháy kép ra màn hình.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>Anh\n1.PNG\n---\nAnh 1.PNG</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>Anh 1.PNG\n---\nAnh 1.PNG</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>Anh 1.PNG\n---\n$f</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>Anh\n1.PNG\n---\n\"Anh 1.PNG\"</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Unquoted $f splits into Anh and 1.PNG, so printf prints two lines. Double quotes preserve one argument and disappear before printf runs.</p><p><i>VI: Khi viết <code>$f</code> không có dấu nháy kép, shell tách giá trị theo dấu cách thành hai tham số riêng (<code>Anh</code> và <code>1.PNG</code>), nên <code>printf \"%s\\n\"</code> in thành hai dòng. Khi bọc trong dấu nháy kép <code>\"$f\"</code>, shell vẫn thay biến nhưng giữ nguyên chuỗi làm một tham số duy nhất (<code>Anh 1.PNG</code>) và không in dấu nháy kép ra màn hình.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 0.1 Create a folder and image files with spaces",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-0-1-gioi-thieu-lo-trinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-create-a-folder-and-image-files-with.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\n# Thư mục làm việc bắt đầu trống.\n:\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Your <b>LabFlow</b> project team needs a dedicated folder to collect report screenshots.<br><br>In the current directory:<br>1. Create the directory <code>labflow/anh</code> (create parent directories as needed with <code>mkdir -p</code>).<br>2. Create 3 empty files inside <code>labflow/anh</code> with these exact names:<br>   - <code>Man hinh 1.png</code><br>   - <code>Man hinh 2.png</code><br>   - <code>bia.png</code><br><br>Note: wrap filenames containing spaces in double quotes <code>\"...\"</code> when running <code>touch</code>, otherwise the shell splits them into separate filenames.</p><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-create-a-folder-and-image-files-with.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1kICJsYWJmbG93L2FuaCIgXTsgdGhlbgogIGVjaG8gIlRoaeG6v3UgdGjGsCBt4bulYyBsYWJmbG93L2FuaC4iCiAgZXJyPTEKZWxzZQogIGxpc3Rpbmc9JChscyBsYWJmbG93L2FuaCkKICBmb3IgZiBpbiAiTWFuIGhpbmggMS5wbmciICJNYW4gaGluaCAyLnBuZyIgImJpYS5wbmciOyBkbwogICAgaWYgISBwcmludGYgJyVzXG4nICIkbGlzdGluZyIgfCBncmVwIC1GeHEgLWUgIiRmIjsgdGhlbgogICAgICBlY2hvICJUaGnhur91IHThu4dwIOG6o25oIMSRw7puZyB0w6puIHRyb25nIGxhYmZsb3cvYW5oIChraeG7g20gdHJhIGzhuqFpIGThuqV1IGPDoWNoIHbDoCBjaOG7ryBob2EvdGjGsOG7nW5nKS4iCiAgICAgIGVycj0xCiAgICAgIGJyZWFrCiAgICBmaQogIGRvbmUKICBjb3VudD0kKGxzIGxhYmZsb3cvYW5oIHwgd2MgLWwgfCB0ciAtZCAnICcpCiAgaWYgWyAiJGNvdW50IiAhPSAiMyIgXTsgdGhlbgogICAgZWNobyAiU+G7kSBsxrDhu6NuZyB04buHcCB0cm9uZyBsYWJmbG93L2FuaCBraMO0bmcga2jhu5twIHnDqnUgY+G6p3UgKGPDsyB0aOG7gyBi4buLIHTDoWNoIHTDqm4gaG/hurdjIHRoaeG6v3UgdOG7h3ApLiIKICAgIGVycj0xCiAgZmkKZmkKcm9vdF9jb3VudD0kKGxzIHwgd2MgLWwgfCB0ciAtZCAnICcpCmlmIFsgIiRyb290X2NvdW50IiAhPSAiMSIgXTsgdGhlbgogIGVjaG8gIkPDsyB04buHcCBob+G6t2MgdGjGsCBt4bulYyB0aOG7q2Eg4bufIHRoxrAgbeG7pWMgaGnhu4duIHThuqFpIChow6N5IGtp4buDbSB0cmEgbOG6oWkgZOG6pXUgbmjDoXkga8OpcCBraGkgZMO5bmcgdG91Y2gpLiIKICBlcnI9MQpmaQpleGl0ICIkZXJyIg==' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-create-a-folder-and-image-files-with.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\n# Thư mục làm việc bắt đầu trống.\n:\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án <b>LabFlow</b> cần một thư mục riêng để gom ảnh chụp màn hình báo cáo.<br><br>Trong thư mục hiện tại, hãy:<br>1. Tạo thư mục <code>labflow/anh</code> (tạo luôn thư mục cha nếu chưa có bằng <code>mkdir -p</code>).<br>2. Tạo 3 tệp rỗng bên trong <code>labflow/anh</code> với đúng tên sau:<br>   - <code>Man hinh 1.png</code><br>   - <code>Man hinh 2.png</code><br>   - <code>bia.png</code><br><br>Lưu ý: tên tệp có dấu cách phải bọc trong dấu nháy kép <code>\"...\"</code> khi dùng lệnh <code>touch</code>, nếu không shell sẽ tách thành nhiều tệp khác nhau.</p><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-create-a-folder-and-image-files-with.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1kICJsYWJmbG93L2FuaCIgXTsgdGhlbgogIGVjaG8gIlRoaeG6v3UgdGjGsCBt4bulYyBsYWJmbG93L2FuaC4iCiAgZXJyPTEKZWxzZQogIGxpc3Rpbmc9JChscyBsYWJmbG93L2FuaCkKICBmb3IgZiBpbiAiTWFuIGhpbmggMS5wbmciICJNYW4gaGluaCAyLnBuZyIgImJpYS5wbmciOyBkbwogICAgaWYgISBwcmludGYgJyVzXG4nICIkbGlzdGluZyIgfCBncmVwIC1GeHEgLWUgIiRmIjsgdGhlbgogICAgICBlY2hvICJUaGnhur91IHThu4dwIOG6o25oIMSRw7puZyB0w6puIHRyb25nIGxhYmZsb3cvYW5oIChraeG7g20gdHJhIGzhuqFpIGThuqV1IGPDoWNoIHbDoCBjaOG7ryBob2EvdGjGsOG7nW5nKS4iCiAgICAgIGVycj0xCiAgICAgIGJyZWFrCiAgICBmaQogIGRvbmUKICBjb3VudD0kKGxzIGxhYmZsb3cvYW5oIHwgd2MgLWwgfCB0ciAtZCAnICcpCiAgaWYgWyAiJGNvdW50IiAhPSAiMyIgXTsgdGhlbgogICAgZWNobyAiU+G7kSBsxrDhu6NuZyB04buHcCB0cm9uZyBsYWJmbG93L2FuaCBraMO0bmcga2jhu5twIHnDqnUgY+G6p3UgKGPDsyB0aOG7gyBi4buLIHTDoWNoIHTDqm4gaG/hurdjIHRoaeG6v3UgdOG7h3ApLiIKICAgIGVycj0xCiAgZmkKZmkKcm9vdF9jb3VudD0kKGxzIHwgd2MgLWwgfCB0ciAtZCAnICcpCmlmIFsgIiRyb290X2NvdW50IiAhPSAiMSIgXTsgdGhlbgogIGVjaG8gIkPDsyB04buHcCBob+G6t2MgdGjGsCBt4bulYyB0aOG7q2Eg4bufIHRoxrAgbeG7pWMgaGnhu4duIHThuqFpIChow6N5IGtp4buDbSB0cmEgbOG6oWkgZOG6pXUgbmjDoXkga8OpcCBraGkgZMO5bmcgdG91Y2gpLiIKICBlcnI9MQpmaQpleGl0ICIkZXJyIg==' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use mkdir -p to create both levels.|||Dùng `mkdir -p labflow/anh` để tạo cùng lúc thư mục cha `labflow` và thư mục con `anh`.",
+        "Quote each path with spaces before passing all three to touch.|||Gọi `touch \"labflow/anh/Man hinh 1.png\" \"labflow/anh/Man hinh 2.png\" labflow/anh/bia.png` (hoặc `cd labflow/anh` trước rồi `touch` từng tên có bọc nháy kép)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-create-a-folder-and-image-files-with.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\n# Thư mục làm việc bắt đầu trống.\n:\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-create-a-folder-and-image-files-with.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1kICJsYWJmbG93L2FuaCIgXTsgdGhlbgogIGVjaG8gIlRoaeG6v3UgdGjGsCBt4bulYyBsYWJmbG93L2FuaC4iCiAgZXJyPTEKZWxzZQogIGxpc3Rpbmc9JChscyBsYWJmbG93L2FuaCkKICBmb3IgZiBpbiAiTWFuIGhpbmggMS5wbmciICJNYW4gaGluaCAyLnBuZyIgImJpYS5wbmciOyBkbwogICAgaWYgISBwcmludGYgJyVzXG4nICIkbGlzdGluZyIgfCBncmVwIC1GeHEgLWUgIiRmIjsgdGhlbgogICAgICBlY2hvICJUaGnhur91IHThu4dwIOG6o25oIMSRw7puZyB0w6puIHRyb25nIGxhYmZsb3cvYW5oIChraeG7g20gdHJhIGzhuqFpIGThuqV1IGPDoWNoIHbDoCBjaOG7ryBob2EvdGjGsOG7nW5nKS4iCiAgICAgIGVycj0xCiAgICAgIGJyZWFrCiAgICBmaQogIGRvbmUKICBjb3VudD0kKGxzIGxhYmZsb3cvYW5oIHwgd2MgLWwgfCB0ciAtZCAnICcpCiAgaWYgWyAiJGNvdW50IiAhPSAiMyIgXTsgdGhlbgogICAgZWNobyAiU+G7kSBsxrDhu6NuZyB04buHcCB0cm9uZyBsYWJmbG93L2FuaCBraMO0bmcga2jhu5twIHnDqnUgY+G6p3UgKGPDsyB0aOG7gyBi4buLIHTDoWNoIHTDqm4gaG/hurdjIHRoaeG6v3UgdOG7h3ApLiIKICAgIGVycj0xCiAgZmkKZmkKcm9vdF9jb3VudD0kKGxzIHwgd2MgLWwgfCB0ciAtZCAnICcpCmlmIFsgIiRyb290X2NvdW50IiAhPSAiMSIgXTsgdGhlbgogIGVjaG8gIkPDsyB04buHcCBob+G6t2MgdGjGsCBt4bulYyB0aOG7q2Eg4bufIHRoxrAgbeG7pWMgaGnhu4duIHThuqFpIChow6N5IGtp4buDbSB0cmEgbOG6oWkgZOG6pXUgbmjDoXkga8OpcCBraGkgZMO5bmcgdG91Y2gpLiIKICBlcnI9MQpmaQpleGl0ICIkZXJyIg==' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo đồng thời thư mục cha và thư mục con\nmkdir -p labflow/anh\n# Bọc dấu nháy kép quanh tên tệp có dấu cách để shell truyền nguyên tên như một tham số\ntouch \"labflow/anh/Man hinh 1.png\" \"labflow/anh/Man hinh 2.png\" labflow/anh/bia.png\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The -p flag creates missing parents. Without quotes, touch splits the first path into labflow/anh/Man, hinh and 1.png.</p><pre>mkdir -p labflow/anh\ntouch \"labflow/anh/Man hinh 1.png\" \"labflow/anh/Man hinh 2.png\" labflow/anh/bia.png</pre>",
+      "solutionExplanationHtmlVi": "<p><code>mkdir -p</code> tạo được nhiều cấp thư mục cùng lúc mà không báo lỗi nếu thư mục đã có. Dấu nháy kép <code>\"...\"</code> giữ các từ cách nhau bởi dấu cách thành một tham số duy nhất cho <code>touch</code>. Lỗi hay gặp của người mới là bỏ dấu nháy kép, khiến <code>touch labflow/anh/Man hinh 1.png</code> tạo ra 3 tệp rời: <code>labflow/anh/Man</code>, <code>hinh</code>, và <code>1.png</code>.</p><pre># Tạo đồng thời thư mục cha và thư mục con\nmkdir -p labflow/anh\n# Bọc dấu nháy kép quanh tên tệp có dấu cách để shell truyền nguyên tên như một tham số\ntouch \"labflow/anh/Man hinh 1.png\" \"labflow/anh/Man hinh 2.png\" labflow/anh/bia.png</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 0.1 Predict the output 2",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-0-1-gioi-thieu-lo-trinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir d &amp;&amp; cd d\ntouch logo.PNG bia.png\nfor f in *.PNG; do echo mv -- \"$f\" \"${f%.PNG}.png\"; done\nls *.PNG</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir d &amp;&amp; cd d\ntouch logo.PNG bia.png\nfor f in *.PNG; do echo mv -- \"$f\" \"${f%.PNG}.png\"; done\nls *.PNG</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 0.1 Predict the output 2\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print in bash?Đoạn lệnh sau chạy trong bash sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nmv -- logo.PNG logo.png\nlogo.PNG\n\nThe glob matches logo.PNG. Removing the .PNG suffix and adding .png gives logo.png. echo prints the command without renaming the file.\n\nMẫu `*.PNG` phân biệt chữ hoa/thường nên chỉ khớp `logo.PNG`, bỏ qua `bia.png`. `${f%.PNG}` cắt bỏ đuôi `.PNG` ở cuối để ghép thành `logo.png`. Vì vòng lặp có `echo` ở đầu nên đây chỉ là chạy thử (dry run): `mv` chưa hề chạy thật, tệp `logo.PNG` vẫn còn nguyên nên `ls *.PNG` in ra `logo.PNG`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>mv -- logo.PNG logo.png\nlogo.PNG</pre><p>The glob matches logo.PNG. Removing the .PNG suffix and adding .png gives logo.png. echo prints the command without renaming the file.</p>",
+      "solutionExplanationHtmlVi": "<pre>mv -- logo.PNG logo.png\nlogo.PNG</pre><p>Mẫu <code>*.PNG</code> phân biệt chữ hoa/thường nên chỉ khớp <code>logo.PNG</code>, bỏ qua <code>bia.png</code>. <code>${f%.PNG}</code> cắt bỏ đuôi <code>.PNG</code> ở cuối để ghép thành <code>logo.png</code>. Vì vòng lặp có <code>echo</code> ở đầu nên đây chỉ là chạy thử (dry run): <code>mv</code> chưa hề chạy thật, tệp <code>logo.PNG</code> vẫn còn nguyên nên <code>ls *.PNG</code> in ra <code>logo.PNG</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print in bash?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau chạy trong bash sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>mv -- logo.PNG logo.png</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>mv -- logo.PNG logo.png\nlogo.PNG</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>mv -- logo.PNG logo.PNG.png\nlogo.PNG</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>mv -- logo.PNG logo.png\nmv -- bia.png bia.png.png\nlogo.PNG</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The glob matches logo.PNG. Removing the .PNG suffix and adding .png gives logo.png. echo prints the command without renaming the file.</p><p><i>VI: Mẫu <code>*.PNG</code> phân biệt chữ hoa/thường nên chỉ khớp <code>logo.PNG</code>, bỏ qua <code>bia.png</code>. <code>${f%.PNG}</code> cắt bỏ đuôi <code>.PNG</code> ở cuối để ghép thành <code>logo.png</code>. Vì vòng lặp có <code>echo</code> ở đầu nên đây chỉ là chạy thử (dry run): <code>mv</code> chưa hề chạy thật, tệp <code>logo.PNG</code> vẫn còn nguyên nên <code>ls *.PNG</code> in ra <code>logo.PNG</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 0.1 Count order log files with a pipe",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-0-1-gioi-thieu-lo-trinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-count-order-log-files-with-a-pipe.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p don-hang\ntouch don-hang/don-01.log don-hang/don-02.log don-hang/don-03.log\ntouch don-hang/don-04.log don-hang/don-05.log don-hang/don-06.log\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <code>don-hang</code> directory contains exported order log files.<br><br>Connect <code>ls</code> and <code>wc -l</code> using a pipe <code>|</code> to count how many files are inside <code>don-hang</code>, and write that number into <code>so-luong.txt</code> in the current directory.<br><br>Quick reminder: append <code>&gt; so-luong.txt</code> to the end of your command to save its output to a file. Do not modify or delete any files inside <code>don-hang</code>.</p><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-count-order-log-files-with-a-pipe.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1kICJkb24taGFuZyIgXTsgdGhlbgogIGVjaG8gIlRoxrAgbeG7pWMgZG9uLWhhbmcgYuG7iyBt4bqldCBob+G6t2MgxJHDoyDEkeG7lWkgdMOqbi4iCiAgZXJyPTEKZWxzZQogIGFjdHVhbD0kKGxzIGRvbi1oYW5nIHwgd2MgLWwgfCB0ciAtZCAnICcpCiAgaWYgWyAiJGFjdHVhbCIgIT0gIjYiIF07IHRoZW4KICAgIGVjaG8gIlPhu5EgbMaw4bujbmcgdOG7h3AgdHJvbmcgdGjGsCBt4bulYyBkb24taGFuZyDEkcOjIGLhu4sgdGhheSDEkeG7lWkuIgogICAgZXJyPTEKICBmaQpmaQppZiBbICEgLWYgInNvLWx1b25nLnR4dCIgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCBzby1sdW9uZy50eHQg4bufIHRoxrAgbeG7pWMgaGnhu4duIHThuqFpLiIKICBlcnI9MQplbHNlCiAgbGluZXM9JCh3YyAtbCA8IHNvLWx1b25nLnR4dCB8IHRyIC1kICcgJykKICB2YWw9JCh0ciAtZCAnIFx0XHJcbicgPCBzby1sdW9uZy50eHQpCiAgaWYgWyAiJGxpbmVzIiAtZ3QgMSBdIHx8IFsgIiR2YWwiICE9ICI2IiBdOyB0aGVuCiAgICBlY2hvICJO4buZaSBkdW5nIHNvLWx1b25nLnR4dCBjaMawYSBwaOG6o2kgbMOgIGNvbiBz4buRIMSR4bq/bSDEkcO6bmcgc+G7kSB04buHcCB0cm9uZyBkb24taGFuZy4iCiAgICBlcnI9MQogIGZpCmZpCmV4aXQgIiRlcnIi' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-count-order-log-files-with-a-pipe.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p don-hang\ntouch don-hang/don-01.log don-hang/don-02.log don-hang/don-03.log\ntouch don-hang/don-04.log don-hang/don-05.log don-hang/don-06.log\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục <code>don-hang</code> chứa các tệp log đơn hàng vừa được xuất ra.<br><br>Hãy ghép lệnh <code>ls</code> và <code>wc -l</code> bằng ống dẫn (pipe) <code>|</code> để đếm xem trong <code>don-hang</code> có bao nhiêu tệp, rồi ghi con số đó vào tệp <code>so-luong.txt</code> ở thư mục hiện tại.<br><br>Nhắc nhanh: thêm <code>&gt; so-luong.txt</code> vào cuối lệnh để ghi kết quả vào tệp. Không sửa hay xoá tệp nào bên trong <code>don-hang</code>.</p><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-count-order-log-files-with-a-pipe.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1kICJkb24taGFuZyIgXTsgdGhlbgogIGVjaG8gIlRoxrAgbeG7pWMgZG9uLWhhbmcgYuG7iyBt4bqldCBob+G6t2MgxJHDoyDEkeG7lWkgdMOqbi4iCiAgZXJyPTEKZWxzZQogIGFjdHVhbD0kKGxzIGRvbi1oYW5nIHwgd2MgLWwgfCB0ciAtZCAnICcpCiAgaWYgWyAiJGFjdHVhbCIgIT0gIjYiIF07IHRoZW4KICAgIGVjaG8gIlPhu5EgbMaw4bujbmcgdOG7h3AgdHJvbmcgdGjGsCBt4bulYyBkb24taGFuZyDEkcOjIGLhu4sgdGhheSDEkeG7lWkuIgogICAgZXJyPTEKICBmaQpmaQppZiBbICEgLWYgInNvLWx1b25nLnR4dCIgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCBzby1sdW9uZy50eHQg4bufIHRoxrAgbeG7pWMgaGnhu4duIHThuqFpLiIKICBlcnI9MQplbHNlCiAgbGluZXM9JCh3YyAtbCA8IHNvLWx1b25nLnR4dCB8IHRyIC1kICcgJykKICB2YWw9JCh0ciAtZCAnIFx0XHJcbicgPCBzby1sdW9uZy50eHQpCiAgaWYgWyAiJGxpbmVzIiAtZ3QgMSBdIHx8IFsgIiR2YWwiICE9ICI2IiBdOyB0aGVuCiAgICBlY2hvICJO4buZaSBkdW5nIHNvLWx1b25nLnR4dCBjaMawYSBwaOG6o2kgbMOgIGNvbiBz4buRIMSR4bq/bSDEkcO6bmcgc+G7kSB04buHcCB0cm9uZyBkb24taGFuZy4iCiAgICBlcnI9MQogIGZpCmZpCmV4aXQgIiRlcnIi' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Pipe ls don-hang into wc -l.|||Liệt kê tệp trong một thư mục con bằng `ls don-hang`, sau đó nối kết quả qua `|` vào `wc -l`.",
+        "Save the count with > so-luong.txt.|||Gộp thành một dòng: `ls don-hang | wc -l > so-luong.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-count-order-log-files-with-a-pipe.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p don-hang\ntouch don-hang/don-01.log don-hang/don-02.log don-hang/don-03.log\ntouch don-hang/don-04.log don-hang/don-05.log don-hang/don-06.log\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-count-order-log-files-with-a-pipe.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1kICJkb24taGFuZyIgXTsgdGhlbgogIGVjaG8gIlRoxrAgbeG7pWMgZG9uLWhhbmcgYuG7iyBt4bqldCBob+G6t2MgxJHDoyDEkeG7lWkgdMOqbi4iCiAgZXJyPTEKZWxzZQogIGFjdHVhbD0kKGxzIGRvbi1oYW5nIHwgd2MgLWwgfCB0ciAtZCAnICcpCiAgaWYgWyAiJGFjdHVhbCIgIT0gIjYiIF07IHRoZW4KICAgIGVjaG8gIlPhu5EgbMaw4bujbmcgdOG7h3AgdHJvbmcgdGjGsCBt4bulYyBkb24taGFuZyDEkcOjIGLhu4sgdGhheSDEkeG7lWkuIgogICAgZXJyPTEKICBmaQpmaQppZiBbICEgLWYgInNvLWx1b25nLnR4dCIgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCBzby1sdW9uZy50eHQg4bufIHRoxrAgbeG7pWMgaGnhu4duIHThuqFpLiIKICBlcnI9MQplbHNlCiAgbGluZXM9JCh3YyAtbCA8IHNvLWx1b25nLnR4dCB8IHRyIC1kICcgJykKICB2YWw9JCh0ciAtZCAnIFx0XHJcbicgPCBzby1sdW9uZy50eHQpCiAgaWYgWyAiJGxpbmVzIiAtZ3QgMSBdIHx8IFsgIiR2YWwiICE9ICI2IiBdOyB0aGVuCiAgICBlY2hvICJO4buZaSBkdW5nIHNvLWx1b25nLnR4dCBjaMawYSBwaOG6o2kgbMOgIGNvbiBz4buRIMSR4bq/bSDEkcO6bmcgc+G7kSB04buHcCB0cm9uZyBkb24taGFuZy4iCiAgICBlcnI9MQogIGZpCmZpCmV4aXQgIiRlcnIi' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng ống dẫn (pipe) truyền danh sách tên tệp từ ls sang wc -l để đếm số dòng, rồi ghi vào so-luong.txt\nls don-hang | wc -l > so-luong.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Piped ls prints one name per line. wc -l counts lines. Omitting don-hang counts the current folder instead.</p><pre>ls don-hang | wc -l &gt; so-luong.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Ống dẫn <code>|</code> nối đầu ra của <code>ls don-hang</code> (mỗi tên tệp một dòng khi đưa vào ống dẫn) sang đầu vào của <code>wc -l</code> để đếm tổng số dòng, tức tổng số tệp. Thêm <code>&gt; so-luong.txt</code> chuyển hướng kết quả đó vào tệp thay vì in ra màn hình. Lỗi hay gặp là quên <code>| wc -l</code> hoặc quên truyền tên thư mục <code>don-hang</code> cho <code>ls</code> (khiến đếm nhầm thư mục hiện tại).</p><pre># Dùng ống dẫn (pipe) truyền danh sách tên tệp từ ls sang wc -l để đếm số dòng, rồi ghi vào so-luong.txt\nls don-hang | wc -l &gt; so-luong.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 0.1 Predict the output 3",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-0-1-gioi-thieu-lo-trinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir d &amp;&amp; cd d\ntouch bia.png\nfor f in *.JPG; do echo \"[$f]\"; done</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir d &amp;&amp; cd d\ntouch bia.png\nfor f in *.JPG; do echo \"[$f]\"; done</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 0.1 Predict the output 3\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print in bash?Đoạn lệnh sau chạy trong bash sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n[*.JPG]\n\nBash leaves an unmatched glob unchanged by default. The loop runs once with the literal pattern *.JPG.\n\nTrong bash, khi một mẫu glob như `*.JPG` không khớp với tệp nào, shell không báo lỗi như `zsh` mà lặng lẽ giữ nguyên chuỗi `*.JPG` truyền vào vòng lặp. Do đó vòng lặp chạy một lần với `f` mang giá trị `*.JPG` và in ra `[*.JPG]`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>[*.JPG]</pre><p>Bash leaves an unmatched glob unchanged by default. The loop runs once with the literal pattern *.JPG.</p>",
+      "solutionExplanationHtmlVi": "<pre>[*.JPG]</pre><p>Trong bash, khi một mẫu glob như <code>*.JPG</code> không khớp với tệp nào, shell không báo lỗi như <code>zsh</code> mà lặng lẽ giữ nguyên chuỗi <code>*.JPG</code> truyền vào vòng lặp. Do đó vòng lặp chạy một lần với <code>f</code> mang giá trị <code>*.JPG</code> và in ra <code>[*.JPG]</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print in bash?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau chạy trong bash sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>no matches found: *.JPG</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>[]</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>[*.JPG]</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>[bia.png]</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Bash leaves an unmatched glob unchanged by default. The loop runs once with the literal pattern *.JPG.</p><p><i>VI: Trong bash, khi một mẫu glob như <code>*.JPG</code> không khớp với tệp nào, shell không báo lỗi như <code>zsh</code> mà lặng lẽ giữ nguyên chuỗi <code>*.JPG</code> truyền vào vòng lặp. Do đó vòng lặp chạy một lần với <code>f</code> mang giá trị <code>*.JPG</code> và in ra <code>[*.JPG]</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 0.1 Normalize uppercase image extensions with spaces for a web server",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-0-1-gioi-thieu-lo-trinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-normalize-uppercase-image-extensions.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p anh-web\nprintf '%s\\n' \"noi-dung-bia-1\" &gt; \"anh-web/Anh bia 1.PNG\"\nprintf '%s\\n' \"noi-dung-bia-2\" &gt; \"anh-web/Anh bia 2.PNG\"\nprintf '%s\\n' \"noi-dung-logo\" &gt; \"anh-web/logo.PNG\"\nprintf '%s\\n' \"noi-dung-icon\" &gt; \"anh-web/icon.png\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <code>anh-web</code> directory contains 4 screenshot files:<br>- <code>Anh bia 1.PNG</code><br>- <code>Anh bia 2.PNG</code><br>- <code>logo.PNG</code><br>- <code>icon.png</code><br><br>A Linux web server is case-sensitive, so <code>logo.PNG</code> and <code>logo.png</code> are treated as two different files.<br><br>Do two things:<br>1. Use <code>mv</code> to rename the 3 uppercase <code>.PNG</code> files in <code>anh-web</code> to lowercase <code>.png</code> (keep the names, spaces, and file contents intact; leave <code>icon.png</code> untouched).<br>2. Count the total number of files in <code>anh-web</code> using <code>ls</code> and <code>wc -l</code>, and save that number to <code>kiem-dem.txt</code> in the current directory to verify no file was lost (append <code>&gt; kiem-dem.txt</code> to your counting command).</p><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-normalize-uppercase-image-extensions.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1kICJhbmgtd2ViIiBdOyB0aGVuCiAgZWNobyAiVGjGsCBt4bulYyBhbmgtd2ViIGtow7RuZyB04buTbiB04bqhaS4iCiAgZXhpdCAxCmZpCmxpc3Rpbmc9JChscyBhbmgtd2ViKQppZiBwcmludGYgJyVzXG4nICIkbGlzdGluZyIgfCBncmVwIC1xICdcLlBORyQnOyB0aGVuCiAgZWNobyAiVuG6q24gY8OybiB04buHcCBtYW5nIMSRdcO0aSAuUE5HIHZp4bq/dCBob2EgdHJvbmcgYW5oLXdlYi4iCiAgZXJyPTEKZmkKZm9yIGYgaW4gIkFuaCBiaWEgMS5wbmciICJBbmggYmlhIDIucG5nIiAibG9nby5wbmciICJpY29uLnBuZyI7IGRvCiAgaWYgISBwcmludGYgJyVzXG4nICIkbGlzdGluZyIgfCBncmVwIC1GeHEgLWUgIiRmIjsgdGhlbgogICAgZWNobyAiVGhp4bq/dSB04buHcCDhuqNuaCDEkcO6bmcgdMOqbiBzYXUga2hpIGNodeG6qW4gaG/DoSB0cm9uZyBhbmgtd2ViLiIKICAgIGVycj0xCiAgICBicmVhawogIGZpCmRvbmUKY291bnQ9JChscyBhbmgtd2ViIHwgd2MgLWwgfCB0ciAtZCAnICcpCmlmIFsgIiRjb3VudCIgIT0gIjQiIF07IHRoZW4KICBlY2hvICJU4buVbmcgc+G7kSB04buHcCB0cm9uZyBhbmgtd2ViIGtow7RuZyBraOG7m3Agc+G7kSB04buHcCBiYW4gxJHhuqd1LiIKICBlcnI9MQpmaQppZiBbICIkZXJyIiA9ICIwIiBdOyB0aGVuCiAgaWYgWyAiJChjYXQgImFuaC13ZWIvQW5oIGJpYSAxLnBuZyIpIiAhPSAibm9pLWR1bmctYmlhLTEiIF0gfHwgXAogICAgIFsgIiQoY2F0ICJhbmgtd2ViL0FuaCBiaWEgMi5wbmciKSIgIT0gIm5vaS1kdW5nLWJpYS0yIiBdIHx8IFwKICAgICBbICIkKGNhdCAiYW5oLXdlYi9sb2dvLnBuZyIpIiAhPSAibm9pLWR1bmctbG9nbyIgXSB8fCBcCiAgICAgWyAiJChjYXQgImFuaC13ZWIvaWNvbi5wbmciKSIgIT0gIm5vaS1kdW5nLWljb24iIF07IHRoZW4KICAgIGVjaG8gIk7hu5lpIGR1bmcgdOG7h3Ag4bqjbmggdHJvbmcgYW5oLXdlYiDEkcOjIGLhu4sgdGhheSDEkeG7lWkgaG/hurdjIGdoaSDEkcOoLiIKICAgIGVycj0xCiAgZmkKZmkKaWYgWyAhIC1mICJraWVtLWRlbS50eHQiIF07IHRoZW4KICBlY2hvICJDaMawYSB04bqhbyB04buHcCBraWVtLWRlbS50eHQg4bufIHRoxrAgbeG7pWMgaGnhu4duIHThuqFpLiIKICBlcnI9MQplbHNlCiAgdmFsPSQodHIgLWQgJyBcdFxyXG4nIDwga2llbS1kZW0udHh0KQogIGxpbmVzPSQod2MgLWwgPCBraWVtLWRlbS50eHQgfCB0ciAtZCAnICcpCiAgaWYgWyAiJGxpbmVzIiAtZ3QgMSBdIHx8IFsgIiR2YWwiICE9ICI0IiBdOyB0aGVuCiAgICBlY2hvICJO4buZaSBkdW5nIGtpZW0tZGVtLnR4dCBjaMawYSBraOG7m3AgdOG7lW5nIHPhu5EgdOG7h3AgaGnhu4duIGPDsyB0cm9uZyBhbmgtd2ViLiIKICAgIGVycj0xCiAgZmkKZmkKZXhpdCAiJGVyciI=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-normalize-uppercase-image-extensions.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p anh-web\nprintf '%s\\n' \"noi-dung-bia-1\" &gt; \"anh-web/Anh bia 1.PNG\"\nprintf '%s\\n' \"noi-dung-bia-2\" &gt; \"anh-web/Anh bia 2.PNG\"\nprintf '%s\\n' \"noi-dung-logo\" &gt; \"anh-web/logo.PNG\"\nprintf '%s\\n' \"noi-dung-icon\" &gt; \"anh-web/icon.png\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục <code>anh-web</code> đang chứa 4 tệp ảnh chụp màn hình:<br>- <code>Anh bia 1.PNG</code><br>- <code>Anh bia 2.PNG</code><br>- <code>logo.PNG</code><br>- <code>icon.png</code><br><br>Máy chủ web chạy Linux phân biệt chữ hoa và chữ thường nên <code>logo.PNG</code> và <code>logo.png</code> bị coi là hai tệp khác nhau.<br><br>Hãy thực hiện hai việc:<br>1. Dùng <code>mv</code> đổi tên 3 tệp đuôi <code>.PNG</code> viết hoa trong <code>anh-web</code> sang đuôi <code>.png</code> viết thường (giữ nguyên tên, dấu cách và nội dung tệp; giữ nguyên <code>icon.png</code>).<br>2. Đếm lại tổng số tệp trong <code>anh-web</code> bằng <code>ls</code> và <code>wc -l</code>, rồi ghi con số đó vào tệp <code>kiem-dem.txt</code> ở thư mục hiện tại để xác nhận không mất tệp nào (thêm <code>&gt; kiem-dem.txt</code> vào cuối lệnh đếm).</p><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-normalize-uppercase-image-extensions.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1kICJhbmgtd2ViIiBdOyB0aGVuCiAgZWNobyAiVGjGsCBt4bulYyBhbmgtd2ViIGtow7RuZyB04buTbiB04bqhaS4iCiAgZXhpdCAxCmZpCmxpc3Rpbmc9JChscyBhbmgtd2ViKQppZiBwcmludGYgJyVzXG4nICIkbGlzdGluZyIgfCBncmVwIC1xICdcLlBORyQnOyB0aGVuCiAgZWNobyAiVuG6q24gY8OybiB04buHcCBtYW5nIMSRdcO0aSAuUE5HIHZp4bq/dCBob2EgdHJvbmcgYW5oLXdlYi4iCiAgZXJyPTEKZmkKZm9yIGYgaW4gIkFuaCBiaWEgMS5wbmciICJBbmggYmlhIDIucG5nIiAibG9nby5wbmciICJpY29uLnBuZyI7IGRvCiAgaWYgISBwcmludGYgJyVzXG4nICIkbGlzdGluZyIgfCBncmVwIC1GeHEgLWUgIiRmIjsgdGhlbgogICAgZWNobyAiVGhp4bq/dSB04buHcCDhuqNuaCDEkcO6bmcgdMOqbiBzYXUga2hpIGNodeG6qW4gaG/DoSB0cm9uZyBhbmgtd2ViLiIKICAgIGVycj0xCiAgICBicmVhawogIGZpCmRvbmUKY291bnQ9JChscyBhbmgtd2ViIHwgd2MgLWwgfCB0ciAtZCAnICcpCmlmIFsgIiRjb3VudCIgIT0gIjQiIF07IHRoZW4KICBlY2hvICJU4buVbmcgc+G7kSB04buHcCB0cm9uZyBhbmgtd2ViIGtow7RuZyBraOG7m3Agc+G7kSB04buHcCBiYW4gxJHhuqd1LiIKICBlcnI9MQpmaQppZiBbICIkZXJyIiA9ICIwIiBdOyB0aGVuCiAgaWYgWyAiJChjYXQgImFuaC13ZWIvQW5oIGJpYSAxLnBuZyIpIiAhPSAibm9pLWR1bmctYmlhLTEiIF0gfHwgXAogICAgIFsgIiQoY2F0ICJhbmgtd2ViL0FuaCBiaWEgMi5wbmciKSIgIT0gIm5vaS1kdW5nLWJpYS0yIiBdIHx8IFwKICAgICBbICIkKGNhdCAiYW5oLXdlYi9sb2dvLnBuZyIpIiAhPSAibm9pLWR1bmctbG9nbyIgXSB8fCBcCiAgICAgWyAiJChjYXQgImFuaC13ZWIvaWNvbi5wbmciKSIgIT0gIm5vaS1kdW5nLWljb24iIF07IHRoZW4KICAgIGVjaG8gIk7hu5lpIGR1bmcgdOG7h3Ag4bqjbmggdHJvbmcgYW5oLXdlYiDEkcOjIGLhu4sgdGhheSDEkeG7lWkgaG/hurdjIGdoaSDEkcOoLiIKICAgIGVycj0xCiAgZmkKZmkKaWYgWyAhIC1mICJraWVtLWRlbS50eHQiIF07IHRoZW4KICBlY2hvICJDaMawYSB04bqhbyB04buHcCBraWVtLWRlbS50eHQg4bufIHRoxrAgbeG7pWMgaGnhu4duIHThuqFpLiIKICBlcnI9MQplbHNlCiAgdmFsPSQodHIgLWQgJyBcdFxyXG4nIDwga2llbS1kZW0udHh0KQogIGxpbmVzPSQod2MgLWwgPCBraWVtLWRlbS50eHQgfCB0ciAtZCAnICcpCiAgaWYgWyAiJGxpbmVzIiAtZ3QgMSBdIHx8IFsgIiR2YWwiICE9ICI0IiBdOyB0aGVuCiAgICBlY2hvICJO4buZaSBkdW5nIGtpZW0tZGVtLnR4dCBjaMawYSBraOG7m3AgdOG7lW5nIHPhu5EgdOG7h3AgaGnhu4duIGPDsyB0cm9uZyBhbmgtd2ViLiIKICAgIGVycj0xCiAgZmkKZmkKZXhpdCAiJGVyciI=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Quote both paths when renaming with mv.|||Với tên tệp có dấu cách, bọc cả đường dẫn cũ và mới trong dấu nháy kép: `mv \"anh-web/Anh bia 1.PNG\" \"anh-web/Anh bia 1.png\"`.",
+        "After all three renames, run ls anh-web | wc -l > kiem-dem.txt.|||Sau khi đổi xong cả 3 tệp, chạy `ls anh-web | wc -l > kiem-dem.txt` để lưu số lượng tệp kiểm chứng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-normalize-uppercase-image-extensions.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p anh-web\nprintf '%s\\n' \"noi-dung-bia-1\" > \"anh-web/Anh bia 1.PNG\"\nprintf '%s\\n' \"noi-dung-bia-2\" > \"anh-web/Anh bia 2.PNG\"\nprintf '%s\\n' \"noi-dung-logo\" > \"anh-web/logo.PNG\"\nprintf '%s\\n' \"noi-dung-icon\" > \"anh-web/icon.png\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-normalize-uppercase-image-extensions.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1kICJhbmgtd2ViIiBdOyB0aGVuCiAgZWNobyAiVGjGsCBt4bulYyBhbmgtd2ViIGtow7RuZyB04buTbiB04bqhaS4iCiAgZXhpdCAxCmZpCmxpc3Rpbmc9JChscyBhbmgtd2ViKQppZiBwcmludGYgJyVzXG4nICIkbGlzdGluZyIgfCBncmVwIC1xICdcLlBORyQnOyB0aGVuCiAgZWNobyAiVuG6q24gY8OybiB04buHcCBtYW5nIMSRdcO0aSAuUE5HIHZp4bq/dCBob2EgdHJvbmcgYW5oLXdlYi4iCiAgZXJyPTEKZmkKZm9yIGYgaW4gIkFuaCBiaWEgMS5wbmciICJBbmggYmlhIDIucG5nIiAibG9nby5wbmciICJpY29uLnBuZyI7IGRvCiAgaWYgISBwcmludGYgJyVzXG4nICIkbGlzdGluZyIgfCBncmVwIC1GeHEgLWUgIiRmIjsgdGhlbgogICAgZWNobyAiVGhp4bq/dSB04buHcCDhuqNuaCDEkcO6bmcgdMOqbiBzYXUga2hpIGNodeG6qW4gaG/DoSB0cm9uZyBhbmgtd2ViLiIKICAgIGVycj0xCiAgICBicmVhawogIGZpCmRvbmUKY291bnQ9JChscyBhbmgtd2ViIHwgd2MgLWwgfCB0ciAtZCAnICcpCmlmIFsgIiRjb3VudCIgIT0gIjQiIF07IHRoZW4KICBlY2hvICJU4buVbmcgc+G7kSB04buHcCB0cm9uZyBhbmgtd2ViIGtow7RuZyBraOG7m3Agc+G7kSB04buHcCBiYW4gxJHhuqd1LiIKICBlcnI9MQpmaQppZiBbICIkZXJyIiA9ICIwIiBdOyB0aGVuCiAgaWYgWyAiJChjYXQgImFuaC13ZWIvQW5oIGJpYSAxLnBuZyIpIiAhPSAibm9pLWR1bmctYmlhLTEiIF0gfHwgXAogICAgIFsgIiQoY2F0ICJhbmgtd2ViL0FuaCBiaWEgMi5wbmciKSIgIT0gIm5vaS1kdW5nLWJpYS0yIiBdIHx8IFwKICAgICBbICIkKGNhdCAiYW5oLXdlYi9sb2dvLnBuZyIpIiAhPSAibm9pLWR1bmctbG9nbyIgXSB8fCBcCiAgICAgWyAiJChjYXQgImFuaC13ZWIvaWNvbi5wbmciKSIgIT0gIm5vaS1kdW5nLWljb24iIF07IHRoZW4KICAgIGVjaG8gIk7hu5lpIGR1bmcgdOG7h3Ag4bqjbmggdHJvbmcgYW5oLXdlYiDEkcOjIGLhu4sgdGhheSDEkeG7lWkgaG/hurdjIGdoaSDEkcOoLiIKICAgIGVycj0xCiAgZmkKZmkKaWYgWyAhIC1mICJraWVtLWRlbS50eHQiIF07IHRoZW4KICBlY2hvICJDaMawYSB04bqhbyB04buHcCBraWVtLWRlbS50eHQg4bufIHRoxrAgbeG7pWMgaGnhu4duIHThuqFpLiIKICBlcnI9MQplbHNlCiAgdmFsPSQodHIgLWQgJyBcdFxyXG4nIDwga2llbS1kZW0udHh0KQogIGxpbmVzPSQod2MgLWwgPCBraWVtLWRlbS50eHQgfCB0ciAtZCAnICcpCiAgaWYgWyAiJGxpbmVzIiAtZ3QgMSBdIHx8IFsgIiR2YWwiICE9ICI0IiBdOyB0aGVuCiAgICBlY2hvICJO4buZaSBkdW5nIGtpZW0tZGVtLnR4dCBjaMawYSBraOG7m3AgdOG7lW5nIHPhu5EgdOG7h3AgaGnhu4duIGPDsyB0cm9uZyBhbmgtd2ViLiIKICAgIGVycj0xCiAgZmkKZmkKZXhpdCAiJGVyciI=' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đổi tên từng tệp .PNG sang .png, bọc nháy kép để không vỡ tên có dấu cách\nmv \"anh-web/Anh bia 1.PNG\" \"anh-web/Anh bia 1.png\"\nmv \"anh-web/Anh bia 2.PNG\" \"anh-web/Anh bia 2.png\"\nmv \"anh-web/logo.PNG\" \"anh-web/logo.png\"\n# Kiểm đếm sau khi đổi tên để chắc chắn không mất tệp nào\nls anh-web | wc -l > kiem-dem.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Quoting gives mv exactly two arguments. Counting afterward helps detect missing or overwritten files.</p><pre>mv \"anh-web/Anh bia 1.PNG\" \"anh-web/Anh bia 1.png\"\nmv \"anh-web/Anh bia 2.PNG\" \"anh-web/Anh bia 2.png\"\nmv \"anh-web/logo.PNG\" \"anh-web/logo.png\"\nls anh-web | wc -l &gt; kiem-dem.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi đổi tên tệp có dấu cách, cả đường dẫn nguồn và đích đều phải bọc trong dấu nháy kép để <code>mv</code> nhận đúng hai tham số thay vì nhiều mảnh rời. Việc đếm lại bằng <code>ls anh-web | wc -l</code> là thói quen quan trọng để chứng minh thao tác đổi tên không làm thất lạc hay ghi đè tệp nào.</p><pre># Đổi tên từng tệp .PNG sang .png, bọc nháy kép để không vỡ tên có dấu cách\nmv \"anh-web/Anh bia 1.PNG\" \"anh-web/Anh bia 1.png\"\nmv \"anh-web/Anh bia 2.PNG\" \"anh-web/Anh bia 2.png\"\nmv \"anh-web/logo.PNG\" \"anh-web/logo.png\"\n# Kiểm đếm sau khi đổi tên để chắc chắn không mất tệp nào\nls anh-web | wc -l &gt; kiem-dem.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 0.1 Rename files starting with a hyphen",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-0-1-gioi-thieu-lo-trinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-rename-files-starting-with-a-hyphen.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '%s\\n' \"anh-banner\" &gt; \"./-banner.PNG\"\nprintf '%s\\n' \"anh-khuyen-mai\" &gt; \"./-khuyen mai.PNG\"\nprintf '%s\\n' \"anh-trang-chu\" &gt; \"./trang-chu.png\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains 3 web image files:<br>- <code>-banner.PNG</code><br>- <code>-khuyen mai.PNG</code><br>- <code>trang-chu.png</code><br><br>The first two files have problematic names starting with a hyphen <code>-</code> and uppercase <code>.PNG</code> extensions. Passing a filename starting with <code>-</code> directly to <code>mv</code> makes it mistake the name for an option flag and fail.<br><br>Use <code>mv</code> with <code>--</code> (end of options) to rename them:<br>- <code>-banner.PNG</code> to <code>banner.png</code><br>- <code>-khuyen mai.PNG</code> to <code>khuyen mai.png</code><br><br>Keep <code>trang-chu.png</code> and all 3 files' contents unchanged.</p><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-rename-files-starting-with-a-hyphen.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKbGlzdGluZz0kKGxzKQppZiBwcmludGYgJyVzXG4nICIkbGlzdGluZyIgfCBncmVwIC1xICdeLSc7IHRoZW4KICBlY2hvICJW4bqrbiBjw7JuIHThu4dwIGLhuq90IMSR4bqndSBi4bqxbmcgZOG6pXUgZ+G6oWNoIG5nYW5nIHRyb25nIHRoxrAgbeG7pWMuIgogIGVycj0xCmZpCmlmIHByaW50ZiAnJXNcbicgIiRsaXN0aW5nIiB8IGdyZXAgLXEgJ1wuUE5HJCc7IHRoZW4KICBlY2hvICJW4bqrbiBjw7JuIHThu4dwIG1hbmcgxJF1w7RpIC5QTkcgdmnhur90IGhvYS4iCiAgZXJyPTEKZmkKZm9yIGYgaW4gImJhbm5lci5wbmciICJraHV5ZW4gbWFpLnBuZyIgInRyYW5nLWNodS5wbmciOyBkbwogIGlmICEgcHJpbnRmICclc1xuJyAiJGxpc3RpbmciIHwgZ3JlcCAtRnhxIC1lICIkZiI7IHRoZW4KICAgIGVjaG8gIlRoaeG6v3UgdOG7h3AgxJHDrWNoIMSRw7puZyB0w6puIHNhdSBraGkgxJHhu5VpIHTDqm4uIgogICAgZXJyPTEKICAgIGJyZWFrCiAgZmkKZG9uZQpjb3VudD0kKGxzIHwgd2MgLWwgfCB0ciAtZCAnICcpCmlmIFsgIiRjb3VudCIgIT0gIjMiIF07IHRoZW4KICBlY2hvICJU4buVbmcgc+G7kSB04buHcCB0cm9uZyB0aMawIG3hu6VjIGtow7RuZyBraOG7m3Agc+G7kSB04buHcCBiYW4gxJHhuqd1LiIKICBlcnI9MQpmaQppZiBbICIkZXJyIiA9ICIwIiBdOyB0aGVuCiAgaWYgWyAiJChjYXQgImJhbm5lci5wbmciKSIgIT0gImFuaC1iYW5uZXIiIF0gfHwgXAogICAgIFsgIiQoY2F0ICJraHV5ZW4gbWFpLnBuZyIpIiAhPSAiYW5oLWtodXllbi1tYWkiIF0gfHwgXAogICAgIFsgIiQoY2F0ICJ0cmFuZy1jaHUucG5nIikiICE9ICJhbmgtdHJhbmctY2h1IiBdOyB0aGVuCiAgICBlY2hvICJO4buZaSBkdW5nIHThu4dwIGLhu4sgdGhheSDEkeG7lWkgaG/hurdjIGtow7RuZyBraOG7m3AgdOG7h3AgZ+G7kWMuIgogICAgZXJyPTEKICBmaQpmaQpleGl0ICIkZXJyIg==' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-rename-files-starting-with-a-hyphen.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '%s\\n' \"anh-banner\" &gt; \"./-banner.PNG\"\nprintf '%s\\n' \"anh-khuyen-mai\" &gt; \"./-khuyen mai.PNG\"\nprintf '%s\\n' \"anh-trang-chu\" &gt; \"./trang-chu.png\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại có 3 tệp ảnh cho máy chủ web:<br>- <code>-banner.PNG</code><br>- <code>-khuyen mai.PNG</code><br>- <code>trang-chu.png</code><br><br>Hai tệp đầu bị đặt tên lỗi với dấu <code>-</code> ở đầu và đuôi <code>.PNG</code> viết hoa. Nếu chạy <code>mv</code> trực tiếp với tên bắt đầu bằng <code>-</code>, lệnh sẽ hiểu nhầm đó là cờ tuỳ chọn (option flag) và báo lỗi.<br><br>Hãy dùng <code>mv</code> kết hợp ký hiệu <code>--</code> (báo hết phần tuỳ chọn) để đổi tên:<br>- <code>-banner.PNG</code> thành <code>banner.png</code><br>- <code>-khuyen mai.PNG</code> thành <code>khuyen mai.png</code><br><br>Giữ nguyên <code>trang-chu.png</code> và nội dung của cả 3 tệp.</p><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-rename-files-starting-with-a-hyphen.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKbGlzdGluZz0kKGxzKQppZiBwcmludGYgJyVzXG4nICIkbGlzdGluZyIgfCBncmVwIC1xICdeLSc7IHRoZW4KICBlY2hvICJW4bqrbiBjw7JuIHThu4dwIGLhuq90IMSR4bqndSBi4bqxbmcgZOG6pXUgZ+G6oWNoIG5nYW5nIHRyb25nIHRoxrAgbeG7pWMuIgogIGVycj0xCmZpCmlmIHByaW50ZiAnJXNcbicgIiRsaXN0aW5nIiB8IGdyZXAgLXEgJ1wuUE5HJCc7IHRoZW4KICBlY2hvICJW4bqrbiBjw7JuIHThu4dwIG1hbmcgxJF1w7RpIC5QTkcgdmnhur90IGhvYS4iCiAgZXJyPTEKZmkKZm9yIGYgaW4gImJhbm5lci5wbmciICJraHV5ZW4gbWFpLnBuZyIgInRyYW5nLWNodS5wbmciOyBkbwogIGlmICEgcHJpbnRmICclc1xuJyAiJGxpc3RpbmciIHwgZ3JlcCAtRnhxIC1lICIkZiI7IHRoZW4KICAgIGVjaG8gIlRoaeG6v3UgdOG7h3AgxJHDrWNoIMSRw7puZyB0w6puIHNhdSBraGkgxJHhu5VpIHTDqm4uIgogICAgZXJyPTEKICAgIGJyZWFrCiAgZmkKZG9uZQpjb3VudD0kKGxzIHwgd2MgLWwgfCB0ciAtZCAnICcpCmlmIFsgIiRjb3VudCIgIT0gIjMiIF07IHRoZW4KICBlY2hvICJU4buVbmcgc+G7kSB04buHcCB0cm9uZyB0aMawIG3hu6VjIGtow7RuZyBraOG7m3Agc+G7kSB04buHcCBiYW4gxJHhuqd1LiIKICBlcnI9MQpmaQppZiBbICIkZXJyIiA9ICIwIiBdOyB0aGVuCiAgaWYgWyAiJChjYXQgImJhbm5lci5wbmciKSIgIT0gImFuaC1iYW5uZXIiIF0gfHwgXAogICAgIFsgIiQoY2F0ICJraHV5ZW4gbWFpLnBuZyIpIiAhPSAiYW5oLWtodXllbi1tYWkiIF0gfHwgXAogICAgIFsgIiQoY2F0ICJ0cmFuZy1jaHUucG5nIikiICE9ICJhbmgtdHJhbmctY2h1IiBdOyB0aGVuCiAgICBlY2hvICJO4buZaSBkdW5nIHThu4dwIGLhu4sgdGhheSDEkeG7lWkgaG/hurdjIGtow7RuZyBraOG7m3AgdOG7h3AgZ+G7kWMuIgogICAgZXJyPTEKICBmaQpmaQpleGl0ICIkZXJyIg==' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Place -- after mv to end option parsing.|||Đặt `--` ngay sau `mv` để mọi tham số phía sau được coi là tên tệp: `mv -- \"-banner.PNG\" \"banner.png\"`.",
+        "Use both -- and quotes for -khuyen mai.PNG.|||Với tệp `-khuyen mai.PNG`, cần dùng cả `--` lẫn dấu nháy kép `\"...\"` vì tên tệp vừa bắt đầu bằng `-` vừa có dấu cách."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-rename-files-starting-with-a-hyphen.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '%s\\n' \"anh-banner\" > \"./-banner.PNG\"\nprintf '%s\\n' \"anh-khuyen-mai\" > \"./-khuyen mai.PNG\"\nprintf '%s\\n' \"anh-trang-chu\" > \"./trang-chu.png\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-rename-files-starting-with-a-hyphen.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKbGlzdGluZz0kKGxzKQppZiBwcmludGYgJyVzXG4nICIkbGlzdGluZyIgfCBncmVwIC1xICdeLSc7IHRoZW4KICBlY2hvICJW4bqrbiBjw7JuIHThu4dwIGLhuq90IMSR4bqndSBi4bqxbmcgZOG6pXUgZ+G6oWNoIG5nYW5nIHRyb25nIHRoxrAgbeG7pWMuIgogIGVycj0xCmZpCmlmIHByaW50ZiAnJXNcbicgIiRsaXN0aW5nIiB8IGdyZXAgLXEgJ1wuUE5HJCc7IHRoZW4KICBlY2hvICJW4bqrbiBjw7JuIHThu4dwIG1hbmcgxJF1w7RpIC5QTkcgdmnhur90IGhvYS4iCiAgZXJyPTEKZmkKZm9yIGYgaW4gImJhbm5lci5wbmciICJraHV5ZW4gbWFpLnBuZyIgInRyYW5nLWNodS5wbmciOyBkbwogIGlmICEgcHJpbnRmICclc1xuJyAiJGxpc3RpbmciIHwgZ3JlcCAtRnhxIC1lICIkZiI7IHRoZW4KICAgIGVjaG8gIlRoaeG6v3UgdOG7h3AgxJHDrWNoIMSRw7puZyB0w6puIHNhdSBraGkgxJHhu5VpIHTDqm4uIgogICAgZXJyPTEKICAgIGJyZWFrCiAgZmkKZG9uZQpjb3VudD0kKGxzIHwgd2MgLWwgfCB0ciAtZCAnICcpCmlmIFsgIiRjb3VudCIgIT0gIjMiIF07IHRoZW4KICBlY2hvICJU4buVbmcgc+G7kSB04buHcCB0cm9uZyB0aMawIG3hu6VjIGtow7RuZyBraOG7m3Agc+G7kSB04buHcCBiYW4gxJHhuqd1LiIKICBlcnI9MQpmaQppZiBbICIkZXJyIiA9ICIwIiBdOyB0aGVuCiAgaWYgWyAiJChjYXQgImJhbm5lci5wbmciKSIgIT0gImFuaC1iYW5uZXIiIF0gfHwgXAogICAgIFsgIiQoY2F0ICJraHV5ZW4gbWFpLnBuZyIpIiAhPSAiYW5oLWtodXllbi1tYWkiIF0gfHwgXAogICAgIFsgIiQoY2F0ICJ0cmFuZy1jaHUucG5nIikiICE9ICJhbmgtdHJhbmctY2h1IiBdOyB0aGVuCiAgICBlY2hvICJO4buZaSBkdW5nIHThu4dwIGLhu4sgdGhheSDEkeG7lWkgaG/hurdjIGtow7RuZyBraOG7m3AgdOG7h3AgZ+G7kWMuIgogICAgZXJyPTEKICBmaQpmaQpleGl0ICIkZXJyIg==' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng -- để báo hết phần tuỳ chọn nên -banner.PNG được coi là tên tệp\nmv -- \"-banner.PNG\" \"banner.png\"\n# Kết hợp -- và dấu nháy kép cho tên tệp vừa bắt đầu bằng - vừa chứa dấu cách\nmv -- \"-khuyen mai.PNG\" \"khuyen mai.png\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A leading hyphen signals an option. Quotes protect spaces, while -- tells mv to treat -banner.PNG as a filename.</p><pre>mv -- \"-banner.PNG\" \"banner.png\"\nmv -- \"-khuyen mai.PNG\" \"khuyen mai.png\"</pre>",
+      "solutionExplanationHtmlVi": "<p>Các công cụ dòng lệnh coi tham số bắt đầu bằng <code>-</code> là tuỳ chọn (như <code>-p</code> hay <code>-l</code>). Ký hiệu <code>--</code> báo rằng đã hết phần tuỳ chọn, mọi thứ đứng sau là tên tệp thuần tuý. Lỗi thường gặp là chỉ bọc dấu nháy kép <code>\"-banner.PNG\"</code> mà quên <code>--</code>: dấu nháy kép bảo vệ dấu cách nhưng không ngăn <code>mv</code> đọc ký tự <code>-</code> ở đầu làm cờ.</p><pre># Dùng -- để báo hết phần tuỳ chọn nên -banner.PNG được coi là tên tệp\nmv -- \"-banner.PNG\" \"banner.png\"\n# Kết hợp -- và dấu nháy kép cho tên tệp vừa bắt đầu bằng - vừa chứa dấu cách\nmv -- \"-khuyen mai.PNG\" \"khuyen mai.png\"</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 0.1 Dry run with echo and save the plan before renaming",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-0-1-gioi-thieu-lo-trinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-dry-run-with-echo-and-save-the-plan-.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p bao-cao\nprintf '%s\\n' \"noi-dung-slide-1\" &gt; \"bao-cao/Slide 1.PNG\"\nprintf '%s\\n' \"noi-dung-slide-2\" &gt; \"bao-cao/Slide 2.PNG\"\nprintf '%s\\n' \"tom-tat-nhom\" &gt; \"bao-cao/tom-tat.txt\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> team has a <code>bao-cao</code> directory containing 3 files:<br>- <code>Slide 1.PNG</code><br>- <code>Slide 2.PNG</code><br>- <code>tom-tat.txt</code><br><br>To avoid mistakes and keep a reviewable record for the team, do a dry run with <code>echo</code> first, then run the actual commands:<br><br>1. Use <code>echo</code> to write the 2 planned rename commands into <code>ke-hoach.txt</code> in the current directory in this exact format:</p><pre>mv -- bao-cao/Slide 1.PNG bao-cao/Slide 1.png\nmv -- bao-cao/Slide 2.PNG bao-cao/Slide 2.png</pre><p>Quick reminder: use <code>&gt; ke-hoach.txt</code> on the first command to create the file, and <code>&gt;&gt; ke-hoach.txt</code> on the second command to append without overwriting the first line.<br>2. After creating <code>ke-hoach.txt</code>, remove <code>echo</code> and run the 2 real rename commands to turn <code>Slide 1.PNG</code> into <code>Slide 1.png</code> and <code>Slide 2.PNG</code> into <code>Slide 2.png</code>. Leave <code>tom-tat.txt</code> untouched.</p><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-dry-run-with-echo-and-save-the-plan-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1mICJrZS1ob2FjaC50eHQiIF07IHRoZW4KICBlY2hvICJDaMawYSBjw7MgdOG7h3AgY2jhuqF5IHRo4butIGtlLWhvYWNoLnR4dCDhu58gdGjGsCBt4bulYyBoaeG7h24gdOG6oWkuIgogIGVycj0xCmVsc2UKICBsaW5lcz0kKHdjIC1sIDwga2UtaG9hY2gudHh0IHwgdHIgLWQgJyAnKQogIGlmIFsgIiRsaW5lcyIgIT0gIjIiIF07IHRoZW4KICAgIGVjaG8gIlThu4dwIGtlLWhvYWNoLnR4dCBjaMawYSBjw7MgxJHDum5nIDIgZMOybmcgbOG7h25oIGNo4bqheSB0aOG7rSAoa2nhu4NtIHRyYSBs4bqhaSA+IHbDoCA+PikuIgogICAgZXJyPTEKICBlbHNlCiAgICBub3JtPSQodHIgLWQgJyInIDwga2UtaG9hY2gudHh0KQogICAgaWYgISBwcmludGYgJyVzXG4nICIkbm9ybSIgfCBncmVwIC1GeHEgLWUgIm12IC0tIGJhby1jYW8vU2xpZGUgMS5QTkcgYmFvLWNhby9TbGlkZSAxLnBuZyI7IHRoZW4KICAgICAgZWNobyAiVOG7h3Aga2UtaG9hY2gudHh0IHRoaeG6v3UgaG/hurdjIHNhaSBkw7JuZyBjaOG6oXkgdGjhu60gY2hvIG3hu5l0IHThu4dwIOG6o25oLiIKICAgICAgZXJyPTEKICAgIGVsaWYgISBwcmludGYgJyVzXG4nICIkbm9ybSIgfCBncmVwIC1GeHEgLWUgIm12IC0tIGJhby1jYW8vU2xpZGUgMi5QTkcgYmFvLWNhby9TbGlkZSAyLnBuZyI7IHRoZW4KICAgICAgZWNobyAiVOG7h3Aga2UtaG9hY2gudHh0IHRoaeG6v3UgaG/hurdjIHNhaSBkw7JuZyBjaOG6oXkgdGjhu60gY2hvIG3hu5l0IHThu4dwIOG6o25oLiIKICAgICAgZXJyPTEKICAgIGZpCiAgZmkKZmkKaWYgWyAhIC1kICJiYW8tY2FvIiBdOyB0aGVuCiAgZWNobyAiVGjGsCBt4bulYyBiYW8tY2FvIGtow7RuZyBjw7JuIHThu5NuIHThuqFpLiIKICBleGl0IDEKZmkKbGlzdGluZz0kKGxzIGJhby1jYW8pCmlmIHByaW50ZiAnJXNcbicgIiRsaXN0aW5nIiB8IGdyZXAgLXEgJ1wuUE5HJCc7IHRoZW4KICBlY2hvICJW4bqrbiBjw7JuIHThu4dwIMSRdcO0aSAuUE5HIHRyb25nIGJhby1jYW8gKG5o4bubIGNo4bqheSB0aOG6rXQgc2F1IGtoaSBjaOG6oXkgdGjhu60gYuG6sW5nIGVjaG8pLiIKICBlcnI9MQpmaQpmb3IgZiBpbiAiU2xpZGUgMS5wbmciICJTbGlkZSAyLnBuZyIgInRvbS10YXQudHh0IjsgZG8KICBpZiAhIHByaW50ZiAnJXNcbicgIiRsaXN0aW5nIiB8IGdyZXAgLUZ4cSAtZSAiJGYiOyB0aGVuCiAgICBlY2hvICJUaGnhur91IHThu4dwIMSRw7puZyB0w6puIHRyb25nIGJhby1jYW8gc2F1IGtoaSDEkeG7lWkgdMOqbi4iCiAgICBlcnI9MQogICAgYnJlYWsKICBmaQpkb25lCmNvdW50PSQobHMgYmFvLWNhbyB8IHdjIC1sIHwgdHIgLWQgJyAnKQppZiBbICIkY291bnQiICE9ICIzIiBdOyB0aGVuCiAgZWNobyAiVOG7lW5nIHPhu5EgdOG7h3AgdHJvbmcgYmFvLWNhbyBraMO0bmcga2jhu5twIHPhu5EgdOG7h3AgYmFuIMSR4bqndS4iCiAgZXJyPTEKZmkKaWYgWyAiJGVyciIgPSAiMCIgXTsgdGhlbgogIGlmIFsgIiQoY2F0ICJiYW8tY2FvL1NsaWRlIDEucG5nIikiICE9ICJub2ktZHVuZy1zbGlkZS0xIiBdIHx8IFwKICAgICBbICIkKGNhdCAiYmFvLWNhby9TbGlkZSAyLnBuZyIpIiAhPSAibm9pLWR1bmctc2xpZGUtMiIgXSB8fCBcCiAgICAgWyAiJChjYXQgImJhby1jYW8vdG9tLXRhdC50eHQiKSIgIT0gInRvbS10YXQtbmhvbSIgXTsgdGhlbgogICAgZWNobyAiTuG7mWkgZHVuZyB04buHcCB0cm9uZyBiYW8tY2FvIMSRw6MgYuG7iyB0aGF5IMSR4buVaS4iCiAgICBlcnI9MQogIGZpCmZpCmV4aXQgIiRlcnIi' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-dry-run-with-echo-and-save-the-plan-.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p bao-cao\nprintf '%s\\n' \"noi-dung-slide-1\" &gt; \"bao-cao/Slide 1.PNG\"\nprintf '%s\\n' \"noi-dung-slide-2\" &gt; \"bao-cao/Slide 2.PNG\"\nprintf '%s\\n' \"tom-tat-nhom\" &gt; \"bao-cao/tom-tat.txt\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm <b>LabFlow</b> có thư mục <code>bao-cao</code> chứa 3 tệp:<br>- <code>Slide 1.PNG</code><br>- <code>Slide 2.PNG</code><br>- <code>tom-tat.txt</code><br><br>Để tránh làm hỏng nhầm tệp và lưu lại bằng chứng cho nhóm duyệt, bạn cần chạy thử (dry run) bằng <code>echo</code> trước, rồi mới chạy thật:<br><br>1. Dùng <code>echo</code> để ghi đúng 2 dòng lệnh dự định chạy vào tệp <code>ke-hoach.txt</code> ở thư mục hiện tại, theo đúng định dạng:</p><pre>mv -- bao-cao/Slide 1.PNG bao-cao/Slide 1.png\nmv -- bao-cao/Slide 2.PNG bao-cao/Slide 2.png</pre><p>Nhắc nhanh: dùng <code>&gt; ke-hoach.txt</code> ở lệnh đầu để tạo tệp, và <code>&gt;&gt; ke-hoach.txt</code> ở lệnh thứ hai để nối thêm dòng mới mà không ghi đè dòng trước.<br>2. Sau khi đã có <code>ke-hoach.txt</code>, bỏ <code>echo</code> để chạy thật 2 lệnh đổi tên <code>Slide 1.PNG</code> thành <code>Slide 1.png</code> và <code>Slide 2.PNG</code> thành <code>Slide 2.png</code>. Giữ nguyên <code>tom-tat.txt</code>.</p><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-dry-run-with-echo-and-save-the-plan-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1mICJrZS1ob2FjaC50eHQiIF07IHRoZW4KICBlY2hvICJDaMawYSBjw7MgdOG7h3AgY2jhuqF5IHRo4butIGtlLWhvYWNoLnR4dCDhu58gdGjGsCBt4bulYyBoaeG7h24gdOG6oWkuIgogIGVycj0xCmVsc2UKICBsaW5lcz0kKHdjIC1sIDwga2UtaG9hY2gudHh0IHwgdHIgLWQgJyAnKQogIGlmIFsgIiRsaW5lcyIgIT0gIjIiIF07IHRoZW4KICAgIGVjaG8gIlThu4dwIGtlLWhvYWNoLnR4dCBjaMawYSBjw7MgxJHDum5nIDIgZMOybmcgbOG7h25oIGNo4bqheSB0aOG7rSAoa2nhu4NtIHRyYSBs4bqhaSA+IHbDoCA+PikuIgogICAgZXJyPTEKICBlbHNlCiAgICBub3JtPSQodHIgLWQgJyInIDwga2UtaG9hY2gudHh0KQogICAgaWYgISBwcmludGYgJyVzXG4nICIkbm9ybSIgfCBncmVwIC1GeHEgLWUgIm12IC0tIGJhby1jYW8vU2xpZGUgMS5QTkcgYmFvLWNhby9TbGlkZSAxLnBuZyI7IHRoZW4KICAgICAgZWNobyAiVOG7h3Aga2UtaG9hY2gudHh0IHRoaeG6v3UgaG/hurdjIHNhaSBkw7JuZyBjaOG6oXkgdGjhu60gY2hvIG3hu5l0IHThu4dwIOG6o25oLiIKICAgICAgZXJyPTEKICAgIGVsaWYgISBwcmludGYgJyVzXG4nICIkbm9ybSIgfCBncmVwIC1GeHEgLWUgIm12IC0tIGJhby1jYW8vU2xpZGUgMi5QTkcgYmFvLWNhby9TbGlkZSAyLnBuZyI7IHRoZW4KICAgICAgZWNobyAiVOG7h3Aga2UtaG9hY2gudHh0IHRoaeG6v3UgaG/hurdjIHNhaSBkw7JuZyBjaOG6oXkgdGjhu60gY2hvIG3hu5l0IHThu4dwIOG6o25oLiIKICAgICAgZXJyPTEKICAgIGZpCiAgZmkKZmkKaWYgWyAhIC1kICJiYW8tY2FvIiBdOyB0aGVuCiAgZWNobyAiVGjGsCBt4bulYyBiYW8tY2FvIGtow7RuZyBjw7JuIHThu5NuIHThuqFpLiIKICBleGl0IDEKZmkKbGlzdGluZz0kKGxzIGJhby1jYW8pCmlmIHByaW50ZiAnJXNcbicgIiRsaXN0aW5nIiB8IGdyZXAgLXEgJ1wuUE5HJCc7IHRoZW4KICBlY2hvICJW4bqrbiBjw7JuIHThu4dwIMSRdcO0aSAuUE5HIHRyb25nIGJhby1jYW8gKG5o4bubIGNo4bqheSB0aOG6rXQgc2F1IGtoaSBjaOG6oXkgdGjhu60gYuG6sW5nIGVjaG8pLiIKICBlcnI9MQpmaQpmb3IgZiBpbiAiU2xpZGUgMS5wbmciICJTbGlkZSAyLnBuZyIgInRvbS10YXQudHh0IjsgZG8KICBpZiAhIHByaW50ZiAnJXNcbicgIiRsaXN0aW5nIiB8IGdyZXAgLUZ4cSAtZSAiJGYiOyB0aGVuCiAgICBlY2hvICJUaGnhur91IHThu4dwIMSRw7puZyB0w6puIHRyb25nIGJhby1jYW8gc2F1IGtoaSDEkeG7lWkgdMOqbi4iCiAgICBlcnI9MQogICAgYnJlYWsKICBmaQpkb25lCmNvdW50PSQobHMgYmFvLWNhbyB8IHdjIC1sIHwgdHIgLWQgJyAnKQppZiBbICIkY291bnQiICE9ICIzIiBdOyB0aGVuCiAgZWNobyAiVOG7lW5nIHPhu5EgdOG7h3AgdHJvbmcgYmFvLWNhbyBraMO0bmcga2jhu5twIHPhu5EgdOG7h3AgYmFuIMSR4bqndS4iCiAgZXJyPTEKZmkKaWYgWyAiJGVyciIgPSAiMCIgXTsgdGhlbgogIGlmIFsgIiQoY2F0ICJiYW8tY2FvL1NsaWRlIDEucG5nIikiICE9ICJub2ktZHVuZy1zbGlkZS0xIiBdIHx8IFwKICAgICBbICIkKGNhdCAiYmFvLWNhby9TbGlkZSAyLnBuZyIpIiAhPSAibm9pLWR1bmctc2xpZGUtMiIgXSB8fCBcCiAgICAgWyAiJChjYXQgImJhby1jYW8vdG9tLXRhdC50eHQiKSIgIT0gInRvbS10YXQtbmhvbSIgXTsgdGhlbgogICAgZWNobyAiTuG7mWkgZHVuZyB04buHcCB0cm9uZyBiYW8tY2FvIMSRw6MgYuG7iyB0aGF5IMSR4buVaS4iCiAgICBlcnI9MQogIGZpCmZpCmV4aXQgIiRlcnIi' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Write the first preview with echo mv -- \"bao-cao/Slide 1.PNG\" \"bao-cao/Slide 1.png\" > ke-hoach.txt.|||Ghi dòng chạy thử đầu tiên bằng `echo mv -- \"bao-cao/Slide 1.PNG\" \"bao-cao/Slide 1.png\" > ke-hoach.txt`, và dòng thứ hai dùng `>> ke-hoach.txt`.",
+        "Append the second with >>. Remove echo and redirection for the actual rename.|||Khi chạy thật, bỏ `echo` và phần chuyển hướng ra tệp, giữ nguyên dấu nháy kép quanh hai đường dẫn có dấu cách."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-dry-run-with-echo-and-save-the-plan-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p bao-cao\nprintf '%s\\n' \"noi-dung-slide-1\" > \"bao-cao/Slide 1.PNG\"\nprintf '%s\\n' \"noi-dung-slide-2\" > \"bao-cao/Slide 2.PNG\"\nprintf '%s\\n' \"tom-tat-nhom\" > \"bao-cao/tom-tat.txt\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-dry-run-with-echo-and-save-the-plan-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1mICJrZS1ob2FjaC50eHQiIF07IHRoZW4KICBlY2hvICJDaMawYSBjw7MgdOG7h3AgY2jhuqF5IHRo4butIGtlLWhvYWNoLnR4dCDhu58gdGjGsCBt4bulYyBoaeG7h24gdOG6oWkuIgogIGVycj0xCmVsc2UKICBsaW5lcz0kKHdjIC1sIDwga2UtaG9hY2gudHh0IHwgdHIgLWQgJyAnKQogIGlmIFsgIiRsaW5lcyIgIT0gIjIiIF07IHRoZW4KICAgIGVjaG8gIlThu4dwIGtlLWhvYWNoLnR4dCBjaMawYSBjw7MgxJHDum5nIDIgZMOybmcgbOG7h25oIGNo4bqheSB0aOG7rSAoa2nhu4NtIHRyYSBs4bqhaSA+IHbDoCA+PikuIgogICAgZXJyPTEKICBlbHNlCiAgICBub3JtPSQodHIgLWQgJyInIDwga2UtaG9hY2gudHh0KQogICAgaWYgISBwcmludGYgJyVzXG4nICIkbm9ybSIgfCBncmVwIC1GeHEgLWUgIm12IC0tIGJhby1jYW8vU2xpZGUgMS5QTkcgYmFvLWNhby9TbGlkZSAxLnBuZyI7IHRoZW4KICAgICAgZWNobyAiVOG7h3Aga2UtaG9hY2gudHh0IHRoaeG6v3UgaG/hurdjIHNhaSBkw7JuZyBjaOG6oXkgdGjhu60gY2hvIG3hu5l0IHThu4dwIOG6o25oLiIKICAgICAgZXJyPTEKICAgIGVsaWYgISBwcmludGYgJyVzXG4nICIkbm9ybSIgfCBncmVwIC1GeHEgLWUgIm12IC0tIGJhby1jYW8vU2xpZGUgMi5QTkcgYmFvLWNhby9TbGlkZSAyLnBuZyI7IHRoZW4KICAgICAgZWNobyAiVOG7h3Aga2UtaG9hY2gudHh0IHRoaeG6v3UgaG/hurdjIHNhaSBkw7JuZyBjaOG6oXkgdGjhu60gY2hvIG3hu5l0IHThu4dwIOG6o25oLiIKICAgICAgZXJyPTEKICAgIGZpCiAgZmkKZmkKaWYgWyAhIC1kICJiYW8tY2FvIiBdOyB0aGVuCiAgZWNobyAiVGjGsCBt4bulYyBiYW8tY2FvIGtow7RuZyBjw7JuIHThu5NuIHThuqFpLiIKICBleGl0IDEKZmkKbGlzdGluZz0kKGxzIGJhby1jYW8pCmlmIHByaW50ZiAnJXNcbicgIiRsaXN0aW5nIiB8IGdyZXAgLXEgJ1wuUE5HJCc7IHRoZW4KICBlY2hvICJW4bqrbiBjw7JuIHThu4dwIMSRdcO0aSAuUE5HIHRyb25nIGJhby1jYW8gKG5o4bubIGNo4bqheSB0aOG6rXQgc2F1IGtoaSBjaOG6oXkgdGjhu60gYuG6sW5nIGVjaG8pLiIKICBlcnI9MQpmaQpmb3IgZiBpbiAiU2xpZGUgMS5wbmciICJTbGlkZSAyLnBuZyIgInRvbS10YXQudHh0IjsgZG8KICBpZiAhIHByaW50ZiAnJXNcbicgIiRsaXN0aW5nIiB8IGdyZXAgLUZ4cSAtZSAiJGYiOyB0aGVuCiAgICBlY2hvICJUaGnhur91IHThu4dwIMSRw7puZyB0w6puIHRyb25nIGJhby1jYW8gc2F1IGtoaSDEkeG7lWkgdMOqbi4iCiAgICBlcnI9MQogICAgYnJlYWsKICBmaQpkb25lCmNvdW50PSQobHMgYmFvLWNhbyB8IHdjIC1sIHwgdHIgLWQgJyAnKQppZiBbICIkY291bnQiICE9ICIzIiBdOyB0aGVuCiAgZWNobyAiVOG7lW5nIHPhu5EgdOG7h3AgdHJvbmcgYmFvLWNhbyBraMO0bmcga2jhu5twIHPhu5EgdOG7h3AgYmFuIMSR4bqndS4iCiAgZXJyPTEKZmkKaWYgWyAiJGVyciIgPSAiMCIgXTsgdGhlbgogIGlmIFsgIiQoY2F0ICJiYW8tY2FvL1NsaWRlIDEucG5nIikiICE9ICJub2ktZHVuZy1zbGlkZS0xIiBdIHx8IFwKICAgICBbICIkKGNhdCAiYmFvLWNhby9TbGlkZSAyLnBuZyIpIiAhPSAibm9pLWR1bmctc2xpZGUtMiIgXSB8fCBcCiAgICAgWyAiJChjYXQgImJhby1jYW8vdG9tLXRhdC50eHQiKSIgIT0gInRvbS10YXQtbmhvbSIgXTsgdGhlbgogICAgZWNobyAiTuG7mWkgZHVuZyB04buHcCB0cm9uZyBiYW8tY2FvIMSRw6MgYuG7iyB0aGF5IMSR4buVaS4iCiAgICBlcnI9MQogIGZpCmZpCmV4aXQgIiRlcnIi' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bước 1: chạy thử bằng echo, dùng > cho dòng đầu và >> cho dòng tiếp theo để không ghi đè\necho mv -- \"bao-cao/Slide 1.PNG\" \"bao-cao/Slide 1.png\" > ke-hoach.txt\necho mv -- \"bao-cao/Slide 2.PNG\" \"bao-cao/Slide 2.png\" >> ke-hoach.txt\n# Bước 2: bỏ echo để thực thi đổi tên thật\nmv -- \"bao-cao/Slide 1.PNG\" \"bao-cao/Slide 1.png\"\nmv -- \"bao-cao/Slide 2.PNG\" \"bao-cao/Slide 2.png\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>echo displays arguments without moving files. Repeating &gt; would erase the first entry. Use &gt;&gt; to append.</p><pre>echo mv -- \"bao-cao/Slide 1.PNG\" \"bao-cao/Slide 1.png\" &gt; ke-hoach.txt\necho mv -- \"bao-cao/Slide 2.PNG\" \"bao-cao/Slide 2.png\" &gt;&gt; ke-hoach.txt\nmv -- \"bao-cao/Slide 1.PNG\" \"bao-cao/Slide 1.png\"\nmv -- \"bao-cao/Slide 2.PNG\" \"bao-cao/Slide 2.png\"</pre>",
+      "solutionExplanationHtmlVi": "<p>Thêm <code>echo</code> trước một lệnh thay đổi tệp giúp bạn xem trước chính xác lệnh sẽ chạy mà chưa đụng vào dữ liệu thật. Khi ghi nhiều dòng vào cùng một tệp, <code>&gt;</code> sẽ xoá sạch nội dung cũ của tệp trước khi ghi, còn <code>&gt;&gt;</code> nối thêm vào cuối tệp. Quên đổi <code>&gt;</code> thành <code>&gt;&gt;</code> ở dòng thứ hai là lỗi rất phổ biến khiến tệp kế hoạch bị mất dòng đầu.</p><pre># Bước 1: chạy thử bằng echo, dùng &gt; cho dòng đầu và &gt;&gt; cho dòng tiếp theo để không ghi đè\necho mv -- \"bao-cao/Slide 1.PNG\" \"bao-cao/Slide 1.png\" &gt; ke-hoach.txt\necho mv -- \"bao-cao/Slide 2.PNG\" \"bao-cao/Slide 2.png\" &gt;&gt; ke-hoach.txt\n# Bước 2: bỏ echo để thực thi đổi tên thật\nmv -- \"bao-cao/Slide 1.PNG\" \"bao-cao/Slide 1.png\"\nmv -- \"bao-cao/Slide 2.PNG\" \"bao-cao/Slide 2.png\"</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 0.1 Predict the output 4",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-0-1-gioi-thieu-lo-trinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir d &amp;&amp; cd d\ntouch \"Anh 1.png\" Anh 2.png\nls | wc -l | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir d &amp;&amp; cd d\ntouch \"Anh 1.png\" Anh 2.png\nls | wc -l | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 0.1 Predict the output 4\n\nAnswer in the answer panel (no code needed).\n\n1. What number does the following snippet print?Đoạn lệnh sau in ra con số nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n3\n\nThe quoted name creates one file. The unquoted space separates Anh from 2.png, giving three files in total.\n\n`\"Anh 1.png\"` được bọc nháy kép nên tạo đúng 1 tệp tên `Anh 1.png`. Phần `Anh 2.png` không có nháy kép nên shell tách thành 2 tham số riêng, khiến `touch` tạo thêm 2 tệp là `Anh` và `2.png`. Tổng cộng trong thư mục `d` có 3 tệp.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>3</pre><p>The quoted name creates one file. The unquoted space separates Anh from 2.png, giving three files in total.</p>",
+      "solutionExplanationHtmlVi": "<pre>3</pre><p><code>\"Anh 1.png\"</code> được bọc nháy kép nên tạo đúng 1 tệp tên <code>Anh 1.png</code>. Phần <code>Anh 2.png</code> không có nháy kép nên shell tách thành 2 tham số riêng, khiến <code>touch</code> tạo thêm 2 tệp là <code>Anh</code> và <code>2.png</code>. Tổng cộng trong thư mục <code>d</code> có 3 tệp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What number does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra con số nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>3</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>4</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The quoted name creates one file. The unquoted space separates Anh from 2.png, giving three files in total.</p><p><i>VI: <code>\"Anh 1.png\"</code> được bọc nháy kép nên tạo đúng 1 tệp tên <code>Anh 1.png</code>. Phần <code>Anh 2.png</code> không có nháy kép nên shell tách thành 2 tham số riêng, khiến <code>touch</code> tạo thêm 2 tệp là <code>Anh</code> và <code>2.png</code>. Tổng cộng trong thư mục <code>d</code> có 3 tệp.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 0.1 Normalize an image asset folder before web server deployment",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-0-1-gioi-thieu-lo-trinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-normalize-an-image-asset-folder-befo.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p web-assets\nprintf '%s\\n' \"sp-1\" &gt; \"web-assets/Anh san pham 1.PNG\"\nprintf '%s\\n' \"sp-2\" &gt; \"web-assets/Anh san pham 2.PNG\"\nprintf '%s\\n' \"hero-img\" &gt; \"web-assets/-hero.PNG\"\nprintf '%s\\n' \"logo-img\" &gt; \"web-assets/logo.PNG\"\nprintf '%s\\n' \"nen-img\" &gt; \"web-assets/nen.png\"\nprintf '%s\\n' \"ghi-chu-deploy\" &gt; \"web-assets/ghi-chu.txt\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Before deploying to a Linux web server, the <code>web-assets</code> directory contains 6 mixed files:<br>- <code>Anh san pham 1.PNG</code><br>- <code>Anh san pham 2.PNG</code><br>- <code>-hero.PNG</code><br>- <code>logo.PNG</code><br>- <code>nen.png</code><br>- <code>ghi-chu.txt</code><br><br>Uppercase <code>.PNG</code> extensions will cause 404 errors on Linux. Follow this safe normalization workflow (save all report files in the current directory, outside <code>web-assets</code>):<br><br>1. <b>Count before</b>: use <code>ls</code> and <code>wc -l</code> to count the files in <code>web-assets</code> and write the result to <code>truoc.txt</code> (<code>&gt; truoc.txt</code>).<br>2. <b>Dry run</b>: use <code>echo</code> to write the 4 planned <code>.PNG</code> to <code>.png</code> rename commands into <code>dry-run.txt</code> (use <code>&gt;</code> for the first line and <code>&gt;&gt;</code> for the remaining 3), each formatted as <code>mv -- &lt;old name&gt; &lt;new name&gt;</code>, for example:</p><pre>mv -- logo.PNG logo.png</pre><p>3. <b>Run for real</b>: rename the 4 <code>.PNG</code> files in <code>web-assets</code> to lowercase <code>.png</code> (<code>Anh san pham 1.png</code>, <code>Anh san pham 2.png</code>, <code>-hero.png</code>, <code>logo.png</code>). Remember to use <code>--</code> and double quotes <code>\"...\"</code>, and leave <code>nen.png</code>, <code>ghi-chu.txt</code>, and all file contents intact.<br>4. <b>Count after</b>: count the files in <code>web-assets</code> again and write the result to <code>sau.txt</code> (<code>&gt; sau.txt</code>) to prove no file was lost.</p><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-normalize-an-image-asset-folder-befo.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1kICJ3ZWItYXNzZXRzIiBdOyB0aGVuCiAgZWNobyAiVGjGsCBt4bulYyB3ZWItYXNzZXRzIGtow7RuZyBjw7JuIHThu5NuIHThuqFpLiIKICBleGl0IDEKZmkKZm9yIGYgaW4gdHJ1b2MudHh0IHNhdS50eHQ7IGRvCiAgaWYgWyAhIC1mICIkZiIgXTsgdGhlbgogICAgZWNobyAiVGhp4bq/dSB04buHcCBraeG7g20gxJHhur9tICRmIOG7nyB0aMawIG3hu6VjIGhp4buHbiB04bqhaS4iCiAgICBlcnI9MQogIGVsc2UKICAgIHZhbD0kKHRyIC1kICcgXHRcclxuJyA8ICIkZiIpCiAgICBsaW5lcz0kKHdjIC1sIDwgIiRmIiB8IHRyIC1kICcgJykKICAgIGlmIFsgIiRsaW5lcyIgLWd0IDEgXSB8fCBbICIkdmFsIiAhPSAiNiIgXTsgdGhlbgogICAgICBlY2hvICJU4buHcCAkZiBjaMawYSBnaGkgxJHDum5nIHPhu5EgbMaw4bujbmcgdOG7h3AgdHJvbmcgdGjGsCBt4bulYyB3ZWItYXNzZXRzLiIKICAgICAgZXJyPTEKICAgIGZpCiAgZmkKZG9uZQppZiBbICEgLWYgImRyeS1ydW4udHh0IiBdOyB0aGVuCiAgZWNobyAiVGhp4bq/dSB04buHcCBjaOG6oXkgdGjhu60gZHJ5LXJ1bi50eHQg4bufIHRoxrAgbeG7pWMgaGnhu4duIHThuqFpLiIKICBlcnI9MQplbHNlCiAgZGxpbmVzPSQod2MgLWwgPCBkcnktcnVuLnR4dCB8IHRyIC1kICcgJykKICBpZiBbICIkZGxpbmVzIiAhPSAiNCIgXTsgdGhlbgogICAgZWNobyAiVOG7h3AgZHJ5LXJ1bi50eHQgY+G6p24gY8OzIMSRw7puZyA0IGTDsm5nIGzhu4duaCDEkeG7lWkgdMOqbiBjaOG6oXkgdGjhu60uIgogICAgZXJyPTEKICBlbHNlCiAgICBub3JtPSQodHIgLWQgJyInIDwgZHJ5LXJ1bi50eHQgfCBzZWQgJ3N8d2ViLWFzc2V0cy98fGcnKQogICAgZm9yIGxpbmUgaW4gXAogICAgICAibXYgLS0gQW5oIHNhbiBwaGFtIDEuUE5HIEFuaCBzYW4gcGhhbSAxLnBuZyIgXAogICAgICAibXYgLS0gQW5oIHNhbiBwaGFtIDIuUE5HIEFuaCBzYW4gcGhhbSAyLnBuZyIgXAogICAgICAibXYgLS0gLWhlcm8uUE5HIC1oZXJvLnBuZyIgXAogICAgICAibXYgLS0gbG9nby5QTkcgbG9nby5wbmciOyBkbwogICAgICBpZiAhIHByaW50ZiAnJXNcbicgIiRub3JtIiB8IGdyZXAgLUZ4cSAtZSAiJGxpbmUiOyB0aGVuCiAgICAgICAgZWNobyAiVOG7h3AgZHJ5LXJ1bi50eHQgdGhp4bq/dSBob+G6t2Mgc2FpIMSR4buLbmggZOG6oW5nIG3hu5l0IGTDsm5nIGzhu4duaCBjaOG6oXkgdGjhu60uIgogICAgICAgIGVycj0xCiAgICAgICAgYnJlYWsKICAgICAgZmkKICAgIGRvbmUKICBmaQpmaQpsaXN0aW5nPSQobHMgd2ViLWFzc2V0cykKaWYgcHJpbnRmICclc1xuJyAiJGxpc3RpbmciIHwgZ3JlcCAtcSAnXC5QTkckJzsgdGhlbgogIGVjaG8gIlRyb25nIHdlYi1hc3NldHMgduG6q24gY8OybiB04buHcCDEkXXDtGkgLlBORyB2aeG6v3QgaG9hLiIKICBlcnI9MQpmaQpmb3IgZiBpbiAiQW5oIHNhbiBwaGFtIDEucG5nIiAiQW5oIHNhbiBwaGFtIDIucG5nIiAiLWhlcm8ucG5nIiAibG9nby5wbmciICJuZW4ucG5nIiAiZ2hpLWNodS50eHQiOyBkbwogIGlmICEgcHJpbnRmICclc1xuJyAiJGxpc3RpbmciIHwgZ3JlcCAtRnhxIC1lICIkZiI7IHRoZW4KICAgIGVjaG8gIlRoaeG6v3UgdOG7h3AgxJHDum5nIHTDqm4gdHJvbmcgd2ViLWFzc2V0cyBzYXUga2hpIGNodeG6qW4gaG/DoS4iCiAgICBlcnI9MQogICAgYnJlYWsKICBmaQpkb25lCmNvdW50PSQobHMgd2ViLWFzc2V0cyB8IHdjIC1sIHwgdHIgLWQgJyAnKQppZiBbICIkY291bnQiICE9ICI2IiBdOyB0aGVuCiAgZWNobyAiVOG7lW5nIHPhu5EgdOG7h3AgdHJvbmcgd2ViLWFzc2V0cyBraMO0bmcga2jhu5twIHPhu5EgdOG7h3AgYmFuIMSR4bqndS4iCiAgZXJyPTEKZmkKaWYgWyAiJGVyciIgPSAiMCIgXTsgdGhlbgogIGlmIFsgIiQoY2F0ICJ3ZWItYXNzZXRzL0FuaCBzYW4gcGhhbSAxLnBuZyIpIiAhPSAic3AtMSIgXSB8fCBcCiAgICAgWyAiJChjYXQgIndlYi1hc3NldHMvQW5oIHNhbiBwaGFtIDIucG5nIikiICE9ICJzcC0yIiBdIHx8IFwKICAgICBbICIkKGNhdCAid2ViLWFzc2V0cy8taGVyby5wbmciKSIgIT0gImhlcm8taW1nIiBdIHx8IFwKICAgICBbICIkKGNhdCAid2ViLWFzc2V0cy9sb2dvLnBuZyIpIiAhPSAibG9nby1pbWciIF0gfHwgXAogICAgIFsgIiQoY2F0ICJ3ZWItYXNzZXRzL25lbi5wbmciKSIgIT0gIm5lbi1pbWciIF0gfHwgXAogICAgIFsgIiQoY2F0ICJ3ZWItYXNzZXRzL2doaS1jaHUudHh0IikiICE9ICJnaGktY2h1LWRlcGxveSIgXTsgdGhlbgogICAgZWNobyAiTuG7mWkgZHVuZyBt4buZdCBob+G6t2Mgbmhp4buBdSB04buHcCB0cm9uZyB3ZWItYXNzZXRzIMSRw6MgYuG7iyB0aGF5IMSR4buVaS4iCiAgICBlcnI9MQogIGZpCmZpCmV4aXQgIiRlcnIi' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-normalize-an-image-asset-folder-befo.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p web-assets\nprintf '%s\\n' \"sp-1\" &gt; \"web-assets/Anh san pham 1.PNG\"\nprintf '%s\\n' \"sp-2\" &gt; \"web-assets/Anh san pham 2.PNG\"\nprintf '%s\\n' \"hero-img\" &gt; \"web-assets/-hero.PNG\"\nprintf '%s\\n' \"logo-img\" &gt; \"web-assets/logo.PNG\"\nprintf '%s\\n' \"nen-img\" &gt; \"web-assets/nen.png\"\nprintf '%s\\n' \"ghi-chu-deploy\" &gt; \"web-assets/ghi-chu.txt\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trước giờ deploy lên máy chủ web Linux, thư mục <code>web-assets</code> có 6 tệp lẫn lộn:<br>- <code>Anh san pham 1.PNG</code><br>- <code>Anh san pham 2.PNG</code><br>- <code>-hero.PNG</code><br>- <code>logo.PNG</code><br>- <code>nen.png</code><br>- <code>ghi-chu.txt</code><br><br>Các tệp đuôi <code>.PNG</code> viết hoa sẽ gây lỗi 404 trên máy chủ Linux. Hãy làm đủ quy trình chuẩn hoá an toàn sau (mọi tệp báo cáo lưu ở thư mục hiện tại, bên ngoài <code>web-assets</code>):<br><br>1. <b>Đếm trước</b>: dùng <code>ls</code> và <code>wc -l</code> đếm số tệp trong <code>web-assets</code> và ghi vào <code>truoc.txt</code> (<code>&gt; truoc.txt</code>).<br>2. <b>Chạy thử (dry run)</b>: dùng <code>echo</code> ghi đúng 4 dòng lệnh đổi đuôi <code>.PNG</code> sang <code>.png</code> vào <code>dry-run.txt</code> (dùng <code>&gt;</code> cho dòng đầu và <code>&gt;&gt;</code> cho 3 dòng sau), mỗi dòng có dạng <code>mv -- &lt;tên cũ&gt; &lt;tên mới&gt;</code>, ví dụ:</p><pre>mv -- logo.PNG logo.png</pre><p>3. <b>Đổi tên thật</b>: đổi 4 tệp đuôi <code>.PNG</code> trong <code>web-assets</code> sang đuôi <code>.png</code> (<code>Anh san pham 1.png</code>, <code>Anh san pham 2.png</code>, <code>-hero.png</code>, <code>logo.png</code>). Nhớ dùng <code>--</code> và dấu nháy kép <code>\"...\"</code>, giữ nguyên <code>nen.png</code>, <code>ghi-chu.txt</code> và nội dung mọi tệp.<br>4. <b>Đếm sau</b>: đếm lại số tệp trong <code>web-assets</code> và ghi vào <code>sau.txt</code> (<code>&gt; sau.txt</code>) để chứng minh không mất tệp nào.</p><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-normalize-an-image-asset-folder-befo.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1kICJ3ZWItYXNzZXRzIiBdOyB0aGVuCiAgZWNobyAiVGjGsCBt4bulYyB3ZWItYXNzZXRzIGtow7RuZyBjw7JuIHThu5NuIHThuqFpLiIKICBleGl0IDEKZmkKZm9yIGYgaW4gdHJ1b2MudHh0IHNhdS50eHQ7IGRvCiAgaWYgWyAhIC1mICIkZiIgXTsgdGhlbgogICAgZWNobyAiVGhp4bq/dSB04buHcCBraeG7g20gxJHhur9tICRmIOG7nyB0aMawIG3hu6VjIGhp4buHbiB04bqhaS4iCiAgICBlcnI9MQogIGVsc2UKICAgIHZhbD0kKHRyIC1kICcgXHRcclxuJyA8ICIkZiIpCiAgICBsaW5lcz0kKHdjIC1sIDwgIiRmIiB8IHRyIC1kICcgJykKICAgIGlmIFsgIiRsaW5lcyIgLWd0IDEgXSB8fCBbICIkdmFsIiAhPSAiNiIgXTsgdGhlbgogICAgICBlY2hvICJU4buHcCAkZiBjaMawYSBnaGkgxJHDum5nIHPhu5EgbMaw4bujbmcgdOG7h3AgdHJvbmcgdGjGsCBt4bulYyB3ZWItYXNzZXRzLiIKICAgICAgZXJyPTEKICAgIGZpCiAgZmkKZG9uZQppZiBbICEgLWYgImRyeS1ydW4udHh0IiBdOyB0aGVuCiAgZWNobyAiVGhp4bq/dSB04buHcCBjaOG6oXkgdGjhu60gZHJ5LXJ1bi50eHQg4bufIHRoxrAgbeG7pWMgaGnhu4duIHThuqFpLiIKICBlcnI9MQplbHNlCiAgZGxpbmVzPSQod2MgLWwgPCBkcnktcnVuLnR4dCB8IHRyIC1kICcgJykKICBpZiBbICIkZGxpbmVzIiAhPSAiNCIgXTsgdGhlbgogICAgZWNobyAiVOG7h3AgZHJ5LXJ1bi50eHQgY+G6p24gY8OzIMSRw7puZyA0IGTDsm5nIGzhu4duaCDEkeG7lWkgdMOqbiBjaOG6oXkgdGjhu60uIgogICAgZXJyPTEKICBlbHNlCiAgICBub3JtPSQodHIgLWQgJyInIDwgZHJ5LXJ1bi50eHQgfCBzZWQgJ3N8d2ViLWFzc2V0cy98fGcnKQogICAgZm9yIGxpbmUgaW4gXAogICAgICAibXYgLS0gQW5oIHNhbiBwaGFtIDEuUE5HIEFuaCBzYW4gcGhhbSAxLnBuZyIgXAogICAgICAibXYgLS0gQW5oIHNhbiBwaGFtIDIuUE5HIEFuaCBzYW4gcGhhbSAyLnBuZyIgXAogICAgICAibXYgLS0gLWhlcm8uUE5HIC1oZXJvLnBuZyIgXAogICAgICAibXYgLS0gbG9nby5QTkcgbG9nby5wbmciOyBkbwogICAgICBpZiAhIHByaW50ZiAnJXNcbicgIiRub3JtIiB8IGdyZXAgLUZ4cSAtZSAiJGxpbmUiOyB0aGVuCiAgICAgICAgZWNobyAiVOG7h3AgZHJ5LXJ1bi50eHQgdGhp4bq/dSBob+G6t2Mgc2FpIMSR4buLbmggZOG6oW5nIG3hu5l0IGTDsm5nIGzhu4duaCBjaOG6oXkgdGjhu60uIgogICAgICAgIGVycj0xCiAgICAgICAgYnJlYWsKICAgICAgZmkKICAgIGRvbmUKICBmaQpmaQpsaXN0aW5nPSQobHMgd2ViLWFzc2V0cykKaWYgcHJpbnRmICclc1xuJyAiJGxpc3RpbmciIHwgZ3JlcCAtcSAnXC5QTkckJzsgdGhlbgogIGVjaG8gIlRyb25nIHdlYi1hc3NldHMgduG6q24gY8OybiB04buHcCDEkXXDtGkgLlBORyB2aeG6v3QgaG9hLiIKICBlcnI9MQpmaQpmb3IgZiBpbiAiQW5oIHNhbiBwaGFtIDEucG5nIiAiQW5oIHNhbiBwaGFtIDIucG5nIiAiLWhlcm8ucG5nIiAibG9nby5wbmciICJuZW4ucG5nIiAiZ2hpLWNodS50eHQiOyBkbwogIGlmICEgcHJpbnRmICclc1xuJyAiJGxpc3RpbmciIHwgZ3JlcCAtRnhxIC1lICIkZiI7IHRoZW4KICAgIGVjaG8gIlRoaeG6v3UgdOG7h3AgxJHDum5nIHTDqm4gdHJvbmcgd2ViLWFzc2V0cyBzYXUga2hpIGNodeG6qW4gaG/DoS4iCiAgICBlcnI9MQogICAgYnJlYWsKICBmaQpkb25lCmNvdW50PSQobHMgd2ViLWFzc2V0cyB8IHdjIC1sIHwgdHIgLWQgJyAnKQppZiBbICIkY291bnQiICE9ICI2IiBdOyB0aGVuCiAgZWNobyAiVOG7lW5nIHPhu5EgdOG7h3AgdHJvbmcgd2ViLWFzc2V0cyBraMO0bmcga2jhu5twIHPhu5EgdOG7h3AgYmFuIMSR4bqndS4iCiAgZXJyPTEKZmkKaWYgWyAiJGVyciIgPSAiMCIgXTsgdGhlbgogIGlmIFsgIiQoY2F0ICJ3ZWItYXNzZXRzL0FuaCBzYW4gcGhhbSAxLnBuZyIpIiAhPSAic3AtMSIgXSB8fCBcCiAgICAgWyAiJChjYXQgIndlYi1hc3NldHMvQW5oIHNhbiBwaGFtIDIucG5nIikiICE9ICJzcC0yIiBdIHx8IFwKICAgICBbICIkKGNhdCAid2ViLWFzc2V0cy8taGVyby5wbmciKSIgIT0gImhlcm8taW1nIiBdIHx8IFwKICAgICBbICIkKGNhdCAid2ViLWFzc2V0cy9sb2dvLnBuZyIpIiAhPSAibG9nby1pbWciIF0gfHwgXAogICAgIFsgIiQoY2F0ICJ3ZWItYXNzZXRzL25lbi5wbmciKSIgIT0gIm5lbi1pbWciIF0gfHwgXAogICAgIFsgIiQoY2F0ICJ3ZWItYXNzZXRzL2doaS1jaHUudHh0IikiICE9ICJnaGktY2h1LWRlcGxveSIgXTsgdGhlbgogICAgZWNobyAiTuG7mWkgZHVuZyBt4buZdCBob+G6t2Mgbmhp4buBdSB04buHcCB0cm9uZyB3ZWItYXNzZXRzIMSRw6MgYuG7iyB0aGF5IMSR4buVaS4iCiAgICBlcnI9MQogIGZpCmZpCmV4aXQgIiRlcnIi' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Count with ls web-assets | wc -l > truoc.txt and preview four moves with echo.|||Đếm số tệp bằng `ls web-assets | wc -l > truoc.txt`, rồi ghi 4 dòng `echo mv -- ...` vào `dry-run.txt` (dòng đầu `>`, các dòng sau `>>`).",
+        "Use > once and >> afterward. Quote paths, use -- for -hero.PNG and return with cd .. to count again.|||Bạn có thể `cd web-assets` rồi chạy từng lệnh `mv -- \"...\" \"...\"` (đừng quên `--` cho `-hero.PNG` và nháy kép cho hai tệp có dấu cách), sau đó `cd ..` và đếm lại vào `sau.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-01-normalize-an-image-asset-folder-befo.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p web-assets\nprintf '%s\\n' \"sp-1\" > \"web-assets/Anh san pham 1.PNG\"\nprintf '%s\\n' \"sp-2\" > \"web-assets/Anh san pham 2.PNG\"\nprintf '%s\\n' \"hero-img\" > \"web-assets/-hero.PNG\"\nprintf '%s\\n' \"logo-img\" > \"web-assets/logo.PNG\"\nprintf '%s\\n' \"nen-img\" > \"web-assets/nen.png\"\nprintf '%s\\n' \"ghi-chu-deploy\" > \"web-assets/ghi-chu.txt\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-01-normalize-an-image-asset-folder-befo.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'ZXJyPTAKaWYgWyAhIC1kICJ3ZWItYXNzZXRzIiBdOyB0aGVuCiAgZWNobyAiVGjGsCBt4bulYyB3ZWItYXNzZXRzIGtow7RuZyBjw7JuIHThu5NuIHThuqFpLiIKICBleGl0IDEKZmkKZm9yIGYgaW4gdHJ1b2MudHh0IHNhdS50eHQ7IGRvCiAgaWYgWyAhIC1mICIkZiIgXTsgdGhlbgogICAgZWNobyAiVGhp4bq/dSB04buHcCBraeG7g20gxJHhur9tICRmIOG7nyB0aMawIG3hu6VjIGhp4buHbiB04bqhaS4iCiAgICBlcnI9MQogIGVsc2UKICAgIHZhbD0kKHRyIC1kICcgXHRcclxuJyA8ICIkZiIpCiAgICBsaW5lcz0kKHdjIC1sIDwgIiRmIiB8IHRyIC1kICcgJykKICAgIGlmIFsgIiRsaW5lcyIgLWd0IDEgXSB8fCBbICIkdmFsIiAhPSAiNiIgXTsgdGhlbgogICAgICBlY2hvICJU4buHcCAkZiBjaMawYSBnaGkgxJHDum5nIHPhu5EgbMaw4bujbmcgdOG7h3AgdHJvbmcgdGjGsCBt4bulYyB3ZWItYXNzZXRzLiIKICAgICAgZXJyPTEKICAgIGZpCiAgZmkKZG9uZQppZiBbICEgLWYgImRyeS1ydW4udHh0IiBdOyB0aGVuCiAgZWNobyAiVGhp4bq/dSB04buHcCBjaOG6oXkgdGjhu60gZHJ5LXJ1bi50eHQg4bufIHRoxrAgbeG7pWMgaGnhu4duIHThuqFpLiIKICBlcnI9MQplbHNlCiAgZGxpbmVzPSQod2MgLWwgPCBkcnktcnVuLnR4dCB8IHRyIC1kICcgJykKICBpZiBbICIkZGxpbmVzIiAhPSAiNCIgXTsgdGhlbgogICAgZWNobyAiVOG7h3AgZHJ5LXJ1bi50eHQgY+G6p24gY8OzIMSRw7puZyA0IGTDsm5nIGzhu4duaCDEkeG7lWkgdMOqbiBjaOG6oXkgdGjhu60uIgogICAgZXJyPTEKICBlbHNlCiAgICBub3JtPSQodHIgLWQgJyInIDwgZHJ5LXJ1bi50eHQgfCBzZWQgJ3N8d2ViLWFzc2V0cy98fGcnKQogICAgZm9yIGxpbmUgaW4gXAogICAgICAibXYgLS0gQW5oIHNhbiBwaGFtIDEuUE5HIEFuaCBzYW4gcGhhbSAxLnBuZyIgXAogICAgICAibXYgLS0gQW5oIHNhbiBwaGFtIDIuUE5HIEFuaCBzYW4gcGhhbSAyLnBuZyIgXAogICAgICAibXYgLS0gLWhlcm8uUE5HIC1oZXJvLnBuZyIgXAogICAgICAibXYgLS0gbG9nby5QTkcgbG9nby5wbmciOyBkbwogICAgICBpZiAhIHByaW50ZiAnJXNcbicgIiRub3JtIiB8IGdyZXAgLUZ4cSAtZSAiJGxpbmUiOyB0aGVuCiAgICAgICAgZWNobyAiVOG7h3AgZHJ5LXJ1bi50eHQgdGhp4bq/dSBob+G6t2Mgc2FpIMSR4buLbmggZOG6oW5nIG3hu5l0IGTDsm5nIGzhu4duaCBjaOG6oXkgdGjhu60uIgogICAgICAgIGVycj0xCiAgICAgICAgYnJlYWsKICAgICAgZmkKICAgIGRvbmUKICBmaQpmaQpsaXN0aW5nPSQobHMgd2ViLWFzc2V0cykKaWYgcHJpbnRmICclc1xuJyAiJGxpc3RpbmciIHwgZ3JlcCAtcSAnXC5QTkckJzsgdGhlbgogIGVjaG8gIlRyb25nIHdlYi1hc3NldHMgduG6q24gY8OybiB04buHcCDEkXXDtGkgLlBORyB2aeG6v3QgaG9hLiIKICBlcnI9MQpmaQpmb3IgZiBpbiAiQW5oIHNhbiBwaGFtIDEucG5nIiAiQW5oIHNhbiBwaGFtIDIucG5nIiAiLWhlcm8ucG5nIiAibG9nby5wbmciICJuZW4ucG5nIiAiZ2hpLWNodS50eHQiOyBkbwogIGlmICEgcHJpbnRmICclc1xuJyAiJGxpc3RpbmciIHwgZ3JlcCAtRnhxIC1lICIkZiI7IHRoZW4KICAgIGVjaG8gIlRoaeG6v3UgdOG7h3AgxJHDum5nIHTDqm4gdHJvbmcgd2ViLWFzc2V0cyBzYXUga2hpIGNodeG6qW4gaG/DoS4iCiAgICBlcnI9MQogICAgYnJlYWsKICBmaQpkb25lCmNvdW50PSQobHMgd2ViLWFzc2V0cyB8IHdjIC1sIHwgdHIgLWQgJyAnKQppZiBbICIkY291bnQiICE9ICI2IiBdOyB0aGVuCiAgZWNobyAiVOG7lW5nIHPhu5EgdOG7h3AgdHJvbmcgd2ViLWFzc2V0cyBraMO0bmcga2jhu5twIHPhu5EgdOG7h3AgYmFuIMSR4bqndS4iCiAgZXJyPTEKZmkKaWYgWyAiJGVyciIgPSAiMCIgXTsgdGhlbgogIGlmIFsgIiQoY2F0ICJ3ZWItYXNzZXRzL0FuaCBzYW4gcGhhbSAxLnBuZyIpIiAhPSAic3AtMSIgXSB8fCBcCiAgICAgWyAiJChjYXQgIndlYi1hc3NldHMvQW5oIHNhbiBwaGFtIDIucG5nIikiICE9ICJzcC0yIiBdIHx8IFwKICAgICBbICIkKGNhdCAid2ViLWFzc2V0cy8taGVyby5wbmciKSIgIT0gImhlcm8taW1nIiBdIHx8IFwKICAgICBbICIkKGNhdCAid2ViLWFzc2V0cy9sb2dvLnBuZyIpIiAhPSAibG9nby1pbWciIF0gfHwgXAogICAgIFsgIiQoY2F0ICJ3ZWItYXNzZXRzL25lbi5wbmciKSIgIT0gIm5lbi1pbWciIF0gfHwgXAogICAgIFsgIiQoY2F0ICJ3ZWItYXNzZXRzL2doaS1jaHUudHh0IikiICE9ICJnaGktY2h1LWRlcGxveSIgXTsgdGhlbgogICAgZWNobyAiTuG7mWkgZHVuZyBt4buZdCBob+G6t2Mgbmhp4buBdSB04buHcCB0cm9uZyB3ZWItYXNzZXRzIMSRw6MgYuG7iyB0aGF5IMSR4buVaS4iCiAgICBlcnI9MQogIGZpCmZpCmV4aXQgIiRlcnIi' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# 1) Đếm số tệp ban đầu để đối chiếu\nls web-assets | wc -l > truoc.txt\n\n# 2) Chạy thử bằng echo và lưu 4 lệnh dự định vào dry-run.txt\necho mv -- \"Anh san pham 1.PNG\" \"Anh san pham 1.png\" > dry-run.txt\necho mv -- \"Anh san pham 2.PNG\" \"Anh san pham 2.png\" >> dry-run.txt\necho mv -- \"-hero.PNG\" \"-hero.png\" >> dry-run.txt\necho mv -- \"logo.PNG\" \"logo.png\" >> dry-run.txt\n\n# 3) Đổi tên thật, dùng -- cho tệp bắt đầu bằng dấu - và nháy kép cho tên có dấu cách\ncd web-assets\nmv -- \"Anh san pham 1.PNG\" \"Anh san pham 1.png\"\nmv -- \"Anh san pham 2.PNG\" \"Anh san pham 2.png\"\nmv -- \"-hero.PNG\" \"-hero.png\"\nmv -- \"logo.PNG\" \"logo.png\"\ncd ..\n\n# 4) Đếm lại để chứng minh số lượng tệp trước và sau bằng nhau\nls web-assets | wc -l > sau.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The initial count provides a baseline. Inspect the plan before renaming, protect spaces and leading hyphens, then compare counts. Failed renames leave uppercase extensions.</p><pre>ls web-assets | wc -l &gt; truoc.txt\n\necho mv -- \"Anh san pham 1.PNG\" \"Anh san pham 1.png\" &gt; dry-run.txt\necho mv -- \"Anh san pham 2.PNG\" \"Anh san pham 2.png\" &gt;&gt; dry-run.txt\necho mv -- \"-hero.PNG\" \"-hero.png\" &gt;&gt; dry-run.txt\necho mv -- \"logo.PNG\" \"logo.png\" &gt;&gt; dry-run.txt\n\ncd web-assets\nmv -- \"Anh san pham 1.PNG\" \"Anh san pham 1.png\"\nmv -- \"Anh san pham 2.PNG\" \"Anh san pham 2.png\"\nmv -- \"-hero.PNG\" \"-hero.png\"\nmv -- \"logo.PNG\" \"logo.png\"\ncd ..\n\nls web-assets | wc -l &gt; sau.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Đây là quy trình thao tác hàng loạt an toàn ngoài thực tế: đếm trước để có mốc đối chiếu, chạy thử bằng <code>echo</code> và lưu lại để kiểm tra, thực thi với đầy đủ phòng vệ (<code>--</code> chống tên bắt đầu bằng <code>-</code>, nháy kép <code>\"...\"</code> chống dấu cách), rồi đếm lại để xác nhận không mất tệp nào. Khi làm sai ở bước đổi tên (bỏ nháy kép hoặc quên <code>--</code>), các lệnh lỗi sẽ âm thầm để sót tệp <code>.PNG</code> chưa đổi tên.</p><pre># 1) Đếm số tệp ban đầu để đối chiếu\nls web-assets | wc -l &gt; truoc.txt\n\n# 2) Chạy thử bằng echo và lưu 4 lệnh dự định vào dry-run.txt\necho mv -- \"Anh san pham 1.PNG\" \"Anh san pham 1.png\" &gt; dry-run.txt\necho mv -- \"Anh san pham 2.PNG\" \"Anh san pham 2.png\" &gt;&gt; dry-run.txt\necho mv -- \"-hero.PNG\" \"-hero.png\" &gt;&gt; dry-run.txt\necho mv -- \"logo.PNG\" \"logo.png\" &gt;&gt; dry-run.txt\n\n# 3) Đổi tên thật, dùng -- cho tệp bắt đầu bằng dấu - và nháy kép cho tên có dấu cách\ncd web-assets\nmv -- \"Anh san pham 1.PNG\" \"Anh san pham 1.png\"\nmv -- \"Anh san pham 2.PNG\" \"Anh san pham 2.png\"\nmv -- \"-hero.PNG\" \"-hero.png\"\nmv -- \"logo.PNG\" \"logo.png\"\ncd ..\n\n# 4) Đếm lại để chứng minh số lượng tệp trước và sau bằng nhau\nls web-assets | wc -l &gt; sau.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

@@ -91,4 +91,7 @@ export const ds = [
   },
 ];
 
-export default chuong('lnx-1-4-nhin-ky-mot-file', 'Looking closely at a file', ds);
+const moduleCu = chuong('lnx-1-4-nhin-ky-mot-file', 'Looking closely at a file', ds);
+
+import { themLuyen } from "./_tu-luyen.mjs";
+export default themLuyen("lnx-1-4-nhin-ky-mot-file", moduleCu);

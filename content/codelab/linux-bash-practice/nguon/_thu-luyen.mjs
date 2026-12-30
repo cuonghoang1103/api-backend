@@ -21,7 +21,7 @@ function chay(script, dir) {
   return new Promise((resolve, reject) => {
     const bash = spawn('bash', ['--noprofile', '--norc', '-s'], {
       cwd: dir,
-      env: { PATH: '/usr/bin:/bin:/usr/local/bin', TMPDIR: dir, HOME: dir, LC_ALL: 'C' },
+      env: { PATH: '/usr/bin:/bin:/usr/local/bin', TMPDIR: dir, HOME: dir, SHELL: '/bin/bash', LC_ALL: 'C' },
       timeout: 15000,
       killSignal: 'SIGKILL',
     });
@@ -62,6 +62,7 @@ async function main() {
   const loc = locChuong();
   const hang = [];
   let thieu = 0;
+  let canLinux = 0;
   for (const { lesson, du, danhSach } of docNguon().values()) {
     if (!loc(lesson.chuong)) continue;
     const bai = danhSach.filter((e) => e.loai === 'bai');
@@ -74,6 +75,11 @@ async function main() {
     const tep = path.join(bo, track.slug + '__' + lesson.slug + '.json');
     const { exercises } = JSON.parse(fs.readFileSync(tep, 'utf8'));
     for (const { chung, d } of bai) {
+      if (d.MAC === 'khong' && process.platform !== 'linux') {
+        console.log('Cần Linux: ' + chung.tieuDe);
+        canLinux++;
+        continue;
+      }
       const ex = exercises.find((e) => e.title === chung.tieuDe && e.testsJson.loai === 'manual');
       if (!ex) throw new Error('Chưa xuất ' + chung.tieuDe);
       hang.push({ ex, d });
@@ -95,7 +101,8 @@ async function main() {
     }
   }
   await Promise.all([lam(), lam(), lam()]);
-  console.log('LOI_GIAI ĐẠT ' + dat[0] + '/' + tong + ' · SAI CHƯA ĐẠT ' + dat[1] + '/' + tong + ' · thiếu ' + thieu);
+  console.log('LOI_GIAI ĐẠT ' + dat[0] + '/' + tong + ' · SAI CHƯA ĐẠT ' + dat[1] + '/' + tong +
+    ' · thiếu bản dịch ' + thieu + ' · cần Linux ' + canLinux);
   if (!tong || thieu || dat.some((n) => n !== tong)) process.exitCode = 1;
 }
 

@@ -1,0 +1,776 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-3-4-bo-cong-cu-nho",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-3-4-bo-cong-cu-nho"
+  },
+  "exercises": [
+    {
+      "title": "Linux 3.4 Predict the output 1",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-4-bo-cong-cu-nho"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'binh,12\\nan,25\\nchi,100\\n' | sort -t, -k2,2</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'binh,12\\nan,25\\nchi,100\\n' | sort -t, -k2,2</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 3.4 Predict the output 1\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nchi,100\nbinh,12\nan,25\n\nWithout -n the second field is compared as text. The strings 100, 12 and 25 sort in that order.\n\n`-t, -k2,2` bảo `sort` so sánh riêng cột 2, nhưng thiếu cờ `n` nên `sort` vẫn so sánh theo CHỮ (từ điển): `\"100\"` đứng trước `\"12\"` (vì `'0' < '2'`), và cả hai đứng trước `\"25\"` (vì `'1' < '2'`). Muốn xếp tăng dần theo giá trị số phải viết `-k2,2n`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>chi,100\nbinh,12\nan,25</pre><p>Without -n the second field is compared as text. The strings 100, 12 and 25 sort in that order.</p>",
+      "solutionExplanationHtmlVi": "<pre>chi,100\nbinh,12\nan,25</pre><p><code>-t, -k2,2</code> bảo <code>sort</code> so sánh riêng cột 2, nhưng thiếu cờ <code>n</code> nên <code>sort</code> vẫn so sánh theo CHỮ (từ điển): <code>\"100\"</code> đứng trước <code>\"12\"</code> (vì <code>'0' &lt; '2'</code>), và cả hai đứng trước <code>\"25\"</code> (vì <code>'1' &lt; '2'</code>). Muốn xếp tăng dần theo giá trị số phải viết <code>-k2,2n</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>chi,100\nbinh,12\nan,25</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>an,25\nbinh,12\nchi,100</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>chi,100\nan,25\nbinh,12</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>binh,12\nan,25\nchi,100</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Without -n the second field is compared as text. The strings 100, 12 and 25 sort in that order.</p><p><i>VI: <code>-t, -k2,2</code> bảo <code>sort</code> so sánh riêng cột 2, nhưng thiếu cờ <code>n</code> nên <code>sort</code> vẫn so sánh theo CHỮ (từ điển): <code>\"100\"</code> đứng trước <code>\"12\"</code> (vì <code>'0' &lt; '2'</code>), và cả hai đứng trước <code>\"25\"</code> (vì <code>'1' &lt; '2'</code>). Muốn xếp tăng dần theo giá trị số phải viết <code>-k2,2n</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 3.4 Strip Windows carriage returns with tr",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-4-bo-cong-cu-nho"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-strip-windows-carriage-returns-with-.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '#!/bin/bash\\r\\necho \"Deploying LabFlow...\"\\r\\nmkdir -p build\\r\\necho \"Done\"\\r\\n' &gt; deploy.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A teammate on the <b>LabFlow</b> project edited <code>deploy.sh</code> on Windows and sent it over. The file now has Windows line endings (<code>\\r\\n</code>, CRLF), which causes <code>required file not found</code> or <code>bad interpreter</code> errors on Linux.<br><br>Use <b>one <code>tr</code> command</b> to delete all <code>\\r</code> (carriage return) characters from <code>deploy.sh</code> and write the clean result to a new file named <code>deploy-unix.sh</code>. Keep the original <code>deploy.sh</code> untouched.<br><br>Note: <code>tr</code> only reads from standard input (stdin) and does not take a filename directly as an argument.</p><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-strip-windows-carriage-returns-with-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIGRlcGxveS11bml4LnNoIF07IHRoZW4KICBlY2hvICJDaMawYSB0w6xtIHRo4bqleSB04buHcCBkZXBsb3ktdW5peC5zaC4iCiAgZXhpdCAxCmZpCmlmIFsgISAtcyBkZXBsb3ktdW5peC5zaCBdOyB0aGVuCiAgZWNobyAiVOG7h3AgZGVwbG95LXVuaXguc2ggxJFhbmcgcuG7l25nIChuaOG7myBkw7luZyA8IMSR4buDIMSRxrBhIHThu4dwIHbDoG8gc3RkaW4gY+G7p2EgdHIpLiIKICBleGl0IDEKZmkKY3JfY291bnQ9JChMQ19BTEw9QyB0ciAtY2QgJ1xyJyA8IGRlcGxveS11bml4LnNoIHwgd2MgLWMgfCB0ciAtZCAnICcpCmlmIFsgIiRjcl9jb3VudCIgLW5lIDAgXTsgdGhlbgogIGVjaG8gIlThu4dwIGRlcGxveS11bml4LnNoIHbhuqtuIGPDsm4ga8O9IHThu7EgXFxyIChjYXJyaWFnZSByZXR1cm4pLiIKICBleGl0IDEKZmkKbGluZXM9JCh3YyAtbCA8IGRlcGxveS11bml4LnNoIHwgdHIgLWQgJyAnKQppZiBbICIkbGluZXMiIC1uZSA0IF07IHRoZW4KICBlY2hvICJT4buRIGTDsm5nIHRyb25nIGRlcGxveS11bml4LnNoIGtow7RuZyBraOG7m3AgdOG7h3AgZ+G7kWMgKGPDsyB0aOG7gyBi4bqhbiDEkcOjIMSR4buVaSBcXHIgdGjDoG5oIFxcbiB0aGF5IHbDrCB4b8OhKS4iCiAgZXhpdCAxCmZpCmlmICEgcHJpbnRmICcjIS9iaW4vYmFzaFxuZWNobyAiRGVwbG95aW5nIExhYkZsb3cuLi4iXG5ta2RpciAtcCBidWlsZFxuZWNobyAiRG9uZSJcbicgfCBjbXAgLXMgLSBkZXBsb3ktdW5peC5zaDsgdGhlbgogIGVjaG8gIk7hu5lpIGR1bmcgZGVwbG95LXVuaXguc2ggYuG7iyB0aGF5IMSR4buVaSBuZ2/DoGkga8O9IHThu7EgXFxyIChraeG7g20gdHJhIGzhuqFpIGThuqV1IGfhuqFjaCBjaMOpbyBuZ8aw4bujYyB0cm9uZyAnXFxyJykuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-strip-windows-carriage-returns-with-.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '#!/bin/bash\\r\\necho \"Deploying LabFlow...\"\\r\\nmkdir -p build\\r\\necho \"Done\"\\r\\n' &gt; deploy.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Một thành viên trong đồ án nhóm <b>LabFlow</b> vừa chỉnh sửa tệp <code>deploy.sh</code> trên máy Windows rồi gửi lên. Tệp hiện có ký tự xuống dòng kiểu Windows (<code>\\r\\n</code>, tức CRLF) nên khi chạy trên máy chủ Linux sẽ báo lỗi <code>required file not found</code> hoặc <code>bad interpreter</code>.<br><br>Hãy dùng <b>một lệnh <code>tr</code></b> để xoá toàn bộ ký tự <code>\\r</code> (carriage return) trong <code>deploy.sh</code> và ghi kết quả sạch vào tệp mới tên là <code>deploy-unix.sh</code>. Giữ nguyên tệp <code>deploy.sh</code> gốc.<br><br>Lưu ý: <code>tr</code> chỉ đọc từ đầu vào chuẩn (stdin), không nhận tên tệp trực tiếp làm đối số.</p><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-strip-windows-carriage-returns-with-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIGRlcGxveS11bml4LnNoIF07IHRoZW4KICBlY2hvICJDaMawYSB0w6xtIHRo4bqleSB04buHcCBkZXBsb3ktdW5peC5zaC4iCiAgZXhpdCAxCmZpCmlmIFsgISAtcyBkZXBsb3ktdW5peC5zaCBdOyB0aGVuCiAgZWNobyAiVOG7h3AgZGVwbG95LXVuaXguc2ggxJFhbmcgcuG7l25nIChuaOG7myBkw7luZyA8IMSR4buDIMSRxrBhIHThu4dwIHbDoG8gc3RkaW4gY+G7p2EgdHIpLiIKICBleGl0IDEKZmkKY3JfY291bnQ9JChMQ19BTEw9QyB0ciAtY2QgJ1xyJyA8IGRlcGxveS11bml4LnNoIHwgd2MgLWMgfCB0ciAtZCAnICcpCmlmIFsgIiRjcl9jb3VudCIgLW5lIDAgXTsgdGhlbgogIGVjaG8gIlThu4dwIGRlcGxveS11bml4LnNoIHbhuqtuIGPDsm4ga8O9IHThu7EgXFxyIChjYXJyaWFnZSByZXR1cm4pLiIKICBleGl0IDEKZmkKbGluZXM9JCh3YyAtbCA8IGRlcGxveS11bml4LnNoIHwgdHIgLWQgJyAnKQppZiBbICIkbGluZXMiIC1uZSA0IF07IHRoZW4KICBlY2hvICJT4buRIGTDsm5nIHRyb25nIGRlcGxveS11bml4LnNoIGtow7RuZyBraOG7m3AgdOG7h3AgZ+G7kWMgKGPDsyB0aOG7gyBi4bqhbiDEkcOjIMSR4buVaSBcXHIgdGjDoG5oIFxcbiB0aGF5IHbDrCB4b8OhKS4iCiAgZXhpdCAxCmZpCmlmICEgcHJpbnRmICcjIS9iaW4vYmFzaFxuZWNobyAiRGVwbG95aW5nIExhYkZsb3cuLi4iXG5ta2RpciAtcCBidWlsZFxuZWNobyAiRG9uZSJcbicgfCBjbXAgLXMgLSBkZXBsb3ktdW5peC5zaDsgdGhlbgogIGVjaG8gIk7hu5lpIGR1bmcgZGVwbG95LXVuaXguc2ggYuG7iyB0aGF5IMSR4buVaSBuZ2/DoGkga8O9IHThu7EgXFxyIChraeG7g20gdHJhIGzhuqFpIGThuqV1IGfhuqFjaCBjaMOpbyBuZ8aw4bujYyB0cm9uZyAnXFxyJykuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use tr -d with input redirection from deploy.sh.|||Dùng cờ `-d` của `tr` để xoá ký tự, và dùng `<` để đưa nội dung tệp `deploy.sh` vào đầu vào chuẩn (stdin).",
+        "Quote '\\r' in single quotes so the shell preserves the backslash.|||Cấu trúc lệnh có dạng `tr -d '\\r' < tệp-vào > tệp-ra`. Nhớ bọc `'\\r'` trong dấu nháy đơn để shell không nuốt dấu gạch chéo ngược."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-strip-windows-carriage-returns-with-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '#!/bin/bash\\r\\necho \"Deploying LabFlow...\"\\r\\nmkdir -p build\\r\\necho \"Done\"\\r\\n' > deploy.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-strip-windows-carriage-returns-with-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIGRlcGxveS11bml4LnNoIF07IHRoZW4KICBlY2hvICJDaMawYSB0w6xtIHRo4bqleSB04buHcCBkZXBsb3ktdW5peC5zaC4iCiAgZXhpdCAxCmZpCmlmIFsgISAtcyBkZXBsb3ktdW5peC5zaCBdOyB0aGVuCiAgZWNobyAiVOG7h3AgZGVwbG95LXVuaXguc2ggxJFhbmcgcuG7l25nIChuaOG7myBkw7luZyA8IMSR4buDIMSRxrBhIHThu4dwIHbDoG8gc3RkaW4gY+G7p2EgdHIpLiIKICBleGl0IDEKZmkKY3JfY291bnQ9JChMQ19BTEw9QyB0ciAtY2QgJ1xyJyA8IGRlcGxveS11bml4LnNoIHwgd2MgLWMgfCB0ciAtZCAnICcpCmlmIFsgIiRjcl9jb3VudCIgLW5lIDAgXTsgdGhlbgogIGVjaG8gIlThu4dwIGRlcGxveS11bml4LnNoIHbhuqtuIGPDsm4ga8O9IHThu7EgXFxyIChjYXJyaWFnZSByZXR1cm4pLiIKICBleGl0IDEKZmkKbGluZXM9JCh3YyAtbCA8IGRlcGxveS11bml4LnNoIHwgdHIgLWQgJyAnKQppZiBbICIkbGluZXMiIC1uZSA0IF07IHRoZW4KICBlY2hvICJT4buRIGTDsm5nIHRyb25nIGRlcGxveS11bml4LnNoIGtow7RuZyBraOG7m3AgdOG7h3AgZ+G7kWMgKGPDsyB0aOG7gyBi4bqhbiDEkcOjIMSR4buVaSBcXHIgdGjDoG5oIFxcbiB0aGF5IHbDrCB4b8OhKS4iCiAgZXhpdCAxCmZpCmlmICEgcHJpbnRmICcjIS9iaW4vYmFzaFxuZWNobyAiRGVwbG95aW5nIExhYkZsb3cuLi4iXG5ta2RpciAtcCBidWlsZFxuZWNobyAiRG9uZSJcbicgfCBjbXAgLXMgLSBkZXBsb3ktdW5peC5zaDsgdGhlbgogIGVjaG8gIk7hu5lpIGR1bmcgZGVwbG95LXVuaXguc2ggYuG7iyB0aGF5IMSR4buVaSBuZ2/DoGkga8O9IHThu7EgXFxyIChraeG7g20gdHJhIGzhuqFpIGThuqV1IGfhuqFjaCBjaMOpbyBuZ8aw4bujYyB0cm9uZyAnXFxyJykuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# tr chỉ đọc từ stdin nên dùng < deploy.sh; -d '\\r' xoá đúng ký tự CR và ghi ra deploy-unix.sh\ntr -d '\\r' < deploy.sh > deploy-unix.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>tr reads stdin. Redirect its output to deploy-unix.sh. Removing carriage returns preserves other bytes. Omitting the backslash would remove the letter r.</p><pre>tr -d '\\r' &lt; deploy.sh &gt; deploy-unix.sh</pre>",
+      "solutionExplanationHtmlVi": "<p><code>tr</code> luôn đọc từ đầu vào chuẩn (stdin), nên ta chuyển hướng tệp vào bằng <code>&lt; deploy.sh</code> và ghi ra bằng <code>&gt; deploy-unix.sh</code>. Cờ <code>-d '\\r'</code> xoá đúng ký tự carriage return (<code>\\r</code>) mà không đụng tới nội dung khác. Hai lỗi hay gặp là truyền tên tệp trực tiếp cho <code>tr</code> (lệnh báo lỗi) hoặc quên dấu <code>\\</code> khiến chữ cái <code>r</code> trong mã lệnh bị xoá mất.</p><pre># tr chỉ đọc từ stdin nên dùng &lt; deploy.sh; -d '\\r' xoá đúng ký tự CR và ghi ra deploy-unix.sh\ntr -d '\\r' &lt; deploy.sh &gt; deploy-unix.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.4 Predict the output 2",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-4-bo-cong-cu-nho"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'a\\nb\\na\\na\\nb\\n' | uniq</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'a\\nb\\na\\na\\nb\\n' | uniq</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 3.4 Predict the output 2\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\na\nb\na\nb\n\nuniq removes only the adjacent pair of a lines. The separated repetitions remain.\n\n`uniq` chỉ gộp các dòng giống nhau đứng LIỀN KỀ nhau. Hai dòng `a` đứng cạnh nhau ở giữa được gộp thành một dòng `a`, nhưng `a` và `b` ở cách xa nhau không bị gộp vì chưa chạy `sort` trước `uniq`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>a\nb\na\nb</pre><p>uniq removes only the adjacent pair of a lines. The separated repetitions remain.</p>",
+      "solutionExplanationHtmlVi": "<pre>a\nb\na\nb</pre><p><code>uniq</code> chỉ gộp các dòng giống nhau đứng LIỀN KỀ nhau. Hai dòng <code>a</code> đứng cạnh nhau ở giữa được gộp thành một dòng <code>a</code>, nhưng <code>a</code> và <code>b</code> ở cách xa nhau không bị gộp vì chưa chạy <code>sort</code> trước <code>uniq</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>a\nb</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>b\nb</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>a\nb\na\nb</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>a</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>uniq removes only the adjacent pair of a lines. The separated repetitions remain.</p><p><i>VI: <code>uniq</code> chỉ gộp các dòng giống nhau đứng LIỀN KỀ nhau. Hai dòng <code>a</code> đứng cạnh nhau ở giữa được gộp thành một dòng <code>a</code>, nhưng <code>a</code> và <code>b</code> ở cách xa nhau không bị gộp vì chưa chạy <code>sort</code> trước <code>uniq</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 3.4 Sort photo folder sizes with sort -h",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-4-bo-cong-cu-nho"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-sort-photo-folder-sizes-with-sort-h.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '12M\\tanh-da-lat\\n512K\\tanh-the\\n2G\\tanh-ky-yeu\\n80K\\ticon\\n450M\\tanh-phu-quoc\\n' &gt; dung-luong.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains <code>dung-luong.txt</code>, which lists sizes of subfolders in a photo archive (each line has a size with <code>K</code>, <code>M</code>, or <code>G</code> suffix, followed by a tab and the folder name).<br><br>Use <b>one <code>sort</code> command</b> to sort <code>dung-luong.txt</code> from <b>largest to smallest</b> (understanding human-readable units <code>K &lt; M &lt; G</code>) and write the result to <code>ket-qua.txt</code>.<br><br>For example, the first line of <code>ket-qua.txt</code> must be the largest folder (in <code>G</code>).</p><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-sort-photo-folder-sizes-with-sort-h.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1zIGtldC1xdWEudHh0IF07IHRoZW4KICBlY2hvICJDaMawYSBjw7MgdOG7h3Aga2V0LXF1YS50eHQgaG/hurdjIHThu4dwIMSRYW5nIHLhu5duZy4iCiAgZXhpdCAxCmZpCmxpbmVzPSQod2MgLWwgPCBrZXQtcXVhLnR4dCB8IHRyIC1kICcgJykKaWYgWyAiJGxpbmVzIiAtbmUgNSBdOyB0aGVuCiAgZWNobyAiU+G7kSBkw7JuZyB0cm9uZyBrZXQtcXVhLnR4dCBraMO0bmcga2jhu5twIHbhu5tpIGR1bmctbHVvbmcudHh0LiIKICBleGl0IDEKZmkKaWYgcHJpbnRmICc4MEtcdGljb25cbjUxMktcdGFuaC10aGVcbjEyTVx0YW5oLWRhLWxhdFxuNDUwTVx0YW5oLXBodS1xdW9jXG4yR1x0YW5oLWt5LXlldVxuJyB8IGNtcCAtcyAtIGtldC1xdWEudHh0OyB0aGVuCiAgZWNobyAiVGjhu6kgdOG7sSB0cm9uZyBrZXQtcXVhLnR4dCDEkWFuZyB0xINuZyBk4bqnbiB0aGF5IHbDrCB04burIGzhu5tuIMSR4bq/biBuaOG7jy4iCiAgZXhpdCAxCmZpCmlmICEgcHJpbnRmICcyR1x0YW5oLWt5LXlldVxuNDUwTVx0YW5oLXBodS1xdW9jXG4xMk1cdGFuaC1kYS1sYXRcbjUxMktcdGFuaC10aGVcbjgwS1x0aWNvblxuJyB8IGNtcCAtcyAtIGtldC1xdWEudHh0OyB0aGVuCiAgZWNobyAiVGjhu6kgdOG7sSB0cm9uZyBrZXQtcXVhLnR4dCBjaMawYSDEkcO6bmcgdGhlbyBkdW5nIGzGsOG7o25nIHRo4buxYyB04bq/IChLIDwgTSA8IEcpLiIKICBleGl0IDEKZmkKZXhpdCAw' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-sort-photo-folder-sizes-with-sort-h.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '12M\\tanh-da-lat\\n512K\\tanh-the\\n2G\\tanh-ky-yeu\\n80K\\ticon\\n450M\\tanh-phu-quoc\\n' &gt; dung-luong.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại có tệp <code>dung-luong.txt</code> ghi lại dung lượng các thư mục con trong kho ảnh (mỗi dòng gồm dung lượng có đơn vị <code>K</code>, <code>M</code>, <code>G</code>, theo sau là dấu tab và tên thư mục).<br><br>Hãy dùng <b>một lệnh <code>sort</code></b> để sắp xếp <code>dung-luong.txt</code> theo dung lượng <b>từ lớn đến nhỏ</b> (hiểu đúng đơn vị <code>K &lt; M &lt; G</code>) và ghi kết quả vào <code>ket-qua.txt</code>.<br><br>Ví dụ dòng đầu tiên của <code>ket-qua.txt</code> phải là thư mục nặng nhất (đơn vị <code>G</code>).</p><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-sort-photo-folder-sizes-with-sort-h.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1zIGtldC1xdWEudHh0IF07IHRoZW4KICBlY2hvICJDaMawYSBjw7MgdOG7h3Aga2V0LXF1YS50eHQgaG/hurdjIHThu4dwIMSRYW5nIHLhu5duZy4iCiAgZXhpdCAxCmZpCmxpbmVzPSQod2MgLWwgPCBrZXQtcXVhLnR4dCB8IHRyIC1kICcgJykKaWYgWyAiJGxpbmVzIiAtbmUgNSBdOyB0aGVuCiAgZWNobyAiU+G7kSBkw7JuZyB0cm9uZyBrZXQtcXVhLnR4dCBraMO0bmcga2jhu5twIHbhu5tpIGR1bmctbHVvbmcudHh0LiIKICBleGl0IDEKZmkKaWYgcHJpbnRmICc4MEtcdGljb25cbjUxMktcdGFuaC10aGVcbjEyTVx0YW5oLWRhLWxhdFxuNDUwTVx0YW5oLXBodS1xdW9jXG4yR1x0YW5oLWt5LXlldVxuJyB8IGNtcCAtcyAtIGtldC1xdWEudHh0OyB0aGVuCiAgZWNobyAiVGjhu6kgdOG7sSB0cm9uZyBrZXQtcXVhLnR4dCDEkWFuZyB0xINuZyBk4bqnbiB0aGF5IHbDrCB04burIGzhu5tuIMSR4bq/biBuaOG7jy4iCiAgZXhpdCAxCmZpCmlmICEgcHJpbnRmICcyR1x0YW5oLWt5LXlldVxuNDUwTVx0YW5oLXBodS1xdW9jXG4xMk1cdGFuaC1kYS1sYXRcbjUxMktcdGFuaC10aGVcbjgwS1x0aWNvblxuJyB8IGNtcCAtcyAtIGtldC1xdWEudHh0OyB0aGVuCiAgZWNobyAiVGjhu6kgdOG7sSB0cm9uZyBrZXQtcXVhLnR4dCBjaMawYSDEkcO6bmcgdGhlbyBkdW5nIGzGsOG7o25nIHRo4buxYyB04bq/IChLIDwgTSA8IEcpLiIKICBleGl0IDEKZmkKZXhpdCAw' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Choose human-readable size sorting for K, M and G.|||Mặc định `sort` so sánh theo chữ cái, còn `-n` chỉ so sánh phần số mà không hiểu đơn vị `K`, `M`, `G`. Hãy dùng cờ dành cho kích thước dễ đọc (human-readable).",
+        "Combine -h and -r and save ket-qua.txt.|||Kết hợp cờ `-h` (human-numeric) với cờ `-r` (đảo ngược để lớn nhất lên đầu), rồi chuyển hướng ra `ket-qua.txt` bằng `>`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-sort-photo-folder-sizes-with-sort-h.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '12M\\tanh-da-lat\\n512K\\tanh-the\\n2G\\tanh-ky-yeu\\n80K\\ticon\\n450M\\tanh-phu-quoc\\n' > dung-luong.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-sort-photo-folder-sizes-with-sort-h.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1zIGtldC1xdWEudHh0IF07IHRoZW4KICBlY2hvICJDaMawYSBjw7MgdOG7h3Aga2V0LXF1YS50eHQgaG/hurdjIHThu4dwIMSRYW5nIHLhu5duZy4iCiAgZXhpdCAxCmZpCmxpbmVzPSQod2MgLWwgPCBrZXQtcXVhLnR4dCB8IHRyIC1kICcgJykKaWYgWyAiJGxpbmVzIiAtbmUgNSBdOyB0aGVuCiAgZWNobyAiU+G7kSBkw7JuZyB0cm9uZyBrZXQtcXVhLnR4dCBraMO0bmcga2jhu5twIHbhu5tpIGR1bmctbHVvbmcudHh0LiIKICBleGl0IDEKZmkKaWYgcHJpbnRmICc4MEtcdGljb25cbjUxMktcdGFuaC10aGVcbjEyTVx0YW5oLWRhLWxhdFxuNDUwTVx0YW5oLXBodS1xdW9jXG4yR1x0YW5oLWt5LXlldVxuJyB8IGNtcCAtcyAtIGtldC1xdWEudHh0OyB0aGVuCiAgZWNobyAiVGjhu6kgdOG7sSB0cm9uZyBrZXQtcXVhLnR4dCDEkWFuZyB0xINuZyBk4bqnbiB0aGF5IHbDrCB04burIGzhu5tuIMSR4bq/biBuaOG7jy4iCiAgZXhpdCAxCmZpCmlmICEgcHJpbnRmICcyR1x0YW5oLWt5LXlldVxuNDUwTVx0YW5oLXBodS1xdW9jXG4xMk1cdGFuaC1kYS1sYXRcbjUxMktcdGFuaC10aGVcbjgwS1x0aWNvblxuJyB8IGNtcCAtcyAtIGtldC1xdWEudHh0OyB0aGVuCiAgZWNobyAiVGjhu6kgdOG7sSB0cm9uZyBrZXQtcXVhLnR4dCBjaMawYSDEkcO6bmcgdGhlbyBkdW5nIGzGsOG7o25nIHRo4buxYyB04bq/IChLIDwgTSA8IEcpLiIKICBleGl0IDEKZmkKZXhpdCAw' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# -h so sánh đúng đơn vị K/M/G, -r đảo ngược để dung lượng lớn nhất lên đầu\nsort -hr dung-luong.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Numeric sorting alone ranks 512K above 2G. The human-numeric flag interprets units, and reverse order places the largest first.</p><pre>sort -hr dung-luong.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>sort -n</code> chỉ đọc phần số ở đầu dòng nên coi <code>512K</code> lớn hơn <code>2G</code>. Cờ <code>-h</code> (human-numeric) hiểu hậu tố <code>K</code>, <code>M</code>, <code>G</code>, và cờ <code>-r</code> đảo thứ tự từ lớn đến nhỏ. Kết hợp <code>sort -hr</code> cho đúng thứ tự dung lượng thực tế trên cả macOS và Linux.</p><pre># -h so sánh đúng đơn vị K/M/G, -r đảo ngược để dung lượng lớn nhất lên đầu\nsort -hr dung-luong.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.4 Predict the output 3",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-4-bo-cong-cu-nho"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'a 1\\nb  2\\nc 3\\n' | cut -d' ' -f2 | paste -sd, -</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'a 1\\nb  2\\nc 3\\n' | cut -d' ' -f2 | paste -sd, -</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 3.4 Predict the output 3\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print? (Notice the second line has TWO spaces between b and 2.)Đoạn lệnh sau in ra gì? (Chú ý dòng thứ hai có HAI dấu cách giữa b và 2.)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n1,,3\n\nEach space is a separator. The two spaces after b create an empty second field, which paste preserves between commas.\n\n`cut -d' '` coi MỖI dấu cách là một dấu phân cách riêng. Ở dòng `b  2`, giữa hai dấu cách liên tiếp là một trường rỗng nên cột 2 là chuỗi rỗng (còn `2` bị đẩy sang cột 3). Khi `paste -sd, -` nối ba dòng `1`, dòng rỗng và `3` lại bằng dấu phẩy, kết quả là `1,,3`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>1,,3</pre><p>Each space is a separator. The two spaces after b create an empty second field, which paste preserves between commas.</p>",
+      "solutionExplanationHtmlVi": "<pre>1,,3</pre><p><code>cut -d' '</code> coi MỖI dấu cách là một dấu phân cách riêng. Ở dòng <code>b  2</code>, giữa hai dấu cách liên tiếp là một trường rỗng nên cột 2 là chuỗi rỗng (còn <code>2</code> bị đẩy sang cột 3). Khi <code>paste -sd, -</code> nối ba dòng <code>1</code>, dòng rỗng và <code>3</code> lại bằng dấu phẩy, kết quả là <code>1,,3</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print? (Notice the second line has TWO spaces between <code>b</code> and <code>2</code>.)</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì? (Chú ý dòng thứ hai có HAI dấu cách giữa <code>b</code> và <code>2</code>.)</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>1,3</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>1,2,3</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>1, 2,3</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1,,3</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Each space is a separator. The two spaces after b create an empty second field, which paste preserves between commas.</p><p><i>VI: <code>cut -d' '</code> coi MỖI dấu cách là một dấu phân cách riêng. Ở dòng <code>b  2</code>, giữa hai dấu cách liên tiếp là một trường rỗng nên cột 2 là chuỗi rỗng (còn <code>2</code> bị đẩy sang cột 3). Khi <code>paste -sd, -</code> nối ba dòng <code>1</code>, dòng rỗng và <code>3</code> lại bằng dấu phẩy, kết quả là <code>1,,3</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 3.4 Find duplicate order IDs with cut, sort, and uniq",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-4-bo-cong-cu-nho"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-find-duplicate-order-ids-with-cut-so.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &lt;&lt;'EOF' &gt; don-hang.csv\nma_don,khach_hang,so_tien,trang_thai\nORD-101,an,250000,paid\nORD-102,binh,120000,paid\nORD-103,chi,480000,pending\nORD-101,an,250000,paid\nORD-104,dung,95000,paid\nORD-105,ha,310000,cancelled\nORD-103,chi,480000,paid\nORD-106,khoa,180000,paid\nORD-101,an,250000,paid\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p><code>don-hang.csv</code> is an exported daily order log with 4 comma-separated columns: <code>ma_don,khach_hang,so_tien,trang_thai</code>. Some order IDs may have been recorded more than once.<br><br>Build a pipeline to find all <b>order IDs (column 1)</b> that appear <b>more than once</b>, sorted in ascending order, one ID per line, and save the result to <code>trung-lap.txt</code>.<br><br>Format requirements for <code>trung-lap.txt</code>:<br>- Order IDs only (no other columns, no counts, no header line).<br>- Example:</p><pre>ORD-901\nORD-905</pre><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-find-duplicate-order-ids-with-cut-so.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIHRydW5nLWxhcC50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIHTDrG0gdGjhuqV5IHThu4dwIHRydW5nLWxhcC50eHQuIgogIGV4aXQgMQpmaQppZiBbICEgLXMgdHJ1bmctbGFwLnR4dCBdOyB0aGVuCiAgZWNobyAiVOG7h3AgdHJ1bmctbGFwLnR4dCDEkWFuZyBy4buXbmcgKGjDo3kgbmjhu5sgc+G6r3AgeOG6v3AgYuG6sW5nIHNvcnQgdHLGsOG7m2Mga2hpIGzhu41jIGLhurFuZyB1bmlxKS4iCiAgZXhpdCAxCmZpCmlmIGdyZXAgLXEgJywnIHRydW5nLWxhcC50eHQ7IHRoZW4KICBlY2hvICJU4buHcCB0cnVuZy1sYXAudHh0IGNo4buJIG7Dqm4gY2jhu6lhIGPhu5l0IG3DoyDEkcahbiBow6BuZywga2jDtG5nIGdp4buvIGzhuqFpIGPDoWMgY+G7mXQga2jDoWMuIgogIGV4aXQgMQpmaQppZiBncmVwIC1xICdtYV9kb24nIHRydW5nLWxhcC50eHQ7IHRoZW4KICBlY2hvICJLaMO0bmcgxJHGsGEgZMOybmcgdGnDqnUgxJHhu4EgdsOgbyB04buHcCB0cnVuZy1sYXAudHh0LiIKICBleGl0IDEKZmkKaWYgISBwcmludGYgJ09SRC0xMDFcbk9SRC0xMDNcbicgfCBjbXAgLXMgLSB0cnVuZy1sYXAudHh0OyB0aGVuCiAgZWNobyAiRGFuaCBzw6FjaCBtw6MgxJHGoW4gaMOgbmcgdHLDuW5nIGzhurdwIHRyb25nIHRydW5nLWxhcC50eHQgY2jGsGEgY2jDrW5oIHjDoWMuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-find-duplicate-order-ids-with-cut-so.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &lt;&lt;'EOF' &gt; don-hang.csv\nma_don,khach_hang,so_tien,trang_thai\nORD-101,an,250000,paid\nORD-102,binh,120000,paid\nORD-103,chi,480000,pending\nORD-101,an,250000,paid\nORD-104,dung,95000,paid\nORD-105,ha,310000,cancelled\nORD-103,chi,480000,paid\nORD-106,khoa,180000,paid\nORD-101,an,250000,paid\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Tệp <code>don-hang.csv</code> là bản xuất log đơn hàng trong ngày, gồm 4 cột phân cách bằng dấu phẩy: <code>ma_don,khach_hang,so_tien,trang_thai</code>. Hệ thống nghi ngờ có một số đơn bị ghi nhận trùng mã.<br><br>Hãy kết hợp ống dẫn (pipeline) để tìm các <b>mã đơn hàng (cột 1)</b> xuất hiện <b>nhiều hơn một lần</b>, sắp xếp tăng dần, mỗi mã một dòng và ghi vào <code>trung-lap.txt</code>.<br><br>Yêu cầu định dạng <code>trung-lap.txt</code>:<br>- Chỉ chứa mã đơn hàng (không kèm các cột khác, không kèm số lần xuất hiện, không có dòng tiêu đề).<br>- Ví dụ:</p><pre>ORD-901\nORD-905</pre><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-find-duplicate-order-ids-with-cut-so.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIHRydW5nLWxhcC50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIHTDrG0gdGjhuqV5IHThu4dwIHRydW5nLWxhcC50eHQuIgogIGV4aXQgMQpmaQppZiBbICEgLXMgdHJ1bmctbGFwLnR4dCBdOyB0aGVuCiAgZWNobyAiVOG7h3AgdHJ1bmctbGFwLnR4dCDEkWFuZyBy4buXbmcgKGjDo3kgbmjhu5sgc+G6r3AgeOG6v3AgYuG6sW5nIHNvcnQgdHLGsOG7m2Mga2hpIGzhu41jIGLhurFuZyB1bmlxKS4iCiAgZXhpdCAxCmZpCmlmIGdyZXAgLXEgJywnIHRydW5nLWxhcC50eHQ7IHRoZW4KICBlY2hvICJU4buHcCB0cnVuZy1sYXAudHh0IGNo4buJIG7Dqm4gY2jhu6lhIGPhu5l0IG3DoyDEkcahbiBow6BuZywga2jDtG5nIGdp4buvIGzhuqFpIGPDoWMgY+G7mXQga2jDoWMuIgogIGV4aXQgMQpmaQppZiBncmVwIC1xICdtYV9kb24nIHRydW5nLWxhcC50eHQ7IHRoZW4KICBlY2hvICJLaMO0bmcgxJHGsGEgZMOybmcgdGnDqnUgxJHhu4EgdsOgbyB04buHcCB0cnVuZy1sYXAudHh0LiIKICBleGl0IDEKZmkKaWYgISBwcmludGYgJ09SRC0xMDFcbk9SRC0xMDNcbicgfCBjbXAgLXMgLSB0cnVuZy1sYXAudHh0OyB0aGVuCiAgZWNobyAiRGFuaCBzw6FjaCBtw6MgxJHGoW4gaMOgbmcgdHLDuW5nIGzhurdwIHRyb25nIHRydW5nLWxhcC50eHQgY2jGsGEgY2jDrW5oIHjDoWMuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Skip the header with tail -n +2 and extract the first comma-separated field.|||Dùng `tail -n +2` để bỏ dòng tiêu đề và `cut -d, -f1` để tách riêng cột mã đơn hàng.",
+        "Sort before uniq -d so duplicates become adjacent.|||`uniq -d` chỉ thấy các dòng trùng đứng liền kề nhau, nên bạn bắt buộc phải đưa qua `sort` trước khi đưa vào `uniq -d`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-find-duplicate-order-ids-with-cut-so.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > don-hang.csv\nma_don,khach_hang,so_tien,trang_thai\nORD-101,an,250000,paid\nORD-102,binh,120000,paid\nORD-103,chi,480000,pending\nORD-101,an,250000,paid\nORD-104,dung,95000,paid\nORD-105,ha,310000,cancelled\nORD-103,chi,480000,paid\nORD-106,khoa,180000,paid\nORD-101,an,250000,paid\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-find-duplicate-order-ids-with-cut-so.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1mIHRydW5nLWxhcC50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIHTDrG0gdGjhuqV5IHThu4dwIHRydW5nLWxhcC50eHQuIgogIGV4aXQgMQpmaQppZiBbICEgLXMgdHJ1bmctbGFwLnR4dCBdOyB0aGVuCiAgZWNobyAiVOG7h3AgdHJ1bmctbGFwLnR4dCDEkWFuZyBy4buXbmcgKGjDo3kgbmjhu5sgc+G6r3AgeOG6v3AgYuG6sW5nIHNvcnQgdHLGsOG7m2Mga2hpIGzhu41jIGLhurFuZyB1bmlxKS4iCiAgZXhpdCAxCmZpCmlmIGdyZXAgLXEgJywnIHRydW5nLWxhcC50eHQ7IHRoZW4KICBlY2hvICJU4buHcCB0cnVuZy1sYXAudHh0IGNo4buJIG7Dqm4gY2jhu6lhIGPhu5l0IG3DoyDEkcahbiBow6BuZywga2jDtG5nIGdp4buvIGzhuqFpIGPDoWMgY+G7mXQga2jDoWMuIgogIGV4aXQgMQpmaQppZiBncmVwIC1xICdtYV9kb24nIHRydW5nLWxhcC50eHQ7IHRoZW4KICBlY2hvICJLaMO0bmcgxJHGsGEgZMOybmcgdGnDqnUgxJHhu4EgdsOgbyB04buHcCB0cnVuZy1sYXAudHh0LiIKICBleGl0IDEKZmkKaWYgISBwcmludGYgJ09SRC0xMDFcbk9SRC0xMDNcbicgfCBjbXAgLXMgLSB0cnVuZy1sYXAudHh0OyB0aGVuCiAgZWNobyAiRGFuaCBzw6FjaCBtw6MgxJHGoW4gaMOgbmcgdHLDuW5nIGzhurdwIHRyb25nIHRydW5nLWxhcC50eHQgY2jGsGEgY2jDrW5oIHjDoWMuIgogIGV4aXQgMQpmaQpleGl0IDA=' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bỏ tiêu đề, rút cột 1 theo dấu phẩy, sắp xếp gom các mã giống nhau đứng cạnh nhau rồi lọc trùng bằng uniq -d\ntail -n +2 don-hang.csv | cut -d, -f1 | sort | uniq -d > trung-lap.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>cut selects the order ID column. uniq -d reports repeated adjacent lines, so separating identical IDs would hide duplicates.</p><pre>tail -n +2 don-hang.csv | cut -d, -f1 | sort | uniq -d &gt; trung-lap.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>tail -n +2</code> bỏ dòng tiêu đề CSV, <code>cut -d, -f1</code> tách cột 1 vì tệp phân cách bằng một ký tự đơn (<code>,</code>). <code>uniq -d</code> chỉ in ra những dòng xuất hiện từ 2 lần trở lên khi chúng đứng sát nhau, nên thiếu <code>sort</code> phía trước sẽ cho kết quả rỗng.</p><pre># Bỏ tiêu đề, rút cột 1 theo dấu phẩy, sắp xếp gom các mã giống nhau đứng cạnh nhau rồi lọc trùng bằng uniq -d\ntail -n +2 don-hang.csv | cut -d, -f1 | sort | uniq -d &gt; trung-lap.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.4 Find the top 3 most requested URLs on a web server",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-4-bo-cong-cu-nho"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-find-the-top-3-most-requested-urls-o.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &lt;&lt;'EOF' &gt; yeu-cau.log\n203.0.113.45   GET   /api/v1/posts    200\n10.0.0.5       GET   /api/v1/auth     401\n198.51.100.7   POST  /api/v1/orders   201\n203.0.113.45   GET   /api/v1/posts    200\n10.0.0.5       GET   /api/v1/posts    200\n198.51.100.7   GET   /api/v1/auth     200\n203.0.113.45   POST  /api/v1/orders   201\n10.0.0.5       GET   /api/v1/posts    200\n192.0.2.19     GET   /api/v1/health   200\n203.0.113.45   GET   /api/v1/posts    200\n198.51.100.7   GET   /api/v1/auth     200\n10.0.0.5       GET   /api/v1/posts    200\n203.0.113.45   GET   /api/v1/posts    200\n198.51.100.7   GET   /api/v1/posts    200\n10.0.0.5       GET   /api/v1/posts    200\n203.0.113.45   GET   /api/v1/posts    200\n198.51.100.7   GET   /api/v1/auth     401\n10.0.0.5       GET   /api/v1/orders   201\n192.0.2.19     GET   /api/v1/posts    200\n203.0.113.45   GET   /api/v1/auth     200\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p><code>yeu-cau.log</code> records recent web server requests in 4 columns aligned with <b>multiple spaces</b>: IP, HTTP method, URL path, and status code.<br><br>Write a pipeline to find the <b>top 3 most requested URLs (column 3)</b> with their request counts, sorted from highest to lowest, and save the result to <code>top3.txt</code>.<br><br>Format requirements for <code>top3.txt</code>:<br>- Exactly 3 lines, in the standard <code>uniq -c</code> output format (<code>&lt;count&gt; &lt;url&gt;</code>, leading spaces may vary between macOS and Linux and are accepted).<br>- Format example:</p><pre>      9 /api/v1/items\n      4 /api/v1/login\n      2 /api/v1/users</pre><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-find-the-top-3-most-requested-urls-o.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1zIHRvcDMudHh0IF07IHRoZW4KICBlY2hvICJDaMawYSBjw7MgdOG7h3AgdG9wMy50eHQgaG/hurdjIHThu4dwIMSRYW5nIHLhu5duZy4iCiAgZXhpdCAxCmZpCmxpbmVzPSQod2MgLWwgPCB0b3AzLnR4dCB8IHRyIC1kICcgJykKaWYgWyAiJGxpbmVzIiAtbmUgMyBdOyB0aGVuCiAgZWNobyAiVOG7h3AgdG9wMy50eHQgcGjhuqNpIGNo4bupYSDEkcO6bmcgMyBkw7JuZyB0xrDGoW5nIOG7qW5nIHbhu5tpIDMgxJHGsOG7nW5nIGThuqtuIMSR4bupbmcgxJHhuqd1LiIKICBleGl0IDEKZmkKZ290PSQoYXdrICd7JDE9JDE7IHByaW50fScgdG9wMy50eHQpCmV4cGVjdGVkPSQocHJpbnRmICcxMSAvYXBpL3YxL3Bvc3RzXG41IC9hcGkvdjEvYXV0aFxuMyAvYXBpL3YxL29yZGVycycpCmlmIFsgIiRnb3QiICE9ICIkZXhwZWN0ZWQiIF07IHRoZW4KICBlY2hvICJO4buZaSBkdW5nIGhv4bq3YyB0aOG7qSB04buxIHRyb25nIHRvcDMudHh0IGNoxrBhIMSRw7puZyAoa2nhu4NtIHRyYSBs4bqhaSBjw6FjaCB0w6FjaCBj4buZdCAzIGPDsyBuaGnhu4F1IGThuqV1IGPDoWNoIHbDoCBz4bqvcCB44bq/cCBnaeG6o20gZOG6p24gdGhlbyBz4buRKS4iCiAgZXhpdCAxCmZpCmV4aXQgMA==' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-find-the-top-3-most-requested-urls-o.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &lt;&lt;'EOF' &gt; yeu-cau.log\n203.0.113.45   GET   /api/v1/posts    200\n10.0.0.5       GET   /api/v1/auth     401\n198.51.100.7   POST  /api/v1/orders   201\n203.0.113.45   GET   /api/v1/posts    200\n10.0.0.5       GET   /api/v1/posts    200\n198.51.100.7   GET   /api/v1/auth     200\n203.0.113.45   POST  /api/v1/orders   201\n10.0.0.5       GET   /api/v1/posts    200\n192.0.2.19     GET   /api/v1/health   200\n203.0.113.45   GET   /api/v1/posts    200\n198.51.100.7   GET   /api/v1/auth     200\n10.0.0.5       GET   /api/v1/posts    200\n203.0.113.45   GET   /api/v1/posts    200\n198.51.100.7   GET   /api/v1/posts    200\n10.0.0.5       GET   /api/v1/posts    200\n203.0.113.45   GET   /api/v1/posts    200\n198.51.100.7   GET   /api/v1/auth     401\n10.0.0.5       GET   /api/v1/orders   201\n192.0.2.19     GET   /api/v1/posts    200\n203.0.113.45   GET   /api/v1/auth     200\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Tệp <code>yeu-cau.log</code> ghi lại các lượt truy cập gần đây vào máy chủ web, gồm 4 cột căn thẳng hàng bằng <b>nhiều dấu cách</b>: IP, phương thức HTTP, đường dẫn (URL) và mã trạng thái.<br><br>Hãy viết một chuỗi ống dẫn (pipeline) để tìm <b>3 đường dẫn (cột 3)</b> được gọi nhiều nhất cùng số lượt gọi, sắp xếp từ nhiều nhất đến ít nhất, và ghi vào <code>top3.txt</code>.<br><br>Yêu cầu định dạng <code>top3.txt</code>:<br>- Gồm đúng 3 dòng, theo định dạng đầu ra chuẩn của <code>uniq -c</code> (<code>&lt;số lượt&gt; &lt;đường dẫn&gt;</code>, khoảng trắng ở đầu dòng có thể khác nhau giữa macOS và Linux đều được chấp nhận).<br>- Ví dụ định dạng:</p><pre>      9 /api/v1/items\n      4 /api/v1/login\n      2 /api/v1/users</pre><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-find-the-top-3-most-requested-urls-o.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1zIHRvcDMudHh0IF07IHRoZW4KICBlY2hvICJDaMawYSBjw7MgdOG7h3AgdG9wMy50eHQgaG/hurdjIHThu4dwIMSRYW5nIHLhu5duZy4iCiAgZXhpdCAxCmZpCmxpbmVzPSQod2MgLWwgPCB0b3AzLnR4dCB8IHRyIC1kICcgJykKaWYgWyAiJGxpbmVzIiAtbmUgMyBdOyB0aGVuCiAgZWNobyAiVOG7h3AgdG9wMy50eHQgcGjhuqNpIGNo4bupYSDEkcO6bmcgMyBkw7JuZyB0xrDGoW5nIOG7qW5nIHbhu5tpIDMgxJHGsOG7nW5nIGThuqtuIMSR4bupbmcgxJHhuqd1LiIKICBleGl0IDEKZmkKZ290PSQoYXdrICd7JDE9JDE7IHByaW50fScgdG9wMy50eHQpCmV4cGVjdGVkPSQocHJpbnRmICcxMSAvYXBpL3YxL3Bvc3RzXG41IC9hcGkvdjEvYXV0aFxuMyAvYXBpL3YxL29yZGVycycpCmlmIFsgIiRnb3QiICE9ICIkZXhwZWN0ZWQiIF07IHRoZW4KICBlY2hvICJO4buZaSBkdW5nIGhv4bq3YyB0aOG7qSB04buxIHRyb25nIHRvcDMudHh0IGNoxrBhIMSRw7puZyAoa2nhu4NtIHRyYSBs4bqhaSBjw6FjaCB0w6FjaCBj4buZdCAzIGPDsyBuaGnhu4F1IGThuqV1IGPDoWNoIHbDoCBz4bqvcCB44bq/cCBnaeG6o20gZOG6p24gdGhlbyBz4buRKS4iCiAgZXhpdCAxCmZpCmV4aXQgMA==' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use awk '{print $3}' for uneven spacing.|||Vì các cột cách nhau bằng nhiều dấu cách không đều, `cut -d' ' -f3` sẽ trả về chuỗi rỗng. Hãy dùng `awk '{print $3}'` (hoặc nén khoảng trắng bằng `tr -s ' '` trước khi `cut`).",
+        "Sort, count with uniq -c, rank with sort -rn and take the first three.|||Áp dụng mẫu đếm theo nhóm 5 bước: lấy cột 3 | `sort` | `uniq -c` | `sort -rn` | `head -3`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-find-the-top-3-most-requested-urls-o.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > yeu-cau.log\n203.0.113.45   GET   /api/v1/posts    200\n10.0.0.5       GET   /api/v1/auth     401\n198.51.100.7   POST  /api/v1/orders   201\n203.0.113.45   GET   /api/v1/posts    200\n10.0.0.5       GET   /api/v1/posts    200\n198.51.100.7   GET   /api/v1/auth     200\n203.0.113.45   POST  /api/v1/orders   201\n10.0.0.5       GET   /api/v1/posts    200\n192.0.2.19     GET   /api/v1/health   200\n203.0.113.45   GET   /api/v1/posts    200\n198.51.100.7   GET   /api/v1/auth     200\n10.0.0.5       GET   /api/v1/posts    200\n203.0.113.45   GET   /api/v1/posts    200\n198.51.100.7   GET   /api/v1/posts    200\n10.0.0.5       GET   /api/v1/posts    200\n203.0.113.45   GET   /api/v1/posts    200\n198.51.100.7   GET   /api/v1/auth     401\n10.0.0.5       GET   /api/v1/orders   201\n192.0.2.19     GET   /api/v1/posts    200\n203.0.113.45   GET   /api/v1/auth     200\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-find-the-top-3-most-requested-urls-o.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1zIHRvcDMudHh0IF07IHRoZW4KICBlY2hvICJDaMawYSBjw7MgdOG7h3AgdG9wMy50eHQgaG/hurdjIHThu4dwIMSRYW5nIHLhu5duZy4iCiAgZXhpdCAxCmZpCmxpbmVzPSQod2MgLWwgPCB0b3AzLnR4dCB8IHRyIC1kICcgJykKaWYgWyAiJGxpbmVzIiAtbmUgMyBdOyB0aGVuCiAgZWNobyAiVOG7h3AgdG9wMy50eHQgcGjhuqNpIGNo4bupYSDEkcO6bmcgMyBkw7JuZyB0xrDGoW5nIOG7qW5nIHbhu5tpIDMgxJHGsOG7nW5nIGThuqtuIMSR4bupbmcgxJHhuqd1LiIKICBleGl0IDEKZmkKZ290PSQoYXdrICd7JDE9JDE7IHByaW50fScgdG9wMy50eHQpCmV4cGVjdGVkPSQocHJpbnRmICcxMSAvYXBpL3YxL3Bvc3RzXG41IC9hcGkvdjEvYXV0aFxuMyAvYXBpL3YxL29yZGVycycpCmlmIFsgIiRnb3QiICE9ICIkZXhwZWN0ZWQiIF07IHRoZW4KICBlY2hvICJO4buZaSBkdW5nIGhv4bq3YyB0aOG7qSB04buxIHRyb25nIHRvcDMudHh0IGNoxrBhIMSRw7puZyAoa2nhu4NtIHRyYSBs4bqhaSBjw6FjaCB0w6FjaCBj4buZdCAzIGPDsyBuaGnhu4F1IGThuqV1IGPDoWNoIHbDoCBz4bqvcCB44bq/cCBnaeG6o20gZOG6p24gdGhlbyBz4buRKS4iCiAgZXhpdCAxCmZpCmV4aXQgMA==' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# awk mặc định gộp nhiều dấu cách liên tiếp; sau đó đếm nhóm theo chuỗi 5 bước chuẩn\nawk '{print $3}' yeu-cau.log | sort | uniq -c | sort -rn | head -3 > top3.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>cut treats each space as a separator and can return an empty field. awk collapses whitespace. Grouping and ranking the URLs gives their request frequencies.</p><pre>awk '{print $3}' yeu-cau.log | sort | uniq -c | sort -rn | head -3 &gt; top3.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Với dữ liệu căn lề bằng nhiều khoảng trắng, <code>cut -d' '</code> tách từng dấu cách một nên trả về trường rỗng. <code>awk '{print $3}'</code> (hoặc <code>tr -s ' ' | cut -d' ' -f3</code>) gộp khoảng trắng trước khi rút cột 3. Tiếp theo <code>sort | uniq -c | sort -rn | head -3</code> là mẫu 5 bước để đếm tần suất và lấy top 3 theo số giảm dần.</p><pre># awk mặc định gộp nhiều dấu cách liên tiếp; sau đó đếm nhóm theo chuỗi 5 bước chuẩn\nawk '{print $3}' yeu-cau.log | sort | uniq -c | sort -rn | head -3 &gt; top3.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.4 Join team members and tasks with join",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-4-bo-cong-cu-nho"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-join-team-members-and-tasks-with-joi.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &lt;&lt;'EOF' &gt; thanh-vien.csv\nid,ten,vai_tro\nu3,chi,frontend\nu1,an,backend\nu2,binh,devops\nu4,dung,qa\nEOF\ncat &lt;&lt;'EOF' &gt; nhiem-vu.csv\nid,ma_task\nu3,LF-12\nu1,LF-07\nu3,LF-15\nu4,LF-09\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the <b>LabFlow</b> group project, you have two CSV files (both have a header line and are <b>unsorted</b>):<br>- <code>thanh-vien.csv</code>: columns <code>id,ten,vai_tro</code><br>- <code>nhiem-vu.csv</code>: columns <code>id,ma_task</code><br><br>Use <code>join</code> (along with skipping headers and sorting first) to match each member with their task ID by the <code>id</code> column, <b>keeping members who have no assigned task yet</b> (LEFT JOIN), and write the result to <code>phan-cong.csv</code>.<br><br>Format requirements for <code>phan-cong.csv</code>:<br>- No header line, comma-separated, sorted ascending by <code>id</code>.<br>- Members without a task still appear with their 3 columns from <code>thanh-vien.csv</code>. Example:</p><pre>u1,an,backend,LF-07\nu2,binh,devops</pre><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-join-team-members-and-tasks-with-joi.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1zIHBoYW4tY29uZy5jc3YgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCBwaGFuLWNvbmcuY3N2IGhv4bq3YyB04buHcCDEkWFuZyBy4buXbmcuIgogIGV4aXQgMQpmaQppZiBncmVwIC1xICdeaWQsJyBwaGFuLWNvbmcuY3N2OyB0aGVuCiAgZWNobyAiQ+G6p24gYuG7jyBkw7JuZyB0acOqdSDEkeG7gSBj4bunYSBoYWkgdOG7h3AgQ1NWIHRyxrDhu5tjIGtoaSBnaMOpcC4iCiAgZXhpdCAxCmZpCmlmICEgZ3JlcCAtcSAnXnUyLCcgcGhhbi1jb25nLmNzdjsgdGhlbgogIGVjaG8gIlRoaeG6v3UgdGjDoG5oIHZpw6puIGNoxrBhIGPDsyBuaGnhu4dtIHbhu6UgKGPhuqduIGdp4buvIGzhuqFpIGTDsm5nIGtow7RuZyBjw7MgY+G6t3Ag4bufIHThu4dwIHRo4bupIG5o4bqldCkuIgogIGV4aXQgMQpmaQppZiAhIHByaW50ZiAndTEsYW4sYmFja2VuZCxMRi0wN1xudTIsYmluaCxkZXZvcHNcbnUzLGNoaSxmcm9udGVuZCxMRi0xMlxudTMsY2hpLGZyb250ZW5kLExGLTE1XG51NCxkdW5nLHFhLExGLTA5XG4nIHwgY21wIC1zIC0gcGhhbi1jb25nLmNzdjsgdGhlbgogIGVjaG8gIk7hu5lpIGR1bmcgaG/hurdjIHRo4bupIHThu7EgdHJvbmcgcGhhbi1jb25nLmNzdiBjaMawYSBraOG7m3Aga+G6v3QgcXXhuqMgZ2jDqXAgdGhlbyBj4buZdCBpZC4iCiAgZXhpdCAxCmZpCmV4aXQgMA==' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-join-team-members-and-tasks-with-joi.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat &lt;&lt;'EOF' &gt; thanh-vien.csv\nid,ten,vai_tro\nu3,chi,frontend\nu1,an,backend\nu2,binh,devops\nu4,dung,qa\nEOF\ncat &lt;&lt;'EOF' &gt; nhiem-vu.csv\nid,ma_task\nu3,LF-12\nu1,LF-07\nu3,LF-15\nu4,LF-09\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong đồ án nhóm <b>LabFlow</b>, bạn có hai tệp CSV (đều có dòng tiêu đề và <b>chưa sắp xếp</b>):<br>- <code>thanh-vien.csv</code>: cột <code>id,ten,vai_tro</code><br>- <code>nhiem-vu.csv</code>: cột <code>id,ma_task</code><br><br>Hãy dùng <code>join</code> (kết hợp bỏ tiêu đề và sắp xếp trước) để ghép thông tin mỗi thành viên với mã nhiệm vụ theo cột <code>id</code>, <b>giữ lại cả thành viên chưa được giao nhiệm vụ</b> (kiểu LEFT JOIN), ghi kết quả vào <code>phan-cong.csv</code>.<br><br>Yêu cầu định dạng <code>phan-cong.csv</code>:<br>- Không có dòng tiêu đề, phân cách bằng dấu phẩy <code>,</code>, sắp xếp theo <code>id</code> tăng dần.<br>- Thành viên chưa có nhiệm vụ vẫn xuất hiện với 3 cột từ <code>thanh-vien.csv</code>. Ví dụ:</p><pre>u1,an,backend,LF-07\nu2,binh,devops</pre><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-join-team-members-and-tasks-with-joi.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1zIHBoYW4tY29uZy5jc3YgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCBwaGFuLWNvbmcuY3N2IGhv4bq3YyB04buHcCDEkWFuZyBy4buXbmcuIgogIGV4aXQgMQpmaQppZiBncmVwIC1xICdeaWQsJyBwaGFuLWNvbmcuY3N2OyB0aGVuCiAgZWNobyAiQ+G6p24gYuG7jyBkw7JuZyB0acOqdSDEkeG7gSBj4bunYSBoYWkgdOG7h3AgQ1NWIHRyxrDhu5tjIGtoaSBnaMOpcC4iCiAgZXhpdCAxCmZpCmlmICEgZ3JlcCAtcSAnXnUyLCcgcGhhbi1jb25nLmNzdjsgdGhlbgogIGVjaG8gIlRoaeG6v3UgdGjDoG5oIHZpw6puIGNoxrBhIGPDsyBuaGnhu4dtIHbhu6UgKGPhuqduIGdp4buvIGzhuqFpIGTDsm5nIGtow7RuZyBjw7MgY+G6t3Ag4bufIHThu4dwIHRo4bupIG5o4bqldCkuIgogIGV4aXQgMQpmaQppZiAhIHByaW50ZiAndTEsYW4sYmFja2VuZCxMRi0wN1xudTIsYmluaCxkZXZvcHNcbnUzLGNoaSxmcm9udGVuZCxMRi0xMlxudTMsY2hpLGZyb250ZW5kLExGLTE1XG51NCxkdW5nLHFhLExGLTA5XG4nIHwgY21wIC1zIC0gcGhhbi1jb25nLmNzdjsgdGhlbgogIGVjaG8gIk7hu5lpIGR1bmcgaG/hurdjIHRo4bupIHThu7EgdHJvbmcgcGhhbi1jb25nLmNzdiBjaMawYSBraOG7m3Aga+G6v3QgcXXhuqMgZ2jDqXAgdGhlbyBj4buZdCBpZC4iCiAgZXhpdCAxCmZpCmV4aXQgMA==' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Sort both inputs by the join key after removing headers.|||`join` đòi hỏi cả hai đầu vào đã sắp xếp theo khoá ghép. Bạn có thể bỏ tiêu đề và sắp xếp tại chỗ bằng phép thay thế tiến trình (process substitution): `<(tail -n +2 tệp | sort)`.",
+        "Use -t, for comma-separated fields and -a1 for unmatched first-file rows.|||Dùng `-t,` để chỉ định dấu phân cách là dấu phẩy và `-a1` để giữ lại các dòng của tệp thứ nhất không có cặp ghép ở tệp thứ hai."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-join-team-members-and-tasks-with-joi.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > thanh-vien.csv\nid,ten,vai_tro\nu3,chi,frontend\nu1,an,backend\nu2,binh,devops\nu4,dung,qa\nEOF\ncat <<'EOF' > nhiem-vu.csv\nid,ma_task\nu3,LF-12\nu1,LF-07\nu3,LF-15\nu4,LF-09\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-join-team-members-and-tasks-with-joi.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'aWYgWyAhIC1zIHBoYW4tY29uZy5jc3YgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCBwaGFuLWNvbmcuY3N2IGhv4bq3YyB04buHcCDEkWFuZyBy4buXbmcuIgogIGV4aXQgMQpmaQppZiBncmVwIC1xICdeaWQsJyBwaGFuLWNvbmcuY3N2OyB0aGVuCiAgZWNobyAiQ+G6p24gYuG7jyBkw7JuZyB0acOqdSDEkeG7gSBj4bunYSBoYWkgdOG7h3AgQ1NWIHRyxrDhu5tjIGtoaSBnaMOpcC4iCiAgZXhpdCAxCmZpCmlmICEgZ3JlcCAtcSAnXnUyLCcgcGhhbi1jb25nLmNzdjsgdGhlbgogIGVjaG8gIlRoaeG6v3UgdGjDoG5oIHZpw6puIGNoxrBhIGPDsyBuaGnhu4dtIHbhu6UgKGPhuqduIGdp4buvIGzhuqFpIGTDsm5nIGtow7RuZyBjw7MgY+G6t3Ag4bufIHThu4dwIHRo4bupIG5o4bqldCkuIgogIGV4aXQgMQpmaQppZiAhIHByaW50ZiAndTEsYW4sYmFja2VuZCxMRi0wN1xudTIsYmluaCxkZXZvcHNcbnUzLGNoaSxmcm9udGVuZCxMRi0xMlxudTMsY2hpLGZyb250ZW5kLExGLTE1XG51NCxkdW5nLHFhLExGLTA5XG4nIHwgY21wIC1zIC0gcGhhbi1jb25nLmNzdjsgdGhlbgogIGVjaG8gIk7hu5lpIGR1bmcgaG/hurdjIHRo4bupIHThu7EgdHJvbmcgcGhhbi1jb25nLmNzdiBjaMawYSBraOG7m3Aga+G6v3QgcXXhuqMgZ2jDqXAgdGhlbyBj4buZdCBpZC4iCiAgZXhpdCAxCmZpCmV4aXQgMA==' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bỏ tiêu đề, sắp xếp cả hai luồng theo khoá rồi ghép bằng join -t, -a1 (LEFT JOIN)\njoin -t, -a1 <(tail -n +2 thanh-vien.csv | LC_ALL=C sort) <(tail -n +2 nhiem-vu.csv | LC_ALL=C sort) > phan-cong.csv\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>join compares the first columns by default. Matching sort order is essential. Removing headers prevents a spurious match, and -a1 keeps members without a task.</p><pre>join -t, -a1 &lt;(tail -n +2 thanh-vien.csv | LC_ALL=C sort) &lt;(tail -n +2 nhiem-vu.csv | LC_ALL=C sort) &gt; phan-cong.csv</pre>",
+      "solutionExplanationHtmlVi": "<p><code>join</code> ghép hai tệp theo cột khoá (mặc định là cột 1) giống phép JOIN trong SQL, với điều kiện cả hai tệp đều đã sắp xếp cùng thứ tự. <code>tail -n +2</code> loại dòng tiêu đề để tránh ghép nhầm hai dòng <code>id,...</code>, <code>-t,</code> đặt dấu phân cách là dấu phẩy, và <code>-a1</code> giữ nguyên các dòng ở tệp 1 không tìm thấy cặp ở tệp 2 (LEFT JOIN).</p><pre># Bỏ tiêu đề, sắp xếp cả hai luồng theo khoá rồi ghép bằng join -t, -a1 (LEFT JOIN)\njoin -t, -a1 &lt;(tail -n +2 thanh-vien.csv | LC_ALL=C sort) &lt;(tail -n +2 nhiem-vu.csv | LC_ALL=C sort) &gt; phan-cong.csv</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.4 Predict the output 4",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-4-bo-cong-cu-nho"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'curl\\ngit\\njq\\n' &gt; a.txt\nprintf 'curl\\nhtop\\njq\\n' &gt; b.txt\ncomm -13 a.txt b.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'curl\\ngit\\njq\\n' &gt; a.txt\nprintf 'curl\\nhtop\\njq\\n' &gt; b.txt\ncomm -13 a.txt b.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 3.4 Predict the output 4\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nhtop\n\ncomm -13 hides lines unique to the first file and lines common to both. Only htop is unique to the second file.\n\n`comm` chia kết quả thành 3 cột: cột 1 chỉ có ở tệp đầu (`git`), cột 2 chỉ có ở tệp sau (`htop`), cột 3 có ở cả hai (`curl`, `jq`). Các chữ số đi sau dấu `-` là các cột bị ẨN đi: `-13` ẩn cột 1 và cột 3, nên chỉ còn lại cột 2 là `htop`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>htop</pre><p>comm -13 hides lines unique to the first file and lines common to both. Only htop is unique to the second file.</p>",
+      "solutionExplanationHtmlVi": "<pre>htop</pre><p><code>comm</code> chia kết quả thành 3 cột: cột 1 chỉ có ở tệp đầu (<code>git</code>), cột 2 chỉ có ở tệp sau (<code>htop</code>), cột 3 có ở cả hai (<code>curl</code>, <code>jq</code>). Các chữ số đi sau dấu <code>-</code> là các cột bị ẨN đi: <code>-13</code> ẩn cột 1 và cột 3, nên chỉ còn lại cột 2 là <code>htop</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>htop</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>git</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>curl\ngit\njq</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>curl\njq</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>comm -13 hides lines unique to the first file and lines common to both. Only htop is unique to the second file.</p><p><i>VI: <code>comm</code> chia kết quả thành 3 cột: cột 1 chỉ có ở tệp đầu (<code>git</code>), cột 2 chỉ có ở tệp sau (<code>htop</code>), cột 3 có ở cả hai (<code>curl</code>, <code>jq</code>). Các chữ số đi sau dấu <code>-</code> là các cột bị ẨN đi: <code>-13</code> ẩn cột 1 và cột 3, nên chỉ còn lại cột 2 là <code>htop</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 3.4 Pre-demo web server audit",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [],
+      "prerequisites": [
+        "lnx-3-4-bo-cong-cu-nho"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Paste the setup block into Bash to create and enter a fresh temporary directory. Work in the same terminal session.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-pre-demo-web-server-audit.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf 'nginx\\ncurl\\njq\\ngit\\npostgresql\\n' &gt; can-cai.txt\nprintf 'git\\nnginx\\ncurl\\nhtop\\n' &gt; da-cai.txt\ncat &lt;&lt;'EOF' &gt; sshd.cu\nPort 22\nPermitRootLogin yes\nPasswordAuthentication yes\nX11Forwarding yes\nUsePAM yes\nEOF\ncat &lt;&lt;'EOF' &gt; sshd.moi\nPort 22\nPermitRootLogin no\nPasswordAuthentication no\nX11Forwarding yes\nUsePAM yes\nMaxAuthTries 3\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Before a web server demo, you have collected audit files in the current directory:<br>- <code>can-cai.txt</code>: packages the application needs (unsorted).<br>- <code>da-cai.txt</code>: packages currently installed on the server (unsorted).<br>- <code>sshd.cu</code> and <code>sshd.moi</code>: SSH config before and after hardening.<br><br>Run a sequence of commands to produce these <b>4 report files</b>:<br>1. <code>thieu.txt</code>: packages in <code>can-cai.txt</code> that are <b>missing</b> from <code>da-cai.txt</code>, sorted alphabetically and joined onto <b>a single line</b> separated by commas (e.g. <code>a,b</code>).<br>2. <code>du.txt</code>: packages in <code>da-cai.txt</code> that are <b>not</b> in <code>can-cai.txt</code>, one per line, sorted.<br>3. <code>thay-doi.diff</code>: unified diff from <code>sshd.cu</code> to <code>sshd.moi</code> using <code>diff -u</code>.<br>4. <code>so-dong-them.txt</code>: a single number showing how many lines were <b>added</b> in <code>thay-doi.diff</code> (excluding the <code>+++</code> header line).</p><h4>Check</h4><p>Paste the check after your attempt. The check uses base64 to keep the answer out of sight while you work. A successful run ends with ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-pre-demo-web-server-audit.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'bG9pPTAKCmlmIFsgISAtcyB0aGlldS50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCB0aGlldS50eHQgaG/hurdjIHThu4dwIMSRYW5nIHLhu5duZy4iCiAgbG9pPTEKZWxzZQogIHRoaWV1X2dvdD0kKGNhdCB0aGlldS50eHQpCiAgdGhpZXVfbGluZXM9JCh3YyAtbCA8IHRoaWV1LnR4dCB8IHRyIC1kICcgJykKICBpZiBbICIkdGhpZXVfbGluZXMiIC1ndCAxIF0gfHwgWyAiJHRoaWV1X2dvdCIgIT0gImpxLHBvc3RncmVzcWwiIF07IHRoZW4KICAgIGVjaG8gIlThu4dwIHRoaWV1LnR4dCBjaMawYSDEkcO6bmcgKGtp4buDbSB0cmEgbOG6oWkgdmnhu4djIHPhuq9wIHjhur9wIHRyxrDhu5tjIGNvbW0gdsOgIG7hu5FpIHRow6BuaCBt4buZdCBkw7JuZyBjw6FjaCBuaGF1IGLhurFuZyBk4bqldSBwaOG6qXkpLiIKICAgIGxvaT0xCiAgZmkKZmkKCmlmIFsgISAtcyBkdS50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCBkdS50eHQgaG/hurdjIHThu4dwIMSRYW5nIHLhu5duZy4iCiAgbG9pPTEKZWxzZQogIGlmICEgcHJpbnRmICdodG9wXG4nIHwgY21wIC1zIC0gZHUudHh0OyB0aGVuCiAgICBlY2hvICJU4buHcCBkdS50eHQgY2jGsGEgxJHDum5nIGRhbmggc8OhY2ggZ8OzaSB0aOG7q2EgKG5o4bubIHPhuq9wIHjhur9wIGPhuqMgaGFpIHThu4dwIHRyxrDhu5tjIGtoaSBkw7luZyBjb21tKS4iCiAgICBsb2k9MQogIGZpCmZpCgppZiBbICEgLXMgdGhheS1kb2kuZGlmZiBdOyB0aGVuCiAgZWNobyAiQ2jGsGEgY8OzIHThu4dwIHRoYXktZG9pLmRpZmYgaG/hurdjIHThu4dwIMSRYW5nIHLhu5duZy4iCiAgbG9pPTEKZWxzZQogIGlmICEgZ3JlcCAtcSAnXi0tLSAnIHRoYXktZG9pLmRpZmYgfHwgISBncmVwIC1xICdeKysrICcgdGhheS1kb2kuZGlmZiB8fCAhIGdyZXAgLXEgJ15AQCAnIHRoYXktZG9pLmRpZmY7IHRoZW4KICAgIGVjaG8gIlThu4dwIHRoYXktZG9pLmRpZmYgY2jGsGEgxJHDum5nIMSR4buLbmggZOG6oW5nIHVuaWZpZWQgZGlmZiAoZGlmZiAtdSkuIgogICAgbG9pPTEKICBlbGlmICEgZ3JlcCAtcSAnXi1QZXJtaXRSb290TG9naW4geWVzJCcgdGhheS1kb2kuZGlmZiB8fCAhIGdyZXAgLXEgJ14rUGVybWl0Um9vdExvZ2luIG5vJCcgdGhheS1kb2kuZGlmZiB8fCAhIGdyZXAgLXEgJ14rTWF4QXV0aFRyaWVzIDMkJyB0aGF5LWRvaS5kaWZmOyB0aGVuCiAgICBlY2hvICJU4buHcCB0aGF5LWRvaS5kaWZmIGNoxrBhIGto4bubcCBjaGnhu4F1IHNvIHPDoW5oIHThu6sgc3NoZC5jdSBzYW5nIHNzaGQubW9pLiIKICAgIGxvaT0xCiAgZmkKZmkKCmlmIFsgISAtcyBzby1kb25nLXRoZW0udHh0IF07IHRoZW4KICBlY2hvICJDaMawYSBjw7MgdOG7h3Agc28tZG9uZy10aGVtLnR4dCBob+G6t2MgdOG7h3AgxJFhbmcgcuG7l25nLiIKICBsb2k9MQplbHNlCiAgdGhlbV92YWw9JCh0ciAtZCAnIFx0JyA8IHNvLWRvbmctdGhlbS50eHQpCiAgaWYgWyAiJHRoZW1fdmFsIiAhPSAiMyIgXTsgdGhlbgogICAgZWNobyAiU+G7kSB0cm9uZyBzby1kb25nLXRoZW0udHh0IGNoxrBhIMSRw7puZyBz4buRIGTDsm5nIMSRxrDhu6NjIHRow6ptIG3hu5tpIChuaOG7myBsb+G6oWkgdHLhu6sgZMOybmcgdGnDqnUgxJHhu4EgKysrKS4iCiAgICBsb2k9MQogIGZpCmZpCgpleGl0ICIkbG9pIg==' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Dán khối chuẩn bị vào Bash để tạo và vào thư mục tạm riêng. Làm bài trong cùng cửa sổ terminal.</p><pre>if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-pre-demo-web-server-audit.XXXXXXXX\") &amp;&amp; cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf 'nginx\\ncurl\\njq\\ngit\\npostgresql\\n' &gt; can-cai.txt\nprintf 'git\\nnginx\\ncurl\\nhtop\\n' &gt; da-cai.txt\ncat &lt;&lt;'EOF' &gt; sshd.cu\nPort 22\nPermitRootLogin yes\nPasswordAuthentication yes\nX11Forwarding yes\nUsePAM yes\nEOF\ncat &lt;&lt;'EOF' &gt; sshd.moi\nPort 22\nPermitRootLogin no\nPasswordAuthentication no\nX11Forwarding yes\nUsePAM yes\nMaxAuthTries 3\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi</pre><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trước buổi demo trên máy chủ web, bạn đã thu sẵn các tệp kiểm tra vào thư mục hiện tại:<br>- <code>can-cai.txt</code>: danh sách gói phần mềm ứng dụng cần (chưa sắp xếp).<br>- <code>da-cai.txt</code>: danh sách gói hiện đang cài trên máy chủ (chưa sắp xếp).<br>- <code>sshd.cu</code> và <code>sshd.moi</code>: hai bản cấu hình SSH trước và sau khi siết bảo mật.<br><br>Hãy chạy chuỗi lệnh để tạo ra <b>4 tệp báo cáo</b> sau:<br>1. <code>thieu.txt</code>: các gói có trong <code>can-cai.txt</code> nhưng <b>chưa có</b> trong <code>da-cai.txt</code>, sắp xếp theo bảng chữ cái và gộp hết vào <b>một dòng duy nhất</b>, cách nhau bởi dấu phẩy (ví dụ: <code>a,b</code>).<br>2. <code>du.txt</code>: các gói có trong <code>da-cai.txt</code> nhưng <b>không có</b> trong <code>can-cai.txt</code>, mỗi gói một dòng, đã sắp xếp.<br>3. <code>thay-doi.diff</code>: bản so sánh dạng hợp nhất (unified diff) từ <code>sshd.cu</code> sang <code>sshd.moi</code> bằng <code>diff -u</code>.<br>4. <code>so-dong-them.txt</code>: chứa đúng <b>một con số</b> là số dòng được thêm mới trong <code>thay-doi.diff</code> (không tính dòng tiêu đề <code>+++</code>).</p><h4>Kiểm tra</h4><p>Dán khối kiểm sau khi làm. Lệnh kiểm được mã hoá base64 để tránh nhìn thấy đáp án trước khi thử. Dòng cuối khi đạt là ĐẠT.</p><pre>if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-pre-demo-web-server-audit.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'bG9pPTAKCmlmIFsgISAtcyB0aGlldS50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCB0aGlldS50eHQgaG/hurdjIHThu4dwIMSRYW5nIHLhu5duZy4iCiAgbG9pPTEKZWxzZQogIHRoaWV1X2dvdD0kKGNhdCB0aGlldS50eHQpCiAgdGhpZXVfbGluZXM9JCh3YyAtbCA8IHRoaWV1LnR4dCB8IHRyIC1kICcgJykKICBpZiBbICIkdGhpZXVfbGluZXMiIC1ndCAxIF0gfHwgWyAiJHRoaWV1X2dvdCIgIT0gImpxLHBvc3RncmVzcWwiIF07IHRoZW4KICAgIGVjaG8gIlThu4dwIHRoaWV1LnR4dCBjaMawYSDEkcO6bmcgKGtp4buDbSB0cmEgbOG6oWkgdmnhu4djIHPhuq9wIHjhur9wIHRyxrDhu5tjIGNvbW0gdsOgIG7hu5FpIHRow6BuaCBt4buZdCBkw7JuZyBjw6FjaCBuaGF1IGLhurFuZyBk4bqldSBwaOG6qXkpLiIKICAgIGxvaT0xCiAgZmkKZmkKCmlmIFsgISAtcyBkdS50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCBkdS50eHQgaG/hurdjIHThu4dwIMSRYW5nIHLhu5duZy4iCiAgbG9pPTEKZWxzZQogIGlmICEgcHJpbnRmICdodG9wXG4nIHwgY21wIC1zIC0gZHUudHh0OyB0aGVuCiAgICBlY2hvICJU4buHcCBkdS50eHQgY2jGsGEgxJHDum5nIGRhbmggc8OhY2ggZ8OzaSB0aOG7q2EgKG5o4bubIHPhuq9wIHjhur9wIGPhuqMgaGFpIHThu4dwIHRyxrDhu5tjIGtoaSBkw7luZyBjb21tKS4iCiAgICBsb2k9MQogIGZpCmZpCgppZiBbICEgLXMgdGhheS1kb2kuZGlmZiBdOyB0aGVuCiAgZWNobyAiQ2jGsGEgY8OzIHThu4dwIHRoYXktZG9pLmRpZmYgaG/hurdjIHThu4dwIMSRYW5nIHLhu5duZy4iCiAgbG9pPTEKZWxzZQogIGlmICEgZ3JlcCAtcSAnXi0tLSAnIHRoYXktZG9pLmRpZmYgfHwgISBncmVwIC1xICdeKysrICcgdGhheS1kb2kuZGlmZiB8fCAhIGdyZXAgLXEgJ15AQCAnIHRoYXktZG9pLmRpZmY7IHRoZW4KICAgIGVjaG8gIlThu4dwIHRoYXktZG9pLmRpZmYgY2jGsGEgxJHDum5nIMSR4buLbmggZOG6oW5nIHVuaWZpZWQgZGlmZiAoZGlmZiAtdSkuIgogICAgbG9pPTEKICBlbGlmICEgZ3JlcCAtcSAnXi1QZXJtaXRSb290TG9naW4geWVzJCcgdGhheS1kb2kuZGlmZiB8fCAhIGdyZXAgLXEgJ14rUGVybWl0Um9vdExvZ2luIG5vJCcgdGhheS1kb2kuZGlmZiB8fCAhIGdyZXAgLXEgJ14rTWF4QXV0aFRyaWVzIDMkJyB0aGF5LWRvaS5kaWZmOyB0aGVuCiAgICBlY2hvICJU4buHcCB0aGF5LWRvaS5kaWZmIGNoxrBhIGto4bubcCBjaGnhu4F1IHNvIHPDoW5oIHThu6sgc3NoZC5jdSBzYW5nIHNzaGQubW9pLiIKICAgIGxvaT0xCiAgZmkKZmkKCmlmIFsgISAtcyBzby1kb25nLXRoZW0udHh0IF07IHRoZW4KICBlY2hvICJDaMawYSBjw7MgdOG7h3Agc28tZG9uZy10aGVtLnR4dCBob+G6t2MgdOG7h3AgxJFhbmcgcuG7l25nLiIKICBsb2k9MQplbHNlCiAgdGhlbV92YWw9JCh0ciAtZCAnIFx0JyA8IHNvLWRvbmctdGhlbS50eHQpCiAgaWYgWyAiJHRoZW1fdmFsIiAhPSAiMyIgXTsgdGhlbgogICAgZWNobyAiU+G7kSB0cm9uZyBzby1kb25nLXRoZW0udHh0IGNoxrBhIMSRw7puZyBz4buRIGTDsm5nIMSRxrDhu6NjIHRow6ptIG3hu5tpIChuaOG7myBsb+G6oWkgdHLhu6sgZMOybmcgdGnDqnUgxJHhu4EgKysrKS4iCiAgICBsb2k9MQogIGZpCmZpCgpleGl0ICIkbG9pIg==' | base64 -d) &amp;&amp; (cd -- \"$ct_lab\" &amp;&amp; bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Sort both inputs for comm. Use -23 for missing packages and -13 for extras. Join lines with paste -sd, -.|||Luôn sắp xếp hai tệp trước khi đưa vào `comm` bằng `<(sort ...)`: `comm -23` giữ cột 1 (còn thiếu), `comm -13` giữ cột 2 (cài thừa). Để nối nhiều dòng thành một dòng ngăn bằng dấu phẩy, dùng `paste -sd, -` (nhớ dấu `-` cuối để chạy được trên cả macOS).",
+        "Save diff -u sshd.cu sshd.moi > thay-doi.diff and count additions with grep -c '^+[^+]'.|||Tạo diff bằng `diff -u sshd.cu sshd.moi > thay-doi.diff` (mã thoát `1` là bình thường khi hai tệp khác nhau). Để đếm dòng thêm mới mà không đếm nhầm `+++`, lọc bằng mẫu `^+[^+]` với `grep -c`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-34-pre-demo-web-server-audit.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf 'nginx\\ncurl\\njq\\ngit\\npostgresql\\n' > can-cai.txt\nprintf 'git\\nnginx\\ncurl\\nhtop\\n' > da-cai.txt\ncat <<'EOF' > sshd.cu\nPort 22\nPermitRootLogin yes\nPasswordAuthentication yes\nX11Forwarding yes\nUsePAM yes\nEOF\ncat <<'EOF' > sshd.moi\nPort 22\nPermitRootLogin no\nPasswordAuthentication no\nX11Forwarding yes\nUsePAM yes\nMaxAuthTries 3\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "if [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-34-pre-demo-web-server-audit.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif ct_check=$(printf '%s' 'bG9pPTAKCmlmIFsgISAtcyB0aGlldS50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCB0aGlldS50eHQgaG/hurdjIHThu4dwIMSRYW5nIHLhu5duZy4iCiAgbG9pPTEKZWxzZQogIHRoaWV1X2dvdD0kKGNhdCB0aGlldS50eHQpCiAgdGhpZXVfbGluZXM9JCh3YyAtbCA8IHRoaWV1LnR4dCB8IHRyIC1kICcgJykKICBpZiBbICIkdGhpZXVfbGluZXMiIC1ndCAxIF0gfHwgWyAiJHRoaWV1X2dvdCIgIT0gImpxLHBvc3RncmVzcWwiIF07IHRoZW4KICAgIGVjaG8gIlThu4dwIHRoaWV1LnR4dCBjaMawYSDEkcO6bmcgKGtp4buDbSB0cmEgbOG6oWkgdmnhu4djIHPhuq9wIHjhur9wIHRyxrDhu5tjIGNvbW0gdsOgIG7hu5FpIHRow6BuaCBt4buZdCBkw7JuZyBjw6FjaCBuaGF1IGLhurFuZyBk4bqldSBwaOG6qXkpLiIKICAgIGxvaT0xCiAgZmkKZmkKCmlmIFsgISAtcyBkdS50eHQgXTsgdGhlbgogIGVjaG8gIkNoxrBhIGPDsyB04buHcCBkdS50eHQgaG/hurdjIHThu4dwIMSRYW5nIHLhu5duZy4iCiAgbG9pPTEKZWxzZQogIGlmICEgcHJpbnRmICdodG9wXG4nIHwgY21wIC1zIC0gZHUudHh0OyB0aGVuCiAgICBlY2hvICJU4buHcCBkdS50eHQgY2jGsGEgxJHDum5nIGRhbmggc8OhY2ggZ8OzaSB0aOG7q2EgKG5o4bubIHPhuq9wIHjhur9wIGPhuqMgaGFpIHThu4dwIHRyxrDhu5tjIGtoaSBkw7luZyBjb21tKS4iCiAgICBsb2k9MQogIGZpCmZpCgppZiBbICEgLXMgdGhheS1kb2kuZGlmZiBdOyB0aGVuCiAgZWNobyAiQ2jGsGEgY8OzIHThu4dwIHRoYXktZG9pLmRpZmYgaG/hurdjIHThu4dwIMSRYW5nIHLhu5duZy4iCiAgbG9pPTEKZWxzZQogIGlmICEgZ3JlcCAtcSAnXi0tLSAnIHRoYXktZG9pLmRpZmYgfHwgISBncmVwIC1xICdeKysrICcgdGhheS1kb2kuZGlmZiB8fCAhIGdyZXAgLXEgJ15AQCAnIHRoYXktZG9pLmRpZmY7IHRoZW4KICAgIGVjaG8gIlThu4dwIHRoYXktZG9pLmRpZmYgY2jGsGEgxJHDum5nIMSR4buLbmggZOG6oW5nIHVuaWZpZWQgZGlmZiAoZGlmZiAtdSkuIgogICAgbG9pPTEKICBlbGlmICEgZ3JlcCAtcSAnXi1QZXJtaXRSb290TG9naW4geWVzJCcgdGhheS1kb2kuZGlmZiB8fCAhIGdyZXAgLXEgJ14rUGVybWl0Um9vdExvZ2luIG5vJCcgdGhheS1kb2kuZGlmZiB8fCAhIGdyZXAgLXEgJ14rTWF4QXV0aFRyaWVzIDMkJyB0aGF5LWRvaS5kaWZmOyB0aGVuCiAgICBlY2hvICJU4buHcCB0aGF5LWRvaS5kaWZmIGNoxrBhIGto4bubcCBjaGnhu4F1IHNvIHPDoW5oIHThu6sgc3NoZC5jdSBzYW5nIHNzaGQubW9pLiIKICAgIGxvaT0xCiAgZmkKZmkKCmlmIFsgISAtcyBzby1kb25nLXRoZW0udHh0IF07IHRoZW4KICBlY2hvICJDaMawYSBjw7MgdOG7h3Agc28tZG9uZy10aGVtLnR4dCBob+G6t2MgdOG7h3AgxJFhbmcgcuG7l25nLiIKICBsb2k9MQplbHNlCiAgdGhlbV92YWw9JCh0ciAtZCAnIFx0JyA8IHNvLWRvbmctdGhlbS50eHQpCiAgaWYgWyAiJHRoZW1fdmFsIiAhPSAiMyIgXTsgdGhlbgogICAgZWNobyAiU+G7kSB0cm9uZyBzby1kb25nLXRoZW0udHh0IGNoxrBhIMSRw7puZyBz4buRIGTDsm5nIMSRxrDhu6NjIHRow6ptIG3hu5tpIChuaOG7myBsb+G6oWkgdHLhu6sgZMOybmcgdGnDqnUgxJHhu4EgKysrKS4iCiAgICBsb2k9MQogIGZpCmZpCgpleGl0ICIkbG9pIg==' | base64 -d) && (cd -- \"$ct_lab\" && bash -c \"$ct_check\"); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc gói còn thiếu (cột 1 của comm) trên hai danh sách đã sắp xếp rồi gộp thành một dòng\ncomm -23 <(LC_ALL=C sort can-cai.txt) <(LC_ALL=C sort da-cai.txt) | paste -sd, - > thieu.txt\n\n# Lọc gói cài thừa (cột 2 của comm)\ncomm -13 <(LC_ALL=C sort can-cai.txt) <(LC_ALL=C sort da-cai.txt) > du.txt\n\n# Xuất unified diff; || true tránh dừng script vì diff trả về 1 khi hai tệp khác nhau\ndiff -u sshd.cu sshd.moi > thay-doi.diff || true\n\n# Đếm dòng thêm mới bắt đầu bằng +, bỏ qua dòng tiêu đề +++\ngrep -c '^+[^+]' thay-doi.diff > so-dong-them.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>comm requires matching sort order. The final dash gives paste its input on both systems. A diff status of one means differences exist. The pattern avoids counting the +++ header.</p><pre>comm -23 &lt;(LC_ALL=C sort can-cai.txt) &lt;(LC_ALL=C sort da-cai.txt) | paste -sd, - &gt; thieu.txt\n\ncomm -13 &lt;(LC_ALL=C sort can-cai.txt) &lt;(LC_ALL=C sort da-cai.txt) &gt; du.txt\n\ndiff -u sshd.cu sshd.moi &gt; thay-doi.diff || true\n\ngrep -c '^+[^+]' thay-doi.diff &gt; so-dong-them.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>comm</code> chỉ so sánh đúng khi cả hai đầu vào đã được sắp xếp theo cùng locale; nếu quên <code>sort</code>, GNU <code>comm</code> báo lỗi còn macOS <code>comm</code> im lặng in kết quả sai (báo thiếu cả <code>git</code>). <code>paste -sd, -</code> gộp các dòng từ stdin thành một dòng ngăn bằng dấu phẩy và chạy được trên cả macOS lẫn Linux nhờ dấu <code>-</code>. Với <code>diff -u</code>, dòng tiêu đề tệp mới bắt đầu bằng <code>+++</code>, nên dùng mẫu <code>^+[^+]</code> để chỉ đếm đúng các dòng nội dung được thêm mới.</p><pre># Lọc gói còn thiếu (cột 1 của comm) trên hai danh sách đã sắp xếp rồi gộp thành một dòng\ncomm -23 &lt;(LC_ALL=C sort can-cai.txt) &lt;(LC_ALL=C sort da-cai.txt) | paste -sd, - &gt; thieu.txt\n\n# Lọc gói cài thừa (cột 2 của comm)\ncomm -13 &lt;(LC_ALL=C sort can-cai.txt) &lt;(LC_ALL=C sort da-cai.txt) &gt; du.txt\n\n# Xuất unified diff; || true tránh dừng script vì diff trả về 1 khi hai tệp khác nhau\ndiff -u sshd.cu sshd.moi &gt; thay-doi.diff || true\n\n# Đếm dòng thêm mới bắt đầu bằng +, bỏ qua dòng tiêu đề +++\ngrep -c '^+[^+]' thay-doi.diff &gt; so-dong-them.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

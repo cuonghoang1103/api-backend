@@ -30,8 +30,14 @@ function soBash(de, thuMuc) {
       env: { HOME: goc, PATH: '/usr/bin:/bin', LC_ALL: 'C' },
     });
     if (kq.error) throw kq.error;
-    assert.equal(kq.status, loi ? 1 : 0, lenh + '\n' + kq.stderr);
-    if (!loi) assert.equal(kq.stderr, '', lenh);
+    if (loi) {
+      assert.ok(kq.status > 0, lenh + '\n' + kq.stderr);
+      const thongBao = lenh === 'cd start' ? /Not a directory/ : /No such file or directory/;
+      assert.match(kq.stderr, thongBao, lenh);
+    } else {
+      assert.equal(kq.status, 0, lenh + '\n' + kq.stderr);
+      assert.equal(kq.stderr, '', lenh);
+    }
     const ra = kq.stdout.replaceAll(goc, '…');
     assert.equal(ra, mongDoi ? mongDoi + '\n' : '', lenh);
     so++;

@@ -89,4 +89,7 @@ export const ds = [
   },
 ];
 
-export default chuong('lnx-1-3-cay-thu-muc', 'The filesystem hierarchy', ds);
+const moduleCu = chuong('lnx-1-3-cay-thu-muc', 'The filesystem hierarchy', ds);
+
+import { themLuyen } from "./_tu-luyen.mjs";
+export default themLuyen("lnx-1-3-cay-thu-muc", moduleCu);

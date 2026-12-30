@@ -91,4 +91,7 @@ export const ds = [
   },
 ];
 
-export default chuong('lnx-1-2-duong-dan', 'Absolute and relative paths', ds);
+const moduleCu = chuong('lnx-1-2-duong-dan', 'Absolute and relative paths', ds);
+
+import { themLuyen } from "./_tu-luyen.mjs";
+export default themLuyen("lnx-1-2-duong-dan", moduleCu);

@@ -1,0 +1,102 @@
+=== 111-1
+[vi]
+Khi test đỏ lúc nửa đêm, người trực chỉ có thông báo lỗi trong tay. `assertEquals(2, count)` in ra cả hai phía, dạng `expected: <2> but was: <3>`. Đọc xong là biết thừa một phiếu.
+
+- `assertTrue(count == 2)`: phép so đã bị rút thành đúng/sai trước khi JUnit nhìn thấy, nên lỗi chỉ nói mong `true` mà được `false`.
+- `assertFalse(count == 0)`: còn yếu hơn, 1 hay 100 phiếu đều qua.
+- `assertNotNull(count)`: số đếm kiểu `int` thì luôn có giá trị, phép kiểm không bao giờ đỏ.
+
+Để ý thứ tự tham số: **kỳ vọng trước, thực tế sau**. Đảo lại thì test vẫn đỏ đúng lúc, nhưng thông báo nói ngược và dẫn người đọc đi tìm sai chỗ. Nhiều nhóm dùng thêm AssertJ (`assertThat(count).isEqualTo(2)`) vì câu đọc thuận hơn.
+
+[en]
+When a test turns red at midnight, the failure message is all the person on duty has. `assertEquals(2, count)` prints both sides, as `expected: <2> but was: <3>`. One glance says there is an extra ticket.
+
+- `assertTrue(count == 2)` collapses the comparison to true or false before JUnit sees it, so the report only says it wanted `true` and got `false`.
+- `assertFalse(count == 0)` is weaker still: 1 or 100 tickets both pass.
+- `assertNotNull(count)`: an `int` count always has a value, so this never fails.
+
+Mind the argument order: **expected first, actual second**. Swapped, the test still fails at the right moment, but the message reads backwards and sends you looking in the wrong place. Many teams also use AssertJ (`assertThat(count).isEqualTo(2)`) for its readable form.
+
+=== 111-2
+[vi]
+Luật cho mượn 1 đến 7 ngày có hai điểm chuyển: giữa 0 và 1, giữa 7 và 8. Bốn mốc đó là thứ bộ test cần chạm. Câu hỏi là còn thiếu mấy mốc, nên đây là phép trừ tập hợp: tập cần có trừ tập đã thử.
+
+`HashSet` với `removeAll` làm đúng việc đó, và số lần lặp trong dữ liệu không ảnh hưởng.
+[code]
+**Chạy tay** `0 1 1 8`: xoá 0, 1, 8 khỏi tập cần, còn `{7}`, in 1. `0 1 7 8` in 0. `4` không trùng mốc nào, in 4. `1 7` in 2.
+
+Lấy `4 - số phần tử đã nhập` cho ca đầu in 0: bốn số nhưng chỉ ba mốc khác nhau, vì `1` thử hai lần. Đó cũng là bài học về bộ test: nhiều ca chưa chắc phủ nhiều hơn. `1 7` cho thấy nhóm chỉ thử giá trị hợp lệ; một lỗi viết `>= 0` thay cho `>= 1` sẽ lọt qua.
+
+Khi phỏng vấn hỏi "test gì cho khoảng 1–7", kể đủ bốn mốc và nói mỗi mốc bắt lỗi nào.
+
+[en]
+A rule allowing 1 to 7 days has two switching points: between 0 and 1, and between 7 and 8. Those four values are what the tests should touch. The question is how many are missing, a set difference: required minus tried.
+
+A `HashSet` with `removeAll` does exactly that, and repeated data has no effect.
+[code]
+**Trace** `0 1 1 8`: remove 0, 1 and 8 from the required set, leaving `{7}`, print 1. `0 1 7 8` prints 0. `4` hits no mark, print 4. `1 7` prints 2.
+
+Computing `4 - number of inputs` prints 0 for the first case: four numbers but only three distinct marks, since `1` was tried twice. That is also a lesson about test suites: more cases do not mean more coverage. `1 7` shows a team testing valid values only; a bug writing `>= 0` instead of `>= 1` would slip through.
+
+If an interviewer asks what to test for a 1–7 range, name all four marks and the bug each one catches.
+
+=== 111-3
+[vi]
+JUnit mặc định tạo **một đối tượng lớp test mới cho mỗi phương thức**. Field thường được khởi tạo lại cùng đối tượng, nên mỗi test bắt đầu với danh sách rỗng và sau một lần thêm có **1** phiếu.
+
+- **2**: là kết quả khi danh sách được dùng chung, và chỉ ở test chạy sau.
+- **0**: quên mất dòng thêm vừa chạy.
+- **3**: không có lần thêm nào khác để sinh ra số đó.
+
+Còn câu hỏi nối tiếp: đổi sang `static` thì danh sách thuộc về lớp, sống qua các đối tượng. Test chạy trước thấy 1 và xanh, test chạy sau thấy 2 và đỏ. Đảo thứ tự thì tên test bị đỏ đổi theo, dù mã của nó không đổi gì. Đó là dấu hiệu của test phụ thuộc thứ tự, loại lỗi hay được gán oan là "test chập chờn". Cách chữa là bỏ trạng thái chung, hoặc dọn nó trong `@BeforeEach`.
+
+[en]
+By default JUnit creates **a new test class instance for every method**. An ordinary field is rebuilt with that instance, so each test starts with an empty list and holds **1** ticket after one addition.
+
+- **2** is what a shared list gives, and only in the test that runs second.
+- **0** forgets the addition that just ran.
+- **3**: no further additions exist to produce it.
+
+As for the follow-up: made `static`, the list belongs to the class and outlives instances. The test running first sees 1 and passes, the second sees 2 and fails. Reverse the order and the failing name changes, although its code did not. That is the signature of order-dependent tests, often dismissed as "flaky". Cure it by removing the shared state, or clearing it in `@BeforeEach`.
+
+=== 111-4
+[vi]
+Đề cho luật: trễ khi `now` **lớn hơn** `due`. Bằng nhau nghĩa là trả đúng giờ. Vậy dùng `>` chứ không `>=`.
+[code]
+**Chạy tay** `20 20`: 20 không lớn hơn 20, `ON_TIME`. `20 19`: trễ một giây, `LATE`. `9 10` còn sớm, `ON_TIME`.
+
+`>=` chỉ sai đúng ở ca bằng nhau. Một test lấy giờ hệ thống gần như không bao giờ rơi trúng giây đó, nên lỗi nằm yên mãi. Đó là lý do viết mã nhận `Clock`: test truyền `Clock.fixed(...)` và đặt hiện tại **đúng** bằng hạn một cách chủ động.
+
+So sánh phải bằng số. So chuỗi thì `"9"` đứng sau `"10"` và ca `9 10` bị báo trễ.
+
+Đừng áp một luật biên cho mọi nơi: hạn trả sách tính cả mốc, còn hạn của token thì không. Đọc yêu cầu, rồi để một test đặt ngay tại mốc ghi lại quyết định đó.
+
+[en]
+The rule given: late when `now` is **greater than** `due`. Equality means returned on time. So use `>`, not `>=`.
+[code]
+**Trace** `20 20`: 20 is not greater than 20, `ON_TIME`. `20 19`: one second late, `LATE`. `9 10` is early, `ON_TIME`.
+
+`>=` is wrong only in the equal case. A test reading the system time almost never lands on that second, so the bug sleeps forever. That is why code should accept a `Clock`: the test passes `Clock.fixed(...)` and places now **exactly** on the deadline on purpose.
+
+Compare numbers. As strings, `"9"` sorts after `"10"` and `9 10` is reported late.
+
+Do not carry one boundary rule everywhere: a return deadline includes its instant, a token expiry does not. Read the requirement, then let a test placed on the mark record the decision.
+
+=== 111-5
+[vi]
+`@CsvSource` là **nguồn dữ liệu**, nó chỉ có tác dụng khi phương thức được khai là test nhận tham số: **`@ParameterizedTest`**. Mỗi dòng thành một lần chạy, hiện riêng trong báo cáo, nên nhìn là biết mốc nào đỏ.
+
+- `@Test`: dành cho một lần chạy không tham số; thêm tham số vào thì JUnit không biết lấy giá trị ở đâu và báo lỗi.
+- `@BeforeAll`: chạy một lần để chuẩn bị, không phải bài kiểm.
+- `@Disabled`: tắt test, ngược hẳn mục tiêu.
+
+So với một test có vòng `for` qua bốn số: vòng lặp dừng ở lỗi đầu tiên, ba mốc còn lại không được báo. Cũng đừng nhét quá nhiều hành vi khác nhau vào một bảng; khi cột kỳ vọng bắt đầu cần `if` trong thân test thì nên tách ra.
+
+[en]
+`@CsvSource` is a **data source**; it works only when the method is declared as a parameterized test: **`@ParameterizedTest`**. Each line becomes its own run, listed separately in the report, so you see which mark failed.
+
+- `@Test` is for a single run without parameters; give it one and JUnit cannot resolve a value and fails.
+- `@BeforeAll` runs once for preparation and is not a test.
+- `@Disabled` switches a test off, the opposite of the goal.
+
+Compare with one test looping over four numbers: the loop stops at the first failure and the other marks go unreported. Do not cram unrelated behaviours into one table either; once the expected column needs an `if` inside the test body, split it.

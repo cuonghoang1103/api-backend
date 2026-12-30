@@ -1,0 +1,94 @@
+=== 113-1
+[vi]
+Câu hỏi của nhóm chỉ thuộc tầng web: yêu cầu `GET` có tới đúng hàm không. **`@WebMvcTest`** nạp controller và phần hạ tầng MVC, bỏ qua service và kho, nên khởi động nhanh.
+
+- `@Mock`: tạo một đối tượng giả, không dựng đường dẫn nào.
+- `@DataJpaTest`: lát cắt dữ liệu, không có controller.
+- `@BeforeEach`: đánh dấu hàm chuẩn bị, không quyết định nạp gì.
+
+Test đối chiếu (toàn ứng dụng) cũng trả lời được, nhưng kéo theo cả CSDL: chậm hơn, và khi đỏ thì khó biết lỗi ở tầng nào. Trong lát cắt, service mà controller cần phải được cấp bằng `@MockitoBean`. Ghi tên lớp controller vào `@WebMvcTest(LoanController.class)` để không nạp những controller khác cùng các phụ thuộc của chúng. Gửi yêu cầu bằng `MockMvc`, không cần mở cổng thật.
+
+[en]
+The team's question belongs to the web layer only: does the `GET` reach the right handler. **`@WebMvcTest`** loads controllers and MVC infrastructure, leaves out services and storage, and starts quickly.
+
+- `@Mock` creates a fake object and builds no routes.
+- `@DataJpaTest` is the data slice, without controllers.
+- `@BeforeEach` marks a setup method and decides nothing about loading.
+
+A full application test, as in the comparison case, would answer too, but drags the database along: slower, and a failure does not point to a layer. In a slice, any service the controller needs must be supplied with `@MockitoBean`. Name the class, `@WebMvcTest(LoanController.class)`, so other controllers and their dependencies stay out. Send requests through `MockMvc`; no real port is needed.
+
+=== 113-2
+[vi]
+Hai cờ trả lời hai câu độc lập: cần tầng web không, cần kho thật không. Bốn tổ hợp, bốn nhãn: cả hai là `FULL`, chỉ web là `WEB`, chỉ kho là `DATA`, không cần gì là `UNIT`.
+[code]
+**Chạy tay** `1 1`: cờ web bật, xét tiếp cờ kho cũng bật, `FULL`. `1 0`: `WEB`. `0 1`: `DATA`. `0 0`: `UNIT`.
+
+Toán tử ba ngôi lồng nhau bảo đảm cờ thứ hai được hỏi trong cả hai nhánh. Lỗi hay gặp là viết chuỗi `if` mà câu đầu trả `WEB` ngay khi cờ đầu là `1`: nhánh `FULL` không bao giờ tới được, ca `1 1` in `WEB`. Muốn dùng `if` thì hỏi điều kiện kép trước.
+
+Ý đằng sau đáng nhớ hơn mã: chọn mức kiểm **nhỏ nhất** còn trả lời được câu hỏi. Đa số test nên là `UNIT`, ít hơn là lát cắt, và chỉ vài test `FULL` để chắc các tầng nối được với nhau.
+
+[en]
+The two flags answer two independent questions: is the web layer needed, is real storage needed. Four combinations, four labels: both is `FULL`, web only `WEB`, storage only `DATA`, neither `UNIT`.
+[code]
+**Trace** `1 1`: the web flag is on, then the storage flag is on too, `FULL`. `1 0` gives `WEB`, `0 1` gives `DATA`, `0 0` gives `UNIT`.
+
+The nested ternary guarantees the second flag is asked on both branches. A common slip is an `if` chain whose first line returns `WEB` as soon as the first flag is `1`: the `FULL` branch is unreachable and `1 1` prints `WEB`. If you prefer `if`, ask the combined condition first.
+
+The idea matters more than the code: pick the **smallest** test level that still answers the question. Most tests should be `UNIT`, fewer should be slices, and only a handful `FULL` to confirm the layers connect.
+
+=== 113-3
+[vi]
+Lỗi "thiếu `LoanService`" không phải cấu hình hỏng: lát cắt MVC **cố ý** không nạp service. Controller vẫn đòi nó trong constructor, nên phải đưa một bản giả vào context: **`@MockitoBean LoanService`**.
+
+- `@Mock String`: sai kiểu, và `@Mock` của Mockito thuần không đăng ký bean vào Spring.
+- `@BeforeAll`: chạy mã chuẩn bị, mà context đã hỏng từ trước khi có test nào chạy.
+- `@Entity`: đánh dấu bảng dữ liệu, không liên quan.
+
+Sau đó dùng `when(service.find(...)).thenReturn(...)` để điều khiển từng ca: tìm thấy, không thấy, ném lỗi. `@MockitoBean` thay cho `@MockBean` cũ, chú ý khi đọc bài hướng dẫn viết cho bản trước. Đừng đổi sang `@SpringBootTest` chỉ để hết lỗi thiếu bean; bạn sẽ trả giá bằng thời gian ở mỗi lần chạy.
+
+[en]
+"Missing `LoanService`" is not a broken configuration: the MVC slice **deliberately** loads no services. The controller still demands one in its constructor, so place a fake into the context: **`@MockitoBean LoanService`**.
+
+- `@Mock String` is the wrong type, and a plain Mockito `@Mock` registers no Spring bean.
+- `@BeforeAll` runs setup code, but the context has failed before any test starts.
+- `@Entity` marks a database table and is unrelated.
+
+Then use `when(service.find(...)).thenReturn(...)` to drive each case: found, not found, error. `@MockitoBean` replaces the old `@MockBean`, worth knowing when reading tutorials for earlier versions. Do not switch to `@SpringBootTest` merely to silence a missing bean; you pay for it on every run.
+
+=== 113-4
+[vi]
+Mã 400 chỉ nói "yêu cầu sai", chưa nói sai **ở đâu**. Form thiếu email cũng 400, ngày quá nhỏ cũng 400. Nên phép kiểm phải đòi cả hai: trạng thái `400` và mã trường `Min`.
+[code]
+**Chạy tay** `400 Min`: đủ, `PASS`. `400 Missing`: đúng trạng thái, sai lý do, `FAIL`. `200 Min`: dữ liệu sai lại được chấp nhận, `FAIL`. `500 Bad` `FAIL`.
+
+Chỉ xét trạng thái thì `400 Missing` thành `PASS`. Test kiểu đó vẫn xanh khi ai đó xoá mất `@Min`, miễn còn một lỗi khác làm yêu cầu bị từ chối. Chỉ xét mã trường thì `200 Min` lọt.
+
+Trong MockMvc, đó là `andExpect(status().isBadRequest())` cộng một `jsonPath` trỏ vào mã lỗi của trường. Đừng so nguyên văn câu thông báo: đổi cách diễn đạt hoặc ngôn ngữ là test đỏ vô cớ. So mã lỗi ổn định, thứ mà client thật cũng dựa vào.
+
+[en]
+Status 400 only says "bad request", not **where** it is bad. A missing email gives 400, a too-small number gives 400. So the check must demand both: status `400` and field code `Min`.
+[code]
+**Trace** `400 Min`: both hold, `PASS`. `400 Missing`: right status, wrong reason, `FAIL`. `200 Min`: invalid data accepted, `FAIL`. `500 Bad` fails.
+
+Checking status alone turns `400 Missing` into `PASS`. Such a test stays green after someone deletes `@Min`, as long as another error still rejects the request. Checking the code alone lets `200 Min` through.
+
+In MockMvc this is `andExpect(status().isBadRequest())` plus a `jsonPath` pointing at the field's error code. Do not compare the message text word for word: rephrasing or translating it breaks the test for no reason. Compare a stable code, the thing real clients rely on too.
+
+=== 113-5
+[vi]
+Lát cắt web không tự quét mọi lớp `@Configuration` của bạn. Nếu `SecurityConfig` không được nạp, test đang chạy với luật bảo mật **khác** ứng dụng thật, kết quả xanh hay đỏ đều không nói về mã của bạn. Đưa nó vào bằng **`@Import(SecurityConfig.class)`**.
+
+- `@Entity`: ánh xạ bảng, không thêm quy tắc nào.
+- `@Mock String`: một đối tượng giả vô nghĩa.
+- `@Disabled`: giấu vấn đề đi.
+
+Sau khi nạp, viết đủ ba ca: không đăng nhập mong 401, sai quyền mong 403 như trường hợp đối chiếu, đúng quyền mong 2xx. Riêng ca khách là ca đã lộ ra chuyện thiếu cấu hình ở đây. Nếu `SecurityConfig` cần thêm bean khác, cấp chúng bằng `@MockitoBean` hoặc import cùng. Một test bảo mật chưa từng đỏ khi bạn cố ý mở quyền thì chưa đáng tin.
+
+[en]
+A web slice does not scan all your `@Configuration` classes. If `SecurityConfig` is not loaded, the test runs under security rules **different** from the real application, and green or red says nothing about your code. Bring it in with **`@Import(SecurityConfig.class)`**.
+
+- `@Entity` maps a table and adds no rules.
+- `@Mock String` is a meaningless fake.
+- `@Disabled` hides the problem.
+
+Once loaded, write three cases: anonymous expecting 401, wrong permission expecting 403 as in the comparison case, right permission expecting 2xx. The anonymous one is what exposed the missing configuration here. If `SecurityConfig` needs other beans, supply them with `@MockitoBean` or import them too. A security test that never failed when you deliberately opened access has not yet earned trust.

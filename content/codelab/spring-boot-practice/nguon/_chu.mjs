@@ -11,7 +11,7 @@ let total=0;
 const hints=new Set();
 for(const file of fs.readdirSync(base).filter(f=>f.startsWith('spring-boot-practice__'))){
   const pathName=path.relative(process.cwd(),path.join(base,file));
-  const isNew=/__sb-(?:7|8|9|11)-|__sb-moc-(?:8|9|10|12)\./.test(file);
+  const isNew=/__sb-(?:7|8|9|10|11|12|13|14)-|__sb-moc-(?:8|9|10|11|12|13|14|15)\./.test(file);
   const original=isNew?null:JSON.parse(execFileSync('git',['show','519c20b51:'+pathName],{encoding:'utf8'}));
   const published=JSON.parse(fs.readFileSync(pathName));
   const module=(await import('./'+published.moduleSlug+'.mjs')).default;
@@ -33,7 +33,7 @@ for(const file of fs.readdirSync(base).filter(f=>f.startsWith('spring-boot-pract
         assert.ok(!hints.has(hint[l]),hint[l]);
         hints.add(hint[l]);
       }
-      for(const sentence of (statement+' '+answer).replace(/<pre>[\s\S]*?<\/pre>/g,' ').replace(/<[^>]+>/g,' ').split(/(?<=[.!?])\s+/)){
+      for(const sentence of (statement+' '+answer.replace(/<p>(?:Lời giải đang được biên soạn\.|The solution walkthrough is in preparation\.)<\/p>/g,'')).replace(/<pre>[\s\S]*?<\/pre>/g,' ').replace(/<[^>]+>/g,' ').split(/(?<=[.!?])\s+/)){
         const value=sentence.trim();
         if(value.length<22)continue;
         const names=seen.get(value)??new Set();
@@ -60,8 +60,10 @@ for(const file of fs.readdirSync(base).filter(f=>f.startsWith('spring-boot-pract
     total++;
   }
 }
-assert.equal(total,241);
-assert.equal(hints.size,1446);
+const track=JSON.parse(fs.readFileSync(path.join(base,'_track.json')));
+const expected=track.modules.reduce((n,m)=>n+(/lab-|moc-/.test(m.slug)?1:5),0);
+assert.equal(total,expected);
+assert.equal(hints.size,expected*6);
 console.log({total,hints:hints.size,repeatCount:repeats.size});
 for(const [s,n] of repeats)console.log(n,s);
 assert.equal(repeats.size,0);

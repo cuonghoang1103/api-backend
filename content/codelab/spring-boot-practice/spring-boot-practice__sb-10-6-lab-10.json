@@ -1,0 +1,98 @@
+{
+  "trackSlug": "spring-boot-practice",
+  "moduleSlug": "sb-10-6-lab-10",
+  "lesson": {
+    "course": "spring-boot",
+    "slug": "sb-10-6-lab-10"
+  },
+  "exercises": [
+    {
+      "title": "Dashboard total",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 60,
+      "points": 25,
+      "concepts": [
+        "Chapter 10 lab + interview questions",
+        "Project",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Như đi làm",
+        "Dự án"
+      ],
+      "problemHtml": "<p>U1 sees U2’s loans in the total. The team needs a fix before opening.</p><p>JdbcTemplate passes values separately to the SQL driver. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-10-6-lab-10\">Open lesson</a></p><h4>Your task · Desk.java</h4><ul><li>Fix count to count only the owner’s loans.</li><li>Bind owner with ?.</li><li>Run all three tests.</li></ul><h4>Predict before running</h4><p>What should U3 see with no loans?</p><h4>Where to start</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> DeskTest inserts two U1 rows and one U2 row.</li><li><code>src/main/java/lab/Desk.java</code> Desk needs a WHERE predicate in the count.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li></ol><p>IntelliJ or VS Code · Open the folder containing pom.xml · Run mvn test before and after editing Desk.java · Leave DeskTest.java intact</p><p>DeskTest.empty · On the first red line look for the test name and expected versus actual, or Caused by if startup fails</p><p>Dashboard total · Initially empty, mine, other fail → After the fix, 3/3 pass with no skips.</p><p>H2 2.3.232 in memory · Hibernate SQL for H2</p><h4>Starter</h4><pre>U1=3\nU2=3\nU3=3</pre><h4>After the fix</h4><pre>U1=2\nU2=1\nU3=0</pre><p>U1 sees 2 because two rows match.</p><p>Check panel · Paste a log or screenshot, then send it to the tutor in chat with the title Dashboard total</p>",
+      "problemHtmlVi": "<p>Màn hình U1 hiện cả phiếu của U2. Nhóm cần sửa câu đếm trước ca sáng.</p><p>JdbcTemplate chuyển giá trị riêng cho trình điều khiển SQL. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-10-6-lab-10\">Xem bài học</a></p><h4>Việc của bạn · Desk.java</h4><ul><li>Sửa count để chỉ đếm phiếu của owner.</li><li>Dùng dấu ? và truyền owner riêng.</li><li>Chạy ba test.</li></ul><h4>Tự hỏi trước khi chạy</h4><p>U3 chưa mượn gì sẽ thấy bao nhiêu?</p><h4>Mở tệp theo thứ tự này</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> DeskTest tạo hai phiếu U1 và một phiếu U2.</li><li><code>src/main/java/lab/Desk.java</code> Desk cần thêm điều kiện WHERE vào câu đếm.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li></ol><p>IntelliJ hoặc VS Code · Mở thư mục chứa pom.xml · Chạy mvn test trước và sau khi sửa Desk.java · Giữ nguyên DeskTest.java</p><p>DeskTest.empty · Dòng đỏ đầu tiên cần tìm tên phép kiểm, expected (kỳ vọng) và actual (thực tế) hoặc Caused by (nguyên nhân) nếu Spring dừng sớm</p><p>Số phiếu trên màn hình · Ban đầu trượt empty, mine, other → Sau khi sửa, 3/3 đạt, không bỏ qua ca nào.</p><p>H2 2.3.232 trong bộ nhớ · SQL do Hibernate tạo cho H2</p><h4>Bản đầu</h4><pre>U1=3\nU2=3\nU3=3</pre><h4>Sau khi sửa</h4><pre>U1=2\nU2=1\nU3=0</pre><p>U1 nhận 2 vì chỉ hai dòng khớp.</p><p>Kiểm bài · Dán log hoặc ảnh chụp, rồi gửi trợ giảng qua chat kèm tên Số phiếu trên màn hình</p>",
+      "inputSpec": "Maven project and fixtures in DeskTest.java.|||Dự án Maven và dữ liệu trong DeskTest.java.",
+      "outputSpec": "Initially empty, mine, other fail. After the fix, 3/3 pass with no skips. Compare the results below. Test order can vary.|||Ban đầu trượt empty, mine, other. Sau khi sửa, 3/3 đạt, không bỏ qua ca nào. So kết quả bên dưới. Thứ tự giữa các test có thể khác.",
+      "constraints": "Spring Boot 4.1.2 · Java 21 · mvn test\nUses H2 2.3.232 in memory. Hibernate emits SQL for the H2 dialect. PostgreSQL locking, types and plans are outside these checks.|||Dùng H2 2.3.232 trong RAM. SQL do Hibernate sinh theo dialect H2. Chưa kiểm hành vi khoá, kiểu dữ liệu hay kế hoạch chạy trên PostgreSQL.",
+      "examplesJson": [
+        {
+          "input": "mvn test",
+          "output": "U1=2\nU2=1\nU3=0",
+          "explanation": "U1 sees 2 because two rows match.|||U1 nhận 2 vì chỉ hai dòng khớp."
+        }
+      ],
+      "hintsJson": [
+        "What should U3 see with no loans?|||U3 chưa mượn gì sẽ thấy bao nhiêu?",
+        "DeskTest inserts two U1 rows and one U2 row.|||DeskTest tạo hai phiếu U1 và một phiếu U2.",
+        "Desk needs a WHERE predicate in the count.|||Desk cần thêm điều kiện WHERE vào câu đếm."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-data-jpa</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>com.h2database</groupId>\n      <artifactId>h2</artifactId>\n      <version>2.3.232</version>\n      <scope>runtime</scope>\n    </dependency>\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\nimport jakarta.persistence.*;\nimport org.springframework.data.jpa.repository.*;\nimport org.springframework.data.jpa.repository.Query;\nimport org.springframework.data.repository.query.Param;\nimport org.springframework.data.domain.*;\nimport org.springframework.transaction.annotation.Transactional;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.builder.SpringApplicationBuilder;\nimport org.springframework.boot.WebApplicationType;\n\nclass Desk {\n    int count(org.springframework.jdbc.core.JdbcTemplate db, String owner) {\n        return db.queryForObject(\"select count(*) from loan \", Integer.class);\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\nimport jakarta.persistence.*;\nimport org.springframework.data.jpa.repository.*;\nimport org.springframework.data.jpa.repository.Query;\nimport org.springframework.data.repository.query.Param;\nimport org.springframework.data.domain.*;\nimport org.springframework.transaction.annotation.Transactional;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.builder.SpringApplicationBuilder;\nimport org.springframework.boot.WebApplicationType;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    int count(String name) {\n        var ds = new org.springframework.jdbc.datasource.DriverManagerDataSource(\n            \"jdbc:h2:mem:\" + UUID.randomUUID() + \";DB_CLOSE_DELAY=-1\", \"sa\", \"\");\n        var db = new org.springframework.jdbc.core.JdbcTemplate(ds);\n        db.execute(\"create table loan(owner varchar(30))\");\n        db.update(\"insert into loan values (?), (?), (?)\", \"U1\", \"U2\", \"U1\");\n        int result = new Desk().count(db, name);\n        show(name + \"=\" + result);\n        return result;\n    }\n    @Test void mine() { assertEquals(2, count(\"U1\")); }\n    @Test void empty() { assertEquals(0, count(\"U3\")); }\n    @Test void other() { assertEquals(1, count(\"U2\")); }\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-data-jpa</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>com.h2database</groupId>\n      <artifactId>h2</artifactId>\n      <version>2.3.232</version>\n      <scope>runtime</scope>\n    </dependency>\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\nimport jakarta.persistence.*;\nimport org.springframework.data.jpa.repository.*;\nimport org.springframework.data.jpa.repository.Query;\nimport org.springframework.data.repository.query.Param;\nimport org.springframework.data.domain.*;\nimport org.springframework.transaction.annotation.Transactional;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.builder.SpringApplicationBuilder;\nimport org.springframework.boot.WebApplicationType;\n\nclass Desk {\n    int count(org.springframework.jdbc.core.JdbcTemplate db, String owner) {\n        return db.queryForObject(\"select count(*) from loan where owner = ?\", Integer.class, owner);\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\nimport jakarta.persistence.*;\nimport org.springframework.data.jpa.repository.*;\nimport org.springframework.data.jpa.repository.Query;\nimport org.springframework.data.repository.query.Param;\nimport org.springframework.data.domain.*;\nimport org.springframework.transaction.annotation.Transactional;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.builder.SpringApplicationBuilder;\nimport org.springframework.boot.WebApplicationType;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    int count(String name) {\n        var ds = new org.springframework.jdbc.datasource.DriverManagerDataSource(\n            \"jdbc:h2:mem:\" + UUID.randomUUID() + \";DB_CLOSE_DELAY=-1\", \"sa\", \"\");\n        var db = new org.springframework.jdbc.core.JdbcTemplate(ds);\n        db.execute(\"create table loan(owner varchar(30))\");\n        db.update(\"insert into loan values (?), (?), (?)\", \"U1\", \"U2\", \"U1\");\n        int result = new Desk().count(db, name);\n        show(name + \"=\" + result);\n        return result;\n    }\n    @Test void mine() { assertEquals(2, count(\"U1\")); }\n    @Test void empty() { assertEquals(0, count(\"U3\")); }\n    @Test void other() { assertEquals(1, count(\"U2\")); }\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The solution walkthrough is in preparation.</p>",
+      "solutionExplanationHtmlVi": "<p>Lời giải đang được biên soạn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "Counting all rows gives U3 three.|||Đếm cả bảng cho U3 số 3."
+        },
+        {
+          "loi": "What should U3 see with no loans? DeskTest inserts two U1 rows and one U2 row.|||U3 chưa mượn gì sẽ thấy bao nhiêu? DeskTest tạo hai phiếu U1 và một phiếu U2."
+        }
+      ]
+    }
+  ]
+}

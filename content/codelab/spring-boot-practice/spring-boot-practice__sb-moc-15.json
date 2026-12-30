@@ -1,0 +1,98 @@
+{
+  "trackSlug": "spring-boot-practice",
+  "moduleSlug": "sb-moc-15",
+  "lesson": {
+    "course": "spring-boot",
+    "slug": "sb-moc-15"
+  },
+  "exercises": [
+    {
+      "title": "Receipt replay",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 60,
+      "points": 25,
+      "concepts": [
+        "🛠 Project milestone 15 — Work that should not block the request: events, async and schedules",
+        "Project",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Như đi làm",
+        "Dự án"
+      ],
+      "problemHtml": "<p>The desk receives E1 again after processing it. The borrower sees two receipts for one checkout.</p><p>A deduplication key identifies the same event across deliveries. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-moc-15\">Open lesson</a></p><h4>Your task · Desk.java</h4><ul><li>Fix receive to append one receipt per eventId during the Desk lifetime.</li><li>Preserve both receipts when distinct events use M.</li></ul><h4>Predict before running</h4><p>Does the same device imply the same event?</p><h4>Where to start</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> DeskTest compares repeated E1 with E1 followed by E2.</li><li><code>src/main/java/lab/Desk.java</code> Desk keeps a processed set of received IDs.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li></ol><p>IntelliJ or VS Code · Open the folder containing pom.xml · Run mvn test before and after editing Desk.java · Leave DeskTest.java intact</p><p>DeskTest.duplicate · On the first red line look for the test name and expected versus actual, or Caused by if startup fails</p><p>Receipt replay · Initially duplicate fail → After the fix, 2/2 pass with no skips.</p><h4>Starter</h4><pre>[M, M]\n[M, M]</pre><h4>After the fix</h4><pre>[M, M]\n[M]</pre><p>E1 followed by E1 gives [M] because the ID is already present.</p><p>Check panel · Paste a log or screenshot, then send it to the tutor in chat with the title Receipt replay</p>",
+      "problemHtmlVi": "<p>Quầy nhận lại tin E1 sau khi xử lý. Người mượn thấy hai biên nhận cho cùng lần cấp máy.</p><p>Khóa chống trùng nhận diện cùng sự kiện qua các lần giao lại. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-moc-15\">Xem bài học</a></p><h4>Việc của bạn · Desk.java</h4><ul><li>Sửa receive để mỗi eventId chỉ thêm một biên nhận trong vòng đời Desk.</li><li>Giữ hai biên nhận khi hai sự kiện khác nhau cùng dùng M.</li></ul><h4>Tự hỏi trước khi chạy</h4><p>Hai lượt cùng máy có phải cùng sự kiện?</p><h4>Mở tệp theo thứ tự này</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> DeskTest so hai lượt E1 với lượt E1 rồi E2.</li><li><code>src/main/java/lab/Desk.java</code> Desk có tập processed để ghi mã đã nhận.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li></ol><p>IntelliJ hoặc VS Code · Mở thư mục chứa pom.xml · Chạy mvn test trước và sau khi sửa Desk.java · Giữ nguyên DeskTest.java</p><p>DeskTest.duplicate · Dòng đỏ đầu tiên cần tìm tên phép kiểm, expected (kỳ vọng) và actual (thực tế) hoặc Caused by (nguyên nhân) nếu Spring dừng sớm</p><p>Biên nhận khi phát lại · Ban đầu trượt duplicate → Sau khi sửa, 2/2 đạt, không bỏ qua ca nào.</p><h4>Bản đầu</h4><pre>[M, M]\n[M, M]</pre><h4>Sau khi sửa</h4><pre>[M, M]\n[M]</pre><p>E1 rồi E1 cho [M] vì lượt sau đã có mã.</p><p>Kiểm bài · Dán log hoặc ảnh chụp, rồi gửi trợ giảng qua chat kèm tên Biên nhận khi phát lại</p>",
+      "inputSpec": "Maven project and fixtures in DeskTest.java.|||Dự án Maven và dữ liệu trong DeskTest.java.",
+      "outputSpec": "Initially duplicate fail. After the fix, 2/2 pass with no skips. Compare the results below. Test order can vary.|||Ban đầu trượt duplicate. Sau khi sửa, 2/2 đạt, không bỏ qua ca nào. So kết quả bên dưới. Thứ tự giữa các test có thể khác.",
+      "constraints": "Spring Boot 4.1.2 · Java 21 · mvn test",
+      "examplesJson": [
+        {
+          "input": "mvn test",
+          "output": "[M, M]\n[M]",
+          "explanation": "E1 followed by E1 gives [M] because the ID is already present.|||E1 rồi E1 cho [M] vì lượt sau đã có mã."
+        }
+      ],
+      "hintsJson": [
+        "Does the same device imply the same event?|||Hai lượt cùng máy có phải cùng sự kiện?",
+        "DeskTest compares repeated E1 with E1 followed by E2.|||DeskTest so hai lượt E1 với lượt E1 rồi E2.",
+        "Desk keeps a processed set of received IDs.|||Desk có tập processed để ghi mã đã nhận."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nclass Desk {\n    private final Set<String> processed = new HashSet<>();\n    private final List<String> receipts = new ArrayList<>();\n\n    void receive(String eventId, String device) {\n        receipts.add(device);\n    }\n\n    List<String> receipts() { return List.copyOf(receipts); }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    @Test void duplicate() {\n        var desk = new Desk();\n        desk.receive(\"E1\",\"M\");\n        desk.receive(\"E1\",\"M\");\n        show(desk.receipts().toString());\n        assertEquals(List.of(\"M\"),desk.receipts());\n    }\n\n    @Test void distinct() {\n        var desk = new Desk();\n        desk.receive(\"E1\",\"M\");\n        desk.receive(\"E2\",\"M\");\n        show(desk.receipts().toString());\n        assertEquals(List.of(\"M\",\"M\"),desk.receipts());\n    }\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nclass Desk {\n    private final Set<String> processed = new HashSet<>();\n    private final List<String> receipts = new ArrayList<>();\n\n    void receive(String eventId, String device) {\n        if (processed.add(eventId)) receipts.add(device);\n    }\n\n    List<String> receipts() { return List.copyOf(receipts); }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    @Test void duplicate() {\n        var desk = new Desk();\n        desk.receive(\"E1\",\"M\");\n        desk.receive(\"E1\",\"M\");\n        show(desk.receipts().toString());\n        assertEquals(List.of(\"M\"),desk.receipts());\n    }\n\n    @Test void distinct() {\n        var desk = new Desk();\n        desk.receive(\"E1\",\"M\");\n        desk.receive(\"E2\",\"M\");\n        show(desk.receipts().toString());\n        assertEquals(List.of(\"M\",\"M\"),desk.receipts());\n    }\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The solution walkthrough is in preparation.</p>",
+      "solutionExplanationHtmlVi": "<p>Lời giải đang được biên soạn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "Using the device key misses E2.|||Dùng mã máy làm khóa bỏ sót E2."
+        },
+        {
+          "loi": "Does the same device imply the same event? DeskTest compares repeated E1 with E1 followed by E2.|||Hai lượt cùng máy có phải cùng sự kiện? DeskTest so hai lượt E1 với lượt E1 rồi E2."
+        }
+      ]
+    }
+  ]
+}

@@ -57,7 +57,11 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 7() { return dich('JPA chuyên sâu', 'Advanced JPA'); },
     get 8() { return dich('Flyway và xoá mềm', 'Flyway and soft deletion'); },
     9: 'Spring Security + JWT',
+    get 10() { return dich('Bảo vệ API', 'API protection'); },
     get 11() { return dich('Kiểm thử', 'Testing'); },
+    get 12() { return dich('API cho frontend', 'Frontend APIs'); },
+    get 13() { return dich('Bộ nhớ đệm', 'Caching'); },
+    get 14() { return dich('Việc nền', 'Background jobs'); },
   },
   'java-core-practice': {
     get 0() { return dich('Học Java Core chuyên sâu thế nào', 'How to learn Java Core in depth'); },

@@ -138,6 +138,9 @@ export function teach(ex,s,key,i,slug,proof) {
   });
   const explanation=lap(l=>{
     const vi=l==='vi';
+    if (/^sb-(?:10|12|13|14)-|^sb-moc-(?:11|13|14|15)$/.test(slug)) {
+      return p(vi?'Lời giải đang được biên soạn.':'The solution walkthrough is in preparation.');
+    }
     const tay=giaiTay.get(tag);
     if(tay){
       const ma=java?pre(s.body):sql?pre(s.query):manual?pre(sample):'';

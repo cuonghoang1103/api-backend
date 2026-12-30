@@ -1,0 +1,87 @@
+=== 1
+[vi]
+Hết chỗ rồi mà dòng chữ vẫn "Còn 3". `result` viết cứng, không nhìn `slots`.
+
+Hai trường hợp, hai câu. `0` là falsy, nên `slots ? 'Còn ' + slots : 'Hết giờ'` chọn đúng.
+
+[code]
+
+**Chạy tay:** 3 → "Còn 3". Bấm "Hết giờ": 0 → "Hết giờ".
+
+**Sửa nhầm:** `'Còn ' + slots`. Ra "Còn 0": đúng về số, nhưng người đọc phải tự hiểu là không đặt được. Trạng thái rỗng đáng có câu chữ riêng.
+
+Kiểm tra truthy ở đây ổn vì `slots` là số đếm không âm; nếu có thể là `undefined` khi đang tải, nó sẽ báo "Hết giờ" trước khi biết gì, nên tách nhánh đó ra. Về trợ năng, đoạn đổi nội dung sau khi đổi ngày nên là vùng `role="status"` để người dùng trình đọc nghe được mà không phải đi tìm. Mục này nói về chất lượng: câu chữ đúng ở mọi trạng thái là một phần trong đó.
+[en]
+No places left, yet the line says "Còn 3". `result` is hardcoded and never looks at `slots`.
+
+Two cases, two messages. `0` is falsy, so `slots ? 'Còn ' + slots : 'Hết giờ'` picks correctly.
+
+[code]
+
+**Trace it:** 3 → "Còn 3". Press "Hết giờ": 0 → "Hết giờ".
+
+**Wrong fix:** `'Còn ' + slots`. It gives "Còn 0": numerically right, but the reader must work out that booking is impossible. An empty state deserves its own words.
+
+A truthiness test is fine because `slots` is a non-negative count; if it could be `undefined` while loading, this would announce "Hết giờ" before knowing anything, so split that case off. For accessibility, text that changes after picking a day should be a `role="status"` region so screen-reader users hear it without hunting. Correct wording in every state is part of quality.
+=== 2
+[vi]
+Câu 1: lọc bỏ `'9'` còn `['11']`, phần tử đầu là `11`.
+
+- "9" lấy trước khi lọc.
+- "0" nhầm chỉ số với giá trị.
+- "undefined" là khi mảng rỗng.
+
+Câu 2: mảng rỗng thì `times[0]` là `undefined`, `??` thay bằng `'Ngày'`.
+
+- "undefined" quên toán tử dự phòng.
+- "11" lấy từ câu trước.
+- "0" là chỉ số.
+
+Ý thực tế: khi phần tử đang giữ tiêu điểm bị gỡ khỏi trang, trình duyệt trả tiêu điểm về `body`. Người dùng bàn phím phải Tab lại từ đầu và người dùng trình đọc không biết mình đang ở đâu. Phải quyết trước nơi đến tiếp theo: giờ kế tiếp nếu còn, không thì bộ chọn ngày. Phương án dự phòng này không phải phụ, vì "hết giờ" là lúc khách dễ bị kẹt nhất.
+[en]
+Question 1: removing `'9'` leaves `['11']`, whose first item is `11`.
+
+- "9" reads before filtering.
+- "0" confuses the index with the value.
+- "undefined" is for an empty array.
+
+Question 2: with an empty array `times[0]` is `undefined`, and `??` substitutes `'Ngày'`.
+
+- "undefined" forgets the fallback.
+- "11" is from the previous question.
+- "0" is an index.
+
+In practice: when the focused element is removed from the page, the browser returns focus to `body`. Keyboard users must Tab from the start and screen-reader users lose their place. Decide the next destination in advance: the next slot if any, otherwise the day picker. The fallback is not an afterthought, since "no slots" is where people get stuck most.
+=== 3
+[vi]
+Bấm 09:00, nút biến mất và tiêu điểm rơi về `body`. Mã có điều kiện đúng nhưng không làm gì (`void 0`).
+
+Chuyển tiêu điểm phải chờ DOM cập nhật xong, nên làm trong effect phụ thuộc `[times]`. `first` là ref gắn cho nút giờ đầu tiên; hết nút thì `first.current` là `null` và `??` chuyển sang nút "Ngày". Điều kiện `times.length < 2` giữ cho lúc mới mở không giật tiêu điểm.
+
+```
+if(times.length<2) (first.current ?? day.current).focus();
+```
+
+[code]
+
+**Chạy tay:** mở: 2 giờ, effect không làm gì, tiêu điểm ở `body`. Bấm 09:00: còn 11:00, ref `first` gắn sang nó, được focus. Enter: hết giờ, focus "Ngày".
+
+**Sửa nhầm:** luôn focus "Ngày". Vẫn còn giờ mà người dùng bị đẩy lùi lại.
+
+Điều kiện dựa trên độ dài chỉ hợp với đúng hai giờ ban đầu của bài; danh sách thật nên nhớ "vừa có một giờ bị bỏ" rồi mới chuyển. Đừng dùng `autoFocus`: nó chỉ chạy lúc phần tử được gắn, mà nút 11:00 vốn đã có sẵn. Đề chạy trên máy bạn.
+[en]
+Press 09:00, the button vanishes and focus falls to `body`. The code has the right condition and does nothing (`void 0`).
+
+Moving focus must wait until the DOM is updated, so do it in an effect depending on `[times]`. `first` is a ref on the first slot button; with none left `first.current` is `null` and `??` moves to "Ngày". The `times.length < 2` condition keeps focus from jumping on load.
+
+```
+if(times.length<2) (first.current ?? day.current).focus();
+```
+
+[code]
+
+**Trace it:** load: 2 slots, the effect does nothing, focus on `body`. Press 09:00: 11:00 remains, the `first` ref moves to it and it is focused. Enter: no slots, focus "Ngày".
+
+**Wrong fix:** always focusing "Ngày". Slots remain but the user is pushed backwards.
+
+A length-based condition suits only this exercise's two starting slots; a real list should remember that a slot was just removed before moving focus. Do not use `autoFocus`: it acts only when an element mounts, and the 11:00 button already exists. This runs on your machine.

@@ -1,0 +1,81 @@
+=== 1
+[vi]
+Mới thử một trường hợp mà báo cáo đã ghi "2/2". `result` viết cứng, không đọc `covered`.
+
+Ghép số đã chạy với tổng số nhánh: `covered + '/2'`. Số cộng với chuỗi thành chuỗi.
+
+[code]
+
+**Chạy tay:** `covered` = 1 → "1/2". "Kiểm thêm" → 2 → "2/2".
+
+**Sửa nhầm:** `covered + '/1'`. Ra "1/1", trông như đã phủ hết: sai mẫu số là cách báo cáo tự đánh lừa.
+
+Phân biệt hai thước đo hay bị lẫn. Độ phủ **dòng** hỏi dòng nào đã chạy; độ phủ **nhánh** hỏi mỗi ngã rẽ đã đi cả hai phía chưa. Một dòng `a ? b : c` chạy một lần là phủ 100% dòng nhưng mới một nửa nhánh. Và ngay cả 2/2 cũng chỉ nói mã đã được chạy, không nói test có khẳng định đúng điều gì.
+[en]
+Only one case has been tried, yet the report reads "2/2". `result` is hardcoded and never reads `covered`.
+
+Join the number run with the number of branches: `covered + '/2'`. A number plus a string gives a string.
+
+[code]
+
+**Trace it:** `covered` = 1 → "1/2". "Kiểm thêm" → 2 → "2/2".
+
+**Wrong fix:** `covered + '/1'`. It reads "1/1", as if everything were covered: a wrong denominator is how a report fools itself.
+
+Keep two measures apart. **Line** coverage asks which lines ran; **branch** coverage asks whether each fork was taken both ways. One line `a ? b : c` run once is 100% of lines but half the branches. And even 2/2 only says the code ran, not that the test asserted the right thing.
+=== 2
+[vi]
+Câu 1: `filter(n => n > 2)` trên `[1,3]` giữ mỗi số 3, `length` là 1.
+
+- "0" tưởng không số nào đạt.
+- "2" đếm cả số 1, vốn đi nhánh kia.
+- "3" là giá trị của phần tử, không phải số lượng.
+
+Hai giá trị này đã đi qua cả hai nhánh, báo cáo phủ nhánh sẽ xanh.
+
+Câu 2: tại `n = 2`, `2 > 2` sai, `2 >= 2` đúng, nối thành `false/true`.
+
+- "true/true", "false/false" tưởng hai toán tử cư xử giống nhau ở biên.
+- "true/false" đảo thứ tự.
+
+Đây là điểm chính: dữ liệu 1 và 3 cho **cùng kết quả** với cả `>` lẫn `>=`. Phủ 100% nhánh mà vẫn không phát hiện được ai đó đổi toán tử. Chỉ giá trị đúng bằng ngưỡng mới phân biệt. Viết test cho một ngưỡng, hãy lấy ba số: ngay dưới, đúng bằng, ngay trên.
+[en]
+Question 1: `filter(n => n > 2)` on `[1,3]` keeps only 3, so `length` is 1.
+
+- "0" assumes none qualifies.
+- "2" counts 1, which takes the other branch.
+- "3" is an item's value, not the count.
+
+These two values exercise both branches, so branch coverage would be green.
+
+Question 2: at `n = 2`, `2 > 2` is false and `2 >= 2` true, giving `false/true`.
+
+- "true/true", "false/false" assume the operators agree at the boundary.
+- "true/false" reverses them.
+
+That is the point: data 1 and 3 give **the same result** under `>` and `>=`. Full branch coverage still misses someone swapping the operator. Only the value equal to the threshold tells them apart. Testing a threshold, take three numbers: just below, exactly, just above.
+=== 3
+[vi]
+Cửa hàng giảm giá **từ** 10 món, tức `units >= 10`. Test cũ thử 8, 9, 11: nếu ai đó đổi thành `> 10`, cả ba vẫn cho kết quả y nguyên. Thiếu đúng con số 10.
+
+`test.each` chạy cùng một thân test cho từng dòng dữ liệu. Chọn ba dòng quanh biên: 9 giá thường, 10 giảm, 11 giảm.
+
+[code]
+
+**Chạy tay** bản đúng: 9 → thường, 10 → giảm, 11 → giảm: xanh. Bản đổi toán tử: dòng 10 ra "Giá thường", đỏ, tên test `order 10` chỉ luôn chỗ sai.
+
+**Sửa nhầm:** thay bằng 12. Vẫn nhảy qua biên, bản lỗi qua hết. Thêm nhiều số "bình thường" không làm test mạnh hơn.
+
+Trước khi tin một test, làm hỏng mã một chút và xem nó có đỏ không; `npm run check` trong đề làm đúng việc đó. Kết quả được đọc qua `getByRole('status')`, tức qua thứ người dùng thấy, nên đổi tên biến bên trong không làm vỡ test. Đề chạy trên máy bạn.
+[en]
+The shop discounts **from** 10 items, meaning `units >= 10`. The old test tries 8, 9, 11: change it to `> 10` and all three give the same results. The number 10 is missing.
+
+`test.each` runs one test body for every data row. Pick three rows around the boundary: 9 regular, 10 discounted, 11 discounted.
+
+[code]
+
+**Trace** the correct build: 9 → regular, 10 → discount, 11 → discount: green. With the operator changed, row 10 gives "Giá thường", red, and the name `order 10` points at the spot.
+
+**Wrong fix:** using 12 instead. It still jumps over the boundary and the broken build passes. More "ordinary" numbers do not strengthen a test.
+
+Before trusting a test, break the code slightly and see it go red; the exercise's `npm run check` does that. The result is read through `getByRole('status')`, what the user sees, so renaming internal variables does not break it. This runs on your machine.

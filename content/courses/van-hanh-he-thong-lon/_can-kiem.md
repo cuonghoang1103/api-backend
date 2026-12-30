@@ -10,3 +10,10 @@ Số đo trong lab thuộc các tình huống giả định. Bài 3.1 dùng số
 | 4.3 | CrowdStrike 07/2024 | Đối chiếu phạm vi máy Windows và loại cập nhật nội dung. | CrowdStrike, Channel File 291 Incident Root Cause Analysis |
 | 4.4 | SQL thử khoá, chỉ mục và lấp dữ liệu | Chạy lại `lab/khoa.py` và SQL trong bài trên PostgreSQL mục tiêu. Kiểm tra `ALTER TABLE … ADD COLUMN`, `lock_timeout`, `CREATE INDEX CONCURRENTLY`, `pg_index.indisvalid`, `FOR UPDATE SKIP LOCKED` và kết quả đối soát. | postgresql.org, Explicit Locking, ALTER TABLE, CREATE INDEX, SELECT |
 | 4.5 | Cloudflare 11/2025 | Đối chiếu chuỗi thay đổi quyền, truy vấn sinh tệp và giới hạn kích thước trước khi bổ sung số liệu. | blog.cloudflare.com, bài Cloudflare outage on November 18, 2025 |
+
+## Đã đối chiếu 31/12/2026
+
+- 3.2 nginx: khối cấu hình đặt trong `http`/`server` qua `nginx -t` trên nginx 1.27.
+- 4.3 CrowdStrike 07/2024: bản cập nhật nội dung Channel File 291, máy Windows. Khớp báo cáo nguyên nhân gốc của hãng.
+- 4.4 SQL: chạy lại trên PostgreSQL 17.12. Thêm cột chặn đọc và ghi, chỉ mục thường chỉ chặn ghi, chỉ mục đồng thời hợp lệ, lấp 205 dòng ra 100, 100, 5, 0.
+- 4.5 Cloudflare 18/11/2025: đổi quyền cơ sở dữ liệu, truy vấn trả dòng trùng, tệp phình to vượt giới hạn, không phải tấn công. Khớp các bản phân tích sau sự cố.

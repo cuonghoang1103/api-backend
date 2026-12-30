@@ -94,8 +94,15 @@ export const DEV_LABS: Record<string, LabDef> = {
     en: 'The agent did this. What would you do?', vi: 'Agent làm thế này. Bạn xử lý sao?', chapterEn: 'AI', chapterVi: 'AI',
     descEn: 'Short situations taken from real sessions with coding agents. Choose what to do and see what it leads to.',
     descVi: 'Những tình huống ngắn lấy từ các buổi làm việc thật với agent viết code. Chọn cách xử lý và xem nó dẫn tới đâu.',
-    presets: ['plan', 'memory'],
+    presets: ['plan', 'memory', 'skill', 'hook'],
     load: () => import('./DecideSim'),
+  },
+  context: {
+    en: 'What the agent carries', vi: 'Hành lý của agent', chapterEn: 'AI', chapterVi: 'AI',
+    descEn: 'Six small jobs, each done the heavy way or the light way. Watch the bag that is sent again with every message, and see what /compact and /clear do to a rule you only said in the chat.',
+    descVi: 'Sáu việc nhỏ, việc nào cũng có cách nặng và cách nhẹ. Nhìn cái túi được gửi lại theo từng tin nhắn, và xem /compact với /clear làm gì câu dặn bạn chỉ nói trong chat.',
+    presets: ['play', 'lazy'],
+    load: () => import('./ContextSim'),
   },
   rag: {
     en: 'Search first, then answer (RAG)', vi: 'Tìm trước, trả lời sau (RAG)', chapterEn: 'AI', chapterVi: 'AI',

@@ -22,6 +22,7 @@ import s08 from './ai-coding/s08-do-va-quy-trinh.mjs';
 import s09 from './ai-coding/s09-du-an-cuoi.mjs';
 import s10 from './ai-coding/s10-claude-code.mjs';
 import s10b from './ai-coding/s10b-luat-ke-hoach.mjs';
+import s10c from './ai-coding/s10c-ngu-canh-skill-hook.mjs';
 
 /** Bài ĐÃ SOẠN (sNN.lessons, cùng slug) thay bài khung cùng slug; bài chưa soạn giữ khung. Tiêu đề/mô tả chương lấy từ khung (seeder neo chương bằng slug bài đầu). */
 const ghep = (sec, soan) => { const m = new Map(soan.lessons.map((l) => [l.slug, l])); for (const l of soan.lessons) if (!sec.lessons.some((x) => x.slug === l.slug)) throw new Error(`ai-coding: bài soạn ${l.slug} không có trong khung`); return { ...sec, lessons: sec.lessons.map((l) => m.get(l.slug) ?? l) }; };
@@ -96,6 +97,9 @@ const K = khung('ai', [
     ['luat-quyen', 'Allow, ask, deny: fewer questions, better guarded', 'Allow, ask, deny: hỏi ít đi mà gác chặt hơn', 'Deny, ask, allow · Luật quá rộng thì lọt · Auto mode xét gì · Hộp cát'],
     ['ke-hoach', 'Plan first, and go back when it goes wrong', 'Lên kế hoạch trước, và lùi lại khi hỏng', 'Chế độ kế hoạch · Hỏi agent đang đoán gì · Sửa kế hoạch · Rewind và giới hạn của nó'],
     ['claude-md', 'CLAUDE.md: say it once', 'CLAUDE.md: dặn một lần là đủ', 'Đo có và không có tệp · Tệp nào nạp lúc nào · Luật theo đường dẫn · AGENTS.md · Bộ nhớ tự động'],
+    ['ngu-canh', 'Context and sessions: what the agent carries', 'Ngữ cảnh và phiên: agent đang cõng những gì', 'Cân từng món trong túi · /context, /compact, /clear, /btw · Câu dặn rơi mất sau khi nén · Đặt tên và mở lại phiên'],
+    ['skill', 'Skills: turn a habit into a command', 'Skill: biến thói quen thành một lệnh', 'Skill /chot mười hai dòng · Phần nào nạp lúc nào · Dòng lệnh chèn · Ai được khởi động · Skill lạ là mã lạ'],
+    ['hook', 'Hooks: what must happen every time', 'Hook: việc lần nào cũng phải xảy ra', 'Chặn mọi kiểu push · Mã thoát 1 và 2 · Hook hỏng thì cửa mở · Kiểm cú pháp sau mỗi lần sửa · Khi nào chỉ cần một câu dặn'],
   ]],
 ]);
 
@@ -116,5 +120,5 @@ export default {
     requirements: 'Biết lập trình cơ bản (JavaScript/TypeScript là tốt nhất), dùng được terminal và Git ở mức commit/push. Chưa cần biết gì về AI. Nên học trước khoá Git và Node.js.',
     documentsNote: 'Tài liệu chính: docs.claude.com (Claude Code) • docs.github.com/copilot • modelcontextprotocol.io • OWASP Top 10 for LLM Applications • github.com/gitleaks/gitleaks. Model, giá và giới hạn đổi nhanh — mỗi bài ghi mốc thời gian đã kiểm. Tài nguyên tra cứu: Từ điển lệnh AI & đồ nghề dev (/tu-dien-lenh/nhom/ai-dev) để tra nhanh cú pháp, ví dụ bấm là chép, output mẫu và lỗi hay gặp • Từ điển lệnh đầy đủ (/tu-dien-lenh) cho hơn 700 lệnh Linux, macOS, Windows, git, docker, cloud.',
   },
-  sections: [ghep(ghep(K[0], s00), s00b), ghep(K[1], s01), ghep(K[2], s02), ghep(K[3], s03), ghep(K[4], s04), ghep(K[5], s05), ghep(K[6], s06), ghep(K[7], s07), ghep(K[8], s08), ghep(K[9], s09), ghep(ghep(K[10], s10), s10b), ...K.slice(11)],
+  sections: [ghep(ghep(K[0], s00), s00b), ghep(K[1], s01), ghep(K[2], s02), ghep(K[3], s03), ghep(K[4], s04), ghep(K[5], s05), ghep(K[6], s06), ghep(K[7], s07), ghep(K[8], s08), ghep(K[9], s09), [s10, s10b, s10c].reduce(ghep, K[10]), ...K.slice(11)],
 };

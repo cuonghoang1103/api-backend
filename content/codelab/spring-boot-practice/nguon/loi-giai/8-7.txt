@@ -1,0 +1,100 @@
+=== 87-1
+[vi]
+Xoá mềm không bỏ dòng đi đâu cả. Dòng `M1` cũ vẫn nằm trong bảng, chỉ có thêm `deleted_at`. `UNIQUE(code)` không biết cột đó nghĩa là gì, nó thấy hai dòng cùng `M1` và từ chối: **Không**.
+
+- Tự đổi mã: CSDL không bao giờ sửa dữ liệu bạn gửi để né ràng buộc.
+- Có: là trực giác "máy cũ xoá rồi mà". Đúng với nghiệp vụ, sai với ràng buộc đang khai.
+- Tự khôi phục: không có cơ chế nào như vậy.
+
+Muốn cho dùng lại mã, ràng buộc phải chỉ áp cho dòng đang hoạt động. Trong PostgreSQL đó là chỉ mục unique một phần: `CREATE UNIQUE INDEX ... ON gear(code) WHERE deleted_at IS NULL`. Cái giá: một mã có thể xuất hiện nhiều lần trong lịch sử, nên mọi nơi tra "máy M1" phải nói rõ muốn máy nào.
+
+[en]
+Soft delete moves no row anywhere. The old `M1` row is still in the table with a `deleted_at` added. `UNIQUE(code)` has no idea what that column means; it sees two rows with `M1` and refuses: **No**.
+
+- Rename the code automatically: a database never edits your data to dodge a constraint.
+- Yes is the instinct "but the old one is deleted". True for the business, false for the constraint as declared.
+- Restore automatically: no such mechanism exists.
+
+To allow reuse, the rule must cover active rows only. In PostgreSQL that is a partial unique index: `CREATE UNIQUE INDEX ... ON gear(code) WHERE deleted_at IS NULL`. The price is that a code can appear several times in history, so every lookup of "device M1" must say which one it means.
+
+=== 87-2
+[vi]
+Khôi phục máy cũ sẽ làm nó hoạt động trở lại. Nếu trong danh sách mã đang dùng đã có **đúng** mã đó, hai máy sẽ tranh một mã, phải trả `BUSY`.
+
+Phần tử đầu là mã cần phục hồi, phần sau là mã đang dùng. `subList(1, ...)` rồi `contains` so từng mã trọn vẹn.
+[code]
+**Chạy tay** `M1 M10`: danh sách chỉ có `M10`, khác `M1`, in `RESTORE`. `M1 M1` in `BUSY`. `X` không có mã nào đang dùng, `RESTORE`. `A B A` tìm thấy `A` ở cuối, `BUSY`.
+
+`M1 M10` được chọn để bắt cách so chuỗi con: `"M10".contains("M1")` là đúng, và máy `M1` sẽ bị giữ trong kho mãi vì một máy không liên quan.
+
+Trên CSDL thật, đừng chỉ kiểm rồi mới cập nhật: giữa hai bước một máy thay thế có thể được thêm vào. Chỉ mục unique một phần sẽ chặn câu `UPDATE ... SET deleted_at = NULL` bằng lỗi 23505; bắt lỗi đó và trả 409 là cách chắc chắn.
+
+[en]
+Restoring an old device makes it active again. If the codes in use already include **exactly** that code, two devices would share it, so answer `BUSY`.
+
+The first token is the code to restore, the rest are codes in use. `subList(1, ...)` followed by `contains` compares whole codes.
+[code]
+**Trace** `M1 M10`: the list holds only `M10`, which differs from `M1`, print `RESTORE`. `M1 M1` prints `BUSY`. `X` has no codes in use, `RESTORE`. `A B A` finds `A` at the end, `BUSY`.
+
+`M1 M10` is chosen to catch substring matching: `"M10".contains("M1")` is true, and device `M1` would stay locked away because of an unrelated one.
+
+On a real database do not merely check and then update, since a replacement may be added in between. A partial unique index blocks `UPDATE ... SET deleted_at = NULL` with error 23505; catching it and returning 409 is the dependable way.
+
+=== 87-3
+[vi]
+Ràng buộc cần có một điều kiện: "duy nhất, **trong số những dòng chưa xoá**". PostgreSQL diễn đạt đúng vậy bằng chỉ mục unique kèm `WHERE`, gọi là chỉ mục một phần.
+[code]
+**Chạy tay:** bảng có `M1` đã xoá và `M2` đang dùng. Chỉ mục chỉ chứa `M2`. Chèn `M1` mới: chưa ai trong chỉ mục mang `M1`, chạy được. Chèn thêm `M2` đang hoạt động: trùng, lỗi 23505. Chèn `M2` đã xoá: không thuộc điều kiện, được phép, nhờ đó lịch sử chứa bao nhiêu lần xoá cũng được.
+
+Bản đầu tạo chỉ mục thường, không cấm gì cả nên ca trùng vẫn lọt. Thêm `UNIQUE` mà quên `WHERE` thì ngược lại, mã đã xoá vẫn chiếm chỗ.
+
+Cách nghĩ sai hay gặp: `UNIQUE(code, deleted_at)`. Hai dòng đang dùng đều có `deleted_at` là `NULL`, mà theo mặc định PostgreSQL coi các `NULL` là khác nhau, nên vẫn chèn trùng được.
+
+[en]
+The rule needs a condition: "unique, **among rows not deleted**". PostgreSQL says exactly that with a unique index carrying a `WHERE`, called a partial index.
+[code]
+**Trace:** the table holds a deleted `M1` and an active `M2`. The index contains `M2` only. Insert a new `M1`: nobody in the index has it, it works. Insert another active `M2`: duplicate, error 23505. Insert a deleted `M2`: outside the condition and allowed, so history can hold any number of deletions.
+
+The starter builds an ordinary index, which forbids nothing, so the duplicate slips through. Adding `UNIQUE` without `WHERE` does the reverse: deleted codes still occupy their slot.
+
+A common wrong idea is `UNIQUE(code, deleted_at)`. Active rows both have `NULL` in `deleted_at`, and by default PostgreSQL treats `NULL`s as distinct, so duplicates still get in.
+
+=== 87-4
+[vi]
+`@SoftDelete` là việc của Hibernate: nó tự thêm điều kiện vào những câu **do nó sinh ra**. Câu `SELECT * FROM gear` do bạn viết tay được gửi nguyên văn xuống CSDL, mà CSDL không biết gì về annotation trong Java. Cả ba dòng trở về: **3**.
+
+- **2**: kết quả khi có `WHERE deleted_at IS NULL`, như trường hợp đối chiếu.
+- **0** và **1**: không điều kiện nào trong câu loại đi hai hay ba dòng.
+
+Ở bài báo cáo lịch sử thì đó là điều mong muốn. Nguy hiểm là chiều ngược lại: một câu native viết cho màn hình thường mà quên điều kiện sẽ làm máy đã xoá hiện lại. Khi rà mã, hãy coi mỗi native query trên bảng xoá mềm là một chỗ phải tự hỏi "có cần lọc không?", và viết test có sẵn một dòng đã xoá.
+
+[en]
+`@SoftDelete` is Hibernate's job: it adds the condition to statements **it generates**. Your hand-written `SELECT * FROM gear` goes to the database verbatim, and the database knows nothing about Java annotations. All three rows come back: **3**.
+
+- **2** is the result with `WHERE deleted_at IS NULL`, as in the comparison case.
+- **0** and **1**: nothing in the statement removes two or three rows.
+
+For a history report that is what you want. The danger is the other way round: a native query written for an ordinary screen that forgets the condition brings deleted devices back. In review, treat every native query on a soft-deleted table as a place to ask "should this filter?", and keep a deleted row in the test data.
+
+=== 87-5
+[vi]
+Một dòng xoá mềm vẫn là một dòng. Vì thế có hai con số khác nhau cho cùng một bảng: số máy đang dùng (`A`) và tổng số dòng (cả `D`). Lọc để đếm tử số, lấy độ dài mảng làm mẫu số.
+[code]
+**Chạy tay** `A D A`: lọc `A` được hai phần tử, mảng dài 3, in `2/3`. `D` in `0/1`, `A` in `1/1`, `D D` in `0/2`.
+
+In `3/3` là đếm mọi dòng cho cả hai phía, đúng kiểu màn hình quên lọc máy đã xoá. In `2/2` thì ngược lại, mẫu số cũng bị lọc, báo cáo mất dấu lịch sử.
+
+Phép chia Java ở đây không xảy ra: `count() + "/" + p.length` là nối chuỗi, vì một vế của dấu `+` là `String`.
+
+**Đi làm:** khi số trên màn hình và số trong báo cáo kho lệch nhau, hỏi trước tiên mỗi bên có lọc `deleted_at` không. Ghi rõ nhãn "đang dùng" hay "tất cả" cạnh con số giúp tránh cuộc tranh cãi đó.
+
+[en]
+A soft-deleted row is still a row. So one table has two different numbers: devices in use (`A`) and all rows (including `D`). Filter to count the top number, and use the array length for the bottom one.
+[code]
+**Trace** `A D A`: filtering `A` leaves two entries, the array length is 3, print `2/3`. `D` prints `0/1`, `A` prints `1/1`, `D D` prints `0/2`.
+
+Printing `3/3` counts every row on both sides, just like a screen that forgot to hide deleted devices. Printing `2/2` does the opposite and filters the total too, so the report loses its history.
+
+No division happens in Java here: `count() + "/" + p.length` is string concatenation, because one side of `+` is a `String`.
+
+**At work:** when the screen and the stock report disagree, first ask whether each side filters `deleted_at`. Labelling a figure "in use" or "all" avoids that argument.

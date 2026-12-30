@@ -1,0 +1,98 @@
+=== 82-1
+[vi]
+V1 đã chạy trên một CSDL thật, nên lịch sử Flyway ở đó đã ghi V1 kèm checksum (dấu kiểm nội dung). Sửa tệp thì dấu mới không khớp dấu cũ, lần khởi động sau validate báo lỗi. Mà nếu có bỏ qua được, CSDL đó cũng không chạy lại V1, cột vẫn thiếu. Con đường đúng là **thêm V2** bổ sung cột.
+
+- Tắt validate: tắt chuông báo, máy cũ vẫn thiếu cột còn máy mới thì có.
+- Xoá lịch sử: Flyway mất dấu những gì đã làm, trong khi bảng vẫn nằm đó.
+- Sửa V1: chỉ an toàn khi chưa nơi nào chạy, đúng như trường hợp đối chiếu.
+
+Quy tắc dễ nhớ: migration đã ra khỏi máy mình thì xem như trang sổ đã viết bút mực. Muốn đính chính thì viết dòng mới. Phỏng vấn hay hỏi "sửa file migration đã deploy thì chuyện gì xảy ra?", hãy trả lời đủ cả checksum lẫn việc nó không được chạy lại.
+
+[en]
+V1 has run on a real database, so Flyway's history there records V1 together with its checksum, a fingerprint of the content. Edit the file and the new fingerprint no longer matches, so validation fails at the next start. Even if you silenced that, the database would not run V1 again and the column would still be missing. The right path is to **add V2** with the column.
+
+- Disable validation: you switch off the alarm; old machines lack the column while new ones have it.
+- Delete the history: Flyway forgets what it did while the tables are still there.
+- Edit V1: safe only if nothing has run it yet, exactly the comparison case.
+
+A handy rule: once a migration leaves your machine, treat it as written in ink. To correct it, add a new line. When an interviewer asks what happens if you edit a deployed migration, mention both the checksum and the fact that it is not rerun.
+
+=== 82-2
+[vi]
+Hai việc nối nhau: giữ những phiên bản **lớn hơn** hiện tại, rồi lấy cái **nhỏ nhất** trong đó. Thứ tự trong thư mục không đáng tin, và phải so bằng số.
+
+`skip(1)` bỏ phiên bản hiện tại khỏi danh sách ứng viên. Sau `filter` và `min()`, kết quả có thể vắng mặt, nên mới có `orElse("NONE")`.
+[code]
+**Chạy tay** `2 10 3 1`: ứng viên lớn hơn 2 là 10 và 3, nhỏ nhất là 3. `5 1 2`: không ai lớn hơn 5, `NONE`. `3` không có ứng viên nào, `NONE`. `1 2 8` cho 2.
+
+In `10` cho ca đầu là lấy phần tử lớn hơn **đầu tiên** gặp được, quên tìm nhỏ nhất. Sắp theo chuỗi cũng cho kết quả tương tự vì `"10"` đứng trước `"3"`.
+
+Flyway cũng so phiên bản theo số, nên V10 chạy sau V3. Một chuyện khác nên biết: nếu nhóm khác thêm V1.5 sau khi CSDL đã ở 2, mặc định Flyway không lặng lẽ chạy bù mà báo lỗi ở bước validate. Nhiều nhóm dùng số phiên bản theo thời gian để tránh đụng nhau.
+
+[en]
+Two steps in a row: keep the versions **greater** than the current one, then take the **smallest** of those. Folder order cannot be trusted, and the comparison must be numeric.
+
+`skip(1)` removes the current version from the candidates. After `filter` and `min()` there may be no value, hence `orElse("NONE")`.
+[code]
+**Trace** `2 10 3 1`: candidates above 2 are 10 and 3, the smallest is 3. `5 1 2`: nothing exceeds 5, `NONE`. `3` has no candidates, `NONE`. `1 2 8` gives 2.
+
+Printing `10` for the first input means you took the **first** larger element and never looked for the minimum. Sorting as strings leads to the same answer because `"10"` comes before `"3"`.
+
+Flyway compares versions numerically too, so V10 runs after V3. Also worth knowing: if a colleague adds V1.5 after the database reached 2, Flyway does not quietly backfill it by default; validation reports it. Many teams use timestamp versions to avoid collisions.
+
+=== 82-3
+[vi]
+Thêm thẳng một cột `NOT NULL` không có mặc định vào bảng đang có dòng sẽ bị từ chối: hai phiếu cũ lấy đâu ra giá trị? Cho nên đi ba bước theo đúng thứ tự: thêm cột cho phép trống, điền dữ liệu, rồi mới cấm trống.
+[code]
+**Chạy tay:** sau bước một, phiếu 1 và 2 có `days` là `NULL`. Bước hai gán 2 cho cả hai. Bước ba quét bảng, không còn `NULL` nên ràng buộc được lập. Từ đó `INSERT INTO slips VALUES(4,NULL)` bị chặn với mã 23502.
+
+Dừng ở bước một như bản đầu thì cả hai phép kiểm đều trượt. Đảo bước ba lên trước bước hai thì câu `ALTER` lỗi ngay.
+
+Cách khác: `ADD COLUMN days int NOT NULL DEFAULT 2`. Ngắn hơn, nhưng mặc định đó còn lại cho cả phiếu mới, một quyết định nghiệp vụ mà đề không yêu cầu. Trên bảng lớn đang chạy, nhớ rằng `SET NOT NULL` giữ khoá mạnh trong lúc quét, nên cần chọn giờ.
+
+[en]
+Adding a `NOT NULL` column without a default straight to a table with rows is refused: where would the two old loans get a value? So take three steps in this order: add a nullable column, fill it, then forbid emptiness.
+[code]
+**Trace:** after step one, loans 1 and 2 have `NULL` in `days`. Step two sets 2 on both. Step three scans the table, finds no `NULL` and creates the constraint. From then on `INSERT INTO slips VALUES(4,NULL)` fails with code 23502.
+
+Stopping after step one, as the starter does, fails both the data check and the constraint check. Moving step three before step two makes the `ALTER` error immediately.
+
+Another way is `ADD COLUMN days int NOT NULL DEFAULT 2`. Shorter, but the default then applies to new loans as well, a business decision nobody asked for. On a large live table remember that `SET NOT NULL` holds a strong lock while scanning, so pick your moment.
+
+=== 82-4
+[vi]
+Flyway nhận ra tệp bằng khuôn tên: `V`, số phiên bản, **hai** dấu gạch dưới, mô tả, đuôi `.sql`. Chỉ `V3__status.sql` đủ cả.
+
+- `3__status.sql` thiếu chữ `V`.
+- `V3_status.sql` chỉ có một gạch dưới. Đây là lỗi gõ nhầm khó thấy nhất bằng mắt.
+- `V3__status.txt` sai đuôi.
+
+Điều nguy hiểm là mặc định Flyway **bỏ qua** tệp sai tên mà không báo lỗi. Ứng dụng khởi động ngon lành, chỉ có cột mới là không xuất hiện. Gặp cảnh đó, đọc log xem Flyway đã áp dụng phiên bản nào, hoặc bật `spring.flyway.validate-migration-naming` để tên sai làm khởi động thất bại.
+
+[en]
+Flyway recognises files by a name pattern: `V`, the version, **two** underscores, a description and the `.sql` suffix. Only `V3__status.sql` has all of them.
+
+- `3__status.sql` lacks the `V`.
+- `V3_status.sql` has a single underscore, the hardest typo to spot by eye.
+- `V3__status.txt` has the wrong suffix.
+
+The dangerous part is that by default Flyway **ignores** a misnamed file without an error. The application starts happily and only the new column is missing. When that happens, check the log for the versions Flyway applied, or enable `spring.flyway.validate-migration-naming` so a bad name fails the startup.
+
+=== 82-5
+[vi]
+Có ba kết luận, và thứ tự hỏi quyết định đúng sai. Hỏi "tệp còn không" trước, vì tệp đã mất thì không có nội dung nào để so. Còn tệp mới xét hai dấu kiểm giống hay khác.
+[code]
+**Chạy tay** `A -`: phần tử thứ hai là `-`, in `MISSING` và dừng. `A A` in `MATCH`. `A B` và `B A` đều `CHANGED`: chiều khác nhau không quan trọng, dấu kiểm không có lớn nhỏ.
+
+Nếu chỉ so bằng nhau rồi trả `MATCH` hoặc `CHANGED`, ca `A -` in `CHANGED`. Người trực sẽ đi tìm ai đã sửa tệp, trong khi vấn đề là tệp không được đóng gói hoặc bị xoá, hai hướng điều tra khác hẳn nhau.
+
+Flyway lưu checksum của từng migration trong bảng lịch sử (mặc định `flyway_schema_history`). Khi validate báo lệch, việc đầu tiên là khôi phục đúng nội dung đã chạy từ git, rồi đưa thay đổi mới vào một phiên bản khác. Lệnh `repair` chỉ ghi lại dấu kiểm, nó không sửa dữ liệu hay cấu trúc.
+
+[en]
+There are three verdicts, and the order of questions decides correctness. Ask "is the file still there" first, because a vanished file has no content to compare. Only then compare the two fingerprints.
+[code]
+**Trace** `A -`: the second token is `-`, print `MISSING` and stop. `A A` prints `MATCH`. `A B` and `B A` both give `CHANGED`: direction does not matter, fingerprints have no ordering.
+
+If you only compare for equality and return `MATCH` or `CHANGED`, `A -` prints `CHANGED`. The person on duty then hunts for whoever edited the file, while the real issue is a file left out of the package or deleted, a very different investigation.
+
+Flyway keeps each migration's checksum in its history table, `flyway_schema_history` by default. When validation reports a mismatch, first restore the exact content that ran from git, then put the new change in a new version. The `repair` command only rewrites fingerprints; it fixes neither data nor structure.

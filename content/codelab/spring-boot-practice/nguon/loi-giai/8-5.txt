@@ -1,0 +1,45 @@
+=== 85-1
+[vi]
+Lỗi báo `Column "STATE" not found`, mà `V2__status.sql` rõ ràng có thêm cột `state`. Vậy V2 không sai, nó **chưa được chạy**. Trong `Desk.migrate` có `.target("1")`: dặn Flyway dừng ở phiên bản 1.
+
+Bỏ lời gọi đó, `migrate()` áp dụng mọi tệp đang chờ theo thứ tự. Không đụng tới hai tệp SQL.
+[code]
+**Chạy tay** `legacy`: V1 tạo bảng và chèn hai phiếu; V2 thêm `state` còn trống, `UPDATE` gán `OPEN` cho cả hai, rồi mới đặt `NOT NULL`. Đọc ra `[OPEN, OPEN]`. `newLoan` chèn phiếu 3 kèm `state` và đọc lại được `OPEN`.
+
+**Sửa nhầm:** chép cột `state` vào V1. Test dùng CSDL trắng nên có thể xanh (V2 còn phải sửa theo), nhưng CSDL thật đã ghi checksum của V1 cũ và sẽ từ chối khởi động. Test trên CSDL trống không bao giờ thấy được lỗi này.
+
+Khi một cột "biến mất", hãy xem bảng lịch sử đã áp dụng tới phiên bản nào trước khi nghi SQL.
+
+[en]
+The error says `Column "STATE" not found`, yet `V2__status.sql` plainly adds `state`. So V2 is not wrong, it **never ran**. `Desk.migrate` contains `.target("1")`, telling Flyway to stop at version 1.
+
+Remove that call and `migrate()` applies every pending file in order. Leave both SQL files alone.
+[code]
+**Trace** `legacy`: V1 creates the table and inserts two loans; V2 adds an empty `state`, the `UPDATE` sets `OPEN` on both, and only then comes `NOT NULL`. Reading back gives `[OPEN, OPEN]`. `newLoan` inserts loan 3 with a `state` and reads `OPEN` back.
+
+**Wrong fix:** copying the `state` column into V1. Tests use a blank database so they might pass (V2 would need editing too), but a real database has recorded the old V1 checksum and would refuse to start. A test on an empty database never sees that.
+
+When a column "disappears", check which version the history table has reached before suspecting the SQL.
+
+=== m9-1
+[vi]
+`legacy` xanh: hai phiếu cũ đã là `OPEN`, nên migration làm đúng phần của nó. `newLoan` đỏ: phiếu 3 đọc ra không phải `OPEN`. Phiếu này không đi qua migration, nó do `Desk.add` ghi, và câu `insert` đang đặt cứng `'OLD'`.
+
+Sửa giá trị trong câu đó thành `'OPEN'`. V1, V2 giữ nguyên.
+[code]
+**Chạy tay:** `migrate` cho CSDL `newloan` chạy V1, V2. `add(db,3,"Mic")` chèn dòng với `state='OPEN'`. Câu `select ... where id=3` trả `OPEN`. Phần `legacy` vẫn in `[OPEN, OPEN]` như trước.
+
+**Sửa nhầm:** thêm V3 chạy `UPDATE loan SET state='OPEN'`. Migration chạy một lần lúc khởi động, **trước** khi phiếu 3 tồn tại, nên chẳng chạm tới nó. Đặt `DEFAULT 'OPEN'` cho cột cũng không giúp khi mã vẫn truyền `'OLD'` tường minh: mặc định chỉ dùng lúc câu chèn không nhắc tới cột.
+
+Bài học cho đợt đổi cấu trúc nào cũng vậy: dữ liệu cũ và đường ghi mới là hai việc, phải kiểm cả hai. Một `CHECK` trên `state` sẽ khiến giá trị lạ bị từ chối ngay khi ghi.
+
+[en]
+`legacy` is green: the two old loans are `OPEN`, so the migration did its part. `newLoan` is red: loan 3 does not read `OPEN`. That loan never passes through a migration, `Desk.add` writes it, and its `insert` hardcodes `'OLD'`.
+
+Change that value to `'OPEN'`. Keep V1 and V2.
+[code]
+**Trace:** `migrate` runs V1 and V2 on the `newloan` database. `add(db,3,"Mic")` inserts a row with `state='OPEN'`. The `select ... where id=3` returns `OPEN`. The `legacy` part still prints `[OPEN, OPEN]`.
+
+**Wrong fix:** a V3 running `UPDATE loan SET state='OPEN'`. Migrations run once at startup, **before** loan 3 exists, so it never touches it. A column `DEFAULT 'OPEN'` does not help either while the code passes `'OLD'` explicitly: a default applies only when the insert omits the column.
+
+The lesson for any schema change: old data and the new write path are separate jobs and both need checking. A `CHECK` on `state` would reject a stray value at write time.

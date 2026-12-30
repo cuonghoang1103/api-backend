@@ -1,0 +1,102 @@
+=== 83-1
+[vi]
+Tên đang có trong CSDL phải sống sót qua lần nạp lại. `ON CONFLICT DO NOTHING` làm đúng vậy: mã `MIC` đã có thì dòng chèn mới bị bỏ qua, không lỗi, không đổi gì.
+
+- `DELETE` rồi nạp lại: tên đã sửa mất, và khoá ngoại trỏ tới dòng đó có thể chặn lệnh.
+- `TRUNCATE`: xoá sạch bảng, còn mạnh tay hơn.
+- `DO UPDATE`: cũng chạy lại được, nhưng ghi đè tên tại chỗ bằng tên trong tệp seed.
+
+Hai lựa chọn `DO NOTHING` và `DO UPDATE` đều idempotent, khác nhau ở câu hỏi nghiệp vụ: ai là người có tiếng nói cuối về cái tên, người vận hành hay tệp nạp? Đề nói giữ tên cũ. Cả hai đều cần khoá chính hoặc unique trên `code` thì mới có "trùng" để mà phát hiện.
+
+[en]
+The name already in the database must survive a reload. `ON CONFLICT DO NOTHING` does exactly that: if `MIC` exists, the new insert is skipped with no error and no change.
+
+- `DELETE` then reload loses edited names, and a foreign key pointing at the row may block it.
+- `TRUNCATE` empties the table, even more drastic.
+- `DO UPDATE` is also rerunnable, but overwrites the local name with the one in the seed file.
+
+Both `DO NOTHING` and `DO UPDATE` are idempotent; they differ on a business question: who has the last word on the name, the operator or the seed file? The task says keep the old one. Either clause needs a primary key or unique constraint on `code`, otherwise there is no conflict to detect.
+
+=== 83-2
+[vi]
+"Mã mới" phải thoả hai điều: chưa có trong kho, và chỉ tính một lần dù danh sách lặp. Dòng cho một mã đã có đứng đầu, sau đó là các mã muốn nhập.
+
+Trên stream: `skip(1)` bỏ mã đã có khỏi danh sách nhập, `filter` loại những phần tử trùng nó, `distinct` gộp lặp, `count` đếm.
+[code]
+**Chạy tay** `A A B B`: danh sách nhập là A, B, B. Bỏ A còn B, B. Gộp còn B, in 1. `B B` in 0. `A C` in 1. `A B C D` in 3.
+
+Thiếu `distinct` hoặc thiếu `filter` thì ca đầu đều ra 2, vì hai lý do khác nhau. Muốn tách bạch, thử `A B B` (bắt lỗi quên gộp) và `A A B` (bắt lỗi quên loại mã đã có).
+
+Đây là mã tự nhiên (natural key): giá trị có nghĩa trong nghiệp vụ, ổn định giữa các môi trường. Seed nên nhận diện dòng bằng mã đó chứ không bằng id tự tăng, vì id ở máy này và máy kia có thể khác nhau.
+
+[en]
+A "new code" must satisfy two things: it is not in the store yet, and it counts once however often the list repeats it. The line gives the one existing code first, then the codes to import.
+
+On a stream: `skip(1)` removes the existing code from the import list, `filter` drops entries equal to it, `distinct` merges repeats, `count` counts.
+[code]
+**Trace** `A A B B`: the import list is A, B, B. Removing A leaves B, B. Merged to B, print 1. `B B` prints 0. `A C` prints 1. `A B C D` prints 3.
+
+Without `distinct`, or without `filter`, the first input gives 2 either way, for different reasons. To tell them apart, try `A B B` (catches no merging) and `A A B` (catches counting an existing code).
+
+This is a natural key: a value with business meaning that stays stable across environments. Seed data should identify rows by it rather than by an auto-increment id, which can differ from one machine to another.
+
+=== 83-3
+[vi]
+Chèn mỗi `LENS` như bản đầu chạy được trên dữ liệu mẫu, nhưng đó là vì bạn đã biết cơ sở này có sẵn `MIC`. Seed không được biết trước điều đó. Nó phải đúng trên CSDL trống, CSDL có một phần, và CSDL đã sửa tên.
+
+Cách làm: khai cả hai dòng mình muốn có, rồi dặn `ON CONFLICT(code) DO NOTHING` cho dòng nào đã tồn tại.
+[code]
+**Chạy tay:** dòng `MIC` đụng khoá `code`, bị bỏ qua, tên `Local` còn nguyên. Dòng `LENS` chèn được. Trên bảng trống, cả hai được chèn. Nếu `LENS` đã mang tên `Custom`, không gì thay đổi.
+
+Bản đầu trượt ở bảng trống (thiếu `MIC`) và ở bảng đã có `LENS` (lỗi trùng khoá). `ON CONFLICT` xử lý từng dòng, nên một dòng trùng không làm hỏng dòng còn lại trong cùng câu.
+
+**Đi làm:** chạy seed hai lần liên tiếp trong test. Lần hai phải không lỗi và không đổi dữ liệu; đó là phép thử rẻ nhất cho tính idempotent.
+
+[en]
+Inserting only `LENS`, as the starter does, works on the sample, but only because you already know this site has `MIC`. A seed must not assume that. It has to be right on an empty database, a partial one and one with edited names.
+
+So declare both rows you want to exist, and tell PostgreSQL `ON CONFLICT(code) DO NOTHING` for any already present.
+[code]
+**Trace:** the `MIC` row collides on `code` and is skipped, so `Local` stays. The `LENS` row is inserted. On an empty table both go in. If `LENS` is already called `Custom`, nothing changes.
+
+The starter fails on the empty table (no `MIC`) and on a table that already has `LENS` (duplicate key error). `ON CONFLICT` acts row by row, so one colliding row does not spoil the other in the same statement.
+
+**At work:** run the seed twice in a test. The second run must raise no error and change no data, the cheapest proof of idempotence.
+
+=== 83-4
+[vi]
+Tiền tố `R__` là migration lặp lại (repeatable): không có số phiên bản, Flyway theo dõi nó bằng checksum. Nội dung đổi thì dấu đổi, và lần `migrate` kế tiếp **chạy lại** tệp.
+
+- Xoá bảng: Flyway chỉ chạy đúng những câu bạn viết, không tự dọn gì.
+- Bỏ qua: đúng khi tệp không đổi, như trường hợp đối chiếu.
+- Tắt Flyway: không có cơ chế nào như vậy.
+
+Vì "chạy lại" nghĩa là chạy trên dữ liệu đã có, câu trong tệp phải chịu được điều đó: `CREATE OR REPLACE VIEW`, hoặc `INSERT ... ON CONFLICT DO UPDATE` cho nhãn. Một `INSERT` trần sẽ nhân đôi dòng hoặc lỗi trùng khoá ở lần sửa đầu tiên. Trong một lượt, các tệp `R__` chạy sau các tệp `V` đang chờ.
+
+[en]
+The `R__` prefix marks a repeatable migration: no version number, tracked by checksum. Change the content, the checksum changes, and the next `migrate` **runs the file again**.
+
+- Drop the table: Flyway runs exactly the statements you wrote and cleans nothing on its own.
+- Skip: right when the file is unchanged, as in the comparison case.
+- Disable Flyway: no such behaviour exists.
+
+Since "again" means against existing data, the statements must tolerate that: `CREATE OR REPLACE VIEW`, or `INSERT ... ON CONFLICT DO UPDATE` for labels. A bare `INSERT` would duplicate rows or hit a key error on the first edit. Within one run, `R__` files execute after the pending `V` files.
+
+=== 83-5
+[vi]
+Hai loại mã: `D:` là máy mẫu để thử, `G:` là danh mục chung. Môi trường thử nhận cả hai, môi trường thật chỉ nhận `G:`. Phát biểu lại cho gọn: một mã được nạp khi **đang ở DEV, hoặc** mã đó là `G:`.
+[code]
+**Chạy tay** `PROD D:A G:B`: `D:A` không đạt vế nào, `G:B` đạt vế sau, in 1. Đổi sang `DEV` thì vế đầu đúng cho cả hai, in 2. `PROD D:A` in 0.
+
+Bản quên xét môi trường sẽ in 2 cho ca đầu, tức là đưa máy mẫu vào kho thật. Lỗi ngược lại, chỉ lấy `G:` ở mọi nơi, lộ ra với `DEV D:A G:B`.
+
+Trong Spring Boot, người ta thường không viết `if` trong SQL. Đặt dữ liệu chung ở `db/migration`, dữ liệu thử ở một thư mục riêng, rồi để `spring.flyway.locations` của profile dev thêm thư mục đó. Mặc định an toàn nên là "không nạp dữ liệu mẫu": quên bật profile thì môi trường thử thiếu dữ liệu, chứ kho thật không bị bẩn.
+
+[en]
+There are two kinds of code: `D:` sample devices for testing and `G:` the shared catalogue. The test environment takes both, production only `G:`. Restated briefly: a code is loaded when **we are in DEV, or** the code is a `G:` one.
+[code]
+**Trace** `PROD D:A G:B`: `D:A` meets neither part, `G:B` meets the second, print 1. Switch to `DEV` and the first part holds for both, print 2. `PROD D:A` prints 0.
+
+A version that ignores the environment prints 2 for the first input, putting sample devices into the real store. The opposite slip, taking only `G:` everywhere, shows with `DEV D:A G:B`.
+
+In Spring Boot you usually do not write an `if` in SQL. Keep shared data in `db/migration` and test data in a separate folder, and let the dev profile's `spring.flyway.locations` add that folder. The safe default is "no sample data": a forgotten profile leaves the test system bare instead of polluting the real one.

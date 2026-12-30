@@ -1,0 +1,94 @@
+=== 84-1
+[vi]
+`validate` là kiểm tra, `migrate` là thay đổi. Lệnh kiểm chỉ đối chiếu tệp trong mã nguồn với bảng lịch sử; nó **không** chạy câu SQL nào của V4.
+
+- Có: đó là việc của `flyway migrate`, xem trường hợp đối chiếu.
+- Sửa V3: Flyway không bao giờ tự sửa tệp của bạn, và V3 đang đúng.
+- Xoá V4: kiểm tra không xoá gì.
+
+Một điều dễ bất ngờ trong CI: với cấu hình mặc định, một migration đang chờ làm `validate` **báo lỗi** ("chưa được áp dụng"). Nếu mục đích của bước CI là chỉ kiểm các tệp đã chạy có bị sửa không, hãy cấu hình `ignoreMigrationPatterns` cho trạng thái pending. Còn muốn biết V4 có chạy được thật không thì chỉ có cách chạy `migrate` trên một CSDL dùng tạm.
+
+[en]
+`validate` checks, `migrate` changes. The check only compares the files in the source with the history table; it runs **none** of V4's SQL.
+
+- Yes would be `flyway migrate`, as in the comparison case.
+- Fix V3: Flyway never rewrites your files, and V3 is fine anyway.
+- Delete V4: a check deletes nothing.
+
+A surprise worth knowing for CI: with default settings a pending migration makes `validate` **fail** as "not applied". If the pipeline step is only meant to catch edits to files that already ran, configure `ignoreMigrationPatterns` for pending ones. And to learn whether V4 really works, the only way is to `migrate` a throwaway database.
+
+=== 84-2
+[vi]
+Đề định nghĩa luật rõ: chờ **từ giới hạn trở lên** thì dừng. Chữ "từ ... trở lên" nghĩa là tính cả đúng bằng, nên phép so là `>=`. Chú ý thứ tự đầu vào: số đầu là giới hạn, số sau là thời gian đã chờ.
+[code]
+**Chạy tay** `2000 2000`: 2000 >= 2000, `STOP`. `2000 1000`: chưa tới, `GO`. `5 7` dừng, `10 1` đi tiếp.
+
+Viết `>` thì chỉ ca bằng nhau lộ ra, in `GO`. Đảo hai số thì `5 7` in `GO`. Vì thế một bộ ca cho ngưỡng luôn cần đủ ba: dưới, đúng bằng, và trên.
+
+Đây là mô hình đơn giản hoá. Trong PostgreSQL thật, `lock_timeout` huỷ câu lệnh đang chờ khoá quá lâu, và giá trị 0 nghĩa là **không giới hạn**, không phải dừng ngay. Khi nâng cấp bảng, đặt giới hạn ngắn có lợi: một `ALTER TABLE` đứng chờ khoá còn khiến các truy vấn đến sau xếp hàng phía sau nó. Thà thất bại nhanh rồi thử lại lúc vắng.
+
+[en]
+The task states the rule: waiting **at or beyond** the limit stops. "At" includes equality, so the comparison is `>=`. Mind the input order: the limit comes first, the time waited second.
+[code]
+**Trace** `2000 2000`: 2000 >= 2000, `STOP`. `2000 1000`: not there yet, `GO`. `5 7` stops, `10 1` continues.
+
+With `>` only the equal case exposes it, printing `GO`. Swapping the numbers makes `5 7` print `GO`. That is why threshold tests always need all three: below, exactly at and above.
+
+This is a simplified model. In real PostgreSQL, `lock_timeout` cancels a statement that waits too long for a lock, and 0 means **no limit**, not stop at once. A short limit is useful during upgrades: an `ALTER TABLE` waiting for its lock also makes later queries queue behind it. Better to fail quickly and retry at a quiet hour.
+
+=== 84-3
+[vi]
+Máy cũ còn đọc `name`, máy mới đọc `label`. Trong khoảng giao thời, cả hai cột phải cùng tồn tại. Bước đầu là **thêm `label`**: thêm một cột không làm hỏng ai đang chạy.
+
+- Xoá `name`: máy cũ lỗi ngay ở câu truy vấn kế tiếp.
+- Chỉ đổi tên: với máy cũ, đổi tên không khác gì xoá.
+- Xoá bảng: mất cả dữ liệu.
+
+Đó mới là nửa "expand". Sau khi thêm, còn phải chép dữ liệu cũ sang, và lo cho những dòng mà máy cũ vẫn tiếp tục ghi vào `name` (ghi cả hai cột hoặc dùng trigger, rồi đối chiếu). Chỉ khi không còn ai đọc `name` mới tới "contract", tức bỏ cột, thường ở một đợt triển khai sau để còn đường quay lại.
+
+[en]
+Old machines still read `name`, new ones read `label`. During the overlap both columns must exist. The first step is to **add `label`**: adding a column breaks nothing that is running.
+
+- Drop `name`: old machines fail on their very next query.
+- Rename only: to an old client a rename is the same as a drop.
+- Drop the table: the data goes too.
+
+That is only the "expand" half. Next, copy existing values across and handle rows old clients keep writing into `name` (write both columns or use a trigger, then compare). Only when nobody reads `name` comes "contract", removing the column, usually in a later release so you can still roll back.
+
+=== 84-4
+[vi]
+Mỗi phần tử là một cặp `cũ:mới` của cùng một thiết bị. Việc cần biết: còn bao nhiêu cặp **không giống nhau**. Dấu `-` là thiếu, nhưng không cần luật riêng cho nó: thiếu một bên thì hai bên đã khác nhau sẵn.
+[code]
+**Chạy tay** `A:A B:-`: tách theo dấu `:` được (A, A) và (B, -). Cặp đầu bằng nhau, cặp sau khác, in 1. `A:B` in 1. `-:- B:C` in 1: trong mô hình này hai bên cùng thiếu được coi là khớp.
+
+Chỉ đếm cặp có dấu `-` là lỗi đáng chú ý: `A:B` sẽ in 0 dù hai cột đang lệch hẳn giá trị. Bạn sẽ tưởng chuyển đổi đã sạch rồi bỏ cột cũ.
+
+Khi đối chiếu bằng SQL, `WHERE name <> label` bỏ sót dòng có `NULL`, vì so với `NULL` không ra đúng cũng không ra sai. PostgreSQL có `name IS DISTINCT FROM label` làm đúng ý của bài này: `NULL` khác mọi giá trị, và bằng `NULL`.
+
+[en]
+Each token is an `old:new` pair for one device. What you need to know is how many pairs **differ**. The `-` marks a missing value but needs no special rule: a value missing on one side already differs.
+[code]
+**Trace** `A:A B:-`: splitting on `:` gives (A, A) and (B, -). The first pair matches, the second does not, print 1. `A:B` prints 1. `-:- B:C` prints 1: in this model two missing values count as equal.
+
+Counting only pairs that contain `-` is the slip to watch: `A:B` prints 0 although the columns disagree outright. You would believe the migration is clean and drop the old column.
+
+When comparing in SQL, `WHERE name <> label` misses rows with `NULL`, because comparing with `NULL` is neither true nor false. PostgreSQL's `name IS DISTINCT FROM label` matches this task exactly: `NULL` differs from every value and equals `NULL`.
+
+=== 84-5
+[vi]
+**Không.** PostgreSQL từ chối `CREATE INDEX CONCURRENTLY` bên trong khối giao dịch. Cách dựng này chia công việc thành nhiều giao dịch nối nhau để không chặn ghi suốt thời gian dựng, nên không thể nằm gọn trong một `BEGIN` của bạn.
+
+- Chỉ với `UNIQUE`: chỉ mục unique cũng chịu cùng hạn chế.
+- Có: đúng với `CREATE INDEX` thường như trường hợp đối chiếu, bản đó thì chặn ghi.
+- Chỉ khi bảng rỗng: luật không nhìn số dòng.
+
+Hệ quả cho Flyway: migration chứa câu này phải chạy **ngoài** giao dịch và nên đứng một mình trong tệp. Nếu dựng hỏng giữa chừng, không có rollback: còn lại một chỉ mục ở trạng thái `INVALID`, phải `DROP` rồi dựng lại. Vì thế sau khi triển khai nên kiểm chỉ mục có hợp lệ không.
+
+[en]
+**No.** PostgreSQL refuses `CREATE INDEX CONCURRENTLY` inside a transaction block. This method splits the work into several consecutive transactions so writes are not blocked for the whole build, so it cannot fit inside your single `BEGIN`.
+
+- Only with `UNIQUE`: unique indexes carry the same restriction.
+- Yes is true of a plain `CREATE INDEX`, as in the comparison case, which does block writes.
+- Only on an empty table: the rule does not look at row counts.
+
+For Flyway this means the migration holding the statement must run **outside** a transaction and is best kept alone in its file. If the build fails halfway there is no rollback: an `INVALID` index remains, to be dropped and rebuilt. So check the index is valid after deploying.

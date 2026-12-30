@@ -1,0 +1,106 @@
+=== 81-1
+[vi]
+`ADD COLUMN seats` tạo một cột mới, rỗng. Không câu nào bảo CSDL chép gì sang đó, nên số 8 vẫn nằm nguyên ở **`capacity`**. Bản mới đọc `seats` và thấy trống.
+
+- `seats`: chỉ đúng nếu dùng `RENAME COLUMN` như trường hợp đối chiếu.
+- Cả hai: cần thêm một câu `UPDATE` chép dữ liệu, mà ở đây không có.
+- Bị xoá: `ddl-auto=update` thêm thứ còn thiếu, nó không bỏ cột cũ.
+
+Hibernate chỉ so entity hiện tại với bảng. Nó không biết `seats` là `capacity` được đổi tên hay là một thông tin hoàn toàn mới, nên không thể đoán ý bạn. Muốn đổi tên mà giữ dữ liệu, phải viết ý đó ra trong một migration.
+
+[en]
+`ADD COLUMN seats` creates a new, empty column. No statement tells the database to copy anything into it, so the 8 stays where it was, in **`capacity`**. The new version reads `seats` and finds nothing.
+
+- `seats` would be right only with `RENAME COLUMN`, as in the comparison case.
+- Both would need an extra `UPDATE` to copy the data, and there is none.
+- Deleted: `ddl-auto=update` adds what is missing; it does not drop the old column.
+
+Hibernate only compares today's entity with today's table. It cannot know whether `seats` is `capacity` renamed or a brand new fact, so it cannot guess your intent. To rename and keep data, state that intent in a migration.
+
+=== 81-2
+[vi]
+Câu hỏi là "có cột tên **đúng như vậy** không", không phải "có cột nào giống giống". `seats_old` chứa chữ `seats` nhưng là một cột khác, ứng dụng hỏi `seats` sẽ vẫn lỗi.
+
+Phần tử đầu của dòng là tên cần tìm, phần còn lại là danh sách cột. Cắt danh sách bằng `subList(1, p.length)` rồi gọi `contains`: với `List`, phương thức này so từng phần tử bằng `equals`, tức trọn chuỗi.
+[code]
+**Chạy tay** `seats id seats_old`: danh sách là `id`, `seats_old`, không phần tử nào bằng `seats`, in `NO`. `id id code` in `YES`. Dòng chỉ có `x` cho danh sách rỗng, `NO`.
+
+Hai cách sai cho ra `YES` nhầm:
+- Gọi `contains` trên cả chuỗi dòng: đó là tìm chuỗi con, mà tên cần tìm luôn nằm ở đầu dòng nên gần như câu nào cũng `YES`.
+- Quên `subList`, tìm trong cả mảng: tự tìm thấy chính mình.
+
+Ngoài đời, thay vì tự dò cột, bạn để `ddl-auto=validate` hoặc một test chạy migration trên CSDL sạch làm việc này trước khi triển khai.
+
+[en]
+The question is "is there a column with **exactly** this name", not "something that looks like it". `seats_old` contains the letters `seats` but is another column; an application asking for `seats` would still fail.
+
+The first token is the wanted name, the rest is the column list. Take the list with `subList(1, p.length)` and call `contains`: on a `List` it compares whole elements with `equals`.
+[code]
+**Trace** `seats id seats_old`: the list holds `id` and `seats_old`, neither equals `seats`, print `NO`. `id id code` prints `YES`. A line with just `x` gives an empty list, `NO`.
+
+Two wrong versions answer `YES` by mistake:
+- Calling `contains` on the whole line string does a substring search, and the wanted name always starts the line.
+- Forgetting `subList` and searching the full array finds the name itself.
+
+In a real project you would not scan column names by hand; `ddl-auto=validate`, or a test that migrates a clean database, does this before deployment.
+
+=== 81-3
+[vi]
+Yêu cầu có hai nửa: **phát hiện** thiếu bảng, và **không tự tạo**. Chỉ `validate` thoả cả hai: lúc khởi động nó đối chiếu entity với bảng, thiếu thì dừng ứng dụng với thông báo như `Missing table loan`, và không chạy câu DDL nào.
+
+- `create-drop`: tự tạo bảng lúc khởi động và xoá khi tắt. Với dữ liệu nhiều năm thì đây là thảm hoạ.
+- `update`: thiếu bảng thì nó tạo luôn một bảng rỗng, lỗi bị che đi.
+- `none`: không tạo, nhưng cũng không kiểm, như trường hợp đối chiếu. Ứng dụng chỉ vỡ khi có người chạm vào bảng.
+
+Đừng coi `validate` là bảo đảm toàn diện. Nó xem bảng, cột và kiểu, không xem hết ràng buộc như unique hay `NOT NULL`. Cách kết hợp thường gặp là Flyway tạo và sửa cấu trúc, còn Hibernate chỉ `validate`.
+
+[en]
+The requirement has two halves: **detect** a missing table and **do not create it**. Only `validate` meets both: at startup it compares entities with tables, stops the application with a message such as `Missing table loan`, and runs no DDL.
+
+- `create-drop` creates tables at startup and drops them at shutdown, a disaster for years of history.
+- `update` would simply create an empty table and hide the problem.
+- `none` creates nothing but checks nothing either, as the comparison case shows. The application breaks only when someone touches the table.
+
+Do not treat `validate` as a full guarantee. It looks at tables, columns and types, not every constraint such as unique or `NOT NULL`. A common pairing is Flyway to create and change the structure and Hibernate only to `validate`.
+
+=== 81-4
+[vi]
+Trước khi thêm `NOT NULL` vào một cột cũ, người ta muốn biết còn bao nhiêu dòng trống. Trong mô hình này dấu `-` đại diện cho dòng chưa có trạng thái, nên việc cần làm là đếm đúng những phần tử **bằng** `-`.
+
+Stream hợp việc này: lọc bằng `"-"::equals` rồi `count()`, đổi sang chuỗi để trả về.
+[code]
+**Chạy tay** `OPEN - -`: `OPEN` bị loại, hai dấu `-` được giữ, in 2. `- CLOSED -` cũng 2: vị trí của dòng thiếu không quan trọng. `OPEN` in 0, `-` in 1.
+
+Nếu đếm mọi phần tử, `OPEN - -` ra 3, tức là kế hoạch bổ sung sẽ ghi đè cả dòng đã có trạng thái. Đếm kiểu "không phải `OPEN`" thì qua hai ca đầu nhưng tính cả `CLOSED` là thiếu.
+
+Trong SQL, câu tương ứng là `SELECT count(*) FROM loan WHERE state IS NULL`; viết `= NULL` sẽ luôn ra 0. Chạy câu đếm này trước và sau khi backfill (điền giá trị cho dòng cũ) để biết đã xong thật chưa.
+
+[en]
+Before adding `NOT NULL` to an old column, you want to know how many rows are still empty. In this model `-` stands for a row without a status, so count exactly the tokens **equal** to `-`.
+
+A stream fits: filter with `"-"::equals`, `count()`, and turn it into a string.
+[code]
+**Trace** `OPEN - -`: `OPEN` is dropped, both dashes stay, print 2. `- CLOSED -` also gives 2: where the gaps sit does not matter. `OPEN` prints 0, `-` prints 1.
+
+Counting every token turns `OPEN - -` into 3, meaning your backfill plan would overwrite a row that already has a status. Counting "anything but `OPEN`" passes the first two cases yet treats `CLOSED` as missing.
+
+In SQL the matching query is `SELECT count(*) FROM loan WHERE state IS NULL`; writing `= NULL` always yields 0. Run that count before and after a backfill, the filling of old rows, to know it really finished.
+
+=== 81-5
+[vi]
+Nhìn danh sách việc của tài khoản quầy: thêm phiếu, đọc, cập nhật. Cả ba đều thao tác trên **dòng**. `ALTER TABLE` thay đổi **cấu trúc**, việc đó thuộc tài khoản nâng cấp. Vậy: **Không**.
+
+- Cần `DROP`: quầy không bao giờ cần xoá bảng.
+- Luôn cần: thói quen chạy ứng dụng bằng tài khoản chủ CSDL khiến nó có vẻ bình thường, nhưng một lỗ hổng trong ứng dụng khi đó có thể phá cả bảng.
+- Chỉ cần đọc: thiếu `INSERT` và `UPDATE` thì không nhận được phiếu.
+
+Trong PostgreSQL, `ALTER TABLE` không phải một quyền `GRANT` riêng; nó thuộc về chủ sở hữu bảng. Vì thế hãy để bảng do tài khoản nâng cấp sở hữu. Spring Boot cho khai tài khoản riêng cho Flyway qua `spring.flyway.user` và `spring.flyway.password`. Đây là ví dụ quyền tối thiểu (least privilege) dễ kể khi phỏng vấn.
+
+[en]
+List what the desk account does: add loans, read, update. All three work on **rows**. `ALTER TABLE` changes **structure**, which belongs to the upgrade account. So: **No**.
+
+- Needs `DROP`: a desk never has to remove a table.
+- Always needed: running the application as the database owner makes this look normal, but then one application flaw can wreck the tables.
+- Read only: without `INSERT` and `UPDATE` no loan can be taken.
+
+In PostgreSQL, `ALTER TABLE` is not a separate `GRANT` privilege; it comes with owning the table. So let the upgrade account own the tables. Spring Boot lets Flyway use its own account through `spring.flyway.user` and `spring.flyway.password`. It is an easy example of least privilege to give in an interview.

@@ -75,6 +75,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'jenkins-gitlab-ci': { mau: 'xanh', ngay: '26/12/2026', ghiChu: '53/53 bài giảng có video giọng mới · Code Lab 25 bài, 50 đề · quiz 12 chương · đề FE/PE/PT' },
   'rag-vector-search': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '66/66 bài giảng có video giọng mới · Code Lab 42 đề · quiz 12 chương · đề FE/PE/PT' },
   'nginx': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '60/60 bài giảng có video giọng mới · Code Lab 140 đề · quiz 12 chương · đề FE/PE/PT (đề PE chưa chạy lại trên Nginx thật)' },
+  'deploy-vps': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '88/88 bài giảng có video giọng mới · Code Lab 120 đề · quiz 16 chương · đề FE/PE/PT' },
   // ── 🔴 Đủ video giọng mới + slide, còn bổ sung bài tập / đề (soát lại toàn bộ 23/12/2026 bằng kiem-done-khoa.mjs + kiểm bài chữ) ──
   'academic-skills-for-university-success': { mau: 'do', ngay: '23/12/2026', ghiChu: '30/30 bài giảng có video giọng mới' },
   'agile-teamwork': { mau: 'do', ngay: '23/12/2026', ghiChu: '71/71 bài giảng có video giọng mới (đề thi có giờ để sau)' },
@@ -82,7 +83,6 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'computer-organization-and-architecture': { mau: 'do', ngay: '23/12/2026', ghiChu: '65/65 bài giảng có video giọng mới' },
   'csi106-introduction-to-computer-science': { mau: 'do', ngay: '23/12/2026', ghiChu: '32/32 bài giảng có video giọng mới' },
   'debug-co-phuong-phap': { mau: 'do', ngay: '23/12/2026', ghiChu: '63/63 bài giảng có video giọng mới' },
-  'deploy-vps': { mau: 'do', ngay: '23/12/2026', ghiChu: '88/88 bài giảng có video giọng mới' },
   'doc-code-cu-va-refactor': { mau: 'do', ngay: '23/12/2026', ghiChu: '49/49 bài giảng có video giọng mới' },
   'internet-of-things': { mau: 'do', ngay: '23/12/2026', ghiChu: '37/37 bài giảng có video giọng mới' },
   'interview-prep': { mau: 'do', ngay: '23/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },

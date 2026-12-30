@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — ### 30/12/2026 — Web khoá Deploy VPS — chính sách khởi động lại nói sai ở bài 3.4 (DV-RESTART)
+- **Triệu chứng:** - **Triệu chứng:** bài 3.4 nói `Restart=always` khởi động lại cả khi bạn cố tình `systemctl stop`, trái với bảng ngay phía trên; và nói `restart: unless-stopped` của Compose chính là `Restart=on-failure`.
+- **Nguyên nhân:** - **Nguyên nhân:** content/courses/deploy-vps/s03-trao.mjs, phần chú giải unit viết trước bảng chỉ thị nên không được đối chiếu lại.
+- **Cách sửa:** - **Cách sửa:** cả hai chính sách đều nằm yên sau `systemctl stop`; `always` khác ở chỗ kéo dậy cả khi thoát 0; `unless-stopped` tương ứng `always` (commit cùng mục này).
+- **Ảnh hưởng:** - **Ảnh hưởng:** chọn sai chính sách, tưởng container thoát 0 sẽ nằm yên.
+- **Bài học:** - **Bài học:** một bài có cả bảng lẫn lời giải thích thì đọc hai chỗ cạnh nhau, chỗ nào vênh là có một bên sai.
+
+### 30/12/2026 — ### 30/12/2026 — Web khoá Deploy VPS — ba chỗ bài chữ trái với số đo của chính bộ đề (DV-DE-DO)
+- **Triệu chứng:** - **Triệu chứng:** bài 0.3 đổ lỗi ssh treo cho stdin; bài 4.3 nói `KEY = value` bị bỏ qua trong im lặng ở mọi bộ nạp không phải shell; bài 8.4 để người đọc tin ext4 mặc định luôn hết khối trước hết inode.
+- **Nguyên nhân:** - **Nguyên nhân:** content/courses/deploy-vps/s00-intro.mjs, s04-cau-hinh.mjs, s08-may-nho.mjs; người soạn đề đo ra khác và chỉ ghi vào chú thích đầu tệp đề, không sửa bài.
+- **Cách sửa:** - **Cách sửa:** 0.3 nói rõ stdout và stderr mới giữ ssh; 4.3 nói node --env-file và dotenv đọc được dòng ấy (chạy lại trên Node 22.23.3); 8.4 thêm lần đo hết inode trước (commit cùng mục này).
+- **Ảnh hưởng:** - **Ảnh hưởng:** người học thêm `</dev/null` rồi vẫn thấy ssh treo.
+- **Bài học:** - **Bài học:** phát hiện khi ra đề phải quay về sửa bài, chú thích trong tệp đề thì người học không bao giờ thấy.
+
 ### 30/12/2026 — ### 30/12/2026 — Web khoá Tailwind — bài 10.4 in một bảng đo không có thật (TW-620)
 - **Triệu chứng:** - **Triệu chứng:** bài 10.4, quiz Chương 10 và đề PT3 ghi "620 quy tắc .rich-content, 40 cái hoà được với tiện ích, 93,5% thắng"; bài 7.2 lại nói 620 là mọi selector ngoài layer, còn .rich-content chỉ khoảng 135 quy tắc.
 - **Nguyên nhân:** - **Nguyên nhân:** content/courses/tailwind-css/s10-chan-doan.mjs lấy nhầm con số 620 của Chương 7 rồi chia ra một phân bố không đo; regex in trong bài cũng không tính đúng độ đặc hiệu.

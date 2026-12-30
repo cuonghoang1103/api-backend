@@ -425,7 +425,7 @@ export default {
                  '════ node --env-file=.env ════\n' +
                  '  C_CACH_QUANH = [xyz]\n' +
                  '  H_CO_EXPORT  = [hhh]') +
-            'The course says a line with spaces around <code>=</code> is "a shell syntax error and a silently ignored line elsewhere". What does the machine say?',
+            'A common rule says a line with spaces around <code>=</code> is "a shell syntax error and a silently ignored line elsewhere". What does the machine say?',
             'Một tệp <code>.env</code>, hai bộ phân tích. Đo trên bash 5.2.15 và Node v22.23.1 (tệp này không phải tệp trong giáo trình):' +
             code('C_CACH_QUANH = xyz\n' +
                  'export H_CO_EXPORT=hhh\n\n' +
@@ -438,16 +438,16 @@ export default {
                  '════ node --env-file=.env ════\n' +
                  '  C_CACH_QUANH = [xyz]\n' +
                  '  H_CO_EXPORT  = [hhh]') +
-            'Giáo trình nói một dòng có dấu cách quanh <code>=</code> là "lỗi cú pháp của shell VÀ là một dòng bị bỏ qua trong im lặng ở nơi khác". Máy nói gì?',
+            'Một luật hay được chép lại nói một dòng có dấu cách quanh <code>=</code> là "lỗi cú pháp của shell VÀ là một dòng bị bỏ qua trong im lặng ở nơi khác". Máy nói gì?',
           ),
           options: [
             B(
-              'The machine agrees with the course: both loaders failed to set the variable, and the difference is only in how loudly they said so — the shell printed a message and Node did not',
-              'Máy đồng ý với giáo trình: cả hai bộ phân tích đều KHÔNG đặt được biến, và khác biệt chỉ ở chỗ chúng kêu to nhỏ ra sao — shell in ra một thông báo còn Node thì không',
+              'The machine agrees with that rule: both loaders failed to set the variable, and the difference is only in how loudly they said so — the shell printed a message and Node did not',
+              'Máy đồng ý với luật ấy: cả hai bộ phân tích đều KHÔNG đặt được biến, và khác biệt chỉ ở chỗ chúng kêu to nhỏ ra sao — shell in ra một thông báo còn Node thì không',
             ),
             B(
-              'The machine contradicts the course in the opposite direction: bash assigns an empty string instead of leaving the variable unset, which is worse because both <code>set -u</code> and <code>${VAR-default}</code> treat an empty value as already defined',
-              'Máy phản bác giáo trình theo chiều ngược lại: bash gán biến thành chuỗi rỗng thay vì để nó chưa đặt, và như vậy còn nguy hiểm hơn vì cả <code>set -u</code> lẫn <code>${VAR-default}</code> đều coi chuỗi rỗng là biến đã được định nghĩa',
+              'The machine contradicts the rule in the opposite direction: bash assigns an empty string instead of leaving the variable unset, which is worse because both <code>set -u</code> and <code>${VAR-default}</code> treat an empty value as already defined',
+              'Máy phản bác luật ấy theo chiều ngược lại: bash gán biến thành chuỗi rỗng thay vì để nó chưa đặt, và như vậy còn nguy hiểm hơn vì cả <code>set -u</code> lẫn <code>${VAR-default}</code> đều coi chuỗi rỗng là biến đã được định nghĩa',
             ),
             B(
               'Node parses it — trimming spaces around <code>=</code> to set <code>xyz</code>, and accepting <code>export</code> too. The two loaders disagree on whether the variable even exists, so startup behavior depends on which loader ran',

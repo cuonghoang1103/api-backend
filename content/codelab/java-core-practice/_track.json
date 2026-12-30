@@ -235,13 +235,13 @@
       "slug": "jvc-8-4-lock-aqs",
       "name": "8.4 Khoá tường minh",
       "level": "ADVANCED",
-      "description": "Độ sâu giữ khóa · Khóa còn giữ sau lỗi"
+      "description": "Độ sâu giữ khóa · Khóa còn giữ sau lỗi · Hủy lượt xuất báo cáo"
     },
     {
       "slug": "jvc-8-5-atomic-cas",
       "name": "8.5 Atomic và CAS",
       "level": "ADVANCED",
-      "description": "Giữ hàng có điều kiện · Bộ kiểm cập nhật nguyên tử · Giữ điểm thưởng"
+      "description": "Giữ hàng có điều kiện · Bộ kiểm cập nhật nguyên tử · Giữ điểm thưởng · Hai lượt trừ cùng số dư"
     },
     {
       "slug": "jvc-8-6-lab",
@@ -253,7 +253,7 @@
       "slug": "jvc-9-1-threadpoolexecutor",
       "name": "9.1 ThreadPoolExecutor",
       "level": "ADVANCED",
-      "description": "Hàng chờ của bộ chạy việc · Phản hồi khi hàng đầy"
+      "description": "Hàng chờ của bộ chạy việc · Phản hồi khi hàng đầy · Hàng chờ trong chính nhóm xử lý"
     },
     {
       "slug": "jvc-9-2-forkjoin-scheduled",
@@ -265,7 +265,7 @@
       "slug": "jvc-9-3-completablefuture",
       "name": "9.3 CompletableFuture",
       "level": "ADVANCED",
-      "description": "Mã đơn khi lỗi · Báo giá hai nguồn · Phục hồi sau lỗi"
+      "description": "Mã đơn khi lỗi · Báo giá hai nguồn · Phục hồi sau lỗi · Kết quả cũ về sau"
     },
     {
       "slug": "jvc-9-4-dong-bo-hoa",
@@ -289,7 +289,7 @@
       "slug": "jvc-10-1-deadlock-livelock",
       "name": "10.1 Thứ tự khóa",
       "level": "ADVANCED",
-      "description": "Hai chiều chuyển kho · Lượt chuyển bị từ chối"
+      "description": "Hai chiều chuyển kho · Lượt chuyển bị từ chối · Hai lệnh chuyển tiền ngược chiều"
     },
     {
       "slug": "jvc-10-2-virtual-thread-ben-trong",
@@ -319,7 +319,7 @@
       "slug": "jvc-11-2-pattern-cau-truc-hanh-vi",
       "name": "11.2 Mẫu hành vi",
       "level": "ADVANCED",
-      "description": "Kiểm lớp bọc ghi nhận · Đăng ký khi đang phát tin"
+      "description": "Kiểm lớp bọc ghi nhận · Đăng ký khi đang phát tin · Người nghe sau khi đóng màn hình"
     },
     {
       "slug": "jvc-11-3-lab",
@@ -343,7 +343,7 @@
       "slug": "jvc-12-3-thread-dump-cpu",
       "name": "12.3 Dấu vết luồng",
       "level": "ADVANCED",
-      "description": "Điểm gọi trong dấu vết"
+      "description": "Điểm gọi trong dấu vết · Hàng in chờ khóa"
     },
     {
       "slug": "jvc-12-4-heap-dump-ro-ri",
@@ -379,7 +379,7 @@
       "slug": "jvc-13-3-cau-hoi-3-4-nam",
       "name": "13.3 Giới hạn tải",
       "level": "ADVANCED",
-      "description": "Lượt tải khi kho lỗi · Bộ đếm từ chối"
+      "description": "Lượt tải khi kho lỗi · Bộ đếm từ chối · Đơn bị ghi hai lần"
     },
     {
       "slug": "jvc-13-4-coding-dac-trung-java",
@@ -409,13 +409,13 @@
       "slug": "jvc-14-2-ctcache-lam-mau",
       "name": "14.2 Kiến trúc CTCache",
       "level": "ADVANCED",
-      "description": "Giá trị trùng từ báo thiếu · Kho CTCache trong bộ nhớ · Lượt đọc và thứ tự loại mục"
+      "description": "Giá trị trùng từ báo thiếu · Kho CTCache trong bộ nhớ · Lượt đọc và thứ tự loại mục · Bảng giá sau khi cập nhật"
     },
     {
       "slug": "jvc-14-3-ctcache-bao-ve",
       "name": "14.3 Bằng chứng kiểm thử",
       "level": "ADVANCED",
-      "description": "Bằng chứng khi tăng bộ đếm"
+      "description": "Bằng chứng khi tăng bộ đếm · Bản chụp không nhất quán"
     }
   ]
 }

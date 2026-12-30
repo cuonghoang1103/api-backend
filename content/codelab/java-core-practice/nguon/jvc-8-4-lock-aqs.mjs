@@ -1,3 +1,4 @@
+import { incidents } from './_su-co.mjs';
 import { moduleOf } from './_chung.mjs';
 import { exercise as ex, quiz, check } from './_mau.mjs';
 
@@ -32,4 +33,5 @@ export default moduleOf(import.meta.url, '8.4 Khoá tường minh', 'Khoá tư�
     "Dùng synchronized khi không cần điều kiện chờ riêng.~Use synchronized when separate conditions are unnecessary.",
     "Đầu vào từ -100 đến 100.~Input ranges from -100 to 100.",
     {probe:'output'}),
+  incidents['8-4'],
 ]);

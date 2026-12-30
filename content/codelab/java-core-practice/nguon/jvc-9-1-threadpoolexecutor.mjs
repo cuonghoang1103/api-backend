@@ -1,3 +1,4 @@
+import { incidents } from './_su-co.mjs';
 import { moduleOf } from './_chung.mjs';
 import { exercise as ex, quiz, check } from './_mau.mjs';
 
@@ -32,4 +33,5 @@ export default moduleOf(import.meta.url, '9.1 ThreadPoolExecutor', 'ThreadPoolEx
     "Chọn chính sách chạy tại bên gửi nếu có thể chịu tải ngược.~Use caller-runs when backpressure is acceptable.",
     "Không đổi chính sách của pool.~Keep the pool policy.",
     {probe:"output"}),
+  incidents['9-1'],
 ]);

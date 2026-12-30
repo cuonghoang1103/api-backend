@@ -1,3 +1,4 @@
+import { incidents } from './_su-co.mjs';
 import { moduleOf } from './_chung.mjs';
 import { exercise as ex, quiz, check } from './_mau.mjs';
 
@@ -31,4 +32,5 @@ export default moduleOf(import.meta.url, '11.2 Mẫu hành vi', 'Mẫu hành vi'
     "Dùng CopyOnWriteArrayList khi số lượt đọc lớn hơn nhiều số lượt đăng ký.~Use CopyOnWriteArrayList when reads greatly outnumber subscriptions.",
     "Đăng ký mới phải còn hiệu lực cho lượt kế tiếp.~New subscriptions must remain effective for the next event.",
     {probe:"output"}),
+  incidents['11-2'],
 ]);

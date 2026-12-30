@@ -1716,5 +1716,95 @@
       "OK\nOK\n0\n",
       "OK\nBUSY\nBUSY\nBUSY\nBUSY\n4\n"
     ]
+  },
+  "jvc-8-4-lock-aqs-3": {
+    "bam": "562dac0a096d7812",
+    "ra": [
+      "1 0 true\n",
+      "3 0 true\n",
+      "2 0 true\n"
+    ],
+    "probe": "0 1 false"
+  },
+  "jvc-8-5-atomic-cas-4": {
+    "bam": "3a174c33046b72bc",
+    "ra": [
+      "50\n1\n",
+      "0\n1\n",
+      "2\n1\n"
+    ],
+    "probe": "80\n0"
+  },
+  "jvc-9-1-threadpoolexecutor-3": {
+    "bam": "b9ee191a1bd0d5c7",
+    "ra": [
+      "0\n13\n23\n",
+      "0\n11\n",
+      "0\n6\n8\n10\n"
+    ],
+    "probe": "2"
+  },
+  "jvc-9-3-completablefuture-4": {
+    "bam": "427a404b28f9a4e8",
+    "ra": [
+      "4\n4\n2\n1\n",
+      "3\n3\n2\n1\n",
+      "7\n7\n2\n1\n"
+    ],
+    "probe": "4\n9\n1\n0"
+  },
+  "jvc-10-1-deadlock-livelock-3": {
+    "bam": "44d8041dee555589",
+    "ra": [
+      "0 85 95\n",
+      "0 40 60\n",
+      "0 2 138\n"
+    ],
+    "probe": "1 100 80"
+  },
+  "jvc-11-2-pattern-cau-truc-hanh-vi-3": {
+    "bam": "e7d4512a0ed63cc8",
+    "ra": [
+      "1 0 7\n",
+      "1 0 9\n",
+      "1 0 1\n"
+    ],
+    "probe": "4 3 7"
+  },
+  "jvc-12-3-thread-dump-cpu-2": {
+    "bam": "7c428b6a7652566c",
+    "ra": [
+      "READY\n2 1\n",
+      "READY\n0 1\n",
+      "READY\n7 1\n"
+    ],
+    "probe": "printer WAITING owner=null\napp//Printer.run(Printer.java:18)\nreader BLOCKED owner=printer\napp//PrintQueue.size(PrintQueue.java:17)\n2 1"
+  },
+  "jvc-13-3-cau-hoi-3-4-nam-3": {
+    "bam": "d0d287901bd8dcb4",
+    "ra": [
+      "1 1 2\n15 2\ntrue\n",
+      "1 1 2\n11 2\ntrue\n",
+      "1 1 2\n9 2\ntrue\n"
+    ],
+    "probe": "2 3 4\n39 2\nfalse"
+  },
+  "jvc-14-2-ctcache-lam-mau-4": {
+    "bam": "0f18d1e803d151bd",
+    "ra": [
+      "5\n9\n7\n2\n2\n",
+      "2\n0\n4\n2\n2\n",
+      "8\n8\n9\n2\n2\n"
+    ],
+    "probe": "5\n5\n7\n2\n1"
+  },
+  "jvc-14-3-ctcache-bao-ve-2": {
+    "bam": "f93f4b4812962412",
+    "ra": [
+      "3 5 8\n14\ntrue\n",
+      "12 4 16\n5\ntrue\n",
+      "2 2 4\n10\ntrue\n"
+    ],
+    "probe": "9 5 8\n14\nfalse"
   }
 }

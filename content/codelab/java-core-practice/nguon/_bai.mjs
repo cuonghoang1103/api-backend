@@ -1,3 +1,5 @@
+import { explain } from './_giai-thich.mjs';
+import { reviews } from './_dien-giai.mjs';
 import { info, roles } from './_tinh-huong.mjs';
 import { layouts } from './_du-lieu.mjs';
 import { deJava, pre, esc, tachDau } from '../../pro192-practice/nguon/_chung.mjs';
@@ -26,7 +28,7 @@ export function lesson(kind, minutes, title, brief, cases, files, wrong, steps, 
     const sample = ketQua[id]?.ra[0] ?? '?';
     const observed = probe && ketQua[id]?.probe;
     const command = probe && (['trace','output','measure'].includes(probe)?'java -Xmx96m -Dfile.encoding=UTF-8 -cp out Main'+(probe==='measure'?' measure':''):'javap -c -cp out '+probe);
-    const [story,why,step,caution] = options.info ?? info[hai(title).en];
+    const [story,why,,caution] = options.info ?? info[hai(title).en];
     const [layout,reason=why] = layouts[hai(title).en] ?? [];
     const moTa = lap(l=>{
       const vi=l==='vi';
@@ -41,7 +43,7 @@ export function lesson(kind, minutes, title, brief, cases, files, wrong, steps, 
       const items=hai(brief)[l].replace(/^Phỏng vấn\. |^Interview\. /,'').split(/(?<=\.) (?=[A-ZÀ-Ỹ])/u)
         .map(s=>s.replace(/^(Nhập |Đọc |Trả |Viết |Giữ |Sửa |Dùng |Chọn |In |Kiểm |Thêm |Hoàn thiện |Tạo |Xử lý |Tính |Bỏ |Tách |Gọi |Đếm |Chuyển |Lấy |Sắp |Xây )/,m=>'Bạn hãy '+m.toLowerCase()));
       if(layout)items.unshift(hai(layout)[l]);
-      if(kind==='r')items.unshift(vi?'Đồng nghiệp gửi bản sửa trong tệp được đánh dấu. Hãy chỉ ra đầu vào làm bản sửa sai, giải thích hậu quả cho người viết rồi sửa mã.':'A colleague sent the patch in the editable file. Identify an input that breaks it, explain the impact to the author and repair the code.');
+      if(kind==='r')items.unshift(hai(reviews[hai(title).en][0])[l]);
       if(kind==='c' && observed)items.unshift(vi?'Đối chiếu lần chạy của mã ban đầu với kết quả cần có. Hãy tìm phép tính hoặc lời gọi gây ra khác biệt.':'Compare the initial run with the expected result. Locate the calculation or call responsible for the difference.');
       if(kind==='g')items.push(vi?'Hãy trình bày cách làm của bạn và trả lời ba câu hỏi tiếp theo trong phần lời giải.':'Explain your approach and answer the three follow-up questions in the solution.');
       const requirements=items.map(x=>'<li>'+esc(x)+'</li>').join('');
@@ -53,16 +55,7 @@ export function lesson(kind, minutes, title, brief, cases, files, wrong, steps, 
         heading('Lưu ý','Notes')+'<p>'+cap(caution,l)+'</p><p>'+cap(notes[kind]??'Giữ chữ ký công khai. Dùng thư viện chuẩn JDK 21.~Keep public signatures. Use the standard JDK 21 library.',l)+'</p>'+
         '<p>'+(vi?'Bạn có thể sửa các tệp Java trong src/ rồi bấm Nộp để máy chấm trên web. Nếu làm trên máy cá nhân, hãy tải tệp ZIP, giải nén và chạy lệnh sau trong thư mục chứa cham.mjs.':'Edit the Java files under src/ and select Submit for online grading. To work locally, download and extract the ZIP, then run the following command in the folder containing cham.mjs.')+'</p>'+pre('node cham.mjs');
     });
-    const giaiThich = lap(l=>{
-      const vi=l==='vi';
-      const lines = (focus??from).split('\n').map(k=>solution.split('\n').find(line=>line.includes(k))?.trim()??k);
-      const list = steps.map(t=>'<li>'+cap(t,l)+'</li>').join('');
-      return '<h4>'+(vi?'Cách nghĩ':'How to reason')+'</h4><ol>'+list+
-        '<li>'+cap(step,l)+'</li></ol>'+
-        '<h4>'+(vi?'Dòng quyết định':'Key lines')+'</h4>'+pre(lines.join('\n'))+
-        '<p><b>'+(vi?'Bẫy':'Pitfall')+'</b> '+cap(trap,l)+'</p><p><b>'+(vi?'Cách khác':'Alternative')+'</b> '+cap(other,l)+'</p>'+
-        (extra?'<h4>'+(kind==='g'?(vi?'Trả lời và câu hỏi tiếp':'Spoken answer and follow-ups'):(vi?'Mô tả thay đổi':'Change summary'))+'</h4>'+extra.map(t=>'<p>'+cap(t,l)+'</p>').join(''):'');
-    });
+    const giaiThich = lap(l=>explain({title,kind,files,file,focus:focus??from,initial,cases,sample,steps,trap,other,extra,observed},l));
     const data=deJava({
       id, tieuDe:hai(title), phut:minutes, doKho:['EASY','MEDIUM','HARD','HARD'][level],
       khaiNiem:[topic,hai(format[kind]).en,'Java 21'], tienQuyet:['Java OOP'],

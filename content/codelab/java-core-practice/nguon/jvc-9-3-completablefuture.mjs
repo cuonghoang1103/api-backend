@@ -1,3 +1,4 @@
+import { incidents } from './_su-co.mjs';
 import { moduleOf } from './_chung.mjs';
 import { exercise as ex, quiz, check } from './_mau.mjs';
 
@@ -42,4 +43,5 @@ export default moduleOf(import.meta.url, '9.3 CompletableFuture', 'CompletableFu
     "Chỉ đọc giá trị dự phòng sẽ bỏ qua phép biến đổi sau đó.~Reading only the fallback ignores the next transformation.",
     "Dùng handle nếu muốn xử lý cả hai nhánh.~Use handle to process both outcomes.",
     ""),
+  incidents['9-3'],
 ]);

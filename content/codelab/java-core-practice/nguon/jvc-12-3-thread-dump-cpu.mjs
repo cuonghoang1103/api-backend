@@ -1,3 +1,4 @@
+import { incidents } from './_su-co.mjs';
 import { moduleOf } from './_chung.mjs';
 import { exercise as ex, quiz, check } from './_mau.mjs';
 
@@ -17,4 +18,5 @@ export default moduleOf(import.meta.url, '12.3 Dấu vết luồng', 'Dấu vế
     "Dùng StackWalker khi muốn lọc khung mà không tạo cả mảng.~Use StackWalker when filtering without allocating a full array.",
     "Mỗi dấu vết được lấy bằng API thật khi chạy, số dòng có thể đổi.~The actual API captures each stack at runtime. Line numbers may vary.",
     {probe:"output"}),
+  incidents['12-3'],
 ]);

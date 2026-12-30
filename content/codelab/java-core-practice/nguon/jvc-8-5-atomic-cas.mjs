@@ -1,3 +1,4 @@
+import { incidents } from './_su-co.mjs';
 import { moduleOf } from './_chung.mjs';
 import { exercise as ex, quiz, check } from './_mau.mjs';
 
@@ -46,4 +47,5 @@ export default moduleOf(import.meta.url, '8.5 Atomic và CAS', 'Atomic và CAS',
     "Dùng vòng compareAndSet khi cần trả thêm trạng thái của lần cập nhật.~Use a compareAndSet loop when more update details are needed.",
     "Hàm cập nhật có thể được gọi lại nên không ghi log trong đó.~The update function may be retried, so do not log inside it.",
     {extra:["Giữ số dư cũ khi đổi thành công.~Kept the previous balance as the success result.","Từ chối khi thiếu điểm.~Rejected insufficient funds.","Gộp kiểm và trừ vào một thao tác.~Combined validation and debit.","Kiểm ca đổi vừa đủ.~Checked an exact spend."]}),
+  incidents['8-5'],
 ]);

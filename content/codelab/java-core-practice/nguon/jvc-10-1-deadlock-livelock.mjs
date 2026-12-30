@@ -1,3 +1,4 @@
+import { incidents } from './_su-co.mjs';
 import { moduleOf } from './_chung.mjs';
 import { exercise as ex, quiz, check } from './_mau.mjs';
 
@@ -31,4 +32,5 @@ export default moduleOf(import.meta.url, '10.1 Thứ tự khóa', 'Thứ tự kh
     "Dùng thứ tự khóa cố định khi người gọi có thể chờ thay vì thử lại.~Use a fixed lock order when callers can wait instead of retrying.",
     "Không gọi lock để chờ đích. Main chỉ mở chốt done sau khi hàm trả về.~Do not wait for the destination with lock. Main releases done only after the method returns.",
     {probe:"output"}),
+  incidents['10-1'],
 ]);

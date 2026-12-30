@@ -1,3 +1,4 @@
+import { incidents } from './_su-co.mjs';
 import { moduleOf } from './_chung.mjs';
 import { exercise as ex, quiz, check } from './_mau.mjs';
 
@@ -15,4 +16,5 @@ export default moduleOf(import.meta.url, '14.3 Bằng chứng kiểm thử', 'B�
     ["Chọn hạn khác 0 để nhận ra việc xóa hạn.~Choose a nonzero deadline to detect expiry loss.","Tạo riêng trường hợp khóa thiếu.~Create a separate missing-key case.","So cả hai ô với giá trị mong đợi.~Compare both fields with independent expectations.","Bản đầu trả mảng 4, 0 nên phải trượt.~The first mutant returns 4, 0 and must fail."],
     "Dùng saved[1] làm giá trị mong đợi khiến phép thử tự xác nhận chính nó.~Using saved[1] as the expected deadline makes the check self-confirming.",
     "Dùng record để đọc tên trường thay vì chỉ số nếu có quyền sửa mô hình.~Use a record for named fields if the model can change.",
-    "Đây là kiểm thử đơn vị, không kết nối đến máy chủ.~This is a unit test with no server connection."),]);
+    "Đây là kiểm thử đơn vị, không kết nối đến máy chủ.~This is a unit test with no server connection."),  incidents['14-3'],
+]);

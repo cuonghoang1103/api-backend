@@ -1,3 +1,4 @@
+import { incidents } from './_su-co.mjs';
 import { moduleOf } from './_chung.mjs';
 import { exercise as ex, quiz, check } from './_mau.mjs';
 
@@ -32,4 +33,5 @@ export default moduleOf(import.meta.url, '13.3 Giới hạn tải', 'Giới hạ
     "Có thể dùng bộ đếm phân tán nếu chỉ đọc tổng sau khi dừng tải.~Use a striped counter if the total is only read after traffic stops.",
     "Giữ nguyên chính sách từ chối. Chốt được mở sau khi gửi hết.~Preserve the rejection policy. The latch opens after all submissions.",
     {extra:["Giữ phản hồi của bộ nhận việc.~Preserved dispatcher responses.","Thêm số lượt từ chối.~Added a rejection count.","Đếm trong nhánh BUSY.~Counted only on BUSY.","Kiểm hàng đầy và hàng còn chỗ.~Checked full and available queues."]}),
+  incidents['13-3'],
 ]);

@@ -1,3 +1,4 @@
+import { incidents } from './_su-co.mjs';
 import { moduleOf } from './_chung.mjs';
 import { exercise as ex, quiz, check } from './_mau.mjs';
 
@@ -40,4 +41,5 @@ export default moduleOf(import.meta.url, '14.2 Kiến trúc CTCache', 'Kiến tr
     "Thứ tự chèn ban đầu không còn đúng sau get.~Initial insertion order no longer applies after get.",
     "Dùng thứ tự chèn nếu muốn loại mục vào sớm nhất.~Use insertion order for oldest-insertion eviction.",
     ""),
+  incidents['14-2'],
 ]);

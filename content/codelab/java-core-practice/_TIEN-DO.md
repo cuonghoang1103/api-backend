@@ -1,6 +1,6 @@
 # Java Core chuyên sâu · Mục 0 đến Chương 14
 
-Có 206 đề cho 68 bài, trong đó 145 đề Java và 61 câu trắc nghiệm. Các bài Java có thể nộp trên web hoặc chạy node cham.mjs tại máy. Chương 14 không có bài lab riêng trong khóa nên dự án gắn với bài 14.2.
+Có 216 đề cho 68 bài, trong đó 155 đề Java và 61 câu trắc nghiệm. Các bài Java có thể nộp trên web hoặc chạy node cham.mjs tại máy. Chương 14 không có bài lab riêng trong khóa nên dự án gắn với bài 14.2.
 
 ## Phân bố
 
@@ -14,13 +14,13 @@ Có 206 đề cho 68 bài, trong đó 145 đề Java và 61 câu trắc nghiệm
 | 5 | 6 | 1 | 0 | 6 | 0 | 1 | 3 | 0 | 1 | 1 | 19 |
 | 6 | 4 | 0 | 0 | 2 | 2 | 1 | 1 | 0 | 2 | 1 | 13 |
 | 7 | 3 | 0 | 0 | 1 | 0 | 2 | 1 | 0 | 3 | 1 | 11 |
-| 8 | 2 | 0 | 0 | 4 | 0 | 1 | 1 | 0 | 5 | 1 | 14 |
-| 9 | 1 | 0 | 0 | 4 | 0 | 1 | 1 | 0 | 4 | 1 | 12 |
-| 10 | 1 | 0 | 0 | 2 | 0 | 1 | 1 | 0 | 1 | 1 | 7 |
-| 11 | 1 | 0 | 0 | 1 | 0 | 1 | 1 | 0 | 1 | 1 | 6 |
-| 12 | 1 | 0 | 0 | 3 | 0 | 1 | 1 | 0 | 1 | 1 | 8 |
-| 13 | 1 | 0 | 0 | 1 | 0 | 1 | 1 | 2 | 2 | 1 | 9 |
-| 14 | 1 | 0 | 0 | 1 | 0 | 1 | 1 | 0 | 1 | 1 | 6 |
+| 8 | 2 | 0 | 0 | 6 | 0 | 1 | 1 | 0 | 5 | 1 | 16 |
+| 9 | 1 | 0 | 0 | 6 | 0 | 1 | 1 | 0 | 4 | 1 | 14 |
+| 10 | 1 | 0 | 0 | 3 | 0 | 1 | 1 | 0 | 1 | 1 | 8 |
+| 11 | 1 | 0 | 0 | 2 | 0 | 1 | 1 | 0 | 1 | 1 | 7 |
+| 12 | 1 | 0 | 0 | 4 | 0 | 1 | 1 | 0 | 1 | 1 | 9 |
+| 13 | 1 | 0 | 0 | 2 | 0 | 1 | 1 | 2 | 2 | 1 | 10 |
+| 14 | 1 | 0 | 0 | 3 | 0 | 1 | 1 | 0 | 1 | 1 | 8 |
 
 Ký hiệu trong báo cáo. a là hợp đồng lớp, b sửa mã cũ, c điều tra, d sắp lại mã, e viết kiểm thử, f phiếu công việc, g phỏng vấn.
 
@@ -28,21 +28,50 @@ Ký hiệu trong báo cáo. a là hợp đồng lớp, b sửa mã cũ, c điề
 |---|---:|---:|---:|
 | Mục 0–6 trước | 69 | 30 | 34 |
 | Mục 0–6 sau | 71 | 44 | 18 |
-| Cả bộ | 93 | 85 | 28 |
+| Cả bộ | 93 | 85 | 38 |
 
 | Khuôn | a | b | c | d | e | f | g | Góp ý | Lab |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Mục 0–6 trước | 34 | 3 | 13 | 4 | 8 | 11 | 3 | 0 | 7 |
 | Mục 0–6 sau | 11 | 3 | 26 | 4 | 8 | 11 | 3 | 10 | 7 |
-| Cả bộ | 11 | 3 | 43 | 4 | 17 | 19 | 5 | 28 | 15 |
+| Cả bộ | 11 | 3 | 53 | 4 | 17 | 19 | 5 | 28 | 15 |
 
 ## Phạm vi
 
 Mục 0–6 có 76 bài Java ngoài dự án. Tôi chuyển 23 bài từ hợp đồng lớp sang 13 bài điều tra và 10 bài góp ý mã. Failure at the read site xuống EASY, 8 phút. Closing price lookup xuống MEDIUM, 16 phút vì người học phải lần từ Report qua Schedule để tìm dòng cần sửa trong 65 dòng mã. Bảng độ khó tính cả câu chọn đáp án.
 
-Chương 7–14 có 38 bài học với 73 đề mới, gồm 62 đề Java, 11 câu chọn đáp án và 8 dự án trong số đề Java. Mỗi bài lý thuyết có từ 1 đến 3 bài Java. Nhiều bài chỉ có một đề thực hành, mật độ thấp hơn Chương 2–6. Những bài có nội dung cần cờ riêng của JVM hoặc tính năng thử nghiệm được giới hạn ở phần đọc hoặc thay bằng nội dung chạy được trên JDK 21. Không có bài cần chấm thủ công trong bộ này.
+Chương 7–14 có 38 bài học với 83 đề, gồm 72 đề Java, 11 câu chọn đáp án và 8 dự án trong số đề Java. Mỗi bài lý thuyết có từ 1 đến 3 bài Java. Nhiều bài chỉ có một đề thực hành, mật độ thấp hơn Chương 2–6. Những bài có nội dung cần cờ riêng của JVM hoặc tính năng thử nghiệm được giới hạn ở phần đọc hoặc thay bằng nội dung chạy được trên JDK 21. Không có bài cần chấm thủ công trong bộ này.
 
 Phần đa luồng dùng chốt hoặc phép đồng bộ có điều kiện. Các bài tạo tối đa 16 tác vụ trên luồng ảo theo dữ liệu đề. Các nhóm luồng cố định mới có tối đa 2 luồng. Giới hạn 128 luồng được rà từ mã và dữ liệu, chưa đo tổng luồng nội bộ của JVM. Mỗi ca có giới hạn 8 giây trên máy chấm, heap tối đa 384 MB. Các bài mới không gọi mạng. Dự án 14.2 chỉ kiểm kho trong bộ nhớ bằng đầu vào có mốc giây. Chưa kiểm TCP, lưu đĩa hay khôi phục sau sự cố.
+
+## Lời giải và góp ý mã
+
+Đếm từ theo khoảng trắng sau khi bỏ thẻ HTML và khối mã pre. Tính cả tiêu đề, mã ngắn trong câu và phần phỏng vấn. Số giữa là trung vị. Cột trước lấy từ 145 bài Java trên nhánh lúc bắt đầu.
+
+| Phạm vi | Việt thấp | Việt giữa | Việt cao | Anh thấp | Anh giữa | Anh cao |
+|---|---:|---:|---:|---:|---:|---:|
+| 145 bài trước | 46 | 64 | 307 | 34 | 53 | 266 |
+| 145 bài sau | 156 | 210 | 299 | 150 | 163 | 273 |
+| 155 bài sau | 156 | 210 | 299 | 150 | 162 | 273 |
+
+Tất cả 28 bài góp ý mã có tình huống riêng, lập luận của người viết và mẫu phản hồi. Học viên nộp mã Java đã sửa. Bộ sinh kiểm số từ từng ngôn ngữ khi xuất. Dữ liệu giải thích nằm trong `nguon/_dien-giai.mjs`, phần dựng HTML nằm trong `nguon/_giai-thich.mjs`.
+
+## Mười bài HARD mới
+
+Các bài có ba ca mỗi bài. Mã đầu và lời giải có 81–105 dòng Java. Bản đầu được chạy thật để ghi triệu chứng. Bài chuyển tiền phát hiện vòng chờ qua hai kế hoạch lấy khóa, rồi chạy hai giao dịch thật sau khi sửa. Bài hàng in lấy trực tiếp trạng thái và khung gọi từ ThreadMXBean.dumpAllThreads. Dữ liệu bài nằm trong `nguon/_su-co.mjs`.
+
+| Bài | Tên | Tình huống | Tệp | Đầu | Giải | Ca |
+|---|---|---|---:|---:|---:|---:|
+| 8.4 | Cancelled export cleanup | Ngắt khi đang giữ giấy phép | 4 | 83 | 85 | 3 |
+| 8.5 | Lost debit under contention | Hai lần trừ trên số dư cũ | 4 | 82 | 86 | 3 |
+| 9.1 | Starved order workers | Tác vụ cha giữ hết luồng | 4 | 82 | 82 | 3 |
+| 9.3 | Out-of-order refreshes | Phiên bản cũ về sau | 5 | 81 | 89 | 3 |
+| 10.1 | Crossed transfers | Vòng chờ giữa hai tài khoản | 4 | 86 | 86 | 3 |
+| 11.2 | Listener retention after logout | Hủy đúng hàm đã đăng ký | 4 | 82 | 82 | 3 |
+| 12.3 | Print queue lock convoy | Dấu vết luồng chờ monitor | 4 | 105 | 103 | 3 |
+| 13.3 | Lost acknowledgement and duplicate orders | Gửi lại khi mất xác nhận | 5 | 87 | 91 | 3 |
+| 14.2 | Stale catalog after an update | Cập nhật giá trong bộ đệm | 5 | 83 | 86 | 3 |
+| 14.3 | Consistent snapshot under updates | Chụp giá và tổng cùng lúc | 4 | 82 | 82 | 3 |
 
 ## Kết quả chạy
 
@@ -50,18 +79,17 @@ Môi trường thử là Node 26.8.1 và OpenJDK 21.0.9. Lệnh chạy tại g�
 
 | Lệnh | Kết quả |
 |---|---|
-| `node content/codelab/java-core-practice/nguon/_dung.mjs` | Dựng theo từng chương, cuối cùng 206 đề cho 68 bài. Lệnh ghi kết quả bằng `cham.mjs --record` và dùng lại dữ liệu đã có khi mã không đổi. |
-| `node scripts/kiem-java-vao-ra.mjs --bo java-core-practice --ghi --song 4` | Mục 0–6 đạt 83/83 bài, 332 ca, 166 ca ẩn, 2 luật, 0 lỗi. Bản trung gian cả bộ đạt 141 bài, 515 ca trước khi thêm 4 bài. |
-| `node scripts/kiem-java-vao-ra.mjs --bo java-core-practice --ghi --song 3` | Bản cuối đạt 145/145 bài, 527 ca, 237 ca ẩn, 2 luật. Không có lỗi. Ca chậm nhất 156 ms. Hai mã đầu chỉ trượt nhờ ca ẩn. Tệp `_thu-cong.json` chứa `{}`. Giảm số tiến trình để giữ giới hạn ba tiến trình Java ở phần B. |
-| `node scripts/codelab-xuat-de.mjs --track java-core-practice --kho` | Sau khi gắn máy chấm, 133 đề ở phần A và 206 đề ở bản cuối khớp nguồn. |
-| `node scripts/codelab-kiem-noi-dung.mjs --track java-core-practice --chi jvc --chi-tiet` | Không phát hiện lỗi trong 61 câu chọn đáp án. Đáp án a/b/c/d lần lượt 15/13/13/20. |
-| `node content/codelab/java-core-practice/nguon/_kiem.mjs` | 145 lời giải đạt 527 ca và khớp kết quả khi chạy lại. Cả 145 mã đầu và 145 bản sai biên dịch được và trượt. 61 câu chọn đáp án qua cả hai bộ chấm tĩnh. Loại đúng 183 phương án nhiễu. |
-| `node content/codelab/java-core-practice/nguon/_do.mjs` | 3.001 lượt chạy, gồm 527 ca Java và 61 chương trình trắc nghiệm, cộng 19 lượt bổ sung cho từng ca trong 127 ca thuộc 44 đề có từ khóa đa luồng. Mỗi ca nhóm này chạy 20 lần liên tiếp, đầu ra trùng nhau. RSS cao nhất 57.819.136 byte ở JFR event fields. Lượt lâu nhất 0,181328 giây ở Switching task execution. Dùng Python resource và time.monotonic, chỉ tính tiến trình Java, không tính javac. |
-| `node --import … --test frontend/src/lib/codelabToc.test.ts` | 20/20 đạt. Dùng bộ phân giải đuôi .ts qua registerHooks của Node vì thiếu tsx. |
-| `node --input-type=module` | Đối chiếu 68 bài ngoài quiz và 206 tên đề với 1.734 tệp JSON của các bộ khác. Không thiếu bài, không trùng tên tiếng Anh. Kiểm 15 nhóm mục lục ở cả hai ngôn ngữ với dữ liệu thật. |
-| `git diff --check` | Không phát hiện lỗi khoảng trắng trên tệp đã được Git theo dõi. |
+| `node content/codelab/java-core-practice/nguon/_dung.mjs` | Xuất 216 đề thuộc 68 bài học. Ghi đầu ra thực tế cho 10 bài mới cùng kết quả của mã đầu. |
+| `node scripts/kiem-java-vao-ra.mjs --bo java-core-practice --ghi --song 3` | 155/155 bài Java đạt 557 ca, gồm 247 ca ẩn và 2 luật kiểm mã. Không có bài thủ công hoặc lỗi. Ca chậm nhất 151 ms. Hai mã đầu chỉ bị loại nhờ ca ẩn. |
+| `node scripts/codelab-xuat-de.mjs --track java-core-practice --kho` | 216 đề sạch sau khi xuất lại từ nguồn. |
+| `node scripts/codelab-kiem-noi-dung.mjs --track java-core-practice --chi jvc --chi-tiet` | 61 câu chọn đáp án không có lỗi máy phát hiện được. Phân bố a/b/c/d là 15/13/13/20. |
+| `node content/codelab/java-core-practice/nguon/_kiem.mjs` | 155 lời giải qua 557 ca và khớp ở lượt chạy lại. 155 mã khởi đầu và 155 bản sai đều biên dịch rồi trượt. Cả hai bộ chấm tĩnh công nhận 61 câu đúng và loại 183 phương án nhiễu. |
+| `node content/codelab/java-core-practice/nguon/_do.mjs` | 3.430 lượt chạy. Tất cả 148 ca thuộc 51 đề có dấu hiệu dùng đa luồng được chạy 20 lần liên tiếp, đầu ra khớp. Thời gian cao nhất 0,287581 giây ở Sharded inventory. RSS cao nhất 57.098.240 byte ở JFR event fields. Đo bằng Python resource và time.monotonic, chỉ tính tiến trình Java. |
+| `node --input-type=module` | Đối chiếu 155 bài với bản sinh trước khi sửa lời giải. Dữ liệu vào, đầu ra mẫu và dạng chấm khớp. Sáu bài mới có thêm kiểm tra dữ liệu và trạng thái. Kiểm độ dài hai ngôn ngữ và xác nhận đủ 28 mẫu phản hồi. |
+| `node content/codelab/java-core-practice/nguon/_kiem.mjs jvc-8-4- jvc-9-1- jvc-9-3- jvc-13-3- jvc-14-2- jvc-14-3-` | Chạy lại sáu bài học sau khi bổ sung kiểm tra. 17 bài Java đạt 53 ca, 17 bản đầu và 17 bản sai đều biên dịch rồi trượt. Hai câu trắc nghiệm đạt. |
+| `git diff --check` | Đạt. |
 
-Lượt kiểm trước bản cuối phát hiện bài 8.3 thiếu ca ẩn và lời giải sai mẫu ở 13.2 vẫn đạt. Tôi thêm ca giữ khóa khác và thay bản sai bằng cách bỏ kiểm sau khi đổi nhãn. Lượt kiểm cuối qua cả hai bài. Các bản Java gửi cho học viên vẫn có thời hạn 3 giây trong `cham.mjs` và heap 96 MiB. Phép đo riêng dùng giới hạn 8 giây và heap 384 MiB.
+Các bản Java gửi cho học viên vẫn có thời hạn 3 giây trong `cham.mjs` và heap 96 MiB. Phép đo riêng dùng giới hạn 8 giây và heap 384 MiB. Chưa kiểm nộp bài qua giao diện web, triển khai máy chấm trên máy chủ hoặc tổng số luồng nội bộ JVM. Chưa có đánh giá độc lập về chất lượng tiếng Anh hay thời gian học thực tế.
 
 ## Các điểm cần duyệt
 
@@ -179,16 +207,20 @@ Số dòng tính mọi tệp Java, gồm dòng trống. Bỏ máy chấm và d�
 | 8.3 | Notification outside a lock | c | MEDIUM | 18 | 17 | 19 | 3 |
 | 8.4 | Lock depth | Góp ý | EASY | 8 | 17 | 19 | 3 |
 | 8.4 | Lock retained after failure | c | MEDIUM | 20 | 18 | 20 | 3 |
+| 8.4 | Cancelled export cleanup | c | HARD | 35 | 83 | 85 | 3 |
 | 8.5 | Conditional reservation | Góp ý | EASY | 8 | 15 | 17 | 3 |
 | 8.5 | Atomic update checks | e | MEDIUM | 18 | 35 | 38 | 3 |
 | 8.5 | Reward reservation | f | MEDIUM | 19 | 16 | 17 | 3 |
+| 8.5 | Lost debit under contention | c | HARD | 35 | 82 | 86 | 3 |
 | 8.6 | Sharded inventory | Lab | HARD | 75 | 44 | 44 | 4 |
 | 9.1 | Executor backlog | Góp ý | EASY | 8 | 28 | 30 | 3 |
 | 9.1 | Full queue response | c | MEDIUM | 20 | 29 | 34 | 3 |
+| 9.1 | Starved order workers | c | HARD | 35 | 82 | 82 | 3 |
 | 9.2 | Cancelled reminders | Góp ý | EASY | 8 | 21 | 22 | 3 |
 | 9.2 | Overlapping partitions | c | MEDIUM | 18 | 22 | 25 | 3 |
 | 9.3 | Order failure label | Góp ý | EASY | 8 | 15 | 17 | 3 |
 | 9.3 | Two-source estimate | f | MEDIUM | 18 | 17 | 19 | 4 |
+| 9.3 | Out-of-order refreshes | c | HARD | 35 | 81 | 89 | 3 |
 | 9.4 | Immediate intake | Góp ý | EASY | 8 | 18 | 18 | 3 |
 | 9.4 | Admission limit tests | e | MEDIUM | 18 | 38 | 42 | 3 |
 | 9.5 | Previous request identity | c | MEDIUM | 16 | 20 | 26 | 3 |
@@ -196,6 +228,7 @@ Số dòng tính mọi tệp Java, gồm dòng trống. Bỏ máy chấm và d�
 | 9.6 | One lookup for many callers | Lab | HARD | 75 | 76 | 86 | 3 |
 | 10.1 | Opposite transfers | Góp ý | MEDIUM | 17 | 16 | 19 | 3 |
 | 10.1 | Failed lock acquisition | c | MEDIUM | 20 | 47 | 58 | 3 |
+| 10.1 | Crossed transfers | c | HARD | 35 | 86 | 86 | 3 |
 | 10.2 | Switching task execution | c | MEDIUM | 16 | 15 | 25 | 3 |
 | 10.2 | Results in submission order | f | MEDIUM | 20 | 17 | 27 | 3 |
 | 10.3 | Duplicate reservation tests | e | MEDIUM | 18 | 35 | 50 | 3 |
@@ -204,11 +237,13 @@ Số dòng tính mọi tệp Java, gồm dòng trống. Bỏ máy chấm và d�
 | 11.1 | Two-line shipping labels | f | MEDIUM | 19 | 13 | 17 | 3 |
 | 11.2 | Auditing decorator tests | e | MEDIUM | 18 | 36 | 41 | 3 |
 | 11.2 | Subscriptions during dispatch | c | MEDIUM | 18 | 26 | 27 | 3 |
+| 11.2 | Listener retention after logout | c | HARD | 35 | 82 | 82 | 3 |
 | 11.3 | Channel pricing | Lab | HARD | 75 | 49 | 54 | 3 |
 | 12.1 | Slow requests in the tail | c | MEDIUM | 18 | 18 | 21 | 3 |
 | 12.1 | Percentile boundary tests | e | MEDIUM | 18 | 37 | 44 | 3 |
 | 12.2 | JFR event fields | Góp ý | MEDIUM | 14 | 32 | 37 | 3 |
 | 12.3 | Application caller in a trace | c | MEDIUM | 17 | 33 | 38 | 3 |
+| 12.3 | Print queue lock convoy | c | HARD | 35 | 105 | 103 | 3 |
 | 12.4 | Closed sessions retaining images | c | EASY | 8 | 20 | 20 | 3 |
 | 12.5 | Logging overhead | f | MEDIUM | 18 | 21 | 23 | 3 |
 | 12.6 | Fleet latency report | Lab | HARD | 75 | 37 | 54 | 3 |
@@ -217,6 +252,7 @@ Số dòng tính mọi tệp Java, gồm dòng trống. Bỏ máy chấm và d�
 | 13.2 | Testing keys after relabeling | e | MEDIUM | 18 | 64 | 72 | 3 |
 | 13.3 | Failed downloads and permits | c | MEDIUM | 18 | 21 | 27 | 3 |
 | 13.3 | Rejection accounting | f | MEDIUM | 20 | 38 | 39 | 3 |
+| 13.3 | Lost acknowledgement and duplicate orders | c | HARD | 35 | 87 | 91 | 3 |
 | 13.4 | Token bucket with refill | g | HARD | 30 | 18 | 29 | 3 |
 | 13.5 | First repeated sample | g | HARD | 28 | 17 | 23 | 3 |
 | 13.6 | Bounded dispatch queue | Lab | HARD | 75 | 68 | 83 | 3 |
@@ -224,7 +260,9 @@ Số dòng tính mọi tệp Java, gồm dòng trống. Bỏ máy chấm và d�
 | 14.1 | Overflow-safe increments | f | MEDIUM | 18 | 21 | 26 | 4 |
 | 14.2 | A stored sentinel value | Góp ý | MEDIUM | 16 | 14 | 18 | 3 |
 | 14.2 | In-memory CTCache | Lab | HARD | 75 | 48 | 85 | 4 |
+| 14.2 | Stale catalog after an update | c | HARD | 35 | 83 | 86 | 3 |
 | 14.3 | Evidence for counter updates | e | MEDIUM | 18 | 34 | 37 | 3 |
+| 14.3 | Consistent snapshot under updates | c | HARD | 35 | 82 | 82 | 3 |
 
 ## Giới hạn kiểm chứng
 

@@ -3,6 +3,12 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-system-design/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-06T14:23. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import G05_1 from './giang/sysd-05-1.mjs';
+import G05_2 from './giang/sysd-05-2.mjs';
+import G05_3 from './giang/sysd-05-3.mjs';
+import G05_4 from './giang/sysd-05-4.mjs';
+import G05_5 from './giang/sysd-05-5.mjs';
+
 export default {
   title: "Chapter 5 — Case study: a distributed rate limiter|||Chương 5 — Case study: rate limiter phân tán",
   description: "Nếu đã học api-design Ch5.3: thuật toán — ở đây là thiết kế một dịch vụ giới hạn cho nhiều máy chủ.",
@@ -14,6 +20,7 @@ export default {
       isFreePreview: true,
       description: "So sánh 5 thuật toán rate limit (Fixed Window, Sliding Log, Sliding Window Counter, Token Bucket, GCRA) bằng số đo bộ nhớ, độ chính xác, kiểm soát xung và giới hạn theo trọng số chi phí cho hệ thống GateGuard.",
       content: `
+${G05_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 5 · Lesson 5.1 · Case study: a distributed rate limiter</span>
 <h2>Five rate-limiting algorithms compared with real memory, accuracy, and burst numbers</h2>
@@ -1055,6 +1062,7 @@ node chay/sysd-5-1-thuat-toan/03-gcra-step-by-step-va-cost-weighted.mjs</code></
       isFreePreview: true,
       description: "Đo thật lỗi race đọc-rồi-ghi và bẫy khoá vĩnh viễn trên Redis, so sánh WATCH/MULTI/EXEC với script Lua EVALSHA và Redis Functions, đo MEMORY USAGE cho GCRA và chọn nguồn đồng hồ (Redis TIME + kẹp chống nhảy lùi NTP).",
       content: `
+${G05_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 5 · Lesson 5.2 · Case study: a distributed rate limiter</span>
 <h2>Making rate limits atomic in Redis with Lua scripts and a single trusted clock</h2>
@@ -2137,6 +2145,7 @@ node chay/sysd-5-2-redis-lua/03-dong-ho-lech-va-redis-time.mjs</code></pre>
       isFreePreview: true,
       description: "Mở rộng rate limiter phân tán qua nhiều nút ứng dụng và nhiều vùng địa lý: so sánh đếm cục bộ + đồng bộ định kỳ, quota leasing và G-Counter CRDT trên 3 Redis thật, đo ngưỡng vượt nhẹ và thiết kế fail-open, degraded local, fail-closed kèm circuit breaker khi Redis treo hoặc chết.",
       content: `
+${G05_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 5 · Lesson 5.3 · Case study: a distributed rate limiter</span>
 <h2>Scaling rate limits across nodes and regions: local batching, bounded overshoot, and surviving a dead Redis</h2>
@@ -3123,6 +3132,7 @@ node chay/sysd-5-3-phan-tan/03-redis-chet-fail-open-closed-cb.mjs</code></pre>
       isFreePreview: true,
       description: "Phân tầng chặn rate limit giữa Edge (Cloudflare), Gateway (nginx/Envoy) và App (Express/Redis Lua) bằng ước lượng tài nguyên và đo thật chuỗi 3 tầng; bóc tách IP thật qua chuỗi nhiều proxy (bài học 429 trên kiến trúc Cloudflare → nginx → Express của cuongthai.com), xử lý bẫy NAT/Wi-Fi trường dùng chung + IPv6 /64, và phân định ranh giới với chống DDoS.",
       content: `
+${G05_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 5 · Lesson 5.4 · Case study: a distributed rate limiter</span>
 <h2>Where to enforce rate limits: edge, gateway, or app — and getting the real client IP right behind proxies</h2>
@@ -4071,6 +4081,7 @@ node chay/sysd-5-4-dat-dau/03-nat-dung-chung-va-khoa-nhieu-chieu.mjs</code></pre
       isFreePreview: true,
       description: "Tổng hợp trọn vẹn Chương 5 qua bài lab kiểm toán hệ rate limiter phân tán PulseAPI chạy thật trên Redis 8.2.2, HTTP và TCP (MEMORY USAGE skiplist vs GCRA, 5 thuật toán, Cost-Weighted GCRA Lua, EVALSHA/FCALL, đồng hồ TIME + kẹp NTP, đa nút Local+Sync vs Leasing, 3 Redis đa vùng CRDT, Circuit Breaker chống TCP blackhole + Bounded LRU, phân tầng Edge/Gateway/App, chuỗi 2 proxy Trusted CIDR, NAT Wi-Fi & IPv6 /64) cùng Mốc dự án 5.",
       content: `
+${G05_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 5 · Lesson 5.5 · Chapter 5 Lab &amp; Project Milestone 5</span>
 <h2>Lab 5 &amp; Milestone 5: Auditing a distributed rate limiter end to end — from GCRA Lua and 3-region CRDTs to 2-proxy origin locks</h2>

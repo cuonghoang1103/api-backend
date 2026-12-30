@@ -25,7 +25,6 @@ interface Props {
 
 function Dau({ r }: { r: KetQuaKiem | undefined }) {
   const tr = useDich();
-  const html = (s: unknown) => ({ __html: sanitizeHtml(pickLang(String(s ?? ''), tr('vi', 'en'))) });
   if (!r) return null;
   return r.dat
     ? <CheckCircle2 size={16} className="cl-tl-ic ok" aria-label={tr('Đúng', 'Correct')} />
@@ -34,6 +33,7 @@ function Dau({ r }: { r: KetQuaKiem | undefined }) {
 
 export function TraLoiTinh({ tj, traLoi, onChange, ketQua, daNop }: Props) {
   const tr = useDich();
+  const html = (s: unknown) => ({ __html: sanitizeHtml(pickLang(String(s ?? ''), tr('vi', 'en'))) });
   const dat = (ma: string, v: unknown) => onChange({ ...traLoi, [ma]: v });
 
   if (tj.loai === 'table') {

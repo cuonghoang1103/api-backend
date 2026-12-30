@@ -13,6 +13,8 @@ import { docDe, docThuCong, laDeCham } from './lib/java-vao-ra.mjs';
 const GOC = path.join(import.meta.dirname, '..', 'content', 'codelab');
 const BO = fs.readdirSync(GOC).filter((b) => fs.existsSync(path.join(GOC, b, '_thu-cong.json')));
 const deCua = (bo) => fs.readdirSync(path.join(GOC, bo)).filter((f) => f.endsWith('.json') && !f.startsWith('_')).flatMap((f) => JSON.parse(fs.readFileSync(path.join(GOC, bo, f), 'utf8')).exercises ?? []);
+// Hai bộ cũ từng ghi "website không chấm", nên câu hướng dẫn nộp phải có trong từng đề. Bộ soạn mới đã có nút Nộp ngay cạnh ô mã.
+const BO_CHUYEN = ['pro192-practice', 'csd201-practice'];
 const NOI_KHONG_CHAM = /Website KHÔNG chấm|website does NOT grade/i;
 
 describe('đề Java so chữ in ra', () => {
@@ -26,7 +28,7 @@ describe('đề Java so chữ in ra', () => {
       const ca = t.kiem.filter((k) => !k.luat); assert.ok(ca.some((k) => !k.an), `${ten}: phải có ca mẫu để bấm Chạy thử`); assert.ok(ca.every((k) => typeof k.nhap === 'string' && typeof k.mongDoi === 'string' && k.mongDoi.trim()), `${ten}: ca thiếu chữ`);
       const tep = (ds2, re) => Object.fromEntries(ds2.filter((f) => re.test(f.name)).map((f) => [f.name, f.code]));
       for (const nguon of [e.solutionCodeJson, e.starterCodeJson]) assert.equal(kiemYeuCau({ ngon: NGON, ...t.javaVao, tep: tep(nguon, /^src\/.+\.java$/), cham: tep(e.starterCodeJson, /^cham\/.+\.java$/), tranMs: 8000, kiem: t.kiem.map((k, i) => (k.luat ? { i, luat: k.luat } : { i, an: !!k.an, vao: k.nhap, ra: k.mongDoi, ...(k.tep ? { tep: k.tep } : {}) })) }), null, ten);
-      assert.ok(t.kiem.length <= TRAN.soKiem, ten); assert.doesNotMatch(JSON.stringify(e), NOI_KHONG_CHAM, ten); assert.match(`${e.problemHtml}${e.problemHtmlVi}`, /Bấm <b>Nộp<\/b> để máy chấm, hoặc tải về làm trên máy/, ten);
+      assert.ok(t.kiem.length <= TRAN.soKiem, ten); assert.doesNotMatch(JSON.stringify(e), NOI_KHONG_CHAM, ten); if (BO_CHUYEN.includes(bo)) assert.match(`${e.problemHtml}${e.problemHtmlVi}`, /Bấm <b>Nộp<\/b> để máy chấm, hoặc tải về làm trên máy/, ten);
     }
   });
 

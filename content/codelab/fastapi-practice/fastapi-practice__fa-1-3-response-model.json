@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A choir shares its list with the audience. Predict the actual JSON for each lookup, or the status for the last one.</p><pre><code>client.get(\"/cast/1\").json()\nclient.get(\"/cast/8\").json()\nclient.get(\"/cast/0\").status_code</code></pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Leave the API as it is. In <code>predict()</code> return a list of 3 values, in this order. Each call starts with a fresh app.</li>\n  <li>The grader shows your answer and the real result side by side.</li>\n</ul>",
-      "problemHtmlVi": "<p>Dàn hợp xướng công bố danh sách cho khán giả. Đoán JSON thực tế của hai lần tra đầu và mã HTTP của lần cuối.</p><pre><code>client.get(\"/cast/1\").json()\nclient.get(\"/cast/8\").json()\nclient.get(\"/cast/0\").status_code</code></pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách gồm 3 giá trị theo thứ tự dưới đây. Mỗi lần gọi bắt đầu với ứng dụng mới.</li>\n  <li>Máy chấm hiện lần lượt dự đoán của bạn và kết quả gọi API thật.</li>\n</ul>",
+      "problemHtml": "<p>Vy sings in a choir. The internal roster has rankings and lateness notes. She wants to know what the audience sees.</p><h4>Requirements</h4><ul><li>Leave the API in main.py intact. Return the three results in order as a list from predict().</li><li>Each group starts with a fresh app. Run the lines within a group in order.</li><li>Record the first two JSON objects and the final HTTP status.</li></ul><pre><code>1. client.get(\"/cast/1\").json()\n\n2. client.get(\"/cast/8\").json()\n\n3. client.get(\"/cast/0\").status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /cast/1 · json()</code></td><td><code>{\"name\":\"Vy\"}</code></td></tr><tr><td><code>GET /cast/8 · json()</code></td><td><code>{\"name\":\"Vy\"}</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Vy hát trong dàn hợp xướng và muốn biết khán giả thấy gì trên trang giới thiệu. Sổ nội bộ có cả thứ hạng và ghi chú đi muộn. Vy nhờ bạn đọc câu trả lời thực sự đi ra ngoài.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API trong main.py. Điền ba kết quả theo thứ tự vào danh sách mà predict() trả về.</li><li>Mỗi nhóm bắt đầu với ứng dụng mới. Các dòng trong cùng nhóm chạy nối tiếp.</li><li>Ghi hai từ điển JSON đầu tiên và mã HTTP của lượt cuối.</li></ul><pre><code>1. client.get(\"/cast/1\").json()\n\n2. client.get(\"/cast/8\").json()\n\n3. client.get(\"/cast/0\").status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /cast/1 · json()</code></td><td><code>{\"name\":\"Vy\"}</code></td></tr><tr><td><code>GET /cast/8 · json()</code></td><td><code>{\"name\":\"Vy\"}</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Compare the returned dictionary with Singer.|||So từ điển trả về với Singer.",
-        "Read the last part of each call to see what to record.|||Đọc phần cuối mỗi lời gọi để biết cần ghi mã HTTP hay một giá trị trong câu trả lời."
+        "Follow each cast branch, then compare its result with Singer.|||Bạn theo từng nhánh của cast rồi đối chiếu với model Singer.",
+        "Find the required output field.|||Bạn xem trường nào bắt buộc khi xuất dữ liệu."
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nclass Singer(BaseModel):\n    name: str\n\n@app.get(\"/cast/{n}\", response_model=Singer)\ndef cast(n: int):\n    if n == 0:\n        return {\"note\": \"late\"}\n    return {\"name\": \"Vy\", \"note\": \"late\", \"rank\": n}\n\n\ndef predict():\n    return [{'name': 'Vy'}, {'name': 'Vy'}, 500]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Only name is public. A missing name breaks the server contract, so the client sees 500.</p>",
-      "solutionExplanationHtmlVi": "<p>Chỉ name được công khai. Thiếu name là máy chủ làm sai hợp đồng, nên khách nhận 500.</p>",
+      "solutionExplanationHtml": "<p>Calls 1 and 8 both return only Vy's name. Call 0 lacks name and gets 500. Record objects for the first two and a status for the last.</p>\n<p>A screen built around the internal rank will show a blank. The response model filters that field out.</p>\n<p>For a 500, inspect the server output before asking the client to change input.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt 1 và 8 đều trả JSON chỉ có name là Vy. Lượt 0 thiếu name nên FastAPI trả 500. Hai lượt đầu cần ghi đối tượng, lượt cuối ghi mã HTTP.</p>\n<p>Nếu đội giao diện đọc rank từ dữ liệu nội bộ, họ sẽ thấy ô thứ hạng trống. Model đầu ra đã lọc trường này.</p>\n<p>Khi gặp 500, bạn nên kiểm dữ liệu máy chủ vừa trả cho FastAPI trước khi yêu cầu khách sửa đầu vào.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "The response model filters extra keys.|||Model đầu ra lọc trường thừa."
+          "loi": "You copy the whole dictionary. Singer exposes only name.|||Bạn chép cả từ điển trong hàm. Singer chỉ cho name đi qua."
         },
         {
-          "loi": "Broken output is a server error.|||Đầu ra sai là lỗi máy chủ."
+          "loi": "You expect 422 for a missing name. Broken output gives 500.|||Bạn đoán 422 vì thiếu tên. Dữ liệu sai nằm ở đầu ra nên máy chủ trả 500."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>The archive keeps a private valuation alongside each artwork. Visitors need only its title and year.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use a response model in <code>catalogue()</code> for <code>GET /art</code>. Return 200 with the supplied rows in order, each with only <code>title</code> and integer <code>year</code>.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /art</code> and expect 200 with <code>[{\"title\":\"Sea\",\"year\":1990},{\"title\":\"Hill\",\"year\":2001}]</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Kho lưu trữ giữ giá thẩm định riêng của mỗi tác phẩm. Khách chỉ cần tên và năm sáng tác.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng model đầu ra trong <code>catalogue()</code> cho <code>GET /art</code>. Trả 200 với danh sách có sẵn theo thứ tự, mỗi dòng chỉ có <code>title</code> và số nguyên <code>year</code>.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /art</code> và xem mã 200 cùng nội dung <code>[{\"title\":\"Sea\",\"year\":1990},{\"title\":\"Hill\",\"year\":2001}]</code>.</li>\n</ul>",
+      "problemHtml": "<p>Hanh is opening an art catalogue to visitors. Staff records contain private valuations. Future notes must stay private too.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write catalogue() for GET /art.</li><li>Use a response model and return 200 with rows in order.</li><li>Expose only string title and integer year.</li><li>OpenAPI should describe an array.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /art</code></td><td><code>200 · [{\"title\":\"Sea\",\"year\":1990},{\"title\":\"Hill\",\"year\":2001}]</code></td></tr><tr><td><code>Add owner to the first row<br>GET /art</code></td><td><code>200 · [{\"title\":\"Sea\",\"year\":1990},{\"title\":\"Hill\",\"year\":2001}]</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /art</code> and expect 200 with <code>[{\"title\":\"Sea\",\"year\":1990},{\"title\":\"Hill\",\"year\":2001}]</code>.</p>",
+      "problemHtmlVi": "<p>Hạnh phụ trách kho tranh và chuẩn bị mở mục lục cho khách. Mỗi dòng trong kho có giá thẩm định mà chỉ nhân viên được xem. Hạnh muốn sau này thêm ghi chú riêng vẫn không lộ ra ngoài.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết catalogue() cho GET /art.</li><li>Dùng model đầu ra để trả 200 với danh sách rows theo thứ tự.</li><li>Mỗi dòng chỉ có title dạng chữ và year nguyên.</li><li>OpenAPI phải mô tả câu trả lời là mảng.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /art</code></td><td><code>200 · [{\"title\":\"Sea\",\"year\":1990},{\"title\":\"Hill\",\"year\":2001}]</code></td></tr><tr><td><code>Thêm owner vào dòng đầu<br>GET /art</code></td><td><code>200 · [{\"title\":\"Sea\",\"year\":1990},{\"title\":\"Hill\",\"year\":2001}]</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /art</code> và xem mã 200 cùng nội dung <code>[{\"title\":\"Sea\",\"year\":1990},{\"title\":\"Hill\",\"year\":2001}]</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Declare a list of public objects.|||Khai báo danh sách các đối tượng được công khai.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Compare the stored fields with the public ones.|||Bạn so các trường trong kho với những gì khách được xem.",
+        "Declare the type of each list item.|||Bạn tìm cách khai kiểu cho từng phần tử của danh sách."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nrows = [{\"title\": \"Sea\", \"year\": 1990, \"value\": 90},\n        {\"title\": \"Hill\", \"year\": 2001, \"value\": 80}]\n\nclass Art(BaseModel):\n    title: str\n    year: int\n\n@app.get(\"/art\", response_model=list[Art])\ndef catalogue():\n    return rows\n"
         }
       ],
-      "solutionExplanationHtml": "<p>An allowlist keeps new private fields out of future replies.</p>",
-      "solutionExplanationHtmlVi": "<p>Danh sách trường được phép giúp giữ kín cả những trường nội bộ thêm sau này.</p>",
+      "solutionExplanationHtml": "<p>Catalogue returns the original list. FastAPI filters each row through the response model and sends title and year in order.</p>\n<p>Removing only value lets a later owner field leak. Hanh cannot tell how many copies visitors saved.</p>\n<p>Check the OpenAPI description as well as the reply. The client needs to know it is a list.</p>",
+      "solutionExplanationHtmlVi": "<p>Catalogue trả danh sách gốc. FastAPI áp dụng model đầu ra cho từng dòng, giữ title và year rồi gửi mảng JSON theo thứ tự cũ.</p>\n<p>Nếu chỉ xóa value, trường owner thêm tháng sau sẽ lọt ra. Hạnh khó biết khách đã tải bao nhiêu bản sao.</p>\n<p>Bạn nên kiểm bản mô tả OpenAPI cùng kết quả thực. Máy khách cần biết đây là một danh sách.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Do not return the whole record.|||Đừng trả cả bản ghi."
+          "loi": "You declare a list of dictionaries. That keeps private prices too.|||Bạn khai danh sách từ điển chung vì dữ liệu đã đúng dạng. Kiểu đó giữ cả giá riêng."
         },
         {
-          "loi": "Keep every row.|||Giữ đủ các dòng."
+          "loi": "You return one sample row. Visitors need the full catalogue.|||Bạn chỉ trả dòng đầu để thử. Khách cần đủ tác phẩm."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A nursery displays one page of plants at a time. The buyer needs the total to know when to stop.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>page</code> at <code>GET /plants</code>. Integer queries <code>offset</code> from 0 (default 0) and <code>limit</code> from 1 to 3 (default 2) get 422 if invalid. Use a response model. Return 200 <code>{\"total\":3,\"items\":[…]}</code>. Slice in order, exposing only <code>name</code> and <code>unitPrice</code> from price.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /plants</code> and expect 200 with <code>{\"total\":3,\"items\":[{\"name\":\"Rose\",\"unitPrice\":9},{\"name\":\"Mint\",\"unitPrice\":4}]}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Vườn ươm hiển thị cây giống theo từng trang. Người mua cần tổng số cây để biết khi nào hết danh sách.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết <code>page</code> ở <code>GET /plants</code>. Truy vấn số nguyên <code>offset</code> từ 0 (mặc định 0), <code>limit</code> từ 1 đến 3 (mặc định 2), sai nhận 422. Dùng model đầu ra. Trả 200 <code>{\"total\":3,\"items\":[…]}</code>. Cắt theo thứ tự, chỉ hiện <code>name</code> và <code>unitPrice</code> lấy từ price.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /plants</code> và xem mã 200 cùng nội dung <code>{\"total\":3,\"items\":[{\"name\":\"Rose\",\"unitPrice\":9},{\"name\":\"Mint\",\"unitPrice\":4}]}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Diep sells seedlings on a small screen. Buyers need to know if more pages remain. The nursery keeps its costs private.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write page for GET /plants.</li><li>Use integer offset from 0, default 0, and limit from 1 to 3, default 2.</li><li>Bad queries get 422.</li><li>Return 200 with {\"total\":3,\"items\":[…]}, skipping offset plants and taking up to limit.</li><li>Use a response model exposing name and unitPrice from price.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /plants</code></td><td><code>200 · {\"total\":3,\"items\":[{\"name\":\"Rose\",\"unitPrice\":9},{\"name\":\"Mint\",\"unitPrice\":4}]}</code></td></tr><tr><td><code>GET /plants?offset=2&amp;limit=1</code></td><td><code>200 · {\"total\":3,\"items\":[{\"name\":\"Fern\",\"unitPrice\":7}]}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /plants</code> and expect 200 with <code>{\"total\":3,\"items\":[{\"name\":\"Rose\",\"unitPrice\":9},{\"name\":\"Mint\",\"unitPrice\":4}]}</code>.</p>",
+      "problemHtmlVi": "<p>Diệp bán cây giống qua một màn hình nhỏ. Khách chỉ xem được vài cây mỗi lần và cần biết còn trang sau hay không. Giá vốn trong sổ của Diệp phải ở lại trong vườn.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết page cho GET /plants.</li><li>Đọc offset nguyên từ 0, mặc định 0, và limit nguyên từ 1 đến 3, mặc định 2.</li><li>Sai truy vấn nhận 422.</li><li>Trả 200 với {\"total\":3,\"items\":[…]}, bỏ qua offset cây rồi lấy tối đa limit cây.</li><li>Dùng model đầu ra, chỉ giữ name và unitPrice lấy từ price.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /plants</code></td><td><code>200 · {\"total\":3,\"items\":[{\"name\":\"Rose\",\"unitPrice\":9},{\"name\":\"Mint\",\"unitPrice\":4}]}</code></td></tr><tr><td><code>GET /plants?offset=2&amp;limit=1</code></td><td><code>200 · {\"total\":3,\"items\":[{\"name\":\"Fern\",\"unitPrice\":7}]}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /plants</code> và xem mã 200 cùng nội dung <code>{\"total\":3,\"items\":[{\"name\":\"Rose\",\"unitPrice\":9},{\"name\":\"Mint\",\"unitPrice\":4}]}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,8 +237,8 @@
         }
       ],
       "hintsJson": [
-        "Use a model inside a page model.|||Đặt model cây trong model trang.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Separate counting, slicing and choosing public fields.|||Bạn tách việc đếm, cắt trang và chọn trường công khai.",
+        "Decide where price needs a new name.|||Bạn xem tên price cần đổi ở đầu vào hay đầu ra."
       ],
       "starterCodeJson": [
         {
@@ -254,8 +254,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Query\nfrom pydantic import BaseModel, Field\n\nplants = [{\"name\": \"Rose\", \"price\": 9, \"cost\": 3},\n          {\"name\": \"Mint\", \"price\": 4, \"cost\": 1},\n          {\"name\": \"Fern\", \"price\": 7, \"cost\": 2}]\n\nclass Plant(BaseModel):\n    name: str\n    price: int = Field(serialization_alias=\"unitPrice\")\n\nclass Page(BaseModel):\n    total: int\n    items: list[Plant]\n\n@app.get(\"/plants\", response_model=Page)\ndef page(offset: int = Query(0, ge=0), limit: int = Query(2, ge=1, le=3)):\n    return {\"total\": len(plants), \"items\": plants[offset:offset + limit]}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The page contains a full count and a slice. A serialization alias changes only the outgoing name.</p>",
-      "solutionExplanationHtmlVi": "<p>Trang chứa tổng số và một lát danh sách. Bí danh khi xuất chỉ đổi tên ở đầu ra.</p>",
+      "solutionExplanationHtml": "<p>FastAPI checks offset and limit. Page counts all plants, skips offset rows and takes up to limit. The output model renames price and filters cost.</p>\n<p>Counting after slicing makes buyers stop after two plants. The last page would show a different total.</p>\n<p>Try an offset past the end. The total should stay fixed even on an empty page.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI kiểm offset và limit trong query. Page đếm cả kho, bỏ qua offset dòng rồi lấy tối đa limit cây. Model đầu ra đổi price thành unitPrice và lọc cost.</p>\n<p>Nếu đếm sau khi cắt, khách thấy tổng hai cây rồi bỏ qua cây thứ ba. Trang cuối cũng báo tổng khác trang đầu.</p>\n<p>Bạn nên thử vị trí vượt cuối danh sách. Tổng vẫn giữ nguyên ngay cả khi trang rỗng.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -317,10 +317,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Count before slicing.|||Đếm trước khi cắt trang."
+          "loi": "You count the visible rows. The total covers the whole nursery.|||Bạn tưởng tổng là số cây hiện trên trang. Nó là số cây trong kho."
         },
         {
-          "loi": "Use the public name on output.|||Dùng tên công khai khi xuất."
+          "loi": "You rename the input. Stock still uses price, so rename the output.|||Bạn đổi tên lúc đọc dữ liệu. Kho vẫn dùng price nên cần đổi lúc xuất."
         }
       ],
       "glossaryJson": []
@@ -337,8 +337,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>The school display gets a server error for an unmarked test. The public record should show a null score.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Repair <code>score</code> at <code>GET /scores/{n}</code>. For integer n, return 200 with only <code>{\"score\":…}</code>. Use the saved score or null when missing. Bad n gets 422.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /scores/2</code> and expect 200 with <code>{\"score\":null}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Bảng điểm báo lỗi máy chủ khi gặp bài chưa chấm. Bản công khai cần hiện điểm null.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Sửa <code>score</code> ở <code>GET /scores/{n}</code>. Với n nguyên, trả 200 chỉ gồm <code>{\"score\":…}</code>. Dùng điểm đã lưu, thiếu thì trả null. Sai kiểu n nhận 422.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /scores/2</code> và xem mã 200 cùng nội dung <code>{\"score\":null}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Hoa enters test scores. The display fails for pending work. Students need to distinguish an unmarked test from a zero.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Fix score at GET /scores/{n}.</li><li>Return 200 with only {\"score\":…} for integer n.</li><li>Keep saved scores including zero. Use null when absent.</li><li>Invalid n gets 422.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /scores/2</code></td><td><code>200 · {\"score\":null}</code></td></tr><tr><td><code>GET /scores/1</code></td><td><code>200 · {\"score\":0}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /scores/2</code> and expect 200 with <code>{\"score\":null}</code>.</p>",
+      "problemHtmlVi": "<p>Hòa nhập điểm cho một lớp học. Bảng điểm hoạt động với bài đã chấm nhưng báo lỗi máy chủ khi mở bài đang chờ. Hòa muốn học sinh phân biệt được bài chưa chấm với điểm không.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Sửa score ở GET /scores/{n}.</li><li>Với n nguyên, trả 200 chỉ gồm {\"score\":…}.</li><li>Giữ điểm đã lưu, kể cả 0. Thiếu điểm thì trả null.</li><li>Sai kiểu n nhận 422.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /scores/2</code></td><td><code>200 · {\"score\":null}</code></td></tr><tr><td><code>GET /scores/1</code></td><td><code>200 · {\"score\":0}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /scores/2</code> và xem mã 200 cùng nội dung <code>{\"score\":null}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -350,8 +350,8 @@
         }
       ],
       "hintsJson": [
-        "Give the output field a default.|||Đặt mặc định cho trường đầu ra.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Find the record that lacks score entirely.|||Bạn xem bản ghi nào thiếu hẳn trường score.",
+        "Check whether the model fills a missing field.|||Bạn kiểm xem model có tự điền giá trị khi thiếu trường không."
       ],
       "starterCodeJson": [
         {
@@ -367,8 +367,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nclass Result(BaseModel):\n    score: int | None = None\n\n@app.get(\"/scores/{n}\", response_model=Result)\ndef score(n: int):\n    return {\"score\": 0, \"note\": \"redo\"} if n == 1 else {\"note\": \"pending\"}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The missing field takes the default. Zero is a real score and must survive.</p>",
-      "solutionExplanationHtmlVi": "<p>Trường thiếu nhận giá trị mặc định. Điểm 0 là điểm thật nên phải giữ nguyên.</p>",
+      "solutionExplanationHtml": "<p>Test 1 keeps its score of zero. Other records lack score, so the model supplies null. Both hide internal notes.</p>\n<p>The old model allows null but requires the key. A student opening pending work sees 500.</p>\n<p>Test missing, null and zero separately with the screen team.</p>",
+      "solutionExplanationHtmlVi": "<p>Với bài 1, hàm trả điểm 0 và model giữ số đó. Bài khác thiếu score nên model dùng mặc định null. Cả hai đều bỏ ghi chú nội bộ.</p>\n<p>Bản cũ cho phép null nhưng vẫn đòi trường score. Học sinh mở bài chưa chấm sẽ gặp 500.</p>\n<p>Bạn nên thử riêng ba trường hợp thiếu, null và 0 khi thống nhất cách hiển thị với nhóm giao diện.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -420,10 +420,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "A nullable field may still be required.|||Trường nhận null vẫn có thể bắt buộc phải có mặt."
+          "loi": "You expect a nullable type to fill in None. Missing fields need a default.|||Bạn nghĩ kiểu nhận None tự điền None. Trường thiếu cần mặc định."
         },
         {
-          "loi": "Do not expose the note.|||Giữ kín nhận xét."
+          "loi": "You return the raw record to avoid errors. Private notes would leak.|||Bạn trả nguyên bản ghi để tránh lỗi. Ghi chú nội bộ sẽ lọt ra."
         }
       ],
       "glossaryJson": []

@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A clerk numbers each check. Predict the two numbers on each receipt.</p><pre><code>client.get(\"/same\").json()\nclient.get(\"/new\").json()\nclient.get(\"/same\")\nclient.get(\"/same\").json()</code></pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Leave the API as it is. In <code>predict()</code> return a list of 3 values, in this order. Each call starts with a fresh app.</li>\n  <li>The grader shows your answer and the real result side by side.</li>\n</ul>",
-      "problemHtmlVi": "<p>Nhân viên đánh số từng lần kiểm. Đoán hai số trên mỗi biên nhận.</p><pre><code>client.get(\"/same\").json()\nclient.get(\"/new\").json()\nclient.get(\"/same\")\nclient.get(\"/same\").json()</code></pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách gồm 3 giá trị theo thứ tự dưới đây. Mỗi lần gọi bắt đầu với ứng dụng mới.</li>\n  <li>Máy chấm hiện lần lượt dự đoán của bạn và kết quả gọi API thật.</li>\n</ul>",
+      "problemHtml": "<p>Nga numbers checks at a desk. A receipt has two stamps that sometimes differ. She wants to trace the counter.</p><h4>Requirements</h4><ul><li>Leave the API in main.py intact. Return the three results in order as a list from predict().</li><li>Each group starts with a fresh app. Run the lines within a group in order.</li><li>Record each pair as a list. In the last group record only the second reply.</li></ul><pre><code>1. client.get(\"/same\").json()\n\n2. client.get(\"/new\").json()\n\n3. client.get(\"/same\")\nclient.get(\"/same\").json()</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /same · json()</code></td><td><code>[1,1]</code></td></tr><tr><td><code>GET /new · json()</code></td><td><code>[1,2]</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Nga đánh số từng lượt kiểm tại quầy. Một biên nhận có hai ô dấu nhưng đôi khi hai số khác nhau. Nga muốn hiểu lần nào bộ đếm tăng.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API trong main.py. Điền ba kết quả theo thứ tự vào danh sách mà predict() trả về.</li><li>Mỗi nhóm bắt đầu với ứng dụng mới. Các dòng trong cùng nhóm chạy nối tiếp.</li><li>Ghi từng cặp số dưới dạng danh sách. Nhóm cuối chỉ ghi kết quả lần gọi thứ hai.</li></ul><pre><code>1. client.get(\"/same\").json()\n\n2. client.get(\"/new\").json()\n\n3. client.get(\"/same\")\nclient.get(\"/same\").json()</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /same · json()</code></td><td><code>[1,1]</code></td></tr><tr><td><code>GET /new · json()</code></td><td><code>[1,2]</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Look for use_cache on the second parameter.|||Tìm use_cache ở tham số thứ hai.",
-        "Read the last part of each call to see what to record.|||Đọc phần cuối mỗi lời gọi để biết cần ghi mã HTTP hay một giá trị trong câu trả lời."
+        "Trace both parameters left to right, then the next request.|||Bạn lần theo hai tham số từ trái sang phải rồi xét lượt gọi tiếp theo.",
+        "Find which parameter bypasses the request cache.|||Bạn tìm chỗ bỏ qua cache của yêu cầu."
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends\nfrom itertools import count\n\nnumbers = count(1)\n\ndef stamp():\n    return next(numbers)\n\n@app.get(\"/same\")\ndef same(a=Depends(stamp), b=Depends(stamp)):\n    return [a, b]\n\n@app.get(\"/new\")\ndef new(a=Depends(stamp), b=Depends(stamp, use_cache=False)):\n    return [a, b]\n\n\ndef predict():\n    return [[1, 1], [1, 2], [2, 2]]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The second call in new bypasses the cache. A new request gets a new stamp.</p>",
-      "solutionExplanationHtmlVi": "<p>Tham số thứ hai trong new bỏ qua cache. Yêu cầu mới nhận số mới.</p>",
+      "solutionExplanationHtml": "<p>Same returns two ones by sharing a result. New returns 1 then 2 by calling again. The last group already called same, so it gets two twos.</p>\n<p>Assuming independent stamps makes Nga overcount checks.</p>\n<p>Check cache scope before sharing results across handlers.</p>",
+      "solutionExplanationHtmlVi": "<p>Same trả hai số 1 vì dùng chung kết quả. New nhận 1 rồi 2 vì lần sau gọi lại. Nhóm cuối đã gọi same một lần nên nhận hai số 2.</p>\n<p>Nếu Nga tưởng hai dấu luôn độc lập, cô sẽ đếm dư lượt kiểm trên biên nhận.</p>\n<p>Bạn nên xem phạm vi cache trước khi dùng chung kết quả cho nhiều hàm.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Shared dependencies run once per request.|||Dependency dùng chung chạy một lần mỗi yêu cầu."
+          "loi": "You count each parameter separately. They can share one result.|||Bạn đếm mỗi tham số một lần. Hai tham số có thể dùng chung kết quả."
         },
         {
-          "loi": "The cache ends with the request.|||Cache hết hiệu lực sau mỗi yêu cầu."
+          "loi": "You expect permanent caching. It ends with the request.|||Bạn nghĩ cache tồn tại mãi. Nó kết thúc cùng yêu cầu."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A frame shop has two screens for the same stock. Both need the same lookup.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use <code>find(code)</code> with Depends in <code>size</code> at <code>GET /frames/{code}</code> and <code>cost</code> at <code>GET /frames/{code}/cost</code>. Return 200 <code>{\"size\":…}</code> or <code>{\"cost\":…}</code> from stock. Missing codes get 404 <code>{\"detail\":\"missing\"}</code> on both.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /frames/A</code> and expect 200 with <code>{\"size\":20}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Tiệm đóng khung có hai màn hình xem cùng một kho. Cả hai cần dùng chung phép tra cứu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng <code>find(code)</code> qua Depends trong <code>size</code> ở <code>GET /frames/{code}</code> và <code>cost</code> ở <code>GET /frames/{code}/cost</code>. Trả 200 <code>{\"size\":…}</code> hoặc <code>{\"cost\":…}</code> từ stock. Thiếu mã trả 404 <code>{\"detail\":\"missing\"}</code> ở cả hai.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /frames/A</code> và xem mã 200 cùng nội dung <code>{\"size\":20}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Hung sells frames through two screens for size and price. Unknown codes give different errors. He wants one shared lookup.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Use find(code) through Depends to look up stock.</li><li>Write size for GET /frames/{code}, returning 200 with {\"size\":…}.</li><li>Write cost for GET /frames/{code}/cost, returning 200 with {\"cost\":…}.</li><li>Missing codes get 404 with {\"detail\":\"missing\"} on both.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /frames/A</code></td><td><code>200 · {\"size\":20}</code></td></tr><tr><td><code>GET /frames/B/cost</code></td><td><code>200 · {\"cost\":15}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /frames/A</code> and expect 200 with <code>{\"size\":20}</code>.</p>",
+      "problemHtmlVi": "<p>Hùng bán khung tranh qua hai màn hình, một để đo kích thước và một để báo giá. Khi khách nhập mã lạ, hai màn hình báo lỗi khác nhau. Hùng muốn chỉ sửa phép tra cứu ở một nơi.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Dùng find(code) qua Depends để tra stock.</li><li>Viết size ở GET /frames/{code}, trả 200 với {\"size\":…}.</li><li>Viết cost ở GET /frames/{code}/cost, trả 200 với {\"cost\":…}.</li><li>Mã lạ nhận 404 với {\"detail\":\"missing\"} ở cả hai.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /frames/A</code></td><td><code>200 · {\"size\":20}</code></td></tr><tr><td><code>GET /frames/B/cost</code></td><td><code>200 · {\"cost\":15}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /frames/A</code> và xem mã 200 cùng nội dung <code>{\"size\":20}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "FastAPI passes the path code to find.|||FastAPI truyền mã trên đường dẫn vào find.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Find what both lookups share.|||Bạn tìm phần chung của hai lượt tra.",
+        "Decide whether Depends needs the function or its result.|||Bạn xem Depends cần hàm tra hay kết quả trả về."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, HTTPException\n\nstock = {\"A\": {\"size\": 20, \"cost\": 9}, \"B\": {\"size\": 30, \"cost\": 15}}\n\ndef find(code: str):\n    if code not in stock:\n        raise HTTPException(404, \"missing\")\n    return stock[code]\n\n@app.get(\"/frames/{code}\")\ndef size(row=Depends(find)):\n    return {\"size\": row[\"size\"]}\n\n@app.get(\"/frames/{code}/cost\")\ndef cost(row=Depends(find)):\n    return {\"cost\": row[\"cost\"]}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>A single lookup handles both refusals. The test can replace that lookup.</p>",
-      "solutionExplanationHtmlVi": "<p>Một phép tra cứu xử lý cả hai trường hợp từ chối. Bài kiểm có thể thay hàm tra cứu.</p>",
+      "solutionExplanationHtml": "<p>FastAPI passes the path code to find through Depends. Missing codes stop with 404. A matching row reaches size or cost.</p>\n<p>Calling find at registration leaves it without a code. The app may fail to start for both screens.</p>\n<p>Override find in a test to confirm both routes use it.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI lấy code từ đường dẫn và gọi find qua Depends, cơ chế cấp dữ liệu cho hàm xử lý. Mã lạ dừng ở 404. Mã đúng đưa dòng kho tới size hoặc cost.</p>\n<p>Nếu gọi find ngay khi khai đường, mã khách chưa có. Cả hai màn hình có thể mất kết nối vì app không khởi động.</p>\n<p>Bạn nên thử thay find trong bài kiểm để chắc hai đường dùng cùng nguồn.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -224,10 +224,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Pass the function itself.|||Truyền chính hàm đó."
+          "loi": "You add brackets to call find. FastAPI needs the callable itself.|||Bạn thêm ngoặc vì muốn gọi hàm. FastAPI cần nhận chính hàm đó."
         },
         {
-          "loi": "Use the requested code.|||Dùng mã khách hỏi."
+          "loi": "You reuse sample A. A request for B needs its own row.|||Bạn dùng mã A từ lần thử. Khách hỏi B phải nhận dòng B."
         }
       ],
       "glossaryJson": []
@@ -244,8 +244,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>The oven and the packing desk must print the same batch number on one order.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use <code>batch()</code> as a dependency of <code>oven</code> and <code>box</code>. Inject both into <code>ticket</code> for <code>GET /ticket</code>. Return 200 <code>{\"oven\":n,\"box\":n}</code>. Use the supplied counter exactly once per request, beginning at 1.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /ticket</code> and expect 200 with <code>{\"oven\":1,\"box\":1}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Lò nướng và quầy đóng gói phải in cùng số mẻ cho một đơn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng <code>batch()</code> làm dependency của <code>oven</code> và <code>box</code>. Nhận cả hai qua Depends trong <code>ticket</code> cho <code>GET /ticket</code>. Trả 200 <code>{\"oven\":n,\"box\":n}</code>. Dùng bộ đếm cho sẵn đúng một lần mỗi yêu cầu, bắt đầu từ 1.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /ticket</code> và xem mã 200 cùng nội dung <code>{\"oven\":1,\"box\":1}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Phuong runs an oven and a packing desk. The box number sometimes differs from the oven label. Each ticket needs one shared batch number.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Use batch() as a dependency of oven and box.</li><li>Inject both into ticket at GET /ticket.</li><li>Use the counter once per request, starting at 1.</li><li>Return 200 with {\"oven\":n,\"box\":n}.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /ticket</code></td><td><code>200 · {\"oven\":1,\"box\":1}</code></td></tr><tr><td><code>Second ticket<br>GET /ticket</code></td><td><code>200 · {\"oven\":2,\"box\":2}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /ticket</code> and expect 200 with <code>{\"oven\":1,\"box\":1}</code>.</p>",
+      "problemHtmlVi": "<p>Phương quản lý lò bánh và quầy đóng hộp. Một mẻ có hai nhãn nhưng số trên hộp đôi khi lệch số trên lò. Phương cần hai nơi dùng cùng số cho từng phiếu.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Dùng batch() làm dependency của oven và box.</li><li>Nhận cả hai qua Depends trong ticket cho GET /ticket.</li><li>Dùng bộ đếm có sẵn đúng một lần mỗi yêu cầu, bắt đầu từ 1.</li><li>Trả 200 với {\"oven\":n,\"box\":n}.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /ticket</code></td><td><code>200 · {\"oven\":1,\"box\":1}</code></td></tr><tr><td><code>Phiếu thứ hai<br>GET /ticket</code></td><td><code>200 · {\"oven\":2,\"box\":2}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /ticket</code> và xem mã 200 cùng nội dung <code>{\"oven\":1,\"box\":1}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -257,8 +257,8 @@
         }
       ],
       "hintsJson": [
-        "Both branches should depend on the same callable.|||Hai nhánh cần dùng cùng một hàm.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Trace the dependencies from ticket to the counter.|||Bạn vẽ đường đi từ ticket tới bộ đếm.",
+        "Locate the shared leaf of both branches.|||Bạn tìm điểm chung của hai nhánh."
       ],
       "starterCodeJson": [
         {
@@ -274,8 +274,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends\nfrom itertools import count\n\nnumbers = count(1)\n\ndef batch():\n    return next(numbers)\n\ndef oven(n=Depends(batch)):\n    return n\n\ndef box(n=Depends(batch)):\n    return n\n\n@app.get(\"/ticket\")\ndef ticket(a=Depends(oven), b=Depends(box)):\n    return {\"oven\": a, \"box\": b}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>FastAPI resolves the tree once per request and shares the result at the leaf.</p>",
-      "solutionExplanationHtmlVi": "<p>FastAPI giải cây phụ thuộc theo từng yêu cầu và chia sẻ kết quả ở nút lá.</p>",
+      "solutionExplanationHtml": "<p>FastAPI resolves the dependencies for oven and box. Both request batch, so the counter advances once. Ticket gets matching numbers.</p>\n<p>A direct batch call gives the box a different number. Staff cannot trace the batch reliably.</p>\n<p>Try consecutive tickets to confirm sharing ends with each request.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI giải các dependency, tức hàm cấp dữ liệu, cho oven và box. Cả hai xin batch nên bộ đếm tăng một lần. Ticket nhận hai số giống nhau.</p>\n<p>Nếu một nhánh tự gọi batch, hộp sẽ mang số khác lò. Nhân viên khó tìm lại mẻ khi có lỗi.</p>\n<p>Bạn nên thử hai phiếu liên tiếp để chắc số chỉ dùng chung trong một lượt.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -327,10 +327,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Calling batch directly bypasses the cache.|||Gọi batch trực tiếp sẽ bỏ qua cache."
+          "loi": "You call batch directly. That bypasses the cache.|||Bạn gọi batch trực tiếp để lấy số mới. Lệnh đó bỏ qua cache."
         },
         {
-          "loi": "Do not disable caching.|||Đừng tắt cache."
+          "loi": "You disable caching to avoid stale values. Each request already gets a fresh number.|||Bạn tắt cache để tránh số cũ. Lượt mới vốn đã lấy số mới."
         }
       ],
       "glossaryJson": []
@@ -347,8 +347,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A workshop adds a second staff route and forgets the badge check. Protect the whole router.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Keep <code>tools</code> and <code>parts</code> at <code>GET /staff/tools</code> and <code>GET /staff/parts</code>. Require header <code>X-Badge: blue</code> on both through router dependencies. Missing or wrong gets 401 <code>{\"detail\":\"badge\"}</code>. Success returns 200 <code>{\"count\":4}</code> or <code>{\"count\":9}</code>. Leave <code>/docs</code> open.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then send <code>GET /staff/tools</code> with <code>X-Badge: blue</code> and expect 200 <code>{\"count\":4}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Xưởng thêm đường thứ hai cho nhân viên rồi quên kiểm thẻ. Khóa cả router.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ <code>tools</code> và <code>parts</code> ở <code>GET /staff/tools</code> và <code>GET /staff/parts</code>. Dùng dependency của router để đòi header <code>X-Badge: blue</code> ở cả hai. Thiếu hoặc sai nhận 401 <code>{\"detail\":\"badge\"}</code>. Thành công trả 200 <code>{\"count\":4}</code> hoặc <code>{\"count\":9}</code>. Giữ <code>/docs</code> mở.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi gửi <code>GET /staff/tools</code> với <code>X-Badge: blue</code> để thấy 200 <code>{\"count\":4}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Long manages a workshop. A new parts route admits visitors. He wants a shared check that also protects future routes.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Keep tools at GET /staff/tools and parts at GET /staff/parts.</li><li>Require X-Badge: blue via a router dependency on both.</li><li>Missing or wrong badges get 401 with {\"detail\":\"badge\"}.</li><li>Return 200 with {\"count\":4} for tools and {\"count\":9} for parts.</li><li>Keep /docs open.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /staff/tools {\"X-Badge\":\"blue\"}</code></td><td><code>200 · {\"count\":4}</code></td></tr><tr><td><code>GET /staff/parts {\"X-Badge\":\"blue\"}</code></td><td><code>200 · {\"count\":9}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then send <code>GET /staff/tools</code> with <code>X-Badge: blue</code> and expect 200 <code>{\"count\":4}</code>.</p>",
+      "problemHtmlVi": "<p>Long quản lý xưởng và chỉ cho nhân viên xem tồn kho. Đường phụ tùng mới mở lại nhận cả khách ngoài. Long muốn khóa chung cả nhóm để đường thêm sau cũng được bảo vệ.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Giữ tools ở GET /staff/tools và parts ở GET /staff/parts.</li><li>Dùng dependency của router để yêu cầu header X-Badge: blue trên cả hai đường.</li><li>Thiếu hoặc sai nhận 401 với {\"detail\":\"badge\"}.</li><li>Thành công trả 200 với {\"count\":4} cho tools và {\"count\":9} cho parts.</li><li>Giữ /docs mở.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /staff/tools {\"X-Badge\":\"blue\"}</code></td><td><code>200 · {\"count\":4}</code></td></tr><tr><td><code>GET /staff/parts {\"X-Badge\":\"blue\"}</code></td><td><code>200 · {\"count\":9}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi gửi <code>GET /staff/tools</code> với <code>X-Badge: blue</code> để thấy 200 <code>{\"count\":4}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -360,8 +360,8 @@
         }
       ],
       "hintsJson": [
-        "The router can run a check without passing its result to a route.|||Router có thể chạy phép kiểm mà không truyền kết quả cho hàm xử lý.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Find where the two routes join the app.|||Bạn xem hai đường được ghép vào ứng dụng qua đâu.",
+        "Find how to run a check before every handler in the group.|||Bạn tìm cách chạy phép kiểm trước mọi hàm trong nhóm."
       ],
       "starterCodeJson": [
         {
@@ -377,8 +377,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import APIRouter, Depends, Header, HTTPException\n\ndef check(x_badge: str | None = Header(None)):\n    if x_badge != \"blue\":\n        raise HTTPException(401, \"badge\")\n\nstaff = APIRouter(prefix=\"/staff\", dependencies=[Depends(check)])\n\n@staff.get(\"/tools\")\ndef tools():\n    return {\"count\": 4}\n\n@staff.get(\"/parts\")\ndef parts():\n    return {\"count\": 9}\n\napp.include_router(staff)\n"
         }
       ],
-      "solutionExplanationHtml": "<p>A router dependency applies to every attached operation. The docs are outside that router.</p>",
-      "solutionExplanationHtmlVi": "<p>Dependency của router áp dụng cho mọi thao tác trong nhóm. Trang tài liệu nằm ngoài nhóm này.</p>",
+      "solutionExplanationHtml": "<p>The router runs the badge dependency before tools or parts. The header carries the badge. Bad cards stop with 401 and /docs stays outside.</p>\n<p>The old router has no shared check. Protecting only one route leaves the other open.</p>\n<p>The colour is a training example. Verify identity before trusting a header in production.</p>",
+      "solutionExplanationHtmlVi": "<p>Router chạy dependency kiểm thẻ trước khi gọi tools hoặc parts. Header là thông tin đi kèm yêu cầu. Thẻ sai dừng ở 401, còn /docs nằm ngoài nhóm.</p>\n<p>Bản cũ bỏ phép kiểm chung nên người ngoài xem được số phụ tùng. Sửa riêng một đường vẫn để hở đường kia.</p>\n<p>Thẻ màu chỉ là dữ liệu giả để luyện. Khi đi làm, bạn cần xác minh danh tính trước khi tin header.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -450,10 +450,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Protect both routes.|||Bảo vệ cả hai đường."
+          "loi": "You lock only the new path. Other routes also need protection.|||Bạn chỉ khóa đường vừa thêm. Các đường khác vẫn cần bảo vệ."
         },
         {
-          "loi": "A missing header should reach the check.|||Thiếu header vẫn phải vào hàm kiểm."
+          "loi": "You require the header at parsing time. Missing cards get 422 instead of 401.|||Bạn bắt buộc header ngay khi đọc. Thẻ thiếu sẽ nhận 422 thay vì 401."
         }
       ],
       "glossaryJson": []

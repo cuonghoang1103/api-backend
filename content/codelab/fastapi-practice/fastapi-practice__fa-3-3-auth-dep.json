@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>The studio checks identity before role. Predict the status for three visitors.</p><pre><code>client.get(\"/mix\").status_code\nclient.get(\"/mix\", headers={\"X-Pass\":\"A\"}).status_code\nclient.get(\"/mix\", headers={\"X-Pass\":\"B\"}).status_code</code></pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Leave the API as it is. In <code>predict()</code> return a list of 3 values, in this order. Each call starts with a fresh app.</li>\n  <li>The grader shows your answer and the real result side by side.</li>\n</ul>",
-      "problemHtmlVi": "<p>Phòng thu kiểm danh tính trước vai trò. Đoán mã HTTP của ba người đến.</p><pre><code>client.get(\"/mix\").status_code\nclient.get(\"/mix\", headers={\"X-Pass\":\"A\"}).status_code\nclient.get(\"/mix\", headers={\"X-Pass\":\"B\"}).status_code</code></pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách gồm 3 giá trị theo thứ tự dưới đây. Mỗi lần gọi bắt đầu với ứng dụng mới.</li>\n  <li>Máy chấm hiện lần lượt dự đoán của bạn và kết quả gọi API thật.</li>\n</ul>",
+      "problemHtml": "<p>Khoi runs a recording studio. Pass A allows entry but only B can mix audio. He wants the screen to explain each refusal.</p><h4>Requirements</h4><ul><li>Leave the API in main.py intact. Return the three results in order as a list from predict().</li><li>Each group starts with a fresh app. Run the lines within a group in order.</li><li>Record the HTTP status for no pass, pass A and pass B.</li></ul><pre><code>1. client.get(\"/mix\").status_code\n\n2. client.get(\"/mix\", headers={\"X-Pass\":\"A\"}).status_code\n\n3. client.get(\"/mix\", headers={\"X-Pass\":\"B\"}).status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /mix</code></td><td><code>401</code></td></tr><tr><td><code>GET /mix {\"X-Pass\":\"A\"}</code></td><td><code>403</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Khôi trông phòng thu và cấp hai loại thẻ. Người có thẻ A được vào phòng nhưng chỉ người có thẻ B được chỉnh bản phối. Khôi muốn biết màn hình nên báo gì với từng người.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API trong main.py. Điền ba kết quả theo thứ tự vào danh sách mà predict() trả về.</li><li>Mỗi nhóm bắt đầu với ứng dụng mới. Các dòng trong cùng nhóm chạy nối tiếp.</li><li>Ghi mã HTTP khi thiếu thẻ, dùng thẻ A và dùng thẻ B.</li></ul><pre><code>1. client.get(\"/mix\").status_code\n\n2. client.get(\"/mix\", headers={\"X-Pass\":\"A\"}).status_code\n\n3. client.get(\"/mix\", headers={\"X-Pass\":\"B\"}).status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /mix</code></td><td><code>401</code></td></tr><tr><td><code>GET /mix {\"X-Pass\":\"A\"}</code></td><td><code>403</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Trace the dependency first.|||Theo dấu dependency trước.",
-        "Read the last part of each call to see what to record.|||Đọc phần cuối mỗi lời gọi để biết cần ghi mã HTTP hay một giá trị trong câu trả lời."
+        "Trace person before checking mix.|||Bạn theo person trước rồi mới đọc điều kiện trong mix.",
+        "Separate unknown passes from known passes with limited rights.|||Bạn phân biệt thẻ chưa biết với thẻ đã nhận diện nhưng thiếu quyền."
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Header, Depends, HTTPException\n\ndef person(x_pass: str | None = Header(None)):\n    if x_pass not in (\"A\", \"B\"):\n        raise HTTPException(401)\n    return x_pass\n\n@app.get(\"/mix\")\ndef mix(who=Depends(person)):\n    if who != \"B\":\n        raise HTTPException(403)\n    return {\"ready\": True}\n\n\ndef predict():\n    return [401, 403, 200]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The first check stops an unknown caller. The second check denies a known caller without the right pass.</p>",
-      "solutionExplanationHtmlVi": "<p>Phép kiểm đầu chặn người lạ. Phép kiểm sau từ chối người đã nhận diện nhưng không có quyền.</p>",
+      "solutionExplanationHtml": "<p>No pass stops at person with 401. A passes identification but mix gives 403. B passes both and gets 200.</p>\n<p>If every error means a missing pass, A holders will keep swiping without gaining access.</p>\n<p>Test unknown, denied and allowed users on each private route.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt thiếu thẻ dừng ở person với 401. Thẻ A qua bước nhận diện nhưng mix trả 403. Thẻ B qua cả hai bước và nhận 200.</p>\n<p>Nếu màn hình coi mọi lỗi là thiếu thẻ, người có thẻ A sẽ quẹt lại mãi mà vẫn không được chỉnh.</p>\n<p>Bạn nên thử đủ người lạ, người thiếu quyền và người được phép trên mỗi đường riêng tư.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "An unknown visitor has no identity.|||Người lạ chưa có danh tính."
+          "loi": "You choose 403 without a pass. Identity is still unknown.|||Bạn trả 403 cho người chưa có thẻ. Hệ thống chưa biết họ là ai."
         },
         {
-          "loi": "A known visitor can still lack permission.|||Người đã nhận diện vẫn có thể thiếu quyền."
+          "loi": "You assume a valid pass grants all rights. Mix checks the pass type.|||Bạn nghĩ thẻ hợp lệ cho mọi quyền. Mix còn kiểm loại thẻ."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A library desk shows the name on a staff badge. A made-up badge must get the same reply as a missing one.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use <code>person</code> with Depends in <code>me</code> at <code>GET /me</code>. Read <code>X-Card</code>. A maps to Hoa, B to Kim. Return 200 <code>{\"name\":…}</code> or 401 <code>{\"detail\":\"unknown\"}</code>.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then send <code>GET /me</code> with <code>X-Card: A</code> for 200 <code>{\"name\":\"Hoa\"}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Quầy thư viện hiện tên trên thẻ nhân viên. Thẻ bịa và thẻ thiếu phải nhận cùng câu trả lời.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng <code>person</code> qua Depends trong <code>me</code> ở <code>GET /me</code>. Đọc <code>X-Card</code>. A là Hoa, B là Kim. Trả 200 <code>{\"name\":…}</code> hoặc 401 <code>{\"detail\":\"unknown\"}</code>.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi gửi <code>GET /me</code> với <code>X-Card: A</code> để thấy 200 <code>{\"name\":\"Hoa\"}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Yen manages a library desk. Staff need to see whose account is active. Unknown and missing cards should get the same reply.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Use person through Depends in me at GET /me.</li><li>Read X-Card. A means Hoa and B means Kim.</li><li>Return 200 with {\"name\":…}.</li><li>Missing and unknown cards get 401 with {\"detail\":\"unknown\"}.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /me {\"X-Card\":\"A\"}</code></td><td><code>200 · {\"name\":\"Hoa\"}</code></td></tr><tr><td><code>GET /me {\"X-Card\":\"B\"}</code></td><td><code>200 · {\"name\":\"Kim\"}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then send <code>GET /me</code> with <code>X-Card: A</code> for 200 <code>{\"name\":\"Hoa\"}</code>.</p>",
+      "problemHtmlVi": "<p>Yến quản lý quầy thư viện. Khi nhân viên quẹt thẻ, màn hình cần hiện đúng tên để người trực biết mình đang dùng tài khoản nào. Thẻ lạ và thẻ thiếu phải nhận cùng lời báo.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Dùng person qua Depends trong me ở GET /me.</li><li>Đọc header X-Card. A là Hoa, B là Kim.</li><li>Trả 200 với {\"name\":…}.</li><li>Thẻ thiếu hoặc lạ nhận 401 với {\"detail\":\"unknown\"}.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /me {\"X-Card\":\"A\"}</code></td><td><code>200 · {\"name\":\"Hoa\"}</code></td></tr><tr><td><code>GET /me {\"X-Card\":\"B\"}</code></td><td><code>200 · {\"name\":\"Kim\"}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi gửi <code>GET /me</code> với <code>X-Card: A</code> để thấy 200 <code>{\"name\":\"Hoa\"}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Let a missing header reach the dependency.|||Cho phép header thiếu đi vào dependency.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Find where the card becomes a person's name.|||Bạn tìm nơi chuyển mã thẻ thành tên người.",
+        "Let the check handle a missing header too.|||Bạn để hàm kiểm nhận được cả tình huống thiếu header."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, Header, HTTPException\n\ncards = {\"A\": \"Hoa\", \"B\": \"Kim\"}\n\ndef person(x_card: str | None = Header(None)):\n    if x_card not in cards:\n        raise HTTPException(401, \"unknown\")\n    return cards[x_card]\n\n@app.get(\"/me\")\ndef me(name=Depends(person)):\n    return {\"name\": name}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>A header is enough for this exercise. In a real service the identity must come from a verified credential.</p>",
-      "solutionExplanationHtmlVi": "<p>Bài này dùng thẻ giả qua header. Dịch vụ thật cần xác minh thông tin xác thực trước khi tin danh tính.</p>",
+      "solutionExplanationHtml": "<p>FastAPI reads X-Card from the header. Person looks up the card and supplies the name through Depends. Unknown identities stop at 401.</p>\n<p>A required header produces 422 when the reader fails. The screen expects 401 to ask for another swipe.</p>\n<p>These are sample cards. A real system must verify the credential before trusting the name.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI đọc X-Card từ header, thông tin kèm yêu cầu. Person tra bảng thẻ rồi cấp tên cho me qua Depends. Không nhận diện được thì dừng ở 401.</p>\n<p>Nếu bắt buộc header ngay lúc đọc, máy quẹt hỏng sẽ nhận 422. Màn hình chờ 401 để nhắc nhân viên quẹt lại.</p>\n<p>Thẻ trong bài là dữ liệu giả. Hệ thống thật cần xác minh thẻ trước khi dùng tên.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -224,10 +224,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Missing cards need 401.|||Thiếu thẻ cần trả 401."
+          "loi": "You expect missing headers to reach person. Required headers fail earlier.|||Bạn nghĩ thiếu header cũng vào person. Khai bắt buộc sẽ chặn trước."
         },
         {
-          "loi": "Look up the actual card.|||Tra đúng thẻ."
+          "loi": "You reuse Hoa for every visitor. Card B should show Kim.|||Bạn dùng tên mẫu Hoa cho mọi người. Thẻ B phải hiện Kim."
         }
       ],
       "glossaryJson": []
@@ -244,8 +244,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A kitchen assistant can read the roster. Only the chef may publish it.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>allow(*roles)</code> returning a dependency that uses <code>role</code>. Protect <code>view</code> at <code>GET /roster</code> for both roles and <code>publish</code> at <code>POST /roster</code> for chef only. Return 200 <code>{\"role\":…}</code>, 401 <code>{\"detail\":\"unknown\"}</code> for an unknown badge, 403 <code>{\"detail\":\"denied\"}</code> for a wrong role.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then send <code>GET /roster</code> with <code>X-Badge: helper</code> for 200 <code>{\"role\":\"helper\"}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Phụ bếp được xem lịch trực. Chỉ bếp trưởng được công bố lịch.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết <code>allow(*roles)</code> trả về dependency dùng <code>role</code>. Bảo vệ <code>view</code> ở <code>GET /roster</code> cho cả hai vai, <code>publish</code> ở <code>POST /roster</code> chỉ cho chef. Trả 200 <code>{\"role\":…}</code>, thẻ lạ nhận 401 <code>{\"detail\":\"unknown\"}</code>, sai vai nhận 403 <code>{\"detail\":\"denied\"}</code>.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi gửi <code>GET /roster</code> với <code>X-Badge: helper</code> để thấy 200 <code>{\"role\":\"helper\"}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Phu publishes the kitchen schedule each afternoon. Helpers can read it but cannot publish. Both operations need a common permission check.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write allow(*roles) returning a dependency that reads X-Badge through role.</li><li>Allow chef and helper to call view at GET /roster.</li><li>Only chef may call publish at POST /roster.</li><li>Return 200 with {\"role\":…}.</li><li>Missing or unknown badges get 401 with {\"detail\":\"unknown\"}. Wrong roles get 403 with {\"detail\":\"denied\"}.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /roster {\"X-Badge\":\"helper\"}</code></td><td><code>200 · {\"role\":\"helper\"}</code></td></tr><tr><td><code>POST /roster {\"X-Badge\":\"chef\"}</code></td><td><code>200 · {\"role\":\"chef\"}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then send <code>GET /roster</code> with <code>X-Badge: helper</code> for 200 <code>{\"role\":\"helper\"}</code>.</p>",
+      "problemHtmlVi": "<p>Bếp trưởng Phú công bố lịch trực mỗi chiều. Phụ bếp cần xem lịch để chuẩn bị nhưng không được phát lịch mới. Phú muốn dùng chung một cách kiểm quyền cho cả hai thao tác.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết allow(*roles) trả về dependency dùng role để đọc X-Badge.</li><li>Cho chef và helper gọi view ở GET /roster.</li><li>Chỉ cho chef gọi publish ở POST /roster.</li><li>Trả 200 với {\"role\":…}.</li><li>Thẻ thiếu hoặc lạ nhận 401 với {\"detail\":\"unknown\"}. Sai vai nhận 403 với {\"detail\":\"denied\"}.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /roster {\"X-Badge\":\"helper\"}</code></td><td><code>200 · {\"role\":\"helper\"}</code></td></tr><tr><td><code>POST /roster {\"X-Badge\":\"chef\"}</code></td><td><code>200 · {\"role\":\"chef\"}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi gửi <code>GET /roster</code> với <code>X-Badge: helper</code> để thấy 200 <code>{\"role\":\"helper\"}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -257,8 +257,8 @@
         }
       ],
       "hintsJson": [
-        "Return the inner check function.|||Trả về hàm kiểm bên trong.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Separate identity from allowed roles.|||Bạn tách phần nhận diện khỏi danh sách vai được phép.",
+        "Distinguish registration time from request time.|||Bạn xem hàm nào chạy lúc khai đường và hàm nào chạy theo yêu cầu."
       ],
       "starterCodeJson": [
         {
@@ -274,8 +274,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, Header, HTTPException\n\ndef role(x_badge: str | None = Header(None)):\n    if x_badge not in (\"chef\", \"helper\"):\n        raise HTTPException(401, \"unknown\")\n    return x_badge\n\ndef allow(*roles):\n    def check(who=Depends(role)):\n        if who not in roles:\n            raise HTTPException(403, \"denied\")\n        return who\n    return check\n\n@app.get(\"/roster\")\ndef view(who=Depends(allow(\"chef\", \"helper\"))):\n    return {\"role\": who}\n\n@app.post(\"/roster\")\ndef publish(who=Depends(allow(\"chef\"))):\n    return {\"role\": who}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Calling allow configures a check once. FastAPI calls the returned function for each request.</p>",
-      "solutionExplanationHtmlVi": "<p>Gọi allow để cấu hình phép kiểm một lần. FastAPI gọi hàm được trả về cho từng yêu cầu.</p>",
+      "solutionExplanationHtml": "<p>Allow builds a check for each set of roles. Role identifies the caller, then the check compares the role with the allowed set. Success returns the role.</p>\n<p>Using the same list for both operations lets helpers publish an unapproved schedule. The whole shift gets the wrong notice.</p>\n<p>Try the same badge on both GET and POST.</p>",
+      "solutionExplanationHtmlVi": "<p>Allow tạo hàm kiểm cho từng tập vai. Khi có yêu cầu, role nhận diện người gọi rồi hàm kiểm so vai với tập đã chọn. Người đủ quyền nhận tên vai.</p>\n<p>Nếu dùng cùng danh sách cho cả hai thao tác, phụ bếp có thể phát lịch chưa duyệt. Cả ca sẽ nhận nhầm thông báo.</p>\n<p>Bạn nên thử cùng một thẻ với cả GET và POST.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -347,10 +347,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Use the allowed roles for each operation.|||Dùng đúng tập vai cho từng thao tác."
+          "loi": "You stop at identification. Permission depends on the operation.|||Bạn nghĩ nhận diện là đủ. Quyền còn tùy thao tác."
         },
         {
-          "loi": "Keep both roles for reading.|||Giữ cả hai vai khi đọc."
+          "loi": "You restrict reading to the chef. Helpers need access too.|||Bạn chỉ cho chef đọc vì họ quản lý lịch. Helper cũng cần xem."
         }
       ],
       "glossaryJson": []
@@ -367,8 +367,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A singer can read another singer’s recording by changing the number. Fix the ownership check.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Keep <code>track</code> at <code>GET /tracks/{n}</code>. Read <code>X-User</code>. Only A and B are known. Unknown users get 401 <code>{\"detail\":\"unknown\"}</code>. Missing and foreign tracks both get 404 <code>{\"detail\":\"missing\"}</code>. Owners get 200 <code>{\"title\":…}</code>. Bad n gets 422 for known users.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then send <code>GET /tracks/1</code> with <code>X-User: A</code> for 200 <code>{\"title\":\"Rain\"}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Ca sĩ đổi số trên đường dẫn là xem được bản thu của người khác. Sửa phép kiểm chủ sở hữu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ <code>track</code> ở <code>GET /tracks/{n}</code>. Đọc <code>X-User</code>. Chỉ A và B là người đã biết. Người lạ nhận 401 <code>{\"detail\":\"unknown\"}</code>. Bản thu thiếu hoặc của người khác đều nhận 404 <code>{\"detail\":\"missing\"}</code>. Chủ bản thu nhận 200 <code>{\"title\":…}</code>. Sai kiểu n nhận 422 với người đã biết.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi gửi <code>GET /tracks/1</code> với <code>X-User: A</code> để thấy 200 <code>{\"title\":\"Rain\"}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Thu opens her recording at a studio. Changing the number reveals another singer's work. The app must also hide whether that recording exists.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Keep track at GET /tracks/{n}.</li><li>Read X-User. Only A and B are known. Others get 401 with {\"detail\":\"unknown\"}.</li><li>Missing and foreign tracks get 404 with {\"detail\":\"missing\"}.</li><li>Owners get 200 with {\"title\":…}.</li><li>Bad n gets 422 for known users.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /tracks/1 {\"X-User\":\"A\"}</code></td><td><code>200 · {\"title\":\"Rain\"}</code></td></tr><tr><td><code>GET /tracks/2 {\"X-User\":\"B\"}</code></td><td><code>200 · {\"title\":\"Wind\"}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then send <code>GET /tracks/1</code> with <code>X-User: A</code> for 200 <code>{\"title\":\"Rain\"}</code>.</p>",
+      "problemHtmlVi": "<p>Ca sĩ Thư mở bản thu của mình trong phòng thu. Khi đổi số trên địa chỉ, cô nghe được bản của người khác. Thư muốn phần mềm giữ kín cả việc bản thu đó có tồn tại hay không.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Giữ track ở GET /tracks/{n}.</li><li>Đọc X-User. Chỉ biết A và B, người lạ nhận 401 với {\"detail\":\"unknown\"}.</li><li>Bản thu thiếu hoặc của người khác nhận 404 với {\"detail\":\"missing\"}.</li><li>Chủ bản thu nhận 200 với {\"title\":…}.</li><li>Sai kiểu n nhận 422 với người đã biết.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /tracks/1 {\"X-User\":\"A\"}</code></td><td><code>200 · {\"title\":\"Rain\"}</code></td></tr><tr><td><code>GET /tracks/2 {\"X-User\":\"B\"}</code></td><td><code>200 · {\"title\":\"Wind\"}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi gửi <code>GET /tracks/1</code> với <code>X-User: A</code> để thấy 200 <code>{\"title\":\"Rain\"}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -380,8 +380,8 @@
         }
       ],
       "hintsJson": [
-        "Compare the owner with the injected identity.|||So chủ sở hữu với danh tính được truyền vào.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Follow the caller's identity to the stored row.|||Bạn theo danh tính đã nhận diện đến dòng dữ liệu tương ứng.",
+        "Compare missing and foreign records.|||Bạn so câu trả lời khi thiếu mã và khi sai chủ."
       ],
       "starterCodeJson": [
         {
@@ -397,8 +397,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, Header, HTTPException\n\ntracks = {1: (\"A\", \"Rain\"), 2: (\"B\", \"Wind\")}\n\ndef user(x_user: str | None = Header(None)):\n    if x_user not in (\"A\", \"B\"):\n        raise HTTPException(401, \"unknown\")\n    return x_user\n\n@app.get(\"/tracks/{n}\")\ndef track(n: int, who=Depends(user)):\n    if n not in tracks or tracks[n][0] != who:\n        raise HTTPException(404, \"missing\")\n    return {\"title\": tracks[n][1]}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The same 404 keeps the existence of private tracks hidden.</p>",
-      "solutionExplanationHtmlVi": "<p>Cùng một mã 404 giúp giữ kín việc bản thu riêng có tồn tại hay không.</p>",
+      "solutionExplanationHtml": "<p>User identifies the caller. Track checks the number and owner, then returns the title only to its owner. Missing and foreign records get the same 404.</p>\n<p>The old handler only checks existence. A changed address reveals another singer's unreleased title.</p>\n<p>Test each user against both their own and someone else's recording.</p>",
+      "solutionExplanationHtmlVi": "<p>User nhận diện thẻ trước. Track kiểm mã và chủ sở hữu rồi chỉ trả tên bài cho đúng người. Mã lạ và sai chủ đều nhận cùng 404.</p>\n<p>Bản cũ chỉ kiểm mã có thật. Thư đổi địa chỉ là thấy tên bài chưa công bố của người khác.</p>\n<p>Bạn nên thử từng người với cả bản thu của mình và của người khác.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -480,10 +480,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Check the owner as well as existence.|||Kiểm chủ sở hữu cùng với sự tồn tại."
+          "loi": "You trust login alone. Each recording has an owner.|||Bạn tin đăng nhập là đủ. Mỗi bản thu còn có chủ riêng."
         },
         {
-          "loi": "Keep both refusals identical.|||Giữ hai lời từ chối giống hệt nhau."
+          "loi": "You use 403 for clarity. It reveals the recording exists.|||Bạn trả 403 cho sai chủ để rõ nghĩa. Mã đó tiết lộ bản thu có thật."
         }
       ],
       "glossaryJson": []

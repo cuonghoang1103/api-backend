@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Mai sees a strange total on a bill. What does the API send for each number of buttons? Read the JSON value or the status as shown.</p><pre><code>client.post(\"/bill?buttons=4\").json()[\"cost\"]\nclient.post(\"/bill?buttons=four\").status_code\nclient.post(\"/bill\", json={\"buttons\":4}).status_code</code></pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Leave the API as it is. In <code>predict()</code> return a list of 3 values, in this order. Each call starts with a fresh app.</li>\n  <li>The grader shows your answer and the real result side by side.</li>\n</ul>",
-      "problemHtmlVi": "<p>Mai thấy tổng tiền trên hóa đơn lạ quá. Với từng số nút áo, API trả gì? Đọc giá trị JSON hoặc mã HTTP theo từng dòng.</p><pre><code>client.post(\"/bill?buttons=4\").json()[\"cost\"]\nclient.post(\"/bill?buttons=four\").status_code\nclient.post(\"/bill\", json={\"buttons\":4}).status_code</code></pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách gồm 3 giá trị theo thứ tự dưới đây. Mỗi lần gọi bắt đầu với ứng dụng mới.</li>\n  <li>Máy chấm hiện lần lượt dự đoán của bạn và kết quả gọi API thật.</li>\n</ul>",
+      "problemHtml": "<p>Mai charges per button. The old till puts the count in the address and the new one sends a form in the body. Mai needs to know which till can print a bill.</p><h4>Requirements</h4><ul><li>Leave the API in main.py intact. Return the three results in order as a list from predict().</li><li>Each group starts with a fresh app. Run the lines within a group in order.</li><li>Record cost for the first call and HTTP status for the next two.</li></ul><pre><code>1. client.post(\"/bill?buttons=4\").json()[\"cost\"]\n\n2. client.post(\"/bill?buttons=four\").status_code\n\n3. client.post(\"/bill\", json={\"buttons\":4}).status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /bill?buttons=4 · json()[\"cost\"]</code></td><td><code>12</code></td></tr><tr><td><code>POST /bill?buttons=four</code></td><td><code>422</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Mai tính tiền nút áo theo chiếc. Máy tính tiền cũ gửi số lượng trên địa chỉ, máy mới gửi một tờ khai trong phần thân. Mai cần biết máy nào in được hóa đơn trước khi thay cả dàn máy.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API trong main.py. Điền ba kết quả theo thứ tự vào danh sách mà predict() trả về.</li><li>Mỗi nhóm bắt đầu với ứng dụng mới. Các dòng trong cùng nhóm chạy nối tiếp.</li><li>Ghi giá trị cost của lượt đầu và mã HTTP của hai lượt sau.</li></ul><pre><code>1. client.post(\"/bill?buttons=4\").json()[\"cost\"]\n\n2. client.post(\"/bill?buttons=four\").status_code\n\n3. client.post(\"/bill\", json={\"buttons\":4}).status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /bill?buttons=4 · json()[\"cost\"]</code></td><td><code>12</code></td></tr><tr><td><code>POST /bill?buttons=four</code></td><td><code>422</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "A simple parameter outside the path comes from the query.|||Tham số đơn giản nằm ngoài đường dẫn được lấy từ phần truy vấn.",
-        "Read the last part of each call to see what to record.|||Đọc phần cuối mỗi lời gọi để biết cần ghi mã HTTP hay một giá trị trong câu trả lời."
+        "Trace the function signature to the source of buttons before doing the maths.|||Bạn lần từ chữ ký hàm tới nơi FastAPI tìm buttons rồi mới tính tiền.",
+        "Check whether FastAPI reads the query and JSON body together.|||Bạn xem phần sau dấu hỏi và phần thân JSON có được đọc chung không."
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.post(\"/bill\")\ndef bill(buttons: int):\n    return {\"cost\": buttons * 3}\n\n\ndef predict():\n    return [12, 422, 422]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The bad text never reaches the calculation. The third caller sent a body, but the route asked for a query parameter.</p>",
-      "solutionExplanationHtmlVi": "<p>Chữ sai kiểu bị chặn trước phép tính. Người thứ ba gửi phần thân, trong khi hàm đòi tham số truy vấn.</p>",
+      "solutionExplanationHtml": "<p>The first call parses 4 and multiplies by 3, so cost is 12. The word four gives 422. The last call also gets 422 because buttons is missing from the query after the question mark.</p>\n<p>The new till uses the right field name in the wrong place. The customer waits because the price function never runs.</p>\n<p>When changing the request format, try a bill from each till. The docs show where each field belongs.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu đổi chữ 4 thành số rồi nhân với 3, nên cost là 12. Lượt hai có chữ four nên nhận 422. Lượt cuối cũng nhận 422 vì thiếu buttons trong query, phần sau dấu hỏi.</p>\n<p>Nếu người viết máy mới chỉ đối chiếu tên trường, họ sẽ thấy buttons ở cả hai nơi. Khách vẫn phải chờ vì hàm tính tiền chưa được gọi.</p>\n<p>Khi đổi cách gửi dữ liệu, bạn nên thử một hóa đơn thật từ mỗi đời máy. Trang /docs cho biết trường nào nằm ở đâu.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "FastAPI converts the text before multiplication.|||FastAPI đổi chữ thành số trước khi nhân."
+          "loi": "You expect 444 from repeating a string. FastAPI parses the number first.|||Bạn nhân chuỗi 4 với 3 nên đoán 444. FastAPI đã đổi kiểu trước phép nhân."
         },
         {
-          "loi": "The JSON body does not fill the query.|||Phần thân JSON không điền hộ tham số truy vấn."
+          "loi": "You look in JSON because this is POST. Here the plain integer comes from the query.|||Bạn thấy POST nên tìm buttons trong JSON. Kiểu int đơn lẻ ở đây lấy từ query."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>The stage crew orders paint by the can. A typo used to reach the price function and break the order screen.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>price(cans)</code> for <code>GET /paint</code>. Require an integer query <code>cans</code> from 1 to 8. Return 200 with <code>{\"total\":…}</code> at 15 per can. Invalid input gets 422.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /paint?cans=2</code> and expect 200 with <code>{\"total\":30}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Đội dựng sân khấu đặt sơn theo lon. Hôm trước có người gõ chữ vào ô số lượng, hàm tính giá gặp lỗi làm cả màn hình đặt hàng đứng lại.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết <code>price(cans)</code> cho <code>GET /paint</code>. Bắt buộc có số nguyên <code>cans</code> từ 1 đến 8 trong truy vấn. Trả 200 cùng <code>{\"total\":…}</code>, mỗi lon giá 15. Dữ liệu sai nhận 422.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /paint?cans=2</code> và xem mã 200 cùng nội dung <code>{\"total\":30}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Hau buys paint for stage sets. A word in the quantity box once froze the price screen. He also needs to catch orders too large for the van.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write price(cans) for GET /paint.</li><li>Require an integer query cans from 1 to 8.</li><li>Return 200 with {\"total\":…} at 15 per can.</li><li>Return 422 for missing, invalid or out-of-range counts.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /paint?cans=2</code></td><td><code>200 · {\"total\":30}</code></td></tr><tr><td><code>GET /paint?cans=8</code></td><td><code>200 · {\"total\":120}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /paint?cans=2</code> and expect 200 with <code>{\"total\":30}</code>.</p>",
+      "problemHtmlVi": "<p>Hậu phụ trách mua sơn cho đội dựng cảnh. Có hôm người đặt gõ chữ vào ô số lon, làm màn hình báo giá đứng lại. Hậu muốn biết ngay khi số lượng vượt sức chở của xe.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết price(cans) cho GET /paint.</li><li>Đọc số nguyên cans từ query, bắt buộc có và nằm trong khoảng 1 đến 8.</li><li>Trả 200 với {\"total\":…}, tính 15 mỗi lon.</li><li>Thiếu số lượng, sai kiểu hoặc ngoài khoảng thì trả 422.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /paint?cans=2</code></td><td><code>200 · {\"total\":30}</code></td></tr><tr><td><code>GET /paint?cans=8</code></td><td><code>200 · {\"total\":120}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /paint?cans=2</code> và xem mã 200 cùng nội dung <code>{\"total\":30}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Use Query for both ends of the range.|||Dùng Query để đặt cả hai đầu khoảng.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Look at what must be checked before pricing.|||Bạn xem dữ liệu nào cần được kiểm trước khi tính giá.",
+        "Decide whether both ends of the range are allowed.|||Bạn xác định hai đầu khoảng có được phép đặt hàng không."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Query\n\n@app.get(\"/paint\")\ndef price(cans: int = Query(ge=1, le=8)):\n    return {\"total\": 15 * cans}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The framework checks the value before calling price. The function can now work with a number in the allowed range.</p>",
-      "solutionExplanationHtmlVi": "<p>FastAPI kiểm giá trị trước khi gọi price. Khi vào hàm, số lon đã nằm trong khoảng cho phép.</p>",
+      "solutionExplanationHtml": "<p>FastAPI reads cans from the query after the question mark. It checks the integer and its bounds before calling price. Two cans at 15 each cost 30.</p>\n<p>Checking only the type lets negative numbers through. Hau would see a negative bill for an impossible order.</p>\n<p>Try eight cans and then nine. These calls show whether a full van is wrongly rejected.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI đọc cans từ query, phần sau dấu hỏi. Nó kiểm kiểu số nguyên và giới hạn trước khi gọi price. Với hai lon, hàm nhân 2 với 15 rồi trả tổng 30.</p>\n<p>Nếu chỉ kiểm kiểu, số âm vẫn qua. Hậu sẽ thấy một báo giá âm dù chưa ai mua được sơn.</p>\n<p>Bạn nên thử cả tám lon và chín lon. Hai lượt sát nhau cho thấy ngay xe vừa đầy có bị từ chối oan không.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -234,10 +234,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "A negative order must fail.|||Đơn số lượng âm phải bị từ chối."
+          "loi": "You assume any integer is a valid count. It can still be negative.|||Bạn nghĩ số nguyên đã đủ để đếm lon. Số nguyên vẫn có thể âm."
         },
         {
-          "loi": "Eight cans still fit.|||Tám lon vẫn vừa xe."
+          "loi": "You use less than eight for a maximum of eight. A full load is valid.|||Bạn đặt giới hạn nhỏ hơn tám vì xe chở tối đa tám. Xe vẫn nhận được đúng tám lon."
         }
       ],
       "glossaryJson": []

@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>The florist has two versions of a tablet app. Predict which orders get through, including one sent as plain text.</p><pre><code>client.post(\"/order\", json={\"stems\":\"5\",\"color\":\"red\"}).status_code\nclient.post(\"/order\", json={\"stems\":2.5}).status_code\nclient.post(\"/order\", content='{\"stems\":5}', headers={\"Content-Type\":\"text/plain\"}).status_code</code></pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Leave the API as it is. In <code>predict()</code> return a list of 3 values, in this order. Each call starts with a fresh app.</li>\n  <li>The grader shows your answer and the real result side by side.</li>\n</ul>",
-      "problemHtmlVi": "<p>Tiệm hoa dùng hai bản ứng dụng trên máy tính bảng. Đoán mã HTTP khi đặt hoa, kể cả lần gửi nội dung dạng chữ thuần.</p><pre><code>client.post(\"/order\", json={\"stems\":\"5\",\"color\":\"red\"}).status_code\nclient.post(\"/order\", json={\"stems\":2.5}).status_code\nclient.post(\"/order\", content='{\"stems\":5}', headers={\"Content-Type\":\"text/plain\"}).status_code</code></pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách gồm 3 giá trị theo thứ tự dưới đây. Mỗi lần gọi bắt đầu với ứng dụng mới.</li>\n  <li>Máy chấm hiện lần lượt dự đoán của bạn và kết quả gọi API thật.</li>\n</ul>",
+      "problemHtml": "<p>Thao receives flower orders from two tablets. The screens can show the same count while sending different data. She needs to trace rejected orders.</p><h4>Requirements</h4><ul><li>Leave the API in main.py intact. Return the three results in order as a list from predict().</li><li>Each group starts with a fresh app. Run the lines within a group in order.</li><li>Record each HTTP status. The first two send JSON and the last sends plain text.</li></ul><pre><code>1. client.post(\"/order\", json={\"stems\":\"5\",\"color\":\"red\"}).status_code\n\n2. client.post(\"/order\", json={\"stems\":2.5}).status_code\n\n3. client.post(\"/order\", content='{\"stems\":5}', headers={\"Content-Type\":\"text/plain\"}).status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /order {\"stems\":\"5\",\"color\":\"red\"}</code></td><td><code>200</code></td></tr><tr><td><code>POST /order {\"stems\":2.5}</code></td><td><code>422</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Thảo nhận đơn hoa từ hai đời máy tính bảng. Màn hình nào cũng hiện năm cành nhưng dữ liệu gửi đi có thể khác nhau. Thảo cần biết vì sao một số đơn không tới quầy.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API trong main.py. Điền ba kết quả theo thứ tự vào danh sách mà predict() trả về.</li><li>Mỗi nhóm bắt đầu với ứng dụng mới. Các dòng trong cùng nhóm chạy nối tiếp.</li><li>Ghi mã HTTP cho mỗi lần gửi đơn. Hai lần đầu gửi JSON, lần cuối gửi chữ thuần.</li></ul><pre><code>1. client.post(\"/order\", json={\"stems\":\"5\",\"color\":\"red\"}).status_code\n\n2. client.post(\"/order\", json={\"stems\":2.5}).status_code\n\n3. client.post(\"/order\", content='{\"stems\":5}', headers={\"Content-Type\":\"text/plain\"}).status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /order {\"stems\":\"5\",\"color\":\"red\"}</code></td><td><code>200</code></td></tr><tr><td><code>POST /order {\"stems\":2.5}</code></td><td><code>422</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Compare a numeric string with a fractional number.|||So sánh chuỗi ghi số với một số có phần lẻ.",
-        "Read the last part of each call to see what to record.|||Đọc phần cuối mỗi lời gọi để biết cần ghi mã HTTP hay một giá trị trong câu trả lời."
+        "Read the Content-Type header, then check the fields of Order.|||Bạn đọc Content-Type, dòng báo dạng dữ liệu, rồi xét từng trường của Order.",
+        "Distinguish a numeric string from a fraction.|||Bạn phân biệt chuỗi ghi số với số có phần lẻ."
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nclass Order(BaseModel):\n    stems: int\n\n@app.post(\"/order\")\ndef order(form: Order):\n    return {\"stems\": form.stems}\n\n\ndef predict():\n    return [200, 422, 422]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Pydantic parses the string and ignores color. The fraction loses information. The plain text header stops JSON parsing.</p>",
-      "solutionExplanationHtmlVi": "<p>Pydantic đọc chuỗi thành số và bỏ qua color. Đổi số lẻ sẽ mất thông tin. Header chữ thuần khiến FastAPI không đọc thân như JSON.</p>",
+      "solutionExplanationHtml": "<p>The first call parses 5 and ignores color, giving 200. The fraction would lose precision, so it gets 422. Plain text in the third call also gets 422.</p>\n<p>Looking at the screen alone hides the wrong header. The order fails even though the text looks like JSON.</p>\n<p>Keep a sample request with headers and body when changing clients.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu đổi chuỗi 5 thành số và bỏ qua color nên nhận 200. Lượt hai mất phần lẻ nếu đổi kiểu nên nhận 422. Lượt ba gửi chữ thuần nên cũng nhận 422.</p>\n<p>Nếu Thảo chỉ xem nội dung trên màn hình, cô sẽ bỏ sót header sai. Máy vẫn không gửi được đơn dù chữ trông giống JSON.</p>\n<p>Bạn nên lưu mẫu yêu cầu thực tế khi đổi ứng dụng, gồm cả header và phần thân.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Extra fields are ignored by default.|||Mặc định trường thừa bị bỏ qua."
+          "loi": "You expect color to fail. The model ignores extra keys by default.|||Bạn nghĩ color làm đơn sai. Model mặc định bỏ qua trường thừa."
         },
         {
-          "loi": "A fraction cannot be an integer.|||Số lẻ không đổi được thành số nguyên."
+          "loi": "You expect rounding. Pydantic rejects a lossy conversion.|||Bạn tưởng 2.5 được làm tròn. Pydantic từ chối phép đổi mất dữ liệu."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A puppet theatre sells seats at a flat price. The tablet sends the number of seats as JSON.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>quote(form)</code> for <code>POST /quote</code> with a BaseModel body. Require integer <code>seats</code> from 1 to 5. Return 200 <code>{\"total\":…}</code> at 20 per seat. Reject extra keys and bad input with 422.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>POST /quote {\"seats\":3}</code> and expect 200 with <code>{\"total\":60}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Nhà hát múa rối bán vé đồng giá. Máy tính bảng gửi số ghế muốn mua bằng JSON.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết <code>quote(form)</code> cho <code>POST /quote</code> dùng BaseModel. Bắt buộc có số nguyên <code>seats</code> từ 1 đến 5. Trả 200 <code>{\"total\":…}</code>, mỗi ghế giá 20. Sai hoặc thừa trường nhận 422.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /quote {\"seats\":3}</code> và xem mã 200 cùng nội dung <code>{\"total\":60}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Binh sells puppet show tickets. A visitor edited the total on the tablet. Binh needs the server to price and limit each order.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write quote(form) for POST /quote.</li><li>Use a BaseModel with only integer seats from 1 to 5.</li><li>Return 200 with {\"total\":…} at 20 per seat.</li><li>Missing, invalid or extra fields get 422.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /quote {\"seats\":3}</code></td><td><code>200 · {\"total\":60}</code></td></tr><tr><td><code>POST /quote {\"seats\":1}</code></td><td><code>200 · {\"total\":20}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>POST /quote {\"seats\":3}</code> and expect 200 with <code>{\"total\":60}</code>.</p>",
+      "problemHtmlVi": "<p>Bình bán vé ở nhà hát múa rối. Có khách đặt cả hàng ghế rồi tự sửa tổng tiền trên máy tính bảng. Bình muốn máy chủ tự tính giá và giới hạn mỗi lượt mua.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết quote(form) cho POST /quote.</li><li>Dùng BaseModel để nhận JSON chỉ có số nguyên seats từ 1 đến 5.</li><li>Trả 200 với {\"total\":…}, mỗi ghế giá 20.</li><li>Thiếu, sai hoặc thừa trường thì trả 422.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /quote {\"seats\":3}</code></td><td><code>200 · {\"total\":60}</code></td></tr><tr><td><code>POST /quote {\"seats\":1}</code></td><td><code>200 · {\"total\":20}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /quote {\"seats\":3}</code> và xem mã 200 cùng nội dung <code>{\"total\":60}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Put the limits on the model field.|||Đặt giới hạn trên trường của model.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Identify what the buyer may supply.|||Bạn xác định những gì khách được quyền nhập.",
+        "Check whether the input model accepts extra keys.|||Bạn xem model đầu vào có nhận trường ngoài danh sách không."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel, Field, ConfigDict\n\nclass Order(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    seats: int = Field(ge=1, le=5)\n\n@app.post(\"/quote\")\ndef quote(form: Order):\n    return {\"total\": form.seats * 20}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The model describes what the buyer may send. The server computes the total.</p>",
-      "solutionExplanationHtmlVi": "<p>Model mô tả những gì khách được gửi. Máy chủ tự tính tổng tiền.</p>",
+      "solutionExplanationHtml": "<p>FastAPI reads JSON into a Pydantic model that checks the input. Quote multiplies the valid seat count by 20.</p>\n<p>Silently ignoring total can make buyers think their price was accepted. The desk needs a clear refusal.</p>\n<p>Test both seat limits and an order with a client-supplied total.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI đọc JSON vào BaseModel, khuôn kiểm dữ liệu của Pydantic. Sau khi kiểm số ghế, quote nhân số đó với 20 và trả tổng tiền.</p>\n<p>Nếu bỏ qua total khách gửi, họ có thể tưởng giá tự đặt đã được chấp nhận. Quầy cần báo lỗi ngay khi nhận trường lạ.</p>\n<p>Bạn nên thử số ghế ở hai đầu khoảng và một đơn có tổng tiền tự đặt.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -224,10 +224,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "The buyer cannot set the total.|||Người mua không được tự đặt tổng tiền."
+          "loi": "You ignore unused fields. The contract requires rejection.|||Bạn nghĩ trường thừa vô hại vì không dùng. Hợp đồng yêu cầu từ chối."
         },
         {
-          "loi": "Five is the limit.|||Tối đa năm ghế."
+          "loi": "You allow six because seats remain. Each order is limited to five.|||Bạn cho phép sáu ghế vì vẫn còn chỗ. Mỗi lượt chỉ được năm."
         }
       ],
       "glossaryJson": []
@@ -244,8 +244,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A bike shop needs a contact and a list of parts. The mechanic wants all mistakes in one reply.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>repair(form)</code> for <code>POST /repairs</code>. Require <code>contact</code> with nonempty string <code>name</code> and <code>parts</code> with 1 to 4 objects each holding positive integer <code>count</code>. Forbid extras at every level. Return 200 <code>{\"name\":…,\"units\":…}</code> with the sum of counts. Invalid input gets 422.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>POST /repairs {\"contact\":{\"name\":\"Binh\"},\"parts\":[{\"count\":2},{\"count\":3}]}</code> and expect 200 with <code>{\"name\":\"Binh\",\"units\":5}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Tiệm xe đạp cần thông tin liên lạc và danh sách phụ tùng. Thợ muốn thấy mọi lỗi trong cùng một câu trả lời.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết <code>repair(form)</code> cho <code>POST /repairs</code>. Bắt buộc có <code>contact</code> chứa chuỗi <code>name</code> khác rỗng và <code>parts</code> gồm 1 đến 4 đối tượng, mỗi cái có số nguyên dương <code>count</code>. Cấm trường thừa ở mọi cấp. Trả 200 <code>{\"name\":…,\"units\":…}</code> với tổng số món. Sai nhận 422.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /repairs {\"contact\":{\"name\":\"Binh\"},\"parts\":[{\"count\":2},{\"count\":3}]}</code> và xem mã 200 cùng nội dung <code>{\"name\":\"Binh\",\"units\":5}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Quan takes bikes in for repair. A form can have both a bad name and a wrong part count. He wants to return all errors together.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write repair(form) for POST /repairs.</li><li>Require contact with a nonempty name string.</li><li>Require parts with 1 to 4 objects, each with a positive integer count.</li><li>Forbid extra keys at every level.</li><li>Return 200 with {\"name\":…,\"units\":…}, summing all counts.</li><li>Invalid forms get 422.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /repairs {\"contact\":{\"name\":\"Binh\"},\"parts\":[{\"count\":2},{\"count\":3}]}</code></td><td><code>200 · {\"name\":\"Binh\",\"units\":5}</code></td></tr><tr><td><code>POST /repairs {\"contact\":{\"name\":\"\"},\"parts\":[{\"count\":0}]}</code></td><td><code>422 · [\"body.contact.name\",\"body.parts.0.count\"]</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>POST /repairs {\"contact\":{\"name\":\"Binh\"},\"parts\":[{\"count\":2},{\"count\":3}]}</code> and expect 200 with <code>{\"name\":\"Binh\",\"units\":5}</code>.</p>",
+      "problemHtmlVi": "<p>Quân nhận xe đạp vào xưởng và ghi tên khách cùng số phụ tùng cần thay. Một phiếu có thể sai ở cả tên khách lẫn số lượng. Quân muốn trả phiếu một lần để khách sửa hết.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết repair(form) cho POST /repairs.</li><li>Nhận contact chứa chuỗi name khác rỗng.</li><li>Nhận parts gồm 1 đến 4 đối tượng, mỗi cái có count nguyên dương.</li><li>Cấm trường thừa ở mọi cấp.</li><li>Trả 200 với {\"name\":…,\"units\":…}, cộng tất cả count.</li><li>Phiếu sai nhận 422.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /repairs {\"contact\":{\"name\":\"Binh\"},\"parts\":[{\"count\":2},{\"count\":3}]}</code></td><td><code>200 · {\"name\":\"Binh\",\"units\":5}</code></td></tr><tr><td><code>POST /repairs {\"contact\":{\"name\":\"\"},\"parts\":[{\"count\":0}]}</code></td><td><code>422 · [\"body.contact.name\",\"body.parts.0.count\"]</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /repairs {\"contact\":{\"name\":\"Binh\"},\"parts\":[{\"count\":2},{\"count\":3}]}</code> và xem mã 200 cùng nội dung <code>{\"name\":\"Binh\",\"units\":5}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -257,8 +257,8 @@
         }
       ],
       "hintsJson": [
-        "Share one strict base class across all forms.|||Dùng chung một lớp cơ sở cấm trường thừa.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Map the form from the outside in.|||Bạn vẽ hình dạng của phiếu từ ngoài vào trong.",
+        "Check whether each nested object rejects extras.|||Bạn xem mỗi đối tượng con có tự kiểm trường thừa không."
       ],
       "starterCodeJson": [
         {
@@ -274,8 +274,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel, ConfigDict, Field\n\nclass Strict(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n\nclass Contact(Strict):\n    name: str = Field(min_length=1)\n\nclass Part(Strict):\n    count: int = Field(gt=0)\n\nclass Job(Strict):\n    contact: Contact\n    parts: list[Part] = Field(min_length=1, max_length=4)\n\n@app.post(\"/repairs\")\ndef repair(form: Job):\n    return {\"name\": form.contact.name, \"units\": sum(p.count for p in form.parts)}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Each nested model checks its own keys. The error path points to the exact list entry.</p>",
-      "solutionExplanationHtmlVi": "<p>Mỗi model con kiểm các trường của mình. Vị trí lỗi chỉ rõ phần tử nào trong danh sách bị sai.</p>",
+      "solutionExplanationHtml": "<p>FastAPI checks contact and each entry in parts. Repair adds the counts and returns the name and total.</p>\n<p>Counting rows gives two items for two tyres and three spokes. Quan would collect too few parts.</p>\n<p>Read the list index in each error. Zero points to the first part.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI kiểm contact và từng phần tử trong parts. Khi mọi trường hợp lệ, repair cộng các count và trả tên khách cùng tổng số món.</p>\n<p>Nếu bạn đếm dòng, phiếu hai lốp và ba nan hoa sẽ báo hai món. Quân sẽ lấy thiếu phụ tùng.</p>\n<p>Bạn nên xem vị trí lỗi trong danh sách. Chỉ số 0 trỏ tới món đầu tiên.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -337,10 +337,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Check nested objects too.|||Kiểm cả đối tượng lồng bên trong."
+          "loi": "You only forbid extras at the top. Each model has its own settings.|||Bạn cấm trường thừa ở ngoài rồi tin các lớp con cũng cấm. Mỗi model có cấu hình riêng."
         },
         {
-          "loi": "Sum counts, not rows.|||Cộng số món, đừng đếm dòng."
+          "loi": "You use list length as the total. A row can contain several pieces.|||Bạn lấy độ dài danh sách làm tổng. Một dòng có thể chứa nhiều món."
         }
       ],
       "glossaryJson": []
@@ -357,8 +357,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A building manager sends a new label and asks for a bell. The new label never reaches the handler. Fix the parameter sources.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use <code>rename</code> for <code>PATCH /bells/{room}</code>. Read integer room from the path, boolean <code>ring</code> from the query (default false), and a JSON object with required string <code>label</code>. Return 200 <code>{\"room\":room,\"ring\":ring,\"label\":label}</code>. Missing label or bad types get 422.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>PATCH /bells/7 {\"label\":\"West\"}</code> and expect 200 with <code>{\"room\":7,\"label\":\"West\",\"ring\":false}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Quản lý tòa nhà gửi tên mới và yêu cầu rung chuông. Hàm xử lý không nhận được tên. Sửa cách lấy tham số.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng <code>rename</code> cho <code>PATCH /bells/{room}</code>. Lấy số nguyên room từ đường dẫn, <code>ring</code> kiểu đúng sai từ truy vấn (mặc định false), chuỗi <code>label</code> bắt buộc từ đối tượng JSON. Trả 200 <code>{\"room\":room,\"ring\":ring,\"label\":label}</code>. Thiếu nhãn hoặc sai kiểu nhận 422.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>PATCH /bells/7 {\"label\":\"West\"}</code> và xem mã 200 cùng nội dung <code>{\"room\":7,\"label\":\"West\",\"ring\":false}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Man manages room bells. He changes a label and asks for a test ring. The server reports missing data even though the panel sent JSON.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Fix rename at PATCH /bells/{room}.</li><li>Read integer room from the path.</li><li>Read boolean ring from the query, default false.</li><li>Require string label in the JSON body.</li><li>Return 200 with {\"room\":room,\"ring\":ring,\"label\":label}.</li><li>Missing labels and bad types get 422.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>PATCH /bells/7 {\"label\":\"West\"}</code></td><td><code>200 · {\"room\":7,\"label\":\"West\",\"ring\":false}</code></td></tr><tr><td><code>PATCH /bells/8?ring=true {\"label\":\"East\"}</code></td><td><code>200 · {\"room\":8,\"label\":\"East\",\"ring\":true}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>PATCH /bells/7 {\"label\":\"West\"}</code> and expect 200 with <code>{\"room\":7,\"label\":\"West\",\"ring\":false}</code>.</p>",
+      "problemHtmlVi": "<p>Mẫn quản lý chuông từng phòng trong tòa nhà. Anh đổi nhãn trên bảng điều khiển rồi yêu cầu chuông kêu thử. Máy chủ báo thiếu dữ liệu dù bảng đã gửi nhãn trong JSON.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Sửa rename ở PATCH /bells/{room}.</li><li>Đọc room nguyên từ đường dẫn.</li><li>Đọc ring kiểu boolean từ query, mặc định false.</li><li>Đọc chuỗi label bắt buộc từ thân JSON.</li><li>Trả 200 với {\"room\":room,\"ring\":ring,\"label\":label}.</li><li>Thiếu nhãn hoặc sai kiểu nhận 422.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>PATCH /bells/7 {\"label\":\"West\"}</code></td><td><code>200 · {\"room\":7,\"label\":\"West\",\"ring\":false}</code></td></tr><tr><td><code>PATCH /bells/8?ring=true {\"label\":\"East\"}</code></td><td><code>200 · {\"room\":8,\"label\":\"East\",\"ring\":true}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>PATCH /bells/7 {\"label\":\"West\"}</code> và xem mã 200 cùng nội dung <code>{\"room\":7,\"label\":\"West\",\"ring\":false}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -370,8 +370,8 @@
         }
       ],
       "hintsJson": [
-        "Use the given Change class for the body.|||Dùng lớp Change có sẵn cho phần thân.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Trace the sources of room, ring and label.|||Bạn lần theo nguồn của room, ring và label.",
+        "Check where FastAPI looks for a plain string.|||Bạn xem FastAPI tìm một tham số chuỗi đơn lẻ ở đâu."
       ],
       "starterCodeJson": [
         {
@@ -387,8 +387,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nclass Change(BaseModel):\n    label: str\n\n@app.patch(\"/bells/{room}\")\ndef rename(room: int, change: Change, ring: bool = False):\n    return {\"room\": room, \"label\": change.label, \"ring\": ring}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The path, query and body can all feed one function.</p>",
-      "solutionExplanationHtmlVi": "<p>Đường dẫn, truy vấn và phần thân đều có thể cấp dữ liệu cho cùng một hàm.</p>",
+      "solutionExplanationHtml": "<p>FastAPI reads room from the path, ring from the query and the label from the body model. Rename returns all three after validation.</p>\n<p>The old string parameter sends FastAPI looking in the query. Man gets a refusal despite sending the right JSON.</p>\n<p>Test with ring omitted. A simple rename should keep the bell quiet.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI lấy room từ đường dẫn, ring từ query và nhãn từ model trong phần thân. Rename trả lại cả ba giá trị sau khi kiểm kiểu.</p>\n<p>Bản cũ khai change là chuỗi nên FastAPI tìm nó trong query. Mẫn gửi đúng JSON vẫn bị từ chối.</p>\n<p>Bạn nên thử cả khi bỏ qua ring. Một lần đổi tên bình thường không được khiến chuông kêu.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -450,10 +450,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "A plain string goes to the query.|||Chuỗi đơn lẻ được lấy từ truy vấn."
+          "loi": "You expect PATCH to read every string from the body. The parameter type controls its source.|||Bạn nghĩ PATCH luôn lấy chuỗi từ phần thân. Kiểu tham số quyết định nguồn."
         },
         {
-          "loi": "Read the requested switch.|||Đọc đúng trạng thái khách yêu cầu."
+          "loi": "You always return false to avoid noise. The test ring is lost.|||Bạn cố định ring là false để tránh ồn. Lệnh thử chuông sẽ bị bỏ qua."
         }
       ],
       "glossaryJson": []

@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>The bike rental team generates a client. Read the operation ID, then predict whether its schema lists 404 and 422.</p><pre><code>client.get(\"/openapi.json\").json()[\"paths\"][\"/bikes/{n}\"][\"get\"][\"operationId\"]\nclient.get(\"/openapi.json\").json()[\"paths\"][\"/bikes/{n}\"][\"get\"][\"responses\"].__contains__(\"404\")\nclient.get(\"/openapi.json\").json()[\"paths\"][\"/bikes/{n}\"][\"get\"][\"responses\"].__contains__(\"422\")</code></pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Leave the API as it is. In <code>predict()</code> return a list of 3 values, in this order. Each call starts with a fresh app.</li>\n  <li>The grader shows your answer and the real result side by side.</li>\n</ul>",
-      "problemHtmlVi": "<p>Nhóm cho thuê xe sinh mã máy khách. Đọc tên thao tác rồi đoán bản mô tả có liệt kê 404 và 422 hay không.</p><pre><code>client.get(\"/openapi.json\").json()[\"paths\"][\"/bikes/{n}\"][\"get\"][\"operationId\"]\nclient.get(\"/openapi.json\").json()[\"paths\"][\"/bikes/{n}\"][\"get\"][\"responses\"].__contains__(\"404\")\nclient.get(\"/openapi.json\").json()[\"paths\"][\"/bikes/{n}\"][\"get\"][\"responses\"].__contains__(\"422\")</code></pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách gồm 3 giá trị theo thứ tự dưới đây. Mỗi lần gọi bắt đầu với ứng dụng mới.</li>\n  <li>Máy chấm hiện lần lượt dự đoán của bạn và kết quả gọi API thật.</li>\n</ul>",
+      "problemHtml": "<p>Loc generates a bike rental client from OpenAPI. It lacks a missing-bike branch. He needs to check what the server publishes.</p><h4>Requirements</h4><ul><li>Leave the API in main.py intact. Return the three results in order as a list from predict().</li><li>Each group starts with a fresh app. Run the lines within a group in order.</li><li>Record the operation ID as text, followed by two booleans for 404 and 422.</li></ul><pre><code>1. client.get(\"/openapi.json\").json()[\"paths\"][\"/bikes/{n}\"][\"get\"][\"operationId\"]\n\n2. client.get(\"/openapi.json\").json()[\"paths\"][\"/bikes/{n}\"][\"get\"][\"responses\"].__contains__(\"404\")\n\n3. client.get(\"/openapi.json\").json()[\"paths\"][\"/bikes/{n}\"][\"get\"][\"responses\"].__contains__(\"422\")</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /openapi.json · GET /bikes/{n}</code></td><td><code>operationId = \"findBike\"</code></td></tr><tr><td><code>GET /openapi.json · GET /bikes/{n}</code></td><td><code>Lists 404? false</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Lộc viết ứng dụng thuê xe từ bản mô tả OpenAPI. Khi xe đã được thuê, mã sinh ra thiếu nhánh xử lý xe không tìm thấy. Lộc nhờ bạn xem tài liệu máy chủ thực sự công bố gì.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API trong main.py. Điền ba kết quả theo thứ tự vào danh sách mà predict() trả về.</li><li>Mỗi nhóm bắt đầu với ứng dụng mới. Các dòng trong cùng nhóm chạy nối tiếp.</li><li>Ghi tên thao tác dạng chuỗi rồi hai giá trị đúng sai cho sự có mặt của 404 và 422.</li></ul><pre><code>1. client.get(\"/openapi.json\").json()[\"paths\"][\"/bikes/{n}\"][\"get\"][\"operationId\"]\n\n2. client.get(\"/openapi.json\").json()[\"paths\"][\"/bikes/{n}\"][\"get\"][\"responses\"].__contains__(\"404\")\n\n3. client.get(\"/openapi.json\").json()[\"paths\"][\"/bikes/{n}\"][\"get\"][\"responses\"].__contains__(\"422\")</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /openapi.json · GET /bikes/{n}</code></td><td><code>operationId = \"findBike\"</code></td></tr><tr><td><code>GET /openapi.json · GET /bikes/{n}</code></td><td><code>Có khai 404? false</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Read the decorator and the type hint.|||Đọc dòng trang trí và chú thích kiểu.",
-        "Read the last part of each call to see what to record.|||Đọc phần cuối mỗi lời gọi để biết cần ghi mã HTTP hay một giá trị trong câu trả lời."
+        "Read the operation name, then inspect the GET responses.|||Bạn đọc tên thao tác rồi xét từng mã trong responses của GET.",
+        "Separate type hints from branches inside the function.|||Bạn phân biệt điều FastAPI suy ra từ kiểu với nhánh trong hàm."
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import HTTPException\n\n@app.get(\"/bikes/{n}\", operation_id=\"findBike\")\ndef bike(n: int):\n    if n != 1:\n        raise HTTPException(404)\n    return {\"id\": n}\n\n\ndef predict():\n    return ['findBike', False, True]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>FastAPI documents validation from the signature. The manual 404 needs a responses entry.</p>",
-      "solutionExplanationHtmlVi": "<p>FastAPI ghi lỗi kiểm dữ liệu từ chữ ký hàm. Muốn có 404 tự ném thì cần khai trong responses.</p>",
+      "solutionExplanationHtml": "<p>The first lookup gives findBike. The 404 check is False because it is undeclared. The 422 check is True because n needs validation.</p>\n<p>Testing only existing bikes misses the case where a customer selects a missing one.</p>\n<p>Review the schema whenever you add a refusal.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu đọc được findBike. Lượt hai tìm 404 và nhận False vì lỗi chưa khai. Lượt ba tìm 422 và nhận True vì n cần kiểm kiểu.</p>\n<p>Nếu Lộc chỉ thử xe có thật, anh sẽ bỏ sót lỗi khi khách chọn xe đã biến mất.</p>\n<p>Bạn nên đọc bản mô tả sau mỗi lần thêm một nhánh từ chối.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "The schema cannot infer a raise.|||Bản mô tả không suy ra lệnh raise."
+          "loi": "You expect raise to document itself. FastAPI does not infer errors from function bodies.|||Bạn nghĩ raise tự ghi vào tài liệu. FastAPI không đọc thân hàm để suy ra lỗi."
         },
         {
-          "loi": "Path validation is documented.|||Tài liệu có lỗi kiểm đường dẫn."
+          "loi": "You expect to declare every error. Validation already adds 422.|||Bạn tưởng mọi lỗi đều cần khai tay. Kiểm kiểu đã sinh 422."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A sailor generates client code from the wind station’s schema. Give the operation a stable name.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>wind()</code> at <code>GET /wind</code> returning 200 <code>{\"speed\":8}</code>. Set the operation ID to <code>readWind</code>, tag to <code>weather</code> and summary to <code>Wind speed</code>.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /wind</code> and expect 200 with <code>{\"speed\":8}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Thủy thủ sinh mã máy khách từ bản mô tả trạm gió. Đặt tên thao tác ổn định để lần sinh sau vẫn gọi được.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết <code>wind()</code> ở <code>GET /wind</code> trả 200 <code>{\"speed\":8}</code>. Đặt operation ID là <code>readWind</code>, thẻ <code>weather</code> và tóm tắt <code>Wind speed</code>.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /wind</code> và xem mã 200 cùng nội dung <code>{\"speed\":8}</code>.</li>\n</ul>",
+      "problemHtml": "<p>An checks wind before sailing. The station team often renames Python functions. His app needs a stable operation name.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write wind() for GET /wind.</li><li>Return 200 with {\"speed\":8}.</li><li>Set the operation ID to readWind.</li><li>Use the weather tag and Wind speed summary.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /wind</code></td><td><code>200 · {\"speed\":8}</code></td></tr><tr><td><code>GET /openapi.json · GET /wind</code></td><td><code>operationId = \"readWind\"</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /wind</code> and expect 200 with <code>{\"speed\":8}</code>.</p>",
+      "problemHtmlVi": "<p>An lái thuyền và dùng ứng dụng đọc gió trước khi rời bến. Nhóm trạm gió thường đổi tên hàm Python. An cần tên thao tác ổn định để cập nhật ứng dụng dễ dàng.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết wind() cho GET /wind.</li><li>Trả 200 với {\"speed\":8}.</li><li>Đặt operation ID là readWind.</li><li>Gắn thẻ weather và tóm tắt Wind speed.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /wind</code></td><td><code>200 · {\"speed\":8}</code></td></tr><tr><td><code>GET /openapi.json · GET /wind</code></td><td><code>operationId = \"readWind\"</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /wind</code> và xem mã 200 cùng nội dung <code>{\"speed\":8}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Use keyword arguments in the decorator.|||Dùng tham số có tên trên dòng trang trí.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Look for operation metadata outside the return value.|||Bạn tìm các thông tin mô tả thao tác ngoài giá trị trả về.",
+        "Distinguish the client method name from the visible summary.|||Bạn xem tên máy khách dùng và tiêu đề người đọc thấy có giống nhau không."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/wind\", operation_id=\"readWind\", tags=[\"weather\"], summary=\"Wind speed\")\ndef wind():\n    return {\"speed\": 8}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>A stable operation ID lets the client generator keep the same method name.</p>",
-      "solutionExplanationHtmlVi": "<p>Tên thao tác ổn định giúp công cụ sinh mã giữ nguyên tên phương thức.</p>",
+      "solutionExplanationHtml": "<p>Wind returns speed 8. FastAPI puts the ID, tag and summary in OpenAPI for the client.</p>\n<p>An automatic ID may change after a rename. An's app can then fail to build.</p>\n<p>Compare schemas before and after internal renames.</p>",
+      "solutionExplanationHtmlVi": "<p>Wind trả tốc độ 8. FastAPI ghi tên thao tác, thẻ nhóm và tóm tắt vào OpenAPI để máy khách đọc cùng một hợp đồng.</p>\n<p>Nếu để tên tự sinh, lần đổi hàm có thể làm mã gọi cũ hỏng. An sẽ không cập nhật được ứng dụng.</p>\n<p>Bạn nên so bản mô tả trước và sau khi đổi tên nội bộ.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -214,10 +214,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "A generated ID can change.|||Tên tự sinh có thể đổi."
+          "loi": "You rely on the function name. The client needs readWind.|||Bạn nghĩ tên hàm đủ ổn định. Máy khách cần readWind."
         },
         {
-          "loi": "Use the requested tag.|||Dùng đúng thẻ đã thống nhất."
+          "loi": "You use the path as the tag. The docs group is weather.|||Bạn dùng wind làm thẻ vì trùng đường. Nhóm tài liệu cần weather."
         }
       ],
       "glossaryJson": []
@@ -234,8 +234,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>Old meters use a flat reading. A new screen wants a nested object. Both must stay online.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>old</code> and <code>new</code> at <code>GET /v1/meters/{n}</code> and <code>GET /v2/meters/{n}</code>. For integer n use the supplied reading. Return 200 <code>{\"kwh\":…}</code> in v1 and <code>{\"reading\":{\"kwh\":…}}</code> in v2. Bad n gets 422.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /v1/meters/3</code> and expect 200 with <code>{\"kwh\":21}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Máy đọc điện cũ dùng số đo trực tiếp. Màn hình mới cần đối tượng lồng nhau. Cả hai đời máy vẫn đang hoạt động.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết <code>old</code> và <code>new</code> cho <code>GET /v1/meters/{n}</code> và <code>GET /v2/meters/{n}</code>. Với n nguyên dùng số đo có sẵn. Trả 200 <code>{\"kwh\":…}</code> ở v1 và <code>{\"reading\":{\"kwh\":…}}</code> ở v2. Sai kiểu nhận 422.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /v1/meters/3</code> và xem mã 200 cùng nội dung <code>{\"kwh\":21}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Tung maintains apartment meters. New displays want a nested reading. Old displays still read kwh directly and cannot all be replaced at once.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write old for GET /v1/meters/{n} and new for GET /v2/meters/{n}.</li><li>Use reading(n) for integer n. Invalid input gets 422.</li><li>V1 returns 200 with {\"kwh\":…}.</li><li>V2 returns 200 with {\"reading\":{\"kwh\":…}}.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /v1/meters/3</code></td><td><code>200 · {\"kwh\":21}</code></td></tr><tr><td><code>GET /v2/meters/3</code></td><td><code>200 · {\"reading\":{\"kwh\":21}}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /v1/meters/3</code> and expect 200 with <code>{\"kwh\":21}</code>.</p>",
+      "problemHtmlVi": "<p>Tùng bảo trì công tơ ở một chung cư. Màn hình mới muốn nhóm số đo vào reading, còn màn hình cũ vẫn đọc kwh trực tiếp. Tùng chưa thể thay hết thiết bị trong một ngày.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết old cho GET /v1/meters/{n} và new cho GET /v2/meters/{n}.</li><li>Dùng reading(n) với n nguyên. Sai kiểu nhận 422.</li><li>V1 trả 200 với {\"kwh\":…}.</li><li>V2 trả 200 với {\"reading\":{\"kwh\":…}}.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /v1/meters/3</code></td><td><code>200 · {\"kwh\":21}</code></td></tr><tr><td><code>GET /v2/meters/3</code></td><td><code>200 · {\"reading\":{\"kwh\":21}}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /v1/meters/3</code> và xem mã 200 cùng nội dung <code>{\"kwh\":21}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -247,8 +247,8 @@
         }
       ],
       "hintsJson": [
-        "Share the calculation and shape the replies separately.|||Dùng chung phép tính, dựng riêng hai dạng trả lời.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Find the calculation both versions share.|||Bạn tìm phần tính toán chung giữa hai đời máy.",
+        "Compare where kwh appears in each reply.|||Bạn so vị trí kwh trong từng câu trả lời."
       ],
       "starterCodeJson": [
         {
@@ -264,8 +264,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\ndef reading(n):\n    return n * 7\n\n@app.get(\"/v1/meters/{n}\")\ndef old(n: int):\n    return {\"kwh\": reading(n)}\n\n@app.get(\"/v2/meters/{n}\")\ndef new(n: int):\n    return {\"reading\": {\"kwh\": reading(n)}}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Moving a field breaks clients that read the old path. A versioned route keeps that contract available.</p>",
-      "solutionExplanationHtmlVi": "<p>Chuyển vị trí trường sẽ làm hỏng máy khách đọc theo cấu trúc cũ. Đường có phiên bản giữ được hợp đồng ấy.</p>",
+      "solutionExplanationHtml": "<p>FastAPI selects the path and validates n. Both handlers use reading. V1 returns kwh directly, while v2 nests it.</p>\n<p>Changing v1 leaves old displays blank even when the measurement is correct.</p>\n<p>Retest both versions with the same ID after changing the calculation.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI chọn phiên bản theo đường dẫn và kiểm n. Cả hai hàm dùng reading để tính số đo. V1 trả kwh trực tiếp, v2 bọc nó trong reading.</p>\n<p>Nếu đổi luôn v1, màn hình cũ sẽ hiện ô trống dù số đo vẫn đúng.</p>\n<p>Bạn nên chạy lại cả hai phiên bản với cùng mã sau khi sửa phép tính.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -327,10 +327,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Keep v1 flat.|||Giữ dạng cũ của v1."
+          "loi": "You assume a wrapper is harmless. It changes the field path.|||Bạn nghĩ thêm một lớp JSON không ảnh hưởng khách. Đường đọc trường đã đổi."
         },
         {
-          "loi": "Do not freeze a sample reading.|||Đừng cố định số đo mẫu."
+          "loi": "You copy a sample value into v2. Each meter has its own reading.|||Bạn chép số mẫu cho v2. Mỗi công tơ có số đo riêng."
         }
       ],
       "glossaryJson": []
@@ -347,8 +347,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>The harbour team sees a missing chart at sea but cannot find the error in the generated client. Fix the contract.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Keep <code>chart</code> at <code>GET /charts/{code}</code>. A returns 200 <code>{\"name\":\"Bay\"}</code>, others 404 <code>{\"detail\":\"missing\"}</code>. Document 404 with description <code>No chart</code> and keep the 200 schema.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /charts/A</code> and expect 200 with <code>{\"name\":\"Bay\"}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Đội cảng gặp lỗi thiếu hải đồ ngoài khơi nhưng mã máy khách không có lỗi này. Sửa bản mô tả.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ <code>chart</code> ở <code>GET /charts/{code}</code>. A trả 200 <code>{\"name\":\"Bay\"}</code>, mã khác trả 404 <code>{\"detail\":\"missing\"}</code>. Khai báo 404 với mô tả <code>No chart</code> và giữ schema 200.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /charts/A</code> và xem mã 200 cùng nội dung <code>{\"name\":\"Bay\"}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Duy manages harbour charts. Ships get 404 for unknown codes, but the onboard app cannot handle it. The error is missing from the docs.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Keep chart at GET /charts/{code}.</li><li>A returns 200 with {\"name\":\"Bay\"}.</li><li>Other codes get 404 with {\"detail\":\"missing\"}.</li><li>Document 404 with No chart in OpenAPI.</li><li>Keep the 200 response schema.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /charts/A</code></td><td><code>200 · {\"name\":\"Bay\"}</code></td></tr><tr><td><code>GET /charts/B</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /charts/A</code> and expect 200 with <code>{\"name\":\"Bay\"}</code>.</p>",
+      "problemHtmlVi": "<p>Duy phụ trách hải đồ ở cảng. Tàu hỏi mã lạ thì máy chủ trả 404, nhưng ứng dụng trên tàu chưa biết xử lý. Duy tìm trong tài liệu mà không thấy lỗi này.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Giữ chart ở GET /charts/{code}.</li><li>Mã A trả 200 với {\"name\":\"Bay\"}.</li><li>Mã khác nhận 404 với {\"detail\":\"missing\"}.</li><li>Khai 404 với mô tả No chart trong OpenAPI.</li><li>Giữ schema, tức mô tả cấu trúc, của câu 200.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /charts/A</code></td><td><code>200 · {\"name\":\"Bay\"}</code></td></tr><tr><td><code>GET /charts/B</code></td><td><code>404 · {\"detail\":\"missing\"}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /charts/A</code> và xem mã 200 cùng nội dung <code>{\"name\":\"Bay\"}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -360,8 +360,8 @@
         }
       ],
       "hintsJson": [
-        "Look for responses in the route decorator.|||Tìm responses trong dòng trang trí.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Compare the error branch with the route declaration.|||Bạn so nhánh báo lỗi với phần khai báo của đường.",
+        "Find where to describe responses beyond 200.|||Bạn tìm nơi mô tả những mã ngoài 200."
       ],
       "starterCodeJson": [
         {
@@ -377,8 +377,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import HTTPException\n\n@app.get(\"/charts/{code}\", responses={404: {\"description\": \"No chart\"}})\ndef chart(code: str) -> dict[str, str]:\n    if code != \"A\":\n        raise HTTPException(404, \"missing\")\n    return {\"name\": \"Bay\"}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The schema and running route have separate jobs. Test both whenever you change an error.</p>",
-      "solutionExplanationHtmlVi": "<p>Bản mô tả và đường đang chạy có nhiệm vụ riêng. Mỗi lần sửa lỗi, hãy thử cả hai.</p>",
+      "solutionExplanationHtml": "<p>Chart returns the bay name for A and raises for other codes. FastAPI describes 200 from the return type and 404 from the extra declaration.</p>\n<p>The old code raises correctly but the generated client lacks that branch. The crew sees a generic error.</p>\n<p>Keep a real failure test beside the schema check.</p>",
+      "solutionExplanationHtmlVi": "<p>Chart trả tên vịnh cho A và ném lỗi cho mã khác. FastAPI lấy kiểu trả về để mô tả 200 và dùng khai báo bổ sung cho 404.</p>\n<p>Bản cũ đã ném lỗi nhưng máy khách sinh từ tài liệu không biết nhánh này. Người trên tàu chỉ thấy lỗi chung.</p>\n<p>Bạn nên giữ một lượt thử lỗi thật bên cạnh lượt đọc OpenAPI.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -440,10 +440,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "The decorator must document 404.|||Cần khai báo 404 trên dòng trang trí."
+          "loi": "You assume raising is enough. The docs need a declaration.|||Bạn nghĩ khai báo lỗi trong hàm là đủ. Tài liệu cần mô tả riêng."
         },
         {
-          "loi": "Documenting an error does not raise it.|||Ghi lỗi vào tài liệu chưa làm lỗi xảy ra."
+          "loi": "You document 404 and remove the raise. The caller still needs the actual error.|||Bạn chỉ khai 404 rồi bỏ raise. Khách vẫn cần nhận đúng mã khi gọi."
         }
       ],
       "glossaryJson": []

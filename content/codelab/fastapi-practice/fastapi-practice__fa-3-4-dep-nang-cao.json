@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A recycling station replaces its scale in a test. Predict the reading for each call.</p><pre><code>client.get(\"/weight\").json()[\"kg\"]\napp.dependency_overrides[scale] = lambda: 3\nclient.get(\"/weight\").json()[\"kg\"]\napp.dependency_overrides[scale] = lambda: 3\napp.dependency_overrides.clear()\nclient.get(\"/weight\").json()[\"kg\"]</code></pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Leave the API as it is. In <code>predict()</code> return a list of 3 values, in this order. Each call starts with a fresh app.</li>\n  <li>The grader shows your answer and the real result side by side.</li>\n</ul>",
-      "problemHtmlVi": "<p>Trạm tái chế thay cân trong bài kiểm. Đoán số đo của từng lượt gọi.</p><pre><code>client.get(\"/weight\").json()[\"kg\"]\napp.dependency_overrides[scale] = lambda: 3\nclient.get(\"/weight\").json()[\"kg\"]\napp.dependency_overrides[scale] = lambda: 3\napp.dependency_overrides.clear()\nclient.get(\"/weight\").json()[\"kg\"]</code></pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách gồm 3 giá trị theo thứ tự dưới đây. Mỗi lần gọi bắt đầu với ứng dụng mới.</li>\n  <li>Máy chấm hiện lần lượt dự đoán của bạn và kết quả gọi API thật.</li>\n</ul>",
+      "problemHtml": "<p>Ha tests the recycling scale software. She wants a fake reading without changing hardware. Afterwards the original reading must return.</p><h4>Requirements</h4><ul><li>Leave the API in main.py intact. Return the three results in order as a list from predict().</li><li>Each group starts with a fresh app. Run the lines within a group in order.</li><li>Record the kg value in each JSON reply.</li></ul><pre><code>1. client.get(\"/weight\").json()[\"kg\"]\n\n2. app.dependency_overrides[scale] = lambda: 3\nclient.get(\"/weight\").json()[\"kg\"]\n\n3. app.dependency_overrides[scale] = lambda: 3\napp.dependency_overrides.clear()\nclient.get(\"/weight\").json()[\"kg\"]</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /weight · json()[\"kg\"]</code></td><td><code>8</code></td></tr><tr><td><code>Fake scale reads 3<br>GET /weight · json()[\"kg\"]</code></td><td><code>3</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Hà kiểm tra phần mềm cân tại trạm tái chế. Cô muốn thử số đo giả mà không đổi thiết bị đang dùng. Sau bài kiểm, quầy phải đọc lại số đo ban đầu.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API trong main.py. Điền ba kết quả theo thứ tự vào danh sách mà predict() trả về.</li><li>Mỗi nhóm bắt đầu với ứng dụng mới. Các dòng trong cùng nhóm chạy nối tiếp.</li><li>Ghi số kg trong JSON sau mỗi lần đọc.</li></ul><pre><code>1. client.get(\"/weight\").json()[\"kg\"]\n\n2. app.dependency_overrides[scale] = lambda: 3\nclient.get(\"/weight\").json()[\"kg\"]\n\n3. app.dependency_overrides[scale] = lambda: 3\napp.dependency_overrides.clear()\nclient.get(\"/weight\").json()[\"kg\"]</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /weight · json()[\"kg\"]</code></td><td><code>8</code></td></tr><tr><td><code>Cân giả báo 3<br>GET /weight · json()[\"kg\"]</code></td><td><code>3</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Follow the dictionary changes.|||Theo dõi thay đổi trong từ điển.",
-        "Read the last part of each call to see what to record.|||Đọc phần cuối mỗi lời gọi để biết cần ghi mã HTTP hay một giá trị trong câu trả lời."
+        "Trace changes to dependency_overrides before each call.|||Bạn theo các thay đổi trong dependency_overrides trước mỗi lượt đọc.",
+        "Find the callable used as the lookup key.|||Bạn xem FastAPI dùng hàm nào làm khóa khi tìm bản thay thế."
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends\n\ndef scale():\n    return 8\n\n@app.get(\"/weight\")\ndef weight(n=Depends(scale)):\n    return {\"kg\": n}\n\n\ndef predict():\n    return [8, 3, 8]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The exact function is the key. Clearing overrides restores the real scale.</p>",
-      "solutionExplanationHtmlVi": "<p>Khóa là chính hàm đã dùng. Xóa ghi đè thì trở lại cân thật.</p>",
+      "solutionExplanationHtml": "<p>The first call reads 8. The override gives 3 on the second. Clearing it before the last call restores 8.</p>\n<p>A leftover override can make the next test report a faulty scale.</p>\n<p>Clean up overrides even when a test fails.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu scale trả 8. Lượt hai dùng hàm thay thế nên nhận 3. Lượt cuối xóa ghi đè trước khi gọi nên lại nhận 8.</p>\n<p>Nếu Hà quên dọn ghi đè, bài kiểm tiếp theo có thể báo sai cân dù thiết bị vẫn ổn.</p>\n<p>Bạn nên dọn phần thay thế ngay cả khi bài kiểm thất bại.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "The override replaces the callable.|||Ghi đè thay hàm được gọi."
+          "loi": "You expect registration to freeze the function. FastAPI checks overrides per call.|||Bạn nghĩ thay hàm không tác động đường đã đăng ký. FastAPI tra ghi đè mỗi lượt."
         },
         {
-          "loi": "Clear restores the original.|||Xóa ghi đè khôi phục hàm gốc."
+          "loi": "You expect clear to remove the original. It removes the override only.|||Bạn nghĩ clear xóa luôn hàm gốc. Nó chỉ xóa bản thay thế."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A garden allows two entries per badge. The gate should remember each badge separately.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write a callable class <code>Limit(maximum)</code>. Use one instance <code>gate = Limit(2)</code> through Depends in <code>enter</code> at <code>POST /enter</code>. Require <code>X-Card</code>. Return 200 <code>{\"left\":…}</code> with remaining entries for that card, then 429 <code>{\"detail\":\"full\"}</code>. Missing header gets 422.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then send <code>POST /enter</code> with <code>X-Card: A</code> twice for 200 and left 1 then 0.</li>\n</ul>",
-      "problemHtmlVi": "<p>Vườn hoa cho mỗi thẻ vào hai lần. Cổng cần nhớ riêng từng thẻ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết lớp gọi được <code>Limit(maximum)</code>. Dùng một đối tượng <code>gate = Limit(2)</code> qua Depends trong <code>enter</code> ở <code>POST /enter</code>. Bắt buộc có <code>X-Card</code>. Trả 200 <code>{\"left\":…}</code> với số lượt còn lại của thẻ, hết lượt trả 429 <code>{\"detail\":\"full\"}</code>. Thiếu header nhận 422.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi gửi <code>POST /enter</code> với <code>X-Card: A</code> hai lần để thấy 200 cùng left lần lượt là 1 và 0.</li>\n</ul>",
+      "problemHtml": "<p>Van sells garden passes. Each card allows two entries. The gate must show the balance separately for each visitor.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write callable class Limit(maximum).</li><li>Use a single gate = Limit(2) through Depends in enter at POST /enter.</li><li>Require X-Card or return 422.</li><li>Return 200 with {\"left\":…} for the card's remaining entries.</li><li>Exhausted cards get 429 with {\"detail\":\"full\"}.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /enter {\"X-Card\":\"A\"}</code></td><td><code>200 · {\"left\":1}</code></td></tr><tr><td><code>Second swipe<br>POST /enter {\"X-Card\":\"A\"}</code></td><td><code>200 · {\"left\":0}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then send <code>POST /enter</code> with <code>X-Card: A</code> twice for 200 and left 1 then 0.</p>",
+      "problemHtmlVi": "<p>Vân bán vé vào vườn hoa. Mỗi thẻ cho phép hai lượt, nhưng khách đi cùng nhau có thẻ riêng. Vân muốn cổng báo số lượt còn lại sau mỗi lần quẹt.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết lớp gọi được Limit(maximum).</li><li>Dùng một đối tượng gate = Limit(2) qua Depends trong enter ở POST /enter.</li><li>Bắt buộc có X-Card, thiếu nhận 422.</li><li>Trả 200 với {\"left\":…} là số lượt còn lại của thẻ.</li><li>Hết lượt nhận 429 với {\"detail\":\"full\"}.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /enter {\"X-Card\":\"A\"}</code></td><td><code>200 · {\"left\":1}</code></td></tr><tr><td><code>Quẹt lần hai<br>POST /enter {\"X-Card\":\"A\"}</code></td><td><code>200 · {\"left\":0}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi gửi <code>POST /enter</code> với <code>X-Card: A</code> hai lần để thấy 200 cùng left lần lượt là 1 và 0.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Store the counters on the instance.|||Lưu bộ đếm trên đối tượng.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Decide how long counters live and who owns them.|||Bạn xem bộ đếm nên sống bao lâu và thuộc về ai.",
+        "Separate setup from the per-call check.|||Bạn tách cấu hình khi tạo đối tượng khỏi phép kiểm khi gọi nó."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, Header, HTTPException\n\nclass Limit:\n    def __init__(self, maximum):\n        self.maximum = maximum\n        self.used = {}\n\n    def __call__(self, x_card: str = Header()):\n        used = self.used.get(x_card, 0)\n        if used >= self.maximum:\n            raise HTTPException(429, \"full\")\n        self.used[x_card] = used + 1\n        return self.maximum - used - 1\n\ngate = Limit(2)\n\n@app.post(\"/enter\")\ndef enter(left=Depends(gate)):\n    return {\"left\": left}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The same callable serves successive requests. Its counters belong to this process alone.</p>",
-      "solutionExplanationHtmlVi": "<p>Cùng một đối tượng xử lý nhiều lượt. Bộ đếm chỉ thuộc tiến trình này.</p>",
+      "solutionExplanationHtml": "<p>FastAPI calls gate like a function. It reads the card, checks usage and increments its own count. The third attempt gets 429.</p>\n<p>A shared counter can block a second visitor before their first entry.</p>\n<p>In-memory counters belong to one process. Several servers need shared storage.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI gọi đối tượng gate như một hàm. Nó đọc thẻ từ header, kiểm lượt đã dùng rồi tăng bộ đếm riêng. Lượt thứ ba nhận 429.</p>\n<p>Nếu dùng một bộ đếm chung, người thứ hai có thể bị chặn dù chưa quẹt thẻ lần nào.</p>\n<p>Bạn nên nhớ bộ đếm trong bộ nhớ chỉ thuộc một tiến trình. Nhiều máy cần kho chung.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -234,10 +234,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Count per card.|||Đếm riêng từng thẻ."
+          "loi": "You count all entries because there is one gate. Each card has its own limit.|||Bạn cộng mọi lượt vì chỉ có một cổng. Mỗi thẻ có hạn mức riêng."
         },
         {
-          "loi": "Reject the third entry.|||Từ chối lượt thứ ba."
+          "loi": "You block only after exceeding two. The third attempt must fail before incrementing.|||Bạn chặn khi đã vượt hai lượt. Lượt thứ ba phải bị chặn trước khi tăng."
         }
       ],
       "glossaryJson": []
@@ -254,8 +254,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A night shift opens a telescope once and closes it when the server stops. Observe the log across two visits.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use FastAPI lifespan to append open on startup and close on shutdown. <code>view()</code> at <code>GET /sky</code> appends view and returns 200 <code>{\"ready\":true}</code>. Keep the list <code>log</code>.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /sky</code> and expect 200 with <code>{\"ready\":true}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Ca đêm mở kính thiên văn một lần và đóng khi máy chủ dừng. Theo dõi nhật ký qua hai lượt xem.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng lifespan của FastAPI để ghi open khi khởi động và close khi dừng. <code>view()</code> ở <code>GET /sky</code> ghi view và trả 200 <code>{\"ready\":true}</code>. Giữ danh sách <code>log</code>.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /sky</code> và xem mã 200 cùng nội dung <code>{\"ready\":true}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Hien runs an observatory at night. The telescope should open once at startup and close after the last visitor. She needs a log of two visits.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Use lifespan to log open at startup and close at shutdown.</li><li>Write view() at GET /sky to log view.</li><li>Return 200 with {\"ready\":true}.</li><li>Keep log across visits.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /sky</code></td><td><code>200 · {\"ready\":true}</code></td></tr><tr><td><code>GET /sky × 2</code></td><td><code>200 × 2 · log = [\"open\",\"view\",\"view\",\"close\"]</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /sky</code> and expect 200 with <code>{\"ready\":true}</code>.</p>",
+      "problemHtmlVi": "<p>Hiền trực đài quan sát vào ban đêm. Kính thiên văn cần mở một lần khi ca bắt đầu và đóng sau khi khách cuối cùng rời đi. Hiền muốn xem nhật ký qua hai lượt khách.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Dùng lifespan để ghi open lúc khởi động và close khi dừng.</li><li>Viết view() ở GET /sky để ghi view.</li><li>Trả 200 với {\"ready\":true}.</li><li>Giữ danh sách log để kiểm qua nhiều lượt.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /sky</code></td><td><code>200 · {\"ready\":true}</code></td></tr><tr><td><code>GET /sky × 2</code></td><td><code>200 × 2 · log = [\"open\",\"view\",\"view\",\"close\"]</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /sky</code> và xem mã 200 cùng nội dung <code>{\"ready\":true}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -267,8 +267,8 @@
         }
       ],
       "hintsJson": [
-        "Test startup and shutdown with a TestClient context.|||Thử khởi động và dừng bằng khối with TestClient.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Separate application events from request events.|||Bạn xem sự kiện nào thuộc cả ứng dụng và sự kiện nào thuộc từng lượt.",
+        "Find what runs before and after the lifespan yield.|||Bạn tìm phần chạy trước và sau yield của lifespan."
       ],
       "starterCodeJson": [
         {
@@ -284,8 +284,8 @@
           "code": "from contextlib import asynccontextmanager\nfrom fastapi import FastAPI\n\nlog = []\n\n@asynccontextmanager\nasync def life(app):\n    log.append(\"open\")\n    try:\n        yield\n    finally:\n        log.append(\"close\")\n\napp = FastAPI(lifespan=life)\n\n@app.get(\"/sky\")\ndef view():\n    log.append(\"view\")\n    return {\"ready\": True}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Lifespan wraps the whole serving period. A request dependency would open the instrument for every visitor.</p>",
-      "solutionExplanationHtmlVi": "<p>Lifespan bao trùm cả thời gian phục vụ. Dependency theo yêu cầu sẽ mở kính cho từng khách.</p>",
+      "solutionExplanationHtml": "<p>Lifespan covers the serving period. Startup logs open, each view logs a visit and shutdown logs close.</p>\n<p>Opening per request would cycle the telescope between visitors.</p>\n<p>Use the TestClient context to exercise startup and shutdown.</p>",
+      "solutionExplanationHtmlVi": "<p>Lifespan quản lý thời gian ứng dụng phục vụ. Khi khởi động, nó ghi open. Mỗi view ghi một lượt, rồi lúc dừng ứng dụng mới ghi close.</p>\n<p>Nếu mở kính trong từng yêu cầu, Hiền sẽ thấy máy đóng mở liên tục giữa hai lượt khách.</p>\n<p>Bạn nên dùng khối with của TestClient để thử cả khởi động lẫn dừng.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -347,10 +347,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Attach lifespan to the app.|||Gắn lifespan vào ứng dụng."
+          "loi": "You define lifecycle code and expect automatic discovery. Attach it to the app.|||Bạn viết hàm vòng đời rồi nghĩ FastAPI tự tìm thấy. App cần được gắn hàm đó."
         },
         {
-          "loi": "Close on shutdown.|||Đóng khi máy chủ dừng."
+          "loi": "You close after a visit. The telescope still serves later visitors.|||Bạn ghi close ngay sau lượt xem. Kính còn phục vụ khách sau."
         }
       ],
       "glossaryJson": []
@@ -367,8 +367,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>The pool closes at hour 18. The test sets the clock to 19 but the pool still looks open. Repair the injection.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use <code>clock</code> through Depends in <code>pool</code> at <code>GET /pool</code>. Return 200 <code>{\"open\":true}</code> before 18 and false from 18 onward. Keep the supplied default clock and support overrides.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /pool</code> and expect 200 with <code>{\"open\":true}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Hồ bơi đóng lúc 18 giờ. Bài kiểm đặt đồng hồ thành 19 mà hồ vẫn báo mở. Sửa cách nhận giờ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng <code>clock</code> qua Depends trong <code>pool</code> ở <code>GET /pool</code>. Trả 200 <code>{\"open\":true}</code> trước 18 giờ, từ 18 giờ trở đi trả false. Giữ đồng hồ mặc định và cho phép ghi đè.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /pool</code> và xem mã 200 cùng nội dung <code>{\"open\":true}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Nam tests pool closing time. His fake clock says 19 but the display still shows open. He needs to test without waiting until evening.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Keep the default clock and inject it with Depends in pool at GET /pool.</li><li>Before 18 return 200 with {\"open\":true}.</li><li>From 18 return 200 with {\"open\":false}.</li><li>Allow tests to override clock.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /pool</code></td><td><code>200 · {\"open\":true}</code></td></tr><tr><td><code>Clock set to 19<br>GET /pool</code></td><td><code>200 · {\"open\":false}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /pool</code> and expect 200 with <code>{\"open\":true}</code>.</p>",
+      "problemHtmlVi": "<p>Nam kiểm tra giờ đóng cửa hồ bơi. Anh đặt đồng hồ giả thành 19 giờ nhưng màn hình vẫn báo mở. Nam muốn bài kiểm đổi được giờ mà không phải chờ tới tối.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Giữ clock mặc định và nhận nó qua Depends trong pool ở GET /pool.</li><li>Trước 18 giờ trả 200 với {\"open\":true}.</li><li>Từ 18 giờ trở đi trả 200 với {\"open\":false}.</li><li>Cho phép bài kiểm thay clock.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /pool</code></td><td><code>200 · {\"open\":true}</code></td></tr><tr><td><code>Giờ giả 19<br>GET /pool</code></td><td><code>200 · {\"open\":false}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /pool</code> và xem mã 200 cùng nội dung <code>{\"open\":true}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -380,8 +380,8 @@
         }
       ],
       "hintsJson": [
-        "Give Depends the clock function.|||Truyền hàm clock cho Depends.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Find whether the clock runs at import or on request.|||Bạn xem đồng hồ được đọc lúc nạp tệp hay lúc có khách.",
+        "Check whether FastAPI can replace clock before calling it.|||Bạn xem FastAPI có cơ hội thay hàm clock trước khi gọi không."
       ],
       "starterCodeJson": [
         {
@@ -397,8 +397,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends\n\ndef clock():\n    return 12\n\n@app.get(\"/pool\")\ndef pool(hour=Depends(clock)):\n    return {\"open\": hour < 18}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>FastAPI looks up overrides when it resolves a dependency. Calling the clock at import freezes the time.</p>",
-      "solutionExplanationHtmlVi": "<p>FastAPI tìm hàm ghi đè khi giải dependency. Gọi đồng hồ lúc nạp tệp sẽ cố định giờ.</p>",
+      "solutionExplanationHtml": "<p>FastAPI resolves clock through Depends. Pool compares the supplied hour with 18. A test can replace the clock.</p>\n<p>The old default calls clock at definition time and keeps noon. Changing the fake clock has no effect.</p>\n<p>Test just before and exactly at closing time.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI tìm clock qua Depends, cơ chế cấp giá trị cho hàm. Pool nhận giờ của lượt hiện tại rồi so với 18. Bài kiểm có thể thay nguồn giờ.</p>\n<p>Bản cũ gọi clock lúc khai hàm nên giữ nguyên 12 giờ. Nam đổi đồng hồ giả vẫn thấy hồ mở.</p>\n<p>Bạn nên thử ngay trước và đúng giờ đóng cửa để bắt lỗi lệch một giờ.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -460,10 +460,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "A direct call bypasses overrides.|||Gọi trực tiếp bỏ qua ghi đè."
+          "loi": "You call clock in the default. Python evaluates it once.|||Bạn gọi clock trong giá trị mặc định vì nghĩ mỗi lượt sẽ gọi lại. Python tính mặc định một lần."
         },
         {
-          "loi": "At 18 the pool is closed.|||Đúng 18 giờ hồ đã đóng."
+          "loi": "You allow 18 because it is not later. The pool closes at 18.|||Bạn cho phép đúng 18 giờ vì chưa qua giờ đóng. Hồ đóng từ 18 giờ."
         }
       ],
       "glossaryJson": []

@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A stall uses an integer scale and a short note. Predict the status of three weigh-ins.</p><pre><code>client.post(\"/weight\", json={\"grams\":True,\"note\":None}).status_code\nclient.post(\"/weight\", json={\"grams\":1}).status_code\nclient.post(\"/weight\", json={\"grams\":\"2\",\"note\":\"\"}).status_code</code></pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Leave the API as it is. In <code>predict()</code> return a list of 3 values, in this order. Each call starts with a fresh app.</li>\n  <li>The grader shows your answer and the real result side by side.</li>\n</ul>",
-      "problemHtmlVi": "<p>Quầy hàng dùng cân theo đơn vị nguyên và một ô ghi chú. Đoán mã HTTP của ba lần cân.</p><pre><code>client.post(\"/weight\", json={\"grams\":True,\"note\":None}).status_code\nclient.post(\"/weight\", json={\"grams\":1}).status_code\nclient.post(\"/weight\", json={\"grams\":\"2\",\"note\":\"\"}).status_code</code></pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách gồm 3 giá trị theo thứ tự dưới đây. Mỗi lần gọi bắt đầu với ứng dụng mới.</li>\n  <li>Máy chấm hiện lần lượt dự đoán của bạn và kết quả gọi API thật.</li>\n</ul>",
+      "problemHtml": "<p>Nam weighs goods and adds notes. A new scale sometimes sends a boolean as the weight. She wants to know which calls pass.</p><h4>Requirements</h4><ul><li>Leave the API in main.py intact. Return the three results in order as a list from predict().</li><li>Each group starts with a fresh app. Run the lines within a group in order.</li><li>Record each HTTP status. Distinguish missing note, null and empty text.</li></ul><pre><code>1. client.post(\"/weight\", json={\"grams\":True,\"note\":None}).status_code\n\n2. client.post(\"/weight\", json={\"grams\":1}).status_code\n\n3. client.post(\"/weight\", json={\"grams\":\"2\",\"note\":\"\"}).status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /weight {\"grams\":true,\"note\":null}</code></td><td><code>200</code></td></tr><tr><td><code>POST /weight {\"grams\":1}</code></td><td><code>422</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Bà Năm cân hàng rồi ghi chú mỗi lượt bán. Máy cân mới gửi cả giá trị đúng sai vào ô khối lượng. Bà muốn biết máy chủ nhận những lượt nào.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API trong main.py. Điền ba kết quả theo thứ tự vào danh sách mà predict() trả về.</li><li>Mỗi nhóm bắt đầu với ứng dụng mới. Các dòng trong cùng nhóm chạy nối tiếp.</li><li>Ghi mã HTTP cho từng lượt cân. Phân biệt note bị thiếu, null và chuỗi rỗng.</li></ul><pre><code>1. client.post(\"/weight\", json={\"grams\":True,\"note\":None}).status_code\n\n2. client.post(\"/weight\", json={\"grams\":1}).status_code\n\n3. client.post(\"/weight\", json={\"grams\":\"2\",\"note\":\"\"}).status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /weight {\"grams\":true,\"note\":null}</code></td><td><code>200</code></td></tr><tr><td><code>POST /weight {\"grams\":1}</code></td><td><code>422</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Check the default separately from the type.|||Xét mặc định riêng với kiểu.",
-        "Read the last part of each call to see what to record.|||Đọc phần cuối mỗi lời gọi để biết cần ghi mã HTTP hay một giá trị trong câu trả lời."
+        "Check grams first, then whether note is present.|||Bạn xét grams trước rồi kiểm sự có mặt của note.",
+        "Check how plain int handles True.|||Bạn xem kiểu int thường đổi True thế nào."
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nclass Weight(BaseModel):\n    grams: int\n    note: str | None\n\n@app.post(\"/weight\")\ndef weigh(form: Weight):\n    return form\n\n\ndef predict():\n    return [200, 422, 200]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>True becomes 1 and the numeric string becomes 2. Note must be present but can be null.</p>",
-      "solutionExplanationHtmlVi": "<p>True thành 1 và chuỗi ghi số thành 2. Ghi chú phải có mặt nhưng được nhận null.</p>",
+      "solutionExplanationHtml": "<p>The first call turns True into 1 and accepts null, giving 200. Missing note gives 422. The last parses 2 and accepts empty text, giving 200.</p>\n<p>A boolean can quietly become one gram in Nam's records.</p>\n<p>Ask which types the scale sends before allowing conversion.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt đầu đổi True thành 1, nhận note null và trả 200. Lượt hai thiếu note nên nhận 422. Lượt cuối đổi chữ 2 thành số và nhận chuỗi rỗng, trả 200.</p>\n<p>Nếu bà Năm tin kiểu nguyên chặn cờ đúng sai, sổ sẽ ghi một gam cho lần cân lỗi.</p>\n<p>Bạn nên hỏi thiết bị gửi những kiểu nào trước khi chọn phép đổi tự động.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Plain int accepts True.|||int thường nhận True."
+          "loi": "You expect True to fail. Plain int accepts it.|||Bạn đoán True bị từ chối. Int thường nhận giá trị này."
         },
         {
-          "loi": "Nullable does not mean omittable.|||Nhận null chưa có nghĩa là được bỏ qua."
+          "loi": "You omit note because it accepts null. It is still required.|||Bạn bỏ note vì nó nhận null. Trường này vẫn bắt buộc."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A gallery sends visitors a link and a limited number of invitations.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>invite</code> for <code>POST /invite</code>. Accept <code>url</code> as an HTTP or HTTPS URL and <code>copies</code> as a strict integer from 1 to 4. Return 200 <code>{\"copies\":…}</code> or 422.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>POST /invite {\"url\":\"https://art.example\",\"copies\":4}</code> and expect 200 with <code>{\"copies\":4}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Phòng tranh gửi khách liên kết và số lời mời có giới hạn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết <code>invite</code> cho <code>POST /invite</code>. Nhận <code>url</code> dạng HTTP hoặc HTTPS và <code>copies</code> là số nguyên nghiêm ngặt từ 1 đến 4. Trả 200 <code>{\"copies\":…}</code> hoặc 422.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /invite {\"url\":\"https://art.example\",\"copies\":4}</code> và xem mã 200 cùng nội dung <code>{\"copies\":4}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Oanh sends gallery invitations. An old form accepts file links and counts as text. She needs web links and reliable quantities.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write invite for POST /invite.</li><li>Accept an HTTP or HTTPS url.</li><li>Require integer copies from 1 to 4, rejecting strings and booleans.</li><li>Return 200 with {\"copies\":…} or 422.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /invite {\"url\":\"https://art.example\",\"copies\":4}</code></td><td><code>200 · {\"copies\":4}</code></td></tr><tr><td><code>POST /invite {\"url\":\"ftp://art.example\",\"copies\":1}</code></td><td><code>422 · [\"body.url\"]</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>POST /invite {\"url\":\"https://art.example\",\"copies\":4}</code> and expect 200 with <code>{\"copies\":4}</code>.</p>",
+      "problemHtmlVi": "<p>Oanh gửi lời mời khai mạc cho khách. Một biểu mẫu cũ nhận cả đường dẫn tải tệp và số bản in dưới dạng chữ. Oanh cần liên kết mở được bằng trình duyệt và số lượng rõ ràng.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết invite cho POST /invite.</li><li>Nhận url dạng HTTP hoặc HTTPS.</li><li>Nhận copies nguyên từ 1 đến 4, từ chối chuỗi số và boolean.</li><li>Trả 200 với {\"copies\":…} hoặc 422 nếu sai.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /invite {\"url\":\"https://art.example\",\"copies\":4}</code></td><td><code>200 · {\"copies\":4}</code></td></tr><tr><td><code>POST /invite {\"url\":\"ftp://art.example\",\"copies\":1}</code></td><td><code>422 · [\"body.url\"]</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /invite {\"url\":\"https://art.example\",\"copies\":4}</code> và xem mã 200 cùng nội dung <code>{\"copies\":4}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Look for built-in types before adding a validator.|||Tìm kiểu có sẵn trước khi viết validator.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Look for built-in types for links and counts.|||Bạn tìm kiểu dữ liệu có sẵn cho địa chỉ và số lượng.",
+        "Try a boolean instead of a count.|||Bạn thử một cờ đúng sai thay cho số bản."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom pydantic import BaseModel, HttpUrl, StrictInt, Field\n\nclass Invite(BaseModel):\n    url: HttpUrl\n    copies: StrictInt = Field(ge=1, le=4)\n\n@app.post(\"/invite\")\ndef invite(form: Invite):\n    return {\"copies\": form.copies}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>StrictInt prevents coercion. HttpUrl checks the shape and scheme, not whether a site responds.</p>",
-      "solutionExplanationHtmlVi": "<p>StrictInt ngăn tự đổi kiểu. HttpUrl kiểm hình dạng và giao thức, còn trang có trả lời hay không là chuyện khác.</p>",
+      "solutionExplanationHtml": "<p>FastAPI checks the URL and count in the model. Invite returns the count when both pass.</p>\n<p>Plain int can turn true into one copy. A checkbox could trigger an unwanted print.</p>\n<p>A valid link may still be offline. This check only covers its form.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI kiểm URL và số bản qua model. Khi giao thức và số lượng hợp lệ, invite trả số bản đã nhận.</p>\n<p>Nếu dùng int thường, giá trị true thành một bản. Oanh có thể in nhầm từ một ô đánh dấu.</p>\n<p>Bạn nên phân biệt địa chỉ hợp lệ với trang đang hoạt động. Phép kiểm này chỉ xét dạng địa chỉ.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -214,10 +214,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Reject booleans and numeric strings.|||Từ chối giá trị đúng sai và chuỗi số."
+          "loi": "You accept arbitrary text. Unknown schemes must fail early.|||Bạn nhận chuỗi bất kỳ vì trình duyệt sẽ xử lý. Giao thức lạ phải bị chặn sớm."
         },
         {
-          "loi": "Restrict the URL scheme.|||Giới hạn giao thức của URL."
+          "loi": "You treat text 2 as a number. Strict integers reject strings.|||Bạn coi chữ 2 như số 2. Kiểu nghiêm ngặt từ chối chuỗi."
         }
       ],
       "glossaryJson": []
@@ -234,8 +234,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>An observatory records a reading with a globally unique code and a local time. The night team needs the offset.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>record</code> for <code>POST /observations</code> with <code>id</code> as UUID and <code>seen</code> as a datetime with a zone. Return 200 with canonical id and integer <code>offsetMinutes</code>. Bad input gets 422.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>POST /observations {\"id\":\"12345678123456781234567812345678\",\"seen\":\"2026-06-01T03:00:00+07:00\"}</code> and expect 200 with <code>{\"id\":\"12345678-1234-5678-1234-567812345678\",\"offsetMinutes\":420}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Đài quan sát ghi số đo với mã duy nhất và giờ địa phương. Ca đêm cần biết độ lệch múi giờ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết <code>record</code> cho <code>POST /observations</code> với <code>id</code> kiểu UUID và <code>seen</code> là thời điểm có múi giờ. Trả 200 với id chuẩn và số nguyên <code>offsetMinutes</code>. Sai nhận 422.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /observations {\"id\":\"12345678123456781234567812345678\",\"seen\":\"2026-06-01T03:00:00+07:00\"}</code> và xem mã 200 cùng nội dung <code>{\"id\":\"12345678-1234-5678-1234-567812345678\",\"offsetMinutes\":420}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Ha combines logs from observatories in different zones. The same local hour can mean different instants. She needs a standard ID and a signed offset.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write record for POST /observations.</li><li>Accept UUID id and zoned time seen.</li><li>Return 200 with {\"id\":…,\"offsetMinutes\":…}, using a canonical UUID and signed UTC offset in minutes.</li><li>Bad input gets 422.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /observations {\"id\":\"12345678123456781234567812345678\",\"seen\":\"2026-06-01T03:00:00+07:00\"}</code></td><td><code>200 · {\"id\":\"12345678-1234-5678-1234-567812345678\",\"offsetMinutes\":420}</code></td></tr><tr><td><code>POST /observations {\"id\":\"12345678123456781234567812345678\",\"seen\":\"2026-06-01T03:00:00-03:30\"}</code></td><td><code>200 · {\"id\":\"12345678-1234-5678-1234-567812345678\",\"offsetMinutes\":-210}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>POST /observations {\"id\":\"12345678123456781234567812345678\",\"seen\":\"2026-06-01T03:00:00+07:00\"}</code> and expect 200 with <code>{\"id\":\"12345678-1234-5678-1234-567812345678\",\"offsetMinutes\":420}</code>.</p>",
+      "problemHtmlVi": "<p>Hạ nhận dữ liệu từ các đài quan sát ở nhiều múi giờ. Cùng một giờ trên đồng hồ có thể chỉ hai thời điểm khác nhau. Hạ cần mã chuẩn và độ lệch có dấu để ghép sổ.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết record cho POST /observations.</li><li>Nhận id kiểu UUID và seen có múi giờ.</li><li>Trả 200 với {\"id\":…,\"offsetMinutes\":…}, dùng UUID chuẩn và số phút lệch UTC có dấu.</li><li>Sai dữ liệu nhận 422.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /observations {\"id\":\"12345678123456781234567812345678\",\"seen\":\"2026-06-01T03:00:00+07:00\"}</code></td><td><code>200 · {\"id\":\"12345678-1234-5678-1234-567812345678\",\"offsetMinutes\":420}</code></td></tr><tr><td><code>POST /observations {\"id\":\"12345678123456781234567812345678\",\"seen\":\"2026-06-01T03:00:00-03:30\"}</code></td><td><code>200 · {\"id\":\"12345678-1234-5678-1234-567812345678\",\"offsetMinutes\":-210}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /observations {\"id\":\"12345678123456781234567812345678\",\"seen\":\"2026-06-01T03:00:00+07:00\"}</code> và xem mã 200 cùng nội dung <code>{\"id\":\"12345678-1234-5678-1234-567812345678\",\"offsetMinutes\":420}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -247,8 +247,8 @@
         }
       ],
       "hintsJson": [
-        "Use AwareDatetime and UUID.|||Dùng AwareDatetime và UUID.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Find a type that keeps the zone.|||Bạn xem kiểu nào giữ thông tin múi giờ.",
+        "Try an offset west of UTC.|||Bạn thử tính độ lệch của một nơi ở phía tây giờ UTC."
       ],
       "starterCodeJson": [
         {
@@ -264,8 +264,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom uuid import UUID\nfrom pydantic import BaseModel, AwareDatetime\n\nclass Observation(BaseModel):\n    id: UUID\n    seen: AwareDatetime\n\n@app.post(\"/observations\")\ndef record(form: Observation):\n    return {\"id\": form.id, \"offsetMinutes\": int(form.seen.utcoffset().total_seconds() / 60)}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The offset includes its sign. A plain datetime would also accept a time with no zone.</p>",
-      "solutionExplanationHtmlVi": "<p>Độ lệch có cả dấu. datetime thường còn nhận cả thời điểm thiếu múi giờ.</p>",
+      "solutionExplanationHtml": "<p>The model parses a UUID and a zoned time. Record converts the signed offset to minutes and returns a hyphenated ID.</p>\n<p>Using seconds within a day turns negative offsets positive. Ha would align readings at the wrong hour.</p>\n<p>Test a half-hour offset to catch whole-hour rounding.</p>",
+      "solutionExplanationHtmlVi": "<p>Model đọc UUID và thời điểm có múi giờ. Record đổi độ lệch thành phút, giữ dấu âm, rồi trả mã chuẩn có dấu gạch nối.</p>\n<p>Nếu lấy phần giây trong ngày, độ lệch âm sẽ thành số dương. Hạ sẽ ghép số đo sai giờ.</p>\n<p>Bạn nên thử múi lệch nửa giờ để phát hiện phép tính chỉ giữ giờ nguyên.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -317,10 +317,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Require the time zone.|||Bắt buộc có múi giờ."
+          "loi": "You use text for seen. Text does not require a zone.|||Bạn dùng chuỗi cho seen vì đã có ngày giờ. Chuỗi không bắt buộc múi giờ."
         },
         {
-          "loi": "Use total seconds for negative offsets.|||Dùng tổng số giây để xử lý độ lệch âm."
+          "loi": "You use the seconds part as a total. It omits signed days.|||Bạn lấy phần giây vì tưởng đó là tổng. Phần này bỏ qua số ngày có dấu."
         }
       ],
       "glossaryJson": []
@@ -337,8 +337,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A theatre pickup app reports both ticket and name errors when the customer chose only one method. Fix the union.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Keep <code>pickup</code> for <code>POST /pickup</code>. Use a discriminated union on <code>by</code>. Accept <code>{\"by\":\"ticket\",\"number\":…}</code> with positive integer number or <code>{\"by\":\"name\",\"name\":…}</code> with nonempty name. Return 200 <code>{\"by\":…}</code>. Bad data gets 422 for the selected branch only.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>POST /pickup {\"by\":\"name\",\"name\":\"Ha\"}</code> and expect 200 with <code>{\"by\":\"name\"}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Ứng dụng nhận vé báo lỗi cả mã vé lẫn tên dù khách chỉ chọn một cách. Sửa kiểu hợp.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ <code>pickup</code> ở <code>POST /pickup</code>. Dùng union có nhãn <code>by</code>. Nhận <code>{\"by\":\"ticket\",\"number\":…}</code> với số nguyên dương hoặc <code>{\"by\":\"name\",\"name\":…}</code> với tên khác rỗng. Trả 200 <code>{\"by\":…}</code>. Sai nhận 422 chỉ cho nhánh được chọn.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /pickup {\"by\":\"name\",\"name\":\"Ha\"}</code> và xem mã 200 cùng nội dung <code>{\"by\":\"name\"}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Le hands out theatre tickets. A visitor chooses a ticket number but gets a name error too. The screen should follow the chosen method.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Fix pickup at POST /pickup.</li><li>Use a union tagged by by.</li><li>Accept {\"by\":\"ticket\",\"number\":…} with a positive integer.</li><li>Alternatively accept {\"by\":\"name\",\"name\":…} with a nonempty name.</li><li>Return 200 with {\"by\":…}.</li><li>Invalid input gets 422 for the selected branch. Unknown tags also get 422.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /pickup {\"by\":\"name\",\"name\":\"Ha\"}</code></td><td><code>200 · {\"by\":\"name\"}</code></td></tr><tr><td><code>POST /pickup {\"by\":\"ticket\",\"number\":2}</code></td><td><code>200 · {\"by\":\"ticket\"}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>POST /pickup {\"by\":\"name\",\"name\":\"Ha\"}</code> and expect 200 with <code>{\"by\":\"name\"}</code>.</p>",
+      "problemHtmlVi": "<p>Lệ nhận khách đến lấy vé ở nhà hát. Khách chọn nhận theo số vé nhưng khi nhập sai lại bị hỏi cả tên. Lệ muốn màn hình chỉ dẫn đúng cách khách đã chọn.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Sửa pickup ở POST /pickup.</li><li>Dùng union có nhãn by để chọn mẫu.</li><li>Nhận {\"by\":\"ticket\",\"number\":…} với số nguyên dương.</li><li>Hoặc nhận {\"by\":\"name\",\"name\":…} với tên khác rỗng.</li><li>Trả 200 với {\"by\":…}.</li><li>Sai nhận 422 chỉ cho nhánh được chọn. Nhãn lạ cũng nhận 422.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /pickup {\"by\":\"name\",\"name\":\"Ha\"}</code></td><td><code>200 · {\"by\":\"name\"}</code></td></tr><tr><td><code>POST /pickup {\"by\":\"ticket\",\"number\":2}</code></td><td><code>200 · {\"by\":\"ticket\"}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /pickup {\"by\":\"name\",\"name\":\"Ha\"}</code> và xem mã 200 cùng nội dung <code>{\"by\":\"name\"}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -350,8 +350,8 @@
         }
       ],
       "hintsJson": [
-        "Put the discriminator on the body.|||Đặt nhãn phân biệt trên phần thân.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Find the field that identifies the choice.|||Bạn tìm trường cho biết khách chọn cách nào.",
+        "Check whether Pydantic selects one model or tries both.|||Bạn xem Pydantic chọn một model hay thử cả hai."
       ],
       "starterCodeJson": [
         {
@@ -367,8 +367,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom typing import Literal\nfrom fastapi import Body\nfrom pydantic import BaseModel, Field\n\nclass Ticket(BaseModel):\n    by: Literal[\"ticket\"]\n    number: int = Field(gt=0)\n\nclass Name(BaseModel):\n    by: Literal[\"name\"]\n    name: str = Field(min_length=1)\n\n@app.post(\"/pickup\")\ndef pickup(form: Ticket | Name = Body(discriminator=\"by\")):\n    return {\"by\": form.by}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The tag selects a single model, so errors point only to that choice.</p>",
-      "solutionExplanationHtmlVi": "<p>Nhãn chọn một model duy nhất, nên lỗi chỉ trỏ tới lựa chọn đó.</p>",
+      "solutionExplanationHtml": "<p>FastAPI reads by to select one model from the union of possible forms. Pickup returns the tag after validation.</p>\n<p>The old union tries both forms. A zero ticket number also produces an irrelevant name error.</p>\n<p>Test unknown tags and missing fields within each branch.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI đọc nhãn by để chọn một trong hai model của union, kiểu cho phép nhiều dạng. Pickup trả nhãn nếu nhánh đó hợp lệ.</p>\n<p>Bản cũ thử cả hai mẫu. Khách nhập số 0 thấy thêm lỗi tên dù quầy không cần tên.</p>\n<p>Bạn nên thử nhãn lạ và trường thiếu trong từng nhánh.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -430,10 +430,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "A plain union tries both branches.|||Union thường thử cả hai nhánh."
+          "loi": "You expect Literal to select the branch. A plain union still tries each type.|||Bạn nghĩ Literal tự chọn nhánh. Union thường vẫn thử từng kiểu."
         },
         {
-          "loi": "Keep positive numbers.|||Chỉ nhận số dương."
+          "loi": "You accept zero as an integer. Ticket numbers must be positive.|||Bạn nhận số 0 vì là số nguyên. Vé phải có số dương."
         }
       ],
       "glossaryJson": []

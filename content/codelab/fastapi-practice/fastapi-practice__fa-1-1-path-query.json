@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>The cinema adds a page for free seats. Predict the status before the staff move any routes.</p><pre><code>client.get(\"/seats/free\").status_code\nclient.get(\"/seats/3\").status_code\nclient.get(\"/seats/3?row=A&amp;roe=B\").status_code</code></pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Leave the API as it is. In <code>predict()</code> return a list of 3 values, in this order. Each call starts with a fresh app.</li>\n  <li>The grader shows your answer and the real result side by side.</li>\n</ul>",
-      "problemHtmlVi": "<p>Rạp phim thêm trang xem ghế trống. Đoán mã HTTP trước khi nhân viên đổi thứ tự khai báo.</p><pre><code>client.get(\"/seats/free\").status_code\nclient.get(\"/seats/3\").status_code\nclient.get(\"/seats/3?row=A&amp;roe=B\").status_code</code></pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách gồm 3 giá trị theo thứ tự dưới đây. Mỗi lần gọi bắt đầu với ứng dụng mới.</li>\n  <li>Máy chấm hiện lần lượt dự đoán của bạn và kết quả gọi API thật.</li>\n</ul>",
+      "problemHtml": "<p>Lan manages cinema seats. The new free-seat page fails at the till. She gives you three lookups to trace.</p><h4>Requirements</h4><ul><li>Leave the API in main.py intact. Return the three results in order as a list from predict().</li><li>Each group starts with a fresh app. Run the lines within a group in order.</li><li>Record each HTTP status. Notice row and roe in the last call.</li></ul><pre><code>1. client.get(\"/seats/free\").status_code\n\n2. client.get(\"/seats/3\").status_code\n\n3. client.get(\"/seats/3?row=A&amp;roe=B\").status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /seats/free</code></td><td><code>422</code></td></tr><tr><td><code>GET /seats/3</code></td><td><code>422</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Lan quản lý sơ đồ ghế của một rạp phim. Nhóm bán vé vừa thêm trang ghế trống nhưng máy tại quầy báo lỗi. Lan đưa bạn ba lượt tra để tìm chỗ lệch.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API trong main.py. Điền ba kết quả theo thứ tự vào danh sách mà predict() trả về.</li><li>Mỗi nhóm bắt đầu với ứng dụng mới. Các dòng trong cùng nhóm chạy nối tiếp.</li><li>Ghi mã HTTP cho từng lượt tra. Chú ý tên row và roe ở lượt cuối.</li></ul><pre><code>1. client.get(\"/seats/free\").status_code\n\n2. client.get(\"/seats/3\").status_code\n\n3. client.get(\"/seats/3?row=A&amp;roe=B\").status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /seats/free</code></td><td><code>422</code></td></tr><tr><td><code>GET /seats/3</code></td><td><code>422</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "The router chooses before it checks the integer.|||Router chọn đường trước khi kiểm số nguyên.",
-        "Read the last part of each call to see what to record.|||Đọc phần cuối mỗi lời gọi để biết cần ghi mã HTTP hay một giá trị trong câu trả lời."
+        "Follow the routes from the top before checking seat and row.|||Bạn dò đường từ trên xuống rồi mới kiểm seat và row.",
+        "Check whether row has a default.|||Bạn xem row có giá trị mặc định không."
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/seats/{seat}\")\ndef seat_info(seat: int, row: str | None):\n    return {\"seat\": seat, \"row\": row}\n\n@app.get(\"/seats/free\")\ndef free():\n    return [1, 2]\n\n\ndef predict():\n    return [422, 422, 200]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The first route catches free. Row is required. The misspelled extra parameter is ignored.</p>",
-      "solutionExplanationHtmlVi": "<p>Đường đầu bắt cả chữ free. row là bắt buộc. Tham số thừa viết sai chính tả bị bỏ qua.</p>",
+      "solutionExplanationHtml": "<p>Free matches the seat route but fails parsing with 422. Seat 3 lacks row and gets 422. The last call has row, ignores roe and gets 200.</p>\n<p>Changing the seat type alone still leaves Lan without the list. The broad route takes the request first.</p>\n<p>Test a fixed path whenever you add it next to a route with a variable.</p>",
+      "solutionExplanationHtmlVi": "<p>Free lọt vào đường ghế nhưng sai kiểu nên nhận 422. Ghế 3 thiếu row cũng nhận 422. Lượt cuối có row hợp lệ, FastAPI bỏ qua roe và trả 200.</p>\n<p>Nếu bạn chỉ sửa kiểu seat, Lan vẫn không thấy danh sách ghế trống. Đường tổng quát đã nhận yêu cầu trước.</p>\n<p>Bạn nên thử đường cố định ngay khi thêm nó cạnh đường có biến.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "The first matching route wins.|||Đường khớp đầu tiên được chọn."
+          "loi": "You expect the more specific path to win. Declaration order matters.|||Bạn tưởng free được ưu tiên vì cụ thể hơn. Thứ tự khai báo quyết định."
         },
         {
-          "loi": "A nullable type needs a default to allow omission.|||Muốn bỏ qua tham số thì phải có mặc định."
+          "loi": "You omit row because it allows None. It still needs a default.|||Bạn thấy None nên bỏ row. Tham số vẫn bắt buộc khi thiếu mặc định."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>At a skating hall the clerk checks how many keys to issue for a group.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>keys(zone, count)</code> for <code>GET /lockers/{zone}</code>. Require <code>zone</code> from 1 to 4 and query <code>count</code> from 1 to 6, both integers. Default count is 1. Return 200 <code>{\"zone\":zone,\"count\":count}</code>. Bad values get 422.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /lockers/2</code> and expect 200 with <code>{\"zone\":2,\"count\":1}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Ở sân trượt, nhân viên kiểm tra số chìa khóa tủ cần phát cho một nhóm khách.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết <code>keys(zone, count)</code> cho <code>GET /lockers/{zone}</code>. Số nguyên <code>zone</code> từ 1 đến 4, số nguyên <code>count</code> trong truy vấn từ 1 đến 6, mặc định 1. Trả 200 <code>{\"zone\":zone,\"count\":count}</code>. Sai nhận 422.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /lockers/2</code> và xem mã 200 cùng nội dung <code>{\"zone\":2,\"count\":1}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Phuc hands out locker keys at a skating hall. Most guests come alone, but groups may need six keys. He needs immediate feedback on bad numbers.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write keys(zone, count) for GET /lockers/{zone}.</li><li>Accept integer zone from 1 to 4 in the path.</li><li>Read integer count from the query, 1 to 6, default 1.</li><li>Return 200 with {\"zone\":zone,\"count\":count}.</li><li>Invalid values get 422.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /lockers/2</code></td><td><code>200 · {\"zone\":2,\"count\":1}</code></td></tr><tr><td><code>GET /lockers/4?count=6</code></td><td><code>200 · {\"zone\":4,\"count\":6}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /lockers/2</code> and expect 200 with <code>{\"zone\":2,\"count\":1}</code>.</p>",
+      "problemHtmlVi": "<p>Phúc phát chìa khóa cho khách ở sân trượt. Khách thường đi một mình nhưng có nhóm cần sáu chìa. Phúc muốn máy báo ngay khi nhập nhầm khu hay số lượng.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết keys(zone, count) cho GET /lockers/{zone}.</li><li>Nhận zone nguyên từ 1 đến 4 trên đường dẫn.</li><li>Đọc count nguyên từ query, từ 1 đến 6, mặc định 1.</li><li>Trả 200 với {\"zone\":zone,\"count\":count}.</li><li>Sai giá trị thì trả 422.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /lockers/2</code></td><td><code>200 · {\"zone\":2,\"count\":1}</code></td></tr><tr><td><code>GET /lockers/4?count=6</code></td><td><code>200 · {\"zone\":4,\"count\":6}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /lockers/2</code> và xem mã 200 cùng nội dung <code>{\"zone\":2,\"count\":1}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Use Path for the zone and Query for the count.|||Dùng Path cho khu và Query cho số chìa.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Find the two numbers in the address.|||Bạn tìm hai nơi chứa số trong địa chỉ.",
+        "Check which number can be omitted and which belongs to the path.|||Bạn xem số nào có thể bỏ qua và số nào nằm trong đường dẫn."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Path, Query\n\n@app.get(\"/lockers/{zone}\")\ndef keys(zone: int = Path(ge=1, le=4), count: int = Query(1, ge=1, le=6)):\n    return {\"zone\": zone, \"count\": count}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The two bounds are inclusive. FastAPI reports bad path and query values together.</p>",
-      "solutionExplanationHtmlVi": "<p>Hai đầu khoảng đều được nhận. FastAPI báo cùng lúc lỗi ở đường dẫn và truy vấn.</p>",
+      "solutionExplanationHtml": "<p>FastAPI reads zone from the path and count from the query. It checks both ranges before calling keys. Missing count means one key.</p>\n<p>Without a zone limit the screen confirms a locker in a zone that does not exist.</p>\n<p>Try both numbers wrong at once so staff can fix both in one go.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI lấy zone từ đường dẫn và count từ query sau dấu hỏi. Nó kiểm cả hai khoảng rồi gọi keys. Khách không ghi số lượng nhận một chìa.</p>\n<p>Nếu bỏ giới hạn khu, Phúc sẽ tìm tủ ở khu không tồn tại. Màn hình vẫn báo thành công.</p>\n<p>Bạn nên thử cả hai số sai cùng lúc để xem nhân viên có sửa được trong một lượt không.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -224,10 +224,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Check both fields.|||Kiểm cả hai trường."
+          "loi": "You rely on integer parsing. Zone 5 is still an integer.|||Bạn nghĩ kiểu nguyên đã đủ. Khu 5 vẫn là số nguyên."
         },
         {
-          "loi": "The default is one key.|||Mặc định phát một chìa."
+          "loi": "You default to a group size. A lone visitor needs one key.|||Bạn chọn mặc định theo nhóm. Khách đi một mình cần một chìa."
         }
       ],
       "glossaryJson": []
@@ -244,8 +244,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>The lighthouse keeper filters the log by day and duty. The radio app repeats a key for several duties.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>report</code> for <code>GET /posts/{code}</code>. Code is L plus two digits. Require query <code>day</code> as a date YYYY-MM-DD. Accept repeated <code>duty</code> values watch or repair, default empty list. Query <code>urgent</code> is boolean, default false. Return 200 with these four fields, 422 for invalid input.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /posts/L03?day=2026-04-02</code> and expect 200 with <code>{\"code\":\"L03\",\"day\":\"2026-04-02\",\"duty\":[],\"urgent\":false}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Người gác đèn biển lọc sổ theo ngày và nhiệm vụ. Ứng dụng bộ đàm gửi lặp tên tham số khi chọn nhiều việc.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết <code>report</code> cho <code>GET /posts/{code}</code>. Mã gồm L và hai chữ số. Truy vấn bắt buộc có ngày <code>day</code> dạng YYYY-MM-DD. Cho phép lặp <code>duty</code> với giá trị watch hoặc repair, mặc định danh sách rỗng. <code>urgent</code> là kiểu đúng sai, mặc định false. Trả 200 với bốn trường đó, sai nhận 422.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /posts/L03?day=2026-04-02</code> và xem mã 200 cùng nội dung <code>{\"code\":\"L03\",\"day\":\"2026-04-02\",\"duty\":[],\"urgent\":false}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Huy keeps a lighthouse log. One shift may include both watching and repairs. His radio sends each duty separately.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write report for GET /posts/{code}. Use L and two digits.</li><li>Require a query day in YYYY-MM-DD format.</li><li>Accept repeated duty values watch or repair, defaulting to an empty list.</li><li>Read boolean urgent, default false.</li><li>Return 200 with {\"code\":…,\"day\":…,\"duty\":[…],\"urgent\":…}.</li><li>Invalid input gets 422.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /posts/L03?day=2026-04-02</code></td><td><code>200 · {\"code\":\"L03\",\"day\":\"2026-04-02\",\"duty\":[],\"urgent\":false}</code></td></tr><tr><td><code>GET /posts/L40?day=2026-04-03&amp;duty=repair&amp;duty=watch&amp;urgent=yes</code></td><td><code>200 · {\"code\":\"L40\",\"day\":\"2026-04-03\",\"duty\":[\"repair\",\"watch\"],\"urgent\":true}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /posts/L03?day=2026-04-02</code> and expect 200 with <code>{\"code\":\"L03\",\"day\":\"2026-04-02\",\"duty\":[],\"urgent\":false}</code>.</p>",
+      "problemHtmlVi": "<p>Huy trực đèn biển và ghi việc vào sổ theo ngày. Một ca có thể vừa quan sát vừa sửa đèn. Máy bộ đàm gửi mỗi nhiệm vụ thành một mục riêng nên Huy cần giữ đủ các mục.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết report cho GET /posts/{code}. Mã gồm L và hai chữ số.</li><li>Trong query, bắt buộc có day dạng YYYY-MM-DD.</li><li>Nhận duty lặp lại với giá trị watch hoặc repair. Nếu thiếu thì dùng danh sách rỗng.</li><li>Nhận urgent kiểu boolean, mặc định false.</li><li>Trả 200 với {\"code\":…,\"day\":…,\"duty\":[…],\"urgent\":…}.</li><li>Sai dữ liệu thì trả 422.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /posts/L03?day=2026-04-02</code></td><td><code>200 · {\"code\":\"L03\",\"day\":\"2026-04-02\",\"duty\":[],\"urgent\":false}</code></td></tr><tr><td><code>GET /posts/L40?day=2026-04-03&amp;duty=repair&amp;duty=watch&amp;urgent=yes</code></td><td><code>200 · {\"code\":\"L40\",\"day\":\"2026-04-03\",\"duty\":[\"repair\",\"watch\"],\"urgent\":true}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /posts/L03?day=2026-04-02</code> và xem mã 200 cùng nội dung <code>{\"code\":\"L03\",\"day\":\"2026-04-02\",\"duty\":[],\"urgent\":false}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -257,8 +257,8 @@
         }
       ],
       "hintsJson": [
-        "Declare the list as a query parameter.|||Khai báo danh sách là tham số truy vấn.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Separate the station code from the query filters.|||Bạn tách mã trạm khỏi các bộ lọc sau dấu hỏi.",
+        "Find a type that keeps repeated keys.|||Bạn tìm kiểu giữ được nhiều giá trị của cùng tên."
       ],
       "starterCodeJson": [
         {
@@ -274,8 +274,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom datetime import date\nfrom enum import StrEnum\nfrom fastapi import Path, Query\n\nclass Duty(StrEnum):\n    watch = \"watch\"\n    repair = \"repair\"\n\n@app.get(\"/posts/{code}\")\ndef report(day: date, code: str = Path(pattern=r\"^L[0-9]{2}$\"),\n           duty: list[Duty] = Query(default_factory=list), urgent: bool = False):\n    return {\"code\": code, \"day\": day, \"duty\": duty, \"urgent\": urgent}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Query keeps repeated values in order. The date and boolean are converted before the handler runs.</p>",
-      "solutionExplanationHtmlVi": "<p>Query giữ thứ tự các giá trị lặp. Ngày và giá trị đúng sai được đổi kiểu trước khi vào hàm.</p>",
+      "solutionExplanationHtml": "<p>FastAPI checks the code, parses the day and duties, and converts yes to true. It returns the date as text and keeps duty order.</p>\n<p>A single string can lose a duty. The next shift may think only repairs took place.</p>\n<p>Test an impossible date and a short code as well as a valid shift.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI kiểm mẫu mã rồi đọc ngày, danh sách nhiệm vụ và cờ khẩn. Nó đổi yes thành true và trả ngày dạng chữ cùng các nhiệm vụ theo thứ tự gửi.</p>\n<p>Nếu duty chỉ là chuỗi, Huy có thể mất một việc trong ca. Người bàn giao sẽ tưởng ca đó chỉ sửa đèn.</p>\n<p>Bạn nên thử ngày không tồn tại và mã thiếu chữ số bên cạnh ca hợp lệ.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -337,10 +337,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "A list needs Query.|||Danh sách trong truy vấn cần Query."
+          "loi": "You expect a list to come from the query automatically. Declare its source.|||Bạn nghĩ danh sách tự lấy từ query. FastAPI cần biết nguồn của danh sách."
         },
         {
-          "loi": "Limit the duty names.|||Giới hạn tên nhiệm vụ."
+          "loi": "You allow arbitrary duties. The screen knows only two names.|||Bạn dùng chuỗi tự do cho nhiệm vụ. Màn hình chỉ hiểu hai tên đã thống nhất."
         }
       ],
       "glossaryJson": []
@@ -357,8 +357,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A volunteer types <code>flor</code> instead of <code>floor</code> and gets every book. Make the search reject unknown query keys.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Keep <code>shelf</code> for <code>GET /shelf</code>. The sole query <code>floor</code> is an optional integer from 1 to 3. Return 200 <code>{\"floor\":null}</code> when omitted or the supplied number. Reject unknown keys and invalid values with 422.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /shelf</code> and expect 200 with <code>{\"floor\":null}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Tình nguyện viên gõ <code>flor</code> thay vì <code>floor</code> và nhận cả kho sách. Sửa để bộ lọc từ chối tên truy vấn lạ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ <code>shelf</code> cho <code>GET /shelf</code>. Truy vấn chỉ có <code>floor</code>, số nguyên từ 1 đến 3, được bỏ qua. Trả 200 <code>{\"floor\":null}</code> nếu thiếu, có thì trả số đã gửi. Tên lạ hoặc giá trị sai nhận 422.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /shelf</code> và xem mã 200 cùng nội dung <code>{\"floor\":null}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Lien counts books by floor. She types flor instead of floor and gets the whole library. The successful reply nearly leads to a wrong count.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Keep shelf at GET /shelf.</li><li>Accept only an optional integer query floor from 1 to 3.</li><li>Return 200 with {\"floor\":null} when omitted or {\"floor\":2} for floor 2.</li><li>Reject unknown keys and invalid values with 422.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /shelf</code></td><td><code>200 · {\"floor\":null}</code></td></tr><tr><td><code>GET /shelf?floor=2</code></td><td><code>200 · {\"floor\":2}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /shelf</code> and expect 200 with <code>{\"floor\":null}</code>.</p>",
+      "problemHtmlVi": "<p>Liên kiểm kê sách theo tầng. Cô gõ flor thay cho floor và nhận danh sách cả thư viện. Màn hình vẫn báo thành công nên cô suýt đếm nhầm số sách ở tầng hai.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Giữ shelf ở GET /shelf.</li><li>Truy vấn chỉ nhận floor, số nguyên từ 1 đến 3, được bỏ qua.</li><li>Trả 200 với {\"floor\":null} nếu thiếu hoặc {\"floor\":2} khi chọn tầng 2.</li><li>Từ chối tên lạ và giá trị sai bằng 422.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /shelf</code></td><td><code>200 · {\"floor\":null}</code></td></tr><tr><td><code>GET /shelf?floor=2</code></td><td><code>200 · {\"floor\":2}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /shelf</code> và xem mã 200 cùng nội dung <code>{\"floor\":null}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -370,8 +370,8 @@
         }
       ],
       "hintsJson": [
-        "Use a query model with extra forbidden.|||Dùng model cho truy vấn và cấm trường thừa.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Look for how the filter handles unknown names.|||Bạn xem bộ lọc xử lý tên lạ ở đâu.",
+        "Check the query model's extra-field policy.|||Bạn kiểm cấu hình trường thừa của model truy vấn."
       ],
       "starterCodeJson": [
         {
@@ -387,8 +387,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Query\nfrom pydantic import BaseModel, Field, ConfigDict\n\nclass Filter(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    floor: int | None = Field(None, ge=1, le=3)\n\n@app.get(\"/shelf\")\ndef shelf(filters: Filter = Query()):\n    return {\"floor\": filters.floor}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The query model sees all keys and rejects the typo before the search.</p>",
-      "solutionExplanationHtmlVi": "<p>Model truy vấn nhìn thấy mọi tên và chặn lỗi gõ trước khi tìm sách.</p>",
+      "solutionExplanationHtml": "<p>FastAPI passes query keys to Filter. It allows an omitted floor but rejects unknown names. Shelf runs only on valid input.</p>\n<p>The old code ignores flor and gives Lien an unfiltered result. A spelling error becomes a stock error.</p>\n<p>Ask clients before tightening accepted keys. Older apps may send extra parameters.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI đưa các tham số sau dấu hỏi vào Filter. Model cho phép thiếu floor nhưng từ chối tên lạ. Shelf chỉ chạy khi dữ liệu hợp lệ.</p>\n<p>Bản cũ bỏ qua flor nên Liên nhận kết quả giống khi không lọc. Lỗi chính tả biến thành lỗi kiểm kê.</p>\n<p>Bạn nên hỏi bên dùng API trước khi siết tên trường. Một ứng dụng cũ có thể đang gửi thêm tham số.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -450,10 +450,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Ignoring extra keys hides typos.|||Bỏ qua tên lạ sẽ che mất lỗi gõ."
+          "loi": "You expect unknown fields to fail. Models ignore them by default.|||Bạn cho rằng trường lạ luôn bị chặn. Mặc định model bỏ qua chúng."
         },
         {
-          "loi": "None needs a default.|||Muốn bỏ qua thì cần mặc định."
+          "loi": "You think allowing None makes floor optional. It still needs a default.|||Bạn nghĩ kiểu nhận None cho phép bỏ qua. Floor còn cần mặc định."
         }
       ],
       "glossaryJson": []

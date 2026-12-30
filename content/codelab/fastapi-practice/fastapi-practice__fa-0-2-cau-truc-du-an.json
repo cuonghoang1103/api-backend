@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A museum guide reports a broken link. Trace the router to see which address the app serves.</p><pre><code>client.get(\"/map\").status_code\nclient.get(\"/art/map\").status_code\nclient.get(\"/art/art/map\").status_code</code></pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Leave the API as it is. In <code>predict()</code> return a list of 3 values, in this order. Each call starts with a fresh app.</li>\n  <li>The grader shows your answer and the real result side by side.</li>\n</ul>",
-      "problemHtmlVi": "<p>Hướng dẫn viên bảo tàng báo liên kết hỏng. Theo dấu router để tìm địa chỉ ứng dụng thực sự phục vụ.</p><pre><code>client.get(\"/map\").status_code\nclient.get(\"/art/map\").status_code\nclient.get(\"/art/art/map\").status_code</code></pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách gồm 3 giá trị theo thứ tự dưới đây. Mỗi lần gọi bắt đầu với ứng dụng mới.</li>\n  <li>Máy chấm hiện lần lượt dự đoán của bạn và kết quả gọi API thật.</li>\n</ul>",
+      "problemHtml": "<p>Ha guides visitors through a museum. After the map moved to its own router, the link on tickets gave 404. She needs the working address for the printer.</p><h4>Requirements</h4><ul><li>Leave the API in main.py intact. Return the three results in order as a list from predict().</li><li>Each group starts with a fresh app. Run the lines within a group in order.</li><li>Record the HTTP status for each map address.</li></ul><pre><code>1. client.get(\"/map\").status_code\n\n2. client.get(\"/art/map\").status_code\n\n3. client.get(\"/art/art/map\").status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /map</code></td><td><code>404</code></td></tr><tr><td><code>GET /art/map</code></td><td><code>404</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Hà dẫn khách đi xem tranh ở bảo tàng. Sau khi nhóm kỹ thuật tách bản đồ thành router riêng, mã trên vé dẫn tới trang 404. Hà cần tìm địa chỉ đang hoạt động để báo người in vé.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API trong main.py. Điền ba kết quả theo thứ tự vào danh sách mà predict() trả về.</li><li>Mỗi nhóm bắt đầu với ứng dụng mới. Các dòng trong cùng nhóm chạy nối tiếp.</li><li>Ghi mã HTTP khi mở lần lượt ba địa chỉ bản đồ.</li></ul><pre><code>1. client.get(\"/map\").status_code\n\n2. client.get(\"/art/map\").status_code\n\n3. client.get(\"/art/art/map\").status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /map</code></td><td><code>404</code></td></tr><tr><td><code>GET /art/map</code></td><td><code>404</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Start at include_router and work inward.|||Bắt đầu từ include_router rồi lần vào trong.",
-        "Read the last part of each call to see what to record.|||Đọc phần cuối mỗi lời gọi để biết cần ghi mã HTTP hay một giá trị trong câu trả lời."
+        "Start at include_router, then follow the router to layout.|||Bạn lần từ include_router vào router rồi tới đường của layout.",
+        "Count how many times the prefix /art is added.|||Bạn đếm số lần tiền tố /art được ghép vào địa chỉ."
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import APIRouter\n\nrooms = APIRouter(prefix=\"/art\")\n\n@rooms.get(\"/map\")\ndef layout():\n    return {\"floor\": 2}\n\napp.include_router(rooms, prefix=\"/art\")\n\n\ndef predict():\n    return [404, 404, 200]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The outer prefix comes first, then the router prefix, then the path.</p>",
-      "solutionExplanationHtmlVi": "<p>Tiền tố ngoài đứng trước, kế đến tiền tố của router, cuối cùng mới tới đường của hàm.</p>",
+      "solutionExplanationHtml": "<p>GET /map misses both prefixes and gets 404. GET /art/map still misses one and gets 404. GET /art/art/map matches and returns 200.</p>\n<p>The developer expected one prefix to replace the other. FastAPI joins both, so old tickets lead nowhere.</p>\n<p>Before printing new tickets, ask if the old link can stay. OpenAPI paths show the final address.</p>",
+      "solutionExplanationHtmlVi": "<p>GET /map thiếu cả hai tiền tố nên nhận 404. GET /art/map vẫn thiếu một lần /art nên cũng nhận 404. GET /art/art/map khớp đủ và trả 200.</p>\n<p>Người tách mã tưởng hai chỗ khai tiền tố sẽ thay nhau. FastAPI ghép cả hai nên khách cầm vé cũ không mở được bản đồ.</p>\n<p>Trước khi in lại vé, bạn nên bàn với nhóm xem có thể giữ địa chỉ cũ không. Kiểm tra danh sách paths trong OpenAPI sẽ thấy đường cuối cùng.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Both prefixes count.|||Cả hai tiền tố đều được ghép vào."
+          "loi": "You read only the decorator on layout. The router adds a prefix.|||Bạn chỉ đọc dòng trên layout nên chọn /map. Router còn thêm tiền tố."
         },
         {
-          "loi": "A router needs to be included.|||Router phải được gắn vào ứng dụng."
+          "loi": "You expect duplicate prefixes to collapse. FastAPI keeps both.|||Bạn nghĩ hai tiền tố giống nhau sẽ gộp lại. FastAPI giữ cả hai."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>An assistant is adding a bread menu. The owner wants its own section in the docs.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use <code>APIRouter</code> with prefix <code>/bread</code> and tag <code>menu</code>. Include it in app. Write <code>daily()</code> for <code>GET /bread/daily</code> returning 200 <code>{\"loaves\":12}</code>.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /bread/daily</code> and expect 200 with <code>{\"loaves\":12}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Nhân viên tiệm bánh thêm thực đơn bánh mì. Chủ tiệm muốn phần này có mục riêng trong tài liệu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Tạo <code>APIRouter</code> có tiền tố <code>/bread</code> và thẻ <code>menu</code>. Gắn vào app. Viết <code>daily()</code> cho <code>GET /bread/daily</code> trả 200 <code>{\"loaves\":12}</code>.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /bread/daily</code> và xem mã 200 cùng nội dung <code>{\"loaves\":12}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Dung counts loaves each morning. Staff need the count on a tablet. The shop also sells drinks, so bread needs its own group in the docs.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Create an APIRouter with prefix /bread and tag menu.</li><li>Include it in app.</li><li>Write daily() for GET /bread/daily.</li><li>Return 200 with {\"loaves\":12}. The bare /daily path should get 404.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /bread/daily</code></td><td><code>200 · {\"loaves\":12}</code></td></tr><tr><td><code>GET /daily</code></td><td><code>404 · {\"detail\":\"Not Found\"}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /bread/daily</code> and expect 200 with <code>{\"loaves\":12}</code>.</p>",
+      "problemHtmlVi": "<p>Sáng nào Dung cũng đếm số ổ bánh trước khi mở cửa. Cô muốn nhân viên tra được số bánh trên máy tính bảng. Tiệm còn bán đồ uống nên mục bánh mì cần có tiêu đề riêng trong tài liệu.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Tạo APIRouter, nhóm đường có tiền tố /bread và thẻ menu.</li><li>Gắn router vào app.</li><li>Viết daily() cho GET /bread/daily.</li><li>Trả 200 với {\"loaves\":12}. Đường /daily riêng lẻ phải nhận 404.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /bread/daily</code></td><td><code>200 · {\"loaves\":12}</code></td></tr><tr><td><code>GET /daily</code></td><td><code>404 · {\"detail\":\"Not Found\"}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /bread/daily</code> và xem mã 200 cùng nội dung <code>{\"loaves\":12}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Add the tag on the router or the operation.|||Gắn thẻ ở router hoặc trên từng thao tác.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Look for a place to group related routes.|||Bạn tìm chỗ gom các đường cùng chủ đề.",
+        "Check the group prefix and the step that attaches it to the app.|||Bạn kiểm cả tiền tố của nhóm và thao tác đưa nhóm vào app."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import APIRouter\n\nrouter = APIRouter(prefix=\"/bread\", tags=[\"menu\"])\n\n@router.get(\"/daily\")\ndef daily():\n    return {\"loaves\": 12}\n\napp.include_router(router)\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The router collects routes. include_router adds them to the app with their metadata.</p>",
-      "solutionExplanationHtmlVi": "<p>Router gom các đường. include_router đưa cả đường lẫn thông tin mô tả vào ứng dụng.</p>",
+      "solutionExplanationHtml": "<p>APIRouter groups routes under /bread. Once attached, GET /bread/daily calls daily and returns 12 loaves. The menu tag groups it in the docs.</p>\n<p>A router on its own loads fine but the tablet gets 404. Dung sees no count even though daily exists.</p>\n<p>Check both the path and tag in OpenAPI. A new tag changes the docs grouping, while a new prefix breaks old links.</p>",
+      "solutionExplanationHtmlVi": "<p>APIRouter gom các đường và thêm tiền tố /bread. Khi app nhận router, GET /bread/daily gọi daily và trả 12 ổ. Thẻ menu giúp nhân viên tìm đường trong /docs.</p>\n<p>Nếu bạn chỉ tạo router, mã vẫn nạp được nhưng máy tính bảng nhận 404. Dung sẽ không thấy số bánh dù hàm daily đã viết xong.</p>\n<p>Bạn nên nhìn cả địa chỉ và thẻ trong OpenAPI. Đổi thẻ chỉ đổi cách nhóm tài liệu, còn đổi tiền tố sẽ làm hỏng liên kết cũ.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "A router alone serves nothing.|||Tạo router thôi thì app chưa biết đường."
+          "loi": "You think declaring a router is enough. The app needs to include it.|||Bạn tưởng khai router là đủ. App cần nhận nhóm đường đó."
         },
         {
-          "loi": "Tags group operations in the docs.|||Thẻ gom các thao tác trong tài liệu."
+          "loi": "You use bread as the tag because it matches the path. Staff look for menu.|||Bạn đặt thẻ bread theo tên đường. Nhân viên đang tìm nhóm menu."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>An takes bookings at a lake. The supplied stock.py lists three boats and fees.py charges 25 per hour. Join them in the route.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Import <code>available</code> and <code>cost(hours)</code> from the supplied files. Write <code>quote(hours)</code> for <code>GET /canoes</code> with required integer query <code>hours</code>. Return 200 <code>{\"available\":3,\"price\":…}</code>. Bad or missing hours get 422.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /canoes?hours=2</code> and expect 200 with <code>{\"available\":3,\"price\":50}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>An nhận đặt xuồng ở bến hồ. Tệp stock.py có sẵn ghi ba xuồng, fees.py tính giá 25 mỗi giờ. Ghép hai phần trong hàm xử lý.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Nhập <code>available</code> và <code>cost(hours)</code> từ hai tệp cho sẵn. Viết <code>quote(hours)</code> cho <code>GET /canoes</code>, bắt buộc có số nguyên <code>hours</code> trong truy vấn. Trả 200 <code>{\"available\":3,\"price\":…}</code>. Thiếu hoặc sai kiểu nhận 422.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /canoes?hours=2</code> và xem mã 200 cùng nội dung <code>{\"available\":3,\"price\":50}</code>.</li>\n</ul>",
+      "problemHtml": "<p>An takes canoe bookings. Visitors ask how many boats remain and what a few hours cost. Stock is in stock.py and the hourly fee of 25 is in fees.py.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Import available from stock.py and cost(hours) from fees.py.</li><li>Write quote(hours) for GET /canoes.</li><li>Require an integer query hours.</li><li>Return 200 with {\"available\":3,\"price\":…} for the requested hours.</li><li>Missing or invalid hours get 422.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /canoes?hours=2</code></td><td><code>200 · {\"available\":3,\"price\":50}</code></td></tr><tr><td><code>GET /canoes?hours=5</code></td><td><code>200 · {\"available\":3,\"price\":125}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /canoes?hours=2</code> and expect 200 with <code>{\"available\":3,\"price\":50}</code>.</p>",
+      "problemHtmlVi": "<p>An nhận đặt xuồng ở bến hồ. Khách muốn biết còn bao nhiêu chiếc và thuê vài giờ thì hết bao nhiêu tiền. Nhóm kho đã viết stock.py, còn phí 25 mỗi giờ nằm trong fees.py.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Nhập available từ stock.py và cost(hours) từ fees.py.</li><li>Viết quote(hours) cho GET /canoes.</li><li>Đọc hours từ query, bắt buộc là số nguyên.</li><li>Trả 200 với {\"available\":3,\"price\":…} theo số giờ.</li><li>Thiếu hoặc sai kiểu thì trả 422.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /canoes?hours=2</code></td><td><code>200 · {\"available\":3,\"price\":50}</code></td></tr><tr><td><code>GET /canoes?hours=5</code></td><td><code>200 · {\"available\":3,\"price\":125}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /canoes?hours=2</code> và xem mã 200 cùng nội dung <code>{\"available\":3,\"price\":50}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,8 +237,8 @@
         }
       ],
       "hintsJson": [
-        "Import from the smaller modules into main.|||Nhập các phần nhỏ vào main.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Find the existing data and price rule in the two files.|||Bạn tìm dữ liệu có sẵn trong hai tệp trước khi viết đường HTTP.",
+        "Trace the hours into the price function.|||Bạn kiểm xem số giờ đi vào hàm tính tiền từ đâu."
       ],
       "starterCodeJson": [
         {
@@ -254,8 +254,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom stock import available\nfrom fees import cost\n\n@app.get(\"/canoes\")\ndef quote(hours: int):\n    return {\"available\": available, \"price\": cost(hours)}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The price rule can be tested separately. Neither supplied file has to import the HTTP app.</p>",
-      "solutionExplanationHtmlVi": "<p>Bạn có thể thử riêng luật tính giá. Hai tệp được cấp đều không cần nhập ứng dụng HTTP.</p>",
+      "solutionExplanationHtml": "<p>FastAPI reads the integer hours from the query. Quote reads available, calls cost with those hours and returns both values. Two hours cost 50.</p>\n<p>A fixed call with 2 quotes 50 even for five hours. An would have to explain the difference at the dock.</p>\n<p>Keep the price rule in one place. A rate change in fees.py should reach every route.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI lấy hours từ query và kiểm kiểu số nguyên. Quote đọc available từ kho, gọi cost với số giờ vừa nhận rồi trả cả hai giá trị. Hai giờ có giá 50.</p>\n<p>Nếu bạn gọi cost với số 2 cố định, khách thuê năm giờ vẫn được báo giá 50. An sẽ phải giải thích khoản chênh lệch tại bến.</p>\n<p>Bạn nên để luật tính phí ở một nơi. Khi bến đổi giá, người sửa fees.py không cần tìm từng đường HTTP.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -309,10 +309,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Use the requested hours.|||Truyền đúng số giờ khách thuê."
+          "loi": "You reuse the sample hours because the price looks right. Each visitor can choose a different duration.|||Bạn dùng số giờ mẫu vì kết quả đúng. Mỗi khách có thể chọn thời gian khác."
         },
         {
-          "loi": "Keep hours required.|||Số giờ là bắt buộc."
+          "loi": "You default to one hour for convenience. A missing duration must give 422.|||Bạn đặt mặc định một giờ cho tiện. Khách quên gửi giờ cần nhận lỗi 422."
         }
       ],
       "glossaryJson": []
@@ -329,8 +329,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A carpenter sets <code>WOOD_DOCS=0</code>, yet the docs stay open. Fix the switch and keep the status route working.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read <code>WOOD_DOCS</code> at import. Only <code>1</code> enables <code>/docs</code>. Missing or any other value disables it. Keep <code>state()</code> at <code>GET /saw</code> returning 200 <code>{\"ready\":true}</code>.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then set <code>WOOD_DOCS=1</code> before starting and try <code>GET /saw</code> for 200 and <code>{\"ready\":true}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Thợ mộc đặt <code>WOOD_DOCS=0</code> mà trang tài liệu vẫn mở. Sửa công tắc và giữ đường báo tình trạng máy.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Đọc <code>WOOD_DOCS</code> lúc nạp tệp. Chỉ chữ <code>1</code> bật <code>/docs</code>. Thiếu biến hoặc giá trị khác thì tắt. Giữ <code>state()</code> ở <code>GET /saw</code> trả 200 <code>{\"ready\":true}</code>.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi đặt <code>WOOD_DOCS=1</code> trước khi chạy và thử <code>GET /saw</code> để thấy 200 cùng <code>{\"ready\":true}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Son runs a saw at a wood shop. He sets WOOD_DOCS to 0 on a shared machine, yet staff can still open /docs. The status display must work in both modes.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Read WOOD_DOCS at import.</li><li>Enable /docs only for the string 1. Otherwise /docs returns 404.</li><li>Keep state() at GET /saw returning 200 with {\"ready\":true}.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /saw</code></td><td><code>200 · {\"ready\":true}</code></td></tr><tr><td><code>GET /docs</code></td><td><code>404</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then set <code>WOOD_DOCS=1</code> before starting and try <code>GET /saw</code> for 200 and <code>{\"ready\":true}</code>.</p>",
+      "problemHtmlVi": "<p>Sơn phụ trách máy cưa ở xưởng mộc. Anh đặt WOOD_DOCS thành 0 để tắt tài liệu trên máy dùng chung, nhưng nhân viên vẫn mở được /docs. Màn hình báo máy sẵn sàng phải hoạt động ở cả hai chế độ.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Đọc WOOD_DOCS khi nạp main.py.</li><li>Chỉ bật /docs khi giá trị là chuỗi 1. Thiếu biến hoặc giá trị khác thì /docs trả 404.</li><li>Giữ state() ở GET /saw, luôn trả 200 với {\"ready\":true}.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /saw</code></td><td><code>200 · {\"ready\":true}</code></td></tr><tr><td><code>GET /docs</code></td><td><code>404</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi đặt <code>WOOD_DOCS=1</code> trước khi chạy và thử <code>GET /saw</code> để thấy 200 cùng <code>{\"ready\":true}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -342,8 +342,8 @@
         }
       ],
       "hintsJson": [
-        "Compare the text with one exact value.|||So sánh chuỗi với đúng giá trị cần bật.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Check the type of the environment value in Python.|||Bạn xem biến môi trường có kiểu gì khi Python đọc nó.",
+        "Compare a missing value with the strings 0 and 1.|||Bạn thử so sánh giá trị khi thiếu biến, khi có chữ 0 và khi có chữ 1."
       ],
       "starterCodeJson": [
         {
@@ -359,8 +359,8 @@
           "code": "import os\nfrom fastapi import FastAPI\n\nenabled = os.getenv(\"WOOD_DOCS\") == \"1\"\napp = FastAPI(docs_url=\"/docs\" if enabled else None)\n\n@app.get(\"/saw\")\ndef state():\n    return {\"ready\": True}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Environment variables are strings. The app chooses the docs URL when it starts.</p>",
-      "solutionExplanationHtmlVi": "<p>Biến môi trường là chuỗi. Ứng dụng chọn địa chỉ tài liệu khi khởi động.</p>",
+      "solutionExplanationHtml": "<p>At import, the app reads WOOD_DOCS and decides whether to create /docs. Only the string 1 enables it. The saw status stays available.</p>\n<p>The old code converts the string to a boolean. The string 0 is nonempty, so Python treats it as true and leaves the page open.</p>\n<p>After changing a startup setting, reload the app and check both paths. Disabling docs affects the guide itself.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi nạp main.py, ứng dụng đọc WOOD_DOCS rồi quyết định có tạo /docs hay không. Chỉ chuỗi 1 bật trang này. Đường /saw vẫn trả trạng thái máy.</p>\n<p>Bản cũ đổi thẳng chuỗi sang boolean. Chuỗi 0 có một ký tự nên Python coi là đúng, khiến Sơn tưởng đã tắt trang mà thực ra vẫn mở.</p>\n<p>Khi đổi cấu hình lúc khởi động, bạn cần nạp lại ứng dụng rồi thử cả hai đường. Việc tắt tài liệu chỉ ảnh hưởng trang hướng dẫn.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -428,10 +428,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "A nonempty string is truthy even for zero.|||Chuỗi có chữ số 0 vẫn là chuỗi khác rỗng."
+          "loi": "You treat 0 as a false integer. The environment holds a string.|||Bạn hiểu 0 là sai như số nguyên. Biến môi trường chứa chữ 0."
         },
         {
-          "loi": "Missing means off.|||Thiếu biến thì tắt."
+          "loi": "You enable docs by default for testing. The shop wants them off when the setting is absent.|||Bạn bật mặc định để tiện thử máy. Thiếu biến thì xưởng yêu cầu tắt."
         }
       ],
       "glossaryJson": []

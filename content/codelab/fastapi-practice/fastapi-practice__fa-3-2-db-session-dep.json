@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A photo lab lends a key for each request. Predict the log after a success, a refusal and two requests.</p><pre><code>client.get(\"/film/1\")\nlog\nclient.get(\"/film/0\")\nlog\nclient.get(\"/film/0\")\nclient.get(\"/film/1\")\nlog</code></pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Leave the API as it is. In <code>predict()</code> return a list of 3 values, in this order. Each call starts with a fresh app.</li>\n  <li>The grader shows your answer and the real result side by side.</li>\n</ul>",
-      "problemHtmlVi": "<p>Phòng rửa ảnh cho mượn chìa khóa mỗi lượt. Đoán nhật ký sau một lượt thành công, một lượt từ chối và hai lượt liên tiếp.</p><pre><code>client.get(\"/film/1\")\nlog\nclient.get(\"/film/0\")\nlog\nclient.get(\"/film/0\")\nclient.get(\"/film/1\")\nlog</code></pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách gồm 3 giá trị theo thứ tự dưới đây. Mỗi lần gọi bắt đầu với ứng dụng mới.</li>\n  <li>Máy chấm hiện lần lượt dự đoán của bạn và kết quả gọi API thật.</li>\n</ul>",
+      "problemHtml": "<p>Tu lends keys at a photo lab. After several failed lookups, keys run out. He needs to trace each log.</p><h4>Requirements</h4><ul><li>Leave the API in main.py intact. Return the three results in order as a list from predict().</li><li>Each group starts with a fresh app. Run the lines within a group in order.</li><li>Record the full log after each group. The last group contains two calls.</li></ul><pre><code>1. client.get(\"/film/1\")\nlog\n\n2. client.get(\"/film/0\")\nlog\n\n3. client.get(\"/film/0\")\nclient.get(\"/film/1\")\nlog</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /film/1 · log</code></td><td><code>[\"open\",\"close\"]</code></td></tr><tr><td><code>GET /film/0 · log</code></td><td><code>[\"open\"]</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Tú phụ trách phòng rửa ảnh và giao chìa khóa cho mỗi lượt lấy phim. Sau vài lần tra mã lạ, chìa khóa không còn đủ. Tú muốn đọc nhật ký để tìm lượt làm mất chìa.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API trong main.py. Điền ba kết quả theo thứ tự vào danh sách mà predict() trả về.</li><li>Mỗi nhóm bắt đầu với ứng dụng mới. Các dòng trong cùng nhóm chạy nối tiếp.</li><li>Ghi toàn bộ danh sách log sau mỗi nhóm. Nhóm cuối gồm hai lượt gọi.</li></ul><pre><code>1. client.get(\"/film/1\")\nlog\n\n2. client.get(\"/film/0\")\nlog\n\n3. client.get(\"/film/0\")\nclient.get(\"/film/1\")\nlog</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /film/1 · log</code></td><td><code>[\"open\",\"close\"]</code></td></tr><tr><td><code>GET /film/0 · log</code></td><td><code>[\"open\"]</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Look for a finally block.|||Tìm khối finally.",
-        "Read the last part of each call to see what to record.|||Đọc phần cuối mỗi lời gọi để biết cần ghi mã HTTP hay một giá trị trong câu trả lời."
+        "Follow key to yield, read film, then trace what happens on return.|||Bạn theo key tới yield, đọc film rồi quay lại xem key chạy tiếp ở đâu.",
+        "Look for cleanup on failure.|||Bạn tìm chỗ dọn dẹp khi có lỗi."
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, HTTPException\n\nlog = []\n\ndef key():\n    log.append(\"open\")\n    yield 1\n    log.append(\"close\")\n\n@app.get(\"/film/{n}\")\ndef film(n: int, k=Depends(key)):\n    if n == 0:\n        raise HTTPException(404)\n    return k\n\n\ndef predict():\n    return [['open', 'close'], ['open'], ['open', 'open', 'close']]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>An exception is thrown back into yield. The next line is skipped, so the key is lost.</p>",
-      "solutionExplanationHtmlVi": "<p>Lỗi được ném ngược vào yield. Dòng sau bị bỏ qua nên chìa khóa không được trả.</p>",
+      "solutionExplanationHtml": "<p>Call 1 logs open then close. Call 0 logs only open because the error interrupts yield. Calling 0 then 1 logs open, open, close.</p>\n<p>Valid codes return every key. A typo can leave the next customer waiting.</p>\n<p>Try a failure followed by success in the same app.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt 1 ghi open rồi close. Lượt 0 chỉ ghi open vì lỗi ngắt hàm tại yield. Nhóm cuối gọi 0 rồi 1 nên ghi open, open, close.</p>\n<p>Nếu Tú chỉ thử mã đúng, mọi chìa đều được trả. Khi khách gõ nhầm, người sau phải chờ chìa khóa.</p>\n<p>Bạn nên thử một lượt lỗi rồi một lượt thành công trên cùng phiên ứng dụng.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "An error interrupts the generator.|||Lỗi ngắt hàm sinh."
+          "loi": "You expect the line after yield to run. An exception can interrupt it.|||Bạn nghĩ dòng sau yield luôn chạy. Lỗi có thể ngắt nó."
         },
         {
-          "loi": "A normal reply resumes the generator.|||Trả lời bình thường thì hàm sinh chạy tiếp."
+          "loi": "You record only the last call. The log retains earlier entries in the group.|||Bạn chỉ ghi lượt cuối. Nhật ký giữ cả lượt trước trong nhóm."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A lab has one microscope. The next worker must be able to borrow it even after a bad sample.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>borrow()</code> as a yield dependency for <code>sample</code> at <code>GET /samples/{n}</code>. Append open on entry and close on every exit to log. Positive integer n gives 200 <code>{\"sample\":n}</code>, other integers get 404 <code>{\"detail\":\"missing\"}</code>. Bad types get 422.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /samples/2</code> and expect 200 with <code>{\"sample\":2}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Phòng thí nghiệm chỉ có một kính hiển vi. Sau mẫu hỏng, người tiếp theo vẫn phải mượn được kính.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết dependency <code>borrow()</code> dùng yield cho <code>sample</code> ở <code>GET /samples/{n}</code>. Ghi open vào log khi vào và close mỗi khi ra. Số nguyên dương n trả 200 <code>{\"sample\":n}</code>, số nguyên khác nhận 404 <code>{\"detail\":\"missing\"}</code>. Sai kiểu nhận 422.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /samples/2</code> và xem mã 200 cùng nội dung <code>{\"sample\":2}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Bao runs a lab with one microscope. A bad sample lookup left the next worker without it. He needs a record of borrowing and release.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write a yield dependency borrow() for sample at GET /samples/{n}.</li><li>Log open and close even on failure.</li><li>Positive integer n returns 200 with {\"sample\":n}.</li><li>Other integers get 404 with {\"detail\":\"missing\"}. Invalid types get 422.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /samples/2</code></td><td><code>200 · {\"sample\":2} · log = [\"open\",\"close\"]</code></td></tr><tr><td><code>GET /samples/0</code></td><td><code>404 · {\"detail\":\"missing\"} · log = [\"open\",\"close\"]</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /samples/2</code> and expect 200 with <code>{\"sample\":2}</code>.</p>",
+      "problemHtmlVi": "<p>Bảo trực phòng thí nghiệm có một kính hiển vi. Người trước nhập sai mã mẫu rồi đi về, người sau không lấy được kính. Bảo cần ghi nhận cả lúc mượn và trả.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết dependency borrow() dùng yield cho sample ở GET /samples/{n}.</li><li>Ghi open vào log khi vào và close khi ra, kể cả lúc lỗi.</li><li>Số nguyên dương n trả 200 với {\"sample\":n}.</li><li>Số nguyên khác nhận 404 với {\"detail\":\"missing\"}. Sai kiểu nhận 422.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /samples/2</code></td><td><code>200 · {\"sample\":2} · log = [\"open\",\"close\"]</code></td></tr><tr><td><code>GET /samples/0</code></td><td><code>404 · {\"detail\":\"missing\"} · log = [\"open\",\"close\"]</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /samples/2</code> và xem mã 200 cùng nội dung <code>{\"sample\":2}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Put cleanup inside finally.|||Đặt phần dọn dẹp trong finally.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Identify when the microscope is acquired and released.|||Bạn xác định thời điểm nhận và trả kính.",
+        "Find a block that runs even on an exception.|||Bạn tìm khối luôn chạy khi hàm xử lý ném lỗi."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, HTTPException\n\nlog = []\n\ndef borrow():\n    log.append(\"open\")\n    try:\n        yield True\n    finally:\n        log.append(\"close\")\n\n@app.get(\"/samples/{n}\")\ndef sample(n: int, scope=Depends(borrow)):\n    if n <= 0:\n        raise HTTPException(404, \"missing\")\n    return {\"sample\": n}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>FastAPI resumes the dependency on exit. Finally runs even when the route raises.</p>",
-      "solutionExplanationHtmlVi": "<p>FastAPI cho dependency chạy tiếp khi thoát. Finally vẫn chạy khi đường ném lỗi.</p>",
+      "solutionExplanationHtml": "<p>Borrow logs open and yields to sample. On return or failure, finally logs close. The error still reaches FastAPI.</p>\n<p>Closing only on success leaves the microscope busy after a bad sample. The next worker cannot start.</p>\n<p>Count opens and closes after repeated failures.</p>",
+      "solutionExplanationHtmlVi": "<p>Borrow ghi open rồi dùng yield để cấp kính cho sample. Khi hàm kết thúc hoặc ném lỗi, finally ghi close. Lỗi vẫn đi tới FastAPI.</p>\n<p>Nếu chỉ đóng sau lượt thành công, mẫu sai làm kính bị giữ. Người tiếp theo không thể bắt đầu.</p>\n<p>Bạn nên đếm cả lượt mở lẫn đóng sau nhiều lỗi liên tiếp.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -214,10 +214,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Close on errors too.|||Có lỗi vẫn phải đóng."
+          "loi": "You put close after yield. An exception may skip it.|||Bạn đặt close ngay sau yield. Khi lỗi, dòng đó có thể bị bỏ qua."
         },
         {
-          "loi": "Do not swallow the refusal.|||Đừng nuốt lỗi từ chối."
+          "loi": "You swallow the error during cleanup. The caller loses the 404.|||Bạn bắt lỗi để dọn kính rồi bỏ qua. Người gọi sẽ mất câu trả lời 404."
         }
       ],
       "glossaryJson": []
@@ -234,8 +234,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A gallery wants the register closed before the reply leaves. A background task records when the reply has gone.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use <code>register()</code> with yield and function scope in <code>entry</code> at <code>GET /entry</code>. Return 200 <code>{\"ok\":true}</code> and log open, visit, close, sent in that order. Use the supplied background recorder.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /entry</code> and expect 200 with <code>{\"ok\":true}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Phòng tranh muốn đóng sổ trước khi gửi câu trả lời. Tác vụ nền ghi lại lúc câu trả lời đã đi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng <code>register()</code> với yield và phạm vi function trong <code>entry</code> ở <code>GET /entry</code>. Trả 200 <code>{\"ok\":true}</code> và ghi open, visit, close, sent theo thứ tự. Dùng hàm ghi nền có sẵn.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /entry</code> và xem mã 200 cùng nội dung <code>{\"ok\":true}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Dao keeps a gallery register. Confirmation arrives before the book closes. She needs the log to show the correct order.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Use register() with yield and function scope in entry at GET /entry.</li><li>Return 200 with {\"ok\":true}.</li><li>Log open, visit, close, sent in order.</li><li>Use the supplied sent function as a background task.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /entry</code></td><td><code>200 · {\"ok\":true} · log = [\"open\",\"visit\",\"close\",\"sent\"]</code></td></tr><tr><td><code>Second visit<br>GET /entry</code></td><td><code>200 · {\"ok\":true} · log = [\"open\",\"visit\",\"close\",\"sent\",\"open\",\"visit\",\"close\",\"sent\"]</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /entry</code> and expect 200 with <code>{\"ok\":true}</code>.</p>",
+      "problemHtmlVi": "<p>Đào ghi sổ khách vào phòng tranh. Hệ thống gửi xác nhận trước khi sổ được đóng, khiến nhân viên kiểm tra quá sớm. Đào cần thấy đúng thứ tự trong nhật ký.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Dùng register() với yield và phạm vi function trong entry ở GET /entry.</li><li>Trả 200 với {\"ok\":true}.</li><li>Ghi open, visit, close, sent vào log theo thứ tự.</li><li>Dùng hàm sent có sẵn làm tác vụ nền.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /entry</code></td><td><code>200 · {\"ok\":true} · log = [\"open\",\"visit\",\"close\",\"sent\"]</code></td></tr><tr><td><code>Lượt thứ hai<br>GET /entry</code></td><td><code>200 · {\"ok\":true} · log = [\"open\",\"visit\",\"close\",\"sent\",\"open\",\"visit\",\"close\",\"sent\"]</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /entry</code> và xem mã 200 cùng nội dung <code>{\"ok\":true}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -247,8 +247,8 @@
         }
       ],
       "hintsJson": [
-        "Set scope on Depends.|||Đặt scope trên Depends.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Locate handler completion and response delivery.|||Bạn tìm lúc hàm xử lý kết thúc và lúc câu trả lời được gửi.",
+        "Check how dependency scope controls cleanup.|||Bạn xem phạm vi của dependency quyết định lúc đóng sổ thế nào."
       ],
       "starterCodeJson": [
         {
@@ -264,8 +264,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, BackgroundTasks\n\nlog = []\n\ndef sent():\n    log.append(\"sent\")\n\ndef register():\n    log.append(\"open\")\n    try:\n        yield\n    finally:\n        log.append(\"close\")\n\n@app.get(\"/entry\")\ndef entry(tasks: BackgroundTasks, book=Depends(register, scope=\"function\")):\n    log.append(\"visit\")\n    tasks.add_task(sent)\n    return {\"ok\": True}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Function scope closes before sending the reply. A background task runs after the reply.</p>",
-      "solutionExplanationHtmlVi": "<p>Phạm vi function đóng trước khi gửi câu trả lời. Tác vụ nền chạy sau khi gửi.</p>",
+      "solutionExplanationHtml": "<p>Register logs open. Entry records visit and schedules background work. Function scope closes the book before sending. The task then logs sent.</p>\n<p>Default scope puts confirmation before cleanup. The last two log entries switch places.</p>\n<p>Use a real background task to distinguish returning from sending.</p>",
+      "solutionExplanationHtmlVi": "<p>Register ghi open rồi entry ghi visit và hẹn tác vụ nền. Phạm vi function đóng sổ trước khi gửi. Tác vụ nền ghi sent sau đó.</p>\n<p>Nếu dùng phạm vi mặc định, nhân viên thấy xác nhận trước khi sổ đóng. Thứ tự nhật ký sẽ đảo hai bước cuối.</p>\n<p>Bạn nên thử với tác vụ nền thật để phân biệt lúc trả khỏi hàm và lúc gửi xong.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -317,10 +317,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Request scope closes after the background task.|||Phạm vi request đóng sau tác vụ nền."
+          "loi": "You expect immediate cleanup. Default scope lasts longer.|||Bạn nghĩ yield luôn đóng ngay khi hàm trả về. Phạm vi mặc định kéo dài hơn."
         },
         {
-          "loi": "Do not skip the recorder.|||Đừng bỏ qua hàm ghi."
+          "loi": "You call sent inline. That logs too early.|||Bạn gọi sent ngay trong hàm. Dòng đó sẽ ghi quá sớm."
         }
       ],
       "glossaryJson": []
@@ -337,8 +337,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A cash desk sends a receipt before the save can fail. Fix the order and always release the session.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Keep <code>session</code> as a yield dependency for <code>save</code> at <code>POST /sales/{n}</code>. Call <code>commit(n)</code> before success. Return 200 <code>{\"saved\":n}</code> or 503 <code>{\"detail\":\"offline\"}</code> if commit fails. Log open, commit, close exactly once per integer request.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>POST /sales/4</code> and expect 200 with <code>{\"saved\":4}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Quầy thu tiền gửi biên nhận trước khi biết lưu có thành công hay không. Sửa thứ tự và luôn trả phiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ <code>session</code> làm dependency dùng yield cho <code>save</code> ở <code>POST /sales/{n}</code>. Gọi <code>commit(n)</code> trước khi báo thành công. Trả 200 <code>{\"saved\":n}</code> hoặc 503 <code>{\"detail\":\"offline\"}</code> nếu lưu thất bại. Ghi open, commit, close đúng một lần mỗi yêu cầu có n nguyên.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /sales/4</code> và xem mã 200 cùng nội dung <code>{\"saved\":4}</code>.</li>\n</ul>",
+      "problemHtml": "<p>A museum till tells visitors their sale was saved. When storage went offline, customers still got receipts and the ledger stayed empty. The old handler hides save errors. Fix it so success means the sale was saved.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Keep session as a yield dependency. Save at POST /sales/{n} receives its writer from session.</li><li>Call commit(n) before reporting success.</li><li>Return 200 with {\"saved\":n} after saving.</li><li>On failure return 503 with {\"detail\":\"offline\"} and leave sales unchanged.</li><li>Log open, commit and close once per integer request.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /sales/4</code></td><td><code>200 · {\"saved\":4}</code></td></tr><tr><td><code>POST /sales/0 (storage offline)</code></td><td><code>503 · {\"detail\":\"offline\"}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>POST /sales/4</code> and expect 200 with <code>{\"saved\":4}</code>.</p>",
+      "problemHtmlVi": "<p>Quầy thu tiền của một bảo tàng gửi khách dòng chữ “đã lưu” ngay khi bấm nút. Hôm kho dữ liệu mất kết nối, khách vẫn nhận dòng chữ đó, còn sổ thì trống. Người viết trước đã bọc lệnh lưu lại để trang không bao giờ hiện lỗi. Bạn hãy sửa để quầy chỉ báo thành công khi đã lưu thật.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Giữ session làm dependency dùng yield để cấp hàm lưu cho mỗi yêu cầu. Hàm save ở POST /sales/{n} nhận hàm lưu từ session.</li><li>Gọi commit(n) trước khi báo thành công.</li><li>Lưu xong trả 200 với {\"saved\":n}.</li><li>Lưu hỏng trả 503 với {\"detail\":\"offline\"} và sales không có thêm dòng nào.</li><li>Mỗi lượt có n nguyên đều ghi open, commit, close vào log đúng một lần.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /sales/4</code></td><td><code>200 · {\"saved\":4}</code></td></tr><tr><td><code>POST /sales/0 (kho đang hỏng)</code></td><td><code>503 · {\"detail\":\"offline\"}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /sales/4</code> và xem mã 200 cùng nội dung <code>{\"saved\":4}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -350,8 +350,8 @@
         }
       ],
       "hintsJson": [
-        "Let the route call the supplied writer before returning.|||Cho hàm xử lý gọi hàm ghi trước khi trả lời.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Where does the error stop when commit fails?|||Khi commit ném lỗi, lỗi đó dừng lại ở dòng nào?",
+        "FastAPI can turn HTTPException into a reply if the error leaves your handler.|||FastAPI biết cách đổi HTTPException thành câu trả lời, miễn là lỗi ra được khỏi hàm của bạn."
       ],
       "starterCodeJson": [
         {
@@ -367,8 +367,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, HTTPException\n\nlog = []\nsales = []\n\ndef commit(n):\n    log.append(\"commit\")\n    if n == 0:\n        raise HTTPException(503, \"offline\")\n    sales.append(n)\n\ndef session():\n    log.append(\"open\")\n    try:\n        yield commit\n    finally:\n        log.append(\"close\")\n\n@app.post(\"/sales/{n}\")\ndef save(n: int, write=Depends(session)):\n    write(n)\n    return {\"saved\": n}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Default request cleanup runs too late to change a success response. Commit in the route and reserve finally for cleanup.</p>",
-      "solutionExplanationHtmlVi": "<p>Dọn dẹp cuối yêu cầu quá muộn để đổi câu trả lời thành công. Lưu trong hàm xử lý và dành finally cho việc dọn dẹp.</p>",
+      "solutionExplanationHtml": "<p>Session logs open and hands the writer to save. Save calls it first. A failed write raises HTTPException and FastAPI sends 503. Finally logs close either way.</p>\n<p>The old code catches and drops the error. The next return still runs. The customer gets a receipt for a sale missing from the ledger.</p>\n<p>Some developers move the save after yield. With default request scope the 200 has already gone out. Ask whether a failed write here would reach the caller.</p>",
+      "solutionExplanationHtmlVi": "<p>Yêu cầu tới thì session ghi open rồi đưa hàm lưu cho save. Save gọi hàm đó trước. Lưu hỏng thì HTTPException bay ra ngay tại đây, FastAPI đổi nó thành câu 503. Cuối cùng khối finally ghi close, dù vừa rồi có lỗi hay không.</p>\n<p>Bản cũ bắt lỗi rồi bỏ qua, nên dòng return ngay dưới vẫn chạy. Trang không báo lỗi thật, nhưng khách cầm biên nhận của một lượt bán không hề có trong sổ.</p>\n<p>Có người còn dời lệnh lưu xuống sau yield cho gọn. Chỗ đó cũng quá muộn, vì câu 200 đã được quyết định rồi. Gặp mã như vậy, cứ hỏi một câu. Lệnh lưu hỏng ở đây thì bên gọi có biết không?</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -420,10 +420,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "A failed save must reach the caller.|||Lỗi lưu phải đến được bên gọi."
+          "loi": "You keep the catch and log the error. The visitor still gets 200.|||Bạn giữ try, chỉ thêm một dòng ghi lỗi vào log vì tưởng thế là đủ. Thật ra khách vẫn nhận câu 200."
         },
         {
-          "loi": "A failed save still needs cleanup.|||Lưu thất bại vẫn cần dọn dẹp."
+          "loi": "You drop finally after a successful test. Cleanup then runs only on success.|||Bạn bỏ finally vì lượt chạy thử vẫn ghi close. Thật ra dòng ấy chỉ chạy khi mọi thứ suôn sẻ."
         }
       ],
       "glossaryJson": []

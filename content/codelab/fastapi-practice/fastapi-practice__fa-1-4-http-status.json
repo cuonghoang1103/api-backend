@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A stadium app checks a gate. Predict the HTTP codes, even when the handler returns an error object.</p><pre><code>client.get(\"/gates/1\").status_code\nclient.get(\"/gates/2\").status_code\nclient.get(\"/gates/3\").status_code</code></pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Leave the API as it is. In <code>predict()</code> return a list of 3 values, in this order. Each call starts with a fresh app.</li>\n  <li>The grader shows your answer and the real result side by side.</li>\n</ul>",
-      "problemHtmlVi": "<p>Ứng dụng sân vận động kiểm tra cổng. Đoán mã HTTP kể cả khi hàm trả về một đối tượng lỗi.</p><pre><code>client.get(\"/gates/1\").status_code\nclient.get(\"/gates/2\").status_code\nclient.get(\"/gates/3\").status_code</code></pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách gồm 3 giá trị theo thứ tự dưới đây. Mỗi lần gọi bắt đầu với ứng dụng mới.</li>\n  <li>Máy chấm hiện lần lượt dự đoán của bạn và kết quả gọi API thật.</li>\n</ul>",
+      "problemHtml": "<p>Tin monitors stadium gates. A scanner reports success at a locked gate. He needs the status for each branch.</p><h4>Requirements</h4><ul><li>Leave the API in main.py intact. Return the three results in order as a list from predict().</li><li>Each group starts with a fresh app. Run the lines within a group in order.</li><li>Record each gate's status even when the body contains an error.</li></ul><pre><code>1. client.get(\"/gates/1\").status_code\n\n2. client.get(\"/gates/2\").status_code\n\n3. client.get(\"/gates/3\").status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /gates/1</code></td><td><code>200</code></td></tr><tr><td><code>GET /gates/2</code></td><td><code>409</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Tín trực cổng sân vận động. Máy quét báo thành công ở một cổng đang khóa. Tín cần đối chiếu mã HTTP với từng nhánh xử lý.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API trong main.py. Điền ba kết quả theo thứ tự vào danh sách mà predict() trả về.</li><li>Mỗi nhóm bắt đầu với ứng dụng mới. Các dòng trong cùng nhóm chạy nối tiếp.</li><li>Ghi mã HTTP của từng cổng, kể cả khi thân chứa thông tin lỗi.</li></ul><pre><code>1. client.get(\"/gates/1\").status_code\n\n2. client.get(\"/gates/2\").status_code\n\n3. client.get(\"/gates/3\").status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /gates/1</code></td><td><code>200</code></td></tr><tr><td><code>GET /gates/2</code></td><td><code>409</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Which branch actually raises?|||Nhánh nào thực sự ném lỗi?",
-        "Read the last part of each call to see what to record.|||Đọc phần cuối mỗi lời gọi để biết cần ghi mã HTTP hay một giá trị trong câu trả lời."
+        "Follow n and distinguish return from raise.|||Bạn lần theo n rồi phân biệt return với raise.",
+        "Find which branch actually raises an error.|||Bạn xem nhánh nào thực sự ngắt hàm bằng lỗi."
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import HTTPException\n\n@app.get(\"/gates/{n}\")\ndef gate(n: int):\n    if n == 1:\n        return HTTPException(404, \"missing\")\n    if n == 2:\n        raise HTTPException(409, \"blocked\")\n    return {\"open\": False}, 403\n\n\ndef predict():\n    return [200, 409, 200]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>Only raise interrupts the normal 200 reply. A tuple does not set an HTTP status here.</p>",
-      "solutionExplanationHtmlVi": "<p>Chỉ raise ngắt câu trả lời 200 bình thường. Tuple ở đây không đặt mã HTTP.</p>",
+      "solutionExplanationHtml": "<p>Gate 1 returns an error object with 200. Gate 2 raises 409. Gate 3 returns a pair as JSON with 200.</p>\n<p>The scanner reads only the status. A 200 can signal entry even when the data says blocked.</p>\n<p>Check the HTTP status separately when moving code from another framework.</p>",
+      "solutionExplanationHtmlVi": "<p>Cổng 1 trả đối tượng lỗi nên mã vẫn là 200. Cổng 2 ném lỗi 409. Cổng 3 trả tuple, cặp giá trị được chuyển thành JSON với mã 200.</p>\n<p>Máy quét chỉ đọc mã nên có thể báo mở cổng khi nhận 200. Chữ blocked trong dữ liệu không sửa được tín hiệu đó.</p>\n<p>Bạn nên kiểm mã HTTP riêng với nội dung khi chuyển mã từ framework khác.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Returning an exception is not raising it.|||Trả về đối tượng lỗi khác với ném lỗi."
+          "loi": "You treat a returned error as raised. Return ends normally.|||Bạn tưởng trả lỗi là ném lỗi. Return kết thúc bình thường."
         },
         {
-          "loi": "The tuple becomes JSON.|||Tuple được đổi thành JSON."
+          "loi": "You read the last number as a status. FastAPI sends the pair in the body.|||Bạn coi số cuối tuple là mã. FastAPI gửi cả cặp trong thân."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>The attendant adds a locker. The screen needs its address to print a label.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>create(n)</code> for <code>POST /lockers/{n}</code> with integer n. Return 201 <code>{\"id\":n}</code> and Location <code>/lockers/{n}</code>. Invalid n gets 422.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>POST /lockers/2</code> and expect 201 with <code>{\"id\":2}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Nhân viên thêm tủ đồ. Màn hình cần địa chỉ để in nhãn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết <code>create(n)</code> cho <code>POST /lockers/{n}</code> với n nguyên. Trả 201 <code>{\"id\":n}</code> và header Location <code>/lockers/{n}</code>. Sai kiểu nhận 422.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /lockers/2</code> và xem mã 201 cùng nội dung <code>{\"id\":2}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Vu adds lockers to a gym. The printer needs the new address. Each label must point to its own locker.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write create(n) for POST /lockers/{n} with integer n.</li><li>Return 201 with {\"id\":n}.</li><li>Set Location to the new path /lockers/{n}.</li><li>Invalid n gets 422.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /lockers/2</code></td><td><code>201 · {\"id\":2} · Location = \"/lockers/2\"</code></td></tr><tr><td><code>POST /lockers/9</code></td><td><code>201 · {\"id\":9} · Location = \"/lockers/9\"</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>POST /lockers/2</code> and expect 201 with <code>{\"id\":2}</code>.</p>",
+      "problemHtmlVi": "<p>Vũ thêm tủ đồ cho phòng tập. Máy in cần địa chỉ tủ vừa tạo để làm nhãn. Vũ muốn mỗi nhãn trỏ đúng tủ.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết create(n) cho POST /lockers/{n} với n nguyên.</li><li>Trả 201 với {\"id\":n}.</li><li>Đặt header Location là /lockers/{n} với số tủ vừa tạo.</li><li>Sai kiểu nhận 422.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /lockers/2</code></td><td><code>201 · {\"id\":2} · Location = \"/lockers/2\"</code></td></tr><tr><td><code>POST /lockers/9</code></td><td><code>201 · {\"id\":9} · Location = \"/lockers/9\"</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /lockers/2</code> và xem mã 201 cùng nội dung <code>{\"id\":2}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Inject Response to set the header.|||Nhận Response để đặt header.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Look beyond the JSON body.|||Bạn tìm phần thông tin nằm ngoài JSON.",
+        "Trace the locker number into the Location header.|||Bạn xem header Location lấy số tủ từ đâu."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Response\n\n@app.post(\"/lockers/{n}\", status_code=201)\ndef create(n: int, response: Response):\n    response.headers[\"Location\"] = f\"/lockers/{n}\"\n    return {\"id\": n}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The decorator sets the status. The response parameter lets you add a header without building the JSON by hand.</p>",
-      "solutionExplanationHtmlVi": "<p>Dòng trang trí đặt mã HTTP. Tham số response cho phép thêm header mà vẫn để FastAPI tạo JSON.</p>",
+      "solutionExplanationHtml": "<p>FastAPI reads n from the path. Create sets the Location header and sends 201 with the ID.</p>\n<p>A generic Location sends guests to the whole list. They cannot find their locker.</p>\n<p>Try printing two labels to catch a fixed address.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI đọc n từ đường dẫn. Create đặt Location trong header, phần thông tin kèm câu trả lời, rồi trả mã 201 và id.</p>\n<p>Nếu Location chỉ có /lockers, khách quét nhãn sẽ đến danh sách chung. Họ không biết mở tủ nào.</p>\n<p>Bạn nên thử in hai nhãn liên tiếp để phát hiện địa chỉ cố định.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Creation needs 201.|||Tạo mới cần mã 201."
+          "loi": "You use 200 for success. The printer expects 201 for creation.|||Bạn dùng 200 vì lệnh chạy được. Máy in chờ 201 khi tạo mới."
         },
         {
-          "loi": "Use the new address.|||Dùng địa chỉ vừa tạo."
+          "loi": "You rely on the ID in JSON. The printer reads the header.|||Bạn ghi địa chỉ chung vì id đã có trong JSON. Máy in đọc header."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>The studio lets a band cancel a booking only before it starts. A second cancellation should find nothing.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>cancel</code> for <code>DELETE /slots/{code}</code>. A is free to cancel, B has started. Delete A and return 204 with no body. B gets 409 <code>{\"detail\":\"started\"}</code>. Missing gets 404 <code>{\"detail\":\"missing\"}</code>.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>DELETE /slots/A</code> and expect 204 with <code>\"\"</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Phòng tập cho ban nhạc hủy lịch trước giờ bắt đầu. Hủy lần nữa thì lịch đã biến mất.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết <code>cancel</code> cho <code>DELETE /slots/{code}</code>. A hủy được, B đã bắt đầu. Xóa A, trả 204 không thân. B nhận 409 <code>{\"detail\":\"started\"}</code>. Không có lịch thì 404 <code>{\"detail\":\"missing\"}</code>.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>DELETE /slots/A</code> và xem mã 204 cùng nội dung <code>\"\"</code>.</li>\n</ul>",
+      "problemHtml": "<p>My books rehearsal rooms. Band A cancels early, while B has already started. My needs to know which slot can be freed.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write cancel for DELETE /slots/{code}.</li><li>Remove A and return empty 204.</li><li>B has started, so return 409 with {\"detail\":\"started\"}.</li><li>Unknown or deleted codes get 404 with {\"detail\":\"missing\"}.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>DELETE /slots/A</code></td><td><code>204</code></td></tr><tr><td><code>DELETE /slots/B</code></td><td><code>409 · {\"detail\":\"started\"}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>DELETE /slots/A</code> and expect 204 with <code>\"\"</code>.</p>",
+      "problemHtmlVi": "<p>My xếp lịch phòng tập cho các ban nhạc. Ban A muốn hủy trước giờ diễn, còn ban B đã vào phòng. My cần biết khi nào có thể nhường phòng cho người khác.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết cancel cho DELETE /slots/{code}.</li><li>Xóa lịch A và trả 204 không có thân.</li><li>Lịch B đã bắt đầu nên trả 409 với {\"detail\":\"started\"}.</li><li>Mã lạ hoặc lịch đã xóa nhận 404 với {\"detail\":\"missing\"}.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>DELETE /slots/A</code></td><td><code>204</code></td></tr><tr><td><code>DELETE /slots/B</code></td><td><code>409 · {\"detail\":\"started\"}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>DELETE /slots/A</code> và xem mã 204 cùng nội dung <code>\"\"</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,8 +237,8 @@
         }
       ],
       "hintsJson": [
-        "Look up the code before checking its state.|||Tìm mã trước khi kiểm tra trạng thái.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Separate missing bookings from active ones.|||Bạn phân biệt lịch đã mất với lịch còn nhưng đang dùng.",
+        "Check what the second cancellation reads.|||Bạn xem lượt hủy thứ hai sẽ đọc dữ liệu nào."
       ],
       "starterCodeJson": [
         {
@@ -254,8 +254,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import HTTPException, Response\n\nslots = {\"A\": False, \"B\": True}\n\n@app.delete(\"/slots/{code}\", status_code=204)\ndef cancel(code: str):\n    if code not in slots:\n        raise HTTPException(404, \"missing\")\n    if slots[code]:\n        raise HTTPException(409, \"started\")\n    del slots[code]\n    return Response(status_code=204)\n"
         }
       ],
-      "solutionExplanationHtml": "<p>An empty 204 has no JSON. The next request reads the updated collection.</p>",
-      "solutionExplanationHtmlVi": "<p>Mã 204 không có JSON. Yêu cầu tiếp theo đọc danh sách đã cập nhật.</p>",
+      "solutionExplanationHtml": "<p>Cancel checks existence and state. Active slots get 409 and missing ones get 404. A successful deletion returns empty 204.</p>\n<p>Reporting success without deleting leaves the room booked. New guests cannot reserve it.</p>\n<p>Repeat the cancellation on the same app. The next request must see the change.</p>",
+      "solutionExplanationHtmlVi": "<p>Cancel tìm mã rồi kiểm trạng thái. Lịch đang dùng nhận 409, lịch thiếu nhận 404. Khi xóa được, hàm trả 204 với thân rỗng.</p>\n<p>Nếu bạn chỉ báo thành công mà giữ lịch, My vẫn thấy phòng kín. Khách mới không đặt được.</p>\n<p>Bạn nên thử hủy lại trên cùng ứng dụng. Lượt sau phải thấy thay đổi của lượt trước.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -317,10 +317,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Keep the change between calls.|||Giữ thay đổi giữa hai lần gọi."
+          "loi": "You assume 204 deletes the booking. The handler must remove it.|||Bạn nghĩ gửi 204 là đủ. Dữ liệu vẫn cần được xóa."
         },
         {
-          "loi": "A conflict differs from a missing booking.|||Lịch đã bắt đầu khác với lịch không tồn tại."
+          "loi": "You use 404 for an active slot. It exists but conflicts with the request.|||Bạn dùng 404 cho lịch đang tập. Lịch có thật nhưng xung đột trạng thái."
         }
       ],
       "glossaryJson": []
@@ -337,8 +337,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A reading app shows raw input in error reports. Fix the handler so the screen receives a short, safe error.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Keep <code>book</code> at <code>GET /books/{n}</code>. Integer 1 returns 200 <code>{\"title\":\"Rain\"}</code>. For 404, 405 and 422 send <code>application/problem+json</code> with only <code>status</code> and <code>detail</code>. Use the HTTP error detail, or <code>invalid</code> for 422. Preserve Allow.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /books/1</code> and expect 200 with <code>{\"title\":\"Rain\"}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Ứng dụng đọc sách đưa cả dữ liệu người dùng vào báo lỗi. Sửa bộ xử lý để màn hình nhận câu báo ngắn gọn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ <code>book</code> ở <code>GET /books/{n}</code>. Số nguyên 1 trả 200 <code>{\"title\":\"Rain\"}</code>. Với 404, 405 và 422, trả <code>application/problem+json</code> chỉ gồm <code>status</code> và <code>detail</code>. Dùng chi tiết lỗi HTTP, riêng 422 dùng <code>invalid</code>. Giữ header Allow.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /books/1</code> và xem mã 200 cùng nội dung <code>{\"title\":\"Rain\"}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Nhi supports a reading app. Error reports include text typed into the book ID box. She needs one short format for all failures.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Keep book at GET /books/{n}.</li><li>Integer 1 returns 200 with {\"title\":\"Rain\"}.</li><li>For 404, 405 and 422 use application/problem+json with only status and detail.</li><li>Use the HTTP code for status and the original detail, except invalid for 422.</li><li>Preserve Allow for a wrong method.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /books/1</code></td><td><code>200 · {\"title\":\"Rain\"}</code></td></tr><tr><td><code>GET /books/2</code></td><td><code>404 · {\"status\":404,\"detail\":\"missing\"} · Content-Type = \"application/problem+json\"</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /books/1</code> and expect 200 with <code>{\"title\":\"Rain\"}</code>.</p>",
+      "problemHtmlVi": "<p>Nhi hỗ trợ người dùng ứng dụng đọc sách. Nhật ký báo lỗi chứa cả chữ khách gõ nhầm vào ô mã sách. Nhi cần câu trả lời ngắn để màn hình xử lý được mọi lỗi.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Giữ book ở GET /books/{n}.</li><li>Số nguyên 1 trả 200 với {\"title\":\"Rain\"}.</li><li>Với 404, 405 và 422, trả application/problem+json chỉ gồm status và detail.</li><li>Dùng mã HTTP thật trong status. Giữ chi tiết lỗi HTTP, riêng 422 dùng invalid.</li><li>Giữ header Allow khi sai phương thức.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /books/1</code></td><td><code>200 · {\"title\":\"Rain\"}</code></td></tr><tr><td><code>GET /books/2</code></td><td><code>404 · {\"status\":404,\"detail\":\"missing\"} · Content-Type = \"application/problem+json\"</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /books/1</code> và xem mã 200 cùng nội dung <code>{\"title\":\"Rain\"}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -350,8 +350,8 @@
         }
       ],
       "hintsJson": [
-        "Use the Starlette error class for missing paths too.|||Dùng lớp lỗi của Starlette để bắt cả đường không tồn tại.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Separate routing errors from validation errors.|||Bạn xem lỗi nào đến từ router và lỗi nào đến từ kiểm dữ liệu.",
+        "Check what the new reply must preserve from the old one.|||Bạn kiểm phần nào của lỗi cũ cần giữ khi dựng câu trả lời mới."
       ],
       "starterCodeJson": [
         {
@@ -367,8 +367,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import HTTPException\nfrom fastapi.exceptions import RequestValidationError\nfrom fastapi.responses import JSONResponse\nfrom starlette.exceptions import HTTPException as WebError\n\n@app.exception_handler(WebError)\nasync def error(request, exc):\n    return JSONResponse({\"status\": exc.status_code, \"detail\": exc.detail},\n                        status_code=exc.status_code, headers=exc.headers,\n                        media_type=\"application/problem+json\")\n\n@app.exception_handler(RequestValidationError)\nasync def invalid(request, exc):\n    return await error(request, WebError(422, \"invalid\"))\n\n@app.get(\"/books/{n}\")\ndef book(n: int):\n    if n != 1:\n        raise HTTPException(404, \"missing\")\n    return {\"title\": \"Rain\"}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>A fixed message avoids leaking bad input. Passing the headers through preserves the allowed method.</p>",
-      "solutionExplanationHtmlVi": "<p>Câu báo cố định tránh lộ dữ liệu sai. Chuyển tiếp header giữ được phương thức cho phép.</p>",
+      "solutionExplanationHtml": "<p>Book returns the title for 1. The common handler formats HTTP errors. Validation failures become 422 with invalid in the same format.</p>\n<p>The old handler prints the whole error. Private input appears in support reports.</p>\n<p>Test an unknown path and a wrong method. Allow tells clients which methods work.</p>",
+      "solutionExplanationHtmlVi": "<p>Book trả tên cho mã 1. Lỗi HTTP đi qua bộ xử lý chung, còn lỗi kiểm dữ liệu chuyển thành 422 với chữ invalid. Cả hai dùng cùng kiểu nội dung.</p>\n<p>Bản cũ chuyển cả lỗi thành chuỗi. Người dùng thấy lại dữ liệu riêng trong báo cáo gửi hỗ trợ.</p>\n<p>Bạn nên thử cả đường lạ và sai phương thức. Header Allow giúp máy khách biết cách gọi đúng.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -440,10 +440,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Do not echo the bad value.|||Đừng gửi lại dữ liệu sai."
+          "loi": "You assume error text is safe. It includes the input.|||Bạn nghĩ đổi lỗi thành chữ là an toàn. Chữ đó chứa cả đầu vào."
         },
         {
-          "loi": "Keep the original headers.|||Giữ header ban đầu."
+          "loi": "You keep only status and body. A 405 also needs Allow.|||Bạn chỉ giữ mã và thân. Lỗi 405 còn cần Allow."
         }
       ],
       "glossaryJson": []

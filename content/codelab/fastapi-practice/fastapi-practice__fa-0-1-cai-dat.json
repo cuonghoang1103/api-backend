@@ -18,8 +18,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>The pool desk has one route. Predict the status for a visit, an update and the docs.</p><pre><code>client.get(\"/pool\").status_code\nclient.put(\"/pool\").status_code\nclient.get(\"/docs\").status_code</code></pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Leave the API as it is. In <code>predict()</code> return a list of 3 values, in this order. Each call starts with a fresh app.</li>\n  <li>The grader shows your answer and the real result side by side.</li>\n</ul>",
-      "problemHtmlVi": "<p>Quầy hồ bơi chỉ khai báo một đường. Đoán mã HTTP khi xem thông tin, gửi lệnh sửa và mở tài liệu.</p><pre><code>client.get(\"/pool\").status_code\nclient.put(\"/pool\").status_code\nclient.get(\"/docs\").status_code</code></pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách gồm 3 giá trị theo thứ tự dưới đây. Mỗi lần gọi bắt đầu với ứng dụng mới.</li>\n  <li>Máy chấm hiện lần lượt dự đoán của bạn và kết quả gọi API thật.</li>\n</ul>",
+      "problemHtml": "<p>Van works at the pool desk. A new tablet reads the lane count but fails to update it. She wants to know if the docs are available to check the request.</p><h4>Requirements</h4><ul><li>Leave the API in main.py intact. Return the three results in order as a list from predict().</li><li>Each group starts with a fresh app. Run the lines within a group in order.</li><li>Record the status of both /pool requests and the docs visit.</li></ul><pre><code>1. client.get(\"/pool\").status_code\n\n2. client.put(\"/pool\").status_code\n\n3. client.get(\"/docs\").status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /pool</code></td><td><code>200</code></td></tr><tr><td><code>PUT /pool</code></td><td><code>405</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Vân trực quầy hồ bơi và vừa nhận một máy tính bảng mới. Máy đọc được số làn bơi nhưng báo lỗi khi gửi thay đổi. Vân muốn xem liệu trang tài liệu có mở được để kiểm tra cách gọi hay không.</p><h4>Yêu cầu</h4><ul><li>Giữ nguyên API trong main.py. Điền ba kết quả theo thứ tự vào danh sách mà predict() trả về.</li><li>Mỗi nhóm bắt đầu với ứng dụng mới. Các dòng trong cùng nhóm chạy nối tiếp.</li><li>Ghi mã HTTP của hai lượt gọi /pool và một lượt mở tài liệu.</li></ul><pre><code>1. client.get(\"/pool\").status_code\n\n2. client.put(\"/pool\").status_code\n\n3. client.get(\"/docs\").status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /pool</code></td><td><code>200</code></td></tr><tr><td><code>PUT /pool</code></td><td><code>405</code></td></tr></tbody></table>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -31,8 +31,8 @@
         }
       ],
       "hintsJson": [
-        "Look at the verb in the decorator.|||Xem động từ trên dòng trang trí.",
-        "Read the last part of each call to see what to record.|||Đọc phần cuối mỗi lời gọi để biết cần ghi mã HTTP hay một giá trị trong câu trả lời."
+        "Match each method and path, then check what FastAPI adds.|||Bạn dò từng cặp phương thức và đường dẫn, rồi kiểm các đường FastAPI tự thêm.",
+        "Distinguish a missing path from a rejected method.|||Bạn phân biệt địa chỉ chưa có với địa chỉ có nhưng từ chối thao tác."
       ],
       "starterCodeJson": [
         {
@@ -48,8 +48,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/pool\")\ndef pool():\n    return {\"lanes\": 6}\n\n\ndef predict():\n    return [200, 405, 200]\n"
         }
       ],
-      "solutionExplanationHtml": "<p>FastAPI adds the docs. A PUT on a known path with no PUT handler gets 405.</p>",
-      "solutionExplanationHtmlVi": "<p>FastAPI thêm trang tài liệu. Đường đã có nhưng thiếu hàm xử lý PUT nên lệnh PUT nhận 405.</p>",
+      "solutionExplanationHtml": "<p>GET /pool reaches pool and gets 200. PUT finds the path but has no handler, so it gets 405. GET /docs gets 200 because FastAPI adds that page.</p>\n<p>Checking the address alone makes the tablet look correct. Staff still cannot change the lane count because no write operation exists.</p>\n<p>For a 405, check the Allow header. It lists the methods the server accepts.</p>",
+      "solutionExplanationHtmlVi": "<p>GET /pool gọi pool và nhận 200. PUT /pool gặp đúng địa chỉ nhưng thiếu hàm xử lý nên nhận 405. GET /docs nhận 200 vì FastAPI tự tạo trang ấy.</p>\n<p>Nếu Vân chỉ kiểm tra địa chỉ, cô sẽ tưởng máy mới gọi đúng. Người trực vẫn không sửa được số làn vì thao tác ghi chưa có.</p>\n<p>Khi gặp 405, bạn có thể đọc header Allow, dòng thông tin liệt kê phương thức được phép. Nó giúp bạn kiểm tra xem máy khách đã gửi nhầm lệnh chưa.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -101,10 +101,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "A path can exist for just one method.|||Một đường có thể chỉ nhận một phương thức."
+          "loi": "You expect PUT to work on a known path. Each method needs registration.|||Bạn nghĩ đường đã có thì PUT cũng chạy. Mỗi phương thức cần được đăng ký."
         },
         {
-          "loi": "The docs come with FastAPI.|||FastAPI có sẵn trang tài liệu."
+          "loi": "You guess 404 because there is no docs function. FastAPI creates it by default.|||Bạn không thấy hàm docs nên đoán 404. FastAPI tạo trang này mặc định."
         }
       ],
       "glossaryJson": []
@@ -121,8 +121,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A potter wants the current temperature on a small display. Set up the first route in the workshop app.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>temperature()</code> for <code>GET /kiln</code>. Return 200 and <code>{\"degrees\":850}</code>. Keep the default docs.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /kiln</code> and expect 200 with <code>{\"degrees\":850}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Thợ gốm muốn xem nhiệt độ hiện tại trên màn hình nhỏ cạnh lò. Bạn dựng đường đầu tiên cho ứng dụng của xưởng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết <code>temperature()</code> cho <code>GET /kiln</code>. Trả 200 cùng <code>{\"degrees\":850}</code>. Giữ trang tài liệu mặc định.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /kiln</code> và xem mã 200 cùng nội dung <code>{\"degrees\":850}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Tu tends a kiln and wants the temperature at the packing desk. The sensor is not connected yet. A sample reading will let him test the display.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write temperature() for GET /kiln.</li><li>Return 200 with {\"degrees\":850} as an integer.</li><li>Keep /docs available. POST /kiln should get 405.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /kiln</code></td><td><code>200 · {\"degrees\":850}</code></td></tr><tr><td><code>POST /kiln</code></td><td><code>405 · {\"detail\":\"Method Not Allowed\"}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /kiln</code> and expect 200 with <code>{\"degrees\":850}</code>.</p>",
+      "problemHtmlVi": "<p>Tú trông lò gốm và muốn xem nhiệt độ từ bàn đóng hàng. Xưởng chưa nối cảm biến nên Tú cần một số đo mẫu để kiểm tra màn hình. Bạn dựng đường đầu tiên cho ứng dụng của xưởng.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết temperature() cho GET /kiln.</li><li>Trả 200 với {\"degrees\":850}, dùng số nguyên.</li><li>Giữ /docs hoạt động. POST /kiln phải nhận 405.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /kiln</code></td><td><code>200 · {\"degrees\":850}</code></td></tr><tr><td><code>POST /kiln</code></td><td><code>405 · {\"detail\":\"Method Not Allowed\"}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /kiln</code> và xem mã 200 cùng nội dung <code>{\"degrees\":850}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -134,8 +134,8 @@
         }
       ],
       "hintsJson": [
-        "Use a dictionary as the return value.|||Trả về một từ điển.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Find the object that receives requests in main.py.|||Bạn tìm đối tượng nhận yêu cầu trong main.py.",
+        "Check whether the display expects a number or text.|||Bạn kiểm xem màn hình đang đọc số hay chữ."
       ],
       "starterCodeJson": [
         {
@@ -151,8 +151,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/kiln\")\ndef temperature():\n    return {\"degrees\": 850}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>The decorator ties a method and a path to a function. The server imports app from main.py.</p>",
-      "solutionExplanationHtmlVi": "<p>Dòng trang trí nối phương thức và đường dẫn với hàm. Máy chủ nạp app từ main.py.</p>",
+      "solutionExplanationHtml": "<p>The server loads app from main.py. GET /kiln calls temperature, and FastAPI turns the dictionary into JSON with a degrees field.</p>\n<p>Quoted 850 may look right on screen but break a temperature comparison. Tu needs an integer to test the alarm.</p>\n<p>Label the reading as a sample at handover. The operator needs to know when the display starts using the real sensor.</p>",
+      "solutionExplanationHtmlVi": "<p>Máy chủ nạp app từ main.py. Khi màn hình gửi GET /kiln, FastAPI gọi temperature và chuyển từ điển thành JSON có trường degrees.</p>\n<p>Nếu bạn viết 850 trong dấu nháy, màn hình có thể hiện đúng chữ nhưng phép so ngưỡng nhiệt sẽ hỏng. Tú cần số nguyên để thử cả cảnh báo.</p>\n<p>Bạn nên ghi rõ đây là số mẫu khi bàn giao. Người trực lò cần biết lúc nào màn hình bắt đầu đọc cảm biến thật.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -204,10 +204,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "The display needs a number.|||Màn hình cần số."
+          "loi": "You assume everything on screen is text. Degrees must be a number.|||Bạn nghĩ mọi dữ liệu trên màn hình đều là chữ. Trường degrees phải là số."
         },
         {
-          "loi": "Register the exact path.|||Đăng ký đúng địa chỉ."
+          "loi": "You name the route after your device. The display already calls /kiln.|||Bạn đặt tên đường theo thiết bị của mình. Màn hình đã được cấu hình gọi /kiln."
         }
       ],
       "glossaryJson": []
@@ -224,8 +224,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A radio operator needs a quick check and a way to read a channel number. The display sends both requests.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write <code>ping()</code> for <code>GET /ping</code> returning 200 <code>{\"ok\":true}</code>. Write <code>channel(number)</code> for <code>GET /channels/{number}</code> returning 200 <code>{\"number\":number}</code>. A non-integer gets 422.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /ping</code> and expect 200 with <code>{\"ok\":true}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Trực đài cần kiểm tra máy còn hoạt động và đọc lại số kênh đang chọn. Màn hình gửi hai loại yêu cầu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết <code>ping()</code> cho <code>GET /ping</code> trả 200 <code>{\"ok\":true}</code>. Viết <code>channel(number)</code> cho <code>GET /channels/{number}</code> trả 200 <code>{\"number\":number}</code> với số nguyên. Sai kiểu nhận 422.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /ping</code> và xem mã 200 cùng nội dung <code>{\"ok\":true}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Ngoc runs a radio desk. She checks that the server responds before changing channels. The display then needs to read back the selected number.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Write ping() for GET /ping.</li><li>Return 200 with {\"ok\":true}.</li><li>Write channel(number) for GET /channels/{number} with an integer path value.</li><li>Return 200 with {\"number\":number}, or 422 for invalid input.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /ping</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>GET /channels/4</code></td><td><code>200 · {\"number\":4}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /ping</code> and expect 200 with <code>{\"ok\":true}</code>.</p>",
+      "problemHtmlVi": "<p>Ngọc trực đài và cần biết máy chủ còn trả lời trước khi chuyển kênh. Màn hình còn phải đọc lại số kênh mà người điều khiển vừa nhập. Hai thao tác này dùng hai địa chỉ riêng.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Viết ping() cho GET /ping.</li><li>Trả 200 với {\"ok\":true}.</li><li>Viết channel(number) cho GET /channels/{number}, nhận số nguyên trên đường dẫn.</li><li>Trả 200 với {\"number\":number}. Nếu số kênh sai kiểu thì trả 422.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /ping</code></td><td><code>200 · {\"ok\":true}</code></td></tr><tr><td><code>GET /channels/4</code></td><td><code>200 · {\"number\":4}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /ping</code> và xem mã 200 cùng nội dung <code>{\"ok\":true}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -237,8 +237,8 @@
         }
       ],
       "hintsJson": [
-        "The name inside braces matches a function parameter.|||Tên trong ngoặc nhọn trùng tên tham số của hàm.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Find the part of the address that changes with the channel.|||Bạn xem phần nào của địa chỉ thay đổi theo kênh.",
+        "Match the name in braces with the parameter and its type.|||Bạn đối chiếu tên trong ngoặc nhọn với tên tham số và kiểu của nó."
       ],
       "starterCodeJson": [
         {
@@ -254,8 +254,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/ping\")\ndef ping():\n    return {\"ok\": True}\n\n\n@app.get(\"/channels/{number}\")\ndef channel(number: int):\n    return {\"number\": number}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>FastAPI reads the path as text, converts it to int and rejects bad text before calling channel.</p>",
-      "solutionExplanationHtmlVi": "<p>FastAPI đọc đoạn đường dẫn, đổi sang int và chặn chữ sai kiểu trước khi gọi channel.</p>",
+      "solutionExplanationHtml": "<p>GET /ping calls ping. For a channel, FastAPI parses the final path segment as an integer and passes it to channel. Bad text gets 422.</p>\n<p>A fixed answer of 4 makes Ngoc think the channel never changed. Trying channel 19 exposes the fault.</p>\n<p>Test the health check and the channel lookup separately. A working ping does not prove the lookup works.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI gọi ping khi nhận GET /ping. Với đường kênh, nó lấy đoạn cuối làm number, đổi sang số nguyên rồi chuyển cho channel. Chữ không đổi được sẽ nhận 422.</p>\n<p>Nếu bạn luôn trả số 4 như lần thử đầu tiên, Ngọc sẽ tưởng đài chưa chuyển kênh. Một lần thử với kênh 19 sẽ lộ lỗi.</p>\n<p>Khi kiểm tra liên lạc, bạn nên thử riêng đường báo sống và đường nghiệp vụ. Máy chủ trả lời ping chưa đảm bảo đọc được kênh.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -317,10 +317,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "The path value needs a type.|||Giá trị trên đường dẫn cần có kiểu."
+          "loi": "You assume digits in a path are already integers. FastAPI needs a type hint.|||Bạn nghĩ số trên địa chỉ tự thành số nguyên. FastAPI cần chú thích kiểu để đổi nó."
         },
         {
-          "loi": "Use the requested channel.|||Dùng số kênh khách hỏi."
+          "loi": "You copy the sample number after one good test. Each request needs its own value.|||Bạn chép số từ ví dụ vì lần thử đầu đạt. Màn hình cần số của từng lượt gọi."
         }
       ],
       "glossaryJson": []
@@ -337,8 +337,8 @@
         "fastapi",
         "python"
       ],
-      "problemHtml": "<p>A technician presses a switch and sees 405. The panel can only send POST. Repair the route in main.py.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use <code>start()</code> for <code>POST /fan</code>. Return 200 <code>{\"running\":true}</code>. GET on that path must get 405.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>POST /fan</code> and expect 200 with <code>{\"running\":true}</code>.</li>\n</ul>",
-      "problemHtmlVi": "<p>Thợ điện bấm công tắc mà bảng báo 405. Bảng chỉ gửi được POST. Sửa đường trong main.py.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng <code>start()</code> cho <code>POST /fan</code>. Trả 200 <code>{\"running\":true}</code>. Gọi GET cùng đường nhận 405.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /fan</code> và xem mã 200 cùng nội dung <code>{\"running\":true}</code>.</li>\n</ul>",
+      "problemHtml": "<p>Tam installs a greenhouse fan switch. Pressing it gives 405 even though /fan appears in the docs. The panel can only send POST, so the server needs a fix.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named app in main.py.</li><li>Fix start() to accept POST /fan.</li><li>Return 200 with {\"running\":true}.</li><li>Reject GET /fan with 405.</li><li>Check that OpenAPI lists POST.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /fan</code></td><td><code>200 · {\"running\":true}</code></td></tr><tr><td><code>GET /fan</code></td><td><code>405 · {\"detail\":\"Method Not Allowed\"}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>POST /fan</code> and expect 200 with <code>{\"running\":true}</code>.</p>",
+      "problemHtmlVi": "<p>Tâm lắp bảng điều khiển quạt cho một nhà kính. Bấm nút khởi động thì bảng báo 405, dù trang tài liệu vẫn hiện đường /fan. Phần cứng chỉ gửi được POST nên Tâm nhờ bạn sửa máy chủ.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên app trong main.py.</li><li>Sửa start() để nhận POST /fan.</li><li>Trả 200 với {\"running\":true}.</li><li>Từ chối GET /fan bằng 405.</li><li>Kiểm tra OpenAPI có ghi thao tác POST.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /fan</code></td><td><code>200 · {\"running\":true}</code></td></tr><tr><td><code>GET /fan</code></td><td><code>405 · {\"detail\":\"Method Not Allowed\"}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /fan</code> và xem mã 200 cùng nội dung <code>{\"running\":true}</code>.</p>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -350,8 +350,8 @@
         }
       ],
       "hintsJson": [
-        "Look for the method next to app.|||Tìm tên phương thức ngay sau app.",
-        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+        "Check the method registered above start.|||Bạn xem phương thức được đăng ký ngay trên hàm start.",
+        "Try both reading and starting at the same address.|||Bạn kiểm cả hai thao tác đọc và bật trên cùng địa chỉ."
       ],
       "starterCodeJson": [
         {
@@ -367,8 +367,8 @@
           "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.post(\"/fan\")\ndef start():\n    return {\"running\": True}\n"
         }
       ],
-      "solutionExplanationHtml": "<p>A method mismatch produces 405. If the old route still shows up locally, check the running file and port.</p>",
-      "solutionExplanationHtmlVi": "<p>Sai phương thức sinh lỗi 405. Nếu máy bạn vẫn hiện đường cũ, hãy kiểm tra tệp đang chạy và cổng đang mở.</p>",
+      "solutionExplanationHtml": "<p>FastAPI matches POST /fan and calls start. The 200 reply contains running. A GET on the same path receives 405.</p>\n<p>The old route only accepts GET, so pressing the switch never reaches the function. Changing the reply cannot fix it.</p>\n<p>Check the operation in /openapi.json after the fix. A client built from older docs may still send GET.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI đối chiếu POST /fan với đường đã đăng ký rồi gọi start. Câu trả lời 200 chứa trạng thái running. Khi có người dùng GET, FastAPI từ chối bằng 405.</p>\n<p>Bản cũ chỉ nhận GET nên nút bấm chưa vào tới hàm. Đổi nội dung trả về sẽ không giúp Tâm bật được quạt.</p>\n<p>Bạn nên kiểm lại thao tác trong /openapi.json sau khi sửa. Máy khách sinh từ tài liệu cũ có thể vẫn gọi GET.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -420,10 +420,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "GET alone rejects the switch.|||Chỉ khai GET thì bảng bị từ chối."
+          "loi": "You edit the body because /fan exists. The failure happens before the function runs.|||Bạn thấy /fan có trong tài liệu nên sửa thân hàm. Lỗi xảy ra trước khi hàm chạy."
         },
         {
-          "loi": "The panel needs a boolean.|||Bảng cần giá trị đúng sai."
+          "loi": "You use 1 for on. The panel expects a boolean.|||Bạn dùng số 1 để biểu diễn bật. Bảng cần giá trị boolean true."
         }
       ],
       "glossaryJson": []

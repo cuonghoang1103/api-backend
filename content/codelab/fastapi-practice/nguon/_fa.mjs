@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { ham } from '../../python-practice/nguon/_py.mjs';
+import { vietLai } from './_loi.mjs';
 
 const caller = fs.readFileSync(new URL('./caller.py', import.meta.url), 'utf8');
 export const modun = (slug, ten, de) => ({ slug, ten, khoa: 'fastapi', baiHoc: slug, de });
@@ -125,7 +126,7 @@ export function viet(s) {
     });
     if (de.tests.kiem.some(k => !k.nhom)) throw new Error('Thiếu nhóm chấm');
   }
-  return de;
+  return vietLai(de, s, false);
 }
 
 // Các bài ngắn dùng một cặp câu EN và VI ngăn bằng |||.
@@ -181,6 +182,5 @@ export function doan(s) {
     dung: [code('list((' + values.map(py).join(', ') + '))')],
     viDu: [{ input: 'predict() → [200, 404]', output: '200, 404', explanation: { en: 'Example format for two status codes.', vi: 'Ví dụ cách ghi hai mã HTTP.' } }],
   });
-  for (const lang of ['en', 'vi']) de.moTa[lang] += '<pre><code>' + list.replaceAll('&', '&amp;').replaceAll('<', '&lt;') + '</code></pre>';
-  return de;
+  return vietLai(de, s, true);
 }

@@ -25,7 +25,7 @@ export default mini('7-4-sang-nextjs','5 6 21','M',[
 'Look at the first statement of Filter. Next.js determines the module boundary before React runs the component.~Bạn xem câu lệnh đầu của Filter. Next.js xác định ranh giới module trước khi React chạy component.',
 'Page awaits the route parameters and sends the slug as text. The title can be generated on the server because it needs no browser interaction.~Page đợi tham số đường dẫn rồi gửi slug dạng chữ. Máy chủ tạo được tiêu đề vì phần đó không cần tương tác trình duyệt.',
 'Filter initializes only to false. A click changes it to true and React renders Còn hàng. The next click flips the same state back to false.~Filter đặt only ban đầu là false. Cú bấm đổi sang true và React hiện “Còn hàng”. Cú bấm tiếp theo đổi lại false.',
-'Mark the interactive module with use client before imports. Run the build to exercise the actual Next.js boundary. The unit test alone only checks the interactive behavior.~Bạn đặt use client trước import ở module tương tác. Chạy build để kiểm ranh giới thật của Next.js. Test đơn vị chỉ kiểm hành vi tương tác.',
+'Mark the interactive module with use client before imports. Run the build to exercise the actual Next.js boundary. The unit test checks the behavior and the directive line, not the boundary itself.~Bạn đặt use client trước import ở module tương tác. Chạy build để kiểm ranh giới thật của Next.js. Test đơn vị kiểm hành vi và dòng chỉ thị, không kiểm chính ranh giới.',
 'Moving the directive to Page would make the async page a client component. The build catches that even if the button works in isolation.~Chuyển chỉ thị sang Page biến trang bất đồng bộ thành component phía khách. Build phát hiện lỗi dù nút hoạt động khi thử riêng.',
 'Use a form with query parameters if the entire filter should work without browser JavaScript.~Bạn dùng form với tham số truy vấn nếu bộ lọc cần hoạt động khi trình duyệt tắt JavaScript.',
 `import React from 'react';
@@ -62,10 +62,10 @@ export default async function Page({params}) {
   return <Filter slug={slug} />;
 }`,
 'app/items/[slug]/Filter.jsx':`'use client';
-import React from 'react';
+import React, {useState} from 'react';
 
 export default function Filter({slug}) {
-  const [only,setOnly]=React.useState(false);
+  const [only,setOnly]=useState(false);
   return <main>
     <h1>{slug}</h1>
     <button onClick={()=>setOnly(x=>!x)}>Lọc</button>

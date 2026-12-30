@@ -68,7 +68,7 @@ Build báo lỗi dùng hook trong Server Component. Trong App Router, mọi tệ
 
 **Sửa nhầm:** `'use server'`. Tên nghe đối xứng nhưng nghĩa khác hẳn: nó đánh dấu **hàm máy chủ** gọi được từ phía khách, không biến component thành phía khách.
 
-Đặt `'use client'` càng sâu càng tốt. Gắn lên `page.jsx` cũng hết lỗi, nhưng cả trang cùng mã phụ thuộc bị gửi xuống và `async` không còn dùng được. Test trong bài chạy bằng Vitest nên **không** bắt được việc thiếu chỉ thị; phải chạy `next build` mới thấy.
+Đặt `'use client'` càng sâu càng tốt. Gắn lên `page.jsx` cũng hết lỗi, nhưng cả trang cùng mã phụ thuộc bị gửi xuống và `async` không còn dùng được. Vitest không hiểu ranh giới này, nên bài có thêm một ca chỉ đọc dòng đầu của tệp. `next build` mới kiểm thật, và nó dò theo tên nhập: viết `React.useState` thay cho `import { useState }` thì build có thể lọt, lỗi chỉ hiện khi mở trang.
 [en]
 The build rejects a hook in a Server Component. In the App Router every file runs **on the server** by default, where there is no state and no click events. `Filter.jsx` calls `useState` with only a comment where the directive belongs.
 
@@ -80,4 +80,4 @@ Put `'use client';` on the first line of `Filter.jsx`. `page.jsx` stays: it awai
 
 **Wrong fix:** `'use server'`. It sounds symmetrical but means something else: it marks **server functions** callable from the client; it does not make a component client-side.
 
-Keep `'use client'` as deep as possible. On `page.jsx` it would also silence the error, but the whole page and its dependencies ship to the browser and `async` stops working. The exercise test runs in Vitest, so it does **not** catch a missing directive; only `next build` does.
+Keep `'use client'` as deep as possible. On `page.jsx` it would also silence the error, but the whole page and its dependencies ship to the browser and `async` stops working. Vitest knows nothing about this boundary, so the exercise adds a case that just reads the first line of the file. `next build` does the real check, and it looks at imported names: write `React.useState` instead of `import { useState }` and the build can pass, with the error showing only when the page is opened.

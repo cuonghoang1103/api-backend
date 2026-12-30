@@ -855,18 +855,18 @@
     "expected": "2/3\n"
   },
   "sb-91-2": {
-    "bam": "d69eaf8d401e8520",
+    "bam": "dc98f0933a2b4e53",
     "ra": [
+      "401\n",
       "200\n",
-      "200\n",
-      "200\n",
+      "403\n",
       "200\n"
     ],
     "starterFailed": 1,
     "wrongFailed": 1,
     "wrongInput": "PRIVATE GUEST DENY\n",
     "wrongOutput": "403\n",
-    "expected": "200\n"
+    "expected": "401\n"
   },
   "sb-91-4": {
     "bam": "d5bf0d7a2ccdbbf3",

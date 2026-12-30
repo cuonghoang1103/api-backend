@@ -19,30 +19,22 @@ The name misleads: 401 reads "Unauthorized" but means unauthenticated. In Spring
 
 === 91-2
 [vi]
-Trước khi đọc đáp án, cần biết một điều: đề này đang có lỗi. Luật trong đề là tuyến công khai trả 200; tuyến riêng trả 401 cho khách, 403 khi thiếu quyền, còn lại 200. Nhưng cả bốn ca chấm đều chờ `200`, và đáp án lưu kèm luôn in `200`:
+Hỏi lần lượt ba câu, câu nào trả lời được thì dừng. Tuyến có công khai không? Có thì xong: 200. Nếu không, người gọi có phải khách không? Có thì 401. Đã đăng nhập mà bị từ chối thì 403, còn lại 200.
 [code]
-Đáp án đó giúp qua bộ chấm hiện tại, **không** giải đúng bài toán. Đừng học theo.
+**Chạy tay:** `PRIVATE GUEST DENY` ra 401, `PUBLIC GUEST DENY` ra 200, `PRIVATE USER DENY` ra 403, `PRIVATE USER ALLOW` ra 200.
 
-Cách nghĩ đúng là hỏi lần lượt ba câu. Tuyến có công khai không? Nếu có, xong: 200. Nếu không, người gọi có phải khách không? Có thì 401. Đã đăng nhập mà bị từ chối thì 403, còn lại 200. Viết ra:
+**Sửa nhầm:** bỏ câu hỏi về khách, xét quyền luôn. Khi đó `PRIVATE GUEST DENY` ra 403: người chưa đăng nhập bị báo "không có quyền" thay vì được mời đăng nhập.
 
-`p[0].equals("PUBLIC") ? "200" : p[1].equals("GUEST") ? "401" : p[2].equals("DENY") ? "403" : "200"`
-
-**Chạy tay theo luật đề:** `PRIVATE GUEST DENY` ra 401, `PUBLIC GUEST DENY` ra 200, `PRIVATE USER DENY` ra 403, `PRIVATE USER ALLOW` ra 200.
-
-Thứ tự hai câu hỏi cuối là điểm cần nhớ: xét quyền trước danh tính thì khách nhận 403 thay vì 401. Authentication (bạn là ai) luôn đứng trước authorization (bạn được làm gì).
+Thứ tự hai câu hỏi cuối là điểm cần nhớ. Authentication (bạn là ai) luôn đứng trước authorization (bạn được làm gì). Nhóm hỗ trợ đọc mã cũng nhờ vậy mà tách được hai loại sự cố: nhiều 401 thì nghi phiên hết hạn, nhiều 403 thì nghi phân quyền.
 
 [en]
-Before reading the answer, know that this exercise is currently faulty. The stated rule is: public routes return 200; private routes return 401 for guests, 403 when permission is missing, otherwise 200. Yet all four graded cases expect `200`, and the stored answer always prints `200`:
+Ask three questions in turn and stop at the first one that settles it. Is the route public? Then you are done: 200. If not, is the caller a guest? Then 401. Signed in but denied gives 403, anything else 200.
 [code]
-That answer passes today's grader and does **not** solve the problem. Do not copy the idea.
+**Trace it:** `PRIVATE GUEST DENY` gives 401, `PUBLIC GUEST DENY` 200, `PRIVATE USER DENY` 403, `PRIVATE USER ALLOW` 200.
 
-The right reasoning asks three questions in turn. Is the route public? Then you are done: 200. If not, is the caller a guest? Then 401. Signed in but denied gives 403, anything else 200. Written out:
+**Wrong fix:** drop the guest question and go straight to permissions. `PRIVATE GUEST DENY` then gives 403: someone who has not signed in is told "not allowed" instead of being asked to sign in.
 
-`p[0].equals("PUBLIC") ? "200" : p[1].equals("GUEST") ? "401" : p[2].equals("DENY") ? "403" : "200"`
-
-**Trace under the stated rule:** `PRIVATE GUEST DENY` gives 401, `PUBLIC GUEST DENY` 200, `PRIVATE USER DENY` 403, `PRIVATE USER ALLOW` 200.
-
-The order of the last two questions is the thing to keep: check permission before identity and a guest gets 403 instead of 401. Authentication (who you are) always comes before authorization (what you may do).
+The order of the last two questions is the thing to keep. Authentication (who you are) always comes before authorization (what you may do). It is also how a support team tells two incidents apart: a burst of 401 points to expired sessions, a burst of 403 to permissions.
 
 === 91-3
 [vi]

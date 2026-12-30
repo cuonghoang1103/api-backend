@@ -25,7 +25,7 @@ export default walkAic('aic-07-2', "The right context, just enough", "Đưa đú
     "<p>Có trang tài liệu đặt sẵn một tệp chữ gọn cho AI đọc. Thử thêm đoạn này vào cuối địa chỉ xem. Đây là quy ước tự nguyện, nên có trang có, có trang không. Không thấy cũng chẳng sao. Còn server chuyên trả tài liệu thì tiện, nhưng nội dung có khi do cộng đồng góp vào. Nhớ so lại với bản bạn đang cài.</p>"],
   [8, "Signs of a full backpack",
     "<p>Signs that a session is too full: it forgets early instructions, repeats an idea you rejected, mixes names between tasks, or says it has summarized the conversation.</p>",
-    "<p>Cửa sổ ngữ cảnh to lắm rồi, đưa hết vào cho chắc? Không nên. Đây là dấu hiệu nó đã quá đầy. Quên điều bạn dặn từ đầu. Nhắc lại cách làm bạn đã bác. Lẫn tên hàm việc này với việc trước. Công cụ báo đã tóm tắt cuộc trò chuyện.</p>"],
+    "<p>Cửa sổ ngữ cảnh lớn lắm rồi, đưa hết vào cho chắc? Không nên. Đây là dấu hiệu nó đã quá đầy. Quên điều bạn dặn từ đầu. Nhắc lại cách làm bạn đã bác. Lẫn tên hàm việc này với việc trước. Công cụ báo đã tóm tắt cuộc trò chuyện.</p>"],
   [9, "It forgot “no new packages”",
     "<p>A state file outlives every session and your team can read it too. Repeating works for a while; capital letters do not help.</p>",
     "<p>Phiên đã dài, nó quên câu: không thêm gói. Cách nào chắc nhất? Câu ba. Tệp trạng thái sống lâu hơn mọi phiên, bạn cùng nhóm cũng đọc được. Nhắc lại thì chỉ được một lúc. Còn viết hoa thì, thôi, nó đâu có sợ.</p>"],

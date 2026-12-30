@@ -21,7 +21,7 @@ ${G09_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.1</span>
 <h2>Capstone: from one vague sentence to a plan you can hand over</h2>
-<p class="lead">The last four lessons build one real feature for <code>datlich</code>, from request to pull request. You are the tech lead: you decide, the agent types most of the code, and you answer for the result. This lesson does not add a single line to <code>src</code>. That is on purpose.</p>
+<p class="lead">These four lessons build one real feature for <code>datlich</code>, from request to pull request. You are the tech lead: you decide, the agent types most of the code, and you answer for the result. This lesson does not add a single line to <code>src</code>. That is on purpose.</p>
 
 <h3>Goals</h3>
 <ul>
@@ -283,7 +283,7 @@ $ git tag hop-dong-lap</div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.1</span>
 <h2>Dự án cuối: từ một câu nói mơ hồ tới một bản kế hoạch giao được</h2>
-<p class="lead">Bốn bài cuối làm trọn một tính năng thật cho <code>datlich</code>, từ yêu cầu tới pull request. Bạn đóng vai tech lead: bạn quyết định, agent gõ phần lớn mã, và bạn chịu trách nhiệm về kết quả. Bài này chưa có dòng mã nào trong <code>src</code>. Đó là chủ ý.</p>
+<p class="lead">Bốn bài này làm trọn một tính năng thật cho <code>datlich</code>, từ yêu cầu tới pull request. Bạn đóng vai tech lead: bạn quyết định, agent gõ phần lớn mã, và bạn chịu trách nhiệm về kết quả. Bài này chưa có dòng mã nào trong <code>src</code>. Đó là chủ ý.</p>
 
 <h3>Mục tiêu</h3>
 <ul>
@@ -1579,7 +1579,7 @@ ${G09_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.4</span>
 <h2>Capstone: the PR, the handover, and telling the story in interviews</h2>
-<p class="lead">The feature works. But for other people it exists only in what they can read: a pull request, a handover page, and the story you tell. The last lesson of the course produces all three, and answers the question you will certainly get: "which part is yours, and which part is the AI's?"</p>
+<p class="lead">The feature works. But for other people it exists only in what they can read: a pull request, a handover page, and the story you tell. The last lesson of the project produces all three, and answers the question you will certainly get: "which part is yours, and which part is the AI's?"</p>
 
 <h3>Goals</h3>
 <ul>
@@ -1760,13 +1760,13 @@ Deleted branch thu-lui (was 57cd358).</div>
 <li>The handover page keeps what you only learned by tripping.</li>
 <li>Tell the story through decisions and evidence. Be honest about the AI's part, and be able to explain every line you accepted.</li>
 </ul>
-<p>You have finished the course. The next step is not another AI course. It is using this way of working on your real project.</p>
+<p>You have finished the project. Use this way of working on your real project now. Chapters 10 to 12 go deeper into the tools, and show how to stay up to date.</p>
 <p><em>Environment: macOS, Node 22.23.3, git 2.51.1, run on 27/12/2026.</em></p>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.4</span>
 <h2>Dự án cuối: PR, bàn giao, và kể lại khi phỏng vấn</h2>
-<p class="lead">Tính năng chạy rồi. Nhưng với người khác, nó chỉ tồn tại qua những gì họ đọc được: một pull request, một trang bàn giao, và câu chuyện bạn kể. Bài cuối của khóa làm ba thứ đó, và trả lời câu hỏi mà bạn chắc chắn sẽ gặp: "phần nào là của em, phần nào là của AI?"</p>
+<p class="lead">Tính năng chạy rồi. Nhưng với người khác, nó chỉ tồn tại qua những gì họ đọc được: một pull request, một trang bàn giao, và câu chuyện bạn kể. Bài cuối của dự án làm ba thứ đó, và trả lời câu hỏi mà bạn chắc chắn sẽ gặp: "phần nào là của em, phần nào là của AI?"</p>
 
 <h3>Mục tiêu</h3>
 <ul>
@@ -1946,7 +1946,7 @@ Deleted branch thu-lui (was 57cd358).</div>
 <li>Trang bàn giao giữ lại những điều bạn chỉ biết sau khi vấp.</li>
 <li>Kể chuyện bằng quyết định và bằng chứng. Nói thật phần AI làm, và giải thích được mọi dòng mình đã nhận.</li>
 </ul>
-<p>Bạn đã đi hết khóa. Việc tiếp theo không phải một khóa AI nữa, mà là dùng đúng cách làm này cho đồ án thật của bạn.</p>
+<p>Bạn đã làm xong dự án. Giờ hãy dùng đúng cách này cho đồ án thật của bạn. Chương 10 tới 12 đi sâu vào từng công cụ, và cách học để không bị cũ.</p>
 <p><em>Môi trường: macOS, Node 22.23.3, git 2.51.1, chạy ngày 27/12/2026.</em></p>
 </div>
 `,

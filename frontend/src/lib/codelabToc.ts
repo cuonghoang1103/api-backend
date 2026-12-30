@@ -54,6 +54,10 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 4() { return dich('REST controller', 'REST controllers'); },
     get 5() { return dich('Validate dữ liệu và xử lý lỗi', 'Validation and error handling'); },
     6: 'Spring Data JPA + PostgreSQL',
+    get 7() { return dich('JPA chuyên sâu', 'Advanced JPA'); },
+    get 8() { return dich('Flyway và xoá mềm', 'Flyway and soft deletion'); },
+    9: 'Spring Security + JWT',
+    get 11() { return dich('Kiểm thử', 'Testing'); },
   },
   'java-core-practice': {
     get 0() { return dich('Học Java Core chuyên sâu thế nào', 'How to learn Java Core in depth'); },

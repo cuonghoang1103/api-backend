@@ -1,0 +1,22 @@
+=== m8-1
+[vi]
+lockMode xem khóa trên đối tượng trong giao dịch. page kiểm số SELECT.
+
+Hibernate báo PESSIMISTIC_WRITE khi đọc Mic. Hai lần mượn tuần tự chỉ tạo một phiếu.
+
+[code]
+
+Khóa đọc không đáp ứng yêu cầu khóa ghi. Test này chưa mô phỏng hai kết nối đồng thời.
+
+@Version cho phép phát hiện xung đột khi ghi nhưng có thể cần thử lại.
+
+[en]
+lockMode inspects the entity in a transaction. page counts SELECTs.
+
+Hibernate reports PESSIMISTIC_WRITE for Mic. Two sequential attempts create one ticket.
+
+[code]
+
+A read lock fails the write-lock contract. This test does not simulate concurrent connections.
+
+@Version detects write conflicts but may require retries.

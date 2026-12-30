@@ -1,0 +1,102 @@
+=== 95-1
+[vi]
+Xác định hai token có chung họ không.
+
+R1 dùng lại khiến R2 bị thu hồi.
+
+Chỉ chặn R1 bỏ sót R2.
+
+Cho phép khoảng chuyển tiếp giảm lỗi thử lại nhưng tăng cửa sổ rủi ro.
+
+[en]
+Check whether they share a family.
+
+Reuse of R1 revokes R2.
+
+Blocking only R1 leaves R2 active.
+
+A grace period helps retries but increases exposure.
+
+=== 95-2
+[vi]
+Theo dõi số hợp lệ duy nhất.
+
+1 2 1 đổi tới 3 rồi dùng lại 1 nên REVOKED.
+
+[code]
+
+Bỏ qua số cũ sẽ trả 3.
+
+Lưu trạng thái theo họ hỗ trợ thu hồi nhưng cần kho bền.
+
+[en]
+Track the only valid number.
+
+1 2 1 advances to 3 before reusing 1, yielding REVOKED.
+
+[code]
+
+Ignoring old numbers yields 3.
+
+Family state supports revocation but needs durable storage.
+
+=== 95-3
+[vi]
+Xét ảnh hưởng của ngoại lệ.
+
+Cờ mất cùng giao dịch bị hủy.
+
+Đọc cờ trước khi ném lỗi gây hiểu nhầm.
+
+Trả kết quả lỗi sau commit giữ cờ nhưng cần tổ chức luồng trả lời.
+
+[en]
+Consider exception handling.
+
+The flag disappears with the rollback.
+
+Reading the flag before failure is misleading.
+
+Returning the error after commit preserves the flag but changes control flow.
+
+=== 95-4
+[vi]
+Lọc họ rồi trạng thái.
+
+X X:A X:R Y:A chỉ đổi một token.
+
+[code]
+
+Đếm cả X:R cho 2.
+
+Thu hồi mọi phiên tăng bảo vệ nhưng đăng xuất cả máy khác.
+
+[en]
+Filter by family then state.
+
+X X:A X:R Y:A changes one token.
+
+[code]
+
+Counting X:R gives 2.
+
+Revoking all sessions protects more but signs out other devices.
+
+=== 95-5
+[vi]
+Xét phép đối chiếu một chiều.
+
+Kho giữ bản băm của token ngẫu nhiên đủ dài.
+
+Ghi token thô làm lộ thông tin dùng được.
+
+Lưu phiên phía máy chủ giúp thu hồi nhưng cần quản lý trạng thái.
+
+[en]
+Consider one-way matching.
+
+Store a hash of a sufficiently random token.
+
+Plain tokens expose usable credentials.
+
+Server sessions aid revocation but require state.

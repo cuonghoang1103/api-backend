@@ -1,0 +1,106 @@
+=== 87-1
+[vi]
+Xem phạm vi ràng buộc.
+
+M1 cũ vẫn chiếm khóa nên bị chặn.
+
+Ẩn khỏi danh sách không giải phóng UNIQUE.
+
+Chỉ mục riêng phần cho tái dùng nhưng cần xử lý khôi phục.
+
+[en]
+Check constraint scope.
+
+The old M1 still occupies the key, so insertion fails.
+
+Hiding a row does not release its unique key.
+
+A partial index permits reuse but complicates restoration.
+
+=== 87-2
+[vi]
+Chỉ xét danh sách đang dùng.
+
+M1 M10 cho RESTORE vì hai mã khác nhau.
+
+[code]
+
+Tìm tiền tố báo BUSY sai.
+
+Dựa vào unique trong kho xử lý đồng thời tốt hơn nhưng cần dịch lỗi.
+
+[en]
+Inspect active codes only.
+
+M1 M10 yields RESTORE because the codes differ.
+
+[code]
+
+Prefix matching gives a false BUSY.
+
+Database uniqueness handles concurrency but requires error translation.
+
+=== 87-3
+[vi]
+Chỉ giữ dòng chưa xóa trong chỉ mục.
+
+Dòng M1 đã xóa không chặn thêm M1 mới.
+
+[code]
+
+Chỉ mục thường không chặn hai M2 đang hoạt động.
+
+Bảng lưu trữ riêng giảm kích thước bảng chính nhưng khó khôi phục.
+
+[en]
+Index only active rows.
+
+A deleted M1 does not block a new M1.
+
+[code]
+
+A nonunique index allows two active M2s.
+
+An archive shrinks the main table but complicates restoration.
+
+=== 87-4
+[vi]
+Xem bảng vật lý.
+
+Ba dòng vẫn tồn tại nên trả 3.
+
+Đoán 2 vì nghĩ Hibernate sửa SQL trực tiếp.
+
+View hoạt động giúp lọc tập trung nhưng cần quản lý thêm đối tượng.
+
+[en]
+Inspect the physical table.
+
+All three rows remain, yielding 3.
+
+Expecting 2 assumes Hibernate rewrites native SQL.
+
+An active view centralizes filtering but adds a database object.
+
+=== 87-5
+[vi]
+Đếm A riêng.
+
+A D A cho 2/3 vì hai máy còn dùng.
+
+[code]
+
+Đếm mọi dòng là hoạt động cho 3/3.
+
+Đếm tại kho giảm tải mạng nhưng cần thêm truy vấn.
+
+[en]
+Count A separately.
+
+A D A gives 2/3 because two remain active.
+
+[code]
+
+Treating every row as active yields 3/3.
+
+Database counts reduce traffic but require a query.

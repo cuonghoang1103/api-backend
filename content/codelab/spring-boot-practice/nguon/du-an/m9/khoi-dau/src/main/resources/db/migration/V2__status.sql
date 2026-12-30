@@ -1,0 +1,3 @@
+ALTER TABLE loan ADD COLUMN state varchar(10);
+UPDATE loan SET state='OPEN';
+ALTER TABLE loan ALTER COLUMN state SET NOT NULL;

@@ -1,0 +1,22 @@
+=== 76-1
+[vi]
+page đặt lại bộ đếm sau khi nạp dữ liệu. occupied thử mượn hai lần.
+
+Hai mã Mic và Lens xuất hiện trong một truy vấn. Lượt mượn trùng giữ số phiếu ở 1.
+
+[code]
+
+JOIN thường vẫn để proxy tải riêng hai tên.
+
+Projection phù hợp danh sách chỉ đọc nhưng đổi hợp đồng repository.
+
+[en]
+page resets the counter after setup. occupied attempts a second checkout.
+
+Mic and Lens appear in one query. The duplicate attempt leaves one ticket.
+
+[code]
+
+An ordinary join still leaves two separate proxy loads.
+
+A projection suits read-only lists but changes the repository contract.

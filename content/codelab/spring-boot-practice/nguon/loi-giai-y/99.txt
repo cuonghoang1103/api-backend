@@ -1,0 +1,102 @@
+=== 99-1
+[vi]
+Xem nguồn do máy chủ quản lý.
+
+Người đăng nhập U1 là actor dù form ghi U2.
+
+Tin form làm sai lịch sử.
+
+Tác vụ nền có thể dùng danh tính hệ thống nhưng cần phân biệt rõ.
+
+[en]
+Find the server-controlled source.
+
+U1 is the actor even if the form claims U2.
+
+Trusting the form corrupts history.
+
+Jobs can use a system identity but need labeling.
+
+=== 99-2
+[vi]
+So từng cặp riêng.
+
+A:A B:C cho 1 vì chỉ B đổi.
+
+[code]
+
+Đếm mọi cặp cho 2.
+
+Lưu cả bản chụp dễ phục hồi nhưng tốn dung lượng.
+
+[en]
+Compare each pair separately.
+
+A:A B:C gives 1 because only B changed.
+
+[code]
+
+Counting every pair gives 2.
+
+Full snapshots aid recovery but take more space.
+
+=== 99-3
+[vi]
+Theo dõi ranh giới giao dịch.
+
+Cả hai bị hoàn tác.
+
+Tách giao dịch ghi nhận cả thay đổi thất bại.
+
+Nhật ký lần thử riêng phù hợp điều tra nhưng cần phân loại.
+
+[en]
+Trace transaction boundaries.
+
+Both writes roll back.
+
+A separate transaction could log a failed change.
+
+A separate attempt log aids investigation but needs labels.
+
+=== 99-4
+[vi]
+Liệt kê trường được phép.
+
+room note label cho room,label.
+
+[code]
+
+Chặn riêng password vẫn lộ note.
+
+DTO riêng tránh lộ trường mới nhưng cần bảo trì.
+
+[en]
+List approved fields.
+
+room note label yields room,label.
+
+[code]
+
+Blocking passwords alone exposes note.
+
+A dedicated DTO protects new fields but needs maintenance.
+
+=== 99-5
+[vi]
+Chọn quyền hẹp nhất.
+
+INSERT đủ để thêm sự kiện.
+
+ALL cho phép sửa lịch sử.
+
+Tách tài khoản báo cáo giảm quyền nhưng cần quản lý thêm.
+
+[en]
+Choose the narrowest permission.
+
+INSERT suffices for appending events.
+
+ALL permits history changes.
+
+A reporting account narrows access but adds administration.

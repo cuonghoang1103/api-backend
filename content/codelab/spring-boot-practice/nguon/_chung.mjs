@@ -12,6 +12,10 @@ import './_p3.mjs';
 import './_p4.mjs';
 import './_p5.mjs';
 import './_p6.mjs';
+import './_p7.mjs';
+import './_p8.mjs';
+import './_p9.mjs';
+import './_p11.mjs';
 import course from '../../../courses/spring-boot.mjs';
 
 const json = name => JSON.parse(fs.readFileSync(new URL(name, import.meta.url)));
@@ -96,9 +100,9 @@ function build(key,topic,s,i) {
   if(type==='choice') {
     const {code,options} = s;
     assert.equal(new Set(options).size,4,id);
-    const proof=sample[key+'-'+(i+1)];
+    const proof=s.example??sample[key+'-'+(i+1)];
     assert.ok(proof,id);
-    const compare=[...new Set(seen(...proof.slice(0,3)).split('\n'))].join('\n');
+    const compare=s.example?proof[0]:[...new Set(seen(...proof.slice(0,3)).split('\n'))].join('\n');
     const [question] = xaoCauHoi([{ma:'q1',de:both(ask),luaChon:options.map((o,n)=>({ma:'abcd'[n],noiDung:esc(both(o))})),dapAn:['a']}]);
     const read = lap(l=>meta.moTa[l]+pre(code)+para('Chọn một phương án rồi chỉ ra dòng mã hoặc dấu vết quyết định kết quả.~Pick one answer and identify the line of code or evidence that decides it.',l));
     const solution=lap(l=>meta.giaiThich[l]+pre(proof[3]+'\n'+compare));
@@ -143,7 +147,7 @@ function build(key,topic,s,i) {
   }
   if(type==='sql-pg') {
     const {db,query,wrong,checks}=s;
-    const starter=starters[key+'-'+(i+1)];
+    const starter=s.initial??starters[key+'-'+(i+1)];
     assert.ok(starter,id);
     const moTa=lap(l=>meta.moTa[l]+pre(db)+para('Máy chấm nạp lại dữ liệu cho từng kiểm. Viết SQL PostgreSQL trong query.sql. Dùng đúng tên cột và thứ tự trong hợp đồng.~The grader reloads the fixture for each check. Write PostgreSQL in query.sql. Follow the column names and ordering in the contract.',l));
     const kiem=checks.map((check,index)=>typeof check==='string' ?
@@ -179,9 +183,9 @@ export function lesson(url,ds) {
   const slug=url.split('/').at(-1).slice(0,-4);
   const section=course.sections.findIndex(s=>s.lessons.some(l=>l.slug===slug));
   const item=course.sections[section].lessons.find(l=>l.slug===slug);
-  const key=slug.startsWith('sb-moc-') ? 'm'+slug.at(-1) : slug.split('-').slice(1,3).join('');
+  const key=slug.startsWith('sb-moc-') ? 'm'+slug.split('-').at(-1) : slug.split('-').slice(1,3).join('');
   const name=item.title.split('|||')[1].replace(' — ',' ');
-  const ten=key.startsWith('m') ? section+'.'+(section===3?9:section===4?7:section===5?6:7)+' '+name.replace('🛠 ','') : name;
+  const ten=key.startsWith('m') ? section+'.'+(section===3?9:section===4?7:section===5?6:section===8?6:section===9?8:7)+' '+name.replace('🛠 ','') : name;
   const topic=item.title.split('|||')[0].replace(/^\d+\.\d+ — /,'');
   const de=ds.map((s,i)=>teach(build(key,topic,s,i),s,key,i,slug,answers['sb-'+key+'-'+(i+1)]));
   return {slug,ten,khoa:'spring-boot',ngonNgu:'java',de};

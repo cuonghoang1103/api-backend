@@ -1,0 +1,102 @@
+=== 114-1
+[vi]
+Giữ đúng phương ngữ.
+
+PostgreSQL thật kiểm được cú pháp và ràng buộc.
+
+Mock bỏ qua SQL.
+
+CSDL cài cục bộ rẻ hơn nhưng khó tái lập.
+
+[en]
+Match the database dialect.
+
+Real PostgreSQL checks syntax and constraints.
+
+A mock skips SQL.
+
+Local installations cost less but are harder to reproduce.
+
+=== 114-2
+[vi]
+So đầu mỗi lượt với cuối lượt kia.
+
+1 3 3 5 trả FREE vì 3 không thuộc lượt đầu.
+
+[code]
+
+Dùng <= báo trùng sai.
+
+Kiểu range PostgreSQL dễ đọc nhưng phụ thuộc hệ quản trị.
+
+[en]
+Compare each start with the other end.
+
+1 3 3 5 yields FREE because 3 is outside the first loan.
+
+[code]
+
+Using <= falsely reports overlap.
+
+PostgreSQL ranges simplify queries but tie them to a dialect.
+
+=== 114-3
+[vi]
+Xem thông tin container đang chạy.
+
+@ServiceConnection cung cấp địa chỉ và cổng thật.
+
+Cố định 5432 có thể trỏ sai kho.
+
+DynamicPropertySource linh hoạt nhưng cần tự khai báo.
+
+[en]
+Inspect the running container.
+
+@ServiceConnection supplies the actual host and port.
+
+Hardcoding 5432 can target another database.
+
+DynamicPropertySource is flexible but needs explicit wiring.
+
+=== 114-4
+[vi]
+Giữ tổng đã lưu riêng.
+
+2 COMMIT:1 ROLLBACK:4 trả 3.
+
+[code]
+
+Cộng mọi lần cho 7.
+
+Kho mới mỗi test cô lập tốt nhưng khởi động lâu hơn.
+
+[en]
+Track committed rows only.
+
+2 COMMIT:1 ROLLBACK:4 yields 3.
+
+[code]
+
+Adding every insert gives 7.
+
+Fresh databases isolate tests but add startup time.
+
+=== 114-5
+[vi]
+Tìm một biên bằng nhau.
+
+[1,3) và [3,5) chỉ chạm nhau.
+
+Hai lượt cách xa đều cho cùng đáp án.
+
+Kiểm thêm ca giao nhau bảo vệ chiều ngược nhưng tăng dữ liệu thử.
+
+[en]
+Find equal endpoints.
+
+[1,3) and [3,5) merely touch.
+
+Separated loans give the same result under both rules.
+
+An overlapping case checks the other direction but adds fixtures.

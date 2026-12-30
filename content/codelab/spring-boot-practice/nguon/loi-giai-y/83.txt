@@ -1,0 +1,106 @@
+=== 83-1
+[vi]
+Xem hành vi khi trùng khóa.
+
+MIC vẫn giữ tên cũ khi bỏ qua xung đột.
+
+UPDATE đổi tên ngoài ý muốn.
+
+Upsert cập nhật được tên nhưng ghi đè chỉnh sửa tay.
+
+[en]
+Check conflict behavior.
+
+MIC keeps its original label when skipped.
+
+UPDATE changes the name.
+
+Upsert updates names but overwrites manual edits.
+
+=== 83-2
+[vi]
+Bỏ mã đã có.
+
+A A B B chỉ thêm B nên trả 1.
+
+[code]
+
+Đếm từng B cho 2.
+
+SQL unique chặn trùng nhưng cần xử lý lỗi ghi.
+
+[en]
+Exclude the existing code.
+
+A A B B adds B alone, yielding 1.
+
+[code]
+
+Counting both Bs yields 2.
+
+SQL uniqueness blocks duplicates but requires handling conflicts.
+
+=== 83-3
+[vi]
+Dùng khóa code để phát hiện trùng.
+
+MIC giữ Local và LENS nhận Lens.
+
+[code]
+
+Ghi đè làm mất Local.
+
+Tách dữ liệu mặc định và tên riêng linh hoạt hơn nhưng cần thêm bảng.
+
+[en]
+Use code to detect collisions.
+
+MIC keeps Local and LENS gets Lens.
+
+[code]
+
+Overwriting loses Local.
+
+Separate default and custom labels offer flexibility but add a table.
+
+=== 83-4
+[vi]
+Xét quy tắc của tệp lặp lại.
+
+Tệp R__ thay đổi nên chạy lại.
+
+Xem R__ như V1 sẽ dự đoán lỗi sai.
+
+V mới phù hợp thay đổi một lần nhưng thêm phiên bản.
+
+[en]
+Check repeatable migration rules.
+
+The changed R__ file runs again.
+
+Treating R__ as V1 predicts the wrong outcome.
+
+A new V suits one-time changes but adds a version.
+
+=== 83-5
+[vi]
+Kiểm môi trường trước tiền tố.
+
+PROD D:A G:B chỉ nạp một mã.
+
+[code]
+
+Đếm toàn bộ sẽ nhập máy mẫu vào PROD.
+
+Tách thư mục dễ kiểm tra nhưng cần cấu hình đường dẫn.
+
+[en]
+Check the environment before prefixes.
+
+PROD D:A G:B loads one code.
+
+[code]
+
+Counting everything includes demo stock in PROD.
+
+Separate folders aid review but require path configuration.

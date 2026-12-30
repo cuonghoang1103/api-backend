@@ -1,0 +1,106 @@
+=== 74-1
+[vi]
+Xác định lúc lấy ảnh dữ liệu.
+
+Lần đọc mới thấy 4.
+
+Giữ 5 là nhầm với Repeatable Read.
+
+Repeatable Read giữ ảnh cũ nhưng có thể cần thử lại.
+
+[en]
+Locate snapshot creation.
+
+The new statement sees 4.
+
+Keeping 5 assumes Repeatable Read.
+
+Repeatable Read retains a snapshot but may require retries.
+
+=== 74-2
+[vi]
+Phân biệt ảnh theo câu và theo giao dịch.
+
+RR 5 4 vẫn thấy 5.
+
+[code]
+
+Luôn lấy 4 sai với RR.
+
+Đọc một lần tránh lệch nhưng không thấy cập nhật mới.
+
+[en]
+Distinguish statement and transaction snapshots.
+
+RR 5 4 still sees 5.
+
+[code]
+
+Always taking 4 fails on RR.
+
+One read avoids divergence but misses updates.
+
+=== 74-3
+[vi]
+So hai tập theo chiều thời gian.
+
+Mã 3 mới xuất hiện nên trả 3.
+
+[code]
+
+Đảo chiều trả 1 thay vì 3.
+
+NOT EXISTS linh hoạt hơn nhưng cần loại trùng.
+
+[en]
+Compare sets in time order.
+
+ID 3 is new, giving 3.
+
+[code]
+
+Reversing the sets returns 1.
+
+NOT EXISTS is flexible but needs deduplication.
+
+=== 74-4
+[vi]
+Xét điều kiện chung thay vì từng dòng.
+
+Hai phiên có thể cùng lưu và để quầy trống.
+
+RR không luôn bảo vệ quy tắc liên dòng.
+
+Serializable có thể hủy một giao dịch, cần thử lại.
+
+[en]
+Inspect the shared rule across rows.
+
+Both may commit and leave the desk unattended.
+
+RR does not guarantee cross-row invariants.
+
+Serializable can abort one transaction and require retries.
+
+=== 74-5
+[vi]
+Kiểm mã và giới hạn riêng.
+
+40001 1 còn một lần nên trả RETRY.
+
+[code]
+
+Chỉ kiểm mã khiến 40001 2 tiếp tục thử.
+
+Chờ ngẫu nhiên giảm tranh chấp nhưng tăng độ trễ.
+
+[en]
+Check code and limit separately.
+
+40001 1 permits one more retry, yielding RETRY.
+
+[code]
+
+Checking only the code retries 40001 2.
+
+Random backoff reduces contention but adds delay.

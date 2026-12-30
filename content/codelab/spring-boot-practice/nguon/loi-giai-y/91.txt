@@ -1,0 +1,102 @@
+=== 91-1
+[vi]
+Xét danh tính trước quyền.
+
+Thiếu danh tính nên API trả 401.
+
+403 thường dành cho người đã xác thực thiếu quyền.
+
+Trang HTML có thể chuyển tới đăng nhập nhưng API cần mã rõ.
+
+[en]
+Consider identity before permissions.
+
+Missing identity yields 401.
+
+403 typically means authenticated but forbidden.
+
+HTML may redirect to login but APIs need clear statuses.
+
+=== 91-2
+[vi]
+Xét tuyến trước danh tính.
+
+PRIVATE GUEST DENY trả 401 vì chưa biết người gọi.
+
+[code]
+
+Kiểm quyền trước sẽ trả 403.
+
+Bảng quyết định giúp rà chính sách nhưng tăng số dòng.
+
+[en]
+Check the route before identity.
+
+PRIVATE GUEST DENY returns 401 because identity is missing.
+
+[code]
+
+Checking permissions first yields 403.
+
+A decision table aids review but adds rows.
+
+=== 91-3
+[vi]
+Đọc từ trên xuống.
+
+Quy tắc chung yêu cầu đăng nhập nên trả 401.
+
+Chọn mẫu cụ thể nhất bỏ qua thứ tự.
+
+Đặt ngoại lệ trước giúp rõ ý nhưng cần kiểm khi thêm tuyến.
+
+[en]
+Read from top to bottom.
+
+The general rule requires authentication, yielding 401.
+
+Choosing the most specific pattern ignores order.
+
+Leading exceptions clarify intent but need route checks.
+
+=== 91-4
+[vi]
+Tìm lần dừng đầu tiên.
+
+PASS STOP STOP dừng ở 2.
+
+[code]
+
+Tìm cuối trả 3 sai.
+
+Ghi từng bước giúp điều tra nhưng sinh thêm log.
+
+[en]
+Find the first stop.
+
+PASS STOP STOP stops at 2.
+
+[code]
+
+Using the last stop yields 3.
+
+Per-step logging aids diagnosis but adds output.
+
+=== 91-5
+[vi]
+Phân biệt thiếu quyền và thiếu danh tính.
+
+U1 khác U2 nên trả 403.
+
+Trả 401 khiến khách đăng nhập lại vô ích.
+
+404 che sự tồn tại nhưng cần chính sách nhất quán.
+
+[en]
+Distinguish permissions from identity.
+
+U1 differs from U2, giving 403.
+
+401 prompts an unnecessary login.
+
+404 conceals existence but requires consistent policy.

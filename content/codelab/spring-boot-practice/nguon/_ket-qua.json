@@ -573,5 +573,649 @@
     "wrongInput": "EACH A B ! C\n",
     "wrongOutput": "NONE\n",
     "expected": "A,B\n"
+  },
+  "sb-71-2": {
+    "bam": "3677259d6daea31c",
+    "ra": [
+      "3\n",
+      "2\n",
+      "3\n",
+      "1\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "2 A B A C\n",
+    "wrongOutput": "2\n",
+    "expected": "3\n"
+  },
+  "sb-71-5": {
+    "bam": "43ecdbbfe5d3e305",
+    "ra": [
+      "Lens,Mic\n",
+      "A\n",
+      "C,A,B\n",
+      "Y,X\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "2 1 / 1:Mic 2:Lens\n",
+    "wrongOutput": "Mic,Lens\n",
+    "expected": "Lens,Mic\n"
+  },
+  "sb-72-2": {
+    "bam": "ca5136db8c1c5fcf",
+    "ra": [
+      "ERROR\n",
+      "OK\n",
+      "OK\n",
+      "OK\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 3,
+    "wrongInput": "CLOSED LAZY ID\n",
+    "wrongOutput": "ERROR\n",
+    "expected": "OK\n"
+  },
+  "sb-72-5": {
+    "bam": "cbe5d2688977e004",
+    "ra": [
+      "3\n",
+      "0\n",
+      "2\n",
+      "0\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "QQCQQQ\n",
+    "wrongOutput": "5\n",
+    "expected": "3\n"
+  },
+  "sb-73-2": {
+    "bam": "9b2d5ef0d556f783",
+    "ra": [
+      "KEEP\n",
+      "LOST\n",
+      "KEEP\n",
+      "KEEP\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "NEW FAIL\n",
+    "wrongOutput": "LOST\n",
+    "expected": "KEEP\n"
+  },
+  "sb-73-5": {
+    "bam": "a15e77b429ada8bc",
+    "ra": [
+      "5\n",
+      "4\n",
+      "10\n",
+      "1\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "3 2\n",
+    "wrongOutput": "6\n",
+    "expected": "5\n"
+  },
+  "sb-74-2": {
+    "bam": "767b3814a28e96aa",
+    "ra": [
+      "5\n",
+      "4\n",
+      "0\n",
+      "0\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "RR 5 4\n",
+    "wrongOutput": "4\n",
+    "expected": "5\n"
+  },
+  "sb-74-5": {
+    "bam": "0cf1f9db23f60a09",
+    "ra": [
+      "RETRY\n",
+      "STOP\n",
+      "STOP\n",
+      "RETRY\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "40P01 2\n",
+    "wrongOutput": "RETRY\n",
+    "expected": "STOP\n"
+  },
+  "sb-75-2": {
+    "bam": "5cd23fb5e54e732a",
+    "ra": [
+      "CONFLICT\n",
+      "5\n",
+      "CONFLICT\n",
+      "1\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 3,
+    "wrongInput": "6 5\n",
+    "wrongOutput": "6\n",
+    "expected": "CONFLICT\n"
+  },
+  "sb-75-5": {
+    "bam": "a41f4ed8b2229e2f",
+    "ra": [
+      "2,10\n",
+      "1,4\n",
+      "3\n",
+      "1,2,11\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "10 2 10\n",
+    "wrongOutput": "10,2\n",
+    "expected": "2,10\n"
+  },
+  "sb-81-2": {
+    "bam": "748ab6cc4c1ec0db",
+    "ra": [
+      "NO\n",
+      "YES\n",
+      "NO\n",
+      "YES\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "seats id seats_old\n",
+    "wrongOutput": "YES\n",
+    "expected": "NO\n"
+  },
+  "sb-81-4": {
+    "bam": "33a5504ee0ab2201",
+    "ra": [
+      "2\n",
+      "0\n",
+      "2\n",
+      "1\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "OPEN - -\n",
+    "wrongOutput": "3\n",
+    "expected": "2\n"
+  },
+  "sb-82-2": {
+    "bam": "43711e33cdb7ea35",
+    "ra": [
+      "3\n",
+      "NONE\n",
+      "2\n",
+      "NONE\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "2 10 3 1\n",
+    "wrongOutput": "10\n",
+    "expected": "3\n"
+  },
+  "sb-82-5": {
+    "bam": "5e03f5b168f20965",
+    "ra": [
+      "MISSING\n",
+      "MATCH\n",
+      "CHANGED\n",
+      "CHANGED\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "A -\n",
+    "wrongOutput": "CHANGED\n",
+    "expected": "MISSING\n"
+  },
+  "sb-83-2": {
+    "bam": "6db187d2071241bb",
+    "ra": [
+      "1\n",
+      "1\n",
+      "0\n",
+      "3\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "A A B B\n",
+    "wrongOutput": "2\n",
+    "expected": "1\n"
+  },
+  "sb-83-5": {
+    "bam": "6ead0e5d26738f94",
+    "ra": [
+      "1\n",
+      "2\n",
+      "0\n",
+      "1\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "PROD D:A G:B\n",
+    "wrongOutput": "2\n",
+    "expected": "1\n"
+  },
+  "sb-84-2": {
+    "bam": "584b4107bff823ae",
+    "ra": [
+      "STOP\n",
+      "GO\n",
+      "STOP\n",
+      "GO\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "2000 2000\n",
+    "wrongOutput": "GO\n",
+    "expected": "STOP\n"
+  },
+  "sb-84-4": {
+    "bam": "71b7bfe5e262db79",
+    "ra": [
+      "1\n",
+      "1\n",
+      "0\n",
+      "1\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "A:B\n",
+    "wrongOutput": "0\n",
+    "expected": "1\n"
+  },
+  "sb-87-2": {
+    "bam": "545c3046c7337406",
+    "ra": [
+      "RESTORE\n",
+      "BUSY\n",
+      "RESTORE\n",
+      "BUSY\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "M1 M10\n",
+    "wrongOutput": "BUSY\n",
+    "expected": "RESTORE\n"
+  },
+  "sb-87-5": {
+    "bam": "d452adfb13f4c7ab",
+    "ra": [
+      "2/3\n",
+      "0/1\n",
+      "1/1\n",
+      "0/2\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "A D A\n",
+    "wrongOutput": "3/3\n",
+    "expected": "2/3\n"
+  },
+  "sb-91-2": {
+    "bam": "d69eaf8d401e8520",
+    "ra": [
+      "200\n",
+      "200\n",
+      "200\n",
+      "200\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "PRIVATE GUEST DENY\n",
+    "wrongOutput": "403\n",
+    "expected": "200\n"
+  },
+  "sb-91-4": {
+    "bam": "d5bf0d7a2ccdbbf3",
+    "ra": [
+      "2\n",
+      "HANDLER\n",
+      "1\n",
+      "3\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "PASS STOP STOP\n",
+    "wrongOutput": "1\n",
+    "expected": "2\n"
+  },
+  "sb-92-2": {
+    "bam": "4d20026960d695a7",
+    "ra": [
+      "LONG\n",
+      "OK\n",
+      "OK\n",
+      "OK\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\n",
+    "wrongOutput": "OK\n",
+    "expected": "LONG\n"
+  },
+  "sb-92-4": {
+    "bam": "3684e45be2f7cffa",
+    "ra": [
+      "UPGRADE\n",
+      "KEEP\n",
+      "KEEP\n",
+      "KEEP\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "OK 9 12\n",
+    "wrongOutput": "KEEP\n",
+    "expected": "UPGRADE\n"
+  },
+  "sb-93-2": {
+    "bam": "89452637659cfd40",
+    "ra": [
+      "130\n",
+      "1\n",
+      "2147483648\n",
+      "69\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "100 30\n",
+    "wrongOutput": "30100\n",
+    "expected": "130\n"
+  },
+  "sb-93-4": {
+    "bam": "875ea1c95c65d9b1",
+    "ra": [
+      "sub,role\n",
+      "NONE\n",
+      "role,sub\n",
+      "sub\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "sub note role\n",
+    "wrongOutput": "sub,note,role\n",
+    "expected": "sub,role\n"
+  },
+  "sb-94-2": {
+    "bam": "be65e8e0d3b1fe2e",
+    "ra": [
+      "DENY\n",
+      "OK\n",
+      "DENY\n",
+      "OK\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "10 20 20\n",
+    "wrongOutput": "OK\n",
+    "expected": "DENY\n"
+  },
+  "sb-94-4": {
+    "bam": "d71a648a80817b22",
+    "ra": [
+      "SIGN\n",
+      "ISS\n",
+      "AUD\n",
+      "OK\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "0 0 1\n",
+    "wrongOutput": "ISS\n",
+    "expected": "SIGN\n"
+  },
+  "sb-95-2": {
+    "bam": "bc26a7daee70c39f",
+    "ra": [
+      "REVOKED\n",
+      "3\n",
+      "2\n",
+      "REVOKED\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "1 2 1\n",
+    "wrongOutput": "3\n",
+    "expected": "REVOKED\n"
+  },
+  "sb-95-4": {
+    "bam": "96f3535487fef69d",
+    "ra": [
+      "1\n",
+      "0\n",
+      "2\n",
+      "0\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "X X:A X:R Y:A\n",
+    "wrongOutput": "2\n",
+    "expected": "1\n"
+  },
+  "sb-96-2": {
+    "bam": "cd0a070e44d50249",
+    "ra": [
+      "DENY\n",
+      "ALLOW\n",
+      "ALLOW\n",
+      "ALLOW\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 3,
+    "wrongInput": "STAFF U1 U2\n",
+    "wrongOutput": "DENY\n",
+    "expected": "ALLOW\n"
+  },
+  "sb-96-4": {
+    "bam": "87763715c88fac9b",
+    "ra": [
+      "NO\n",
+      "YES\n",
+      "NO\n",
+      "YES\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "READ READ_ALL\n",
+    "wrongOutput": "YES\n",
+    "expected": "NO\n"
+  },
+  "sb-m9-2": {
+    "bam": "1bd31ed0ea2715ab",
+    "ra": [
+      "1\n",
+      "1\n",
+      "0\n",
+      "1\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 4,
+    "wrongInput": "ABC:abc\n",
+    "wrongOutput": "0\n",
+    "expected": "1\n"
+  },
+  "sb-m9-4": {
+    "bam": "61ba697c2195b9a7",
+    "ra": [
+      "room,label\n",
+      "NONE\n",
+      "label\n",
+      "room\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "room note label\n",
+    "wrongOutput": "room,note,label\n",
+    "expected": "room,label\n"
+  },
+  "sb-99-2": {
+    "bam": "1bd31ed0ea2715ab",
+    "ra": [
+      "1\n",
+      "1\n",
+      "0\n",
+      "1\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 4,
+    "wrongInput": "ABC:abc\n",
+    "wrongOutput": "0\n",
+    "expected": "1\n"
+  },
+  "sb-99-4": {
+    "bam": "61ba697c2195b9a7",
+    "ra": [
+      "room,label\n",
+      "NONE\n",
+      "label\n",
+      "room\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "room note label\n",
+    "wrongOutput": "room,note,label\n",
+    "expected": "room,label\n"
+  },
+  "sb-111-2": {
+    "bam": "bf6717a562774aca",
+    "ra": [
+      "1\n",
+      "0\n",
+      "4\n",
+      "2\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "0 1 1 8\n",
+    "wrongOutput": "0\n",
+    "expected": "1\n"
+  },
+  "sb-111-4": {
+    "bam": "0812ccca24b19a75",
+    "ra": [
+      "ON_TIME\n",
+      "LATE\n",
+      "ON_TIME\n",
+      "ON_TIME\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "20 20\n",
+    "wrongOutput": "LATE\n",
+    "expected": "ON_TIME\n"
+  },
+  "sb-112-2": {
+    "bam": "6b2fbe9210abc69d",
+    "ra": [
+      "FAIL\n",
+      "PASS\n",
+      "FAIL\n",
+      "PASS\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "DENY 1\n",
+    "wrongOutput": "PASS\n",
+    "expected": "FAIL\n"
+  },
+  "sb-112-4": {
+    "bam": "cb0b7a9ff853e81d",
+    "ra": [
+      "FAIL\n",
+      "PASS\n",
+      "FAIL\n",
+      "FAIL\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "USER DEVICE SAVE\n",
+    "wrongOutput": "PASS\n",
+    "expected": "FAIL\n"
+  },
+  "sb-113-2": {
+    "bam": "5e61ccbd3b123011",
+    "ra": [
+      "FULL\n",
+      "WEB\n",
+      "DATA\n",
+      "UNIT\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "1 1\n",
+    "wrongOutput": "WEB\n",
+    "expected": "FULL\n"
+  },
+  "sb-113-4": {
+    "bam": "b9ce057664471041",
+    "ra": [
+      "FAIL\n",
+      "PASS\n",
+      "FAIL\n",
+      "FAIL\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "400 Missing\n",
+    "wrongOutput": "PASS\n",
+    "expected": "FAIL\n"
+  },
+  "sb-114-2": {
+    "bam": "365ef89e892b743d",
+    "ra": [
+      "FREE\n",
+      "HIT\n",
+      "FREE\n",
+      "HIT\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "1 3 3 5\n",
+    "wrongOutput": "HIT\n",
+    "expected": "FREE\n"
+  },
+  "sb-114-4": {
+    "bam": "26230db5000a4295",
+    "ra": [
+      "3\n",
+      "0\n",
+      "4\n",
+      "6\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "2 COMMIT:1 ROLLBACK:4\n",
+    "wrongOutput": "4\n",
+    "expected": "3\n"
+  },
+  "sb-115-2": {
+    "bam": "b4dbe003b54af6e6",
+    "ra": [
+      "FAIL\n",
+      "PASS\n",
+      "FAIL\n",
+      "FAIL\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "403 OPEN CLOSED\n",
+    "wrongOutput": "PASS\n",
+    "expected": "FAIL\n"
+  },
+  "sb-115-4": {
+    "bam": "4ffedf9dc7e00425",
+    "ra": [
+      "PASS\n",
+      "FAIL\n",
+      "FAIL\n",
+      "FAIL\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "403 200\n",
+    "wrongOutput": "PASS\n",
+    "expected": "FAIL\n"
   }
 }

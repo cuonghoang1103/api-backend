@@ -1,0 +1,102 @@
+=== 111-1
+[vi]
+Tìm phép so có hai đối số.
+
+assertEquals báo mong 2 nhưng nhận 3.
+
+assertTrue chỉ báo điều kiện sai.
+
+AssertJ cho thông báo dễ đọc nhưng thêm thư viện.
+
+[en]
+Find a two-argument comparison.
+
+assertEquals reports expected 2 and actual 3.
+
+assertTrue reports a false condition.
+
+AssertJ gives readable messages but adds a dependency.
+
+=== 111-2
+[vi]
+Giữ tập mốc còn thiếu.
+
+0 1 1 8 thiếu 7 nên trả 1.
+
+[code]
+
+Đếm số lần thử cho 0 sai.
+
+Parameterized test chạy từng mốc rõ ràng nhưng cần khai báo dữ liệu.
+
+[en]
+Track missing boundaries.
+
+0 1 1 8 misses 7, giving 1.
+
+[code]
+
+Counting trials gives a false zero.
+
+Parameterized tests isolate boundaries but need fixtures.
+
+=== 111-3
+[vi]
+Xem vòng đời mặc định.
+
+Mỗi lần bắt đầu rỗng nên thấy 1.
+
+Nếu rows là static, A thêm Mic rồi B thêm Lens thì B thấy 2 và trượt. Đảo thứ tự làm A trượt. Dùng danh sách riêng cho mỗi lần chạy.
+
+PER_CLASS giảm khởi tạo nhưng cần dọn dữ liệu.
+
+[en]
+Check default lifecycle.
+
+Each starts empty, so both see one.
+
+With static rows, A adds Mic and B adds Lens. B sees two and fails. Reverse the order and A fails. Give each test a fresh list.
+
+PER_CLASS reduces setup but requires cleanup.
+
+=== 111-4
+[vi]
+Kiểm riêng trường hợp bằng nhau.
+
+20 20 cho ON_TIME.
+
+[code]
+
+Dùng >= báo muộn sai.
+
+Instant hỗ trợ ngày giờ đầy đủ nhưng cần parse.
+
+[en]
+Check equality explicitly.
+
+20 20 yields ON_TIME.
+
+[code]
+
+Using >= wrongly reports late.
+
+Instant supports timestamps but needs parsing.
+
+=== 111-5
+[vi]
+Tìm kiểu test nhận tham số.
+
+Bốn dòng CSV tạo bốn lần chạy.
+
+@Test thường không lấy dữ liệu từ CsvSource.
+
+Bốn test riêng dễ đặt tên nhưng lặp mã.
+
+[en]
+Find a parameterized test.
+
+Four CSV rows produce four invocations.
+
+Plain @Test does not consume CsvSource.
+
+Separate tests allow names but repeat code.

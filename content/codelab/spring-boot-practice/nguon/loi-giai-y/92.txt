@@ -1,0 +1,102 @@
+=== 92-1
+[vi]
+Đọc thông tin muối trong chuỗi đã lưu.
+
+matches dùng thông tin trong bản lưu để kiểm.
+
+Băm lại rồi so chuỗi thường thất bại.
+
+Đổi thuật toán cần kế hoạch nâng cấp bản băm.
+
+[en]
+Consider the salt in the stored hash.
+
+matches uses the stored parameters for verification.
+
+Re-encoding and comparing strings usually fails.
+
+Changing algorithms requires a hash upgrade plan.
+
+=== 92-2
+[vi]
+Đo sau khi mã hóa.
+
+19 emoji mặt cười chiếm 76 byte nên LONG.
+
+[code]
+
+Đếm đơn vị UTF-16 cho 38 và nhận sai.
+
+Chọn thuật toán khác tránh giới hạn này nhưng cần đổi chính sách.
+
+[en]
+Measure encoded data.
+
+Nineteen smileys use 76 bytes, yielding LONG.
+
+[code]
+
+Counting UTF-16 units gives 38 and accepts it.
+
+Another algorithm avoids this limit but needs a policy change.
+
+=== 92-3
+[vi]
+Xét hai lần encode độc lập.
+
+Cùng mật khẩu với muối khác nhau có thể cho bản băm khác.
+
+So chuỗi băm không xác định được mật khẩu giống nhau.
+
+Dùng thư viện quản lý muối tránh lỗi tự triển khai nhưng phụ thuộc cấu hình.
+
+[en]
+Consider independent encodings.
+
+Different salts can produce different hashes for the same password.
+
+Hash comparison cannot establish password equality.
+
+Library-managed salt avoids custom mistakes but relies on configuration.
+
+=== 92-4
+[vi]
+Kiểm thành công trước.
+
+OK 9 12 cần nâng cấp.
+
+[code]
+
+So chữ bỏ sót 9 nhỏ hơn 12.
+
+Đặt lại mật khẩu đồng loạt nhanh nhưng gây gián đoạn.
+
+[en]
+Check success first.
+
+OK 9 12 needs an upgrade.
+
+[code]
+
+Lexical comparison misses 9 below 12.
+
+Forced resets are immediate but disruptive.
+
+=== 92-5
+[vi]
+Tránh nêu trường nào sai.
+
+Cả hai nhận thông báo thông tin đăng nhập không hợp lệ.
+
+Nêu tên vắng tiết lộ tài khoản.
+
+Ghi nguyên nhân nội bộ giúp hỗ trợ nhưng cần hạn chế truy cập.
+
+[en]
+Avoid pinpointing the failing field.
+
+Both receive an invalid credentials message.
+
+Reporting a missing username reveals account existence.
+
+Internal reasons aid support but require restricted access.

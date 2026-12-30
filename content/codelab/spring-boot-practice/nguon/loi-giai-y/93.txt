@@ -1,0 +1,102 @@
+=== 93-1
+[vi]
+Phân biệt người và nơi phát.
+
+sub=U1 đại diện U1.
+
+iss định danh nơi phát.
+
+Mã nội bộ riêng linh hoạt nhưng cần quy ước.
+
+[en]
+Separate subject from issuer.
+
+sub=U1 identifies U1.
+
+iss identifies the issuer.
+
+Custom IDs need a convention.
+
+=== 93-2
+[vi]
+Giữ cùng đơn vị.
+
+100 30 hết hạn ở 130.
+
+[code]
+
+Nhân 1000 cho 30100 sai đơn vị.
+
+Instant làm rõ đơn vị nhưng thêm chuyển đổi.
+
+[en]
+Keep one unit.
+
+100 30 expires at 130.
+
+[code]
+
+Multiplying by 1000 gives 30100 in the wrong unit.
+
+Instant clarifies units but requires conversion.
+
+=== 93-3
+[vi]
+Đọc đối tượng đích.
+
+aud=desk chỉ đích nhận là desk.
+
+Dùng iss kiểm sai đối tượng.
+
+Tách nơi phát theo API dễ cô lập nhưng khó vận hành.
+
+[en]
+Identify the recipient.
+
+aud=desk identifies the desk as recipient.
+
+iss checks the wrong party.
+
+Separate issuers improve isolation but add operations.
+
+=== 93-4
+[vi]
+Dùng danh sách cho phép.
+
+sub note role trả sub,role.
+
+[code]
+
+Chỉ loại password vẫn để lộ note.
+
+DTO riêng dễ kiểm kiểu nhưng cần ánh xạ.
+
+[en]
+Use an allowlist.
+
+sub note role yields sub,role.
+
+[code]
+
+Blocking password alone leaves note exposed.
+
+A dedicated DTO adds type safety but requires mapping.
+
+=== 93-5
+[vi]
+Xét nơi nắm chính sách.
+
+Máy chủ cấp BORROWER theo quy định.
+
+Tin trường role của form làm mất kiểm soát.
+
+Duyệt thủ công thêm kiểm soát nhưng chậm hơn.
+
+[en]
+Locate the policy owner.
+
+The server grants BORROWER by policy.
+
+Trusting the submitted role loses control.
+
+Manual approval adds control but delays registration.

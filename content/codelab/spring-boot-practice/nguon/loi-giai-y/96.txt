@@ -1,0 +1,102 @@
+=== 96-1
+[vi]
+Phân biệt vai trò và chuỗi quyền.
+
+Spring tìm ROLE_STAFF.
+
+STAFF trần không khớp.
+
+hasAuthority cho phép tên tùy ý nhưng cần thống nhất.
+
+[en]
+Distinguish roles and authority names.
+
+Spring looks for ROLE_STAFF.
+
+Bare STAFF does not match.
+
+hasAuthority allows custom names but needs consistency.
+
+=== 96-2
+[vi]
+Xét quyền nhân viên và quyền chủ riêng.
+
+USER U1 U2 trả DENY vì khác chủ.
+
+[code]
+
+Chỉ kiểm đăng nhập cho phép U1 xem U2.
+
+Lọc ở repository giảm dữ liệu tải nhưng cần xử lý trường hợp vắng.
+
+[en]
+Check staff and ownership separately.
+
+USER U1 U2 returns DENY because owners differ.
+
+[code]
+
+Checking login alone lets U1 view U2’s record.
+
+Repository filtering reduces data but needs missing-record handling.
+
+=== 96-3
+[vi]
+Tách dữ liệu khách khai báo khỏi danh tính.
+
+Chủ là U1 theo danh tính đã xác thực.
+
+Tin U2 trong form gán sai người.
+
+Chức năng đặt hộ cần quyền riêng nhưng tăng số quy tắc.
+
+[en]
+Separate submitted data from identity.
+
+U1 is the authenticated owner.
+
+Trusting U2 assigns the wrong borrower.
+
+Delegation requires dedicated permissions and extra rules.
+
+=== 96-4
+[vi]
+Loại token đầu khỏi danh sách.
+
+READ READ_ALL trả NO.
+
+[code]
+
+So tiền tố cấp nhầm quyền.
+
+Dùng enum giảm lỗi gõ nhưng phải ánh xạ từ token.
+
+[en]
+Exclude the first token.
+
+READ READ_ALL yields NO.
+
+[code]
+
+Prefix matching grants the wrong permission.
+
+Enums prevent typos but need token mapping.
+
+=== 96-5
+[vi]
+Xét bean dùng chung.
+
+@PreAuthorize trên service bảo vệ lời gọi qua proxy.
+
+Chỉ kiểm controller bỏ sót tác vụ nền.
+
+Kiểm trong hàm dễ gỡ lỗi nhưng trộn nghiệp vụ với bảo mật.
+
+[en]
+Inspect the shared bean.
+
+@PreAuthorize protects calls through the service proxy.
+
+Controller-only checks miss background calls.
+
+Inline checks aid debugging but mix policies with business logic.

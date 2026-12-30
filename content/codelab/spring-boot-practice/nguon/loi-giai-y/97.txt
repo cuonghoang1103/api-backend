@@ -1,0 +1,22 @@
+=== 97-1
+[vi]
+guest gọi danh mục. anonymous và rejected thử phiếu không có thông tin hợp lệ.
+
+Khách đọc danh mục nhận 200 Mic. Cùng khách gọi phiếu nhận 401.
+
+[code]
+
+Mở mọi tuyến khiến controller nhận người dùng rỗng.
+
+Tách chuỗi cho danh mục giúp phân nhóm nhưng phải chú ý thứ tự.
+
+[en]
+guest calls the catalogue. anonymous and rejected try tickets without valid credentials.
+
+A guest receives 200 Mic for the catalogue and 401 for a ticket.
+
+[code]
+
+Opening every route lets an anonymous request reach the controller.
+
+A separate catalogue chain groups rules but needs careful ordering.

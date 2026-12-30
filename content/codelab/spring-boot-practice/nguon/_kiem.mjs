@@ -30,7 +30,7 @@ try {
   const exporter=local?'scripts/codelab-xuat-de.mjs':src('_pg');
   node(exporter,'--track',track);
   node(exporter,'--track',track,'--kho');
-  node('scripts/kiem-java-vao-ra.mjs','--bo',track,'--song','2');
+  node('scripts/kiem-java-vao-ra.mjs','--bo',track,'--song','1');
   node('--import','tsx',src('_soat'));
   node('--import','tsx','--test','src/services/codeLab.practice.test.ts','frontend/src/lib/codelabToc.test.ts');
   const tsc='node_modules/typescript/bin/tsc';

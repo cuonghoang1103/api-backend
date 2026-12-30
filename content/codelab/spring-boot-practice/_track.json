@@ -7,7 +7,7 @@
   "docsUrl": "https://docs.spring.io/spring-boot/",
   "status": "DRAFT",
   "level": "INTERMEDIATE",
-  "description": "Chương 3–6 · Spring Boot 4.1.2, JDK 21. Luyện Java và PostgreSQL trên web, chạy dự án Maven trên máy. Kiến thức Java hiện đại ở bộ Java Core chuyên sâu.",
+  "description": "Chương 3–9 và 11 · Spring Boot 4.1.2, JDK 21. Luyện Java và PostgreSQL trên web, chạy dự án Maven trên máy. Kiến thức Java hiện đại ở bộ Java Core chuyên sâu.",
   "modules": [
     {
       "slug": "sb-3-0-ban-do-request",
@@ -194,6 +194,186 @@
       "name": "6.7 Mốc dự án 7 Dữ liệu thật: entity JPA, quan hệ và giao dịch trên PostgreSQL",
       "level": "INTERMEDIATE",
       "description": "Biên giao dịch của quầy"
+    },
+    {
+      "slug": "sb-7-1-n-cong-1",
+      "name": "7.1 Vấn đề N+1: phát hiện và sửa",
+      "level": "INTERMEDIATE",
+      "description": "Trang phiếu đầu ca · Bộ đếm sau khi mở trang · Phiếu và phụ kiện · Kích thước trang · Thứ tự sau truy vấn thứ hai"
+    },
+    {
+      "slug": "sb-7-2-lazy-eager",
+      "name": "7.2 Lazy vs eager, LazyInitializationException và open-in-view",
+      "level": "INTERMEDIATE",
+      "description": "Tên trên phiếu đã đóng · Nơi đọc nhãn · Danh sách gọn · Khóa đã biết · Phát hiện truy vấn sau giao dịch"
+    },
+    {
+      "slug": "sb-7-3-propagation",
+      "name": "7.3 Lan truyền giao dịch (propagation)",
+      "level": "INTERMEDIATE",
+      "description": "Biên của nhật ký · Sổ sau khi hủy · Lượt thử chưa thành công · Ngoại lệ bị bắt · Dự trữ kết nối"
+    },
+    {
+      "slug": "sb-7-4-isolation",
+      "name": "7.4 Mức cô lập trong PostgreSQL",
+      "level": "INTERMEDIATE",
+      "description": "Lượt đọc thứ hai · Ảnh tồn kho · Dòng xuất hiện thêm · Hai người trực · Thử lại giao dịch"
+    },
+    {
+      "slug": "sb-7-5-khoa-lac-quan",
+      "name": "7.5 Khoá lạc quan và bi quan",
+      "level": "INTERMEDIATE",
+      "description": "Hai bản sửa · Nhận lại phiếu cũ · Ghi theo phiên bản · Hàng chờ nhận máy · Thứ tự nhận khóa"
+    },
+    {
+      "slug": "sb-7-6-lab-7",
+      "name": "7.6 Lab chương 7 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Trang mượn dưới tải"
+    },
+    {
+      "slug": "sb-moc-8",
+      "name": "7.7 Mốc dự án 8 Nhanh và đúng khi bị dồn: không N+1, không đặt trùng",
+      "level": "INTERMEDIATE",
+      "description": "Khóa tại quầy nhận"
+    },
+    {
+      "slug": "sb-8-1-vi-sao-flyway",
+      "name": "8.1 Vì sao không dựa vào Hibernate ddl-auto",
+      "level": "INTERMEDIATE",
+      "description": "Tên cột cũ · Kiểm tên cột · Lúc mở ứng dụng · Cột thiếu dữ liệu · Tài khoản triển khai"
+    },
+    {
+      "slug": "sb-8-2-viet-migration",
+      "name": "8.2 Viết migration script có đánh số phiên bản",
+      "level": "INTERMEDIATE",
+      "description": "Tệp đã phát hành · Phiên bản cần chạy · Ngày mượn bắt buộc · Tên tệp nâng cấp · Đối chiếu dấu kiểm"
+    },
+    {
+      "slug": "sb-8-3-seed-data",
+      "name": "8.3 Nạp dữ liệu tham chiếu ban đầu",
+      "level": "INTERMEDIATE",
+      "description": "Mã loại thiết bị · Mã mới trong danh mục · Danh mục chạy lại · Danh mục đổi tên · Tách dữ liệu thử"
+    },
+    {
+      "slug": "sb-8-4-flyway-ci",
+      "name": "8.4 Flyway trong CI và đổi schema không downtime",
+      "level": "INTERMEDIATE",
+      "description": "Bản chờ triển khai · Chờ khóa khi nâng cấp · Hai phiên bản cùng chạy · Kiểm chuyển đổi · Chỉ mục trong giờ mở cửa"
+    },
+    {
+      "slug": "sb-8-5-lab-8",
+      "name": "8.5 Lab chương 8 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Hai phiếu cũ"
+    },
+    {
+      "slug": "sb-moc-9",
+      "name": "8.6 Mốc dự án 9 Schema có lịch sử: migration với Flyway",
+      "level": "INTERMEDIATE",
+      "description": "Phiếu sau nâng cấp"
+    },
+    {
+      "slug": "sb-8-7-xoa-mem",
+      "name": "8.7 Xoá mềm: ẩn một dòng, giữ lại lịch sử, khôi phục được",
+      "level": "INTERMEDIATE",
+      "description": "Nhãn được dùng lại · Khôi phục mã · Mã còn hoạt động · Báo cáo lịch sử · Bộ đếm danh mục"
+    },
+    {
+      "slug": "sb-9-1-security-filter-chain",
+      "name": "9.1 Chuỗi filter của Spring Security",
+      "level": "INTERMEDIATE",
+      "description": "Cửa vào quầy · Phân loại yêu cầu · Thứ tự kiểm · Điểm dừng trong chuỗi · Phiếu có chủ"
+    },
+    {
+      "slug": "sb-9-2-password-encoder",
+      "name": "9.2 Băm mật khẩu với PasswordEncoder",
+      "level": "INTERMEDIATE",
+      "description": "So mật khẩu · Giới hạn byte · Giá trị muối · Nâng cấp bản băm · Lỗi đăng nhập"
+    },
+    {
+      "slug": "sb-9-3-dang-nhap-jwt",
+      "name": "9.3 Đăng nhập và phát JWT",
+      "level": "INTERMEDIATE",
+      "description": "Danh tính trên phiếu · Thời hạn phiếu truy cập · Nơi nhận token · Danh sách trường công khai · Vai trò đăng ký"
+    },
+    {
+      "slug": "sb-9-4-jwt-filter",
+      "name": "9.4 Kiểm JWT trên mọi request",
+      "level": "INTERMEDIATE",
+      "description": "Token đúng giờ · Cửa sổ truy cập · Kiểm token · Lý do từ chối · Quyền còn thiếu"
+    },
+    {
+      "slug": "sb-9-5-refresh-token",
+      "name": "9.5 Refresh token và đăng xuất",
+      "level": "INTERMEDIATE",
+      "description": "Lần đổi thứ hai · Chuỗi gia hạn · Lỗi khi thu hồi · Lượt đăng xuất · Giữ bí mật phiên"
+    },
+    {
+      "slug": "sb-9-6-phan-quyen-role",
+      "name": "9.6 Vai trò và phân quyền cấp phương thức",
+      "level": "INTERMEDIATE",
+      "description": "Vai trò của quầy · Chủ phiếu hoặc quản lý · Nguồn định danh · Đọc quyền chính xác · Gọi từ tác vụ nền"
+    },
+    {
+      "slug": "sb-9-7-lab-9",
+      "name": "9.7 Lab chương 9 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Danh mục và phiếu riêng"
+    },
+    {
+      "slug": "sb-moc-10",
+      "name": "9.8 Mốc dự án 10 Bạn là ai, và bạn có được làm thế không? Spring Security + JWT",
+      "level": "INTERMEDIATE",
+      "description": "Phiếu của người khác"
+    },
+    {
+      "slug": "sb-9-9-nhat-ky-thay-doi",
+      "name": "9.9 Nhật ký thay đổi: ai đổi gì, lúc nào, từ giá trị nào sang giá trị nào",
+      "level": "INTERMEDIATE",
+      "description": "Ai đổi tên · Trường thay đổi · Ghi cùng giao dịch · Lọc trường nhật ký · Quyền ghi lịch sử"
+    },
+    {
+      "slug": "sb-11-1-junit5",
+      "name": "11.1 JUnit 5 và AssertJ",
+      "level": "INTERMEDIATE",
+      "description": "Dòng báo lỗi · Ngày sát biên · Sổ riêng cho từng test · Mốc hết hạn cố định · Nhiều lần thử"
+    },
+    {
+      "slug": "sb-11-2-mockito",
+      "name": "11.2 Mockito: test đơn vị cho service",
+      "level": "INTERMEDIATE",
+      "description": "Đối tượng cần kiểm · Không ghi khi bị từ chối · Bắt phiếu đã lưu · Thứ tự khóa · Kho giả và SQL"
+    },
+    {
+      "slug": "sb-11-3-mockmvc",
+      "name": "11.3 Test controller bằng @WebMvcTest",
+      "level": "INTERMEDIATE",
+      "description": "Lát cắt web · Chọn phạm vi thử · Thiếu dịch vụ · Phản hồi khi lỗi · Cấu hình bảo mật"
+    },
+    {
+      "slug": "sb-11-4-testcontainers",
+      "name": "11.4 Test tích hợp với Testcontainers",
+      "level": "INTERMEDIATE",
+      "description": "Kho thử giống sản xuất · Giao nhau trong kho · Kết nối thử · Dữ liệu sau test · Lỗi lọc ngày"
+    },
+    {
+      "slug": "sb-11-5-test-security",
+      "name": "11.5 Test endpoint có bảo mật",
+      "level": "INTERMEDIATE",
+      "description": "Danh tính thử · Kiểm không đổi dữ liệu · Token trong MockMvc · Bộ kiểm hai danh tính · Lỗi khi thiếu quyền"
+    },
+    {
+      "slug": "sb-11-6-lab-11",
+      "name": "11.6 Lab chương 11 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Hết hạn đúng giây"
+    },
+    {
+      "slug": "sb-moc-12",
+      "name": "11.7 Mốc dự án 12 Bộ test đáng tin: unit, lát cắt và CSDL thật",
+      "level": "INTERMEDIATE",
+      "description": "Đổi thứ tự kiểm quyền"
     }
   ]
 }

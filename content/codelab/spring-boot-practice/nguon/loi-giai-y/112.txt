@@ -1,0 +1,102 @@
+=== 112-1
+[vi]
+Giữ dịch vụ thật.
+
+Giả lập LoanRepository để chạy logic LoanService.
+
+Mock service bỏ qua luật cần thử.
+
+Kho thật bắt lỗi truy vấn nhưng chạy chậm hơn.
+
+[en]
+Keep the service real.
+
+Mock LoanRepository to exercise LoanService logic.
+
+Mocking the service bypasses its rules.
+
+A real database finds query errors but runs slower.
+
+=== 112-2
+[vi]
+Xét số lần ghi theo từng kết quả.
+
+DENY 1 trả FAIL vì vẫn ghi.
+
+[code]
+
+Chỉ kiểm mã lỗi bỏ qua tác dụng phụ.
+
+Đọc kho sau giao dịch kiểm dữ liệu thật nhưng cần môi trường tích hợp.
+
+[en]
+Check writes for each outcome.
+
+DENY 1 fails because a write occurred.
+
+[code]
+
+Checking only the status misses side effects.
+
+Reading storage verifies persisted data but needs integration setup.
+
+=== 112-3
+[vi]
+Tìm công cụ bắt đối số.
+
+Captor cho phép kiểm days trên phiếu.
+
+times(1) không kiểm nội dung.
+
+argThat viết gọn nhưng thông báo lỗi có thể kém rõ.
+
+[en]
+Look for argument capture.
+
+A captor exposes the ticket’s days field.
+
+times(1) misses content.
+
+argThat is concise but may give less detail.
+
+=== 112-4
+[vi]
+So cả vị trí và số lần.
+
+USER DEVICE SAVE trả FAIL do đảo khóa.
+
+[code]
+
+So tập hợp cho PASS sai.
+
+Kiểm từng lời gọi linh hoạt hơn nhưng không đảm bảo thứ tự.
+
+[en]
+Check position and multiplicity.
+
+USER DEVICE SAVE fails because locks are reversed.
+
+[code]
+
+Set comparison falsely passes.
+
+Independent checks are flexible but miss ordering.
+
+=== 112-5
+[vi]
+Tìm phép thử có repository thật.
+
+Repository thật chạy truy vấn và lộ dòng sai.
+
+Stub trả sẵn danh sách đúng che lỗi.
+
+Kiểm cả API bao quát hơn nhưng khó định vị lỗi.
+
+[en]
+Look for a real repository.
+
+A real repository executes the query and exposes the wrong row.
+
+A canned list hides the error.
+
+Full API tests cover more but complicate diagnosis.

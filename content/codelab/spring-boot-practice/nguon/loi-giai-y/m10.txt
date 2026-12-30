@@ -1,0 +1,22 @@
+=== m10-1
+[vi]
+owner và other dùng cùng danh tính nhưng khác id.
+
+U1 đọc phiếu 1 nhận 200, đọc phiếu 2 nhận 403.
+
+[code]
+
+Chỉ kiểm đăng nhập cho phép U1 đọc phiếu của U2.
+
+Lọc theo chủ trong repository tránh tải dữ liệu ngoài quyền nhưng cần thống nhất cách trả lỗi.
+
+[en]
+owner and other use one identity with different IDs.
+
+U1 gets 200 for ticket 1 and 403 for ticket 2.
+
+[code]
+
+Authentication alone lets U1 read U2’s ticket.
+
+Filtering by owner in the repository limits access but requires consistent error handling.

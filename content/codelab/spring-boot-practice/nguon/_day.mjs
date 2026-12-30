@@ -6,14 +6,17 @@ import { hai, lap } from '../../java-core-practice/nguon/_chung.mjs';
 // Lời giải viết tay: loi-giai/*.txt, mỗi đề một khối "=== tag" gồm [vi] và [en].
 const giaiTay = new Map();
 const thuMuc = new URL('loi-giai/',import.meta.url);
-for (const file of fs.readdirSync(thuMuc).filter(f=>f.endsWith('.txt')).sort()) {
-  for (const block of fs.readFileSync(new URL(file,thuMuc),'utf8').split(/^=== /m).slice(1)) {
+for(const folder of [thuMuc,new URL('loi-giai-y/',import.meta.url)]) {
+if(!fs.existsSync(folder))continue;
+for (const file of fs.readdirSync(folder).filter(f=>f.endsWith('.txt')).sort()) {
+  for (const block of fs.readFileSync(new URL(file,folder),'utf8').split(/^=== /m).slice(1)) {
     const match=block.match(/^(\S+)\n\[vi\]\n([\s\S]*?)\n\[en\]\n([\s\S]*)$/);
     assert.ok(match,file+' '+block.slice(0,20));
     const [,tag,vi,en]=match;
     assert.ok(!giaiTay.has(tag),tag);
     giaiTay.set(tag,{vi:vi.trim(),en:en.trim()});
   }
+}
 }
 const dam = s => esc(s).split(/(`[^`]+`)/).map((x,n)=>n%2 ? '<code>'+x.slice(1,-1)+'</code>' : x.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(\S[^*]*?)\*/g,'<em>$1</em>')).join('');
 // Đoạn cách nhau bằng dòng trống; dòng "- " là gạch đầu dòng; "[code]" là chỗ chèn mã đáp án.
@@ -49,8 +52,9 @@ const h = s => '<h4>'+s+'</h4>';
 const pieces = text => text.split(/(?<=[.?!]) (?=[A-ZÀ-Ỹ0-9@])/u);
 export function teach(ex,s,key,i,slug,proof) {
   const tag=key+'-'+(i+1);
+  if(s.guide) notes.set(tag,s.guide.map(hai));
   assert.ok(notes.has(tag),tag);
-  const concept=concepts.get(tag)??notes.get(key)[0];
+  const concept=s.concept?hai(s.concept):concepts.get(tag)??notes.get(key)[0];
   const [scene,question,guide,near,trace]=notes.get(tag);
   const manual=s.type==='manual';
   const java=s.type==='java';
@@ -70,6 +74,7 @@ export function teach(ex,s,key,i,slug,proof) {
     const intro=p(scene[l])+(['35-2','37-5','42-5','46-1','54-5','55-1','66-1'].includes(tag)?p(story[l]):'')+'<p>'+esc(concept[l])+' '+link+'</p>';
 
 
+    if(tag==='111-3')req[l].push(vi?'Nếu đổi sang static và A thêm Mic, B thêm Lens, test nào sẽ trượt khi cả hai đều đòi danh sách có đúng một phiếu? Thử đảo thứ tự.':'With a static list, A adds Mic and B adds Lens. Which test fails if both expect exactly one ticket? Reverse their order.');
     if(tag==='34-1')req[l].push(vi?'Nếu hai luồng cùng in, bạn có thể đảm bảo kết quả như lần chạy tuần tự không? Giải thích bằng một cách xen kẽ thao tác.':'Can two simultaneous prints guarantee the sequential result? Explain using one possible interleaving.');
     if(tag==='42-2')req[l].push(vi?'Tự thử trên giấy với tên USB MIC. Hãy đề xuất cách truyền tên nhiều từ mà vẫn giữ kín mã tủ.':'Trace USB MIC on paper. Propose a way to send multiword names without exposing the locker.');
     if(tag==='36-3')req[l].push(vi?'Giả sử tệp có đúng tên nhưng thiếu lab.Desk. Bạn kiểm gì trong JAR trước khi sửa điều kiện trên bean?':'Suppose the filename is correct but lab.Desk is missing. What would you inspect in the JAR before changing the bean condition?');
@@ -77,19 +82,23 @@ export function teach(ex,s,key,i,slug,proof) {
     const file=java?' · Task.java → Task.solve':sql?' · query.sql':choice?' · '+(vi?'Chọn một đáp án':'Pick one answer'):' · Desk.java';
     const task=h((vi?'Việc của bạn':'Your task')+file)+'<ul>'+req[l].map(t=>'<li>'+t+'</li>').join('')+'</ul>';
     let material='';
-    if (choice) material=pre(s.code)+h(vi?'Trường hợp đối chiếu':'Comparison case')+pre(first.input+'\n'+first.output)+p(trace[l]);
+    if (choice) {
+      const comparison=s.example ? hai(s.example[1]) : trace;
+      const input=s.example && first.input.includes('~') ? hai(first.input)[l] : first.input;
+      material=pre(s.code)+h(vi?'Trường hợp đối chiếu':'Comparison case')+pre(input+'\n'+first.output)+p(comparison[l]);
+    }
     if (java) {
       const input=s.inputs[0],output=proof?.ra[0]??'';
-      material=p(hai(s.scope)[l])+(proof?.observed?pre(proof.observed):'')+
+      material=(s.guide?'':p(hai(s.scope)[l]))+(proof?.observed?pre(proof.observed):'')+
         h(vi?'Thử với dữ liệu này':'Try this input')+pre(input)+pre(output)+p(trace[l]);
     }
     if (sql) {
-      const result=samples[tag];
+      const result=samples[tag]??'';
       const example=ex.tests.kiem[0].thu??ex.tests.kiem[0].kiemTra??s.db;
       const value=result.includes('|||')?result.split('|||')[vi?1:0]:result;
       material=pre(s.db)+h(vi?'Kết quả trên dữ liệu mẫu':'Sample result')+
         (example===s.db?'':pre(example))+pre(value)+p(trace[l]);
-      ex.viDu=[{input:example,output:result,explanation:trace}];
+      if(result) ex.viDu=[{input:example,output:result,explanation:trace}];
     }
     if (manual) {
       const files=Object.keys(ex.khoiDau);
@@ -102,7 +111,7 @@ export function teach(ex,s,key,i,slug,proof) {
           'DeskTest.java':guide[l],
           'Desk.java':near[l]
         }[base];
-        return '<li><code>'+f+'</code> '+esc(role)+'</li>';
+        return '<li><code>'+f+'</code> '+esc(role??(vi?'Tệp SQL áp dụng theo thứ tự phiên bản':'SQL applied in version order'))+'</li>';
       });
       map.sort((a,b)=>Number(b.includes('DeskTest'))-Number(a.includes('DeskTest'))||Number(b.includes('Desk.java'))-Number(a.includes('Desk.java')));
       const verdict=ex.dauRa[l].split(vi?' So kết quả':' Compare the results')[0];
@@ -115,6 +124,12 @@ export function teach(ex,s,key,i,slug,proof) {
         (old[l].includes('H2 2.3.232')?p(vi?'H2 2.3.232 trong bộ nhớ · SQL do Hibernate tạo cho H2':'H2 2.3.232 in memory · Hibernate SQL for H2'):'')+
         observed+p(trace[l])+p(vi?'Kiểm bài · Dán log hoặc ảnh chụp, rồi gửi trợ giảng qua chat kèm tên '+ex.tieuDe.vi:'Check panel · Paste a log or screenshot, then send it to the tutor in chat with the title '+ex.tieuDe.en);
     }
+    const decoderNote={
+      '97-1':vi?'Bộ đọc JWT trong test chỉ nhận chữ demo và tạo danh tính U1. Khi triển khai thật, bạn cần xác minh chữ ký, nơi phát, bên nhận và thời hạn.':'The test decoder accepts only demo and supplies U1. A deployed decoder must verify the signature, issuer, audience and expiry.',
+      'm10-1':vi?'Chuỗi demo đại diện cho U1 trong cả hai lần gọi. Test dùng bộ đọc giả để tập trung vào quyền sở hữu sau bước xác thực.':'The literal demo represents U1 in both calls. The stub decoder isolates ownership checks after authentication.',
+      'm12-1':vi?'Cả hai lượt đều dùng danh tính U1 do bộ đọc thử tạo từ demo. Đổi thứ tự để xem kết quả trước có ảnh hưởng đến lần sau không.':'Both requests use U1 from the demo decoder. Reverse the calls to see whether the first result affects the second.'
+    }[tag];
+    if(decoderNote)material+=p(decoderNote);
     if(tag==='64-5'){
       const plans=fs.readFileSync(new URL('_ke-hoach.txt',import.meta.url),'utf8');
       material+=h(vi?'PostgreSQL 14.19 · Trước chỉ mục, sau chỉ mục, sau khi thêm 10.001 dòng':'PostgreSQL 14.19 · Before indexing, after indexing, after 10,001 more rows')+pre(plans);
@@ -148,7 +163,7 @@ export function teach(ex,s,key,i,slug,proof) {
   ex.loiHayGap=[trap,lap(l=>question[l]+' '+guide[l])];
   ex.giaiThich=explanation;
   if(choice)ex.tests.cauHoi[0].giaiThich=explanation.en+'|||'+explanation.vi;
-  if(first)first.explanation=trace;
+  if(first)first.explanation=s.example ? hai(s.example[1]) : trace;
   if(java)ex.dauVao=lap(l=>pieces(request[l])[0]);
   return ex;
 }

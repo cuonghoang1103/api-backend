@@ -1,0 +1,22 @@
+=== m9-1
+[vi]
+legacy kiểm phiếu cũ. newLoan đọc lại phiếu 3.
+
+Hai phiếu cũ nhận OPEN từ V2. Phiếu thứ ba cũng cần OPEN từ lệnh INSERT.
+
+[code]
+
+Sửa V1 không đổi giá trị mà Desk.add ghi sau đó.
+
+DEFAULT trong migration mới giảm lặp nhưng chỉ có tác dụng khi bỏ qua cột lúc ghi.
+
+[en]
+legacy checks existing loans. newLoan reloads ticket 3.
+
+V2 gives both old tickets OPEN. The third needs OPEN from INSERT.
+
+[code]
+
+Editing V1 cannot change future values written by Desk.add.
+
+A later DEFAULT reduces repetition but only works when the insert omits the column.

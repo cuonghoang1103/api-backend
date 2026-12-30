@@ -18,5 +18,13 @@
   "64-4": "member | total\n-------+------\nU2     | 3    ",
   "64-5": "first_key | second_key\n----------+-----------\nmember    | id        ",
   "65-4": "id\n--\n7 ",
-  "65-5": "Rejected by a constraint (error).|||Bị ràng buộc chặn (báo lỗi)."
+  "65-5": "Rejected by a constraint (error).|||Bị ràng buộc chặn (báo lỗi).",
+  "71-3": "id | part\n---+-----\n1  | A   \n1  | B   \n2  | NULL",
+  "72-3": "id | days\n---+-----\n11 | 3   \n12 | 1   ",
+  "73-3": "id\n--\n2 ",
+  "74-3": "id\n--\n3 ",
+  "75-3": "id | label | rev\n---+-------+----\n7  | Lens  | 5  \n8  | Mic   | 4  ",
+  "82-3": "id | days\n---+-----\n1  | 2   \n2  | 2   ",
+  "83-3": "code | label\n-----+------\nLENS | Lens \nMIC  | Local",
+  "87-3": "Accepted (the statement succeeds).|||Chạy được (câu lệnh thành công)."
 }

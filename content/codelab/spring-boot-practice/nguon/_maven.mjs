@@ -7,6 +7,10 @@ import './_p3.mjs';
 import './_p4.mjs';
 import './_p5.mjs';
 import './_p6.mjs';
+import './_p7.mjs';
+import './_p8.mjs';
+import './_p9.mjs';
+import './_p11.mjs';
 
 const root = path.resolve(dir,'../../../..');
 const temp = fs.mkdtempSync(path.join(dir,'_mvn-'));
@@ -24,7 +28,7 @@ const maven = (folder) => {
   const home = java.stderr.match(/java.home = (.*)/)[1];
   assert.match(java.stderr,/version "21\./);
   const run = spawnSync('mvn',['-o','-s','.m2-offline/settings-trong.xml',
-    '-Dmaven.repo.local='+root+'/.m2-offline/repository','-f',folder+'/pom.xml','test'],
+    '-Dmaven.repo.local='+root+'/.m2-offline/repository','-f',folder+'/pom.xml','-DforkCount=0','test'],
     {cwd:root,encoding:'utf8',env:{...process.env,JAVA_HOME:home,TMPDIR:temp},timeout:120000});
   if(run.error) throw run.error;
   const output=run.stdout+run.stderr;
@@ -39,7 +43,7 @@ const maven = (folder) => {
   return {count:Number(line[1]),failed,trace:trace.sort()};
 };
 try {
-  for(const [key,{start,solved,failed}] of Object.entries(projects)){
+  for(const [key,{start,solved,failed,mutation}] of Object.entries(projects)){
     if(process.argv.length>2 && !process.argv.slice(2).includes(key))continue;
     const base=path.join(dir,'du-an',key);
     save(path.join(base,'khoi-dau'),start);
@@ -53,6 +57,15 @@ try {
     const b=maven(after);
     assert.deepEqual(b.failed,[],key+' '+JSON.stringify(b));
     assert.equal(a.count,b.count);
+    if(mutation){
+      const wrong=path.join(temp,key,'wrong');
+      const file=Object.keys(solved).find(f=>f.endsWith('/Desk.java'));
+      assert.equal(solved[file].split(mutation[0]).length,2,key);
+      save(wrong,{...solved,[file]:solved[file].replace(...mutation)});
+      const c=maven(wrong);
+      assert.ok(c.failed.length,key+' mutation');
+      console.log(key,'mutation',c.failed);
+    }
     results[key]={start:a,solved:b};
     fs.writeFileSync(cache,JSON.stringify(results,null,2)+'\n');
     console.log(key,a.failed.join(','),b.count+' passed');

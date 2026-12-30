@@ -1,0 +1,102 @@
+=== 84-1
+[vi]
+Tách kiểm lịch sử khỏi cập nhật.
+
+V4 vẫn chờ đến migrate.
+
+Tưởng validate đã đổi bảng làm phát hành sớm.
+
+Chạy migrate trên kho thử phát hiện lỗi SQL nhưng cần môi trường riêng.
+
+[en]
+Separate history checks from updates.
+
+V4 remains pending until migrate.
+
+Assuming validation applied changes causes premature deployment.
+
+Migrating a test database catches SQL errors but needs isolation.
+
+=== 84-2
+[vi]
+So thời gian cùng đơn vị.
+
+2000 2000 đạt giới hạn nên STOP.
+
+[code]
+
+Dùng lớn hơn bỏ sót đúng biên.
+
+Đặt timeout ngắn bảo vệ quầy nhưng dễ phải thử lại.
+
+[en]
+Compare values in the same unit.
+
+2000 2000 meets the limit and gives STOP.
+
+[code]
+
+Strict greater-than misses equality.
+
+A short timeout protects users but may require retries.
+
+=== 84-3
+[vi]
+Giữ khả năng đọc của cả hai bản.
+
+Thêm label và giữ name cho đến khi chuyển xong.
+
+Xóa name ngay làm máy cũ lỗi.
+
+Dừng toàn hệ thống đơn giản hơn nhưng gián đoạn quầy.
+
+[en]
+Preserve both read paths.
+
+Add label and retain name until migration finishes.
+
+Dropping name immediately breaks older clients.
+
+A maintenance window simplifies rollout but interrupts service.
+
+=== 84-4
+[vi]
+Tách hai giá trị trong từng cặp.
+
+A:A B:- chỉ lệch B nên trả 1.
+
+[code]
+
+Chỉ kiểm thiếu bỏ qua A:B.
+
+SQL IS DISTINCT FROM xử lý NULL nhưng cần truy vấn.
+
+[en]
+Split each pair.
+
+A:A B:- has one mismatch, yielding 1.
+
+[code]
+
+Checking only missing values misses A:B.
+
+SQL IS DISTINCT FROM handles NULL but requires a query.
+
+=== 84-5
+[vi]
+Xem giới hạn của PostgreSQL.
+
+Cần chạy ngoài khối giao dịch.
+
+Bọc BEGIN gây lỗi khi tạo chỉ mục.
+
+Chỉ mục thường dễ chạy hơn nhưng chặn ghi lâu hơn.
+
+[en]
+Consider PostgreSQL restrictions.
+
+Run outside a transaction block.
+
+Wrapping in BEGIN fails.
+
+A regular index is simpler but blocks writes longer.

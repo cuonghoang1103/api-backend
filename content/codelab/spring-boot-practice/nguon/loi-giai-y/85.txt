@@ -1,0 +1,22 @@
+=== 85-1
+[vi]
+legacy đọc hai phiếu cũ, newLoan thử thêm phiếu thứ ba.
+
+V2 thêm cột, điền OPEN rồi đặt NOT NULL. Hai dòng cũ trả [OPEN, OPEN].
+
+[code]
+
+Chỉ chạy V1 khiến truy vấn state thất bại.
+
+Giới hạn phiên bản hữu ích cho thử nâng cấp nhưng cần bỏ khi phát hành.
+
+[en]
+legacy reads two existing tickets. newLoan inserts a third.
+
+V2 adds the column, fills OPEN and sets NOT NULL. The old rows return [OPEN, OPEN].
+
+[code]
+
+Running V1 alone leaves state missing.
+
+A target helps upgrade tests but must be removed for release.

@@ -806,7 +806,7 @@ config.txt:7: leftover conflict marker</code></pre>
   <span class="lc-body"><span class="lc-title">Practice: resolve four conflicts, including a modify/delete</span><span class="lc-sub">Graded exercises with the resolution checked against a target file.</span></span>
 </a>
 
-<div class="pitfall"><strong>Trap:</strong> committing a conflict marker. Leave one <code>=======</code> or <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> behind and it goes straight into history — the file becomes syntactically invalid and CI fails with an error that points nowhere useful. Before finishing a merge, run <code>git diff --check</code> (it reports leftover markers) or simply <code>git grep -n "^&lt;&lt;&lt;&lt;&lt;&lt;&lt;"</code>. Chapter 12 shows how to make a pre-commit hook refuse it automatically.</div>
+<div class="pitfall"><strong>Trap:</strong> committing a conflict marker. Leave one <code>=======</code> or <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> behind and it goes straight into history — the file becomes syntactically invalid and CI fails with an error that points nowhere useful. Before finishing a merge, run <code>git diff --check</code> before <code>git add</code> (it reports leftover markers). Already added the file? It stays silent, so use <code>git diff --cached --check</code> or simply <code>git grep -n "^&lt;&lt;&lt;&lt;&lt;&lt;&lt;"</code>. Chapter 12 shows how to make a pre-commit hook refuse it automatically.</div>
 <p class="note-ct"><strong>The step people skip:</strong> running the tests after resolving. A conflict resolution is new code that has never been executed anywhere — you wrote it by hand, under mild stress, combining two people's intentions. It is exactly the kind of code that compiles and misbehaves. Resolve, then <em>run it</em>, then commit.</p>
 </div>
 
@@ -937,7 +937,7 @@ config.txt:7: leftover conflict marker</code></pre>
   <span class="lc-body"><span class="lc-title">Luyện: giải bốn xung đột, có cả một ca modify/delete</span><span class="lc-sub">Bài tập chấm điểm, đối chiếu kết quả giải với một file đích.</span></span>
 </a>
 
-<div class="pitfall"><strong>Bẫy:</strong> commit luôn cả ký hiệu xung đột. Bỏ sót một dòng <code>=======</code> hay <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> là nó đi thẳng vào lịch sử — file trở nên sai cú pháp và CI hỏng với một thông báo chỉ vào chỗ chẳng ích gì. Trước khi kết thúc một lần merge, hãy chạy <code>git diff --check</code> (nó báo ký hiệu còn sót) hoặc đơn giản là <code>git grep -n "^&lt;&lt;&lt;&lt;&lt;&lt;&lt;"</code>. Chương 12 chỉ cách làm một hook pre-commit tự động từ chối việc đó.</div>
+<div class="pitfall"><strong>Bẫy:</strong> commit luôn cả ký hiệu xung đột. Bỏ sót một dòng <code>=======</code> hay <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> là nó đi thẳng vào lịch sử — file trở nên sai cú pháp và CI hỏng với một thông báo chỉ vào chỗ chẳng ích gì. Trước khi kết thúc một lần merge, hãy chạy <code>git diff --check</code> trước khi <code>git add</code> (nó báo ký hiệu còn sót). Lỡ add rồi thì lệnh đó im lặng, phải dùng <code>git diff --cached --check</code> hoặc đơn giản là <code>git grep -n "^&lt;&lt;&lt;&lt;&lt;&lt;&lt;"</code>. Chương 12 chỉ cách làm một hook pre-commit tự động từ chối việc đó.</div>
 <p class="note-ct"><strong>Bước mà người ta hay bỏ qua:</strong> chạy test sau khi giải xung đột. Một bản giải xung đột là mã MỚI chưa từng được chạy ở đâu — bạn viết nó bằng tay, dưới áp lực nhẹ, ghép ý định của hai người lại. Đó đúng là loại mã biên dịch trót lọt và hành xử sai. Hãy giải, rồi <em>chạy nó</em>, rồi mới commit.</p>
 </div>
 
@@ -1320,7 +1320,9 @@ c7f1a30 HEAD@{1}: rebase (reword): test(auth): cover the expired-token path
 e8b4d92 HEAD@{3}: rebase (fixup): feat(auth): add refresh token rotation
 9e2d4b7 HEAD@{6}: rebase (start): checkout main
 b2c6a91 HEAD@{7}: commit: add tests</div>
-<pre><code class="language-bash">git reset --hard HEAD@{7}      <span class="tok-comment"># back to the pre-rebase state, everything restored</span></code></pre>
+<pre><code class="language-bash">git status -s                  <span class="tok-comment"># must print nothing: --hard erases uncommitted work</span>
+git branch truoc-khi-lui       <span class="tok-comment"># a bookmark, in case you pick the wrong line</span>
+git reset --hard HEAD@{7}      <span class="tok-comment"># back to the pre-rebase state, everything restored</span></code></pre>
 <div class="callout ok"><code>HEAD@{7}</code> is where the branch pointed just before <code>rebase (start)</code> — the line directly <em>below</em> it, which is your old tip "add tests". The original commits were never deleted — the branch simply stopped pointing at them. Chapter 4.4 makes this a reflex; for now, know that a bad rebase costs you one command, not your work.</div>
 
 <h3>The rule that keeps this safe</h3>
@@ -1460,7 +1462,9 @@ c7f1a30 HEAD@{1}: rebase (reword): test(auth): cover the expired-token path
 e8b4d92 HEAD@{3}: rebase (fixup): feat(auth): add refresh token rotation
 9e2d4b7 HEAD@{6}: rebase (start): checkout main
 b2c6a91 HEAD@{7}: commit: add tests</div>
-<pre><code class="language-bash">git reset --hard HEAD@{7}      <span class="tok-comment"># về trạng thái trước rebase, mọi thứ trở lại</span></code></pre>
+<pre><code class="language-bash">git status -s                  <span class="tok-comment"># phải không in gì: --hard xoá luôn phần chưa commit</span>
+git branch truoc-khi-lui       <span class="tok-comment"># đánh dấu chỗ đang đứng, lỡ chọn nhầm dòng còn quay lại</span>
+git reset --hard HEAD@{7}      <span class="tok-comment"># về trạng thái trước rebase, mọi thứ trở lại</span></code></pre>
 <div class="callout ok"><code>HEAD@{7}</code> là chỗ nhánh trỏ tới ngay trước dòng <code>rebase (start)</code> — tức dòng nằm ngay <em>DƯỚI</em> nó, chính là đầu nhánh cũ "add tests". Các commit gốc chưa bao giờ bị xoá — chỉ là cái nhánh thôi trỏ vào chúng. Bài 4.4 biến việc này thành phản xạ; còn giờ, hãy biết rằng một lần rebase hỏng tốn của bạn một lệnh, không phải công việc của bạn.</div>
 
 <h3>Luật giữ cho việc này an toàn</h3>
